@@ -30,6 +30,14 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 ## Defekte
 
+### Tiefe Gewölbe: Die Schlafwahl springt jedes Bild zwischen zwei Gegnern · N
+*Im Kampf:* Am 29.11.2026 um 10:59:11 (Pilgers Pfad, Weißmagier) stand „sleep chosen“ im Wechsel für zwei Gegner
+verschiedener Art, je Bild eine Zeile (353 Wahlen in 75 Minuten, 24 begonnene Schlummer); bei gleicher Zahl wacher
+Angreifer. Welcher Gegner den Schlaf bekäme, wechselt so von Bild zu Bild, und die Spur der Regel ist unlesbar. Die
+Festlegung bei gleichen LP (A846) greift hier nicht. *Ort:* `SleepFurtherAttacker`, `DeepDungeonCrowd.NoteChosen`,
+Konzept 23, G4. *Nächster Schritt:* am Code klären, welche Bedingung je Bild kippt (Kandidat: zwei Durchläufe der
+GCD-Wahl je Bild mit verschiedenem Ergebnis), dann im Loop beheben.
+
 ## Offene Arbeit
 
 ### Crucible, Brett 2: Verhängnis des Taurus lief zweimal ab, beide Male der Tod · N

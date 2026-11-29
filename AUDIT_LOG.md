@@ -28782,6 +28782,36 @@ fällt nur, wenn er den Weg trägt, und hier waren es 440 % gegen 100 %. `area-d
 Fensterzeile mit einem Wert „Undefined“ (das Muster trifft die alte Spur 126-mal).
 *Prüfgrad:* statisch an Spur und Quelltext von BossModReborn, Compile, Prüfskripte; Laufzeitbeobachtung offen.
 
+### A991 · Tiefe Gewölbe: Schlaf, den der Tank weckt – die Schlafregel prüft jetzt, ob ihr Schlaf hält (29.11.2026)
+
+*Fehlerbild (seine Meldung, 29.11.2026):* „da casted der heiler immer wieder sleep, obwohl der tank aoe-attacken wirkt.
+also unnütz, da betäubung, aufhebung der betäubung, neue betäubung. dabei wird der aoe stun und die heilung
+vernachlässigt“. Geprüft vor dem Log (Code), dann am Log (`DefenseTrace.log` Build 515726876, ACT 29.11.2026).
+*Messung (Pilgers Pfad 71 bis 90, 10:47 bis 12:18, Weißmagier, ein Krieger als Tank):* 24 begonnene und 16 gewirkte
+Schlummer (16560), acht gelandete Schlafe (Status „Schlaf“ der Figur), davon hielten sieben 0 bis 3 s und einer 30 s.
+Erste Aktion auf den Schläfer danach: Dezimieren des Kriegers nach 0,4 s, Rubin-Verderben eines Beschwörers nach 0,4 s, der
+eigene Auto-Angriff nach 1,0 s, Zwischenruf des Kriegers nach 0,3 s; dreimal keine. Heilig III (25860) 18-mal. In der Spur
+353 Zeilen „sleep chosen“ und 2 „sleep landed“ (nur gehaltene, nicht bekämpfte Schläfer werden so gezählt).
+*Ursache:* G4 (A834, A836) nimmt als „bekämpft“ nur das Ziel des Spielers und das eines Tanks. Die Flächen des Tanks treffen
+die Gegner neben seinem Ziel, und deren Schaden weckt jeden Schläfer. Ob ein Mitspieler Flächen wirkt, kündigt das Spiel
+nicht an. Die Schlafwache lernte Widerstehen und Abnutzung, nicht, ob ein gelandeter Schlaf hält – die Regel sah ihre
+Fehlschläge nicht. *Klasse:* Jede Regel, die einen Eingriff ohne Rückmeldung wiederholt. Die Schlafregel gegen
+gegnerisches Wirken (Konzept 08) will den Zauber stoppen; ihr Schlaf darf danach brechen, sie ist nicht betroffen.
+*Optionen:* N nichts; A in Gruppen mit Tank in den Gewölben nie schlafen (verwirft G4 für alle Tanks, auch die mit
+Einzelzielen – seine Vorgabe G4 gilt der Gruppe); B Flächen des Tanks vorhersagen (keine Quelle, welcher Spieler welche
+Fläche wann wirkt); C im Spiel messen, ob der Schlaf hält, und nach Fehlschlägen aufhören (code.md, „Entscheidung zur
+Laufzeit“). *Gewählt:* C. Fehlschlag: aufgewacht mit Restzeit über einem Bild, während ein anderer wacher Gegner die
+Gruppe angreift. Erster: kein Schlaf bis Kampfende; zweiter auf dem Stockwerk: keiner mehr dort.
+*Gebaut:* `DeepDungeonCrowd.JudgeSleeps` (je Bild nach dem Listenbau), `SleepStopped` (Sperre in `SleepFurtherAttacker`).
+Konzept 23, G7 und „Selbstkontrolle des Schlafs“.
+*Falsifikation:* Kein Defekt? Widerlegt am Mitschnitt (sieben von acht unter 3 s). Option falsch? Ein Schlaf, den ein
+verirrter Treffer weckt, sperrt den Kampf – Preis; der nächste Kampf schläfert wieder. Ausgeliefert, und nichts ändert
+sich? Ein Schlaf auf ein bekämpftes Ziel wird nicht gezählt (er soll aufwachen); bricht nur so einer, sperrt nichts.
+*Nebenbefund:* Die Wahl sprang je Bild zwischen zwei Gegnern (TODO, „Die Schlafwahl springt jedes Bild“).
+*Vorhersage:* `predictions/2026-11-29.json`, `deep-dungeon-sleep-broken-line-form`, `deep-dungeon-sleep-stops`; im
+Mitschnitt nach einem gebrochenen Schlaf kein weiteres Schlummer im selben Kampf.
+*Prüfgrad:* statisch am Code, Mitschnitt und Spur; Compile, Prüfskripte; Laufzeitbeobachtung offen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

@@ -19,6 +19,12 @@ internal static class DeepDungeonCrowd
 	private static readonly HashSet<(uint Action, ulong Enemy)> _waitTraced = [];
 	private static uint _territory;
 
+	// G7 (A991): the enemies a sleep of RSR's landed on, with when and how much sleep it had at the last look.
+	private static readonly Dictionary<ulong, (DateTime At, float Left)> _landed = [];
+	private static readonly List<(ulong Id, float Left)> _judged = [];
+	private static bool _stoppedInFight, _failedOnFloor, _stoppedOnFloor;
+	private static string? _stopTraced;
+
 	/// <summary>The sleeping enemies of this frame's list build, kept out of the targets (G4) and renewed (G5).</summary>
 	internal static List<IBattleChara> Sleepers { get; set; } = [];
 
@@ -40,6 +46,12 @@ internal static class DeepDungeonCrowd
 		if (!Enabled || Player.Object is not { } player)
 		{
 			return;
+		}
+
+		if (!DataCenter.InCombat)
+		{
+			_stoppedInFight = false;
+			_landed.Clear();
 		}
 
 		_ = _party.Add(player.GameObjectId);
@@ -117,7 +129,93 @@ internal static class DeepDungeonCrowd
 
 		_pendingId = 0;
 		_chosenTraced = 0;
+		_landed[enemy.GameObjectId] = (DateTime.Now, enemy.StatusTime(false, StatusID.Sleep));
 		DefenseTrace.Line($"deep dungeon: sleep landed on {enemy.Name.TextValue} (kind {enemy.BaseId})");
+	}
+
+	/// <summary>
+	/// Concept 23, "Selbstkontrolle des Schlafs" (G7, A991): each enemy a sleep of RSR's landed on, judged once its sleep
+	/// ends - after the lists are built, from <paramref name="hostiles"/>, the targets of this frame.
+	/// Woken with sleep left while another awake enemy attacks the party, it did not hold: no sleep for the rest of the
+	/// fight, and after the second on the floor none there. A sleeper that wakes when no other is left, or whose sleep ran
+	/// out, is no failure.
+	/// </summary>
+	internal static void JudgeSleeps(List<IBattleChara> hostiles)
+	{
+		if (_landed.Count == 0)
+		{
+			return;
+		}
+
+		var awakeAttackers = 0;
+		foreach (var hostile in hostiles)
+		{
+			if (hostile != null && !hostile.IsDead && AttacksParty(hostile) && !hostile.HasStatus(false, StatusID.Sleep))
+			{
+				awakeAttackers++;
+			}
+		}
+
+		_judged.Clear();
+		foreach (var (id, (at, left)) in _landed)
+		{
+			if (Svc.Objects.SearchById(id) is not IBattleChara enemy || enemy.IsDead)
+			{
+				_judged.Add((id, -1f));
+				continue;
+			}
+
+			var now = enemy.StatusTime(false, StatusID.Sleep);
+			_judged.Add((id, now > 0f ? now : 0f));
+			if (now > 0f)
+			{
+				continue;
+			}
+
+			var held = (float)(DateTime.Now - at).TotalSeconds;
+			var others = awakeAttackers - (AttacksParty(enemy) ? 1 : 0);
+			if (left <= AnimationLockTweak.MeanFrameTime || others <= 0)
+			{
+				continue;
+			}
+
+			var second = _failedOnFloor;
+			_failedOnFloor = true;
+			_stoppedInFight = true;
+			_stoppedOnFloor |= second;
+			DefenseTrace.Line($"deep dungeon: sleep broken on {enemy.Name.TextValue} (kind {enemy.BaseId}) after {held:F1} s, "
+				+ $"{others} awake attacker(s) left - " + (second ? "no sleep on this floor, the second time" : "no sleep for the rest of this fight"));
+		}
+
+		foreach (var (id, left) in _judged)
+		{
+			if (left <= 0f)
+			{
+				_ = _landed.Remove(id);
+			}
+			else
+			{
+				_landed[id] = (_landed[id].At, left);
+			}
+		}
+	}
+
+	/// <summary>Whether a broken sleep stopped the rule for this fight or this floor; <paramref name="why"/> says which.</summary>
+	internal static bool SleepStopped(out string why)
+	{
+		NewFloor();
+		why = _stoppedOnFloor ? "two sleeps broken on this floor" : _stoppedInFight ? "a sleep broken in this fight" : string.Empty;
+		if (why.Length > 0 && _stopTraced != why)
+		{
+			_stopTraced = why;
+			DefenseTrace.Line($"deep dungeon: no sleep now - {why}");
+		}
+		else if (why.Length == 0)
+		{
+			_stopTraced = null;
+		}
+
+		return why.Length > 0;
 	}
 
 	/// <summary>The rule chose <paramref name="sleep"/> for <paramref name="enemy"/>; traced once per enemy chosen in a row.</summary>
@@ -182,6 +280,7 @@ internal static class DeepDungeonCrowd
 			_territory = territory;
 			_keptOutTraced.Clear();
 			_waitTraced.Clear();
+			_failedOnFloor = _stoppedOnFloor = false;
 		}
 	}
 

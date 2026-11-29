@@ -19,5 +19,19 @@
   "kind": "absent",
   "situation": "crucible window XBM\\w+ Post(Setup|Refresh): ",
   "match": "crucible window XBM\\w+ Post(Setup|Refresh): .*[0-9]+ Undefined"
+ },
+ {
+  "id": "deep-dungeon-sleep-broken-line-form",
+  "archive": "A991",
+  "kind": "each",
+  "situation": "deep dungeon: sleep broken on ",
+  "match": "deep dungeon: sleep broken on .+ \\(kind [0-9]+\\) after [0-9]+[,.][0-9] s, [0-9]+ awake attacker\\(s\\) left - no sleep (for the rest of this fight|on this floor, the second time)$"
+ },
+ {
+  "id": "deep-dungeon-sleep-stops",
+  "archive": "A991",
+  "kind": "present",
+  "situation": "deep dungeon: sleep broken on ",
+  "match": "deep dungeon: no sleep now - (a sleep broken in this fight|two sleeps broken on this floor)"
  }
 ]
