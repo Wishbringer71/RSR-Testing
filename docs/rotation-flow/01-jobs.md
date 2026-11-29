@@ -1447,7 +1447,9 @@ wenn das buch auf ist, und deaktivieren, wenn es geschlossen wurde"; A488):
 - *Was, je Zeile mit Uhrzeit, Kampfstatus und den drei Hornplätzen (Nummer im Buch und Begleiter):*
   - jedes Ereignis, das ein Agent empfängt (Agent, Art, alle Werte) – das ist der Rückruf, den ein Klick im Buch oder
     im Menü auslöst;
-  - jedes Klickereignis an Bestienbuch und Kontextmenü (Ereignisart, Parameter);
+  - jedes Klickereignis an Bestienbuch und Kontextmenü (Ereignisart, Parameter), ohne das Überfahren mit dem Zeiger
+    (A989: 8.622 der 17.257 Zeilen seines Abschnitts vom 28.11.2026 um 03:09 waren MouseOver und MouseOut; dieselbe
+    Auswahl wie bei der Crucible-Fensterspur);
   - jedes Kontextmenü, das aufgeht oder sich erneuert, mit allen Werten, also den Einträgen im Wortlaut des Clients;
   - jede Änderung der Hornplätze, sobald der Server sie bestätigt, und jeder Wechsel des Kampfstatus;
   - jeder Aufruf von `GameMain.ExecuteCommand` (Befehl, vier Werte, Ergebnis), auf den der Client einen Klick abbildet

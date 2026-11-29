@@ -5,5 +5,19 @@
   "kind": "absent",
   "situation": "trace started",
   "match": "exception: FieldAccessException in RotationSolver\\.Updaters\\.ActionQueueManager\\.UseActionDetour"
+ },
+ {
+  "id": "move-forecast-no-date-overflow",
+  "archive": "A989",
+  "kind": "absent",
+  "situation": "combat started",
+  "match": "exception: ArgumentOutOfRangeException in RotationSolver\\.Engine\\.Helpers\\.MoveForecast\\.Observe"
+ },
+ {
+  "id": "crucible-window-without-undefined",
+  "archive": "A989",
+  "kind": "absent",
+  "situation": "crucible window XBM\\w+ Post(Setup|Refresh): ",
+  "match": "crucible window XBM\\w+ Post(Setup|Refresh): .*[0-9]+ Undefined"
  }
 ]

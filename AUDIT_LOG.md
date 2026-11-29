@@ -28733,6 +28733,55 @@ Die übrigen Fehler gehören anderen Plugins (Rich Presence, GatherBuddy, WhosTa
 `evaluate_predictions.py` liest; Urteil beim nächsten Upload von Hand.
 *Prüfgrad:* statisch am Protokoll und am Code, Compile, Prüfskripte; Laufzeitbeobachtung offen.
 
+### A989 · Upload 29.11.2026 (Trace.7z): Überlauf in der Bewegungsvorhersage, Spur zu neun Zehnteln leere Fensterwerte, Verhängnis (29.11.2026)
+
+*Inhalt:* `DefenseTrace.log` (21,4 MB, 11.577 Zeilen) und `BestiaryTrace.log` (5,6 MB). Neu seit A973: drei Sitzungen auf
+Build 9f88d4c98 – 28.11. 00:02–03:24 (Beastmaster im Crucible, Brett 1 und 2, danach Dunkelritter), 28.11. 10:53–13:10
+(Weißmagier in Dohn Mheg, 10 Kämpfe), 29.11. 09:42–11:12 (Weise im Sternengrab, 10 Kämpfe). Ohne Frage dazu.
+Umfang: 3 von 3 neuen Sitzungen, alle Zeilenarten gezählt (556 Arten), 76 von 76 Vorhersagen ausgewertet; die
+gelernten Tabellen lagen nicht bei.
+*Befund 1 – Ausnahme in `MoveForecast.Observe` (28.11. 00:23:23, Brett 1):* `ArgumentOutOfRangeException` aus
+`DateTime.AddSeconds`. Ursache am Quelltext von BossModReborn (d73435e, `IPCProvider`, `AIHints.AddForbiddenZone`): Die
+Restzeit einer Fläche ist `activation - DateTime.Now`. Eine Fläche ohne Zeitangabe trägt `DateTime.MinValue`
+(Vorgabewert, „schon aktiv“), eine dauerhafte `DateTime.MaxValue` (83 Aufrufe in den Modulen, darunter
+`SirenPiece` auf dem dritten Brett). `now.AddSeconds` mit rund −6,4·10¹⁰ s oder +2,5·10¹¹ s fällt aus dem Bereich, den
+eine Uhrzeit fasst. Welcher der beiden Fälle warf, zeigt die Spur nicht. Folge im Kampf: In dem Bild entfielen der Rest der
+Messung und das Ende der Gehphase; der Zauberbeginn las `_mustLeaveIn` schon vorher und blieb unberührt. *Behoben:* Eine
+Probe nimmt nur eine Landung, die vor ihm liegt und unter dem Rest bis `DateTime.MaxValue` bleibt (ein Gleitkommaschritt
+darunter, damit BossMods eigene Lesung desselben Werts nicht durchgeht); dauerhafte und aktive Flächen sind kein Vorlauf,
+an dem er losgehen könnte. Ob ein Zauber beginnt, entscheiden sie wie bisher. *Klasse:* alle `AddSeconds` und
+`TimeSpan.From…` mit einem veränderlichen Wert gesucht (44 und 32 Stellen). Werte aus BossMod gehen sonst nur über
+geprüfte Wege (Raidwide: `<= 0 or float.MaxValue`; Ausfallzeit: `float.MaxValue` ausgeschlossen, Ende nach Beginn). Eine
+weitere Stelle rechnete vor ihrer Prüfung: `ActionPenaltyWatch.NoteHold` bildete `DateTime.Now.AddSeconds(float.MaxValue)`,
+bevor es „keine Landung“ ausschloss. Seine Aufrufer rufen es nur nach `WouldMeetLanding`, deshalb trat es nicht auf. Die
+Reihenfolge ist jetzt umgekehrt. Konzept 03, „Zauberbeginn vor dem eigenen Gehen“.
+*Befund 2 – Spurgröße:* 350 Zeilen „crucible window …“ trugen 19,45 der 21,4 MB. Die Brettwahl `XBMStageDetailList` hält
+40.059 Werte, davon 40.056 ohne Typ. *Behoben:* `BestiaryTrace.Values` lässt Werte ohne Typ aus; jeder übrige behält
+seine Nummer, und am Ende steht ihre Zahl. Die Leser der Werte (Rangfolge, Ausrüstung) lesen das Feld selbst, nicht die
+Zeile; die Vorhersagen zu Fensterzeilen lesen nur deren Kopf. In `BestiaryTrace.log` waren 8.622 der 17.257 Zeilen des
+Abschnitts von 03:09 MouseOver und MouseOut. Die Crucible-Fensterspur ließ sie schon aus; jetzt tun es beide über
+dieselbe Prüfung (`BestiaryTrace.PointerOnly`). Konzepte 21 (K15) und 01 („Aufzeichnung des Bestienbuchs“).
+*Befund 3 – zwei Tode durch Verhängnis (Brett 2, Kampf 8, Taurus):* Tödlicher Strahl 01:58:37,96 → Tod 01:59:04,43 und
+02:00:46,41 → Tod 02:01:12. Beide Male lagen 25 s dazwischen und kein Treffer über 12 %; um 01:58:00 und 02:00:08 kam es
+auch und wurde geheilt. Die Mechanik ist bekannt (A683, Konzept 21). Soulreaper's Armor war im Laden um 01:56:52 nicht
+im Angebot. Ob BossMods KI lief, zeigt die Spur nicht, und das Dalamud-Protokoll aus A988 deckt die Nacht nicht ab.
+→ TODO, offene Arbeit, mit Vorrang des Beastmasters im Crucible.
+*Übrige Zeilen:* „dynamic rotation: … refused by the game without a reason“ 204 und „request without an answer“ 521 wie in
+A957 eingeordnet (Zeitpunkt, kein Befund). „single defence open, nothing chosen“ 646, allein im Crucible ohne Heiler:
+Grund steht je Zeile. „area display: Splatoon is not connected“ in allen drei Sitzungen: Splatoon lud nicht (A988,
+„Loading process ended with error“). In den Sitzungen 2 und 3 spielte RSR nicht (2 bzw. 1 Zeile der Rotation gegen 1.405
+in Sitzung 1); er spielte die Heiler selbst.
+*Vorhersagen (`evaluate_predictions.py`, Build 9f88d4c98):* beobachtet unter anderem `hook-no-fault`,
+`result-ranks-read`, `team-true-ranks`, `gear-held-traced`, `crucible-start-board`, `move-forecast-learns`,
+`bst-chain-carried`, `horn-stretch-line-form`, `gcd-ordinary-spell-speed`, `own-speed-at-combat-start`. Widerlegt:
+`exception-none` in Sitzung 1, durch Befund 1. `burst-held-traced` in den Sitzungen 2 und 3 ist in der Form widerlegt,
+nicht im Code: BurstWatch zählt nur, solange RSR spielt, und RSR spielte dort nicht. `riches-weighed` ebenso: Die Zeile
+fällt nur, wenn er den Weg trägt, und hier waren es 440 % gegen 100 %. `area-display-connected`: Splatoon fehlte.
+`bst-horn-waits-for-lock`, `bst-axe-waits-for-tp`, `burstwatch-no-general-actions` wie in A973 erklärt.
+*Vorhersage:* `predictions/2026-11-29.json`: keine `ArgumentOutOfRangeException` in `MoveForecast.Observe`; keine
+Fensterzeile mit einem Wert „Undefined“ (das Muster trifft die alte Spur 126-mal).
+*Prüfgrad:* statisch an Spur und Quelltext von BossModReborn, Compile, Prüfskripte; Laufzeitbeobachtung offen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

@@ -32,6 +32,15 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 ## Offene Arbeit
 
+### Crucible, Brett 2: Verhängnis des Taurus lief zweimal ab, beide Male der Tod · N
+*Im Kampf:* Am 28.11.2026 brachte Tödlicher Strahl (48143) im Kampf 8 des zweiten Bretts zweimal Verhängnis (5421), und
+25 s später war er tot (01:58:37 → 01:59:04, 02:00:46 → 02:01:12). Zweimal davor im selben Kampf wurde es geheilt. Geheilt
+wird es nur auf den Kacheln um die Mitte; BossMod gibt dafür nur Zielzonen für seine KI (`TaurusPiece.Doom`, Stand
+d73435e). RSR bewegt nicht, und Soulreaper's Armor war im Laden davor nicht im Angebot. *Ort:* Konzept 21, „Verhängnis
+des Taurus“; der Schritt für Positionals (Konzept 02) ist ein bestehender Weg, über den RSR bewegt. *Nächster Schritt:*
+Grundlagen und Optionen im Loop (Schritt zur Kachel, Warnung, Ladenwahl, Nullvariante), mit der einen unabhängigen
+Prüfung, weil die Regel bewegt. Vorrang: Beastmaster im Crucible (A989).
+
 ## Technische Schuld
 
 Ohne Wirkung im Kampf oder bewusst eingegangen; je Kosten und Auflösungsbedingung.

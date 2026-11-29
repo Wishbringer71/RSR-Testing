@@ -211,9 +211,17 @@ internal static class BestiaryTrace
 		Line($"agent {args.AgentId} event kind {receive.EventKind}: {Values((AtkValue*)receive.AtkValues, receive.ValueCount)}");
 	}
 
+	/// <summary>
+	/// The pointer moving over a window, not a click or an input: it sends events of its own every frame (A989: half of his
+	/// Bestiary section of 28.11.2026 was MouseOver and MouseOut).
+	/// </summary>
+	internal static bool PointerOnly(AtkEventType type)
+		=> type is AtkEventType.MouseOver or AtkEventType.MouseOut or AtkEventType.MouseMove or AtkEventType.MouseWheel
+			or AtkEventType.FocusStart or AtkEventType.FocusStop or AtkEventType.ListItemRollOver or AtkEventType.ListItemRollOut;
+
 	private static void OnAddonClick(AddonEvent type, AddonArgs args)
 	{
-		if (args is AddonReceiveEventArgs click)
+		if (args is AddonReceiveEventArgs click && !PointerOnly((AtkEventType)click.AtkEventType))
 		{
 			Line($"click {args.AddonName}: {click.AtkEventType} param {click.EventParam}");
 		}
@@ -281,14 +289,16 @@ internal static class BestiaryTrace
 		// what the game maps; read directly, that closed the game on 14.11.2026 although the texts were already read safely
 		// (A764). The line ends at the first value that cannot be read or carries a type the game does not know, so a wrong
 		// count writes no endless line.
+		// A989: a value without a type is left out, each other one keeps its number, and the end says how many were left
+		// out - the board choice holds 40,059 values with three typed, and its lines were nine tenths of his trace.
 		var text = new StringBuilder();
 		var size = sizeof(AtkValue);
+		var undefined = 0;
 		for (var i = 0; i < count; i++)
 		{
-			text.Append(i == 0 ? string.Empty : " | ").Append(i).Append(' ');
 			if (!Dalamud.SafeMemory.ReadBytes((nint)(values + i), size, out var raw))
 			{
-				return text.Append("unreadable").ToString();
+				return Separate(text).Append(i).Append(" unreadable").Append(UndefinedNote(undefined)).ToString();
 			}
 
 			AtkValue value;
@@ -297,9 +307,16 @@ internal static class BestiaryTrace
 				value = *(AtkValue*)copy;
 			}
 
+			if (value.Type == AtkValueType.Undefined)
+			{
+				undefined++;
+				continue;
+			}
+
+			_ = Separate(text).Append(i).Append(' ');
 			if (!Enum.IsDefined(value.Type))
 			{
-				return text.Append("type ").Append((int)value.Type).Append(", not one the game knows").ToString();
+				return text.Append("type ").Append((int)value.Type).Append(", not one the game knows").Append(UndefinedNote(undefined)).ToString();
 			}
 
 			_ = value.Type switch
@@ -317,8 +334,12 @@ internal static class BestiaryTrace
 			};
 		}
 
-		return text.ToString();
+		return text.Append(UndefinedNote(undefined)).ToString();
 	}
+
+	private static StringBuilder Separate(StringBuilder text) => text.Length == 0 ? text : text.Append(" | ");
+
+	private static string UndefinedNote(int undefined) => undefined == 0 ? string.Empty : $" ({undefined} without a type left out)";
 
 	/// <summary>
 	/// The text a window value points to, read through Dalamud's <see cref="Dalamud.SafeMemory"/> one page at a time up to

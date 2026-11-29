@@ -1266,7 +1266,9 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
       liest RSR über Dalamuds `SafeMemory`: jeden Wert des Fensters einzeln, einen Text darunter Seite für Seite bis zum
       Nullbyte. Ein unlesbarer Wert oder Text steht als „unreadable“ in der Zeile. Bei einem unlesbaren Wert oder einem
       Typ, den das Spiel nicht kennt (`AtkValueType`), endet die Zeile dort; so erzeugt eine falsche Anzahl keine
-      endlose Zeile. Bis A764 las RSR den Text ungeprüft, bis A787 das Feld der Werte. Beides brachte das Spiel zum
+      endlose Zeile. Werte ohne Typ (`Undefined`) schreibt die Zeile nicht; jeder übrige trägt seine Nummer, und am Ende
+      steht, wie viele ohne Typ waren (A989). Grund: Die Brettwahl (`XBMStageDetailList`) hält 40.059 Werte, davon drei mit
+      Typ; ihre Zeilen machten 19,5 der 21,4 MB seiner Spur vom 28. und 29.11.2026 aus. Bis A764 las RSR den Text ungeprüft, bis A787 das Feld der Werte. Beides brachte das Spiel zum
       Absturz, denn .NET kann eine `AccessViolationException` nicht abfangen: am 13.11.2026 um 18:50 an einem Text, am
       14.11.2026 um 11:21 beim Aufbau eines Crucible-Fensters nach „XBMPetParty“, auf Stand 57f3f5455 mit dem Fix aus
       A764. Welcher Wert den zweiten Absturz auslöste, zeigt der Bericht nicht.
