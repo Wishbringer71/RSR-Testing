@@ -28660,7 +28660,11 @@ schreibt `git -C` in das fremde Repository, ohne nicht). `run_ci_checks.py` 69 v
 allein jedes neue Skript. Ausgeliefert, und nichts ändert sich? Ein Skript, das Repositories anders anlegt als mit
 `init` oder `clone` (eine Bibliothek statt der Kommandozeile), entginge der Suche; das Gate bereinigt seine Umgebung
 trotzdem. *Der Push von main* läuft mit den Hooks des Arbeitsbaums, aus dem er startet; aus `wt-main` wären das bis zum
-nächsten Merge die alten. Er geht deshalb mit den Hooks dieses Branchs (`-c core.hooksPath=<Branch>/.githooks`).
+nächsten Merge die alten. Versucht mit den Hooks dieses Branchs (`git -c core.hooksPath=…`): abgewiesen, ohne Schaden –
+`-c` geht als `GIT_CONFIG_PARAMETERS` an jeden Kindprozess (eine Konfigurationsvariable, die `gitenv` bewusst lässt),
+und die Temp-Repositories der Selbsttests bekamen den Pre-Commit-Hook, der ihre Testidentität abwies. Gepusht aus dem
+Hauptverzeichnis (`wt-main` entfernt, main ausgecheckt, danach zurück): `GIT_DIR` ist dort relativ; 636b14651..484703adc,
+Gate grün, Konfiguration und Refs danach unverändert. *Regel daraus:* main nie mit `git -c` an einem Hook vorbei pushen.
 *Zum Klassifikator:* Die zwei Ablehnungen des Push von main am 27.11.2026 kamen vom Klassifikator der Sitzung (A982);
 heute ließ er `git push origin main` durch. Ihn kann ich nicht einstellen.
 *Prüfgrad:* Prüfskripte, Selbsttest gegen ein Opferrepository; der nächste Push von main ist der Lauf im Ernstfall.
