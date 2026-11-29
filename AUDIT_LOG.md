@@ -28859,6 +28859,25 @@ zählt er nicht als bekämpft – Preis im Konzept. Ausgeliefert, und nichts än
 *Vorhersage:* `deep-dungeon-sleep-lands` – nach einem „sleep chosen“ in einer Sitzung ein „sleep landed“.
 *Prüfgrad:* statisch am Code und an der Spur, Compile, Prüfskripte; Laufzeitbeobachtung offen.
 
+### A993 · Upload 29.11.2026 (fflogsarchive, RotationSolver): allgemeine Auswertung (29.11.2026)
+
+*Inhalt:* drei ACT-Mitschnitte (26.11., 27.11., 29.11.2026), `DefenseTrace.log` (33,6 MB, Sitzungen 22.11. bis 29.11.,
+Builds 186ac7db6, a37670d34, f2000fec4, 515726876) und die gelernten Tabellen. Seine Frage dazu (Schlaf in den Gewölben):
+A991, A992. Umfang: 3 von 3 Mitschnitten auf Tode seiner Figuren, die Spur ab 26.11. auf Ausnahmen und Tode, 54 von 54
+Tabellen gezählt; die Sitzungen bis 25.11. wertete A973 aus.
+*Tode:* 27.11. 16:59:21, Bismarck (Grenzenloses Blau, extrem): Schaumschlag traf 7 Ziele mit 934 % der maximalen LP, eine
+Mechanik, keine Heilfrage. 27.11. 17:50:38, Stadt der Tränen: drei Figuren starben zugleich; auf ihm lag ab 17:50:01
+„Gefesselt“ (Verfilzung, Dauer 9999), und das Spiel nahm 9,5 s keine Aktion („gcd idle … BasicCheck:GameStatus“). Am
+26.11. starb er nicht. *Ausnahmen:* zweimal `FieldAccessException` aus NoSillyReborn, über `ActionQueueManager.UseActionDetour`
+und über `BaseAction.Use` (26.11. 20:54:51); der Filter aus A987 deckt beide Wege, weil die Rahmen von NoSillyReborn vor
+RSRs erstem Rahmen liegen.
+*Vorhersagen (Build 515726876):* beobachtet unter anderem `deep-dungeon-sleep` (A834), `move-forecast-learns`,
+`burst-held-traced`, `group-burst-line-form`, `critical-heal-gcd-line-form`, `area-display-connected`. Widerlegt:
+`exception-none` (die Ausnahme von NoSillyReborn, A987).
+*Gelernte Tabellen:* gewachsen, wo gespielt wurde (Flächen 421 → 446, Tankbuster 129 → 141, Treffer-Serien 73 → 85,
+schlafresistente Arten 23 → 28 auf Pilgers Pfad); die Crucible-Tabellen unverändert – diese Installation lief nicht im
+Crucible.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
