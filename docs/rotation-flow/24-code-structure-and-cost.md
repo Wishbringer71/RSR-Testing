@@ -383,7 +383,14 @@ war für ihn und mich unsichtbar. *Gewählt:* `ExceptionTrace` meldet jede .NET-
 eine, die später abgefangen wird –, beim ersten Mal je Stelle und Sitzung: im `DefenseTrace.log` („exception: <Typ> in
 <Methode> …"), das er hochlädt, und mit Stapel als Fehler im Dalamud-Protokoll, das jede Stufe zeigt. Mittel ist .NETs
 `AppDomain.FirstChanceException`; ob die Ausnahme RSR betrifft, sagt der Stapel des werfenden Threads (der erste Rahmen
-aus RSRs Assembly). *Optionen:* (0) Nullvariante – Ursachen bleiben unsichtbar. (1) Jede der 154 Fangstellen umbauen –
+aus RSRs Assembly). *Nicht RSRs Ausnahme* ist eine, deren Stapel zwischen Wurfstelle und erstem RSR-Rahmen den Rahmen
+eines anderen Plugins trägt (A987). Dalamud lädt jedes Plugin in einen eigenen `AssemblyLoadContext`, Geteiltes
+(Dalamud, FFXIVClientStructs) in den Standardkontext (Dalamud d0e9348, `PluginLoader`, `ManagedLoadContext`). Ein
+Rahmen aus einem Kontext, der weder RSRs noch der Standardkontext ist, gehört einem fremden Plugin – samt dessen
+eigener ECommons-Kopie. Fall (sein Protokoll, 29.11.2026): NoSillyReborn liegt in der Hook-Kette von `UseAction` hinter
+RSRs `ActionQueueManager.UseActionDetour`; sein `EzIPC.Init` setzte nachträglich ein `static readonly`-Feld
+(`FieldAccessException`), und RSR meldete das als eigenen Fehler. RSRs eigenes ECommons liegt in RSRs Kontext; eine
+Ausnahme dort, die RSR auslöst, bleibt gemeldet, ebenso eine in RSRs IPC-Anbietern, die ein fremdes Plugin ruft. *Optionen:* (0) Nullvariante – Ursachen bleiben unsichtbar. (1) Jede der 154 Fangstellen umbauen –
 Merge-Logistik in Upstreams Dateien, und eine neue Fangstelle fällt wieder heraus. (2) Gewählt: eine Stelle für alle,
 auch künftige. *Kosten:* ein Stapel je geworfener Ausnahme im Prozess (alle Plugins teilen ihn); Ausnahmen sind selten,
 eine je Bild wäre selbst ein Befund. *Sicherheit:* Der Melder fängt alles selbst ab und ruft sich nicht erneut auf (eine

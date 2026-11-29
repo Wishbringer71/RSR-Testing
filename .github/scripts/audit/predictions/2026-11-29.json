@@ -1,0 +1,9 @@
+[
+ {
+  "id": "foreign-plugin-exception-not-rsr",
+  "archive": "A987",
+  "kind": "absent",
+  "situation": "trace started",
+  "match": "exception: FieldAccessException in RotationSolver\\.Updaters\\.ActionQueueManager\\.UseActionDetour"
+ }
+]

@@ -28669,6 +28669,43 @@ Gate grün, Konfiguration und Refs danach unverändert. *Regel daraus:* main nie
 heute ließ er `git push origin main` durch. Ihn kann ich nicht einstellen.
 *Prüfgrad:* Prüfskripte, Selbsttest gegen ein Opferrepository; der nächste Push von main ist der Lauf im Ernstfall.
 
+### A987 · ExceptionTrace meldete die Ausnahme eines fremden Plugins als RSRs (29.11.2026)
+
+*Fehlerbild:* Er gab eine Fehlerzeile aus dem Dalamud-Log weiter: `[ExceptionTrace] System.FieldAccessException in
+RotationSolver.Updaters.ActionQueueManager.UseActionDetour (thrown in RuntimeFieldHandle.SetValue): Cannot set initonly
+static field 'AutorotationActive' after type 'NoSillyReborn.Integrations.IPC.RSR_IPCSubscriber' is initialized`.
+*Ursache, am Stapel der Meldung:* Von innen nach außen: `RuntimeFieldHandle.SetValue` ← `ECommons.EzIpcManager.EzIPC.Init`
+← `NoSillyReborn…RSR_IPCSubscriber.EnsureInitialized` ← `NoSillyReborn…ActionInterceptor.UseActionDetour` ← RSRs
+`ActionQueueManager.UseActionDetour` ← `ActionManagerEx.UseActionDetour` von BossModReborn. RSRs Hook auf UseAction ruft
+das Original, und das ist der Detour des nächsten Plugins. NoSillyReborn ruft `EzIPC.Init` erst beim ersten Gebrauch,
+auf einer Klasse mit `static readonly`-Feldern, die zu der Zeit schon initialisiert ist; die Laufzeit verweigert das
+Setzen per Reflexion. Der Fehler liegt in NoSillyReborn, nicht in RSR. RSR fängt ihn nicht und ändert nichts an seinem
+Ablauf. ExceptionTrace (A798) nahm den ersten Rahmen aus RSRs Assembly als Ort und übersah, dass weiter innen ein fremdes
+Plugin steht.
+*Klasse:* Jede Ausnahme eines Plugins, das hinter einem Hook von RSR läuft (UseAction, weitere Detours) oder von RSR
+über IPC gerufen wird, erschien als RSRs.
+*Optionen:* N nichts (er sucht beim nächsten Mal wieder in RSR); A fremde Namensräume aus einer Liste ausnehmen (veraltet
+mit jedem neuen Plugin); B nach Ladekontext unterscheiden: Dalamud lädt jedes Plugin in einen eigenen
+`AssemblyLoadContext` und das Geteilte (CoreLib, Dalamud, FFXIVClientStructs) in den Standardkontext (Dalamud d0e9348,
+PluginLoader); C nur Ausnahmen melden, deren Wurfstelle in RSR liegt (verlöre RSRs Fehler in CoreLib-Aufrufen,
+`thrown in …`). *Gewählt:* B. Liegt zwischen Wurfstelle und erstem RSR-Rahmen ein Rahmen aus einem Kontext, der weder
+RSRs noch der Standardkontext ist, ist es die Ausnahme dieses Plugins, samt dessen eigener ECommons-Kopie. RSRs
+ECommons und seine IPC-Anbieter liegen in RSRs Kontext und bleiben gemeldet.
+*Gebaut:* `ExceptionTrace.OnFirstChance` prüft den Kontext jedes Rahmens vor dem ersten RSR-Rahmen; Konzept 24,
+„Ursachen, nicht nur Symptome“, mit dem Kriterium.
+*Falsifikation:* Kein Defekt? Widerlegt: Die Meldung nennt RSR als Ort, der Wurf liegt in NoSillyReborn. Option falsch?
+Ein fremdes Plugin, das RSR über RSRs eigenes IPC ruft, steht außerhalb von RSRs ersten Rahmen und wird ohnehin nicht
+gemeldet. Ein RSR-Fehler, den ein fremder Rückruf auf RSRs Stapel auslöst, wirft in RSRs Rahmen und bleibt gemeldet.
+Ausgeliefert, und nichts ändert sich? Lädt eine Dalamud-Fassung Plugins in den Standardkontext, greift der Filter nicht,
+und die Meldung bleibt wie bisher: kein Verlust, nur die alte Fehlzuordnung. *Gegenstück:* ExceptionTrace wird nur in
+RSR geführt; in seinen anderen Repositories wird nicht gearbeitet.
+*Vorhersage:* `DefenseTrace.log` einer Sitzung mit installiertem NoSillyReborn hat keine Zeile `exception:
+FieldAccessException in RotationSolver.Updaters.ActionQueueManager.UseActionDetour` (maschinenlesbar in
+`predictions/2026-11-29.json`; die Spur zeigt nicht, ob NoSillyReborn lief, deshalb trägt eine Sitzung ohne es nichts
+zum Urteil bei). Im Dalamud-Log steht NoSillyReborns Fehler danach nur noch unter dessen eigenem Namen, wenn es ihn
+meldet.
+*Prüfgrad:* Compile, `run_ci_checks.py` 69 von 69, statisch am Stapel der Meldung; Laufzeitbeobachtung offen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
