@@ -21,6 +21,7 @@ the sync), and paths outside RotationSolver*/ or under bin/ and obj/.
 
 import re
 import subprocess
+import os
 import sys
 import tempfile
 from pathlib import Path
@@ -104,6 +105,10 @@ def decide(data, root):
 
 
 def self_test():
+    # A986: a self-test that builds repositories finds them from its paths, never through a hook's GIT_DIR.
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import gitenv
+    gitenv.scrub()
     failed = []
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)

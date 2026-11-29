@@ -546,6 +546,22 @@ unter 30 s; sie aufzublähen ist nicht die Ursache.
   - *Bedrohung:* Diese Umgebung ist ein Linux-Container, kein frischer Läufer. Ein Werkzeug, das hier liegt und dort
     fehlt, fiele erst beim nächsten GitHub-Lauf auf, spätestens vor dem Release. Auf `main` lässt das Gate
     `check_release_note` aus: Dort steht nach einem Release bis zum nächsten Merge der Text des vorigen.
+  - *Anforderung: Keine Prüfung, die das Gate startet, schreibt in das Repository, das gerade pusht* (A986). Git setzt
+    in einem Hook `GIT_DIR`: aus dem Hauptverzeichnis relativ (`.git`), aus einem verlinkten Arbeitsbaum absolut. Die
+    Selbsttests, die eigene Repositories anlegen (`concept_first.py`, `check_source_updates.py`, `check_sync_state.py`),
+    riefen `git -C <Temp>` mit dieser Umgebung auf. Aus dem Hauptverzeichnis zeigte der relative Pfad ins Temp-
+    Verzeichnis und schadete nicht; aus dem Arbeitsbaum `wt-main` des Upstream-Syncs schrieben sie am 29.11.2026 drei
+    Testcommits auf das lokale main („base“ löschte 841 Dateien aus dem Index), und der Push scheiterte an ihrer
+    Identität. *Schaden ohne Schutz:* ein Branch, der beim nächsten Push nur noch Testdateien trägt, sobald die
+    Identitätsprüfung die Testidentität einmal zulässt; im harmlosen Fall wie hier ein verweigerter Push und ein
+    zerstörter lokaler Stand. *Gebaut:* `gitenv.py` entfernt die Variablen, die Git selbst als repository-gebunden
+    nennt (`git rev-parse --local-env-vars`), außer den Konfigurationsvariablen, die in dieser Sitzung den Proxy tragen;
+    das Gate startet jede Prüfung damit, und jeder Selbsttest, der ein Repository anlegt, ruft Git damit auf.
+    `gitenv.py --self-test` lässt jedes Prüfskript, das `git init` oder `git clone` aufruft, seinen Selbsttest mit `GIT_DIR` auf einem
+    Opferrepository laufen und verlangt, dass dessen Stand unberührt bleibt – auch für ein künftiges Skript, ohne Liste;
+    ein solches Skript ohne `--self-test` schlägt dort selbst an.
+    *Aufwand gegen Nutzen:* ein Modul, vier Aufrufstellen, ein CI-Schritt von wenigen Sekunden gegen einen Schaden an
+    seinen Branches.
 
 *Abwägung:*
 - (1) verliert die Gleichheit mit dem Release, das `publish.yaml` weiter auf Windows baut. *Bedrohung:* ein Fehler,

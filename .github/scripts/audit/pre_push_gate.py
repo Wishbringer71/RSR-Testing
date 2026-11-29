@@ -19,9 +19,13 @@ repositories, where nothing here applies.
     git push ... (from .githooks/pre-push, with git's lines on stdin)
     python3 .github/scripts/audit/pre_push_gate.py --self-test
 """
+import os
 import pathlib
 import subprocess
 import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import gitenv  # noqa: E402
 
 ZERO = '0' * 40
 
@@ -81,8 +85,10 @@ def self_test():
     assert touches_generator(found, lambda a: Result('RotationSolver.GameData/Program.cs\n'))
     assert not touches_generator(found, lambda a: Result('')), 'no change, no generator build'
     assert touches_generator(found, lambda a: Result('', 128)), 'an unknown range builds it'
+    assert 'GIT_DIR' not in gitenv.repository_free({'GIT_DIR': '/repo/.git', 'PATH': 'p'}), "the checks run without GIT_DIR"
     print('self-test ok: a push of HEAD from a clean tree passes; another commit, a modified, a staged or an '
-          'untracked file are refused; the generator builds when its files change, on a new branch or an unknown range')
+          'untracked file are refused; the generator builds when its files change, on a new branch or an unknown range; the '
+          'checks run without the hook\'s GIT_DIR')
 
 
 def main(argv):
@@ -112,9 +118,12 @@ def main(argv):
     steps.append([sys.executable, '.github/scripts/audit/check_plugin_zip.py', 'bin/Release/RotationSolver/latest.zip'])
     if touches_generator(found, git):
         steps.append(['bash', '.github/scripts/cloud_build.sh', '--generator'])
+    # Without the hook's GIT_DIR (A986): from a linked worktree it is absolute, and every self-test that builds its own
+    # repository with git -C wrote into the one pushing. The checks find the repository from root, where they run.
+    env = gitenv.repository_free()
     for step in steps:
         print(f'pre-push gate: {" ".join(step[1:] if step[0] == sys.executable else step)}', file=sys.stderr, flush=True)
-        if subprocess.run(step, cwd=root).returncode != 0:
+        if subprocess.run(step, cwd=root, env=env).returncode != 0:
             print(f'pre-push gate: refusing - {" ".join(step)} failed', file=sys.stderr)
             return 1
     print('pre-push gate: checks and build passed', file=sys.stderr)

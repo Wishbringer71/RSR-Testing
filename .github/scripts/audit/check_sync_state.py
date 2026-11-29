@@ -30,6 +30,7 @@ find; the failure this guards against belongs to a persistent working copy.
 Usage: python3 .github/scripts/audit/check_sync_state.py [--no-fetch]
 """
 import subprocess
+import os
 import sys
 
 
@@ -139,9 +140,12 @@ def self_test():
     The earlier self-test asked git whether it counts and whether it knows a shallow clone, which
     git always does; a broken verdict in this script would have passed it (A286, C2).
     """
+    # A986: a self-test that builds repositories finds them from its paths, never through a hook's GIT_DIR.
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import gitenv
+    gitenv.scrub()
     import contextlib
     import io
-    import os
     import tempfile
 
     def run(*args):
@@ -230,6 +234,8 @@ def self_test():
 
 def main():
     self_test()
+    if '--self-test' in sys.argv:
+        return 0
     return measure('--no-fetch' not in sys.argv)
 
 
