@@ -763,6 +763,13 @@ internal partial class Configs
 		PvEFilter = JobFilterType.Melee)]
 	private static readonly bool _moveIntoPositionals = true;
 
+	[ConditionBool, UI("Move to end a death counter through BossMod",
+		Description = "In a fight: while Doom or another counter that kills at zero runs on you, BossMod walks you to the "
+			+ "cure its module knows, such as a tile.\nNeeds BossMod; not while its AI walks you or another preset "
+			+ "is active. Adds the preset \"RSR Death Counter\".\nOff: you walk to the cure yourself.",
+		Parent = nameof(UseAbility))]
+	private static readonly bool _moveToEndDeathCounter = true;
+
 	[ConditionBool, UI("Use movement speed abilities out of combat in duties", Parent = nameof(UseAbility))]
 	private static readonly bool _autoSpeedOutOfCombat = true;
 

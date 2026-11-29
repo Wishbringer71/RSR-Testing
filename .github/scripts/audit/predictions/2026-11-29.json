@@ -33,5 +33,19 @@
   "kind": "present",
   "situation": "deep dungeon: sleep broken on ",
   "match": "deep dungeon: no sleep now - (a sleep broken in this fight|two sleeps broken on this floor)"
+ },
+ {
+  "id": "death-counter-move-line-form",
+  "archive": "A990",
+  "kind": "each",
+  "situation": "death counter move: .+ runs, ",
+  "match": "death counter move: .+ runs, [0-9]+[,.][0-9] s left - BossMod walks you$"
+ },
+ {
+  "id": "death-counter-move-outcome",
+  "archive": "A990",
+  "kind": "present",
+  "situation": "death counter move: .+ runs, [0-9]",
+  "match": "death counter move: .+ (ended after [0-9]+[,.][0-9] s, [0-9]+[,.][0-9] s left \\(cleansed\\)|ran out while BossMod walked you)"
  }
 ]

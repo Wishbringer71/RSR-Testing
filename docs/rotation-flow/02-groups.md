@@ -438,7 +438,10 @@ die Teile gilt N.
   mitdrehender Gegner einmal zunichtemacht. Das Fenster endet
   mit dem Druck dieses GCD oder wenn eine Bedingung fällt. Ein positionaler oGCD, der vor diesem GCD ansteht (Trick
   Attack), hält das Fenster zu, bis er gedrückt ist.
-- *Voraussetzungen:* BossMod läuft, seine KI navigiert nicht, keine andere Voreinstellung ist aktiv, und kein Blick
+- *Voraussetzungen:* BossMod läuft, seine KI ist in diesem Kampf nicht gegangen (seit A990: ab ihrem ersten Ziel bis
+  Kampfende, Konzept 03, „Tödlicher Zähler“ – bis dahin öffnete das Fenster in jeder Lücke zwischen zwei Zielen der KI
+  und schloss 20 bis 50 ms später, seine Spur vom 23.11.2026), keine andere Voreinstellung ist aktiv (die für einen
+  tödlichen Zähler nimmt Vorrang: Läuft einer, schließt das Fenster), und kein Blick
   steht an (Konzept 13, Blickwache: im Standardmodus dreht Gehen die Figur; ob BossMods Bewegung die Blickrichtung hält,
   ist unbelegt).
 - *Im Fenster:* RSR legt einmal je Sitzung die Voreinstellung „RSR Positionals“ an („Automatic movement“: Ziel

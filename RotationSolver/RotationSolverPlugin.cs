@@ -229,6 +229,7 @@ public sealed partial class RotationSolverPlugin : IAsyncDalamudPlugin
 		DataCenter.ResetAllRecords();
 		DataCenter.ResetHealMeasurements();
 		PositionalWatch.AreaChanged();
+		DeathCounterMove.AreaChanged();
 		PositionalMove.AreaChanged();
 		ArenaEdgeWatch.AreaChanged();
 		ActionTargetInfo.AreaChanged();
@@ -471,6 +472,7 @@ public sealed partial class RotationSolverPlugin : IAsyncDalamudPlugin
 		ActionManagerEx.DisposeInstance();
 		BMRPlanUpdater.Disable();
 		// A928: BossMod's movement preset does not stay on without RSR.
+		DeathCounterMove.Dispose();
 		PositionalMove.Dispose();
 		ActionContextMenu.Dispose();
 		BestiaryTrace.Disable();

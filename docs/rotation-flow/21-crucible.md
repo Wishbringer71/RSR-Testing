@@ -243,7 +243,9 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
   Geheilt wird es nur durch Stehen auf einer der vier Kacheln um die Mitte, die in vier Schritten zu je 2 s auflädt
   (BMR 27be422 `TaurusPiece.Doom`: „Cleanse Doom!", Zielzonen für die KI; Werkzeugquelle). Am 08.11.2026 kam es dreimal:
   zweimal geheilt oder mit dem Kampf beendet, einmal abgelaufen – um 19:01:12 standest du 0,5 s vor Ablauf auf der
-  Kachel, um 19:01:14 der Tod. RSR bewegt nicht. Seine Deckung ist Soulreaper's Armor („Doom Resistance +100%", XBMItem
+  Kachel, um 19:01:14 der Tod. Am 28.11.2026 lief es zweimal ab, beide Male der Tod (A989). Seit A990 führt BossMods
+  Bewegungsmodul ihn zur Kachel, solange das Verhängnis läuft (Konzept 03, „Tödlicher Zähler“); ohne BossMod oder mit
+  seiner KI wie bisher. Seine Deckung ist Soulreaper's Armor („Doom Resistance +100%", XBMItem
   29) aus Laden oder Schatz (K10, Regel 2); der Laden davor empfahl keine. Ob er sie anbot, zeigte die Spur nicht; seit
   A683 nennt die Ladenzeile jedes Angebot. Ob Beast Remedy Kit („Automatically cures the next status ailment") Verhängnis
   heilt, ist unbelegt; es zählt dafür nicht.

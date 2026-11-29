@@ -264,6 +264,39 @@ public static partial class StatusHelper
 		});
 	}
 
+	private static readonly System.Collections.Concurrent.ConcurrentDictionary<uint, bool> _deathCounter = new();
+
+	/// <summary>
+	/// Concept 03, "Tödlicher Zähler" (A990): a status whose English text says the counter kills when it reaches zero -
+	/// 22 rows of the sheet on 29.11.2026, Doom among them - that Esuna cannot end (<c>CanDispel</c>) and healing to full HP
+	/// does not end (RSR's healing takes those, <see cref="EndsWhenFullyHealed"/>): 14 rows.
+	/// </summary>
+	internal static bool IsDeathCounter(uint statusId)
+	{
+		return _deathCounter.GetOrAdd(statusId, static key =>
+		{
+			try
+			{
+				var sheet = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Status>(Dalamud.Game.ClientLanguage.English);
+				if (sheet == null || !sheet.TryGetRow(key, out var row))
+				{
+					return false;
+				}
+
+				var text = row.Description.ExtractText();
+				// Review A990: a counter Esuna ends goes to the healers' cleanse; walking for it would follow any goal zone of the
+				// module, the cure's or another mechanic's.
+				return text.Contains("death when", StringComparison.OrdinalIgnoreCase)
+					&& text.Contains("counter reaches zero", StringComparison.OrdinalIgnoreCase)
+					&& !row.CanDispel && !EndsWhenFullyHealed(key);
+			}
+			catch (Exception)
+			{
+				return false;
+			}
+		});
+	}
+
 	// A573: whether the character carries a status that ends only at full HP.
 	private static bool HasStatusEndedByFullHealing(IBattleChara character)
 	{
