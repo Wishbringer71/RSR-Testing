@@ -28622,6 +28622,49 @@ dem Branch liegt; auf dem Branch grün. ECommons, RebornMaterial, Dalamud unver�
 move: BossMod walks you …“ steht mindestens ein „… pressed …° inside its side, true north no - hit“.
 *Prüfgrad:* Compile, Prüfskripte; die IPC-Wirkung am Quelltext von ECommons und BossModReborn, nicht im Spiel.
 
+### A986 · Selbsttests schrieben aus dem Pre-Push-Gate in das pushende Repository (29.11.2026)
+
+*Fehlerbild:* Der Push von main aus dem Arbeitsbaum `wt-main` (Upstream-Sync, A985) scheiterte; das Gate meldete drei
+Commits mit den Identitäten `t@t` und `test@example.invalid`. Seine Reaktion: „dann ist der klassifikator scheisse“ –
+diesmal war es nicht der Klassifikator der Sitzung, der den Push durchließ, sondern das eigene Gate. Sein Auftrag:
+„ursache im loop prüfen. ich will den scheiss nicht jedes mal erleben“.
+*Ursache, gemessen:* Git setzt in einem Hook `GIT_DIR` – aus dem Hauptverzeichnis relativ (`.git`), aus einem
+verlinkten Arbeitsbaum absolut (`.git/worktrees/wt-main`). `pre_push_gate.py` startete die Prüfungen mit dieser
+Umgebung. Die Selbsttests von `concept_first.py` und `check_source_updates.py` (und die nicht erfassten von
+`check_sync_state.py`, `check_commit_identity.py`) legen eigene Repositories mit `git -C <Temp>` an; mit absolutem
+`GIT_DIR` gingen `init`, `config` und `commit` in das echte Repository. Folgen um 09:01:20: drei Testcommits auf dem
+lokalen main („base“ nahm 841 Dateien aus dem Index), in der gemeinsamen `.git/config` `core.bare = true` und die
+Identität `test <test@example.invalid>`. Aus dem Hauptverzeichnis zeigt der relative Pfad ins Temp-Verzeichnis; deshalb
+blieb es bis zum ersten Push aus einem verlinkten Arbeitsbaum unbemerkt. *Klasse:* `check_commit_identity.py` hatte
+dieselbe Gefahr schon gelöst (`clean_environment()`, mit derselben Begründung); die drei anderen nicht, und das Gate gab
+die Umgebung ungefiltert weiter.
+*Schaden beseitigt:* main lokal zurück auf 484703adc (Arbeitsbaum sauber, die Testcommits nicht gepusht), `core.bare`
+zurück auf `false`, Identität zurück auf Claude <noreply@anthropic.com>. Geprüft: Refs, Tags, Remotes und das HEAD-Log
+des Hauptverzeichnisses – sonst nichts verändert.
+*Optionen:* N nichts (der nächste Push aus einem Arbeitsbaum wiederholt es); A nur das Gate bereinigt die Umgebung –
+deckt jeden Weg über den Hook, nicht aber einen Selbsttest, der aus einem anderen Git-Kontext läuft (`git rebase
+--exec`, ein Alias mit `!`); B nur jeder Selbsttest bereinigt – deckt kein künftiges Skript; C keine verlinkten
+Arbeitsbäume mehr – verbietet ein legitimes Mittel und lässt die Ursache stehen; D A und B zusammen, dazu eine Prüfung,
+die jedes Skript mit `git init` oder `git clone` unter gesetztem `GIT_DIR` laufen lässt. *Gewählt:* D. Die Variablen
+nennt Git selbst (`git rev-parse --local-env-vars`); die Konfigurationsvariablen bleiben, weil sie in dieser Sitzung
+den Proxy tragen – alles `GIT_*` zu streichen wie `clean_environment()` hätte die Abrufe von `check_sync_state.py`
+gebrochen.
+*Gebaut:* `gitenv.py` (`repository_free`, `scrub`); das Gate startet jede Prüfung ohne die Variablen; die vier
+Selbsttests rufen `scrub()` vor ihrem ersten Git-Aufruf; `check_sync_state.py` und `check_commit_identity.py` haben
+jetzt `--self-test`; neuer CI-Schritt „Check that self-tests building repositories leave the pushing one alone“.
+Konzept 24, „Prüfen in dieser Umgebung statt auf GitHub“, mit der Anforderung.
+*Nachweis:* `gitenv.py --self-test` am Stand vor der Behebung: zwei Befunde (`concept_first.py`, `check_source_updates.py`
+schrieben in das Opferrepository); danach grün für alle vier, und die Gefahr selbst ist im Test belegt (mit `GIT_DIR`
+schreibt `git -C` in das fremde Repository, ohne nicht). `run_ci_checks.py` 69 von 69.
+*Falsifikation:* Kein Defekt? Widerlegt, gemessen. Option falsch? A allein ließe den Weg außerhalb des Hooks offen, B
+allein jedes neue Skript. Ausgeliefert, und nichts ändert sich? Ein Skript, das Repositories anders anlegt als mit
+`init` oder `clone` (eine Bibliothek statt der Kommandozeile), entginge der Suche; das Gate bereinigt seine Umgebung
+trotzdem. *Der Push von main* läuft mit den Hooks des Arbeitsbaums, aus dem er startet; aus `wt-main` wären das bis zum
+nächsten Merge die alten. Er geht deshalb mit den Hooks dieses Branchs (`-c core.hooksPath=<Branch>/.githooks`).
+*Zum Klassifikator:* Die zwei Ablehnungen des Push von main am 27.11.2026 kamen vom Klassifikator der Sitzung (A982);
+heute ließ er `git push origin main` durch. Ihn kann ich nicht einstellen.
+*Prüfgrad:* Prüfskripte, Selbsttest gegen ein Opferrepository; der nächste Push von main ist der Lauf im Ernstfall.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
