@@ -28589,6 +28589,39 @@ das Release trägt `latest.zip` (3.872.029 Bytes, gemessen über die Release-API
 Anhang stehen, weil diese Sitzung Releases nicht bearbeiten oder löschen darf.
 *Prüfgrad:* Workflow-Läufe und Release gemessen; das Paket selbst nicht im Spiel geladen.
 
+### A985 · Upstream 7.5.8.14 (5742dfc1f) gemergt: Laden der Rotationen, Positional-IPC (29.11.2026)
+
+*Sync:* vier Commits (6c9646f64 Logging, b515647b7 Laden und Positional-IPC, zwei Merges), fünf Dateien. In main lokal
+gemergt (648493ca2; Konflikte `RotationUpdater.ChangeRotation`, `RotationSolverPlugin.LoadAsync`), Fork-Version auf
+7.5.8.14 (484703adc; 7.5.8.13 ist cf9f6f9dc), main in den Branch (b2f6d78f3). Build grün, `run_ci_checks.py` auf main
+67 von 68 – rot nur `check_release_note.py`, weil main den Release-Text von 7.5.8.12+wsh2 trägt und die Übergabe auf
+dem Branch liegt; auf dem Branch grün. ECommons, RebornMaterial, Dalamud unverändert: keine Referenzprüfung.
+*Je Änderung:*
+- *Gescheiterte Rotationen werden alle 5 s erneut erzeugt* (`RetryFailedRotations`, `GetRotation(…, reportFailure)` mit
+  Warnung im Spiel). Im Kampf: Eine Rotation, deren Konstruktor beim Laden scheitert, steht nach höchstens 5 s bereit
+  statt bis zum Neuladen nie. Fork: `ExceptionTrace` schreibt die Ausnahme einmal je Stelle in die Spur (A798), die
+  Zeile „rotation … from …“ (A490) den Wechsel auf die nachgeholte Rotation; kein Fork-Gegenstück, nichts zu bauen.
+  Ein Job ohne gültige Rotation setzt jetzt `CurrentRotation` auf null, statt die alte zu behalten.
+- *`ChangeRotation`:* setzt die Rotation vor `OnTerritoryChanged` und fängt dessen Ausnahme; Fork-Spurzeile davor,
+  Warm-up (A739) danach.
+- *Laden ohne Abbruch-Token* (Rückbau aus c79f584a5, Upstreams „Fixed rotations not loading properly“): Fork-Startschritte
+  (A798, A739, Spuren) in Upstreams Form übernommen.
+- *Positional-IPC:* `EzIPC.Init` in `ActionUpdater` steht jetzt in einem statischen Konstruktor. Vorher lief es im
+  Feldinitialisierer vor den Initialisierern der Ereignisfelder (`= delegate { }`), die den von `Init` gesetzten
+  Auslöser überschrieben (ECommons a097352, `EzIPC.cs`, `AssignDelegateToField`). `NextGCDActionChanged`,
+  `NextActionChanged` und `DesiredPositionalChanged` erreichten deshalb nie einen Abonnenten. BossModReborn (d73435e,
+  `Framework/RSR.cs`) fragt RSRs Seite nur einmal beim Start und folgt sonst dem Ereignis; ihr Modul `GoToPositional`
+  nimmt mit „Follow RotationSolverReborn's desired positional“ (ab Werk an) diese Seite statt der Strategie. *Wirkung im
+  Kampf:* RSRs Schritt in die Seite (A928, „Move into positionals through BossMod“) bekam von BossMod die Seite seines
+  Starts statt der des GCD; ab jetzt dieselbe, die das Fenster setzt. Eine zweite Ursache seiner Meldung vom 20.11.2026
+  („es erfolgt keine bewegung“), die A948 nicht fand. *Klasse geprüft:* alle Felder mit `[EzIPC]` oder `[EzIPCEvent]` und
+  eigenem Initialisierer im Fork – nur diese drei; die Abonnenten (`BMR*_IPCSubscriber`, `Navmesh_IPCSubscriber`,
+  `Wrath_IPCSubscriber`) tragen keine Initialisierer an ihren Feldern. Konzept 02, „Wer sie liest“, B2a und „Im Fenster“
+  fortgeschrieben; Widerruf C240.
+*Vorhersage:* `positional-move-arrives` (A928) – in der ersten Spur eines Builds ab b2f6d78f3 mit einem Fenster „positional
+move: BossMod walks you …“ steht mindestens ein „… pressed …° inside its side, true north no - hit“.
+*Prüfgrad:* Compile, Prüfskripte; die IPC-Wirkung am Quelltext von ECommons und BossModReborn, nicht im Spiel.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
@@ -28983,3 +29016,4 @@ geben den Stand vom 14.10.2026 wieder.
 | C237 | A957 und TODO (21.11.2026), meine Aussage an ihn: Sternensturz und Wyrmodem fehlten, weil sie nur innerhalb „Only use damaging gap closers within this distance“ (0 y) gehen | Widerlegt am Mitschnitt: der Dragoon stand in allen elf Fenstern bei −1,09 y in der Trefferfläche; Ursache offen (A960) |
 | C238 | C237 und A960 (21.11.2026): Die Grenze für Sprungangriffe hielt Sternensturz nicht zurück, der Abstand sei ausgeschlossen (−1,09 y) | Widerlegt: gemessen war der Abstand zur Puppe, an der er stand; der Sprung wählte die Puppe mit den meisten HP, 6,66 oder 14,77 y entfernt, und dort lehnte die Grenze ab (A961) |
 | C239 | A957 (21.11.2026), Konzept 12: „bei schnellerem GCD läuft der Buff bei seiner Abklingzeit, und keiner geht verloren“ für den einzigen Beschwörer | Widerlegt für Kämpfe ohne Raidbuff eines anderen: der Buff fiel 17 bis 32 s vor Solar und in keine Demi-Phase (A974) | A974 |
+| C240 | Konzept 02 (4bcec2a82, 19.11.2026), B2a: „BossMods KI … folgt RSRs Seite schon (`FollowRSRDesiredPositional`)“; A948: Ursache der ausbleibenden Bewegung sei die Sperre „the target faces you“ | Widerlegt beziehungsweise unvollständig: Bis Upstream b515647b7 erreichte RSRs `DesiredPositionalChanged` BossModReborn nie (Feldinitialisierer überschrieb den IPC-Auslöser); BossMod kannte nur die Seite von seinem Start, und ihr Modul las sie statt der Strategie. Geprüft war nur, dass BossMod den Schalter hat, nicht dass der Wert ankommt (A985) |
