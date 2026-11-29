@@ -28705,6 +28705,33 @@ FieldAccessException in RotationSolver.Updaters.ActionQueueManager.UseActionDeto
 zum Urteil bei). Im Dalamud-Log steht NoSillyReborns Fehler danach nur noch unter dessen eigenem Namen, wenn es ihn
 meldet.
 *Prüfgrad:* Compile, `run_ci_checks.py` 69 von 69, statisch am Stapel der Meldung; Laufzeitbeobachtung offen.
+*Nachtrag aus A988:* Im selben Protokoll meldet NoSillyReborn den Fehler 1 ms später selbst („[EzIPC Subscriber] Failed
+to initialize subscriber for RSR_IPCSubscriber.AutorotationActive“, 29.11.2026 10:17:01.041, ebenso am 27.11.2026
+17:20:50); RSRs Zeile war eine reine Doppelung.
+
+### A988 · Upload 29.11.2026 (zwei Abstürze, Dalamud-Protokoll): Ursachen fremd; RSRs Fehlerzeilen beim Start (29.11.2026)
+
+*Inhalt:* zwei Archive, je ein Absturz (10:33:58 und 10:36:54, je Protokoll und Speicherabbild), dazu `dalamud.old.log`
+(6041 Zeilen, neun Sitzungen vom 20. bis 29.11.2026), `dalamud.boot.old.log`, `dalamud.injector.log`. Ohne Frage dazu.
+*Abstürze:* beide `AccessViolationException` im Spielthread, beide in `DailyDuty.Modules.JumboCactpot.LotteryWeeklyReceiveEvent`
+(`AtkValuePtr.get_ValueType`) beim Fenster des Jumbo-Kaktpots (Agent LotteryWeekly). Ausgelöst einmal durch Saucy, das
+im Ja/Nein-Fenster „Ja“ drückt (`Saucy.JumboCactpot.HandleYesno`), einmal durch ein `ECommons.Automation.Callback.Fire`
+in einem Listener auf `AddonSetup` (welches Plugin, nennt der Stapel nicht). Vorab warf dieselbe Zeile 112 von
+`JumboCactpot.cs` mehrfach eine `NullReferenceException` (10:33:49, 10:36:53), die Dalamud noch abfing. Kein RSR-Rahmen in
+beiden Stapeln. Ursache in DailyDuty, nicht in RSR; kein eigenes Repository, daher kein Issue von hier.
+*Übrige Fehler im Protokoll:* Ein einziger Eintrag mit RSRs Namen in allen Sitzungen (die NoSillyReborn-Doppelung, A987).
+Dazu in jeder der acht Sitzungen mit RSR „[CommandManager] Command /rotation not found“ und „Command /rsr not found“
+beim Start, von RSR selbst: `ChangeUITranslation` ruft `RSCommands.Disable()` vor dem ersten `Enable()` (wie in Upstream),
+und `Disable` entfernte die beiden Befehle ungeprüft. Folge im Spiel keine, aber zwei Fehlerzeilen bei jedem Start, die nach
+einem Defekt aussehen. *Behoben:* `Disable` entfernt die Befehle nur, wenn `Enable` sie angelegt hat (Konzept 24, „Kein
+Fehler ohne Fehler“). Ein Sprachwechsel entfernt und legt sie weiter neu an. BossModReborn und TextToTalk konnten am
+29.11.2026 um 10:10:56 nicht laden („Unable to find memory location to fit MemoryBuffer“ beim Anlegen eines Hooks, Dalamud
+und Reloaded.Hooks); in jener Sitzung lief RSR ohne BossMod, ab dem Neustart um 10:12 tritt der Fehler nicht wieder auf.
+Die übrigen Fehler gehören anderen Plugins (Rich Presence, GatherBuddy, WhosTalking, SomethingNeedDoing u. a.).
+*Vorhersage:* Im Dalamud-Protokoll einer Sitzung mit diesem Build steht beim Start weder „Command /rotation not found“ noch
+„Command /rsr not found“; `/rsr` funktioniert danach wie bisher. Das Dalamud-Protokoll ist keine Spur, die
+`evaluate_predictions.py` liest; Urteil beim nächsten Upload von Hand.
+*Prüfgrad:* statisch am Protokoll und am Code, Compile, Prüfskripte; Laufzeitbeobachtung offen.
 
 ## B · Commit-Register (Fork vs. `upstream/main`)
 

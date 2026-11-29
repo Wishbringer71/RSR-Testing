@@ -390,7 +390,11 @@ Rahmen aus einem Kontext, der weder RSRs noch der Standardkontext ist, gehört e
 eigener ECommons-Kopie. Fall (sein Protokoll, 29.11.2026): NoSillyReborn liegt in der Hook-Kette von `UseAction` hinter
 RSRs `ActionQueueManager.UseActionDetour`; sein `EzIPC.Init` setzte nachträglich ein `static readonly`-Feld
 (`FieldAccessException`), und RSR meldete das als eigenen Fehler. RSRs eigenes ECommons liegt in RSRs Kontext; eine
-Ausnahme dort, die RSR auslöst, bleibt gemeldet, ebenso eine in RSRs IPC-Anbietern, die ein fremdes Plugin ruft. *Optionen:* (0) Nullvariante – Ursachen bleiben unsichtbar. (1) Jede der 154 Fangstellen umbauen –
+Ausnahme dort, die RSR auslöst, bleibt gemeldet, ebenso eine in RSRs IPC-Anbietern, die ein fremdes Plugin ruft. *Kein Fehler ohne Fehler* (A988): Eine
+Fehlerzeile, die RSR schreiben lässt, obwohl nichts fehlt, ist dieselbe falsche Spur von der anderen Seite. Fall (sein
+Protokoll, 29.11.2026, in allen acht Sitzungen): Beim Start meldete Dalamud „Command /rotation not found“ und „Command
+/rsr not found“. `ChangeUITranslation` ruft `RSCommands.Disable()` vor dem ersten `Enable()`, und `Disable` entfernt die
+Befehle ungeprüft. Es entfernt sie jetzt nur, wenn `Enable` sie angelegt hat. *Optionen:* (0) Nullvariante – Ursachen bleiben unsichtbar. (1) Jede der 154 Fangstellen umbauen –
 Merge-Logistik in Upstreams Dateien, und eine neue Fangstelle fällt wieder heraus. (2) Gewählt: eine Stelle für alle,
 auch künftige. *Kosten:* ein Stapel je geworfener Ausnahme im Prozess (alle Plugins teilen ihn); Ausnahmen sind selten,
 eine je Bild wäre selbst ein Befund. *Sicherheit:* Der Melder fängt alles selbst ab und ruft sich nicht erneut auf (eine
