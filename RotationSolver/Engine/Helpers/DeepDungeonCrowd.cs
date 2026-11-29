@@ -25,6 +25,9 @@ internal static class DeepDungeonCrowd
 	private static bool _stoppedInFight, _failedOnFloor, _stoppedOnFloor;
 	private static string? _stopTraced;
 
+	// A992: the enemy the rule chose last for its sleep, until the sleep lands or the fight ends.
+	private static ulong _ruleAim;
+
 	/// <summary>The sleeping enemies of this frame's list build, kept out of the targets (G4) and renewed (G5).</summary>
 	internal static List<IBattleChara> Sleepers { get; set; } = [];
 
@@ -52,10 +55,13 @@ internal static class DeepDungeonCrowd
 		{
 			_stoppedInFight = false;
 			_landed.Clear();
+			_ruleAim = 0;
 		}
 
 		_ = _party.Add(player.GameObjectId);
-		if (player.TargetObjectId != 0)
+		// A992: not what RSR targeted for the sleep itself - before each press it targets the next action's target, and the
+		// chosen enemy counted as fought in the next frame, so the choice flipped every frame -, nor a sleeper of RSR's.
+		if (player.TargetObjectId != 0 && player.TargetObjectId != _ruleAim && !_landed.ContainsKey(player.TargetObjectId))
 		{
 			_ = _fought.Add(player.TargetObjectId);
 		}
@@ -129,6 +135,7 @@ internal static class DeepDungeonCrowd
 
 		_pendingId = 0;
 		_chosenTraced = 0;
+		_ruleAim = 0;
 		_landed[enemy.GameObjectId] = (DateTime.Now, enemy.StatusTime(false, StatusID.Sleep));
 		DefenseTrace.Line($"deep dungeon: sleep landed on {enemy.Name.TextValue} (kind {enemy.BaseId})");
 	}
@@ -221,6 +228,7 @@ internal static class DeepDungeonCrowd
 	/// <summary>The rule chose <paramref name="sleep"/> for <paramref name="enemy"/>; traced once per enemy chosen in a row.</summary>
 	internal static void NoteChosen(IBattleChara enemy, IBaseAction sleep, string why)
 	{
+		_ruleAim = enemy.GameObjectId;
 		if (enemy.GameObjectId == _chosenTraced)
 		{
 			return;

@@ -47,5 +47,12 @@
   "kind": "present",
   "situation": "death counter move: .+ runs, [0-9]",
   "match": "death counter move: .+ (ended after [0-9]+[,.][0-9] s, [0-9]+[,.][0-9] s left \\(cleansed\\)|ran out while BossMod walked you)"
+ },
+ {
+  "id": "deep-dungeon-sleep-lands",
+  "archive": "A992",
+  "kind": "present",
+  "situation": "deep dungeon: sleep chosen for ",
+  "match": "deep dungeon: sleep landed on "
  }
 ]

@@ -28840,6 +28840,25 @@ Spur mit Verhängnis auf Brett 2 steht nach „death counter move: Doom runs“ 
 *Prüfgrad:* statisch am Quelltext von BossModReborn, Compile, Prüfskripte, eine unabhängige Prüfung; Laufzeit unbelegt
 (auch für die Positional-Bewegung zeigt keine Spur ein Gehen).
 
+### A992 · Tiefe Gewölbe: Die Schlafwahl sprang je Bild, weil RSR den Gewählten selbst anvisierte (29.11.2026)
+
+*Fehlerbild (Spur 29.11.2026, Build 515726876, Pilgers Pfad, 10:59:11):* „sleep chosen“ im Wechsel für zwei Gegner, je
+Bild eine Zeile; 353 Wahlen, 24 begonnene Schlummer in 75 Minuten. Einmal weckte der eigene Auto-Angriff den Schläfer
+nach 1,0 s (ACT, A991). *Ursache am Code:* `RSCommands.DoAction` ruft in jedem Bild ohne Animationssperre
+`SwitchTargetForAction(nextAction)`, bevor der Druck gelingen muss; ist die nächste Aktion der Schlaf, wird ihr Ziel das
+Ziel des Spielers. `DeepDungeonCrowd.Update` zählte das Ziel des Spielers als bekämpft, also schied der Gewählte im
+nächsten Bild aus, der andere wurde gewählt und anvisiert, und so fort. Nach dem Landen blieb der Schläfer Ziel und
+damit „bekämpft“: Er stand in der Liste der Ziele, und der Auto-Angriff traf ihn. *Klasse:* Jede Regel, die das Ziel des
+Spielers als seine Entscheidung liest, während RSR es setzt. `IsFought` (Schlafwahl und gehaltene Schläfer) ist der Leser in den Gewölben;
+weitere Leser außerhalb sind nicht erhoben (unbelegt).
+*Gebaut:* Als Ziel des Spielers zählt nicht, was die Regel zuletzt für den Schlaf wählte (`_ruleAim`, bis der Schlaf
+landet oder der Kampf endet), und kein Gegner mit laufendem Schlaf von RSR (A991). Konzept 23, „Das Ziel des Schlafs“.
+*Falsifikation:* Kein Defekt? Widerlegt an der Spur. Option falsch? Visiert er von Hand genau den gewählten Gegner an,
+zählt er nicht als bekämpft – Preis im Konzept. Ausgeliefert, und nichts ändert sich? Mit Zielumschaltung von Hand
+(`IsManual`) setzt RSR kein Ziel, und es galt schon vorher richtig.
+*Vorhersage:* `deep-dungeon-sleep-lands` – nach einem „sleep chosen“ in einer Sitzung ein „sleep landed“.
+*Prüfgrad:* statisch am Code und an der Spur, Compile, Prüfskripte; Laufzeitbeobachtung offen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

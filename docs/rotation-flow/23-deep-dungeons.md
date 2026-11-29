@@ -279,7 +279,7 @@ und FATEs „gut, wenn alle Gegner in der Nähe schnell zusammen kommen".
   gezogen – genau der Zusatzgegner, den die Option vermeiden soll.
 - Schlaf: Ein Heiler oder Magier im Kampf in den Gewölben, dessen Gruppe mindestens zwei wache Gegner angreifen (ihr Ziel
   ist ein Gruppenmitglied, allein der Spieler; wie RSR die Gruppe zählt, `IsParty`), legt einen davon schlafen, der nicht bekämpft wird
-  (nicht das Ziel des Spielers, nicht das Ziel eines Tanks der Gruppe), nicht stirbt (`IsDying`), keinen Schaden über Zeit trägt (der
+  (nicht das Ziel des Spielers, nicht das Ziel eines Tanks der Gruppe; als Ziel des Spielers zählt nicht, was RSR selbst für den Schlaf anvisierte, unten „Das Ziel des Schlafs“), nicht stirbt (`IsDying`), keinen Schaden über Zeit trägt (der
   nächste Tick weckte ihn) und schlafen kann (`CanStillBeSlept`) – nicht, solange ein Gruppenmitglied in der kritischen
   Klasse ist (Heiler), und nicht unter Swiftcast (seine Regel: für die Wiederbelebung). Von mehreren schläft der mit den
   meisten LP zuerst – der Gegner, der am längsten gegen die Gruppe stünde; bei Gleichstand der mit der kleineren Id.
@@ -327,6 +327,15 @@ und FATEs „gut, wenn alle Gegner in der Nähe schnell zusammen kommen".
   wurde – von ihr oder von ihm –, bis sein Status erscheinen konnte (Wirkzeit plus ein GCD), damit der nächste GCD ihn
   nicht ein zweites Mal wählt. Ab dem Drücken, nicht ab der Wahl: sonst wählte der nächste Frame vor dem Drücken einen
   anderen Gegner.
+- *Das Ziel des Schlafs (A992):* RSR visiert vor jedem Druck das Ziel der nächsten Aktion an (`SwitchTargetForAction`, in
+  jedem Bild ohne Animationssperre, auch wenn der Druck noch nicht geht). Ist die nächste Aktion der Schlaf, wird der
+  gewählte Gegner so zum Ziel des Spielers, zählt im nächsten Bild als bekämpft und fällt aus der Wahl; der andere
+  wird gewählt, und das Ziel springt zurück. Am 29.11.2026 (Pilgers Pfad, 10:59:11) wechselte die Wahl so in jedem Bild
+  zwischen zwei Gegnern, 353 Wahlen gegen 24 begonnene Schlummer, und einmal weckte der eigene Auto-Angriff den
+  Schläfer nach 1,0 s, weil er Ziel geblieben war. Seitdem zählt als Ziel des Spielers nicht, was die Regel zuletzt für
+  den Schlaf wählte, und kein Gegner, auf dem ein Schlaf von RSR landete und noch läuft. Der Schläfer verlässt so die
+  Liste der Ziele, und die nächste Aktion visiert einen wachen Gegner an. *Preis:* Visiert er von Hand genau den
+  Gegner an, den die Regel gewählt hat, zählt er dafür nicht als bekämpft.
 - *Selbstkontrolle des Schlafs (G7, A991):* *Befund (seine Meldung und sein Lauf vom 29.11.2026, Pilgers Pfad, Stockwerke
   71 bis 90, Weißmagier in einer Gruppe mit einem Krieger als Tank):* In 75 Minuten begann er Schlummer 24-mal und wirkte
   ihn 16-mal; acht Schlafe landeten (ACT, Status 03 „Schlaf“). Sieben davon hielten 0 bis 3 s, einer 30 s. Die erste Aktion auf den
