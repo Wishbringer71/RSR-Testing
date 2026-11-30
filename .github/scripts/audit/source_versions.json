@@ -27,20 +27,20 @@
   },
   {
    "repo": "BeirutaNa1na/RotationSolverReborn",
-   "commit": "815a5a860",
-   "date": "2026-11-27",
+   "commit": "5742dfc1f",
+   "date": "2026-11-30",
    "use": "Beiruta-Rotationen"
   },
   {
    "repo": "dajoey/lalalazy",
-   "commit": "4f20d098d",
-   "date": "2026-11-26",
+   "commit": "f74cb5405",
+   "date": "2026-11-30",
    "use": "GluttonyCombo, LazyCrucible: Crucible-Aufzeichnungen, Sanduhr, Futter (A674, A679)"
   },
   {
    "repo": "FFXIV-CombatReborn/BossmodReborn",
-   "commit": "a4fd07db9",
-   "date": "2026-11-26",
+   "commit": "d73435e03",
+   "date": "2026-11-30",
    "use": "Crucible-Module, Mechaniken, Vertrag mit RSR (Konzept 21, Code.md), Blickliste GazeActions.g.cs (Konzept 13), Projektion in die 3D-Welt und Ringe im Modulcode (Konzept 13, A921)"
   },
   {
@@ -63,8 +63,8 @@
   },
   {
    "repo": "Knightmore/Henchman",
-   "commit": "471c0dea4",
-   "date": "2026-11-26",
+   "commit": "57f4c0bd5",
+   "date": "2026-11-30",
    "use": "Automatisierung (A160)"
   },
   {
@@ -99,14 +99,14 @@
   },
   {
    "repo": "LTS-FFXIV/RebornMaterial",
-   "commit": "1e29926f6",
-   "date": "2026-11-26",
+   "commit": "1a0de7057",
+   "date": "2026-11-30",
    "use": "Oberfläche (Hilfsfenster)"
   },
   {
    "repo": "NightmareXIV/ECommons",
-   "commit": "a097352d0",
-   "date": "2026-11-27",
+   "commit": "53c041745",
+   "date": "2026-11-30",
    "use": "Client-API"
   },
   {
@@ -117,8 +117,8 @@
   },
   {
    "repo": "ofnature/Daedalus",
-   "commit": "06215d972",
-   "date": "2026-11-27",
+   "commit": "bc7455291",
+   "date": "2026-11-30",
    "use": "Feldnotizen, Rotationen aller Jobs, Crucible (A600, A660)"
   },
   {
@@ -141,8 +141,8 @@
   },
   {
    "repo": "PunishXIV/WrathCombo",
-   "commit": "c06bf3927",
-   "date": "2026-11-26",
+   "commit": "3beada0ee",
+   "date": "2026-11-30",
    "use": "anderes Rotationswerkzeug (konzepte.md)"
   },
   {
@@ -183,8 +183,8 @@
   },
   {
    "repo": "t3knical/DalamudPlugins",
-   "commit": "880152f6a",
-   "date": "2026-11-26",
+   "commit": "17452e3da",
+   "date": "2026-11-30",
    "use": "Tekz-BossmodReborn-Fork (Zielvorrang je Kampf), BeastMasterHelper (A667)"
   },
   {
@@ -195,8 +195,8 @@
   },
   {
    "repo": "xivanalysis/xivanalysis",
-   "commit": "deb22536fe2b8e713ebfcd754b9ec4de4e49713e",
-   "date": "2026-11-08",
+   "commit": "45333826d",
+   "date": "2026-11-30",
    "use": "Bewertung je Job (konzepte.md)"
   },
   {

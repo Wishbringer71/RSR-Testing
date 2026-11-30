@@ -28992,9 +28992,48 @@ verhindert den zweiten.
     sie jetzt auch dem Nahkämpfer; ihr Text nennt ihn und die schädlichen Wirken.
 - *6 Falsifikation:* Ausgeliefert, und nichts ändert sich? Das geschieht, wenn die Stolperfalle abklingt, der Gegner
   immun oder ein Boss ist, außer Reichweite steht oder keine Webzeit bleibt.
+- *Vorbilder (Werkzeugquellen, nur zu diesem Thema gelesen, nicht als Beleg):*
+  - WrathCombo 3beada0 (29.11.2026), `CanStunToInterruptEnemy`: Die Stolperfalle geht auf jedes Wirken des eigenen
+    Ziels, das kein Boss ist, ohne Rücksicht auf Unterbrechbarkeit und Wirkung, mit Zähler für die Abnutzung der
+    Betäubung. Beim Monk steht sie vor den Schadensfähigkeiten.
+  - BossModReborn d73435e (28.11.2026): Die KI des Nahkämpfers betäubt nur, was ein Modul markiert
+    (`ShouldBeStunned`). In Pilgers Pfad sind das Boshaftigkeit (Unterbrechung und Betäubung) sowie Plaincracker und
+    Painful Gust („stun for melee uptime").
+
+  Keines widerlegt die Wahl. Der Stopp für den Schaden durch Nähe bleibt außerhalb seiner Anforderung.
 - *Vorhersage:* `predictions/2026-11-30.json`, `melee-stun-stop-not-interruptible`: Jede Zeile „stop a cast ->
   Stolperfalle" nennt „interruptible False".
 - *Prüfgrad:* statisch, Compile, Prüfskripte; Laufzeitbeobachtung offen.
+
+### A997 · Quellen am Auftragsende: zehn neue Stände (30.11.2026)
+
+- *Anlass:* `check_source_updates.py` am Ende von A995/A996 meldete zehn neue Stände. Gelesen wurden je Quelle die
+  Commits seit dem ausgewerteten Stand und die geänderten Pfade; tiefer gelesen, wo ein Pfad RSR berührt.
+- *BeirutaNa1na/RotationSolverReborn:* Der Kopf ist Upstream 5742dfc1 (28.11.2026), schon im Arbeits-Branch. Nichts
+  Eigenes.
+- *BossModReborn a4fd07db9 → d73435e03 (5 Commits, 231 Dateien):* Module für Stormblood (179 Dateien), Dawntrail
+  (unter anderem DMU, Enuo, Tender Valley), Replay; kein IPC, keine KI, keine Hinweistypen. Im Crucible platziert das
+  Modul Bone Bishop (Brett 1) die Linien der Flächen neu. Wirkung auf RSR: mehr und genauere Module, sobald er BossMod
+  aktualisiert; im Code von RSR nichts zu tun.
+- *lalalazy (37 Commits):* PvPSolver-Ports von Upstream, LazyMarket, LazyWTMath. GluttonyCombo 1.0.4.344 liest
+  BossMod über dessen veröffentlichte Schnittstelle. LazyCrucible ist unverändert. Nichts für RSR.
+- *ECommons (2 Commits):* nur Zusätze (`ExcelItemHelper`, `StructDumper`), keine Entfernung. RSR bindet ECommons als
+  NuGet 3.2.1.26 ein; kein Risiko fehlender Member.
+- *RebornMaterial (2 Commits):* eine Sperre für den Hook des Gamepad-Blockers, die Breite der Seitenleiste. RSR bindet
+  NuGet 7.5.8.5 ein; es kommt erst mit einer neuen Paketfassung.
+- *Daedalus (14 Commits, Releases 0.1.134 bis 0.1.138; Text eines LLM, nur als Idee gelesen):*
+  - Heiler ließen einen Tank unter Holmgang oder Superbolide bis zum Ende ungeheilt. RSR reiht ein solches Ziel nur
+    nach hinten (`NoNeedHealingStatus`, Zielwahl in `ActionTargetInfo.Filtering`). Kurz vor Ablauf zählt es dort als
+    ungeschützt (`CanBeHealed` gegen das GCD-Fenster). Der Fall ist gedeckt.
+  - Unverwundbarkeit vor einem tödlichen Treffer (A617), Flächen ohne ungezogene Gegner (`DataCenter.GuardsAgainstPull`)
+    und Tankbuster aus einer Zeitleiste hat RSR schon.
+  - Die Protokollzeile für DoTs auf Gegner, die die Gruppe nicht angreifen, ändert kein Verhalten.
+- *WrathCombo (1 Commit):* Zwischenspeicher; dazu die Betäubungsregel in A996.
+- *Henchman (1), t3knical (3, Download-Zähler), xivanalysis (1, Zoe in der Bewertung der Abwehr des Weisen):* nichts
+  für RSR.
+- *Ergebnis:* kein Befund, keine Änderung an RSR. Mit `--record` eingetragen.
+- *Prüfgrad:* Commit-Listen und geänderte Pfade aller zehn; Diffs gelesen bei BossModReborn (Pfade, Bone Bishop),
+  GluttonyCombo (Changelog) und Daedalus (Releasetexte).
 
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
