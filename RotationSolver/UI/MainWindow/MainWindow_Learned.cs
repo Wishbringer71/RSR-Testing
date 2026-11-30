@@ -148,6 +148,7 @@ public partial class MainWindow
 				gap => $"{TimeSpan.FromMilliseconds(gap).TotalSeconds:F1} s"),
 			SleepOutcomeTab(game),
 			SleepKindTab(game),
+			HarmfulCastTab(),
 			InterruptibleKindTab(),
 			DangerousAreaTab(),
 			CrucibleFightLoadTab(),
@@ -346,6 +347,28 @@ public partial class MainWindow
 
 		Sort(rows);
 		return new LearnedTab("Sleep kinds", ["Enemy kind", "Resisted", "Lock"], rows);
+	}
+
+	// Concept 08, "Andere schädliche Wirkungen" (A995): enemy actions whose landing harmed beyond the hit, so their casts are
+	// stopped.
+	private static LearnedTab HarmfulCastTab()
+	{
+		var rows = new List<string[]>();
+		Dictionary<uint, int> casts;
+		lock (OtherConfiguration.HarmfulCastsGate)
+		{
+			casts = new Dictionary<uint, int>(OtherConfiguration.HarmfulEnemyCasts);
+		}
+
+		foreach (var (id, value) in casts)
+		{
+			var marks = (HarmfulCast)value;
+			rows.Add([ActionLabel(id), marks.HasFlag(HarmfulCast.HarmsMember) ? "yes" : "-",
+				marks.HasFlag(HarmfulCast.AidsEnemy) ? "yes" : "-"]);
+		}
+
+		Sort(rows);
+		return new LearnedTab("Harmful casts", ["Action", "Harmful status on a member", "Strengthened or healed an enemy"], rows);
 	}
 
 	// K4 of the Crucible (concept 21, A587): enemy kinds seen casting interruptibly on a board, by name.

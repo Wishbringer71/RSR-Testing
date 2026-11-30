@@ -32,6 +32,14 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 ## Offene Arbeit
 
+### Nahkämpfer: Fußfeger stoppt nur unterbrechbares Wirken · N
+*Im Kampf:* Ein Nahkämpfer betäubt mit Fußfeger nur, was das Spiel als unterbrechbar führt (Weg über die Unterbrechung,
+`ObjectHelper.CanInterrupt`); eine Fläche auf die Gruppe oder ein als schädlich gelerntes Wirken eines Nicht-Bosses
+landet, wo der Tank es mit Tiefschlag gestoppt hätte (`ModifyLowBlowPvE`). *Preis:* 40 s Abklingzeit gegen das nächste
+unterbrechbare Wirken; Reaper und Viper führen eine eigene Torbedingung (`HasOwnInterruptGate`). *Nächster Schritt:*
+Loop über die Stufe Nahkämpfer mit `SleepInterruptWatch.IsCastWorthStopping` als Maß. *Konzept:* 08, „Andere schädliche
+Wirkungen", Rollen.
+
 ## Technische Schuld
 
 Ohne Wirkung im Kampf oder bewusst eingegangen; je Kosten und Auflösungsbedingung.
@@ -216,5 +224,6 @@ nebeneinander braucht: neuer interner Name mit Übernahme des Ordners, angezeigt
   Adressat BossModReborn. Konzept 08, „Wann eine BossModReborn-Vorhersage ihn betrifft".
 - **Ein gegnerisches Wirken stoppen: was die gespeicherten Tabellen lernen** (experimentell, seine Vorgaben 18.10.,
   23.10. und 27.10.2026). Offen: ob Schlaf unterbrechbares Wirken stoppt, welche Anzahl bis zur Immunität die Regel
-  lernt, welchen Rest beim Eintreffen. Auflösung: Protokolle mit Heiler oder Magier in Instanzen, danach die Bewertung,
+  lernt, welchen Rest beim Eintreffen; ob ein als schädlich gelerntes Wirken („learned: … worth stopping", A995) danach
+  gestoppt wird. Auflösung: Protokolle mit Heiler oder Magier in Instanzen, danach die Bewertung,
   ob die Regel experimentell bleibt. Konzept 08, „Ein gegnerisches Wirken stoppen".

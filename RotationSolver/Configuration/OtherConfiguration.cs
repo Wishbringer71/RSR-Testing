@@ -229,6 +229,18 @@ internal sealed partial class OtherConfiguration
 	internal static readonly object InterruptibleKindsGate = new();
 
 	/// <summary>
+	/// Concept 08, "Andere schädliche Wirkungen" (A995): enemy actions seen to harm when they landed, keyed by action id -
+	/// <see cref="Engine.Helpers.HarmfulCast.HarmsMember"/> when they laid a detrimental status on a member, <see cref="Engine.Helpers.HarmfulCast.AidsEnemy"/>
+	/// when they put a beneficial status on an enemy or healed one. Learned in play over every session, merged with the
+	/// file by joining the marks; a cast of such an action is worth stopping (<see cref="Engine.Helpers.SleepInterruptWatch.IsCastWorthStopping"/>).
+	/// Changed and read on the game thread under <see cref="HarmfulCastsGate"/>.
+	/// </summary>
+	internal static Dictionary<uint, int> HarmfulEnemyCasts = [];
+
+	/// <summary>Guards <see cref="HarmfulEnemyCasts"/> against the save on a pool thread.</summary>
+	internal static readonly object HarmfulCastsGate = new();
+
+	/// <summary>
 	/// B5 of the beastmaster (concept 01, A638): per area (TerritoryType), the highest level of the player at which a
 	/// danger came there - learned in play over every session, only rising. Changed and read on the game thread under
 	/// <see cref="DangerousAreasGate"/>.
@@ -959,6 +971,9 @@ internal sealed partial class OtherConfiguration
 		new LearnedFile<int>(nameof(InterruptibleCasterKinds), CopyInterruptibleKinds,
 			v => { lock (InterruptibleKindsGate) { InterruptibleCasterKinds = v; } },
 			Math.Max, state => InterruptibleKindsStoreState = state, "enemy kind(s) casting interruptibly"),
+		new LearnedFile<int>(nameof(HarmfulEnemyCasts), CopyHarmfulCasts,
+			v => { lock (HarmfulCastsGate) { HarmfulEnemyCasts = v; } },
+			(first, second) => first | second, state => HarmfulCastsStoreState = state, "enemy action(s) seen to harm"),
 		new LearnedFile<int>(nameof(DangerousAreas), CopyDangerousAreas,
 			v => { lock (DangerousAreasGate) { DangerousAreas = v; } },
 			Math.Max, state => DangerousAreasStoreState = state, "area(s) with a danger seen"),
@@ -1238,6 +1253,9 @@ internal sealed partial class OtherConfiguration
 
 	/// <summary>What the last save and load of <see cref="InterruptibleCasterKinds"/> did, in words.</summary>
 	internal static string InterruptibleKindsStoreState { get; private set; } = "not loaded yet";
+
+	/// <summary>What the last save and load of <see cref="HarmfulEnemyCasts"/> did, in words.</summary>
+	internal static string HarmfulCastsStoreState { get; private set; } = "not loaded yet";
 
 	internal static Task SaveDangerousAreas() => SaveList(nameof(DangerousAreas));
 

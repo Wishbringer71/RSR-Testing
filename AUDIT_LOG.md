@@ -28904,6 +28904,61 @@ verhindert den zweiten.
 `deep-dungeon-sleep-party-hit-line-form`; `deep-dungeon-sleep-stops` entfällt mit der Sperre.
 *Prüfgrad:* statisch an Mitschnitt und Code, Compile, Prüfskripte; Laufzeitbeobachtung offen.
 
+### A995 · Ein gegnerisches Wirken stoppen: auch, was einen Status legt oder Gegner stärkt (30.11.2026)
+
+- *Anlass:* seine Nachricht (30.11.2026): „mir ist da aufgefallen, dass nur aoes versucht werden mit schlaf zu
+  unterbinden. es gibt aber auch andere negative effekte, die man vermeiden möchte, falls das möglich ist". Einordnung:
+  Hinweis mit Vorschlag. Die Prämisse trifft nur teilweise zu. `IsCastWorthStopping` nahm schon jedes unterbrechbare
+  Wirken eines kämpfenden Gegners und jedes Einzelziel-Wirken, das ein Schlaf einmal abbrach.
+- *1 Research, seine Spur vom 29.11.2026 (Pilgers Pfad):* Die Regel wählte beide Debuff-Wirken von Nicht-Bossen, die
+  vorkamen. Heißes Herz (#43322, Pyretisch) wählte sie dreimal, als Fläche: `CastType` 2, `EffectRange` 10. Boshaftigkeit
+  (#44852, Verwünschung) wählte sie dreimal; das Wirken ist laut Spur unterbrechbar. `SleepOutcomes.json` führt keine
+  der beiden.
+- *1 Research, alle 30 verschiedenen ACT-Mitschnitte im Notizordner:* Gezählt wurden gegnerische Wirken auf einen
+  Spieler, deren Landung ihm binnen 1 s einen Status desselben Gegners legte: 25 Aktionen, davon 13 auf ein einzelnes
+  Ziel (Liste in Konzept 08, „Andere schädliche Wirkungen"). Ungedeckt blieben nicht unterbrechbare Einzelziel-Wirken,
+  etwa Stachelschweif (#50276, Gift, Adds in Shinryus Domäne) und zwei Wirken von Spinnen in der Weinenden Stadt. Wirken,
+  die Gegner stärken, kamen außerhalb von Crucible und Chocobo-Begleitern fast nur von Bossen. Das Blatt `Action` nennt
+  für gegnerische Aktionen keinen Status auf dem Ziel (`StatusGainSelf` 0 bei Boshaftigkeit und bei Schlummer; xivapi
+  v2, 30.11.2026); erst die Landung zeigt ihn. Kategorien gegengeprüft: Pyretisch (#960) und Verwünschung (#1087) 2.
+- *1 Research, Rollen:* Der Tiefschlag des Tanks stoppt schon jedes nicht unterbrechbare Wirken eines kämpfenden
+  Nicht-Bosses. Der Fußfeger des Nahkämpfers stoppt nur unterbrechbares Wirken; das steht im TODO („Nahkämpfer:
+  Fußfeger stoppt nur unterbrechbares Wirken"). Fernkämpfer haben keinen Stopper für nicht unterbrechbares Wirken.
+- *2 Optionen:*
+  - (0) belassen;
+  - (1) jedes unbekannte Einzelziel-Wirken einmal versuchen;
+  - (2) aus der Landung lernen und danach stoppen;
+  - (3) wie (2), dazu Einzelziel-Schaden über einer Schwelle;
+  - (4) eine feste Liste.
+
+  Rückbau: der Commit.
+- *3 Abwägung:* (2) gewählt. Sie stoppt nur, was nachweislich schadet, ab dem zweiten Wirken jeder Aktion. Ihr Preis
+  ist die erste Landung je Aktion. (1) kostet einen GCD auch dort, wo nichts zu verhindern ist. (3) führte einen festen
+  Wert ohne Grund ein, und Schaden beantworten Heilung und Schutz billiger. (4) altert mit jedem Patch.
+- *4 Abgleich:* Seine Anforderung lautet „andere negative effekte … falls das möglich ist". Bedient sind der schädliche
+  Status und die Stärkung oder Heilung eines Gegners. Schaden allein ist mit Grund ausgeschlossen (Konzept 08). Der
+  Nahkämpfer ist Nachbararbeit und steht im TODO.
+- *5 Review:*
+  - Ein Begleiter oder eine Bestie des Crucible ist keine Gegnerquelle (`IsHostileSource`).
+  - Eine Aktion ohne Wirkzeit lehrt nichts; sie wird nie gewirkt und spart Speichervorgänge.
+  - Ein schädlicher Status zählt nur auf ein einzelnes Ziel; eine Fläche, die die Gruppe nicht erreicht, legt ihn nicht.
+  - Eine Stärkung zählt in jeder Form.
+  - Die Marke ist keine Sperre. Ein Schlaf, der nicht stoppt, sperrt die Aktion wie jede andere (`IsUnstoppable`).
+    Deshalb hat die Marke keine Schicht je Spielversion.
+- *6 Falsifikation:* Kein Defekt? Für seine Fälle im Pilgers Pfad zutreffend, für die beiden Lücken widerlegt. Option
+  falsch? Kategorie 2 ist für den Spieler schädlich, Kategorie 1 auf einem Gegner nützt ihm. Ausgeliefert, und nichts
+  ändert sich? Möglich bei zu kurzem Wirken, bei Widerstand, bei einem Boss oder wenn die Aktion in seinen Inhalten
+  fehlt. Tragende Annahme: Der Status kommt im selben Satz wie die Landung.
+- *7 Umsetzung:*
+  - `HarmfulCasts` mit `HarmfulCast` (neu); die Tabelle `HarmfulEnemyCasts.json`, beim Zusammenführen vereinigt.
+  - `Watcher.ObserveHarmfulCast` für jeden Satz einer Gegnerquelle.
+  - In `SleepInterruptWatch.IsCastWorthStopping` die vierte Art (`IsKnownHarmful`), mit `IsOnOneTarget` als gemeinsamer
+    Formprüfung.
+  - Der Reiter „Harmful casts" in der Liste der gelernten Tabellen; die Zahl in der Kopfzeile der Spur.
+- *Vorhersage:* `predictions/2026-11-30.json`. `harmful-cast-learned-line-form` prüft die Form jeder Zeile „learned: …
+  worth stopping". `harmful-cast-then-stopped` erwartet in einer Sitzung mit einer solchen Zeile einen gewählten Stopp.
+- *Prüfgrad:* statisch an Mitschnitten, Spur und Code; Compile; Prüfskripte. Die Laufzeitbeobachtung steht aus.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
