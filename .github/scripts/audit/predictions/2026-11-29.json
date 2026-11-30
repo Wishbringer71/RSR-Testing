@@ -21,20 +21,6 @@
   "match": "crucible window XBM\\w+ Post(Setup|Refresh): .*[0-9]+ Undefined"
  },
  {
-  "id": "deep-dungeon-sleep-broken-line-form",
-  "archive": "A991",
-  "kind": "each",
-  "situation": "deep dungeon: sleep broken on ",
-  "match": "deep dungeon: sleep broken on .+ \\(kind [0-9]+\\) after [0-9]+[,.][0-9] s, [0-9]+ awake attacker\\(s\\) left - no sleep (for the rest of this fight|on this floor, the second time)$"
- },
- {
-  "id": "deep-dungeon-sleep-stops",
-  "archive": "A991",
-  "kind": "present",
-  "situation": "deep dungeon: sleep broken on ",
-  "match": "deep dungeon: no sleep now - (a sleep broken in this fight|two sleeps broken on this floor)"
- },
- {
   "id": "death-counter-move-line-form",
   "archive": "A990",
   "kind": "each",
@@ -54,5 +40,19 @@
   "kind": "present",
   "situation": "deep dungeon: sleep chosen for ",
   "match": "deep dungeon: sleep landed on "
+ },
+ {
+  "id": "deep-dungeon-sleep-broken-line-form",
+  "archive": "A994",
+  "kind": "each",
+  "situation": "deep dungeon: sleep broken on ",
+  "match": "deep dungeon: sleep broken on .+ \\(kind [0-9]+\\) after [0-9]+[,.][0-9] s - not slept again in this fight$"
+ },
+ {
+  "id": "deep-dungeon-sleep-party-hit-line-form",
+  "archive": "A994",
+  "kind": "each",
+  "situation": "deep dungeon: .+ not slept - ",
+  "match": "deep dungeon: .+ \\(kind [0-9]+\\) not slept - hit by the party [0-9]+[,.][0-9] s ago$"
  }
 ]

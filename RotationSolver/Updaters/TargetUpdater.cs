@@ -270,7 +270,7 @@ internal static partial class TargetUpdater
 		DataCenter.AllHostileTargets = hostileTargets;
 		DataCenter.SpikedHostiles = spikedHostiles;
 		DataCenter.UntouchableHostiles = untouchableHostiles;
-		DeepDungeonCrowd.JudgeSleeps(hostileTargets);
+		DeepDungeonCrowd.JudgeSleeps();
 		if (spikedHostiles.Count == 0)
 		{
 			_spikedTraced.Clear();

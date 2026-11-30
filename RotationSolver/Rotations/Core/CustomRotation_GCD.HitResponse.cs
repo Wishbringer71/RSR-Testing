@@ -151,13 +151,6 @@ public partial class CustomRotation
 			return false;
 		}
 
-		// G7 (A991): a sleep that a hit broke while another enemy attacked the party held nobody off - none for the rest of
-		// the fight, none on the floor after the second.
-		if (DeepDungeonCrowd.SleepStopped(out _))
-		{
-			return false;
-		}
-
 		var sleep = role == JobRole.Healer ? ReposePvE : SleepPvE;
 		if (!sleep.EnoughLevel)
 		{
@@ -261,7 +254,7 @@ public partial class CustomRotation
 	private static bool StaysAsleep(IBattleChara enemy)
 	{
 		return !DeepDungeonCrowd.IsFought(enemy) && !enemy.IsDying() && !DeepDungeonCrowd.TakesDamageOverTime(enemy)
-			&& SleepInterruptWatch.CanStillBeSlept(enemy);
+			&& !DeepDungeonCrowd.NotToSleep(enemy) && SleepInterruptWatch.CanStillBeSlept(enemy);
 	}
 
 	// What a sleep with an area on this centre does: how many awake attackers in it, the centre included, fall asleep and stay

@@ -28878,6 +28878,32 @@ RSRs erstem Rahmen liegen.
 schlafresistente Arten 23 → 28 auf Pilgers Pfad); die Crucible-Tabellen unverändert – diese Installation lief nicht im
 Crucible.
 
+### A994 · Tiefe Gewölbe: Schlaf je Gegner statt Sperre für Kampf und Stockwerk (30.11.2026)
+
+*Sein Einwand (30.11.2026):* „und einfach nur prüfen, ob schlaf vor ablauf des zählers beim gegner beendet wurde, das als
+gewollt markieren und nicht erneut versuchen, reicht nicht? warum dieses drumrum und warum dann beim zweiten mal den flur
+sperren? wo ist da die kausalität?“ *Geprüft:* Er hat recht. A991 sperrte nach einem gebrochenen Schlaf jeden Schlaf im
+Kampf und nach dem zweiten das Stockwerk. Ein gebrochener Schlaf belegt etwas über diesen Gegner – die Gruppe trifft ihn –,
+nicht über einen anderen in der Ferne und nicht über den nächsten Kampf. Die Sperre für das Stockwerk hatte keine
+Kausalität; ich hatte die Stufen der Selbstkontrolle aus code.md („Fall“) auf das Stockwerk gelegt, ohne dass ein
+Zusammenhang sie trug (Widerruf C241).
+*Gegenthesen am Mitschnitt vom 29.11.2026 (24 begonnene Schlummer):* Sein Vorschlag allein hätte 4 verhindert, die
+Wiederholungen auf Eiercreme und Huldu. Er greift erst, nachdem der erste Schlaf auf einem Gegner verpufft ist. 16 der 24
+fielen auf einen Gegner, den ein Mitspieler höchstens 2,3 s vorher getroffen hatte, darunter alle 4. Der eine Schlaf,
+der 30 s hielt, lag 2,7 s nach dem letzten Treffer der Gruppe, war also bei einer GCD-Länge von 2,42 s erlaubt. Dieselbe
+Ursache, Schaden weckt, trägt also eine Prüfung vor dem Schlaf. *Gewählt:* beides, je Gegner. Kein Schlaf auf einen
+Gegner, den ein Mitspieler in der letzten GCD-Länge mit Schaden traf (`DeepDungeonCrowd.ObservePartyHit` aus jedem
+Aktionssatz, `NotToSleep`). Ein Gegner, dessen Schlaf von RSR vor Ablauf endete, gilt bis Kampfende als gewollt bekämpft
+(sein Vorschlag, `JudgeSleeps`). Entfernt: die Sperren für Kampf und Stockwerk (`SleepStopped`). Konzept 23, G7 und
+„Selbstkontrolle des Schlafs“ neu gefasst.
+*Falsifikation:* Kein Defekt? Widerlegt durch seinen Einwand und den Mitschnitt. Option falsch? Ein verirrter Treffer
+sperrt einen Gegner für eine GCD-Länge, die Markierung einen Gegner bis Kampfende – je Gegner, nicht mehr. Ausgeliefert,
+und nichts ändert sich? Trifft die Gruppe einen Gegner erst nach dem Schlaf, bricht der erste Schlaf noch; die Markierung
+verhindert den zweiten.
+*Vorhersage:* `predictions/2026-11-29.json`, `deep-dungeon-sleep-broken-line-form` (neue Form) und
+`deep-dungeon-sleep-party-hit-line-form`; `deep-dungeon-sleep-stops` entfällt mit der Sperre.
+*Prüfgrad:* statisch an Mitschnitt und Code, Compile, Prüfskripte; Laufzeitbeobachtung offen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
@@ -29273,3 +29299,4 @@ geben den Stand vom 14.10.2026 wieder.
 | C238 | C237 und A960 (21.11.2026): Die Grenze für Sprungangriffe hielt Sternensturz nicht zurück, der Abstand sei ausgeschlossen (−1,09 y) | Widerlegt: gemessen war der Abstand zur Puppe, an der er stand; der Sprung wählte die Puppe mit den meisten HP, 6,66 oder 14,77 y entfernt, und dort lehnte die Grenze ab (A961) |
 | C239 | A957 (21.11.2026), Konzept 12: „bei schnellerem GCD läuft der Buff bei seiner Abklingzeit, und keiner geht verloren“ für den einzigen Beschwörer | Widerlegt für Kämpfe ohne Raidbuff eines anderen: der Buff fiel 17 bis 32 s vor Solar und in keine Demi-Phase (A974) | A974 |
 | C240 | Konzept 02 (4bcec2a82, 19.11.2026), B2a: „BossMods KI … folgt RSRs Seite schon (`FollowRSRDesiredPositional`)“; A948: Ursache der ausbleibenden Bewegung sei die Sperre „the target faces you“ | Widerlegt beziehungsweise unvollständig: Bis Upstream b515647b7 erreichte RSRs `DesiredPositionalChanged` BossModReborn nie (Feldinitialisierer überschrieb den IPC-Auslöser); BossMod kannte nur die Seite von seinem Start, und ihr Modul las sie statt der Strategie. Geprüft war nur, dass BossMod den Schalter hat, nicht dass der Wert ankommt (A985) |
+| C241 | A991 (29.11.2026), Konzept 23, G7: Nach einem gebrochenen Schlaf kein Schlaf mehr im ganzen Kampf, nach dem zweiten keiner mehr auf dem Stockwerk | Widerlegt (sein Einwand, 30.11.2026; A994): Ein gebrochener Schlaf belegt nur, dass die Gruppe diesen Gegner trifft; für andere Gegner und andere Kämpfe trug er nichts, die Sperre für das Stockwerk hatte keine Kausalität. Ersetzt durch Prüfung und Markierung je Gegner. |

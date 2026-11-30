@@ -22,8 +22,12 @@ internal static class DeepDungeonCrowd
 	// G7 (A991): the enemies a sleep of RSR's landed on, with when and how much sleep it had at the last look.
 	private static readonly Dictionary<ulong, (DateTime At, float Left)> _landed = [];
 	private static readonly List<(ulong Id, float Left)> _judged = [];
-	private static bool _stoppedInFight, _failedOnFloor, _stoppedOnFloor;
-	private static string? _stopTraced;
+
+	// G7 (A994): enemies whose sleep of RSR's broke in this fight, when a party member last hit each enemy, and which were
+	// traced as hit. The hits arrive with the game's action packets, the reads come from the rotation - one lock.
+	private static readonly HashSet<ulong> _woken = [], _hitTraced = [];
+	private static readonly Dictionary<ulong, long> _partyHitAt = [];
+	private static readonly object _partyHitLock = new();
 
 	// A992: the enemy the rule chose last for its sleep, until the sleep lands or the fight ends.
 	private static ulong _ruleAim;
@@ -53,9 +57,14 @@ internal static class DeepDungeonCrowd
 
 		if (!DataCenter.InCombat)
 		{
-			_stoppedInFight = false;
 			_landed.Clear();
+			_woken.Clear();
+			_hitTraced.Clear();
 			_ruleAim = 0;
+			lock (_partyHitLock)
+			{
+				_partyHitAt.Clear();
+			}
 		}
 
 		_ = _party.Add(player.GameObjectId);
@@ -141,26 +150,15 @@ internal static class DeepDungeonCrowd
 	}
 
 	/// <summary>
-	/// Concept 23, "Selbstkontrolle des Schlafs" (G7, A991): each enemy a sleep of RSR's landed on, judged once its sleep
-	/// ends - after the lists are built, from <paramref name="hostiles"/>, the targets of this frame.
-	/// Woken with sleep left while another awake enemy attacks the party, it did not hold: no sleep for the rest of the
-	/// fight, and after the second on the floor none there. A sleeper that wakes when no other is left, or whose sleep ran
-	/// out, is no failure.
+	/// Concept 23, "Selbstkontrolle des Schlafs" (G7, A994, his proposal of 30.11.2026): each enemy a sleep of RSR's landed
+	/// on, once its sleep ends. Ended with sleep left - something woke it -, the enemy counts as fought on purpose until the
+	/// fight ends and is not put to sleep again. A sleep that ran out marks nothing.
 	/// </summary>
-	internal static void JudgeSleeps(List<IBattleChara> hostiles)
+	internal static void JudgeSleeps()
 	{
 		if (_landed.Count == 0)
 		{
 			return;
-		}
-
-		var awakeAttackers = 0;
-		foreach (var hostile in hostiles)
-		{
-			if (hostile != null && !hostile.IsDead && AttacksParty(hostile) && !hostile.HasStatus(false, StatusID.Sleep))
-			{
-				awakeAttackers++;
-			}
 		}
 
 		_judged.Clear();
@@ -174,24 +172,14 @@ internal static class DeepDungeonCrowd
 
 			var now = enemy.StatusTime(false, StatusID.Sleep);
 			_judged.Add((id, now > 0f ? now : 0f));
-			if (now > 0f)
+			if (now > 0f || left <= AnimationLockTweak.MeanFrameTime)
 			{
 				continue;
 			}
 
-			var held = (float)(DateTime.Now - at).TotalSeconds;
-			var others = awakeAttackers - (AttacksParty(enemy) ? 1 : 0);
-			if (left <= AnimationLockTweak.MeanFrameTime || others <= 0)
-			{
-				continue;
-			}
-
-			var second = _failedOnFloor;
-			_failedOnFloor = true;
-			_stoppedInFight = true;
-			_stoppedOnFloor |= second;
-			DefenseTrace.Line($"deep dungeon: sleep broken on {enemy.Name.TextValue} (kind {enemy.BaseId}) after {held:F1} s, "
-				+ $"{others} awake attacker(s) left - " + (second ? "no sleep on this floor, the second time" : "no sleep for the rest of this fight"));
+			_ = _woken.Add(id);
+			DefenseTrace.Line($"deep dungeon: sleep broken on {enemy.Name.TextValue} (kind {enemy.BaseId}) after "
+				+ $"{(DateTime.Now - at).TotalSeconds:F1} s - not slept again in this fight");
 		}
 
 		foreach (var (id, left) in _judged)
@@ -207,22 +195,65 @@ internal static class DeepDungeonCrowd
 		}
 	}
 
-	/// <summary>Whether a broken sleep stopped the rule for this fight or this floor; <paramref name="why"/> says which.</summary>
-	internal static bool SleepStopped(out string why)
+	/// <summary>
+	/// A party member's action hit enemies with damage (every set, from any source, before the Watcher's filters): when,
+	/// per enemy. The player's own hits do not count - RSR's areas spare held sleepers. Only in a deep dungeon with the
+	/// sleep option on.
+	/// </summary>
+	internal static void ObservePartyHit(ECommons.Hooks.ActionEffectTypes.ActionEffectSet set, ulong playerId)
 	{
-		NewFloor();
-		why = _stoppedOnFloor ? "two sleeps broken on this floor" : _stoppedInFight ? "a sleep broken in this fight" : string.Empty;
-		if (why.Length > 0 && _stopTraced != why)
+		if (!Enabled || set.Source is not { } source || source.GameObjectId == playerId || !_party.Contains(source.GameObjectId))
 		{
-			_stopTraced = why;
-			DefenseTrace.Line($"deep dungeon: no sleep now - {why}");
-		}
-		else if (why.Length == 0)
-		{
-			_stopTraced = null;
+			return;
 		}
 
-		return why.Length > 0;
+		var now = Environment.TickCount64;
+		lock (_partyHitLock)
+		{
+			foreach (var effect in set.TargetEffects)
+			{
+				if (effect.GetSpecificTypeEffect(ECommons.Hooks.ActionEffectTypes.ActionEffectType.Damage, out _))
+				{
+					_partyHitAt[effect.TargetID] = now;
+				}
+			}
+		}
+	}
+
+	/// <summary>
+	/// G7 (A994): whether <paramref name="enemy"/> is not to be put to sleep - a party member hit it within the last GCD
+	/// length (the beat in which a tank's areas hit the same enemies again; its next hit would wake it), or a sleep of
+	/// RSR's on it broke before its counter ran out in this fight. Traced once per enemy and fight.
+	/// </summary>
+	internal static bool NotToSleep(IBattleChara enemy)
+	{
+		var id = enemy.GameObjectId;
+		if (_woken.Contains(id))
+		{
+			return true;
+		}
+
+		long at;
+		lock (_partyHitLock)
+		{
+			if (!_partyHitAt.TryGetValue(id, out at))
+			{
+				return false;
+			}
+		}
+
+		var ago = (float)TimeSpan.FromMilliseconds(Environment.TickCount64 - at).TotalSeconds;
+		if (ago > DataCenter.DefaultGCDTotal)
+		{
+			return false;
+		}
+
+		if (_hitTraced.Add(id))
+		{
+			DefenseTrace.Line($"deep dungeon: {enemy.Name.TextValue} (kind {enemy.BaseId}) not slept - hit by the party {ago:F1} s ago");
+		}
+
+		return true;
 	}
 
 	/// <summary>The rule chose <paramref name="sleep"/> for <paramref name="enemy"/>; traced once per enemy chosen in a row.</summary>
@@ -288,7 +319,6 @@ internal static class DeepDungeonCrowd
 			_territory = territory;
 			_keptOutTraced.Clear();
 			_waitTraced.Clear();
-			_failedOnFloor = _stoppedOnFloor = false;
 		}
 	}
 

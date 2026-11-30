@@ -196,6 +196,8 @@ public static partial class Watcher
 			// every filter below.
 			ObserveStuns(set);
 			ObserveSleep(set, playerObject.GameObjectId);
+			// Concept 23, G7 (A994): which enemies the party hits, for the deep dungeons' sleep.
+			DeepDungeonCrowd.ObservePartyHit(set, playerObject.GameObjectId);
 			// A landing that lays a status damaging every action teaches its action, from any source (A439).
 			ActionPenaltyWatch.ObserveLanding(set);
 			// A783: whether a gaze RSR turned for still harmed the player.
