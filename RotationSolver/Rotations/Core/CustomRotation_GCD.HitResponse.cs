@@ -45,9 +45,7 @@ public partial class CustomRotation
 			return false;
 		}
 
-		// The time from the end of an own cast to its effect, as last measured for a sleep - before the first, the
-		// measured round trip of a press.
-		var lag = SleepInterruptWatch.Lag >= 0f ? SleepInterruptWatch.Lag : Math.Max(0f, TankbusterForecast.RoundTrip);
+		var lag = StopLag();
 
 		// The casts worth stopping, the one that ends soonest first: the others leave time for the next GCD.
 		List<(IBattleChara Enemy, float Left)> casts = [];
@@ -355,6 +353,13 @@ public partial class CustomRotation
 	}
 
 
+
+	// The time from the end of an own cast to its effect, as last measured for a sleep - before the first, the measured
+	// round trip of a press. Read by every stop of an enemy's cast (concept 08, "Entscheidung").
+	private static float StopLag()
+	{
+		return SleepInterruptWatch.Lag >= 0f ? SleepInterruptWatch.Lag : Math.Max(0f, TankbusterForecast.RoundTrip);
+	}
 
 	/// <summary>
 	/// The job's own way to stop <paramref name="enemy"/>'s cast, tried before a sleep: a stun that reaches it in time

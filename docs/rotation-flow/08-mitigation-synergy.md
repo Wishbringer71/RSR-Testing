@@ -1557,7 +1557,8 @@ geändert (A432):
 eine Fläche auf die Gruppe ist, oder – solange der Gegner kämpft – ein Wirken, das das Spiel als unterbrechbar führt
 (jedes, nicht nur, was ein Nahkämpfer mit Stolperfalle stoppt), ein Wirken auf ein einzelnes Ziel, das ein Schlaf
 schon einmal abgebrochen hat, oder ein Wirken, von dem RSR gesehen hat, dass es einem Mitglied einen schädlichen Status
-legt oder einen Gegner stärkt oder heilt; jeweils solange es lang genug läuft. Zuerst mit dem eigenen Stopper des Jobs: beim Weißmagier Sanctus bzw.
+legt oder einen Gegner stärkt oder heilt; jeweils solange es lang genug läuft. Nahkämpfer stoppen mit Stolperfalle, was
+davon nicht unterbrechbar ist (A996); das unterbrechbare bleibt ihrer Unterbrechung. Zuerst mit dem eigenen Stopper des Jobs: beim Weißmagier Sanctus bzw.
 Sanctga, der jeden nicht immunen Gegner im Umkreis betäubt. Wo der nicht reicht, mit Schlummer bzw. Schlaf. Was die
 Versuche zeigen, speichert RSR über die Sitzung hinaus und richtet jede weitere Entscheidung danach. Option „Stop an
 enemy's cast with the job's stun or a sleep (experimental)", ab Werk an. Jeder Versuch steht in `DefenseTrace.log`.
@@ -1691,9 +1692,21 @@ Mitglied in der kritischen Klasse steht. Nicht, wenn die Flächenaktion einen Ge
 solange die Zugsperre gilt (`DataCenter.GuardsAgainstPull`: „Don't pull new enemies with AoE", in den Tiefen Gewölben
 deren Option, Konzept 23).
 
+**Nahkämpfer und Tank (A996):** Stolperfalle (Abklingzeit 40 s, Nahkampfreichweite) im Fähigkeitenpfad gleich nach der
+Unterbrechung und vor jedem Angriff (`CustomRotation.Ability`, `StopEnemyCastByStun`), unter derselben Option. An
+derselben Stelle steht der Tiefschlag des Tanks; beide saßen vorher unter den letzten Fähigkeiten, nach den Angriffen,
+und kamen nur in einem Webfenster, das kein Angriff nahm. Ziel ist das Wirken eines Nicht-Bosses, das stoppenswert
+ist (`IsCastWorthStopping`, oben „Erkennung") und das das Spiel nicht als unterbrechbar führt – das unterbrechbare bleibt
+der Unterbrechung und ihrer Einstellung „Interrupt enemy casts". Dazu: Der Gegner lässt sich noch betäuben
+(`StunWatch.CanStillBeStunned`), vom Wirken ist mehr übrig als die Laufzeit bis zur Wirkung und der gelernte Rest beim
+Eintreffen, und es ist Zeit zum Weben (`EnoughWeaveTime`, die Torbedingung, mit der Schnitter und Viper Stolperfalle auch
+in der Unterbrechung wirken); nie unter Mudra. Unter mehreren das Wirken, das zuerst endet. Die Zeile ist dieselbe wie
+beim Weißmagier („stop a cast -> Stolperfalle …"). Der Tank bleibt beim Tiefschlag, der jedes nicht unterbrechbare Wirken
+eines kämpfenden Nicht-Bosses betäubt (`ModifyLowBlowPvE`).
+
 ### Gespeichertes Wissen
 
-Nach dem Vorbild der gelernten Flächentabelle (`HostileCastingAreaPotential`): drei gelernte Tabellen in
+Nach dem Vorbild der gelernten Flächentabelle (`HostileCastingAreaPotential`): gelernte Tabellen in
 `OtherConfiguration.Files`, beim Start geladen, bei jedem Ausgang gespeichert, beim Speichern mit der Datei
 zusammengeführt (Zählungen und Zeiten nur höher, die Anzahl bis zur Abnutzung nur niedriger), nie geschrieben, wenn
 das Laden nicht fertig wurde, unlesbar als `.corrupt` beiseitegelegt. Ohne Knopf zum Verwerfen: Die Datei löscht er bei geschlossenem Spiel. Der Ladezustand steht in der
@@ -1770,10 +1783,12 @@ Wirkung einmal gesehen hat und die Zeit reicht. Messweg: die Zeile „learned: �
   je Ziel (`ApplyStatusEffectTarget`, Kategorie im Blatt `Status`: 1 nützlich, 2 schädlich), dem Status auf dem Wirker
   selbst (`ApplyStatusEffectSource`) und der Heilung (`Heal`).
 - *Rollen:* Der Tank stoppt mit Tiefschlag schon jedes Wirken eines kämpfenden Nicht-Bosses, das nicht unterbrechbar
-  ist (`ModifyLowBlowPvE`); für ihn ändert sich nichts. Der Nahkämpfer wirkt Fußfeger nur über die Unterbrechung, also
-  nur auf unterbrechbares Wirken (`ObjectHelper.CanInterrupt`): dieselbe Lücke, breiter (auch Flächen), mit eigenem
-  Preis (40 s Abklingzeit gegen das nächste unterbrechbare Wirken) – im TODO, „Nahkämpfer: Fußfeger stoppt nur
-  unterbrechbares Wirken". Fernkämpfer haben keinen Stopper außer Kopfstreifschuss (nur unterbrechbar): Stufe leer.
+  ist (`ModifyLowBlowPvE`); für ihn ändert sich nichts. Der Nahkämpfer wirkte Stolperfalle nur über die Unterbrechung, also
+  nur auf unterbrechbares Wirken (`ObjectHelper.CanInterrupt`): dieselbe Lücke, breiter (auch Flächen). Seit A996 stoppt
+  er damit auch, was stoppenswert und nicht unterbrechbar ist (oben, „Entscheidung", Nahkämpfer). Preis: Die 40 s
+  Abklingzeit fehlen einem unterbrechbaren Wirken, das in dieser Zeit beginnt; Stolperfalle ist sein einziger Stopper. Der
+  Schaden, der jetzt sicher landet, wiegt schwerer als einer, der vielleicht kommt (seine Spielweise), wie beim Tiefschlag
+  des Tanks. Fernkämpfer haben keinen Stopper außer Kopfstreifschuss (nur unterbrechbar): Stufe leer.
 
 **Optionen.**
 - (0) Nullvariante: belassen. Jedes solche Wirken landet, in jedem Kampf.

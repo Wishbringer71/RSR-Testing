@@ -378,9 +378,9 @@ internal partial class Configs
 	private static readonly bool _interruptibleMoreCheck = true;
 
 	[ConditionBool, UI("Stop an enemy's cast with the job's stun or a sleep (experimental)",
-		Description = "In a fight: as a healer or caster, RSR stops a non-boss enemy's area or interruptible cast "
-			+ "with a stun or sleep when it lands in time.\nResisting kinds and attacks are learned and not tried "
-			+ "again.\nOff: such casts go off.",
+		Description = "In a fight, a healer or caster stops a non-boss enemy's area, interruptible or harmful cast in time; "
+			+ "a melee stuns such non-interruptible casts.\nHarmful: seen to debuff a member or aid an enemy. Resisting kinds and attacks "
+			+ "are learned, not tried again.\nOff: such casts go off.",
 		Filter = AutoActionUsage, Section = 3,
 		PvEFilter = JobFilterType.Sleep,
 		PvPFilter = JobFilterType.NoJob)]

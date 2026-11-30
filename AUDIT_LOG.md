@@ -28922,8 +28922,8 @@ verhindert den zweiten.
   für gegnerische Aktionen keinen Status auf dem Ziel (`StatusGainSelf` 0 bei Boshaftigkeit und bei Schlummer; xivapi
   v2, 30.11.2026); erst die Landung zeigt ihn. Kategorien gegengeprüft: Pyretisch (#960) und Verwünschung (#1087) 2.
 - *1 Research, Rollen:* Der Tiefschlag des Tanks stoppt schon jedes nicht unterbrechbare Wirken eines kämpfenden
-  Nicht-Bosses. Der Fußfeger des Nahkämpfers stoppt nur unterbrechbares Wirken; das steht im TODO („Nahkämpfer:
-  Fußfeger stoppt nur unterbrechbares Wirken"). Fernkämpfer haben keinen Stopper für nicht unterbrechbares Wirken.
+  Nicht-Bosses. Die Stolperfalle des Nahkämpfers stoppte nur unterbrechbares Wirken; das behebt A996.
+  Fernkämpfer haben keinen Stopper für nicht unterbrechbares Wirken.
 - *2 Optionen:*
   - (0) belassen;
   - (1) jedes unbekannte Einzelziel-Wirken einmal versuchen;
@@ -28958,6 +28958,43 @@ verhindert den zweiten.
 - *Vorhersage:* `predictions/2026-11-30.json`. `harmful-cast-learned-line-form` prüft die Form jeder Zeile „learned: …
   worth stopping". `harmful-cast-then-stopped` erwartet in einer Sitzung mit einer solchen Zeile einen gewählten Stopp.
 - *Prüfgrad:* statisch an Mitschnitten, Spur und Code; Compile; Prüfskripte. Die Laufzeitbeobachtung steht aus.
+
+### A996 · Ein gegnerisches Wirken stoppen: die Stolperfalle des Nahkämpfers (30.11.2026)
+
+- *Anlass:* die Stufe Nahkämpfer der Regel aus A995 („Universell zuerst"). Die Stolperfalle (Leg Sweep, #7863; 40 s
+  Abklingzeit, Nahkampfreichweite, xivapi v2, 30.11.2026) lief nur über die Unterbrechung. Damit traf sie nur Wirken,
+  die das Spiel als unterbrechbar führt (`ObjectHelper.CanInterrupt`). Eine Fläche auf die Gruppe oder ein als schädlich
+  gelerntes Wirken eines Nicht-Bosses landete, wo der Tank es mit Tiefschlag (#7540, 25 s) gestoppt hätte
+  (`ModifyLowBlowPvE`).
+- *2 Optionen:*
+  - (0) belassen;
+  - (1) wie der Tiefschlag jedes nicht unterbrechbare Wirken eines kämpfenden Nicht-Bosses;
+  - (2) nur das stoppenswerte nach `IsCastWorthStopping`, das nicht unterbrechbar ist, unter der Option des Stopps;
+  - (3) wie (2), aber zurückgehalten für ein mögliches unterbrechbares Wirken.
+- *3 Abwägung:* (2) gewählt. Sie stoppt den sicheren Schaden jetzt und lässt das unterbrechbare Wirken der Unterbrechung
+  und ihrer Einstellung. (1) verbraucht die 40 s auch auf ein Wirken, das niemandem schadet. (3) wiegt einen Schaden,
+  der vielleicht kommt, über einen, der sicher landet; das widerspricht seiner Spielweise. Preis von (2): Ein
+  unterbrechbares Wirken, das in den 40 s danach beginnt, findet keine Stolperfalle; sie ist der einzige Stopper des
+  Nahkämpfers.
+- *5 Review:*
+  - Die Zeit reicht, wenn vom Wirken mehr übrig ist als die Laufzeit bis zur Wirkung und der gelernte Rest. Das ist
+    dieselbe Rechnung wie für Sanctga; `StopLag` ist jetzt eine gemeinsame Funktion.
+  - Gewoben wird nur mit `EnoughWeaveTime`. Das ist die Torbedingung von Schnitter und Viper (`HasOwnInterruptGate`),
+    also gilt der Weg auch für sie.
+  - Nie unter Mudra.
+  - Ein Gegner, der sich nicht mehr betäuben lässt (`StunWatch.CanStillBeStunned`), wird ausgelassen.
+  - Ort: Beide Betäubungen, der Tiefschlag des Tanks und die neue Stolperfalle, saßen im allgemeinen Fähigkeitenpfad
+    (`GeneralUsingAbility`). Der läuft erst nach den Angriffsfähigkeiten (`CustomRotation.Ability`), also kam die
+    Betäubung nur in einem Webfenster, das kein Angriff nahm. Dieselbe Klasse ist an beiden behoben: Beide stehen jetzt
+    gleich nach der Unterbrechung und vor jedem Angriff. Preis: Eine Angriffsfähigkeit rückt um ein Webfenster.
+    Konzept 10 ist nachgezogen.
+  - Die Option ist „Stop an enemy's cast with the job's stun or a sleep (experimental)", ab Werk an. Ihr Filter zeigt
+    sie jetzt auch dem Nahkämpfer; ihr Text nennt ihn und die schädlichen Wirken.
+- *6 Falsifikation:* Ausgeliefert, und nichts ändert sich? Das geschieht, wenn die Stolperfalle abklingt, der Gegner
+  immun oder ein Boss ist, außer Reichweite steht oder keine Webzeit bleibt.
+- *Vorhersage:* `predictions/2026-11-30.json`, `melee-stun-stop-not-interruptible`: Jede Zeile „stop a cast ->
+  Stolperfalle" nennt „interruptible False".
+- *Prüfgrad:* statisch, Compile, Prüfskripte; Laufzeitbeobachtung offen.
 
 ## B · Commit-Register (Fork vs. `upstream/main`)
 

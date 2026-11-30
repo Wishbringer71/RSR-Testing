@@ -32,13 +32,6 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 ## Offene Arbeit
 
-### Nahkämpfer: Fußfeger stoppt nur unterbrechbares Wirken · N
-*Im Kampf:* Ein Nahkämpfer betäubt mit Fußfeger nur, was das Spiel als unterbrechbar führt (Weg über die Unterbrechung,
-`ObjectHelper.CanInterrupt`); eine Fläche auf die Gruppe oder ein als schädlich gelerntes Wirken eines Nicht-Bosses
-landet, wo der Tank es mit Tiefschlag gestoppt hätte (`ModifyLowBlowPvE`). *Preis:* 40 s Abklingzeit gegen das nächste
-unterbrechbare Wirken; Reaper und Viper führen eine eigene Torbedingung (`HasOwnInterruptGate`). *Nächster Schritt:*
-Loop über die Stufe Nahkämpfer mit `SleepInterruptWatch.IsCastWorthStopping` als Maß. *Konzept:* 08, „Andere schädliche
-Wirkungen", Rollen.
 
 ## Technische Schuld
 

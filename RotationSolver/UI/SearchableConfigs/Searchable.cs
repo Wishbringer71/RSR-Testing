@@ -88,12 +88,14 @@ internal readonly struct JobFilter
 				];
 				break;
 
-			// The roles with a sleep: Repose for healers, Sleep for casters.
+			// The roles whose stop of an enemy's cast the setting governs: Repose for healers, Sleep for casters, and since
+			// A996 Leg Sweep for the melee (concept 08, "Entscheidung").
 			case JobFilterType.Sleep:
 				JobRoles =
 				[
 					JobRole.Healer,
 					JobRole.RangedMagical,
+					JobRole.Melee,
 				];
 				break;
 		}

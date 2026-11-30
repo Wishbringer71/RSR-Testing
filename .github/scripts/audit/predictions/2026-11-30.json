@@ -12,5 +12,12 @@
   "kind": "present",
   "situation": "learned: .+ - its casts are worth stopping from now on",
   "match": "(sleep to stop a cast -> |stop a cast -> )"
+ },
+ {
+  "id": "melee-stun-stop-not-interruptible",
+  "archive": "A996",
+  "kind": "each",
+  "situation": "stop a cast -> (Stolperfalle|Leg Sweep) #7863 on ",
+  "match": "stop a cast -> (Stolperfalle|Leg Sweep) #7863 on .+, interruptible False, needs [0-9]+[,.][0-9] s$"
  }
 ]
