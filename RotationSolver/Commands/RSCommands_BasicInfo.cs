@@ -30,17 +30,17 @@ namespace RotationSolver.Commands
 
 		internal static void Disable()
 		{
-			var registered = _commandsEnabled;
+			var wasEnabled = _commandsEnabled;
 			_commandsEnabled = false;
 			started = false;
 			_targetDelayPending = false;
-			// A988: ChangeUITranslation disables before the first Enable; removing commands never added made Dalamud log
-			// "Command /rotation not found" as an error at every start.
-			if (registered)
+			if (!wasEnabled)
 			{
-				_ = Svc.Commands.RemoveHandler(Service.COMMAND);
-				_ = Svc.Commands.RemoveHandler(Service.ALTCOMMAND);
+				return;
 			}
+
+			_ = Svc.Commands.RemoveHandler(Service.COMMAND);
+			_ = Svc.Commands.RemoveHandler(Service.ALTCOMMAND);
 		}
 
 		private static void OnCommand(string command, string arguments)

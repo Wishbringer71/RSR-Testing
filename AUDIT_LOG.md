@@ -29035,6 +29035,21 @@ verhindert den zweiten.
 - *Prüfgrad:* Commit-Listen und geänderte Pfade aller zehn; Diffs gelesen bei BossModReborn (Pfade, Bone Bishop),
   GluttonyCombo (Changelog) und Daedalus (Releasetexte).
 
+### A998 · Upstream ab85a41d0 und 7.5.8.15: Befehle, RebornMaterial (02.12.2026)
+
+- *Anlass:* sein Auftrag „sync mit upstream" (02.12.2026). Neu ist ein Commit, ab85a41d0 vom 30.11.2026 („Command hotfix
+  and nuget bump"); Upstream hat dazu das Release 7.5.8.15 getaggt.
+- *Befehle:* `RSCommands.Disable` entfernt `/rotation` und `/rsr` nur noch, wenn sie vorher angemeldet waren. Das ist
+  derselbe Fehler, den der Fork mit b041fe020 behoben hatte (A987/A988: Dalamud meldete bei jedem Start „Command
+  /rotation not found"), und das Verhalten ist dasselbe. Upstreams Fassung ist übernommen; die Datei ist wieder
+  Upstreams, ohne Fork-Zeile. Damit entfällt Merge-Logistik, ohne dass sich im Spiel etwas ändert. Konzept 24 ist
+  nachgezogen.
+- *RebornMaterial 7.5.8.5 → 7.5.8.7 (NuGet):* Laut Quelle (A997) bringt das eine Sperre für den Hook des
+  Gamepad-Blockers und die Breite der Seitenleiste; es wirkt nur auf die Oberfläche. refscan gegen die aktuelle
+  Dalamud-Verteilung: RebornMaterial, ECommons und RotationSolver ohne fehlende Referenz.
+- *main:* Merge 85d303de5, Fork-Version auf 7.5.8.15 gezogen (c985b9a84), Build, Prüfungen, gepusht.
+- *Prüfgrad:* Diff gelesen, Compile, refscan, Prüfskripte.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
