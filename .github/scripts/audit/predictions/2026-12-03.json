@@ -1,0 +1,16 @@
+[
+ {
+  "id": "death-counter-mode-given-back",
+  "archive": "A1003",
+  "kind": "present",
+  "situation": "death counter move: .+ runs, [0-9]+[,.][0-9] s left - BossMod's AI walks you in movement mode Full$",
+  "match": "death counter move: (movement mode PositionalOnly given back|movement mode changed meanwhile - left as it is)$"
+ },
+ {
+  "id": "death-counter-mode-full-cures",
+  "archive": "A1003",
+  "kind": "present",
+  "situation": "death counter move: .+ runs, [0-9]+[,.][0-9] s left - BossMod's AI walks you in movement mode Full$",
+  "match": "death counter move: .+ ended after [0-9]+[,.][0-9] s, [0-9]+[,.][0-9] s left \\(cleansed\\)$"
+ }
+]

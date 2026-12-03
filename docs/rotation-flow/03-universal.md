@@ -3069,6 +3069,39 @@ Strecke und die Ladezeit (beim Taurus rund 8 s abseits) und nur, solange der Zä
   Positional-Bewegung deshalb in jeder solchen Lücke und schloss 20 bis 50 ms später wieder (seine Spur 17:37:20, A990).
   Seit A990 gilt die KI ab ihrem ersten Ziel im Kampf bis zu seinem Ende als gehend, für beide Bewegungen über dieselbe
   Prüfung (`BossModMove`). Preis: Schaltet er sie mitten im Kampf ab, bewegt RSR erst im nächsten.
+- *KI im Modus „Positional only“ (BossModReborn 3014155f0, 30.11.2026; A1003):* In diesem Modus läuft die KI nur für
+  Positionals (`AIBehaviour.BuildNavigationDecision` → `BuildPositionalDecision`): Steht er im Nahkampf nahe der
+  gewünschten Seite, ersetzt sie die Zielzonen des Moduls durch die Seite, sonst bleibt sie stehen. Zur Heilung geht sie
+  nie. RSRs eigene Voreinstellung hilft nicht: `NormalMovement` tut nichts, solange die KI eingeschaltet ist
+  (`AIManager.Instance?.Beh != null`, „prevent both AI movement modes from being active at the same time“), und die KI
+  setzt bei einem Ziel ihre eigene Voreinstellung (`autorot.Preset = AIPreset`). Ob die KI eingeschaltet ist, sagt
+  BossMod über keine Schnittstelle; `AI.IsNavigating` ist auch bei eingeschalteter KI zwischen zwei Zielen falsch, und
+  ein Nahkämpfer, der schon auf seiner Seite steht, oder ein Fernkämpfer erzeugt im Modus nie ein Ziel. *Optionen:*
+  - (0) belassen: Niemand geht zur Heilung, der Zähler tötet.
+  - (1) die KI pausieren (`AI.PauseMovement`) und RSRs Voreinstellung aktivieren: wirkt nicht, weil `NormalMovement`
+    auch bei pausierter KI aussetzt (die Prüfung fragt nur nach `Beh`), und die Pause schreibt `ForbidMovement` ohne
+    Rücknahme beim Neuladen von BossMod.
+  - (2) den Modus für die Dauer des Zählers vorübergehend auf „Full“ stellen (`Configuration.SetTransient`, nie
+    gespeichert). Dann geht eine eingeschaltete KI selbst zur Heilung, mit den Zonen des Moduls, wie es die
+    Voraussetzung oben für den Modus „Full“ annimmt.
+
+  *Gewählt:* (2), unabhängig davon, ob die KI eingeschaltet ist, weil RSR das nicht lesen kann: Bei ausgeschalteter
+  KI ist der Modus ein Feld ohne Wirkung, und RSRs Voreinstellung geht wie bisher. Den Modus liest RSR je Zähler einmal
+  über `Configuration` mit `["AIConfig", "MovementMode"]`. Steht er auf „PositionalOnly“, stellt RSR ihn auf „Full“ und
+  prüft durch erneutes Lesen, dass „Full“ steht. Geht danach die KI, gibt RSRs Voreinstellung nach wie bisher; der
+  Modus bleibt „Full“ bis zum Ende des Zählers. Eine fremde Voreinstellung hält nur RSRs Voreinstellung zurück, nicht
+  den Modus: Bei eingeschalteter KI ist ihre eigene gesetzt, sobald sie ein Ziel hat. Endet der Zähler oder entfällt
+  eine Grundbedingung (Option, RSR spielt, Kampf, PvP, BossMod läuft), stellt RSR den alten Wert ungespeichert zurück,
+  nach dem Muster der Übernahme der Animationssperre (`AnimationLockTweak.GiveBackOtherTools`), aber nur, wenn noch
+  „Full“ steht. *Selbstkontrolle:* wie bei RSRs Voreinstellung – ein Zähler, der abläuft, während RSR den Modus gestellt
+  hat, ist ein Fehlschlag; der zweite für denselben Status schaltet den Eingriff für ihn bis zum Gebietswechsel ab.
+  *Preis:* Für die Dauer des Zählers bewegt die KI wie im Modus „Full“, also auch Ausweichen, Folgen und der Abstand
+  zum Ziel, die du sonst ausgeschaltet hast; das wiegt gegen einen sicheren Tod leicht. Stellst du in der Zeit selbst
+  auf „Full“, ist das von RSRs Wert nicht zu unterscheiden und wird zurückgestellt; gespeichert bleibt deine Wahl.
+  Endet RSR mitten im Zähler unsauber (Absturz), bleibt „Full“ bis zum nächsten Laden von BossMod; gespeichert wird es
+  nicht. Kennt BossMod das Feld nicht (ältere Fassung), antwortet es mit einer Fehlermeldung, und RSR ändert nichts.
+  Spur: „death counter move: … runs, … s left - BossMod's AI walks you in movement mode Full“, „death counter move:
+  movement mode PositionalOnly given back“.
 - *Im Fenster:* RSR legt einmal je Sitzung die Voreinstellung „RSR Death Counter“ an („Automatic movement“: Ziel Pathfind)
   und aktiviert sie; das Positional-Fenster schließt solange („a death counter runs“). Endet der Zähler oder eine
   Bedingung, deaktiviert RSR sie wieder; du bleibst stehen, wo du bist.

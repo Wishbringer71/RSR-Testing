@@ -32,16 +32,6 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 ## Offene Arbeit
 
-### BossMods KI im Modus „Positional only“: niemand geht zur Heilung des Todeszählers · N
-*Im Kampf:* BossModReborn 3014155f0 (30.11.2026) hat einen KI-Modus „Positional only“: Die KI läuft nur noch für
-Positionals und leert dafür die Zielzonen des Moduls, also auch die Heilkachel gegen Verhängnis. RSR hält seine
-Todeszähler-Bewegung zurück, sobald die KI in einem Kampf gelaufen ist („BossMod's AI walks you in this fight“). In
-diesem Modus geht also niemand zur Heilung. Das ist kein Rückschritt gegenüber der Zeit vor A990, aber A990 wirkt dort
-nicht. *Ort:* `BossModMove.AiWalks`, `DeathCounterMove`. *Nächster Schritt:* Loop über die Wege, die BossMod anbietet.
-Den Modus liest `Configuration` mit `["AIConfig", "MovementMode"]` aus; `AI.PauseMovement` pausiert die KI;
-`Configuration.SetTransient` stellt den Modus vorübergehend um, ohne zu speichern. Zu klären ist, welcher Weg die
-Kachel sicher erreicht, ohne dass zwei Steuerungen gegeneinander laufen. *Konzept:* 03, „Tödlicher Zähler“.
-
 
 ## Technische Schuld
 

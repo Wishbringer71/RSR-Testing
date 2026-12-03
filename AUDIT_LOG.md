@@ -29175,6 +29175,46 @@ verhindert den zweiten.
 - *Prüfgrad:* Commit-Listen und Pfade aller 16. Diffs gelesen bei BossModReborn (KI, `GoToPositional`, IPC), WrathCombo
   und GluttonyCombo (HP-Verfolgung) sowie den Spielblättern.
 
+### A1003 · Todeszähler: BossMods KI im Modus „Positional only“ (03.12.2026)
+
+- *Anlass:* TODO „BossMods KI im Modus „Positional only“: niemand geht zur Heilung des Todeszählers“ (aus A1002), unter
+  seinem Auftrag „weiter mit todo im vollen loop“.
+- *Research (BossModReborn 3014155f0, 30.11.2026, Klon frisch geholt):*
+  - `AIBehaviour.BuildNavigationDecision` geht im Modus „PositionalOnly“ nur in `BuildPositionalDecision`. Die Zielzonen
+    ersetzt sie nur im Nahkampf nahe der gewünschten Seite; zur Heilung geht sie nie.
+  - `NormalMovement.Execute` kehrt sofort zurück, solange `AIManager.Instance?.Beh != null`, also bei jeder
+    eingeschalteten KI, auch pausiert. RSRs Voreinstellung bewegt dann nicht. Die KI setzt bei einem Ziel außerdem ihre
+    eigene Voreinstellung (`autorot.Preset = AIPreset`).
+  - Ob die KI eingeschaltet ist, gibt keine Schnittstelle preis (`AI.IsNavigating`, `AI.GetPreset` nennen es nicht).
+  - `ConfigRoot.ConsoleCommand` liest mit zwei Argumenten den Wert als Enum-Namen; `SetTransient` setzt ihn ohne zu
+    speichern; ein ausdrücklicher Set ohne Speichern ersetzt die Überschreibung dieses einen Felds. Ein unbekanntes Feld
+    antwortet mit einer Zeile Fehlertext.
+  - *Berichtigt:* A1002 und der TODO-Eintrag sagten, die KI leere in diesem Modus die Zielzonen des Moduls (allgemein).
+    Das gilt nur nahe der Seite; der Grund, warum niemand zur Heilung geht, ist das Aussetzen von `NormalMovement` bei
+    eingeschalteter KI. Die Folge (niemand geht) war richtig.
+- *Optionen:* belassen; KI pausieren und RSRs Voreinstellung (wirkt nicht, siehe oben); den Modus für den Zähler auf
+  „Full“ stellen. Gewählt das Letzte, auch bei ausgeschalteter KI, weil RSR das nicht unterscheiden kann und das Feld
+  dann ohne Wirkung ist (Konzept 03, „KI im Modus „Positional only““).
+- *Falsifikation:* (1) kein Defekt – widerlegt am Quelltext (`NormalMovement` setzt aus, `BuildPositionalDecision` geht
+  nie zur Heilung). (2) Option falsch – im Modus „Full“ baut die KI ihre Entscheidung aus den Zonen des Moduls, wie für
+  A990 angenommen; RSRs Voreinstellung bleibt der Weg bei ausgeschalteter KI. (3) ausgeliefert, nichts ändert sich –
+  möglich, wenn BossMod den Wert nicht annimmt (Spur „BossMod did not take movement mode Full“) oder das Feld nicht
+  kennt (keine Änderung, kein Eintrag); die Vorhersage unten prüft es.
+- *Umsetzung (`DeathCounterMove`):* `LendFullMovement` liest den Modus je Zähler einmal, stellt „PositionalOnly“ auf
+  „Full“ und prüft durch erneutes Lesen; `GiveModeBack` stellt beim Ende ungespeichert zurück, nur wenn noch „Full“
+  steht. Der Zähler, für den RSR handelt (`Acting`), ist jetzt vom Aktivsein der Voreinstellung (`Active`) getrennt: Die
+  Selbstkontrolle (Fehlschlag, zweiter schaltet ab) gilt für beide Wege; geht die KI, gibt nur RSRs Voreinstellung nach.
+- *Preis:* Für die Dauer des Zählers bewegt die KI wie im Modus „Full“ (Ausweichen, Folgen). Stellt er in der Zeit
+  selbst auf „Full“, wird zurückgestellt; gespeichert bleibt seine Wahl. Nach einem Absturz von RSR bleibt „Full“ bis
+  zum Neuladen von BossMod, ungespeichert.
+- *Prüfgrad:* statisch am Quelltext von BossModReborn 3014155f0, Compile, `run_ci_checks.py` (69 Schritte, 0 Fehler).
+  Im Spiel nicht beobachtet; kein unabhängiger Prüfer, weil der Eingriff die bestehende Bewegung nur auf einen Modus
+  der KI ausdehnt, der vorher nichts tat (bei Fehlschlag gilt nach dem zweiten das Verhalten ohne Regel).
+- *Vorhersage:* In einem Kampf mit Todeszähler und KI im Modus „Positional only“ steht in `DefenseTrace.log`
+  „death counter move: … runs, … s left - BossMod's AI walks you in movement mode Full“, danach „… ended after … s, …
+  s left (cleansed)“ und „death counter move: movement mode PositionalOnly given back“ (`predictions/2026-12-03.json`).
+  Widerlegt: „… ran out while BossMod walked you“ nach dieser Zeile.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
@@ -29571,3 +29611,4 @@ geben den Stand vom 14.10.2026 wieder.
 | C239 | A957 (21.11.2026), Konzept 12: „bei schnellerem GCD läuft der Buff bei seiner Abklingzeit, und keiner geht verloren“ für den einzigen Beschwörer | Widerlegt für Kämpfe ohne Raidbuff eines anderen: der Buff fiel 17 bis 32 s vor Solar und in keine Demi-Phase (A974) | A974 |
 | C240 | Konzept 02 (4bcec2a82, 19.11.2026), B2a: „BossMods KI … folgt RSRs Seite schon (`FollowRSRDesiredPositional`)“; A948: Ursache der ausbleibenden Bewegung sei die Sperre „the target faces you“ | Widerlegt beziehungsweise unvollständig: Bis Upstream b515647b7 erreichte RSRs `DesiredPositionalChanged` BossModReborn nie (Feldinitialisierer überschrieb den IPC-Auslöser); BossMod kannte nur die Seite von seinem Start, und ihr Modul las sie statt der Strategie. Geprüft war nur, dass BossMod den Schalter hat, nicht dass der Wert ankommt (A985) |
 | C241 | A991 (29.11.2026), Konzept 23, G7: Nach einem gebrochenen Schlaf kein Schlaf mehr im ganzen Kampf, nach dem zweiten keiner mehr auf dem Stockwerk | Widerlegt (sein Einwand, 30.11.2026; A994): Ein gebrochener Schlaf belegt nur, dass die Gruppe diesen Gegner trifft; für andere Gegner und andere Kämpfe trug er nichts, die Sperre für das Stockwerk hatte keine Kausalität. Ersetzt durch Prüfung und Markierung je Gegner. |
+| C242 | A1002 (03.12.2026) und TODO: „Darin läuft die KI nur für Positionals und leert die Zielzonen des Moduls“ | Widerrufen in A1003: Sie ersetzt die Zonen nur im Nahkampf nahe der gewünschten Seite. Dass niemand zur Heilung geht, liegt daran, dass `NormalMovement` bei eingeschalteter KI aussetzt und die KI in diesem Modus nie zur Heilung geht. |
