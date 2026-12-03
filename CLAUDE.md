@@ -86,6 +86,7 @@ Diese Datei gilt in jeder Lage. Die übrigen Regeln stehen je genau einmal im Re
 - Sonst gebündelt, erst nach vollständiger Abarbeitung des ganzen TODO, mit durchgerechneten Konsequenzen und Empfehlung (→ „Vorlagen an ihn"); jede Frage zuvor in einem eigenen Loop kritisch geprüft, mit Lösungsvorschlägen und Antithese (seine Vorgabe, 05.11.2026). Bis dahin arbeite ich die übrigen Punkte ab; ein Punkt, der an der Frage hängt, wartet, die anderen nicht.
 
 **Bevor ich etwas Gebautes entferne**
+- Datenhygiene gehört zu meiner Arbeit (seine Vorgabe, 03.12.2026: „wenn du code umbaust, läßt du schließlich alte codefragmente auch nicht liegen. genauso sind obsolete tests, branches und andere überflüssig gewordene dinge zu behandeln. aber nie ungeprüft. es muss absolut klar sein, dass nichts gelöscht wird, was noch benötigt werden kann. lieber vorsichtig sein“). Was eine Änderung überflüssig macht – Codefragmente, Prüfskripte und Selbsttests, Vorhersagen, Branches, Konzeptstellen, Dateien –, räume ich im selben Zug weg. Entfernt wird nur, was nachweislich nicht mehr gebraucht werden kann: kein Aufrufer, Leser oder Verweis (`lsp_query.py refs`, Textsuche über Code, Konzepte, Skripte und CI), kein Inhalt, der nur dort liegt (bei Branches `check_sync_state.py`), und die Prüfung unten. Bleibt ein Zweifel, bleibt es stehen, mit Grund im Archiv.
 - Prüfen, ob es sinnvoll war (seine Vorgabe, 14.11.2026: „Bevor du irgendwas gebautes entfernst, hast du zu prüfen, ob es sinnvoll war. Einfach so löschen ist nicht!“, A813): wofür es gebaut wurde (Archiv, `git log -S`), was es im Kampf bewirkt oder misst, und je Teil die Bilanz mit und ohne ihn. Gilt für Code, Prüfmittel, Regeln und Konzepte.
 - „Die Vorgabe verlangt es nicht“ belegt nur, dass es keine Pflicht ist, nicht dass es nutzlos ist. Was Nutzen hat, bleibt oder geht in einfacherer Form weiter; entfernt wird erst ohne Nutzen oder wenn sein Preis den Nutzen überwiegt, mit dieser Bilanz im Archiv.
 
@@ -246,7 +247,7 @@ Gilt für jede Regel, im Code wie im Konzept (seine Vorgabe, 26.09.2026; für di
 - Klein geschnitten committet. Gepusht wird je abgeschlossenem Auftragspunkt, nicht je Commit, denn jeder Push kostet
   einen CI-Lauf aus seinem Kontingent (seine Vorgabe, 19.11.2026: „ci minuten generell senken“, A893). Ein eigener
   Branch je Vorhaben ist nicht nötig.
-- Vollständig gemergte Branches sind Löschfälle; ich melde sie ihm.
+- Vollständig gemergte Remote-Branches sind Löschfälle; Ref-Löschungen sind dieser Sitzungsart gesperrt (→ „Grenzen und Löschungen“), deshalb melde ich sie ihm. Lokale lösche ich selbst (ebenda).
 - Bleibt ein angeforderter CI-Lauf aus: zuerst `mergeable_state` messen und die Basis mergen.
 - Commit-Identität nicht überschreiben (`user.name = Claude`, `user.email = noreply@anthropic.com`; kein `git -c user.name=… -c user.email=…`). Sein Klarname und seine private Adresse gehören in keinen Commit; `.githooks/pre-commit` (für Merges ohne Konflikt über `pre-merge-commit`) und `check_commit_identity.py` sperren fremde Adressen und Namen; `core.hooksPath` setzt der Sitzungsbrief.
 

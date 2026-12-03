@@ -29072,6 +29072,24 @@ verhindert den zweiten.
   Danach gesendet: `git cherry` gegen `origin/main` „-“ für 51e1c4521, Branch gelöscht (03.12.2026).
 - *Prüfgrad:* Selbsttest, Messung am Branch („every change held by a remote branch“), Prüfskripte.
 
+### A1000 · Datenhygiene als Teil der Arbeit (03.12.2026)
+
+- *Anlass:* seine Vorgabe (03.12.2026), Wortlaut in CLAUDE.md, „Bevor ich etwas Gebautes entferne“: Überflüssig
+  Gewordenes räume ich weg – Codefragmente, Tests, Branches und andere Dinge –, aber nie ungeprüft, und nur, wenn
+  absolut klar ist, dass es nicht mehr gebraucht werden kann.
+- *Eingearbeitet:* Der neue Punkt steht vor der bestehenden Prüfung, ob etwas sinnvoll war (A813). Er nennt die
+  Messwege: `lsp_query.py refs`, die Textsuche über Code, Konzepte, Skripte und CI, `check_sync_state.py` für Branches.
+  Bei Zweifel bleibt es stehen, mit Grund im Archiv. Der Punkt zu gemergten Branches unterscheidet jetzt zwischen
+  Remote und lokal: Ref-Löschungen auf dem Remote sind dieser Sitzungsart gesperrt und gehen als Meldung an ihn;
+  lokale Branches lösche ich selbst (A999).
+- *Angewandt am 03.12.2026:*
+  - Remote: nur `main` und der Arbeits-Branch; der trägt 20 Änderungen, die nicht in `main` sind.
+  - Lokal: nur diese beiden; `claude/fixes-after-7.5.8.7` ist gelöscht (A999).
+  - Reste der Änderungen A994 bis A999: Suche nach `SleepStopped`, den alten Meldungen von `check_sync_state.py` und
+    der entfallenen Vorhersage `deep-dungeon-sleep-stops`. Kein Treffer. Die noch genannten Namen (`GeneralUsingAbility`,
+    `IsKnownStoppedOnOne`, `_failedOnce`) haben jeweils Aufrufer.
+- *Prüfgrad:* Messung der Branches, Textsuche, Prüfskripte.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
