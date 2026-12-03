@@ -29135,6 +29135,46 @@ verhindert den zweiten.
   Dornenschweif richtig. Die Nachricht ist gepusht; ein Umschreiben verlangte einen erzwungenen Push.
 - *Prüfgrad:* statisch, Compile, Prüfskripte. Die Korrekturen sah keine weitere Prüfrunde.
 
+### A1002 · Quellen am Auftragsende: 16 neue Stände, Spiel-Hotfix 7.58h1 (03.12.2026)
+
+- *Anlass:* Am Ende von A1001 meldete `check_source_updates.py` 16 neue Stände. Gelesen wurden je Quelle die Commits
+  seit dem ausgewerteten Stand und die geänderten Pfade; tiefer gelesen, wo ein Pfad RSR berührt.
+- *Spiel-Hotfix 7.58h1 (01.12.2026):*
+  - xivapi/ffxiv-datamining 5d45773d3: Geändert sind 28 Blätter (Addon, World, Item, ENpcResident,
+    FittingShopCategoryItem, das Tippspiel KTG und Questtexte), kein `Action`, kein `Status`. Für Jobs und Regeln
+    bringt der Hotfix keine Änderung; eine Auswertung nach dem Skill `spielpatch` entfällt.
+  - FFXIVClientStructs a9e386206 hat Signaturen nachgezogen, Dalamud 15.0.4.2 das neue ClientStructs übernommen. RSR
+    kompiliert dagegen ohne Warnung (Build vom 03.12.).
+  - Weiß nicht: ob RSRs eigene Signaturen den Hotfix überstehen (`Watcher` ActorControl, `Service` ActorVfxCreate,
+    `NoFallDamageUpdater`). Zum Prüfen fehlt hier die Spieldatei. Bricht eine, schreibt das Dalamud-Protokoll beim
+    Laden „Failed to hook …“.
+- *BossModReborn d73435e03 → 3014155f0 (8 Commits):*
+  - Module für Heavensward und DSR.
+  - Neu: ein KI-Modus „Positional only“. Darin läuft die KI nur für Positionals und leert die Zielzonen des Moduls.
+    RSRs Todeszähler-Bewegung hält sich zurück, sobald die KI läuft, also geht dann niemand zur Heilung. Steht im TODO
+    („BossMods KI im Modus „Positional only““).
+  - `GoToPositional` prüfte True North mit einer Aktions-Id statt der Status-Id; das ist behoben. RSR setzt die
+    Bewegung unter True North schon selbst aus (`ActionUpdater.DesiredPositional`).
+  - `AI.IsNavigating` und die Schnittstelle der Voreinstellungen sind unverändert.
+- *awgil/ffxiv_bossmod (86 Commits):* Module, Umnummerierungen, Rotationen. Neu ist ein Spezialmodus „NoActions“.
+  Übernimmt BossModReborn ihn, verschiebt das die Ordinalzahlen von `SpecialMode`; das fängt `check_bmr_contract.py`.
+- *lalalazy (66 Commits) und WrathCombo (3):* Die HP-Verfolgung von GluttonyCombo zählt geblockte und parierte Treffer
+  jetzt mit, WrathCombo ebenso („Fix autorot pending HP“). RSR zählt sie zentral (`ActionEffectReading.IsDamage`).
+  *Klasse hier gesucht:* Zwei Stellen lasen nur `Damage`. `DeepDungeonCrowd.ObservePartyHit` (Fork, A994) ist auf alle
+  drei Arten erweitert. `Watcher` bei den eigenen Treffern auf Gegner (Upstream, c79f584a5) bleibt: Dass Gegner blocken
+  oder parieren, ist nicht belegt.
+- *Übrige:*
+  - Beiruta: ab85a41d0, schon gemergt (A998).
+  - ECommons: drei Zusätze, keine Entfernung.
+  - Daedalus: nur Verweise auf Versionen.
+  - OverlayPlugin und XivAlexander: Opcodes und Versionen für 7.58h.
+  - Orbwalker: ein Commit ohne Nachricht.
+  - Splatoon: Versionsdatei. t3knical: Download-Zähler. xivanalysis: Übersetzungen.
+  - Für RSR folgt aus keinem davon etwas.
+- *Ergebnis:* ein Fund im Fork (Gruppentreffer) behoben, ein Punkt ins TODO, alle 16 mit `--record` eingetragen.
+- *Prüfgrad:* Commit-Listen und Pfade aller 16. Diffs gelesen bei BossModReborn (KI, `GoToPositional`, IPC), WrathCombo
+  und GluttonyCombo (HP-Verfolgung) sowie den Spielblättern.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

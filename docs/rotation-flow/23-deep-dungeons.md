@@ -347,7 +347,7 @@ und FATEs „gut, wenn alle Gegner in der Nähe schnell zusammen kommen".
   treffen auch die Gegner neben seinem Ziel. Und die Regel sah nicht, ob ihr Schlaf hielt.
   *Was gilt:*
   - *Vor dem Schlaf:* Hat ein Mitspieler den Gegner in der letzten GCD-Länge mit Schaden getroffen (jeder Aktionssatz
-    aus jeder Quelle, `Watcher`), schläft er nicht: Die Gruppe bekämpft ihn, und ihr nächster Treffer weckte ihn. Eigene
+    aus jeder Quelle, `Watcher`; Schaden wie überall in RSR samt geblocktem und pariertem, `ActionEffectReading.IsDamage`), schläft er nicht: Die Gruppe bekämpft ihn, und ihr nächster Treffer weckte ihn. Eigene
     Treffer zählen nicht; RSRs Flächen sparen gehaltene Schläfer ohnehin aus. Ein Begleiter oder eine Beschwörung eines
     Mitglieds (Egi, Königin, Chocobo) zählt wie das Mitglied: Sein Treffer weckt ebenso (Code-Review A1001). Die GCD-Länge ist der Takt, in dem ein
     Tank mit Flächen dieselben Gegner wieder trifft. *Am Mitschnitt:* Von den 24 begonnenen Schlummer lagen 16 auf einem

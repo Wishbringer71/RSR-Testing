@@ -214,7 +214,10 @@ internal static class DeepDungeonCrowd
 		{
 			foreach (var effect in set.TargetEffects)
 			{
-				if (effect.GetSpecificTypeEffect(ECommons.Hooks.ActionEffectTypes.ActionEffectType.Damage, out _))
+				// Damage as RSR reads it everywhere, blocked and parried included (ActionEffectReading.IsDamage, A1002).
+				if (effect.GetSpecificTypeEffect(ECommons.Hooks.ActionEffectTypes.ActionEffectType.Damage, out _)
+					|| effect.GetSpecificTypeEffect(ECommons.Hooks.ActionEffectTypes.ActionEffectType.BlockedDamage, out _)
+					|| effect.GetSpecificTypeEffect(ECommons.Hooks.ActionEffectTypes.ActionEffectType.ParriedDamage, out _))
 				{
 					_partyHitAt[effect.TargetID] = now;
 				}

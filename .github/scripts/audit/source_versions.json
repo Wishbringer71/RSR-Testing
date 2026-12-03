@@ -3,8 +3,8 @@
  "sources": [
   {
    "repo": "aers/FFXIVClientStructs",
-   "commit": "a318c0b05",
-   "date": "2026-11-26",
+   "commit": "a9e386206",
+   "date": "2026-12-03",
    "use": "Client-API"
   },
   {
@@ -21,26 +21,26 @@
   },
   {
    "repo": "awgil/ffxiv_bossmod",
-   "commit": "02a16b442",
-   "date": "2026-11-19",
+   "commit": "6e74941cb",
+   "date": "2026-12-03",
    "use": "BossMod (Original)"
   },
   {
    "repo": "BeirutaNa1na/RotationSolverReborn",
-   "commit": "5742dfc1f",
-   "date": "2026-11-30",
+   "commit": "ab85a41d0",
+   "date": "2026-12-03",
    "use": "Beiruta-Rotationen"
   },
   {
    "repo": "dajoey/lalalazy",
-   "commit": "f74cb5405",
-   "date": "2026-11-30",
+   "commit": "ca9fbb5a6",
+   "date": "2026-12-03",
    "use": "GluttonyCombo, LazyCrucible: Crucible-Aufzeichnungen, Sanduhr, Futter (A674, A679)"
   },
   {
    "repo": "FFXIV-CombatReborn/BossmodReborn",
-   "commit": "d73435e03",
-   "date": "2026-11-30",
+   "commit": "3014155f0",
+   "date": "2026-12-03",
    "use": "Crucible-Module, Mechaniken, Vertrag mit RSR (Konzept 21, Code.md), Blickliste GazeActions.g.cs (Konzept 13), Projektion in die 3D-Welt und Ringe im Modulcode (Konzept 13, A921)"
   },
   {
@@ -51,8 +51,8 @@
   },
   {
    "repo": "goatcorp/Dalamud",
-   "commit": "d0e93484f",
-   "date": "2026-11-19",
+   "commit": "59e118198",
+   "date": "2026-12-03",
    "use": "Client-API"
   },
   {
@@ -105,8 +105,8 @@
   },
   {
    "repo": "NightmareXIV/ECommons",
-   "commit": "53c041745",
-   "date": "2026-11-30",
+   "commit": "6079f81e4",
+   "date": "2026-12-03",
    "use": "Client-API"
   },
   {
@@ -117,8 +117,8 @@
   },
   {
    "repo": "ofnature/Daedalus",
-   "commit": "bc7455291",
-   "date": "2026-11-30",
+   "commit": "b32005d0b",
+   "date": "2026-12-03",
    "use": "Feldnotizen, Rotationen aller Jobs, Crucible (A600, A660)"
   },
   {
@@ -129,20 +129,20 @@
   },
   {
    "repo": "OverlayPlugin/OverlayPlugin",
-   "commit": "af064b3",
-   "date": "2026-11-18",
+   "commit": "e4974907b",
+   "date": "2026-12-03",
    "use": "Mitschnittzeile 261: Speicherstellen von PCTargetID (Blickziel) und NPCTargetID (A724)"
   },
   {
    "repo": "PunishXIV/Orbwalker",
-   "commit": "fcfdb56bcb520f1d6480b89ac9725d7ee70fc9aa",
-   "date": "2026-09-16",
+   "commit": "b304528df",
+   "date": "2026-12-03",
    "use": "Bewegung beim Wirken"
   },
   {
    "repo": "PunishXIV/WrathCombo",
-   "commit": "3beada0ee",
-   "date": "2026-11-30",
+   "commit": "e34e8b848",
+   "date": "2026-12-03",
    "use": "anderes Rotationswerkzeug (konzepte.md)"
   },
   {
@@ -183,8 +183,8 @@
   },
   {
    "repo": "t3knical/DalamudPlugins",
-   "commit": "17452e3da",
-   "date": "2026-11-30",
+   "commit": "0913b6531",
+   "date": "2026-12-03",
    "use": "Tekz-BossmodReborn-Fork (Zielvorrang je Kampf), BeastMasterHelper (A667)"
   },
   {
@@ -195,14 +195,14 @@
   },
   {
    "repo": "xivanalysis/xivanalysis",
-   "commit": "45333826d",
-   "date": "2026-11-30",
+   "commit": "59ade47d6",
+   "date": "2026-12-03",
    "use": "Bewertung je Job (konzepte.md)"
   },
   {
    "repo": "xivapi/ffxiv-datamining",
-   "commit": "a9f3a28",
-   "date": "2026-11-18",
+   "commit": "5d45773d3",
+   "date": "2026-12-03",
    "use": "Spieldaten"
   },
   {
@@ -219,8 +219,8 @@
   },
   {
    "repo": "Soreepeong/XivAlexander",
-   "commit": "d36c110",
-   "date": "2026-11-18",
+   "commit": "e74e0acaa",
+   "date": "2026-12-03",
    "use": "Animationssperre: Netzlaufzeit am Socket, Serveranteil (A753)"
   },
   {
@@ -237,8 +237,8 @@
   },
   {
    "repo": "PunishXIV/Splatoon",
-   "commit": "0acc9086e",
-   "date": "2026-11-26",
+   "commit": "8bda65cd9",
+   "date": "2026-12-03",
    "use": "Projection, IPC, Einstellungen der Projection (Konzept 13, A920, A921)"
   },
   {
