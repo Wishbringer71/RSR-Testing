@@ -29123,7 +29123,16 @@ verhindert den zweiten.
   7. Nahm BossMod die Voreinstellung nicht an, fragte RSR in jedem Bild erneut. *Behoben:* einmal je Zähler.
   8. Der Filter `JobFilterType.Sleep` gilt seit A996 auch für den Nahkämpfer. *Behoben:* Ein Kommentar sagt es. Der Name
      bleibt, weil das Enum öffentliche Schnittstelle ist.
-- *Konzepte:* 03 („Selbstkontrolle“), 08 (Grundlagen, Nahkämpfer) und 23 (G7) sind nachgezogen.
+- *Audit derselben Commits gegen die Defektklasse „gelernte Werte ohne Alterung“:* Einträge in
+  `HarmfulEnemyCasts.json`, die seit A995 (30.11.) aus unsichtbaren Status gelernt wurden, wären nach Befund 2
+  geblieben: Die Marke altert nicht, und ein Schlaf, der das Wirken stoppt, sperrt es nicht. *Behoben:* Neue Einträge
+  tragen Bit 4 (`HarmfulCast.Shown`). Einträge ohne es lässt das Laden weg (`prune`), und das Speichern holt sie nicht
+  aus der Datei zurück (`keep`). Die nächste Landung lehrt sie neu. Seine Datei wird dafür nicht gelöscht. Der Meldetext
+  zum Aussortieren beim Laden nennt jetzt alle Gründe, statt nur die der Flächentabelle.
+- *Konzepte:* 03 („Selbstkontrolle“), 08 (Grundlagen, Nahkämpfer, Gespeichertes Wissen) und 23 (G7) sind nachgezogen.
+- *Fehler in der Commit-Nachricht von 916110a26:* Dort steht „#3913 from Spiked Tail“. Spiked Tail ist der Stachelschweif
+  (#50276); #3913 kam vom Dornenschweif, dessen englischer Name nicht nachgeschlagen ist. Archiv und Konzept nennen den
+  Dornenschweif richtig. Die Nachricht ist gepusht; ein Umschreiben verlangte einen erzwungenen Push.
 - *Prüfgrad:* statisch, Compile, Prüfskripte. Die Korrekturen sah keine weitere Prüfrunde.
 
 ## B · Commit-Register (Fork vs. `upstream/main`)

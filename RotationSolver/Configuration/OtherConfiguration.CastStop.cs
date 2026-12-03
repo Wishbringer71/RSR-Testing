@@ -5,6 +5,22 @@ internal partial class OtherConfiguration
 {
 	internal static Task SaveHarmfulEnemyCasts() => SaveList(nameof(HarmfulEnemyCasts));
 
+	// A1001: entries learned before only shown statuses counted - a hidden mechanic status may have marked them - go on load;
+	// the next landing teaches them again.
+	private static int DropHarmfulCastsLearnedHidden(Dictionary<uint, int> table)
+	{
+		var dropped = 0;
+		foreach (var id in new List<uint>(table.Keys))
+		{
+			if (!Engine.Helpers.HarmfulCasts.LearnedShown(table[id]) && table.Remove(id))
+			{
+				dropped++;
+			}
+		}
+
+		return dropped;
+	}
+
 	private static Dictionary<uint, int> CopyHarmfulCasts()
 	{
 		lock (HarmfulCastsGate)

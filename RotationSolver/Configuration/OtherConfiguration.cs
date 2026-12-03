@@ -859,7 +859,7 @@ internal sealed partial class OtherConfiguration
 				: fromBackup ? $"file unreadable, set aside as .corrupt, {read} {noun} from its backup"
 				: failed ? "file unreadable, set aside as .corrupt, no readable backup"
 				: $"{read} {noun} " + (revision != null ? "in the file" : "from file")
-					+ (pruned > 0 ? $", {pruned} invalid or above a whole max HP left out" : string.Empty);
+					+ (pruned > 0 ? $", {pruned} left out by the table's own rule (invalid, above a whole max HP, or learned under an older rule)" : string.Empty);
 			report($"{(failed ? "LOAD FAILED" : "loaded")} {DateTime.Now:HH:mm:ss}: {file}"
 				+ (revision != null ? $"; the readers see {value.Count} {noun} from the revisions"
 					: (failed && !fromBackup) || !existed ? ", started empty" : string.Empty));
@@ -973,7 +973,8 @@ internal sealed partial class OtherConfiguration
 			Math.Max, state => InterruptibleKindsStoreState = state, "enemy kind(s) casting interruptibly"),
 		new LearnedFile<int>(nameof(HarmfulEnemyCasts), CopyHarmfulCasts,
 			v => { lock (HarmfulCastsGate) { HarmfulEnemyCasts = v; } },
-			(first, second) => first | second, state => HarmfulCastsStoreState = state, "enemy action(s) seen to harm"),
+			(first, second) => first | second, state => HarmfulCastsStoreState = state, "enemy action(s) seen to harm",
+			Engine.Helpers.HarmfulCasts.LearnedShown, DropHarmfulCastsLearnedHidden),
 		new LearnedFile<int>(nameof(DangerousAreas), CopyDangerousAreas,
 			v => { lock (DangerousAreasGate) { DangerousAreas = v; } },
 			Math.Max, state => DangerousAreasStoreState = state, "area(s) with a danger seen"),

@@ -12,6 +12,12 @@ internal enum HarmfulCast
 
 	/// <summary>It put a beneficial status on an enemy, or healed one.</summary>
 	AidsEnemy = HarmsMember << 1,
+
+	/// <summary>
+	/// Learned since A1001, from statuses the game shows only. An entry without it was learned when hidden statuses counted
+	/// too; the store leaves it out on load and on save (<see cref="HarmfulCasts.LearnedShown"/>).
+	/// </summary>
+	Shown = AidsEnemy << 1,
 }
 
 /// <summary>
@@ -26,6 +32,9 @@ internal enum HarmfulCast
 /// </remarks>
 internal static class HarmfulCasts
 {
+	/// <summary>Whether a stored value was learned from shown statuses only (A1001) - the store keeps no other.</summary>
+	internal static bool LearnedShown(int value) => (value & (int)HarmfulCast.Shown) != 0;
+
 	/// <summary>What <paramref name="actionId"/> was seen to do; <see cref="HarmfulCast.None"/> before its first such landing.</summary>
 	/// <param name="actionId">The enemy's action.</param>
 	/// <returns>The marks learned for it.</returns>
@@ -56,13 +65,13 @@ internal static class HarmfulCasts
 		lock (OtherConfiguration.HarmfulCastsGate)
 		{
 			var before = OtherConfiguration.HarmfulEnemyCasts.GetValueOrDefault(action.RowId);
-			added = marks & ~(HarmfulCast)before;
+			added = marks & ~(HarmfulCast)before & ~HarmfulCast.Shown;
 			if (added == HarmfulCast.None)
 			{
 				return;
 			}
 
-			OtherConfiguration.HarmfulEnemyCasts[action.RowId] = before | (int)marks;
+			OtherConfiguration.HarmfulEnemyCasts[action.RowId] = before | (int)marks | (int)HarmfulCast.Shown;
 		}
 
 		_ = OtherConfiguration.SaveHarmfulEnemyCasts();
