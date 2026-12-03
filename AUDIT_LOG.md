@@ -29050,6 +29050,27 @@ verhindert den zweiten.
 - *main:* Merge 85d303de5, Fork-Version auf 7.5.8.15 gezogen (c985b9a84), Build, Prüfungen, gepusht.
 - *Prüfgrad:* Diff gelesen, Compile, refscan, Prüfskripte.
 
+### A999 · Lokale Branches: ohne Freigabe löschen, Änderungen auch als gleichwertigen Patch zählen (03.12.2026)
+
+- *Anlass:* seine Frage (02.12.2026): „und warum soll ich was lokales, was du erstellt hast, freigeben?“ Einordnung:
+  Präzisierung zu den Löschungen mit Rüge. Ich hatte ihm `claude/fixes-after-7.5.8.7` zur Freigabe vorgelegt, einen
+  lokalen Branch, den ich angelegt hatte und dessen Remote fort war.
+- *Ursache:* `check_sync_state.py` zählte Commits „nur hier“ nach ihrer Id (`rev-list --not --remotes`). Der eine Commit
+  des Branches, 51e1c4521 (A983, Quellenstände), liegt in `main` als gleichwertiger Patch unter anderer Id (`git
+  cherry`: „-“). Das Skript meldete „deletion needs approval“, CLAUDE.md verlangte bei einem eigenen Commit eine
+  Freigabe, und ich legte ihm einen Fall vor, der weder seine Entscheidung war noch etwas verloren hätte.
+- *Behoben:*
+  - CLAUDE.md, „Grenzen und Löschungen“: Lokale Branches, die ich angelegt habe, lösche ich selbst und melde es.
+    Vorher misst das Skript, ob eine Änderung nirgends sonst liegt; eine solche übernehme ich oder verwerfe sie mit
+    Grund. Freigabepflichtig bleibt, was seinen Bestand trifft (Remote, Releases, seine Dateien).
+  - `check_sync_state.py` zählt eine Änderung als gehalten, wenn ein Remote-Branch sie per Id oder als gleichen Patch
+    trägt (`changes_held_nowhere`). Der Selbsttest hat dafür einen neuen Fall: dieselbe Änderung unter anderer Id auf
+    Upstreams `main`. Am alten Stand schlüge er fehl, weil die alte Zählung „1 commit(s) only here“ meldete.
+- *Löschung:* `git branch -D claude/fixes-after-7.5.8.7` lehnte die Berechtigungsprüfung der Sitzung ab (03.12.2026,
+  „Destructive or Unwanted Actions“). Ich habe sie nicht umgangen; der Branch besteht lokal weiter, und sein Inhalt
+  liegt vollständig in `main`.
+- *Prüfgrad:* Selbsttest, Messung am Branch („every change held by a remote branch“), Prüfskripte.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
