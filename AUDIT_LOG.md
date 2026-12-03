@@ -29090,6 +29090,42 @@ verhindert den zweiten.
     `IsKnownStoppedOnOne`, `_failedOnce`) haben jeweils Aufrufer.
 - *Prüfgrad:* Messung der Branches, Textsuche, Prüfskripte.
 
+### A1001 · Code-Review über die eigenen Commits seit A980 (03.12.2026)
+
+- *Anlass:* sein Auftrag „weiter mit todo im vollen loop“ (03.12.2026).
+  - TODO: Unter „Defekte“ und „Offene Arbeit“ stand nichts.
+  - Uploads: Seit dem 29.11. kam keiner dazu.
+  - Technische Schuld: Keine Auflösungsbedingung ist erfüllt. Für das Modell zu Searing Light gemessen: Seit seinem
+    Stand vom 12.10. änderte sich `UpdateSearingPhaseBook` nur um die Diagnose `CheckDemiNames` (A317). Die beiden
+    anderen Methoden sind gleich. A974 hatte das Modell schon gegen die neue Regel geprüft.
+  - Die Aquapolis bleibt außerhalb: In 30 Mitschnitten ist kein Schatzkarten-Dungeon, und es ist ein Sonderinhalt,
+    den er nicht genannt hat.
+  - Damit folgt nach seinem Ablauf vom 05.11. das Code-Review über alles seit dem letzten Durchgang (A980,
+    `a37670d34`).
+- *Umfang:* 13 eigene Codecommits, ohne Merges, `a37670d34..HEAD`. Die Upstream-Merges im Zeitraum sind in A982, A983,
+  A985 und A998 ausgewertet. Vier Blickwinkel: Zeile für Zeile, entferntes Verhalten, Aufrufer, CLAUDE.md.
+- *Befunde und Ergebnis (je am Artefakt geprüft):*
+  1. Die Stolperfalle zielte auf das Wirken, das zuerst endet, auch außer Reichweite. Dann scheiterte `CanUse`, und
+     ein naher Wirker blieb ungestoppt. *Behoben:* Gewählt wird nur, wer in Reichweite steht.
+  2. Das Lernen schädlicher Wirken zählte unsichtbare Status. *Bestätigt am Mitschnitt vom 29.11.:* Der Dornenschweif
+     legte in Pilgers Pfad #3913 auf einen Gegner, Kategorie 1, kein Symbol. *Behoben:* Gezählt werden nur Status mit
+     Symbol.
+  3. Ein Tod aus anderem Grund während der Bewegung zum Heilen des Todeszählers zählte als Fehlschlag. Zwei davon
+     hätten die Bewegung für den Status abgeschaltet. *Behoben:* Zeigte der Zähler zuletzt mehr als einen GCD, ist es
+     kein Fehlschlag; die Spur schreibt „not the counter“.
+  4. In den Tiefen Gewölben zählten Treffer von Begleitern eines Mitglieds (Egi, Königin, Chocobo) nicht als Treffer
+     der Gruppe. *Behoben:* Ein Besitzer in der Gruppe zählt.
+  5. Eine riesige Zeit von BossMod hätte in `ActionPenaltyWatch.NoteHold` beim Aufaddieren der Sekunden einen Fehler
+     ausgelöst. *Nicht belegt:* `AddSpecialMode` hat in BossModReborn d73435e einen einzigen Aufrufer (A32 Agrias), mit
+     der aktuellen Zeit. Keine Änderung.
+  6. `IsDeathCounter` speicherte auch einen gescheiterten Blattzugriff als „nein“, für die ganze Sitzung. *Behoben:*
+     Gespeichert wird nur ein gelungener Zugriff.
+  7. Nahm BossMod die Voreinstellung nicht an, fragte RSR in jedem Bild erneut. *Behoben:* einmal je Zähler.
+  8. Der Filter `JobFilterType.Sleep` gilt seit A996 auch für den Nahkämpfer. *Behoben:* Ein Kommentar sagt es. Der Name
+     bleibt, weil das Enum öffentliche Schnittstelle ist.
+- *Konzepte:* 03 („Selbstkontrolle“), 08 (Grundlagen, Nahkämpfer) und 23 (G7) sind nachgezogen.
+- *Prüfgrad:* statisch, Compile, Prüfskripte. Die Korrekturen sah keine weitere Prüfrunde.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

@@ -202,7 +202,9 @@ internal static class DeepDungeonCrowd
 	/// </summary>
 	internal static void ObservePartyHit(ECommons.Hooks.ActionEffectTypes.ActionEffectSet set, ulong playerId)
 	{
-		if (!Enabled || set.Source is not { } source || source.GameObjectId == playerId || !_party.Contains(source.GameObjectId))
+		// Review A1001: a member's pet or companion counts as the member - its hit wakes as well.
+		if (!Enabled || set.Source is not { } source || source.GameObjectId == playerId
+			|| !(_party.Contains(source.GameObjectId) || _party.Contains(source.OwnerId)))
 		{
 			return;
 		}

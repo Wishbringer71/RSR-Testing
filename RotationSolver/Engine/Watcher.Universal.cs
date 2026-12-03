@@ -67,8 +67,9 @@ public static partial class Watcher
 			effect.ForEach(entry =>
 			{
 				var found = HarmfulCast.None;
+				// Review A1001: only a status the game shows - the mechanics' hidden ones carry no icon, some of them category 1.
 				if (entry.type is ActionEffectType.ApplyStatusEffectTarget or ActionEffectType.ApplyStatusEffectSource && entry.value != 0
-					&& statuses.GetRowOrDefault(entry.value) is { } status)
+					&& statuses.GetRowOrDefault(entry.value) is { Icon: not 0 } status)
 				{
 					// A status on the source lies on the enemy that cast it, whoever the effect names.
 					var onCaster = entry.type == ActionEffectType.ApplyStatusEffectSource;

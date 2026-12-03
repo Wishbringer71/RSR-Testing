@@ -32,6 +32,8 @@ internal static class DeathCounterMove
 	// second one for a status ends it until the area changes.
 	private static readonly HashSet<uint> _failedOnce = [], _off = [];
 	private static string? _tracedWhyNot;
+	// Review A1001: the counter BossMod did not take the preset for - asked once per counter, not every frame.
+	private static uint _notTakenFor;
 
 	/// <summary>RSR's own preset walks the player now; the positional move gives way while it does.</summary>
 	internal static bool Active { get; private set; }
@@ -58,7 +60,16 @@ internal static class DeathCounterMove
 		}
 		else if (Active && player!.IsDead)
 		{
-			Failed(_status, _statusName, (float)(DateTime.Now - _openedAt).TotalSeconds);
+			// Review A1001: the counter kills only at zero - a death while it last showed more than a GCD came from elsewhere.
+			if (_left > DataCenter.DefaultGCDTotal)
+			{
+				DefenseTrace.Line($"death counter move: you died with {_left:F1} s left on {_statusName} - not the counter");
+			}
+			else
+			{
+				Failed(_status, _statusName, (float)(DateTime.Now - _openedAt).TotalSeconds);
+			}
+
 			Close("you died");
 		}
 		else if (Active && Remaining(player!, _status) <= 0f)
@@ -75,6 +86,7 @@ internal static class DeathCounterMove
 
 		if (status == 0)
 		{
+			_notTakenFor = 0;
 			Close("no death counter runs");
 			return;
 		}
@@ -197,8 +209,14 @@ internal static class DeathCounterMove
 			}
 		}
 
+		if (status == _notTakenFor)
+		{
+			return;
+		}
+
 		if (BMRInfo_IPCSubscriber.PresetsSetActive?.Invoke(PresetName) != true)
 		{
+			_notTakenFor = status;
 			TraceWhyNot("BossMod did not take the preset");
 			return;
 		}

@@ -1699,7 +1699,8 @@ und kamen nur in einem Webfenster, das kein Angriff nahm. Ziel ist das Wirken ei
 ist (`IsCastWorthStopping`, oben „Erkennung") und das das Spiel nicht als unterbrechbar führt – das unterbrechbare bleibt
 der Unterbrechung und ihrer Einstellung „Interrupt enemy casts". Dazu: Der Gegner lässt sich noch betäuben
 (`StunWatch.CanStillBeStunned`), vom Wirken ist mehr übrig als die Laufzeit bis zur Wirkung und der gelernte Rest beim
-Eintreffen, und es ist Zeit zum Weben (`EnoughWeaveTime`, die Torbedingung, mit der Schnitter und Viper Stolperfalle auch
+Eintreffen, der Gegner steht in Reichweite der Stolperfalle (unter mehreren das Wirken, das zuerst endet, unter denen,
+die sie erreicht – Code-Review A1001: ein ferner Wirker verdeckte sonst den nahen), und es ist Zeit zum Weben (`EnoughWeaveTime`, die Torbedingung, mit der Schnitter und Viper Stolperfalle auch
 in der Unterbrechung wirken); nie unter Mudra. Unter mehreren das Wirken, das zuerst endet. Die Zeile ist dieselbe wie
 beim Weißmagier („stop a cast -> Stolperfalle …"). Der Tank bleibt beim Tiefschlag, der jedes nicht unterbrechbare Wirken
 eines kämpfenden Nicht-Bosses betäubt (`ModifyLowBlowPvE`).
@@ -1781,7 +1782,10 @@ Wirkung einmal gesehen hat und die Zeit reicht. Messweg: die Zeile „learned: �
   (`StatusGainSelf` ist bei Boshaftigkeit 0, ebenso bei Schlummer, der den Schlaf legt; xivapi v2, 30.11.2026). Die
   Wirkung zeigt erst die Landung: Der Effekt-Handler sieht jeden Satz eines Gegners (`ActionFromEnemy`), mit dem Status
   je Ziel (`ApplyStatusEffectTarget`, Kategorie im Blatt `Status`: 1 nützlich, 2 schädlich), dem Status auf dem Wirker
-  selbst (`ApplyStatusEffectSource`) und der Heilung (`Heal`).
+  selbst (`ApplyStatusEffectSource`) und der Heilung (`Heal`). Gezählt wird nur ein Status, den das Spiel zeigt (mit
+  Symbol): Die Mechanik führt unsichtbare Status ohne Symbol, auch mit Kategorie 1 – in Pilgers Pfad legte der
+  Dornenschweif eines Gegners #3913 (Kategorie 1, kein Symbol, xivapi 03.12.2026) auf einen Gegner, was ihn sonst als
+  „stärkt einen Gegner“ gelernt und jedes weitere Wirken gestoppt hätte (Code-Review A1001).
 - *Rollen:* Der Tank stoppt mit Tiefschlag schon jedes Wirken eines kämpfenden Nicht-Bosses, das nicht unterbrechbar
   ist (`ModifyLowBlowPvE`); für ihn ändert sich nichts. Der Nahkämpfer wirkte Stolperfalle nur über die Unterbrechung, also
   nur auf unterbrechbares Wirken (`ObjectHelper.CanInterrupt`): dieselbe Lücke, breiter (auch Flächen). Seit A996 stoppt

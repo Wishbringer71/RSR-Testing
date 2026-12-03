@@ -69,6 +69,10 @@ public enum JobFilterType : byte
 	Dispel,
 	Tank,
 	Melee,
+	/// <summary>
+	/// The roles whose stop of an enemy's cast the setting governs (concept 08): healers and casters with their sleep, and
+	/// since A996 the melee with Leg Sweep - not only the roles with a sleep, as the name says.
+	/// </summary>
 	Sleep,
 }
 #pragma warning restore CS1591 // Missing XML comment for publicly visible type or member

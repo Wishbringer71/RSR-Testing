@@ -28,11 +28,14 @@ public partial class CustomRotation
 		// A stun takes effect when it lands: what has to be left of the cast is the time to its effect and what sleeps that
 		// came too late have taught (the stop of healers and casters reckons the same, StopLag).
 		var needed = StopLag() + SleepInterruptWatch.LandingMargin;
+		// Review A1001: only a caster Leg Sweep reaches - a far one ending sooner hid the near one.
+		var reach = LegSweepPvE.Info.Range;
 		IBattleChara? aim = null;
 		var aimLeft = float.MaxValue;
 		foreach (var enemy in DataCenter.AllHostileTargets)
 		{
 			if (enemy == null || !enemy.IsCasting || enemy.IsCastInterruptible || enemy.IsBossFromIcon()
+				|| enemy.DistanceToPlayer() > reach
 				|| !StunWatch.CanStillBeStunned(enemy) || !SleepInterruptWatch.IsCastWorthStopping(enemy))
 			{
 				continue;

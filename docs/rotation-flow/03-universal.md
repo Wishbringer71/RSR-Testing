@@ -3083,13 +3083,16 @@ Strecke und die Ladezeit (beim Taurus rund 8 s abseits) und nur, solange der Zä
     dieser Zeit oder vorher, ist es ein Fehlschlag; sonst ist er geheilt. Grund (Prüfung, Befund 2): Beim Ablauf
     kann der Tod ein Bild nach dem Ende des Status ankommen, und ein Bild kann länger sein als das mittlere; das
     Urteil im selben Bild schrieb dann „cleansed“, und die Abschaltung nach zwei Fehlschlägen griff nie. Preis: Ein
-    Tod aus anderem Grund in dieser Spanne zählt als Fehlschlag.
+    Tod aus anderem Grund in dieser Spanne zählt als Fehlschlag. Ein Tod, während der Zähler zuletzt noch mehr als einen
+    GCD zeigte, kommt dagegen nicht von ihm und ist kein Fehlschlag (Code-Review A1001): Er tötet erst bei null, und
+    zwei solche Tode hätten die Bewegung für den Status bis zum Gebietswechsel abgeschaltet.
   - Ein zweiter Zähler mit weniger Restzeit wechselt nicht, für welchen RSR geht: Die Bewegung läuft, bis der erste endet.
   - Die Bewegung kostet bei falscher Annahme nur Schaden (BossMod führt nicht hinein, sondern aus Flächen). Darum
     bleibt sie nach dem ersten Fehlschlag. Nach dem zweiten für diesen Status in diesem Gebiet ist sie für ihn bis zum
     Gebietswechsel aus; dann gilt N.
   - Spur: „death counter move: <Status> runs, <s> left – BossMod walks you“, „… ended after <s> s, <s> left (cleansed)“,
-    „… ran out while BossMod walked you“, „off for <Status> – <Grund>“, „not now – <Grund>“ (einmal je Grund).
+    „… ran out while BossMod walked you“, „… you died with <s> left – not the counter“, „off for <Status> – <Grund>“,
+    „not now – <Grund>“ (einmal je Grund).
 - *Absturz:* Bleibt „RSR Death Counter“ aktiv, schaltet RSR sie beim ersten Lauf mit BossMod einmal ab, wie die
   Positional-Voreinstellung.
 - *Option:* „Move to end a death counter through BossMod“, ab Werk an (D5). Aus gilt N.
