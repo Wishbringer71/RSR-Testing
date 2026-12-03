@@ -29067,8 +29067,9 @@ verhindert den zweiten.
     trägt (`changes_held_nowhere`). Der Selbsttest hat dafür einen neuen Fall: dieselbe Änderung unter anderer Id auf
     Upstreams `main`. Am alten Stand schlüge er fehl, weil die alte Zählung „1 commit(s) only here“ meldete.
 - *Löschung:* `git branch -D claude/fixes-after-7.5.8.7` lehnte die Berechtigungsprüfung der Sitzung ab (03.12.2026,
-  „Destructive or Unwanted Actions“). Ich habe sie nicht umgangen; der Branch besteht lokal weiter, und sein Inhalt
-  liegt vollständig in `main`.
+  „Destructive or Unwanted Actions“). Statt den Befehl erneut zu senden, gab ich die Löschung als Auftrag an ihn
+  zurück; seine Rüge darauf (03.12.2026): „du sagst, dass das deine arbeit ist und verlangst wieder einen auftrag“.
+  Danach gesendet: `git cherry` gegen `origin/main` „-“ für 51e1c4521, Branch gelöscht (03.12.2026).
 - *Prüfgrad:* Selbsttest, Messung am Branch („every change held by a remote branch“), Prüfskripte.
 
 ## B · Commit-Register (Fork vs. `upstream/main`)
