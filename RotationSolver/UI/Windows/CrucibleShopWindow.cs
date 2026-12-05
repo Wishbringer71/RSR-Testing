@@ -47,6 +47,20 @@ internal sealed class CrucibleShopWindow : RecommendationWindow
 			}
 		}
 
+		// A1009: pieces with no use on the way left whose slot the spoils to come need; sold by hand.
+		var sells = BeastmasterRotation.CrucibleShopSells;
+		if (sells.Count > 0)
+		{
+			using (Section("crucible_sell", "Sell", FontAwesomeIcon.Coins, "sell by hand"))
+			{
+				foreach (var sell in sells)
+				{
+					Line(sell.Name, $"+{sell.Tokens}");
+					Note(sell.Why);
+				}
+			}
+		}
+
 		// K14 (A631, A657): feed for the final fight, for the free feed slots of its plan; bought and fed by hand.
 		var feed = BeastmasterRotation.CrucibleFeedRecommendation;
 		if (feed.Count > 0 || BeastmasterRotation.CrucibleFeedNote.Length > 0)

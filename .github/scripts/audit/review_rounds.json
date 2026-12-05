@@ -3,6 +3,16 @@
     {
       "date": "2026-11-19",
       "requirements": "01304873fb60cef7"
+    },
+    {
+      "date": "2026-11-29",
+      "requirements": "38405fec4caa8f3c"
+    }
+  ],
+  "docs/rotation-flow/03-universal.md": [
+    {
+      "date": "2026-11-29",
+      "requirements": "2b3ec9e008411c10"
     }
   ],
   "docs/rotation-flow/13-aoe-damage-classification.md": [
@@ -19,6 +29,10 @@
     {
       "date": "2026-11-15",
       "requirements": "302740b2a8c3bb0e"
+    },
+    {
+      "date": "2026-11-29",
+      "requirements": "e743e3024d2c36de"
     }
   ],
   "docs/rotation-flow/23-deep-dungeons.md": [

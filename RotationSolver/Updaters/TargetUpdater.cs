@@ -206,7 +206,6 @@ internal static partial class TargetUpdater
 						// Concept 23, "Gegnerkontrolle" (A834): a sleeping enemy waits while an awake one can be attacked.
 						if (DeepDungeonCrowd.IsHeldAsleep(member))
 						{
-							DeepDungeonCrowd.NoteAsleep(member);
 							restingHostiles.Add(member);
 							continue;
 						}
@@ -270,6 +269,7 @@ internal static partial class TargetUpdater
 		DataCenter.AllHostileTargets = hostileTargets;
 		DataCenter.SpikedHostiles = spikedHostiles;
 		DataCenter.UntouchableHostiles = untouchableHostiles;
+		DeepDungeonCrowd.JudgeSleeps();
 		if (spikedHostiles.Count == 0)
 		{
 			_spikedTraced.Clear();

@@ -192,6 +192,7 @@ und FATEs „gut, wenn alle Gegner in der Nähe schnell zusammen kommen".
 | G3 | „einmal für Schaden (z.b. beim pullen, aber auch bei laufenden Kämpfen um adds zu vermeiden)" | in den Gewölben zieht keine Fläche RSRs einen Gegner, der noch nicht kämpft – Schaden wie Schlaf; im Kampf kein neues Ziel, das noch nicht kämpft; das Ziel des Pulls selbst bleibt | Option „damage", `PullsIfHit`, `ObjectHelper.IsAttackable` | Spur „deep dungeon: … not a new target" |
 | G4 | „crowd Control von geaggroedent mobs durch sleep" (Vorschlag) | greifen in den Gewölben mehrere Gegner die Gruppe an (ihr Ziel ist ein Gruppenmitglied, allein der Spieler), legt ein Heiler oder Magier die schlafen, die nicht bekämpft werden – bekämpft ist das Ziel des Spielers und jedes Ziel eines Tanks der Gruppe (Präzisierung 16.11.2026); RSRs Flächen wecken sie nicht, und angegriffen werden sie erst, wenn kein wacher mehr steht | Option „sleep", `DeepDungeonCrowd` | Spur „deep dungeon: sleep …" |
 | G5 | „Man kann Schlaf auch verlängern, hält nur kürzer. Am besten bevor er ausläuft." (Hinweis) | ein Schläfer, dessen Schlaf vor dem nächsten möglichen Schlaf ausliefe, wird erneut schlafen gelegt, solange ein wacher Gegner bekämpft wird und die Art nicht abgenutzt ist; nicht früher, weil die Verlängerung kürzer hält | Option „sleep", `SleepFurtherAttacker` | Spur „deep dungeon: sleep renewed …" |
+| G7 | „da casted der heiler immer wieder sleep, obwohl der tank aoe-attacken wirkt. also unnütz, da betäubung, aufhebung der betäubung, neue betäubung. dabei wird der aoe stun und die heilung vernachlässigt" (Meldung, 29.11.2026); dazu sein Vorschlag (30.11.2026): „einfach nur prüfen, ob schlaf vor ablauf des zählers beim gegner beendet wurde, das als gewollt markieren und nicht erneut versuchen" | kein Schlaf auf einen Gegner, den ein Mitspieler in der letzten GCD-Länge getroffen hat; ein Gegner, dessen Schlaf vor Ablauf endete, gilt bis Kampfende als gewollt bekämpft und wird nicht erneut eingeschläfert | `DeepDungeonCrowd`, „Selbstkontrolle des Schlafs" | Spur „deep dungeon: … not slept"
 | G6 | „dran denken, dass einige schlaf spells aoe sind. da sind dann sofort mehrere betäubt. also zielwahl eher mittig aller attackierenden gegner" (Hinweis und Vorschlag, 16.11.2026; „betäubt" meint hier eingeschläfert) | ein Schlaf mit Wirkbereich (Schlaf des Magiers, 5 y um das Ziel) geht auf den Gegner, dessen Kreis die meisten wachen Angreifer einschläfert, die danach schlafen bleiben; ein Schlaf ohne Wirkbereich (Schlummer) wählt wie bisher | `SleepFurtherAttacker` | Spur „deep dungeon: sleep chosen … N more asleep in its area“ |
 
 *Grundlagen:*
@@ -278,7 +279,7 @@ und FATEs „gut, wenn alle Gegner in der Nähe schnell zusammen kommen".
   gezogen – genau der Zusatzgegner, den die Option vermeiden soll.
 - Schlaf: Ein Heiler oder Magier im Kampf in den Gewölben, dessen Gruppe mindestens zwei wache Gegner angreifen (ihr Ziel
   ist ein Gruppenmitglied, allein der Spieler; wie RSR die Gruppe zählt, `IsParty`), legt einen davon schlafen, der nicht bekämpft wird
-  (nicht das Ziel des Spielers, nicht das Ziel eines Tanks der Gruppe), nicht stirbt (`IsDying`), keinen Schaden über Zeit trägt (der
+  (nicht das Ziel des Spielers, nicht das Ziel eines Tanks der Gruppe; als Ziel des Spielers zählt nicht, was RSR selbst für den Schlaf anvisierte, unten „Das Ziel des Schlafs“), nicht stirbt (`IsDying`), keinen Schaden über Zeit trägt (der
   nächste Tick weckte ihn) und schlafen kann (`CanStillBeSlept`) – nicht, solange ein Gruppenmitglied in der kritischen
   Klasse ist (Heiler), und nicht unter Swiftcast (seine Regel: für die Wiederbelebung). Von mehreren schläft der mit den
   meisten LP zuerst – der Gegner, der am längsten gegen die Gruppe stünde; bei Gleichstand der mit der kleineren Id.
@@ -322,10 +323,60 @@ und FATEs „gut, wenn alle Gegner in der Nähe schnell zusammen kommen".
 - *Nachsteuerung (code.md, „Entscheidung zur Laufzeit"):* Ob ein Schlaf auf eine Art wirkt, lernt die bestehende
   Schlafwache (`SleepInterruptWatch.ObserveOwnSleep`) aus der Antwort des Spiels für jedes Ziel jedes eigenen Schlafs –
   widerstanden, unberührt, nach mehreren Schlafen abgenutzt –, gespeichert je Art und Spielversion; `CanStillBeSlept`
-  liest sie. Eine eigene Buchführung braucht die Regel nicht. Sie merkt sich nur den Gegner, auf den gerade ein Schlaf gedrückt
+  liest sie. Ob ein gelandeter Schlaf hält, misst sie selbst (unten, „Selbstkontrolle des Schlafs“). Sie merkt sich den Gegner, auf den gerade ein Schlaf gedrückt
   wurde – von ihr oder von ihm –, bis sein Status erscheinen konnte (Wirkzeit plus ein GCD), damit der nächste GCD ihn
   nicht ein zweites Mal wählt. Ab dem Drücken, nicht ab der Wahl: sonst wählte der nächste Frame vor dem Drücken einen
   anderen Gegner.
+- *Das Ziel des Schlafs (A992, A1008):* Ein Schlaf macht seinen Gegner nicht zum Ziel des Spielers. RSR visiert sonst vor
+  jedem Druck das Ziel der nächsten Aktion an (`SwitchTargetForAction`); für einen Schlaf (`SleepInterruptWatch.IsSleepAction`)
+  lässt es das Ziel, wo es ist. *Grund am Mitschnitt:* Am 30.11.2026 (Pilgers Pfad, Build c0f197cfa, Weißmagier) landeten
+  4 Schlummer; zwei weckte sein eigener Auto-Angriff 0,27 s nach der Landung (20:43:58 Geläuterte Zwietracht, 20:44:07
+  Wallfahrt-Amemet), weil der Schläfer durch das Anvisieren sein Ziel geworden war. Keiner der vier hielt länger als
+  1,7 s; 10 begonnene Schlummer kosteten 10 GCDs ohne Wirkung. Der Auto-Angriff geht auf das Ziel des Spielers, nicht auf
+  das der nächsten Aktion; A992 hatte nur die Wahl gegen das Anvisieren geschützt (`_ruleAim`), nicht den Schläfer gegen
+  den Auto-Angriff. *Wirkung jetzt:* Der Schlaf geht mit seiner eigenen Ziel-Id ans Spiel; Auto-Angriff und nächste
+  Aktion bleiben beim wachen Ziel. Das gilt auch für den Schlaf, der ein gegnerisches Wirken stoppt (Konzept 08), weil
+  derselbe Auto-Angriff jeden Schläfer weckt. *Preis:* Das Ziel des Spielers zeigt nicht, wen RSR gerade einschläfert;
+  die Spur nennt es („sleep chosen for …“). Der Schutz aus A992 (`_ruleAim`) bleibt: Visiert er den Gewählten von Hand an,
+  zählt der dafür nicht als bekämpft.
+- *Selbstkontrolle des Schlafs (G7, A991, A994):* *Befund (seine Meldung und sein Lauf vom 29.11.2026, Pilgers Pfad,
+  Stockwerke 71 bis 90, Weißmagier in einer Gruppe mit einem Krieger als Tank):* In 75 Minuten begann er Schlummer 24-mal
+  und wirkte ihn 16-mal; acht Schlafe landeten (ACT, Status 03 „Schlaf"). Sieben davon hielten 0 bis 3 s, einer 30 s.
+  Die erste Aktion auf den Schläfer danach war Dezimieren des Kriegers nach 0,4 s (Fläche), Rubin-Verderben eines
+  Beschwörers nach 0,4 s, sein eigener Auto-Angriff nach 1,0 s (A992) und Zwischenruf des Kriegers nach 0,3 s (eine
+  Unterbrechung; ob sie weckt, ist unbelegt); drei endeten ohne Aktion davor. Er wirkte in derselben Zeit Heilig III
+  18-mal. Jeder Schlummer kostete einen GCD mit 2,5 s Wirkzeit, ohne dass ein Gegner ferngehalten wurde.
+  *Ursache:* Schaden weckt. „Bekämpft" hieß in G4 nur das Ziel des Spielers und das eines Tanks; die Flächen des Tanks
+  treffen auch die Gegner neben seinem Ziel. Und die Regel sah nicht, ob ihr Schlaf hielt.
+  *Was gilt:*
+  - *Vor dem Schlaf:* Hat ein Mitspieler den Gegner in der letzten GCD-Länge mit Schaden getroffen (jeder Aktionssatz
+    aus jeder Quelle, `Watcher`; Schaden wie überall in RSR samt geblocktem und pariertem, `ActionEffectReading.IsDamage`), schläft er nicht: Die Gruppe bekämpft ihn, und ihr nächster Treffer weckte ihn. Eigene
+    Treffer zählen nicht; RSRs Flächen sparen gehaltene Schläfer ohnehin aus. Ein Begleiter oder eine Beschwörung eines
+    Mitglieds (Egi, Königin, Chocobo) zählt wie das Mitglied: Sein Treffer weckt ebenso (Code-Review A1001). Die GCD-Länge ist der Takt, in dem ein
+    Tank mit Flächen dieselben Gegner wieder trifft. *Am Mitschnitt:* Von den 24 begonnenen Schlummer lagen 16 auf einem
+    Gegner, den ein Mitspieler höchstens 2,3 s vorher getroffen hatte; der Schlaf, der 30 s hielt, nicht (2,7 s).
+  - *Nach dem Schlaf (sein Vorschlag):* Endet ein Schlaf von RSR, bevor sein Zähler ablief, gilt der Gegner bis
+    Kampfende als gewollt bekämpft und wird nicht erneut eingeschläfert. Gleich, wer ihn weckte. Die Landung misst RSR
+    an jedem Gegner, auf den es einen Schlaf drückte, gleich ob er bekämpft ist (A1008): Bis dahin maß es sie nur an
+    gehaltenen Schläfern, und ein Schläfer, den ein Tank anvisierte oder der Spieler, galt als bekämpft, blieb ungemessen
+    und damit ohne diese Markierung. Am 30.11.2026 stand deshalb keine Zeile „sleep landed“ und keine „sleep broken“ in der
+    Spur, obwohl vier Schlafe landeten und brachen. *Am Mitschnitt:* vier
+    der 24 Schlummer gingen auf einen Gegner, dessen Schlaf schon einmal gebrochen war (Eiercreme einmal, Huldu dreimal).
+  - Beides gilt je Gegner. Andere Gegner bleiben schlafbar, etwa ein Zauberer, der aus der Ferne den Heiler angreift und
+    den keine Fläche des Tanks erreicht.
+  *Verworfen (A991, sein Einwand vom 30.11.2026):* nach einem gebrochenen Schlaf kein Schlaf mehr im ganzen Kampf, nach
+  dem zweiten keiner mehr auf dem Stockwerk. Ein gebrochener Schlaf sagt etwas über diesen Gegner, nicht über einen
+  anderen in der Ferne und nicht über den nächsten Kampf mit anderer Aufstellung; die Sperre für das Stockwerk hatte keine
+  Kausalität. Sein Vorschlag allein trägt die Rückmeldung; die Prüfung vor dem Schlaf ist dieselbe Ursache einen Schritt
+  früher (16 statt 4 vermiedene Schlummer am Mitschnitt).
+  *Gegenthesen:* (1) „Ein verirrter Treffer sperrt einen Gegner, der danach allein steht." Die Prüfung vor dem Schlaf
+  gilt nur eine GCD-Länge; danach ist er wieder schlafbar. Die Markierung nach einem gebrochenen Schlaf gilt bis
+  Kampfende – Preis: einmal kein zweiter Versuch auf diesen Gegner. (2) „Allein in den Gewölben ändert sich nichts." Ja:
+  ohne Mitspieler trifft ihn keiner außer dir; die Markierung greift nur, wenn etwas den Schlaf brach (ein Gift, eine Falle).
+  (3) „Ausgeliefert, und nichts ändert sich – warum?" Wirkt ein Mitspieler Flächen erst, nachdem der Schlaf landete, bricht
+  der erste Schlaf auf jedem dieser Gegner noch; danach greift die Markierung.
+  *Spur:* „deep dungeon: <Gegner> (kind …) not slept – hit by the party <s> s ago" einmal je Gegner und Kampf; „deep
+  dungeon: sleep broken on <Gegner> (kind …) after <s> s – not slept again in this fight".
 - *Mitschläfer (sein Hinweis, 16.11.2026):* Der Schlaf der Magier trifft 5 y um den gewählten Gegner und legt alles darin
   schlafen, auch das Ziel des Spielers. Ein Gegner, der „irrtümlich mitschläft", wird vom nächsten Angriff eines
   Gruppenmitglieds geweckt – allein vom nächsten eigenen. Bis A835 wählte die Regel deshalb keinen Zusatzgegner näher

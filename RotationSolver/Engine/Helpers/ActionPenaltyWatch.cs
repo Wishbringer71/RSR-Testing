@@ -349,8 +349,14 @@ internal static class ActionPenaltyWatch
 	internal static void NoteHold(string what)
 	{
 		var landsIn = LandsOnPlayerIn();
+		if (landsIn == float.MaxValue)
+		{
+			return;
+		}
+
+		// A989: the landing only after "none" is out - DateTime.Now.AddSeconds(float.MaxValue) throws.
 		var landing = DateTime.Now.AddSeconds(landsIn);
-		if (landsIn == float.MaxValue || Math.Abs((landing - _tracedLanding).TotalSeconds) < DataCenter.DefaultGCDTotal)
+		if (Math.Abs((landing - _tracedLanding).TotalSeconds) < DataCenter.DefaultGCDTotal)
 		{
 			return;
 		}

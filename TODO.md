@@ -30,7 +30,17 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 ## Defekte
 
+### Heiler heilen sich nach einem Jobwechsel ohne Bedarf voll · N
+- *Im Kampf:* Nach einem Jobwechsel heilt sich ein Heiler mit vielen Heilzaubern auf volle LP, auch außerhalb des
+  Kampfes und außerhalb einer Instanz. Das kostet MP und Zeit, ohne jeden Nutzen (seine Meldung vom 05.12.2026: „absolut
+  überflüssige aktion“).
+- *Ort:* unbelegt. Zu prüfen sind die Heilfreigabe außerhalb des Kampfes und die LP nach dem Jobwechsel; vermutlich
+  liegen die LP unter dem Maximum des neuen Jobs [Schätzung].
+- *Nächster Schritt:* Ursache am Code und an seiner Spur belegen, dann im vollen Loop.
+- *Konzept:* 07 (Heilziel), 03 (allgemeine Regeln).
+
 ## Offene Arbeit
+
 
 ## Technische Schuld
 
@@ -142,8 +152,10 @@ nebeneinander braucht: neuer interner Name mit Übernahme des Ordners, angezeigt
 
 - **Blaumagier: Apokalypsis** (A944). *Im Kampf:* Liegt Apokalypsis ohne Sterblichkeit im Set, wirkt RSR ihn nie.
   Ob der Kanal (140 über Zeit, 10 s, 120 s Abklingzeit) vier GCDs schlägt, hängt am Tickabstand, den weder Wirktext
-  noch Blatt noch die gelesenen Quellen nennen. Auflösung: ein Mitschnitt, in dem er gewirkt wird (ACT Zeile 24 je
-  Tick oder FFLogs-Ticks); dann Wert gegen den Füller im Loop. *Konzept:* 01, „Angriffs- und Kontrollzauber“.
+  noch Blatt noch die gelesenen Quellen nennen. Werkzeugquelle, unbelegt am Spiel: XIV in the Shell 573e6ac rechnet
+  140 je Tick im Sekundentakt, ohne Tempowert (A1005); stimmt das, sind es rund 1.400 Potenz in 10 s. Auflösung: ein
+  Mitschnitt, in dem er gewirkt wird (ACT Zeile 24 je Tick oder FFLogs-Ticks); dann Wert gegen den Füller im Loop.
+  *Konzept:* 01, „Angriffs- und Kontrollzauber“.
 
 - **Todeswand ohne BossMod-Modul lernen** (A934, O3 in Konzept 05, „Arenagrenzen ohne BossMod-Modul“). Sein Hinweis
   und Vorschlag vom 20.11.2026, in Arbeit (A935): „meist enteht in der anfangsphase dort ein vfx, um den rand optisch
@@ -216,5 +228,6 @@ nebeneinander braucht: neuer interner Name mit Übernahme des Ordners, angezeigt
   Adressat BossModReborn. Konzept 08, „Wann eine BossModReborn-Vorhersage ihn betrifft".
 - **Ein gegnerisches Wirken stoppen: was die gespeicherten Tabellen lernen** (experimentell, seine Vorgaben 18.10.,
   23.10. und 27.10.2026). Offen: ob Schlaf unterbrechbares Wirken stoppt, welche Anzahl bis zur Immunität die Regel
-  lernt, welchen Rest beim Eintreffen. Auflösung: Protokolle mit Heiler oder Magier in Instanzen, danach die Bewertung,
+  lernt, welchen Rest beim Eintreffen; ob ein als schädlich gelerntes Wirken („learned: … worth stopping", A995) danach
+  gestoppt wird. Auflösung: Protokolle mit Heiler oder Magier in Instanzen, danach die Bewertung,
   ob die Regel experimentell bleibt. Konzept 08, „Ein gegnerisches Wirken stoppen".

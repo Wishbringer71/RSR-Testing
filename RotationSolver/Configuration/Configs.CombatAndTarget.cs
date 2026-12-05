@@ -378,9 +378,9 @@ internal partial class Configs
 	private static readonly bool _interruptibleMoreCheck = true;
 
 	[ConditionBool, UI("Stop an enemy's cast with the job's stun or a sleep (experimental)",
-		Description = "In a fight: as a healer or caster, RSR stops a non-boss enemy's area or interruptible cast "
-			+ "with a stun or sleep when it lands in time.\nResisting kinds and attacks are learned and not tried "
-			+ "again.\nOff: such casts go off.",
+		Description = "In a fight, a healer or caster stops a non-boss enemy's area, interruptible or harmful cast in time; "
+			+ "a melee stuns such non-interruptible casts.\nHarmful: seen to debuff a member or aid an enemy. Resisting kinds and attacks "
+			+ "are learned, not tried again.\nOff: such casts go off.",
 		Filter = AutoActionUsage, Section = 3,
 		PvEFilter = JobFilterType.Sleep,
 		PvPFilter = JobFilterType.NoJob)]
@@ -566,6 +566,13 @@ internal partial class Configs
 			+ "you.\nOff: such actions wait for the whole cast; you turn yourself.",
 		Filter = AutoActionUsage, Section = 3)]
 	private static readonly bool _turnAwayFromGazes = true;
+
+	[ConditionBool, UI("Keep your facing before a forced march",
+		Description = "In a fight: just before a march order or a throw along your facing runs out, and while you march,\n"
+			+ "actions that would turn you to their target wait. RSR does not turn you.\n"
+			+ "Off: such actions turn you as usual.",
+		Filter = AutoActionUsage, Section = 3)]
+	private static readonly bool _keepFacingBeforeForcedMarch = true;
 
 	[ConditionBool, UI("Stop acting while an enemy casts a Gaze/Stop action (Experimental)",
 		Description = "Uses the actions on the Gaze/Stop list.",
@@ -762,6 +769,13 @@ internal partial class Configs
 		Parent = nameof(UseAbility),
 		PvEFilter = JobFilterType.Melee)]
 	private static readonly bool _moveIntoPositionals = true;
+
+	[ConditionBool, UI("Move to end a death counter through BossMod",
+		Description = "In a fight: while Doom or another counter that kills at zero runs on you, BossMod walks you to the "
+			+ "cure its module knows, such as a tile.\nNeeds BossMod; not while its AI walks you or another preset "
+			+ "is active. Adds the preset \"RSR Death Counter\".\nOff: you walk to the cure yourself.",
+		Parent = nameof(UseAbility))]
+	private static readonly bool _moveToEndDeathCounter = true;
 
 	[ConditionBool, UI("Use movement speed abilities out of combat in duties", Parent = nameof(UseAbility))]
 	private static readonly bool _autoSpeedOutOfCombat = true;

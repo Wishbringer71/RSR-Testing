@@ -42,6 +42,57 @@ public static partial class Watcher
 		}
 	}
 
+	// Concept 08, "Andere schädliche Wirkungen" (A995): what a landing of a cast enemy action did beyond its damage - a
+	// detrimental status on the player, a member or his objects; a beneficial status on an enemy, the caster included, or a
+	// heal of one. An action without a cast time is never cast and never stopped, so it teaches nothing.
+	private static void ObserveHarmfulCast(ActionEffectSet set, IBattleChara source, IBattleChara player)
+	{
+		if (set.Action is not { Cast100ms: > 0 } action)
+		{
+			return;
+		}
+
+		var statuses = Service.GetSheet<Lumina.Excel.Sheets.Status>();
+		var marks = HarmfulCast.None;
+		var shown = 0u;
+		foreach (var effect in set.TargetEffects)
+		{
+			var onYourSide = IsOnYourSide(effect.TargetID, player);
+			var onEnemy = !onYourSide && DataCenter.AllHostileTargetIds.Contains(effect.TargetID);
+			if (!onYourSide && !onEnemy)
+			{
+				continue;
+			}
+
+			effect.ForEach(entry =>
+			{
+				var found = HarmfulCast.None;
+				// Review A1001: only a status the game shows - the mechanics' hidden ones carry no icon, some of them category 1.
+				if (entry.type is ActionEffectType.ApplyStatusEffectTarget or ActionEffectType.ApplyStatusEffectSource && entry.value != 0
+					&& statuses.GetRowOrDefault(entry.value) is { Icon: not 0 } status)
+				{
+					// A status on the source lies on the enemy that cast it, whoever the effect names.
+					var onCaster = entry.type == ActionEffectType.ApplyStatusEffectSource;
+					found = status.StatusCategory == (byte)StatusCategory.Detrimental && onYourSide && !onCaster ? HarmfulCast.HarmsMember
+						: status.StatusCategory == (byte)StatusCategory.Beneficial && (onEnemy || onCaster) ? HarmfulCast.AidsEnemy
+						: HarmfulCast.None;
+				}
+				else if (entry.type == ActionEffectType.Heal && onEnemy && FullAmount(entry) > 0)
+				{
+					found = HarmfulCast.AidsEnemy;
+				}
+
+				if (found != HarmfulCast.None && (marks & found) == HarmfulCast.None)
+				{
+					marks |= found;
+					shown = entry.type == ActionEffectType.Heal ? 0u : entry.value;
+				}
+			});
+		}
+
+		HarmfulCasts.Learn(action, source.Name.TextValue, marks, shown);
+	}
+
 	// The player, a party member, or an object the player owns.
 	private static bool IsOnYourSide(ulong id, IBattleChara player)
 	{

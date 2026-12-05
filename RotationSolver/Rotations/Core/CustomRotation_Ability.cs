@@ -142,6 +142,15 @@ public partial class CustomRotation
 			}
 		}
 
+		// Concept 08, "Entscheidung" (A996): the stun on a threatening cast that is not interruptible, right after the
+		// interrupt and before every attack - the tank's Low Blow and the melee's Leg Sweep. Both sat among the last
+		// abilities, after the attacks, and went only in a weave no attack took.
+		IBaseAction.TargetOverride = null;
+		if ((role == JobRole.Tank && LowBlowPvE.CanUse(out act)) || (role == JobRole.Melee && StopEnemyCastByStun(out act)))
+		{
+			return true;
+		}
+
 		IBaseAction.TargetOverride = TargetType.Dispel;
 		if (DataCenter.MergedStatus.HasFlag(AutoStatus.Dispel))
 		{
@@ -676,14 +685,6 @@ public partial class CustomRotation
 		act = null;
 		switch (role)
 		{
-			case JobRole.Tank:
-				if (LowBlowPvE.CanUse(out act))
-				{
-					return true;
-				}
-
-				break;
-
 			case JobRole.Melee:
 				if (SecondWindPvE.CanUse(out act) && !StatusHelper.PlayerHasStatus(true, StatusID.Mudra))
 				{

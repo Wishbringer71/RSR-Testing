@@ -155,12 +155,18 @@ internal static partial class GazeWatch
 	/// delay to the server's answer measured in this zone plus a frame. Without a measure, or with turning off, the whole
 	/// cast - an action pressed early would then keep the player looking at the eye when it lands.
 	/// </summary>
-	private static float Lead()
+	private static float Lead() => Service.Config.TurnAwayFromGazes ? MeasuredLead() : float.PositiveInfinity;
+
+	/// <summary>
+	/// The longest delay to the server's answer measured in this zone plus the time between two updates; infinite without a
+	/// measure. Also the lead of the facing hold before a forced march (A1007).
+	/// </summary>
+	internal static float MeasuredLead()
 	{
 		var most = ActionManagerEx.CurrentLockTweak?.DelayMost ?? 0f;
 		// A791: plus the measured time between two updates, which "Minimum update interval" or a stall can make longer
 		// than a frame.
-		return Service.Config.TurnAwayFromGazes && most > 0f ? most + Math.Max(AnimationLockTweak.MeanFrameTime, _updateGap) : float.PositiveInfinity;
+		return most > 0f ? most + Math.Max(AnimationLockTweak.MeanFrameTime, _updateGap) : float.PositiveInfinity;
 	}
 
 	/// <summary>

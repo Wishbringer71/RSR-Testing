@@ -1,0 +1,30 @@
+[
+ {
+  "id": "facing-hold-line-form",
+  "archive": "A1007",
+  "kind": "each",
+  "situation": "facing hold: .+ left - holding actions that turn you",
+  "match": "facing hold: .+ \\([0-9]+\\) [0-9]+[,.][0-9] s left - holding actions that turn you$"
+ },
+ {
+  "id": "facing-hold-kept",
+  "archive": "A1007",
+  "kind": "present",
+  "situation": "facing hold: .+ left - holding actions that turn you",
+  "match": "facing hold: .+ \\([0-9]+\\) ran out, facing moved [0-9]+° since the hold began$"
+ },
+ {
+  "id": "crucible-slots-line-form",
+  "archive": "A1009",
+  "kind": "each",
+  "situation": "crucible slots: ",
+  "match": "crucible slots: [0-9]+ item slot\\(s\\) free(, ~[0-9]+[,.][0-9] item\\(s\\) and [0-9]+ ?% of your HP in healing expected from the spoils of [0-9]+ fight\\(s\\) before the final fight| - no slot kept for spoils: .+)"
+ },
+ {
+  "id": "crucible-spoils-counted",
+  "archive": "A1009",
+  "kind": "present",
+  "situation": "crucible spoils: [1-9][0-9]* pieces",
+  "match": "crucible spoils counted: [0-9]+ item\\(s\\), [0-9]+ piece\\(s\\) of gear, healing [0-9]+ ?% of your HP$"
+ }
+]

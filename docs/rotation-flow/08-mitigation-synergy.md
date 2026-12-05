@@ -1549,11 +1549,16 @@ geändert (A432):
   reicht und die aktion bekannt unterbrechbar ist, sleep versuchen, bei aoes weiter die unterbrechbarkeit testen und
   auswerten. gerade beim debuff des mimiks wäre sie sinnvoll, falls sie durchgeht."
 - Hinweis (27.10.2026): „ich habe schlaf auf mimik selbst gecasted. wahrscheinlich zu spät oder slbst unterbrochen".
+- Hinweis mit Vorschlag (30.11.2026): „mir ist da aufgefallen, dass nur aoes versucht werden mit schlaf zu unterbinden.
+  es gibt aber auch andere negative effekte, die man vermeiden möchte, falls das möglich ist". Die Prämisse trifft nur
+  teilweise zu (unten, „Andere schädliche Wirkungen"); die Lücke, die bleibt, schließt die vierte Art.
 
-**Sachstand (A329, A334, A427, A612):** Heiler und Magier stoppen das Wirken eines Gegners, der kein Boss ist, wenn es
+**Sachstand (A329, A334, A427, A612, A995):** Heiler und Magier stoppen das Wirken eines Gegners, der kein Boss ist, wenn es
 eine Fläche auf die Gruppe ist, oder – solange der Gegner kämpft – ein Wirken, das das Spiel als unterbrechbar führt
-(jedes, nicht nur, was ein Nahkämpfer mit Stolperfalle stoppt) oder ein Wirken auf ein einzelnes Ziel, das ein Schlaf
-schon einmal abgebrochen hat; jeweils solange es lang genug läuft. Zuerst mit dem eigenen Stopper des Jobs: beim Weißmagier Sanctus bzw.
+(jedes, nicht nur, was ein Nahkämpfer mit Stolperfalle stoppt), ein Wirken auf ein einzelnes Ziel, das ein Schlaf
+schon einmal abgebrochen hat, oder ein Wirken, von dem RSR gesehen hat, dass es einem Mitglied einen schädlichen Status
+legt oder einen Gegner stärkt oder heilt; jeweils solange es lang genug läuft. Nahkämpfer stoppen mit Stolperfalle, was
+davon nicht unterbrechbar ist (A996); das unterbrechbare bleibt ihrer Unterbrechung. Zuerst mit dem eigenen Stopper des Jobs: beim Weißmagier Sanctus bzw.
 Sanctga, der jeden nicht immunen Gegner im Umkreis betäubt. Wo der nicht reicht, mit Schlummer bzw. Schlaf. Was die
 Versuche zeigen, speichert RSR über die Sitzung hinaus und richtet jede weitere Entscheidung danach. Option „Stop an
 enemy's cast with the job's stun or a sleep (experimental)", ab Werk an. Jeder Versuch steht in `DefenseTrace.log`.
@@ -1561,7 +1566,9 @@ enemy's cast with the job's stun or a sleep (experimental)", ab Werk an. Jeder V
 **Im Kampf:** Ein Angriff eines Gegners, der kein Boss ist, bricht ab, bevor er landet. Der Weißmagier wirkt dafür
 Sanctga statt eines Schlafs, betäubt damit jeden Gegner im Umkreis und macht dabei Schaden; die anderen kostet es
 einen GCD ohne Schaden. Gegen Gegnerarten, die widerstanden haben, und Aktionen, die trotz rechtzeitigem Schlaf
-losgingen, versucht RSR keinen Schlaf mehr, auch nicht nach einem Neustart; Sanctga betäubt sie weiter.
+losgingen, versucht RSR keinen Schlaf mehr, auch nicht nach einem Neustart; Sanctga betäubt sie weiter. Der
+eingeschläferte Gegner wird nicht dein Ziel (A1008, Konzept 23, „Das Ziel des Schlafs“): Dein Auto-Angriff bleibt beim
+wachen Ziel und weckt den Schläfer nicht.
 
 ### Was seine Protokolle zeigen
 
@@ -1660,6 +1667,9 @@ Belege abgerufen 18.10.2026 (xivapi v2, Blätter `Action` und `Status`, englisch
     einmal abgebrochen hat (`SleepOutcomes`,
     mindestens ein Abbruch): bekannt unterbrechbar, etwa ein Debuff auf ein Mitglied. Eine Fläche zählt dagegen nur,
     wenn sie die Gruppe erreicht – sonst kostet der Abbruch einen GCD für nichts;
+  - **oder**, ebenso nur von einem kämpfenden Gegner, ein Wirken, das bei einer früheren Landung einem Mitglied einen
+    schädlichen Status legte (dann nur auf ein einzelnes Ziel, aus demselben Grund) oder einen Gegner stärkte oder
+    heilte (in jeder Form) – gelernt in `HarmfulEnemyCasts` (unten, „Andere schädliche Wirkungen");
 - für den Schlaf: ohne Sleep Resistance, nicht von einer gespeicherten widerstehenden Art, in diesem Kampf seltener
   eingeschläfert, als seine Art (sonst irgendeine Art) vor einem Widerstand vertrug, und nicht gerade von einem Schlaf
   getroffen (sein Status zeigt sich erst später; am 21.10.2026 gingen zwei Schlafe auf dasselbe Wirken). Gezählt wird
@@ -1684,9 +1694,22 @@ Mitglied in der kritischen Klasse steht. Nicht, wenn die Flächenaktion einen Ge
 solange die Zugsperre gilt (`DataCenter.GuardsAgainstPull`: „Don't pull new enemies with AoE", in den Tiefen Gewölben
 deren Option, Konzept 23).
 
+**Nahkämpfer und Tank (A996):** Stolperfalle (Abklingzeit 40 s, Nahkampfreichweite) im Fähigkeitenpfad gleich nach der
+Unterbrechung und vor jedem Angriff (`CustomRotation.Ability`, `StopEnemyCastByStun`), unter derselben Option. An
+derselben Stelle steht der Tiefschlag des Tanks; beide saßen vorher unter den letzten Fähigkeiten, nach den Angriffen,
+und kamen nur in einem Webfenster, das kein Angriff nahm. Ziel ist das Wirken eines Nicht-Bosses, das stoppenswert
+ist (`IsCastWorthStopping`, oben „Erkennung") und das das Spiel nicht als unterbrechbar führt – das unterbrechbare bleibt
+der Unterbrechung und ihrer Einstellung „Interrupt enemy casts". Dazu: Der Gegner lässt sich noch betäuben
+(`StunWatch.CanStillBeStunned`), vom Wirken ist mehr übrig als die Laufzeit bis zur Wirkung und der gelernte Rest beim
+Eintreffen, der Gegner steht in Reichweite der Stolperfalle (unter mehreren das Wirken, das zuerst endet, unter denen,
+die sie erreicht – Code-Review A1001: ein ferner Wirker verdeckte sonst den nahen), und es ist Zeit zum Weben (`EnoughWeaveTime`, die Torbedingung, mit der Schnitter und Viper Stolperfalle auch
+in der Unterbrechung wirken); nie unter Mudra. Unter mehreren das Wirken, das zuerst endet. Die Zeile ist dieselbe wie
+beim Weißmagier („stop a cast -> Stolperfalle …"). Der Tank bleibt beim Tiefschlag, der jedes nicht unterbrechbare Wirken
+eines kämpfenden Nicht-Bosses betäubt (`ModifyLowBlowPvE`).
+
 ### Gespeichertes Wissen
 
-Nach dem Vorbild der gelernten Flächentabelle (`HostileCastingAreaPotential`): drei gelernte Tabellen in
+Nach dem Vorbild der gelernten Flächentabelle (`HostileCastingAreaPotential`): gelernte Tabellen in
 `OtherConfiguration.Files`, beim Start geladen, bei jedem Ausgang gespeichert, beim Speichern mit der Datei
 zusammengeführt (Zählungen und Zeiten nur höher, die Anzahl bis zur Abnutzung nur niedriger), nie geschrieben, wenn
 das Laden nicht fertig wurde, unlesbar als `.corrupt` beiseitegelegt. Ohne Knopf zum Verwerfen: Die Datei löscht er bei geschlossenem Spiel. Der Ladezustand steht in der
@@ -1697,6 +1720,7 @@ Kopfzeile des Protokolls.
 | `SleepResistantKinds.json` | Gegnerart (BaseId) | wie oft sie einen ersten Schlaf als Status oder Aktion abwehrte | Die Art wird nicht mehr eingeschläfert. |
 | `SleepDiminishing.json` | Gegnerart (BaseId) | die wenigsten Schlafe in einem Kampf, nach denen sie widerstand (beim Zusammenführen die kleinere Zahl) | Ein Gegner wird in einem Kampf höchstens so oft eingeschläfert. |
 | `SleepOutcomes.json` | Aktion des Gegners | Abbrüche und die längste Zeit von der Landung bis zum Abbruch; Fehlschläge und der größte Rest, mit dem der Schlaf trotzdem zu spät kam | Die Regel liest daraus bei jeder Entscheidung die Haltezeit, den nötigen Rest und die nicht stoppbaren Aktionen. |
+| `HarmfulEnemyCasts.json` | Aktion des Gegners | Bit 1: legte einem Mitglied einen schädlichen Status; Bit 2: stärkte oder heilte einen Gegner; Bit 4: gelernt nach A1001, nur aus sichtbaren Status (beim Zusammenführen vereinigt). Ein Eintrag ohne Bit 4 stammt aus der Zeit, in der auch unsichtbare Status zählten: Er fällt beim Laden weg, kommt beim Speichern nicht aus der Datei zurück und wird bei der nächsten Landung neu gelernt | Das Wirken gilt als stoppenswert (oben, „Erkennung"). Keine Sperre, deshalb ohne Schicht je Spielversion: Ein veralteter Eintrag kostet höchstens einen Versuch, den `SleepOutcomes` danach als nicht stoppbar sperrt. |
 | `SleepLocks.json` (Konzept 13, „Stufe 4") | je Sperre: Art, Grenze, Aktion | Spielversion und Ergebnis der letzten entscheidenden Beobachtung, Spielversion des Versuchs; überschrieben, nicht zusammengeführt, mit Sicherung | Die drei Sperren oben halten nur in der Version, die sie sah; eine übernommene bekommt einen Versuch, wenn kein Heilzauber fällig ist und niemand in Gefährdungsklasse 1 steht. Ein gelandeter Schlaf widerlegt Art und Grenze. |
 
 Ausgewertet wird bei jeder Entscheidung:
@@ -1728,6 +1752,83 @@ Wirken zur Wirkung hängt an der Verbindung und wird in jeder Sitzung neu gemess
 | zu spät | „sleep did not stop …; too late" mit dem neuen nötigen Rest |
 | nicht stoppbar | „sleep did not stop …; … not tried on it again" |
 | nach dem Ende gelandet, Gegner gefallen, zugleich betäubt | wie bisher |
+| Wirken als schädlich gelernt | „learned: … lays a harmful status on a member" bzw. „… strengthens or heals an enemy - its casts are worth stopping from now on" |
+
+### Andere schädliche Wirkungen
+
+**Anforderung (sein Hinweis vom 30.11.2026):** Nicht nur Flächen, auch andere schädliche Wirkungen eines Wirkens soll
+der Stopp verhindern, wo das möglich ist. Kriterium: Ein Wirken eines kämpfenden Gegners, das kein Boss ist und das
+einem Mitglied einen schädlichen Status legt oder einen Gegner stärkt oder heilt, wird gestoppt, sobald RSR diese
+Wirkung einmal gesehen hat und die Zeit reicht. Messweg: die Zeile „learned: …" und danach „sleep to stop a cast" bzw.
+„stop a cast -> Sanctga" mit dieser Aktion.
+
+**Grundlagen (A995).**
+- *Seine Prämisse:* Nur zum Teil richtig. Gestoppt wurde schon jedes unterbrechbare Wirken eines kämpfenden Gegners und
+  jedes Einzelziel-Wirken, das ein Schlaf einmal abbrach. In seinem Lauf durch Pilgers Pfad am 29.11.2026 wählte die
+  Regel beide Debuff-Wirken von Nicht-Bossen, die dort vorkamen: Heißes Herz (#43322, Pyretisch, laut Blatt ein Kreis
+  von 10 y um das Ziel, also eine Fläche) dreimal, Boshaftigkeit des Mimik (#44852, Verwünschung, im Spiel
+  unterbrechbar) dreimal. Ungestoppt bleibt ein nicht unterbrechbares Wirken auf ein einzelnes Ziel und eines, das
+  Gegner stärkt: Es wird nie versucht, also lernt `SleepOutcomes` nie, dass ein Schlaf es abbricht.
+- *Umfang seiner Daten:* alle 30 verschiedenen ACT-Mitschnitte im Notizordner (Uploads bis 29.11.2026). Gegnerische
+  Wirken auf einen Spieler, deren Landung ihm binnen 1 s einen Status von diesem Gegner legte: 25 Aktionen. Davon
+  Einzelziel-Wirken (`CastType` 1, `EffectRange` 0): Boshaftigkeit (39 Wirken, 7 gelandet), Stachelschweif (#50276,
+  Gift, Ginryu und Hakkinryu in Shinryus Domäne, 17 Wirken), Kaustischer Auswurf (#48489, Crucible), Ketten des
+  Schicksals, Höchststrafe (Verhängnis; die Henkersmänner) und Konzentrierte Dosis (Erinnerung eines Feldchirurgen) im
+  Meso-Terminal, Manusya-Bio (Rug, Turm von Zot), Stellarer Knall (Eald'narche, Allianzraid), Verdauungssaft und
+  Ätzsprüher (Spinnen in der Weinenden Stadt, je ein Wirken). Welche Wirker das Spiel als Boss führt, zeigt der
+  Mitschnitt nicht; die Regel liest es zur Laufzeit. Gegner, die Gegner stärken, fanden sich
+  außerhalb des Crucible und der Chocobo-Begleiter fast nur bei Bossen (Aufladen in Ridorana, Eisige Träume) und in der
+  offenen Welt (Beinarbeit: Hast, Barbarenzorn). Bewertung: Die Lücke ist klein, aber in jedem Inhalt möglich, und ein
+  solcher Status hält über den Treffer hinaus (Pyretisch, Verwünschung 600 s, Verhängnis), was keine Heilung beseitigt.
+- *Spieldaten:* Das Blatt `Action` nennt für gegnerische Aktionen keinen Status, den sie dem Ziel legen
+  (`StatusGainSelf` ist bei Boshaftigkeit 0, ebenso bei Schlummer, der den Schlaf legt; xivapi v2, 30.11.2026). Die
+  Wirkung zeigt erst die Landung: Der Effekt-Handler sieht jeden Satz eines Gegners (`ActionFromEnemy`), mit dem Status
+  je Ziel (`ApplyStatusEffectTarget`, Kategorie im Blatt `Status`: 1 nützlich, 2 schädlich), dem Status auf dem Wirker
+  selbst (`ApplyStatusEffectSource`) und der Heilung (`Heal`). Gezählt wird nur ein Status, den das Spiel zeigt (mit
+  Symbol): Die Mechanik führt unsichtbare Status ohne Symbol, auch mit Kategorie 1 – in Pilgers Pfad legte der
+  Dornenschweif eines Gegners #3913 (Kategorie 1, kein Symbol, xivapi 03.12.2026) auf einen Gegner, was ihn sonst als
+  „stärkt einen Gegner“ gelernt und jedes weitere Wirken gestoppt hätte (Code-Review A1001).
+- *Rollen:* Der Tank stoppt mit Tiefschlag schon jedes Wirken eines kämpfenden Nicht-Bosses, das nicht unterbrechbar
+  ist (`ModifyLowBlowPvE`); für ihn ändert sich nichts. Der Nahkämpfer wirkte Stolperfalle nur über die Unterbrechung, also
+  nur auf unterbrechbares Wirken (`ObjectHelper.CanInterrupt`): dieselbe Lücke, breiter (auch Flächen). Seit A996 stoppt
+  er damit auch, was stoppenswert und nicht unterbrechbar ist (oben, „Entscheidung", Nahkämpfer). Preis: Die 40 s
+  Abklingzeit fehlen einem unterbrechbaren Wirken, das in dieser Zeit beginnt; Stolperfalle ist sein einziger Stopper. Der
+  Schaden, der jetzt sicher landet, wiegt schwerer als einer, der vielleicht kommt (seine Spielweise), wie beim Tiefschlag
+  des Tanks. Fernkämpfer haben keinen Stopper außer Kopfstreifschuss (nur unterbrechbar): Stufe leer.
+
+**Optionen.**
+- (0) Nullvariante: belassen. Jedes solche Wirken landet, in jedem Kampf.
+- (1) Jedes unbekannte Einzelziel-Wirken einmal versuchen und den Ausgang lernen. Kostet einen GCD je unbekannter
+  Aktion, meist für einen bloßen Treffer auf den Tank – in einem Tiefen Gewölbe mit Dutzenden Gegnerarten viele.
+- (2) Aus der Landung lernen, ob das Wirken schadet, und es danach stoppen. Kostet die erste Landung je Aktion.
+- (3) Wie (2), dazu Einzelziel-Schaden über einer gelernten Schwelle. Schaden beantworten Heilung und Schutz zu
+  geringerem Preis als ein GCD je Wirken; eine Schwelle wäre ein fester Wert ohne Grund im Kampf.
+- (4) Eine feste Liste schädlicher Aktionen. Veraltet mit jedem Patch, deckt nur, was jemand eingetragen hat.
+- Rückbau: der Commit; die Datei löscht er bei geschlossenem Spiel.
+
+**Abwägung (SWOT).** (2) gewählt.
+- Stärken: Gestoppt wird nur, was nachweislich schadet; der Versuch fällt beim zweiten Wirken derselben Aktion, in
+  jedem Inhalt und über Sitzungen. Die vorhandenen Sperren gelten weiter: Ein Schlaf, der das Wirken nicht abbricht,
+  sperrt die Aktion für den Schlaf (`IsUnstoppable`), Sanctga betäubt weiter.
+- Schwächen: Die erste Landung je Aktion trifft. Ein schädlicher Status von kurzer Dauer kostet einen GCD ohne Schaden
+  für wenig – gewollt nach seiner Spielweise, weil der Status sicher landet, wenn niemand stoppt.
+- Chancen: Tiefe Gewölbe und Dungeons mit wiederkehrenden Gegnerarten; Gegner, die sich gegenseitig heilen.
+- Bedrohungen: Ein Gegner, dessen Wirken nur nebenbei einen schädlichen Status legt (etwa Verwundbarkeit nach einem
+  Treffer), wird ebenso gestoppt; das kostet den GCD, schützt aber vor dem Status. Begleiter (Chocobo) und die Bestien
+  des Crucible sind keine Gegner und lehren nichts. Bosse stoppt die Regel ohnehin nicht.
+- (1) verliert, weil es den GCD auch dort kostet, wo nichts zu verhindern ist; (3) aus dem genannten Grund; (4) altert.
+
+**Falsifikation.**
+- *Kein Defekt:* teilweise zutreffend – seine Debuff-Fälle im Pilgers Pfad waren gedeckt. Widerlegt für das nicht
+  unterbrechbare Einzelziel-Wirken und das stärkende Wirken: Beide wurden nie versucht (Code: `IsCastWorthStopping` vor
+  A995).
+- *Option falsch:* Ein Status, den das Spiel als schädlich führt, ist für den Spieler schädlich; ein nützlicher auf einem
+  Gegner nützt dem Gegner. Gegenprobe der Kategorien an den Fällen: Pyretisch und Verwünschung 2 (xivapi, 30.11.2026).
+  Ein Mitglied, das sich selbst einen schädlichen Status legt, ist kein Gegner und lehrt nichts.
+- *Ausgeliefert, nichts ändert sich – warum?* Weil das Wirken zu kurz ist (Boshaftigkeit 2,7 s gegen rund 3 s für einen
+  Schlaf), der Gegner widersteht, ein Boss wirkt oder die Aktion in seinen Inhalten nicht vorkommt. Tragende Annahme:
+  Die Landung eines Einzelziel-Wirkens kommt mit dem Status im selben Satz. Lauf: die Zeile „learned: …" nach dem ersten
+  solchen Wirken; Vorhersage im Archiv (A995).
 
 ### Warum so
 

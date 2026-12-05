@@ -144,6 +144,10 @@ def push_refused(name: str, mail: str, from_upstream: bool = False) -> bool:
 
 def self_test() -> None:
     """Run against constructed lines, because a check that never fires proves nothing."""
+    # A986: a self-test that builds repositories finds them from its paths, never through a hook's GIT_DIR.
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import gitenv
+    gitenv.scrub()
     cases = [
         (f"abc123{SEPARATOR}noreply@anthropic.com{SEPARATOR}noreply@anthropic.com{SEPARATOR}msg",
          [], "the identity this repository publishes under"),
@@ -228,6 +232,8 @@ def main() -> int:
                   file=sys.stderr)
         return 1 if offenders else 0
     self_test()
+    if sys.argv[1:] == ["--self-test"]:
+        return 0
     print()
 
     try:

@@ -19,7 +19,8 @@ public partial class CustomRotation
 
 	/// <summary>
 	/// Stops the cast of an enemy that is not a boss - an area attack reaching the party, any cast the game marks
-	/// interruptible, or a cast on one target a sleep has stopped before (SleepInterruptWatch.IsCastWorthStopping) - while
+	/// interruptible, a cast on one target a sleep has stopped before, or a cast seen to lay a harmful status on a member or
+	/// to strengthen or heal an enemy (SleepInterruptWatch.IsCastWorthStopping) - while
 	/// enough of it is left: first with the job's own stopper (<see cref="StopEnemyCastByJob"/>),
 	/// otherwise with Sleep or Repose. The owner's experiment of 18.10.2026, "kann sleep der magiewirkenden klassen
 	/// unterbrechen?", and his rules of 23.10.2026: the stop is the melee interrupt's counterpart, and "wenn holy stunnen
@@ -44,9 +45,7 @@ public partial class CustomRotation
 			return false;
 		}
 
-		// The time from the end of an own cast to its effect, as last measured for a sleep - before the first, the
-		// measured round trip of a press.
-		var lag = SleepInterruptWatch.Lag >= 0f ? SleepInterruptWatch.Lag : Math.Max(0f, TankbusterForecast.RoundTrip);
+		var lag = StopLag();
 
 		// The casts worth stopping, the one that ends soonest first: the others leave time for the next GCD.
 		List<(IBattleChara Enemy, float Left)> casts = [];
@@ -254,7 +253,7 @@ public partial class CustomRotation
 	private static bool StaysAsleep(IBattleChara enemy)
 	{
 		return !DeepDungeonCrowd.IsFought(enemy) && !enemy.IsDying() && !DeepDungeonCrowd.TakesDamageOverTime(enemy)
-			&& SleepInterruptWatch.CanStillBeSlept(enemy);
+			&& !DeepDungeonCrowd.NotToSleep(enemy) && SleepInterruptWatch.CanStillBeSlept(enemy);
 	}
 
 	// What a sleep with an area on this centre does: how many awake attackers in it, the centre included, fall asleep and stay
@@ -354,6 +353,13 @@ public partial class CustomRotation
 	}
 
 
+
+	// The time from the end of an own cast to its effect, as last measured for a sleep - before the first, the measured
+	// round trip of a press. Read by every stop of an enemy's cast (concept 08, "Entscheidung").
+	private static float StopLag()
+	{
+		return SleepInterruptWatch.Lag >= 0f ? SleepInterruptWatch.Lag : Math.Max(0f, TankbusterForecast.RoundTrip);
+	}
 
 	/// <summary>
 	/// The job's own way to stop <paramref name="enemy"/>'s cast, tried before a sleep: a stun that reaches it in time

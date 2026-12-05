@@ -88,6 +88,10 @@ def report(entries):
 
 
 def self_test():
+    # A986: a self-test that builds repositories finds them from its paths, never through a hook's GIT_DIR.
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import gitenv
+    gitenv.scrub()
     def git(*args, cwd):
         subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True,
                        env={**os.environ, "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t", "GIT_COMMITTER_NAME": "t",

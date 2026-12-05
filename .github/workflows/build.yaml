@@ -38,6 +38,11 @@ jobs:
       - name: Check the pre-push gate against constructed pushes
         run: python3 .github/scripts/audit/pre_push_gate.py --self-test
 
+      # A986: no self-test that builds a repository may write into the one a hook's GIT_DIR names - from a linked
+      # worktree three of them put their commits on the local main.
+      - name: Check that self-tests building repositories leave the pushing one alone
+        run: python3 .github/scripts/audit/gitenv.py --self-test
+
       - name: Check the build-input filter against constructed paths
         run: python3 .github/scripts/audit/build_inputs.py --self-test
 

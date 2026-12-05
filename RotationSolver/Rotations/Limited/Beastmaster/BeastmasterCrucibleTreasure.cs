@@ -160,8 +160,10 @@ public partial class BeastmasterRotation
 		var gear = CrucibleGearTable;
 		owned = [];
 		gearSlots = 0;
-		if (_gearSeen is { } seen && seen.Run == CrucibleBoard.Run)
+		var listed = _gearSeen is { } seen && seen.Run == CrucibleBoard.Run;
+		if (listed)
 		{
+			seen = _gearSeen!.Value;
 			gearSlots = seen.Slots;
 			foreach (var id in seen.Gear)
 			{
@@ -172,7 +174,9 @@ public partial class BeastmasterRotation
 			}
 		}
 
-		if (gearSlots <= owned.Count)
+		// A1009: one free slot is assumed only before a window of the run has listed the gear; with ten of ten listed none is
+		// free (03.12.2026: the treasure recommended gear four times with ten held, and the game asked what to part with).
+		if (!listed && gearSlots <= owned.Count)
 		{
 			gearSlots = owned.Count + 1;
 		}
@@ -224,9 +228,39 @@ public partial class BeastmasterRotation
 
 			foreach (var (row, id, _) in offers)
 			{
-				if (pick == null && gear.TryGetValue(id, out var piece) && !piece.SelfHarm && !owned.Contains(piece))
+				if (pick == null && owned.Count < gearSlots && gear.TryGetValue(id, out var piece) && !piece.SelfHarm && !owned.Contains(piece))
 				{
 					pick = new CrucibleShopPick(row, ClientItemName(id, piece.Name), 0, "nothing here adds safety; it does not harm you");
+				}
+			}
+		}
+
+		// A1009 ("Plätze über das Brett"): an offer of a kind with no slot free, against the weakest piece of that kind held - taken
+		// when it brings more over that piece than the pick brings on its own.
+		if (heldItems.Count >= itemSlots || owned.Count >= gearSlots)
+		{
+			var pickWorth = 0f;
+			foreach (var weighed in _offerScale)
+			{
+				if (pick is { } p && weighed.Row == p.Row)
+				{
+					pickWorth = weighed.Value;
+				}
+			}
+
+			foreach (var (row, id, _) in offers)
+			{
+				var isGear = gear.ContainsKey(id);
+				if ((isGear ? owned.Count < gearSlots : heldItems.Count < itemSlots) || SwapFor(id, heldItems, owned, board) is not { } trade)
+				{
+					continue;
+				}
+
+				if (trade.OfferWorth - trade.DropWorth > pickWorth)
+				{
+					pickWorth = trade.OfferWorth - trade.DropWorth;
+					pick = new CrucibleShopPick(row, ClientItemName(id, EnglishItemName(id)), 0, $"{trade.Why}; drop {trade.DropName} "
+						+ $"when the game asks - it brings {trade.DropWorth:P0} against {trade.OfferWorth:P0}");
 				}
 			}
 		}

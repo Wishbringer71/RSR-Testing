@@ -570,9 +570,12 @@ public partial class BeastmasterRotation
 		}
 
 		// A664: healing no fight ahead needs - everything in the final fight -, the largest piece that does not overheal.
-		if (slot < 0 && InCombat && !keepNoItem)
+		// A1009: also while only "Sammelleidenschaft" keeps the items, when the next spoils will not fit - the bonus comes back
+		// with ten held, and the spoils fill the slot again.
+		var roomOnly = keepNoItem && !NoItemBonusAtStake && !finalFight && SlotsShortForSpoils(crucible, out _, out _);
+		if (slot < 0 && InCombat && (!keepNoItem || roomOnly))
 		{
-			slot = SpareHeal(crucible, player, finalFight, out why);
+			slot = SpareHeal(crucible, player, finalFight, roomOnly, out why);
 		}
 
 		// A664 (synergy): against a boss, the Beast Tonic before the healing item - it raises the maximum HP the item heals a
@@ -1518,7 +1521,7 @@ public partial class BeastmasterRotation
 	// fight all of it. Of that, the largest item that does not overheal him; just before the final fight ends, the smallest
 	// that brings him to full (A695).
 	private static unsafe int SpareHeal(InstanceContentCrucibleOfTheUnbroken* crucible, IBattleChara player, bool finalFight,
-		out string why)
+		bool roomOnly, out string why)
 	{
 		why = string.Empty;
 		var missing = 1f - player.GetHealthRatio();
@@ -1573,8 +1576,8 @@ public partial class BeastmasterRotation
 			}
 		}
 
-		var spare = held;
-		if (!finalFight)
+		var spare = roomOnly ? 0f : held;
+		if (!finalFight && !roomOnly)
 		{
 			float? heaviest = CrucibleBoard.Loads is { } loads && player.MaxHp > 0
 				? (float)(loads.Heaviest.Damage / player.MaxHp)
@@ -1604,6 +1607,28 @@ public partial class BeastmasterRotation
 			why = finalFight
 				? $"in the final fight, it heals {value:P0} of the {missing:P0} you miss - nothing is worth anything after it"
 				: $"it heals {value:P0} of the {missing:P0} you miss, from {spare:P0} healing no fight ahead needs";
+			return best;
+		}
+
+		// A1009 ("Plätze über das Brett"): the next spoils will not fit - the smallest item that does not overheal makes room;
+		// it heals now what it would heal later.
+		if (!finalFight && SlotsShortForSpoils(crucible, out var free, out var spoils))
+		{
+			var least = float.MaxValue;
+			for (var i = 0; i < crucible->Inventory.Length; i++)
+			{
+				if (i != forFamiliar && TryItem(crucible, i, CrucibleItemKind.Heal, out var heal) && heal.Value <= missing && heal.Value < least)
+				{
+					best = i;
+					least = heal.Value;
+				}
+			}
+
+			if (best >= 0)
+			{
+				why = $"makes room: {free} item slot(s) free and a fight's spoils bring {spoils:0.0}; it heals {least:P0} of the "
+					+ $"{missing:P0} you miss";
+			}
 		}
 
 		return best;

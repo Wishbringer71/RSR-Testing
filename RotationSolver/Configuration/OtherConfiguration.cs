@@ -229,6 +229,18 @@ internal sealed partial class OtherConfiguration
 	internal static readonly object InterruptibleKindsGate = new();
 
 	/// <summary>
+	/// Concept 08, "Andere schädliche Wirkungen" (A995): enemy actions seen to harm when they landed, keyed by action id -
+	/// <see cref="Engine.Helpers.HarmfulCast.HarmsMember"/> when they laid a detrimental status on a member, <see cref="Engine.Helpers.HarmfulCast.AidsEnemy"/>
+	/// when they put a beneficial status on an enemy or healed one. Learned in play over every session, merged with the
+	/// file by joining the marks; a cast of such an action is worth stopping (<see cref="Engine.Helpers.SleepInterruptWatch.IsCastWorthStopping"/>).
+	/// Changed and read on the game thread under <see cref="HarmfulCastsGate"/>.
+	/// </summary>
+	internal static Dictionary<uint, int> HarmfulEnemyCasts = [];
+
+	/// <summary>Guards <see cref="HarmfulEnemyCasts"/> against the save on a pool thread.</summary>
+	internal static readonly object HarmfulCastsGate = new();
+
+	/// <summary>
 	/// B5 of the beastmaster (concept 01, A638): per area (TerritoryType), the highest level of the player at which a
 	/// danger came there - learned in play over every session, only rising. Changed and read on the game thread under
 	/// <see cref="DangerousAreasGate"/>.
@@ -309,6 +321,16 @@ internal sealed partial class OtherConfiguration
 
 	/// <summary>Guards <see cref="CrucibleFamiliarRank"/> against the save on a pool thread.</summary>
 	internal static readonly object CrucibleFamiliarRankGate = new();
+
+	/// <summary>
+	/// K13 of the Crucible (concept 21, "Plätze über das Brett", A1009): what the spoils of the fights brought, over every run -
+	/// per `XBMItem` row how often it lay in the spoils, and under key 0 how many spoils were counted. Only rising. Under
+	/// <see cref="CrucibleSpoilsYieldGate"/>.
+	/// </summary>
+	internal static Dictionary<uint, int> CrucibleSpoilsYield = [];
+
+	/// <summary>Guards <see cref="CrucibleSpoilsYield"/> against the save on a pool thread.</summary>
+	internal static readonly object CrucibleSpoilsYieldGate = new();
 
 	/// <summary>What the last save and load of each store by rank (<see cref="CrucibleFightLoadsByRank"/>) did, in words.</summary>
 	internal static readonly System.Collections.Concurrent.ConcurrentDictionary<string, string> CrucibleByRankStoreState = new();
@@ -847,7 +869,7 @@ internal sealed partial class OtherConfiguration
 				: fromBackup ? $"file unreadable, set aside as .corrupt, {read} {noun} from its backup"
 				: failed ? "file unreadable, set aside as .corrupt, no readable backup"
 				: $"{read} {noun} " + (revision != null ? "in the file" : "from file")
-					+ (pruned > 0 ? $", {pruned} invalid or above a whole max HP left out" : string.Empty);
+					+ (pruned > 0 ? $", {pruned} left out by the table's own rule (invalid, above a whole max HP, or learned under an older rule)" : string.Empty);
 			report($"{(failed ? "LOAD FAILED" : "loaded")} {DateTime.Now:HH:mm:ss}: {file}"
 				+ (revision != null ? $"; the readers see {value.Count} {noun} from the revisions"
 					: (failed && !fromBackup) || !existed ? ", started empty" : string.Empty));
@@ -959,6 +981,10 @@ internal sealed partial class OtherConfiguration
 		new LearnedFile<int>(nameof(InterruptibleCasterKinds), CopyInterruptibleKinds,
 			v => { lock (InterruptibleKindsGate) { InterruptibleCasterKinds = v; } },
 			Math.Max, state => InterruptibleKindsStoreState = state, "enemy kind(s) casting interruptibly"),
+		new LearnedFile<int>(nameof(HarmfulEnemyCasts), CopyHarmfulCasts,
+			v => { lock (HarmfulCastsGate) { HarmfulEnemyCasts = v; } },
+			(first, second) => first | second, state => HarmfulCastsStoreState = state, "enemy action(s) seen to harm",
+			Engine.Helpers.HarmfulCasts.LearnedShown, DropHarmfulCastsLearnedHidden),
 		new LearnedFile<int>(nameof(DangerousAreas), CopyDangerousAreas,
 			v => { lock (DangerousAreasGate) { DangerousAreas = v; } },
 			Math.Max, state => DangerousAreasStoreState = state, "area(s) with a danger seen"),
@@ -989,6 +1015,9 @@ internal sealed partial class OtherConfiguration
 		new LearnedFile<int>(nameof(CrucibleFamiliarRank), () => CopyUnder(CrucibleFamiliarRankGate, CrucibleFamiliarRank),
 			v => { lock (CrucibleFamiliarRankGate) { CrucibleFamiliarRank = v; } },
 			Math.Max, state => CrucibleByRankStoreState[nameof(CrucibleFamiliarRank)] = state, "Crucible familiar rank(s) from a board's result"),
+		new LearnedFile<int>(nameof(CrucibleSpoilsYield), () => CopyUnder(CrucibleSpoilsYieldGate, CrucibleSpoilsYield),
+			v => { lock (CrucibleSpoilsYieldGate) { CrucibleSpoilsYield = v; } },
+			Math.Max, state => CrucibleByRankStoreState[nameof(CrucibleSpoilsYield)] = state, "Crucible spoils count(s)"),
 		new LearnedFile<int>(nameof(CrucibleCampPools), CopyCrucibleCampPools,
 			v => { lock (CrucibleCampPoolsGate) { CrucibleCampPools = v; } },
 			Math.Min, state => CrucibleCampPoolsStoreState = state, "Crucible board(s) with a read campsite rest"),
@@ -1238,6 +1267,9 @@ internal sealed partial class OtherConfiguration
 
 	/// <summary>What the last save and load of <see cref="InterruptibleCasterKinds"/> did, in words.</summary>
 	internal static string InterruptibleKindsStoreState { get; private set; } = "not loaded yet";
+
+	/// <summary>What the last save and load of <see cref="HarmfulEnemyCasts"/> did, in words.</summary>
+	internal static string HarmfulCastsStoreState { get; private set; } = "not loaded yet";
 
 	internal static Task SaveDangerousAreas() => SaveList(nameof(DangerousAreas));
 

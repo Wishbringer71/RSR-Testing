@@ -19,10 +19,12 @@ value:
 
 Exit code 1 when HEAD is behind upstream/main, because that is the precondition for changing code.
 Stale and orphaned branches are printed but do not fail the run; the script surfaces them and does not
-act. A branch whose remote is gone and that holds no commit missing from every remote branch is a
-remnant of the session's environment: CLAUDE.md ("Grenzen und Löschungen") has it deleted with
-`git branch -d` and reported, without approval. One with a commit found only here needs approval -
-before A368 the script said so of both, and two merged branches were held for an approval nobody needed.
+act. A local branch whose remote is gone is deleted by Claude and reported, without approval (his
+precision of 02.12.2026, CLAUDE.md "Grenzen und Löschungen"). What the script tells apart is whether
+deleting it loses a change: a commit counts as held when a remote branch has it, by id or as the same
+patch (`git cherry`) - a commit carried over by a merge, a rebase or a cherry-pick has another id. Before
+A999 only the id was compared, and a branch whose one commit main held as the same patch was named
+"only here" and held for an approval.
 
 Not part of CI. In CI the clone is fresh and every ref is current, so there would be nothing to
 find; the failure this guards against belongs to a persistent working copy.
@@ -30,6 +32,7 @@ find; the failure this guards against belongs to a persistent working copy.
 Usage: python3 .github/scripts/audit/check_sync_state.py [--no-fetch]
 """
 import subprocess
+import os
 import sys
 
 
@@ -45,6 +48,22 @@ def counts(left, right):
     out = git('rev-list', '--left-right', '--count', '%s...%s' % (left, right))
     a, b = out.split()
     return int(a), int(b)
+
+
+def changes_held_nowhere(branch):
+    """How many commits of <branch> no remote branch holds, by id or as the same patch."""
+    candidates = set(git('rev-list', branch, '--not', '--remotes').split())
+    if not candidates:
+        return 0
+    for remote in git('for-each-ref', '--format=%(refname:short)', 'refs/remotes').split():
+        if remote.endswith('/HEAD') or '/' not in remote:
+            continue
+        for line in git('cherry', remote, branch).split('\n'):
+            if line.startswith('- '):
+                candidates.discard(line[2:].strip())
+        if not candidates:
+            return 0
+    return len(candidates)
 
 
 def remotes():
@@ -108,11 +127,13 @@ def measure(do_fetch=True):
         if not tracked:
             print('  %-34s no remote-tracking branch' % name)
         elif 'gone' in track:
-            only_here = int(git('rev-list', '--count', name, '--not', '--remotes') or 0)
-            if only_here:
-                print('  %-34s remote is GONE, %d commit(s) only here - deletion needs approval' % (name, only_here))
+            lost = changes_held_nowhere(name)
+            if lost:
+                print('  %-34s remote is GONE, %d change(s) held by no remote branch - carry them over or drop them'
+                      ' with a reason in the archive, then delete it and report it' % (name, lost))
             else:
-                print('  %-34s remote is GONE, nothing only here - session remnant: git branch -d, then report it' % name)
+                print('  %-34s remote is GONE, every change held by a remote branch - delete it (git branch -D),'
+                      ' then report it' % name)
         elif 'behind' in track:
             print('  %-34s %s - stale, do not measure against it' % (name, track))
         elif track:
@@ -139,9 +160,12 @@ def self_test():
     The earlier self-test asked git whether it counts and whether it knows a shallow clone, which
     git always does; a broken verdict in this script would have passed it (A286, C2).
     """
+    # A986: a self-test that builds repositories finds them from its paths, never through a hook's GIT_DIR.
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import gitenv
+    gitenv.scrub()
     import contextlib
     import io
-    import os
     import tempfile
 
     def run(*args):
@@ -194,16 +218,27 @@ def self_test():
         run('branch', '-q', '-D', 'topic')
         os.chdir(clone)
         code, text = verdict()
-        if 'GONE, nothing only here' not in text:
-            raise AssertionError('a merged branch whose remote is gone was not named a session remnant:\n' + text)
+        if 'GONE, every change held by a remote branch' not in text:
+            raise AssertionError('a merged branch whose remote is gone was not named for deletion:\n' + text)
 
-        # The same with a commit that no remote holds: that one needs approval.
+        # The same with a commit that no remote holds: its change would be lost.
         open('g', 'w').write('x')
         run('add', 'g')
         run('commit', '-qm', 'local only')
         code, text = verdict()
-        if '1 commit(s) only here - deletion needs approval' not in text:
-            raise AssertionError('a branch with a commit found only here was not held for approval:\n' + text)
+        if '1 change(s) held by no remote branch' not in text:
+            raise AssertionError('a branch with a change held nowhere else was named for deletion:\n' + text)
+
+        # A999: the remote's main gets the same change under another id (as a merge, rebase or cherry-pick
+        # leaves it) - deleting the branch loses nothing.
+        os.chdir(upstream)
+        open('g', 'w').write('x')
+        run('add', 'g')
+        run('commit', '-qm', 'the same change, another id')
+        os.chdir(clone)
+        code, text = verdict()
+        if 'GONE, every change held by a remote branch' not in text:
+            raise AssertionError('a change main holds as the same patch was counted as held nowhere:\n' + text)
         run('checkout', '-q', 'main')
 
         # The fetch fails: the old refs must not pass as current (C3).
@@ -221,8 +256,8 @@ def self_test():
         if code != 1 or 'SHALLOW' not in text:
             raise AssertionError('a shallow clone was measured:\n' + text)
 
-        print('self-test ok: synced, behind, a gone remote with and without a commit only here, a failed '
-              'fetch and a shallow clone each get their verdict\n')
+        print('self-test ok: synced, behind, a gone remote with every change held, with one held nowhere and with '
+              'one held as the same patch, a failed fetch and a shallow clone each get their verdict\n')
     finally:
         os.chdir(original)
         subprocess.run(['rm', '-rf', workspace], capture_output=True)
@@ -230,6 +265,8 @@ def self_test():
 
 def main():
     self_test()
+    if '--self-test' in sys.argv:
+        return 0
     return measure('--no-fetch' not in sys.argv)
 
 

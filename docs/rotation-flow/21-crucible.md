@@ -243,7 +243,9 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
   Geheilt wird es nur durch Stehen auf einer der vier Kacheln um die Mitte, die in vier Schritten zu je 2 s auflädt
   (BMR 27be422 `TaurusPiece.Doom`: „Cleanse Doom!", Zielzonen für die KI; Werkzeugquelle). Am 08.11.2026 kam es dreimal:
   zweimal geheilt oder mit dem Kampf beendet, einmal abgelaufen – um 19:01:12 standest du 0,5 s vor Ablauf auf der
-  Kachel, um 19:01:14 der Tod. RSR bewegt nicht. Seine Deckung ist Soulreaper's Armor („Doom Resistance +100%", XBMItem
+  Kachel, um 19:01:14 der Tod. Am 28.11.2026 lief es zweimal ab, beide Male der Tod (A989). Seit A990 führt BossMods
+  Bewegungsmodul ihn zur Kachel, solange das Verhängnis läuft (Konzept 03, „Tödlicher Zähler“); ohne BossMod oder mit
+  seiner KI wie bisher. Seine Deckung ist Soulreaper's Armor („Doom Resistance +100%", XBMItem
   29) aus Laden oder Schatz (K10, Regel 2); der Laden davor empfahl keine. Ob er sie anbot, zeigte die Spur nicht; seit
   A683 nennt die Ladenzeile jedes Angebot. Ob Beast Remedy Kit („Automatically cures the next status ailment") Verhängnis
   heilt, ist unbelegt; es zählt dafür nicht.
@@ -693,8 +695,9 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
     Aktionen, Schaden über Zeit, der dich auch bei vollen LP weiter trifft; die Skala wiegt nur LP. Vorher stand 3 vor
     4: Eine Rüstung mit wenigen Prozent ging einem Paralyse-Serum vor, wenn die Marken nicht für beides reichten.
     *Gegenthese (Vorrat für spätere Läden):* Marken, die jetzt in Tränke gehen, fehlen einem besseren Angebot später.
-    Nicht widerlegt, Preis benannt: Was ein späterer Laden anbietet, steht nirgends; ein Trank behält seinen Wert, und
-    die Obergrenze kauft keinen, den du nicht brauchst.
+    Seit A1009 teilweise beantwortet: Der Laden kauft Gegenstände der Skala nur in die Plätze, die der erwartete Zufluss
+    der Beute frei lässt, und zieht dessen Heilung vom Bedarf ab („Plätze über das Brett“). Die Marken gehen damit öfter
+    an den letzten Laden vor dem Endkampf, der den Bestand kennt. Was ein späterer Laden anbietet, steht weiter nirgends.
     Nie Futter in dieser Liste (die Rast beendet es, Campsite oben); Futter für den Endkampf empfiehlt das Fenster
     getrennt darunter, für die freien Futterplätze der Begleiter des Endkampfplans (K14, A631, A657, sein Vorschlag vom
     06.11.2026); Ausrüstung, die dir selbst einen Zustand zufügt (Thunder Axe:
@@ -1266,7 +1269,9 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
       liest RSR über Dalamuds `SafeMemory`: jeden Wert des Fensters einzeln, einen Text darunter Seite für Seite bis zum
       Nullbyte. Ein unlesbarer Wert oder Text steht als „unreadable“ in der Zeile. Bei einem unlesbaren Wert oder einem
       Typ, den das Spiel nicht kennt (`AtkValueType`), endet die Zeile dort; so erzeugt eine falsche Anzahl keine
-      endlose Zeile. Bis A764 las RSR den Text ungeprüft, bis A787 das Feld der Werte. Beides brachte das Spiel zum
+      endlose Zeile. Werte ohne Typ (`Undefined`) schreibt die Zeile nicht; jeder übrige trägt seine Nummer, und am Ende
+      steht, wie viele ohne Typ waren (A989). Grund: Die Brettwahl (`XBMStageDetailList`) hält 40.059 Werte, davon drei mit
+      Typ; ihre Zeilen machten 19,5 der 21,4 MB seiner Spur vom 28. und 29.11.2026 aus. Bis A764 las RSR den Text ungeprüft, bis A787 das Feld der Werte. Beides brachte das Spiel zum
       Absturz, denn .NET kann eine `AccessViolationException` nicht abfangen: am 13.11.2026 um 18:50 an einem Text, am
       14.11.2026 um 11:21 beim Aufbau eines Crucible-Fensters nach „XBMPetParty“, auf Stand 57f3f5455 mit dem Fix aus
       A764. Welcher Wert den zweiten Absturz auslöste, zeigt der Bericht nicht.
@@ -1453,7 +1458,9 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
   Zustände des Bretts; Heilgegenstände; schützende Gegenstände. Bringt kein Angebot Sicherheit, ein Gegenstand für
   Schaden oder Stärkung (K8 setzt sie im Endkampf ein), sonst Ausrüstung, die dir nicht schadet. Ausrüstung, die dir
   einen Zustand zufügt, nie. *Was gehalten wird:* die Gegenstände aus dem Inventar des Bretts; die Ausrüstung, wie sie
-  das zuletzt aufgefrischte Fenster des Bretts zeigt, das sie führt (A808, unten „Was du trägst").
+  das zuletzt aufgefrischte Fenster des Bretts zeigt, das sie führt (A808, unten „Was du trägst"). Ein freier
+  Ausrüstungsplatz wird nur angenommen, solange im Lauf kein solches Fenster gelesen ist; listet es zehn von zehn, kommt
+  Ausrüstung nur über den Tausch (A1009, „Plätze über das Brett“).
   *Fenster:* „RSR – Crucible treasure" mit der Empfehlung, dem Grund und einem Knopf „Take", der genau sie nimmt; ohne
   Klick nimmt RSR nichts (wie Laden und Kader, Entscheidung C, A533). Einstellung „Recommend what to take from a
   Crucible treasure or spoils" (seit A892 auch für die Beute, K17), ab Werk an.
@@ -1651,7 +1658,7 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
   3. Dann die Rangfolge des Ladens (`RankOffers`, Preis null, eine Skala): zweites Leben, Schutz gegen einen tödlichen
      Zustand des Bretts, Ausrüstung nach LP nach der Strecke, übrige Zustände, Heilung, Schutz.
   4. Danach jeder übrige Gegenstand, solange ein Platz frei ist. Danach jede übrige Ausrüstung, die dir nicht schadet,
-     solange ein Ausrüstungsplatz frei ist.
+     solange ein Ausrüstungsplatz frei ist. Ist keiner frei, gilt der Tausch („Plätze über das Brett", A1009).
   5. Schadende Ausrüstung kommt nur über die Rangfolge mit, als zweites Leben.
   6. Passt alles, was übrig bleibt, heißt die Empfehlung „Take all". Sonst nennt sie, was zu nehmen und was liegen zu
      lassen ist, mit Grund: kein Platz frei, schon getragen, schadet dir, oder der Bonus.
@@ -1672,10 +1679,11 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
   - *Ausgeliefert, und nichts ändert sich:* Erscheint das Fenster nicht, liest RSR die Werte falsch, oder das
     Beutefenster öffnet erst nach dem Lauf der Regel. Messweg: die Spurzeile „crucible spoils: …" je geöffnetem Fenster,
     Vorhersage `crucible-spoils-line-form`.
-  *Gegenthese (Tausch gegen Gehaltenes):* Bei vollem Inventar könnte ein Stück der Beute mehr wert sein als ein
-  gehaltenes; das Spiel lässt Gehaltenes wegwerfen. Nicht umgesetzt: Die Empfehlung nennt dann „no free slot", und er
-  entscheidet den Tausch. Der Preis ist ein schwächeres Stück im Inventar, wenn er nicht tauscht. In seinen Spuren war
-  das Inventar nie voll (gemessen: ein Gegenstand gehalten in jedem der fünf Fenster).
+  *Gegenthese (Tausch gegen Gehaltenes):* Bei vollem Inventar kann ein Stück der Beute mehr wert sein als ein
+  gehaltenes, und das Spiel fragt beim Nehmen, wovon du dich trennst. Bis A1009 nannte die Empfehlung dann nur „no free
+  slot“, gestützt auf fünf Fenster mit je einem gehaltenen Gegenstand. Seine Spur vom 30.11. bis 03.12.2026 widerlegt
+  das: Er hielt zweimal zehn Gegenstände und zweimal zehn Ausrüstungsteile und warf fünfmal ab. Seit A1009 gilt der
+  Tausch („Plätze über das Brett“).
 
 - *K12 – Die Eier des Zu* (A572, aus Daedalus 74659a6, v0.1.112: „Every egg broken before it hatches makes the Zu
   stronger, and a run died there after three were broken: a weaponskill went straight into an egg, Shield Charge (it hits
@@ -2408,6 +2416,202 @@ on a pack once a fight, all of them in the final fight (Crucible only)".
     je Gegner höchstens seine LP (13, „Überschuss"). *Ausgeliefert, und nichts ändert sich?* Wenn die kommenden Gegner beim
     Erscheinen schon getroffen oder gewirkt haben, oder das Blatt die späte Art nicht führt – dann geht der Gegenstand
     wie bisher.
+- *Plätze über das Brett (A1009). Anlass:*
+  - *Seine Rüge vom 05.12.2026:* „und du hast nicht bemerkt, dass in crucible zu viele dinge gekauft wurden, obwohl kein
+    platz mehr vorhanden war und ich weniger teure dinge entsorgen musste?“
+  - *Seine Vorgabe vom selben Tag:* „in die planung vorrat, nutzung über das gesamte brett ist auch das inventarlimit an
+    verbrauchsgegenständen und an equipement zu berücksichtigen“.
+  - *Sein Hinweis:* „auch dem weg hin zum vollen inventar zu untersuchen und nicht nur das ergebnis und die handlungen
+    danach“.
+  - *Sein Auftrag:* „konzept im vollen kritischen loop mit antithese“.
+
+  Ein Platz im Inventar ist eine Ressource des Bretts wie eine Marke. Jede Entscheidung, die einen Platz füllt oder
+  hält, rechnet mit ihm. Das betrifft Kauf, Beute, Schatz und Einsatz.
+  - *Mechanik (belegt):* Zehn Plätze für Gegenstände (`InstanceContentCrucibleOfTheUnbroken.Inventory`), zehn für
+    Ausrüstung. Ist ein Platz der Art belegt, fragt das Spiel beim Nehmen, wovon du dich trennst, und nennt dabei
+    alles Gehaltene. Ein Beispiel ist das Fenster `XBMContentsItemDispose` in seiner Spur vom 03.12.2026, 20:39: „Mehr
+    Bestienausrüstung kannst du nicht tragen. Um den Lichtmantel an dich zu nehmen, musst du dich zuerst von einem
+    anderen Stück Bestienausrüstung trennen.“ Es listet ab Wert 6 je fünf Werte, `XBMItem`-Zeile an 9 + 5·k und Name an
+    10 + 5·k. Gegenstände warf er am 30.11.2026 ebenso weg. Weggeworfenes ist verloren. Beute gibt es nach jedem Kampf,
+    nach dem Endkampf ohne Wert. Sammelleidenschaft (zehn Gegenstände) und zehn Ausrüstungsteile zählen erst am Ende.
+  - *Weg zum vollen Inventar (seine Spur, Brett 2, 30.11.2026, Build c0f197cfa):*
+    1. *Erster Laden nach Kampf 7:* Drei Gegenstände gehalten, 1.200 Marken. RSR empfahl, und er kaufte über „Buy“:
+       Todesrüstung, Bestien-Heiltrank II, Bestien-Heiltrank I, Grimoire der Unantastbarkeit und Stahlrüstung. Danach
+       hielt er sechs Gegenstände, 20 Marken blieben.
+    2. *Beute nach Kampf 8 und Kampf 10:* je zwei Gegenstände ohne Kauf (Bestien-Heiltrank I und III, Feder,
+       Bestien-Heiltrank II). Danach hielt er zehn von zehn. K8 setzte in diesen Kämpfen nichts ein: Die Schutzgegenstände
+       warteten auf schwerere Kämpfe, und die Heilung lag unter dem Bedarf des Wegs.
+    3. *Beute nach Kampf 11:* RSR riet, die Bestien-Heiltranksammlung liegen zu lassen („no free item slot“). Er warf ein
+       Grimoire der Unantastbarkeit weg (140 Marken) und nahm sie.
+    4. *Laden vor dem Endkampf:* 1.074 Marken. Bestien-Heiltrank III (250) und die Heiltranksammlung (210) standen im
+       Angebot, aber kein Platz war frei. RSR empfahl nur den Genji-Schild.
+    5. *Endkampf:* Vier Heilgegenstände gingen nur noch, um die LP für die Wertung von 94 bis 99 % auf voll zu bringen.
+
+    Brett 2 am 02.12.2026 lief ebenso: Drei Gegenstände wurden im ersten Laden gekauft, nach Kampf 10 hielt er zehn. Dort
+    machte K8 mit zwei Bestien-Pulvern I Platz, aus dem Überschuss über den Bedarf (A664).
+
+    Am 03.12.2026 (Brett 3, 20:39 bis 20:40) hielt er zehn Ausrüstungsteile. Der Schatz empfahl in einem Lauf mit
+    Diebesmesser viermal Ausrüstung, und „Take“ nahm sie. Jedes Mal fragte das Spiel nach einem Abwurf, und es fielen
+    Opferring (das zweite Leben), Diebesstiefel, Diebeshandschuhe und ein weiteres Stück weg.
+  - *Messung, Umfang:* alle 63 Beutefenster, 66 Kampfübergänge und 50 Schatzentnahmen der Spur vom 29.11. bis 03.12.2026
+    (fünf Sitzungen, Builds 9e353a3c7, c0f197cfa, 46f6a67ea); ein Lauf endet am Endkampf oder Brettwechsel.
+    - Je Beutefenster kamen im Mittel 1,78 Gegenstände (0 bis 3) und 0,89 Ausrüstungsteile.
+    - Je Kampfschritt kamen netto 1,44 Gegenstände ohne Kauf (Beute und Schatz, abzüglich der sofort verbrauchten Augen
+      und Sanduhren).
+    - Von den 76 so zugeflossenen Gegenständen heilten 43: Bestien-Heiltrank I bis III, Bestien-Pulver I bis III und die
+      Heiltranksammlung.
+    - Voll waren die Gegenstände in zwei Läufen (30.11. und 02.12.), die Ausrüstung in zwei (30.11. vor dem Endkampf,
+      03.12.). Bei den Gegenständen warf er einmal ab, bei der Ausrüstung viermal.
+    - Läden mit Heilgegenstand im Angebot: 81 von 131 verschiedenen Angebotslisten.
+  - *Ursachen:*
+    1. *Kauf ohne Zufluss:* Der Laden rechnet mit den jetzt freien Plätzen und mit dem Heilbedarf des Wegs abzüglich der
+       gehaltenen Heilung. Den Zufluss aus der Beute der anstehenden Kämpfe kennt keine Rechnung. So kauft er Plätze voll,
+       die die Beute kostenlos füllt, und Heilung, die die Beute kostenlos bringt.
+    2. *Kein Tausch:* Beute, Schatz und Laden kennen bei vollem Inventar nur „kein Platz“. Die Gegenthese „Tausch gegen
+       Gehaltenes“ (K17) stand auf der Annahme, das Inventar sei nie voll, und die Spur widerlegt sie.
+    3. *Ein angenommener freier Ausrüstungsplatz:* `ReadHoldings` setzt die Ausrüstungsplätze auf „gehalten plus eins“,
+       sobald sie nicht über dem Gehaltenen liegen. Gedacht war das vor dem ersten Fenster, das die Ausrüstung listet (so sein Kommentar im Code). Es galt aber auch, wenn ein Fenster zehn von zehn listete. So empfahl der Schatz am 03.12.2026
+       Ausrüstung bei vollen Plätzen.
+    4. *Einsatz ohne Platzpreis:* K8 hält Gegenstände für spätere Kämpfe, als koste ein Platz nichts.
+
+    In der Auswertung A1008 habe ich die Käufe und Entnahmen nicht gegen die Plätze geprüft. Der Befund fehlte dort.
+  - *Optionen:*
+    - (0) *Nullvariante:* Er wirft von Hand ab. Das ist das Fehlerbild.
+    - (1) *Tausch am vollen Inventar:* in Beute, Schatz und Laden.
+    - (2) *Zufluss im Plan:* Der Laden hält die Plätze frei, die die Beute bis zum Endkampf erwartbar füllt, und zieht ihre
+      erwartete Heilung vom Bedarf ab.
+    - (3) *Kauf auf den nächsten Laden verschieben:* Bedarf nur bis dorthin.
+    - (4) *K8 schafft Platz:* Droht die nächste Beute nicht zu passen, geht der kleinste Heilgegenstand, der nicht
+      überheilt.
+    - (5) *RSR wirft selbst ab.*
+    - (7) *Verkauf im Laden* (seine Frage vom 05.12.2026: „kann man in den läden auf den brettern equipment, welches
+      voraussichtlich keinen nutzen bringt, abgeben?“). Ja: Das Blatt `XBMItem` führt je Stück einen Verkaufspreis
+      (`SellPrice`, xivapi v2 am 05.12.2026: Lichtmantel 190, Temporal Sand 315 Marken). Daedalus b32005d verkauft im
+      Laden mit den Rückrufen [3, k] (Gegenstand auf Platz k) und [4, k] (Ausrüstung auf Platz k). Das Spiel fragt
+      dabei nach; Gegenstände bringen rund 45 %, Ausrüstung rund 20 % des Kaufpreises (Aufnahme vom 04.11.2026,
+      Werkzeugquelle). In seiner Spur kommt kein Verkauf vor.
+    - (6) *Verbund:* (1), (2) und (4) zusammen, dazu die Berichtigung der Ausrüstungsplätze.
+    - *Rückbau:* Jeder Teil hängt an der Einstellung des Ladens oder des Schatzes, beide ab Werk an.
+  - *Abwägung im Kampf:*
+    - *(1) Tausch:*
+      - *Stärke:* Der bessere Gegenstand bleibt, und das Spiel fragt ohnehin, wovon du dich trennst.
+      - *Schwäche:* Allein lässt er den Weg falsch: Marken stecken schon in dem, was wegfällt.
+      - *Bedrohung:* Schaden und Heilung lassen sich auf einer Skala der Sicherheit nicht gegeneinander wiegen.
+    - *(2) Zufluss im Plan:*
+      - *Stärke:* Früh wird weniger gekauft. Marken und Plätze bleiben für den letzten Laden vor dem Endkampf. Dort ist
+        kein Zufluss mehr zu erwarten, der Vorbehalt ist null, und der Bestand ist bekannt.
+      - *Chance:* Der Zufluss ist gemessen und groß. Mehr als die Hälfte heilt [Schätzung: im Mittel etwa ein Viertel
+        deiner LP je Kampf, aus den Werten der Tränke], und ein Kampf kostete dich in diesen Läufen 17 bis 43 %.
+      - *Schwäche:* Der Zufluss ist eine Erwartung. Bringt die Beute weniger Heilung, fehlt sie bis zum nächsten Laden.
+      - *Bedrohung:* Ein Brett ohne weiteren Laden. 38 % der Angebotslisten führten keinen Heilgegenstand.
+    - *(3) Verschieben:* Ein Laden ohne Heilgegenstand lässt dich ohne. Das ist schlechter als (2), verworfen.
+    - *(4) K8 schafft Platz:*
+      - *Stärke:* Ein Trank, der nicht überheilt, heilt früh, was er spät heilt (A664). Der Platz wird ohne Verlust frei,
+        und die LP tragen in den nächsten Kampf.
+      - *Schwäche:* Der Trank fehlt als Reserve für eine Spitze im späteren Kampf. Die LP liegen dafür schon höher.
+    - *(5) Selbst abwerfen:* Widerspricht Entscheidung C (A533), und Abwerfen nimmt keiner zurück. Verworfen.
+    - *(7) Verkauf:*
+      - *Stärke:* Wo ein Platz gebraucht wird, bringt ein Stück ohne Nutzen im Laden Marken statt nichts.
+      - *Schwäche:* Ein verkauftes Stück fehlt den zehn Teilen am Ende (Sammelleidenschaft, zehn Ausrüstungsteile).
+      - *Bedrohung:* Der Rückfragetext ist nur englisch belegt.
+      - *Konstruktion:* RSR empfiehlt Verkauf nur, wo ein Platz gebraucht wird; der Zufluss füllt ihn wieder. Verkaufen
+        bleibt sein Klick im Spielfenster, wie das Abwerfen.
+    - *(6) Verbund mit (7):* Er vereint die Stärken. Die Schwäche von (2) beseitigen drei Konstruktionen:
+      - Schutz gegen ein zweites Leben, gegen tödliche und übrige Zustände (Schritte 1, 2 und 4 des Ladens) zählt jeden
+        freien Platz. Die Beute bringt ihn nicht verlässlich.
+      - Die Erwartung rechnet mit dem kürzesten Weg (wenigste Kämpfe, wenigste Beute) und ohne Schätze, der Bedarf mit
+        dem schwersten Weg.
+      - Der letzte Laden vor dem Endkampf hat keinen Vorbehalt.
+  - *Ausrüstung ohne Vorbehalt:*
+    - Ein gekauftes Stück schützt, solange du es hältst. Wird es später gegen ein besseres getauscht, hat es bis dahin
+      gewirkt.
+    - Ein Gegenstand dagegen bringt erst beim Einsatz etwas. Weggeworfen hat er nichts gebracht.
+    - Vorbehaltene Ausrüstungsplätze kosteten deshalb Schutz in den Kämpfen bis zum Tausch, ohne etwas zu sichern; der
+      Tausch hält die besten zehn.
+    - Die Schatzausrüstung seiner Spur wog 0 bis 41 %, im Median 4 % (45 Entnahmen). Ein frühes Stück aus dem Laden
+      wirkt dagegen über alle restlichen Kämpfe.
+  - *Was gilt (Verbund):*
+    1. *Zufluss gemessen:* Jedes Beutefenster zählt beim ersten Lesen mit Stücken seine Gegenstände, seine Ausrüstung und
+       die Heilung seiner Heilgegenstände (Anteil deiner LP, ohne Mehrheilung). Gelernt wird über alle Läufe in
+       `CrucibleSpoilsYield.json`: je `XBMItem`-Zeile, wie oft sie in der Beute lag, und die Zahl der gezählten Fenster.
+       Gegenstände, Ausrüstung und Heilung leiten sich beim Lesen aus den Blättern ab (Reiter „Crucible spoils“). Gezählt
+       wird, solange die Empfehlung für Schatz und Beute an ist.
+       - Erwarteter Zufluss bis zum Endkampf: das Mittel je Fenster mal die Beutefenster bis dorthin. Das sind die Kämpfe
+         auf dem kürzesten Weg ohne den Endkampf, `CrucibleRoute.FightsAhead`.
+       - Vor dem ersten gezählten Fenster oder ohne gelesenen Weg gilt kein Zufluss, und es bleibt beim Verhalten vor
+         A1009.
+    2. *Laden:*
+       - Heilung zählt nur den Bedarf, den die gehaltene, die gewählte und die erwartete Heilung nicht decken.
+       - Gegenstände der Skala und der Schritte 3, 5 und 6 kauft er nur in die Plätze, die nach dem erwarteten Zufluss
+         frei bleiben, abgerundet auf ganze Gegenstände.
+       - Die Schritte 1, 2 und 4 nehmen jeden freien Platz.
+       - Die Spur nennt je Laden „crucible slots: …“ mit freien Plätzen, erwartetem Zufluss, gemessenen Fenstern und den
+         Plätzen für Käufe.
+    3. *K8:* Sind weniger Plätze frei, als die nächste Beute im Mittel bringt, geht im Kampf der kleinste
+       Heilgegenstand, der dich nicht überheilt, auch über der Trank-Linie.
+       - *Ausnahmen:* der Endkampf, für den keine Beute mehr zählt, und „Sparsamkeit“, solange sie steht.
+       - *Sammelleidenschaft* hält K8 dabei nicht: Sie kommt mit zehn gehaltenen Gegenständen zurück, und die nächste
+         Beute füllt den Platz erwartbar wieder.
+       - *Grund:* Am 30.11.2026 hielt K8 nach Kampf 10 alle zehn für diesen Bonus fest. Das Inventar blieb bis zum
+         Endkampf voll, und er warf ab.
+    4. *Tausch:* Ist kein Platz der Art frei, misst RSR ein Angebot (Beute, Schatz, Laden) am gehaltenen Stück derselben
+       Art, das auf der Skala des Schatzes am wenigsten bringt. Beide werden gegen das übrige Gehaltene gewertet.
+       - Nie zum Tausch steht ein zweites Leben, ein Schutz gegen einen Zustand der Kämpfe des Bretts oder ein Gegenstand
+         mit Reraise. Das sind die Schritte 1, 2 und 4.
+       - Bringt das Angebot mehr, heißt die Empfehlung „take X - drop Y when the game asks“. Im Laden steht der Kauf als
+         letzter Posten der Liste.
+       - Ein Angebot ohne Wert auf der Skala (Schaden, Stärkung) tauscht nicht.
+       - RSR wirft nichts selbst weg. Die Wahl im Abwurffenster bleibt sein Klick.
+    5. *Ausrüstungsplätze:* Ein freier Platz wird nur angenommen, solange kein Fenster des Laufs die Ausrüstung gelistet
+       hat. Listet eines zehn von zehn, ist keiner frei, und Ausrüstung kommt nur noch über den Tausch. Das gilt auch für
+       den Rückgriff des Schatzes („nothing here adds safety; it does not harm you“).
+    6. *Verkauf im Laden:* Im Laden heißt das Stück, das ein Tausch freigibt, „sell Y (+N tokens) first“ statt „drop“.
+       Verkauft werden außerdem Stücke ohne Nutzen auf dem restlichen Weg, wenn der erwartete Zufluss bis zum Endkampf mehr
+       Plätze verlangt, als frei sind (je Art, Ausrüstung mit 0,89 je Fenster gemessen):
+       - *Ohne Nutzen* heißt: Die Skala gibt dem Stück gegen das übrige Gehaltene keinen Wert, es ist kein Schadens- oder
+         Stärkungsgegenstand (K8 setzt sie im Endkampf ein) und kein geschütztes Stück (Tausch).
+       - *Höchstens so viele*, wie der Zufluss Plätze verlangt, zuerst das mit dem höchsten Verkaufspreis.
+  - *Im Kampf, nachgerechnet:*
+    - *Brett 2, 30.11.2026:* Erster Laden, sieben Plätze frei. Bis zum Endkampf liegen drei Beutefenster (Kämpfe 8, 10
+      und 11), mal 1,78 sind 5,3 Gegenstände erwartet. Damit bleibt ein Platz für Käufe der Skala: ein Trank statt zwei
+      Tränken und Grimoire.
+      - Nach Kampf 10 hält er acht, und die Heiltranksammlung passt ohne Abwurf.
+      - Der Laden vor dem Endkampf erwartet keine Beute mehr. Er hat zwei Plätze und rund 1.300 Marken für
+        Bestien-Heiltrank III oder die Sammlung, die im Endkampf heilen, was dir dann fehlt.
+    - *Brett 3, 03.12.2026, 20:39:* Zehn Ausrüstungsteile gehalten. Der Schatz misst den Lichtmantel (~9 %) am
+      schwächsten Stück ohne Zustandsschutz und ohne zweites Leben, etwa dem Bestienmesser (~0 %, das die Spur vorher mit
+      0 bis 1 % wog). Er empfiehlt „take Lichtmantel - drop Bestienmesser when the game asks“. Der Opferring steht nicht
+      zur Wahl.
+  - *Falsifikation:*
+    - *Kein Defekt:* Er hätte die Beute liegen lassen können. Widerlegt: Die Heiltranksammlung heilt im Endkampf, das
+      zweite Grimoire lag ungenutzt. Die vier Heiltränke aus der Beute kamen ohne Marken, die gekauften kosteten 230.
+    - *Option falsch:* Der Zufluss schwankt (0 bis 3 je Fenster); ein Lauf mit wenig Beute steht ohne gekaufte Heilung
+      da. Nicht ganz widerlegt:
+      - Der Bedarf rechnet den schwersten Weg mit dem schwersten Kampf, der Zufluss den kürzesten ohne Schätze.
+      - Der letzte Laden kauft ohne Vorbehalt, und K8 trinkt unter der Linie wie bisher.
+      - *Preis:* ein Lauf, dessen Beute bis zum nächsten Laden deutlich unter dem Mittel bleibt und dessen nächster Laden
+        keinen Heilgegenstand führt.
+      - *Messweg:* die Zeile „crucible slots: …“ gegen die Gegenstände zu Beginn der Kämpfe; Vorhersage
+        `crucible-slots-line-form`.
+    - *Ausgeliefert, und nichts ändert sich – warum?*
+      - Das Beutefenster wird gelesen, bevor das Spiel es füllt; deshalb zählt nur das erste Lesen mit Stücken.
+      - Der Weg ist nicht gelesen. Dann gilt kein Vorbehalt, und die Zeile sagt es.
+      - Er kauft von Hand an der Liste vorbei.
+  - *Gegenthesen:*
+    - *Sammelleidenschaft:* Weniger frühe Käufe enden mit weniger als zehn. Widerlegt: Der Zufluss füllt die Plätze, die
+      der Vorbehalt frei hält, und der letzte Laden kauft ohne Vorbehalt. Die Regeln der Wertung (K15) bleiben, wie sie
+      sind.
+    - *Tausch wägt Schaden nicht:* Ein Reißzahn für den Endkampf kann mehr Punkte bringen als ein Heiltrank. Nicht
+      widerlegt, Preis benannt: Sicherheit geht vor Schaden (seine Spielweise). Ein Angebot ohne Wert auf der Skala
+      tauscht nicht, ein Gehaltenes ohne Wert steht zuerst zur Wahl.
+    - *Platz schaffen nimmt die Reserve:* Ein Trank, der jetzt nicht überheilt, fehlt als schnelle Hilfe nach einem
+      großen Treffer. Teilweise widerlegt: Die LP tragen in den Kampf und fangen denselben Treffer. Preis: ein Treffer,
+      der dich zwischen zwei Heilungen fällt, die mit dem Trank in der Hand gekommen wären.
+    - *Vorrat für spätere Läden* (Laden, oben): Mit dem Vorbehalt gehen die Marken öfter an den letzten Laden, der den
+      Bestand kennt.
+    - *Verkaufen statt Halten:* Ein Stück ohne Nutzen könnte ein Kampf später doch brauchen (ein schwererer Kampf als je
+      gemessen). Nicht widerlegt, Preis benannt: Die Skala rechnet mit dem schwersten gemessenen Kampf, und verkauft wird
+      nur, was der Zufluss ohnehin verdrängt; ohne Verkauf fiele es beim Abwurf weg, ohne Marken.
 - *Wie:* `InstanceContentCrucibleOfTheUnbroken.UseItem` (FFXIVClientStructs, in Dalamuds Fassung vorhanden) wirkt auf
   das Soft- oder Hard-Ziel. RSR setzt das Soft-Ziel kurz auf dich, deinen Begleiter oder dein Gegnerziel und stellt es
   zurück, wie BeastHelper (be40a1e, Werkzeugquelle, nur gelesen). Die Status liest RSR nach ihrem englischen Namen. Die
@@ -2729,6 +2933,10 @@ on a pack once a fight, all of them in the final fight (Crucible only)".
   | Z14 | „je besser die begleiter im brett werden, desto geringer ist doch die gefahr“ (Hinweis, 15.11.) | die Gefahr folgt den gemessenen Lasten je Kampf und Rang (A729); keine unbelegte Annahme in einer Rechnung, die Schutz zurückhält | `NetLoad`, `DipLoad`, `CarriesToFinal` | Spur „crucible fight …: net loss …“ je Rang |
   | Z15 | „was nicht aufgrund externer recherche belegt werden kann, könnte doch durch einmaligen ingame kauf und nutzung belegt werden“ (Vorschlag, 15.11.) | Anteil am Teamschaden, physischer Anteil und Krit-Mehrschaden misst RSR im Kampf; bis dahin Werte aus seinem Mitschnitt | `CrucibleBoard.PaceBasis` | Spur „crucible pace: … your share …“ |
   | Z16 | „ziel ist es optimal den gesamten kader zu leveln" und „möglichst gleichmäßig auf die nächsten bretter vorzubereiten"; „alle unter obergrenze des aktuellen brettes. lieber 12 begleiter halbe erfahrung als 6 begleiter volle erfahrung" (19.11.) | unter Level jeder Begleiter bis zum Cap, die niedrigsten zuerst, ohne Verkleinern; ohne solche hier das nächste Brett mit Nachzüglern genannt | `LevelTeam`, `LevelsElsewhere` | Spur „crucible team: Level is not offered …" |
+  | Z17 | „in crucible zu viele dinge gekauft …, obwohl kein platz mehr vorhanden war“ (Rüge, 05.12.) | der Laden kauft Gegenstände der Skala nur in die Plätze, die der erwartete Zufluss der Beute bis zum Endkampf frei lässt, und Heilung nur für den Bedarf über gehaltener, gewählter und erwarteter Heilung | `RankOffers(reserve)`, `OfferScale`, `SpoilsInflow` („Plätze über das Brett“, A1009) | Spur „crucible slots: …“ |
+  | Z18 | „in die planung vorrat, nutzung über das gesamte brett ist auch das inventarlimit an verbrauchsgegenständen und an equipement zu berücksichtigen“ (Vorgabe, 05.12.) | K8 macht unter Platzdruck mit dem kleinsten Heilgegenstand ohne Überheilen Platz; ein freier Ausrüstungsplatz gilt nur, solange kein Fenster zehn listet | `SpareHeal`, `ReadHoldings` | Spur „crucible item: … makes room …“ |
+  | Z19 | „ich weniger teure dinge entsorgen musste“; „auch dem weg hin zum vollen inventar zu untersuchen“ (05.12.) | bei vollem Inventar Tausch gegen das schwächste ungeschützte Stück derselben Art, im Laden mit Verkauf | `SwapFor` | Spur „… drop … when the game asks“, „… sell …“ |
+  | Z20 | „kann man in den läden auf den brettern equipment, welches voraussichtlich keinen nutzen bringt, abgeben?“ (Frage, 05.12.) | im Laden Verkauf der Stücke ohne Nutzen auf dem Weg, wo der Zufluss ihre Plätze verlangt | `SellAdvice` | Spur „crucible shop: sell …“ |
   *Grundlagen (belegt):* Der Levelcap ist der Synchronrang des Bretts (`XBMContent`, Spalte 36: 5, 10, 15, 20, 25); wer
   darüber steht, kämpft mit ihm, wer darunter steht, mit dem eigenen. Jeder Begleiter im Kader bekommt Erfahrung, mit
   oder ohne Horn (sein Hinweis), höchstens 255 je Lauf, nach Rang gegenüber dem Brett

@@ -108,7 +108,12 @@ internal static class MoveForecast
 
 		if (moving && !_wasMoving)
 		{
-			if (_mustLeaveIn < float.MaxValue && now > _sampledLanding)
+			// A989: only a landing ahead that a DateTime can hold. BossMod gives a zone without a time DateTime.MinValue (already
+			// active, about -6.4e10 s over its IPC) and a lasting one DateTime.MaxValue - neither is a landing to walk ahead of,
+			// and the first one threw here. One float step below what is left to DateTime.MaxValue keeps BossMod's own reading of
+			// it, a moment apart from this one, out.
+			var representable = MathF.BitDecrement((float)(DateTime.MaxValue - now).TotalSeconds);
+			if (_mustLeaveIn > 0f && _mustLeaveIn < representable && now > _sampledLanding)
 			{
 				_sampledLanding = now.AddSeconds(_mustLeaveIn);
 				_candidateLead = _mustLeaveIn;

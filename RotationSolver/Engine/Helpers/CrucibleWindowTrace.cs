@@ -50,9 +50,7 @@ internal static class CrucibleWindowTrace
 			}
 
 			// Clicks and input only: the pointer moving over the window sends events of its own every frame.
-			if ((AtkEventType)received.AtkEventType is AtkEventType.MouseOver or AtkEventType.MouseOut or AtkEventType.MouseMove
-				or AtkEventType.MouseWheel or AtkEventType.FocusStart or AtkEventType.FocusStop or AtkEventType.ListItemRollOver
-				or AtkEventType.ListItemRollOut)
+			if (BestiaryTrace.PointerOnly((AtkEventType)received.AtkEventType))
 			{
 				return;
 			}

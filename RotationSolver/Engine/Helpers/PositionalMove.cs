@@ -14,7 +14,7 @@ namespace RotationSolver.Engine.Helpers;
 /// </summary>
 internal static class PositionalMove
 {
-	private const string PresetName = "RSR Positionals";
+	private const string PresetName = BossModMove.PositionalPreset;
 	private const string PositionalModule = "BossMod.Autorotation.MiscAI.GoToPositional";
 
 	// BossMod's preset format: module type names, then track and option names (BossModReborn 8d5ff8e21, JsonPresetConverter).
@@ -145,9 +145,11 @@ internal static class PositionalMove
 			: TurnsWithPlayer(target, player) ? "the target turns with you"
 			: !BMRInfo_IPCSubscriber.IsEnabled ? "BossMod is not running"
 			: _refused ? "BossMod refused the preset"
-			: DataCenter.BMRIsNavigating ? "BossMod's AI walks you"
+			: DeathCounterMove.Active ? "a death counter runs"
+			: BossModMove.AiWalks() ? "BossMod's AI walks you in this fight"
 			: GazeWatch.AnyPending() ? "a gaze is due"
-			: ForeignPreset() is { } other ? $"your BossMod preset {other} is active"
+			: FacingHold.Pending() ? "a forced march is due"
+			: BossModMove.ForeignPreset() is { } other ? $"your BossMod preset {other} is active"
 			: string.Empty;
 		if (why.Length > 0)
 		{
@@ -162,12 +164,6 @@ internal static class PositionalMove
 	{
 		return target.TargetObjectId == player.GameObjectId
 			&& _firstFacing.TryGetValue(target.GameObjectId, out var first) && target.Rotation != first;
-	}
-
-	private static string? ForeignPreset()
-	{
-		var active = BMRInfo_IPCSubscriber.PresetsGetActive?.Invoke();
-		return string.IsNullOrEmpty(active) || active == PresetName ? null : active;
 	}
 
 	private static void Open(Window window)
