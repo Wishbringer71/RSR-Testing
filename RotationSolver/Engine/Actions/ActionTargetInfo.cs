@@ -189,6 +189,15 @@ public partial struct ActionTargetInfo(IBaseAction action)
 
 			// A809: and the while the server keeps the facing after it goes off - its lock (a move's is in its cast time).
 			var keeps = moves ? 0f : ActionManagerEx.CurrentLockTweak?.AbilityWindow(action.ID) ?? 0f;
+
+			// A1007 (concept 13, "Blickrichtung halten vor einem Zwangsmarsch"): close before a march order or throw runs out,
+			// and while the player marches, no target - the facing then is the direction of the march.
+			if (FacingHold.Holds(castTime, startsIn, keeps))
+			{
+				validTargets.Clear();
+				return validTargets;
+			}
+
 			for (var i = validTargets.Count - 1; i >= 0; i--)
 			{
 				if (GazeWatch.TurnsIntoGaze(validTargets[i].Position, castTime, startsIn, moves, keeps))

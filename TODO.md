@@ -32,16 +32,6 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 ## Offene Arbeit
 
-### Zwangsmarsch und Wurf entlang der Blickrichtung: RSRs Aktionen drehen die Figur · N
-*Im Kampf:* Forward March, About Face, Left Face und Right Face (Status 2161 bis 2164) lassen die Figur beim Ablauf des
-Status in eine Richtung relativ zu ihrer Blickrichtung marschieren (Forced March, 1257); Laudas Unseen Force (5341,
-zweites Meisterbrett) wirft sie beim Ablauf entlang der Blickrichtung. Jede Aktion, die RSR auf ein Ziel drückt, dreht
-die Figur zum Ziel; steht sie danach falsch, marschiert oder fliegt sie aus der Arena oder in eine Fläche. BossMods
-Komponente `GenericForcedMarch` zeichnet den Weg und warnt nur, sie dreht nicht; RSR kennt die Status nicht (A1005).
-*Ort:* die Blickwache (`GazeWatch`, Konzept 13) als Vorbild: drehen und halten. *Nächster Schritt:* Loop über die
-Klasse – welche Status, welche Richtung je Status, woher die sichere Zielrichtung kommt (BossModReborn-Modul, Arena),
-und das Halten aller zielgerichteten Aktionen im Fenster davor. *Konzept:* 13, „Blickangriffe und die Form“.
-
 
 ## Technische Schuld
 

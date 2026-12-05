@@ -231,6 +231,7 @@ public sealed partial class RotationSolverPlugin : IAsyncDalamudPlugin
 		PositionalWatch.AreaChanged();
 		DeathCounterMove.AreaChanged();
 		PositionalMove.AreaChanged();
+		FacingHold.AreaChanged();
 		ArenaEdgeWatch.AreaChanged();
 		ActionTargetInfo.AreaChanged();
 		DynamicRotation.AreaChanged();

@@ -29360,6 +29360,40 @@ verhindert den zweiten.
 - *Prüfgrad:* Sitemap und drei Seiten von The Balance gelesen, Lodestone-Listen und zwei Meldungen gelesen,
   Wiki-Versionsgeschichte von zehn Seiten, zwei neue Repositories geklont.
 
+### A1007 · Blickrichtung halten vor einem Zwangsmarsch (05.12.2026)
+
+- *Anlass:* TODO „Zwangsmarsch und Wurf entlang der Blickrichtung: RSRs Aktionen drehen die Figur“ (aus A1005), unter
+  seinem Auftrag „weiter mit todo im vollen loop“.
+- *Research:*
+  - Statusblatt (xivapi v2, 05.12.2026): Forward March, About Face, Left Face, Right Face in 34 Zeilen, Text „Order will
+    be executed when status fades“ oder „expires“; Forced March in 5 Zeilen, „Advancing in the ordered direction“.
+  - Unseen Force (5341): Der Text nennt keine Richtung. BossModReborn 30dea8fa2 führt den Wurf als Rückstoß nach vorn aus
+    der Blickrichtung (`LaudaTheSpellcleaver.UnseenForce`, `Kind.DirForward`).
+  - BossModReborn `Components/ForcedMarch.cs`: Richtung = Blickrichtung plus 0°, 90°, 180° oder 270°. Die Komponente
+    zeichnet nur. Module wie der Voidmancer legen die Gefahr als `ForbiddenDirections` an. Die Komponente steckt in
+    29 Modulen, darunter Brett 2 und 3, Carnivale Stufe 28 und eine FATE in Kreszentia.
+  - Eine Aktion aus der Warteschlange des Spiels dreht genau aufs Ziel (Konzept 13, „Blickangriffe und die Form“).
+- *Optionen:* (0) nichts, (1) halten, (2) halten und selbst sicher drehen, (3) halten nur mit Modul. Gewählt (1): Es
+  kostet nur Schaden und wirkt mit und ohne BossMod. (2) wäre eine Doppelung mit BossMods Ausrichtung und ohne Modul
+  blind. (3) ließe die Hand-Lage offen. Begründung und Wechselwirkungen in Konzept 13, „Blickrichtung halten vor einem
+  Zwangsmarsch“.
+- *Umsetzung:*
+  - `StatusHelper.FacingBoundOf`: Erkennung am englischen Text, dazu die Liste `FacingThrowStatus` (Unseen Force).
+    Fehlgeschlagene Lesungen werden nicht zwischengespeichert.
+  - `FacingHold.Holds` in `ActionTargetInfo`: Aktionen, die drehen oder springen, bekommen kein Ziel. Das gilt, wenn ein
+    Befehl innerhalb von Weg bis zur Wirkung plus Wirkzeit plus Sperre plus gemessenem Vorlauf abläuft, und während des
+    Marschs. `GazeWatch.MeasuredLead` liefert denselben Vorlauf wie die Blickwache, ohne deren Schalter.
+  - `FacingHold.Pending`: Die Positional-Bewegung gibt nach („a forced march is due“).
+  - `FacingHold.Update`: zwei Spurzeilen, Beginn des Haltens und Ablauf mit der Abweichung der Blickrichtung.
+  - Einstellung „Keep your facing before a forced march“, ab Werk an.
+- *Kein unabhängiger Prüfer:* Die Regel dreht nicht, bewegt nicht und hält keinen Schutz zurück. Sie hält nur
+  Aktionen, die drehen; ein Irrtum kostet Schaden (`CLAUDE.md`, „Prüfgrad“).
+- *Prüfgrad:* statisch an Statusblatt und BossModReborn-Quelltext, Compile, `run_ci_checks.py` (69 Schritte,
+  0 Fehler). Im Spiel nicht beobachtet.
+- *Vorhersage* (`predictions/2026-12-05.json`): In einem Kampf mit Zwangsmarsch (etwa Brett 2, Voidmancer, Mindjack)
+  steht „facing hold: … left - holding actions that turn you“ und danach „facing hold: … ran out, facing moved N°
+  since the hold began“. N über 1 heißt, der Spieler oder BossMod hat gedreht, nicht RSR.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

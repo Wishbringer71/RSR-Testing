@@ -567,6 +567,13 @@ internal partial class Configs
 		Filter = AutoActionUsage, Section = 3)]
 	private static readonly bool _turnAwayFromGazes = true;
 
+	[ConditionBool, UI("Keep your facing before a forced march",
+		Description = "In a fight: just before a march order or a throw along your facing runs out, and while you march,\n"
+			+ "actions that would turn you to their target wait. RSR does not turn you.\n"
+			+ "Off: such actions turn you as usual.",
+		Filter = AutoActionUsage, Section = 3)]
+	private static readonly bool _keepFacingBeforeForcedMarch = true;
+
 	[ConditionBool, UI("Stop acting while an enemy casts a Gaze/Stop action (Experimental)",
 		Description = "Uses the actions on the Gaze/Stop list.",
 		Filter = AutoActionUsage, Section = 3)]

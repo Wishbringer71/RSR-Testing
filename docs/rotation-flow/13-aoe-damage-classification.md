@@ -774,6 +774,77 @@ und an seinen Mitschnitten; im Spiel ist kein Teil der Blickwache beobachtet.
 | T8 | Das Auge eines Markers ist der Wirkende, dessen Wirken mit ihm endet | unbelegt, kein Mitschnitt | Windurst | – (offen) |
 | T9 | Der Fehlschlag steht im Paket des Blicks | gemessen an #3499 | jeder Blick | `gaze-no-hit-after-turn` |
 
+**Blickrichtung halten vor einem Zwangsmarsch** (A1007, alle Jobs; aus der Quellensuche A1005).
+- *Spielmechanik (Statusblatt, xivapi v2, 05.12.2026):*
+  - Forward March, About Face, Left Face, Right Face: „Have received the order to advance / retreat / move left /
+    move right. Order will be executed when status fades“ (oder „expires“). Es gibt 34 Zeilen, je Inhalt eigene Ids:
+    1293 bis 1296, 1958 bis 1961, 2161 bis 2164, 2381 bis 2384, 3538 bis 3541, 3698 bis 3701, 3715 bis 3718,
+    5142 und 5143, 5192 bis 5195.
+  - Beim Ablauf marschiert die Figur einige Sekunden in diese Richtung, relativ zu ihrer Blickrichtung in diesem
+    Augenblick: Forced March, „Advancing in the ordered direction“, 1257, 3629, 3719, 3737, 5174.
+  - BossModReborn rechnet so: `Components/ForcedMarch.cs`, Richtung = Blickrichtung plus 0°, 90°, 180° oder 270°;
+    während des Marschs gilt die Blickrichtung als Marschrichtung (30dea8fa2, Werkzeugquelle).
+  - Laudas Unseen Force (5341, zweites Meisterbrett): Beim Ablauf wirft eine Schockwelle die Figur 40 Yalm. BossModReborn
+    führt das als Rückstoß nach vorn, relativ zur Blickrichtung der Figur (`LaudaTheSpellcleaver.cs`, `UnseenForce`,
+    `Kind.DirForward`, `actor.Rotation + offset`). Der Statustext nennt die Richtung nicht, deshalb steht 5341 mit
+    dieser Herkunft in einer eigenen Liste.
+- *Wo das vorkommt:* BossModReborn führt `StatusDrivenForcedMarch` oder `ActionDrivenForcedMarch` in 29 Modulen. Darunter
+  sind aus seinem Profil Brett 2 (Voidmancer, Mindjack) und Brett 3 (Siren) des Crucible, Masked Carnivale Stufe 28,
+  Varianten- und Kriteriumsdungeons, Schatzgewölbe, Jagden und FATEs in Kreszentia (InconstantGardener).
+- *Der Defekt:* Eine Aktion, die zum Ziel dreht (`NeedToFaceTarget`, Reichweite nicht 0) oder zum Ziel springt, dreht
+  die Figur beim Auslösen genau aufs Ziel. Steht der Ablauf kurz bevor, bestimmt RSRs Aktion die Marschrichtung, nicht
+  der Spieler und nicht BossMod. BossMods Module legen die sichere Richtung teils als verbotene Richtung an
+  (Voidmancer: `ForbiddenDirections` nach außen und zu den Kugeln). BossMods „Smart character orientation“ dreht danach,
+  aber eine Aktion aus der Warteschlange des Spiels dreht wieder aufs Ziel (Abschnitt „Blickangriffe und die Form“).
+  Laudas Wurf plant BossModReborns KI aus der Blickrichtung, die beim Ablauf steht. Im Kampf: Die Figur marschiert oder
+  fliegt aus der Arena oder in eine Fläche. Laut den Notizen von displeased-crucible flog der Spieler am 13.11.2026 bei
+  Lauda von der Plattform und starb; das ist eine Behauptung aus einer Wiederholung, nicht von RSR gemessen.
+- *Optionen:*
+  - (0) Nichts tun: RSRs Aktionen bestimmen im letzten Augenblick die Richtung.
+  - (1) Halten: Kurz vor dem Ablauf und während des Marschs wählt keine Aktion, die dreht oder springt, ein Ziel. Die
+    Richtung bleibt, wie der Spieler, BossMod oder seine KI sie gesetzt haben.
+  - (2) Halten und selbst in eine sichere Richtung drehen, wie bei Blicken. Dafür bräuchte RSR das Ziel des Marschs:
+    Arenagrenze und Flächen. Beides kennt nur BossMods Modul; ohne Modul kennt RSR keine sichere Richtung, und eine
+    eigene Drehung ohne Kenntnis der Lage kann genau in die Gefahr drehen.
+  - (3) Wie (1), aber nur mit BossMod-Modul.
+- *Abwägung im Kampf:*
+  - (1) kostet nur Schaden: Aktionen, die drehen, warten im Fenster. Das ist ein Teil eines GCD vor dem Ablauf plus die
+    Dauer des Marschs, nach den Modulen 2 bis 3 s. Aktionen ohne Drehung laufen weiter, also Fähigkeiten auf sich
+    selbst und Flächen um sich. Es nützt mit und ohne BossMod, mit KI und mit Hand. Eine Bedrohung ist es nur,
+    wenn der Spieler sich selbst noch drehen will: Das kann er, denn RSR dreht nicht.
+  - (2) hat den Nutzen nur, wo ein Modul die Richtung kennt. Dort dreht BossMods eigene Ausrichtung schon. Halten genügt,
+    damit RSR sie nicht zurückdreht. (2) ist deshalb eine Doppelung mit dem Risiko des Gegeneinanderdrehens; verworfen.
+  - (3) lässt die Lage ohne Modul offen, in der der Spieler selbst zielt und RSR ihn ebenso verdreht. Verworfen.
+- *Gewählt:* (1). Die Regel gilt für alle Jobs und Lagen.
+- *Fenster:* Ein Marschbefehl hält, wenn sein Rest höchstens so lang ist wie der Weg einer jetzt gedrückten Aktion bis
+  zu ihrer Wirkung (Restsperre oder Rest-GCD, `GazeWatch.StartsIn`) plus ihre Wirkzeit plus ihre Sperre (der Server
+  hält die Richtung einer Aktion so lange, A809) plus der gemessene Vorlauf (größte Verzögerung bis zur Antwort im
+  Gebiet plus ein Bild, wie bei Blicken). Ist noch kein Vorlauf gemessen, hält der ganze Befehl, wie bei Blicken ohne
+  Messung. Während Forced March hält jede solche Aktion bis zu dessen Ende, weil unbelegt ist, ob eine Drehung im Marsch
+  ihn umlenkt. Laudas Unseen Force hält wie ein Marschbefehl.
+- *Wechselwirkungen:*
+  - Die Positional-Bewegung über BossMods Voreinstellung (Konzept 02) läuft und dreht die Figur dabei. Sie gibt im
+    Fenster nach („a forced march is due“).
+  - Die Bewegung zur Heilung des Todeszählers geht vor: Der Zähler tötet sicher, der Marsch nur vielleicht.
+  - RSRs eigene Drehung weg von einem Blick geht ebenfalls vor: Ein Blick trifft sicher, wer hinsieht. Fallen beide
+    zusammen, trägt die Spur beide Zeilen.
+- *Selbstkontrolle:* Die Regel greift nicht ein, sie hält nur zurück; ein Irrtum kostet Schaden, nicht Leben. RSR
+  schreibt die Blickrichtung beim Beginn des Haltens und beim Ablauf ins `DefenseTrace.log`:
+  - „facing hold: Forward March (2161) 2.4 s left - holding actions that turn you“
+  - „facing hold: Forward March (2161) ran out, facing moved 0° since the hold began“
+  - Eine Abweichung über einem Grad heißt: Gedreht hat jemand anderes, der Spieler oder BossMod.
+- *Einstellung:* „Keep your facing before a forced march“, ab Werk an. Aus: Aktionen drehen wie bisher.
+- *Falsifikation:*
+  - (a) Kein Defekt, wenn Aktionen während eines Befehls nicht drehen. Am Spiel unbelegt; nach BossMods Hook dreht jede
+    Aktion aus der Warteschlange des Spiels genau aufs Ziel (Abschnitt „Blickangriffe und die Form“), und displeased
+    hält aus demselben Grund.
+  - (b) Option falsch, wenn der Server die Richtung früher liest als beim Ablauf: Dann hält das Fenster zu kurz. Der
+    Vorlauf enthält Hin- und Rückweg und die Sperre der Aktion. Ein Rest bleibt; die Zeile „ran out“ zeigt die Richtung.
+  - (c) Ausgeliefert, und nichts ändert sich: Hat der Spieler vorher selbst falsch gestanden, marschiert er falsch, wie
+    ohne RSR. Das ist keine Aufgabe einer Rotation; RSR bewegt nicht.
+- *Vorhersage* (`predictions/2026-12-05.json`): Nach „facing hold: … left - holding actions that turn you“ steht
+  „facing hold: … ran out, facing moved 0° since the hold began“, wenn der Spieler sich nicht selbst dreht.
+
 **Warum die Form so gemessen wird (A731).** Welche Form um den Trefferkreis des Wirkenden weiter reicht, sagt die Art:
 BossModReborns Analysewerkzeug beschreibt Art 3, 4 und 5 als „range X+R", Art 2, 12 und 13 als „range X"
 (`Replay/Analysis/AbilityInfo.DescribeShape`, 2087153c2, Werkzeugquelle), und seine Module bauen die Formen danach:

@@ -93,6 +93,8 @@ internal static class MajorUpdater
 		// A928 (concept 02): after the rotation chose, BossMod's movement for the next GCD's side.
 		// A990: the death counter move first - while it walks, the positional move gives way.
 		Run("DeathCounterMove.Update", DeathCounterMove.Update);
+		// A1007: before the positional move, which gives way while a forced march binds the facing.
+		Run("FacingHold.Update", FacingHold.Update);
 		Run("PositionalMove.Update", PositionalMove.Update);
 
 		UpdateCost.Step("rotation state");

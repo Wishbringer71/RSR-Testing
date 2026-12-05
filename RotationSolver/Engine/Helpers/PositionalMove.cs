@@ -148,6 +148,7 @@ internal static class PositionalMove
 			: DeathCounterMove.Active ? "a death counter runs"
 			: BossModMove.AiWalks() ? "BossMod's AI walks you in this fight"
 			: GazeWatch.AnyPending() ? "a gaze is due"
+			: FacingHold.Pending() ? "a forced march is due"
 			: BossModMove.ForeignPreset() is { } other ? $"your BossMod preset {other} is active"
 			: string.Empty;
 		if (why.Length > 0)

@@ -1,0 +1,16 @@
+[
+ {
+  "id": "facing-hold-line-form",
+  "archive": "A1007",
+  "kind": "each",
+  "situation": "facing hold: .+ left - holding actions that turn you",
+  "match": "facing hold: .+ \\([0-9]+\\) [0-9]+[,.][0-9] s left - holding actions that turn you$"
+ },
+ {
+  "id": "facing-hold-kept",
+  "archive": "A1007",
+  "kind": "present",
+  "situation": "facing hold: .+ left - holding actions that turn you",
+  "match": "facing hold: .+ \\([0-9]+\\) ran out, facing moved [0-9]+° since the hold began$"
+ }
+]
