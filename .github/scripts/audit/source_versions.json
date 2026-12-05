@@ -123,7 +123,7 @@
   },
   {
    "repo": "OverlayPlugin/cactbot",
-   "commit": "db337a7bf4dd5c6bdadcc9ebdcd082cf57121823",
+   "commit": "9cbe9dd22",
    "date": "2026-12-05",
    "use": "Mitschnittformat, Zeitleisten"
   },

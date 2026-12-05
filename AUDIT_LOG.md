@@ -29393,6 +29393,8 @@ verhindert den zweiten.
 - *Vorhersage* (`predictions/2026-12-05.json`): In einem Kampf mit Zwangsmarsch (etwa Brett 2, Voidmancer, Mindjack)
   steht „facing hold: … left - holding actions that turn you“ und danach „facing hold: … ran out, facing moved N°
   since the hold began“. N über 1 heißt, der Spieler oder BossMod hat gedreht, nicht RSR.
+- *Auftragsende:* Upstream unverändert. Quellen: cactbot db337a7bf → 9cbe9dd22 ordnet nur dem Diadem die Zone 939 zu
+  (Sammelgebiet, ohne Belang für RSR) und ist eingetragen; sonst kein neuer Stand.
 
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
