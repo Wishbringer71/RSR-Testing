@@ -191,10 +191,13 @@ public readonly partial struct ActionBasicInfo
 	private static readonly System.Collections.Concurrent.ConcurrentDictionary<uint, bool> _outOfCombatHealTraced = new();
 
 	/// <summary>
-	/// Concept 07, "Heilung außerhalb des Kampfes" (A915, his rule of 19.11.2026): out of combat the natural regeneration
-	/// gives 10 % of max HP per tick, so a heal waits for the fight unless it is a heal over time cast as a GCD without a
-	/// recast of its own and paid with MP or nothing. Not while a member carries damage over time or Doom, not in the
-	/// Crucible, where the familiars carry their losses, and never for an action that deals damage.
+	/// Concept 07, "Heilung außerhalb des Kampfes" (A915, his rule of 19.11.2026; A1010, his report and his words of
+	/// 05.12.2026): out of combat the natural regeneration gives 10 % of max HP per tick, so whatever heals or protects waits
+	/// for the fight - where enemies can attack, in a duty or the open world, but a heal over time cast as a GCD without a
+	/// recast of its own and paid with MP or nothing, and a barrier or less damage taken while a countdown runs (before the
+	/// pull); in a sanctuary (a city, an inn, a residential area: no enemy attacks there) everything. Not while a member
+	/// carries damage over time or Doom, not in the Crucible, where the familiars carry their losses, and never for an
+	/// action that deals damage.
 	/// </summary>
 	private bool OutOfCombatHealHeld()
 	{
@@ -204,25 +207,38 @@ public readonly partial struct ActionBasicInfo
 			return false;
 		}
 
-		if (DataCenter.IsPvP || DataCenter.IsInCrucible || DotOnParty.AnyDot || !ActionTooltip.RestoresHpAtAll(AdjustedID)
+		var care = ActionTooltip.CareOf(AdjustedID);
+		if (DataCenter.IsPvP || DataCenter.IsInCrucible || DotOnParty.AnyDot || care == ActionTooltip.CareKind.None
 			|| ActionTooltip.TryStatedPotency(AdjustedID, out _))
 		{
 			return false;
 		}
 
-		var plainHealOverTime = IsGeneralGCD && (MPNeed > 0 || _action.Action.PrimaryCostValue == 0) && GrantsHealOverTime();
-		if (plainHealOverTime || AnyMemberDoomed())
+		var danger = !InSanctuary();
+		var plainHealOverTime = danger && IsGeneralGCD && (MPNeed > 0 || _action.Action.PrimaryCostValue == 0) && GrantsHealOverTime();
+		var beforePull = danger && care == ActionTooltip.CareKind.Protect && Service.CountDownTime > 0f;
+		if (plainHealOverTime || beforePull || AnyMemberDoomed())
 		{
 			return false;
 		}
 
 		if (_outOfCombatHealTraced.TryAdd(AdjustedID, true))
 		{
-			DefenseTrace.Line($"out-of-combat heal held: {Name} waits for the fight - natural regeneration and a heal over "
-				+ "time cover the time until the next enemy");
+			DefenseTrace.Line(danger
+				? $"out-of-combat heal held: {Name} waits for the fight - natural regeneration and a heal over time cover the "
+					+ "time until the next enemy"
+				: $"out-of-combat heal held: {Name} waits - in a sanctuary no enemy attacks, natural regeneration fills your HP");
 		}
 
 		return true;
+
+		// The game's flag for a sanctuary, where the rest bonus counts (FFXIVClientStructs TerritoryInfo.InSanctuary,
+		// MapRangeFlag1.RestBonusEffective): no enemy attacks there.
+		static unsafe bool InSanctuary()
+		{
+			var territory = FFXIVClientStructs.FFXIV.Client.Game.UI.TerritoryInfo.Instance();
+			return territory != null && territory->InSanctuary;
+		}
 
 		static bool AnyMemberDoomed()
 		{

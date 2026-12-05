@@ -125,33 +125,59 @@ internal static class ActionTooltip
 		=> RestoresHp.IsMatch(text) && text.Contains("party members", StringComparison.Ordinal);
 
 	private static readonly Regex RestoresAnyHp = new(@"\brestores [^.]*HP", RegexOptions.Compiled | RegexOptions.IgnoreCase);
-	private static readonly Dictionary<uint, bool> _restoresHp = [];
+
+	// A1010: what keeps HP without "restores ... HP" in the text - healing over time, a barrier, Regen - and what lowers the
+	// damage taken (all 194 actions of the four healers read from ActionTransient, xivapi v2, 05.12.2026).
+	private static readonly Regex KeepsHpText = new(@"healing over time|\bRegen\b", RegexOptions.Compiled | RegexOptions.IgnoreCase);
+	private static readonly Regex ProtectsText = new(@"absorbs damage|\bbarrier\b|damage taken|suffer \d+% of all damage",
+		RegexOptions.Compiled | RegexOptions.IgnoreCase);
+	private static readonly System.Collections.Concurrent.ConcurrentDictionary<uint, CareKind> _care = new();
+
+	/// <summary>A1010: how an action cares for HP by its effect text.</summary>
+	public enum CareKind : byte
+	{
+		/// <summary>Neither heals nor protects.</summary>
+		None,
+
+		/// <summary>Restores HP, now or over time.</summary>
+		Heal,
+
+		/// <summary>A barrier or less damage taken - of use only against a hit to come.</summary>
+		Protect,
+	}
 
 	/// <summary>
-	/// A915: whether the effect text of <paramref name="actionId"/> restores HP to anyone - "Restores all of a target's HP",
-	/// "Instantly restores own HP", a heal over time's "Restores HP over time" -, kept per action. False when the sheet has
-	/// no row.
+	/// A1010: whether <paramref name="actionId"/> heals (HP restored, healing over time, Regen) or protects (a barrier, less
+	/// damage taken), by its English effect text; protection first where a text names both. Kept per action once the sheet is
+	/// read. None when the sheet has no row.
 	/// </summary>
-	public static bool RestoresHpAtAll(uint actionId)
+	public static CareKind CareOf(uint actionId)
 	{
-		if (_restoresHp.TryGetValue(actionId, out var heals))
+		if (_care.TryGetValue(actionId, out var kind))
 		{
-			return heals;
+			return kind;
 		}
 
 		try
 		{
 			var sheet = Svc.Data.GetExcelSheet<ActionTransient>(ClientLanguage.English);
-			heals = sheet != null && sheet.TryGetRow(actionId, out var row) && RestoresAnyHp.IsMatch(row.Description.ExtractText());
+			if (sheet == null)
+			{
+				return CareKind.None;
+			}
+
+			var text = sheet.TryGetRow(actionId, out var row) ? row.Description.ExtractText() : string.Empty;
+			kind = ProtectsText.IsMatch(text) ? CareKind.Protect
+				: RestoresAnyHp.IsMatch(text) || KeepsHpText.IsMatch(text) ? CareKind.Heal : CareKind.None;
 		}
 		catch (Exception)
 		{
-			heals = false;
+			return CareKind.None;
 		}
 
-		_restoresHp[actionId] = heals;
-		return heals;
+		return _care[actionId] = kind;
 	}
+
 
 	/// <summary>
 	/// Whether the effect text of <paramref name="actionId"/> says the action itself deals damage to the enemies around the

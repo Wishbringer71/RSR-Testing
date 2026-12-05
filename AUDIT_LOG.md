@@ -29521,6 +29521,56 @@ verhindert den zweiten.
   - Wirkt es nicht, hält er wieder vor dem letzten Laden zehn Gegenstände, ohne dass eine „crucible slots“-Zeile
     Plätze vorbehielt.
 
+### A1010 · Upload 05.12.2026 (Spur und Mitschnitt des Vormittags); Heiler heilen sich nach einem Jobwechsel ohne Gefahr (05.12.2026)
+
+- *Upload:*
+  - `RotationSolver.7z`: Spur vom 05.12.2026, 10:41 bis 12:31, sechs Sitzungen, Build f773601bc (ohne A1009), dazu
+    die gelernten Dateien.
+  - `fflogsarchive.7z`: Mitschnitt vom 05.12.2026 (neu) und der vom 01.12.2026, der byte-gleich schon in A1008 lag.
+  - *Gespielt:* Weißmagier im Gold Saucer, Bowl of Embers (Hard), the Clyteum, the Meso Terminal und Anamnesis Anyder;
+    vorher eine andere Figur als Beschwörer.
+- *Seine Meldung (TODO vom selben Tag):* „nach einem jobwechsel heilen sich heiler unter verbrauch von vielen
+  heilzaubern voll, obwohl dafür überhaupt kein bedarf besteht, da nicht im kampf oder nicht in instanz. absolut
+  überflüssige aktion“.
+- *Seine Präzisierung:* „es geht nicht nur um instanzen, openworld wäre genauso betroffen, alles wo man von gegnern
+  angegriffen wird. aber wenn keine gefahr herrscht, dann ist eine heilung in der gegebenen form überflüssig“.
+- *Befund am Mitschnitt:*
+  - Um 11:16:18 wechselte er im Gold Saucer auf Weißmagier, bei 60.957 von 185.853 LP.
+  - RSR wirkte in 1,4 s Regena, Refugium und Göttlichen Segen auf ihn. Benediktion, Tetragrammaton, Vita und Vitra
+    warteten (A915).
+  - Außerhalb einer Instanz war das der einzige Fall. Umfang: alle Aktionen seiner Figur außerhalb der 31 Kämpfe der
+    Spur. Die übrigen lagen 2 bis 3 s vor dem Kampfbeginn, am Pull.
+- *Ursache:* Die Sperre aus A915 erkannte eine Heilung nur am Text „restores … HP“. 20 der 194 Aktionen der vier Heiler
+  heilen, schützen oder mindern ohne diese Worte (`ActionTransient`, xivapi v2, Liste in Konzept 07).
+- *Entscheidung (Konzept 07, „Ergänzt (A1010)“; Optionen 0, A, B, B', C):*
+  - Die Erkennung kennt jetzt auch Heilung über Zeit, Barrieren, Regen und weniger erlittenen Schaden
+    (`ActionTooltip.CareOf`).
+  - In einer Ruhezone (`TerritoryInfo.InSanctuary`) wartet außerhalb des Kampfes jede solche Aktion.
+  - Wo Gegner angreifen können, gilt A915. Schilde und Minderungen gehen dort außerhalb des Kampfes nur während eines
+    Countdowns.
+  - `RestoresHpAtAll` hatte danach keinen Aufrufer mehr und ist entfernt. Sein Muster lebt in `CareOf` weiter.
+  - B (nur Instanzen) war erst gebaut. Seine Präzisierung widerlegte es vor dem Commit.
+- *Übrige Auswertung (Spur):*
+  - Umfang: 1.780 von 1.780 Zeilen; Zeilenarten gezählt.
+  - Keine Ausnahme und kein Absturz. Sechs Köpfe, sechs Enden.
+  - „dynamic rotation: … refused by the game without a reason“ (511) und „request without an answer“ (37) sind
+    eingeordnet wie in A957 und A989.
+  - Vorhersagen (`evaluate_predictions.py`): 24 bestanden, 65 offen (Inhalt nicht gespielt), keine gescheitert.
+  - Offen bleiben unter anderem A1007 (kein Zwangsmarsch gespielt) sowie A1009 und A1010 (noch nicht im gespielten
+    Build).
+- *Übrige Auswertung (Mitschnitt):*
+  - Umfang: 155 von 155 Todeszeilen.
+  - Seine Figur starb nicht. Ein Gruppenmitglied starb im Clyteum um 11:48:04 aus vollen LP: zwei Treffer in 45 ms
+    (Schrott aber flott 108.253, Metallisches Miasma 161.161) gegen 214.568 Höchst-LP. Eine Mechanik, keine Heilfrage.
+- *Tabellen:* `HarmfulEnemyCasts` 44 → 60, `AimedHitPotential` 29 → 30, `SleepOutcomes` 12 → 13. Alle anderen sind
+  unverändert gegen A1008.
+- *Prüfgrad:* Build und alle 69 Prüfungen. Im Spiel nicht beobachtet; den Wert des Ruhezonen-Flags im Gold Saucer belegt
+  keine Quelle.
+- *Vorhersage:*
+  - Nach einem Jobwechsel in einer Stadt steht die Zeile „out-of-combat heal held: … waits - in a sanctuary no enemy
+    attacks …“ (`out-of-combat-sanctuary-hold`), und im Mitschnitt keine Heilung ohne Gegner.
+  - Wirkt es nicht, steht dort wieder Regena, Refugium oder Göttlicher Segen ohne Gegner.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

@@ -26,5 +26,12 @@
   "kind": "present",
   "situation": "crucible spoils: [1-9][0-9]* pieces",
   "match": "crucible spoils counted: [0-9]+ item\\(s\\), [0-9]+ piece\\(s\\) of gear, healing [0-9]+ ?% of your HP$"
+ },
+ {
+  "id": "out-of-combat-sanctuary-hold",
+  "archive": "A1010",
+  "kind": "present",
+  "situation": "out-of-combat heal held: ",
+  "match": "out-of-combat heal held: .+ waits - in a sanctuary no enemy attacks, natural regeneration fills your HP$"
  }
 ]

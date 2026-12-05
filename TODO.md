@@ -30,15 +30,6 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 ## Defekte
 
-### Heiler heilen sich nach einem Jobwechsel ohne Bedarf voll · N
-- *Im Kampf:* Nach einem Jobwechsel heilt sich ein Heiler mit vielen Heilzaubern auf volle LP, auch außerhalb des
-  Kampfes und außerhalb einer Instanz. Das kostet MP und Zeit, ohne jeden Nutzen (seine Meldung vom 05.12.2026: „absolut
-  überflüssige aktion“).
-- *Ort:* unbelegt. Zu prüfen sind die Heilfreigabe außerhalb des Kampfes und die LP nach dem Jobwechsel; vermutlich
-  liegen die LP unter dem Maximum des neuen Jobs [Schätzung].
-- *Nächster Schritt:* Ursache am Code und an seiner Spur belegen, dann im vollen Loop.
-- *Konzept:* 07 (Heilziel), 03 (allgemeine Regeln).
-
 ## Offene Arbeit
 
 
