@@ -413,6 +413,9 @@ public partial class BeastmasterRotation
 	/// <summary>What the purchases did last, for the window.</summary>
 	public static string CrucibleShopStatus { get; private set; } = string.Empty;
 
+	// A1011: the trade in the list - its row and the piece to sell before it - which "Buy" leaves to the sale.
+	private static (int Row, string Sell)? _shopSwap;
+
 	/// <summary>K10: buy the recommended rows, one at a time, each checked before the next.</summary>
 	public static void RequestCrucibleShop()
 	{
@@ -544,6 +547,16 @@ public partial class BeastmasterRotation
 			return;
 		}
 
+		// A1011: a trade waits for its sale - bought with no slot free, the game asks what to part with, and on 05.12.2026 the
+		// Ring of Sacrifice went for a shield.
+		if (_shopSwap is { } swap && swap.Row == row)
+		{
+			_shopWanted = null;
+			CrucibleShopStatus = $"sell {swap.Sell} in the shop first, then Buy again";
+			DefenseTrace.Line($"crucible shop: row {row} waits for the sale of {swap.Sell} - stopped");
+			return;
+		}
+
 		ReadOnlySpan<int> sent = [ShopBuyCallback, row];
 		var values = stackalloc AtkValue[sent.Length];
 		for (var i = 0; i < sent.Length; i++)
@@ -660,14 +673,46 @@ public partial class BeastmasterRotation
 				+ $"free, ~{inflow.Gear:0.0} piece(s) expected"
 			: $"crucible slots: {itemsFree} item slot(s) free - no slot kept for spoils: "
 				+ (SpoilsYield() == null ? "no spoils counted yet" : SpoilsAhead() == null ? "the way is not read" : "no spoils before the final fight"));
-		var picks = RankOffers(offers, budget, int.MaxValue, owned, gearSlots, heldItems, itemSlots, board, out var spent,
-			deathCoverOnly: keepSpending, keep: keepSpending ? 0 : keepTokens, itemReserve: itemReserve);
+		// A1011 (P6): the last shop before the final fight weighs gear by its points - while you carry the way without more
+		// purchases, after a second life and the cover against a status that kills (steps 1 and 2) and before the scale; else
+		// with what safety leaves. While Geizhals stands, only above its points.
+		List<CrucibleShopPick> picks;
+		int spent;
+		if (carries)
+		{
+			picks = RankOffers(offers, budget, int.MaxValue, owned, gearSlots, heldItems, itemSlots, board, out var coverSpent,
+				deathCoverOnly: keepSpending, keep: keepSpending ? 0 : keepTokens, itemReserve: itemReserve, lifeAndCoverOnly: true);
+			var rest = Without(offers, picks);
+			var coinPoints = keepSpending ? CrucibleBoard.BonusPoints(CrucibleBoard.ScoreBonus.CoinClutcher) : 0;
+			var points = PointPicks(rest, budget - coverSpent - keepTokens, owned, gearSlots, coinPoints, out var pointSpent);
+			spent = coverSpent + pointSpent;
+			picks.AddRange(points);
+			if (!keepSpending || points.Count > 0)
+			{
+				keepSpending = false;
+				picks.AddRange(RankOffers(Without(rest, points), budget - spent, int.MaxValue, owned, gearSlots, heldItems,
+					itemSlots, board, out var scaleSpent, keep: keepTokens, itemReserve: itemReserve));
+				spent += scaleSpent;
+			}
+		}
+		else
+		{
+			picks = RankOffers(offers, budget, int.MaxValue, owned, gearSlots, heldItems, itemSlots, board, out spent,
+				deathCoverOnly: keepSpending, keep: keepSpending ? 0 : keepTokens, itemReserve: itemReserve);
+			if (!keepSpending)
+			{
+				picks.AddRange(PointPicks(Without(offers, picks), budget - spent - keepTokens, owned, gearSlots, 0, out var lateSpent));
+				spent += lateSpent;
+			}
+		}
 
 		// A1009: with no slot of its kind free, the offer that brings the most over the weakest piece held, per token, as the
 		// last pick - the piece goes for tokens first.
+		_shopSwap = null;
 		if (!keepSpending && (heldItems.Count >= itemSlots || owned.Count >= gearSlots))
 		{
 			CrucibleShopPick? swap = null;
+			var swapDrop = string.Empty;
 			var bestGain = 0f;
 			foreach (var (row, id, price) in offers)
 			{
@@ -683,6 +728,7 @@ public partial class BeastmasterRotation
 				if (gain > bestGain)
 				{
 					bestGain = gain;
+					swapDrop = trade.DropName;
 					swap = new CrucibleShopPick(row, ClientItemName(id, EnglishItemName(id)), price, $"{trade.Why}; sell {trade.DropName} "
 						+ $"(+{SellPriceOf(trade.Drop)} tokens) first - it brings {trade.DropWorth:P0} against {trade.OfferWorth:P0}");
 				}
@@ -693,6 +739,8 @@ public partial class BeastmasterRotation
 				picks.Add(chosen);
 				spent += chosen.Price;
 			}
+
+			_shopSwap = swap is { } traded ? (traded.Row, swapDrop) : null;
 		}
 
 		// A1009: what the spoils to come need the slot of - sold by hand in the shop's window.
@@ -726,7 +774,29 @@ public partial class BeastmasterRotation
 			DefenseTrace.Line($"crucible shop: {budget} tokens, weighed against {CrucibleShopBasis} - recommends "
 				+ (picks.Count > 0 ? string.Join(", ", picks.ConvertAll(static pick => pick.Name)) + $", {budget - spent} tokens left" : "nothing")
 				+ $"; offered: {string.Join(", ", offered)}");
+
+			// A1011: each pick with its reason - the list alone did not say why a piece was bought or what a trade sells.
+			foreach (var pick in picks)
+			{
+				DefenseTrace.Line($"crucible shop: {pick.Name} for {pick.Price} - {pick.Why}");
+			}
 		}
+	}
+
+	// A1011: the offers no pick has taken.
+	private static List<(int Row, ushort Item, int Price)> Without(List<(int Row, ushort Item, int Price)> offers,
+		List<CrucibleShopPick> picks)
+	{
+		var left = new List<(int Row, ushort Item, int Price)>(offers.Count);
+		foreach (var offer in offers)
+		{
+			if (!picks.Exists(pick => pick.Row == offer.Row))
+			{
+				left.Add(offer);
+			}
+		}
+
+		return left;
 	}
 
 	/// <summary>
@@ -736,7 +806,7 @@ public partial class BeastmasterRotation
 	/// </summary>
 	private static unsafe List<CrucibleShopPick> RankOffers(List<(int Row, ushort Item, int Price)> offers, int budget, int maxPicks,
 		List<CrucibleGear> owned, int gearSlots, List<ushort> heldItems, int itemSlots, uint board, out int spentAll, bool oneScale = false,
-		bool deathCoverOnly = false, int keep = 0, int itemReserve = 0)
+		bool deathCoverOnly = false, int keep = 0, int itemReserve = 0, bool lifeAndCoverOnly = false)
 	{
 		// K15 (A829, rule 2): the tokens kept for "Talerregen" are spent only on the cover against a status that kills
 		// whatever the HP (step 2); every other step buys from what is above them.
@@ -783,6 +853,7 @@ public partial class BeastmasterRotation
 			else if (items.TryGetValue(id, out var item) && item.Kind == CrucibleItemKind.Reraise && Take(row, price, false))
 			{
 				picks.Add(new CrucibleShopPick(row, ClientItemName(id, item.Name), price, $"a second life: Reraise, {item.Value:P0} chance"));
+				heldItems.Add(id);
 				life = true;
 			}
 		}
@@ -792,8 +863,9 @@ public partial class BeastmasterRotation
 		CoverStatuses(true);
 		budget = Math.Max(spent, full - keep);
 
-		// K15 (A690): the shop kept for the no-spending bonus recommends only that cover.
-		if (deathCoverOnly)
+		// K15 (A690): the shop kept for the no-spending bonus recommends only that cover; A1011: the last shop's points come
+		// after a second life and that cover.
+		if (deathCoverOnly || lifeAndCoverOnly)
 		{
 			spentAll = spent;
 			return picks;
@@ -1242,9 +1314,10 @@ public partial class BeastmasterRotation
 		float HeavyOther, float Healed, float Stretch);
 
 	/// <summary>
-	/// The load of the board's fights for <paramref name="owned"/> (K10 step 3) and the statuses they inflict that cost
-	/// safety, from their enemies' sheet strength against intelligence - every fight of the Crucible while the board is not
-	/// known.
+	/// The load of the board's fights for <paramref name="owned"/> (K10 step 3), from their enemies' sheet strength against
+	/// intelligence - every fight of the Crucible while the board is not known -, and the statuses that cost safety in the
+	/// fights still reachable on the way (A1011: a serum against the Catoblepas of fight 17 was kept on a way without it); all
+	/// of the board's while the way is not read.
 	/// </summary>
 	private static ShopLoad BoardLoad(List<CrucibleGear> owned, uint board, out HashSet<uint> harms)
 	{
@@ -1254,6 +1327,7 @@ public partial class BeastmasterRotation
 			fights = CrucibleBoard.AllFights();
 		}
 
+		var ahead = CrucibleRoute.BattlesAhead();
 		float strength = 0f, intelligence = 0f;
 		harms = [];
 		foreach (var fight in fights)
@@ -1264,7 +1338,10 @@ public partial class BeastmasterRotation
 				intelligence += enemy.Intelligence;
 			}
 
-			harms.UnionWith(CrucibleBoard.HarmsOf(fight));
+			if (ahead is not { Count: > 0 } || ahead.Contains(fight))
+			{
+				harms.UnionWith(CrucibleBoard.HarmsOf(fight));
+			}
 		}
 
 		return LoadOf(owned, CrucibleBoard.Loads, strength, intelligence, CrucibleBoard.FightsPerStretch, board != 0);

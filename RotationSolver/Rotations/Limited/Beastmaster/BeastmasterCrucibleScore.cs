@@ -112,6 +112,99 @@ public partial class BeastmasterRotation
 		return any;
 	}
 
+	/// <summary>
+	/// A1011 (concept 21, P6): in the last shop before the final fight - no spoils to come before it - the gear that brings the
+	/// most points for <paramref name="tokens"/>: "Wettrüsten" once the pieces held and chosen fill every gear slot, and per
+	/// piece the points of its maximum HP at the end (the learned points a HP, P7, times your maximum HP times its share). A
+	/// choice is taken only above <paramref name="above"/> points - the no-spending bonus it would end. Every subset of the
+	/// gear offered is weighed; at a tie the cheaper. <paramref name="owned"/> grows with each pick.
+	/// </summary>
+	// The subsets PointPicks weighs are the bits of a positive int.
+	private const int MaskBits = 30;
+
+	private static List<CrucibleShopPick> PointPicks(List<(int Row, ushort Item, int Price)> offers, int tokens,
+		List<CrucibleGear> owned, int gearSlots, int above, out int spent)
+	{
+		spent = 0;
+		var picks = new List<CrucibleShopPick>();
+		var free = gearSlots - owned.Count;
+		if (SpoilsAhead() is not 0 || free <= 0 || tokens <= 0)
+		{
+			return picks;
+		}
+
+		var gear = CrucibleGearTable;
+		var armory = CrucibleBoard.BonusPoints(CrucibleBoard.ScoreBonus.WalkingArmory);
+		var perHp = CrucibleBoard.HpPointsPerHp(CrucibleBoard.CurrentBoard) is { } slope && Player is { MaxHp: > 0 } player
+			? slope * player.MaxHp
+			: 0f;
+		var candidates = new List<(int Row, ushort Id, int Price, CrucibleGear Piece, float Points)>();
+		foreach (var (row, id, price) in Unworn(offers, owned))
+		{
+			if (price <= tokens && gear.TryGetValue(id, out var piece) && !piece.SelfHarm)
+			{
+				candidates.Add((row, id, price, piece, perHp * piece.MaxHp));
+			}
+		}
+
+		// Every subset is one bit of an int: past its width the offers with the most points stay.
+		if (candidates.Count > MaskBits)
+		{
+			candidates.Sort(static (a, b) => b.Points.CompareTo(a.Points) is var byPoints && byPoints != 0 ? byPoints : a.Price.CompareTo(b.Price));
+			candidates.RemoveRange(MaskBits, candidates.Count - MaskBits);
+		}
+
+		var best = 0;
+		var bestValue = (float)above;
+		var bestCost = 0;
+		for (var mask = 1; mask < 1 << candidates.Count; mask++)
+		{
+			int count = 0, cost = 0;
+			var value = 0f;
+			for (var i = 0; i < candidates.Count; i++)
+			{
+				if ((mask & (1 << i)) != 0)
+				{
+					count++;
+					cost += candidates[i].Price;
+					value += candidates[i].Points;
+				}
+			}
+
+			if (count > free || cost > tokens)
+			{
+				continue;
+			}
+
+			value += owned.Count + count >= gearSlots ? armory : 0;
+			if (value > bestValue || (value == bestValue && best != 0 && cost < bestCost))
+			{
+				best = mask;
+				bestValue = value;
+				bestCost = cost;
+			}
+		}
+
+		var fills = owned.Count + System.Numerics.BitOperations.PopCount((uint)best) >= gearSlots && armory > 0;
+		for (var i = 0; i < candidates.Count; i++)
+		{
+			if ((best & (1 << i)) == 0)
+			{
+				continue;
+			}
+
+			var (row, id, price, piece, points) = candidates[i];
+			owned.Add(piece);
+			spent += price;
+			picks.Add(new CrucibleShopPick(row, ClientItemName(id, piece.Name), price, "points before the final fight: "
+				+ (fills ? $"with it your gear fills all {gearSlots} places - Wettrüsten ({armory})" : string.Empty)
+				+ (fills && points > 0f ? ", and " : string.Empty)
+				+ (points > 0f ? $"+{points:0} for its maximum HP {piece.MaxHp:+0%} at the end" : string.Empty)));
+		}
+
+		return picks;
+	}
+
 	private static int _scoreShopRun = -1;
 	private static bool _scoreTokensSpent;
 

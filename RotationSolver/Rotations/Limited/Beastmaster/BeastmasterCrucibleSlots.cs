@@ -71,7 +71,10 @@ public partial class BeastmasterRotation
 			{
 				gearCount += times;
 			}
-			else if (items.TryGetValue(id, out var item))
+			// A1011: what K8 spends on taking it (the eyes; Temporal Sand and the Reraiser while their status is not up) holds
+			// no slot.
+			else if (items.TryGetValue(id, out var item) && item.Kind is not (CrucibleItemKind.TokenBoost or CrucibleItemKind.LootBoost
+				or CrucibleItemKind.Sandstill or CrucibleItemKind.Reraise))
 			{
 				itemCount += times;
 				heal += times * HealShareOf(item);

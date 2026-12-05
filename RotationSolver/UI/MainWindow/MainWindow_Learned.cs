@@ -158,6 +158,7 @@ public partial class MainWindow
 			CrucibleCampPoolTab(),
 			CrucibleFamiliarRankTab(),
 			CrucibleSpoilsYieldTab(),
+			CrucibleHpPointsTab(),
 			SleepLimitTab(game),
 			DotTab(),
 			PenaltyTab(game),
@@ -625,6 +626,30 @@ public partial class MainWindow
 		}
 
 		return new LearnedTab("Crucible spoils", ["Spoils counted", "Items a fight", "Gear a fight", "Healing a fight"], rows);
+	}
+
+	// A1011 of the Crucible (concept 21, P7): what a board's result gave for the HP at the end, and the points one more HP brings
+	// there - the last shop weighs gear that raises maximum HP by it.
+	private static LearnedTab CrucibleHpPointsTab()
+	{
+		var counts = new Dictionary<uint, int>();
+		lock (OtherConfiguration.CrucibleHpPointsGate)
+		{
+			foreach (var key in OtherConfiguration.CrucibleHpPoints.Keys)
+			{
+				counts[key >> 16] = counts.GetValueOrDefault(key >> 16) + 1;
+			}
+		}
+
+		var rows = new List<string[]>();
+		foreach (var (board, results) in counts)
+		{
+			rows.Add([board.ToString(), results.ToString(),
+				CrucibleBoard.HpPointsPerHp(board) is { } slope ? slope.ToString("0.000") : "-"]);
+		}
+
+		Sort(rows);
+		return new LearnedTab("Crucible HP points", ["Board", "Results kept", "Points a HP at the end"], rows);
 	}
 
 	private static LearnedTab SleepLimitTab(string? game)

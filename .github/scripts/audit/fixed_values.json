@@ -2829,6 +2829,107 @@
    "status": "exception",
    "loop": "A962",
    "reason": "Upstream's bound for the option \"Prevent Higanbana use if theres more than one target\": fewer than two hostiles is the option text's \"not more than one target\", a count the text sets, not a figure of the game; the line was touched only to let Higanbana go under Meikyo Shisui (A962)."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/CrucibleBoard.cs",
+   "code": "WalkingArmory = 14,",
+   "values": [
+    "14"
+   ],
+   "status": "exception",
+   "loop": "A1011",
+   "reason": "Row id of XBMScoreBonus (\"Wettrüsten\", Walking Armory) and index into XBMContent's BonusPoints (EXDSchema latest): a reference into the game's sheets, not a figure; the points are read from XBMContent (A1011)."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/CrucibleBoard.cs",
+   "code": "CoinClutcher = 19,",
+   "values": [
+    "19"
+   ],
+   "status": "exception",
+   "loop": "A1011",
+   "reason": "Row id of XBMScoreBonus (\"Geizhals\", Coin Clutcher) and index into XBMContent's BonusPoints (EXDSchema latest): a reference into the game's sheets, not a figure; the points are read from XBMContent (A1011)."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/CrucibleBoard.cs",
+   "code": "OtherConfiguration.CrucibleHpPoints[(board << 16) | hp] = (int)points;",
+   "values": [
+    "16"
+   ],
+   "status": "exception",
+   "loop": "A1011",
+   "reason": "Packing of the learned key (board << 16) | HP, the layout of CrucibleHpPoints: the HP of a result fit in 16 bits (ushort, checked on record), the board above them. A layout of the store, not a tuned value (A1011)."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/CrucibleBoard.cs",
+   "code": "if (key >> 16 != board)",
+   "values": [
+    "16"
+   ],
+   "status": "exception",
+   "loop": "A1011",
+   "reason": "Packing of the learned key (board << 16) | HP, the layout of CrucibleHpPoints: the HP of a result fit in 16 bits (ushort, checked on record), the board above them. A layout of the store, not a tuned value (A1011)."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/CrucibleBoard.cs",
+   "code": "double hp = key & 0xFFFF;",
+   "values": [
+    "0xFFFF"
+   ],
+   "status": "exception",
+   "loop": "A1011",
+   "reason": "Packing of the learned key (board << 16) | HP, the layout of CrucibleHpPoints: the HP of a result fit in 16 bits (ushort, checked on record), the board above them. A layout of the store, not a tuned value (A1011)."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/CrucibleBoard.cs",
+   "code": "float? slope = n >= 2 && spread > 0 ? (float)(((n * sxy) - (sx * sy)) / spread) : null;",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1011",
+   "reason": "A line through the results needs two of them with different HP: the least-squares slope is undefined below two points. Mathematics, not a tuned value (A1011)."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/CrucibleWindowTrace.cs",
+   "code": "private const int ResultHp = 11;",
+   "values": [
+    "11"
+   ],
+   "status": "exception",
+   "loop": "A1011",
+   "reason": "The result window XBMResult holds the player's HP at the end at value 11 (his DefenseTrace.log, 39 results 15.11. to 05.12.2026, each uint, equal to his HP when the final enemy fell in the ACT logs of 03.12. and 05.12.). The game's layout of the window, not a tuned value (A1011)."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/CrucibleWindowTrace.cs",
+   "code": "private const int ResultHpPoints = 12;",
+   "values": [
+    "12"
+   ],
+   "status": "exception",
+   "loop": "A1011",
+   "reason": "The result window XBMResult holds the points for the HP at the end at value 12 (his DefenseTrace.log, 39 results: on each board on one line with value 11). The game's layout of the window, not a tuned value (A1011)."
+  },
+  {
+   "file": "RotationSolver/UI/MainWindow/MainWindow_Learned.cs",
+   "code": "counts[key >> 16] = counts.GetValueOrDefault(key >> 16) + 1;",
+   "values": [
+    "16",
+    "16"
+   ],
+   "status": "exception",
+   "loop": "A1011",
+   "reason": "Packing of the learned key (board << 16) | HP, the layout of CrucibleHpPoints: the HP of a result fit in 16 bits (ushort, checked on record), the board above them. A layout of the store, not a tuned value (A1011)."
+  },
+  {
+   "file": "RotationSolver/Rotations/Limited/Beastmaster/BeastmasterCrucibleScore.cs",
+   "code": "private const int MaskBits = 30;",
+   "values": [
+    "30"
+   ],
+   "status": "exception",
+   "loop": "A1011",
+   "reason": "The subsets PointPicks weighs are the bits of a positive int (31 value bits); 30 keeps 1 << n positive. The width of the type, not a tuned value; a shop lists far fewer pieces of gear (A1011)."
   }
  ]
 }

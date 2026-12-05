@@ -33,5 +33,26 @@
   "kind": "present",
   "situation": "out-of-combat heal held: ",
   "match": "out-of-combat heal held: .+ waits - in a sanctuary no enemy attacks, natural regeneration fills your HP$"
+ },
+ {
+  "id": "crucible-hp-points-learned",
+  "archive": "A1011",
+  "kind": "present",
+  "situation": "crucible window XBMResult PostRefresh",
+  "match": "crucible result: [0-9]+ HP at the end brought [0-9]+ points on board [0-9]+ - ([0-9]+[,.][0-9]{3} points a HP over the results kept|one result, no slope yet)$"
+ },
+ {
+  "id": "crucible-shop-pick-reason",
+  "archive": "A1011",
+  "kind": "present",
+  "situation": "crucible shop: [0-9]+ tokens, weighed against .+ - recommends (?!nothing)",
+  "match": "crucible shop: .+ for [0-9]+ - .+"
+ },
+ {
+  "id": "crucible-final-heal-in-window",
+  "archive": "A1011",
+  "kind": "each",
+  "situation": "crucible item: .+ in the final fight, it heals",
+  "match": "crucible item: .+ the final fight ends in [0-9]+[,.][0-9] s, it heals [0-9]+ ?% of the [0-9]+ ?% you miss - nothing is worth anything after it$"
  }
 ]

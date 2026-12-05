@@ -332,6 +332,15 @@ internal sealed partial class OtherConfiguration
 	/// <summary>Guards <see cref="CrucibleSpoilsYield"/> against the save on a pool thread.</summary>
 	internal static readonly object CrucibleSpoilsYieldGate = new();
 
+	/// <summary>
+	/// A1011 of the Crucible (concept 21, P7): what a board's result gave for the player's HP at the end - under key
+	/// (board &lt;&lt; 16) | HP the points they brought. Under <see cref="CrucibleHpPointsGate"/>.
+	/// </summary>
+	internal static Dictionary<uint, int> CrucibleHpPoints = [];
+
+	/// <summary>Guards <see cref="CrucibleHpPoints"/> against the save on a pool thread.</summary>
+	internal static readonly object CrucibleHpPointsGate = new();
+
 	/// <summary>What the last save and load of each store by rank (<see cref="CrucibleFightLoadsByRank"/>) did, in words.</summary>
 	internal static readonly System.Collections.Concurrent.ConcurrentDictionary<string, string> CrucibleByRankStoreState = new();
 
@@ -1018,6 +1027,9 @@ internal sealed partial class OtherConfiguration
 		new LearnedFile<int>(nameof(CrucibleSpoilsYield), () => CopyUnder(CrucibleSpoilsYieldGate, CrucibleSpoilsYield),
 			v => { lock (CrucibleSpoilsYieldGate) { CrucibleSpoilsYield = v; } },
 			Math.Max, state => CrucibleByRankStoreState[nameof(CrucibleSpoilsYield)] = state, "Crucible spoils count(s)"),
+		new LearnedFile<int>(nameof(CrucibleHpPoints), () => CopyUnder(CrucibleHpPointsGate, CrucibleHpPoints),
+			v => { lock (CrucibleHpPointsGate) { CrucibleHpPoints = v; } },
+			Math.Max, state => CrucibleByRankStoreState[nameof(CrucibleHpPoints)] = state, "Crucible result(s) of HP at the end"),
 		new LearnedFile<int>(nameof(CrucibleCampPools), CopyCrucibleCampPools,
 			v => { lock (CrucibleCampPoolsGate) { CrucibleCampPools = v; } },
 			Math.Min, state => CrucibleCampPoolsStoreState = state, "Crucible board(s) with a read campsite rest"),

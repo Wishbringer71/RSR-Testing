@@ -29571,6 +29571,85 @@ verhindert den zweiten.
     attacks …“ (`out-of-combat-sanctuary-hold`), und im Mitschnitt keine Heilung ohne Gegner.
   - Wirkt es nicht, steht dort wieder Regena, Refugium oder Göttlicher Segen ohne Gegner.
 
+### A1011 · Crucible: Brett 3 am 05.12.2026 abends, alle Brettläufe seit 11.11., Punkte am Ende, Seren, Zufluss, Kauf vor dem Tausch (05.12.2026)
+
+- *Upload:* `84178594-fflogsarchive.7z` (Mitschnitt 05.12.2026, 15:50 bis 19:57) und `e5298140-RotationSolver.7z`
+  (Spur 05.12.2026, Builds f773601bc und b08d98914, mit A1009).
+- *Seine Fragen:* warum die Kämpfe schlechter liefen, warum der Score geringer war, warum welche Gegenstände gewählt,
+  gekauft, nicht verkauft und bis zum Ende nicht benutzt wurden; wofür die Immunitätstränke gedacht waren und ob sie
+  für den Endboss gebraucht wurden. Sein Hinweis: „ich habe den opferring verkauft, weil du es anscheinend nicht konntest
+  und weil du ein anderes item kaufen wolltest“. Seine Aufträge: „du hast das crucible modul zu überarbeiten und solche
+  fehler auszumerzen. die erreichte punktzahl war nicht akzeptabel“; „im vollen loop. jeden einzelnen schritt gegen
+  antithese und swot. bei planung smart einsetzen. audit und codereview“; „ebenso jeden kampf auf dem brett analysieren
+  … dabei auch die adds des gegners beachten“; „und auch die alten brettkämpfe genauer analysieren“; „und danach
+  konzepte zu begleitern, crucible, items, ausrüstung, verbrauch, punktezahl überarbeiten, fehler beseitigen,
+  optimieren, audit, codereview“.
+- *Umfang der Auswertung:*
+  - Mitschnitte: 19 von 19 mit einem Brett (11.11. bis 05.12.2026); 46 Läufe, 223 Kämpfe; je Kampf Dauer,
+    Schadensanteile von dir und jedem Begleiter, die Adds mit Erscheinen und Tod, die Begleiter, die fielen, deine
+    niedrigsten LP.
+  - Spuren: alle Abrechnungen (`XBMResult`), 39 von 39, mit LP am Ende, ihren Punkten, Boni und gehaltener Ausrüstung.
+  - Ohne Mitschnitt blieben die Läufe vom 15.11. (11:49), 17.11. und 28.11. (nur Spur).
+- *Ergebnis (Konzept 21, „Zwei Läufe auf Brett 3 am 05.12.2026 abends“ und „Alle Brettläufe in seinen Mitschnitten“):*
+  - Die Kämpfe liefen nicht schlechter: Die Läufe vom 05.12. waren auf Brett 3 die schnellsten aller Läufe.
+  - Der Score fiel um rund 1.100 bis 2.100 Punkte gegen den 03.12.:
+    - LP am Ende: rund −600 Punkte. Lauf 1 trug +9 % maximale LP aus Ausrüstung gegen +67 % und +48 %; Lauf 2 endete
+      bei 78 %, weil der letzte Trank 2 s nach Beginn des Endkampfs ging.
+    - Lauf 1: Schlaflose Nächte (−1.000) durch die Rast auf Empfehlung des Wegs; Wettrüsten (−500) mit neun Teilen.
+    - Lauf 2: Drakon fiel in Kampf 19 (−250); Unversehrter Bändiger (−250).
+  - Die Seren: Antiparalyse gegen Guttlers Donnerkeil gekauft, von K8 nicht eingesetzt (zwei Statuslisten);
+    Antiversteinerung aus der Beute, nur gegen Kampf 17, der in keinem Lauf auf dem Weg lag.
+  - Opferring: „Buy“ klickte den Tauschkauf, das Spiel fragte nach einem Abwurf.
+- *Behebung (Code):*
+  - P1: Laden, Tausch, Verkauf und Wert lesen die Zustände der Kämpfe, die auf dem Weg erreichbar sind
+    (`BoardLoad` über `CrucibleRoute.BattlesAhead`).
+  - P2: K8 setzt Seren gegen jeden Zustand des laufenden Kampfes nach `HarmsOf` ein; die Sammlung bleibt bei den
+    gefährlichen.
+  - P3: Der Zufluss der Beute zählt Augen, Sand der Zeit und Reraiser nicht als Platz.
+  - P4: „Buy“ hält vor der Zeile des Tauschs an; jede Empfehlung steht mit Grund in der Spur.
+  - P5: Im Endkampf geht überzählige Heilung erst im Fenster vor seinem Ende (`SpareHeal`).
+  - P6: Punktephase im letzten Laden (`PointPicks`): Wettrüsten (neu `ScoreBonus.WalkingArmory`) und die Punkte
+    maximaler LP. Trägt der Wegtest ohne weitere Käufe, kommt sie nach dem zweiten Leben und der Deckung gegen tödliche
+    Zustände (`RankOffers`, neuer Schalter `lifeAndCoverOnly`) und vor der Skala, sonst danach. Bei stehendem Geizhals
+    gilt sie nur über dessen Punkten.
+  - Code-Prüfung (inline, hoch):
+    - Die erste Fassung setzte die Punktephase vor das zweite Leben und die Deckung. Behoben.
+    - Schritt 1 führte ein gekauftes Reraise nicht als gehalten. Ein zweiter Aufruf hätte es erneut gekauft. Behoben.
+    - Die Brettnummer des Ladenagenten ist ersetzt durch `CurrentBoard`.
+    - Die Breite der Teilmengen ist begrenzt.
+    - Ein Durchlauf je Frame ist ersetzt durch `ICollection.Contains`.
+  - P7: Die Abrechnung lernt je Brett die Punkte je LP (`CrucibleHpPoints`, `CrucibleBoard.HpPointsPerHp`, Werte 11 und
+    12 des Ergebnisfensters, Reiter „Crucible HP points“).
+- *Feste Werte (`fixed_values.json`, Schleife A1011):*
+  - Zeilen 14 und 19 von `XBMScoreBonus`: Verweise ins Blatt.
+  - Werte 11 und 12 des Ergebnisfensters: Aufbau des Fensters, gemessen an 39 Abrechnungen.
+  - 16 Bit für die LP im Schlüssel: Aufbau des Speichers.
+  - Zwei Punkte für eine Gerade: Mathematik.
+  - 30 Bit für die Teilmengen der Punktephase: Breite des Typs `int`.
+- *Gegenthesen und SWOT:* je Schritt im Konzept 21 („Plan“). Nicht widerlegt und mit Preis geführt:
+  - P5: Bleibt die Vorhersage der Restzeit aus, bleibt der Trank liegen.
+  - Die Rast vor dem Endkampf bleibt Sicherheitswahl, solange unbelegt ist, wie oft der Laden davor Heilung führt.
+- *Vorhersagen der Spur (`evaluate_predictions.py`, Spur 05.12.2026):* 51 bestanden, 37 offen, 3 ungebunden (A1011),
+  5 gescheitert. Die gescheiterten im Einzelnen:
+  - `level-core-low` (A805) und `level-below-cap` (A806): Beide waren für Brett 2 gedacht, ihre Situation nennt das
+    Brett aber nicht. Auf Brett 3 (Grenze 15) fordert Leveln Rang 14 an, also unter der Grenze. Das ist richtig; die
+    Vorhersagen sind zu weit gefasst.
+  - `bst-axe-waits-for-tp` (A869): Hieblawine wurde auch mit `BasicCheck:ActionCheck` abgelehnt. Das ist die Bedingung
+    „TP ≥ 100“ der Axt (`ModifyAvalancheAxePvE`), also genau das Warten auf TP. Der Vorhersage fehlte diese Prüfung.
+  - `burstwatch-no-general-actions` (A855): Die Namensliste enthält „Analysieren“. So heißt auch die
+    Beastmaster-Aktion Gauge (44882); es ist eine Namensgleichheit.
+  - `harmful-cast-then-stopped` (A995): Der Weißmagier lernte 16:01 und 16:38 zu stoppende Casts, und kein Stopp
+    folgte. Ein Mittel dazu (Repose gegen diese Gegner) ist unbelegt. Ins TODO.
+  - Die Vorhersagedateien bleiben unverändert, weil sie so im gespielten Build standen.
+- *Vorhersage (`predictions/2026-12-05.json`, A1011):*
+  - `crucible-hp-points-learned`: Nach jeder Abrechnung steht „crucible result: … HP at the end brought … points“.
+  - `crucible-shop-pick-reason`: Jede Empfehlung steht mit Grund in der Spur.
+  - `crucible-final-heal-in-window`: Überzählige Heilung im Endkampf nennt die Restzeit.
+  - Widerlegt wäre P6, wenn ein letzter Laden mit freien Ausrüstungsplätzen, genug Marken und einem Teil im Angebot den
+    Lauf mit neun Teilen enden lässt („crucible gear held“ vor `XBMResult`).
+- *Prüfgrad:* Spur und Mitschnitte vollständig ausgewertet; Code statisch; Compile; Prüfskripte. Die Wirkung im Spiel
+  steht aus (Vorhersagen).
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

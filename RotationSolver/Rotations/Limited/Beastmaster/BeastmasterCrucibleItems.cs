@@ -569,7 +569,8 @@ public partial class BeastmasterRotation
 			}
 		}
 
-		// A664: healing no fight ahead needs - everything in the final fight -, the largest piece that does not overheal.
+		// A664: healing no fight ahead needs - everything in the final fight, in the window before its end (A1011) -, the
+		// largest piece that does not overheal.
 		// A1009: also while only "Sammelleidenschaft" keeps the items, when the next spoils will not fit - the bonus comes back
 		// with ten held, and the spoils fill the slot again.
 		var roomOnly = keepNoItem && !NoItemBonusAtStake && !finalFight && SlotsShortForSpoils(crucible, out _, out _);
@@ -692,10 +693,10 @@ public partial class BeastmasterRotation
 			}
 		}
 
-		// 8: a serum, else the Beast Remedy Kit, against the fight's dangerous statuses.
-		if (slot < 0 && InCombat && CrucibleBoard.Ailments.Count > 0)
+		// 8: a serum against a status the fight inflicts, else the Beast Remedy Kit against its dangerous statuses (A1011).
+		if (slot < 0 && InCombat && CrucibleBoard.HarmsOf(CrucibleBoard.Fight).Count > 0)
 		{
-			slot = AgainstAilments(crucible, player, out covers, out why);
+			slot = AgainstAilments(crucible, player, keepNoItem, out covers, out why);
 		}
 
 		// 9: the absorber of the element a cast carries that is announced on him or whose area reaches him.
@@ -924,34 +925,41 @@ public partial class BeastmasterRotation
 		return slot;
 	}
 
-	// 8: the serum that names a dangerous status of the fight not yet covered in it, else the Beast Remedy Kit while no
-	// Auto-remedy stands and a dangerous status is left that it was not seen to leave uncured.
-	private static unsafe int AgainstAilments(InstanceContentCrucibleOfTheUnbroken* crucible, IBattleChara player, out uint covers,
-		out string why)
+	// 8: the serum that names a status of the fight not yet covered in it - every status the shop buys a serum against
+	// (HarmsOf: also those that only cost safety, A1011: Guttler's Thunderbolt paralysed him with the Antiparalysis Soul
+	// Serum held, as Paralysis locks nothing for good) -, else the Beast Remedy Kit while no Auto-remedy stands and a
+	// dangerous status is left that it was not seen to leave uncured.
+	// A status that locks nothing for good (Paralysis) is not worth an item bonus K8 keeps (keepNoItem): the serum goes
+	// against it only once no such bonus is kept.
+	private static unsafe int AgainstAilments(InstanceContentCrucibleOfTheUnbroken* crucible, IBattleChara player, bool keepNoItem,
+		out uint covers, out string why)
 	{
 		covers = 0;
 		why = string.Empty;
-		var uncovered = false;
-		foreach (var ailment in CrucibleBoard.Ailments)
+		foreach (var harm in CrucibleBoard.HarmsOf(CrucibleBoard.Fight))
 		{
-			if (_serumCovers.Contains(ailment))
+			if (_serumCovers.Contains(harm) || (keepNoItem && !(CrucibleBoard.Ailments is ICollection<uint> dangerous && dangerous.Contains(harm))))
 			{
 				continue;
 			}
 
-			var name = StatusName(ailment);
+			var name = StatusName(harm);
 			for (var slot = 0; slot < crucible->Inventory.Length; slot++)
 			{
 				if (TryItem(crucible, slot, CrucibleItemKind.ResistAilment, out var serum) && serum.Status.Length > 0
 					&& name.Contains(serum.Status, StringComparison.OrdinalIgnoreCase))
 				{
-					covers = ailment;
+					covers = harm;
 					why = $"against {name} in this fight";
 					return slot;
 				}
 			}
+		}
 
-			uncovered |= !_notCuredByRemedy.Contains(ailment);
+		var uncovered = false;
+		foreach (var ailment in CrucibleBoard.Ailments)
+		{
+			uncovered |= !_serumCovers.Contains(ailment) && !_notCuredByRemedy.Contains(ailment);
 		}
 
 		if (!uncovered || PlayerHasStatusNamed(player, "Auto-remedy"))
@@ -1518,8 +1526,8 @@ public partial class BeastmasterRotation
 
 	// A664: healing no fight ahead needs - what the healing items held heal beyond the heaviest sum of the fights ahead up
 	// to the final one (each with its learned load, else the heaviest measured) and what the player misses now; in the final
-	// fight all of it. Of that, the largest item that does not overheal him; just before the final fight ends, the smallest
-	// that brings him to full (A695).
+	// fight all of it, once it ends within a GCD for each healing item held (A1011). Of that, the largest item that does
+	// not overheal him; just before the final fight ends, the smallest that brings him to full (A695).
 	private static unsafe int SpareHeal(InstanceContentCrucibleOfTheUnbroken* crucible, IBattleChara player, bool finalFight,
 		bool roomOnly, out string why)
 	{
@@ -1575,6 +1583,13 @@ public partial class BeastmasterRotation
 				return full;
 			}
 		}
+		else if (finalFight)
+		{
+			// A1011 (P5): before that window the spare healing waits - the HP at the end count, and a potion drunk early
+			// lifts HP the familiars' healing then overheals (05.12.2026, run 2: drunk 2 s into the fight, ended at 78 %).
+			// Below his potion line rule 1 heals as before.
+			return -1;
+		}
 
 		var spare = roomOnly ? 0f : held;
 		if (!finalFight && !roomOnly)
@@ -1605,7 +1620,8 @@ public partial class BeastmasterRotation
 		if (best >= 0)
 		{
 			why = finalFight
-				? $"in the final fight, it heals {value:P0} of the {missing:P0} you miss - nothing is worth anything after it"
+				? $"the final fight ends in {DataCenter.PackTimeToKill:F1} s, it heals {value:P0} of the {missing:P0} you miss - "
+					+ "nothing is worth anything after it"
 				: $"it heals {value:P0} of the {missing:P0} you miss, from {spare:P0} healing no fight ahead needs";
 			return best;
 		}

@@ -523,11 +523,17 @@ internal static class CrucibleBoard
 		/// <summary>"Unversehrte Bestien" (Selfless): every familiar at 100 % HP.</summary>
 		Selfless = 8,
 
+		/// <summary>"Wettrüsten" (Walking Armory): the board ended with at least ten pieces of beast gear (A1011).</summary>
+		WalkingArmory = 14,
+
 		/// <summary>"Sparsamkeit" (Economic Ethos): no crucible item used.</summary>
 		EconomicEthos = 15,
 
 		/// <summary>"Sammelleidenschaft" (Habitual Hoarder): ten crucible items held.</summary>
 		HabitualHoarder = 16,
+
+		/// <summary>"Geizhals" (Coin Clutcher): no territory token spent (A1011: what the last shop's points weigh against).</summary>
+		CoinClutcher = 19,
 
 		/// <summary>"Talerregen" (Rolling in Riches): at least 2,000 territory tokens held (A829).</summary>
 		RollingInRiches = 20,
@@ -1639,6 +1645,68 @@ internal static class CrucibleBoard
 		{
 			DefenseTrace.Line($"crucible result: true ranks learned - {string.Join(", ", learned)}");
 			_ = OtherConfiguration.SaveCrucibleFamiliarRank();
+		}
+	}
+
+	/// <summary>
+	/// A1011 (concept 21, P7): keeps what a board's result window gave for the player's HP at the end - the HP and the points
+	/// they brought, one entry per board and HP - and writes it to the trace. The points rise in a line with the HP; the sheet
+	/// names no factor.
+	/// </summary>
+	internal static void RecordHpPoints(uint board, uint hp, uint points)
+	{
+		if (board == 0 || hp == 0 || hp > ushort.MaxValue || board > ushort.MaxValue || points > int.MaxValue)
+		{
+			return;
+		}
+
+		lock (OtherConfiguration.CrucibleHpPointsGate)
+		{
+			OtherConfiguration.CrucibleHpPoints[(board << 16) | hp] = (int)points;
+			_hpPointsSlope = (0, -1, null);
+		}
+
+		DefenseTrace.Line($"crucible result: {hp} HP at the end brought {points} points on board {board}"
+			+ (HpPointsPerHp(board) is { } slope ? $" - {slope:0.000} points a HP over the results kept" : " - one result, no slope yet"));
+		_ = OtherConfiguration.SaveCrucibleHpPoints();
+	}
+
+	private static (uint Board, int Count, float? Slope) _hpPointsSlope = (0, -1, null);
+
+	/// <summary>
+	/// A1011 (concept 21, P7): the points one more HP at the end brings on <paramref name="board"/> - the slope of the line
+	/// through the results kept for it (least squares); null before two results with different HP.
+	/// </summary>
+	internal static float? HpPointsPerHp(uint board)
+	{
+		lock (OtherConfiguration.CrucibleHpPointsGate)
+		{
+			var store = OtherConfiguration.CrucibleHpPoints;
+			if (_hpPointsSlope.Board == board && _hpPointsSlope.Count == store.Count)
+			{
+				return _hpPointsSlope.Slope;
+			}
+
+			double n = 0, sx = 0, sy = 0, sxx = 0, sxy = 0;
+			foreach (var (key, points) in store)
+			{
+				if (key >> 16 != board)
+				{
+					continue;
+				}
+
+				double hp = key & 0xFFFF;
+				n++;
+				sx += hp;
+				sy += points;
+				sxx += hp * hp;
+				sxy += hp * points;
+			}
+
+			var spread = (n * sxx) - (sx * sx);
+			float? slope = n >= 2 && spread > 0 ? (float)(((n * sxy) - (sx * sy)) / spread) : null;
+			_hpPointsSlope = (board, store.Count, slope is > 0f ? slope : null);
+			return _hpPointsSlope.Slope;
 		}
 	}
 

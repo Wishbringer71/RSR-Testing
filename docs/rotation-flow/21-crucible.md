@@ -673,7 +673,8 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
     (`KeepsNoItemBonus` – ein Gegenstandsbonus steht auf dem Spiel, und der Weg ist ohne sie getragen), nur den Teil, der
     dich unter deine Trankschwelle („Use HP potions below this HP") brächte – über ihr nimmt K8 sie dann nicht. Sonst –
     Bonus verwirkt, Weg nicht getragen oder ungemessen – nimmt K8 Schutz gegen jeden angekündigten Treffer (er zählt voll)
-    und trinkt im Endkampf jede Heilung, die nicht überheilt (A664; sie zählt bis zum ganzen Bedarf des Wegs).
+    und trinkt im Endkampf jede Heilung, die nicht überheilt, im Fenster vor seinem Ende (A664, A1011; sie zählt bis zum
+    ganzen Bedarf des Wegs).
     Rauchbomben setzt der Weg ein, nur wo der Kampfweg unsicher ist – sie zählen den Teil des Netto-Bedarfs des Wegs
     (`CarriesToFinal`, A709), der über deine LP, die gehaltene und schon gewählte Heilung und die Kämpfe hinausgeht, die
     gehaltene Bomben schon ersparen; ist ein Kampf ungemessen, nach dem rohen Bedarf mit der schwersten Last (der Weg
@@ -2255,8 +2256,11 @@ on a pack once a fight, all of them in the final fight (Crucible only)".
     kosten können – die Summe auf dem schwersten Weg bis einschließlich Endkampf, jeder Kampf mit seiner Last je Kampf
     (K10 Campsite), ein ungelernter so schwer wie dein schwerster gemessener, dazu was dir jetzt fehlt –, ist der Rest
     übrig. Davon geht im Kampf der größte Heilgegenstand, der dich nicht überheilt (dir fehlt mindestens, was er heilt),
-    auch über deiner Trank-Linie. Im Endkampf ist alles übrig. Grund: Ein Trank heilt früh, was er spät heilt, solange er
-    nicht überheilt; früh hält er dich höher gegen den nächsten großen Treffer, und nach dem Endkampf ist er nichts mehr.
+    auch über deiner Trank-Linie. Grund: Ein Trank heilt früh, was er spät heilt, solange er nicht überheilt; früh hält er
+    dich höher gegen den nächsten großen Treffer. Im Endkampf ist alles übrig, geht aber erst im Fenster vor seinem Ende
+    (ein GCD je gehaltenem Heilgegenstand, A908): Dort zählen die LP am Ende, und ein früh getrunkener Trank hebt die LP, die
+    die Heilung der Begleiter danach überheilt (A1011, P5; 05.12.2026, Lauf 2: 2 s nach Beginn getrunken, Ende bei 78 %).
+    Unter der Trank-Linie heilt Regel 1 auch im Endkampf sofort.
   - *Schaden dorthin, wo er am meisten bringt (zu 13):* Jeder Schadensgegenstand hat in jedem Kampf einen Wert –
     Potenz mal der Summe über die getroffenen Gegner aus eins plus Schwächezuschlag. Im laufenden Kampf zählt, wen er jetzt
     trifft; in einem anstehenden Kampf (`CrucibleRoute.BattlesAhead`, der Endkampf eingeschlossen) jede Gegnerart, die
@@ -2612,6 +2616,119 @@ on a pack once a fight, all of them in the final fight (Crucible only)".
     - *Verkaufen statt Halten:* Ein Stück ohne Nutzen könnte ein Kampf später doch brauchen (ein schwererer Kampf als je
       gemessen). Nicht widerlegt, Preis benannt: Die Skala rechnet mit dem schwersten gemessenen Kampf, und verkauft wird
       nur, was der Zufluss ohnehin verdrängt; ohne Verkauf fiele es beim Abwurf weg, ohne Marken.
+- *Zwei Läufe auf Brett 3 am 05.12.2026 abends (A1011; Build b08d98914, mit A1009).* *Anlass:* seine Fragen,
+  warum die Kämpfe schlechter liefen und der Score geringer war, warum welche Gegenstände gewählt, gekauft, nicht
+  verkauft und bis zum Ende nicht benutzt wurden; „wofür waren die immunitätstränke am ende gedacht?“; „wurden die
+  tränke für den endboss von brett 3 benötigt? falls nicht, warum hatte ich sie dann bei dem kampf noch im inventar?“;
+  sein Hinweis: „ich habe den opferring verkauft, weil du es anscheinend nicht konntest und weil du ein anderes item
+  kaufen wolltest“.
+  - *Kämpfe:* nicht schlechter. Gleicher Weg (Kämpfe 14, 15, 16, 18, 19, Endkampf 21):
+    - Gesamtdauer 531 s und 659 s am 05.12. gegen 655 s und 712 s am 03.12.
+    - Tiefste eigene LP je Kampf (ACT) 43 bis 89 % am 05.12. gegen 39 bis 80 % am 03.12.
+  - *Score:* Die Abrechnung (`XBMResult`) gibt 8.350 Grundpunkte für Brett 3 (5.000 Abschluss, 3 × 250, 2 × 800,
+    1.000). Dazu kommen Punkte für die eigenen LP am Ende, absolut (Wert 11 sind die LP, Wert 12 die Punkte, 0,238 Punkte
+    je LP über alle acht vollständigen Abrechnungen auf Brett 3 in seinen Spuren), und die Boni (Wert 13). Gesamt (Wert 68): 11.295 und 12.287 am
+    05.12. gegen 13.241 und 13.379 am 03.12.
+    - *LP am Ende:* 6.073 und 6.039 gegen 8.996 und 8.525, also rund −590 Punkte.
+      - Lauf 1 endete voll bei 6.073 Höchst-LP: Keine Ausrüstung hob die LP (Schutzring +7 %).
+      - Lauf 2 hatte 8.119 Höchst-LP, endete aber bei 78 %. Kein Heilgegenstand war für die Endfüllung (A695) übrig;
+        unbenutzt blieben zwei Seren.
+    - *Lauf 1, Boni:*
+      - Schlaflose Nächte (−1.000): RSRs Weg empfahl an Zug 9 die Campsite, weil links „nach dem Endkampf ~−44 %“
+        drohte. Die Rechnung kannte den Laden vor dem Endkampf nicht (1.676 Marken; er kaufte dann Heilung bis 197 %
+        gegen 105 % Bedarf).
+      - Wettrüsten (−500): neun Ausrüstungsteile; 169 Marken blieben, das billigste Teil kostete 322, nachdem Bestien-Pulver
+        III für 560 gekauft war, das unbenutzt blieb.
+    - *Lauf 2, Boni:*
+      - Keine Verluste → Minimale Verluste III (−250): Drakon fiel in Kampf 19 durch das schlurfende Ebenbild.
+      - Unversehrter Bändiger (−250): LP am Ende nicht voll.
+  - *Seren:*
+    - *Antiparalyse-Serum II* (Lauf 2, letzter Laden): gedacht gegen Guttler. Seine Aktion Thunderbolt („Donnerkeil“)
+      gibt Paralyse (`XBMBattleDetailAction`), und um 19:55:10 lag Paralyse 3 s auf ihm. K8 nahm das Serum nicht: K8
+      setzt Seren nur gegen Zustände, die Aktionen oder Steuerung sperren oder töten (`CrucibleBoard.Ailments`). Paralyse
+      sperrt laut Blatt nichts fest („sometimes preventing“). Der Laden kauft Seren nach einer weiteren Liste
+      (`HarmsOf`: auch Zustände, die die Sicherheit kosten). Kauf und Einsatz folgen verschiedenen Regeln.
+    - *Antiversteinerungs-Serum II* (beide Läufe, aus der Beute von Kampf 15): Versteinerung gibt nur das
+      Catoblepas-Ebenbild (Kampf 17, False Demon Eye). Kampf 17 lag in keinem Lauf auf dem Weg. RSR schützte das Serum als
+      „Schutz gegen einen Zustand des Bretts“ vor Verkauf und Tausch, weil Laden, Tausch und Verkauf die Zustände aller
+      Kämpfe des Bretts lasen, nicht der anstehenden.
+  - *Opferring und Kraftschild (Lauf 2):*
+    - Der letzte Laden empfahl den Kraftschild (411 Marken) als Tausch bei zehn Ausrüstungsteilen.
+    - „Buy“ klickte die Zeile, das Spiel fragte nach einem Abwurf, und er verkaufte den Opferring (35 Marken). Welches
+      Stück RSR zum Verkauf nannte, steht nicht in der Spur: Sie führte nur die Namen der Liste.
+    - Der Kraftschild senkt die magische Verwundbarkeit um 10 % wie der schon getragene Verhexte Hut, für einen Kampf.
+  - *Bestien-Pulver III (Lauf 1, 560 Marken):* Der letzte Laden kaufte Heilung bis zum ganzen Bedarf des Endkampfs,
+    ohne die LP davor abzuziehen (A664: K8 trinkt im Endkampf jede Heilung, die nicht überheilt). Er endete voll, das
+    Pulver blieb.
+  - *Grimoire der Unantastbarkeit (Lauf 2):* RSR riet zum Verkauf („bringt nichts auf dem Weg“). Im Endkampf setzte K8
+    es gegen einen Angreifer ein. Die Bewertung ist für Schutzgegenstände zu niedrig; Ursache unbelegt.
+  - *Zufluss der Beute (A1009):*
+    - Erwartet 7,5 Gegenstände nach zwei gezählten Fenstern (Lauf 1) und 5,6 nach sieben (Lauf 2); gekommen sind 3 und 1.
+    - Ursachen: Gegenstände, die RSR sofort verbraucht (Händler- und Diebesauge, Sand der Zeit, Reraiser), zählten als
+      Platzbedarf; dazu wenige Fenster.
+    - Folge: Der erste Laden kaufte keine Verbrauchsgegenstände, der letzte gab danach alles auf einmal aus.
+  - *Was gilt (Behebung):*
+    1. Laden, Tausch, Verkauf und Wert der Gegenstände lesen die Zustände der Kämpfe, die auf dem Weg noch erreichbar
+       sind (`CrucibleRoute.BattlesAhead`, Zufallsfelder eingeschlossen). Ist der Weg ungelesen, gelten wie bisher alle
+       Kämpfe des Bretts.
+    2. K8 setzt ein Serum gegen jeden Zustand ein, den der laufende Kampf laut Blatt gibt und gegen den der Laden es
+       kaufen würde (`HarmsOf`), nicht nur gegen sperrende oder tödliche.
+    3. Der Zufluss zählt nur Gegenstände, die einen Platz halten. Augen, Sand der Zeit und Reraiser verbraucht K8 beim
+       Nehmen, wenn ihr Status nicht schon steht.
+    4. „Buy“ hält vor einem Tausch an, solange kein Platz der Art frei ist. Der Status nennt das Stück, das zuerst zu
+       verkaufen ist. Jede Empfehlung des Ladens steht mit ihrem Grund in der Spur.
+  - *Alle Brettläufe in seinen Mitschnitten (11.11. bis 05.12.2026, A1011):*
+    - Umfang: 19 ACT-Mitschnitte, 46 Läufe (Brett 1: 15, Brett 2: 21, Brett 3: 10), 223 Kämpfe; Abrechnungen in den
+      Spuren: 39 (darunter zwei verlorene Läufe: 21.11. 13:43 auf Brett 3, 28.11. 02:01 auf Brett 2).
+    - *Die LP am Ende zählen auf jedem Brett gleich viel:* Die Punkte steigen linear mit den absoluten LP des Spielers
+      (Brett 1: 1,04 je LP, Brett 2: 0,60, Brett 3: 0,238; je zwei Abrechnungen eines Bretts mit verschiedenen LP, auf
+      Brett 3 alle acht auf einer Geraden). Auf Brett 3 bringt jeder Prozentpunkt maximaler LP aus Ausrüstung am Ende bei
+      vollen LP rund 13 Punkte (0,238 × rund 5.570 LP ohne Ausrüstung am 05.12.): Genji-Rüstung (+30 %) rund 400,
+      Meisterschild (+35 %) rund 465; am 05.12. trug Lauf 1 +9 %, die Läufe vom 03.12. +67 % und +48 %. Die Steigung nennt kein Blatt (`XBMContent` führt nur die
+      Bonuspunkte); RSR lernt sie aus der Abrechnung (Werte 11 und 12, je Brett).
+    - *Boni (`XBMContent.BonusPoints`):* Wettrüsten (mindestens zehn Ausrüstungsteile) 0 auf Brett 1, 500 auf Brett 2 und
+      3; Schlaflose Nächte 1.000; Heilfasten 750; Unversehrter Bändiger 250; Keine Verluste 1.000 gegen 750 für eine
+      gefallene Bestie. Die zehn Ausrüstungsplätze (`XBMContentsMainHUD`, zehn Plätze) sind genau die zehn Teile des
+      Bonus.
+    - *Kämpfe:* Am schnellsten waren auf Brett 3 die Läufe vom 05.12. (Kavalier 75 s, Lakhamu 76 s, Sirene 76 s,
+      Guttler 123 s; Mediane 121, 113, 140 und 173 s). Synergien der schnellsten Kämpfe:
+      - Zwei Begleiter mit hohem Anteil am Schaden: Riesenwurm 22 % und Behemoth 21 % gegen den Kavalier (75 s);
+        Kolibri 26 % gegen den Pisco-Dämon (61 s); Kapgeier 26 % gegen den Manticore (61 s).
+      - Adds beim Erscheinen auf einen Schlag: Gegen die Sirene tötete Sternensturm alle vier Ebenbilder 3 s nach ihrem
+        Erscheinen (05.12., Lauf 1); im zweiten Lauf wartete der Feuerzahn auf das kriechende Ebenbild außerhalb seiner
+        12 y und blieb für den Endkampf, die drei schlurfenden Ebenbilder lebten 21 s und töteten den Drakon.
+      - Am langsamsten waren die Läufe vom 11.11. (vor der Wahl nach Gattung und Kampf) und die Kämpfe, in denen der
+        Begleiterschaden unter 10 % lag.
+    - *Begleiter gefallen:* 8 in 223 Kämpfen, alle auf Brett 2 und 3; fünf davon in Kämpfen mit Adds (Montisaurus mit
+      Eiern, Hahn und Henne: drei; Sirene mit den schlurfenden Ebenbildern: zwei).
+  - *Plan (SMART: je Schritt was, woran im Kampf erkennbar, Messung; mit Gegenthese):*
+    - P1 bis P4: die Behebung oben (Zustände der erreichbaren Kämpfe, Seren gegen `HarmsOf`, Zufluss nur mit Platz,
+      „Buy“ vor dem Tausch). Gegenthese zu P2: Ein Serum gegen Paralyse kostet einen Gegenstand für einen Zustand, der nur
+      manchmal sperrt. Widerlegt: Der Laden kauft es genau dafür; liegt es ungenutzt, sind Kauf und Platz verloren.
+    - P5 *Endfüllung im Endkampf:* Heilgegenstände über der Heiltrank-Linie gehen im Endkampf erst im Fenster vor seinem
+      Ende (A908), nicht mehr beim ersten fehlenden Prozent. Grund: Die LP am Ende zählen; ein Trank in der ersten
+      Sekunde (Lauf 2, 19:54:11, 2 s nach Beginn) hebt die LP, die die Heilung der Begleiter danach überheilt, und fehlt am
+      Ende (78 %). Sicherheit: Unter der Linie heilt Regel 1 wie bisher. Gegenthese: Bleibt die Vorhersage der Restzeit
+      aus, bleibt der Trank liegen. Preis benannt: dann fehlen die Punkte für seine Heilung; Messung: „crucible items
+      after fight 21 (final)“ nennt ihn.
+    - P6 *Punktephase im letzten Laden:* Liegt zwischen Laden und Endkampf kein Kampf mehr, wählt der Laden nach den
+      Schritten der Sicherheit Ausrüstung nach Punkten: Wettrüsten, wenn die gehaltenen und gekauften Teile alle
+      Plätze füllen, und je Teil die Punkte seiner maximalen LP (gelernte Steigung × deine maximalen LP × sein Anteil).
+      Trägst du den Weg zum Endkampf schon ohne weitere Käufe (Wegtest K15), wählt der Laden diese Teile nach dem zweiten
+      Leben und der Deckung gegen tödliche Zustände (Schritte 1 und 2) und vor der Skala, sonst mit dem, was danach übrig
+      ist. Erkennbar: Lauf 1 vom 05.12. hätte den Rundschild (322) statt Bestien-Pulver III
+      (560) genommen, zehn Teile, +500. Gegenthese: Ein Teil für Punkte fehlt als Heilung im Endkampf. Widerlegt, wo der
+      Wegtest ohne ihn trägt; sonst kommen die Punkte erst nach der Sicherheit.
+    - P7 *Gelernte Steigung der LP-Punkte:* aus jeder Abrechnung je Brett die LP und ihre Punkte; die Steigung erst ab zwei
+      verschiedenen LP. Ohne sie bewertet P6 nur Wettrüsten.
+  - *Offen (TODO, mit Konzeptstelle):*
+    - Wegtest mit dem Laden vor dem Endkampf (Lauf 1: Campsite für −1.000 Punkte). Gegenthese: Der Laden hat in 38 % der
+      Fälle keine Heilung; die Rast ist die sichere Wahl. Bleibt bis zu einer Messung, wie oft ein Laden vor dem Endkampf
+      Heilung führt.
+    - Bewertung der Schutzgegenstände beim Verkauf.
+    - Drakons Fall in Kampf 19 (Lauf 2): Ein Schadensgegenstand, der auf ein Add außerhalb seiner Reichweite wartet,
+      wiegt den Schaden nicht, den die anwesenden Adds dem Begleiter tun; Regel 7 heilt den Begleiter nie mit dem
+      letzten Heilgegenstand.
 - *Wie:* `InstanceContentCrucibleOfTheUnbroken.UseItem` (FFXIVClientStructs, in Dalamuds Fassung vorhanden) wirkt auf
   das Soft- oder Hard-Ziel. RSR setzt das Soft-Ziel kurz auf dich, deinen Begleiter oder dein Gegnerziel und stellt es
   zurück, wie BeastHelper (be40a1e, Werkzeugquelle, nur gelesen). Die Status liest RSR nach ihrem englischen Namen. Die
