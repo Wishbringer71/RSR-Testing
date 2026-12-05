@@ -84,7 +84,9 @@ internal static class HarmfulCasts
 			HarmfulCast.AidsEnemy => "strengthens or heals an enemy",
 			_ => "lays a harmful status on a member and strengthens or heals an enemy",
 		};
-		DefenseTrace.Line($"learned: {action.Name.ExtractText()} #{action.RowId} of {sourceName} {what} ({shown})"
+		// A1008: a helper's action can carry no name (#44823 of Eald'narche); the line then still names it.
+		var name = action.Name.ExtractText();
+		DefenseTrace.Line($"learned: {(name.Length == 0 ? "unnamed" : name)} #{action.RowId} of {sourceName} {what} ({shown})"
 			+ " - its casts are worth stopping from now on");
 	}
 }

@@ -67,6 +67,14 @@ internal static class DeepDungeonCrowd
 			}
 		}
 
+		// A1008: the landing of RSR's sleep, on whichever enemy it was pressed on - fought or not; measured only on held
+		// sleepers, one a tank or the player targeted stayed unmeasured, and its broken sleep marked nothing (G7).
+		if (_pendingId != 0 && DateTime.Now <= _pendingUntil && Svc.Objects.SearchById(_pendingId) is IBattleChara pressedOn
+			&& pressedOn.IsEnemy())
+		{
+			NoteAsleep(pressedOn);
+		}
+
 		_ = _party.Add(player.GameObjectId);
 		// A992: not what RSR targeted for the sleep itself - before each press it targets the next action's target, and the
 		// chosen enemy counted as fought in the next frame, so the choice flipped every frame -, nor a sleeper of RSR's.
@@ -132,10 +140,10 @@ internal static class DeepDungeonCrowd
 
 	/// <summary>
 	/// <paramref name="enemy"/> sleeps; if a sleep was pressed on it and its sleep is now longer than at the press - a first
-	/// sleep or a renewal -, it landed: traced and no longer pending. Called by the
-	/// list build for each sleeping enemy - the measure of the rule (a refusal is traced by SleepInterruptWatch).
+	/// sleep or a renewal -, it landed: traced and no longer pending. Called once a frame by <see cref="Update"/> for the
+	/// enemy the sleep was pressed on - the measure of the rule (a refusal is traced by SleepInterruptWatch).
 	/// </summary>
-	internal static void NoteAsleep(IBattleChara enemy)
+	private static void NoteAsleep(IBattleChara enemy)
 	{
 		if (enemy.GameObjectId != _pendingId || _pendingId == 0 || enemy.StatusTime(false, StatusID.Sleep) <= _pendingSleepLeft)
 		{

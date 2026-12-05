@@ -346,7 +346,10 @@ namespace RotationSolver.Commands
 
 		private static void SwitchTargetForAction(IAction? action)
 		{
-			if (action is not BaseAction baseAct || baseAct.Target.Target is not IBattleChara target)
+			// A1008 (concept 23, "Das Ziel des Schlafs"): a sleep goes to the game with its own target id; targeting the sleeper
+			// made the auto-attack wake it 0.27 s after it landed (his log of 30.11.2026).
+			if (action is not BaseAction baseAct || baseAct.Target.Target is not IBattleChara target
+				|| SleepInterruptWatch.IsSleepAction(baseAct.ID))
 			{
 				return;
 			}

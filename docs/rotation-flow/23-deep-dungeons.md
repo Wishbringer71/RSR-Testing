@@ -327,15 +327,18 @@ und FATEs „gut, wenn alle Gegner in der Nähe schnell zusammen kommen".
   wurde – von ihr oder von ihm –, bis sein Status erscheinen konnte (Wirkzeit plus ein GCD), damit der nächste GCD ihn
   nicht ein zweites Mal wählt. Ab dem Drücken, nicht ab der Wahl: sonst wählte der nächste Frame vor dem Drücken einen
   anderen Gegner.
-- *Das Ziel des Schlafs (A992):* RSR visiert vor jedem Druck das Ziel der nächsten Aktion an (`SwitchTargetForAction`, in
-  jedem Bild ohne Animationssperre, auch wenn der Druck noch nicht geht). Ist die nächste Aktion der Schlaf, wird der
-  gewählte Gegner so zum Ziel des Spielers, zählt im nächsten Bild als bekämpft und fällt aus der Wahl; der andere
-  wird gewählt, und das Ziel springt zurück. Am 29.11.2026 (Pilgers Pfad, 10:59:11) wechselte die Wahl so in jedem Bild
-  zwischen zwei Gegnern, 353 Wahlen gegen 24 begonnene Schlummer, und einmal weckte der eigene Auto-Angriff den
-  Schläfer nach 1,0 s, weil er Ziel geblieben war. Seitdem zählt als Ziel des Spielers nicht, was die Regel zuletzt für
-  den Schlaf wählte, und kein Gegner, auf dem ein Schlaf von RSR landete und noch läuft. Der Schläfer verlässt so die
-  Liste der Ziele, und die nächste Aktion visiert einen wachen Gegner an. *Preis:* Visiert er von Hand genau den
-  Gegner an, den die Regel gewählt hat, zählt er dafür nicht als bekämpft.
+- *Das Ziel des Schlafs (A992, A1008):* Ein Schlaf macht seinen Gegner nicht zum Ziel des Spielers. RSR visiert sonst vor
+  jedem Druck das Ziel der nächsten Aktion an (`SwitchTargetForAction`); für einen Schlaf (`SleepInterruptWatch.IsSleepAction`)
+  lässt es das Ziel, wo es ist. *Grund am Mitschnitt:* Am 30.11.2026 (Pilgers Pfad, Build c0f197cfa, Weißmagier) landeten
+  4 Schlummer; zwei weckte sein eigener Auto-Angriff 0,27 s nach der Landung (20:43:58 Geläuterte Zwietracht, 20:44:07
+  Wallfahrt-Amemet), weil der Schläfer durch das Anvisieren sein Ziel geworden war. Keiner der vier hielt länger als
+  1,7 s; 10 begonnene Schlummer kosteten 10 GCDs ohne Wirkung. Der Auto-Angriff geht auf das Ziel des Spielers, nicht auf
+  das der nächsten Aktion; A992 hatte nur die Wahl gegen das Anvisieren geschützt (`_ruleAim`), nicht den Schläfer gegen
+  den Auto-Angriff. *Wirkung jetzt:* Der Schlaf geht mit seiner eigenen Ziel-Id ans Spiel; Auto-Angriff und nächste
+  Aktion bleiben beim wachen Ziel. Das gilt auch für den Schlaf, der ein gegnerisches Wirken stoppt (Konzept 08), weil
+  derselbe Auto-Angriff jeden Schläfer weckt. *Preis:* Das Ziel des Spielers zeigt nicht, wen RSR gerade einschläfert;
+  die Spur nennt es („sleep chosen for …“). Der Schutz aus A992 (`_ruleAim`) bleibt: Visiert er den Gewählten von Hand an,
+  zählt der dafür nicht als bekämpft.
 - *Selbstkontrolle des Schlafs (G7, A991, A994):* *Befund (seine Meldung und sein Lauf vom 29.11.2026, Pilgers Pfad,
   Stockwerke 71 bis 90, Weißmagier in einer Gruppe mit einem Krieger als Tank):* In 75 Minuten begann er Schlummer 24-mal
   und wirkte ihn 16-mal; acht Schlafe landeten (ACT, Status 03 „Schlaf"). Sieben davon hielten 0 bis 3 s, einer 30 s.
@@ -353,7 +356,11 @@ und FATEs „gut, wenn alle Gegner in der Nähe schnell zusammen kommen".
     Tank mit Flächen dieselben Gegner wieder trifft. *Am Mitschnitt:* Von den 24 begonnenen Schlummer lagen 16 auf einem
     Gegner, den ein Mitspieler höchstens 2,3 s vorher getroffen hatte; der Schlaf, der 30 s hielt, nicht (2,7 s).
   - *Nach dem Schlaf (sein Vorschlag):* Endet ein Schlaf von RSR, bevor sein Zähler ablief, gilt der Gegner bis
-    Kampfende als gewollt bekämpft und wird nicht erneut eingeschläfert. Gleich, wer ihn weckte. *Am Mitschnitt:* vier
+    Kampfende als gewollt bekämpft und wird nicht erneut eingeschläfert. Gleich, wer ihn weckte. Die Landung misst RSR
+    an jedem Gegner, auf den es einen Schlaf drückte, gleich ob er bekämpft ist (A1008): Bis dahin maß es sie nur an
+    gehaltenen Schläfern, und ein Schläfer, den ein Tank anvisierte oder der Spieler, galt als bekämpft, blieb ungemessen
+    und damit ohne diese Markierung. Am 30.11.2026 stand deshalb keine Zeile „sleep landed“ und keine „sleep broken“ in der
+    Spur, obwohl vier Schlafe landeten und brachen. *Am Mitschnitt:* vier
     der 24 Schlummer gingen auf einen Gegner, dessen Schlaf schon einmal gebrochen war (Eiercreme einmal, Huldu dreimal).
   - Beides gilt je Gegner. Andere Gegner bleiben schlafbar, etwa ein Zauberer, der aus der Ferne den Heiler angreift und
     den keine Fläche des Tanks erreicht.

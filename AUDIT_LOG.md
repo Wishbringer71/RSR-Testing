@@ -29396,6 +29396,78 @@ verhindert den zweiten.
 - *Auftragsende:* Upstream unverändert. Quellen: cactbot db337a7bf → 9cbe9dd22 ordnet nur dem Diadem die Zone 939 zu
   (Sammelgebiet, ohne Belang für RSR) und ist eingetragen; sonst kein neuer Stand.
 
+### A1008 · Upload 05.12.2026: Spur 29.11. bis 03.12., sechs Mitschnitte; Schlaf im Gewölbe weckte sich selbst (05.12.2026)
+
+- *Inhalt:*
+  - `RotationSolver.7z`: `DefenseTrace.log` mit 38,7 MB und gelernte Tabellen.
+  - Sechs ACT-Mitschnitte: 29.11. (zweimal; den ersten wertete A993 schon aus), 30.11., 01.12., 02.12., 03.12.
+  - Neue Spielsitzungen mit ihren Builds:
+    - 29.11. nachmittags (9e353a3c7);
+    - 30.11. und 02.12. (c0f197cfa);
+    - 03.12. (46f6a67ea, mit A995, A996 und A1003).
+  - Gespielt: Weißmagier, Beschwörer, Rotmagier, Blaumagier, Beastmaster im Crucible, Paladin, Schnitter, Barde, Dragoon;
+    Inhalte: Pilgers Pfad, Titan Extrem, Shinryu Unreal, Arkadion, Allianz- und Varianteninhalte.
+  - Umfang: 6 von 6 Mitschnitten auf Tode seiner Figur und Tode in der Gruppe; die neuen Sitzungen der Spur auf
+    Zeilenarten, Ausnahmen und Schlaf; 54 Tabellen gegen den Upload vom 29.11. gezählt.
+- *Tode seiner Figur, alle durch Mechaniken, keine Heil- oder Abwehrfrage:*
+  - Titan Extrem, 30.11., fünf Tode: Granitgefängnis und Bomber.
+  - Pilgers Pfad 81–90, 30.11. 21:41: „Gebläse“ des Gerufenen Hunbaba mit 411 % der maximalen LP.
+  - Shinryu Unreal, 02.12. 18:49: „Todesurteil“ des Hakkinryu.
+- *Befund: Schlaf in den Tiefen Gewölben weckte sich selbst*, behoben unten. Am Mitschnitt vom 30.11. (Build c0f197cfa,
+  Weißmagier) begann er 10 Schlummer, 5 brachen ab, 4 landeten (ACT Status 03 „Schlaf“).
+  - Kein Schlaf hielt länger als 1,7 s: Zweimal weckte ihn sein eigener Auto-Angriff 0,27 s nach der Landung, einmal
+    Afflatus Misery, einmal Blendka.
+  - Am Mitschnitt vom 29.11. vormittags (A993) hielt von 8 Schlafen einer 30 s.
+  - Die Spur hat keine Zeile „sleep landed“ und keine „sleep broken“; die Vorhersage `deep-dungeon-sleep-lands` (A992)
+    schlug fehl.
+  - *Ursachen am Code:*
+    - (1) `SwitchTargetForAction` visiert das Ziel jeder gegnerischen Aktion an, auch das eines Schlafs. Danach geht der
+      Auto-Angriff auf den Schläfer. A992 schützte nur die Wahl gegen das Anvisieren, nicht den Schläfer gegen den
+      Auto-Angriff.
+    - (2) Die Landung maß `NoteAsleep` nur an gehaltenen Schläfern (`IsHeldAsleep`, nicht bekämpft). Ein Schläfer, den
+      ein Tank oder er anvisierte, blieb ungemessen. Damit blieb auch die Markierung nach einem gebrochenen Schlaf aus
+      (G7, A994), die genau diesen Fall abfangen sollte.
+  - *Behoben:*
+    - `SwitchTargetForAction` lässt das Ziel bei einem Schlaf (`SleepInterruptWatch.IsSleepAction`), weil der Schlaf mit
+      seiner eigenen Ziel-Id ans Spiel geht (`UseAction`).
+    - `DeepDungeonCrowd.Update` misst die Landung je Bild an dem Gegner, auf den der Schlaf gedrückt wurde, innerhalb
+      seiner Wartezeit, gleich ob bekämpft. Der Aufruf in `TargetUpdater` ist entfernt.
+    - Konzept 23, „Das Ziel des Schlafs“ und „Nach dem Schlaf“; Konzept 08, „Ein gegnerisches Wirken stoppen“.
+    - *Klasse:* Der Zielwechsel weckte jeden Schlaf, auch den gegen ein gegnerisches Wirken außerhalb der Gewölbe. Die
+      Behebung sitzt im gemeinsamen Pfad.
+  - *Falsifikation:*
+    - Kein Defekt? Widerlegt am Mitschnitt: Auto-Angriff auf den Schläfer 0,27 s nach der Landung.
+    - Option falsch? Der Auto-Angriff bleibt beim alten Ziel; wählte der Spieler den Schläfer von Hand, weckt er ihn
+      weiter, wie gewollt.
+    - Ausgeliefert, und nichts ändert sich? Möglich, wo die Gruppe den Schläfer trifft: Dann greift jetzt G7 und schläfert
+      ihn im Kampf nicht erneut ein.
+- *Befund A995:* In 30.11., 02.12. und 03.12. lernte die Regel 44 schädliche Wirken. Gestoppt wurde in diesen Sitzungen
+  keins: Gespielt wurden vor allem Bosse und Crucible-Gegner, und das Gebrüll der Amemet (2,7 s) ist kürzer als ein
+  Sanctga ab dem Erkennen. Eine Lernzeile hatte einen leeren Aktionsnamen (#44823); die Zeile nennt jetzt „unnamed“.
+- *Übriges:*
+  - Ausnahme `UnauthorizedAccessException` in `OtherConfiguration.WriteFile` dreimal in zwei Wochen. Der erste Fehlversuch
+    ist abgefangen und wird wiederholt (A846).
+  - Die Zeilen „dynamic rotation: … refused by the game without a reason“ (1.155 bis 1.550 je Sitzung) und „request
+    without an answer“ sind eingeordnet wie in A957 und A989.
+  - Todeszähler: dreimal bewegt, zweimal geheilt.
+  - Tabellen gewachsen, wo gespielt wurde: Flächen 446 → 464, Tankbuster 141 → 151, Crucible-Begleiter 340 → 544.
+    Neu: `HarmfulEnemyCasts.json` mit 44 Einträgen; schlafresistente Arten 28 → 29.
+- *Vorhersagen (`evaluate_predictions.py`, 05.12.2026):*
+  - Beobachtet: unter anderem `death-counter-move-outcome`, `positional-move-arrives`, `area-display-connected`,
+    `move-forecast-no-date-overflow`, `harmful-cast-learned-line-form` (c0f197cfa).
+  - Widerlegt:
+    - `deep-dungeon-sleep-lands`: der Befund oben.
+    - `harmful-cast-learned-line-form` (46f6a67ea): leerer Name.
+    - `harmful-cast-then-stopped`: Die Vorhersage ist zu weit gefasst, sie verlangt nach jedem Lernen einen Stopp, auch
+      ohne einen Job, der stoppen kann. Sie bleibt stehen, das Urteil hier.
+    - `bst-axe-waits-for-tp`, `bst-horn-waits-for-lock`, `bst-chain-carried`: wie in A973 und A989 eingeordnet.
+  - Offen, weil der Inhalt nicht gespielt wurde: `melee-stun-stop-not-interruptible` (A996), `death-counter-mode-*`
+    (A1003). `facing-hold-*` (A1007) ist ungebunden, der Build lag nicht vor.
+- *Vorhersage zur Behebung:* `deep-dungeon-sleep-lands` (A992) gilt weiter. Am ACT-Mitschnitt trifft binnen 1 s nach
+  „Schlaf“ (Status 03) kein Auto-Angriff des Spielers den Schläfer.
+- *Prüfgrad:* Mitschnitte und Spur ausgewertet, Ursache am Code, Compile, `run_ci_checks.py` (69 Schritte, 0 Fehler).
+  Die Behebung ist im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

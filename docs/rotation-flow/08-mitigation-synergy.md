@@ -1566,7 +1566,9 @@ enemy's cast with the job's stun or a sleep (experimental)", ab Werk an. Jeder V
 **Im Kampf:** Ein Angriff eines Gegners, der kein Boss ist, bricht ab, bevor er landet. Der Weißmagier wirkt dafür
 Sanctga statt eines Schlafs, betäubt damit jeden Gegner im Umkreis und macht dabei Schaden; die anderen kostet es
 einen GCD ohne Schaden. Gegen Gegnerarten, die widerstanden haben, und Aktionen, die trotz rechtzeitigem Schlaf
-losgingen, versucht RSR keinen Schlaf mehr, auch nicht nach einem Neustart; Sanctga betäubt sie weiter.
+losgingen, versucht RSR keinen Schlaf mehr, auch nicht nach einem Neustart; Sanctga betäubt sie weiter. Der
+eingeschläferte Gegner wird nicht dein Ziel (A1008, Konzept 23, „Das Ziel des Schlafs“): Dein Auto-Angriff bleibt beim
+wachen Ziel und weckt den Schläfer nicht.
 
 ### Was seine Protokolle zeigen
 
