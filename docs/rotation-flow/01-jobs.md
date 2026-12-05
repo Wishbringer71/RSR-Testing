@@ -677,7 +677,8 @@ Abklingzeiten aus dem Blatt (xivapi v2, 20.11.2026).
     eine lokale Variable nicht las (A944).
 - *Offen:* Apokalypsis (34581), ein Kanal für 140 Schaden über Zeit in einer Linie, 10 s, 120 s Abklingzeit, teilt sie
   mit Sterblichkeit (die RSR nutzt). Ob er sich gegen vier GCDs lohnt, hängt an seinem Tickabstand, den weder Text noch
-  Blatt nennen (weiß nicht); RSR drückt ihn nicht, hält ihn aber, wenn der Spieler ihn drückt (Konzept 14). Warten auf einen Mitschnitt: TODO,
+  Blatt nennen (weiß nicht; der Simulator XIV in the Shell, 573e6ac, rechnet 140 je Sekunde, eine Werkzeugquelle,
+  am Spiel unbelegt, A1005); RSR drückt ihn nicht, hält ihn aber, wenn der Spieler ihn drückt (Konzept 14). Warten auf einen Mitschnitt: TODO,
   „Blaumagier: Apokalypsis“.
 
 **Matschkuchen und Reinemachen: Erhaltung des Tanks aus dem Rudel** (Befund 20.11.2026, A942)

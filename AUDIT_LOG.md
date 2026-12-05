@@ -29248,6 +29248,87 @@ verhindert den zweiten.
 - *Prüfgrad:* Commit-Listen und Pfade aller sieben; Diffs gelesen bei BossModReborn (IPC, RSR-Vertrag, KI,
   `NormalMovement`, `AIHints`, `ActionManagerEx`, Tweaks, `PartyHealth`), ECommons und ClientStructs.
 
+### A1005 · Neue Plugin-Repositories: Suche und Bewertung (05.12.2026)
+
+- *Seine Frage:* „Gibt es neue Plugin repos? Welche zum kampfsysten, zu Bluemage, beastmaster, kreszentia, Rotationen,
+  Deep dungeons und anderen Mechaniken beitragen und rsr helfen könnten? Recherchiere und bewerte im Loop“.
+- *Suche:*
+  - GitHub-Suche (REST) mit 45 Abfragen, gepusht seit 15.09. oder 01.10.2026. Begriffe: Rotation, Kampf, Blaumagier,
+    Beastmaster, Crucible, Occult Crescent, Tiefe Gewölbe, PvP, Mechaniken, Positionals, Rückstoß, Blick, Unterbrechen,
+    Minderung, Zeitleiste, Tank, Heiler, Zwangsmarsch, Criterion, Varianten-Dungeon, dazu die Themen „dalamud-plugin“
+    und „dalamud“ mit neu angelegten Repositories.
+  - Zwei Sammelverzeichnisse von Pluginlisten (theaseaturtle, Ailurophile-ctrl; 32 Plugins).
+  - Drei Websuchen; sie brachten nichts Neues.
+  - `kalilistic/DalamudPluginRepo`: Klon abgewiesen. `Landelor/XelsCombatAI`: verlangt seit 26.11. eine Anmeldung,
+    also privat oder gelöscht; der Eintrag bleibt, bis klar ist, dass er nicht zurückkommt.
+- *Abgeglichen* gegen `source_versions.json` und das Archiv. Bekannt waren schon BOCCHI, UltimateCombo, NoSillyReborn,
+  Avarice, deathrecap und PvpStats.
+- *Bewertet:* 20 Kandidaten geklont und gelesen.
+- *Hoch – displeased-crucible* (earth-displeased, 20153dd, 16.11.2026; AGPL, LGPL und BSD, nur gelesen):
+  - Inhalt: ein RSR-Fork „Board Score Assist“, ein BossModReborn-Fork „Crucible Assist“ und BeastHelper.
+  - Dazu Auswertungen von Wiederholungen je Brett und ein Python-Werkzeug für BossMod-Wiederholungen. Die
+    Notizen schrieb nach der Anweisungsdatei des Repositorys ein LLM; was sie sagen, gilt als Behauptung.
+  - Der Fork kodiert Kampfwissen je Gegner hart (Ids). Zwei Regeln deckt RSR schon allgemein ab:
+    - Paralyzing Spikes (5434) trifft das Textmuster der Stachelregel („damage to and paralyzing attackers“,
+      Konzept 03, „Gegner mit Stacheln“).
+    - Die Zu-Eier stehen in Konzept 21.
+  - *Neu für RSR – Laudas Unseen Force (5341, Statusblatt gelesen):* Beim Ablauf wirft ein Schockwellen-Treffer die Figur
+    entlang ihrer Blickrichtung, umgekehrt, wenn Lauda sie beim Erhalt ansah. Laut Notiz (Wiederholung 13.11.2026) flog
+    der Spieler von der Plattform und starb an Verbrennung. Der Fork hält RSR 1,5 s vor dem Wurf von jeder Aktion ab,
+    weil Aktionen die Figur drehen.
+  - *Dieselbe Klasse – Zwangsmarsch:* Forward March, About Face, Left Face, Right Face (2161 bis 2164) und Forced March
+    (1257), Statusblatt gelesen: Der Befehl wird beim Ablauf ausgeführt, relativ zur Blickrichtung.
+    - BossModReborn 30dea8fa2, `Components/ForcedMarch.cs`: zeichnet den Weg und warnt („Aim for safe spot!“), setzt
+      aber keine Ziel- oder Verbotszonen und dreht nicht.
+    - RSR kennt keinen der Status (Codesuche).
+    - Neu im TODO („Zwangsmarsch und Wurf entlang der Blickrichtung“), Konzept 13.
+- *Hoch bis mittel – XIV in the Shell* (573e6ac, 29.11.2026; MIT):
+  - Simulatoren und Rotationsplaner aller Kampfjobs samt Blaumagier, gepflegt mit Rückmeldung aus The Balance; eine
+    Werkzeugquelle für Potenzen, Ticks und Zeiten je Job.
+  - Für den offenen Punkt Apokalypsis rechnet der Simulator 140 je Tick im Sekundentakt (`tickFrequency: 1`, ohne
+    Tempowert), am Spiel unbelegt. Eingetragen in TODO und Konzept 01; die Auflösung bleibt der Mitschnitt.
+  - Nutzen über den Punkt hinaus: eine zweite Rechnung neben den eigenen Modellen von Maschinist, Samurai und Monk
+    (technische Schuld „Die Modelle … bilden ihre Rotation von Hand nach“). Ob sie diese ablöst, ist ein eigener Loop.
+- *Mittel – Olympus* (RoseOfficial, a7270a2, 19.10.2026; nicht quelloffen, „All rights reserved“, nur Ideen):
+  - Rotationen aller 21 Jobs, Absprache mehrerer Olympus-Nutzer über IPC, Zeitleisten im cactbot-Format (P1S bis
+    R12S, TOP, UCOB), Auswertung von Ausfallzeiten.
+  - Absprache greift bei einem einzelnen RSR nicht; die Zeitleisten deckt cactbot schon (Quelle).
+  - Die letzte Verhaltensänderung ist v4.17.0 vom 02.05.2026 (Trank vor dem Pull, Burst-Tasten).
+- *Niedrig – unbroken-helper* (81a43df, 04.11.2026): Wegkatalog je Brett mit Feldpositionen und Gegner-Ids für eine
+  Laufautomatik; RSRs Wegfenster empfiehlt nur. Als Crucible-Quelle eingetragen, wie die übrigen Crucible-Werkzeuge.
+- *KosHome* (priestkos, 36070ad): enthält den früheren FrontlineAdvisor als App, weiter eine Strategieanzeige ohne
+  Zielwahl je Aktion. Ersetzt den unerreichbaren Eintrag `priestkos/FrontlineAdvisor` in der Quellenliste.
+- *Gelesen, ohne Nutzen für RSR:*
+  - Spiegel und Forks:
+    - ffxiv-tc-port (taiwanische Spiegel bekannter Plugins).
+    - RotationSolverRebornButBetter, BossModRebornButBetter: laden nur fremde DLLs nach, ohne eigene Regeln.
+  - Ohne Kampfregeln:
+    - DDCore: nur Pläne, kein Code; das Gewölbe-Wissen stammt aus BossMod.
+    - ffxiv-codex: Sammelfortschritt.
+    - OCBFR: Kreszentia-Truhen und Einkauf.
+    - MitRecap: Rückblick.
+    - KosHome: übrige Apps.
+    - CheesyChiz Positional Cue: liest WrathCombo.
+  - Gewölbe: NecroLens (05/2026) und SneakOnBy (nicht mehr gepflegt) zeigen Aggro-Zonen. Laufen ist nach Konzept 23
+    nicht Sache der Rotation.
+  - PvP:
+    - AutoReactFFXIV: Guard nach dem Effektpaket von Marksman's Spite. Ob Guard nach dem Paket noch mindert, ist
+      unbelegt; RSR deckt den Fall mit der Vorhersage ab, mit dem genannten Preis „Burst aus voller Gesundheit“
+      (Konzept 25).
+    - MCHPvPRotation und Aihana: einfache Folgen.
+  - Übrige:
+    - AnoMech: Mechaniksimulator im Gasthaus. Ein mögliches Übungsfeld für ihn, keine Quelle für Regeln.
+    - XIVMit-Dalamud: zeigt Minderungspläne von xivmit.app für FRU, UMAD, DSR und TOP; die Pläne sind gruppeneigen.
+    - Eorzea Rotation Library: eine Windows-App.
+- *Antithesen:*
+  - (1) „Feldnotizen eines LLM-Forks sind kein Beleg“: richtig. Übernommen ist nur, was am Statusblatt (Status 5341,
+    2161 bis 2164, 1257) und an BossModReborns Quelltext geprüft ist; der Rest bleibt Behauptung bis zum Loop im TODO.
+  - (2) „Zwangsmarsch löst BossMods KI“: am Quelltext widerlegt, die Komponente setzt keine KI-Hinweise.
+  - (3) „Simulatorwerte ersetzen den Mitschnitt“: nein. Sie sind Werkzeugquelle und stehen als unbelegt da.
+- *Prüfgrad:* Klone gelesen (README, Aufbau, die genannten Dateien), Statusblätter über xivapi v2, Codesuche in RSR.
+  Nicht vollständig gelesen sind die Rotationen von Olympus und XIV in the Shell; ihre Auswertung je Job ist Teil der
+  Rotationsarbeit (Warten auf Daten, „Rotation jedes Jobs“).
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

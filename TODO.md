@@ -32,6 +32,16 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 ## Offene Arbeit
 
+### Zwangsmarsch und Wurf entlang der Blickrichtung: RSRs Aktionen drehen die Figur · N
+*Im Kampf:* Forward March, About Face, Left Face und Right Face (Status 2161 bis 2164) lassen die Figur beim Ablauf des
+Status in eine Richtung relativ zu ihrer Blickrichtung marschieren (Forced March, 1257); Laudas Unseen Force (5341,
+zweites Meisterbrett) wirft sie beim Ablauf entlang der Blickrichtung. Jede Aktion, die RSR auf ein Ziel drückt, dreht
+die Figur zum Ziel; steht sie danach falsch, marschiert oder fliegt sie aus der Arena oder in eine Fläche. BossMods
+Komponente `GenericForcedMarch` zeichnet den Weg und warnt nur, sie dreht nicht; RSR kennt die Status nicht (A1005).
+*Ort:* die Blickwache (`GazeWatch`, Konzept 13) als Vorbild: drehen und halten. *Nächster Schritt:* Loop über die
+Klasse – welche Status, welche Richtung je Status, woher die sichere Zielrichtung kommt (BossModReborn-Modul, Arena),
+und das Halten aller zielgerichteten Aktionen im Fenster davor. *Konzept:* 13, „Blickangriffe und die Form“.
+
 
 ## Technische Schuld
 
@@ -143,8 +153,10 @@ nebeneinander braucht: neuer interner Name mit Übernahme des Ordners, angezeigt
 
 - **Blaumagier: Apokalypsis** (A944). *Im Kampf:* Liegt Apokalypsis ohne Sterblichkeit im Set, wirkt RSR ihn nie.
   Ob der Kanal (140 über Zeit, 10 s, 120 s Abklingzeit) vier GCDs schlägt, hängt am Tickabstand, den weder Wirktext
-  noch Blatt noch die gelesenen Quellen nennen. Auflösung: ein Mitschnitt, in dem er gewirkt wird (ACT Zeile 24 je
-  Tick oder FFLogs-Ticks); dann Wert gegen den Füller im Loop. *Konzept:* 01, „Angriffs- und Kontrollzauber“.
+  noch Blatt noch die gelesenen Quellen nennen. Werkzeugquelle, unbelegt am Spiel: XIV in the Shell 573e6ac rechnet
+  140 je Tick im Sekundentakt, ohne Tempowert (A1005); stimmt das, sind es rund 1.400 Potenz in 10 s. Auflösung: ein
+  Mitschnitt, in dem er gewirkt wird (ACT Zeile 24 je Tick oder FFLogs-Ticks); dann Wert gegen den Füller im Loop.
+  *Konzept:* 01, „Angriffs- und Kontrollzauber“.
 
 - **Todeswand ohne BossMod-Modul lernen** (A934, O3 in Konzept 05, „Arenagrenzen ohne BossMod-Modul“). Sein Hinweis
   und Vorschlag vom 20.11.2026, in Arbeit (A935): „meist enteht in der anfangsphase dort ein vfx, um den rand optisch

@@ -230,10 +230,10 @@
    "use": "Animationssperre: simulierte Laufzeit, Sperre je Aktion, Clipping-Zählung (A753)"
   },
   {
-   "repo": "priestkos/FrontlineAdvisor",
-   "commit": "301a95e",
-   "date": "2026-11-13",
-   "use": "PvP: Frontline-Strategie (Konzept 25, Quellen)"
+   "repo": "priestkos/KosHome",
+   "commit": "36070ad1712cb3a8fce33489e96931b103fd924f",
+   "date": "2026-12-05",
+   "use": "PvP: Frontline-Strategie, FrontlineAdvisor als App darin (Konzept 25, Quellen; A1005)"
   },
   {
    "repo": "PunishXIV/Splatoon",
@@ -246,6 +246,30 @@
    "commit": "38d2a24",
    "date": "2026-11-06",
    "use": "vnavmesh: floor under a landing point (IPC), concept 05, A934"
+  },
+  {
+   "repo": "baanderson40/unbroken-helper",
+   "commit": "81a43df1691f5964e1ff9e57e403d1a2e70c01f1",
+   "date": "2026-12-05",
+   "use": "Crucible: Wegkatalog je Brett (Konzept 21, Weg; A1005)"
+  },
+  {
+   "repo": "earth-displeased/displeased-crucible",
+   "commit": "20153dde53f3ba2b32228c5e4bfdd323d0891a9f",
+   "date": "2026-12-05",
+   "use": "Crucible: RSR- und BMR-Fork je Brett, Wiederholungsauswertungen, Zwangsmarsch und Laudas Wurf (Konzept 21, A1005)"
+  },
+  {
+   "repo": "RoseOfficial/Olympus",
+   "commit": "a7270a2fd885a4a5226f5ee6b06d5234ae912367",
+   "date": "2026-12-05",
+   "use": "Rotationswerkzeug aller 21 Jobs, nicht quelloffen, nur lesen (Konzept 14, A1005)"
+  },
+  {
+   "repo": "xivintheshell/xivintheshell",
+   "commit": "573e6ac0343127d44d897b1b4dca453fb311da94",
+   "date": "2026-12-05",
+   "use": "Jobsimulatoren aller Jobs samt Blaumagier: Potenzen, Ticks, Zeiten (Konzept 14, A1005)"
   }
  ]
 }
