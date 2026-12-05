@@ -3,8 +3,8 @@
  "sources": [
   {
    "repo": "aers/FFXIVClientStructs",
-   "commit": "a9e386206",
-   "date": "2026-12-03",
+   "commit": "296b9cb04ada288d4b4fc0f0376bc04695d22e3c",
+   "date": "2026-12-05",
    "use": "Client-API"
   },
   {
@@ -33,14 +33,14 @@
   },
   {
    "repo": "dajoey/lalalazy",
-   "commit": "ca9fbb5a6",
-   "date": "2026-12-03",
+   "commit": "663567f09a486a941d51af82a56956572f3fa29c",
+   "date": "2026-12-05",
    "use": "GluttonyCombo, LazyCrucible: Crucible-Aufzeichnungen, Sanduhr, Futter (A674, A679)"
   },
   {
    "repo": "FFXIV-CombatReborn/BossmodReborn",
-   "commit": "3014155f0",
-   "date": "2026-12-03",
+   "commit": "30dea8fa2589a7c1a0fcc6ee1a3a640ac5d9959f",
+   "date": "2026-12-05",
    "use": "Crucible-Module, Mechaniken, Vertrag mit RSR (Konzept 21, Code.md), Blickliste GazeActions.g.cs (Konzept 13), Projektion in die 3D-Welt und Ringe im Modulcode (Konzept 13, A921)"
   },
   {
@@ -105,8 +105,8 @@
   },
   {
    "repo": "NightmareXIV/ECommons",
-   "commit": "6079f81e4",
-   "date": "2026-12-03",
+   "commit": "28168c1ebba365465b9e9f1d35b95964a2a2a6ce",
+   "date": "2026-12-05",
    "use": "Client-API"
   },
   {
@@ -123,8 +123,8 @@
   },
   {
    "repo": "OverlayPlugin/cactbot",
-   "commit": "33896d3e2",
-   "date": "2026-11-18",
+   "commit": "db337a7bf4dd5c6bdadcc9ebdcd082cf57121823",
+   "date": "2026-12-05",
    "use": "Mitschnittformat, Zeitleisten"
   },
   {
@@ -183,8 +183,8 @@
   },
   {
    "repo": "t3knical/DalamudPlugins",
-   "commit": "0913b6531",
-   "date": "2026-12-03",
+   "commit": "4f66eda31b60fbac0159d1a34b7be396ec131563",
+   "date": "2026-12-05",
    "use": "Tekz-BossmodReborn-Fork (Zielvorrang je Kampf), BeastMasterHelper (A667)"
   },
   {
@@ -195,8 +195,8 @@
   },
   {
    "repo": "xivanalysis/xivanalysis",
-   "commit": "59ade47d6",
-   "date": "2026-12-03",
+   "commit": "9ff56fbf9f10bc7efd0cccb2e21790e79ef0bb90",
+   "date": "2026-12-05",
    "use": "Bewertung je Job (konzepte.md)"
   },
   {

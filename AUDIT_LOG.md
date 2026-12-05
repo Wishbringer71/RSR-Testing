@@ -29215,6 +29215,39 @@ verhindert den zweiten.
   s left (cleansed)“ und „death counter move: movement mode PositionalOnly given back“ (`predictions/2026-12-03.json`).
   Widerlegt: „… ran out while BossMod walked you“ nach dieser Zeile.
 
+### A1004 · Quellen auf Nachfrage: sieben neue Stände, nichts für RSR (05.12.2026)
+
+- *Anlass:* seine Frage, ob es in den bekannten Repositories Änderungen gibt, die RSR nutzen könnte.
+  `check_source_updates.py`: 41 Quellen, 7 neu, 32 unverändert, 2 nicht erreichbar (XelsCombatAI, FrontlineAdvisor).
+  Upstream (`upstream/main`) unverändert.
+- *BossModReborn 3014155f0 → 30dea8fa2 (2 Commits, 327 Dateien, 04.12.2026):* „Core fix ups and post-ARR module fixes“
+  und eine CI-Änderung (LINQ-Sperre vorübergehend aufgehoben). Gelesen, was RSR berührt:
+  - Schnittstelle: `AI.SetPreset`/`AI.GetPreset` waren doppelt registriert, die Doppelung ist entfernt;
+    `AI.PauseMovement` und `Presets.*` gleich im Verhalten. `AI.IsNavigating`, `Configuration`, `SetTransient`
+    unverändert.
+  - Vertrag: `check_bmr_contract.py` gegen `AIHints.cs` 30dea8fa2: SpecialMode 5, PredictedDamageType 4 Glieder, gleiche
+    Namen und Ordinalzahlen. Die von RSR gelesenen Felder `ProjectRadarInto3DWorld`, `RemoveAnimationLockDelay`,
+    `RemoveCooldownDelay` und `AIConfig.MovementMode` bestehen.
+  - KI: `AIManager.Update` kehrt bei ausgeschalteter KI sofort zurück und ruft `Controller.Update` nicht mehr. Für RSRs
+    Voreinstellung beim Todeszähler ohne Folge: `NormalMovement` bewegt über `hints.ForcedMovement`
+    (`Plugin.cs`, `MovementOverride.DesiredDirection`), nicht über den Controller. `AIBehaviour` liest das Ziel einmal je
+    Durchlauf; `InPositional` gleicht der alten Prüfung. A1003 bleibt gültig.
+  - Leistung: `PartyHealth`, Pfadsuche, Formen, `SmartRotationTweak` und `CancelCastTweak` (Zeilen der Aktionsblätter je
+    Aktion zwischengespeichert), `RSR.IsInstalled` und vnavmesh-Abfrage auf einmal je Sekunde gedrosselt. *Gleiche
+    Klasse hier gesucht:* RSR fragt die Pluginliste im Kampf nur gedrosselt ab (`FrameCached` 1000 ms für BossMod und
+    AutoPvpSeriesGrind; NoClippy und XivAlexander nur beim Gebietswechsel). Die ungedrosselten Stellen liegen im
+    Hauptfenster (`PluginCompatibility`), nicht im Kampf; nach `code.md` („Struktur und Kosten“) kein Umbau.
+- *FFXIVClientStructs a9e386206 → 296b9cb04:* `AgentGrandCompanySupply`, `InfoProxyDetail`, Signaturdatei; RSR nutzt
+  keine davon.
+- *ECommons 6079f81e4 → 28168c1eb:* eine Erweiterung `Count(source, value)` und eine Anmeldeseite; für RSR ohne
+  Belang.
+- *lalalazy:* KamiToolKit und Versionsnummern; GluttonyCombo 1.0.4.350 ist nur das Paket der bereits ausgewerteten
+  Quelle.
+- *cactbot, xivanalysis:* Übersetzungen. *t3knical:* Download-Zähler.
+- *Ergebnis:* nichts, was RSR im Kampf verbessert; kein Defekt, kein TODO. Alle sieben mit `--record` eingetragen.
+- *Prüfgrad:* Commit-Listen und Pfade aller sieben; Diffs gelesen bei BossModReborn (IPC, RSR-Vertrag, KI,
+  `NormalMovement`, `AIHints`, `ActionManagerEx`, Tweaks, `PartyHealth`), ECommons und ClientStructs.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
