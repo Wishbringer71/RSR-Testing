@@ -29468,6 +29468,59 @@ verhindert den zweiten.
 - *Prüfgrad:* Mitschnitte und Spur ausgewertet, Ursache am Code, Compile, `run_ci_checks.py` (69 Schritte, 0 Fehler).
   Die Behebung ist im Spiel nicht beobachtet.
 
+### A1009 · Crucible: Plätze über das Brett – Kauf, Beute, Schatz und Einsatz gegen das Inventarlimit (05.12.2026)
+
+- *Anlass:*
+  - Seine Rüge (05.12.2026): „und du hast nicht bemerkt, dass in crucible zu viele dinge gekauft wurden, obwohl kein platz
+    mehr vorhanden war und ich weniger teure dinge entsorgen musste?“
+  - Seine Vorgabe: „in die planung vorrat, nutzung über das gesamte brett ist auch das inventarlimit an
+    verbrauchsgegenständen und an equipement zu berücksichtigen“.
+  - Sein Hinweis: „auch dem weg hin zum vollen inventar zu untersuchen“.
+  - Sein Auftrag: „konzept im vollen kritischen loop mit antithese“.
+  - Seine Frage: „kann man in den läden auf den brettern equipment, welches voraussichtlich keinen nutzen bringt, abgeben?“
+- *Berichtigung zu A1008:* Die Auswertung prüfte die Sitzungen der Spur auf Zeilenarten, Ausnahmen und Schlaf. Käufe,
+  Beute und Schätze des Crucible prüfte sie nicht gegen die Plätze. Der Befund unten fehlte dort, und er hat ihn finden
+  müssen.
+- *Messung (Spur vom 29.11. bis 03.12.2026, Builds 9e353a3c7, c0f197cfa, 46f6a67ea):*
+  - *Umfang:* 63 von 63 Beutefenstern, 66 von 66 Kampfübergängen, 50 von 50 Schatzentnahmen, 131 von 131
+    Angebotslisten der Läden, alle Ausrüstungszeilen aller Läufe.
+  - *Zufluss je Beutefenster:* 1,78 Gegenstände (0 bis 3) und 0,89 Ausrüstungsteile.
+  - *Netto ohne Kauf:* 1,44 Gegenstände je Kampfschritt. 43 von 76 dieser Gegenstände heilen.
+  - *Volle Gegenstände:* 30.11. und 02.12., Brett 2. Am 30.11. kaufte der erste Laden drei Gegenstände; nach Kampf 10
+    hielt er zehn, und er warf ein Grimoire der Unantastbarkeit gegen die Heiltranksammlung ab.
+  - *Volle Ausrüstung:* 03.12. auf Brett 3, 20:39 bis 20:40. Der Schatz empfahl viermal Ausrüstung, und das Spiel fragte
+    nach einem Abwurf (`XBMContentsItemDispose`). Dabei fielen der Opferring und drei weitere Stücke weg.
+  - *Läden mit Heilgegenstand:* 81 von 131.
+- *Ursachen:*
+  - Kauf ohne den Zufluss der Beute.
+  - Kein Tausch bei vollem Inventar.
+  - `ReadHoldings` nahm einen freien Ausrüstungsplatz an, auch wenn ein Fenster zehn von zehn listete.
+  - K8 hielt alle zehn für Sammelleidenschaft, obwohl die Beute nachfüllt.
+- *Quellen:*
+  - Verkauf im Laden: `XBMItem`, Spalte `SellPrice` (xivapi v2, 05.12.2026; Lumina `Unknown12`, Spaltenfolge nach
+    EXDSchema `XBMItem.yml`).
+  - Daedalus b32005d (30.11.2026): Rückrufe [3, k] und [4, k] mit Rückfrage, Werkzeugquelle.
+- *Entscheidung* (Konzept 21, „Plätze über das Brett“, Anforderungen Z17 bis Z20; Optionen (0) bis (7) mit SWOT,
+  gewählt der Verbund mit Verkauf):
+  - Zufluss gelernt (`CrucibleSpoilsYield`).
+  - Laden mit Vorbehalt und erwarteter Heilung.
+  - K8 schafft Platz mit dem kleinsten Heilgegenstand ohne Überheilen.
+  - Tausch in Beute, Schatz und Laden gegen das schwächste ungeschützte Stück.
+  - Verkaufsempfehlung im Laden.
+  - Berichtigte Ausrüstungsplätze.
+  - Ausrüstung bekommt keinen Vorbehalt: Sie wirkt, solange sie gehalten wird, und der Tausch hält die besten.
+- *Prüfgrad:* Build, alle Prüfungen (`run_ci_checks.py`), Layoutmodell des gemeinsamen Fensterrahmens (das Ladenfenster
+  hat kein eigenes Szenario). Die Rechnung des Vorbehalts ist an seinen zwei Läufen von Hand nachgerechnet (Konzept, „Im
+  Kampf, nachgerechnet“), nicht gespielt. Kein unabhängiger Prüfer: Die Regel greift nicht über Leben und Tod ein (sie
+  empfiehlt Kauf, Tausch und Verkauf; K8 trinkt nur ohne Überheilen).
+- *Vorhersage:*
+  - Je Laden steht in `DefenseTrace.log` eine Zeile „crucible slots: …“ (`crucible-slots-line-form`).
+  - Je Beutefenster mit Stücken steht „crucible spoils counted: …“ (`crucible-spoils-counted`).
+  - Auf Brett 2 kauft der erste Laden höchstens so viele Gegenstände der Skala, wie die Zeile Plätze nennt.
+  - Wirkt es, kommt kein „XBMContentsItemDispose“ ohne vorherige Zeile „… drop … when the game asks“ oder „sell …“.
+  - Wirkt es nicht, hält er wieder vor dem letzten Laden zehn Gegenstände, ohne dass eine „crucible slots“-Zeile
+    Plätze vorbehielt.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

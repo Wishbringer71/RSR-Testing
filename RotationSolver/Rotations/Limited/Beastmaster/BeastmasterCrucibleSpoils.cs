@@ -40,17 +40,19 @@ public partial class BeastmasterRotation
 			CrucibleSpoilsTakeAll = false;
 			CrucibleSpoilsOffers = [];
 			_spoilsKey = string.Empty;
+			NoteSpoilsYield(null);
 			return;
 		}
 
 		CrucibleSpoilsOpen = true;
 		var offers = new List<(int Row, ushort Item, int Price)>();
+		var pieces = new List<ushort>();
 		for (var k = 0; k < SpoilsPieces; k++)
 		{
 			var present = SpoilsFirstPresent + (SpoilsStride * k);
 			var row = SpoilsFirstRow + (SpoilsStride * k);
 			var taken = SpoilsFirstTaken + k;
-			if (row >= spoils->AtkValuesCount || !IsTrue(spoils->AtkValues[present]) || (taken < spoils->AtkValuesCount && IsTrue(spoils->AtkValues[taken])))
+			if (row >= spoils->AtkValuesCount || !IsTrue(spoils->AtkValues[present]))
 			{
 				continue;
 			}
@@ -59,10 +61,16 @@ public partial class BeastmasterRotation
 			var id = value.Type == AtkValueType.UInt ? value.UInt : value.Type == AtkValueType.Int && value.Int > 0 ? (uint)value.Int : 0u;
 			if (id is > 0 and <= ushort.MaxValue)
 			{
-				offers.Add((k, (ushort)id, 0));
+				pieces.Add((ushort)id);
+				if (taken >= spoils->AtkValuesCount || !IsTrue(spoils->AtkValues[taken]))
+				{
+					offers.Add((k, (ushort)id, 0));
+				}
 			}
 		}
 
+		// A1009: what the spoils of this fight bring, taken or not - the shop keeps slots for it.
+		NoteSpoilsYield(pieces);
 		RecommendSpoils(offers);
 
 		static bool IsTrue(AtkValue value) => value.Type == AtkValueType.Bool && value.Byte != 0;
@@ -124,8 +132,12 @@ public partial class BeastmasterRotation
 			}
 		}
 
-		// Step 4: every other item while a slot is free; every other piece of gear that does not harm you while a gear slot is.
+		// Step 4: every other item while a slot is free; every other piece of gear that does not harm you while a gear slot is;
+		// with no slot of its kind free, the trade for the weakest piece held (A1009), each piece held given up once.
 		var items = CrucibleItems;
+		var heldLeft = new List<ushort>(heldItems);
+		var ownedLeft = new List<CrucibleGear>(owned);
+		var traded = false;
 		foreach (var offer in open)
 		{
 			if (verdicts.ContainsKey(offer.Row))
@@ -142,6 +154,20 @@ public partial class BeastmasterRotation
 				verdicts[offer.Row] = (true, items.TryGetValue(offer.Item, out var item) && item.Kind is CrucibleItemKind.Damage or CrucibleItemKind.Buff
 					? "for damage in the final fight" : "costs nothing but a free slot");
 			}
+			else if (SwapFor(offer.Item, heldLeft, ownedLeft, board) is { } trade)
+			{
+				traded = true;
+				verdicts[offer.Row] = (true, $"{trade.Why}; drop {trade.DropName} when the game asks - it brings {trade.DropWorth:P0} "
+					+ $"against {trade.OfferWorth:P0}");
+				if (gear.TryGetValue(trade.Drop, out var dropped))
+				{
+					_ = ownedLeft.Remove(dropped);
+				}
+				else
+				{
+					_ = heldLeft.Remove(trade.Drop);
+				}
+			}
 			else
 			{
 				verdicts[offer.Row] = (false, gear.ContainsKey(offer.Item) ? "no free gear slot" : "no free item slot; the pieces above rank first");
@@ -149,7 +175,7 @@ public partial class BeastmasterRotation
 		}
 
 		var list = new List<CrucibleOfferVerdict>(offers.Count);
-		var takeAll = offers.Count > 0;
+		var takeAll = offers.Count > 0 && !traded;
 		foreach (var take in new[] { true, false })
 		{
 			foreach (var (row, id, _) in offers)

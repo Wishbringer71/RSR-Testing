@@ -157,6 +157,7 @@ public partial class MainWindow
 			CrucibleFightNetTab(),
 			CrucibleCampPoolTab(),
 			CrucibleFamiliarRankTab(),
+			CrucibleSpoilsYieldTab(),
 			SleepLimitTab(game),
 			DotTab(),
 			PenaltyTab(game),
@@ -611,6 +612,19 @@ public partial class MainWindow
 
 		Sort(rows);
 		return new LearnedTab("Crucible familiar ranks", ["Familiar", $"True rank, last result ({stored} kept for every character)"], rows);
+	}
+
+	// K13 of the Crucible (concept 21, "Plätze über das Brett", A1009): what the spoils of a fight brought on average, over every
+	// run - the shop keeps item slots for it and counts its healing.
+	private static LearnedTab CrucibleSpoilsYieldTab()
+	{
+		var rows = new List<string[]>();
+		if (BeastmasterRotation.SpoilsYield() is { } mean)
+		{
+			rows.Add([mean.Windows.ToString(), $"{mean.Items:0.00}", $"{mean.Gear:0.00}", $"{mean.Heal:P0}"]);
+		}
+
+		return new LearnedTab("Crucible spoils", ["Spoils counted", "Items a fight", "Gear a fight", "Healing a fight"], rows);
 	}
 
 	private static LearnedTab SleepLimitTab(string? game)

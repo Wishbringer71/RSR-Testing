@@ -444,6 +444,7 @@ public partial class BeastmasterRotation
 		{
 			CrucibleShopOpen = false;
 			CrucibleShopRecommendation = [];
+			CrucibleShopSells = [];
 			_shopWanted = null;
 			_shopLastBuy = null;
 			_shopKey = null;
@@ -646,8 +647,60 @@ public partial class BeastmasterRotation
 
 		// K15 (A829, rule 2): weighed, and the tokens noted for the rate a fight, at every shop - also while Geizhals keeps it.
 		var keepTokens = TokensToKeep(budget, carries);
+
+		// A1009 ("Plätze über das Brett"): the items of the scale and of steps 5 and 6 go only into the slots the spoils before
+		// the final fight leave free.
+		var inflow = SpoilsInflow();
+		var itemsFree = Math.Max(0, itemSlots - heldItems.Count);
+		var itemReserve = Math.Min(itemsFree, (int)MathF.Ceiling(inflow.Items));
+		DefenseTrace.Line(inflow.Spoils > 0
+			? $"crucible slots: {itemsFree} item slot(s) free, ~{inflow.Items:0.0} item(s) and {inflow.Heal:P0} of your HP in healing "
+				+ $"expected from the spoils of {inflow.Spoils} fight(s) before the final fight (over {SpoilsYield()?.Windows ?? 0} spoils "
+				+ $"counted) - {itemsFree - itemReserve} slot(s) for items bought; {Math.Max(0, gearSlots - owned.Count)} gear slot(s) "
+				+ $"free, ~{inflow.Gear:0.0} piece(s) expected"
+			: $"crucible slots: {itemsFree} item slot(s) free - no slot kept for spoils: "
+				+ (SpoilsYield() == null ? "no spoils counted yet" : SpoilsAhead() == null ? "the way is not read" : "no spoils before the final fight"));
 		var picks = RankOffers(offers, budget, int.MaxValue, owned, gearSlots, heldItems, itemSlots, board, out var spent,
-			deathCoverOnly: keepSpending, keep: keepSpending ? 0 : keepTokens);
+			deathCoverOnly: keepSpending, keep: keepSpending ? 0 : keepTokens, itemReserve: itemReserve);
+
+		// A1009: with no slot of its kind free, the offer that brings the most over the weakest piece held, per token, as the
+		// last pick - the piece goes for tokens first.
+		if (!keepSpending && (heldItems.Count >= itemSlots || owned.Count >= gearSlots))
+		{
+			CrucibleShopPick? swap = null;
+			var bestGain = 0f;
+			foreach (var (row, id, price) in offers)
+			{
+				var isGear = gear.ContainsKey(id);
+				if (picks.Exists(pick => pick.Row == row) || price > budget - spent - keepTokens
+					|| (isGear ? owned.Count < gearSlots : heldItems.Count < itemSlots)
+					|| SwapFor(id, heldItems, owned, board) is not { } trade)
+				{
+					continue;
+				}
+
+				var gain = (trade.OfferWorth - trade.DropWorth) / Math.Max(price, 1);
+				if (gain > bestGain)
+				{
+					bestGain = gain;
+					swap = new CrucibleShopPick(row, ClientItemName(id, EnglishItemName(id)), price, $"{trade.Why}; sell {trade.DropName} "
+						+ $"(+{SellPriceOf(trade.Drop)} tokens) first - it brings {trade.DropWorth:P0} against {trade.OfferWorth:P0}");
+				}
+			}
+
+			if (swap is { } chosen)
+			{
+				picks.Add(chosen);
+				spent += chosen.Price;
+			}
+		}
+
+		// A1009: what the spoils to come need the slot of - sold by hand in the shop's window.
+		CrucibleShopSells = keepSpending ? [] : SellAdvice(heldItems, itemSlots, owned, gearSlots, board);
+		foreach (var sell in CrucibleShopSells)
+		{
+			DefenseTrace.Line($"crucible shop: sell {sell.Name} (+{sell.Tokens} tokens) - {sell.Why}");
+		}
 		if (keepSpending)
 		{
 			DefenseTrace.Line($"crucible score: shop kept for the no-spending bonus (Geizhals) - you carry the heaviest way to the "
@@ -683,7 +736,7 @@ public partial class BeastmasterRotation
 	/// </summary>
 	private static unsafe List<CrucibleShopPick> RankOffers(List<(int Row, ushort Item, int Price)> offers, int budget, int maxPicks,
 		List<CrucibleGear> owned, int gearSlots, List<ushort> heldItems, int itemSlots, uint board, out int spentAll, bool oneScale = false,
-		bool deathCoverOnly = false, int keep = 0)
+		bool deathCoverOnly = false, int keep = 0, int itemReserve = 0)
 	{
 		// K15 (A829, rule 2): the tokens kept for "Talerregen" are spent only on the cover against a status that kills
 		// whatever the HP (step 2); every other step buys from what is above them.
@@ -693,31 +746,9 @@ public partial class BeastmasterRotation
 		var gear = CrucibleGearTable;
 		var items = CrucibleItems;
 		var loads = CrucibleBoard.Loads;
-		var stretch = CrucibleBoard.FightsPerStretch;
 		offers = Unworn(offers, owned);
 
-		// The board's fights: the statuses they inflict that cost safety, and their enemies' sheet strength against
-		// intelligence.
-		var fights = board != 0 ? CrucibleBoard.FightsOfBoard(board) : [];
-		if (fights.Count == 0)
-		{
-			fights = CrucibleBoard.AllFights();
-		}
-
-		float strength = 0f, intelligence = 0f;
-		var harms = new HashSet<uint>();
-		foreach (var fight in fights)
-		{
-			foreach (var enemy in CrucibleBoard.EnemiesOf(fight))
-			{
-				strength += enemy.Strength;
-				intelligence += enemy.Intelligence;
-			}
-
-			harms.UnionWith(CrucibleBoard.HarmsOf(fight));
-		}
-
-		var load = LoadOf(owned, loads, strength, intelligence, stretch, board != 0);
+		var load = BoardLoad(owned, board, out var harms);
 
 		var bought = new HashSet<int>();
 		var itemsHeld = heldItems.Count;
@@ -874,7 +905,7 @@ public partial class BeastmasterRotation
 			&& HealShareOf(item, owned) is var share && share > 0f ? share + 1f : 0f))
 		{
 			var item = items[id];
-			if (Take(row, price, false))
+			if (Take(row, price, false, true))
 			{
 				picks.Add(new CrucibleShopPick(row, ClientItemName(id, item.Name), price, $"heals {HealShareOf(item, owned):P0}"
 					+ (item.Kind == CrucibleItemKind.Heal && item.Allies ? " to you and allies" : string.Empty)
@@ -887,7 +918,7 @@ public partial class BeastmasterRotation
 			&& item.Kind is CrucibleItemKind.Mitigate or CrucibleItemKind.NullifyPhysical or CrucibleItemKind.ReflectMagic ? item.Value + 1f : 0f))
 		{
 			var item = items[id];
-			if (Take(row, price, false))
+			if (Take(row, price, false, true))
 			{
 				picks.Add(new CrucibleShopPick(row, ClientItemName(id, item.Name), price, item.Kind switch
 				{
@@ -954,7 +985,7 @@ public partial class BeastmasterRotation
 			foreach (var (row, id, price, _, why) in bestPicks)
 			{
 				var isGear = gear.TryGetValue(id, out var piece);
-				if (Take(row, price, isGear))
+				if (Take(row, price, isGear, true))
 				{
 					if (isGear)
 					{
@@ -979,7 +1010,8 @@ public partial class BeastmasterRotation
 			var held = new List<ushort>(heldItems);
 			var tokens = budget - spent;
 			var gearLeft = gearSlots - gearHeld;
-			var itemsLeft = itemSlots - itemsHeld;
+			// A1009: the items of the scale go only into the slots the spoils before the final fight leave free.
+			var itemsLeft = itemSlots - itemReserve - itemsHeld;
 			var picksLeft = maxPicks - bought.Count;
 			float total = 0f, healed = 0f;
 			var cost = 0;
@@ -1121,10 +1153,12 @@ public partial class BeastmasterRotation
 			return (choice, value, cost);
 		}
 
-		bool Take(int row, int price, bool isGear)
+		// A1009: a pick of the scale or of steps 5 and 6 (<paramref name="spare"/>) takes an item slot only beyond those the
+		// spoils before the final fight will fill.
+		bool Take(int row, int price, bool isGear, bool spare = false)
 		{
 			if (bought.Contains(row) || bought.Count >= maxPicks || price > budget - spent
-				|| (isGear ? gearHeld >= gearSlots : itemsHeld >= itemSlots))
+				|| (isGear ? gearHeld >= gearSlots : itemsHeld >= itemSlots - (spare ? itemReserve : 0)))
 			{
 				return false;
 			}
@@ -1206,6 +1240,35 @@ public partial class BeastmasterRotation
 	// heaviest fight by how it meets his defences, his own healing a fight, and the fights between two campsites.
 	private readonly record struct ShopLoad(float Physical, float Magic, float Other, float HeavyPhysical, float HeavyMagic,
 		float HeavyOther, float Healed, float Stretch);
+
+	/// <summary>
+	/// The load of the board's fights for <paramref name="owned"/> (K10 step 3) and the statuses they inflict that cost
+	/// safety, from their enemies' sheet strength against intelligence - every fight of the Crucible while the board is not
+	/// known.
+	/// </summary>
+	private static ShopLoad BoardLoad(List<CrucibleGear> owned, uint board, out HashSet<uint> harms)
+	{
+		var fights = board != 0 ? CrucibleBoard.FightsOfBoard(board) : [];
+		if (fights.Count == 0)
+		{
+			fights = CrucibleBoard.AllFights();
+		}
+
+		float strength = 0f, intelligence = 0f;
+		harms = [];
+		foreach (var fight in fights)
+		{
+			foreach (var enemy in CrucibleBoard.EnemiesOf(fight))
+			{
+				strength += enemy.Strength;
+				intelligence += enemy.Intelligence;
+			}
+
+			harms.UnionWith(CrucibleBoard.HarmsOf(fight));
+		}
+
+		return LoadOf(owned, CrucibleBoard.Loads, strength, intelligence, CrucibleBoard.FightsPerStretch, board != 0);
+	}
 
 	/// <summary>
 	/// K10 step 3 (A570): the measured fights taken back to the player without his gear; before the first, a fight counts as
@@ -1312,7 +1375,8 @@ public partial class BeastmasterRotation
 			unspared += enemyLoads[i];
 		}
 		var worst = ahead + (1f - (Player is { MaxHp: > 0u } player ? player.GetHealthRatio() : 1f));
-		var healable = Math.Max(0f, worst - (holding * (1f + now.Recovery)) - healedChosen);
+		// A1009: less the healing the spoils bring before the final fight.
+		var healable = Math.Max(0f, worst - (holding * (1f + now.Recovery)) - healedChosen - SpoilsInflow().Heal);
 
 		// A796 (his rule of 14.11.2026, "entweder sinnvoll nutzen, oder nicht zum kauf vorschlagen"): K8 takes healing,
 		// protection and smoke bombs only below the potion line while an item bonus stands, so they are worth only the part

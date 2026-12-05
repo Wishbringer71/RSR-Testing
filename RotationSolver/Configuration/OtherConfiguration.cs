@@ -322,6 +322,16 @@ internal sealed partial class OtherConfiguration
 	/// <summary>Guards <see cref="CrucibleFamiliarRank"/> against the save on a pool thread.</summary>
 	internal static readonly object CrucibleFamiliarRankGate = new();
 
+	/// <summary>
+	/// K13 of the Crucible (concept 21, "Plätze über das Brett", A1009): what the spoils of the fights brought, over every run -
+	/// per `XBMItem` row how often it lay in the spoils, and under key 0 how many spoils were counted. Only rising. Under
+	/// <see cref="CrucibleSpoilsYieldGate"/>.
+	/// </summary>
+	internal static Dictionary<uint, int> CrucibleSpoilsYield = [];
+
+	/// <summary>Guards <see cref="CrucibleSpoilsYield"/> against the save on a pool thread.</summary>
+	internal static readonly object CrucibleSpoilsYieldGate = new();
+
 	/// <summary>What the last save and load of each store by rank (<see cref="CrucibleFightLoadsByRank"/>) did, in words.</summary>
 	internal static readonly System.Collections.Concurrent.ConcurrentDictionary<string, string> CrucibleByRankStoreState = new();
 
@@ -1005,6 +1015,9 @@ internal sealed partial class OtherConfiguration
 		new LearnedFile<int>(nameof(CrucibleFamiliarRank), () => CopyUnder(CrucibleFamiliarRankGate, CrucibleFamiliarRank),
 			v => { lock (CrucibleFamiliarRankGate) { CrucibleFamiliarRank = v; } },
 			Math.Max, state => CrucibleByRankStoreState[nameof(CrucibleFamiliarRank)] = state, "Crucible familiar rank(s) from a board's result"),
+		new LearnedFile<int>(nameof(CrucibleSpoilsYield), () => CopyUnder(CrucibleSpoilsYieldGate, CrucibleSpoilsYield),
+			v => { lock (CrucibleSpoilsYieldGate) { CrucibleSpoilsYield = v; } },
+			Math.Max, state => CrucibleByRankStoreState[nameof(CrucibleSpoilsYield)] = state, "Crucible spoils count(s)"),
 		new LearnedFile<int>(nameof(CrucibleCampPools), CopyCrucibleCampPools,
 			v => { lock (CrucibleCampPoolsGate) { CrucibleCampPools = v; } },
 			Math.Min, state => CrucibleCampPoolsStoreState = state, "Crucible board(s) with a read campsite rest"),

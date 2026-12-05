@@ -30,6 +30,8 @@ INDIRECT = {
     'TankbusterMarkerWithoutHitGame': 'DataCenter.MarkerLockHolds',
     'HostileCastingAreaPotential': 'OtherConfiguration.AreaRevisionSnapshot',
     'TankbusterPotential': 'OtherConfiguration.TankbusterRevisionSnapshot',
+    # A1009: the tab shows the means the shop reads, not the counts per item row.
+    'CrucibleSpoilsYield': 'BeastmasterRotation.SpoilsYield',
 }
 
 # Stores that show nothing of their own.
