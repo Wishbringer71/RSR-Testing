@@ -29329,6 +29329,37 @@ verhindert den zweiten.
   Nicht vollständig gelesen sind die Rotationen von Olympus und XIV in the Shell; ihre Auswertung je Job ist Teil der
   Rotationsarbeit (Warten auf Daten, „Rotation jedes Jobs“).
 
+### A1006 · Guides: Neuerungen und neue Guides (05.12.2026)
+
+- *Seine Frage:* „Gibt es Neuerungen in den guides oder neue guides?“
+- *The Balance:*
+  - Die Sitemap mit 300 Seiten, davon 249 Job-Seiten, wurde am 12.11.2026 erzeugt. Die jüngste Änderung einer
+    Job-Seite ist vom 03.10.2026 und betrifft nur die Ausrüstungsliste des Rotmagiers (Best-in-Slot). Seit dem
+    Abgleich aller Jobs (A957, A967, 20. und 21.11.2026) ist keine Seite neu.
+  - Gegenprobe an drei Seiten (Rotmagier, Samurai, Weißmagier, Basic Guide): Ihr „Last Updated“ stimmt mit der
+    Sitemap überein.
+  - Vergleichsstand für den nächsten Abgleich: Sitemap-`lastmod` höchstens 2026-10-03.
+- *Offizieller Job-Guide* (na.finalfantasyxiv.com/jobguide): Er nennt Patch 7.5. Seit dem Hotfix 7.58h1 (A1002) gibt
+  es kein neues Update mit Jobänderungen; die Update-Liste der Lodestone endet am 30.11.2026.
+  - Angekündigt ist Patch 8.0 („Evercold“). Letter from the Producer LIVE XCIV (04.12.2026) behandelte laut Ankündigung
+    nur Charaktererstellung und Sonstiges; eine Zusammenfassung liegt noch nicht vor.
+  - Crucible: Saison 1 der Rangliste endete am 30.11.2026, Saison 2 beginnt am 07.12.2026 und läuft bis zu
+    Patch 8.0. Ob sich an den Brettern etwas ändert, sagt die Meldung nicht.
+- *consolegameswiki* (Versionsgeschichte über die MediaWiki-Schnittstelle): Seit der letzten Auswertung geändert ist nur
+  „Crucible of the Unbroken“, Abschnitt Rangliste (30.11. und 01.12.2026).
+  - Unverändert seit vor unserer Arbeit: Beastmaster (18.10.2026), Blue Mage (18.09.), Masked Carnivale (02.10.),
+    Occult Crescent (14.08.), Phantom Job (25.08.), Pilgrim's Traverse (09.07.), Deep Dungeon, Aggression, PvP.
+- *Neue Guides* (GitHub-Suche, seit 01.11.2026):
+  - priestkos/ff14-guides (12.11.2026): eigene Seiten zu Barde, Tänzer und Gelehrter.
+  - efreetaw/ffxiv-blm-guide (08.11.2026): eine Kopie eines chinesischen Schwarzmagier-Guides von NGA für Patch 7.2.
+  - Beide sind Fan-Texte ohne neuere Grundlage als The Balance. Sie sind keine Referenz und nicht als Quelle
+    eingetragen.
+  - Icy Veins weist Skripte weiter per Cloudflare ab (`konzepte.md`).
+- *Ergebnis:* Keine Neuerung, die eine Rotation oder ein Konzept ändert. Die nächste Welle bringt Patch 8.0; dann gilt
+  der Skill `spielpatch`.
+- *Prüfgrad:* Sitemap und drei Seiten von The Balance gelesen, Lodestone-Listen und zwei Meldungen gelesen,
+  Wiki-Versionsgeschichte von zehn Seiten, zwei neue Repositories geklont.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
