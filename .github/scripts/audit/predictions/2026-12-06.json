@@ -33,5 +33,19 @@
   "kind": "each",
   "situation": "crucible shop: .+ for [0-9]+ - .+; sell [^;]+, [^;]+ \\(\\+[0-9]+ tokens\\) first",
   "match": "crucible shop: .+ for [0-9]+ - .+; sell [^;]+, [^;]+ \\(\\+[0-9]+ tokens\\) first - they bring [0-9]+ ?% against [0-9]+ ?%$"
+ },
+ {
+  "id": "crucible-hits-measured",
+  "archive": "A1017",
+  "kind": "present",
+  "situation": "crucible team: goal ",
+  "match": "crucible hits: [0-9]+ of [0-9]+ hits on you blocked - [0-9]+ ?%"
+ },
+ {
+  "id": "crucible-block-weighed",
+  "archive": "A1017",
+  "kind": "each",
+  "situation": "crucible shop: .+ - .*block strength \\+[0-9]+ ?%",
+  "match": "block strength \\+[0-9]+ ?%: [0-9]+ ?% of the hits on you blocked, a block cuts [0-9]+ ?% x \\(1 \\+ block strength\\)"
  }
 ]

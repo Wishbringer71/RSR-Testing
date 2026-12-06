@@ -30,7 +30,10 @@ public static partial class Watcher
 				// K10 shop (A569): what the player takes in the Crucible, physical or magic, for the gear that guards it.
 				if (effect.TargetID == player.GameObjectId && DataCenter.IsInCrucible && set.Action is { } action)
 				{
-					CrucibleBoard.RecordTaken(action.AttackType.RowId, FullAmount(damage), action.GetActionCate() == ActionCate.Autoattack);
+					// A1016: with whether he blocked or parried it and its aspect (the upper half of the second parameter, as K1 reads it).
+					CrucibleBoard.RecordTaken(action.AttackType.RowId, FullAmount(damage), action.GetActionCate() == ActionCate.Autoattack,
+						damage.type == ActionEffectType.BlockedDamage, damage.type == ActionEffectType.ParriedDamage,
+						CrucibleBoard.AspectOf(damage), action.RowId);
 				}
 			}
 			else if (effect.GetSpecificTypeEffect(ActionEffectType.Heal, out var heal)

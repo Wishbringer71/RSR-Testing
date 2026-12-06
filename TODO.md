@@ -30,13 +30,13 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 ## Defekte
 
-### Skala zählt Block, Aufsaugen und Zufallsschutz nicht · N
-*Wirkung:* Teile, deren Schutz die Skala nicht zählt, gelten mit Wert 0 als „ohne Nutzen“. Verkauf für die Beute, Vorrat
-und Tausch können sie deshalb für Marken oder Platz abgeben, etwa Windschild (Blink bei jedem zweiten Block), Trugweste
-oder Schützender Schild. Der Laden kauft außerdem ein schwächeres gezähltes Teil vor einem stärkeren solchen Teil.
-Gemessen geblockt werden 28,2 % der Treffer auf dich. *Ort:* `OfferScale`, `GearFold`, `KeptPiece`, `UncountedEffects`
-(`BeastmasterCrucibleShop.cs`, `BeastmasterCrucibleSlots.cs`). *Nächster Schritt:* Loop über die Optionen 0, A, B
-und C des Konzepts, bevor Code entsteht. *Konzept:* 21, „Wirkungen außerhalb der Skala“.
+### Skala wiegt Wirkungen nach Krit, Tötung, Kombo, Tempo und Ertrag nicht · N
+*Wirkung:* Die Skala gibt diesen Wirkungen 0: High Wire (Dämonische Rüstung, Donnerrüstung), Excellence (Heldenkrone),
+Rehabilitation bei Krit (Kaiserinnenspange), Gegenschaden (Rosenrüstung), Zusatzschaden der Äxte, TP, Schnelle
+Wiederkehr, Beute, Marken, Bewegung. Teile, die nur solche Wirkungen tragen, gelten deshalb als „ohne Nutzen“ und können
+im Laden für Marken oder Platz verkauft werden. *Ort:* `EventCover`, `EffectBasis` (`BeastmasterCrucibleEffects.cs`),
+`OfferScale`, `GearFold`. *Nächster Schritt:* Stufe 2: Tötungen je Kampf sowie deine Krits und Kombos je Sekunde messen
+und in `EventCover` setzen. Stufe 3: Tempo und Ertrag. *Konzept:* 21, „Wirkungen außerhalb der Skala“.
 
 ## Offene Arbeit
 

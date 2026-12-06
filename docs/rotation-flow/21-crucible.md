@@ -1518,13 +1518,12 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
   widerlegt; ihr Wert hängt an derselben Not, die er deckt – Preis: ein Trank zu viel, nie einer zu wenig.
   *Gegenthese A670-2 (Bosskampf kürzer):* Dauert der Bosskampf kürzer als 150 s, bringt das Diebesgewand nichts; das
   zählt die Skala so, weil der Anteil nach 150 s dann 0 ist. Die
-  übrigen Kämpfe sind die auf dem kürzesten Weg zum Endgegner, der Endgegner eingeschlossen. Was die Skala nicht misst –
-  Bewegung, Block, Krit-Stärke („Critical Hit Power +35", ohne Einheit), Marken- und Beuteertrag, Stapel nach Bedingung,
-  Absorbieren eines Elements –, nennt das Fenster beim Angebot, statt es zu verschweigen. Vor der ersten gemessenen Last
-  zählt die Reihenfolge oben.
-  *Wirkungen außerhalb der Skala (A1016; seine Fragen vom 06.12.2026: „warum zählt die skala gewisse effekte nicht?
+  übrigen Kämpfe sind die auf dem kürzesten Weg zum Endgegner, der Endgegner eingeschlossen. Wie die Skala Block,
+  Aufsaugen und Status nach Ereignissen wiegt und was sie noch nicht wiegt, steht unter „Wirkungen außerhalb der Skala“.
+  Vor der ersten gemessenen Last zählt die Reihenfolge oben.
+- *Wirkungen außerhalb der Skala* (A1016; seine Fragen vom 06.12.2026: „warum zählt die skala gewisse effekte nicht?
   bedeutet ausweichen als beispiel nicht auch schadensreduzierung? welche effekte werden nicht beachtet und warum
-  nicht?“):*
+  nicht?“):
   - *Was die Skala zählt:* maximale LP, erlittenen Schaden, physische und magische Verwundbarkeit, Ausweichen (auf den
     physischen Teil deiner Last), Mehrheilung, LP am Kampfende, einen Gegenstand je Lager, die Flucht vor Feindfeldern
     und das Tempo (Schaden, physischer und magischer Schaden, Kritrate, Hast, Verlangsamung) auf dem Teil deiner Last aus
@@ -1570,26 +1569,64 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
     Aufsaugen. Status nach einem Ereignis (Blink, Steinhaut, Reflexion, Rehabilitation, Excellence, High Wire,
     magische Verwundbarkeit −5 %), Gegen- und Zusatzschaden, TP-Erholung und Krit-Stärke fehlen; Resistenzen nennt sie
     als ungezählt, obwohl die Schritte 2 und 4 sie wiegen.
-  - *Optionen (offen, TODO „Skala zählt Block, Aufsaugen und Zufallsschutz nicht“):* (0) belassen. (A) Ein Teil mit
-    ungezählter Schutzwirkung gilt als geschützt, wie ein zweites Leben: nie verkauft, nie getauscht. (B) Die
-    Wirkungen zählen: Raten je Kampf zur Laufzeit lernen (Block, Ausweichen, Treffer, Krits, Tötungen und Kombos,
-    Blockminderung, Elementanteile deiner Last), jede Wirkung als Erwartung auf die Last, nachgesteuert gegen den
-    Verlauf. (C) Feste Raten aus den Mitschnitten.
-    - *SWOT A:* Stärke: Kein Schutzteil geht als wertlos weg. Schwäche: Es hält seinen Platz auch gegen ein besseres
-      Angebot. Chance: Gezählte Teile daneben bleiben tauschbar. Bedrohung: Bei zehn solchen Teilen findet kein Tausch
-      Platz.
-    - *SWOT B:* Stärke: richtet Kauf, Verkauf und Tausch zugleich. Schwäche: ein Modell je Wirkung mit eigener Messung.
-      Chance: Der Effekt-Handler sieht jeden Treffer mit Block, Ausweichen und Element. Bedrohung: Eine schlecht
-      gemessene Rate überschätzt ein Teil; gemildert durch Nachsteuerung.
-    - *SWOT C:* Stärke: sofort rechenbar. Schwäche: widerspricht „Keine festen Werte“. Bedrohung: Die Raten hängen am
-      Brett: Erdschaden 11,8 %, Wasser 9,8 %, die übrigen Elemente je unter 4 % deines Schadens [Schätzung:
-      Elementzuordnung der ACT-Kennungen nach dem LogGuide von cactbot, nicht nachgeprüft].
-    - *Gegenthese gegen das Zählen:* Eine Zufallswirkung schützt nicht verlässlich vor dem einen tödlichen Treffer.
-      Für den Vergleich widerlegt: Ausweichen zählt die Skala ebenso als Erwartung, und der schwerste Kampf trägt die
-      Streuung. Zweite Gegenthese: Die Blockstärke ist an zu wenigen Fällen gemessen. Nicht widerlegt; deshalb gelernt,
-      nicht als feste Zahl.
-    - *Gegenthese gegen den Schutz (A):* Ein unbekannter Wert ist kein Wert. Widerlegt: Der Block ist gemessen, die
-      übrigen Wirkungen stehen im Spielblatt; unbelegt ist ihre Höhe, nicht dass sie schützen.
+  - *Seine Vorgabe (06.12.2026):* „entweder hat ein gegenstand einen nutzen, oder er hat keinen, wenn er nutzen hat, ist
+    das zu belegen, zu messen und zu bewerten“; „und wenn er keinen nutzen hat, ist das ebenfalls zu belegen, zu messen
+    und zu bewerten“. Ein Schutz, der Ungezähltes nur behält (Option A), erfüllt sie nicht; er hat ihn verworfen. Es gilt
+    B: Jede Wirkung jedes Teils wird aus dem Wirktext belegt, zur Laufzeit gemessen und auf der Skala bewertet; steht
+    ein Teil danach bei 0, nennt die Zeile die gemessene Größe, an der es 0 ist, statt „not counted“. Feste Raten (C)
+    nur als Rückfall bis zur ersten eigenen Messung, belegt an seinen Mitschnitten.
+  - *Messung (Effekt-Handler, jeder Treffer eines Gegners auf dich im Crucible):* sein Ausgang (Treffer, Block, Parade,
+    ausgewichen), Angriffsart, Element (die obere Hälfte des zweiten Parameters, wie K1 sie liest), Betrag und Zeit im
+    Kampf. Daraus, im Gebiet und über alle Bretter: der Blockanteil *b* unter den landenden Treffern; die Blockminderung
+    *k* je Punkt Blockstärke, aus geblocktem gegen ungeblockten Betrag derselben Aktion, geteilt durch 1 + getragene
+    Blockstärke [Schätzung: Form linear; die Messung je getragener Blockstärke prüft sie]; die Anteile der Elemente an
+    deiner Last; und die Treffer des schwersten Kampfs in Folge, mit Ausgang und Element. Bis zur ersten Messung gilt
+    *b* = 0,28 und *k* = 0,21 aus seinen 19 Mitschnitten (A1016).
+  - *Bewertung:* über die Trefferfolge des schwersten Kampfs, als Erwartung je Treffer; der Anteil am verhinderten
+    Schaden gilt für den mittleren Kampf ebenso.
+    - Blockstärke *X*: Ein Block nimmt zusätzlich *k* × *X* des ungeblockten Betrags. Das verhindert *b* × *k* × *X*
+      des ungeblockten Schadens, auf jede Angriffsart.
+    - Aufsaugen (Chance *c*, Element *e*): *c* × Anteil von *e* an der Last ist verhindert. Dieselbe Menge kommt als
+      Heilung hinzu, höchstens was du noch heilen kannst.
+    - Status beim Block (Chance *p*) lösen je landendem Treffer mit *b* × *p* aus, Status bei einem Treffer mit *p*:
+      - Blink hebt den nächsten physischen Treffer auf (120 s).
+      - Steinhaut saugt 15 % deiner maximalen LP über die folgenden Treffer auf (60 s).
+      - Reflexion hebt die magischen Treffer in ihrer Dauer auf (60 s).
+      - Magische Verwundbarkeit −5 % je Stapel, bis acht, senkt die magischen Treffer danach (60 s).
+      - Rehabilitation heilt 3 % deiner maximalen LP je Takt (12 s), höchstens was du noch heilen kannst
+        [unbelegt: Takt von 3 s, der Takt der Wirkungen über Zeit].
+      Die Wahrscheinlichkeit, dass eine Wirkung zum Treffer *i* steht, ist 1 − (1 − Auslöserate)^(Treffer in ihrer
+      Dauer davor); bei Blink und Steinhaut zieht der Verbrauch ab.
+    - Stufe 2, Auslöser außerhalb der Treffer: High Wire (−5 % je Stapel bis vier, 180 s) bei deinen Tötungen
+      (Dämonische Rüstung) oder Krits (Donnerrüstung, 5 %); Rehabilitation bei Krit (Kaiserinnenspange, 2 %); Excellence
+      in 9 s nach jeder Kombo mit einer Instinkt-Fähigkeit (Heldenkrone); Ausweichen +4 % nach einer Flucht
+      (Feiglingsmesser, Dauer im Text nicht genannt, gemessen am Status). Gemessen: Tötungen je Kampf, deine Krits und
+      Kombos je Sekunde.
+    - Stufe 3, Tempo und Ertrag: Gegenschaden (360 Potenz je physischem Treffer), Zusatzschaden (240 Potenz je
+      Auto-Angriff), Schaden-hoch- und Hast-Stapel, Krit-Stärke über den gemessenen Schaden je Potenz (K1) auf das
+      Tempo; TP und Schnelle Wiederkehr über die gemessene Mehrnutzung der Instinkt-Fähigkeiten; Beuterate über die
+      Beute, die sie mehr bringt; Marken +25 % über die gemessenen Marken je Kampf und den Gewinn je Marke im Laden;
+      Bewegung über den Anteil der Flächentreffer an deiner Last.
+  - *Umgesetzt, Stufe 1:* Messung je Treffer (`CrucibleBoard.RecordTaken`: Block, Parade, Aspekt, Aktion; Spurzeile
+    „crucible hits:“ am Kampfende) und die Bewertung von Blockstärke, Aufsaugen und den Status bei Block und Treffer
+    (`BeastmasterCrucibleEffects.cs`: `BlockFactor` und `EventCover` im Faktor der Ausrüstung, `Fold` und
+    `WornFactors`). Die Ladenzeile nennt je Teil, worauf die Bewertung steht (`EffectBasis`), und Status mit anderem
+    Auslöser als „not weighed yet“. Stufen 2 und 3 stehen im TODO.
+    - *Tragende Annahme:* Die Treffer des schwersten Kampfs sind mit der damals getragenen Ausrüstung gemessen; ein
+      Treffer, den ein getragener Blink aufhob, fehlt in ihnen. Die Bewertung unterschätzt deshalb, was ein zweites
+      Teil derselben Art bringt, und überschätzt nichts.
+    - *Feste Werte (Ausnahmen, A1016):* die Rückfälle 0,28 und 0,21 aus seinen Mitschnitten, bis zehn eigene Blöcke
+      gemessen sind; drei ungeblockte Treffer einer Aktion als Vergleich für einen Block; der Takt von 3 s der
+      Rehabilitation; der Faktor 2 beim Aufsaugen (der Treffer fällt weg und kommt als LP zurück).
+  - *SWOT von B:* Stärke: Kauf, Verkauf und Tausch wiegen jede Wirkung; ein Teil ohne Nutzen ist als solches belegt.
+    Schwäche: ein Modell je Wirkung. Chance: Der Effekt-Handler sieht jeden Treffer mit Ausgang und Element. Bedrohung:
+    Eine schlecht gemessene Rate überschätzt ein Teil; gemildert, weil jede Rate gemessen und nachgesteuert wird und der
+    Rückfall belegt ist.
+  - *Gegenthese:* Eine Zufallswirkung schützt nicht verlässlich vor dem einen tödlichen Treffer. Widerlegt für den
+    Vergleich: Ausweichen zählt die Skala ebenso als Erwartung, und der schwerste Kampf trägt die Streuung.
+  - *Falsifikation, ausgeliefert und nichts ändert sich?* Hält ein Brett kein Wasser, bringt der Wasserschild für sein
+    Aufsaugen 0; richtig so, und die Zeile sagt warum. Messweg: Die Ladenzeile nennt je Wirkung ihren Anteil
+    („blocks: …“, „absorbs water: …“); die Spur „crucible hits:“ nennt Blockanteil, Blockminderung und Elementanteile.
   *Tempo: Angriffswerte auf derselben Skala (A830; seine Hinweise vom 15.11.2026: „ist ‚hast' bei den buffs nicht eine
   beschleunigung der Angriffe und somit der angriffsstärke? … ich habe das gefühl, dass gewisse fähigkeitsboni überhaupt
   nicht gewertet werden", „je besser die begleiter im brett werden, desto geringer ist doch die gefahr. das müsste mit

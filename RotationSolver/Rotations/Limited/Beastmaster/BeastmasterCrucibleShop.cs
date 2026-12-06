@@ -29,7 +29,8 @@ public partial class BeastmasterRotation
 		float MagicVulnerability, float Evasion, float Movement, float Slow, float Recovery, float Curing, bool Life,
 		bool SelfHarm, List<string> Resists, string RestItem = "", float EscapeChance = 0f, int TreasureItems = 0,
 		string KillStack = "", float KillStackTaken = 0f, int KillStackMax = 0, float DamageDealt = 0f, float PhysicalDealt = 0f,
-		float MagicDealt = 0f, float CritRate = 0f, float Haste = 0f, bool AlsoFamiliar = false);
+		float MagicDealt = 0f, float CritRate = 0f, float Haste = 0f, bool AlsoFamiliar = false, float BlockStrength = 0f,
+		float AbsorbChance = 0f, byte AbsorbAspect = 0, List<CrucibleProc>? Procs = null);
 
 	/// <summary>
 	/// What a set of gear makes of the player's defences and of the team's pace, folded piece by piece (A830): his maximum HP
@@ -193,6 +194,8 @@ public partial class BeastmasterRotation
 	// A662: by run (CrucibleBoard.Run), not by area - a new run on the same board is the same area and starts without gear.
 	private static (int Run, List<ushort> Gear, int Slots)? _gearSeen;
 
+	private static readonly List<CrucibleGear> _wornScratch = [];
+
 	// A808: the gear RSR took from a treasure in this run.
 	private static (int Run, List<ushort> Gear)? _gearTaken;
 
@@ -222,6 +225,15 @@ public partial class BeastmasterRotation
 
 		var before = _gearSeen is { } seen && seen.Run == CrucibleBoard.Run ? seen.Gear : null;
 		_gearSeen = (CrucibleBoard.Run, gear, slots);
+
+		// A1016: the block strength worn, for the cut a block is measured with.
+		var strength = 0f;
+		foreach (var id in gear)
+		{
+			strength += CrucibleGearTable.TryGetValue(id, out var piece) ? piece.BlockStrength : 0f;
+		}
+
+		CrucibleBoard.WornBlockStrength = strength;
 		var same = before != null && before.Count == gear.Count;
 		for (var i = 0; same && i < gear.Count; i++)
 		{
@@ -242,6 +254,7 @@ public partial class BeastmasterRotation
 	/// </summary>
 	internal static (float Hp, float Taken, float Physical, float Magic) WornFactors()
 	{
+		// A1016: the fight's tests read this every frame - the pieces worn go into one list kept for it.
 		var fold = GearFold.Start(default);
 		if (_gearSeen is not { } seen || seen.Run != CrucibleBoard.Run)
 		{
@@ -249,14 +262,21 @@ public partial class BeastmasterRotation
 		}
 
 		var gear = CrucibleGearTable;
+		var worn = _wornScratch;
+		worn.Clear();
+		var blockStrength = 0f;
 		foreach (var id in seen.Gear)
 		{
 			if (gear.TryGetValue(id, out var piece))
 			{
 				fold.Add(piece, default);
+				worn.Add(piece);
+				blockStrength += piece.BlockStrength;
 			}
 		}
 
+		// A1016: as the shop's fold.
+		fold.Taken *= BlockFactor(blockStrength) * (1f - EventCover(worn));
 		return (fold.Hp, fold.Taken, fold.Physical, fold.Magic);
 	}
 
@@ -1750,6 +1770,13 @@ public partial class BeastmasterRotation
 					parts.Add($"the team deals damage x{pace:0.00} as fast");
 				}
 
+				// A1016: what its block strength, absorbing and granted statuses rest on, measured.
+				var basis = EffectBasis(piece);
+				if (basis.Length > 0)
+				{
+					parts.Add(basis);
+				}
+
 				var uncounted = UncountedEffects(id);
 				if (uncounted.Length > 0)
 				{
@@ -1859,7 +1886,8 @@ public partial class BeastmasterRotation
 	}
 
 	// What a piece of gear does that the scale does not measure, from its English effect text: a stat of its own name
-	// ("Block Strength +50%") other than those the scale reads (A830: the pace stats it reads), and an element it absorbs.
+	// ("Rapid Recast +25%") other than those the scale reads (A830: the pace stats it reads; A1016: block strength) and the
+	// resistances steps 2 and 4 weigh, and (A1016) counter and added damage, TP returned and critical hit power.
 	private static string UncountedEffects(ushort id)
 	{
 		var text = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.XBMItem>(ClientLanguage.English)?.GetRowOrDefault(id)?.Unknown3.ExtractText();
@@ -1873,16 +1901,32 @@ public partial class BeastmasterRotation
 		{
 			var name = stat.Groups["stat"].Value.Trim();
 			if (name is not ("Maximum HP" or "Damage Taken" or "Physical Vulnerability" or "Magic Vulnerability" or "Evasion" or "Slow"
-				or "Damage Dealt" or "Physical Damage Dealt" or "Magic Damage Dealt" or "Critical Hit Rate" or "Haste")
-				&& !names.Contains(name))
+				or "Damage Dealt" or "Physical Damage Dealt" or "Magic Damage Dealt" or "Critical Hit Rate" or "Haste"
+				or "Block Strength") && !name.EndsWith(" Resistance", StringComparison.Ordinal) && !names.Contains(name))
 			{
 				names.Add(name);
 			}
 		}
 
-		if (text.Contains("absorb", StringComparison.OrdinalIgnoreCase))
+		// A1016: counter and added damage, TP returned and critical hit power - stage 3 of concept 21.
+		if (text.Contains("each time you suffer", StringComparison.Ordinal))
 		{
-			names.Add("absorbing damage as HP");
+			names.Add("counter damage");
+		}
+
+		if (text.Contains("after each auto-attack", StringComparison.Ordinal))
+		{
+			names.Add("added damage after auto-attacks");
+		}
+
+		if (text.Contains("recover TP", StringComparison.Ordinal))
+		{
+			names.Add("TP returned");
+		}
+
+		if (text.Contains("Critical Hit Power", StringComparison.Ordinal))
+		{
+			names.Add("Critical Hit Power");
 		}
 
 		return string.Join(", ", names);
@@ -1989,11 +2033,15 @@ public partial class BeastmasterRotation
 		}
 
 		var fold = GearFold.Start(basis, pets > 0 ? fed / pets : 1f);
+		var blockStrength = 0f;
 		foreach (var piece in gear)
 		{
 			fold.Add(piece, basis);
+			blockStrength += piece.BlockStrength;
 		}
 
+		// A1016: block strength on the blocks measured, and what the set prevents or heals back on an event.
+		fold.Taken *= BlockFactor(blockStrength) * (1f - EventCover(gear));
 		return fold;
 	}
 
@@ -2676,6 +2724,8 @@ public partial class BeastmasterRotation
 			}
 
 			var kill = GearKillStack.Match(text);
+			var absorb = ReadAbsorb(text);
+			var procs = ReadProcs(text);
 			gear[(ushort)row.RowId] = new CrucibleGear(row.Unknown2.ExtractText(), maxHp, taken, physical, magic, evasion, movement, slow,
 				GearRecovery.Match(text) is { Success: true } recovery ? Percent(recovery.Groups["share"].Value) : 0f,
 				GearCuring.Match(text) is { Success: true } curing ? Percent(curing.Groups["share"].Value) : 0f,
@@ -2686,7 +2736,8 @@ public partial class BeastmasterRotation
 				kill.Success ? kill.Groups["status"].Value : string.Empty,
 				kill.Success ? Percent(kill.Groups["share"].Value) : 0f,
 				kill.Success ? CountOf(kill.Groups["max"].Value) : 0,
-				dealt, physicalDealt, magicDealt, crit, haste, text.Contains(AlsoFamiliarText, StringComparison.Ordinal));
+				dealt, physicalDealt, magicDealt, crit, haste, text.Contains(AlsoFamiliarText, StringComparison.Ordinal),
+				ReadBlockStrength(text), absorb.Chance, absorb.Aspect, procs.Count > 0 ? procs : null);
 		}
 
 		return gear;

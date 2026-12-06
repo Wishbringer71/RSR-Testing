@@ -2920,6 +2920,96 @@
    "status": "exception",
    "loop": "A1011",
    "reason": "Packing of the learned key (board << 16) | HP, the layout of CrucibleHpPoints: the HP of a result fit in 16 bits (ushort, checked on record), the board above them. A layout of the store, not a tuned value (A1011)."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/CrucibleBoard.cs",
+   "code": "private const float BlockShareFallback = 0.28f;",
+   "values": [
+    "0.28"
+   ],
+   "status": "exception",
+   "loop": "A1016",
+   "reason": "Share of the hits on him he blocked, measured in his 19 Crucible ACT logs of 11.11.-05.12.2026 (719 of 2549, magic included). A fallback from measurement until ten own blocks are counted (A1016)."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/CrucibleBoard.cs",
+   "code": "private const float BlockCutFallback = 0.21f;",
+   "values": [
+    "0.21"
+   ],
+   "status": "exception",
+   "loop": "A1016",
+   "reason": "What a block took off a hit without block strength in the same logs (median 0.79 of the plain hit of the same action over 41 actions). A fallback from measurement until ten blocks are measured (A1016)."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/CrucibleBoard.cs",
+   "code": "private const int PlainHitsForCut = 3;",
+   "values": [
+    "3"
+   ],
+   "status": "exception",
+   "loop": "A1016",
+   "reason": "The plain hits of an action a block is compared against before its cut counts - the fewest that give a mean, a statistical floor, not a game value (A1016)."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/CrucibleBoard.cs",
+   "code": "private const int BlocksMeasured = 10;",
+   "values": [
+    "10"
+   ],
+   "status": "exception",
+   "loop": "A1016",
+   "reason": "The blocks after which the measured block share and cut replace the fallbacks - a statistical floor, not a game value (A1016)."
+  },
+  {
+   "file": "RotationSolver/Rotations/Limited/Beastmaster/BeastmasterCrucibleEffects.cs",
+   "code": "private const float RegenTickSeconds = 3f;",
+   "values": [
+    "3"
+   ],
+   "status": "exception",
+   "loop": "A1016",
+   "reason": "The tick of an effect over time in the game, for Rehabilitation's 'at regular intervals'; the sheet gives no interval. Unproven for this status, named so in concept 21 (A1016)."
+  },
+  {
+   "file": "RotationSolver/Rotations/Limited/Beastmaster/BeastmasterCrucibleEffects.cs",
+   "code": "return percent / 100f;",
+   "values": [
+    "100"
+   ],
+   "status": "exception",
+   "loop": "A1016",
+   "reason": "Percent to share - the unit of the effect texts (A1016)."
+  },
+  {
+   "file": "RotationSolver/Rotations/Limited/Beastmaster/BeastmasterCrucibleEffects.cs",
+   "code": "set = unchecked((set * 31) + piece.Name.GetHashCode(StringComparison.Ordinal));",
+   "values": [
+    "31"
+   ],
+   "status": "exception",
+   "loop": "A1016",
+   "reason": "Multiplier of an ordered hash of the set of gear, the key of the cache - arithmetic, not a game value (A1016)."
+  },
+  {
+   "file": "RotationSolver/Rotations/Limited/Beastmaster/BeastmasterCrucibleEffects.cs",
+   "code": "if (_eventCover.Count > hits.Count * 64)",
+   "values": [
+    "64"
+   ],
+   "status": "exception",
+   "loop": "A1016",
+   "reason": "Bound of the cache of the cover per set of gear - memory, not a game value (A1016)."
+  },
+  {
+   "file": "RotationSolver/Rotations/Limited/Beastmaster/BeastmasterCrucibleEffects.cs",
+   "code": "saved += 2d * absorbed;",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1016",
+   "reason": "An absorbed hit does not land and comes back as HP: its damage counts twice, by the effect text 'absorb ... damage as HP' (A1016)."
   }
  ]
 }

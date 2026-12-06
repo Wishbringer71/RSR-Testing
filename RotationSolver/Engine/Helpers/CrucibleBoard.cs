@@ -194,7 +194,43 @@ internal static class CrucibleBoard
 		Other,
 	}
 
-	private readonly record struct Hit(double At, float Amount, HitKind Kind);
+	/// <summary>A668: a hit on the player in a fight - seconds since its first hit, damage, kind; A1016: whether he blocked it,
+	/// and its aspect (<see cref="Aspect"/>).</summary>
+	internal readonly record struct Hit(double At, float Amount, HitKind Kind, bool Blocked = false, byte Aspect = 0);
+
+	// A1016 (concept 21, "Wirkungen außerhalb der Skala"): the hits on the player since RSR loaded that landed and those he
+	// blocked; per action the damage of its plain hits; the cut of each blocked hit against them per point of block strength
+	// worn; the damage per aspect. Until measured, his 19 Crucible logs of 11.11.-05.12.2026 (ACT, 2549 hits on him): 28 % of
+	// the hits blocked, a block cut 21 % without block strength - fallbacks from measurement, not game values.
+	private static int _hitsLanded, _hitsBlocked;
+	private static readonly Dictionary<uint, (double Sum, int Hits)> _plainByAction = [];
+	private static (double Sum, int Blocks) _blockCuts;
+	private static readonly Dictionary<byte, double> _takenByAspect = [];
+	private static double _takenAspected;
+	private const float BlockShareFallback = 0.28f;
+	private const float BlockCutFallback = 0.21f;
+	private const int PlainHitsForCut = 3;
+	private const int BlocksMeasured = 10;
+
+	/// <summary>A1016: the block strength the gear worn adds (0.5 for +50 %), set where the gear held is read.</summary>
+	internal static float WornBlockStrength { get; set; }
+
+	/// <summary>A1016: the share of the hits that landed on the player he blocked - measured after ten blocks, else the fallback.</summary>
+	internal static float BlockShare => _hitsBlocked >= BlocksMeasured ? _hitsBlocked / (float)_hitsLanded : BlockShareFallback;
+
+	/// <summary>A1016: what a block takes off a hit per (1 + block strength) - measured after ten blocks, else the fallback.</summary>
+	internal static float BlockCut => _blockCuts.Blocks >= BlocksMeasured ? (float)(_blockCuts.Sum / _blockCuts.Blocks) : BlockCutFallback;
+
+	/// <summary>A1016: the aspect of a hit, the upper half of its second parameter (A582).</summary>
+	internal static byte AspectOf(ECommons.Hooks.ActionEffectTypes.EffectEntry entry) => (byte)(entry.param1 >> AspectShift);
+
+	/// <summary>A1016: the share of the player's damage taken that came with <paramref name="aspect"/>; 0 before any.</summary>
+	internal static float AspectShare(byte aspect)
+		=> _takenAspected > 0d && _takenByAspect.TryGetValue(aspect, out var taken) ? (float)(taken / _takenAspected) : 0f;
+
+	/// <summary>A1016: the hits of the heaviest fight - in this area, else over every board, as <see cref="Loads"/>.</summary>
+	internal static IReadOnlyList<Hit> HeaviestHits
+		=> _areaLoadsIn == DataCenter.TerritoryID && _areaLoads.Fights > 0 ? _areaHeaviestHits : _allHeaviestHits;
 
 	private static List<(uint Row, Enemy[] Enemies)> Fights => _fights ??= Read();
 
@@ -2019,12 +2055,32 @@ internal static class CrucibleBoard
 	/// K10 shop (A569): a hit of an enemy on the player in a fight of the Crucible, <paramref name="amount"/> damage of an
 	/// action of <paramref name="attackType"/> (the action sheet's AttackType). Effect handler, game thread.
 	/// </summary>
-	internal static void RecordTaken(uint attackType, uint amount, bool autoAttack = false)
+	internal static void RecordTaken(uint attackType, uint amount, bool autoAttack = false, bool blocked = false, bool parried = false,
+		byte aspect = 0, uint action = 0)
 	{
 		if (_fight == 0 || amount == 0)
 		{
 			return;
 		}
+
+		// A1016: the block share, the cut of a block against the plain hits of the same action, the damage per aspect.
+		_hitsLanded++;
+		if (blocked)
+		{
+			_hitsBlocked++;
+			if (_plainByAction.TryGetValue(action, out var plain) && plain.Hits >= PlainHitsForCut && plain.Sum > 0d)
+			{
+				var cut = 1d - (amount / (plain.Sum / plain.Hits));
+				_blockCuts = (_blockCuts.Sum + (Math.Max(0d, cut) / (1d + WornBlockStrength)), _blockCuts.Blocks + 1);
+			}
+		}
+		else if (!parried)
+		{
+			_plainByAction[action] = _plainByAction.TryGetValue(action, out var plain) ? (plain.Sum + amount, plain.Hits + 1) : (amount, 1);
+		}
+
+		_takenByAspect[aspect] = (_takenByAspect.TryGetValue(aspect, out var byAspect) ? byAspect : 0d) + amount;
+		_takenAspected += amount;
 
 		_paceHits++;
 		_takenAll += amount;
@@ -2046,7 +2102,7 @@ internal static class CrucibleBoard
 			_fightFirstHit = now;
 		}
 
-		_fightHits.Add(new Hit((now - _fightFirstHit).TotalSeconds, amount, kind));
+		_fightHits.Add(new Hit((now - _fightFirstHit).TotalSeconds, amount, kind, blocked, aspect));
 	}
 
 	/// <summary>
@@ -2345,6 +2401,24 @@ internal static class CrucibleBoard
 	private static void FinishLoad()
 	{
 		LearnLoad();
+
+		// A1016: what the gear's block strength and absorbing are weighed with (concept 21, "Wirkungen außerhalb der Skala").
+		if (_hitsLanded > 0)
+		{
+			var aspects = new List<string>();
+			foreach (var (aspect, taken) in _takenByAspect)
+			{
+				if (aspect != 0 && taken > 0d)
+				{
+					aspects.Add($"{(Aspect)aspect} {taken / _takenAspected:P0}");
+				}
+			}
+
+			DefenseTrace.Line($"crucible hits: {_hitsBlocked} of {_hitsLanded} hits on you blocked - {BlockShare:P0}"
+				+ (_hitsBlocked >= BlocksMeasured ? string.Empty : " (fallback, fewer than ten blocks)") + $"; a block cuts {BlockCut:P0} "
+				+ $"x (1 + block strength) over {_blockCuts.Blocks} measured" + (_blockCuts.Blocks >= BlocksMeasured ? string.Empty : " (fallback)")
+				+ $"; damage by aspect: {(aspects.Count > 0 ? string.Join(", ", aspects) : "none aspected")}");
+		}
 		if (_areaLoadsIn != _tracedArea)
 		{
 			_areaLoadsIn = _tracedArea;

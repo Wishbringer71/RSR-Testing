@@ -1,0 +1,332 @@
+using ECommons.DalamudServices;
+using System.Globalization;
+using System.Text.RegularExpressions;
+
+namespace RotationSolver.Rotations.Limited.Beastmaster;
+
+// A1016 (concept 21, "Wirkungen außerhalb der Skala"; his rule of 06.12.2026: "entweder hat ein gegenstand einen nutzen,
+// oder er hat keinen, wenn er nutzen hat, ist das zu belegen, zu messen und zu bewerten" - and the same without one): the
+// effects of beast gear beyond its stats - block strength, an element absorbed as HP, and the statuses it grants on an
+// event - read from the English effect text, weighed over the hits of the heaviest fight with the rates the fights measure.
+public partial class BeastmasterRotation
+{
+	/// <summary>A1016: what makes a piece grant its status.</summary>
+	private enum ProcTrigger : byte
+	{
+		Block,
+		Damage,
+		Crit,
+		Kill,
+		Combo,
+		Flee,
+		Evade,
+	}
+
+	/// <summary>A1016: what the granted status does, by its effect text.</summary>
+	private enum ProcEffect : byte
+	{
+		NullPhysical,
+		NullAll,
+		NullMagic,
+		Shield,
+		MagicCut,
+		TakenCut,
+		Regen,
+		Other,
+	}
+
+	/// <summary>A1016: a status a piece grants - on what, by what chance, what it does (its share), how long, how many stacks.</summary>
+	private readonly record struct CrucibleProc(ProcTrigger Trigger, float Chance, ProcEffect Effect, float Share, float Duration,
+		int MaxStacks, string Status);
+
+	private static readonly Regex GearBlockStrength = new(@"Block Strength \+(?<share>\d+)%", RegexOptions.CultureInvariant);
+	private static readonly Regex GearAbsorb = new(@"(?<chance>\d+)% chance to absorb (?<element>[a-z]+) damage as HP",
+		RegexOptions.CultureInvariant);
+	private static readonly Regex GearGrant = new(
+		@"(?:(?<chance>\d+)% chance (?:to grant|of granting) |Grants )(?:one stack of )?(?<status>[A-Z][A-Za-z' ]*?) (?:upon|for each) (?<event>[a-z][a-z ]*)",
+		RegexOptions.CultureInvariant);
+	// The share of an effect: what it absorbs, restores or takes off the damage taken - not the damage it adds (High Wire).
+	private static readonly Regex EffectShare = new(@"(?:damage taken by|totaling|Restores) (?<share>\d+)%", RegexOptions.CultureInvariant);
+
+	// "Rehabilitation Effect: Restores 3% of maximum HP at regular intervals" - the game's tick of an effect over time.
+	// Unproven for this status (concept 21); its healing counts one tick per this many seconds of its duration.
+	private const float RegenTickSeconds = 3f;
+
+	private static float ReadBlockStrength(string text)
+	{
+		var strength = 0f;
+		foreach (Match match in GearBlockStrength.Matches(text))
+		{
+			strength += Share(match.Groups["share"].Value);
+		}
+
+		return strength;
+	}
+
+	private static (float Chance, byte Aspect) ReadAbsorb(string text)
+	{
+		return GearAbsorb.Match(text) is { Success: true } absorb
+			&& Enum.TryParse<Aspect>(absorb.Groups["element"].Value, true, out var aspect)
+			? (Share(absorb.Groups["chance"].Value), (byte)aspect)
+			: (0f, (byte)0);
+	}
+
+	private static List<CrucibleProc> ReadProcs(string text)
+	{
+		var procs = new List<CrucibleProc>();
+		foreach (Match grant in GearGrant.Matches(text))
+		{
+			var status = grant.Groups["status"].Value;
+			var happening = grant.Groups["event"].Value;
+			ProcTrigger? trigger = happening.Contains("blocking", StringComparison.Ordinal) ? ProcTrigger.Block
+				: happening.Contains("suffering damage", StringComparison.Ordinal) ? ProcTrigger.Damage
+				: happening.Contains("critical hit", StringComparison.Ordinal) ? ProcTrigger.Crit
+				: happening.Contains("defeating", StringComparison.Ordinal) ? ProcTrigger.Kill
+				: happening.Contains("combo", StringComparison.Ordinal) ? ProcTrigger.Combo
+				: happening.Contains("fleeing", StringComparison.Ordinal) ? ProcTrigger.Flee
+				: happening.Contains("evad", StringComparison.Ordinal) ? ProcTrigger.Evade
+				: null;
+			if (trigger is not { } on)
+			{
+				continue;
+			}
+
+			var described = Regex.Match(text, Regex.Escape(status)
+				+ @" Effect: (?<effect>[^\n]+)(?:\nDuration: (?<duration>\d+)s)?(?:\nMaximum Stacks: (?<stacks>\d+))?",
+				RegexOptions.CultureInvariant);
+			var effect = described.Success ? described.Groups["effect"].Value : string.Empty;
+			var kind = effect.Contains("Nullifies most physical attacks", StringComparison.Ordinal) ? ProcEffect.NullPhysical
+				: effect.Contains("Nullifies most attacks", StringComparison.Ordinal) ? ProcEffect.NullAll
+				: effect.Contains("Reflects most magic attacks", StringComparison.Ordinal) ? ProcEffect.NullMagic
+				: effect.Contains("Absorbs damage totaling", StringComparison.Ordinal) ? ProcEffect.Shield
+				: effect.Contains("magic damage taken", StringComparison.OrdinalIgnoreCase) ? ProcEffect.MagicCut
+				: effect.Contains("damage taken", StringComparison.OrdinalIgnoreCase) ? ProcEffect.TakenCut
+				: effect.Contains("of maximum HP at regular intervals", StringComparison.Ordinal) ? ProcEffect.Regen
+				: ProcEffect.Other;
+			var share = kind is ProcEffect.Shield or ProcEffect.MagicCut or ProcEffect.TakenCut or ProcEffect.Regen
+				&& EffectShare.Match(effect) is { Success: true } percent ? Share(percent.Groups["share"].Value) : 0f;
+			var duration = described.Groups["duration"].Success
+				? float.Parse(described.Groups["duration"].Value, CultureInfo.InvariantCulture) : 0f;
+			var stacks = described.Groups["stacks"].Success
+				? int.Parse(described.Groups["stacks"].Value, CultureInfo.InvariantCulture) : 1;
+			var chance = grant.Groups["chance"].Success ? Share(grant.Groups["chance"].Value) : 1f;
+			procs.Add(new CrucibleProc(on, chance, kind, share, duration, stacks, status));
+		}
+
+		return procs;
+	}
+
+	private static float Share(string digits)
+	{
+		_ = float.TryParse(digits, NumberStyles.Integer, CultureInfo.InvariantCulture, out var percent);
+		return percent / 100f;
+	}
+
+	/// <summary>
+	/// A1016: the factor block strength <paramref name="strength"/> puts on the damage taken - a block (share b of the hits)
+	/// takes k × (1 + strength) of a hit instead of k, with b and k measured (CrucibleBoard).
+	/// </summary>
+	private static float BlockFactor(float strength)
+	{
+		var bk = CrucibleBoard.BlockShare * CrucibleBoard.BlockCut;
+		return Math.Max(0f, 1f - (bk * (1f + strength))) / Math.Max(1f - bk, float.Epsilon);
+	}
+
+	// A1016: the cover of a set over the heaviest fight, by the hits it held and the set - kept while neither changes, as the
+	// fold runs in the fight's tests too.
+	private static readonly Dictionary<(object Hits, int Count, int Set), float> _eventCover = [];
+
+	/// <summary>
+	/// A1016: the share of the damage of the heaviest fight a set of gear prevents or heals back by what it does on an event -
+	/// an element absorbed, and the statuses granted on a block or on a hit: Blink, Stoneskin, Reflect, Magic Vulnerability
+	/// Down, Rehabilitation -, as an expectation over that fight's hits in their order. 0 without such a piece or such a fight.
+	/// </summary>
+	private static float EventCover(List<CrucibleGear> gear)
+	{
+		var hits = CrucibleBoard.HeaviestHits;
+		var set = 0;
+		var any = false;
+		foreach (var piece in gear)
+		{
+			any |= piece.AbsorbChance > 0f || piece.Procs is { Count: > 0 };
+			set = unchecked((set * 31) + piece.Name.GetHashCode(StringComparison.Ordinal));
+		}
+
+		if (!any || hits.Count == 0 || Player is not { MaxHp: > 0u } player)
+		{
+			return 0f;
+		}
+
+		var key = ((object)hits, hits.Count, set);
+		if (_eventCover.TryGetValue(key, out var known))
+		{
+			return known;
+		}
+
+		if (_eventCover.Count > hits.Count * 64)
+		{
+			_eventCover.Clear();
+		}
+
+		var maxHp = (double)player.MaxHp;
+		var active = new List<(CrucibleProc Proc, double At, double Weight)>();
+		double total = 0d, saved = 0d;
+		foreach (var hit in hits)
+		{
+			total += hit.Amount;
+			double left = hit.Amount;
+			Expire(hit.At);
+
+			foreach (var piece in gear)
+			{
+				if (piece.AbsorbChance > 0f && piece.AbsorbAspect == hit.Aspect && hit.Aspect != 0)
+				{
+					// Absorbed: the damage does not land, and comes back as HP.
+					var absorbed = left * piece.AbsorbChance;
+					saved += 2d * absorbed;
+					left -= absorbed;
+				}
+			}
+
+			if (hit.Kind == CrucibleBoard.HitKind.Magic)
+			{
+				var notReflected = 1d;
+				var stacks = 0d;
+				var cut = 0f;
+				var max = 0;
+				foreach (var (proc, _, weight) in active)
+				{
+					if (proc.Effect == ProcEffect.NullMagic)
+					{
+						notReflected *= 1d - weight;
+					}
+					else if (proc.Effect == ProcEffect.MagicCut)
+					{
+						stacks += weight;
+						cut = proc.Share;
+						max = Math.Max(max, proc.MaxStacks);
+					}
+				}
+
+				var reflected = left * (1d - notReflected);
+				var lowered = (left - reflected) * cut * Math.Min(stacks, max);
+				saved += reflected + lowered;
+				left -= reflected + lowered;
+			}
+
+			if (hit.Kind == CrucibleBoard.HitKind.Physical)
+			{
+				var blinks = 0d;
+				foreach (var (proc, _, weight) in active)
+				{
+					blinks += proc.Effect == ProcEffect.NullPhysical ? weight : 0d;
+				}
+
+				var nullified = Math.Min(1d, blinks);
+				saved += left * nullified;
+				left -= left * nullified;
+				Consume(ProcEffect.NullPhysical, nullified);
+			}
+
+			// Stoneskin: what stands of it takes the rest of the hit.
+			for (var i = 0; i < active.Count && left > 0d; i++)
+			{
+				if (active[i].Proc.Effect == ProcEffect.Shield)
+				{
+					var taken = Math.Min(left, active[i].Weight);
+					saved += taken;
+					left -= taken;
+					active[i] = active[i] with { Weight = active[i].Weight - taken };
+				}
+			}
+
+			// What this hit sets off: on a block, or on damage that landed (the share not prevented).
+			var landed = hit.Amount > 0f ? left / hit.Amount : 0d;
+			foreach (var piece in gear)
+			{
+				if (piece.Procs is not { } procs)
+				{
+					continue;
+				}
+
+				foreach (var proc in procs)
+				{
+					var chance = proc.Trigger == ProcTrigger.Block ? (hit.Blocked ? proc.Chance : 0d)
+						: proc.Trigger == ProcTrigger.Damage ? proc.Chance * landed
+						: 0d;
+					if (chance <= 0d)
+					{
+						continue;
+					}
+
+					switch (proc.Effect)
+					{
+						case ProcEffect.Shield:
+							active.Add((proc, hit.At, chance * proc.Share * maxHp));
+							break;
+						case ProcEffect.Regen:
+							saved += chance * proc.Share * maxHp * Math.Floor(proc.Duration / RegenTickSeconds);
+							break;
+						case ProcEffect.NullPhysical or ProcEffect.NullMagic or ProcEffect.MagicCut:
+							active.Add((proc, hit.At, chance));
+							break;
+					}
+				}
+			}
+		}
+
+		var cover = total > 0d ? (float)Math.Min(1d, saved / total) : 0f;
+		_eventCover[key] = cover;
+		return cover;
+
+		void Expire(double now)
+		{
+			_ = active.RemoveAll(entry => entry.Proc.Duration > 0f && now - entry.At > entry.Proc.Duration);
+		}
+
+		void Consume(ProcEffect effect, double amount)
+		{
+			for (var i = 0; i < active.Count && amount > 0d; i++)
+			{
+				if (active[i].Proc.Effect == effect)
+				{
+					var used = Math.Min(amount, active[i].Weight);
+					amount -= used;
+					active[i] = active[i] with { Weight = active[i].Weight - used };
+				}
+			}
+		}
+	}
+
+	/// <summary>
+	/// A1016: what the event effects of <paramref name="piece"/> rest on - the measured rates and shares -, and those of its
+	/// triggers the scale does not weigh yet (crit, kill, combo, flight, evasion: stage 2), for the shop's line.
+	/// </summary>
+	private static string EffectBasis(CrucibleGear piece)
+	{
+		var parts = new List<string>();
+		if (piece.BlockStrength > 0f)
+		{
+			parts.Add($"block strength {piece.BlockStrength:+0%}: {CrucibleBoard.BlockShare:P0} of the hits on you blocked, a block cuts "
+				+ $"{CrucibleBoard.BlockCut:P0} x (1 + block strength)");
+		}
+
+		if (piece.AbsorbChance > 0f)
+		{
+			parts.Add($"absorbs {(Aspect)piece.AbsorbAspect} at {piece.AbsorbChance:P0}: {CrucibleBoard.AspectShare(piece.AbsorbAspect):P0} "
+				+ "of your damage taken was of it");
+		}
+
+		if (piece.Procs is { } procs)
+		{
+			foreach (var proc in procs)
+			{
+				parts.Add(proc.Trigger is ProcTrigger.Block or ProcTrigger.Damage
+					? $"{proc.Status} at {proc.Chance:P0} {(proc.Trigger == ProcTrigger.Block ? "of your blocks" : "of the hits landing")}"
+					: $"{proc.Status} on {proc.Trigger.ToString().ToLowerInvariant()}: not weighed yet");
+			}
+		}
+
+		return string.Join("; ", parts);
+	}
+}

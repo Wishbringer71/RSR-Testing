@@ -29883,6 +29883,45 @@ verhindert den zweiten.
 - *Prüfgrad:* Messung an seinen Mitschnitten. Die Zuordnung der Elemente in den ACT-Kennungen ist unbelegt. Die Form der
   Blockstärke ist eine Schätzung aus wenigen Fällen.
 
+### A1017 · Crucible: Block, Aufsaugen und Status bei Block und Treffer gemessen und bewertet (06.12.2026)
+
+- *Seine Vorgaben:*
+  - „die codeänderung kommt auch, aber nicht mit der blöden begründung, dass das was nicht gezählt werden kann drin
+    bleibt“.
+  - „entweder hat ein gegenstand einen nutzen, oder er hat keinen, wenn er nutzen hat, ist das zu belegen, zu messen und
+    zu bewerten“.
+  - „und wenn er keinen nutzen hat, ist das ebenfalls zu belegen, zu messen und zu bewerten“.
+  - Damit gilt Option B aus A1016. Option A (Schutz ohne Bewertung) hat er verworfen.
+- *Umsetzung, Stufe 1:*
+  - `CrucibleBoard.RecordTaken` misst je Treffer auf dich Block, Parade, Aspekt und Aktion. Daraus entstehen Blockanteil,
+    Blockminderung je (1 + Blockstärke), Schadensanteile je Element und die Trefferfolge des schwersten Kampfs mit Ausgang
+    und Element.
+  - Spurzeile am Kampfende: „crucible hits: …“.
+  - `BeastmasterCrucibleEffects.cs` liest aus den Wirktexten Blockstärke, Aufsaugen (Chance, Element) und die Status, die
+    ein Teil auf ein Ereignis gibt (Auslöser, Chance, Wirkung, Anteil, Dauer, Stapel).
+    - `BlockFactor` setzt die Blockstärke auf die gemessenen Blöcke.
+    - `EventCover` wiegt Aufsaugen, Blink, Steinhaut, Reflexion, magische Verwundbarkeit und Rehabilitation bei Block und
+      Treffer als Erwartung über die Trefferfolge.
+    - Beides geht in den Faktor der Ausrüstung (`Fold`, `WornFactors`) und damit in Kauf, Verkauf, Tausch, Wegtest und
+      Lager.
+  - Die Ladenzeile nennt je Teil die gemessene Grundlage (`EffectBasis`). Status mit anderem Auslöser stehen dort als „not
+    weighed yet“.
+  - Am Wirktext geprüft (xivapi v2, 06.12.2026): 20 Teile tragen eine solche Wirkung, jede wird mit Auslöser, Chance,
+    Dauer und Stapeln gelesen. Gefunden und behoben: Der Anteil von High Wire las die 10 % Schaden statt der 5 %
+    Minderung.
+- *Code-Prüfung (inline):*
+  - Befund, behoben: `WornFactors` legte je Aufruf eine Liste an und läuft über `BareShare` im Kampf. Jetzt nutzt es eine
+    gehaltene Liste.
+  - Die Bewertung ist je Satz und Trefferfolge zwischengespeichert. Keine Rekursion: `EventCover` liest nur die Treffer.
+- *Tragende Annahme:* Die Trefferfolge ist mit der damals getragenen Ausrüstung gemessen. Die Bewertung unterschätzt ein
+  zweites Teil gleicher Art und überschätzt nichts.
+- *Offen:* Stufen 2 und 3 (TODO „Skala wiegt Wirkungen nach Krit, Tötung, Kombo, Tempo und Ertrag nicht“).
+- *Vorhersagen:*
+  - `crucible-hits-measured`: Nach einem Lauf steht „crucible hits:“ in der Spur.
+  - `crucible-block-weighed`: Jede Ladenzeile eines Teils mit Blockstärke nennt Blockanteil und Blockminderung.
+  - Widerlegt wäre die Messung, wenn der gemessene Blockanteil fern von 28 % liegt, ohne dass sich die Gegner ändern.
+- *Prüfgrad:* Compile, Prüfskripte, Einlesen an allen 75 Wirktexten. Die Wirkung im Laden steht aus.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
