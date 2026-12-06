@@ -2614,6 +2614,22 @@ on a pack once a fight, all of them in the final fight (Crucible only)".
        hat. Listet eines zehn von zehn, ist keiner frei, und Ausrüstung kommt nur noch über den Tausch. Das gilt auch für
        den Rückgriff des Schatzes („nothing here adds safety; it does not harm you“).
     6. *Verkauf im Laden:* Im Laden heißt das Stück, das ein Tausch freigibt, „sell Y (+N tokens) first“ statt „drop“.
+       - *Erlös und mehrere Tausche (A1013, seine Frage vom 06.12.2026: „was ist mit verkauf von weniger geeigneten
+         equipment und verbrauchsgegenständen gegen bessere angebote im shop? wurde das berücksichtigt?“):* Bezahlbar
+         ist ein Tausch mit dem Erlös des verkauften Stücks (Preis minus Verkaufspreis); gewertet wird der Gewinn je
+         netto ausgegebener Marke. Der Laden tauscht, solange ein Tausch auf der Skala gewinnt, nicht nur einmal je
+         Besuch: Jeder Tausch wird gegen das dann Gehaltene neu gewogen. „Buy“ hält vor jeder Tauschzeile an, bis ihr
+         Stück verkauft ist; danach wiegt der Laden neu, und der Platz ist frei.
+       - *Punkte im letzten Laden (A1013):* Bei vollen Ausrüstungsplätzen tauscht die Punktephase (P6) ein Teil ohne
+         Nutzen auf dem restlichen Weg (Skala 0, kein geschütztes Stück) gegen eines mit mehr maximaler LP, wenn die
+         Punkte der Differenz (gelernte Punkte je LP × deine maximalen LP × Unterschied der Anteile) über der Schwelle
+         liegen und die Marken samt Erlös reichen. Wettrüsten bleibt dabei erhalten, die Zahl der Teile ändert sich nicht.
+       - *Gegenthese:* Ein Teil ohne Wert auf der Skala kann im Endkampf doch nützen (Ausweichen, Tempo). Teilweise
+         widerlegt: Die Skala wiegt das Tempo, soweit es deine Last senkt (A830); was sie nicht zählt, nennt die
+         Empfehlung („not counted“). Preis: ein ungezählter Nutzen des verkauften Teils.
+       - *SWOT:* Stärke: mehr Schutz oder Punkte für dieselben Marken. Schwäche: Jeder Tausch kostet einen Klick mehr
+         (Verkauf von Hand). Chance: Teure Teile werden erreichbar. Bedrohung: Er verkauft und kauft dann nicht;
+         dann fehlt das Stück. Gemildert: Die Empfehlung nennt beides in einer Zeile, „Buy“ hält vor der Zeile.
        Verkauft werden außerdem Stücke ohne Nutzen auf dem restlichen Weg, wenn der erwartete Zufluss bis zum Endkampf mehr
        Plätze verlangt, als frei sind (je Art, Ausrüstung mit 0,89 je Fenster gemessen):
        - *Ohne Nutzen* heißt: Die Skala gibt dem Stück gegen das übrige Gehaltene keinen Wert, es ist kein Schadens- oder

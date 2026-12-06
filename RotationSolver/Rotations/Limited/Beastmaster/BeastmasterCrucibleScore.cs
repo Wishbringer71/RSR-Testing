@@ -121,14 +121,19 @@ public partial class BeastmasterRotation
 	/// <paramref name="owned"/> grows with each pick.
 	/// </summary>
 	private static List<CrucibleShopPick> PointPicks(List<(int Row, ushort Item, int Price)> offers, int tokens,
-		List<CrucibleGear> owned, int gearSlots, int above, out int spent)
+		List<CrucibleGear> owned, int gearSlots, List<ushort> heldItems, uint board, int above, out int spent)
 	{
 		spent = 0;
 		var picks = new List<CrucibleShopPick>();
 		var free = gearSlots - owned.Count;
-		if (SpoilsAhead() is not 0 || free <= 0 || tokens <= 0)
+		if (SpoilsAhead() is not 0 || tokens <= 0)
 		{
 			return picks;
+		}
+
+		if (free <= 0)
+		{
+			return PointTrades(offers, tokens, owned, heldItems, board, above, out spent);
 		}
 
 		var gear = CrucibleGearTable;
@@ -195,6 +200,74 @@ public partial class BeastmasterRotation
 				Choose(i + 1, cost + candidates[i].Price, value + candidates[i].Points);
 				chosen.RemoveAt(chosen.Count - 1);
 			}
+		}
+	}
+
+	/// <summary>
+	/// A1013 (concept 21, "Plätze über das Brett", 6): with every gear slot held, the last shop trades a piece of no use on the
+	/// way left (nothing on the scale, not a kept piece) for one with more maximum HP, while the points of the difference lie
+	/// above <paramref name="above"/> and the tokens with what the piece sells for pay it; one trade after the other against
+	/// what is then held. Walking Armory stays, the count of pieces does not change. Each trade waits for its sale
+	/// (<see cref="_shopSwaps"/>).
+	/// </summary>
+	private static List<CrucibleShopPick> PointTrades(List<(int Row, ushort Item, int Price)> offers, int tokens,
+		List<CrucibleGear> owned, List<ushort> heldItems, uint board, int above, out int spent)
+	{
+		spent = 0;
+		var picks = new List<CrucibleShopPick>();
+		var perHp = CrucibleBoard.HpPointsPerHp(CrucibleBoard.CurrentBoard) is { } slope && Player is { MaxHp: > 0 } player
+			? slope * player.MaxHp
+			: 0f;
+		if (perHp <= 0f)
+		{
+			return picks;
+		}
+
+		var gear = CrucibleGearTable;
+		var taken = new HashSet<int>();
+		while (true)
+		{
+			var load = BoardLoad(owned, board, out var harms);
+			(int Row, ushort Id, int Price, CrucibleGear Piece, CrucibleGear Drop, ushort DropId, int Net, float Gain)? best = null;
+			foreach (var (row, id, price) in Unworn(offers, owned))
+			{
+				if (taken.Contains(row) || !gear.TryGetValue(id, out var piece) || piece.SelfHarm || piece.Movement < 0f || piece.Slow > 0f)
+				{
+					continue;
+				}
+
+				foreach (var drop in owned)
+				{
+					var dropId = GearIdOf(drop);
+					if (dropId == 0 || KeptPiece(dropId, harms) || HeldWorth(dropId, heldItems, owned, load) > 0f)
+					{
+						continue;
+					}
+
+					var net = price - SellPriceOf(dropId);
+					var gain = perHp * (piece.MaxHp - drop.MaxHp);
+					if (net <= tokens - spent && gain > above && (best is not { } known || gain > known.Gain
+						|| (gain == known.Gain && net < known.Net)))
+					{
+						best = (row, id, price, piece, drop, dropId, net, gain);
+					}
+				}
+			}
+
+			if (best is not { } trade)
+			{
+				return picks;
+			}
+
+			_ = taken.Add(trade.Row);
+			_ = owned.Remove(trade.Drop);
+			owned.Add(trade.Piece);
+			spent += trade.Net;
+			var dropName = ClientItemName(trade.DropId, trade.Drop.Name);
+			_shopSwaps.Add((trade.Row, dropName));
+			picks.Add(new CrucibleShopPick(trade.Row, ClientItemName(trade.Id, trade.Piece.Name), trade.Price,
+				$"points before the final fight: +{trade.Gain:0} for its maximum HP {trade.Piece.MaxHp:+0%} against "
+				+ $"{trade.Drop.MaxHp:+0%}; sell {dropName} (+{SellPriceOf(trade.DropId)} tokens) first - it brings nothing on the way left"));
 		}
 	}
 

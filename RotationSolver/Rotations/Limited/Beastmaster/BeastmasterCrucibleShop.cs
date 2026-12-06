@@ -414,7 +414,8 @@ public partial class BeastmasterRotation
 	public static string CrucibleShopStatus { get; private set; } = string.Empty;
 
 	// A1011: the trade in the list - its row and the piece to sell before it - which "Buy" leaves to the sale.
-	private static (int Row, string Sell)? _shopSwap;
+	// A1011, A1013: the rows bought only after the sale of a held piece, with that piece's name.
+	private static readonly List<(int Row, string Sell)> _shopSwaps = [];
 
 	/// <summary>K10: buy the recommended rows, one at a time, each checked before the next.</summary>
 	public static void RequestCrucibleShop()
@@ -549,7 +550,7 @@ public partial class BeastmasterRotation
 
 		// A1011: a trade waits for its sale - bought with no slot free, the game asks what to part with, and on 05.12.2026 the
 		// Ring of Sacrifice went for a shield.
-		if (_shopSwap is { } swap && swap.Row == row)
+		if (_shopSwaps.Find(trade => trade.Row == row) is { Sell: { Length: > 0 } } swap)
 		{
 			_shopWanted = null;
 			CrucibleShopStatus = $"sell {swap.Sell} in the shop first, then Buy again";
@@ -676,6 +677,8 @@ public partial class BeastmasterRotation
 				+ $"free, ~{inflow.Gear:0.0} piece(s) expected"
 			: $"crucible slots: {itemsFree} item slot(s) free - no slot kept for spoils: "
 				+ (SpoilsYield() == null ? "no spoils counted yet" : SpoilsAhead() == null ? "the way is not read" : "no spoils before the final fight"));
+		_shopSwaps.Clear();
+
 		// A1011 (P6): the last shop before the final fight weighs gear by its points - while you carry the way without more
 		// purchases, after a second life and the cover against a status that kills (steps 1 and 2) and before the scale; else
 		// with what safety leaves. While Geizhals stands, only above its points.
@@ -686,8 +689,8 @@ public partial class BeastmasterRotation
 			picks = RankOffers(offers, budget, int.MaxValue, owned, gearSlots, heldItems, itemSlots, board, out var coverSpent,
 				deathCoverOnly: keepSpending, keep: keepSpending ? 0 : keepTokens, itemReserve: itemReserve, lifeAndCoverOnly: true);
 			var rest = Without(offers, picks);
-			var points = PointPicks(rest, budget - coverSpent - keepTokens, owned, gearSlots, coinStands && coverSpent == 0 ? coinPoints : 0,
-				out var pointSpent);
+			var points = PointPicks(rest, budget - coverSpent - keepTokens, owned, gearSlots, heldItems, board,
+				coinStands && coverSpent == 0 ? coinPoints : 0, out var pointSpent);
 			spent = coverSpent + pointSpent;
 			picks.AddRange(points);
 			if (!keepSpending || points.Count > 0)
@@ -704,47 +707,82 @@ public partial class BeastmasterRotation
 				deathCoverOnly: keepSpending, keep: keepSpending ? 0 : keepTokens, itemReserve: itemReserve);
 			if (!keepSpending)
 			{
-				picks.AddRange(PointPicks(Without(offers, picks), budget - spent - keepTokens, owned, gearSlots,
+				picks.AddRange(PointPicks(Without(offers, picks), budget - spent - keepTokens, owned, gearSlots, heldItems, board,
 					coinStands && spent == 0 ? coinPoints : 0, out var lateSpent));
 				spent += lateSpent;
 			}
 		}
 
 		// A1009: with no slot of its kind free, the offer that brings the most over the weakest piece held, per token, as the
-		// last pick - the piece goes for tokens first.
-		_shopSwap = null;
-		if (!keepSpending && (heldItems.Count >= itemSlots || owned.Count >= gearSlots))
+		// last pick - the piece goes for tokens first. A1013: paid with what that piece sells for, the gain per token spent net,
+		// and again against what is then held, while a trade gains.
+		if (!keepSpending)
 		{
-			CrucibleShopPick? swap = null;
-			var swapDrop = string.Empty;
-			var bestGain = 0f;
-			foreach (var (row, id, price) in offers)
+			while (heldItems.Count >= itemSlots || owned.Count >= gearSlots)
 			{
-				var isGear = gear.ContainsKey(id);
-				if (picks.Exists(pick => pick.Row == row) || price > budget - spent - keepTokens
-					|| (isGear ? owned.Count < gearSlots : heldItems.Count < itemSlots)
-					|| SwapFor(id, heldItems, owned, board) is not { } trade)
+				CrucibleShopPick? swap = null;
+				(ushort Drop, string DropName)? swapDrop = null;
+				var swapNet = 0;
+				var bestGain = 0f;
+				foreach (var (row, id, price) in offers)
 				{
-					continue;
+					var isGear = gear.ContainsKey(id);
+					if (picks.Exists(pick => pick.Row == row) || (isGear ? owned.Count < gearSlots : heldItems.Count < itemSlots)
+						|| SwapFor(id, heldItems, owned, board) is not { } trade)
+					{
+						continue;
+					}
+
+					var proceeds = SellPriceOf(trade.Drop);
+					var net = price - proceeds;
+					if (net > budget - spent - keepTokens)
+					{
+						continue;
+					}
+
+					var gain = (trade.OfferWorth - trade.DropWorth) / Math.Max(net, 1);
+					if (gain > bestGain)
+					{
+						bestGain = gain;
+						swapDrop = (trade.Drop, trade.DropName);
+						swapNet = net;
+						swap = new CrucibleShopPick(row, ClientItemName(id, EnglishItemName(id)), price, $"{trade.Why}; sell {trade.DropName} "
+							+ $"(+{proceeds} tokens) first - it brings {trade.DropWorth:P0} against {trade.OfferWorth:P0}");
+					}
 				}
 
-				var gain = (trade.OfferWorth - trade.DropWorth) / Math.Max(price, 1);
-				if (gain > bestGain)
+				if (swap is not { } chosen || swapDrop is not { } dropped)
 				{
-					bestGain = gain;
-					swapDrop = trade.DropName;
-					swap = new CrucibleShopPick(row, ClientItemName(id, EnglishItemName(id)), price, $"{trade.Why}; sell {trade.DropName} "
-						+ $"(+{SellPriceOf(trade.Drop)} tokens) first - it brings {trade.DropWorth:P0} against {trade.OfferWorth:P0}");
+					break;
 				}
-			}
 
-			if (swap is { } chosen)
-			{
 				picks.Add(chosen);
-				spent += chosen.Price;
-			}
+				spent += swapNet;
+				_shopSwaps.Add((chosen.Row, dropped.DropName));
+				if (gear.TryGetValue(dropped.Drop, out var gone))
+				{
+					_ = owned.Remove(gone);
+				}
+				else
+				{
+					_ = heldItems.Remove(dropped.Drop);
+				}
 
-			_shopSwap = swap is { } traded ? (traded.Row, swapDrop) : null;
+				foreach (var (row, id, _) in offers)
+				{
+					if (row == chosen.Row)
+					{
+						if (gear.TryGetValue(id, out var piece))
+						{
+							owned.Add(piece);
+						}
+						else
+						{
+							heldItems.Add(id);
+						}
+					}
+				}
+			}
 		}
 
 		// A1009: what the spoils to come need the slot of - sold by hand in the shop's window.

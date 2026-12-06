@@ -29737,6 +29737,29 @@ verhindert den zweiten.
   - Widerlegt wäre B, wenn ein Begleiter fällt, während Gegner in der Reichweite eines gehaltenen Schadensgegenstands
     ihn angreifen und keine Zeile „saves“ kommt.
 
+### A1013 · Crucible: Tausch im Laden mit Erlös, mehrfach und für Punkte (06.12.2026)
+
+- *Seine Frage:* „was ist mit verkauf von weniger geeigneten equipment und verbrauchsgegenständen gegen bessere angebote im
+  shop? wurde das berücksichtigt?“ Einordnung: Frage mit Prüfauftrag.
+- *Befund am Code (Stand 602be9740):* Teilweise berücksichtigt. Bei vollem Platz einer Art maß der Laden ein Angebot am
+  schwächsten ungeschützten gehaltenen Stück und empfahl „sell … first“ (A1009, A1011). Drei Lücken:
+  1. Der Erlös des verkauften Stücks zählte beim Bezahlen nicht; ein Tausch, den erst der Erlös bezahlbar macht, fiel heraus.
+  2. Höchstens ein Tausch je Ladenbesuch.
+  3. Die Punktephase (P6) griff nur bei freien Ausrüstungsplätzen. Bei zehn Teilen tauschte sie kein Teil ohne Nutzen
+     gegen eines mit mehr maximaler LP (Meisterschild +35 %: rund 465 Punkte auf Brett 3).
+  - Bekannte Grenze, unverändert: Der Tausch wiegt keinen Schaden (Sicherheit vor Schaden, Konzept 21).
+- *Behebung (Konzept 21, „Plätze über das Brett“, 6):*
+  - Bezahlt wird mit dem Erlös (Preis minus Verkaufspreis), gewertet je netto ausgegebener Marke.
+  - Der Laden tauscht, solange ein Tausch gewinnt, jeder gegen das dann Gehaltene. „Buy“ hält vor jeder Tauschzeile
+    an (`_shopSwaps`).
+  - Bei vollen Ausrüstungsplätzen tauscht der letzte Laden ein Teil ohne Nutzen auf dem restlichen Weg gegen eines mit
+    mehr maximaler LP (`PointTrades`), über der Geizhals-Schwelle.
+- *Gegenthese und SWOT:* im Konzept. Preis: ein ungezählter Nutzen des verkauften Teils; ein Verkauf ohne folgenden Kauf.
+- *Vorhersage (`predictions/2026-12-06.json`):* `crucible-shop-trade-net`: Jede Tauschzeile nennt den Erlös und den
+  Grund in einer der beiden Formen.
+- *Prüfgrad:* Code statisch, Compile, Prüfskripte. Keine Prüfrunde: Die Anforderung ist eine Erweiterung von Z19 und
+  Z20 ohne neue Zeile; die Wirkung im Spiel steht aus.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

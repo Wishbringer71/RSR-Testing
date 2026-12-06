@@ -12,5 +12,12 @@
   "kind": "each",
   "situation": "learned: .+ (lays a harmful status|strengthens or heals)",
   "match": "learned: .+ - (its casts are worth stopping from now on|an area cast: stopped only where it reaches the party, as any area attack)$"
+ },
+ {
+  "id": "crucible-shop-trade-net",
+  "archive": "A1013",
+  "kind": "each",
+  "situation": "crucible shop: .+ - .*sell .+ \\(\\+[0-9]+ tokens\\) first",
+  "match": "crucible shop: .+ for [0-9]+ - .+; sell .+ \\(\\+[0-9]+ tokens\\) first - (it brings [0-9]+ ?% against [0-9]+ ?%|it brings nothing on the way left)$"
  }
 ]
