@@ -656,7 +656,10 @@ public partial class BeastmasterRotation
 		// and the healing he holds, only the cover against a status that kills whatever the HP - buying anything else ends the
 		// bonus Geizhals (500) for no danger the loads show.
 		var carries = CarriesToFinal(true, out var carried, out var heaviestWay);
-		var keepSpending = NoSpendBonusStands(boughtRows) && carries;
+		// A1012 (review N2): what the last shop's points weigh against while no token is spent - Geizhals.
+		var coinStands = NoSpendBonusStands(boughtRows);
+		var coinPoints = CrucibleBoard.BonusPoints(CrucibleBoard.ScoreBonus.CoinClutcher);
+		var keepSpending = coinStands && carries;
 
 		// K15 (A829, rule 2): weighed, and the tokens noted for the rate a fight, at every shop - also while Geizhals keeps it.
 		var keepTokens = TokensToKeep(budget, carries);
@@ -683,8 +686,8 @@ public partial class BeastmasterRotation
 			picks = RankOffers(offers, budget, int.MaxValue, owned, gearSlots, heldItems, itemSlots, board, out var coverSpent,
 				deathCoverOnly: keepSpending, keep: keepSpending ? 0 : keepTokens, itemReserve: itemReserve, lifeAndCoverOnly: true);
 			var rest = Without(offers, picks);
-			var coinPoints = keepSpending ? CrucibleBoard.BonusPoints(CrucibleBoard.ScoreBonus.CoinClutcher) : 0;
-			var points = PointPicks(rest, budget - coverSpent - keepTokens, owned, gearSlots, coinPoints, out var pointSpent);
+			var points = PointPicks(rest, budget - coverSpent - keepTokens, owned, gearSlots, coinStands && coverSpent == 0 ? coinPoints : 0,
+				out var pointSpent);
 			spent = coverSpent + pointSpent;
 			picks.AddRange(points);
 			if (!keepSpending || points.Count > 0)
@@ -701,7 +704,8 @@ public partial class BeastmasterRotation
 				deathCoverOnly: keepSpending, keep: keepSpending ? 0 : keepTokens, itemReserve: itemReserve);
 			if (!keepSpending)
 			{
-				picks.AddRange(PointPicks(Without(offers, picks), budget - spent - keepTokens, owned, gearSlots, 0, out var lateSpent));
+				picks.AddRange(PointPicks(Without(offers, picks), budget - spent - keepTokens, owned, gearSlots,
+					coinStands && spent == 0 ? coinPoints : 0, out var lateSpent));
 				spent += lateSpent;
 			}
 		}
@@ -863,9 +867,8 @@ public partial class BeastmasterRotation
 		CoverStatuses(true);
 		budget = Math.Max(spent, full - keep);
 
-		// K15 (A690): the shop kept for the no-spending bonus recommends only that cover; A1011: the last shop's points come
-		// after a second life and that cover.
-		if (deathCoverOnly || lifeAndCoverOnly)
+		// K15 (A690): the shop kept for the no-spending bonus recommends only that cover.
+		if (deathCoverOnly)
 		{
 			spentAll = spent;
 			return picks;
@@ -874,6 +877,13 @@ public partial class BeastmasterRotation
 		// 4 (A659: before the HP scale). Against each other status of the board's fights that costs safety - control, actions
 		// prevented, damage over time: what HP and mitigation do not stop; the scale weighs only HP.
 		CoverStatuses(false);
+
+		// A1011, A1012 (review M1): the last shop's points come after a second life and the covers of steps 2 and 4.
+		if (lifeAndCoverOnly)
+		{
+			spentAll = spent;
+			return picks;
+		}
 
 		// A single pick (a treasure, A656): gear and items on one scale - the HP each brings over the rest of the board - once a
 		// fight is measured; the order below stays for the shop and before the first measurement.

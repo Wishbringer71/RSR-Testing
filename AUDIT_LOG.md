@@ -29698,6 +29698,24 @@ verhindert den zweiten.
   schneller fiele, als die Angreifer fallen. Das gilt fast immer, wenn er einen Boss hält, und dann ginge ein
   Gegenstand auf den Boss allein. Behoben: B verlangt jetzt auch, dass der Wurf Angreifer tötet und der Begleiter die
   übrigen überlebt. Konzept vor Code.
+- *Unabhängige Prüfrunde (Konzept 21, Anforderungen Z21 bis Z25, eine Runde; `review_rounds.json`):*
+  - Ergebnis: ein hoher, vier mittlere, zehn niedrige Befunde. Jeder ist am Code nachgeprüft, bevor er übernommen
+    wurde.
+  - H1, Endfüllung: Die zurückgehaltene Heilung fehlte gegen einen großen Treffer. Sie wartet jetzt nur, solange deine
+    LP minus der schwersten gemessenen Last des Endkampfs über der Trank-Linie liegen und kein Treffer auf dich
+    angekündigt ist.
+  - Mittlere, je mit Anforderung:
+    - M1 (Z23): Schritt 4 kommt vor die Punktephase.
+    - M2 (Z23 gegen den Wegtest): Ein Serum, das mit dem Karmesinband als Heilung zählt, geht nur gegen gefährliche
+      Zustände.
+    - M3 (Z25): Eine unbekannte Restzeit zählt als ein GCD.
+    - M4 (Z25): Ausnahme mit Begründung im Konzept; der Gegenstandsbonus wiegt mehr.
+  - Niedrige:
+    - Behoben: N1 (keine bremsenden Teile für Punkte), N2 (Geizhals-Schwelle nach Stand), N4 (Suche nur über passende
+      Auswahlen, die 30-Bit-Grenze entfällt samt Ausnahme), N5 (0 Punkte = gekappt, nicht gelernt), N9 (keine
+      Allokation je Frame), N10 (Tabelle Z25).
+    - Mit Preis im Konzept: N3, N6, N7, N8.
+  - Die Korrekturen sieht keine Prüfrunde mehr: Sie sind ungeprüft außer durch Build und Prüfskripte.
 - *Audit A1011 und A1012 (06.12.2026, Stand vor dem Commit):*
   - Durchgang 1, mechanisch: jede geänderte Datei, 10 Dateien unter `RotationSolver` (A1011 und A1012).
   - Durchgang 2, je Defektklasse:

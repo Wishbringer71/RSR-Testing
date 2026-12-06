@@ -2260,7 +2260,11 @@ on a pack once a fight, all of them in the final fight (Crucible only)".
     dich höher gegen den nächsten großen Treffer. Im Endkampf ist alles übrig, geht aber erst im Fenster vor seinem Ende
     (ein GCD je gehaltenem Heilgegenstand, A908): Dort zählen die LP am Ende, und ein früh getrunkener Trank hebt die LP, die
     die Heilung der Begleiter danach überheilt (A1011, P5; 05.12.2026, Lauf 2: 2 s nach Beginn getrunken, Ende bei 78 %).
-    Unter der Trank-Linie heilt Regel 1 auch im Endkampf sofort.
+    Das Warten gilt nur, solange deine LP minus der schwersten gemessenen Last dieses Kampfes (`LoadNow`, sonst der
+    schwerste je gemessene Kampf) über deiner Trank-Linie liegen und kein Treffer auf dich angekündigt ist; sonst geht
+    der größte Trank, der nicht überheilt, wie vor A1011 (Prüfrunde A1012, H1: Regel 1 sieht nur die LP jetzt, keinen
+    angekündigten Treffer, und der Wegtest rechnet die gehaltene Heilung als verfügbar). Unter der Trank-Linie heilt
+    Regel 1 auch im Endkampf sofort.
   - *Schaden dorthin, wo er am meisten bringt (zu 13):* Jeder Schadensgegenstand hat in jedem Kampf einen Wert –
     Potenz mal der Summe über die getroffenen Gegner aus eins plus Schwächezuschlag. Im laufenden Kampf zählt, wen er jetzt
     trifft; in einem anstehenden Kampf (`CrucibleRoute.BattlesAhead`, der Endkampf eingeschlossen) jede Gegnerart, die
@@ -2302,6 +2306,12 @@ on a pack once a fight, all of them in the final fight (Crucible only)".
       alle vier Ebenbilder 3 s nach ihrem Erscheinen, und keiner fiel.
     - *Optionen:* (0) belassen; (A) nie auf ferne Gegner warten; (B) wie oben; (C) Regel 7 gibt den letzten
       Heilgegenstand für den Begleiter frei; (D) der Begleiter zieht sich zurück, wenn er fiele.
+    - *Grenzen (Prüfrunde A1012):* Eine unbekannte Restzeit eines Angreifers zählt als ein GCD, nicht als unendlich (M3):
+      sonst ginge der Wurf beim ersten Treffer eines frisch erschienenen Adds, und die Wartezeit aus A665 entfiele. Der
+      Strom ist `EnemyDanger.Rate` (Schaden auf die Gruppe samt Heilgewinn); er überschätzt den Strom auf den Begleiter
+      eher, Preis: ein Wurf zu früh. Solange ein Gegenstandsbonus steht und der Weg getragen ist, wirft K8 keinen
+      Schadensgegenstand (`NonSafetyItemsGo`), auch nicht für den Begleiter (M4): Sparsamkeit oder Sammelleidenschaft
+      (750 bis 1.000 Punkte) wiegen mehr als die 250 für Keine Verluste.
     - *SWOT:*
       - (A) stärkt jeden Wurf früher, schwächt ihn um jeden Gegner, der noch käme. Fast immer greift jemand an, A hebt
         das Warten also fast überall auf (Bedrohung: der Wert gegen Rudel, A665).
@@ -2706,7 +2716,10 @@ on a pack once a fight, all of them in the final fight (Crucible only)".
        sind (`CrucibleRoute.BattlesAhead`, Zufallsfelder eingeschlossen). Ist der Weg ungelesen, gelten wie bisher alle
        Kämpfe des Bretts.
     2. K8 setzt ein Serum gegen jeden Zustand ein, den der laufende Kampf laut Blatt gibt und gegen den der Laden es
-       kaufen würde (`HarmsOf`), nicht nur gegen sperrende oder tödliche.
+       kaufen würde (`HarmsOf`), nicht nur gegen sperrende oder tödliche. Ein Serum, das mit deiner Ausrüstung als
+       Heilung zählt (Karmesinband), geht nur gegen gefährliche Zustände: Der Wegtest rechnet es als Heilung (Prüfrunde
+       A1012, M2). Der Zufluss der Beute zählt Augen, Sand und Reraiser nie als Platz, auch wenn K8 sie für einen Bonus
+       hält; der Laden hält dann einen Platz zu wenig frei (N6, Preis benannt).
     3. Der Zufluss zählt nur Gegenstände, die einen Platz halten. Augen, Sand der Zeit und Reraiser verbraucht K8 beim
        Nehmen, wenn ihr Status nicht schon steht.
     4. „Buy“ hält vor einem Tausch an, solange kein Platz der Art frei ist. Der Status nennt das Stück, das zuerst zu
@@ -2749,12 +2762,18 @@ on a pack once a fight, all of them in the final fight (Crucible only)".
       Schritten der Sicherheit Ausrüstung nach Punkten: Wettrüsten, wenn die gehaltenen und gekauften Teile alle
       Plätze füllen, und je Teil die Punkte seiner maximalen LP (gelernte Steigung × deine maximalen LP × sein Anteil).
       Trägst du den Weg zum Endkampf schon ohne weitere Käufe (Wegtest K15), wählt der Laden diese Teile nach dem zweiten
-      Leben und der Deckung gegen tödliche Zustände (Schritte 1 und 2) und vor der Skala, sonst mit dem, was danach übrig
-      ist. Erkennbar: Lauf 1 vom 05.12. hätte den Rundschild (322) statt Bestien-Pulver III
+      Leben, der Deckung gegen tödliche Zustände und der gegen Zustände, die Sicherheit kosten (Schritte 1, 2 und 4; Prüfrunde
+      A1012, M1), und vor der Skala, sonst mit dem, was danach übrig ist. Ausgeschlossen sind Teile, die dich langsamer machen
+      (Bewegung, Verlangsamung; N1). Solange Geizhals steht und noch keine Marke ausgegeben ist, kauft die Punktephase nur
+      über dessen Punkten (N2). „Letzter Laden“ heißt: Auf dem kürzesten Weg folgt kein Kampf mehr; führt eine Gabelung
+      über einen Gegnerplatz, kostet das Plätze oder einen Bonus, keine Sicherheit, weil der Wegtest den schwersten Weg
+      rechnet (N3, Preis benannt). Erkennbar: Lauf 1 vom 05.12. hätte den Rundschild (322) statt Bestien-Pulver III
       (560) genommen, zehn Teile, +500. Gegenthese: Ein Teil für Punkte fehlt als Heilung im Endkampf. Widerlegt, wo der
       Wegtest ohne ihn trägt; sonst kommen die Punkte erst nach der Sicherheit.
     - P7 *Gelernte Steigung der LP-Punkte:* aus jeder Abrechnung je Brett die LP und ihre Punkte; die Steigung erst ab zwei
-      verschiedenen LP. Ohne sie bewertet P6 nur Wettrüsten.
+      verschiedenen LP. Ohne sie bewertet P6 nur Wettrüsten. Eine Abrechnung mit 0 Punkten zählt nicht: Unter einer
+      Schwelle werden die Punkte auf 0 gekappt (15.11.2026, Brett 1: 252 LP, 0 Punkte), und sie läge nicht auf der Geraden
+      (N5).
   - *Offen (TODO, mit Konzeptstelle):*
     - Entschieden (A1012), *Wegtest mit dem Laden vor dem Endkampf:* Gemessen über alle Spuren führten 44 von 60 Läden
       Heilung (73 %), der Laden vor dem Endkampf 28 von 38 (74 %); welcher, zeigt erst der Laden. Ohne Rast ginge Lauf 1
@@ -3095,7 +3114,7 @@ on a pack once a fight, all of them in the final fight (Crucible only)".
   | Z22 | wie Z21 | überzählige Heilung geht im Endkampf erst im Fenster vor seinem Ende; unter der Trank-Linie heilt Regel 1 sofort | `SpareHeal` | Spur „crucible item: … the final fight ends in …“ |
   | Z23 | „wofür waren die immunitätstränke am ende gedacht?“ (Frage, 05.12.) | K8 setzt ein Serum gegen jeden Zustand des laufenden Kampfes, gegen den der Laden es kauft; Laden, Tausch und Verkauf lesen die Kämpfe auf dem Weg | `AgainstAilments`, `BoardLoad` | Spur „crucible item: … against … in this fight“ |
   | Z24 | „ich habe den opferring verkauft, weil du es anscheinend nicht konntest“ (Hinweis, 05.12.) | „Buy“ hält vor einem Tausch an, solange kein Platz frei ist; jede Empfehlung mit Grund | `BuyNext`, `_shopSwap` | Spur „… waits for the sale of … - stopped“ |
-  | Z25 | „ebenso jeden kampf … analysieren …, dabei auch die adds des gegners beachten“ (05.12.) | ein Schadensgegenstand geht sofort, wenn die Gegner in seiner Reichweite deinen Begleiter schneller töten, als sie fallen | `DamageItem` | Spur „crucible item: … saves …“ |
+  | Z25 | „ebenso jeden kampf … analysieren …, dabei auch die adds des gegners beachten“ (05.12.) | ein Schadensgegenstand geht sofort, wenn die Gegner in seiner Reichweite deinen Begleiter schneller töten, als sie fallen, und der Wurf so viele tötet, dass er die übrigen überlebt | `DamageItem` | Spur „crucible item: … saves …“ |
   *Grundlagen (belegt):* Der Levelcap ist der Synchronrang des Bretts (`XBMContent`, Spalte 36: 5, 10, 15, 20, 25); wer
   darüber steht, kämpft mit ihm, wer darunter steht, mit dem eigenen. Jeder Begleiter im Kader bekommt Erfahrung, mit
   oder ohne Horn (sein Hinweis), höchstens 255 je Lauf, nach Rang gegenüber dem Brett

@@ -576,7 +576,7 @@ public partial class BeastmasterRotation
 		var roomOnly = keepNoItem && !NoItemBonusAtStake && !finalFight && SlotsShortForSpoils(crucible, out _, out _);
 		if (slot < 0 && InCombat && (!keepNoItem || roomOnly))
 		{
-			slot = SpareHeal(crucible, player, finalFight, roomOnly, out why);
+			slot = SpareHeal(crucible, player, finalFight, roomOnly, line, out why);
 		}
 
 		// A664 (synergy): against a boss, the Beast Tonic before the healing item - it raises the maximum HP the item heals a
@@ -936,9 +936,16 @@ public partial class BeastmasterRotation
 	{
 		covers = 0;
 		why = string.Empty;
-		foreach (var harm in CrucibleBoard.HarmsOf(CrucibleBoard.Fight))
+		// A1012 (review N9): the fight's statuses as the set they are, without an enumerator allocated each frame.
+		if (CrucibleBoard.HarmsOf(CrucibleBoard.Fight) is not HashSet<uint> harms)
 		{
-			if (_serumCovers.Contains(harm) || (keepNoItem && !(CrucibleBoard.Ailments is ICollection<uint> dangerous && dangerous.Contains(harm))))
+			harms = [];
+		}
+
+		foreach (var harm in harms)
+		{
+			var dangerousHarm = CrucibleBoard.Ailments is ICollection<uint> dangerous && dangerous.Contains(harm);
+			if (_serumCovers.Contains(harm) || (keepNoItem && !dangerousHarm))
 			{
 				continue;
 			}
@@ -946,8 +953,11 @@ public partial class BeastmasterRotation
 			var name = StatusName(harm);
 			for (var slot = 0; slot < crucible->Inventory.Length; slot++)
 			{
+				// A1012 (review M2): a serum that heals with the gear you wear counts as healing on the way; it goes only
+				// against a dangerous status.
 				if (TryItem(crucible, slot, CrucibleItemKind.ResistAilment, out var serum) && serum.Status.Length > 0
-					&& name.Contains(serum.Status, StringComparison.OrdinalIgnoreCase))
+					&& name.Contains(serum.Status, StringComparison.OrdinalIgnoreCase)
+					&& (dangerousHarm || serum.HealCarrying.Length == 0 || !WearsGearNamed(serum.HealCarrying)))
 				{
 					covers = harm;
 					why = $"against {name} in this fight";
@@ -1134,7 +1144,8 @@ public partial class BeastmasterRotation
 				{
 					var rate = EnemyDanger.Rate(hostile, out _, out _);
 					var ttk = hostile.GetTTK();
-					var lives = float.IsNaN(ttk) ? float.PositiveInfinity : ttk;
+					// A1012 (review M3): an unknown time to kill counts as one GCD - a fresh add's first hit is no reason to throw.
+					var lives = float.IsNaN(ttk) ? DataCenter.DefaultGCDTotal : ttk;
 					onFamiliar += rate;
 					attackersLive = Math.Max(attackersLive, lives);
 					if (perPotency is { } fpp && fpp > 0f && add * fpp >= hostile.CurrentHp)
@@ -1561,7 +1572,7 @@ public partial class BeastmasterRotation
 	// fight all of it, once it ends within a GCD for each healing item held (A1011). Of that, the largest item that does
 	// not overheal him; just before the final fight ends, the smallest that brings him to full (A695).
 	private static unsafe int SpareHeal(InstanceContentCrucibleOfTheUnbroken* crucible, IBattleChara player, bool finalFight,
-		bool roomOnly, out string why)
+		bool roomOnly, float line, out string why)
 	{
 		why = string.Empty;
 		var missing = 1f - player.GetHealthRatio();
@@ -1619,8 +1630,15 @@ public partial class BeastmasterRotation
 		{
 			// A1011 (P5): before that window the spare healing waits - the HP at the end count, and a potion drunk early
 			// lifts HP the familiars' healing then overheals (05.12.2026, run 2: drunk 2 s into the fight, ended at 78 %).
-			// Below his potion line rule 1 heals as before.
-			return -1;
+			// A1012 (review H1): only while the heaviest load this fight dealt you leaves you above your potion line and no hit
+			// is announced on you - rule 1 sees only the HP now; else the largest that does not overheal goes, as before.
+			var dip = LoadNow(CrucibleBoard.Fight) ?? (CrucibleBoard.Loads is { } known && player.MaxHp > 0
+				? (float)(known.Heaviest.Damage / player.MaxHp)
+				: 1f);
+			if (player.GetHealthRatio() - dip >= line && !HitAnnouncedOn(player))
+			{
+				return -1;
+			}
 		}
 
 		var spare = roomOnly ? 0f : held;

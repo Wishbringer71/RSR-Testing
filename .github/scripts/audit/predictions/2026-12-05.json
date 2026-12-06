@@ -39,7 +39,7 @@
   "archive": "A1011",
   "kind": "present",
   "situation": "crucible window XBMResult PostRefresh",
-  "match": "crucible result: [0-9]+ HP at the end brought [0-9]+ points on board [0-9]+ - ([0-9]+[,.][0-9]{3} points a HP over the results kept|one result, no slope yet)$"
+  "match": "crucible result: [0-9]+ HP at the end brought [0-9]+ points on board [0-9]+ - ([0-9]+[,.][0-9]{3} points a HP over the results kept|one result, no slope yet|capped at 0, not learned)$"
  },
  {
   "id": "crucible-shop-pick-reason",

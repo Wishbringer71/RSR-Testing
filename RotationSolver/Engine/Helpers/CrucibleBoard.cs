@@ -1660,6 +1660,14 @@ internal static class CrucibleBoard
 			return;
 		}
 
+		// A1012 (review N5): below a threshold the points are capped at 0 (15.11.2026, board 1: 252 HP, 0 points) - off the
+		// line, so not learned.
+		if (points == 0)
+		{
+			DefenseTrace.Line($"crucible result: {hp} HP at the end brought 0 points on board {board} - capped at 0, not learned");
+			return;
+		}
+
 		lock (OtherConfiguration.CrucibleHpPointsGate)
 		{
 			OtherConfiguration.CrucibleHpPoints[(board << 16) | hp] = (int)points;
