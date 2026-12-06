@@ -37,12 +37,6 @@ dafür 0. Die Ladenzeile nennt den Grund; die Teile können als „ohne Nutzen�
 Einheit der Krit-Stärke am Spiel belegen, den Anteil vermeidbarer Flächentreffer an der Last messen. *Konzept:* 21,
 „Wirkungen außerhalb der Skala“.
 
-### Zu weit gefasste Vorhersagen scheitern dauerhaft · U
-*Wirkung:* Keine im Kampf; jede Auswertung meldet dieselben Fehlschläge (`level-core-low`, `level-below-cap`,
-`burstwatch-no-general-actions`, `bst-axe-waits-for-tp`, `bst-horn-waits-for-lock`, `harmful-cast-then-stopped`), und ein
-echter Fehlschlag fällt darunter weniger auf. *Ort:* `.github/scripts/audit/predictions/`. *Nächster Schritt:* je
-Vorhersage prüfen, ob sie noch etwas misst; die tragfähigen enger fassen (neue Fassung), die überholten entfernen.
-
 ## Offene Arbeit
 
 ### Release-Text seit 7.5.8.12+wsh2 leer · N
@@ -111,7 +105,8 @@ Konflikt bringen. *Auflösung:* Ein Member zieht beim nächsten Eingriff in ihn 
 ohne Schaden, die keine Rotation fragt; die Ausnahmen gelten nur Aktionen aller Klassen, GCDs, Abwehr und Bewegung
 (A855, A864). *Kosten:* eine Angabe ohne Wirkung im Kampf in jeder Zeile des Beastmasters. *Auflösung:* ein
 Merkmal aus den Blättern, das Hilfsaktionen von Fähigkeiten mit Wirkung trennt, ohne echte Abklingzeiten wie Buffs
-auszuschließen; bis dahin bleibt die Vorhersage `burstwatch-no-general-actions` für den Beastmaster widerlegt (A897).
+auszuschließen. Die Vorhersage `burstwatch-no-all-class-actions` (A1024) prüft nur Aktionen aller Klassen und lässt
+„Analysieren" deshalb aus.
 Gesucht am 20.11.2026 (A937): Im Aktionsblatt gleicht Gauge in Kategorie, Ziel, Reichweite, Abklingzeit und Kosten
 Capture; kein Feld trennt sie.
 *Konzept:* 03, „Bereit, aber nicht genutzt".

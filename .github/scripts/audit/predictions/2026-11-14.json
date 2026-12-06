@@ -1,38 +1,114 @@
 [
-  {"id": "gaze-3499-landed-model", "archive": "A786",
-   "kind": "each", "situation": "gaze: landed #3499 ", "match": "\\(0 looking the safe way by RSR's eye\\)"},
-  {"id": "gaze-3499-avoided", "archive": "A786",
-   "kind": "present", "situation": "gaze: turned .*#3499 ", "match": "gaze: avoided #3499 "},
-  {"id": "gaze-no-hit-after-turn", "archive": "A783",
-   "kind": "absent", "situation": "gaze: turned ", "match": "gaze: hit despite "},
-  {"id": "raise-no-enemy-label", "archive": "A788",
-   "kind": "absent", "situation": "raise: .* dead ", "match": "raise: .* - an enemy$"},
-  {"id": "hook-no-fault", "archive": "A794",
-   "kind": "absent", "situation": "combat started", "match": "hook fault: "},
-  {"id": "team-levels", "archive": "A796",
-   "kind": "present", "situation": "crucible team: requested ", "match": "crucible team: requested .* levels"},
-  {"id": "exception-none", "archive": "A798",
-   "kind": "absent", "situation": "combat started", "match": " exception: "},
-  {"id": "result-ranks-read", "archive": "A799",
-   "kind": "absent", "situation": "crucible window XBMResult PostRefresh", "match": "crucible result: ranks not read"},
-  {"id": "lock-cut-rises", "archive": "A800",
-   "kind": "present", "situation": "beastmaster state: ", "match": "action timing over the fight: .* cut ([2-9]|[1-9][0-9]+) ms"},
-  {"id": "team-true-ranks", "archive": "A803",
-   "kind": "present", "situation": "crucible team: goal ", "match": "crucible team: goal \\w+ - requested .*\\b([1-9]|1[0-9]|2[0-5])\\+? game"},
-  {"id": "team-ranks-not-zero", "archive": "A803",
-   "kind": "absent", "situation": "crucible team: goal ", "match": "crucible team: goal \\w+ - requested .* 0\\+? unknown"},
-  {"id": "team-rank-step-runs", "archive": "A803",
-   "kind": "present", "situation": "crucible team: goal ", "match": "crucible team rank [1-9][0-9]? on board "},
-  {"id": "level-core-low", "archive": "A805",
-   "kind": "present", "situation": "crucible team: goal Level ", "match": "crucible team: goal Level - requested (.*\\b[6-9] game){3}"},
-  {"id": "level-below-cap", "archive": "A806",
-   "kind": "absent", "situation": "crucible team: goal Level ", "match": "crucible team: goal Level - requested .*\\b(1[0-9]|2[0-5])\\+? game"},
-  {"id": "board-familiar-loss", "archive": "A807",
-   "kind": "present", "situation": "crucible result: ", "match": "crucible board [1-5]: the familiars lost \\d+ HP"},
-  {"id": "crucible-synced", "archive": "A807",
-   "kind": "absent", "situation": "crucible agents \\(fight", "match": "above the level the content syncs to"},
-  {"id": "gear-held-traced", "archive": "A808",
-   "kind": "present", "situation": "crucible window XBMContentsTreasure PostRefresh", "match": "crucible gear held: .*(Opferring|Sacrifice)"},
-  {"id": "gaze-refused-names-gaze", "archive": "A809",
-   "kind": "each", "situation": "gaze: refused an action", "match": "gaze: refused an action - no safe facing within its cone while .+ lands in [0-9][.,][0-9]{2} s"}
+ {
+  "id": "gaze-3499-landed-model",
+  "archive": "A786",
+  "kind": "each",
+  "situation": "gaze: landed #3499 ",
+  "match": "\\(0 looking the safe way by RSR's eye\\)"
+ },
+ {
+  "id": "gaze-3499-avoided",
+  "archive": "A786",
+  "kind": "present",
+  "situation": "gaze: turned .*#3499 ",
+  "match": "gaze: avoided #3499 "
+ },
+ {
+  "id": "gaze-no-hit-after-turn",
+  "archive": "A783",
+  "kind": "absent",
+  "situation": "gaze: turned ",
+  "match": "gaze: hit despite "
+ },
+ {
+  "id": "raise-no-enemy-label",
+  "archive": "A788",
+  "kind": "absent",
+  "situation": "raise: .* dead ",
+  "match": "raise: .* - an enemy$"
+ },
+ {
+  "id": "hook-no-fault",
+  "archive": "A794",
+  "kind": "absent",
+  "situation": "combat started",
+  "match": "hook fault: "
+ },
+ {
+  "id": "team-levels",
+  "archive": "A796",
+  "kind": "present",
+  "situation": "crucible team: requested ",
+  "match": "crucible team: requested .* levels"
+ },
+ {
+  "id": "exception-none",
+  "archive": "A798",
+  "kind": "absent",
+  "situation": "combat started",
+  "match": " exception: "
+ },
+ {
+  "id": "result-ranks-read",
+  "archive": "A799",
+  "kind": "absent",
+  "situation": "crucible window XBMResult PostRefresh",
+  "match": "crucible result: ranks not read"
+ },
+ {
+  "id": "lock-cut-rises",
+  "archive": "A800",
+  "kind": "present",
+  "situation": "beastmaster state: ",
+  "match": "action timing over the fight: .* cut ([2-9]|[1-9][0-9]+) ms"
+ },
+ {
+  "id": "team-true-ranks",
+  "archive": "A803",
+  "kind": "present",
+  "situation": "crucible team: goal ",
+  "match": "crucible team: goal \\w+ - requested .*\\b([1-9]|1[0-9]|2[0-5])\\+? game"
+ },
+ {
+  "id": "team-ranks-not-zero",
+  "archive": "A803",
+  "kind": "absent",
+  "situation": "crucible team: goal ",
+  "match": "crucible team: goal \\w+ - requested .* 0\\+? unknown"
+ },
+ {
+  "id": "team-rank-step-runs",
+  "archive": "A803",
+  "kind": "present",
+  "situation": "crucible team: goal ",
+  "match": "crucible team rank [1-9][0-9]? on board "
+ },
+ {
+  "id": "board-familiar-loss",
+  "archive": "A807",
+  "kind": "present",
+  "situation": "crucible result: ",
+  "match": "crucible board [1-5]: the familiars lost \\d+ HP"
+ },
+ {
+  "id": "crucible-synced",
+  "archive": "A807",
+  "kind": "absent",
+  "situation": "crucible agents \\(fight",
+  "match": "above the level the content syncs to"
+ },
+ {
+  "id": "gear-held-traced",
+  "archive": "A808",
+  "kind": "present",
+  "situation": "crucible window XBMContentsTreasure PostRefresh",
+  "match": "crucible gear held: .*(Opferring|Sacrifice)"
+ },
+ {
+  "id": "gaze-refused-names-gaze",
+  "archive": "A809",
+  "kind": "each",
+  "situation": "gaze: refused an action",
+  "match": "gaze: refused an action - no safe facing within its cone while .+ lands in [0-9][.,][0-9]{2} s"
+ }
 ]

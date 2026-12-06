@@ -986,9 +986,12 @@ hängt fast jede an einer weiteren Bedingung des Spiels oder der Rotation, und j
   der Natur noch Gefahr oder Deckung ihn hält.
 - *Anspornen, Anfeuern:* Instinktstapel und TP-Grenzen. *Zähnefletschen, Provozieren:* die Deckung durch den Begleiter
   nach der Abwägung seiner und der eigenen Lebenspunkte (A530), Zähnefletschen dazu das Kampfzeichen von Brett 1.
-Kein Defekt belegbar. Die Teilgründe (`BasicCheck:<Teil>`, `Cooldown:<Teil>`) nennt die Zeile erst ab Build 33778ad29;
-der nächste Upload aus dem Crucible bestätigt oder widerlegt die Zuordnung (Vorhersagen
-`bst-horn-waits-for-lock`, `bst-axe-waits-for-tp`).
+Kein Defekt belegbar. Die Teilgründe (`BasicCheck:<Teil>`, `Cooldown:<Teil>`) nennt die Zeile ab Build 33778ad29. In
+den Spuren vom 05. und 06.12.2026 kamen dazu: beim Horn `BasicCheck:ActionCheck` (dieses Horn ist schon aktiv oder sein
+Platz leer) und `BasicCheck:GameStatus` (das Spiel sperrt es, solange ein Begleiter steht oder abzieht), bei der Axt
+`BasicCheck:ActionCheck` (unter 100 TP, oder 250 TP mit der Meisterschaft der Instinkte) und `NoTarget` (kein Gegner in
+Reichweite). Jeder andere Teilgrund widerlegt die Zuordnung (Vorhersagen `bst-horn-refused-by-condition`,
+`bst-axe-refused-by-condition`, A1024).
 
 **Die Leiste liest RSR aus ClientStructs (A621):** TP, TP des Begleiters, aktives Horn, Kompass, Kombozahl,
 Verwandtschaft und Instinkte kommen aus `JobGaugeManager.Instance()->Beastmaster` (FFXIVClientStructs

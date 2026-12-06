@@ -30118,6 +30118,40 @@ verhindert den zweiten.
 - *Vorhersage:* `crucible-loot-weighed`: Jede Zeile eines Diebesteils nennt die Heilung aus der Beute.
 - *Prüfgrad:* Compile, Prüfskripte. Die Wirkung im Laden steht aus.
 
+### A1024 · Dauerhaft scheiternde Vorhersagen: drei neu gefasst, drei entfernt (06.12.2026)
+
+- *Auftrag:* TODO „Zu weit gefasste Vorhersagen scheitern dauerhaft“ (A1011, A1020), sein Auftrag „todo im vollen loop“.
+- *Grundlage:* `evaluate_predictions.py` über die Spuren vom 05.12. (zwei) und 06.12.2026, je Fehlschlag die Zeilen und
+  der Code dazu.
+- *Neu gefasst (Grund am Code):*
+  - `burstwatch-no-general-actions` (A855) → `burstwatch-no-all-class-actions`. „Analysieren“ fällt aus der Liste; so
+    heißt auch die Beastmaster-Aktion Gauge (A1011). In den gebundenen Sitzungen trug nur dieser Name die Fehlschläge;
+    Teleport, Fahrzeugaktionen und die übrigen standen nur in der Spur vom 17.11., vor A855.
+  - `bst-horn-waits-for-lock` (A869) → `bst-horn-refused-by-condition`. Zugelassen sind jetzt auch
+    `BasicCheck:ActionCheck` (`ModifyFirstBattlehornPvE`: dieses Horn ist schon aktiv oder sein Platz leer) und
+    `BasicCheck:GameStatus` (das Spiel sperrt das Horn). Sie gilt für alle drei Hörner.
+  - `bst-axe-waits-for-tp` (A869) → `bst-axe-refused-by-condition`. Zugelassen sind jetzt auch `BasicCheck:ActionCheck`
+    (`ModifyAvalancheAxePvE`: unter 100 TP, oder 250 TP mit der Meisterschaft der Instinkte) und `NoTarget`.
+  - Beide neuen Fassungen sind „absent“ mit negativem Vorgriff. Vorher genügte ein passendes Horn in der Zeile; jetzt
+    schlägt jeder nicht zugelassene Teilgrund an jedem Horn an. Erprobt an allen vier Spuren: Treffer nur in der Spur vom
+    17.11. mit den bloßen „BasicCheck“ und „Cooldown“ von vor A855.
+- *Entfernt (Bilanz):*
+  - `level-core-low` (A805) und `level-below-cap` (A806) galten Brett 2. Die Zeile „crucible team: goal Level -
+    requested …“ nennt das Brett nicht; seit dem 05.12. kam jede Anforderung auf Brett 3, und dort scheiterten beide
+    bei richtiger Wahl. Ein Urteil hätten sie nur, wenn er Brett 2 unter Level spielt, und auch dann nur über die Zeile
+    davor. Die Regeln selbst sind am 06.12. von Hand bestätigt: angefordert Rang 14 und 15; die auf Rang 16 aus dem
+    Ergebnis um 10:55 blieben um 11:01 liegen.
+  - `harmful-cast-then-stopped` (A995) setzte voraus, dass die gelernte Aktion wiederkommt und der Job ein Mittel hat,
+    das „stop a cast“ schreibt. Beides zeigt die Spur nicht. Am 06.12. kamen „Schmelzklinge“ (vier weitere Wirken, ACT)
+    und „Heilendes Wasser“ (fünf in zehn Sekunden) wieder; gespielt wurde der Beastmaster. Er hat weder Schlaf noch
+    Tiefschlag noch Stolperfalle; seine Unterbrechung (Seelenschmerz, W4) schreibt keine solche Zeile. Kein Defekt.
+    Sie schlug fünfmal ohne Defekt an. Ob die Regel stoppt, prüft die Auswertung eines Uploads von Hand: die Zeile
+    „stop a cast -> … casting <gelernte Aktion>“ bei einem Job mit Stoppmittel.
+- *Nachgezogen:* Konzept 01 (Teilgründe des Beastmasters), Konzept 21 (Vorhersagen des Leveln), TODO (BurstWatch,
+  technische Schuld).
+- *Prüfgrad:* an den vier Spuren und konstruierten Fällen geprüft; Prüfskripte. Die neuen Fassungen urteilen ab dem
+  nächsten Upload mit diesem Build.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

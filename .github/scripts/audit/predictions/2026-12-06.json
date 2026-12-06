@@ -89,5 +89,26 @@
   "kind": "each",
   "situation": "crucible (shop|treasure): (Diebesgewand|Diebeshandschuhe|Diebesstiefel|Thief's Garb|Thief's Gloves|Thief's Boots) for [0-9]+ - ",
   "match": "loot \\+[0-9]+ ?%: ~[0-9]+ ?% of your HP in healing from [0-9]+ spoils"
+ },
+ {
+  "id": "burstwatch-no-all-class-actions",
+  "archive": "A1024",
+  "kind": "absent",
+  "situation": "ready but unused over the fight",
+  "match": "(Teleport|Rückführung|Entziffern|Ausgraben|Return|Decipher|Dig|Großflammenwerfer|Megastrahl|Rotorbrecher|Laserschwert|Doppelraketenschlag|Dampfausstoß|Auftanken|3000-Tonzen-Geschoss|Visier) [0-9]"
+ },
+ {
+  "id": "bst-horn-refused-by-condition",
+  "archive": "A1024",
+  "kind": "absent",
+  "situation": "ready but unused over the fight: .*Kampfhorn I{1,3} [0-9,.]+ s in [0-9]+ \\(refused",
+  "match": "Kampfhorn I{1,3} [0-9,.]+ s in [0-9]+ \\(refused(?: [A-Za-z:]+ [0-9]+)*? (?!(?:Cooldown:AnimationLock|CastRunsIntoGCD|BasicCheck:Casting|BasicCheck:ChannelStartBarred|BasicCheck:ActionCheck|BasicCheck:GameStatus) [0-9])[A-Za-z:]+ [0-9]+"
+ },
+ {
+  "id": "bst-axe-refused-by-condition",
+  "archive": "A1024",
+  "kind": "absent",
+  "situation": "ready but unused over the fight: .*Hieblawine [0-9,.]+ s in [0-9]+ \\(refused",
+  "match": "Hieblawine [0-9,.]+ s in [0-9]+ \\(refused(?: [A-Za-z:]+ [0-9]+)*? (?!(?:BasicCheck:GameStatus|BasicCheck:ActionManager|BasicCheck:StatusNeed|BasicCheck:ActionCheck|Cooldown:AnimationLock|NoTarget) [0-9])[A-Za-z:]+ [0-9]+"
  }
 ]
