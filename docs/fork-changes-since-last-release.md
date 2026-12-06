@@ -51,6 +51,10 @@ What this release changes in the fight. For the whole distance from upstream, se
 - **Item and gear slots are planned over the whole board.** Buying, loot, treasure and use
   are counted against the inventory limit before anything is taken. The game no longer has
   to ask you what to throw away.
+- **The shop sells for you.** "Sell and buy" sells what the list sells, then buys; the game still asks before each
+  sale, and RSR stops if it asks about another piece. In the last shop before the final fight, pieces that do nothing
+  there, such as a spare Blessed Horn with every familiar alive, are sold without a purchase. An item is not sold
+  this way while Economic Ethos stands, and nothing is sold while Habitual Hoarder is at stake.
 - **The shop trades.** A held piece can pay for a better offer in the same visit, several
   trades go in one visit, and several held pieces can be sold together for one or more
   purchases. In the last shop, trades also count for points.

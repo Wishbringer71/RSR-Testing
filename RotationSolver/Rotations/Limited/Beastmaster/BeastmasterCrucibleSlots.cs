@@ -19,8 +19,8 @@ public partial class BeastmasterRotation
 	// Whether the spoils window open now has been counted; cleared when it closes.
 	private static bool _spoilsCounted;
 
-	/// <summary>A piece a shop advises selling: its name, the tokens it brings and why.</summary>
-	public readonly record struct CrucibleSellAdvice(string Name, int Tokens, string Why);
+	/// <summary>A piece a shop advises selling: its name, the tokens it brings and why; A1027: its row and kind, to sell it.</summary>
+	public readonly record struct CrucibleSellAdvice(string Name, int Tokens, string Why, ushort Id = 0, bool Gear = false);
 
 	/// <summary>A1009: what the open shop advises selling; empty while none.</summary>
 	public static IReadOnlyList<CrucibleSellAdvice> CrucibleShopSells { get; private set; } = [];
@@ -576,7 +576,7 @@ public partial class BeastmasterRotation
 				var (id, tokens) = useless[i];
 				advice.Add(new CrucibleSellAdvice(ClientItemName(id, EnglishItemName(id)), tokens,
 					$"it brings nothing on the way left, and the spoils to come ({(gear ? inflow.Gear : inflow.Items):0.0} "
-					+ $"{(gear ? "pieces of gear" : "items")} before the final fight) need its slot"));
+					+ $"{(gear ? "pieces of gear" : "items")} before the final fight) need its slot", id, gear));
 			}
 		}
 	}

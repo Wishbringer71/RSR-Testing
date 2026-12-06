@@ -462,7 +462,28 @@ public partial class BeastmasterRotation
 	// A1014: the pieces of the pool the picks need sold - Buy waits for them.
 	private static List<string> _shopSales = [];
 
-	/// <summary>K10: buy the recommended rows, one at a time, each checked before the next.</summary>
+	// A1027: the held pieces a trade of the list sells first - row, kind and name, for "Sell and buy".
+	private static readonly List<(ushort Id, bool Gear, string Name)> _shopTradeDrops = [];
+
+	// A1027: the sales asked for with the window's button, and the one sent last - with how many of it were held then and
+	// when it was sent or the game last asked about it.
+	private static List<(ushort Id, bool Gear, string Name)>? _sellWanted;
+	private static (ushort Id, bool Gear, string Name, int Before, DateTime At)? _shopLastSell;
+
+	// A1027 (Daedalus be2e210, recording of 04.11.2026): the shop sells the item in slot k with [3, k], the gear in slot k with
+	// [4, k]; the game asks before each.
+	private const int ShopSellItemCallback = 3;
+	private const int ShopSellGearCallback = 4;
+
+	/// <summary>
+	/// A1027 (concept 21, "Plätze über das Brett"): in the last shop - no fight before the final fight - a piece of the pool
+	/// goes for tokens without a purchase: it does nothing after this shop. Not where the pool keeps it from tokens (Habitual
+	/// Hoarder, Walking Armory), not an item while Economic Ethos stands (whether a sale counts as a use is not known).
+	/// </summary>
+	private static bool LastShopSells((ushort Id, bool Gear, int Price, bool ForTokens) piece)
+		=> SpoilsAhead() is 0 && piece.ForTokens && (piece.Gear || !NoItemBonusAtStake);
+
+	/// <summary>K10: sell what the list sells (A1027), then buy the recommended rows, one at a time, each checked before the next.</summary>
 	public static void RequestCrucibleShop()
 	{
 		var rows = new List<int>();
@@ -471,9 +492,22 @@ public partial class BeastmasterRotation
 			rows.Add(pick.Row);
 		}
 
+		var sells = new List<(ushort Id, bool Gear, string Name)>();
+		foreach (var sell in CrucibleShopSells)
+		{
+			if (sell.Id != 0)
+			{
+				sells.Add((sell.Id, sell.Gear, sell.Name));
+			}
+		}
+
+		sells.AddRange(_shopTradeDrops);
+		_sellWanted = sells;
+		_shopLastSell = null;
 		_shopWanted = rows;
 		_shopLastBuy = null;
-		CrucibleShopStatus = rows.Count == 0 ? "nothing to buy" : $"buying {rows.Count}...";
+		CrucibleShopStatus = rows.Count == 0 && sells.Count == 0 ? "nothing to buy"
+			: sells.Count > 0 ? $"selling {sells.Count}, then buying {rows.Count}..." : $"buying {rows.Count}...";
 	}
 
 	/// <summary>
@@ -496,6 +530,8 @@ public partial class BeastmasterRotation
 			CrucibleShopSells = [];
 			_shopWanted = null;
 			_shopLastBuy = null;
+			_sellWanted = null;
+			_shopLastSell = null;
 			_shopKey = null;
 			_shopTraced = string.Empty;
 			CrucibleShopStatus = string.Empty;
@@ -539,6 +575,25 @@ public partial class BeastmasterRotation
 				}
 
 				CrucibleShopStatus = "the game asks - Yes buys on, No stops";
+
+				// A1027: a sale - the game must name the piece RSR sent; another one stops everything, and his No ends it.
+				if (_shopLastSell is { } sale)
+				{
+					_shopLastSell = sale with { At = DateTime.Now };
+					var asked = prompt->PromptText != null ? prompt->PromptText->NodeText.ToString() : string.Empty;
+					if (!asked.Contains(sale.Name, StringComparison.OrdinalIgnoreCase))
+					{
+						StopShop($"the game asks about another piece than {sale.Name} - answer No; stopped",
+							$"crucible shop: selling {sale.Name}, but the game asks \"{asked}\" - stopped");
+						return;
+					}
+
+					CrucibleShopStatus = $"the game asks to sell {sale.Name} - Yes sells on, No stops";
+				}
+			}
+			else if (_sellWanted is { Count: > 0 } || _shopLastSell != null)
+			{
+				SellNext(shop, reader);
 			}
 			else
 			{
@@ -554,6 +609,133 @@ public partial class BeastmasterRotation
 		{
 			// Coins and owned pieces are values of the same window, filled as late as the stock (above).
 		}
+	}
+
+	// A1027: ends the purchases and sales asked for, with the window's status and a trace line.
+	private static void StopShop(string status, string trace)
+	{
+		_shopWanted = null;
+		_sellWanted = null;
+		_shopLastSell = null;
+		CrucibleShopStatus = status;
+		DefenseTrace.Line(trace);
+	}
+
+	/// <summary>
+	/// A1027: the next sale of the list - the piece's slot (an item's in the board's inventory, gear's in the shop's list), the
+	/// shop's callback, and after the game's question, that it is gone before the next one.
+	/// </summary>
+	private static unsafe void SellNext(AtkUnitBase* shop, ReaderXBMContentsItemShop reader)
+	{
+		if (_shopLastSell is { } last)
+		{
+			if (HeldCount(last.Id, last.Gear, reader) < last.Before)
+			{
+				_shopLastSell = null;
+				_sellWanted?.RemoveAt(0);
+				DefenseTrace.Line($"crucible shop: sold {last.Name}");
+			}
+			else if ((DateTime.Now - last.At).TotalSeconds >= DataCenter.DefaultGCDTotal)
+			{
+				StopShop($"{last.Name} was not sold - stopped", $"crucible shop: {last.Name} not sold after the click - stopped");
+			}
+
+			return;
+		}
+
+		if (_sellWanted is not { Count: > 0 } wanted)
+		{
+			return;
+		}
+
+		var (id, gear, name) = wanted[0];
+		var slot = SlotOf(id, gear, reader);
+		if (slot < 0)
+		{
+			wanted.RemoveAt(0);
+			return;
+		}
+
+		ReadOnlySpan<int> sent = [gear ? ShopSellGearCallback : ShopSellItemCallback, slot];
+		var values = stackalloc AtkValue[sent.Length];
+		for (var i = 0; i < sent.Length; i++)
+		{
+			values[i] = default;
+			values[i].Type = AtkValueType.Int;
+			values[i].Int = sent[i];
+		}
+
+		_shopLastSell = (id, gear, name, HeldCount(id, gear, reader), DateTime.Now);
+		shop->FireCallback((uint)sent.Length, values, true);
+		CrucibleShopStatus = $"selling {name}...";
+		DefenseTrace.Line($"crucible shop: selling {name} (slot {slot} of the {(gear ? "gear" : "items")})");
+	}
+
+	// A1027: how many of a piece are held - an item in the board's inventory, gear in the shop's list.
+	private static unsafe int HeldCount(ushort id, bool gear, ReaderXBMContentsItemShop reader)
+	{
+		var count = 0;
+		if (gear)
+		{
+			foreach (var piece in reader.OwnedEntries)
+			{
+				count += piece.Owned && piece.Id == id ? 1 : 0;
+			}
+
+			return count;
+		}
+
+		if (CrucibleInventory() is var crucible && crucible != null)
+		{
+			for (var i = 0; i < crucible->Inventory.Length; i++)
+			{
+				count += crucible->Inventory[i].ItemId == id ? 1 : 0;
+			}
+		}
+
+		return count;
+	}
+
+	// A1027: the slot to sell a piece from - an item's in the board's inventory, gear's in the shop's list; -1 when not held.
+	private static unsafe int SlotOf(ushort id, bool gear, ReaderXBMContentsItemShop reader)
+	{
+		if (gear)
+		{
+			var k = 0;
+			foreach (var piece in reader.OwnedEntries)
+			{
+				if (piece.Owned && piece.Id == id)
+				{
+					return k;
+				}
+
+				k++;
+			}
+
+			return -1;
+		}
+
+		if (CrucibleInventory() is var crucible && crucible != null)
+		{
+			for (var i = 0; i < crucible->Inventory.Length; i++)
+			{
+				if (crucible->Inventory[i].ItemId == id)
+				{
+					return i;
+				}
+			}
+		}
+
+		return -1;
+	}
+
+	// The board's director, where the run's items are held; null off a board.
+	private static unsafe InstanceContentCrucibleOfTheUnbroken* CrucibleInventory()
+	{
+		var director = EventFramework.Instance() is var framework && framework != null ? framework->GetInstanceContentDirector() : null;
+		return director != null && director->InstanceContentType == InstanceContentType.CrucibleOfTheUnbroken
+			? (InstanceContentCrucibleOfTheUnbroken*)director
+			: null;
 	}
 
 	private static unsafe void BuyNext(AtkUnitBase* shop, List<ReaderXBMContentsItemShop.StockEntry> stock, List<int> wanted)
@@ -582,7 +764,8 @@ public partial class BeastmasterRotation
 		if (wanted.Count == 0)
 		{
 			_shopWanted = null;
-			CrucibleShopStatus = "bought";
+			_sellWanted = null;
+			CrucibleShopStatus = "done";
 			return;
 		}
 
@@ -754,6 +937,7 @@ public partial class BeastmasterRotation
 			: $"crucible slots: {itemsFree} item slot(s) free - no slot kept for spoils: "
 				+ (SpoilsYield() == null ? "no spoils counted yet" : SpoilsAhead() == null ? "the way is not read" : "no spoils before the final fight"));
 		_shopSwaps.Clear();
+		_shopTradeDrops.Clear();
 
 		// A1023: what a token buys on the scale in this shop - the best offer's value per token -, for the tokens a piece
 		// of beast gear earns more ("Territory Tokens Earned").
@@ -847,6 +1031,8 @@ public partial class BeastmasterRotation
 				_shopSwaps.Add((chosen.Row, chosen.Names));
 				foreach (var drop in chosen.Drops)
 				{
+					_shopTradeDrops.Add((drop, gear.ContainsKey(drop), ClientItemName(drop, EnglishItemName(drop))));
+
 					if (gear.TryGetValue(drop, out var gone))
 					{
 						_ = owned.Remove(gone);
@@ -917,6 +1103,15 @@ public partial class BeastmasterRotation
 				}
 			}
 
+			// A1027: the last shop - whatever of no use may go for tokens goes, bought for or not.
+			for (var i = 0; i < pool.Count; i++)
+			{
+				if (!sold[i] && LastShopSells(pool[i]))
+				{
+					Sell(i, "the last shop before the final fight: it does nothing after it");
+				}
+			}
+
 			for (var i = 0; i < pool.Count; i++)
 			{
 				if (sold[i])
@@ -939,14 +1134,26 @@ public partial class BeastmasterRotation
 				sold[i] = true;
 				proceeds += pool[i].Price;
 				sales.Add(new CrucibleSellAdvice(ClientItemName(pool[i].Id, EnglishItemName(pool[i].Id)), pool[i].Price,
-					$"{why} - it brings nothing on the way left"));
+					$"{why} - it brings nothing on the way left", pool[i].Id, pool[i].Gear));
+			}
+		}
+		else if (keepSpending)
+		{
+			// A1027: Geizhals spends no token on a sale - the last shop sells there too, untouched by the purchases.
+			foreach (var piece in SalePool(heldItems, owned, board))
+			{
+				if (LastShopSells(piece))
+				{
+					sales.Add(new CrucibleSellAdvice(ClientItemName(piece.Id, EnglishItemName(piece.Id)), piece.Price,
+						"the last shop before the final fight: it does nothing after it", piece.Id, piece.Gear));
+				}
 			}
 		}
 
 		_shopSales = sales.ConvertAll(static sale => sale.Name);
 
-		// A1009: what the spoils to come need the slot of - sold by hand in the shop's window.
-		CrucibleShopSells = keepSpending ? [] : [.. sales, .. SellAdvice(heldItems, itemSlots, owned, gearSlots, board)];
+		// A1009: what the spoils to come need the slot of. A1027: sold by "Sell and buy".
+		CrucibleShopSells = keepSpending ? [.. sales] : [.. sales, .. SellAdvice(heldItems, itemSlots, owned, gearSlots, board)];
 		foreach (var sell in CrucibleShopSells)
 		{
 			DefenseTrace.Line($"crucible shop: sell {sell.Name} (+{sell.Tokens} tokens) - {sell.Why}");

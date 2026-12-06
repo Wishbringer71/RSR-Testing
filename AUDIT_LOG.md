@@ -30215,6 +30215,38 @@ verhindert den zweiten.
   lalalazy tauschte seine Oberflächenbibliothek, DalamudPlugins zählte Downloads. XelsCombatAI war nicht erreichbar.
   Upstream: keine neuen Commits.
 
+### A1027 · Crucible: Verkauf im letzten Laden, und RSR verkauft selbst (06.12.2026)
+
+- *Anlass:* seine Frage vom 06.12.2026, ob RSR überflüssige Hörner im Laden vor dem Endkampf endlich selbst verkauft,
+  wenn vor dem Kampf alle Begleiter leben. TODO „Ein überflüssiges Horn der Rückkehr wird im letzten Laden nicht
+  verkauft“, sein Auftrag „todo im vollen loop abarbeiten“.
+- *Befund am Code:*
+  - Im letzten Laden schützte `KeptPiece` das Horn ohne liegenden Begleiter nicht mehr. Verkauft wurde aus dem Vorrat aber
+    nur für einen Kauf (Platz oder Marken).
+  - RSR verkaufte nie selbst; „Buy“ hielt an. Das war meine Bauart (A1009), keine Entscheidung von ihm.
+  - Nebenbefund: `FollowScore` wertet jeden Abgang aus dem Inventar als Benutzung, also auch einen Verkauf. Ob das Spiel
+    einen Verkauf als Benutzung für Sparsamkeit zählt, ist unbelegt. Der Blatttext sagt „benutzen“.
+- *Quellen:*
+  - Daedalus be2e210 (06.12.2026, Werkzeugquelle): Rückrufe [3, k] und [4, k], das Spiel fragt nach.
+  - `XBMScoreBonus` 15, 16, 20 (englisch und deutsch).
+- *Optionen und Wahl:* im Konzept 21, „Plätze über das Brett“. Gewählt ist B: Die Liste verkauft im letzten Laden ohne
+  Kauf, und „Sell and buy“ verkauft selbst, bevor es kauft.
+- *Umsetzung:*
+  - `LastShopSells` verkauft nicht, solange Sammelleidenschaft oder Wettrüsten es sperren, und keinen Gegenstand, solange
+    Sparsamkeit steht. Das gilt auch, während Geizhals steht.
+  - `CrucibleSellAdvice` trägt Zeile und Art des Stücks; die Stücke eines Tauschs stehen in `_shopTradeDrops`.
+  - `SellNext` sucht den Platz, sendet den Rückruf und prüft die Rückfrage auf den Namen. Danach prüft es, dass das Stück
+    fehlt; sonst hält es an.
+  - Das Ladenfenster zeigt „Sell and buy“.
+- *Tragende Annahmen:*
+  - Der Platz der Ausrüstung ist ihre Stelle in der Liste des Ladens. Abgefangen durch die Prüfung der Rückfrage.
+  - Die deutsche Rückfrage enthält den Namen, wie `ClientItemName` ihn liefert. Wenn nicht, hält RSR an, und die
+    Spurzeile nennt den Text der Rückfrage.
+- *Vorhersagen:*
+  - `crucible-sale-confirmed`: Nach „selling …“ steht „sold …“.
+  - `crucible-sale-prompt-matches`: Keine Rückfrage nennt ein anderes Stück.
+- *Prüfgrad:* Compile, 69 Prüfschritte. Nicht im Spiel beobachtet; Rückruf und Platz stammen aus Daedalus.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

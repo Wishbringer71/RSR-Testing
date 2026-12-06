@@ -267,6 +267,7 @@ public partial class BeastmasterRotation
 			spent += trade.Net;
 			var dropName = ClientItemName(trade.DropId, trade.Drop.Name);
 			_shopSwaps.Add((trade.Row, dropName));
+			_shopTradeDrops.Add((trade.DropId, true, dropName));
 			picks.Add(new CrucibleShopPick(trade.Row, ClientItemName(trade.Id, trade.Piece.Name), trade.Price,
 				$"points before the final fight: +{trade.Gain:0} for its maximum HP {trade.Piece.MaxHp:+0%} against "
 				+ $"{trade.Drop.MaxHp:+0%}; sell {dropName} (+{SellPriceOf(trade.DropId)} tokens) first - it brings nothing on the way left"));

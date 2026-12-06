@@ -30,16 +30,6 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 ## Defekte
 
-### Ein überflüssiges Horn der Rückkehr wird im letzten Laden nicht verkauft · N
-*Wirkung:* Leben vor dem letzten Laden alle Begleiter, kann das Horn nichts mehr tun: Im Endkampf ist es nicht
-einsetzbar, danach endet der Lauf. RSR nimmt es dann zwar aus den geschützten Stücken (`KeptPiece`). Zum Verkauf rät
-der Laden aber nur, wenn ein Kauf seinen Platz oder seine Marken braucht. Ohne Kauf bleibt es liegen, und seine Marken
-fehlen, auch für Talerregen (2.000 am Ende). Verkaufen muss er ohnehin von Hand; RSR verkauft nie selbst (A1009,
-meine Bauart; Daedalus nutzt dafür die Rückrufe [3, k] und [4, k]). *Ort:* `SalePool`, `RecommendPurchases`, Ladenfenster
-„Sell“. *Nächster Schritt:* Konzept 21, „Plätze über das Brett“, im Loop. Zu klären: ein Verkauf ohne Kauf im letzten
-Laden, wo der Erlös etwas bringt und keine Sammelleidenschaft kostet, und ob RSR selbst verkauft, über den Rückruf des
-Ladens, wie sein Knopf „Buy“ auf Wunsch kauft. *Konzept:* 21.
-
 ### Ausnahme in der Zielaktualisierung bei einem Wirker ohne Objekt · N
 *Wirkung:* Seine Meldung vom 06.12.2026 zeigt zwei `NullReferenceException` in `BattleChara.IsCasting`, gerufen aus
 `ActionPenaltyWatch.Update` (Zeile 87, eingeführt in ce7866f7c),

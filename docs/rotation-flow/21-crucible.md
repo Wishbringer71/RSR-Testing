@@ -2921,6 +2921,58 @@ on a pack once a fight, all of them in the final fight (Crucible only)".
        - *Ohne Nutzen* heißt: Die Skala gibt dem Stück gegen das übrige Gehaltene keinen Wert, es ist kein Schadens- oder
          Stärkungsgegenstand (K8 setzt sie im Endkampf ein) und kein geschütztes Stück (Tausch).
        - *Höchstens so viele*, wie der Zufluss Plätze verlangt, zuerst das mit dem höchsten Verkaufspreis.
+       *Im letzten Laden und durch RSR selbst (A1027; seine Frage vom 06.12.2026: „ob du jetzt überflüssige hörner im laden
+       vor dem endgegner endlich selbst verkaufst?, da danach nix mehr zum wiederbeleben ist. also wenn vor dem kampf alle
+       begleiter leben“; Einordnung: Hinweis zur Mechanik und Vorschlag):*
+       - *Befund:* Im letzten Laden schützt RSR das Horn nicht mehr, sobald kein Begleiter liegt. Zum Verkauf riet der
+         Laden aber nur, wenn ein Kauf seinen Platz oder seine Marken brauchte. Ohne Kauf blieb es liegen, ebenso jedes
+         andere Stück ohne Nutzen. Verkauft hat RSR nie selbst; „Buy“ hielt bei einem nötigen Verkauf an und bat dich darum.
+       - *Grundlagen:*
+         - Daedalus be2e210 (06.12.2026, Werkzeugquelle, Aufzeichnung vom 04.11.2026): Der Laden verkauft den Gegenstand
+           in Platz k über den Rückruf [3, k] und die Ausrüstung in Platz k über [4, k]. Das Spiel fragt jedes Mal
+           „Sell the … for N territory tokens?“.
+         - Blatt `XBMScoreBonus` (xivapi v2, englisch und deutsch): Sparsamkeit verlangt, „ohne ein Bändigerutensil zu
+           benutzen“; Sammelleidenschaft zehn gehaltene Gegenstände am Ende; Talerregen mindestens 2.000 Marken am Ende.
+         - Nach dem letzten Laden wirkt ein Stück nur noch im Endkampf. Das Horn wirkt dort nicht: Es ist nur zwischen
+           Kämpfen auf dem Brett einsetzbar, und nach dem Endkampf endet der Lauf.
+       - *Optionen:*
+         - (0) belassen.
+         - (A) Im letzten Laden auch ohne Kauf zum Verkauf raten; verkaufen musst du weiter von Hand.
+         - (B) A, und „Buy“ verkauft zuerst selbst, was die Liste verkaufen will, Stück für Stück, dann kauft es.
+         - (C) B ohne Klick, sobald der Laden offen ist.
+         - (D) nur das Horn.
+       - *SWOT und Wahl:*
+         - (A) trägt den Befund, kostet aber je Stück einen Handgriff, und sein Fall vom 05.12. (Opferring) zeigt, dass
+           genau das liegen bleibt.
+         - (B) gewählt: Ein Klick verkauft und kauft. Die Rückfrage des Spiels bleibt bei dir. Schwäche: Der Platz k
+           der Ausrüstung ist nur aus Daedalus belegt. Abgefangen: RSR liest die Rückfrage und hält an, wenn sie ein
+           anderes Stück nennt.
+         - (C) verkauft ohne deinen Wunsch und widerspricht dem Grundsatz des Ladens, nur auf Klick zu handeln (oben,
+           „Verworfen“ (a) und (b)).
+         - (D) verengt den Fall: Jedes Stück ohne Nutzen ist im letzten Laden gleich überflüssig (Universell zuerst).
+       - *Regel:* Im letzten Laden (kein Kampf mehr vor dem Endkampf) verkauft die Liste jedes Stück ohne Nutzen aus dem
+         Vorrat, das für Marken gehen darf, auch ohne Kauf.
+         - Nicht, solange Sammelleidenschaft auf dem Spiel steht oder die Ausrüstung für Wettrüsten zählt. Das ist die
+           bestehende Sperre „für Marken“.
+         - Nicht ein Gegenstand, solange Sparsamkeit steht. Ob ein Verkauf als Benutzung zählt, ist unbelegt; der Preis
+           eines Irrtums wären die Punkte von Sparsamkeit gegen wenige Marken.
+         - Gilt auch, während Geizhals steht: Ein Verkauf gibt keine Marke aus.
+       - *Ausführung („Buy“, jetzt „Sell and buy“, sobald die Liste verkauft):*
+         - Zuerst die Verkäufe der Liste: der Vorrat, die Stücke eines Tauschs und die für die Beute.
+         - Je Stück sucht RSR seinen Platz: beim Gegenstand im Inventar des Bretts, bei der Ausrüstung in der Liste des
+           Ladens. Dann sendet RSR den Rückruf.
+         - Nennt die Rückfrage des Spiels das Stück nicht, hält RSR an und sagt es dir.
+         - Nach deinem „Ja“ prüft RSR, dass das Stück fehlt. Fehlt es nach einem GCD nicht, hält RSR an.
+         - Danach kauft „Buy“ wie bisher.
+       - *Gegenthese:* „Ein Verkauf ohne Kauf bringt keine Punkte.“ Er kostet keine, solange Sparsamkeit und
+         Sammelleidenschaft ausgenommen sind. Die Marken zählen für Talerregen, und das Stück wirkt nach diesem Laden
+         nicht mehr.
+       - *Falsifikation, ausgeliefert und nichts ändert sich?*
+         - Steht Sparsamkeit noch, bleibt ein Gegenstand liegen; die Zeile nennt den Grund.
+         - Drückst du „Sell and buy“ nicht, verkauft RSR nichts.
+         - Kein Defekt? Widerlegt: Das Horn blieb liegen.
+       - *Tragende Annahme:* Rückruf und Platz nach Daedalus. Messweg: die Spurzeilen „crucible shop: selling …“ und
+         „sold …“ (Vorhersage `crucible-sale-confirmed`).
   - *Im Kampf, nachgerechnet:*
     - *Brett 2, 30.11.2026:* Erster Laden, sieben Plätze frei. Bis zum Endkampf liegen drei Beutefenster (Kämpfe 8, 10
       und 11), mal 1,78 sind 5,3 Gegenstände erwartet. Damit bleibt ein Platz für Käufe der Skala: ein Trank statt zwei

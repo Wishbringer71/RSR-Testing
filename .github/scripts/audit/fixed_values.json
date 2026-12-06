@@ -3113,6 +3113,26 @@
    "status": "exception",
    "loop": "A1026",
    "reason": "Unit: the sheet's recast in 100 ms to seconds - arithmetic, not a game value (A1026)."
+  },
+  {
+   "file": "RotationSolver/Rotations/Limited/Beastmaster/BeastmasterCrucibleShop.cs",
+   "code": "private const int ShopSellItemCallback = 3;",
+   "values": [
+    "3"
+   ],
+   "status": "exception",
+   "loop": "A1027",
+   "reason": "The shop window's callback that sells the held Crucible item in slot k ([3, k]; Daedalus be2e210, recording of 04.11.2026) - an identity of the window's event, not a figure; as ShopBuyCallback (A1027)."
+  },
+  {
+   "file": "RotationSolver/Rotations/Limited/Beastmaster/BeastmasterCrucibleShop.cs",
+   "code": "private const int ShopSellGearCallback = 4;",
+   "values": [
+    "4"
+   ],
+   "status": "exception",
+   "loop": "A1027",
+   "reason": "The shop window's callback that sells the beast gear in slot k ([4, k]; Daedalus be2e210, recording of 04.11.2026) - an identity of the window's event, not a figure (A1027)."
   }
  ]
 }
