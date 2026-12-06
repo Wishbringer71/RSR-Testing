@@ -30068,6 +30068,30 @@ verhindert den zweiten.
   horn: … fell“. Widerlegt, wenn der Begleiter trotz Provozieren fällt.
 - *Prüfgrad:* Compile, Prüfskripte. Die Wirkung im Kampf steht aus.
 
+### A1022 · Crucible: Wirkungen nach Krit, Tötung und Kombo gemessen und bewertet (Stufe 2) (06.12.2026)
+
+- *Auftrag:* TODO „Skala wiegt Wirkungen nach Krit, Tötung, Kombo, Tempo und Ertrag nicht“, seine Vorgabe vom
+  06.12.2026 (belegen, messen, bewerten; A1017).
+- *Messung (`CrucibleBoard`):*
+  - Kampfdauer vom Ansagen bis zum Ende.
+  - Deine Krits; deine Nutzungen je Aktion, eine je Aktion und GCD.
+  - Gegner je Kampf aus dem Blatt des Bretts.
+- *Bewertung (`EventCover`):*
+  - High Wire: Stapel aus Tötungen (Gegner je Kampf, höchstens vier) oder aus Krits × Chance × 180 s.
+  - Excellence: Anteil der Zeit, Kombos je Sekunde × 9 s.
+  - Rehabilitation bei Krit: Krits × Chance × Kampfdauer × 3 % je Takt.
+  - Die Ladenzeile nennt die gemessenen Raten.
+  - Nicht gewogen: Ausweichen nach einer Flucht (keine Dauer im Text). Hast- und Schaden-hoch-Stapel sind Tempo
+    (Stufe 3, TODO).
+- *Code-Prüfung (inline):*
+  - Der Zwischenspeicher trägt die Zahl der gemessenen Kämpfe im Schlüssel, damit neue Raten neu wiegen.
+  - Kombos werden je Aktion und GCD einmal gezählt, nicht je getroffenem Gegner.
+  - Die Kombo-Liste ist jetzt `internal`, Ausnahme nachgezogen.
+- *Tragende Annahme:* High Wire aus Tötungen hält über den Weg zum nächsten Kampf (180 s) [Schätzung]. Gerufene Gegner
+  zählt das Blatt nicht; die Bewertung unterschätzt deshalb eher.
+- *Vorhersage:* `crucible-stage2-basis`: Jede Laden- oder Schatzzeile mit einer solchen Wirkung nennt die gemessene Rate.
+- *Prüfgrad:* Compile, Prüfskripte. Die Wirkung im Laden steht aus.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

@@ -30,13 +30,12 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 ## Defekte
 
-### Skala wiegt Wirkungen nach Krit, Tötung, Kombo, Tempo und Ertrag nicht · N
-*Wirkung:* Die Skala gibt diesen Wirkungen 0: High Wire (Dämonische Rüstung, Donnerrüstung), Excellence (Heldenkrone),
-Rehabilitation bei Krit (Kaiserinnenspange), Gegenschaden (Rosenrüstung), Zusatzschaden der Äxte, TP, Schnelle
-Wiederkehr, Beute, Marken, Bewegung. Teile, die nur solche Wirkungen tragen, gelten deshalb als „ohne Nutzen“ und können
-im Laden für Marken oder Platz verkauft werden. *Ort:* `EventCover`, `EffectBasis` (`BeastmasterCrucibleEffects.cs`),
-`OfferScale`, `GearFold`. *Nächster Schritt:* Stufe 2: Tötungen je Kampf sowie deine Krits und Kombos je Sekunde messen
-und in `EventCover` setzen. Stufe 3: Tempo und Ertrag. *Konzept:* 21, „Wirkungen außerhalb der Skala“.
+### Skala wiegt Tempo und Ertrag der Ausrüstung nicht · N
+*Wirkung:* Die Skala gibt diesen Wirkungen 0: Gegenschaden (Rosenrüstung), Zusatzschaden der Äxte, Krit-Stärke, TP,
+Schnelle Wiederkehr, Hast- und Schaden-hoch-Stapel, Beuterate, Marken, Bewegung. Teile, die nur solche Wirkungen tragen,
+gelten als „ohne Nutzen“ und können für Marken oder Platz gehen. *Ort:* `GearFold.Pace`, `OfferScale`, `UncountedEffects`.
+*Nächster Schritt:* Stufe 3 von Konzept 21, „Wirkungen außerhalb der Skala“: Schaden je Potenz (K1) und eigene Treffer
+je Kampf für Tempo, Beute und Marken je Kampf für Ertrag messen und bewerten. *Konzept:* 21.
 
 ### Zu weit gefasste Vorhersagen scheitern dauerhaft · U
 *Wirkung:* Keine im Kampf; jede Auswertung meldet dieselben Fehlschläge (`level-core-low`, `level-below-cap`,

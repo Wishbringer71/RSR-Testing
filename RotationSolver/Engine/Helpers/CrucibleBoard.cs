@@ -305,6 +305,60 @@ internal static class CrucibleBoard
 	}
 
 	private static uint _fightStartHp;
+
+	// A1022 (concept 21, "Wirkungen außerhalb der Skala", stage 2): when the fight in progress was told; the seconds of the
+	// fights ended since RSR loaded and how many; the player's critical hits and his uses per action in them (one use per
+	// action within a GCD, however many it hits).
+	private static DateTime _fightToldAt = DateTime.MinValue;
+	private static double _foughtSeconds;
+	private static int _fightsTimed;
+	private static int _playerCrits;
+	private static readonly Dictionary<uint, (int Uses, DateTime Last)> _ownUses = [];
+
+	/// <summary>A1022: the fights ended and timed since RSR loaded - what the rates below stand on.</summary>
+	internal static int FightsTimed => _fightsTimed;
+
+	/// <summary>A1022: the mean length of a fight in seconds, from its telling to its end; 0 before the first.</summary>
+	internal static float MeanFightSeconds => _fightsTimed > 0 ? (float)(_foughtSeconds / _fightsTimed) : 0f;
+
+	/// <summary>A1022: the player's critical hits per second of fight; 0 before a fight was timed.</summary>
+	internal static float CritsPerSecond => _foughtSeconds > 0d ? (float)(_playerCrits / _foughtSeconds) : 0f;
+
+	/// <summary>A1022: the player's uses of <paramref name="actions"/> per second of fight; 0 before a fight was timed.</summary>
+	internal static float UsesPerSecond(uint[] actions)
+	{
+		if (_foughtSeconds <= 0d)
+		{
+			return 0f;
+		}
+
+		var uses = 0;
+		foreach (var action in actions)
+		{
+			uses += _ownUses.TryGetValue(action, out var seen) ? seen.Uses : 0;
+		}
+
+		return (float)(uses / _foughtSeconds);
+	}
+
+	/// <summary>A1022: the enemies the fights of <paramref name="board"/> list, on the mean - each must fall for its fight to end.</summary>
+	internal static float EnemiesPerFight(uint board)
+	{
+		var fights = FightsOfBoard(board);
+		if (fights.Count == 0)
+		{
+			return 0f;
+		}
+
+		var enemies = 0;
+		foreach (var fight in fights)
+		{
+			enemies += EnemiesOf(fight).Length;
+		}
+
+		return enemies / (float)fights.Count;
+	}
+
 	private static uint _fightPrevHp;
 	private static long _fightLowHp;
 	private static long _fightLastHp;
@@ -328,6 +382,7 @@ internal static class CrucibleBoard
 		var hp = player.CurrentHp;
 		if (_fightStartHp == 0)
 		{
+			_fightToldAt = DateTime.Now;
 			_fightStartHp = Math.Max(1u, hp);
 			_fightPrevHp = hp;
 			_fightLowHp = hp;
@@ -1915,6 +1970,17 @@ internal static class CrucibleBoard
 			_playerMagic += amount;
 		}
 
+		// A1022: a critical hit for the statuses granted on one; a use per action within a GCD for those granted on a combo.
+		_playerCrits += (entry.param0 & CriticalHitMark) != 0 ? 1 : 0;
+		var now = DateTime.Now;
+		var used = _ownUses.GetValueOrDefault(action);
+		if ((now - used.Last).TotalSeconds > DataCenter.DefaultGCDTotal)
+		{
+			used.Uses++;
+		}
+
+		_ownUses[action] = (used.Uses, now);
+
 		var seen = _critByAction.GetValueOrDefault(action);
 		_critByAction[action] = (entry.param0 & CriticalHitMark) != 0
 			? (seen.Crit + amount, seen.Crits + 1, seen.Plain, seen.Plains)
@@ -2419,6 +2485,14 @@ internal static class CrucibleBoard
 	private static void FinishLoad()
 	{
 		LearnLoad();
+
+		// A1022: the fight's length, from its telling.
+		if (_fightToldAt != DateTime.MinValue)
+		{
+			_foughtSeconds += (DateTime.Now - _fightToldAt).TotalSeconds;
+			_fightsTimed++;
+			_fightToldAt = DateTime.MinValue;
+		}
 
 		// A1016: what the gear's block strength and absorbing are weighed with (concept 21, "Wirkungen außerhalb der Skala").
 		if (_hitsLanded > 0)

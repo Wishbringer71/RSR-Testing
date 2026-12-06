@@ -2726,7 +2726,7 @@
   },
   {
    "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.Chains.cs",
-   "code": "private static readonly uint[] ComboActions = [44910, 44911, 44912, 44913, 44914, 44915, 44916];",
+   "code": "internal static readonly uint[] ComboActions = [44910, 44911, 44912, 44913, 44914, 44915, 44916];",
    "values": [
     "44910",
     "44911",
@@ -3031,6 +3031,16 @@
    "status": "exception",
    "loop": "A1019",
    "reason": "Fights after which the measured fall rate replaces the fallback - a statistical floor, not a game value (A1019)."
+  },
+  {
+   "file": "RotationSolver/Rotations/Limited/Beastmaster/BeastmasterCrucibleEffects.cs",
+   "code": "var key = ((object)hits, hits.Count + (CrucibleBoard.FightsTimed << 16), set);",
+   "values": [
+    "16"
+   ],
+   "status": "exception",
+   "loop": "A1022",
+   "reason": "Packing of the cache key: the fights timed above the hit count of one fight (far below 65536) - arithmetic, not a game value (A1022)."
   }
  ]
 }

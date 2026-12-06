@@ -1662,11 +1662,21 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
         [unbelegt: Takt von 3 s, der Takt der Wirkungen über Zeit].
       Die Wahrscheinlichkeit, dass eine Wirkung zum Treffer *i* steht, ist 1 − (1 − Auslöserate)^(Treffer in ihrer
       Dauer davor); bei Blink und Steinhaut zieht der Verbrauch ab.
-    - Stufe 2, Auslöser außerhalb der Treffer: High Wire (−5 % je Stapel bis vier, 180 s) bei deinen Tötungen
-      (Dämonische Rüstung) oder Krits (Donnerrüstung, 5 %); Rehabilitation bei Krit (Kaiserinnenspange, 2 %); Excellence
-      in 9 s nach jeder Kombo mit einer Instinkt-Fähigkeit (Heldenkrone); Ausweichen +4 % nach einer Flucht
-      (Feiglingsmesser, Dauer im Text nicht genannt, gemessen am Status). Gemessen: Tötungen je Kampf, deine Krits und
-      Kombos je Sekunde.
+    - Stufe 2, Auslöser außerhalb der Treffer (umgesetzt in A1022):
+      - *Gemessen:* deine Krits je Sekunde im Kampf; deine Kombos je Sekunde (die Kombo-Aktionen 44910 bis 44916, eine
+        Nutzung je Aktion, auch wenn sie mehrere Gegner trifft); die Kampfdauer vom Ansagen des Kampfs bis zu seinem Ende.
+        Die Tötungen je Kampf liest RSR aus dem Blatt: die Gegner, die jeder Kampf des Bretts listet. Alle müssen fallen,
+        damit der Kampf endet; gerufene Gegner kommen dazu, das Blatt zählt sie nicht.
+      - *Bewertet je Treffer der Folge:*
+        - High Wire (−5 % erlittener Schaden je Stapel, bis vier, 180 s): Bei Tötungen (Dämonische Rüstung) stehen
+          [Schätzung: so viele Stapel wie Gegner je Kampf, höchstens vier] – 180 s reichen über den Kampf und den Weg zum
+          nächsten. Bei Krits (Donnerrüstung, 5 %) stehen deine Krits je Sekunde × 5 % × 180 s Stapel, höchstens vier.
+        - Excellence nach jeder Kombo (Heldenkrone, „Nullifies most attacks“, 9 s): Ein Treffer fällt mit der
+          Wahrscheinlichkeit Kombos je Sekunde × 9 s in ein solches Fenster, höchstens 1.
+        - Rehabilitation bei Krit (Kaiserinnenspange, 2 %): Krits je Sekunde × 2 % × Kampfdauer Auslösungen, je 3 % deiner
+          maximalen LP je Takt.
+      - *Nicht gewogen, mit Grund in der Ladenzeile:* Ausweichen +4 % nach einer Flucht (Feiglingsmesser), weil der Text
+        keine Dauer nennt; Hast-Stapel beim Ausweichen und Schaden-hoch-Stapel bei Krit sind Tempo (Stufe 3).
     - Stufe 3, Tempo und Ertrag: Gegenschaden (360 Potenz je physischem Treffer), Zusatzschaden (240 Potenz je
       Auto-Angriff), Schaden-hoch- und Hast-Stapel, Krit-Stärke über den gemessenen Schaden je Potenz (K1) auf das
       Tempo; TP und Schnelle Wiederkehr über die gemessene Mehrnutzung der Instinkt-Fähigkeiten; Beuterate über die

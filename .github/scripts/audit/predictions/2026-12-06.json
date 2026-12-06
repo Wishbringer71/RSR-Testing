@@ -75,5 +75,12 @@
   "kind": "absent",
   "situation": "Challenge: .* holds [0-9]+ HP, it would lose",
   "match": "crucible horn: [A-Za-z]+ fell"
+ },
+ {
+  "id": "crucible-stage2-basis",
+  "archive": "A1022",
+  "kind": "each",
+  "situation": "crucible (shop|treasure): .*(Excellence after each combo|High Wire on each kill|of your critical hits)",
+  "match": "(a second over [0-9]+ fight\\(s\\)|enemies a fight on this board)"
  }
 ]

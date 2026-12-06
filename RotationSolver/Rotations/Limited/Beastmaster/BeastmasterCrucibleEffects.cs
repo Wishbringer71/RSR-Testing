@@ -157,7 +157,8 @@ public partial class BeastmasterRotation
 			return 0f;
 		}
 
-		var key = ((object)hits, hits.Count, set);
+		// A1022: the rates stage 2 weighs with change with each fight timed.
+		var key = ((object)hits, hits.Count + (CrucibleBoard.FightsTimed << 16), set);
 		if (_eventCover.TryGetValue(key, out var known))
 		{
 			return known;
@@ -171,6 +172,46 @@ public partial class BeastmasterRotation
 		var maxHp = (double)player.MaxHp;
 		var active = new List<(CrucibleProc Proc, double At, double Weight)>();
 		double total = 0d, saved = 0d;
+
+		// A1022 (stage 2): the statuses granted on a critical hit, a kill or a combo stand by the measured rates - High Wire's
+		// stacks (damage taken), the share of the time within Excellence (most attacks nullified), Rehabilitation's healing.
+		var crits = CrucibleBoard.CritsPerSecond;
+		var combos = CrucibleBoard.UsesPerSecond(BST_Reborn.ComboActions);
+		var kills = CrucibleBoard.EnemiesPerFight(CrucibleBoard.CurrentBoard);
+		var length = hits[^1].At;
+		double takenCut = 0d, nullAll = 0d;
+		foreach (var piece in gear)
+		{
+			if (piece.Procs is not { } granted)
+			{
+				continue;
+			}
+
+			foreach (var proc in granted)
+			{
+				var perSecond = proc.Trigger switch
+				{
+					ProcTrigger.Crit => crits * proc.Chance,
+					ProcTrigger.Combo => combos * proc.Chance,
+					_ => 0f,
+				};
+				switch (proc.Effect)
+				{
+					case ProcEffect.TakenCut:
+						var stacks = proc.Trigger == ProcTrigger.Kill ? kills * proc.Chance : perSecond * proc.Duration;
+						takenCut += proc.Share * Math.Min(stacks, proc.MaxStacks);
+						break;
+					case ProcEffect.NullAll:
+						nullAll = 1d - ((1d - nullAll) * (1d - Math.Min(1d, perSecond * proc.Duration)));
+						break;
+					case ProcEffect.Regen when proc.Trigger is ProcTrigger.Crit or ProcTrigger.Combo:
+						saved += perSecond * length * proc.Share * maxHp * Math.Floor(proc.Duration / RegenTickSeconds);
+						break;
+				}
+			}
+		}
+
+		takenCut = Math.Min(1d, takenCut);
 		foreach (var hit in hits)
 		{
 			total += hit.Amount;
@@ -227,6 +268,12 @@ public partial class BeastmasterRotation
 				left -= left * nullified;
 				Consume(ProcEffect.NullPhysical, nullified);
 			}
+
+			// A1022: within Excellence, then under High Wire.
+			var excelled = left * nullAll;
+			var wired = (left - excelled) * takenCut;
+			saved += excelled + wired;
+			left -= excelled + wired;
 
 			// Stoneskin: what stands of it takes the rest of the hit.
 			for (var i = 0; i < active.Count && left > 0d; i++)
@@ -321,9 +368,20 @@ public partial class BeastmasterRotation
 		{
 			foreach (var proc in procs)
 			{
-				parts.Add(proc.Trigger is ProcTrigger.Block or ProcTrigger.Damage
-					? $"{proc.Status} at {proc.Chance:P0} {(proc.Trigger == ProcTrigger.Block ? "of your blocks" : "of the hits landing")}"
-					: $"{proc.Status} on {proc.Trigger.ToString().ToLowerInvariant()}: not weighed yet");
+				parts.Add(proc.Trigger switch
+				{
+					ProcTrigger.Block => $"{proc.Status} at {proc.Chance:P0} of your blocks",
+					ProcTrigger.Damage => $"{proc.Status} at {proc.Chance:P0} of the hits landing",
+					// A1022: the rates measured over the fights timed since RSR loaded.
+					ProcTrigger.Crit => $"{proc.Status} at {proc.Chance:P0} of your critical hits, {CrucibleBoard.CritsPerSecond:0.00} a second over "
+						+ $"{CrucibleBoard.FightsTimed} fight(s)",
+					ProcTrigger.Combo => $"{proc.Status} after each combo, {CrucibleBoard.UsesPerSecond(BST_Reborn.ComboActions):0.000} a second over "
+						+ $"{CrucibleBoard.FightsTimed} fight(s)",
+					ProcTrigger.Kill => $"{proc.Status} on each kill, {CrucibleBoard.EnemiesPerFight(CrucibleBoard.CurrentBoard):0.0} enemies a fight "
+						+ "on this board",
+					ProcTrigger.Flee => $"{proc.Status} after fleeing: not weighed - the text gives no duration",
+					_ => $"{proc.Status} on {proc.Trigger.ToString().ToLowerInvariant()}: pace, not weighed on this scale yet",
+				});
 			}
 		}
 
