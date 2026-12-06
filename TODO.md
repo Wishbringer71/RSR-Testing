@@ -30,6 +30,14 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 ## Defekte
 
+### Skala zählt Block, Aufsaugen und Zufallsschutz nicht · N
+*Wirkung:* Teile, deren Schutz die Skala nicht zählt, gelten mit Wert 0 als „ohne Nutzen“. Verkauf für die Beute, Vorrat
+und Tausch können sie deshalb für Marken oder Platz abgeben, etwa Windschild (Blink bei jedem zweiten Block), Trugweste
+oder Schützender Schild. Der Laden kauft außerdem ein schwächeres gezähltes Teil vor einem stärkeren solchen Teil.
+Gemessen geblockt werden 28,2 % der Treffer auf dich. *Ort:* `OfferScale`, `GearFold`, `KeptPiece`, `UncountedEffects`
+(`BeastmasterCrucibleShop.cs`, `BeastmasterCrucibleSlots.cs`). *Nächster Schritt:* Loop über die Optionen 0, A, B
+und C des Konzepts, bevor Code entsteht. *Konzept:* 21, „Wirkungen außerhalb der Skala“.
+
 ## Offene Arbeit
 
 ### Release-Text seit 7.5.8.12+wsh2 leer · N

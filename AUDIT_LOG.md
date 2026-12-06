@@ -29850,6 +29850,39 @@ verhindert den zweiten.
   würden.
 - *Prüfgrad:* Code statisch, Compile, Prüfskripte (69 Schritte grün). Die Wirkung im Laden steht aus.
 
+### A1016 · Crucible: Wirkungen außerhalb der Skala – Ausweichen, Block und Zufallsschutz gemessen (06.12.2026)
+
+- *Seine Fragen:* „warum zählt die skala gewisse effekte nicht? bedeutet ausweichen als beispiel nicht auch
+  schadensreduzierung? welche effekte werden nicht beachtet und warum nicht? im loop mit antithese, swot und
+  ausführlicher begründung“.
+- *Eigener Fehler (C244):* In A1015, im Konzept und im Bericht nannte ich Ausweichen als Wert, den die Skala nicht zählt.
+  Sie zählt es seit A570 auf dem physischen Teil der Last (`GearFold.Add`).
+- *Erhoben:*
+  - Alle 75 Wirktexte der Ausrüstung in `XBMItem` (xivapi v2, englisch und deutsch, 06.12.2026), jede Zeile gegen die
+    Leseregeln von `ReadCrucibleGear` gehalten.
+  - Seine 19 ACT-Mitschnitte des Crucible (11.11.–05.12.2026): 2549 Treffer von Gegnern auf ihn.
+  - Die getragene Ausrüstung je Zeitpunkt aus „crucible gear held“ seiner 21 Spuren.
+- *Gemessen:*
+  - Ausweichen wirkt auf Auto-Angriffe etwa im Maß des Werts: 8,5 % ausgewichen bei im Mittel 10,1 % getragen (555
+    Treffer), 0,4 % ohne (738). Auf Magie wirkt es nicht (0 von 189).
+  - 28,2 % der Treffer wurden geblockt, Magie eingeschlossen; 3,5 % wurden pariert.
+  - Ein Block brachte ohne Blockstärke im Median 0,79 des Treffers (41 Aktionen); mit Blockstärke war es weniger, bei
+    zu wenigen Fällen für die Form.
+  - Schadensanteile: Auto-Angriffe 47,1 %, Magie 44,5 %, benannte physische Aktionen 8,4 %.
+- *Befund, Ursache am System:*
+  - Die Skala rechnet Faktoren auf die Last je Kampf. Wirkungen nach Ereignissen und das Aufsaugen eines Elements
+    brauchen Raten, die das Modell nicht führt.
+  - Die Begründung im Konzept, „wie oft du blockst, ist unbekannt“ (C245), ist widerlegt.
+  - Seit A1009, A1013, A1014 und A1015 gelten solche Teile mit Wert 0 als verkaufbar: Defekt im TODO, „Skala zählt Block,
+    Aufsaugen und Zufallsschutz nicht“.
+  - „not counted“ nennt nur einen Teil der ungezählten Wirkungen.
+- *Vorgehen:* Ich baute ungefragt einen Schutz vor dem Verkauf solcher Teile in den Code. Er rügte das: „das war nicht
+  das Ziel des Auftrages! Frage war: welche effekte werden nicht beachtet und warum nicht?“. Der Eingriff ist vor dem
+  Commit zurückgenommen.
+- *Ergebnis:* Konzept 21, „Wirkungen außerhalb der Skala“, mit vier Optionen (0, A, B, C), SWOT und Gegenthesen, offen.
+- *Prüfgrad:* Messung an seinen Mitschnitten. Die Zuordnung der Elemente in den ACT-Kennungen ist unbelegt. Die Form der
+  Blockstärke ist eine Schätzung aus wenigen Fällen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
@@ -30248,3 +30281,5 @@ geben den Stand vom 14.10.2026 wieder.
 | C241 | A991 (29.11.2026), Konzept 23, G7: Nach einem gebrochenen Schlaf kein Schlaf mehr im ganzen Kampf, nach dem zweiten keiner mehr auf dem Stockwerk | Widerlegt (sein Einwand, 30.11.2026; A994): Ein gebrochener Schlaf belegt nur, dass die Gruppe diesen Gegner trifft; für andere Gegner und andere Kämpfe trug er nichts, die Sperre für das Stockwerk hatte keine Kausalität. Ersetzt durch Prüfung und Markierung je Gegner. |
 | C242 | A1002 (03.12.2026) und TODO: „Darin läuft die KI nur für Positionals und leert die Zielzonen des Moduls“ | Widerrufen in A1003: Sie ersetzt die Zonen nur im Nahkampf nahe der gewünschten Seite. Dass niemand zur Heilung geht, liegt daran, dass `NormalMovement` bei eingeschalteter KI aussetzt und die KI in diesem Modus nie zur Heilung geht. |
 | C243 | A1014 (06.12.2026), Konzept 21, „Plätze über das Brett“, 6: Option C verworfen, weil sie „Schutz und Erlös ohne gemeinsame Währung“ mische | Widerrufen in A1015: Angebot und gehaltenes Stück stehen auf derselben Skala (`OfferScale`); Marken sind nur die Bedingung des Kaufs. Umgesetzt als Tausch mehrere gegen eins. |
+| C244 | A1015 (06.12.2026), Konzept 21 (SWOT des Tauschs, Gegenthese aus A1013) und Bericht: Ausweichen als Beispiel eines Werts, den die Skala nicht zählt | Widerrufen in A1016: Die Skala zählt Ausweichen auf dem physischen Teil der Last (`GearFold.Add`, seit A570); gemessen wirkt es auf Auto-Angriffe, nicht auf Magie. |
+| C245 | Konzept 21, Schritt 3: „Nicht gezählt: Blockstärke (wie oft du blockst, ist unbekannt) … die Liste unterschätzt diese Stücke, sie überschätzt keines“ | Widerlegt in A1016: 28,2 % der Treffer auf ihn wurden geblockt (19 Mitschnitte). Seit dem Verkauf nach Skalenwert (A1009–A1015) kostet das Unterschätzen Schutz. |

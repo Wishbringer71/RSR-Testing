@@ -638,9 +638,9 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
        nur der schwerste Kampf, und Schutz geht vor Heilung am Kampfende. RSR wählt die Auswahl mit dem größten L; bringt
        kein Stück mehr L, zählen die wirksamen LP (1 + maximale LP) / ((1 − erlittener Schaden) × (P' × … + S')) mit
        den Anteilen P', M', S' – Schutz gegen den Kampf, der schwerer wird als jeder gemessene, etwa den Endkampf.
-       Ausweichen zählt als Chance, einem physischen Treffer zu entgehen, gestapelte Stücke multiplizieren (beides
-       meine Ableitung, unbelegt). Nicht gezählt: Blockstärke (wie oft du blockst, ist unbekannt) und Zufallswirkungen
-       (Blink, Steinhaut, Rehabilitation, Aufsaugen) – die Liste unterschätzt diese Stücke, sie überschätzt keines.
+       Ausweichen zählt als Chance, einem physischen Treffer zu entgehen; gestapelte Stücke multiplizieren (meine
+       Ableitung). Gemessen an deinen Mitschnitten, wirkt es auf Auto-Angriffe etwa im Maß des Werts und nicht auf Magie
+       (A1016). Was die Skala nicht zählt und warum, steht unter „Wirkungen außerhalb der Skala“.
        Gesucht wird über jede Startwahl: je Angebot einmal als erstes gesetzt, danach Stück für Stück das mit dem
        größten Gewinn je Marke; von allen so gefundenen Auswahlen gilt die beste, bei Gleichstand die billigere. Die
        Zeile nennt, was das Stück an Bewegung oder Aktionstempo kostet (Genji Armor: Bewegung −20 %; Ice Shield: Slow
@@ -1522,6 +1522,74 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
   Bewegung, Block, Krit-Stärke („Critical Hit Power +35", ohne Einheit), Marken- und Beuteertrag, Stapel nach Bedingung,
   Absorbieren eines Elements –, nennt das Fenster beim Angebot, statt es zu verschweigen. Vor der ersten gemessenen Last
   zählt die Reihenfolge oben.
+  *Wirkungen außerhalb der Skala (A1016; seine Fragen vom 06.12.2026: „warum zählt die skala gewisse effekte nicht?
+  bedeutet ausweichen als beispiel nicht auch schadensreduzierung? welche effekte werden nicht beachtet und warum
+  nicht?“):*
+  - *Was die Skala zählt:* maximale LP, erlittenen Schaden, physische und magische Verwundbarkeit, Ausweichen (auf den
+    physischen Teil deiner Last), Mehrheilung, LP am Kampfende, einen Gegenstand je Lager, die Flucht vor Feindfeldern
+    und das Tempo (Schaden, physischer und magischer Schaden, Kritrate, Hast, Verlangsamung) auf dem Teil deiner Last aus
+    Auto-Angriffen. Zweites Leben und Resistenzen wiegt sie nicht, weil die Schritte 1, 2 und 4 sie vorher setzen.
+  - *Ausweichen ist Schadensminderung und zählt.* Ein ausgewichener Treffer richtet nichts an; die Skala nimmt den Wert
+    als Anteil der physischen Treffer, denen du entgehst. Gemessen an deinen 19 ACT-Mitschnitten des Crucible
+    (11.11.–05.12.2026), Treffer von Gegnern auf dich, die Ausrüstung je Zeitpunkt aus „crucible gear held“ deiner
+    Spuren: Auto-Angriffe mit getragenem Ausweichen (im Mittel 10,1 %) zu 8,5 % ausgewichen (47 von 555), ohne zu
+    0,4 % (3 von 738); Magie mit getragenem Ausweichen 0 von 189. Benannte physische Aktionen trafen dich mit
+    Ausweichen nur fünfmal; ob es dort wirkt, ist unbelegt. Ihr Anteil an deinem Schaden ist klein: Auto-Angriffe
+    47,1 %, Magie 44,5 %, benannte physische Aktionen 8,4 %.
+  - *Nicht gezählt*, über alle 75 Teile der Ausrüstung in `XBMItem` (xivapi v2, englisch und deutsch, gelesen
+    06.12.2026); Umfang: 75 von 75 Wirktexten, je Text jede Zeile gegen die Leseregeln des Codes gehalten:
+    - Schutz: Blockstärke (Wasserschild, Kraftschild, Genji-Schild, Meisterschild, Flammenschild, Rundschild);
+      Aufsaugen eines Elements zu 30 % (Eisschild, Erdschild, Wasserschild, Windschild, Donnerrüstung, Flammenschild);
+      Steinhaut beim Block (Erdschild); Reflexion beim Block (Wasserschild); Blink beim Block (Windschild) oder bei
+      einem Treffer (Trugweste); Rehabilitation bei einem Treffer (Engelsrobe) oder Krit (Kaiserinnenspange);
+      Excellence nach einer Kombo („Nullifies most attacks“, Heldenkrone); High Wire, −5 % erlittener Schaden je
+      Stapel, bei Krit (Donnerrüstung) oder Tötung (Dämonische Rüstung); magische Verwundbarkeit −5 % je Block, bis
+      acht Stapel (Schützender Schild); Ausweichen +4 % nach einer Flucht (Feiglingsmesser).
+    - Tempo: Gegenschaden bei physischem Treffer (Rosenrüstung); Zusatzschaden nach jedem Auto-Angriff (sechs
+      Äxte); Krit-Stärke (Grünes Barett); TP-Erholung (Genji-Handschuhe, Schattenmantel, Schattenring, Goldspange);
+      Schnelle Wiederkehr (Lichtmantel, Lichtring, Lichtarmreif, Goldspange); TP-Aufbau (Ring der Euphorie,
+      Dämonischer Helm, Dämonische Rüstung); Stapel nach Bedingung (Ninja-Gewand, Bestienmesser).
+    - Ertrag und Weg: Beuterate (Diebesgewand, -handschuhe, -stiefel), Marken (Händlerkappe, -gewand, -schuhe),
+      Gegenstände auf Schatzfeldern (Diebesmesser, liest der Weg), Bewegungstempo (Mystische Schuhe, Genji-Rüstung,
+      Streitaxt; nur genannt).
+  - *Warum nicht (Ursache am System):* Die Skala rechnet Faktoren auf deine gemessene Last je Kampf (A570, A659). Eine
+    Wirkung nach einem Ereignis – beim Block, bei einem Treffer, bei Krit, bei einer Tötung, nach einer Kombo – braucht
+    eine Rate je Kampf, und das Aufsaugen den Anteil eines Elements an deiner Last; beides führt das Modell nicht. Die
+    alte Begründung „wie oft du blockst, ist unbekannt“ ist widerlegt: Von 2549 Treffern auf dich wurden 28,2 %
+    geblockt, Magie eingeschlossen, 3,5 % pariert. Ein geblockter Treffer brachte ohne Blockstärke im Median 0,79 des
+    ungeblockten derselben Aktion (41 Aktionen); mit Blockstärke weniger: +30 % 0,75 (10 Aktionen), +75 % 0,65 (2),
+    +100 % 0,68 (3), +205 % 0,46 (1) [Schätzung: Blockminderung etwa 21 % × (1 + Blockstärke); zu wenige Fälle für die
+    Form]. Damit bringt Blockstärke +125 % (Meisterschild) [Schätzung: etwa 0,28 × 0,21 × 1,25 ≈ 7 % deines Schadens],
+    so viel wie „Damage Taken −7 %“, das die Skala zählt.
+  - *Der Fehler darin:* „Die Liste unterschätzt diese Stücke, sie überschätzt keines“ galt als sicher, solange die Skala
+    nur kaufte. Seit A1009 (Verkauf für die Beute), A1013 und A1015 (Tausch) und A1014 (Vorrat) verkauft sie Teile mit
+    Skalenwert 0 als „ohne Nutzen“, und Trugweste, Erdschild, Wasserschild, Windschild, Donnerrüstung und Schützender
+    Schild tragen nur ungezählte Schutzwirkungen. Unterschätzen kostet dort Schutz: Ein Windschild, der bei jedem
+    zweiten Block einen Blink gibt, ginge für Marken weg.
+  - *Die Nennung „not counted“ ist unvollständig:* `UncountedEffects` nennt nur Werte der Form „Name +N %“ und das
+    Aufsaugen. Status nach einem Ereignis (Blink, Steinhaut, Reflexion, Rehabilitation, Excellence, High Wire,
+    magische Verwundbarkeit −5 %), Gegen- und Zusatzschaden, TP-Erholung und Krit-Stärke fehlen; Resistenzen nennt sie
+    als ungezählt, obwohl die Schritte 2 und 4 sie wiegen.
+  - *Optionen (offen, TODO „Skala zählt Block, Aufsaugen und Zufallsschutz nicht“):* (0) belassen. (A) Ein Teil mit
+    ungezählter Schutzwirkung gilt als geschützt, wie ein zweites Leben: nie verkauft, nie getauscht. (B) Die
+    Wirkungen zählen: Raten je Kampf zur Laufzeit lernen (Block, Ausweichen, Treffer, Krits, Tötungen und Kombos,
+    Blockminderung, Elementanteile deiner Last), jede Wirkung als Erwartung auf die Last, nachgesteuert gegen den
+    Verlauf. (C) Feste Raten aus den Mitschnitten.
+    - *SWOT A:* Stärke: Kein Schutzteil geht als wertlos weg. Schwäche: Es hält seinen Platz auch gegen ein besseres
+      Angebot. Chance: Gezählte Teile daneben bleiben tauschbar. Bedrohung: Bei zehn solchen Teilen findet kein Tausch
+      Platz.
+    - *SWOT B:* Stärke: richtet Kauf, Verkauf und Tausch zugleich. Schwäche: ein Modell je Wirkung mit eigener Messung.
+      Chance: Der Effekt-Handler sieht jeden Treffer mit Block, Ausweichen und Element. Bedrohung: Eine schlecht
+      gemessene Rate überschätzt ein Teil; gemildert durch Nachsteuerung.
+    - *SWOT C:* Stärke: sofort rechenbar. Schwäche: widerspricht „Keine festen Werte“. Bedrohung: Die Raten hängen am
+      Brett: Erdschaden 11,8 %, Wasser 9,8 %, die übrigen Elemente je unter 4 % deines Schadens [Schätzung:
+      Elementzuordnung der ACT-Kennungen nach dem LogGuide von cactbot, nicht nachgeprüft].
+    - *Gegenthese gegen das Zählen:* Eine Zufallswirkung schützt nicht verlässlich vor dem einen tödlichen Treffer.
+      Für den Vergleich widerlegt: Ausweichen zählt die Skala ebenso als Erwartung, und der schwerste Kampf trägt die
+      Streuung. Zweite Gegenthese: Die Blockstärke ist an zu wenigen Fällen gemessen. Nicht widerlegt; deshalb gelernt,
+      nicht als feste Zahl.
+    - *Gegenthese gegen den Schutz (A):* Ein unbekannter Wert ist kein Wert. Widerlegt: Der Block ist gemessen, die
+      übrigen Wirkungen stehen im Spielblatt; unbelegt ist ihre Höhe, nicht dass sie schützen.
   *Tempo: Angriffswerte auf derselben Skala (A830; seine Hinweise vom 15.11.2026: „ist ‚hast' bei den buffs nicht eine
   beschleunigung der Angriffe und somit der angriffsstärke? … ich habe das gefühl, dass gewisse fähigkeitsboni überhaupt
   nicht gewertet werden", „je besser die begleiter im brett werden, desto geringer ist doch die gefahr. das müsste mit
@@ -2650,8 +2718,8 @@ on a pack once a fight, all of them in the final fight (Crucible only)".
            maximaler LP; nur für Marken keine Ausrüstung, solange Wettrüsten Punkte gibt, und kein Gegenstand, solange
            Sammelleidenschaft auf dem Spiel steht.
          - *SWOT:* Stärke: Sicherheit steigt, wo bisher nur ein Stück wich. Schwäche: mehr Verkäufe von Hand. Chance:
-           teure starke Teile werden erreichbar. Bedrohung: Der Wert eines Stücks, den die Skala nicht zählt
-           (Ausweichen, „not counted“), geht verloren; gemildert, weil die Empfehlung jedes verkaufte Stück mit Wert nennt.
+           teure starke Teile werden erreichbar. Bedrohung: Der Wert eines Stücks, den die Skala nicht zählt (Block,
+           Blink, Aufsaugen), geht verloren (TODO, „Skala zählt Block, Aufsaugen und Zufallsschutz nicht“).
          - *Gegenthese:* Einzeln gewogen, unterschätzt die Summe den gemeinsamen Wert zweier Stücke, die zusammen wirken.
            Widerlegt durch das Wiegen gegen den Rest ohne die schon gewählten: Das zweite trägt den Wert, den das erste
            nicht mehr deckt. Zweite Gegenthese: Die Last des Bretts hängt an der gehaltenen Ausrüstung und wäre nach dem
@@ -2671,9 +2739,10 @@ on a pack once a fight, all of them in the final fight (Crucible only)".
          Nutzen auf dem restlichen Weg (Skala 0, kein geschütztes Stück) gegen eines mit mehr maximaler LP, wenn die
          Punkte der Differenz (gelernte Punkte je LP × deine maximalen LP × Unterschied der Anteile) über der Schwelle
          liegen und die Marken samt Erlös reichen. Wettrüsten bleibt dabei erhalten, die Zahl der Teile ändert sich nicht.
-       - *Gegenthese:* Ein Teil ohne Wert auf der Skala kann im Endkampf doch nützen (Ausweichen, Tempo). Teilweise
+       - *Gegenthese:* Ein Teil ohne Wert auf der Skala kann im Endkampf doch nützen (Block, Blink, Tempo). Teilweise
          widerlegt: Die Skala wiegt das Tempo, soweit es deine Last senkt (A830); was sie nicht zählt, nennt die
-         Empfehlung („not counted“). Preis: ein ungezählter Nutzen des verkauften Teils.
+         Empfehlung („not counted“), nur zum Teil (unten). Preis: ein ungezählter Schutz-, Tempo- oder Ertragsnutzen
+         des verkauften Teils (TODO, „Skala zählt Block, Aufsaugen und Zufallsschutz nicht“).
        - *SWOT:* Stärke: mehr Schutz oder Punkte für dieselben Marken. Schwäche: Jeder Tausch kostet einen Klick mehr
          (Verkauf von Hand). Chance: Teure Teile werden erreichbar. Bedrohung: Er verkauft und kauft dann nicht;
          dann fehlt das Stück. Gemildert: Die Empfehlung nennt beides in einer Zeile, „Buy“ hält vor der Zeile.
