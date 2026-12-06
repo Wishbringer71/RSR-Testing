@@ -153,7 +153,7 @@ public sealed partial class BST_Reborn
 	}
 
 	// The first potency the effect text states (an axe: at the least TP; a finisher: on each enemy), 0 without one.
-	private static float PotencyOf(ActionID action)
+	internal static float PotencyOf(ActionID action)
 	{
 		var match = StatedPotency.Match(ActionTooltip.Text((uint)action));
 		return match.Success && float.TryParse(match.Groups["value"].Value.Replace(",", ""), NumberStyles.Float, CultureInfo.InvariantCulture, out var value)

@@ -31,7 +31,8 @@ public partial class BeastmasterRotation
 		string KillStack = "", float KillStackTaken = 0f, int KillStackMax = 0, float DamageDealt = 0f, float PhysicalDealt = 0f,
 		float MagicDealt = 0f, float CritRate = 0f, float Haste = 0f, bool AlsoFamiliar = false, float BlockStrength = 0f,
 		float AbsorbChance = 0f, byte AbsorbAspect = 0, List<CrucibleProc>? Procs = null, float AutoAddPotency = 0f,
-		float CounterPotency = 0f, float LootRate = 0f, float TokenRate = 0f);
+		float CounterPotency = 0f, float LootRate = 0f, float TokenRate = 0f, float TPAccumulation = 0f, float TPRecover = 0f,
+		float RapidRecast = 0f, float CritPower = 0f);
 
 	/// <summary>
 	/// What a set of gear makes of the player's defences and of the team's pace, folded piece by piece (A830): his maximum HP
@@ -233,14 +234,26 @@ public partial class BeastmasterRotation
 		var before = _gearSeen is { } seen && seen.Run == CrucibleBoard.Run ? seen.Gear : null;
 		_gearSeen = (CrucibleBoard.Run, gear, slots);
 
-		// A1016: the block strength worn, for the cut a block is measured with.
-		var strength = 0f;
+		// A1016: the block strength worn, for the cut a block is measured with. A1026: the TP accumulation, TP recovery, rapid
+		// recast and critical hit power worn, for what the TP gains, recoveries and critical hits are measured with.
+		float strength = 0f, accumulation = 0f, recover = 0f, rapid = 0f, power = 0f;
 		foreach (var id in gear)
 		{
-			strength += CrucibleGearTable.TryGetValue(id, out var piece) ? piece.BlockStrength : 0f;
+			if (CrucibleGearTable.TryGetValue(id, out var piece))
+			{
+				strength += piece.BlockStrength;
+				accumulation += piece.TPAccumulation;
+				recover += piece.TPRecover;
+				rapid += piece.RapidRecast;
+				power += piece.CritPower;
+			}
 		}
 
 		CrucibleBoard.WornBlockStrength = strength;
+		CrucibleBoard.WornTPAccumulation = accumulation;
+		CrucibleBoard.WornTPRecover = recover;
+		CrucibleBoard.WornRapidRecast = rapid;
+		CrucibleBoard.WornCritPower = power;
 		var same = before != null && before.Count == gear.Count;
 		for (var i = 0; same && i < gear.Count; i++)
 		{
@@ -272,6 +285,7 @@ public partial class BeastmasterRotation
 		var worn = _wornScratch;
 		worn.Clear();
 		var blockStrength = 0f;
+		var movement = 0f;
 		foreach (var id in seen.Gear)
 		{
 			if (gear.TryGetValue(id, out var piece))
@@ -279,11 +293,12 @@ public partial class BeastmasterRotation
 				fold.Add(piece, default);
 				worn.Add(piece);
 				blockStrength += piece.BlockStrength;
+				movement += piece.Movement;
 			}
 		}
 
-		// A1016: as the shop's fold.
-		fold.Taken *= BlockFactor(blockStrength) * (1f - EventCover(worn));
+		// A1016, A1026: as the shop's fold.
+		fold.Taken *= BlockFactor(blockStrength) * (1f - EventCover(worn)) * MovementFactor(movement);
 		return (fold.Hp, fold.Taken, fold.Physical, fold.Magic);
 	}
 
@@ -1947,9 +1962,9 @@ public partial class BeastmasterRotation
 			heavyPhysical + heavyMagic + (taken * load.HeavyOther / hp), heavyPhysical, heavyMagic, recovery);
 	}
 
-	// What a piece of gear does that the scale does not measure, from its English effect text: a stat of its own name
-	// ("Rapid Recast +25%") other than those the scale reads (A830: the pace stats it reads; A1016: block strength) and the
-	// resistances steps 2 and 4 weigh, and (A1016) counter and added damage, TP returned and critical hit power.
+	// What a piece of gear does that the scale does not measure, from its English effect text: a stat of its own name other
+	// than those the scale reads (A830: the pace stats; A1016: block strength; A1023: loot and tokens; A1026: TP
+	// accumulation, rapid recast, movement) and the resistances steps 2 and 4 weigh.
 	private static string UncountedEffects(ushort id)
 	{
 		var text = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.XBMItem>(ClientLanguage.English)?.GetRowOrDefault(id)?.Unknown3.ExtractText();
@@ -1964,29 +1979,12 @@ public partial class BeastmasterRotation
 			var name = stat.Groups["stat"].Value.Trim();
 			if (name is not ("Maximum HP" or "Damage Taken" or "Physical Vulnerability" or "Magic Vulnerability" or "Evasion" or "Slow"
 				or "Damage Dealt" or "Physical Damage Dealt" or "Magic Damage Dealt" or "Critical Hit Rate" or "Haste"
-				or "Block Strength" or "Loot Drop Rate" or "Territory Tokens Earned") && !name.EndsWith(" Resistance", StringComparison.Ordinal)
+				or "Block Strength" or "Loot Drop Rate" or "Territory Tokens Earned" or "TP Accumulation" or "Rapid Recast" or "Movement Speed")
+				&& !name.EndsWith(" Resistance", StringComparison.Ordinal)
 				&& !names.Contains(name))
 			{
-				// A1023: why the scale cannot weigh it.
-				names.Add(name switch
-				{
-					"TP Accumulation" => $"{name} (the damage a TP buys is not measured)",
-					"Rapid Recast" => $"{name} (the text does not say which recasts it shortens)",
-					"Movement Speed" => $"{name} (what it spares in area hits is not measured)",
-					_ => name,
-				});
+				names.Add(name);
 			}
-		}
-
-		// A1023 (concept 21, stage 3): what the scale cannot weigh, and why.
-		if (text.Contains("recover TP", StringComparison.Ordinal))
-		{
-			names.Add("TP returned (the damage a TP buys is not measured)");
-		}
-
-		if (text.Contains("Critical Hit Power", StringComparison.Ordinal))
-		{
-			names.Add("Critical Hit Power (the text gives no unit)");
 		}
 
 		return string.Join(", ", names);
@@ -2094,15 +2092,17 @@ public partial class BeastmasterRotation
 
 		var fold = GearFold.Start(basis, pets > 0 ? fed / pets : 1f);
 		var blockStrength = 0f;
+		var movement = 0f;
 		foreach (var piece in gear)
 		{
 			fold.Add(piece, basis);
 			blockStrength += piece.BlockStrength;
+			movement += piece.Movement;
 		}
 
 		// A1016: block strength on the blocks measured, and what the set prevents or heals back on an event. A1023: what it
-		// adds to your damage beyond its stats.
-		fold.Taken *= BlockFactor(blockStrength) * (1f - EventCover(gear));
+		// adds to your damage beyond its stats. A1026: the named actions its pace spares or brings.
+		fold.Taken *= BlockFactor(blockStrength) * (1f - EventCover(gear)) * MovementFactor(movement);
 		fold.ScalePlayer(PaceExtra(gear));
 		return fold;
 	}
@@ -2800,7 +2800,8 @@ public partial class BeastmasterRotation
 				kill.Success ? CountOf(kill.Groups["max"].Value) : 0,
 				dealt, physicalDealt, magicDealt, crit, haste, text.Contains(AlsoFamiliarText, StringComparison.Ordinal),
 				ReadBlockStrength(text), absorb.Chance, absorb.Aspect, procs.Count > 0 ? procs : null,
-				PotencyOf(GearAutoAdd, text), PotencyOf(GearCounter, text), ShareOf(GearLootRate, text), ShareOf(GearTokenRate, text));
+				PotencyOf(GearAutoAdd, text), PotencyOf(GearCounter, text), ShareOf(GearLootRate, text), ShareOf(GearTokenRate, text),
+				ShareOf(GearTPAccumulation, text), ShareOf(GearTPRecover, text), ShareOf(GearRapidRecast, text), PotencyOf(GearCritPower, text));
 		}
 
 		return gear;

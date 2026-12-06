@@ -110,5 +110,26 @@
   "kind": "absent",
   "situation": "ready but unused over the fight: .*Hieblawine [0-9,.]+ s in [0-9]+ \\(refused",
   "match": "Hieblawine [0-9,.]+ s in [0-9]+ \\(refused(?: [A-Za-z:]+ [0-9]+)*? (?!(?:BasicCheck:GameStatus|BasicCheck:ActionManager|BasicCheck:StatusNeed|BasicCheck:ActionCheck|Cooldown:AnimationLock|NoTarget) [0-9])[A-Za-z:]+ [0-9]+"
+ },
+ {
+  "id": "crucible-tp-weighed",
+  "archive": "A1026",
+  "kind": "each",
+  "situation": "crucible (shop|treasure): (Ring der Euphorie|Spirited Ring|Dämonischer Helm|Demonic Helm|Schattenmantel|Umbral Mantle|Schattenring|Umbral Band|Goldspange|Gold Hairpin|Genji-Handschuhe|Genji Gloves) for [0-9]+ - ",
+  "match": "TP [+-][0-9]+ ?% accumulation, [0-9]+ ?% recovery: ~[0-9]+[,.][0-9] TP a second more"
+ },
+ {
+  "id": "crucible-movement-weighed",
+  "archive": "A1026",
+  "kind": "each",
+  "situation": "crucible (shop|treasure): (Mystische Schuhe|Mystic Boots|Genji-Rüstung|Genji Armor|Streitaxt|Heavy Axe) for [0-9]+ - ",
+  "match": "movement [+-][0-9]+ ?%: [0-9]+ ?% of your damage taken came from named actions"
+ },
+ {
+  "id": "crucible-stage4-not-unweighed",
+  "archive": "A1026",
+  "kind": "absent",
+  "situation": "crucible (shop|treasure): .* for [0-9]+ - ",
+  "match": "not weighed: [^;]*(TP Accumulation|Rapid Recast|Movement Speed|TP returned|Critical Hit Power)"
  }
 ]

@@ -30167,6 +30167,51 @@ verhindert den zweiten.
   Option „Only use Snarl and Challenge on Last Horn“ sperrte die Rettung).
 - *Prüfgrad:* Text gegen Archiv und Code; `check_release_note.py`.
 
+### A1026 · Crucible: TP, schnelle Wiederkehr, Krit-Stärke und Bewegung belegt, gemessen und bewertet (Stufe 4) (06.12.2026)
+
+- *Auftrag:* TODO „Skala wiegt TP-Wirkungen, Krit-Stärke und Bewegung nicht“ (A1023), seine Vorgabe vom 06.12.2026
+  („wenn er nutzen hat, ist das zu belegen, zu messen und zu bewerten“).
+- *Quellen:*
+  - Wirktexte `XBMItem` (xivapi v2, Stand a6763f1a).
+  - consolegameswiki „Beast Gear“, wörtlich gelesen am 06.12.2026, zuletzt bearbeitet am 11.10.2026. Nur zu „Rapid
+    Recast“ steht dort eine Erklärung, eine Gemeinschaftsquelle. Für die anderen Werte erklärt weder sie noch der
+    Beastmaster-Guide (nnieuwen) etwas.
+- *Messung an 20 Crucible-Mitschnitten (11.11. bis 06.12.2026) mit der Ausrüstung je Zeitpunkt aus der Spur:*
+  - Zeile 31: Byte 2 der Leiste sind deine TP, Byte 3 die des Begleiters. Belegt ist das an den Kosten: Die Äxte
+    kosten Art 111, Dressur Art 112.
+  - TP-Aufbau vervielfacht jeden TP-Gewinn von dir und rundet ab: 13/15 werden mit +25 % 16/18, mit +5 % bleiben sie.
+  - TP-Erholung: 100 TP nach einer Intendierten Kombo, 125 mit +25 %. Mit einem Teil kam sie in 10 von 141 Kombos,
+    ohne nie (0 von 658). Die Chance im Wirktext ließ 22,8 erwarten.
+  - Schnelle Wiederkehr verkürzt die Abklingzeit von Fähigkeiten: Zähnefletschen 12,8 statt 15 s, Scheidender Schlag
+    7,5 statt 10 s.
+  - Bewegung +50 %: Benannte Treffer je Minute fielen auf Brett 1 von 2,81 auf 0,53, auf Brett 3 von 3,54 auf 1,5. Ihr
+    Schaden je Minute sank auf 0,59 und 0,61.
+  - Krit-Stärke: nur ein Lauf mit ihr, eine Aktion mit genug Krits. Die Einheit ist nicht belegt.
+  - Die Zahlen stehen im Konzept 21, „Wirkungen außerhalb der Skala“, Stufe 4.
+- *Bewertung im Code:*
+  - `CrucibleBoard.RecordPlayerTP`: jeder Frame auf dem Brett. Die TP-Gewinne werden nach Größe gezählt, auf den Wert
+    ohne getragenen TP-Aufbau zurückgerechnet. Eine Rückgabe erkennt RSR am genauen Betrag, binnen eines GCD zu einer
+    Intendierten Kombo, in beiden Reihenfolgen der Meldung.
+  - `TPExtraPerSecond` mal die Potenz der Lawinenaxt je TP geht ins Tempo.
+  - `RecastExtraPerSecond`: Fähigkeiten mit Schaden, soweit sie an ihrer Abklingzeit hängen.
+  - Die Krit-Stärke hat ihren Mehrschaden getrennt (`CritPowerPerPoint`, ab zehn Krits mit ihr).
+  - `MovementFactor`: Der Teil der Last aus benannten Aktionen zählt mit 1/(1 + Tempo), in `Fold` und `WornFactors`.
+  - Die Ladenzeile nennt je Wirkung ihre Grundlage. `UncountedEffects` führt diese Werte nicht mehr.
+- *Code-Prüfung (inline), behoben vor dem Commit:*
+  - Meldete die Leiste den Sprung vor dem Treffer der Kombo, hätte die Rückgabe als gewöhnlicher Gewinn gezählt.
+  - Ein Anspornen mit 110 oder 180 TP binnen eines GCD hätte als Rückgabe gegolten.
+  - Jetzt erkennt RSR die Rückgabe am genauen Betrag und in beiden Reihenfolgen.
+- *Tragende Annahmen:*
+  - Die Rate der Rückgabe liegt unter der genannten Chance (0,44 nach seinen Mitschnitten, bis RSR fünf erwartete
+    gemessen hat).
+  - Bewegung wirkt mit 1/(1 + Tempo) auf alle benannten Treffer [Schätzung: Lernen über die Zeit mischt mit].
+  - Mehrere Teile mit Wiederkehr addieren sich [Schätzung: mit +40 % kürzer, aber nicht ganz so kurz wie berechnet].
+- *Vorhersagen:*
+  - `crucible-tp-weighed`: Jede Zeile eines TP-Teils nennt die TP je Sekunde.
+  - `crucible-movement-weighed`: Jede Zeile eines Tempo-Teils nennt den Anteil der benannten Aktionen.
+  - `crucible-stage4-not-unweighed`: Keine Zeile führt diese Werte mehr als nicht gewogen.
+- *Prüfgrad:* Mitschnitte und Spuren ausgewertet; Compile; 69 Prüfschritte. Die Wirkung im Laden steht aus.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

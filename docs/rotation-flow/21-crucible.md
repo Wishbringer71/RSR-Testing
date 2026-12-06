@@ -1690,14 +1690,61 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
       - *Ertrag:* Beuterate +X %: X × die Heilung, die die Beute bis zum Endkampf erwarten lässt (A1009). Marken +X %:
         X × deine gemessenen Marken je Kampf × die Kämpfe bis zum letzten Laden, bewertet mit dem Wert je Marke der
         letzten Ladenwahl.
-      - *Nicht gewogen, mit Grund in der Ladenzeile:* Krit-Stärke („+35“, der Text nennt keine Einheit), TP-Erholung,
-        TP-Aufbau und Schnelle Wiederkehr (ihr Schaden hängt an den TP-Aktionen, deren Schaden je TP nicht gemessen ist),
-        Bewegungstempo (wie viel es an Flächentreffern erspart, ist nicht gemessen).
+      - Krit-Stärke, TP-Erholung, TP-Aufbau, Schnelle Wiederkehr und Bewegungstempo wiegt Stufe 4.
+    - Stufe 4, TP, Abklingzeit, Krit-Stärke und Bewegung (umgesetzt in A1026):
+      - *Belegt an seinen 20 Crucible-Mitschnitten (ACT, 11.11.–06.12.2026; Ausrüstung je Zeitpunkt aus „crucible gear
+        held“; die Leiste aus Zeile 31, Byte 2 deine TP, Byte 3 die TP des Begleiters):*
+        - Die Aktionen zeigen, welches Byte wessen TP ist: Die Äxte kosten deine TP (Kostenart 111), Dressur die des
+          Begleiters (112). Klingenbiss gibt dir 13 TP, Schildspalter 15, Anspornen 40, 110 oder 180; der Begleiter
+          bekommt 12 TP alle rund 3 s.
+        - TP-Aufbau +X % vervielfacht jeden TP-Gewinn von dir, abgerundet: mit +25 % (Ring der Euphorie) 16 und 18 statt
+          13 und 15, Anspornen 50 und 137 statt 40 und 110. Mit +5 % (Dämonische Rüstung) bleiben 13 und 15, aus 40
+          werden 42. Die TP des Begleiters bleiben gleich.
+        - TP-Erholung gibt nach einer Intendierten Kombo (Sonnenhatz, Mondpirsch) 100 TP, mit +25 % TP-Aufbau 125. Ohne
+          ein solches Teil: nie (0 von 658 Intendierten Kombos). Mit: zehnmal in 141; nach der Chance im Wirktext wären
+          es 22,8 gewesen. Belegt ist der Betrag; die Rate liegt bei 0,44 der genannten Chance [Schätzung: zu wenige
+          Fälle für die Ursache].
+        - Schnelle Wiederkehr verkürzt die Abklingzeit von Fähigkeiten. Bei Fähigkeiten, die RSR einsetzt, sobald sie
+          bereit sind, ist das am kürzesten Abstand zweier Nutzungen zu sehen: Zähnefletschen mit +15 % 12,8 s statt
+          15 s (Blatt 15 s); Scheidender Schlag mit +25 % 7,5 s statt 10 s. Mit +40 % aus zwei Teilen 11,1 s statt
+          9 s [Schätzung: Teile addieren sich nicht voll, oder die Nutzung bremst]. Die Abstände der GCDs bleiben gleich.
+          Das deckt sich mit consolegameswiki („Beast Gear“, gelesen 06.12.2026, wörtlich: „will reduce all Ability
+          cooldowns by the percentage indicated … It does not affect GCD actions“; Gemeinschaftsquelle).
+        - Bewegungstempo +50 % (Mystische Schuhe): Benannte Gegneraktionen trafen dich auf Brett 1 0,53-mal statt
+          2,81-mal je Minute, auf Brett 3 1,5-mal statt 3,54-mal; ihr Schaden je Minute fiel auf 0,59 und 0,61. Das
+          passt zu 1/(1 + 0,5) = 0,67 [Schätzung: Lernen über die Zeit und andere Teile mischen mit]. −20 % (Genji-Rüstung,
+          Streitaxt) trug er nur 6 Minuten, zu wenig für ein Urteil.
+        - Krit-Stärke: Den Grünen Barett trug er in einem Lauf; eine Aktion hatte genug Krits (1,82 gegen 2,02 ohne).
+          Die Einheit ist damit nicht belegt.
+      - *Bewertung:*
+        - TP: Was ein TP bringt, ist die Potenz der Lawinenaxt je TP ihrer Kosten, wie in „Die Rotation als Ganzes“
+          (Konzept 01). RSR zählt im Kampf jeden TP-Gewinn, auf den Wert ohne getragenen TP-Aufbau zurückgerechnet. Die
+          TP je Sekunde eines Satzes sind die Gewinne mit seinem TP-Aufbau, abgerundet wie im Spiel, und die Erholungen:
+          Intendierte Kombos je Sekunde × Chance × gemessene Rate × 100 TP mit TP-Aufbau. Bis zu fünf erwarteten
+          Erholungen gilt die Rate 0,44 aus seinen Mitschnitten. Was der Satz mehr bringt als keine TP-Ausrüstung, geht
+          mit dem Schaden je Potenz und deinem Schaden je Sekunde ins Tempo.
+        - Schnelle Wiederkehr: Für jede eigene Fähigkeit mit Schaden und Abklingzeit zählt RSR die Nutzungen je Sekunde
+          und rechnet, wie weit sie an ihrer Abklingzeit hängt (Nutzungen je Sekunde × Abklingzeit mit getragener
+          Wiederkehr, höchstens 1). Um diesen Anteil kommt sie mit mehr Wiederkehr öfter, mal ihrer gemessenen Potenz.
+          Eine Fähigkeit, die RSR nur bei Bedarf setzt (Zähnefletschen, Provozieren), trägt nichts bei.
+        - Krit-Stärke: RSR misst den Krit-Mehrschaden getrennt mit und ohne getragene Krit-Stärke. Ab zehn Krits mit ihr
+          gilt der Unterschied je Punkt; damit wiegt sie im Tempo. Bis dahin nennt die Zeile, wie viele Krits mit ihr
+          gemessen sind.
+        - Bewegung: Der Teil deiner Last aus benannten Aktionen (nicht aus Auto-Angriffen) zählt mit 1/(1 + Tempo).
+          Ein langsamerer Satz trägt damit mehr Last, ein schnellerer weniger.
+      - *SWOT:* Stärke: Jede Wirkung steht auf einer Messung aus seinen Läufen und im Kampf. Schwäche: Bewegung und
+        Erholungsrate stehen auf wenigen Läufen. Chance: Die Messung im Kampf korrigiert beide. Bedrohung: Spielt er
+        später mit mehr Erfahrung, rechnet das Modell die Bewegung zu hoch; die Bewegung wiegt aber nur den Teil der
+        Last aus benannten Aktionen.
+      - *Gegenthese:* „Der Schaden je TP aus der Lawinenaxt unterschätzt die Instinktaktionen bei 250 TP.“ Zutreffend
+        für Rudel, in denen die Äxte warten (A889). Der Wert ist eine Untergrenze; er überschätzt keinen Kauf.
+      - *Falsifikation, ausgeliefert und nichts ändert sich?* Ohne Kampf seit dem Laden fehlen TP und Nutzungen; dann
+        stehen TP-Wirkungen und Wiederkehr bei 0, und die Zeile nennt das.
   - *Umgesetzt, Stufe 1:* Messung je Treffer (`CrucibleBoard.RecordTaken`: Block, Parade, Aspekt, Aktion; Spurzeile
     „crucible hits:“ am Kampfende) und die Bewertung von Blockstärke, Aufsaugen und den Status bei Block und Treffer
     (`BeastmasterCrucibleEffects.cs`: `BlockFactor` und `EventCover` im Faktor der Ausrüstung, `Fold` und
     `WornFactors`). Die Ladenzeile nennt je Teil, worauf die Bewertung steht (`EffectBasis`), und Status mit anderem
-    Auslöser als „not weighed yet“. Stufen 2 und 3 stehen im TODO.
+    Auslöser als „not weighed yet“. Die Stufen 2 bis 4 sind umgesetzt (A1022, A1023, A1026).
     - *Tragende Annahme:* Die Treffer des schwersten Kampfs sind mit der damals getragenen Ausrüstung gemessen; ein
       Treffer, den ein getragener Blink aufhob, fehlt in ihnen. Die Bewertung unterschätzt deshalb, was ein zweites
       Teil derselben Art bringt, und überschätzt nichts.

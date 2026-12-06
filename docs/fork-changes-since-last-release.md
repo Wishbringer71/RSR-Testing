@@ -61,7 +61,11 @@ What this release changes in the fight. For the whole distance from upstream, se
   - statuses that trigger on a block, a hit, a crit, a kill or a combo;
   - added and counter damage, Damage Up and haste;
   - a higher loot rate, counted as the healing of the expected spoils;
-  - more tokens, counted at the shop's value per token.
+  - more tokens, counted at the shop's value per token;
+  - TP accumulation and TP recovery, by the TP you gain and what an axe makes of a TP;
+  - rapid recast, by the abilities that wait on their recast;
+  - critical hit power, once ten critical hits with it are measured;
+  - movement speed, on the part of your damage taken that came from named actions.
 
   Each shop line names what was not weighed and why.
 - **Points at the end of a run.** In the final fight, surplus healing waits until the end so

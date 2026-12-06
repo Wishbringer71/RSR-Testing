@@ -30,13 +30,6 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 ## Defekte
 
-### Skala wiegt TP-Wirkungen, Krit-Stärke und Bewegung nicht · N
-*Wirkung:* Gegenstände mit TP-Erholung, TP-Aufbau, Schneller Wiederkehr, Krit-Stärke oder Bewegungstempo bekommen
-dafür 0. Die Ladenzeile nennt den Grund; die Teile können als „ohne Nutzen“ gehen. *Ort:* `PaceExtra`,
-`UncountedEffects`. *Nächster Schritt:* den Schaden je TP der TP-Aktionen messen (TP-Rate aus `BST_Reborn.Chains`), die
-Einheit der Krit-Stärke am Spiel belegen, den Anteil vermeidbarer Flächentreffer an der Last messen. *Konzept:* 21,
-„Wirkungen außerhalb der Skala“.
-
 ## Offene Arbeit
 
 ## Technische Schuld

@@ -46,6 +46,12 @@ public partial class BeastmasterRotation
 		RegexOptions.CultureInvariant);
 	private static readonly Regex GearLootRate = new(@"Loot Drop Rate \+(?<share>\d+)%", RegexOptions.CultureInvariant);
 	private static readonly Regex GearTokenRate = new(@"Territory Tokens Earned \+(?<share>\d+)%", RegexOptions.CultureInvariant);
+	// A1026 (stage 4): TP, recasts and critical hits.
+	private static readonly Regex GearTPAccumulation = new(@"TP Accumulation \+(?<share>\d+)%", RegexOptions.CultureInvariant);
+	private static readonly Regex GearTPRecover = new(@"(?<share>\d+)% chance to recover TP upon completing a combo with a beastmaster instinctual skill",
+		RegexOptions.CultureInvariant);
+	private static readonly Regex GearRapidRecast = new(@"Rapid Recast \+(?<share>\d+)%", RegexOptions.CultureInvariant);
+	private static readonly Regex GearCritPower = new(@"Critical Hit Power \+(?<share>\d+)", RegexOptions.CultureInvariant);
 	private static readonly Regex EffectDealt = new(@"increases damage dealt by (?<share>\d+)%", RegexOptions.CultureInvariant | RegexOptions.IgnoreCase);
 	private static readonly Regex EffectHaste = new(@"auto-attack delay by (?<share>\d+)%", RegexOptions.CultureInvariant);
 
@@ -389,6 +395,15 @@ public partial class BeastmasterRotation
 	/// </summary>
 	private static float PaceExtra(List<CrucibleGear> gear)
 	{
+		float accumulation = 0f, recover = 0f, rapid = 0f, power = 0f;
+		foreach (var piece in gear)
+		{
+			accumulation += piece.TPAccumulation;
+			recover += piece.TPRecover;
+			rapid += piece.RapidRecast;
+			power += piece.CritPower;
+		}
+
 		var perPotency = OwnHitWatch.DamagePerPotency;
 		var dps = CrucibleBoard.PlayerDamagePerSecond;
 		var added = 0d;
@@ -411,6 +426,10 @@ public partial class BeastmasterRotation
 
 			var physicalPerSecond = hits.Count > 0 && hits[^1].At > 0d ? physical / hits[^1].At : 0d;
 			added = ((auto * CrucibleBoard.AutoAttacksPerSecond) + (counter * physicalPerSecond)) * perPotency / dps;
+
+			// A1026 (stage 4): the TP the set gains beyond no TP gear, at an Avalanche Axe's potency per TP; the abilities its
+			// rapid recast brings back sooner, by how far each waits on its recast, at its measured potency.
+			added += ((TPExtraPerSecond(accumulation, recover) * PotencyPerTP()) + RecastExtraPerSecond(rapid)) * perPotency / dps;
 		}
 
 		var dealt = 1d;
@@ -430,7 +449,80 @@ public partial class BeastmasterRotation
 			}
 		}
 
+		// A1026: critical hit power by its measured gain per point, on the critical hits the player lands.
+		if (power > 0f && CrucibleBoard.CritPowerPerPoint is var perPoint && !float.IsNaN(perPoint))
+		{
+			var rate = CrucibleBoard.PlayerCritRate;
+			var gain = CrucibleBoard.PaceBasis.CritGain;
+			dealt *= (1d + (rate * (gain + (power * perPoint)))) / Math.Max(1d + (rate * gain), double.Epsilon);
+		}
+
 		return (float)((1d + added) * dealt / Math.Max(1d - haste, double.Epsilon));
+	}
+
+	/// <summary>A1026: the TP a second a set with <paramref name="accumulation"/> and <paramref name="recover"/> gains beyond none.</summary>
+	private static double TPExtraPerSecond(float accumulation, float recover)
+	{
+		return accumulation <= 0f && recover <= 0f ? 0d : TPPerSecondOf(accumulation, recover) - TPPerSecondOf(0f, 0f);
+
+		static double TPPerSecondOf(float accumulation, float recover)
+			=> CrucibleBoard.TPGainPerSecond(accumulation) + (CrucibleBoard.UsesPerSecond(CrucibleBoard.IntentionalCombos) * recover
+				* CrucibleBoard.TPRecoveryRate * CrucibleBoard.RecoveryAmount(accumulation));
+	}
+
+	/// <summary>A1026: what a TP buys - an Avalanche Axe's potency over its TP cost (concept 01, "Die Rotation als Ganzes"); 0 unread.</summary>
+	private static float PotencyPerTP()
+	{
+		var need = AxeTPNeed;
+		return need > 0 ? BST_Reborn.PotencyOf(ActionID.AvalancheAxePvE) / need : 0f;
+	}
+
+	private static readonly List<(uint Action, float PerSecond, float Recast)> _abilityScratch = [];
+
+	/// <summary>
+	/// A1026: the potency a second <paramref name="rapid"/> rapid recast brings beyond none - for each ability with a recast
+	/// that dealt damage, the part of its uses that waits on its recast (uses a second x its recast with the rapid recast
+	/// worn, at most 1) comes 1 / (1 - rapid) as often, at its measured potency. One RSR sets on need waits on no recast.
+	/// </summary>
+	private static double RecastExtraPerSecond(float rapid)
+	{
+		if (rapid <= 0f)
+		{
+			return 0d;
+		}
+
+		CrucibleBoard.AbilityUses(_abilityScratch);
+		var worn = CrucibleBoard.WornRapidRecast;
+		var extra = 0d;
+		foreach (var (action, perSecond, recast) in _abilityScratch)
+		{
+			var potency = OwnHitWatch.MeasuredPotency([action]);
+			if (float.IsNaN(potency) || potency <= 0f)
+			{
+				continue;
+			}
+
+			var bound = perSecond * Math.Min(1d, perSecond * recast * (1d - worn));
+			var bare = bound * (1d - worn);
+			extra += bare * ((1d / Math.Max(1d - rapid, double.Epsilon)) - 1d) * potency;
+		}
+
+		return extra;
+	}
+
+	/// <summary>
+	/// A1026: what a set's movement speed makes of the part of your load that came from named actions, not enemy
+	/// auto-attacks - 1 / (1 + speed): with +50 % his logs show 0.59 and 0.61 of it per minute on boards 1 and 3.
+	/// </summary>
+	private static float MovementFactor(float movement)
+	{
+		if (movement == 0f)
+		{
+			return 1f;
+		}
+
+		var auto = CrucibleBoard.PaceBasis.Auto;
+		return auto + ((1f - auto) / Math.Max(1f + movement, float.Epsilon));
 	}
 
 	/// <summary>
@@ -471,6 +563,33 @@ public partial class BeastmasterRotation
 					_ => $"{proc.Status} on {proc.Trigger.ToString().ToLowerInvariant()}: pace, not weighed on this scale yet",
 				});
 			}
+		}
+
+		// A1026 (stage 4): what TP, recast, critical hit power and movement rest on.
+		if (piece.TPAccumulation > 0f || piece.TPRecover > 0f)
+		{
+			parts.Add($"TP {piece.TPAccumulation:+0%;-0%;+0%} accumulation, {piece.TPRecover:P0} recovery: ~{TPExtraPerSecond(piece.TPAccumulation, piece.TPRecover):0.0} TP "
+				+ $"a second more at {PotencyPerTP():0.0} potency a TP ({CrucibleBoard.FightsTimed} fight(s) measured; recoveries {CrucibleBoard.TPRecoveryMeasured})");
+		}
+
+		if (piece.RapidRecast > 0f)
+		{
+			parts.Add($"rapid recast {piece.RapidRecast:+0%}: ~{RecastExtraPerSecond(piece.RapidRecast):0.0} potency a second from the abilities that wait "
+				+ "on their recast");
+		}
+
+		if (piece.CritPower > 0f)
+		{
+			var perPoint = CrucibleBoard.CritPowerPerPoint;
+			parts.Add(float.IsNaN(perPoint)
+				? $"critical hit power +{piece.CritPower:0}: not weighed - {CrucibleBoard.CritsWithPower} of 10 critical hits with it measured"
+				: $"critical hit power +{piece.CritPower:0}: {perPoint:P2} more critical damage a point, {CrucibleBoard.PlayerCritRate:P0} of your hits critical");
+		}
+
+		if (piece.Movement != 0f)
+		{
+			parts.Add($"movement {piece.Movement:+0%;-0%}: {1f - CrucibleBoard.PaceBasis.Auto:P0} of your damage taken came from named actions, "
+				+ $"they count 1/(1 + speed) - your load x{MovementFactor(piece.Movement):0.00}");
 		}
 
 		return string.Join("; ", parts);

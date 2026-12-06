@@ -3041,6 +3041,78 @@
    "status": "exception",
    "loop": "A1022",
    "reason": "Packing of the cache key: the fights timed above the hit count of one fight (far below 65536) - arithmetic, not a game value (A1022)."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/CrucibleBoard.cs",
+   "code": "internal const int TPRecovered = 100;",
+   "values": [
+    "100"
+   ],
+   "status": "exception",
+   "loop": "A1026",
+   "reason": "TP a recovery after an Intentional Combo gives: every one of ten in his ACT logs of 11.11.-06.12.2026 gave 100 (125 with +25 % TP accumulation); the effect text states no amount (A1026)."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/CrucibleBoard.cs",
+   "code": "private const float RecoveryRateFallback = 10f / 22.75f;",
+   "values": [
+    "10",
+    "22.75"
+   ],
+   "status": "exception",
+   "loop": "A1026",
+   "reason": "Recoveries seen against those the stated chance let expect in his ACT logs of 11.11.-06.12.2026 (10 in 22.75). A fallback from measurement until five own expected recoveries (A1026)."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/CrucibleBoard.cs",
+   "code": "private const double RecoveriesMeasured = 5d;",
+   "values": [
+    "5"
+   ],
+   "status": "exception",
+   "loop": "A1026",
+   "reason": "Expected recoveries after which the measured rate replaces the fallback - a statistical floor, not a game value (A1026)."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/CrucibleBoard.cs",
+   "code": "private const int PoweredCritsMeasured = 10;",
+   "values": [
+    "10"
+   ],
+   "status": "exception",
+   "loop": "A1026",
+   "reason": "Critical hits with critical hit power worn after which its gain per point counts - a statistical floor, not a game value (A1026)."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/CrucibleBoard.cs",
+   "code": "internal static readonly uint[] IntentionalCombos = [44914, 44915];",
+   "values": [
+    "44914",
+    "44915"
+   ],
+   "status": "exception",
+   "loop": "A1026",
+   "reason": "Action rows of Intentional Combo: Sunstrider and Moonstalker (xivapi v2), identities the source generator lists no enum entry for, as ComboActions (A889, A1026)."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/CrucibleBoard.cs",
+   "code": "private const double TPRounding = 1e-6;",
+   "values": [
+    "1e-6"
+   ],
+   "status": "exception",
+   "loop": "A1026",
+   "reason": "Guard against the float's last digit when a TP gain is rounded down (15 x 1.2 stays 18) - arithmetic, far below one TP (A1026)."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/CrucibleBoard.cs",
+   "code": "into.Add((action, (float)(seen.Uses / _foughtSeconds), row.Recast100ms / 10f));",
+   "values": [
+    "10"
+   ],
+   "status": "exception",
+   "loop": "A1026",
+   "reason": "Unit: the sheet's recast in 100 ms to seconds - arithmetic, not a game value (A1026)."
   }
  ]
 }

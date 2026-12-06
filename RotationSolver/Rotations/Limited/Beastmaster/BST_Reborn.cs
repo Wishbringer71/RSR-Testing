@@ -1605,6 +1605,12 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 			ReviveFallenFamiliar();
 		}
 
+		// A1026: the TP gauge, for what TP accumulation and recovery bring.
+		if (DataCenter.IsInCrucible)
+		{
+			CrucibleBoard.RecordPlayerTP((int)TPCount);
+		}
+
 		CountFight();
 	}
 

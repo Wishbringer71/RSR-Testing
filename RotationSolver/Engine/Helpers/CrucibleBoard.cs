@@ -330,6 +330,156 @@ internal static class CrucibleBoard
 	/// <summary>A1023: the hits the player evaded per second of fight; 0 before a fight was timed.</summary>
 	internal static float EvadesPerSecond => _foughtSeconds > 0d ? (float)(_playerEvades / _foughtSeconds) : 0f;
 
+	// A1026 (concept 21, "Wirkungen außerhalb der Skala", stage 4): the player's TP gains in fights by size, each taken back to
+	// what it is without the TP accumulation worn; the TP recovered after an Intentional Combo against the recoveries the
+	// chance worn let expect; his hits; his crits with critical hit power worn apart from the others. A recovery gives 100
+	// TP (his logs of 11.11.-06.12.2026: every one of ten, 125 with +25 % TP accumulation), and until five are expected the
+	// rate stands at his logs' 10 of 22.75 expected - fallbacks from measurement, not game values.
+	private static int _tpLast = -1;
+	private static DateTime _tpLastAt;
+	private static readonly Dictionary<int, int> _tpGains = [];
+	private static int _tpRecoveries;
+	private static double _tpRecoveriesExpected;
+	private static DateTime _intentionalAt = DateTime.MinValue;
+	private static int _playerHits;
+	private static readonly Dictionary<uint, (double Crit, int Crits, double Plain, int Plains)> _critPowered = [];
+	private static double _critPowerWorn;
+	private static int _critPowerCrits;
+	internal const int TPRecovered = 100;
+	private const float RecoveryRateFallback = 10f / 22.75f;
+	private const double RecoveriesMeasured = 5d;
+	private const int PoweredCritsMeasured = 10;
+
+	/// <summary>A1026: the Intentional Combos (Sunstrider, Moonstalker), after which the gear's chance recovers TP.</summary>
+	internal static readonly uint[] IntentionalCombos = [44914, 44915];
+
+	/// <summary>A1026: the TP accumulation the gear worn adds (0.25 for +25 %), set where the gear held is read.</summary>
+	internal static float WornTPAccumulation { get; set; }
+
+	/// <summary>A1026: the chance to recover TP after an Intentional Combo the gear worn gives.</summary>
+	internal static float WornTPRecover { get; set; }
+
+	/// <summary>A1026: the rapid recast the gear worn gives.</summary>
+	internal static float WornRapidRecast { get; set; }
+
+	/// <summary>A1026: the critical hit power the gear worn gives, in the points its text states.</summary>
+	internal static float WornCritPower { get; set; }
+
+	/// <summary>A1026: the player's TP gauge, every frame on the board - a rise in a fight is a gain, or a recovery.</summary>
+	internal static void RecordPlayerTP(int tp)
+	{
+		var now = DateTime.Now;
+		if (_fight != 0 && _tpLast >= 0 && tp > _tpLast && (now - _tpLastAt).TotalSeconds <= DataCenter.DefaultGCDTotal)
+		{
+			// A recovery is the exact amount with the accumulation worn - Rally's 110 and 180 are not -, within a GCD of an
+			// Intentional Combo, whichever the game reports first; until the combo is seen it counts as a gain.
+			var gain = tp - _tpLast;
+			var bare = (int)Math.Round(gain / (1d + WornTPAccumulation));
+			_tpGains[bare] = _tpGains.GetValueOrDefault(bare) + 1;
+			_recoveryLike = gain == RecoveryAmount(WornTPAccumulation) ? (now, bare) : _recoveryLike;
+			TakeRecovery();
+		}
+
+		_tpLast = tp;
+		_tpLastAt = now;
+	}
+
+	private static (DateTime At, int Bare) _recoveryLike = (DateTime.MinValue, 0);
+
+	/// <summary>A1026: what a recovery gives with <paramref name="accumulation"/>, rounded down as every TP gain.</summary>
+	internal static int RecoveryAmount(float accumulation) => (int)Math.Floor((TPRecovered * (1d + accumulation)) + TPRounding);
+
+	// A1026: a gain of a recovery's size and an Intentional Combo within a GCD of each other - the gain moves to the recoveries.
+	private static void TakeRecovery()
+	{
+		if (_recoveryLike.At != DateTime.MinValue && _intentionalAt != DateTime.MinValue
+			&& Math.Abs((_recoveryLike.At - _intentionalAt).TotalSeconds) <= DataCenter.DefaultGCDTotal
+			&& _tpGains.GetValueOrDefault(_recoveryLike.Bare) > 0)
+		{
+			_tpGains[_recoveryLike.Bare]--;
+			_tpRecoveries++;
+			_recoveryLike = (DateTime.MinValue, 0);
+			_intentionalAt = DateTime.MinValue;
+		}
+	}
+
+	/// <summary>
+	/// A1026: the TP the player gains per second of fight with <paramref name="accumulation"/>, each gain rounded down as the
+	/// game does (+5 % leaves 13 and 15 as they are); recoveries apart. 0 before a fight was timed.
+	/// </summary>
+	internal static float TPGainPerSecond(float accumulation)
+	{
+		if (_foughtSeconds <= 0d)
+		{
+			return 0f;
+		}
+
+		var sum = 0d;
+		foreach (var (size, count) in _tpGains)
+		{
+			sum += count * Math.Floor((size * (1d + accumulation)) + TPRounding);
+		}
+
+		return (float)(sum / _foughtSeconds);
+	}
+
+	// A1026: what keeps 15 x 1.2 at 18 against the float's last digit - far below one TP.
+	private const double TPRounding = 1e-6;
+
+	/// <summary>A1026: the recoveries seen against those the chance worn let expect - measured after five, else the fallback.</summary>
+	internal static float TPRecoveryRate => _tpRecoveriesExpected >= RecoveriesMeasured
+		? (float)(_tpRecoveries / _tpRecoveriesExpected)
+		: RecoveryRateFallback;
+
+	/// <summary>A1026: what <see cref="TPRecoveryRate"/> stands on, for the shop's line.</summary>
+	internal static string TPRecoveryMeasured => _tpRecoveriesExpected >= RecoveriesMeasured
+		? $"{_tpRecoveries} in {_tpRecoveriesExpected:0.0} expected since RSR loaded"
+		: "fallback: 10 in 22.8 expected in your logs";
+
+	/// <summary>A1026: the share of the player's own hits that were critical; 0 before one.</summary>
+	internal static float PlayerCritRate => _playerHits > 0 ? _playerCrits / (float)_playerHits : 0f;
+
+	/// <summary>
+	/// A1026: what a point of critical hit power adds to a critical hit's extra damage - the gain with it worn against the gain
+	/// without, per point worn; NaN before ten critical hits with it are measured.
+	/// </summary>
+	internal static float CritPowerPerPoint
+	{
+		get
+		{
+			var (powered, poweredWeight) = CritGainOf(_critPowered);
+			var (plain, plainWeight) = CritGainOf(_critByAction);
+			return _critPowerCrits >= PoweredCritsMeasured && poweredWeight > 0 && plainWeight > 0 && _critPowerWorn > 0d
+				? (float)(((powered / poweredWeight) - (plain / plainWeight)) / (_critPowerWorn / _critPowerCrits))
+				: float.NaN;
+		}
+	}
+
+	/// <summary>A1026: the critical hits measured with critical hit power worn, for the shop's line.</summary>
+	internal static int CritsWithPower => _critPowerCrits;
+
+	/// <summary>
+	/// A1026: the player's abilities with a recast that dealt damage in the fights since RSR loaded - each with its uses per
+	/// second and its recast by the sheet, in seconds -, into <paramref name="into"/>.
+	/// </summary>
+	internal static void AbilityUses(List<(uint Action, float PerSecond, float Recast)> into)
+	{
+		into.Clear();
+		if (_foughtSeconds <= 0d)
+		{
+			return;
+		}
+
+		var sheet = Service.GetSheet<Lumina.Excel.Sheets.Action>();
+		foreach (var (action, seen) in _ownUses)
+		{
+			if (sheet.GetRowOrDefault(action) is { } row && row.GetActionCate() == ActionCate.Ability && row.Recast100ms > 0)
+			{
+				into.Add((action, (float)(seen.Uses / _foughtSeconds), row.Recast100ms / 10f));
+			}
+		}
+	}
+
 	/// <summary>A1023: the player's auto-attacks per second of fight - his actions the sheet files as auto-attacks.</summary>
 	internal static float AutoAttacksPerSecond
 	{
@@ -2010,18 +2160,36 @@ internal static class CrucibleBoard
 		}
 
 		// A1022: a critical hit for the statuses granted on one; a use per action within a GCD for those granted on a combo.
-		_playerCrits += (entry.param0 & CriticalHitMark) != 0 ? 1 : 0;
+		var critical = (entry.param0 & CriticalHitMark) != 0;
+		_playerCrits += critical ? 1 : 0;
+		_playerHits++;
 		var now = DateTime.Now;
 		var used = _ownUses.GetValueOrDefault(action);
 		if ((now - used.Last).TotalSeconds > DataCenter.DefaultGCDTotal)
 		{
 			used.Uses++;
+
+			// A1026: an Intentional Combo - the worn chance to recover TP after it.
+			if (Array.IndexOf(IntentionalCombos, action) >= 0)
+			{
+				_intentionalAt = now;
+				_tpRecoveriesExpected += WornTPRecover;
+				TakeRecovery();
+			}
 		}
 
 		_ownUses[action] = (used.Uses, now);
 
-		var seen = _critByAction.GetValueOrDefault(action);
-		_critByAction[action] = (entry.param0 & CriticalHitMark) != 0
+		// A1026: the hits with critical hit power worn apart, so the gain without it stays its own.
+		var crits = WornCritPower > 0f ? _critPowered : _critByAction;
+		if (WornCritPower > 0f && critical)
+		{
+			_critPowerWorn += WornCritPower;
+			_critPowerCrits++;
+		}
+
+		var seen = crits.GetValueOrDefault(action);
+		crits[action] = critical
 			? (seen.Crit + amount, seen.Crits + 1, seen.Plain, seen.Plains)
 			: (seen.Crit, seen.Crits, seen.Plain + amount, seen.Plains + 1);
 	}
@@ -2051,16 +2219,12 @@ internal static class CrucibleBoard
 	private static long _paceHits, _paceBasisAt = -1;
 	private static (float Share, float Physical, float FamiliarPhysical, float CritGain, float Auto) _paceBasis;
 
-	private static (float Share, float Physical, float FamiliarPhysical, float CritGain, float Auto) WeighPace()
+	// A830, A1026: a critical hit's extra damage over a plain one per action, summed weighted by its critical hits.
+	private static (double Gain, int Weight) CritGainOf(Dictionary<uint, (double Crit, int Crits, double Plain, int Plains)> byAction)
 	{
-		var familiarTyped = _familiarPhysical + _familiarMagic;
-		var familiar = _familiarAuto + _familiarTrick + _familiarRelease + _familiarOther;
-		var share = _playerDamage > 0d ? (float)(_playerDamage / (_playerDamage + familiar)) : PlayerShareFallback;
-		var typed = _playerPhysical + _playerMagic;
-		var physical = typed > 0d ? (float)(_playerPhysical / typed) : 1f;
 		double gain = 0d;
 		var weight = 0;
-		foreach (var (_, hits) in _critByAction)
+		foreach (var (_, hits) in byAction)
 		{
 			if (hits.Crits > 0 && hits.Plains > 0 && hits.Plain > 0d)
 			{
@@ -2068,6 +2232,18 @@ internal static class CrucibleBoard
 				weight += hits.Crits;
 			}
 		}
+
+		return (gain, weight);
+	}
+
+	private static (float Share, float Physical, float FamiliarPhysical, float CritGain, float Auto) WeighPace()
+	{
+		var familiarTyped = _familiarPhysical + _familiarMagic;
+		var familiar = _familiarAuto + _familiarTrick + _familiarRelease + _familiarOther;
+		var share = _playerDamage > 0d ? (float)(_playerDamage / (_playerDamage + familiar)) : PlayerShareFallback;
+		var typed = _playerPhysical + _playerMagic;
+		var physical = typed > 0d ? (float)(_playerPhysical / typed) : 1f;
+		var (gain, weight) = CritGainOf(_critByAction);
 
 		return (share, physical, familiarTyped > 0d ? (float)(_familiarPhysical / familiarTyped) : physical,
 			weight > 0 ? (float)(gain / weight) : CritGainFallback, _takenAll > 0d ? (float)(_takenAuto / _takenAll) : AutoTakenFallback);
