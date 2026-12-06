@@ -29922,6 +29922,40 @@ verhindert den zweiten.
   - Widerlegt wäre die Messung, wenn der gemessene Blockanteil fern von 28 % liegt, ohne dass sich die Gegner ändern.
 - *Prüfgrad:* Compile, Prüfskripte, Einlesen an allen 75 Wirktexten. Die Wirkung im Laden steht aus.
 
+### A1018 · Crucible: zwei Hörner der Rückkehr im Endkampf; neue Begleiter ohne Rang beim Leveln (06.12.2026)
+
+- *Seine Fragen und Meldungen:*
+  - „warum hatte ich beim endboss immer noch zwei verbrauchsgegenstände ‚horn der rückkehr‘ im inventar?“
+  - „in dem trace werden nicht die richtigen begleiter zum leveln ausgewählt. neuer behemoth bleibt unausgewählt,
+    ebenso andere level 1er“
+  - Uploads: Trace_RSR_6.12.26 (Build 46f6a67ea), RotationSolver.7z (Build 719df643c), ACT 06.12.2026.
+- *Horn (Spur 719df643c, Lauf 06.12.2026 10:39–10:55, Brett 3):*
+  - XBMItem 96 „Blessed Horn“: „Revives an incapacitated familiar. ※Can only be used while traversing a Crucible
+    board.“ Im Kampf ist es nicht nutzbar, also auch nicht beim Endgegner.
+  - Beide kamen aus der Beute: das erste vor Kampf 18, das zweite vor dem Endkampf. Die Beute wurde mit „take all“
+    genommen, weil Plätze frei waren.
+  - Im Lauf fiel kein Begleiter; es gab nichts wiederzubeleben. Nach dem ersten Horn kam kein Laden mehr, ein Verkauf
+    war nicht möglich.
+  - RSR kennt das Horn nicht (keine Art in `CrucibleItems`). Die Beutezählung nannte die Beute mit dem Horn „0 item(s)“.
+  - Ergebnis: Defekt im TODO, „Horn der Rückkehr ist RSR unbekannt“. Nicht behoben: Die Frage verlangte die Ursache.
+- *Leveln (Spur 46f6a67ea, Brett 1):*
+  - Die ersten beiden Anfragen (10:24, 10:26) ließen Behemoth und Dullahan aus.
+  - `GetSyncedRank` las für beide 0, für die übrigen 4 und 5.
+  - Ein Begleiter unter dem Synchronrang ohne Rang bekam keinen Platz (Konzept 21, Gegenthese 3, meine Ableitung).
+  - Nach seinem Klick im Teamfenster (10:27:13) las die Funktion beide als 1. Das Ergebnisfenster zeigt Rang 1 davor und
+    3 danach.
+  - Behebung: Ein Begleiter unter dem Synchronrang ohne Rang aus dem Spiel und ohne Abrechnung gilt als neu, auf Rang 1.
+    Das gilt, sobald das Spiel in derselben Abfrage für einen anderen Begleiter einen Rang liefert. Quelle in der Spur:
+    „new“.
+  - Gegenthese: Liefert das Spiel 0, weil seine Daten fehlen, wären alle „neu“. Widerlegt durch die Bedingung, dass ein
+    anderer gelesen wurde (der Fall vom 14.11.2026).
+- *Code-Prüfung (inline):* Der Rang 1 geht über `TrueRank` als bekannt in `BelowLimit` und die Levelwahl. Über dem
+  Synchronrang bleibt der bisherige Weg. Kein weiterer Leser der Kandidaten.
+- *Vorhersage:* `crucible-new-familiar-levels`: Ein neuer Begleiter erscheint in einer Levelanfrage als „1 new levels“.
+  Widerlegt, wenn ein Begleiter mit Rang 1 im Ergebnisfenster davor unter einer Levelanfrage fehlt, während Plätze
+  unter der Grenze frei waren.
+- *Prüfgrad:* Spur und Ergebnisfenster gelesen, Compile, Prüfskripte. Die Wirkung im Teamfenster steht aus.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

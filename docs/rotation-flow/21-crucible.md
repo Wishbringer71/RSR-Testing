@@ -3241,8 +3241,14 @@ on a pack once a fight, all of them in the final fight (Crucible only)".
   höhere der beiden; ein Begleiter auf 25 ist kein Nachzügler. *Gegenthese 3 (die Spielfunktion liefert 0):* Das tat
   sie am 14.11.2026, mit falschen Argumenten. Liefert sie mit den richtigen für einen freigeschalteten Begleiter 0 –
   etwa weil das Spiel seine Daten noch nicht geladen hat –, gilt der gelernte Rang, und ohne ihn zählt ein Begleiter
-  über dem Synchronrang als Nachzügler mit unbekanntem Rang, einer darunter gar nicht (ohne Rang kein Platz); die Spur
-  nennt je Begleiter Rang und Quelle. *Preis:* bis zur ersten Abrechnung ein voller Kader, wo alle schon auf 25 stehen.
+  über dem Synchronrang als Nachzügler mit unbekanntem Rang. Einer darunter zählt als neu, auf Rang 1, sobald das Spiel
+  in derselben Abfrage für einen anderen Begleiter einen Rang liefert; liefert es für keinen einen, bleibt er ohne Rang
+  und ohne Platz (A1018). Grund: Am 06.12.2026 (Build 46f6a67ea, Brett 1) las die Funktion den frisch gefangenen
+  Behemoth und Dullahan zweimal als 0, während sie die übrigen las; beide blieben beim Ziel Leveln draußen, bis er im
+  Teamfenster klickte. Das Ergebnisfenster des Laufs zeigt für beide Rang 1 davor und 3 danach (Werte 121 und 125).
+  Ein Begleiter ohne Rang aus dem Spiel und ohne Abrechnung stand also noch nie in einem Lauf; er steht auf dem
+  niedrigsten Rang. Die Bedingung „ein anderer gelesen“ trennt das vom 14.11.2026, als jede Abfrage 0 lieferte. Die
+  Spur nennt die Quelle „new“. *Preis:* bis zur ersten Abrechnung ein voller Kader, wo alle schon auf 25 stehen.
   *Verworfen:* den Rang aus dem Bestiarium zu lesen (sein Hinweis) – er braucht das geöffnete Buch und je Begleiter
   einen Klick; die Spielfunktion liest dieselbe Quelle ohne beides. Den Rang über das Umsetzen des Bretts im Agenten
   zu erfragen (`ContentId` umschreiben) – ein Schreiben in Spielspeicher, das der richtige Aufruf überflüssig macht.
