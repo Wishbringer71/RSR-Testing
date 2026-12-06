@@ -36,6 +36,13 @@ public static partial class Watcher
 						CrucibleBoard.AspectOf(damage), action.RowId);
 				}
 			}
+			// A1023: a physical hit the player evaded, for the statuses granted on an evasion (Ninja Suit) - a gaze looked away
+			// from reads as a Miss too (his logs of 06.12.2026, Tödlicher Blick), and no evasion took it.
+			else if (effect.TargetID == player.GameObjectId && DataCenter.IsInCrucible && set.Action is { } missed
+				&& AttackTypeKind.IsPhysical(missed.AttackType.RowId) && effect.GetSpecificTypeEffect(ActionEffectType.Miss, out _))
+			{
+				CrucibleBoard.RecordEvaded();
+			}
 			else if (effect.GetSpecificTypeEffect(ActionEffectType.Heal, out var heal)
 				&& DataCenter.AllHostileTargetIds.Contains(effect.TargetID)
 				&& Svc.Objects.SearchById(effect.TargetID) is IBattleChara healed)

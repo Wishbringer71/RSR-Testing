@@ -37,7 +37,22 @@ public partial class BeastmasterRotation
 
 	/// <summary>A1016: a status a piece grants - on what, by what chance, what it does (its share), how long, how many stacks.</summary>
 	private readonly record struct CrucibleProc(ProcTrigger Trigger, float Chance, ProcEffect Effect, float Share, float Duration,
-		int MaxStacks, string Status);
+		int MaxStacks, string Status, float Dealt = 0f, float Haste = 0f);
+
+	// A1023 (stage 3): damage the gear deals beside the attacks, and its yield.
+	private static readonly Regex GearAutoAdd = new(@"Deals additional [a-z]+ damage with a potency of (?<share>\d+) after each auto-attack",
+		RegexOptions.CultureInvariant);
+	private static readonly Regex GearCounter = new(@"Deals [a-z]+ damage with a potency of (?<share>\d+) each time you suffer physical damage",
+		RegexOptions.CultureInvariant);
+	private static readonly Regex GearLootRate = new(@"Loot Drop Rate \+(?<share>\d+)%", RegexOptions.CultureInvariant);
+	private static readonly Regex GearTokenRate = new(@"Territory Tokens Earned \+(?<share>\d+)%", RegexOptions.CultureInvariant);
+	private static readonly Regex EffectDealt = new(@"increases damage dealt by (?<share>\d+)%", RegexOptions.CultureInvariant | RegexOptions.IgnoreCase);
+	private static readonly Regex EffectHaste = new(@"auto-attack delay by (?<share>\d+)%", RegexOptions.CultureInvariant);
+
+	private static float PotencyOf(Regex regex, string text)
+		=> regex.Match(text) is { Success: true } match ? float.Parse(match.Groups["share"].Value, CultureInfo.InvariantCulture) : 0f;
+
+	private static float ShareOf(Regex regex, string text) => regex.Match(text) is { Success: true } match ? Share(match.Groups["share"].Value) : 0f;
 
 	private static readonly Regex GearBlockStrength = new(@"Block Strength \+(?<share>\d+)%", RegexOptions.CultureInvariant);
 	private static readonly Regex GearAbsorb = new(@"(?<chance>\d+)% chance to absorb (?<element>[a-z]+) damage as HP",
@@ -110,7 +125,7 @@ public partial class BeastmasterRotation
 			var stacks = described.Groups["stacks"].Success
 				? int.Parse(described.Groups["stacks"].Value, CultureInfo.InvariantCulture) : 1;
 			var chance = grant.Groups["chance"].Success ? Share(grant.Groups["chance"].Value) : 1f;
-			procs.Add(new CrucibleProc(on, chance, kind, share, duration, stacks, status));
+			procs.Add(new CrucibleProc(on, chance, kind, share, duration, stacks, status, ShareOf(EffectDealt, effect), ShareOf(EffectHaste, effect)));
 		}
 
 		return procs;
@@ -177,7 +192,6 @@ public partial class BeastmasterRotation
 		// stacks (damage taken), the share of the time within Excellence (most attacks nullified), Rehabilitation's healing.
 		var crits = CrucibleBoard.CritsPerSecond;
 		var combos = CrucibleBoard.UsesPerSecond(BST_Reborn.ComboActions);
-		var kills = CrucibleBoard.EnemiesPerFight(CrucibleBoard.CurrentBoard);
 		var length = hits[^1].At;
 		double takenCut = 0d, nullAll = 0d;
 		foreach (var piece in gear)
@@ -198,11 +212,10 @@ public partial class BeastmasterRotation
 				switch (proc.Effect)
 				{
 					case ProcEffect.TakenCut:
-						var stacks = proc.Trigger == ProcTrigger.Kill ? kills * proc.Chance : perSecond * proc.Duration;
-						takenCut += proc.Share * Math.Min(stacks, proc.MaxStacks);
+						takenCut += proc.Share * ProcStacks(proc);
 						break;
 					case ProcEffect.NullAll:
-						nullAll = 1d - ((1d - nullAll) * (1d - Math.Min(1d, perSecond * proc.Duration)));
+						nullAll = 1d - ((1d - nullAll) * (1d - ProcStacks(proc)));
 						break;
 					case ProcEffect.Regen when proc.Trigger is ProcTrigger.Crit or ProcTrigger.Combo:
 						saved += perSecond * length * proc.Share * maxHp * Math.Floor(proc.Duration / RegenTickSeconds);
@@ -343,6 +356,81 @@ public partial class BeastmasterRotation
 				}
 			}
 		}
+	}
+
+	/// <summary>
+	/// A1022, A1023: the stacks of a status granted on a critical hit, a kill, a combo or an evasion that stand on the mean,
+	/// by the measured rates - for a status that stands a while after one trigger (Excellence), the share of the time it
+	/// stands; 0 for the triggers of the hits (block, damage), which the hit sequence weighs.
+	/// </summary>
+	private static double ProcStacks(CrucibleProc proc)
+	{
+		var perSecond = proc.Trigger switch
+		{
+			ProcTrigger.Crit => CrucibleBoard.CritsPerSecond,
+			ProcTrigger.Combo => CrucibleBoard.UsesPerSecond(BST_Reborn.ComboActions),
+			ProcTrigger.Evade => CrucibleBoard.EvadesPerSecond,
+			_ => 0f,
+		} * proc.Chance;
+		return proc.Trigger switch
+		{
+			ProcTrigger.Kill => Math.Min(CrucibleBoard.EnemiesPerFight(CrucibleBoard.CurrentBoard) * proc.Chance, proc.MaxStacks),
+			ProcTrigger.Crit or ProcTrigger.Combo or ProcTrigger.Evade => proc.MaxStacks > 1
+				? Math.Min(perSecond * proc.Duration, proc.MaxStacks)
+				: Math.Min(1d, perSecond * proc.Duration),
+			_ => 0d,
+		};
+	}
+
+	/// <summary>
+	/// A1023 (stage 3): the factor a set of gear puts on the player's damage beyond its stats - damage after each auto-attack
+	/// (one piece counts, as the text says) and on each physical hit suffered, by the measured damage per potency over the
+	/// player's damage per second; the damage and haste of statuses granted on an event, by their stacks. 1 before measured.
+	/// </summary>
+	private static float PaceExtra(List<CrucibleGear> gear)
+	{
+		var perPotency = OwnHitWatch.DamagePerPotency;
+		var dps = CrucibleBoard.PlayerDamagePerSecond;
+		var added = 0d;
+		if (!float.IsNaN(perPotency) && perPotency > 0f && dps > 0f)
+		{
+			var auto = 0f;
+			var counter = 0f;
+			foreach (var piece in gear)
+			{
+				auto = Math.Max(auto, piece.AutoAddPotency);
+				counter += piece.CounterPotency;
+			}
+
+			var hits = CrucibleBoard.HeaviestHits;
+			var physical = 0;
+			foreach (var hit in hits)
+			{
+				physical += hit.Kind == CrucibleBoard.HitKind.Physical ? 1 : 0;
+			}
+
+			var physicalPerSecond = hits.Count > 0 && hits[^1].At > 0d ? physical / hits[^1].At : 0d;
+			added = ((auto * CrucibleBoard.AutoAttacksPerSecond) + (counter * physicalPerSecond)) * perPotency / dps;
+		}
+
+		var dealt = 1d;
+		var haste = 0d;
+		foreach (var piece in gear)
+		{
+			if (piece.Procs is not { } procs)
+			{
+				continue;
+			}
+
+			foreach (var proc in procs)
+			{
+				var stacks = ProcStacks(proc);
+				dealt *= 1d + (proc.Dealt * stacks);
+				haste += proc.Haste * stacks;
+			}
+		}
+
+		return (float)((1d + added) * dealt / Math.Max(1d - haste, double.Epsilon));
 	}
 
 	/// <summary>

@@ -30,7 +30,8 @@ public partial class BeastmasterRotation
 		bool SelfHarm, List<string> Resists, string RestItem = "", float EscapeChance = 0f, int TreasureItems = 0,
 		string KillStack = "", float KillStackTaken = 0f, int KillStackMax = 0, float DamageDealt = 0f, float PhysicalDealt = 0f,
 		float MagicDealt = 0f, float CritRate = 0f, float Haste = 0f, bool AlsoFamiliar = false, float BlockStrength = 0f,
-		float AbsorbChance = 0f, byte AbsorbAspect = 0, List<CrucibleProc>? Procs = null);
+		float AbsorbChance = 0f, byte AbsorbAspect = 0, List<CrucibleProc>? Procs = null, float AutoAddPotency = 0f,
+		float CounterPotency = 0f, float LootRate = 0f, float TokenRate = 0f);
 
 	/// <summary>
 	/// What a set of gear makes of the player's defences and of the team's pace, folded piece by piece (A830): his maximum HP
@@ -76,6 +77,9 @@ public partial class BeastmasterRotation
 			}
 
 		}
+
+		/// <summary>A1023: what the gear adds to his damage beyond its stats (added and counter damage, statuses).</summary>
+		public void ScalePlayer(float factor) => _player *= factor;
 
 		/// <summary>The team's pace: his share of its damage at his factor, the familiars' at theirs; 1 without gear.</summary>
 		public readonly float Pace => _share > 0f ? (_share * _player) + ((1f - _share) * _familiar * FamiliarFeed) : 1f;
@@ -195,6 +199,9 @@ public partial class BeastmasterRotation
 	private static (int Run, List<ushort> Gear, int Slots)? _gearSeen;
 
 	private static readonly List<CrucibleGear> _wornScratch = [];
+
+	// A1023: the scale's value of a token in the last shop weighed - its best offer's value per token; 0 before one.
+	private static float _valuePerToken;
 
 	// A808: the gear RSR took from a treasure in this run.
 	private static (int Run, List<ushort> Gear)? _gearTaken;
@@ -732,6 +739,20 @@ public partial class BeastmasterRotation
 			: $"crucible slots: {itemsFree} item slot(s) free - no slot kept for spoils: "
 				+ (SpoilsYield() == null ? "no spoils counted yet" : SpoilsAhead() == null ? "the way is not read" : "no spoils before the final fight"));
 		_shopSwaps.Clear();
+
+		// A1023: what a token buys on the scale in this shop - the best offer's value per token -, for the tokens a piece
+		// of beast gear earns more ("Territory Tokens Earned").
+		_valuePerToken = 0f;
+		foreach (var (row, id, value, _) in OfferScale(offers, owned, BoardLoad(owned, board, out _), heldItems, 0f))
+		{
+			foreach (var (offerRow, _, price) in offers)
+			{
+				if (offerRow == row && price > 0)
+				{
+					_valuePerToken = Math.Max(_valuePerToken, value / price);
+				}
+			}
+		}
 
 		// A1011 (P6): the last shop before the final fight weighs gear by its points - while you carry the way without more
 		// purchases, after a second life and the cover against a status that kills (steps 1 and 2) and before the scale; else
@@ -1777,7 +1798,25 @@ public partial class BeastmasterRotation
 					parts.Add($"a {piece.RestItem} at each of the {rests} campsite(s) on every way, the weakest counted: ~{restHealing:P0}");
 				}
 
-				var value = prevented + healing + curing + healingEnabled + extended + restHealing + escaped;
+				// A1023 (stage 3): the yield - the healing more spoils bring before the final fight, the tokens more fights
+				// earn before the last shop at what a token bought in the last weighing.
+				var inflow = SpoilsInflow();
+				var looted = piece.LootRate > 0f ? Math.Min(piece.LootRate * inflow.Heal, healable) : 0f;
+				var perFight = _tokenIncome.TryGetValue(CrucibleBoard.CurrentBoard, out var income) ? income : 0f;
+				var moreTokens = piece.TokenRate * perFight * (SpoilsAhead() ?? 0);
+				var bought = moreTokens * _valuePerToken;
+				if (looted > 0f || piece.LootRate > 0f)
+				{
+					parts.Add($"loot {piece.LootRate:+0%}: ~{looted:P0} of your HP in healing from {inflow.Spoils} spoils before the final fight");
+				}
+
+				if (piece.TokenRate > 0f)
+				{
+					parts.Add($"tokens {piece.TokenRate:+0%}: ~{moreTokens:0} more ({perFight:0} a fight measured, {SpoilsAhead() ?? 0} fight(s) ahead) "
+						+ $"at {_valuePerToken:P2} a token: ~{bought:P0}");
+				}
+
+				var value = prevented + healing + curing + healingEnabled + extended + restHealing + escaped + looted + bought;
 				if (value <= 0f)
 				{
 					parts.Add(now.Mean <= 0f && now.Heavy <= 0f
@@ -1802,7 +1841,7 @@ public partial class BeastmasterRotation
 				var uncounted = UncountedEffects(id);
 				if (uncounted.Length > 0)
 				{
-					parts.Add($"not counted: {uncounted}");
+					parts.Add($"not weighed: {uncounted}");
 				}
 
 				result.Add((row, id, value, $"lasts the whole board, ~{value:P0} in all: {string.Join("; ", parts)}"));
@@ -1925,31 +1964,29 @@ public partial class BeastmasterRotation
 			var name = stat.Groups["stat"].Value.Trim();
 			if (name is not ("Maximum HP" or "Damage Taken" or "Physical Vulnerability" or "Magic Vulnerability" or "Evasion" or "Slow"
 				or "Damage Dealt" or "Physical Damage Dealt" or "Magic Damage Dealt" or "Critical Hit Rate" or "Haste"
-				or "Block Strength") && !name.EndsWith(" Resistance", StringComparison.Ordinal) && !names.Contains(name))
+				or "Block Strength" or "Loot Drop Rate" or "Territory Tokens Earned") && !name.EndsWith(" Resistance", StringComparison.Ordinal)
+				&& !names.Contains(name))
 			{
-				names.Add(name);
+				// A1023: why the scale cannot weigh it.
+				names.Add(name switch
+				{
+					"TP Accumulation" => $"{name} (the damage a TP buys is not measured)",
+					"Rapid Recast" => $"{name} (the text does not say which recasts it shortens)",
+					"Movement Speed" => $"{name} (what it spares in area hits is not measured)",
+					_ => name,
+				});
 			}
 		}
 
-		// A1016: counter and added damage, TP returned and critical hit power - stage 3 of concept 21.
-		if (text.Contains("each time you suffer", StringComparison.Ordinal))
-		{
-			names.Add("counter damage");
-		}
-
-		if (text.Contains("after each auto-attack", StringComparison.Ordinal))
-		{
-			names.Add("added damage after auto-attacks");
-		}
-
+		// A1023 (concept 21, stage 3): what the scale cannot weigh, and why.
 		if (text.Contains("recover TP", StringComparison.Ordinal))
 		{
-			names.Add("TP returned");
+			names.Add("TP returned (the damage a TP buys is not measured)");
 		}
 
 		if (text.Contains("Critical Hit Power", StringComparison.Ordinal))
 		{
-			names.Add("Critical Hit Power");
+			names.Add("Critical Hit Power (the text gives no unit)");
 		}
 
 		return string.Join(", ", names);
@@ -2063,8 +2100,10 @@ public partial class BeastmasterRotation
 			blockStrength += piece.BlockStrength;
 		}
 
-		// A1016: block strength on the blocks measured, and what the set prevents or heals back on an event.
+		// A1016: block strength on the blocks measured, and what the set prevents or heals back on an event. A1023: what it
+		// adds to your damage beyond its stats.
 		fold.Taken *= BlockFactor(blockStrength) * (1f - EventCover(gear));
+		fold.ScalePlayer(PaceExtra(gear));
 		return fold;
 	}
 
@@ -2760,7 +2799,8 @@ public partial class BeastmasterRotation
 				kill.Success ? Percent(kill.Groups["share"].Value) : 0f,
 				kill.Success ? CountOf(kill.Groups["max"].Value) : 0,
 				dealt, physicalDealt, magicDealt, crit, haste, text.Contains(AlsoFamiliarText, StringComparison.Ordinal),
-				ReadBlockStrength(text), absorb.Chance, absorb.Aspect, procs.Count > 0 ? procs : null);
+				ReadBlockStrength(text), absorb.Chance, absorb.Aspect, procs.Count > 0 ? procs : null,
+				PotencyOf(GearAutoAdd, text), PotencyOf(GearCounter, text), ShareOf(GearLootRate, text), ShareOf(GearTokenRate, text));
 		}
 
 		return gear;

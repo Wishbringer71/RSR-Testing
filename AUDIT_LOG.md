@@ -30092,6 +30092,32 @@ verhindert den zweiten.
 - *Vorhersage:* `crucible-stage2-basis`: Jede Laden- oder Schatzzeile mit einer solchen Wirkung nennt die gemessene Rate.
 - *Prüfgrad:* Compile, Prüfskripte. Die Wirkung im Laden steht aus.
 
+### A1023 · Crucible: Tempo und Ertrag der Ausrüstung gemessen und bewertet (Stufe 3) (06.12.2026)
+
+- *Auftrag:* TODO „Skala wiegt Tempo und Ertrag der Ausrüstung nicht“ (A1022), seine Vorgabe vom 06.12.2026.
+- *Messung:*
+  - Ausgewichene physische Treffer auf dich, am Effekt „Miss“. Ein abgewandter Blick zählt nicht; er zeigt sich ebenfalls
+    als „Miss“, am 06.12. 48-mal bei „Tödlicher Blick“.
+  - Dein Schaden je Sekunde im Kampf.
+  - Deine Auto-Angriffe je Sekunde: die Aktionen, die das Blatt als Auto-Angriff führt.
+- *Bewertung:*
+  - `PaceExtra` setzt einen Faktor auf deinen Schaden: Zusatzschaden nach Auto-Angriffen (ein Teil zählt), Gegenschaden
+    je physischem Treffer (über den Schaden je Potenz geteilt durch deinen Schaden je Sekunde), Schaden-hoch-, Excellence-
+    und High-Wire-Schaden, Hast-Stapel.
+  - Ertrag in `OfferScale`: Beuterate als Heilung der erwarteten Beute; Marken als mehr Marken je Kampf bis zum Endkampf
+    mal dem Wert je Marke des Ladens.
+  - Die Stapel von Stufe 2 und 3 rechnet eine Stelle (`ProcStacks`).
+  - Nicht gewogen, mit Grund in der Zeile: TP-Wirkungen, Schnelle Wiederkehr, Krit-Stärke, Bewegung (TODO).
+- *Code-Prüfung (inline):*
+  - Die Auto-Angriffe zählt eine Fähigkeitsprüfung am Blatt statt fester Kennungen.
+  - Die Grenze der Hast entfiel, weil die Stapelgrenze des Wirktexts sie trägt.
+  - Der Wert je Marke liest die vorige Wägung, also keine Rekursion.
+- *Tragende Annahmen:*
+  - Eine Nutzung je Aktion und GCD zählt die Auto-Angriffe richtig, solange ihr Abstand über einem GCD liegt.
+  - Die Kämpfe vor dem Endkampf ersetzen die Kämpfe vor dem letzten Laden [Schätzung: überschätzt die Marken leicht].
+- *Vorhersage:* `crucible-loot-weighed`: Jede Zeile eines Diebesteils nennt die Heilung aus der Beute.
+- *Prüfgrad:* Compile, Prüfskripte. Die Wirkung im Laden steht aus.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

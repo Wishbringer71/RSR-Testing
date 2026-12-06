@@ -315,6 +315,45 @@ internal static class CrucibleBoard
 	private static int _playerCrits;
 	private static readonly Dictionary<uint, (int Uses, DateTime Last)> _ownUses = [];
 
+	// A1023: the hits on the player he evaded (a Miss), for the statuses granted on an evasion.
+	private static int _playerEvades;
+
+	/// <summary>A1023: a hit of an enemy on the player in a fight of the Crucible missed him. Effect handler.</summary>
+	internal static void RecordEvaded()
+	{
+		if (_fight != 0)
+		{
+			_playerEvades++;
+		}
+	}
+
+	/// <summary>A1023: the hits the player evaded per second of fight; 0 before a fight was timed.</summary>
+	internal static float EvadesPerSecond => _foughtSeconds > 0d ? (float)(_playerEvades / _foughtSeconds) : 0f;
+
+	/// <summary>A1023: the player's auto-attacks per second of fight - his actions the sheet files as auto-attacks.</summary>
+	internal static float AutoAttacksPerSecond
+	{
+		get
+		{
+			if (_foughtSeconds <= 0d)
+			{
+				return 0f;
+			}
+
+			var sheet = Service.GetSheet<Lumina.Excel.Sheets.Action>();
+			var uses = 0;
+			foreach (var (action, seen) in _ownUses)
+			{
+				uses += sheet.GetRowOrDefault(action) is { } row && row.GetActionCate() == ActionCate.Autoattack ? seen.Uses : 0;
+			}
+
+			return (float)(uses / _foughtSeconds);
+		}
+	}
+
+	/// <summary>A1023: the player's own damage per second of fight; 0 before a fight was timed.</summary>
+	internal static float PlayerDamagePerSecond => _foughtSeconds > 0d ? (float)(_playerDamage / _foughtSeconds) : 0f;
+
 	/// <summary>A1022: the fights ended and timed since RSR loaded - what the rates below stand on.</summary>
 	internal static int FightsTimed => _fightsTimed;
 

@@ -1677,11 +1677,22 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
           maximalen LP je Takt.
       - *Nicht gewogen, mit Grund in der Ladenzeile:* Ausweichen +4 % nach einer Flucht (Feiglingsmesser), weil der Text
         keine Dauer nennt; Hast-Stapel beim Ausweichen und Schaden-hoch-Stapel bei Krit sind Tempo (Stufe 3).
-    - Stufe 3, Tempo und Ertrag: Gegenschaden (360 Potenz je physischem Treffer), Zusatzschaden (240 Potenz je
-      Auto-Angriff), Schaden-hoch- und Hast-Stapel, Krit-Stärke über den gemessenen Schaden je Potenz (K1) auf das
-      Tempo; TP und Schnelle Wiederkehr über die gemessene Mehrnutzung der Instinkt-Fähigkeiten; Beuterate über die
-      Beute, die sie mehr bringt; Marken +25 % über die gemessenen Marken je Kampf und den Gewinn je Marke im Laden;
-      Bewegung über den Anteil der Flächentreffer an deiner Last.
+    - Stufe 3, Tempo und Ertrag (umgesetzt in A1023):
+      - *Tempo, auf deinen Anteil am Schaden des Teams (A830):*
+        - Zusatzschaden nach jedem Auto-Angriff (Äxte, 240 Potenz; nur ein solches Teil wirkt): deine Auto-Angriffe je
+          Sekunde × 240 × gemessener Schaden je Potenz, geteilt durch deinen Schaden je Sekunde.
+        - Gegenschaden (Rosenrüstung, 360 Potenz je physischem Treffer auf dich): physische Treffer je Sekunde aus der
+          Trefferfolge des schwersten Kampfs, ebenso gerechnet.
+        - Schaden-hoch-Stapel bei Krit (Bestienmesser): Krits je Sekunde × Chance × Dauer Stapel, höchstens acht, je +3 %.
+        - Hast-Stapel beim Ausweichen (Ninja-Gewand): deine ausgewichenen Treffer je Sekunde × Dauer, höchstens fünf, je
+          2 % Hast. Gemessen wird das Ausweichen am Effekt „Miss“ eines Treffers auf dich.
+        - Excellence (+10 %) und High Wire (+10 % je Stapel): derselbe Anteil und dieselben Stapel wie beim Schutz.
+      - *Ertrag:* Beuterate +X %: X × die Heilung, die die Beute bis zum Endkampf erwarten lässt (A1009). Marken +X %:
+        X × deine gemessenen Marken je Kampf × die Kämpfe bis zum letzten Laden, bewertet mit dem Wert je Marke der
+        letzten Ladenwahl.
+      - *Nicht gewogen, mit Grund in der Ladenzeile:* Krit-Stärke („+35“, der Text nennt keine Einheit), TP-Erholung,
+        TP-Aufbau und Schnelle Wiederkehr (ihr Schaden hängt an den TP-Aktionen, deren Schaden je TP nicht gemessen ist),
+        Bewegungstempo (wie viel es an Flächentreffern erspart, ist nicht gemessen).
   - *Umgesetzt, Stufe 1:* Messung je Treffer (`CrucibleBoard.RecordTaken`: Block, Parade, Aspekt, Aktion; Spurzeile
     „crucible hits:“ am Kampfende) und die Bewertung von Blockstärke, Aufsaugen und den Status bei Block und Treffer
     (`BeastmasterCrucibleEffects.cs`: `BlockFactor` und `EventCover` im Faktor der Ausrüstung, `Fold` und

@@ -82,5 +82,12 @@
   "kind": "each",
   "situation": "crucible (shop|treasure): .*(Excellence after each combo|High Wire on each kill|of your critical hits)",
   "match": "(a second over [0-9]+ fight\\(s\\)|enemies a fight on this board)"
+ },
+ {
+  "id": "crucible-loot-weighed",
+  "archive": "A1023",
+  "kind": "each",
+  "situation": "crucible (shop|treasure): (Diebesgewand|Diebeshandschuhe|Diebesstiefel|Thief's Garb|Thief's Gloves|Thief's Boots) for [0-9]+ - ",
+  "match": "loot \\+[0-9]+ ?%: ~[0-9]+ ?% of your HP in healing from [0-9]+ spoils"
  }
 ]
