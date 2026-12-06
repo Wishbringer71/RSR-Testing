@@ -30247,6 +30247,30 @@ verhindert den zweiten.
   - `crucible-sale-prompt-matches`: Keine Rückfrage nennt ein anderes Stück.
 - *Prüfgrad:* Compile, 69 Prüfschritte. Nicht im Spiel beobachtet; Rückruf und Platz stammen aus Daedalus.
 
+### A1028 · Zielaktualisierung: Cast-Lesung über die ganze Objekttabelle ohne HasNativeState (06.12.2026)
+
+- *Anlass:* seine Meldung vom 06.12.2026, zwei `NullReferenceException` in `BattleChara.get_IsCasting`, gerufen aus
+  `ActionPenaltyWatch.Update` (Zeile 87) in `TargetUpdater.UpdateTargets`, um 15:17 und 17:59. TODO „Ausnahme in der
+  Zielaktualisierung bei einem Wirker ohne Objekt“, sein Auftrag „todo im vollen loop abarbeiten“.
+- *Ursache am Artefakt:*
+  - Dalamud (goatcorp/Dalamud 4855e8ed, 05.12.2026) liest `IsCasting` als `this.Struct->GetCastInfo()->IsCasting`, ohne
+    Prüfung. Eine Figur, deren Klasse keine Cast-Info liefert, wirft dort. Dieselbe Klasse behob A291 für die Ziellisten
+    mit `ObjectHelper.HasNativeState`.
+  - `ActionPenaltyWatch.Update` (ce7866f7c, 29.10.2026) läuft direkt über `Svc.Objects` und prüfte das nicht.
+  - Die Beschreibung im TODO („Spielobjekt schon weg“) war ungenau: Die Adresse besteht, nur die Cast-Info fehlt (A291).
+- *Wirkung im Kampf:* In diesem Frame brach die Zielaktualisierung ab. Wiederbelebungs-, Esuna-, Herausforderungs- und
+  Unterbrechungsziel sowie die Zeit bis zum Tod blieben für den Zyklus alt.
+- *Klasse:*
+  - Erhoben: 12 Schleifen über `Svc.Objects`. Nur `ActionPenaltyWatch` liest dort Cast-Daten ungeschützt.
+    `TankbusterForecast.LongestCopy` fängt die Ausnahme selbst. Die übrigen lesen keine Cast-Daten; Status lesen alle
+    über `GetStatuses` (Konzept 24).
+  - Einzelzugriffe über `SearchById` treffen Ziele von Aktionen und Wirken, also Figuren mit Cast-Info. A291 fand nur die
+    Schleifen über die ganze Tabelle als Weg zu Figuren ohne sie.
+- *Behebung:* `HasNativeState` vor `IsCasting` in `ActionPenaltyWatch.Update`.
+- *Prüfmittel:* `check_object_table_casts.py` mit Selbsttest, in `build.yaml` (Konzept 24, Anforderung dort). Die Klasse
+  ist zweimal aufgetreten (A291, A1028). Der Regressionsfall schlägt am Stand vor der Behebung an.
+- *Prüfgrad:* Compile, 70 Prüfschritte. Die Wirkung zeigt sein nächstes Dalamud-Protokoll: keine solche Ausnahme mehr.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

@@ -158,6 +158,11 @@ jobs:
       - name: Check statuses are read through GetStatuses, not StatusList
         run: python3 .github/scripts/audit/check_status_list.py
 
+      # Dalamud's cast getters read GetCastInfo() unchecked; a loop over the whole object table meets figures without one,
+      # and the target update ends for the frame. It compiles and runs until such a figure is there (concept 24, A1028).
+      - name: Check loops over the object table read casts only behind HasNativeState
+        run: python3 .github/scripts/audit/check_object_table_casts.py
+
       # A rule that swaps an action's shared setting for one call and restores it picks the same targets as CanUse's
       # target filter, so nothing fails when one comes back; every merge sets it against upstream's form again
       # (concept 24, "Eine Zielbedingung je Aufruf geht als Zielfilter", A971).

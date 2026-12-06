@@ -228,6 +228,18 @@ Rotationen (die der Fork nicht bearbeitet, `layout.is_third_party`) ab.
 Anforderung: Ein Upstream-Merge oder eine neue Regel bringt die Schleife sonst unbemerkt zurück – sie kompiliert, antwortet
 richtig und kostet nur Framezeit; diese Klasse fand das Code-Review des Merges an fünf Stellen, und 25 weitere standen
 noch (17.11.2026). Aufwand ein Textvergleich je Datei.
+*Cast-Lesungen über die ganze Objekttabelle (A1028):* Dalamuds `IsCasting` und die übrigen Cast-Getter lesen
+`Struct->GetCastInfo()` ohne Prüfung. Eine Figur, deren Klasse keine Cast-Info liefert, wirft eine
+`NullReferenceException`, und die Zielaktualisierung bricht für den Frame ab (A291). Die Ziellisten lassen solche Figuren
+aus (`HasNativeState`). Eine Schleife direkt über `Svc.Objects` sieht dagegen jede Figur des Spiels. Seine Meldung vom
+06.12.2026 zeigt den Abbruch zweimal, aus `ActionPenaltyWatch.Update` (seit ce7866f7c, 29.10.2026). Von den zwölf Schleifen
+über die Tabelle las nur diese Cast-Daten ungeschützt; `TankbusterForecast.LongestCopy` fängt die Ausnahme selbst, die
+übrigen lesen keine Cast-Daten.
+*Prüfmittel:* `check_object_table_casts.py` weist jede Schleife über `Svc.Objects` ab, die einen Cast-Getter liest, ohne
+`HasNativeState` im selben Rumpf. Anforderung: Die Klasse ist zweimal aufgetreten (A291, A1028). Eine neue Schleife
+kompiliert und läuft, bis eine solche Figur in der Tabelle steht; dann fehlen die Ziele dieses Frames. Aufwand ein
+Textvergleich je Datei. Nicht erfasst ist ein Cast-Getter in einer aufgerufenen Funktion; die Erhebung von A1028 fand
+keinen solchen Weg außer `LongestCopy`, das selbst fängt.
 *Nicht angewandt:* das Fensterverhalten der Infofenster – zwei der drei Fenster gehören Upstream, und eine gemeinsame
 Hilfe nur im Fork-Fenster spart nichts.
 

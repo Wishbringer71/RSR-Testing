@@ -30,14 +30,6 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 ## Defekte
 
-### Ausnahme in der Zielaktualisierung bei einem Wirker ohne Objekt · N
-*Wirkung:* Seine Meldung vom 06.12.2026 zeigt zwei `NullReferenceException` in `BattleChara.IsCasting`, gerufen aus
-`ActionPenaltyWatch.Update` (Zeile 87, eingeführt in ce7866f7c),
-um 15:17 und 17:59. In diesem Frame bricht `TargetUpdater.UpdateTargets` ab, und die Ziele dieses Frames fehlen. Die
-Ursache: ein Objekt aus `Svc.Objects`, dessen Spielobjekt beim Lesen schon weg ist. *Ort:* `ActionPenaltyWatch.Update`,
-dazu jede Schleife über `Svc.Objects`, die `IsCasting` oder andere Felder liest (Defektklasse). *Nächster Schritt:*
-alle gleichen Stellen suchen, die Prüfung an der zentralen Stelle. *Konzept:* 13.
-
 ## Offene Arbeit
 
 ## Technische Schuld

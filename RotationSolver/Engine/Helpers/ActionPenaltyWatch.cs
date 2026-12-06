@@ -84,7 +84,8 @@ internal static class ActionPenaltyWatch
 				{
 					// A learned action the running game version refuted holds nothing until it lays the status again (concept 13,
 					// "Stufe 4", 4c).
-					if (obj is not IBattleChara caster || !caster.IsCasting || !caster.IsEnemySideFigure()
+					// A1028: the whole table holds figures without cast info (A291) - read only those that carry it.
+					if (obj is not IBattleChara caster || !caster.HasNativeState() || !caster.IsCasting || !caster.IsEnemySideFigure()
 						|| !OtherConfiguration.ActionPenaltyCasts.TryGetValue(caster.CastActionId, out var status)
 						|| !OtherConfiguration.NoCastingStatus.Contains(status)
 						|| PenaltySightingRules.IsRefuted(OtherConfiguration.ActionPenaltySightings, caster.CastActionId))
