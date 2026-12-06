@@ -30211,6 +30211,9 @@ verhindert den zweiten.
   - `crucible-movement-weighed`: Jede Zeile eines Tempo-Teils nennt den Anteil der benannten Aktionen.
   - `crucible-stage4-not-unweighed`: Keine Zeile führt diese Werte mehr als nicht gewogen.
 - *Prüfgrad:* Mitschnitte und Spuren ausgewertet; Compile; 69 Prüfschritte. Die Wirkung im Laden steht aus.
+- *Quellen am Auftragsende (`check_source_updates.py`):* zwei neue Stände, keiner mit Nutzen für RSR, beide eingetragen.
+  lalalazy tauschte seine Oberflächenbibliothek, DalamudPlugins zählte Downloads. XelsCombatAI war nicht erreichbar.
+  Upstream: keine neuen Commits.
 
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
