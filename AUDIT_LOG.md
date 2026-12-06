@@ -29956,6 +29956,44 @@ verhindert den zweiten.
   unter der Grenze frei waren.
 - *Prüfgrad:* Spur und Ergebnisfenster gelesen, Compile, Prüfskripte. Die Wirkung im Teamfenster steht aus.
 
+### A1019 · Crucible: Horn der Rückkehr belegt, gemessen, bewertet und genutzt (06.12.2026)
+
+- *Sein Auftrag:* „Horn im vollen Loop umsetzen“ (TODO aus A1018).
+- *Recherche:*
+  - XBMItem 96 (Wirktext, Preise 135 und 300).
+  - `UseItem(slot, beastId)` in FFXIVClientStructs 296b9cb (05.12.2026): Die Nummer des Begleiters gilt nur für das Horn,
+    und das Horn verlangt einen kampfunfähigen Begleiter.
+  - Teamagent mit LP je Begleiter (`PetCurrentHealth`; übernimmt die Verluste eines Kampfs erst mit dem nächsten, A585).
+  - Konzept 21: Ein gefallener Begleiter fehlt für den Rest des Bretts, das Lager heilt ihn nicht.
+  - Sturzrate aus seinen Mitschnitten: 8 in 223 Kämpfen (A1011).
+  - Keines der geklonten Werkzeuge (Daedalus b32005d, BeastHelper, CrucibleSux, lalalazy, displeased-crucible) nutzt das
+    Horn.
+- *Optionen:*
+  - (0) belassen.
+  - (A) Horn einlesen, auf dem Brett nutzen, im Laden und Schatz bei gefallenem Begleiter nehmen, halten nach Bedarf.
+  - (B) zusätzlich Punkte für „Keine Verluste“ zählen. Verworfen: Ob die Wiederbelebung den Bonus zurückgibt, ist
+    unbelegt.
+  - Gewählt: A. SWOT und Gegenthesen stehen in Konzept 21, „Horn der Rückkehr“.
+- *Umsetzung:*
+  - Art `ReviveFamiliar`.
+  - `NoteFamiliarFell` beim Ende eines Einsatzes, in dem der Begleiter fiel; Sturzrate `CrucibleBoard.FallsPerFight`.
+  - `FallenFamiliars`: eigene Liste des Laufs und 0 LP im Teamagenten, der Plan des Endkampfs zuerst.
+  - `ReviveFallenFamiliar` auf dem Brett außerhalb eines Kampfs, mit Selbstprüfung und Abbruch je Begleiter.
+  - Laden und Schatz: das Horn als erstes nach einem zweiten Leben, wenn einer gefallen ist und keines gehalten wird.
+  - `KeptPiece`: gehalten, solange einer gefallen ist oder vor dem Endkampf ein Kampf liegt.
+  - Ladenzeile über `ReviveWhy`.
+  - Die Beute zählt das Horn jetzt als Gegenstand.
+- *Code-Prüfung (inline):*
+  - Die Liste der Gefallenen wird nur angelegt, wenn ein Horn gehalten wird und kein Kampf läuft, oder im Laden.
+  - Ein veralteter LP-Wert 0 im Agenten führt höchstens zu einem abgewiesenen Versuch, der für diesen Begleiter nicht
+    wiederholt wird.
+  - Im letzten Laden geht das Horn nur mit dem Vorrat, wenn ein Kauf Marken oder Platz braucht. Eine erste Fassung des
+    Konzepts sagte „steht im Verkaufsrat“; der Verkaufsrat läuft ohne Beute nicht, und Marken ohne Kauf bringen nichts.
+    Berichtigt.
+- *Vorhersage:* `crucible-horn-taken`: Nach „crucible horn: used on …“ folgt kein „refused“. Widerlegt, wenn das Spiel
+  die Nutzung abweist.
+- *Prüfgrad:* Compile, Prüfskripte. Die Nutzung im Spiel steht aus. Sie braucht einen gefallenen Begleiter und ein Horn.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

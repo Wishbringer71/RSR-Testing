@@ -1521,6 +1521,47 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
   übrigen Kämpfe sind die auf dem kürzesten Weg zum Endgegner, der Endgegner eingeschlossen. Wie die Skala Block,
   Aufsaugen und Status nach Ereignissen wiegt und was sie noch nicht wiegt, steht unter „Wirkungen außerhalb der Skala“.
   Vor der ersten gemessenen Last zählt die Reihenfolge oben.
+- *Horn der Rückkehr* (A1019; seine Frage vom 06.12.2026, „warum hatte ich beim endboss immer noch zwei
+  verbrauchsgegenstände ‚horn der rückkehr‘ im inventar?“, und sein Auftrag „Horn im vollen Loop umsetzen“):
+  - *Beleg:*
+    - `XBMItem` 96 „Blessed Horn“: „Revives an incapacitated familiar. ※Can only be used while traversing a Crucible
+      board.“ Verkaufswert 135, im Laden 300 Marken.
+    - Der Direktor nimmt es mit der Nummer des Begleiters (`InstanceContentCrucibleOfTheUnbroken.UseItem(slot, beastId)`,
+      FFXIVClientStructs 296b9cb, 05.12.2026: „Only applicable for the ‚Blessed Horn‘ item, which must be used on an
+      incapacitated pet“).
+    - Ein gefallener Begleiter fehlt für den Rest des Bretts, auch im Endkampf; das Lager heilt ihn nicht (oben,
+      „Campsite“).
+    - Ob die Wiederbelebung den Bonus „Keine Verluste“ zurückgibt, ist unbelegt; Punkte zählt RSR dafür nicht.
+  - *Messung:* Stürze je Kampf, gezählt beim Ende jedes Einsatzes, in dem der Begleiter fiel (`CloseFamiliarUse`).
+    Bis zu zehn eigenen Kämpfen gilt der Rückfall aus seinen Mitschnitten: 8 Stürze in 223 Kämpfen (11.11.–05.12.2026,
+    A1011).
+  - *Bewertung und Regeln:*
+    1. *Nutzung:* Auf dem Brett, außerhalb eines Kampfs, setzt RSR ein gehaltenes Horn auf einen gefallenen Begleiter
+       des Teams. Gefallen heißt: Er fiel in seinem letzten Einsatz dieses Laufs, oder der Teamagent zeigt ihn mit 0 LP.
+       Zuerst einer aus dem Plan des Endkampfs, dann der nächste in der Reihenfolge des Teams.
+       - Selbstprüfung: Ist das Horn nach einer Sekunde noch im Platz, gilt der Versuch als abgewiesen. RSR versucht es
+         für diesen Begleiter im Lauf nicht noch einmal und schreibt es in die Spur.
+    2. *Kauf und Schatz:* Ist ein Begleiter des Teams gefallen und hält der Lauf kein Horn, nimmt der Laden das Horn als
+       erstes nach einem zweiten Leben, der Schatz vor jedem anderen Angebot; nicht, solange Geizhals steht und du den
+       Weg trägst (K15). Ein gefallener Begleiter fehlt in jedem weiteren Kampf; das Horn gibt ihn sicher zurück.
+    3. *Halten und Verkaufen:* Gehalten wird das Horn, solange ein Begleiter gefallen ist oder vor dem Endkampf noch ein
+       Kampf liegt, in dem einer fallen kann. Im letzten Laden ohne gefallenen Begleiter kann es nichts mehr bewirken: Es
+       hat dann den Wert 0 und geht mit dem Vorrat (A1014), wenn ein Kauf seine 135 Marken oder seinen Platz braucht.
+       Sonst bleibt es; Marken ohne Kauf bringen nach dem letzten Laden nichts, ein gehaltener Gegenstand kann für
+       Sammelleidenschaft zählen.
+    4. Die Zeile nennt die gemessene Sturzrate und die Kämpfe bis zum Endkampf, also die erwarteten Stürze, oder dass
+       keiner mehr möglich ist.
+  - *SWOT:* Stärke: Ein gefallener Begleiter kämpft wieder, auch im Endkampf. Schwäche: Ein Horn hält einen Platz, bis
+    der letzte Laden es verkauft. Chance: Ein Horn aus der Beute kostet nichts. Bedrohung: Der Teamagent übernimmt die
+    LP eines Kampfs erst mit dem nächsten; gemildert durch den eigenen Nachweis des Sturzes.
+  - *Gegenthese:* Das Spiel weist die Nutzung zwischen zwei Fenstern ab. Nicht widerlegt; deshalb die Selbstprüfung mit
+    Abbruch für diesen Begleiter, und die Spur nennt jeden Versuch.
+  - *Falsifikation, ausgeliefert und nichts ändert sich?* Fällt kein Begleiter, nutzt RSR kein Horn; richtig so. Messweg:
+    „crucible horn: … fell“, „crucible horn: used on …“, „crucible horn: revived …“, „crucible horn: refused …“, und die
+    Ladenzeile des Horns mit der gemessenen Sturzrate.
+  - *Feste Werte (Ausnahmen, A1019):* der Rückfall 8 in 223 Kämpfen bis zu zehn eigenen; eine Sekunde für die Antwort des
+    Spiels auf die Nutzung.
+
 - *Wirkungen außerhalb der Skala* (A1016; seine Fragen vom 06.12.2026: „warum zählt die skala gewisse effekte nicht?
   bedeutet ausweichen als beispiel nicht auch schadensreduzierung? welche effekte werden nicht beachtet und warum
   nicht?“):

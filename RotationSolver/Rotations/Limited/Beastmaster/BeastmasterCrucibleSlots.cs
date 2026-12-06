@@ -189,6 +189,12 @@ public partial class BeastmasterRotation
 			return true;
 		}
 
+		// A1019: the Blessed Horn while a familiar is down or a fight before the final one can still fell one.
+		if (item.Kind == CrucibleItemKind.ReviveFamiliar)
+		{
+			return FallenFamiliars().Count > 0 || SpoilsAhead() is not 0;
+		}
+
 		if (item.Kind is CrucibleItemKind.ResistAilment or CrucibleItemKind.CurePoison or CrucibleItemKind.CureBlindness
 			or CrucibleItemKind.AutoRemedy)
 		{

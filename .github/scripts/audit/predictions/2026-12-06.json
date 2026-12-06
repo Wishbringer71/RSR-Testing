@@ -54,5 +54,12 @@
   "kind": "each",
   "situation": "crucible team: goal Level - requested .*\\b1 new\\b",
   "match": "crucible team: goal Level - requested .*\\b1 new levels"
+ },
+ {
+  "id": "crucible-horn-taken",
+  "archive": "A1019",
+  "kind": "absent",
+  "situation": "crucible horn: used on ",
+  "match": "crucible horn: refused for "
  }
 ]

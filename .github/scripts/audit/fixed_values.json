@@ -3010,6 +3010,27 @@
    "status": "exception",
    "loop": "A1016",
    "reason": "An absorbed hit does not land and comes back as HP: its damage counts twice, by the effect text 'absorb ... damage as HP' (A1016)."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/CrucibleBoard.cs",
+   "code": "private const float FallsPerFightFallback = 8f / 223f;",
+   "values": [
+    "8",
+    "223"
+   ],
+   "status": "exception",
+   "loop": "A1019",
+   "reason": "Familiars felled per fight in his ACT logs of 11.11.-05.12.2026 (8 in 223 Crucible fights, A1011). A fallback from measurement until ten own fights (A1019)."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/CrucibleBoard.cs",
+   "code": "private const int FightsForFalls = 10;",
+   "values": [
+    "10"
+   ],
+   "status": "exception",
+   "loop": "A1019",
+   "reason": "Fights after which the measured fall rate replaces the fallback - a statistical floor, not a game value (A1019)."
   }
  ]
 }

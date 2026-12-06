@@ -1024,6 +1024,28 @@ public partial class BeastmasterRotation
 			}
 		}
 
+		// A1019: a fallen familiar back, first after a second life - it misses every fight left without the horn.
+		if (!deathCoverOnly && FallenFamiliars() is { Count: > 0 } down)
+		{
+			var hornHeld = false;
+			foreach (var id in heldItems)
+			{
+				hornHeld |= items.TryGetValue(id, out var item) && item.Kind == CrucibleItemKind.ReviveFamiliar;
+			}
+
+			foreach (var (row, id, price) in offers)
+			{
+				if (!hornHeld && items.TryGetValue(id, out var item) && item.Kind == CrucibleItemKind.ReviveFamiliar
+					&& Take(row, price, false))
+				{
+					picks.Add(new CrucibleShopPick(row, ClientItemName(id, item.Name), price,
+						$"revives {down[0]}, fallen in this run - it misses every fight left without it"));
+					heldItems.Add(id);
+					hornHeld = true;
+				}
+			}
+		}
+
 		// 2. Against each status of the board's fights that ends in death: neither HP nor mitigation help against it.
 		budget = full;
 		CoverStatuses(true);
@@ -1813,6 +1835,7 @@ public partial class BeastmasterRotation
 						CrucibleItemKind.NullifyPhysical => $"used once, nullifies {stacks} physical hits{lasting}: ~{value:P0}, {caught:P0} of your heaviest fight's physical damage",
 						CrucibleItemKind.ReflectMagic => $"used once, reflects magic attacks{lasting}: ~{value:P0}, {caught:P0} of your heaviest fight's magic damage",
 						CrucibleItemKind.Reraise => "a second life (weighed before this scale)",
+						CrucibleItemKind.ReviveFamiliar => ReviveWhy(),
 						CrucibleItemKind.AutoPotion => restores > 0f
 							? $"used against a boss, restores {item.Value:P0} below {item.AutoBelow:P0} of your HP for {autoSeconds:0} s, expiring with {expires:P0} each time: ~{value:P0} of the ~{healable:P0} your healing leaves"
 							: $"restores only below {item.AutoBelow:P0} of your HP, and your healing keeps you above it (~{healable:P0} left to heal)",

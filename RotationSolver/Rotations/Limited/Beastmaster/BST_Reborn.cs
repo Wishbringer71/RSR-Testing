@@ -360,6 +360,12 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 		}
 
 		var left = _useFell ? 0u : _useLastHp;
+		if (_useFell)
+		{
+			// A1019: it misses every fight left on the board until a Blessed Horn revives it.
+			NoteFamiliarFell(_usePet);
+		}
+
 		if (_useStartHp > left)
 		{
 			_largestLossPerUse = Math.Max(_largestLossPerUse, _useStartHp - left);
@@ -1580,6 +1586,12 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 			UseCrucibleItems(Service.Config.UseHpPotionsPercent, FamiliarLossAhead(Familiar), UseCrucibleSafetyItems,
 				UseCrucibleDamageItems);
 		}
+		// A1019: a fallen familiar revived on the board, between fights.
+		if (UseCrucibleSafetyItems && DataCenter.State && !InCombat)
+		{
+			ReviveFallenFamiliar();
+		}
+
 		CountFight();
 	}
 

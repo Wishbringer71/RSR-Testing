@@ -38,15 +38,6 @@ im Laden für Marken oder Platz verkauft werden. *Ort:* `EventCover`, `EffectBas
 `OfferScale`, `GearFold`. *Nächster Schritt:* Stufe 2: Tötungen je Kampf sowie deine Krits und Kombos je Sekunde messen
 und in `EventCover` setzen. Stufe 3: Tempo und Ertrag. *Konzept:* 21, „Wirkungen außerhalb der Skala“.
 
-### Horn der Rückkehr ist RSR unbekannt · N
-*Wirkung:* RSR liest den Wirktext „Revives an incapacitated familiar … only while traversing a Crucible board“ keiner
-Art zu. Das Horn wird deshalb nicht bewertet, nicht auf dem Brett genutzt, wenn ein Begleiter gefallen ist, nicht zum
-Verkauf vorgeschlagen und in der Beute nicht als Gegenstand gezählt. Am 06.12.2026 hielt der Endkampf deshalb zwei
-Hörner (135 Marken Verkaufswert je Stück). Ob weitere Gegenstände keiner Art zugeordnet werden, ist unbelegt. *Ort:*
-`BeastmasterCrucibleItems.cs` (Einlesen, Nutzung), `KeptPiece`, `SellAdvice`, Beutezählung. *Nächster Schritt:* jeden
-Gegenstandstext gegen die Leseregeln halten; das Horn belegen, messen (Fälle gefallener Begleiter je Brett) und bewerten.
-*Konzept:* 21, „Wirkungen außerhalb der Skala“.
-
 ## Offene Arbeit
 
 ### Release-Text seit 7.5.8.12+wsh2 leer · N

@@ -41,6 +41,7 @@ public partial class BeastmasterRotation
 		Convert,
 		TokenBoost,
 		LootBoost,
+		ReviveFamiliar,
 	}
 
 	// What an item of the board does, read once from its English effect text (XBMItem): its kind; the share it heals or
@@ -117,6 +118,8 @@ public partial class BeastmasterRotation
 	private static readonly Regex AbsorbsElement = new(
 		@"^Grants (?<status>.+?) to self and nearby allies\..*?(?<share>\d+)% chance to absorb (?<type>[a-z]+) damage as HP",
 		RegexOptions.CultureInvariant | RegexOptions.Singleline);
+	// A1019: the Blessed Horn - "Revives an incapacitated familiar. ※Can only be used while traversing a Crucible board."
+	private const string RevivesFamiliarText = "Revives an incapacitated familiar";
 	private static readonly Regex CuresFamiliar = new(@"^Instantly cures most instances of (?<ailment>\w+) for familiar",
 		RegexOptions.CultureInvariant);
 	// A973: the share of HP an item that raises maximum HP restores with it - "while also restoring 10% of HP", "and restoring
@@ -240,6 +243,10 @@ public partial class BeastmasterRotation
 			{
 				items[id] = new CrucibleItem(CrucibleItemKind.AbsorbElement, absorbChance, true, name, absorbs.Groups["status"].Value,
 					CrucibleBoard.ElementNamed(absorbs.Groups["type"].Value));
+			}
+			else if (text.StartsWith(RevivesFamiliarText, StringComparison.Ordinal))
+			{
+				items[id] = new CrucibleItem(CrucibleItemKind.ReviveFamiliar, 0f, false, name);
 			}
 			else if (CuresFamiliar.Match(text) is { Success: true } curesFamiliar)
 			{

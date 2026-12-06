@@ -212,6 +212,23 @@ internal static class CrucibleBoard
 	private const int PlainHitsForCut = 3;
 	private const int BlocksMeasured = 10;
 
+	// A1019: the familiars felled since RSR loaded, against the fights ended. Until ten fights, his logs of 11.11.-05.12.2026
+	// (ACT, 223 fights on the boards): 8 falls - a fallback from measurement, not a game value.
+	private static int _familiarFalls;
+	private const float FallsPerFightFallback = 8f / 223f;
+	private const int FightsForFalls = 10;
+
+	/// <summary>A1019: a familiar fell in its use.</summary>
+	internal static void RecordFamiliarFall() => _familiarFalls++;
+
+	/// <summary>A1019: the share of the fights that felled a familiar - measured after ten fights, else the fallback.</summary>
+	internal static float FallsPerFight => _allLoads.Fights >= FightsForFalls ? _familiarFalls / (float)_allLoads.Fights : FallsPerFightFallback;
+
+	/// <summary>A1019: what <see cref="FallsPerFight"/> stands on, for the shop's line.</summary>
+	internal static string FallsMeasured => _allLoads.Fights >= FightsForFalls
+		? $"{_familiarFalls} in {_allLoads.Fights} fights since RSR loaded"
+		: "fallback: 8 in 223 fights of your logs";
+
 	/// <summary>A1016: the block strength the gear worn adds (0.5 for +50 %), set where the gear held is read.</summary>
 	internal static float WornBlockStrength { get; set; }
 
