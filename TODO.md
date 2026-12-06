@@ -39,12 +39,6 @@ Einheit der Krit-Stärke am Spiel belegen, den Anteil vermeidbarer Flächentreff
 
 ## Offene Arbeit
 
-### Release-Text seit 7.5.8.12+wsh2 leer · N
-*Wirkung:* Das nächste Release trüge keine Beschreibung der Änderungen im Kampf. Seit f2000fec4 sind 41 eigene Commits
-dazugekommen (A985 bis A1015), und `docs/fork-changes-since-last-release.md` führt nur den Kopf. `check_release_note.py`
-prüft die Form, nicht den Inhalt. *Ort:* `docs/fork-changes-since-last-release.md`. *Nächster Schritt:* je Archiveintrag
-die Wirkung im Kampf englisch eintragen, vor dem nächsten Release. *Konzept:* `.claude/rules/release-texte.md`.
-
 ## Technische Schuld
 
 Ohne Wirkung im Kampf oder bewusst eingegangen; je Kosten und Auflösungsbedingung.

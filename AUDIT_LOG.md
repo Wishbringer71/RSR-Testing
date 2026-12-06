@@ -30152,6 +30152,21 @@ verhindert den zweiten.
 - *Prüfgrad:* an den vier Spuren und konstruierten Fällen geprüft; Prüfskripte. Die neuen Fassungen urteilen ab dem
   nächsten Upload mit diesem Build.
 
+### A1025 · Release-Text seit 7.5.8.12+wsh2 geschrieben (06.12.2026)
+
+- *Auftrag:* TODO „Release-Text seit 7.5.8.12+wsh2 leer“, sein Auftrag „todo im vollen loop“.
+- *Grundlage:* alle Code-Commits seit dem Tag (`git log --no-merges 7.5.8.12+wsh2..HEAD -- RotationSolver`): 31 eigene,
+  4 von Upstream (diese gehören nicht hinein). Je Commit der Archiveintrag A987 bis A1023.
+- *Aufgenommen:* Stoppen gegnerischer Wirken (A995, A996, A1001), Schlaf in den Tiefen Gewölben (A991, A992, A994, A1002,
+  A1008), tödliche Zähler (A990, A1003), Blickrichtung vor einem Zwangsmarsch (A1007), Heilung ohne Gefahr (A1010),
+  Crucible (A1009, A1011 bis A1019, A1021 bis A1023).
+- *Ausgelassen, ohne Wirkung im Kampf:* Spuren und Fehlermeldungen (A987, A989), die Befehle beim Neuladen, die Prüfung
+  der Blockminderung je Kampf als Messverfahren (A1020).
+- *Geprüft:* jede Aussage am Archiveintrag, drei berichtigt: die Ursache der springenden Schlafwahl (A992: Das
+  Anvisieren zählte als Kampf), ein ungedeckter Schluss zum Zwangsmarsch, die Bedingung von Provozieren (A1021: Die
+  Option „Only use Snarl and Challenge on Last Horn“ sperrte die Rettung).
+- *Prüfgrad:* Text gegen Archiv und Code; `check_release_note.py`.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
