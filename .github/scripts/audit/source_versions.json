@@ -33,7 +33,7 @@
   },
   {
    "repo": "dajoey/lalalazy",
-   "commit": "87acaa6be",
+   "commit": "b5ad96ec7",
    "date": "2026-12-06",
    "use": "GluttonyCombo, LazyCrucible: Crucible-Aufzeichnungen, Sanduhr, Futter (A674, A679)"
   },
@@ -183,7 +183,7 @@
   },
   {
    "repo": "t3knical/DalamudPlugins",
-   "commit": "5f1f91b70",
+   "commit": "9cfebc070",
    "date": "2026-12-06",
    "use": "Tekz-BossmodReborn-Fork (Zielvorrang je Kampf), BeastMasterHelper (A667)"
   },
