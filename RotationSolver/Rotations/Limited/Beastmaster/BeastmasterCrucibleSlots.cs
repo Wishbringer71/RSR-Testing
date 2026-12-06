@@ -299,6 +299,65 @@ public partial class BeastmasterRotation
 			: null;
 	}
 
+	/// <summary>
+	/// A1014 (concept 21, "Plätze über das Brett", 6): the held pieces of no use on the way left that a shop may sell for the
+	/// purchases it chooses - one by one, the best paid first, each weighed against what is left without those already taken
+	/// (two equal covers are each worth nothing against the other; the second stays). Never a kept piece, a damage or buff
+	/// item, or in the last shop a piece that raises maximum HP (its points). <c>ForTokens</c>: whether it may go for tokens
+	/// alone - not gear while Walking Armory gives points, not an item while Habitual Hoarder is at stake.
+	/// </summary>
+	private static List<(ushort Id, bool Gear, int Price, bool ForTokens)> SalePool(List<ushort> heldItems, List<CrucibleGear> owned,
+		uint board)
+	{
+		var pool = new List<(ushort Id, bool Gear, int Price, bool ForTokens)>();
+		var load = BoardLoad(owned, board, out var harms);
+		var items = CrucibleItems;
+		var lastShop = SpoilsAhead() is 0;
+		var armory = CrucibleBoard.BonusPoints(CrucibleBoard.ScoreBonus.WalkingArmory) > 0;
+		var hoarder = HoarderBonusAtStake;
+		var candidates = new List<(ushort Id, bool Gear, int Price)>();
+		foreach (var piece in owned)
+		{
+			var id = GearIdOf(piece);
+			if (id != 0 && !KeptPiece(id, harms) && !(lastShop && piece.MaxHp > 0f))
+			{
+				candidates.Add((id, true, SellPriceOf(id)));
+			}
+		}
+
+		foreach (var id in heldItems)
+		{
+			if (items.TryGetValue(id, out var item) && item.Kind is not (CrucibleItemKind.Damage or CrucibleItemKind.Buff)
+				&& !KeptPiece(id, harms))
+			{
+				candidates.Add((id, false, SellPriceOf(id)));
+			}
+		}
+
+		candidates.Sort(static (a, b) => b.Price.CompareTo(a.Price));
+		var restGear = new List<CrucibleGear>(owned);
+		var restHeld = new List<ushort>(heldItems);
+		foreach (var (id, isGear, price) in candidates)
+		{
+			if (HeldWorth(id, restHeld, restGear, load) > 0f)
+			{
+				continue;
+			}
+
+			pool.Add((id, isGear, price, isGear ? !armory : !hoarder));
+			if (isGear && CrucibleGearTable.TryGetValue(id, out var piece))
+			{
+				_ = restGear.Remove(piece);
+			}
+			else
+			{
+				_ = restHeld.Remove(id);
+			}
+		}
+
+		return pool;
+	}
+
 	/// <summary>A1009: the tokens a shop gives for <paramref name="id"/> (`XBMItem` SellPrice, Lumina Unknown12).</summary>
 	private static int SellPriceOf(ushort id)
 	{

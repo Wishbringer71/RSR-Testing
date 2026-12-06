@@ -417,6 +417,9 @@ public partial class BeastmasterRotation
 	// A1011, A1013: the rows bought only after the sale of a held piece, with that piece's name.
 	private static readonly List<(int Row, string Sell)> _shopSwaps = [];
 
+	// A1014: the pieces of the pool the picks need sold - Buy waits for them.
+	private static List<string> _shopSales = [];
+
 	/// <summary>K10: buy the recommended rows, one at a time, each checked before the next.</summary>
 	public static void RequestCrucibleShop()
 	{
@@ -550,6 +553,14 @@ public partial class BeastmasterRotation
 
 		// A1011: a trade waits for its sale - bought with no slot free, the game asks what to part with, and on 05.12.2026 the
 		// Ring of Sacrifice went for a shield.
+		if (_shopSales.Count > 0)
+		{
+			_shopWanted = null;
+			CrucibleShopStatus = $"sell {string.Join(", ", _shopSales)} in the shop first, then Buy again";
+			DefenseTrace.Line($"crucible shop: row {row} waits for the sale of {string.Join(", ", _shopSales)} - stopped");
+			return;
+		}
+
 		if (_shopSwaps.Find(trade => trade.Row == row) is { Sell: { Length: > 0 } } swap)
 		{
 			_shopWanted = null;
@@ -665,6 +676,29 @@ public partial class BeastmasterRotation
 		// K15 (A829, rule 2): weighed, and the tokens noted for the rate a fight, at every shop - also while Geizhals keeps it.
 		var keepTokens = TokensToKeep(budget, carries);
 
+		// A1014 ("Plätze über das Brett", 6): the pieces of no use on the way left - their slots and, where they may go for
+		// tokens, their price count for the purchases; sold afterwards is only what those need.
+		var tokensHeld = budget;
+		var pool = keepSpending ? [] : SalePool(heldItems, owned, board);
+		var poolGear = 0;
+		foreach (var (id, isGear, price, forTokens) in pool)
+		{
+			if (isGear && gear.TryGetValue(id, out var piece))
+			{
+				_ = owned.Remove(piece);
+				poolGear++;
+			}
+			else
+			{
+				_ = heldItems.Remove(id);
+			}
+
+			budget += forTokens ? price : 0;
+		}
+
+		var itemsBase = heldItems.Count;
+		var gearBase = owned.Count;
+
 		// A1009 ("Plätze über das Brett"): the items of the scale and of steps 5 and 6 go only into the slots the spoils before
 		// the final fight leave free.
 		var inflow = SpoilsInflow();
@@ -690,7 +724,7 @@ public partial class BeastmasterRotation
 				deathCoverOnly: keepSpending, keep: keepSpending ? 0 : keepTokens, itemReserve: itemReserve, lifeAndCoverOnly: true);
 			var rest = Without(offers, picks);
 			var points = PointPicks(rest, budget - coverSpent - keepTokens, owned, gearSlots, heldItems, board,
-				coinStands && coverSpent == 0 ? coinPoints : 0, out var pointSpent);
+				coinStands && coverSpent == 0 ? coinPoints : 0, poolGear, out var pointSpent);
 			spent = coverSpent + pointSpent;
 			picks.AddRange(points);
 			if (!keepSpending || points.Count > 0)
@@ -708,7 +742,7 @@ public partial class BeastmasterRotation
 			if (!keepSpending)
 			{
 				picks.AddRange(PointPicks(Without(offers, picks), budget - spent - keepTokens, owned, gearSlots, heldItems, board,
-					coinStands && spent == 0 ? coinPoints : 0, out var lateSpent));
+					coinStands && spent == 0 ? coinPoints : 0, poolGear, out var lateSpent));
 				spent += lateSpent;
 			}
 		}
@@ -733,8 +767,8 @@ public partial class BeastmasterRotation
 						continue;
 					}
 
-					var proceeds = SellPriceOf(trade.Drop);
-					var net = price - proceeds;
+					var dropPays = SellPriceOf(trade.Drop);
+					var net = price - dropPays;
 					if (net > budget - spent - keepTokens)
 					{
 						continue;
@@ -747,7 +781,7 @@ public partial class BeastmasterRotation
 						swapDrop = (trade.Drop, trade.DropName);
 						swapNet = net;
 						swap = new CrucibleShopPick(row, ClientItemName(id, EnglishItemName(id)), price, $"{trade.Why}; sell {trade.DropName} "
-							+ $"(+{proceeds} tokens) first - it brings {trade.DropWorth:P0} against {trade.OfferWorth:P0}");
+							+ $"(+{dropPays} tokens) first - it brings {trade.DropWorth:P0} against {trade.OfferWorth:P0}");
 					}
 				}
 
@@ -785,8 +819,81 @@ public partial class BeastmasterRotation
 			}
 		}
 
+		// A1014: of the pool, what the picks need - per kind the slots they take beyond those free, then the tokens they cost
+		// beyond those held, the best paid first; the rest stays held.
+		var sales = new List<CrucibleSellAdvice>();
+		var proceeds = 0;
+		if (pool.Count > 0)
+		{
+			int itemPicks = 0, gearPicks = 0, poolItems = pool.Count - poolGear;
+			foreach (var pick in picks)
+			{
+				if (_shopSwaps.Exists(trade => trade.Row == pick.Row))
+				{
+					continue;
+				}
+
+				foreach (var (row, id, _) in offers)
+				{
+					if (row == pick.Row)
+					{
+						gearPicks += gear.ContainsKey(id) ? 1 : 0;
+						itemPicks += !gear.ContainsKey(id) && CrucibleItems.ContainsKey(id) ? 1 : 0;
+					}
+				}
+			}
+
+			var itemsOver = itemsBase + itemPicks + poolItems - itemSlots;
+			var gearOver = gearBase + gearPicks + poolGear - gearSlots;
+			var sold = new bool[pool.Count];
+			for (var i = 0; i < pool.Count; i++)
+			{
+				if (pool[i].Gear ? gearOver > 0 : itemsOver > 0)
+				{
+					Sell(i, "makes room for the purchases");
+					gearOver -= pool[i].Gear ? 1 : 0;
+					itemsOver -= pool[i].Gear ? 0 : 1;
+				}
+			}
+
+			for (var i = 0; i < pool.Count && spent > tokensHeld + proceeds; i++)
+			{
+				if (!sold[i] && pool[i].ForTokens)
+				{
+					Sell(i, "pays for the purchases");
+				}
+			}
+
+			for (var i = 0; i < pool.Count; i++)
+			{
+				if (sold[i])
+				{
+					continue;
+				}
+
+				if (pool[i].Gear && gear.TryGetValue(pool[i].Id, out var kept))
+				{
+					owned.Add(kept);
+				}
+				else if (!pool[i].Gear)
+				{
+					heldItems.Add(pool[i].Id);
+				}
+			}
+
+			void Sell(int i, string why)
+			{
+				sold[i] = true;
+				proceeds += pool[i].Price;
+				sales.Add(new CrucibleSellAdvice(ClientItemName(pool[i].Id, EnglishItemName(pool[i].Id)), pool[i].Price,
+					$"{why} - it brings nothing on the way left"));
+			}
+		}
+
+		_shopSales = sales.ConvertAll(static sale => sale.Name);
+
 		// A1009: what the spoils to come need the slot of - sold by hand in the shop's window.
-		CrucibleShopSells = keepSpending ? [] : SellAdvice(heldItems, itemSlots, owned, gearSlots, board);
+		CrucibleShopSells = keepSpending ? [] : [.. sales, .. SellAdvice(heldItems, itemSlots, owned, gearSlots, board)];
 		foreach (var sell in CrucibleShopSells)
 		{
 			DefenseTrace.Line($"crucible shop: sell {sell.Name} (+{sell.Tokens} tokens) - {sell.Why}");
@@ -799,8 +906,8 @@ public partial class BeastmasterRotation
 		}
 
 		CrucibleShopRecommendation = picks;
-		CrucibleShopTokens = (budget, budget - spent);
-		RecommendFeed(offers, budget - spent);
+		CrucibleShopTokens = (tokensHeld, tokensHeld + proceeds - spent);
+		RecommendFeed(offers, tokensHeld + proceeds - spent);
 		// A683: what the shop offered beside what RSR picked - on 08.11.2026 nothing against the Doom of board 2 was
 		// recommended, and the trace could not tell whether the shop held any.
 		var offered = new List<string>(offers.Count);
@@ -813,8 +920,8 @@ public partial class BeastmasterRotation
 		if (traced != _shopTraced)
 		{
 			_shopTraced = traced;
-			DefenseTrace.Line($"crucible shop: {budget} tokens, weighed against {CrucibleShopBasis} - recommends "
-				+ (picks.Count > 0 ? string.Join(", ", picks.ConvertAll(static pick => pick.Name)) + $", {budget - spent} tokens left" : "nothing")
+			DefenseTrace.Line($"crucible shop: {tokensHeld} tokens, weighed against {CrucibleShopBasis} - recommends "
+				+ (picks.Count > 0 ? string.Join(", ", picks.ConvertAll(static pick => pick.Name)) + $", {tokensHeld + proceeds - spent} tokens left" : "nothing")
 				+ $"; offered: {string.Join(", ", offered)}");
 
 			// A1011: each pick with its reason - the list alone did not say why a piece was bought or what a trade sells.

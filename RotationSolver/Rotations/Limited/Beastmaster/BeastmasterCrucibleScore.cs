@@ -121,10 +121,12 @@ public partial class BeastmasterRotation
 	/// <paramref name="owned"/> grows with each pick.
 	/// </summary>
 	private static List<CrucibleShopPick> PointPicks(List<(int Row, ushort Item, int Price)> offers, int tokens,
-		List<CrucibleGear> owned, int gearSlots, List<ushort> heldItems, uint board, int above, out int spent)
+		List<CrucibleGear> owned, int gearSlots, List<ushort> heldItems, uint board, int above, int alsoHeld, out int spent)
 	{
 		spent = 0;
 		var picks = new List<CrucibleShopPick>();
+		// A1014: the pieces of the sale pool (alsoHeld) leave their slots free; they stay held, and count for Walking Armory,
+		// unless a pick needs their slot.
 		var free = gearSlots - owned.Count;
 		if (SpoilsAhead() is not 0 || tokens <= 0)
 		{
@@ -156,7 +158,7 @@ public partial class BeastmasterRotation
 		var bestCost = 0;
 		Choose(0, 0, 0f);
 
-		var fills = owned.Count + best.Count >= gearSlots && armory > 0;
+		var fills = owned.Count + alsoHeld + best.Count >= gearSlots && armory > 0;
 		foreach (var i in best)
 		{
 			var (row, id, price, piece, points) = candidates[i];
@@ -175,7 +177,7 @@ public partial class BeastmasterRotation
 		{
 			if (chosen.Count > 0)
 			{
-				var total = value + (owned.Count + chosen.Count >= gearSlots ? armory : 0);
+				var total = value + (owned.Count + alsoHeld + chosen.Count >= gearSlots ? armory : 0);
 				if (total > bestValue || (total == bestValue && best.Count > 0 && cost < bestCost))
 				{
 					best = new List<int>(chosen);

@@ -19,5 +19,12 @@
   "kind": "each",
   "situation": "crucible shop: .+ - .*sell .+ \\(\\+[0-9]+ tokens\\) first",
   "match": "crucible shop: .+ for [0-9]+ - .+; sell .+ \\(\\+[0-9]+ tokens\\) first - (it brings [0-9]+ ?% against [0-9]+ ?%|it brings nothing on the way left)$"
+ },
+ {
+  "id": "crucible-shop-pool-sale",
+  "archive": "A1014",
+  "kind": "each",
+  "situation": "crucible shop: sell .+ - (makes room|pays) for the purchases",
+  "match": "crucible shop: sell .+ \\(\\+[0-9]+ tokens\\) - (makes room for|pays for) the purchases - it brings nothing on the way left$"
  }
 ]

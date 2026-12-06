@@ -32,14 +32,6 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 ## Offene Arbeit
 
-### Crucible: Laden tauscht nur eins gegen eins, Kauf und Tausch nicht gemeinsam gewogen · N
-Wirkung: Mehrere Stücke ohne Nutzen auf dem restlichen Weg werden nicht verkauft, um ein teures Angebot zu bezahlen
-(zwei Teile für einen Meisterschild zu 1.950 Marken), und ein Stück nicht gegen zwei Angebote. Die Käufe der Skala
-laufen vor den Tauschen, die Tausche bekommen nur den Rest der Marken. Ort: `RecommendPurchases`, `SwapFor`,
-`PointTrades`, `SellAdvice` (`BeastmasterCrucibleShop.cs`, `…Score.cs`, `…Slots.cs`). Nächster Schritt: Konzept 21,
-„Plätze über das Brett“, 6 – Stücke ohne Nutzen als verkaufbaren Vorrat (Erlös und Platz) in die Wahl der Skala nehmen,
-„Buy“ vor jedem Kauf anhalten, der einen Verkauf braucht. A1013.
-
 ## Technische Schuld
 
 Ohne Wirkung im Kampf oder bewusst eingegangen; je Kosten und Auflösungsbedingung.

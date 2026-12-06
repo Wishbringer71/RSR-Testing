@@ -29760,6 +29760,45 @@ verhindert den zweiten.
 - *Prüfgrad:* Code statisch, Compile, Prüfskripte. Keine Prüfrunde: Die Anforderung ist eine Erweiterung von Z19 und
   Z20 ohne neue Zeile; die Wirkung im Spiel steht aus.
 
+### A1014 · Crucible: verkaufbarer Vorrat – mehrere Stücke verkaufen für mehrere Käufe (06.12.2026)
+
+- *Seine Frage und sein Auftrag:* „wird bei kauf/verkauf nur je ein gegenstand bewertet? oder werden auch mehrere
+  gegenstände verkauft/gekauft?“; „das im vollen loop umsetzen, audit und codereview“.
+- *Befund am Code (d601780c9):*
+  - Gekauft wurden mehrere Stücke als Satz: Die Skala wählt von jedem Start aus Stück für Stück, die Punktephase prüft
+    jede passende Auswahl.
+  - Verkauft und getauscht wurde nur eins gegen eins; mehrere Stücke nur, wenn die Beute ihre Plätze braucht.
+  - Kauf und Tausch waren nicht gemeinsam gewogen.
+- *Optionen:* (0), (A) verkaufbarer Vorrat, (B) Suche über alle Kombinationen, (C) Stücke mit Wert mitwägen. Gewählt: A.
+  Abwägung, SWOT, Gegenthese (zwei gleiche Schutzstücke) und Falsifikation stehen in Konzept 21, „Plätze über das
+  Brett“, 6.
+- *Umsetzung:*
+  - `SalePool`: Stücke ohne Nutzen auf dem restlichen Weg, Stück für Stück gegen den Rest gewogen.
+  - `RecommendPurchases`: Die Wahl rechnet mit den Plätzen des Vorrats und dem Erlös der Stücke, die für Marken gehen
+    dürfen. Danach wird nur verkauft, was die Käufe brauchen: je Art für Plätze, dann für Marken, das teuerste zuerst.
+  - „Buy“ hält an, bis diese Verkäufe getan sind (`_shopSales`).
+  - Nur für Marken keine Ausrüstung, solange Wettrüsten Punkte gibt, und kein Gegenstand, solange Sammelleidenschaft
+    auf dem Spiel steht. Im letzten Laden kein Teil mit mehr maximaler LP.
+  - Die Punktephase zählt behaltene Vorratsteile für Wettrüsten mit.
+- *Code-Prüfung (inline, hoch), ohne Befund:*
+  - Die Marken der Wahl deckt der Vorrat immer, weil nur Stücke zählen, die für Marken gehen dürfen.
+  - Ein verkauftes Stück fehlt im Verkaufsrat für die Beute.
+  - Die Zahl der Teile bleibt bei Verkäufen für Plätze erhalten; Verkäufe nur für Marken sind gesperrt, wo ein Bonus
+    zählt.
+  - Neu gewogen wird nur im Laden bei geändertem Schlüssel.
+- *Audit (Defektklassen):*
+  - Zustand ohne Rücksetzung: `_shopSales` wird je Wägung neu gesetzt.
+  - Gemischte Einheiten: Marken gegen Marken, Plätze gegen Plätze.
+  - Früherer Zweig verdeckt späteren: Der Tausch läuft nach der Wahl auf die verkleinerten Listen; der Vorrat macht ihn
+    seltener, nicht falsch.
+  - Text widerspricht Code: Konzept nachgezogen.
+  - Kein Befund.
+- *Keine Prüfrunde:* Die Änderung greift nicht in Leben und Tod ein; verkauft werden nur Stücke ohne Wert auf der
+  Sicherheitsskala.
+- *Vorhersage:* `crucible-shop-pool-sale`: Jeder Verkauf aus dem Vorrat steht mit Grund in der Spur. Widerlegt wäre A,
+  wenn ein Laden ein Angebot über den Marken liegen lässt, obwohl Stücke ohne Nutzen es bezahlen würden.
+- *Prüfgrad:* Code statisch, Compile, Prüfskripte. Die Wirkung im Laden steht aus.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

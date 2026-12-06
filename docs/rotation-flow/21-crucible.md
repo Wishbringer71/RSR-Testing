@@ -2620,7 +2620,27 @@ on a pack once a fight, all of them in the final fight (Crucible only)".
          netto ausgegebener Marke. Der Laden tauscht, solange ein Tausch auf der Skala gewinnt, nicht nur einmal je
          Besuch: Jeder Tausch wird gegen das dann Gehaltene neu gewogen. „Buy“ hält vor jeder Tauschzeile an, bis ihr
          Stück verkauft ist; danach wiegt der Laden neu, und der Platz ist frei.
-       - *Punkte im letzten Laden (A1013):* Bei vollen Ausrüstungsplätzen tauscht die Punktephase (P6) ein Teil ohne
+       - *Verkaufbarer Vorrat, mehrere gegen mehrere (A1014; sein Auftrag vom 06.12.2026: „das im vollen loop umsetzen“
+         auf seine Frage „wird bei kauf/verkauf nur je ein gegenstand bewertet? oder werden auch mehrere gegenstände
+         verkauft/gekauft?“):* Vor der Wahl bildet der Laden einen Vorrat aus gehaltenen Stücken ohne Nutzen auf dem
+         restlichen Weg, Stück für Stück, das mit dem höchsten Verkaufspreis zuerst, jedes gewogen gegen das, was ohne die
+         schon gewählten bleibt (zwei gleiche Schutzstücke haben gegeneinander je 0, das zweite bleibt deshalb). Nicht in
+         den Vorrat kommen geschützte Stücke (Tausch), Schadens- und Stärkungsgegenstände und im letzten Laden ein Teil mit
+         mehr maximaler LP (seine Punkte, P6). Die Wahl der Käufe rechnet mit den Plätzen und dem Erlös des Vorrats.
+         Verkauft wird danach nur, was die gewählten Käufe brauchen: je Art so viele Stücke, wie die Käufe Plätze über
+         die freien hinaus belegen, dann für fehlende Marken, das teuerste zuerst. Nur für Marken verkauft der Laden keine
+         Ausrüstung, solange Wettrüsten Punkte gibt, und keinen Gegenstand, solange Sammelleidenschaft auf dem Spiel
+         steht; der Erlös solcher Stücke zählt dann auch nicht in die Marken der Wahl. „Buy“ hält an, bis die Verkäufe
+         getan sind; danach wiegt der Laden neu.
+         - *Optionen:* (0) belassen; (A) wie oben; (B) Suche über alle Verkaufs- und Kaufkombinationen; (C) auch Stücke
+           mit Wert mitwägen. A gewählt: B wächst kombinatorisch und bringt über A hinaus nur bei Stücken mit Wert, die
+           der Tausch eins gegen eins deckt; C mischt Schutz und Erlös ohne gemeinsame Währung.
+         - *SWOT von A:* Stärke: teure Angebote werden erreichbar (zwei Teile ohne Nutzen für einen Meisterschild), Plätze
+           für mehrere Käufe frei. Schwäche: mehr Verkäufe von Hand. Chance: Der Erlös deckt die Heilung, die der Laden
+           sonst nicht bezahlen konnte. Bedrohung: ein Stück, dessen Nutzen die Skala nicht zählt (Tempo jenseits der
+           Auto-Angriffe), geht. Gemildert: Die Empfehlung nennt jedes Stück mit Grund.
+         - *Falsifikation, ausgeliefert und nichts ändert sich?* Wenn nichts im Vorrat ist (alles hat Wert) oder die Käufe
+           ohne ihn passen, verkauft er nichts – richtig so. Messweg: „crucible shop: sell … - pays for …“. Bei vollen Ausrüstungsplätzen tauscht die Punktephase (P6) ein Teil ohne
          Nutzen auf dem restlichen Weg (Skala 0, kein geschütztes Stück) gegen eines mit mehr maximaler LP, wenn die
          Punkte der Differenz (gelernte Punkte je LP × deine maximalen LP × Unterschied der Anteile) über der Schwelle
          liegen und die Marken samt Erlös reichen. Wettrüsten bleibt dabei erhalten, die Zahl der Teile ändert sich nicht.
