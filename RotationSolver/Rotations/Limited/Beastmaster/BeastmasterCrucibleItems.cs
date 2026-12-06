@@ -1079,6 +1079,8 @@ public partial class BeastmasterRotation
 		var bestAhead = 0f;
 		var bestSpared = 0f;
 		var bestSparedAhead = 0f;
+		var bestSaves = -1f;
+		var familiar = Familiar is { IsDead: false, CurrentHp: > 0 } alive ? alive : null;
 		var fighting = 0;
 		foreach (var hostile in DataCenter.AllHostileTargets)
 		{
@@ -1111,6 +1113,12 @@ public partial class BeastmasterRotation
 			var worth = 0f;
 			var removed = 0d;
 			var kills = 0;
+			// A1012: the stream of the enemies within its reach that attack your familiar, and how long the longest of them
+			// lives (unknown: longer).
+			var onFamiliar = 0f;
+			var attackersLive = 0f;
+			var killedOnFamiliar = 0f;
+			var survivorsLive = 0f;
 			foreach (var hostile in DataCenter.AllHostileTargets)
 			{
 				if (hostile == null || hostile.IsDead || !hostile.InCombat() || !InReach(item, target, hostile))
@@ -1122,6 +1130,22 @@ public partial class BeastmasterRotation
 				var each = 1f + (item.Element != 0 && CrucibleBoard.WeaknessOf(hostile.NameId) == item.Element ? bonus : 0f);
 				var add = (item.Value * each)
 					+ (item.BonusStatus.Length > 0 && PlayerHasStatusNamed(hostile, item.BonusStatus) ? item.Bonus * each : 0f);
+				if (familiar != null && hostile.TargetObjectId == familiar.GameObjectId)
+				{
+					var rate = EnemyDanger.Rate(hostile, out _, out _);
+					var ttk = hostile.GetTTK();
+					var lives = float.IsNaN(ttk) ? float.PositiveInfinity : ttk;
+					onFamiliar += rate;
+					attackersLive = Math.Max(attackersLive, lives);
+					if (perPotency is { } fpp && fpp > 0f && add * fpp >= hostile.CurrentHp)
+					{
+						killedOnFamiliar += rate;
+					}
+					else
+					{
+						survivorsLive = Math.Max(survivorsLive, lives);
+					}
+				}
 
 				// A672: at most what the enemy has left, by the measured damage per potency of the items.
 				worth += perPotency is { } dpp && dpp > 0f ? Math.Min(add, hostile.CurrentHp / dpp) : add;
@@ -1134,16 +1158,22 @@ public partial class BeastmasterRotation
 				? StacksSpare(left, Math.Min(1d, removed / pool), kills, stacksHeld, killStack) : null;
 			var sparedAhead = spared != null && !finalFight ? AheadSpared(item, ahead, bonus, killStack) : null;
 
-			if (!ending && MoreCanCome(item, target, hits, out var coming))
+			// A1012: the enemies it reaches take your familiar's HP faster than they fall, and it kills enough of them that
+			// your familiar outlives the rest - it goes now.
+			var leftOnFamiliar = onFamiliar - killedOnFamiliar;
+			var familiarFalls = familiar != null && onFamiliar > 0f && killedOnFamiliar > 0f
+				&& familiar.CurrentHp / onFamiliar < attackersLive
+				&& (leftOnFamiliar <= 0f || familiar.CurrentHp / leftOnFamiliar >= survivorsLive);
+			if (!ending && !familiarFalls && MoreCanCome(item, target, hits, out var coming))
 			{
 				TraceWaiting(item, crucible->Inventory[i].ItemId, coming);
 				continue;
 			}
 
 			var later = AheadWorth(item, ahead, bonus);
-			var goesHere = spared is { } s && (finalFight || sparedAhead is not null)
+			var goesHere = familiarFalls || (spared is { } s && (finalFight || sparedAhead is not null)
 				? finalFight || (hits > 1 && s >= sparedAhead!.Value)
-				: finalFight || (hits > 1 && worth >= later);
+				: finalFight || (hits > 1 && worth >= later));
 			if (!goesHere || (item.Knockback && hits < fighting && !ending))
 			{
 				continue;
@@ -1165,6 +1195,7 @@ public partial class BeastmasterRotation
 			if (slot < 0 || rank > bestRank || (rank == bestRank && bestKnockback && !item.Knockback))
 			{
 				slot = i;
+				bestSaves = familiarFalls ? familiar!.CurrentHp / onFamiliar : -1f;
 				bestWorth = worth;
 				bestSpared = spared ?? 0f;
 				bestSparedAhead = sparedAhead ?? 0f;
@@ -1198,6 +1229,7 @@ public partial class BeastmasterRotation
 
 		why = $"on {target.Name}, {bestHits} enemies within reach"
 			+ (laysFirst.Length > 0 ? $", first {laysFirst} for {chosen.Name}, which gains from it" : string.Empty)
+			+ (bestSaves >= 0f ? $", saves {familiar!.Name}: the enemies it hits would take its HP in {bestSaves:F0} s" : string.Empty)
 			+ (ending ? ", final fight ends soon" : finalFight ? ", final fight"
 				: bestSpared > 0f ? $", spares {bestSpared:P0} of your HP here against at most {bestSparedAhead:P0} in a fight ahead"
 				: $", worth {bestWorth:F0} here against at most {bestAhead:F0} in a fight ahead");

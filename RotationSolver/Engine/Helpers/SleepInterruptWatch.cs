@@ -369,7 +369,7 @@ public static class SleepInterruptWatch
 
 	// An action on a single target: an area cast counts only while it reaches the party, and stopping one that reaches
 	// nobody costs a GCD for nothing.
-	private static bool IsOnOneTarget(uint actionId)
+	internal static bool IsOnOneTarget(uint actionId)
 	{
 		var act = Service.GetSheet<Lumina.Excel.Sheets.Action>().GetRowOrDefault(actionId) ?? default;
 		return act.RowId != 0 && act.EffectRange == 0 && (CastType)act.CastType is CastType.Targeted or CastType.Unknown;

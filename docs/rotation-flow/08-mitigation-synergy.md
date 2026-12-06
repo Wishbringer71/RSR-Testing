@@ -1752,7 +1752,7 @@ Wirken zur Wirkung hängt an der Verbindung und wird in jeder Sitzung neu gemess
 | zu spät | „sleep did not stop …; too late" mit dem neuen nötigen Rest |
 | nicht stoppbar | „sleep did not stop …; … not tried on it again" |
 | nach dem Ende gelandet, Gegner gefallen, zugleich betäubt | wie bisher |
-| Wirken als schädlich gelernt | „learned: … lays a harmful status on a member" bzw. „… strengthens or heals an enemy - its casts are worth stopping from now on" |
+| Wirken als schädlich gelernt | „learned: … lays a harmful status on a member" bzw. „… strengthens or heals an enemy - its casts are worth stopping from now on"; bei einem schädlichen Status aus einer Fläche „… - an area cast: stopped only where it reaches the party, as any area attack" (A1012: am 05.12.2026 versprach die Zeile für Blitzra, eine Fläche eines Bosses über alle, einen Stopp, den die Regel für Flächen nur bei Treffern auf die Gruppe vorsieht) |
 
 ### Andere schädliche Wirkungen
 

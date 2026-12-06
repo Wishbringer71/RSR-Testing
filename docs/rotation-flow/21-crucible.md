@@ -2288,6 +2288,40 @@ on a pack once a fight, all of them in the final fight (Crucible only)".
     Reichweite läuft, ist ein Treffer mehr ohne Preis; ein Gegenstand, der nach dem Endkampf übrig ist, ist verloren.
     Die unzielbaren Helfer des Endgegners (Brett 1: elf Kopien der Seelenlosen mit 44 LP) stehen in keiner Gegnerliste
     und halten nichts auf.
+  - *Der Begleiter vor dem Wert (zu 13; A1012):* Ein Schadensgegenstand geht sofort – ohne auf einen Gegner zu warten,
+    der noch kommen kann, und ohne den Vergleich mit dem besten anstehenden Kampf –, wenn die Gegner in seiner Reichweite,
+    die deinen Begleiter angreifen, ihn schneller töten, als sie selbst fallen – seine LP geteilt durch ihren gemessenen
+    Schadensstrom (`EnemyDanger.Rate`, je Gegner) liegt unter der längsten Restzeit dieser Gegner (unbekannt zählt als
+    länger) –, und wenn der Wurf so viele von ihnen tötet (gemessener Schaden je Potenz gegen ihre LP), dass der
+    Begleiter die übrigen überlebt. Ein Gegenstand mit Rückstoß folgt weiter seiner eigenen Regel. Grund für die zweite
+    Bedingung (Code-Prüfung A1012): Hält der Begleiter einen Boss, ist die erste fast immer wahr; ein Wurf auf den Boss
+    allein rettet ihn nicht und kostet den Gegenstand.
+    - *Anlass:* 05.12.2026, Brett 3, Kampf 19, Lauf 2. Die drei schlurfenden Ebenbilder griffen den Drakon an, 21 s lang
+      (2.153 → 1.201 LP durch ihre Hiebe, dann zwei Eindreschen zu je rund 570 und Hiebe bis 0). Der Feuerzahn wartete
+      auf das kriechende Ebenbild außerhalb seiner 12 y und blieb für den Endkampf. Im ersten Lauf traf Sternensturm
+      alle vier Ebenbilder 3 s nach ihrem Erscheinen, und keiner fiel.
+    - *Optionen:* (0) belassen; (A) nie auf ferne Gegner warten; (B) wie oben; (C) Regel 7 gibt den letzten
+      Heilgegenstand für den Begleiter frei; (D) der Begleiter zieht sich zurück, wenn er fiele.
+    - *SWOT:*
+      - (A) stärkt jeden Wurf früher, schwächt ihn um jeden Gegner, der noch käme. Fast immer greift jemand an, A hebt
+        das Warten also fast überall auf (Bedrohung: der Wert gegen Rudel, A665).
+      - (B) wirkt nur, wo der Begleiter sonst fällt. Schwäche: ein Gegner weniger getroffen, und der Wert für einen
+        späteren Kampf fehlt. Chance: Die Adds fallen früher, der Schaden auf dich sinkt mit. Bedrohung: ein falsch
+        gemessener Strom, gemildert, weil er aus Treffern dieses Kampfes stammt.
+      - (C) rettet den Begleiter, nimmt dir aber den letzten Trank; deine LP sind der Lauf. Verworfen.
+      - (D) kam am 05.12. zu spät: Die LP-Sprünge vor dem Eindreschen lagen unter 400 [Schätzung aus den LP-Sprüngen im
+        Mitschnitt], das Eindreschen bei rund 570. Bleibt als Gegenstand von K9.
+    - *Bilanz:* Ein gefallener Begleiter kostet auf Brett 3 250 Punkte (Keine Verluste gegen Minimale Verluste III) und
+      fehlt für den Rest des Bretts; ein früher Wurf kostet höchstens den Unterschied zum besten späteren Ziel. B
+      überwiegt.
+    - *Gegenthese:* Der Begleiter hält die Gegner auch ohne den Wurf, bis du sie tötest. Widerlegt am Mitschnitt: Der
+      Strom der drei Ebenbilder lag bei rund 150 LP/s (je 41 bis 59 LP/s laut Spur, „targeting by danger“) gegen 1.787
+      LP um 19:50:46; die Ebenbilder lebten danach noch 14 s.
+    - *Falsifikation, ausgeliefert und nichts ändert sich?* Wenn der Strom noch nicht gemessen ist (keine Treffer), greift
+      B erst nach den ersten Treffern; wenn die Angreifer nicht in der Reichweite um dein Ziel stehen, hilft der Wurf
+      nicht und B greift nicht; ebenso, solange der Schaden je Potenz der Gegenstände ungemessen ist oder der Wurf keinen
+      Angreifer tötet. Am 05.12. tötete Sternensturm in Lauf 1 alle vier Ebenbilder (2.589 und 3.365 LP) mit einem Wurf;
+      ob der Feuerzahn sie getötet hätte, ist unbelegt. Messweg: „crucible item: … saves …".
   - *Rückstoß (zu 13; sein Hinweis):* Ein Gegenstand mit Rückstoß geht nur, wenn er jeden Gegner trifft, der gerade kämpft
     – sonst wirft er die Überlebenden aus dem Kreis, in dem Begleiter und Flächen die übrigen treffen. Im Endkampf geht er
     spätestens vor dessen Ende (oben), auch wenn ein Gegner fern bleibt; bis A665 verfiel er dort. Bis A664 entschied der
@@ -2722,13 +2756,16 @@ on a pack once a fight, all of them in the final fight (Crucible only)".
     - P7 *Gelernte Steigung der LP-Punkte:* aus jeder Abrechnung je Brett die LP und ihre Punkte; die Steigung erst ab zwei
       verschiedenen LP. Ohne sie bewertet P6 nur Wettrüsten.
   - *Offen (TODO, mit Konzeptstelle):*
-    - Wegtest mit dem Laden vor dem Endkampf (Lauf 1: Campsite für −1.000 Punkte). Gegenthese: Der Laden hat in 38 % der
-      Fälle keine Heilung; die Rast ist die sichere Wahl. Bleibt bis zu einer Messung, wie oft ein Laden vor dem Endkampf
-      Heilung führt.
-    - Bewertung der Schutzgegenstände beim Verkauf.
-    - Drakons Fall in Kampf 19 (Lauf 2): Ein Schadensgegenstand, der auf ein Add außerhalb seiner Reichweite wartet,
-      wiegt den Schaden nicht, den die anwesenden Adds dem Begleiter tun; Regel 7 heilt den Begleiter nie mit dem
-      letzten Heilgegenstand.
+    - Entschieden (A1012), *Wegtest mit dem Laden vor dem Endkampf:* Gemessen über alle Spuren führten 44 von 60 Läden
+      Heilung (73 %), der Laden vor dem Endkampf 28 von 38 (74 %); welcher, zeigt erst der Laden. Ohne Rast ginge Lauf 1
+      in einem von vier Fällen mit der Wegrechnung „−44 %“ in den Endkampf. Die Rast kostet 1.000 Punkte sicher, ein
+      verlorener Lauf rund 9.000; sie lohnt, sobald die Wahrscheinlichkeit zu fallen ohne Heilung über 43 % liegt. Diese
+      Wahrscheinlichkeit ist unbelegt, die Wegrechnung sagt den Fall voraus: Die Rast bleibt (Sicherheit nach
+      Wahrscheinlichkeit, seine Spielweise). Preis: 1.000 Punkte in etwa drei von vier solchen Läufen.
+    - Entschieden (A1012), *Schutzgegenstände beim Verkauf:* Auf der Sicherheitsskala ist ein Schutz null wert, wenn
+      deine LP und die gehaltene Heilung den schwersten Weg tragen; der Verkaufsrat nennt ihn nur, wenn sonst die Beute
+      keinen Platz hat – die Alternative ist die Abwurffrage des Spiels, und die Marken zählen im letzten Laden für Punkte
+      (P6). Kein Defekt. Dass K8 das Grimoire im Endkampf nahm, folgt daraus, dass dort jeder Gegenstand frei ist.
 - *Wie:* `InstanceContentCrucibleOfTheUnbroken.UseItem` (FFXIVClientStructs, in Dalamuds Fassung vorhanden) wirkt auf
   das Soft- oder Hard-Ziel. RSR setzt das Soft-Ziel kurz auf dich, deinen Begleiter oder dein Gegnerziel und stellt es
   zurück, wie BeastHelper (be40a1e, Werkzeugquelle, nur gelesen). Die Status liest RSR nach ihrem englischen Namen. Die
@@ -3054,6 +3091,11 @@ on a pack once a fight, all of them in the final fight (Crucible only)".
   | Z18 | „in die planung vorrat, nutzung über das gesamte brett ist auch das inventarlimit an verbrauchsgegenständen und an equipement zu berücksichtigen“ (Vorgabe, 05.12.) | K8 macht unter Platzdruck mit dem kleinsten Heilgegenstand ohne Überheilen Platz; ein freier Ausrüstungsplatz gilt nur, solange kein Fenster zehn listet | `SpareHeal`, `ReadHoldings` | Spur „crucible item: … makes room …“ |
   | Z19 | „ich weniger teure dinge entsorgen musste“; „auch dem weg hin zum vollen inventar zu untersuchen“ (05.12.) | bei vollem Inventar Tausch gegen das schwächste ungeschützte Stück derselben Art, im Laden mit Verkauf | `SwapFor` | Spur „… drop … when the game asks“, „… sell …“ |
   | Z20 | „kann man in den läden auf den brettern equipment, welches voraussichtlich keinen nutzen bringt, abgeben?“ (Frage, 05.12.) | im Laden Verkauf der Stücke ohne Nutzen auf dem Weg, wo der Zufluss ihre Plätze verlangt | `SellAdvice` | Spur „crucible shop: sell …“ |
+  | Z21 | „die erreichte punktzahl war nicht akzeptabel“ (Rüge, 05.12.) | der letzte Laden vor dem Endkampf wählt Ausrüstung nach Punkten (Wettrüsten, LP am Ende je gelernter Steigung), nach zweitem Leben und Deckung gegen tödliche Zustände | `PointPicks`, `RankOffers(lifeAndCoverOnly)`, `HpPointsPerHp` | Spur „crucible shop: … points before the final fight …“, „crucible result: … HP at the end brought …“ |
+  | Z22 | wie Z21 | überzählige Heilung geht im Endkampf erst im Fenster vor seinem Ende; unter der Trank-Linie heilt Regel 1 sofort | `SpareHeal` | Spur „crucible item: … the final fight ends in …“ |
+  | Z23 | „wofür waren die immunitätstränke am ende gedacht?“ (Frage, 05.12.) | K8 setzt ein Serum gegen jeden Zustand des laufenden Kampfes, gegen den der Laden es kauft; Laden, Tausch und Verkauf lesen die Kämpfe auf dem Weg | `AgainstAilments`, `BoardLoad` | Spur „crucible item: … against … in this fight“ |
+  | Z24 | „ich habe den opferring verkauft, weil du es anscheinend nicht konntest“ (Hinweis, 05.12.) | „Buy“ hält vor einem Tausch an, solange kein Platz frei ist; jede Empfehlung mit Grund | `BuyNext`, `_shopSwap` | Spur „… waits for the sale of … - stopped“ |
+  | Z25 | „ebenso jeden kampf … analysieren …, dabei auch die adds des gegners beachten“ (05.12.) | ein Schadensgegenstand geht sofort, wenn die Gegner in seiner Reichweite deinen Begleiter schneller töten, als sie fallen | `DamageItem` | Spur „crucible item: … saves …“ |
   *Grundlagen (belegt):* Der Levelcap ist der Synchronrang des Bretts (`XBMContent`, Spalte 36: 5, 10, 15, 20, 25); wer
   darüber steht, kämpft mit ihm, wer darunter steht, mit dem eigenen. Jeder Begleiter im Kader bekommt Erfahrung, mit
   oder ohne Horn (sein Hinweis), höchstens 255 je Lauf, nach Rang gegenüber dem Brett

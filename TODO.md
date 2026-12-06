@@ -30,33 +30,7 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 ## Defekte
 
-### Crucible: Begleiter fällt, während ein Schadensgegenstand auf ein fernes Add wartet · N
-Wirkung: Gegen die Sirene (Brett 3, Kampf 19) lebten die drei schlurfenden Ebenbilder 21 s und töteten den Drakon
-(−250 Punkte, der Begleiter fehlt danach). Der Feuerzahn wartete auf das kriechende Ebenbild außerhalb seiner 12 y und
-ging erst im Endkampf. Regel 7 heilt den Begleiter nie mit dem letzten Heilgegenstand. Ort: `DamageItem`/`MoreCanCome`,
-Regel 7 in `UseCrucibleItems` (`BeastmasterCrucibleItems.cs`). Nächster Schritt: Konzept 21 (K8, Regel 13 und 7) –
-den Schaden, den die anwesenden Adds dem Begleiter je Sekunde des Wartens tun, gegen den Wert des Wartens wiegen.
-Konzept 21, A1011.
-
-### Zu stoppende Casts gelernt, kein Stopp gewählt (Weißmagier) · N
-Wirkung: Am 05.12.2026 nachmittags lernte RSR „Wille des Königs“ und „Blitzra“ als zu stoppen; kein Stopp folgte
-(Vorhersage `harmful-cast-then-stopped`, A995, gescheitert). Ort: Stoppwahl nach A995. Nächster Schritt: messen, ob der
-Weißmagier gegen diese Gegner ein Mittel hatte (Repose, Immunität der Gegner), sonst die Zeile „learned“ so fassen, dass
-sie kein Mittel verspricht. A1011.
-
 ## Offene Arbeit
-
-### Crucible: Wegtest mit dem Laden vor dem Endkampf · N
-Wirkung: Lauf 1 vom 05.12.2026 rastete auf Empfehlung des Wegs (−1.000 Punkte für Schlaflose Nächte), obwohl der Laden
-danach Heilung bis 197 % gegen 105 % Bedarf verkaufte. Ort: `CrucibleRoute`, Wegtest (K15). Nächster Schritt: messen, wie
-oft ein Laden vor dem Endkampf Heilung führt (Spur „crucible shop: … offered“), dann den Laden mit dieser
-Wahrscheinlichkeit in den Wegtest. Konzept 21, A1011.
-
-### Crucible: Schutzgegenstände beim Verkauf zu niedrig bewertet · N
-Wirkung: RSR riet zum Verkauf des Grimoires der Unantastbarkeit („bringt nichts auf dem Weg“), K8 setzte es im
-Endkampf ein. Ort: `SellAdvice`/`HeldWorth`, `ProtectionValue`. Nächster Schritt: Ursache am Wert messen. Konzept 21,
-A1011.
-
 
 ## Technische Schuld
 

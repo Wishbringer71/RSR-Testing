@@ -709,7 +709,9 @@ zurück, wo eine Zahl fehlt. `DefenseTrace.log` nennt einmal je Aktion und Stufe
     100 Potenz mehr je 50 Ninki.
   - *Goka Mekkyaku statt Hyosho Ranryu* unter Kassatsu: 850 je Gegner gegen 1300, Kassatsu hebt beide gleich – ab 2
     Gegnern. `GokaOutdamagesHyosho` zählt, wen Goka von seinem Ziel aus erreicht; ohne volle AoE-Einstellung oder
-    lesbare Zahl gilt die alte Weiche. Bei zwei Gegnern 400 Potenz mehr je Kassatsu.
+    lesbare Zahl gilt Upstreams Weiche, seit 7.5.8.16 Katons Zielauswahl (`HasMudraTargets`, A1012). Bei zwei Gegnern
+    400 Potenz mehr je Kassatsu. Upstreams Vorrang von Suiton oder Huton unter Kassatsu, wenn Trick Attack binnen 10 s
+    bereit ist und kein Shadow Walker steht, geht der Weiche voraus (A1012).
   - *Doton nur, wenn die Gegner seine Dauer überleben* – die Bedingung von The Balance („if targets remain in it for
     the full duration"). `DotonOutlived` hält die durchschnittliche Zeit bis zum Tod der Gegner gegen die Dauer aus
     dem Tooltip (18 s); sonst Katon. Solange die Zeit unbekannt ist, wie bisher. WrathCombo nimmt dafür eine

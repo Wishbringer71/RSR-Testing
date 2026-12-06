@@ -33,6 +33,10 @@
     {
       "date": "2026-11-29",
       "requirements": "e743e3024d2c36de"
+    },
+    {
+      "date": "2026-12-06",
+      "requirements": "88d424c7eebbd60c"
     }
   ],
   "docs/rotation-flow/23-deep-dungeons.md": [

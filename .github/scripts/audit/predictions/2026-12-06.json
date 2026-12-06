@@ -1,0 +1,16 @@
+[
+ {
+  "id": "crucible-damage-item-saves-familiar",
+  "archive": "A1012",
+  "kind": "each",
+  "situation": "crucible item: .+, saves ",
+  "match": "crucible item: .+ on .+, [0-9]+ enemies within reach, saves .+: the enemies it hits would take its HP in [0-9]+ s"
+ },
+ {
+  "id": "harmful-cast-learned-says-stop",
+  "archive": "A1012",
+  "kind": "each",
+  "situation": "learned: .+ (lays a harmful status|strengthens or heals)",
+  "match": "learned: .+ - (its casts are worth stopping from now on|an area cast: stopped only where it reaches the party, as any area attack)$"
+ }
+]

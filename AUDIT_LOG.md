@@ -29650,6 +29650,75 @@ verhindert den zweiten.
 - *Prüfgrad:* Spur und Mitschnitte vollständig ausgewertet; Code statisch; Compile; Prüfskripte. Die Wirkung im Spiel
   steht aus (Vorhersagen).
 
+### A1012 · Offenes aus A1011 im Loop: Upstream 7.5.8.16, Begleiter vor dem Wert, Lernzeile der Stopps, Rast und Verkaufswert entschieden, Quellen, Prüfrunde (06.12.2026)
+
+- *Sein Auftrag:* „Offenes und TODO im vollen Loop nachholen. Antithese und swot, dann audit, konzeptoptimierung,
+  Fehlerbeseitigung und codereview“.
+- *Upstream-Sync (aed18130c, Tag 7.5.8.16):*
+  - Zwei Commits: die Mudra-Wahl des Ninja (`NIN_Reborn`) und klarere Texte der Einstellungen.
+  - Konflikte und Auflösung:
+    - `NIN_Reborn`: Upstreams Bauart bleibt (Kassatsu im Fenster des Trick Attack, Suiton-Fenster, Flächenwahl über
+      Katons Zielauswahl). Die Regeln des Forks bleiben darin: Goka gegen Hyosho nach Potenz (A345), Upstreams Test
+      dient als Rückfall; Doton nur, wo die Gegner bleiben und ihn überleben (A350), sonst Katon.
+    - Texte der Einstellungen: Die Texte des Forks bleiben, wo sie sein Verhalten beschreiben (Animationssperre,
+      Bildrate, Landeprüfung). Der AoE-Text übernimmt Upstreams klarere Cleave-Zeile.
+  - Synergie: keine weitere. Die neuen Helfer (`CanPrepare`, `HasMudraTargets`) decken sich mit den Prüfungen des Forks.
+  - Auf `main` fehlte die Übernahme der Release-Texte nach 7.5.8.12+wsh2 (`check_release_note`, vorbestehend). Sie kam
+    aus dem Arbeits-Branch. Der umbenannte Einstellungsname ist im Text nachgezogen.
+  - Fork-Version auf 7.5.8.16 gesetzt. `main` ist gepusht, `main` in den Arbeits-Branch gemergt. Build und 69 Prüfschritte
+    sind grün.
+- *Begleiter vor dem Wert (Defekt aus A1011; Konzept 21, „Der Begleiter vor dem Wert“):*
+  - Optionen 0 und A bis D, je mit SWOT; Bilanz und Gegenthese stehen im Konzept. Gewählt ist B.
+  - Ein Schadensgegenstand geht sofort, wenn die Gegner in seiner Reichweite, die den Begleiter angreifen, ihn
+    schneller töten, als sie fallen (`DamageItem`).
+- *Weißmagier, kein Stopp nach dem Lernen (Defekt aus A1011):* Die Stoppwahl ist kein Defekt.
+  - „Wille des Königs“ kam nach dem Lernen nie wieder.
+  - „Blitzra“ ist die Fläche eines Bosses über alle (Mitschnitt 16:37:56 und 16:38:33); die Einzelziel-Regel greift
+    dort nicht.
+  - Falsch war die Spurzeile: Sie versprach für Flächen einen Stopp. Sie sagt jetzt, was die Regel tut (`HarmfulCasts`;
+    Konzept 08, Zeilentabelle).
+  - `harmful-cast-then-stopped` (A995) setzt voraus, dass die gelernte Aktion wiederkommt und ein Mittel greift. Die
+    Vorhersage bleibt unverändert, weil sie so gespielt wurde.
+- *Rast vor dem Endkampf (offene Arbeit aus A1011):* entschieden, keine Änderung (Konzept 21).
+  - Gemessen: 44 von 60 Läden führten Heilung, vor dem Endkampf 28 von 38.
+  - Gewinnschwelle: 43 % Sterbewahrscheinlichkeit ohne Heilung; die Wahrscheinlichkeit ist unbelegt.
+  - Berichtigt: Die „38 %“ im Konzept stimmten nicht.
+- *Verkaufswert der Schutzgegenstände (offene Arbeit aus A1011):* entschieden, kein Defekt (Konzept 21).
+- *Quellen (`check_source_updates.py`):* Acht neue Stände, keiner mit Nutzen für RSR, alle eingetragen.
+  - lalalazy: Oberflächenbibliothek.
+  - DalamudPlugins: Download-Zähler.
+  - dalamudmcp: Automatisierung.
+  - Dalamud: Bootloader.
+  - Daedalus: Versionsverweise.
+  - ECommons: zwei Sammlungshelfer.
+  - RebornMaterial: neue Oberflächenbausteine.
+  - xivintheshell: Paketpflege.
+- *Anforderungen:* Z21 bis Z25 in Konzept 21 (K7, Tabelle) für A1011 und A1012.
+- *Code-Prüfung (inline, hoch), eigener Befund hoher Schwere:* Die erste Fassung von B warf, sobald der Begleiter
+  schneller fiele, als die Angreifer fallen. Das gilt fast immer, wenn er einen Boss hält, und dann ginge ein
+  Gegenstand auf den Boss allein. Behoben: B verlangt jetzt auch, dass der Wurf Angreifer tötet und der Begleiter die
+  übrigen überlebt. Konzept vor Code.
+- *Audit A1011 und A1012 (06.12.2026, Stand vor dem Commit):*
+  - Durchgang 1, mechanisch: jede geänderte Datei, 10 Dateien unter `RotationSolver` (A1011 und A1012).
+  - Durchgang 2, je Defektklasse:
+    - Zustand ohne Rücksetzung: `_shopSwap` je Empfehlung neu; `_seen` des Ergebnisfensters je Lauf;
+      `_hpPointsSlope` je Eintrag. Kein Befund.
+    - Gelernte Maxima ohne Alterung: `CrucibleHpPoints` überschreibt je Brett und LP; keine Maxima. Kein Befund.
+    - Schlüsselkollision: Brett in den oberen, LP in den unteren 16 Bit, beide geprüft. Kein Befund.
+    - Gemischte Einheiten: Punkte/LP × LP × Anteil = Punkte; LP / (LP/s) = s gegen Restzeit in s. Kein Befund.
+    - Nebenläufigkeit: Speicher und Steigung unter `CrucibleHpPointsGate`. Kein Befund.
+    - Messwert hängt von der Regel ab: Der Strom auf den Begleiter misst Treffer, die der Wurf beenden soll. Er altert
+      nicht nach dem Wurf, weil die Getroffenen fallen. Kein Befund.
+    - Früherer Zweig verdeckt späteren: Regel 13 steht nach den Sicherheitsregeln 1 bis 12. Die Punktephase steht nach
+      Schritt 1 und 2 und vor der Skala. Kein Befund.
+    - Text widerspricht Code: Konzept 21, 08 und 14 sind nachgezogen.
+    - Regel ohne Ende: keine Schleife ohne Grenze; die Teilmengen sind auf 30 Bit begrenzt. Kein Befund.
+- *Vorhersage (`predictions/2026-12-06.json`):*
+  - `crucible-damage-item-saves-familiar`: Ein Wurf, der den Begleiter rettet, nennt die Zeit bis zu dessen Fall.
+  - `harmful-cast-learned-says-stop`: Jede Lernzeile nennt eine der beiden Formen.
+  - Widerlegt wäre B, wenn ein Begleiter fällt, während Gegner in der Reichweite eines gehaltenen Schadensgegenstands
+    ihn angreifen und keine Zeile „saves“ kommt.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

@@ -86,7 +86,11 @@ internal static class HarmfulCasts
 		};
 		// A1008: a helper's action can carry no name (#44823 of Eald'narche); the line then still names it.
 		var name = action.Name.ExtractText();
-		DefenseTrace.Line($"learned: {(name.Length == 0 ? "unnamed" : name)} #{action.RowId} of {sourceName} {what} ({shown})"
-			+ " - its casts are worth stopping from now on");
+		// A1012: the line says what the stop does with the mark (IsKnownHarmful) - a harmful status counts only on a single
+		// target; an area cast is stopped as any area attack, where it reaches the party.
+		var stops = added.HasFlag(HarmfulCast.AidsEnemy) || SleepInterruptWatch.IsOnOneTarget(action.RowId)
+			? " - its casts are worth stopping from now on"
+			: " - an area cast: stopped only where it reaches the party, as any area attack";
+		DefenseTrace.Line($"learned: {(name.Length == 0 ? "unnamed" : name)} #{action.RowId} of {sourceName} {what} ({shown})" + stops);
 	}
 }
