@@ -46,6 +46,12 @@ What this release changes in the fight. For the whole distance from upstream, se
   spends none at all. Before, a healer who changed job in a city cast Regen, Asylum and
   Divine Benison on itself.
 
+## Target update
+
+- **No frame lost to a figure without cast data.** A rule that looks at every figure for casts that would lay a
+  damaging status skipped none; one without cast data ended the target update for that frame, so the raise, cleanse,
+  provoke and interrupt targets stayed a frame old. It now reads only figures that carry cast data.
+
 ## Crucible (Beastmaster)
 
 - **Item and gear slots are planned over the whole board.** Buying, loot, treasure and use

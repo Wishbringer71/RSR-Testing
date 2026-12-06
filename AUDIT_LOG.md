@@ -30270,6 +30270,9 @@ verhindert den zweiten.
 - *Prüfmittel:* `check_object_table_casts.py` mit Selbsttest, in `build.yaml` (Konzept 24, Anforderung dort). Die Klasse
   ist zweimal aufgetreten (A291, A1028). Der Regressionsfall schlägt am Stand vor der Behebung an.
 - *Prüfgrad:* Compile, 70 Prüfschritte. Die Wirkung zeigt sein nächstes Dalamud-Protokoll: keine solche Ausnahme mehr.
+- *Auftragsende:* Upstream ohne neue Commits. Bei den Quellen hat nur Daedalus einen neuen Stand (9f69dbed7 →
+  be2e210f7): zwei Commits an `repo.json` (Versionsverweise auf Argus und Charon), nichts für RSR; eingetragen.
+  XelsCombatAI war nicht erreichbar. Release-Text um A1027 und A1028 ergänzt.
 
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
