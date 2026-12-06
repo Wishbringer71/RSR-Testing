@@ -466,6 +466,29 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
   Provozieren vor seinem Fall (am größten bisher gesehenen Treffer, nicht an festen 30 %) hält ihn; die Campsite heilt
   dich allein am meisten (gemessen +30 % bei geteilter Rast), also kostet verteilter Schaden dort Heilung. Empfehlung:
   die Einstellung ab Werk an, auf dem letzten Horn, mit Provozieren am größten Treffer; Loop bei der Umsetzung.
+  - *Provozieren auf jedem Horn (A1021; TODO „Sirenen-Kampf fällt Begleiter“):* Provozieren nimmt die Feindseligkeit
+    auf jedem Horn zurück, sobald der Begleiter fallen würde und du nicht. Fallen würde er, wenn seine LP nicht mehr
+    decken als den größten Treffer des Kampfs oder seinen Verlust über das gemeinsame Fenster von Zähnefletschen und
+    Provozieren. Zähnefletschen bleibt ab Werk auf das letzte Horn beschränkt.
+    - *Grund:* Am 06.12.2026 fiel in 3 von 5 Läufen ein Begleiter im Sirenen-Kampf: der Raptor (erstes Horn, kam mit
+      1300 von 2595 LP, „Wilder Angriff“ 684), die Schaudermilbe (erstes Horn) und der Cu Sith. Die Schutzregel griff nicht,
+      weil „Only use Snarl and Challenge on Last Horn“ (Upstream 07f9f7daf, ab Werk an, in A550 übernommen) auch Provozieren
+      sperrte. Ein gefallener Begleiter fehlt für den Rest des Bretts und kostet 250 Punkte.
+    - *Was im Kampf anders wird:* Die Sirene greift dich statt des Begleiters an. Ihre Auto-Angriffe kosten etwa 100 bis
+      115 LP je 3 s, also rund 1,5 % deiner LP. Dazu kommen „Wilder Angriff“ und die schlurfenden Ebenbilder, die
+      weiter den Begleiter treffen. Der Begleiter bleibt mit seinen LP und kämpft im Endkampf.
+    - *Nicht:* wenn deine LP an der Untergrenze stehen oder du das Fenster nicht hältst. Dann fällt der Begleiter, wie
+      der Optionstext sagt („If one of you has to die, it will be the familiar“). So am 06.12. um 11:48: Du standest bei
+      39 %, und der Cu Sith fiel.
+    - *SWOT:* Stärke: Begleiter und Punkte bleiben. Schwäche: Du nimmst den Schaden der Sirene. Chance: Der Endkampf
+      hat einen Begleiter mehr. Bedrohung: Ein großer Treffer der Sirene trifft dich statt des Begleiters; begrenzt, weil
+      Provozieren nur kommt, wenn du das Fenster hältst.
+    - *Gegenthese:* Upstream wollte Zähnefletschen und Provozieren nur beim letzten Horn. Teilweise widerlegt:
+      Zähnefletschen schiebt Schaden auf den Begleiter und bleibt deshalb beschränkt. Provozieren schützt ihn und ist
+      ohne Preis für die anderen Hörner.
+    - *Falsifikation, ausgeliefert und nichts ändert sich?* Ist Provozieren in der Abklingzeit, weil Zähnefletschen kurz
+      davor kam, fällt der Begleiter trotzdem. Messweg: „Challenge: … would lose …“ in der Spur und ein Sirenen-Kampf
+      ohne „crucible horn: … fell“.
 - *K10 – Zwischen den Kämpfen (Campsite, Laden, Weg, Rauchbombe):* bisher als „nicht RSR" ausgenommen, mit dem Grund,
   dass andere Werkzeuge es führen. Nach seiner Vorgabe vom 05.11.2026 (Spielerlebnis vor Umsetzung) ist das kein Grund
   mehr.

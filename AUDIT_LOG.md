@@ -30039,6 +30039,35 @@ verhindert den zweiten.
 - *Prüfgrad:* Spuren, Mitschnitt und Tabellen gelesen; Vorhersagen nach Regel geprüft; Compile und Prüfskripte für die
   Behebung.
 
+### A1021 · Crucible: Provozieren rettet einen Begleiter auf jedem Horn (06.12.2026)
+
+- *Auftrag:* TODO „Sirenen-Kampf fällt Begleiter“ (A1020), im vollen Loop.
+- *Research (Mitschnitt 06.12.2026, Spur 719df643c/66f8c4843):*
+  - Drei Stürze im Sirenen-Kampf, jeder nach rund 25 s gleichmäßigem Verlust: Auto-Angriffe der Sirene (100 bis 115 je
+    3 s), die schlurfenden Ebenbilder (rund 50 je Treffer), beim Raptor einmal „Wilder Angriff“ (684).
+  - Der Raptor kam als einziges bereites Horn mit 1300 von 2595 LP. Im Lauf war kein Heiltrank für Begleiter gehalten.
+  - Beim Cu Sith ging der einzige Trank an dich (39 % LP, Linie 40 %).
+  - Die Schutzregel von K9 (Provozieren, sobald der Begleiter fallen würde) griff nicht: „Only use Snarl and Challenge on
+    Last Horn“ sperrte auf dem ersten und zweiten Horn auch Provozieren.
+  - Herkunft der Sperre: Upstream 07f9f7daf (30.09.2026), ab Werk an; in A550 von mir übernommen. Keine Entscheidung von
+    ihm.
+- *Optionen:*
+  - (0) belassen.
+  - (A) Voreinstellung der Sperre aus. Verworfen: Damit käme auch Zähnefletschen auf jedes Horn und schöbe Schaden auf
+    Begleiter, die später gebraucht werden.
+  - (B) Provozieren zum Schutz auf jedem Horn, Zähnefletschen bleibt beschränkt.
+  - (C) Abziehen des Begleiters vor dem Fall. Verworfen: Bei nur einem bereiten Horn stünde kein Begleiter draußen, und
+    alle Gegner träfen dich.
+  - (D) Heiltrank für Begleiter früher. Greift nur mit einem Trank, und deine Linie geht vor.
+  - Gewählt: B. SWOT, Gegenthese und Falsifikation stehen in Konzept 21, K9.
+- *Umsetzung:* `FamiliarTankSwapAbility(fallOnly)`. Außerhalb des letzten Horns gilt nur der Zweig „der Begleiter würde
+  fallen, du nicht“; Zähnefletschen und der Deckungszweig bleiben aus. Der Optionstext nennt das.
+- *Code-Prüfung (inline):* Mit `fallOnly` endet die Prüfung vor jedem Zähnefletschen-Zweig. Der Zweig für Deckung bei
+  Ankunft fordert `!nextHitFells`; die Endkampf-Schonung braucht `shouldSnarl`.
+- *Vorhersage:* `crucible-challenge-saves-familiar`: Nach „Challenge: … would lose …“ folgt im Kampf kein „crucible
+  horn: … fell“. Widerlegt, wenn der Begleiter trotz Provozieren fällt.
+- *Prüfgrad:* Compile, Prüfskripte. Die Wirkung im Kampf steht aus.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
