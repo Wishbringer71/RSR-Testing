@@ -71,7 +71,7 @@ internal partial class Configs
 	/// Attacks only: heals and other actions on the party are not affected.
 	/// </markdown>
 	[UI("AoE usage",
-	Description = "Full: Use all available AoE actions.\nCleave: Use only single-target AoE actions.\nOff: Do not use any AoE actions.\nAttacks only: heals and other actions on the party are not affected.",
+	Description = "Full: Use all available AoE actions.\nCleave: Use only AoE actions that need just one target, such as cleaves.\nOff: Do not use any AoE actions.\nAttacks only: heals and other actions on the party are not affected.",
 	Filter = AutoActionUsage, Section = 1)]
 	public AoEType AoEType { get; set; } = AoEType.Full;
 
@@ -786,7 +786,7 @@ internal partial class Configs
 	[ConditionBool, UI("Sprint when a party tank sprints (non-tanks only)", Parent = nameof(UseAbility))]
 	private static readonly bool _autoSprintWithTank = false;
 
-	[ConditionBool, UI("Use beneficial ground-targeted actions", Description = "Places ground-targeted heals like Asylum, Sacred Soil and Earthly Star. RSR tries these spots in order:\r\n1. The party tank, when that option is on.\r\n2. The closest saved spot in this map's Beneficial AoE locations, when you are near it. Trials and full-party raids with no saved spot use the arena center.\r\n3. The boss.\r\n4. A point between you and the party member being targetted by the boss.\r\n5. Your own position.\r\nEvery spot is kept inside the action's range and your line of sight.", Filter = HealingActionCondition, Section = 5)]
+	[ConditionBool, UI("Use beneficial ground-targeted actions", Description = "Places ground-targeted heals like Asylum, Sacred Soil and Earthly Star. RSR tries these spots in order:\r\n1. The party tank, when that option is on.\r\n2. The closest saved spot in this map's Beneficial AoE locations, when you are near it. Trials and full-party raids with no saved spot use the arena center.\r\n3. The boss.\r\n4. A point between you and the party member the boss is targeting.\r\n5. Your own position.\r\nEvery spot is kept inside the action's range and your line of sight.", Filter = HealingActionCondition, Section = 5)]
 	private static readonly bool _useGroundBeneficialAbility = true;
 
 	[JobConfig, UI("Use them while moving", Parent = nameof(UseGroundBeneficialAbility))]
@@ -1164,7 +1164,7 @@ internal partial class Configs
 	public bool KeepMpForRaise { get; set; } = true;
 	#endregion
 
-	[UI("AoE heal HP spread", Description = "The largest standard deviation of party HP at which RSR still uses AoE heals instead of single-target heals. Lower values need the party's HP to be closer together. Adjust only if you want to fine-tune AoE heal behavior.",
+	[UI("AoE heal HP spread", Description = "The largest standard deviation of party HP at which RSR still uses AoE heals instead of single-target heals. Lower values need the party's HP to be closer together. Most players can leave this alone.",
 		Filter = HealingActionCondition, Section = 1)]
 	[Range(0, 0.5f, ConfigUnitType.Percent, 0.02f)]
 	public float HealthDifference { get; set; } = 0.25f;

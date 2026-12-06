@@ -114,13 +114,13 @@ public sealed partial class RotationSolverPlugin : IAsyncDalamudPlugin
 		var textureWarmupTask = Svc.Framework.Run(() =>
 		{
 			_ = ThreadLoadImageHandler.TryGetIconTextureWrap(0, true, out _);
-		});
+		}, cancellationToken);
 
 		try
 		{
 			if (File.Exists(Svc.PluginInterface.ConfigFile.FullName))
 			{
-				var json = await File.ReadAllTextAsync(Svc.PluginInterface.ConfigFile.FullName);
+				var json = await File.ReadAllTextAsync(Svc.PluginInterface.ConfigFile.FullName, cancellationToken);
 				var oldConfigs = JsonConvert.DeserializeObject<Configs>(json) ?? new Configs();
 
 				// The file as it was, before a version change carries it over (A389). A copy that fails costs the copy only,
@@ -152,7 +152,7 @@ public sealed partial class RotationSolverPlugin : IAsyncDalamudPlugin
 			Service.Config = new Configs();
 		}
 
-		await OtherConfiguration.InitAsync();
+		await OtherConfiguration.InitAsync(cancellationToken);
 
 		await textureWarmupTask;
 
@@ -186,7 +186,7 @@ public sealed partial class RotationSolverPlugin : IAsyncDalamudPlugin
 			ClientState_TerritoryChanged(Svc.ClientState.TerritoryType);
 
 			ChangeUITranslation();
-		});
+		}, cancellationToken);
 	}
 
 	private static void BackupUnreadableConfig()

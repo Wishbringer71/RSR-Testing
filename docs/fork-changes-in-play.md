@@ -82,8 +82,8 @@ the low 16 bits only, and a raidwide that hit a tank harder than that could be r
   works — a barrier until it is used up —, so two area attacks in a row each get one. Both go together
   when a member is in danger or the attack, as measured, would put an unprotected member there.
 - **Enemy debuffs on a pull follow their refresh setting.** Without a BossModReborn prediction, Reprisal,
-  Feint and Addle are kept up on a pull of enough enemies and renewed as the action's own "Number of GCDs
-  before the DOT/Status effect is reapplied" says.
+  Feint and Addle are kept up on a pull of enough enemies and renewed as the action's own "GCDs left on
+  the DoT or status when it is reapplied" says.
 
 - **A raidwide that lands in several hits counts mitigation only to its last hit.** RSR learns how long a series of
   hits from one area attack runs - Bodyweight Exorcism's four towers land over 9 s - and counts a party mitigation only
