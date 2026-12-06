@@ -2080,7 +2080,8 @@ internal static class CrucibleBoard
 			return;
 		}
 
-		// A1016: the block share, the cut of a block against the plain hits of the same action, the damage per aspect.
+		// A1016: the block share, the cut of a block against the plain hits of the same action, the damage per aspect. A1020:
+		// in the same fight - the gear does not change within one, and a new piece between fights read as a stronger block.
 		_hitsLanded++;
 		if (blocked)
 		{
@@ -2458,6 +2459,7 @@ internal static class CrucibleBoard
 		_allLoads = Add(_allLoads, _fightLoad);
 		_fightLoad = default;
 		_fightHits.Clear();
+		_plainByAction.Clear();
 		_stretchFights++;
 		_runFights++;
 

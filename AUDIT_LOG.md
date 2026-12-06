@@ -29994,6 +29994,51 @@ verhindert den zweiten.
   die Nutzung abweist.
 - *Prüfgrad:* Compile, Prüfskripte. Die Nutzung im Spiel steht aus. Sie braucht einen gefallenen Begleiter und ein Horn.
 
+### A1020 · Upload 06.12.2026: zwei Spuren, Mitschnitt, Tabellen; Blockminderung je Kampf (06.12.2026)
+
+- *Sein Auftrag:* „Horn im vollen Loop umsetzen, dann Uploads vollständig auswerten, dann todo im vollen loop“.
+- *Umfang:*
+  - Spur RotationSolver.7z: neu sind die Sitzungen vom 06.12.2026, Builds 719df643c und 66f8c4843, 5 Läufe auf Brett 3.
+    Die Sitzungen bis 05.12. 19:57 lagen in der Auswertung A1011.
+  - Spur Trace_RSR_6.12.26: neu ist die Sitzung 06.12. 10:19–10:44, Build 46f6a67ea, 1 Lauf auf Brett 1. Die älteren
+    Sitzungen gleichen der Spur vom 29.11. (A989).
+  - ACT-Mitschnitt 06.12.2026: 5 Läufe, 33 Kämpfe auf Brett 3.
+  - 18 geänderte gelernte Tabellen gegen den Stand vom 05.12.
+  - Alle Vorhersagen über beide Spuren.
+- *Vorhersagen:*
+  - Bestanden in den neuen Builds: A1011 (Punkte je LP, Grund je Empfehlung), A1012 (Schadensgegenstand rettet den
+    Begleiter, Lernzeile mit Stopp), A1013 (Tausch netto), A1014 (Verkauf aus dem Vorrat), A1017 (Treffer gemessen,
+    Blockstärke gewogen).
+  - Offen: A1015 (kein Tausch mit mehreren Stücken kam vor).
+  - Gescheitert, wie in A1011 eingeordnet: `level-core-low`, `level-below-cap` (zu weit gefasst), `burstwatch-no-general-actions`
+    (Namensgleichheit), `bst-axe-waits-for-tp`, `bst-horn-waits-for-lock` (Bedingungen der Rotation), `harmful-cast-then-stopped`
+    (zu weit gefasst). Ins TODO: die zu weit gefassten Vorhersagen bereinigen.
+- *Messung Stufe 1 (A1017):*
+  - Der Blockanteil lag bei 23 bis 29 %. Das bestätigt die 28 % aus den Mitschnitten.
+  - Die Blockminderung stieg in Kampf 20 des Laufs ab 11:38 von 20 % auf 39 %, ohne getragene Blockstärke.
+  - Ursache: Der Vergleich lief über Kämpfe. Die vor dem Kampf gekaufte Mithril-Rüstung senkte jeden neuen Treffer, und
+    das alte Mittel ließ den Block stärker scheinen.
+  - Behoben: Verglichen wird nur noch mit Treffern derselben Aktion im selben Kampf (`_plainByAction` am Kampfende
+    geleert). Konzept 21 nachgezogen.
+- *Horn (C246):*
+  - Im Lauf ab 10:39 fiel der Raptor um 10:49:48 im Sirenen-Kampf (Kampf 19).
+  - Das erste Horn lag seit Kampf 18 im Inventar, und vor dem Endkampf lag noch Weg. Das Horn hätte ihn für den Endkampf
+    zurückgeholt; A1019 deckt das.
+  - Meine Aussage in A1018 und im Bericht, es sei kein Begleiter gefallen, beruhte nur auf der Spur des alten Builds; sie
+    hatte keine Zeile für einen Sturz.
+- *Stürze:* An diesem Tag fiel in 3 von 5 Läufen ein Begleiter, jeder im Sirenen-Kampf (Raptor, Schaudermilbe, Cu Sith).
+  Ins TODO.
+- *Punkte:* „crucible result“ lernt 0,238 Punkte je LP am Ende, linear über 5 Ergebnisse von 5056 bis 8772 LP (703 bis
+  1588 Punkte).
+- *Tabellen:* Die Lasten steigen mit den Läufen auf Brett 3 (Endkampf 110 auf 126 % deiner LP). Gelernt wurden drei
+  schädliche Casts, darunter „Wilder Angriff“ der Sirene. Alles plausibel.
+- *Abweisungen:* „refused by the game without a reason“ kam 26-mal je Kampf, nach 45 am 05.12. Bekannt seit A957.
+- *Leveln (Spur 46f6a67ea):* Ursache und Behebung in A1018.
+- *Vorhersage:* `crucible-block-cut-steady`: Ab zehn gemessenen Blöcken liegt die Blockminderung je (1 + Blockstärke)
+  zwischen 10 und 29 %. Widerlegt, wenn sie nach einem Ausrüstungswechsel wieder springt.
+- *Prüfgrad:* Spuren, Mitschnitt und Tabellen gelesen; Vorhersagen nach Regel geprüft; Compile und Prüfskripte für die
+  Behebung.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
@@ -30394,3 +30439,4 @@ geben den Stand vom 14.10.2026 wieder.
 | C243 | A1014 (06.12.2026), Konzept 21, „Plätze über das Brett“, 6: Option C verworfen, weil sie „Schutz und Erlös ohne gemeinsame Währung“ mische | Widerrufen in A1015: Angebot und gehaltenes Stück stehen auf derselben Skala (`OfferScale`); Marken sind nur die Bedingung des Kaufs. Umgesetzt als Tausch mehrere gegen eins. |
 | C244 | A1015 (06.12.2026), Konzept 21 (SWOT des Tauschs, Gegenthese aus A1013) und Bericht: Ausweichen als Beispiel eines Werts, den die Skala nicht zählt | Widerrufen in A1016: Die Skala zählt Ausweichen auf dem physischen Teil der Last (`GearFold.Add`, seit A570); gemessen wirkt es auf Auto-Angriffe, nicht auf Magie. |
 | C245 | Konzept 21, Schritt 3: „Nicht gezählt: Blockstärke (wie oft du blockst, ist unbekannt) … die Liste unterschätzt diese Stücke, sie überschätzt keines“ | Widerlegt in A1016: 28,2 % der Treffer auf ihn wurden geblockt (19 Mitschnitte). Seit dem Verkauf nach Skalenwert (A1009–A1015) kostet das Unterschätzen Schutz. |
+| C246 | A1018 (06.12.2026) und Bericht: „Im Lauf fiel kein Begleiter; es gab nichts wiederzubeleben“ (Lauf 06.12. ab 10:39) | Widerlegt in A1020: Der ACT-Mitschnitt zeigt den Raptor um 10:49:48 im Sirenen-Kampf gefallen, mit einem Horn im Inventar und Weg vor dem Endkampf. Die Spur des alten Builds hatte keine Zeile für einen Sturz. |

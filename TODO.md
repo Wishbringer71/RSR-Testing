@@ -38,6 +38,18 @@ im Laden für Marken oder Platz verkauft werden. *Ort:* `EventCover`, `EffectBas
 `OfferScale`, `GearFold`. *Nächster Schritt:* Stufe 2: Tötungen je Kampf sowie deine Krits und Kombos je Sekunde messen
 und in `EventCover` setzen. Stufe 3: Tempo und Ertrag. *Konzept:* 21, „Wirkungen außerhalb der Skala“.
 
+### Sirenen-Kampf fällt Begleiter · N
+*Wirkung:* Am 06.12.2026 fiel in 3 von 5 Läufen auf Brett 3 ein Begleiter im Sirenen-Kampf; er fehlt danach im Endkampf
+und kostet 250 Punkte. Am 05.12. waren es zwei von acht Stürzen. *Ort:* Begleiterschutz im Kampf (K9, Schadensgegenstand
+A1012), Hornwahl. *Nächster Schritt:* je Sturz im Mitschnitt die Treffer auf den Begleiter und die Mittel, die bereit
+waren, dann die Ursache im Loop. *Konzept:* 21.
+
+### Zu weit gefasste Vorhersagen scheitern dauerhaft · U
+*Wirkung:* Keine im Kampf; jede Auswertung meldet dieselben Fehlschläge (`level-core-low`, `level-below-cap`,
+`burstwatch-no-general-actions`, `bst-axe-waits-for-tp`, `bst-horn-waits-for-lock`, `harmful-cast-then-stopped`), und ein
+echter Fehlschlag fällt darunter weniger auf. *Ort:* `.github/scripts/audit/predictions/`. *Nächster Schritt:* je
+Vorhersage prüfen, ob sie noch etwas misst; die tragfähigen enger fassen (neue Fassung), die überholten entfernen.
+
 ## Offene Arbeit
 
 ### Release-Text seit 7.5.8.12+wsh2 leer · N

@@ -1619,8 +1619,9 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
   - *Messung (Effekt-Handler, jeder Treffer eines Gegners auf dich im Crucible):* sein Ausgang (Treffer, Block, Parade,
     ausgewichen), Angriffsart, Element (die obere Hälfte des zweiten Parameters, wie K1 sie liest), Betrag und Zeit im
     Kampf. Daraus, im Gebiet und über alle Bretter: der Blockanteil *b* unter den landenden Treffern; die Blockminderung
-    *k* je Punkt Blockstärke, aus geblocktem gegen ungeblockten Betrag derselben Aktion, geteilt durch 1 + getragene
-    Blockstärke [Schätzung: Form linear; die Messung je getragener Blockstärke prüft sie]; die Anteile der Elemente an
+    *k* je Punkt Blockstärke, aus geblocktem gegen ungeblockten Betrag derselben Aktion im selben Kampf, geteilt durch
+    1 + getragene Blockstärke (A1020: über Kämpfe verglichen, zählte eine neue Rüstung wie ein stärkerer Block – am
+    06.12.2026 stieg *k* nach dem Kauf der Mithril-Rüstung in einem Kampf von 20 % auf 39 %, ohne Blockstärke) [Schätzung: Form linear; die Messung je getragener Blockstärke prüft sie]; die Anteile der Elemente an
     deiner Last; und die Treffer des schwersten Kampfs in Folge, mit Ausgang und Element. Bis zur ersten Messung gilt
     *b* = 0,28 und *k* = 0,21 aus seinen 19 Mitschnitten (A1016).
   - *Bewertung:* über die Trefferfolge des schwersten Kampfs, als Erwartung je Treffer; der Anteil am verhinderten
