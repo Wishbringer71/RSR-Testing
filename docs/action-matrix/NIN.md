@@ -1,6 +1,6 @@
 # NIN — Abhängigkeitsmatrix
 
-Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-11-21; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
+Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-06; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
 
 - Basisrotation: `NinjaRotation`
 - Rotation: `RotationSolver/Rotations/Melee/Ninja/NIN_Reborn.cs`
@@ -8,7 +8,7 @@ Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-11-21; nic
 
 ## Nutzung
 
-direkt: 54 · nur gelesen: 1 · ungenutzt: 1 · über andere Aktion: 6
+direkt: 52 · nur gelesen: 1 · ungenutzt: 1 · über andere Aktion: 8
 
 | Stufe | Aktion | Id | Art | Nutzung |
 |---|---|---|---|---|
@@ -24,7 +24,7 @@ direkt: 54 · nur gelesen: 1 · ungenutzt: 1 · über andere Aktion: 6
 | Job | Assassinate (`AssassinatePvE`) | 2246 | Ability | direkt |
 | Job | Bhavacakra (`BhavacakraPvE`) | 7402 | Ability | direkt |
 | Job | Bunshin (`BunshinPvE`) | 16493 | Ability | direkt |
-| Job | Chi (`ChiPvE`) | 2261 | Ability | direkt |
+| Job | Chi (`ChiPvE`) | 2261 | Ability | über gleichnamige Aktion `ChiPvE_18806` |
 | Job | Chi (`ChiPvE_18806`) | 18806 | Ability | direkt |
 | Job | Death Blossom (`DeathBlossomPvE`) | 2254 | Weaponskill | direkt |
 | Job | Deathfrog Medium (`DeathfrogMediumPvE`) | 36959 | Ability | über Hellfrog Medium |
@@ -67,7 +67,7 @@ direkt: 54 · nur gelesen: 1 · ungenutzt: 1 · über andere Aktion: 6
 | Job | Spinning Edge (`SpinningEdgePvE`) | 2240 | Weaponskill | direkt |
 | Job | Suiton (`SuitonPvE`) | 2271 | Ability | direkt |
 | Job | Suiton (`SuitonPvE_18881`) | 18881 | Ability | direkt |
-| Job | Ten (`TenPvE`) | 2259 | Ability | direkt |
+| Job | Ten (`TenPvE`) | 2259 | Ability | über gleichnamige Aktion `TenPvE_18805` |
 | Job | Ten (`TenPvE_18805`) | 18805 | Ability | direkt |
 | Job | Ten Chi Jin (`TenChiJinPvE`) | 7403 | Ability | direkt |
 | Job | Tenri Jindo (`TenriJindoPvE`) | 36961 | Ability | direkt |
@@ -147,65 +147,31 @@ direkt: 54 · nur gelesen: 1 · ungenutzt: 1 · über andere Aktion: 6
 | Bhavacakra | Regel prüft | Bunshin |
 | Bhavacakra | Regel prüft | Mug |
 | Chi | ActionCheck liest | Chi |
-| Chi | Regel prüft | Huton |
-| Chi | Regel prüft | Hyoton |
-| Chi | Regel prüft | Katon |
 | Chi | ActionCheck liest | Chi |
 | Chi | Regel prüft | Doton |
 | Chi | Regel prüft | Goka Mekkyaku |
 | Chi | Regel prüft | Hyosho Ranryu |
 | Chi | Regel prüft | Raiton |
 | Chi | Regel prüft | Suiton |
-| Chi | Regel sperrt vorher | Trick Attack |
-| Death Blossom | Regel prüft | Chi |
-| Death Blossom | Regel prüft | Fuma Shuriken |
-| Death Blossom | Regel prüft | Fuma Shuriken |
-| Death Blossom | Regel prüft | Hakke Mujinsatsu |
-| Death Blossom | Regel prüft | Huton |
-| Death Blossom | Regel prüft | Hyosho Ranryu |
-| Death Blossom | Regel prüft | Jin |
-| Death Blossom | Regel prüft | Katon |
-| Death Blossom | Regel prüft | Kunai's Bane |
-| Death Blossom | Regel prüft | Meisui |
-| Death Blossom | Regel prüft | Raiton |
-| Death Blossom | Regel prüft | Suiton |
-| Death Blossom | Regel prüft | Ten |
-| Death Blossom | Regel prüft | Trick Attack |
 | Fuma Shuriken | Regel prüft | Fuma Shuriken |
-| Fuma Shuriken | Regel prüft | Death Blossom |
+| Fuma Shuriken | Regel prüft | Doton |
 | Fuma Shuriken | Regel prüft | Fuma Shuriken |
-| Goka Mekkyaku | Regel sperrt vorher | Trick Attack |
 | Gust Slash | ComboIds | Spinning Edge |
-| Hakke Mujinsatsu | Regel prüft | Chi |
 | Hakke Mujinsatsu | ComboIds | Death Blossom |
-| Hakke Mujinsatsu | Regel prüft | Death Blossom |
-| Hakke Mujinsatsu | Regel prüft | Hyosho Ranryu |
-| Hakke Mujinsatsu | Regel prüft | Katon |
-| Hakke Mujinsatsu | Regel prüft | Raiton |
-| Hakke Mujinsatsu | Regel prüft | Ten |
 | Hellfrog Medium | Regel prüft | Bhavacakra |
 | Hellfrog Medium | Regel prüft | Bunshin |
 | Hellfrog Medium | Regel prüft | Mug |
 | Hide | Regel prüft | Ten |
-| Hyosho Ranryu | Regel sperrt vorher | Trick Attack |
-| Jin | Regel prüft | Death Blossom |
-| Jin | Regel prüft | Doton |
-| Jin | Regel prüft | Hakke Mujinsatsu |
-| Jin | Regel prüft | Huton |
+| Jin | Regel sperrt vorher | Huton |
 | Jin | ActionCheck liest | Jin |
-| Jin | Regel prüft | Kunai's Bane |
-| Jin | Regel prüft | Meisui |
-| Jin | Regel prüft | Suiton |
-| Jin | Regel prüft | Ten Chi Jin |
+| Jin | Regel sperrt vorher | Suiton |
 | Jin | Regel prüft | Ten |
-| Jin | Regel prüft | Trick Attack |
 | Jin | Regel prüft | Doton |
 | Jin | Regel prüft | Huton |
 | Jin | Regel prüft | Hyosho Ranryu |
 | Jin | Regel prüft | Hyoton |
 | Jin | ActionCheck liest | Jin |
 | Jin | Regel prüft | Suiton |
-| Jin | Regel sperrt vorher | Trick Attack |
 | Kassatsu | Regel prüft | Chi |
 | Kassatsu | Regel prüft | Jin |
 | Kassatsu | Regel prüft | Ten |
@@ -213,17 +179,16 @@ direkt: 54 · nur gelesen: 1 · ungenutzt: 1 · über andere Aktion: 6
 | Meisui | Regel prüft | Ten Chi Jin |
 | Meisui | Regel prüft | Trick Attack |
 | Mug | Regel prüft | Dokumori |
+| Ten Chi Jin | Regel prüft | Meisui |
 | Ten Chi Jin | Regel prüft | Ten |
-| Ten | Regel prüft | Doton |
-| Ten | Regel prüft | Fuma Shuriken |
-| Ten | Regel prüft | Raiton |
-| Ten | Regel prüft | Suiton |
+| Ten | Regel sperrt vorher | Huton |
+| Ten | Regel sperrt vorher | Jin |
+| Ten | Regel sperrt vorher | Suiton |
 | Ten | ActionCheck liest | Ten |
 | Ten | Regel prüft | Goka Mekkyaku |
 | Ten | Regel prüft | Huton |
 | Ten | Regel prüft | Katon |
 | Ten | ActionCheck liest | Ten |
-| Ten | Regel sperrt vorher | Trick Attack |
 | Tenri Jindo | Regel prüft | Bunshin |
 | Tenri Jindo | Regel prüft | Mug |
 | Throwing Dagger | Regel prüft | Spinning Edge |

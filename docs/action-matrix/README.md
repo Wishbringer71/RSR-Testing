@@ -1,6 +1,6 @@
 # Abhängigkeitsmatrix je Job
 
-Erzeugt am 2026-11-27 von `.github/scripts/audit/generate_action_matrix.py`. Methode, Grenzen und Bewertung: `docs/rotation-flow/14-action-dependency-matrix.md`.
+Erzeugt am 2026-12-06 von `.github/scripts/audit/generate_action_matrix.py`. Methode, Grenzen und Bewertung: `docs/rotation-flow/14-action-dependency-matrix.md`.
 
 | Job | Aktionen | direkt | über andere Aktion | nur geprüft | nur gelesen | ungenutzt | unvollständig beschrieben | Wechselwirkungen | Verlängerungen | Selbsterhaltung |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -15,7 +15,7 @@ Erzeugt am 2026-11-27 von `.github/scripts/audit/generate_action_matrix.py`. Met
 | [GNB](GNB.md) | 46 | 44 | 0 | 0 | 1 | 1 | 13 | 0 | 0 | 0 |
 | [MCH](MCH.md) | 46 | 37 | 1 | 0 | 0 | 8 | 8 | 2 | 0 | 0 |
 | [MNK](MNK.md) | 48 | 46 | 1 | 0 | 1 | 0 | 10 | 0 | 0 | 0 |
-| [NIN](NIN.md) | 62 | 54 | 6 | 0 | 1 | 1 | 17 | 2 | 0 | 0 |
+| [NIN](NIN.md) | 62 | 52 | 8 | 0 | 1 | 1 | 17 | 2 | 0 | 0 |
 | [PCT](PCT.md) | 49 | 43 | 0 | 0 | 6 | 0 | 15 | 6 | 0 | 0 |
 | [PLD](PLD.md) | 47 | 43 | 3 | 0 | 0 | 1 | 15 | 1 | 0 | 0 |
 | [RDM](RDM.md) | 52 | 45 | 2 | 0 | 5 | 0 | 22 | 0 | 0 | 0 |

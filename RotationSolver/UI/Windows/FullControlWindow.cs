@@ -64,7 +64,7 @@ internal class FullControlWindow : FullCtrlWindow
 	private static readonly M3Segment[] AoeSegments =
 	[
 		new("Full", Tooltip: "Use all available AoE actions."),
-		new("Cleave", Tooltip: "Use only single-target AoE actions."),
+		new("Cleave", Tooltip: "Use only AoE actions that need just one target, such as cleaves."),
 		new("Off", Tooltip: "Do not use any AoE actions."),
 	];
 
