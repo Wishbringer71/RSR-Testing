@@ -358,6 +358,153 @@ public partial class BeastmasterRotation
 		return pool;
 	}
 
+	/// <summary>
+	/// A1015 (concept 21, "Plätze über das Brett", 6): the trade that buys <paramref name="offer"/> in a shop where its kind has
+	/// no slot free or <paramref name="tokens"/> do not pay it - the held pieces to sell: with the kind full the one of that
+	/// kind worth least, then for tokens those worth least per token, each weighed against what is left without those already
+	/// taken. Null when no trade is needed (a plain purchase), when the pieces that may go cannot pay it, or when the offer
+	/// against what is then held brings no more than the pieces sold together.
+	/// </summary>
+	private static (List<ushort> Drops, string Names, float Lost, float OfferWorth, int Proceeds, string Why)? TradeFor(ushort offer,
+		int price, int tokens, List<ushort> heldItems, List<CrucibleGear> owned, int itemSlots, int gearSlots, uint board)
+	{
+		var gear = CrucibleGearTable;
+		var isGear = gear.ContainsKey(offer);
+		var slotNeeded = isGear ? owned.Count >= gearSlots : heldItems.Count >= itemSlots;
+		if (!slotNeeded && price <= tokens)
+		{
+			return null;
+		}
+
+		var load = BoardLoad(owned, board, out var harms);
+		var items = CrucibleItems;
+		var lastShop = SpoilsAhead() is 0;
+		var armory = CrucibleBoard.BonusPoints(CrucibleBoard.ScoreBonus.WalkingArmory) > 0;
+		var hoarder = HoarderBonusAtStake;
+		var restGear = new List<CrucibleGear>(owned);
+		var restHeld = new List<ushort>(heldItems);
+		var drops = new List<ushort>();
+		var names = new List<string>();
+		var lost = 0f;
+		var proceeds = 0;
+
+		// The slot: the piece of the offer's kind worth least.
+		if (slotNeeded)
+		{
+			ushort least = 0;
+			var leastWorth = float.MaxValue;
+			foreach (var id in Sellable(isGear))
+			{
+				var worth = HeldWorth(id, restHeld, restGear, load);
+				if (worth < leastWorth)
+				{
+					least = id;
+					leastWorth = worth;
+				}
+			}
+
+			if (least == 0)
+			{
+				return null;
+			}
+
+			Take(least, isGear, leastWorth);
+		}
+
+		// The tokens: those worth least per token that may go for tokens alone.
+		while (tokens + proceeds < price)
+		{
+			ushort next = 0;
+			var nextGear = false;
+			var nextWorth = 0f;
+			var nextRate = float.MaxValue;
+			foreach (var kind in (ReadOnlySpan<bool>)[true, false])
+			{
+				if (kind ? armory : hoarder)
+				{
+					continue;
+				}
+
+				foreach (var id in Sellable(kind))
+				{
+					var pays = SellPriceOf(id);
+					if (pays <= 0)
+					{
+						continue;
+					}
+
+					var worth = HeldWorth(id, restHeld, restGear, load);
+					if (worth / pays < nextRate)
+					{
+						next = id;
+						nextGear = kind;
+						nextWorth = worth;
+						nextRate = worth / pays;
+					}
+				}
+			}
+
+			if (next == 0)
+			{
+				return null;
+			}
+
+			Take(next, nextGear, nextWorth);
+		}
+
+		var scale = OfferScale([(0, offer, 0)], restGear, load, restHeld, 0f);
+		return scale.Count > 0 && scale[0].Value > lost
+			? (drops, string.Join(", ", names), lost, scale[0].Value, proceeds, scale[0].Why)
+			: null;
+
+		// The held pieces of a kind that may be sold: no kept piece, no damage or buff item, in the last shop no piece that
+		// raises maximum HP.
+		List<ushort> Sellable(bool ofGear)
+		{
+			var ids = new List<ushort>();
+			if (ofGear)
+			{
+				foreach (var piece in restGear)
+				{
+					var id = GearIdOf(piece);
+					if (id != 0 && !KeptPiece(id, harms) && !(lastShop && piece.MaxHp > 0f))
+					{
+						ids.Add(id);
+					}
+				}
+			}
+			else
+			{
+				foreach (var id in restHeld)
+				{
+					if (items.TryGetValue(id, out var item) && item.Kind is not (CrucibleItemKind.Damage or CrucibleItemKind.Buff)
+						&& !KeptPiece(id, harms) && !ids.Contains(id))
+					{
+						ids.Add(id);
+					}
+				}
+			}
+
+			return ids;
+		}
+
+		void Take(ushort id, bool ofGear, float worth)
+		{
+			drops.Add(id);
+			names.Add(ClientItemName(id, EnglishItemName(id)));
+			lost += Math.Max(0f, worth);
+			proceeds += SellPriceOf(id);
+			if (ofGear && gear.TryGetValue(id, out var piece))
+			{
+				_ = restGear.Remove(piece);
+			}
+			else
+			{
+				_ = restHeld.Remove(id);
+			}
+		}
+	}
+
 	/// <summary>A1009: the tokens a shop gives for <paramref name="id"/> (`XBMItem` SellPrice, Lumina Unknown12).</summary>
 	private static int SellPriceOf(ushort id)
 	{

@@ -2633,8 +2633,35 @@ on a pack once a fight, all of them in the final fight (Crucible only)".
          steht; der Erlös solcher Stücke zählt dann auch nicht in die Marken der Wahl. „Buy“ hält an, bis die Verkäufe
          getan sind; danach wiegt der Laden neu.
          - *Optionen:* (0) belassen; (A) wie oben; (B) Suche über alle Verkaufs- und Kaufkombinationen; (C) auch Stücke
-           mit Wert mitwägen. A gewählt: B wächst kombinatorisch und bringt über A hinaus nur bei Stücken mit Wert, die
-           der Tausch eins gegen eins deckt; C mischt Schutz und Erlös ohne gemeinsame Währung.
+           mit Wert mitwägen. A gewählt, C folgt als Tausch mehrere gegen eins (A1015, unten); B wächst kombinatorisch.
+       - *Tausch mehrere gegen eins (A1015; sein Auftrag vom 06.12.2026: „auch die bewusste grenze im vollen loop lösen.
+         nur nicht ändern, wenn es weder bei sicherheit, bei geschwindigkeit oder punktestand keine weiteren
+         verbesserungen mehr gibt“):* Die Grenze „keine gemeinsame Währung aus Schutz und Erlös“ (A1014) war falsch
+         begründet: Angebot und gehaltenes Stück stehen auf derselben Skala (Anteil deiner LP über das restliche Brett,
+         samt Tempo, soweit es deine Last senkt, A830); Marken sind kein Wert, nur die Bedingung. Es gilt: Reichen die
+         Marken für ein Angebot nicht, oder ist kein Platz seiner Art frei, verkauft der Tausch so viele gehaltene Stücke,
+         wie Platz und Preis verlangen – bei vollem Platz das Stück der Art mit dem kleinsten Wert, dann für Marken die mit
+         dem kleinsten Wert je Marke –, jedes gewogen gegen den Rest ohne die schon gewählten. Er kauft nur, wenn das
+         Angebot gegen das danach Gehaltene mehr bringt als die verkauften Stücke zusammen; von allen Tauschen der mit dem
+         größten Gewinn je netto ausgegebener Marke, dann neu gewogen.
+         - *Verbesserung:* Sicherheit – zwei schwache Schutzteile für ein starkes, das erst ihr gemeinsamer Erlös bezahlt;
+           Tempo, soweit die Skala es zählt; Punkte bleiben geschützt (unten).
+         - *Nie verkauft:* geschützte Stücke, Schadens- und Stärkungsgegenstände, im letzten Laden ein Teil mit mehr
+           maximaler LP; nur für Marken keine Ausrüstung, solange Wettrüsten Punkte gibt, und kein Gegenstand, solange
+           Sammelleidenschaft auf dem Spiel steht.
+         - *SWOT:* Stärke: Sicherheit steigt, wo bisher nur ein Stück wich. Schwäche: mehr Verkäufe von Hand. Chance:
+           teure starke Teile werden erreichbar. Bedrohung: Der Wert eines Stücks, den die Skala nicht zählt
+           (Ausweichen, „not counted“), geht verloren; gemildert, weil die Empfehlung jedes verkaufte Stück mit Wert nennt.
+         - *Gegenthese:* Einzeln gewogen, unterschätzt die Summe den gemeinsamen Wert zweier Stücke, die zusammen wirken.
+           Widerlegt durch das Wiegen gegen den Rest ohne die schon gewählten: Das zweite trägt den Wert, den das erste
+           nicht mehr deckt. Zweite Gegenthese: Die Last des Bretts hängt an der gehaltenen Ausrüstung und wäre nach dem
+           Verkauf eine andere. Widerlegt am Code: `LoadOf` rechnet die gemessenen Kämpfe auf dich ohne Ausrüstung zurück;
+           der Verkauf ändert die Last nicht, nur was sie trägt.
+         - *Mit dem Vorrat (A1014):* Die Stücke des Vorrats stehen beim Tausch schon außerhalb des Gehaltenen; ein Tausch
+           kann deshalb in einen Platz kaufen, den erst ein Stück des Vorrats freigibt, und die Plätze, die Tausche belegen
+           oder freigeben, zählen beim Verkauf aus dem Vorrat mit, damit kein Kauf ohne Platz bleibt.
+         - *Falsifikation, ausgeliefert und nichts ändert sich?* Wenn kein Angebot mehr bringt als die Summe, tauscht er
+           nicht – richtig so. Messweg: „crucible shop: … sell A, B (+N tokens) first - they bring …“.
          - *SWOT von A:* Stärke: teure Angebote werden erreichbar (zwei Teile ohne Nutzen für einen Meisterschild), Plätze
            für mehrere Käufe frei. Schwäche: mehr Verkäufe von Hand. Chance: Der Erlös deckt die Heilung, die der Laden
            sonst nicht bezahlen konnte. Bedrohung: ein Stück, dessen Nutzen die Skala nicht zählt (Tempo jenseits der

@@ -749,72 +749,69 @@ public partial class BeastmasterRotation
 
 		// A1009: with no slot of its kind free, the offer that brings the most over the weakest piece held, per token, as the
 		// last pick - the piece goes for tokens first. A1013: paid with what that piece sells for, the gain per token spent net,
-		// and again against what is then held, while a trade gains.
+		// and again against what is then held, while a trade gains. A1015: as many pieces as the slot and the price ask, the
+		// offer bringing more than all of them together.
+		// A1015: what the trades did to the slots of each kind - a trade may buy into a slot a piece of the sale pool frees.
+		int tradeItems = 0, tradeGear = 0;
 		if (!keepSpending)
 		{
-			while (heldItems.Count >= itemSlots || owned.Count >= gearSlots)
+			var tradeTaken = new HashSet<int>();
+			while (true)
 			{
-				CrucibleShopPick? swap = null;
-				(ushort Drop, string DropName)? swapDrop = null;
-				var swapNet = 0;
+				(int Row, ushort Id, int Price, List<ushort> Drops, string Names, float Lost, float Worth, int Net, string Why)? best = null;
 				var bestGain = 0f;
 				foreach (var (row, id, price) in offers)
 				{
-					var isGear = gear.ContainsKey(id);
-					if (picks.Exists(pick => pick.Row == row) || (isGear ? owned.Count < gearSlots : heldItems.Count < itemSlots)
-						|| SwapFor(id, heldItems, owned, board) is not { } trade)
+					if (tradeTaken.Contains(row) || picks.Exists(pick => pick.Row == row)
+						|| TradeFor(id, price, budget - spent - keepTokens, heldItems, owned, itemSlots, gearSlots, board) is not { } trade)
 					{
 						continue;
 					}
 
-					var dropPays = SellPriceOf(trade.Drop);
-					var net = price - dropPays;
-					if (net > budget - spent - keepTokens)
-					{
-						continue;
-					}
-
-					var gain = (trade.OfferWorth - trade.DropWorth) / Math.Max(net, 1);
+					var net = price - trade.Proceeds;
+					var gain = (trade.OfferWorth - trade.Lost) / Math.Max(net, 1);
 					if (gain > bestGain)
 					{
 						bestGain = gain;
-						swapDrop = (trade.Drop, trade.DropName);
-						swapNet = net;
-						swap = new CrucibleShopPick(row, ClientItemName(id, EnglishItemName(id)), price, $"{trade.Why}; sell {trade.DropName} "
-							+ $"(+{dropPays} tokens) first - it brings {trade.DropWorth:P0} against {trade.OfferWorth:P0}");
+						best = (row, id, price, trade.Drops, trade.Names, trade.Lost, trade.OfferWorth, net, trade.Why);
 					}
 				}
 
-				if (swap is not { } chosen || swapDrop is not { } dropped)
+				if (best is not { } chosen)
 				{
 					break;
 				}
 
-				picks.Add(chosen);
-				spent += swapNet;
-				_shopSwaps.Add((chosen.Row, dropped.DropName));
-				if (gear.TryGetValue(dropped.Drop, out var gone))
+				_ = tradeTaken.Add(chosen.Row);
+				var paid = chosen.Price - chosen.Net;
+				picks.Add(new CrucibleShopPick(chosen.Row, ClientItemName(chosen.Id, EnglishItemName(chosen.Id)), chosen.Price,
+					$"{chosen.Why}; sell {chosen.Names} (+{paid} tokens) first - "
+					+ (chosen.Drops.Count > 1 ? "they bring" : "it brings") + $" {chosen.Lost:P0} against {chosen.Worth:P0}"));
+				spent += chosen.Net;
+				_shopSwaps.Add((chosen.Row, chosen.Names));
+				foreach (var drop in chosen.Drops)
 				{
-					_ = owned.Remove(gone);
+					if (gear.TryGetValue(drop, out var gone))
+					{
+						_ = owned.Remove(gone);
+						tradeGear--;
+					}
+					else
+					{
+						_ = heldItems.Remove(drop);
+						tradeItems--;
+					}
+				}
+
+				if (gear.TryGetValue(chosen.Id, out var piece))
+				{
+					owned.Add(piece);
+					tradeGear++;
 				}
 				else
 				{
-					_ = heldItems.Remove(dropped.Drop);
-				}
-
-				foreach (var (row, id, _) in offers)
-				{
-					if (row == chosen.Row)
-					{
-						if (gear.TryGetValue(id, out var piece))
-						{
-							owned.Add(piece);
-						}
-						else
-						{
-							heldItems.Add(id);
-						}
-					}
+					heldItems.Add(chosen.Id);
+					tradeItems++;
 				}
 			}
 		}
@@ -843,8 +840,8 @@ public partial class BeastmasterRotation
 				}
 			}
 
-			var itemsOver = itemsBase + itemPicks + poolItems - itemSlots;
-			var gearOver = gearBase + gearPicks + poolGear - gearSlots;
+			var itemsOver = itemsBase + itemPicks + tradeItems + poolItems - itemSlots;
+			var gearOver = gearBase + gearPicks + tradeGear + poolGear - gearSlots;
 			var sold = new bool[pool.Count];
 			for (var i = 0; i < pool.Count; i++)
 			{

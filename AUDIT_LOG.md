@@ -29799,6 +29799,57 @@ verhindert den zweiten.
   wenn ein Laden ein Angebot über den Marken liegen lässt, obwohl Stücke ohne Nutzen es bezahlen würden.
 - *Prüfgrad:* Code statisch, Compile, Prüfskripte. Die Wirkung im Laden steht aus.
 
+### A1015 · Crucible: Tausch mehrere gegen eins im Laden (06.12.2026)
+
+- *Sein Auftrag:* „auch die bewusste grenze im vollen loop lösen. nur nicht ändern, wenn es weder bei sicherheit, bei
+  geschwindigkeit oder punktestand keine weiteren verbesserungen mehr gibt. ändern des änderns willen ist nicht
+  notwendig“. Die Grenze aus A1014: Stücke mit Wert gingen nur eins gegen eins für ein besseres Angebot.
+- *Prämisse berichtigt (C243):* A1014 verwarf Option C, weil Schutz und Erlös keine gemeinsame Währung hätten. Falsch:
+  Angebot und gehaltenes Stück stehen auf derselben Skala (`OfferScale`, Anteil der LP über das restliche Brett samt
+  Tempo, A830); Marken sind nur die Bedingung des Kaufs.
+- *Verbesserung, die den Auftrag trägt:*
+  - Sicherheit: Ein starkes Schutzteil, das erst der gemeinsame Erlös zweier schwacher bezahlt, war vorher nie
+    erreichbar.
+  - Tempo: Es zählt nur, soweit die Skala es zählt.
+  - Punkte: Sie bleiben geschützt. Nur für Marken geht keine Ausrüstung, solange Wettrüsten zählt, und kein Gegenstand,
+    solange Sammelleidenschaft auf dem Spiel steht. Im letzten Laden geht kein Teil mit mehr maximaler LP.
+- *Optionen:* (0) belassen; (A) gieriger Tausch: Platz, dann Marken nach Wert je Marke, jedes Stück gegen den Rest ohne
+  die schon gewählten gewogen; (B) Suche über alle Teilmengen. Gewählt: A.
+  - Gegen B: B wächst mit 2^n bei bis zu zwanzig gehaltenen Stücken.
+  - A ist bei der Wahl nach Wert je Marke für die Marken nahe am Optimum, das Rucksackproblem ausgenommen
+    [Schätzung: selten, weil meist ein bis zwei Stücke den Preis decken].
+  - SWOT, Gegenthesen und Falsifikation stehen in Konzept 21, „Plätze über das Brett“, 6, „Tausch mehrere gegen eins“.
+- *Umsetzung:*
+  - `TradeFor` ersetzt im Laden die Tauschschleife aus A1013. `SwapFor` bleibt für Beute und Schatz, eins gegen eins
+    ohne Marken.
+  - Gekauft wird nur, wenn das Angebot gegen das danach Gehaltene mehr bringt als die verkauften Stücke zusammen.
+  - Je Durchgang wird der Tausch mit dem größten Gewinn je netto ausgegebener Marke angewandt, dann neu gewogen.
+  - Die Zeile nennt alle Stücke („they bring …“). „Buy“ hält an der Zeile, bis sie verkauft sind (`_shopSwaps`).
+- *Code-Prüfung (inline, hoch):*
+  - Befund, behoben: Die Platzbilanz des Vorrats zählte Tausche nicht. Ein Tausch, der in einen vom Vorrat
+    freigegebenen Platz kauft, hätte den Vorrat das Stück behalten lassen, und der Kauf wäre ohne Platz geblieben. Jetzt
+    zählen `tradeItems` und `tradeGear` mit.
+  - Ohne Befund geprüft:
+    - Die Schleife endet, weil jede Zeile höchstens einmal tauscht und die Markenschleife das Gehaltene verkleinert.
+    - Stücke ohne Verkaufspreis werden nicht für Marken gewählt.
+    - Die Marken der Wahl schließen den Erlös des Vorrats ein wie bei der Skala.
+    - Die Last des Bretts ändert der Verkauf nicht, weil `LoadOf` die gemessenen Kämpfe auf dich ohne Ausrüstung
+      zurückrechnet.
+- *Audit (Defektklassen):*
+  - Zustand ohne Rücksetzung: `_shopSwaps` wird je Wägung geleert.
+  - Gemischte Einheiten: Wert gegen Wert, Marken gegen Marken, Gewinn je Marke nur als Rangfolge.
+  - Früherer Zweig verdeckt späteren: Der Tausch läuft nach Wahl und Punkten; was diese schon kaufen, tauscht er nicht.
+  - Text widerspricht Code: Konzept 21 nachgezogen; die Vorhersage aus A1013 akzeptiert jetzt „they bring“.
+  - Keine weiteren Befunde.
+- *Keine Prüfrunde:* Die Änderung ist eine Empfehlung im Laden. Sie verkauft nur, wo die Sicherheitsskala danach höher
+  steht, und hält keinen Schutz im Kampf zurück.
+  - Gegenposition: Ein Stück, dessen Nutzen die Skala nicht zählt (Ausweichen), geht verloren.
+  - Gemildert, weil die Zeile jedes Stück mit seinem Wert nennt.
+- *Vorhersage:* `crucible-shop-trade-many`: Jede Tauschzeile mit mehreren Stücken endet mit „they bring X% against
+  Y%“. Widerlegt wäre A, wenn ein Laden ein stärkeres Schutzteil liegen lässt, das zwei schwächere zusammen bezahlen
+  würden.
+- *Prüfgrad:* Code statisch, Compile, Prüfskripte (69 Schritte grün). Die Wirkung im Laden steht aus.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
@@ -30196,3 +30247,4 @@ geben den Stand vom 14.10.2026 wieder.
 | C240 | Konzept 02 (4bcec2a82, 19.11.2026), B2a: „BossMods KI … folgt RSRs Seite schon (`FollowRSRDesiredPositional`)“; A948: Ursache der ausbleibenden Bewegung sei die Sperre „the target faces you“ | Widerlegt beziehungsweise unvollständig: Bis Upstream b515647b7 erreichte RSRs `DesiredPositionalChanged` BossModReborn nie (Feldinitialisierer überschrieb den IPC-Auslöser); BossMod kannte nur die Seite von seinem Start, und ihr Modul las sie statt der Strategie. Geprüft war nur, dass BossMod den Schalter hat, nicht dass der Wert ankommt (A985) |
 | C241 | A991 (29.11.2026), Konzept 23, G7: Nach einem gebrochenen Schlaf kein Schlaf mehr im ganzen Kampf, nach dem zweiten keiner mehr auf dem Stockwerk | Widerlegt (sein Einwand, 30.11.2026; A994): Ein gebrochener Schlaf belegt nur, dass die Gruppe diesen Gegner trifft; für andere Gegner und andere Kämpfe trug er nichts, die Sperre für das Stockwerk hatte keine Kausalität. Ersetzt durch Prüfung und Markierung je Gegner. |
 | C242 | A1002 (03.12.2026) und TODO: „Darin läuft die KI nur für Positionals und leert die Zielzonen des Moduls“ | Widerrufen in A1003: Sie ersetzt die Zonen nur im Nahkampf nahe der gewünschten Seite. Dass niemand zur Heilung geht, liegt daran, dass `NormalMovement` bei eingeschalteter KI aussetzt und die KI in diesem Modus nie zur Heilung geht. |
+| C243 | A1014 (06.12.2026), Konzept 21, „Plätze über das Brett“, 6: Option C verworfen, weil sie „Schutz und Erlös ohne gemeinsame Währung“ mische | Widerrufen in A1015: Angebot und gehaltenes Stück stehen auf derselben Skala (`OfferScale`); Marken sind nur die Bedingung des Kaufs. Umgesetzt als Tausch mehrere gegen eins. |
