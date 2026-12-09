@@ -30294,6 +30294,64 @@ verhindert den zweiten.
 - *Löschfall:* `claude/fixes-after-7.5.8.12` ist vollständig gemergt; das Löschen von Refs ist dieser Sitzung gesperrt.
 - *Prüfgrad:* Workflow-Läufe, Release und Anhang über die API gemessen; das Paket ist nicht im Spiel geladen.
 
+### A1030 · Upload 09.12.2026 (Spur 05.–07.12., zwei Mitschnitte) und neue Stände der Quellen (09.12.2026)
+
+- *Upload:* `7e57e5ac-RotationSolver.7z` (`DefenseTrace.log` 05.12. bis 07.12.2026, 57 Tabellen, `BestiaryTrace.log`) und
+  `fflogsarchive.7z` (ACT 06.12. 16:11 bis 21:27 und 07.12.). Neu gegenüber A1020 sind vier Sitzungen:
+  - 06.12. 14:50 und 16:03 (Build 4a940d099), 16:52 (c4ff7df95);
+  - 07.12. 18:12 bis 21:34 (c45e78fe5, Stand des Releases 7.5.8.16+wsh1).
+  - Gespielt: Weißmagier, Beschwörer, Dunkelritter, Beastmaster. Inhalte: Etappen von Jeuno und Windurst, Feste Dzemael,
+    Kloster von Orbonne, Euphoratron, Vanaspati, Pilgers Pfad 71–100, Schatzkarten-Dungeons, Arkadion, Omega,
+    Crucible Brett 3, offene Gebiete.
+- *Vorhersagen (`evaluate_predictions.py`):* 69 bestanden, 36 offen, 6 gescheitert. Unter den bestandenen:
+  `crucible-sale-confirmed` und `crucible-sale-prompt-matches` (A1027; RSR verkaufte am 07.12. das Grimoire der Reflexion
+  selbst, Rückfrage und Kontrolle wie vorgesehen) sowie die neu gefassten aus A1024. Die gescheiterten:
+  - `deep-dungeon-sleep-lands` (A992): echter Defekt. Schlummer landete zweimal (ACT 20:02:13,9 und 16,5), die Spur
+    erkannte keine Landung (TODO „Tiefe Gewölbe: RSR erkennt die Landung seines Schlafs nicht“).
+  - `own-speed-at-combat-start` (A872): Die Zeile fiel auf das Laden des Plugins mitten im Kampf. Erste Einordnung
+    „harmlos“; auf seine Frage neu geprüft: RSR zählt das Laden als Kampfbeginn (TODO „Plugin mitten im Kampf geladen“).
+  - `riches-weighed` (A829): keine Zeile, weil `TokensToKeep` nur bei getragenem Weg und nur bei geändertem Wert schreibt,
+    über Läufe hinweg (TODO „Talerregen-Zeile“).
+  - `exception-none` (A798): eine abgefangene `UnauthorizedAccessException` beim Speichern, mit Wiederholversuch. Die
+    Spur nennt weder Datei noch Ausgang (TODO „Speichern: Datei und Ausgang …“).
+  - `team-start-event` (A821): Den Start drückte RSR selbst („crucible start: pressed …“), die Vorhersage kennt nur den
+    Klick von Hand.
+  - `out-of-combat-sanctuary-hold` (A1010): Keine Heilung war in einem Sanktuarium nötig; die Vorhersage verlangt eines.
+  - Die letzten zwei und die drei davor stehen im TODO „Fünf Vorhersagen messen etwas anderes, als sie sollen“.
+- *Seine Frage (09.12.2026):* ob Fehlschläge ohne Folgen harmlos sind oder ein Indiz, dass etwas nicht wie geplant
+  arbeitet; vorausschauendes Planen löse Probleme, bevor sie entstehen. Geprüft je Fall: Drei der fünf als harmlos
+  eingeordneten zeigten eine Ursache mit möglicher Folge (Kampfbeginn beim Laden, verlorene Speicherung, ungeprüfte
+  Talerregen-Regel). Die zwei übrigen zeigen Vorhersagen, die ich nicht nachzog, als sich der Weg änderte (Start über RSR)
+  oder deren Lage zu weit gefasst war. Die Einordnung „harmlos“ ohne diese Prüfung war falsch (Widerruf C247).
+- *Tode deiner Figur (beide Mitschnitte, alle sechs):*
+  - Windurst, Alexander: drei Treffer von Verbannen IV zugleich (rund 280.000 gegen 197.953 LP), Mechanik.
+  - Feste Dzemael, Weißmagier auf Stufe synchronisiert: Der Tank fiel in 1,5 s von 76 % auf 0 (großer Zug), die erste
+    kritische Heilung kam 0,7 s vor seinem Tod; die Stufe hat keine sofortige Heilfähigkeit. Danach Spontaneität und
+    Wiederbeleben. Kein Heilfehler belegbar [Schätzung: ob ein früheres Regena half, zeigt der Mitschnitt nicht].
+  - Arkadion M4, Lindwurm: Tod ohne Treffer bei vollen LP, Mechanik (Sturz).
+  - Kloster von Orbonne: „Tödlicher Hieb“ eines Adds (25.151 gegen 20.596 LP) und „Schlag des Polarsterns“ (999.999),
+    Mechaniken.
+  - Pilgers Pfad 91–100: „Schwanzfetzer“ des Dahak (843.754), Mechanik.
+- *Abweisungen:* „refused by the game without a reason“ 2.777-mal in 269 Kämpfen (10,3 je Kampf). Bekannt seit A957.
+- *Stoppen gegnerischer Wirken:* 15 Stopps (Schlaf, Sanctus, Sanctga) auf gelernte und unterbrechbare Wirken.
+- *Tabellen (54, gegen den Upload vom 06.12.):* 23 geändert. `HarmfulEnemyCasts` +97 (90 Status auf ein Mitglied, 7
+  Stärkung eines Gegners), passend zu den vielen Inhalten. `AreaPotentialUnmitigated` +27, `HostileCastingAreaPotential`
+  +24/~21, Tankbuster +5/~7, Schlaf zwei neue immune Arten (Mimik).
+- *Crucible, 07.12., Brett 3:* Leveln nicht angeboten (keiner unter 16), gespielt als Safe win; die Kaderzeile nennt
+  trotzdem „goal Level“ (TODO). Laden: Verkauf durch RSR, fünf Käufe. Er verließ das Brett nach Kampf 16, ohne
+  Abrechnung.
+- *Quellen (`check_source_updates.py`):* 13 neue Stände, 31 aktuell, XelsCombatAI nicht erreichbar.
+  - Ohne Nutzen für RSR: ClientStructs (Strukturen, die RSR nicht liest), awgil/ffxiv_bossmod (neue Module, RSR nutzt
+    BossModReborn), Beiruta (= Upstream aed18130c, gemergt), lalalazy (Oberflächenbibliothek), Dalamud (ClientStructs
+    nachgezogen), ECommons (`Player.MaxLevel` jetzt `int`, RSR liest es als `int`; Nullbarkeit an `IsNullOrEmpty`),
+    RebornMaterial (Hold-Knopf, den RSR nicht nutzt), cactbot (Übersetzungen), DalamudPlugins (Zähler), XivAlexander
+    (Readme), KosHome (CI-Sicherheit), Splatoon (Skriptliste).
+  - Mit möglichem Nutzen: Daedalus a6d3148 (Flächen auf ungezogene Gegner, Fernkampf-GCD des Tanks), TODO „Daedalus: …“.
+- *Umfang:* 4 von 4 neuen Sitzungen auf Zeilenarten; 111 von 111 Vorhersagen beurteilt, 6 von 6 Fehlschlägen am Code
+  geprüft; 6 von 6 eigenen Toden in 2 von 2 Mitschnitten; 54 von 54 Tabellen verglichen; 13 von 13 neuen Quellständen
+  gelesen.
+- *Prüfgrad:* Spur, Mitschnitte, Tabellen und Code gelesen; nichts geändert außer TODO und Archiv.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
@@ -30695,3 +30753,4 @@ geben den Stand vom 14.10.2026 wieder.
 | C244 | A1015 (06.12.2026), Konzept 21 (SWOT des Tauschs, Gegenthese aus A1013) und Bericht: Ausweichen als Beispiel eines Werts, den die Skala nicht zählt | Widerrufen in A1016: Die Skala zählt Ausweichen auf dem physischen Teil der Last (`GearFold.Add`, seit A570); gemessen wirkt es auf Auto-Angriffe, nicht auf Magie. |
 | C245 | Konzept 21, Schritt 3: „Nicht gezählt: Blockstärke (wie oft du blockst, ist unbekannt) … die Liste unterschätzt diese Stücke, sie überschätzt keines“ | Widerlegt in A1016: 28,2 % der Treffer auf ihn wurden geblockt (19 Mitschnitte). Seit dem Verkauf nach Skalenwert (A1009–A1015) kostet das Unterschätzen Schutz. |
 | C246 | A1018 (06.12.2026) und Bericht: „Im Lauf fiel kein Begleiter; es gab nichts wiederzubeleben“ (Lauf 06.12. ab 10:39) | Widerlegt in A1020: Der ACT-Mitschnitt zeigt den Raptor um 10:49:48 im Sirenen-Kampf gefallen, mit einem Horn im Inventar und Weg vor dem Endkampf. Die Spur des alten Builds hatte keine Zeile für einen Sturz. |
+| C247 | Mein Zwischenstand am 09.12.2026: drei gescheiterte Vorhersagen „harmlos“ (Ausnahme beim Speichern, Kampfbeginn beim Laden des Plugins, fehlende Talerregen-Zeile) | Widerlegt in A1030 auf seine Frage: Jede zeigte eine Ursache mit möglicher Folge (verlorene Speicherung, Kampfzeit ab dem Laden, ungeprüfte Regel); im TODO |
