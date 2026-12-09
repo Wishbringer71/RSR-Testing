@@ -30274,6 +30274,26 @@ verhindert den zweiten.
   be2e210f7): zwei Commits an `repo.json` (Versionsverweise auf Argus und Charon), nichts für RSR; eingetragen.
   XelsCombatAI war nicht erreichbar. Release-Text um A1027 und A1028 ergänzt.
 
+### A1029 · Release 7.5.8.16+wsh1 und neuer Arbeits-Branch (09.12.2026)
+
+- *Auftrag:* „sync mit upstream, branch zu main, compile, release, neuer branch“ (09.12.2026).
+- *Umgebung:* neuer Container mit flachem Klon auf dem Sitzungs-Branch `claude/repo-privacy-settings-f06dqh` (351744d0a).
+  Volle Historie geholt, `upstream` neu als Remote eingetragen. Der Sitzungs-Branch war vollständig in `origin/main`, ohne
+  Remote: lokal gelöscht (`git branch -d`). Die Sitzung gibt diesen Namen als Arbeits-Branch vor; nach seiner Vorgabe
+  heißt der Branch `claude/fixes-after-<letztes Fork-Release>`.
+- *Upstream:* `upstream/main` steht bei aed18130c (7.5.8.16, 05.12.2026). `main` und der Arbeits-Branch enthalten ihn;
+  nichts zu mergen, nichts auszuwerten.
+- *Compile:* `cloud_build.sh` fehlerfrei, 70 Prüfschritte grün am Arbeits-Branch (c45e78fe5); `build.yaml` per
+  `workflow_dispatch` grün (Lauf 1391).
+- *Branch zu main:* PR #30 fertig gemeldet und gemergt (867f31cf2). Der Baum von `main` gleicht dem geprüften c45e78fe5.
+- *Release:* `publish.yaml` per `workflow_dispatch` mit 7.5.8.16+wsh1 grün (Lauf 20). Das Release zeigt auf 867f31cf2,
+  trägt `latest.zip` (3.926.463 Bytes, über die Release-API gemessen) und den Text seit 7.5.8.12+wsh2 (5.828 Zeichen).
+- *Neuer Branch:* `claude/fixes-after-7.5.8.16` von `main`. Der Release-Text steht jetzt nach Thema in
+  `fork-changes-in-play.md`. Die Bewegungspunkte stehen unter einem eigenen Unterabschnitt, weil die Liste davor nur mit
+  der Bewegungsprüfung von BossMod gilt. `fork-changes-since-last-release.md` beginnt neu bei 7.5.8.16+wsh1.
+- *Löschfall:* `claude/fixes-after-7.5.8.12` ist vollständig gemergt; das Löschen von Refs ist dieser Sitzung gesperrt.
+- *Prüfgrad:* Workflow-Läufe, Release und Anhang über die API gemessen; das Paket ist nicht im Spiel geladen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
