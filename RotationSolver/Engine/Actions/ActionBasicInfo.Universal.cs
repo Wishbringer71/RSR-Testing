@@ -188,7 +188,9 @@ public readonly partial struct ActionBasicInfo
 		return true;
 	}
 
-	private static readonly System.Collections.Concurrent.ConcurrentDictionary<uint, bool> _outOfCombatHealTraced = new();
+	// Keyed by the action and where it waits (A1034): a hold traced in the open world kept the one in a sanctuary out of the
+	// trace until the next fight, so a teleport into a city after a hold outside showed no sanctuary line.
+	private static readonly System.Collections.Concurrent.ConcurrentDictionary<(uint Id, bool Danger), bool> _outOfCombatHealTraced = new();
 
 	/// <summary>
 	/// Concept 07, "Heilung außerhalb des Kampfes" (A915, his rule of 19.11.2026; A1010, his report and his words of
@@ -222,7 +224,7 @@ public readonly partial struct ActionBasicInfo
 			return false;
 		}
 
-		if (_outOfCombatHealTraced.TryAdd(AdjustedID, true))
+		if (_outOfCombatHealTraced.TryAdd((AdjustedID, danger), true))
 		{
 			DefenseTrace.Line(danger
 				? $"out-of-combat heal held: {Name} waits for the fight - natural regeneration and a heal over time cover the "

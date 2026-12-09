@@ -37,6 +37,10 @@ internal static class OwnSpeed
 	private static bool _endPending;
 	private static float _gcdAtStart;
 
+	// A1033: at the frame the plugin loads, combat time is read before the rotation is, so a fight joined at load has no
+	// rotation to name its GCDs yet; the table follows on the first frame with one.
+	private static bool _gcdTablePending;
+
 	/// <summary>
 	/// The start of a fight: speeds, haste and meal, and the GCD table, as the part of the "combat started" line after the
 	/// ordinary GCD. Remembers when the meal ends.
@@ -47,6 +51,7 @@ internal static class OwnSpeed
 		_endPending = false;
 		_endsAt = DateTime.MaxValue;
 		_gcdAtStart = ordinaryGcd;
+		_gcdTablePending = false;
 		_watched.Clear();
 		Watch(SkillSpeedParam);
 		Watch(SpellSpeedParam);
@@ -69,6 +74,14 @@ internal static class OwnSpeed
 		if (!DataCenter.InCombat)
 		{
 			return;
+		}
+
+		if (_gcdTablePending && DataCenter.CurrentRotation != null)
+		{
+			_gcdTablePending = false;
+			var table = new StringBuilder($"combat GCDs {(now - _combatStart).TotalSeconds:F0} s into the fight, once a rotation loaded");
+			AppendGcdTable(table);
+			DefenseTrace.Line(table.ToString());
 		}
 
 		if (!_endPending && _endsAt == DateTime.MaxValue)
@@ -167,6 +180,8 @@ internal static class OwnSpeed
 		var actions = DataCenter.CurrentRotation?.AllBaseActions;
 		if (actions == null)
 		{
+			_gcdTablePending = true;
+			_ = text.Append("; GCD table follows once a rotation is loaded");
 			return;
 		}
 

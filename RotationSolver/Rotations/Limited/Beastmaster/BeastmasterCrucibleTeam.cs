@@ -1174,7 +1174,9 @@ public partial class BeastmasterRotation
 			named.Add(_teamRanks.TryGetValue(pet, out var rank) ? $"{pet} {rank}" : pet.ToString());
 		}
 
-		DefenseTrace.Line($"crucible team: goal {CrucibleGoalNow} - requested {string.Join(", ", named)}");
+		// A1031: the goal played on this board; a goal chosen and not offered here follows at the end.
+		DefenseTrace.Line($"crucible team: goal {CrucibleGoalPlayed} - requested {string.Join(", ", named)}"
+			+ (CrucibleGoalPlayed != CrucibleGoalNow ? $"; chosen {CrucibleGoalNow}, not offered on this board" : string.Empty));
 	}
 
 	// K7: one step of a requested change each time the team has taken the last one, at most one GCD after it; a joiner the

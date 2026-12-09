@@ -412,7 +412,11 @@ Merge-Logistik in Upstreams Dateien, und eine neue Fangstelle fällt wieder hera
 auch künftige. *Kosten:* ein Stapel je geworfener Ausnahme im Prozess (alle Plugins teilen ihn); Ausnahmen sind selten,
 eine je Bild wäre selbst ein Befund. *Sicherheit:* Der Melder fängt alles selbst ab und ruft sich nicht erneut auf (eine
 Ausnahme im Melder würde sonst wieder gemeldet). *Vorhersage* („exception-none", `predictions/2026-11-14.json`): In einer
-Sitzung mit Kampf steht keine Zeile „exception:"; steht eine, ist sie eine Ursache zum Beseitigen.
+Sitzung mit Kampf steht keine Zeile „exception:"; steht eine, ist sie eine Ursache zum Beseitigen. Ausgenommen ist eine
+Ursache außerhalb von RSR, die RSR an derselben Stelle selbst behandelt und deren Ausgang die Spur nennt: das verweigerte
+Verschieben beim Speichern, weil ein anderes Programm die eben geschriebene Datei hält (`WriteFile`, Konzept 13, Neuversuch).
+Ohne Ausnahme wäre sie nicht zu vermeiden: Jede Prüfung, ob die Datei gehalten wird, wirft selbst. Ihr Ausgang hat eine
+eigene Vorhersage („save-retry-ends“, A1034): Auf jeden Neuversuch folgt „written on attempt …“.
 
 *Klassen 2 bis 4 über alle Änderungen seit 03af7190f* (unabhängige Prüfung am Code, A795; Fremdquellen: ECommons
 3.2.1.26, Dalamud 15.0.3.9, FFXIVClientStructs 80cb4a7b, Werkzeugquellen):

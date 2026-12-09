@@ -142,7 +142,8 @@ public partial class CustomRotation
 		var at = TinctureClock.LaterBurstAt;
 		if (!float.IsNaN(at))
 		{
-			if (territory != 0 && (!_secondBurstAt.TryGetValue(territory, out var known) || at < known))
+			// A fight joined at load counts its bursts from the load: its second one is no time in this territory (A1033).
+			if (territory != 0 && !DataCenter.CombatStartUnknown && (!_secondBurstAt.TryGetValue(territory, out var known) || at < known))
 			{
 				_secondBurstAt[territory] = at;
 			}

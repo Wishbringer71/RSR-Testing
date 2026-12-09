@@ -30352,6 +30352,151 @@ verhindert den zweiten.
   gelesen.
 - *Prüfgrad:* Spur, Mitschnitte, Tabellen und Code gelesen; nichts geändert außer TODO und Archiv.
 
+### A1031 · Crucible: Talerregen-Zeile je Lauf mit Grund, Kaderzeile mit dem gespielten Ziel (09.12.2026)
+
+- *Anlass:* TODO „Talerregen-Zeile: Zustand je Lauf nicht zurückgesetzt, kein Grund bei ungetragenem Weg“ und „Kaderzeile
+  nennt „goal Level“, gespielt wird Safe win“ (Befunde aus A1030, Widerruf C247).
+- *Ursache, am Code:* `TokensToKeep` hielt in `_richesKeepTraced` nur den zuletzt geschriebenen Wert, nicht den Lauf; ein
+  zweiter Lauf mit demselben Wert schrieb nichts. Bei ungetragenem Weg und auf einem Brett ohne Talerregen kehrte die
+  Methode ohne Zeile zurück. Am 07.12. stand deshalb an keinem Laden eine Zeile, und ob die Regel lief, war nicht
+  prüfbar. `RequestCrucibleTeam` schrieb `CrucibleGoalNow` (das gewählte Ziel), nicht `CrucibleGoalPlayed`.
+- *Behebung:* Zustand `(Lauf, Zustand)`; die Zeile kommt im ersten Laden jedes Laufs und bei jeder Änderung, auch mit
+  den Gründen „Talerregen is not awarded on this board“ und „no tokens kept … you do not carry the way …“. Die
+  Kaderzeile nennt das gespielte Ziel und am Ende das gewählte, wenn es hier nicht angeboten ist. Konzept 21, Regel 2
+  („Spur (A1031)“) und Z1.
+- *Wirkung im Kampf:* keine; beide Zeilen entscheiden nichts. Sie machen prüfbar, ob die Talerregen-Regel im Laden lief
+  und mit welchem Ziel der Kader gewählt wurde.
+- *Vorhersage:* `riches-weighed` (neu gefasst, deckt jetzt alle vier Ausgänge) und `crucible-team-names-played-goal`
+  (`predictions/2026-12-09.json`): In einem Lauf mit Laden steht eine „crucible score: …Talerregen…“-Zeile; wo „Level is
+  not offered“ steht, endet die Kaderzeile mit „; chosen …, not offered on this board“.
+- *Prüfgrad:* Compile, Prüfskripte; Laufzeit offen (Vorhersagen).
+
+### A1032 · Tiefe Gewölbe: die Landung des eigenen Schlafs am Status (09.12.2026)
+
+- *Anlass:* TODO „Tiefe Gewölbe: RSR erkennt die Landung seines Schlafs nicht“; gescheiterte Vorhersage
+  `deep-dungeon-sleep-lands` (A992, A1030).
+- *Messung:* Pilgers Pfad 91, 07.12.2026, Build c45e78fe5, Weißmagier: Schlummer landete auf dem Wallfahrt-Yateveo um
+  20:02:13,9 und 16,5 (ACT) und brach nach 0,4 und 1,4 s. Die Spur schrieb in der Sitzung kein „sleep landed“ bei 16
+  Wahlen. Das zweite Schlummer begann 13,2, bevor das erste gelandet war. Welche Id die Landung erwartete, zeigt die Spur
+  nicht: RSR schrieb keinen Druck. Statisch nicht entscheidbar, weil die Erkennung an der einen Id des zuletzt gedrückten
+  Schlafs hing (`_pendingId`, `NoteAsleep`) – jeder zweite Druck, ein Schlaf aus dem Schutz gegen ein Wirken oder einer von
+  Hand blieb unerkannt.
+- *Behebung (die Klasse, nicht der eine Pfad):* `DeepDungeonCrowd.NoteOwnSleeps` erkennt jeden eigenen Schlaf an seinem
+  Status auf jedem Gegner, Bild für Bild (neu oder länger als im Bild davor, um eine Bildzeit geglättet); `IsPending` gilt
+  auch, solange der Spieler einen Schlaf auf den Gegner wirkt; jeder Druck schreibt „deep dungeon: sleep pressed on …“.
+  `NoteAsleep` und `_pendingSleepLeft` entfallen (einziger Aufrufer war die Landung an der Id). Konzept 23, „Die Landung am
+  Status selbst (A1032)“.
+- *Wirkung im Kampf:* Ein Gegner, dessen Schlaf brach, wird markiert (G7) und nicht sofort neu eingeschläfert; kein
+  zweiter Schlaf auf einen Gegner, auf den schon einer gewirkt wird (am 07.12. ein verlorener GCD).
+- *Gegenthese:* „Ein Schlaf eines Mitspielers zählt als eigener.“ Widerlegt am Code: `StatusTime(true, …)` liest nur
+  Status mit dem Spieler als Quelle.
+- *Vorhersage:* `deep-dungeon-sleep-landed` (`predictions/2026-12-09.json`): Auf „sleep pressed on“ folgt in der Sitzung
+  „sleep landed on“.
+- *Code-Review (09.12.2026, vor dem Commit):* Die erste Fassung leerte die Liste der eigenen Schlafe außerhalb des Kampfes
+  jedes Bild; ein Schlaf, der dort lag, wäre jedes Bild neu als „gelandet“ geschrieben worden. Behoben: Die Liste verliert
+  einen Gegner nur, wenn sein Schlaf vergeht (`NoteOwnSleeps`). Bleibt (gering): Ein Schlaf, der beim Laden des Plugins
+  schon liegt, wird im ersten Bild als gelandet geschrieben, ohne dass RSR ihn drückte – nur eine Spurzeile, keine
+  Wirkung im Kampf.
+- *Prüfgrad:* Compile, Prüfskripte; Laufzeit offen (Vorhersage).
+
+### A1033 · Ein Kampf, der vor dem Laden des Plugins begann (09.12.2026)
+
+- *Anlass:* TODO „Plugin mitten im Kampf geladen: die Kampfzeit beginnt beim Laden“; gescheiterte Vorhersage
+  `own-speed-at-combat-start` (A872, A1030); seine Frage nach Fehlschlägen ohne Folgen (C247).
+- *Messung:* 06.12.2026, 16:03:58: Die Spur beginnt, und RSR schreibt „combat started“ für einen Kampfstatus von 3 s beim
+  Betreten von Vanaspati. `ActionUpdater.UpdateCombatTime` setzt den Beginn an die erste Flanke in den Kampf, und das erste
+  Bild nach dem Laden ist eine. Ob Client oder Bibliotheken den wahren Beginn führen: gesucht in FFXIVClientStructs
+  0db4247b, Dalamud 2f9bd339 und ECommons d8bc8eb (je Stand 08.12.2026) nach Namen mit CombatStart, CombatTime,
+  CombatTimer, CombatElapsed, CombatDuration, CombatBegin, InCombatSince, BattleTime, BattleStart, EngageTime, PullTime;
+  kein Treffer, bei 115, 102 und 26 Dateien, die „combat“ führen (dieselbe Suche trifft RSRs `CombatTimeRaw`). Eine
+  erfolglose Namenssuche belegt kein Fehlen [Schätzung: die Instanzzeit wäre ein Ersatz, nur in Instanzen und nicht der
+  Zug].
+- *Leser, erhoben:* `CombatElapsedLess`/`CombatElapsedLessGCD` (Opener von Monk, Ninja, Schnitter, Krieger,
+  Dunkelritter, Weißmagier, Samurai, dazu die Churin- und Beiruta-Rotationen); direkte Vergleiche in `PCT_Reborn` (3),
+  `BLM_Reborn` (1), `MCH_Reborn` (1); `LastPullSeconds`/`LastPullTime` (Trank, Länge des letzten Zugs im Gebiet);
+  `TinctureClock` → `_secondBurstAt` (Trankplanung je Gebiet, behält das Minimum); `TankbusterForecast.NextOnPlayerIn`
+  (Abstand vom Beginn zum ersten Treffer); `IsEvenMinute` (nur RabbsBLM, fremd). Relative Zeiten (BurstClock,
+  GroupBurstWatch, Phantom) rechnen ab dem Laden in sich stimmig.
+- *Behebung:* `DataCenter.CombatStartUnknown` (gesetzt an der Flanke, wenn RSR das Bild davor nicht sah; endet mit dem
+  Kampf). `CombatElapsedLess` antwortet dann nein; die fünf direkten Vergleiche fragen `CombatElapsedLess`; die Länge
+  eines solchen Kampfs gilt nicht als letzter Zug im Gebiet (`LastPullTerritoryId` 0); sein zweiter Burst prägt nicht die
+  Trankplanung; der Tankbuster-Abstand lässt den Beginn aus. Spur: „combat joined at plugin load - …“, am Ende „combat
+  ended after at least … s“. Konzept 03, „Ein Kampf, der vor dem Laden begann“ (A1033).
+- *Zweiter Befund derselben Ursache:* Die Zeile vom 06.12. hatte keine GCD-Tabelle, weil `MajorUpdater` die Kampfzeit vor
+  der Rotation aktualisiert und im ersten Bild keine Rotation geladen ist. Daran scheiterte `own-speed-at-combat-start`.
+  `OwnSpeed` schreibt jetzt „GCD table follows once a rotation is loaded“ und im ersten Bild mit Rotation die Tabelle
+  nach.
+- *Wirkung im Kampf:* Nach einem Neuladen mitten im Bosskampf kein Opener (Perfect Balance, Bunshin, Trank des
+  Schwarzmagiers in den ersten Sekunden, Starry Muse erst nach dem „Opener“) an einer Stelle, an der der Burst längst lief;
+  der nächste Zug im Gebiet richtet seinen Trank nicht nach einer zu kurz gemessenen Länge.
+- *Falsifikation:* Kein Defekt – widerlegt am Code (Beginn = Laden). Option falsch – eine fremde Rotation, die `CombatTime`
+  direkt vergleicht, rechnet weiter ab dem Laden (Churin, Beiruta, Rabbs: ihr Stand). Ausgeliefert, nichts ändert sich –
+  möglich, weil das Laden mitten im Bosskampf selten ist; gemessen an der Spurzeile.
+- *Vorhersage:* `combat-joined-at-load`, `gcd-table-after-load` (neu) und `own-speed-at-combat-start` (neu gefasst),
+  `predictions/2026-12-09.json` und `2026-11-17.json`.
+- *Prüfgrad:* Compile, Prüfskripte; Laufzeit offen (Vorhersagen).
+
+### A1034 · Speichern mit Datei und Ausgang; drei Vorhersagen neu gefasst oder entfernt (09.12.2026)
+
+- *Anlass:* TODO „Speichern: Datei und Ausgang des Wiederholversuchs fehlen in der Spur“ und „Fünf Vorhersagen messen
+  etwas anderes, als sie sollen“ (A1030, C247); zwei der fünf neu gefasst in A1031 und A1033.
+- *Speichern, am Code:* `OtherConfiguration.WriteFile` versucht das Verschieben dreimal im Abstand von 1 s. Die Spur
+  zeigte am 07.12., 19:35:19, nur die Ausnahme (`ExceptionTrace`), ohne Datei und Ausgang. Jedes Speichern schreibt den
+  ganzen Stand aus dem Speicher (`PrepareWrite`, `Save` beim Entladen); verloren ist ein Stand also nur, wenn auch das
+  letzte Speichern dieser Tabelle in der Sitzung scheitert. *Behebung:* je Neuversuch „save: <Datei> - <Typ> on attempt
+  n of 3, retry in 1 s“, danach „save: <Datei> written on attempt n of 3“ oder „… NOT written … - kept in memory, written
+  with the next save of this store or at unload“. Nur der Dateiname: Der Pfad trägt den Windows-Benutzerordner. Konzept
+  13 (Tabelle der Speicherfehler), Konzept 24 („Ursachen, nicht nur Symptome“).
+- *Vorhersagen:*
+  - `exception-none` neu gefasst: ausgenommen nur die abgefangene `UnauthorizedAccessException`/`IOException` in
+    `WriteFile` – eine Ursache außerhalb von RSR, ohne Ausnahme nicht feststellbar (jede Prüfung, ob die Datei gehalten
+    wird, wirft selbst). Geprüft am Muster: Die Zeile vom 07.12. fällt heraus, eine `NullReferenceException` in
+    `ActionPenaltyWatch.Update` bleibt drin. Ihr Ausgang: neu `save-retry-ends` (auf einen Neuversuch folgt „written on
+    attempt …“).
+  - `team-start-event` (A821) entfernt: Sie erwartete den Start im Teamfenster; A824 fand ihn in der Brettwahl, und dort
+    drückt ihn RSR seit K7 selbst („crucible start: pressed …“). Kein Leser außer dem Auswerter; `board-start-event`
+    bleibt.
+  - `out-of-combat-sanctuary-hold` (A1010) entfernt: Ihre Lage, jede Sperre, unterscheidet nicht, ob in einer Ruhezone
+    eine Heilung anstand; am 07.12. stand in Limsa (Gebiet 128) keine Sperre, alle 239 Sperren lagen in Gebieten mit
+    Gegnern. Der Messweg bleibt von Hand: Spurzeile und Mitschnitt nach einem Jobwechsel in der Stadt (Konzept 07).
+- *Dabei gefunden (Zustand ohne Rücksetzung):* Die Zeile der Heilsperre stand je Aktion einmal zwischen zwei Kämpfen; nach
+  einer Sperre im offenen Gebiet fehlte die Zeile in der Stadt. Jetzt je Aktion und Ort (`(Id, danger)`). Wirkung im
+  Kampf keine; die Spur zeigt die Sperre in der Ruhezone wieder.
+- *Prüfgrad:* Compile, Prüfskripte, Muster gegen die Zeile vom 07.12.; Laufzeit offen (Vorhersagen).
+
+### A1035 · Daedalus-Ideen: freundliche Flächen mit Schaden und der Fernangriff des Tanks (09.12.2026)
+
+- *Anlass:* TODO „Daedalus: Flächen auf ungezogene Gegner und der Fernkampf-GCD des Tanks“ (A1030; Daedalus a6d3148,
+  08.12.2026, Werkzeugquelle, Feldnotizen aus Eureka Pyros, kein Beleg am Spiel).
+- *Flächen, am Code:* Flächen um dich mit Schaden stuft RSR seit A826/A832 als Angriff ein; die Zug-Sperre gilt für sie.
+  Offen war die freundliche Fläche an anderem Ort: Erdstern (7439; xivapi v2, 09.12.2026, wörtlich: Bodenziel, Radius 20,
+  Schaden „to all nearby enemies“, heilt die Gruppe). `PullsAround` nimmt freundliche Aktionen aus, `FindTargetAreaFriend`
+  prüfte keine Sperre. *Gebaut:* `ActionTargetInfo.PullsAt(spot)` für jede freundliche Fläche, deren Wirktext eine
+  Potenz und Gegner nennt; die Platzierung weicht auf den besten Punkt an einem Mitglied aus, der nicht zieht
+  (`GroundAreaCoveringMost`), und `BaseAction.CanUse` prüft jeden Pfad zuletzt („PullsNewEnemies“). Konzept 03, „Flächen, die
+  Gegner treffen, und Gegner, die noch nicht kämpfen“, Absatz „Eine Fläche, die an anderem Ort Schaden macht“. Verworfen: Einstufung als Angriff (A832, die Heilung fiele unter „AoE
+  usage: Off“); nur sperren ohne Ausweichen (wartet, wo ein anderer Punkt deckte).
+- *Fernangriff des Tanks, am Code:* `ProvokeGCD` setzte außer dem Blaumagier keine Rotation um; ein Gegner auf einem
+  Nicht-Tank bekam nur Provozieren, abgeklungen nichts. Spielblatt (xivapi v2, 09.12.2026): Shield Lob (24), Tomahawk
+  (46), Unmend (3624), Lightning Shot (16143) mit 20 y Reichweite und `PreservesCombo`. *Gebaut:*
+  `CustomRotation.TankRangedPickUp` (Rolle: nur Tank, nicht PvP, Provozieren kommt nicht in diesem GCD, Ziel der erste
+  Provozieren-Kandidat in Reichweite, der einen Nicht-Tank angreift); je Tank eine Zeile `ProvokeGCD` in der Teildatei
+  seiner Basis (`*Rotation.TankPickUp.cs`), damit auch Churin und Beiruta sie erben. Spur „tank ranged pick-up: …“ je
+  Gegner einmal, solange er Kandidat bleibt und die Frage nicht einen GCD ruhte. Konzept 03, „Ein Gegner auf einem Nicht-Tank, während Provozieren
+  abklingt“. Einschränkung: Der Fernangriff nimmt nur Ziele ab 3 y (`MeleeRangedAttack`); ein Gegner neben dem Tank
+  bleibt den Nahkampf-GCDs.
+- *Wirkung im Kampf:* Der Astrologe legt den Stern nicht mehr in ein ungezogenes Rudel; der Tank holt einen Gegner vom
+  Heiler, während Provozieren abklingt, für einen GCD von 150 Potenz statt eines Kombo-GCDs.
+- *Vorhersage:* `tank-pick-up-line` (`predictions/2026-12-09.json`): jede „tank ranged pick-up“-Zeile nennt Aktion, Gegner
+  und die Restzeit von Provozieren. Von Hand am Mitschnitt: Nach der Zeile wechselt der Gegner binnen zwei GCDs auf den
+  Tank (ACT Zeile 21 seiner Angriffe).
+- *Code-Review (09.12.2026, vor dem Commit):* (1) `PullsAt` hätte jede freundliche Fläche mit einer Potenz im Wirktext
+  erfasst, auch eine reine Heilung („cure potency“), und deren Platz verschoben. Behoben: Der Wirktext muss zudem Gegner
+  nennen („enemies“). (2) Die Spur „tank ranged pick-up“ setzte ihren Merker nur zurück, solange die Frage lief; ein
+  Gegner, der nach einer Pause erneut einen Nicht-Tank angriff, blieb ohne Zeile. Behoben: Ruht die Frage länger als einen
+  GCD, gilt der nächste Fall als neu. Beide Korrekturen ohne weitere Prüfrunde.
+- *Prüfgrad:* Spielblatt, Compile, Prüfskripte; Laufzeit offen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

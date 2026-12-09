@@ -31,6 +31,32 @@ internal static partial class DataCenter
 
 	internal static uint LastPullTerritoryId { get; set; }
 
+	// A1033 (concept 03, "Ein Kampf, der vor dem Laden begann"): RSR counts combat time from the first frame it sees
+	// combat. Loaded in the middle of a fight, that is the moment of loading, not the pull - so a rule asking "early in
+	// the fight" would take the middle of it for the opener. Set from the edge into combat to the edge out of it.
+	private static bool _combatFrameSeen;
+
+	/// <summary>
+	/// True through a fight that was already on at the first frame RSR counted combat time: its start is not known, and
+	/// the combat time counts from the plugin's load. <c>CombatElapsedLess</c> answers no while it holds.
+	/// </summary>
+	internal static bool CombatStartUnknown { get; private set; }
+
+	/// <summary>Called by <c>ActionUpdater</c> every frame it reads the combat state, after it did.</summary>
+	internal static void CombatFrame(bool starts, bool ends)
+	{
+		if (starts)
+		{
+			CombatStartUnknown = !_combatFrameSeen;
+		}
+		else if (ends)
+		{
+			CombatStartUnknown = false;
+		}
+
+		_combatFrameSeen = true;
+	}
+
 	/// <summary>
 	/// The party's first living tank, or null if there is none.
 	/// </summary>

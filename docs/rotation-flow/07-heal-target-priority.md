@@ -834,8 +834,11 @@ dem Pull (Pre-Regen im Countdown ist ein HoT und bleibt).
     keiner.
   - *Tragende Annahme:* Das Flag des Spiels deckt sich mit „kein Gegner greift an“. Belegt ist nur seine Bedeutung
     Ruhebonus, nicht sein Wert im Gold Saucer am 05.12.2026. Gilt es dort nicht, wirkt RSR dort wie im offenen Gebiet:
-    nur Regena. Messweg: die Spurzeile „… in a sanctuary no enemy attacks …“ nach einem Jobwechsel in der Stadt;
-    Vorhersage `out-of-combat-sanctuary-hold`.
+    nur Regena. Messweg: die Spurzeile „… in a sanctuary no enemy attacks …“ nach einem Jobwechsel in der Stadt, von Hand
+    gegen den Mitschnitt. Die Spur schreibt sie je Aktion und Ort einmal zwischen zwei Kämpfen; bis A1034 je Aktion, also
+    nach einer Sperre im offenen Gebiet nicht mehr in der Stadt. Eine maschinelle Vorhersage trägt das nicht: Die Spur
+    zeigt nicht, ob in der Stadt eine Heilung anstand (am 07.12.2026 in Limsa keine Sperre, die Vorhersage scheiterte nur
+    daran; entfernt in A1034).
   - *Ausgeliefert, und nichts ändert sich – warum?* Wenn eine Rotation an `BasicCheck` vorbei wirkt. Die Sperre sitzt
     dort zentral.
   - *Messweg:* Die Spur nennt dann „out-of-combat heal held: Refugium …“ und „… Göttlicher Segen …“ (Namen in der Sprache des Clients). Im Mitschnitt steht

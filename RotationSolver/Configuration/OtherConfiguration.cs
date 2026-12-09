@@ -1730,6 +1730,12 @@ internal sealed partial class OtherConfiguration
 				{
 					File.WriteAllText(tempPath, json);
 					File.Move(tempPath, path, true);
+					// A1034 (concept 24): the outcome of a retry, so the trace says whether the store reached its file.
+					if (i > 0)
+					{
+						DefenseTrace.Line($"save: {Path.GetFileName(path)} written on attempt {i + 1} of {retryCount}");
+					}
+
 					return true;
 				}
 				// Access denied on the move is mostly another program holding the file just written - on Windows a virus
@@ -1738,11 +1744,16 @@ internal sealed partial class OtherConfiguration
 				catch (Exception ex) when ((ex is IOException or UnauthorizedAccessException) && i < retryCount - 1)
 				{
 					PluginLog.Warning($"Failed to save the file to {path}. Retrying in 1s...: {ex.Message}");
+					// The file name only: the path holds the Windows user's folder.
+					DefenseTrace.Line($"save: {Path.GetFileName(path)} - {ex.GetType().Name} on attempt {i + 1} of {retryCount}, retry in 1 s");
 					Thread.Sleep(1000);
 				}
 				catch (Exception ex)
 				{
 					PluginLog.Warning($"Failed to save the file to {path}: {ex.Message}");
+					// What was learned stays in memory: the next save of this store, or the one at unload, writes all of it.
+					DefenseTrace.Line($"save: {Path.GetFileName(path)} NOT written on attempt {i + 1} of {retryCount} ({ex.GetType().Name}: "
+						+ $"{ex.Message}) - kept in memory, written with the next save of this store or at unload");
 					return false;
 				}
 				finally

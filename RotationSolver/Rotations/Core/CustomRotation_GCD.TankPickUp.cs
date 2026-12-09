@@ -1,0 +1,73 @@
+using ECommons.DalamudServices;
+using ECommons.ExcelServices;
+
+namespace RotationSolver.Rotations;
+
+public partial class CustomRotation
+{
+	// A1035: the enemy the last pick-up line named, and when the pick-up was last asked; cleared once the enemy is no longer to
+	// be provoked or the question paused for a GCD (Provoke's status flag off), so a later turn is traced again.
+	private static ulong _pickUpTraced;
+	private static DateTime _pickUpAskedAt = DateTime.MinValue;
+
+	// Kept as one delegate: CanUse runs every frame.
+	private static readonly Func<IBattleChara, bool> AttacksMemberNoTank = static enemy =>
+		Svc.Objects.SearchById(enemy.TargetObjectId) is IBattleChara victim && !victim.IsJobCategory(JobRole.Tank);
+
+	/// <summary>
+	/// Concept 03, "Ein Gegner auf einem Nicht-Tank, während Provozieren abklingt" (A1035): a tank's ranged attack on an enemy
+	/// that attacks a member who is no tank, while Provoke does not come back within this GCD. The tank's own
+	/// <c>ProvokeGCD</c> names its ranged attack; the target is the first provoke candidate in its reach that attacks such a
+	/// member - an enemy to be taken from a co-tank stays Provoke's. The ranged attacks keep the combo (sheet
+	/// <c>PreservesCombo</c>).
+	/// </summary>
+	protected bool TankRangedPickUp(IBaseAction ranged, out IAction? act)
+	{
+		act = null;
+		var now = DateTime.Now;
+		if (_pickUpTraced != 0 && (!IsProvokeCandidate(_pickUpTraced) || (now - _pickUpAskedAt).TotalSeconds > DataCenter.DefaultGCDTotal))
+		{
+			_pickUpTraced = 0;
+		}
+
+		_pickUpAskedAt = now;
+
+		if (DataCenter.Role != JobRole.Tank || DataCenter.IsPvP || DataCenter.ProvokeCandidates.Count == 0)
+		{
+			return false;
+		}
+
+		// Provoke, when it comes within this GCD, sets the enemy at the top of the enmity list by itself.
+		if (ProvokePvE.EnoughLevel && ProvokePvE.Cooldown.WillHaveOneCharge(DataCenter.DefaultGCDRemain))
+		{
+			return false;
+		}
+
+		if (!ranged.CanUse(out act, targetFilter: AttacksMemberNoTank))
+		{
+			return false;
+		}
+
+		if (ranged.Target.Target is { } enemy && enemy.GameObjectId != _pickUpTraced)
+		{
+			_pickUpTraced = enemy.GameObjectId;
+			DefenseTrace.Line($"tank ranged pick-up: {ranged.Name} on {enemy.Name.TextValue} - it attacks a member who is no tank, "
+				+ $"Provoke ready in {(ProvokePvE.EnoughLevel ? ProvokePvE.Cooldown.RecastTimeRemainOneCharge : 0f):F0} s");
+		}
+
+		return true;
+	}
+
+	private static bool IsProvokeCandidate(ulong id)
+	{
+		foreach (var candidate in DataCenter.ProvokeCandidates)
+		{
+			if (candidate.GameObjectId == id)
+			{
+				return true;
+			}
+		}
+
+		return false;
+	}
+}

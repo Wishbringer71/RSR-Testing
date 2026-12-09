@@ -621,8 +621,11 @@ internal static class TankbusterForecast
 					return float.PositiveInfinity;
 				}
 
-				// The start of the fight, on the same clock: the combat time is the plugin's own count of it.
-				var gap = SecondsSince(now - (long)(DataCenter.CombatTimeRaw * System.Diagnostics.Stopwatch.Frequency), _hitsOnPlayer[0]);
+				// The start of the fight, on the same clock: the combat time is the plugin's own count of it. A fight joined
+				// at load has no known start, and the gap to its first hit counts from the load: left out (A1033).
+				var gap = DataCenter.CombatStartUnknown
+					? float.PositiveInfinity
+					: SecondsSince(now - (long)(DataCenter.CombatTimeRaw * System.Diagnostics.Stopwatch.Frequency), _hitsOnPlayer[0]);
 				for (var i = 1; i < _hitsOnPlayer.Count; i++)
 				{
 					gap = Math.Min(gap, SecondsSince(_hitsOnPlayer[i - 1], _hitsOnPlayer[i]));

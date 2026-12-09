@@ -948,13 +948,24 @@
   },
   {
    "file": "RotationSolver/Rotations/Magical/Pictomancer/PCT_Reborn.cs",
-   "code": "if (CombatTime < 5 && !HasStarryMuse)",
+   "code": "if (CombatElapsedLess(5) && !HasStarryMuse)",
    "values": [
     "5"
    ],
    "status": "exception",
    "loop": "A462",
-   "reason": "Upstream's opener window, unchanged; the fork line adds only the Starry Muse guard. It is the same 5 s as upstream's Starry Muse hold from level 92 (adjustCombatTimeForOpener in AttackAbility), so both end the opener together; deriving this one alone (two GCDs) would part it from the hold, which stays upstream's. With the guard the window ends at the earlier of 5 s and Starry Muse (A462)."
+   "reason": "Upstream's opener window, unchanged; the fork line adds only the Starry Muse guard. It is the same 5 s as upstream's Starry Muse hold from level 92 (adjustCombatTimeForOpener in AttackAbility), so both end the opener together; deriving this one alone (two GCDs) would part it from the hold, which stays upstream's. With the guard the window ends at the earlier of 5 s and Starry Muse (A462). Asked through CombatElapsedLess since A1033, so a fight joined at plugin load has no opener."
+  },
+  {
+   "file": "RotationSolver/Rotations/Ranged/Machinist/MCH_Reborn.cs",
+   "code": "if (Battery == 60 && IsLastGCD(false, ExcavatorPvE) && CombatElapsedLess(15))",
+   "values": [
+    "60",
+    "15"
+   ],
+   "status": "exception",
+   "loop": "A1033",
+   "reason": "Upstream's opener branch (a1013370d), unchanged in its values; the fork changes only how the elapsed time is asked, so a fight joined at plugin load has no opener (A1033). 60 is the Battery of Air Anchor, Chain Saw and Excavator at 20 each, the three tool GCDs before the opener's Queen; 15 s bounds the branch to the opener, about six GCDs, after which the Battery steps below decide."
   },
   {
    "file": "RotationSolver/Rotations/Tank/Gunbreaker/GNB_Reborn.cs",

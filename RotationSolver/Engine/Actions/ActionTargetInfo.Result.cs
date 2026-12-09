@@ -682,6 +682,13 @@ public partial struct ActionTargetInfo
 		}
 
 		var placed = PlaceGroundAreaFriend(range, canAffects, player, targetOverride);
+		// A1035: a friendly area that also deals damage, whose usual spot would pull an enemy not fighting yet, goes to the
+		// spot at a member that covers the most without pulling - or waits.
+		if (placed is { Position: { } spotPlaced } && PullsAt(spotPlaced))
+		{
+			return GroundAreaCoveringMost(range, canAffects, player);
+		}
+
 		if (!Service.Config.GroundBeneficialCoverMost)
 		{
 			return placed;
@@ -711,7 +718,7 @@ public partial struct ActionTargetInfo
 
 			// Clamped into range, on the ground and in sight, as every other placement (A971): a spot the game would
 			// refuse is no spot.
-			if (!TryGetGroundPosition(member.Position, range, player, out var spot))
+			if (!TryGetGroundPosition(member.Position, range, player, out var spot) || PullsAt(spot))
 			{
 				continue;
 			}

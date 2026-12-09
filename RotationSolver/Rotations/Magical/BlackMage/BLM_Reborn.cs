@@ -256,7 +256,7 @@ public sealed class BLM_Reborn : BlackMageRotation
 		OpenerType == OpenerChoice.AltFlare
 		&& CanUseFlareStar
 		&& InCombat
-		&& CombatTime < OpenerWindowSeconds
+		&& CombatElapsedLess(OpenerWindowSeconds)
 		&& ManafontReady
 		&& AstralSoulStacks == 4
 		&& CurrentMp >= DespairMinCost

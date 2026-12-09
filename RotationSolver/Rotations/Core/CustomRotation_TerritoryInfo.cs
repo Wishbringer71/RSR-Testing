@@ -307,11 +307,13 @@ public partial class CustomRotation
 	/// <br>WARNING: Do Not make this method the main of your rotation.</br>
 	/// </summary>
 	/// <param name="time">time in second.</param>
-	/// <returns></returns>
+	/// <returns>False through a fight that was on before the plugin loaded: its start is not known, and its opener is past.</returns>
 	protected static bool CombatElapsedLess(float time)
 	{
 		CountingOfCombatTimeUsing++;
-		return CombatTime <= time;
+		// A1033 (concept 03, "Ein Kampf, der vor dem Laden begann"): counted from the load, the middle of the fight would
+		// pass for its start.
+		return !(InCombat && DataCenter.CombatStartUnknown) && CombatTime <= time;
 	}
 
 	/// <summary>

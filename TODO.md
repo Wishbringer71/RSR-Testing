@@ -30,53 +30,11 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 ## Defekte
 
-### Tiefe Gewölbe: RSR erkennt die Landung seines Schlafs nicht · N
-*Wirkung:* Pilgers Pfad, 07.12.2026, Weißmagier: Schlummer landete zweimal auf demselben Gegner (20:02:13,9 und 16,5, ACT)
-und brach nach 0,4 s und 1,4 s. Die Spur schrieb kein „sleep landed“, in der ganzen Sitzung nicht (16 Wahlen). Damit
-markiert die Selbstkontrolle (G7) nie einen Gegner, dessen Schlaf brach. Das zweite Schlummer begann, bevor das erste
-gelandet war, auf denselben Gegner; ein GCD ging verloren. *Ort:* `DeepDungeonCrowd.RecordPress`, `NoteAsleep`, `Update`,
-die Ziel-Id aus `BaseAction.Use`. *Nächster Schritt:* am Code und an der Spur messen, auf welche Id die Landung wartet
-und warum `IsPending` den Gegner nicht sperrte. *Konzept:* 23, „Selbstkontrolle des Schlafs“.
-
-### Plugin mitten im Kampf geladen: die Kampfzeit beginnt beim Laden · N
-*Wirkung:* 06.12.2026, 16:03:58: Die Spur begann mitten im Kampf, und RSR schrieb „combat started“. `UpdateCombatTime`
-setzt den Beginn beim ersten Bild mit Kampfstatus, also beim Laden. Opener, Burst-Fenster, Tränke und alles, was die
-Kampfzeit liest, rechnen für diesen Kampf mit einem Zug, der nicht stattfand. *Ort:* `ActionUpdater.UpdateCombatTime`,
-dazu jeder Leser von `CombatTime`. *Nächster Schritt:* alle Leser erheben und messen, ob das Spiel den Kampfbeginn
-liefert; sonst einen Kampf ohne bekannten Beginn kennzeichnen. *Konzept:* 03.
-
-### Talerregen-Zeile: Zustand je Lauf nicht zurückgesetzt, kein Grund bei ungetragenem Weg · N
-*Wirkung:* `TokensToKeep` schreibt seine Zeile nur bei geändertem Wert, über Läufe hinweg (`_richesKeepTraced`), und gar
-nicht, wenn du den Weg nicht trägst. Am 07.12. stand an keinem Laden eine. Ob die Regel lief, ist so nicht prüfbar.
-*Ort:* `BeastmasterCrucibleScore.TokensToKeep`. *Nächster Schritt:* je Lauf zurücksetzen, den Grund bei ungetragenem Weg
-nennen. *Konzept:* 21.
-
-### Kaderzeile nennt „goal Level“, gespielt wird Safe win · N
-*Wirkung:* 07.12.2026, 18:55: „Level is not offered … plays as SafeWin“, danach „crucible team: goal Level - requested …“
-mit Begleitern über der Grenze. Die Zeile nennt das gewählte, nicht das gespielte Ziel. *Ort:*
-`BeastmasterCrucibleTeam.RequestCrucibleTeam`. *Nächster Schritt:* das gespielte Ziel schreiben. *Konzept:* 21.
+Keine offen.
 
 ## Offene Arbeit
 
-### Speichern: Datei und Ausgang des Wiederholversuchs fehlen in der Spur · N
-*Wirkung:* 07.12.2026, 19:35:19: `UnauthorizedAccessException` beim Verschieben in `WriteFile`; RSR versucht es nach
-1 s erneut, höchstens dreimal. Welche Tabelle und ob es gelang, steht nirgends. Scheitern alle drei und folgt keine
-Speicherung mehr, ist das Gelernte dieser Sitzung verloren. *Ort:* `OtherConfiguration.WriteFile`. *Nächster Schritt:*
-Datei und Ausgang in die Spur, bei endgültigem Scheitern beim nächsten Anlass erneut schreiben. *Konzept:* 24.
-
-### Fünf Vorhersagen messen etwas anderes, als sie sollen · U
-*Wirkung:* keine im Kampf; sie scheiterten am 06./07.12., ohne dass ihr Gegenstand fehlte, und verdecken so echte
-Fehlschläge. `team-start-event` (Start über RSR schreibt eine andere Zeile), `riches-weighed` (nur bei getragenem Weg),
-`own-speed-at-combat-start` (Kampfbeginn beim Laden, siehe oben), `out-of-combat-sanctuary-hold` (verlangt ein
-Sanktuarium), `exception-none` (abgefangene Ausnahmen zählen). *Ort:* `.github/scripts/audit/predictions/`. *Nächster
-Schritt:* je Vorhersage neu fassen, sobald die zwei Defekte oben, die sie betreffen, nicht mehr offen sind. *Konzept:* `.claude/rules/archiv-todo.md`.
-
-### Daedalus: Flächen auf ungezogene Gegner und der Fernkampf-GCD des Tanks · N
-*Wirkung:* Daedalus a6d3148 (08.12.2026, Werkzeugquelle): Erdstern (20 Yalm) und Flächen ohne Gegnerzählung zogen in
-Eureka Pyros neue Gegner auf die Heiler; ein Gegner auf einem Heiler bekam nicht den Fernkampf-GCD des Tanks. *Ort:*
-„Don't pull new enemies with AoE“ (`NoNewHostiles`), Zielwahl der Tanks. *Nächster Schritt:* prüfen, ob RSRs Sperre
-abgelegte Flächen und Aktionen ohne Gegnerzählung erfasst, und ob ein Gegner auf einem Nicht-Tank vor Provozieren den
-Fernkampf-GCD bekommt. *Konzept:* 23, „Gegnerkontrolle“; 03 (Provozieren, Zielwahl).
+Keine offen.
 
 ## Technische Schuld
 

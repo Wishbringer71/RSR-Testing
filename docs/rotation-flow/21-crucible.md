@@ -1104,6 +1104,10 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
       gewollt, denn der Rest gilt nur, wenn der Weg nach den gemessenen Lasten getragen ist). Reichen die Marken mit dem Ertrag
       nicht bis 2.000 oder ist der Ertrag ungemessen und die Marken jetzt unter 2.000, steht der Bonus nicht auf dem Spiel,
       und der Laden kauft wie bisher. Gemessen wird in jeder Sitzung neu.
+      *Spur (A1031):* Die Zeile „crucible score: …Talerregen…“ steht im ersten Laden jedes Laufs und danach bei jeder Änderung;
+      bei ungetragenem Weg und auf einem Brett ohne den Bonus nennt sie den Grund. Bis A1030 schrieb sie nur bei geändertem
+      Wert über alle Läufe hinweg und bei ungetragenem Weg gar nicht; am 07.12.2026 stand an keinem Laden eine, und ob die
+      Regel lief, war nicht prüfbar.
     - *Optionen:* (0) Nullvariante: nichts ändern – Grimoires bleiben liegen, Talerregen fällt bei jedem Kauf. (1) Laden kauft
       keine Schutzgegenstände mehr – verwirft ihren Nutzen in Kämpfen, in denen dich Gegner angreifen (Entscheidung
       kappen). (2) Schutz bei jedem Treffer auf dich, sobald kein Bonus steht – verbraucht ihn im ersten leichten Kampf und
@@ -3450,7 +3454,7 @@ on a pack once a fight, all of them in the final fight (Crucible only)".
   *Anforderungen (seine Worte vom 14. und 15.11.2026 → prüfbares Kriterium → Stelle → Messweg):*
   | # | Seine Angabe | Kriterium | Stelle | Messweg |
   |---|---|---|---|---|
-  | Z1 | „einen von drei buttons auswählen, und begleiterauswahl basiert darauf" (Vorschlag) | drei Ziele im Kaderfenster | `CrucibleTeamWindow`, `CrucibleGoal` | Spur „crucible team: goal …" |
+  | Z1 | „einen von drei buttons auswählen, und begleiterauswahl basiert darauf" (Vorschlag) | drei Ziele im Kaderfenster | `CrucibleTeamWindow`, `CrucibleGoal` | Spur „crucible team: goal …": das gespielte Ziel; ist das gewählte hier nicht angeboten, nennt die Zeile es am Ende (A1031; bis dahin nannte sie das gewählte, am 07.12.2026 „Level“ bei gespieltem Safe win) |
   | Z2 | „beim leveln werden alle plätze mit begleitern unter dem levelcap aufgefüllt" | unter Level jeder Platz an einen Begleiter mit echtem Rang bis zum Cap (A822), solange es sie gibt | `LevelTeam` | Spur: Rang und „levels" je Begleiter |
   | Z3 | „wenn nicht genug … unter levelcap …, wird geprüft, ob das erfolgreiche bestehen des brettes gefährdet ist, dann mit den niedrigsten begleitern über cap auffüllen, bis keine gefährdung mehr" | fehlen Begleiter unter dem Cap, füllen die rangniedrigsten am oder über dem Cap nur, solange der Kader gefährdet ist | `LevelTeam`, `TeamEndangered` | Fensterhinweis „… at or above it against danger" |
   | Z4 | „die niedrigsten begleiter vorrang, ausser wichtige gründe … nur, wenn sonst das erfolgreiche bewältigen des brettes in frage gestellt ist"; „also die summe aller niedrigen begleiter" | einziger Grund gegen einen niedrigen ist die Gefährdung, gemessen am ganzen Kader | `TeamEndangered` | wie Z3 |

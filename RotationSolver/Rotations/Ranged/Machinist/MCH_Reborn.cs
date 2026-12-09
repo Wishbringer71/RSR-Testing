@@ -729,7 +729,7 @@ public sealed class MCH_Reborn : MachinistRotation
 		}
 
 		// Opener
-		if (Battery == 60 && IsLastGCD(false, ExcavatorPvE) && CombatTime < 15)
+		if (Battery == 60 && IsLastGCD(false, ExcavatorPvE) && CombatElapsedLess(15))
 		{
 			if (AutomatonQueenPvE.EnoughLevel && AutomatonQueenPvE.CanUse(out act, skipTTKCheck: !holdable))
 			{

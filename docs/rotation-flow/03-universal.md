@@ -1444,6 +1444,36 @@ dazu die Gruppe.
   Schwarzmagier wirkte dort Einzelzauber statt Flare und Foul. In den Tiefen Gewölben las sie den allgemeinen Schalter
   statt deren Optionen. Wie im allgemeinen Pfad zählt das Ziel selbst dabei nicht (A983).
 
+*Eine Fläche, die an anderem Ort Schaden macht (A1035):* Der Erdstern (Earthly Star, 7439; Spielblatt über xivapi v2,
+09.12.2026, wörtlich gelesen: Wirkradius 20 y, Bodenziel, „dealing unaspected damage with a potency of … to all nearby
+enemies. Also restores own HP and the HP of all nearby party members“) bleibt freundlich, weil er die Gruppe heilt und
+sein Schaden nicht mit „Deals“ beginnt; die Sperre oben prüfte ihn deshalb nicht. Er explodiert spätestens nach 20 s von
+selbst, auch ohne Sterndetonation. *Anlass:* Daedalus a6d3148 (08.12.2026, Werkzeugquelle, eine Notiz, kein Beleg am
+Spiel): Erdstern zog in Eureka Pyros neue Gegner auf die Heiler. Am Code bestätigt: `PullsAround` nimmt jede freundliche
+Aktion aus, und das Legen einer freundlichen Bodenfläche (`FindTargetAreaFriend`) fragt keine Sperre.
+*Was gilt:* Jede freundliche Fläche, deren Wirktext eine Potenz nennt (`ActionTooltip.TryStatedPotency`) und Gegner
+(„enemies“) – eine reine Heilung mit Heilpotenz zählt so nicht –, geht
+nicht los, solange ihr Wirkgebiet um den gewählten Punkt einen Gegner einschließt, der noch nicht kämpft und den die
+Sperre schützt (`DataCenter.PullsIfHit`, als Heilung mit Schaden: in den Tiefen Gewölben deren Option für Heilungen).
+Zieht der übliche Punkt (`PlaceGroundAreaFriend`), nimmt RSR unter den Punkten an Gruppenmitgliedern
+(`GroundAreaCoveringMost`) den, der die meisten deckt und keinen zieht; gibt es keinen, wartet die Fläche. Zuletzt prüft
+`BaseAction.CanUse` den gewählten Punkt für jeden Pfad (auch „nur auf dich“ und den Punkt am Tank) – für jeden Job und
+jede Rotation.
+*Optionen:* (0) Nullvariante: Der Stern zieht weiter. (a) Wie oben die Einstufung als Angriff: Dann gälte „AoE usage:
+Off" für eine Heilung, und der Stern läge auf einem Gegner statt bei der Gruppe – verworfen wie die Sterndetonation in A832.
+(b) Dieselbe Sperre am gewählten Punkt: Der Stern wartet, auch wo ein anderer Punkt die Gruppe ebenso deckte. (c) Gewählt:
+(b), und vorher unter den Punkten, die RSR ohnehin prüft, einer, der deckt und nicht zieht – kein zweites Verfahren, nur
+eine Bedingung mehr in der bestehenden Suche.
+*Abwägung im Kampf:* Mit (c) liegt der Stern im Rudelzug dort, wo die Gruppe steht und kein ungezogener Gegner in 20 y
+ist, etwa beim Heiler statt am Tank vor dem nächsten Rudel; nur wo jeder Punkt zieht, wartet er, und die Heilung trägt
+dann der Rest des Heilers. Ein gezogenes Rudel,
+das auf dem Heiler landet, kostet mehr als ein späterer Stern (Sicherheit vor Schaden). Mit dem Schalter aus gilt die Sperre
+nicht, wie für jede Fläche.
+*Gegenthesen:* (1) „Ein Gegner wandert nach dem Legen in den Kreis.“ Nicht abwendbar: Der Stern explodiert spätestens nach
+20 s von selbst; RSR prüft beim Legen. Preis wie bei jeder Fläche mit Wirkzeit. (2) „Die Sterndetonation zieht.“ Sie
+löst nur früher aus, was ohnehin explodiert; eine Prüfung dort verschöbe die Explosion höchstens bis zum Ablauf.
+(3) Ausgeliefert, und nichts ändert sich: wenn der Wirktext keine Potenz nennt; der Erdstern nennt zwei (205, 310).
+
 *„Previously engaged" heißt: schon im Kampf mit dir oder der Gruppe (A976).* Der Text der Einstellung bindet: „Previously
 engaged targets (Non-Tanks)“ und in der Gruppe ebenso „All targets when solo …, or previously engaged“. RSR las ihn als „hat
 gerade ein Ziel“ (`TargetObject`). Ein Gegner, der auf sich selbst wirkt, hat keines, auch wenn die Gruppe ihn längst
@@ -1814,6 +1844,37 @@ hat ein Ziel und bleibt Kandidat; daran ändert sich nichts.
 *Gegenthese 3 (ausgeliefert, und nichts ändert sich):* In der Gruppe schloss die Zielart ungezogene Gegner schon aus,
 und meist zaubert nur einer. Dann ändert sich nichts; es ändert sich, sobald mehrere zaubern oder einer außer Reichweite
 vorn steht – in Rudeln mit mehreren Magiern, in der offenen Welt und in Kreszentia mit vielen Gegnern im Umkreis.
+
+## Ein Gegner auf einem Nicht-Tank, während Provozieren abklingt
+
+*Was gilt (A1035):* Greift ein Gegner ein Mitglied an, das kein Tank ist, und steht er unter den Provozieren-Zielen
+(`DataCenter.ProvokeCandidates`, wie oben), während Provozieren in diesem GCD nicht bereit wird, nimmt der Tank ihn mit
+seinem Fernangriff: Shield Lob (Paladin), Tomahawk (Krieger), Unmend (Dunkelritter), Lightning Shot (Revolverheld).
+Ein Gegner, den RSR einem Co-Tank abnehmen soll (`TakesEnemyFromCoTank`), bleibt Provozieren vorbehalten. Wie jeder Fernangriff
+nimmt er nur Ziele ab 3 y (`MeleeRangedAttack`); ein Gegner neben dem Tank bleibt seinen Nahkampf-GCDs. Die Bedingung
+sitzt einmal für die Rolle (`CustomRotation.TankRangedPickUp`); jeder Tank nennt nur seinen Fernangriff
+(`ProvokeGCD`).
+*Spieldaten (xivapi v2, 09.12.2026, wörtlich gelesen):* alle vier Waffenfertigkeit oder Zauber mit 20 y Reichweite und
+`PreservesCombo` (die Kombo bricht nicht); Tomahawk: „Delivers a ranged attack with a potency of 150. Additional Effect:
+Increased enmity“.
+*Anlass:* Daedalus a6d3148 (08.12.2026, Werkzeugquelle, eine Notiz): ein Gegner auf einem Heiler bekam nicht den
+Fernangriff des Tanks. Am Code bestätigt: `ProvokeGCD` setzt außer dem Blaumagier keine Rotation um; der Fernangriff stand
+nur am Ende der GCD-Folge, ohne Ziel aus der Provozieren-Liste.
+*Optionen:* (0) Nullvariante: Bis Provozieren zurück ist (bis 30 s), schlägt der Gegner den Heiler, außer er fällt.
+(a) Gewählt. (b) Auch bei bereitem Provozieren: ein GCD Schaden weniger für eine Feindschaft, die Provozieren allein
+schon an die Spitze setzt. (c) Den Gegner nur als Ziel der normalen GCD-Folge vorziehen: Nahkampf-GCDs erreichen ihn
+auf 20 y nicht, und der Tank müsste das Rudel verlassen.
+*Abwägung im Kampf:* Ein Rudel im Dungeon, einer der Gegner wendet sich dem Heiler zu, Provozieren lief vor 10 s auf
+einen anderen. Mit (a) trifft ihn im nächsten GCD der Fernangriff mit erhöhter Feindschaft, und die Kombo läuft danach
+weiter. Preis: ein GCD von 150 Potenz statt eines Kombo-GCDs, je Gegner einmal, solange er den Nicht-Tank angreift
+[Schätzung: rund 150 bis 300 Potenz je Fall]. Sicherheit vor Schaden: Der Heiler nimmt die Schläge eines Gegners bis
+30 s lang, in der Wahrscheinlichkeit, dass er angegriffen wird – die misst die Liste selbst.
+*Gegenthesen:* (1) „Ein Treffer holt den Gegner nicht zurück.“ Unbelegt in Zahlen; die Feindschaft eines Tanks in Haltung
+ist höher als die der Heilung, und der Fernangriff kommt jeden GCD wieder, solange der Gegner auf dem Nicht-Tank steht.
+Die Spur zeigt, ob er wechselt („tank ranged pick-up: …“, dann kein weiterer für ihn, bis er nicht mehr zu provozieren
+ist oder die Frage einen GCD lang ruhte). (2) „Der Tank verliert sein
+Rudel.“ Nein: Der Fernangriff bewegt ihn nicht, und die Kombo bleibt. (3) Ausgeliefert, und nichts ändert sich: wenn
+„Provoke“ in den Statusflaggen aus ist (`AutoStatus.Provoke`); dann gilt auch Provozieren nicht.
 
 ## Sichtlinie: das Urteil des Spiels zuerst
 
@@ -2530,6 +2591,43 @@ GCD-Tabelle der Spur macht ihn messbar.
 - *Abgrenzung:* Gegnerische Wirkzeiten kommen aus dem Blatt oder der Wirkleiste des Gegners und hängen nicht an der eigenen
   Geschwindigkeit. Upstreams `RPR_Reborn` rechnet für Sacrificium einen GCD als 2,5 s; bei der Schnelligkeit des Schnitters
   ist der Unterschied unter 0,1 s, ohne Wirkung im Kampf.
+
+## Ein Kampf, der vor dem Laden begann
+
+- *Befund:* RSR setzt den Kampfbeginn beim ersten Bild mit Kampfstatus (`ActionUpdater.UpdateCombatTime`). Lädt das
+  Plugin mitten in einem Kampf – ein Update, ein Neuladen –, ist das der Moment des Ladens. Jede Regel, die nach der
+  Kampfzeit fragt, hält ihn dann für den Zug. Am 06.12.2026 um 16:03:58 schrieb RSR „combat started“ beim Laden in
+  Vanaspati, für einen Kampfstatus von 3 s beim Betreten. Den laufenden Bosskampf zeigt sein Upload nicht; die Gefahr
+  besteht trotzdem, weil die Regeln es nicht unterscheiden.
+- *Wer davon liest:* `CombatElapsedLess` und `CombatElapsedLessGCD` in den Rotationen (Opener: Perfect Balance unter 3 s
+  beim Monk, Bunshin ab 5 s beim Ninja, Arcane Circle beim Schnitter, die ersten GCDs bei Krieger, Dunkelritter,
+  Weißmagier, Samurai); direkte Vergleiche mit `CombatTime` bei Piktomant, Schwarzmagier (auch der Trank in den ersten
+  Sekunden) und Maschinist; die Minutenlogik (`IsEvenMinute`, nur eine fremde Rotation).
+- *Optionen:* (0) belassen. (A) Ein Kampf, der beim Laden schon lief, hat einen unbekannten Beginn: Keine Frage nach
+  „früh im Kampf“ ist dann wahr, die Kampfzeit zählt ab dem Laden. (B) Den Beginn schätzen, etwa aus der Zeit der Instanz
+  – nur in Instanzen, und dort liegt der Zug nicht am Beginn der Instanz. (C) Die Kampfzeit auf einen festen großen Wert
+  setzen – ein Wert ohne Herleitung.
+- *Wahl:* A. Kein Opener in einem Kampf, dessen Zug RSR nicht sah; alles, was erst nach dem Opener gilt, gilt sofort.
+  *SWOT:* Stärke: kein Opener mitten im Kampf, kein Trank „zum Zug“. Schwäche: Ein Burst, den eine Rotation nach der
+  Kampfzeit taktet, liegt in diesem einen Kampf nicht am Zug ausgerichtet; das tat er beim Laden auch vorher nicht.
+  Bedrohung: Fällt der Kampfstatus beim Laden nur kurz an (Vanaspati), endet der Kampf nach 3 s, und der nächste Zug
+  ist wieder ein bekannter.
+- *Umsetzung:* `DataCenter.CombatStartUnknown` wird beim ersten Bild nach dem Laden gesetzt, wenn schon Kampf herrscht, und
+  endet mit dem Kampf. `CombatElapsedLess` antwortet dann „nein“; die direkten Vergleiche in `PCT_Reborn`, `BLM_Reborn`
+  und `MCH_Reborn` fragen `CombatElapsedLess`. Drei Leser rechnen mit dem Abstand zum Beginn und lassen ihn in diesem
+  Kampf aus: Die Länge des Kampfs gilt dem nächsten Zug im Gebiet nicht als „letzter Zug“ (`LastPullTime` 0, wie ohne
+  Zug), der zweite Burst dieses Kampfs prägt nicht die Trankplanung des Gebiets, und die Tankbuster-Abstände zählen den
+  Abstand vom Beginn zum ersten Treffer nicht mit (ein einzelner Treffer sagt dann keinen nächsten vorher, wie ohne
+  Treffer). Die Spur schreibt „combat joined at plugin load - its start is not known, …“ und am Ende „combat ended after
+  at least … s“. `IsEvenMinute` und die Minutenzählung bleiben ab dem Laden; ihr einziger Leser ist eine fremde
+  Rotation.
+- *Die Kampfbeginn-Zeile beim Laden:* Im ersten Bild liest RSR die Kampfzeit vor der Rotation (`MajorUpdater`), also gibt es
+  noch keine Rotation, deren GCDs die Zeile „combat started“ nennen könnte (06.12.2026, 16:03:58: die Zeile ohne
+  „GCDs recast/cast“). Sie sagt dann „GCD table follows once a rotation is loaded“, und das erste Bild mit Rotation schreibt
+  „combat GCDs … s into the fight, once a rotation loaded; GCDs recast/cast …“ (`OwnSpeed`).
+- *Falsifikation:* Kein Defekt? Widerlegt am Code: Der Beginn ist der Moment des Ladens. Option falsch? Eine fremde
+  Rotation, die `CombatTime` direkt vergleicht, rechnet weiter ab dem Laden; das bleibt ihr Stand. Ausgeliefert, und
+  nichts ändert sich? Möglich, weil das Laden mitten im Bosskampf selten ist; gemessen an der Spurzeile.
 
 ## Dynamische Rotation: geht eine Aktion nicht, kommt eine Alternative
 

@@ -255,6 +255,13 @@ public partial class BaseAction : IBaseAction
 			return ActionTracer.Reject(this, "NoTarget");
 		}
 
+		// A1035 (concept 03, "Flächen, die Gegner treffen, und Gegner, die noch nicht kämpfen"): every path of a friendly area that deals
+		// damage - only on yourself, at the tank, the usual spot - meets the pull guard at the spot it chose.
+		if (PreviewTarget.Value.Position is { } spot && TargetInfo.PullsAt(spot))
+		{
+			return ActionTracer.Reject(this, "PullsNewEnemies");
+		}
+
 		// A930 (concept 03, "Dynamische Rotation", D1): what the game refused on this target waits until the game takes it.
 		if (!TargetInfo.IsTargetArea
 			&& DynamicRotation.StillRefused(this, PreviewTarget.Value.Target?.GameObjectId ?? Player.Object?.GameObjectId ?? 0))

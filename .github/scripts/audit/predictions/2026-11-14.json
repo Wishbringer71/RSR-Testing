@@ -43,10 +43,10 @@
  },
  {
   "id": "exception-none",
-  "archive": "A798",
+  "archive": "A1034",
   "kind": "absent",
   "situation": "combat started",
-  "match": " exception: "
+  "match": " exception: (?!(UnauthorizedAccessException|IOException) in RotationSolver\\.Configuration\\.OtherConfiguration\\.WriteFile )"
  },
  {
   "id": "result-ranks-read",
