@@ -2822,7 +2822,12 @@ party member in danger before an announced hit." Die Entscheidung fällt je Bild
   oder liegt eine Fläche von BossMod auf deinem Ort (`MovementLock.SpotDangerIn`), misst RSR, wie viele Sekunden vor der
   Landung du losgehst; ein Zauber beginnt nur, wenn er vor „Landung minus dein Vorlauf" endet (Median deiner Messungen
   dieser Sitzung; ohne Messung „vor der Landung", wie bisher). Eine Messung zählt erst, wenn der Treffer dich danach vor
-  seiner Landung nicht mehr erreicht – ein Schritt aus anderem Grund lehrt nichts (A883).
+  seiner Landung nicht mehr erreicht – ein Schritt aus anderem Grund lehrt nichts (A883). Gemessen wird nur an einer
+  Landung, die vor dir liegt und die eine Uhrzeit fassen kann (A989): BossMod gibt einer Fläche ohne Zeitangabe
+  `DateTime.MinValue` (schon aktiv; über die IPC rund −6,4·10¹⁰ s) und einer dauerhaften `DateTime.MaxValue` (83 Module,
+  darunter das dritte Brett des Crucible). Beide sind keine Landung, vor der du losgehen könntest; eine von ihnen warf am
+  28.11.2026 auf dem ersten Brett beim Messen eine Ausnahme (welche, zeigt die Spur nicht). Ob ein Zauber beginnt, entscheiden sie weiter wie bisher: die aktive Fläche hält
+  ihn zurück, die dauerhafte nicht.
 - *Pause:* Bricht dein Gehen einen Zauber, beginnt bis zum nächsten vollständigen Zauber keiner, bevor du so lange
   stehst, wie du in solchen Phasen sonst stehst, ehe du wieder gehst (Median der Pausen unter einem GCD; ohne Messung
   keine Wartezeit). Einen Zauber, den RSR selbst abbrach (`CancelCastUpdater`), zählt sie nicht als gebrochen (A883). BossMods KI hält dafür fest 0,5 s (`CastSettleHold`); hier ist es dein gemessenes Maß.
@@ -2993,6 +2998,173 @@ auf unsicherem Boden.
   BossMod sie, gilt die früheste Fläche überhaupt: die Freigabe kommt früher, nie später.
 - *3 – ausgeliefert, und nichts ändert sich:* ohne Option (ab Werk aus) oder ohne Fläche. Die Spurzeilen zeigen, ob und
   wie oft die Regel greift.
+
+### Tödlicher Zähler: BossMod führt dich zur Heilung
+
+*Anlass (seine Spur vom 28.11.2026, A989; gebaut A990):* Im Crucible, zweites Brett, Kampf 8, legte Tödlicher Strahl des Taurus
+(48143) zweimal Verhängnis (5421) auf den Beastmaster, und 25 s später war er tot: 01:58:37 → 01:59:04 und 02:00:46 →
+02:01:12. Zweimal davor im selben Kampf stand er rechtzeitig auf einer Kachel. Geheilt wird dieses Verhängnis nur
+dort: auf einer der vier Kacheln um die Mitte, die in vier Schritten zu je 2 s aufladen (BossModReborn d73435e,
+`TaurusPiece.Doom`, Werkzeugquelle). Esuna wirkt nicht (`CanDispel` false), Heilen auch nicht.
+
+*Grundlagen:*
+- *Was ein tödlicher Zähler ist:* Das Spielblatt beschreibt 22 Status mit „… death when (the) counter reaches zero“
+  (xivapi v2, `Status`, englisch, 29.11.2026; dazu „Zombification when …“ und ein Söldnervertrag, die nicht töten).
+  Zwei enden beim Heilen auf volle LP („dissipates once fully healed“, 1769 und 5473); diesen Weg geht RSRs Heilung
+  schon (`DoomNeedHealing`, A573). Einer endet, wenn Heilung insgesamt die maximalen LP erreicht (2303, True Walking
+  Dead); den erkennt RSRs Heilung nicht, er zählt hier mit. Von den übrigen 19 lassen sich sechs bannen (`CanDispel`),
+  dreizehn nicht: Diese heilt nur eine Mechanik des Kampfes, oder nichts.
+- *Wer die Mechanik kennt:* nur das Modul des Kampfes. BossModReborn beschreibt sie seinen Modulen je eigen: beim Taurus
+  Zielzonen auf den Kacheln (Gewicht 10, auf einer ladenden 50), bei Shinryu (Unreal) eine umgekehrte Verbotszone,
+  bei D112 einen bannbaren Status. Sein Bewegungsmodul (`NormalMovement`, „Destination: Pathfind“) geht zum Ort
+  höchsten Werts aus Zielzonen und Verbotszonen; Zielzonen liest es nur, solange die Figur nicht zaubert
+  (`NavigationDecision`, „don't rasterize goal zones if casting“).
+- *Wer dich bewegt:* Mit BossMods KI geht sie selbst dorthin. Ohne sie gehst du selbst – oder nicht, wie zweimal am
+  28.11. Ob seine KI lief, zeigt die Spur nicht. RSR bewegt dich schon an einer Stelle über BossMod: in die Seite eines
+  Positionals (Konzept 02, B2b, `PositionalMove`): eine eigene Voreinstellung mit BossMods Bewegungsmodul, nur für das
+  Fenster aktiv.
+
+*Anforderungen:*
+
+| # | Seine Vorgabe | Prüfbares Kriterium | Stelle | Beleg | Messweg |
+|---|---|---|---|---|---|
+| D1 | Sicherheit vor Schaden, gewichtet mit der Wahrscheinlichkeit (Spielweise) | Läuft ein tödlicher Zähler, den RSR nicht selbst beendet, führt BossMod dich zur Heilung, wo sein Modul sie kennt | „Was gilt“ | Spur 28.11., BossMod-Quelltext | „death counter move“ |
+| D2 | Kein Supergau, im Spiel lernen (14.11.) | Ein Fehlschlag kostet höchstens zweimal je Status und Gebiet; danach gilt N | „Selbstkontrolle“ | statisch | „death counter move: … ran out“ |
+| D3 | Nichts, was ihn für Schaden aus einer sicheren Position holt (Spielweise) | bewegt wird nur, solange ein Zähler läuft, den kein Bannen und kein Heilen beendet, nie für Schaden | „Was gilt“ | Code | – |
+| D4 | Universell zuerst | jeder Job, jeder Inhalt mit Modul, jeder tödliche Zähler nach dem Blatt | „Grundlagen“ | Blatt | – |
+| D5 | Option, ab Werk an (code.md, „Option und Beobachtbarkeit“) | Einstellung mit Text, der das Verhalten nennt | „Option“ | Code | – |
+
+*Optionen:*
+- *N, nichts:* Er geht selbst. Stärke: kein Eingriff. Schwäche: Wer nicht geht, stirbt sicher, wie am 28.11. zweimal.
+- *W, nur warnen:* Die Spur oder eine Meldung nennt den Zähler. Schwäche: BossMod zeigt schon „Cleanse Doom!“, und er
+  starb trotzdem; eine zweite Anzeige bringt keinen Schritt. Er nutzt das Diagnosefenster nicht.
+- *E, eigener Weg von RSR:* RSR kennt keine Kachel. Jeder Kampf bräuchte ein eigenes Modul in RSR, das BossMod schon hat.
+  Verworfen wie B1 in Konzept 02.
+- *K, BossMods KI einschalten:* bewegt, zielt und folgt dann für alles, nicht nur für den Zähler. Verworfen: Das ist
+  seine Wahl, nicht RSRs.
+- *B, BossMods Bewegungsmodul für die Dauer des Zählers:* Gewählt. Stärken: dieselbe Wegsuche, die bei
+  Positionals schon läuft; jedes Modul, das die Heilung als Zielzone oder Verbotszone beschreibt, wirkt ohne eigene Zeile in
+  RSR; Flächen meidet sie (eine Bewegung aus der Gefahr, nie hinein). Schwächen: Ohne BossMod oder ohne Modul gilt N,
+  und kennt das Modul die Heilung nicht, bleibt die Figur stehen (keine Zielzone) oder weicht nur Flächen aus. Fern vom Ziel
+  verliert er Schaden für die Strecke. Chancen: Heiltürme, Pfützen und Kacheln anderer Kämpfe, sobald ihr Modul sie
+  beschreibt. Bedrohungen: Andere Zielzonen desselben Moduls ziehen mit (beim Taurus die Ecken für Ray of Ignorance,
+  Gewicht 1 gegen 10 und 50). BossMod ändert Namen von Modul oder Option: Dann lehnt es die Voreinstellung ab, die Spur
+  schreibt es einmal, und es gilt N.
+- *Laden:* Soulreaper's Armor („Doom Resistance +100%“) nimmt RSR schon im Laden, wo er sie anbietet (Konzept 21, K10);
+  das bleibt. Es deckt nur das Crucible und nur, wenn sie angeboten wird; am 28.11. wurde sie es nicht.
+
+*Abwägung:* Verhängnis ohne Heilung tötet sicher (Wahrscheinlichkeit 1, wenn er nicht geht). B kostet Schaden für die
+Strecke und die Ladezeit (beim Taurus rund 8 s abseits) und nur, solange der Zähler läuft. N kostet dann den Kampf. B
+überwiegt.
+
+*Was gilt (A990, Ebene alle; `DeathCounterMove`, Einstellung „Move to end a death counter through BossMod“):*
+- *Fenster:* Auf dir läuft ein Status, dessen englischer Wirktext „death when“ und „counter reaches zero“ nennt, außer
+  einem, den Heilen beendet (oben), und einem, den Esuna bannt (`CanDispel`, sechs Zeilen; die Prüfung, Befund 1): Den
+  bannt der Heiler. Bleiben 14 Zeilen, darunter 5421. Du bist im Kampf, RSR spielt, nicht im PvP.
+- *Voraussetzungen:* BossMod läuft, seine KI ist in diesem Kampf nicht gegangen (sie geht dann selbst zur Heilung,
+  mit denselben Zonen), keine Voreinstellung von dir ist aktiv (die von RSR zählen nicht als deine), und für diesen
+  Status in diesem Gebiet ist die Bewegung nicht abgeschaltet (Selbstkontrolle). *Die KI in diesem Kampf:* BossMod
+  meldet nur, ob seine KI gerade ein Ziel hat (`AI.IsNavigating`); ihr Ziel gibt es nur bei eingeschalteter KI
+  (`AIManager.Beh`, sonst kein `AIBehaviour`). Zwischen zwei Zielen meldet sie keines. Am 23.11.2026 öffnete die
+  Positional-Bewegung deshalb in jeder solchen Lücke und schloss 20 bis 50 ms später wieder (seine Spur 17:37:20, A990).
+  Seit A990 gilt die KI ab ihrem ersten Ziel im Kampf bis zu seinem Ende als gehend, für beide Bewegungen über dieselbe
+  Prüfung (`BossModMove`). Preis: Schaltet er sie mitten im Kampf ab, bewegt RSR erst im nächsten.
+- *KI im Modus „Positional only“ (BossModReborn 3014155f0, 30.11.2026; A1003):* In diesem Modus läuft die KI nur für
+  Positionals (`AIBehaviour.BuildNavigationDecision` → `BuildPositionalDecision`): Steht er im Nahkampf nahe der
+  gewünschten Seite, ersetzt sie die Zielzonen des Moduls durch die Seite, sonst bleibt sie stehen. Zur Heilung geht sie
+  nie. RSRs eigene Voreinstellung hilft nicht: `NormalMovement` tut nichts, solange die KI eingeschaltet ist
+  (`AIManager.Instance?.Beh != null`, „prevent both AI movement modes from being active at the same time“), und die KI
+  setzt bei einem Ziel ihre eigene Voreinstellung (`autorot.Preset = AIPreset`). Ob die KI eingeschaltet ist, sagt
+  BossMod über keine Schnittstelle; `AI.IsNavigating` ist auch bei eingeschalteter KI zwischen zwei Zielen falsch, und
+  ein Nahkämpfer, der schon auf seiner Seite steht, oder ein Fernkämpfer erzeugt im Modus nie ein Ziel. *Optionen:*
+  - (0) belassen: Niemand geht zur Heilung, der Zähler tötet.
+  - (1) die KI pausieren (`AI.PauseMovement`) und RSRs Voreinstellung aktivieren: wirkt nicht, weil `NormalMovement`
+    auch bei pausierter KI aussetzt (die Prüfung fragt nur nach `Beh`), und die Pause schreibt `ForbidMovement` ohne
+    Rücknahme beim Neuladen von BossMod.
+  - (2) den Modus für die Dauer des Zählers vorübergehend auf „Full“ stellen (`Configuration.SetTransient`, nie
+    gespeichert). Dann geht eine eingeschaltete KI selbst zur Heilung, mit den Zonen des Moduls, wie es die
+    Voraussetzung oben für den Modus „Full“ annimmt.
+
+  *Gewählt:* (2), unabhängig davon, ob die KI eingeschaltet ist, weil RSR das nicht lesen kann: Bei ausgeschalteter
+  KI ist der Modus ein Feld ohne Wirkung, und RSRs Voreinstellung geht wie bisher. Den Modus liest RSR je Zähler einmal
+  über `Configuration` mit `["AIConfig", "MovementMode"]`. Steht er auf „PositionalOnly“, stellt RSR ihn auf „Full“ und
+  prüft durch erneutes Lesen, dass „Full“ steht. Geht danach die KI, gibt RSRs Voreinstellung nach wie bisher; der
+  Modus bleibt „Full“ bis zum Ende des Zählers. Eine fremde Voreinstellung hält nur RSRs Voreinstellung zurück, nicht
+  den Modus: Bei eingeschalteter KI ist ihre eigene gesetzt, sobald sie ein Ziel hat. Endet der Zähler oder entfällt
+  eine Grundbedingung (Option, RSR spielt, Kampf, PvP, BossMod läuft), stellt RSR den alten Wert ungespeichert zurück,
+  nach dem Muster der Übernahme der Animationssperre (`AnimationLockTweak.GiveBackOtherTools`), aber nur, wenn noch
+  „Full“ steht. *Selbstkontrolle:* wie bei RSRs Voreinstellung – ein Zähler, der abläuft, während RSR den Modus gestellt
+  hat, ist ein Fehlschlag; der zweite für denselben Status schaltet den Eingriff für ihn bis zum Gebietswechsel ab.
+  *Preis:* Für die Dauer des Zählers bewegt die KI wie im Modus „Full“, also auch Ausweichen, Folgen und der Abstand
+  zum Ziel, die du sonst ausgeschaltet hast; das wiegt gegen einen sicheren Tod leicht. Stellst du in der Zeit selbst
+  auf „Full“, ist das von RSRs Wert nicht zu unterscheiden und wird zurückgestellt; gespeichert bleibt deine Wahl.
+  Endet RSR mitten im Zähler unsauber (Absturz), bleibt „Full“ bis zum nächsten Laden von BossMod; gespeichert wird es
+  nicht. Kennt BossMod das Feld nicht (ältere Fassung), antwortet es mit einer Fehlermeldung, und RSR ändert nichts.
+  Spur: „death counter move: … runs, … s left - BossMod's AI walks you in movement mode Full“, „death counter move:
+  movement mode PositionalOnly given back“.
+- *Im Fenster:* RSR legt einmal je Sitzung die Voreinstellung „RSR Death Counter“ an („Automatic movement“: Ziel Pathfind)
+  und aktiviert sie; das Positional-Fenster schließt solange („a death counter runs“). Endet der Zähler oder eine
+  Bedingung, deaktiviert RSR sie wieder; du bleibst stehen, wo du bist.
+- *Zauber:* Bewegt BossMod dich, beginnt RSR keinen Zauber (`Movement.IsMoving`, `CastStartBlockedNow`). Ein laufender
+  Zauber hält BossMods Weg zur Zielzone an, bis er endet (Zielzonen liest die Wegsuche nicht während eines Zaubers).
+- *Blicke:* Die Bewegung wartet nicht auf einen anstehenden Blick. Gehen dreht die Figur (Konzept 13, B6), und ein Blick,
+  auf den du zuläufst, trifft dich. Das ist derselbe Preis, den der Gang zur Kachel von Hand hat: Er fällt in dasselbe
+  Fenster. Beim Taurus legt der Blick des Ahriman ein weiteres Verhängnis, der Zähler tötet sicher. Die Positional-Bewegung
+  wartet dagegen, denn sie geht für Schaden.
+- *Selbstkontrolle* (code.md, „Entscheidung zur Laufzeit“):
+  - Urteil: Endet der Status, den RSR führte, wartet das Urteil seine letzte Restzeit und einen GCD ab. Stirbst du in
+    dieser Zeit oder vorher, ist es ein Fehlschlag; sonst ist er geheilt. Grund (Prüfung, Befund 2): Beim Ablauf
+    kann der Tod ein Bild nach dem Ende des Status ankommen, und ein Bild kann länger sein als das mittlere; das
+    Urteil im selben Bild schrieb dann „cleansed“, und die Abschaltung nach zwei Fehlschlägen griff nie. Preis: Ein
+    Tod aus anderem Grund in dieser Spanne zählt als Fehlschlag. Ein Tod, während der Zähler zuletzt noch mehr als einen
+    GCD zeigte, kommt dagegen nicht von ihm und ist kein Fehlschlag (Code-Review A1001): Er tötet erst bei null, und
+    zwei solche Tode hätten die Bewegung für den Status bis zum Gebietswechsel abgeschaltet.
+  - Ein zweiter Zähler mit weniger Restzeit wechselt nicht, für welchen RSR geht: Die Bewegung läuft, bis der erste endet.
+  - Die Bewegung kostet bei falscher Annahme nur Schaden (BossMod führt nicht hinein, sondern aus Flächen). Darum
+    bleibt sie nach dem ersten Fehlschlag. Nach dem zweiten für diesen Status in diesem Gebiet ist sie für ihn bis zum
+    Gebietswechsel aus; dann gilt N.
+  - Spur: „death counter move: <Status> runs, <s> left – BossMod walks you“, „… ended after <s> s, <s> left (cleansed)“,
+    „… ran out while BossMod walked you“, „… you died with <s> left – not the counter“, „off for <Status> – <Grund>“,
+    „not now – <Grund>“ (einmal je Grund).
+- *Absturz:* Bleibt „RSR Death Counter“ aktiv, schaltet RSR sie beim ersten Lauf mit BossMod einmal ab, wie die
+  Positional-Voreinstellung.
+- *Option:* „Move to end a death counter through BossMod“, ab Werk an (D5). Aus gilt N.
+
+*Falsifikation:*
+- *1 – kein Defekt:* „Er hätte selbst gehen können.“ Zweimal am 28.11. ging er nicht. Ob er es wollte, zeigt nichts.
+  Die Regel greift nur, solange der Zähler läuft, und gibt die Bewegung frei, sobald er geht (BossMods Hook lässt
+  seine Taste vor).
+- *2 – Option falsch:* (a) „BossMods Wegsuche findet die Kachel nicht.“ Sie geht zur Zielzone höchsten Werts. Ob sie
+  in 25 s ankommt, hängt am Weg; das misst die Selbstkontrolle (Erfolg oder Ablauf). (b) „Ein Zauber hält ihn fest.“
+  RSR beginnt keinen, solange BossMod gehen will; ein laufender endet in höchstens seiner Wirkzeit. (c) „Die Regel
+  folgt jeder Zielzone, nicht nur der Heilung.“ Bestätigt (Prüfung, Befund 1): BossMods Bewegungsmodul setzt selbst
+  Zielzonen – zu einem Ziel, mit dem du interagieren sollst (Gewicht 100), und für einen Tank, den ein Gegner mit
+  Wunschposition angreift, zu dieser Position (`NormalMovement`) –, und das Modul des Kampfes setzt sie für andere
+  Mechaniken (beim Taurus die Ecken für Ray of Ignorance). Ohne Modul weicht die Wegsuche den Flächen aus, die
+  BossMod aus den Zaubern ableitet. Deshalb gilt die Regel nicht für bannbare Zähler: Dort brächte sie nur den Preis.
+  Bei den übrigen nimmt sie ihn, solange der Zähler läuft, weil er sonst sicher tötet.
+- *3 – ausgeliefert, und nichts ändert sich – warum?* Ohne BossMod, mit seiner KI, mit eigener Voreinstellung oder
+  in einem Kampf, dessen Modul die Heilung nicht beschreibt. Die Spur nennt den Grund („not now – …“).
+
+*Unabhängige Prüfung (eine Runde, 29.11.2026):* keine Befunde hoher Schwere, drei mittlere. Befund 1 (jede Zielzone,
+gegen D3) und 2 (Urteil im falschen Bild, gegen D2) sind eingearbeitet (oben). Befund 3: Das Taurus-Modul schaltet
+seine Kacheln ab, sobald irgendein Akteur sein Verhängnis verliert (`TaurusPiece.Doom.OnStatusLose`, d73435e), nicht
+nur der Spieler. Trägt ein Begleiter Verhängnis und verliert es zuerst, enden die Zielzonen, während deines läuft.
+Unbelegt, ob Begleiter Verhängnis tragen; behebbar nur in BossModReborn. Niedrig, mit Preis: (4) Ist BossMods KI an, ging aber in diesem Kampf noch
+nicht (sie pausiert), aktiviert RSR seine Voreinstellung; die KI überschreibt sie, und ein Ablauf zählt als Fehlschlag,
+ohne dass RSR ging – höchstens eine Abschaltung für den Status im Gebiet, keine Gefahr. (6) BossMods Zwangsabschaltung
+(leerer Name, beim Pull ohne Countdown) zählt seitdem als fremde Voreinstellung; vorher hätte RSR sie aufgehoben, auch
+in der Positional-Bewegung. Eine aktive Voreinstellung setzt außerdem einen Plan von ihm aus; RSR erkennt Pläne nicht.
+(7) Spielt RSR nicht, liest es `AI.IsNavigating` nicht neu; ein alter Wert hält die Sperre bis Kampfende – die sichere
+Seite. (8) Zielzonen liest die Wegsuche nur, solange du nicht zauberst und dein Punkt ganz sicher ist
+(`NavigationDecision`); in einer bleibenden Fläche führt sie dich zuerst hinaus. Gehen dreht die Figur auch, wenn ein
+Blick ansteht und keine Zielzone lockt.
+*Tragende Annahmen:* BossMods Wegsuche liest die Zielzonen des Moduls auch ohne seine KI (Quelltext: `AIHintsBuilder`
+füllt die Hinweise ohne KI, `RotationModuleManager` baut die Module der aktiven Voreinstellung, `NormalMovement` hält
+nur mit KI an, `Plugin.ExecuteHints` gibt die Richtung an `MovementOverride`; Werkzeugquelle, die Prüfung bestätigt den
+Weg; Laufzeit unbelegt, auch für die Positional-Bewegung: Keine Spur zeigt sie gehen) – geprüft durch „cleansed“ in der nächsten Spur mit Verhängnis. Die Kacheln brauchen
+vier Schritte zu je 2 s Stehen (Kommentar im Modul) – unbelegt am Spiel.
+*Vorhersage:* `predictions/2026-11-29.json`, „death-counter-move-line-form“ und „death-counter-move-outcome“.
 
 ## F · Über den Augenblick hinaus: Wechselwirkungen, Fenster, Pausen
 

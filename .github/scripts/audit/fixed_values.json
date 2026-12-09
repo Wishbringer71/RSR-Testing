@@ -2726,7 +2726,7 @@
   },
   {
    "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.Chains.cs",
-   "code": "private static readonly uint[] ComboActions = [44910, 44911, 44912, 44913, 44914, 44915, 44916];",
+   "code": "internal static readonly uint[] ComboActions = [44910, 44911, 44912, 44913, 44914, 44915, 44916];",
    "values": [
     "44910",
     "44911",
@@ -2829,6 +2829,310 @@
    "status": "exception",
    "loop": "A962",
    "reason": "Upstream's bound for the option \"Prevent Higanbana use if theres more than one target\": fewer than two hostiles is the option text's \"not more than one target\", a count the text sets, not a figure of the game; the line was touched only to let Higanbana go under Meikyo Shisui (A962)."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/CrucibleBoard.cs",
+   "code": "WalkingArmory = 14,",
+   "values": [
+    "14"
+   ],
+   "status": "exception",
+   "loop": "A1011",
+   "reason": "Row id of XBMScoreBonus (\"Wettrüsten\", Walking Armory) and index into XBMContent's BonusPoints (EXDSchema latest): a reference into the game's sheets, not a figure; the points are read from XBMContent (A1011)."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/CrucibleBoard.cs",
+   "code": "CoinClutcher = 19,",
+   "values": [
+    "19"
+   ],
+   "status": "exception",
+   "loop": "A1011",
+   "reason": "Row id of XBMScoreBonus (\"Geizhals\", Coin Clutcher) and index into XBMContent's BonusPoints (EXDSchema latest): a reference into the game's sheets, not a figure; the points are read from XBMContent (A1011)."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/CrucibleBoard.cs",
+   "code": "OtherConfiguration.CrucibleHpPoints[(board << 16) | hp] = (int)points;",
+   "values": [
+    "16"
+   ],
+   "status": "exception",
+   "loop": "A1011",
+   "reason": "Packing of the learned key (board << 16) | HP, the layout of CrucibleHpPoints: the HP of a result fit in 16 bits (ushort, checked on record), the board above them. A layout of the store, not a tuned value (A1011)."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/CrucibleBoard.cs",
+   "code": "if (key >> 16 != board)",
+   "values": [
+    "16"
+   ],
+   "status": "exception",
+   "loop": "A1011",
+   "reason": "Packing of the learned key (board << 16) | HP, the layout of CrucibleHpPoints: the HP of a result fit in 16 bits (ushort, checked on record), the board above them. A layout of the store, not a tuned value (A1011)."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/CrucibleBoard.cs",
+   "code": "double hp = key & 0xFFFF;",
+   "values": [
+    "0xFFFF"
+   ],
+   "status": "exception",
+   "loop": "A1011",
+   "reason": "Packing of the learned key (board << 16) | HP, the layout of CrucibleHpPoints: the HP of a result fit in 16 bits (ushort, checked on record), the board above them. A layout of the store, not a tuned value (A1011)."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/CrucibleBoard.cs",
+   "code": "float? slope = n >= 2 && spread > 0 ? (float)(((n * sxy) - (sx * sy)) / spread) : null;",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1011",
+   "reason": "A line through the results needs two of them with different HP: the least-squares slope is undefined below two points. Mathematics, not a tuned value (A1011)."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/CrucibleWindowTrace.cs",
+   "code": "private const int ResultHp = 11;",
+   "values": [
+    "11"
+   ],
+   "status": "exception",
+   "loop": "A1011",
+   "reason": "The result window XBMResult holds the player's HP at the end at value 11 (his DefenseTrace.log, 39 results 15.11. to 05.12.2026, each uint, equal to his HP when the final enemy fell in the ACT logs of 03.12. and 05.12.). The game's layout of the window, not a tuned value (A1011)."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/CrucibleWindowTrace.cs",
+   "code": "private const int ResultHpPoints = 12;",
+   "values": [
+    "12"
+   ],
+   "status": "exception",
+   "loop": "A1011",
+   "reason": "The result window XBMResult holds the points for the HP at the end at value 12 (his DefenseTrace.log, 39 results: on each board on one line with value 11). The game's layout of the window, not a tuned value (A1011)."
+  },
+  {
+   "file": "RotationSolver/UI/MainWindow/MainWindow_Learned.cs",
+   "code": "counts[key >> 16] = counts.GetValueOrDefault(key >> 16) + 1;",
+   "values": [
+    "16",
+    "16"
+   ],
+   "status": "exception",
+   "loop": "A1011",
+   "reason": "Packing of the learned key (board << 16) | HP, the layout of CrucibleHpPoints: the HP of a result fit in 16 bits (ushort, checked on record), the board above them. A layout of the store, not a tuned value (A1011)."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/CrucibleBoard.cs",
+   "code": "private const float BlockShareFallback = 0.28f;",
+   "values": [
+    "0.28"
+   ],
+   "status": "exception",
+   "loop": "A1016",
+   "reason": "Share of the hits on him he blocked, measured in his 19 Crucible ACT logs of 11.11.-05.12.2026 (719 of 2549, magic included). A fallback from measurement until ten own blocks are counted (A1016)."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/CrucibleBoard.cs",
+   "code": "private const float BlockCutFallback = 0.21f;",
+   "values": [
+    "0.21"
+   ],
+   "status": "exception",
+   "loop": "A1016",
+   "reason": "What a block took off a hit without block strength in the same logs (median 0.79 of the plain hit of the same action over 41 actions). A fallback from measurement until ten blocks are measured (A1016)."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/CrucibleBoard.cs",
+   "code": "private const int PlainHitsForCut = 3;",
+   "values": [
+    "3"
+   ],
+   "status": "exception",
+   "loop": "A1016",
+   "reason": "The plain hits of an action a block is compared against before its cut counts - the fewest that give a mean, a statistical floor, not a game value (A1016)."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/CrucibleBoard.cs",
+   "code": "private const int BlocksMeasured = 10;",
+   "values": [
+    "10"
+   ],
+   "status": "exception",
+   "loop": "A1016",
+   "reason": "The blocks after which the measured block share and cut replace the fallbacks - a statistical floor, not a game value (A1016)."
+  },
+  {
+   "file": "RotationSolver/Rotations/Limited/Beastmaster/BeastmasterCrucibleEffects.cs",
+   "code": "private const float RegenTickSeconds = 3f;",
+   "values": [
+    "3"
+   ],
+   "status": "exception",
+   "loop": "A1016",
+   "reason": "The tick of an effect over time in the game, for Rehabilitation's 'at regular intervals'; the sheet gives no interval. Unproven for this status, named so in concept 21 (A1016)."
+  },
+  {
+   "file": "RotationSolver/Rotations/Limited/Beastmaster/BeastmasterCrucibleEffects.cs",
+   "code": "return percent / 100f;",
+   "values": [
+    "100"
+   ],
+   "status": "exception",
+   "loop": "A1016",
+   "reason": "Percent to share - the unit of the effect texts (A1016)."
+  },
+  {
+   "file": "RotationSolver/Rotations/Limited/Beastmaster/BeastmasterCrucibleEffects.cs",
+   "code": "set = unchecked((set * 31) + piece.Name.GetHashCode(StringComparison.Ordinal));",
+   "values": [
+    "31"
+   ],
+   "status": "exception",
+   "loop": "A1016",
+   "reason": "Multiplier of an ordered hash of the set of gear, the key of the cache - arithmetic, not a game value (A1016)."
+  },
+  {
+   "file": "RotationSolver/Rotations/Limited/Beastmaster/BeastmasterCrucibleEffects.cs",
+   "code": "if (_eventCover.Count > hits.Count * 64)",
+   "values": [
+    "64"
+   ],
+   "status": "exception",
+   "loop": "A1016",
+   "reason": "Bound of the cache of the cover per set of gear - memory, not a game value (A1016)."
+  },
+  {
+   "file": "RotationSolver/Rotations/Limited/Beastmaster/BeastmasterCrucibleEffects.cs",
+   "code": "saved += 2d * absorbed;",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1016",
+   "reason": "An absorbed hit does not land and comes back as HP: its damage counts twice, by the effect text 'absorb ... damage as HP' (A1016)."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/CrucibleBoard.cs",
+   "code": "private const float FallsPerFightFallback = 8f / 223f;",
+   "values": [
+    "8",
+    "223"
+   ],
+   "status": "exception",
+   "loop": "A1019",
+   "reason": "Familiars felled per fight in his ACT logs of 11.11.-05.12.2026 (8 in 223 Crucible fights, A1011). A fallback from measurement until ten own fights (A1019)."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/CrucibleBoard.cs",
+   "code": "private const int FightsForFalls = 10;",
+   "values": [
+    "10"
+   ],
+   "status": "exception",
+   "loop": "A1019",
+   "reason": "Fights after which the measured fall rate replaces the fallback - a statistical floor, not a game value (A1019)."
+  },
+  {
+   "file": "RotationSolver/Rotations/Limited/Beastmaster/BeastmasterCrucibleEffects.cs",
+   "code": "var key = ((object)hits, hits.Count + (CrucibleBoard.FightsTimed << 16), set);",
+   "values": [
+    "16"
+   ],
+   "status": "exception",
+   "loop": "A1022",
+   "reason": "Packing of the cache key: the fights timed above the hit count of one fight (far below 65536) - arithmetic, not a game value (A1022)."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/CrucibleBoard.cs",
+   "code": "internal const int TPRecovered = 100;",
+   "values": [
+    "100"
+   ],
+   "status": "exception",
+   "loop": "A1026",
+   "reason": "TP a recovery after an Intentional Combo gives: every one of ten in his ACT logs of 11.11.-06.12.2026 gave 100 (125 with +25 % TP accumulation); the effect text states no amount (A1026)."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/CrucibleBoard.cs",
+   "code": "private const float RecoveryRateFallback = 10f / 22.75f;",
+   "values": [
+    "10",
+    "22.75"
+   ],
+   "status": "exception",
+   "loop": "A1026",
+   "reason": "Recoveries seen against those the stated chance let expect in his ACT logs of 11.11.-06.12.2026 (10 in 22.75). A fallback from measurement until five own expected recoveries (A1026)."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/CrucibleBoard.cs",
+   "code": "private const double RecoveriesMeasured = 5d;",
+   "values": [
+    "5"
+   ],
+   "status": "exception",
+   "loop": "A1026",
+   "reason": "Expected recoveries after which the measured rate replaces the fallback - a statistical floor, not a game value (A1026)."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/CrucibleBoard.cs",
+   "code": "private const int PoweredCritsMeasured = 10;",
+   "values": [
+    "10"
+   ],
+   "status": "exception",
+   "loop": "A1026",
+   "reason": "Critical hits with critical hit power worn after which its gain per point counts - a statistical floor, not a game value (A1026)."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/CrucibleBoard.cs",
+   "code": "internal static readonly uint[] IntentionalCombos = [44914, 44915];",
+   "values": [
+    "44914",
+    "44915"
+   ],
+   "status": "exception",
+   "loop": "A1026",
+   "reason": "Action rows of Intentional Combo: Sunstrider and Moonstalker (xivapi v2), identities the source generator lists no enum entry for, as ComboActions (A889, A1026)."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/CrucibleBoard.cs",
+   "code": "private const double TPRounding = 1e-6;",
+   "values": [
+    "1e-6"
+   ],
+   "status": "exception",
+   "loop": "A1026",
+   "reason": "Guard against the float's last digit when a TP gain is rounded down (15 x 1.2 stays 18) - arithmetic, far below one TP (A1026)."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/CrucibleBoard.cs",
+   "code": "into.Add((action, (float)(seen.Uses / _foughtSeconds), row.Recast100ms / 10f));",
+   "values": [
+    "10"
+   ],
+   "status": "exception",
+   "loop": "A1026",
+   "reason": "Unit: the sheet's recast in 100 ms to seconds - arithmetic, not a game value (A1026)."
+  },
+  {
+   "file": "RotationSolver/Rotations/Limited/Beastmaster/BeastmasterCrucibleShop.cs",
+   "code": "private const int ShopSellItemCallback = 3;",
+   "values": [
+    "3"
+   ],
+   "status": "exception",
+   "loop": "A1027",
+   "reason": "The shop window's callback that sells the held Crucible item in slot k ([3, k]; Daedalus be2e210, recording of 04.11.2026) - an identity of the window's event, not a figure; as ShopBuyCallback (A1027)."
+  },
+  {
+   "file": "RotationSolver/Rotations/Limited/Beastmaster/BeastmasterCrucibleShop.cs",
+   "code": "private const int ShopSellGearCallback = 4;",
+   "values": [
+    "4"
+   ],
+   "status": "exception",
+   "loop": "A1027",
+   "reason": "The shop window's callback that sells the beast gear in slot k ([4, k]; Daedalus be2e210, recording of 04.11.2026) - an identity of the window's event, not a figure (A1027)."
   }
  ]
 }

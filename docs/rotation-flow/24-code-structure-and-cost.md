@@ -228,6 +228,18 @@ Rotationen (die der Fork nicht bearbeitet, `layout.is_third_party`) ab.
 Anforderung: Ein Upstream-Merge oder eine neue Regel bringt die Schleife sonst unbemerkt zurück – sie kompiliert, antwortet
 richtig und kostet nur Framezeit; diese Klasse fand das Code-Review des Merges an fünf Stellen, und 25 weitere standen
 noch (17.11.2026). Aufwand ein Textvergleich je Datei.
+*Cast-Lesungen über die ganze Objekttabelle (A1028):* Dalamuds `IsCasting` und die übrigen Cast-Getter lesen
+`Struct->GetCastInfo()` ohne Prüfung. Eine Figur, deren Klasse keine Cast-Info liefert, wirft eine
+`NullReferenceException`, und die Zielaktualisierung bricht für den Frame ab (A291). Die Ziellisten lassen solche Figuren
+aus (`HasNativeState`). Eine Schleife direkt über `Svc.Objects` sieht dagegen jede Figur des Spiels. Seine Meldung vom
+06.12.2026 zeigt den Abbruch zweimal, aus `ActionPenaltyWatch.Update` (seit ce7866f7c, 29.10.2026). Von den zwölf Schleifen
+über die Tabelle las nur diese Cast-Daten ungeschützt; `TankbusterForecast.LongestCopy` fängt die Ausnahme selbst, die
+übrigen lesen keine Cast-Daten.
+*Prüfmittel:* `check_object_table_casts.py` weist jede Schleife über `Svc.Objects` ab, die einen Cast-Getter liest, ohne
+`HasNativeState` im selben Rumpf. Anforderung: Die Klasse ist zweimal aufgetreten (A291, A1028). Eine neue Schleife
+kompiliert und läuft, bis eine solche Figur in der Tabelle steht; dann fehlen die Ziele dieses Frames. Aufwand ein
+Textvergleich je Datei. Nicht erfasst ist ein Cast-Getter in einer aufgerufenen Funktion; die Erhebung von A1028 fand
+keinen solchen Weg außer `LongestCopy`, das selbst fängt.
 *Nicht angewandt:* das Fensterverhalten der Infofenster – zwei der drei Fenster gehören Upstream, und eine gemeinsame
 Hilfe nur im Fork-Fenster spart nichts.
 
@@ -383,7 +395,19 @@ war für ihn und mich unsichtbar. *Gewählt:* `ExceptionTrace` meldet jede .NET-
 eine, die später abgefangen wird –, beim ersten Mal je Stelle und Sitzung: im `DefenseTrace.log` („exception: <Typ> in
 <Methode> …"), das er hochlädt, und mit Stapel als Fehler im Dalamud-Protokoll, das jede Stufe zeigt. Mittel ist .NETs
 `AppDomain.FirstChanceException`; ob die Ausnahme RSR betrifft, sagt der Stapel des werfenden Threads (der erste Rahmen
-aus RSRs Assembly). *Optionen:* (0) Nullvariante – Ursachen bleiben unsichtbar. (1) Jede der 154 Fangstellen umbauen –
+aus RSRs Assembly). *Nicht RSRs Ausnahme* ist eine, deren Stapel zwischen Wurfstelle und erstem RSR-Rahmen den Rahmen
+eines anderen Plugins trägt (A987). Dalamud lädt jedes Plugin in einen eigenen `AssemblyLoadContext`, Geteiltes
+(Dalamud, FFXIVClientStructs) in den Standardkontext (Dalamud d0e9348, `PluginLoader`, `ManagedLoadContext`). Ein
+Rahmen aus einem Kontext, der weder RSRs noch der Standardkontext ist, gehört einem fremden Plugin – samt dessen
+eigener ECommons-Kopie. Fall (sein Protokoll, 29.11.2026): NoSillyReborn liegt in der Hook-Kette von `UseAction` hinter
+RSRs `ActionQueueManager.UseActionDetour`; sein `EzIPC.Init` setzte nachträglich ein `static readonly`-Feld
+(`FieldAccessException`), und RSR meldete das als eigenen Fehler. RSRs eigenes ECommons liegt in RSRs Kontext; eine
+Ausnahme dort, die RSR auslöst, bleibt gemeldet, ebenso eine in RSRs IPC-Anbietern, die ein fremdes Plugin ruft. *Kein Fehler ohne Fehler* (A988): Eine
+Fehlerzeile, die RSR schreiben lässt, obwohl nichts fehlt, ist dieselbe falsche Spur von der anderen Seite. Fall (sein
+Protokoll, 29.11.2026, in allen acht Sitzungen): Beim Start meldete Dalamud „Command /rotation not found“ und „Command
+/rsr not found“. `ChangeUITranslation` ruft `RSCommands.Disable()` vor dem ersten `Enable()`, und `Disable` entfernt die
+Befehle ungeprüft. Es entfernt sie jetzt nur, wenn `Enable` sie angelegt hat – in Upstreams Fassung (ab85a41d0,
+30.11.2026), die dasselbe tut wie die des Forks und keine Fork-Zeile mehr braucht (A998). *Optionen:* (0) Nullvariante – Ursachen bleiben unsichtbar. (1) Jede der 154 Fangstellen umbauen –
 Merge-Logistik in Upstreams Dateien, und eine neue Fangstelle fällt wieder heraus. (2) Gewählt: eine Stelle für alle,
 auch künftige. *Kosten:* ein Stapel je geworfener Ausnahme im Prozess (alle Plugins teilen ihn); Ausnahmen sind selten,
 eine je Bild wäre selbst ein Befund. *Sicherheit:* Der Melder fängt alles selbst ab und ruft sich nicht erneut auf (eine
@@ -546,6 +570,22 @@ unter 30 s; sie aufzublähen ist nicht die Ursache.
   - *Bedrohung:* Diese Umgebung ist ein Linux-Container, kein frischer Läufer. Ein Werkzeug, das hier liegt und dort
     fehlt, fiele erst beim nächsten GitHub-Lauf auf, spätestens vor dem Release. Auf `main` lässt das Gate
     `check_release_note` aus: Dort steht nach einem Release bis zum nächsten Merge der Text des vorigen.
+  - *Anforderung: Keine Prüfung, die das Gate startet, schreibt in das Repository, das gerade pusht* (A986). Git setzt
+    in einem Hook `GIT_DIR`: aus dem Hauptverzeichnis relativ (`.git`), aus einem verlinkten Arbeitsbaum absolut. Die
+    Selbsttests, die eigene Repositories anlegen (`concept_first.py`, `check_source_updates.py`, `check_sync_state.py`),
+    riefen `git -C <Temp>` mit dieser Umgebung auf. Aus dem Hauptverzeichnis zeigte der relative Pfad ins Temp-
+    Verzeichnis und schadete nicht; aus dem Arbeitsbaum `wt-main` des Upstream-Syncs schrieben sie am 29.11.2026 drei
+    Testcommits auf das lokale main („base“ löschte 841 Dateien aus dem Index), und der Push scheiterte an ihrer
+    Identität. *Schaden ohne Schutz:* ein Branch, der beim nächsten Push nur noch Testdateien trägt, sobald die
+    Identitätsprüfung die Testidentität einmal zulässt; im harmlosen Fall wie hier ein verweigerter Push und ein
+    zerstörter lokaler Stand. *Gebaut:* `gitenv.py` entfernt die Variablen, die Git selbst als repository-gebunden
+    nennt (`git rev-parse --local-env-vars`), außer den Konfigurationsvariablen, die in dieser Sitzung den Proxy tragen;
+    das Gate startet jede Prüfung damit, und jeder Selbsttest, der ein Repository anlegt, ruft Git damit auf.
+    `gitenv.py --self-test` lässt jedes Prüfskript, das `git init` oder `git clone` aufruft, seinen Selbsttest mit `GIT_DIR` auf einem
+    Opferrepository laufen und verlangt, dass dessen Stand unberührt bleibt – auch für ein künftiges Skript, ohne Liste;
+    ein solches Skript ohne `--self-test` schlägt dort selbst an.
+    *Aufwand gegen Nutzen:* ein Modul, vier Aufrufstellen, ein CI-Schritt von wenigen Sekunden gegen einen Schaden an
+    seinen Branches.
 
 *Abwägung:*
 - (1) verliert die Gleichheit mit dem Release, das `publish.yaml` weiter auf Windows baut. *Bedrohung:* ein Fehler,

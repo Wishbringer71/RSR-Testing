@@ -35,6 +35,7 @@ public static partial class Watcher
 			+ $" | stop enemy casts {config.SleepToStopAreaCasts}"
 			+ $" | sleep knowledge {OtherConfiguration.SleepOutcomes.Count} action(s), {OtherConfiguration.SleepResistantKinds.Count} resistant kind(s),"
 			+ $" {OtherConfiguration.SleepDiminishing.Count} kind limit(s) ({OtherConfiguration.SleepStoreState})"
+			+ $" | casts seen to harm beyond the hit {OtherConfiguration.HarmfulEnemyCasts.Count} ({OtherConfiguration.HarmfulCastsStoreState})"
 			+ $" | sleep locks: {SleepInterruptWatch.LockSummary()}"
 			+ $" | hit series {OtherConfiguration.HitSeriesOnPlayer.Count} action(s) ({OtherConfiguration.HitSeriesStoreState})"
 			+ $" | heal over time against damage over time {config.HotAgainstDot},"
@@ -196,6 +197,8 @@ public static partial class Watcher
 			// every filter below.
 			ObserveStuns(set);
 			ObserveSleep(set, playerObject.GameObjectId);
+			// Concept 23, G7 (A994): which enemies the party hits, for the deep dungeons' sleep.
+			DeepDungeonCrowd.ObservePartyHit(set, playerObject.GameObjectId);
 			// A landing that lays a status damaging every action teaches its action, from any source (A439).
 			ActionPenaltyWatch.ObserveLanding(set);
 			// A783: whether a gaze RSR turned for still harmed the player.
@@ -248,6 +251,8 @@ public static partial class Watcher
 
 				// How dangerous it is: its damage on the party, and its heals on other enemies (concept 03, A541).
 				RecordEnemyDanger(set, striker, playerObject);
+				// Concept 08 (A995): whether its cast harmed beyond the hit, for the stop of its next cast.
+				ObserveHarmfulCast(set, striker, playerObject);
 
 				// Concept 21, K3 (A724): the first action of an enemy that runs to another is its arrival there.
 				Approach.ObserveAction(striker, ReachedYourSide(set, playerObject));

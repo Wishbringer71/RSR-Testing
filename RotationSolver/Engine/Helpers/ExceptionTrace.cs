@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using System.Reflection;
+using System.Runtime.Loader;
 using ECommons.Logging;
 
 namespace RotationSolver.Engine.Helpers;
@@ -14,6 +15,7 @@ namespace RotationSolver.Engine.Helpers;
 internal static class ExceptionTrace
 {
 	private static readonly Assembly _own = typeof(ExceptionTrace).Assembly;
+	private static readonly AssemblyLoadContext? _ownContext = AssemblyLoadContext.GetLoadContext(_own);
 	private static readonly object _lock = new();
 	private static readonly HashSet<string> _reported = [];
 	private static bool _enabled;
@@ -56,9 +58,28 @@ internal static class ExceptionTrace
 			for (var i = 0; i < stack.FrameCount && place == null; i++)
 			{
 				var method = stack.GetFrame(i)?.GetMethod();
-				if (method?.DeclaringType is { } type && type.Assembly == _own && type != typeof(ExceptionTrace))
+				if (method?.DeclaringType is not { } type)
 				{
-					place = method;
+					continue;
+				}
+
+				if (type.Assembly == _own)
+				{
+					if (type != typeof(ExceptionTrace))
+					{
+						place = method;
+					}
+
+					continue;
+				}
+
+				// A987: a frame of another plugin between the throw and RSR's first frame makes it that plugin's exception -
+				// RSR's hook on UseAction calls the next plugin's detour, and NoSillyReborn's own failure was reported as
+				// RSR's. Dalamud loads each plugin into its own load context and what they share into the default one.
+				var context = AssemblyLoadContext.GetLoadContext(type.Assembly);
+				if (context != null && context != _ownContext && context != AssemblyLoadContext.Default)
+				{
+					return;
 				}
 			}
 

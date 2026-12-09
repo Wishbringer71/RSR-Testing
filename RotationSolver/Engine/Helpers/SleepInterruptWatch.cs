@@ -341,7 +341,8 @@ public static class SleepInterruptWatch
 	/// <summary>
 	/// Whether <paramref name="enemy"/>'s cast is worth stopping by any means: an area attack that reaches the party
 	/// (<see cref="IsAreaCastToStop"/>), where each sleep goes on testing whether it stops it; any cast the game marks
-	/// interruptible; or a cast on a single target that a sleep has stopped before. The stop is the healers' and casters'
+	/// interruptible; a cast on a single target that a sleep has stopped before; or a cast seen to harm beyond the hit
+	/// (<see cref="IsKnownHarmful"/>, his note of 30.11.2026). The stop is the healers' and casters'
 	/// counterpart to the melee interrupt (his rule of 23.10.2026: "schlaf sollte doch als meleependant für
 	/// unterbrechungen genutzt werden, also auch auf unterbrechbare casts, solange das zeitfenster reicht"), and since his
 	/// rule of 27.10.2026 for every cast known to be stoppable: "sleep auf alle als unterbrechbare aktionen ausweiten,
@@ -362,15 +363,30 @@ public static class SleepInterruptWatch
 	{
 		return enemy != null && enemy.IsCasting && enemy.CastActionId != 0
 			&& (enemy.CastAreaReachesParty()
-				|| (enemy.IsEngaged() && (enemy.IsCastInterruptible || IsKnownStoppedOnOne(enemy.CastActionId))));
+				|| (enemy.IsEngaged() && (enemy.IsCastInterruptible || IsKnownStoppedOnOne(enemy.CastActionId)
+					|| IsKnownHarmful(enemy.CastActionId))));
 	}
 
-	// A cast on a single target - a debuff on one member - that a sleep has stopped before: known to be stoppable. An
-	// area cast counts only while it reaches the party; stopping one that reaches nobody costs a GCD for nothing.
-	private static bool IsKnownStoppedOnOne(uint actionId)
+	// An action on a single target: an area cast counts only while it reaches the party, and stopping one that reaches
+	// nobody costs a GCD for nothing.
+	internal static bool IsOnOneTarget(uint actionId)
 	{
 		var act = Service.GetSheet<Lumina.Excel.Sheets.Action>().GetRowOrDefault(actionId) ?? default;
-		if (act.RowId == 0 || act.EffectRange != 0 || (CastType)act.CastType is not (CastType.Targeted or CastType.Unknown))
+		return act.RowId != 0 && act.EffectRange == 0 && (CastType)act.CastType is CastType.Targeted or CastType.Unknown;
+	}
+
+	// Concept 08, "Andere schädliche Wirkungen" (A995): a cast whose landing was seen to strengthen or heal an enemy, in any
+	// shape, or to lay a harmful status on a member, on a single target - the debuff an area that misses the party does not lay.
+	private static bool IsKnownHarmful(uint actionId)
+	{
+		var marks = HarmfulCasts.Of(actionId);
+		return marks.HasFlag(HarmfulCast.AidsEnemy) || (marks.HasFlag(HarmfulCast.HarmsMember) && IsOnOneTarget(actionId));
+	}
+
+	// A cast on a single target - a debuff on one member - that a sleep has stopped before: known to be stoppable.
+	private static bool IsKnownStoppedOnOne(uint actionId)
+	{
+		if (!IsOnOneTarget(actionId))
 		{
 			return false;
 		}

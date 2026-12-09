@@ -103,7 +103,9 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 			+ "could fell it. If one of you has to die, it will be the familiar.")]
 	private bool FamiliarTankSwap { get; set; } = true;
 
-	[RotationConfig(CombatType.PvE, Name = "Only use Snarl and Challenge on Last Horn", Parent = nameof(FamiliarTankSwap))]
+	[RotationConfig(CombatType.PvE, Name = "Only use Snarl and Challenge on Last Horn", Parent = nameof(FamiliarTankSwap),
+		Tooltip = "On: Snarl only on the last horn. Challenge comes on every horn as soon as the familiar would fall and you would not - "
+			+ "a fallen familiar misses every fight left on the board.")]
 	private bool LasthornOnly { get; set; } = true;
 
 	[RotationConfig(CombatType.PvE, Name = "How to decide who takes damage", Parent = nameof(FamiliarTankSwap))]
@@ -209,12 +211,18 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 
 		if (InCombat && FamiliarTankSwap)
 		{
-			if (!LasthornOnly || (LasthornOnly && OnLastHorn))
+			if (!LasthornOnly || OnLastHorn)
 			{
-				if (FamiliarTankSwapAbility(out act))
+				if (FamiliarTankSwapAbility(false, out act))
 				{
 					return true;
 				}
+			}
+			// A1021 (concept 21, K9): on every horn, Challenge when the familiar would fall and you would not - a fallen
+			// familiar misses the rest of the board; Snarl stays on the last horn.
+			else if (FamiliarTankSwapAbility(true, out act))
+			{
+				return true;
 			}
 		}
 
@@ -360,6 +368,12 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 		}
 
 		var left = _useFell ? 0u : _useLastHp;
+		if (_useFell)
+		{
+			// A1019: it misses every fight left on the board until a Blessed Horn revives it.
+			NoteFamiliarFell(_usePet);
+		}
+
 		if (_useStartHp > left)
 		{
 			_largestLossPerUse = Math.Max(_largestLossPerUse, _useStartHp - left);
@@ -473,7 +487,8 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 		return (uint)loss;
 	}
 
-	private bool FamiliarTankSwapAbility(out IAction? act)
+	// `fallOnly` (A1021): only the Challenge that saves a familiar the next loss would fell - on a horn other than the last.
+	private bool FamiliarTankSwapAbility(bool fallOnly, out IAction? act)
 	{
 		act = null;
 
@@ -516,6 +531,10 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 		{
 			shouldSnarl = false;
 			shouldChallenge = playerHoldsWindow;
+		}
+		else if (fallOnly)
+		{
+			return false;
 		}
 		else if (!playerCritical && !playerHoldsWindow)
 		{
@@ -1580,6 +1599,18 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 			UseCrucibleItems(Service.Config.UseHpPotionsPercent, FamiliarLossAhead(Familiar), UseCrucibleSafetyItems,
 				UseCrucibleDamageItems);
 		}
+		// A1019: a fallen familiar revived on the board, between fights.
+		if (UseCrucibleSafetyItems && DataCenter.State && !InCombat)
+		{
+			ReviveFallenFamiliar();
+		}
+
+		// A1026: the TP gauge, for what TP accumulation and recovery bring.
+		if (DataCenter.IsInCrucible)
+		{
+			CrucibleBoard.RecordPlayerTP((int)TPCount);
+		}
+
 		CountFight();
 	}
 

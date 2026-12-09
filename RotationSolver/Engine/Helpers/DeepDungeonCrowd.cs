@@ -19,6 +19,19 @@ internal static class DeepDungeonCrowd
 	private static readonly HashSet<(uint Action, ulong Enemy)> _waitTraced = [];
 	private static uint _territory;
 
+	// G7 (A991): the enemies a sleep of RSR's landed on, with when and how much sleep it had at the last look.
+	private static readonly Dictionary<ulong, (DateTime At, float Left)> _landed = [];
+	private static readonly List<(ulong Id, float Left)> _judged = [];
+
+	// G7 (A994): enemies whose sleep of RSR's broke in this fight, when a party member last hit each enemy, and which were
+	// traced as hit. The hits arrive with the game's action packets, the reads come from the rotation - one lock.
+	private static readonly HashSet<ulong> _woken = [], _hitTraced = [];
+	private static readonly Dictionary<ulong, long> _partyHitAt = [];
+	private static readonly object _partyHitLock = new();
+
+	// A992: the enemy the rule chose last for its sleep, until the sleep lands or the fight ends.
+	private static ulong _ruleAim;
+
 	/// <summary>The sleeping enemies of this frame's list build, kept out of the targets (G4) and renewed (G5).</summary>
 	internal static List<IBattleChara> Sleepers { get; set; } = [];
 
@@ -42,8 +55,30 @@ internal static class DeepDungeonCrowd
 			return;
 		}
 
+		if (!DataCenter.InCombat)
+		{
+			_landed.Clear();
+			_woken.Clear();
+			_hitTraced.Clear();
+			_ruleAim = 0;
+			lock (_partyHitLock)
+			{
+				_partyHitAt.Clear();
+			}
+		}
+
+		// A1008: the landing of RSR's sleep, on whichever enemy it was pressed on - fought or not; measured only on held
+		// sleepers, one a tank or the player targeted stayed unmeasured, and its broken sleep marked nothing (G7).
+		if (_pendingId != 0 && DateTime.Now <= _pendingUntil && Svc.Objects.SearchById(_pendingId) is IBattleChara pressedOn
+			&& pressedOn.IsEnemy())
+		{
+			NoteAsleep(pressedOn);
+		}
+
 		_ = _party.Add(player.GameObjectId);
-		if (player.TargetObjectId != 0)
+		// A992: not what RSR targeted for the sleep itself - before each press it targets the next action's target, and the
+		// chosen enemy counted as fought in the next frame, so the choice flipped every frame -, nor a sleeper of RSR's.
+		if (player.TargetObjectId != 0 && player.TargetObjectId != _ruleAim && !_landed.ContainsKey(player.TargetObjectId))
 		{
 			_ = _fought.Add(player.TargetObjectId);
 		}
@@ -105,10 +140,10 @@ internal static class DeepDungeonCrowd
 
 	/// <summary>
 	/// <paramref name="enemy"/> sleeps; if a sleep was pressed on it and its sleep is now longer than at the press - a first
-	/// sleep or a renewal -, it landed: traced and no longer pending. Called by the
-	/// list build for each sleeping enemy - the measure of the rule (a refusal is traced by SleepInterruptWatch).
+	/// sleep or a renewal -, it landed: traced and no longer pending. Called once a frame by <see cref="Update"/> for the
+	/// enemy the sleep was pressed on - the measure of the rule (a refusal is traced by SleepInterruptWatch).
 	/// </summary>
-	internal static void NoteAsleep(IBattleChara enemy)
+	private static void NoteAsleep(IBattleChara enemy)
 	{
 		if (enemy.GameObjectId != _pendingId || _pendingId == 0 || enemy.StatusTime(false, StatusID.Sleep) <= _pendingSleepLeft)
 		{
@@ -117,12 +152,127 @@ internal static class DeepDungeonCrowd
 
 		_pendingId = 0;
 		_chosenTraced = 0;
+		_ruleAim = 0;
+		_landed[enemy.GameObjectId] = (DateTime.Now, enemy.StatusTime(false, StatusID.Sleep));
 		DefenseTrace.Line($"deep dungeon: sleep landed on {enemy.Name.TextValue} (kind {enemy.BaseId})");
+	}
+
+	/// <summary>
+	/// Concept 23, "Selbstkontrolle des Schlafs" (G7, A994, his proposal of 30.11.2026): each enemy a sleep of RSR's landed
+	/// on, once its sleep ends. Ended with sleep left - something woke it -, the enemy counts as fought on purpose until the
+	/// fight ends and is not put to sleep again. A sleep that ran out marks nothing.
+	/// </summary>
+	internal static void JudgeSleeps()
+	{
+		if (_landed.Count == 0)
+		{
+			return;
+		}
+
+		_judged.Clear();
+		foreach (var (id, (at, left)) in _landed)
+		{
+			if (Svc.Objects.SearchById(id) is not IBattleChara enemy || enemy.IsDead)
+			{
+				_judged.Add((id, -1f));
+				continue;
+			}
+
+			var now = enemy.StatusTime(false, StatusID.Sleep);
+			_judged.Add((id, now > 0f ? now : 0f));
+			if (now > 0f || left <= AnimationLockTweak.MeanFrameTime)
+			{
+				continue;
+			}
+
+			_ = _woken.Add(id);
+			DefenseTrace.Line($"deep dungeon: sleep broken on {enemy.Name.TextValue} (kind {enemy.BaseId}) after "
+				+ $"{(DateTime.Now - at).TotalSeconds:F1} s - not slept again in this fight");
+		}
+
+		foreach (var (id, left) in _judged)
+		{
+			if (left <= 0f)
+			{
+				_ = _landed.Remove(id);
+			}
+			else
+			{
+				_landed[id] = (_landed[id].At, left);
+			}
+		}
+	}
+
+	/// <summary>
+	/// A party member's action hit enemies with damage (every set, from any source, before the Watcher's filters): when,
+	/// per enemy. The player's own hits do not count - RSR's areas spare held sleepers. Only in a deep dungeon with the
+	/// sleep option on.
+	/// </summary>
+	internal static void ObservePartyHit(ECommons.Hooks.ActionEffectTypes.ActionEffectSet set, ulong playerId)
+	{
+		// Review A1001: a member's pet or companion counts as the member - its hit wakes as well.
+		if (!Enabled || set.Source is not { } source || source.GameObjectId == playerId
+			|| !(_party.Contains(source.GameObjectId) || _party.Contains(source.OwnerId)))
+		{
+			return;
+		}
+
+		var now = Environment.TickCount64;
+		lock (_partyHitLock)
+		{
+			foreach (var effect in set.TargetEffects)
+			{
+				// Damage as RSR reads it everywhere, blocked and parried included (ActionEffectReading.IsDamage, A1002).
+				if (effect.GetSpecificTypeEffect(ECommons.Hooks.ActionEffectTypes.ActionEffectType.Damage, out _)
+					|| effect.GetSpecificTypeEffect(ECommons.Hooks.ActionEffectTypes.ActionEffectType.BlockedDamage, out _)
+					|| effect.GetSpecificTypeEffect(ECommons.Hooks.ActionEffectTypes.ActionEffectType.ParriedDamage, out _))
+				{
+					_partyHitAt[effect.TargetID] = now;
+				}
+			}
+		}
+	}
+
+	/// <summary>
+	/// G7 (A994): whether <paramref name="enemy"/> is not to be put to sleep - a party member hit it within the last GCD
+	/// length (the beat in which a tank's areas hit the same enemies again; its next hit would wake it), or a sleep of
+	/// RSR's on it broke before its counter ran out in this fight. Traced once per enemy and fight.
+	/// </summary>
+	internal static bool NotToSleep(IBattleChara enemy)
+	{
+		var id = enemy.GameObjectId;
+		if (_woken.Contains(id))
+		{
+			return true;
+		}
+
+		long at;
+		lock (_partyHitLock)
+		{
+			if (!_partyHitAt.TryGetValue(id, out at))
+			{
+				return false;
+			}
+		}
+
+		var ago = (float)TimeSpan.FromMilliseconds(Environment.TickCount64 - at).TotalSeconds;
+		if (ago > DataCenter.DefaultGCDTotal)
+		{
+			return false;
+		}
+
+		if (_hitTraced.Add(id))
+		{
+			DefenseTrace.Line($"deep dungeon: {enemy.Name.TextValue} (kind {enemy.BaseId}) not slept - hit by the party {ago:F1} s ago");
+		}
+
+		return true;
 	}
 
 	/// <summary>The rule chose <paramref name="sleep"/> for <paramref name="enemy"/>; traced once per enemy chosen in a row.</summary>
 	internal static void NoteChosen(IBattleChara enemy, IBaseAction sleep, string why)
 	{
+		_ruleAim = enemy.GameObjectId;
 		if (enemy.GameObjectId == _chosenTraced)
 		{
 			return;

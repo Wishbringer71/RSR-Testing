@@ -41,6 +41,7 @@ public partial class BeastmasterRotation
 		Convert,
 		TokenBoost,
 		LootBoost,
+		ReviveFamiliar,
 	}
 
 	// What an item of the board does, read once from its English effect text (XBMItem): its kind; the share it heals or
@@ -117,6 +118,8 @@ public partial class BeastmasterRotation
 	private static readonly Regex AbsorbsElement = new(
 		@"^Grants (?<status>.+?) to self and nearby allies\..*?(?<share>\d+)% chance to absorb (?<type>[a-z]+) damage as HP",
 		RegexOptions.CultureInvariant | RegexOptions.Singleline);
+	// A1019: the Blessed Horn - "Revives an incapacitated familiar. ※Can only be used while traversing a Crucible board."
+	private const string RevivesFamiliarText = "Revives an incapacitated familiar";
 	private static readonly Regex CuresFamiliar = new(@"^Instantly cures most instances of (?<ailment>\w+) for familiar",
 		RegexOptions.CultureInvariant);
 	// A973: the share of HP an item that raises maximum HP restores with it - "while also restoring 10% of HP", "and restoring
@@ -240,6 +243,10 @@ public partial class BeastmasterRotation
 			{
 				items[id] = new CrucibleItem(CrucibleItemKind.AbsorbElement, absorbChance, true, name, absorbs.Groups["status"].Value,
 					CrucibleBoard.ElementNamed(absorbs.Groups["type"].Value));
+			}
+			else if (text.StartsWith(RevivesFamiliarText, StringComparison.Ordinal))
+			{
+				items[id] = new CrucibleItem(CrucibleItemKind.ReviveFamiliar, 0f, false, name);
 			}
 			else if (CuresFamiliar.Match(text) is { Success: true } curesFamiliar)
 			{
@@ -569,10 +576,14 @@ public partial class BeastmasterRotation
 			}
 		}
 
-		// A664: healing no fight ahead needs - everything in the final fight -, the largest piece that does not overheal.
-		if (slot < 0 && InCombat && !keepNoItem)
+		// A664: healing no fight ahead needs - everything in the final fight, in the window before its end (A1011) -, the
+		// largest piece that does not overheal.
+		// A1009: also while only "Sammelleidenschaft" keeps the items, when the next spoils will not fit - the bonus comes back
+		// with ten held, and the spoils fill the slot again.
+		var roomOnly = keepNoItem && !NoItemBonusAtStake && !finalFight && SlotsShortForSpoils(crucible, out _, out _);
+		if (slot < 0 && InCombat && (!keepNoItem || roomOnly))
 		{
-			slot = SpareHeal(crucible, player, finalFight, out why);
+			slot = SpareHeal(crucible, player, finalFight, roomOnly, line, out why);
 		}
 
 		// A664 (synergy): against a boss, the Beast Tonic before the healing item - it raises the maximum HP the item heals a
@@ -689,10 +700,10 @@ public partial class BeastmasterRotation
 			}
 		}
 
-		// 8: a serum, else the Beast Remedy Kit, against the fight's dangerous statuses.
-		if (slot < 0 && InCombat && CrucibleBoard.Ailments.Count > 0)
+		// 8: a serum against a status the fight inflicts, else the Beast Remedy Kit against its dangerous statuses (A1011).
+		if (slot < 0 && InCombat && CrucibleBoard.HarmsOf(CrucibleBoard.Fight).Count > 0)
 		{
-			slot = AgainstAilments(crucible, player, out covers, out why);
+			slot = AgainstAilments(crucible, player, keepNoItem, out covers, out why);
 		}
 
 		// 9: the absorber of the element a cast carries that is announced on him or whose area reaches him.
@@ -921,34 +932,51 @@ public partial class BeastmasterRotation
 		return slot;
 	}
 
-	// 8: the serum that names a dangerous status of the fight not yet covered in it, else the Beast Remedy Kit while no
-	// Auto-remedy stands and a dangerous status is left that it was not seen to leave uncured.
-	private static unsafe int AgainstAilments(InstanceContentCrucibleOfTheUnbroken* crucible, IBattleChara player, out uint covers,
-		out string why)
+	// 8: the serum that names a status of the fight not yet covered in it - every status the shop buys a serum against
+	// (HarmsOf: also those that only cost safety, A1011: Guttler's Thunderbolt paralysed him with the Antiparalysis Soul
+	// Serum held, as Paralysis locks nothing for good) -, else the Beast Remedy Kit while no Auto-remedy stands and a
+	// dangerous status is left that it was not seen to leave uncured.
+	// A status that locks nothing for good (Paralysis) is not worth an item bonus K8 keeps (keepNoItem): the serum goes
+	// against it only once no such bonus is kept.
+	private static unsafe int AgainstAilments(InstanceContentCrucibleOfTheUnbroken* crucible, IBattleChara player, bool keepNoItem,
+		out uint covers, out string why)
 	{
 		covers = 0;
 		why = string.Empty;
-		var uncovered = false;
-		foreach (var ailment in CrucibleBoard.Ailments)
+		// A1012 (review N9): the fight's statuses as the set they are, without an enumerator allocated each frame.
+		if (CrucibleBoard.HarmsOf(CrucibleBoard.Fight) is not HashSet<uint> harms)
 		{
-			if (_serumCovers.Contains(ailment))
+			harms = [];
+		}
+
+		foreach (var harm in harms)
+		{
+			var dangerousHarm = CrucibleBoard.Ailments is ICollection<uint> dangerous && dangerous.Contains(harm);
+			if (_serumCovers.Contains(harm) || (keepNoItem && !dangerousHarm))
 			{
 				continue;
 			}
 
-			var name = StatusName(ailment);
+			var name = StatusName(harm);
 			for (var slot = 0; slot < crucible->Inventory.Length; slot++)
 			{
+				// A1012 (review M2): a serum that heals with the gear you wear counts as healing on the way; it goes only
+				// against a dangerous status.
 				if (TryItem(crucible, slot, CrucibleItemKind.ResistAilment, out var serum) && serum.Status.Length > 0
-					&& name.Contains(serum.Status, StringComparison.OrdinalIgnoreCase))
+					&& name.Contains(serum.Status, StringComparison.OrdinalIgnoreCase)
+					&& (dangerousHarm || serum.HealCarrying.Length == 0 || !WearsGearNamed(serum.HealCarrying)))
 				{
-					covers = ailment;
+					covers = harm;
 					why = $"against {name} in this fight";
 					return slot;
 				}
 			}
+		}
 
-			uncovered |= !_notCuredByRemedy.Contains(ailment);
+		var uncovered = false;
+		foreach (var ailment in CrucibleBoard.Ailments)
+		{
+			uncovered |= !_serumCovers.Contains(ailment) && !_notCuredByRemedy.Contains(ailment);
 		}
 
 		if (!uncovered || PlayerHasStatusNamed(player, "Auto-remedy"))
@@ -1068,6 +1096,8 @@ public partial class BeastmasterRotation
 		var bestAhead = 0f;
 		var bestSpared = 0f;
 		var bestSparedAhead = 0f;
+		var bestSaves = -1f;
+		var familiar = Familiar is { IsDead: false, CurrentHp: > 0 } alive ? alive : null;
 		var fighting = 0;
 		foreach (var hostile in DataCenter.AllHostileTargets)
 		{
@@ -1100,6 +1130,12 @@ public partial class BeastmasterRotation
 			var worth = 0f;
 			var removed = 0d;
 			var kills = 0;
+			// A1012: the stream of the enemies within its reach that attack your familiar, and how long the longest of them
+			// lives (unknown: longer).
+			var onFamiliar = 0f;
+			var attackersLive = 0f;
+			var killedOnFamiliar = 0f;
+			var survivorsLive = 0f;
 			foreach (var hostile in DataCenter.AllHostileTargets)
 			{
 				if (hostile == null || hostile.IsDead || !hostile.InCombat() || !InReach(item, target, hostile))
@@ -1111,6 +1147,23 @@ public partial class BeastmasterRotation
 				var each = 1f + (item.Element != 0 && CrucibleBoard.WeaknessOf(hostile.NameId) == item.Element ? bonus : 0f);
 				var add = (item.Value * each)
 					+ (item.BonusStatus.Length > 0 && PlayerHasStatusNamed(hostile, item.BonusStatus) ? item.Bonus * each : 0f);
+				if (familiar != null && hostile.TargetObjectId == familiar.GameObjectId)
+				{
+					var rate = EnemyDanger.Rate(hostile, out _, out _);
+					var ttk = hostile.GetTTK();
+					// A1012 (review M3): an unknown time to kill counts as one GCD - a fresh add's first hit is no reason to throw.
+					var lives = float.IsNaN(ttk) ? DataCenter.DefaultGCDTotal : ttk;
+					onFamiliar += rate;
+					attackersLive = Math.Max(attackersLive, lives);
+					if (perPotency is { } fpp && fpp > 0f && add * fpp >= hostile.CurrentHp)
+					{
+						killedOnFamiliar += rate;
+					}
+					else
+					{
+						survivorsLive = Math.Max(survivorsLive, lives);
+					}
+				}
 
 				// A672: at most what the enemy has left, by the measured damage per potency of the items.
 				worth += perPotency is { } dpp && dpp > 0f ? Math.Min(add, hostile.CurrentHp / dpp) : add;
@@ -1123,16 +1176,22 @@ public partial class BeastmasterRotation
 				? StacksSpare(left, Math.Min(1d, removed / pool), kills, stacksHeld, killStack) : null;
 			var sparedAhead = spared != null && !finalFight ? AheadSpared(item, ahead, bonus, killStack) : null;
 
-			if (!ending && MoreCanCome(item, target, hits, out var coming))
+			// A1012: the enemies it reaches take your familiar's HP faster than they fall, and it kills enough of them that
+			// your familiar outlives the rest - it goes now.
+			var leftOnFamiliar = onFamiliar - killedOnFamiliar;
+			var familiarFalls = familiar != null && onFamiliar > 0f && killedOnFamiliar > 0f
+				&& familiar.CurrentHp / onFamiliar < attackersLive
+				&& (leftOnFamiliar <= 0f || familiar.CurrentHp / leftOnFamiliar >= survivorsLive);
+			if (!ending && !familiarFalls && MoreCanCome(item, target, hits, out var coming))
 			{
 				TraceWaiting(item, crucible->Inventory[i].ItemId, coming);
 				continue;
 			}
 
 			var later = AheadWorth(item, ahead, bonus);
-			var goesHere = spared is { } s && (finalFight || sparedAhead is not null)
+			var goesHere = familiarFalls || (spared is { } s && (finalFight || sparedAhead is not null)
 				? finalFight || (hits > 1 && s >= sparedAhead!.Value)
-				: finalFight || (hits > 1 && worth >= later);
+				: finalFight || (hits > 1 && worth >= later));
 			if (!goesHere || (item.Knockback && hits < fighting && !ending))
 			{
 				continue;
@@ -1154,6 +1213,7 @@ public partial class BeastmasterRotation
 			if (slot < 0 || rank > bestRank || (rank == bestRank && bestKnockback && !item.Knockback))
 			{
 				slot = i;
+				bestSaves = familiarFalls ? familiar!.CurrentHp / onFamiliar : -1f;
 				bestWorth = worth;
 				bestSpared = spared ?? 0f;
 				bestSparedAhead = sparedAhead ?? 0f;
@@ -1187,6 +1247,7 @@ public partial class BeastmasterRotation
 
 		why = $"on {target.Name}, {bestHits} enemies within reach"
 			+ (laysFirst.Length > 0 ? $", first {laysFirst} for {chosen.Name}, which gains from it" : string.Empty)
+			+ (bestSaves >= 0f ? $", saves {familiar!.Name}: the enemies it hits would take its HP in {bestSaves:F0} s" : string.Empty)
 			+ (ending ? ", final fight ends soon" : finalFight ? ", final fight"
 				: bestSpared > 0f ? $", spares {bestSpared:P0} of your HP here against at most {bestSparedAhead:P0} in a fight ahead"
 				: $", worth {bestWorth:F0} here against at most {bestAhead:F0} in a fight ahead");
@@ -1515,10 +1576,10 @@ public partial class BeastmasterRotation
 
 	// A664: healing no fight ahead needs - what the healing items held heal beyond the heaviest sum of the fights ahead up
 	// to the final one (each with its learned load, else the heaviest measured) and what the player misses now; in the final
-	// fight all of it. Of that, the largest item that does not overheal him; just before the final fight ends, the smallest
-	// that brings him to full (A695).
+	// fight all of it, once it ends within a GCD for each healing item held (A1011). Of that, the largest item that does
+	// not overheal him; just before the final fight ends, the smallest that brings him to full (A695).
 	private static unsafe int SpareHeal(InstanceContentCrucibleOfTheUnbroken* crucible, IBattleChara player, bool finalFight,
-		out string why)
+		bool roomOnly, float line, out string why)
 	{
 		why = string.Empty;
 		var missing = 1f - player.GetHealthRatio();
@@ -1572,9 +1633,23 @@ public partial class BeastmasterRotation
 				return full;
 			}
 		}
+		else if (finalFight)
+		{
+			// A1011 (P5): before that window the spare healing waits - the HP at the end count, and a potion drunk early
+			// lifts HP the familiars' healing then overheals (05.12.2026, run 2: drunk 2 s into the fight, ended at 78 %).
+			// A1012 (review H1): only while the heaviest load this fight dealt you leaves you above your potion line and no hit
+			// is announced on you - rule 1 sees only the HP now; else the largest that does not overheal goes, as before.
+			var dip = LoadNow(CrucibleBoard.Fight) ?? (CrucibleBoard.Loads is { } known && player.MaxHp > 0
+				? (float)(known.Heaviest.Damage / player.MaxHp)
+				: 1f);
+			if (player.GetHealthRatio() - dip >= line && !HitAnnouncedOn(player))
+			{
+				return -1;
+			}
+		}
 
-		var spare = held;
-		if (!finalFight)
+		var spare = roomOnly ? 0f : held;
+		if (!finalFight && !roomOnly)
 		{
 			float? heaviest = CrucibleBoard.Loads is { } loads && player.MaxHp > 0
 				? (float)(loads.Heaviest.Damage / player.MaxHp)
@@ -1602,8 +1677,31 @@ public partial class BeastmasterRotation
 		if (best >= 0)
 		{
 			why = finalFight
-				? $"in the final fight, it heals {value:P0} of the {missing:P0} you miss - nothing is worth anything after it"
+				? $"the final fight ends in {DataCenter.PackTimeToKill:F1} s, it heals {value:P0} of the {missing:P0} you miss - "
+					+ "nothing is worth anything after it"
 				: $"it heals {value:P0} of the {missing:P0} you miss, from {spare:P0} healing no fight ahead needs";
+			return best;
+		}
+
+		// A1009 ("Plätze über das Brett"): the next spoils will not fit - the smallest item that does not overheal makes room;
+		// it heals now what it would heal later.
+		if (!finalFight && SlotsShortForSpoils(crucible, out var free, out var spoils))
+		{
+			var least = float.MaxValue;
+			for (var i = 0; i < crucible->Inventory.Length; i++)
+			{
+				if (i != forFamiliar && TryItem(crucible, i, CrucibleItemKind.Heal, out var heal) && heal.Value <= missing && heal.Value < least)
+				{
+					best = i;
+					least = heal.Value;
+				}
+			}
+
+			if (best >= 0)
+			{
+				why = $"makes room: {free} item slot(s) free and a fight's spoils bring {spoils:0.0}; it heals {least:P0} of the "
+					+ $"{missing:P0} you miss";
+			}
 		}
 
 		return best;

@@ -770,8 +770,9 @@ richtet sich nach der Gefahr“ auf den Fall ohne Kampf.
 
 **Was gilt (A915):** Außerhalb des Kampfes (`DataCenter.InCombat` aus, die Bedingung des Spiels) geht von allen
 Heilungen jedes Jobs nur ein HoT, der als GCD ohne eigene Abklingzeit wirkt und nur MP oder nichts kostet (Regen,
-Aspected Benefic, Medica II und III). Erkannt am Wirktext („restores … HP“) und am Status, den die Aktion gibt; eine
-Aktion, die auch Schaden macht (Assise), fällt nicht darunter. Fähigkeiten mit Abklingzeit oder
+Aspected Benefic, Medica II und III). Erkannt am Wirktext und am Status, den die Aktion gibt (seit A1010 auch Heilung
+über Zeit, Barrieren und weniger erlittener Schaden, unten); eine Aktion, die auch Schaden macht (Assise), fällt nicht
+darunter. Fähigkeiten mit Abklingzeit oder
 Ladungen (Benediction, Tetragrammaton, Essential Dignity, Lustrate, Druochole, Second Wind), Heilungen aus einer Leiste
 (Lilien), GCDs mit eigener Abklingzeit (Pneuma) und direkte GCD-Heilungen (Cure II, Physick, Diagnosis) warten auf den
 Kampf. Zentral in `BasicCheck` („BasicCheck:OutOfCombatHeal“), ohne eine Zeile in den Rotationen; je Aktion und Pause
@@ -779,6 +780,66 @@ zwischen zwei Kämpfen eine Spurzeile „out-of-combat heal held: …“. Nicht 
 (`DotOnParty.AnyDot`) oder unter Doom steht – dort sinkt die Gesundheit auch ohne Kampf –, und das Crucible, wo die
 Begleiter ihre Verluste bis zum Ende tragen (Konzept 21, K11). Unberührt: Wiederbelebung, Esuna, Schilde und Abwehr vor
 dem Pull (Pre-Regen im Countdown ist ein HoT und bleibt).
+
+**Ergänzt (A1010).**
+- *Anlass:* seine Meldung vom 05.12.2026: „nach einem jobwechsel heilen sich heiler unter verbrauch von vielen
+  heilzaubern voll, obwohl dafür überhaupt kein bedarf besteht, da nicht im kampf oder nicht in instanz. absolut
+  überflüssige aktion“.
+- *Seine Präzisierung vom selben Tag:* „es geht nicht nur um instanzen, openworld wäre genauso betroffen, alles wo man
+  von gegnern angegriffen wird. aber wenn keine gefahr herrscht, dann ist eine heilung in der gegebenen form überflüssig“.
+- *Einordnung:* ein Defekt der Regel oben und eine Präzisierung. Wo Gegner angreifen können, in Instanzen wie im offenen
+  Gebiet, gilt die Regel oben. Wo keine Gefahr herrscht, ist jede Heilung überflüssig.
+- *Fehlerbild (sein Mitschnitt und seine Spur vom 05.12.2026, Build f773601bc):*
+  - Um 11:16:18 wechselte er im Gold Saucer auf Weißmagier. Seine LP standen danach bei 60.957 von 185.853, weil die
+    Höchst-LP des neuen Jobs über den mitgebrachten LP liegen.
+  - In 1,4 s wirkte RSR Regena, Refugium und Göttlicher Segen auf ihn. Benediktion, Tetragrammaton, Vita und Vitra
+    warteten (Spur „out-of-combat heal held“).
+  - In den Instanzen desselben Tages lag jede Aktion ohne Kampf 2 bis 3 s vor dem Kampfbeginn der Spur, also am Pull.
+- *Ursache:* Die Sperre erkennt eine Heilung nur am Text „restores … HP“. 20 der 194 Aktionen der vier Heiler heilen,
+  schützen oder mindern ohne diese Worte (`ActionTransient` englisch, xivapi v2, 05.12.2026):
+  - Heilung über Zeit: Asylum, Sacred Soil, Kerachole, Collective Unconscious, the Ewer, Regen.
+  - Schilde: Divine Benison, Divine Caress, the Spire, Haima, Panhaima.
+  - Minderung: Aquaveil, Plenary Indulgence, Temperance, Sun Sign, the Bole, Expedient, Fey Illumination.
+  - Verstärker der nächsten Heilung: Neutral Sect, Emergency Tactics.
+
+  Regen fiel bisher nur zufällig richtig aus: Die Sperre erkannte ihn nicht, und erlaubt ist er ohnehin.
+- *Was gilt:*
+  - *Erkennung:* Eine Heilung im Sinn der Sperre ist jede Aktion, deren Text HP wiederherstellt, Heilung über Zeit,
+    eine Barriere, Regen oder weniger erlittenen Schaden nennt.
+  - *Ohne Gefahr*, in einer Ruhezone, wartet außerhalb des Kampfes jede davon, auch der HoT. Die natürliche
+    Regeneration füllt in höchstens 30 s. Ruhezone heißt: das Flag des Spiels, wo der Ruhebonus gilt
+    (`TerritoryInfo.InSanctuary`, `MapRangeFlag1.RestBonusEffective`, FFXIVClientStructs 296b9cb, Werkzeugquelle). Das
+    sind Städte, Gold Saucer, Gasthäuser und Wohngebiete; dort greift kein Gegner an.
+  - *Wo Gegner angreifen können*, in Instanzen und im offenen Gebiet, gilt die Regel oben (nur der einfache HoT).
+    Schilde und Minderungen gehen außerhalb des Kampfes nur während eines Countdowns; das ist „vor dem Pull“ oben.
+  - *Ausnahmen wie bisher:* Schaden über Zeit oder Doom in der Gruppe, das Crucible, PvP. Wiederbelebung und Esuna sind
+    unberührt.
+- *Optionen:*
+  - (0) wie bisher.
+  - (A) nur die Erkennung erweitern.
+  - (B) wie A, dazu außerhalb einer Instanz gar nichts.
+  - (B') wie A, dazu in einer Ruhezone gar nichts.
+  - (C) wie B', hinter einer Einstellung.
+- *Abwägung im Kampf:*
+  - (A) nimmt Refugium und Göttlichen Segen weg, lässt aber Regena in der Stadt.
+  - (B) ließe im offenen Gebiet nach einem Kampf auch den HoT weg, wo der nächste Gegner kommen kann. Das widerlegt seine
+    Präzisierung.
+  - (B') erfüllt Meldung und Präzisierung.
+  - (C) trägt keinen eigenen Grund: In einer Ruhezone bringt keine dieser Aktionen etwas.
+  - *Gewählt:* (B').
+  - *Preis der Countdown-Bedingung:* Ein Schild vor einem Pull ohne Countdown kommt erst mit dem Kampfbeginn.
+- *Falsifikation:*
+  - *Kein Defekt:* Widerlegt durch seinen Mitschnitt (drei Aktionen ohne Gegner im Gold Saucer).
+  - *Option falsch, ein HoT in der Stadt hilft doch:* Nur wenn danach sofort ein Kampf beginnt. In einer Ruhezone beginnt
+    keiner.
+  - *Tragende Annahme:* Das Flag des Spiels deckt sich mit „kein Gegner greift an“. Belegt ist nur seine Bedeutung
+    Ruhebonus, nicht sein Wert im Gold Saucer am 05.12.2026. Gilt es dort nicht, wirkt RSR dort wie im offenen Gebiet:
+    nur Regena. Messweg: die Spurzeile „… in a sanctuary no enemy attacks …“ nach einem Jobwechsel in der Stadt;
+    Vorhersage `out-of-combat-sanctuary-hold`.
+  - *Ausgeliefert, und nichts ändert sich – warum?* Wenn eine Rotation an `BasicCheck` vorbei wirkt. Die Sperre sitzt
+    dort zentral.
+  - *Messweg:* Die Spur nennt dann „out-of-combat heal held: Refugium …“ und „… Göttlicher Segen …“ (Namen in der Sprache des Clients). Im Mitschnitt steht
+    nach einem Jobwechsel in einer Ruhezone keine Heilung ohne Gegner.
 
 - *Grundlage (gemessen, alle 19 Mitschnitte seiner Uploads):* Die natürliche Regeneration gibt außerhalb des Kampfes
   10 % der maximalen LP je 3-s-Tick – in Städten, im Gebiet, im Dungeon (Tam-Tara), im Raid (M2) und in Pilgers Pfad

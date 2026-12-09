@@ -148,6 +148,7 @@ public partial class MainWindow
 				gap => $"{TimeSpan.FromMilliseconds(gap).TotalSeconds:F1} s"),
 			SleepOutcomeTab(game),
 			SleepKindTab(game),
+			HarmfulCastTab(),
 			InterruptibleKindTab(),
 			DangerousAreaTab(),
 			CrucibleFightLoadTab(),
@@ -156,6 +157,8 @@ public partial class MainWindow
 			CrucibleFightNetTab(),
 			CrucibleCampPoolTab(),
 			CrucibleFamiliarRankTab(),
+			CrucibleSpoilsYieldTab(),
+			CrucibleHpPointsTab(),
 			SleepLimitTab(game),
 			DotTab(),
 			PenaltyTab(game),
@@ -346,6 +349,28 @@ public partial class MainWindow
 
 		Sort(rows);
 		return new LearnedTab("Sleep kinds", ["Enemy kind", "Resisted", "Lock"], rows);
+	}
+
+	// Concept 08, "Andere schädliche Wirkungen" (A995): enemy actions whose landing harmed beyond the hit, so their casts are
+	// stopped.
+	private static LearnedTab HarmfulCastTab()
+	{
+		var rows = new List<string[]>();
+		Dictionary<uint, int> casts;
+		lock (OtherConfiguration.HarmfulCastsGate)
+		{
+			casts = new Dictionary<uint, int>(OtherConfiguration.HarmfulEnemyCasts);
+		}
+
+		foreach (var (id, value) in casts)
+		{
+			var marks = (HarmfulCast)value;
+			rows.Add([ActionLabel(id), marks.HasFlag(HarmfulCast.HarmsMember) ? "yes" : "-",
+				marks.HasFlag(HarmfulCast.AidsEnemy) ? "yes" : "-"]);
+		}
+
+		Sort(rows);
+		return new LearnedTab("Harmful casts", ["Action", "Harmful status on a member", "Strengthened or healed an enemy"], rows);
 	}
 
 	// K4 of the Crucible (concept 21, A587): enemy kinds seen casting interruptibly on a board, by name.
@@ -588,6 +613,43 @@ public partial class MainWindow
 
 		Sort(rows);
 		return new LearnedTab("Crucible familiar ranks", ["Familiar", $"True rank, last result ({stored} kept for every character)"], rows);
+	}
+
+	// K13 of the Crucible (concept 21, "Plätze über das Brett", A1009): what the spoils of a fight brought on average, over every
+	// run - the shop keeps item slots for it and counts its healing.
+	private static LearnedTab CrucibleSpoilsYieldTab()
+	{
+		var rows = new List<string[]>();
+		if (BeastmasterRotation.SpoilsYield() is { } mean)
+		{
+			rows.Add([mean.Windows.ToString(), $"{mean.Items:0.00}", $"{mean.Gear:0.00}", $"{mean.Heal:P0}"]);
+		}
+
+		return new LearnedTab("Crucible spoils", ["Spoils counted", "Items a fight", "Gear a fight", "Healing a fight"], rows);
+	}
+
+	// A1011 of the Crucible (concept 21, P7): what a board's result gave for the HP at the end, and the points one more HP brings
+	// there - the last shop weighs gear that raises maximum HP by it.
+	private static LearnedTab CrucibleHpPointsTab()
+	{
+		var counts = new Dictionary<uint, int>();
+		lock (OtherConfiguration.CrucibleHpPointsGate)
+		{
+			foreach (var key in OtherConfiguration.CrucibleHpPoints.Keys)
+			{
+				counts[key >> 16] = counts.GetValueOrDefault(key >> 16) + 1;
+			}
+		}
+
+		var rows = new List<string[]>();
+		foreach (var (board, results) in counts)
+		{
+			rows.Add([board.ToString(), results.ToString(),
+				CrucibleBoard.HpPointsPerHp(board) is { } slope ? slope.ToString("0.000") : "-"]);
+		}
+
+		Sort(rows);
+		return new LearnedTab("Crucible HP points", ["Board", "Results kept", "Points a HP at the end"], rows);
 	}
 
 	private static LearnedTab SleepLimitTab(string? game)

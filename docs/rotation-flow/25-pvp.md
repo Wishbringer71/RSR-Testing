@@ -294,7 +294,8 @@ Job-Guide (`na.finalfantasyxiv.com/jobguide/<job>/`, PvP-Abschnitte, abgerufen 1
 (Aktionen mit `IsPvP`, Status); consolegameswiki „PvP" (1 Potenz = 1 LP). Werkzeugquellen, je Commit:
 WrathCombo a457838 (09.11.2026, PvP aller Jobs, rechnet noch mit Recuperate 15.000 und 2500 MP), BossModReborn 8ad17f97f
 (`RolePvPUtility`: Guard nach Zahl der Angreifer, Guard früh beenden; vier PvP-Rotationen). Gefunden, ohne Regel für
-RSR: priestkos/FrontlineAdvisor 301a95e (12.11.2026; „Fokus" ist dort die Großkompanie, die in Frontline zuerst
+RSR: priestkos/FrontlineAdvisor 301a95e (12.11.2026; seit Dezember 2026 als App in priestkos/KosHome, 36070ad, gleiche
+Anzeige, A1005; „Fokus" ist dort die Großkompanie, die in Frontline zuerst
 aufzuhalten ist, eine Strategieanzeige, keine Zielwahl je Aktion); nur nach ihrer Beschreibung erfasst: wrath16/PvpStats
 (Statistik), Petra105/PvPTopPlates (Anzeige), exatrines/AutoFrontline (Automatisierung ohne Spieler; nicht übernommen).
 *Unbelegt:* XeldarAlz/FFXIV-AutoPVPLimitBreak – eine Websuche beschrieb Zielwahl nach niedrigster effektiver

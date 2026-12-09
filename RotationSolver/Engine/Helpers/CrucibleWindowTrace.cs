@@ -50,9 +50,7 @@ internal static class CrucibleWindowTrace
 			}
 
 			// Clicks and input only: the pointer moving over the window sends events of its own every frame.
-			if ((AtkEventType)received.AtkEventType is AtkEventType.MouseOver or AtkEventType.MouseOut or AtkEventType.MouseMove
-				or AtkEventType.MouseWheel or AtkEventType.FocusStart or AtkEventType.FocusStop or AtkEventType.ListItemRollOver
-				or AtkEventType.ListItemRollOut)
+			if (BestiaryTrace.PointerOnly((AtkEventType)received.AtkEventType))
 			{
 				return;
 			}
@@ -86,6 +84,25 @@ internal static class CrucibleWindowTrace
 	private const int ResultRankBeforeBlock = 3;
 	private const int ResultRankAfterBlock = 4;
 	private const int FamiliarIconBase = 242000;
+
+	// A1011 (concept 21, P7): the result window's player HP at the end (value 11) and the points they brought (value 12),
+	// read in his 39 results of 15.11. to 05.12.2026 (the points on one line with the HP on each board).
+	private const int ResultHp = 11;
+	private const int ResultHpPoints = 12;
+	private const string ResultHpSeen = "XBMResult hp points";
+
+	// Once a run, at the first refresh that holds both values with HP.
+	private static unsafe bool ReadResultHpPoints(AtkValue* values, uint count)
+	{
+		if (!BestiaryTrace.TryReadValue(values, count, ResultHp, out var hp) || hp.Type != AtkValueType.UInt || hp.UInt == 0
+			|| !BestiaryTrace.TryReadValue(values, count, ResultHpPoints, out var points) || points.Type != AtkValueType.UInt)
+		{
+			return false;
+		}
+
+		CrucibleBoard.RecordHpPoints(CrucibleBoard.CurrentBoard, hp.UInt, points.UInt);
+		return true;
+	}
 
 	// Every value is checked - icon of a familiar, ranks within the highest, after not below before -; one that fails drops
 	// the whole reading, and the trace says so.
@@ -214,6 +231,10 @@ internal static class CrucibleWindowTrace
 		if (args.AddonName == ResultWindow && type == AddonEvent.PostRefresh)
 		{
 			ReadResultRanks((AtkValue*)values, count);
+			if (!_seen.Contains(ResultHpSeen) && ReadResultHpPoints((AtkValue*)values, count))
+			{
+				_ = _seen.Add(ResultHpSeen);
+			}
 		}
 
 		if (type == AddonEvent.PostRefresh && DataCenter.IsInCrucible && GearListStart(args.AddonName) is >= 0 and var first)

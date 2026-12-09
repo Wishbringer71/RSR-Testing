@@ -29,7 +29,10 @@ public partial class BeastmasterRotation
 		float MagicVulnerability, float Evasion, float Movement, float Slow, float Recovery, float Curing, bool Life,
 		bool SelfHarm, List<string> Resists, string RestItem = "", float EscapeChance = 0f, int TreasureItems = 0,
 		string KillStack = "", float KillStackTaken = 0f, int KillStackMax = 0, float DamageDealt = 0f, float PhysicalDealt = 0f,
-		float MagicDealt = 0f, float CritRate = 0f, float Haste = 0f, bool AlsoFamiliar = false);
+		float MagicDealt = 0f, float CritRate = 0f, float Haste = 0f, bool AlsoFamiliar = false, float BlockStrength = 0f,
+		float AbsorbChance = 0f, byte AbsorbAspect = 0, List<CrucibleProc>? Procs = null, float AutoAddPotency = 0f,
+		float CounterPotency = 0f, float LootRate = 0f, float TokenRate = 0f, float TPAccumulation = 0f, float TPRecover = 0f,
+		float RapidRecast = 0f, float CritPower = 0f);
 
 	/// <summary>
 	/// What a set of gear makes of the player's defences and of the team's pace, folded piece by piece (A830): his maximum HP
@@ -75,6 +78,9 @@ public partial class BeastmasterRotation
 			}
 
 		}
+
+		/// <summary>A1023: what the gear adds to his damage beyond its stats (added and counter damage, statuses).</summary>
+		public void ScalePlayer(float factor) => _player *= factor;
 
 		/// <summary>The team's pace: his share of its damage at his factor, the familiars' at theirs; 1 without gear.</summary>
 		public readonly float Pace => _share > 0f ? (_share * _player) + ((1f - _share) * _familiar * FamiliarFeed) : 1f;
@@ -193,6 +199,11 @@ public partial class BeastmasterRotation
 	// A662: by run (CrucibleBoard.Run), not by area - a new run on the same board is the same area and starts without gear.
 	private static (int Run, List<ushort> Gear, int Slots)? _gearSeen;
 
+	private static readonly List<CrucibleGear> _wornScratch = [];
+
+	// A1023: the scale's value of a token in the last shop weighed - its best offer's value per token; 0 before one.
+	private static float _valuePerToken;
+
 	// A808: the gear RSR took from a treasure in this run.
 	private static (int Run, List<ushort> Gear)? _gearTaken;
 
@@ -222,6 +233,27 @@ public partial class BeastmasterRotation
 
 		var before = _gearSeen is { } seen && seen.Run == CrucibleBoard.Run ? seen.Gear : null;
 		_gearSeen = (CrucibleBoard.Run, gear, slots);
+
+		// A1016: the block strength worn, for the cut a block is measured with. A1026: the TP accumulation, TP recovery, rapid
+		// recast and critical hit power worn, for what the TP gains, recoveries and critical hits are measured with.
+		float strength = 0f, accumulation = 0f, recover = 0f, rapid = 0f, power = 0f;
+		foreach (var id in gear)
+		{
+			if (CrucibleGearTable.TryGetValue(id, out var piece))
+			{
+				strength += piece.BlockStrength;
+				accumulation += piece.TPAccumulation;
+				recover += piece.TPRecover;
+				rapid += piece.RapidRecast;
+				power += piece.CritPower;
+			}
+		}
+
+		CrucibleBoard.WornBlockStrength = strength;
+		CrucibleBoard.WornTPAccumulation = accumulation;
+		CrucibleBoard.WornTPRecover = recover;
+		CrucibleBoard.WornRapidRecast = rapid;
+		CrucibleBoard.WornCritPower = power;
 		var same = before != null && before.Count == gear.Count;
 		for (var i = 0; same && i < gear.Count; i++)
 		{
@@ -242,6 +274,7 @@ public partial class BeastmasterRotation
 	/// </summary>
 	internal static (float Hp, float Taken, float Physical, float Magic) WornFactors()
 	{
+		// A1016: the fight's tests read this every frame - the pieces worn go into one list kept for it.
 		var fold = GearFold.Start(default);
 		if (_gearSeen is not { } seen || seen.Run != CrucibleBoard.Run)
 		{
@@ -249,14 +282,23 @@ public partial class BeastmasterRotation
 		}
 
 		var gear = CrucibleGearTable;
+		var worn = _wornScratch;
+		worn.Clear();
+		var blockStrength = 0f;
+		var movement = 0f;
 		foreach (var id in seen.Gear)
 		{
 			if (gear.TryGetValue(id, out var piece))
 			{
 				fold.Add(piece, default);
+				worn.Add(piece);
+				blockStrength += piece.BlockStrength;
+				movement += piece.Movement;
 			}
 		}
 
+		// A1016, A1026: as the shop's fold.
+		fold.Taken *= BlockFactor(blockStrength) * (1f - EventCover(worn)) * MovementFactor(movement);
 		return (fold.Hp, fold.Taken, fold.Physical, fold.Magic);
 	}
 
@@ -413,7 +455,35 @@ public partial class BeastmasterRotation
 	/// <summary>What the purchases did last, for the window.</summary>
 	public static string CrucibleShopStatus { get; private set; } = string.Empty;
 
-	/// <summary>K10: buy the recommended rows, one at a time, each checked before the next.</summary>
+	// A1011: the trade in the list - its row and the piece to sell before it - which "Buy" leaves to the sale.
+	// A1011, A1013: the rows bought only after the sale of a held piece, with that piece's name.
+	private static readonly List<(int Row, string Sell)> _shopSwaps = [];
+
+	// A1014: the pieces of the pool the picks need sold - Buy waits for them.
+	private static List<string> _shopSales = [];
+
+	// A1027: the held pieces a trade of the list sells first - row, kind and name, for "Sell and buy".
+	private static readonly List<(ushort Id, bool Gear, string Name)> _shopTradeDrops = [];
+
+	// A1027: the sales asked for with the window's button, and the one sent last - with how many of it were held then and
+	// when it was sent or the game last asked about it.
+	private static List<(ushort Id, bool Gear, string Name)>? _sellWanted;
+	private static (ushort Id, bool Gear, string Name, int Before, DateTime At)? _shopLastSell;
+
+	// A1027 (Daedalus be2e210, recording of 04.11.2026): the shop sells the item in slot k with [3, k], the gear in slot k with
+	// [4, k]; the game asks before each.
+	private const int ShopSellItemCallback = 3;
+	private const int ShopSellGearCallback = 4;
+
+	/// <summary>
+	/// A1027 (concept 21, "Plätze über das Brett"): in the last shop - no fight before the final fight - a piece of the pool
+	/// goes for tokens without a purchase: it does nothing after this shop. Not where the pool keeps it from tokens (Habitual
+	/// Hoarder, Walking Armory), not an item while Economic Ethos stands (whether a sale counts as a use is not known).
+	/// </summary>
+	private static bool LastShopSells((ushort Id, bool Gear, int Price, bool ForTokens) piece)
+		=> SpoilsAhead() is 0 && piece.ForTokens && (piece.Gear || !NoItemBonusAtStake);
+
+	/// <summary>K10: sell what the list sells (A1027), then buy the recommended rows, one at a time, each checked before the next.</summary>
 	public static void RequestCrucibleShop()
 	{
 		var rows = new List<int>();
@@ -422,9 +492,22 @@ public partial class BeastmasterRotation
 			rows.Add(pick.Row);
 		}
 
+		var sells = new List<(ushort Id, bool Gear, string Name)>();
+		foreach (var sell in CrucibleShopSells)
+		{
+			if (sell.Id != 0)
+			{
+				sells.Add((sell.Id, sell.Gear, sell.Name));
+			}
+		}
+
+		sells.AddRange(_shopTradeDrops);
+		_sellWanted = sells;
+		_shopLastSell = null;
 		_shopWanted = rows;
 		_shopLastBuy = null;
-		CrucibleShopStatus = rows.Count == 0 ? "nothing to buy" : $"buying {rows.Count}...";
+		CrucibleShopStatus = rows.Count == 0 && sells.Count == 0 ? "nothing to buy"
+			: sells.Count > 0 ? $"selling {sells.Count}, then buying {rows.Count}..." : $"buying {rows.Count}...";
 	}
 
 	/// <summary>
@@ -444,8 +527,11 @@ public partial class BeastmasterRotation
 		{
 			CrucibleShopOpen = false;
 			CrucibleShopRecommendation = [];
+			CrucibleShopSells = [];
 			_shopWanted = null;
 			_shopLastBuy = null;
+			_sellWanted = null;
+			_shopLastSell = null;
 			_shopKey = null;
 			_shopTraced = string.Empty;
 			CrucibleShopStatus = string.Empty;
@@ -489,6 +575,25 @@ public partial class BeastmasterRotation
 				}
 
 				CrucibleShopStatus = "the game asks - Yes buys on, No stops";
+
+				// A1027: a sale - the game must name the piece RSR sent; another one stops everything, and his No ends it.
+				if (_shopLastSell is { } sale)
+				{
+					_shopLastSell = sale with { At = DateTime.Now };
+					var asked = prompt->PromptText != null ? prompt->PromptText->NodeText.ToString() : string.Empty;
+					if (!asked.Contains(sale.Name, StringComparison.OrdinalIgnoreCase))
+					{
+						StopShop($"the game asks about another piece than {sale.Name} - answer No; stopped",
+							$"crucible shop: selling {sale.Name}, but the game asks \"{asked}\" - stopped");
+						return;
+					}
+
+					CrucibleShopStatus = $"the game asks to sell {sale.Name} - Yes sells on, No stops";
+				}
+			}
+			else if (_sellWanted is { Count: > 0 } || _shopLastSell != null)
+			{
+				SellNext(shop, reader);
 			}
 			else
 			{
@@ -504,6 +609,133 @@ public partial class BeastmasterRotation
 		{
 			// Coins and owned pieces are values of the same window, filled as late as the stock (above).
 		}
+	}
+
+	// A1027: ends the purchases and sales asked for, with the window's status and a trace line.
+	private static void StopShop(string status, string trace)
+	{
+		_shopWanted = null;
+		_sellWanted = null;
+		_shopLastSell = null;
+		CrucibleShopStatus = status;
+		DefenseTrace.Line(trace);
+	}
+
+	/// <summary>
+	/// A1027: the next sale of the list - the piece's slot (an item's in the board's inventory, gear's in the shop's list), the
+	/// shop's callback, and after the game's question, that it is gone before the next one.
+	/// </summary>
+	private static unsafe void SellNext(AtkUnitBase* shop, ReaderXBMContentsItemShop reader)
+	{
+		if (_shopLastSell is { } last)
+		{
+			if (HeldCount(last.Id, last.Gear, reader) < last.Before)
+			{
+				_shopLastSell = null;
+				_sellWanted?.RemoveAt(0);
+				DefenseTrace.Line($"crucible shop: sold {last.Name}");
+			}
+			else if ((DateTime.Now - last.At).TotalSeconds >= DataCenter.DefaultGCDTotal)
+			{
+				StopShop($"{last.Name} was not sold - stopped", $"crucible shop: {last.Name} not sold after the click - stopped");
+			}
+
+			return;
+		}
+
+		if (_sellWanted is not { Count: > 0 } wanted)
+		{
+			return;
+		}
+
+		var (id, gear, name) = wanted[0];
+		var slot = SlotOf(id, gear, reader);
+		if (slot < 0)
+		{
+			wanted.RemoveAt(0);
+			return;
+		}
+
+		ReadOnlySpan<int> sent = [gear ? ShopSellGearCallback : ShopSellItemCallback, slot];
+		var values = stackalloc AtkValue[sent.Length];
+		for (var i = 0; i < sent.Length; i++)
+		{
+			values[i] = default;
+			values[i].Type = AtkValueType.Int;
+			values[i].Int = sent[i];
+		}
+
+		_shopLastSell = (id, gear, name, HeldCount(id, gear, reader), DateTime.Now);
+		shop->FireCallback((uint)sent.Length, values, true);
+		CrucibleShopStatus = $"selling {name}...";
+		DefenseTrace.Line($"crucible shop: selling {name} (slot {slot} of the {(gear ? "gear" : "items")})");
+	}
+
+	// A1027: how many of a piece are held - an item in the board's inventory, gear in the shop's list.
+	private static unsafe int HeldCount(ushort id, bool gear, ReaderXBMContentsItemShop reader)
+	{
+		var count = 0;
+		if (gear)
+		{
+			foreach (var piece in reader.OwnedEntries)
+			{
+				count += piece.Owned && piece.Id == id ? 1 : 0;
+			}
+
+			return count;
+		}
+
+		if (CrucibleInventory() is var crucible && crucible != null)
+		{
+			for (var i = 0; i < crucible->Inventory.Length; i++)
+			{
+				count += crucible->Inventory[i].ItemId == id ? 1 : 0;
+			}
+		}
+
+		return count;
+	}
+
+	// A1027: the slot to sell a piece from - an item's in the board's inventory, gear's in the shop's list; -1 when not held.
+	private static unsafe int SlotOf(ushort id, bool gear, ReaderXBMContentsItemShop reader)
+	{
+		if (gear)
+		{
+			var k = 0;
+			foreach (var piece in reader.OwnedEntries)
+			{
+				if (piece.Owned && piece.Id == id)
+				{
+					return k;
+				}
+
+				k++;
+			}
+
+			return -1;
+		}
+
+		if (CrucibleInventory() is var crucible && crucible != null)
+		{
+			for (var i = 0; i < crucible->Inventory.Length; i++)
+			{
+				if (crucible->Inventory[i].ItemId == id)
+				{
+					return i;
+				}
+			}
+		}
+
+		return -1;
+	}
+
+	// The board's director, where the run's items are held; null off a board.
+	private static unsafe InstanceContentCrucibleOfTheUnbroken* CrucibleInventory()
+	{
+		var director = EventFramework.Instance() is var framework && framework != null ? framework->GetInstanceContentDirector() : null;
+		return director != null && director->InstanceContentType == InstanceContentType.CrucibleOfTheUnbroken
+			? (InstanceContentCrucibleOfTheUnbroken*)director
+			: null;
 	}
 
 	private static unsafe void BuyNext(AtkUnitBase* shop, List<ReaderXBMContentsItemShop.StockEntry> stock, List<int> wanted)
@@ -532,7 +764,8 @@ public partial class BeastmasterRotation
 		if (wanted.Count == 0)
 		{
 			_shopWanted = null;
-			CrucibleShopStatus = "bought";
+			_sellWanted = null;
+			CrucibleShopStatus = "done";
 			return;
 		}
 
@@ -540,6 +773,24 @@ public partial class BeastmasterRotation
 		if (row >= stock.Count || stock[row].Bought || !stock[row].Listed)
 		{
 			_ = wanted.Remove(row);
+			return;
+		}
+
+		// A1011: a trade waits for its sale - bought with no slot free, the game asks what to part with, and on 05.12.2026 the
+		// Ring of Sacrifice went for a shield.
+		if (_shopSales.Count > 0)
+		{
+			_shopWanted = null;
+			CrucibleShopStatus = $"sell {string.Join(", ", _shopSales)} in the shop first, then Buy again";
+			DefenseTrace.Line($"crucible shop: row {row} waits for the sale of {string.Join(", ", _shopSales)} - stopped");
+			return;
+		}
+
+		if (_shopSwaps.Find(trade => trade.Row == row) is { Sell: { Length: > 0 } } swap)
+		{
+			_shopWanted = null;
+			CrucibleShopStatus = $"sell {swap.Sell} in the shop first, then Buy again";
+			DefenseTrace.Line($"crucible shop: row {row} waits for the sale of {swap.Sell} - stopped");
 			return;
 		}
 
@@ -642,12 +893,271 @@ public partial class BeastmasterRotation
 		// and the healing he holds, only the cover against a status that kills whatever the HP - buying anything else ends the
 		// bonus Geizhals (500) for no danger the loads show.
 		var carries = CarriesToFinal(true, out var carried, out var heaviestWay);
-		var keepSpending = NoSpendBonusStands(boughtRows) && carries;
+		// A1012 (review N2): what the last shop's points weigh against while no token is spent - Geizhals.
+		var coinStands = NoSpendBonusStands(boughtRows);
+		var coinPoints = CrucibleBoard.BonusPoints(CrucibleBoard.ScoreBonus.CoinClutcher);
+		var keepSpending = coinStands && carries;
 
 		// K15 (A829, rule 2): weighed, and the tokens noted for the rate a fight, at every shop - also while Geizhals keeps it.
 		var keepTokens = TokensToKeep(budget, carries);
-		var picks = RankOffers(offers, budget, int.MaxValue, owned, gearSlots, heldItems, itemSlots, board, out var spent,
-			deathCoverOnly: keepSpending, keep: keepSpending ? 0 : keepTokens);
+
+		// A1014 ("Plätze über das Brett", 6): the pieces of no use on the way left - their slots and, where they may go for
+		// tokens, their price count for the purchases; sold afterwards is only what those need.
+		var tokensHeld = budget;
+		var pool = keepSpending ? [] : SalePool(heldItems, owned, board);
+		var poolGear = 0;
+		foreach (var (id, isGear, price, forTokens) in pool)
+		{
+			if (isGear && gear.TryGetValue(id, out var piece))
+			{
+				_ = owned.Remove(piece);
+				poolGear++;
+			}
+			else
+			{
+				_ = heldItems.Remove(id);
+			}
+
+			budget += forTokens ? price : 0;
+		}
+
+		var itemsBase = heldItems.Count;
+		var gearBase = owned.Count;
+
+		// A1009 ("Plätze über das Brett"): the items of the scale and of steps 5 and 6 go only into the slots the spoils before
+		// the final fight leave free.
+		var inflow = SpoilsInflow();
+		var itemsFree = Math.Max(0, itemSlots - heldItems.Count);
+		var itemReserve = Math.Min(itemsFree, (int)MathF.Ceiling(inflow.Items));
+		DefenseTrace.Line(inflow.Spoils > 0
+			? $"crucible slots: {itemsFree} item slot(s) free, ~{inflow.Items:0.0} item(s) and {inflow.Heal:P0} of your HP in healing "
+				+ $"expected from the spoils of {inflow.Spoils} fight(s) before the final fight (over {SpoilsYield()?.Windows ?? 0} spoils "
+				+ $"counted) - {itemsFree - itemReserve} slot(s) for items bought; {Math.Max(0, gearSlots - owned.Count)} gear slot(s) "
+				+ $"free, ~{inflow.Gear:0.0} piece(s) expected"
+			: $"crucible slots: {itemsFree} item slot(s) free - no slot kept for spoils: "
+				+ (SpoilsYield() == null ? "no spoils counted yet" : SpoilsAhead() == null ? "the way is not read" : "no spoils before the final fight"));
+		_shopSwaps.Clear();
+		_shopTradeDrops.Clear();
+
+		// A1023: what a token buys on the scale in this shop - the best offer's value per token -, for the tokens a piece
+		// of beast gear earns more ("Territory Tokens Earned").
+		_valuePerToken = 0f;
+		foreach (var (row, id, value, _) in OfferScale(offers, owned, BoardLoad(owned, board, out _), heldItems, 0f))
+		{
+			foreach (var (offerRow, _, price) in offers)
+			{
+				if (offerRow == row && price > 0)
+				{
+					_valuePerToken = Math.Max(_valuePerToken, value / price);
+				}
+			}
+		}
+
+		// A1011 (P6): the last shop before the final fight weighs gear by its points - while you carry the way without more
+		// purchases, after a second life and the cover against a status that kills (steps 1 and 2) and before the scale; else
+		// with what safety leaves. While Geizhals stands, only above its points.
+		List<CrucibleShopPick> picks;
+		int spent;
+		if (carries)
+		{
+			picks = RankOffers(offers, budget, int.MaxValue, owned, gearSlots, heldItems, itemSlots, board, out var coverSpent,
+				deathCoverOnly: keepSpending, keep: keepSpending ? 0 : keepTokens, itemReserve: itemReserve, lifeAndCoverOnly: true);
+			var rest = Without(offers, picks);
+			var points = PointPicks(rest, budget - coverSpent - keepTokens, owned, gearSlots, heldItems, board,
+				coinStands && coverSpent == 0 ? coinPoints : 0, poolGear, out var pointSpent);
+			spent = coverSpent + pointSpent;
+			picks.AddRange(points);
+			if (!keepSpending || points.Count > 0)
+			{
+				keepSpending = false;
+				picks.AddRange(RankOffers(Without(rest, points), budget - spent, int.MaxValue, owned, gearSlots, heldItems,
+					itemSlots, board, out var scaleSpent, keep: keepTokens, itemReserve: itemReserve));
+				spent += scaleSpent;
+			}
+		}
+		else
+		{
+			picks = RankOffers(offers, budget, int.MaxValue, owned, gearSlots, heldItems, itemSlots, board, out spent,
+				deathCoverOnly: keepSpending, keep: keepSpending ? 0 : keepTokens, itemReserve: itemReserve);
+			if (!keepSpending)
+			{
+				picks.AddRange(PointPicks(Without(offers, picks), budget - spent - keepTokens, owned, gearSlots, heldItems, board,
+					coinStands && spent == 0 ? coinPoints : 0, poolGear, out var lateSpent));
+				spent += lateSpent;
+			}
+		}
+
+		// A1009: with no slot of its kind free, the offer that brings the most over the weakest piece held, per token, as the
+		// last pick - the piece goes for tokens first. A1013: paid with what that piece sells for, the gain per token spent net,
+		// and again against what is then held, while a trade gains. A1015: as many pieces as the slot and the price ask, the
+		// offer bringing more than all of them together.
+		// A1015: what the trades did to the slots of each kind - a trade may buy into a slot a piece of the sale pool frees.
+		int tradeItems = 0, tradeGear = 0;
+		if (!keepSpending)
+		{
+			var tradeTaken = new HashSet<int>();
+			while (true)
+			{
+				(int Row, ushort Id, int Price, List<ushort> Drops, string Names, float Lost, float Worth, int Net, string Why)? best = null;
+				var bestGain = 0f;
+				foreach (var (row, id, price) in offers)
+				{
+					if (tradeTaken.Contains(row) || picks.Exists(pick => pick.Row == row)
+						|| TradeFor(id, price, budget - spent - keepTokens, heldItems, owned, itemSlots, gearSlots, board) is not { } trade)
+					{
+						continue;
+					}
+
+					var net = price - trade.Proceeds;
+					var gain = (trade.OfferWorth - trade.Lost) / Math.Max(net, 1);
+					if (gain > bestGain)
+					{
+						bestGain = gain;
+						best = (row, id, price, trade.Drops, trade.Names, trade.Lost, trade.OfferWorth, net, trade.Why);
+					}
+				}
+
+				if (best is not { } chosen)
+				{
+					break;
+				}
+
+				_ = tradeTaken.Add(chosen.Row);
+				var paid = chosen.Price - chosen.Net;
+				picks.Add(new CrucibleShopPick(chosen.Row, ClientItemName(chosen.Id, EnglishItemName(chosen.Id)), chosen.Price,
+					$"{chosen.Why}; sell {chosen.Names} (+{paid} tokens) first - "
+					+ (chosen.Drops.Count > 1 ? "they bring" : "it brings") + $" {chosen.Lost:P0} against {chosen.Worth:P0}"));
+				spent += chosen.Net;
+				_shopSwaps.Add((chosen.Row, chosen.Names));
+				foreach (var drop in chosen.Drops)
+				{
+					_shopTradeDrops.Add((drop, gear.ContainsKey(drop), ClientItemName(drop, EnglishItemName(drop))));
+
+					if (gear.TryGetValue(drop, out var gone))
+					{
+						_ = owned.Remove(gone);
+						tradeGear--;
+					}
+					else
+					{
+						_ = heldItems.Remove(drop);
+						tradeItems--;
+					}
+				}
+
+				if (gear.TryGetValue(chosen.Id, out var piece))
+				{
+					owned.Add(piece);
+					tradeGear++;
+				}
+				else
+				{
+					heldItems.Add(chosen.Id);
+					tradeItems++;
+				}
+			}
+		}
+
+		// A1014: of the pool, what the picks need - per kind the slots they take beyond those free, then the tokens they cost
+		// beyond those held, the best paid first; the rest stays held.
+		var sales = new List<CrucibleSellAdvice>();
+		var proceeds = 0;
+		if (pool.Count > 0)
+		{
+			int itemPicks = 0, gearPicks = 0, poolItems = pool.Count - poolGear;
+			foreach (var pick in picks)
+			{
+				if (_shopSwaps.Exists(trade => trade.Row == pick.Row))
+				{
+					continue;
+				}
+
+				foreach (var (row, id, _) in offers)
+				{
+					if (row == pick.Row)
+					{
+						gearPicks += gear.ContainsKey(id) ? 1 : 0;
+						itemPicks += !gear.ContainsKey(id) && CrucibleItems.ContainsKey(id) ? 1 : 0;
+					}
+				}
+			}
+
+			var itemsOver = itemsBase + itemPicks + tradeItems + poolItems - itemSlots;
+			var gearOver = gearBase + gearPicks + tradeGear + poolGear - gearSlots;
+			var sold = new bool[pool.Count];
+			for (var i = 0; i < pool.Count; i++)
+			{
+				if (pool[i].Gear ? gearOver > 0 : itemsOver > 0)
+				{
+					Sell(i, "makes room for the purchases");
+					gearOver -= pool[i].Gear ? 1 : 0;
+					itemsOver -= pool[i].Gear ? 0 : 1;
+				}
+			}
+
+			for (var i = 0; i < pool.Count && spent > tokensHeld + proceeds; i++)
+			{
+				if (!sold[i] && pool[i].ForTokens)
+				{
+					Sell(i, "pays for the purchases");
+				}
+			}
+
+			// A1027: the last shop - whatever of no use may go for tokens goes, bought for or not.
+			for (var i = 0; i < pool.Count; i++)
+			{
+				if (!sold[i] && LastShopSells(pool[i]))
+				{
+					Sell(i, "the last shop before the final fight: it does nothing after it");
+				}
+			}
+
+			for (var i = 0; i < pool.Count; i++)
+			{
+				if (sold[i])
+				{
+					continue;
+				}
+
+				if (pool[i].Gear && gear.TryGetValue(pool[i].Id, out var kept))
+				{
+					owned.Add(kept);
+				}
+				else if (!pool[i].Gear)
+				{
+					heldItems.Add(pool[i].Id);
+				}
+			}
+
+			void Sell(int i, string why)
+			{
+				sold[i] = true;
+				proceeds += pool[i].Price;
+				sales.Add(new CrucibleSellAdvice(ClientItemName(pool[i].Id, EnglishItemName(pool[i].Id)), pool[i].Price,
+					$"{why} - it brings nothing on the way left", pool[i].Id, pool[i].Gear));
+			}
+		}
+		else if (keepSpending)
+		{
+			// A1027: Geizhals spends no token on a sale - the last shop sells there too, untouched by the purchases.
+			foreach (var piece in SalePool(heldItems, owned, board))
+			{
+				if (LastShopSells(piece))
+				{
+					sales.Add(new CrucibleSellAdvice(ClientItemName(piece.Id, EnglishItemName(piece.Id)), piece.Price,
+						"the last shop before the final fight: it does nothing after it", piece.Id, piece.Gear));
+				}
+			}
+		}
+
+		_shopSales = sales.ConvertAll(static sale => sale.Name);
+
+		// A1009: what the spoils to come need the slot of. A1027: sold by "Sell and buy".
+		CrucibleShopSells = keepSpending ? [.. sales] : [.. sales, .. SellAdvice(heldItems, itemSlots, owned, gearSlots, board)];
+		foreach (var sell in CrucibleShopSells)
+		{
+			DefenseTrace.Line($"crucible shop: sell {sell.Name} (+{sell.Tokens} tokens) - {sell.Why}");
+		}
 		if (keepSpending)
 		{
 			DefenseTrace.Line($"crucible score: shop kept for the no-spending bonus (Geizhals) - you carry the heaviest way to the "
@@ -656,8 +1166,8 @@ public partial class BeastmasterRotation
 		}
 
 		CrucibleShopRecommendation = picks;
-		CrucibleShopTokens = (budget, budget - spent);
-		RecommendFeed(offers, budget - spent);
+		CrucibleShopTokens = (tokensHeld, tokensHeld + proceeds - spent);
+		RecommendFeed(offers, tokensHeld + proceeds - spent);
 		// A683: what the shop offered beside what RSR picked - on 08.11.2026 nothing against the Doom of board 2 was
 		// recommended, and the trace could not tell whether the shop held any.
 		var offered = new List<string>(offers.Count);
@@ -670,10 +1180,32 @@ public partial class BeastmasterRotation
 		if (traced != _shopTraced)
 		{
 			_shopTraced = traced;
-			DefenseTrace.Line($"crucible shop: {budget} tokens, weighed against {CrucibleShopBasis} - recommends "
-				+ (picks.Count > 0 ? string.Join(", ", picks.ConvertAll(static pick => pick.Name)) + $", {budget - spent} tokens left" : "nothing")
+			DefenseTrace.Line($"crucible shop: {tokensHeld} tokens, weighed against {CrucibleShopBasis} - recommends "
+				+ (picks.Count > 0 ? string.Join(", ", picks.ConvertAll(static pick => pick.Name)) + $", {tokensHeld + proceeds - spent} tokens left" : "nothing")
 				+ $"; offered: {string.Join(", ", offered)}");
+
+			// A1011: each pick with its reason - the list alone did not say why a piece was bought or what a trade sells.
+			foreach (var pick in picks)
+			{
+				DefenseTrace.Line($"crucible shop: {pick.Name} for {pick.Price} - {pick.Why}");
+			}
 		}
+	}
+
+	// A1011: the offers no pick has taken.
+	private static List<(int Row, ushort Item, int Price)> Without(List<(int Row, ushort Item, int Price)> offers,
+		List<CrucibleShopPick> picks)
+	{
+		var left = new List<(int Row, ushort Item, int Price)>(offers.Count);
+		foreach (var offer in offers)
+		{
+			if (!picks.Exists(pick => pick.Row == offer.Row))
+			{
+				left.Add(offer);
+			}
+		}
+
+		return left;
 	}
 
 	/// <summary>
@@ -683,7 +1215,7 @@ public partial class BeastmasterRotation
 	/// </summary>
 	private static unsafe List<CrucibleShopPick> RankOffers(List<(int Row, ushort Item, int Price)> offers, int budget, int maxPicks,
 		List<CrucibleGear> owned, int gearSlots, List<ushort> heldItems, int itemSlots, uint board, out int spentAll, bool oneScale = false,
-		bool deathCoverOnly = false, int keep = 0)
+		bool deathCoverOnly = false, int keep = 0, int itemReserve = 0, bool lifeAndCoverOnly = false)
 	{
 		// K15 (A829, rule 2): the tokens kept for "Talerregen" are spent only on the cover against a status that kills
 		// whatever the HP (step 2); every other step buys from what is above them.
@@ -693,31 +1225,9 @@ public partial class BeastmasterRotation
 		var gear = CrucibleGearTable;
 		var items = CrucibleItems;
 		var loads = CrucibleBoard.Loads;
-		var stretch = CrucibleBoard.FightsPerStretch;
 		offers = Unworn(offers, owned);
 
-		// The board's fights: the statuses they inflict that cost safety, and their enemies' sheet strength against
-		// intelligence.
-		var fights = board != 0 ? CrucibleBoard.FightsOfBoard(board) : [];
-		if (fights.Count == 0)
-		{
-			fights = CrucibleBoard.AllFights();
-		}
-
-		float strength = 0f, intelligence = 0f;
-		var harms = new HashSet<uint>();
-		foreach (var fight in fights)
-		{
-			foreach (var enemy in CrucibleBoard.EnemiesOf(fight))
-			{
-				strength += enemy.Strength;
-				intelligence += enemy.Intelligence;
-			}
-
-			harms.UnionWith(CrucibleBoard.HarmsOf(fight));
-		}
-
-		var load = LoadOf(owned, loads, strength, intelligence, stretch, board != 0);
+		var load = BoardLoad(owned, board, out var harms);
 
 		var bought = new HashSet<int>();
 		var itemsHeld = heldItems.Count;
@@ -752,7 +1262,30 @@ public partial class BeastmasterRotation
 			else if (items.TryGetValue(id, out var item) && item.Kind == CrucibleItemKind.Reraise && Take(row, price, false))
 			{
 				picks.Add(new CrucibleShopPick(row, ClientItemName(id, item.Name), price, $"a second life: Reraise, {item.Value:P0} chance"));
+				heldItems.Add(id);
 				life = true;
+			}
+		}
+
+		// A1019: a fallen familiar back, first after a second life - it misses every fight left without the horn.
+		if (!deathCoverOnly && FallenFamiliars() is { Count: > 0 } down)
+		{
+			var hornHeld = false;
+			foreach (var id in heldItems)
+			{
+				hornHeld |= items.TryGetValue(id, out var item) && item.Kind == CrucibleItemKind.ReviveFamiliar;
+			}
+
+			foreach (var (row, id, price) in offers)
+			{
+				if (!hornHeld && items.TryGetValue(id, out var item) && item.Kind == CrucibleItemKind.ReviveFamiliar
+					&& Take(row, price, false))
+				{
+					picks.Add(new CrucibleShopPick(row, ClientItemName(id, item.Name), price,
+						$"revives {down[0]}, fallen in this run - it misses every fight left without it"));
+					heldItems.Add(id);
+					hornHeld = true;
+				}
 			}
 		}
 
@@ -771,6 +1304,13 @@ public partial class BeastmasterRotation
 		// 4 (A659: before the HP scale). Against each other status of the board's fights that costs safety - control, actions
 		// prevented, damage over time: what HP and mitigation do not stop; the scale weighs only HP.
 		CoverStatuses(false);
+
+		// A1011, A1012 (review M1): the last shop's points come after a second life and the covers of steps 2 and 4.
+		if (lifeAndCoverOnly)
+		{
+			spentAll = spent;
+			return picks;
+		}
 
 		// A single pick (a treasure, A656): gear and items on one scale - the HP each brings over the rest of the board - once a
 		// fight is measured; the order below stays for the shop and before the first measurement.
@@ -874,7 +1414,7 @@ public partial class BeastmasterRotation
 			&& HealShareOf(item, owned) is var share && share > 0f ? share + 1f : 0f))
 		{
 			var item = items[id];
-			if (Take(row, price, false))
+			if (Take(row, price, false, true))
 			{
 				picks.Add(new CrucibleShopPick(row, ClientItemName(id, item.Name), price, $"heals {HealShareOf(item, owned):P0}"
 					+ (item.Kind == CrucibleItemKind.Heal && item.Allies ? " to you and allies" : string.Empty)
@@ -887,7 +1427,7 @@ public partial class BeastmasterRotation
 			&& item.Kind is CrucibleItemKind.Mitigate or CrucibleItemKind.NullifyPhysical or CrucibleItemKind.ReflectMagic ? item.Value + 1f : 0f))
 		{
 			var item = items[id];
-			if (Take(row, price, false))
+			if (Take(row, price, false, true))
 			{
 				picks.Add(new CrucibleShopPick(row, ClientItemName(id, item.Name), price, item.Kind switch
 				{
@@ -954,7 +1494,7 @@ public partial class BeastmasterRotation
 			foreach (var (row, id, price, _, why) in bestPicks)
 			{
 				var isGear = gear.TryGetValue(id, out var piece);
-				if (Take(row, price, isGear))
+				if (Take(row, price, isGear, true))
 				{
 					if (isGear)
 					{
@@ -979,7 +1519,8 @@ public partial class BeastmasterRotation
 			var held = new List<ushort>(heldItems);
 			var tokens = budget - spent;
 			var gearLeft = gearSlots - gearHeld;
-			var itemsLeft = itemSlots - itemsHeld;
+			// A1009: the items of the scale go only into the slots the spoils before the final fight leave free.
+			var itemsLeft = itemSlots - itemReserve - itemsHeld;
 			var picksLeft = maxPicks - bought.Count;
 			float total = 0f, healed = 0f;
 			var cost = 0;
@@ -1121,10 +1662,12 @@ public partial class BeastmasterRotation
 			return (choice, value, cost);
 		}
 
-		bool Take(int row, int price, bool isGear)
+		// A1009: a pick of the scale or of steps 5 and 6 (<paramref name="spare"/>) takes an item slot only beyond those the
+		// spoils before the final fight will fill.
+		bool Take(int row, int price, bool isGear, bool spare = false)
 		{
 			if (bought.Contains(row) || bought.Count >= maxPicks || price > budget - spent
-				|| (isGear ? gearHeld >= gearSlots : itemsHeld >= itemSlots))
+				|| (isGear ? gearHeld >= gearSlots : itemsHeld >= itemSlots - (spare ? itemReserve : 0)))
 			{
 				return false;
 			}
@@ -1206,6 +1749,40 @@ public partial class BeastmasterRotation
 	// heaviest fight by how it meets his defences, his own healing a fight, and the fights between two campsites.
 	private readonly record struct ShopLoad(float Physical, float Magic, float Other, float HeavyPhysical, float HeavyMagic,
 		float HeavyOther, float Healed, float Stretch);
+
+	/// <summary>
+	/// The load of the board's fights for <paramref name="owned"/> (K10 step 3), from their enemies' sheet strength against
+	/// intelligence - every fight of the Crucible while the board is not known -, and the statuses that cost safety in the
+	/// fights still reachable on the way (A1011: a serum against the Catoblepas of fight 17 was kept on a way without it); all
+	/// of the board's while the way is not read.
+	/// </summary>
+	private static ShopLoad BoardLoad(List<CrucibleGear> owned, uint board, out HashSet<uint> harms)
+	{
+		var fights = board != 0 ? CrucibleBoard.FightsOfBoard(board) : [];
+		if (fights.Count == 0)
+		{
+			fights = CrucibleBoard.AllFights();
+		}
+
+		var ahead = CrucibleRoute.BattlesAhead();
+		float strength = 0f, intelligence = 0f;
+		harms = [];
+		foreach (var fight in fights)
+		{
+			foreach (var enemy in CrucibleBoard.EnemiesOf(fight))
+			{
+				strength += enemy.Strength;
+				intelligence += enemy.Intelligence;
+			}
+
+			if (ahead is not { Count: > 0 } || ahead.Contains(fight))
+			{
+				harms.UnionWith(CrucibleBoard.HarmsOf(fight));
+			}
+		}
+
+		return LoadOf(owned, CrucibleBoard.Loads, strength, intelligence, CrucibleBoard.FightsPerStretch, board != 0);
+	}
 
 	/// <summary>
 	/// K10 step 3 (A570): the measured fights taken back to the player without his gear; before the first, a fight counts as
@@ -1312,7 +1889,8 @@ public partial class BeastmasterRotation
 			unspared += enemyLoads[i];
 		}
 		var worst = ahead + (1f - (Player is { MaxHp: > 0u } player ? player.GetHealthRatio() : 1f));
-		var healable = Math.Max(0f, worst - (holding * (1f + now.Recovery)) - healedChosen);
+		// A1009: less the healing the spoils bring before the final fight.
+		var healable = Math.Max(0f, worst - (holding * (1f + now.Recovery)) - healedChosen - SpoilsInflow().Heal);
 
 		// A796 (his rule of 14.11.2026, "entweder sinnvoll nutzen, oder nicht zum kauf vorschlagen"): K8 takes healing,
 		// protection and smoke bombs only below the potion line while an item bonus stands, so they are worth only the part
@@ -1442,7 +2020,25 @@ public partial class BeastmasterRotation
 					parts.Add($"a {piece.RestItem} at each of the {rests} campsite(s) on every way, the weakest counted: ~{restHealing:P0}");
 				}
 
-				var value = prevented + healing + curing + healingEnabled + extended + restHealing + escaped;
+				// A1023 (stage 3): the yield - the healing more spoils bring before the final fight, the tokens more fights
+				// earn before the last shop at what a token bought in the last weighing.
+				var inflow = SpoilsInflow();
+				var looted = piece.LootRate > 0f ? Math.Min(piece.LootRate * inflow.Heal, healable) : 0f;
+				var perFight = _tokenIncome.TryGetValue(CrucibleBoard.CurrentBoard, out var income) ? income : 0f;
+				var moreTokens = piece.TokenRate * perFight * (SpoilsAhead() ?? 0);
+				var bought = moreTokens * _valuePerToken;
+				if (looted > 0f || piece.LootRate > 0f)
+				{
+					parts.Add($"loot {piece.LootRate:+0%}: ~{looted:P0} of your HP in healing from {inflow.Spoils} spoils before the final fight");
+				}
+
+				if (piece.TokenRate > 0f)
+				{
+					parts.Add($"tokens {piece.TokenRate:+0%}: ~{moreTokens:0} more ({perFight:0} a fight measured, {SpoilsAhead() ?? 0} fight(s) ahead) "
+						+ $"at {_valuePerToken:P2} a token: ~{bought:P0}");
+				}
+
+				var value = prevented + healing + curing + healingEnabled + extended + restHealing + escaped + looted + bought;
 				if (value <= 0f)
 				{
 					parts.Add(now.Mean <= 0f && now.Heavy <= 0f
@@ -1457,10 +2053,17 @@ public partial class BeastmasterRotation
 					parts.Add($"the team deals damage x{pace:0.00} as fast");
 				}
 
+				// A1016: what its block strength, absorbing and granted statuses rest on, measured.
+				var basis = EffectBasis(piece);
+				if (basis.Length > 0)
+				{
+					parts.Add(basis);
+				}
+
 				var uncounted = UncountedEffects(id);
 				if (uncounted.Length > 0)
 				{
-					parts.Add($"not counted: {uncounted}");
+					parts.Add($"not weighed: {uncounted}");
 				}
 
 				result.Add((row, id, value, $"lasts the whole board, ~{value:P0} in all: {string.Join("; ", parts)}"));
@@ -1493,6 +2096,7 @@ public partial class BeastmasterRotation
 						CrucibleItemKind.NullifyPhysical => $"used once, nullifies {stacks} physical hits{lasting}: ~{value:P0}, {caught:P0} of your heaviest fight's physical damage",
 						CrucibleItemKind.ReflectMagic => $"used once, reflects magic attacks{lasting}: ~{value:P0}, {caught:P0} of your heaviest fight's magic damage",
 						CrucibleItemKind.Reraise => "a second life (weighed before this scale)",
+						CrucibleItemKind.ReviveFamiliar => ReviveWhy(),
 						CrucibleItemKind.AutoPotion => restores > 0f
 							? $"used against a boss, restores {item.Value:P0} below {item.AutoBelow:P0} of your HP for {autoSeconds:0} s, expiring with {expires:P0} each time: ~{value:P0} of the ~{healable:P0} your healing leaves"
 							: $"restores only below {item.AutoBelow:P0} of your HP, and your healing keeps you above it (~{healable:P0} left to heal)",
@@ -1565,8 +2169,9 @@ public partial class BeastmasterRotation
 			heavyPhysical + heavyMagic + (taken * load.HeavyOther / hp), heavyPhysical, heavyMagic, recovery);
 	}
 
-	// What a piece of gear does that the scale does not measure, from its English effect text: a stat of its own name
-	// ("Block Strength +50%") other than those the scale reads (A830: the pace stats it reads), and an element it absorbs.
+	// What a piece of gear does that the scale does not measure, from its English effect text: a stat of its own name other
+	// than those the scale reads (A830: the pace stats; A1016: block strength; A1023: loot and tokens; A1026: TP
+	// accumulation, rapid recast, movement) and the resistances steps 2 and 4 weigh.
 	private static string UncountedEffects(ushort id)
 	{
 		var text = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.XBMItem>(ClientLanguage.English)?.GetRowOrDefault(id)?.Unknown3.ExtractText();
@@ -1580,16 +2185,13 @@ public partial class BeastmasterRotation
 		{
 			var name = stat.Groups["stat"].Value.Trim();
 			if (name is not ("Maximum HP" or "Damage Taken" or "Physical Vulnerability" or "Magic Vulnerability" or "Evasion" or "Slow"
-				or "Damage Dealt" or "Physical Damage Dealt" or "Magic Damage Dealt" or "Critical Hit Rate" or "Haste")
+				or "Damage Dealt" or "Physical Damage Dealt" or "Magic Damage Dealt" or "Critical Hit Rate" or "Haste"
+				or "Block Strength" or "Loot Drop Rate" or "Territory Tokens Earned" or "TP Accumulation" or "Rapid Recast" or "Movement Speed")
+				&& !name.EndsWith(" Resistance", StringComparison.Ordinal)
 				&& !names.Contains(name))
 			{
 				names.Add(name);
 			}
-		}
-
-		if (text.Contains("absorb", StringComparison.OrdinalIgnoreCase))
-		{
-			names.Add("absorbing damage as HP");
 		}
 
 		return string.Join(", ", names);
@@ -1696,11 +2298,19 @@ public partial class BeastmasterRotation
 		}
 
 		var fold = GearFold.Start(basis, pets > 0 ? fed / pets : 1f);
+		var blockStrength = 0f;
+		var movement = 0f;
 		foreach (var piece in gear)
 		{
 			fold.Add(piece, basis);
+			blockStrength += piece.BlockStrength;
+			movement += piece.Movement;
 		}
 
+		// A1016: block strength on the blocks measured, and what the set prevents or heals back on an event. A1023: what it
+		// adds to your damage beyond its stats. A1026: the named actions its pace spares or brings.
+		fold.Taken *= BlockFactor(blockStrength) * (1f - EventCover(gear)) * MovementFactor(movement);
+		fold.ScalePlayer(PaceExtra(gear));
 		return fold;
 	}
 
@@ -2383,6 +2993,8 @@ public partial class BeastmasterRotation
 			}
 
 			var kill = GearKillStack.Match(text);
+			var absorb = ReadAbsorb(text);
+			var procs = ReadProcs(text);
 			gear[(ushort)row.RowId] = new CrucibleGear(row.Unknown2.ExtractText(), maxHp, taken, physical, magic, evasion, movement, slow,
 				GearRecovery.Match(text) is { Success: true } recovery ? Percent(recovery.Groups["share"].Value) : 0f,
 				GearCuring.Match(text) is { Success: true } curing ? Percent(curing.Groups["share"].Value) : 0f,
@@ -2393,7 +3005,10 @@ public partial class BeastmasterRotation
 				kill.Success ? kill.Groups["status"].Value : string.Empty,
 				kill.Success ? Percent(kill.Groups["share"].Value) : 0f,
 				kill.Success ? CountOf(kill.Groups["max"].Value) : 0,
-				dealt, physicalDealt, magicDealt, crit, haste, text.Contains(AlsoFamiliarText, StringComparison.Ordinal));
+				dealt, physicalDealt, magicDealt, crit, haste, text.Contains(AlsoFamiliarText, StringComparison.Ordinal),
+				ReadBlockStrength(text), absorb.Chance, absorb.Aspect, procs.Count > 0 ? procs : null,
+				PotencyOf(GearAutoAdd, text), PotencyOf(GearCounter, text), ShareOf(GearLootRate, text), ShareOf(GearTokenRate, text),
+				ShareOf(GearTPAccumulation, text), ShareOf(GearTPRecover, text), ShareOf(GearRapidRecast, text), PotencyOf(GearCritPower, text));
 		}
 
 		return gear;

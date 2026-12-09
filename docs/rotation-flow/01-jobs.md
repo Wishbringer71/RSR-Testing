@@ -677,7 +677,8 @@ Abklingzeiten aus dem Blatt (xivapi v2, 20.11.2026).
     eine lokale Variable nicht las (A944).
 - *Offen:* Apokalypsis (34581), ein Kanal für 140 Schaden über Zeit in einer Linie, 10 s, 120 s Abklingzeit, teilt sie
   mit Sterblichkeit (die RSR nutzt). Ob er sich gegen vier GCDs lohnt, hängt an seinem Tickabstand, den weder Text noch
-  Blatt nennen (weiß nicht); RSR drückt ihn nicht, hält ihn aber, wenn der Spieler ihn drückt (Konzept 14). Warten auf einen Mitschnitt: TODO,
+  Blatt nennen (weiß nicht; der Simulator XIV in the Shell, 573e6ac, rechnet 140 je Sekunde, eine Werkzeugquelle,
+  am Spiel unbelegt, A1005); RSR drückt ihn nicht, hält ihn aber, wenn der Spieler ihn drückt (Konzept 14). Warten auf einen Mitschnitt: TODO,
   „Blaumagier: Apokalypsis“.
 
 **Matschkuchen und Reinemachen: Erhaltung des Tanks aus dem Rudel** (Befund 20.11.2026, A942)
@@ -985,9 +986,12 @@ hängt fast jede an einer weiteren Bedingung des Spiels oder der Rotation, und j
   der Natur noch Gefahr oder Deckung ihn hält.
 - *Anspornen, Anfeuern:* Instinktstapel und TP-Grenzen. *Zähnefletschen, Provozieren:* die Deckung durch den Begleiter
   nach der Abwägung seiner und der eigenen Lebenspunkte (A530), Zähnefletschen dazu das Kampfzeichen von Brett 1.
-Kein Defekt belegbar. Die Teilgründe (`BasicCheck:<Teil>`, `Cooldown:<Teil>`) nennt die Zeile erst ab Build 33778ad29;
-der nächste Upload aus dem Crucible bestätigt oder widerlegt die Zuordnung (Vorhersagen
-`bst-horn-waits-for-lock`, `bst-axe-waits-for-tp`).
+Kein Defekt belegbar. Die Teilgründe (`BasicCheck:<Teil>`, `Cooldown:<Teil>`) nennt die Zeile ab Build 33778ad29. In
+den Spuren vom 05. und 06.12.2026 kamen dazu: beim Horn `BasicCheck:ActionCheck` (dieses Horn ist schon aktiv oder sein
+Platz leer) und `BasicCheck:GameStatus` (das Spiel sperrt es, solange ein Begleiter steht oder abzieht), bei der Axt
+`BasicCheck:ActionCheck` (unter 100 TP, oder 250 TP mit der Meisterschaft der Instinkte) und `NoTarget` (kein Gegner in
+Reichweite). Jeder andere Teilgrund widerlegt die Zuordnung (Vorhersagen `bst-horn-refused-by-condition`,
+`bst-axe-refused-by-condition`, A1024).
 
 **Die Leiste liest RSR aus ClientStructs (A621):** TP, TP des Begleiters, aktives Horn, Kompass, Kombozahl,
 Verwandtschaft und Instinkte kommen aus `JobGaugeManager.Instance()->Beastmaster` (FFXIVClientStructs
@@ -1447,7 +1451,9 @@ wenn das buch auf ist, und deaktivieren, wenn es geschlossen wurde"; A488):
 - *Was, je Zeile mit Uhrzeit, Kampfstatus und den drei Hornplätzen (Nummer im Buch und Begleiter):*
   - jedes Ereignis, das ein Agent empfängt (Agent, Art, alle Werte) – das ist der Rückruf, den ein Klick im Buch oder
     im Menü auslöst;
-  - jedes Klickereignis an Bestienbuch und Kontextmenü (Ereignisart, Parameter);
+  - jedes Klickereignis an Bestienbuch und Kontextmenü (Ereignisart, Parameter), ohne das Überfahren mit dem Zeiger
+    (A989: 8.622 der 17.257 Zeilen seines Abschnitts vom 28.11.2026 um 03:09 waren MouseOver und MouseOut; dieselbe
+    Auswahl wie bei der Crucible-Fensterspur);
   - jedes Kontextmenü, das aufgeht oder sich erneuert, mit allen Werten, also den Einträgen im Wortlaut des Clients;
   - jede Änderung der Hornplätze, sobald der Server sie bestätigt, und jeder Wechsel des Kampfstatus;
   - jeder Aufruf von `GameMain.ExecuteCommand` (Befehl, vier Werte, Ergebnis), auf den der Client einen Klick abbildet

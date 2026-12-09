@@ -30,8 +30,18 @@ public static partial class Watcher
 				// K10 shop (A569): what the player takes in the Crucible, physical or magic, for the gear that guards it.
 				if (effect.TargetID == player.GameObjectId && DataCenter.IsInCrucible && set.Action is { } action)
 				{
-					CrucibleBoard.RecordTaken(action.AttackType.RowId, FullAmount(damage), action.GetActionCate() == ActionCate.Autoattack);
+					// A1016: with whether he blocked or parried it and its aspect (the upper half of the second parameter, as K1 reads it).
+					CrucibleBoard.RecordTaken(action.AttackType.RowId, FullAmount(damage), action.GetActionCate() == ActionCate.Autoattack,
+						damage.type == ActionEffectType.BlockedDamage, damage.type == ActionEffectType.ParriedDamage,
+						CrucibleBoard.AspectOf(damage), action.RowId);
 				}
+			}
+			// A1023: a physical hit the player evaded, for the statuses granted on an evasion (Ninja Suit) - a gaze looked away
+			// from reads as a Miss too (his logs of 06.12.2026, Tödlicher Blick), and no evasion took it.
+			else if (effect.TargetID == player.GameObjectId && DataCenter.IsInCrucible && set.Action is { } missed
+				&& AttackTypeKind.IsPhysical(missed.AttackType.RowId) && effect.GetSpecificTypeEffect(ActionEffectType.Miss, out _))
+			{
+				CrucibleBoard.RecordEvaded();
 			}
 			else if (effect.GetSpecificTypeEffect(ActionEffectType.Heal, out var heal)
 				&& DataCenter.AllHostileTargetIds.Contains(effect.TargetID)
@@ -40,6 +50,57 @@ public static partial class Watcher
 				EnemyDanger.RecordHeal(source.GameObjectId, healed, FullAmount(heal));
 			}
 		}
+	}
+
+	// Concept 08, "Andere schädliche Wirkungen" (A995): what a landing of a cast enemy action did beyond its damage - a
+	// detrimental status on the player, a member or his objects; a beneficial status on an enemy, the caster included, or a
+	// heal of one. An action without a cast time is never cast and never stopped, so it teaches nothing.
+	private static void ObserveHarmfulCast(ActionEffectSet set, IBattleChara source, IBattleChara player)
+	{
+		if (set.Action is not { Cast100ms: > 0 } action)
+		{
+			return;
+		}
+
+		var statuses = Service.GetSheet<Lumina.Excel.Sheets.Status>();
+		var marks = HarmfulCast.None;
+		var shown = 0u;
+		foreach (var effect in set.TargetEffects)
+		{
+			var onYourSide = IsOnYourSide(effect.TargetID, player);
+			var onEnemy = !onYourSide && DataCenter.AllHostileTargetIds.Contains(effect.TargetID);
+			if (!onYourSide && !onEnemy)
+			{
+				continue;
+			}
+
+			effect.ForEach(entry =>
+			{
+				var found = HarmfulCast.None;
+				// Review A1001: only a status the game shows - the mechanics' hidden ones carry no icon, some of them category 1.
+				if (entry.type is ActionEffectType.ApplyStatusEffectTarget or ActionEffectType.ApplyStatusEffectSource && entry.value != 0
+					&& statuses.GetRowOrDefault(entry.value) is { Icon: not 0 } status)
+				{
+					// A status on the source lies on the enemy that cast it, whoever the effect names.
+					var onCaster = entry.type == ActionEffectType.ApplyStatusEffectSource;
+					found = status.StatusCategory == (byte)StatusCategory.Detrimental && onYourSide && !onCaster ? HarmfulCast.HarmsMember
+						: status.StatusCategory == (byte)StatusCategory.Beneficial && (onEnemy || onCaster) ? HarmfulCast.AidsEnemy
+						: HarmfulCast.None;
+				}
+				else if (entry.type == ActionEffectType.Heal && onEnemy && FullAmount(entry) > 0)
+				{
+					found = HarmfulCast.AidsEnemy;
+				}
+
+				if (found != HarmfulCast.None && (marks & found) == HarmfulCast.None)
+				{
+					marks |= found;
+					shown = entry.type == ActionEffectType.Heal ? 0u : entry.value;
+				}
+			});
+		}
+
+		HarmfulCasts.Learn(action, source.Name.TextValue, marks, shown);
 	}
 
 	// The player, a party member, or an object the player owns.

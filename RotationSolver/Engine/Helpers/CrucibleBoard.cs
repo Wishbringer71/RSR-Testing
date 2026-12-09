@@ -194,7 +194,60 @@ internal static class CrucibleBoard
 		Other,
 	}
 
-	private readonly record struct Hit(double At, float Amount, HitKind Kind);
+	/// <summary>A668: a hit on the player in a fight - seconds since its first hit, damage, kind; A1016: whether he blocked it,
+	/// and its aspect (<see cref="Aspect"/>).</summary>
+	internal readonly record struct Hit(double At, float Amount, HitKind Kind, bool Blocked = false, byte Aspect = 0);
+
+	// A1016 (concept 21, "Wirkungen außerhalb der Skala"): the hits on the player since RSR loaded that landed and those he
+	// blocked; per action the damage of its plain hits; the cut of each blocked hit against them per point of block strength
+	// worn; the damage per aspect. Until measured, his 19 Crucible logs of 11.11.-05.12.2026 (ACT, 2549 hits on him): 28 % of
+	// the hits blocked, a block cut 21 % without block strength - fallbacks from measurement, not game values.
+	private static int _hitsLanded, _hitsBlocked;
+	private static readonly Dictionary<uint, (double Sum, int Hits)> _plainByAction = [];
+	private static (double Sum, int Blocks) _blockCuts;
+	private static readonly Dictionary<byte, double> _takenByAspect = [];
+	private static double _takenAspected;
+	private const float BlockShareFallback = 0.28f;
+	private const float BlockCutFallback = 0.21f;
+	private const int PlainHitsForCut = 3;
+	private const int BlocksMeasured = 10;
+
+	// A1019: the familiars felled since RSR loaded, against the fights ended. Until ten fights, his logs of 11.11.-05.12.2026
+	// (ACT, 223 fights on the boards): 8 falls - a fallback from measurement, not a game value.
+	private static int _familiarFalls;
+	private const float FallsPerFightFallback = 8f / 223f;
+	private const int FightsForFalls = 10;
+
+	/// <summary>A1019: a familiar fell in its use.</summary>
+	internal static void RecordFamiliarFall() => _familiarFalls++;
+
+	/// <summary>A1019: the share of the fights that felled a familiar - measured after ten fights, else the fallback.</summary>
+	internal static float FallsPerFight => _allLoads.Fights >= FightsForFalls ? _familiarFalls / (float)_allLoads.Fights : FallsPerFightFallback;
+
+	/// <summary>A1019: what <see cref="FallsPerFight"/> stands on, for the shop's line.</summary>
+	internal static string FallsMeasured => _allLoads.Fights >= FightsForFalls
+		? $"{_familiarFalls} in {_allLoads.Fights} fights since RSR loaded"
+		: "fallback: 8 in 223 fights of your logs";
+
+	/// <summary>A1016: the block strength the gear worn adds (0.5 for +50 %), set where the gear held is read.</summary>
+	internal static float WornBlockStrength { get; set; }
+
+	/// <summary>A1016: the share of the hits that landed on the player he blocked - measured after ten blocks, else the fallback.</summary>
+	internal static float BlockShare => _hitsBlocked >= BlocksMeasured ? _hitsBlocked / (float)_hitsLanded : BlockShareFallback;
+
+	/// <summary>A1016: what a block takes off a hit per (1 + block strength) - measured after ten blocks, else the fallback.</summary>
+	internal static float BlockCut => _blockCuts.Blocks >= BlocksMeasured ? (float)(_blockCuts.Sum / _blockCuts.Blocks) : BlockCutFallback;
+
+	/// <summary>A1016: the aspect of a hit, the upper half of its second parameter (A582).</summary>
+	internal static byte AspectOf(ECommons.Hooks.ActionEffectTypes.EffectEntry entry) => (byte)(entry.param1 >> AspectShift);
+
+	/// <summary>A1016: the share of the player's damage taken that came with <paramref name="aspect"/>; 0 before any.</summary>
+	internal static float AspectShare(byte aspect)
+		=> _takenAspected > 0d && _takenByAspect.TryGetValue(aspect, out var taken) ? (float)(taken / _takenAspected) : 0f;
+
+	/// <summary>A1016: the hits of the heaviest fight - in this area, else over every board, as <see cref="Loads"/>.</summary>
+	internal static IReadOnlyList<Hit> HeaviestHits
+		=> _areaLoadsIn == DataCenter.TerritoryID && _areaLoads.Fights > 0 ? _areaHeaviestHits : _allHeaviestHits;
 
 	private static List<(uint Row, Enemy[] Enemies)> Fights => _fights ??= Read();
 
@@ -252,6 +305,249 @@ internal static class CrucibleBoard
 	}
 
 	private static uint _fightStartHp;
+
+	// A1022 (concept 21, "Wirkungen außerhalb der Skala", stage 2): when the fight in progress was told; the seconds of the
+	// fights ended since RSR loaded and how many; the player's critical hits and his uses per action in them (one use per
+	// action within a GCD, however many it hits).
+	private static DateTime _fightToldAt = DateTime.MinValue;
+	private static double _foughtSeconds;
+	private static int _fightsTimed;
+	private static int _playerCrits;
+	private static readonly Dictionary<uint, (int Uses, DateTime Last)> _ownUses = [];
+
+	// A1023: the hits on the player he evaded (a Miss), for the statuses granted on an evasion.
+	private static int _playerEvades;
+
+	/// <summary>A1023: a hit of an enemy on the player in a fight of the Crucible missed him. Effect handler.</summary>
+	internal static void RecordEvaded()
+	{
+		if (_fight != 0)
+		{
+			_playerEvades++;
+		}
+	}
+
+	/// <summary>A1023: the hits the player evaded per second of fight; 0 before a fight was timed.</summary>
+	internal static float EvadesPerSecond => _foughtSeconds > 0d ? (float)(_playerEvades / _foughtSeconds) : 0f;
+
+	// A1026 (concept 21, "Wirkungen außerhalb der Skala", stage 4): the player's TP gains in fights by size, each taken back to
+	// what it is without the TP accumulation worn; the TP recovered after an Intentional Combo against the recoveries the
+	// chance worn let expect; his hits; his crits with critical hit power worn apart from the others. A recovery gives 100
+	// TP (his logs of 11.11.-06.12.2026: every one of ten, 125 with +25 % TP accumulation), and until five are expected the
+	// rate stands at his logs' 10 of 22.75 expected - fallbacks from measurement, not game values.
+	private static int _tpLast = -1;
+	private static DateTime _tpLastAt;
+	private static readonly Dictionary<int, int> _tpGains = [];
+	private static int _tpRecoveries;
+	private static double _tpRecoveriesExpected;
+	private static DateTime _intentionalAt = DateTime.MinValue;
+	private static int _playerHits;
+	private static readonly Dictionary<uint, (double Crit, int Crits, double Plain, int Plains)> _critPowered = [];
+	private static double _critPowerWorn;
+	private static int _critPowerCrits;
+	internal const int TPRecovered = 100;
+	private const float RecoveryRateFallback = 10f / 22.75f;
+	private const double RecoveriesMeasured = 5d;
+	private const int PoweredCritsMeasured = 10;
+
+	/// <summary>A1026: the Intentional Combos (Sunstrider, Moonstalker), after which the gear's chance recovers TP.</summary>
+	internal static readonly uint[] IntentionalCombos = [44914, 44915];
+
+	/// <summary>A1026: the TP accumulation the gear worn adds (0.25 for +25 %), set where the gear held is read.</summary>
+	internal static float WornTPAccumulation { get; set; }
+
+	/// <summary>A1026: the chance to recover TP after an Intentional Combo the gear worn gives.</summary>
+	internal static float WornTPRecover { get; set; }
+
+	/// <summary>A1026: the rapid recast the gear worn gives.</summary>
+	internal static float WornRapidRecast { get; set; }
+
+	/// <summary>A1026: the critical hit power the gear worn gives, in the points its text states.</summary>
+	internal static float WornCritPower { get; set; }
+
+	/// <summary>A1026: the player's TP gauge, every frame on the board - a rise in a fight is a gain, or a recovery.</summary>
+	internal static void RecordPlayerTP(int tp)
+	{
+		var now = DateTime.Now;
+		if (_fight != 0 && _tpLast >= 0 && tp > _tpLast && (now - _tpLastAt).TotalSeconds <= DataCenter.DefaultGCDTotal)
+		{
+			// A recovery is the exact amount with the accumulation worn - Rally's 110 and 180 are not -, within a GCD of an
+			// Intentional Combo, whichever the game reports first; until the combo is seen it counts as a gain.
+			var gain = tp - _tpLast;
+			var bare = (int)Math.Round(gain / (1d + WornTPAccumulation));
+			_tpGains[bare] = _tpGains.GetValueOrDefault(bare) + 1;
+			_recoveryLike = gain == RecoveryAmount(WornTPAccumulation) ? (now, bare) : _recoveryLike;
+			TakeRecovery();
+		}
+
+		_tpLast = tp;
+		_tpLastAt = now;
+	}
+
+	private static (DateTime At, int Bare) _recoveryLike = (DateTime.MinValue, 0);
+
+	/// <summary>A1026: what a recovery gives with <paramref name="accumulation"/>, rounded down as every TP gain.</summary>
+	internal static int RecoveryAmount(float accumulation) => (int)Math.Floor((TPRecovered * (1d + accumulation)) + TPRounding);
+
+	// A1026: a gain of a recovery's size and an Intentional Combo within a GCD of each other - the gain moves to the recoveries.
+	private static void TakeRecovery()
+	{
+		if (_recoveryLike.At != DateTime.MinValue && _intentionalAt != DateTime.MinValue
+			&& Math.Abs((_recoveryLike.At - _intentionalAt).TotalSeconds) <= DataCenter.DefaultGCDTotal
+			&& _tpGains.GetValueOrDefault(_recoveryLike.Bare) > 0)
+		{
+			_tpGains[_recoveryLike.Bare]--;
+			_tpRecoveries++;
+			_recoveryLike = (DateTime.MinValue, 0);
+			_intentionalAt = DateTime.MinValue;
+		}
+	}
+
+	/// <summary>
+	/// A1026: the TP the player gains per second of fight with <paramref name="accumulation"/>, each gain rounded down as the
+	/// game does (+5 % leaves 13 and 15 as they are); recoveries apart. 0 before a fight was timed.
+	/// </summary>
+	internal static float TPGainPerSecond(float accumulation)
+	{
+		if (_foughtSeconds <= 0d)
+		{
+			return 0f;
+		}
+
+		var sum = 0d;
+		foreach (var (size, count) in _tpGains)
+		{
+			sum += count * Math.Floor((size * (1d + accumulation)) + TPRounding);
+		}
+
+		return (float)(sum / _foughtSeconds);
+	}
+
+	// A1026: what keeps 15 x 1.2 at 18 against the float's last digit - far below one TP.
+	private const double TPRounding = 1e-6;
+
+	/// <summary>A1026: the recoveries seen against those the chance worn let expect - measured after five, else the fallback.</summary>
+	internal static float TPRecoveryRate => _tpRecoveriesExpected >= RecoveriesMeasured
+		? (float)(_tpRecoveries / _tpRecoveriesExpected)
+		: RecoveryRateFallback;
+
+	/// <summary>A1026: what <see cref="TPRecoveryRate"/> stands on, for the shop's line.</summary>
+	internal static string TPRecoveryMeasured => _tpRecoveriesExpected >= RecoveriesMeasured
+		? $"{_tpRecoveries} in {_tpRecoveriesExpected:0.0} expected since RSR loaded"
+		: "fallback: 10 in 22.8 expected in your logs";
+
+	/// <summary>A1026: the share of the player's own hits that were critical; 0 before one.</summary>
+	internal static float PlayerCritRate => _playerHits > 0 ? _playerCrits / (float)_playerHits : 0f;
+
+	/// <summary>
+	/// A1026: what a point of critical hit power adds to a critical hit's extra damage - the gain with it worn against the gain
+	/// without, per point worn; NaN before ten critical hits with it are measured.
+	/// </summary>
+	internal static float CritPowerPerPoint
+	{
+		get
+		{
+			var (powered, poweredWeight) = CritGainOf(_critPowered);
+			var (plain, plainWeight) = CritGainOf(_critByAction);
+			return _critPowerCrits >= PoweredCritsMeasured && poweredWeight > 0 && plainWeight > 0 && _critPowerWorn > 0d
+				? (float)(((powered / poweredWeight) - (plain / plainWeight)) / (_critPowerWorn / _critPowerCrits))
+				: float.NaN;
+		}
+	}
+
+	/// <summary>A1026: the critical hits measured with critical hit power worn, for the shop's line.</summary>
+	internal static int CritsWithPower => _critPowerCrits;
+
+	/// <summary>
+	/// A1026: the player's abilities with a recast that dealt damage in the fights since RSR loaded - each with its uses per
+	/// second and its recast by the sheet, in seconds -, into <paramref name="into"/>.
+	/// </summary>
+	internal static void AbilityUses(List<(uint Action, float PerSecond, float Recast)> into)
+	{
+		into.Clear();
+		if (_foughtSeconds <= 0d)
+		{
+			return;
+		}
+
+		var sheet = Service.GetSheet<Lumina.Excel.Sheets.Action>();
+		foreach (var (action, seen) in _ownUses)
+		{
+			if (sheet.GetRowOrDefault(action) is { } row && row.GetActionCate() == ActionCate.Ability && row.Recast100ms > 0)
+			{
+				into.Add((action, (float)(seen.Uses / _foughtSeconds), row.Recast100ms / 10f));
+			}
+		}
+	}
+
+	/// <summary>A1023: the player's auto-attacks per second of fight - his actions the sheet files as auto-attacks.</summary>
+	internal static float AutoAttacksPerSecond
+	{
+		get
+		{
+			if (_foughtSeconds <= 0d)
+			{
+				return 0f;
+			}
+
+			var sheet = Service.GetSheet<Lumina.Excel.Sheets.Action>();
+			var uses = 0;
+			foreach (var (action, seen) in _ownUses)
+			{
+				uses += sheet.GetRowOrDefault(action) is { } row && row.GetActionCate() == ActionCate.Autoattack ? seen.Uses : 0;
+			}
+
+			return (float)(uses / _foughtSeconds);
+		}
+	}
+
+	/// <summary>A1023: the player's own damage per second of fight; 0 before a fight was timed.</summary>
+	internal static float PlayerDamagePerSecond => _foughtSeconds > 0d ? (float)(_playerDamage / _foughtSeconds) : 0f;
+
+	/// <summary>A1022: the fights ended and timed since RSR loaded - what the rates below stand on.</summary>
+	internal static int FightsTimed => _fightsTimed;
+
+	/// <summary>A1022: the mean length of a fight in seconds, from its telling to its end; 0 before the first.</summary>
+	internal static float MeanFightSeconds => _fightsTimed > 0 ? (float)(_foughtSeconds / _fightsTimed) : 0f;
+
+	/// <summary>A1022: the player's critical hits per second of fight; 0 before a fight was timed.</summary>
+	internal static float CritsPerSecond => _foughtSeconds > 0d ? (float)(_playerCrits / _foughtSeconds) : 0f;
+
+	/// <summary>A1022: the player's uses of <paramref name="actions"/> per second of fight; 0 before a fight was timed.</summary>
+	internal static float UsesPerSecond(uint[] actions)
+	{
+		if (_foughtSeconds <= 0d)
+		{
+			return 0f;
+		}
+
+		var uses = 0;
+		foreach (var action in actions)
+		{
+			uses += _ownUses.TryGetValue(action, out var seen) ? seen.Uses : 0;
+		}
+
+		return (float)(uses / _foughtSeconds);
+	}
+
+	/// <summary>A1022: the enemies the fights of <paramref name="board"/> list, on the mean - each must fall for its fight to end.</summary>
+	internal static float EnemiesPerFight(uint board)
+	{
+		var fights = FightsOfBoard(board);
+		if (fights.Count == 0)
+		{
+			return 0f;
+		}
+
+		var enemies = 0;
+		foreach (var fight in fights)
+		{
+			enemies += EnemiesOf(fight).Length;
+		}
+
+		return enemies / (float)fights.Count;
+	}
+
 	private static uint _fightPrevHp;
 	private static long _fightLowHp;
 	private static long _fightLastHp;
@@ -275,6 +571,7 @@ internal static class CrucibleBoard
 		var hp = player.CurrentHp;
 		if (_fightStartHp == 0)
 		{
+			_fightToldAt = DateTime.Now;
 			_fightStartHp = Math.Max(1u, hp);
 			_fightPrevHp = hp;
 			_fightLowHp = hp;
@@ -523,11 +820,17 @@ internal static class CrucibleBoard
 		/// <summary>"Unversehrte Bestien" (Selfless): every familiar at 100 % HP.</summary>
 		Selfless = 8,
 
+		/// <summary>"Wettrüsten" (Walking Armory): the board ended with at least ten pieces of beast gear (A1011).</summary>
+		WalkingArmory = 14,
+
 		/// <summary>"Sparsamkeit" (Economic Ethos): no crucible item used.</summary>
 		EconomicEthos = 15,
 
 		/// <summary>"Sammelleidenschaft" (Habitual Hoarder): ten crucible items held.</summary>
 		HabitualHoarder = 16,
+
+		/// <summary>"Geizhals" (Coin Clutcher): no territory token spent (A1011: what the last shop's points weigh against).</summary>
+		CoinClutcher = 19,
 
 		/// <summary>"Talerregen" (Rolling in Riches): at least 2,000 territory tokens held (A829).</summary>
 		RollingInRiches = 20,
@@ -1642,6 +1945,76 @@ internal static class CrucibleBoard
 		}
 	}
 
+	/// <summary>
+	/// A1011 (concept 21, P7): keeps what a board's result window gave for the player's HP at the end - the HP and the points
+	/// they brought, one entry per board and HP - and writes it to the trace. The points rise in a line with the HP; the sheet
+	/// names no factor.
+	/// </summary>
+	internal static void RecordHpPoints(uint board, uint hp, uint points)
+	{
+		if (board == 0 || hp == 0 || hp > ushort.MaxValue || board > ushort.MaxValue || points > int.MaxValue)
+		{
+			return;
+		}
+
+		// A1012 (review N5): below a threshold the points are capped at 0 (15.11.2026, board 1: 252 HP, 0 points) - off the
+		// line, so not learned.
+		if (points == 0)
+		{
+			DefenseTrace.Line($"crucible result: {hp} HP at the end brought 0 points on board {board} - capped at 0, not learned");
+			return;
+		}
+
+		lock (OtherConfiguration.CrucibleHpPointsGate)
+		{
+			OtherConfiguration.CrucibleHpPoints[(board << 16) | hp] = (int)points;
+			_hpPointsSlope = (0, -1, null);
+		}
+
+		DefenseTrace.Line($"crucible result: {hp} HP at the end brought {points} points on board {board}"
+			+ (HpPointsPerHp(board) is { } slope ? $" - {slope:0.000} points a HP over the results kept" : " - one result, no slope yet"));
+		_ = OtherConfiguration.SaveCrucibleHpPoints();
+	}
+
+	private static (uint Board, int Count, float? Slope) _hpPointsSlope = (0, -1, null);
+
+	/// <summary>
+	/// A1011 (concept 21, P7): the points one more HP at the end brings on <paramref name="board"/> - the slope of the line
+	/// through the results kept for it (least squares); null before two results with different HP.
+	/// </summary>
+	internal static float? HpPointsPerHp(uint board)
+	{
+		lock (OtherConfiguration.CrucibleHpPointsGate)
+		{
+			var store = OtherConfiguration.CrucibleHpPoints;
+			if (_hpPointsSlope.Board == board && _hpPointsSlope.Count == store.Count)
+			{
+				return _hpPointsSlope.Slope;
+			}
+
+			double n = 0, sx = 0, sy = 0, sxx = 0, sxy = 0;
+			foreach (var (key, points) in store)
+			{
+				if (key >> 16 != board)
+				{
+					continue;
+				}
+
+				double hp = key & 0xFFFF;
+				n++;
+				sx += hp;
+				sy += points;
+				sxx += hp * hp;
+				sxy += hp * points;
+			}
+
+			var spread = (n * sxx) - (sx * sx);
+			float? slope = n >= 2 && spread > 0 ? (float)(((n * sxy) - (sx * sy)) / spread) : null;
+			_hpPointsSlope = (board, store.Count, slope is > 0f ? slope : null);
+			return _hpPointsSlope.Slope;
+		}
+	}
+
 	/// <summary>A729: the sync rank of <paramref name="board"/> (XBMContent's SyncRank, Lumina's Unknown36); 0 when the row is missing.</summary>
 	internal static int SyncRank(uint board)
 	{
@@ -1786,8 +2159,37 @@ internal static class CrucibleBoard
 			_playerMagic += amount;
 		}
 
-		var seen = _critByAction.GetValueOrDefault(action);
-		_critByAction[action] = (entry.param0 & CriticalHitMark) != 0
+		// A1022: a critical hit for the statuses granted on one; a use per action within a GCD for those granted on a combo.
+		var critical = (entry.param0 & CriticalHitMark) != 0;
+		_playerCrits += critical ? 1 : 0;
+		_playerHits++;
+		var now = DateTime.Now;
+		var used = _ownUses.GetValueOrDefault(action);
+		if ((now - used.Last).TotalSeconds > DataCenter.DefaultGCDTotal)
+		{
+			used.Uses++;
+
+			// A1026: an Intentional Combo - the worn chance to recover TP after it.
+			if (Array.IndexOf(IntentionalCombos, action) >= 0)
+			{
+				_intentionalAt = now;
+				_tpRecoveriesExpected += WornTPRecover;
+				TakeRecovery();
+			}
+		}
+
+		_ownUses[action] = (used.Uses, now);
+
+		// A1026: the hits with critical hit power worn apart, so the gain without it stays its own.
+		var crits = WornCritPower > 0f ? _critPowered : _critByAction;
+		if (WornCritPower > 0f && critical)
+		{
+			_critPowerWorn += WornCritPower;
+			_critPowerCrits++;
+		}
+
+		var seen = crits.GetValueOrDefault(action);
+		crits[action] = critical
 			? (seen.Crit + amount, seen.Crits + 1, seen.Plain, seen.Plains)
 			: (seen.Crit, seen.Crits, seen.Plain + amount, seen.Plains + 1);
 	}
@@ -1817,16 +2219,12 @@ internal static class CrucibleBoard
 	private static long _paceHits, _paceBasisAt = -1;
 	private static (float Share, float Physical, float FamiliarPhysical, float CritGain, float Auto) _paceBasis;
 
-	private static (float Share, float Physical, float FamiliarPhysical, float CritGain, float Auto) WeighPace()
+	// A830, A1026: a critical hit's extra damage over a plain one per action, summed weighted by its critical hits.
+	private static (double Gain, int Weight) CritGainOf(Dictionary<uint, (double Crit, int Crits, double Plain, int Plains)> byAction)
 	{
-		var familiarTyped = _familiarPhysical + _familiarMagic;
-		var familiar = _familiarAuto + _familiarTrick + _familiarRelease + _familiarOther;
-		var share = _playerDamage > 0d ? (float)(_playerDamage / (_playerDamage + familiar)) : PlayerShareFallback;
-		var typed = _playerPhysical + _playerMagic;
-		var physical = typed > 0d ? (float)(_playerPhysical / typed) : 1f;
 		double gain = 0d;
 		var weight = 0;
-		foreach (var (_, hits) in _critByAction)
+		foreach (var (_, hits) in byAction)
 		{
 			if (hits.Crits > 0 && hits.Plains > 0 && hits.Plain > 0d)
 			{
@@ -1834,6 +2232,18 @@ internal static class CrucibleBoard
 				weight += hits.Crits;
 			}
 		}
+
+		return (gain, weight);
+	}
+
+	private static (float Share, float Physical, float FamiliarPhysical, float CritGain, float Auto) WeighPace()
+	{
+		var familiarTyped = _familiarPhysical + _familiarMagic;
+		var familiar = _familiarAuto + _familiarTrick + _familiarRelease + _familiarOther;
+		var share = _playerDamage > 0d ? (float)(_playerDamage / (_playerDamage + familiar)) : PlayerShareFallback;
+		var typed = _playerPhysical + _playerMagic;
+		var physical = typed > 0d ? (float)(_playerPhysical / typed) : 1f;
+		var (gain, weight) = CritGainOf(_critByAction);
 
 		return (share, physical, familiarTyped > 0d ? (float)(_familiarPhysical / familiarTyped) : physical,
 			weight > 0 ? (float)(gain / weight) : CritGainFallback, _takenAll > 0d ? (float)(_takenAuto / _takenAll) : AutoTakenFallback);
@@ -1943,12 +2353,33 @@ internal static class CrucibleBoard
 	/// K10 shop (A569): a hit of an enemy on the player in a fight of the Crucible, <paramref name="amount"/> damage of an
 	/// action of <paramref name="attackType"/> (the action sheet's AttackType). Effect handler, game thread.
 	/// </summary>
-	internal static void RecordTaken(uint attackType, uint amount, bool autoAttack = false)
+	internal static void RecordTaken(uint attackType, uint amount, bool autoAttack = false, bool blocked = false, bool parried = false,
+		byte aspect = 0, uint action = 0)
 	{
 		if (_fight == 0 || amount == 0)
 		{
 			return;
 		}
+
+		// A1016: the block share, the cut of a block against the plain hits of the same action, the damage per aspect. A1020:
+		// in the same fight - the gear does not change within one, and a new piece between fights read as a stronger block.
+		_hitsLanded++;
+		if (blocked)
+		{
+			_hitsBlocked++;
+			if (_plainByAction.TryGetValue(action, out var plain) && plain.Hits >= PlainHitsForCut && plain.Sum > 0d)
+			{
+				var cut = 1d - (amount / (plain.Sum / plain.Hits));
+				_blockCuts = (_blockCuts.Sum + (Math.Max(0d, cut) / (1d + WornBlockStrength)), _blockCuts.Blocks + 1);
+			}
+		}
+		else if (!parried)
+		{
+			_plainByAction[action] = _plainByAction.TryGetValue(action, out var plain) ? (plain.Sum + amount, plain.Hits + 1) : (amount, 1);
+		}
+
+		_takenByAspect[aspect] = (_takenByAspect.TryGetValue(aspect, out var byAspect) ? byAspect : 0d) + amount;
+		_takenAspected += amount;
 
 		_paceHits++;
 		_takenAll += amount;
@@ -1970,7 +2401,7 @@ internal static class CrucibleBoard
 			_fightFirstHit = now;
 		}
 
-		_fightHits.Add(new Hit((now - _fightFirstHit).TotalSeconds, amount, kind));
+		_fightHits.Add(new Hit((now - _fightFirstHit).TotalSeconds, amount, kind, blocked, aspect));
 	}
 
 	/// <summary>
@@ -2269,6 +2700,32 @@ internal static class CrucibleBoard
 	private static void FinishLoad()
 	{
 		LearnLoad();
+
+		// A1022: the fight's length, from its telling.
+		if (_fightToldAt != DateTime.MinValue)
+		{
+			_foughtSeconds += (DateTime.Now - _fightToldAt).TotalSeconds;
+			_fightsTimed++;
+			_fightToldAt = DateTime.MinValue;
+		}
+
+		// A1016: what the gear's block strength and absorbing are weighed with (concept 21, "Wirkungen außerhalb der Skala").
+		if (_hitsLanded > 0)
+		{
+			var aspects = new List<string>();
+			foreach (var (aspect, taken) in _takenByAspect)
+			{
+				if (aspect != 0 && taken > 0d)
+				{
+					aspects.Add($"{(Aspect)aspect} {taken / _takenAspected:P0}");
+				}
+			}
+
+			DefenseTrace.Line($"crucible hits: {_hitsBlocked} of {_hitsLanded} hits on you blocked - {BlockShare:P0}"
+				+ (_hitsBlocked >= BlocksMeasured ? string.Empty : " (fallback, fewer than ten blocks)") + $"; a block cuts {BlockCut:P0} "
+				+ $"x (1 + block strength) over {_blockCuts.Blocks} measured" + (_blockCuts.Blocks >= BlocksMeasured ? string.Empty : " (fallback)")
+				+ $"; damage by aspect: {(aspects.Count > 0 ? string.Join(", ", aspects) : "none aspected")}");
+		}
 		if (_areaLoadsIn != _tracedArea)
 		{
 			_areaLoadsIn = _tracedArea;
@@ -2291,6 +2748,7 @@ internal static class CrucibleBoard
 		_allLoads = Add(_allLoads, _fightLoad);
 		_fightLoad = default;
 		_fightHits.Clear();
+		_plainByAction.Clear();
 		_stretchFights++;
 		_runFights++;
 

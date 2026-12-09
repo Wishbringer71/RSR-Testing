@@ -1,0 +1,16 @@
+[
+ {
+  "id": "harmful-cast-learned-line-form",
+  "archive": "A995",
+  "kind": "each",
+  "situation": "learned: .+ - its casts are worth stopping from now on",
+  "match": "learned: .+ #[0-9]+ of .+ (lays a harmful status on a member|strengthens or heals an enemy|lays a harmful status on a member and strengthens or heals an enemy) \\((a heal|.* #[0-9]+)\\) - its casts are worth stopping from now on$"
+ },
+ {
+  "id": "melee-stun-stop-not-interruptible",
+  "archive": "A996",
+  "kind": "each",
+  "situation": "stop a cast -> (Stolperfalle|Leg Sweep) #7863 on ",
+  "match": "stop a cast -> (Stolperfalle|Leg Sweep) #7863 on .+, interruptible False, needs [0-9]+[,.][0-9] s$"
+ }
+]

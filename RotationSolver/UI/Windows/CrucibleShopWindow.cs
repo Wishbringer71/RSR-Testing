@@ -7,7 +7,7 @@ namespace RotationSolver.UI.Windows;
 /// <summary>
 /// K10 of the Crucible (concept 21, Laden, A569; feed for the final fight, K14, A631): while a shop on a board is open and the
 /// beastmaster rotation runs, what RSR recommends buying, why, what it weighs the protective gear against, a button that buys
-/// the list, and the feed for the final fight. Nothing is bought without the click (decision C, A533).
+/// the list, and the feed for the final fight. Nothing is bought or sold without the click (decision C, A533; A1027).
 /// </summary>
 internal sealed class CrucibleShopWindow : RecommendationWindow
 {
@@ -47,6 +47,20 @@ internal sealed class CrucibleShopWindow : RecommendationWindow
 			}
 		}
 
+		// A1009: pieces with no use on the way left whose slot the spoils to come need. A1027: sold by "Sell and buy".
+		var sells = BeastmasterRotation.CrucibleShopSells;
+		if (sells.Count > 0)
+		{
+			using (Section("crucible_sell", "Sell", FontAwesomeIcon.Coins, "sold first by Sell and buy"))
+			{
+				foreach (var sell in sells)
+				{
+					Line(sell.Name, $"+{sell.Tokens}");
+					Note(sell.Why);
+				}
+			}
+		}
+
 		// K14 (A631, A657): feed for the final fight, for the free feed slots of its plan; bought and fed by hand.
 		var feed = BeastmasterRotation.CrucibleFeedRecommendation;
 		if (feed.Count > 0 || BeastmasterRotation.CrucibleFeedNote.Length > 0)
@@ -66,7 +80,7 @@ internal sealed class CrucibleShopWindow : RecommendationWindow
 
 		// A816: the purchase and its status below the scrolled content, always in sight.
 		Footer();
-		if (Action("##crucible_shop_buy", "Buy", FontAwesomeIcon.ShoppingCart, picks.Count > 0))
+		if (Action("##crucible_shop_buy", sells.Count > 0 ? "Sell and buy" : "Buy", FontAwesomeIcon.ShoppingCart, picks.Count > 0 || sells.Count > 0))
 		{
 			BeastmasterRotation.RequestCrucibleShop();
 		}

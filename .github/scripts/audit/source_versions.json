@@ -3,8 +3,8 @@
  "sources": [
   {
    "repo": "aers/FFXIVClientStructs",
-   "commit": "a318c0b05",
-   "date": "2026-11-26",
+   "commit": "296b9cb04ada288d4b4fc0f0376bc04695d22e3c",
+   "date": "2026-12-05",
    "use": "Client-API"
   },
   {
@@ -21,38 +21,38 @@
   },
   {
    "repo": "awgil/ffxiv_bossmod",
-   "commit": "02a16b442",
-   "date": "2026-11-19",
+   "commit": "6e74941cb",
+   "date": "2026-12-03",
    "use": "BossMod (Original)"
   },
   {
    "repo": "BeirutaNa1na/RotationSolverReborn",
-   "commit": "815a5a860",
-   "date": "2026-11-27",
+   "commit": "ab85a41d0",
+   "date": "2026-12-03",
    "use": "Beiruta-Rotationen"
   },
   {
    "repo": "dajoey/lalalazy",
-   "commit": "4f20d098d",
-   "date": "2026-11-26",
+   "commit": "b5ad96ec7",
+   "date": "2026-12-06",
    "use": "GluttonyCombo, LazyCrucible: Crucible-Aufzeichnungen, Sanduhr, Futter (A674, A679)"
   },
   {
    "repo": "FFXIV-CombatReborn/BossmodReborn",
-   "commit": "a4fd07db9",
-   "date": "2026-11-26",
+   "commit": "30dea8fa2589a7c1a0fcc6ee1a3a640ac5d9959f",
+   "date": "2026-12-05",
    "use": "Crucible-Module, Mechaniken, Vertrag mit RSR (Konzept 21, Code.md), Blickliste GazeActions.g.cs (Konzept 13), Projektion in die 3D-Welt und Ringe im Modulcode (Konzept 13, A921)"
   },
   {
    "repo": "getsetmind/dalamudmcp",
-   "commit": "731458f034b4560afcfa99819b0dfc9c68904a85",
-   "date": "2026-08-26",
+   "commit": "7d485aa7a",
+   "date": "2026-12-06",
    "use": "Automatisierung (A160)"
   },
   {
    "repo": "goatcorp/Dalamud",
-   "commit": "d0e93484f",
-   "date": "2026-11-19",
+   "commit": "4855e8ed9",
+   "date": "2026-12-06",
    "use": "Client-API"
   },
   {
@@ -63,8 +63,8 @@
   },
   {
    "repo": "Knightmore/Henchman",
-   "commit": "471c0dea4",
-   "date": "2026-11-26",
+   "commit": "57f4c0bd5",
+   "date": "2026-11-30",
    "use": "Automatisierung (A160)"
   },
   {
@@ -99,14 +99,14 @@
   },
   {
    "repo": "LTS-FFXIV/RebornMaterial",
-   "commit": "1e29926f6",
-   "date": "2026-11-26",
+   "commit": "4d46e1608",
+   "date": "2026-12-06",
    "use": "Oberfläche (Hilfsfenster)"
   },
   {
    "repo": "NightmareXIV/ECommons",
-   "commit": "a097352d0",
-   "date": "2026-11-27",
+   "commit": "bd8644afa",
+   "date": "2026-12-06",
    "use": "Client-API"
   },
   {
@@ -117,32 +117,32 @@
   },
   {
    "repo": "ofnature/Daedalus",
-   "commit": "06215d972",
-   "date": "2026-11-27",
+   "commit": "be2e210f7",
+   "date": "2026-12-06",
    "use": "Feldnotizen, Rotationen aller Jobs, Crucible (A600, A660)"
   },
   {
    "repo": "OverlayPlugin/cactbot",
-   "commit": "33896d3e2",
-   "date": "2026-11-18",
+   "commit": "9cbe9dd22",
+   "date": "2026-12-05",
    "use": "Mitschnittformat, Zeitleisten"
   },
   {
    "repo": "OverlayPlugin/OverlayPlugin",
-   "commit": "af064b3",
-   "date": "2026-11-18",
+   "commit": "e4974907b",
+   "date": "2026-12-03",
    "use": "Mitschnittzeile 261: Speicherstellen von PCTargetID (Blickziel) und NPCTargetID (A724)"
   },
   {
    "repo": "PunishXIV/Orbwalker",
-   "commit": "fcfdb56bcb520f1d6480b89ac9725d7ee70fc9aa",
-   "date": "2026-09-16",
+   "commit": "b304528df",
+   "date": "2026-12-03",
    "use": "Bewegung beim Wirken"
   },
   {
    "repo": "PunishXIV/WrathCombo",
-   "commit": "c06bf3927",
-   "date": "2026-11-26",
+   "commit": "e34e8b848",
+   "date": "2026-12-03",
    "use": "anderes Rotationswerkzeug (konzepte.md)"
   },
   {
@@ -183,8 +183,8 @@
   },
   {
    "repo": "t3knical/DalamudPlugins",
-   "commit": "880152f6a",
-   "date": "2026-11-26",
+   "commit": "9cfebc070",
+   "date": "2026-12-06",
    "use": "Tekz-BossmodReborn-Fork (Zielvorrang je Kampf), BeastMasterHelper (A667)"
   },
   {
@@ -195,14 +195,14 @@
   },
   {
    "repo": "xivanalysis/xivanalysis",
-   "commit": "deb22536fe2b8e713ebfcd754b9ec4de4e49713e",
-   "date": "2026-11-08",
+   "commit": "9ff56fbf9f10bc7efd0cccb2e21790e79ef0bb90",
+   "date": "2026-12-05",
    "use": "Bewertung je Job (konzepte.md)"
   },
   {
    "repo": "xivapi/ffxiv-datamining",
-   "commit": "a9f3a28",
-   "date": "2026-11-18",
+   "commit": "5d45773d3",
+   "date": "2026-12-03",
    "use": "Spieldaten"
   },
   {
@@ -219,8 +219,8 @@
   },
   {
    "repo": "Soreepeong/XivAlexander",
-   "commit": "d36c110",
-   "date": "2026-11-18",
+   "commit": "e74e0acaa",
+   "date": "2026-12-03",
    "use": "Animationssperre: Netzlaufzeit am Socket, Serveranteil (A753)"
   },
   {
@@ -230,15 +230,15 @@
    "use": "Animationssperre: simulierte Laufzeit, Sperre je Aktion, Clipping-Zählung (A753)"
   },
   {
-   "repo": "priestkos/FrontlineAdvisor",
-   "commit": "301a95e",
-   "date": "2026-11-13",
-   "use": "PvP: Frontline-Strategie (Konzept 25, Quellen)"
+   "repo": "priestkos/KosHome",
+   "commit": "36070ad1712cb3a8fce33489e96931b103fd924f",
+   "date": "2026-12-05",
+   "use": "PvP: Frontline-Strategie, FrontlineAdvisor als App darin (Konzept 25, Quellen; A1005)"
   },
   {
    "repo": "PunishXIV/Splatoon",
-   "commit": "0acc9086e",
-   "date": "2026-11-26",
+   "commit": "8bda65cd9",
+   "date": "2026-12-03",
    "use": "Projection, IPC, Einstellungen der Projection (Konzept 13, A920, A921)"
   },
   {
@@ -246,6 +246,30 @@
    "commit": "38d2a24",
    "date": "2026-11-06",
    "use": "vnavmesh: floor under a landing point (IPC), concept 05, A934"
+  },
+  {
+   "repo": "baanderson40/unbroken-helper",
+   "commit": "81a43df1691f5964e1ff9e57e403d1a2e70c01f1",
+   "date": "2026-12-05",
+   "use": "Crucible: Wegkatalog je Brett (Konzept 21, Weg; A1005)"
+  },
+  {
+   "repo": "earth-displeased/displeased-crucible",
+   "commit": "20153dde53f3ba2b32228c5e4bfdd323d0891a9f",
+   "date": "2026-12-05",
+   "use": "Crucible: RSR- und BMR-Fork je Brett, Wiederholungsauswertungen, Zwangsmarsch und Laudas Wurf (Konzept 21, A1005)"
+  },
+  {
+   "repo": "RoseOfficial/Olympus",
+   "commit": "a7270a2fd885a4a5226f5ee6b06d5234ae912367",
+   "date": "2026-12-05",
+   "use": "Rotationswerkzeug aller 21 Jobs, nicht quelloffen, nur lesen (Konzept 14, A1005)"
+  },
+  {
+   "repo": "xivintheshell/xivintheshell",
+   "commit": "cfaa25dc0",
+   "date": "2026-12-06",
+   "use": "Jobsimulatoren aller Jobs samt Blaumagier: Potenzen, Ticks, Zeiten (Konzept 14, A1005)"
   }
  ]
 }

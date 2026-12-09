@@ -1,0 +1,149 @@
+[
+ {
+  "id": "crucible-damage-item-saves-familiar",
+  "archive": "A1012",
+  "kind": "each",
+  "situation": "crucible item: .+, saves ",
+  "match": "crucible item: .+ on .+, [0-9]+ enemies within reach, saves .+: the enemies it hits would take its HP in [0-9]+ s"
+ },
+ {
+  "id": "harmful-cast-learned-says-stop",
+  "archive": "A1012",
+  "kind": "each",
+  "situation": "learned: .+ (lays a harmful status|strengthens or heals)",
+  "match": "learned: .+ - (its casts are worth stopping from now on|an area cast: stopped only where it reaches the party, as any area attack)$"
+ },
+ {
+  "id": "crucible-shop-trade-net",
+  "archive": "A1013",
+  "kind": "each",
+  "situation": "crucible shop: .+ - .*sell .+ \\(\\+[0-9]+ tokens\\) first",
+  "match": "crucible shop: .+ for [0-9]+ - .+; sell .+ \\(\\+[0-9]+ tokens\\) first - ((it|they) brings? [0-9]+ ?% against [0-9]+ ?%|it brings nothing on the way left)$"
+ },
+ {
+  "id": "crucible-shop-pool-sale",
+  "archive": "A1014",
+  "kind": "each",
+  "situation": "crucible shop: sell .+ - (makes room|pays) for the purchases",
+  "match": "crucible shop: sell .+ \\(\\+[0-9]+ tokens\\) - (makes room for|pays for) the purchases - it brings nothing on the way left$"
+ },
+ {
+  "id": "crucible-shop-trade-many",
+  "archive": "A1015",
+  "kind": "each",
+  "situation": "crucible shop: .+ for [0-9]+ - .+; sell [^;]+, [^;]+ \\(\\+[0-9]+ tokens\\) first",
+  "match": "crucible shop: .+ for [0-9]+ - .+; sell [^;]+, [^;]+ \\(\\+[0-9]+ tokens\\) first - they bring [0-9]+ ?% against [0-9]+ ?%$"
+ },
+ {
+  "id": "crucible-hits-measured",
+  "archive": "A1017",
+  "kind": "present",
+  "situation": "crucible team: goal ",
+  "match": "crucible hits: [0-9]+ of [0-9]+ hits on you blocked - [0-9]+ ?%"
+ },
+ {
+  "id": "crucible-block-weighed",
+  "archive": "A1017",
+  "kind": "each",
+  "situation": "crucible shop: .+ - .*block strength \\+[0-9]+ ?%",
+  "match": "block strength \\+[0-9]+ ?%: [0-9]+ ?% of the hits on you blocked, a block cuts [0-9]+ ?% x \\(1 \\+ block strength\\)"
+ },
+ {
+  "id": "crucible-new-familiar-levels",
+  "archive": "A1018",
+  "kind": "each",
+  "situation": "crucible team: goal Level - requested .*\\b1 new\\b",
+  "match": "crucible team: goal Level - requested .*\\b1 new levels"
+ },
+ {
+  "id": "crucible-horn-taken",
+  "archive": "A1019",
+  "kind": "absent",
+  "situation": "crucible horn: used on ",
+  "match": "crucible horn: refused for "
+ },
+ {
+  "id": "crucible-block-cut-steady",
+  "archive": "A1020",
+  "kind": "each",
+  "situation": "crucible hits: .*a block cuts [0-9]+ ?% x \\(1 \\+ block strength\\) over [1-9][0-9]+ measured;",
+  "match": "a block cuts (1[0-9]|2[0-9]) ?% x \\(1 \\+ block strength\\)"
+ },
+ {
+  "id": "crucible-challenge-saves-familiar",
+  "archive": "A1021",
+  "kind": "absent",
+  "situation": "Challenge: .* holds [0-9]+ HP, it would lose",
+  "match": "crucible horn: [A-Za-z]+ fell"
+ },
+ {
+  "id": "crucible-stage2-basis",
+  "archive": "A1022",
+  "kind": "each",
+  "situation": "crucible (shop|treasure): .*(Excellence after each combo|High Wire on each kill|of your critical hits)",
+  "match": "(a second over [0-9]+ fight\\(s\\)|enemies a fight on this board)"
+ },
+ {
+  "id": "crucible-loot-weighed",
+  "archive": "A1023",
+  "kind": "each",
+  "situation": "crucible (shop|treasure): (Diebesgewand|Diebeshandschuhe|Diebesstiefel|Thief's Garb|Thief's Gloves|Thief's Boots) for [0-9]+ - ",
+  "match": "loot \\+[0-9]+ ?%: ~[0-9]+ ?% of your HP in healing from [0-9]+ spoils"
+ },
+ {
+  "id": "burstwatch-no-all-class-actions",
+  "archive": "A1024",
+  "kind": "absent",
+  "situation": "ready but unused over the fight",
+  "match": "(Teleport|Rückführung|Entziffern|Ausgraben|Return|Decipher|Dig|Großflammenwerfer|Megastrahl|Rotorbrecher|Laserschwert|Doppelraketenschlag|Dampfausstoß|Auftanken|3000-Tonzen-Geschoss|Visier) [0-9]"
+ },
+ {
+  "id": "bst-horn-refused-by-condition",
+  "archive": "A1024",
+  "kind": "absent",
+  "situation": "ready but unused over the fight: .*Kampfhorn I{1,3} [0-9,.]+ s in [0-9]+ \\(refused",
+  "match": "Kampfhorn I{1,3} [0-9,.]+ s in [0-9]+ \\(refused(?: [A-Za-z:]+ [0-9]+)*? (?!(?:Cooldown:AnimationLock|CastRunsIntoGCD|BasicCheck:Casting|BasicCheck:ChannelStartBarred|BasicCheck:ActionCheck|BasicCheck:GameStatus) [0-9])[A-Za-z:]+ [0-9]+"
+ },
+ {
+  "id": "bst-axe-refused-by-condition",
+  "archive": "A1024",
+  "kind": "absent",
+  "situation": "ready but unused over the fight: .*Hieblawine [0-9,.]+ s in [0-9]+ \\(refused",
+  "match": "Hieblawine [0-9,.]+ s in [0-9]+ \\(refused(?: [A-Za-z:]+ [0-9]+)*? (?!(?:BasicCheck:GameStatus|BasicCheck:ActionManager|BasicCheck:StatusNeed|BasicCheck:ActionCheck|Cooldown:AnimationLock|NoTarget) [0-9])[A-Za-z:]+ [0-9]+"
+ },
+ {
+  "id": "crucible-tp-weighed",
+  "archive": "A1026",
+  "kind": "each",
+  "situation": "crucible (shop|treasure): (Ring der Euphorie|Spirited Ring|Dämonischer Helm|Demonic Helm|Schattenmantel|Umbral Mantle|Schattenring|Umbral Band|Goldspange|Gold Hairpin|Genji-Handschuhe|Genji Gloves) for [0-9]+ - ",
+  "match": "TP [+-][0-9]+ ?% accumulation, [0-9]+ ?% recovery: ~[0-9]+[,.][0-9] TP a second more"
+ },
+ {
+  "id": "crucible-movement-weighed",
+  "archive": "A1026",
+  "kind": "each",
+  "situation": "crucible (shop|treasure): (Mystische Schuhe|Mystic Boots|Genji-Rüstung|Genji Armor|Streitaxt|Heavy Axe) for [0-9]+ - ",
+  "match": "movement [+-][0-9]+ ?%: [0-9]+ ?% of your damage taken came from named actions"
+ },
+ {
+  "id": "crucible-stage4-not-unweighed",
+  "archive": "A1026",
+  "kind": "absent",
+  "situation": "crucible (shop|treasure): .* for [0-9]+ - ",
+  "match": "not weighed: [^;]*(TP Accumulation|Rapid Recast|Movement Speed|TP returned|Critical Hit Power)"
+ },
+ {
+  "id": "crucible-sale-confirmed",
+  "archive": "A1027",
+  "kind": "present",
+  "situation": "crucible shop: selling .+ \\(slot [0-9]+ of the (gear|items)\\)",
+  "match": "crucible shop: sold "
+ },
+ {
+  "id": "crucible-sale-prompt-matches",
+  "archive": "A1027",
+  "kind": "absent",
+  "situation": "crucible shop: selling .+ \\(slot [0-9]+ of the (gear|items)\\)",
+  "match": "crucible shop: selling .+, but the game asks"
+ }
+]

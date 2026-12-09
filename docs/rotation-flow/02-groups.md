@@ -289,7 +289,15 @@ sein Modul „Automatic movement“ für das Fenster der Seite ein („Bewegung 
 - *Wer sie liest:*
   - BossModReborn bewegt den Spieler dorthin. Das tut ihre KI („Follow target", Schalter „Follow
     RotationSolverReborn's desired positional", ab Werk an) oder ihr Modul „Misc AI: Goes to specified positional"
-    mit dem Kantenpuffer „Stand at positional edges", 0,5, 1,5 oder 3 y.
+    mit dem Kantenpuffer „Stand at positional edges", 0,5, 1,5 oder 3 y. Beide lesen RSRs Seite über
+    `RotationSolverReborn.ActionUpdater.DesiredPositionalChanged`; BossModReborn fragt `GetDesiredPositional` nur einmal
+    beim eigenen Start (`BossMod/Framework/RSR.cs`, d73435e, 28.11.2026).
+  - *Erst seit Upstream b515647b7 (28.11.2026) kommt das Ereignis an (A985):* `EzIPC.Init` stand in einem statischen
+    Feldinitialisierer von `ActionUpdater`, vor den Initialisierern der Ereignisfelder (`= delegate { }`). `Init` setzt
+    den Auslöser per Reflexion (ECommons a097352, `EzIPC.cs`), der spätere Initialisierer überschrieb ihn. Bis dahin
+    kannte BossModReborn nur die Seite von seinem Start [Schätzung: „Any“, weil dann kein GCD ansteht]; mit „Follow
+    RotationSolverReborn's desired positional“ gingen ihre KI und ihr Modul in diese alte Seite oder, bei „Any“, in keine. Jetzt initialisiert ein statischer Konstruktor nach
+    allen Feldern. Andere Ereignisfelder mit eigenem Initialisierer gibt es im Fork nicht.
   - Ihre Navigation stellt Sicherheit vor Uptime vor Positional (`NavigationDecision`).
 
 **Die beste Stellung**
@@ -406,7 +414,8 @@ die Teile gilt N.
   kann, eine unfertige Verkettung mit BossMods eigenem Hook und Lücken in der Nachbildung seiner Eingabeprüfung. Jede
   dieser Lücken ist in BossMods `MovementOverride` und `NormalMovement` schon gelöst. Verworfen: Es baute nach, was in
   seinem Spiel schon läuft, mit eigenem Absturzrisiko.
-- *B2a, BossMods KI:* bewegt, wenn er sie einschaltet; dann folgt sie RSRs Seite schon (`FollowRSRDesiredPositional`).
+- *B2a, BossMods KI:* bewegt, wenn er sie einschaltet; dann folgt sie RSRs Seite (`FollowRSRDesiredPositional`), seit
+  Upstream b515647b7 wirklich (oben, „Wer sie liest“).
 - *B2b, BossMods „Automatic movement“, von RSR nur im Fenster der Seite eingeschaltet:* Gewählt.
   - Stärken: Gefahrenkarte und Wegsuche von BossMod; Sondermodi (Pyretic, Stillstand, Rückstoß) über „Special“;
     Fehlleitung und Vorrang seiner Taste in BossMods Hook; das Ziel ist das nächste Stück der Seite mit 0,5 y Puffer –
@@ -429,12 +438,20 @@ die Teile gilt N.
   mitdrehender Gegner einmal zunichtemacht. Das Fenster endet
   mit dem Druck dieses GCD oder wenn eine Bedingung fällt. Ein positionaler oGCD, der vor diesem GCD ansteht (Trick
   Attack), hält das Fenster zu, bis er gedrückt ist.
-- *Voraussetzungen:* BossMod läuft, seine KI navigiert nicht, keine andere Voreinstellung ist aktiv, und kein Blick
+- *Voraussetzungen:* BossMod läuft, seine KI ist in diesem Kampf nicht gegangen (seit A990: ab ihrem ersten Ziel bis
+  Kampfende, Konzept 03, „Tödlicher Zähler“ – bis dahin öffnete das Fenster in jeder Lücke zwischen zwei Zielen der KI
+  und schloss 20 bis 50 ms später, seine Spur vom 23.11.2026), keine andere Voreinstellung ist aktiv (die für einen
+  tödlichen Zähler nimmt Vorrang: Läuft einer, schließt das Fenster), und kein Blick
   steht an (Konzept 13, Blickwache: im Standardmodus dreht Gehen die Figur; ob BossMods Bewegung die Blickrichtung hält,
   ist unbelegt).
 - *Im Fenster:* RSR legt einmal je Sitzung die Voreinstellung „RSR Positionals“ an („Automatic movement“: Ziel
   Pathfind; „Goes to specified positional“: Kantenpuffer 0,5 y), setzt deren Seite als vorübergehende Strategie auf die
   des GCD und aktiviert sie; am Ende des Fensters deaktiviert RSR sie wieder. Er bleibt danach stehen, wo er ist.
+  Mit BossMods „Follow RotationSolverReborn's desired positional“ (ab Werk an) nimmt das Modul statt der Strategie RSRs
+  gemeldete Seite (`GoToPositional.Execute`); beide sind dieselbe, denn das Fenster nimmt seine Seite aus
+  `ActionUpdater.DesiredPositional`. Die Strategie trägt die Seite, wo er den Schalter abstellt. Bis Upstream b515647b7
+  kam die gemeldete Seite nicht an (oben); das Modul las die Seite von BossMods Start und blieb bei „Any“ untätig – eine zweite Ursache seiner Meldung vom
+  20.11.2026, dass keine Bewegung erfolgt, neben der Sperre „the target faces you“ (A948, A985).
 - *Selbstkontrolle* (code.md, „Entscheidung zur Laufzeit“):
   - Fehlschlag ist: Er kam auf der Seite an (beim Druck gemessen) und das Spiel verfehlt trotzdem; oder ein gegnerischer
     Treffer, der nicht die ganze Gruppe trifft (kein Raidwide), erreicht ihn im Fenster. Nicht: BossMod hielt ihn an (Gefahr), er ging selbst, das Ziel drehte sich.

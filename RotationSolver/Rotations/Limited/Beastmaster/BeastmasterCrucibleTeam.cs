@@ -639,6 +639,24 @@ public partial class BeastmasterRotation
 			candidates.Add(new TeamCandidate(pet, ElementsOf(profile), safe, overRank, Math.Max(game, learned)));
 		}
 
+		// A1018: a familiar below the sync the game gives no rank and no result window has shown has never stood in a run - it
+		// is new, on the lowest rank -, as long as the game gave a rank for another in this query (on 14.11.2026 every query
+		// gave 0). His trace of 06.12.2026: the freshly caught Behemoth and Dullahan read 0 and stayed out of a Level team.
+		var anyGame = false;
+		foreach (var pet in _rankSources.Keys)
+		{
+			anyGame |= _rankSources[pet] == "game";
+		}
+
+		for (var i = 0; anyGame && i < candidates.Count; i++)
+		{
+			if (candidates[i].Rank == 0 && !candidates[i].OverRank)
+			{
+				candidates[i] = candidates[i] with { Rank = NewFamiliarRank };
+				_rankSources[candidates[i].Pet] = "new";
+			}
+		}
+
 		var all = new List<TeamCandidate>(candidates);
 
 		// A804: the window says when no rank is known at all - then leveling counts by the board's sync alone.
@@ -1136,6 +1154,10 @@ public partial class BeastmasterRotation
 			return new KinNeeds(kins, joined);
 		}
 	}
+
+	// A1018: the rank of a familiar that has never stood in a run - the game's lowest (rank 1 before the first run in his
+	// result window of 06.12.2026, values 121 and 125).
+	private const int NewFamiliarRank = 1;
 
 	// K7: a familiar the team recommendation weighs - what it hits, whether it heals or protects, its rank on this board.
 	private readonly record struct TeamCandidate(BeastmasterPet Pet, HashSet<uint> Hits, bool Safe, bool OverRank, int Rank);
