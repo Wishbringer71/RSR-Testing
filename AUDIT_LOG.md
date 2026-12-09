@@ -30496,6 +30496,11 @@ verhindert den zweiten.
   Gegner, der nach einer Pause erneut einen Nicht-Tank angriff, blieb ohne Zeile. Behoben: Ruht die Frage länger als einen
   GCD, gilt der nächste Fall als neu. Beide Korrekturen ohne weitere Prüfrunde.
 - *Prüfgrad:* Spielblatt, Compile, Prüfskripte; Laufzeit offen.
+- *Auftragsende (09.12.2026):* Upstream gemessen, 0 ausstehend. Quellen: Die 13 neuen Stände aus A1030 festgehalten
+  (`--record`); drei zogen seitdem weiter und sind gelesen, ohne Nutzen für RSR: RebornMaterial a413ba9 (neue Bausteine
+  für Tabellen und Fenster, Abstand der Seitenleiste; RSR bezieht das Paket 7.5.8.7, die Änderung käme erst mit Upstreams
+  Paketwechsel), lalalazy 644071c8 (LazyCrafter, LazyHub, LazyWTMath, nicht LazyCrucible), ClientStructs 72cb1757
+  (Leerzeichen in `EmoteController`, IDA-Liste). XelsCombatAI nicht erreichbar. Umfang: 13 von 13 bewegten Quellen.
 
 ## B · Commit-Register (Fork vs. `upstream/main`)
 

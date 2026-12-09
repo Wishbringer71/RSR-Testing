@@ -3,8 +3,8 @@
  "sources": [
   {
    "repo": "aers/FFXIVClientStructs",
-   "commit": "296b9cb04ada288d4b4fc0f0376bc04695d22e3c",
-   "date": "2026-12-05",
+   "commit": "72cb1757f701357f9b7d3c7d9785866ab5c5efaa",
+   "date": "2026-12-09",
    "use": "Client-API"
   },
   {
@@ -21,20 +21,20 @@
   },
   {
    "repo": "awgil/ffxiv_bossmod",
-   "commit": "6e74941cb",
-   "date": "2026-12-03",
+   "commit": "e1da3f58d13b0da1ebfe8b4d96495bf40f382e26",
+   "date": "2026-12-09",
    "use": "BossMod (Original)"
   },
   {
    "repo": "BeirutaNa1na/RotationSolverReborn",
-   "commit": "ab85a41d0",
-   "date": "2026-12-03",
+   "commit": "aed18130c07f75761c9ec733156356a54c32786e",
+   "date": "2026-12-09",
    "use": "Beiruta-Rotationen"
   },
   {
    "repo": "dajoey/lalalazy",
-   "commit": "b5ad96ec7",
-   "date": "2026-12-06",
+   "commit": "644071c8287b920ffb5a0fbc13604f895f74a8a1",
+   "date": "2026-12-09",
    "use": "GluttonyCombo, LazyCrucible: Crucible-Aufzeichnungen, Sanduhr, Futter (A674, A679)"
   },
   {
@@ -51,8 +51,8 @@
   },
   {
    "repo": "goatcorp/Dalamud",
-   "commit": "4855e8ed9",
-   "date": "2026-12-06",
+   "commit": "2f9bd33961e590f42de00913b9a62fd148888d2d",
+   "date": "2026-12-09",
    "use": "Client-API"
   },
   {
@@ -99,14 +99,14 @@
   },
   {
    "repo": "LTS-FFXIV/RebornMaterial",
-   "commit": "4d46e1608",
-   "date": "2026-12-06",
+   "commit": "a413ba956b4241ad17641e5503aa9a29b9bd0078",
+   "date": "2026-12-09",
    "use": "Oberfläche (Hilfsfenster)"
   },
   {
    "repo": "NightmareXIV/ECommons",
-   "commit": "bd8644afa",
-   "date": "2026-12-06",
+   "commit": "d8bc8ebf95594aab35351cae3eaff80d9cdf0db5",
+   "date": "2026-12-09",
    "use": "Client-API"
   },
   {
@@ -117,14 +117,14 @@
   },
   {
    "repo": "ofnature/Daedalus",
-   "commit": "be2e210f7",
-   "date": "2026-12-06",
+   "commit": "a6d3148abde53c90fe7f805b8bd2adbfc2ff23d6",
+   "date": "2026-12-09",
    "use": "Feldnotizen, Rotationen aller Jobs, Crucible (A600, A660)"
   },
   {
    "repo": "OverlayPlugin/cactbot",
-   "commit": "9cbe9dd22",
-   "date": "2026-12-05",
+   "commit": "eac80142d181be92eec2008c3d7d3110eb4f5df2",
+   "date": "2026-12-09",
    "use": "Mitschnittformat, Zeitleisten"
   },
   {
@@ -183,8 +183,8 @@
   },
   {
    "repo": "t3knical/DalamudPlugins",
-   "commit": "9cfebc070",
-   "date": "2026-12-06",
+   "commit": "c84dc7304db7f2fc96fb8ec9eef246a1924bf288",
+   "date": "2026-12-09",
    "use": "Tekz-BossmodReborn-Fork (Zielvorrang je Kampf), BeastMasterHelper (A667)"
   },
   {
@@ -219,8 +219,8 @@
   },
   {
    "repo": "Soreepeong/XivAlexander",
-   "commit": "e74e0acaa",
-   "date": "2026-12-03",
+   "commit": "e18b193f20bd2a951ceae6af738a45f59d94a739",
+   "date": "2026-12-09",
    "use": "Animationssperre: Netzlaufzeit am Socket, Serveranteil (A753)"
   },
   {
@@ -231,14 +231,14 @@
   },
   {
    "repo": "priestkos/KosHome",
-   "commit": "36070ad1712cb3a8fce33489e96931b103fd924f",
-   "date": "2026-12-05",
+   "commit": "0d53ed421fa5c1ebe71c939cf13b2b3689c527e3",
+   "date": "2026-12-09",
    "use": "PvP: Frontline-Strategie, FrontlineAdvisor als App darin (Konzept 25, Quellen; A1005)"
   },
   {
    "repo": "PunishXIV/Splatoon",
-   "commit": "8bda65cd9",
-   "date": "2026-12-03",
+   "commit": "3d64cc0c9a40bc16856e39ca357637a2c34c2367",
+   "date": "2026-12-09",
    "use": "Projection, IPC, Einstellungen der Projection (Konzept 13, A920, A921)"
   },
   {
