@@ -30559,6 +30559,33 @@ verhindert den zweiten.
   der geänderten Spitzenwerte 3 von 3. Vorhersagen: 115 von 115 maschinenlesbaren; die von Hand im Archiv nicht einzeln,
   weil ihre Inhalte (Crucible, Tiefe Gewölbe, Kreszentia) an diesem Abend nicht gespielt wurden.
 
+### A1037 · Upstream 7.5.8.18 (3546f2905) gemergt: Fensterrahmen, PvP-Sprint, Guardian des Paladins (10.12.2026)
+
+- *Inhalt:* Upstream #1439 und #1440 (0194c52a0, 301ad8d2b): Haupt-, Steuer- und Statusfenster auf dem Fensterrahmen von
+  RebornMaterial 7.5.8.12 (Anheften, Durchklicken, Deckkraft; der Sperrknopf im Steuerfenster entfällt, die Einstellung
+  „Lock Control window“ bleibt), ECommons 3.2.1.28, PvP-Sprint ohne Ziel, Guardian des PvP-Paladins als eine Auswahl.
+  `main` gemergt und gepusht (7a1832425), Fork-Version 7.5.8.18 (ce01ff1bb), dann in den Arbeits-Branch.
+- *Konflikte:* `StateUpdater` nur die Reihenfolge der usings (Upstreams). `FullControlWindow`: Upstream ersetzt
+  `PostDraw` durch `PostDrawThemed`; die Prüfung des Forks, ob der Spieler das Fenster selbst schloss
+  (`WindowCloseButton`), steht danach. Getragen, weil `M3Window.PostDraw` versiegelt ist und `PostDrawThemed` im selben
+  Bild aufruft (RebornMaterial 345836d, 09.12.2026, `M3Window.cs`).
+- *PvP-Sprint, im Kampf:* `SpeedAbility` drückte Sprint in PvP schon „ohne Ziel“, lief aber nur, wenn die Flagge
+  `AutoStatus.Speed` stand, und die setzte `ShouldAddSpeed` in PvP nur außerhalb des Kampfes. Konzept 25 („Sprint und
+  Hidden enden mit jeder Aktion“) beschrieb also ein Verhalten, das im Kampf nicht eintrat (Text widerspricht Code).
+  Upstreams neue erste Bedingung in `ShouldAddSpeed` (PvP, in Bewegung, Option an, kein Ziel) schließt das: Wer ohne Ziel
+  läuft, sprintet; mit Ziel bleibt Sprint aus, weil jede Aktion ihn beendet. Keine Doppelung mit dem Fork.
+- *Guardian, PvP-Paladin:* Vorher zwei Schalter; „frei“ prüfte `CanUse` ohne `skipStatusNeed` und verlangte damit
+  ebenfalls Hallowed Ground (`ModifyGuardianPvP`, `StatusNeed`), war also wirkungslos. Jetzt eine Auswahl, ab Werk „Only
+  with Hallowed Ground“ wie bisher; „Freely“ springt ohne Hallowed Ground. Der Sprung zum Mitglied bleibt
+  `FriendlyMovingForward` mit der Wegprüfung des Forks (Konzept 25, „PvP: Bewegung“). Gespeicherte Werte der alten
+  Schalter fallen weg; ab Werk entspricht der alte Stand.
+- *Referenzen:* `refscan` (Selbsttest ok): RebornMaterial 391, ECommons 1167, RotationSolver 1760 Verweise, 0 offen.
+- *Prüfgrad:* Compile, Prüfskripte (70), Referenzscan; Fenster nicht mit `window_layout_model.py` gemessen, weil der Fork
+  daran nur die Schließprüfung trägt. Laufzeit offen.
+- Umfang: 4 von 4 Upstream-Commits, 18 von 18 Dateien; 16 im ganzen Diff gelesen, Status- und Hinweisfenster nur auf
+  Schließen, Anzeige und Einstellungen. Je Änderung mit Wirkung im Kampf ein Loop (Sprint, Guardian); die übrigen sind
+  Oberfläche ohne Fork-Regel außer der Schließprüfung.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
