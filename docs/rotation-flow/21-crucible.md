@@ -3563,8 +3563,9 @@ on a pack once a fight, all of them in the final fight (Crucible only)".
   *Vorhersage:* „level-core-low" (A805) und „level-below-cap" (A806) galten Brett 2, und die Zeile „crucible team: goal
   Level - requested …" nennt das Brett nicht. Auf Brett 3 schlugen beide an, obwohl die Wahl stimmte; beide sind
   entfernt (A1024). Die Wahl der niedrigsten unter der Grenze beurteilt die Auswertung eines Uploads von Hand, am
-  06.12.2026 auf Brett 3 bestätigt: angefordert Rang 14 und 15, liegen blieben die auf Rang 16. „board-familiar-loss" (A807): Nach der Abrechnung eines Bretts steht „crucible board N: the familiars
-  lost …"; „team-rank-step-runs" (A803) wird damit erstmals beurteilbar: „crucible team rank …" auf jedem Brett.
+  06.12.2026 auf Brett 3 bestätigt: angefordert Rang 14 und 15, liegen blieben die auf Rang 16. „board-familiar-loss" (A807, neu gefasst A1036): Die Zeile
+  „crucible board N: the familiars lost …" steht nur, wenn der Lauf einen neuen Höchstwert speichert; die Vorhersage prüft
+  deshalb ihre Form, nicht ihr Erscheinen nach jeder Abrechnung; „team-rank-step-runs" (A803) wird damit erstmals beurteilbar: „crucible team rank …" auf jedem Brett.
 - *Angebotene Ziele (A821):* Das Kaderfenster bietet nur Ziele an, die auf diesem Brett tragen.
   - *Seine Vorgaben (15.11.2026):* „wenn im brett alle begleiter über der maximalstufe des brettes sind, dann leveln nicht
     mehr anbieten" und „umgekehrt, wenn im brett kein begleiter auf maximalstufe ist, dann bonus nur anzeigen, wenn

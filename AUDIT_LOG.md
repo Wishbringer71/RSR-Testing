@@ -30502,6 +30502,63 @@ verhindert den zweiten.
   Paketwechsel), lalalazy 644071c8 (LazyCrafter, LazyHub, LazyWTMath, nicht LazyCrucible), ClientStructs 72cb1757
   (Leerzeichen in `EmoteController`, IDA-Liste). XelsCombatAI nicht erreichbar. Umfang: 13 von 13 bewegten Quellen.
 
+### A1036 · Upload 09.12.2026 abends: allgemeine Auswertung; Bereitschaftsanfrage an ihren Meldungen; Benediktion hinter dem eingereihten GCD (10.12.2026)
+
+- *Anlass:* Upload ohne Frage: ACT-Mitschnitt `Network_30307_20261209` und `RotationSolver.7z` (`DefenseTrace.log`,
+  gelernte Tabellen). Zwei Spursitzungen, beide auf Build 58484f4b5 (Release 7.5.8.16+wsh1, vor f3cd8f86a): 11:16 bis
+  13:04 Weißmagier (Seiryu Extrem, P1T6 Extrem, Clyteum mit Panzerauge und Chort, Bombenring, Vampirring u. a.), 13:52
+  bis 20:12 Weißmagier, ab etwa 18:48 Maschinist (Agdistis, San d'Oria zweite Stufe, Leviathan, Turm von Babil,
+  Nebeltrift, Shinryu in Gebiet 1372 von 18:48 bis 19:52).
+- *Vorhersagen (`evaluate_predictions.py`):* 27 PASS, 2 FAIL, 77 OPEN, 9 UNBOUND (die neuen vom 09.12. standen nicht im
+  gespielten Build). FAIL `mch-checkmate-hides-double-check`: seit A968 widerlegt und weiter fehlschlagend, jetzt
+  entfernt. FAIL `pull-no-opening-during-ready-check` (A879): Zeilen 4319 und 4474 eröffneten bei Countdown 0,8 und
+  0,9 s mit „ready check 1 not answered“ – daraus der Befund unten.
+- *Befund 1, Bereitschaftsanfrage bleibt „offen“:* Der Chat zeigt die Anfrage um 19:02:24 und keine Abschlussmeldung
+  (Gebietswechsel 19:02:45); RSR zählte um 19:08:00 noch „1 not answered“, um 15:35:33 noch 24 offene eine Sekunde nach
+  „23/24 bereit“, um 12:18:53 40 in einer Allianz von 24. Ursache am Code: `PullGuard` zählte die Einträge von
+  `AgentReadyCheck` mit Status „AwaitingResponse“; der Agent hat kein Feld „läuft“ (ClientStructs 72cb1757,
+  09.12.2026), seine 48 Einträge behalten ihren letzten Stand. Wirkung im Kampf: Um 19:03:14 hielt die Sperre einen
+  Angriff auf Shinryu einen Bildwechsel lang (Luftanker 14,009, nächster GCD 2,46 s später; kein messbarer Verlust); in
+  einer Lage ohne Countdown hätte sie den ersten Angriff bis zum Kampfbeginn durch andere verzögert.
+  *Behebung:* Die Anfrage gilt ab ihrer Meldung als offen und endet mit der Abschlussmeldung, dem Kampf oder dem
+  Gebietswechsel: `IChatGui.LogMessage` (Dalamud 2f9bd339, in der laufenden Verteilung vorhanden), Zeilen des Blatts
+  LogMessage 3790, 3791 (Beginn) und 3794 (Abschluss; xivapi v2, 09.12.2026, wörtlich gelesen). Konzept 03, „Den Kampf
+  eröffnen: Bereitschaftsanfrage und Countdown“, Absatz „Wann eine Anfrage offen ist“, mit Optionen, SWOT und
+  Gegenthesen. *Feste Werte:* 3790, 3791 und 3794 sind Zeilen-Ids des Blatts, Identitäten der Meldung und keine
+  Größe; eine Suche nach dem Text hinge am Wortlaut und endete bei derselben Id (Ausnahme in `fixed_values.json`).
+- *Befund 2, Benediktion kommt nicht vor den eingereihten GCD (offen, TODO):* Fünf Zeilen „emergency heal ahead of …“.
+  11:45:09,247: Benediktion auf ein Mitglied bei 21 % nach angenommener Wiederbelebung; nicht gedrückt, der eingereihte
+  GCD Resega lief (Wirkbeginn 09,583). Das Mitglied handelte um 10,076 (Ende des Schutzes nach dem Wiederaufstehen) und
+  starb an „Augen auf“ (102.055 Schaden gegen 37.827 HP); mit Benediktion hätte es volle HP gehabt (180.133) und
+  überlebt. 15:32:51,607: „Benediktion refused by the game“, der eingereihte Afflatus solatii lief, keine Benediktion.
+  15:41:11,958: Benediktion erst nach dem GCD Regena, 1,2 s später. 11:50:08 und 14:41:41: gedrückt. Ursache am Code:
+  `ActionUpdater.IsPlayerOccupied` (Upstream 9a401a4b0, 02.09.2025) sperrt jedes Drücken, solange die Warteschlange des
+  Spiels (`ActionManager.ActionQueued`, `QueuedActionId`) eine andere Aktion hält; eine Notfallfähigkeit, die nach dem
+  Einreihen des GCD gewählt wird, kommt nicht davor. Gegenprobe: Von 14 Zeilen „Benediktion refused by the game without
+  a reason“ folgte die Benediktion bei 13 binnen 0,3 s (Mitschnitt, Zeile 21 deiner Figur); nur 15:32:51 blieb ohne.
+  Konzept 07, „Die Notfallheilung zwischen zwei Zaubern“, wird vor jeder Änderung fortgeschrieben.
+- *Todesfälle deiner Figur (Maschinist, Shinryu):* 19:07:27 nach Schweifklapser (41 %) und Rückstoß ohne Treffer
+  [Schätzung: Sturz]; 19:19:01 Flutwelle, Rückstoß der ganzen Gruppe; 19:26:02 nach dem Tod beider Tanks 28 s
+  Autoangriffe beider Schwingen, Chakra um 19:24:11 genutzt und in der Abklingzeit, Abtausch um 19:25:33 gegen den
+  Rückstoß. Kein Defekt von RSR. Ultratrank und Tinktur wies das Spiel in Gebiet 1372 ab (Status 583).
+- *Ausnahmen:* zwei `UnauthorizedAccessException` in `OtherConfiguration.WriteFile` (12:07:51, 14:41:09), der Fall aus
+  A1034; der gespielte Build schrieb den Ausgang noch nicht.
+- *Gelernte Tabellen gegen den Upload vom 07.12.:* Fläche 6 neu, 11 geändert; Tankbuster 8 Werte neu (Knöchelschlag
+  37845, Hemitheisches Windra 30729), Akh Morn 50255 unter Verwundbarkeit 0 → 2,93; Trefferserien 5 neu, Abstände 7
+  neu; gezielte Treffer 2 geändert; Markerzeiten 2 neu, 1 geändert. Plausibel am Mitschnitt: Flut 44390 traf ein
+  Mitglied mit 105 % der maximalen HP (Wert 1,0), Höllenfeuer 50231 bis 94 %, Akh Morn bis 102 %. Schichten: Spielversion
+  2026.11.25 wie in der Kopfzeile, Quarantäne 0, keine widerlegten neu. Crucible-Tabellen unverändert (kein Brett gespielt).
+- *Zeilenarten:* 5580 Zeilen, je Art gezählt. „refused by the game without a reason“ bleibt das häufigste Rauschen (A957);
+  66 Zeilen „critical class … no heal ability“: als Maschinist ohne Heilfähigkeit richtig, als Weißmagier während eines
+  laufenden Zaubers (Benediktion folgte binnen 0,3 s, außer in den Fällen von Befund 2).
+- *Vorhersagen neu (`predictions/2026-12-09.json`):* `ready-check-ends` (eine offene Anfrage endet binnen 31 s),
+  `pull-held-line-form`; `pull-no-opening-during-ready-check` und `board-familiar-loss` neu gefasst.
+- *Prüfgrad:* Compile, Prüfskripte; Laufzeit offen (Vorhersagen).
+- Umfang: Spursitzungen 2 von 2; Zeilenarten alle gezählt, im Einzelnen gelesen: die mit Bezug zu Tod, Heilung,
+  Eröffnung, Ausnahme. Gelernte Tabellen 54 von 54 Dateien verglichen. ACT: Todesfälle deiner Figur 3 von 3, Treffer
+  der geänderten Spitzenwerte 3 von 3. Vorhersagen: 115 von 115 maschinenlesbaren; die von Hand im Archiv nicht einzeln,
+  weil ihre Inhalte (Crucible, Tiefe Gewölbe, Kreszentia) an diesem Abend nicht gespielt wurden.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

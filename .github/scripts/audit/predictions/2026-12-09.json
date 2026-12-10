@@ -40,5 +40,19 @@
   "kind": "each",
   "situation": "tank ranged pick-up: ",
   "match": "tank ranged pick-up: .+ on .+ - it attacks a member who is no tank, Provoke ready in [0-9]+ s$"
+ },
+ {
+  "id": "ready-check-ends",
+  "archive": "A1036",
+  "kind": "each",
+  "situation": "ready check open \\d+ s",
+  "match": "ready check open ([0-9]|[12][0-9]|3[01]) s"
+ },
+ {
+  "id": "pull-held-line-form",
+  "archive": "A1036",
+  "kind": "each",
+  "situation": "pull: held",
+  "match": "pull: held - ready check open \\d+ s, no countdown; .+ is not fighting"
  }
 ]

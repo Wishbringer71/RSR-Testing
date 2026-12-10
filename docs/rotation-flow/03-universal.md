@@ -1593,14 +1593,43 @@ dieselben 26, die neue lässt nur die Sterndetonation aus (A832).
 
 ## Den Kampf eröffnen: Bereitschaftsanfrage und Countdown
 
-*Was gilt (A879):* Solange eine Bereitschaftsanfrage offen ist – ein Mitglied hat noch nicht geantwortet – und kein
-Countdown läuft, greift RSR außerhalb des Kampfes keinen Gegner an, der noch nicht kämpft (`DataCenter.NotFightingYet`:
+*Was gilt (A879, A1036):* Solange eine Bereitschaftsanfrage offen ist und kein Countdown läuft, greift RSR außerhalb des Kampfes keinen Gegner an, der noch nicht kämpft (`DataCenter.NotFightingYet`:
 kein Ziel, nicht im Kampf). Das gilt für jeden Job, jede Einstellung „Engage settings“ und jede Vorrangregel; ein Gegner,
 der schon kämpft, bleibt angreifbar, und mit dem Countdown kommt das Signal zum Pull (`CountDownAction`). Eröffnet RSR
 selbst einen Kampf – eine eigene Aktion außerhalb des Kampfes, deren Ziel oder Wirkgebiet einen Gegner erreicht, der noch
 nicht kämpft (eine Fläche um dich hat dich als Ziel, A883) –, schreibt die Spur
 je Annäherung eine Zeile „pull: RSR opened …“ mit Aktion, Gegner, Einstellung, Countdown und offener Anfrage; die gehaltene
 Anfrage schreibt „pull: held …“ einmal je Anfrage.
+
+*Wann eine Anfrage offen ist (A1036):* Offen ist sie ab der Meldung, dass jemand sie gestellt hat (Spielblatt LogMessage,
+Zeile 3790 „You have commenced a ready check.“ und 3791 „… have initiated a ready check.“; xivapi v2, 09.12.2026, wörtlich
+gelesen), bis zur Abschlussmeldung (3794 „Ready check complete …“), einem Gebietswechsel oder dem Beginn eines Kampfes.
+RSR hört die Meldungen über `IChatGui.LogMessage` (Dalamud 2f9bd339, Werkzeugquelle) an ihrer Zeilennummer, nicht am Text,
+also in jeder Sprache. *Befund, der das ersetzte (sein Mitschnitt und die Spur vom 09.12.2026):* Die erste Fassung las die
+Einträge der Anfrage (`AgentReadyCheck`, 48 Einträge, Status `AwaitingResponse`; FFXIVClientStructs 72cb1757, Werkzeugquelle,
+ohne ein Feld „läuft“). Die Einträge sagen nicht, ob eine Anfrage läuft: Um 19:08:00 zählte RSR „1 not answered“, 5,5 Minuten
+nach der letzten Anfrage (19:02:24, im Gebiet davor gestellt, ohne Abschlussmeldung durch den Gebietswechsel um 19:02:45
+beendet); um 15:35:33 zählte es 24 offene Antworten eine Sekunde nach „23/24 bereit, 1/24 nicht bereit“; um 12:18:53 zählte
+es 40 in einer Allianz von 24. Die Sperre hielt dadurch bis zur nächsten Anfrage, über Gebiete hinweg. Im Mitschnitt kostete
+es nichts (gehalten wurde um 19:03:14,8 Shinryu, der nicht Ziel war), weil seine Einstellung außerhalb des Kampfes ohnehin nur
+mit Countdown oder Vorrangregel eröffnet.
+- *Optionen:* (0) die Einträge weiter lesen – hält nach jeder hängenden Anfrage jede Eröffnung durch eine Vorrangregel oder
+  „All targets … (Tanks/Autoduty)“ bis zur nächsten Anfrage. (a) die Meldungen, gewählt. (b) die Einträge mit einer festen
+  Höchstdauer der Anfrage (in seinen drei Fällen ohne volle Antwort kam die Abschlussmeldung 30 bis 31 s nach dem Start) –
+  braucht einen Start, den die Einträge nicht verlässlich zeigen (24 „wartet“ nach dem Abschluss), und eine feste Zahl.
+  (c) das Fenster der Anfrage (`AddonReadyCheck`) – zeigt nur, ob du selbst noch antworten musst, nicht die Gruppe.
+- *SWOT (a):* Stärke – Beginn und Ende kommen vom Spiel selbst, in jeder Sprache, mit dem Ende durch Zeitablauf oder volle
+  Antwort (beides in seinem Mitschnitt mit Abschlussmeldung). Schwäche – eine Anfrage, die vor dem Laden des Plugins begann,
+  sieht RSR nicht: dafür gilt keine Sperre, das Verhalten vor A879. Chance – die Spurzeile nennt, seit wann die Anfrage
+  läuft. Bedrohung – ein Ende ohne Meldung, ohne Gebietswechsel und ohne Kampf (etwa wenn die Gruppe sich auflöst;
+  [Schätzung: selten]) hielte die Sperre bis zum nächsten Kampf, Gebiet oder Abschluss; für seine Einstellung ist das ohnehin
+  das Verhalten, und ein Tank drückt selbst.
+- *Gegenthesen:* (1) Kein Defekt, die Anfrage lief noch – widerlegt: 5,5 Minuten nach der einzigen Anfrage und eine Sekunde
+  nach ihrer Abschlussmeldung. (2) Option falsch, das Ereignis kommt nicht, wenn die Meldung im Chat ausgeblendet ist –
+  Dalamud liest die Warteschlange der Meldungen, bevor der Chat sie zeigt (`ChatGui`, Werkzeugquelle); kommt es dennoch
+  nicht, gilt keine Sperre, das Verhalten vor A879. (3) Ausgeliefert, und nichts ändert sich – mit seiner Einstellung ist der
+  Unterschied nur nach einer hängenden Anfrage bei einer Vorrangregel ohne Countdown sichtbar; die Spurzeile nennt die Zeit
+  seit der Meldung, sodass eine hängende Anfrage auffiele.
 
 *Pull ohne Countdown: die Vorbereitung vor dem ersten GCD (A924):* Wer in der offenen Welt, in einem Dungeon oder an der
 Puppe einen Gegner angreift, pullt ohne Countdown – das ist der Normalfall (seine Rüge, 19.11.2026: „wenn man in der offenen
@@ -1657,7 +1686,7 @@ entscheidet das beim nächsten Fall.
 die der Text Tanks empfiehlt, und er spielt alle Kampfjobs – zieht RSR jeden Gegner in Reichweite, auch während die
 Gruppe noch antwortet; ebenso jede Vorrangregel. Eine offene Anfrage sagt, dass jemand noch nicht bereit ist; ein Pull
 in dieser Zeit ist nie Schaden wert (Sicherheit der Gruppe vor Schaden), und die Wahrscheinlichkeit misst das Spiel
-selbst (`AgentReadyCheck.ReadyCheckEntries`, Status `AwaitingResponse`; FFXIVClientStructs, Werkzeugquelle).
+selbst (Meldungen von Beginn und Abschluss, oben, A1036).
 
 *Optionen:* (0) nichts ändern, nur die Spurzeile – lässt Tanks und Vorrangregeln während der Anfrage ziehen. (1) Sperre
 während einer offenen Anfrage, gewählt. (2) Außerhalb des Kampfes ohne Countdown nie einen nicht kämpfenden Gegner –
@@ -1666,9 +1695,7 @@ Kampf des Spielers – verworfen: Keine belegt einen Fall gegen seine Einstellun
 Ereignis in Kreszentia beginnen, bevor er kämpft.
 *SWOT (1):* Stärke – kein Pull von RSR, solange die Gruppe antwortet, für alle Jobs und Wege. Schwäche – ein Tank, der
 während der Anfrage ziehen will, drückt selbst; danach kämpft der Gegner, und RSR folgt. Chance – die Spurzeile beantwortet,
-wer zieht. Bedrohung – eine Anfrage, deren Einträge nach ihrem Ende auf „wartet“ stehen blieben (unbelegt), hielte RSR vom
-Eröffnen ab; das ist für seine Einstellung ohnehin das Verhalten und für Tanks einmal ein eigener Druck. Liest das Spiel
-die Struktur nicht (anderer Patch), gilt keine Sperre – das Verhalten vorher.
+wer zieht. Bedrohung – eine Anfrage, deren Ende RSR nicht sieht; seit A1036 enden sie an Meldung, Gebiet oder Kampf (oben).
 *Gegenthesen:* (a) kein Defekt – mit seiner Einstellung zog RSR nicht: möglich, deshalb die Spurzeile; die Sperre
 kostet nichts. (b) Option falsch – ein Countdown während der offenen Anfrage: Der Countdown gibt frei. (c) Ausgeliefert,
 und nichts ändert sich: Er drückte selbst – dann zeigt die Spur keine Zeile „pull: RSR opened“, und der Befund ist

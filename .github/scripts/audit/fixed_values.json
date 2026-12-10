@@ -3144,6 +3144,36 @@
    "status": "exception",
    "loop": "A1027",
    "reason": "The shop window's callback that sells the beast gear in slot k ([4, k]; Daedalus be2e210, recording of 04.11.2026) - an identity of the window's event, not a figure (A1027)."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/PullGuard.cs",
+   "code": "private const uint ReadyCheckCommenced = 3790;",
+   "values": [
+    "3790"
+   ],
+   "status": "exception",
+   "loop": "A1036",
+   "reason": "Row 3790 of the LogMessage sheet, \"You have commenced a ready check.\" (xivapi v2, 09.12.2026) - an identity of the game's message, not a figure; finding the row by its text instead would depend on the wording and still end in this id (A1036)."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/PullGuard.cs",
+   "code": "private const uint ReadyCheckInitiated = 3791;",
+   "values": [
+    "3791"
+   ],
+   "status": "exception",
+   "loop": "A1036",
+   "reason": "Row 3791 of the LogMessage sheet, \"<name> have initiated a ready check.\" (xivapi v2, 09.12.2026) - an identity of the game's message, not a figure; finding the row by its text instead would depend on the wording and still end in this id (A1036)."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/PullGuard.cs",
+   "code": "private const uint ReadyCheckComplete = 3794;",
+   "values": [
+    "3794"
+   ],
+   "status": "exception",
+   "loop": "A1036",
+   "reason": "Row 3794 of the LogMessage sheet, \"Ready check complete...\" (xivapi v2, 09.12.2026) - an identity of the game's message, not a figure; finding the row by its text instead would depend on the wording and still end in this id (A1036)."
   }
  ]
 }

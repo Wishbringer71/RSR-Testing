@@ -176,6 +176,7 @@ public sealed partial class RotationSolverPlugin : IAsyncDalamudPlugin
 			HotbarHighlightManager.Init();
 			BestiaryTrace.Enable();
 			CrucibleWindowTrace.Enable();
+			PullGuard.Enable(); // A1036: ready checks begin and end at their log messages
 			// A739 (concept 24): the core compiled ahead, off the game's thread, before the first fight calls it.
 			WarmUp.Core();
 
@@ -478,6 +479,7 @@ public sealed partial class RotationSolverPlugin : IAsyncDalamudPlugin
 		ActionContextMenu.Dispose();
 		BestiaryTrace.Disable();
 		CrucibleWindowTrace.Disable();
+		PullGuard.Disable();
 		IPCProvider?.Dispose();
 		ActionUpdater.Dispose();
 		Svc.PluginInterface.UiBuilder.OpenConfigUi -= OnOpenConfigUi;
