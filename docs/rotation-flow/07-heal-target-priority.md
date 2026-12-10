@@ -805,9 +805,8 @@ Konzept 11, „Nach der eigenen Wiederbelebung“). Sie steht deshalb nicht unte
 entbehrlich machen (`StatusHelper.NoNeedHealingStatus`), und ein Wiederbelebter unter der Linie steht in Klasse 1 –
 so am Fall oben: Er griff um 10,076 an und verlor den Schutz 0,27 s vor dem Treffer. Das Mittel wählt die Regel „Der
 letzte Ausweg“ (oben): Die Vollheilung zählt für ihn nur Schaden nach dem Ende des Fensters; am Fall oben lag der
-Treffer darin, Benediktion ginge dort seit A1040 nicht mehr. Der Dunkelritter lässt Schild und Minderung auf das
-schwächste Mitglied an einem Wiederbelebten vorbei, solange dieser den Status trägt, auch vor einem Treffer nach dem
-Fenster (TODO „Dunkelritter: kein Schild auf einen Wiederbelebten“).
+Treffer darin, Benediktion ginge dort seit A1040 nicht mehr. Schild und Minderung des Dunkelritters auf das schwächste
+Mitglied nehmen ihn ebenso (Konzept 10, „Der Wiederbelebte“, A1044).
 
 *Wie oft:* In jeder Kette harter Zauber gibt RSR den GCD ab dem Vorlauf ins Spiel, das ihn bis zum freien GCD hält. Rückt
 ein Mitglied erst danach in Klasse 1 – also in den letzten rund 0,5 s vor dem GCD –, traf jede Notfallfähigkeit bisher

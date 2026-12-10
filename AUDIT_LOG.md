@@ -30817,6 +30817,20 @@ verhindert den zweiten.
 - *Prüfgrad:* Compile (0 Warnungen), `run_ci_checks.py` 70 Schritte grün, Prüfrahmen mit Selbsttest; im Spiel nicht
   beobachtet (Vorhersage oben).
 
+### A1044 · Dunkelritter: Schild und Oblation auch auf einen Wiederbelebten (10.12.2026)
+- *Anlass:* TODO aus A1039, im Auftrag „kritische prüfung der gesamten heilkonzepte … fehlerbeseitigung“.
+- *Befund:* `DRK_Reborn.CanUseOnLowestBelow` übersprang ein Mitglied unter Temporärer Unverwundbarkeit (Status 418) –
+  Upstream 352f77f8f, ohne Grund. Im Kampf: Ein Raidwide gleich nach dem Schutzfenster traf den Wiederbelebten ohne
+  Barriere, obwohl The Blackest Night (7 s) und Oblation (10 s) das Fenster (5 s) überdauern.
+- *Messung* (ACT-Mitschnitt 09.12.2026, `Network_30307_20261209`; Umfang: dieser eine Mitschnitt von dreien, weil eine
+  einzige angenommene Barriere die Frage beantwortet und die Gesundheit beim Wiederbeleben vom Inhalt kaum abhängt
+  [Schätzung]): 49 Schutzfenster; Gesundheit bei Schutzbeginn kleinster Wert und Median 21 % (Zeile 39 nach Zeile 26 mit
+  Status 1A2); fremde Status im Fenster u. a. Taurochole, Barriere aus Göttliche Umarmung, Seraphenbelehrt – Barrieren
+  kommen auf ihm an.
+- *Entscheidung:* Filter gestrichen; Loop mit Optionen, Abwägung und Falsifikation in Konzept 10, „Der Wiederbelebte“;
+  Konzept 07 verweist darauf. Beide Optionen ab Werk aus. Kein eigenes Prüfskript (Begründung im Konzept).
+- *Prüfgrad:* statisch am Code, Compile; im Spiel nicht beobachtet – die Wirkung zeigt das Spiel am Ziel der Barriere.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

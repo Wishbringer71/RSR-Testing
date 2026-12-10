@@ -438,6 +438,46 @@ Gruppenmitglieder legen will, schaltet die Option ein. Gewählt wird das Mitglie
 den Mitgliedern unter `BlackLanternRatio` (Oblation ebenso unter `OblationLanternRatio`); bis A283 kam die Wahl
 zuerst und die Schwelle danach, und stand das gewählte Mitglied darüber, ging die Barriere an niemanden. Der Selbstschutz folgt `BlackestNightUsage`.
 
+**Der Wiederbelebte** (A1044). *Fehler:* Seit Upstream 352f77f8f (11.01.2026, ohne Grund im Commit) überspringen
+beide Zweige ein Mitglied unter Temporärer Unverwundbarkeit (Status 418, 5 s). Ein Wiederbelebter steht dabei fast
+immer unter der Schwelle: In seinem Mitschnitt vom 09.12.2026 stand er beim Beginn des Schutzes im Median bei 21 %
+(49 Fenster, kleinster Wert 21 %), unter Schwäche. *Im Kampf:* Ein Raidwide landet 5,5 s nach der Wiederbelebung.
+Bisher geht die Barriere bis zum Ende des Schutzes an den Tank mit Aggro oder an niemanden; danach erst wird der
+Wiederbelebte Ziel, und zwischen dem Ende und der nächsten freien Fähigkeitslücke trifft ihn der Raidwide ohne
+Barriere bei 21 %. *Grundlagen:* Der Schutz endet mit seiner ersten Aktion (Wirktext; sein Hinweis vom 10.12.2026;
+129 von 208 Wiederbelebten handelten vorher, Konzept 11), wann, entscheidet ein anderer Spieler – eine Annahme, kein
+tragender Grund. Eine Barriere wirkt auf ihn: Im selben Mitschnitt nahmen Wiederbelebte im Fenster fremde Barrieren an
+(Taurochole, Barriere aus Göttliche Umarmung, Seraphenbelehrt), die Status kamen an. The Blackest Night hält 7 s,
+Oblation 10 s (Tabellen oben), beide also länger als der ganze Schutz von 5 s.
+- *Optionen.* (0) Filter behalten. (a) Filter streichen: Der Wiederbelebte zählt wie jedes Mitglied, wie bei den
+  Heilungen seit A1039 (Konzept 07, „Der Wiederbelebte gilt als ungeschützt“). (b) Ihn nur nehmen, wenn ein
+  angekündigter Treffer nach dem Fenster und vor dem Ende der Barriere landet. (c) Ihn überspringen, solange der Rest
+  des Fensters die Wirkdauer überdeckt – trifft nie zu (5 s gegen 7 s und 10 s), also gleich (a).
+- *Abwägung.* (0) Stärke: Die Barriere geht an den Tank, der sie unter Autoangriffen bricht und Dark Arts bringt.
+  Schwäche: Der Wiederbelebte bei 21 % unter Schwäche bleibt bis zum Ende des Schutzes und der nächsten Fähigkeitslücke
+  ohne Barriere; Bedrohung: ein Raidwide gleich nach dem Fenster tötet ihn, und ohne ihn fehlt sein Schaden für den
+  Rest des Kampfes. (a) Stärke: Die Barriere überdauert das Fenster stets um mindestens 2 s, Oblation um 5 s; handelt er
+  früh, schützt sie ganz. Schwäche: Trifft ihn in 7 s nichts, bricht sie nicht – kein Dark Arts, 3000 MP und 15 s
+  Abklingzeit ohne Wirkung, und der Tank unter der Schwelle bekommt sie in der Zeit nicht. Derselbe Preis gilt für jedes
+  schwächste Mitglied, das nicht getroffen wird; die Option fragt für niemanden nach kommendem Schaden. (b) Fragt nur
+  beim Wiederbelebten nach angekündigtem Schaden – eine Sonderregel ohne Grund, und unangekündigter Schaden (Treffer ohne
+  Zauberleiste, BossModReborn ohne Modul) fiele heraus.
+- *Entscheidung:* (a). Sicherheit vor Schaden, gewichtet mit der Wahrscheinlichkeit: Er steht unter der Schwelle mit
+  Schwäche, und das Ende des Schutzes liegt in der Hand eines anderen Spielers. Der Optionstext („Use … on lowest HP
+  party member“) nennt keine Ausnahme (A157). Universell: Kein anderer Tank und kein Heiler lässt einen Wiederbelebten
+  beim Schild aus (Textsuche nach `Transcendent` über `RotationSolver/`, nur dieser Filter), nach der Änderung gilt für
+  alle dasselbe.
+- *Falsifikation.* Kein Defekt? Der Filter lässt genau den Wiederbelebten aus, und der steht nach der Messung immer
+  unter der Schwelle 50 % (ab Werk) – er ist das Mitglied, das ihn trifft. Option falsch? Ist der Tank stärker gefährdet,
+  entscheidet das Punktemaß der Option wie bei jedem Mitglied; der Tank mit Aggro hat seine eigene Minderung und die
+  Heilung der Gruppe, der Wiederbelebte bei 21 % nichts. Ausgeliefert, und nichts ändert sich? Beide Optionen sind ab
+  Werk aus: Wer sie nicht einschaltet, sieht keinen Unterschied. Mit ihnen geht die Barriere im Fenster an den
+  Wiederbelebten; die Abklingzeit und das Ziel zeigt das Spiel.
+- *Prüfmittel:* keins eigenes. Upstream führt den Filter in seinen Zeilen weiter (`DRK_Reborn.cs`, Stand
+  10.12.2026, beide Zweige in einer Bedingung mit der Schwelle); der Fork hat sie durch `CanUseOnLowestBelow` ersetzt
+  (A283, A971), jede Änderung Upstreams dort kommt im Merge als Konflikt an, dessen Auflösung dieses Konzept liest. Ein
+  Prüfskript für eine Zeile ohne weiteren Leser wöge seinen Pflegeaufwand nicht auf.
+
 **Autoren abgeleiteter Rotationen (R).** `TankbusterOnMe`, `HasMajorMitigation` und die
 `SurveyStuns`-Überladung sind additiv; die vorhandene Signatur bleibt bestehen und delegiert.
 

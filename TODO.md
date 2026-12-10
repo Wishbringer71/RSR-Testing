@@ -41,14 +41,6 @@ einer Version reicht also nicht ohne Prüfung. *Konzept:* 13, „Stufe 1“ (Umf
 
 ## Offene Arbeit
 
-### Dunkelritter: kein Schild auf einen Wiederbelebten · N
-*Wirkung:* The Blackest Night und Oblation auf das schwächste Mitglied überspringen einen Wiederbelebten, solange er
-die Temporäre Unverwundbarkeit trägt – auch vor einem Treffer, der nach ihrem Ende landet und den der Schild (7 s)
-noch abfinge; nach seiner ersten Aktion ist er wieder Kandidat. *Ort:* `DRK_Reborn.CanUseOnLowestBelow` (Filter seit
-Upstream 352f77f8f, 11.01.2026, ohne Grund). *Nächster Schritt:* Loop: das Schutzfenster aus
-`LastResortHeal.RaiseWindowLeft` und der Schaden nach dem Fenster statt des Status, gegen den Tank, der den Schild sonst
-bekäme. *Konzept:* 07, „Hinter dem eingereihten GCD“, Absatz „Der Wiederbelebte gilt als ungeschützt“.
-
 ### Günstigere Sofortheilung vor der teuersten: Gelehrter, Weiser, Astrologe · N
 *Wirkung:* Fehlt einem Mitglied vor dem nächsten Schaden Gesundheit, nehmen Gelehrter, Weiser und Astrologe ihre
 teuerste Einzelheilung, auch wo eine günstigere Sofortheilung (etwa Lustrate, Druochole, eine frühere Ladung Essential
