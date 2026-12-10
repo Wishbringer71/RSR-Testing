@@ -30766,6 +30766,44 @@ verhindert den zweiten.
     HoT-Regel unter „Was RSR ohne H1 tut“, Absatz „Das Tor“).
 - *Prüfgrad:* statisch am Code; Code-Review folgt.
 
+### A1043 · Gelernte DoT-Stärke je Spielversion (10.12.2026)
+
+- *Anlass:* TODO-Defekt „Gelernte DoT-Stärke altert nicht“ aus dem Audit A1042 (Klasse „gelernte Maxima ohne
+  Alterung“).
+- *Befund am Code:* `DotReading.AddTick`, `AddEnd` und `Higher` hielten Stärke und Lebensdauer als Höchstwert über alle
+  Sitzungen und Versionen. Nach dem ersten Tick entscheidet der gemessene Tick (`DotOnParty.TryDamageAhead`); der gelernte
+  Wert wirkt vor dem ersten Tick je Auflegen und, bei Status ohne eigenes Ende, über die Lebensdauer. Schwächte ein Patch
+  einen DoT, legte „Heal over time against an enemy's damage over time“ im Gebiet bei jedem Auflegen einen HoT vor dem
+  ersten Tick, ohne Ende. Konzept 13 („Stufe 1“, Umfang) hatte die nur schützend gelesenen Speicher auf „die Regel, die
+  sie einmal senkt“ verschoben; seine Anforderung dort (28.10.2026): „alte daten [nicht] dauerhaft unwidersprochen“.
+- *Klasse:* Dieselbe Lücke haben `HitSeriesOnPlayer`, `AreaSeriesSpan` und `TankbusterMarkerHits`; dort kostet ein zu
+  niedriger Wert Schutz, die Regel des DoT trägt also nicht ungeprüft hinüber – neuer TODO-Defekt „Schützend gelesene
+  gelernte Speicher ohne Senkung“.
+- *Optionen:* Nullvariante; Schichten mit den Regeln 5 und 5b aus Konzept 13; erste Messung einer neuen Version beginnt
+  die laufende Schicht (gewählt); Abklingen mit der Zeit; nur die laufende Sitzung. Abwägung und Preis in Konzept 08,
+  „Spielversion“ im Bauplan der DoT-Regel. Ausschlaggebend: Regel 5 verlangt eine gleich große Streuung der neuen
+  Version, die bei DoT-Ticks (Verteidigung des Trägers, Minderung, Teilschild) selten zustande kommt; ein zu niedriger
+  Wert kostet hier nur den Vorlauf bis zum ersten Tick und führt auf das Verhalten ohne den Pfad zurück.
+- *Eigener Entwurfsfehler, vor dem Code behoben:* Die erste Fassung führte eine Version je Eintrag und für die Werte davor
+  keine. Beim Durchspielen der Zusammenführung (v1 1000, v2 500, gespeichert, v3 300) hob das Speichern die Werte davor
+  wieder auf 1000, den Stand von vor zwei Versionen. Jetzt hat jede Größe zwei Schichten mit je ihrer Version, und die
+  Zusammenführung nimmt die neueste ältere Schicht.
+- *Gebaut:* `DotReading` mit `TickGame`, `PreviousTicks`, `PreviousTickAmount`, `PreviousTickGame` und dem Gleichen für
+  das Ende; die bisherigen Felder sind die laufenden Schichten, damit eine ältere RSR-Fassung nichts verliert.
+  `TickRead`/`EndRead` für den Leser (`DotOnParty.Learned`) und die Anzeige („(earlier version)“); Schreiber übergeben
+  `OtherConfiguration.GameVersion`.
+- *Prüfmittel:* `revision_harness/Dot.cs` gegen ein Orakel aus den Messungen (300 Läufe: READ, LAYERS, SAVE, NO RETURN,
+  ROUND TRIP halten), vier neue Mutanten in `prepare.py`; Selbsttest „each of 22 defects is caught“.
+- *Falsifikation:* Kein Defekt? Der Höchstwert war gewollt (A432), aber über alle Versionen widerspricht er seiner
+  Anforderung, und die Kosten enden nie. Option falsch? Ein zu niedriger Wert lässt den Fall den Heilschwellen und dem
+  gemessenen Tick, keine Lage liegt darunter. Ausgeliefert, und nichts ändert sich? Nur ohne lesbare Spielversion; dann
+  bleibt es beim Höchstwert wie vorher.
+- *Vorhersage:* `DotOnParty.json` eines Uploads nach einem Kampf mit gegnerischem DoT trägt bei neu gemessenen Einträgen
+  `TickGame` gleich der Spielversion in der Kopfzeile des `DefenseTrace.log`; leer bleibt es nur bei Einträgen ohne neue
+  Messung. Ein Eintrag mit Messung in dieser Sitzung und leerem `TickGame` zeigt, dass die Version nicht gelesen wurde.
+- *Prüfgrad:* Compile (0 Warnungen), `run_ci_checks.py` 70 Schritte grün, Prüfrahmen mit Selbsttest; im Spiel nicht
+  beobachtet (Vorhersage oben).
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

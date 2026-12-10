@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Copies the revision store's sources into a build directory, with the game version read from the harness.
 
-The store's own file and the locks of stage 4 (LearnedLocks.cs) are taken as they are, except ReadGameVersion: it reads the game's memory, which outside the game is
+The store's own file, the locks of stage 4 (LearnedLocks.cs) and the damage over time reading (DotReading.cs) are taken as they are, except ReadGameVersion: it reads the game's memory, which outside the game is
 no memory at all. Every store declared in OtherConfiguration.cs is written to Stores.cs with its table and gate, so a
 store added there needs no copy in Stubs.cs (A878). With --mutant N, one of the defects the store is built against is put in (MUTANTS), for the self-test.
 
@@ -49,6 +49,14 @@ MUTANTS = [
     ('if (sighting.With == 0 && sighting.Without >= RefuteLandings', 'if (sighting.Without >= RefuteLandings'),
     ('sighting.Before += sighting.With;', ';'),
     ('&& sighting.Without > sighting.Before)', ')'),
+    # The damage over time per game version (DotReading.cs, A1043): a new version that does not move the running layer
+    # aside; a merge that takes the oldest earlier layer instead of the newest; an unreadable version that starts a layer;
+    # a read that prefers the layer before over a running one with readings.
+    ('before = running;', ';'),
+    ('before = against > 0 ? layer : against == 0 ? Join(before, layer) : before;',
+     'before = against < 0 ? layer : against == 0 ? Join(before, layer) : before;'),
+    ('if (game != null && game != running.Game)', 'if (game != running.Game)'),
+    ('return Ticks > 0 ? (Ticks, TickAmount, TickGame)', 'return PreviousTicks == 0 ? (Ticks, TickAmount, TickGame)'),
 ]
 
 
@@ -106,6 +114,7 @@ def main():
     shutil.copy(SOURCE / 'LearnedRevision.cs', target / 'LearnedRevision.cs')
     shutil.copy(SOURCE / 'TankbusterReading.cs', target / 'TankbusterReading.cs')
     locks = (SOURCE / 'LearnedLocks.cs').read_text(encoding='utf-8-sig')
+    dot = (SOURCE / 'DotReading.cs').read_text(encoding='utf-8-sig')
     text = (SOURCE / 'OtherConfiguration.Revision.cs').read_text(encoding='utf-8-sig')
     text = text.replace('using FFXIVClientStructs.FFXIV.Client.System.Framework;\n', '')
     start = text.index('\tprivate static unsafe string? ReadGameVersion()')
@@ -115,13 +124,16 @@ def main():
         before, after = MUTANTS[mutant]
         if before in text:
             text = text.replace(before, after, 1)
+        elif before in dot:
+            dot = dot.replace(before, after, 1)
         else:
-            assert before in locks, f'mutant {mutant}: "{before}" is no longer in the store or the locks - update MUTANTS'
+            assert before in locks, f'mutant {mutant}: "{before}" is no longer in the store, the locks or DotReading - update MUTANTS'
             locks = locks.replace(before, after, 1)
     (target / 'Revision.cs').write_text(text, encoding='utf-8')
     config = (SOURCE / 'OtherConfiguration.cs').read_text(encoding='utf-8-sig')
     (target / 'Stores.cs').write_text(stores_file(config), encoding='utf-8')
     (target / 'LearnedLocks.cs').write_text(locks, encoding='utf-8')
+    (target / 'DotReading.cs').write_text(dot, encoding='utf-8')
     return 0
 
 

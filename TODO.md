@@ -30,15 +30,14 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 ## Defekte
 
-### Gelernte DoT-Stärke altert nicht · N
-*Wirkung:* Wird ein gegnerischer DoT mit einem Patch schwächer oder endet er durch die Mechanik früher, bleibt die
-gelernte Stärke oder Lebensdauer auf dem alten Höchstwert. „Heal over time against an enemy's damage over time“ legt dann
-in diesem Gebiet bei jedem Auflegen, vor dem ersten Tick, einen HoT, den der DoT nicht mehr füllt – je Auflegen ein GCD
-statt Schaden, ohne Ende. *Ort:* `DotReading.AddTick`, `AddEnd`, `Higher` (Höchstwert über alle Sitzungen);
-`OtherConfiguration.DotOnParty` ohne Schicht je Spielversion, anders als Fläche, Tankbuster und gezielter Treffer
-(`RevisedStore`, A456). *Nächster Schritt:* Loop: Schicht je Spielversion und Widerlegung durch den gemessenen Tick
-wie bei den übrigen gelernten Tabellen, gegen den Schutz, den der Höchstwert vor dem ersten Tick gibt. *Konzept:* 08,
-„Schaden über Zeit: HoT gegen DoT“, „Bauplan nach dem Loop über H1 mit Lernen“.
+### Schützend gelesene gelernte Speicher ohne Senkung: Serie, Dauer der Flächenserie, Markertreffer · N
+*Wirkung:* Wird eine Serie nach einem Patch kürzer, eine Flächenserie schneller vorbei oder ein Markertreffer später,
+bleibt der alte Höchstwert: die Glocke geht auf eine Serie, die sie nicht mehr braucht, eine Minderung, die reichte,
+zählt nicht, die Abwehr kommt zu früh – Abklingzeiten ohne Not, in diesem Gebiet ohne Ende, gegen seine Anforderung
+„alte daten [nicht] dauerhaft unwidersprochen“. *Ort:* `HitSeriesOnPlayer`, `AreaSeriesSpan`, `TankbusterMarkerHits`
+(`OtherConfiguration`), ohne Schicht je Spielversion. *Nächster Schritt:* je Speicher ein Loop über die senkende Regel;
+anders als beim DoT (A1043) kostet ein zu niedriger Wert dort Schutz (Glocke fehlt einer Serie), die erste Messung
+einer Version reicht also nicht ohne Prüfung. *Konzept:* 13, „Stufe 1“ (Umfang), Bestandstabelle.
 
 ## Offene Arbeit
 

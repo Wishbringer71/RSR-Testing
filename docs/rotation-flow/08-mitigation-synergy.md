@@ -1482,8 +1482,8 @@ geändert (A432):
   heutigen Regel, für das, was jetzt fehlt. Punkt 5 der Empfehlung ist damit für den DoT-Pfad ersetzt.
 - *Stärke in Lebenspunkten:* gelernt wird der Betrag je Tick, nicht der Anteil an der maximalen HP – ein Tank verliert
   denselben Betrag, aber einen kleineren Anteil; umgerechnet wird je Mitglied. Ein Tick von 0 (ganz vom Schild
-  geschluckt) lehrt nichts und ersetzt beim Messen nicht die gelernte Stärke. Gelernt wird der Höchstwert, wie in den
-  übrigen gelernten Tabellen: Ein teilweise geschluckter Tick, die Minderung eines Tanks oder ein von der Mechanik
+  geschluckt) lehrt nichts und ersetzt beim Messen nicht die gelernte Stärke. Gelernt wird der Höchstwert je
+  Spielversion (unten, „Spielversion“): Ein teilweise geschluckter Tick, die Minderung eines Tanks oder ein von der Mechanik
   verkürzter Status drückten ein Mittel unter das, was der DoT kann – und der gelernte Wert entscheidet gerade vor dem
   ersten Tick (seine Regel: Sicherheit vor Schaden). Ein Tick über der Stufe, auf die der Inhalt synchronisiert, lehrt
   nichts: Er fiele kleiner aus als im synchronisierten Lauf, in dem der Wert dann zu niedrig gelesen würde (A452,
@@ -1532,6 +1532,44 @@ geändert (A432):
   Ausnahmen, Esuna und Reichweite entscheidet die Rotation (`CustomRotation.TryHotAgainstDot`).
 - *Selbstnachsteuerung:* Jeder Tick misst neu und hebt die Tabelle, wo er höher liegt; der gelernte Wert gilt nur, bis
   der erste Tick gemessen ist.
+- *Spielversion* (A1043): Stärke und Lebensdauer sind Höchstwerte innerhalb einer Spielversion
+  (`OtherConfiguration.GameVersion`: Version des Clients mit den Erweiterungen, Konzept 13, Regel 1). Jede der beiden
+  Größen – Stärke und Lebensdauer – hat zwei Schichten, je mit ihrer Version: die laufende und die der Version davor.
+  Die erste Messung einer Größe in einer neuen Version – ein Tick für die Stärke, ein Ende für die Lebensdauer – schiebt
+  ihre laufende Schicht, wenn sie Messungen hat, auf den Platz davor und beginnt eine neue; gelesen wird die laufende,
+  solange sie leer ist die davor. Ist die Version nicht lesbar, geht die Messung wie bisher als Höchstwert in die
+  laufende Schicht. Eine Schicht ohne Version (vor A1043 gelernt) gilt als die älteste. Gelöscht wird nichts, was die
+  Version davor weiß: Ihre Schicht bleibt stehen, bis eine weitere Version Messungen hat (zwei Schichten wie Konzept 13,
+  Regel 2). Beim Speichern mit der Datei zusammengeführt gilt je Größe als laufend die Schicht der neuesten Version und
+  als davor die neueste ältere mit Messungen, Schichten derselben Version zum Höchstwert vereint; so kommt keine Messung
+  von vor zwei Versionen auf den Platz davor zurück. Die bisherigen Felder sind die laufenden Schichten: Eine ältere
+  RSR-Fassung liest und schreibt sie wie vorher, ohne Versionen; die nächste neuere Fassung hält sie dann für die
+  ältesten.
+  - *Wirkung im Kampf:* Schwächte ein Patch einen DoT oder beendet ihn seine Mechanik seither früher, legt der Pfad vom
+    ersten Tick oder Ende der neuen Version an nur noch HoTs, die der DoT füllt; vorher legte er bei jedem Auflegen in
+    diesem Gebiet einen HoT vor dem ersten Tick, einen GCD statt Schaden, ohne Ende – gegen seine Anforderung an die
+    gelernten Tabellen, „alte daten [nicht] dauerhaft unwidersprochen“ (28.10.2026, Konzept 13, Regel 5).
+  - *Preis:* In jeder neuen Version, auch nach einem Hotfix, kann die erste Messung unter dem liegen, was der DoT kann
+    (teilweise geschluckt, gemindert, ein Tank). Bis ein höherer Tick die laufende Stärke hebt, legt der Pfad den HoT
+    beim nächsten Auflegen erst nach dem ersten Tick, einen Servertick später. Ein frühes erstes Ende (etwa nach einer
+    Reinigung) verkürzt die Lebensdauer eines Status ohne eigenes Ende, bis ein längeres sie hebt; bis dahin rechnet der
+    Pfad mit einem kürzeren Fenster. Beides lässt den Fall den Heilschwellen, dem Verhalten ohne diesen Pfad; keiner
+    liegt darunter.
+  - *Optionen:* (0) Nullvariante, Höchstwert über alle Versionen – kostet im geänderten Gebiet den GCD je Auflegen für
+    immer; (1) die Schichten der Flächentabelle mit den Regeln 5 und 5b aus Konzept 13 – senkt hier kaum je: Ein DoT-Tick
+    streut nicht nur um den Schadenswurf, sondern mit Verteidigung des Trägers, Minderung und Teilschild, und die
+    geforderte gleich große Streuung der neuen Version kommt selten zustande, der alte Wert bliebe; (2) die erste Messung
+    der neuen Version beginnt die laufenden Werte (gewählt); (3) Abklingen des Höchstwerts mit der Zeit – Zeit sagt
+    nichts über das Spiel und senkt ohne Beobachtung, auch einen unveränderten DoT; (4) nur die laufende Sitzung –
+    verliert den Vorlauf vor dem ersten Tick in jeder Sitzung statt einmal je Version.
+  - *Abwägung:* (2) trägt den Nutzen von (1) – keine veralteten Werte – ohne dessen Preis, dass sie bleiben; ihr eigener
+    Preis ist einmal je Version ein Servertick Vorlauf, begrenzt auf das Verhalten ohne den Pfad. Regel 5 schützt in
+    Konzept 13 einsparende Leser, bei denen ein zu niedriger Wert eine Minderung auslässt; hier liest kein Leser
+    einsparend.
+  - *Prüfmittel:* `revision_harness/run.sh` spielt `DotReading` außerhalb des Spiels gegen ein Orakel, das nur die
+    Messungen kennt (`Dot.cs`: Ticks und Enden in fortschreitenden und unlesbaren Versionen, Speichern mit der Datei,
+    Laden, JSON), dazu den Fall „zweimal geschwächt, dann gespeichert“; vier eingebaute Defekte im Selbsttest. Nicht in
+    der CI (kein .NET auf dem Prüfrechner), wie der übrige Prüfrahmen.
 - *Messmittel:* eine Zeile in `DefenseTrace.log` je Entscheidung (Job statt Name, Tick, Herkunft, Restticks,
   vorausgesagter Tiefpunkt), die Größe der Tabelle in der Kopfzeile; `act_heal_need.py` auf seine Mitschnitte.
 - *Option* „Heal over time against an enemy's damage over time", ab Werk an; die gelernte Tabelle in einer eigenen

@@ -160,7 +160,7 @@ public partial class MainWindow
 			CrucibleSpoilsYieldTab(),
 			CrucibleHpPointsTab(),
 			SleepLimitTab(game),
-			DotTab(),
+			DotTab(game),
 			PenaltyTab(game),
 			MarkerTab(game),
 		];
@@ -693,7 +693,13 @@ public partial class MainWindow
 		};
 	}
 
-	private static LearnedTab DotTab()
+	// Marks a figure learned in an earlier game version than the running one (A1043); nothing while that cannot be read.
+	private static string DotOrigin(int readings, string learnedIn, string? game)
+	{
+		return readings == 0 || game == null || learnedIn == game ? string.Empty : " (earlier version)";
+	}
+
+	private static LearnedTab DotTab(string? game)
 	{
 		var rows = new List<string[]>();
 		lock (OtherConfiguration.DotStoreGate)
@@ -702,8 +708,11 @@ public partial class MainWindow
 			{
 				foreach (var (status, reading) in readings.Statuses)
 				{
-					rows.Add([$"{AreaName(area)} ({area})", StatusLabel(status), reading.Ticks.ToString(), $"{reading.TickAmount:F0}",
-						reading.Ends.ToString(), $"{reading.Lifetime:F1} s"]);
+					// What the rule reads: this version's figure once measured, else the version before's (A1043).
+					var (ticks, amount, tickGame) = reading.TickRead();
+					var (ends, lifetime, endGame) = reading.EndRead();
+					rows.Add([$"{AreaName(area)} ({area})", StatusLabel(status), ticks.ToString(),
+						$"{amount:F0}{DotOrigin(ticks, tickGame, game)}", ends.ToString(), $"{lifetime:F1} s{DotOrigin(ends, endGame, game)}"]);
 				}
 			}
 		}

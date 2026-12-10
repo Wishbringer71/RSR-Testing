@@ -71,7 +71,7 @@ internal static class DotOnParty
 
 		lock (OtherConfiguration.DotStoreGate)
 		{
-			Reading(seen.Area, instance.Status).AddTick(amount);
+			Reading(seen.Area, instance.Status).AddTick(amount, OtherConfiguration.GameVersion);
 		}
 
 		// Written when a status goes, not on every tick of every member.
@@ -152,7 +152,7 @@ internal static class DotOnParty
 
 			lock (OtherConfiguration.DotStoreGate)
 			{
-				Reading(area, key.Status).AddEnd((float)(seen.Last - seen.Since).TotalSeconds);
+				Reading(area, key.Status).AddEnd((float)(seen.Last - seen.Since).TotalSeconds, OtherConfiguration.GameVersion);
 			}
 
 			_unsaved = true;
@@ -409,10 +409,15 @@ internal static class DotOnParty
 	{
 		lock (OtherConfiguration.DotStoreGate)
 		{
-			return OtherConfiguration.DotOnParty.TryGetValue(area, out var known)
-				&& known.Statuses.TryGetValue(status, out var reading)
-				? (reading.Ticks, reading.TickAmount, reading.Ends, reading.Lifetime)
-				: (0, 0f, 0, 0f);
+			if (!OtherConfiguration.DotOnParty.TryGetValue(area, out var known) || !known.Statuses.TryGetValue(status, out var reading))
+			{
+				return (0, 0f, 0, 0f);
+			}
+
+			// Per game version (concept 08, "Spielversion", A1043): this version's figure once it measured one.
+			var (ticks, strength, _) = reading.TickRead();
+			var (ends, lifetime, _) = reading.EndRead();
+			return (ticks, strength, ends, lifetime);
 		}
 	}
 
