@@ -14,4 +14,22 @@ internal sealed class TankbusterMarkerHit
 	/// comes early rather than late.
 	/// </summary>
 	public float Delay { get; set; }
+
+	/// <summary>
+	/// The game version in which <see cref="Delay"/> was last confirmed; null for an entry from a file before stage 6 or
+	/// a version that could not be read (concept 13, "Stufe 6", Markertreffer).
+	/// </summary>
+	public string? Game { get; set; }
+
+	/// <summary>The other game version whose later readings are being gathered to refute <see cref="Delay"/>, or null.</summary>
+	public string? LaterGame { get; set; }
+
+	/// <summary>How many readings in a row in <see cref="LaterGame"/> came later than <see cref="Delay"/> beyond the tolerance.</summary>
+	public int LaterReadings { get; set; }
+
+	/// <summary>The shortest of those readings, in seconds: the delay that replaces the old one once they refute it.</summary>
+	public float LaterShortest { get; set; }
+
+	/// <summary>The longest of those readings, in seconds: they refute only while they lie within the tolerance of each other.</summary>
+	public float LaterLongest { get; set; }
 }

@@ -70,6 +70,87 @@ internal partial class OtherConfiguration
 	internal static void MeasureAreaSeriesSpan(uint actionId, float span, bool clean) => AreaSeriesSpanRevision.Measure(actionId, span, clean);
 
 	/// <summary>
+	/// One hit of <paramref name="actionId"/> <paramref name="delay"/> seconds after the tankbuster marker of
+	/// <paramref name="key"/> into <see cref="TankbusterMarkerHits"/> (concept 09, A340; concept 13, "Stufe 6",
+	/// Markertreffer). Another action than stored replaces the entry. The same action confirms the stored delay unless it
+	/// comes later by more than the tolerance; the shorter delay stays. In another game version, three readings in a row
+	/// later than that and within the tolerance of each other refute it - the steady drop of stage 3, with the delay's
+	/// reciprocal as the figure -, and the shortest of them becomes the delay. Returns whether the entry changed;
+	/// <paramref name="refuted"/> is the trace line of a refutation.
+	/// </summary>
+	internal static bool MeasureMarkerHit(string key, uint actionId, float delay, out string? refuted)
+	{
+		refuted = null;
+		var game = GameVersion;
+		if (!TankbusterMarkerHits.TryGetValue(key, out var known) || known.ActionId != actionId)
+		{
+			TankbusterMarkerHits[key] = new TankbusterMarkerHit { ActionId = actionId, Delay = delay, Game = game };
+			return true;
+		}
+
+		if (delay <= known.Delay * Roll)
+		{
+			var changed = false;
+			if (delay < known.Delay)
+			{
+				known.Delay = delay;
+				changed = true;
+			}
+
+			if (game != null && known.Game != game)
+			{
+				known.Game = game;
+				changed = true;
+			}
+
+			if (known.LaterReadings > 0 || known.LaterGame != null)
+			{
+				known.LaterGame = null;
+				known.LaterReadings = 0;
+				known.LaterShortest = 0f;
+				known.LaterLongest = 0f;
+				changed = true;
+			}
+
+			return changed;
+		}
+
+		// Later beyond the tolerance: in the version that confirmed the delay it changes nothing - the shorter one stays.
+		if (game == null || game == known.Game)
+		{
+			return false;
+		}
+
+		if (known.LaterGame != game)
+		{
+			known.LaterGame = game;
+			known.LaterReadings = 1;
+			known.LaterShortest = delay;
+			known.LaterLongest = delay;
+		}
+		else
+		{
+			known.LaterReadings++;
+			known.LaterShortest = Math.Min(known.LaterShortest, delay);
+			known.LaterLongest = Math.Max(known.LaterLongest, delay);
+		}
+
+		if (known.LaterReadings >= SteadyReadings && known.LaterLongest <= known.LaterShortest * Roll)
+		{
+			refuted = $"tankbuster marker {key}: hit #{actionId} {known.Delay:F1} s after it, taken over from game"
+				+ $" {known.Game ?? "unknown"}, refuted by {known.LaterReadings} later reading(s) in game {game}; now {known.LaterShortest:F1} s";
+			known.Delay = known.LaterShortest;
+			known.Game = game;
+			known.LaterGame = null;
+			known.LaterReadings = 0;
+			known.LaterShortest = 0f;
+			known.LaterLongest = 0f;
+		}
+
+		return true;
+	}
+
+	/// <summary>
 	/// Whether the running game version has confirmed the area table's figure for <paramref name="actionId"/>: one clean
 	/// reading at least in the running layer. Asked by every reader that would leave protection out on the figure; an
 	/// entry taken over from an earlier version, or from the file before the revisions, counts there as unrated until it

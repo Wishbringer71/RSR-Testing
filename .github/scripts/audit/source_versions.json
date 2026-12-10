@@ -3,7 +3,7 @@
  "sources": [
   {
    "repo": "aers/FFXIVClientStructs",
-   "commit": "6b8d80954edb9b5c313008bf8d0e95a2f945a4ed",
+   "commit": "5910dbad7f5726aed4348e31c23f4765b719a18a",
    "date": "2026-12-10",
    "use": "Client-API"
   },

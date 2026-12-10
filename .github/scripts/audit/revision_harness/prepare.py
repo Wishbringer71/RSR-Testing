@@ -57,6 +57,14 @@ MUTANTS = [
      'before = against < 0 ? layer : against == 0 ? Join(before, layer) : before;'),
     ('if (game != null && game != running.Game)', 'if (game != running.Game)'),
     ('return Ticks > 0 ? (Ticks, TickAmount, TickGame)', 'return PreviousTicks == 0 ? (Ticks, TickAmount, TickGame)'),
+    # The hits after a tankbuster marker (MeasureMarkerHit, A1047): a later reading in the version that confirmed the delay
+    # counted for a refutation; readings that scatter refute; a confirming reading keeps the gathered later ones; the
+    # longest of them becomes the delay; a refutation after one reading.
+    ('if (game == null || game == known.Game)', 'if (game == null)'),
+    ('&& known.LaterLongest <= known.LaterShortest * Roll)', ')'),
+    ('if (known.LaterReadings > 0 || known.LaterGame != null)', 'if (false)'),
+    ('known.Delay = known.LaterShortest;', 'known.Delay = known.LaterLongest;'),
+    ('if (known.LaterReadings >= SteadyReadings', 'if (known.LaterReadings >= 1'),
 ]
 
 
@@ -77,9 +85,12 @@ def stores_file(config):
     assert len(found) >= 3, f'{len(found)} stores found in OtherConfiguration.cs - the declaration pattern changed'
     lines = ['// Written by prepare.py from OtherConfiguration.cs.', 'namespace RotationSolver.Configuration', '{',
              '\tinternal partial class OtherConfiguration', '\t{']
+    gates = set()
     for decl, value, table, gate in found:
         lines.append(f'\t\tinternal static Dictionary<uint, {value}> {table} = [];')
-        if gate:
+        # Stores may share a gate (the hit series and their gaps, A1047): it is declared once.
+        if gate and gate not in gates:
+            gates.add(gate)
             lines.append(f'\t\tinternal static readonly object {gate} = new();')
         lines.append('\t' + decl.replace('\n\t', '\n\t\t').rstrip('\n'))
         lines.append('')
@@ -99,9 +110,12 @@ def self_test():
         pass
     else:
         raise AssertionError('two stores must not pass for the three OtherConfiguration holds')
+    shared = config + ('\tprivate static readonly RevisedStore<int> CRevision = new(nameof(C), 1, Math.Max,\n'
+                       '\t\tc => c > 1, c => c, () => C, BGate, "c table");\n')
+    assert stores_file(shared).count('object BGate') == 1, 'a gate two stores share is declared twice'
     text = stores_file((SOURCE / 'OtherConfiguration.cs').read_text(encoding='utf-8-sig'))
     assert 'AimedHitPotentialGate' in text and 'TankbusterRevision' in text, 'the stores of the plugin are found'
-    print('self-test ok: stores, tables and gates are taken from OtherConfiguration.cs')
+    print('self-test ok: stores, tables and gates are taken from OtherConfiguration.cs; a shared gate is declared once')
     return 0
 
 
@@ -113,6 +127,7 @@ def main():
     mutant = int(mutant) if mutant is not None else None
     shutil.copy(SOURCE / 'LearnedRevision.cs', target / 'LearnedRevision.cs')
     shutil.copy(SOURCE / 'TankbusterReading.cs', target / 'TankbusterReading.cs')
+    shutil.copy(SOURCE / 'TankbusterMarkerHit.cs', target / 'TankbusterMarkerHit.cs')
     locks = (SOURCE / 'LearnedLocks.cs').read_text(encoding='utf-8-sig')
     dot = (SOURCE / 'DotReading.cs').read_text(encoding='utf-8-sig')
     text = (SOURCE / 'OtherConfiguration.Revision.cs').read_text(encoding='utf-8-sig')

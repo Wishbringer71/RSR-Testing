@@ -8,7 +8,8 @@ there that no layer holds - the next load rebuilds the table from the layers, an
 session beside layers that say otherwise. Nothing throws; in a fight the table and the revisions disagree, and stage 2
 reads the revisions.
 
-Stage 6 (A1047) adds the hit series, their gaps and the area series spans: their readings go in through
+Stage 6 (A1047) adds the hit series, their gaps and the area series spans, and the hits after a tankbuster marker
+(`MeasureMarkerHit`, which keeps their game version and refutes a delay a new version lays steadily later): their readings go in through
 `MeasureHitSeries` and `MeasureAreaSeriesSpan`, a whole series clean at its end and a rise in the middle of one unclean.
 The second check holds that split - a rise sent as clean would count partial series for a refutation, so a series the
 player half dodged could lower the figure; an end sent as unclean would never refute anything.
@@ -29,7 +30,7 @@ from pathlib import Path
 
 SKIPPED = ('.github', 'bin', 'obj')
 TABLES = ('HostileCastingAreaPotential', 'TankbusterPotential', 'AimedHitPotential', 'HitSeriesOnPlayer',
-          'HitSeriesGapOnPlayer', 'AreaSeriesSpan')
+          'HitSeriesGapOnPlayer', 'AreaSeriesSpan', 'TankbusterMarkerHits')
 HIT_SERIES = Path('RotationSolver/Engine/Helpers/HitSeries.cs')
 AREA_SERIES = Path('RotationSolver/Engine/Watcher.AreaDamage.cs')
 STORE = Path('RotationSolver/Configuration/OtherConfiguration.cs')

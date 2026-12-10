@@ -2218,7 +2218,7 @@ begründet.
 | `SleepDiminishing` | ebenda | – | Versuche über der Grenze unterbleiben | Wirken landet |
 | `ActionPenaltyCasts` (A439) | `ActionPenaltyWatch` | kein Zauber in die Landung | – | fehlender oder falsch widerlegter Eintrag: der Tod aus A427 |
 | `TankbusterMarkerWithoutHit` | Tankbuster-Erkennung | – | Marker gilt nicht | Tankbuster ohne Abwehr (prüft sich je Auftreten nach, A340) |
-| `TankbusterMarkerHits` | Tankbuster-Plan ohne Cast | frühester Zeitpunkt | – | zu spät: Abwehr nach dem Treffer |
+| `TankbusterMarkerHits` (Spielversion je Eintrag seit Stufe 6) | Tankbuster-Plan ohne Cast | frühester Zeitpunkt | – | zu spät: Abwehr nach dem Treffer; zu früh: Plan und Erkennung enden vor dem Treffer |
 
 Zwei Speicher sind reine Sperren (resistente Art, Schlafgrenze): Sie verhindern die Beobachtung, die sie widerlegen
 könnte – der Fall „dauerhaft unwidersprochen und ungeprüft" seines Auftrags. Bis Stufe 4 wurde der Mimik aus A427 nach
@@ -2484,7 +2484,7 @@ Pyretisch, Marker ohne Treffer) bekommen statt Schichten mit Stufe 4 einen Neben
 weil erst Regel 6 festlegt, was dort eine Beobachtung ist (Abschnitt „Stufe 4");
 die nur schützend gelesenen (Serie, Dauer der Flächenserie, DoT, Markertreffer) mit der Regel, die sie einmal senkt –
 bis dahin gelten sie wie heute. Serie, Pause der Serie und Dauer der Flächenserie haben sie seit Stufe 6 (A1047), der
-Markertreffer noch nicht. Der DoT hat sie seit A1043: die erste Messung einer neuen Version beginnt seine
+Markertreffer den gleichbleibenden Abfall am Eintrag (A1048). Der DoT hat sie seit A1043: die erste Messung einer neuen Version beginnt seine
 laufenden Werte (Konzept 08, „Spielversion“ im Bauplan der DoT-Regel), weil dort ein zu niedriger Wert nur den Vorlauf
 vor dem ersten Tick kostet. Das kostet nichts: Ein Speicher, der seine Schichten später bekommt, übernimmt seine Werte dann als übernommen,
 und übernommen ist der schützende Zustand; der Preis ist eine Bestätigung je Eintrag mehr. Die Sicherung bekommen alle
@@ -2984,14 +2984,15 @@ die mit `LocalFile`): Fläche, Tankbuster, Zieltreffer mit Revision (Stufen 1 bi
 - `AreaSeriesSpan` (A460), gelesen von `DataCenter.AreaShareNow`: zu lang zählt eine Minderung, die bis zum Ende der echten
   Serie steht, nicht mit, und es wird mehr gemindert; zu kurz zählt eine, die vor dem letzten Treffer endet, und der
   Anteil sinkt – über die Größenregel auch einsparend.
-- `TankbusterMarkerHits` (Treffer nach einem Marker, kürzester Verzug), gelesen vom Tankplan ohne Cast: zu kurz kommt die
-  Abwehr früh und steht womöglich nicht mehr; zu lang kommt sie nach dem Treffer.
+- `TankbusterMarkerHits` (Treffer nach einem Marker, kürzester Verzug), gelesen vom Tankplan ohne Cast: zu kurz enden
+  Plan und Erkennung vor dem Treffer, und eine geplante Unverwundbarkeit kommt nicht; zu lang kommt sie nach dem Treffer.
 - Außerhalb dieses Konzepts ungeprüft: `InterruptibleCasterKinds`, `DangerousAreas`, `HarmfulEnemyCasts` und die
   Crucible-Speicher (Konzepte 08, 01, 21) – TODO „Gelernte Merkmale außerhalb von Konzept 13 über Spielversionen“.
 
 **Im Kampf heute.** Ein veralteter Wert dieser Speicher liegt stets auf der hohen (beim Verzug der kurzen) Seite, weil
-nur der Höchstwert bleibt: Er kostet Abklingzeit – eine Glocke zur falschen Zeit, eine Minderung mehr –, aber keinen
-Schutz. Gefährlich wird erst ein Senken auf zu wenig.
+nur der Höchstwert bleibt. Bei Serie, Pause und Dauer kostet er Abklingzeit – eine Glocke zur falschen Zeit, eine
+Minderung mehr –, aber keinen Schutz; gefährlich wird erst ein Senken auf zu wenig. Beim Markertreffer kostet auch der
+kurze Verzug Schutz: Plan und Erkennung enden mit ihm, vor dem späteren Treffer (unten, „Markertreffer“).
 
 **Optionen.** (0) Wie bisher. (a) Wie beim DoT: Die erste Messung einer neuen Version beginnt den laufenden Wert. (b) Die
 Revision der Stufen 1 bis 3 (`RevisedStore`) mit ihren Regeln 5, 5b und dem gleichbleibenden Abfall, je Serie eine
@@ -3010,7 +3011,8 @@ saubere Messung am Ende. (c) Abklingen mit der Zeit. (d) Nur die laufende Sitzun
 - (c) senkt auch ohne Patch, also auch einen richtigen Wert; (d) vergisst jede Serie mit jedem Start und lernt sie im
   ersten Kampf neu – eine Glocke weniger je Sitzung.
 
-**Entscheidung:** (b) für die drei Speicher mit Zahlenschlüssel (Serie, Pause, Dauer der Flächenserie).
+**Entscheidung:** (b) für die drei Speicher mit Zahlenschlüssel (Serie, Pause, Dauer der Flächenserie), sein
+gleichbleibender Abfall für die Markertreffer.
 - *Was eine saubere Messung ist:* eine ganze Serie. Endet sie (die Glocke: ihr Fenster ist abgelaufen; die Fläche: dieselbe
   Aktion landet nach einer Wirkzeit wieder), geht ihr Endstand ein – die Zahl der Treffer, die längste Pause, die Dauer.
   Teilstände senkten nie: Bei der Fläche weiten sie die Streuung so, dass 5b und der gleichbleibende Abfall nie greifen
@@ -3024,10 +3026,28 @@ saubere Messung am Ende. (c) Abklingen mit der Zeit. (d) Nur die laufende Sitzun
   gleicher Trefferzahl streuten in seinem Mitschnitt vom 09.12.2026 im Median um 2,8 % (69 Arten; grobe Trennung der
   Serien an Lücken über 5 s, [Schätzung: Netzverzögerung und Takt]); größere Unterschiede (90. Perzentil 40 %) sind
   verschiedene Serien oder abgebrochene, und die zählen über die Streuung, nicht über die Toleranz.
-- *Markertreffer:* nicht mit (b). Ihr Schlüssel ist Gebiet und Pfad (Text), und ein Treffer einer anderen Aktion ersetzt
-  den Eintrag; die Zusammenführung der Revision nimmt je Eintrag das Höhere zweier Werte, ohne Reihenfolge. Nächster
-  Schritt im TODO „Schützend gelesene gelernte Speicher ohne Senkung“: Schlüssel Gebiet, Pfad und Aktion, Verzug als
-  Kehrwert (kürzer ist höher), dann (b).
+- *Markertreffer:* der gleichbleibende Abfall aus (b), am Eintrag selbst statt über `RevisedStore`. Ihr Schlüssel ist
+  Gebiet und Pfad (Text), ein Eintrag hält einen Wert, und ein Treffer einer anderen Aktion ersetzt ihn (Konzept 09,
+  „Gelernt“); die Zusammenführung der Revision nimmt je Eintrag das Höhere zweier Werte ohne Reihenfolge, und eine
+  Ersetzung ist keine Höhe. Ein Schlüssel aus Gebiet, Pfad und Aktion trüge mehrere Aktionen je Marker, und der Leser
+  müsste je Bild unter ihnen wählen – mehr Bau, ohne dass die Widerlegung besser würde.
+  - *Gefahr in beiden Richtungen* (Konzept 09, „Genutzt“): Zu kurz – nach Ablauf der gelernten Zeit liefert
+    `TankbusterMarkerWatch.LearnedHitOn` keinen Rest über null mehr, Plan und Erkennung des Tankbusters enden vor dem
+    Treffer; eine geplante Unverwundbarkeit, die noch aussteht, kommt nicht, es bleibt die Abwehr des Markers. Zu lang
+    – der Plan hält die Staffelung unter einer Unverwundbarkeit zurück, die zu spät kommt.
+  - *Regel:* Der Eintrag trägt die Spielversion, in der sein Verzug zuletzt bestätigt wurde. Eine Messung derselben
+    Aktion, die nicht um mehr als die Toleranz später kommt, bestätigt ihn: Die laufende Version wird seine, der kürzere
+    Verzug bleibt (wie bisher), und gesammelte spätere Messungen verfallen. Kommen in einer anderen Version drei
+    Messungen in Folge später als der Verzug mal Toleranz und untereinander innerhalb der Toleranz (der gleichbleibende
+    Abfall der Stufe 3 im Kehrwert: kürzer ist höher), ersetzt ihr kürzester den Verzug, mit der Zeile „tankbuster
+    marker …: … refuted …“. Ein späterer Treffer in der bestätigten Version ändert nichts. Die gesammelten Messungen
+    stehen in der Datei, weil drei Kämpfe mit dem Marker selten in eine Sitzung fallen.
+  - *Nicht eine Messung allein* (wie (a)): Zu lang kostet Schutz (oben), und eine einzelne Messung kann zufällig spät
+    sein [Schätzung: Netzverzögerung, die auf Seite des Clients gemessen wird]. Ohne lesbare Spielversion widerlegt
+    nichts; ein Eintrag einer alten Datei ohne Version gilt als aus einer früheren.
+  - *Preis:* Legt ein Patch einen Treffer später, braucht die neue Version drei Kämpfe mit dem Marker; bis dahin wie
+    heute. Streut der neue Verzug über die Toleranz (rund 10,5 %, bei 6 s gut 0,6 s), bleibt der alte – die sichere
+    Seite der Erkennung, nicht des Plans.
 - *Im Kampf:* Schwächt ein Patch eine Serie von sechs auf vier Treffer, erwartet die Glocke nach dem ersten sauberen
   Vergleich nicht mehr sechs; liefen in der alten Version zwölf Serien ein, braucht die neue zwölf (Regel 5), bei festem
   alten Wert eine (5b), bei einem Wert aus der alten Datei drei feste. Bis dahin gilt der höhere – wie bisher.
@@ -3041,12 +3061,23 @@ Auftrag schließt genau das aus. *Option falsch:* Eine Serie, die er in der neue
 nach so vielen Serien wie vorher; dann nimmt er sie in dieser Version wirklich kürzer, und die Glocke rechnet mit dem, was
 sie auslöst. *Ausgeliefert, und nichts ändert sich – warum?* Ohne lesbare Spielversion geht jede Messung in die
 übernommene Schicht, und nichts senkt; ohne Patch senkt nichts, weil die neue Version nie unter der alten liegt. Die
-Kopfzeile des `DefenseTrace.log` zählt je Speicher die Widerlegungen.
+Kopfzeile des `DefenseTrace.log` zählt je Speicher die Widerlegungen. Beim Markertreffer: *Option falsch,* wenn derselbe Marker in einer neuen
+Version (oder in der Version einer alten Datei ohne Versionsangabe) vor Treffern derselben Aktion zu verschiedenen Zeiten
+steht. Jeder frühe bestätigt den alten Verzug und verwirft die gesammelten späten; kommen aber drei späte in Folge,
+ersetzen sie ihn, und der nächste frühe Treffer kommt gegen einen Plan auf die späte Zeit – eine Unverwundbarkeit
+womöglich zu spät, einmal: Er bestätigt sofort wieder den kürzeren Verzug. Nicht widerlegt, weil die Zeit vom Marker zum
+Treffer an derselben Stelle eines Kampfes fest ist [Schätzung: Marker und Wirken kommen aus demselben Ablauf des
+Kampfes]; verschiedene Bosse eines Gebiets teilen den Schlüssel, treffen aber [Schätzung: in der Regel] mit verschiedenen
+Aktionen, und eine andere Aktion ersetzt den Eintrag. Preis, falls doch: ein Treffer gegen den späten Plan je drei späte in Folge. Eine Widerlegung zeigt die Zeile
+„tankbuster marker …: … refuted …“.
 
 **Prüfmittel.** Die Klasse `RevisedStore` prüft der Prüfrahmen (`revision_harness/run.sh`) unabhängig vom Speicher;
 `check_learned_writes.py` verlangt für jeden der drei Speicher die Revision und das Laden der Datei über sie, für jede
 Messung den Endstand als saubere, den Teilstand als unsaubere, das Schließen der Glockenserie mit Ablauf ihres Fensters,
-und dass kein Code außerhalb des Speichers die Tabellen schreibt; am Stand vor Stufe 6 meldet es elf fehlende Teile.
+und dass kein Code außerhalb des Speichers die Tabellen schreibt, die Markertreffer eingeschlossen; am Stand vor Stufe 6
+meldet es elf fehlende Teile. Die Markertreffer prüft der Prüfrahmen gegen ein Orakel, das nur die Folge der Messungen
+kennt (`revision_harness/Markers.cs`: sechs feste Fälle, dazu Zufallsläufe mit Versionen vor, unlesbar, anderer Aktion,
+späten Treffern, Speichern und Laden), mit fünf eingesetzten Defekten im Selbsttest.
 
 ### Seine Entscheidung: asymmetrisch
 

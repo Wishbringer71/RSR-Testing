@@ -30,15 +30,6 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 ## Defekte
 
-### Schützend gelesene gelernte Speicher ohne Senkung: Markertreffer · N
-*Wirkung:* Kommt ein Treffer nach einem Tankbuster-Marker nach einem Patch später, bleibt der alte kürzeste Verzug: Die
-Abwehr kommt zu früh und steht womöglich beim Treffer nicht mehr – in diesem Gebiet ohne Ende, gegen seine Anforderung
-„alte daten [nicht] dauerhaft unwidersprochen“. Serie, Pause der Serie und Dauer der Flächenserie senken seit Stufe 6
-(A1047). *Ort:* `TankbusterMarkerHits` (`OtherConfiguration`), Schlüssel Gebiet und Pfad (Text), ein Treffer einer
-anderen Aktion ersetzt den Eintrag. *Nächster Schritt:* Schlüssel Gebiet, Pfad und Aktion, Verzug als Kehrwert (kürzer
-ist höher), dann die Revision wie in Stufe 6, mit Loop über die Zusammenführung der Textschlüssel. *Konzept:* 13,
-„Stufe 6“ (Markertreffer), Bestandstabelle.
-
 ## Offene Arbeit
 
 ### Gelernte Merkmale außerhalb von Konzept 13 über Spielversionen · N

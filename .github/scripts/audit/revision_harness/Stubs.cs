@@ -28,6 +28,12 @@ namespace RotationSolver.Configuration
 		// missed the aimed hit store added on 05.11.2026, and the harness did not build until 18.11.2026 (A878).
 		internal static bool IsWithinWholeHealth(float share) => share <= 1f;
 
+		// The hits after a tankbuster marker (Markers.cs): a table of the plugin's OtherConfiguration.cs outside the stores.
+		public static Dictionary<string, TankbusterMarkerHit> TankbusterMarkerHits = [];
+
+		// The plugin reads the game version once per session; the marker runs move it between readings, as sessions would.
+		public static void ForgetGameVersion() => _gameVersion = null;
+
 		internal static Task SaveList(string name) => Task.CompletedTask;
 
 		private static string GetFilePath(string name) => Path.Combine(Harness.Dir, $"{name}.json");

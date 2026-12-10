@@ -30919,6 +30919,40 @@ verhindert den zweiten.
 - *Prüfgrad:* statisch am Code, Prüfskript mit Regressionsfall, Compile; im Spiel nicht beobachtet. Keine Prüfrunde
   gesehen.
 
+### A1048 · Markertreffer: Spielversion je Eintrag, Widerlegung eines später gelegten Treffers (10.12.2026)
+- *Anlass:* Rest des TODO-Defekts „Schützend gelesene gelernte Speicher ohne Senkung“ nach A1047, im selben Auftrag.
+- *Befund am Code:* Ein veralteter kürzester Verzug kostet nicht nur Abklingzeit, wie Konzept 13 („Im Kampf heute“) und
+  die Klasse dort sagten: `TankbusterMarkerWatch.LearnedHitOn` liefert nach Ablauf der gelernten Zeit keinen Rest über
+  null, `DataCenter.TankProtection` und `TankbusterForecast.AddLearnedCast` verlangen ihn. Legt ein Patch den Treffer
+  später, enden Plan und Erkennung vor ihm; eine geplante Unverwundbarkeit, die noch aussteht, kommt nicht. Konzept 13 an
+  beiden Stellen berichtigt (meine Aussage aus A1047 im selben Auftrag, vor dem Push).
+- *Umsetzung:* Konzept 13, „Stufe 6“, Markertreffer; Konzept 09, „Gelernt“. `TankbusterMarkerHit` trägt die Spielversion
+  der letzten Bestätigung und die gesammelten späteren Messungen einer anderen Version. Die Messung sitzt im Speicher
+  (`OtherConfiguration.MeasureMarkerHit`): andere Aktion ersetzt, dieselbe bestätigt bis Verzug mal Toleranz (der kürzere
+  bleibt), drei spätere in Folge in einer anderen Version, untereinander in der Toleranz, ersetzen ihn durch ihren
+  kürzesten – der gleichbleibende Abfall der Stufe 3 im Kehrwert, ohne neue Zahl (`SteadyReadings`, `Roll`). Zeile
+  „tankbuster marker …: … refuted …“. Nicht über `RevisedStore`: Textschlüssel, ein Wert je Marker, die Ersetzung ist keine
+  Höhe.
+- *Prüfmittel:* `check_learned_writes.py` sperrt Schreiben der Markertreffer außerhalb des Speichers. Prüfrahmen
+  (`revision_harness`): neues Orakel `Markers.cs` – sechs feste Fälle und 300 Zufallsläufe (102 Widerlegungen gesehen),
+  fünf neue Defekte im Selbsttest. Der erste Selbsttest fand zwei Lücken des Orakels: Eine spätere Messung in der
+  bestätigten Version und das Behalten gesammelter Messungen nach einer bestätigenden in unlesbarer Version blieben
+  ungesehen, weil Zufallsläufe solche Folgen kaum erzeugen; dafür die festen Fälle und Läufe mit häufig späten Treffern. Dabei behoben: Der Prüfrahmen baute seit A1047 nicht (zwei Stores mit demselben Sperrobjekt, das
+  `prepare.py` doppelt anlegte); Regressionsfall im Selbsttest von `prepare.py`. Der Rahmen läuft nicht in der CI, und
+  ich hatte ihn vor dem Commit von A1047 nicht laufen lassen.
+- *Am Auftragsende:* Upstream unverändert (`check_sync_state.py`, 10.12.2026). `check_source_updates.py`:
+  FFXIVClientStructs 6b8d80954 → 5910dbad7 (CI-Aktionen, Dokumentation und eine Überladung von `SetPose` in
+  `EmoteController`; RSR nutzt `EmoteController` nicht, Textsuche) – ohne Nutzen, eingetragen; XelsCombatAI weiter nicht
+  erreichbar. Eigener Fehler dabei: Ich trug zuerst eine vertippte kurze Id ein, das Werkzeug nahm sie an (die nächste
+  Messung hätte die Quelle wieder als bewegt gemeldet); berichtigt, und `--record` nimmt seitdem nur die ganze Id,
+  Regressionsfall im Selbsttest.
+- *Vorhersage:* Eine Widerlegung zeigt sich erst nach einem Patch, der einen Treffer nach einem Marker später legt –
+  keine maschinenlesbare Vorhersage. In der Datei `TankbusterMarkerHits.json` trägt jeder nach diesem Build bestätigte
+  Eintrag `"Game"` mit der Spielversion der Kopfzeile; fehlt es bei lesbarer Version nach einem Kampf mit dem Marker,
+  wirkt es nicht.
+- *Prüfgrad:* statisch am Code, Compile, Prüfrahmen gegen das Orakel mit eingesetzten Defekten; im Spiel nicht
+  beobachtet. Keine Prüfrunde gesehen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
