@@ -1250,7 +1250,11 @@ fällt – und das ist selten.
   A191). Die Vorausschau liest den Gesundheitsverlauf des Mitglieds (`RecordedHP`, `GetCorrectedTTK`), also den
   Nettostrom aus DoT, anderem Schaden und laufenden HoTs, und blickt nur bis zu dem Augenblick, in dem die Heilung
   landet (`GetForecastHealthRatio`); wann der DoT endet, liest sie nicht. Die Gruppenheilung öffnet ab drei Mitgliedern
-  unter der Einzelschwelle oder nach dem Schnitt der vier niedrigsten (`StateUpdater.ShouldHealArea`).
+  unter der Einzelschwelle oder nach dem Schnitt der vier niedrigsten (`StateUpdater.ShouldHealArea`). Ein Mitglied,
+  das im Kampf einen HoT trägt, weder angegriffen noch im letzten Servertick getroffen wurde, nicht unter einen Stand
+  dieses Ticks gefallen ist, über einer gemessenen Untergrenze steht und keinem angekündigten Treffer entgegensieht, der
+  es unter die kritische Linie brächte, zählt für keine der beiden Fragen; es bleibt seinem HoT überlassen (Konzept 07,
+  „Ohne Gefahr trägt der HoT“, A1041). Ein DoT, den der HoT nicht ausgleicht, beendet das mit seinem ersten Tick.
 - *Laufender HoT:* senkt die Schwellen von `HealthSingleSpell` (65 %) zu `HealthSingleSpellHot` (55 %), linear nach
   seiner Restzeit über pauschal 15 s (`StateUpdater.GetHealingOfTimeRatio`), aus jeder Quelle – ohne zu wissen, wie
   stark er gegen den Strom ist. Als HoT gilt jeder Status, dessen eigener Wirktext „regenerating HP over time" sagt
@@ -2081,7 +2085,8 @@ gelesen faellt damit genau der Fall heraus, fuer den die Vorausschau gebaut ist:
 der in sechs Sekunden bei null ist. Die uebrigen vier Lesestellen haetten weiterhin richtig
 ausgesehen, waehrend die Wirkung vollstaendig ausgeblieben waere. Der Filter liest deshalb ebenfalls
 die Vorausschau — das ist keine Ueberheilung, denn die Grenze soll einen Zauber davor bewahren, an
-jemanden zu gehen, der ihn nicht braucht, und wer beim Landen bei 34 % steht, braucht ihn.
+jemanden zu gehen, der ihn nicht braucht, und wer beim Landen bei 34 % steht, braucht ihn. Ein Mitglied, das seinem HoT
+ueberlassen ist, faellt ebenfalls heraus (Konzept 07, „Ohne Gefahr trägt der HoT“, A1041), ausser in der Fuellheilung.
 
 ```
 Anteil = max(0, 1 − Vorlaufzeit / korrigierte Restzeit)

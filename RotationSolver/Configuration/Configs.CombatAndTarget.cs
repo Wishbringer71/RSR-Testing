@@ -979,6 +979,15 @@ internal partial class Configs
 		Filter = HealingActionCondition, Section = 1)]
 	public bool HotAgainstDot { get; set; } = true;
 
+	// The owner's proposal of 10.12.2026, as the loop left it (concept 07, "Ohne Gefahr trägt der HoT", A1041). On by
+	// default: his rule that a default is the value that plays better, so a new rule is tested (29.09.2026).
+	[UI("Leave a member out of danger to his heal over time",
+		Description = "In a fight outside PvP: a member under a heal over time, unhurt for 3 s and unattacked, is left to it.\n"
+			+ "Only above the critical line plus the largest hit here without aggro; aggro, a hit, falling health, a dangerous coming hit or marker end it.\n"
+			+ "Off: the heal thresholds alone decide, as after a member left to it fell near death here.",
+		Filter = HealingActionCondition, Section = 1)]
+	public bool HotOutOfDanger { get; set; } = true;
+
 	// The owner's triage (concept 07): whoever is closest to dying first, and at equal danger healer
 	// before tank before damage dealer. Class 1 - about to fall - is built and always on. This adds
 	// classes 2 and 3 in place of the role short-cuts, which pick a role outright once it is under its

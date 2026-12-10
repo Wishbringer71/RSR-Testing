@@ -40,5 +40,19 @@
   "kind": "absent",
   "situation": "last-resort heal covered: ",
   "match": "last-resort heal cover failed: "
+ },
+ {
+  "id": "hot-left-alone",
+  "archive": "A1041",
+  "kind": "present",
+  "situation": "heal over time left alone: ",
+  "match": "heal over time left alone: .+ at [0-9]+ ?%, heal over time [0-9.,]+ s, floor [0-9]+ ?%, no aggro, no hit or fall within a tick"
+ },
+ {
+  "id": "hot-left-alone-survived",
+  "archive": "A1041",
+  "kind": "absent",
+  "situation": "heal over time left alone: .+ at [0-9]+ ?%",
+  "match": "; off in this area$"
  }
 ]

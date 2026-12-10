@@ -672,7 +672,12 @@ public partial struct ActionTargetInfo
 				//
 				// This is not overhealing: the cut exists to keep a cast from being spent on somebody
 				// who does not need it, and somebody who will be at 34% when the cast lands does.
-				if (!IBaseAction.AutoHealCheck || o.GetForecastHealthRatio(instantHeal) < healRatio)
+				//
+				// A member left to his heal over time (concept 07, "Ohne Gefahr trägt der HoT", A1041) is out as well, so the
+				// heal goes to the member who raised the flag; not in the downtime heal, whose text names a line of its own.
+				if (!IBaseAction.AutoHealCheck
+					|| (o.GetForecastHealthRatio(instantHeal) < healRatio
+						&& (IBaseAction.HealRatioOverride != null || !HotCarry.CarriesOutOfDanger(o))))
 				{
 					filteredGameObjects.Add(o);
 				}

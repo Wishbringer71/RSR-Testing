@@ -27,6 +27,18 @@ public static partial class Watcher
 					EnemyDanger.RecordHit(source.GameObjectId, FullAmount(damage));
 				}
 
+				// Concept 07, "Ohne Gefahr trägt der HoT" (A1041): every enemy hit on a member, for the floor and the end of it.
+				var party = DataCenter.PartyMembers;
+				for (var i = 0; i < party.Count; i++)
+				{
+					if (party[i] is { } hitMember && hitMember.GameObjectId == effect.TargetID && hitMember.MaxHp > 0)
+					{
+						HotCarry.NoteHit(effect.TargetID, FullAmount(damage) / (float)hitMember.MaxHp,
+							DataCenter.TargetedPartyMembers.Contains(effect.TargetID));
+						break;
+					}
+				}
+
 				// K10 shop (A569): what the player takes in the Crucible, physical or magic, for the gear that guards it.
 				if (effect.TargetID == player.GameObjectId && DataCenter.IsInCrucible && set.Action is { } action)
 				{

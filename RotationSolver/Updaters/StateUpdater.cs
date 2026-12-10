@@ -542,11 +542,14 @@ internal static partial class StateUpdater
 		// computed apart from the level ones, which have many other readers, and equal them with the
 		// setting off.
 		DataCenter.ComputeForecastAreaStats(instant, out var average, out var difference, out var lowestAverage, out var lowestDifference);
-		return partyCount > DataCenter.LightPartySize
+		var threshold = Lerp(healArea, healAreaHot, ratio);
+		return (partyCount > DataCenter.LightPartySize
 			? lowestDifference < Service.Config.HealthDifference
-				&& lowestAverage < Lerp(healArea, healAreaHot, ratio)
+				&& lowestAverage < threshold
 			: difference < Service.Config.HealthDifference
-				&& average < Lerp(healArea, healAreaHot, ratio);
+				&& average < threshold)
+			// Concept 07, "Ohne Gefahr trägt der HoT" (A1041): only for a member not left to his heal over time.
+			&& AnyBelowNotCarried(threshold, instant);
 	}
 
 	private static bool ShouldAddAntiKnockback()
@@ -724,7 +727,7 @@ internal static partial class StateUpdater
 	// restorable: counted for the area heal, with the deficit healing can close on him (concept 07, A544); a single heal
 	// counts his true deficit.
 	private static bool ShouldHealSingle(IBattleChara target, float healSingle, float healSingleHot, bool instant,
-		bool restorable = false)
+		bool restorable = false, bool leaveToHot = true)
 	{
 		if (target == null)
 		{
@@ -732,6 +735,12 @@ internal static partial class StateUpdater
 		}
 
 		if (DataCenter.IsPvP && StatusHelper.HasStatus(target, false, StatusID.Mounted))
+		{
+			return false;
+		}
+
+		// Concept 07, "Ohne Gefahr trägt der HoT" (A1041): out of danger, his heal over time does the healing.
+		if (leaveToHot && HotCarry.CarriesOutOfDanger(target))
 		{
 			return false;
 		}

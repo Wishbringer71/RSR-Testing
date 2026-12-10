@@ -24,7 +24,26 @@ internal static partial class StateUpdater
 	/// </summary>
 	internal static bool NeedsSingleHealSpell(IBattleChara member)
 	{
+		// The cast stop reads it, and its text names the threshold: the heal over time left alone does not count there
+		// (concept 07, "Ohne Gefahr trägt der HoT", A1041).
 		return ShouldHealSingle(member, Service.Config.HealthSingleSpell,
-			Service.Config.HealthSingleSpellHot, false);
+			Service.Config.HealthSingleSpellHot, false, leaveToHot: false);
+	}
+
+	// Whether some member below the area threshold is not left to his heal over time: the area heal is for him.
+	private static bool AnyBelowNotCarried(float threshold, bool instant)
+	{
+		var party = DataCenter.PartyMembers;
+		for (var i = 0; i < party.Count; i++)
+		{
+			var member = party[i];
+			if (member != null && !member.IsDead && member.MaxHp > 0 && member.GetForecastHealthRatio(instant) < threshold
+				&& !HotCarry.CarriesOutOfDanger(member))
+			{
+				return true;
+			}
+		}
+
+		return false;
 	}
 }

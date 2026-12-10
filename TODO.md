@@ -30,7 +30,15 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 ## Defekte
 
-Keine offen.
+### Gelernte DoT-Stärke altert nicht · N
+*Wirkung:* Wird ein gegnerischer DoT mit einem Patch schwächer oder endet er durch die Mechanik früher, bleibt die
+gelernte Stärke oder Lebensdauer auf dem alten Höchstwert. „Heal over time against an enemy's damage over time“ legt dann
+in diesem Gebiet bei jedem Auflegen, vor dem ersten Tick, einen HoT, den der DoT nicht mehr füllt – je Auflegen ein GCD
+statt Schaden, ohne Ende. *Ort:* `DotReading.AddTick`, `AddEnd`, `Higher` (Höchstwert über alle Sitzungen);
+`OtherConfiguration.DotOnParty` ohne Schicht je Spielversion, anders als Fläche, Tankbuster und gezielter Treffer
+(`RevisedStore`, A456). *Nächster Schritt:* Loop: Schicht je Spielversion und Widerlegung durch den gemessenen Tick
+wie bei den übrigen gelernten Tabellen, gegen den Schutz, den der Höchstwert vor dem ersten Tick gibt. *Konzept:* 08,
+„Schaden über Zeit: HoT gegen DoT“, „Bauplan nach dem Loop über H1 mit Lernen“.
 
 ## Offene Arbeit
 

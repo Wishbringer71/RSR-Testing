@@ -153,7 +153,10 @@ public partial struct ActionTargetInfo
 
 				// The deficit healing can close on him: a member under a status that lowers it is no reason for an area heal
 				// it barely reaches (concept 07, A544).
-				if (!IBaseAction.AutoHealCheck || HealReduction.Restorable(member, member.GetForecastHealthRatio(InstantHeal)) < HealRatio)
+				// A member left to his heal over time is none, outside the downtime heal (concept 07, A1041).
+				if (!IBaseAction.AutoHealCheck
+					|| (HealReduction.Restorable(member, member.GetForecastHealthRatio(InstantHeal)) < HealRatio
+						&& (IBaseAction.HealRatioOverride != null || !HotCarry.CarriesOutOfDanger(member))))
 				{
 					anyInNeed = true;
 					break;

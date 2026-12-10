@@ -30696,6 +30696,76 @@ verhindert den zweiten.
   (`last-resort-cover-held`).
 - *Prüfgrad:* Compile, Prüfskript mit Selbsttest; Laufzeit offen (Vorhersagen oben).
 
+### A1041 · Ohne Gefahr trägt der HoT (10.12.2026)
+
+- *Sein Vorschlag (Gedankenspiel, 10.12.2026):* „normalerweise, wenn keine aggro auf spieler und kein anstehendes
+  schadensevent, dann würden doch mehrere aufeinanderfoldende hots (immer nach ablauf des vorhergehenden) ausreichen, um
+  spieler zu heilen. sowie die sebstheilung. erst bei aggro oder schadensevent müsste stärker geheilt werden, damit es
+  überstanden werden kann.“ Eingeordnet als Vorschlag, im Loop geprüft.
+- *Befund am Code:* Die Einzelschwelle sank mit einem HoT nur von 65 % auf 55 % (`HealthSingleSpellHot`, gewichtet mit
+  der HoT-Restzeit über 15 s), ohne nach Gefahr zu fragen; ein Mitglied bei 50 % unter Regen bekam Cure II, auch wenn
+  nichts anstand. Die Flächenschwelle las die Gruppenwerte ebenso.
+- *Gebaut:* `HotCarry.CarriesOutOfDanger` (Engine): im Kampf außerhalb von PvP ein HoT, kein Gegner zielt auf das
+  Mitglied oder traf es im letzten Servertick (`DotTickTracker.TickMs`, Effekt-Handler über `HotCarry.NoteHit`), seine
+  LP liegen unter keinem Stand dieses Ticks, kein angekündigter Schaden bringt es nach gemessenem Anteil auf oder unter
+  die Linie der kritischen Klasse bis zur Reichweite des letzten Auswegs plus einer GCD-Länge, es steht über der
+  Untergrenze (kritische Linie plus der größte Schaden binnen eines Ticks an einem Mitglied ohne Aggro in diesem Gebiet;
+  vor dem ersten Treffer unerreichbar), kein Verhängnis. Gelesen von `ShouldHealSingle` (Parameter `leaveToHot`, im
+  Gießabbruch `NeedsSingleHealSpell` aus), über `AnyBelowNotCarried` von `ShouldHealArea`, und von der Zielwahl mit
+  Bedarfsfilter (`ActionTargetInfo.Filtering`, die selbstzentrierte Flächenheilung in `ActionTargetInfo.Result`), außer
+  in der Füllheilung (`IBaseAction.HealRatioOverride`). Lernen: Ein überlassenes Mitglied bleibt beobachtet, bis es über
+  `HealthSingleSpell` steht; tot oder mit gesunkener Gesundheit in der kritischen Klasse heißt: Regel im Gebiet aus.
+  `DataCenter.LastResortDeficit` bekam den Horizont als Parameter, damit beide Regeln dieselbe Rechnung lesen. Option
+  „Leave a member out of danger to his heal over time“, ab Werk an. `check_emergency_heal_threat.py` prüft jede
+  Bedingung, die Messung der Untergrenze, alle Leser samt der zwei Ausnahmen, den Treffer im Effekt-Handler, Option,
+  Lernen und Verdrahtung, Selbsttest je Teil auf beiden Seiten.
+- *Unabhängige Prüfung* (eine Runde, `review_rounds.json`): ein hoher Befund, sechs mittlere, acht niedrige; je Befund
+  die Behandlung im Konzept 07, Absatz „Unabhängige Prüfung“. Der hohe (H1) war ein Fehler meiner Prämisse: Ich nahm
+  `GetCorrectedTTK` als Maß eines fallenden Verlaufs; am Code (`ComputeTTK`: Fall vom höchsten nicht vollen Stand der
+  letzten vier Minuten) misst es das nicht, ein Mitglied mit einem Treffer vor einer Minute galt als fallend, eines mit
+  frischem Schaden je nach Stichprobe nicht. Ebenso M2: `LastResortDeficit` lässt nicht gelistete Flächenzauber aus, und
+  die Zeitleiste von BossModReborn ist ab Werk aus – meine Annahme „kein angekündigter Schaden“ deckte unangekündigten
+  nicht. Beides nach Loop-Stufe 1 neu gefasst: Fall und Treffer im letzten Servertick, Untergrenze aus Messung. Die
+  Korrekturen hat keine Prüfrunde mehr gesehen.
+- *Nachgetragen (N7):* Commit df90824a9 trägt den Parameter `horizon` von `LastResortDeficit` schon; seine Nachricht nennt
+  nur den letzten Ausweg. Er ist gepusht und bleibt so.
+- *Zwei Zahlen ohne Literal:* Die Reichweite ist `DefaultGCDRemain` plus zweimal `DefaultGCDTotal` – die des letzten
+  Auswegs und ein Heil-GCD davor, damit nach der Freigabe zuerst eine kleinere Heilung landet (seine Vorgabe vom
+  10.12.2026, Benediction „nicht das mittel erster wahl“); die Untergrenze ohne Messung ist `float.PositiveInfinity`.
+- *Optionen, Abwägung, Gegenthesen:* Konzept 07, „Ohne Gefahr trägt der HoT“. Die Selbstheilung anderer Spieler trägt
+  die Regel nicht (Verhalten anderer Spieler ist eine Annahme).
+- *Vorhersage:* `DefenseTrace.log` einer Heilersitzung zeigt „heal over time left alone: … at …, heal over time … s,
+  floor …, no aggro, no hit or fall within a tick …“ (`hot-left-alone`), und keine Zeile „… off in this area“ folgt
+  (`hot-left-alone-survived`); eine solche zeigt Schaden, den weder Treffer noch Ankündigung noch Untergrenze erfassten,
+  und die Regel ist danach im Gebiet aus.
+- *Prüfgrad:* Compile (0 Warnungen), Prüfskript mit Selbsttest, `run_ci_checks.py` 70 Schritte grün; Laufzeit offen
+  (Vorhersagen oben).
+
+### A1042 · Heilkonzepte gesamt: Audit (10.12.2026)
+
+- *Sein Auftrag (10.12.2026):* „kritische prüfung der gesamten heilkonzepte im vollen loop mit antithese und swot,
+  audit, codereview, fehlerbeseitigung“. Bereich: Konzept 07 ganz, 08 in den Heilteilen (Zeilen 211–221, 444–534,
+  1114–1535, 2064–2228 am Stand des Audits), 02 Zeilen 12–66 (Wiederbelebung mit Swiftcast), 11 ganz.
+- *Durchgang 1, mechanisch* (10.12.2026, Stand df90824a9 mit den offenen Änderungen von A1041): jeder Bezeichner in
+  Backticks des Bereichs gegen Code, Prüfskripte und CI gesucht. 692 Bezeichner, 7 ohne Treffer, alle extern oder als
+  entfernt geführt: `ActionManagerEx.ExecuteAction` (Client), `IsEnemyTo` (Spielblatt), `AIHints.Enemy.PriorityForbidden`
+  und `A14ShadowLord` (BossModReborn), `AutoRaise` (xan), `deathPartyIds` und `TargetColor` (im Konzept als entfernt
+  genannt). Kein Befund.
+- *Durchgang 2, inhaltlich* (10.12.2026, derselbe Stand), Befunde nach Klasse:
+  - *Text widerspricht Code:* Konzept 07 nannte für `AutoHealRatio` einen anderen Wert als den Code (0,80), beschrieb
+    die Vollheilung nicht als letzten Ausweg und einen Satz zum Verhalten außerhalb des Kampfes falsch – berichtigt.
+    Konzept 11: Die Zeilen der Tabelle „Ursache“ nannten die alte Fensterfrage statt `ActionHelper.AbilityWindowFor` und
+    `AbilityClipWindow` (`CanDoAnAction`); „Warum er nichts verdrängt“ nannte zwei Zweige für Second Wind, es ist einer;
+    `AnyLivingRaiser` hat zwei Parameter – berichtigt. Konzept 02 Zeilen 12–66: `SwiftRaisePending` 17 Stellen (vier
+    Definitionen, 13 Leser), stimmig.
+  - *Gelernte Maxima ohne Alterung:* Die gelernte DoT-Stärke (`DotReading`, `OtherConfiguration.DotOnParty`) steigt nur
+    und hat keine Schicht je Spielversion (A456) – ins TODO, „Gelernte DoT-Stärke altert nicht“.
+  - *Zustand ohne Rücksetzung:* `HotCarry` am Code geprüft: Beobachtung und Verlauf enden mit dem Kampf, Abschaltung und
+    Messung mit dem Gebiet; kein Befund.
+  - Mit A1041 nachgezogen: Konzept 07, Füllheilung (ein überlassenes Mitglied heilt sie wie jedes), Konzept 08 (Satz zur
+    HoT-Regel unter „Was RSR ohne H1 tut“, Absatz „Das Tor“).
+- *Prüfgrad:* statisch am Code; Code-Review folgt.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

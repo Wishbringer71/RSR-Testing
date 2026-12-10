@@ -36,6 +36,11 @@ UPDATER = Path('RotationSolver/Updaters/TargetUpdater.cs')
 CENTER = Path('RotationSolver/Engine/State/DataCenter.cs')
 CONFIGS = Path('RotationSolver/Configuration/Configs.CombatAndTarget.cs')
 WINDOW = Path('RotationSolver/UI/MainWindow/MainWindow_List.cs')
+STATE = Path('RotationSolver/Updaters/StateUpdater.cs')
+HOT_CARRY = Path('RotationSolver/Engine/Helpers/HotCarry.cs')
+TARGET_INFO = Path('RotationSolver/Engine/Actions/ActionTargetInfo.cs')
+WATCHER = Path('RotationSolver/Engine/Watcher.cs')
+PLUGIN = Path('RotationSolver/RotationSolverPlugin.cs')
 
 # Since A1040 the branch is a block: the toggle returns at once, the shortfall is asked, a covering Tetragrammaton holds
 # Benediction back and goes in its place, ahead of Asylum and Divine Benison.
@@ -85,6 +90,69 @@ LEARN_PARTS = (
     ('the end of the holds with the fight', re.compile(r'if\s*\(\s*!DataCenter\.InCombat\s*\)\s*\{\s*_holds\.Clear\(\);')),
 )
 LEARN_UPDATE = re.compile(r'LastResortHeal\.Update\(\)')
+
+# The heal over time left alone (A1041, concept 07). Each condition keeps a member in danger from being left: without the
+# heal over time nothing heals him; without the aggro a tank under the boss is left; without the hit and the fall within a
+# server tick a member losing health to damage nobody announced is left; without the announced damage a raidwide meets him
+# half full; without the floor a member is left lower than an unannounced hit here already reached; without the Doom check
+# a member who needs full health is left; without the PvP exclusion it decides where the concept does not carry it;
+# without the learning a failure repeats in every pull.
+HOT_METHOD = re.compile(r'bool\s+CarriesOutOfDanger\s*\(')
+HOT_PARTS = (
+    ('its option', re.compile(r'Service\.Config\.HotOutOfDanger')),
+    ('the fight', re.compile(r'!DataCenter\.InCombat')),
+    ('the PvP exclusion', re.compile(r'DataCenter\.IsPvP')),
+    ('the learning', re.compile(r'\|\|\s*_off\b')),
+    ('the floor', re.compile(r'GetHealthRatio\(\)\s*>\s*Floor\(')),
+    ('the heal over time', re.compile(r'HealOverTimeLeft\(\)\s*>\s*0f')),
+    ('the Doom check', re.compile(r'!member\.DoomNeedHealing\(\)')),
+    ('the aggro', re.compile(r'!DataCenter\.TargetedPartyMembers\.Contains\(id\)')),
+    ('the hit within a tick', re.compile(r'!HitWithinTick\(id\)')),
+    ('the fall within a tick', re.compile(r'!FellWithinTick\(id,\s*member\.CurrentHp\)')),
+    ('the announced damage within two heal GCDs',
+     re.compile(r'!DataCenter\.LastResortDeficit\([^;]*DataCenter\.DefaultGCDRemain\s*\+\s*DataCenter\.DefaultGCDTotal'
+                r'\s*\+\s*DataCenter\.DefaultGCDTotal\)')),
+)
+# What the parts read has to be measured: the floor stays out of reach until a hit on the party was seen, a hit on
+# an unattacked member raises it, a new area starts it anew; a member without a course yet counts as falling.
+HOT_MEASURE = (
+    ('the floor out of reach before any hit',
+     re.compile(r'_anyHit\s*\?\s*Service\.Config\.HealthForDyingTanks\s*\+\s*largest\s*:\s*float\.PositiveInfinity')),
+    ('the floor raised by a hit on an unattacked member',
+     re.compile(r'if\s*\(\s*!attacked\s*&&\s*sum\s*>\s*_largestUnattacked\s*\)\s*\{\s*_largestUnattacked\s*=\s*sum;')),
+    ('the hits of one tick summed', re.compile(r'var\s+sum\s*=\s*sameTick\s*\?\s*hit\.Sum\s*\+\s*share\s*:\s*share;')),
+    ('the floor reset with the area', re.compile(r'_largestUnattacked\s*=\s*0f;\s*_anyHit\s*=\s*false;')),
+    ('a member without a course counting as falling',
+     re.compile(r'if\s*\(\s*!_course\.TryGetValue\(id,\s*out\s+var\s+course\)\s*\)\s*\{\s*return\s+true;')),
+)
+HOT_SINGLE = re.compile(r'if\s*\(\s*leaveToHot\s*&&\s*HotCarry\.CarriesOutOfDanger\(target\)\s*\)\s*\{\s*return\s+false;')
+HOT_AREA = re.compile(r'&&\s*AnyBelowNotCarried\(threshold,\s*instant\)')
+HOT_AREA_COUNT = re.compile(r'GetForecastHealthRatio\(instant\)\s*<\s*threshold\s*&&\s*!HotCarry\.CarriesOutOfDanger\(member\)')
+# The cast stop names the single heal threshold in its text: a member left alone still counts there.
+HOT_CAST_STOP = re.compile(r'NeedsSingleHealSpell\([^)]*\)\s*\{[^}]*leaveToHot:\s*false\)')
+HOT_DECL = re.compile(r'bool\s+HotOutOfDanger\s*\{\s*get;\s*set;\s*\}\s*=\s*(\w+)')
+# The target choice with the need filter agrees with the flag, except in the filler heal (its own threshold, concept 07).
+HOT_TARGETS = (
+    ('the heal target filter', re.compile(r'IBaseAction\.HealRatioOverride\s*!=\s*null\s*\|\|\s*'
+                                          r'!HotCarry\.CarriesOutOfDanger\(o\)')),
+    ('the self-centred area heal', re.compile(r'IBaseAction\.HealRatioOverride\s*!=\s*null\s*\|\|\s*'
+                                              r'!HotCarry\.CarriesOutOfDanger\(member\)')),
+)
+HOT_HIT = re.compile(r'HotCarry\.NoteHit\(effect\.TargetID,[^;]*DataCenter\.TargetedPartyMembers\.Contains\(effect\.TargetID\)\)')
+HOT_LEARN = (
+    ('the failure turning it off', re.compile(r'_off\s*=\s*true;')),
+    ('the failure on death or a fall into the critical class',
+     re.compile(r'member\.IsDead\s*\|\|\s*\(\s*member\.IsInCriticalClass\(\)\s*&&\s*ratio\s*<\s*leftAt\s*\)')),
+    ('the watch until the single heal threshold', re.compile(r'ratio\s*>=\s*Service\.Config\.HealthSingleSpell')),
+    ('the watch ended unscored with the fight', re.compile(r'if\s*\(\s*!DataCenter\.InCombat\s*\)\s*\{[^}]*_watched\.Clear\(\);')),
+    ('the trace of the failure', re.compile(r'off in this area')),
+    ('the trace of a member left alone', re.compile(r'heal over time left alone: \{member\.Name\.TextValue\} at')),
+)
+HOT_WIRED = (
+    ('the frame update', re.compile(r'HotCarry\.Update\(\)')),
+    ('the clearing out of a party', re.compile(r'HotCarry\.Clear\(\)')),
+)
+HOT_AREA_WIRED = re.compile(r'HotCarry\.AreaChanged\(\)')
 
 # The set has to be filled, or the heal target choice (class 2, concept 07) answers "nobody is being aimed at"
 # forever - a silent null result that looks exactly like a safe party. Both sources are required: the attack target is
@@ -301,6 +369,67 @@ def check_learning_update(text):
     if LEARN_UPDATE.search(text) is None:
         return ['nothing calls LastResortHeal.Update: no raise window is ever kept and no hold is ever scored']
     return []
+
+
+def check_hot(text):
+    """Every condition of the heal over time left alone, and what they read is measured."""
+    body = body_of(text, HOT_METHOD)
+    if body is None:
+        return ['HotCarry.CarriesOutOfDanger not found - renamed or removed']
+    problems = ['CarriesOutOfDanger no longer reads %s' % name for name, pattern in HOT_PARTS
+                if pattern.search(body) is None]
+    problems += ['HotCarry no longer has %s' % name for name, pattern in HOT_MEASURE if pattern.search(text) is None]
+    return problems
+
+
+def check_hot_readers(text):
+    """Its readers in the heal flags, and the cast stop that does not read it."""
+    problems = []
+    if HOT_SINGLE.search(text) is None:
+        problems.append('the single heal thresholds no longer ask CarriesOutOfDanger: the rule decides nothing')
+    if HOT_AREA.search(text) is None:
+        problems.append('the area heal threshold no longer asks for a member not left to his heal over time')
+    if HOT_AREA_COUNT.search(text) is None:
+        problems.append('the member below the area threshold is no longer asked whether he is left to his heal over time')
+    if HOT_CAST_STOP.search(text) is None:
+        problems.append('the cast stop no longer passes leaveToHot: false: a member left alone stops a heal his '
+                        'threshold text names')
+    return problems
+
+
+def check_hot_targets(text):
+    return ['%s no longer leaves a member to his heal over time outside the filler heal: flag and target disagree' % name
+            for name, pattern in HOT_TARGETS if pattern.search(text) is None]
+
+
+def check_hot_hit(text):
+    if HOT_HIT.search(text) is None:
+        return ['the effect handler no longer notes enemy hits on members for HotCarry: the floor stays unmeasured and '
+                'a hit does not end the rule']
+    return []
+
+
+def check_hot_area(text):
+    if HOT_AREA_WIRED.search(text) is None:
+        return ['nothing calls HotCarry.AreaChanged: a failure and a floor from one area hold in the next']
+    return []
+
+
+def check_hot_option(text):
+    decl = HOT_DECL.search(text)
+    if decl is None:
+        return ['HotOutOfDanger is not declared']
+    if decl.group(1) != 'true':
+        return ['HotOutOfDanger no longer defaults to true: the new rule is not tested']
+    return []
+
+
+def check_hot_learning(text):
+    return ['HotCarry no longer has %s' % name for name, pattern in HOT_LEARN if pattern.search(text) is None]
+
+
+def check_hot_wired(text):
+    return ['nothing calls %s of HotCarry' % name for name, pattern in HOT_WIRED if pattern.search(text) is None]
 
 
 def check_targets(text):
@@ -606,6 +735,165 @@ def self_test():
     if check_learning_update('LastResortHeal.Update();') or not check_learning_update('LastResortHeal.Clear();'):
         raise AssertionError('the frame update of LastResortHeal is not told from its absence')
 
+    good_hot = '''
+        internal static void NoteHit(ulong memberId, float share, bool attacked)
+        {
+            lock (_hitGate)
+            {
+                _anyHit = true;
+                var sameTick = _hits.TryGetValue(memberId, out var hit) && now - hit.Start <= DotTickTracker.TickMs;
+                var sum = sameTick ? hit.Sum + share : share;
+                _hits[memberId] = (sameTick ? hit.Start : now, sum, now);
+                if (!attacked && sum > _largestUnattacked)
+                {
+                    _largestUnattacked = sum;
+                }
+            }
+        }
+        internal static bool CarriesOutOfDanger(IBattleChara member)
+        {
+            if (!Service.Config.HotOutOfDanger || !DataCenter.InCombat || DataCenter.IsPvP || _off || member == null)
+            {
+                return false;
+            }
+            var id = member.GameObjectId;
+            var carried = member.GetHealthRatio() > Floor(out _)
+                && member.HealOverTimeLeft() > 0f
+                && !member.DoomNeedHealing()
+                && !DataCenter.TargetedPartyMembers.Contains(id)
+                && !HitWithinTick(id)
+                && !FellWithinTick(id, member.CurrentHp)
+                && !DataCenter.LastResortDeficit(member, LastResortHeal.RaiseWindowLeft(member), out _, out _, out _,
+                    DataCenter.DefaultGCDRemain + DataCenter.DefaultGCDTotal + DataCenter.DefaultGCDTotal);
+            return Decide(member, carried);
+        }
+        internal static void AreaChanged()
+        {
+            lock (_hitGate)
+            {
+                _hits.Clear();
+                _largestUnattacked = 0f;
+                _anyHit = false;
+            }
+        }
+        private static float Floor(out float largest)
+        {
+            return _anyHit ? Service.Config.HealthForDyingTanks + largest : float.PositiveInfinity;
+        }
+        private static bool FellWithinTick(ulong id, uint hp)
+        {
+            if (!_course.TryGetValue(id, out var course))
+            {
+                return true;
+            }
+        }
+    '''
+    if check_hot(good_hot):
+        raise AssertionError('the intact heal over time rule was rejected: %s' % check_hot(good_hot))
+    for name, old, new in (
+            ('its option', '!Service.Config.HotOutOfDanger || ', ''),
+            ('the fight', '!DataCenter.InCombat || ', ''),
+            ('the PvP exclusion', 'DataCenter.IsPvP || ', ''),
+            ('the learning', '|| _off ', ''),
+            ('the floor', 'member.GetHealthRatio() > Floor(out _)', 'true'),
+            ('the heal over time', 'member.HealOverTimeLeft() > 0f', 'true'),
+            ('the Doom check', '!member.DoomNeedHealing()', 'true'),
+            ('the aggro', '!DataCenter.TargetedPartyMembers.Contains(id)', 'true'),
+            ('the hit within a tick', '!HitWithinTick(id)', 'true'),
+            ('the fall within a tick', '!FellWithinTick(id, member.CurrentHp)', 'true'),
+            ('the announced damage within two heal GCDs', ' + DataCenter.DefaultGCDTotal + DataCenter.DefaultGCDTotal)',
+             ' + DataCenter.DefaultGCDTotal)'),
+            ('the floor out of reach before any hit', ': float.PositiveInfinity;', ': 1f;'),
+            ('the floor raised by a hit on an unattacked member', '!attacked && ', ''),
+            ('the hits of one tick summed', 'hit.Sum + share : share;', 'share : share;'),
+            ('the floor reset with the area', '_largestUnattacked = 0f;', ''),
+            ('a member without a course counting as falling', 'return true;\n            }\n        }', 'return false;\n            }\n        }')):
+        broken = good_hot.replace(old, new)
+        if broken == good_hot:
+            raise AssertionError('the self-test case for %s changed nothing' % name)
+        if not any(name in p for p in check_hot(broken)):
+            raise AssertionError('a heal over time rule without %s went unnoticed' % name)
+
+    good_readers = '''
+        if (leaveToHot && HotCarry.CarriesOutOfDanger(target))
+        {
+            return false;
+        }
+        return (difference < Service.Config.HealthDifference && average < threshold)
+            && AnyBelowNotCarried(threshold, instant);
+        internal static bool NeedsSingleHealSpell(IBattleChara member)
+        {
+            return ShouldHealSingle(member, Service.Config.HealthSingleSpell,
+                Service.Config.HealthSingleSpellHot, false, leaveToHot: false);
+        }
+            if (member != null && member.GetForecastHealthRatio(instant) < threshold
+                && !HotCarry.CarriesOutOfDanger(member))
+    '''
+    if check_hot_readers(good_readers):
+        raise AssertionError('the intact readers of the heal over time rule were rejected: %s'
+                             % check_hot_readers(good_readers))
+    for name, old, new in (
+            ('the single heal thresholds', 'if (leaveToHot && HotCarry.CarriesOutOfDanger(target))', 'if (false)'),
+            ('the area heal threshold', '&& AnyBelowNotCarried(threshold, instant)', ''),
+            ('the member below the area threshold', '&& !HotCarry.CarriesOutOfDanger(member)', ''),
+            ('the cast stop', 'leaveToHot: false', 'leaveToHot: true')):
+        if not any(name in p for p in check_hot_readers(good_readers.replace(old, new))):
+            raise AssertionError('the heal over time readers without %s went unnoticed' % name)
+
+    good_targets_hot = '''
+        && (IBaseAction.HealRatioOverride != null || !HotCarry.CarriesOutOfDanger(o))))
+        && (IBaseAction.HealRatioOverride != null || !HotCarry.CarriesOutOfDanger(member))))
+    '''
+    if check_hot_targets(good_targets_hot):
+        raise AssertionError('the intact heal target gates were rejected')
+    for name, old, new in (('the heal target filter', 'CarriesOutOfDanger(o)', 'CarriesOutOfDanger(x)'),
+                           ('the self-centred area heal', 'CarriesOutOfDanger(member)', 'CarriesOutOfDanger(x)'),
+                           ('the heal target filter', 'IBaseAction.HealRatioOverride != null || !HotCarry.CarriesOutOfDanger(o)',
+                            '!HotCarry.CarriesOutOfDanger(o)')):
+        if not any(name in p for p in check_hot_targets(good_targets_hot.replace(old, new))):
+            raise AssertionError('a heal target choice without %s went unnoticed' % name)
+
+    good_hit = ('HotCarry.NoteHit(effect.TargetID, FullAmount(damage) / (float)hitMember.MaxHp,\n'
+                '    DataCenter.TargetedPartyMembers.Contains(effect.TargetID));')
+    if check_hot_hit(good_hit) or not check_hot_hit(good_hit.replace('HotCarry.NoteHit', 'Other.NoteHit')) \
+            or not check_hot_hit(good_hit.replace('DataCenter.TargetedPartyMembers.Contains(effect.TargetID)', 'false')):
+        raise AssertionError('the hit noted for HotCarry is not told from its absence or from a lost aggro')
+    if check_hot_area('HotCarry.AreaChanged();') or not check_hot_area('HotCarry.Clear();'):
+        raise AssertionError('the area reset of HotCarry is not told from its absence')
+
+    if check_hot_option('public bool HotOutOfDanger { get; set; } = true;') \
+            or not check_hot_option('public bool HotOutOfDanger { get; set; } = false;') or not check_hot_option(''):
+        raise AssertionError('the option of the heal over time rule is not told from its absence or its default off')
+    good_hot_learning = '''
+        if (!DataCenter.InCombat)
+        {
+            _watched.Clear();
+            _course.Clear();
+            return;
+        }
+        if (!_off && (member.IsDead || (member.IsInCriticalClass() && ratio < leftAt)))
+        {
+            _off = true;
+            DefenseTrace.Line($"heal over time left alone: {member.Name.TextValue} fell ...; off in this area");
+        }
+        if (_off || member.IsDead || ratio >= Service.Config.HealthSingleSpell)
+        DefenseTrace.Line($"heal over time left alone: {member.Name.TextValue} at {ratio:P0}");
+    '''
+    if check_hot_learning(good_hot_learning):
+        raise AssertionError('the intact learning of the heal over time rule was rejected')
+    for name, old, new in (
+            ('the failure turning it off', '_off = true;', 'x'),
+            ('the failure on death or a fall into the critical class', '&& ratio < leftAt', ''),
+            ('the failure on death or a fall into the critical class', 'member.IsDead || (', '('),
+            ('the watch until the single heal threshold', 'ratio >= Service.Config.HealthSingleSpell', 'true'),
+            ('the watch ended unscored with the fight', '_watched.Clear();', ''),
+            ('the trace of the failure', 'off in this area', 'x'),
+            ('the trace of a member left alone', '{member.Name.TextValue} at', 'x')):
+        if not any(name in p for p in check_hot_learning(good_hot_learning.replace(old, new))):
+            raise AssertionError('the heal over time learning without %s went unnoticed' % name)
+    if check_hot_wired('HotCarry.Update(); HotCarry.Clear();') or not check_hot_wired('HotCarry.Update();'):
+        raise AssertionError('the wiring of HotCarry is not told from its absence')
+
     good_targets = '''
         DataCenter.TargetedPartyMembers.Clear();
         if (partyIds.Contains(hostile.TargetObjectId)) { }
@@ -633,7 +921,7 @@ def self_test():
 
     print('self-test ok: the guarded branch is accepted; an unguarded branch, a condition without '
           'its toggle\n  and a toggle flipped off are each caught; every part '
-          'of the last-resort question, its decision, its cover and its learning\n  is caught when removed; a target set that is unfilled, missing either source, or '
+          'of the last-resort question, its decision, its cover and its learning,\n  and every condition, reader, the option, learning and wiring of the heal over time left alone\n  is caught when removed; a target set that is unfilled, missing either source, or '
           'never cleared is caught;\n  the Sanctus hold falling back on the invented output '
           'number is caught;\n  and the area-cast decision is caught when dropped, when an unrated '
           'action stops falling back\n  to mitigating, when it compares against the dying threshold '
@@ -647,7 +935,10 @@ def main():
     problems = []
     for path, checker in ((WHM, check_branch), (WHM, check_hold_bound), (CENTER, check_threat),
                           (HELPER, check_decision), (HELPER, check_cover), (LAST_RESORT, check_learning), (UPDATER, check_learning_update),
-                          (UPDATER, check_targets), (CENTER, check_area_worth),
+                          (UPDATER, check_targets), (HOT_CARRY, check_hot), (STATE, check_hot_readers),
+                          (TARGET_INFO, check_hot_targets), (WATCHER, check_hot_hit), (PLUGIN, check_hot_area),
+                          (CONFIGS, check_hot_option), (HOT_CARRY, check_hot_learning), (UPDATER, check_hot_wired),
+                          (CENTER, check_area_worth),
                           (CONFIGS, check_area_toggle), (WINDOW, check_area_probe)):
         if not path.exists():
             print('%s not found - run from the repository root' % path)
@@ -666,7 +957,7 @@ def main():
           '  of announced hits added up with the unmeasured fallback, the auto-attacks of an enemy holding the\n'
           '  member, the raise window, the health trend and the hits learned as underestimated; the decision\n'
           '  notes its holds, and Tetragrammaton covering above the line goes in place of Benediction and is\n'
-          '  learned when it fails; the target set is filled from '
+          '  learned when it fails; a member is left to his heal over time only without aggro, hit or fall within a server tick,\n  dangerous announced damage within two heal GCDs or Doom, above the measured floor, in every reader but the filler heal\n  and the cast stop, until it fails in the area; the target set is filled from '
           'both sources once\n  per frame and cleared with the rest of the state; an area cast '
           'is mitigated unless it\n  was measured small enough to leave everyone above the healing '
           'threshold; and every\n  withheld mitigation is recorded and shown.')

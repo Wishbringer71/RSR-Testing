@@ -68,6 +68,7 @@ internal static partial class TargetUpdater
 			DotOnParty.Clear();
 			ActionPenaltyWatch.Clear();
 			LastResortHeal.Clear();
+			HotCarry.Clear();
 			TankbusterTable.ClearCasts();
 			EnemyDanger.Clear();
 			DataCenter.LastStrikeByEnemy.Clear();
@@ -99,6 +100,7 @@ internal static partial class TargetUpdater
 		ActionPenaltyWatch.Update();
 		// Raise windows and the last-resort heal's holds, after the party list (concept 07, "Der letzte Ausweg", A1040).
 		LastResortHeal.Update();
+		HotCarry.Update();
 		// Every enemy cast but a raidwide's, so the hits of a tankbuster can be told as its cast's landing (A452, A454).
 		TankbusterTable.UpdateCasts();
 		// "Provoke when there is another tank in the party" covers the cases its text names; the party

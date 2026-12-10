@@ -183,45 +183,102 @@ anstehendes schadensevent, dann würden doch mehrere aufeinanderfoldende hots (i
 ausreichen, um spieler zu heilen. sowie die sebstheilung. erst bei aggro oder schadensevent müsste stärker geheilt
 werden, damit es überstanden werden kann.“ Eingeordnet als Vorschlag, im Loop geprüft.
 
-*Was gilt* (A1041; `StateUpdater.HotCarriesOutOfDanger`, Option „Leave a member out of danger to his heal over time“,
-ab Werk an): Ein Mitglied zählt für die Einzel- und die Flächenschwelle der GCD- und oGCD-Heilungen nicht, solange alles
-zutrifft:
+*Anforderungen (seine Vorgaben → Kriterium → Ort → Beleg heute → Messweg):*
+
+| # | Vorgabe | prüfbares Kriterium | Ort | Beleg heute | Messweg |
+|---|---|---|---|---|---|
+| T1 | Ohne Aggro und ohne anstehendes Schadensereignis tragen HoTs (sein Vorschlag, 10.12.) | ein Mitglied mit HoT, ohne Aggro, ohne Treffer und ohne Fall im letzten Servertick, ohne angekündigten Schaden, der es auf oder unter die Linie bringt, zählt für keine Heilflagge und ist kein Ziel einer Heilung mit Bedarfsfilter | „Was gilt“ | Code, Compile | „heal over time left alone: … at …“ |
+| T2 | Bei Aggro oder Schadensereignis stärker heilen (sein Vorschlag, 10.12.) | Aggro, ein Gegnertreffer auf es, ein Fall seiner Gesundheit, ein Treffer, der es gefährdet, ein Marker oder ungemessener Schaden heben das Überlassen im selben Bild auf | „Was gilt“ | Code | – |
+| T3 | Sicherheit vor Schaden, gewichtet mit der Wahrscheinlichkeit (Spielweise) | nur über einer Untergrenze, die den größten in diesem Gebiet gemessenen Schaden auf ein unangegriffenes Mitglied binnen eines Serverticks über der kritischen Linie abfängt; ohne solche Messung nie; nur im Kampf, nicht in PvP, nie bei Verhängnis | „Was gilt“ | Code | – |
+| T4 | Kein Supergau, im Spiel lernen (14.11.) | stirbt ein überlassenes Mitglied oder fällt es in die kritische Klasse, bevor es die Schwelle wieder erreicht, an der es ohne die Regel geheilt worden wäre, gilt die Regel im Gebiet nicht mehr | „Lernen im Spiel“ | Code | „… off in this area“ |
+| T5 | Neue Regel als Option, ab Werk an (29.09.) | Option „Leave a member out of danger to his heal over time“, aus = Verhalten vorher | „Was gilt“ | Code | – |
+
+*Was gilt* (A1041; `HotCarry.CarriesOutOfDanger`, Option „Leave a member out of danger to his heal over time“, ab Werk
+an): Im Kampf außerhalb von PvP ist ein Mitglied dem HoT überlassen, solange alles zutrifft:
 - es trägt einen HoT, gleich aus welcher Quelle (`HealOverTimeLeft`, die Statusliste aus Konzept 08, A442);
-- kein Gegner greift es an (`TargetedPartyMembers`) – seine Worte „erst bei aggro“;
-- sein Verlauf fällt nicht (`GetCorrectedTTK` ohne Restzeit): Der HoT hält mit, was es gerade trifft;
+- kein Gegner hat es im Ziel (`TargetedPartyMembers`), und kein Gegner hat es im letzten Servertick (3 s,
+  `DotTickTracker.TickMs`) getroffen (Effekt-Handler) – seine Worte „erst bei aggro“; der Treffer erfasst auch einen
+  Gegner, den die Zielliste auslässt (außer Sicht, unverwundbar, weiter als 48 Yalm);
+- seine Gesundheit liegt nicht unter einem Stand des letzten Serverticks: Ein Treffer hebt das Überlassen im selben
+  Bild auf, und ein DoT, den der HoT nicht ausgleicht, zeigt sich am ersten Tick;
 - kein angekündigter Schaden bringt es nach gemessenem Anteil auf oder unter die Linie der kritischen Klasse – dieselbe
-  Rechnung wie beim letzten Ausweg, aber bis zum Ende des Minderungsfensters für Vorhersagen von BossModReborn
-  (`BMRRaidwideMitWindow`) statt nur bis zur Reichweite des Heil-GCD; ungemessener Schaden und Marker gelten als Gefahr,
-  im Schutzfenster nach einer Wiederbelebung zählt nur Schaden danach;
-- es steht über dieser Linie.
+  Rechnung wie beim letzten Ausweg, bis zu dessen Reichweite (`DefaultGCDRemain` und eine GCD-Länge) plus eine weitere
+  GCD-Länge: So landet nach der Freigabe zuerst eine kleinere Heilung, und der letzte Ausweg bleibt danach erreichbar.
+  Mit nur seiner Reichweite bliebe bei der Freigabe allein die Vollheilung, gegen seine Vorgabe vom 10.12.2026
+  („es ist in solchen fällen nicht das mittel erster wahl“); ungemessener Schaden und Marker gelten als Gefahr, im Schutzfenster nach
+  einer Wiederbelebung zählt nur Schaden danach;
+- es steht über der Untergrenze: kritische Linie plus der größte Schaden, den in diesem Gebiet ein Mitglied ohne Aggro
+  binnen eines Serverticks nahm (Effekt-Handler, je Treffer als Anteil seiner maximalen LP, Treffer derselben drei
+  Sekunden zusammengezählt). Was ein Mitglied ohne Aggro hier schon traf, kann es unangekündigt wieder treffen – ein
+  Flächenzauber ohne Eintrag in der Liste, ein Treffer ohne Zauberleiste, BossModReborn ohne Modul. Ohne eine solche
+  Messung im Gebiet gilt die Regel nicht;
+- es trägt kein Verhängnis (`DoomNeedHealing`), das volle Gesundheit verlangt.
+Ein überlassenes Mitglied zählt für die Einzelflaggen nicht (`StateUpdater.ShouldHealSingle`), auch nicht in der Zählung
+der Einzelschwellen für die Flächenheilung (mehr als zwei Mitglieder); die Flächenschwelle verlangt mindestens ein
+Mitglied unter ihr, das nicht überlassen ist (`AnyBelowNotCarried`) – nach einem Raidwide mit Medica II auf allen geht
+kein zweites Medica, solange nichts ansteht. Die Heilzielwahl mit Bedarfsfilter (`FindHealTarget`, die Flächenheilung um
+den Wirkenden) überspringt es ebenso: Hebt der Tank mit Aggro die Flagge, geht die Heilung an ihn, nicht an das tiefere,
+überlassene Mitglied. Ausgenommen ist die Füllheilung („Die Füllheilung“): Ihr Text nennt eine Linie, sie kostet keinen
+Schadens-GCD, und ihre Überheilung fällt in eine Pause. Ausgenommen ist auch der Abbruch eines Heilzaubers („Einen
+Heilzauber abbrechen“): Sein Text nennt die Schwelle, er liest sie ohne das Überlassen. Entschieden wird je Mitglied
+einmal im Bild. Die Heilschwellen der Jobs (A191) und „Only heal yourself as a non-healer“ fragen ihre eigenen Schwellen;
+das Überlassen erreicht sie über die Flaggen und die Zielwahl. Betroffen sind alle Rotationen, die die Flaggen lesen,
+fremde und die der Nicht-Heiler eingeschlossen. Außerhalb des Kampfes gilt „Heilung außerhalb des Kampfes“ (unten).
 Fällt eine Bedingung, gelten die Schwellen wie bisher (`HealthSingleSpell`, mit HoT `HealthSingleSpellHot`), und vor
 einem Treffer, der es gefährdet, die Heilung davor (A292). Der HoT selbst kommt wie bisher, wenn es keinen trägt und
 unter der Schwelle steht – beim Weißmagier Regen ab `RegenHeal`, beim Astrologen Aspected Benefic –, danach trägt er,
 und nach seinem Ablauf kommt der nächste: die Kette seines Vorschlags.
+*Nicht in PvP:* Dort kündigt kein Gegner seinen Schaden an; jedes Schadensereignis kommt ohne Zauberleiste, und „kein
+anstehendes Schadensereignis“, die Voraussetzung seines Vorschlags, lässt sich nicht feststellen.
 
-*Lernen im Spiel* (`code.md`, „Entscheidung zur Laufzeit“): Fällt ein Mitglied, das im Bild davor so dem HoT überlassen
-war, in die kritische Klasse oder stirbt es, traf es Schaden, den nichts ankündigte. Die Regel gilt dann im Gebiet nicht
-mehr; Zeile „heal over time left alone: … fell …; off in this area“ in `DefenseTrace.log`. Jedes erste Überlassen eines
-Mitglieds schreibt „heal over time left alone: …“.
+*Lernen im Spiel* (`code.md`, „Entscheidung zur Laufzeit“): Ein Mitglied bleibt nach dem Überlassen beobachtet, bis es
+wieder über `HealthSingleSpell` steht, der Schwelle, unter der es ohne die Regel geheilt worden wäre. Stirbt es in dieser
+Zeit oder fällt es in die kritische Klasse, nachdem seine Gesundheit gesunken ist, hat das Überlassen ihm den Puffer
+genommen, den die Heilung gegeben hätte. Die Regel gilt dann im Gebiet nicht mehr; Zeile „heal over time left alone: …
+fell …; off in this area“ in `DefenseTrace.log`. Am Kampfende verfallen offene Beobachtungen ungewertet; ein Fehlschlag
+gilt bis zum Gebietswechsel, auch über einen Wipe hinaus – die sichere Richtung. Jedes erste Überlassen eines Mitglieds
+schreibt „heal over time left alone: …“ mit der Untergrenze und ob die Zeitleiste von BossModReborn an ist.
 
-*Im Kampf:* Nach einem Raidwide stehen zwei Schadensausteiler bei 60 %, Medica II läuft, der nächste angekündigte Schaden
-ist 40 s entfernt. Bisher: Cure II auf beide (unter 65 %, mit HoT unter rund 58 %). Jetzt: Der HoT füllt auf, die GCDs
-gehen in Schaden. Kündigt sich ein Raidwide an, der sie gemessen unter 15 % brächte, heilt RSR vorher direkt. Der Tank
-mit Aggro bekommt seine Heilung wie bisher.
+*Im Kampf:* Ein Dungeon-Rudel; der größte Schaden auf ein Mitglied ohne Aggro war bisher ein Flächenangriff von 12 %,
+die Untergrenze steht bei 27 %. Nach diesem Angriff stehen zwei Schadensausteiler bei 48 %, Medica II läuft, kein Gegner
+hat sie im Ziel, kein Zauber läuft. Bisher: Cure II auf beide (unter `HealthSingleSpellHot`, 55 %). Jetzt: Der HoT füllt
+auf, die zwei GCDs gehen in Schaden. Beginnt ein Gegner einen gemessenen Flächenzauber, der sie unter 15 % brächte, heilt
+RSR vorher direkt; wendet sich ein Gegner einem zu oder trifft ihn, heilt RSR ihn wie bisher. Im Raid, wo ein Raidwide von
+45 % ein unangegriffenes Mitglied traf, steht die Untergrenze bei 60 %, über der Schwelle mit HoT: Die Regel ändert dort
+nichts.
 
 *Gegenthesen und SWOT.* Stärken: Heil-GCDs, die der HoT ohnehin erledigt, werden Schaden [Schätzung: je Heilfenster ohne
-Gefahr ein bis drei GCDs]. Schwächen: Unangekündigter Schaden (kein Modul in BossModReborn, Schaden ohne Zauberleiste)
-trifft ein Mitglied, das bisher bei 65 % wieder aufgefüllt worden wäre, auf halber Gesundheit. Dagegen: die Linie der
-kritischen Klasse als Rest, das Lernen nach dem ersten Fall je Gebiet, und dass eine angekündigte Gefahr die Regel sofort
-aufhebt. Chancen: Mit jedem gemessenen Treffer genauer; mit BossModReborn-Modul ist „nichts angekündigt“ belastbar.
-Bedrohungen: Ein Inhalt mit häufigem Schaden ohne Ankündigung kostet einmal je Gebiet. *Die Selbstheilung anderer
-Spieler* trägt die Regel nicht: Das Verhalten anderer Spieler ist eine Annahme, nie ein tragender Grund; sie steht im
-Verlauf, wenn sie kommt. Die eigene Figur heilt sich als Nicht-Heiler über ihre eigenen Wege wie bisher.
-*Kein Defekt:* Die Schwellen mit HoT (55 %) senken schon – aber nur um ein Sechstel, ohne nach Gefahr zu fragen; ein
-Mitglied bei 50 % unter HoT ohne Gefahr bekam Cure II. *Option falsch:* Ein HoT, der zu schwach ist, zeigt sich im
-fallenden Verlauf, und dann gilt die Regel nicht. *Ausgeliefert, und nichts ändert sich – warum?* Wo jeder Heiler ohnehin
-nur HoTs legt, oder wo das Mitglied stets angegriffen wird (Tank); die Zeile „heal over time left alone“ zeigt, wo sie
-greift. *Rückbau:* Option aus.
+Gefahr ein bis drei GCDs, wo der Schaden ohne Aggro klein ist – Dungeons, Trash, kleine Flächen]. Schwächen:
+Unangekündigter Schaden trifft ein Mitglied, das bisher bei 55 bis 65 % aufgefüllt worden wäre, tiefer – höchstens bis
+zur Untergrenze, die den größten so gemessenen Schaden über der Linie abfängt. Chancen: Mit jedem gemessenen Treffer
+stimmt die Untergrenze genauer. Bedrohungen: Ein Schaden größer als alles bisher Gemessene im Gebiet, etwa der erste
+Raidwide einer neuen Phase ohne Zauberleiste; dagegen das Lernen nach dem ersten Fall je Gebiet. *Die Selbstheilung
+anderer Spieler* trägt die Regel nicht: Das Verhalten anderer Spieler ist eine Annahme, nie ein tragender Grund; sie steht
+im Verlauf, wenn sie kommt. Die eigene Figur heilt sich als Nicht-Heiler über ihre eigenen Wege wie bisher.
+*Kein Defekt:* Die Schwellen mit HoT (55 %) senken schon – aber um ein Sechstel, ohne nach Gefahr zu fragen; ein
+Mitglied bei 48 % unter HoT ohne Gefahr bekam Cure II. *Option falsch:* Ein HoT, der zu schwach ist, zeigt sich am Fall
+binnen eines Ticks, und dann gilt die Regel nicht. *Ausgeliefert, und nichts ändert sich – warum?* Wo die Untergrenze über
+der Schwelle mit HoT liegt (große Treffer ohne Aggro), wo jeder Heiler ohnehin nur HoTs legt, oder wo das Mitglied stets
+angegriffen wird (Tank); die Zeile „heal over time left alone“ zeigt, wo sie greift. *Rückbau:* Option aus.
+
+*Unabhängige Prüfung* (eine Runde für die Anforderungen T1 bis T5, 10.12.2026, statisch am Code; A1041). Hoch: (H1) Die
+erste Fassung las „Verlauf fällt nicht“ an `GetCorrectedTTK`. Das misst den Fall seit dem höchsten nicht vollen Stand der
+letzten vier Minuten und bleibt nach diesem Stand 2,5 s leer (`ComputeTTK`, `CheckSpan`): Ein Mitglied, das je bei 95 %
+stand, galt nach einem Raidwide als fallend und wurde nie überlassen, und nach einem unangekündigten Treffer blieb es bis
+zu drei Sekunden überlassen – gegen T2 und den Text der Option. Das war ein Fehler in der Prämisse, nicht im Code: Das
+Maß war ungeprüft übernommen. Mit ihm fiel die zweite Prämisse, die Linie der kritischen Klasse genüge als Untergrenze
+(M2): Ein Flächenzauber ohne Listeneintrag ist für die Ankündigung unsichtbar (`LastResortDeficit` lässt ihn aus), und
+ab Werk ist die Zeitleiste von BossModReborn aus. Beides ist neu gefasst (oben: Fall im letzten Servertick, Treffer,
+Untergrenze aus Messung). Mittel, eingearbeitet: (M1) Lernen nur im einen Bild danach – jetzt bis zur Schwelle; (M3) das
+Lernen schlug ohne Schaden an, weil Zugang und kritische Klasse verschieden runden – jetzt nur nach gesunkener
+Gesundheit, und die Untergrenze liegt über der Linie; (M4) Aggro aus der gefilterten Zielliste – jetzt auch jeder
+Treffer; (M5) der Abbruch las das Überlassen gegen seinen Text – jetzt ohne; (M6) das Kampfbeispiel lag über der
+Schwelle mit HoT – neu gerechnet. Niedrig: (N1) die Zeile behauptete „nothing announced“ – jetzt ohne diese Behauptung;
+(N2) die Zeile nennt Untergrenze und Zeitleiste; (N3) der Vorausblick hing an `BMRRaidwideMitWindow`, einer
+Minderungseinstellung – jetzt die Reichweite des letzten Auswegs plus eine GCD-Länge; (N4) die Zielwahl kannte das Überlassen nicht – eingearbeitet; (N5) Job-
+schwellen und „Only heal yourself“ sind genannt; (N6) PvP ausgenommen; (N7) Commit df90824a9 trägt den Parameter
+`horizon` schon, seine Nachricht nennt nur den letzten Ausweg – gepusht, im Archiv vermerkt; (N8) ein Fehlschlag gilt
+über einen Wipe hinaus, benannt. Die Korrekturen hat keine Prüfrunde mehr gesehen.
 
 **Gilt für jeden Heiler, nicht nur den Weißmagier** (A180, sein Profil umfasst alle Kampfjobs). Dieselbe Prüfung (seit A1040 `ObjectHelper.NeedsLastResortHeal` über `LastResortShortfall`, oben „Der letzte Ausweg“) steht vor der teuersten Einzelheilung jedes Heilers, jeweils hinter einer eigenen Einstellung, ab Werk an: Benediction (Weißmagier), Excogitation als Heilung (Gelehrter, auch unter Recitation; der Auslöser von Recitation für Excogitation fragt dasselbe, sonst ginge Recitation für einen Tank ohne Gefahr raus und verfiele, A280), Taurochole als Heilung (Weiser) und die **letzte** Ladung Essential Dignity (Astrologe). Bei Essential Dignity nur die letzte: Die ersten Ladungen laden hintereinander nach, eine davon auszugeben lässt den Tank nicht ohne Antwort; die letzte schon. Hält die Strategie „Prioritize Essential Dignity over single target GCD heals when available" die GCD-Heilungen für Essential Dignity zurück, dann nur, solange es jetzt gehen kann: Wartet die letzte Ladung auf Gefahr, bekommt das Ziel die kleineren Heilungen, die der Text der Gefahrenbindung verspricht (A403). Ebenso beim Weisen: Druochole wartet auf Taurochole nur, solange Taurochole gehen kann, nicht, während es auf Gefahr wartet (A405). Die Verteidigungspfade (Excogitation, Taurochole, Haima) bleiben unberührt — sie laufen nur, wenn eine Abwehr angefordert ist, also bei Gefahr.
 
@@ -528,7 +585,7 @@ Fall auf 0 ist Walking Dead, kein verschonter Treffer.
 **Die Gesundheitsschranke in Klasse 2 ist nicht schmückendes Beiwerk, sondern trägt die Klasse.**
 Ohne sie wäre jeder Tank dauerhaft in Klasse 2, denn er trägt seine Tankhaltung immer — und ein Tank
 bei 65 % stünde vor einem Schadensausteiler bei 30 % in Klasse 3. Das Kandidatenfeld fängt das nicht
-ab: `healRatio` filtert bei 0,70, beide sind darin. Die beiden Rollenschwellen behalten damit genau
+ab: `healRatio` filtert ab Werk bei 0,80 (`ActionConfig.AutoHealRatio`), beide sind darin. Die beiden Rollenschwellen behalten damit genau
 ihre Bedeutung und bekommen zusätzlich die Bedingung, die ihnen fehlte.
 
 **Gleichstandsregel in jeder Klasse: Heiler vor Tank vor Schadensausteiler** — die Triage der
@@ -669,7 +726,7 @@ Ausführungssperre es zulässt – an den Sperren der letzten halben Sekunde vor
 die Warteschlange des Spiels gegeben hat (A1036, unten „Hinter dem eingereihten GCD“) –, und der nächste GCD folgt nach
 ihrer Ausführungssperre. Was die Fähigkeit ist und auf wen sie geht, entscheiden wie bisher die Heilpfade des Jobs mit ihren
 eigenen Schwellen und Bedingungen – Benediktion etwa weiter erst unter „Minimum health threshold party member needs to be
-to use Benediction" und unter Bedrohung (oben, „Das Mittel richtet sich nach der Gefahr"); die Rangfolge stellt das
+to use Benediction" und als letzter Ausweg (oben, „Der letzte Ausweg“); die Rangfolge stellt das
 Mitglied in Klasse 1 an die Spitze. Geändert wird allein der Zeitpunkt, und nur für eine Fähigkeit, die ein Mitglied in
 Klasse 1 erreicht – als ihr Ziel oder unter den Getroffenen einer Flächenheilung. Wählt der Pfad etwas anderes, etwa
 Second Wind für einen Schadensausteiler bei 40 %, während der Tank in Klasse 1 steht, wartet es wie bisher auf ein
@@ -880,7 +937,8 @@ Beschwörer (Physick, mit „Healbot" oder bis Stufe 30), den Rotmagier (Vercure
 Weißmagier auch Lilien (Afflatus solatii). Die Abbruchregel schont sie: Eine Füllheilung wird nicht abgebrochen, wenn ihr
 Ziel während des Wirkens hochgeheilt wird (`CancelCastUpdater`, `HealingWhileDoingNothing`). Was denselben GCD sonst
 nimmt, läuft vorher und bleibt unberührt: die regulären Heilpfade mit Filter, die Wiederbelebung, HoT gegen DoT, die
-Pull-Pflege mit Regen auf den Tank (im allgemeinen GCD-Zweig). Eine Vorhersage von BossModReborn liest sie nicht.
+Pull-Pflege mit Regen auf den Tank (im allgemeinen GCD-Zweig). Eine Vorhersage von BossModReborn liest sie nicht. Ein
+Mitglied, das seinem HoT überlassen ist („Ohne Gefahr trägt der HoT“), heilt sie wie jedes unter ihrer Linie.
 
 **Der Defekt bis A477.** Sie schaltete den Bedarfsfilter (`AutoHealCheck`) nicht ein und heilte so Mitglieder über
 ihrer eigenen Linie. Am Prätorium (Stufe 50, sein Upload vom 01.11.2026, A476): Gaius wurde unanvisierbar, der Tank stand
