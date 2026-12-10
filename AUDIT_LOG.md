@@ -30626,6 +30626,28 @@ verhindert den zweiten.
   mit Upstreams Paketwechsel), cactbot 36b206c78 (Welt-Ids, kein Mitschnittformat), t3knical fa6047a (Downloadzahlen).
   XelsCombatAI nicht erreichbar. Umfang: 4 von 4 bewegten Quellen.
 
+### A1039 · Sein Hinweis: Der Schutz nach der Wiederbelebung endet mit dem ersten Angriff (10.12.2026)
+
+- *Seine Worte (Hinweis, 10.12.2026):* „Nach einem rezz ist man kurzfristig unverwundbar. Wenn man aber nicht auf einen
+  Health wartet und sofort wieder angreift, verschwindet diese mit dem gestarteten Angriff.“
+- *Am Artefakt geprüft:* Wirktext von Status 418 („Status ends upon execution of an action“, Konzept 11), 208 Fenster
+  seiner Mitschnitte vom 25.10. bis 03.11.2026 (A539). Fall 09.12., 11:45 im Mitschnitt: Annahme 08,828 mit Temporärer
+  Unverwundbarkeit 5 s und Schwäche; das Mitglied griff um 10,076 an (Schuppensprung), der Status fiel in derselben
+  Millisekunde; „Augen auf“ um 10,344 mit 102.055 gegen 37.827 LP, LP 0 um 11,325, Zeile 25 „killed by Panzerauge“. Die
+  Zeile 37 um 11,325 trägt die Folgenummer 0000464B von „Augen auf“: Der Treffer wurde erst dort angerechnet; die
+  Aktionen des Mitglieds um 10,879 liegen zwischen Treffer und Anrechnung und widerlegen den Tod durch ihn nicht.
+- *Im Code:* Die eigene Figur hält jede Aktion unter dem Schutz außer Heilung und Abwehr bei Gefahr (A539,
+  `MaySpendRaiseProtection`). Ein Wiederbelebter in der Gruppe gilt als ungeschützt (Status 418 nicht in
+  `NoNeedHealingStatus`) und steht unter der Linie in Klasse 1 – deshalb galt ihm die Benediktion um 09,247. Abweichung:
+  `DRK_Reborn.CanUseOnLowestBelow` lässt The Blackest Night und Oblation an jedem Wiederbelebten vorbei (Upstream
+  352f77f8f, 11.01.2026, ohne Grund); neu im TODO „Dunkelritter: kein Schild auf einen Wiederbelebten“.
+- *Eingetragen:* Konzept 11, „Nach der eigenen Wiederbelebung“ (Mechanik), Konzept 07, „Hinter dem eingereihten GCD“
+  (Absatz „Der Wiederbelebte gilt als ungeschützt“).
+- *Nicht geändert:* das Warten der eigenen Figur auch nach einer Heilung. Schaden nach erhaltener Heilung früher
+  freizugeben brächte ein bis zwei GCDs je eigener Wiederbelebung, einen Gewinn im Promillebereich gegen den Schutz vor
+  unangekündigten Treffern (7 von 208 Fenstern) – keine Abwägung, die ich gegen eine Sicherheitsentscheidung vorlege.
+- *Prüfgrad:* statisch (Code, Wirktext, Mitschnitt).
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

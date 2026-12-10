@@ -34,7 +34,12 @@ Keine offen.
 
 ## Offene Arbeit
 
-Keine offen.
+### Dunkelritter: kein Schild auf einen Wiederbelebten · N
+*Wirkung:* The Blackest Night und Oblation auf das schwächste Mitglied überspringen jeden Wiederbelebten unter
+Temporärer Unverwundbarkeit; greift er sofort an, endet der Schutz, und er steht bei rund 20 % ohne den Schild, der
+25 % seiner LP abfinge. *Ort:* `DRK_Reborn.CanUseOnLowestBelow` (Filter seit Upstream 352f77f8f, 11.01.2026, ohne
+Grund). *Nächster Schritt:* Loop: Wahl nach Gefahr wie bei Benediktion (A94) statt nach dem Status, gegen den Tank, der
+den Schild sonst bekäme. *Konzept:* 07, „Hinter dem eingereihten GCD“, Absatz „Der Wiederbelebte gilt als ungeschützt“.
 
 ## Technische Schuld
 

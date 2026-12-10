@@ -569,6 +569,14 @@ erst um 13,101, nach Regena (12,432); das Mitglied überlebte. Von 14 Zeilen „
 Tag folgte sie bei 13 binnen 0,3 s; die übrige (15:32:51) fiel in einen GCD, dessen Anfrage schon beim Server lag
 („request without an answer“) – das Spiel nahm dort nichts an, keine Sperre von RSR.
 
+*Der Wiederbelebte gilt als ungeschützt.* Temporäre Unverwundbarkeit (Status 418) endet mit seiner ersten Aktion
+(Wirktext; sein Hinweis vom 10.12.2026; in seinen Mitschnitten handelten 129 von 208 Wiederbelebten vor ihrem Ende,
+Konzept 11, „Nach der eigenen Wiederbelebung“). Sie steht deshalb nicht unter den Zuständen, die eine Heilung
+entbehrlich machen (`StatusHelper.NoNeedHealingStatus`), und ein Wiederbelebter unter der Linie steht in Klasse 1 –
+so am Fall oben: Er griff um 10,076 an und verlor den Schutz 0,27 s vor dem Treffer. Abweichend davon lässt der
+Dunkelritter Schild und Minderung auf das schwächste Mitglied an einem Wiederbelebten vorbei (TODO „Dunkelritter:
+kein Schild auf einen Wiederbelebten“).
+
 *Wie oft:* In jeder Kette harter Zauber gibt RSR den GCD ab dem Vorlauf ins Spiel, das ihn bis zum freien GCD hält. Rückt
 ein Mitglied erst danach in Klasse 1 – also in den letzten rund 0,5 s vor dem GCD –, traf jede Notfallfähigkeit bisher
 auf diese Sperren. Bei Benediktion heißt das: einen ganzen GCD später, nach einem Zauber von 1,5 bis 2 s.
