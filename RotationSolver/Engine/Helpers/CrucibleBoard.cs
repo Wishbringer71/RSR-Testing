@@ -635,8 +635,11 @@ internal static class CrucibleBoard
 			}
 
 			// A729: and at the team's rank, the run counted with the net loss.
-			byRank = LearnByRank(OtherConfiguration.CrucibleFightNetByRank, _fight, _teamRank, netPercent, true);
-			byRank |= LearnByRank(OtherConfiguration.CrucibleFightNetByRank, dipKey, _teamRank, dipPercent, false);
+			// A1050: a fight at its end is a whole reading.
+			byRank = LearnByRank(OtherConfiguration.CrucibleFightNetByRank, OtherConfiguration.CrucibleRankStore.Net, _fight,
+				_teamRank, netPercent, true, true);
+			byRank |= LearnByRank(OtherConfiguration.CrucibleFightNetByRank, OtherConfiguration.CrucibleRankStore.Net, dipKey,
+				_teamRank, dipPercent, false, true);
 		}
 
 		if (changed)
@@ -1716,6 +1719,12 @@ internal static class CrucibleBoard
 
 	private static readonly uint RankSlots = (uint)Enum.GetValues<RankSlot>().Length;
 
+	/// <summary>
+	/// A1050: whether a key of a store by rank holds a value, not the runs counted - the revision of the store (concept 13,
+	/// "Stufe 7") revises only the values.
+	/// </summary>
+	internal static bool IsRankValueKey(uint code) => code % RankSlots == (uint)RankSlot.Value;
+
 	// A729: the key of a value or of its runs at a rank in a store by rank; null where it leaves a uint.
 	private static uint? RankKey(uint key, int rank, RankSlot slot)
 	{
@@ -1757,28 +1766,26 @@ internal static class CrucibleBoard
 		return wide <= uint.MaxValue ? (uint)wide : null;
 	}
 
-	// A729: a value into its rank's heaviest, and a run counted there. The caller holds the store's gate.
-	private static bool LearnByRank(Dictionary<uint, int> store, uint key, int rank, int value, bool countRun)
+	// A729: a value at its rank, and a run counted there. A1050 (concept 13, "Stufe 7"): every reading goes into the store's
+	// revision, the lower one too - only it can refute a value of an earlier game version -, and the revision sets and saves
+	// the value; clean only for a whole value. Returns whether a run was counted, which the caller saves. The caller holds
+	// the store's gate.
+	private static bool LearnByRank(Dictionary<uint, int> store, OtherConfiguration.CrucibleRankStore which, uint key, int rank,
+		int value, bool countRun, bool clean)
 	{
 		if (rank <= 0 || RankKey(key, rank, RankSlot.Value) is not { } at || RankKey(key, rank, RankSlot.Runs) is not { } runs)
 		{
 			return false;
 		}
 
-		var changed = false;
-		if (!store.TryGetValue(at, out var known) || known < value)
+		OtherConfiguration.MeasureCrucibleByRank(which, at, value, clean);
+		if (!countRun)
 		{
-			store[at] = value;
-			changed = true;
+			return false;
 		}
 
-		if (countRun)
-		{
-			store[runs] = store.GetValueOrDefault(runs) + 1;
-			changed = true;
-		}
-
-		return changed;
+		store[runs] = store.GetValueOrDefault(runs) + 1;
+		return true;
 	}
 
 	// A729: the ranks to read for a team at <rank> - the measured ones at or below it, nearest first, until they count the
@@ -2780,12 +2787,14 @@ internal static class CrucibleBoard
 
 		if (_lossRun != _run)
 		{
+			CloseRunLosses();
 			_lossRun = _run;
 			_runFamiliarLoss = 0;
 
 			// A807: a run's first loss after its final fight ended (the familiar out leaving) still closes it.
 			_lossFinalOver = _finalOverRun == _run;
 			_runUseLosses.Clear();
+			_runUseMax.Clear();
 		}
 
 		_runFamiliarLoss += loss;
@@ -2814,6 +2823,11 @@ internal static class CrucibleBoard
 
 		var key = UseLossKey(battle);
 		var value = (int)Math.Min(int.MaxValue, loss);
+		if (!_runUseMax.TryGetValue(battle, out var runMax) || runMax < loss)
+		{
+			_runUseMax[battle] = loss;
+		}
+
 		bool heaviest;
 		bool byRank;
 		lock (OtherConfiguration.CrucibleFamiliarLossGate)
@@ -2824,9 +2838,10 @@ internal static class CrucibleBoard
 				OtherConfiguration.CrucibleFamiliarLoss[key] = value;
 			}
 
-			// A729: and at the team's rank, the run counted once per fight.
-			byRank = LearnByRank(OtherConfiguration.CrucibleFamiliarLossByRank, key, _teamRank, value,
-				_teamRank > 0 && _useRunCounted.Add(battle));
+			// A729: and at the team's rank, the run counted once per fight. A1050: a use is no whole reading - the fight's
+			// heaviest use is, once the run is over (CloseRunLosses).
+			byRank = LearnByRank(OtherConfiguration.CrucibleFamiliarLossByRank, OtherConfiguration.CrucibleRankStore.FamiliarLoss, key,
+				_teamRank, value, _teamRank > 0 && _useRunCounted.Add(battle), false);
 		}
 
 		if (byRank)
@@ -2898,12 +2913,17 @@ internal static class CrucibleBoard
 					changed = true;
 				}
 
-				byRank |= LearnByRank(OtherConfiguration.CrucibleFamiliarLossByRank, key, _teamRank, use, false);
+				byRank |= LearnByRank(OtherConfiguration.CrucibleFamiliarLossByRank, OtherConfiguration.CrucibleRankStore.FamiliarLoss,
+					key, _teamRank, use, false, false);
 			}
 
 			// A729: the run at the team's rank, counted once: the final fight's end closes it, a later use only adds to it.
-			byRank |= LearnByRank(OtherConfiguration.CrucibleFamiliarLossByRank, board, _teamRank, loss, _rankRunLearned != _run);
+			// A1050: so its values are whole only when the next run begins (CloseRunLosses); until then they rise unclean.
+			byRank |= LearnByRank(OtherConfiguration.CrucibleFamiliarLossByRank, OtherConfiguration.CrucibleRankStore.FamiliarLoss,
+				board, _teamRank, loss, _rankRunLearned != _run, false);
 			_rankRunLearned = _run;
+			_closingBoard = board;
+			_closingRank = _teamRank;
 		}
 
 		if (byRank)
@@ -2923,6 +2943,45 @@ internal static class CrucibleBoard
 
 	// A729: the run whose loss was last counted at its rank.
 	private static int _rankRunLearned = -1;
+
+	// A1050: the board and team rank of the run whose final fight closed its familiar loss; 0 when none waits to be closed.
+	private static uint _closingBoard;
+	private static int _closingRank;
+
+	// A1050: per fight of the run, its heaviest use.
+	private static readonly Dictionary<uint, uint> _runUseMax = [];
+
+	// A1050 (concept 13, "Stufe 7"): the run before is over - the next one reports its first loss -, so its values by rank are
+	// whole: the run's loss, its uses by size and each fight's heaviest use go in as clean readings, one each. A run its final
+	// fight did not close (left, or the familiar loss started in another run) has none.
+	private static void CloseRunLosses()
+	{
+		var board = _closingBoard;
+		_closingBoard = 0;
+		if (board == 0 || _closingRank <= 0 || _lossRun < 0 || _rankRunLearned != _lossRun || _runFamiliarLoss <= 0)
+		{
+			return;
+		}
+
+		var uses = new List<uint>(_runUseLosses);
+		uses.Sort((a, b) => b.CompareTo(a));
+		lock (OtherConfiguration.CrucibleFamiliarLossGate)
+		{
+			_ = LearnByRank(OtherConfiguration.CrucibleFamiliarLossByRank, OtherConfiguration.CrucibleRankStore.FamiliarLoss, board,
+				_closingRank, (int)Math.Min(int.MaxValue, _runFamiliarLoss), false, true);
+			for (var i = 0; i < uses.Count && i < FamiliarKeyStride - 1; i++)
+			{
+				_ = LearnByRank(OtherConfiguration.CrucibleFamiliarLossByRank, OtherConfiguration.CrucibleRankStore.FamiliarLoss,
+					(board * FamiliarKeyStride) + (uint)i + 1, _closingRank, (int)uses[i], false, true);
+			}
+
+			foreach (var (battle, heaviest) in _runUseMax)
+			{
+				_ = LearnByRank(OtherConfiguration.CrucibleFamiliarLossByRank, OtherConfiguration.CrucibleRankStore.FamiliarLoss,
+					UseLossKey(battle), _closingRank, (int)Math.Min(int.MaxValue, heaviest), false, true);
+			}
+		}
+	}
 
 	/// <summary>K7 team size (A698): the most HP the familiars lost together in one run on <paramref name="board"/>; null before one was measured.</summary>
 	internal static int? FamiliarLossOf(uint board)
@@ -3107,7 +3166,9 @@ internal static class CrucibleBoard
 			}
 
 			// A729: and at the team's rank, the run counted.
-			byRank = LearnByRank(OtherConfiguration.CrucibleFightLoadsByRank, _fight, _teamRank, percent, true);
+			// A1050: a fight at its end is a whole reading.
+			byRank = LearnByRank(OtherConfiguration.CrucibleFightLoadsByRank, OtherConfiguration.CrucibleRankStore.Load, _fight,
+				_teamRank, percent, true, true);
 		}
 
 		if (byRank)

@@ -45,7 +45,8 @@ public static partial class Watcher
 			+ $" | area series with a learned span {OtherConfiguration.AreaSeriesSpan.Count} ({OtherConfiguration.AreaSeriesSpanState})"
 			+ $" | area table revisions: {OtherConfiguration.AreaRevisionState}"
 			+ $" | tankbuster table revisions: {OtherConfiguration.TankbusterRevisionState}"
-			+ $" | series revisions: {OtherConfiguration.SeriesRevisionState}");
+			+ $" | series revisions: {OtherConfiguration.SeriesRevisionState}"
+			+ $" | crucible revisions: {OtherConfiguration.CrucibleRevisionState}");
 
 		ActionEffect.ActionEffectEvent += ActionFromEnemy;
 		ActionEffect.ActionEffectEvent += ActionFromSelf;

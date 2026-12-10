@@ -30988,6 +30988,35 @@ verhindert den zweiten.
 - *Prüfgrad:* statisch am Code, Compile, Prüfskript mit Selbsttest, Prüfrahmen; im Spiel nicht beobachtet. Keine
   Prüfrunde gesehen.
 
+### A1050 · Crucible-Werte je Rangstufe über Spielversionen (10.12.2026)
+- *Anlass:* TODO „Crucible-Höchstwerte über Spielversionen“ aus A1049, im selben Auftrag.
+- *Befund im Loop:* Der Plan aus A1049 (Zahl der Läufe in eigene Dateien, dann Revision für alle sechs Speicher) hätte
+  auch den Höchstwert über alle Läufe gesenkt. Der ist der Rückfall für einen Kader ohne gemessene Stufe; Läufe eines
+  starken Kaders hätten ihn für einen schwachen gesenkt (Messwert hängt am Kader, den RSR selbst wählt). Zweiter Befund:
+  Die Werte je Lauf (Verlust der Begleiter, Einsätze der Größe nach) stehen erst fest, wenn der letzte Begleiter das
+  Brett verließ, und der schwerste Einsatz je Kampf ist als Einzeleinsatz keine vergleichbare Messung – ein kurzer
+  Einsatz widerlegte sonst den schweren.
+- *Umsetzung:* Konzept 13, „Stufe 7“; Konzept 21, „Gelernte Werte und der Rang der Begleiter“. `RevisedStore` nimmt
+  einen Schlüsselfilter: Nur die Werte haben Schichten, die Laufzähler gehen aus der alten Datei unverändert in die
+  Tabelle. Drei Revisionen (`CrucibleFightLoadsByRank`, `CrucibleFightNetByRank`, `CrucibleFamiliarLossByRank`).
+  `LearnByRank` gibt jede Messung in die Revision, auch die niedrigere (bis dahin schrieb es nur höhere). Last,
+  Nettoverlust und Senke sauber am Kampfende; ein Einsatz und die Werte je Lauf unsauber beim Einsatz und sauber, sobald
+  der nächste Lauf seinen ersten Verlust meldet (`CloseRunLosses`), der schwerste Einsatz je Kampf als eine Messung je
+  Lauf. Höchstwerte über alle Läufe unverändert nur steigend. Kopfzeile des `DefenseTrace.log`: „crucible revisions: …“.
+- *Preis:* Werte aus der Datei vor den Revisionen tragen keine Spielversion; drei gleichbleibend niedrigere Läufe
+  derselben Stufe senken einen davon schon in dieser Version (Regel 7, gleichbleibender Abfall). Ein Kampf, den ein
+  Patch ganz harmlos machte (0 %), widerlegt nicht; der letzte Lauf einer Sitzung schließt seine Werte je Lauf nicht
+  sauber. Alles in Konzept 13.
+- *Prüfmittel:* `check_learned_writes.py` hält fünfzehn weitere Teile der Verdrahtung (Selbsttest für acht davon, am Stand vor
+  A1050 meldet es alle fünfzehn) und sperrt Schreiben der Rangtabellen außerhalb des Speichers. Testprogramm der
+  Revisionen: Fall „passthrough“ auf der Deklaration des Plugins, zwei neue Defekte; Selbsttest: alle 29 erkannt.
+- *Vorhersage:* `crucible-revisions-head` (maschinenlesbar): Die Kopfzeile jeder Sitzung trägt „crucible revisions:
+  loads game …“ mit lesbarer Spielversion. Nach dem ersten Lauf liegen `CrucibleFightLoadsByRank.rev.json` und die
+  beiden anderen `.rev.json` neben ihren Dateien, und die Laufzähler (ungerade Schlüssel) stehen weiter in den alten
+  Dateien und in keiner `.rev.json`; steht ein ungerader Schlüssel in einer `.rev.json`, wirkt der Filter nicht.
+- *Prüfgrad:* statisch am Code, Compile, Prüfskript mit Selbsttest, Testprogramm mit Mutanten; im Spiel nicht
+  beobachtet. Keine Prüfrunde gesehen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

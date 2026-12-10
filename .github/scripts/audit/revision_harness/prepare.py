@@ -57,6 +57,9 @@ MUTANTS = [
      'before = against < 0 ? layer : against == 0 ? Join(before, layer) : before;'),
     ('if (game != null && game != running.Game)', 'if (game != running.Game)'),
     ('return Ticks > 0 ? (Ticks, TickAmount, TickGame)', 'return PreviousTicks == 0 ? (Ticks, TickAmount, TickGame)'),
+    # Keys a revision does not revise (A1050): a run count taken over as a value, or dropped from the table on load.
+    ('if (revised != null && !revised(id))\n\t\t\t\t\t{\n\t\t\t\t\t\tcontinue;', 'if (false)\n\t\t\t\t\t{\n\t\t\t\t\t\tcontinue;'),
+    ('\t\t\t\t\t\tif (!revised(id))\n\t\t\t\t\t\t{\n\t\t\t\t\t\t\tshown[id] = value;', '\t\t\t\t\t\tif (false)\n\t\t\t\t\t\t{\n\t\t\t\t\t\t\tshown[id] = value;'),
     # The hits after a tankbuster marker (MeasureMarkerHit, A1047): a later reading in the version that confirmed the delay
     # counted for a refutation; readings that scatter refute; a confirming reading keeps the gathered later ones; the
     # longest of them becomes the delay; a refutation after one reading.

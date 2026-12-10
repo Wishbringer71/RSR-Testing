@@ -953,6 +953,21 @@ internal sealed partial class OtherConfiguration
 	private static readonly RevisedStore<float> AreaSeriesSpanRevision = new(nameof(AreaSeriesSpan), 1, Math.Max,
 		span => float.IsFinite(span) && span > 0f, span => span, () => AreaSeriesSpan, null, "area series span");
 
+	// Stage 7 (concept 13, A1050): the Crucible's values by rank revise over game versions - at one rank the team is as
+	// strong, so a new version, not the team, tells the readings apart. The runs counted beside them pass through; the
+	// heaviest over all runs, the fallback for a team without a measured rank, only rises.
+	private static readonly RevisedStore<int> CrucibleFightLoadsRankRevision = new(nameof(CrucibleFightLoadsByRank), 1, Math.Max,
+		value => value >= 0, value => value > 0 ? value : null, () => CrucibleFightLoadsByRank, CrucibleFightLoadsGate,
+		"crucible load by rank", Engine.Helpers.CrucibleBoard.IsRankValueKey);
+
+	private static readonly RevisedStore<int> CrucibleFightNetRankRevision = new(nameof(CrucibleFightNetByRank), 1, Math.Max,
+		value => value >= 0, value => value > 0 ? value : null, () => CrucibleFightNetByRank, CrucibleFightNetGate,
+		"crucible net loss by rank", Engine.Helpers.CrucibleBoard.IsRankValueKey);
+
+	private static readonly RevisedStore<int> CrucibleFamiliarLossRankRevision = new(nameof(CrucibleFamiliarLossByRank), 1, Math.Max,
+		value => value >= 0, value => value > 0 ? value : null, () => CrucibleFamiliarLossByRank, CrucibleFamiliarLossGate,
+		"crucible familiar loss by rank", Engine.Helpers.CrucibleBoard.IsRankValueKey);
+
 	/// <summary>
 	/// Every stored list this plugin keeps, in one place: <see cref="InitAsync"/> loads exactly these,
 	/// <see cref="Save()"/> and <see cref="SaveList"/> write exactly these.
@@ -1030,13 +1045,16 @@ internal sealed partial class OtherConfiguration
 			Math.Max, state => CrucibleFightNetStoreState = state, "Crucible fight(s) with a measured net loss and dip"),
 		new LearnedFile<int>(nameof(CrucibleFightLoadsByRank), () => CopyUnder(CrucibleFightLoadsGate, CrucibleFightLoadsByRank),
 			v => { lock (CrucibleFightLoadsGate) { CrucibleFightLoadsByRank = v; } },
-			Math.Max, state => CrucibleByRankStoreState[nameof(CrucibleFightLoadsByRank)] = state, "Crucible load value(s) by rank"),
+			Math.Max, state => CrucibleByRankStoreState[nameof(CrucibleFightLoadsByRank)] = state, "Crucible load value(s) by rank",
+			revision: CrucibleFightLoadsRankRevision),
 		new LearnedFile<int>(nameof(CrucibleFightNetByRank), () => CopyUnder(CrucibleFightNetGate, CrucibleFightNetByRank),
 			v => { lock (CrucibleFightNetGate) { CrucibleFightNetByRank = v; } },
-			Math.Max, state => CrucibleByRankStoreState[nameof(CrucibleFightNetByRank)] = state, "Crucible net loss value(s) by rank"),
+			Math.Max, state => CrucibleByRankStoreState[nameof(CrucibleFightNetByRank)] = state, "Crucible net loss value(s) by rank",
+			revision: CrucibleFightNetRankRevision),
 		new LearnedFile<int>(nameof(CrucibleFamiliarLossByRank), () => CopyUnder(CrucibleFamiliarLossGate, CrucibleFamiliarLossByRank),
 			v => { lock (CrucibleFamiliarLossGate) { CrucibleFamiliarLossByRank = v; } },
-			Math.Max, state => CrucibleByRankStoreState[nameof(CrucibleFamiliarLossByRank)] = state, "Crucible familiar loss value(s) by rank"),
+			Math.Max, state => CrucibleByRankStoreState[nameof(CrucibleFamiliarLossByRank)] = state, "Crucible familiar loss value(s) by rank",
+			revision: CrucibleFamiliarLossRankRevision),
 		new LearnedFile<int>(nameof(CrucibleFamiliarHitsByRank), () => CopyUnder(CrucibleFamiliarHitsGate, CrucibleFamiliarHitsByRank),
 			v => { lock (CrucibleFamiliarHitsGate) { CrucibleFamiliarHitsByRank = v; } },
 			Math.Max, state => CrucibleByRankStoreState[nameof(CrucibleFamiliarHitsByRank)] = state, "Crucible familiar hit value(s) by rank"),

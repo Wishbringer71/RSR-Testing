@@ -20,6 +20,11 @@ reader skips a refuted mark, every landing with a mark is a sighting with it, a 
 reached the place of every learned mark (a status on a member only where the hit did damage), and the sightings load with
 a backup. Without any of it the refutation never comes, or comes from landings that could not have shown the mark.
 
+Stage 7 also gives the Crucible's values by rank (A1050) their revisions: each declared with the key filter that passes the
+run counts through, loaded through it; every reading goes into it (the lower one too, or nothing could refute), a fight's
+load, net loss and dip clean at its end, a use unclean, and a run's familiar losses clean only once the next run begins
+(CloseRunLosses) - a partial run sent as clean would refute a heavier one.
+
 What counts as a write, in every C# file of the repository outside .github/, bin/ and obj/ except the two files of the
 store (OtherConfiguration.cs, whose load sets the field, and OtherConfiguration.Revision.cs, the store): an indexer
 assignment, an assignment to the field, and Add, TryAdd, Remove, Clear or TryRemove on it. Reading it - TryGetValue,
@@ -36,15 +41,20 @@ from pathlib import Path
 
 SKIPPED = ('.github', 'bin', 'obj')
 TABLES = ('HostileCastingAreaPotential', 'TankbusterPotential', 'AimedHitPotential', 'HitSeriesOnPlayer',
-          'HitSeriesGapOnPlayer', 'AreaSeriesSpan', 'TankbusterMarkerHits')
+          'HitSeriesGapOnPlayer', 'AreaSeriesSpan', 'TankbusterMarkerHits', 'CrucibleFightLoadsByRank',
+          'CrucibleFightNetByRank', 'CrucibleFamiliarLossByRank')
 HIT_SERIES = Path('RotationSolver/Engine/Helpers/HitSeries.cs')
 AREA_SERIES = Path('RotationSolver/Engine/Watcher.AreaDamage.cs')
 STORE = Path('RotationSolver/Configuration/OtherConfiguration.cs')
 HARMFUL = Path('RotationSolver/Engine/Helpers/HarmfulCasts.cs')
 UNIVERSAL = Path('RotationSolver/Engine/Watcher.Universal.cs')
+BOARD = Path('RotationSolver/Engine/Helpers/CrucibleBoard.cs')
 # (table, revision): each of the three stores of stage 6 has its revision and loads its layers through it.
 SERIES_STORES = (('HitSeriesOnPlayer', 'HitSeriesRevision'), ('HitSeriesGapOnPlayer', 'HitSeriesGapRevision'),
-                 ('AreaSeriesSpan', 'AreaSeriesSpanRevision'))
+                 ('AreaSeriesSpan', 'AreaSeriesSpanRevision'), ('CrucibleFightLoadsByRank', 'CrucibleFightLoadsRankRevision'),
+                 ('CrucibleFightNetByRank', 'CrucibleFightNetRankRevision'),
+                 ('CrucibleFamiliarLossByRank', 'CrucibleFamiliarLossRankRevision'))
+RANK_STORES = SERIES_STORES[3:]
 # (file, what, pattern): the whole series clean at its end, the rise unclean.
 SERIES_MEASURES = (
     (HIT_SERIES, 'the whole hit series measured clean at its end', re.compile(
@@ -79,6 +89,22 @@ SERIES_MEASURES = (
     (STORE, 'the sightings of harmful casts loaded whole and with a backup', re.compile(
         r'nameof\(HarmfulCastSightings\)(?:(?!new\s+LocalFile).)*?SightingRules\.Whole\(v\)'
         r'(?:(?!new\s+LocalFile).)*?backup:\s*true', re.S)),
+) + tuple((STORE, f'the run counts of {table} passed through its revision', re.compile(
+    rf'RevisedStore<int>\s+{revision}\s*=\s*new\(\s*nameof\({table}\)[^;]*?CrucibleBoard\.IsRankValueKey\);', re.S))
+    for table, revision in RANK_STORES) + (
+    (BOARD, 'every reading at a rank into its revision', re.compile(
+        r'bool\s+LearnByRank\([^)]*\)\s*\{\s*if\s*\(rank\s*<=\s*0.*?return\s+false;\s*\}\s*'
+        r'OtherConfiguration\.MeasureCrucibleByRank\(which,\s*at,\s*value,\s*clean\);', re.S)),
+    (BOARD, 'the load at the end of a fight clean', re.compile(
+        r'CrucibleRankStore\.Load,\s*_fight,\s*_teamRank,\s*percent,\s*true,\s*true\)')),
+    (BOARD, 'the net loss at the end of a fight clean', re.compile(
+        r'CrucibleRankStore\.Net,\s*_fight,\s*_teamRank,\s*netPercent,\s*true,\s*true\)')),
+    (BOARD, 'a use unclean', re.compile(
+        r'CrucibleRankStore\.FamiliarLoss,\s*key,\s*_teamRank,\s*value,[^;]*,\s*false\);')),
+    (BOARD, 'the run before closed when the next reports its first loss', re.compile(
+        r'if\s*\(_lossRun\s*!=\s*_run\)\s*\{\s*CloseRunLosses\(\);')),
+    (BOARD, "each fight's heaviest use clean once its run is over", re.compile(
+        r'UseLossKey\(battle\),\s*_closingRank,[^;]*,\s*false,\s*true\);')),
 )
 ALLOWED = {
     Path('RotationSolver/Configuration/OtherConfiguration.cs'),
@@ -164,7 +190,49 @@ def self_test():
                 revision: HitSeriesGapRevision),
             new LocalFile<Dictionary<uint, Sighting>>(nameof(HarmfulCastSightings), CopyHarmfulCastSightings,
                 v => { lock (HarmfulCastsGate) { HarmfulCastSightings = SightingRules.Whole(v); } }, backup: true),
-            new LocalFile<Dictionary<uint, int>>(nameof(SleepResistantKinds), CopySleepResistantKinds, v => { }, backup: true),''',
+            new LocalFile<Dictionary<uint, int>>(nameof(SleepResistantKinds), CopySleepResistantKinds, v => { }, backup: true),
+            private static readonly RevisedStore<int> CrucibleFightLoadsRankRevision = new(nameof(CrucibleFightLoadsByRank), 1, Math.Max,
+                value => value >= 0, value => value > 0 ? value : null, () => CrucibleFightLoadsByRank, CrucibleFightLoadsGate,
+                "crucible load by rank", Engine.Helpers.CrucibleBoard.IsRankValueKey);
+            private static readonly RevisedStore<int> CrucibleFightNetRankRevision = new(nameof(CrucibleFightNetByRank), 1, Math.Max,
+                value => value >= 0, value => value > 0 ? value : null, () => CrucibleFightNetByRank, CrucibleFightNetGate,
+                "crucible net loss by rank", Engine.Helpers.CrucibleBoard.IsRankValueKey);
+            private static readonly RevisedStore<int> CrucibleFamiliarLossRankRevision = new(nameof(CrucibleFamiliarLossByRank), 1, Math.Max,
+                value => value >= 0, value => value > 0 ? value : null, () => CrucibleFamiliarLossByRank, CrucibleFamiliarLossGate,
+                "crucible familiar loss by rank", Engine.Helpers.CrucibleBoard.IsRankValueKey);
+            new LearnedFile<int>(nameof(CrucibleFightLoadsByRank), () => CopyUnder(CrucibleFightLoadsGate, CrucibleFightLoadsByRank),
+                Math.Max, state => CrucibleByRankStoreState[nameof(CrucibleFightLoadsByRank)] = state, "Crucible load value(s) by rank",
+                revision: CrucibleFightLoadsRankRevision),
+            new LearnedFile<int>(nameof(CrucibleFightNetByRank), () => CopyUnder(CrucibleFightNetGate, CrucibleFightNetByRank),
+                Math.Max, state => CrucibleByRankStoreState[nameof(CrucibleFightNetByRank)] = state, "Crucible net loss value(s) by rank",
+                revision: CrucibleFightNetRankRevision),
+            new LearnedFile<int>(nameof(CrucibleFamiliarLossByRank), () => CopyUnder(CrucibleFamiliarLossGate, CrucibleFamiliarLossByRank),
+                Math.Max, state => CrucibleByRankStoreState[nameof(CrucibleFamiliarLossByRank)] = state, "Crucible familiar loss value(s) by rank",
+                revision: CrucibleFamiliarLossRankRevision),''',
+        BOARD: '''
+            private static bool LearnByRank(Dictionary<uint, int> store, OtherConfiguration.CrucibleRankStore which, uint key, int rank,
+                int value, bool countRun, bool clean)
+            {
+                if (rank <= 0 || RankKey(key, rank, RankSlot.Value) is not { } at || RankKey(key, rank, RankSlot.Runs) is not { } runs)
+                {
+                    return false;
+                }
+
+                OtherConfiguration.MeasureCrucibleByRank(which, at, value, clean);
+            }
+            byRank = LearnByRank(OtherConfiguration.CrucibleFightNetByRank, OtherConfiguration.CrucibleRankStore.Net, _fight,
+                _teamRank, netPercent, true, true);
+            byRank = LearnByRank(OtherConfiguration.CrucibleFightLoadsByRank, OtherConfiguration.CrucibleRankStore.Load, _fight,
+                _teamRank, percent, true, true);
+            byRank = LearnByRank(OtherConfiguration.CrucibleFamiliarLossByRank, OtherConfiguration.CrucibleRankStore.FamiliarLoss, key,
+                _teamRank, value, _teamRank > 0 && _useRunCounted.Add(battle), false);
+            if (_lossRun != _run)
+            {
+                CloseRunLosses();
+                _lossRun = _run;
+            }
+                _ = LearnByRank(OtherConfiguration.CrucibleFamiliarLossByRank, OtherConfiguration.CrucibleRankStore.FamiliarLoss,
+                    UseLossKey(battle), _closingRank, (int)Math.Min(int.MaxValue, heaviest), false, true);''',
         HARMFUL: '''
             return OtherConfiguration.HarmfulEnemyCasts.TryGetValue(actionId, out var marks)
                 && !SightingRules.IsRefuted(OtherConfiguration.HarmfulCastSightings, actionId)
@@ -205,6 +273,20 @@ def self_test():
          'the sightings of harmful casts loaded whole and with a backup'),
         (STORE, '} }, backup: true),\n            new LocalFile<Dictionary<uint, int>>', '} }),\n            new LocalFile<Dictionary<uint, int>>',
          'the sightings of harmful casts loaded whole and with a backup'),
+        (STORE, '"crucible net loss by rank", Engine.Helpers.CrucibleBoard.IsRankValueKey);', '"crucible net loss by rank");',
+         'the run counts of CrucibleFightNetByRank passed through its revision'),
+        (STORE, 'revision: CrucibleFamiliarLossRankRevision),', '),',
+         'the learned file of CrucibleFamiliarLossByRank loaded through its revision'),
+        (BOARD, '                OtherConfiguration.MeasureCrucibleByRank(which, at, value, clean);',
+         '                if (!store.TryGetValue(at, out var known) || known < value) { store[at] = value; }',
+         'every reading at a rank into its revision'),
+        (BOARD, '_teamRank, percent, true, true);', '_teamRank, percent, true, false);', 'the load at the end of a fight clean'),
+        (BOARD, '_teamRank, netPercent, true, true);', '_teamRank, netPercent, true, false);',
+         'the net loss at the end of a fight clean'),
+        (BOARD, '_useRunCounted.Add(battle), false);', '_useRunCounted.Add(battle), true);', 'a use unclean'),
+        (BOARD, '                CloseRunLosses();\n', '', 'the run before closed when the next reports its first loss'),
+        (BOARD, '(int)Math.Min(int.MaxValue, heaviest), false, true);', '(int)Math.Min(int.MaxValue, heaviest), false, false);',
+         "each fight's heaviest use clean once its run is over"),
     )
     for path, old, new, what in broken_cases:
         broken = dict(good)
@@ -225,7 +307,7 @@ def main():
         for number, line in writes_in(path.read_text(encoding='utf-8-sig')):
             problems.append(f'{path}:{number}: {line}')
     series = series_problems({path: path.read_text(encoding='utf-8-sig')
-                              for path in (HIT_SERIES, AREA_SERIES, STORE, HARMFUL, UNIVERSAL)})
+                              for path in (HIT_SERIES, AREA_SERIES, STORE, HARMFUL, UNIVERSAL, BOARD)})
     if series:
         print('The learned stores no longer revise as concept 13 says ("Stufe 6", "Stufe 7"):')
         for problem in series:

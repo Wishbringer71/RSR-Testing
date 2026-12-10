@@ -271,11 +271,13 @@ internal partial class OtherConfiguration
 	/// before - an older RSR finds everything in it, and it is the second store when the new file and its backup fail.
 	/// Every way in which this could lose a reading - a version change, the merge with the file, the old file taken over
 	/// again, the backup, an unreadable version - is played through in learned_store_model.py, and against this code in
-	/// revision_harness/run.sh, refutations included.
+	/// revision_harness/run.sh, refutations included. With <paramref name="revised"/>, only the keys it accepts have layers;
+	/// the others pass from the old file to the table as they are - the run counts beside the values in the Crucible's stores
+	/// by rank (concept 13, "Stufe 7", A1050), written by their own code.
 	/// </remarks>
 	private sealed class RevisedStore<TValue>(string name, int method, Func<TValue, TValue, TValue> higher,
 		Func<TValue, bool> valid, Func<TValue, float?> cleanFigure, Func<Dictionary<uint, TValue>> table, object? gate,
-		string noun)
+		string noun, Func<uint, bool>? revised = null)
 		where TValue : notnull
 	{
 		// The table's own lock where its readers take one, so the readers never see an entry half set.
@@ -336,6 +338,11 @@ internal partial class OtherConfiguration
 				var setAside = 0;
 				foreach (var (id, value) in old)
 				{
+					if (revised != null && !revised(id))
+					{
+						continue;
+					}
+
 					switch (TakeOver(entries, id, value))
 					{
 						case TakenOver.Value:
@@ -379,6 +386,17 @@ internal partial class OtherConfiguration
 					if (TryShow(entry, out var value))
 					{
 						shown[id] = value;
+					}
+				}
+
+				if (revised != null)
+				{
+					foreach (var (id, value) in old)
+					{
+						if (!revised(id))
+						{
+							shown[id] = value;
+						}
 					}
 				}
 

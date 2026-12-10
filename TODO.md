@@ -32,13 +32,6 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 ## Offene Arbeit
 
-### Crucible-Höchstwerte über Spielversionen · N
-*Wirkung:* Nach einem Patch, der Gegner im Crucible schwächt, plant RSR weiter mit den alten Höchstwerten: mehr Heilung
-vor einem Kampf, mehr Begleiter im Kader als nötig – Zeit und Taler, kein Schutz weniger. *Ort:* `CrucibleFightLoads`,
-`CrucibleFightNet`, `CrucibleFamiliarLoss` und ihre `…ByRank` (`OtherConfiguration.Crucible.cs`). *Nächster Schritt:*
-die Zahl der Läufe aus den Rangwörterbüchern in eine eigene Datei, dann je Wert eine Revision wie in Stufe 6, jeder Kampf
-eine saubere Messung an seinem Ende. *Konzept:* 13, „Stufe 7“; 21.
-
 ## Technische Schuld
 
 Ohne Wirkung im Kampf oder bewusst eingegangen; je Kosten und Auflösungsbedingung.

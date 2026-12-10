@@ -61,5 +61,12 @@
   "kind": "present",
   "situation": " \\| commit [0-9a-f]+",
   "match": "series revisions: hits game (?!NOT READABLE)[^,]+, method 1: [0-9]+ measured in it .+; gaps game .+; area spans game .+"
+ },
+ {
+  "id": "crucible-revisions-head",
+  "archive": "A1050",
+  "kind": "present",
+  "situation": " \\| commit [0-9a-f]+",
+  "match": "crucible revisions: loads game (?!NOT READABLE)[^,]+, method 1: [0-9]+ measured in it .+; net losses game .+; familiar losses game .+"
  }
 ]

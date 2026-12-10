@@ -1011,6 +1011,10 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
     wie für das Senken einer Schicht, Konzept 13, Regel 5). Zählen sie weniger, gilt der Höchstwert über alle Läufe wie
     bisher. Der Schaden je Potenz liest die Summen der nächsten gemessenen Stufe auf oder unter dem Rang des Begleiters,
     sonst die über alle Ränge. Ist die Stufe nicht lesbar, gilt der Höchstwert über alle Läufe.
+  - *Über Spielversionen* (Konzept 13, „Stufe 7“, A1050): Die Werte je Stufe (außer dem Schaden je Potenz, einer Summe)
+    folgen der Revision der gelernten Tabellen: Nach einem Patch gilt der alte Wert, bis die Läufe der neuen Version auf
+    derselben Stufe ihn bestätigen oder widerlegen; ein schwererer Lauf hebt sofort. Der Höchstwert über alle Läufe bleibt
+    nur steigend, weil er der Rückfall für einen Kader ohne gemessene Stufe ist.
   - *Warum:* Stärke kommt im Crucible aus dem Rang. `XBMPetParamGrow` führt die Werte je Begleiter und Rang (Zeile 2:
     Stärke 50 auf Rang 1, 130 auf Rang 5; xivapi/ffxiv-datamining 52a72b3), und das Spiel gleicht nur nach unten an:
     Wer über dem Synchronrang steht, kämpft mit dessen Werten, wer darunter steht, mit seinen eigenen. Stärkere Begleiter

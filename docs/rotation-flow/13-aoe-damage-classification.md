@@ -3126,10 +3126,41 @@ die Einstellungen sind keine gelernten Listen):
   - *Warum die Regel hier trägt:* Der Status einer Aktion kommt mit jeder Landung, die ihr Ziel mit Schaden trifft; zwei
     solche ohne ihn, nie eine mit, sind ein Befund, kein Zufall. Ein Fehlurteil kostet einen Status, den ein Stopp
     verhindert hätte, bis zur nächsten Landung mit ihm, die die Widerlegung aufhebt.
-- *Höchstwerte je Kampf im Crucible:* die Revision der Stufen 1 bis 3 wie in Stufe 6; jeder Kampf ist eine saubere
-  Messung an seinem Ende. Noch nicht gebaut: Die Rangdateien halten Höchstwert und Zahl der Läufe in einem Wörterbuch,
-  und eine Revision über das ganze Wörterbuch nähme die Zahl der Läufe als Höchstwert. Nächster Schritt im TODO
-  „Crucible-Höchstwerte über Spielversionen“: die Zahl der Läufe in eine eigene Datei, dann je Wert die Revision.
+- *Höchstwerte im Crucible* (Last, Nettoverlust und Senke, Verlust der Begleiter; Konzept 21, „Gelernte Werte und der
+  Rang der Begleiter“): die Revision der Stufen 1 bis 3 für die Werte **je Rangstufe** (`…ByRank`); der Höchstwert über
+  alle Läufe bleibt nur steigend.
+  - *Warum nur je Rangstufe:* Eine Messung widerlegt einen Wert nur unter gleichen Bedingungen. Im Crucible hängt die Last
+    am Kader, und den wählt RSR selbst (Teamgröße, Hornwahl): Läufe mit starken Begleitern messen weniger. Der Höchstwert
+    über alle Läufe ist der Rückfall für einen Kader ohne gemessene Stufe – er hält den schwächsten Kader, mit dem das Brett
+    je lief. Senkten ihn die Läufe eines starken Kaders, läse ein schwacher (Nachzügler zum Leveln, K7) die Last des
+    starken, und Rast oder Begleiter fehlten. Je Rangstufe ist der Kader gleich stark; dort trennt eine neue Spielversion
+    die Messungen, nicht der Kader.
+  - *Was eine Messung ist:* je Kampfende eine saubere – Last, Nettoverlust und Senke. Die Werte je Lauf – Verlust der
+    Begleiter im Lauf, die Einsätze der Größe nach, der schwerste Einsatz je Kampf – stehen erst fest, wenn der letzte
+    Begleiter das Brett verließ, und das kann nach dem Endkampf sein. Sie gehen beim Einsatz als unsaubere ein (heben
+    sofort, zählen für keine Widerlegung) und als saubere, sobald der nächste Lauf seinen ersten Verlust meldet. Der
+    schwerste Einsatz je Kampf ist dabei *eine* Messung je Lauf und Kampf, nicht jeder Einsatz: Ein kurzer Einsatz – ein Begleiter,
+    der nur einen Teil des Kampfs draußen war – kostet wenig, und drei kurze widerlegten sonst den schweren Einsatz, den
+    K11 einplanen muss. Bis A1050 schrieben die Rangdateien nur höhere Werte; seitdem geht jede Messung in die Revision, auch die
+    niedrigere, denn nur sie kann widerlegen.
+  - *Die Zahl der Läufe* je Stufe steht im selben Wörterbuch wie der Wert; die Revision liest nur die Schlüssel der Werte,
+    die Zählung geht unverändert durch und zählt über Spielversionen weiter: Ob genug Läufe auf einer Stufe stehen, sagt,
+    ob ihr Wert eine Streuung zeigt, nicht ob er aus dieser Version stammt.
+  - *Optionen:* (0) Nullvariante, nur steigend: Nach einem Patch, der das Brett leichter macht, rastet und kauft RSR
+    weiter für die alte Last, und die Teamgröße bleibt groß – Punkte (In Unterzahl 1.250 bis 4.250, Sparsamkeit 750) und
+    Zeit, kein Schutz weniger. (1) Revision für alle sechs Speicher, die Zahl der Läufe in eigene Dateien: senkt auch den
+    Rückfall über alle Läufe – Gefahr oben. (2) Gewählt. (3) Alle Werte bei neuer Version verwerfen: Jeder Lauf nach einem
+    Patch begänne ohne Messung, auf der sicheren Seite mit voller Größe und jeder Rast – Konzept 21 schließt das Verfallen
+    lassen aus.
+  - *SWOT von (2):* Stärke: Ein Patch, der ein Brett entschärft, gibt nach Läufen je Stufe Punkte zurück; ein Patch, der
+    es verschärft, hebt sofort (eine Messung, Regel 4). Schwäche: Der Rückfall über alle Läufe bleibt hoch; er gilt nur,
+    wo je Stufe weniger als zwei Läufe stehen. Chance: Die Stufen tragen die Werte ohnehin, sobald gemessen. Bedrohung:
+    Die Werte aus der Datei vor den Revisionen haben keine Spielversion und gelten nach Regel 7 als altes Verfahren – drei
+    gleichbleibend niedrigere Läufe derselben Stufe (Spanne höchstens Toleranz) senken einen davon schon in dieser
+    Version. Das ist die Absicht der Rangstufen (ein schwerer Lauf eines schwächeren Kaders derselben Stufe, Konzept 21,
+    Gegenthese 2) und der Preis: Ein seltener schwerer Lauf, der in drei ruhigen nicht vorkommt, fehlt dann der Planung
+    bis zum nächsten seiner Art, der sofort hebt. Wie oft Crucible-Läufe so gleichmäßig sind, ist [Schätzung: selten,
+    weil Kader und Felder wechseln].
 - *Summen, Häufigkeiten und Überschriebenes:* ohne Spielversion. Eine Summe widerspricht sich selbst: Jede Messung der
   neuen Version verschiebt sie, nach so vielen Messungen wie vorher zählt die neue Version zur Hälfte. Preis: Nach einem
   Patch, der den Schaden eines Begleiters oder die Beute ändert, liegt der Wert eine Weile zwischen alt und neu.
@@ -3143,7 +3174,11 @@ die Einstellungen sind keine gelernten Listen):
 widerlegte Aktion, jede Landung mit Merkmal ist eine Sichtung mit, eine ohne zählt nur, wo sie den Ort jedes gelernten
 Merkmals erreichte (ein Mitglied nur mit Schaden), und die Sichtungen laden ganz und mit Sicherung; Selbsttest gegen
 jeden dieser Teile, am Stand vor A1049 fehlen alle sechs. Die Regel selbst (`SightingRules`) prüft das Testprogramm der
-Revisionen (Fall „PENALTY“). `check_learned_display.py`: Reiter „Harmful casts“ mit Zustand und Sichtungen.
+Revisionen (Fall „PENALTY“). `check_learned_display.py`: Reiter „Harmful casts“ mit Zustand und Sichtungen. Für die
+Crucible-Werte je Rangstufe hält es: jede Revision mit dem Schlüsselfilter, der die Laufzähler durchreicht, und über sie
+geladen; jede Messung in die Revision, auch die niedrigere; Last, Nettoverlust und Senke sauber am Kampfende, ein Einsatz
+unsauber, die Werte je Lauf sauber erst beim nächsten Lauf. Das Testprogramm der Revisionen prüft das Durchreichen
+(Fall „passthrough“, zwei eingesetzte Defekte im Selbsttest).
 
 **Falsifikation.** *Kein Defekt:* Konzept 08 sagte, ein veralteter schädlicher Cast koste „höchstens einen Versuch“;
 das stimmt nur, wenn der Schlaf das Wirken nicht stoppt – stoppt er es, kehrt der Versuch bei jedem Cast wieder.
@@ -3154,7 +3189,12 @@ eine Landung mit hebt es auf, und bis dahin kostet es einen Stopp. Ebenso ein St
 Zeit vor den Sichtungen (früher mit: eins); jede Version, die ihn zeigt, erhöht die Zahl „früher mit“ und damit die
 Landungen ohne, die es braucht. *Ausgeliefert, und nichts ändert sich – warum?* Ohne
 lesbare Spielversion zählt keine Beobachtung ohne; ohne Patch widerlegt nichts, weil jede Version, die das Merkmal
-zeigt, es bestätigt.
+zeigt, es bestätigt. *Crucible, Option falsch:* Ein stärkerer Kader auf derselben Stufe (Mittel abgerundet) misst
+weniger, ohne dass ein Patch kam; er senkt nach Regel 5 nur, wenn die laufende Version mindestens so viele Läufe mit
+ähnlicher Streuung zählt wie die alte, und nach dem gleichbleibenden Abfall nur nach drei Läufen in der Toleranz – wie
+oben, mit Preis. *Crucible, ausgeliefert und nichts ändert sich:* Unbekannte Stufe, oder weniger als zwei Läufe auf und
+unter ihr: Es gilt der Rückfall über alle Läufe, unverändert nur steigend. Der letzte Lauf einer Sitzung schließt seine
+Werte je Lauf nicht sauber (kein nächster Lauf); er hebt, zählt aber für keine Widerlegung.
 
 ### Seine Entscheidung: asymmetrisch
 

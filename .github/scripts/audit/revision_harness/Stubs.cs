@@ -11,6 +11,9 @@ namespace ECommons.Logging
 namespace RotationSolver.Engine.Helpers
 {
 	public static class DefenseTrace { public static void Line(string s) => Harness.Log.Add(s); }
+
+	// The key filter of the Crucible's stores by rank (A1050), in the plugin's encoding: value slot 0, runs slot 1 of two.
+	public static class CrucibleBoard { public static bool IsRankValueKey(uint code) => code % 2 == 0; }
 }
 
 public static class Harness
