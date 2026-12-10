@@ -30765,6 +30765,19 @@ verhindert den zweiten.
   - Mit A1041 nachgezogen: Konzept 07, Füllheilung (ein überlassenes Mitglied heilt sie wie jedes), Konzept 08 (Satz zur
     HoT-Regel unter „Was RSR ohne H1 tut“, Absatz „Das Tor“).
 - *Prüfgrad:* statisch am Code; Code-Review folgt.
+- *Code-Review* (10.12.2026, Stufe hoch, `ee0741318..HEAD -- RotationSolver`, zwei Befunde, beide behoben):
+  - Wichtig: Zeile „heal over time left alone: …“ und Beobachtung entstanden für jedes Mitglied, das die Regel als
+    überlassen wertete, auch über seiner Schwelle – die Zielwahl und die Flächenzählung fragten sie für jedes Mitglied.
+    Im Kampf: Ein Mitglied bei 90 % unter Medica II schrieb die Zeile, ohne dass eine Heilung zurückgehalten wurde, und
+    die Vorhersage `hot-left-alone` hätte ohne Wirkung der Regel bestanden. Behoben: `HotCarry.Decide` merkt nur die
+    Entscheidung; `HotCarry.NoteLeftAlone` beobachtet und schreibt, aufgerufen nur von der Einzelflagge unter ihrer
+    Schwelle (`ShouldHealSingle` fragt die Regel jetzt nach dem Schwellenvergleich) und von der Flächenschwelle, wenn
+    jedes Mitglied unter ihr überlassen ist. Konzept 07, „Lernen im Spiel“, fortgeschrieben.
+  - Gering: Die Bemerkung an `DataCenter.LastResortDeficit` nannte als Horizont der HoT-Regel das Minderungsfenster von
+    BossModReborn; der Code übergibt die Reichweite des letzten Auswegs plus eine Heil-GCD. Text berichtigt.
+  - Prüfmittel: `check_emergency_heal_threat.py` verlangt die Frage nach dem Schwellenvergleich mit `NoteLeftAlone`, das
+    Notieren der Mitglieder bei zurückgehaltener Flächenheilung, kein Notieren in Zielwahl und `Decide`; Selbsttest
+    beider Seiten. Build 0 Warnungen, `run_ci_checks.py` 70 Schritte ohne Fehler. Die Korrekturen sah keine Prüfrunde.
 
 ### A1043 · Gelernte DoT-Stärke je Spielversion (10.12.2026)
 

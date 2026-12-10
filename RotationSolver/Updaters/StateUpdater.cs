@@ -739,12 +739,6 @@ internal static partial class StateUpdater
 			return false;
 		}
 
-		// Concept 07, "Ohne Gefahr trägt der HoT" (A1041): out of danger, his heal over time does the healing.
-		if (leaveToHot && HotCarry.CarriesOutOfDanger(target))
-		{
-			return false;
-		}
-
 		var ratio = target.DoomNeedHealing() ? 0f : GetHealingOfTimeRatio(target);
 
 		// Forecast rather than current: a level threshold crossed at a steep rate leaves less time
@@ -782,7 +776,20 @@ internal static partial class StateUpdater
 			return false;
 		}
 
-		return h < threshold;
+		if (h >= threshold)
+		{
+			return false;
+		}
+
+		// Concept 07, "Ohne Gefahr trägt der HoT" (A1041): out of danger, his heal over time does the healing. Asked only
+		// below the threshold, so the member is watched and noted only where a heal is really held back for him.
+		if (leaveToHot && HotCarry.CarriesOutOfDanger(target))
+		{
+			HotCarry.NoteLeftAlone(target);
+			return false;
+		}
+
+		return true;
 	}
 
 	private static float Lerp(float a, float b, float ratio)

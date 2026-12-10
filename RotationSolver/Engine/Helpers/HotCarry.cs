@@ -267,15 +267,13 @@ internal static class HotCarry
 		}
 	}
 
-	// Keeps the decision for this frame; a member left alone is watched and noted, once per stretch.
-	private static bool Decide(IBattleChara member, bool carried)
+	/// <summary>
+	/// A heal flag held its heal back for <paramref name="member"/> because he is left to his heal over time: he is watched until
+	/// he stands above the single heal threshold again, and noted once per stretch of frames in which a heal is held for him.
+	/// Only the flags call it - the target choice steers a heal some flag already called for and holds none back.
+	/// </summary>
+	internal static void NoteLeftAlone(IBattleChara member)
 	{
-		_decided[member.GameObjectId] = (_frame, carried);
-		if (!carried)
-		{
-			return false;
-		}
-
 		var ratio = member.GetHealthRatio();
 		_watched[member.GameObjectId] = ratio;
 		if (_now.Add(member.GameObjectId) && !_before.Contains(member.GameObjectId))
@@ -285,7 +283,12 @@ internal static class HotCarry
 				+ $" {member.HealOverTimeLeft():F1} s, floor {floor:P0}, no aggro, no hit or fall within a tick, no announced hit"
 				+ $" reaches the critical line (BossModReborn timeline {(Service.Config.UseBmrTimeline ? "on" : "off")})");
 		}
+	}
 
-		return true;
+	// Keeps the decision for this frame, so every reader in it gets the same answer.
+	private static bool Decide(IBattleChara member, bool carried)
+	{
+		_decided[member.GameObjectId] = (_frame, carried);
+		return carried;
 	}
 }

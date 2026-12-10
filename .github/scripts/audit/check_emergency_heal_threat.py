@@ -125,9 +125,18 @@ HOT_MEASURE = (
     ('a member without a course counting as falling',
      re.compile(r'if\s*\(\s*!_course\.TryGetValue\(id,\s*out\s+var\s+course\)\s*\)\s*\{\s*return\s+true;')),
 )
-HOT_SINGLE = re.compile(r'if\s*\(\s*leaveToHot\s*&&\s*HotCarry\.CarriesOutOfDanger\(target\)\s*\)\s*\{\s*return\s+false;')
+# Asked only below the threshold and noted there: the watch and the trace count a heal really held back (code review of
+# 10.12.2026; concept 07, "Lernen im Spiel").
+HOT_SINGLE = re.compile(r'if\s*\(\s*h\s*>=\s*threshold\s*\)\s*\{\s*return\s+false;\s*\}(?:\s*//[^\n]*)*'
+                        r'\s*if\s*\(\s*leaveToHot\s*&&\s*HotCarry\.CarriesOutOfDanger\(target\)\s*\)\s*\{\s*'
+                        r'HotCarry\.NoteLeftAlone\(target\);\s*return\s+false;')
 HOT_AREA = re.compile(r'&&\s*AnyBelowNotCarried\(threshold,\s*instant\)')
-HOT_AREA_COUNT = re.compile(r'GetForecastHealthRatio\(instant\)\s*<\s*threshold\s*&&\s*!HotCarry\.CarriesOutOfDanger\(member\)')
+HOT_AREA_COUNT = re.compile(r'Below\(member,\s*threshold,\s*instant\)\s*&&\s*!HotCarry\.CarriesOutOfDanger\(member\)')
+HOT_AREA_BELOW = re.compile(r'bool\s+Below\([^)]*\)\s*\{[^}]*GetForecastHealthRatio\(instant\)\s*<\s*threshold')
+HOT_AREA_NOTE = re.compile(r'if\s*\(\s*Below\(member,\s*threshold,\s*instant\)\s*\)\s*\{\s*HotCarry\.NoteLeftAlone\(member\);')
+# The decision itself notes nothing: it is asked by the target choice too, which holds no heal back.
+HOT_DECIDE = re.compile(r'bool\s+Decide\s*\(')
+HOT_NOTE = re.compile(r'void\s+NoteLeftAlone\s*\(')
 # The cast stop names the single heal threshold in its text: a member left alone still counts there.
 HOT_CAST_STOP = re.compile(r'NeedsSingleHealSpell\([^)]*\)\s*\{[^}]*leaveToHot:\s*false\)')
 HOT_DECL = re.compile(r'bool\s+HotOutOfDanger\s*\{\s*get;\s*set;\s*\}\s*=\s*(\w+)')
@@ -389,8 +398,10 @@ def check_hot_readers(text):
         problems.append('the single heal thresholds no longer ask CarriesOutOfDanger: the rule decides nothing')
     if HOT_AREA.search(text) is None:
         problems.append('the area heal threshold no longer asks for a member not left to his heal over time')
-    if HOT_AREA_COUNT.search(text) is None:
+    if HOT_AREA_COUNT.search(text) is None or HOT_AREA_BELOW.search(text) is None:
         problems.append('the member below the area threshold is no longer asked whether he is left to his heal over time')
+    if HOT_AREA_NOTE.search(text) is None:
+        problems.append('the members an area heal is held back for are no longer noted: the watch misses them')
     if HOT_CAST_STOP.search(text) is None:
         problems.append('the cast stop no longer passes leaveToHot: false: a member left alone stops a heal his '
                         'threshold text names')
@@ -398,8 +409,11 @@ def check_hot_readers(text):
 
 
 def check_hot_targets(text):
-    return ['%s no longer leaves a member to his heal over time outside the filler heal: flag and target disagree' % name
-            for name, pattern in HOT_TARGETS if pattern.search(text) is None]
+    problems = ['%s no longer leaves a member to his heal over time outside the filler heal: flag and target disagree'
+                % name for name, pattern in HOT_TARGETS if pattern.search(text) is None]
+    if 'HotCarry.NoteLeftAlone' in text:
+        problems.append('the target choice notes a member left alone: it holds no heal back, the watch counts in vain')
+    return problems
 
 
 def check_hot_hit(text):
@@ -425,7 +439,16 @@ def check_hot_option(text):
 
 
 def check_hot_learning(text):
-    return ['HotCarry no longer has %s' % name for name, pattern in HOT_LEARN if pattern.search(text) is None]
+    note = body_of(text, HOT_NOTE)
+    if note is None:
+        return ['HotCarry.NoteLeftAlone not found - the watch and the trace of a member left alone are gone']
+    problems = ['HotCarry no longer has %s' % name for name, pattern in HOT_LEARN if pattern.search(text) is None]
+    if '_watched[' not in note or 'heal over time left alone: {member.Name.TextValue} at' not in note:
+        problems.append('NoteLeftAlone no longer watches and notes the member left alone')
+    decide = body_of(text, HOT_DECIDE) or ''
+    if '_watched' in decide or 'DefenseTrace' in decide:
+        problems.append('the decision watches or notes by itself: a member the target choice asks about counts as left alone')
+    return problems
 
 
 def check_hot_wired(text):
@@ -815,8 +838,15 @@ def self_test():
             raise AssertionError('a heal over time rule without %s went unnoticed' % name)
 
     good_readers = '''
+        if (h >= threshold)
+        {
+            return false;
+        }
+
+        // Concept 07.
         if (leaveToHot && HotCarry.CarriesOutOfDanger(target))
         {
+            HotCarry.NoteLeftAlone(target);
             return false;
         }
         return (difference < Service.Config.HealthDifference && average < threshold)
@@ -826,8 +856,15 @@ def self_test():
             return ShouldHealSingle(member, Service.Config.HealthSingleSpell,
                 Service.Config.HealthSingleSpellHot, false, leaveToHot: false);
         }
-            if (member != null && member.GetForecastHealthRatio(instant) < threshold
-                && !HotCarry.CarriesOutOfDanger(member))
+            if (Below(member, threshold, instant) && !HotCarry.CarriesOutOfDanger(member))
+            if (Below(member, threshold, instant))
+            {
+                HotCarry.NoteLeftAlone(member);
+            }
+        private static bool Below(IBattleChara? member, float threshold, bool instant)
+        {
+            return member != null && member.GetForecastHealthRatio(instant) < threshold;
+        }
     '''
     if check_hot_readers(good_readers):
         raise AssertionError('the intact readers of the heal over time rule were rejected: %s'
@@ -836,6 +873,10 @@ def self_test():
             ('the single heal thresholds', 'if (leaveToHot && HotCarry.CarriesOutOfDanger(target))', 'if (false)'),
             ('the area heal threshold', '&& AnyBelowNotCarried(threshold, instant)', ''),
             ('the member below the area threshold', '&& !HotCarry.CarriesOutOfDanger(member)', ''),
+            ('the member below the area threshold', 'GetForecastHealthRatio(instant) < threshold', 'true'),
+            ('the members an area heal is held back for', 'HotCarry.NoteLeftAlone(member);', ''),
+            ('the single heal thresholds', 'HotCarry.NoteLeftAlone(target);', ''),
+            ('the single heal thresholds', 'if (h >= threshold)', 'if (h > 2f)'),
             ('the cast stop', 'leaveToHot: false', 'leaveToHot: true')):
         if not any(name in p for p in check_hot_readers(good_readers.replace(old, new))):
             raise AssertionError('the heal over time readers without %s went unnoticed' % name)
@@ -852,6 +893,9 @@ def self_test():
                             '!HotCarry.CarriesOutOfDanger(o)')):
         if not any(name in p for p in check_hot_targets(good_targets_hot.replace(old, new))):
             raise AssertionError('a heal target choice without %s went unnoticed' % name)
+    if not any('notes a member left alone' in p
+               for p in check_hot_targets(good_targets_hot + 'HotCarry.NoteLeftAlone(o);')):
+        raise AssertionError('a target choice noting a member left alone went unnoticed')
 
     good_hit = ('HotCarry.NoteHit(effect.TargetID, FullAmount(damage) / (float)hitMember.MaxHp,\n'
                 '    DataCenter.TargetedPartyMembers.Contains(effect.TargetID));')
@@ -877,7 +921,16 @@ def self_test():
             DefenseTrace.Line($"heal over time left alone: {member.Name.TextValue} fell ...; off in this area");
         }
         if (_off || member.IsDead || ratio >= Service.Config.HealthSingleSpell)
-        DefenseTrace.Line($"heal over time left alone: {member.Name.TextValue} at {ratio:P0}");
+        internal static void NoteLeftAlone(IBattleChara member)
+        {
+            _watched[member.GameObjectId] = ratio;
+            DefenseTrace.Line($"heal over time left alone: {member.Name.TextValue} at {ratio:P0}");
+        }
+        private static bool Decide(IBattleChara member, bool carried)
+        {
+            _decided[member.GameObjectId] = (_frame, carried);
+            return carried;
+        }
     '''
     if check_hot_learning(good_hot_learning):
         raise AssertionError('the intact learning of the heal over time rule was rejected')
@@ -888,7 +941,11 @@ def self_test():
             ('the watch until the single heal threshold', 'ratio >= Service.Config.HealthSingleSpell', 'true'),
             ('the watch ended unscored with the fight', '_watched.Clear();', ''),
             ('the trace of the failure', 'off in this area', 'x'),
-            ('the trace of a member left alone', '{member.Name.TextValue} at', 'x')):
+            ('the trace of a member left alone', '{member.Name.TextValue} at', 'x'),
+            ('NoteLeftAlone no longer watches', '_watched[member.GameObjectId] = ratio;', ''),
+            ('NoteLeftAlone not found', 'void NoteLeftAlone(', 'void Other('),
+            ('the decision watches or notes by itself', '(_frame, carried);',
+             '(_frame, carried);\n            _watched[member.GameObjectId] = 1f;')):
         if not any(name in p for p in check_hot_learning(good_hot_learning.replace(old, new))):
             raise AssertionError('the heal over time learning without %s went unnoticed' % name)
     if check_hot_wired('HotCarry.Update(); HotCarry.Clear();') or not check_hot_wired('HotCarry.Update();'):

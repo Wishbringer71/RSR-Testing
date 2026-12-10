@@ -30,20 +30,35 @@ internal static partial class StateUpdater
 			Service.Config.HealthSingleSpellHot, false, leaveToHot: false);
 	}
 
-	// Whether some member below the area threshold is not left to his heal over time: the area heal is for him.
+	// Whether some member below the area threshold is not left to his heal over time: the area heal is for him. Asked once
+	// the party's figures call for it; when every member below is left alone, the area heal is held back for each of them,
+	// and each is watched and noted (concept 07, "Lernen im Spiel").
 	private static bool AnyBelowNotCarried(float threshold, bool instant)
 	{
 		var party = DataCenter.PartyMembers;
 		for (var i = 0; i < party.Count; i++)
 		{
 			var member = party[i];
-			if (member != null && !member.IsDead && member.MaxHp > 0 && member.GetForecastHealthRatio(instant) < threshold
-				&& !HotCarry.CarriesOutOfDanger(member))
+			if (Below(member, threshold, instant) && !HotCarry.CarriesOutOfDanger(member))
 			{
 				return true;
 			}
 		}
 
+		for (var i = 0; i < party.Count; i++)
+		{
+			var member = party[i];
+			if (Below(member, threshold, instant))
+			{
+				HotCarry.NoteLeftAlone(member);
+			}
+		}
+
 		return false;
+	}
+
+	private static bool Below(IBattleChara? member, float threshold, bool instant)
+	{
+		return member != null && !member.IsDead && member.MaxHp > 0 && member.GetForecastHealthRatio(instant) < threshold;
 	}
 }

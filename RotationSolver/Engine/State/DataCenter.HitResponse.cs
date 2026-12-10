@@ -69,8 +69,8 @@ internal static partial class DataCenter
 	/// <para><paramref name="reliedOn"/> names the largest measured hit of those the member survives by their sum, landing in
 	/// <paramref name="reliedLandsIn"/>: what a hold rests on, for <see cref="LastResortHeal.NoteHeld"/>.</para>
 	/// <para><paramref name="horizon"/>: how far ahead announced damage counts; the reach of a heal GCD when left out. The
-	/// heal over time left alone asks further, to the end of the BossModReborn mitigation window (concept 07, "Ohne Gefahr
-	/// trägt der HoT", A1041); the falling course is still asked at the reach of a heal GCD.</para>
+	/// heal over time left alone asks one heal GCD further, so a smaller heal lands before the last resort would be called
+	/// for (concept 07, "Ohne Gefahr trägt der HoT", A1041); the falling course is still asked at the reach of a heal GCD.</para>
 	/// </remarks>
 	internal static bool LastResortDeficit(IBattleChara member, float raiseWindowLeft, out float deficit, out uint reliedOn,
 		out float reliedLandsIn, float horizon = 0f)

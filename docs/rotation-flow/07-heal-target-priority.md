@@ -236,8 +236,14 @@ wieder über `HealthSingleSpell` steht, der Schwelle, unter der es ohne die Rege
 Zeit oder fällt es in die kritische Klasse, nachdem seine Gesundheit gesunken ist, hat das Überlassen ihm den Puffer
 genommen, den die Heilung gegeben hätte. Die Regel gilt dann im Gebiet nicht mehr; Zeile „heal over time left alone: …
 fell …; off in this area“ in `DefenseTrace.log`. Am Kampfende verfallen offene Beobachtungen ungewertet; ein Fehlschlag
-gilt bis zum Gebietswechsel, auch über einen Wipe hinaus – die sichere Richtung. Jedes erste Überlassen eines Mitglieds
-schreibt „heal over time left alone: …“ mit der Untergrenze und ob die Zeitleiste von BossModReborn an ist.
+gilt bis zum Gebietswechsel, auch über einen Wipe hinaus – die sichere Richtung. Überlassen heißt dabei: Die Regel hielt
+eine Heilung zurück – das Mitglied lag unter seiner Einzelschwelle oder unter der Einzelschwelle der Flächenzählung, oder
+der Durchschnitt unterschritt die Flächenschwelle, und jedes Mitglied darunter war überlassen. Nur dann wird es
+beobachtet und schreibt beim ersten Mal „heal over time left alone: …“ mit der Untergrenze und ob die Zeitleiste von
+BossModReborn an ist. Die Zielwahl fragt die Regel ohne Zeile: Sie lenkt eine Heilung, die eine Flagge schon ausgelöst
+hat, auf ein anderes Mitglied, zurückgehalten wird dort keine (Code-Review vom 10.12.2026: vorher schrieben auch Zielwahl
+und Flächenzählung für Mitglieder über ihrer Schwelle die Zeile und begannen die Beobachtung, und die Vorhersage hätte
+ohne eine zurückgehaltene Heilung bestanden).
 
 *Im Kampf:* Ein Dungeon-Rudel; der größte Schaden auf ein Mitglied ohne Aggro war bisher ein Flächenangriff von 12 %,
 die Untergrenze steht bei 27 %. Nach diesem Angriff stehen zwei Schadensausteiler bei 48 %, Medica II läuft, kein Gegner
