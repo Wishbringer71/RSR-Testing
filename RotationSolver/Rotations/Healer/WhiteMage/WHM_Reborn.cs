@@ -94,18 +94,24 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 	// His requirement names the condition rather than the case: the emergency heal is right "falls
 	// Gefahr bevorsteht, z.B. grosser heftiger AoE", and where there is no aggro, no announced area
 	// cast and no damage arriving, "wuerde doch HoT oder kleinere Heals bzw. beides reichen". That
-	// is what IsUnderThreat asks, and it holds for anyone - a damage dealer who just ran out of an
+	// is what NeedsLastResortHeal asks, and it holds for anyone - a damage dealer who just ran out of an
 	// area effect is the same situation.
 	//
 	// Nothing else is needed to get the smaller heals: with Benediction held, this same method falls
 	// through to Asylum, Divine Benison and Tetragrammaton, and the GCD path still has Regen and
 	// Cure II. The target is not being passed over, only the most expensive answer to it.
 	//
+	// Since 10.12.2026 his rule is sharper (concept 07, "Der letzte Ausweg", A1040): Benediction "ist der
+	// letzte ausweg, wenn andere heals und hots in der verbleibenden zeit nicht zum ueberleben ausreichen",
+	// the size of the coming hit counts, a freshly raised member counts only hits after his protection, and
+	// it "ist in solchen faellen nicht das mittel erster wahl" - Tetragrammaton goes first where it covers
+	// what is missing.
+	//
 	// On by default: this implements a reported malfunction against the user's own requirement.
 	// Whoever wants the upstream behaviour back turns it off.
-	[RotationConfig(CombatType.PvE, Name = "Benediction only on a target in danger",
-		Tooltip = "In a fight: Benediction goes only to a member who is attacked, cast at, under an announced "
-			+ "area cast or measurably falling, so the tank keeps it.\nOff: the health threshold alone decides.")]
+	[RotationConfig(CombatType.PvE, Name = "Benediction only as the last resort",
+		Tooltip = "In a fight: Benediction only for a member the next hit would leave near death; Tetragrammaton first where it covers.\n"
+			+ "Counts hits no heal spell can still answer, by measured size; for a freshly raised member only after his protection.\nOff: the health threshold alone decides.")]
 	public bool BenedictionNeedsThreat { get; set; } = true;
 
 	[Range(0, 1, ConfigUnitType.Percent)]
@@ -377,7 +383,8 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 	{
 		if (BenedictionPvE.CanUse(out act) &&
 			BenedictionPvE.Target.Target.GetForecastHealthRatio(true) < BenedictionHeal &&
-			(!BenedictionNeedsThreat || BenedictionPvE.Target.Target.IsUnderThreat()))
+			(!BenedictionNeedsThreat || BenedictionPvE.Target.Target.NeedsLastResortHeal(BenedictionPvE,
+				TetragrammatonCover(BenedictionPvE.Target.Target))))
 		{
 			return true;
 		}

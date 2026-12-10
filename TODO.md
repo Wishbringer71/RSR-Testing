@@ -35,11 +35,19 @@ Keine offen.
 ## Offene Arbeit
 
 ### Dunkelritter: kein Schild auf einen Wiederbelebten · N
-*Wirkung:* The Blackest Night und Oblation auf das schwächste Mitglied überspringen jeden Wiederbelebten unter
-Temporärer Unverwundbarkeit; greift er sofort an, endet der Schutz, und er steht bei rund 20 % ohne den Schild, der
-25 % seiner LP abfinge. *Ort:* `DRK_Reborn.CanUseOnLowestBelow` (Filter seit Upstream 352f77f8f, 11.01.2026, ohne
-Grund). *Nächster Schritt:* Loop: Wahl nach Gefahr wie bei Benediktion (A94) statt nach dem Status, gegen den Tank, der
-den Schild sonst bekäme. *Konzept:* 07, „Hinter dem eingereihten GCD“, Absatz „Der Wiederbelebte gilt als ungeschützt“.
+*Wirkung:* The Blackest Night und Oblation auf das schwächste Mitglied überspringen einen Wiederbelebten, solange er
+die Temporäre Unverwundbarkeit trägt – auch vor einem Treffer, der nach ihrem Ende landet und den der Schild (7 s)
+noch abfinge; nach seiner ersten Aktion ist er wieder Kandidat. *Ort:* `DRK_Reborn.CanUseOnLowestBelow` (Filter seit
+Upstream 352f77f8f, 11.01.2026, ohne Grund). *Nächster Schritt:* Loop: das Schutzfenster aus
+`LastResortHeal.RaiseWindowLeft` und der Schaden nach dem Fenster statt des Status, gegen den Tank, der den Schild sonst
+bekäme. *Konzept:* 07, „Hinter dem eingereihten GCD“, Absatz „Der Wiederbelebte gilt als ungeschützt“.
+
+### Günstigere Sofortheilung vor der teuersten: Gelehrter, Weiser, Astrologe · N
+*Wirkung:* Fehlt einem Mitglied vor dem nächsten Schaden Gesundheit, nehmen Gelehrter, Weiser und Astrologe ihre
+teuerste Einzelheilung, auch wo eine günstigere Sofortheilung (etwa Lustrate, Druochole, eine frühere Ladung Essential
+Dignity) das Fehlende deckte; beim Weißmagier geht Tetragrammaton vor (A1040). *Ort:* `SCH_Reborn`, `SGE_Reborn`,
+`AST_Reborn`, Deckung über `NeedsLastResortHeal(…, cover)`. *Nächster Schritt:* Loop je Job: welche Sofortheilung,
+gemessen über `GetObservedHealPerCast`, und ihre Reihenfolge im Heilpfad. *Konzept:* 07, „Der letzte Ausweg“.
 
 ## Technische Schuld
 

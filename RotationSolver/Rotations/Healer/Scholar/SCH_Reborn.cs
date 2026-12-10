@@ -30,10 +30,11 @@ public sealed partial class SCH_Reborn : ScholarRotation
 
 	// The owner's rule, first built for Benediction (BenedictionNeedsThreat): an emergency measure only
 	// where there is danger, otherwise a HoT and the smaller heals are enough. Every healer carries one,
-	// so the rule reads the same shared check (ObjectHelper.IsUnderThreat) on each.
-	[RotationConfig(CombatType.PvE, Name = "Excogitation as a heal only on a target in danger",
-		Tooltip = "In a fight: Excogitation heals only a member who is attacked, cast at, under an announced "
-			+ "area cast or measurably falling, so the tank keeps it.\nOff: the health threshold alone decides.")]
+	// so the rule reads the same shared check (ObjectHelper.NeedsLastResortHeal) on each: since 10.12.2026 only where the
+	// smaller heals in the time left would not keep the member alive (concept 07, "Der letzte Ausweg", A1040).
+	[RotationConfig(CombatType.PvE, Name = "Excogitation as a heal only as the last resort",
+		Tooltip = "In a fight: Excogitation heals only a member the next hit would leave near death, so the tank keeps it.\n"
+			+ "Counts hits no heal spell can still answer, by measured size; for a freshly raised member only after his protection.\nOff: the health threshold alone decides.")]
 	public bool ExcogitationNeedsThreat { get; set; } = true;
 
 	[Range(0, 0.5f, ConfigUnitType.Percent)]
@@ -328,7 +329,7 @@ public sealed partial class SCH_Reborn : ScholarRotation
 				}
 			}
 			if (HasRecitation && tankHasExcogTarget && ExcogitationPvE.Target.Target?.GetForecastHealthRatio(true) < ExcogHeal
-				&& (!ExcogitationNeedsThreat || (ExcogitationPvE.Target.Target?.IsUnderThreat() ?? false)))
+				&& (!ExcogitationNeedsThreat || (ExcogitationPvE.Target.Target?.NeedsLastResortHeal(ExcogitationPvE) ?? false)))
 			{
 				return true;
 			}
@@ -355,7 +356,7 @@ public sealed partial class SCH_Reborn : ScholarRotation
 
 		// Otherwise we'll spend aether charges; we didn't burn it on the tank above so use excog based on oGCD heal toggle
 		if (!HasRecitation && !IsLastAbility(false, RecitationPvE) && ExcogitationPvE.CanUse(out act) && ExcogitationPvE.Target.Target?.GetForecastHealthRatio(true) < ExcogHeal
-			&& (!ExcogitationNeedsThreat || (ExcogitationPvE.Target.Target?.IsUnderThreat() ?? false)))
+			&& (!ExcogitationNeedsThreat || (ExcogitationPvE.Target.Target?.NeedsLastResortHeal(ExcogitationPvE) ?? false)))
 		{
 			return true;
 		}
@@ -884,7 +885,7 @@ public sealed partial class SCH_Reborn : ScholarRotation
 				// but not in danger - the off-tank after a swap - got Recitation and then no Excogitation,
 				// and its 60 s recast was gone for the next tankbuster (A280).
 				if (!member.IsDead && member.GetForecastHealthRatio(true) < ExcogHeal && member.IsUnprotectedForHealing()
-					&& (!ExcogitationNeedsThreat || member.IsUnderThreat()))
+					&& (!ExcogitationNeedsThreat || member.NeedsLastResortHeal(ExcogitationPvE)))
 				{
 					tankNeedsExcog = true;
 					break;

@@ -50,14 +50,84 @@ auffälligste Fall; ein Schadensausteiler, der gerade aus einer Flächenaktion h
 steht genauso da. Eine Regel „nicht auf frisch Wiederbelebte" träfe deshalb den Wortlaut und nicht
 die Sache — und sie würde mit dem nächsten vergleichbaren Fall erneut fällig.
 
-**Drei Gefahrenquellen, alle drei im Baum vorhanden:** Aggro (ein Gegner zielt auf das Mitglied),
-angekündigter Flächenschaden (`DataCenter.IsHostileCastingAOE`) und tatsächlich ankommender Schaden
-(der Gesundheitsverlauf hat eine endliche Restzeit). Liegt keine davon vor, genügen HoT und die
-kleineren Heilungen — und die kommen von selbst, weil der Zweig ohne die Vollheilung zu Asylum,
-Divine Benison und Tetragrammaton weiterläuft und der GCD-Pfad Regen und Cure II behält. Das Ziel
-wird also nicht übergangen, nur die teuerste Antwort darauf.
+**Der letzte Ausweg** (seine Präzisierungen vom 10.12.2026, im Wortlaut): „benediction gilt nur für frisch gerezzte,
+wenn danach ein gegnerisches schadensevent ansteht. nicht für den selbst verschuldeten frühzeitigen angriff. da gilt ein
+normaler heal und ein hot, der dann zum maximum hp aufschließt.“ – „und selbst beim gegnersischen schadensevent muss
+berücksichtigt werde, wieviel schaden voaussichtlich entstehen wird. der spieler soll überleben. das geht meist auch ohne
+volle hp“ – „benediction ist der letzte ausweg, wenn andere heals und hots in der verbleibenden zeit nicht zum überleben
+ausreichen“ – „es ist in solchen fällen nicht das mittel erster wahl“. Sie grenzen seine Vorgabe oben ein: Gefahr heißt
+nicht, dass irgendetwas ansteht, sondern dass das Mitglied den nächsten Schaden mit den übrigen Heilungen nicht überlebt.
 
-**Gilt für jeden Heiler, nicht nur den Weißmagier** (A180, sein Profil umfasst alle Kampfjobs). Dieselbe Prüfung (`ObjectHelper.IsUnderThreat`) steht vor der teuersten Einzelheilung jedes Heilers, jeweils hinter einer eigenen Einstellung, ab Werk an: Benediction (Weißmagier), Excogitation als Heilung (Gelehrter, auch unter Recitation; der Auslöser von Recitation für Excogitation fragt dasselbe, sonst ginge Recitation für einen Tank ohne Gefahr raus und verfiele, A280), Taurochole als Heilung (Weiser) und die **letzte** Ladung Essential Dignity (Astrologe). Bei Essential Dignity nur die letzte: Die ersten Ladungen laden hintereinander nach, eine davon auszugeben lässt den Tank nicht ohne Antwort; die letzte schon. Hält die Strategie „Prioritize Essential Dignity over single target GCD heals when available" die GCD-Heilungen für Essential Dignity zurück, dann nur, solange es jetzt gehen kann: Wartet die letzte Ladung auf Gefahr, bekommt das Ziel die kleineren Heilungen, die der Text der Gefahrenbindung verspricht (A403). Ebenso beim Weisen: Druochole wartet auf Taurochole nur, solange Taurochole gehen kann, nicht, während es auf Gefahr wartet (A405). Die Verteidigungspfade (Excogitation, Taurochole, Haima) bleiben unberührt — sie laufen nur, wenn eine Abwehr angefordert ist, also bei Gefahr.
+*Was gilt* (A1040; Erkennung `LastResortHeal.Deficit`, Entscheidung in den vier Heilern über
+`ObjectHelper.NeedsLastResortHeal`): Die teuerste Einzelheilung geht nur, wenn dem Mitglied für den nächsten Schaden, den
+kein Heil-GCD mehr erreicht, Gesundheit fehlt.
+- *Was ein Heil-GCD noch erreicht:* Ein Heil-GCD, der beim nächsten freien GCD beginnt, landet spätestens nach der
+  Restzeit bis dahin und einer GCD-Länge (`DefaultGCDRemain + DefaultGCDTotal`). Schaden, der später kommt, bekommt erst die
+  normalen Heilungen; die Regel fragt in jedem Bild neu, und wenn er näher rückt, ohne dass sie gereicht haben, wird die
+  Vollheilung frei. Die GCD-Länge statt der Wirkzeit der Heilung überschätzt deren Dauer und gibt die Vollheilung im
+  Zweifel früher frei.
+- *Wie viel fehlt:* die vorausberechnete effektive Gesundheit (Schild eingerechnet) abzüglich des erwarteten Anteils,
+  gemessen an der Linie der kritischen Klasse (`HealthForDyingTanks`) – dieselbe Grundlage wie „vor dem Treffer heilen“
+  (A292): Wer nach dem Treffer bei wenigen Prozent steht, fällt am nächsten Tick. Erwarteter Anteil: bei einem gelisteten
+  Flächenzauber, der ihn erreicht, der Wert der Flächentabelle unter der Minderung, die dann steht (`AreaShareNow`); bei
+  einem Zauber auf ihn der Wert der Tankbuster- oder Zieltreffertabelle (`TankbusterTable.PredictedShare`,
+  `PredictedAimedShare`); bei einem Flächenschaden aus BossModReborn der gemessene angekündigte Anteil
+  (`AnnouncedAreaShare`). Fällt seine Gesundheit messbar, zählt der Stand nach der Reichweite des Heil-GCD
+  (`GetHealthRatioIn`). Ohne Messwert – ungemessene Aktion, Stapel- oder Streumarker, Tankbuster-Marker auf ihm, ein Tankbuster aus
+  BossModReborn auf einen Tank – fehlt ihm alles, und es bleibt beim bisherigen Verhalten: Die Vollheilung ist frei.
+- *Aggro allein* gibt sie nicht mehr frei: Den Schaden, den sie bringt, misst der Verlauf; fällt er bis zur Reichweite
+  des Heil-GCD nicht unter die Linie, reichen die kleineren Heilungen. Die Zielwahl liest Aggro weiter (Klasse 2) –
+  stärker geheilt wird dort, wer angegriffen wird; die Vollheilung bleibt der letzte Ausweg.
+- *Nach der Wiederbelebung:* Solange das Fenster der Temporären Unverwundbarkeit läuft – gemessen ab dem Status, und nach
+  einer frühen Aktion bis zu seinem ursprünglichen Ende –, zählt nur Schaden, der nach dem Fenster landet. Was davor
+  landet, deckt der Schutz; greift das Mitglied vorher an, ist der Verlust selbst verschuldet, und es bekommt die normalen
+  Heilungen. Marker zählen dann erst, wenn das Fenster endet, bevor ein Heil-GCD landet; der fallende Verlauf zählt im
+  Fenster nicht.
+- *Nicht das Mittel erster Wahl:* Der Weißmagier nimmt Tetragrammaton, wenn es jetzt auf dasselbe Ziel gehen kann und
+  seine gemessene Heilmenge (`GetObservedHealPerCast`, kleinster Wert im Gebiet) das Fehlende deckt; Benediktion nur
+  darüber hinaus. Ungemessen deckt Tetragrammaton nichts, und Benediktion geht wie bisher. Bei Gelehrtem, Weisem und
+  Astrologe gilt das Fehlende ebenso; ihre günstigere Sofortheilung vor der teuren (TODO „Günstigere Sofortheilung vor der
+  teuersten: Gelehrter, Weiser, Astrologe“).
+- *Lernen im Spiel* (`code.md`, „Entscheidung zur Laufzeit“): Hält die Regel die Vollheilung zurück, weil ein gemessener
+  Treffer überlebbar schien, merkt sie sich Mitglied, Aktion und Landezeit. Stirbt das Mitglied danach oder steht es in
+  der kritischen Klasse, wenn der Treffer eine GCD-Länge gelandet ist, gilt diese Aktion im Gebiet als ungemessen – das
+  Verhalten ohne die Regel. Beides schreibt eine Zeile in `DefenseTrace.log` („last-resort heal held …“, „… underestimated
+  …“). Aus der Reichweite des Heil-GCD lernt sie nichts: Dort hält sie nur, bis der Schaden näher rückt, und fragt dann neu.
+
+*Im Kampf:* Fall vom 09.12., 11:45: Benediktion um 09,247 auf das Mitglied bei 21 %, frisch wiederbelebt, weil „Augen
+auf“ gewirkt wurde. Das Fenster lief bis 13,83, der Treffer lag um 10,344 darin – unter der Regel keine Benediktion,
+sondern Resega und die Heil-GCDs. Das Mitglied griff um 10,076 an und starb am Treffer; nach seiner Vorgabe selbst
+verschuldet. Ein Schadensausteiler bei 25 % vor einem Raidwide, der gemessen 12 % nimmt, behält Benediktion für den Tank
+und bekommt Cure II. Derselbe bei 25 % vor einem Raidwide von 30 %, der in 1,5 s landet, bei 2,0 s Restzeit des GCD:
+Tetragrammaton, wenn es gemessen 20 % heilt; sonst Benediktion.
+
+*Optionen.* (0) Nichts ändern: Jeder angekündigte Flächenzauber im Bereich und jeder fallende Verlauf geben Benediktion
+für jeden unter 30 % frei, auch für den Wiederbelebten unter Schutz und vor einem kleinen Treffer; sie fehlt dann beim
+nächsten Tankschaden. (a) Die Regel oben. (b) Frisch Wiederbelebte ganz von Benediktion ausnehmen: verfehlt seine
+Vorgabe, die sie bei einem Treffer nach dem Fenster zulässt, und den Rest seiner Präzisierungen. (c) Benediktion in der
+Reihenfolge nach Tetragrammaton stellen, ohne zu rechnen: gibt Tetragrammaton auch dort aus, wo es nicht reicht, und
+schiebt Benediktion um eine Ausführungssperre hinter einen Treffer, der gleich landet. (d) Rückbau: die Option „…only on a
+target in danger“ aus. *Abwägung:* (a) Stärken: Die Vollheilung bleibt für den Fall, für den sie da ist; der Gefährdete
+bekommt die günstigeren Heilungen, die ihn nach seinen Worten meist tragen. Schwächen: Ein gemessener Anteil kann den
+Treffer unterschätzen (die Tabellen behalten den kleinsten oder einen gealterten Wert); dagegen die Linie der kritischen
+Klasse als Rest und das Lernen nach dem ersten Fehlschlag. Chancen: Mit jedem Messwert wird die Regel genauer.
+Bedrohungen: Ein Patch, der einen Treffer verstärkt, kostet einmal, dann gilt die Aktion als ungemessen. (0) verschwendet
+die Vollheilung in jeder solchen Lage; (b) und (c) verfehlen den Wortlaut; (d) ist das Verhalten vor A180. *Bilanz:* (a)
+überwiegt; ihr Preis ist ein einmaliger Fehlschlag je unterschätzter Aktion und Gebiet, gemildert durch die Linie.
+
+*Gegenthesen.* *Kein Defekt:* Benediktion am 09.12. war richtig, das Mitglied starb ja – widerlegt durch seine Vorgabe:
+Der Treffer lag im Schutzfenster, der Tod folgte dem eigenen Angriff. *Option falsch:* Die Reichweite des Heil-GCD könnte
+zu lang sein, sodass die Vollheilung zu spät käme – sie ist zu lang angesetzt, also gibt sie früher frei, nicht später;
+eine Heilung, die zwischen Drücken und Landen auf einen Zauber trifft, der das Ziel verfehlt, ist der Fall der kritischen
+Klasse, die den Heil-GCD selbst zuerst auf ihn lenkt. *Ausgeliefert, und nichts ändert sich – warum?* Er hat die Option
+der Gefahrenbindung aus, dann entscheidet die Schwelle allein; oder die Treffer sind ungemessen, dann bleibt es wie
+bisher. Beides zeigt die Zeile „last-resort heal …“ nicht, weil die Regel nicht hält.
+
+**Betroffene:** die vier Heiler des Forks (Option ab Werk an, ihr Text beschreibt die Regel); fremde Heilrotationen
+rufen die Prüfung nicht. Die Zielwahl der Heilung (Klassen unten) bleibt unberührt: Der Gefährdete wird nicht übergangen,
+nur die teuerste Antwort auf ihn.
+
+**Gilt für jeden Heiler, nicht nur den Weißmagier** (A180, sein Profil umfasst alle Kampfjobs). Dieselbe Prüfung (seit A1040 `ObjectHelper.NeedsLastResortHeal`, unten „Der letzte Ausweg“) steht vor der teuersten Einzelheilung jedes Heilers, jeweils hinter einer eigenen Einstellung, ab Werk an: Benediction (Weißmagier), Excogitation als Heilung (Gelehrter, auch unter Recitation; der Auslöser von Recitation für Excogitation fragt dasselbe, sonst ginge Recitation für einen Tank ohne Gefahr raus und verfiele, A280), Taurochole als Heilung (Weiser) und die **letzte** Ladung Essential Dignity (Astrologe). Bei Essential Dignity nur die letzte: Die ersten Ladungen laden hintereinander nach, eine davon auszugeben lässt den Tank nicht ohne Antwort; die letzte schon. Hält die Strategie „Prioritize Essential Dignity over single target GCD heals when available" die GCD-Heilungen für Essential Dignity zurück, dann nur, solange es jetzt gehen kann: Wartet die letzte Ladung auf Gefahr, bekommt das Ziel die kleineren Heilungen, die der Text der Gefahrenbindung verspricht (A403). Ebenso beim Weisen: Druochole wartet auf Taurochole nur, solange Taurochole gehen kann, nicht, während es auf Gefahr wartet (A405). Die Verteidigungspfade (Excogitation, Taurochole, Haima) bleiben unberührt — sie laufen nur, wenn eine Abwehr angefordert ist, also bei Gefahr.
 
 **Auch die Heilschwellen der Jobs lesen die Vorausschau** (A191): Regen, Essential Dignity, Synastry,
 Aspected Benefic, Taurochole, Krasis, Soteria, Pneuma, Kardia, Benediction, Excogitation, Emergency Tactics,
@@ -124,7 +194,7 @@ wurde oder nicht. Vier Größen also, und keine davon genügt allein:
 |---|---|---|
 | **Effektive Gesundheit, absolut** | Wie viele Punkte liegen zwischen ihm und dem Tod? | ja — `GetEffectiveHp` (Gesundheit plus Barriere); die Zielwahl liest sie vorausberechnet in Klasse 1 und, bei angekündigtem Flächenschaden, in Klasse 3 |
 | **Aggro** | Bekommt er gerichteten Schaden — Auto-Angriffe, Tankbuster? | ja — `DataCenter.TargetedPartyMembers`, je Bild aus den Zielen der Gegner; die Zielwahl liest sie in Klasse 2 |
-| **Angekündigter Flächenschaden** | Kommt Schaden, der ihn ohne Aggro trifft? | ja — die Zielwahl liest in Klasse 3 `DataCenter.AreaHitAnnounced`: Flächenmarker auf der Gruppe, gelisteter Cast, großer gemessener auch unterbrechbar, BossModReborn-Raidwide im Minderungsfenster — ohne das Minderungsurteil aus `13-aoe-damage-classification.md` (A271). `IsUnderThreat` liest weiter `IsHostileCastingAOE` mit Urteil (Abschnitt „Vorgabe des Auftraggebers“) |
+| **Angekündigter Flächenschaden** | Kommt Schaden, der ihn ohne Aggro trifft? | ja — die Zielwahl liest in Klasse 3 `DataCenter.AreaHitAnnounced`: Flächenmarker auf der Gruppe, gelisteter Cast, großer gemessener auch unterbrechbar, BossModReborn-Raidwide im Minderungsfenster — ohne das Minderungsurteil aus `13-aoe-damage-classification.md` (A271). Die Vollheilung fragt je Mitglied den gemessenen Anteil (`DataCenter.LastResortDeficit`, „Der letzte Ausweg“) |
 | **Eingehende Schadensrate** | Wie schnell schwindet der Puffer? | **ja, seit A91** — `RecordedHP` trägt die Gruppe mit, `GetTTK` antwortet für Mitglieder, `GetCorrectedTTK` teilt den Schätzfehler heraus. Die Zielwahl liest sie über die vorausberechnete Gesundheit (Stufe 3) |
 
 Aus den ersten beiden folgt der Puffer, aus allen vieren die **Zeit bis zum Tod**. Sie ist **vorhanden**:
@@ -415,8 +485,8 @@ wen der Strom trifft.
 
 **Die Aggro steht ebenfalls.** `DataCenter.TargetedPartyMembers` wird in `TargetUpdater.UpdateLists` einmal
 je Bild aus den `TargetObjectId` der Gegner gefüllt — ein Durchlauf über die Gegner, danach ist „wird
-angegriffen" eine Nachschlageoperation. Gelesen wird sie von `ObjectHelper.IsUnderThreat` (Wahl des **Mittels**)
-und von `DangerClassTarget` (Klasse 2 der Zielwahl).
+angegriffen" eine Nachschlageoperation. Gelesen wird sie von `DangerClassTarget` (Klasse 2 der Zielwahl); die Wahl des **Mittels** liest seit A1040 den
+Schaden, den sie bringt, im Verlauf („Der letzte Ausweg“).
 
 **Kosten der Erhebung, gemessen am Ort:** Die Aggro braucht keinen Vergleich je Mitglied. In
 `TargetUpdater.UpdateLists`, wo `AllHostileTargets` ohnehin einmal je Bild aufgebaut wird, sammelt
@@ -573,9 +643,11 @@ Tag folgte sie bei 13 binnen 0,3 s; die übrige (15:32:51) fiel in einen GCD, de
 (Wirktext; sein Hinweis vom 10.12.2026; in seinen Mitschnitten handelten 129 von 208 Wiederbelebten vor ihrem Ende,
 Konzept 11, „Nach der eigenen Wiederbelebung“). Sie steht deshalb nicht unter den Zuständen, die eine Heilung
 entbehrlich machen (`StatusHelper.NoNeedHealingStatus`), und ein Wiederbelebter unter der Linie steht in Klasse 1 –
-so am Fall oben: Er griff um 10,076 an und verlor den Schutz 0,27 s vor dem Treffer. Abweichend davon lässt der
-Dunkelritter Schild und Minderung auf das schwächste Mitglied an einem Wiederbelebten vorbei (TODO „Dunkelritter:
-kein Schild auf einen Wiederbelebten“).
+so am Fall oben: Er griff um 10,076 an und verlor den Schutz 0,27 s vor dem Treffer. Das Mittel wählt die Regel „Der
+letzte Ausweg“ (oben): Die Vollheilung zählt für ihn nur Schaden nach dem Ende des Fensters; am Fall oben lag der
+Treffer darin, Benediktion ginge dort seit A1040 nicht mehr. Der Dunkelritter lässt Schild und Minderung auf das
+schwächste Mitglied an einem Wiederbelebten vorbei, solange dieser den Status trägt, auch vor einem Treffer nach dem
+Fenster (TODO „Dunkelritter: kein Schild auf einen Wiederbelebten“).
 
 *Wie oft:* In jeder Kette harter Zauber gibt RSR den GCD ab dem Vorlauf ins Spiel, das ihn bis zum freien GCD hält. Rückt
 ein Mitglied erst danach in Klasse 1 – also in den letzten rund 0,5 s vor dem GCD –, traf jede Notfallfähigkeit bisher
@@ -622,7 +694,13 @@ was nur Zeit kostet, darf bleiben).
 
 *Gegenthesen.* *Kein Defekt:* Das Mitglied wäre auch mit Benediktion gestorben – widerlegt: 180.133 LP gegen 102.055
 Schaden, und Benediktion wäre vor 10,076 wirksam gewesen (spätestens 10,08 bei 0,3 s Latenz; im ungünstigsten Fall
-handelt das Mitglied gleichzeitig, der Treffer kommt erst 0,27 s danach). *Option falsch:* `UseActionLocation` könnte bei
+handelt das Mitglied gleichzeitig, der Treffer kommt erst 0,27 s danach). Seit A1040 gibt die Regel „Der letzte
+Ausweg“ Benediktion an diesem Fall nicht mehr frei (Treffer im Schutzfenster); die Warteschlange bleibt ein Defekt für
+jede Notfallfähigkeit, die sie freigibt, so für den Tank vom 01.11. Im zweiten Fall (15:41) traf das Mitglied nach dem Treffer
+um 11,407 (19.203 von 181.347 LP) bis 15:41:16 kein gegnerischer Schaden mehr; die laufenden Zauber Gaea-Strom (Landung
+12,80 und 14,85) trafen es nicht. Nötig war die Vollheilung dort nach dem Verlauf nicht; ob die Regel sie freigegeben
+hätte, hängt an der Rate nach dem Treffer und daran, ob Gaea-Strom gelistet ist und das Mitglied nach seiner Form
+erreicht – beides zeigt der Mitschnitt nicht. *Option falsch:* `UseActionLocation` könnte bei
 eingereihter Aktion ablehnen – dann bleibt es beim bisherigen Verhalten, und die Zeile zeigt „refused“; oder sie könnte
 die Warteschlange leeren – dann zeigt die Zeile „-> none“, und RSR reiht den GCD neu ein. Beides ist am ersten Fall
 sichtbar und kostet höchstens eine Anfrage. *Ausgeliefert, und nichts ändert sich – warum?* Klasse 1 kommt erst, wenn

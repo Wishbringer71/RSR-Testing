@@ -42,10 +42,11 @@ public sealed partial class SGE_Reborn : SageRotation
 
 	// The owner's rule, first built for Benediction (BenedictionNeedsThreat): an emergency measure only
 	// where there is danger, otherwise a HoT and the smaller heals are enough. Every healer carries one,
-	// so the rule reads the same shared check (ObjectHelper.IsUnderThreat) on each.
-	[RotationConfig(CombatType.PvE, Name = "Taurochole as a heal only on a target in danger",
-		Tooltip = "In a fight: Taurochole heals only a member who is attacked, cast at, under an announced area "
-			+ "cast or measurably falling, so the tank keeps it.\nOff: the health threshold alone decides.")]
+	// so the rule reads the same shared check (ObjectHelper.NeedsLastResortHeal) on each: since 10.12.2026 only where the
+	// smaller heals in the time left would not keep the member alive (concept 07, "Der letzte Ausweg", A1040).
+	[RotationConfig(CombatType.PvE, Name = "Taurochole as a heal only as the last resort",
+		Tooltip = "In a fight: Taurochole heals only a member the next hit would leave near death, so the tank keeps it.\n"
+			+ "Counts hits no heal spell can still answer, by measured size; for a freshly raised member only after his protection.\nOff: the health threshold alone decides.")]
 	public bool TaurocholeNeedsThreat { get; set; } = true;
 
 	// The owner's rule for shield healers (concept 15, V1): the same pull upkeep as the white mage's
@@ -389,7 +390,7 @@ public sealed partial class SGE_Reborn : SageRotation
 		var taurocholeHeld = false;
 		if (TaurocholePvE.CanUse(out act))
 		{
-			if (!TaurocholeNeedsThreat || TaurocholePvE.Target.Target.IsUnderThreat())
+			if (!TaurocholeNeedsThreat || TaurocholePvE.Target.Target.NeedsLastResortHeal(TaurocholePvE))
 			{
 				return true;
 			}

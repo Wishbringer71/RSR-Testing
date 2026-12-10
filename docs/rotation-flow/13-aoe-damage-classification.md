@@ -1043,7 +1043,7 @@ Erhoben am Code (12.10.2026): `AreaCastIsWorthMitigating` sitzt in `IsHostileCas
 | Leser | Wirkung der Unterdrückung |
 |---|---|
 | `StateUpdater` → `AutoStatus.DefenseArea` (hinter `UseAoeDefense`, über `IsHostileCastingAOEForMyDefense`) | die gemeinte: keine Gruppenminderung auf eine Bagatelle |
-| `ObjectHelper.IsUnderThreat`, zweiter Arm | die Bagatellfläche hält die Notfall-Vollheilung nicht mehr frei — **gewollt**, es ist der Fall aus der Rezz-Meldung |
+| bis A1040 `ObjectHelper.IsUnderThreat`, zweiter Arm | die Bagatellfläche hielt die Notfall-Vollheilung nicht mehr frei — **gewollt**, der Fall aus der Rezz-Meldung; seit A1040 fragt die Vollheilung ihre eigene, mitgliedsgenaue Messung (`DataCenter.LastResortDeficit`, Konzept 07, „Der letzte Ausweg“) |
 | Diagnosezeile der Gruppe, Feld `IsHostileCastingAOE` | keine, Anzeige |
 | Listenverwaltung, Spalte je Aktion | keine, Anzeige |
 
@@ -1067,15 +1067,13 @@ Tank mit dem niedrigsten Prozentwert statt des Schadensausteilers mit den wenigs
 
 **Kein unerwarteter Verbraucher, und der zweite ist der Grund, warum diese Frage gestellt werden
 musste:** Ein gelernter Flächencast, der zwei Prozent nimmt, hielt Benediction genauso frei wie einer,
-der sechzig nimmt. `IsUnderThreat` behält daneben seine beiden anderen Arme, Aggro und fallende
-Gesundheit — zurückgehalten wird die Vollheilung also nur bei einem Ziel, das weder beschossen wird
-noch fällt.
+der sechzig nimmt. Seit A1040 fragt die Vollheilung das nicht mehr über diese Flagge, sondern je Mitglied, ob der
+nächste Schaden, den kein Heil-GCD mehr erreicht, es nach seinem gemessenen Anteil unter die kritische Linie bringt
+(Konzept 07, „Der letzte Ausweg“).
 
-**Was dabei ungelöst bleibt, ist benannt und kein neuer Befund:** Die Flächenfrage wird gruppenweit
-beantwortet („bringt der Einschlag irgendwen unter die Schwelle"), `IsUnderThreat` fragt aber für ein
-**bestimmtes** Mitglied. Steht der Tank knapp über der Schwelle, gilt die Gefahr auch für den
-Gerezzten. Das ist das Verhalten von vorher und durch diesen Baustein nicht verschärft; die
-mitgliedsgenaue Fassung steht unten als Chance.
+**Die gruppenweite Antwort galt bis A1040 auch für die Vollheilung:** Stand der Tank knapp über der Schwelle, galt
+die Gefahr auch für den Gerezzten. Die mitgliedsgenaue Fassung (unten, „Er macht die Gefahrenfrage mitgliedsgenau“)
+ist seitdem gebaut.
 
 ## Der Vorfilter davor: der unterbrechbare Cast
 
@@ -1126,13 +1124,12 @@ Protokoll 04.–10.10.2026 285 Treffer, 181 ohne Entscheidung — 3 davon gelist
 Wirkzeit (keinem Cast vorhersehbar, nur BossModReborn oder ein Marker kündigt sie an), 41 nicht auf der
 ausgelieferten Liste, 62 gelistet mit langer Wirkzeit, aus älteren Builds, deren Ursachen A272 und A277 behoben
 haben (leere Landungen, Helfer); im Protokoll vom 13.10.2026 30 Treffer, 14 ohne Entscheidung, davon 10
-Meteoreinschlag von Helfern (A277), kein kurzer Cast. Das Fenster zu weiten träfe alle Jobs und die Notfallheilung
-über `IsUnderThreat` für keinen gemessenen Fall; es bleibt. Ebenso bleibt die Tankbuster-Einschränkung für
+Meteoreinschlag von Helfern (A277), kein kurzer Cast. Das Fenster zu weiten träfe alle Jobs für keinen gemessenen Fall; es bleibt. Ebenso bleibt die Tankbuster-Einschränkung für
 Magier aus A9/C10, seiner Meldung, sie feuere zu oft.
 
-**Getrennt gehalten statt gelockert, und das ist Absicht:** `IsHostileCastingAOE` speist auch
-`ObjectHelper.IsUnderThreat` und darüber die Notfallheilung des Weißmagiers. Ein Lockern dort
-verschöbe zwei Pfade auf einmal. Der neue Weg hängt allein an der Verteidigungsflagge.
+**Getrennt gehalten statt gelockert, und das ist Absicht:** `IsHostileCastingAOE` speiste bis A1040 auch die
+Notfallheilung des Weißmagiers; ein Lockern hätte zwei Pfade auf einmal verschoben. Der neue Weg hängt allein an der
+Verteidigungsflagge.
 
 ## Was die Bewertung im Kampf ändert
 
@@ -2106,11 +2103,9 @@ Statussätzen vor — eine gepflegte Tabelle mit genau der Alterung, die dieses 
 Ein angekündigter Cast mit bekanntem Potential **ist** die Vorausschau auf den ersten Treffer, und sie
 kommt ohne Statussätze aus.
 
-**Er macht die Gefahrenfrage mitgliedsgenau.** `ObjectHelper.IsUnderThreat` fragt über
-`IsHostileCastingAOE`, ob ein unbewerteter oder ein als lohnend bewerteter Flächencast läuft — eine Antwort
-für die ganze Gruppe („bringt er irgendwen unter die Schwelle"). Mit dem Potential wird daraus „bringt dieser
-Einschlag **dieses** Mitglied unter die Heilschwelle"; dann hielte ein Treffer, der nur den Gerezzten
-gefährdet, die Notfall-Vollheilung nicht für den gesunden Tank frei. Nicht gebaut.
+**Er macht die Gefahrenfrage mitgliedsgenau** – gebaut in A1040 (Konzept 07, „Der letzte Ausweg“): Die
+Notfall-Vollheilung fragt je Mitglied, ob der Einschlag **dieses** Mitglied nach seinem gemessenen Anteil unter die
+kritische Linie bringt, statt über `IsHostileCastingAOE` eine Antwort für die ganze Gruppe zu lesen.
 
 **Die Güte der eigenen Schätzung wird hier nicht gemessen — und die Bauform dafür steht schon.**
 Der abgelegte Anteil ist eine Vorhersage: „so hart schlägt diese Aktion beim nächsten Mal“. Ob sie

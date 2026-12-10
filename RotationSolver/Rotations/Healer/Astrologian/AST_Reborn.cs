@@ -96,10 +96,11 @@ public sealed partial class AST_Reborn : AstrologianRotation
 
 	// The owner's rule, first built for Benediction (BenedictionNeedsThreat): an emergency measure only
 	// where there is danger, otherwise a HoT and the smaller heals are enough. Every healer carries one,
-	// so the rule reads the same shared check (ObjectHelper.IsUnderThreat) on each.
-	[RotationConfig(CombatType.PvE, Name = "Last charge of Essential Dignity only on a target in danger",
-		Tooltip = "In a fight: the last charge of Essential Dignity goes only to a member who is attacked, cast "
-			+ "at, under an announced area cast or measurably falling.\nOff: the health threshold alone decides.")]
+	// so the rule reads the same shared check (ObjectHelper.NeedsLastResortHeal) on each: since 10.12.2026 only where the
+	// smaller heals in the time left would not keep the member alive (concept 07, "Der letzte Ausweg", A1040).
+	[RotationConfig(CombatType.PvE, Name = "Last charge of Essential Dignity only as the last resort",
+		Tooltip = "In a fight: the last charge of Essential Dignity only for a member the next hit would leave near death.\n"
+			+ "Counts hits no heal spell can still answer, by measured size; for a freshly raised member only after his protection.\nOff: the health threshold alone decides.")]
 	public bool EssentialDignityNeedsThreat { get; set; } = true;
 
 	[RotationConfig(CombatType.PvE, Name = "Prioritize Essential Dignity over single target GCD heals when available")]
@@ -320,7 +321,7 @@ public sealed partial class AST_Reborn : AstrologianRotation
 		if (EssentialDignityPvE.Cooldown.CurrentCharges == 1 && EssentialDignityPvE.CanUse(out act, usedUp: true))
 		{
 			if (EssentialDignityPvE.Target.Target?.GetForecastHealthRatio(true) < EssentialDignityLast
-				&& (!EssentialDignityNeedsThreat || (EssentialDignityPvE.Target.Target?.IsUnderThreat() ?? false)))
+				&& (!EssentialDignityNeedsThreat || (EssentialDignityPvE.Target.Target?.NeedsLastResortHeal(EssentialDignityPvE) ?? false)))
 			{
 				return true;
 			}
@@ -566,7 +567,7 @@ public sealed partial class AST_Reborn : AstrologianRotation
 					&& EssentialDignityPvE.Cooldown.CurrentCharges == EssentialDignityPvE.Cooldown.MaxCharges))
 			&& EssentialDignityPvE.CanUse(out _, usedUp: true)
 			&& (EssentialDignityPvE.Cooldown.CurrentCharges > 1 || !EssentialDignityNeedsThreat
-				|| (EssentialDignityPvE.Target.Target?.IsUnderThreat() ?? false));
+				|| (EssentialDignityPvE.Target.Target?.NeedsLastResortHeal(EssentialDignityPvE) ?? false));
 
 		if (shouldUseEssentialDignity)
 		{

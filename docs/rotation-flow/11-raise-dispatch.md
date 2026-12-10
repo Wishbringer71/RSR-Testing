@@ -783,7 +783,8 @@ Entscheidungszeilen wären nur bei einem offenen Pfad gekommen, und bei 21 % lag
 - *Sein Hinweis (10.12.2026):* „Nach einem rezz ist man kurzfristig unverwundbar. Wenn man aber nicht auf einen Health
   wartet und sofort wieder angreift, verschwindet diese mit dem gestarteten Angriff.“ Deckt sich mit dem Wirktext und
   den 208 Fenstern; Fall vom 09.12.2026, 11:45 (A1036): Das Mitglied griff 1,25 s nach der Annahme an; 0,27 s später traf
-  es „Augen auf“ tödlich, das es unter dem Schutz nicht getroffen hätte.
+  es „Augen auf“ tödlich, das es unter dem Schutz nicht getroffen hätte. Welches Heilmittel ein Wiederbelebter bekommt,
+  regelt Konzept 07, „Der letzte Ausweg“ (A1040): die Vollheilung nur für Schaden nach dem Fenster.
 - 208 Fenster. Die Unverwundbarkeit endete auf die Millisekunde mit dem *Beginn* eines Zaubers (Zeile 20, etwa
   Vitra, Kurieren, Karfunkel-Beschwörung), mit jeder sofortigen Aktion, mit einem Gegenstand und mit dem Reittier. Ein
   Zauber kostet sie also schon beim Beginn, nicht erst bei der Wirkung.

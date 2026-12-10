@@ -30639,7 +30639,8 @@ verhindert den zweiten.
 - *Im Code:* Die eigene Figur hält jede Aktion unter dem Schutz außer Heilung und Abwehr bei Gefahr (A539,
   `MaySpendRaiseProtection`). Ein Wiederbelebter in der Gruppe gilt als ungeschützt (Status 418 nicht in
   `NoNeedHealingStatus`) und steht unter der Linie in Klasse 1 – deshalb galt ihm die Benediktion um 09,247. Abweichung:
-  `DRK_Reborn.CanUseOnLowestBelow` lässt The Blackest Night und Oblation an jedem Wiederbelebten vorbei (Upstream
+  `DRK_Reborn.CanUseOnLowestBelow` lässt The Blackest Night und Oblation an einem Wiederbelebten vorbei, solange er den
+  Status trägt (berichtigt in A1040) (Upstream
   352f77f8f, 11.01.2026, ohne Grund); neu im TODO „Dunkelritter: kein Schild auf einen Wiederbelebten“.
 - *Eingetragen:* Konzept 11, „Nach der eigenen Wiederbelebung“ (Mechanik), Konzept 07, „Hinter dem eingereihten GCD“
   (Absatz „Der Wiederbelebte gilt als ungeschützt“).
@@ -30647,6 +30648,38 @@ verhindert den zweiten.
   freizugeben brächte ein bis zwei GCDs je eigener Wiederbelebung, einen Gewinn im Promillebereich gegen den Schutz vor
   unangekündigten Treffern (7 von 208 Fenstern) – keine Abwägung, die ich gegen eine Sicherheitsentscheidung vorlege.
 - *Prüfgrad:* statisch (Code, Wirktext, Mitschnitt).
+
+### A1040 · Die Vollheilung als letzter Ausweg (10.12.2026)
+
+- *Seine Worte (Präzisierungen seiner Vorgabe aus A180, 10.12.2026):* „benediction gilt nur für frisch gerezzte, wenn
+  danach ein gegnerisches schadensevent ansteht. nicht für den selbst verschuldeten frühzeitigen angriff. da gilt ein
+  normaler heal und ein hot, der dann zum maximum hp aufschließt.“ – „und selbst beim gegnersischen schadensevent muss
+  berücksichtigt werde, wieviel schaden voaussichtlich entstehen wird. der spieler soll überleben. das geht meist auch
+  ohne volle hp“ – „benediction ist der letzte ausweg, wenn andere heals und hots in der verbleibenden zeit nicht zum
+  überleben ausreichen“ – „es ist in solchen fällen nicht das mittel erster wahl“.
+- *Befund am Code:* `ObjectHelper.IsUnderThreat` gab die teuerste Einzelheilung aller vier Heiler frei, sobald irgendein
+  bewerteter oder unbewerteter Flächenzauber im Landefenster lief (`IsHostileCastingAOE`, gruppenweit), ein Gegner das
+  Mitglied angriff oder seine Gesundheit irgendwie fiel – ohne Größe, ohne Zeit bis zum Treffer, ohne das Schutzfenster.
+  Fall 09.12., 11:45: Benediktion um 09,247 auf das frisch Wiederbelebte Mitglied, weil „Augen auf“ gewirkt wurde, das
+  um 10,344 im Fenster bis 13,83 landete.
+- *Gebaut:* `DataCenter.LastResortDeficit` (je Mitglied: Schaden, den kein Heil-GCD mehr erreicht, nach gemessenem
+  Anteil gegen die Linie der kritischen Klasse; ungemessen wie bisher frei; im Schutzfenster nur Schaden danach),
+  `LastResortHeal` (Fenster ab Status 418 bis zum ursprünglichen Ende, Lernen nach einem Fehlschlag je Aktion und
+  Gebiet), `ObjectHelper.NeedsLastResortHeal` statt `IsUnderThreat` in Weißmagier, Gelehrtem, Weisem, Astrologe;
+  Weißmagier: Tetragrammaton zuerst, wo seine gemessene Heilmenge das Fehlende deckt. Aggro allein gibt die Vollheilung
+  nicht mehr frei; ihren Schaden misst der Verlauf, die Zielwahl liest sie weiter (Klasse 2). Optionstexte der vier
+  Heiler beschreiben die Regel. `check_emergency_heal_threat.py` prüft die neuen Teile, Selbsttest je Teil.
+- *Optionen, Abwägung, Gegenthesen:* Konzept 07, „Der letzte Ausweg“. Zweiter Fall vom 09.12. (15:41) am Mitschnitt
+  geprüft: Nach dem Treffer um 11,407 traf das Mitglied kein Schaden mehr; die Vollheilung war dort nicht nötig.
+- *Konzeptstellen nachgezogen:* Konzept 07 (Gefahr, Tabelle der Größen, Aggro, Fallabschnitt, Wiederbelebter),
+  Konzept 13 (Leser von `IsHostileCastingAOE`, mitgliedsgenaue Gefahrenfrage jetzt gebaut), Konzept 11 (Verweis). TODO:
+  Dunkelritter berichtigt (der Filter greift nur, solange der Status steht; meine Wirkungsangabe in A1039 „greift er
+  sofort an, … steht er … ohne den Schild“ war falsch), neu „Günstigere Sofortheilung vor der teuersten: Gelehrter,
+  Weiser, Astrologe“.
+- *Vorhersage:* `DefenseTrace.log` einer Heilersitzung zeigt „last-resort heal held: …“ (`last-resort-held`), und keine
+  Zeile „last-resort heal hold underestimated“ folgt (`last-resort-hold-survived`); eine solche Zeile zeigt, dass ein
+  gemessener Anteil zu klein war, und die Aktion gilt danach im Gebiet als ungemessen.
+- *Prüfgrad:* Compile, Prüfskript mit Selbsttest; Laufzeit offen (Vorhersagen oben).
 
 ## B · Commit-Register (Fork vs. `upstream/main`)
 

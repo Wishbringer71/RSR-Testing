@@ -120,26 +120,38 @@ public static partial class ObjectHelper
 		return false;
 	}
 
-	internal static bool IsUnderThreat(this IBattleChara battleChara)
+	/// <summary>
+	/// Whether the last-resort heal <paramref name="heal"/> - Benediction, Excogitation or Taurochole as a heal, the last
+	/// charge of Essential Dignity - is the answer for <paramref name="member"/>: the next damage no heal GCD can still
+	/// answer would leave him near death (<see cref="DataCenter.LastResortDeficit"/>), by more than the cheaper heal the
+	/// job has ready covers (<paramref name="cover"/>, a share of his maximum HP; zero when none). Concept 07, "Der letzte
+	/// Ausweg" (A1040).
+	/// </summary>
+	/// <remarks>
+	/// The owner's rule: the emergency heal only "falls gefahr bevorsteht" (A180), and since 10.12.2026 only "wenn andere
+	/// heals und hots in der verbleibenden zeit nicht zum überleben ausreichen" - "nicht das mittel erster wahl". A hold
+	/// that rests on a measured hit is noted, and a hit that then leaves him near death counts as unmeasured in this area
+	/// (<see cref="LastResortHeal"/>).
+	/// </remarks>
+	internal static bool NeedsLastResortHeal(this IBattleChara member, IAction heal, float cover = 0f)
 	{
-		if (battleChara == null)
+		if (member == null)
 		{
 			return true;
 		}
 
-		if (DataCenter.TargetedPartyMembers.Contains(battleChara.GameObjectId))
+		if (!DataCenter.LastResortDeficit(member, LastResortHeal.RaiseWindowLeft(member), out var deficit, out var reliedOn,
+			out var reliedLandsIn))
 		{
-			return true;
+			if (reliedOn != 0)
+			{
+				LastResortHeal.NoteHeld(member, reliedOn, reliedLandsIn, heal.ID);
+			}
+
+			return false;
 		}
 
-		if (DataCenter.IsHostileCastingAOE)
-		{
-			return true;
-		}
-
-		// A finite time to zero means the health is falling on balance - net of every mitigation,
-		// barrier and foreign heal. NaN means it is not, which is the answer this asks for.
-		return !float.IsNaN(battleChara.GetCorrectedTTK());
+		return cover <= 0f || deficit > cover;
 	}
 
 	/// <summary>

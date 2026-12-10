@@ -12,5 +12,19 @@
   "kind": "each",
   "situation": "emergency heal ahead of the queue: .+ executed, GCD left [0-9.,]+ s, game queue #[0-9]+",
   "match": "game queue (#[0-9]+) -> \\1$"
+ },
+ {
+  "id": "last-resort-held",
+  "archive": "A1040",
+  "kind": "present",
+  "situation": "last-resort heal held: ",
+  "match": "last-resort heal held: .+ for .+ at [0-9]+ ?%, .+ #[0-9]+ in [0-9.,]+ s measured survivable"
+ },
+ {
+  "id": "last-resort-hold-survived",
+  "archive": "A1040",
+  "kind": "absent",
+  "situation": "last-resort heal held: ",
+  "match": "last-resort heal hold underestimated: "
  }
 ]
