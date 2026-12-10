@@ -6,12 +6,23 @@ namespace RotationSolver.Rotations;
 public partial class CustomRotation
 {
 	/// <summary>
+	/// The heal ability <see cref="EmergencyHealAheadOfGcd"/> reported in this update, or null; cleared in
+	/// <see cref="TryInvoke"/>. Only this one ability goes past the locks of the last half second before the GCD and
+	/// past a GCD the game has already queued (concept 07, "Hinter dem eingereihten GCD", A1036).
+	/// </summary>
+	internal static IAction? EmergencyHealAhead { get; private set; }
+
+	/// <summary>Whether <paramref name="action"/> is the emergency heal ability reported in this update.</summary>
+	internal static bool IsEmergencyHealAhead(IAction? action)
+		=> action != null && ReferenceEquals(action, EmergencyHealAhead);
+
+	/// <summary>
 	/// A heal ability ahead of a due GCD for a party member in the critical class (concept 07, "Die Notfallheilung
 	/// zwischen zwei Zaubern"). After a hard cast the time left to the GCD is its recast less its cast, at most half a
 	/// second for every 2.0-s heal at any spell speed, and the locks in Ability and DoAction keep that half second free:
 	/// a healer chaining Cure II never reached Benediction while the tank fell to 43 HP (01.11.2026, A478). Reported
-	/// instead of the GCD, the ability is pressed the moment the GCD comes free - DoAction lets abilities go at none
-	/// left - and the GCD follows after its animation lock. Which ability and on whom stays with the job's heal paths
+	/// instead of the GCD, the ability is pressed as soon as its own animation lock allows, past the locks of the last
+	/// half second and past a GCD already in the game's queue (A1036), and the GCD follows after its animation lock. Which ability and on whom stays with the job's heal paths
 	/// and their own conditions; it goes ahead only if it reaches a member in the critical class, because the delayed
 	/// GCD is worth it only for the one who would otherwise fall.
 	/// </summary>
@@ -33,6 +44,7 @@ public partial class CustomRotation
 				|| (AutoHealSingleAbility(nextGCD, out act) && act is IBaseAction single && ReachedCriticalMember(single) is { } bySingle
 					&& TraceEmergencyHeal(single, bySingle, nextGCD)))
 			{
+				EmergencyHealAhead = act;
 				return true;
 			}
 		}

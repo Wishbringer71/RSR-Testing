@@ -37,7 +37,8 @@ namespace RotationSolver.Commands
 			{
 				// The fork's window ahead of the GCD (ActionHelper.AbilityClipWindow) in place of a fixed half second; upstream
 				// c79f584a5 moved the check ahead of the click delay, so a refused ability no longer spends it.
-				if (DataCenter.DefaultGCDRemain <= ActionHelper.AbilityClipWindow && DataCenter.DefaultGCDRemain > 0f)
+				if (DataCenter.DefaultGCDRemain <= ActionHelper.AbilityClipWindow && DataCenter.DefaultGCDRemain > 0f
+					&& !CustomRotation.IsEmergencyHealAhead(ActionUpdater.NextAction))
 				{
 					return false;
 				}
@@ -77,7 +78,9 @@ namespace RotationSolver.Commands
 			if (nextAction is BaseAction baseAct)
 			{
 				// Against this action's own lock where the server has given it (A753).
-				if (baseAct.Info.IsAbility && !baseAct.Setting.IsMudra && DataCenter.DefaultGCDRemain <= ActionHelper.AbilityWindowFor(baseAct.AdjustedID) && DataCenter.DefaultGCDRemain > 0f)
+				// Except the emergency heal ability, which is worth the delayed GCD (concept 07, A1036).
+				if (baseAct.Info.IsAbility && !baseAct.Setting.IsMudra && DataCenter.DefaultGCDRemain <= ActionHelper.AbilityWindowFor(baseAct.AdjustedID) && DataCenter.DefaultGCDRemain > 0f
+					&& !CustomRotation.IsEmergencyHealAhead(baseAct))
 				{
 					return;
 				}
@@ -147,7 +150,10 @@ namespace RotationSolver.Commands
 
 				var pulse = CapturePulseSlots(nextAction);
 
-				if (nextAction.Use())
+				// The emergency heal ability runs at once through UseActionLocation, leaving a queued GCD in the queue (A1036).
+				if (CustomRotation.IsEmergencyHealAhead(nextAction) && nextAction is BaseAction ahead
+					? ahead.UseAheadOfQueue()
+					: nextAction.Use())
 				{
 
 					_lastActionID = nextAction.AdjustedID;

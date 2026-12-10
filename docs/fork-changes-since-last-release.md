@@ -5,11 +5,24 @@ What this release changes in the fight. For the whole distance from upstream, se
 
 ## Pulling enemies
 
+- **A ready check ends with its completion message.** The pull guard treats a ready check as
+  open only from its start message until "Ready check complete", the fight or a zone change.
+  Before, a finished check could stay "open" for minutes and hold your first attack.
+
 - **Earthly Star no longer pulls new packs.** A friendly ground area that also damages
   enemies, such as Earthly Star, is not placed where its area holds an enemy that is not
   fighting yet and that the pull guard protects. RSR moves it to the party member spot that
   covers the most members and pulls nothing; with no such spot it waits. This holds for every
   job and every rotation.
+
+## Healing
+
+- **An emergency heal ability no longer waits behind a queued GCD.** When a party member is
+  about to fall before a heal spell could land, the heal ability RSR picks for them (Benediction,
+  Essential Dignity and the like) now goes as soon as its own animation lock allows - also when
+  RSR has already queued the next GCD in the game. The GCD follows after the ability, a
+  fraction of a second later. Before, the ability waited until after that
+  GCD, one whole spell later.
 
 ## Tanks
 

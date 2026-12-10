@@ -30,13 +30,7 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 ## Defekte
 
-### Eine Notfallfähigkeit kommt nicht vor den eingereihten GCD · N
-*Wirkung:* Wählt RSR die Benediktion (oder eine andere Notfallfähigkeit) erst, nachdem der nächste GCD in die
-Warteschlange des Spiels eingereiht ist, läuft zuerst der GCD; ein Mitglied bei 21 % starb am 09.12. um 11:45 an der
-nächsten Fläche, die es mit Benediktion überlebt hätte (A1036). *Ort:* `ActionUpdater.IsPlayerOccupied` (sperrt bei
-`ActionQueued` mit anderer Aktion) mit `EmergencyHealAheadOfGcd`. *Nächster Schritt:* Konzept 07, „Die Notfallheilung
-zwischen zwei Zaubern“, fortschreiben (Warteschlange des Spiels: ersetzen, abbrechen oder vorbeidrücken, je am Spiel
-belegt), dann bauen.
+Keine offen.
 
 ## Offene Arbeit
 

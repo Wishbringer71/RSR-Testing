@@ -413,15 +413,9 @@ public partial class BaseAction : IBaseAction
 		}
 
 		var used = actionManager->UseAction(ActionType.Action, adjustId, targetId);
-
-		// The tankbuster plan counts its own press from this moment, before the server confirms it
-		// (concept 09, "Die Zustände je Wirken"). Its round trip is measured on the request itself, when it
-		// leaves (ActionManagerEx).
 		if (used)
 		{
-			TankbusterForecast.RecordOwnPress(adjustId, targetId);
-			SleepInterruptWatch.RecordPress(adjustId, Info.CastTime);
-			DeepDungeonCrowd.RecordPress(adjustId, targetId, Info.CastTime);
+			RecordOwnPress(adjustId, targetId);
 		}
 
 		return used;

@@ -30526,16 +30526,18 @@ verhindert den zweiten.
   eröffnen: Bereitschaftsanfrage und Countdown“, Absatz „Wann eine Anfrage offen ist“, mit Optionen, SWOT und
   Gegenthesen. *Feste Werte:* 3790, 3791 und 3794 sind Zeilen-Ids des Blatts, Identitäten der Meldung und keine
   Größe; eine Suche nach dem Text hinge am Wortlaut und endete bei derselben Id (Ausnahme in `fixed_values.json`).
-- *Befund 2, Benediktion kommt nicht vor den eingereihten GCD (offen, TODO):* Fünf Zeilen „emergency heal ahead of …“.
+- *Befund 2, Benediktion kommt nicht vor den eingereihten GCD (behoben in A1038):* Fünf Zeilen „emergency heal ahead of …“.
   11:45:09,247: Benediktion auf ein Mitglied bei 21 % nach angenommener Wiederbelebung; nicht gedrückt, der eingereihte
   GCD Resega lief (Wirkbeginn 09,583). Das Mitglied handelte um 10,076 (Ende des Schutzes nach dem Wiederaufstehen) und
   starb an „Augen auf“ (102.055 Schaden gegen 37.827 HP); mit Benediktion hätte es volle HP gehabt (180.133) und
-  überlebt. 15:32:51,607: „Benediktion refused by the game“, der eingereihte Afflatus solatii lief, keine Benediktion.
-  15:41:11,958: Benediktion erst nach dem GCD Regena, 1,2 s später. 11:50:08 und 14:41:41: gedrückt. Ursache am Code:
+  überlebt. 15:32:51,607: „Benediktion refused by the game“ – nicht die Sperre von RSR (sie hätte das Drücken
+  verhindert), sondern das Spiel: Die Anfrage für Afflatus solatii lag schon beim Server („request without an answer“),
+  er wirkte um 51,839 und heilte das Mitglied. 15:41:11,958: Benediktion erst nach dem GCD Regena, 1,2 s später. 11:50:08 und 14:41:41: gedrückt. Ursache am Code:
   `ActionUpdater.IsPlayerOccupied` (Upstream 9a401a4b0, 02.09.2025) sperrt jedes Drücken, solange die Warteschlange des
   Spiels (`ActionManager.ActionQueued`, `QueuedActionId`) eine andere Aktion hält; eine Notfallfähigkeit, die nach dem
   Einreihen des GCD gewählt wird, kommt nicht davor. Gegenprobe: Von 14 Zeilen „Benediktion refused by the game without
   a reason“ folgte die Benediktion bei 13 binnen 0,3 s (Mitschnitt, Zeile 21 deiner Figur); nur 15:32:51 blieb ohne.
+  Behoben in A1038.
   Konzept 07, „Die Notfallheilung zwischen zwei Zaubern“, wird vor jeder Änderung fortgeschrieben.
 - *Todesfälle deiner Figur (Maschinist, Shinryu):* 19:07:27 nach Schweifklapser (41 %) und Rückstoß ohne Treffer
   [Schätzung: Sturz]; 19:19:01 Flutwelle, Rückstoß der ganzen Gruppe; 19:26:02 nach dem Tod beider Tanks 28 s
@@ -30585,6 +30587,40 @@ verhindert den zweiten.
 - Umfang: 4 von 4 Upstream-Commits, 18 von 18 Dateien; 16 im ganzen Diff gelesen, Status- und Hinweisfenster nur auf
   Schließen, Anzeige und Einstellungen. Je Änderung mit Wirkung im Kampf ein Loop (Sprint, Guardian); die übrigen sind
   Oberfläche ohne Fork-Regel außer der Schließprüfung.
+
+### A1038 · Die Notfallheilung überholt einen eingereihten GCD (10.12.2026)
+
+- *Anlass:* Befund 2 aus A1036, TODO „Eine Notfallfähigkeit kommt nicht vor den eingereihten GCD“. Clyteum 09.12.,
+  11:45: Benediktion um 09,247 gemeldet, Resega seit 08,859 eingereiht; das Mitglied bei 21 % starb um 10,344 an
+  „Augen auf“. Eald'narche, 15:41: Benediktion 1,14 s nach der Meldung, erst nach Regena.
+- *Ursache am Code:* drei Sperren. `ActionUpdater.IsPlayerOccupied` lässt nichts drücken, solange die Warteschlange des
+  Spiels eine andere Aktion hält (Upstream eb794a4e4, 21.04.2023, „fixed with action ahead“: vorher sperrte jede
+  eingereihte Aktion, seitdem nur eine andere als die gemeldete). `RSCommands.CanDoAnAction` und `DoAction` halten
+  Fähigkeiten in der letzten halben Sekunde vor dem GCD zurück. A479 hatte den Rest „GCD schon eingereiht“ als Preis
+  stehen lassen, ohne den Weg über `UseActionLocation` zu prüfen.
+- *Grundlagen:* FFXIVClientStructs 72cb1757 (09.12.2026): `UseAction` reiht kurz vor der Verfügbarkeit ein,
+  `UseActionLocation` führt sofort aus und „skips queueing“; BossModReborn e1da3f58 (06.12.2026) führt jede Aktion so aus.
+  Unbelegt bleibt, ob die Warteschlange danach stehen bleibt; die neue Zeile misst es an jedem Fall.
+- *Gebaut:* `CustomRotation.EmergencyHealAhead` (gesetzt nur, wenn `EmergencyHealAheadOfGcd` eine Fähigkeit meldet,
+  geleert in `TryInvoke`); die drei Sperren gelten für sie nicht; `DoAction` führt sie mit `BaseAction.UseAheadOfQueue`
+  aus (`UseActionLocation`, Buchführung des Drückens gemeinsam mit `Use` in `RecordOwnPress`). Spur „emergency heal ahead
+  of the queue: <Aktion> #<Id> executed|refused, GCD left <s>, game queue <vorher> -> <nachher>“, eine Zeile je Ergebnis,
+  eine abgelehnte Serie einmal. Konzept 07, „Hinter dem eingereihten GCD“, mit Optionen (0) bis (e), SWOT und
+  Gegenthesen; der Zeitpunkt des Drückens in „Was gilt“ und der Preis sind fortgeschrieben (Sperre minus Restzeit statt
+  ganzer Sperre). Verworfen: Warteschlange leeren (wartet bis zum freien GCD, schreibt Speicher), `UseAction` (unbelegt,
+  ob es ersetzt), GCD nicht einreihen (kostet jede Kette, hilft dem späten Fall nicht).
+- *Wirkung im Kampf:* Rückt ein Mitglied in den letzten rund 0,5 s vor dem GCD in Klasse 1, geht die Notfallfähigkeit
+  sofort, nicht nach dem nächsten Zauber. Am Fall 11:45 wirksam um 09,78 bis 10,08; das Mitglied behält nach dem Treffer
+  78.078 von 180.133 LP. Resega beginnt etwa 0,27 s später. Auch ohne eingereihten GCD geht sie früher und verschiebt den
+  GCD weniger. Betroffen: jeder Job, dessen Heilpfade eine Fähigkeit für Klasse 1 liefern, PvE und PvP; fremde
+  Rotationen erben es über `CustomRotation`.
+- *Vorhersagen (`predictions/2026-12-10.json`):* `emergency-ahead-executed` (die Zeile mit „executed“ erscheint),
+  `emergency-ahead-keeps-queue` (wo vorher eine Aktion eingereiht war, steht danach dieselbe). Widerlegt die zweite, geht
+  der GCD nicht verloren: RSR reiht ihn im nächsten Bild neu ein; dann wird der Text in Konzept 07 berichtigt.
+- *Unabhängige Prüfung:* keine. Die Regel hält keinen Schutz zurück und kann nicht schlechter werden als vorher: Scheitert
+  der Druck, geschieht das Bisherige; ihr Preis ist der der Regel aus A479, kleiner. Meine Entscheidung im Loop (Pflicht
+  laut „Prüfgrad“ für drehen, bewegen, Schutz zurückhalten).
+- *Prüfgrad:* Compile, Prüfskripte (70), Muster der Vorhersagen an konstruierten Zeilen; Laufzeit offen.
 
 ## B · Commit-Register (Fork vs. `upstream/main`)
 

@@ -1,0 +1,16 @@
+[
+ {
+  "id": "emergency-ahead-executed",
+  "archive": "A1038",
+  "kind": "present",
+  "situation": "emergency heal ahead of the queue: ",
+  "match": "emergency heal ahead of the queue: .+ #[0-9]+ executed, GCD left [0-9.,]+ s"
+ },
+ {
+  "id": "emergency-ahead-keeps-queue",
+  "archive": "A1038",
+  "kind": "each",
+  "situation": "emergency heal ahead of the queue: .+ executed, GCD left [0-9.,]+ s, game queue #[0-9]+",
+  "match": "game queue (#[0-9]+) -> \\1$"
+ }
+]

@@ -497,9 +497,10 @@ Diagnosis (Weiser), Glare III und Holy III – bleibt rund eine Sekunde, abzügl
 **Was gilt** (A479; in PvE und PvP, A755: die PvP-Rotationen von Astrologe, Gelehrtem und Tänzer haben
 Heilfähigkeiten). Steht ein ungeschütztes Mitglied der Gruppe in Klasse 1 – seine vorausberechnete effektive Gesundheit
 bei oder unter `HealthForDyingTanks`, ab Werk 15 % –, fragt `Invoke` die automatischen Heilfähigkeiten des Jobs auch dann,
-wenn der GCD schon ansteht, und meldet eine, die hinausgehen kann, vor dem GCD. Gedrückt wird sie, sobald der GCD frei
-ist (die Sperre in `DoAction` bleibt; bei 0 s Rest lässt sie Fähigkeiten zu), und der nächste GCD folgt nach ihrer
-Ausführungssperre. Was die Fähigkeit ist und auf wen sie geht, entscheiden wie bisher die Heilpfade des Jobs mit ihren
+wenn der GCD schon ansteht, und meldet eine, die hinausgehen kann, vor dem GCD. Gedrückt wird sie, sobald ihre eigene
+Ausführungssperre es zulässt – an den Sperren der letzten halben Sekunde vorbei und an einem GCD vorbei, den RSR schon in
+die Warteschlange des Spiels gegeben hat (A1036, unten „Hinter dem eingereihten GCD“) –, und der nächste GCD folgt nach
+ihrer Ausführungssperre. Was die Fähigkeit ist und auf wen sie geht, entscheiden wie bisher die Heilpfade des Jobs mit ihren
 eigenen Schwellen und Bedingungen – Benediktion etwa weiter erst unter „Minimum health threshold party member needs to be
 to use Benediction" und unter Bedrohung (oben, „Das Mittel richtet sich nach der Gefahr"); die Rangfolge stellt das
 Mitglied in Klasse 1 an die Spitze. Geändert wird allein der Zeitpunkt, und nur für eine Fähigkeit, die ein Mitglied in
@@ -544,8 +545,8 @@ Stufe 50 hat der Weißmagier keine Benediktion, die übrigen Heilfähigkeiten fo
 Heilpfade Fähigkeiten liefern (universell), im PvE; ein Paladin oder Krieger hat dort Selbstheilungen, die ebenso nur
 greifen, wo ihre Bedingungen es erlauben. BossModReborn liest die Regel nicht.
 
-**Preis und Gegenwirkung.** Je vorgezogener Fähigkeit rückt der nächste GCD um ihre Ausführungssperre nach hinten (in
-keinem Spielblatt; der Server nennt sie im Effektpaket, `AnimationLockTime`; in Community-Angaben um 0,6 s). Mehrere
+**Preis und Gegenwirkung.** Je vorgezogener Fähigkeit rückt der nächste GCD um ihre Ausführungssperre abzüglich der
+GCD-Restzeit beim Drücken nach hinten, höchstens um die ganze Sperre (in keinem Spielblatt; der Server nennt sie im Effektpaket, `AnimationLockTime`; in Community-Angaben um 0,6 s). Mehrere
 Fähigkeiten hintereinander, solange das Mitglied in Klasse 1 bleibt, verschieben ihn mehrfach – jede heilt sofort, also
 endet Klasse 1 mit der ersten, die genug heilt. Eine zweite allein deshalb, weil die LP der ersten erst 0,53 s später
 steigen, gibt es nicht: Vor dem Ende ihrer Ausführungssperre drückt `DoAction` nichts, und sobald ihr Effektpaket da ist,
@@ -553,9 +554,73 @@ rechnet `RefinedHP` ihre Heilung vorab an (`HealHP`, bis zur Sperre plus 1 s; `W
 Eine anstehende Wiederbelebung bleibt, wo sie ist: Spontanität im Notfallzweig des Fähigkeitenpfads, der Zauber im GCD –
 die Heilfähigkeit geht vor diesem GCD.
 Ein falscher Alarm der Vorhersage (ein Ratensprung, der abebbt) kostet dieselbe Verschiebung; ob die Fähigkeit selbst
-geht, entscheiden weiter ihre eigenen Bedingungen, eine Benediktion geht also nicht auf jemanden ohne Gefahr. Rest: Hat
-`DoAction` den GCD schon in die Warteschlange des Spiels gegeben, bevor das Mitglied in Klasse 1 rückt, beginnt dieser
-GCD, und die Fähigkeit wartet bis nach ihm – wie heute.
+geht, entscheiden weiter ihre eigenen Bedingungen, eine Benediktion geht also nicht auf jemanden ohne Gefahr. Einen GCD, den `DoAction` schon in die Warteschlange des Spiels gegeben hat, überholt sie (unten).
+
+**Hinter dem eingereihten GCD** (sein Upload vom 09.12.2026, A1036). *Was geschah:* Clyteum, Panzerauge, 11:45. Ein
+Mitglied stand nach einer angenommenen Wiederbelebung bei 21 %. RSR hatte Resega um 08,859 gedrückt; das Spiel nahm es
+in seine Warteschlange (Wirkbeginn 09,583, als der GCD frei wurde). Um 09,247 meldete `Invoke` Benediktion auf das
+Mitglied in Klasse 1 (Vorhersage 13 %); die Ausführungssperre von Vollkommener Ablass (08,226) war vorbei. Benediktion
+ging nicht hinaus: `ActionUpdater.IsPlayerOccupied` lässt nichts drücken, solange die Warteschlange des Spiels eine andere
+Aktion hält (Upstream eb794a4e4, 21.04.2023: gegen das Überschreiben einer eingereihten Aktion), und `CanDoAnAction`
+und `DoAction` halten Fähigkeiten in der letzten halben Sekunde vor dem GCD zurück. Das Mitglied handelte um 10,076
+(Ende des Schutzes nach dem Wiederaufstehen) und starb an „Augen auf“ (10,344; 102.055 Schaden gegen 37.827 LP). Zweiter
+Fall, Eald'narche, 15:41: Regena eingereiht um 11,933, Benediktion gemeldet um 11,958 auf ein Mitglied bei 11 %, gedrückt
+erst um 13,101, nach Regena (12,432); das Mitglied überlebte. Von 14 Zeilen „Benediktion refused by the game“ an jenem
+Tag folgte sie bei 13 binnen 0,3 s; die übrige (15:32:51) fiel in einen GCD, dessen Anfrage schon beim Server lag
+(„request without an answer“) – das Spiel nahm dort nichts an, keine Sperre von RSR.
+
+*Wie oft:* In jeder Kette harter Zauber gibt RSR den GCD ab dem Vorlauf ins Spiel, das ihn bis zum freien GCD hält. Rückt
+ein Mitglied erst danach in Klasse 1 – also in den letzten rund 0,5 s vor dem GCD –, traf jede Notfallfähigkeit bisher
+auf diese Sperren. Bei Benediktion heißt das: einen ganzen GCD später, nach einem Zauber von 1,5 bis 2 s.
+
+*Plattform* (FFXIVClientStructs 72cb1757, 09.12.2026, Werkzeugquelle): `ActionManager.UseAction` reiht eine Aktion ein,
+wenn sie kurz vor ihrer Verfügbarkeit gedrückt wird; `UseActionLocation` „actually execute[s] the action right now, if
+possible. This skips queueing“ und prüft Sichtlinie und Zustände selbst. Die Felder der Warteschlange (`ActionQueued`,
+`QueuedActionId`) berührt sie nach dieser Beschreibung nicht; BossModReborn führt jede eigene Aktion so aus
+(`ActionManagerEx.ExecuteAction`, e1da3f58, 06.12.2026). Was `UseAction` mit einer eingereihten Aktion tut, wenn eine
+andere sofort gehen kann, ist unbelegt – deshalb nicht dieser Weg.
+
+*Optionen.* (0) Nichts ändern: Der Fall vom 09.12. bleibt tödlich. (a) Die gemeldete Notfallfähigkeit geht an den
+Sperren der letzten halben Sekunde und an der eingereihten Aktion vorbei und wird über `UseActionLocation` sofort
+ausgeführt; die Warteschlange bleibt, wie sie ist, und das Spiel führt den GCD nach der Ausführungssperre aus. (b) Die
+Warteschlange des Spiels leeren (Speicher schreiben) und dann wie bisher beim freien GCD drücken. (c) Über `UseAction`
+drücken und darauf setzen, dass das Spiel die eingereihte Aktion ersetzt. (d) Den GCD nicht mehr einreihen, solange ein
+Mitglied nahe Klasse 1 steht. (e) Rückbau: die Notfallregel ganz abschalten.
+
+*Abwägung im Kampf.* (a) Stärken: Die Heilung landet vor dem GCD, auch wenn er eingereiht ist; am Fall vom 09.12.
+gedrückt um 09,25, wirksam nach 0,53 s und 0 bis 0,3 s Latenz um 09,78 bis 10,08 – das Mitglied steht bei vollen
+180.133 LP, als der Treffer kommt, und behält 78.078. Der GCD rückt nur um die Sperre abzüglich der Restzeit nach hinten
+(Resega um etwa 0,27 s statt bisher um eine ganze Sperre beim Drücken am freien GCD); Drücken ohne eingereihten GCD wird
+damit ebenfalls früher und billiger. Schwächen: Jeder falsche Alarm der Klasse 1 kostet diese Verschiebung, wie bisher.
+Chancen: Eine Aktion, die der Spieler selbst eingereiht hat, bleibt stehen, weil die Warteschlange unberührt ist.
+Bedrohungen: Ändert ein Patch `UseActionLocation`, scheitert der Druck – dann geschieht, was bisher geschah. (b)
+Schwäche: wartet weiter auf den freien GCD, also bis zu 0,5 s später als (a), und schreibt Speicher des Spiels; kein
+Nutzen über (a). (c) Unbelegt, ob die Aktion ersetzt wird; ersetzt sie, ginge der GCD verloren, bis RSR ihn neu drückt.
+(d) Kostet in jeder Kette harter Zauber die Latenz des Einreihens, auch ohne Not, und hilft dem Mitglied, das erst nach
+dem Einreihen kippt, nicht. (e) verliert den Fall vom 01.11. *Bilanz:* (a) überwiegt; sein einziger Preis ist der, den
+die Regel schon trug, kleiner.
+
+*Was gilt (A1036).* Hat `Invoke` eine Fähigkeit als Notfallheilung vor dem GCD gemeldet (`CustomRotation.EmergencyHealAhead`,
+gesetzt nur in diesem Zweig), lassen `IsPlayerOccupied` eine andere eingereihte Aktion und `CanDoAnAction` und `DoAction`
+die letzte halbe Sekunde vor dem GCD für sie gelten nicht; `DoAction` führt sie mit `BaseAction.UseAheadOfQueue` über
+`UseActionLocation` aus. Alle übrigen Sperren bleiben: Ausführungssperre, Zauber, `NoCasting`, Pyretic, Klickabstand,
+Schutz nach dem Wiederaufstehen. Universell wie die Regel: jeder Job, dessen Heilpfade eine Fähigkeit für Klasse 1
+liefern, PvE und PvP. Jeder Druck schreibt eine Zeile „emergency heal ahead of the queue: <Aktion> executed|refused, GCD
+left <s>, game queue <vorher> -> <nachher>“; sie misst die eine unbelegte Annahme, dass die Warteschlange stehen bleibt,
+an jedem Fall. Bleibt sie nicht stehen, drückt RSR den GCD im nächsten Bild neu (er ist wieder die gemeldete Aktion);
+der Preis ist dann eine Anfrage, kein verlorener GCD. Scheitert der Druck, geschieht, was bisher geschah – die Regel
+kann nichts verschlechtern, deshalb keine Abschaltung nach einem Fehlschlag (`code.md`, „Entscheidung zur Laufzeit“:
+was nur Zeit kostet, darf bleiben).
+
+*Gegenthesen.* *Kein Defekt:* Das Mitglied wäre auch mit Benediktion gestorben – widerlegt: 180.133 LP gegen 102.055
+Schaden, und Benediktion wäre vor 10,076 wirksam gewesen (spätestens 10,08 bei 0,3 s Latenz; im ungünstigsten Fall
+handelt das Mitglied gleichzeitig, der Treffer kommt erst 0,27 s danach). *Option falsch:* `UseActionLocation` könnte bei
+eingereihter Aktion ablehnen – dann bleibt es beim bisherigen Verhalten, und die Zeile zeigt „refused“; oder sie könnte
+die Warteschlange leeren – dann zeigt die Zeile „-> none“, und RSR reiht den GCD neu ein. Beides ist am ersten Fall
+sichtbar und kostet höchstens eine Anfrage. *Ausgeliefert, und nichts ändert sich – warum?* Klasse 1 kommt erst, wenn
+der GCD schon wirkt (Zauber läuft): Dann hält das Spiel jede Fähigkeit, und den Zauber abzubrechen ist verworfen (unten).
+Oder die eigene Schwelle der Fähigkeit hält sie zurück (Benediktion unter 30 % ab Werk); das zeigt die Zeile „emergency
+heal ahead of …“ wie bisher.
 
 **Verworfen.**
 - *Die Sperre senken* (0,5 s auf weniger): verschiebt den Fundort, nicht die Zuständigkeit (Konzept 11, „Entstehung"),
@@ -564,7 +629,8 @@ GCD, und die Fähigkeit wartet bis nach ihm – wie heute.
   an jenem Abend waren die Lilien gerade ausgegeben (dreimal Afflatus solatii bis 17:27:13).
 - *Den laufenden Zauber abbrechen*, um die Fähigkeit einzuschieben: kostet die Wirkzeit, und der Zauber, der läuft, heilt
   in der Not meist das gefährdete Mitglied.
-- *Den Leser in `DoAction` öffnen:* hebelte die Sperre für jede Fähigkeit aus (Konzept 11, A388).
+- *Den Leser in `DoAction` öffnen:* hebelte die Sperre für jede Fähigkeit aus (Konzept 11, A388). Geöffnet wird sie nur für die eine
+  gemeldete Notfallfähigkeit (A1036).
 - *Nichts ändern:* Ein Heiler, der in der Not Cure II kettet, kommt nie an Benediktion – genau die Lage, für die sie da ist.
 
 **Gegenhypothesen.** *Kein Defekt:* Der Tank überlebte mit 43 LP, durch den dritten Cure II und eine Minderung, die er
