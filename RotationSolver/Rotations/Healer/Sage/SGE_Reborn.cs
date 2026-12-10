@@ -42,10 +42,11 @@ public sealed partial class SGE_Reborn : SageRotation
 
 	// The owner's rule, first built for Benediction (BenedictionNeedsThreat): an emergency measure only
 	// where there is danger, otherwise a HoT and the smaller heals are enough. Every healer carries one,
-	// so the rule reads the same shared check (ObjectHelper.NeedsLastResortHeal) on each: since 10.12.2026 only where the
-	// smaller heals in the time left would not keep the member alive (concept 07, "Der letzte Ausweg", A1040).
+	// so the rule reads the same shared choice (CustomRotation.ChooseLastResort) on each: since 10.12.2026 only where the
+	// smaller heals in the time left would not keep the member alive, and the cheaper instant heal in its place where it
+	// covers that (concept 07, "Der letzte Ausweg", A1040, A1045).
 	[RotationConfig(CombatType.PvE, Name = "Taurochole as a heal only as the last resort",
-		Tooltip = "In a fight: Taurochole heals only a member the next hit would leave near death, so the tank keeps it.\n"
+		Tooltip = "In a fight: Taurochole heals only a member the next hit would leave near death; Druochole first where it covers.\n"
 			+ "Adds up the measured hits a heal spell can no longer answer; an attacking enemy counts unmeasured; after a raise, only after the protection.\nOff: the health threshold alone decides.")]
 	public bool TaurocholeNeedsThreat { get; set; } = true;
 
@@ -390,9 +391,18 @@ public sealed partial class SGE_Reborn : SageRotation
 		var taurocholeHeld = false;
 		if (TaurocholePvE.CanUse(out act))
 		{
-			if (!TaurocholeNeedsThreat || TaurocholePvE.Target.Target.NeedsLastResortHeal(TaurocholePvE))
+			if (!TaurocholeNeedsThreat)
 			{
 				return true;
+			}
+
+			// Concept 07, "Die günstigere Sofortheilung je Heiler" (A1045): Druochole in its place where it covers.
+			switch (ChooseLastResort(TaurocholePvE, TaurocholePvE.Target.Target, DruocholePvE, false))
+			{
+				case LastResortChoice.LastResort:
+					return true;
+				case LastResortChoice.Cheaper when DruocholePvE.CanUse(out act):
+					return true;
 			}
 
 			taurocholeHeld = true;

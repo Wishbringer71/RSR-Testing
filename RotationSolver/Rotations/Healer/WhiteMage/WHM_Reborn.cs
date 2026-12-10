@@ -94,7 +94,7 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 	// His requirement names the condition rather than the case: the emergency heal is right "falls
 	// Gefahr bevorsteht, z.B. grosser heftiger AoE", and where there is no aggro, no announced area
 	// cast and no damage arriving, "wuerde doch HoT oder kleinere Heals bzw. beides reichen". That
-	// is what NeedsLastResortHeal asks, and it holds for anyone - a damage dealer who just ran out of an
+	// is what ChooseLastResort asks, and it holds for anyone - a damage dealer who just ran out of an
 	// area effect is the same situation.
 	//
 	// Nothing else is needed to get the smaller heals: with Benediction held, this same method falls
@@ -391,19 +391,12 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 
 			// Concept 07, "Der letzte Ausweg": Benediction only for what nothing cheaper answers; Tetragrammaton covering
 			// it goes now, ahead of Asylum and Divine Benison.
-			var target = BenedictionPvE.Target.Target;
-			var shortfall = target.LastResortShortfall(BenedictionPvE);
-			if (shortfall > 0f)
+			switch (ChooseLastResort(BenedictionPvE, BenedictionPvE.Target.Target, TetragrammatonPvE, true))
 			{
-				if (!target.CoveredBy(BenedictionPvE, shortfall, TetragrammatonCover(target)))
-				{
+				case LastResortChoice.LastResort:
 					return true;
-				}
-
-				if (TetragrammatonPvE.CanUse(out act, usedUp: true))
-				{
+				case LastResortChoice.Cheaper when TetragrammatonPvE.CanUse(out act, usedUp: true):
 					return true;
-				}
 			}
 		}
 

@@ -65,12 +65,12 @@ nicht, dass irgendetwas ansteht, sondern dass das Mitglied den nächsten Schaden
 | L1 | Nur bei Gefahr (A180), nur als letzter Ausweg (10.12.); Gefahr ist „aggro oder schadensevent“ (10.12.) | frei nur, wenn der Schaden, den kein Heil-GCD mehr erreicht, das Mitglied auf oder unter die Linie der kritischen Klasse bringt; greift ein Gegner es an, kommen seine Autoangriffe ungemessen in dieser Zeit | „Was gilt“, Reichweite und Fehlbetrag | Code, Compile | „last-resort heal held …“ |
 | L2 | Wie viel Schaden voraussichtlich entsteht (10.12.) | gemessene Anteile aller Treffer in der Reichweite, zusammengezählt, gegen die vorausberechnete effektive Gesundheit; ungemessen wie bisher frei | „Wie viel fehlt“ | Code | „… measured survivable“ |
 | L3 | Frisch Wiederbelebte nur bei Schaden danach, nicht für den eigenen frühen Angriff (10.12.) | im Fenster ab Status 418 bis zu seinem ursprünglichen Ende zählt nur Schaden danach, auch nach einer frühen Aktion | „Nach der Wiederbelebung“ | Code; Fall 09.12., 11:45 | keiner im Protokoll; Fall nachrechenbar am Mitschnitt |
-| L4 | Nicht das Mittel erster Wahl (10.12.) | Tetragrammaton statt Benediktion, wo seine gemessene Heilmenge mehr als das Fehlende deckt, und dann sofort; übrige Heiler im TODO | „Nicht das Mittel erster Wahl“ | Code | „last-resort heal covered …“ |
+| L4 | Nicht das Mittel erster Wahl (10.12.) | die günstigere Sofortheilung statt der teuersten, wo ihre gemessene Heilmenge mehr als das Fehlende deckt, und dann sofort: Tetragrammaton statt Benediktion, Revitalisierung statt Weise Voraussicht, Druochole statt Taurochole, Kongruenz statt der letzten Ladung Essenzielle Würde | „Nicht das Mittel erster Wahl“ | Code | „last-resort heal covered …“ |
 | L5 | Kein Supergau, im Spiel lernen (14.11.) | nach einem Halt, der das Mitglied tot oder kritisch zurückließ, gilt die Aktion im Gebiet als ungemessen, eine Deckung, die so endete, gilt im Gebiet nicht mehr | „Lernen im Spiel“ | Code | „… hold underestimated …“, „… cover failed …“ |
 | L6 | Sicherheit vor Schaden, gewichtet (Spielweise) | Linie der kritischen Klasse als Rest; im Zweifel (ungemessen, Marker, Tankbuster aus BossModReborn) frei | „Wie viel fehlt“ | Code | – |
 
 *Was gilt* (A1040; Erkennung `DataCenter.LastResortDeficit` mit `LastResortHeal`, Entscheidung in den vier Heilern über
-`ObjectHelper.LastResortShortfall`, beim Weißmagier dazu `CoveredBy`): Die teuerste Einzelheilung geht nur, wenn dem Mitglied für den nächsten Schaden, den
+`ObjectHelper.LastResortShortfall`, die Deckung über `CustomRotation.ChooseLastResort`): Die teuerste Einzelheilung geht nur, wenn dem Mitglied für den nächsten Schaden, den
 kein Heil-GCD mehr erreicht, Gesundheit fehlt.
 - *Was ein Heil-GCD noch erreicht:* Ein Heil-GCD, der beim nächsten freien GCD beginnt, landet spätestens nach der
   Restzeit bis dahin und einer GCD-Länge (`DefaultGCDRemain + DefaultGCDTotal`). Schaden, der später kommt, bekommt erst die
@@ -103,9 +103,10 @@ kein Heil-GCD mehr erreicht, Gesundheit fehlt.
   seine gemessene Heilmenge (`GetObservedHealPerCast`, kleinster Wert im Gebiet) mehr als das Fehlende deckt – genau das
   Fehlende brächte das Mitglied nur auf die Linie, also in die kritische Klasse –, und zwar sofort, vor Asylum und Divine
   Benison, die sonst den Zug nehmen könnten, bis der Treffer gelandet ist. Benediktion nur darüber hinaus. Ungemessen
-  deckt Tetragrammaton nichts, und Benediktion geht wie bisher. Die Deckung wird erst gefragt, wenn ein Fehlbetrag besteht. Bei Gelehrtem, Weisem und
-  Astrologe gilt das Fehlende ebenso; ihre günstigere Sofortheilung vor der teuren (TODO „Günstigere Sofortheilung vor der
-  teuersten: Gelehrter, Weiser, Astrologe“).
+  deckt Tetragrammaton nichts, und Benediktion geht wie bisher. Die Deckung wird erst gefragt, wenn ein Fehlbetrag besteht. Ebenso die übrigen
+  Heiler (A1045, „Die günstigere Sofortheilung je Heiler“, unten): Gelehrter Revitalisierung (`LustratePvE`) vor Weise
+  Voraussicht (`ExcogitationPvE`), Weiser Druochole vor Taurochole, Astrologe Kongruenz (`CelestialIntersectionPvE`) vor
+  der letzten Ladung Essenzielle Würde (`EssentialDignityPvE`).
 - *Lernen im Spiel* (`code.md`, „Entscheidung zur Laufzeit“): Hält die Regel die Vollheilung zurück, weil ein gemessener
   Treffer überlebbar schien, merkt sie sich Mitglied, Aktion und Landezeit. Stirbt das Mitglied danach oder steht es in
   der kritischen Klasse, wenn der Treffer eine GCD-Länge gelandet ist, gilt diese Aktion im Gebiet als ungemessen – das
@@ -141,6 +142,43 @@ die Seite der Sicherheit, weil die Autoangriffe ungemessen sind (gemessene Autoa
 für den letzten Ausweg“). (0) verschwendet
 die Vollheilung in jeder solchen Lage; (b) und (c) verfehlen den Wortlaut; (d) ist das Verhalten vor A180. *Bilanz:* (a)
 überwiegt; ihr Preis ist ein einmaliger Fehlschlag je unterschätzter Aktion und Gebiet, gemildert durch die Linie.
+
+**Die günstigere Sofortheilung je Heiler** (A1045). *Fehler:* Fehlte einem Mitglied vor dem nächsten Schaden Gesundheit,
+gingen Weise Voraussicht, Taurochole und die letzte Ladung Essenzielle Würde auch dort, wo eine günstigere Sofortheilung
+das Fehlende deckte; die teure fehlte dann beim nächsten Tankbuster. *Grundlagen* (Spielblätter, xivapi v2,
+`language=de`, 10.12.2026): Weise Voraussicht (7434) und Taurochole (24303) haben 45 s Abklingzeit, Revitalisierung
+(189) und Druochole (24296) 1 s; je zwei kosten dieselbe Leiste (Ätherfluss, Humor), eine Ladung. Essenzielle Würde
+(3614) lädt in 40 s nach, Kongruenz (16556) in 30 s; beide kosten nichts. Benediktion (140) 180 s, Tetragrammaton (3570)
+60 s. Weise Voraussicht heilt erst, wenn die Gesundheit unter die Hälfte fällt oder die Wirkung endet; Taurochole mindert
+den Schaden zusätzlich; Kongruenz legt zur Heilung eine Barriere (Wirktexte).
+- *Optionen.* (0) Nichts ändern. (a) Je Heiler die günstigere Sofortheilung auf dasselbe Ziel, wenn ihre gemessene
+  Heilmenge (`GetObservedHealPerCast`, kleinster Wert im Gebiet) mehr als das Fehlende deckt, und dann sofort an der Stelle
+  der teuren – dieselbe Regel wie beim Weißmagier, an einer Stelle für alle vier (`ChooseLastResort` mit
+  `CheaperHealCover`). (b) Die günstigere ohne Rechnung vor die teure stellen. (c) Rückbau: die Optionen „… only as the
+  last resort“ aus.
+- *Abwägung.* (a) Stärke: Die teure Heilung bleibt für den nächsten Tankbuster – 45 s bei Weise Voraussicht und
+  Taurochole, 40 s bei der Ladung Essenzielle Würde. Schwäche: Die günstigere heilt weniger; sie geht nur, wo sie gemessen
+  mehr als das Fehlende deckt. Taurochole mindert, Druochole nicht: Gedeckt heißt aber ohne diese Minderung über der
+  Linie, das Mitglied überlebt den Treffer auch so. Die Barriere von Kongruenz zählt nicht mit (die Messung kennt nur die
+  Heilung): Die Deckung wird unterschätzt, nie überschätzt. Kosten: Revitalisierung und Druochole kosten dieselbe Ladung
+  wie die teure, Kongruenz ihre eigene Abklingzeit, und sie steht im Pfad ohnehin direkt danach. Bedrohung: ein Treffer,
+  der stärker ausfällt als gemessen – dagegen das Lernen (die Deckung gilt im Gebiet nicht mehr, wenn das Mitglied danach
+  tot oder kritisch dasteht). Ungemessen deckt die günstigere nichts, und es bleibt beim bisherigen Verhalten. (b) gibt
+  die günstigere auch aus, wo sie nicht reicht, und schiebt die teure um eine Ausführungssperre hinter einen Treffer, der
+  gleich landet (wie beim Weißmagier verworfen). (c) ist das Verhalten vor A180.
+- *Wo:* Unter Recitation heilen Weise Voraussicht und Revitalisierung beide ohne Ätherfluss mit sicherem kritischem
+  Treffer; die gemessene Heilmenge unterschätzt Revitalisierung dann, die Regel gilt dort unverändert. Recitation selbst
+  wird für Weise Voraussicht nur gedrückt, wenn die Deckung nicht reicht. Beim Astrologen lässt der GCD-Pfad die
+  Heil-GCDs aus, wenn Essenzielle Würde oder an ihrer Stelle Kongruenz geht. Die frühen Ladungen Essenzielle Würde fragen
+  die Regel nicht (A1040).
+- *Falsifikation.* Kein Defekt? Ohne Deckung ging Taurochole für einen Treffer, den Druochole abfing, und fehlte beim
+  Tankbuster 30 s später – die 45 s laufen. Option falsch? Revitalisierung und Druochole kosten nichts, was die teure nicht
+  auch kostete; Kongruenz fehlt danach 30 s, die Ladung Essenzielle Würde fehlte 40 s. Ausgeliefert, und nichts ändert
+  sich? Ohne Messwert im Gebiet deckt die günstigere nichts; Druochole und Revitalisierung gehen oft und sind nach dem
+  ersten Wurf gemessen, Kongruenz nach dem ersten Wurf im Gebiet. Ohne die Optionen „… only as the last resort“ fragt kein
+  Heiler die Regel, wie bisher.
+- *Prüfmittel:* `check_emergency_heal_threat.py` verlangt die Deckung in allen vier Pfaden; Zeile „last-resort heal
+  covered: …“ in `DefenseTrace.log`.
 
 *Unabhängige Prüfung* (eine Runde für die Anforderungen L1 bis L6, 10.12.2026, statisch am Code; A1040). Hoch: (H1) Ein
 Mitglied an der Linie ohne angekündigten Treffer, dessen Verlauf durch Gegenheilung nicht fällt, bekam keine
@@ -286,7 +324,7 @@ schwellen und „Only heal yourself“ sind genannt; (N6) PvP ausgenommen; (N7) 
 `horizon` schon, seine Nachricht nennt nur den letzten Ausweg – gepusht, im Archiv vermerkt; (N8) ein Fehlschlag gilt
 über einen Wipe hinaus, benannt. Die Korrekturen hat keine Prüfrunde mehr gesehen.
 
-**Gilt für jeden Heiler, nicht nur den Weißmagier** (A180, sein Profil umfasst alle Kampfjobs). Dieselbe Prüfung (seit A1040 `ObjectHelper.NeedsLastResortHeal` über `LastResortShortfall`, oben „Der letzte Ausweg“) steht vor der teuersten Einzelheilung jedes Heilers, jeweils hinter einer eigenen Einstellung, ab Werk an: Benediction (Weißmagier), Excogitation als Heilung (Gelehrter, auch unter Recitation; der Auslöser von Recitation für Excogitation fragt dasselbe, sonst ginge Recitation für einen Tank ohne Gefahr raus und verfiele, A280), Taurochole als Heilung (Weiser) und die **letzte** Ladung Essential Dignity (Astrologe). Bei Essential Dignity nur die letzte: Die ersten Ladungen laden hintereinander nach, eine davon auszugeben lässt den Tank nicht ohne Antwort; die letzte schon. Hält die Strategie „Prioritize Essential Dignity over single target GCD heals when available" die GCD-Heilungen für Essential Dignity zurück, dann nur, solange es jetzt gehen kann: Wartet die letzte Ladung auf Gefahr, bekommt das Ziel die kleineren Heilungen, die der Text der Gefahrenbindung verspricht (A403). Ebenso beim Weisen: Druochole wartet auf Taurochole nur, solange Taurochole gehen kann, nicht, während es auf Gefahr wartet (A405). Die Verteidigungspfade (Excogitation, Taurochole, Haima) bleiben unberührt — sie laufen nur, wenn eine Abwehr angefordert ist, also bei Gefahr.
+**Gilt für jeden Heiler, nicht nur den Weißmagier** (A180, sein Profil umfasst alle Kampfjobs). Dieselbe Prüfung (seit A1040 `LastResortShortfall`, seit A1045 über `CustomRotation.ChooseLastResort` mit der günstigeren Sofortheilung je Heiler, oben „Der letzte Ausweg“) steht vor der teuersten Einzelheilung jedes Heilers, jeweils hinter einer eigenen Einstellung, ab Werk an: Benediction (Weißmagier), Excogitation als Heilung (Gelehrter, auch unter Recitation; der Auslöser von Recitation für Excogitation fragt dasselbe – auch, ob Revitalisierung deckt –, sonst ginge Recitation für einen Tank ohne Gefahr raus und verfiele, A280), Taurochole als Heilung (Weiser) und die **letzte** Ladung Essential Dignity (Astrologe). Bei Essential Dignity nur die letzte: Die ersten Ladungen laden hintereinander nach, eine davon auszugeben lässt den Tank nicht ohne Antwort; die letzte schon. Hält die Strategie „Prioritize Essential Dignity over single target GCD heals when available" die GCD-Heilungen für Essential Dignity zurück, dann nur, solange es jetzt gehen kann: Wartet die letzte Ladung auf Gefahr, bekommt das Ziel die kleineren Heilungen, die der Text der Gefahrenbindung verspricht (A403). Ebenso beim Weisen: Druochole wartet auf Taurochole nur, solange Taurochole gehen kann, nicht, während es auf Gefahr wartet (A405). Die Verteidigungspfade (Excogitation, Taurochole, Haima) bleiben unberührt — sie laufen nur, wenn eine Abwehr angefordert ist, also bei Gefahr.
 
 **Auch die Heilschwellen der Jobs lesen die Vorausschau** (A191): Regen, Essential Dignity, Synastry,
 Aspected Benefic, Taurochole, Krasis, Soteria, Pneuma, Kardia, Benediction, Excogitation, Emergency Tactics,

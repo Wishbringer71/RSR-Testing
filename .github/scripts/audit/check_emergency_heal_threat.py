@@ -14,8 +14,9 @@ His requirement is about danger rather than about raising: the emergency heal is
 is coming, and where there is no aggro, no announced area cast and no damage arriving, a HoT and
 the smaller heals are enough. Since 10.12.2026 sharper (A1040): the last resort only where the smaller heals in
 the time left would not keep the member alive, by the measured size of the coming hit, after the raise protection
-for a freshly raised member, and Tetragrammaton first where it covers what is missing. WHM_Reborn asks that through
-ObjectHelper.NeedsLastResortHeal, which reads DataCenter.LastResortDeficit.
+for a freshly raised member, and the cheaper instant heal first where it covers what is missing (A1045: Tetragrammaton,
+Lustrate, Druochole, Celestial Intersection). The four healers ask that through CustomRotation.ChooseLastResort, which
+reads ObjectHelper.LastResortShortfall and through it DataCenter.LastResortDeficit.
 
 Nothing fails when the condition is lost. The branch compiles perfectly well without it, an upstream
 merge brings the unguarded version back, and the only symptom is a wasted cooldown that nobody
@@ -42,13 +43,54 @@ TARGET_INFO = Path('RotationSolver/Engine/Actions/ActionTargetInfo.cs')
 WATCHER = Path('RotationSolver/Engine/Watcher.cs')
 PLUGIN = Path('RotationSolver/RotationSolverPlugin.cs')
 
-# Since A1040 the branch is a block: the toggle returns at once, the shortfall is asked, a covering Tetragrammaton holds
-# Benediction back and goes in its place, ahead of Asylum and Divine Benison.
+# Since A1040 the branch is a block: the toggle returns at once, the last resort is chosen against Tetragrammaton, and a
+# covering Tetragrammaton goes in its place, ahead of Asylum and Divine Benison.
 BENEDICTION_BRANCH = re.compile(r'if\s*\(\s*BenedictionPvE\.CanUse\(out act\)')
-THREAT_CALL = re.compile(r'LastResortShortfall\(BenedictionPvE\)')
+THREAT_CALL = re.compile(r'ChooseLastResort\(BenedictionPvE,')
 THREAT_TOGGLE = re.compile(r'if\s*\(\s*!BenedictionNeedsThreat\s*\)\s*\{\s*return\s+true;')
-COVER_CALL = re.compile(r'CoveredBy\(BenedictionPvE,\s*shortfall,\s*TetragrammatonCover\(target\)\)')
-COVER_GOES = re.compile(r'TetragrammatonPvE\.CanUse\(out act,\s*usedUp:\s*true\)')
+COVER_CALL = re.compile(r'ChooseLastResort\(BenedictionPvE,\s*BenedictionPvE\.Target\.Target,\s*TetragrammatonPvE,\s*true\)')
+COVER_GOES = re.compile(r'case\s+LastResortChoice\.Cheaper\s+when\s+TetragrammatonPvE\.CanUse\(out act,\s*usedUp:\s*true\)'
+                        r'\s*:\s*return\s+true;')
+LAST_GOES = re.compile(r'case\s+LastResortChoice\.LastResort\s*:\s*return\s+true;')
+
+# The shared choice (A1045): the shortfall first, then the cover of the cheaper heal, measured and on the same target.
+CHOOSE_METHOD = re.compile(r'LastResortChoice\s+ChooseLastResort\s*\(')
+CHOOSE_PARTS = (
+    ('the shortfall', re.compile(r'LastResortShortfall\(lastResort\)')),
+    ('nothing missing as no choice', re.compile(r'shortfall\s*<=\s*0f\s*\)\s*\{\s*return\s+LastResortChoice\.None;')),
+    ('the cover of the cheaper heal', re.compile(r'CoveredBy\(lastResort,\s*shortfall,\s*CheaperHealCover\(')),
+)
+CHEAPER_METHOD = re.compile(r'float\s+CheaperHealCover\s*\(')
+CHEAPER_PARTS = (
+    ('the same target', re.compile(r'cheaper\.Target\.Target\?\.GameObjectId\s*!=\s*target\.GameObjectId')),
+    ('the measured heal', re.compile(r'GetObservedHealPerCast\(cheaper\.ID\)')),
+)
+# The other three healers (A1045): each last resort is chosen against its cheaper instant heal, which goes in its place.
+CHEAPER_JOBS = (
+    ('Scholar', Path('RotationSolver/Rotations/Healer/Scholar/SCH_Reborn.cs'), (
+        ('Excogitation chosen against Lustrate',
+         re.compile(r'switch\s*\(\s*ChooseLastResort\(ExcogitationPvE,\s*ExcogitationPvE\.Target\.Target,\s*LustratePvE,\s*false\)')),
+        ('Lustrate going in its place', re.compile(r'case\s+LastResortChoice\.Cheaper\s*:\s*return\s+LustratePvE\.CanUse\(out act\);')),
+        ('Excogitation going uncovered', LAST_GOES),
+        ('both Excogitation branches asking it', re.compile(r'(?s)ExcogitationAsLastResort\(out act\).*ExcogitationAsLastResort\(out act\)')),
+        ('Recitation only for an uncovered Excogitation',
+         re.compile(r'ChooseLastResort\(ExcogitationPvE,\s*member,\s*LustratePvE,\s*false\)\s*==\s*LastResortChoice\.LastResort')))),
+    ('Sage', Path('RotationSolver/Rotations/Healer/Sage/SGE_Reborn.cs'), (
+        ('Taurochole chosen against Druochole',
+         re.compile(r'switch\s*\(\s*ChooseLastResort\(TaurocholePvE,\s*TaurocholePvE\.Target\.Target,\s*DruocholePvE,\s*false\)')),
+        ('Druochole going in its place',
+         re.compile(r'case\s+LastResortChoice\.Cheaper\s+when\s+DruocholePvE\.CanUse\(out act\)\s*:\s*return\s+true;')),
+        ('Taurochole going uncovered', LAST_GOES))),
+    ('Astrologian', Path('RotationSolver/Rotations/Healer/Astrologian/AST_Reborn.cs'), (
+        ('the last charge chosen against Celestial Intersection',
+         re.compile(r'switch\s*\(\s*ChooseLastResort\(EssentialDignityPvE,\s*EssentialDignityPvE\.Target\.Target,\s*CelestialIntersectionPvE,\s*true\)')),
+        ('Celestial Intersection going in its place',
+         re.compile(r'case\s+LastResortChoice\.Cheaper\s+when\s+CelestialIntersectionPvE\.CanUse\(out act,\s*usedUp:\s*true\)'
+                    r'\s*:\s*return\s+true;')),
+        ('the last charge going uncovered', LAST_GOES),
+        ('the GCD heals held for either', re.compile(r'CelestialIntersectionPvE,\s*true\)\s*!=\s*LastResortChoice\.None')))),
+)
+CUSTOM = Path('RotationSolver/Rotations/Core/CustomRotation_OtherInfo.cs')
 TOGGLE_DECL = re.compile(r'bool\s+BenedictionNeedsThreat\s*\{\s*get;\s*set;\s*\}\s*=\s*(\w+)')
 
 # The parts of the last-resort question (A1040). Losing any one of them changes the rule silently: without the
@@ -255,6 +297,8 @@ def check_branch(text):
         elif COVER_GOES.search(condition[cover.end():]) is None:
             problems.append('a covering Tetragrammaton no longer goes in place of Benediction: Asylum or Divine Benison '
                             'can take the turn and the cover lands after the hit')
+        if LAST_GOES.search(condition) is None:
+            problems.append('Benediction no longer goes where nothing cheaper covers: the last resort is gone')
 
     decl = TOGGLE_DECL.search(text)
     if decl is None:
@@ -355,9 +399,27 @@ def check_decision(text):
     """The decision passes the raise window and notes its holds."""
     body = body_of(text, DECIDE_METHOD)
     if body is None:
-        return ['NeedsLastResortHeal not found - renamed or removed']
-    return ['NeedsLastResortHeal no longer passes %s' % name
+        return ['LastResortShortfall not found - renamed or removed']
+    return ['LastResortShortfall no longer passes %s' % name
             for name, pattern in DECIDE_PARTS if pattern.search(body) is None]
+
+
+def check_choose(text):
+    """The shared choice asks the shortfall, then the measured cover of the cheaper heal on the same target."""
+    choose = body_of(text, CHOOSE_METHOD)
+    cheaper = body_of(text, CHEAPER_METHOD)
+    if choose is None or cheaper is None:
+        return ['ChooseLastResort or CheaperHealCover not found - renamed or removed']
+    problems = ['ChooseLastResort no longer reads %s' % name for name, pattern in CHOOSE_PARTS if pattern.search(choose) is None]
+    problems += ['CheaperHealCover no longer reads %s' % name for name, pattern in CHEAPER_PARTS
+                 if pattern.search(cheaper) is None]
+    return problems
+
+
+def check_cheaper_job(job, parts, text):
+    """One healer's last resort is chosen against his cheaper instant heal, which goes in its place."""
+    return ['%s: no longer has %s - the most expensive heal is the first choice again' % (job, name)
+            for name, pattern in parts if pattern.search(text) is None]
 
 
 def check_cover(text):
@@ -486,19 +548,12 @@ def self_test():
                 return true;
             }
 
-            var target = BenedictionPvE.Target.Target;
-            var shortfall = target.LastResortShortfall(BenedictionPvE);
-            if (shortfall > 0f)
+            switch (ChooseLastResort(BenedictionPvE, BenedictionPvE.Target.Target, TetragrammatonPvE, true))
             {
-                if (!target.CoveredBy(BenedictionPvE, shortfall, TetragrammatonCover(target)))
-                {
+                case LastResortChoice.LastResort:
                     return true;
-                }
-
-                if (TetragrammatonPvE.CanUse(out act, usedUp: true))
-                {
+                case LastResortChoice.Cheaper when TetragrammatonPvE.CanUse(out act, usedUp: true):
                     return true;
-                }
             }
         }
 
@@ -510,7 +565,8 @@ def self_test():
     if check_branch(good_branch):
         raise AssertionError('the guarded branch was rejected: %s' % check_branch(good_branch))
 
-    unguarded = good_branch.replace('var shortfall = target.LastResortShortfall(BenedictionPvE);', 'var shortfall = 1f;')
+    unguarded = good_branch.replace('switch (ChooseLastResort(BenedictionPvE, BenedictionPvE.Target.Target, TetragrammatonPvE, true))',
+                                    'switch (LastResortChoice.LastResort)')
     if not any('no longer asks whether the target is in danger' in p
                for p in check_branch(unguarded)):
         raise AssertionError('an unguarded Benediction branch went unnoticed')
@@ -520,16 +576,106 @@ def self_test():
                for p in check_branch(not_toggleable)):
         raise AssertionError('a danger condition without its toggle went unnoticed')
 
-    uncovered = good_branch.replace('!target.CoveredBy(BenedictionPvE, shortfall, TetragrammatonCover(target))', 'true')
+    uncovered = good_branch.replace('TetragrammatonPvE, true))', 'AsylumPvE, true))')
     if not any('covers the shortfall' in p for p in check_branch(uncovered)):
         raise AssertionError('Benediction without the cover question went unnoticed')
 
     # The Tetragrammaton further down must not stand in for the one inside the branch.
-    inner = ('                if (TetragrammatonPvE.CanUse(out act, usedUp: true))\n'
-             '                {\n                    return true;\n                }\n')
+    inner = ('                case LastResortChoice.Cheaper when TetragrammatonPvE.CanUse(out act, usedUp: true):\n'
+             '                    return true;\n')
     cover_late = good_branch.replace(inner, '')
     if cover_late == good_branch or not any('goes in place of Benediction' in p for p in check_branch(cover_late)):
         raise AssertionError('a covering Tetragrammaton left to its later turn went unnoticed')
+    no_last = good_branch.replace('case LastResortChoice.LastResort:\n                    return true;\n', '')
+    if no_last == good_branch or not any('the last resort is gone' in p for p in check_branch(no_last)):
+        raise AssertionError('Benediction never going went unnoticed')
+
+    good_choose = '''
+        internal static LastResortChoice ChooseLastResort(IBaseAction lastResort, IBattleChara? target, IBaseAction cheaper,
+            bool cheaperUsedUp)
+        {
+            var shortfall = target.LastResortShortfall(lastResort);
+            if (shortfall <= 0f)
+            {
+                return LastResortChoice.None;
+            }
+
+            return target.CoveredBy(lastResort, shortfall, CheaperHealCover(cheaper, target, cheaperUsedUp))
+                ? LastResortChoice.Cheaper : LastResortChoice.LastResort;
+        }
+        private static float CheaperHealCover(IBaseAction cheaper, IBattleChara target, bool usedUp)
+        {
+            if (cheaper.Target.Target?.GameObjectId != target.GameObjectId) { return 0f; }
+            return DataCenter.GetObservedHealPerCast(cheaper.ID) / target.MaxHp;
+        }
+    '''
+    if check_choose(good_choose):
+        raise AssertionError('the intact shared choice was rejected: %s' % check_choose(good_choose))
+    for name, old, new in (('the shortfall', 'LastResortShortfall(lastResort)', 'LastResortShortfall(cheaper)'),
+                           ('nothing missing as no choice', 'return LastResortChoice.None;', 'return LastResortChoice.LastResort;'),
+                           ('the cover of the cheaper heal', 'CheaperHealCover(cheaper, target, cheaperUsedUp)', '1f'),
+                           ('the same target', '!= target.GameObjectId', '== 0'),
+                           ('the measured heal', 'GetObservedHealPerCast(cheaper.ID)', 'target.MaxHp'),
+                           ('not found', 'float CheaperHealCover(', 'float Other(')):
+        if not any(name in p for p in check_choose(good_choose.replace(old, new))):
+            raise AssertionError('a shared choice without %s went unnoticed' % name)
+
+    good_jobs = {
+        'Scholar': '''
+            if (HasRecitation && ExcogitationAsLastResort(out act)) { return true; }
+            if (!HasRecitation && ExcogitationAsLastResort(out act)) { return true; }
+            || ChooseLastResort(ExcogitationPvE, member, LustratePvE, false) == LastResortChoice.LastResort))
+            switch (ChooseLastResort(ExcogitationPvE, ExcogitationPvE.Target.Target, LustratePvE, false))
+            {
+                case LastResortChoice.LastResort:
+                    return true;
+                case LastResortChoice.Cheaper:
+                    return LustratePvE.CanUse(out act);
+            }''',
+        'Sage': '''
+            switch (ChooseLastResort(TaurocholePvE, TaurocholePvE.Target.Target, DruocholePvE, false))
+            {
+                case LastResortChoice.LastResort:
+                    return true;
+                case LastResortChoice.Cheaper when DruocholePvE.CanUse(out act):
+                    return true;
+            }''',
+        'Astrologian': '''
+            switch (ChooseLastResort(EssentialDignityPvE, EssentialDignityPvE.Target.Target, CelestialIntersectionPvE, true))
+            {
+                case LastResortChoice.LastResort:
+                    return true;
+                case LastResortChoice.Cheaper when CelestialIntersectionPvE.CanUse(out act, usedUp: true):
+                    return true;
+            }
+            || ChooseLastResort(EssentialDignityPvE, EssentialDignityPvE.Target.Target, CelestialIntersectionPvE, true)
+                != LastResortChoice.None);''',
+    }
+    breaks = {
+        'Scholar': (('Excogitation chosen against Lustrate', 'Target.Target, LustratePvE', 'Target.Target, AdloquiumPvE'),
+                    ('Lustrate going in its place', 'return LustratePvE.CanUse(out act);', 'return false;'),
+                    ('Excogitation going uncovered', 'case LastResortChoice.LastResort:\n                    return true;', ''),
+                    ('both Excogitation branches', 'if (!HasRecitation && ExcogitationAsLastResort(out act))', 'if (!HasRecitation)'),
+                    ('Recitation only for an uncovered', '== LastResortChoice.LastResort))', '!= LastResortChoice.None))')),
+        'Sage': (('Taurochole chosen against Druochole', 'DruocholePvE, false))', 'KardiaPvE, false))'),
+                 ('Druochole going in its place', 'when DruocholePvE.CanUse(out act):', 'when false:'),
+                 ('Taurochole going uncovered', 'case LastResortChoice.LastResort:\n                    return true;', '')),
+        'Astrologian': (('the last charge chosen against Celestial Intersection', 'Target.Target, CelestialIntersectionPvE, true))\n',
+                         'Target.Target, BeneficPvE, true))\n'),
+                        ('Celestial Intersection going in its place', 'when CelestialIntersectionPvE.CanUse', 'when BeneficPvE.CanUse'),
+                        ('the last charge going uncovered', 'case LastResortChoice.LastResort:\n                    return true;', ''),
+                        ('the GCD heals held for either', '!= LastResortChoice.None', '== LastResortChoice.LastResort')),
+    }
+    for job, path, parts in CHEAPER_JOBS:
+        good = good_jobs[job]
+        if check_cheaper_job(job, parts, good):
+            raise AssertionError('the intact %s paths were rejected: %s' % (job, check_cheaper_job(job, parts, good)))
+        for name, old, new in breaks[job]:
+            broken = good.replace(old, new)
+            if broken == good:
+                raise AssertionError('the self-test case for %s (%s) changed nothing' % (name, job))
+            if not any(name in p for p in check_cheaper_job(job, parts, broken)):
+                raise AssertionError('%s without %s went unnoticed' % (job, name))
 
     off_by_default = good_branch.replace(
         'BenedictionNeedsThreat { get; set; } = true;',
@@ -995,7 +1141,7 @@ def main():
                           (UPDATER, check_targets), (HOT_CARRY, check_hot), (STATE, check_hot_readers),
                           (TARGET_INFO, check_hot_targets), (WATCHER, check_hot_hit), (PLUGIN, check_hot_area),
                           (CONFIGS, check_hot_option), (HOT_CARRY, check_hot_learning), (UPDATER, check_hot_wired),
-                          (CENTER, check_area_worth),
+                          (CENTER, check_area_worth), (CUSTOM, check_choose),
                           (CONFIGS, check_area_toggle), (WINDOW, check_area_probe)):
         if not path.exists():
             print('%s not found - run from the repository root' % path)
@@ -1003,6 +1149,13 @@ def main():
         # A class with its partial parts `Name.Topic.cs` (A740, concept 24).
         parts = [path] + sorted(path.parent.glob(path.stem + '.*.cs'))
         problems += checker('\n'.join(part.read_text(encoding='utf-8') for part in parts))
+
+    for job, path, parts in CHEAPER_JOBS:
+        if not path.exists():
+            print('%s not found - run from the repository root' % path)
+            return 1
+        texts = [path] + sorted(path.parent.glob(path.stem + '.*.cs'))
+        problems += check_cheaper_job(job, parts, '\n'.join(part.read_text(encoding='utf-8') for part in texts))
 
     if problems:
         print('the emergency heal is no longer tied to actual danger:')
@@ -1013,8 +1166,8 @@ def main():
     print('Benediction is the last resort: the question reads the reach of a heal GCD, the measured size\n'
           '  of announced hits added up with the unmeasured fallback, the auto-attacks of an enemy holding the\n'
           '  member, the raise window, the health trend and the hits learned as underestimated; the decision\n'
-          '  notes its holds, and Tetragrammaton covering above the line goes in place of Benediction and is\n'
-          '  learned when it fails; a member is left to his heal over time only without aggro, hit or fall within a server tick,\n  dangerous announced damage within two heal GCDs or Doom, above the measured floor, in every reader but the filler heal\n  and the cast stop, until it fails in the area; the target set is filled from '
+          '  notes its holds, and the cheaper instant heal covering above the line goes in place of the last\n'
+          '  resort in all four healers and is learned when it fails; a member is left to his heal over time only without aggro, hit or fall within a server tick,\n  dangerous announced damage within two heal GCDs or Doom, above the measured floor, in every reader but the filler heal\n  and the cast stop, until it fails in the area; the target set is filled from '
           'both sources once\n  per frame and cleared with the rest of the state; an area cast '
           'is mitigated unless it\n  was measured small enough to leave everyone above the healing '
           'threshold; and every\n  withheld mitigation is recorded and shown.')

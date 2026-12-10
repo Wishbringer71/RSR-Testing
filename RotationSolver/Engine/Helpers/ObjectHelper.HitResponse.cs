@@ -121,19 +121,11 @@ public static partial class ObjectHelper
 	}
 
 	/// <summary>
-	/// Whether the last-resort heal <paramref name="heal"/> - Benediction, Excogitation or Taurochole as a heal, the last
-	/// charge of Essential Dignity - is the answer for <paramref name="member"/>: the next damage no heal GCD can still
-	/// answer would leave him near death (<see cref="LastResortShortfall"/>). Concept 07, "Der letzte Ausweg" (A1040).
-	/// </summary>
-	internal static bool NeedsLastResortHeal(this IBattleChara member, IAction heal)
-	{
-		return member.LastResortShortfall(heal) > 0f;
-	}
-
-	/// <summary>
 	/// How far the next damage no heal GCD can still answer would leave <paramref name="member"/> at or below the critical
 	/// class's line, as a share of his maximum HP (<see cref="DataCenter.LastResortDeficit"/>); zero when it leaves him
-	/// above it, the whole when nobody is named. Concept 07, "Der letzte Ausweg" (A1040).
+	/// above it, the whole when nobody is named. Read for the last-resort heal <paramref name="heal"/> - Benediction,
+	/// Excogitation or Taurochole as a heal, the last charge of Essential Dignity - through
+	/// <c>CustomRotation.ChooseLastResort</c>. Concept 07, "Der letzte Ausweg" (A1040).
 	/// </summary>
 	/// <remarks>
 	/// The owner's rule: the emergency heal only "falls gefahr bevorsteht" (A180), and since 10.12.2026 only "wenn andere

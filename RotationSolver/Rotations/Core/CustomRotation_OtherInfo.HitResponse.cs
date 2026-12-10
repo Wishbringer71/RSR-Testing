@@ -343,4 +343,60 @@ public partial class CustomRotation
 		var distance = target?.DistanceToPlayer() ?? float.MaxValue;
 		return distance <= Service.Config.DistanceForMoving2 && distance <= rotationLimit;
 	}
+
+	/// <summary>What the last resort question answers for one target (concept 07, "Der letzte Ausweg").</summary>
+	internal enum LastResortChoice : byte
+	{
+		/// <summary>Nothing is missing for the next damage no heal GCD can still answer: the last resort waits.</summary>
+		None,
+
+		/// <summary>Something is missing, and the cheaper heal does not cover it: the last resort goes.</summary>
+		LastResort,
+
+		/// <summary>Something is missing, and the cheaper heal covers it: the cheaper heal goes now, in its place.</summary>
+		Cheaper,
+	}
+
+	/// <summary>
+	/// The last resort <paramref name="lastResort"/> for <paramref name="target"/>, or the job's cheaper instant heal
+	/// <paramref name="cheaper"/> in its place where its measured heal covers what is missing - Tetragrammaton for
+	/// Benediction, Lustrate for Excogitation, Druochole for Taurochole, Celestial Intersection for the last charge of
+	/// Essential Dignity. Concept 07, "Nicht das Mittel erster Wahl" and "Die günstigere Sofortheilung je Heiler" (A1040,
+	/// A1045): the owner's "es ist in solchen fällen nicht das mittel erster wahl" (10.12.2026).
+	/// </summary>
+	internal static LastResortChoice ChooseLastResort(IBaseAction lastResort, IBattleChara? target, IBaseAction cheaper,
+		bool cheaperUsedUp)
+	{
+		if (target == null)
+		{
+			return LastResortChoice.None;
+		}
+
+		var shortfall = target.LastResortShortfall(lastResort);
+		if (shortfall <= 0f)
+		{
+			return LastResortChoice.None;
+		}
+
+		return target.CoveredBy(lastResort, shortfall, CheaperHealCover(cheaper, target, cheaperUsedUp))
+			? LastResortChoice.Cheaper
+			: LastResortChoice.LastResort;
+	}
+
+	/// <summary>
+	/// The share of <paramref name="target"/>'s maximum HP <paramref name="cheaper"/> restores if it can go to him now: its
+	/// smallest heal measured in this area (<see cref="DataCenter.GetObservedHealPerCast"/>); zero when it cannot go to him
+	/// or has not been measured, which leaves the last resort as before. A barrier it lays besides is not counted: the
+	/// cover is underestimated, never overestimated.
+	/// </summary>
+	private static float CheaperHealCover(IBaseAction cheaper, IBattleChara target, bool usedUp)
+	{
+		if (target.MaxHp == 0 || !cheaper.CanUse(out _, usedUp: usedUp)
+			|| cheaper.Target.Target?.GameObjectId != target.GameObjectId)
+		{
+			return 0f;
+		}
+
+		return DataCenter.GetObservedHealPerCast(cheaper.ID) / target.MaxHp;
+	}
 }

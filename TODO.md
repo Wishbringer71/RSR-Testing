@@ -41,13 +41,6 @@ einer Version reicht also nicht ohne Prüfung. *Konzept:* 13, „Stufe 1“ (Umf
 
 ## Offene Arbeit
 
-### Günstigere Sofortheilung vor der teuersten: Gelehrter, Weiser, Astrologe · N
-*Wirkung:* Fehlt einem Mitglied vor dem nächsten Schaden Gesundheit, nehmen Gelehrter, Weiser und Astrologe ihre
-teuerste Einzelheilung, auch wo eine günstigere Sofortheilung (etwa Lustrate, Druochole, eine frühere Ladung Essential
-Dignity) das Fehlende deckte; beim Weißmagier geht Tetragrammaton vor (A1040). *Ort:* `SCH_Reborn`, `SGE_Reborn`,
-`AST_Reborn`, Deckung über `ObjectHelper.CoveredBy` wie beim Weißmagier. *Nächster Schritt:* Loop je Job: welche Sofortheilung,
-gemessen über `GetObservedHealPerCast`, und ihre Reihenfolge im Heilpfad. *Konzept:* 07, „Der letzte Ausweg“.
-
 ### Autoangriffe messen für den letzten Ausweg · N
 *Wirkung:* Greift ein Gegner ein Mitglied an, gibt der letzte Ausweg die Vollheilung frei, sobald es unter ihrer
 Schwelle steht, weil die Autoangriffe ungemessen sind – auch wo Cure II die nächsten Schläge abfinge; die Vollheilung

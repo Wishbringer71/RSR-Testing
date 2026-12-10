@@ -30831,6 +30831,25 @@ verhindert den zweiten.
   Konzept 07 verweist darauf. Beide Optionen ab Werk aus. Kein eigenes Prüfskript (Begründung im Konzept).
 - *Prüfgrad:* statisch am Code, Compile; im Spiel nicht beobachtet – die Wirkung zeigt das Spiel am Ziel der Barriere.
 
+### A1045 · Die günstigere Sofortheilung vor der teuersten, für alle vier Heiler (10.12.2026)
+- *Anlass:* TODO aus A1040 (N6), im Auftrag „kritische prüfung der gesamten heilkonzepte … fehlerbeseitigung“; seine
+  Vorgabe vom 10.12.2026: „es ist in solchen fällen nicht das mittel erster wahl“.
+- *Befund:* Gelehrter, Weiser und Astrologe nahmen bei einem Fehlbetrag Weise Voraussicht, Taurochole oder die letzte
+  Ladung Essenzielle Würde, auch wo Revitalisierung, Druochole oder Kongruenz das Fehlende deckten; im Kampf fehlte die
+  teure Heilung beim nächsten Tankbuster (45 s, 45 s, 40 s Abklingzeit; Spielblätter, xivapi v2, 10.12.2026).
+- *Umsetzung:* Eine Stelle für alle vier: `CustomRotation.ChooseLastResort` (Fehlbetrag, dann Deckung über
+  `CheaperHealCover`: dasselbe Ziel, kleinste gemessene Heilmenge im Gebiet). Weißmagier darauf umgestellt
+  (`TetragrammatonCover` und die Teildatei `WHM_Reborn.HealTarget.cs` entfallen, einziger Leser war der Zweig);
+  Gelehrter in beiden Zweigen von Weise Voraussicht und im Auslöser von Recitation, Weiser bei Taurochole, Astrologe im
+  Fähigkeits- und im GCD-Pfad. `ObjectHelper.NeedsLastResortHeal` hatte danach keinen Aufrufer und ist entfernt (Verweise
+  in Code, Konzept 07 und Prüfskript nachgezogen; es fragte nur `LastResortShortfall > 0`, das bleibt). Optionstexte
+  nennen die günstigere Heilung. Loop in Konzept 07, „Die günstigere Sofortheilung je Heiler“; Anforderung L4
+  erweitert.
+- *Prüfmittel:* `check_emergency_heal_threat.py` prüft die gemeinsame Wahl und die Pfade aller vier Heiler, Selbsttest
+  beider Seiten je Teil.
+- *Prüfgrad:* statisch am Code, Compile (0 Warnungen); im Spiel nicht beobachtet – Zeile „last-resort heal covered: …“
+  zeigt jede Deckung. Keine Prüfrunde gesehen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
