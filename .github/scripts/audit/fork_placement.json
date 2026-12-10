@@ -111,7 +111,7 @@
   },
   {
    "file": "RotationSolver/Configuration/OtherConfiguration.cs",
-   "member": "private static Dictionary<uint, PenaltySighting> CopyPenaltySightings()"
+   "member": "private static Dictionary<uint, Sighting> CopyPenaltySightings()"
   },
   {
    "file": "RotationSolver/Configuration/OtherConfiguration.cs",

@@ -30953,6 +30953,41 @@ verhindert den zweiten.
 - *Prüfgrad:* statisch am Code, Compile, Prüfrahmen gegen das Orakel mit eingesetzten Defekten; im Spiel nicht
   beobachtet. Keine Prüfrunde gesehen.
 
+### A1049 · Gelernte Listen außerhalb der Schadenstabellen: Sichtungen der schädlichen Casts (10.12.2026)
+- *Anlass:* TODO „Gelernte Merkmale außerhalb von Konzept 13 über Spielversionen“, im Auftrag „mache dort weiter, wo du
+  aufgehört hast“.
+- *Erhebung:* alle 35 gelernten Einträge in `OtherConfiguration.Files`; 17 tragen die Stufen 1 bis 6, 18 nicht. Je
+  Speicher Leser, Richtung und Bauart in Konzept 13, „Stufe 7“ (Umfang: 18 von 18).
+- *Befund:* Konzept 08 sagte, ein veralteter schädlicher Cast koste „höchstens einen Versuch“, weil `SleepOutcomes` ihn
+  danach sperre. Das gilt nur, wenn der Schlaf das Wirken nicht stoppt; stoppt er es, sperrt nichts, und ein Patch, der
+  den Status entfernte, lässt jeden Cast weiter gestoppt werden (C248).
+- *Umsetzung:* `HarmfulEnemyCasts` bekommt die Sichtungen der Stufe 4 (`HarmfulCastSightings.json`, mit Sicherung);
+  `PenaltySighting`/`PenaltySightingRules` heißen jetzt `Sighting`/`SightingRules` und sind allgemein beschrieben. Mit:
+  jede Landung mit Merkmal. Ohne: eine Landung einer gelernten Aktion, die den Ort jedes gelernten Merkmals erreichte –
+  ein Mitglied, eines deiner Objekte, nur mit Schaden, für einen Status; irgendein Ziel für Stärken oder Heilen eines
+  Gegners – und nichts davon zeigte. Widerlegt liest `HarmfulCasts.Of` keine Merkmale; Zeilen „… refuted, its casts are no
+  longer worth stopping“ und „… harmed again - no longer refuted …“. Reiter „Harmful casts“: Zustand und Sichtungen.
+  Unterbrechbare Arten, Gefahrgebiete, Summen, Überschriebenes und Ränge bleiben ohne Widerlegung, mit Grund und Preis
+  in Konzept 13; die Crucible-Höchstwerte gehen als TODO „Crucible-Höchstwerte über Spielversionen“ weiter.
+- *Eigene Fehler:* (1) Ich hatte zuerst auch die unterbrechbaren Arten mit Sichtungen gebaut (Feld, Datei, Leser im
+  Brett). Eine Art, die in einem Kampf nicht zaubert, wäre nach zwei ruhigen Kämpfen widerlegt, und dann fehlte der
+  Unterbrecher gegen Confound; vor dem Commit zurückgebaut, Konzept 21 nennt den Grund. (2) Die erste Fassung zählte
+  jede Landung, die irgendein Ziel erreichte, als ohne – auch eine nur auf Gegnern für einen Status auf Mitgliedern;
+  vor dem Commit auf den Ort je Merkmal eingeschränkt. (3) Eine Schätzung (Wiederbelebung der Lamia erst nach einem
+  Tod) stand ungekennzeichnet im Konzept; gekennzeichnet.
+- *Prüfmittel:* `check_learned_writes.py` hält die sechs Teile der Verdrahtung; Selbsttest je Teil (sieben Fälle), am
+  Stand vor A1049 meldet es alle sechs. `check_learned_display.py` schlug auf die neue Datei ohne Reiter an; Reiter
+  erweitert. Prüfrahmen der Revisionen (Fall PENALTY prüft `SightingRules`) grün nach der Umbenennung.
+- *Nicht gemessen:* Das Fenstermodell (`window_layout_model.py`) bildet die Reiter der gelernten Listen nicht ab; die
+  drei neuen Spalten stehen in der gemeinsamen Tabelle mit Clipper wie die anderen Reiter.
+- *Vorhersage:* Nach einem Kampf mit einem gelernten schädlichen Cast liegt `HarmfulCastSightings.json` neben
+  `HarmfulEnemyCasts.json`, mit `"Game"` der Kopfzeile des `DefenseTrace.log` und `With` über null für jede Aktion, die
+  im Kampf ihren Status legte; fehlt die Datei bei lesbarer Version, wirkt es nicht. Eine Zeile „refuted, its casts are
+  no longer worth stopping“ ohne Patch dazwischen widerlegt die Regel (ein Status, der bei jeder Landung mit Schaden
+  kommt, blieb aus) – keine maschinenlesbare Vorhersage, weil eine Widerlegung erst nach einem Patch erwartet wird.
+- *Prüfgrad:* statisch am Code, Compile, Prüfskript mit Selbsttest, Prüfrahmen; im Spiel nicht beobachtet. Keine
+  Prüfrunde gesehen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
@@ -31355,3 +31390,4 @@ geben den Stand vom 14.10.2026 wieder.
 | C245 | Konzept 21, Schritt 3: „Nicht gezählt: Blockstärke (wie oft du blockst, ist unbekannt) … die Liste unterschätzt diese Stücke, sie überschätzt keines“ | Widerlegt in A1016: 28,2 % der Treffer auf ihn wurden geblockt (19 Mitschnitte). Seit dem Verkauf nach Skalenwert (A1009–A1015) kostet das Unterschätzen Schutz. |
 | C246 | A1018 (06.12.2026) und Bericht: „Im Lauf fiel kein Begleiter; es gab nichts wiederzubeleben“ (Lauf 06.12. ab 10:39) | Widerlegt in A1020: Der ACT-Mitschnitt zeigt den Raptor um 10:49:48 im Sirenen-Kampf gefallen, mit einem Horn im Inventar und Weg vor dem Endkampf. Die Spur des alten Builds hatte keine Zeile für einen Sturz. |
 | C247 | Mein Zwischenstand am 09.12.2026: drei gescheiterte Vorhersagen „harmlos“ (Ausnahme beim Speichern, Kampfbeginn beim Laden des Plugins, fehlende Talerregen-Zeile) | Widerlegt in A1030 auf seine Frage: Jede zeigte eine Ursache mit möglicher Folge (verlorene Speicherung, Kampfzeit ab dem Laden, ungeprüfte Regel); im TODO |
+| C248 | Konzept 08, Tabelle der gelernten Dateien (A995): „Ein veralteter Eintrag kostet höchstens einen Versuch, den `SleepOutcomes` danach als nicht stoppbar sperrt“ | Widerlegt in A1049: `SleepOutcomes` sperrt nur, was ein Schlaf nicht stoppt; stoppt er das Wirken, kehrt der Stopp bei jedem Cast wieder. Seitdem Sichtungen je Spielversion. |

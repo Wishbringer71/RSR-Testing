@@ -14,6 +14,12 @@ Stage 6 (A1047) adds the hit series, their gaps and the area series spans, and t
 The second check holds that split - a rise sent as clean would count partial series for a refutation, so a series the
 player half dodged could lower the figure; an end sent as unclean would never refute anything.
 
+Stage 7 (A1049) adds the harmful enemy casts (concept 08, A995), which only rise: their sightings (`SightingRules`,
+`HarmfulCastSightings.json`) refute a mark a new version shows steadily without. The second check holds the wiring - the
+reader skips a refuted mark, every landing with a mark is a sighting with it, a landing without counts only where it
+reached the place of every learned mark (a status on a member only where the hit did damage), and the sightings load with
+a backup. Without any of it the refutation never comes, or comes from landings that could not have shown the mark.
+
 What counts as a write, in every C# file of the repository outside .github/, bin/ and obj/ except the two files of the
 store (OtherConfiguration.cs, whose load sets the field, and OtherConfiguration.Revision.cs, the store): an indexer
 assignment, an assignment to the field, and Add, TryAdd, Remove, Clear or TryRemove on it. Reading it - TryGetValue,
@@ -34,6 +40,8 @@ TABLES = ('HostileCastingAreaPotential', 'TankbusterPotential', 'AimedHitPotenti
 HIT_SERIES = Path('RotationSolver/Engine/Helpers/HitSeries.cs')
 AREA_SERIES = Path('RotationSolver/Engine/Watcher.AreaDamage.cs')
 STORE = Path('RotationSolver/Configuration/OtherConfiguration.cs')
+HARMFUL = Path('RotationSolver/Engine/Helpers/HarmfulCasts.cs')
+UNIVERSAL = Path('RotationSolver/Engine/Watcher.Universal.cs')
 # (table, revision): each of the three stores of stage 6 has its revision and loads its layers through it.
 SERIES_STORES = (('HitSeriesOnPlayer', 'HitSeriesRevision'), ('HitSeriesGapOnPlayer', 'HitSeriesGapRevision'),
                  ('AreaSeriesSpan', 'AreaSeriesSpanRevision'))
@@ -55,7 +63,23 @@ SERIES_MEASURES = (
         rf'RevisedStore<\w+>\s+{revision}\s*=\s*new\(\s*nameof\({table}\)')),
     (STORE, f'the learned file of {table} loaded through its revision', re.compile(
         rf'nameof\({table}\)(?:(?!new\(\s*nameof).)*?revision:\s*{revision}\s*\)', re.S)),
-))
+)) + (
+    (HARMFUL, 'a refuted harmful cast read as none', re.compile(
+        r'HarmfulEnemyCasts\.TryGetValue\(actionId,[^;]*?&&\s*!SightingRules\.IsRefuted\('
+        r'OtherConfiguration\.HarmfulCastSightings,\s*actionId\)', re.S)),
+    (HARMFUL, 'every landing with a mark counted as a sighting with it', re.compile(
+        r'SightingRules\.SeenWith\(OtherConfiguration\.HarmfulCastSightings,')),
+    (HARMFUL, 'a landing without counted only where it reached every learned mark', re.compile(
+        r'&\s*~reached\)\s*!=\s*HarmfulCast\.None\)\s*\{\s*return;\s*\}\s*refuted\s*=\s*'
+        r'SightingRules\.SeenWithout\(OtherConfiguration\.HarmfulCastSightings,', re.S)),
+    (UNIVERSAL, 'a status on a member reached only where the hit did damage', re.compile(
+        r'onYourSide\s*&&\s*HasDamage\(effect\)\s*\?\s*HarmfulCast\.HarmsMember')),
+    (UNIVERSAL, 'the reached marks passed to the learning', re.compile(
+        r'HarmfulCasts\.Learn\(action,[^;]*,\s*reached\)')),
+    (STORE, 'the sightings of harmful casts loaded whole and with a backup', re.compile(
+        r'nameof\(HarmfulCastSightings\)(?:(?!new\s+LocalFile).)*?SightingRules\.Whole\(v\)'
+        r'(?:(?!new\s+LocalFile).)*?backup:\s*true', re.S)),
+)
 ALLOWED = {
     Path('RotationSolver/Configuration/OtherConfiguration.cs'),
     Path('RotationSolver/Configuration/OtherConfiguration.Revision.cs'),
@@ -137,7 +161,25 @@ def self_test():
             new(nameof(HitSeriesOnPlayer), () => HitSeriesOnPlayer, value => HitSeriesOnPlayer = value,
                 Math.Max, state => HitSeriesStoreState = state, "enemy action(s) hitting in series", revision: HitSeriesRevision),
             new(nameof(HitSeriesGapOnPlayer), () => HitSeriesGapOnPlayer, value => HitSeriesGapOnPlayer = value,
-                revision: HitSeriesGapRevision),''',
+                revision: HitSeriesGapRevision),
+            new LocalFile<Dictionary<uint, Sighting>>(nameof(HarmfulCastSightings), CopyHarmfulCastSightings,
+                v => { lock (HarmfulCastsGate) { HarmfulCastSightings = SightingRules.Whole(v); } }, backup: true),
+            new LocalFile<Dictionary<uint, int>>(nameof(SleepResistantKinds), CopySleepResistantKinds, v => { }, backup: true),''',
+        HARMFUL: '''
+            return OtherConfiguration.HarmfulEnemyCasts.TryGetValue(actionId, out var marks)
+                && !SightingRules.IsRefuted(OtherConfiguration.HarmfulCastSightings, actionId)
+                ? (HarmfulCast)marks : HarmfulCast.None;
+            lifted = SightingRules.SeenWith(OtherConfiguration.HarmfulCastSightings, action.RowId, before != 0, game);
+            if (!OtherConfiguration.HarmfulEnemyCasts.TryGetValue(actionId, out var learned)
+                || ((HarmfulCast)learned & (HarmfulCast.HarmsMember | HarmfulCast.AidsEnemy) & ~reached) != HarmfulCast.None)
+            {
+                return;
+            }
+
+            refuted = SightingRules.SeenWithout(OtherConfiguration.HarmfulCastSightings, actionId, game);''',
+        UNIVERSAL: '''
+            reached |= HarmfulCast.AidsEnemy | (onYourSide && HasDamage(effect) ? HarmfulCast.HarmsMember : HarmfulCast.None);
+            HarmfulCasts.Learn(action, source.Name.TextValue, marks, shown, reached);''',
     }
     assert not series_problems(good), f'the intact series measures were rejected: {series_problems(good)}'
     broken_cases = (
@@ -152,6 +194,17 @@ def self_test():
         (STORE, 'revision: HitSeriesGapRevision)', ')', 'the learned file of HitSeriesGapOnPlayer loaded through its revision'),
         (STORE, 'RevisedStore<float> AreaSeriesSpanRevision', 'RevisedStore<float> AreaSpanRevision',
          'the revision of AreaSeriesSpan'),
+        (HARMFUL, '&& !SightingRules.IsRefuted', '&& SightingRules.IsRefuted', 'a refuted harmful cast read as none'),
+        (HARMFUL, 'lifted = SightingRules.SeenWith(', 'lifted = SightingRules.IsRefuted(',
+         'every landing with a mark counted as a sighting with it'),
+        (HARMFUL, ' & ~reached)', ')', 'a landing without counted only where it reached every learned mark'),
+        (UNIVERSAL, 'onYourSide && HasDamage(effect) ?', 'onYourSide ?',
+         'a status on a member reached only where the hit did damage'),
+        (UNIVERSAL, 'marks, shown, reached)', 'marks, shown, HarmfulCast.None)', 'the reached marks passed to the learning'),
+        (STORE, 'HarmfulCastSightings = SightingRules.Whole(v); } }, backup: true)', 'HarmfulCastSightings = v; } }, backup: true)',
+         'the sightings of harmful casts loaded whole and with a backup'),
+        (STORE, '} }, backup: true),\n            new LocalFile<Dictionary<uint, int>>', '} }),\n            new LocalFile<Dictionary<uint, int>>',
+         'the sightings of harmful casts loaded whole and with a backup'),
     )
     for path, old, new, what in broken_cases:
         broken = dict(good)
@@ -159,8 +212,8 @@ def self_test():
         assert broken[path] != good[path], f'the self-test case for {what} changed nothing'
         assert any(what in problem for problem in series_problems(broken)), f'a series without {what} went unnoticed'
     print(f'self-test ok: {len(caught)} writes caught, {len(passed)} reads, the lock and a comment left alone;'
-          f' each of {len(broken_cases)} series measures and revisions is caught when it is sent with the wrong cleanness,'
-          f' dropped or unwired')
+          f' each of {len(broken_cases)} series measures, revisions and harmful cast sightings is caught when it is sent'
+          f' with the wrong cleanness, dropped or unwired')
 
 
 def main():
@@ -171,9 +224,10 @@ def main():
             continue
         for number, line in writes_in(path.read_text(encoding='utf-8-sig')):
             problems.append(f'{path}:{number}: {line}')
-    series = series_problems({path: path.read_text(encoding='utf-8-sig') for path in (HIT_SERIES, AREA_SERIES, STORE)})
+    series = series_problems({path: path.read_text(encoding='utf-8-sig')
+                              for path in (HIT_SERIES, AREA_SERIES, STORE, HARMFUL, UNIVERSAL)})
     if series:
-        print('The series no longer go into their revisions as whole readings (concept 13, "Stufe 6"):')
+        print('The learned stores no longer revise as concept 13 says ("Stufe 6", "Stufe 7"):')
         for problem in series:
             print('  ' + problem)
         return 1

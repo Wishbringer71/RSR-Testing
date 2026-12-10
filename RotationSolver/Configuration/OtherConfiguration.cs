@@ -241,6 +241,13 @@ internal sealed partial class OtherConfiguration
 	internal static readonly object HarmfulCastsGate = new();
 
 	/// <summary>
+	/// Concept 13, "Stufe 7" (A1049): per action of <see cref="HarmfulEnemyCasts"/>, its landings on a member per game version
+	/// with and without what it was learned for, and the ones with from earlier versions - a refuted action is no longer
+	/// worth stopping. Under <see cref="HarmfulCastsGate"/>, with a backup.
+	/// </summary>
+	internal static Dictionary<uint, Sighting> HarmfulCastSightings = [];
+
+	/// <summary>
 	/// B5 of the beastmaster (concept 01, A638): per area (TerritoryType), the highest level of the player at which a
 	/// danger came there - learned in play over every session, only rising. Changed and read on the game thread under
 	/// <see cref="DangerousAreasGate"/>.
@@ -439,7 +446,7 @@ internal sealed partial class OtherConfiguration
 	/// Kept beside <see cref="ActionPenaltyCasts"/>, which only rises on every save. Written over on every save, with a
 	/// backup, as <see cref="SleepLocks"/>. Changed on the game thread under <see cref="ActionPenaltyGate"/>.
 	/// </remarks>
-	internal static Dictionary<uint, PenaltySighting> ActionPenaltySightings = [];
+	internal static Dictionary<uint, Sighting> ActionPenaltySightings = [];
 
 	/// <summary>Guards <see cref="ActionPenaltyCasts"/> and <see cref="ActionPenaltySightings"/>.</summary>
 	internal static readonly object ActionPenaltyGate = new();
@@ -1078,8 +1085,10 @@ internal sealed partial class OtherConfiguration
 			backup: true),
 		new LocalFile<SleepLockMarks>(nameof(SleepLocks), CopySleepLocks, v => { lock (SleepStoreGate) { SleepLocks = v.Whole(); } },
 			backup: true),
-		new LocalFile<Dictionary<uint, PenaltySighting>>(nameof(ActionPenaltySightings), CopyPenaltySightings,
-			v => { lock (ActionPenaltyGate) { ActionPenaltySightings = PenaltySightingRules.Whole(v); } }, backup: true),
+		new LocalFile<Dictionary<uint, Sighting>>(nameof(ActionPenaltySightings), CopyPenaltySightings,
+			v => { lock (ActionPenaltyGate) { ActionPenaltySightings = SightingRules.Whole(v); } }, backup: true),
+		new LocalFile<Dictionary<uint, Sighting>>(nameof(HarmfulCastSightings), CopyHarmfulCastSightings,
+			v => { lock (HarmfulCastsGate) { HarmfulCastSightings = SightingRules.Whole(v); } }, backup: true),
 		new SetList(nameof(HostileCastingStop), ActionLists.HostileCastingStop, () => HostileCastingStop, v => HostileCastingStop = v, 3715, 3719, 3720, 3721, 3722),
 		new LocalFile<Dictionary<uint, List<string>>>(nameof(NorthHornWeaknessRecords), () => NorthHornWeaknessRecords, v => NorthHornWeaknessRecords = v),
 		new LocalFile<Dictionary<uint, List<string>>>(nameof(SouthHornWeaknessRecords), () => SouthHornWeaknessRecords, v => SouthHornWeaknessRecords = v),
@@ -1116,11 +1125,11 @@ internal sealed partial class OtherConfiguration
 		}
 	}
 
-	private static Dictionary<uint, PenaltySighting> CopyPenaltySightings()
+	private static Dictionary<uint, Sighting> CopyPenaltySightings()
 	{
 		lock (ActionPenaltyGate)
 		{
-			return PenaltySightingRules.Copy(ActionPenaltySightings);
+			return SightingRules.Copy(ActionPenaltySightings);
 		}
 	}
 

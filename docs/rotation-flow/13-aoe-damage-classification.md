@@ -2937,13 +2937,15 @@ Schlüssel ist die Aktion:
 | Sleep limits | `SleepDiminishing` mit `SleepLocks` | Gegnerart, Grenze, Zustand |
 | Damage over time | `DotOnParty` | Gebiet (Client-Name), Status (Client-Name), Ticks, Betrag je Tick, Enden, Laufzeit |
 | Penalty casts | `ActionPenaltyCasts` mit `ActionPenaltySightings` | Aktion, Status, Zustand, Landungen mit und ohne in dieser Version, mit vorher |
+| Harmful casts | `HarmfulEnemyCasts` mit `HarmfulCastSightings` (Stufe 7) | Aktion, schädlicher Status auf einem Mitglied, Gegner gestärkt oder geheilt, Zustand, Landungen mit und ohne in dieser Version, mit vorher |
 | Tankbuster markers | `TankbusterMarkerWithoutHit` mit Spielversion, `TankbusterMarkerHits` | Gebiet, Pfad, Sperre „kein Tankbuster" mit Zustand, Treffer nach dem Marker (Aktion, Verzug) |
 
 **Zustand** heißt in den Reitern mit Revision: „confirmed in this game version" (eine saubere Messung der laufenden
 Version, Regel 4), „measured in this version, not cleanly yet", „taken over from game version …" oder „taken over from
 the file before the revisions", dazu „refuted: was …", wenn eine Widerlegung (Stufe 3) den Wert senkte, und
 „quarantined", wenn ein ungültiger Wert ruht (Regel 7). In den Sperren: „holds in this game version", „taken over, one
-try left", „taken over, try spent", „refuted"; beim Pyretisch-Wirken „holds spells" oder „refuted". Spielversion nicht
+try left", „taken over, try spent", „refuted"; beim Pyretisch-Wirken „holds spells" oder „refuted"; bei den schädlichen Casts „stopped" oder „refuted: not
+stopped". Spielversion nicht
 lesbar: Der Kopf des Abschnitts sagt es, und jeder Zustand folgt Regel 7.
 
 **Wie, ohne den Kampf zu bremsen:** Die Zeilen entstehen aus einer Kopie jedes Speichers unter seinem Schloss, höchstens
@@ -2986,8 +2988,8 @@ die mit `LocalFile`): Fläche, Tankbuster, Zieltreffer mit Revision (Stufen 1 bi
   Anteil sinkt – über die Größenregel auch einsparend.
 - `TankbusterMarkerHits` (Treffer nach einem Marker, kürzester Verzug), gelesen vom Tankplan ohne Cast: zu kurz enden
   Plan und Erkennung vor dem Treffer, und eine geplante Unverwundbarkeit kommt nicht; zu lang kommt sie nach dem Treffer.
-- Außerhalb dieses Konzepts ungeprüft: `InterruptibleCasterKinds`, `DangerousAreas`, `HarmfulEnemyCasts` und die
-  Crucible-Speicher (Konzepte 08, 01, 21) – TODO „Gelernte Merkmale außerhalb von Konzept 13 über Spielversionen“.
+- Die gelernten Listen außerhalb der Schadenstabellen (`HarmfulEnemyCasts`, `InterruptibleCasterKinds`, `DangerousAreas`,
+  die Crucible-Speicher) trägt „Stufe 7“.
 
 **Im Kampf heute.** Ein veralteter Wert dieser Speicher liegt stets auf der hohen (beim Verzug der kurzen) Seite, weil
 nur der Höchstwert bleibt. Bei Serie, Pause und Dauer kostet er Abklingzeit – eine Glocke zur falschen Zeit, eine
@@ -3078,6 +3080,81 @@ und dass kein Code außerhalb des Speichers die Tabellen schreibt, die Markertre
 meldet es elf fehlende Teile. Die Markertreffer prüft der Prüfrahmen gegen ein Orakel, das nur die Folge der Messungen
 kennt (`revision_harness/Markers.cs`: sechs feste Fälle, dazu Zufallsläufe mit Versionen vor, unlesbar, anderer Aktion,
 späten Treffern, Speichern und Laden), mit fünf eingesetzten Defekten im Selbsttest.
+
+### Stufe 7: Gelernte Listen außerhalb der Schadenstabellen
+
+**Anforderung.** Dieselbe wie in Stufe 6: Sein Auftrag vom 28.10.2026 nennt „die listen“ allgemein, nicht nur die dieses
+Konzepts – jede gelernte Liste des Forks wird nach einem Versionssprung bestätigt oder widerlegt, nicht „dauerhaft
+unwidersprochen“ behalten.
+
+**Klasse** (alle Speicher in `OtherConfiguration.Files`, die keine der Stufen 1 bis 6 trägt, 10.12.2026; Umfang: 18 von 35
+gelernten Einträgen der Liste, die übrigen 17 tragen die Stufen 1 bis 6; die festen Listen von Upstream mit eingebautem Inhalt und
+die Einstellungen sind keine gelernten Listen):
+
+| Speicher | Leser, Richtung | Bauart | Ein veralteter Wert im Kampf |
+|---|---|---|---|
+| `HarmfulEnemyCasts` (Konzept 08, A995) | Stoppen eines Wirkens, schützend | Merkmale je Aktion, nur steigend | Ein Wirken, dessen Status ein Patch entfernte, wird bei jedem Cast gestoppt (Schlaf, Unterbrechen); gelingt das, sperrt `SleepOutcomes` nichts – der Preis kehrt bei jedem Cast wieder. |
+| `InterruptibleCasterKinds` (Konzept 21, K4) | Kader, Hörner und Unterbrechen im Crucible, schützend | Zählung je Gegnerart, gelesen als „vorhanden“ | Ein Unterbrecher auf einem Platz des Kaders, den sonst ein anderer Begleiter hätte. Ohne Widerlegung (unten). |
+| `CrucibleFightLoads`, `CrucibleFightNet`, `CrucibleFamiliarLoss` und je `…ByRank` (Konzept 21, A661, A706, A710, A729) | Laden, Laden im Lager, Kadergröße, schützend | Höchstwert je Kampf; die Rangdateien halten Höchstwert und Zahl der Läufe im selben Wörterbuch | Mehr Heilung und mehr Begleiter als nötig – Zeit und Taler, kein Schutz weniger. |
+| `CrucibleFamiliarHits`, `…ByRank`, `CrucibleSpoilsYield` (Konzept 21, A711, A1009) | Kaderwahl, Plätze über das Brett | Summen und Häufigkeiten über alle Läufe | Nach einem Patch verwässert: Die neue Version gewinnt mit jeder Messung Gewicht. |
+| `CrucibleHpPoints`, `CrucibleCampPools` | Punkte, Lager | letzte Messung überschreibt | Die erste Messung der neuen Version ersetzt den Wert. |
+| `CrucibleFamiliarRank` | Rangstufe des Laufs | Fortschritt seiner Begleiter | Keine Spieldaten: Ränge ändert kein Patch. |
+| `DangerousAreas` (Konzept 01, A638) | ein heilender Begleiter mehr ab dem ersten Pull, schützend | höchste Stufe der Gefahr je Gebiet | Ein Begleiter, der heilt oder schützt, wo keiner nötig wäre, bis du das Gebiet überstufst. |
+| `NorthHornWeaknessRecords`, `SouthHornWeaknessRecords`, `RotationSolverRecord` | nur Diagnosefenster und Zähler | – | Kein Leser im Kampf. |
+
+**Entscheidung je Bauart.**
+- *Merkmale, die jede Landung zeigt* (`HarmfulEnemyCasts`): die Sichtungen der Stufe 4 (Regel 6, „Pyretisch-Wirken“, `SightingRules`): je Eintrag die Zahl der Beobachtungen mit und
+  ohne das Merkmal in der laufenden Version und die mit ihm aus früheren. Widerlegt ist ein Eintrag erst, wenn die
+  laufende Version ihn mindestens zweimal ohne und nie mit dem Merkmal sah, und öfter ohne als früher mit; eine
+  Beobachtung mit hebt die Widerlegung sofort auf. Widerlegt liest ihn der Leser nicht; gelöscht wird nichts.
+  - *Schädliche Casts:* Beobachtung ist eine Landung der gelernten Aktion, die ein Mitglied, eines deiner Objekte oder
+    einen Gegner erreichte. Mit: Sie legte einem Mitglied einen schädlichen Status oder stärkte oder heilte einen Gegner
+    (die Merkmale, wie bisher). Ohne: Sie erreichte jeden Ort, an dem sich ein gelerntes Merkmal zeigt, und tat nichts
+    davon – für einen schädlichen Status ein Mitglied oder eines deiner Objekte, für Stärken oder Heilen eines Gegners
+    irgendein Ziel, weil ein Status auf dem Wirkenden mit dem Eintrag jedes Ziels kommt. Eine Landung, die nur einen
+    Gegner erreicht, widerlegt also keinen Status auf Mitgliedern; ein Wirken, das nur einen Gegner stärkt, lässt sich
+    widerlegen. Ein Mitglied gilt nur als erreicht, wo der Treffer Schaden machte: Hielt eine
+    Unverwundbarkeit, ein Ausweichen oder ein Widerstand ihn ab, kann das auch den Status abgehalten haben. Preis: Eine
+    Aktion ohne Schaden, die nur einen Status auf Mitglieder legt, lässt sich so nicht widerlegen. Ein gestopptes Wirken
+    landet nicht und zählt nicht.
+- *Unterbrechbare Arten im Crucible* (`InterruptibleCasterKinds`): ohne Widerlegung. Ob eine Art in einem Kampf
+  unterbrechbar zaubert, ist nicht sicher – sie kann vorher fallen, und manche Zauber kommen nur in bestimmten Lagen [Schätzung: die Wiederbelebung der Lamia erst nach einem Tod]. Die Sichtungsregel widerlegte eine einmal gesehene Art nach zwei ruhigen
+  Kämpfen; dann fehlte der Unterbrecher, wenn der Zauber doch kommt (Confound auf Brett 4: „most likely die“, BossModReborn,
+  Konzept 21, K4). Ein Fehlurteil kostet hier das Leben, das Behalten einen Platz im Kader; ein Patch, der eine Art
+  nicht mehr unterbrechbar zaubern lässt, ist [Schätzung: selten]. Preis: ein Unterbrecher im Kader für eine Art, die
+  ein Patch entschärfte.
+  - *Warum die Regel hier trägt:* Der Status einer Aktion kommt mit jeder Landung, die ihr Ziel mit Schaden trifft; zwei
+    solche ohne ihn, nie eine mit, sind ein Befund, kein Zufall. Ein Fehlurteil kostet einen Status, den ein Stopp
+    verhindert hätte, bis zur nächsten Landung mit ihm, die die Widerlegung aufhebt.
+- *Höchstwerte je Kampf im Crucible:* die Revision der Stufen 1 bis 3 wie in Stufe 6; jeder Kampf ist eine saubere
+  Messung an seinem Ende. Noch nicht gebaut: Die Rangdateien halten Höchstwert und Zahl der Läufe in einem Wörterbuch,
+  und eine Revision über das ganze Wörterbuch nähme die Zahl der Läufe als Höchstwert. Nächster Schritt im TODO
+  „Crucible-Höchstwerte über Spielversionen“: die Zahl der Läufe in eine eigene Datei, dann je Wert die Revision.
+- *Summen, Häufigkeiten und Überschriebenes:* ohne Spielversion. Eine Summe widerspricht sich selbst: Jede Messung der
+  neuen Version verschiebt sie, nach so vielen Messungen wie vorher zählt die neue Version zur Hälfte. Preis: Nach einem
+  Patch, der den Schaden eines Begleiters oder die Beute ändert, liegt der Wert eine Weile zwischen alt und neu.
+  Überschriebenes folgt der ersten Messung.
+- *Gefahrgebiete des Beastmasters:* ohne Widerlegung. Eine Widerlegung bräuchte ruhige Kämpfe im Gebiet, und die macht
+  der zusätzliche Begleiter selbst – der Messwert hinge von dem ab, was die Regel steuert. Ihn wegzulassen, um zu messen,
+  setzte dich der Gefahr aus, gegen die er steht. Preis: ein Begleiter mehr, der heilt oder schützt, in einem Gebiet, das
+  ein Patch entschärfte, bis du es überstufst; auf der Höchststufe für immer.
+
+**Prüfmittel:** `check_learned_writes.py` (in der CI) hält die Verdrahtung der Sichtungen: Der Leser überspringt eine
+widerlegte Aktion, jede Landung mit Merkmal ist eine Sichtung mit, eine ohne zählt nur, wo sie den Ort jedes gelernten
+Merkmals erreichte (ein Mitglied nur mit Schaden), und die Sichtungen laden ganz und mit Sicherung; Selbsttest gegen
+jeden dieser Teile, am Stand vor A1049 fehlen alle sechs. Die Regel selbst (`SightingRules`) prüft das Testprogramm der
+Revisionen (Fall „PENALTY“). `check_learned_display.py`: Reiter „Harmful casts“ mit Zustand und Sichtungen.
+
+**Falsifikation.** *Kein Defekt:* Konzept 08 sagte, ein veralteter schädlicher Cast koste „höchstens einen Versuch“;
+das stimmt nur, wenn der Schlaf das Wirken nicht stoppt – stoppt er es, kehrt der Versuch bei jedem Cast wieder.
+*Option falsch:* Eine Aktion, die ihren Status nur auf bestimmte Rollen legt, träfe zweimal ein Mitglied ohne ihn und
+wäre widerlegt – aber nur, wenn sie in der Version nie mit ihm gesehen wurde und früher seltener mit ihm als jetzt ohne;
+eine Landung mit hebt es auf, und bis dahin kostet es einen Stopp. Ebenso ein Status, den das Spiel nur mit einer Wahrscheinlichkeit legt
+[Schätzung: bei Gegnern selten]: Zwei Landungen ohne ihn widerlegen ihn nur beim ersten Kontakt eines Eintrags aus der
+Zeit vor den Sichtungen (früher mit: eins); jede Version, die ihn zeigt, erhöht die Zahl „früher mit“ und damit die
+Landungen ohne, die es braucht. *Ausgeliefert, und nichts ändert sich – warum?* Ohne
+lesbare Spielversion zählt keine Beobachtung ohne; ohne Patch widerlegt nichts, weil jede Version, die das Merkmal
+zeigt, es bestätigt.
 
 ### Seine Entscheidung: asymmetrisch
 

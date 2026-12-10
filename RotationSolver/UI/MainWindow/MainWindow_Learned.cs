@@ -148,7 +148,7 @@ public partial class MainWindow
 				gap => $"{TimeSpan.FromMilliseconds(gap).TotalSeconds:F1} s"),
 			SleepOutcomeTab(game),
 			SleepKindTab(game),
-			HarmfulCastTab(),
+			HarmfulCastTab(game),
 			InterruptibleKindTab(),
 			DangerousAreaTab(),
 			CrucibleFightLoadTab(),
@@ -352,25 +352,27 @@ public partial class MainWindow
 	}
 
 	// Concept 08, "Andere schädliche Wirkungen" (A995): enemy actions whose landing harmed beyond the hit, so their casts are
-	// stopped.
-	private static LearnedTab HarmfulCastTab()
+	// stopped; with their sightings over game versions (concept 13, "Stufe 7", A1049).
+	private static LearnedTab HarmfulCastTab(string? game)
 	{
 		var rows = new List<string[]>();
-		Dictionary<uint, int> casts;
 		lock (OtherConfiguration.HarmfulCastsGate)
 		{
-			casts = new Dictionary<uint, int>(OtherConfiguration.HarmfulEnemyCasts);
-		}
-
-		foreach (var (id, value) in casts)
-		{
-			var marks = (HarmfulCast)value;
-			rows.Add([ActionLabel(id), marks.HasFlag(HarmfulCast.HarmsMember) ? "yes" : "-",
-				marks.HasFlag(HarmfulCast.AidsEnemy) ? "yes" : "-"]);
+			foreach (var (id, value) in OtherConfiguration.HarmfulEnemyCasts)
+			{
+				var marks = (HarmfulCast)value;
+				var sighting = OtherConfiguration.HarmfulCastSightings.GetValueOrDefault(id);
+				var here = sighting != null && game != null && sighting.Game == game;
+				var before = sighting == null ? 1 : sighting.Before + (here ? 0 : sighting.With);
+				rows.Add([ActionLabel(id), marks.HasFlag(HarmfulCast.HarmsMember) ? "yes" : "-",
+					marks.HasFlag(HarmfulCast.AidsEnemy) ? "yes" : "-", sighting is { Refuted: true } ? "refuted: not stopped" : "stopped",
+					here ? $"{sighting!.With} with, {sighting.Without} without" : "-", before.ToString()]);
+			}
 		}
 
 		Sort(rows);
-		return new LearnedTab("Harmful casts", ["Action", "Harmful status on a member", "Strengthened or healed an enemy"], rows);
+		return new LearnedTab("Harmful casts", ["Action", "Harmful status on a member", "Strengthened or healed an enemy", "State",
+			"Landings in this version", "With it before"], rows);
 	}
 
 	// K4 of the Crucible (concept 21, A587): enemy kinds seen casting interruptibly on a board, by name.

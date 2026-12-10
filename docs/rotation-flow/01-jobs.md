@@ -1266,6 +1266,9 @@ eingearbeitet werden, situationsbezogen"; A487, A488, A522):
       Betrittst du das Gebiet auf dieser Stufe oder darunter, gilt die Gefahr ab dem ersten Pull: vor jedem Rudel einer,
       vor jedem Boss drei, die heilen oder schützen – wie bisher erst nach der ersten Gefahr. Auf einer höheren Stufe
       weiß RSR es nicht und wartet wie bisher.
+      Über Spielversionen ohne Widerlegung (Konzept 13, „Stufe 7"): Ruhige Kämpfe im Gebiet macht der zusätzliche Begleiter
+      selbst; Preis: ein Begleiter mehr, der heilt oder schützt, in einem Gebiet, das ein Patch entschärfte, bis du es
+      überstufst.
       - *Im Kampf vorher:* Am 06.11.2026 betrat er Sägerschrei um 18:04; die ersten drei Kämpfe gingen ohne verlangten
         sicheren Begleiter (18:04:16: Worm, Raptor, Cu Sith), im dritten trat um 18:05:31 die Gefahr ein, ab da einer vor
         jedem Rudel und drei vor jedem Boss. Am 04.11.2026 war er schon einmal dort und starb gegen die

@@ -32,13 +32,12 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 ## Offene Arbeit
 
-### Gelernte Merkmale außerhalb von Konzept 13 über Spielversionen · N
-*Wirkung:* Unbelegt, ob ein Patch sie widerlegen kann: `InterruptibleCasterKinds` (welche Gegnerart unterbrechbar wirkt),
-`DangerousAreas`, `HarmfulEnemyCasts` und die Crucible-Speicher könnten einen Wert aus einer alten Spielversion für immer
-halten – ein Unterbrecher auf eine Art, die nicht mehr unterbrechbar ist, eine Fläche als gefährlich, die es nicht mehr
-ist, oder umgekehrt. *Ort:* `OtherConfiguration.Files` (je `LearnedFile` ohne Revision oder Spielversion). *Nächster
-Schritt:* je Speicher erheben, wer liest, in welche Richtung (schützend oder einsparend) und ob er sinkt; was nur steigt,
-im Loop wie Stufe 6. *Konzept:* 08, 01, 21; Klasse in 13, „Stufe 6“.
+### Crucible-Höchstwerte über Spielversionen · N
+*Wirkung:* Nach einem Patch, der Gegner im Crucible schwächt, plant RSR weiter mit den alten Höchstwerten: mehr Heilung
+vor einem Kampf, mehr Begleiter im Kader als nötig – Zeit und Taler, kein Schutz weniger. *Ort:* `CrucibleFightLoads`,
+`CrucibleFightNet`, `CrucibleFamiliarLoss` und ihre `…ByRank` (`OtherConfiguration.Crucible.cs`). *Nächster Schritt:*
+die Zahl der Läufe aus den Rangwörterbüchern in eine eigene Datei, dann je Wert eine Revision wie in Stufe 6, jeder Kampf
+eine saubere Messung an seinem Ende. *Konzept:* 13, „Stufe 7“; 21.
 
 ## Technische Schuld
 

@@ -77,6 +77,7 @@ public static partial class Watcher
 		var statuses = Service.GetSheet<Lumina.Excel.Sheets.Status>();
 		var marks = HarmfulCast.None;
 		var shown = 0u;
+		var reached = HarmfulCast.None;
 		foreach (var effect in set.TargetEffects)
 		{
 			var onYourSide = IsOnYourSide(effect.TargetID, player);
@@ -85,6 +86,11 @@ public static partial class Watcher
 			{
 				continue;
 			}
+
+			// Stage 7 (concept 13, A1049): where each mark could have shown. A status on a member only where the hit did
+			// damage - turned away by an invulnerability, an evasion or a resistance, it may have kept the status off; aid to
+			// an enemy on any target, since a status on the caster comes with the entry of whoever the effect names.
+			reached |= HarmfulCast.AidsEnemy | (onYourSide && HasDamage(effect) ? HarmfulCast.HarmsMember : HarmfulCast.None);
 
 			effect.ForEach(entry =>
 			{
@@ -112,7 +118,7 @@ public static partial class Watcher
 			});
 		}
 
-		HarmfulCasts.Learn(action, source.Name.TextValue, marks, shown);
+		HarmfulCasts.Learn(action, source.Name.TextValue, marks, shown, reached);
 	}
 
 	// The player, a party member, or an object the player owns.
@@ -163,6 +169,14 @@ public static partial class Watcher
 		});
 		entry = first;
 		return found;
+	}
+
+	// Whether the effect on this target carries damage of any kind.
+	private static bool HasDamage(TargetEffect effect)
+	{
+		var damaged = false;
+		effect.ForEach(e => damaged |= IsDamageEntry(e.type));
+		return damaged;
 	}
 
 	// Whether the action reached this target at all: damage of any kind, or a hit that an

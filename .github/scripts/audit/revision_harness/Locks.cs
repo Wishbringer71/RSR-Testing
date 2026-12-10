@@ -77,7 +77,7 @@ static class LockHarness
 		var resistant = new Dictionary<uint, int>();
 		var diminishing = new Dictionary<uint, int>();
 		var marks = new SleepLockMarks();
-		var sightings = new Dictionary<uint, PenaltySighting>();
+		var sightings = new Dictionary<uint, Sighting>();
 		var kinds = Kinds.ToDictionary(k => k, _ => new KindHistory());
 		var limits = Kinds.ToDictionary(k => k, _ => new LimitHistory());
 		var actions = Actions.ToDictionary(a => a, _ => new ActionHistory());
@@ -187,7 +187,7 @@ static class LockHarness
 					// A landing laid the status on a party member.
 					var p = penalties[a];
 					var learned = p.Learned;
-					PenaltySightingRules.SeenWith(sightings, a, learned, game);
+					SightingRules.SeenWith(sightings, a, learned, game);
 					p.Learned = true; p.Refuted = false;
 					if (game != null)
 					{
@@ -203,7 +203,7 @@ static class LockHarness
 					// A learned action hit its target without laying the status.
 					var p = penalties[a];
 					if (!p.Learned) break;
-					PenaltySightingRules.SeenWithout(sightings, a, game);
+					SightingRules.SeenWithout(sightings, a, game);
 					if (game != null && !p.Refuted)
 					{
 						Roll(p, game, true);
@@ -218,8 +218,8 @@ static class LockHarness
 					// A save and a load: the marks and sightings as the plugin writes and reads them.
 					var before = Snapshot(resistant, diminishing, marks, actions, game);
 					marks = JsonConvert.DeserializeObject<SleepLockMarks>(JsonConvert.SerializeObject(marks))!.Whole();
-					sightings = PenaltySightingRules.Whole(JsonConvert.DeserializeObject<Dictionary<uint, PenaltySighting>>(
-						JsonConvert.SerializeObject(PenaltySightingRules.Copy(sightings))));
+					sightings = SightingRules.Whole(JsonConvert.DeserializeObject<Dictionary<uint, Sighting>>(
+						JsonConvert.SerializeObject(SightingRules.Copy(sightings))));
 					if (Snapshot(resistant, diminishing, marks, actions, game) != before) found.Add("ROUND TRIP");
 					break;
 				}
@@ -241,7 +241,7 @@ static class LockHarness
 			{
 				var state = SleepLockRules.ActionState(actions[action].Unstoppable, marks, action, game);
 				if (state != OracleAction(actions[action], game)) found.Add("ACTION");
-				if (PenaltySightingRules.IsRefuted(sightings, action) != penalties[action].Refuted) found.Add("PENALTY");
+				if (SightingRules.IsRefuted(sightings, action) != penalties[action].Refuted) found.Add("PENALTY");
 			}
 		}
 
