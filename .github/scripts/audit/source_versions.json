@@ -3,8 +3,8 @@
  "sources": [
   {
    "repo": "aers/FFXIVClientStructs",
-   "commit": "72cb1757f701357f9b7d3c7d9785866ab5c5efaa",
-   "date": "2026-12-09",
+   "commit": "6b8d80954edb9b5c313008bf8d0e95a2f945a4ed",
+   "date": "2026-12-10",
    "use": "Client-API"
   },
   {
@@ -33,7 +33,7 @@
   },
   {
    "repo": "dajoey/lalalazy",
-   "commit": "7097ff4c5",
+   "commit": "de1da9cee",
    "date": "2026-12-10",
    "use": "GluttonyCombo, LazyCrucible: Crucible-Aufzeichnungen, Sanduhr, Futter (A674, A679)"
   },
