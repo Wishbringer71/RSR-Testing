@@ -48,6 +48,14 @@ internal static partial class DataCenter
 		return AnnouncedHitDropsBelow(Service.Config.HealthForDyingTanks, true, true, out who);
 	}
 
+	private static readonly List<(uint Action, float LandsIn)> _lastResortRelied = [];
+
+	/// <summary>
+	/// The measured hits the last <see cref="LastResortDeficit"/> found the member surviving by their sum, each with the
+	/// seconds until it lands. Read right after a call that returned false; after true it means nothing.
+	/// </summary>
+	internal static IReadOnlyList<(uint Action, float LandsIn)> LastResortRelied => _lastResortRelied;
+
 	/// <summary>
 	/// Whether the next damage on <paramref name="member"/> that no heal GCD can still answer leaves him at or below the
 	/// critical class's line, and by how much (<paramref name="deficit"/>, a share of his maximum HP; the whole of it when
@@ -64,20 +72,20 @@ internal static partial class DataCenter
 	/// time; they count once the window ends before a heal GCD could land, the falling course only after it ended.</para>
 	/// <para>The measured hits landing in that time are added up: two hits of ten percent each leave a member at 28 % at 8 %,
 	/// though each alone leaves 18 %. An enemy that targets the member (<see cref="TargetedPartyMembers"/>) lands its
-	/// auto-attacks in that time too, of no measured size: the whole deficit, as before the rule - the owner's "erst bei aggro
-	/// oder schadensevent müsste stärker geheilt werden" (10.12.2026).</para>
-	/// <para><paramref name="reliedOn"/> names the largest measured hit of those the member survives by their sum, landing in
-	/// <paramref name="reliedLandsIn"/>: what a hold rests on, for <see cref="LastResortHeal.NoteHeld"/>.</para>
+	/// auto-attacks in that time too, and with them actions without a cast bar, later hits of a cast and damage over time that
+	/// no figure foresees: the whole deficit, as before the rule - the owner's "erst bei aggro oder schadensevent müsste
+	/// stärker geheilt werden" (10.12.2026; concept 07, "Autoangriffe im letzten Ausweg", A1046).</para>
+	/// <para><see cref="LastResortRelied"/> lists every measured hit the member survives by their sum, with the seconds until
+	/// it lands: what a hold rests on, for <see cref="LastResortHeal.NoteHeld"/>. All of them, as any one can be the hit
+	/// that proves larger than its figure (concept 07, "Lernen im Spiel").</para>
 	/// <para><paramref name="horizon"/>: how far ahead announced damage counts; the reach of a heal GCD when left out. The
 	/// heal over time left alone asks one heal GCD further, so a smaller heal lands before the last resort would be called
 	/// for (concept 07, "Ohne Gefahr trägt der HoT", A1041); the falling course is still asked at the reach of a heal GCD.</para>
 	/// </remarks>
-	internal static bool LastResortDeficit(IBattleChara member, float raiseWindowLeft, out float deficit, out uint reliedOn,
-		out float reliedLandsIn, float horizon = 0f)
+	internal static bool LastResortDeficit(IBattleChara member, float raiseWindowLeft, out float deficit, float horizon = 0f)
 	{
 		deficit = 0f;
-		reliedOn = 0;
-		reliedLandsIn = 0f;
+		_lastResortRelied.Clear();
 		if (member == null || member.IsDead || member.MaxHp == 0)
 		{
 			return false;
@@ -106,7 +114,6 @@ internal static partial class DataCenter
 
 		var line = Service.Config.HealthForDyingTanks;
 		var health = member.GetForecastEffectiveHp() / (float)member.MaxHp;
-		var relied = -1f;
 		var total = 0f;
 		var announced = AnnouncedAreaAction;
 		var announcedCounted = false;
@@ -149,12 +156,7 @@ internal static partial class DataCenter
 
 			total += share;
 			announcedCounted |= listed && id == announced;
-			if (share > relied)
-			{
-				relied = share;
-				reliedOn = id;
-				reliedLandsIn = landsIn;
-			}
+			_lastResortRelied.Add((id, landsIn));
 		}
 
 		if (Service.Config.UseBmrTimeline)
@@ -172,12 +174,7 @@ internal static partial class DataCenter
 				}
 
 				total += share;
-				if (share > relied)
-				{
-					relied = share;
-					reliedOn = announced;
-					reliedLandsIn = raidwide;
-				}
+				_lastResortRelied.Add((announced, raidwide));
 			}
 
 			var tankbuster = BMRNextTankbusterIn;
@@ -210,7 +207,7 @@ internal static partial class DataCenter
 
 		if (endangered)
 		{
-			reliedOn = 0;
+			_lastResortRelied.Clear();
 		}
 
 		return endangered;

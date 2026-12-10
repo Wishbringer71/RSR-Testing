@@ -102,7 +102,7 @@ internal static class HotCarry
 			&& !FellWithinTick(id, member.CurrentHp)
 			// The last resort's reach and one heal GCD more: a smaller heal lands first once he is released, and the full heal
 			// stays the last resort behind it (concept 07; the owner's rule of 10.12.2026, "nicht das mittel erster wahl").
-			&& !DataCenter.LastResortDeficit(member, LastResortHeal.RaiseWindowLeft(member), out _, out _, out _,
+			&& !DataCenter.LastResortDeficit(member, LastResortHeal.RaiseWindowLeft(member), out _,
 				DataCenter.DefaultGCDRemain + DataCenter.DefaultGCDTotal + DataCenter.DefaultGCDTotal);
 		return Decide(member, carried);
 	}

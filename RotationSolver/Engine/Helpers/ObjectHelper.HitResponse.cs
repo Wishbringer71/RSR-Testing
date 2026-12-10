@@ -140,12 +140,12 @@ public static partial class ObjectHelper
 			return 1f;
 		}
 
-		if (!DataCenter.LastResortDeficit(member, LastResortHeal.RaiseWindowLeft(member), out var deficit, out var reliedOn,
-			out var reliedLandsIn))
+		if (!DataCenter.LastResortDeficit(member, LastResortHeal.RaiseWindowLeft(member), out var deficit))
 		{
-			if (reliedOn != 0)
+			var relied = DataCenter.LastResortRelied;
+			for (var i = 0; i < relied.Count; i++)
 			{
-				LastResortHeal.NoteHeld(member, reliedOn, reliedLandsIn, heal.ID);
+				LastResortHeal.NoteHeld(member, relied[i].Action, relied[i].LandsIn, heal.ID);
 			}
 
 			return 0f;

@@ -35,19 +35,16 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 bleibt der alte Höchstwert: die Glocke geht auf eine Serie, die sie nicht mehr braucht, eine Minderung, die reichte,
 zählt nicht, die Abwehr kommt zu früh – Abklingzeiten ohne Not, in diesem Gebiet ohne Ende, gegen seine Anforderung
 „alte daten [nicht] dauerhaft unwidersprochen“. *Ort:* `HitSeriesOnPlayer`, `AreaSeriesSpan`, `TankbusterMarkerHits`
-(`OtherConfiguration`), ohne Schicht je Spielversion. *Nächster Schritt:* je Speicher ein Loop über die senkende Regel;
-anders als beim DoT (A1043) kostet ein zu niedriger Wert dort Schutz (Glocke fehlt einer Serie), die erste Messung
-einer Version reicht also nicht ohne Prüfung. *Konzept:* 13, „Stufe 1“ (Umfang), Bestandstabelle.
+(`OtherConfiguration`), ohne Schicht je Spielversion. *Geklärt (10.12.2026):* Seine Vorgabe vom 28.10.2026 verlangt
+die Widerlegung auch schützend gelesener Werte („bis … bestätigt … oder eben falsifiziert“); die Entscheidung
+„asymmetrisch“ (29.10.) regelt nur die einsparende Richtung, alle drei Speicher werden nur schützend gelesen
+(Bestandstabelle). `RevisedStore` trägt Schichten und Widerlegung für Schlüssel vom Typ `uint` (Serie, Dauer);
+`TankbusterMarkerHits` hat Textschlüssel und den kürzesten Verzug als sichere Seite. *Nächster Schritt:* Loop je
+Speicher über eine Widerlegungsregel ohne Schadenswurf (Zählung exakt, Dauer mit gemessenem Zeitrauschen, Verzug nur
+nach oben), dann `RevisedStore` dafür öffnen, mit Modell und Prüfstand wie in Stufe 1 bis 3. *Konzept:* 13, „Stufe 1“
+(Umfang), Bestandstabelle, Regeln 4 und 5.
 
 ## Offene Arbeit
-
-### Autoangriffe messen für den letzten Ausweg · N
-*Wirkung:* Greift ein Gegner ein Mitglied an, gibt der letzte Ausweg die Vollheilung frei, sobald es unter ihrer
-Schwelle steht, weil die Autoangriffe ungemessen sind – auch wo Cure II die nächsten Schläge abfinge; die Vollheilung
-fehlt dann beim nächsten Tankbuster. *Ort:* `DataCenter.LastResortDeficit`, Zweig `TargetedPartyMembers`; die
-Autoangriffe laufen durch `Watcher` (`ActionCate.Autoattack`). *Nächster Schritt:* Loop: Anteil je Gegner und
-Mitglied aus den Treffern, Takt, Zahl der Schläge in der Reichweite, Lernen wie bei den Treffern. *Konzept:* 07,
-„Der letzte Ausweg“.
 
 ## Technische Schuld
 

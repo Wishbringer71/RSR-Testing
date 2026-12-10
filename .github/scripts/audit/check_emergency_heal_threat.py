@@ -108,14 +108,18 @@ THREAT_ARMS = (
     ('the health trend', re.compile(r'IsNaN\(\s*member\.GetCorrectedTTK\(\)\s*\)')),
     ('the hits learned as underestimated', re.compile(r'LastResortHeal\.IsUnderestimated\(id\)')),
     ('the sum of the measured hits', re.compile(r'total\s*\+=\s*share;')),
-    ('the auto-attacks of an enemy holding the member', re.compile(r'TargetedPartyMembers\.Contains\(member\.GameObjectId\)')),
+    ('the whole deficit under aggro', re.compile(
+        r'TargetedPartyMembers\.Contains\(member\.GameObjectId\)\s*\)\s*\{\s*deficit\s*=\s*1f;\s*return\s+true;')),
+    ('every hit a hold rests on', re.compile(r'_lastResortRelied\.Add\(\(id,\s*landsIn\)\)')),
 )
-# The decision passes the raise window and notes a hold that rests on a measured hit; the class keeps the window
-# from the status and learns from a hold that left the member near death.
+# The decision passes the raise window and notes a hold on every measured hit it rests on (A1046: the smaller hit may be
+# the one that proves larger); the class keeps the window from the status and learns from a hold that left the member
+# near death at any frame from the landing to a GCD after it, and from one whose member is dead when the fight ends.
 DECIDE_METHOD = re.compile(r'float\s+LastResortShortfall\s*\(')
 DECIDE_PARTS = (
     ('the raise window', re.compile(r'LastResortHeal\.RaiseWindowLeft\(member\)')),
-    ('the note of a hold', re.compile(r'LastResortHeal\.NoteHeld\(')),
+    ('the note of a hold on every hit', re.compile(
+        r'for\s*\([^)]*relied\.Count[^)]*\)\s*\{\s*LastResortHeal\.NoteHeld\(member,\s*relied\[i\]\.Action,')),
 )
 # The cover must lift above the line, not to it; one that failed counts no more, and the one that holds is noted.
 COVER_METHOD = re.compile(r'bool\s+CoveredBy\s*\(')
@@ -129,7 +133,9 @@ LEARN_PARTS = (
     ('the learning from a hold', re.compile(r'_underestimated\.Add\(hold\.ActionId\)')),
     ('the trace of the learning', re.compile(r'last-resort heal hold underestimated')),
     ('the learning from a covered hold', re.compile(r'_coverFailed\.Add\(hold\.HealId\)')),
-    ('the end of the holds with the fight', re.compile(r'if\s*\(\s*!DataCenter\.InCombat\s*\)\s*\{\s*_holds\.Clear\(\);')),
+    ('the scoring when the fight ends', re.compile(
+        r'var\s+ended\s*=\s*!DataCenter\.InCombat;\s*ScoreHolds\(now,\s*party,\s*ended\);\s*if\s*\(\s*ended\s*\)\s*\{\s*_holds\.Clear\(\);')),
+    ('every frame from the landing', re.compile(r'if\s*\(\s*now\s*<\s*hold\.LandsAt\s*\)\s*\{\s*continue;')),
 )
 LEARN_UPDATE = re.compile(r'LastResortHeal\.Update\(\)')
 
@@ -820,6 +826,7 @@ def self_test():
                 return true;
             }
             total += share;
+            _lastResortRelied.Add((id, landsIn));
             if (raiseWindowLeft <= 0f && !float.IsNaN(member.GetCorrectedTTK())) { }
         }
     '''
@@ -835,7 +842,8 @@ def self_test():
             ('the health trend', '!float.IsNaN(member.GetCorrectedTTK())', 'false'),
             ('the hits learned as underestimated', ' || LastResortHeal.IsUnderestimated(id)', ''),
             ('the sum of the measured hits', 'total += share;', 'total = share;'),
-            ('the auto-attacks of an enemy holding the member', 'TargetedPartyMembers.Contains(member.GameObjectId)', 'false')):
+            ('the whole deficit under aggro', '{ deficit = 1f; return true; }', '{ total += 0.1f; }'),
+            ('every hit a hold rests on', '_lastResortRelied.Add((id, landsIn));', 'if (share > relied) { reliedOn = id; }')):
         broken = good_threat.replace(old, new)
         if broken == good_threat:
             raise AssertionError('the self-test case for %s changed nothing' % name)
@@ -847,7 +855,11 @@ def self_test():
         {
             if (!DataCenter.LastResortDeficit(member, LastResortHeal.RaiseWindowLeft(member), out var deficit))
             {
-                LastResortHeal.NoteHeld(member, reliedOn, reliedLandsIn, heal.ID);
+                var relied = DataCenter.LastResortRelied;
+                for (var i = 0; i < relied.Count; i++)
+                {
+                    LastResortHeal.NoteHeld(member, relied[i].Action, relied[i].LandsIn, heal.ID);
+                }
                 return 0f;
             }
             return deficit;
@@ -877,16 +889,28 @@ def self_test():
     if not any('the raise window' in p for p in check_decision(
             good_decision.replace('LastResortHeal.RaiseWindowLeft(member)', '0f'))):
         raise AssertionError('a decision without the raise window went unnoticed')
-    if not any('the note of a hold' in p for p in check_decision(
-            good_decision.replace('LastResortHeal.NoteHeld(member, reliedOn, reliedLandsIn, heal.ID);', ''))):
+    if not any('the note of a hold on every hit' in p for p in check_decision(good_decision.replace(
+            'LastResortHeal.NoteHeld(member, relied[i].Action, relied[i].LandsIn, heal.ID);', ''))):
         raise AssertionError('a decision that notes no hold went unnoticed')
+    largest_only = good_decision.replace('''var relied = DataCenter.LastResortRelied;
+                for (var i = 0; i < relied.Count; i++)
+                {
+                    LastResortHeal.NoteHeld(member, relied[i].Action, relied[i].LandsIn, heal.ID);
+                }''', 'LastResortHeal.NoteHeld(member, reliedOn, reliedLandsIn, heal.ID);')
+    if largest_only == good_decision or not any('the note of a hold on every hit' in p for p in check_decision(largest_only)):
+        raise AssertionError('a decision that notes the largest hit only went unnoticed')
 
     good_learning = '''
         if (member != null && member.HasStatus(false, StatusID.Transcendent)) { }
-        if (!DataCenter.InCombat)
+        var ended = !DataCenter.InCombat;
+        ScoreHolds(now, party, ended);
+        if (ended)
         {
             _holds.Clear();
-            return;
+        }
+        if (now < hold.LandsAt)
+        {
+            continue;
         }
         _ = _coverFailed.Add(hold.HealId);
         _ = _underestimated.Add(hold.ActionId);
@@ -898,9 +922,26 @@ def self_test():
                       ('the learning from a hold', '_ = _underestimated.Add(hold.ActionId);'),
                       ('the trace of the learning', 'last-resort heal hold underestimated'),
                       ('the learning from a covered hold', '_ = _coverFailed.Add(hold.HealId);'),
-                      ('the end of the holds with the fight', '_holds.Clear();')):
+                      ('the scoring when the fight ends', 'ScoreHolds(now, party, ended);'),
+                      ('every frame from the landing', 'now < hold.LandsAt)')):
         if not any(name in p for p in check_learning(good_learning.replace(old, 'x'))):
             raise AssertionError('learning without %s went unnoticed' % name)
+    # The two old forms: holds dropped unscored with the fight, and scored only a GCD after the landing.
+    dropped = good_learning.replace('''var ended = !DataCenter.InCombat;
+        ScoreHolds(now, party, ended);
+        if (ended)
+        {
+            _holds.Clear();
+        }''', '''if (!DataCenter.InCombat)
+        {
+            _holds.Clear();
+            return;
+        }''')
+    late = good_learning.replace('now < hold.LandsAt)', 'now < hold.LandsAt + grace)')
+    if dropped == good_learning or not any('the scoring when the fight ends' in p for p in check_learning(dropped)):
+        raise AssertionError('holds dropped unscored with the fight went unnoticed')
+    if late == good_learning or not any('every frame from the landing' in p for p in check_learning(late)):
+        raise AssertionError('holds scored only a GCD after the landing went unnoticed')
     if check_learning_update('LastResortHeal.Update();') or not check_learning_update('LastResortHeal.Clear();'):
         raise AssertionError('the frame update of LastResortHeal is not told from its absence')
 
@@ -1164,9 +1205,9 @@ def main():
         return 1
 
     print('Benediction is the last resort: the question reads the reach of a heal GCD, the measured size\n'
-          '  of announced hits added up with the unmeasured fallback, the auto-attacks of an enemy holding the\n'
-          '  member, the raise window, the health trend and the hits learned as underestimated; the decision\n'
-          '  notes its holds, and the cheaper instant heal covering above the line goes in place of the last\n'
+          '  of announced hits added up with the unmeasured fallback, the whole deficit under aggro, the raise\n'
+          '  window, the health trend and the hits learned as underestimated; the decision notes a hold on every\n'
+          '  hit it rests on, scored at any frame from the landing and on death when the fight ends, and the cheaper instant heal covering above the line goes in place of the last\n'
           '  resort in all four healers and is learned when it fails; a member is left to his heal over time only without aggro, hit or fall within a server tick,\n  dangerous announced damage within two heal GCDs or Doom, above the measured floor, in every reader but the filler heal\n  and the cast stop, until it fails in the area; the target set is filled from '
           'both sources once\n  per frame and cleared with the rest of the state; an area cast '
           'is mitigated unless it\n  was measured small enough to leave everyone above the healing '

@@ -30850,6 +30850,45 @@ verhindert den zweiten.
 - *Prüfgrad:* statisch am Code, Compile (0 Warnungen); im Spiel nicht beobachtet – Zeile „last-resort heal covered: …“
   zeigt jede Deckung. Keine Prüfrunde gesehen.
 
+### A1046 · Autoangriffe im letzten Ausweg: gemessen, widerlegt, zurückgebaut; Lernsperre vollständig (10.12.2026)
+- *Anlass:* TODO „Autoangriffe messen für den letzten Ausweg“ aus A1040, im Auftrag „kritische prüfung der gesamten
+  heilkonzepte … fehlerbeseitigung“: Unter Aggro gab der letzte Ausweg die Vollheilung frei, auch wo Cure II die nächsten
+  Schläge abfing.
+- *Gebaut und nicht ausgeliefert:* `AutoAttackStream` (je Gegner und Mitglied größter Schlag und kürzester Takt) und im
+  Aggro-Zweig von `DataCenter.LastResortDeficit` die Summe der Schläge in der Reichweite statt des ganzen Fehlbetrags;
+  Grundlage der Mitschnitt vom 09.12.2026.
+- *Unabhängige Prüfung* (eine Runde, Register `review_rounds.json`): ein Befund hoher Schwere – Sofortaktionen ohne
+  Zauberleiste, Folgetreffer und DoT-Ticks galten unter Aggro als null; vorher deckte die Aggro sie mit. Am Mitschnitt
+  nachgerechnet (Umfang: der ganze Mitschnitt vom 09.12., 13 880 Zeitpunkte angegriffener Mitglieder, davon 9528
+  gemessen): Autoangriffe allein übertrafen die Vorhersage in 3 Zeitpunkten um die Linie, mit Sofortaktionen und
+  DoT-Ticks in 48 (bis 40 Punkte), mit Folgetreffern in 126; Sofortaktionen derselben Gegner bis 56 % der maximalen
+  Gesundheit. Auch mit Sperre nach dem ersten solchen Treffer blieben 12 von 7766 (bis 38 Punkte): der erste ist nicht
+  vorhersagbar. Befund am Vorgehen: Die Prämisse „Schaden unter Aggro sind Autoangriffe“ hatte ich nicht geprüft; ich
+  hatte die Schläge gemessen, nicht den Schaden unter Aggro.
+- *Entscheidung* (Loop in Konzept 07, „Autoangriffe im letzten Ausweg“, Anforderung L7 neu gefasst): Aggro bleibt
+  ungemessen, die Vollheilung frei wie vor A1046. Jede messende Bauart behält den ersten Treffer ohne Zauberleiste als
+  Preis; die einzige, die ihn beseitigt (je Gegnerart im Gebiet lernen), bleibt beim Boss ungemessen, wo der Tankbuster
+  kommt, für den Benediktion aufgespart werden sollte. Bilanz des Rückbaus: `AutoAttackStream` war nie committet, hatte
+  außer dem Aggro-Zweig keinen Leser; mit ihm entfallen die Verdrahtung in `Watcher.Universal`, `TargetUpdater`,
+  `RotationSolverPlugin` und seine Muster im Prüfskript.
+- *Lernsperre* (mittlere Befunde M2, M3, die L5 verletzten): `LastResortDeficit` liefert jeden Treffer, auf dem ein
+  Halt ruht (`LastResortRelied`), nicht nur den größten; `LastResortHeal` wertet einen Halt bei jedem Stand vom Landen
+  bis eine GCD-Länge danach, nicht nur am Ende; endet der Kampf, gilt ein Halt, dessen Treffer gelandet ist, beim Tod des
+  Mitglieds als gescheitert, statt ungewertet zu verfallen. Im Kampf: Ruhte ein Halt auf zwei Treffern und war der
+  kleinere unterschätzt, hielt er beim nächsten Mal allein wieder; fiel das Mitglied auf 3 % und fing die Benediktion es
+  auf, wiederholte sich der Halt; starb es daran und die Gruppe danach, lernte die Regel nichts.
+- *Übrige Befunde:* M1 (Gegner außerhalb der Gegnerliste), N2, N3 mit dem Rückbau gegenstandslos; N1 (Zahlen im
+  Konzept: 139 statt 423 Paare, Mediane der Paare als Schläge ausgegeben) berichtigt; N4 (Prüfskript als Surrogat)
+  gegenstandslos, das Skript verlangt den ganzen Fehlbetrag im Aggro-Zweig.
+- *Prüfmittel:* `check_emergency_heal_threat.py`: ganzer Fehlbetrag unter Aggro, jeder tragende Treffer in der Liste und
+  im Merken, Wertung ab dem Landen, Wertung beim Kampfende; Selbsttest beider Seiten, dazu die alten Formen (nur der
+  größte, erst nach einer GCD, ungewertet beim Kampfende); am Stand 79c043868 schlagen die vier neuen Teile an.
+- *Vorhersage:* die aus A1040 (`last-resort-held`, `last-resort-hold-survived`) gelten weiter; die Lernsperre schlägt
+  jetzt auch bei einem Einbruch zwischen Landen und Wertung an, „last-resort heal hold underestimated“ also öfter, wenn
+  ein Anteil zu klein war.
+- *Prüfgrad:* statisch am Code, Compile (0 Warnungen), Prüfskript; Nachstellung am Mitschnitt für die verworfene Bauart.
+  Die Neufassung von L7, der Rückbau und die Lernsperre hat keine Prüfrunde gesehen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

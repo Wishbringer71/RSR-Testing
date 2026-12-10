@@ -62,11 +62,12 @@ nicht, dass irgendetwas ansteht, sondern dass das Mitglied den nächsten Schaden
 
 | # | Vorgabe | prüfbares Kriterium | Ort | Beleg heute | Messweg |
 |---|---|---|---|---|---|
-| L1 | Nur bei Gefahr (A180), nur als letzter Ausweg (10.12.); Gefahr ist „aggro oder schadensevent“ (10.12.) | frei nur, wenn der Schaden, den kein Heil-GCD mehr erreicht, das Mitglied auf oder unter die Linie der kritischen Klasse bringt; greift ein Gegner es an, kommen seine Autoangriffe ungemessen in dieser Zeit | „Was gilt“, Reichweite und Fehlbetrag | Code, Compile | „last-resort heal held …“ |
+| L1 | Nur bei Gefahr (A180), nur als letzter Ausweg (10.12.); Gefahr ist „aggro oder schadensevent“ (10.12.) | frei nur, wenn der Schaden, den kein Heil-GCD mehr erreicht, das Mitglied auf oder unter die Linie der kritischen Klasse bringt; greift ein Gegner es an, kommt sein Schaden ungemessen in dieser Zeit (L7) | „Was gilt“, Reichweite und Fehlbetrag | Code, Compile | „last-resort heal held …“ |
 | L2 | Wie viel Schaden voraussichtlich entsteht (10.12.) | gemessene Anteile aller Treffer in der Reichweite, zusammengezählt, gegen die vorausberechnete effektive Gesundheit; ungemessen wie bisher frei | „Wie viel fehlt“ | Code | „… measured survivable“ |
 | L3 | Frisch Wiederbelebte nur bei Schaden danach, nicht für den eigenen frühen Angriff (10.12.) | im Fenster ab Status 418 bis zu seinem ursprünglichen Ende zählt nur Schaden danach, auch nach einer frühen Aktion | „Nach der Wiederbelebung“ | Code; Fall 09.12., 11:45 | keiner im Protokoll; Fall nachrechenbar am Mitschnitt |
 | L4 | Nicht das Mittel erster Wahl (10.12.) | die günstigere Sofortheilung statt der teuersten, wo ihre gemessene Heilmenge mehr als das Fehlende deckt, und dann sofort: Tetragrammaton statt Benediktion, Revitalisierung statt Weise Voraussicht, Druochole statt Taurochole, Kongruenz statt der letzten Ladung Essenzielle Würde | „Nicht das Mittel erster Wahl“ | Code | „last-resort heal covered …“ |
-| L5 | Kein Supergau, im Spiel lernen (14.11.) | nach einem Halt, der das Mitglied tot oder kritisch zurückließ, gilt die Aktion im Gebiet als ungemessen, eine Deckung, die so endete, gilt im Gebiet nicht mehr | „Lernen im Spiel“ | Code | „… hold underestimated …“, „… cover failed …“ |
+| L5 | Kein Supergau, im Spiel lernen (14.11.) | steht das Mitglied nach einem Halt tot oder kritisch da, irgendwann vom Landen bis eine GCD-Länge danach, auch wenn der Kampf dazwischen endet und es tot ist, gilt jeder Treffer, auf dem der Halt ruhte, im Gebiet als ungemessen; eine Deckung, die so endete, gilt im Gebiet nicht mehr | „Lernen im Spiel“ | Code | „… hold underestimated …“, „… cover failed …“ |
+| L7 | Aggro ist Gefahr: „erst bei aggro oder schadensevent müsste stärker geheilt werden, damit es überstanden werden kann“ (10.12.) | greift ein Gegner das Mitglied an, gilt der Schaden in der Reichweite als ungemessen: Autoangriffe, Sofortaktionen ohne Zauberleiste, Folgetreffer und DoT-Ticks; gemessene Autoangriffe ersetzen das nicht | „Autoangriffe im letzten Ausweg“ | Code; Nachstellung am Mitschnitt 09.12. | – |
 | L6 | Sicherheit vor Schaden, gewichtet (Spielweise) | Linie der kritischen Klasse als Rest; im Zweifel (ungemessen, Marker, Tankbuster aus BossModReborn) frei | „Wie viel fehlt“ | Code | – |
 
 *Was gilt* (A1040; Erkennung `DataCenter.LastResortDeficit` mit `LastResortHeal`, Entscheidung in den vier Heilern über
@@ -90,8 +91,8 @@ kein Heil-GCD mehr erreicht, Gesundheit fehlt.
   (`GetHealthRatioIn`). Ohne Messwert – ungemessene Aktion, Stapel- oder Streumarker, Tankbuster-Marker auf ihm, ein Tankbuster aus
   BossModReborn auf einen Tank – fehlt ihm alles, und es bleibt beim bisherigen Verhalten: Die Vollheilung ist frei.
 - *Aggro:* Greift ein Gegner das Mitglied an (`TargetedPartyMembers`), landen seine Autoangriffe in der Reichweite des
-  Heil-GCD, ohne Zauberleiste und ohne gemessene Größe: Dem Mitglied fehlt alles, die Vollheilung ist frei, wie vor der
-  Regel. Seine Worte nennen Aggro neben dem Schadensereignis als den Fall, in dem stärker geheilt werden muss. Der Verlauf
+  Heil-GCD, ohne Zauberleiste, und mit ihnen Sofortaktionen, Folgetreffer und DoT-Ticks, die keine Messung vorhersagt:
+  Dem Mitglied fehlt alles, die Vollheilung ist frei, wie vor der Regel („Autoangriffe im letzten Ausweg“). Seine Worte nennen Aggro neben dem Schadensereignis als den Fall, in dem stärker geheilt werden muss. Der Verlauf
   ersetzt das nicht: Wiegen Regen und Medica II die Autoangriffe auf, liefert er keine Restzeit, und der nächste Schlag
   trifft einen Tank bei 10 % (Befund des Prüfers, unten).
 - *Nach der Wiederbelebung:* Solange das Fenster der Temporären Unverwundbarkeit läuft – gemessen ab dem Status, und nach
@@ -108,14 +109,19 @@ kein Heil-GCD mehr erreicht, Gesundheit fehlt.
   Voraussicht (`ExcogitationPvE`), Weiser Druochole vor Taurochole, Astrologe Kongruenz (`CelestialIntersectionPvE`) vor
   der letzten Ladung Essenzielle Würde (`EssentialDignityPvE`).
 - *Lernen im Spiel* (`code.md`, „Entscheidung zur Laufzeit“): Hält die Regel die Vollheilung zurück, weil ein gemessener
-  Treffer überlebbar schien, merkt sie sich Mitglied, Aktion und Landezeit. Stirbt das Mitglied danach oder steht es in
-  der kritischen Klasse, wenn der Treffer eine GCD-Länge gelandet ist, gilt diese Aktion im Gebiet als ungemessen – das
-  Verhalten ohne die Regel; gezählt wird bei mehreren Treffern der größte. Ebenso die Deckung: Hielt Tetragrammaton die
-  Benediktion zurück, und steht das Mitglied eine Reichweite und eine GCD-Länge später tot oder kritisch da, zählt die
-  Deckung im Gebiet nicht mehr. Jeder Schritt schreibt eine Zeile in `DefenseTrace.log` („last-resort heal held …“,
-  „… covered …“, „… underestimated …“, „… cover failed …“). Endet der Kampf, verfallen offene Halte ungewertet: Nach
-  einer Niederlage stünde sonst jedes Mitglied tot da. Aus der Reichweite des Heil-GCD lernt sie nichts: Dort hält sie nur,
-  bis der Schaden näher rückt, und fragt dann neu.
+  Treffer überlebbar schien, merkt sie sich Mitglied, jeden Treffer, auf dem der Halt ruht, und seine Landezeit. Ist das
+  Mitglied tot oder in der kritischen Klasse, irgendwann vom Landen eines Treffers bis eine GCD-Länge danach, gilt dieser
+  Treffer im Gebiet als ungemessen – das Verhalten ohne die Regel. Alle Treffer, nicht nur der größte: Ruhte der Halt auf
+  zweien, und der kleinere war unterschätzt, hielte er sonst beim nächsten Mal allein wieder. Jeder Stand, nicht nur der
+  am Ende: Fiel das Mitglied auf 3 % und fing die dann freie Benediktion es auf, stünde es am Ende über der Linie, und
+  der Halt wiederholte sich. Ebenso die Deckung: Hielt Tetragrammaton die Benediktion zurück, und steht das Mitglied von
+  der Reichweite bis eine GCD-Länge danach tot oder kritisch da, zählt die Deckung im Gebiet nicht mehr. Jeder Schritt
+  schreibt eine Zeile in `DefenseTrace.log` („last-resort heal held …“, „… covered …“, „… underestimated …“, „… cover
+  failed …“). Endet der Kampf, gilt ein Halt, dessen Treffer gelandet ist, als gescheitert, wenn das Mitglied tot ist; die
+  übrigen verfallen. Stirbt es am Halt und die Gruppe in den Sekunden danach, lernte die Regel sonst nichts, und der
+  nächste Versuch im Gebiet wiederholte es. Nach einer Niederlage aus anderem Grund trifft das einen Treffer zu viel – die
+  Seite ohne die Regel. Aus der Reichweite des Heil-GCD lernt sie nichts: Dort hält sie nur, bis der Schaden näher rückt,
+  und fragt dann neu.
 
 *Im Kampf:* Fall vom 09.12., 11:45: Benediktion um 09,247 auf das Mitglied bei 21 %, frisch wiederbelebt, weil „Augen
 auf“ gewirkt wurde. Das Fenster lief bis 13,83, der Treffer lag um 10,344 darin – unter der Regel keine Benediktion,
@@ -137,9 +143,8 @@ bekommt die günstigeren Heilungen, die ihn nach seinen Worten meist tragen. Sch
 Treffer unterschätzen (die Tabellen behalten den kleinsten oder einen gealterten Wert); dagegen die Linie der kritischen
 Klasse als Rest und das Lernen nach dem ersten Fehlschlag. Chancen: Mit jedem Messwert wird die Regel genauer.
 Bedrohungen: Ein Patch, der einen Treffer verstärkt, kostet einmal, dann gilt die Aktion als ungemessen. Preis der Aggro:
-Ein angegriffener Tank unter der Schwelle bekommt die Vollheilung wie vor der Regel, auch wo Cure II reichte – das ist
-die Seite der Sicherheit, weil die Autoangriffe ungemessen sind (gemessene Autoangriffe: TODO „Autoangriffe messen
-für den letzten Ausweg“). (0) verschwendet
+Ein angegriffener Tank unter der Schwelle bekommt die Vollheilung wie vor der Regel, auch wo Cure II reichte – die Seite
+der Sicherheit, weil unter Aggro auch Treffer ohne Zauberleiste landen („Autoangriffe im letzten Ausweg“). (0) verschwendet
 die Vollheilung in jeder solchen Lage; (b) und (c) verfehlen den Wortlaut; (d) ist das Verhalten vor A180. *Bilanz:* (a)
 überwiegt; ihr Preis ist ein einmaliger Fehlschlag je unterschätzter Aktion und Gebiet, gemildert durch die Linie.
 
@@ -179,6 +184,72 @@ den Schaden zusätzlich; Kongruenz legt zur Heilung eine Barriere (Wirktexte).
   Heiler die Regel, wie bisher.
 - *Prüfmittel:* `check_emergency_heal_threat.py` verlangt die Deckung in allen vier Pfaden; Zeile „last-resort heal
   covered: …“ in `DefenseTrace.log`.
+
+**Autoangriffe im letzten Ausweg** (A1046; Anforderung L7). *Sachstand:* Greift ein Gegner ein Mitglied an, gilt der
+Schaden in der Reichweite des Heil-GCD als ungemessen, und die Vollheilung ist frei, sobald das Mitglied unter ihrer
+Schwelle steht. Gemessene Autoangriffe ersetzen das nicht: Wer angreift, landet auch Treffer ohne Zauberleiste, und den
+ersten davon sieht keine Rechnung kommen. *Anlass:* Ein angegriffener Tank bei 28 % bekommt Benediktion, auch wo die
+nächsten Schläge ihn über der Linie ließen und Cure II reichte; sie fehlt dann beim nächsten Tankbuster (180 s).
+- *Grundlagen* (sein Mitschnitt vom 09.12.2026, `Network_30307_20261209`, alle Treffer von Gegnern auf Mitglieder mit
+  Schaden; Umfang: der ganze Mitschnitt, 2400 Autoangriffe „Attacke“ in 423 Paaren aus Gegner und Mitglied, davon 260
+  mit mindestens zwei und 139 mit mindestens sechs Schlägen; die übrigen Mitschnitte nicht, weil schon dieser die Bauart
+  widerlegt). Autoangriffe: Takt 3,0 s (10. Perzentil 3,02 s, Median 3,03 s, über die 139 Paare, Abstände von 0,5 bis
+  10 s); der typische Schlag eines Paars (sein Median) nahm im Median 4,8 % der maximalen Gesundheit, im 90. Perzentil
+  10,1 %, höchstens 28,9 %; der größte einzelne Schlag 39,1 %. Ab dem zweiten Schlag übertraf im Median jeder neunte
+  spätere Schlag den bis dahin größten, höchstens um das 2,14-Fache. Dieselbe Id teilen viele Gegnerarten (368 sechzehn
+  Namen, 366 fünfzehn); ein Gegner schlug auch mit einer „Attacke“ der Kategorie Zauber (78E4, 55 Schläge; xivapi v2,
+  10.12.2026). Neben den Schlägen landeten dieselben Gegner Sofortaktionen ohne Zauberleiste auf Mitgliedern, bis 56 %
+  der maximalen Gesundheit (Hydrophobie), 54 % (Bitteres Los), 53 % (Raketenstart, Große Kluft); dazu Folgetreffer
+  mehrstufiger Zauber nach dem angekündigten ersten und DoT-Ticks.
+- *Nachstellung* (am selben Mitschnitt, mit Python im Notizordner, alle 0,5 s eines angegriffenen Mitglieds, Reichweite 2,5 bis 5 s, die Linie 15 %): Die Autoangriffe allein übertrafen die Vorhersage aus größtem Schlag
+  und kürzestem Takt in 3 von 9528 gemessenen Zeitpunkten um die Linie oder mehr; mit Sofortaktionen und DoT-Ticks in 48,
+  um bis 40 Punkte; mit Folgetreffern in 126. Gilt ein Gegner nach seinem ersten Treffer ohne Zauberleiste als ungemessen
+  und ein Mitglied unter einem DoT ebenso, bleiben 12 von 7766, um bis 38 Punkte: der erste solche Treffer eines Gegners
+  (Große Kluft auf einen Tank, vorhergesagt 17 %).
+- *Optionen.* (0) Aggro macht den Schaden ungemessen. (a) Je angreifendem Gegner sein größter gemessener Schlag auf das
+  Mitglied mal der Zahl der Schläge, die bei seinem kürzesten Takt in die Reichweite fallen, zu den übrigen Treffern
+  gezählt (A1046, gebaut und nicht ausgeliefert). (a′) Wie (a), doch ein Gegner, der in diesem Kampf einen Treffer ohne
+  Zauberleiste auf das Mitglied gelandet hat, ein DoT auf ihm und jeder Gegner, der ihn ohne Eintrag in der Gegnerliste
+  schlägt, machen alles ungemessen. (a″) Wie (a′), doch je Gegnerart im Gebiet gelernt, ob sie nur Autoangriffe landet,
+  und erst danach gemessen. (b) Der Mittelwert der Schläge statt des größten. (c) Der Schadensstrom des Mitglieds über
+  die letzten Sekunden (`DamageTakenWithin` gibt es nur für den Spieler).
+- *Abwägung.* (a) Stärke: Benediktion bleibt bei kleinen Schlägen. Schwäche, und sie entscheidet: Sofortaktionen,
+  Folgetreffer und DoT-Ticks zählen nicht, und vor A1046 deckte die Aggro sie mit; in 48 von 9528 Zeitpunkten hätte der
+  Rest die Linie um bis 40 Punkte verfehlt. Ein Tank bei 29 % unter Schlägen von 6 % behält Benediktion nicht, sondern
+  stirbt an Hydrophobie mit 30 % und einem Schlag; die Lernsperre träfe nur die Id des Schlags. (a′) Stärke wie (a);
+  Schwäche: Der erste Treffer ohne Zauberleiste eines Gegners bleibt unvorhersehbar (12 Zeitpunkte, Große Kluft), und
+  seine Folgen trägt das Mitglied, bevor die Regel lernt. (a″) Stärke: auch der erste Treffer, sobald die Gegnerart im
+  Gebiet einmal gekämpft hat. Schwäche: Ein Boss kämpft im Gebiet einmal und bleibt ungemessen – gerade dort, wo der
+  Tankbuster kommt, für den Benediktion aufgespart werden soll; der Nutzen bleibt im Trash, wo kein Tankbuster kommt, und
+  eine Gegnerart, die ihre Sofortaktion seltener zeigt als die Lernspanne, kostet einmal. (b) unterschätzt in der
+  Hälfte der Schläge. (c) kennt der Code nur für den Spieler; sein Strom ist nach einer Gegenheilung leer. (0) Stärke:
+  Jeder Schaden, den die Regel nicht sieht, ist unter Aggro gedeckt; seine Worte nennen Aggro als den Fall, in dem
+  „stärker geheilt werden“ muss, „damit es überstanden werden kann“. Schwäche: Benediktion auf einen angegriffenen Tank
+  unter der Schwelle, auch wo Cure II reichte; dagegen geht die Deckung durch die günstigere Sofortheilung nicht, weil
+  ohne Messung nichts zu decken ist.
+- *Entscheidung:* (0). Ein Preis bleibt bei jeder Bauart mit Messung: der erste Treffer ohne Zauberleiste eines
+  Gegners, der sich nicht vorhersagen lässt; die Bauart, die ihn beseitigt (a″), verliert den Nutzen dort, wo er gebraucht
+  wird, beim Boss. Sicherheit vor Schaden: Die Wahrscheinlichkeit des Treffers ist gemessen (bis 56 % ohne Ankündigung),
+  der Preis von (0) ist eine Benediktion, die beim nächsten Tankbuster fehlen kann, dann aber Tetragrammaton und die
+  Heil-GCDs vor sich hat. Keine Entscheidung für ihn: L7 war meine Lesart seiner Worte, (0) ist sein Wortlaut in L1.
+- *Falsifikation.* Kein Defekt? Benediktion auf einen Tank bei 28 % unter Schlägen von 6 % ist verschenkt – sie ist es nur,
+  wenn bis zum nächsten Heil-GCD nichts anderes landet, und das sagt keine Messung voraus (Nachstellung). Option falsch?
+  (a′) wäre im Mitschnitt in 12 von 7766 Zeitpunkten tödlich nah gewesen, (0) in keinem, weil frei. Ausgeliefert, und
+  nichts ändert sich? (0) ist das Verhalten des letzten Commits; es ändert sich nichts, und das ist gewollt.
+- *Unabhängige Prüfung* (eine Runde, 10.12.2026, statisch und mit Nachstellung am Mitschnitt): Hoch (H1) – unter Aggro
+  zählten nur noch die Autoangriffe, Sofortaktionen ohne Zauberleiste galten als null; die Prämisse „Schaden unter Aggro
+  sind Autoangriffe“ war ungeprüft. Ein Befund am Vorgehen: Ich hatte die Schläge gemessen, nicht den Schaden unter
+  Aggro. Zurück zur Anforderung: (a) zurückgebaut, Entscheidung (0). Mittel: (M1) Gegner außerhalb der Gegnerliste fehlten
+  in der Summe – mit (0) gegenstandslos, weil die Aggro eines gelisteten alles ungemessen macht; ein Mitglied, das nur
+  ungelistete Gegner angreifen, bleibt ohne Aggro, wie bisher (sein Preis ist der Verlauf); (M2) die Lernsperre verfiel mit
+  dem Kampfende ungewertet – behoben (L5, „Lernen im Spiel“); (M3) die Lernsperre traf nur den größten Treffer und nur
+  den Stand einen GCD nach dem Landen – behoben, sie trifft alle und jeden Stand dazwischen. Niedrig: (N1) falsche Zahlen
+  im Konzept – berichtigt (Grundlagen); (N2) Grundlage nach dem Namen, Code nach der Kategorie – mit (0) gegenstandslos;
+  (N3) der Takt aus zwei Schlägen – mit (0) gegenstandslos; (N4) das Prüfskript ein Surrogat – mit (0) gegenstandslos:
+  Es verlangt nur noch den ganzen Fehlbetrag im Aggro-Zweig, eine Zeile, die es am Code findet; die Nachstellung bleibt
+  Messung im Archiv, kein Prüfmittel, weil (0) nichts vorhersagt. Die Korrekturen hat keine weitere Prüfrunde gesehen.
+- *Prüfmittel:* `check_emergency_heal_threat.py` verlangt im Aggro-Zweig den ganzen Fehlbetrag und in der Lernsperre
+  jeden Treffer des Halts, jeden Stand vom Landen bis eine GCD-Länge danach und die Wertung der Toten beim Kampfende.
 
 *Unabhängige Prüfung* (eine Runde für die Anforderungen L1 bis L6, 10.12.2026, statisch am Code; A1040). Hoch: (H1) Ein
 Mitglied an der Linie ohne angekündigten Treffer, dessen Verlauf durch Gegenheilung nicht fällt, bekam keine

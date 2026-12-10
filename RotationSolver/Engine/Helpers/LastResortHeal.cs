@@ -13,11 +13,14 @@ namespace RotationSolver.Engine.Helpers;
 /// its natural end is covered, or lost by his own early attack - the owner's rule of 10.12.2026: "nicht für den selbst
 /// verschuldeten frühzeitigen angriff". So the window is kept from the status, until its original end, even after the
 /// status fell.</para>
-/// <para>Learning: when the rule held the heal back because a measured hit looked survivable, the hit is noted; is the
-/// member dead or in the critical class a GCD after it landed, that action counts as unmeasured in this area from then
-/// on, which is the behaviour without the rule (<c>code.md</c>, "Entscheidung zur Laufzeit"). A hold that rested on a
-/// cheaper heal covering what was missing (Tetragrammaton before Benediction) is scored the same way: does it fail, that
-/// cover counts no more in this area.</para>
+/// <para>Learning: when the rule held the heal back because measured hits looked survivable, each of them is noted; is the
+/// member dead or in the critical class at any frame from a hit's landing until a GCD after it, that action counts as
+/// unmeasured in this area from then on, which is the behaviour without the rule (<c>code.md</c>, "Entscheidung zur
+/// Laufzeit"). Every frame, not the last only: a member dropped to a few percent and caught by the heal then freed stands
+/// above the line at the end, and the hold would repeat. A hold that rested on a cheaper heal covering what was missing
+/// (Tetragrammaton before Benediction) is scored the same way: does it fail, that cover counts no more in this area.
+/// When the fight ends, a hold whose hit has landed fails if the member is dead; the others lapse unscored (concept 07,
+/// "Lernen im Spiel").</para>
 /// </remarks>
 internal static class LastResortHeal
 {
@@ -58,14 +61,15 @@ internal static class LastResortHeal
 			_ = _raiseWindowEnds.Remove(id);
 		}
 
-		// Out of combat no hit is coming: a hold still open ends with the fight, unscored - a wipe would score every one.
-		if (!DataCenter.InCombat)
+		// Out of combat no hit is coming. A hold whose hit has landed is scored on the member's death - he may have died of it
+		// and the party a moment later, before the GCD after it; a wipe of another cause scores one hit too many, the side
+		// without the rule. The holds whose hit has not landed lapse unscored.
+		var ended = !DataCenter.InCombat;
+		ScoreHolds(now, party, ended);
+		if (ended)
 		{
 			_holds.Clear();
-			return;
 		}
-
-		ScoreHolds(now, party);
 	}
 
 	/// <summary>Forgets everything but what was learned in this area: out of a party.</summary>
@@ -136,24 +140,25 @@ internal static class LastResortHeal
 			+ $" {NameOf(actionId)} #{actionId} in {landsIn:F1} s measured survivable");
 	}
 
-	private static void ScoreHolds(DateTime now, IReadOnlyList<IBattleChara> party)
+	private static void ScoreHolds(DateTime now, IReadOnlyList<IBattleChara> party, bool ended)
 	{
 		if (_holds.Count == 0)
 		{
 			return;
 		}
 
-		// A GCD after the landing: the hit has been counted against his health, and the heals the rule left him had their turn.
+		// From the landing until a GCD after it: the hit has been counted against his health, and the heals the rule left him
+		// had their turn. Near death at any frame in between fails the hold.
 		var grace = TimeSpan.FromSeconds(DataCenter.DefaultGCDTotal);
 		_scored.Clear();
 		foreach (var (key, hold) in _holds)
 		{
-			if (now < hold.LandsAt + grace)
+			if (now < hold.LandsAt)
 			{
 				continue;
 			}
 
-			_scored.Add(key);
+			var over = now >= hold.LandsAt + grace;
 			IBattleChara? member = null;
 			for (var i = 0; i < party.Count; i++)
 			{
@@ -164,10 +169,18 @@ internal static class LastResortHeal
 				}
 			}
 
-			if (member == null || (!member.IsDead && !member.IsInCriticalClass()))
+			// Out of combat no hit follows: only death counts then.
+			if (member == null || (!member.IsDead && (ended || !member.IsInCriticalClass())))
 			{
+				if (over || member == null)
+				{
+					_scored.Add(key);
+				}
+
 				continue;
 			}
+
+			_scored.Add(key);
 
 			if (hold.ActionId == 0)
 			{
