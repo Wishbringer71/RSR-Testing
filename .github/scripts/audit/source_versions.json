@@ -3,7 +3,7 @@
  "sources": [
   {
    "repo": "aers/FFXIVClientStructs",
-   "commit": "5910dbad7f5726aed4348e31c23f4765b719a18a",
+   "commit": "9dcfe993e41f8aa7d73defc49cc0daff9166861f",
    "date": "2026-12-10",
    "use": "Client-API"
   },
@@ -63,8 +63,8 @@
   },
   {
    "repo": "Knightmore/Henchman",
-   "commit": "57f4c0bd5",
-   "date": "2026-11-30",
+   "commit": "28a226013865834cd2156946b0b20fef223ae341",
+   "date": "2026-12-10",
    "use": "Automatisierung (A160)"
   },
   {
@@ -183,7 +183,7 @@
   },
   {
    "repo": "t3knical/DalamudPlugins",
-   "commit": "fa6047a9a",
+   "commit": "f286fa7ffd3e06efbf5699105aa2cb568a264d09",
    "date": "2026-12-10",
    "use": "Tekz-BossmodReborn-Fork (Zielvorrang je Kampf), BeastMasterHelper (A667)"
   },

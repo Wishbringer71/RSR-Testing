@@ -31014,6 +31014,11 @@ verhindert den zweiten.
   loads game …“ mit lesbarer Spielversion. Nach dem ersten Lauf liegen `CrucibleFightLoadsByRank.rev.json` und die
   beiden anderen `.rev.json` neben ihren Dateien, und die Laufzähler (ungerade Schlüssel) stehen weiter in den alten
   Dateien und in keiner `.rev.json`; steht ein ungerader Schlüssel in einer `.rev.json`, wirkt der Filter nicht.
+- *Am Auftragsende:* Upstream unverändert (`check_sync_state.py`, 10.12.2026). `check_source_updates.py`: drei bewegt,
+  alle ohne Nutzen und eingetragen – FFXIVClientStructs 5910dbad7 → 9dcfe993e (Pfad der Animationspakete,
+  `PapLoadTableResourceHandle`, und Strukturen der IDA-Datei; RSR nutzt keinen davon, Textsuche), Henchman 57f4c0bd5 →
+  28a226013 (Wegfindung der Jagdaufträge, Multiboxing; kein Kampfverhalten), t3knical/DalamudPlugins fa6047a9a →
+  f286fa7ff (nur Downloadzahlen); XelsCombatAI weiter nicht erreichbar.
 - *Prüfgrad:* statisch am Code, Compile, Prüfskript mit Selbsttest, Testprogramm mit Mutanten; im Spiel nicht
   beobachtet. Keine Prüfrunde gesehen.
 
