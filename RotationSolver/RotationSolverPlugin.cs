@@ -370,8 +370,7 @@ public sealed partial class RotationSolverPlugin : IAsyncDalamudPlugin
 			return;
 		}
 
-		_mainWindow.IsOpen = true;
-		_mainWindow.Restore();
+		_mainWindow.OpenAndRestore();
 		if (tab.HasValue)
 		{
 			_mainWindow.SetActiveTab(tab.Value);

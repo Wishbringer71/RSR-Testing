@@ -1,7 +1,6 @@
 using Dalamud.Common;
 using Dalamud.Common.Game;
 using Dalamud.Interface.Utility.Raii;
-using Dalamud.Interface.Windowing;
 using Dalamud.Utility;
 using ECommons.DalamudServices;
 using ECommons.GameHelpers;
@@ -11,7 +10,7 @@ using RebornMaterial;
 
 namespace RotationSolver.UI;
 
-public partial class MainWindow : Window
+public partial class MainWindow : M3FoldWindow
 {
 	private static float Scale => M3.Scale;
 
@@ -21,7 +20,6 @@ public partial class MainWindow : Window
 	private List<IncompatiblePlugin> _enabledIncompatiblePlugins = [];
 	private static DiagInfo? _cachedDiagInfo;
 	private bool _showResetPopup = false;
-	private M3Style.Scope _theme;
 
 	internal static SearchableCollection _allSearchable = new();
 
@@ -45,22 +43,16 @@ public partial class MainWindow : Window
 	}
 
 	public MainWindow()
-	: base("###rsrConfigWindow", BaseFlags, false)
+	: base("###rsrConfigWindow", "RSR - Settings", DefaultSize, DefaultSizeConstraints)
 	{
-		SizeCondition = ImGuiCond.FirstUseEver;
-		Size = DefaultSize;
-		SizeConstraints = DefaultSizeConstraints;
 		RespectCloseHotkey = true;
 
-		AllowPinning = false;
-		AllowClickthrough = false;
+		AllowPinning = true;
+		AllowClickthrough = true;
 	}
 
 	public override void OnOpen()
 	{
-		IsPinned = false;
-		IsClickthrough = false;
-
 		_enabledIncompatiblePlugins = [];
 		_crashPlugins = [];
 
@@ -92,7 +84,6 @@ public partial class MainWindow : Window
 		M3Motion.Reset();
 		M3CardHost.Reset();
 		M3Snackbar.Clear();
-		_fold.Reset();
 
 		base.OnClose();
 	}
@@ -103,51 +94,26 @@ public partial class MainWindow : Window
 		ClearSearch();
 	}
 
-	public override void PreDraw()
+	protected override void DrawAlways()
 	{
-		_theme = M3Style.Push(M3Window.DefaultDensity);
-		PrepareFold();
-		base.PreDraw();
-	}
-
-	public override void PostDraw()
-	{
-		base.PostDraw();
-
-		_fold.PopStyle();
-		_theme.Dispose();
-		_theme = default;
-	}
-
-	public override void Draw()
-	{
-		_fold.BeginDraw();
 		_windowPos = ImGui.GetWindowPos();
 		_windowSize = ImGui.GetWindowSize();
-
-		if (_fold.Amount < 1f)
-		{
-			using var alpha = ImRaii.PushStyle(ImGuiStyleVar.Alpha, _fold.ContentAlpha);
-			M3Draw.WindowBackdrop(_fold.Rounding);
-			DrawWindowContent();
-		}
-
-		DrawResetDialog();
-		DrawWindowBar();
 	}
 
-	private void DrawWindowContent()
+	protected override void DrawLast()
 	{
-		using var content = _fold.BeginContent("##rsr_window_content");
-		if (!content)
-		{
-			return;
-		}
+		DrawResetDialog();
+	}
+
+	protected override void DrawOpen()
+	{
 
 		try
 		{
 			var available = MathF.Max(1f, ImGui.GetContentRegionAvail().X);
-			var spacing = ImGui.GetStyle().ItemSpacing.X;
+			var dividerGap = M3Style.Spacing(8f, 6f);
+			var contentGap = M3Style.Spacing(16f, 12f);
+			var spacing = dividerGap + contentGap;
 			var iconsOnly = Service.Config.UiIconSidebar;
 			var sidebarWidth = iconsOnly
 				? MathF.Min(IconStripWidth, available * 0.3f)
@@ -156,7 +122,7 @@ public partial class MainWindow : Window
 
 			var origin = ImGui.GetCursorScreenPos();
 			var paneHeight = MathF.Max(1f, ImGui.GetContentRegionAvail().Y);
-			var dividerX = origin.X + sidebarWidth + (spacing * 0.5f);
+			var dividerX = origin.X + sidebarWidth + dividerGap;
 			ImGui.GetWindowDrawList().AddLine(
 				new Vector2(dividerX, origin.Y),
 				new Vector2(dividerX, origin.Y + paneHeight),
@@ -182,7 +148,7 @@ public partial class MainWindow : Window
 				PluginLog.Warning($"Something wrong with body: {ex.Message}");
 			}
 
-			M3Snackbar.Draw(new Vector2(origin.X + sidebarWidth + spacing, origin.Y),
+			DrawSnackbar(new Vector2(origin.X + sidebarWidth + spacing, origin.Y),
 				new Vector2(origin.X + available, origin.Y + paneHeight));
 		}
 		catch (Exception ex)
@@ -259,10 +225,9 @@ public partial class MainWindow : Window
 			: _activeTab.GetDescription();
 		var clearWidth = searching ? M3Widgets.IconButtonSize + (4f * Scale) : 0f;
 
-		var kept = Service.Config.IsMainWindowLock ? 1 : 0;
-		using var bar = M3TopAppBar.Begin(title, subtitle, _windowActions.Length, Brand, clearWidth, M3.Space1, kept);
-		_shownActions = bar.ShownActions;
-		_fold.BarTop = bar.BarTop;
+		using var bar = M3TopAppBar.Begin(title, subtitle, TotalWindowActionCount, Brand, clearWidth, M3.Space1, MinimumActions, ShowCloseButton, IsPinned, IsClickthrough, ShowWindowOptionsMenu);
+		SetActionBar(bar.ShownActions, bar.BarTop);
+		HandleHeaderInteraction(bar.Min, bar.Max);
 
 		if (searching)
 		{
@@ -294,7 +259,7 @@ public partial class MainWindow : Window
 	private void DrawBody(bool expanded)
 	{
 		using var child = ImRaii.Child("Rotation Solver Body", -Vector2.One, false,
-			ImGuiWindowFlags.NoScrollbar | ImGuiWindowFlags.NoScrollWithMouse);
+			ImGuiWindowFlags.NoScrollbar | ImGuiWindowFlags.NoScrollWithMouse | ClickthroughFlags);
 		if (!child)
 		{
 			return;
@@ -306,7 +271,7 @@ public partial class MainWindow : Window
 			DrawRailSearchField();
 		}
 
-		using var page = ImRaii.Child("Rotation Solver Page", -Vector2.One);
+		using var page = ImRaii.Child("Rotation Solver Page", -Vector2.One, false, ClickthroughFlags);
 		if (!page)
 		{
 			return;
