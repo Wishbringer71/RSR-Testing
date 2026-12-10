@@ -30621,6 +30621,10 @@ verhindert den zweiten.
   der Druck, geschieht das Bisherige; ihr Preis ist der der Regel aus A479, kleiner. Meine Entscheidung im Loop (Pflicht
   laut „Prüfgrad“ für drehen, bewegen, Schutz zurückhalten).
 - *Prüfgrad:* Compile, Prüfskripte (70), Muster der Vorhersagen an konstruierten Zeilen; Laufzeit offen.
+- *Auftragsende (10.12.2026):* Upstream gemessen, 0 ausstehend. Quellen: 4 von 45 bewegt, gelesen und festgehalten, ohne
+  Nutzen für RSR: lalalazy 7097ff4c (LazyCrafter, nicht LazyCrucible), RebornMaterial 345836d (Fensteraktionen; kommt
+  mit Upstreams Paketwechsel), cactbot 36b206c78 (Welt-Ids, kein Mitschnittformat), t3knical fa6047a (Downloadzahlen).
+  XelsCombatAI nicht erreichbar. Umfang: 4 von 4 bewegten Quellen.
 
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
