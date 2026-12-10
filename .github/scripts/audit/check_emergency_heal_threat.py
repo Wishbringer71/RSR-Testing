@@ -37,11 +37,13 @@ CENTER = Path('RotationSolver/Engine/State/DataCenter.cs')
 CONFIGS = Path('RotationSolver/Configuration/Configs.CombatAndTarget.cs')
 WINDOW = Path('RotationSolver/UI/MainWindow/MainWindow_List.cs')
 
-BENEDICTION_BRANCH = re.compile(
-    r'BenedictionPvE\.CanUse\(out act\).*?\)\s*\{', re.DOTALL)
-THREAT_CALL = re.compile(r'BenedictionPvE\.Target\.Target\.NeedsLastResortHeal\(BenedictionPvE,\s*'
-                         r'TetragrammatonCover\(BenedictionPvE\.Target\.Target\)\)')
-THREAT_TOGGLE = re.compile(r'!BenedictionNeedsThreat\s*\|\|')
+# Since A1040 the branch is a block: the toggle returns at once, the shortfall is asked, a covering Tetragrammaton holds
+# Benediction back and goes in its place, ahead of Asylum and Divine Benison.
+BENEDICTION_BRANCH = re.compile(r'if\s*\(\s*BenedictionPvE\.CanUse\(out act\)')
+THREAT_CALL = re.compile(r'LastResortShortfall\(BenedictionPvE\)')
+THREAT_TOGGLE = re.compile(r'if\s*\(\s*!BenedictionNeedsThreat\s*\)\s*\{\s*return\s+true;')
+COVER_CALL = re.compile(r'CoveredBy\(BenedictionPvE,\s*shortfall,\s*TetragrammatonCover\(target\)\)')
+COVER_GOES = re.compile(r'TetragrammatonPvE\.CanUse\(out act,\s*usedUp:\s*true\)')
 TOGGLE_DECL = re.compile(r'bool\s+BenedictionNeedsThreat\s*\{\s*get;\s*set;\s*\}\s*=\s*(\w+)')
 
 # The parts of the last-resort question (A1040). Losing any one of them changes the rule silently: without the
@@ -58,18 +60,29 @@ THREAT_ARMS = (
     ('the raise window', re.compile(r'landsIn\s*<=\s*raiseWindowLeft')),
     ('the health trend', re.compile(r'IsNaN\(\s*member\.GetCorrectedTTK\(\)\s*\)')),
     ('the hits learned as underestimated', re.compile(r'LastResortHeal\.IsUnderestimated\(id\)')),
+    ('the sum of the measured hits', re.compile(r'total\s*\+=\s*share;')),
+    ('the auto-attacks of an enemy holding the member', re.compile(r'TargetedPartyMembers\.Contains\(member\.GameObjectId\)')),
 )
 # The decision passes the raise window and notes a hold that rests on a measured hit; the class keeps the window
 # from the status and learns from a hold that left the member near death.
-DECIDE_METHOD = re.compile(r'bool\s+NeedsLastResortHeal\s*\(')
+DECIDE_METHOD = re.compile(r'float\s+LastResortShortfall\s*\(')
 DECIDE_PARTS = (
     ('the raise window', re.compile(r'LastResortHeal\.RaiseWindowLeft\(member\)')),
     ('the note of a hold', re.compile(r'LastResortHeal\.NoteHeld\(')),
+)
+# The cover must lift above the line, not to it; one that failed counts no more, and the one that holds is noted.
+COVER_METHOD = re.compile(r'bool\s+CoveredBy\s*\(')
+COVER_PARTS = (
+    ('a cover strictly above the shortfall', re.compile(r'cover\s*<=\s*shortfall')),
+    ('the covers learned as failed', re.compile(r'LastResortHeal\.CoverFailed\(heal\.ID\)')),
+    ('the note of a covered hold', re.compile(r'LastResortHeal\.NoteCovered\(')),
 )
 LEARN_PARTS = (
     ('the window kept from the status', re.compile(r'HasStatus\(false,\s*StatusID\.Transcendent\)')),
     ('the learning from a hold', re.compile(r'_underestimated\.Add\(hold\.ActionId\)')),
     ('the trace of the learning', re.compile(r'last-resort heal hold underestimated')),
+    ('the learning from a covered hold', re.compile(r'_coverFailed\.Add\(hold\.HealId\)')),
+    ('the end of the holds with the fight', re.compile(r'if\s*\(\s*!DataCenter\.InCombat\s*\)\s*\{\s*_holds\.Clear\(\);')),
 )
 LEARN_UPDATE = re.compile(r'LastResortHeal\.Update\(\)')
 
@@ -149,14 +162,22 @@ def check_branch(text):
     if branch is None:
         return ['the Benediction branch was not found - renamed or removed']
 
-    condition = branch.group(0)
+    condition = body_of(text[branch.start():], BENEDICTION_BRANCH) or ''
     problems = []
     if THREAT_CALL.search(condition) is None:
         problems.append('Benediction no longer asks whether the target is in danger: a player who '
                         'was just raised takes the once-per-cooldown full heal')
-    elif THREAT_TOGGLE.search(condition) is None:
-        problems.append('the danger condition is no longer behind BenedictionNeedsThreat - it '
-                        'cannot be turned off any more')
+    else:
+        if THREAT_TOGGLE.search(condition) is None:
+            problems.append('the danger condition is no longer behind BenedictionNeedsThreat - it '
+                            'cannot be turned off any more')
+        cover = COVER_CALL.search(condition)
+        if cover is None:
+            problems.append('Benediction no longer asks whether Tetragrammaton covers the shortfall: it is the first '
+                            'choice again')
+        elif COVER_GOES.search(condition[cover.end():]) is None:
+            problems.append('a covering Tetragrammaton no longer goes in place of Benediction: Asylum or Divine Benison '
+                            'can take the turn and the cover lands after the hit')
 
     decl = TOGGLE_DECL.search(text)
     if decl is None:
@@ -262,6 +283,14 @@ def check_decision(text):
             for name, pattern in DECIDE_PARTS if pattern.search(body) is None]
 
 
+def check_cover(text):
+    """The cheaper heal holds the last resort back only above the line, unless it failed in the area, and notes it."""
+    body = body_of(text, COVER_METHOD)
+    if body is None:
+        return ['CoveredBy not found - renamed or removed']
+    return ['CoveredBy no longer has %s' % name for name, pattern in COVER_PARTS if pattern.search(body) is None]
+
+
 def check_learning(text):
     """The class keeps the raise window and learns from a hold that left the member near death."""
     return ['LastResortHeal no longer has %s' % name for name, pattern in LEARN_PARTS if pattern.search(text) is None]
@@ -298,8 +327,30 @@ def self_test():
         public bool BenedictionNeedsThreat { get; set; } = true;
 
         if (BenedictionPvE.CanUse(out act) &&
-            BenedictionPvE.Target.Target.GetHealthRatio() < BenedictionHeal &&
-            (!BenedictionNeedsThreat || BenedictionPvE.Target.Target.NeedsLastResortHeal(BenedictionPvE, TetragrammatonCover(BenedictionPvE.Target.Target))))
+            BenedictionPvE.Target.Target.GetForecastHealthRatio(true) < BenedictionHeal)
+        {
+            if (!BenedictionNeedsThreat)
+            {
+                return true;
+            }
+
+            var target = BenedictionPvE.Target.Target;
+            var shortfall = target.LastResortShortfall(BenedictionPvE);
+            if (shortfall > 0f)
+            {
+                if (!target.CoveredBy(BenedictionPvE, shortfall, TetragrammatonCover(target)))
+                {
+                    return true;
+                }
+
+                if (TetragrammatonPvE.CanUse(out act, usedUp: true))
+                {
+                    return true;
+                }
+            }
+        }
+
+        if (TetragrammatonPvE.CanUse(out act, usedUp: true))
         {
             return true;
         }
@@ -307,19 +358,26 @@ def self_test():
     if check_branch(good_branch):
         raise AssertionError('the guarded branch was rejected: %s' % check_branch(good_branch))
 
-    unguarded = good_branch.replace(
-        ' &&\n            (!BenedictionNeedsThreat || BenedictionPvE.Target.Target.NeedsLastResortHeal(BenedictionPvE, TetragrammatonCover(BenedictionPvE.Target.Target)))',
-        '')
+    unguarded = good_branch.replace('var shortfall = target.LastResortShortfall(BenedictionPvE);', 'var shortfall = 1f;')
     if not any('no longer asks whether the target is in danger' in p
                for p in check_branch(unguarded)):
         raise AssertionError('an unguarded Benediction branch went unnoticed')
 
-    not_toggleable = good_branch.replace(
-        '(!BenedictionNeedsThreat || BenedictionPvE.Target.Target.NeedsLastResortHeal(BenedictionPvE, TetragrammatonCover(BenedictionPvE.Target.Target)))',
-        'BenedictionPvE.Target.Target.NeedsLastResortHeal(BenedictionPvE, TetragrammatonCover(BenedictionPvE.Target.Target))')
+    not_toggleable = good_branch.replace('if (!BenedictionNeedsThreat)', 'if (false)')
     if not any('no longer behind BenedictionNeedsThreat' in p
                for p in check_branch(not_toggleable)):
         raise AssertionError('a danger condition without its toggle went unnoticed')
+
+    uncovered = good_branch.replace('!target.CoveredBy(BenedictionPvE, shortfall, TetragrammatonCover(target))', 'true')
+    if not any('covers the shortfall' in p for p in check_branch(uncovered)):
+        raise AssertionError('Benediction without the cover question went unnoticed')
+
+    # The Tetragrammaton further down must not stand in for the one inside the branch.
+    inner = ('                if (TetragrammatonPvE.CanUse(out act, usedUp: true))\n'
+             '                {\n                    return true;\n                }\n')
+    cover_late = good_branch.replace(inner, '')
+    if cover_late == good_branch or not any('goes in place of Benediction' in p for p in check_branch(cover_late)):
+        raise AssertionError('a covering Tetragrammaton left to its later turn went unnoticed')
 
     off_by_default = good_branch.replace(
         'BenedictionNeedsThreat { get; set; } = true;',
@@ -455,6 +513,7 @@ def self_test():
         internal static bool LastResortDeficit(IBattleChara member, float raiseWindowLeft, out float deficit)
         {
             var reach = DefaultGCDRemain + DefaultGCDTotal;
+            if (raiseWindowLeft < reach && TargetedPartyMembers.Contains(member.GameObjectId)) { deficit = 1f; return true; }
             if (landsIn <= raiseWindowLeft || landsIn > reach) { continue; }
             var measured = listed ? AreaShareNow(id, h, out share) : TankbusterTable.PredictedAimedShare(id, member, h) > 0f;
             if (!measured || LastResortHeal.IsUnderestimated(id))
@@ -462,6 +521,7 @@ def self_test():
                 deficit = 1f;
                 return true;
             }
+            total += share;
             if (raiseWindowLeft <= 0f && !float.IsNaN(member.GetCorrectedTTK())) { }
         }
     '''
@@ -475,7 +535,9 @@ def self_test():
             ('the fallback for an unmeasured hit', 'deficit = 1f;\n                return true;', 'return false;'),
             ('the raise window', 'landsIn <= raiseWindowLeft || ', ''),
             ('the health trend', '!float.IsNaN(member.GetCorrectedTTK())', 'false'),
-            ('the hits learned as underestimated', ' || LastResortHeal.IsUnderestimated(id)', '')):
+            ('the hits learned as underestimated', ' || LastResortHeal.IsUnderestimated(id)', ''),
+            ('the sum of the measured hits', 'total += share;', 'total = share;'),
+            ('the auto-attacks of an enemy holding the member', 'TargetedPartyMembers.Contains(member.GameObjectId)', 'false')):
         broken = good_threat.replace(old, new)
         if broken == good_threat:
             raise AssertionError('the self-test case for %s changed nothing' % name)
@@ -483,18 +545,37 @@ def self_test():
             raise AssertionError('a last-resort question missing %s went unnoticed' % name)
 
     good_decision = '''
-        internal static bool NeedsLastResortHeal(this IBattleChara member, IAction heal, float cover = 0f)
+        internal static float LastResortShortfall(this IBattleChara member, IAction heal)
         {
             if (!DataCenter.LastResortDeficit(member, LastResortHeal.RaiseWindowLeft(member), out var deficit))
             {
                 LastResortHeal.NoteHeld(member, reliedOn, reliedLandsIn, heal.ID);
-                return false;
+                return 0f;
             }
-            return cover <= 0f || deficit > cover;
+            return deficit;
         }
     '''
     if check_decision(good_decision):
         raise AssertionError('the intact decision was rejected: %s' % check_decision(good_decision))
+
+    good_cover = '''
+        internal static bool CoveredBy(this IBattleChara member, IAction heal, float shortfall, float cover)
+        {
+            if (member == null || shortfall <= 0f || cover <= shortfall || LastResortHeal.CoverFailed(heal.ID))
+            {
+                return false;
+            }
+            LastResortHeal.NoteCovered(member, heal.ID, cover, shortfall);
+            return true;
+        }
+    '''
+    if check_cover(good_cover):
+        raise AssertionError('the intact cover was rejected: %s' % check_cover(good_cover))
+    for name, old, new in (('a cover strictly above the shortfall', 'cover <= shortfall', 'cover < shortfall'),
+                           ('the covers learned as failed', ' || LastResortHeal.CoverFailed(heal.ID)', ''),
+                           ('the note of a covered hold', 'LastResortHeal.NoteCovered(member, heal.ID, cover, shortfall);', '')):
+        if not any(name in p for p in check_cover(good_cover.replace(old, new))):
+            raise AssertionError('a cover without %s went unnoticed' % name)
     if not any('the raise window' in p for p in check_decision(
             good_decision.replace('LastResortHeal.RaiseWindowLeft(member)', '0f'))):
         raise AssertionError('a decision without the raise window went unnoticed')
@@ -504,6 +585,12 @@ def self_test():
 
     good_learning = '''
         if (member != null && member.HasStatus(false, StatusID.Transcendent)) { }
+        if (!DataCenter.InCombat)
+        {
+            _holds.Clear();
+            return;
+        }
+        _ = _coverFailed.Add(hold.HealId);
         _ = _underestimated.Add(hold.ActionId);
         DefenseTrace.Line($"last-resort heal hold underestimated: ...");
     '''
@@ -511,7 +598,9 @@ def self_test():
         raise AssertionError('the intact learning was rejected: %s' % check_learning(good_learning))
     for name, old in (('the window kept from the status', 'member.HasStatus(false, StatusID.Transcendent)'),
                       ('the learning from a hold', '_ = _underestimated.Add(hold.ActionId);'),
-                      ('the trace of the learning', 'last-resort heal hold underestimated')):
+                      ('the trace of the learning', 'last-resort heal hold underestimated'),
+                      ('the learning from a covered hold', '_ = _coverFailed.Add(hold.HealId);'),
+                      ('the end of the holds with the fight', '_holds.Clear();')):
         if not any(name in p for p in check_learning(good_learning.replace(old, 'x'))):
             raise AssertionError('learning without %s went unnoticed' % name)
     if check_learning_update('LastResortHeal.Update();') or not check_learning_update('LastResortHeal.Clear();'):
@@ -543,8 +632,8 @@ def self_test():
         raise AssertionError('a target set that is never cleared went unnoticed')
 
     print('self-test ok: the guarded branch is accepted; an unguarded branch, a condition without '
-          'its toggle\n  and a toggle flipped off are each caught; every one of the three danger '
-          'parts of the last-resort question, its decision and its learning\n  is caught when removed; a target set that is unfilled, missing either source, or '
+          'its toggle\n  and a toggle flipped off are each caught; every part '
+          'of the last-resort question, its decision, its cover and its learning\n  is caught when removed; a target set that is unfilled, missing either source, or '
           'never cleared is caught;\n  the Sanctus hold falling back on the invented output '
           'number is caught;\n  and the area-cast decision is caught when dropped, when an unrated '
           'action stops falling back\n  to mitigating, when it compares against the dying threshold '
@@ -557,7 +646,7 @@ def main():
 
     problems = []
     for path, checker in ((WHM, check_branch), (WHM, check_hold_bound), (CENTER, check_threat),
-                          (HELPER, check_decision), (LAST_RESORT, check_learning), (UPDATER, check_learning_update),
+                          (HELPER, check_decision), (HELPER, check_cover), (LAST_RESORT, check_learning), (UPDATER, check_learning_update),
                           (UPDATER, check_targets), (CENTER, check_area_worth),
                           (CONFIGS, check_area_toggle), (WINDOW, check_area_probe)):
         if not path.exists():
@@ -574,8 +663,10 @@ def main():
         return 1
 
     print('Benediction is the last resort: the question reads the reach of a heal GCD, the measured size\n'
-          '  of announced hits with the unmeasured fallback, the raise window, the health trend and the\n'
-          '  hits learned as underestimated; the decision notes its holds and Tetragrammaton goes first; the target set is filled from '
+          '  of announced hits added up with the unmeasured fallback, the auto-attacks of an enemy holding the\n'
+          '  member, the raise window, the health trend and the hits learned as underestimated; the decision\n'
+          '  notes its holds, and Tetragrammaton covering above the line goes in place of Benediction and is\n'
+          '  learned when it fails; the target set is filled from '
           'both sources once\n  per frame and cleared with the rest of the state; an area cast '
           'is mitigated unless it\n  was measured small enough to leave everyone above the healing '
           'threshold; and every\n  withheld mitigation is recorded and shown.')

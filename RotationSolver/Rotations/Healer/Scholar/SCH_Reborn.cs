@@ -34,7 +34,7 @@ public sealed partial class SCH_Reborn : ScholarRotation
 	// smaller heals in the time left would not keep the member alive (concept 07, "Der letzte Ausweg", A1040).
 	[RotationConfig(CombatType.PvE, Name = "Excogitation as a heal only as the last resort",
 		Tooltip = "In a fight: Excogitation heals only a member the next hit would leave near death, so the tank keeps it.\n"
-			+ "Counts hits no heal spell can still answer, by measured size; for a freshly raised member only after his protection.\nOff: the health threshold alone decides.")]
+			+ "Adds up the measured hits a heal spell can no longer answer; an attacking enemy counts unmeasured; after a raise, only after the protection.\nOff: the health threshold alone decides.")]
 	public bool ExcogitationNeedsThreat { get; set; } = true;
 
 	[Range(0, 0.5f, ConfigUnitType.Percent)]

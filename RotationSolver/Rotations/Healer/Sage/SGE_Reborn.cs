@@ -46,7 +46,7 @@ public sealed partial class SGE_Reborn : SageRotation
 	// smaller heals in the time left would not keep the member alive (concept 07, "Der letzte Ausweg", A1040).
 	[RotationConfig(CombatType.PvE, Name = "Taurochole as a heal only as the last resort",
 		Tooltip = "In a fight: Taurochole heals only a member the next hit would leave near death, so the tank keeps it.\n"
-			+ "Counts hits no heal spell can still answer, by measured size; for a freshly raised member only after his protection.\nOff: the health threshold alone decides.")]
+			+ "Adds up the measured hits a heal spell can no longer answer; an attacking enemy counts unmeasured; after a raise, only after the protection.\nOff: the health threshold alone decides.")]
 	public bool TaurocholeNeedsThreat { get; set; } = true;
 
 	// The owner's rule for shield healers (concept 15, V1): the same pull upkeep as the white mage's

@@ -30666,9 +30666,22 @@ verhindert den zweiten.
   Anteil gegen die Linie der kritischen Klasse; ungemessen wie bisher frei; im Schutzfenster nur Schaden danach),
   `LastResortHeal` (Fenster ab Status 418 bis zum ursprünglichen Ende, Lernen nach einem Fehlschlag je Aktion und
   Gebiet), `ObjectHelper.NeedsLastResortHeal` statt `IsUnderThreat` in Weißmagier, Gelehrtem, Weisem, Astrologe;
-  Weißmagier: Tetragrammaton zuerst, wo seine gemessene Heilmenge das Fehlende deckt. Aggro allein gibt die Vollheilung
-  nicht mehr frei; ihren Schaden misst der Verlauf, die Zielwahl liest sie weiter (Klasse 2). Optionstexte der vier
-  Heiler beschreiben die Regel. `check_emergency_heal_threat.py` prüft die neuen Teile, Selbsttest je Teil.
+  Weißmagier: Tetragrammaton statt Benediktion, wo seine gemessene Heilmenge mehr als das Fehlende deckt, sofort.
+  Optionstexte der vier Heiler beschreiben die Regel. `check_emergency_heal_threat.py` prüft die neuen Teile, Selbsttest
+  je Teil.
+- *Unabhängige Prüfung* (eine Runde, Anforderungen L1 bis L6 in Konzept 07, statisch): ein Befund hoher Schwere – ein
+  Mitglied an der Linie unter den Schlägen des Bosses, dessen Verlauf Gegenheilung flach hält, bekam keine Vollheilung,
+  und kein Halt wurde gelernt. Befund am Vorgehen: Meine Prämisse „Aggro allein ist keine Gefahr, ihren Schaden misst
+  der Verlauf“ trug nicht, und seine Worte im selben Auftrag nennen Aggro als Gefahr („erst bei aggro oder
+  schadensevent müsste stärker geheilt werden“). Zurück zur Anforderung L1: Ein angegriffenes Mitglied hat ungemessene
+  Autoangriffe in der Reichweite vor sich, die Vollheilung ist frei wie vor der Regel; gemessene Autoangriffe als TODO
+  „Autoangriffe messen für den letzten Ausweg“. Mittel, eingearbeitet: Treffer in der Reichweite werden zusammengezählt
+  (die Meldung von BossModReborn nicht doppelt, wenn derselbe Zauber auf dem Schirm steht); Tetragrammaton muss mehr als
+  das Fehlende decken und geht dann sofort, vor Asylum und Divine Benison; eine solche Deckung wird gemerkt und gilt nach
+  einem Fehlschlag im Gebiet nicht mehr („last-resort heal covered …“, „… cover failed …“); die Rechenbeispiele in
+  Konzept 07 berichtigt. Niedrig: offene Halte verfallen mit dem Kampf (der Kommentar versprach es, der Code tat es
+  nicht); die Deckung wird erst nach dem Fehlbetrag gefragt (`LastResortShortfall`, `CoveredBy`). Die übrigen mit Preis
+  in Konzept 07, „Unabhängige Prüfung“. Die Korrekturen hat keine weitere Prüfrunde gesehen.
 - *Optionen, Abwägung, Gegenthesen:* Konzept 07, „Der letzte Ausweg“. Zweiter Fall vom 09.12. (15:41) am Mitschnitt
   geprüft: Nach dem Treffer um 11,407 traf das Mitglied kein Schaden mehr; die Vollheilung war dort nicht nötig.
 - *Konzeptstellen nachgezogen:* Konzept 07 (Gefahr, Tabelle der Größen, Aggro, Fallabschnitt, Wiederbelebter),
@@ -30678,7 +30691,9 @@ verhindert den zweiten.
   Weiser, Astrologe“.
 - *Vorhersage:* `DefenseTrace.log` einer Heilersitzung zeigt „last-resort heal held: …“ (`last-resort-held`), und keine
   Zeile „last-resort heal hold underestimated“ folgt (`last-resort-hold-survived`); eine solche Zeile zeigt, dass ein
-  gemessener Anteil zu klein war, und die Aktion gilt danach im Gebiet als ungemessen.
+  gemessener Anteil zu klein war, und die Aktion gilt danach im Gebiet als ungemessen. Ebenso „last-resort heal covered: …“
+  bei einem Weißmagier mit gemessenem Tetragrammaton (`last-resort-covered`), ohne folgendes „… cover failed“
+  (`last-resort-cover-held`).
 - *Prüfgrad:* Compile, Prüfskript mit Selbsttest; Laufzeit offen (Vorhersagen oben).
 
 ## B · Commit-Register (Fork vs. `upstream/main`)

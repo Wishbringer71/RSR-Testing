@@ -26,5 +26,19 @@
   "kind": "absent",
   "situation": "last-resort heal held: ",
   "match": "last-resort heal hold underestimated: "
+ },
+ {
+  "id": "last-resort-covered",
+  "archive": "A1040",
+  "kind": "present",
+  "situation": "last-resort heal covered: ",
+  "match": "last-resort heal covered: .+ for .+ at [0-9]+ ?%, the cheaper heal covers [0-9]+ ?% of [0-9]+ ?% missing"
+ },
+ {
+  "id": "last-resort-cover-held",
+  "archive": "A1040",
+  "kind": "absent",
+  "situation": "last-resort heal covered: ",
+  "match": "last-resort heal cover failed: "
  }
 ]

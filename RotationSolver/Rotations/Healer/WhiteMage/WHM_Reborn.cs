@@ -111,7 +111,7 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 	// Whoever wants the upstream behaviour back turns it off.
 	[RotationConfig(CombatType.PvE, Name = "Benediction only as the last resort",
 		Tooltip = "In a fight: Benediction only for a member the next hit would leave near death; Tetragrammaton first where it covers.\n"
-			+ "Counts hits no heal spell can still answer, by measured size; for a freshly raised member only after his protection.\nOff: the health threshold alone decides.")]
+			+ "Adds up the measured hits a heal spell can no longer answer; an attacking enemy counts unmeasured; after a raise, only after the protection.\nOff: the health threshold alone decides.")]
 	public bool BenedictionNeedsThreat { get; set; } = true;
 
 	[Range(0, 1, ConfigUnitType.Percent)]
@@ -382,11 +382,29 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 	protected override bool HealSingleAbility(IAction nextGCD, out IAction? act)
 	{
 		if (BenedictionPvE.CanUse(out act) &&
-			BenedictionPvE.Target.Target.GetForecastHealthRatio(true) < BenedictionHeal &&
-			(!BenedictionNeedsThreat || BenedictionPvE.Target.Target.NeedsLastResortHeal(BenedictionPvE,
-				TetragrammatonCover(BenedictionPvE.Target.Target))))
+			BenedictionPvE.Target.Target.GetForecastHealthRatio(true) < BenedictionHeal)
 		{
-			return true;
+			if (!BenedictionNeedsThreat)
+			{
+				return true;
+			}
+
+			// Concept 07, "Der letzte Ausweg": Benediction only for what nothing cheaper answers; Tetragrammaton covering
+			// it goes now, ahead of Asylum and Divine Benison.
+			var target = BenedictionPvE.Target.Target;
+			var shortfall = target.LastResortShortfall(BenedictionPvE);
+			if (shortfall > 0f)
+			{
+				if (!target.CoveredBy(BenedictionPvE, shortfall, TetragrammatonCover(target)))
+				{
+					return true;
+				}
+
+				if (TetragrammatonPvE.CanUse(out act, usedUp: true))
+				{
+					return true;
+				}
+			}
 		}
 
 		if (IsLastAction(ActionID.BenedictionPvE))

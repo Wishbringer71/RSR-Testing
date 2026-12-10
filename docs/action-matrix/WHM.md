@@ -1,6 +1,6 @@
 # WHM — Abhängigkeitsmatrix
 
-Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-06; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
+Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-10; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
 
 - Basisrotation: `WhiteMageRotation`
 - Rotation: `RotationSolver/Rotations/Healer/WhiteMage/WHM_Reborn.cs`
@@ -118,6 +118,7 @@ direkt: 43 · ungenutzt: 1
 | Stone IV | Regel prüft | Glare |
 | Stone | Regel prüft | Stone II |
 | Temperance | Regel sperrt vorher | Liturgy of the Bell |
+| Tetragrammaton | Regel prüft | Benediction |
 | Tetragrammaton | Regel sperrt vorher | Benediction |
 | Thin Air | Regel prüft | Raise |
 

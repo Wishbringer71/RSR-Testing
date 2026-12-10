@@ -100,7 +100,7 @@ public sealed partial class AST_Reborn : AstrologianRotation
 	// smaller heals in the time left would not keep the member alive (concept 07, "Der letzte Ausweg", A1040).
 	[RotationConfig(CombatType.PvE, Name = "Last charge of Essential Dignity only as the last resort",
 		Tooltip = "In a fight: the last charge of Essential Dignity only for a member the next hit would leave near death.\n"
-			+ "Counts hits no heal spell can still answer, by measured size; for a freshly raised member only after his protection.\nOff: the health threshold alone decides.")]
+			+ "Adds up the measured hits a heal spell can no longer answer; an attacking enemy counts unmeasured; after a raise, only after the protection.\nOff: the health threshold alone decides.")]
 	public bool EssentialDignityNeedsThreat { get; set; } = true;
 
 	[RotationConfig(CombatType.PvE, Name = "Prioritize Essential Dignity over single target GCD heals when available")]

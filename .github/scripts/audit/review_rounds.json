@@ -15,6 +15,12 @@
       "requirements": "2b3ec9e008411c10"
     }
   ],
+  "docs/rotation-flow/07-heal-target-priority.md": [
+    {
+      "date": "2026-12-10",
+      "requirements": "6a66827ed902d455"
+    }
+  ],
   "docs/rotation-flow/13-aoe-damage-classification.md": [
     {
       "date": "2026-11-14",

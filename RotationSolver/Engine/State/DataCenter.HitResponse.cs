@@ -62,11 +62,18 @@ internal static partial class DataCenter
 	/// <para>Inside a raise window (<paramref name="raiseWindowLeft"/>) only damage landing after it counts: before, the
 	/// protection covers it or the member forfeited it by acting early. A marker and the falling course have no landing
 	/// time; they count once the window ends before a heal GCD could land, the falling course only after it ended.</para>
-	/// <para><paramref name="reliedOn"/> names the largest measured hit the member survives by its figure, landing in
+	/// <para>The measured hits landing in that time are added up: two hits of ten percent each leave a member at 28 % at 8 %,
+	/// though each alone leaves 18 %. An enemy that targets the member (<see cref="TargetedPartyMembers"/>) lands its
+	/// auto-attacks in that time too, of no measured size: the whole deficit, as before the rule - the owner's "erst bei aggro
+	/// oder schadensevent müsste stärker geheilt werden" (10.12.2026).</para>
+	/// <para><paramref name="reliedOn"/> names the largest measured hit of those the member survives by their sum, landing in
 	/// <paramref name="reliedLandsIn"/>: what a hold rests on, for <see cref="LastResortHeal.NoteHeld"/>.</para>
+	/// <para><paramref name="horizon"/>: how far ahead announced damage counts; the reach of a heal GCD when left out. The
+	/// heal over time left alone asks further, to the end of the BossModReborn mitigation window (concept 07, "Ohne Gefahr
+	/// trägt der HoT", A1041); the falling course is still asked at the reach of a heal GCD.</para>
 	/// </remarks>
 	internal static bool LastResortDeficit(IBattleChara member, float raiseWindowLeft, out float deficit, out uint reliedOn,
-		out float reliedLandsIn)
+		out float reliedLandsIn, float horizon = 0f)
 	{
 		deficit = 0f;
 		reliedOn = 0;
@@ -77,7 +84,8 @@ internal static partial class DataCenter
 		}
 
 		var reach = DefaultGCDRemain + DefaultGCDTotal;
-		if (raiseWindowLeft >= reach)
+		horizon = Math.Max(horizon, reach);
+		if (raiseWindowLeft >= horizon)
 		{
 			return false;
 		}
@@ -89,10 +97,19 @@ internal static partial class DataCenter
 			return true;
 		}
 
+		// Auto-attacks of an enemy holding the member land within a heal GCD too, of no measured size.
+		if (raiseWindowLeft < reach && TargetedPartyMembers.Contains(member.GameObjectId))
+		{
+			deficit = 1f;
+			return true;
+		}
+
 		var line = Service.Config.HealthForDyingTanks;
 		var health = member.GetForecastEffectiveHp() / (float)member.MaxHp;
 		var relied = -1f;
-		var endangered = false;
+		var total = 0f;
+		var announced = AnnouncedAreaAction;
+		var announcedCounted = false;
 
 		var casters = AreaCasters;
 		for (var i = 0; casters != null && i < casters.Count; i++)
@@ -104,7 +121,7 @@ internal static partial class DataCenter
 			}
 
 			var landsIn = Math.Max(0f, h.TotalCastTime - h.CurrentCastTime);
-			if (landsIn <= raiseWindowLeft || landsIn > reach || !TryGetCastAction(h, out var act))
+			if (landsIn <= raiseWindowLeft || landsIn > horizon || !TryGetCastAction(h, out var act))
 			{
 				continue;
 			}
@@ -130,11 +147,9 @@ internal static partial class DataCenter
 				return true;
 			}
 
-			if (WeighLastResortHit(health, share, line, ref deficit))
-			{
-				endangered = true;
-			}
-			else if (share > relied)
+			total += share;
+			announcedCounted |= listed && id == announced;
+			if (share > relied)
 			{
 				relied = share;
 				reliedOn = id;
@@ -145,34 +160,40 @@ internal static partial class DataCenter
 		if (Service.Config.UseBmrTimeline)
 		{
 			var raidwide = BMRNextRaidwideIn;
-			if (raidwide > raiseWindowLeft && raidwide <= reach)
+			// The cast on screen is counted above already; BossModReborn announces the same hit then.
+			if (!announcedCounted && raidwide > raiseWindowLeft && raidwide <= horizon)
 			{
 				// BossModReborn names no size; the cast announced now is the only figure there is (AnnouncedAreaShare).
 				var share = AnnouncedAreaShare;
-				if (share <= 0f || LastResortHeal.IsUnderestimated(AnnouncedAreaAction))
+				if (share <= 0f || LastResortHeal.IsUnderestimated(announced))
 				{
 					deficit = 1f;
 					return true;
 				}
 
-				if (WeighLastResortHit(health, share, line, ref deficit))
-				{
-					endangered = true;
-				}
-				else if (share > relied)
+				total += share;
+				if (share > relied)
 				{
 					relied = share;
-					reliedOn = AnnouncedAreaAction;
+					reliedOn = announced;
 					reliedLandsIn = raidwide;
 				}
 			}
 
 			var tankbuster = BMRNextTankbusterIn;
-			if (member.IsJobCategory(JobRole.Tank) && tankbuster > raiseWindowLeft && tankbuster <= reach)
+			if (member.IsJobCategory(JobRole.Tank) && tankbuster > raiseWindowLeft && tankbuster <= horizon)
 			{
 				deficit = 1f;
 				return true;
 			}
+		}
+
+		// The measured hits together, against the health he has. No hit, no danger from hits: a member low by his own early
+		// attack meets a heal and a heal over time first (the owner's rule of 10.12.2026).
+		var endangered = total > 0f && health - total <= line;
+		if (endangered)
+		{
+			deficit = line - (health - total);
 		}
 
 		// Falling on balance - net of every heal, barrier and mitigation already in the course: where it stands once a heal
@@ -193,19 +214,6 @@ internal static partial class DataCenter
 		}
 
 		return endangered;
-	}
-
-	// Whether a hit of <share> leaves <health> at or below <line>; what is missing then goes into <deficit>.
-	private static bool WeighLastResortHit(float health, float share, float line, ref float deficit)
-	{
-		var left = health - share;
-		if (left > line)
-		{
-			return false;
-		}
-
-		deficit = Math.Max(deficit, line - left);
-		return true;
 	}
 
 	/// <summary>

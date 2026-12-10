@@ -123,21 +123,29 @@ public static partial class ObjectHelper
 	/// <summary>
 	/// Whether the last-resort heal <paramref name="heal"/> - Benediction, Excogitation or Taurochole as a heal, the last
 	/// charge of Essential Dignity - is the answer for <paramref name="member"/>: the next damage no heal GCD can still
-	/// answer would leave him near death (<see cref="DataCenter.LastResortDeficit"/>), by more than the cheaper heal the
-	/// job has ready covers (<paramref name="cover"/>, a share of his maximum HP; zero when none). Concept 07, "Der letzte
-	/// Ausweg" (A1040).
+	/// answer would leave him near death (<see cref="LastResortShortfall"/>). Concept 07, "Der letzte Ausweg" (A1040).
+	/// </summary>
+	internal static bool NeedsLastResortHeal(this IBattleChara member, IAction heal)
+	{
+		return member.LastResortShortfall(heal) > 0f;
+	}
+
+	/// <summary>
+	/// How far the next damage no heal GCD can still answer would leave <paramref name="member"/> at or below the critical
+	/// class's line, as a share of his maximum HP (<see cref="DataCenter.LastResortDeficit"/>); zero when it leaves him
+	/// above it, the whole when nobody is named. Concept 07, "Der letzte Ausweg" (A1040).
 	/// </summary>
 	/// <remarks>
 	/// The owner's rule: the emergency heal only "falls gefahr bevorsteht" (A180), and since 10.12.2026 only "wenn andere
 	/// heals und hots in der verbleibenden zeit nicht zum überleben ausreichen" - "nicht das mittel erster wahl". A hold
-	/// that rests on a measured hit is noted, and a hit that then leaves him near death counts as unmeasured in this area
+	/// that rests on measured hits is noted, and a hit that then leaves him near death counts as unmeasured in this area
 	/// (<see cref="LastResortHeal"/>).
 	/// </remarks>
-	internal static bool NeedsLastResortHeal(this IBattleChara member, IAction heal, float cover = 0f)
+	internal static float LastResortShortfall(this IBattleChara member, IAction heal)
 	{
 		if (member == null)
 		{
-			return true;
+			return 1f;
 		}
 
 		if (!DataCenter.LastResortDeficit(member, LastResortHeal.RaiseWindowLeft(member), out var deficit, out var reliedOn,
@@ -148,10 +156,28 @@ public static partial class ObjectHelper
 				LastResortHeal.NoteHeld(member, reliedOn, reliedLandsIn, heal.ID);
 			}
 
+			return 0f;
+		}
+
+		return deficit;
+	}
+
+	/// <summary>
+	/// Whether the cheaper heal the job has ready for <paramref name="member"/> lifts him above the critical class's line
+	/// against <paramref name="shortfall"/>: its <paramref name="cover"/>, a share of his maximum HP, must exceed what is
+	/// missing - restoring exactly to the line leaves him at it, which is near death by the rule's own measure. A cover that
+	/// failed in this area counts no more; a cover that holds the last resort back is noted and scored like a measured hit
+	/// (<see cref="LastResortHeal.NoteCovered"/>).
+	/// </summary>
+	internal static bool CoveredBy(this IBattleChara member, IAction heal, float shortfall, float cover)
+	{
+		if (member == null || shortfall <= 0f || cover <= shortfall || LastResortHeal.CoverFailed(heal.ID))
+		{
 			return false;
 		}
 
-		return cover <= 0f || deficit > cover;
+		LastResortHeal.NoteCovered(member, heal.ID, cover, shortfall);
+		return true;
 	}
 
 	/// <summary>

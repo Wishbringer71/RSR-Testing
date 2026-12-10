@@ -46,8 +46,16 @@ bekäme. *Konzept:* 07, „Hinter dem eingereihten GCD“, Absatz „Der Wiederb
 *Wirkung:* Fehlt einem Mitglied vor dem nächsten Schaden Gesundheit, nehmen Gelehrter, Weiser und Astrologe ihre
 teuerste Einzelheilung, auch wo eine günstigere Sofortheilung (etwa Lustrate, Druochole, eine frühere Ladung Essential
 Dignity) das Fehlende deckte; beim Weißmagier geht Tetragrammaton vor (A1040). *Ort:* `SCH_Reborn`, `SGE_Reborn`,
-`AST_Reborn`, Deckung über `NeedsLastResortHeal(…, cover)`. *Nächster Schritt:* Loop je Job: welche Sofortheilung,
+`AST_Reborn`, Deckung über `ObjectHelper.CoveredBy` wie beim Weißmagier. *Nächster Schritt:* Loop je Job: welche Sofortheilung,
 gemessen über `GetObservedHealPerCast`, und ihre Reihenfolge im Heilpfad. *Konzept:* 07, „Der letzte Ausweg“.
+
+### Autoangriffe messen für den letzten Ausweg · N
+*Wirkung:* Greift ein Gegner ein Mitglied an, gibt der letzte Ausweg die Vollheilung frei, sobald es unter ihrer
+Schwelle steht, weil die Autoangriffe ungemessen sind – auch wo Cure II die nächsten Schläge abfinge; die Vollheilung
+fehlt dann beim nächsten Tankbuster. *Ort:* `DataCenter.LastResortDeficit`, Zweig `TargetedPartyMembers`; die
+Autoangriffe laufen durch `Watcher` (`ActionCate.Autoattack`). *Nächster Schritt:* Loop: Anteil je Gegner und
+Mitglied aus den Treffern, Takt, Zahl der Schläge in der Reichweite, Lernen wie bei den Treffern. *Konzept:* 07,
+„Der letzte Ausweg“.
 
 ## Technische Schuld
 

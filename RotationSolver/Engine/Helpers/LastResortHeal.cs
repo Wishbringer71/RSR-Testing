@@ -15,7 +15,9 @@ namespace RotationSolver.Engine.Helpers;
 /// status fell.</para>
 /// <para>Learning: when the rule held the heal back because a measured hit looked survivable, the hit is noted; is the
 /// member dead or in the critical class a GCD after it landed, that action counts as unmeasured in this area from then
-/// on, which is the behaviour without the rule (<c>code.md</c>, "Entscheidung zur Laufzeit").</para>
+/// on, which is the behaviour without the rule (<c>code.md</c>, "Entscheidung zur Laufzeit"). A hold that rested on a
+/// cheaper heal covering what was missing (Tetragrammaton before Benediction) is scored the same way: does it fail, that
+/// cover counts no more in this area.</para>
 /// </remarks>
 internal static class LastResortHeal
 {
@@ -24,6 +26,7 @@ internal static class LastResortHeal
 	private static readonly Dictionary<ulong, DateTime> _raiseWindowEnds = [];
 	private static readonly Dictionary<(ulong Member, uint Action), Hold> _holds = [];
 	private static readonly HashSet<uint> _underestimated = [];
+	private static readonly HashSet<uint> _coverFailed = [];
 	private static readonly List<ulong> _ended = [];
 	private static readonly List<(ulong Member, uint Action)> _scored = [];
 
@@ -55,10 +58,17 @@ internal static class LastResortHeal
 			_ = _raiseWindowEnds.Remove(id);
 		}
 
+		// Out of combat no hit is coming: a hold still open ends with the fight, unscored - a wipe would score every one.
+		if (!DataCenter.InCombat)
+		{
+			_holds.Clear();
+			return;
+		}
+
 		ScoreHolds(now, party);
 	}
 
-	/// <summary>Forgets everything but the actions learned in this area: out of a party, or out of combat.</summary>
+	/// <summary>Forgets everything but what was learned in this area: out of a party.</summary>
 	internal static void Clear()
 	{
 		_raiseWindowEnds.Clear();
@@ -70,6 +80,7 @@ internal static class LastResortHeal
 	{
 		Clear();
 		_underestimated.Clear();
+		_coverFailed.Clear();
 	}
 
 	/// <summary>
@@ -85,6 +96,27 @@ internal static class LastResortHeal
 
 	/// <summary>Whether a hit by <paramref name="actionId"/> left a member near death in this area although its figure said otherwise.</summary>
 	internal static bool IsUnderestimated(uint actionId) => _underestimated.Contains(actionId);
+
+	/// <summary>Whether the cheaper heal held back the last resort <paramref name="healId"/> in this area and the member still came near death.</summary>
+	internal static bool CoverFailed(uint healId) => _coverFailed.Contains(healId);
+
+	/// <summary>
+	/// The last-resort heal <paramref name="healId"/> was held back for <paramref name="member"/> because the cheaper heal the
+	/// job has ready covers <paramref name="cover"/> of his maximum HP against <paramref name="shortfall"/>. Scored when a
+	/// heal GCD begun now would have landed, plus a GCD; written once per member while it stands.
+	/// </summary>
+	internal static void NoteCovered(IBattleChara member, uint healId, float cover, float shortfall)
+	{
+		var key = (member.GameObjectId, 0u);
+		if (_holds.ContainsKey(key))
+		{
+			return;
+		}
+
+		_holds[key] = new Hold(0, DateTime.Now.AddSeconds(DataCenter.DefaultGCDRemain + DataCenter.DefaultGCDTotal), healId);
+		DefenseTrace.Line($"last-resort heal covered: {NameOf(healId)} for {member.Name.TextValue} at {member.GetHealthRatio():P0},"
+			+ $" the cheaper heal covers {cover:P0} of {shortfall:P0} missing");
+	}
 
 	/// <summary>
 	/// The last-resort heal <paramref name="healId"/> was held back for <paramref name="member"/> because the measured hit
@@ -134,6 +166,15 @@ internal static class LastResortHeal
 
 			if (member == null || (!member.IsDead && !member.IsInCriticalClass()))
 			{
+				continue;
+			}
+
+			if (hold.ActionId == 0)
+			{
+				_ = _coverFailed.Add(hold.HealId);
+				DefenseTrace.Line($"last-resort heal cover failed: {member.Name.TextValue}"
+					+ $" {(member.IsDead ? "dead" : $"at {member.GetHealthRatio():P0}")} without {NameOf(hold.HealId)};"
+					+ " the cheaper heal counts no more in this area");
 				continue;
 			}
 
