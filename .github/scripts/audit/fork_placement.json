@@ -143,10 +143,6 @@
   },
   {
    "file": "RotationSolver/Configuration/OtherConfiguration.cs",
-   "member": "internal static Task SaveAreaSeriesSpan() => SaveList(nameof(AreaSeriesSpan));"
-  },
-  {
-   "file": "RotationSolver/Configuration/OtherConfiguration.cs",
    "member": "internal static Task SaveSleepOutcomes() => SaveList(nameof(SleepOutcomes));"
   },
   {
@@ -199,10 +195,6 @@
   },
   {
    "file": "RotationSolver/Configuration/OtherConfiguration.cs",
-   "member": "internal static Task SaveHitSeriesGapOnPlayer() => SaveList(nameof(HitSeriesGapOnPlayer));"
-  },
-  {
-   "file": "RotationSolver/Configuration/OtherConfiguration.cs",
    "member": "internal static Task SaveCrucibleFightLoadsByRank() => SaveList(nameof(CrucibleFightLoadsByRank));"
   },
   {
@@ -236,10 +228,6 @@
   {
    "file": "RotationSolver/Configuration/OtherConfiguration.cs",
    "member": "internal static Task SaveSleepDiminishing() => SaveList(nameof(SleepDiminishing));"
-  },
-  {
-   "file": "RotationSolver/Configuration/OtherConfiguration.cs",
-   "member": "internal static Task SaveHitSeriesOnPlayer() => SaveList(nameof(HitSeriesOnPlayer));"
   },
   {
    "file": "RotationSolver/Configuration/OtherConfiguration.cs",

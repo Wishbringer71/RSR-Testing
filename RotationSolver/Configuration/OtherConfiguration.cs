@@ -934,6 +934,18 @@ internal sealed partial class OtherConfiguration
 		TankbusterReading.Higher, TankbusterReading.IsValid, reading => reading.Unmitigated > 0f ? reading.Unmitigated : null,
 		() => AimedHitPotential, AimedHitPotentialGate, "aimed hit table");
 
+	// Stage 6 (concept 13, A1047): the stores read only to protect get the same revisions, so a game version that shortens
+	// a series refutes the old figure instead of keeping it for good. A clean reading is a whole series; a rise in the
+	// middle of one goes in unclean, raising the figure at once without counting for a refutation.
+	private static readonly RevisedStore<int> HitSeriesRevision = new(nameof(HitSeriesOnPlayer), 1, Math.Max,
+		count => count > 1, count => count, () => HitSeriesOnPlayer, HitSeriesGate, "hit series");
+
+	private static readonly RevisedStore<int> HitSeriesGapRevision = new(nameof(HitSeriesGapOnPlayer), 1, Math.Max,
+		gap => gap > 0, gap => gap, () => HitSeriesGapOnPlayer, HitSeriesGate, "hit series gap");
+
+	private static readonly RevisedStore<float> AreaSeriesSpanRevision = new(nameof(AreaSeriesSpan), 1, Math.Max,
+		span => float.IsFinite(span) && span > 0f, span => span, () => AreaSeriesSpan, null, "area series span");
+
 	/// <summary>
 	/// Every stored list this plugin keeps, in one place: <see cref="InitAsync"/> loads exactly these,
 	/// <see cref="Save()"/> and <see cref="SaveList"/> write exactly these.
@@ -972,7 +984,7 @@ internal sealed partial class OtherConfiguration
 		new LearnedFile<float>(nameof(AreaSeriesSpan),
 			() => new Dictionary<uint, float>(AreaSeriesSpan), v => AreaSeriesSpan = v,
 			Math.Max, state => AreaSeriesSpanState = state, "area series with a learned span",
-			span => float.IsFinite(span) && span >= 0f),
+			span => float.IsFinite(span) && span >= 0f, revision: AreaSeriesSpanRevision),
 		new LearnedFile<TankbusterReading>(nameof(TankbusterPotential), CopyTankbusterPotential,
 			v => { lock (TankbusterPotentialGate) { TankbusterPotential = v; } },
 			TankbusterReading.Higher, state => TankbusterStoreState = state, "rated tankbuster(s)", TankbusterReading.IsValid,
@@ -1038,10 +1050,11 @@ internal sealed partial class OtherConfiguration
 			Math.Min, state => SleepDiminishingStoreState = state, "enemy kind(s) with a sleep limit"),
 		new LearnedFile<int>(nameof(HitSeriesOnPlayer), CopyHitSeries,
 			v => { lock (HitSeriesGate) { HitSeriesOnPlayer = v; } },
-			Math.Max, state => HitSeriesStoreState = state, "enemy action(s) hitting in series"),
+			Math.Max, state => HitSeriesStoreState = state, "enemy action(s) hitting in series", revision: HitSeriesRevision),
 		new LearnedFile<int>(nameof(HitSeriesGapOnPlayer), () => CopyUnder(HitSeriesGate, HitSeriesGapOnPlayer),
 			v => { lock (HitSeriesGate) { HitSeriesGapOnPlayer = v; } },
-			Math.Max, state => HitSeriesGapStoreState = state, "enemy action(s) with a gap between series hits"),
+			Math.Max, state => HitSeriesGapStoreState = state, "enemy action(s) with a gap between series hits",
+			revision: HitSeriesGapRevision),
 		new LearnedFile<DotArea>(nameof(DotOnParty), CopyDotStore,
 			v => { lock (DotStoreGate) { DotOnParty = v; } },
 			DotArea.Merge, state => DotStoreState = state, "area(s) with learned damage over time"),
@@ -1255,8 +1268,6 @@ internal sealed partial class OtherConfiguration
 
 	internal static Task SaveAreaPotentialUnmitigated() => SaveList(nameof(AreaPotentialUnmitigated));
 
-	internal static Task SaveAreaSeriesSpan() => SaveList(nameof(AreaSeriesSpan));
-
 	/// <summary>What the last save and load of <see cref="AreaSeriesSpan"/> did, in words.</summary>
 	internal static string AreaSeriesSpanState { get; private set; } = "not loaded yet";
 
@@ -1328,8 +1339,6 @@ internal sealed partial class OtherConfiguration
 	/// <summary>What the last save and load of <see cref="CrucibleFightNet"/> did, in words.</summary>
 	internal static string CrucibleFightNetStoreState { get; private set; } = "not loaded yet";
 
-	internal static Task SaveHitSeriesGapOnPlayer() => SaveList(nameof(HitSeriesGapOnPlayer));
-
 	internal static Task SaveCrucibleFightLoadsByRank() => SaveList(nameof(CrucibleFightLoadsByRank));
 
 	internal static Task SaveCrucibleFightNetByRank() => SaveList(nameof(CrucibleFightNetByRank));
@@ -1380,8 +1389,6 @@ internal sealed partial class OtherConfiguration
 	internal static string DangerousAreasStoreState { get; private set; } = "not loaded yet";
 
 	internal static Task SaveSleepDiminishing() => SaveList(nameof(SleepDiminishing));
-
-	internal static Task SaveHitSeriesOnPlayer() => SaveList(nameof(HitSeriesOnPlayer));
 
 	internal static Task SaveDotOnParty() => SaveList(nameof(DotOnParty));
 

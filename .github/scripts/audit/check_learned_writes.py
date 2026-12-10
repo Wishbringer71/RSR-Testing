@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""No code outside the store writes the area and tankbuster tables the readers see (concept 13, "Stufe 1").
+"""No code outside the store writes the learned tables with revisions the readers see (concept 13, "Stufe 1", "Stufe 6").
 
 Since stage 1 of the revisions, `HostileCastingAreaPotential` and `TankbusterPotential` are set from the revisions
 alone: every writer reports its reading (`OtherConfiguration.MeasureAreaShare`, `MeasureTankbuster`), and the store sets
@@ -7,6 +7,11 @@ the table to the higher of the running and the taken-over layer. A writer that s
 there that no layer holds - the next load rebuilds the table from the layers, and the value is gone, or it stands for the
 session beside layers that say otherwise. Nothing throws; in a fight the table and the revisions disagree, and stage 2
 reads the revisions.
+
+Stage 6 (A1047) adds the hit series, their gaps and the area series spans: their readings go in through
+`MeasureHitSeries` and `MeasureAreaSeriesSpan`, a whole series clean at its end and a rise in the middle of one unclean.
+The second check holds that split - a rise sent as clean would count partial series for a refutation, so a series the
+player half dodged could lower the figure; an end sent as unclean would never refute anything.
 
 What counts as a write, in every C# file of the repository outside .github/, bin/ and obj/ except the two files of the
 store (OtherConfiguration.cs, whose load sets the field, and OtherConfiguration.Revision.cs, the store): an indexer
@@ -23,7 +28,33 @@ import sys
 from pathlib import Path
 
 SKIPPED = ('.github', 'bin', 'obj')
-TABLES = ('HostileCastingAreaPotential', 'TankbusterPotential')
+TABLES = ('HostileCastingAreaPotential', 'TankbusterPotential', 'AimedHitPotential', 'HitSeriesOnPlayer',
+          'HitSeriesGapOnPlayer', 'AreaSeriesSpan')
+HIT_SERIES = Path('RotationSolver/Engine/Helpers/HitSeries.cs')
+AREA_SERIES = Path('RotationSolver/Engine/Watcher.AreaDamage.cs')
+STORE = Path('RotationSolver/Configuration/OtherConfiguration.cs')
+# (table, revision): each of the three stores of stage 6 has its revision and loads its layers through it.
+SERIES_STORES = (('HitSeriesOnPlayer', 'HitSeriesRevision'), ('HitSeriesGapOnPlayer', 'HitSeriesGapRevision'),
+                 ('AreaSeriesSpan', 'AreaSeriesSpanRevision'))
+# (file, what, pattern): the whole series clean at its end, the rise unclean.
+SERIES_MEASURES = (
+    (HIT_SERIES, 'the whole hit series measured clean at its end', re.compile(
+        r'void\s+Close\([^)]*\)\s*\{[^}]*MeasureHitSeries\(actionId,\s*series\.Counted,[^;]*,\s*true\)')),
+    (HIT_SERIES, 'the rise of a hit series measured unclean', re.compile(
+        r'void\s+Rise\([^)]*\)\s*\{.*?MeasureHitSeries\(actionId,\s*series\.Counted,\s*gap,\s*false\)', re.S)),
+    (HIT_SERIES, 'the series closed when its window passed', re.compile(
+        r'if\s*\(\s*_open\.Remove\(id,\s*out\s+var\s+ended\)\s*\)\s*\{\s*Close\(id,\s*ended\);')),
+    (AREA_SERIES, 'the whole area series span measured clean at its end', re.compile(
+        r'if\s*\(\s*fresh\s*\)\s*\{.*?MeasureAreaSeriesSpan\(listed,[^;]*,\s*true\).*?series\s*=\s*new\s+AreaSeries',
+        re.S)),
+    (AREA_SERIES, 'the rise of an area series span measured unclean', re.compile(
+        r'MeasureAreaSeriesSpan\(actionId,\s*span,\s*false\)')),
+) + tuple(item for table, revision in SERIES_STORES for item in (
+    (STORE, f'the revision of {table}', re.compile(
+        rf'RevisedStore<\w+>\s+{revision}\s*=\s*new\(\s*nameof\({table}\)')),
+    (STORE, f'the learned file of {table} loaded through its revision', re.compile(
+        rf'nameof\({table}\)(?:(?!new\(\s*nameof).)*?revision:\s*{revision}\s*\)', re.S)),
+))
 ALLOWED = {
     Path('RotationSolver/Configuration/OtherConfiguration.cs'),
     Path('RotationSolver/Configuration/OtherConfiguration.Revision.cs'),
@@ -49,6 +80,11 @@ def writes_in(text):
     return found
 
 
+def series_problems(texts):
+    return [f'{path}: {what} is missing' for path, what, pattern in SERIES_MEASURES
+            if pattern.search(texts.get(path, '')) is None]
+
+
 def self_test():
     caught = [
         'OtherConfiguration.HostileCastingAreaPotential[id] = highestShare;',
@@ -69,7 +105,61 @@ def self_test():
         assert writes_in(line), f'a write passed: {line}'
     for line in passed:
         assert not writes_in(line), f'a read was taken for a write: {line}'
-    print(f'self-test ok: {len(caught)} writes caught, {len(passed)} reads, the lock and a comment left alone')
+    good = {
+        HIT_SERIES: '''
+            if (_open.Remove(id, out var ended))
+            {
+                Close(id, ended);
+            }
+            private static void Rise(uint actionId, Series series)
+            {
+                var gap = Milliseconds(series.LongestGap);
+                if (higher) { OtherConfiguration.MeasureHitSeries(actionId, series.Counted, gap, false); }
+            }
+            private static void Close(uint actionId, Series series)
+            {
+                if (series.Counted > 1) { OtherConfiguration.MeasureHitSeries(actionId, series.Counted, Milliseconds(series.LongestGap), true); }
+            }''',
+        AREA_SERIES: '''
+            if (fresh)
+            {
+                if (series is { Measured: true }) { OtherConfiguration.MeasureAreaSeriesSpan(listed, span, true); }
+                series = new AreaSeries { First = now };
+            }
+            OtherConfiguration.MeasureAreaSeriesSpan(actionId, span, false);''',
+        STORE: '''
+            private static readonly RevisedStore<int> HitSeriesRevision = new(nameof(HitSeriesOnPlayer), 1, Math.Max,
+            private static readonly RevisedStore<int> HitSeriesGapRevision = new(nameof(HitSeriesGapOnPlayer), 1, Math.Max,
+            private static readonly RevisedStore<float> AreaSeriesSpanRevision = new(nameof(AreaSeriesSpan), 1, Math.Max,
+            new(nameof(AreaSeriesSpan), () => AreaSeriesSpan, value => AreaSeriesSpan = value,
+                span => float.IsFinite(span) && span >= 0f, revision: AreaSeriesSpanRevision),
+            new(nameof(HitSeriesOnPlayer), () => HitSeriesOnPlayer, value => HitSeriesOnPlayer = value,
+                Math.Max, state => HitSeriesStoreState = state, "enemy action(s) hitting in series", revision: HitSeriesRevision),
+            new(nameof(HitSeriesGapOnPlayer), () => HitSeriesGapOnPlayer, value => HitSeriesGapOnPlayer = value,
+                revision: HitSeriesGapRevision),''',
+    }
+    assert not series_problems(good), f'the intact series measures were rejected: {series_problems(good)}'
+    broken_cases = (
+        (HIT_SERIES, 'series.Counted, Milliseconds(series.LongestGap), true)', 'series.Counted, Milliseconds(series.LongestGap), false)',
+         'the whole hit series measured clean at its end'),
+        (HIT_SERIES, 'series.Counted, gap, false)', 'series.Counted, gap, true)', 'the rise of a hit series measured unclean'),
+        (HIT_SERIES, 'Close(id, ended);', '', 'the series closed when its window passed'),
+        (AREA_SERIES, 'MeasureAreaSeriesSpan(listed, span, true)', 'MeasureAreaSeriesSpan(listed, span, false)',
+         'the whole area series span measured clean at its end'),
+        (AREA_SERIES, 'MeasureAreaSeriesSpan(actionId, span, false)', 'MeasureAreaSeriesSpan(actionId, span, true)',
+         'the rise of an area series span measured unclean'),
+        (STORE, 'revision: HitSeriesGapRevision)', ')', 'the learned file of HitSeriesGapOnPlayer loaded through its revision'),
+        (STORE, 'RevisedStore<float> AreaSeriesSpanRevision', 'RevisedStore<float> AreaSpanRevision',
+         'the revision of AreaSeriesSpan'),
+    )
+    for path, old, new, what in broken_cases:
+        broken = dict(good)
+        broken[path] = good[path].replace(old, new)
+        assert broken[path] != good[path], f'the self-test case for {what} changed nothing'
+        assert any(what in problem for problem in series_problems(broken)), f'a series without {what} went unnoticed'
+    print(f'self-test ok: {len(caught)} writes caught, {len(passed)} reads, the lock and a comment left alone;'
+          f' each of {len(broken_cases)} series measures and revisions is caught when it is sent with the wrong cleanness,'
+          f' dropped or unwired')
 
 
 def main():
@@ -80,6 +170,12 @@ def main():
             continue
         for number, line in writes_in(path.read_text(encoding='utf-8-sig')):
             problems.append(f'{path}:{number}: {line}')
+    series = series_problems({path: path.read_text(encoding='utf-8-sig') for path in (HIT_SERIES, AREA_SERIES, STORE)})
+    if series:
+        print('The series no longer go into their revisions as whole readings (concept 13, "Stufe 6"):')
+        for problem in series:
+            print('  ' + problem)
+        return 1
     if problems:
         print('The tables the readers see are written outside the store - report the reading to it instead '
               '(OtherConfiguration.MeasureAreaShare, MeasureTankbuster):')

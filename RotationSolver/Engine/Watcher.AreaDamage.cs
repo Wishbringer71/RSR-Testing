@@ -98,17 +98,23 @@ public static partial class Watcher
 		}
 	}
 
-	// How long a listed area series hits after its first landing, the longest seen: DataCenter.AreaShareNow counts only the
-	// mitigation that stands until its last hit (A460). Stored alongside the share, under the same conditions.
+	// How long a listed area series hits after its first landing: DataCenter.AreaShareNow counts only the mitigation that
+	// stands until its last hit (A460). Measured alongside the share, under the same conditions. The series is marked, so
+	// its whole span goes in as a clean reading when it ends (SeriesShare); a span beyond the figure goes in now, unclean,
+	// and raises it for the next cast (concept 13, "Stufe 6", A1047).
 	private static void RecordAreaSeriesSpan(uint actionId, float span)
 	{
+		if (_areaSeries.TryGetValue(actionId, out var series))
+		{
+			series.Measured = true;
+		}
+
 		if (span <= 0f || (OtherConfiguration.AreaSeriesSpan.TryGetValue(actionId, out var known) && known >= span))
 		{
 			return;
 		}
 
-		OtherConfiguration.AreaSeriesSpan[actionId] = span;
-		_ = OtherConfiguration.SaveAreaSeriesSpan();
+		OtherConfiguration.MeasureAreaSeriesSpan(actionId, span, false);
 		var name = Service.GetSheet<Lumina.Excel.Sheets.Action>().GetRowOrDefault(actionId)?.Name.ExtractText() ?? "?";
 		DefenseTrace.Line($"area series {name} #{actionId}: hits {span:F1} s after its first landing - stored");
 	}
@@ -141,6 +147,9 @@ public static partial class Watcher
 		public DateTime Last;
 		public readonly Dictionary<ulong, float> Sums = [];
 		public readonly Dictionary<ulong, DateTime> LandedBy = [];
+
+		// Whether its landings were measured (RecordAreaSeriesSpan): only then is its whole span a reading when it ends.
+		public bool Measured;
 	}
 
 	// The span is the time from the series' first landing to this one: how long after its first hit the series still hits.
@@ -160,6 +169,12 @@ public static partial class Watcher
 
 		if (fresh)
 		{
+			// The series before is whole: its span is one clean reading (concept 13, "Stufe 6", A1047).
+			if (series is { Measured: true } && series.Last > series.First)
+			{
+				OtherConfiguration.MeasureAreaSeriesSpan(listed, (float)(series.Last - series.First).TotalSeconds, true);
+			}
+
 			series = new AreaSeries { First = now };
 			_areaSeries[listed] = series;
 		}

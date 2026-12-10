@@ -45,6 +45,30 @@ internal partial class OtherConfiguration
 	internal static void MeasureAimedHit(uint actionId, TankbusterReading reading, bool clean)
 		=> AimedHitRevision.Measure(actionId, reading, clean);
 
+	/// <summary>What the revisions of the hit series, their gaps and the area series spans hold now, for the trace's head line.</summary>
+	internal static string SeriesRevisionState
+		=> $"hits {HitSeriesRevision.Summary()}; gaps {HitSeriesGapRevision.Summary()}; area spans {AreaSeriesSpanRevision.Summary()}";
+
+	/// <summary>
+	/// One reading of a series of hits on the player into its revisions (concept 13, "Stufe 6"): how many hits it counted,
+	/// and the longest gap between two of them in milliseconds. <paramref name="clean"/> for a whole series, at its end; a
+	/// rise in the middle of one goes in unclean - it raises the figure, and only whole series count for a refutation.
+	/// </summary>
+	internal static void MeasureHitSeries(uint actionId, int count, int gapMilliseconds, bool clean)
+	{
+		HitSeriesRevision.Measure(actionId, count, clean);
+		if (gapMilliseconds > 0)
+		{
+			HitSeriesGapRevision.Measure(actionId, gapMilliseconds, clean);
+		}
+	}
+
+	/// <summary>
+	/// One reading of how long a listed area series hit after its first landing, in seconds, into its revisions; clean for
+	/// a whole series, at its end, as <see cref="MeasureHitSeries"/>.
+	/// </summary>
+	internal static void MeasureAreaSeriesSpan(uint actionId, float span, bool clean) => AreaSeriesSpanRevision.Measure(actionId, span, clean);
+
 	/// <summary>
 	/// Whether the running game version has confirmed the area table's figure for <paramref name="actionId"/>: one clean
 	/// reading at least in the running layer. Asked by every reader that would leave protection out on the figure; an

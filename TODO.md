@@ -30,21 +30,24 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 ## Defekte
 
-### Schützend gelesene gelernte Speicher ohne Senkung: Serie, Dauer der Flächenserie, Markertreffer · N
-*Wirkung:* Wird eine Serie nach einem Patch kürzer, eine Flächenserie schneller vorbei oder ein Markertreffer später,
-bleibt der alte Höchstwert: die Glocke geht auf eine Serie, die sie nicht mehr braucht, eine Minderung, die reichte,
-zählt nicht, die Abwehr kommt zu früh – Abklingzeiten ohne Not, in diesem Gebiet ohne Ende, gegen seine Anforderung
-„alte daten [nicht] dauerhaft unwidersprochen“. *Ort:* `HitSeriesOnPlayer`, `AreaSeriesSpan`, `TankbusterMarkerHits`
-(`OtherConfiguration`), ohne Schicht je Spielversion. *Geklärt (10.12.2026):* Seine Vorgabe vom 28.10.2026 verlangt
-die Widerlegung auch schützend gelesener Werte („bis … bestätigt … oder eben falsifiziert“); die Entscheidung
-„asymmetrisch“ (29.10.) regelt nur die einsparende Richtung, alle drei Speicher werden nur schützend gelesen
-(Bestandstabelle). `RevisedStore` trägt Schichten und Widerlegung für Schlüssel vom Typ `uint` (Serie, Dauer);
-`TankbusterMarkerHits` hat Textschlüssel und den kürzesten Verzug als sichere Seite. *Nächster Schritt:* Loop je
-Speicher über eine Widerlegungsregel ohne Schadenswurf (Zählung exakt, Dauer mit gemessenem Zeitrauschen, Verzug nur
-nach oben), dann `RevisedStore` dafür öffnen, mit Modell und Prüfstand wie in Stufe 1 bis 3. *Konzept:* 13, „Stufe 1“
-(Umfang), Bestandstabelle, Regeln 4 und 5.
+### Schützend gelesene gelernte Speicher ohne Senkung: Markertreffer · N
+*Wirkung:* Kommt ein Treffer nach einem Tankbuster-Marker nach einem Patch später, bleibt der alte kürzeste Verzug: Die
+Abwehr kommt zu früh und steht womöglich beim Treffer nicht mehr – in diesem Gebiet ohne Ende, gegen seine Anforderung
+„alte daten [nicht] dauerhaft unwidersprochen“. Serie, Pause der Serie und Dauer der Flächenserie senken seit Stufe 6
+(A1047). *Ort:* `TankbusterMarkerHits` (`OtherConfiguration`), Schlüssel Gebiet und Pfad (Text), ein Treffer einer
+anderen Aktion ersetzt den Eintrag. *Nächster Schritt:* Schlüssel Gebiet, Pfad und Aktion, Verzug als Kehrwert (kürzer
+ist höher), dann die Revision wie in Stufe 6, mit Loop über die Zusammenführung der Textschlüssel. *Konzept:* 13,
+„Stufe 6“ (Markertreffer), Bestandstabelle.
 
 ## Offene Arbeit
+
+### Gelernte Merkmale außerhalb von Konzept 13 über Spielversionen · N
+*Wirkung:* Unbelegt, ob ein Patch sie widerlegen kann: `InterruptibleCasterKinds` (welche Gegnerart unterbrechbar wirkt),
+`DangerousAreas`, `HarmfulEnemyCasts` und die Crucible-Speicher könnten einen Wert aus einer alten Spielversion für immer
+halten – ein Unterbrecher auf eine Art, die nicht mehr unterbrechbar ist, eine Fläche als gefährlich, die es nicht mehr
+ist, oder umgekehrt. *Ort:* `OtherConfiguration.Files` (je `LearnedFile` ohne Revision oder Spielversion). *Nächster
+Schritt:* je Speicher erheben, wer liest, in welche Richtung (schützend oder einsparend) und ob er sinkt; was nur steigt,
+im Loop wie Stufe 6. *Konzept:* 08, 01, 21; Klasse in 13, „Stufe 6“.
 
 ## Technische Schuld
 

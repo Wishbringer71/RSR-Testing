@@ -2209,8 +2209,9 @@ begründet.
 |---|---|---|---|---|
 | `HostileCastingAreaPotential` (+ `AreaPotentialUnmitigated`, A446) | `DataCenter.AreaShareNow` | Minderung ab großer Barriere, Vorausheilung, Glocke, Weichen der Rückhaltungen | Größenregel, „angekündigter Treffer klein", BossModReborn-Raidwide gehalten | zu niedrig: Minderung ausgelassen |
 | `TankbusterPotential` | `TankbusterTable.PredictedShare` | Bündel, Unverwundbarkeit, Tankwechsel | „nur so viel, wie nötig", Hilfe für den anderen Tank ausgelassen | zu niedrig: zu kleines Bündel; zu hoch: Unverwundbarkeit fehlt dem nächsten tödlichen Treffer |
-| `HitSeriesOnPlayer` | `HitSeries` | Glocke auf eine Serie | – | zu niedrig: Glocke fehlt einer Serie |
-| `AreaSeriesSpan` (A460) | `DataCenter.AreaShareNow` | nur Minderung, die bis zum letzten Treffer der Serie steht, zählt | – | zu kurz: eine Minderung, die vor dem letzten Treffer endet, zählt für die ganze Summe |
+| `HitSeriesOnPlayer` (Revision seit Stufe 6) | `HitSeries` | Glocke auf eine Serie | – | zu niedrig: Glocke fehlt einer Serie |
+| `HitSeriesGapOnPlayer` (A732, Revision seit Stufe 6) | `HitSeries` | eine Serie gilt erst nach ihrer längsten Pause als vorbei | – | zu niedrig: eine laufende Serie gilt als vorbei, die Glocke fehlt ihrem Rest |
+| `AreaSeriesSpan` (A460, Revision seit Stufe 6) | `DataCenter.AreaShareNow` | nur Minderung, die bis zum letzten Treffer der Serie steht, zählt | – | zu kurz: eine Minderung, die vor dem letzten Treffer endet, zählt für die ganze Summe |
 | `DotOnParty` | `DotOnParty.Learned` | HoT gegen DoT, Fortschreibung eines DoT ohne Ende | – | zu niedrig: HoT zu spät |
 | `SleepOutcomes` | `SleepInterruptWatch` | „ein Schlaf hat es schon gestoppt" öffnet den Versuch | „Schlaf stoppt es nicht" (`IsUnstoppable`) | zu niedrig/als unstoppbar: Wirken landet |
 | `SleepResistantKinds` | `SleepInterruptWatch.LocksOn` | – | kein Versuch auf die Art | Wirken landet; seit Stufe 4 je Version einmal geprüft |
@@ -2482,7 +2483,8 @@ jede Fläche, kein Tankbuster gemessen, Schlafwissen weg; mit der Sicherung gilt
 Pyretisch, Marker ohne Treffer) bekommen statt Schichten mit Stufe 4 einen Nebenspeicher mit der Spielversion je Sperre,
 weil erst Regel 6 festlegt, was dort eine Beobachtung ist (Abschnitt „Stufe 4");
 die nur schützend gelesenen (Serie, Dauer der Flächenserie, DoT, Markertreffer) mit der Regel, die sie einmal senkt –
-bis dahin gelten sie wie heute. Der DoT hat sie seit A1043: die erste Messung einer neuen Version beginnt seine
+bis dahin gelten sie wie heute. Serie, Pause der Serie und Dauer der Flächenserie haben sie seit Stufe 6 (A1047), der
+Markertreffer noch nicht. Der DoT hat sie seit A1043: die erste Messung einer neuen Version beginnt seine
 laufenden Werte (Konzept 08, „Spielversion“ im Bauplan der DoT-Regel), weil dort ein zu niedriger Wert nur den Vorlauf
 vor dem ersten Tick kostet. Das kostet nichts: Ein Speicher, der seine Schichten später bekommt, übernimmt seine Werte dann als übernommen,
 und übernommen ist der schützende Zustand; der Preis ist eine Bestätigung je Eintrag mehr. Die Sicherung bekommen alle
@@ -2928,8 +2930,8 @@ Schlüssel ist die Aktion:
 |---|---|---|
 | Area hits | `HostileCastingAreaPotential` mit Revision | Aktion (Client-Name, Id), Anteil, Zustand, Messungen dieser Version |
 | Tankbusters | `TankbusterPotential` mit Revision | Aktion, ungemindert, unter Verwundbarkeit, Seriendauer, „aimed only", Zustand, Messungen; „in the AoE list", wenn die Flächenliste ihn führt (A337) |
-| Area series | `AreaSeriesSpan` | Aktion, Dauer der Serie |
-| Hit series | `HitSeriesOnPlayer` | Aktion, Treffer in Folge |
+| Area series | `AreaSeriesSpan` mit Revision | Aktion, Dauer der Serie (gezeigt der Wert nach Regel 4; den Zustand je Eintrag zeigt der Reiter nicht, die Zählung je Speicher die Kopfzeile des `DefenseTrace.log`) |
+| Hit series | `HitSeriesOnPlayer` mit Revision | Aktion, Treffer in Folge (wie „Area series“) |
 | Sleep outcomes | `SleepOutcomes` mit `SleepLocks` | Aktion, gestoppt (längste Zeit bis zum Abbruch), ausgegangen (größter Rest), Sperre „Schlaf stoppt es nicht" mit Zustand |
 | Sleep kinds | `SleepResistantKinds` mit `SleepLocks` | Gegnerart (Id, Name eines Gegners dieser Art im Umkreis, falls einer da ist), Abweisungen, Zustand |
 | Sleep limits | `SleepDiminishing` mit `SleepLocks` | Gegnerart, Grenze, Zustand |
@@ -2963,6 +2965,88 @@ einen Reiter; ein neuer Speicher ohne Reiter ist ein Befund. Selbsttest gegen ei
 Zustand – seine Frage, warum RSR etwas tut, bliebe auf den Upload angewiesen. *Option falsch:* die Verworfenen.
 *Ausgeliefert, und nichts ändert sich – warum?* Im Kampf ändert sich gewollt nichts; nutzt er das Fenster nicht, bleibt
 das Protokoll die Quelle.
+
+### Stufe 6: Senken der nur schützend gelesenen Speicher
+
+**Anforderung.** Sein Auftrag vom 28.10.2026 verlangt, dass alte Erkenntnisse nach einem Versionssprung „bestätigt …
+oder eben falsifiziert“ werden, nicht „dauerhaft unwidersprochen und ungeprüft“ bleiben. Seine Entscheidung
+„asymmetrisch“ regelt nur die einsparende Richtung; schützend gilt ein übernommener Wert „wie bisher“, also bis zu seiner
+Widerlegung. Die Stufen 1 bis 3 trugen das für Fläche und Tankbuster, A1043 für den DoT; die übrigen nur schützend
+gelesenen Speicher stiegen nur und fielen nie.
+
+**Klasse** (alle gelernten Speicher in `OtherConfiguration.Files`, 10.12.2026; Umfang: 27 Speicher mit `LearnedFile`, dazu
+die mit `LocalFile`): Fläche, Tankbuster, Zieltreffer mit Revision (Stufen 1 bis 3); DoT mit eigener Schicht je Version
+(A1043); die Sperren mit Spielversion je Sperre (Stufe 4: Schlaf, Pyretisch, Marker ohne Treffer);
+`AreaPotentialUnmitigated` ohne Bedeutung im Spiel (Stufe 1, Umfang). Ohne Senkung bleiben:
+- `HitSeriesOnPlayer` (Treffer in Folge) und `HitSeriesGapOnPlayer` (längste Pause in einer Serie, A732), beide gelesen von
+  der Glocke (`HitSeries.TriggersLeft`): zu hoch erwartet die Glocke Auslöser, die nicht kommen, und geht zur falschen
+  Zeit; zu niedrig fehlt sie einer Serie oder gilt eine laufende Serie als vorbei.
+- `AreaSeriesSpan` (A460), gelesen von `DataCenter.AreaShareNow`: zu lang zählt eine Minderung, die bis zum Ende der echten
+  Serie steht, nicht mit, und es wird mehr gemindert; zu kurz zählt eine, die vor dem letzten Treffer endet, und der
+  Anteil sinkt – über die Größenregel auch einsparend.
+- `TankbusterMarkerHits` (Treffer nach einem Marker, kürzester Verzug), gelesen vom Tankplan ohne Cast: zu kurz kommt die
+  Abwehr früh und steht womöglich nicht mehr; zu lang kommt sie nach dem Treffer.
+- Außerhalb dieses Konzepts ungeprüft: `InterruptibleCasterKinds`, `DangerousAreas`, `HarmfulEnemyCasts` und die
+  Crucible-Speicher (Konzepte 08, 01, 21) – TODO „Gelernte Merkmale außerhalb von Konzept 13 über Spielversionen“.
+
+**Im Kampf heute.** Ein veralteter Wert dieser Speicher liegt stets auf der hohen (beim Verzug der kurzen) Seite, weil
+nur der Höchstwert bleibt: Er kostet Abklingzeit – eine Glocke zur falschen Zeit, eine Minderung mehr –, aber keinen
+Schutz. Gefährlich wird erst ein Senken auf zu wenig.
+
+**Optionen.** (0) Wie bisher. (a) Wie beim DoT: Die erste Messung einer neuen Version beginnt den laufenden Wert. (b) Die
+Revision der Stufen 1 bis 3 (`RevisedStore`) mit ihren Regeln 5, 5b und dem gleichbleibenden Abfall, je Serie eine
+saubere Messung am Ende. (c) Abklingen mit der Zeit. (d) Nur die laufende Sitzung.
+
+**Abwägung.**
+- (0) hält den Auftrag nicht.
+- (a): Eine Messung kann zu niedrig sein, ohne dass sich etwas geändert hat – eine Serie, aus der er zwei Treffer
+  herauslief, eine, die der Tod des Gegners abbrach, ein Verzug mit Netzverzögerung. Gilt sie allein, fehlt die Glocke
+  der vollen Serie, zählt eine zu kurze Minderung, kommt die Abwehr spät. Beim DoT kostet ein zu niedriger Wert nur den
+  Vorlauf bis zum ersten Tick (A1043); hier kostet er Schutz.
+- (b): Gesenkt wird erst, wenn die neue Version so viele saubere Messungen hat wie die alte und so stark streut (Regel 5),
+  oder wenn ein fester alter Wert um mehr als die Toleranz unterschritten ist (5b, gleichbleibender Abfall). Eine
+  abgebrochene Serie weitet nur die Streuung, sie senkt nicht. Dieselbe Bauart wie Fläche und Tankbuster, mit Modell und
+  Prüfrahmen geprüft; neu ist nur die Messung je Speicher.
+- (c) senkt auch ohne Patch, also auch einen richtigen Wert; (d) vergisst jede Serie mit jedem Start und lernt sie im
+  ersten Kampf neu – eine Glocke weniger je Sitzung.
+
+**Entscheidung:** (b) für die drei Speicher mit Zahlenschlüssel (Serie, Pause, Dauer der Flächenserie).
+- *Was eine saubere Messung ist:* eine ganze Serie. Endet sie (die Glocke: ihr Fenster ist abgelaufen; die Fläche: dieselbe
+  Aktion landet nach einer Wirkzeit wieder), geht ihr Endstand ein – die Zahl der Treffer, die längste Pause, die Dauer.
+  Teilstände senkten nie: Bei der Fläche weiten sie die Streuung so, dass 5b und der gleichbleibende Abfall nie greifen
+  (Stufe 3, „Flächenserien“), und die Werte aus der alten Datei blieben für immer.
+- *Steigen sofort:* Übersteigt ein Teilstand mitten in der Serie den gezeigten Wert, hebt er ihn sofort, als unsaubere
+  Messung – sie zählt nicht zur Streuung und nicht für eine Widerlegung, hebt aber den Wert wie bisher.
+- *Toleranz:* das Verhältnis eines Schadenswurfs (1,05 / 0,95, rund 10,5 %) wie in Stufe 3. Für Zahlen der Treffer
+  heißt das: Bis zu einem alten Wert von 10 liegt jede kleinere ganze Zahl darunter; darüber widerlegt erst ein Abfall um
+  mehr als ein Zehntel (12 auf 10, nicht 12 auf 11). Preis: Kürzt ein Patch eine Serie von 12 auf 11 Treffer, erwartet die
+  Glocke einen Auslöser mehr – Abklingzeit wie heute, kein Schutz weniger. Für Dauern muss die Toleranz über dem Rauschen liegen: Wiederholte Serien mit
+  gleicher Trefferzahl streuten in seinem Mitschnitt vom 09.12.2026 im Median um 2,8 % (69 Arten; grobe Trennung der
+  Serien an Lücken über 5 s, [Schätzung: Netzverzögerung und Takt]); größere Unterschiede (90. Perzentil 40 %) sind
+  verschiedene Serien oder abgebrochene, und die zählen über die Streuung, nicht über die Toleranz.
+- *Markertreffer:* nicht mit (b). Ihr Schlüssel ist Gebiet und Pfad (Text), und ein Treffer einer anderen Aktion ersetzt
+  den Eintrag; die Zusammenführung der Revision nimmt je Eintrag das Höhere zweier Werte, ohne Reihenfolge. Nächster
+  Schritt im TODO „Schützend gelesene gelernte Speicher ohne Senkung“: Schlüssel Gebiet, Pfad und Aktion, Verzug als
+  Kehrwert (kürzer ist höher), dann (b).
+- *Im Kampf:* Schwächt ein Patch eine Serie von sechs auf vier Treffer, erwartet die Glocke nach dem ersten sauberen
+  Vergleich nicht mehr sechs; liefen in der alten Version zwölf Serien ein, braucht die neue zwölf (Regel 5), bei festem
+  alten Wert eine (5b), bei einem Wert aus der alten Datei drei feste. Bis dahin gilt der höhere – wie bisher.
+- *Die letzte Serie:* Eine Serie schließt erst, wenn danach eine neue beginnt (die Glocke: eine Serie irgendeiner Aktion;
+  die Fläche: dieselbe Aktion wieder, auch in einem späteren Kampf derselben Sitzung). Die letzte jeder Sitzung geht
+  deshalb nicht als saubere Messung ein; ihr Anstieg ist als unsaubere schon drin. Preis: eine saubere Messung je Aktion
+  und Sitzung – die Widerlegung kommt eine Serie später.
+
+**Falsifikation.** *Kein Defekt:* Ein zu hoher Wert kostet nur Abklingzeit – aber ohne Ende, über jede Version, und sein
+Auftrag schließt genau das aus. *Option falsch:* Eine Serie, die er in der neuen Version stets zum Teil ausweicht, senkt
+nach so vielen Serien wie vorher; dann nimmt er sie in dieser Version wirklich kürzer, und die Glocke rechnet mit dem, was
+sie auslöst. *Ausgeliefert, und nichts ändert sich – warum?* Ohne lesbare Spielversion geht jede Messung in die
+übernommene Schicht, und nichts senkt; ohne Patch senkt nichts, weil die neue Version nie unter der alten liegt. Die
+Kopfzeile des `DefenseTrace.log` zählt je Speicher die Widerlegungen.
+
+**Prüfmittel.** Die Klasse `RevisedStore` prüft der Prüfrahmen (`revision_harness/run.sh`) unabhängig vom Speicher;
+`check_learned_writes.py` verlangt für jeden der drei Speicher die Revision und das Laden der Datei über sie, für jede
+Messung den Endstand als saubere, den Teilstand als unsaubere, das Schließen der Glockenserie mit Ablauf ihres Fensters,
+und dass kein Code außerhalb des Speichers die Tabellen schreibt; am Stand vor Stufe 6 meldet es elf fehlende Teile.
 
 ### Seine Entscheidung: asymmetrisch
 

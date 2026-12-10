@@ -20,6 +20,7 @@ internal static class HitSeries
 		public DateTime First;
 		public DateTime LastCounted;
 		public int Counted;
+		public TimeSpan LongestGap;
 	}
 
 	private static readonly Dictionary<uint, Series> _open = [];
@@ -46,10 +47,15 @@ internal static class HitSeries
 		{
 			if ((now - series.LastCounted).TotalSeconds >= TriggerSpacingSeconds)
 			{
-				LearnGap(actionId, now - series.LastCounted);
+				var gap = now - series.LastCounted;
+				if (gap > series.LongestGap)
+				{
+					series.LongestGap = gap;
+				}
+
 				series.Counted++;
 				series.LastCounted = now;
-				Learn(actionId, series.Counted);
+				Rise(actionId, series);
 			}
 
 			return;
@@ -69,45 +75,46 @@ internal static class HitSeries
 		{
 			foreach (var id in done)
 			{
-				_ = _open.Remove(id);
+				if (_open.Remove(id, out var ended))
+				{
+					Close(id, ended);
+				}
 			}
 		}
 
 		_open[actionId] = new Series { First = now, LastCounted = now, Counted = 1 };
 	}
 
-	// Only a series of more than one hit is stored, and only an increase is written.
-	private static void Learn(uint actionId, int counted)
+	// A rise in the middle of a series - more hits, or a longer gap, than the figure says - raises the figure at once, as an
+	// unclean reading: it protects for the rest of this series, and only whole series count for a refutation (concept 13,
+	// "Stufe 6", A1047).
+	private static void Rise(uint actionId, Series series)
 	{
+		var gap = Milliseconds(series.LongestGap);
+		bool higher;
 		lock (OtherConfiguration.HitSeriesGate)
 		{
-			if (OtherConfiguration.HitSeriesOnPlayer.TryGetValue(actionId, out var known) && known >= counted)
-			{
-				return;
-			}
-
-			OtherConfiguration.HitSeriesOnPlayer[actionId] = counted;
+			higher = !OtherConfiguration.HitSeriesOnPlayer.TryGetValue(actionId, out var known) || known < series.Counted
+				|| !OtherConfiguration.HitSeriesGapOnPlayer.TryGetValue(actionId, out var knownGap) || knownGap < gap;
 		}
 
-		_ = OtherConfiguration.SaveHitSeriesOnPlayer();
-	}
-
-	// A732: the longest time between two counted hits of one action, only an increase written.
-	private static void LearnGap(uint actionId, TimeSpan gap)
-	{
-		var milliseconds = (int)Math.Ceiling(gap.TotalMilliseconds);
-		lock (OtherConfiguration.HitSeriesGate)
+		if (higher)
 		{
-			if (OtherConfiguration.HitSeriesGapOnPlayer.TryGetValue(actionId, out var known) && known >= milliseconds)
-			{
-				return;
-			}
-
-			OtherConfiguration.HitSeriesGapOnPlayer[actionId] = milliseconds;
+			OtherConfiguration.MeasureHitSeries(actionId, series.Counted, gap, false);
 		}
-
-		_ = OtherConfiguration.SaveHitSeriesGapOnPlayer();
 	}
+
+	// A series whose window has passed is whole: its count and its longest gap are one clean reading each. A single hit is no
+	// series and is not stored.
+	private static void Close(uint actionId, Series series)
+	{
+		if (series.Counted > 1)
+		{
+			OtherConfiguration.MeasureHitSeries(actionId, series.Counted, Milliseconds(series.LongestGap), true);
+		}
+	}
+
+	private static int Milliseconds(TimeSpan gap) => (int)Math.Ceiling(gap.TotalMilliseconds);
 
 	// A732 (concept 08, "Wann eine Serie vorbei ist"): a series whose last counted hit lies further back than the longest
 	// gap ever measured for its action is over. Caller holds HitSeriesGate.

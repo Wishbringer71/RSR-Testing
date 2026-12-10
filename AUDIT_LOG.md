@@ -30889,6 +30889,36 @@ verhindert den zweiten.
 - *Prüfgrad:* statisch am Code, Compile (0 Warnungen), Prüfskript; Nachstellung am Mitschnitt für die verworfene Bauart.
   Die Neufassung von L7, der Rückbau und die Lernsperre hat keine Prüfrunde gesehen.
 
+### A1047 · Serie, Pause der Serie und Dauer der Flächenserie senken über Spielversionen (10.12.2026)
+- *Anlass:* TODO-Defekt „Schützend gelesene gelernte Speicher ohne Senkung“, im Auftrag „kritische prüfung der gesamten
+  heilkonzepte … fehlerbeseitigung“ und „Bitte mache dort weiter, wo du aufgehört hast“; Anforderung seine Vorgabe vom
+  28.10.2026 („bestätigt … oder eben falsifiziert“), Entscheidung „asymmetrisch“ (29.10.) nur für die einsparende Seite.
+- *Befund:* `HitSeriesOnPlayer`, `HitSeriesGapOnPlayer` und `AreaSeriesSpan` stiegen nur. Ein Patch, der eine Serie kürzt,
+  ließ die Glocke für immer auf Auslöser warten, die nicht kommen, und zählte eine Minderung nicht, die bis zum echten
+  Ende der Flächenserie stand.
+- *Umsetzung:* Konzept 13, „Stufe 6“ (Optionen (0) bis (d), Entscheidung (b)). Je Speicher ein `RevisedStore`
+  (`OtherConfiguration.cs`), die Dateien laden über ihn. Saubere Messung ist eine ganze Serie an ihrem Ende:
+  `HitSeries.Close` beim Ablauf ihres Fensters (Zahl und längste Pause), die Flächenserie, wenn dieselbe Aktion nach
+  einer Wirkzeit wieder landet (`Watcher.AreaDamage.SeriesShare`). Ein Anstieg mitten in einer Serie geht sofort als
+  unsaubere Messung ein. Die drei `Save*`-Methoden hatten danach keinen Aufrufer und sind entfernt
+  (`fork_placement.json` nachgezogen). Kopfzeile des `DefenseTrace.log`: „series revisions: …“.
+- *Nicht mit:* `TankbusterMarkerHits` (Textschlüssel, ein Treffer einer anderen Aktion ersetzt den Eintrag), Rest des
+  TODO-Defekts; die gelernten Merkmale außerhalb von Konzept 13 als neuer TODO-Punkt.
+- *Eigener Fehler, im selben Zug berichtigt:* Im Konzept stand zuerst, bei Trefferzahlen liege jede kleinere ganze Zahl
+  „bis 20“ unter der Toleranz; die Toleranz ist 1,05/0,95 (rund 10,5 %), also bis 10. Darüber widerlegt erst ein Abfall um
+  mehr als ein Zehntel; Preis im Konzept.
+- *Prüfmittel:* `check_learned_writes.py` erweitert: Revision und Laden je Speicher, Endstand sauber, Anstieg unsauber,
+  Schließen der Glockenserie, Schreibsperre für die drei Tabellen; Selbsttest beider Seiten. Am Stand 797ca2248 meldet
+  es elf fehlende Teile, am neuen keine. Dabei behoben: `evaluate_predictions.py` verwarf die Zeile „trace started“, eine
+  Vorhersage mit dieser Situation (A987, „foreign-plugin-exception-not-rsr“) blieb deshalb immer OPEN; Regressionsfall
+  schlug vor der Behebung fehl.
+- *Vorhersage:* Kopfzeile jeder Sitzung ab diesem Build „series revisions: hits game <Version>, method 1: … | gaps game
+  … | area spans game …“ (`series-revisions-head`); neben den gelernten Dateien liegen `HitSeriesOnPlayer.rev.json`,
+  `HitSeriesGapOnPlayer.rev.json` und `AreaSeriesSpan.rev.json`. Nicht wirksam wäre: „game NOT READABLE“ oder keine
+  `.rev.json`. Eine Widerlegung („hit series #…: taken-over … refuted“) erst nach einem Patch, der eine Serie kürzt.
+- *Prüfgrad:* statisch am Code, Prüfskript mit Regressionsfall, Compile; im Spiel nicht beobachtet. Keine Prüfrunde
+  gesehen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

@@ -54,5 +54,12 @@
   "kind": "absent",
   "situation": "heal over time left alone: .+ at [0-9]+ ?%",
   "match": "; off in this area$"
+ },
+ {
+  "id": "series-revisions-head",
+  "archive": "A1047",
+  "kind": "present",
+  "situation": " \\| commit [0-9a-f]+",
+  "match": "series revisions: hits game (?!NOT READABLE)[^,]+, method 1: [0-9]+ measured in it .+; gaps game .+; area spans game .+"
  }
 ]

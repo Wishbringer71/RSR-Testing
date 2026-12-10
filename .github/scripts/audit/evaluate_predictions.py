@@ -71,7 +71,8 @@ def sessions(lines):
     found = []
     for line in lines:
         if STARTED.match(line):
-            found.append([None, []])
+            # The start line belongs to its session: a prediction may name it as its situation (A987).
+            found.append([None, [line]])
             continue
         if not found:
             if not line.strip():
@@ -168,6 +169,10 @@ def self_test():
     assert evaluate(present, quiet, content_at)["s"][0] == "OPEN"
     two = log + ["==== 2026-11-14 11:00:00 trace started", "version 1 | commit def5678 | x", "gaze: turned"]
     assert evaluate(present, two, content_at)["s"][0] == "PASS", "a later unbound session does not undo a bound verdict"
+    started = [("p.json", {"id": "t", "archive": "A1", "kind": "absent", "situation": "trace started", "match": "exception: "})]
+    stood["p"] = [started[0][1]]
+    assert evaluate(started, log, content_at)["t"][0] == "PASS", "the session's own start is a situation (A987, A1047)"
+    assert evaluate(started, log + ["10:00:04 exception: x"], content_at)["t"][0] == "FAIL"
     assert malformed({"id": "m", "archive": "A1", "kind": "absent", "match": "x"}) is not None, "absent needs a situation"
     assert malformed({"id": "m", "archive": "A1", "kind": "present", "match": "("}) is not None, "a broken regex is reported"
     for dot_only in (r"GCD (\d\.\d\d) s", r"GCD [0-9.]+ s", r"GCD [\d.]+ s", r"GCD [0-9]+\.[0-9] s", r"[.0-9]+"):
@@ -182,7 +187,7 @@ def self_test():
         problem = malformed(entry)
         assert problem is None, f"{path}: {problem}"
     print("self-test ok: present, absent and each judged; no situation stays open; a build without the prediction or a "
-          "prediction changed after it is unbound; sessions combine; a decimal read with a dot only is refused; the repository's "
+          "prediction changed after it is unbound; sessions combine; the start line is a situation; a decimal read with a dot only is refused; the repository's "
           "predictions are well formed")
     return 0
 
