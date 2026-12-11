@@ -97,6 +97,19 @@ Gelten in jeder Stufe. Eine Aussage, die eine davon verletzt, ist unbelegt.
 - Fremde Rotationen (in den Jobordnern ohne Jobkürzel vor dem Dateinamen, `layout.is_third_party`) bearbeite ich nicht direkt, sobald daraus ein Folgedefekt mit eigener Richtungsentscheidung entsteht.
 - Zentrale Änderungen bleiben erlaubt; ihre Wirkung auf fremde Rotationen nenne ich als Betroffenenkreis.
 
+**Kommentare**
+- Ein Kommentar sagt, was der Code bewirken soll und warum: Spielmechanik, Messwert, Bedingung, Preis (seine Vorgabe,
+  11.12.2026: „die codekommentare sind zum verständnis des codes da, was er bewirken soll, nicht für persönliche
+  anmerkungen“). Nie, wer etwas wollte, sagte, fragte, vorschlug oder entschied, kein Zitat aus dem Gespräch, keine
+  Sitzung oder kein Mitschnitt als seiner („his log of …“), keine eigenen Arbeitsschritte oder Fehler. Herkunft steht in
+  Konzept und Archiv; ein Verweis dorthin (Konzept, A-Nummer) bleibt, ebenso eine datierte Spur als Beleg ohne Person.
+  Gilt für jeden Code: C#, Prüfskripte samt Docstrings, Hooks, Workflows.
+- Ein Messwert steht als Sache mit seinem Umfang („gemessen in 19 Läufen: 28 % …“), eine Voreinstellung mit ihrem Grund
+  im Kampf, nicht mit dem Namen dessen, der sie wollte.
+- `check_code_comments.py` sperrt in der CI die Muster solcher Zuschreibungen in jedem Kommentar und Docstring unter
+  `RotationSolver*/`, `.github/` und `.githooks/` (Selbsttest beider Seiten); eine Zuschreibung ohne Schlüsselwort erkennt
+  kein Muster, die prüfe ich beim Schreiben.
+
 **Option und Beobachtbarkeit**
 - Eine Verbesserung, deren Nutzen ich nicht belegen kann, kommt hinter eine Option. Belegte Defektbehebungen nicht.
 - Voreinstellung einer Option ist der Wert, der im Spielgeschehen sinnvoller ist, nicht das bisherige Verhalten (seine Vorgabe, 29.09.2026): Neue Regeln werden getestet. Ausnahme nur mit Grund aus dem Kampf, etwa eine dokumentierte Entscheidung von ihm; „noch nicht entschieden" ist keiner.

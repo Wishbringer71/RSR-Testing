@@ -1,0 +1,261 @@
+#!/usr/bin/env python3
+"""Guard against personal remarks in code comments.
+
+A comment says what the code is meant to do and why: the game mechanic, the measured value, the condition, the price
+(.claude/rules/code.md, "Kommentare"; concept 24, "Kommentare: Wirkung statt Zuschreibung"). Who wanted, said, asked,
+proposed or decided something, a quote from the conversation, or a session or recording of the player cited with its
+date explains no code: a default justified by the person who set it does not say why the value plays better, and the
+note ages with every new instruction. Where a reason came from belongs in the concept and the archive; a reference
+there (a concept, an A number) stays.
+
+Scanned: every comment in the C# files under RotationSolver*/ (generated files included; their text comes from the
+generator, whose own comments and docstrings are scanned with the scripts), and every comment and docstring of the
+scripts and hooks under .github/ and .githooks/. Upstream's comments carry none of these patterns (0 hits on
+upstream/main, 11.12.2026), so any hit is a fork line.
+
+Limit: an attribution without a key word ("as asked on 12.10.") is found by no pattern.
+
+Usage: check_code_comments.py [--ref <git ref>]  (--ref scans that commit instead of the working tree)
+"""
+
+import ast
+import io
+import re
+import subprocess
+import sys
+import tokenize
+
+PERSONAL = re.compile(r"""
+    \b(?:the\s+owner|owner's|owners)\b
+  | \b(?:his|her)\s+(?:rule|rules|proposal|proposals|note|notes|precept|precepts|words|request|requests|decision|decisions
+        |report|reports|question|questions|answer|instruction|instructions|order|orders|rebuke|rebukes|call|wish|choice
+        |reply|hint|hints|demand|observation|observations|objection|preference|preferences|view|idea|test|tests|testing
+        |remark|remarks|point|plan|concern|complaint|correction|assignment|task|approval|consent|go-ahead|specification
+        |example|examples|follow-up|reading|requirement|requirements|precision|argument|reproach|criterion|own\s+order)\b
+  | \bthe\s+user's\s+(?:instruction|instructions|requirement|requirements|request|rule|rules|report|note|wish|words
+        |decision|proposal|proposals|question|objection|objections|wording|hint|hints|example|examples|idea|ideas
+        |observation|picture|order|orders|answer|rebuke|precision|demand|choice|reply|hybrid)\b
+  | \b(?:the\s+)?user\s+(?:reported|asked|said|wrote|noted|decided|proposed|suggested|requested|wants|wanted
+        |warned|objected|insisted|demanded|confirmed|noticed|observed|pointed)\b
+  | \bhis\s+(?:log|logs|trace|traces|run|runs|upload|uploads|uploaded|recording|recordings|session|sessions|profile
+        |client|evening|evenings|night|account|machine|computer|screen|config|configuration|settings|files|data|pulls
+        |fights|play|playing|game|games)\b
+  | \bhis\s+(?:[\w-]+\s+){0,2}?(?:log|logs|trace|traces|upload|uploads|recording|recordings|results|goal|goals|picture
+        |pictures|screenshot|screenshots|model|text|test\s+case|test\s+cases)\b
+  | \b(?:proposal|precision|request|question|rebuke|objection|instruction|hint|note|rule|decision|example|wish|answer
+        |goal|picture)s?\s+of\s+\d{1,2}\.\s?\d{1,2}\.
+  | \b(?:he|she)\s+(?:asked|asks|said|says|wrote|writes|wants|wanted|noted|notes|decided|decides|reported|reports|chose
+        |played|plays|uploaded|uploads|observed|observes|named|called|rebuked|demanded|prefers|preferred|tests
+        |tested|compiles|compiled|meant|means|proposed|proposes|suggested|suggests|confirmed|agreed|approved
+        |configured|found\s+(?:them|it|this|that)|noticed|spotted|pointed\s+out)\b
+  | \b(?:my|myself)\b
+  | \b(?:of|from)\s+mine\b|\b(?:was|is)\s+mine\b
+  | \b(?-i:I)\s+(?:found|find|wrote|write|built|build|changed|measured|read|missed|chose|decided|had|have|was|did|saw|took|left
+        |set|added|add|removed|fixed|broke|checked|tested|thought|assumed|believe|think|got)\b
+  | [„“]
+  | (?-i:"[a-zäöü][^"\n]*\b(?:der|die|das|und|nicht|ist|ich|wenn|bei|mit|auch|soll|muss|wird|sind|zu|im|auf|ein|eine
+        |dass|oder|kein|nur|immer|noch|schon|dann|alle|nach)\b[^"\n]*")
+  | \b(?:Vorgabe|Vorgaben|Rüge|Präzisierung|Hinweis|seine|seiner|seinen|seinem|sein\s+Vorschlag)\b
+""", re.X | re.I)
+
+# A concept or section title quoted in straight quotes starts with a capital and may hold German words
+# ("Ein Tankbuster ist der Cast samt seiner Treffer"); it is a reference, not a remark, and is blanked before the
+# patterns are asked.
+TITLE = re.compile(r'"[A-ZÄÖÜ][^"\n]*"')
+DOCSTRING_QUOTES = re.compile(r'"""|\'\'\'')
+
+# Strings first, so that a // or /* inside one does not hide what follows; then comments. Newlines are kept.
+CS_TOKENS = re.compile(r'@"(?:[^"]|"")*"|\$@"(?:[^"]|"")*"|\$?"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])\''
+                       r'|//[^\n]*|/\*.*?\*/', re.DOTALL)
+
+
+def cs_comments(text):
+    """Yields (line, comment text) for every comment line of a C# file."""
+    for m in CS_TOKENS.finditer(text):
+        token = m.group(0)
+        if not token.startswith('/'):
+            continue
+        first = text.count('\n', 0, m.start()) + 1
+        for offset, line in enumerate(token.split('\n')):
+            yield first + offset, line
+
+
+def py_comments(text):
+    """Yields (line, text) for every comment and every docstring line of a Python file."""
+    try:
+        for tok in tokenize.generate_tokens(io.StringIO(text).readline):
+            if tok.type == tokenize.COMMENT:
+                yield tok.start[0], tok.string
+    except (tokenize.TokenError, SyntaxError):
+        pass
+    try:
+        tree = ast.parse(text)
+    except SyntaxError:
+        return
+    for node in ast.walk(tree):
+        if (isinstance(node, ast.Expr) and isinstance(node.value, ast.Constant)
+                and isinstance(node.value.value, str)):
+            lines = text.split('\n')[node.lineno - 1:node.end_lineno]
+            for offset, line in enumerate(lines):
+                yield node.lineno + offset, line
+
+
+def hash_comments(text):
+    """Yields (line, text) for every full-line # comment of a shell script or workflow."""
+    for number, line in enumerate(text.split('\n'), start=1):
+        stripped = line.lstrip()
+        if stripped.startswith('#') and not stripped.startswith('#!'):
+            yield number, stripped
+
+
+def kind(path, text):
+    """Which comment reader a file takes, or None when it is not scanned."""
+    if path.startswith('RotationSolver') and path.endswith('.cs'):
+        return cs_comments
+    if not path.startswith(('.github/', '.githooks/')):
+        return None
+    if path.endswith('.py'):
+        return py_comments
+    if path.endswith(('.sh', '.yaml', '.yml')):
+        return hash_comments
+    if path.startswith('.githooks/'):
+        head = text.split('\n', 1)[0]
+        return py_comments if 'python' in head else hash_comments
+    return None
+
+
+def check(path, text):
+    """Returns (line, comment) for every comment line with a personal remark."""
+    reader = kind(path, text)
+    if reader is None:
+        return []
+    found = []
+    for number, line in reader(text):
+        # The delimiters of a docstring go first: the three quotes in front of a capital would otherwise read as the
+        # start of a quoted title, and a one-line docstring would be blanked whole.
+        if PERSONAL.search(TITLE.sub('""', DOCSTRING_QUOTES.sub('   ', line))):
+            found.append((number, line.strip()))
+    return sorted(set(found))
+
+
+def self_test():
+    """Constructed cases on both sides, because a silent pass is otherwise indistinguishable from a clean tree."""
+    personal = [
+        "// On by default - the owner's rule for defaults (29.09.2026).",
+        "// The regression the user warned about: no widening may lower the burst.",
+        "// books nothing - the user's objection: the others cannot cast earlier",
+        "// that was an addition of mine rather than the rule",
+        "/// It was mine rather than his, and in play it did nothing",
+        "// 28 % blocked in his 19 Crucible logs of 11.11.-05.12.2026",
+        "// the steps come evenly (proposal of 06.11.2026 as spacing)",
+        '// The owner\'s note, 25.10.2026: the pull ends early.',
+        '/// his decision A451',
+        '// measured in his log of 30.11.2026',
+        '// his logs of 04 and 05.11.2026 - 18 pairs',
+        '// his trace of 23.11.2026',
+        '// He asked on 02.11.2026 for the tank first.',
+        '// his proposal of 27.10.2026, as the loop left it',
+        '// his own order of who is healed first',
+        '// The rule (16.10.2026): "bei der dot-verteilung …" - see below',
+        '// „bei der dot-verteilung“',
+        '// seine Vorgabe vom 03.11.2026',
+        '// I found the second Holy in the code.',
+        '// my reading of the sheet',
+        "// The user's instruction is the text: those modes wait for healers.",
+        '// The user reported Benediction going out on a raised player.',
+        '// his examples: the Alexander raids',
+        '/* first line\n   the owner\'s request of 02.11.2026 */',
+    ]
+    for comment in personal:
+        if not check('RotationSolver/X.cs', 'int x;\n' + comment + '\nint y;'):
+            raise AssertionError('a personal remark went unnoticed: %r' % comment)
+
+    neutral = [
+        "// Heals the tank when his maximum HP is below the hit; he keeps the aggro.",
+        "// The user's own setting wins over the default.",
+        '// Concept 13, "Stufe 7" (A1050): layers per game version.',
+        '// Concept 24, "Ein Ergebnis gilt, bis sich seine Grundlage ändert" (A739).',
+        '// Status durations from xivapi v2, read 05.11.2026.',
+        '// Measured in 19 runs: 28 % of the pulls end before the second tick.',
+        '// On by default: a refresh that loses no tick plays better than one that waits.',
+        '// The player sees the setting text in the window.',
+        '// The member accepts the raise when he chooses; the tank waits for his area attack.',
+    ]
+    for comment in neutral:
+        hit = check('RotationSolver/X.cs', comment)
+        if hit:
+            raise AssertionError('a neutral comment was reported: %r' % (hit,))
+
+    # Code and strings are not comments; a // inside a string opens none.
+    code = 'var s = "the owner\'s rule"; var u = "https://x"; int z; // the heal lands first\nvar t = "„x“";'
+    if check('RotationSolver/X.cs', code):
+        raise AssertionError('a string literal was read as a comment: %r' % (check('RotationSolver/X.cs', code),))
+    if check('RotationSolver/X.cs', 'int a;\n\n// his trace of 23.11.2026') != [(3, '// his trace of 23.11.2026')]:
+        raise AssertionError('the line number of a finding is wrong')
+
+    # Python: comments and docstrings are read, string data is not.
+    script = ('"""Model of the heal.\n\nThe owner\'s rule (25.10.2026) is quoted here."""\n'
+              'SAMPLE = "seine Vorgabe vom 03.11.2026"\n'
+              'def f():\n    """his proposal of 06.11.2026"""\n    return 1  # his log of 26.10.2026\n'
+              'def g():\n    """The highest of the owner\'s levels."""\n'
+              'def h():\n    """Reads the "Gelernte Tabellen über Spielversionen" section."""\n'
+              'def k():\n    """Model "Heal" by the owner\'s rule."""\n')
+    lines = [n for n, _ in check('.github/scripts/audit/x.py', script)]
+    if lines != [3, 6, 7, 9, 13]:
+        raise AssertionError('Python comments and docstrings were not read exactly: %s' % lines)
+    if check('.github/workflows/build.yaml', 'steps:\n  # his session of 06.12.2026\n') != [(2, '# his session of 06.12.2026')]:
+        raise AssertionError('a workflow comment went unnoticed')
+    if not check('.githooks/pre-push', '#!/bin/sh\n# the owner\'s rule\nexit 0\n'):
+        raise AssertionError('a hook comment went unnoticed')
+    if check('docs/rotation-flow/24-code-structure-and-cost.md', '// the owner\'s rule'):
+        raise AssertionError('a file outside the code was scanned')
+
+    print('self-test ok: %d personal remarks are caught (owner, his rule/note/log/trace, he asked, I, my, German quotes\n'
+          '  and words, inside a block comment); %d neutral comments, string literals and Python data are not;\n'
+          '  Python docstrings, workflow and hook comments are read' % (len(personal), len(neutral)))
+
+
+def files_of(ref):
+    """(path, text) for every scanned file in the working tree or in a commit."""
+    command = ['git', 'ls-tree', '-r', '--name-only', ref] if ref else ['git', 'ls-files']
+    paths = subprocess.run(command, capture_output=True, text=True, check=True).stdout.split('\n')
+    for path in paths:
+        if not path.startswith(('RotationSolver', '.github/', '.githooks/')):
+            continue
+        if ref:
+            text = subprocess.run(['git', 'show', '%s:%s' % (ref, path)], capture_output=True, check=True).stdout
+            text = text.decode('utf-8-sig', errors='replace')
+        else:
+            try:
+                with open(path, encoding='utf-8-sig') as handle:
+                    text = handle.read()
+            except (OSError, UnicodeDecodeError):
+                continue
+        yield path, text
+
+
+def main():
+    self_test()
+    ref = None
+    if '--ref' in sys.argv:
+        ref = sys.argv[sys.argv.index('--ref') + 1]
+    found = []
+    scanned = 0
+    for path, text in files_of(ref):
+        if kind(path, text) is None:
+            continue
+        scanned += 1
+        for number, line in check(path, text):
+            found.append('%s:%d: %s' % (path, number, line))
+    if found:
+        print('personal remarks in code comments - a comment says what the code does and why '
+              '(.claude/rules/code.md, "Kommentare"):')
+        print('\n'.join(found))
+        print('%d lines in %d of %d files' % (len(found), len({f.split(':')[0] for f in found}), scanned))
+        return 1
+    print('no personal remark in the comments of %d files' % scanned)
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

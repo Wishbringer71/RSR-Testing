@@ -472,6 +472,39 @@ eigene Vorhersage („save-retry-ends“, A1034): Auf jeden Neuversuch folgt „
 - *Keine Prüfung in der CI:* Ein zweiter Build mit allen Regeln kostete jeden Lauf rund 40 s für Befunde ohne Wirkung im
   Kampf; die Zahlen hier sind datiert und werden beim nächsten Audit neu erhoben.
 
+### Kommentare: Wirkung statt Zuschreibung
+
+- *Seine Vorgabe (11.12.2026):* „die codekommentare sind zum verständnis des codes da, was er bewirken soll, nicht für
+  persönliche anmerkungen“. Regel: `.claude/rules/code.md`, „Kommentare“.
+- *Befund (11.12.2026, A1051, Commit vor der Behebung):* 489 Kommentarzeilen in 179 von 707 geprüften Dateien trugen
+  Zuschreibungen – „the owner's rule (29.09.2026)“ an jeder Voreinstellung, seine Notizen, Fragen und Vorschläge mit
+  Datum, deutsche Zitate aus dem Gespräch, „his ACT log of …“ an Messwerten, „my“ und „I found“ für eigene Arbeitsschritte;
+  im C#-Code wie in Prüfskripten, Modellen, Hooks und Workflows. Upstreams Kommentare tragen keine (dieselben Muster,
+  0 Treffer in 358 Dateien). Gelesen als persönlich: jede Zuschreibung an ihn oder mich, Zitate aus dem Gespräch, seine
+  Sitzungen und Mitschnitte als seine („his log“). Nicht persönlich und deshalb stehen gelassen: Verweise auf Konzept und
+  Archiv (sie führen zur Begründung), das Datum, an dem eine Spieldatenquelle gelesen wurde (es sagt, welcher Stand eine
+  Zahl trägt), eine datierte Spur als Beleg ohne Person („trace of 18.10.2026, A327“ – Geschichte des Gegenstands, keine
+  Anmerkung über jemanden), „he“, „his“ für den Spieler im Spielgeschehen („his maximum HP“) und „the user“ für den
+  Nutzer des Plugins oder des Hooks, wo der Code mit dessen Eingabe arbeitet („the user's last message“).
+- *Wogegen die Prüfung schützt, für wen:* Wer den Code liest – er, Autoren abgeleiteter Rotationen, Upstream bei einer
+  Übernahme – sucht im Kommentar, was die Stelle bewirkt. Eine Zuschreibung ersetzt diese Erklärung („on by default: the
+  owner's rule“ sagt nicht, warum der Wert im Kampf besser ist) und veraltet mit jeder neuen Angabe von ihm. Im Kampf
+  ändert sie nichts; der Schaden liegt in der Pflege: Eine Stelle, deren Grund nur eine Person nennt, ist beim nächsten
+  Umbau nicht prüfbar.
+- *Prüfmittel:* `check_code_comments.py` in der CI: die Muster der Zuschreibung (der Eigentümer; seine Regel, Notiz,
+  Frage, sein Vorschlag, Wunsch, Entscheid; seine Mitschnitte, Läufe, Sitzungen, Ergebnisse, Bilder; eine Angabe mit
+  Datum wie „proposal of 06.11.2026“; „he asked“, „the user warned“ und Verwandte; „my“, „of mine“, „I found“; deutsche
+  Anführungszeichen und Wörter wie „Vorgabe“) in jedem Kommentar des C#-Codes unter `RotationSolver*/` (erzeugte Dateien
+  eingeschlossen, die Vorlage im Generator), in Kommentaren und Docstrings der Python-Skripte unter `.github/` und
+  `.githooks/` und in den Kommentaren der Shell-Skripte und Workflows. Ein Titel in geraden Anführungszeichen mit großem
+  Anfangsbuchstaben gilt als Verweis und wird vor den Mustern ausgeblendet; die Anführungszeichen eines Docstrings werden
+  vorher entfernt, sonst blendete die Ausblendung jeden einzeiligen Docstring aus (gefunden an „The highest of the
+  owner's levels“). Selbsttest beider Seiten: jede Zuschreibung wird gefunden, auch in einem einzeiligen Docstring;
+  „his maximum HP“, „the user's own setting“, ein Konzeptverweis mit deutschem Titel, ein Lesedatum einer Quelle, ein
+  Zeichenkettenliteral und Python-Daten nicht. *Grenze:* Eine Zuschreibung ohne Schlüsselwort („as asked on 12.10.“,
+  „the reason is the user's“) findet kein Muster; ich habe den Baum dafür zusätzlich mit weiteren Wörtern durchsucht
+  (user, owner, request, proposal, reported, datierte Angaben). Aufwand: ein Skript ohne Build, unter einer Sekunde.
+
 ### Spieldaten lesen: gemeinsame Bibliothek oder direkt
 
 *Sein Hinweis (17.11.2026):* „entweder passt der rsr entwickler sein plugin an den gamepatch bei größeren umbauten im

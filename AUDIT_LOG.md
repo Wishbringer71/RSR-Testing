@@ -31022,6 +31022,52 @@ verhindert den zweiten.
 - *Prüfgrad:* statisch am Code, Compile, Prüfskript mit Selbsttest, Testprogramm mit Mutanten; im Spiel nicht
   beobachtet. Keine Prüfrunde gesehen.
 
+### A1051 · Kommentare ohne persönliche Anmerkungen (11.12.2026)
+- *Anlass:* Seine Rüge (11.12.2026): „was haben persönliche anmerkungen in den codekommentaren zu suchen? die
+  codekommentare sind zum verständnis des codes da, was er bewirken soll, nicht für persönliche anmerkungen“. Geprüft
+  vor der Zustimmung: Er hat recht. Die Kommentare des Forks trugen Zuschreibungen, Upstreams keine.
+- *Befund:* Am Stand vor der Behebung (HEAD 489 Zeilen in 179 von 707 geprüften Dateien, mit den endgültigen Mustern):
+  „On by default - the owner's rule (29.09.2026)“ an Voreinstellungen, „his note/question/proposal of …“, deutsche Zitate
+  aus dem Gespräch, „his ACT log of …“ an Messwerten, „my“, „I found“, „an addition of mine“ für eigene Arbeitsschritte;
+  im C#-Code unter `RotationSolver/` wie in Prüfskripten, Modellen, Hooks und Workflows. Upstream: 0 in 358 Dateien.
+  Eigener Fehler: Ich habe diese Kommentare über Monate selbst so geschrieben; Herkunft gehörte ins Archiv, in den
+  Kommentar gehörte der Grund im Kampf.
+- *Lesart:* Persönlich ist jede Zuschreibung an ihn oder mich, ein Zitat aus dem Gespräch, eine Sitzung oder ein
+  Mitschnitt als seiner. Stehen geblieben: Verweise auf Konzept und Archiv, Lesedaten von Spieldatenquellen, datierte
+  Spuren als Beleg ohne Person („trace of 18.10.2026, A327“), „he/his“ für den Spieler im Spielgeschehen, „the user“ für
+  den Nutzer, wo der Code mit dessen Eingabe arbeitet (`stop_check.py` liest seine letzte Nachricht).
+- *Umsetzung:* Jede Fundstelle umgeschrieben auf das, was der Code bewirkt und warum: Voreinstellungen mit ihrem Grund im
+  Kampf (aus Optionstext und vorhandenem Kommentar, kein erfundener Grund), Messwerte mit Umfang statt Person und Datum,
+  Zitate als englische Umschreibung ihres Inhalts, ein Verweis auf die A-Nummer, wo der Kommentar Herkunft brauchte. Im
+  Beschwörer-Modell heißt die Regel aus Konzept 12 („Seine Vorgabe“, Punkte 1 bis 6) jetzt „the phase rule“. Optionstexte
+  und Tooltips (Zeichenketten im C#-Code) geprüft: keine Zuschreibung. Regel: `code.md`, „Kommentare“, mit Verweis in
+  `pruefmittel.md`; Konzept 24, „Kommentare: Wirkung statt Zuschreibung“. Beim Umschreiben sichtbar geworden: Der
+  Kommentar über `LuxSolarisDecision` in `SMN_Reborn.cs` nannte Konzept 08 „Wann Lux Solaris zuendet“ über zwei Zeilen
+  umgebrochen, darum fand `check_concept_refs.py` ihn nie; der Titel lautet „Wann Lux Solaris zündet“, berichtigt.
+- *Prüfmittel:* `check_code_comments.py`, CI-Schritt „Check code comments carry no personal remarks“: Kommentare des
+  C#-Codes (Zeichenketten ausgenommen), Kommentare und Docstrings der Python-Skripte unter `.github/` und `.githooks/`,
+  Kommentare der Shell-Skripte und Workflows. Selbsttest beider Seiten (24 Zuschreibungen gefunden, 9 neutrale Fälle,
+  Zeichenketten und Python-Daten nicht). Am Stand vor der Behebung schlägt es an (489 Zeilen), am behobenen nicht, an
+  Upstream nicht. Eigener Fehler im ersten Entwurf: Die Ausblendung von Titeln in geraden Anführungszeichen nahm die
+  drei Anführungszeichen eines Docstrings für einen Titel und blendete jeden einzeiligen Docstring mit großem
+  Anfangsbuchstaben aus („The highest of the owner's levels“ blieb unentdeckt); behoben, Regressionsfall im Selbsttest.
+  Die Handsuche nach weiteren Wörtern (user, owner, request, proposal, reported, „his ACT log“, datierte Angaben) fand
+  Lücken der Muster („the user warned“, „the user's objection“, „of mine“, „his ACT logs“, „his results/goal/picture“,
+  „proposal of 06.11.2026“); die Muster sind darum erweitert, jede Klasse mit einem Fall im Selbsttest. *Grenze:* Eine
+  Zuschreibung ohne Schlüsselwort („the reason is the user's“) findet kein Muster. Zweiter eigener Fehler: Solange das
+  Skript nicht im Index stand, prüfte es sich selbst nicht (`git ls-files`); im Index meldete es einen eigenen Kommentar
+  mit einem über zwei Zeilen umgebrochenen Beispieltitel, umgeschrieben.
+- *Umfang:* erfasst 489 von 489 Musterzeilen in 179 Dateien; dazu die Handsuche über alle 707 Dateien und alle
+  Zeichenketten des C#-Codes. Bewusst stehen gelassen: 249 datierte Kommentarzeilen ohne Person (Lesedaten, Spuren mit
+  A-Nummer, Versionen).
+- *Prüfgrad:* statisch, Prüfskript mit Selbsttest, Compile (`cloud_build.sh`, 0 Fehler), alle CI-Prüfungen lokal
+  (`run_ci_checks.py`). Verhalten im Kampf unverändert: Geändert sind nur Kommentare, Docstrings und der Text der
+  Abweisung in `concept_first.py`. Keine Prüfrunde gesehen.
+- *Am Auftragsende:* Upstream unverändert (`check_sync_state.py`, 11.12.2026). `check_source_updates.py`: eine bewegt,
+  ohne Nutzen und eingetragen – xivintheshell cfaa25dc0 → 0d2ae2ef9 (der Simulator zeigt Soulsow auf dem Knopf von
+  Harvest Moon, solange Soulsow fehlt; nur seine Oberfläche, RSR führt beide Aktionen getrennt, `RPR_Reborn`);
+  XelsCombatAI weiter nicht erreichbar.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
