@@ -53,7 +53,7 @@ STALE_AFTER = 20.0
 # is a parameter and the output shows several values. BURST_WINDOW is the 20s at the top of each
 # cycle, the one every job aligns to.
 BURST_WINDOW = 20.0
-# The order the user's rule works through, by position in the four-demi cycle: Solar first (it sits
+# The order the phase rule of concept 12 (points 1 to 6) works through, by position in the four-demi cycle: Solar first (it sits
 # on positions 0 and 2), then Bahamut, then Phoenix. A charge moves on only when somebody else has
 # taken the phase it was aiming at.
 PHASE_AIM = ((0, 2), (1,), (3,))
@@ -72,7 +72,7 @@ KIND_PERIOD = {'solar': 2 * DEMI_EVERY, 'bahamut': 4 * DEMI_EVERY, 'phoenix': 4 
 # target). Seconds with a buff are a surrogate: the buff raises damage by 5%, so what it is worth
 # depends on how much damage the second carries. Solar is worth 2.46 times a primal second, which is
 # why "cover as many seconds as possible" and "put the buff where it pays" are different questions -
-# and the user's rule answers the second one.
+# and the phase rule answers the second one.
 PHASE_POTENCY = {
     0: 1217.0,   # Solar Bahamut
     1: 950.0,    # Bahamut
@@ -101,8 +101,8 @@ def primal_block(t, offset):
 
 
 # The block a charge falls back into once every burst phase is held. SMN_Reborn takes Titan, and
-# Ifrit only where the player already stands at the target (concept 12, the owner's decision on the
-# Crimson Cyclone approach). The model cannot see position, so it takes Titan.
+# Ifrit only where the player already stands at the target (concept 12, the Crimson Cyclone approach
+# is a position risk, A499). The model cannot see position, so it takes Titan.
 FALLBACK_BLOCK = 'titan'
 # The block the rejected variants aimed at: simply the strongest.
 STRONGEST_BLOCK = max(PRIMAL_POTENCY, key=PRIMAL_POTENCY.get)
@@ -143,7 +143,7 @@ def demi_index(t, offset):
     """Which demi is standing for this Summoner right now, or None between them.
 
     0 Solar, 1 Bahamut, 2 Solar, 3 Phoenix, then repeating - the order the concept records. The
-    user's rule aims at these by position, so it needs the index and not merely "a demi stands".
+    phase rule aims at these by position, so it needs the index and not merely "a demi stands".
     """
     local = t - offset
     if local < 0:
@@ -161,7 +161,7 @@ def in_window(t, offset, mode):
     mode 'anytime' - whenever a target is up, i.e. the demi tie is dropped entirely (V4)
     mode 'informed' - any demi, plus outside one when no other known Summoner can cover the gap (V5)
     mode 'simple'  - any demi, plus outside one whenever the buff has fully expired (V7). No books
-                     about anyone else at all - the user's objection: the others cannot cast before
+                     about anyone else at all - the argument for it: the others cannot cast before
                      their own recast is up anyway, so what is there to defer to?
     """
     if mode == 'anytime':
@@ -267,12 +267,12 @@ def simulate(n, mode, drift, fight=None, window=None, dropout=None, burst_share=
     per = list(modes) if modes else [mode] * n
     offsets = [0.0] * n if n == 1 or drift == 0 else [drift * i / (n - 1) for i in range(n)]
     ready = list(ready0) if ready0 else [0.0] * n   # earliest time each Summoner may cast again
-    # The user's rule, per Summoner: which burst phase he is currently aiming at. 0 Solar, 1 the
+    # The phase rule, per Summoner: which burst phase he is currently aiming at. 0 Solar, 1 the
     # next demi, 2 the one after, 3 means all three were taken and the charge goes into a primal
     # phase instead. It only ever moves forward when somebody else got there first.
     phase_target = [0] * n
     buff_until = -1.0          # when the running buff expires
-    buff_owner = None          # who cast the running buff - the user's rule needs "somebody else"
+    buff_owner = None          # who cast the running buff - the phase rule needs "somebody else"
     covered = 0.0
     # Which instance of a demi phase a Summoner has already conceded, so the aim advances once per
     # phase and not once per time step.
@@ -318,7 +318,7 @@ def simulate(n, mode, drift, fight=None, window=None, dropout=None, burst_share=
             # buff time out of the party's burst - a regression the combined figure would hide.
             if by_potency:
                 # Weight every instant by the damage actually being produced in it, so the figure
-                # answers "how much of my damage was buffed" instead of "how many seconds carried a
+                # answers "how much of the own damage was buffed" instead of "how many seconds carried a
                 # buff". The two differ by a factor of 2.46 between a Solar second and a primal one.
                 w = own_potency(t, offsets[mine or 0])
             elif burst_only:
@@ -350,15 +350,15 @@ def simulate(n, mode, drift, fight=None, window=None, dropout=None, burst_share=
             if buff_until <= t or buff_owner is None or buff_owner == i:
                 continue
             # Book what the foreign cast actually says about the future, which follows from the two
-            # periods and not from where I happened to be standing. Searing Light returns after
+            # periods and not from where this Summoner happened to be standing. Searing Light returns after
             # 120s and a demi window comes every 60s, so a caster always comes back to windows of
-            # the same *parity*: a cast seen in one of my even windows (both Solar) means he will
+            # the same *parity*: a cast seen in one of the own even windows (both Solar) means he will
             # keep taking Solar; one seen in an odd window (Bahamut, Phoenix) means he alternates
             # between those two, so both are spoken for.
             #
-            # And a cast that falls *between* my windows books nothing at all. He is not competing
-            # for any phase of mine - he is casting in his own, which has drifted away from mine.
-            # Booking it as "the phase I was in is taken" is what made the rule give up phases
+            # And a cast that falls *between* the own windows books nothing at all. He is not competing
+            # for any phase of this Summoner - he is casting in his own, which has drifted away from this one's.
+            # Booking it as "the phase this Summoner was in is taken" is what made the rule give up phases
             # nobody held, and it cost the most exactly where today's narrow rule is already
             # optimal: at full drift every Summoner sits in his own Solar and they do not collide.
             local_b = t - offsets[i]
@@ -368,7 +368,7 @@ def simulate(n, mode, drift, fight=None, window=None, dropout=None, burst_share=
                 for kind in kinds:
                     prev = taken[i].get(kind)
                     # A phase counts as held only when the *same* Summoner takes it again after his
-                    # own recast - the user's wording: assume you are first, and only once he really
+                    # own recast - the rule's point 1: assume you are first, and only once he really
                     # comes back to it conclude that he owns it. Booking on a single occasion gave
                     # up phases that were never contested.
                     if prev and prev[0] == buff_owner \
@@ -404,7 +404,7 @@ def simulate(n, mode, drift, fight=None, window=None, dropout=None, burst_share=
                 allowed = False
                 mine_mode = per[i]
                 if mine_mode == 'hybrid':
-                    # The user's hybrid: books decide which phase is worth aiming at, and when no
+                    # The hybrid: books decide which phase is worth aiming at, and when no
                     # phase of one's own is coming up in time, the charge fills the gap instead of
                     # waiting. Neither half wins everywhere - the books win a synchronised pull
                     # among strangers, gap-filling wins when everyone runs the same rule, and the
@@ -419,8 +419,8 @@ def simulate(n, mode, drift, fight=None, window=None, dropout=None, burst_share=
                                   if not (taken[i].get(k) is not None
                                           and taken[i][k][2] >= 2
                                           and t - taken[i][k][1] <= KIND_PERIOD[k] + STALE_AFTER)]
-                    # Always aim at the strongest phase still free - the assumption is "I cast
-                    # first", and it is given up only when somebody actually gets there first. An
+                    # Always aim at the strongest phase still free - the assumption is "this Summoner
+                    # casts first", and it is given up only when somebody actually gets there first. An
                     # earlier version ranked by how many others had been seen casting and stepped
                     # aside before even trying; that hands the phase away on a guess, and a
                     # Summoner who would have won it ends up in a weaker one for the whole fight.
@@ -453,7 +453,7 @@ def simulate(n, mode, drift, fight=None, window=None, dropout=None, burst_share=
                             #
                             # It does *not* fill a gap outside a burst phase in the meantime. An
                             # earlier version did, whenever the charge would be back in time for
-                            # every phase still free, and that was an addition of mine rather than
+                            # every phase still free, and that was an addition to the model rather than
                             # the rule being modelled: the rule steps outside a burst phase only
                             # when all of them are held (its point 6). An intermediate block carries
                             # 632 potency per GCD at best against 947 to 1217 in a burst phase, so
@@ -467,7 +467,7 @@ def simulate(n, mode, drift, fight=None, window=None, dropout=None, burst_share=
                             if idx is None:
                                 allowed = primal_block(t, offsets[i]) == FALLBACK_BLOCK
                 elif mine_mode == 'booked':
-                    # The user's rule with books. Rather than only stepping forward, pick the
+                    # The phase rule with books. Rather than only stepping forward, pick the
                     # strongest phase position nobody else is holding - and a holder is somebody
                     # seen casting there within his own recast plus a grace. Two Solar positions,
                     # then Bahamut, then Phoenix, by what a second of each is worth. This is what
@@ -487,7 +487,7 @@ def simulate(n, mode, drift, fight=None, window=None, dropout=None, burst_share=
                     elif idx is None and not free and buff_until <= t:
                         allowed = primal_block(t, offsets[i]) == STRONGEST_BLOCK
                 elif mine_mode == 'phased':
-                    # The user's rule. Aim at one burst phase at a time, and only move on when
+                    # The phase rule. Aim at one burst phase at a time, and only move on when
                     # somebody else got there first - a second cast onto a running buff is the one
                     # thing that is certainly wasted.
                     idx = demi_index(t, offsets[i])
@@ -628,7 +628,7 @@ def self_test():
     # The finding that made two whole variants unnecessary, kept as a test so it cannot quietly stop
     # being true: keeping books on the other Summoners buys nothing. V7 asks only whether the buff
     # has expired and whether its own recast is up; V5 additionally tracks when every other observed
-    # Summoner could return. They come out equal everywhere, and the reason is the user's: nobody can
+    # Summoner could return. They come out equal everywhere, and the reason is simple: nobody can
     # cast before their own recast is up, so there is nothing to defer to - and the existing guard
     # already prevents the waste that deferring was meant to avoid.
     for n in range(1, 9):
@@ -661,7 +661,7 @@ def self_test():
         raise AssertionError('a single Summoner casting in Solar must cover his own burst window, '
                              'got %.3f' % lone_burst)
 
-    # The regression the user warned about: no widening may lower burst coverage. Total coverage
+    # The regression to guard against: no widening may lower burst coverage. Total coverage
     # going up while the burst goes down would mean buff time was moved out of the party's burst,
     # and the combined figure would hide it.
     #
@@ -705,7 +705,7 @@ def self_test():
         if v6 < v5 - TOL:
             raise AssertionError('adaptive fell below informed under dropout at n=%d' % n)
 
-    # The user's rule has to reach a phase it aims at. Beaten to Solar, it moves to Bahamut; beaten
+    # The phase rule has to reach a phase it aims at. Beaten to Solar, it moves to Bahamut; beaten
     # there, to Phoenix; beaten there too, to the strongest primal block. If the concession step
     # ever stops working the rule collapses into today's behaviour without anything failing - the
     # first version did exactly that, because conceding was attempted only while the guard was open
@@ -826,8 +826,8 @@ def self_test():
     for mode in ('plugin', 'plugin_narrow'):
         if abs(simulate(1, mode, 0) - simulate(1, 'solar', 0)) > TOL:
             raise AssertionError('a lone Summoner on %s must behave like Solar only' % mode)
-    # The narrow rule moves to Bahamut or Phoenix only after somebody else took Solar (the owner's rule,
-    # points 2 to 4). Where nobody does - the other Summoner dead, by hand, or switched off - and the own
+    # The narrow rule moves to Bahamut or Phoenix only after somebody else took Solar (concept 12,
+    # the phase rule's points 2 to 4). Where nobody does - the other Summoner dead, by hand, or switched off - and the own
     # charge comes free during Bahamut, the broad rule spends it there and stays off Solar for the rest of
     # the fight; the narrow one waits for Solar. It has to win that case, or it buys nothing.
     late = [65.0, 0.0]

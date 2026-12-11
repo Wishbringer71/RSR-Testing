@@ -5,14 +5,14 @@ Three of them now, and each is one word away from deciding on a figure again: th
 heal and the bound on the Sanctus hold in WHM_Reborn, and whether an incoming area cast is worth its
 mitigation cooldown in DataCenter.
 
-The user reported Benediction going out on a player the moment he was raised. A resurrected player
+Benediction went out on a player the moment he was raised. A resurrected player
 holds a few percent, carries no aggro and is taking no damage, so a health threshold reads him as
 the most urgent member in the party while nothing is happening to him - and the once-per-90s full
 heal is gone when the tank next needs it.
 
-His requirement is about danger rather than about raising: the emergency heal is right when danger
+The condition is danger rather than raising: the emergency heal is right when danger
 is coming, and where there is no aggro, no announced area cast and no damage arriving, a HoT and
-the smaller heals are enough. Since 10.12.2026 sharper (A1040): the last resort only where the smaller heals in
+the smaller heals are enough. Sharper since A1040: the last resort only where the smaller heals in
 the time left would not keep the member alive, by the measured size of the coming hit, after the raise protection
 for a freshly raised member, and the cheaper instant heal first where it covers what is missing (A1045: Tetragrammaton,
 Lustrate, Druochole, Celestial Intersection). The four healers ask that through CustomRotation.ChooseLastResort, which

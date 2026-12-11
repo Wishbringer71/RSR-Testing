@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Action ids for a search in his recordings, taken from the action matrix, never from memory (A940, A949).
+"""Action ids for a search in ACT recordings, taken from the action matrix, never from memory (A940, A949).
 
 Usage:
   python3 .github/scripts/audit/action_ids.py <JOB> [name ...]   ids, hex and identifier of the named actions of a job

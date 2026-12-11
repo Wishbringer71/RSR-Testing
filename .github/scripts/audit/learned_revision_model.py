@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The learned tables across a game version: which rule lowers an old reading, and when may a reading save protection
-(concept 13, "Gelernte Tabellen über Spielversionen", the owner's order of 28.10.2026 and his objection of 29.10.2026:
-"was ist mit der vorgabe, dass das überleben zählt? was ist mit failsafe und hardening?").
+(concept 13, "Gelernte Tabellen über Spielversionen"): survival counts first, so a reading that saves protection needs
+failsafe and hardening.
 
 Not a code scanner - a model calculator. One enemy action whose hit is learned as a share of a member's maximum HP,
 stored as the highest reading. A decision that SAVES protection - "Skip mitigation for small area casts", the tankbuster
@@ -11,7 +11,7 @@ reading that is too high.
 
 Readings carry the game's damage roll: every hit taken is multiplied by rand[95,105] before mitigation (Allagan
 Studies, "How to be a Math Wizard", Shadowbringers edition, damage taken; a community source, not stated for Dawntrail).
-A barrier does not lower a reading: the game's figure carries the part a barrier absorbs (his ACT logs of 26.10.2026:
+A barrier does not lower a reading: the game's figure carries the part a barrier absorbs (measured in ACT logs:
 four hits swallowed whole by a barrier carry their full figure while the member's HP stayed and the barrier fell by it;
 concept 13, A449). A reading the code can tell apart that shows too little is one taken out of level sync - above the
 content's level, or without its item-level limit. ASSUMPTIONS, not from a source, and named where used: the share of
@@ -40,14 +40,14 @@ Rules compared, for the readings after a version change:
 Measured per scenario and rule: the probability that a saving decision skips protection for a hit at or above T, over
 the casts that follow the version change, and the casts until a lowered action saves protection again.
 
-The second part plays his two examples of 29.10.2026 through for a tankbuster that only an invulnerability survives:
-"ein vorher harmloser schlag wird zum tödlichen onehit umgebaut […] erkenntnis erst nach tod, bzw. einschlag" and "ein
-tödlicher onehit, der bislang invul benötigt hat, ist nun ein harmloser 10% aoe. auch erst bekannt nach einschlag", with
-his hint "manchmal ist etwas nach einschlag klar erkennbar". The plan uses the invulnerability where the value says the
+The second part plays two examples through for a tankbuster that only an invulnerability survives: (1) a hit that was
+harmless is rebuilt into a lethal one-shot, known only after the death or the landing; (2) a lethal one-shot that needed
+an invulnerability is now a harmless area hit of 10 %, also known only after the landing. Sometimes a change is clear
+after one landing. The plan uses the invulnerability where the value says the
 hit kills and the invulnerability is back; a hit under Hallowed Ground or Superbolide reads nothing (effect type 7,
 Invulnerable, no amount); otherwise it reads the hit with the roll. Measured per rule: deaths the rule decided (a hit
 that kills while the invulnerability was ready and not taken - one that lands while it recharges is the fight's tank
-swap, not a decision) and invulnerabilities spent on a hit that would not have killed. His example 2 as he wrote it -
+swap, not a decision) and invulnerabilities spent on a hit that would not have killed. Example 2 as stated -
 the hit now reaches the whole party - ends at the first landing that adds it to the area list, under every rule, since
 the tankbuster readers pass over an action on that list (TankbusterTable.IsPartyWide); the model plays the case without
 that intake: a party under four, "Record enemy AoE actions" off, or a hit that stays on the tank.
@@ -216,13 +216,13 @@ SCENARIOS = [
 
 RULES = ["NEW", "NEWC", "NEW2", "TODAY", "CLEAN", "FIRST", "SYM", "ASYM", "PROP", "PROPX"]
 
-LETHAL = 1.0              # a tankbuster at or above the whole maximum HP: only the invulnerability survives it (his example)
+LETHAL = 1.0              # a tankbuster at or above the whole maximum HP: only the invulnerability survives it (example 1)
 INVULN_EVERY = 4          # ASSUMPTION: the invulnerability is back for every fourth cast of the tankbuster (Hallowed
                           # Ground 420 s against a tankbuster about every 100 s)
 
 
 def run_tankbuster(rule, before, after, n_old, rng):
-    """His examples: deaths and needless invulnerabilities over the casts after the version change."""
+    """The two examples: deaths and needless invulnerabilities over the casts after the version change."""
     old, old_clean, old_low, old_high = learn(before, rng, n_old)
     new, new_clean, replaced = 0.0, 0, False
     low, high = float("inf"), 0.0
@@ -350,7 +350,7 @@ def self_test():
     if not clean < today_unsynced:
         raise AssertionError("requiring a clean reading did not remove the skips on readings out of sync")
 
-    # His examples: the first one-shot after a rebuild kills under every rule - nobody knows it before the landing - and
+    # The two examples: the first one-shot after a rebuild kills under every rule - nobody knows it before the landing - and
     # never again; a one-shot made harmless costs fewer invulnerabilities under PROPX than under PROP, none under TODAY.
     one_shot = TANKBUSTER_SCENARIOS[0][1:]
     for rule in TANKBUSTER_RULES:

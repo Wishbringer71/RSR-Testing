@@ -3,8 +3,7 @@
 
 Not a code scanner - a model of the decision, in a closed loop. The downtime heal runs when no other GCD goes and the
 lowest forecast health of the party is under its line ("When the lowest party HP is below"). The plugin set the heal
-target choice but not its need filter, so the choice took anybody not at full health: in the Praetorium (his upload of
-01.11.2026) Regen went on a black mage at 95 % while the tank who opened the heal at 75 % already carried Regen. The
+target choice but not its need filter, so the choice took anybody not at full health: in the Praetorium Regen went on a black mage at 95 % while the tank who opened the heal at 75 % already carried Regen. The
 model plays random downtime moments and counts, per rule, what the heal does.
 
 ASSUMPTIONS, not from a source: a party of 4 or 8; each member's forecast health drawn at random, a third of them full;

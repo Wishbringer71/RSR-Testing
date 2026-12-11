@@ -16,11 +16,11 @@ Checked per run, against the true world state:
   O4  every member the plan pressed still stands at impact (pressed inside its window);
   O5  from the press until the hit, the plan never loses track of a pressed member;
   O8  "everything" (Z4) is planned only while the invulnerability is not available (option, cooldown),
-      never because it was refused: a stun or amnesia blocks every other ability alike (his note);
+      never because it was refused: a stun or amnesia blocks every other ability alike (A267);
   O9  a planned bundle leaves the tank above the invulnerability line at impact - at or below it the tank's
       own emergency rule draws the invulnerability right after the hit, and both are spent (A304);
   O10 no mitigation the plan presses for the cast reaches the server after the snapshot (the end of the cast
-      there) - "alles nach schadenseingang bringt auch nix" (his note, 12.10.2026);
+      there) - a mitigation that lands after the damage does nothing;
   O11 a stun that ends with a press left before the end of the cast and the invulnerability available leaves
       the tank alive: no bundle that cannot be pressed in time is planned instead;
   O12 a tankbuster of several hits (A454): a plan that said "survivable" (a bundle), took the cast as covered by an
@@ -33,7 +33,7 @@ which the client sees half a round trip later; Holmgang's floor counts when the 
 hit of a series takes its own snapshot, the same time after the end of the cast as the hit.
 
 The self-test switches on, one at a time, the defects review rounds found in the built code
-(A263) and the refusal rule his note rejected (A267): each has to be caught by at least one check. A model that cannot find them would not
+(A263) and the refusal rule A267 rejected: each has to be caught by at least one check. A model that cannot find them would not
 have found them before the code either.
 
 Run from the repository root:  python3 .github/scripts/audit/tankbuster_model.py
@@ -347,7 +347,7 @@ def held(w, state, members, act, R, span=0.0):
 
 
 def invul_retry_left(w, t, R):
-    """The rule his note rejected (defect variant only): a refusal of the invulnerability with no retry left
+    """The rule A267 rejected (defect variant only): a refusal of the invulnerability with no retry left
     before the last GCD made Z4."""
     left = max(0.0, w.refused_until.get(HOLMGANG.name, -1) - t)
     return left <= 0 or R - left > GCD
@@ -406,7 +406,7 @@ def run(w, d):
         last_state = state
 
         # O8: "everything" only while the invulnerability is not available (option, cooldown) - never because it
-        # was refused: what refuses it in the game blocks every other ability alike (his note, 12.10.2026)
+        # was refused: what refuses it in the game blocks every other ability alike (A267)
         Rt = w.cast_time - t
         if state == 'Z4' and w.opt_a and w.invul_ready \
                 and ready_by(w, HOLMGANG, t, max(0.0, Rt - GCD)) and not bundle_exists_true(w, t):

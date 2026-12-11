@@ -2,8 +2,8 @@
 """Do the concepts still state the defaults the code actually has?
 
 A concept that says "default off" about a setting the code ships as on is worse than one that says
-nothing: the next pass reads it, recommends switching the setting on, and the owner has had it on
-all along. That has happened here (`StretchHolyStun`, see AUDIT_LOG.md), and nothing fails when it
+nothing: the next pass reads it, recommends switching the setting on, and it has been on all
+along. That has happened here (`StretchHolyStun`, see AUDIT_LOG.md), and nothing fails when it
 does - the sentence stays readable and wrong.
 
 Two sources, and the second one is why a naive check misses most of it: the global options live in
@@ -11,7 +11,7 @@ Two sources, and the second one is why a naive check misses most of it: the glob
 (`WHM_Reborn.cs`, `DRK_Reborn.cs`, …). A check that reads only the configuration class finds eight
 options and calls everything else unknown.
 
-What this compares is the **code default**, nothing else. What the owner has configured is not
+What this compares is the **code default**, nothing else. What a player has configured is not
 readable from here, and a concept must not claim it either - that distinction is in CLAUDE.md and
 this check cannot enforce it, only the one it can: the claim about the code.
 
@@ -51,7 +51,7 @@ _END = r'(?![A-Za-zÄÖÜäöüß])'
 ON = (r'(?:Standard\s+an' + _END + r'|voreingestellt\s+an' + _END + r'|Voreinstellung\s+an' + _END
       + r'|on\s+by\s+default|Standard\s+ein' + _END + r'|ab\s+Werk\s+\**an' + _END
       + r'|Vorgabe(?:wert)?\s+\**an' + _END + r'|\**an\**\s+als\s+Vorgabewert)')
-# The same guard on "aus": "seine Vorgabe ausschließt" read as "Vorgabe aus", a default off for the setting named
+# The same guard on "aus": a possessive before "Vorgabe ausschließt" read as "Vorgabe aus", a default off for the setting named
 # before it (A651).
 OFF = (r'(?:Standard\s+aus' + _END + r'|voreingestellt\s+aus' + _END + r'|Voreinstellung\s+aus' + _END
        + r'|off\s+by\s+default|ab\s+Werk\s+\**aus' + _END + r'|Vorgabe(?:wert)?\s+\**aus' + _END
@@ -59,8 +59,8 @@ OFF = (r'(?:Standard\s+aus' + _END + r'|voreingestellt\s+aus' + _END + r'|Vorein
 CLAIM = re.compile(r'`([A-Z][A-Za-z0-9_]{3,})`(?P<between>[^`]{0,200}?)(?P<value>' + ON + '|' + OFF + ')',
                    re.IGNORECASE | re.DOTALL)
 
-# Concepts mostly quote a setting by the text the owner sees, not by its property name - `Heal ahead of
-# an announced area cast`, „Use Thrill of Battle before a tankbuster on you". Those claims were not read
+# Concepts mostly quote a setting by the text the player sees, not by its property name - `Heal ahead of
+# an announced area cast`, or the same in German opening quotes. Those claims were not read
 # at all. A label is mapped to its property through the definition that follows it in the source
 # (`UI("...")` in the configuration, `Name = "..."` in a rotation); a quoted text that is no label is
 # left alone, because quotation marks carry far more than setting names.
@@ -140,9 +140,9 @@ def code_defaults(dirs=SOURCE_DIRS, labels=None):
     """
     # The same property name occurs in several rotations - `AddCrimsonCyclone` is off in SMN_Reborn and
     # on in the third-party ChurinSMN. Taking whichever file came first scored a correct concept as
-    # wrong. The concepts describe the owner's rotations, so a definition outside a third-party rotation wins
+    # wrong. The concepts describe the fork's own rotations, so a definition outside a third-party rotation wins
     # (layout.is_third_party: since c170c9cd5 they share the job folders, A878);
-    # where the owner's own files still disagree, the name says nothing and is dropped.
+    # where the fork's own files still disagree, the name says nothing and is dropped.
     seen, seen_numbers = {}, {}
     methods = set()
     for directory in dirs:
@@ -166,7 +166,7 @@ def code_defaults(dirs=SOURCE_DIRS, labels=None):
 
 
 def resolve(seen):
-    """One value per name: the owner's definitions first, and none where they disagree."""
+    """One value per name: the fork's own definitions first, and none where they disagree."""
     out = {}
     for name, entries in seen.items():
         own = {v for third, v in entries if not third}

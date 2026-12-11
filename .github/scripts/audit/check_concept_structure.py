@@ -28,8 +28,8 @@ from pathlib import Path
 CONCEPT_DIR = Path('docs/rotation-flow')
 EXEMPT = {'README.md', '06-fork-audit.md'}
 
-# A heading that *is* a stage - it starts with the stage's name. "Wo die Umsetzung von seinem Wortlaut
-# abweicht" names a subject that happens to contain the word, and is not caught.
+# A heading that *is* a stage - it starts with the stage's name. A heading that only contains the word further on
+# names a subject, and is not caught.
 LOOP_STAGES = re.compile(
     r'^(Research|Optionen|Abwägung|Abgleich|Review|Falsifikation|Antithesen?|Umsetzung|Nachweis(barkeit)?|'
     r'Wirksamkeit|Dokumentation|Modellprüfung)\b', re.IGNORECASE)

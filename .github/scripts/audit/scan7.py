@@ -121,7 +121,7 @@ def members(path, text):
     # The declaring type is part of the key: two same-named members in different types are two
     # contracts, and keying on the bare name would let the removal of one hide behind the other.
     # A partial type keeps one name across its files, which is what a consumer sees. A nested type owns
-    # only the members inside its braces: the owner is a stack by brace depth, since the members after a
+    # only the members inside its braces: the owning type is a stack by brace depth, since the members after a
     # nested type's end were read as its own - OtherConfiguration's OrderList took 33 members of the class,
     # reported as removed against a base without it (A878).
     owners = []  # (name, depth outside it, opened)

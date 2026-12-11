@@ -270,7 +270,7 @@ def main():
     # is correct code, and printing it would bury the findings that need a reader.
     # Findings already settled, keyed by class, file and expression rather than line, with the
     # reason. Listed apart so a new finding is not lost among them (A286, P5). Churin rotations
-    # carry no findings by the owner's rule (CLAUDE.md).
+    # carry no findings (CLAUDE.md, "Nutzungsprofil").
     known = [
         ('f_duplicate_consecutive_if', 'VPR_Reborn.cs', 'VicepitPvE.CanUse', 'A174: upstream, decides nothing in a fight'),
         ('f_duplicate_consecutive_if', 'VPR_Reborn.cs', 'VicewinderPvE.CanUse', 'A174: upstream, decides nothing in a fight'),

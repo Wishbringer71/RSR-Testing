@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """PreToolUse hook for Edit, Write, MultiEdit, NotebookEdit and Bash (.claude/settings.json): the concept comes before the code.
 
-His rule (29.10.2026, CLAUDE.md "Definition of Ready"): an existing concept is extended first and the code built on it;
+CLAUDE.md, "Definition of Ready": an existing concept is extended first and the code built on it;
 code first and the concept adjusted afterwards is trial and error and forbidden. The rule stood in the text and was
-broken twice all the same (his reproach of 06.11.2026, A635: the potion switch coded, its concept written after). So a
+broken twice all the same (A635: the potion switch coded, its concept written after). So a
 change to a file under RotationSolver*/ is refused while no change under docs/ is open in the working tree: the concept
 change has to exist before the first code edit of a commit. It cannot tell whether the open concept change belongs to
 this code change; it catches the order that went wrong, code without any concept written first.
@@ -36,7 +36,7 @@ WRITE_FORM = re.compile(r"\bsed\s+(-\w+\s+)*-i|\bperl\s+(-\w+\s+)*-\w*i|\btee\b|
                         r"\bopen\([^)]*['\"][wa]\+?['\"]|write_text\(|write_bytes\(|\bgit\s+apply\b|\bpatch\s")
 # A redirection writes only its own target; "=>" in a searched pattern or "> /tmp/x" after a reading command is none.
 REDIRECT = re.compile(r"(?<![<>&\d=-])>>?(?!&)\s*(?P<target>[\w.\-/]+)")
-REASON = ("Concept first (CLAUDE.md, 'Definition of Ready', his rule of 29.10.2026): no change under docs/ is open, "
+REASON = ("Concept first (CLAUDE.md, 'Definition of Ready'): no change under docs/ is open, "
           "so this code change would come before its concept. Write the concept part under docs/rotation-flow/ "
           "first - the loop, the decision, what changes in a fight - then the code.")
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Do the release texts name each setting by the text the owner sees?
+"""Do the release texts name each setting by the text the player sees?
 
 The description of 7.5.7.6+wsh1 named a setting "Hold mitigation under invulnerability"; no setting
 has that text, the one meant reads "Spend only the mitigation a measured tankbuster needs" (A333). The
@@ -9,7 +9,7 @@ passed.
 
 A quoted text in `docs/fork-changes-*.md` counts as naming a setting when the word "setting", "option"
 or "switch" stands in the same sentence, or when it nearly matches a setting text without matching it -
-the slip this exists to catch. It must then match one of the texts the owner sees: a `UI("...")` label,
+the slip this exists to catch. It must then match one of the texts the player sees: a `UI("...")` label,
 its `Description = "..."`, a rotation's `RotationConfig(Name = "...")`, or a window text
 (`[Description("...")]` in `UiString`). Compared with whitespace collapsed, case ignored and without a
 closing full stop; an ellipsis stands for any text. Quotation marks carry far more than setting names -
@@ -46,7 +46,7 @@ def key(text):
 
 
 def labels(dirs=SOURCE_DIRS):
-    """Every text a setting or a window shows the owner, as compared keys."""
+    """Every text a setting or a window shows the player, as compared keys."""
     out = set()
     for directory in dirs:
         if not directory.is_dir():

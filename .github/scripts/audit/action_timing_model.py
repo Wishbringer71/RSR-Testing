@@ -8,7 +8,7 @@ The game, from the sources named in concept 03:
 - An instant action sets a client lock of 0.5 s on the press. The server's answer replaces it with the action's lock
   (mostly 0.6 s), counted from the answer, so the next press waits lock + delay; the delay is the way up, the wait for
   the server's tick, the way down and the frame the answer is read in.
-- The server processes on a tick: in his ACT log of 11.11.2026 every own result arrived on a grid of 44.5 ms.
+- The server processes on a tick: in an ACT log every own result arrived on a grid of 44.5 ms.
 - The client sends only on a frame. Without a framerate tweak each action loses the rest of its frame; BossModReborn's
   and RSR's "Remove framerate-induced cooldown delay" credits that rest back to the next lock and recast.
 - The GCD recast runs on the client from the press, on the server from its processing.
@@ -44,7 +44,7 @@ import math
 import random
 import sys
 
-TICK = 0.0445          # measured: his ACT log of 11.11.2026 (A753)
+TICK = 0.0445          # measured in an ACT log (A753)
 LOCK = 0.6             # the server's lock of most instant actions
 CLIENT_LOCK = 0.5      # the client's lock on the press, before the answer
 ACTION_AHEAD = 0.25    # RSR's default of "Action ahead"

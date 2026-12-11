@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate the table of what each defensive action covers, from the effect texts themselves.
 
-The owner's rule for choosing a defensive needs one figure per action: how much of an incoming hit
+The rule for choosing a defensive needs one figure per action: how much of an incoming hit
 it takes off. That figure is written in the action's own effect text and has never been read:
 
   Rampart          "Reduces damage taken by 20%."
@@ -507,7 +507,7 @@ def render(table, durations, enmity=None, statuses=None, traits=None, trait_shar
             for key in ("Self", "EnemyPhysical", "EnemyMagical", "Barrier")
         )
         lines.append(f"\t\t[{row}] = new({figures}){extras(values)}, // {identifier}")
-        # The owner's measure for a big area hit is "above a large shield": more than a large
+        # The measure for a big area hit is "above a large shield": more than a large
         # shield on the member being hit would absorb. A barrier only its caster can carry
         # (Manaward, 30%) answers that for nobody else, so it does not set the measure.
         if values.get("BarrierReachesParty"):

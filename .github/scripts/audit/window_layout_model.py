@@ -14,7 +14,7 @@ model runs the frame of RecommendationWindow - the sizing, the measuring helpers
 - its height is its content's, down to the bottom of the screen, follows a change of content or width, and stays where
   the player drags it shorter until the player drags it back;
 - a width saved by the old auto-size mode (116 px) is replaced by the start width on the first frame;
-- A816, his case (12 familiars in the team, 11 leaving; 1920 x 1080, 2560 x 1440, 1280 x 720; opened low): the window
+- A816, the reported case (12 familiars in the team, 11 leaving; 1920 x 1080, 2560 x 1440, 1280 x 720; opened low): the window
   stands within the screen, as high as its content or the screen, moved up where needed; no taller than wide, the list
   in two columns; Apply in sight without scrolling; no line over 75 characters. Constructed defects: the old height down
   to the screen's bottom, the action scrolling with the content, the list in one column - each must fail a check.
@@ -869,7 +869,7 @@ def scenario_resize(failures, **defect):
     check("narrow: height follows", abs(m7["height"] - m7["need"]) <= 1.0, "", failures)
 
 
-# ---- his case (A816, his picture of 15.11.2026): 12 familiars in the team, 12 leaving, the texts RSR wrote there
+# ---- the reported case (A816, a screenshot): 12 familiars in the team, 12 leaving, the texts RSR wrote there
 HIS_PICKS = [
     ("Cobra", "in team", "heals or protects; hits Piercing (1); below the board's rank; levels in reserve, rank 6"),
     ("Squirrel", "joins", "heals or protects; hits Fire (2); below the board's rank; levels in reserve, rank 8"),

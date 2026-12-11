@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """PreToolUse hook for Agent (.claude/settings.json): one independent review round per concept and requirements.
 
-His question (14.11.2026, A815): "Ist sichergestellt, dass du nicht wieder in endlosloops bei prüfrunden endest?" The
+A815: nothing kept the review rounds from running on without end. The
 rule in CLAUDE.md ("Prüfgrad": one round per concept, a further one only when its requirements change, never to check
 one's own fixes) stood in the text, and the text rule before it was misread once already (A812, C201): nine LLM review
 rounds on the gaze watch. So the round is counted here, where it starts.

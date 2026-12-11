@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
 """The learned tables' revision store, stage 1: does the design lose, double or misplace a reading?
 
-Not a code scanner - a model of the design in concept 13, "Stufe 1: Speicher, Übernahme, Sicherung" (the owner's order
-of 28.10.2026: "das neue revisionssystem muss sicher aufgebaut sein, dass nicht irrtümlich erkenntnisse gelöscht
-werden, bzw. alte daten dauerhaft unwidersprochen und ungeprüft nach einem versionssprung des spiels beibehalten
-werden").
+Not a code scanner - a model of the design in concept 13, "Stufe 1: Speicher, Übernahme, Sicherung": the revision system
+must not delete findings by mistake, nor keep old data unchallenged and unchecked for good after a game version
+change.
 
 One store of the form of the area table: a share of a member's maximum HP per action id, valid when finite and within
 [0, 1]. Each entry has a running layer (Current), a taken-over one (Inherited) and a quarantine; each layer carries its

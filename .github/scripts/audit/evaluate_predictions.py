@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Judges an uploaded DefenseTrace.log against the predictions in .github/scripts/audit/predictions/*.json
-(archiv-todo.md, "Vorhersage"; A792). The procedure follows the owner's other repositories (KSP-MyContracts,
+(archiv-todo.md, "Vorhersage"; A792). The procedure follows sibling repositories (KSP-MyContracts,
 KerbalMissionDirector, Retainer-Repricer); the code is this repository's own.
 
 Why: a prediction read by hand after the log is in reads every result as a confirmation. Here the expectation is fixed
@@ -11,7 +11,7 @@ A prediction: {"id", "archive", "kind", "match", "situation"?}
   absent   once a line matches "situation" (required), no line matches "match".
   each     every line that matches "situation" (required) also matches "match" (one regex on the same line).
 A session counts for a prediction only if the prediction stood with exactly this content in the commit the session's
-header names ("version ... | commit <sha> | ..."), as that is the build the owner played; else UNBOUND. Bound by content
+header names ("version ... | commit <sha> | ..."), as that is the build that was played; else UNBOUND. Bound by content
 and ancestry, not by time: a prediction rewritten after the build does not count.
 Verdict per prediction over all sessions: FAIL if a bound session fails, else PASS if one passes, else OPEN (the
 situation did not occur), else UNBOUND.

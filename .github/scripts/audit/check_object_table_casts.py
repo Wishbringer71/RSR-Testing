@@ -4,7 +4,7 @@
 Dalamud's IsCasting and the other cast getters read Struct->GetCastInfo() unchecked. A figure whose class gives no cast
 info throws a NullReferenceException there, and the target update ends for that frame (A291). The target lists leave
 such figures out (ObjectHelper.HasNativeState); a loop straight over Svc.Objects sees every figure of the game. One
-such loop came back in ActionPenaltyWatch.Update and threw twice in his session of 06.12.2026 (A1028).
+such loop came back in ActionPenaltyWatch.Update and threw twice in one session (A1028).
 
 Reported: a `foreach (var x in Svc.Objects)` whose body reads a cast getter and does not call HasNativeState.
 Not caught: a cast getter read in a function the loop calls (concept 24, A1028: none found but LongestCopy, which catches).

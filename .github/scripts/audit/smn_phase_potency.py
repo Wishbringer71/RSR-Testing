@@ -229,7 +229,7 @@ def fillers(ruin_iv=True):
 def summon_block_cases(moving=1):
     """Potency left in the round, without and with the block, for the three cases where it acts."""
     cases = {}
-    # Ifrit first, the target farther than the Cyclone distance for the whole round (his rule).
+    # Ifrit first, the target farther than the Cyclone distance for the whole round.
     ifrit_at_range = [('Inferno', True), ('Ruby Rite', True), ('Ruby Rite', True)]
     titan = PRIMAL_BLOCKS['Titan']
     garuda = PRIMAL_BLOCKS['Garuda']
@@ -255,7 +255,7 @@ WEAVES_PER_GCD = 2
 
 # --- Ifrit ahead while the Cyclone may follow (question 4) -------------------
 #
-# A Favor ends with the next summon (concept 14, A462). Measured in his ACT log of 26.10.2026 (Summoner, dungeons; game
+# A Favor ends with the next summon (concept 14, A462). Measured in an ACT log (Summoner, dungeons; game
 # distance from the combatant radius of line 261): the Cyclone was lost in 21 of 32 Ifrit phases the demi followed, and
 # Slipstream in 11 of 36 Garuda phases the demi followed against 7 of 33 a primal followed. Pulling Ifrit forward while
 # the Cyclone may go at once uses it at once and puts Garuda last.

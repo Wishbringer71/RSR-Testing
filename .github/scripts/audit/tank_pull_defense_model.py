@@ -22,7 +22,7 @@ Rules compared:
   HOLD6    HOLD, but with at least six enemies on him the big one and Rampart go at once as before
   HOLDNS   HOLD without the stagger - the measured fall alone decides when the second big tool goes; built (A359)
 
-Without a healer (the owner's question and note of 25.10.2026, A361): the party's healer has died in this fight, and
+Without a healer (A361): the party's healer has died in this fight, and
 nobody heals until it ends - a dead player can return to the duty's start only once nobody is in combat (Return), so
 each fight is its own case, a pull as much as a boss. What counts then is how long the tank stays alive: the time
 left for a Phoenix Down (in combat since 7.3 in 4-player duties, not in 8-player trials and raids) or a raise from

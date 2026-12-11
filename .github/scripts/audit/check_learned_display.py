@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Every learned store of the fork has a tab in the list window's learned tables (concept 13, "Stufe 5", rule 10).
 
-The display exists so that the owner sees why RSR mitigates, leaves out, does not sleep, passes a marker over or holds a
+The display exists so that the player sees why RSR mitigates, leaves out, does not sleep, passes a marker over or holds a
 spell: each entry with the value the rules read and its state under the game version. A store added later without a tab
-is a store whose decisions he cannot see - nothing fails, it is just missing. So every store in OtherConfiguration.Files
+is a store whose decisions the player cannot see - nothing fails, it is just missing. So every store in OtherConfiguration.Files
 that learns in play - each `LearnedFile`, and each `LocalFile` kept with a backup (the marker and lock stores) - must be
 named in RotationSolver/UI/MainWindow/MainWindow_Learned.cs, or read there through the accessor INDIRECT names, or be
 listed in EXEMPT with the reason it shows nothing of its own.

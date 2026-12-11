@@ -4,7 +4,7 @@
 Not a code scanner - a model calculator. An entry taken over from the file before the revisions holds the highest of an
 unknown number of readings, imported as one clean reading without spread: rule 5 then needs only two new clean readings
 below it by more than a damage roll, and an action that varies - the member it hits hardest takes 4 % one time and 40 %
-the next (Donnerfunke, his logs of 01.11.2026) - is lowered without any change in the game. Rules compared for such an
+the next (Donnerfunke) - is lowered without any change in the game. Rules compared for such an
 entry, applied to the clean readings of the running game version:
   RULE5   rule 5 as drafted, with the old layer as one reading without spread: at least two new clean readings, spread at
           least the old one's (none), the new highest below the old by more than a roll -> the new highest

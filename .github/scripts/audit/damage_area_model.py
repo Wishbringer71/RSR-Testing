@@ -2,13 +2,12 @@
 """Damage areas and moving enemies: when a placed area should go out (concept 04, "Schadensflächen erst, wo die
 Gegner bleiben", A350-A353).
 
-Not a code scanner - a model calculator. The owner's rule (25.10.2026): "bei allen Klassen mit Schadensflaechen: erst
-dann, wenn Bewegung nach walltowall stoppt", and his two hints the same day: enemies move about inside an area without
-leaving it; and in a big pull not every enemy fits into the area, one pushing in pushes another out and takes its
-place, and enemies die over time - "es kann nicht einfach nur ein zaehler der gegner innerhalb der schadensflaeche
-sein". An area stays where it is laid (Salted Earth, Doton: around the player's feet, 5 y; Slipstream: around the
-target); what wastes it is the pack moving on, not an enemy shifting inside it, a swap at its edge or a death. His
-further hint: a tank stops on the way to pick up the next group with an area attack that draws enmity, and since his
+Not a code scanner - a model calculator. For every class with damage areas: only once the movement after a
+wall-to-wall pull stops. Enemies move about inside an area without leaving it; and in a big pull not every enemy fits
+into the area, one pushing in pushes another out and takes its place, and enemies die over time - so a plain count of
+the enemies inside the area cannot be it. An area stays where it is laid (Salted Earth, Doton: around the player's feet, 5 y; Slipstream: around the
+target); what wastes it is the pack moving on, not an enemy shifting inside it, a swap at its edge or a death. And
+a tank stops on the way to pick up the next group with an area attack that draws enmity, and since his
 rotation may be elsewhere just then, he waits until it has gone out before he moves on. That group stood idle where it
 was - it has "stayed" by its track - and the pack he brought settles around him while he waits.
 

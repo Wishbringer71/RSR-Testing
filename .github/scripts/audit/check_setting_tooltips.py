@@ -4,8 +4,8 @@
 A setting is a promise to the user that something changes. The name alone carries that promise
 badly, and for a number it cannot carry it at all: "Minimum slowed enemies in Holy's radius before
 the slow hold applies" says what is counted and nothing about what a higher or lower value does to
-the fight. The user asked for exactly this - the explanation is the effect on the game and the
-connection between a value and the game, not a restatement of the label.
+the fight. The explanation is the effect on the game and the connection between a value and the
+game, not a restatement of the label.
 
 Two mechanisms carry it, and they render differently:
 
@@ -28,7 +28,7 @@ check catches the failure that actually recurs: a tooltip that restates its own 
 
 SCOPE, by the project's priority rule: settings outside the user's profile - Bozja and comparable
 limited content - are reported as recorded rather than demanded. A survey leading there is its
-purpose, not a work order. The Blue Mage is in his profile since 03.11.2026 (CLAUDE.md,
+purpose, not a work order. The Blue Mage is in the player profile (CLAUDE.md,
 "Nutzungsprofil"; A519), and so is Occult Crescent, which this filter never named; PvP since
 13.11.2026 (A756, concept 25, "PvP: Prüfmittel").
 
@@ -69,7 +69,7 @@ TOOLTIP_ARG = re.compile(r'Tooltip\s*=\s*(?P<text>"(?:[^"\\]|\\.)*"(?:\s*\+\s*"(
 DESC_ARG = re.compile(r'Description\s*=\s*(?P<text>"(?:[^"\\]|\\.)*"(?:\s*\+\s*"(?:[^"\\]|\\.)*")*)')
 LITERAL = re.compile(r'"((?:[^"\\]|\\.)*)"')
 
-# The two forms the user asked for: what changes in the fight, and what a value does to it. The
+# The two forms a tooltip takes: what changes in the fight, and what a value does to it. The
 # second form depends on what kind of value it is - for a number that is "Lower:/Higher:", and for
 # a switch it is "On:/Off:", which is the same statement about the same thing. Both are accepted;
 # requiring only the first would have rejected a switch whose two states were spelled out properly.

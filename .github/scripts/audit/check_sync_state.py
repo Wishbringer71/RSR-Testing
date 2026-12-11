@@ -19,8 +19,8 @@ value:
 
 Exit code 1 when HEAD is behind upstream/main, because that is the precondition for changing code.
 Stale and orphaned branches are printed but do not fail the run; the script surfaces them and does not
-act. A local branch whose remote is gone is deleted by Claude and reported, without approval (his
-precision of 02.12.2026, CLAUDE.md "Grenzen und Löschungen"). What the script tells apart is whether
+act. A local branch whose remote is gone is deleted by Claude and reported, without approval
+(CLAUDE.md, "Grenzen und Löschungen"). What the script tells apart is whether
 deleting it loses a change: a commit counts as held when a remote branch has it, by id or as the same
 patch (`git cherry`) - a commit carried over by a merge, a rebase or a cherry-pick has another id. Before
 A999 only the id was compared, and a branch whose one commit main held as the same patch was named

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """How the tanks' two personal mitigations are spread over a pull and over a boss (concept 09, Warrior).
 
-Not a code scanner - a model calculator for the decision the owner asked to be worked through: the
+Not a code scanner - a model calculator for the decision to be worked through: the
 second big mitigation of every tank waits behind the first (Upstream abe6132d3). Rampart goes out
 only 30 s after the big one (Damnation, Guardian, Shadowed Vigil, Great Nebula and their lower
 forms), the big one only while Rampart is ready or 60 s after it; both lock each other out while

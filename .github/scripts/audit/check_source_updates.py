@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Whether the sources RSR's concepts were checked against have moved on since they were last evaluated.
 
-The owner's rule (07.11.2026): "Und immer auch ob Aktualisierungen da sind, welche Nutzen bringen" - with every research
+Whether updates are there that bring a use: with every research
 and at the end of every task, the known sources are measured against their remote, and each update is read for what it
 brings RSR, as an upstream sync is. source_versions.json holds each source at the commit last evaluated; this script asks
 each remote for its default branch's head (git ls-remote, no clone) and names the ones that moved. After an update has
