@@ -241,8 +241,8 @@ internal static partial class DataCenter
 	/// BossModReborn prediction on him - neither states a landing time here -, and when nothing is aimed at him.
 	/// </summary>
 	/// <remarks>
-	/// For the decision under "hold mitigation under invulnerability" (his proposal of 04.10.2026: a tank the hit
-	/// cannot touch gets nothing from a mitigation on him), as the healer's own hold reads it (StateUpdater): the
+	/// For the decision under "hold mitigation under invulnerability" (a tank the hit cannot touch gets nothing from a
+	/// mitigation on him), as the healer's own hold reads it (StateUpdater): the
 	/// end of the cast plus one GCD for the hit to arrive.
 	/// </remarks>
 	internal static bool ImperviousPastAimedTankbuster(IBattleChara member)

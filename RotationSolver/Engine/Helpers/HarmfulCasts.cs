@@ -22,8 +22,7 @@ internal enum HarmfulCast
 
 /// <summary>
 /// The enemy actions whose landing harmed beyond an area on the party: a detrimental status on a member, a beneficial status
-/// on an enemy, a heal of one (his note of 30.11.2026: "es gibt aber auch andere negative effekte, die man vermeiden
-/// möchte, falls das möglich ist"). The action sheet names no status an enemy action lays on its target, so the landing is
+/// on an enemy, a heal of one - harm beyond the hit that is worth avoiding where it can be. The action sheet names no status an enemy action lays on its target, so the landing is
 /// the only source; the effect handler reports it, and <see cref="SleepInterruptWatch.IsCastWorthStopping"/> reads it.
 /// </summary>
 /// <remarks>

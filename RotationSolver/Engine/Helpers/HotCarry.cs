@@ -8,9 +8,8 @@ namespace RotationSolver.Engine.Helpers;
 /// (<see cref="ActionTargetInfo"/>), so the flag and the target agree.
 /// </summary>
 /// <remarks>
-/// <para>The owner's proposal of 10.12.2026: "wenn keine aggro auf spieler und kein anstehendes schadensevent, dann würden
-/// doch mehrere aufeinanderfoldende hots ... ausreichen, um spieler zu heilen ... erst bei aggro oder schadensevent müsste
-/// stärker geheilt werden".</para>
+/// <para>With no aggro on a member and no damage event coming, successive HoTs are enough to heal him; only aggro or a
+/// damage event calls for the stronger heal.</para>
 /// <para>The floor: the critical line plus the largest damage a member nobody attacked took in this area within one
 /// server tick. What reached an unattacked member here can reach him again unannounced - an area cast missing from the
 /// list, a hit without a cast bar, BossModReborn without a module. Before any hit on the party in the area, none is left
@@ -101,7 +100,7 @@ internal static class HotCarry
 			&& !HitWithinTick(id)
 			&& !FellWithinTick(id, member.CurrentHp)
 			// The last resort's reach and one heal GCD more: a smaller heal lands first once he is released, and the full heal
-			// stays the last resort behind it (concept 07; the owner's rule of 10.12.2026, "nicht das mittel erster wahl").
+			// stays the last resort behind it, not the first choice (concept 07).
 			&& !DataCenter.LastResortDeficit(member, LastResortHeal.RaiseWindowLeft(member), out _,
 				DataCenter.DefaultGCDRemain + DataCenter.DefaultGCDTotal + DataCenter.DefaultGCDTotal);
 		return Decide(member, carried);

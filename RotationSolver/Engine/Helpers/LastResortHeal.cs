@@ -10,8 +10,7 @@ namespace RotationSolver.Engine.Helpers;
 /// </summary>
 /// <remarks>
 /// <para>The raise protection (Transcendent, status 418) ends with the first action its bearer begins. What lands before
-/// its natural end is covered, or lost by his own early attack - the owner's rule of 10.12.2026: "nicht für den selbst
-/// verschuldeten frühzeitigen angriff". So the window is kept from the status, until its original end, even after the
+/// its natural end is covered, or lost by his own early attack, which the last resort does not answer. So the window is kept from the status, until its original end, even after the
 /// status fell.</para>
 /// <para>Learning: when the rule held the heal back because measured hits looked survivable, each of them is noted; is the
 /// member dead or in the critical class at any frame from a hit's landing until a GCD after it, that action counts as

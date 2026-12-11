@@ -28,7 +28,7 @@ public sealed partial class SCH_Reborn : ScholarRotation
 	[RotationConfig(CombatType.PvE, Name = "Do not start Aetherpact if the target's HP is above this percentage (prevents toggling)")]
 	public float AetherpactMinimum { get; set; } = 0.8f;
 
-	// The owner's rule, first built for Benediction (BenedictionNeedsThreat): an emergency measure only
+	// First built for Benediction (BenedictionNeedsThreat): an emergency measure only
 	// where there is danger, otherwise a HoT and the smaller heals are enough. Every healer carries one,
 	// so the rule reads the same shared choice (CustomRotation.ChooseLastResort) on each: since 10.12.2026 only where the
 	// smaller heals in the time left would not keep the member alive, and the cheaper instant heal in its place where it

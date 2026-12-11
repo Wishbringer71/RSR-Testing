@@ -6,7 +6,7 @@ namespace RotationSolver.Engine.Helpers;
 /// Learned per action over every session (concept 08, "Glockenspiel", A349).
 /// </summary>
 /// <remarks>
-/// Six kinds of party attacks hit him three to ten times in a row in the owner's fights of 18.-23.10.2026, none with a
+/// Six kinds of party attacks hit him three to ten times in a row in six days of fights, none with a
 /// marker; most are instant actions, which the area table does not measure at all. The bell is the one tool that gains
 /// from every hit of such a series, and its question is exactly this count - so the window and the spacing are the
 /// bell's own: its stated duration (<see cref="DefensiveValues.DurationOf"/>) and "the effect of this action can only be
@@ -137,7 +137,7 @@ internal static class HitSeries
 	/// </summary>
 	/// <remarks>
 	/// The announced first hit (A365): Chort's towers in the Klyteum hit the party four times, three seconds apart, each
-	/// from a cast of its own (Ersticken des Fleisches, owner's log of 25.10.2026). A bell laid at the first hit collects
+	/// from a cast of its own (Ersticken des Fleisches). A bell laid at the first hit collects
 	/// from the three after it; laid just before, it collects from all four - one stack heals 400 with the first hit
 	/// instead of 200 when the bell ends, and a weave window missed right after the first hit no longer costs the
 	/// second as well (three seconds apart). The cast is read within the next GCD - a

@@ -13,8 +13,8 @@ public partial class WhiteMageRotation
 
 	/// <summary>
 	/// Holy or Holy III stops an enemy's cast by stunning it - and every other enemy in its radius that can still be
-	/// stunned. The owner's rule of 23.10.2026: "ausserdem steht sleep nicht in konkurenz zu holy beim whm. wenn holy
-	/// stunnen kann, ist das vorzuziehen. speziell bei gruppen." (concept 08, "Ein gegnerisches Wirken stoppen").
+	/// stunned. For the White Mage, Sleep does not compete with Holy: where Holy can stun, it goes first, above all on a
+	/// group (concept 08, "Ein gegnerisches Wirken stoppen").
 	/// </summary>
 	/// <remarks>
 	/// It goes where the enemy stands in the radius, can still be stunned (StunWatch: no Stun Resistance, not worn
@@ -22,7 +22,7 @@ public partial class WhiteMageRotation
 	/// effect and the margin a status needs before the cast ends - learned from sleeps, the same kind of status
 	/// (inference). Holy's area count does not apply here, the stop is the reason; neither do the White Mage
 	/// rotation's holds for the stun stretch, the Dark Knight's barrier or a slowed pack, which weigh later or
-	/// resource reasons against an attack that is coming now (his rule: the party's safety first).
+	/// resource reasons against an attack that is coming now: the party's safety comes first.
 	/// </remarks>
 	protected override bool StopEnemyCastByJob(IBattleChara enemy, float left, float lag, out IAction? act)
 	{
@@ -48,7 +48,7 @@ public partial class WhiteMageRotation
 	// The second press: the button the game shows while the bell stands. It releases every stack left at once
 	// (effect text: 200 potency per stack), so it is only ever there while the bell's own status is - and only once the
 	// bell has healed at least once: pressed before, it would trade the hit's 400 per stack for 200 ahead of the hit the
-	// bell was placed for (the owner's sequence, 24.10.2026: the hit, the bell's own heal, then the rest).
+	// bell was placed for (the sequence is the hit, the bell's own heal, then the rest).
 	static partial void ModifyLiturgyOfTheBellPvE_28509(ref ActionSetting setting)
 	{
 		setting.StatusNeed = [StatusID.LiturgyOfTheBell];

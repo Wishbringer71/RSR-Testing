@@ -82,8 +82,8 @@ internal partial class Configs
 	[ConditionBool, UI("Time DoT refreshes from DoT ticks and time to kill (Experimental)",
 		Description = "On: DoTs with potency data are refreshed on the last GCD that loses no tick, and skipped when the target will die before they out-damage your filler.\nOff: DoTs are refreshed a set number of GCDs before they run out.",
 		Filter = AutoActionUsage, Section = 1)]
-	// On by default, unlike upstream: the owner's rule for defaults (29.09.2026) - a new rule is to be tested, and the
-	// sensible value in a fight is a refresh that loses no tick and no DoT on a target dying before it pays (A341).
+	// On by default, unlike upstream: the sensible value in a fight is a refresh that loses no tick and no DoT on a target
+	// dying before it pays (A341).
 	private static readonly bool _useDotTickTiming = true;
 
 	[ConditionBool, UI("Don't pull new enemies with AoE", Description = "Never use an AoE action that could hit enemies that aren't already hostile targets. In deep dungeons their own options decide instead (Deep dungeon section).",
@@ -221,7 +221,7 @@ internal partial class Configs
 	Filter = AutoItemUsage, Section = 0, PvPFilter = JobFilterType.NoJob)]
 	private readonly TinctureUseType _TinctureType = TinctureUseType.InHighEndDuty;
 
-	// Damage against healing and mana is each player's own choice; off is the owner's rule, safety first (A502).
+	// Damage against healing and mana is each player's own choice; off by default, as safety comes first (A502).
 	[JobConfig, UI("Hold HP and MP potions for the tincture",
 	Description = "In a fight: where your job drinks tinctures and holds one, HP and MP potions wait, so their "
 		+ "recast does not keep the tincture from its burst.\nAn HP potion against a tankbuster on you still "
@@ -604,7 +604,7 @@ internal partial class Configs
 		Filter = AutoActionUsage)]
 	private static readonly bool _autoBurst = true;
 
-	// The owner's note, 25.10.2026: a melee belongs in reach of its target. The Balance's Viper opener dashes at -0.5 s;
+	// A melee belongs in reach of its target. The Balance's Viper opener dashes at -0.5 s;
 	// upstream's Monk did so whatever the distance. Off for a pull that has him wait away from the boss (A347).
 	[ConditionBool, UI("Dash to the target at the end of the countdown when out of melee range",
 		Description = "In a fight: Monk, Viper and Dragoon dash to a target beyond melee range as the countdown "
@@ -612,8 +612,8 @@ internal partial class Configs
 		Filter = AutoActionUsage, PvEFilter = JobFilterType.Melee)]
 	private static readonly bool _pullGapCloser = true;
 
-	// The owner's note, 25.10.2026: damage areas only once the movement after a wall-to-wall pull stops - and, his
-	// hints, enemies move inside an area without leaving it, swap at its edge in a big pull and die, and a tank stops to
+	// Damage areas only once the movement after a wall-to-wall pull stops: enemies move inside an area without leaving
+	// it, swap at its edge in a big pull and die, and a tank stops to
 	// pick up the next group and waits for his area attack before he moves on. A GCD in the area as the sign of a stop
 	// is a derivation, not shown in play yet, hence the switch (concept 04, A350-A353).
 	[ConditionBool, UI("Lay damage areas only where the enemies stay",
@@ -681,7 +681,7 @@ internal partial class Configs
 	// net of every heal and mitigation (concept 09, "Die Abwehr im Pull"). In the closed-loop model
 	// (tank_pull_defense_model.py) holding them until the fall would cross 30 % within their duration, without the old
 	// 60 s / 30 s stagger, had the fewest deaths and the least time under 30 % in every case, the opening of a big pull
-	// no worse than before (A359). On by default: the owner's rule for new rules (29.09.2026).
+	// no worse than before (A359). On by default, as it did best in every case of the model.
 	[ConditionBool, UI("Hold the big mitigation and Rampart in a pull until your health needs them",
 		Description = "In a fight: in a pull, the big mitigation and Rampart wait until your falling HP needs them; "
 			+ "short mitigation and Reprisal go at once.\nNot while you or a tank is in danger.\nOff: they go at "
@@ -696,10 +696,10 @@ internal partial class Configs
 
 	// With no healer alive nothing restores what the player loses until the fight ends - a dead player returns to the
 	// start only once nobody is in combat -, and the time he stays alive is the time left for a Phoenix Down or a raise
-	// (the owner's question and note of 25.10.2026). In the model (tank_pull_defense_model.py) the tank lived through 9 of
+	// (A361). In the model (tank_pull_defense_model.py) the tank lived through 9 of
 	// 400 big pulls he died in before and none the other way, 28 % longer against a boss with tankbusters and 37 % longer
-	// against one without (A361). Every role, as the rule holds for whoever is attacked. On by default: the owner's rule
-	// for new rules (29.09.2026).
+	// against one without. Every role, as the rule holds for whoever is attacked. On by default, as the model found no
+	// pull it loses.
 	[ConditionBool, UI("Without a living healer, spend your defence to stay alive longer",
 		Description = "In a fight: with no living healer, your defence opens whenever an enemy attacks you, and each "
 			+ "mitigation goes once it will be back before the next tankbuster.\nOff: your defence keeps waiting "
@@ -959,9 +959,8 @@ internal partial class Configs
 	// mitigation, barrier and foreign heal, so health that is not falling on balance yields no
 	// look-ahead at all; it appears when the net trend turns downward and grows as it steepens.
 	//
-	// On by default: the owner's rule is that a default is the value that plays better, so new rules
-	// get tested (29.09.2026). The effect is not proven in play; with the health held steady it is
-	// exactly the old behaviour.
+	// On by default: with the health held steady it is exactly the old behaviour, so it can only
+	// act where health falls. The effect is not proven in play.
 	[UI("Heal ahead of incoming damage",
 		Description = "In a fight: heal thresholds read the HP a member will have when a heal started now lands, so "
 			+ "a falling tank is healed a GCD earlier.\nWhile HP holds steady, nothing changes.\nOff: thresholds "
@@ -969,8 +968,7 @@ internal partial class Configs
 		Filter = HealingActionCondition, Section = 1)]
 	public bool HealAheadOfDamage { get; set; } = true;
 
-	// The owner's proposal of 27.10.2026, as the loop left it (concept 08, "Schaden über Zeit: HoT gegen DoT", A432). On
-	// by default: his rule that a default is the value that plays better, so a new rule is tested (29.09.2026); its gain
+	// Concept 08, "Schaden über Zeit: HoT gegen DoT" (A432). On by default, as the model has it play better; its gain
 	// rests on the model, not on a fight measured with it.
 	[UI("Heal over time against an enemy's damage over time",
 		Description = "In a fight: as White Mage or Astrologian, a heal over time goes on whoever an enemy's damage "
@@ -979,8 +977,8 @@ internal partial class Configs
 		Filter = HealingActionCondition, Section = 1)]
 	public bool HotAgainstDot { get; set; } = true;
 
-	// The owner's proposal of 10.12.2026, as the loop left it (concept 07, "Ohne Gefahr trägt der HoT", A1041). On by
-	// default: his rule that a default is the value that plays better, so a new rule is tested (29.09.2026).
+	// Concept 07, "Ohne Gefahr trägt der HoT" (A1041). On by default: a member under a heal over time who is unhurt and
+	// unattacked needs no GCD heal, and aggro, a hit or falling health end it at once.
 	[UI("Leave a member out of danger to his heal over time",
 		Description = "In a fight outside PvP: a member under a heal over time, unhurt for 3 s and unattacked, is left to it.\n"
 			+ "Only above the critical line plus the largest hit here without aggro; aggro, a hit, falling health, a dangerous coming hit or marker end it.\n"
@@ -988,11 +986,11 @@ internal partial class Configs
 		Filter = HealingActionCondition, Section = 1)]
 	public bool HotOutOfDanger { get; set; } = true;
 
-	// The owner's triage (concept 07): whoever is closest to dying first, and at equal danger healer
+	// Triage (concept 07): whoever is closest to dying first, and at equal danger healer
 	// before tank before damage dealer. Class 1 - about to fall - is built and always on. This adds
 	// classes 2 and 3 in place of the role short-cuts, which pick a role outright once it is under its
-	// ratio and look at nobody else. On by default - the owner's rule for defaults (29.09.2026), and
-	// his own order of who is healed first; that it keeps more people alive is not shown in play.
+	// ratio and look at nobody else. On by default, as it is the order of who is healed first that
+	// concept 07 sets; that it keeps more people alive is not shown in play.
 	[UI("Choose the heal target by danger",
 		Description = "In a fight: a healer or tank under their threshold and being attacked is healed first, the "
 			+ "lowest HP first.\nDuring an announced area cast, whoever has the fewest HP left comes next.\nOff: "
@@ -1010,8 +1008,8 @@ internal partial class Configs
 	// before - which is how the 850 shipped entries keep their mitigation. Ratings arrive with play:
 	// in content that is repeated, one clear of the fight.
 	//
-	// On by default: it implements a shortcoming the user reported, and its fallback in every
-	// unknown case is the old behaviour. Whoever wants mitigation on everything turns it off.
+	// On by default: a Reprisal spent on a trivial tick is missing at the next real hit, and its
+	// fallback in every unknown case is the old behaviour. Whoever wants mitigation on everything turns it off.
 	[UI("Skip mitigation for small area casts",
 		Description = "In a fight: a measured area cast that leaves everybody above the healing line raises no party "
 			+ "mitigation, so Reprisal and Addle wait for a real hit.\nAn unmeasured cast is mitigated as "
@@ -1028,19 +1026,18 @@ internal partial class Configs
 	// "Heal ahead of incoming damage" above does not cover this: it extrapolates the observed trend,
 	// and a cast that has not landed yet leaves no trend.
 	//
-	// The owner's rule, and the reason this comes before mitigation rather than after: "die aktuelle
-	// hp liegt unter dem schadenswert. dann wäre aber eine heilung sinnvoll bis max maxhp. wenn dann
-	// die hp unter dem schadenswert liegt, sollte zusätzlich geschildet werden."
+	// Why this comes before mitigation rather than after: when the current health is below the size
+	// of the hit, a heal up to full health comes first; if the health is still below it, a barrier
+	// goes on as well.
 	//
 	// Asked where the hit would leave an unprotected member at or below HealthForDyingTanks (the
-	// critical class, concept 07) while he still has health to restore - the owner's "unter dem
-	// schadenswert", on the safe side as the holds' barrier reads it (A283). Asked
+	// critical class, concept 07) while he still has health to restore - below the size of the hit,
+	// on the safe side as the holds' barrier reads it (A283). Asked
 	// at the area heal thresholds before, it fired on a full party before every raidwide big enough
 	// to cross them, and the heals landed on full health (A292). Area casts only: a hit that reaches
 	// everybody is answered by area healing.
 	//
-	// On by default - the owner's rule for defaults (29.09.2026). Nothing changes for an action whose
-	// size has never been measured.
+	// On by default: nothing changes for an action whose size has never been measured.
 	[UI("Heal ahead of an announced area cast",
 		Description = "In a fight: when an announced area cast would leave a member about to fall, area healing goes "
 			+ "out before it lands.\nIt uses the cast's measured size and counts barriers; an unmeasured cast "
@@ -1053,7 +1050,7 @@ internal partial class Configs
 	// everyone once. The resolution the TODO named was an observation in play; the fight can measure
 	// it instead (A205): when a listed cast lands and leaves no damage entry on the living player, it
 	// did not reach him, and the next cast of it opens no area defence for him - until one does reach
-	// him again. On by default - the owner's rule for defaults (29.09.2026); the risk is a cast dodged
+	// him again. On by default, as it spends no defence on a hit that misses; the risk is a cast dodged
 	// last time and not dodged now, met without the area defence.
 	[UI("Skip area defence for casts that missed you",
 		Description = "In a fight: an area cast that missed you last time does not open your area defence; once it "
@@ -1076,8 +1073,8 @@ internal partial class Configs
 	// It was not buildable then: the per-action damage share did not exist, so the pre-filter had to
 	// carry the coarseness alone.
 	//
-	// On by default - the owner's rule for defaults (29.09.2026). Whether the extra cover is worth the
-	// cooldown is not established from the code.
+	// On by default, as only a cast measured at least as large as the largest barrier opens it. Whether the
+	// extra cover is worth the cooldown is not established from the code.
 	[UI("Mitigate a big area cast even when it is interruptible",
 		Description = "In a fight: an interruptible area cast also gets area mitigation when its measured damage is "
 			+ "at least the largest barrier and it lands within a GCD.\nOff: interruptible casts get none, as "
@@ -1102,8 +1099,8 @@ internal partial class Configs
 	// This closes the hole the size rating left: the reactive path has asked "is this hit worth a
 	// cooldown" since the large-barrier threshold went in, the proactive path never did.
 	//
-	// On by default - the owner's rule for defaults (29.09.2026) - and honestly a heuristic: nothing
-	// here proves the prediction refers to the cast that happens to be running.
+	// On by default, as it keeps the cooldown for the big hit; a heuristic: nothing here proves the
+	// prediction refers to the cast that happens to be running.
 	[UI("Hold a predicted mitigation while a small cast is running",
 		Description = "In a fight: a mitigation from a BossMod prediction waits while a small measured area cast "
 			+ "runs, so it covers the heavier one behind it.\nOff: the prediction is followed at once.",
@@ -1190,7 +1187,7 @@ internal partial class Configs
 		Filter = HealingActionCondition, Section = 3)]
 	private static readonly bool _friendlyPartyNPCHealRaise3 = true;
 
-	// Damage against the party's safety is each player's own choice; on is the owner's rule, safety first (A516).
+	// Damage against the party's safety is each player's own choice; on by default, as safety comes first (A516).
 	[ConditionBool, UI("Help heal figures only healing defeats as a non-healer",
 		Description = "In a fight: as Red Mage, Paladin or Summoner you help heal figures only healing defeats, like "
 			+ "Shinryu's Reiryu, when the healing coming is not enough in time.\nOff: you keep attacking.",
@@ -1304,8 +1301,8 @@ internal partial class Configs
 	Filter = Extra)]
 	private static readonly bool _noFallDamage = false;
 
-	// Concept 03, "Weben, Animationssperre und Latenz" (A753): measured, no set value. On by default, his requirement being
-	// that RSR replaces XivAlexander, NoClippy and BossMod's action tweaks.
+	// Concept 03, "Weben, Animationssperre und Latenz" (A753): measured, no set value. On by default, so RSR does the work
+	// of XivAlexander, NoClippy and BossMod's action tweaks without them.
 	[ConditionBool, UI("Remove lag-induced animation lock delay from instant casts",
 	Description = "In a fight: RSR takes the network round trip off each instant action's animation lock, so two "
 		+ "oGCDs fit between GCDs more often.\nHeld while XivAlexander, or NoClippy not taken over, runs.\nOff: "
@@ -1365,10 +1362,9 @@ internal partial class Configs
 	Filter = TargetConfig, Section = 1)]
 	private static readonly bool _chooseAttackMark = true;
 
-	// The owner's rule (16.10.2026): "bei der dot-verteilung sollte immer geschaut werden, welcher gegner die
-	// aktuell höchsten hp hat, so dass der maximale effekt beim schaden erzielt werden kann. danach immer der
-	// reihe nach wie die dots auslaufen." Concept 03, "Wahl des DoT-Ziels" (A295). On by default - the owner's
-	// rule for defaults (29.09.2026).
+	// A DoT goes first on the enemy with the most HP left, as it lives long enough for every tick to land; after that in
+	// the order the DoTs run out. Concept 03, "Wahl des DoT-Ziels" (A295). On by default, as a DoT on a target that dies
+	// before its ticks are paid is lost damage.
 	[ConditionBool, UI("Spread damage over time by HP, then by expiry",
 	Description = "In a fight: damage over time goes first on an enemy without it, the one with the most HP, then on "
 		+ "the one whose runs out first.\nOff: the targeting type decides, as for every other attack.",
@@ -1377,7 +1373,7 @@ internal partial class Configs
 
 	// Concept 03, "Gegner mit Stacheln" (A571): an enemy whose spikes damage its attackers is no target of an attack while
 	// they stand; an action that removes them may still take it. On by default: the reflection lands with every hit, the
-	// wait costs damage, not HP (the owner's rule: safety before damage).
+	// wait costs damage, not HP, and safety comes before damage.
 	[ConditionBool, UI("Do not attack enemies whose spikes damage their attackers",
 	Description = "In a fight: RSR does not attack an enemy whose spikes, counter or reflection would turn your kind "
 		+ "of attack back on you.\nAn action that removes that status may still target it.\nOff: RSR attacks it "

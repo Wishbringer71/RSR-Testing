@@ -8,7 +8,7 @@ public partial class CustomRotation
 {
 	/// <summary>
 	/// Whether "Tincture usage" allows a tincture in this content. A tincture is for a hard fight, to come through it and
-	/// end it sooner; it costs money (his rule, A501). Under "high-end only" that is the game's own high-end flag - not a
+	/// end it sooner; it costs money (A501). Under "high-end only" that is the game's own high-end flag - not a
 	/// training dummy, where nothing is survived or ended.
 	/// </summary>
 	internal static bool TinctureAllowedHere => DataCenter.CurrentTinctureUseType switch

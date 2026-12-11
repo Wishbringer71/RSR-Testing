@@ -71,18 +71,18 @@ public partial class CustomRotation
 
 
 	/// <summary>
-	/// The owner's rule of 04.10.2026 (concept 09, "Gemessener Tankbuster: das geringste
-	/// Mittel"): against a tankbuster the table has measured, the least means that survives it without
+	/// Concept 09, "Gemessener Tankbuster: das geringste Mittel": against a tankbuster the table has
+	/// measured, the least means that survives it without
 	/// risk. The cheapest set of the own mitigations available by the hit - one, or several stacked when one
 	/// is not enough; nothing when the hit is survivable as it stands. The invulnerability only when no set
-	/// survives - "mit kanonen auf spatzen schießen" otherwise - and then nothing else. Everything only when
-	/// the invulnerability is not there to use and even all own mitigation together does not reach, in the
-	/// hope of someone else's debuff or barrier (his precision). Recomputed every cycle, so a heal or a
+	/// survives - it would be spent on a hit a mitigation takes otherwise - and then nothing else. Everything
+	/// only when the invulnerability is not there to use and even all own mitigation together does not
+	/// reach, in the hope of someone else's debuff or barrier. Recomputed every cycle, so a heal or a
 	/// co-tank's Reprisal that lands before the hit shrinks the plan.
 	/// </summary>
 	/// <remarks>
 	/// Cheapest by the recast of what is spent: what costs the least cooldown leaves the most for the
-	/// next tankbuster (my reading of "geringstes notwendiges Mittel", not his rule). Risk-free by the
+	/// next tankbuster (one reading of "the least means", concept 09). Risk-free by the
 	/// forecast's figures: the highest hit ever measured, the HP now, only what still stands at impact.
 	/// </remarks>
 	private void UpdateTankbusterPlan()
@@ -181,7 +181,7 @@ public partial class CustomRotation
 		var candidates = PlanCandidates(cast, gcd, out var pending, out var standing);
 
 		// Without the plan option nothing presses a bundle for the player; hoping the rotation will is not
-		// "ohne Risiko" (his rule), so only what already stands or went out counts.
+		// risk-free, so only what already stands or went out counts.
 		if (!Service.Config.HoldMitigationUnderInvulnerability)
 		{
 			candidates.Clear();
@@ -229,7 +229,7 @@ public partial class CustomRotation
 			? slots
 			: -1;
 
-		// A refusal of the invulnerability never makes "everything" (the owner's note, 12.10.2026): what refuses it
+		// A refusal of the invulnerability never makes "everything": what refuses it
 		// in the game - a stun, amnesia - refuses every other ability alike, so nothing else would go out either.
 		// What RSR knows beforehand is availability (InvulnerabilityReadyBy), not a refusal.
 		var invulnerabilityAvailable = Service.Config.InvulnerabilityBeforeLethalTankbuster && invulnerability != null
@@ -253,7 +253,7 @@ public partial class CustomRotation
 			SetPlan(new TankbusterPlan(cast, Pick(candidates, all), false, false, After(predicted, candidates, all, out _, out _),
 				PressesLeft: pressesLeft));
 
-			// Everything goes, in the hope of someone else's help (his precision): every member and every
+			// Everything goes, in the hope of someone else's help: every member and every
 			// own mitigation that stands is needed.
 			foreach (var c in candidates)
 			{
@@ -413,12 +413,12 @@ public partial class CustomRotation
 	}
 
 	/// <summary>
-	/// The triage of his rule for Nascent Flash, for every help that takes a member a measured tankbuster
-	/// needs (concept 09, K2-K4): a healer in the critical class wins ("fällt der Heiler, fällt die Gruppe").
+	/// The triage for Nascent Flash, for every help that takes a member a measured tankbuster needs
+	/// (concept 09, K2-K4): a healer in the critical class wins, as the party falls with its healer.
 	/// Another tank in the critical class wins only while your invulnerability can take over and you are not
 	/// critical yourself - then both live. Without it he does not: your death without the member is measured
 	/// and certain, his critical state an uncertain one, and trading the certain for the uncertain is not
-	/// necessarily good for the group (his answer to D3). A damage dealer does not. When the help goes, the
+	/// necessarily good for the group (concept 09, D3). A damage dealer does not. When the help goes, the
 	/// plan reckons without the member and draws the invulnerability if nothing less survives.
 	/// </summary>
 	internal static bool HelpWinsTriage(IBattleChara member)
@@ -461,9 +461,9 @@ public partial class CustomRotation
 
 	/// <summary>
 	/// Whether the measured area cast now coming costs the group more, by the figures, than the one tank a
-	/// tankbuster kills without a needed member: it kills a healer ("fällt der Heiler, fällt die Gruppe"), or
-	/// more than one member. The owner's measure for a needed member against the party: the best result for
-	/// the group (concept 09, K1).
+	/// tankbuster kills without a needed member: it kills a healer, with whom the party falls, or more than
+	/// one member. The measure for a needed member against the party is the best result for the group
+	/// (concept 09, K1).
 	/// </summary>
 	protected static bool AnnouncedAreaHitCostsMoreThanATank
 	{
@@ -885,7 +885,7 @@ public partial class CustomRotation
 		}
 
 		// After the deadline a mitigation reaches the server only after the snapshot and changes nothing about the
-		// hit (his note: "alles nach schadenseingang bringt auch nix").
+		// hit: nothing after the damage lands helps.
 		if (MitigationDeadline(plan.Cast) <= 0f)
 		{
 			return false;
@@ -1061,7 +1061,7 @@ public partial class CustomRotation
 		}
 
 		// A figure the running game version has not confirmed holds nothing beside the plan: the rest of the defence goes
-		// as for an unmeasured tankbuster, in case a patch made the hit harder (his decision A451, concept 13, "Stufe 2").
+		// as for an unmeasured tankbuster, in case a patch made the hit harder (A451, concept 13, "Stufe 2").
 		if (!plan.Cast.Confirmed)
 		{
 			if (_unconfirmedTraced != plan.Cast.Serial)

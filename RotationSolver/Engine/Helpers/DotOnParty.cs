@@ -5,14 +5,13 @@ namespace RotationSolver.Engine.Helpers;
 
 /// <summary>
 /// Enemy damage over time on the party: measured tick by tick, learned per area and status, and how low it alone takes
-/// each member before a heal over time laid now would run out - the owner's proposal of 27.10.2026 (concept 08,
-/// "Schaden über Zeit: HoT gegen DoT", A432).
+/// each member before a heal over time laid now would run out (concept 08, "Schaden über Zeit: HoT gegen DoT", A432).
 /// </summary>
 /// <remarks>
 /// The game reports one aggregated tick per target for all its damage over time and one for all its heals over time,
 /// and a ground effect's tick apart with its status: ActorControl 0x605 and 0x604, the amount in the second parameter,
 /// the ground effect's status in the first (DeathRecap reads them so; cactbot LogGuide, line 24). The amount stands after
-/// a barrier - a tick a barrier swallowed whole reads 0 (his log of 25.10.2026). Before the first tick of a status its
+/// a barrier - a tick a barrier swallowed whole reads 0 (measured). Before the first tick of a status its
 /// strength comes from earlier hits in the same area; a status that states no end of its own counts with the lifetime it
 /// was seen to have there, and without one it is left to the heal thresholds. Guessing the rest from the ticks so far
 /// was tried in the model and refuted (A431). This class answers what is coming; whether that calls for a heal -

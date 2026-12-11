@@ -159,8 +159,8 @@ internal static partial class DataCenter
 	/// Aegis and Addle go out on area casts, sometimes not".</para>
 	///
 	/// <para><b>Why it is not a return to what A9 removed.</b> A9 took out a fallback that raised the
-	/// defence from the ENEMY COUNT - no evidence of danger at all, and the owner reported it firing
-	/// with nothing happening. This asks the opposite: it requires a figure measured from an actual
+	/// defence from the ENEMY COUNT - no evidence of danger at all, and it fired with nothing
+	/// happening. This asks the opposite: it requires a figure measured from an actual
 	/// landing, at or above what the largest barrier in the game absorbs. A cast nobody has been hit
 	/// by carries no figure and opens nothing.</para>
 	///

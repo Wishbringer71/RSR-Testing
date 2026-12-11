@@ -51,8 +51,8 @@ public partial class DancerRotation
 	}
 
 	/// <summary>
-	/// Whether the current dance partnership should be ended so Closed Position can pick again. The
-	/// owner's rule (concept 15, V5): while the partner is dead the partnership is lifted; while they
+	/// Whether the current dance partnership should be ended so Closed Position can pick again
+	/// (concept 15, V5): while the partner is dead the partnership is lifted; while they
 	/// carry the weakness of a raise, whoever would deal the most damage is chosen again; and once it
 	/// has run out, the choice is made again.
 	/// </summary>

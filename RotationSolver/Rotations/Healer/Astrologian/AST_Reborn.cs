@@ -94,7 +94,7 @@ public sealed partial class AST_Reborn : AstrologianRotation
 	[RotationConfig(CombatType.PvE, Name = "Minimum HP threshold party member needs to be to use Essential Dignity last charge")]
 	public float EssentialDignityLast { get; set; } = 0.6f;
 
-	// The owner's rule, first built for Benediction (BenedictionNeedsThreat): an emergency measure only
+	// First built for Benediction (BenedictionNeedsThreat): an emergency measure only
 	// where there is danger, otherwise a HoT and the smaller heals are enough. Every healer carries one,
 	// so the rule reads the same shared choice (CustomRotation.ChooseLastResort) on each: since 10.12.2026 only where the
 	// smaller heals in the time left would not keep the member alive, and the cheaper instant heal in its place where it

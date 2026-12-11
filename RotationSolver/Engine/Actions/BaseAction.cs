@@ -339,8 +339,8 @@ public partial class BaseAction : IBaseAction
 
 		// Help aimed at another member that takes away what the tankbuster plan cannot do without - the
 		// same button, recast group or gauge - waits for the plan's member, unless the member it helps wins
-		// the triage of the owner's rule: a healer in the critical class, or a tank there while the player
-		// is not (concept 09, "Andere Pfade, die dem Plan ein Glied nehmen", K2-K4). A command is his decision.
+		// the triage: a healer in the critical class, or a tank there while the player is not (concept 09,
+		// "Andere Pfade, die dem Plan ein Glied nehmen", K2-K4). A command is the player's own decision.
 		if (!IBaseAction.ForceEnable && Setting.IsFriendly
 			&& PreviewTarget.Value.Target is { } helped && Player.Object is { } helper
 			&& helped.GameObjectId != helper.GameObjectId
@@ -349,8 +349,7 @@ public partial class BaseAction : IBaseAction
 			return ActionTracer.Reject(this, "TakesWhatTheTankbusterPlanNeeds");
 		}
 
-		// A damage area of its own stays where it is laid; a pack still on the move walks out of it (the owner's rule,
-		// 25.10.2026, concept 04, A350). Laid at the player's feet or around the target, as the action's range says. An
+		// A damage area of its own stays where it is laid; a pack still on the move walks out of it (concept 04, A350). Laid at the player's feet or around the target, as the action's range says. An
 		// action reached only through another button - a ninjutsu, a step of Ten Chi Jin - cannot sit on a hotbar
 		// (IsPlayerAction): it is decided where its sequence begins, and the rotation asks there. An area that is only the
 		// additional effect of a hit is weighed by the rotation against the hit (ActionTooltip.LaysDamageArea).

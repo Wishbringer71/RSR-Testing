@@ -112,8 +112,8 @@ internal sealed class CrucibleTeamWindow : RecommendationWindow
 
 		Footer();
 
-		// A821 (his rule of 15.11.2026): with the team as recommended there is nothing to apply - "Start" starts the board,
-		// with the event the game's start button sends, measured in his trace (A846, concept 21, K7).
+		// A821: with the team as recommended there is nothing to apply - "Start" starts the board, with the event the
+		// game's start button sends, measured in a trace (A846, concept 21, K7).
 		var ready = picks.Count > 0 && !BeastmasterRotation.CrucibleTeamRequestRunning && team.Count == wanted.Count
 			&& wanted.TrueForAll(team.Contains);
 		var whyNoStart = string.Empty;

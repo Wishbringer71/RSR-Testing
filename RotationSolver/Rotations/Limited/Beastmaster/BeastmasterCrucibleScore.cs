@@ -59,7 +59,7 @@ public partial class BeastmasterRotation
 	/// <summary>
 	/// K15 (A908): the final fight ends within as many GCDs as healing items are held, plus one for the item to land - the
 	/// window in which the spare healing fills him up for the score. A heal that comes too early costs only an item that is
-	/// worthless after the fight; one that comes too late cost "Unversehrter Bändiger" in three of his runs of 18.11.2026.
+	/// worthless after the fight; one that comes too late cost "Unversehrter Bändiger" in three measured runs.
 	/// </summary>
 	private static bool FinalFightEndsWithin(int healItems) => InCombat && CrucibleBoard.IsFinalFight && DataCenter.IsPackTimeToKillKnown
 		&& DataCenter.PackTimeToKill <= DataCenter.DefaultGCDTotal * (healItems + 1);

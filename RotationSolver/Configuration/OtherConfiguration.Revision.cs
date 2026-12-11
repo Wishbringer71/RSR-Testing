@@ -154,7 +154,7 @@ internal partial class OtherConfiguration
 	/// Whether the running game version has confirmed the area table's figure for <paramref name="actionId"/>: one clean
 	/// reading at least in the running layer. Asked by every reader that would leave protection out on the figure; an
 	/// entry taken over from an earlier version, or from the file before the revisions, counts there as unrated until it
-	/// lands again (concept 13, "Stufe 2", his decision A451).
+	/// lands again (concept 13, "Stufe 2", A451).
 	/// </summary>
 	internal static bool AreaShareConfirmed(uint actionId) => AreaRevision.Confirmed(actionId);
 

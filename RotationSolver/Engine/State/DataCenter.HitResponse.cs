@@ -29,8 +29,8 @@ internal static partial class DataCenter
 	/// health a heal can restore. <paramref name="who"/> names the first such member.
 	/// </summary>
 	/// <remarks>
-	/// <para>The owner's second stage: "die aktuelle hp liegt unter dem schadenswert. dann wäre aber eine heilung
-	/// sinnvoll bis max maxhp." A heal comes first where the hit reaches the health a member has; concept 08's table
+	/// <para>The second stage: where the current health is below the size of the hit, a heal up to full health
+	/// comes first. A heal comes first where the hit reaches the health a member has; concept 08's table
 	/// answers a hit below it with cover alone. Asked on the critical class's footing rather than at zero, as the
 	/// barrier of the holds is (A159, A283): a member the hit leaves at a few percent is lost to the next tick, so
 	/// the safe direction is to heal him first. The member is then missing at least one minus the hit's share minus
@@ -62,8 +62,8 @@ internal static partial class DataCenter
 	/// the damage has no measured size). Concept 07, "Der letzte Ausweg" (A1040).
 	/// </summary>
 	/// <remarks>
-	/// <para>The owner's rule of 10.12.2026: the last-resort heal goes only "wenn andere heals und hots in der verbleibenden
-	/// zeit nicht zum überleben ausreichen", and "wieviel schaden voraussichtlich entstehen wird" counts. A heal GCD begun at
+	/// <para>The last-resort heal goes only when other heals and HoTs do not keep the member alive in the time left, and
+	/// the damage expected to land counts. A heal GCD begun at
 	/// the next free GCD has landed after the time left to it plus one GCD - a GCD rather than the heal's cast, so the
 	/// doubt frees the last resort earlier. Damage landing later meets the smaller heals first; asked again every frame,
 	/// the last resort is freed as it comes closer while they have not been enough.</para>
@@ -73,8 +73,8 @@ internal static partial class DataCenter
 	/// <para>The measured hits landing in that time are added up: two hits of ten percent each leave a member at 28 % at 8 %,
 	/// though each alone leaves 18 %. An enemy that targets the member (<see cref="TargetedPartyMembers"/>) lands its
 	/// auto-attacks in that time too, and with them actions without a cast bar, later hits of a cast and damage over time that
-	/// no figure foresees: the whole deficit, as before the rule - the owner's "erst bei aggro oder schadensevent müsste
-	/// stärker geheilt werden" (10.12.2026; concept 07, "Autoangriffe im letzten Ausweg", A1046).</para>
+	/// no figure foresees: the whole deficit, as before the rule - aggro or a damage event is what calls for the stronger
+	/// heal (concept 07, "Autoangriffe im letzten Ausweg", A1046).</para>
 	/// <para><see cref="LastResortRelied"/> lists every measured hit the member survives by their sum, with the seconds until
 	/// it lands: what a hold rests on, for <see cref="LastResortHeal.NoteHeld"/>. All of them, as any one can be the hit
 	/// that proves larger than its figure (concept 07, "Lernen im Spiel").</para>
@@ -186,7 +186,7 @@ internal static partial class DataCenter
 		}
 
 		// The measured hits together, against the health he has. No hit, no danger from hits: a member low by his own early
-		// attack meets a heal and a heal over time first (the owner's rule of 10.12.2026).
+		// attack meets a heal and a heal over time first (concept 07, "Der letzte Ausweg").
 		var endangered = total > 0f && health - total <= line;
 		if (endangered)
 		{

@@ -26,7 +26,7 @@ namespace RotationSolver.Engine.Helpers;
 /// enemies casting;</item>
 /// <item>a party member whose status makes them the eye when it expires (Glassy-eyed).</item>
 /// </list>
-/// It works without BossModReborn running (his rule of 13.11.2026).
+/// It works without BossModReborn running.
 /// </summary>
 internal static partial class GazeWatch
 {

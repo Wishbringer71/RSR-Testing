@@ -180,8 +180,8 @@ public partial struct ActionTargetInfo
 			canTargets = WithinGapCloserBound(canTargets, (ActionID)action.ID);
 		}
 
-		// A Walking Dead bearer who is carried by his own attacks is supported with a HoT only, the
-		// owner's rule (concept 09): a heal action that grants no HoT does not take him as its target
+		// A Walking Dead bearer who is carried by his own attacks is supported with a HoT only
+		// (concept 09): a heal action that grants no HoT does not take him as its target
 		// until StatusHelper.WalkingDeadCarriedBySelfHeal releases him. Here rather than in
 		// FindHealTarget, because only this layer knows which action is asking, and FindTargetByType
 		// is public and has no action to ask.
@@ -549,8 +549,8 @@ public partial struct ActionTargetInfo
 				}
 
 				// Standing at the target, the dash does not move the player, and there is nothing
-				// for this check to decide. Owner's report, Summoner: "wenn der beschwörer bereits
-				// beim boss steht (0 yalm), dann wäre der gapcloser nur noch damage und kein risiko".
+				// for this check to decide: a Summoner already at the boss (0 yalms) gains only damage
+				// from the gap closer and runs no risk.
 				// Asking whether the line to the target is safe measured a path that is never taken,
 				// and an area under the boss withheld the ability from a player already standing in
 				// it. Where he stands is a different question, and refusing the action does not

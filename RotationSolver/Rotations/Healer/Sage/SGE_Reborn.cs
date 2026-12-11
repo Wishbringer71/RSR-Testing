@@ -40,7 +40,7 @@ public sealed partial class SGE_Reborn : SageRotation
 	[RotationConfig(CombatType.PvE, Name = "Enable Swiftcast Restriction Logic to attempt to prevent actions other than Raise when you have swiftcast")]
 	public bool SwiftLogic { get; set; } = true;
 
-	// The owner's rule, first built for Benediction (BenedictionNeedsThreat): an emergency measure only
+	// First built for Benediction (BenedictionNeedsThreat): an emergency measure only
 	// where there is danger, otherwise a HoT and the smaller heals are enough. Every healer carries one,
 	// so the rule reads the same shared choice (CustomRotation.ChooseLastResort) on each: since 10.12.2026 only where the
 	// smaller heals in the time left would not keep the member alive, and the cheaper instant heal in its place where it
@@ -50,12 +50,11 @@ public sealed partial class SGE_Reborn : SageRotation
 			+ "Adds up the measured hits a heal spell can no longer answer; an attacking enemy counts unmeasured; after a raise, only after the protection.\nOff: the health threshold alone decides.")]
 	public bool TaurocholeNeedsThreat { get; set; } = true;
 
-	// The owner's rule for shield healers (concept 15, V1): the same pull upkeep as the white mage's
+	// Shield healers (concept 15, V1): the same pull upkeep as the white mage's
 	// Regen, with a barrier, renewed when it runs out or is used up, instant so it can be cast while
-	// running. On by default: the owner asked for exactly this (27.09.2026, "erneuerung bei ablauf/verfall
-	// solange walltowall läuft", and MP-costing shields are fine as long as they are instant). The renewal
-	// on every break is what 5755ad5b removed on 05.09.2026 as a barrier kept up without a request; his rule
-	// is that request (A251).
+	// running. On by default: renewed when it runs out or breaks while a wall-to-wall pull lasts, and an
+	// MP-costing shield is fine as long as it is instant. The renewal on every break is what 5755ad5b removed as a barrier kept up without a
+	// request; concept 15, V1, is that request (A251).
 	[RotationConfig(CombatType.PvE, Name = "Keep Eukrasian Diagnosis on the tank through a pull",
 		Tooltip = "In a fight: in dungeons, Eukrasian Diagnosis goes on the tank as he closes in and is renewed "
 			+ "whenever its barrier breaks, at the cost of Dosis GCDs.\nIt stops while your MP would not cover "

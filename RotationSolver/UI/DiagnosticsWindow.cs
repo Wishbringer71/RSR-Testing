@@ -9,7 +9,7 @@ namespace RotationSolver.UI;
 /// They used to live only in the configuration window - the AoE store and the last rated hit in the
 /// list tab, the potion reason in the action detail behind Debug Mode, the rotation's own status in
 /// the rotation tab - and nobody has that window open while fighting. A line that is only visible
-/// when the fight is over is the later evaluation the owner ruled out; this window shows the same
+/// when the fight is over is a later evaluation, not a decision in the fight; this window shows the same
 /// lines while the decision is being made.
 /// </summary>
 internal sealed class DiagnosticsWindow : Window

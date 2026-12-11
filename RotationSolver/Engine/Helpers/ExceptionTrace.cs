@@ -6,9 +6,9 @@ using ECommons.Logging;
 namespace RotationSolver.Engine.Helpers;
 
 /// <summary>
-/// Concept 24, "Ursachen, nicht nur Symptome" (A798; his rule of 14.11.2026: "die ausnahme verhindert ja nur das ergebnis
-/// crash. es ist also nur symptombehandlung. ursachenforschung muss dennoch sein"): every .NET exception that arises in
-/// RSR's code - caught later or not - is reported the first time per place and session, in the defence trace he uploads
+/// Concept 24, "Ursachen, nicht nur Symptome" (A798): a caught exception prevents only the crash, it treats the symptom,
+/// and the cause still has to be found. Every .NET exception that arises in
+/// RSR's code - caught later or not - is reported the first time per place and session, in the defence trace
 /// and with its stack as an error in the Dalamud log, which shows at every log level. A catch keeps the game alive; this
 /// keeps the cause visible.
 /// </summary>

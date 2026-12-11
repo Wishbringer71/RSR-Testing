@@ -9,10 +9,9 @@ namespace RotationSolver.UI.Windows;
 /// <summary>
 /// The one frame of RSR's recommendation windows (Crucible team, shop, treasure, campsite, route; Masked Carnivale set):
 /// the scheme of RebornMaterial pushed for the whole window, sections as cards, a recommended line with a chip, reasons
-/// and notes in the muted role, actions as Material buttons (concept 03, "Hilfsfenster", A633; the owner's proposal of
-/// 06.11.2026).
+/// and notes in the muted role, actions as Material buttons (concept 03, "Hilfsfenster", A633).
 ///
-/// Size and type follow the general rules of legibility, not a library's defaults (A654; the owner's rules of 07.11.2026).
+/// Size and type follow the general rules of legibility, not a library's defaults (A654).
 /// The window is resizable in both directions. It opens as wide as its texts need - one line up to 75 characters, longer
 /// ones broken at 65 - and never gets narrower than 50 characters of a text or than a title, chip or button, so nothing is
 /// cut off. Its height is its content's down to the bottom of the screen and follows a change of content or width,
@@ -20,7 +19,7 @@ namespace RotationSolver.UI.Windows;
 /// characters of the text itself while it is drawn, and applied before the next frame. `window_layout_model.py` runs
 /// this frame in Dear ImGui.
 ///
-/// A816 (the owner's rule of 14.11.2026, his reproach of 15.11.2026 with a picture of the team window): the window is never
+/// A816: the window is never
 /// taller than the screen and moves up where it would reach past its bottom; what follows <see cref="Footer"/> - the action
 /// and its status - stands below the scrolled content, always in sight; a <see cref="List"/> spreads over as many columns
 /// as keep the window no taller than wide while every column keeps 50 characters and all fit the screen.

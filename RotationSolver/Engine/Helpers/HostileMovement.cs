@@ -8,14 +8,14 @@ namespace RotationSolver.Engine.Helpers;
 /// bleiben", A350-A354).
 /// </summary>
 /// <remarks>
-/// <para>The owner's hints (25.10.2026): enemies move about inside an area without leaving it; and in a big pull not all
-/// fit into it - one pushing in pushes another out and takes its place - while enemies die over time, so "es kann nicht
-/// einfach nur ein zähler der gegner innerhalb der schadensfläche sein". What wastes an area is the pack moving on, not
+/// <para>Enemies move about inside an area without leaving it; and in a big pull not all fit into it - one pushing in
+/// pushes another out and takes its place - while enemies die over time, so a plain count of the enemies inside the area
+/// cannot be it. What wastes an area is the pack moving on, not
 /// an enemy shifting inside it, a swap at its edge or a death. The count compares the same enemies: a swap leaves it, a
 /// death leaves both sides, a pack moving on takes it down. A rule that let nobody leave was open only 14-51 % of the
 /// time a big pull stayed in the model; this one 61-75 %, and it closes on a pack moving on within the GCD
 /// (damage_area_model.py).</para>
-/// <para>His further hint: a tank stops on the way to pick up the next group with an area attack that draws enmity and,
+/// <para>A tank stops on the way to pick up the next group with an area attack that draws enmity and,
 /// since his rotation may be elsewhere just then, waits until it has gone out before he moves on. That group stood idle
 /// where it was - by its track it has stayed - and the pack he brought settles around him while he waits; in the model
 /// the area went out at every such stop. An enemy out of combat in the area or within the tank's reach is one he is

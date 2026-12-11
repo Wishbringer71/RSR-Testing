@@ -28,7 +28,7 @@ internal static class UpdateCost
 	// (DataCenter.ResetAllRecords) - 210 of 216 fights in the traces of 24.-25.10.2026 showed "party of 0" (A365).
 	private static int _party;
 
-	// Which steps of the cycle carry the time (TODO, "erst erheben, welche Teile des Schritts die Zeit tragen", A310):
+	// Which steps of the cycle carry the time (A310):
 	// the time since the last step began goes to that step. Per fight the sum and the longest per step, and the
 	// steps of the slowest cycle with the garbage collections that ran during it - a collection stops every managed
 	// thread, so a pause caused by another plugin's allocations shows up in whichever step was running.
@@ -40,8 +40,8 @@ internal static class UpdateCost
 	// A method is compiled on its first call; the stalls of up to 64 ms fell into the first fight of a session or onto a new
 	// path, never with a garbage collection. This tells compiling from any other first-time cost.
 	// A744 (concept 24, "Entscheiden erst, wenn gedrückt werden kann"): the rotation step's time in cycles where the gate
-	// would not press anyway - a cast running past the lead, or the animation lock. The owner's thought (13.11.2026): the
-	// decision is computed and thrown away there; this measures how much of the step that is.
+	// would not press anyway - a cast running past the lead, or the animation lock. The decision is computed and thrown
+	// away there; this measures how much of the step that is.
 	private const string RotationStep = "next action (rotation)";
 	private static bool _gateClosed;
 	private static int _gateClosedCycles;

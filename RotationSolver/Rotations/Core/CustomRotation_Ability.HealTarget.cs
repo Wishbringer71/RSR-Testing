@@ -139,7 +139,7 @@ public partial class CustomRotation
 
 	/// <summary>
 	/// Swiftcast is held for this job's raise: the raise and Swiftcast are learned at the current level, and the player
-	/// raises with Swiftcast ("Raise with Swiftcast or Dualcast"). The owner's rule (A503): damage comes far more often
+	/// raises with Swiftcast ("Raise with Swiftcast or Dualcast"). A503: damage comes far more often
 	/// than a raise, so a Swiftcast spent on damage is rarely there when someone dies.
 	/// </summary>
 	protected bool SwiftcastKeptForRaise => Service.Config.RaisePlayerBySwift && Raise is { EnoughLevel: true } && SwiftcastPvE.EnoughLevel;

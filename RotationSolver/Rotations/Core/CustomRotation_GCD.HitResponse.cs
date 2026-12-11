@@ -22,9 +22,8 @@ public partial class CustomRotation
 	/// interruptible, a cast on one target a sleep has stopped before, or a cast seen to lay a harmful status on a member or
 	/// to strengthen or heal an enemy (SleepInterruptWatch.IsCastWorthStopping) - while
 	/// enough of it is left: first with the job's own stopper (<see cref="StopEnemyCastByJob"/>),
-	/// otherwise with Sleep or Repose. The owner's experiment of 18.10.2026, "kann sleep der magiewirkenden klassen
-	/// unterbrechen?", and his rules of 23.10.2026: the stop is the melee interrupt's counterpart, and "wenn holy stunnen
-	/// kann, ist das vorzuziehen" (concept 08, "Ein gegnerisches Wirken stoppen"). Healers and casters together: the
+	/// otherwise with Sleep or Repose. The stop is the melee interrupt's counterpart, and a job's own stun - Holy's -
+	/// goes before a sleep (concept 08, "Ein gegnerisches Wirken stoppen"). Healers and casters together: the
 	/// roles without an interrupt. What came of each sleep, and what it learns, is SleepInterruptWatch's.
 	/// </summary>
 	private bool StopEnemyCast(out IAction? act)
@@ -37,7 +36,7 @@ public partial class CustomRotation
 			return false;
 		}
 
-		// His rule: Swiftcast stays for raises, and a stop under it would spend it. Dualcast and Triplecast are
+		// Swiftcast stays for raises, and a stop under it would spend it. Dualcast and Triplecast are
 		// spent on whatever spell comes next, so a stop may take them.
 		if (StatusHelper.PlayerHasStatus(true, StatusID.Swiftcast))
 		{
@@ -197,7 +196,7 @@ public partial class CustomRotation
 		}
 
 		// The awake enemies attacking the party; of those not fought (the player's target, a tank's), the one with the most
-		// HP left sleeps first. The tank takes the next sleeper once the other attackers are dead (his precision, A836).
+		// HP left sleeps first. The tank takes the next sleeper once the other attackers are dead (A836).
 		// A sleep with an area (the caster's, G6) goes where it puts the most attackers to sleep that stay asleep - the
 		// middle of a pack -, an area that would shorten a running sleep counting against it; HP and id decide only then.
 		var radius = sleep.Info.EffectRange;
@@ -310,7 +309,7 @@ public partial class CustomRotation
 	// What bars a sleep on this enemy, first or renewed: a sleep of the player's on it not shown yet, its kind or the
 	// sleeps it took this fight (SleepInterruptWatch), and in the casters' area an enemy not fighting yet or one no attack
 	// may hit other than a sleeper - the rule target skips the action's own check of that area. The fought target in that
-	// area sleeps along and wakes at the next attack (his hint, 16.11.2026, A836).
+	// area sleeps along and wakes at the next attack (A836).
 	private static bool CanSleep(IBattleChara enemy, IBaseAction sleep)
 	{
 		var radius = sleep.Info.EffectRange;

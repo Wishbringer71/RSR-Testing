@@ -63,7 +63,7 @@ internal static class CrucibleRoute
 
 	/// <summary>
 	/// Whether the space RSR follows the run on is done: a campsite, shop or treasure as soon as its window opened, a battle once
-	/// a fight ran and ended after its horn screen named it (concept 21, K10 "Weg", "Wann"; his rule of 07.11.2026).
+	/// a fight ran and ended after its horn screen named it (concept 21, K10 "Weg", "Wann"; A656).
 	/// </summary>
 	internal static bool CurrentDone => _done;
 

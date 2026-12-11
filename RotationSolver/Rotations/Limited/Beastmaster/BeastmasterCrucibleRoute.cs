@@ -9,7 +9,7 @@ using Space = RotationSolver.Engine.Helpers.CrucibleRoute.Space;
 namespace RotationSolver.Rotations.Limited.Beastmaster;
 
 /// <summary>
-/// K10 "Weg" of the Crucible (concept 21, A632, A656; the owner's rules of 06.11.2026 and 07.11.2026): at the next fork of the
+/// K10 "Weg" of the Crucible (concept 21, A632, A656): at the next fork of the
 /// board, which way to take - once the space the run stands on is done, by the player's HP and healing items, the final fight's
 /// healers and the measured load of a fight, up to the next rest after the ways meet again; each way named by its side on the
 /// drawn board and its spaces, the recommendation with its reason against the others.
@@ -77,11 +77,11 @@ public partial class BeastmasterRotation
 
 		_routeWindow = window;
 
-		// A821 (his rules of 15.11.2026): the way shows once no window of the board is open - shop, treasure, the loot of a
-		// fight, campsite, result - and he can move: each of them changes what it counts with.
+		// A821: the way shows once no window of the board is open - shop, treasure, the loot of a
+		// fight, campsite, result - and the player can move: each of them changes what it counts with.
 		var boardWindowOpen = window != Space.None || Visible("XBMContentsBooty") || Visible("XBMResult") || Visible("XBMPetParty");
 
-		// The way is chosen after the space's fight, with the HP that fight left (his rule of 07.11.2026).
+		// The way is chosen after the space's fight, with the HP that fight left (A656).
 		var at = CrucibleRoute.Current;
 		if (!hint || InCombat || boardWindowOpen || GenericHelpers.IsOccupied() || !CrucibleRoute.CurrentDone
 			|| CrucibleRoute.Map is not { } map || at < 0 || at >= map.Next.Length
@@ -374,8 +374,8 @@ public partial class BeastmasterRotation
 			? "the end of the board"
 			: map.Nodes[stop].Kind == Space.Boss ? "the final fight" : $"the campsite at move {map.Nodes[stop].Move}";
 
-		// A way from a space: through it and on to the final fight, included (A663, his rule of 07.11.2026: "sich immer auf die
-		// summe der anstehenden kämpfe ausrichten"); at a fork the better way, a random space at worst.
+		// A way from a space: through it and on to the final fight, included, as the sum of the coming fights decides (A663);
+		// at a fork the better way, a random space at worst.
 		RouteState Walk(int index, RouteState state, bool merged, int depth)
 		{
 			var node = map.Nodes[index];

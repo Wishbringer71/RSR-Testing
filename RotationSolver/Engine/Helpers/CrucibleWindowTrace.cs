@@ -75,7 +75,7 @@ internal static class CrucibleWindowTrace
 	}
 
 	// K7 (A799): the board's result window - per familiar of the team its rank before and after the run, not synced, read in
-	// his trace of 14.11.2026: value 72 the count, from 73 the icons (242000 plus the Bestiary number), from 121 the ranks
+	// a trace: value 72 the count, from 73 the icons (242000 plus the Bestiary number), from 121 the ranks
 	// before and from 137 after, in blocks of 16.
 	private const string ResultWindow = "XBMResult";
 	private const int ResultCount = 72;
@@ -86,7 +86,7 @@ internal static class CrucibleWindowTrace
 	private const int FamiliarIconBase = 242000;
 
 	// A1011 (concept 21, P7): the result window's player HP at the end (value 11) and the points they brought (value 12),
-	// read in his 39 results of 15.11. to 05.12.2026 (the points on one line with the HP on each board).
+	// read in 39 result windows (the points on one line with the HP on each board).
 	private const int ResultHp = 11;
 	private const int ResultHpPoints = 12;
 	private const string ResultHpSeen = "XBMResult hp points";
@@ -142,7 +142,7 @@ internal static class CrucibleWindowTrace
 	}
 
 	// K13 (A808): the windows that list the gear held, each from its first value - ten places of five values (held, -, icon,
-	// XBMItem row, name), read in his traces of 11 to 14.11.2026 (the Sacrifice Ring on place 1 in each).
+	// XBMItem row, name), read in four days of traces (the Sacrifice Ring on place 1 in each).
 	private const int HudGearFirst = 60;
 	private const int TreasureGearFirst = 75;
 	private const int BootyGearFirst = 78;

@@ -6,12 +6,12 @@ public partial class CustomRotation
 	// Abwehrsperren"). The holds themselves are special rules of single jobs - a white mage stretching
 	// its party mitigation, a dark knight keeping its burst window for damage, a machinist not weaving
 	// during Overheat - and each is right only while the party is safe. That condition is the same for
-	// all of them, so it is asked here once: the owner's order puts the survival of the party above
+	// all of them, so it is asked here once: the survival of the party comes before
 	// anything a hold saves (concept 09, "Jede Rückhaltung wird erst geprüft, wenn Stufe 1 gesichert
 	// ist"), and a rule that sits on one job would leave the same situation open on every other.
 	//
-	// Not every early return is a hold of this kind. A hold that protects another safety rule of the
-	// owner's (Swiftcast kept for a raise, the Living Dead window, a heal ban) or one the game imposes
+	// Not every early return is a hold of this kind. A hold that protects another safety rule
+	// (Swiftcast kept for a raise, the Living Dead window, a heal ban) or one the game imposes
 	// (no action possible at all) is not a strategic choice and does not come through here; nor is a
 	// hold a setting's own text orders without exception (Prioritize Microcosmos, Prevent the use of
 	// defense abilities during burst), because the setting text binds.
@@ -75,7 +75,7 @@ public partial class CustomRotation
 	/// <summary>
 	/// Whether a strategic hold of a heal the player casts on the party stands. It yields when no
 	/// healer in the party is alive, or when the healers do not keep up: a living member stands in the
-	/// critical class. The owner's rule for a damage dealer's heal (14.10.2026): heal when it is needed
+	/// critical class. A damage dealer's heal goes when it is needed
 	/// and the healers are dead or cannot keep up, for instance without mana - own damage is worth
 	/// nothing when others die and deal none. A healer short of mana shows here by its effect, a member
 	/// falling into the critical class, not by reading the mana itself.
@@ -109,8 +109,8 @@ public partial class CustomRotation
 	/// <summary>
 	/// Whether a rotation's GCD heals may go while its "Use GCDs to heal" is off: when no other healer is alive - a
 	/// healer leaves them to the co-healer, a tank or damage dealer to the healers - or when those healers do not keep
-	/// up, a living member in the critical class (<see cref="HoldPartyHeal"/>). The owner's rule for a heal that waits
-	/// on the healers (14.10.2026) and the universal layer every strategic hold yields to; until A360 the setting held
+	/// up, a living member in the critical class (<see cref="HoldPartyHeal"/>). The rule for a heal that waits on the
+	/// healers, and the universal layer every strategic hold yields to; until A360 the setting held
 	/// them even for a member about to fall while another healer lived. One definition for the seven rotations that
 	/// carried the check as their own copy.
 	/// </summary>
@@ -427,7 +427,7 @@ public partial class CustomRotation
 	/// <remarks>
 	/// Such a heal - the White Mage's lilies at the cap - goes out whatever the party's health. Spent just
 	/// before a raidwide it lands on full health and is gone; spent after it, the same GCD heals what the
-	/// raidwide took. His note of 15.10.2026: "bei direkt aoe-heals jedoch verschwendung" (A292). Read from
+	/// raidwide took: an area heal right before it is wasted (A292). Read from
 	/// the recognition (<see cref="DataCenter.AreaHitAnnounced"/>), not from the mitigation verdict: any area
 	/// hit leaves health to restore. Not a strategic hold of the kind above, so it does not yield to danger;
 	/// a member in danger is healed through the heal flags, where the same action is the first choice.

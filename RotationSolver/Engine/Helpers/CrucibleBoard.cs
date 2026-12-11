@@ -119,14 +119,14 @@ internal static class CrucibleBoard
 	// (ECommons EffectEntry.AttackType; the third byte of ACT's effect flags) - the game's layout of a hit, not a tuned value.
 	private const int AspectShift = 4;
 
-	// A582: the weakness bonus measured in his logs of 04 and 05.11.2026 - 18 pairs of enemies of one resistance grade on the
+	// A582: the weakness bonus measured in 18 pairs of enemies of one resistance grade on the
 	// first board, weighted 1.271 -, until this board measures its own. A fallback from measurement, not a game value.
 	private const float WeaknessBonusFallback = 0.27f;
 	private static readonly Dictionary<byte, HashSet<uint>> _hitElements = [];
 
 	// A586: the familiars' damage by source since RSR loaded - auto-attack, Trick, Tempered Release, the rest (Parting Blow's
-	// Aetheric Burst) -, and the shares measured on the first board in his logs of 04 and 05.11.2026 (74,200 damage of all
-	// familiars: 32, 18, 19 and 32 %) until every source has hit.
+	// Aetheric Burst) -, and the shares measured on the first board (74,200 damage of all familiars: 32, 18, 19 and 32 %)
+	// until every source has hit.
 	private static double _familiarAuto, _familiarTrick, _familiarRelease, _familiarOther;
 	private static readonly (float Auto, float Trick, float Release, float Parting) FamiliarSharesFallback = (0.32f, 0.18f, 0.19f, 0.32f);
 	private static readonly Dictionary<uint, HashSet<uint>> _actionElementsSeen = [];
@@ -150,8 +150,8 @@ internal static class CrucibleBoard
 
 	// A830: the player's own damage on the enemies since RSR loaded - all of it and its physical and magic parts by the attack
 	// type of each hit -, and per action his critical and his plain hits, for his share of the team's damage and what a
-	// critical hit adds. Until measured, his log of 15.11.2026 (ACT, Crucible, two sessions): 68 % of the team's damage was
-	// his, a critical hit dealt 1.42 times a plain one - fallbacks from measurement, not game values.
+	// critical hit adds. Until measured, as measured in two Crucible sessions: 68 % of the team's damage was the player's,
+	// a critical hit dealt 1.42 times a plain one - fallbacks from measurement, not game values.
 	private static double _playerDamage, _playerPhysical, _playerMagic;
 
 	// Review A830: the familiars' damage by its kind, and the player's damage taken in all and from enemy auto-attacks - the
@@ -161,8 +161,8 @@ internal static class CrucibleBoard
 	private const float PlayerShareFallback = 0.68f;
 	private const float CritGainFallback = 0.42f;
 
-	// A830: until measured, the share of his damage taken that came from enemy auto-attacks in his log of 15.11.2026 (ACT,
-	// board 2: 3,239 of 5,631) - a fallback from measurement, not a game value.
+	// A830: until measured, the share of the player's damage taken that came from enemy auto-attacks, as measured on board 2
+	// (3,239 of 5,631) - a fallback from measurement, not a game value.
 	private const float AutoTakenFallback = 0.57f;
 
 	// The game's mark of a critical hit in an effect's first parameter (ACT's effect flags 0x2000, measured 15.11.2026).
@@ -200,7 +200,7 @@ internal static class CrucibleBoard
 
 	// A1016 (concept 21, "Wirkungen außerhalb der Skala"): the hits on the player since RSR loaded that landed and those he
 	// blocked; per action the damage of its plain hits; the cut of each blocked hit against them per point of block strength
-	// worn; the damage per aspect. Until measured, his 19 Crucible logs of 11.11.-05.12.2026 (ACT, 2549 hits on him): 28 % of
+	// worn; the damage per aspect. Until measured, 19 Crucible ACT logs (2549 hits on the player): 28 % of
 	// the hits blocked, a block cut 21 % without block strength - fallbacks from measurement, not game values.
 	private static int _hitsLanded, _hitsBlocked;
 	private static readonly Dictionary<uint, (double Sum, int Hits)> _plainByAction = [];
@@ -212,8 +212,8 @@ internal static class CrucibleBoard
 	private const int PlainHitsForCut = 3;
 	private const int BlocksMeasured = 10;
 
-	// A1019: the familiars felled since RSR loaded, against the fights ended. Until ten fights, his logs of 11.11.-05.12.2026
-	// (ACT, 223 fights on the boards): 8 falls - a fallback from measurement, not a game value.
+	// A1019: the familiars felled since RSR loaded, against the fights ended. Until ten fights, as measured in 223 fights on
+	// the boards: 8 falls - a fallback from measurement, not a game value.
 	private static int _familiarFalls;
 	private const float FallsPerFightFallback = 8f / 223f;
 	private const int FightsForFalls = 10;
@@ -333,8 +333,8 @@ internal static class CrucibleBoard
 	// A1026 (concept 21, "Wirkungen außerhalb der Skala", stage 4): the player's TP gains in fights by size, each taken back to
 	// what it is without the TP accumulation worn; the TP recovered after an Intentional Combo against the recoveries the
 	// chance worn let expect; his hits; his crits with critical hit power worn apart from the others. A recovery gives 100
-	// TP (his logs of 11.11.-06.12.2026: every one of ten, 125 with +25 % TP accumulation), and until five are expected the
-	// rate stands at his logs' 10 of 22.75 expected - fallbacks from measurement, not game values.
+	// TP (measured: every one of ten, 125 with +25 % TP accumulation), and until five are expected the rate stands at the
+	// measured 10 of 22.75 expected - fallbacks from measurement, not game values.
 	private static int _tpLast = -1;
 	private static DateTime _tpLastAt;
 	private static readonly Dictionary<int, int> _tpGains = [];
@@ -1432,8 +1432,8 @@ internal static class CrucibleBoard
 		DefenseTrace.Line($"crucible agents ({when}): {team} | {field} | {StateAndConditions()}");
 	}
 
-	// A576: whether RSR was on and which of the game's states that turn it off or end its update were set - his report of
-	// 05.11.2026 that turning RSR on at the horn screen did not stay.
+	// A576: whether RSR was on and which of the game's states that turn it off or end its update were set - RSR turned on
+	// at the horn screen did not stay on.
 	private static string StateAndConditions()
 	{
 		var flags = new List<string>();
@@ -2293,7 +2293,7 @@ internal static class CrucibleBoard
 
 	/// <summary>
 	/// A586 (concept 21, "K1 über alle Schadensquellen"): the share of familiar damage each source carries - measured over
-	/// every familiar's hits since RSR loaded once each source has hit, else the shares of the first board in his logs.
+	/// every familiar's hits since RSR loaded once each source has hit, else the shares measured on the first board.
 	/// </summary>
 	internal static (float Auto, float Trick, float Release, float Parting) FamiliarDamageShares
 	{
@@ -3198,7 +3198,7 @@ internal static class CrucibleBoard
 
 	/// <summary>
 	/// K1 (A549, A582): how much more a hit on a weakness deals on this board - measured where this board has measured it,
-	/// else the fallback measured in his logs. 0 outside the Crucible.
+	/// else the measured fallback. 0 outside the Crucible.
 	/// </summary>
 	internal static float WeaknessBonus => MeasuredWeaknessBonus ?? (DataCenter.IsInCrucible ? WeaknessBonusFallback : 0f);
 

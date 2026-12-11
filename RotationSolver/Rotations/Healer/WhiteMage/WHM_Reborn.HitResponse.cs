@@ -26,11 +26,11 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 	/// satisfying the share by arithmetic alone.
 	///
 	/// The measure this replaced was total enemy output against AoeCount * 100 - the area rule
-	/// restated in the unit mitigations are expressed in. It was mine rather than his, and in play
-	/// it did nothing: its own documentation noted that it "only ever bites at exactly AoeCount
+	/// restated in the unit mitigations are expressed in. It measured output instead of the stream,
+	/// and in play it did nothing: its own documentation noted that it "only ever bites at exactly AoeCount
 	/// enemies", because one body beyond that carries at least 80 on its own and clears the
 	/// threshold however many are slowed. A wall-to-wall pull always holds more enemies than the
-	/// cast needs, so the hold never fired there - which is exactly what the user observed, Holy
+	/// cast needs, so the hold never fired there - which is exactly what play showed, Holy
 	/// going out into a slow that had caught almost every enemy. Five enemies with four slowed came
 	/// to 432 against a threshold of 300.
 	///
@@ -43,12 +43,12 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 	/// instead of what this cast would hit; the next asked for a bare majority with no floor; the
 	/// next counted the enemies the slow had not reached.
 	///
-	/// Held for as long as the condition stands, and no longer - the user's rule. A held GCD falls
+	/// Held for as long as the condition stands, and no longer. A held GCD falls
 	/// through to the DoTs while any enemy lacks one and to Glare after that. This rule used to carry
 	/// the stun-stretch rule's replacement guarantee as well, releasing Holy as soon as no DoT was
 	/// left to place. That guarantee belongs to the stretch, which needs exactly one inserted GCD; a
 	/// slow lasts many. Carried over, it ended every hold after one DoT per enemy while the pack was
-	/// still slowed - observed by the user: held after Arm's Length, then Holy again (A178).
+	/// still slowed - observed: held after Arm's Length, then Holy again (A178).
 	/// </remarks>
 	private bool ShouldHoldHolyWhilePackSlowed()
 	{

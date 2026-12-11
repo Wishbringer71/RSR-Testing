@@ -13,10 +13,10 @@ namespace RotationSolver.Engine.Helpers;
 /// Troubadour's damage reduction effect to 15%" (A286, G6).
 /// </summary>
 /// <remarks>
-/// What the game gives at runtime weighs more than a table fetched beforehand (the owner's rule,
-/// 12.10.2026): it shows the patch that is running. The fetched table
+/// What the game gives at runtime weighs more than a table fetched beforehand: it shows the patch
+/// that is running. The fetched table
 /// (<see cref="DefensiveValues.TraitDurationByActionId"/>) stays as the fallback where the game gives
-/// nothing - weighting, not exclusion (his precision). The sentence is read in the English sheet,
+/// nothing - weighting, not exclusion. The sentence is read in the English sheet,
 /// whatever the client language, so a German client reads the same figure.
 /// </remarks>
 internal static class TraitDurations

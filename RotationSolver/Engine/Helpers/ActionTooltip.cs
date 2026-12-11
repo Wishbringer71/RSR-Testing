@@ -13,7 +13,7 @@ namespace RotationSolver.Engine.Helpers;
 /// "Duration: s"). English whatever the client language, so a German client reads the same figures (A316, A342).
 /// </summary>
 /// <remarks>
-/// What the game gives at runtime weighs more than a table fetched beforehand (the owner's rule, 12.10.2026): it shows
+/// What the game gives at runtime weighs more than a table fetched beforehand: it shows
 /// the patch that is running. Whether the evaluation follows a level sync is not documented; a reader whose answer
 /// depends on it says how it guards against a figure of the unsynced level.
 /// </remarks>

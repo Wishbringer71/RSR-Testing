@@ -13,7 +13,7 @@ public static partial class StatusHelper
 	/// <summary>
 	/// Whether a Walking Dead bearer is still carried by his own attacks, and if not, why.
 	/// <para>
-	/// Owner's rule (concept 09): under Walking Dead the dark knight does not fall below 1 HP from
+	/// Concept 09: under Walking Dead the dark knight does not fall below 1 HP from
 	/// most attacks, every weaponskill or spell he lands restores HP, and only if the restored total
 	/// has not reached his maximum HP when the timer runs out is he KO'd (Living Dead's effect text,
 	/// ActionId.resx 3638). So at first the party trusts him to heal himself by fighting and supports
@@ -30,7 +30,7 @@ public static partial class StatusHelper
 	/// <item>The event is BossModReborn's next downtime. Without a module it reads as none, and an
 	/// untargetable phase is seen only once it has begun, through the reach check.</item>
 	/// <item>A tank limit break on the party releases too: "most attacks" leaves room for hits that
-	/// do take him below 1 HP, and by the owner's reading those are the rare raidwides that need one.</item>
+	/// do take him below 1 HP, and those are the rare raidwides that need one (concept 09).</item>
 	/// <item>The course is his health since the window was first seen, carried forward over the
 	/// time left. Health is net of the damage he takes, so it understates what he has restored and
 	/// the release comes early rather than late. For the first GCD there is nothing to measure yet,
@@ -88,9 +88,9 @@ public static partial class StatusHelper
 			return false;
 		}
 
-		// "Most attacks" will not lower him below 1 HP - not all. The owner's reading: the exception
-		// is the rare raidwide the party only survives with a tank's limit break (his examples: the
-		// Alexander raids, the Warrior of Light trial). Those are few, so an ordinary raidwide must
+		// "Most attacks" will not lower him below 1 HP - not all. The exception is the rare raidwide
+		// the party only survives with a tank's limit break (the Alexander raids, the Warrior of Light
+		// trial; concept 09). Those are few, so an ordinary raidwide must
 		// not release the hold - that would undo the trust the rule asks for at every one of them.
 		// The mark of the rare one is the limit break itself: once a tank's limit break status is up
 		// on the party, the hit it was used for is coming, and at 1 HP he would stand in front of it

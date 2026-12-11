@@ -136,7 +136,7 @@ internal sealed partial class OtherConfiguration
 	/// player logs out, which for a fight progged over several evenings means never. That is why the
 	/// list reset leaves it alone, why a save merges with the file instead of replacing it, and why
 	/// it is written through a temporary file rather than in place. There is no button to discard
-	/// it (owner's decision - a function that is not needed is one more way to fail).
+	/// it: a function that is not needed is one more way to fail.
 	///
 	/// Set from its revisions alone (<see cref="MeasureAreaShare"/>, concept 13, "Stufe 1"): every reading is
 	/// counted under its game version in "HostileCastingAreaPotential.rev.json", and this table holds the
@@ -205,7 +205,7 @@ internal sealed partial class OtherConfiguration
 	/// (concept 08, "Ein gegnerisches Wirken stoppen").
 	/// </summary>
 	/// <remarks>
-	/// Stored like <see cref="HostileCastingAreaPotential"/>, his model for it (23.10.2026): merged with the file on
+	/// Stored like <see cref="HostileCastingAreaPotential"/>: merged with the file on
 	/// every save, every figure only rising, never written when its load did not finish, set aside as .corrupt when
 	/// unreadable. Changed on the game thread under <see cref="SleepStoreGate"/>, read there by the rule. No button
 	/// discards it: the file is deleted by hand with the game closed.
@@ -1479,7 +1479,7 @@ internal sealed partial class OtherConfiguration
 			// holds. Memory can hold less than the file - a load that failed, a table that started
 			// empty for any reason - and before this a single save then replaced weeks of readings
 			// with the few taken since. To start over, the file is deleted by hand while the game
-			// is closed - there is deliberately no button for it (owner's decision); a table with
+			// is closed - there is deliberately no button for it, as one is not needed; a table with
 			// revisions keeps a second file beside it, and both go (concept 13, "Stufe 1").
 			if (!TryReadEntriesOnDisk<T>(name, out var onDiskBefore))
 			{

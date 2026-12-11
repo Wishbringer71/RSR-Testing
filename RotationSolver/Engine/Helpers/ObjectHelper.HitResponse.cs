@@ -43,10 +43,9 @@ public static partial class ObjectHelper
 	/// Is anything actually threatening this character right now?
 	/// </summary>
 	/// <remarks>
-	/// The user's requirement, in his words: an emergency heal on a freshly raised player is right
-	/// "falls Gefahr bevorsteht, z.B. grosser heftiger AoE" - but "wenn der Spieler aber keine Aggro
-	/// hat, kein AoE ansteht, oder kein sonstiger Schaden ansteht, wuerde doch HoT oder kleinere
-	/// Heals bzw. beides reichen".
+	/// An emergency heal on a freshly raised player is right when danger is coming, a big heavy area
+	/// attack for one - but when the player has no aggro, no area attack is coming and no other
+	/// damage is due, a HoT or smaller heals or both are enough.
 	///
 	/// That is three questions, and the tree can answer all three:
 	/// <list type="bullet">
@@ -60,7 +59,7 @@ public static partial class ObjectHelper
 	/// most visible case: he holds a few percent, carries no aggro and takes no damage, so every
 	/// threshold in the tree reads him as the most urgent member in the party while nothing at all
 	/// is happening to him. The same is true of a damage dealer who has just run out of an area
-	/// effect. The user's requirement is about danger, not about raising, and so is this.
+	/// effect. The condition is danger, not raising.
 	///
 	/// The third arm is why this is worth the name: aggro and an announced cast are both predictions
 	/// that can miss - a boss mechanic that neither casts nor retargets shows up in neither - and
@@ -128,8 +127,8 @@ public static partial class ObjectHelper
 	/// <c>CustomRotation.ChooseLastResort</c>. Concept 07, "Der letzte Ausweg" (A1040).
 	/// </summary>
 	/// <remarks>
-	/// The owner's rule: the emergency heal only "falls gefahr bevorsteht" (A180), and since 10.12.2026 only "wenn andere
-	/// heals und hots in der verbleibenden zeit nicht zum überleben ausreichen" - "nicht das mittel erster wahl". A hold
+	/// The emergency heal only when danger is coming (A180), and only when other heals and HoTs do not keep the member
+	/// alive in the time left - it is not the first choice. A hold
 	/// that rests on measured hits is noted, and a hit that then leaves him near death counts as unmeasured in this area
 	/// (<see cref="LastResortHeal"/>).
 	/// </remarks>

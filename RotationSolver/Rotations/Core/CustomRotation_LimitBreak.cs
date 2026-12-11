@@ -210,7 +210,7 @@ public partial class CustomRotation
 	}
 
 	// Upper bound of the lock per level until the first own measurement: the shortest gap from a Limit Break's hit to the
-	// same player's next action in the owner's ACT logs of 25.10.-05.11.2026, reaction included (A628).
+	// same player's next action in twelve days of ACT logs, reaction included (A628).
 	private static readonly float[] LockBounds = [4.4f, 5.8f, 8.4f];
 
 	private static float LockBound(int level)

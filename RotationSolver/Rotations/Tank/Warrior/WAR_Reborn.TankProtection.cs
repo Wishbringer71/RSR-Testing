@@ -23,7 +23,7 @@ public sealed partial class WAR_Reborn : WarriorRotation
 	/// Bloodwhetting, Raw Intuition or Thrill of Battle, standing or pressed and still on its way (concept 09,
 	/// K1). It then waits even while the party is in danger: without it the measured tankbuster kills the
 	/// warrior by the figures. It goes when the measured raidwide costs the group more than that one tank -
-	/// a healer, or more than one member, by the figures: the owner's measure, the best result for the group.
+	/// a healer, or more than one member, by the figures: the measure is the best result for the group.
 	/// </summary>
 	private bool ShakeItOffTakesNeeded()
 		=> (TankbusterPlanNeeds(DamnationPvE) || TankbusterPlanNeeds(VengeancePvE) || TankbusterPlanNeeds(BloodwhettingPvE)
@@ -127,7 +127,7 @@ public sealed partial class WAR_Reborn : WarriorRotation
 		}
 
 		// Against a measured need the plan's triage decides: another tank wins only while the warrior's
-		// invulnerability can take over (the owner's answer to D3, concept 09).
+		// invulnerability can take over (concept 09, D3).
 		if (TankbusterPlanActive)
 		{
 			return HelpWinsTriage(member);

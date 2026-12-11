@@ -12,7 +12,7 @@ internal static partial class TargetUpdater
 	/// runs out - goes before every heal; one that turns into something worse when it runs out (A574) before every heal
 	/// while no member stands in the critical class. Anything else only while no heal or defence is asked for, the listed (dangerous)
 	/// first; and a damage over time borne by more than one member, while an enemy is in reach and the job has a heal over
-	/// time for the party, not at all - that heal answers it (his note of 05.11.2026). The MP a raise needs is kept in the
+	/// time for the party, not at all - that heal answers it. The MP a raise needs is kept in the
 	/// action's own check (ActionBasicInfo.LeavesMpForRaise).
 	/// </summary>
 	private static IBattleChara? HealerDispelTarget(List<IBattleChara> candidates, bool nothingAsked)

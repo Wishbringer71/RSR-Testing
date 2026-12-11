@@ -29,7 +29,7 @@ public sealed class PLD_Reborn : PaladinRotation
 	[RotationConfig(CombatType.PvE, Name = "Use Hallowed Ground with Cover")]
 	private bool HallowedWithCover { get; set; } = true;
 
-	// The owner's rule (20.11.2026, A954): a tank's dash keeps its charges for the way to the next pack unless he chooses.
+	// A954: a tank's dash keeps its charges for the way to the next pack unless the player chooses otherwise.
 	[RotationConfig(CombatType.PvE, Name = "Use Intervene for damage in combat",
 		Tooltip = "In a fight: on, Intervene also hits a boss for damage while you stand at it. Off, and on trash, its charges stay for the next pack.")]
 	private bool UseInterveneForDamage { get; set; } = false;

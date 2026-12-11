@@ -195,8 +195,8 @@ internal static class DeepDungeonStones
 		Demiclone,
 	}
 
-	// A737: Pilgrim's Traverse mixes both sheets in its list (5, 4, 5), which EXDSchema leaves open; measured in the owner's
-	// run of 12.11.2026: kind 1 Barkbalm (demiclone 5, Titania appeared with each use), kind 2 Mazeroot (demiclone 4), kind
+	// A737: Pilgrim's Traverse mixes both sheets in its list (5, 4, 5), which EXDSchema leaves open; measured in a run:
+	// kind 1 Barkbalm (demiclone 5, Titania appeared with each use), kind 2 Mazeroot (demiclone 4), kind
 	// 3 Poisonfruit (magicite 5).
 	private static readonly StoneSheet[] PilgrimsTraverseSheets = [StoneSheet.Demiclone, StoneSheet.Demiclone, StoneSheet.MagicStone];
 

@@ -111,7 +111,7 @@ internal static partial class CancelCastUpdater
 	/// hidden while the setting had no effect; it only reaches the casts since upstream 7.5.7.5 (A332).</para>
 	///
 	/// <para>Then it took any rise of the target's health for healing, and the own heal in flight for a need met. The
-	/// option's text names another healer's healing. In his log of 04.11.2026 ten of eleven "heal stopped" came after the
+	/// option's text names another healer's healing. In one evening's log ten of eleven "heal stopped" came after the
 	/// cast's own effect had arrived - the server had resolved it, the game ignored the cancel and the heal landed in
 	/// full -, set off by the tick of natural regeneration (1 % of maximum HP) and the own heal counted ahead. So a cast whose
 	/// own effect has arrived is no longer judged, and only healing by another counts (<see cref="HealFromOthers"/>).</para>

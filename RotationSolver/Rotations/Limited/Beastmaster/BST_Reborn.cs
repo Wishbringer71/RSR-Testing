@@ -31,8 +31,8 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 			+ "stays longest.\nWhile you lose health, a healing familiar comes at once.\nOff: the horn order above.")]
 	private bool HornBySituation { get; set; } = true;
 
-	// Concept 01, B5 (A522): his proposal of 04.11.2026 - out of combat, the familiars for the next fight. On by default:
-	// a new rule is to be tested.
+	// Concept 01, B5 (A522): out of combat, the familiars for the next fight. On by default, so the next pull starts with
+	// horns that suit it.
 	[RotationConfig(CombatType.PvE, Name = "Set the battlehorns between fights for the next one",
 		Tooltip = "In a fight: out of combat, RSR puts familiars suiting the next fight on your horns: most "
 			+ "damage before a pack, healers and protectors before a boss.\nOn a board's horn screen it clicks "
@@ -70,20 +70,20 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 			+ "as your tokens go; \"Buy\" buys it.\nOff: no window, RSR buys nothing.")]
 	private bool RecommendCrucibleShop { get; set; } = true;
 
-	// K13 (concept 21, "K13 – Schatz", A578): his report of 05.11.2026, no recommendation at a treasure.
+	// K13 (concept 21, "K13 – Schatz", A578): a recommendation at a treasure, where there was none.
 	[RotationConfig(CombatType.PvE, Name = "Recommend what to take from a Crucible treasure or spoils",
 		Tooltip = "In a fight: nothing. At a treasure, a window names the offer that adds the most safety, else "
 			+ "damage; \"Take\" takes it.\nAfter a fight, it names the spoils worth taking and why.\nOff: no window, "
 			+ "RSR takes nothing.")]
 	private bool RecommendCrucibleTreasure { get; set; } = true;
 
-	// K10 "Weg" (concept 21, A632): his rule of 06.11.2026 - route hints for the next step, from the run's progress.
+	// K10 "Weg" (concept 21, A632): route hints for the next step, from the run's progress.
 	[RotationConfig(CombatType.PvE, Name = "Recommend which way to take on a Crucible board",
 		Tooltip = "In a fight: nothing. Between fights, at each fork, a window shows where every way leaves you "
 			+ "and recommends the safe one that scores most.\nOff: no window.")]
 	private bool RecommendCrucibleRoute { get; set; } = true;
 
-	// K7, "Ziel des Laufs" (concept 21, A804, A806): his proposal of 14.11.2026 - three goals, chosen in the team window; the
+	// K7, "Ziel des Laufs" (concept 21, A804, A806): three goals, chosen in the team window; the
 	// team follows them, the board plays safe, then for the highest score, under each. It replaces "Prefer familiars that lag
 	// behind in rank" (A579, A796), whose "off" carries over as Score.
 	[RotationConfig(CombatType.PvE, Name = "Goal of a Crucible run (also the three buttons of the team window)",
@@ -644,7 +644,7 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 		}
 
 		// W5 (concept 01, A524, A525): Shield Charge on a pack before the actions that come back within seconds - 300 on
-		// every enemy within 6 y of the target, on a 60 s recast; his precept of 04.11.2026: within 3 y, on the enemy in
+		// every enemy within 6 y of the target, on a 60 s recast; within 3 y, on the enemy in
 		// the middle of the pack, so it reaches the most, every charge. On one enemy it stays last, as before.
 		if (ShieldChargePvE.CanUse(out act, usedUp: true)
 			&& ShieldChargePvE.Target.AffectedTargets is { Length: > 1 } hit)
@@ -1677,7 +1677,7 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 	}
 
 	// A576: what happens between fights, RSR on or off - "Turn off after combat ends" turned RSR off 30 s after each fight,
-	// and the Crucible's horn screen, team screen, campsite and shop came later; none of them ran (his report, 05.11.2026).
+	// and the Crucible's horn screen, team screen, campsite and shop came later; none of them ran.
 	protected override void UpdateServices()
 	{
 		base.UpdateServices();
@@ -1730,7 +1730,7 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 	}
 
 	#region Battlehorns between fights
-	// B5 (concept 01, "Belegung der Hörner in der Rotation", A522): his proposal of 04.11.2026 - in a dungeon the area
+	// B5 (concept 01, "Belegung der Hörner in der Rotation", A522): in a dungeon the area
 	// familiars for the trash, before the boss a combination for one enemy, protection or healing where the fights showed
 	// a need for it, set while out of combat.
 

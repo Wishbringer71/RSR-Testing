@@ -21,7 +21,7 @@ public partial class BeastmasterRotation
 
 	// The whole a rest shares among the player and the familiars resting, of each one's maximum HP, where no prompt of the
 	// board was read: the smallest known (board 1: 90 % alone, 45 % each with one, 30 % with two - wiki, Daedalus' field
-	// note, his runs of 07.11.2026; the First Master's Board's sixth move shares 150 %, A667).
+	// note, measured runs; the First Master's Board's sixth move shares 150 %, A667).
 	private const float RestAloneShare = 0.9f;
 
 	// The share the game's rest prompt offers, by the number of familiars resting ("Rest and recover 45% of HP for you
@@ -322,7 +322,7 @@ public partial class BeastmasterRotation
 
 		RecommendForFinal(ranked, self);
 
-		// The window's "Apply": his choice from the recommendation, clicked toward like RSR's own.
+		// The window's "Apply": the player's choice from the recommendation, clicked toward like RSR's own.
 		if (_campsiteRequested is { } requested)
 		{
 			wanted.Clear();

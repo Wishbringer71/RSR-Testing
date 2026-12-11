@@ -353,7 +353,7 @@ namespace RotationSolver.Commands
 		private static void SwitchTargetForAction(IAction? action)
 		{
 			// A1008 (concept 23, "Das Ziel des Schlafs"): a sleep goes to the game with its own target id; targeting the sleeper
-			// made the auto-attack wake it 0.27 s after it landed (his log of 30.11.2026).
+			// made the auto-attack wake it 0.27 s after it landed.
 			if (action is not BaseAction baseAct || baseAct.Target.Target is not IBattleChara target
 				|| SleepInterruptWatch.IsSleepAction(baseAct.ID))
 			{
@@ -381,7 +381,7 @@ namespace RotationSolver.Commands
 		}
 
 		// The raise protection (Transcendent) ends with the first action begun - a cast at its start, an instant, an item
-		// (his logs, 25.10. to 03.11.2026). It is spent on a heal, a defence or an HP potion that a heal or defence path
+		// (measured in ten days of logs). It is spent on a heal, a defence or an HP potion that a heal or defence path
 		// chose, when an announced hit on the player lands only after it ends or a member is about to die, and no
 		// announced hit, marker or prediction can land while it lasts (concept 11, "Nach der eigenen Wiederbelebung",
 		// A539). One trace line per window and verdict.

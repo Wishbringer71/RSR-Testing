@@ -9,7 +9,7 @@ namespace RotationSolver.UI;
 
 /// <summary>
 /// The fork's learned tables in the list window, one tab per store: the value the readers see and its state under the
-/// game version (concept 13, "Stufe 5", rule 10). Read only - his rule A173: a table is reset by deleting its file with
+/// game version (concept 13, "Stufe 5", rule 10). Read only (A173): a table is reset by deleting its file with
 /// the game closed.
 /// </summary>
 public partial class MainWindow

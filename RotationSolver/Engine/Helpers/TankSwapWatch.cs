@@ -6,7 +6,7 @@ namespace RotationSolver.Engine.Helpers;
 /// <summary>
 /// What the fight shows about a tank swap after a tankbuster on the player: whether a repeat of that
 /// buster would kill him, and which other tank in the party would hold its source after a Shirk.
-/// The owner's proposal of 04.10.2026 (concept 09, "Tankwechsel nach einem Tankbuster").
+/// Concept 09, "Tankwechsel nach einem Tankbuster".
 /// </summary>
 /// <remarks>
 /// <para>Detection only: nothing here reads the option or casts. The consumer
@@ -118,8 +118,7 @@ internal static class TankSwapWatch
 
 	/// <summary>
 	/// Whether the player is in danger after a tankbuster right now - the state in which nothing may
-	/// take the enemy back to him (the owner's rule of 04.10.2026: provoke back only once the debuff
-	/// and the critical state are over).
+	/// take the enemy back to him: provoke back only once the debuff and the critical state are over.
 	/// </summary>
 	public static bool PlayerInDanger { get; private set; }
 
@@ -226,7 +225,7 @@ internal static class TankSwapWatch
 	/// A tankbuster from <paramref name="source"/> reached <paramref name="target"/>, someone other than
 	/// the player. After a swap this is the moment the enemy may come back: the swap follows the
 	/// rhythm of the busters, and taking it back before the holder's buster would hand the player the
-	/// next one himself and leave the co-tank's cooldowns unspent (the owner's question of 04.10.2026).
+	/// next one himself and leave the co-tank's cooldowns unspent.
 	/// </summary>
 	public static void RecordBusterOnOther(ulong source, ulong target, string name, uint actionId)
 	{
@@ -248,8 +247,8 @@ internal static class TankSwapWatch
 
 	/// <summary>
 	/// A party member's Shirk reached the player. Handing the enemy back to him is decided by his measured
-	/// danger, which covers the case without this signal. While an enemy still attacks him it is his request to
-	/// take it (the owner's note of 17.10.2026: acting himself, he does not want the next tankbuster).
+	/// danger, which covers the case without this signal. While an enemy still attacks him, the Shirk is a request
+	/// to take it: a tank who shirks away does not want the next tankbuster.
 	/// </summary>
 	public static void RecordShirkOnPlayer(ulong from, string name)
 	{
@@ -271,8 +270,8 @@ internal static class TankSwapWatch
 	}
 
 	// The enemy's next tankbuster after a take-over shows whether it followed the enmity. One that still hit the
-	// holder had its target fixed some other way; on an announcement that enemy is not taken again this fight. His
-	// own Shirk still counts - it is his request, not a reading of the fight.
+	// holder had its target fixed some other way; on an announcement that enemy is not taken again this fight. The
+	// other tank's own Shirk still counts - it is a request, not a reading of the fight.
 	private static void SettleTakeOver(ulong source, ulong struck, string name)
 	{
 		_shirkFrom = 0;
@@ -497,7 +496,7 @@ internal static class TankSwapWatch
 					continue;
 				}
 
-				// The owner's case of 04.10.2026: the other tank may be the one in danger - he may even
+				// The other tank may be the one in danger - he may even
 				// have shirked to you for it. Handing him the enemy back would trade one death for another.
 				if (member.CurrentHp + member.GetObjectShield() <= ExpectedShare(member, source) * Math.Max(1u, member.MaxHp))
 				{
@@ -590,7 +589,7 @@ internal static class TankSwapWatch
 	}
 
 	/// <summary>
-	/// The other side of a swap (concept 09, "Tankwechsel nach einem Tankbuster", the owner's decision of 17.10.2026):
+	/// The other side of a swap (concept 09, "Tankwechsel nach einem Tankbuster"):
 	/// an enemy attacking another tank of the party is to be taken from him when he shirked to the player (D), or when
 	/// BossModReborn announces the next tankbuster and he would take it still vulnerable or not survive it by his
 	/// health trend (B). Only before the hit's target is fixed: a cast at him or a marker on him can no longer be

@@ -52,7 +52,7 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 	/// it still runs.
 	/// </summary>
 	/// <remarks>
-	/// The user's rule, without room for discretion: a stun from Holy lasts four seconds and its
+	/// Without room for discretion: a stun from Holy lasts four seconds and its
 	/// recast is two and a half, so a second Holy cast straight away lands inside the running stun
 	/// and overwrites it instead of extending it. Another spell in between puts the second stun at
 	/// the end of the first. A stun lasts 4s, then 2s, then 1s, after which the target is immune -
@@ -98,9 +98,8 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 		var stunLasts = LongestStunInRadius(radius, out var application);
 		var lands = WeaponRemain + ((ActionID)holy.ID).GetCastTime();
 
-		// Each outcome is written to DefenseTrace.log with its reason: the owner reported the second
-		// Holy going out at once (29.09.2026), and which case let it through is not readable from the
-		// code.
+		// Each outcome is written to DefenseTrace.log with its reason: a second Holy went out at once,
+		// and which case let it through is not readable from the code.
 		if (stunLasts <= 0)
 		{
 			TraceStretch("not held: nothing in Holy's radius is stunned");

@@ -116,7 +116,7 @@ internal static partial class TargetUpdater
 
 		// Every qualifying enemy, not the first: each action takes the first among its own candidates (concept 03,
 		// "Unterbrechen, Betäuben, Provozieren: welcher Gegner", A612). The delay counts from the first one, as before, and
-		// never outlasts the point where the provoke could come too late (his rule, A500): taking the enemy from a co-tank
+		// never outlasts the point where the provoke could come too late (A500): taking the enemy from a co-tank
 		// - in danger, or ahead of a tankbuster - does not wait at all, and an enemy that turned to another member waits
 		// only until its first hit on him.
 		FillReady(DataCenter.ProvokeCandidates, _provokeQualified, _provokeDelay.Delay(_provokeQualified.Count > 0), ProvokeCannotWait);
@@ -597,7 +597,7 @@ internal static partial class TargetUpdater
 
 			_dispelPartyTargets.Delay(weakenPeople);
 
-			// The delay never outlasts the point where the cleanse could come too late (his rule, A500): a dangerous status
+			// The delay never outlasts the point where the cleanse could come too late (A500): a dangerous status
 			// that runs out within a GCD - Doom and its kind - is cleansed at once, as an interrupt goes with one GCD left.
 			var dispelNow = _urgentDispel;
 			dispelNow.Clear();

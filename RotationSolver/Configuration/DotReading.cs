@@ -9,12 +9,12 @@ namespace RotationSolver.Configuration;
 /// smaller share, so the share is taken per member when it is read. Both figures keep the highest seen within a game
 /// version, like the other learned tables: a tick a barrier swallowed in part, a tank's mitigation or a status cut short by
 /// its mechanic would pull a mean below what the damage over time can do, and the reading is the one that decides before
-/// the first tick has been measured - the owner's rule, the party's safety first (A432).
+/// the first tick has been measured - the party's safety first (A432).
 /// <para>Per game version (concept 08, "Spielversion", A1043): each figure has two layers, each with its version - the
 /// running one and the version before's. The first tick, or end, measured in a new version moves that figure's running
 /// layer to the place before, where it holds any, and starts a new one; until it holds a reading, the one before counts. A
 /// patch that weakened the damage over time would otherwise keep laying a heal over time before its first tick on every
-/// application, for good - the owner's demand that learned data not stand unchallenged (concept 13, rule 5). A figure too
+/// application, for good - learned data must not stand unchallenged (concept 13, rule 5). A figure too
 /// low costs no more than the lead before the first tick: the measured tick decides from then on, and the heal thresholds
 /// hold throughout. The fields of before A1043 are the running layers, so an older RSR reads and writes them as before.</para>
 /// </remarks>

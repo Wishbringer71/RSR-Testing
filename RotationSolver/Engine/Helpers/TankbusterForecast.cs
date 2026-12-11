@@ -18,7 +18,7 @@ namespace RotationSolver.Engine.Helpers;
 /// that a tankbuster comes, not which, so there is no figure. An action the learned table
 /// (<see cref="TankbusterTable"/>) has not measured has none either.</para>
 ///
-/// <para>Without risk, as the owner asks of every means short of the invulnerability: the prediction is
+/// <para>Without risk, as every means short of the invulnerability has to be: the prediction is
 /// the highest figure ever measured for the action, under only the mitigation that still stands when the
 /// hit arrives - the player's own, a co-tank's Reprisal, a healer's - and the budget is the HP the player
 /// has now plus the barriers that still stand then. A heal that might come before the hit is not
@@ -597,8 +597,8 @@ internal static class TankbusterForecast
 	/// </summary>
 	/// <remarks>
 	/// Detection only: the reader decides what a mitigation does with it (<c>BaseAction</c>, "KeptForTheNextTankbuster").
-	/// The fight's own record before any prediction would serve the owner's preference for what the game shows at
-	/// runtime; BossModReborn comes first only because a prediction names this fight's next hit, and the record only
+	/// The fight's own record before any prediction would follow the rule that what the game shows at runtime weighs
+	/// more; BossModReborn comes first only because a prediction names this fight's next hit, and the record only
 	/// its past. Without either, nothing is known, and nothing is held: in the model the cost of that guess falls only
 	/// where the healer died before the boss's first tankbuster (tank_pull_defense_model.py).
 	/// </remarks>

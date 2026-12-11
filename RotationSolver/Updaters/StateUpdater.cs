@@ -213,7 +213,7 @@ internal static partial class StateUpdater
 			// "Skip mitigation for small area casts" promises that a learned area cast which leaves everybody
 			// above the area heal line no longer raises the party mitigation. The cast path keeps that; this
 			// branch opened for every prediction, so a module that predicts the same small cast raised the
-			// mitigation anyway - 22 times in his traces of 06. to 16.10.2026 (A299, A301). It holds now while
+			// mitigation anyway - 22 times in eleven days of traces (A299, A301). It holds now while
 			// the prediction is the landing of such casts and they are still being cast; after they end, a
 			// later hit may stand behind the prediction, and the branch answers as before.
 			if (Service.Config.SkipMitigationForSmallAreaCasts
@@ -242,7 +242,7 @@ internal static partial class StateUpdater
 		}
 
 		// No healer alive: nothing restores what the player loses but his own heals, so every hit on him is for good,
-		// and the time he stays alive is the time left for a Phoenix Down or a raise (the owner's note, 25.10.2026) -
+		// and the time he stays alive is the time left for a Phoenix Down or a raise -
 		// within this fight; a dead player can return to the start only once nobody is in combat. Asked before the
 		// other sources, which stay as they are, so that the pull rule and the hold reader see it too (A361).
 		// A818: attacked means hit in this fight as well - a training dummy holds the player as its target and never hits.
@@ -259,7 +259,7 @@ internal static partial class StateUpdater
 		if (DataCenter.Role == JobRole.Healer)
 		{
 			// A tank the hit cannot touch - Hallowed Ground or Superbolide up past it - gets nothing from
-			// a mitigation on him for it (the owner's proposal of 04.10.2026, concept 09).
+			// a mitigation on him for it (concept 09).
 			if (DataCenter.IsHostileCastingToTank
 				&& !(Service.Config.HoldMitigationUnderInvulnerability && TankbusterTargetsAllImpervious()))
 			{
@@ -457,7 +457,7 @@ internal static partial class StateUpdater
 		var healAheadOfHit = AnnouncedAreaCastIsUpForHealing()
 			&& DataCenter.AnnouncedHitCallsForHealFirst(out endangered);
 
-		// The probe the owner's testing needs: healing that arrives before a raidwide looks exactly
+		// The probe a test in play needs: healing that arrives before a raidwide looks exactly
 		// like healing that arrives for any other reason, so without this the rule cannot be told
 		// apart from its own absence. Recorded per action, because the question runs every frame, and
 		// written to the trace once per announcement: the trace of 14.10.2026 showed the hits and the

@@ -99,7 +99,7 @@ public static partial class ObjectHelper
 	}
 
 	// A734: the sides Directional Parry guards, in the low bits of its param (BossModReborn's Components/DirectionalParry;
-	// front = 1 seen in the owner's run of 11.11.2026). Which of 4 and 8 is left is open there; both mean the flanks here.
+	// front = 1 seen in a run). Which of 4 and 8 is left is open there; both mean the flanks here.
 	[Flags]
 	private enum ParrySide : byte
 	{
@@ -453,7 +453,7 @@ public static partial class ObjectHelper
 	/// inherits it by multiplying its own quantity with it. That is deliberate: the alternative was
 	/// a second trigger and a second rank beside the existing ones, and two mechanisms deciding the
 	/// same thing drift apart. Here the question a rule asks changes from "how does this member
-	/// stand" to "how will it stand when my heal arrives", and every threshold, rank and short-cut
+	/// stand" to "how will it stand when the heal begun now arrives", and every threshold, rank and short-cut
 	/// that already exists follows without being touched.
 	///
 	/// Why a level threshold alone is late: it is a level, and the danger is a rate. A tank falling
@@ -470,7 +470,7 @@ public static partial class ObjectHelper
 	/// GetTTK answers NaN and this returns 1, so a party held steady sees no change at all. The
 	/// look-ahead appears exactly when the net trend is downward, and grows as it steepens.
 	///
-	/// On by default (the owner's rule for defaults, 29.09.2026). The effect is not shown in play -
+	/// On by default, as a party held steady sees no change. The effect is not shown in play -
 	/// static analysis and a compile say nothing about whether a tank lives.
 	/// </remarks>
 	internal static float GetForecastSurvivingShare(this IBattleChara battleChara)
@@ -660,7 +660,7 @@ public static partial class ObjectHelper
 	}
 
 	/// <summary>
-	/// Concept 03, "„Previously engaged" heißt: schon im Kampf mit dir oder der Gruppe" (A976): the text of "Engage settings"
+	/// Concept 03, the section on "Previously engaged" (A976): the text of "Engage settings"
 	/// binds - an enemy already fighting, not only one holding a target now. It holds a target, it has the player on its
 	/// enmity list (the game's enemy list: attacked, hit, or bound by his healing), or - in a duty, where every enemy in combat
 	/// fights the party - it takes part in a fight as <see cref="IsEngaged"/> reads it (combat flag, target, a cast at

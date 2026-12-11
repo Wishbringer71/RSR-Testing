@@ -23,10 +23,9 @@ namespace RotationSolver.Engine.Helpers;
 /// change (concept 01, "Aufzeichnung des Bestienbuchs", A488, A505).
 /// </summary>
 /// <remarks>
-/// The owner's request of 02.11.2026: record how he assigns familiars to the battlehorns, starting when the Bestiary
-/// opens and stopping when it closes. Daedalus assigns them through the Bestiary's own callbacks out of combat; whether
-/// the same values and menu run on his German client, and whether the game allows it in combat, only his client can
-/// show. The recorder only listens - it fires no callback and changes nothing.
+/// Records how the player assigns familiars to the battlehorns, starting when the Bestiary opens and stopping when it
+/// closes. Daedalus assigns them through the Bestiary's own callbacks out of combat; whether the same values and menu run
+/// on a German client, and whether the game allows it in combat, only a client in play can show. The recorder only listens - it fires no callback and changes nothing.
 /// </remarks>
 internal static class BestiaryTrace
 {
@@ -290,7 +289,7 @@ internal static class BestiaryTrace
 		// (A764). The line ends at the first value that cannot be read or carries a type the game does not know, so a wrong
 		// count writes no endless line.
 		// A989: a value without a type is left out, each other one keeps its number, and the end says how many were left
-		// out - the board choice holds 40,059 values with three typed, and its lines were nine tenths of his trace.
+		// out - the board choice holds 40,059 values with three typed, and its lines were nine tenths of a trace.
 		var text = new StringBuilder();
 		var size = sizeof(AtkValue);
 		var undefined = 0;

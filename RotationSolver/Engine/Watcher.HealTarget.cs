@@ -46,7 +46,7 @@ public static partial class Watcher
 	// 0x20 and NumTargets at 0x21. Up to 3.2.1.25 ECommons declared EffectHeader.ActionType at 0x1F
 	// with FFXIVClientStructs' ActionType, whose underlying type is uint, so the field read four bytes
 	// and every set that hit anyone came out as 0x00NN0001 - "Action" in the low byte, the number of
-	// targets in the third (the owner's trace, A177). A comparison with ActionType.Action failed exactly
+	// targets in the third (A177). A comparison with ActionType.Action failed exactly
 	// for the sets that damaged someone. ECommons 3.2.1.26 reads the byte itself (ActionTypeByte); the
 	// cast stays, so going back to an older ECommons cannot reopen it (A296).
 	private static ActionType ActionTypeOf(ActionEffectSet set) => (ActionType)(byte)set.Header.ActionType;

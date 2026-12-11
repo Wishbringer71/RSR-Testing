@@ -12,12 +12,11 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 	/// barrier is broken; a barrier that expires unbroken has cost 3000 MP and returned nothing but
 	/// the absorption. What decides it is the size of the incoming stream, so every mitigation cast
 	/// while the barrier stands works against it: Reprisal takes 10% off every enemy's damage,
-	/// Arm's Length slows every physical attacker by 20% for 15s. The user's instruction is to hold
-	/// both while the barrier is up.
+	/// Arm's Length slows every physical attacker by 20% for 15s. So both are held while the barrier
+	/// is up.
 	///
 	/// <para>
-	/// <b>Group pulls only, by the user's own qualification - in a boss fight the rule does not
-	/// apply.</b> There the incoming damage arrives as scripted single hits rather than as a stream
+	/// <b>Group pulls only - in a boss fight the rule does not apply.</b> There the incoming damage arrives as scripted single hits rather than as a stream
 	/// of auto-attacks: a tankbuster breaks the barrier on its own whatever Reprisal does, so
 	/// holding the mitigation would give up real damage reduction for a reward that is not at risk.
 	/// The pull is recognised by the same hostile count the barrier itself requires

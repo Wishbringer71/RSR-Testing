@@ -193,8 +193,7 @@ public readonly partial struct ActionBasicInfo
 	private static readonly System.Collections.Concurrent.ConcurrentDictionary<(uint Id, bool Danger), bool> _outOfCombatHealTraced = new();
 
 	/// <summary>
-	/// Concept 07, "Heilung außerhalb des Kampfes" (A915, his rule of 19.11.2026; A1010, his report and his words of
-	/// 05.12.2026): out of combat the natural regeneration gives 10 % of max HP per tick, so whatever heals or protects waits
+	/// Concept 07, "Heilung außerhalb des Kampfes" (A915, A1010): out of combat the natural regeneration gives 10 % of max HP per tick, so whatever heals or protects waits
 	/// for the fight - where enemies can attack, in a duty or the open world, but a heal over time cast as a GCD without a
 	/// recast of its own and paid with MP or nothing, and a barrier or less damage taken while a countdown runs (before the
 	/// pull); in a sanctuary (a city, an inn, a residential area: no enemy attacks there) everything. Not while a member

@@ -49,7 +49,7 @@ public sealed class MCH_Reborn : MachinistRotation
 		}
 
 		// The tincture in the countdown with the burst allowed, as its switch (off by default) required; where is
-		// "Tincture usage" alone (his rule, A500).
+		// "Tincture usage" alone (A500).
 		if (AirAnchorCountdown && IsBurst && remainTime <= 1.5f && UseBurstMedicine(out act))
 		{
 			return act;
@@ -254,7 +254,7 @@ public sealed class MCH_Reborn : MachinistRotation
 			return base.AttackAbility(nextGCD, out act);
 		}
 
-		// The tincture in the burst whenever it is usable and at hand; where is "Tincture usage" alone (his rule, A500). Before, only in the countdown and only with a switch that was off.
+		// The tincture in the burst whenever it is usable and at hand; where is "Tincture usage" alone (A500). Before, only in the countdown and only with a switch that was off.
 		if (HasWildfire && InCombat && UseBurstMedicine(out act))
 		{
 			return true;

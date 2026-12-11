@@ -35,7 +35,7 @@ internal static class KillOrder
 	private const uint VoidWaterIII = 49200;
 	private const byte SpentPuddle = 7;
 
-	// Concept 03, rule 3 "nur zu einer Zeit", and concept 21, K12 "Königs-Ahriman" (A675): the King Ahriman piece's Roulette.
+	// Concept 03, rule 3 (one at a time), and concept 21, K12 "Königs-Ahriman" (A675): the King Ahriman piece's Roulette.
 	// Breaking the final hourglass makes the needle's next beat fire Death along its heading, and Death lays Doom, which
 	// kills; unbroken, Death fires when its cast ends. BNpcName, BNpcBase, Action and Status rows (xivapi v2, 07.11.2026;
 	// GluttonyCombo cb5bf32).

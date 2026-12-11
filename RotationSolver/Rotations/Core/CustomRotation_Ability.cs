@@ -380,7 +380,7 @@ public partial class CustomRotation
 				}
 				if (DefenseSingleAbility(nextGCD, out act)
 					// Arm's Length as the last resort only for its Slow on a pack of ordinary enemies: it does not
-					// touch the hit that strikes it, and on a boss's tankbuster - the owner saw it cast there - it
+					// touch the hit that strikes it, and on a boss's tankbuster - where it was seen cast - it
 					// does nothing and is then missing for a knockback. A rotation that runs the pull rule itself
 					// has already asked, with its own option and holds, and declined (A236).
 					|| (!HasOwnArmsLengthPullRule && ArmsLengthSlowsPull(true, Service.Config.AutoDefenseNumber) && !StatusHelper.PlayerHasStatus(true, StatusID.Vengeance) && !StatusHelper.PlayerHasStatus(true, StatusID.Damnation) && ArmsLengthPvE.CanUse(out act)))
@@ -447,12 +447,11 @@ public partial class CustomRotation
 		// HPNotFull, and OnlyHealAsNonHealIfNoHealers - and each of them can be false while the
 		// player sits at 10 % with a potion in the bag.
 		//
-		// Owner's report: a Summoner reduced to 1 HP by a mechanic had no way to reach a potion at
-		// all, and it came back once the potion stopped reading the flag. Which of the five held him
-		// is not measurable from here; OnlyHealAsNonHealIfNoHealers is off by default, and with it
-		// on a non-healer in a party with a living healer never gets the flag. His own argument:
-		// "das flag ist im lowlevel für physick interessant oder für einen redmage mit seinem heal.
-		// aber für potions?"
+		// A Summoner reduced to 1 HP by a mechanic had no way to reach a potion at all, and it came
+		// back once the potion stopped reading the flag. Which of the five held him is not measurable
+		// from here; OnlyHealAsNonHealIfNoHealers is off by default, and with it on a non-healer in a
+		// party with a living healer never gets the flag. The flag matters for Physick at a low level
+		// or a Red Mage's heal, not for a potion.
 		//
 		// The potion's own conditions - in combat, or out of it under "Use HP potions out of combat"; the time-to-kill and
 		// no-healer limits - sit inside UseHpPotion (upstream 78b43e656). It no longer sets ShouldEndSpecial either: that

@@ -426,8 +426,7 @@ internal static partial class DataCenter
 				return TargetingTypeOverride.Value;
 			}
 
-			// The owner's precept of 04.11.2026 (concept 03, "Zielart ohne Tank und Heiler", A525, A526): a beastmaster,
-			// and on his suggestion a blue mage, with no tank and no healer alive beside him attacks the enemy with the
+			// Concept 03, "Zielart ohne Tank und Heiler" (A525, A526): a beastmaster or a blue mage, with no tank and no healer alive beside him attacks the enemy with the
 			// least HP first, whatever the setting - fewer enemies hit him sooner.
 			// Its order is EnemyDanger's in the target selection; read as a targeting type, it is the fewest HP first.
 			if (DangerFirstAlone)

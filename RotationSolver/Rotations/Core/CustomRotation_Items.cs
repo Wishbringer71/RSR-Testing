@@ -275,7 +275,7 @@ public partial class CustomRotation
 			// Player.MaxHp and its own cap, and Player.MaxHp is already the synced pool. So the
 			// comparison needs no knowledge about item levels or sync rules - it reads the effect.
 			//
-			// The tie is the case the owner named: a level 100 character in a level 50 instance may
+			// The tie is the case that matters: a level 100 character in a level 50 instance may
 			// still drink a level 100 potion, but the percentage is what binds there, and if two
 			// grades state the same percentage they restore the same amount. Spending the expensive
 			// one then buys nothing. Where the grades differ in percentage they differ in MaxHp too,

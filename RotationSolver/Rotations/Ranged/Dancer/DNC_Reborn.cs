@@ -16,8 +16,8 @@ public sealed class DNC_Reborn : DancerRotation
 	public string DancePartnerName { get; set; } = "";
 
 	// Off by default (A283): the defence paths run only for an announced or measured hit, so holding them in the
-	// burst trades the mitigation of a hit that is coming for one weave slot of damage - against the owner's
-	// rule that the party's safety goes before damage, weighted by how likely the hit is.
+	// burst trades the mitigation of a hit that is coming for one weave slot of damage - against the rule that the
+	// party's safety goes before damage, weighted by how likely the hit is.
 	[RotationConfig(CombatType.PvE, Name = "Prevent the use of defense abilties during burst",
 		Tooltip = "Holds Shield Samba while your burst runs, even when an area hit or a tankbuster is announced.\n"
 			+ "In a fight: on, a hit that lands inside your burst gets no mitigation from you; off, the mitigation "

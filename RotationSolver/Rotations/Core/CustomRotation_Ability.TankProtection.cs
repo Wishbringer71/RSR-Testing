@@ -6,7 +6,7 @@ namespace RotationSolver.Rotations;
 public partial class CustomRotation
 {
 	/// <summary>
-	/// The owner's proposal of 04.10.2026 (concept 09, "Tankwechsel nach einem Tankbuster"): after a
+	/// Concept 09, "Tankwechsel nach einem Tankbuster": after a
 	/// tankbuster that leaves the player in danger of dying to the next one, and with his
 	/// invulnerability not available, Shirk goes to the tank <see cref="TankSwapWatch"/> names - the
 	/// one that will then hold the enemy.
@@ -102,10 +102,9 @@ public partial class CustomRotation
 	}
 
 	/// <summary>
-	/// The other half of the swap (the owner's rule of 04.10.2026): the enemy the swap handed to the
-	/// co-tank is provoked back only after the co-tank has taken its next tankbuster (his question,
-	/// accepted), once the debuff and the critical state are over - and, his precision, once the
-	/// invulnerability is ready again. Where RSR would not use an invulnerability at
+	/// The other half of the swap: the enemy the swap handed to the co-tank is provoked back only
+	/// after the co-tank has taken its next tankbuster, once the debuff and the critical state are
+	/// over - and once the invulnerability is ready again. Where RSR would not use an invulnerability at
 	/// all (not learned at this level, disabled, threshold zero) there is nothing to wait for.
 	/// </summary>
 	private bool TankSwapBackAbility(out IAction? act)

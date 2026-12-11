@@ -11,7 +11,7 @@ namespace RotationSolver.Rotations.Limited.Beastmaster;
 public partial class BeastmasterRotation
 {
 	// The spoils window XBMContentsBooty: up to four pieces, piece k present at 6 + 5·k, its XBMItem row at 9 + 5·k, taken at
-	// 129 + k (his trace of 15.11.2026; LazyCrucible cfc5ac5, Screens.ReadBooty; ECommons 7d50941, ReaderXBMContentsBooty).
+	// 129 + k (traced; LazyCrucible cfc5ac5, Screens.ReadBooty; ECommons 7d50941, ReaderXBMContentsBooty).
 	// The game's layout of the window, not a tuned value.
 	private const int SpoilsFirstPresent = 6;
 	private const int SpoilsFirstRow = 9;

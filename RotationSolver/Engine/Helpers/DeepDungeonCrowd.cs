@@ -47,7 +47,7 @@ internal static class DeepDungeonCrowd
 	/// <summary>
 	/// Once a frame before the lists are built, from this frame's figures: who belongs to the party (the player and the
 	/// party members, as IsParty counts them) and which enemies are fought - the player's target and every party tank's target
-	/// (his precision, 16.11.2026, A836). Only in a deep dungeon with the sleep option on.
+	/// (A836). Only in a deep dungeon with the sleep option on.
 	/// </summary>
 	internal static void Update(List<IBattleChara> allTargets)
 	{
@@ -194,7 +194,7 @@ internal static class DeepDungeonCrowd
 	}
 
 	/// <summary>
-	/// Concept 23, "Selbstkontrolle des Schlafs" (G7, A994, his proposal of 30.11.2026): each enemy a sleep of RSR's landed
+	/// Concept 23, "Selbstkontrolle des Schlafs" (G7, A994): each enemy a sleep of RSR's landed
 	/// on, once its sleep ends. Ended with sleep left - something woke it -, the enemy counts as fought on purpose until the
 	/// fight ends and is not put to sleep again. A sleep that ran out marks nothing.
 	/// </summary>

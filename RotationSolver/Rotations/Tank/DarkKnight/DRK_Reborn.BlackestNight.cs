@@ -24,7 +24,7 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 
 	// Whether the player's own barrier broke: Dark Arts comes with the break, so it is read when the barrier goes. One
 	// line per barrier in DefenseTrace.log, with the stream that came before it - the check on the rule above, without
-	// a reading by the owner as part of it.
+	// anybody's reading as part of it.
 	protected override void UpdateInfo()
 	{
 		base.UpdateInfo();

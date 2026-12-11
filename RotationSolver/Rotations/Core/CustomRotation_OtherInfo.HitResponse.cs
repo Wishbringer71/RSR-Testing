@@ -80,9 +80,8 @@ public partial class CustomRotation
 		//    holding. A rule that mispredicts this fight's pattern therefore corrects itself inside
 		//    that fight instead of waiting for somebody to look at a number.
 		//
-		// 2. Is the reserve A9 protects actually at risk? The owner's decision there was not "never
-		//    spend the second charge" but its consequence: "when real danger came there was none
-		//    left". That is a question about availability, and it can be computed - spending now is
+		// 2. Is the reserve A9 protects actually at risk? What A9 guards against is not spending the
+		//    second charge as such but its consequence: when real danger came there was none left. That is a question about availability, and it can be computed - spending now is
 		//    safe when a charge remains afterwards, or when the next one returns before the predicted
 		//    event. Where neither holds, the reserve is real and the hold stands.
 		//
@@ -136,8 +135,7 @@ public partial class CustomRotation
 	/// </summary>
 	/// <remarks>
 	/// Written for Troubadour, Tactician and Shield Samba, each of which "cannot be stacked" with the
-	/// other two. The game replaces a standing one with the new one whoever cast it (measured in the
-	/// owner's logs, A592), so casting ours while another player's still covers the predicted hit
+	/// other two. The game replaces a standing one with the new one whoever cast it (measured, A592), so casting ours while another player's still covers the predicted hit
 	/// gains nothing for that hit and spends the cooldown the next one needed. Their reactive path
 	/// always checked the whole family; the proactive one checked only the player's own status.
 	/// </remarks>
@@ -216,7 +214,7 @@ public partial class CustomRotation
 	/// <summary>
 	/// Concept 14, "Ansturm der Tanks im Kampf" (A954): whether a tank's dash may go for damage - only at a boss, where no
 	/// pack follows before it dies; in a dungeon or an alliance raid the charge is kept for the way to the next pack. Asked
-	/// only behind the option that allows the damage use, off by default (the owner's rule, 20.11.2026).
+	/// only behind the option that allows the damage use, off by default: the charge is kept for the way to a pack.
 	/// </summary>
 	protected static bool DashDamageTarget => HostileTarget is { } target && (target.IsBossFromIcon() || target.IsBossFromTTK());
 
@@ -298,9 +296,9 @@ public partial class CustomRotation
 	/// now than, of those still alive, were inside at its start (<see cref="HostileMovement.AreaHolds"/>). Enemies moving
 	/// about inside it, a swap at its edge and a death leave it open; a pack moving on closes it, and so do an enemy not
 	/// yet in combat in the area or within a tank's reach and a group picked up within that GCD - a tank stopping for the
-	/// next group. Owner's rule (25.10.2026): "bei allen Klassen mit Schadensflächen: erst dann, wenn Bewegung nach
-	/// walltowall stoppt", with his hints of the same day on enemies moving inside an area, swaps in a big pull, deaths and
-	/// the tank's stop to pick up the next group (concept 04, A350-A353).
+	/// next group. For every class with damage areas: only once the movement after a wall-to-wall pull stops, with enemies
+	/// moving inside an area, swaps in a big pull, deaths and the tank's stop to pick up the next group read as such
+	/// (concept 04, A350-A353).
 	/// </summary>
 	/// <param name="area">The action that lays the area; its radius is the game's effect range.</param>
 	/// <param name="centre">Where the area is laid: the target of an area laid around it, none for one at the player's feet.</param>
@@ -362,7 +360,7 @@ public partial class CustomRotation
 	/// <paramref name="cheaper"/> in its place where its measured heal covers what is missing - Tetragrammaton for
 	/// Benediction, Lustrate for Excogitation, Druochole for Taurochole, Celestial Intersection for the last charge of
 	/// Essential Dignity. Concept 07, "Nicht das Mittel erster Wahl" and "Die günstigere Sofortheilung je Heiler" (A1040,
-	/// A1045): the owner's "es ist in solchen fällen nicht das mittel erster wahl" (10.12.2026).
+	/// A1045): the last resort is not the first choice where a cheaper heal covers the need.
 	/// </summary>
 	internal static LastResortChoice ChooseLastResort(IBaseAction lastResort, IBattleChara? target, IBaseAction cheaper,
 		bool cheaperUsedUp)
