@@ -847,7 +847,8 @@ Klasse 1 erreicht – als ihr Ziel oder unter den Getroffenen einer Flächenheil
 Second Wind für einen Schadensausteiler bei 40 %, während der Tank in Klasse 1 steht, wartet es wie bisher auf ein
 Fenster; den GCD um eine Ausführungssperre zu schieben, lohnt nur für den, der sonst fällt. Die allgemeinen Sperren des
 Fähigkeitenpfads gelten weiter: nichts während eines Zaubers, unter `NoCasting`, mit abgeschalteten Fähigkeiten, während
-Mudra, unter Fähigkeitssperre (Shackled Abilities) oder solange eine Kanalisierung gehalten wird (Passage of Arms,
+Mudra und solange die Rotation ihre Fähigkeiten hält (`HoldAutomaticAbilities`, beim Ninja vom gesendeten Mudra bis zum
+Ninjutsu, Konzept 03, „Rotation wartet, Rotation hält“), unter Fähigkeitssperre (Shackled Abilities) oder solange eine Kanalisierung gehalten wird (Passage of Arms,
 Collective Unconscious, Phantom Flurry nach seinen Einstellungen). Ein Befehl („next action“) und ein Gegenstand werden
 nicht vorgezogen. Andere Fähigkeiten – Angriff, Unterbrechung, Abwehr – bleiben hinter den Sperren. Jede so vorgezogene
 Heilung schreibt eine Zeile ins `DefenseTrace.log`; steht ein Mitglied in Klasse 1 und geht keine Heilfähigkeit für es,

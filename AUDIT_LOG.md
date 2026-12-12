@@ -31068,6 +31068,57 @@ verhindert den zweiten.
   Harvest Moon, solange Soulsow fehlt; nur seine Oberfläche, RSR führt beide Aktionen getrennt, `RPR_Reborn`);
   XelsCombatAI weiter nicht erreichbar.
 
+### A1052 · Upstream 7.5.8.19: Ninja-Mudras über die Rotation, Fensterdarstellung; Quellen (12.12.2026)
+- *Anlass:* Sein Auftrag (12.12.2026): Upstream abgleichen, andere Repositories auf Aktualisierungen prüfen, nutzbaren
+  Inhalt im Loop abgleichen, dann Branch nach main, kompilieren, Release, neuer Branch.
+- *Upstream:* zwei Commits, f278d3ba6 (Tag 7.5.8.19), 207d2414c. Konflikte in `RSCommands_Actions.cs` (DoAction) und
+  `RotationSolverPlugin.cs` (Dispose). Gemergt in den Arbeits-Branch (933418803), der mit dem PR nach main geht; der
+  Merge dort hätte dieselben Konflikte gegen den älteren Stand von main ein zweites Mal gebracht.
+- *Je Änderung, Wirkung im Kampf und mit den Regeln des Forks:*
+  - `TryUseAction`: Jede Aktion geht über die Rotation; ab Werk `Use()`. Konflikt: Die Notfallheilung vor der
+    Warteschlange (A1036) bleibt vorne, sie ist nie ein Mudra; alles andere über `TryUseAction`. Kein anderer Pfad des
+    Forks drückt eine Aktion der Rotation an DoAction vorbei (Textsuche `.Use()` unter Commands, Updaters, Engine).
+    `PullGuard.NoteOwnAction` steht vor dem Drücken und schreibt nur einmal je Pull; ein zurückgehaltener Mudra ändert
+    daran nichts, weil der erste Druck schon geschrieben hat.
+  - `WaitingForActionUpdate`, `HoldAutomaticAbilities`: `GCD()` liefert nichts, der Fähigkeitenpfad nach dem befohlenen
+    oGCD nichts, auch keine Notfallheilung; beim Ninja bis zu einer Sekunde nach einem Mudra, bis das Spiel die nächste
+    Stufe zeigt, und solange eine Ninjutsu-Stufe ansteht. Vorher sperrte nur der Mudra-Status, der erst mit der Antwort
+    des Servers kommt: In dieser Lücke konnte ein zweiter Druck oder eine Fähigkeit die Folge zum Hasen machen. Die
+    Mudra-Prüfungen des Forks (Second Wind, Bloodbath im Ninja, Stolperfalle, Arm's Length, True North) stehen hinter dem
+    Halt und bleiben als zweite Sperre; sie zu entfernen brächte nichts und kostete Merge-Logistik.
+  - *Synergie, umgesetzt:* Der Ersatz-GCD D2 (Konzept 03, „Dynamische Rotation“) geht an `GCD()` vorbei, und `GCD()`
+    hält unter `WaitingForActionUpdate` mit Absicht. D2 hält dort jetzt ebenso; die Bedrohung „eine Rotation, die
+    absichtlich keinen GCD wählt“ aus der SWOT von D2 meldet die Rotation damit selbst, auch eine abgeleitete. Eigener
+    Fehler im ersten Entwurf: Ich begründete die Änderung mit einem Defekt beim Ninja (D2 drückt eine Waffenfertigkeit
+    in der Sekunde nach einem Mudra). Das Spielblatt widerlegt ihn: Jeder Mudra löst die Abklingzeit der
+    Waffenfertigkeiten von 0,5 s mit aus (Action 2259: AdditionalCooldownGroup 58; 18805: CooldownGroup 58, Recast 0,5 s;
+    Wirktext „Triggers the cooldown of weaponskills“). `DataCenter.DefaultGCDRemain` liest dieselbe Gruppe (über
+    Heated Split Shot 7411, CooldownGroup 58, `ActionManagerHelper.GetDefaultRecastTime`), `GcdIdleWatch.Frame` schließt
+    bei `DefaultGCDRemain > 0` die Leerlaufstrecke, und D2 greift dort nicht. Berichtigt vor dem Push.
+  - Ninja: `_sawActiveNinjutsu` ersetzt die Erkennung über die zuletzt gedrückte Aktion; Kassatsu wird nicht mehr für
+    den Burst gehalten, sobald eine Stufe gesehen wurde. Die Änderungen des Forks am Ninja (Goka gegen Hyosho, Hellfrog
+    gegen Bhavacakra, Heilfähigkeiten) liegen an anderen Stellen und mergten ohne Konflikt; `SetNinjutsu` bleibt der
+    einzige Weg zum Ziel, und `TryUseAction` verweigert nur einen schon gesendeten Schritt.
+  - Fensterdarstellung: Deckkraft und Unschärfe je Fenster (`WindowAppearanceStore`), Einstellungsfenster anheftbar und
+    durchklickbar. Nur Fenster mit `IWindowAppearance`; keines der Fork-Fenster setzt es um, ihr Verhalten bleibt.
+  - RebornMaterial 7.5.8.12 → 7.5.8.14: refscan nach dem Build, 0 nicht auflösbare Referenzen in RebornMaterial,
+    ECommons und RotationSolver.
+- *Falsifikation der D2-Änderung:* (1) kein Defekt – für den Ninja gilt das (siehe oben); die Bedingung hält den
+  Vertrag des Signals für jede Rotation, die es meldet, und kostet eine Abfrage. (2) Option falsch – das Signal des
+  Ninja gilt höchstens eine Sekunde und nur, solange die Stufe sich nicht ändert; eine Rotation, die es dauerhaft
+  meldete, hielte auch ihren eigenen GCD, D2 änderte daran nichts Gutes. (3) ausgeliefert, nichts ändert sich – für
+  die mitgelieferten Rotationen erwartet; die Bedingung wirkt erst bei einem Signal ohne Abklingzeit der
+  Waffenfertigkeiten. Keine Vorhersage: Im Spiel ist keine Änderung zu erwarten.
+- *Quellen (`check_source_updates.py`, 12.12.2026):* sechs bewegt, keine mit Nutzen, alle eingetragen.
+  FFXIVClientStructs 9dcfe993e → 8de5337fa (Prüfwerkzeug CP0006, `HousingManager.RequestWardInfo` nicht mehr
+  statisch; RSR nutzt keines davon), Dalamud 2f9bd3396 → ccac3bfac (Abzeichen in der Oberfläche, Build 15.0.4.3),
+  ECommons d8bc8ebf9 → 0c175f096 (Marktbrett und Textvergleich), RebornMaterial 345836d33 → 754ebd5b0 (was 7.5.8.14
+  bringt, kommt mit Upstream; 7.5.8.15 nur ein Ko-fi-Knopf, darum bleibt Upstreams Pin), lalalazy de1da9cee → e2974d5d1
+  (Bibliothekstausch, Versionen), t3knical/DalamudPlugins f286fa7ff → fed27a4e1 (Downloadzahlen); XelsCombatAI weiter
+  nicht erreichbar.
+- *Prüfgrad:* statisch am Code und am Diff, Compile (0 Warnungen, 0 Fehler), refscan; Konzepte 03 („Rotation wartet,
+  Rotation hält“, D2) und 07 fortgeschrieben. Im Spiel nicht beobachtet. Keine Prüfrunde gesehen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

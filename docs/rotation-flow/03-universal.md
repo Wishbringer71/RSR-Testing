@@ -273,11 +273,11 @@ Zündung) und am Code; die Korrektur statisch und im Compile, im Spiel noch nich
 GCD()                                    Ability()
 ─────────────────────────────────        ─────────────────────────────────
  1  CommandNextAction (GCD)               1  NoCasting-Sperre
- 2  NoCasting-Sperre                      2  Einschiebesperre (GCD ≤ 0,5 s)
+ 2  Rotation wartet, NoCasting-Sperre     2  Einschiebesperre (GCD ≤ 0,5 s)
  3  Kanal-/Wirksperren (Orbonne, PLD,     3  Kanal-/Wirksperren (Orbonne, PLD,
     AST, BLU, NIN-Mudra, PvP)                AST, BLU)
  4  EmergencyGCD                          4  CommandNextAction (oGCD)
- 5  MyInterruptGCD                        5  NIN-Mudra-, PvP-Sperre
+ 5  MyInterruptGCD                        5  Rotation hält, NIN-Mudra-, PvP-Sperre
  6  DispelGCD                             6  Befohlener Gegenstand
  7  ProvokeGCD                            7  UseAbility aus / Wirken läuft / Fesselung
  8  RaiseSpell   (wenn RaisePlayerFirst)  8  EmergencyAbility
@@ -304,6 +304,14 @@ GCD()                                    Ability()
                                          27  GeneralAbility
                                          28  MP-Potion · GeneralUsing · Speed
 ```
+
+**Rotation wartet, Rotation hält (Upstream 207d2414c, A1052):** Eine Rotation kann melden, dass sie auf einen gesendeten
+Schritt wartet, bis das Spiel ihn zeigt (`WaitingForActionUpdate`), und dass sie ihre Fähigkeiten hält
+(`HoldAutomaticAbilities`, ab Werk dasselbe). Dann kommt aus `GCD()` nichts und aus dem Fähigkeitenpfad nach dem
+befohlenen oGCD nichts, auch keine Notfallheilung; gesendet wird über `TryUseAction` der Rotation, die einen Schritt
+verweigern kann, den sie schon gesendet hat. Der Ninja nutzt es: bis zu einer Sekunde nach einem Mudra, bis das Spiel die
+nächste Ninjutsu-Stufe zeigt, und während eine Ninjutsu-Stufe ansteht, die noch nicht gewirkt ist. Grund: Der
+Mudra-Status erscheint erst mit der Antwort des Servers; ein zweiter Druck oder eine Fähigkeit davor zerstört die Folge.
 
 **Slot 6 beim Heiler (A565):** Die Reinigung steht vor den Heilungen, nimmt den Platz aber nur, wenn sie ein Leben
 rettet (ein Zustand, der am Ende tötet); alles andere wartet, bis weder Heilung noch Abwehr ansteht – Konzept 07,
@@ -2731,6 +2739,10 @@ Regel für jede neue und jede angefasste Bindung, nicht nur für Searing Light.
   Prüfung (Ziel, Reichweite, Blick, Kanal, Bewegung, Rudel, Wiederbelebungsschutz, Spielstatus) und nimmt den mit der
   höchsten genannten Potenz, den das Spiel für sein Ziel annimmt. Im nächsten GCD fragt RSR wieder zuerst die Rotation.
 - *D2 nicht:* solange ein Ablauf läuft, den ein fremder GCD zerstört (Mudra, Ten Chi Jin, Standard und Technical Step),
+  und solange die Rotation auf einen gesendeten Schritt wartet (`WaitingForActionUpdate`: Unter ihm hält `GCD()` mit
+  Absicht, und D2 hob den Halt sonst auf; beim Ninja greift D2 dort ohnehin nicht, weil jeder Mudra die Abklingzeit der
+  Waffenfertigkeiten von 0,5 s mit auslöst und damit die Leerlaufstrecke beendet, Action 2259 und 18805, xivapi v2,
+  12.12.2026; A1052),
   bei begrenzten Jobs (Blaumagier: Final Sting und Self-destruct tragen die höchste Potenz und kosten das Leben;
   Beastmaster, Inhaltsrotationen), in PvP, und solange eine Wiederbelebung als nächste Aktion ansteht.
 
@@ -2743,7 +2755,9 @@ Regel für jede neue und jede angefasste Bindung, nicht nur für Searing Light.
   Schwäche – der Ausweg kennt Kombos und Leisten nicht; er nimmt einen GCD, den die Rotation an dieser Stelle nicht
   gewollt hätte (etwa Gekko mit 10 Kenki Überlauf). Ein verlorener GCD wiegt mehr als jeder Überlauf einer Leiste: Ein
   Kombo-Schlag trägt ein Vielfaches der Potenz von 10 Kenki. Bedrohung – eine Rotation, die absichtlich keinen GCD wählt;
-  RSRs absichtliche Pausen sind zentrale Prüfungen (Blick, Kanal, Bewegungssperre, Wiederbelebung) und bleiben.
+  RSRs absichtliche Pausen sind zentrale Prüfungen (Blick, Kanal, Bewegungssperre, Wiederbelebung) und bleiben, und eine
+  Rotation, die auf einen gesendeten Schritt wartet, meldet das seit Upstream 207d2414c selbst (`WaitingForActionUpdate`);
+  D2 hält dann.
 - *Bilanz:* beide; D1 ohne Preis außer einem Druck, D2 mit dem Preis eines nicht gewollten GCD gegen einen Stillstand.
 
 **Falsifikation**
