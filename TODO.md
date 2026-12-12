@@ -36,6 +36,14 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 Ohne Wirkung im Kampf oder bewusst eingegangen; je Kosten und Auflösungsbedingung.
 
+### Modelle laufen in der CI auch bei reinen Kommentaränderungen · U
+*Kosten:* Der Schritt „Run the models whose script changed“ in `build.yaml` startet ein Modell, sobald sein Skript
+textlich von der Vergleichsbasis abweicht. Nach den Kommentar-Umschreibungen von A1051 liefen beim PR #31 alle 21
+geänderten Modelle, 6:49 min statt 0 s, aus seinem CI-Kontingent (A1053). *Auflösung:* nur Modelle starten, deren Code
+sich ändert (Python-Syntaxbaum ohne Kommentare und Docstrings vergleichen), mit Selbsttest beider Seiten; Anforderung
+und Kostenrechnung vorher in Konzept 24. *Bedingung:* die nächste Änderung an der Modellauswahl oder ein weiterer
+Lauf, der nur an Kommentaren hängt.
+
 ### Searing-Light-Abdeckungsmodell bildet die Phasenbuchung von Hand nach · R
 *Kosten:* Ändert sich die Buchung in `UpdateSearingPhaseBook`, `AllSearingPhasesHeld` oder `BurstPhaseHeldByAnother`,
 rechnet `searing_light_coverage.py` weiter die alte Regel, und Konzept 12 argumentiert mit ihren Zahlen. *Auflösung:*

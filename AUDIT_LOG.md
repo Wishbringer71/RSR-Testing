@@ -31119,6 +31119,32 @@ verhindert den zweiten.
 - *Prüfgrad:* statisch am Code und am Diff, Compile (0 Warnungen, 0 Fehler), refscan; Konzepte 03 („Rotation wartet,
   Rotation hält“, D2) und 07 fortgeschrieben. Im Spiel nicht beobachtet. Keine Prüfrunde gesehen.
 
+### A1053 · Release 7.5.8.19+wsh1 und neuer Arbeits-Branch (12.12.2026)
+
+- *Auftrag:* „sync mit upstream und andere repos auf aktualisierungen prüfen. abgleich des nutzbaren inhalts per loop.
+  branch zu main, compile, release, neuer branch“ (12.12.2026). Sync und Quellen: A1052.
+- *Release-Text:* Er nannte nur die Arbeit vom 09.12. und die Notfallheilung vor einem GCD in der Warteschlange. Ergänzt
+  um die Arbeit vom 10.12. (Vollheilung als letzter Ausweg, günstigere Sofortheilung zuerst, HoT ohne Gefahr, DoT-Stärke
+  je Spielversion, The Blackest Night und Oblation auf Wiederbelebten, gelernte Werte über Spielversionen; 1b6f2c71c).
+  `check_release_note.py` grün, 4.594 Zeichen.
+- *Compile:* Pre-Push-Gate zweimal grün (75241ebd9, 1b6f2c71c), `cloud_build.sh` an `main` 0 Warnungen, 0 Fehler.
+- *Branch zu main:* PR #31 fertig gemeldet, `build.yaml` am Kopf grün (Lauf 48954045187), gemergt (c1a3cc906);
+  `build.yaml` per `workflow_dispatch` an `main` grün (Lauf 48954827275).
+- *Release:* `publish.yaml` per `workflow_dispatch` mit 7.5.8.19+wsh1 grün (Lauf 21). Das Release zeigt auf c1a3cc906,
+  trägt `latest.zip` (3.996.261 Bytes, über die Release-API gemessen) und den Text seit 7.5.8.16+wsh1 (4.672 Zeichen).
+- *Neuer Branch:* `claude/fixes-after-7.5.8.19` von `main`. `fork-changes-in-play.md` übernimmt den Release-Text nach
+  Thema und nennt 7.5.8.19+wsh1; er ersetzt die überholten Stellen: die großen Einzelheilungen „warten auf Gefahr“
+  (jetzt letzter Ausweg, Einstellungen „… only as the last resort“), die Notfallheilung „sobald der GCD frei ist“ (jetzt
+  vor einem GCD in der Warteschlange), die Ready-Check-Sperre (endet mit der Abschlussmeldung).
+  `fork-changes-since-last-release.md` beginnt neu bei 7.5.8.19+wsh1.
+- *Laufzeit des PR-Builds:* 8:06 min statt 1:37 bis 1:50 min in den vorigen PR-Läufen. 6:49 min davon im Schritt
+  „Run the models whose script changed“: 21 Modellskripte wichen nach den Kommentar-Umschreibungen von A1051 (605bcf9d9)
+  von `main` ab, also liefen alle 21; das längste, `searing_light_coverage`, rund 4 min. Einmalig, weil die Skripte jetzt
+  auf `main` liegen; die Ursache – ein Modell läuft auch bei reiner Kommentaränderung – steht als technische Schuld im
+  TODO („Modelle laufen in der CI auch bei reinen Kommentaränderungen“).
+- *Löschfall:* `claude/fixes-after-7.5.8.16` ist vollständig gemergt; das Löschen von Refs ist dieser Sitzung gesperrt.
+- *Prüfgrad:* Workflow-Läufe, Release und Anhang über die API gemessen; das Paket ist nicht im Spiel geladen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
