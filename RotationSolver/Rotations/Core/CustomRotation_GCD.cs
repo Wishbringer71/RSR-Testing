@@ -28,7 +28,7 @@ public partial class CustomRotation
 			}
 		}
 
-		if (DataCenter.MergedStatus.HasFlag(AutoStatus.NoCasting))
+		if (WaitingForActionUpdate || DataCenter.MergedStatus.HasFlag(AutoStatus.NoCasting))
 		{
 			return null;
 		}

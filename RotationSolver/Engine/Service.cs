@@ -118,6 +118,7 @@ internal class Service : IDisposable
 		{
 			_config = value;
 			_config.UpdateSpacingDefault();
+			_config.NormalizeWindowAppearance();
 
 			M3.Settings = value;
 		}

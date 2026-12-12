@@ -23,6 +23,8 @@ namespace RotationSolver;
 public sealed partial class RotationSolverPlugin : IAsyncDalamudPlugin
 {
 	private readonly WindowSystem windowSystem;
+	private readonly WindowAppearanceStore windowAppearance = new();
+	private bool windowAppearancePending;
 
 	private static MainWindow? _mainWindow;
 	private static FullControlWindow? _fullControlWindow;
@@ -306,7 +308,17 @@ public sealed partial class RotationSolverPlugin : IAsyncDalamudPlugin
 
 		M3Window.DefaultDensity = Service.Config.UiCompactLayout ? M3Density.Tight : M3Density.Compact;
 		M3.BeginFrame();
+		if (windowAppearance.Sync(windowSystem, Service.Config.WindowOpacities, Service.Config.WindowBlurs))
+		{
+			windowAppearancePending = true;
+		}
+
 		windowSystem.Draw();
+		if (windowAppearancePending && !ImGui.IsAnyItemActive())
+		{
+			windowAppearancePending = false;
+			Service.Config.Save();
+		}
 	}
 
 	internal static void ChangeUITranslation()
@@ -464,6 +476,7 @@ public sealed partial class RotationSolverPlugin : IAsyncDalamudPlugin
 		// and not in memory once the plugin was gone.
 		Watcher.Disable();
 
+		windowAppearance.Sync(windowSystem, Service.Config.WindowOpacities, Service.Config.WindowBlurs);
 		Service.Config.Save();
 
 		var saveLists = OtherConfiguration.Save();

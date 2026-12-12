@@ -66,6 +66,10 @@ internal partial class Configs : IPluginConfiguration, IM3Settings
 
 	public bool SpacingDefaultUpdated { get; set; } = false;
 
+	public Dictionary<string, float> WindowOpacities { get; set; } = [];
+
+	public Dictionary<string, float> WindowBlurs { get; set; } = [];
+
 	bool IM3Settings.UiDescriptionTooltips => !UiInlineDescriptions;
 
 	public List<ActionEventInfo> Events { get; private set; } = [];
@@ -177,6 +181,12 @@ internal partial class Configs : IPluginConfiguration, IM3Settings
 				}
 			}
 		}
+	}
+
+	internal void NormalizeWindowAppearance()
+	{
+		WindowOpacities = UI.WindowAppearanceStore.NormalizeOpacities(WindowOpacities);
+		WindowBlurs = UI.WindowAppearanceStore.NormalizeBlurs(WindowBlurs);
 	}
 
 	internal void UpdateSpacingDefault()

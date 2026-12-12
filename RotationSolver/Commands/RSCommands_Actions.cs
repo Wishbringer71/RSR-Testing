@@ -150,10 +150,11 @@ namespace RotationSolver.Commands
 
 				var pulse = CapturePulseSlots(nextAction);
 
-				// The emergency heal ability runs at once through UseActionLocation, leaving a queued GCD in the queue (A1036).
+				// The emergency heal ability runs at once through UseActionLocation, leaving a queued GCD in the queue (A1036);
+				// every other action goes through the rotation, which can hold a step it already sent (the Ninja's mudras).
 				if (CustomRotation.IsEmergencyHealAhead(nextAction) && nextAction is BaseAction ahead
 					? ahead.UseAheadOfQueue()
-					: nextAction.Use())
+					: DataCenter.CurrentRotation is CustomRotation rotation ? rotation.TryUseAction(nextAction) : nextAction.Use())
 				{
 
 					_lastActionID = nextAction.AdjustedID;
