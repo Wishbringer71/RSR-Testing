@@ -52,7 +52,7 @@ POOL = {
     "Slime": ((500, False), ("damage", 550, None, 0, True), "trick"),
 }
 NATURES = ("tempered", "tempered", "borrow")
-HIS_HORNS = ["Geshunpest", "Bat", "Opo-opo"]  # his horns from 20:05 on 02.11.2026 (A489: Gespenst, Pet 60)
+HIS_HORNS = ["Geshunpest", "Bat", "Opo-opo"]  # the horns as set in the run of A489 (Gespenst, Pet 60)
 BOSS_SAFE = 2   # familiars that heal or protect before a boss - the choice of this model, against 1 in the report
 PULL = 45.0     # ASSUMPTION: a wall-to-wall pull lasts 45 s
 PULL_SIZE = 5   # ASSUMPTION: five enemies in it

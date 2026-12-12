@@ -54,8 +54,7 @@ public sealed partial class SMN_Reborn : SummonerRotation
 	// Radiant Aegis "can only be executed while Carbuncle is summoned" (effect text), and a demi
 	// replaces Carbuncle for its 15 s. A shield that is due and not out before the summon is gone for
 	// the whole phase, so it cannot be pushed into the burst behind Searing Light the way a weave
-	// usually can. Pointed out by the owner as something the slot analysis had missed; the effect text
-	// is the evidence.
+	// usually can. The slot analysis had missed it; the effect text is the evidence.
 	//
 	// Due means the two ways the rotation asks for it anyway, read the way those branches read them:
 	// a raidwide BMR announces (GeneralAbility, above), or the defence flag standing (DefenseArea- and

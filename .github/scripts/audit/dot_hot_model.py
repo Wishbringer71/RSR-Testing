@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Heal over time against damage over time: today's threshold rule against a rule by effective healing (concept 08,
-"Schaden über Zeit: HoT gegen DoT", the owner's question of 27.10.2026).
+"Schaden über Zeit: HoT gegen DoT").
 
 Not a code scanner - a model calculator. One member, health in percent of his maximum, steps of 3 s: every damage over
 time and every heal over time ticks once per step on the member's own clock (DotTickTracker; cactbot LogGuide, line 24,
@@ -18,27 +18,26 @@ of 2.5 s fits about once into a step).
 Measured per scenario and rule: heal GCDs, MP, the share of healing that met full health (overheal), the lowest health.
 Potencies from the job guide (27.10.2026): Regen 250 per tick for 18 s, 400 MP; Cure II 800, 1000 MP; Medica III 250
 and 175 per tick for 15 s, 1000 MP; Cure III 600 within 10 y, 1500 MP; Medica 400, 900 MP. ASSUMPTIONS, not from a
-source: a Regen tick heals 3.4 % of the member's health (the median HoT tick on players in his log of 26.10.2026); the
+source: a Regen tick heals 3.4 % of the member's health (the median HoT tick on players in one measured log); the
 DoT and other damage below; one heal GCD per step.
 
-The second part answers his follow-up for damage over time on several members: which means heals the most missing
+The second part answers the follow-up for damage over time on several members: which means heals the most missing
 health per GCD and per MP, by how many members carry the DoT and how strong it is against one Regen tick.
 
-The third part plays a whole party through, one healer alone, to weigh his proposal of 27.10.2026 to cast the group
+The third part plays a whole party through, one healer alone, to weigh the proposal to cast the group
 HoT only above four members: Medica III once at least k members would fall below 65 % within six ticks and carry no
 Medica III yet; otherwise Regen on the lowest of them, Cure II once all of them carry one or one stands at 30 %. Measured
 per threshold k: heal GCDs (each one a damage spell less), MP, group HoTs, overheal, the lowest health in the party.
 
-The fourth part answers his question of 27.10.2026 whether the HoT should be bound to no health threshold: UNBOUND
+The fourth part answers whether the HoT should be bound to no health threshold: UNBOUND
 heals as EFFECT does and, where EFFECT would not heal, lays a HoT on every member carrying a DoT and none yet.
 
-The fifth part tests EFFECT against what a client can know (his request of 27.10.2026 to test the proposal again and
-to look for hybrids): EFFECT knows all damage to come, which no client does. TREND is EFFECT with the damage other than
+The fifth part tests EFFECT against what a client can know, and looks for hybrids: EFFECT knows all damage to come, which no client does. TREND is EFFECT with the damage other than
 the DoT carried forward from the last four ticks over the HoT's time, the way the health trend extends. HYBRID keeps
 today's rule as the floor and adds a HoT only where the measured DoT alone, until its end, would cross the threshold
 within the HoT's time.
 
-The sixth part follows his example of 27.10.2026 (Zeromus, a DoT whose end the status does not tell): ESTIMATE takes
+The sixth part follows an example (Zeromus, a DoT whose end the status does not tell): ESTIMATE takes
 as many ticks still to come as have run so far; LEARNED knows strength and end from an earlier pull and lays the HoT
 when the status lands, before its first tick.
 
@@ -105,7 +104,7 @@ def rule_effect(m, dots_ahead, others_ahead):
 
 
 def rule_unbound(m, dots_ahead, others_ahead):
-    """His question of 27.10.2026: the HoT bound to no health threshold - EFFECT, and where it would not heal, Regen on
+    """The HoT bound to no health threshold - EFFECT, and where it would not heal, Regen on
     a member carrying a DoT and no Regen yet."""
     choice = rule_effect(m, dots_ahead, others_ahead)
     if choice is None and dots_ahead and dots_ahead[0] > 0 and m.regen == 0:
@@ -258,7 +257,7 @@ def low_ahead(hp, hots, dot, dot_left, steps=REGEN_TICKS):
 
 def party_run(k, size, affected, dot, dot_ticks, backlog, steps, unbound=False):
     """One healer, a party of size, the first affected members hit for backlog and carrying the DoT. Unbound: the HoT
-    goes on every member carrying the DoT, whatever his health (his question of 27.10.2026)."""
+    goes on every member carrying the DoT, whatever his health."""
     hp = [100.0 - (backlog if i < affected else 0.0) for i in range(size)]
     regen, medica = [0] * size, [0] * size
     acc = {"healed": 0.0, "over": 0.0}
@@ -414,7 +413,7 @@ def self_test():
             hybrid[SCENARIOS[5][0]]["trend"]["gcds"] > 0 and hybrid[SCENARIOS[5][0]]["hybrid"]["gcds"] == 0,
         "the hybrid lays the HoT early on a strong DoT":
             hybrid[SCENARIOS[3][0]]["hybrid"]["low"] > hybrid[SCENARIOS[3][0]]["today"]["low"] + REGEN_TICK,
-        # a DoT whose end the status does not tell (his example of 27.10.2026: Zeromus's toxic bubbles)
+        # a DoT whose end the status does not tell (Zeromus's toxic bubbles)
         "end unknown, guessing the rest from the ticks so far lays a HoT nobody needs":
             hybrid[SCENARIOS[8][0]]["estimate"]["gcds"] > hybrid[SCENARIOS[8][0]]["hybrid"]["gcds"],
         "strength and end learned from an earlier pull put the HoT on at once and keep the member higher at no extra GCD":

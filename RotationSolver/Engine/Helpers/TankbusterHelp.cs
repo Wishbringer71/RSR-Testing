@@ -16,8 +16,7 @@ internal static class TankbusterHelp
 	/// <summary>
 	/// A member a tankbuster is aimed at (<see cref="DataCenter.IsTankbusterAimedAt"/>) who needs help from you for it.
 	/// Under "Spend only the mitigation a measured tankbuster needs" not one who takes every such hit under Hallowed
-	/// Ground or Superbolide - his proposal of 04.10.2026: a tank the hit cannot touch gets nothing from a mitigation on
-	/// him -, and not one whose measured hit calls for no help (<see cref="MeasuredHitCallsForNoHelp"/>).
+	/// Ground or Superbolide - a tank the hit cannot touch gets nothing from a mitigation on him -, and not one whose measured hit calls for no help (<see cref="MeasuredHitCallsForNoHelp"/>).
 	/// </summary>
 	internal static bool IsTargetToProtect(IBattleChara t)
 	{
@@ -136,8 +135,7 @@ internal static class TankbusterHelp
 	/// Help from you for another member's measured tankbuster goes where the hit calls for it, by the size rule of the area
 	/// defence (DataCenter.AreaShareCallsForMitigation): a hit at or above what a large shield absorbs, or one that leaves
 	/// him below the health at which this rotation heals him by itself - mitigation where healing would otherwise be
-	/// needed. Below both, a White Mage spent Divine Benison and Aquaveil on a hit of 20 % of a tank's HP (his trace of
-	/// 25.10.2026, A364). Not for the player, whose own plan decides for him, not in the single defence he commands, and
+	/// needed. Below both, a White Mage spent Divine Benison and Aquaveil on a hit of 20 % of a tank's HP (A364). Not for the player, whose own plan decides for him, not in the single defence he commands, and
 	/// not for a heal (Aurora, Heart of Corundum in the heal path) (A373).
 	/// </summary>
 	private static bool MeasuredHitCallsForNoHelp(IBattleChara t)

@@ -255,6 +255,13 @@ public partial class BaseAction : IBaseAction
 			return ActionTracer.Reject(this, "NoTarget");
 		}
 
+		// A1035 (concept 03, "Flächen, die Gegner treffen, und Gegner, die noch nicht kämpfen"): every path of a friendly area that deals
+		// damage - only on yourself, at the tank, the usual spot - meets the pull guard at the spot it chose.
+		if (PreviewTarget.Value.Position is { } spot && TargetInfo.PullsAt(spot))
+		{
+			return ActionTracer.Reject(this, "PullsNewEnemies");
+		}
+
 		// A930 (concept 03, "Dynamische Rotation", D1): what the game refused on this target waits until the game takes it.
 		if (!TargetInfo.IsTargetArea
 			&& DynamicRotation.StillRefused(this, PreviewTarget.Value.Target?.GameObjectId ?? Player.Object?.GameObjectId ?? 0))
@@ -332,8 +339,8 @@ public partial class BaseAction : IBaseAction
 
 		// Help aimed at another member that takes away what the tankbuster plan cannot do without - the
 		// same button, recast group or gauge - waits for the plan's member, unless the member it helps wins
-		// the triage of the owner's rule: a healer in the critical class, or a tank there while the player
-		// is not (concept 09, "Andere Pfade, die dem Plan ein Glied nehmen", K2-K4). A command is his decision.
+		// the triage: a healer in the critical class, or a tank there while the player is not (concept 09,
+		// "Andere Pfade, die dem Plan ein Glied nehmen", K2-K4). A command is the player's own decision.
 		if (!IBaseAction.ForceEnable && Setting.IsFriendly
 			&& PreviewTarget.Value.Target is { } helped && Player.Object is { } helper
 			&& helped.GameObjectId != helper.GameObjectId
@@ -342,8 +349,7 @@ public partial class BaseAction : IBaseAction
 			return ActionTracer.Reject(this, "TakesWhatTheTankbusterPlanNeeds");
 		}
 
-		// A damage area of its own stays where it is laid; a pack still on the move walks out of it (the owner's rule,
-		// 25.10.2026, concept 04, A350). Laid at the player's feet or around the target, as the action's range says. An
+		// A damage area of its own stays where it is laid; a pack still on the move walks out of it (concept 04, A350). Laid at the player's feet or around the target, as the action's range says. An
 		// action reached only through another button - a ninjutsu, a step of Ten Chi Jin - cannot sit on a hotbar
 		// (IsPlayerAction): it is decided where its sequence begins, and the rotation asks there. An area that is only the
 		// additional effect of a hit is weighed by the rotation against the hit (ActionTooltip.LaysDamageArea).
@@ -406,15 +412,9 @@ public partial class BaseAction : IBaseAction
 		}
 
 		var used = actionManager->UseAction(ActionType.Action, adjustId, targetId);
-
-		// The tankbuster plan counts its own press from this moment, before the server confirms it
-		// (concept 09, "Die Zustände je Wirken"). Its round trip is measured on the request itself, when it
-		// leaves (ActionManagerEx).
 		if (used)
 		{
-			TankbusterForecast.RecordOwnPress(adjustId, targetId);
-			SleepInterruptWatch.RecordPress(adjustId, Info.CastTime);
-			DeepDungeonCrowd.RecordPress(adjustId, targetId, Info.CastTime);
+			RecordOwnPress(adjustId, targetId);
 		}
 
 		return used;

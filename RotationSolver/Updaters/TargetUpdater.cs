@@ -67,6 +67,8 @@ internal static partial class TargetUpdater
 			// With no party list there is nothing to follow, and a status seen again afterwards is seen late (A432).
 			DotOnParty.Clear();
 			ActionPenaltyWatch.Clear();
+			LastResortHeal.Clear();
+			HotCarry.Clear();
 			TankbusterTable.ClearCasts();
 			EnemyDanger.Clear();
 			DataCenter.LastStrikeByEnemy.Clear();
@@ -96,6 +98,9 @@ internal static partial class TargetUpdater
 		DotOnParty.Update();
 		// Casts that will lay a status damaging every action on the player (A439).
 		ActionPenaltyWatch.Update();
+		// Raise windows and the last-resort heal's holds, after the party list (concept 07, "Der letzte Ausweg", A1040).
+		LastResortHeal.Update();
+		HotCarry.Update();
 		// Every enemy cast but a raidwide's, so the hits of a tankbuster can be told as its cast's landing (A452, A454).
 		TankbusterTable.UpdateCasts();
 		// "Provoke when there is another tank in the party" covers the cases its text names; the party
@@ -111,7 +116,7 @@ internal static partial class TargetUpdater
 
 		// Every qualifying enemy, not the first: each action takes the first among its own candidates (concept 03,
 		// "Unterbrechen, Betäuben, Provozieren: welcher Gegner", A612). The delay counts from the first one, as before, and
-		// never outlasts the point where the provoke could come too late (his rule, A500): taking the enemy from a co-tank
+		// never outlasts the point where the provoke could come too late (A500): taking the enemy from a co-tank
 		// - in danger, or ahead of a tankbuster - does not wait at all, and an enemy that turned to another member waits
 		// only until its first hit on him.
 		FillReady(DataCenter.ProvokeCandidates, _provokeQualified, _provokeDelay.Delay(_provokeQualified.Count > 0), ProvokeCannotWait);
@@ -592,7 +597,7 @@ internal static partial class TargetUpdater
 
 			_dispelPartyTargets.Delay(weakenPeople);
 
-			// The delay never outlasts the point where the cleanse could come too late (his rule, A500): a dangerous status
+			// The delay never outlasts the point where the cleanse could come too late (A500): a dangerous status
 			// that runs out within a GCD - Doom and its kind - is cleansed at once, as an interrupt goes with one GCD left.
 			var dispelNow = _urgentDispel;
 			dispelNow.Clear();

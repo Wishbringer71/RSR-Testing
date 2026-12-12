@@ -1,94 +1,78 @@
-# Changes since 7.5.8.12+wsh2
+# Changes since 7.5.8.16+wsh1
 
 What this release changes in the fight. For the whole distance from upstream, see
 [`fork-changes-in-play.md`](fork-changes-in-play.md).
 
-## Stopping enemy casts
+## Pulling enemies
 
-- **More than area attacks are worth stopping.** A sleep or stun went only for a cast that
-  hits the party, or one a sleep had already stopped. Now RSR also learns from the landing:
-  an enemy cast that puts a harmful status on one member, or that strengthens or heals an
-  enemy, is stopped from its second cast on. Learned casts are kept between sessions. Only
-  statuses the game shows count, and a cast that a sleep does not stop is not tried again.
-- **Melee Leg Sweep stops casts.** Leg Sweep takes the same casts as the sleep, from an
-  enemy within its reach. The tank's Low Blow and the melee's Leg Sweep go before the
-  attacks of the GCD.
+- **A ready check ends with its completion message.** The pull guard treats a ready check as
+  open only from its start message until "Ready check complete", the fight or a zone change.
+  Before, a finished check could stay "open" for minutes and hold your first attack.
+
+- **Earthly Star no longer pulls new packs.** A friendly ground area that also damages
+  enemies, such as Earthly Star, is not placed where its area holds an enemy that is not
+  fighting yet and that the pull guard protects. RSR moves it to the party member spot that
+  covers the most members and pulls nothing; with no such spot it waits. This holds for every
+  job and every rotation.
+
+## Healing
+
+- **An emergency heal ability no longer waits behind a queued GCD.** When a party member is
+  about to fall before a heal spell could land, the heal ability RSR picks for them (Benediction,
+  Essential Dignity and the like) now goes as soon as its own animation lock allows - also when
+  RSR has already queued the next GCD in the game. The GCD follows after the ability, a
+  fraction of a second later. Before, the ability waited until after that
+  GCD, one whole spell later.
+
+- **The full heal is the last resort.** Benediction, Excogitation, Taurochole as a heal and the
+  last charge of Essential Dignity go only when the next damage that no heal spell can still
+  answer would leave the member near death. RSR adds up the measured hits within one heal GCD,
+  counts an attacked member as facing damage it cannot measure, and inside a raise window counts
+  only the damage after it. Before, these heals went whenever any area cast was coming, the target
+  was attacked or its health fell at all. A hold that left a member near death or dead makes that
+  hit count as unmeasured in the area from then on.
+
+- **The cheaper instant heal comes first.** Every healer uses Tetragrammaton, Lustrate, Druochole
+  or Celestial Intersection on the same member before the last-resort heal where its measured heal
+  covers what is missing. Recitation goes on Excogitation only where Lustrate falls short.
+
+- **A member out of danger is left to his heal over time.** New option, on by default: in a fight
+  outside PvP, a member under a heal over time who is unhurt and unattacked gets no GCD heal while
+  he stands well above the critical line. Aggro, a hit, falling health or a dangerous announced hit
+  end it at once; a member who fell near death while left to it turns the rule off in that area.
+
+- **The heal over time against damage over time follows a patch.** The learned strength of an
+  enemy damage over time is kept per game version. After a patch that weakens it, the heal over
+  time is no longer laid early against it for good.
+
+## Tanks
+
+- **The ranged attack takes an enemy off a non-tank.** While Provoke recovers, a tank uses
+  Tomahawk, Shield Lob, Unmend or Lightning Shot on an enemy that attacks a member who is no
+  tank, from 3 y to 20 y. It costs one GCD of a combo step, which the ranged attack keeps.
+
+- **Dark Knight: The Blackest Night and Oblation also on a raised member.** A member just raised
+  counts like any other member below the threshold; his raise protection ends with his first
+  action, before the barrier would.
+
+## Learned values after a patch
+
+- **Learned figures follow a patch down, not only up.** Hit series, the gaps between their hits,
+  the span of area series, the delay of a tankbuster after its marker, the harmful enemy casts
+  RSR stops, and the Crucible values by rank (heaviest load, net loss, familiar loss) are now
+  revised per game version. After a patch that shortens a series, delays a tankbuster, removes a
+  status from a cast or eases a board, RSR stops planning for the old figure: no protection laid
+  for hits that no longer come, no plan that ends before the later hit, fewer rests and purchases
+  than the old board needed.
 
 ## Deep dungeons
 
-- **A sleep holds.** RSR does not sleep an enemy that a party member damaged within the
-  last GCD length, blocked and parried hits included. An enemy whose sleep broke early
-  counts as fought until the fight ends. The old locks for the whole fight and the floor are
-  gone, so one broken sleep no longer stops the sleep on other enemies.
-- **Your own auto-attack no longer wakes the sleep.** The enemy RSR targets for its sleep no
-  longer counts as fought, so the choice no longer jumps between enemies every frame.
+- **Every own sleep is recognised.** RSR sees its sleep at the enemy's status, whichever
+  press, rule or hand put it there. An enemy whose sleep broke is marked as fought, and no
+  second sleep goes on an enemy you are already casting one on.
 
-## Death counters
+## Plugin loaded in a fight
 
-- **BossMod walks you to the cure.** While a status runs that kills when its counter ends
-  and that healing or Esuna cannot remove, RSR turns on BossModReborn's movement until it
-  ends. `Move to end a death counter through BossMod` is **on by default**. When BossMod's AI
-  may only move for positionals, it gets full movement for the counter, and its own setting comes
-  back afterwards. Positional movement waits while a counter runs.
-- **Positional movement no longer flickers with the AI on.** Once BossMod's AI takes its
-  first goal in a fight, it counts as walking until the fight ends.
-
-## Facing before a forced march
-
-- **Your facing holds before a march or about-face order.** Actions that turn you or jump
-  get no target while such an order is about to run out. This covers the time to reach the
-  target, the cast, the lock and the measured lead.
-
-## Healing out of danger
-
-- **No healing spree after a job change.** Out of danger, RSR no longer spends heals,
-  barriers, regens or mitigation on a member who is merely missing HP. In a sanctuary it
-  spends none at all. Before, a healer who changed job in a city cast Regen, Asylum and
-  Divine Benison on itself.
-
-## Target update
-
-- **No frame lost to a figure without cast data.** A rule that looks at every figure for casts that would lay a
-  damaging status skipped none; one without cast data ended the target update for that frame, so the raise, cleanse,
-  provoke and interrupt targets stayed a frame old. It now reads only figures that carry cast data.
-
-## Crucible (Beastmaster)
-
-- **Item and gear slots are planned over the whole board.** Buying, loot, treasure and use
-  are counted against the inventory limit before anything is taken. The game no longer has
-  to ask you what to throw away.
-- **The shop sells for you.** "Sell and buy" sells what the list sells, then buys; the game still asks before each
-  sale, and RSR stops if it asks about another piece. In the last shop before the final fight, pieces that do nothing
-  there, such as a spare Blessed Horn with every familiar alive, are sold without a purchase. An item is not sold
-  this way while Economic Ethos stands, and nothing is sold while Habitual Hoarder is at stake.
-- **The shop trades.** A held piece can pay for a better offer in the same visit, several
-  trades go in one visit, and several held pieces can be sold together for one or more
-  purchases. In the last shop, trades also count for points.
-- **Gear is weighed by everything it does.** The shop measures and values more than raw
-  load:
-  - block rate and block strength, measured per fight;
-  - absorbing and reflecting damage;
-  - statuses that trigger on a block, a hit, a crit, a kill or a combo;
-  - added and counter damage, Damage Up and haste;
-  - a higher loot rate, counted as the healing of the expected spoils;
-  - more tokens, counted at the shop's value per token;
-  - TP accumulation and TP recovery, by the TP you gain and what an axe makes of a TP;
-  - rapid recast, by the abilities that wait on their recast;
-  - critical hit power, once ten critical hits with it are measured;
-  - movement speed, on the part of your damage taken that came from named actions.
-
-  Each shop line names what was not weighed and why.
-- **Points at the end of a run.** In the final fight, surplus healing waits until the end so
-  that your remaining HP bring points. It waits only while your HP minus the heaviest
-  measured hit stay above the potion line and no hit on you is announced.
-- **The familiar before the value.** A damage item goes at once when the enemies in its reach
-  would kill the familiar faster than they fall.
-- **Blessed Horn.** A familiar that falls on the board misses every fight left, the final one
-  too. RSR now uses a held Blessed Horn on it between fights, familiars of the final fight's
-  plan first, and checks that the horn was taken. The shop buys a horn when a familiar is down,
-  and keeps one while fights before the final fight remain.
-- **Challenge saves a familiar on every horn.** With `Only use Snarl and Challenge on Last Horn`
-  on, Snarl and Challenge still take the hits off a familiar that the next hit would fell, on
-  every horn.
-- **New familiars level.** A familiar that has never been in a run counts as rank 1 when you
-  level, so a freshly caught one joins the team.
+- **A running fight is not taken for the pull.** When the plugin loads while you are already
+  in combat, no opener rule (Pictomancer, Black Mage, Machinist), tankbuster forecast or
+  second-burst timing counts that moment as the start of the fight.

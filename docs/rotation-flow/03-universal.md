@@ -273,11 +273,11 @@ Zündung) und am Code; die Korrektur statisch und im Compile, im Spiel noch nich
 GCD()                                    Ability()
 ─────────────────────────────────        ─────────────────────────────────
  1  CommandNextAction (GCD)               1  NoCasting-Sperre
- 2  NoCasting-Sperre                      2  Einschiebesperre (GCD ≤ 0,5 s)
+ 2  Rotation wartet, NoCasting-Sperre     2  Einschiebesperre (GCD ≤ 0,5 s)
  3  Kanal-/Wirksperren (Orbonne, PLD,     3  Kanal-/Wirksperren (Orbonne, PLD,
     AST, BLU, NIN-Mudra, PvP)                AST, BLU)
  4  EmergencyGCD                          4  CommandNextAction (oGCD)
- 5  MyInterruptGCD                        5  NIN-Mudra-, PvP-Sperre
+ 5  MyInterruptGCD                        5  Rotation hält, NIN-Mudra-, PvP-Sperre
  6  DispelGCD                             6  Befohlener Gegenstand
  7  ProvokeGCD                            7  UseAbility aus / Wirken läuft / Fesselung
  8  RaiseSpell   (wenn RaisePlayerFirst)  8  EmergencyAbility
@@ -304,6 +304,14 @@ GCD()                                    Ability()
                                          27  GeneralAbility
                                          28  MP-Potion · GeneralUsing · Speed
 ```
+
+**Rotation wartet, Rotation hält (Upstream 207d2414c, A1052):** Eine Rotation kann melden, dass sie auf einen gesendeten
+Schritt wartet, bis das Spiel ihn zeigt (`WaitingForActionUpdate`), und dass sie ihre Fähigkeiten hält
+(`HoldAutomaticAbilities`, ab Werk dasselbe). Dann kommt aus `GCD()` nichts und aus dem Fähigkeitenpfad nach dem
+befohlenen oGCD nichts, auch keine Notfallheilung; gesendet wird über `TryUseAction` der Rotation, die einen Schritt
+verweigern kann, den sie schon gesendet hat. Der Ninja nutzt es: bis zu einer Sekunde nach einem Mudra, bis das Spiel die
+nächste Ninjutsu-Stufe zeigt, und während eine Ninjutsu-Stufe ansteht, die noch nicht gewirkt ist. Grund: Der
+Mudra-Status erscheint erst mit der Antwort des Servers; ein zweiter Druck oder eine Fähigkeit davor zerstört die Folge.
 
 **Slot 6 beim Heiler (A565):** Die Reinigung steht vor den Heilungen, nimmt den Platz aber nur, wenn sie ein Leben
 rettet (ein Zustand, der am Ende tötet); alles andere wartet, bis weder Heilung noch Abwehr ansteht – Konzept 07,
@@ -1444,6 +1452,36 @@ dazu die Gruppe.
   Schwarzmagier wirkte dort Einzelzauber statt Flare und Foul. In den Tiefen Gewölben las sie den allgemeinen Schalter
   statt deren Optionen. Wie im allgemeinen Pfad zählt das Ziel selbst dabei nicht (A983).
 
+*Eine Fläche, die an anderem Ort Schaden macht (A1035):* Der Erdstern (Earthly Star, 7439; Spielblatt über xivapi v2,
+09.12.2026, wörtlich gelesen: Wirkradius 20 y, Bodenziel, „dealing unaspected damage with a potency of … to all nearby
+enemies. Also restores own HP and the HP of all nearby party members“) bleibt freundlich, weil er die Gruppe heilt und
+sein Schaden nicht mit „Deals“ beginnt; die Sperre oben prüfte ihn deshalb nicht. Er explodiert spätestens nach 20 s von
+selbst, auch ohne Sterndetonation. *Anlass:* Daedalus a6d3148 (08.12.2026, Werkzeugquelle, eine Notiz, kein Beleg am
+Spiel): Erdstern zog in Eureka Pyros neue Gegner auf die Heiler. Am Code bestätigt: `PullsAround` nimmt jede freundliche
+Aktion aus, und das Legen einer freundlichen Bodenfläche (`FindTargetAreaFriend`) fragt keine Sperre.
+*Was gilt:* Jede freundliche Fläche, deren Wirktext eine Potenz nennt (`ActionTooltip.TryStatedPotency`) und Gegner
+(„enemies“) – eine reine Heilung mit Heilpotenz zählt so nicht –, geht
+nicht los, solange ihr Wirkgebiet um den gewählten Punkt einen Gegner einschließt, der noch nicht kämpft und den die
+Sperre schützt (`DataCenter.PullsIfHit`, als Heilung mit Schaden: in den Tiefen Gewölben deren Option für Heilungen).
+Zieht der übliche Punkt (`PlaceGroundAreaFriend`), nimmt RSR unter den Punkten an Gruppenmitgliedern
+(`GroundAreaCoveringMost`) den, der die meisten deckt und keinen zieht; gibt es keinen, wartet die Fläche. Zuletzt prüft
+`BaseAction.CanUse` den gewählten Punkt für jeden Pfad (auch „nur auf dich“ und den Punkt am Tank) – für jeden Job und
+jede Rotation.
+*Optionen:* (0) Nullvariante: Der Stern zieht weiter. (a) Wie oben die Einstufung als Angriff: Dann gälte „AoE usage:
+Off" für eine Heilung, und der Stern läge auf einem Gegner statt bei der Gruppe – verworfen wie die Sterndetonation in A832.
+(b) Dieselbe Sperre am gewählten Punkt: Der Stern wartet, auch wo ein anderer Punkt die Gruppe ebenso deckte. (c) Gewählt:
+(b), und vorher unter den Punkten, die RSR ohnehin prüft, einer, der deckt und nicht zieht – kein zweites Verfahren, nur
+eine Bedingung mehr in der bestehenden Suche.
+*Abwägung im Kampf:* Mit (c) liegt der Stern im Rudelzug dort, wo die Gruppe steht und kein ungezogener Gegner in 20 y
+ist, etwa beim Heiler statt am Tank vor dem nächsten Rudel; nur wo jeder Punkt zieht, wartet er, und die Heilung trägt
+dann der Rest des Heilers. Ein gezogenes Rudel,
+das auf dem Heiler landet, kostet mehr als ein späterer Stern (Sicherheit vor Schaden). Mit dem Schalter aus gilt die Sperre
+nicht, wie für jede Fläche.
+*Gegenthesen:* (1) „Ein Gegner wandert nach dem Legen in den Kreis.“ Nicht abwendbar: Der Stern explodiert spätestens nach
+20 s von selbst; RSR prüft beim Legen. Preis wie bei jeder Fläche mit Wirkzeit. (2) „Die Sterndetonation zieht.“ Sie
+löst nur früher aus, was ohnehin explodiert; eine Prüfung dort verschöbe die Explosion höchstens bis zum Ablauf.
+(3) Ausgeliefert, und nichts ändert sich: wenn der Wirktext keine Potenz nennt; der Erdstern nennt zwei (205, 310).
+
 *„Previously engaged" heißt: schon im Kampf mit dir oder der Gruppe (A976).* Der Text der Einstellung bindet: „Previously
 engaged targets (Non-Tanks)“ und in der Gruppe ebenso „All targets when solo …, or previously engaged“. RSR las ihn als „hat
 gerade ein Ziel“ (`TargetObject`). Ein Gegner, der auf sich selbst wirkt, hat keines, auch wenn die Gruppe ihn längst
@@ -1563,14 +1601,43 @@ dieselben 26, die neue lässt nur die Sterndetonation aus (A832).
 
 ## Den Kampf eröffnen: Bereitschaftsanfrage und Countdown
 
-*Was gilt (A879):* Solange eine Bereitschaftsanfrage offen ist – ein Mitglied hat noch nicht geantwortet – und kein
-Countdown läuft, greift RSR außerhalb des Kampfes keinen Gegner an, der noch nicht kämpft (`DataCenter.NotFightingYet`:
+*Was gilt (A879, A1036):* Solange eine Bereitschaftsanfrage offen ist und kein Countdown läuft, greift RSR außerhalb des Kampfes keinen Gegner an, der noch nicht kämpft (`DataCenter.NotFightingYet`:
 kein Ziel, nicht im Kampf). Das gilt für jeden Job, jede Einstellung „Engage settings“ und jede Vorrangregel; ein Gegner,
 der schon kämpft, bleibt angreifbar, und mit dem Countdown kommt das Signal zum Pull (`CountDownAction`). Eröffnet RSR
 selbst einen Kampf – eine eigene Aktion außerhalb des Kampfes, deren Ziel oder Wirkgebiet einen Gegner erreicht, der noch
 nicht kämpft (eine Fläche um dich hat dich als Ziel, A883) –, schreibt die Spur
 je Annäherung eine Zeile „pull: RSR opened …“ mit Aktion, Gegner, Einstellung, Countdown und offener Anfrage; die gehaltene
 Anfrage schreibt „pull: held …“ einmal je Anfrage.
+
+*Wann eine Anfrage offen ist (A1036):* Offen ist sie ab der Meldung, dass jemand sie gestellt hat (Spielblatt LogMessage,
+Zeile 3790 „You have commenced a ready check.“ und 3791 „… have initiated a ready check.“; xivapi v2, 09.12.2026, wörtlich
+gelesen), bis zur Abschlussmeldung (3794 „Ready check complete …“), einem Gebietswechsel oder dem Beginn eines Kampfes.
+RSR hört die Meldungen über `IChatGui.LogMessage` (Dalamud 2f9bd339, Werkzeugquelle) an ihrer Zeilennummer, nicht am Text,
+also in jeder Sprache. *Befund, der das ersetzte (sein Mitschnitt und die Spur vom 09.12.2026):* Die erste Fassung las die
+Einträge der Anfrage (`AgentReadyCheck`, 48 Einträge, Status `AwaitingResponse`; FFXIVClientStructs 72cb1757, Werkzeugquelle,
+ohne ein Feld „läuft“). Die Einträge sagen nicht, ob eine Anfrage läuft: Um 19:08:00 zählte RSR „1 not answered“, 5,5 Minuten
+nach der letzten Anfrage (19:02:24, im Gebiet davor gestellt, ohne Abschlussmeldung durch den Gebietswechsel um 19:02:45
+beendet); um 15:35:33 zählte es 24 offene Antworten eine Sekunde nach „23/24 bereit, 1/24 nicht bereit“; um 12:18:53 zählte
+es 40 in einer Allianz von 24. Die Sperre hielt dadurch bis zur nächsten Anfrage, über Gebiete hinweg. Im Mitschnitt kostete
+es nichts (gehalten wurde um 19:03:14,8 Shinryu, der nicht Ziel war), weil seine Einstellung außerhalb des Kampfes ohnehin nur
+mit Countdown oder Vorrangregel eröffnet.
+- *Optionen:* (0) die Einträge weiter lesen – hält nach jeder hängenden Anfrage jede Eröffnung durch eine Vorrangregel oder
+  „All targets … (Tanks/Autoduty)“ bis zur nächsten Anfrage. (a) die Meldungen, gewählt. (b) die Einträge mit einer festen
+  Höchstdauer der Anfrage (in seinen drei Fällen ohne volle Antwort kam die Abschlussmeldung 30 bis 31 s nach dem Start) –
+  braucht einen Start, den die Einträge nicht verlässlich zeigen (24 „wartet“ nach dem Abschluss), und eine feste Zahl.
+  (c) das Fenster der Anfrage (`AddonReadyCheck`) – zeigt nur, ob du selbst noch antworten musst, nicht die Gruppe.
+- *SWOT (a):* Stärke – Beginn und Ende kommen vom Spiel selbst, in jeder Sprache, mit dem Ende durch Zeitablauf oder volle
+  Antwort (beides in seinem Mitschnitt mit Abschlussmeldung). Schwäche – eine Anfrage, die vor dem Laden des Plugins begann,
+  sieht RSR nicht: dafür gilt keine Sperre, das Verhalten vor A879. Chance – die Spurzeile nennt, seit wann die Anfrage
+  läuft. Bedrohung – ein Ende ohne Meldung, ohne Gebietswechsel und ohne Kampf (etwa wenn die Gruppe sich auflöst;
+  [Schätzung: selten]) hielte die Sperre bis zum nächsten Kampf, Gebiet oder Abschluss; für seine Einstellung ist das ohnehin
+  das Verhalten, und ein Tank drückt selbst.
+- *Gegenthesen:* (1) Kein Defekt, die Anfrage lief noch – widerlegt: 5,5 Minuten nach der einzigen Anfrage und eine Sekunde
+  nach ihrer Abschlussmeldung. (2) Option falsch, das Ereignis kommt nicht, wenn die Meldung im Chat ausgeblendet ist –
+  Dalamud liest die Warteschlange der Meldungen, bevor der Chat sie zeigt (`ChatGui`, Werkzeugquelle); kommt es dennoch
+  nicht, gilt keine Sperre, das Verhalten vor A879. (3) Ausgeliefert, und nichts ändert sich – mit seiner Einstellung ist der
+  Unterschied nur nach einer hängenden Anfrage bei einer Vorrangregel ohne Countdown sichtbar; die Spurzeile nennt die Zeit
+  seit der Meldung, sodass eine hängende Anfrage auffiele.
 
 *Pull ohne Countdown: die Vorbereitung vor dem ersten GCD (A924):* Wer in der offenen Welt, in einem Dungeon oder an der
 Puppe einen Gegner angreift, pullt ohne Countdown – das ist der Normalfall (seine Rüge, 19.11.2026: „wenn man in der offenen
@@ -1627,7 +1694,7 @@ entscheidet das beim nächsten Fall.
 die der Text Tanks empfiehlt, und er spielt alle Kampfjobs – zieht RSR jeden Gegner in Reichweite, auch während die
 Gruppe noch antwortet; ebenso jede Vorrangregel. Eine offene Anfrage sagt, dass jemand noch nicht bereit ist; ein Pull
 in dieser Zeit ist nie Schaden wert (Sicherheit der Gruppe vor Schaden), und die Wahrscheinlichkeit misst das Spiel
-selbst (`AgentReadyCheck.ReadyCheckEntries`, Status `AwaitingResponse`; FFXIVClientStructs, Werkzeugquelle).
+selbst (Meldungen von Beginn und Abschluss, oben, A1036).
 
 *Optionen:* (0) nichts ändern, nur die Spurzeile – lässt Tanks und Vorrangregeln während der Anfrage ziehen. (1) Sperre
 während einer offenen Anfrage, gewählt. (2) Außerhalb des Kampfes ohne Countdown nie einen nicht kämpfenden Gegner –
@@ -1636,9 +1703,7 @@ Kampf des Spielers – verworfen: Keine belegt einen Fall gegen seine Einstellun
 Ereignis in Kreszentia beginnen, bevor er kämpft.
 *SWOT (1):* Stärke – kein Pull von RSR, solange die Gruppe antwortet, für alle Jobs und Wege. Schwäche – ein Tank, der
 während der Anfrage ziehen will, drückt selbst; danach kämpft der Gegner, und RSR folgt. Chance – die Spurzeile beantwortet,
-wer zieht. Bedrohung – eine Anfrage, deren Einträge nach ihrem Ende auf „wartet“ stehen blieben (unbelegt), hielte RSR vom
-Eröffnen ab; das ist für seine Einstellung ohnehin das Verhalten und für Tanks einmal ein eigener Druck. Liest das Spiel
-die Struktur nicht (anderer Patch), gilt keine Sperre – das Verhalten vorher.
+wer zieht. Bedrohung – eine Anfrage, deren Ende RSR nicht sieht; seit A1036 enden sie an Meldung, Gebiet oder Kampf (oben).
 *Gegenthesen:* (a) kein Defekt – mit seiner Einstellung zog RSR nicht: möglich, deshalb die Spurzeile; die Sperre
 kostet nichts. (b) Option falsch – ein Countdown während der offenen Anfrage: Der Countdown gibt frei. (c) Ausgeliefert,
 und nichts ändert sich: Er drückte selbst – dann zeigt die Spur keine Zeile „pull: RSR opened“, und der Befund ist
@@ -1814,6 +1879,37 @@ hat ein Ziel und bleibt Kandidat; daran ändert sich nichts.
 *Gegenthese 3 (ausgeliefert, und nichts ändert sich):* In der Gruppe schloss die Zielart ungezogene Gegner schon aus,
 und meist zaubert nur einer. Dann ändert sich nichts; es ändert sich, sobald mehrere zaubern oder einer außer Reichweite
 vorn steht – in Rudeln mit mehreren Magiern, in der offenen Welt und in Kreszentia mit vielen Gegnern im Umkreis.
+
+## Ein Gegner auf einem Nicht-Tank, während Provozieren abklingt
+
+*Was gilt (A1035):* Greift ein Gegner ein Mitglied an, das kein Tank ist, und steht er unter den Provozieren-Zielen
+(`DataCenter.ProvokeCandidates`, wie oben), während Provozieren in diesem GCD nicht bereit wird, nimmt der Tank ihn mit
+seinem Fernangriff: Shield Lob (Paladin), Tomahawk (Krieger), Unmend (Dunkelritter), Lightning Shot (Revolverheld).
+Ein Gegner, den RSR einem Co-Tank abnehmen soll (`TakesEnemyFromCoTank`), bleibt Provozieren vorbehalten. Wie jeder Fernangriff
+nimmt er nur Ziele ab 3 y (`MeleeRangedAttack`); ein Gegner neben dem Tank bleibt seinen Nahkampf-GCDs. Die Bedingung
+sitzt einmal für die Rolle (`CustomRotation.TankRangedPickUp`); jeder Tank nennt nur seinen Fernangriff
+(`ProvokeGCD`).
+*Spieldaten (xivapi v2, 09.12.2026, wörtlich gelesen):* alle vier Waffenfertigkeit oder Zauber mit 20 y Reichweite und
+`PreservesCombo` (die Kombo bricht nicht); Tomahawk: „Delivers a ranged attack with a potency of 150. Additional Effect:
+Increased enmity“.
+*Anlass:* Daedalus a6d3148 (08.12.2026, Werkzeugquelle, eine Notiz): ein Gegner auf einem Heiler bekam nicht den
+Fernangriff des Tanks. Am Code bestätigt: `ProvokeGCD` setzt außer dem Blaumagier keine Rotation um; der Fernangriff stand
+nur am Ende der GCD-Folge, ohne Ziel aus der Provozieren-Liste.
+*Optionen:* (0) Nullvariante: Bis Provozieren zurück ist (bis 30 s), schlägt der Gegner den Heiler, außer er fällt.
+(a) Gewählt. (b) Auch bei bereitem Provozieren: ein GCD Schaden weniger für eine Feindschaft, die Provozieren allein
+schon an die Spitze setzt. (c) Den Gegner nur als Ziel der normalen GCD-Folge vorziehen: Nahkampf-GCDs erreichen ihn
+auf 20 y nicht, und der Tank müsste das Rudel verlassen.
+*Abwägung im Kampf:* Ein Rudel im Dungeon, einer der Gegner wendet sich dem Heiler zu, Provozieren lief vor 10 s auf
+einen anderen. Mit (a) trifft ihn im nächsten GCD der Fernangriff mit erhöhter Feindschaft, und die Kombo läuft danach
+weiter. Preis: ein GCD von 150 Potenz statt eines Kombo-GCDs, je Gegner einmal, solange er den Nicht-Tank angreift
+[Schätzung: rund 150 bis 300 Potenz je Fall]. Sicherheit vor Schaden: Der Heiler nimmt die Schläge eines Gegners bis
+30 s lang, in der Wahrscheinlichkeit, dass er angegriffen wird – die misst die Liste selbst.
+*Gegenthesen:* (1) „Ein Treffer holt den Gegner nicht zurück.“ Unbelegt in Zahlen; die Feindschaft eines Tanks in Haltung
+ist höher als die der Heilung, und der Fernangriff kommt jeden GCD wieder, solange der Gegner auf dem Nicht-Tank steht.
+Die Spur zeigt, ob er wechselt („tank ranged pick-up: …“, dann kein weiterer für ihn, bis er nicht mehr zu provozieren
+ist oder die Frage einen GCD lang ruhte). (2) „Der Tank verliert sein
+Rudel.“ Nein: Der Fernangriff bewegt ihn nicht, und die Kombo bleibt. (3) Ausgeliefert, und nichts ändert sich: wenn
+„Provoke“ in den Statusflaggen aus ist (`AutoStatus.Provoke`); dann gilt auch Provozieren nicht.
 
 ## Sichtlinie: das Urteil des Spiels zuerst
 
@@ -2531,6 +2627,43 @@ GCD-Tabelle der Spur macht ihn messbar.
   Geschwindigkeit. Upstreams `RPR_Reborn` rechnet für Sacrificium einen GCD als 2,5 s; bei der Schnelligkeit des Schnitters
   ist der Unterschied unter 0,1 s, ohne Wirkung im Kampf.
 
+## Ein Kampf, der vor dem Laden begann
+
+- *Befund:* RSR setzt den Kampfbeginn beim ersten Bild mit Kampfstatus (`ActionUpdater.UpdateCombatTime`). Lädt das
+  Plugin mitten in einem Kampf – ein Update, ein Neuladen –, ist das der Moment des Ladens. Jede Regel, die nach der
+  Kampfzeit fragt, hält ihn dann für den Zug. Am 06.12.2026 um 16:03:58 schrieb RSR „combat started“ beim Laden in
+  Vanaspati, für einen Kampfstatus von 3 s beim Betreten. Den laufenden Bosskampf zeigt sein Upload nicht; die Gefahr
+  besteht trotzdem, weil die Regeln es nicht unterscheiden.
+- *Wer davon liest:* `CombatElapsedLess` und `CombatElapsedLessGCD` in den Rotationen (Opener: Perfect Balance unter 3 s
+  beim Monk, Bunshin ab 5 s beim Ninja, Arcane Circle beim Schnitter, die ersten GCDs bei Krieger, Dunkelritter,
+  Weißmagier, Samurai); direkte Vergleiche mit `CombatTime` bei Piktomant, Schwarzmagier (auch der Trank in den ersten
+  Sekunden) und Maschinist; die Minutenlogik (`IsEvenMinute`, nur eine fremde Rotation).
+- *Optionen:* (0) belassen. (A) Ein Kampf, der beim Laden schon lief, hat einen unbekannten Beginn: Keine Frage nach
+  „früh im Kampf“ ist dann wahr, die Kampfzeit zählt ab dem Laden. (B) Den Beginn schätzen, etwa aus der Zeit der Instanz
+  – nur in Instanzen, und dort liegt der Zug nicht am Beginn der Instanz. (C) Die Kampfzeit auf einen festen großen Wert
+  setzen – ein Wert ohne Herleitung.
+- *Wahl:* A. Kein Opener in einem Kampf, dessen Zug RSR nicht sah; alles, was erst nach dem Opener gilt, gilt sofort.
+  *SWOT:* Stärke: kein Opener mitten im Kampf, kein Trank „zum Zug“. Schwäche: Ein Burst, den eine Rotation nach der
+  Kampfzeit taktet, liegt in diesem einen Kampf nicht am Zug ausgerichtet; das tat er beim Laden auch vorher nicht.
+  Bedrohung: Fällt der Kampfstatus beim Laden nur kurz an (Vanaspati), endet der Kampf nach 3 s, und der nächste Zug
+  ist wieder ein bekannter.
+- *Umsetzung:* `DataCenter.CombatStartUnknown` wird beim ersten Bild nach dem Laden gesetzt, wenn schon Kampf herrscht, und
+  endet mit dem Kampf. `CombatElapsedLess` antwortet dann „nein“; die direkten Vergleiche in `PCT_Reborn`, `BLM_Reborn`
+  und `MCH_Reborn` fragen `CombatElapsedLess`. Drei Leser rechnen mit dem Abstand zum Beginn und lassen ihn in diesem
+  Kampf aus: Die Länge des Kampfs gilt dem nächsten Zug im Gebiet nicht als „letzter Zug“ (`LastPullTime` 0, wie ohne
+  Zug), der zweite Burst dieses Kampfs prägt nicht die Trankplanung des Gebiets, und die Tankbuster-Abstände zählen den
+  Abstand vom Beginn zum ersten Treffer nicht mit (ein einzelner Treffer sagt dann keinen nächsten vorher, wie ohne
+  Treffer). Die Spur schreibt „combat joined at plugin load - its start is not known, …“ und am Ende „combat ended after
+  at least … s“. `IsEvenMinute` und die Minutenzählung bleiben ab dem Laden; ihr einziger Leser ist eine fremde
+  Rotation.
+- *Die Kampfbeginn-Zeile beim Laden:* Im ersten Bild liest RSR die Kampfzeit vor der Rotation (`MajorUpdater`), also gibt es
+  noch keine Rotation, deren GCDs die Zeile „combat started“ nennen könnte (06.12.2026, 16:03:58: die Zeile ohne
+  „GCDs recast/cast“). Sie sagt dann „GCD table follows once a rotation is loaded“, und das erste Bild mit Rotation schreibt
+  „combat GCDs … s into the fight, once a rotation loaded; GCDs recast/cast …“ (`OwnSpeed`).
+- *Falsifikation:* Kein Defekt? Widerlegt am Code: Der Beginn ist der Moment des Ladens. Option falsch? Eine fremde
+  Rotation, die `CombatTime` direkt vergleicht, rechnet weiter ab dem Laden; das bleibt ihr Stand. Ausgeliefert, und
+  nichts ändert sich? Möglich, weil das Laden mitten im Bosskampf selten ist; gemessen an der Spurzeile.
+
 ## Dynamische Rotation: geht eine Aktion nicht, kommt eine Alternative
 
 Geltender Stand (A930): Eine Rotation ist eine Vorrangliste, die je Frame neu gefragt wird; was `CanUse` ablehnt, gibt
@@ -2606,6 +2739,10 @@ Regel für jede neue und jede angefasste Bindung, nicht nur für Searing Light.
   Prüfung (Ziel, Reichweite, Blick, Kanal, Bewegung, Rudel, Wiederbelebungsschutz, Spielstatus) und nimmt den mit der
   höchsten genannten Potenz, den das Spiel für sein Ziel annimmt. Im nächsten GCD fragt RSR wieder zuerst die Rotation.
 - *D2 nicht:* solange ein Ablauf läuft, den ein fremder GCD zerstört (Mudra, Ten Chi Jin, Standard und Technical Step),
+  und solange die Rotation auf einen gesendeten Schritt wartet (`WaitingForActionUpdate`: Unter ihm hält `GCD()` mit
+  Absicht, und D2 hob den Halt sonst auf; beim Ninja greift D2 dort ohnehin nicht, weil jeder Mudra die Abklingzeit der
+  Waffenfertigkeiten von 0,5 s mit auslöst und damit die Leerlaufstrecke beendet, Action 2259 und 18805, xivapi v2,
+  12.12.2026; A1052),
   bei begrenzten Jobs (Blaumagier: Final Sting und Self-destruct tragen die höchste Potenz und kosten das Leben;
   Beastmaster, Inhaltsrotationen), in PvP, und solange eine Wiederbelebung als nächste Aktion ansteht.
 
@@ -2618,7 +2755,9 @@ Regel für jede neue und jede angefasste Bindung, nicht nur für Searing Light.
   Schwäche – der Ausweg kennt Kombos und Leisten nicht; er nimmt einen GCD, den die Rotation an dieser Stelle nicht
   gewollt hätte (etwa Gekko mit 10 Kenki Überlauf). Ein verlorener GCD wiegt mehr als jeder Überlauf einer Leiste: Ein
   Kombo-Schlag trägt ein Vielfaches der Potenz von 10 Kenki. Bedrohung – eine Rotation, die absichtlich keinen GCD wählt;
-  RSRs absichtliche Pausen sind zentrale Prüfungen (Blick, Kanal, Bewegungssperre, Wiederbelebung) und bleiben.
+  RSRs absichtliche Pausen sind zentrale Prüfungen (Blick, Kanal, Bewegungssperre, Wiederbelebung) und bleiben, und eine
+  Rotation, die auf einen gesendeten Schritt wartet, meldet das seit Upstream 207d2414c selbst (`WaitingForActionUpdate`);
+  D2 hält dann.
 - *Bilanz:* beide; D1 ohne Preis außer einem Druck, D2 mit dem Preis eines nicht gewollten GCD gegen einen Stillstand.
 
 **Falsifikation**

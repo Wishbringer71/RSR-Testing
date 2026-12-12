@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """No fixed value enters the fork's C# without a loop that asked whether the game can supply it.
 
-The owner's rule: "ich will generell keine festen werte im code haben. alles muss ingame ableitbar
-sein. bevor eine ausnahme entsteht muss vorab ein vollständiger loop zum jeweiligen wert entstehen
-mit recherce, ob man ihn nicht doch ingame ableiten kann."
+No fixed values in the code: everything has to be derivable in the game, and before an exception is
+made, a full loop on that value has to ask whether the game can supply it after all.
 
 A number written into the code is a claim about the game that nothing re-checks: a duration a patch
 changes, a level a sync lowers, a GCD count that assumed one speed. The game states most of them

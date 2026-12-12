@@ -37,7 +37,8 @@ namespace RotationSolver.Commands
 			{
 				// The fork's window ahead of the GCD (ActionHelper.AbilityClipWindow) in place of a fixed half second; upstream
 				// c79f584a5 moved the check ahead of the click delay, so a refused ability no longer spends it.
-				if (DataCenter.DefaultGCDRemain <= ActionHelper.AbilityClipWindow && DataCenter.DefaultGCDRemain > 0f)
+				if (DataCenter.DefaultGCDRemain <= ActionHelper.AbilityClipWindow && DataCenter.DefaultGCDRemain > 0f
+					&& !CustomRotation.IsEmergencyHealAhead(ActionUpdater.NextAction))
 				{
 					return false;
 				}
@@ -77,7 +78,9 @@ namespace RotationSolver.Commands
 			if (nextAction is BaseAction baseAct)
 			{
 				// Against this action's own lock where the server has given it (A753).
-				if (baseAct.Info.IsAbility && !baseAct.Setting.IsMudra && DataCenter.DefaultGCDRemain <= ActionHelper.AbilityWindowFor(baseAct.AdjustedID) && DataCenter.DefaultGCDRemain > 0f)
+				// Except the emergency heal ability, which is worth the delayed GCD (concept 07, A1036).
+				if (baseAct.Info.IsAbility && !baseAct.Setting.IsMudra && DataCenter.DefaultGCDRemain <= ActionHelper.AbilityWindowFor(baseAct.AdjustedID) && DataCenter.DefaultGCDRemain > 0f
+					&& !CustomRotation.IsEmergencyHealAhead(baseAct))
 				{
 					return;
 				}
@@ -147,7 +150,11 @@ namespace RotationSolver.Commands
 
 				var pulse = CapturePulseSlots(nextAction);
 
-				if (nextAction.Use())
+				// The emergency heal ability runs at once through UseActionLocation, leaving a queued GCD in the queue (A1036);
+				// every other action goes through the rotation, which can hold a step it already sent (the Ninja's mudras).
+				if (CustomRotation.IsEmergencyHealAhead(nextAction) && nextAction is BaseAction ahead
+					? ahead.UseAheadOfQueue()
+					: DataCenter.CurrentRotation is CustomRotation rotation ? rotation.TryUseAction(nextAction) : nextAction.Use())
 				{
 
 					_lastActionID = nextAction.AdjustedID;
@@ -347,7 +354,7 @@ namespace RotationSolver.Commands
 		private static void SwitchTargetForAction(IAction? action)
 		{
 			// A1008 (concept 23, "Das Ziel des Schlafs"): a sleep goes to the game with its own target id; targeting the sleeper
-			// made the auto-attack wake it 0.27 s after it landed (his log of 30.11.2026).
+			// made the auto-attack wake it 0.27 s after it landed.
 			if (action is not BaseAction baseAct || baseAct.Target.Target is not IBattleChara target
 				|| SleepInterruptWatch.IsSleepAction(baseAct.ID))
 			{
@@ -375,7 +382,7 @@ namespace RotationSolver.Commands
 		}
 
 		// The raise protection (Transcendent) ends with the first action begun - a cast at its start, an instant, an item
-		// (his logs, 25.10. to 03.11.2026). It is spent on a heal, a defence or an HP potion that a heal or defence path
+		// (measured in ten days of logs). It is spent on a heal, a defence or an HP potion that a heal or defence path
 		// chose, when an announced hit on the player lands only after it ends or a member is about to die, and no
 		// announced hit, marker or prediction can land while it lasts (concept 11, "Nach der eigenen Wiederbelebung",
 		// A539). One trace line per window and verdict.

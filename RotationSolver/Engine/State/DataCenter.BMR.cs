@@ -47,7 +47,7 @@ internal static partial class DataCenter
 	/// </summary>
 	/// <remarks>
 	/// The counterpart probe to <see cref="AreaMitigationSkipped"/>, and it exists for a stated
-	/// reason: the owner tests changes by switching the new option ON, so a rule that cannot be told
+	/// reason: a change is tested by switching the new option ON, so a rule that cannot be told
 	/// apart from its own absence is not testable. Healing that arrives before a raidwide looks in
 	/// the fight exactly like healing that arrives for any other reason.
 	///

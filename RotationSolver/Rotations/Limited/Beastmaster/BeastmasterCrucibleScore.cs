@@ -59,7 +59,7 @@ public partial class BeastmasterRotation
 	/// <summary>
 	/// K15 (A908): the final fight ends within as many GCDs as healing items are held, plus one for the item to land - the
 	/// window in which the spare healing fills him up for the score. A heal that comes too early costs only an item that is
-	/// worthless after the fight; one that comes too late cost "Unversehrter Bändiger" in three of his runs of 18.11.2026.
+	/// worthless after the fight; one that comes too late cost "Unversehrter Bändiger" in three measured runs.
 	/// </summary>
 	private static bool FinalFightEndsWithin(int healItems) => InCombat && CrucibleBoard.IsFinalFight && DataCenter.IsPackTimeToKillKnown
 		&& DataCenter.PackTimeToKill <= DataCenter.DefaultGCDTotal * (healItems + 1);
@@ -558,7 +558,8 @@ public partial class BeastmasterRotation
 	// least tokens a fight earned between two shops of one run over the session.
 	private static (int Run, int Tokens, int Fights) _tokensSeen = (-1, 0, 0);
 	private static readonly Dictionary<uint, float> _tokenIncome = [];
-	private static int _richesKeepTraced = -1;
+	// A1031: what the Talerregen line said last in which run - written again in each run's first shop and on each change.
+	private static (int Run, string State) _richesTraced = (-1, string.Empty);
 
 	/// <summary>
 	/// K15 (A829, rule 2): the tokens the shop keeps for "Talerregen" (Rolling in Riches) - so many that, without another
@@ -581,23 +582,36 @@ public partial class BeastmasterRotation
 
 		_tokensSeen = (run, tokens, fights);
 		var needed = RichesTokens;
-		if (needed <= 0 || !carries || CrucibleBoard.BonusPoints(CrucibleBoard.ScoreBonus.RollingInRiches) <= 0)
+		if (needed <= 0 || CrucibleBoard.BonusPoints(CrucibleBoard.ScoreBonus.RollingInRiches) <= 0)
 		{
+			TraceRiches(run, "none", "crucible score: Talerregen is not awarded on this board - no tokens kept for it");
+			return 0;
+		}
+
+		if (!carries)
+		{
+			TraceRiches(run, "carry", $"crucible score: no tokens kept for Talerregen ({needed}) - you do not carry the way to the final "
+				+ "fight with your HP and healing held, so the tokens go to safety");
 			return 0;
 		}
 
 		var perFight = _tokenIncome.TryGetValue(board, out var income) ? income : 0f;
 		var earned = CrucibleRoute.FightsAhead() is { } ahead ? (int)(perFight * Math.Max(0, ahead.Normal + ahead.Heavy - FinalFights)) : 0;
 		var keep = tokens + earned >= needed ? Math.Max(0, needed - earned) : 0;
-		if (keep != _richesKeepTraced)
-		{
-			_richesKeepTraced = keep;
-			DefenseTrace.Line(keep > 0
-				? $"crucible score: shop keeps {keep} of {tokens} tokens for Talerregen ({needed}) - {earned} to come at {perFight:0} a fight; you carry the way"
-				: $"crucible score: Talerregen ({needed}) not at stake in the shop - {tokens} tokens and {earned} to come");
-		}
-
+		TraceRiches(run, $"keep {keep}", keep > 0
+			? $"crucible score: shop keeps {keep} of {tokens} tokens for Talerregen ({needed}) - {earned} to come at {perFight:0} a fight; you carry the way"
+			: $"crucible score: Talerregen ({needed}) not at stake in the shop - {tokens} tokens and {earned} to come");
 		return keep;
+
+		// A1031: the line once a run and on each change of what the shop does for the bonus.
+		static void TraceRiches(int run, string state, string line)
+		{
+			if (_richesTraced != (run, state))
+			{
+				_richesTraced = (run, state);
+				DefenseTrace.Line(line);
+			}
+		}
 	}
 
 	// The final fight on the way: its tokens come with the board's end, not before it (A829: not measured, the safe side).

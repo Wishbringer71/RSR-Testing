@@ -14,7 +14,6 @@ internal static class DeepDungeonCrowd
 	private static ulong _pendingId;
 	private static DateTime _pendingUntil = DateTime.MinValue;
 	private static ulong _chosenTraced;
-	private static float _pendingSleepLeft;
 	private static readonly HashSet<ulong> _keptOutTraced = [];
 	private static readonly HashSet<(uint Action, ulong Enemy)> _waitTraced = [];
 	private static uint _territory;
@@ -22,6 +21,10 @@ internal static class DeepDungeonCrowd
 	// G7 (A991): the enemies a sleep of RSR's landed on, with when and how much sleep it had at the last look.
 	private static readonly Dictionary<ulong, (DateTime At, float Left)> _landed = [];
 	private static readonly List<(ulong Id, float Left)> _judged = [];
+
+	// A1032: the sleep of the player's on each enemy at the last frame - a landing is a sleep that appears or grows.
+	private static readonly Dictionary<ulong, float> _ownSleep = [];
+	private static readonly List<ulong> _ownSleepGone = [];
 
 	// G7 (A994): enemies whose sleep of RSR's broke in this fight, when a party member last hit each enemy, and which were
 	// traced as hit. The hits arrive with the game's action packets, the reads come from the rotation - one lock.
@@ -44,7 +47,7 @@ internal static class DeepDungeonCrowd
 	/// <summary>
 	/// Once a frame before the lists are built, from this frame's figures: who belongs to the party (the player and the
 	/// party members, as IsParty counts them) and which enemies are fought - the player's target and every party tank's target
-	/// (his precision, 16.11.2026, A836). Only in a deep dungeon with the sleep option on.
+	/// (A836). Only in a deep dungeon with the sleep option on.
 	/// </summary>
 	internal static void Update(List<IBattleChara> allTargets)
 	{
@@ -57,6 +60,8 @@ internal static class DeepDungeonCrowd
 
 		if (!DataCenter.InCombat)
 		{
+			// _ownSleep is not cleared here: emptied each frame out of combat, a sleep lying there would land anew every frame.
+			// It drops an enemy whose sleep is gone (NoteOwnSleeps).
 			_landed.Clear();
 			_woken.Clear();
 			_hitTraced.Clear();
@@ -67,13 +72,10 @@ internal static class DeepDungeonCrowd
 			}
 		}
 
-		// A1008: the landing of RSR's sleep, on whichever enemy it was pressed on - fought or not; measured only on held
-		// sleepers, one a tank or the player targeted stayed unmeasured, and its broken sleep marked nothing (G7).
-		if (_pendingId != 0 && DateTime.Now <= _pendingUntil && Svc.Objects.SearchById(_pendingId) is IBattleChara pressedOn
-			&& pressedOn.IsEnemy())
-		{
-			NoteAsleep(pressedOn);
-		}
+		// A1008, A1032: the landing of the player's sleep, on whichever enemy it lies - fought or not, pressed by the rule, by
+		// the stop of a cast or by hand, on whatever id: until A1032 only the id of the last press was watched, and on
+		// 07.12.2026 two landings went unseen, so G7 marked nothing.
+		NoteOwnSleeps(allTargets);
 
 		_ = _party.Add(player.GameObjectId);
 		// A992: not what RSR targeted for the sleep itself - before each press it targets the next action's target, and the
@@ -114,10 +116,15 @@ internal static class DeepDungeonCrowd
 		return Enabled && !IsFought(enemy) && enemy.HasStatus(false, StatusID.Sleep);
 	}
 
-	/// <summary>Whether a sleep was just pressed on <paramref name="enemy"/> and its status cannot show yet.</summary>
+	/// <summary>
+	/// Whether a sleep was just pressed on <paramref name="enemy"/> and its status cannot show yet, or the player casts one on
+	/// it now (A1032: by hand or queued, a cast RSR's press did not record).
+	/// </summary>
 	internal static bool IsPending(IBattleChara enemy)
 	{
-		return enemy.GameObjectId == _pendingId && DateTime.Now <= _pendingUntil;
+		return (enemy.GameObjectId == _pendingId && DateTime.Now <= _pendingUntil)
+			|| (Player.Object is { IsCasting: true } player && player.CastTargetObjectId == enemy.GameObjectId
+				&& SleepInterruptWatch.IsSleepAction(player.CastActionId));
 	}
 
 	/// <summary>
@@ -134,31 +141,60 @@ internal static class DeepDungeonCrowd
 
 		_pendingId = targetId;
 		_pendingUntil = DateTime.Now.AddSeconds(castTime + DataCenter.DefaultGCDTotal);
-		// A renewal lands on a sleeper: it shows by its sleep growing longer, not by a sleep appearing.
-		_pendingSleepLeft = Svc.Objects.SearchById(targetId) is IBattleChara enemy ? enemy.StatusTime(false, StatusID.Sleep) : 0f;
+		if (Enabled && Svc.Objects.SearchById(targetId) is IBattleChara enemy)
+		{
+			DefenseTrace.Line($"deep dungeon: sleep pressed on {enemy.Name.TextValue} (kind {enemy.BaseId})");
+		}
 	}
 
 	/// <summary>
-	/// <paramref name="enemy"/> sleeps; if a sleep was pressed on it and its sleep is now longer than at the press - a first
-	/// sleep or a renewal -, it landed: traced and no longer pending. Called once a frame by <see cref="Update"/> for the
-	/// enemy the sleep was pressed on - the measure of the rule (a refusal is traced by SleepInterruptWatch).
+	/// A1032: each enemy a sleep of the player's lies on - a sleep that appeared since the last frame or grew longer (a
+	/// renewal) landed: traced, held for G7, and the pending press on it ends. Once a frame from <see cref="Update"/>.
 	/// </summary>
-	private static void NoteAsleep(IBattleChara enemy)
+	private static void NoteOwnSleeps(List<IBattleChara> allTargets)
 	{
-		if (enemy.GameObjectId != _pendingId || _pendingId == 0 || enemy.StatusTime(false, StatusID.Sleep) <= _pendingSleepLeft)
+		_ownSleepGone.Clear();
+		foreach (var id in _ownSleep.Keys)
 		{
-			return;
+			_ownSleepGone.Add(id);
 		}
 
-		_pendingId = 0;
-		_chosenTraced = 0;
-		_ruleAim = 0;
-		_landed[enemy.GameObjectId] = (DateTime.Now, enemy.StatusTime(false, StatusID.Sleep));
-		DefenseTrace.Line($"deep dungeon: sleep landed on {enemy.Name.TextValue} (kind {enemy.BaseId})");
+		foreach (var enemy in allTargets)
+		{
+			// The status first: it reads the figure's own array; whether it is an enemy asks the game.
+			if (enemy == null || enemy.IsDead || enemy.StatusTime(true, StatusID.Sleep) is var left && left <= 0f || !enemy.IsEnemy())
+			{
+				continue;
+			}
+
+			var id = enemy.GameObjectId;
+			_ = _ownSleepGone.Remove(id);
+			var before = _ownSleep.TryGetValue(id, out var seen) ? seen : 0f;
+			_ownSleep[id] = left;
+			if (before > 0f && left <= before + AnimationLockTweak.MeanFrameTime)
+			{
+				continue;
+			}
+
+			if (id == _pendingId)
+			{
+				_pendingId = 0;
+				_ruleAim = 0;
+			}
+
+			_chosenTraced = 0;
+			_landed[id] = (DateTime.Now, left);
+			DefenseTrace.Line($"deep dungeon: sleep landed on {enemy.Name.TextValue} (kind {enemy.BaseId})");
+		}
+
+		foreach (var id in _ownSleepGone)
+		{
+			_ = _ownSleep.Remove(id);
+		}
 	}
 
 	/// <summary>
-	/// Concept 23, "Selbstkontrolle des Schlafs" (G7, A994, his proposal of 30.11.2026): each enemy a sleep of RSR's landed
+	/// Concept 23, "Selbstkontrolle des Schlafs" (G7, A994): each enemy a sleep of RSR's landed
 	/// on, once its sleep ends. Ended with sleep left - something woke it -, the enemy counts as fought on purpose until the
 	/// fight ends and is not put to sleep again. A sleep that ran out marks nothing.
 	/// </summary>

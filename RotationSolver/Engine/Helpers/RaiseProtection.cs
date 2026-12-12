@@ -13,7 +13,7 @@ internal readonly record struct AnnouncedHitOnPlayer(string Name, float LandsIn)
 /// </summary>
 /// <remarks>
 /// <para>The protection ends with the first action the player begins - a cast at its start, an instant, an item, the mount
-/// (his logs of 25.10. to 03.11.2026, 208 windows) - so it is worth something only against hits that land before he
+/// (measured in 208 windows over ten days of logs) - so it is worth something only against hits that land before he
 /// acts. In 31 of those windows an enemy action reached the bearer while it lasted, 24 of them announced by a cast of the
 /// same action.</para>
 ///

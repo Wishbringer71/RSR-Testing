@@ -2,9 +2,8 @@
 """Melee gap closers: the dash at the end of a countdown, and the dash into a gathered pack (concept 04, "Countdown und
 Notfallslot", A347).
 
-Not a code scanner - a model calculator. Two questions the owner set (25.10.2026: "Monk ist nahkämpfer, daher sollte
-er im angriffsrange stehen ... Gerade wenn man Gegner explizit bei Wall-to-wall so anspringt, dass man mittig für aoe
-Angriffe rauskommt, kann es Sinn machen"):
+Not a code scanner - a model calculator. A melee belongs in reach of its target; a dash that lands in the middle of a
+wall-to-wall pack for area attacks can make sense. Two questions:
 
 A. Countdown: how much later the first weaponskill lands when a melee stands d yalms from the boss at the pull, walking
    in, against a target dash pressed 0.5 s before the pull (The Balance, Viper opener: Slither at -0.5 s; upstream's

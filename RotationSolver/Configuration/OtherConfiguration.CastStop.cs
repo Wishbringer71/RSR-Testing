@@ -21,6 +21,16 @@ internal partial class OtherConfiguration
 		return dropped;
 	}
 
+	internal static Task SaveHarmfulCastSightings() => SaveList(nameof(HarmfulCastSightings));
+
+	private static Dictionary<uint, Sighting> CopyHarmfulCastSightings()
+	{
+		lock (HarmfulCastsGate)
+		{
+			return SightingRules.Copy(HarmfulCastSightings);
+		}
+	}
+
 	private static Dictionary<uint, int> CopyHarmfulCasts()
 	{
 		lock (HarmfulCastsGate)

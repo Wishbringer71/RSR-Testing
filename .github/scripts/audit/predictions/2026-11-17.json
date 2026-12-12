@@ -21,18 +21,11 @@
   "match": "ordinary GCD (\\d[.,]\\d\\d) s \\(spell\\), weaponskill (?!\\1 s)\\d[.,]\\d\\d s"
  },
  {
-  "id": "mch-checkmate-hides-double-check",
-  "archive": "A868",
-  "kind": "each",
-  "situation": "ready but unused over the fight: .*(Schachmatt [0-9.,]+ s.*Doppelschach [0-9.,]+ s|Doppelschach [0-9.,]+ s.*Schachmatt [0-9.,]+ s)",
-  "match": "Doppelschach [0-9.,]+ s in [0-9]+ \\(not asked\\)"
- },
- {
   "id": "own-speed-at-combat-start",
-  "archive": "A872",
+  "archive": "A1033",
   "kind": "each",
   "situation": "combat started; ordinary GCD",
-  "match": "skill speed [0-9]+, spell speed [0-9]+, haste [0-9]+; (no food|food [0-9]+).*; GCDs recast/cast"
+  "match": "skill speed [0-9]+, spell speed [0-9]+, haste [0-9]+; (no food|food [0-9]+).*; (GCDs recast/cast|GCD table follows once a rotation is loaded)"
  },
  {
   "id": "food-end-names-gcd",

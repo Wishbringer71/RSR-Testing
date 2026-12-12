@@ -2,8 +2,8 @@ using ECommons.DalamudServices;
 namespace RotationSolver.Engine.Helpers;
 
 /// <summary>
-/// Learns which tankbuster markers are not tankbusters. The owner's rule (concept 15, V2): "negativliste
-/// ingame aufbauen, wenn ein vfx nachträglich als tankbuster falsifiziert wurde. (sicher speichern ...)".
+/// Learns which tankbuster markers are not tankbusters (concept 15, V2): a negative list built in play once a marker
+/// is falsified as a tankbuster after the fact, stored safely.
 /// </summary>
 /// <remarks>
 /// <para>Every marker that the tankbuster paths catch on a party member opens a watch, for the area it appears in:
@@ -173,9 +173,9 @@ internal static class TankbusterMarkerWatch
 		}
 	}
 
-	// What hit after the marker, for the tank plan to meet the marker when no cast comes with it (concept 09, A340). By
-	// another action than stored, the entry is replaced: the marker announced something else this time. By the same one,
-	// the shorter time stays, so a defence timed by it comes early rather than late.
+	// What hit after the marker, for the tank plan to meet the marker when no cast comes with it (concept 09, A340). The
+	// store keeps the entry: another action replaces it, the same one keeps the shorter time, so a defence timed by it comes
+	// early rather than late, and a new game version that lays the hit steadily later refutes it (concept 13, "Stufe 6").
 	private static bool Learn(Watch watch)
 	{
 		if (watch.HitAction == 0)
@@ -183,14 +183,13 @@ internal static class TankbusterMarkerWatch
 			return false;
 		}
 
-		var hits = OtherConfiguration.TankbusterMarkerHits;
-		if (hits.TryGetValue(watch.Key, out var known) && known.ActionId == watch.HitAction && known.Delay <= watch.HitDelay)
+		var changed = OtherConfiguration.MeasureMarkerHit(watch.Key, watch.HitAction, watch.HitDelay, out var refuted);
+		if (refuted != null)
 		{
-			return false;
+			DefenseTrace.Line(refuted);
 		}
 
-		hits[watch.Key] = new TankbusterMarkerHit { ActionId = watch.HitAction, Delay = watch.HitDelay };
-		return true;
+		return changed;
 	}
 
 	/// <summary>

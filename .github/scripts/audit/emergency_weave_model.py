@@ -4,13 +4,13 @@
 Not a code scanner - a model calculator, in a closed loop. Two locks keep abilities out of the last half second before
 the GCD (CustomRotation.Ability and RSCommands.DoAction, 0.5 s). After a hard-cast spell the time left to the next GCD
 is its recast minus its cast, both shortened alike by spell speed and Presence of Mind. The model computes that window
-for the healers' hard-cast heals, and replays the tank of 01.11.2026 (Great Gubal Library, his upload) with Benediction
+for the healers' hard-cast heals, and replays a tank fight (Great Gubal Library, from a trace) with Benediction
 pressed when the GCD came free instead of never - after checking that this moment was the absolute emergency: the
 critical class held, Benediction's own line held, the tank would have died before a Cure II begun then landed, and the
 next moment an ability could go found him below the dying line.
 
 From the game sheets (xivapi v2, Action, 02.11.2026): cast and recast in seconds.
-Measured in his ACT log of 01.11.2026: an instant heal changes the target's HP 0.533 to 0.537 s after its line 21 (26
+Measured in an ACT log: an instant heal changes the target's HP 0.533 to 0.537 s after its line 21 (26
 heals); the tank's HP samples (lines 37 and 39) from 17:27:18.4 to 17:27:23.1, in seconds after 17:27:00; the White
 Mage's second Cure II began at 21.277 (line 20), the moment the GCD came free.
 ASSUMPTION, not from a source: an instant action's line 21 follows its press by 0.0 to 0.3 s (latency); the replay

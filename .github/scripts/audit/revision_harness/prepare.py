@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Copies the revision store's sources into a build directory, with the game version read from the harness.
 
-The store's own file and the locks of stage 4 (LearnedLocks.cs) are taken as they are, except ReadGameVersion: it reads the game's memory, which outside the game is
+The store's own file, the locks of stage 4 (LearnedLocks.cs) and the damage over time reading (DotReading.cs) are taken as they are, except ReadGameVersion: it reads the game's memory, which outside the game is
 no memory at all. Every store declared in OtherConfiguration.cs is written to Stores.cs with its table and gate, so a
 store added there needs no copy in Stubs.cs (A878). With --mutant N, one of the defects the store is built against is put in (MUTANTS), for the self-test.
 
@@ -49,6 +49,25 @@ MUTANTS = [
     ('if (sighting.With == 0 && sighting.Without >= RefuteLandings', 'if (sighting.Without >= RefuteLandings'),
     ('sighting.Before += sighting.With;', ';'),
     ('&& sighting.Without > sighting.Before)', ')'),
+    # The damage over time per game version (DotReading.cs, A1043): a new version that does not move the running layer
+    # aside; a merge that takes the oldest earlier layer instead of the newest; an unreadable version that starts a layer;
+    # a read that prefers the layer before over a running one with readings.
+    ('before = running;', ';'),
+    ('before = against > 0 ? layer : against == 0 ? Join(before, layer) : before;',
+     'before = against < 0 ? layer : against == 0 ? Join(before, layer) : before;'),
+    ('if (game != null && game != running.Game)', 'if (game != running.Game)'),
+    ('return Ticks > 0 ? (Ticks, TickAmount, TickGame)', 'return PreviousTicks == 0 ? (Ticks, TickAmount, TickGame)'),
+    # Keys a revision does not revise (A1050): a run count taken over as a value, or dropped from the table on load.
+    ('if (revised != null && !revised(id))\n\t\t\t\t\t{\n\t\t\t\t\t\tcontinue;', 'if (false)\n\t\t\t\t\t{\n\t\t\t\t\t\tcontinue;'),
+    ('\t\t\t\t\t\tif (!revised(id))\n\t\t\t\t\t\t{\n\t\t\t\t\t\t\tshown[id] = value;', '\t\t\t\t\t\tif (false)\n\t\t\t\t\t\t{\n\t\t\t\t\t\t\tshown[id] = value;'),
+    # The hits after a tankbuster marker (MeasureMarkerHit, A1047): a later reading in the version that confirmed the delay
+    # counted for a refutation; readings that scatter refute; a confirming reading keeps the gathered later ones; the
+    # longest of them becomes the delay; a refutation after one reading.
+    ('if (game == null || game == known.Game)', 'if (game == null)'),
+    ('&& known.LaterLongest <= known.LaterShortest * Roll)', ')'),
+    ('if (known.LaterReadings > 0 || known.LaterGame != null)', 'if (false)'),
+    ('known.Delay = known.LaterShortest;', 'known.Delay = known.LaterLongest;'),
+    ('if (known.LaterReadings >= SteadyReadings', 'if (known.LaterReadings >= 1'),
 ]
 
 
@@ -69,9 +88,12 @@ def stores_file(config):
     assert len(found) >= 3, f'{len(found)} stores found in OtherConfiguration.cs - the declaration pattern changed'
     lines = ['// Written by prepare.py from OtherConfiguration.cs.', 'namespace RotationSolver.Configuration', '{',
              '\tinternal partial class OtherConfiguration', '\t{']
+    gates = set()
     for decl, value, table, gate in found:
         lines.append(f'\t\tinternal static Dictionary<uint, {value}> {table} = [];')
-        if gate:
+        # Stores may share a gate (the hit series and their gaps, A1047): it is declared once.
+        if gate and gate not in gates:
+            gates.add(gate)
             lines.append(f'\t\tinternal static readonly object {gate} = new();')
         lines.append('\t' + decl.replace('\n\t', '\n\t\t').rstrip('\n'))
         lines.append('')
@@ -91,9 +113,12 @@ def self_test():
         pass
     else:
         raise AssertionError('two stores must not pass for the three OtherConfiguration holds')
+    shared = config + ('\tprivate static readonly RevisedStore<int> CRevision = new(nameof(C), 1, Math.Max,\n'
+                       '\t\tc => c > 1, c => c, () => C, BGate, "c table");\n')
+    assert stores_file(shared).count('object BGate') == 1, 'a gate two stores share is declared twice'
     text = stores_file((SOURCE / 'OtherConfiguration.cs').read_text(encoding='utf-8-sig'))
     assert 'AimedHitPotentialGate' in text and 'TankbusterRevision' in text, 'the stores of the plugin are found'
-    print('self-test ok: stores, tables and gates are taken from OtherConfiguration.cs')
+    print('self-test ok: stores, tables and gates are taken from OtherConfiguration.cs; a shared gate is declared once')
     return 0
 
 
@@ -105,7 +130,9 @@ def main():
     mutant = int(mutant) if mutant is not None else None
     shutil.copy(SOURCE / 'LearnedRevision.cs', target / 'LearnedRevision.cs')
     shutil.copy(SOURCE / 'TankbusterReading.cs', target / 'TankbusterReading.cs')
+    shutil.copy(SOURCE / 'TankbusterMarkerHit.cs', target / 'TankbusterMarkerHit.cs')
     locks = (SOURCE / 'LearnedLocks.cs').read_text(encoding='utf-8-sig')
+    dot = (SOURCE / 'DotReading.cs').read_text(encoding='utf-8-sig')
     text = (SOURCE / 'OtherConfiguration.Revision.cs').read_text(encoding='utf-8-sig')
     text = text.replace('using FFXIVClientStructs.FFXIV.Client.System.Framework;\n', '')
     start = text.index('\tprivate static unsafe string? ReadGameVersion()')
@@ -115,13 +142,16 @@ def main():
         before, after = MUTANTS[mutant]
         if before in text:
             text = text.replace(before, after, 1)
+        elif before in dot:
+            dot = dot.replace(before, after, 1)
         else:
-            assert before in locks, f'mutant {mutant}: "{before}" is no longer in the store or the locks - update MUTANTS'
+            assert before in locks, f'mutant {mutant}: "{before}" is no longer in the store, the locks or DotReading - update MUTANTS'
             locks = locks.replace(before, after, 1)
     (target / 'Revision.cs').write_text(text, encoding='utf-8')
     config = (SOURCE / 'OtherConfiguration.cs').read_text(encoding='utf-8-sig')
     (target / 'Stores.cs').write_text(stores_file(config), encoding='utf-8')
     (target / 'LearnedLocks.cs').write_text(locks, encoding='utf-8')
+    (target / 'DotReading.cs').write_text(dot, encoding='utf-8')
     return 0
 
 

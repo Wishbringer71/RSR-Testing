@@ -8,6 +8,84 @@ namespace RotationSolver.Engine.Actions;
 
 public partial class BaseAction : IBaseAction
 {
+	// A1036: the last outcome written by UseAheadOfQueue, so a press the game keeps refusing writes one line, not one a frame.
+	private static uint _aheadTracedId;
+	private static bool _aheadTracedUsed;
+
+	/// <summary>
+	/// The press's bookkeeping, from the moment it leaves: the tankbuster plan counts its own press before the server
+	/// confirms it (concept 09, "Die Zustände je Wirken"); its round trip is measured on the request itself
+	/// (ActionManagerEx).
+	/// </summary>
+	private void RecordOwnPress(uint adjustId, ulong targetId)
+	{
+		TankbusterForecast.RecordOwnPress(adjustId, targetId);
+		SleepInterruptWatch.RecordPress(adjustId, Info.CastTime);
+		DeepDungeonCrowd.RecordPress(adjustId, targetId, Info.CastTime);
+	}
+
+	/// <summary>
+	/// Runs the emergency heal ability now (concept 07, "Hinter dem eingereihten GCD", A1036). UseAction would queue it
+	/// or meet the GCD RSR has already given the game's queue; UseActionLocation executes it at once if the game allows
+	/// and leaves the queue as it is, so the queued GCD follows after this ability's animation lock. Each outcome is
+	/// written with the queue before and after, which measures the one assumption the source does not state.
+	/// </summary>
+	internal unsafe bool UseAheadOfQueue()
+	{
+		var player = Player.Object;
+		var actionManager = ActionManager.Instance();
+		if (player == null || actionManager == null)
+		{
+			return false;
+		}
+
+		var target = Target;
+		var adjustId = AdjustedID;
+		ulong targetId;
+		Vector3 location;
+		if (TargetInfo.IsTargetArea)
+		{
+			if (!target.Position.HasValue)
+			{
+				return false;
+			}
+
+			targetId = player.GameObjectId;
+			location = target.Position.Value;
+		}
+		else
+		{
+			targetId = target.Target?.GameObjectId ?? player.GameObjectId;
+			if (targetId == 0 || Svc.Objects.SearchById(targetId) is not { } targetObject)
+			{
+				return false;
+			}
+
+			location = targetObject.Position;
+		}
+
+		var queuedBefore = actionManager->ActionQueued ? actionManager->QueuedActionId : 0u;
+		var gcdLeft = DataCenter.DefaultGCDRemain;
+		var used = actionManager->UseActionLocation(ActionType.Action, adjustId, targetId, &location);
+		var queuedAfter = actionManager->ActionQueued ? actionManager->QueuedActionId : 0u;
+		if (used)
+		{
+			RecordOwnPress(adjustId, targetId);
+		}
+
+		if (used || _aheadTracedId != adjustId || _aheadTracedUsed)
+		{
+			DefenseTrace.Line($"emergency heal ahead of the queue: {Name} #{adjustId} {(used ? "executed" : "refused")}, "
+				+ $"GCD left {gcdLeft:F2} s, game queue {DescribeQueued(queuedBefore)} -> {DescribeQueued(queuedAfter)}");
+		}
+
+		_aheadTracedId = adjustId;
+		_aheadTracedUsed = used;
+		return used;
+	}
+
+	private static string DescribeQueued(uint actionId) => actionId == 0 ? "none" : $"#{actionId}";
+
 	private ActionConfig? _defaultConfig;
 
 	/// <summary>

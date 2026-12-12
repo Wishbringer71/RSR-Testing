@@ -268,9 +268,9 @@ public partial class SummonerRotation
 	public static bool HasSearingLight => StatusHelper.PlayerHasStatus(true, StatusID.SearingLight);
 
 	// Per phase, two answers from the last two entries: was it found occupied by a foreign Searing
-	// Light last time, and is it held - occupied last time AND this time. The owner's rule: one
-	// Summoner getting there first is chance and must not cost a phase; "erst wenn derselbe
-	// Beschwörer nach seiner Wiederholzeit erneut dort steht" is a pattern. "Again" is the whole
+	// Light last time, and is it held - occupied last time AND this time. One Summoner getting
+	// there first is chance and must not cost a phase; only the same Summoner standing there
+	// again after his recast is a pattern. "Again" is the whole
 	// threshold, so no count is kept.
 	private readonly bool[] _searingPhaseSeen = new bool[Enum.GetValues<SearingPhase>().Length];
 	private readonly bool[] _searingPhaseHeld = new bool[Enum.GetValues<SearingPhase>().Length];
@@ -418,7 +418,7 @@ public partial class SummonerRotation
 	static partial void ModifyRadiantAegisPvE(ref ActionSetting setting)
 	{
 		// "Can only be executed while Carbuncle is summoned" (effect text), and a demi stands in Carbuncle's
-		// place for its 15 s (the owner's hint, A129). The pet check alone let the area defence pick the
+		// place for its 15 s (A129). The pet check alone let the area defence pick the
 		// shield throughout a demi: the game refused it, and Addle behind it in the chain never came (A277).
 		// The same gate the demi summons carry.
 		setting.ActionCheck = () => DataCenter.HasPet() && SummonTimeRaw <= 0f;

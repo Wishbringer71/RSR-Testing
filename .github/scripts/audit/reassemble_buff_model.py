@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """What one Reassemble is worth inside a party buff window, against using it outside (concept 17).
 
-Not a code scanner - a model calculator. It answers two questions the owner asked before deciding
+Not a code scanner - a model calculator. It answers two questions that come before deciding
 whether the Machinist should hold a Reassemble charge for party buffs: which buff gives the
 largest gain to a Reassembled hit, and what a held charge gains against what holding costs.
 

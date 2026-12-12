@@ -136,7 +136,7 @@ internal sealed partial class OtherConfiguration
 	/// player logs out, which for a fight progged over several evenings means never. That is why the
 	/// list reset leaves it alone, why a save merges with the file instead of replacing it, and why
 	/// it is written through a temporary file rather than in place. There is no button to discard
-	/// it (owner's decision - a function that is not needed is one more way to fail).
+	/// it: a function that is not needed is one more way to fail.
 	///
 	/// Set from its revisions alone (<see cref="MeasureAreaShare"/>, concept 13, "Stufe 1"): every reading is
 	/// counted under its game version in "HostileCastingAreaPotential.rev.json", and this table holds the
@@ -205,7 +205,7 @@ internal sealed partial class OtherConfiguration
 	/// (concept 08, "Ein gegnerisches Wirken stoppen").
 	/// </summary>
 	/// <remarks>
-	/// Stored like <see cref="HostileCastingAreaPotential"/>, his model for it (23.10.2026): merged with the file on
+	/// Stored like <see cref="HostileCastingAreaPotential"/>: merged with the file on
 	/// every save, every figure only rising, never written when its load did not finish, set aside as .corrupt when
 	/// unreadable. Changed on the game thread under <see cref="SleepStoreGate"/>, read there by the rule. No button
 	/// discards it: the file is deleted by hand with the game closed.
@@ -239,6 +239,13 @@ internal sealed partial class OtherConfiguration
 
 	/// <summary>Guards <see cref="HarmfulEnemyCasts"/> against the save on a pool thread.</summary>
 	internal static readonly object HarmfulCastsGate = new();
+
+	/// <summary>
+	/// Concept 13, "Stufe 7" (A1049): per action of <see cref="HarmfulEnemyCasts"/>, its landings on a member per game version
+	/// with and without what it was learned for, and the ones with from earlier versions - a refuted action is no longer
+	/// worth stopping. Under <see cref="HarmfulCastsGate"/>, with a backup.
+	/// </summary>
+	internal static Dictionary<uint, Sighting> HarmfulCastSightings = [];
 
 	/// <summary>
 	/// B5 of the beastmaster (concept 01, A638): per area (TerritoryType), the highest level of the player at which a
@@ -439,7 +446,7 @@ internal sealed partial class OtherConfiguration
 	/// Kept beside <see cref="ActionPenaltyCasts"/>, which only rises on every save. Written over on every save, with a
 	/// backup, as <see cref="SleepLocks"/>. Changed on the game thread under <see cref="ActionPenaltyGate"/>.
 	/// </remarks>
-	internal static Dictionary<uint, PenaltySighting> ActionPenaltySightings = [];
+	internal static Dictionary<uint, Sighting> ActionPenaltySightings = [];
 
 	/// <summary>Guards <see cref="ActionPenaltyCasts"/> and <see cref="ActionPenaltySightings"/>.</summary>
 	internal static readonly object ActionPenaltyGate = new();
@@ -934,6 +941,33 @@ internal sealed partial class OtherConfiguration
 		TankbusterReading.Higher, TankbusterReading.IsValid, reading => reading.Unmitigated > 0f ? reading.Unmitigated : null,
 		() => AimedHitPotential, AimedHitPotentialGate, "aimed hit table");
 
+	// Stage 6 (concept 13, A1047): the stores read only to protect get the same revisions, so a game version that shortens
+	// a series refutes the old figure instead of keeping it for good. A clean reading is a whole series; a rise in the
+	// middle of one goes in unclean, raising the figure at once without counting for a refutation.
+	private static readonly RevisedStore<int> HitSeriesRevision = new(nameof(HitSeriesOnPlayer), 1, Math.Max,
+		count => count > 1, count => count, () => HitSeriesOnPlayer, HitSeriesGate, "hit series");
+
+	private static readonly RevisedStore<int> HitSeriesGapRevision = new(nameof(HitSeriesGapOnPlayer), 1, Math.Max,
+		gap => gap > 0, gap => gap, () => HitSeriesGapOnPlayer, HitSeriesGate, "hit series gap");
+
+	private static readonly RevisedStore<float> AreaSeriesSpanRevision = new(nameof(AreaSeriesSpan), 1, Math.Max,
+		span => float.IsFinite(span) && span > 0f, span => span, () => AreaSeriesSpan, null, "area series span");
+
+	// Stage 7 (concept 13, A1050): the Crucible's values by rank revise over game versions - at one rank the team is as
+	// strong, so a new version, not the team, tells the readings apart. The runs counted beside them pass through; the
+	// heaviest over all runs, the fallback for a team without a measured rank, only rises.
+	private static readonly RevisedStore<int> CrucibleFightLoadsRankRevision = new(nameof(CrucibleFightLoadsByRank), 1, Math.Max,
+		value => value >= 0, value => value > 0 ? value : null, () => CrucibleFightLoadsByRank, CrucibleFightLoadsGate,
+		"crucible load by rank", Engine.Helpers.CrucibleBoard.IsRankValueKey);
+
+	private static readonly RevisedStore<int> CrucibleFightNetRankRevision = new(nameof(CrucibleFightNetByRank), 1, Math.Max,
+		value => value >= 0, value => value > 0 ? value : null, () => CrucibleFightNetByRank, CrucibleFightNetGate,
+		"crucible net loss by rank", Engine.Helpers.CrucibleBoard.IsRankValueKey);
+
+	private static readonly RevisedStore<int> CrucibleFamiliarLossRankRevision = new(nameof(CrucibleFamiliarLossByRank), 1, Math.Max,
+		value => value >= 0, value => value > 0 ? value : null, () => CrucibleFamiliarLossByRank, CrucibleFamiliarLossGate,
+		"crucible familiar loss by rank", Engine.Helpers.CrucibleBoard.IsRankValueKey);
+
 	/// <summary>
 	/// Every stored list this plugin keeps, in one place: <see cref="InitAsync"/> loads exactly these,
 	/// <see cref="Save()"/> and <see cref="SaveList"/> write exactly these.
@@ -972,7 +1006,7 @@ internal sealed partial class OtherConfiguration
 		new LearnedFile<float>(nameof(AreaSeriesSpan),
 			() => new Dictionary<uint, float>(AreaSeriesSpan), v => AreaSeriesSpan = v,
 			Math.Max, state => AreaSeriesSpanState = state, "area series with a learned span",
-			span => float.IsFinite(span) && span >= 0f),
+			span => float.IsFinite(span) && span >= 0f, revision: AreaSeriesSpanRevision),
 		new LearnedFile<TankbusterReading>(nameof(TankbusterPotential), CopyTankbusterPotential,
 			v => { lock (TankbusterPotentialGate) { TankbusterPotential = v; } },
 			TankbusterReading.Higher, state => TankbusterStoreState = state, "rated tankbuster(s)", TankbusterReading.IsValid,
@@ -1011,13 +1045,16 @@ internal sealed partial class OtherConfiguration
 			Math.Max, state => CrucibleFightNetStoreState = state, "Crucible fight(s) with a measured net loss and dip"),
 		new LearnedFile<int>(nameof(CrucibleFightLoadsByRank), () => CopyUnder(CrucibleFightLoadsGate, CrucibleFightLoadsByRank),
 			v => { lock (CrucibleFightLoadsGate) { CrucibleFightLoadsByRank = v; } },
-			Math.Max, state => CrucibleByRankStoreState[nameof(CrucibleFightLoadsByRank)] = state, "Crucible load value(s) by rank"),
+			Math.Max, state => CrucibleByRankStoreState[nameof(CrucibleFightLoadsByRank)] = state, "Crucible load value(s) by rank",
+			revision: CrucibleFightLoadsRankRevision),
 		new LearnedFile<int>(nameof(CrucibleFightNetByRank), () => CopyUnder(CrucibleFightNetGate, CrucibleFightNetByRank),
 			v => { lock (CrucibleFightNetGate) { CrucibleFightNetByRank = v; } },
-			Math.Max, state => CrucibleByRankStoreState[nameof(CrucibleFightNetByRank)] = state, "Crucible net loss value(s) by rank"),
+			Math.Max, state => CrucibleByRankStoreState[nameof(CrucibleFightNetByRank)] = state, "Crucible net loss value(s) by rank",
+			revision: CrucibleFightNetRankRevision),
 		new LearnedFile<int>(nameof(CrucibleFamiliarLossByRank), () => CopyUnder(CrucibleFamiliarLossGate, CrucibleFamiliarLossByRank),
 			v => { lock (CrucibleFamiliarLossGate) { CrucibleFamiliarLossByRank = v; } },
-			Math.Max, state => CrucibleByRankStoreState[nameof(CrucibleFamiliarLossByRank)] = state, "Crucible familiar loss value(s) by rank"),
+			Math.Max, state => CrucibleByRankStoreState[nameof(CrucibleFamiliarLossByRank)] = state, "Crucible familiar loss value(s) by rank",
+			revision: CrucibleFamiliarLossRankRevision),
 		new LearnedFile<int>(nameof(CrucibleFamiliarHitsByRank), () => CopyUnder(CrucibleFamiliarHitsGate, CrucibleFamiliarHitsByRank),
 			v => { lock (CrucibleFamiliarHitsGate) { CrucibleFamiliarHitsByRank = v; } },
 			Math.Max, state => CrucibleByRankStoreState[nameof(CrucibleFamiliarHitsByRank)] = state, "Crucible familiar hit value(s) by rank"),
@@ -1038,10 +1075,11 @@ internal sealed partial class OtherConfiguration
 			Math.Min, state => SleepDiminishingStoreState = state, "enemy kind(s) with a sleep limit"),
 		new LearnedFile<int>(nameof(HitSeriesOnPlayer), CopyHitSeries,
 			v => { lock (HitSeriesGate) { HitSeriesOnPlayer = v; } },
-			Math.Max, state => HitSeriesStoreState = state, "enemy action(s) hitting in series"),
+			Math.Max, state => HitSeriesStoreState = state, "enemy action(s) hitting in series", revision: HitSeriesRevision),
 		new LearnedFile<int>(nameof(HitSeriesGapOnPlayer), () => CopyUnder(HitSeriesGate, HitSeriesGapOnPlayer),
 			v => { lock (HitSeriesGate) { HitSeriesGapOnPlayer = v; } },
-			Math.Max, state => HitSeriesGapStoreState = state, "enemy action(s) with a gap between series hits"),
+			Math.Max, state => HitSeriesGapStoreState = state, "enemy action(s) with a gap between series hits",
+			revision: HitSeriesGapRevision),
 		new LearnedFile<DotArea>(nameof(DotOnParty), CopyDotStore,
 			v => { lock (DotStoreGate) { DotOnParty = v; } },
 			DotArea.Merge, state => DotStoreState = state, "area(s) with learned damage over time"),
@@ -1065,8 +1103,10 @@ internal sealed partial class OtherConfiguration
 			backup: true),
 		new LocalFile<SleepLockMarks>(nameof(SleepLocks), CopySleepLocks, v => { lock (SleepStoreGate) { SleepLocks = v.Whole(); } },
 			backup: true),
-		new LocalFile<Dictionary<uint, PenaltySighting>>(nameof(ActionPenaltySightings), CopyPenaltySightings,
-			v => { lock (ActionPenaltyGate) { ActionPenaltySightings = PenaltySightingRules.Whole(v); } }, backup: true),
+		new LocalFile<Dictionary<uint, Sighting>>(nameof(ActionPenaltySightings), CopyPenaltySightings,
+			v => { lock (ActionPenaltyGate) { ActionPenaltySightings = SightingRules.Whole(v); } }, backup: true),
+		new LocalFile<Dictionary<uint, Sighting>>(nameof(HarmfulCastSightings), CopyHarmfulCastSightings,
+			v => { lock (HarmfulCastsGate) { HarmfulCastSightings = SightingRules.Whole(v); } }, backup: true),
 		new SetList(nameof(HostileCastingStop), ActionLists.HostileCastingStop, () => HostileCastingStop, v => HostileCastingStop = v, 3715, 3719, 3720, 3721, 3722),
 		new LocalFile<Dictionary<uint, List<string>>>(nameof(NorthHornWeaknessRecords), () => NorthHornWeaknessRecords, v => NorthHornWeaknessRecords = v),
 		new LocalFile<Dictionary<uint, List<string>>>(nameof(SouthHornWeaknessRecords), () => SouthHornWeaknessRecords, v => SouthHornWeaknessRecords = v),
@@ -1103,11 +1143,11 @@ internal sealed partial class OtherConfiguration
 		}
 	}
 
-	private static Dictionary<uint, PenaltySighting> CopyPenaltySightings()
+	private static Dictionary<uint, Sighting> CopyPenaltySightings()
 	{
 		lock (ActionPenaltyGate)
 		{
-			return PenaltySightingRules.Copy(ActionPenaltySightings);
+			return SightingRules.Copy(ActionPenaltySightings);
 		}
 	}
 
@@ -1255,8 +1295,6 @@ internal sealed partial class OtherConfiguration
 
 	internal static Task SaveAreaPotentialUnmitigated() => SaveList(nameof(AreaPotentialUnmitigated));
 
-	internal static Task SaveAreaSeriesSpan() => SaveList(nameof(AreaSeriesSpan));
-
 	/// <summary>What the last save and load of <see cref="AreaSeriesSpan"/> did, in words.</summary>
 	internal static string AreaSeriesSpanState { get; private set; } = "not loaded yet";
 
@@ -1328,8 +1366,6 @@ internal sealed partial class OtherConfiguration
 	/// <summary>What the last save and load of <see cref="CrucibleFightNet"/> did, in words.</summary>
 	internal static string CrucibleFightNetStoreState { get; private set; } = "not loaded yet";
 
-	internal static Task SaveHitSeriesGapOnPlayer() => SaveList(nameof(HitSeriesGapOnPlayer));
-
 	internal static Task SaveCrucibleFightLoadsByRank() => SaveList(nameof(CrucibleFightLoadsByRank));
 
 	internal static Task SaveCrucibleFightNetByRank() => SaveList(nameof(CrucibleFightNetByRank));
@@ -1380,8 +1416,6 @@ internal sealed partial class OtherConfiguration
 	internal static string DangerousAreasStoreState { get; private set; } = "not loaded yet";
 
 	internal static Task SaveSleepDiminishing() => SaveList(nameof(SleepDiminishing));
-
-	internal static Task SaveHitSeriesOnPlayer() => SaveList(nameof(HitSeriesOnPlayer));
 
 	internal static Task SaveDotOnParty() => SaveList(nameof(DotOnParty));
 
@@ -1445,7 +1479,7 @@ internal sealed partial class OtherConfiguration
 			// holds. Memory can hold less than the file - a load that failed, a table that started
 			// empty for any reason - and before this a single save then replaced weeks of readings
 			// with the few taken since. To start over, the file is deleted by hand while the game
-			// is closed - there is deliberately no button for it (owner's decision); a table with
+			// is closed - there is deliberately no button for it, as one is not needed; a table with
 			// revisions keeps a second file beside it, and both go (concept 13, "Stufe 1").
 			if (!TryReadEntriesOnDisk<T>(name, out var onDiskBefore))
 			{
@@ -1730,6 +1764,12 @@ internal sealed partial class OtherConfiguration
 				{
 					File.WriteAllText(tempPath, json);
 					File.Move(tempPath, path, true);
+					// A1034 (concept 24): the outcome of a retry, so the trace says whether the store reached its file.
+					if (i > 0)
+					{
+						DefenseTrace.Line($"save: {Path.GetFileName(path)} written on attempt {i + 1} of {retryCount}");
+					}
+
 					return true;
 				}
 				// Access denied on the move is mostly another program holding the file just written - on Windows a virus
@@ -1738,11 +1778,16 @@ internal sealed partial class OtherConfiguration
 				catch (Exception ex) when ((ex is IOException or UnauthorizedAccessException) && i < retryCount - 1)
 				{
 					PluginLog.Warning($"Failed to save the file to {path}. Retrying in 1s...: {ex.Message}");
+					// The file name only: the path holds the Windows user's folder.
+					DefenseTrace.Line($"save: {Path.GetFileName(path)} - {ex.GetType().Name} on attempt {i + 1} of {retryCount}, retry in 1 s");
 					Thread.Sleep(1000);
 				}
 				catch (Exception ex)
 				{
 					PluginLog.Warning($"Failed to save the file to {path}: {ex.Message}");
+					// What was learned stays in memory: the next save of this store, or the one at unload, writes all of it.
+					DefenseTrace.Line($"save: {Path.GetFileName(path)} NOT written on attempt {i + 1} of {retryCount} ({ex.GetType().Name}: "
+						+ $"{ex.Message}) - kept in memory, written with the next save of this store or at unload");
 					return false;
 				}
 				finally

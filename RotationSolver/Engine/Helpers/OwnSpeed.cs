@@ -7,14 +7,13 @@ using System.Text;
 namespace RotationSolver.Engine.Helpers;
 
 /// <summary>
-/// The player's own speed, determined instead of assumed (concept 03, "Die eigene Geschwindigkeit", A872; his words of
-/// 17.11.2026: "da du immer igendwelche sekundenwerte für GCDs ANNIMMST. Also ist das eine methode zur FESTSTELLUNG"). At the
+/// The player's own speed, determined instead of assumed (concept 03, "Die eigene Geschwindigkeit", A872): a method to
+/// measure what a GCD takes, where seconds were assumed before. At the
 /// start of a fight: skill speed, spell speed and haste from gear, materia and the meal (gear cannot change in a fight, so
-/// once), the meal buff checked for existence, effect and duration (his precept: "es ist ein buff, also muss der geprüft
-/// werden auf bestand, effekt und dauer"), and the recast and cast time the game gives each GCD of the rotation at that speed.
+/// once), the meal buff checked for existence, effect and duration, as for any buff, and the recast and cast time the game gives each GCD of the rotation at that speed.
 /// When the meal's time runs out in the fight, it is read again - eaten again, the new end counts; gone, the line names the
 /// values and the GCD after it. It decides nothing - every time RSR uses comes from the game with all of this in it - and it
-/// does not eat (his precision of 17.11.2026).
+/// does not eat.
 /// </summary>
 internal static class OwnSpeed
 {
@@ -24,7 +23,7 @@ internal static class OwnSpeed
 	private const int HasteParam = 47;
 
 	// The meal status carries the ItemFood row, plus this offset for a high quality meal: 0x2966 = 10598 is row 598, high
-	// quality, in his ACT logs of 15.11.2026 (FFXIVClientStructs Status.Param: "ID of the food/potion in the ItemFood sheet").
+	// quality, measured in ACT logs (FFXIVClientStructs Status.Param: "ID of the food/potion in the ItemFood sheet").
 	private const ushort HighQualityParam = 10000;
 
 	// The two speeds and the values of the meal, as they stood while it was on (kept across fights). Haste is written, not
@@ -37,6 +36,10 @@ internal static class OwnSpeed
 	private static bool _endPending;
 	private static float _gcdAtStart;
 
+	// A1033: at the frame the plugin loads, combat time is read before the rotation is, so a fight joined at load has no
+	// rotation to name its GCDs yet; the table follows on the first frame with one.
+	private static bool _gcdTablePending;
+
 	/// <summary>
 	/// The start of a fight: speeds, haste and meal, and the GCD table, as the part of the "combat started" line after the
 	/// ordinary GCD. Remembers when the meal ends.
@@ -47,6 +50,7 @@ internal static class OwnSpeed
 		_endPending = false;
 		_endsAt = DateTime.MaxValue;
 		_gcdAtStart = ordinaryGcd;
+		_gcdTablePending = false;
 		_watched.Clear();
 		Watch(SkillSpeedParam);
 		Watch(SpellSpeedParam);
@@ -69,6 +73,14 @@ internal static class OwnSpeed
 		if (!DataCenter.InCombat)
 		{
 			return;
+		}
+
+		if (_gcdTablePending && DataCenter.CurrentRotation != null)
+		{
+			_gcdTablePending = false;
+			var table = new StringBuilder($"combat GCDs {(now - _combatStart).TotalSeconds:F0} s into the fight, once a rotation loaded");
+			AppendGcdTable(table);
+			DefenseTrace.Line(table.ToString());
 		}
 
 		if (!_endPending && _endsAt == DateTime.MaxValue)
@@ -167,6 +179,8 @@ internal static class OwnSpeed
 		var actions = DataCenter.CurrentRotation?.AllBaseActions;
 		if (actions == null)
 		{
+			_gcdTablePending = true;
+			_ = text.Append("; GCD table follows once a rotation is loaded");
 			return;
 		}
 

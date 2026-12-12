@@ -15,13 +15,13 @@ choose among the ready horns are compared:
          (the rejected B4: kept here to show why)
   KEEPALL RULES, but every familiar that heals or protects stays out while the danger lasts (the draft of B2, rejected)
   RESERVE RULES, but a familiar leaves only while, after the next call, another horn stays ready - always a successor
-         in reserve (his proposal of 06.11.2026, A639)
+         in reserve (A639)
   SAFE_RESERVE RULES, but a horn whose familiar heals or protects is called only in a danger or when no other is ready:
          the cycle runs on the others, and the successor in reserve is one that helps in a danger (A639, the variant)
   KEEP_HEALER RULES, but a familiar whose Trick heals is called after the others and then stays out to the end - its
          healing runs before any danger (A639, the counter-variant)
-  EVEN   RULES, but each familiar stays half a recast, so the calls come evenly spaced instead of three at the pull (his
-         proposal of 06.11.2026 as spacing, A640)
+  EVEN   RULES, but each familiar stays half a recast, so the calls come evenly spaced instead of three at the pull (spacing,
+         A640)
   SPREAD RULES at the pull; once no other horn is ready, the familiar out leaves halfway to the second horn's return
          instead of at the first's, so the next one is in reserve for half of each stretch (A640, the variant)
 Measured: potency over the fight; in a danger the seconds until a familiar that heals or protects is out, and the share
@@ -29,7 +29,7 @@ of the danger covered - a familiar whose Trick heals out, or a protection of a T
 
 From the game sheets (xivapi v2, Action and ActionTransient, 02.11.2026): Trick potency 500 (single, circle around the
 target, cone or line by CastType), Parting Blow 1,000 or 1,500 under Lingering Vantage, Tempered Release figures as below,
-battlehorn 90 s from retreat (tool sources; on board 1 about 66 s after Parting Blow, his ACT log of 06.11.2026, A640),
+battlehorn 90 s from retreat (tool sources; on board 1 about 66 s after Parting Blow in an ACT log, A640),
 Trick 3 s, Tempered Release and Borrow 30 s, Parting Blow 10 s.
 ASSUMPTIONS, not from a source, named where used: a Trick every TRICK_EVERY seconds (familiar TP comes from auto-attacks),
 the beastmaster's own potency per second, how long a short stint lasts, -20 % resistance read as +20 % damage taken, and

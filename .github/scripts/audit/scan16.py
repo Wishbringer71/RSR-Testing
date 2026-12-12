@@ -15,12 +15,12 @@ means one of two things:
   * it appears in a rotation or helper as `StatusID.<name>`.
 
 An effect nobody reads is not automatically a defect. Plenty of them belong to PvP or to duty
-actions outside the owner's profile, and plenty are simply not worth a decision. What the
+actions outside the profile (CLAUDE.md, "Nutzungsprofil"), and plenty are simply not worth a decision. What the
 list is for is the opposite question - which effects the plugin could act on but currently cannot
 see, because nothing in the tree looks at them.
 
 The output separates tank and healer, whose defensive rules read such effects first, from the
-other roles. Both are in the owner's profile - every combat job is (CLAUDE.md, "Nutzungsprofil";
+other roles. Both are in the profile - every combat job is (CLAUDE.md, "Nutzungsprofil";
 until A519 this survey called the other roles out of scope).
 
 Usage: python3 .github/scripts/audit/scan16.py [--all]

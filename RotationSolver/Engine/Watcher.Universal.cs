@@ -27,6 +27,18 @@ public static partial class Watcher
 					EnemyDanger.RecordHit(source.GameObjectId, FullAmount(damage));
 				}
 
+				// Concept 07, "Ohne Gefahr trägt der HoT" (A1041): every enemy hit on a member, for the floor and the end of it.
+				var party = DataCenter.PartyMembers;
+				for (var i = 0; i < party.Count; i++)
+				{
+					if (party[i] is { } hitMember && hitMember.GameObjectId == effect.TargetID && hitMember.MaxHp > 0)
+					{
+						HotCarry.NoteHit(effect.TargetID, FullAmount(damage) / (float)hitMember.MaxHp,
+							DataCenter.TargetedPartyMembers.Contains(effect.TargetID));
+						break;
+					}
+				}
+
 				// K10 shop (A569): what the player takes in the Crucible, physical or magic, for the gear that guards it.
 				if (effect.TargetID == player.GameObjectId && DataCenter.IsInCrucible && set.Action is { } action)
 				{
@@ -37,7 +49,7 @@ public static partial class Watcher
 				}
 			}
 			// A1023: a physical hit the player evaded, for the statuses granted on an evasion (Ninja Suit) - a gaze looked away
-			// from reads as a Miss too (his logs of 06.12.2026, Tödlicher Blick), and no evasion took it.
+			// from reads as a Miss too (Tödlicher Blick), and no evasion took it.
 			else if (effect.TargetID == player.GameObjectId && DataCenter.IsInCrucible && set.Action is { } missed
 				&& AttackTypeKind.IsPhysical(missed.AttackType.RowId) && effect.GetSpecificTypeEffect(ActionEffectType.Miss, out _))
 			{
@@ -65,6 +77,7 @@ public static partial class Watcher
 		var statuses = Service.GetSheet<Lumina.Excel.Sheets.Status>();
 		var marks = HarmfulCast.None;
 		var shown = 0u;
+		var reached = HarmfulCast.None;
 		foreach (var effect in set.TargetEffects)
 		{
 			var onYourSide = IsOnYourSide(effect.TargetID, player);
@@ -73,6 +86,11 @@ public static partial class Watcher
 			{
 				continue;
 			}
+
+			// Stage 7 (concept 13, A1049): where each mark could have shown. A status on a member only where the hit did
+			// damage - turned away by an invulnerability, an evasion or a resistance, it may have kept the status off; aid to
+			// an enemy on any target, since a status on the caster comes with the entry of whoever the effect names.
+			reached |= HarmfulCast.AidsEnemy | (onYourSide && HasDamage(effect) ? HarmfulCast.HarmsMember : HarmfulCast.None);
 
 			effect.ForEach(entry =>
 			{
@@ -100,7 +118,7 @@ public static partial class Watcher
 			});
 		}
 
-		HarmfulCasts.Learn(action, source.Name.TextValue, marks, shown);
+		HarmfulCasts.Learn(action, source.Name.TextValue, marks, shown, reached);
 	}
 
 	// The player, a party member, or an object the player owns.
@@ -151,6 +169,14 @@ public static partial class Watcher
 		});
 		entry = first;
 		return found;
+	}
+
+	// Whether the effect on this target carries damage of any kind.
+	private static bool HasDamage(TargetEffect effect)
+	{
+		var damaged = false;
+		effect.ForEach(e => damaged |= IsDamageEntry(e.type));
+		return damaged;
 	}
 
 	// Whether the action reached this target at all: damage of any kind, or a hit that an

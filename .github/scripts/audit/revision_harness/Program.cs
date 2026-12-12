@@ -4,7 +4,8 @@
 using RotationSolver.Configuration;
 
 var runs = args.Length > 0 ? int.Parse(args[0]) : 300;
-return OtherConfiguration.RoundTrip() && OtherConfiguration.RunHarness(runs) == 0 && LockHarness.Run(runs) == 0 ? 0 : 1;
+return OtherConfiguration.RoundTrip() && OtherConfiguration.RunHarness(runs) == 0 && LockHarness.Run(runs) == 0
+	&& DotHarness.Run(runs) == 0 && MarkerHarness.Run(runs) == 0 && OtherConfiguration.RunPassthrough() == 0 ? 0 : 1;
 
 namespace RotationSolver.Configuration
 {

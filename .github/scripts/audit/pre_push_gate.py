@@ -2,7 +2,7 @@
 """Pre-push gate: the CI's checks and build in the session before a push, not on GitHub (concept 24, "Kosten der CI",
 A895).
 
-His question of 19.11.2026: whether the checks could run in Claude Code's own environment instead of on GitHub, whose
+The question: whether the checks could run in Claude Code's own environment instead of on GitHub, whose
 CI quota was nearly spent. They already ran here before every commit (run_ci_checks.py, the Linux build); the CI on
 each push repeated them. This gate makes the local run binding, and build.yaml runs on GitHub only when a pull request
 is opened, reopened or marked ready, and on request (before a release).

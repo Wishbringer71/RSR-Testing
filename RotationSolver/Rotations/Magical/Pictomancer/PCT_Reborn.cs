@@ -29,8 +29,8 @@ public sealed class PCT_Reborn : PictomancerRotation
 	public CanvasFlags MotifSwiftCast { get; set; } = CanvasFlags.Weapon;
 
 	// Off by default (A283): the defence paths run only for an announced or measured hit, so holding them in the
-	// burst trades the mitigation of a hit that is coming for one weave slot of damage - against the owner's
-	// rule that the party's safety goes before damage, weighted by how likely the hit is.
+	// burst trades the mitigation of a hit that is coming for one weave slot of damage - against the rule that the
+	// party's safety goes before damage, weighted by how likely the hit is.
 	[RotationConfig(CombatType.PvE, Name = "Prevent the use of defense abilties during burst",
 		Tooltip = "Holds Tempera Coat, Tempera Grassa and Addle while your burst runs, even when an area hit or a tankbuster is announced.\n"
 			+ "In a fight: on, a hit that lands inside your burst gets no mitigation from you; off, the mitigation "
@@ -164,12 +164,12 @@ public sealed class PCT_Reborn : PictomancerRotation
 			|| HoldCapsCharges(StrikingMusePvE, IsBurst ? ScenicMusePvE.Cooldown.RecastTimeRemainOneCharge : float.MaxValue);
 		// Bursts
 		var adjustCombatTimeForOpener = DataCenter.PlayerSyncedLevel() < 92 ? 2 : 5;
-		if (StarryMusePvE.CanUse(out act) && CombatTime > adjustCombatTimeForOpener && IsBurst)
+		if (StarryMusePvE.CanUse(out act) && !CombatElapsedLess(adjustCombatTimeForOpener) && IsBurst)
 		{
 			return true;
 		}
 
-		if (CombatTime > adjustCombatTimeForOpener && StrikingMusePvE.CanUse(out act, usedUp: true) && burstTimingCheckerStriking)
+		if (!CombatElapsedLess(adjustCombatTimeForOpener) && StrikingMusePvE.CanUse(out act, usedUp: true) && burstTimingCheckerStriking)
 		{
 			return true;
 		}
@@ -264,7 +264,7 @@ public sealed class PCT_Reborn : PictomancerRotation
 		//Opener requirements - not under Starry Muse: below level 92 it comes after 2 s, inside this window, and a motif
 		// painted under it is a burst GCD without damage; DrawMotifs paints none under it either (upstream 33cd2a99b,
 		// BeirutaPCT; concept 14, "Pictomancer").
-		if (CombatTime < 5 && !HasStarryMuse)
+		if (CombatElapsedLess(5) && !HasStarryMuse)
 		{
 			if (HolyInWhitePvE.CanUse(out act))
 			{

@@ -1250,7 +1250,11 @@ fällt – und das ist selten.
   A191). Die Vorausschau liest den Gesundheitsverlauf des Mitglieds (`RecordedHP`, `GetCorrectedTTK`), also den
   Nettostrom aus DoT, anderem Schaden und laufenden HoTs, und blickt nur bis zu dem Augenblick, in dem die Heilung
   landet (`GetForecastHealthRatio`); wann der DoT endet, liest sie nicht. Die Gruppenheilung öffnet ab drei Mitgliedern
-  unter der Einzelschwelle oder nach dem Schnitt der vier niedrigsten (`StateUpdater.ShouldHealArea`).
+  unter der Einzelschwelle oder nach dem Schnitt der vier niedrigsten (`StateUpdater.ShouldHealArea`). Ein Mitglied,
+  das im Kampf einen HoT trägt, weder angegriffen noch im letzten Servertick getroffen wurde, nicht unter einen Stand
+  dieses Ticks gefallen ist, über einer gemessenen Untergrenze steht und keinem angekündigten Treffer entgegensieht, der
+  es unter die kritische Linie brächte, zählt für keine der beiden Fragen; es bleibt seinem HoT überlassen (Konzept 07,
+  „Ohne Gefahr trägt der HoT“, A1041). Ein DoT, den der HoT nicht ausgleicht, beendet das mit seinem ersten Tick.
 - *Laufender HoT:* senkt die Schwellen von `HealthSingleSpell` (65 %) zu `HealthSingleSpellHot` (55 %), linear nach
   seiner Restzeit über pauschal 15 s (`StateUpdater.GetHealingOfTimeRatio`), aus jeder Quelle – ohne zu wissen, wie
   stark er gegen den Strom ist. Als HoT gilt jeder Status, dessen eigener Wirktext „regenerating HP over time" sagt
@@ -1478,8 +1482,8 @@ geändert (A432):
   heutigen Regel, für das, was jetzt fehlt. Punkt 5 der Empfehlung ist damit für den DoT-Pfad ersetzt.
 - *Stärke in Lebenspunkten:* gelernt wird der Betrag je Tick, nicht der Anteil an der maximalen HP – ein Tank verliert
   denselben Betrag, aber einen kleineren Anteil; umgerechnet wird je Mitglied. Ein Tick von 0 (ganz vom Schild
-  geschluckt) lehrt nichts und ersetzt beim Messen nicht die gelernte Stärke. Gelernt wird der Höchstwert, wie in den
-  übrigen gelernten Tabellen: Ein teilweise geschluckter Tick, die Minderung eines Tanks oder ein von der Mechanik
+  geschluckt) lehrt nichts und ersetzt beim Messen nicht die gelernte Stärke. Gelernt wird der Höchstwert je
+  Spielversion (unten, „Spielversion“): Ein teilweise geschluckter Tick, die Minderung eines Tanks oder ein von der Mechanik
   verkürzter Status drückten ein Mittel unter das, was der DoT kann – und der gelernte Wert entscheidet gerade vor dem
   ersten Tick (seine Regel: Sicherheit vor Schaden). Ein Tick über der Stufe, auf die der Inhalt synchronisiert, lehrt
   nichts: Er fiele kleiner aus als im synchronisierten Lauf, in dem der Wert dann zu niedrig gelesen würde (A452,
@@ -1528,6 +1532,44 @@ geändert (A432):
   Ausnahmen, Esuna und Reichweite entscheidet die Rotation (`CustomRotation.TryHotAgainstDot`).
 - *Selbstnachsteuerung:* Jeder Tick misst neu und hebt die Tabelle, wo er höher liegt; der gelernte Wert gilt nur, bis
   der erste Tick gemessen ist.
+- *Spielversion* (A1043): Stärke und Lebensdauer sind Höchstwerte innerhalb einer Spielversion
+  (`OtherConfiguration.GameVersion`: Version des Clients mit den Erweiterungen, Konzept 13, Regel 1). Jede der beiden
+  Größen – Stärke und Lebensdauer – hat zwei Schichten, je mit ihrer Version: die laufende und die der Version davor.
+  Die erste Messung einer Größe in einer neuen Version – ein Tick für die Stärke, ein Ende für die Lebensdauer – schiebt
+  ihre laufende Schicht, wenn sie Messungen hat, auf den Platz davor und beginnt eine neue; gelesen wird die laufende,
+  solange sie leer ist die davor. Ist die Version nicht lesbar, geht die Messung wie bisher als Höchstwert in die
+  laufende Schicht. Eine Schicht ohne Version (vor A1043 gelernt) gilt als die älteste. Gelöscht wird nichts, was die
+  Version davor weiß: Ihre Schicht bleibt stehen, bis eine weitere Version Messungen hat (zwei Schichten wie Konzept 13,
+  Regel 2). Beim Speichern mit der Datei zusammengeführt gilt je Größe als laufend die Schicht der neuesten Version und
+  als davor die neueste ältere mit Messungen, Schichten derselben Version zum Höchstwert vereint; so kommt keine Messung
+  von vor zwei Versionen auf den Platz davor zurück. Die bisherigen Felder sind die laufenden Schichten: Eine ältere
+  RSR-Fassung liest und schreibt sie wie vorher, ohne Versionen; die nächste neuere Fassung hält sie dann für die
+  ältesten.
+  - *Wirkung im Kampf:* Schwächte ein Patch einen DoT oder beendet ihn seine Mechanik seither früher, legt der Pfad vom
+    ersten Tick oder Ende der neuen Version an nur noch HoTs, die der DoT füllt; vorher legte er bei jedem Auflegen in
+    diesem Gebiet einen HoT vor dem ersten Tick, einen GCD statt Schaden, ohne Ende – gegen seine Anforderung an die
+    gelernten Tabellen, „alte daten [nicht] dauerhaft unwidersprochen“ (28.10.2026, Konzept 13, Regel 5).
+  - *Preis:* In jeder neuen Version, auch nach einem Hotfix, kann die erste Messung unter dem liegen, was der DoT kann
+    (teilweise geschluckt, gemindert, ein Tank). Bis ein höherer Tick die laufende Stärke hebt, legt der Pfad den HoT
+    beim nächsten Auflegen erst nach dem ersten Tick, einen Servertick später. Ein frühes erstes Ende (etwa nach einer
+    Reinigung) verkürzt die Lebensdauer eines Status ohne eigenes Ende, bis ein längeres sie hebt; bis dahin rechnet der
+    Pfad mit einem kürzeren Fenster. Beides lässt den Fall den Heilschwellen, dem Verhalten ohne diesen Pfad; keiner
+    liegt darunter.
+  - *Optionen:* (0) Nullvariante, Höchstwert über alle Versionen – kostet im geänderten Gebiet den GCD je Auflegen für
+    immer; (1) die Schichten der Flächentabelle mit den Regeln 5 und 5b aus Konzept 13 – senkt hier kaum je: Ein DoT-Tick
+    streut nicht nur um den Schadenswurf, sondern mit Verteidigung des Trägers, Minderung und Teilschild, und die
+    geforderte gleich große Streuung der neuen Version kommt selten zustande, der alte Wert bliebe; (2) die erste Messung
+    der neuen Version beginnt die laufenden Werte (gewählt); (3) Abklingen des Höchstwerts mit der Zeit – Zeit sagt
+    nichts über das Spiel und senkt ohne Beobachtung, auch einen unveränderten DoT; (4) nur die laufende Sitzung –
+    verliert den Vorlauf vor dem ersten Tick in jeder Sitzung statt einmal je Version.
+  - *Abwägung:* (2) trägt den Nutzen von (1) – keine veralteten Werte – ohne dessen Preis, dass sie bleiben; ihr eigener
+    Preis ist einmal je Version ein Servertick Vorlauf, begrenzt auf das Verhalten ohne den Pfad. Regel 5 schützt in
+    Konzept 13 einsparende Leser, bei denen ein zu niedriger Wert eine Minderung auslässt; hier liest kein Leser
+    einsparend.
+  - *Prüfmittel:* `revision_harness/run.sh` spielt `DotReading` außerhalb des Spiels gegen ein Orakel, das nur die
+    Messungen kennt (`Dot.cs`: Ticks und Enden in fortschreitenden und unlesbaren Versionen, Speichern mit der Datei,
+    Laden, JSON), dazu den Fall „zweimal geschwächt, dann gespeichert“; vier eingebaute Defekte im Selbsttest. Nicht in
+    der CI (kein .NET auf dem Prüfrechner), wie der übrige Prüfrahmen.
 - *Messmittel:* eine Zeile in `DefenseTrace.log` je Entscheidung (Job statt Name, Tick, Herkunft, Restticks,
   vorausgesagter Tiefpunkt), die Größe der Tabelle in der Kopfzeile; `act_heal_need.py` auf seine Mitschnitte.
 - *Option* „Heal over time against an enemy's damage over time", ab Werk an; die gelernte Tabelle in einer eigenen
@@ -1720,7 +1762,7 @@ Kopfzeile des Protokolls.
 | `SleepResistantKinds.json` | Gegnerart (BaseId) | wie oft sie einen ersten Schlaf als Status oder Aktion abwehrte | Die Art wird nicht mehr eingeschläfert. |
 | `SleepDiminishing.json` | Gegnerart (BaseId) | die wenigsten Schlafe in einem Kampf, nach denen sie widerstand (beim Zusammenführen die kleinere Zahl) | Ein Gegner wird in einem Kampf höchstens so oft eingeschläfert. |
 | `SleepOutcomes.json` | Aktion des Gegners | Abbrüche und die längste Zeit von der Landung bis zum Abbruch; Fehlschläge und der größte Rest, mit dem der Schlaf trotzdem zu spät kam | Die Regel liest daraus bei jeder Entscheidung die Haltezeit, den nötigen Rest und die nicht stoppbaren Aktionen. |
-| `HarmfulEnemyCasts.json` | Aktion des Gegners | Bit 1: legte einem Mitglied einen schädlichen Status; Bit 2: stärkte oder heilte einen Gegner; Bit 4: gelernt nach A1001, nur aus sichtbaren Status (beim Zusammenführen vereinigt). Ein Eintrag ohne Bit 4 stammt aus der Zeit, in der auch unsichtbare Status zählten: Er fällt beim Laden weg, kommt beim Speichern nicht aus der Datei zurück und wird bei der nächsten Landung neu gelernt | Das Wirken gilt als stoppenswert (oben, „Erkennung"). Keine Sperre, deshalb ohne Schicht je Spielversion: Ein veralteter Eintrag kostet höchstens einen Versuch, den `SleepOutcomes` danach als nicht stoppbar sperrt. |
+| `HarmfulEnemyCasts.json` | Aktion des Gegners | Bit 1: legte einem Mitglied einen schädlichen Status; Bit 2: stärkte oder heilte einen Gegner; Bit 4: gelernt nach A1001, nur aus sichtbaren Status (beim Zusammenführen vereinigt). Ein Eintrag ohne Bit 4 stammt aus der Zeit, in der auch unsichtbare Status zählten: Er fällt beim Laden weg, kommt beim Speichern nicht aus der Datei zurück und wird bei der nächsten Landung neu gelernt | Das Wirken gilt als stoppenswert (oben, „Erkennung"), solange die Sichtungen es nicht widerlegen (`HarmfulCastSightings.json`, Konzept 13, „Stufe 7"): Erreicht die Aktion in einer neuen Spielversion mindestens zweimal jeden Ort, an dem sich ihr gelerntes Merkmal zeigt (für einen schädlichen Status ein Mitglied mit Schaden, für Stärken oder Heilen eines Gegners irgendein Ziel), ohne es zu zeigen, nie mit, und öfter ohne als früher mit, gilt sie nicht mehr als stoppenswert; eine Landung mit hebt das auf. Sonst kehrte ein Stopp, der gelingt, bei jedem Cast wieder – `SleepOutcomes` sperrt nur, was ein Schlaf nicht stoppt. |
 | `SleepLocks.json` (Konzept 13, „Stufe 4") | je Sperre: Art, Grenze, Aktion | Spielversion und Ergebnis der letzten entscheidenden Beobachtung, Spielversion des Versuchs; überschrieben, nicht zusammengeführt, mit Sicherung | Die drei Sperren oben halten nur in der Version, die sie sah; eine übernommene bekommt einen Versuch, wenn kein Heilzauber fällig ist und niemand in Gefährdungsklasse 1 steht. Ein gelandeter Schlaf widerlegt Art und Grenze. |
 
 Ausgewertet wird bei jeder Entscheidung:
@@ -2081,7 +2123,8 @@ gelesen faellt damit genau der Fall heraus, fuer den die Vorausschau gebaut ist:
 der in sechs Sekunden bei null ist. Die uebrigen vier Lesestellen haetten weiterhin richtig
 ausgesehen, waehrend die Wirkung vollstaendig ausgeblieben waere. Der Filter liest deshalb ebenfalls
 die Vorausschau — das ist keine Ueberheilung, denn die Grenze soll einen Zauber davor bewahren, an
-jemanden zu gehen, der ihn nicht braucht, und wer beim Landen bei 34 % steht, braucht ihn.
+jemanden zu gehen, der ihn nicht braucht, und wer beim Landen bei 34 % steht, braucht ihn. Ein Mitglied, das seinem HoT
+ueberlassen ist, faellt ebenfalls heraus (Konzept 07, „Ohne Gefahr trägt der HoT“, A1041), ausser in der Fuellheilung.
 
 ```
 Anteil = max(0, 1 − Vorlaufzeit / korrigierte Restzeit)

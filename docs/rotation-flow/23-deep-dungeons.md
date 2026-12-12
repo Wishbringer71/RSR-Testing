@@ -188,7 +188,7 @@ und FATEs „gut, wenn alle Gegner in der Nähe schnell zusammen kommen".
 | # | Seine Angabe | Kriterium | Stelle | Messweg |
 |---|---|---|---|---|
 | G1 | „regulär weiter mit aoes gepullt werden kann und auch geheilt" | außerhalb der Tiefen Gewölbe ändert keine der neuen Optionen etwas; „Don't pull new enemies with AoE" bleibt dort der Schalter (ab Werk aus); in den Gewölben entscheiden deren Optionen (seit A837) | `DataCenter.PullsIfHit` | Spur: keine Zeile außerhalb der Gewölbe |
-| G2 | „einmal für heilung (mit dem damit verbundenen Schaden)" | in den Gewölben trifft eine Aktion, die die Gruppe heilt und dabei Gegner trifft (Assise, Makrokosmos, Pneuma), keinen Gegner, der noch nicht kämpft – außer ein Gruppenmitglied ist in der kritischen Klasse | Option „heals that also deal damage", `ActionTooltip.HealsToo` | Spur „deep dungeon: … waits" |
+| G2 | „einmal für heilung (mit dem damit verbundenen Schaden)" | in den Gewölben trifft eine Aktion, die die Gruppe heilt und dabei Gegner trifft (Assise, Makrokosmos, Pneuma, am gelegten Punkt der Erdstern, A1035), keinen Gegner, der noch nicht kämpft – außer ein Gruppenmitglied ist in der kritischen Klasse | Option „heals that also deal damage", `ActionTooltip.HealsToo` | Spur „deep dungeon: … waits" |
 | G3 | „einmal für Schaden (z.b. beim pullen, aber auch bei laufenden Kämpfen um adds zu vermeiden)" | in den Gewölben zieht keine Fläche RSRs einen Gegner, der noch nicht kämpft – Schaden wie Schlaf; im Kampf kein neues Ziel, das noch nicht kämpft; das Ziel des Pulls selbst bleibt | Option „damage", `PullsIfHit`, `ObjectHelper.IsAttackable` | Spur „deep dungeon: … not a new target" |
 | G4 | „crowd Control von geaggroedent mobs durch sleep" (Vorschlag) | greifen in den Gewölben mehrere Gegner die Gruppe an (ihr Ziel ist ein Gruppenmitglied, allein der Spieler), legt ein Heiler oder Magier die schlafen, die nicht bekämpft werden – bekämpft ist das Ziel des Spielers und jedes Ziel eines Tanks der Gruppe (Präzisierung 16.11.2026); RSRs Flächen wecken sie nicht, und angegriffen werden sie erst, wenn kein wacher mehr steht | Option „sleep", `DeepDungeonCrowd` | Spur „deep dungeon: sleep …" |
 | G5 | „Man kann Schlaf auch verlängern, hält nur kürzer. Am besten bevor er ausläuft." (Hinweis) | ein Schläfer, dessen Schlaf vor dem nächsten möglichen Schlaf ausliefe, wird erneut schlafen gelegt, solange ein wacher Gegner bekämpft wird und die Art nicht abgenutzt ist; nicht früher, weil die Verlängerung kürzer hält | Option „sleep", `SleepFurtherAttacker` | Spur „deep dungeon: sleep renewed …" |
@@ -362,6 +362,20 @@ und FATEs „gut, wenn alle Gegner in der Nähe schnell zusammen kommen".
     und damit ohne diese Markierung. Am 30.11.2026 stand deshalb keine Zeile „sleep landed“ und keine „sleep broken“ in der
     Spur, obwohl vier Schlafe landeten und brachen. *Am Mitschnitt:* vier
     der 24 Schlummer gingen auf einen Gegner, dessen Schlaf schon einmal gebrochen war (Eiercreme einmal, Huldu dreimal).
+  - *Die Landung am Status selbst (A1032):* Auch nach A1008 wartete RSR auf die Landung nur an der einen Id des zuletzt
+    gedrückten Schlafs. Am 07.12.2026 (Pilgers Pfad 91, Build c45e78fe5, Weißmagier) landete Schlummer zweimal auf dem
+    Wallfahrt-Yateveo (ACT 20:02:13,9 und 16,5) und brach nach 0,4 s und 1,4 s; die Spur schrieb in der ganzen Sitzung
+    kein „sleep landed“ bei 16 Wahlen, also markierte G7 nie. Das zweite Schlummer begann 20:02:13,2 auf denselben
+    Gegner, bevor das erste gelandet war. Welche Id der erste Druck trug, zeigt die Spur nicht; sie schrieb keinen Druck.
+    *Was gilt:*
+    - RSR erkennt jeden Schlaf, den der Spieler legte, an seinem Status auf jedem Gegner, Bild für Bild: neu
+      erschienen oder länger als im Bild davor (eine Erneuerung). Gleich, wer ihn drückte – die Regel, der Schlaf gegen
+      ein Wirken (Konzept 08) oder er von Hand – und auf welche Id.
+    - Als gedrückt gilt ein Gegner auch, solange der Spieler einen Schlaf auf ihn wirkt (eigenes Wirken mit seiner Ziel-Id).
+      Der nächste GCD wählt ihn dann nicht ein zweites Mal.
+    - Jeder Druck steht in der Spur: „deep dungeon: sleep pressed on <Gegner> (kind …)“.
+    *Gegenthese:* „Ein Schlaf eines Mitspielers zählt dann als eigener.“ Nein: gezählt wird nur ein Status mit dem Spieler
+    als Quelle.
   - Beides gilt je Gegner. Andere Gegner bleiben schlafbar, etwa ein Zauberer, der aus der Ferne den Heiler angreift und
     den keine Fläche des Tanks erreicht.
   *Verworfen (A991, sein Einwand vom 30.11.2026):* nach einem gebrochenen Schlaf kein Schlaf mehr im ganzen Kampf, nach

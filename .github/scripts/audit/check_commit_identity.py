@@ -4,15 +4,15 @@ publishes under, and test the commit hooks that refuse them first.
 
 Why this exists, and why it is not enough on its own
 ----------------------------------------------------
-Six commits in September 2026 carried the repository owner's real name and his private address
-into a public repository, because a `git -c user.name=... -c user.email=...` was placed in front
-of each commit, overriding the repository's already correct configuration. He found them himself
-on the commit page.
+Six commits in September 2026 carried a real name and a private address into a public repository,
+because a `git -c user.name=... -c user.email=...` was placed in front of each commit, overriding
+the repository's already correct configuration. They were found on the commit page afterwards.
 
-GitHub's own guard did not catch it. "Block command line pushes that expose my email" checks
-whether the author address is a private email ON the pushing account. The address in question was
-not listed on that account, so GitHub did not recognise it as his and let the push through - while
-the credential in that environment authenticates AS him, so the commits arrived as his own pushes.
+GitHub's own guard against command line pushes that expose a private email did not catch it. It
+checks whether the author address is a private email ON the pushing account. The address in
+question was not listed on that account, so GitHub did not recognise it as the account's and let
+the push through - while the credential in that environment authenticates AS that account, so the
+commits arrived as its own pushes.
 A protection that only covers addresses the account knows cannot cover an address supplied from
 outside it.
 

@@ -50,14 +50,352 @@ auffälligste Fall; ein Schadensausteiler, der gerade aus einer Flächenaktion h
 steht genauso da. Eine Regel „nicht auf frisch Wiederbelebte" träfe deshalb den Wortlaut und nicht
 die Sache — und sie würde mit dem nächsten vergleichbaren Fall erneut fällig.
 
-**Drei Gefahrenquellen, alle drei im Baum vorhanden:** Aggro (ein Gegner zielt auf das Mitglied),
-angekündigter Flächenschaden (`DataCenter.IsHostileCastingAOE`) und tatsächlich ankommender Schaden
-(der Gesundheitsverlauf hat eine endliche Restzeit). Liegt keine davon vor, genügen HoT und die
-kleineren Heilungen — und die kommen von selbst, weil der Zweig ohne die Vollheilung zu Asylum,
-Divine Benison und Tetragrammaton weiterläuft und der GCD-Pfad Regen und Cure II behält. Das Ziel
-wird also nicht übergangen, nur die teuerste Antwort darauf.
+**Der letzte Ausweg** (seine Präzisierungen vom 10.12.2026, im Wortlaut): „benediction gilt nur für frisch gerezzte,
+wenn danach ein gegnerisches schadensevent ansteht. nicht für den selbst verschuldeten frühzeitigen angriff. da gilt ein
+normaler heal und ein hot, der dann zum maximum hp aufschließt.“ – „und selbst beim gegnersischen schadensevent muss
+berücksichtigt werde, wieviel schaden voaussichtlich entstehen wird. der spieler soll überleben. das geht meist auch ohne
+volle hp“ – „benediction ist der letzte ausweg, wenn andere heals und hots in der verbleibenden zeit nicht zum überleben
+ausreichen“ – „es ist in solchen fällen nicht das mittel erster wahl“. Sie grenzen seine Vorgabe oben ein: Gefahr heißt
+nicht, dass irgendetwas ansteht, sondern dass das Mitglied den nächsten Schaden mit den übrigen Heilungen nicht überlebt.
 
-**Gilt für jeden Heiler, nicht nur den Weißmagier** (A180, sein Profil umfasst alle Kampfjobs). Dieselbe Prüfung (`ObjectHelper.IsUnderThreat`) steht vor der teuersten Einzelheilung jedes Heilers, jeweils hinter einer eigenen Einstellung, ab Werk an: Benediction (Weißmagier), Excogitation als Heilung (Gelehrter, auch unter Recitation; der Auslöser von Recitation für Excogitation fragt dasselbe, sonst ginge Recitation für einen Tank ohne Gefahr raus und verfiele, A280), Taurochole als Heilung (Weiser) und die **letzte** Ladung Essential Dignity (Astrologe). Bei Essential Dignity nur die letzte: Die ersten Ladungen laden hintereinander nach, eine davon auszugeben lässt den Tank nicht ohne Antwort; die letzte schon. Hält die Strategie „Prioritize Essential Dignity over single target GCD heals when available" die GCD-Heilungen für Essential Dignity zurück, dann nur, solange es jetzt gehen kann: Wartet die letzte Ladung auf Gefahr, bekommt das Ziel die kleineren Heilungen, die der Text der Gefahrenbindung verspricht (A403). Ebenso beim Weisen: Druochole wartet auf Taurochole nur, solange Taurochole gehen kann, nicht, während es auf Gefahr wartet (A405). Die Verteidigungspfade (Excogitation, Taurochole, Haima) bleiben unberührt — sie laufen nur, wenn eine Abwehr angefordert ist, also bei Gefahr.
+*Anforderungen (seine Vorgaben → Kriterium → Ort → Beleg heute → Messweg):*
+
+| # | Vorgabe | prüfbares Kriterium | Ort | Beleg heute | Messweg |
+|---|---|---|---|---|---|
+| L1 | Nur bei Gefahr (A180), nur als letzter Ausweg (10.12.); Gefahr ist „aggro oder schadensevent“ (10.12.) | frei nur, wenn der Schaden, den kein Heil-GCD mehr erreicht, das Mitglied auf oder unter die Linie der kritischen Klasse bringt; greift ein Gegner es an, kommt sein Schaden ungemessen in dieser Zeit (L7) | „Was gilt“, Reichweite und Fehlbetrag | Code, Compile | „last-resort heal held …“ |
+| L2 | Wie viel Schaden voraussichtlich entsteht (10.12.) | gemessene Anteile aller Treffer in der Reichweite, zusammengezählt, gegen die vorausberechnete effektive Gesundheit; ungemessen wie bisher frei | „Wie viel fehlt“ | Code | „… measured survivable“ |
+| L3 | Frisch Wiederbelebte nur bei Schaden danach, nicht für den eigenen frühen Angriff (10.12.) | im Fenster ab Status 418 bis zu seinem ursprünglichen Ende zählt nur Schaden danach, auch nach einer frühen Aktion | „Nach der Wiederbelebung“ | Code; Fall 09.12., 11:45 | keiner im Protokoll; Fall nachrechenbar am Mitschnitt |
+| L4 | Nicht das Mittel erster Wahl (10.12.) | die günstigere Sofortheilung statt der teuersten, wo ihre gemessene Heilmenge mehr als das Fehlende deckt, und dann sofort: Tetragrammaton statt Benediktion, Revitalisierung statt Weise Voraussicht, Druochole statt Taurochole, Kongruenz statt der letzten Ladung Essenzielle Würde | „Nicht das Mittel erster Wahl“ | Code | „last-resort heal covered …“ |
+| L5 | Kein Supergau, im Spiel lernen (14.11.) | steht das Mitglied nach einem Halt tot oder kritisch da, irgendwann vom Landen bis eine GCD-Länge danach, auch wenn der Kampf dazwischen endet und es tot ist, gilt jeder Treffer, auf dem der Halt ruhte, im Gebiet als ungemessen; eine Deckung, die so endete, gilt im Gebiet nicht mehr | „Lernen im Spiel“ | Code | „… hold underestimated …“, „… cover failed …“ |
+| L7 | Aggro ist Gefahr: „erst bei aggro oder schadensevent müsste stärker geheilt werden, damit es überstanden werden kann“ (10.12.) | greift ein Gegner das Mitglied an, gilt der Schaden in der Reichweite als ungemessen: Autoangriffe, Sofortaktionen ohne Zauberleiste, Folgetreffer und DoT-Ticks; gemessene Autoangriffe ersetzen das nicht | „Autoangriffe im letzten Ausweg“ | Code; Nachstellung am Mitschnitt 09.12. | – |
+| L6 | Sicherheit vor Schaden, gewichtet (Spielweise) | Linie der kritischen Klasse als Rest; im Zweifel (ungemessen, Marker, Tankbuster aus BossModReborn) frei | „Wie viel fehlt“ | Code | – |
+
+*Was gilt* (A1040; Erkennung `DataCenter.LastResortDeficit` mit `LastResortHeal`, Entscheidung in den vier Heilern über
+`ObjectHelper.LastResortShortfall`, die Deckung über `CustomRotation.ChooseLastResort`): Die teuerste Einzelheilung geht nur, wenn dem Mitglied für den nächsten Schaden, den
+kein Heil-GCD mehr erreicht, Gesundheit fehlt.
+- *Was ein Heil-GCD noch erreicht:* Ein Heil-GCD, der beim nächsten freien GCD beginnt, landet spätestens nach der
+  Restzeit bis dahin und einer GCD-Länge (`DefaultGCDRemain + DefaultGCDTotal`). Schaden, der später kommt, bekommt erst die
+  normalen Heilungen; die Regel fragt in jedem Bild neu, und wenn er näher rückt, ohne dass sie gereicht haben, wird die
+  Vollheilung frei. Die GCD-Länge statt der Wirkzeit der Heilung überschätzt deren Dauer und gibt die Vollheilung im
+  Zweifel früher frei.
+- *Wie viel fehlt:* die vorausberechnete effektive Gesundheit (Schild eingerechnet) abzüglich der erwarteten Anteile aller
+  Treffer, die in der Reichweite landen, zusammengezählt – zwei Zauber zu je 10 % lassen ein Mitglied bei 28 % mit 8 %
+  zurück, obwohl jeder allein 18 % übrig ließe –, gemessen an der Linie der kritischen Klasse (`HealthForDyingTanks`) – dieselbe Grundlage wie „vor dem Treffer heilen“
+  (A292): Wer nach dem Treffer bei wenigen Prozent steht, fällt am nächsten Tick. Erwarteter Anteil: bei einem gelisteten
+  Flächenzauber, der ihn erreicht, der Wert der Flächentabelle unter der Minderung, die dann steht (`AreaShareNow`); bei
+  einem Zauber auf ihn der Wert der Tankbuster- oder Zieltreffertabelle (`TankbusterTable.PredictedShare`,
+  `PredictedAimedShare`); bei einem Flächenschaden aus BossModReborn der gemessene angekündigte Anteil
+  (`AnnouncedAreaShare`; nicht ein zweites Mal, wenn derselbe Zauber schon auf dem Schirm gezählt ist). Ohne Treffer kein
+  Fehlbetrag aus Treffern: Wer nur durch den eigenen frühen Angriff tief steht, bekommt Heilung und HoT (seine Worte).
+  Fällt seine Gesundheit messbar, zählt der Stand nach der Reichweite des Heil-GCD
+  (`GetHealthRatioIn`). Ohne Messwert – ungemessene Aktion, Stapel- oder Streumarker, Tankbuster-Marker auf ihm, ein Tankbuster aus
+  BossModReborn auf einen Tank – fehlt ihm alles, und es bleibt beim bisherigen Verhalten: Die Vollheilung ist frei.
+- *Aggro:* Greift ein Gegner das Mitglied an (`TargetedPartyMembers`), landen seine Autoangriffe in der Reichweite des
+  Heil-GCD, ohne Zauberleiste, und mit ihnen Sofortaktionen, Folgetreffer und DoT-Ticks, die keine Messung vorhersagt:
+  Dem Mitglied fehlt alles, die Vollheilung ist frei, wie vor der Regel („Autoangriffe im letzten Ausweg“). Seine Worte nennen Aggro neben dem Schadensereignis als den Fall, in dem stärker geheilt werden muss. Der Verlauf
+  ersetzt das nicht: Wiegen Regen und Medica II die Autoangriffe auf, liefert er keine Restzeit, und der nächste Schlag
+  trifft einen Tank bei 10 % (Befund des Prüfers, unten).
+- *Nach der Wiederbelebung:* Solange das Fenster der Temporären Unverwundbarkeit läuft – gemessen ab dem Status, und nach
+  einer frühen Aktion bis zu seinem ursprünglichen Ende –, zählt nur Schaden, der nach dem Fenster landet. Was davor
+  landet, deckt der Schutz; greift das Mitglied vorher an, ist der Verlust selbst verschuldet, und es bekommt die normalen
+  Heilungen. Marker zählen dann erst, wenn das Fenster endet, bevor ein Heil-GCD landet; der fallende Verlauf zählt im
+  Fenster nicht.
+- *Nicht das Mittel erster Wahl:* Der Weißmagier nimmt Tetragrammaton, wenn es jetzt auf dasselbe Ziel gehen kann und
+  seine gemessene Heilmenge (`GetObservedHealPerCast`, kleinster Wert im Gebiet) mehr als das Fehlende deckt – genau das
+  Fehlende brächte das Mitglied nur auf die Linie, also in die kritische Klasse –, und zwar sofort, vor Asylum und Divine
+  Benison, die sonst den Zug nehmen könnten, bis der Treffer gelandet ist. Benediktion nur darüber hinaus. Ungemessen
+  deckt Tetragrammaton nichts, und Benediktion geht wie bisher. Die Deckung wird erst gefragt, wenn ein Fehlbetrag besteht. Ebenso die übrigen
+  Heiler (A1045, „Die günstigere Sofortheilung je Heiler“, unten): Gelehrter Revitalisierung (`LustratePvE`) vor Weise
+  Voraussicht (`ExcogitationPvE`), Weiser Druochole vor Taurochole, Astrologe Kongruenz (`CelestialIntersectionPvE`) vor
+  der letzten Ladung Essenzielle Würde (`EssentialDignityPvE`).
+- *Lernen im Spiel* (`code.md`, „Entscheidung zur Laufzeit“): Hält die Regel die Vollheilung zurück, weil ein gemessener
+  Treffer überlebbar schien, merkt sie sich Mitglied, jeden Treffer, auf dem der Halt ruht, und seine Landezeit. Ist das
+  Mitglied tot oder in der kritischen Klasse, irgendwann vom Landen eines Treffers bis eine GCD-Länge danach, gilt dieser
+  Treffer im Gebiet als ungemessen – das Verhalten ohne die Regel. Alle Treffer, nicht nur der größte: Ruhte der Halt auf
+  zweien, und der kleinere war unterschätzt, hielte er sonst beim nächsten Mal allein wieder. Jeder Stand, nicht nur der
+  am Ende: Fiel das Mitglied auf 3 % und fing die dann freie Benediktion es auf, stünde es am Ende über der Linie, und
+  der Halt wiederholte sich. Ebenso die Deckung: Hielt Tetragrammaton die Benediktion zurück, und steht das Mitglied von
+  der Reichweite bis eine GCD-Länge danach tot oder kritisch da, zählt die Deckung im Gebiet nicht mehr. Jeder Schritt
+  schreibt eine Zeile in `DefenseTrace.log` („last-resort heal held …“, „… covered …“, „… underestimated …“, „… cover
+  failed …“). Endet der Kampf, gilt ein Halt, dessen Treffer gelandet ist, als gescheitert, wenn das Mitglied tot ist; die
+  übrigen verfallen. Stirbt es am Halt und die Gruppe in den Sekunden danach, lernte die Regel sonst nichts, und der
+  nächste Versuch im Gebiet wiederholte es. Nach einer Niederlage aus anderem Grund trifft das einen Treffer zu viel – die
+  Seite ohne die Regel. Aus der Reichweite des Heil-GCD lernt sie nichts: Dort hält sie nur, bis der Schaden näher rückt,
+  und fragt dann neu.
+
+*Im Kampf:* Fall vom 09.12., 11:45: Benediktion um 09,247 auf das Mitglied bei 21 %, frisch wiederbelebt, weil „Augen
+auf“ gewirkt wurde. Das Fenster lief bis 13,83, der Treffer lag um 10,344 darin – unter der Regel keine Benediktion,
+sondern Resega und die Heil-GCDs. Das Mitglied griff um 10,076 an und starb am Treffer; nach seiner Vorgabe selbst
+verschuldet. Ein Schadensausteiler bei 35 % vor einem Raidwide, der gemessen 12 % nimmt (Rest 23 %, über 15 %), behält
+Benediktion für den Tank und bekommt Cure II; bei 25 % bliebe er mit 13 % unter der Linie, und es geht die Antwort
+darunter. Derselbe bei 25 % vor einem Raidwide von 30 %, der in 1,5 s landet, bei 2,0 s Restzeit des GCD: Es fehlen
+0,15 + 0,05 = 20 %; Tetragrammaton sofort, wenn es gemessen 25 % heilt; bei gemessen 20 % Benediktion. Ein Tank bei 10 %
+nach einem Tankbuster, den der Boss weiter schlägt: Benediktion, auch wenn der Verlauf gerade nicht fällt.
+
+*Optionen.* (0) Nichts ändern: Jeder angekündigte Flächenzauber im Bereich und jeder fallende Verlauf geben Benediktion
+für jeden unter 30 % frei, auch für den Wiederbelebten unter Schutz und vor einem kleinen Treffer; sie fehlt dann beim
+nächsten Tankschaden. (a) Die Regel oben. (b) Frisch Wiederbelebte ganz von Benediktion ausnehmen: verfehlt seine
+Vorgabe, die sie bei einem Treffer nach dem Fenster zulässt, und den Rest seiner Präzisierungen. (c) Benediktion in der
+Reihenfolge nach Tetragrammaton stellen, ohne zu rechnen: gibt Tetragrammaton auch dort aus, wo es nicht reicht, und
+schiebt Benediktion um eine Ausführungssperre hinter einen Treffer, der gleich landet. (d) Rückbau: die Option „…only on a
+target in danger“ aus. *Abwägung:* (a) Stärken: Die Vollheilung bleibt für den Fall, für den sie da ist; der Gefährdete
+bekommt die günstigeren Heilungen, die ihn nach seinen Worten meist tragen. Schwächen: Ein gemessener Anteil kann den
+Treffer unterschätzen (die Tabellen behalten den kleinsten oder einen gealterten Wert); dagegen die Linie der kritischen
+Klasse als Rest und das Lernen nach dem ersten Fehlschlag. Chancen: Mit jedem Messwert wird die Regel genauer.
+Bedrohungen: Ein Patch, der einen Treffer verstärkt, kostet einmal, dann gilt die Aktion als ungemessen. Preis der Aggro:
+Ein angegriffener Tank unter der Schwelle bekommt die Vollheilung wie vor der Regel, auch wo Cure II reichte – die Seite
+der Sicherheit, weil unter Aggro auch Treffer ohne Zauberleiste landen („Autoangriffe im letzten Ausweg“). (0) verschwendet
+die Vollheilung in jeder solchen Lage; (b) und (c) verfehlen den Wortlaut; (d) ist das Verhalten vor A180. *Bilanz:* (a)
+überwiegt; ihr Preis ist ein einmaliger Fehlschlag je unterschätzter Aktion und Gebiet, gemildert durch die Linie.
+
+**Die günstigere Sofortheilung je Heiler** (A1045). *Fehler:* Fehlte einem Mitglied vor dem nächsten Schaden Gesundheit,
+gingen Weise Voraussicht, Taurochole und die letzte Ladung Essenzielle Würde auch dort, wo eine günstigere Sofortheilung
+das Fehlende deckte; die teure fehlte dann beim nächsten Tankbuster. *Grundlagen* (Spielblätter, xivapi v2,
+`language=de`, 10.12.2026): Weise Voraussicht (7434) und Taurochole (24303) haben 45 s Abklingzeit, Revitalisierung
+(189) und Druochole (24296) 1 s; je zwei kosten dieselbe Leiste (Ätherfluss, Humor), eine Ladung. Essenzielle Würde
+(3614) lädt in 40 s nach, Kongruenz (16556) in 30 s; beide kosten nichts. Benediktion (140) 180 s, Tetragrammaton (3570)
+60 s. Weise Voraussicht heilt erst, wenn die Gesundheit unter die Hälfte fällt oder die Wirkung endet; Taurochole mindert
+den Schaden zusätzlich; Kongruenz legt zur Heilung eine Barriere (Wirktexte).
+- *Optionen.* (0) Nichts ändern. (a) Je Heiler die günstigere Sofortheilung auf dasselbe Ziel, wenn ihre gemessene
+  Heilmenge (`GetObservedHealPerCast`, kleinster Wert im Gebiet) mehr als das Fehlende deckt, und dann sofort an der Stelle
+  der teuren – dieselbe Regel wie beim Weißmagier, an einer Stelle für alle vier (`ChooseLastResort` mit
+  `CheaperHealCover`). (b) Die günstigere ohne Rechnung vor die teure stellen. (c) Rückbau: die Optionen „… only as the
+  last resort“ aus.
+- *Abwägung.* (a) Stärke: Die teure Heilung bleibt für den nächsten Tankbuster – 45 s bei Weise Voraussicht und
+  Taurochole, 40 s bei der Ladung Essenzielle Würde. Schwäche: Die günstigere heilt weniger; sie geht nur, wo sie gemessen
+  mehr als das Fehlende deckt. Taurochole mindert, Druochole nicht: Gedeckt heißt aber ohne diese Minderung über der
+  Linie, das Mitglied überlebt den Treffer auch so. Die Barriere von Kongruenz zählt nicht mit (die Messung kennt nur die
+  Heilung): Die Deckung wird unterschätzt, nie überschätzt. Kosten: Revitalisierung und Druochole kosten dieselbe Ladung
+  wie die teure, Kongruenz ihre eigene Abklingzeit, und sie steht im Pfad ohnehin direkt danach. Bedrohung: ein Treffer,
+  der stärker ausfällt als gemessen – dagegen das Lernen (die Deckung gilt im Gebiet nicht mehr, wenn das Mitglied danach
+  tot oder kritisch dasteht). Ungemessen deckt die günstigere nichts, und es bleibt beim bisherigen Verhalten. (b) gibt
+  die günstigere auch aus, wo sie nicht reicht, und schiebt die teure um eine Ausführungssperre hinter einen Treffer, der
+  gleich landet (wie beim Weißmagier verworfen). (c) ist das Verhalten vor A180.
+- *Wo:* Unter Recitation heilen Weise Voraussicht und Revitalisierung beide ohne Ätherfluss mit sicherem kritischem
+  Treffer; die gemessene Heilmenge unterschätzt Revitalisierung dann, die Regel gilt dort unverändert. Recitation selbst
+  wird für Weise Voraussicht nur gedrückt, wenn die Deckung nicht reicht. Beim Astrologen lässt der GCD-Pfad die
+  Heil-GCDs aus, wenn Essenzielle Würde oder an ihrer Stelle Kongruenz geht. Die frühen Ladungen Essenzielle Würde fragen
+  die Regel nicht (A1040).
+- *Falsifikation.* Kein Defekt? Ohne Deckung ging Taurochole für einen Treffer, den Druochole abfing, und fehlte beim
+  Tankbuster 30 s später – die 45 s laufen. Option falsch? Revitalisierung und Druochole kosten nichts, was die teure nicht
+  auch kostete; Kongruenz fehlt danach 30 s, die Ladung Essenzielle Würde fehlte 40 s. Ausgeliefert, und nichts ändert
+  sich? Ohne Messwert im Gebiet deckt die günstigere nichts; Druochole und Revitalisierung gehen oft und sind nach dem
+  ersten Wurf gemessen, Kongruenz nach dem ersten Wurf im Gebiet. Ohne die Optionen „… only as the last resort“ fragt kein
+  Heiler die Regel, wie bisher.
+- *Prüfmittel:* `check_emergency_heal_threat.py` verlangt die Deckung in allen vier Pfaden; Zeile „last-resort heal
+  covered: …“ in `DefenseTrace.log`.
+
+**Autoangriffe im letzten Ausweg** (A1046; Anforderung L7). *Sachstand:* Greift ein Gegner ein Mitglied an, gilt der
+Schaden in der Reichweite des Heil-GCD als ungemessen, und die Vollheilung ist frei, sobald das Mitglied unter ihrer
+Schwelle steht. Gemessene Autoangriffe ersetzen das nicht: Wer angreift, landet auch Treffer ohne Zauberleiste, und den
+ersten davon sieht keine Rechnung kommen. *Anlass:* Ein angegriffener Tank bei 28 % bekommt Benediktion, auch wo die
+nächsten Schläge ihn über der Linie ließen und Cure II reichte; sie fehlt dann beim nächsten Tankbuster (180 s).
+- *Grundlagen* (sein Mitschnitt vom 09.12.2026, `Network_30307_20261209`, alle Treffer von Gegnern auf Mitglieder mit
+  Schaden; Umfang: der ganze Mitschnitt, 2400 Autoangriffe „Attacke“ in 423 Paaren aus Gegner und Mitglied, davon 260
+  mit mindestens zwei und 139 mit mindestens sechs Schlägen; die übrigen Mitschnitte nicht, weil schon dieser die Bauart
+  widerlegt). Autoangriffe: Takt 3,0 s (10. Perzentil 3,02 s, Median 3,03 s, über die 139 Paare, Abstände von 0,5 bis
+  10 s); der typische Schlag eines Paars (sein Median) nahm im Median 4,8 % der maximalen Gesundheit, im 90. Perzentil
+  10,1 %, höchstens 28,9 %; der größte einzelne Schlag 39,1 %. Ab dem zweiten Schlag übertraf im Median jeder neunte
+  spätere Schlag den bis dahin größten, höchstens um das 2,14-Fache. Dieselbe Id teilen viele Gegnerarten (368 sechzehn
+  Namen, 366 fünfzehn); ein Gegner schlug auch mit einer „Attacke“ der Kategorie Zauber (78E4, 55 Schläge; xivapi v2,
+  10.12.2026). Neben den Schlägen landeten dieselben Gegner Sofortaktionen ohne Zauberleiste auf Mitgliedern, bis 56 %
+  der maximalen Gesundheit (Hydrophobie), 54 % (Bitteres Los), 53 % (Raketenstart, Große Kluft); dazu Folgetreffer
+  mehrstufiger Zauber nach dem angekündigten ersten und DoT-Ticks.
+- *Nachstellung* (am selben Mitschnitt, mit Python im Notizordner, alle 0,5 s eines angegriffenen Mitglieds, Reichweite 2,5 bis 5 s, die Linie 15 %): Die Autoangriffe allein übertrafen die Vorhersage aus größtem Schlag
+  und kürzestem Takt in 3 von 9528 gemessenen Zeitpunkten um die Linie oder mehr; mit Sofortaktionen und DoT-Ticks in 48,
+  um bis 40 Punkte; mit Folgetreffern in 126. Gilt ein Gegner nach seinem ersten Treffer ohne Zauberleiste als ungemessen
+  und ein Mitglied unter einem DoT ebenso, bleiben 12 von 7766, um bis 38 Punkte: der erste solche Treffer eines Gegners
+  (Große Kluft auf einen Tank, vorhergesagt 17 %).
+- *Optionen.* (0) Aggro macht den Schaden ungemessen. (a) Je angreifendem Gegner sein größter gemessener Schlag auf das
+  Mitglied mal der Zahl der Schläge, die bei seinem kürzesten Takt in die Reichweite fallen, zu den übrigen Treffern
+  gezählt (A1046, gebaut und nicht ausgeliefert). (a′) Wie (a), doch ein Gegner, der in diesem Kampf einen Treffer ohne
+  Zauberleiste auf das Mitglied gelandet hat, ein DoT auf ihm und jeder Gegner, der ihn ohne Eintrag in der Gegnerliste
+  schlägt, machen alles ungemessen. (a″) Wie (a′), doch je Gegnerart im Gebiet gelernt, ob sie nur Autoangriffe landet,
+  und erst danach gemessen. (b) Der Mittelwert der Schläge statt des größten. (c) Der Schadensstrom des Mitglieds über
+  die letzten Sekunden (`DamageTakenWithin` gibt es nur für den Spieler).
+- *Abwägung.* (a) Stärke: Benediktion bleibt bei kleinen Schlägen. Schwäche, und sie entscheidet: Sofortaktionen,
+  Folgetreffer und DoT-Ticks zählen nicht, und vor A1046 deckte die Aggro sie mit; in 48 von 9528 Zeitpunkten hätte der
+  Rest die Linie um bis 40 Punkte verfehlt. Ein Tank bei 29 % unter Schlägen von 6 % behält Benediktion nicht, sondern
+  stirbt an Hydrophobie mit 30 % und einem Schlag; die Lernsperre träfe nur die Id des Schlags. (a′) Stärke wie (a);
+  Schwäche: Der erste Treffer ohne Zauberleiste eines Gegners bleibt unvorhersehbar (12 Zeitpunkte, Große Kluft), und
+  seine Folgen trägt das Mitglied, bevor die Regel lernt. (a″) Stärke: auch der erste Treffer, sobald die Gegnerart im
+  Gebiet einmal gekämpft hat. Schwäche: Ein Boss kämpft im Gebiet einmal und bleibt ungemessen – gerade dort, wo der
+  Tankbuster kommt, für den Benediktion aufgespart werden soll; der Nutzen bleibt im Trash, wo kein Tankbuster kommt, und
+  eine Gegnerart, die ihre Sofortaktion seltener zeigt als die Lernspanne, kostet einmal. (b) unterschätzt in der
+  Hälfte der Schläge. (c) kennt der Code nur für den Spieler; sein Strom ist nach einer Gegenheilung leer. (0) Stärke:
+  Jeder Schaden, den die Regel nicht sieht, ist unter Aggro gedeckt; seine Worte nennen Aggro als den Fall, in dem
+  „stärker geheilt werden“ muss, „damit es überstanden werden kann“. Schwäche: Benediktion auf einen angegriffenen Tank
+  unter der Schwelle, auch wo Cure II reichte; dagegen geht die Deckung durch die günstigere Sofortheilung nicht, weil
+  ohne Messung nichts zu decken ist.
+- *Entscheidung:* (0). Ein Preis bleibt bei jeder Bauart mit Messung: der erste Treffer ohne Zauberleiste eines
+  Gegners, der sich nicht vorhersagen lässt; die Bauart, die ihn beseitigt (a″), verliert den Nutzen dort, wo er gebraucht
+  wird, beim Boss. Sicherheit vor Schaden: Die Wahrscheinlichkeit des Treffers ist gemessen (bis 56 % ohne Ankündigung),
+  der Preis von (0) ist eine Benediktion, die beim nächsten Tankbuster fehlen kann, dann aber Tetragrammaton und die
+  Heil-GCDs vor sich hat. Keine Entscheidung für ihn: L7 war meine Lesart seiner Worte, (0) ist sein Wortlaut in L1.
+- *Falsifikation.* Kein Defekt? Benediktion auf einen Tank bei 28 % unter Schlägen von 6 % ist verschenkt – sie ist es nur,
+  wenn bis zum nächsten Heil-GCD nichts anderes landet, und das sagt keine Messung voraus (Nachstellung). Option falsch?
+  (a′) wäre im Mitschnitt in 12 von 7766 Zeitpunkten tödlich nah gewesen, (0) in keinem, weil frei. Ausgeliefert, und
+  nichts ändert sich? (0) ist das Verhalten des letzten Commits; es ändert sich nichts, und das ist gewollt.
+- *Unabhängige Prüfung* (eine Runde, 10.12.2026, statisch und mit Nachstellung am Mitschnitt): Hoch (H1) – unter Aggro
+  zählten nur noch die Autoangriffe, Sofortaktionen ohne Zauberleiste galten als null; die Prämisse „Schaden unter Aggro
+  sind Autoangriffe“ war ungeprüft. Ein Befund am Vorgehen: Ich hatte die Schläge gemessen, nicht den Schaden unter
+  Aggro. Zurück zur Anforderung: (a) zurückgebaut, Entscheidung (0). Mittel: (M1) Gegner außerhalb der Gegnerliste fehlten
+  in der Summe – mit (0) gegenstandslos, weil die Aggro eines gelisteten alles ungemessen macht; ein Mitglied, das nur
+  ungelistete Gegner angreifen, bleibt ohne Aggro, wie bisher (sein Preis ist der Verlauf); (M2) die Lernsperre verfiel mit
+  dem Kampfende ungewertet – behoben (L5, „Lernen im Spiel“); (M3) die Lernsperre traf nur den größten Treffer und nur
+  den Stand einen GCD nach dem Landen – behoben, sie trifft alle und jeden Stand dazwischen. Niedrig: (N1) falsche Zahlen
+  im Konzept – berichtigt (Grundlagen); (N2) Grundlage nach dem Namen, Code nach der Kategorie – mit (0) gegenstandslos;
+  (N3) der Takt aus zwei Schlägen – mit (0) gegenstandslos; (N4) das Prüfskript ein Surrogat – mit (0) gegenstandslos:
+  Es verlangt nur noch den ganzen Fehlbetrag im Aggro-Zweig, eine Zeile, die es am Code findet; die Nachstellung bleibt
+  Messung im Archiv, kein Prüfmittel, weil (0) nichts vorhersagt. Die Korrekturen hat keine weitere Prüfrunde gesehen.
+- *Prüfmittel:* `check_emergency_heal_threat.py` verlangt im Aggro-Zweig den ganzen Fehlbetrag und in der Lernsperre
+  jeden Treffer des Halts, jeden Stand vom Landen bis eine GCD-Länge danach und die Wertung der Toten beim Kampfende.
+
+*Unabhängige Prüfung* (eine Runde für die Anforderungen L1 bis L6, 10.12.2026, statisch am Code; A1040). Hoch: (H1) Ein
+Mitglied an der Linie ohne angekündigten Treffer, dessen Verlauf durch Gegenheilung nicht fällt, bekam keine
+Vollheilung, auch unter den Schlägen des Bosses, und die Regel lernte daraus nichts. Das war ein Befund am Vorgehen:
+Die Prämisse „Aggro misst der Verlauf“ trug nicht, und seine eigenen Worte nennen Aggro als Gefahr – ich hatte sie
+gestrichen. Zurück zur Anforderung: Aggro ist wieder Gefahr, ungemessen (oben). Mittel: (M1) Treffer einzeln gewogen –
+jetzt zusammengezählt; (M2) Tetragrammaton deckte, ging aber womöglich erst nach Asylum oder Divine Benison, und das
+Halten wurde nicht gelernt – jetzt sofort und gelernt; (M3) die Rechenbeispiele widersprachen dem Code, und eine
+Deckung genau auf die Linie galt als ausreichend – berichtigt, die Deckung muss darüber liegen; (M4) ein ungelisteter
+Zauber eines Helfers auf ein Mitglied ist unsichtbar – gegen einen angegriffenen Tank trägt jetzt die Aggro; auf ein
+Mitglied ohne Aggro bleibt er unsichtbar, sein Preis ist der Verlauf, der ihn erst nach dem Treffer zeigt. Niedrig, mit
+Preis geführt: (N1) Direkt nach Beginn eines GCD reicht die Reichweite bis 5 s und gibt im Grenzbereich früher frei –
+Seite der Sicherheit; (N2) ein Raidwide aus BossModReborn nimmt den Anteil des gerade angekündigten Zaubers, und ein
+Tankbuster aus BossModReborn gibt die Vollheilung jedem Tank frei, auch dem ohne Aggro – BossModReborn nennt weder Größe
+noch Ziel; (N3) der Verlauf rechnet ohne Schild, der Treffer mit – eine Benediktion auf einen Geschützten ist
+verschwendet, nicht gefährlich; (N4) der Kommentar versprach das Leeren außerhalb des Kampfes, der Code tat es nicht –
+jetzt verfallen offene Halte mit dem Kampf; (N5) die Deckung wurde vor dem Fehlbetrag gefragt – jetzt erst danach;
+(N6) Gelehrter, Weiser und Astrologe ohne günstigere Sofortheilung – TODO; (N7) ob Heilung und HoT den Wiederbelebten
+bis zum Maximum bringen, prüft die Regel nicht – unbelegt, Gegenstand von „Ohne Gefahr trägt der HoT“. Die Korrekturen
+hat keine weitere Prüfrunde gesehen.
+
+*Gegenthesen.* *Kein Defekt:* Benediktion am 09.12. war richtig, das Mitglied starb ja – widerlegt durch seine Vorgabe:
+Der Treffer lag im Schutzfenster, der Tod folgte dem eigenen Angriff. *Option falsch:* Die Reichweite des Heil-GCD könnte
+zu lang sein, sodass die Vollheilung zu spät käme – sie ist zu lang angesetzt, also gibt sie früher frei, nicht später;
+eine Heilung, die zwischen Drücken und Landen auf einen Zauber trifft, der das Ziel verfehlt, ist der Fall der kritischen
+Klasse, die den Heil-GCD selbst zuerst auf ihn lenkt. *Option falsch, zweite:* Aggro allein sei keine Gefahr, der Verlauf
+zeige sie – widerlegt (H1 oben): Gegenheilung hält den Verlauf flach, der nächste Autoangriff trifft trotzdem.
+*Ausgeliefert, und nichts ändert sich – warum?* Er hat die Option
+der Gefahrenbindung aus, dann entscheidet die Schwelle allein; oder die Treffer sind ungemessen, dann bleibt es wie
+bisher. Beides zeigt die Zeile „last-resort heal …“ nicht, weil die Regel nicht hält.
+
+**Betroffene:** die vier Heiler des Forks (Option ab Werk an, ihr Text beschreibt die Regel); fremde Heilrotationen
+rufen die Prüfung nicht. Die Zielwahl der Heilung (Klassen unten) bleibt unberührt: Der Gefährdete wird nicht übergangen,
+nur die teuerste Antwort auf ihn.
+
+### Ohne Gefahr trägt der HoT
+
+*Sein Vorschlag (Gedankenspiel, 10.12.2026, im Wortlaut):* „normalerweise, wenn keine aggro auf spieler und kein
+anstehendes schadensevent, dann würden doch mehrere aufeinanderfoldende hots (immer nach ablauf des vorhergehenden)
+ausreichen, um spieler zu heilen. sowie die sebstheilung. erst bei aggro oder schadensevent müsste stärker geheilt
+werden, damit es überstanden werden kann.“ Eingeordnet als Vorschlag, im Loop geprüft.
+
+*Anforderungen (seine Vorgaben → Kriterium → Ort → Beleg heute → Messweg):*
+
+| # | Vorgabe | prüfbares Kriterium | Ort | Beleg heute | Messweg |
+|---|---|---|---|---|---|
+| T1 | Ohne Aggro und ohne anstehendes Schadensereignis tragen HoTs (sein Vorschlag, 10.12.) | ein Mitglied mit HoT, ohne Aggro, ohne Treffer und ohne Fall im letzten Servertick, ohne angekündigten Schaden, der es auf oder unter die Linie bringt, zählt für keine Heilflagge und ist kein Ziel einer Heilung mit Bedarfsfilter | „Was gilt“ | Code, Compile | „heal over time left alone: … at …“ |
+| T2 | Bei Aggro oder Schadensereignis stärker heilen (sein Vorschlag, 10.12.) | Aggro, ein Gegnertreffer auf es, ein Fall seiner Gesundheit, ein Treffer, der es gefährdet, ein Marker oder ungemessener Schaden heben das Überlassen im selben Bild auf | „Was gilt“ | Code | – |
+| T3 | Sicherheit vor Schaden, gewichtet mit der Wahrscheinlichkeit (Spielweise) | nur über einer Untergrenze, die den größten in diesem Gebiet gemessenen Schaden auf ein unangegriffenes Mitglied binnen eines Serverticks über der kritischen Linie abfängt; ohne solche Messung nie; nur im Kampf, nicht in PvP, nie bei Verhängnis | „Was gilt“ | Code | – |
+| T4 | Kein Supergau, im Spiel lernen (14.11.) | stirbt ein überlassenes Mitglied oder fällt es in die kritische Klasse, bevor es die Schwelle wieder erreicht, an der es ohne die Regel geheilt worden wäre, gilt die Regel im Gebiet nicht mehr | „Lernen im Spiel“ | Code | „… off in this area“ |
+| T5 | Neue Regel als Option, ab Werk an (29.09.) | Option „Leave a member out of danger to his heal over time“, aus = Verhalten vorher | „Was gilt“ | Code | – |
+
+*Was gilt* (A1041; `HotCarry.CarriesOutOfDanger`, Option „Leave a member out of danger to his heal over time“, ab Werk
+an): Im Kampf außerhalb von PvP ist ein Mitglied dem HoT überlassen, solange alles zutrifft:
+- es trägt einen HoT, gleich aus welcher Quelle (`HealOverTimeLeft`, die Statusliste aus Konzept 08, A442);
+- kein Gegner hat es im Ziel (`TargetedPartyMembers`), und kein Gegner hat es im letzten Servertick (3 s,
+  `DotTickTracker.TickMs`) getroffen (Effekt-Handler) – seine Worte „erst bei aggro“; der Treffer erfasst auch einen
+  Gegner, den die Zielliste auslässt (außer Sicht, unverwundbar, weiter als 48 Yalm);
+- seine Gesundheit liegt nicht unter einem Stand des letzten Serverticks: Ein Treffer hebt das Überlassen im selben
+  Bild auf, und ein DoT, den der HoT nicht ausgleicht, zeigt sich am ersten Tick;
+- kein angekündigter Schaden bringt es nach gemessenem Anteil auf oder unter die Linie der kritischen Klasse – dieselbe
+  Rechnung wie beim letzten Ausweg, bis zu dessen Reichweite (`DefaultGCDRemain` und eine GCD-Länge) plus eine weitere
+  GCD-Länge: So landet nach der Freigabe zuerst eine kleinere Heilung, und der letzte Ausweg bleibt danach erreichbar.
+  Mit nur seiner Reichweite bliebe bei der Freigabe allein die Vollheilung, gegen seine Vorgabe vom 10.12.2026
+  („es ist in solchen fällen nicht das mittel erster wahl“); ungemessener Schaden und Marker gelten als Gefahr, im Schutzfenster nach
+  einer Wiederbelebung zählt nur Schaden danach;
+- es steht über der Untergrenze: kritische Linie plus der größte Schaden, den in diesem Gebiet ein Mitglied ohne Aggro
+  binnen eines Serverticks nahm (Effekt-Handler, je Treffer als Anteil seiner maximalen LP, Treffer derselben drei
+  Sekunden zusammengezählt). Was ein Mitglied ohne Aggro hier schon traf, kann es unangekündigt wieder treffen – ein
+  Flächenzauber ohne Eintrag in der Liste, ein Treffer ohne Zauberleiste, BossModReborn ohne Modul. Ohne eine solche
+  Messung im Gebiet gilt die Regel nicht;
+- es trägt kein Verhängnis (`DoomNeedHealing`), das volle Gesundheit verlangt.
+Ein überlassenes Mitglied zählt für die Einzelflaggen nicht (`StateUpdater.ShouldHealSingle`), auch nicht in der Zählung
+der Einzelschwellen für die Flächenheilung (mehr als zwei Mitglieder); die Flächenschwelle verlangt mindestens ein
+Mitglied unter ihr, das nicht überlassen ist (`AnyBelowNotCarried`) – nach einem Raidwide mit Medica II auf allen geht
+kein zweites Medica, solange nichts ansteht. Die Heilzielwahl mit Bedarfsfilter (`FindHealTarget`, die Flächenheilung um
+den Wirkenden) überspringt es ebenso: Hebt der Tank mit Aggro die Flagge, geht die Heilung an ihn, nicht an das tiefere,
+überlassene Mitglied. Ausgenommen ist die Füllheilung („Die Füllheilung“): Ihr Text nennt eine Linie, sie kostet keinen
+Schadens-GCD, und ihre Überheilung fällt in eine Pause. Ausgenommen ist auch der Abbruch eines Heilzaubers („Einen
+Heilzauber abbrechen“): Sein Text nennt die Schwelle, er liest sie ohne das Überlassen. Entschieden wird je Mitglied
+einmal im Bild. Die Heilschwellen der Jobs (A191) und „Only heal yourself as a non-healer“ fragen ihre eigenen Schwellen;
+das Überlassen erreicht sie über die Flaggen und die Zielwahl. Betroffen sind alle Rotationen, die die Flaggen lesen,
+fremde und die der Nicht-Heiler eingeschlossen. Außerhalb des Kampfes gilt „Heilung außerhalb des Kampfes“ (unten).
+Fällt eine Bedingung, gelten die Schwellen wie bisher (`HealthSingleSpell`, mit HoT `HealthSingleSpellHot`), und vor
+einem Treffer, der es gefährdet, die Heilung davor (A292). Der HoT selbst kommt wie bisher, wenn es keinen trägt und
+unter der Schwelle steht – beim Weißmagier Regen ab `RegenHeal`, beim Astrologen Aspected Benefic –, danach trägt er,
+und nach seinem Ablauf kommt der nächste: die Kette seines Vorschlags.
+*Nicht in PvP:* Dort kündigt kein Gegner seinen Schaden an; jedes Schadensereignis kommt ohne Zauberleiste, und „kein
+anstehendes Schadensereignis“, die Voraussetzung seines Vorschlags, lässt sich nicht feststellen.
+
+*Lernen im Spiel* (`code.md`, „Entscheidung zur Laufzeit“): Ein Mitglied bleibt nach dem Überlassen beobachtet, bis es
+wieder über `HealthSingleSpell` steht, der Schwelle, unter der es ohne die Regel geheilt worden wäre. Stirbt es in dieser
+Zeit oder fällt es in die kritische Klasse, nachdem seine Gesundheit gesunken ist, hat das Überlassen ihm den Puffer
+genommen, den die Heilung gegeben hätte. Die Regel gilt dann im Gebiet nicht mehr; Zeile „heal over time left alone: …
+fell …; off in this area“ in `DefenseTrace.log`. Am Kampfende verfallen offene Beobachtungen ungewertet; ein Fehlschlag
+gilt bis zum Gebietswechsel, auch über einen Wipe hinaus – die sichere Richtung. Überlassen heißt dabei: Die Regel hielt
+eine Heilung zurück – das Mitglied lag unter seiner Einzelschwelle oder unter der Einzelschwelle der Flächenzählung, oder
+der Durchschnitt unterschritt die Flächenschwelle, und jedes Mitglied darunter war überlassen. Nur dann wird es
+beobachtet und schreibt beim ersten Mal „heal over time left alone: …“ mit der Untergrenze und ob die Zeitleiste von
+BossModReborn an ist. Die Zielwahl fragt die Regel ohne Zeile: Sie lenkt eine Heilung, die eine Flagge schon ausgelöst
+hat, auf ein anderes Mitglied, zurückgehalten wird dort keine (Code-Review vom 10.12.2026: vorher schrieben auch Zielwahl
+und Flächenzählung für Mitglieder über ihrer Schwelle die Zeile und begannen die Beobachtung, und die Vorhersage hätte
+ohne eine zurückgehaltene Heilung bestanden).
+
+*Im Kampf:* Ein Dungeon-Rudel; der größte Schaden auf ein Mitglied ohne Aggro war bisher ein Flächenangriff von 12 %,
+die Untergrenze steht bei 27 %. Nach diesem Angriff stehen zwei Schadensausteiler bei 48 %, Medica II läuft, kein Gegner
+hat sie im Ziel, kein Zauber läuft. Bisher: Cure II auf beide (unter `HealthSingleSpellHot`, 55 %). Jetzt: Der HoT füllt
+auf, die zwei GCDs gehen in Schaden. Beginnt ein Gegner einen gemessenen Flächenzauber, der sie unter 15 % brächte, heilt
+RSR vorher direkt; wendet sich ein Gegner einem zu oder trifft ihn, heilt RSR ihn wie bisher. Im Raid, wo ein Raidwide von
+45 % ein unangegriffenes Mitglied traf, steht die Untergrenze bei 60 %, über der Schwelle mit HoT: Die Regel ändert dort
+nichts.
+
+*Gegenthesen und SWOT.* Stärken: Heil-GCDs, die der HoT ohnehin erledigt, werden Schaden [Schätzung: je Heilfenster ohne
+Gefahr ein bis drei GCDs, wo der Schaden ohne Aggro klein ist – Dungeons, Trash, kleine Flächen]. Schwächen:
+Unangekündigter Schaden trifft ein Mitglied, das bisher bei 55 bis 65 % aufgefüllt worden wäre, tiefer – höchstens bis
+zur Untergrenze, die den größten so gemessenen Schaden über der Linie abfängt. Chancen: Mit jedem gemessenen Treffer
+stimmt die Untergrenze genauer. Bedrohungen: Ein Schaden größer als alles bisher Gemessene im Gebiet, etwa der erste
+Raidwide einer neuen Phase ohne Zauberleiste; dagegen das Lernen nach dem ersten Fall je Gebiet. *Die Selbstheilung
+anderer Spieler* trägt die Regel nicht: Das Verhalten anderer Spieler ist eine Annahme, nie ein tragender Grund; sie steht
+im Verlauf, wenn sie kommt. Die eigene Figur heilt sich als Nicht-Heiler über ihre eigenen Wege wie bisher.
+*Kein Defekt:* Die Schwellen mit HoT (55 %) senken schon – aber um ein Sechstel, ohne nach Gefahr zu fragen; ein
+Mitglied bei 48 % unter HoT ohne Gefahr bekam Cure II. *Option falsch:* Ein HoT, der zu schwach ist, zeigt sich am Fall
+binnen eines Ticks, und dann gilt die Regel nicht. *Ausgeliefert, und nichts ändert sich – warum?* Wo die Untergrenze über
+der Schwelle mit HoT liegt (große Treffer ohne Aggro), wo jeder Heiler ohnehin nur HoTs legt, oder wo das Mitglied stets
+angegriffen wird (Tank); die Zeile „heal over time left alone“ zeigt, wo sie greift. *Rückbau:* Option aus.
+
+*Unabhängige Prüfung* (eine Runde für die Anforderungen T1 bis T5, 10.12.2026, statisch am Code; A1041). Hoch: (H1) Die
+erste Fassung las „Verlauf fällt nicht“ an `GetCorrectedTTK`. Das misst den Fall seit dem höchsten nicht vollen Stand der
+letzten vier Minuten und bleibt nach diesem Stand 2,5 s leer (`ComputeTTK`, `CheckSpan`): Ein Mitglied, das je bei 95 %
+stand, galt nach einem Raidwide als fallend und wurde nie überlassen, und nach einem unangekündigten Treffer blieb es bis
+zu drei Sekunden überlassen – gegen T2 und den Text der Option. Das war ein Fehler in der Prämisse, nicht im Code: Das
+Maß war ungeprüft übernommen. Mit ihm fiel die zweite Prämisse, die Linie der kritischen Klasse genüge als Untergrenze
+(M2): Ein Flächenzauber ohne Listeneintrag ist für die Ankündigung unsichtbar (`LastResortDeficit` lässt ihn aus), und
+ab Werk ist die Zeitleiste von BossModReborn aus. Beides ist neu gefasst (oben: Fall im letzten Servertick, Treffer,
+Untergrenze aus Messung). Mittel, eingearbeitet: (M1) Lernen nur im einen Bild danach – jetzt bis zur Schwelle; (M3) das
+Lernen schlug ohne Schaden an, weil Zugang und kritische Klasse verschieden runden – jetzt nur nach gesunkener
+Gesundheit, und die Untergrenze liegt über der Linie; (M4) Aggro aus der gefilterten Zielliste – jetzt auch jeder
+Treffer; (M5) der Abbruch las das Überlassen gegen seinen Text – jetzt ohne; (M6) das Kampfbeispiel lag über der
+Schwelle mit HoT – neu gerechnet. Niedrig: (N1) die Zeile behauptete „nothing announced“ – jetzt ohne diese Behauptung;
+(N2) die Zeile nennt Untergrenze und Zeitleiste; (N3) der Vorausblick hing an `BMRRaidwideMitWindow`, einer
+Minderungseinstellung – jetzt die Reichweite des letzten Auswegs plus eine GCD-Länge; (N4) die Zielwahl kannte das Überlassen nicht – eingearbeitet; (N5) Job-
+schwellen und „Only heal yourself“ sind genannt; (N6) PvP ausgenommen; (N7) Commit df90824a9 trägt den Parameter
+`horizon` schon, seine Nachricht nennt nur den letzten Ausweg – gepusht, im Archiv vermerkt; (N8) ein Fehlschlag gilt
+über einen Wipe hinaus, benannt. Die Korrekturen hat keine Prüfrunde mehr gesehen.
+
+**Gilt für jeden Heiler, nicht nur den Weißmagier** (A180, sein Profil umfasst alle Kampfjobs). Dieselbe Prüfung (seit A1040 `LastResortShortfall`, seit A1045 über `CustomRotation.ChooseLastResort` mit der günstigeren Sofortheilung je Heiler, oben „Der letzte Ausweg“) steht vor der teuersten Einzelheilung jedes Heilers, jeweils hinter einer eigenen Einstellung, ab Werk an: Benediction (Weißmagier), Excogitation als Heilung (Gelehrter, auch unter Recitation; der Auslöser von Recitation für Excogitation fragt dasselbe – auch, ob Revitalisierung deckt –, sonst ginge Recitation für einen Tank ohne Gefahr raus und verfiele, A280), Taurochole als Heilung (Weiser) und die **letzte** Ladung Essential Dignity (Astrologe). Bei Essential Dignity nur die letzte: Die ersten Ladungen laden hintereinander nach, eine davon auszugeben lässt den Tank nicht ohne Antwort; die letzte schon. Hält die Strategie „Prioritize Essential Dignity over single target GCD heals when available" die GCD-Heilungen für Essential Dignity zurück, dann nur, solange es jetzt gehen kann: Wartet die letzte Ladung auf Gefahr, bekommt das Ziel die kleineren Heilungen, die der Text der Gefahrenbindung verspricht (A403). Ebenso beim Weisen: Druochole wartet auf Taurochole nur, solange Taurochole gehen kann, nicht, während es auf Gefahr wartet (A405). Die Verteidigungspfade (Excogitation, Taurochole, Haima) bleiben unberührt — sie laufen nur, wenn eine Abwehr angefordert ist, also bei Gefahr.
 
 **Auch die Heilschwellen der Jobs lesen die Vorausschau** (A191): Regen, Essential Dignity, Synastry,
 Aspected Benefic, Taurochole, Krasis, Soteria, Pneuma, Kardia, Benediction, Excogitation, Emergency Tactics,
@@ -124,7 +462,7 @@ wurde oder nicht. Vier Größen also, und keine davon genügt allein:
 |---|---|---|
 | **Effektive Gesundheit, absolut** | Wie viele Punkte liegen zwischen ihm und dem Tod? | ja — `GetEffectiveHp` (Gesundheit plus Barriere); die Zielwahl liest sie vorausberechnet in Klasse 1 und, bei angekündigtem Flächenschaden, in Klasse 3 |
 | **Aggro** | Bekommt er gerichteten Schaden — Auto-Angriffe, Tankbuster? | ja — `DataCenter.TargetedPartyMembers`, je Bild aus den Zielen der Gegner; die Zielwahl liest sie in Klasse 2 |
-| **Angekündigter Flächenschaden** | Kommt Schaden, der ihn ohne Aggro trifft? | ja — die Zielwahl liest in Klasse 3 `DataCenter.AreaHitAnnounced`: Flächenmarker auf der Gruppe, gelisteter Cast, großer gemessener auch unterbrechbar, BossModReborn-Raidwide im Minderungsfenster — ohne das Minderungsurteil aus `13-aoe-damage-classification.md` (A271). `IsUnderThreat` liest weiter `IsHostileCastingAOE` mit Urteil (Abschnitt „Vorgabe des Auftraggebers“) |
+| **Angekündigter Flächenschaden** | Kommt Schaden, der ihn ohne Aggro trifft? | ja — die Zielwahl liest in Klasse 3 `DataCenter.AreaHitAnnounced`: Flächenmarker auf der Gruppe, gelisteter Cast, großer gemessener auch unterbrechbar, BossModReborn-Raidwide im Minderungsfenster — ohne das Minderungsurteil aus `13-aoe-damage-classification.md` (A271). Die Vollheilung fragt je Mitglied den gemessenen Anteil (`DataCenter.LastResortDeficit`, „Der letzte Ausweg“) |
 | **Eingehende Schadensrate** | Wie schnell schwindet der Puffer? | **ja, seit A91** — `RecordedHP` trägt die Gruppe mit, `GetTTK` antwortet für Mitglieder, `GetCorrectedTTK` teilt den Schätzfehler heraus. Die Zielwahl liest sie über die vorausberechnete Gesundheit (Stufe 3) |
 
 Aus den ersten beiden folgt der Puffer, aus allen vieren die **Zeit bis zum Tod**. Sie ist **vorhanden**:
@@ -362,7 +700,7 @@ Fall auf 0 ist Walking Dead, kein verschonter Treffer.
 **Die Gesundheitsschranke in Klasse 2 ist nicht schmückendes Beiwerk, sondern trägt die Klasse.**
 Ohne sie wäre jeder Tank dauerhaft in Klasse 2, denn er trägt seine Tankhaltung immer — und ein Tank
 bei 65 % stünde vor einem Schadensausteiler bei 30 % in Klasse 3. Das Kandidatenfeld fängt das nicht
-ab: `healRatio` filtert bei 0,70, beide sind darin. Die beiden Rollenschwellen behalten damit genau
+ab: `healRatio` filtert ab Werk bei 0,80 (`ActionConfig.AutoHealRatio`), beide sind darin. Die beiden Rollenschwellen behalten damit genau
 ihre Bedeutung und bekommen zusätzlich die Bedingung, die ihnen fehlte.
 
 **Gleichstandsregel in jeder Klasse: Heiler vor Tank vor Schadensausteiler** — die Triage der
@@ -415,8 +753,9 @@ wen der Strom trifft.
 
 **Die Aggro steht ebenfalls.** `DataCenter.TargetedPartyMembers` wird in `TargetUpdater.UpdateLists` einmal
 je Bild aus den `TargetObjectId` der Gegner gefüllt — ein Durchlauf über die Gegner, danach ist „wird
-angegriffen" eine Nachschlageoperation. Gelesen wird sie von `ObjectHelper.IsUnderThreat` (Wahl des **Mittels**)
-und von `DangerClassTarget` (Klasse 2 der Zielwahl).
+angegriffen" eine Nachschlageoperation. Gelesen wird sie von `DangerClassTarget` (Klasse 2 der Zielwahl) und von der Wahl des **Mittels**: Ein angegriffenes
+Mitglied hat für die Vollheilung ungemessene Autoangriffe vor sich („Der letzte Ausweg“), und es wird nicht dem HoT
+überlassen („Ohne Gefahr trägt der HoT“).
 
 **Kosten der Erhebung, gemessen am Ort:** Die Aggro braucht keinen Vergleich je Mitglied. In
 `TargetUpdater.UpdateLists`, wo `AllHostileTargets` ohnehin einmal je Bild aufgebaut wird, sammelt
@@ -497,17 +836,19 @@ Diagnosis (Weiser), Glare III und Holy III – bleibt rund eine Sekunde, abzügl
 **Was gilt** (A479; in PvE und PvP, A755: die PvP-Rotationen von Astrologe, Gelehrtem und Tänzer haben
 Heilfähigkeiten). Steht ein ungeschütztes Mitglied der Gruppe in Klasse 1 – seine vorausberechnete effektive Gesundheit
 bei oder unter `HealthForDyingTanks`, ab Werk 15 % –, fragt `Invoke` die automatischen Heilfähigkeiten des Jobs auch dann,
-wenn der GCD schon ansteht, und meldet eine, die hinausgehen kann, vor dem GCD. Gedrückt wird sie, sobald der GCD frei
-ist (die Sperre in `DoAction` bleibt; bei 0 s Rest lässt sie Fähigkeiten zu), und der nächste GCD folgt nach ihrer
-Ausführungssperre. Was die Fähigkeit ist und auf wen sie geht, entscheiden wie bisher die Heilpfade des Jobs mit ihren
+wenn der GCD schon ansteht, und meldet eine, die hinausgehen kann, vor dem GCD. Gedrückt wird sie, sobald ihre eigene
+Ausführungssperre es zulässt – an den Sperren der letzten halben Sekunde vorbei und an einem GCD vorbei, den RSR schon in
+die Warteschlange des Spiels gegeben hat (A1036, unten „Hinter dem eingereihten GCD“) –, und der nächste GCD folgt nach
+ihrer Ausführungssperre. Was die Fähigkeit ist und auf wen sie geht, entscheiden wie bisher die Heilpfade des Jobs mit ihren
 eigenen Schwellen und Bedingungen – Benediktion etwa weiter erst unter „Minimum health threshold party member needs to be
-to use Benediction" und unter Bedrohung (oben, „Das Mittel richtet sich nach der Gefahr"); die Rangfolge stellt das
+to use Benediction" und als letzter Ausweg (oben, „Der letzte Ausweg“); die Rangfolge stellt das
 Mitglied in Klasse 1 an die Spitze. Geändert wird allein der Zeitpunkt, und nur für eine Fähigkeit, die ein Mitglied in
 Klasse 1 erreicht – als ihr Ziel oder unter den Getroffenen einer Flächenheilung. Wählt der Pfad etwas anderes, etwa
 Second Wind für einen Schadensausteiler bei 40 %, während der Tank in Klasse 1 steht, wartet es wie bisher auf ein
 Fenster; den GCD um eine Ausführungssperre zu schieben, lohnt nur für den, der sonst fällt. Die allgemeinen Sperren des
 Fähigkeitenpfads gelten weiter: nichts während eines Zaubers, unter `NoCasting`, mit abgeschalteten Fähigkeiten, während
-Mudra, unter Fähigkeitssperre (Shackled Abilities) oder solange eine Kanalisierung gehalten wird (Passage of Arms,
+Mudra und solange die Rotation ihre Fähigkeiten hält (`HoldAutomaticAbilities`, beim Ninja vom gesendeten Mudra bis zum
+Ninjutsu, Konzept 03, „Rotation wartet, Rotation hält“), unter Fähigkeitssperre (Shackled Abilities) oder solange eine Kanalisierung gehalten wird (Passage of Arms,
 Collective Unconscious, Phantom Flurry nach seinen Einstellungen). Ein Befehl („next action“) und ein Gegenstand werden
 nicht vorgezogen. Andere Fähigkeiten – Angriff, Unterbrechung, Abwehr – bleiben hinter den Sperren. Jede so vorgezogene
 Heilung schreibt eine Zeile ins `DefenseTrace.log`; steht ein Mitglied in Klasse 1 und geht keine Heilfähigkeit für es,
@@ -544,8 +885,8 @@ Stufe 50 hat der Weißmagier keine Benediktion, die übrigen Heilfähigkeiten fo
 Heilpfade Fähigkeiten liefern (universell), im PvE; ein Paladin oder Krieger hat dort Selbstheilungen, die ebenso nur
 greifen, wo ihre Bedingungen es erlauben. BossModReborn liest die Regel nicht.
 
-**Preis und Gegenwirkung.** Je vorgezogener Fähigkeit rückt der nächste GCD um ihre Ausführungssperre nach hinten (in
-keinem Spielblatt; der Server nennt sie im Effektpaket, `AnimationLockTime`; in Community-Angaben um 0,6 s). Mehrere
+**Preis und Gegenwirkung.** Je vorgezogener Fähigkeit rückt der nächste GCD um ihre Ausführungssperre abzüglich der
+GCD-Restzeit beim Drücken nach hinten, höchstens um die ganze Sperre (in keinem Spielblatt; der Server nennt sie im Effektpaket, `AnimationLockTime`; in Community-Angaben um 0,6 s). Mehrere
 Fähigkeiten hintereinander, solange das Mitglied in Klasse 1 bleibt, verschieben ihn mehrfach – jede heilt sofort, also
 endet Klasse 1 mit der ersten, die genug heilt. Eine zweite allein deshalb, weil die LP der ersten erst 0,53 s später
 steigen, gibt es nicht: Vor dem Ende ihrer Ausführungssperre drückt `DoAction` nichts, und sobald ihr Effektpaket da ist,
@@ -553,9 +894,88 @@ rechnet `RefinedHP` ihre Heilung vorab an (`HealHP`, bis zur Sperre plus 1 s; `W
 Eine anstehende Wiederbelebung bleibt, wo sie ist: Spontanität im Notfallzweig des Fähigkeitenpfads, der Zauber im GCD –
 die Heilfähigkeit geht vor diesem GCD.
 Ein falscher Alarm der Vorhersage (ein Ratensprung, der abebbt) kostet dieselbe Verschiebung; ob die Fähigkeit selbst
-geht, entscheiden weiter ihre eigenen Bedingungen, eine Benediktion geht also nicht auf jemanden ohne Gefahr. Rest: Hat
-`DoAction` den GCD schon in die Warteschlange des Spiels gegeben, bevor das Mitglied in Klasse 1 rückt, beginnt dieser
-GCD, und die Fähigkeit wartet bis nach ihm – wie heute.
+geht, entscheiden weiter ihre eigenen Bedingungen, eine Benediktion geht also nicht auf jemanden ohne Gefahr. Einen GCD, den `DoAction` schon in die Warteschlange des Spiels gegeben hat, überholt sie (unten).
+
+**Hinter dem eingereihten GCD** (sein Upload vom 09.12.2026, A1036). *Was geschah:* Clyteum, Panzerauge, 11:45. Ein
+Mitglied stand nach einer angenommenen Wiederbelebung bei 21 %. RSR hatte Resega um 08,859 gedrückt; das Spiel nahm es
+in seine Warteschlange (Wirkbeginn 09,583, als der GCD frei wurde). Um 09,247 meldete `Invoke` Benediktion auf das
+Mitglied in Klasse 1 (Vorhersage 13 %); die Ausführungssperre von Vollkommener Ablass (08,226) war vorbei. Benediktion
+ging nicht hinaus: `ActionUpdater.IsPlayerOccupied` lässt nichts drücken, solange die Warteschlange des Spiels eine andere
+Aktion hält (Upstream eb794a4e4, 21.04.2023: gegen das Überschreiben einer eingereihten Aktion), und `CanDoAnAction`
+und `DoAction` halten Fähigkeiten in der letzten halben Sekunde vor dem GCD zurück. Das Mitglied handelte um 10,076
+(Ende des Schutzes nach dem Wiederaufstehen) und starb an „Augen auf“ (10,344; 102.055 Schaden gegen 37.827 LP). Zweiter
+Fall, Eald'narche, 15:41: Regena eingereiht um 11,933, Benediktion gemeldet um 11,958 auf ein Mitglied bei 11 %, gedrückt
+erst um 13,101, nach Regena (12,432); das Mitglied überlebte. Von 14 Zeilen „Benediktion refused by the game“ an jenem
+Tag folgte sie bei 13 binnen 0,3 s; die übrige (15:32:51) fiel in einen GCD, dessen Anfrage schon beim Server lag
+(„request without an answer“) – das Spiel nahm dort nichts an, keine Sperre von RSR.
+
+*Der Wiederbelebte gilt als ungeschützt.* Temporäre Unverwundbarkeit (Status 418) endet mit seiner ersten Aktion
+(Wirktext; sein Hinweis vom 10.12.2026; in seinen Mitschnitten handelten 129 von 208 Wiederbelebten vor ihrem Ende,
+Konzept 11, „Nach der eigenen Wiederbelebung“). Sie steht deshalb nicht unter den Zuständen, die eine Heilung
+entbehrlich machen (`StatusHelper.NoNeedHealingStatus`), und ein Wiederbelebter unter der Linie steht in Klasse 1 –
+so am Fall oben: Er griff um 10,076 an und verlor den Schutz 0,27 s vor dem Treffer. Das Mittel wählt die Regel „Der
+letzte Ausweg“ (oben): Die Vollheilung zählt für ihn nur Schaden nach dem Ende des Fensters; am Fall oben lag der
+Treffer darin, Benediktion ginge dort seit A1040 nicht mehr. Schild und Minderung des Dunkelritters auf das schwächste
+Mitglied nehmen ihn ebenso (Konzept 10, „Der Wiederbelebte“, A1044).
+
+*Wie oft:* In jeder Kette harter Zauber gibt RSR den GCD ab dem Vorlauf ins Spiel, das ihn bis zum freien GCD hält. Rückt
+ein Mitglied erst danach in Klasse 1 – also in den letzten rund 0,5 s vor dem GCD –, traf jede Notfallfähigkeit bisher
+auf diese Sperren. Bei Benediktion heißt das: einen ganzen GCD später, nach einem Zauber von 1,5 bis 2 s.
+
+*Plattform* (FFXIVClientStructs 72cb1757, 09.12.2026, Werkzeugquelle): `ActionManager.UseAction` reiht eine Aktion ein,
+wenn sie kurz vor ihrer Verfügbarkeit gedrückt wird; `UseActionLocation` „actually execute[s] the action right now, if
+possible. This skips queueing“ und prüft Sichtlinie und Zustände selbst. Die Felder der Warteschlange (`ActionQueued`,
+`QueuedActionId`) berührt sie nach dieser Beschreibung nicht; BossModReborn führt jede eigene Aktion so aus
+(`ActionManagerEx.ExecuteAction`, e1da3f58, 06.12.2026). Was `UseAction` mit einer eingereihten Aktion tut, wenn eine
+andere sofort gehen kann, ist unbelegt – deshalb nicht dieser Weg.
+
+*Optionen.* (0) Nichts ändern: Der Fall vom 09.12. bleibt tödlich. (a) Die gemeldete Notfallfähigkeit geht an den
+Sperren der letzten halben Sekunde und an der eingereihten Aktion vorbei und wird über `UseActionLocation` sofort
+ausgeführt; die Warteschlange bleibt, wie sie ist, und das Spiel führt den GCD nach der Ausführungssperre aus. (b) Die
+Warteschlange des Spiels leeren (Speicher schreiben) und dann wie bisher beim freien GCD drücken. (c) Über `UseAction`
+drücken und darauf setzen, dass das Spiel die eingereihte Aktion ersetzt. (d) Den GCD nicht mehr einreihen, solange ein
+Mitglied nahe Klasse 1 steht. (e) Rückbau: die Notfallregel ganz abschalten.
+
+*Abwägung im Kampf.* (a) Stärken: Die Heilung landet vor dem GCD, auch wenn er eingereiht ist; am Fall vom 09.12.
+gedrückt um 09,25, wirksam nach 0,53 s und 0 bis 0,3 s Latenz um 09,78 bis 10,08 – das Mitglied steht bei vollen
+180.133 LP, als der Treffer kommt, und behält 78.078. Der GCD rückt nur um die Sperre abzüglich der Restzeit nach hinten
+(Resega um etwa 0,27 s statt bisher um eine ganze Sperre beim Drücken am freien GCD); Drücken ohne eingereihten GCD wird
+damit ebenfalls früher und billiger. Schwächen: Jeder falsche Alarm der Klasse 1 kostet diese Verschiebung, wie bisher.
+Chancen: Eine Aktion, die der Spieler selbst eingereiht hat, bleibt stehen, weil die Warteschlange unberührt ist.
+Bedrohungen: Ändert ein Patch `UseActionLocation`, scheitert der Druck – dann geschieht, was bisher geschah. (b)
+Schwäche: wartet weiter auf den freien GCD, also bis zu 0,5 s später als (a), und schreibt Speicher des Spiels; kein
+Nutzen über (a). (c) Unbelegt, ob die Aktion ersetzt wird; ersetzt sie, ginge der GCD verloren, bis RSR ihn neu drückt.
+(d) Kostet in jeder Kette harter Zauber die Latenz des Einreihens, auch ohne Not, und hilft dem Mitglied, das erst nach
+dem Einreihen kippt, nicht. (e) verliert den Fall vom 01.11. *Bilanz:* (a) überwiegt; sein einziger Preis ist der, den
+die Regel schon trug, kleiner.
+
+*Was gilt (A1036).* Hat `Invoke` eine Fähigkeit als Notfallheilung vor dem GCD gemeldet (`CustomRotation.EmergencyHealAhead`,
+gesetzt nur in diesem Zweig), lassen `IsPlayerOccupied` eine andere eingereihte Aktion und `CanDoAnAction` und `DoAction`
+die letzte halbe Sekunde vor dem GCD für sie gelten nicht; `DoAction` führt sie mit `BaseAction.UseAheadOfQueue` über
+`UseActionLocation` aus. Alle übrigen Sperren bleiben: Ausführungssperre, Zauber, `NoCasting`, Pyretic, Klickabstand,
+Schutz nach dem Wiederaufstehen. Universell wie die Regel: jeder Job, dessen Heilpfade eine Fähigkeit für Klasse 1
+liefern, PvE und PvP. Jeder Druck schreibt eine Zeile „emergency heal ahead of the queue: <Aktion> executed|refused, GCD
+left <s>, game queue <vorher> -> <nachher>“; sie misst die eine unbelegte Annahme, dass die Warteschlange stehen bleibt,
+an jedem Fall. Bleibt sie nicht stehen, drückt RSR den GCD im nächsten Bild neu (er ist wieder die gemeldete Aktion);
+der Preis ist dann eine Anfrage, kein verlorener GCD. Scheitert der Druck, geschieht, was bisher geschah – die Regel
+kann nichts verschlechtern, deshalb keine Abschaltung nach einem Fehlschlag (`code.md`, „Entscheidung zur Laufzeit“:
+was nur Zeit kostet, darf bleiben).
+
+*Gegenthesen.* *Kein Defekt:* Das Mitglied wäre auch mit Benediktion gestorben – widerlegt: 180.133 LP gegen 102.055
+Schaden, und Benediktion wäre vor 10,076 wirksam gewesen (spätestens 10,08 bei 0,3 s Latenz; im ungünstigsten Fall
+handelt das Mitglied gleichzeitig, der Treffer kommt erst 0,27 s danach). Seit A1040 gibt die Regel „Der letzte
+Ausweg“ Benediktion an diesem Fall nicht mehr frei (Treffer im Schutzfenster); die Warteschlange bleibt ein Defekt für
+jede Notfallfähigkeit, die sie freigibt, so für den Tank vom 01.11. Im zweiten Fall (15:41) traf das Mitglied nach dem Treffer
+um 11,407 (19.203 von 181.347 LP) bis 15:41:16 kein gegnerischer Schaden mehr; die laufenden Zauber Gaea-Strom (Landung
+12,80 und 14,85) trafen es nicht. Nötig war die Vollheilung dort nach dem Verlauf nicht; ob die Regel sie freigegeben
+hätte, hängt an der Rate nach dem Treffer und daran, ob Gaea-Strom gelistet ist und das Mitglied nach seiner Form
+erreicht – beides zeigt der Mitschnitt nicht. *Option falsch:* `UseActionLocation` könnte bei
+eingereihter Aktion ablehnen – dann bleibt es beim bisherigen Verhalten, und die Zeile zeigt „refused“; oder sie könnte
+die Warteschlange leeren – dann zeigt die Zeile „-> none“, und RSR reiht den GCD neu ein. Beides ist am ersten Fall
+sichtbar und kostet höchstens eine Anfrage. *Ausgeliefert, und nichts ändert sich – warum?* Klasse 1 kommt erst, wenn
+der GCD schon wirkt (Zauber läuft): Dann hält das Spiel jede Fähigkeit, und den Zauber abzubrechen ist verworfen (unten).
+Oder die eigene Schwelle der Fähigkeit hält sie zurück (Benediktion unter 30 % ab Werk); das zeigt die Zeile „emergency
+heal ahead of …“ wie bisher.
 
 **Verworfen.**
 - *Die Sperre senken* (0,5 s auf weniger): verschiebt den Fundort, nicht die Zuständigkeit (Konzept 11, „Entstehung"),
@@ -564,7 +984,8 @@ GCD, und die Fähigkeit wartet bis nach ihm – wie heute.
   an jenem Abend waren die Lilien gerade ausgegeben (dreimal Afflatus solatii bis 17:27:13).
 - *Den laufenden Zauber abbrechen*, um die Fähigkeit einzuschieben: kostet die Wirkzeit, und der Zauber, der läuft, heilt
   in der Not meist das gefährdete Mitglied.
-- *Den Leser in `DoAction` öffnen:* hebelte die Sperre für jede Fähigkeit aus (Konzept 11, A388).
+- *Den Leser in `DoAction` öffnen:* hebelte die Sperre für jede Fähigkeit aus (Konzept 11, A388). Geöffnet wird sie nur für die eine
+  gemeldete Notfallfähigkeit (A1036).
 - *Nichts ändern:* Ein Heiler, der in der Not Cure II kettet, kommt nie an Benediktion – genau die Lage, für die sie da ist.
 
 **Gegenhypothesen.** *Kein Defekt:* Der Tank überlebte mit 43 LP, durch den dritten Cure II und eine Minderung, die er
@@ -631,7 +1052,8 @@ Beschwörer (Physick, mit „Healbot" oder bis Stufe 30), den Rotmagier (Vercure
 Weißmagier auch Lilien (Afflatus solatii). Die Abbruchregel schont sie: Eine Füllheilung wird nicht abgebrochen, wenn ihr
 Ziel während des Wirkens hochgeheilt wird (`CancelCastUpdater`, `HealingWhileDoingNothing`). Was denselben GCD sonst
 nimmt, läuft vorher und bleibt unberührt: die regulären Heilpfade mit Filter, die Wiederbelebung, HoT gegen DoT, die
-Pull-Pflege mit Regen auf den Tank (im allgemeinen GCD-Zweig). Eine Vorhersage von BossModReborn liest sie nicht.
+Pull-Pflege mit Regen auf den Tank (im allgemeinen GCD-Zweig). Eine Vorhersage von BossModReborn liest sie nicht. Ein
+Mitglied, das seinem HoT überlassen ist („Ohne Gefahr trägt der HoT“), heilt sie wie jedes unter ihrer Linie.
 
 **Der Defekt bis A477.** Sie schaltete den Bedarfsfilter (`AutoHealCheck`) nicht ein und heilte so Mitglieder über
 ihrer eigenen Linie. Am Prätorium (Stufe 50, sein Upload vom 01.11.2026, A476): Gaius wurde unanvisierbar, der Tank stand
@@ -834,8 +1256,11 @@ dem Pull (Pre-Regen im Countdown ist ein HoT und bleibt).
     keiner.
   - *Tragende Annahme:* Das Flag des Spiels deckt sich mit „kein Gegner greift an“. Belegt ist nur seine Bedeutung
     Ruhebonus, nicht sein Wert im Gold Saucer am 05.12.2026. Gilt es dort nicht, wirkt RSR dort wie im offenen Gebiet:
-    nur Regena. Messweg: die Spurzeile „… in a sanctuary no enemy attacks …“ nach einem Jobwechsel in der Stadt;
-    Vorhersage `out-of-combat-sanctuary-hold`.
+    nur Regena. Messweg: die Spurzeile „… in a sanctuary no enemy attacks …“ nach einem Jobwechsel in der Stadt, von Hand
+    gegen den Mitschnitt. Die Spur schreibt sie je Aktion und Ort einmal zwischen zwei Kämpfen; bis A1034 je Aktion, also
+    nach einer Sperre im offenen Gebiet nicht mehr in der Stadt. Eine maschinelle Vorhersage trägt das nicht: Die Spur
+    zeigt nicht, ob in der Stadt eine Heilung anstand (am 07.12.2026 in Limsa keine Sperre, die Vorhersage scheiterte nur
+    daran; entfernt in A1034).
   - *Ausgeliefert, und nichts ändert sich – warum?* Wenn eine Rotation an `BasicCheck` vorbei wirkt. Die Sperre sitzt
     dort zentral.
   - *Messweg:* Die Spur nennt dann „out-of-combat heal held: Refugium …“ und „… Göttlicher Segen …“ (Namen in der Sprache des Clients). Im Mitschnitt steht

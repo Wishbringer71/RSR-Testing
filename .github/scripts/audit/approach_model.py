@@ -4,7 +4,7 @@ A660, A724).
 
 Not a code scanner - a model calculator. The Ogre of board 1 stands untargetable while its wisps march from four
 corners to it and blow up there; with the familiar's Cover up the blast lands on the familiar, so the beastmaster
-uses Snarl before the first one arrives. The model replays four scenes of the owner's recording of 11.11.2026
+uses Snarl before the first one arrives. The model replays four scenes of a recording
 through the recognition as it was and as it is, and a constructed march for the timing:
   OLD  (A660) the goal is the targetable enemy with the most HP; an enemy runs to it once it has closed in by more
        than its own size; where one of its kind left the list without being seen dead, its kind arrives; the closing
@@ -20,7 +20,7 @@ through the recognition as it was and as it is, and a constructed march for the 
 The scenes are the enemies' paths (linear between the recorded positions), the moment each took a target of its
 enmity (Character.TargetId; OverlayPlugin's NPCTargetID) and a gaze target (Character.LookAt; PCTargetID), when it
 could be targeted, when it fell or left, and its actions with whether they reached the player's side - read from
-his ACT log of 11.11.2026 (OverlayPlugin 43afdd5, line 261), without any name:
+an ACT log (OverlayPlugin 43afdd5, line 261; A753), without any name:
   ogre     three small and one great wisp, a second wave 16 s later; one wisp arrives and blows up, the others fall
   mites    fight 4: three mites come 20 s in, look at the player at once and run at him; the fight ends 6 s later
            and they leave with full HP. Played twice, as two runs of one visit.

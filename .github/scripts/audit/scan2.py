@@ -269,7 +269,7 @@ def main():
         scan_source(path, src, R, ints)
 
     # Findings already settled, keyed by class, file and expression rather than line, with the
-    # reason (A286, P5). Churin rotations carry no findings by the owner's rule (CLAUDE.md).
+    # reason (A286, P5). Churin rotations carry no findings (CLAUDE.md, "Nutzungsprofil").
     known = [
         ('i_unguarded_division', 'FullControlWindow.cs', '/ AoeSegments.Length', 'divisor is a fixed non-empty array'),
         ('i_unguarded_division', 'StateControlWindow.cs', '/ Segments.Length', 'divisor is a fixed non-empty array'),

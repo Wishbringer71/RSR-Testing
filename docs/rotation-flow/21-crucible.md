@@ -277,7 +277,8 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
   - *Welche Kämpfe, gebaut (A587):* Kein Blatt sagt es; das Spiel meldet es mit dem Zauber (`IsCastInterruptible`). RSR
     merkt sich im Brett jede Gegnerart (BNpcName), die unterbrechbar zaubert, über alle Sitzungen
     (`InterruptibleCasterKinds.json`, wie die schlafresistenten Arten: Zählung, nur steigend; eine Zeile beim ersten Mal je
-    Kampf). BossModReborn (27be42256, 05.11.2026, Werkzeugquelle) führt in seinen Crucible-Modulen: Verknöchern des
+    Kampf). Über Spielversionen ohne Widerlegung (Konzept 13, „Stufe 7"): Ob eine Art in einem Kampf
+    unterbrechbar zaubert, ist nicht sicher, und ein Fehlurteil ließe den Unterbrecher fehlen. BossModReborn (27be42256, 05.11.2026, Werkzeugquelle) führt in seinen Crucible-Modulen: Verknöchern des
     Knochen-Ritters und Blutschwert der Seelenlose („Heals caster on hit") auf Brett 1, Dreadwash (Ymir) auf Brett 3,
     Confound (Administrator: „you will get confused for 12 seconds and most likely die") auf Brett 4, Raise der Lamia und
     die Zauber der Schleime (Gigantis) auf Brett 5. RSR übernimmt die Liste nicht, es lernt sie im ersten Lauf.
@@ -1010,6 +1011,10 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
     wie für das Senken einer Schicht, Konzept 13, Regel 5). Zählen sie weniger, gilt der Höchstwert über alle Läufe wie
     bisher. Der Schaden je Potenz liest die Summen der nächsten gemessenen Stufe auf oder unter dem Rang des Begleiters,
     sonst die über alle Ränge. Ist die Stufe nicht lesbar, gilt der Höchstwert über alle Läufe.
+  - *Über Spielversionen* (Konzept 13, „Stufe 7“, A1050): Die Werte je Stufe (außer dem Schaden je Potenz, einer Summe)
+    folgen der Revision der gelernten Tabellen: Nach einem Patch gilt der alte Wert, bis die Läufe der neuen Version auf
+    derselben Stufe ihn bestätigen oder widerlegen; ein schwererer Lauf hebt sofort. Der Höchstwert über alle Läufe bleibt
+    nur steigend, weil er der Rückfall für einen Kader ohne gemessene Stufe ist.
   - *Warum:* Stärke kommt im Crucible aus dem Rang. `XBMPetParamGrow` führt die Werte je Begleiter und Rang (Zeile 2:
     Stärke 50 auf Rang 1, 130 auf Rang 5; xivapi/ffxiv-datamining 52a72b3), und das Spiel gleicht nur nach unten an:
     Wer über dem Synchronrang steht, kämpft mit dessen Werten, wer darunter steht, mit seinen eigenen. Stärkere Begleiter
@@ -1104,6 +1109,10 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
       gewollt, denn der Rest gilt nur, wenn der Weg nach den gemessenen Lasten getragen ist). Reichen die Marken mit dem Ertrag
       nicht bis 2.000 oder ist der Ertrag ungemessen und die Marken jetzt unter 2.000, steht der Bonus nicht auf dem Spiel,
       und der Laden kauft wie bisher. Gemessen wird in jeder Sitzung neu.
+      *Spur (A1031):* Die Zeile „crucible score: …Talerregen…“ steht im ersten Laden jedes Laufs und danach bei jeder Änderung;
+      bei ungetragenem Weg und auf einem Brett ohne den Bonus nennt sie den Grund. Bis A1030 schrieb sie nur bei geändertem
+      Wert über alle Läufe hinweg und bei ungetragenem Weg gar nicht; am 07.12.2026 stand an keinem Laden eine, und ob die
+      Regel lief, war nicht prüfbar.
     - *Optionen:* (0) Nullvariante: nichts ändern – Grimoires bleiben liegen, Talerregen fällt bei jedem Kauf. (1) Laden kauft
       keine Schutzgegenstände mehr – verwirft ihren Nutzen in Kämpfen, in denen dich Gegner angreifen (Entscheidung
       kappen). (2) Schutz bei jedem Treffer auf dich, sobald kein Bonus steht – verbraucht ihn im ersten leichten Kampf und
@@ -3450,7 +3459,7 @@ on a pack once a fight, all of them in the final fight (Crucible only)".
   *Anforderungen (seine Worte vom 14. und 15.11.2026 → prüfbares Kriterium → Stelle → Messweg):*
   | # | Seine Angabe | Kriterium | Stelle | Messweg |
   |---|---|---|---|---|
-  | Z1 | „einen von drei buttons auswählen, und begleiterauswahl basiert darauf" (Vorschlag) | drei Ziele im Kaderfenster | `CrucibleTeamWindow`, `CrucibleGoal` | Spur „crucible team: goal …" |
+  | Z1 | „einen von drei buttons auswählen, und begleiterauswahl basiert darauf" (Vorschlag) | drei Ziele im Kaderfenster | `CrucibleTeamWindow`, `CrucibleGoal` | Spur „crucible team: goal …": das gespielte Ziel; ist das gewählte hier nicht angeboten, nennt die Zeile es am Ende (A1031; bis dahin nannte sie das gewählte, am 07.12.2026 „Level“ bei gespieltem Safe win) |
   | Z2 | „beim leveln werden alle plätze mit begleitern unter dem levelcap aufgefüllt" | unter Level jeder Platz an einen Begleiter mit echtem Rang bis zum Cap (A822), solange es sie gibt | `LevelTeam` | Spur: Rang und „levels" je Begleiter |
   | Z3 | „wenn nicht genug … unter levelcap …, wird geprüft, ob das erfolgreiche bestehen des brettes gefährdet ist, dann mit den niedrigsten begleitern über cap auffüllen, bis keine gefährdung mehr" | fehlen Begleiter unter dem Cap, füllen die rangniedrigsten am oder über dem Cap nur, solange der Kader gefährdet ist | `LevelTeam`, `TeamEndangered` | Fensterhinweis „… at or above it against danger" |
   | Z4 | „die niedrigsten begleiter vorrang, ausser wichtige gründe … nur, wenn sonst das erfolgreiche bewältigen des brettes in frage gestellt ist"; „also die summe aller niedrigen begleiter" | einziger Grund gegen einen niedrigen ist die Gefährdung, gemessen am ganzen Kader | `TeamEndangered` | wie Z3 |
@@ -3559,8 +3568,9 @@ on a pack once a fight, all of them in the final fight (Crucible only)".
   *Vorhersage:* „level-core-low" (A805) und „level-below-cap" (A806) galten Brett 2, und die Zeile „crucible team: goal
   Level - requested …" nennt das Brett nicht. Auf Brett 3 schlugen beide an, obwohl die Wahl stimmte; beide sind
   entfernt (A1024). Die Wahl der niedrigsten unter der Grenze beurteilt die Auswertung eines Uploads von Hand, am
-  06.12.2026 auf Brett 3 bestätigt: angefordert Rang 14 und 15, liegen blieben die auf Rang 16. „board-familiar-loss" (A807): Nach der Abrechnung eines Bretts steht „crucible board N: the familiars
-  lost …"; „team-rank-step-runs" (A803) wird damit erstmals beurteilbar: „crucible team rank …" auf jedem Brett.
+  06.12.2026 auf Brett 3 bestätigt: angefordert Rang 14 und 15, liegen blieben die auf Rang 16. „board-familiar-loss" (A807, neu gefasst A1036): Die Zeile
+  „crucible board N: the familiars lost …" steht nur, wenn der Lauf einen neuen Höchstwert speichert; die Vorhersage prüft
+  deshalb ihre Form, nicht ihr Erscheinen nach jeder Abrechnung; „team-rank-step-runs" (A803) wird damit erstmals beurteilbar: „crucible team rank …" auf jedem Brett.
 - *Angebotene Ziele (A821):* Das Kaderfenster bietet nur Ziele an, die auf diesem Brett tragen.
   - *Seine Vorgaben (15.11.2026):* „wenn im brett alle begleiter über der maximalstufe des brettes sind, dann leveln nicht
     mehr anbieten" und „umgekehrt, wenn im brett kein begleiter auf maximalstufe ist, dann bonus nur anzeigen, wenn

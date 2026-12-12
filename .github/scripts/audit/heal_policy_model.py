@@ -1,21 +1,21 @@
 #!/usr/bin/env python3
 """When a healer heals: fixed thresholds, or what the fight shows (concept 18, "Heilung"; concept 07; A470).
 
-Not a code scanner - a model calculator, in a closed loop. The owner's question of 31.10.2026: can the healing
+Not a code scanner - a model calculator, in a closed loop. The question: can the healing
 thresholds - when healing starts, how far apart the members may be for an area heal, when an ability and when a spell
 heals - give way to what RSR measures in the fight, so that little is overhealed, nobody comes into real danger, and
 everybody stays at or just under full health, where natural regeneration also works.
 
-Measured in his logs, not assumed (ACT, 25. and 26.10.2026, White Mage, 8- and 24-player content):
+Measured in ACT logs, not assumed (White Mage, 8- and 24-player content; A470):
   natural regeneration in combat  1.0 % of a member's maximum HP per 3-s tick (line 39, pairs 3 s apart with nothing
                                   else on the member between; median of 166, 29, 611 and 72 pairs; 10 % out of combat)
-  overheal of his heals           Afflatus Solace and Tetragrammaton about 8 %, Cure II 18 %, Medica III 0-35 %,
+  overheal of the heals           Afflatus Solace and Tetragrammaton about 8 %, Cure II 18 %, Medica III 0-35 %,
                                   Medica II 48 %; Afflatus Rapture 62-67 % and Assize 84-97 % - Rapture spent at the
                                   lily cap, Assize a damage ability on its recast: both fall whatever the party needs
 
 ASSUMPTIONS, not from a source: one GCD of 2.5 s, a heal spell lands 1.8 s after it starts; amounts in units of a
-damage dealer's maximum HP - a spell heal 0.30 (Cure II; his heals of 800 potency, Afflatus Solace and Cure II, gave a
-median of 31 % of the target's maximum HP on 25.10.2026, 49 heals), an area spell 0.17 to everyone, an instant heal 0.28 every
+damage dealer's maximum HP - a spell heal 0.30 (Cure II; the measured heals of 800 potency, Afflatus Solace and Cure II, gave a
+median of 31 % of the target's maximum HP over 49 heals), an area spell 0.17 to everyone, an instant heal 0.28 every
 60 s and one of 0.18 on two charges of 30 s, an instant area heal 0.15 every 60 s, a lily every 20 s up to three,
 spent on an instant spell of 0.30 or 0.15 to everyone; a tank holds 1.55 of that, a healer 0.95; no critical heals;
 the amounts known from the first cast (in the plugin the smallest full heal is measured per area, from the first
@@ -41,7 +41,7 @@ second set, since other players' behaviour is never a carrying reason):
            it lands fully - a free heal by deficit and measured amount, the threshold not asked
   NEARFREE CAPALL for any ready instant, and lilies wherever they land fully - the free means topping up, spells by
            THRESH
-  NEAR     the owner's picture taken literally: a heal goes wherever it lands fully - the instant ones first, then the
+  NEAR     topping up taken literally: a heal goes wherever it lands fully - the instant ones first, then the
            spells -, on top of THRESH
   LEARN    THRESH, but the single start learned in the fight: the largest hit each member has taken so far plus the
            critical line of 15 %, the defaults until his first hit

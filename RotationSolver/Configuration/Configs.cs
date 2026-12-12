@@ -66,6 +66,10 @@ internal partial class Configs : IPluginConfiguration, IM3Settings
 
 	public bool SpacingDefaultUpdated { get; set; } = false;
 
+	public Dictionary<string, float> WindowOpacities { get; set; } = [];
+
+	public Dictionary<string, float> WindowBlurs { get; set; } = [];
+
 	bool IM3Settings.UiDescriptionTooltips => !UiInlineDescriptions;
 
 	public List<ActionEventInfo> Events { get; private set; } = [];
@@ -179,6 +183,12 @@ internal partial class Configs : IPluginConfiguration, IM3Settings
 		}
 	}
 
+	internal void NormalizeWindowAppearance()
+	{
+		WindowOpacities = UI.WindowAppearanceStore.NormalizeOpacities(WindowOpacities);
+		WindowBlurs = UI.WindowAppearanceStore.NormalizeBlurs(WindowBlurs);
+	}
+
 	internal void UpdateSpacingDefault()
 	{
 		if (SpacingDefaultUpdated)
@@ -208,7 +218,7 @@ internal partial class Configs : IPluginConfiguration, IM3Settings
 		if (oldConfigs.ForkVersion < 1)
 		{
 			// The interrupt and provoke delays still at upstream's old default of 0.5 to 1 s, unread from 2024 until A338,
-			// are cut to the fork's default of none (his rule, A500): the delay is optional, and one never set is none.
+			// are cut to the fork's default of none (A500): the delay is optional, and one never set is none.
 			var oldDefault = new Vector2(0.5f, 1f);
 			if (oldConfigs.InterruptDelay == oldDefault)
 			{

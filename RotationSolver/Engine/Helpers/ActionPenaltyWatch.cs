@@ -53,7 +53,7 @@ internal static class ActionPenaltyWatch
 				var refuted = 0;
 				foreach (var action in OtherConfiguration.ActionPenaltyCasts.Keys)
 				{
-					refuted += PenaltySightingRules.IsRefuted(OtherConfiguration.ActionPenaltySightings, action) ? 1 : 0;
+					refuted += SightingRules.IsRefuted(OtherConfiguration.ActionPenaltySightings, action) ? 1 : 0;
 				}
 
 				return refuted;
@@ -88,7 +88,7 @@ internal static class ActionPenaltyWatch
 					if (obj is not IBattleChara caster || !caster.HasNativeState() || !caster.IsCasting || !caster.IsEnemySideFigure()
 						|| !OtherConfiguration.ActionPenaltyCasts.TryGetValue(caster.CastActionId, out var status)
 						|| !OtherConfiguration.NoCastingStatus.Contains(status)
-						|| PenaltySightingRules.IsRefuted(OtherConfiguration.ActionPenaltySightings, caster.CastActionId))
+						|| SightingRules.IsRefuted(OtherConfiguration.ActionPenaltySightings, caster.CastActionId))
 					{
 						continue;
 					}
@@ -246,7 +246,7 @@ internal static class ActionPenaltyWatch
 				OtherConfiguration.ActionPenaltyCasts[action.RowId] = status;
 			}
 
-			lifted = PenaltySightingRules.SeenWith(OtherConfiguration.ActionPenaltySightings, action.RowId, learned, game);
+			lifted = SightingRules.SeenWith(OtherConfiguration.ActionPenaltySightings, action.RowId, learned, game);
 		}
 
 		_ = OtherConfiguration.SaveActionPenaltySightings();
@@ -286,10 +286,10 @@ internal static class ActionPenaltyWatch
 		}
 
 		bool refuted;
-		PenaltySighting? sighting;
+		Sighting? sighting;
 		lock (OtherConfiguration.ActionPenaltyGate)
 		{
-			refuted = PenaltySightingRules.SeenWithout(OtherConfiguration.ActionPenaltySightings, action.RowId, game);
+			refuted = SightingRules.SeenWithout(OtherConfiguration.ActionPenaltySightings, action.RowId, game);
 			sighting = OtherConfiguration.ActionPenaltySightings.GetValueOrDefault(action.RowId);
 		}
 

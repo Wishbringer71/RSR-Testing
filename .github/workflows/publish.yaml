@@ -122,7 +122,7 @@ jobs:
           # of the path - it was what silently truncated a pasted description mid-section, while
           # the API takes the body as a whole.
           #
-          # Owner's rule: a release describes what CHANGED, not the whole distance from upstream.
+          # A release describes what CHANGED, not the whole distance from upstream.
           # So this is the since-the-last-release file; fork-changes-in-play.md keeps the standing
           # picture and takes this text over once the release has shipped.
           body_path: docs/fork-changes-since-last-release.md

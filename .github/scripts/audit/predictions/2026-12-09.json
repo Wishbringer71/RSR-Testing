@@ -1,0 +1,58 @@
+[
+ {
+  "id": "crucible-team-names-played-goal",
+  "archive": "A1031",
+  "kind": "present",
+  "situation": "(Level|Score) is not offered",
+  "match": "crucible team: goal \\w+ - requested .+; chosen \\w+, not offered on this board"
+ },
+ {
+  "id": "deep-dungeon-sleep-landed",
+  "archive": "A1032",
+  "kind": "present",
+  "situation": "deep dungeon: sleep pressed on",
+  "match": "deep dungeon: sleep landed on"
+ },
+ {
+  "id": "combat-joined-at-load",
+  "archive": "A1033",
+  "kind": "present",
+  "situation": "combat joined at plugin load",
+  "match": "combat ended after at least [0-9]+ s"
+ },
+ {
+  "id": "gcd-table-after-load",
+  "archive": "A1033",
+  "kind": "present",
+  "situation": "GCD table follows once a rotation is loaded",
+  "match": "combat GCDs [0-9]+ s into the fight, once a rotation loaded; GCDs recast/cast"
+ },
+ {
+  "id": "save-retry-ends",
+  "archive": "A1034",
+  "kind": "present",
+  "situation": "save: .+ retry in 1 s",
+  "match": "save: .+ written on attempt [0-9]+ of [0-9]+"
+ },
+ {
+  "id": "tank-pick-up-line",
+  "archive": "A1035",
+  "kind": "each",
+  "situation": "tank ranged pick-up: ",
+  "match": "tank ranged pick-up: .+ on .+ - it attacks a member who is no tank, Provoke ready in [0-9]+ s$"
+ },
+ {
+  "id": "ready-check-ends",
+  "archive": "A1036",
+  "kind": "each",
+  "situation": "ready check open \\d+ s",
+  "match": "ready check open ([0-9]|[12][0-9]|3[01]) s"
+ },
+ {
+  "id": "pull-held-line-form",
+  "archive": "A1036",
+  "kind": "each",
+  "situation": "pull: held",
+  "match": "pull: held - ready check open \\d+ s, no countdown; .+ is not fighting"
+ }
+]

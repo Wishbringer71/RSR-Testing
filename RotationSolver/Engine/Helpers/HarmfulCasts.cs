@@ -22,13 +22,15 @@ internal enum HarmfulCast
 
 /// <summary>
 /// The enemy actions whose landing harmed beyond an area on the party: a detrimental status on a member, a beneficial status
-/// on an enemy, a heal of one (his note of 30.11.2026: "es gibt aber auch andere negative effekte, die man vermeiden
-/// möchte, falls das möglich ist"). The action sheet names no status an enemy action lays on its target, so the landing is
+/// on an enemy, a heal of one - harm beyond the hit that is worth avoiding where it can be. The action sheet names no status an enemy action lays on its target, so the landing is
 /// the only source; the effect handler reports it, and <see cref="SleepInterruptWatch.IsCastWorthStopping"/> reads it.
 /// </summary>
 /// <remarks>
-/// No lock in the sense of concept 13, and so no layer per game version: a mark only opens a try, and a sleep that does not
-/// stop the action locks it for the sleep as every other (<see cref="SleepInterruptWatch.IsUnstoppable"/>).
+/// Over game versions (concept 13, "Stufe 7", A1049): a mark the running version refutes - the action reached where what
+/// it was learned for would show at least twice without it, never with it, and more often than it was seen with it
+/// before - opens no try any more (<see cref="OtherConfiguration.HarmfulCastSightings"/>). Without that a stop that succeeds came back with every cast
+/// of an action a patch made harmless; a sleep that does not stop it is locked for the sleep as every other
+/// (<see cref="SleepInterruptWatch.IsUnstoppable"/>).
 /// </remarks>
 internal static class HarmfulCasts
 {
@@ -42,36 +44,62 @@ internal static class HarmfulCasts
 	{
 		lock (OtherConfiguration.HarmfulCastsGate)
 		{
-			return OtherConfiguration.HarmfulEnemyCasts.TryGetValue(actionId, out var marks) ? (HarmfulCast)marks : HarmfulCast.None;
+			return OtherConfiguration.HarmfulEnemyCasts.TryGetValue(actionId, out var marks)
+				&& !SightingRules.IsRefuted(OtherConfiguration.HarmfulCastSightings, actionId)
+				? (HarmfulCast)marks
+				: HarmfulCast.None;
 		}
 	}
 
 	/// <summary>
 	/// A landing of <paramref name="action"/> by <paramref name="sourceName"/> did <paramref name="marks"/>: stored, saved and
-	/// written to the trace when it adds a mark, else nothing. Called by the effect handler, on the game thread.
+	/// written to the trace when it adds a mark. Every landing with a mark is a sighting with it, and a landing of a learned
+	/// action that reached where each learned mark would show (<paramref name="reached"/>) and did nothing of it a sighting
+	/// without (concept 13, "Stufe 7", A1049). Called by the effect handler, on the game thread.
 	/// </summary>
 	/// <param name="action">The enemy's action.</param>
 	/// <param name="sourceName">Its caster, for the trace.</param>
 	/// <param name="marks">What the landing did.</param>
 	/// <param name="status">The status that showed it; 0 for a heal.</param>
-	internal static void Learn(Lumina.Excel.Sheets.Action action, string sourceName, HarmfulCast marks, uint status)
+	/// <param name="reached">The marks this landing could have shown: a harmful status where it hit the player, a member or one
+	/// of his objects with damage, aid to an enemy where it reached any target.</param>
+	internal static void Learn(Lumina.Excel.Sheets.Action action, string sourceName, HarmfulCast marks, uint status, HarmfulCast reached)
 	{
+		var game = OtherConfiguration.GameVersion;
+		var name = action.Name.ExtractText();
 		if (marks == HarmfulCast.None)
 		{
+			if (reached != HarmfulCast.None && game != null)
+			{
+				SeenWithout(action.RowId, name, sourceName, reached, game);
+			}
+
 			return;
 		}
 
 		HarmfulCast added;
+		bool lifted;
 		lock (OtherConfiguration.HarmfulCastsGate)
 		{
 			var before = OtherConfiguration.HarmfulEnemyCasts.GetValueOrDefault(action.RowId);
+			lifted = SightingRules.SeenWith(OtherConfiguration.HarmfulCastSightings, action.RowId, before != 0, game);
 			added = marks & ~(HarmfulCast)before & ~HarmfulCast.Shown;
-			if (added == HarmfulCast.None)
+			if (added != HarmfulCast.None)
 			{
-				return;
+				OtherConfiguration.HarmfulEnemyCasts[action.RowId] = before | (int)marks | (int)HarmfulCast.Shown;
 			}
+		}
 
-			OtherConfiguration.HarmfulEnemyCasts[action.RowId] = before | (int)marks | (int)HarmfulCast.Shown;
+		_ = OtherConfiguration.SaveHarmfulCastSightings();
+		if (lifted)
+		{
+			DefenseTrace.Line($"{(name.Length == 0 ? "unnamed" : name)} #{action.RowId} of {sourceName} harmed again - no longer refuted,"
+				+ " its casts are worth stopping");
+		}
+
+		if (added == HarmfulCast.None)
+		{
+			return;
 		}
 
 		_ = OtherConfiguration.SaveHarmfulEnemyCasts();
@@ -85,12 +113,35 @@ internal static class HarmfulCasts
 			_ => "lays a harmful status on a member and strengthens or heals an enemy",
 		};
 		// A1008: a helper's action can carry no name (#44823 of Eald'narche); the line then still names it.
-		var name = action.Name.ExtractText();
 		// A1012: the line says what the stop does with the mark (IsKnownHarmful) - a harmful status counts only on a single
 		// target; an area cast is stopped as any area attack, where it reaches the party.
 		var stops = added.HasFlag(HarmfulCast.AidsEnemy) || SleepInterruptWatch.IsOnOneTarget(action.RowId)
 			? " - its casts are worth stopping from now on"
 			: " - an area cast: stopped only where it reaches the party, as any area attack";
 		DefenseTrace.Line($"learned: {(name.Length == 0 ? "unnamed" : name)} #{action.RowId} of {sourceName} {what} ({shown})" + stops);
+	}
+
+	// A landing of a learned action that did nothing it was learned for (concept 13, "Stufe 7", A1049): a sighting without only
+	// where it reached the place of every learned mark - a landing on enemies alone says nothing about a status on members.
+	private static void SeenWithout(uint actionId, string name, string sourceName, HarmfulCast reached, string game)
+	{
+		bool refuted;
+		lock (OtherConfiguration.HarmfulCastsGate)
+		{
+			if (!OtherConfiguration.HarmfulEnemyCasts.TryGetValue(actionId, out var learned)
+				|| ((HarmfulCast)learned & (HarmfulCast.HarmsMember | HarmfulCast.AidsEnemy) & ~reached) != HarmfulCast.None)
+			{
+				return;
+			}
+
+			refuted = SightingRules.SeenWithout(OtherConfiguration.HarmfulCastSightings, actionId, game);
+		}
+
+		_ = OtherConfiguration.SaveHarmfulCastSightings();
+		if (refuted)
+		{
+			DefenseTrace.Line($"{(name.Length == 0 ? "unnamed" : name)} #{actionId} of {sourceName} landed in game {game} without"
+				+ " harm more often than it harmed before - refuted, its casts are no longer worth stopping");
+		}
 	}
 }

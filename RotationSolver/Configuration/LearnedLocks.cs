@@ -346,53 +346,56 @@ internal static class SleepLockRules
 }
 
 /// <summary>
-/// What the landings of one enemy action laying a status that damages every action showed (concept 13, "Stufe 4", 4c),
-/// kept beside <see cref="OtherConfiguration.ActionPenaltyCasts"/>, which only rises.
+/// What the landings of one learned enemy action showed about the property it was learned for, kept beside a learned list
+/// that only rises (concept 13, "Stufe 4", 4c, and "Stufe 7"): a status that damages every action
+/// (<see cref="OtherConfiguration.ActionPenaltyCasts"/>), or harm worth stopping the cast
+/// (<see cref="OtherConfiguration.HarmfulEnemyCasts"/>).
 /// </summary>
-internal sealed class PenaltySighting
+internal sealed class Sighting
 {
 	/// <summary>The game version the counts below are of.</summary>
 	public string Game { get; set; } = string.Empty;
 
-	/// <summary>Landings in that version that laid such a status on a party member.</summary>
+	/// <summary>Landings in that version that showed the property.</summary>
 	public int With { get; set; }
 
-	/// <summary>Landings in that version that hit the cast's target, a party member, and laid it on nobody.</summary>
+	/// <summary>Landings in that version that reached where the property would show, and did not show it.</summary>
 	public int Without { get; set; }
 
-	/// <summary>Landings with the status in earlier versions; one for an action learned before stage 4, uncounted then.</summary>
+	/// <summary>Landings with the property in earlier versions; one for an action learned before it was counted.</summary>
 	public int Before { get; set; }
 
-	/// <summary>The running version refuted it: the action no longer holds spells until it lays the status again.</summary>
+	/// <summary>The running version refuted it: the list no longer acts on the action until it shows the property again.</summary>
 	public bool Refuted { get; set; }
 }
 
 /// <summary>
-/// When a learned action laying a status that damages every action is refuted (concept 13, rule 6, "Pyretisch-Wirken"):
-/// only after the running version saw it land on its target without the status at least twice, more often than it was
-/// seen with the status before, and never with it. Pure, as <see cref="SleepLockRules"/>.
+/// When a learned enemy action is refuted (concept 13, rule 6, "Pyretisch-Wirken", and "Stufe 7"): only after the running
+/// version saw it land without its property at least twice, more often than it was seen with the property before, and
+/// never with it. What counts as a landing without the property is the caller's: it must have reached where the property
+/// would show. Pure, as <see cref="SleepLockRules"/>.
 /// </summary>
-internal static class PenaltySightingRules
+internal static class SightingRules
 {
 	/// <summary>
-	/// The fewest landings without the status that refute an action: one may be a case the effect does not show; two is the
-	/// least that repeats (rule 6, "mindestens zweimal").
+	/// The fewest landings without the property that refute an action: one may be a case the effect does not show; two is
+	/// the least that repeats (rule 6, "mindestens zweimal").
 	/// </summary>
 	internal const int RefuteLandings = 2;
 
-	/// <summary>Whether a refuted action no longer holds spells.</summary>
-	internal static bool IsRefuted(Dictionary<uint, PenaltySighting> sightings, uint action)
+	/// <summary>Whether the running version refuted the action.</summary>
+	internal static bool IsRefuted(Dictionary<uint, Sighting> sightings, uint action)
 	{
 		return sightings.TryGetValue(action, out var sighting) && sighting.Refuted;
 	}
 
-	/// <summary>A landing of <paramref name="action"/> laid the status on a party member.</summary>
+	/// <summary>A landing of <paramref name="action"/> showed the property.</summary>
 	/// <param name="sightings">The sightings.</param>
 	/// <param name="action">The action.</param>
 	/// <param name="learned">The action was learned before this landing.</param>
 	/// <param name="game">The running game version, null when unreadable.</param>
 	/// <returns>True when this lifted a refutation.</returns>
-	internal static bool SeenWith(Dictionary<uint, PenaltySighting> sightings, uint action, bool learned, string? game)
+	internal static bool SeenWith(Dictionary<uint, Sighting> sightings, uint action, bool learned, string? game)
 	{
 		var lifted = IsRefuted(sightings, action);
 		if (game == null)
@@ -411,12 +414,12 @@ internal static class PenaltySightingRules
 		return lifted;
 	}
 
-	/// <summary>A landing of a learned <paramref name="action"/> hit its target, a party member, and laid the status on nobody.</summary>
+	/// <summary>A landing of a learned <paramref name="action"/> reached where the property would show, and did not show it.</summary>
 	/// <param name="sightings">The sightings.</param>
 	/// <param name="action">The action.</param>
 	/// <param name="game">The running game version, null when unreadable: then nothing is counted.</param>
 	/// <returns>True when this refuted it.</returns>
-	internal static bool SeenWithout(Dictionary<uint, PenaltySighting> sightings, uint action, string? game)
+	internal static bool SeenWithout(Dictionary<uint, Sighting> sightings, uint action, string? game)
 	{
 		if (game == null || IsRefuted(sightings, action))
 		{
@@ -435,11 +438,11 @@ internal static class PenaltySightingRules
 	}
 
 	// The sighting of the running version: the counts of an earlier one move to Before.
-	private static PenaltySighting Running(Dictionary<uint, PenaltySighting> sightings, uint action, bool learned, string game)
+	private static Sighting Running(Dictionary<uint, Sighting> sightings, uint action, bool learned, string game)
 	{
 		if (!sightings.TryGetValue(action, out var sighting))
 		{
-			sighting = new PenaltySighting { Game = game, Before = learned ? 1 : 0 };
+			sighting = new Sighting { Game = game, Before = learned ? 1 : 0 };
 			sightings[action] = sighting;
 		}
 		else if (sighting.Game != game)
@@ -454,9 +457,9 @@ internal static class PenaltySightingRules
 	}
 
 	/// <summary>The sightings as read, with what a broken or hand-edited file can leave null dropped or emptied.</summary>
-	internal static Dictionary<uint, PenaltySighting> Whole(Dictionary<uint, PenaltySighting>? sightings)
+	internal static Dictionary<uint, Sighting> Whole(Dictionary<uint, Sighting>? sightings)
 	{
-		var clean = new Dictionary<uint, PenaltySighting>();
+		var clean = new Dictionary<uint, Sighting>();
 		foreach (var (id, sighting) in sightings ?? [])
 		{
 			if (sighting != null)
@@ -470,12 +473,12 @@ internal static class PenaltySightingRules
 	}
 
 	/// <summary>A deep copy, for a save off the game thread.</summary>
-	internal static Dictionary<uint, PenaltySighting> Copy(Dictionary<uint, PenaltySighting> sightings)
+	internal static Dictionary<uint, Sighting> Copy(Dictionary<uint, Sighting> sightings)
 	{
-		var copy = new Dictionary<uint, PenaltySighting>(sightings.Count);
+		var copy = new Dictionary<uint, Sighting>(sightings.Count);
 		foreach (var (id, s) in sightings)
 		{
-			copy[id] = new PenaltySighting { Game = s.Game, With = s.With, Without = s.Without, Before = s.Before, Refuted = s.Refuted };
+			copy[id] = new Sighting { Game = s.Game, With = s.With, Without = s.Without, Before = s.Before, Refuted = s.Refuted };
 		}
 
 		return copy;

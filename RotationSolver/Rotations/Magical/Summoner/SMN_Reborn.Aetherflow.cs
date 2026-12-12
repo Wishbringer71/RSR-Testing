@@ -45,7 +45,7 @@ public sealed partial class SMN_Reborn
 	}
 
 	/// <summary>
-	/// Concept 12 (A974, his report of 26.11.2026: Searing Light off the burst phase): a lone Summoner in a fight without the
+	/// Concept 12 (A974, Searing Light off the burst phase): a lone Summoner in a fight without the
 	/// group's raid buffs fires the buff that came loose from Solar in the next burst phase - any big summon, or the slot just
 	/// before one - not on cooldown beside them (Pilgrim's Traverse: 17 to 32 s ahead of Solar). Solar keeps the first claim:
 	/// the burst summon still waits up to a GCD for the buff.

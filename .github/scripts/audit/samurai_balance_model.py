@@ -8,7 +8,7 @@ Meikyo stack -, and its "15 second rule" presses Meikyo when Higanbana runs out 
 SAM_Reborn did the opposite until A962 (policy 'hold'): it kept Meikyo back while Higanbana ran out within its refresh
 window and cast Higanbana only without Meikyo stacks. Since A962 it takes The Balance's use (policy 'rsr', the same as
 'balance'). The question stays: what does the former rule cost in Higanbana time on the target, Meikyo charges or Sen -
-damage of the Samurai's own, not only the alignment with other players' buffs, which the owner's rule does not count?
+damage of the Samurai's own, not only the alignment with other players' buffs, which count only as an assumption about other players?
 
 The GCD choice of SAM_Reborn is mirrored by hand from RotationSolver/Rotations/Melee/Samurai/SAM_Reborn.cs (GeneralGCD
 and the Meikyo Shisui branch of AttackAbility, as of A962); a change there needs the same change here (TODO,

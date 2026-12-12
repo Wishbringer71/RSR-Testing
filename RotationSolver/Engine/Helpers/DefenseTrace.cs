@@ -10,15 +10,14 @@ namespace RotationSolver.Engine.Helpers;
 /// plugin's config folder.
 /// </summary>
 /// <remarks>
-/// The owner's report of 29.09.2026: Radiant Aegis is still spent on tankbusters aimed at the tank
-/// while he stands far away. Five sources can open a player's defence - an area marker, a listed area
+/// Radiant Aegis was spent on tankbusters aimed at the tank while the player stood far away. Five sources can open a player's defence - an area marker, a listed area
 /// cast, a large interruptible one, a BossModReborn raidwide or tankbuster, a tankbuster aimed at him -
-/// and which of them fired in his fights cannot be read from the code. Each line names the action the
+/// and which of them fired in a fight cannot be read from the code. Each line names the action the
 /// chain chose and every source standing at that moment; each enemy hit on the player is listed
 /// beside it, so the file shows whether the hit the defence was spent on arrived.
 ///
-/// The file is kept across loads and builds: the owner rebuilds the branch before playing and may
-/// reload several times before uploading, and replacing the file at each load lost every session but
+/// The file is kept across loads and builds: a branch rebuilt before playing may be reloaded several
+/// times before the file is read, and replacing the file at each load lost every session but
 /// the last. Each session opens with its date, time and the commit the plugin was built from, so the
 /// sections can be told apart and matched to their code. Deleting the file starts it over. Written
 /// through one open writer under a lock: the dispatch writes from the framework thread, the effect
@@ -31,8 +30,7 @@ internal static class DefenseTrace
 
 	// UTF-8 that writes a character it cannot encode as U+FFFD instead of throwing. StreamWriter's default throws, and the
 	// characters it could not encode stay in its buffer, so every later line and the close throw as well: one failed
-	// write silenced the rest of a session - the owner's trace of 26.10.2026 held its header and nothing after it
-	// through two fights (A418).
+	// write silenced the rest of a session - a trace held its header and nothing after it through two fights (A418).
 	private static readonly UTF8Encoding Utf8 = new(encoderShouldEmitUTF8Identifier: false, throwOnInvalidBytes: false);
 	// This session's trace was started and not yet stopped: a missing writer then is a failure, not the end (A417).
 	private static bool _started;
@@ -280,8 +278,8 @@ internal static class DefenseTrace
 	/// <summary>Adds one line with the time of day in front.</summary>
 	/// <remarks>
 	/// A write that fails reopens the file, says in it what failed, and writes the line again. Before, a failure was only
-	/// a warning in the Dalamud log and the file stayed silent for the rest of the session - the owner's trace of
-	/// 26.10.2026 held its header and nothing else (A417, A418). A second failure gives the line up and leaves the file
+	/// a warning in the Dalamud log and the file stayed silent for the rest of the session - a trace held its header and
+	/// nothing else (A417, A418). A second failure gives the line up and leaves the file
 	/// closed until the next area; it never reaches the caller, which may be the effect handler or the update cycle.
 	/// </remarks>
 	public static void Line(string text)

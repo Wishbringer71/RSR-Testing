@@ -43,10 +43,9 @@ public static partial class ObjectHelper
 	/// Is anything actually threatening this character right now?
 	/// </summary>
 	/// <remarks>
-	/// The user's requirement, in his words: an emergency heal on a freshly raised player is right
-	/// "falls Gefahr bevorsteht, z.B. grosser heftiger AoE" - but "wenn der Spieler aber keine Aggro
-	/// hat, kein AoE ansteht, oder kein sonstiger Schaden ansteht, wuerde doch HoT oder kleinere
-	/// Heals bzw. beides reichen".
+	/// An emergency heal on a freshly raised player is right when danger is coming, a big heavy area
+	/// attack for one - but when the player has no aggro, no area attack is coming and no other
+	/// damage is due, a HoT or smaller heals or both are enough.
 	///
 	/// That is three questions, and the tree can answer all three:
 	/// <list type="bullet">
@@ -60,7 +59,7 @@ public static partial class ObjectHelper
 	/// most visible case: he holds a few percent, carries no aggro and takes no damage, so every
 	/// threshold in the tree reads him as the most urgent member in the party while nothing at all
 	/// is happening to him. The same is true of a damage dealer who has just run out of an area
-	/// effect. The user's requirement is about danger, not about raising, and so is this.
+	/// effect. The condition is danger, not raising.
 	///
 	/// The third arm is why this is worth the name: aggro and an announced cast are both predictions
 	/// that can miss - a boss mechanic that neither casts nor retargets shows up in neither - and
@@ -120,26 +119,56 @@ public static partial class ObjectHelper
 		return false;
 	}
 
-	internal static bool IsUnderThreat(this IBattleChara battleChara)
+	/// <summary>
+	/// How far the next damage no heal GCD can still answer would leave <paramref name="member"/> at or below the critical
+	/// class's line, as a share of his maximum HP (<see cref="DataCenter.LastResortDeficit"/>); zero when it leaves him
+	/// above it, the whole when nobody is named. Read for the last-resort heal <paramref name="heal"/> - Benediction,
+	/// Excogitation or Taurochole as a heal, the last charge of Essential Dignity - through
+	/// <c>CustomRotation.ChooseLastResort</c>. Concept 07, "Der letzte Ausweg" (A1040).
+	/// </summary>
+	/// <remarks>
+	/// The emergency heal only when danger is coming (A180), and only when other heals and HoTs do not keep the member
+	/// alive in the time left - it is not the first choice. A hold
+	/// that rests on measured hits is noted, and a hit that then leaves him near death counts as unmeasured in this area
+	/// (<see cref="LastResortHeal"/>).
+	/// </remarks>
+	internal static float LastResortShortfall(this IBattleChara member, IAction heal)
 	{
-		if (battleChara == null)
+		if (member == null)
 		{
-			return true;
+			return 1f;
 		}
 
-		if (DataCenter.TargetedPartyMembers.Contains(battleChara.GameObjectId))
+		if (!DataCenter.LastResortDeficit(member, LastResortHeal.RaiseWindowLeft(member), out var deficit))
 		{
-			return true;
+			var relied = DataCenter.LastResortRelied;
+			for (var i = 0; i < relied.Count; i++)
+			{
+				LastResortHeal.NoteHeld(member, relied[i].Action, relied[i].LandsIn, heal.ID);
+			}
+
+			return 0f;
 		}
 
-		if (DataCenter.IsHostileCastingAOE)
+		return deficit;
+	}
+
+	/// <summary>
+	/// Whether the cheaper heal the job has ready for <paramref name="member"/> lifts him above the critical class's line
+	/// against <paramref name="shortfall"/>: its <paramref name="cover"/>, a share of his maximum HP, must exceed what is
+	/// missing - restoring exactly to the line leaves him at it, which is near death by the rule's own measure. A cover that
+	/// failed in this area counts no more; a cover that holds the last resort back is noted and scored like a measured hit
+	/// (<see cref="LastResortHeal.NoteCovered"/>).
+	/// </summary>
+	internal static bool CoveredBy(this IBattleChara member, IAction heal, float shortfall, float cover)
+	{
+		if (member == null || shortfall <= 0f || cover <= shortfall || LastResortHeal.CoverFailed(heal.ID))
 		{
-			return true;
+			return false;
 		}
 
-		// A finite time to zero means the health is falling on balance - net of every mitigation,
-		// barrier and foreign heal. NaN means it is not, which is the answer this asks for.
-		return !float.IsNaN(battleChara.GetCorrectedTTK());
+		LastResortHeal.NoteCovered(member, heal.ID, cover, shortfall);
+		return true;
 	}
 
 	/// <summary>

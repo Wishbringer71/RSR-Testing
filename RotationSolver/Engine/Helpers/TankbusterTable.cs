@@ -4,7 +4,7 @@ namespace RotationSolver.Engine.Helpers;
 /// <summary>
 /// The learned tankbuster table (<see cref="OtherConfiguration.TankbusterPotential"/>): what a tankbuster
 /// does unmitigated - all hits of one cast on one tank together, and over how long (A454) -, measured on
-/// every tank it is seen to hit, and what it is expected to do to a given target now. The owner's request of 04.10.2026 (concept 13, "Die Tankbuster-Tabelle").
+/// every tank it is seen to hit, and what it is expected to do to a given target now (concept 13, "Die Tankbuster-Tabelle").
 /// </summary>
 /// <remarks>
 /// <para>Whether a tankbuster kills cannot be known ahead of the hit from any public source (A258);
@@ -129,7 +129,7 @@ internal static class TankbusterTable
 	/// plan takes each: listed or measured, or only by the fallback of <see cref="DataCenter.IsHostileCastingTank"/> - a
 	/// targetable enemy, not a helper, casting at its own target, a tank, uninterruptibly and for longer than a GCD. Neither
 	/// list nor marker names those, so their hits went unmeasured, and plan and invulnerability never took a lethal one: it
-	/// killed at every repeat (his first test case of 29.10.2026, A452). Stores the series that have ended. With every
+	/// killed at every repeat (A452). Stores the series that have ended. With every
 	/// target update, for every role - the table learns from every tank it sees hit; with RSR off and no auto-on, the
 	/// targets are not updated, nothing is followed, and a series is stored when the next hit comes in.
 	/// </summary>
@@ -387,8 +387,8 @@ internal static class TankbusterTable
 	/// marker name it (<paramref name="listedOrMarked"/>), when it lands from a cast the plan takes for one - listed,
 	/// measured, or cast at its own target, a tank, with <paramref name="reached"/> one target -, or when it continues an
 	/// open series on the target. What one cast's hits take on one tank is added up and stored when the series ends, under
-	/// the id the plan reads, the cast's, with the time from the first hit to the last (concept 13, "Ein Tankbuster ist der
-	/// Cast samt seiner Treffer", A454). <paramref name="appliedByHit"/>: the statuses this very hit put on the target - a
+	/// the id the plan reads, the cast's, with the time from the first hit to the last
+	/// (concept 13, "Ein Tankbuster ist der Cast samt seiner Treffer", A454). <paramref name="appliedByHit"/>: the statuses this very hit put on the target - a
 	/// vulnerability among them, or one an earlier hit of the series laid, came with the tankbuster and did not raise it,
 	/// so it does not count as one the target carried (whether the game has already applied it when the effect arrives is
 	/// not established).

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """TODO.md holds open work only. A finished point leaves the file, and its history stands in the archive and the
 concept (`.claude/rules/archiv-todo.md`). The order paragraph had grown into a chronicle of finished orders, one
-sentence per task - "Seine Aufträge vom 18.10.2026 sind erledigt" down to A415 - and an entry kept the dates of its
-measurements (owner's question, 28.10.2026: "warum sind in der todo bereits erledigte dinge aufgelistet?", A436).
+sentence per task - a list of finished orders down to A415 - and an entry kept the dates of its measurements, so the
+TODO listed work already done (A436).
 This fails on the wording that carries them: finished, built, solved, a history marker "seit A<n>". The preamble above
 the first section states the rule itself and is left alone.
 

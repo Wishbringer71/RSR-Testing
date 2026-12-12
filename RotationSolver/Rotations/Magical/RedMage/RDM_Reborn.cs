@@ -14,7 +14,7 @@ public sealed partial class RDM_Reborn : RedMageRotation
 	[RotationConfig(CombatType.PvE, Name = "Attempt to pool Black and White Mana for burst (Experimental)")]
 	public bool Pooling { get; set; } = false;
 
-	// The owner's rule (14.10.2026): a damage dealer heals when it is needed and the healers are dead or cannot
+	// A damage dealer heals when it is needed and the healers are dead or cannot
 	// keep up, and raises during the burst as the Summoner does - own damage is worth nothing when others die (A283).
 	[RotationConfig(CombatType.PvE, Name = "Prevent healing during burst combos",
 		Tooltip = "Holds Vercure while Manafication, Embolden or the melee combo and its finishers run - unless no "
@@ -28,7 +28,7 @@ public sealed partial class RDM_Reborn : RedMageRotation
 			+ "In a fight: on, a dead member waits until the burst is through; off, they are raised at once.")]
 	public bool PreventRaising { get; set; } = false;
 
-	// The owner's rule (03.11.2026): Swiftcast stays ready for the raise unless the player chooses otherwise (A503).
+	// Swiftcast stays ready for the raise unless the player chooses otherwise (A503): damage comes far more often than a raise.
 	[RotationConfig(CombatType.PvE, Name = "Use Swiftcast for damage",
 		Tooltip = "In a fight: on, Swiftcast also turns a hard-cast Jolt into an instant Verthunder or Veraero. "
 			+ "Off, it stays ready for Verraise while that is learned.\nOff costs a little damage; on makes "

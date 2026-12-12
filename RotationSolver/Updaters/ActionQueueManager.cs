@@ -256,7 +256,7 @@ namespace RotationSolver.Updaters
 			}
 
 			// A Limit Break the player presses is his: queued, RSR would never run it (upstream's block in the basic check)
-			// and would pick its own target, not the spot he chose (concept 03, "Limit Break allein", A629).
+			// and would pick its own target, not the spot the player chose (concept 03, "Limit Break allein", A629).
 			if (type is ActionCate.LimitBreak or ActionCate.LimitBreak_15)
 			{
 				return false;

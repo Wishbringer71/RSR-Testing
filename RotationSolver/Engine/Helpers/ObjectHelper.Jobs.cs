@@ -50,7 +50,7 @@ public static partial class ObjectHelper
 	/// </remarks>
 	/// <summary>
 	/// The living tank of the party who holds the aggro that weighs most (concept 01, SGE, "Kardia folgt der Aggro", A567;
-	/// his rule in concept 07: the tank holding the aggro has the heal priority): per tank the measured danger per second
+	/// concept 07: the tank holding the aggro has the heal priority): per tank the measured danger per second
 	/// of the enemies targeting him (<see cref="EnemyDanger.Rate"/>), before any is measured the sum of their maximum HP.
 	/// Null while no enemy targets a tank, and at a tie.
 	/// </summary>

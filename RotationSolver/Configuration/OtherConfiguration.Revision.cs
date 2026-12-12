@@ -45,11 +45,116 @@ internal partial class OtherConfiguration
 	internal static void MeasureAimedHit(uint actionId, TankbusterReading reading, bool clean)
 		=> AimedHitRevision.Measure(actionId, reading, clean);
 
+	/// <summary>What the revisions of the hit series, their gaps and the area series spans hold now, for the trace's head line.</summary>
+	internal static string SeriesRevisionState
+		=> $"hits {HitSeriesRevision.Summary()}; gaps {HitSeriesGapRevision.Summary()}; area spans {AreaSeriesSpanRevision.Summary()}";
+
+	/// <summary>
+	/// One reading of a series of hits on the player into its revisions (concept 13, "Stufe 6"): how many hits it counted,
+	/// and the longest gap between two of them in milliseconds. <paramref name="clean"/> for a whole series, at its end; a
+	/// rise in the middle of one goes in unclean - it raises the figure, and only whole series count for a refutation.
+	/// </summary>
+	internal static void MeasureHitSeries(uint actionId, int count, int gapMilliseconds, bool clean)
+	{
+		HitSeriesRevision.Measure(actionId, count, clean);
+		if (gapMilliseconds > 0)
+		{
+			HitSeriesGapRevision.Measure(actionId, gapMilliseconds, clean);
+		}
+	}
+
+	/// <summary>
+	/// One reading of how long a listed area series hit after its first landing, in seconds, into its revisions; clean for
+	/// a whole series, at its end, as <see cref="MeasureHitSeries"/>.
+	/// </summary>
+	internal static void MeasureAreaSeriesSpan(uint actionId, float span, bool clean) => AreaSeriesSpanRevision.Measure(actionId, span, clean);
+
+	/// <summary>
+	/// One hit of <paramref name="actionId"/> <paramref name="delay"/> seconds after the tankbuster marker of
+	/// <paramref name="key"/> into <see cref="TankbusterMarkerHits"/> (concept 09, A340; concept 13, "Stufe 6",
+	/// Markertreffer). Another action than stored replaces the entry. The same action confirms the stored delay unless it
+	/// comes later by more than the tolerance; the shorter delay stays. In another game version, three readings in a row
+	/// later than that and within the tolerance of each other refute it - the steady drop of stage 3, with the delay's
+	/// reciprocal as the figure -, and the shortest of them becomes the delay. Returns whether the entry changed;
+	/// <paramref name="refuted"/> is the trace line of a refutation.
+	/// </summary>
+	internal static bool MeasureMarkerHit(string key, uint actionId, float delay, out string? refuted)
+	{
+		refuted = null;
+		var game = GameVersion;
+		if (!TankbusterMarkerHits.TryGetValue(key, out var known) || known.ActionId != actionId)
+		{
+			TankbusterMarkerHits[key] = new TankbusterMarkerHit { ActionId = actionId, Delay = delay, Game = game };
+			return true;
+		}
+
+		if (delay <= known.Delay * Roll)
+		{
+			var changed = false;
+			if (delay < known.Delay)
+			{
+				known.Delay = delay;
+				changed = true;
+			}
+
+			if (game != null && known.Game != game)
+			{
+				known.Game = game;
+				changed = true;
+			}
+
+			if (known.LaterReadings > 0 || known.LaterGame != null)
+			{
+				known.LaterGame = null;
+				known.LaterReadings = 0;
+				known.LaterShortest = 0f;
+				known.LaterLongest = 0f;
+				changed = true;
+			}
+
+			return changed;
+		}
+
+		// Later beyond the tolerance: in the version that confirmed the delay it changes nothing - the shorter one stays.
+		if (game == null || game == known.Game)
+		{
+			return false;
+		}
+
+		if (known.LaterGame != game)
+		{
+			known.LaterGame = game;
+			known.LaterReadings = 1;
+			known.LaterShortest = delay;
+			known.LaterLongest = delay;
+		}
+		else
+		{
+			known.LaterReadings++;
+			known.LaterShortest = Math.Min(known.LaterShortest, delay);
+			known.LaterLongest = Math.Max(known.LaterLongest, delay);
+		}
+
+		if (known.LaterReadings >= SteadyReadings && known.LaterLongest <= known.LaterShortest * Roll)
+		{
+			refuted = $"tankbuster marker {key}: hit #{actionId} {known.Delay:F1} s after it, taken over from game"
+				+ $" {known.Game ?? "unknown"}, refuted by {known.LaterReadings} later reading(s) in game {game}; now {known.LaterShortest:F1} s";
+			known.Delay = known.LaterShortest;
+			known.Game = game;
+			known.LaterGame = null;
+			known.LaterReadings = 0;
+			known.LaterShortest = 0f;
+			known.LaterLongest = 0f;
+		}
+
+		return true;
+	}
+
 	/// <summary>
 	/// Whether the running game version has confirmed the area table's figure for <paramref name="actionId"/>: one clean
 	/// reading at least in the running layer. Asked by every reader that would leave protection out on the figure; an
 	/// entry taken over from an earlier version, or from the file before the revisions, counts there as unrated until it
-	/// lands again (concept 13, "Stufe 2", his decision A451).
+	/// lands again (concept 13, "Stufe 2", A451).
 	/// </summary>
 	internal static bool AreaShareConfirmed(uint actionId) => AreaRevision.Confirmed(actionId);
 
@@ -166,11 +271,13 @@ internal partial class OtherConfiguration
 	/// before - an older RSR finds everything in it, and it is the second store when the new file and its backup fail.
 	/// Every way in which this could lose a reading - a version change, the merge with the file, the old file taken over
 	/// again, the backup, an unreadable version - is played through in learned_store_model.py, and against this code in
-	/// revision_harness/run.sh, refutations included.
+	/// revision_harness/run.sh, refutations included. With <paramref name="revised"/>, only the keys it accepts have layers;
+	/// the others pass from the old file to the table as they are - the run counts beside the values in the Crucible's stores
+	/// by rank (concept 13, "Stufe 7", A1050), written by their own code.
 	/// </remarks>
 	private sealed class RevisedStore<TValue>(string name, int method, Func<TValue, TValue, TValue> higher,
 		Func<TValue, bool> valid, Func<TValue, float?> cleanFigure, Func<Dictionary<uint, TValue>> table, object? gate,
-		string noun)
+		string noun, Func<uint, bool>? revised = null)
 		where TValue : notnull
 	{
 		// The table's own lock where its readers take one, so the readers never see an entry half set.
@@ -231,6 +338,11 @@ internal partial class OtherConfiguration
 				var setAside = 0;
 				foreach (var (id, value) in old)
 				{
+					if (revised != null && !revised(id))
+					{
+						continue;
+					}
+
 					switch (TakeOver(entries, id, value))
 					{
 						case TakenOver.Value:
@@ -274,6 +386,17 @@ internal partial class OtherConfiguration
 					if (TryShow(entry, out var value))
 					{
 						shown[id] = value;
+					}
+				}
+
+				if (revised != null)
+				{
+					foreach (var (id, value) in old)
+					{
+						if (!revised(id))
+						{
+							shown[id] = value;
+						}
 					}
 				}
 

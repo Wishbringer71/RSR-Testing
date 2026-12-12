@@ -2,8 +2,8 @@
 """A text of the game's sheets that the code compares with an English phrase is read from the English sheet (A547).
 
 Dalamud's GetExcelSheet - and Service.GetSheet, which calls it without a language - returns the sheet in the client's
-language. The owner plays with the German client. A method that reads a status or action text from such a sheet and looks
-for an English phrase in it finds nothing for him, silently: HealReduction looked for "hp recovery" in the German status
+language, which can be German. A method that reads a status or action text from such a sheet and looks
+for an English phrase in it finds nothing there, silently: HealReduction looked for "hp recovery" in the German status
 texts, recognised no status, and the area heals counted every bearer of a lowered healing in full (concept 07, A544, A547).
 The rest of the code asks for ClientLanguage.English or goes through ActionTooltip, which does.
 

@@ -40,7 +40,7 @@ public partial struct ActionTargetInfo
 		}
 
 		// Cleave mode. Attacks only, as Off already is: the setting is about AoE attacks, and a heal or
-		// a party mitigation that wants several members in reach is not one (owner's reading, A147).
+		// a party mitigation that wants several members in reach is not one (A147).
 		// Without the IsFriendly test a healer on Cleave never cast Medica, Helios or Succor.
 		if (!action.Setting.IsFriendly && aoeCount > 1
 			&& (Service.Config.AoEType == AoEType.Cleave || (DataCenter.IsInM9S && Service.Config.M9SCleaveOnly)))

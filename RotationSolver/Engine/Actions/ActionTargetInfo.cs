@@ -668,9 +668,8 @@ public partial struct ActionTargetInfo(IBaseAction action)
 	/// The order in which this action spreads its damage over time, or null when it is not spreading one.
 	/// </summary>
 	/// <remarks>
-	/// The owner's rule (16.10.2026): "bei der dot-verteilung sollte immer geschaut werden, welcher gegner die
-	/// aktuell höchsten hp hat, so dass der maximale effekt beim schaden erzielt werden kann. danach immer der
-	/// reihe nach wie die dots auslaufen." First the candidate whose own damage over time runs out first - one
+	/// Damage over time goes first where the most HP is left, for the full effect, and after that in the order the
+	/// DoTs run out. First the candidate whose own damage over time runs out first - one
 	/// without it counts as run out, one just sent as never - and among equals the one with the most HP left,
 	/// so a fresh pack gets it highest HP first and a dotted one has it renewed in the order it falls off
 	/// (concept 03, "Wahl des DoT-Ziels", A295). The candidates are already those that need it

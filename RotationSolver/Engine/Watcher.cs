@@ -44,7 +44,9 @@ public static partial class Watcher
 			+ $" ({OtherConfiguration.ActionPenaltyStoreState})"
 			+ $" | area series with a learned span {OtherConfiguration.AreaSeriesSpan.Count} ({OtherConfiguration.AreaSeriesSpanState})"
 			+ $" | area table revisions: {OtherConfiguration.AreaRevisionState}"
-			+ $" | tankbuster table revisions: {OtherConfiguration.TankbusterRevisionState}");
+			+ $" | tankbuster table revisions: {OtherConfiguration.TankbusterRevisionState}"
+			+ $" | series revisions: {OtherConfiguration.SeriesRevisionState}"
+			+ $" | crucible revisions: {OtherConfiguration.CrucibleRevisionState}");
 
 		ActionEffect.ActionEffectEvent += ActionFromEnemy;
 		ActionEffect.ActionEffectEvent += ActionFromSelf;
@@ -223,7 +225,7 @@ public static partial class Watcher
 			// K1 of the Crucible (A549): the damage of the player's and his familiars' hits, for the weakness bonus.
 			RecordCrucibleHits(set, playerObject);
 
-			// A party member's Shirk on the player: his request to take the enemy he holds (TankSwapWatch).
+			// A party member's Shirk on the player: a request to take the enemy that member holds (TankSwapWatch).
 			if (set.Source is IBattleChara shirker && shirker.GameObjectId != playerObject.GameObjectId && shirker.IsParty()
 				&& set.Action is { RowId: (uint)ActionID.ShirkPvE })
 			{
@@ -500,7 +502,7 @@ public static partial class Watcher
 					// Members the action reached, for the intake: a damage entry with an amount or the flag below, or a
 					// hit turned away by invulnerability, evasion or resistance. A tank under Hallowed Ground or Superbolide
 					// carries no damage entry; counted by damage alone, a raidwide landing on him stayed off the list, and a
-					// tankbuster a patch made a raidwide kept drawing the tankbuster plan (his second test case, A452).
+					// tankbuster a patch made a raidwide kept drawing the tankbuster plan (A452).
 					var reachedMembers = 0;
 
 					// The members by id, because the measurement below needs each one's maximum HP and
@@ -696,8 +698,7 @@ public static partial class Watcher
 					{
 						// A landing that dealt nothing to members nobody shielded: zero here is not a hit something
 						// absorbed but an action without damage - Impakt (#36794, Eliminator) put a damage entry of
-						// zero on all four, and unrated it drew Temperance at every cast (owner's log of 25.10.2026,
-						// A366). Rated 0, it is a small cast; a later landing with damage raises it, as any rating.
+						// zero on all four, and unrated it drew Temperance at every cast (A366). Rated 0, it is a small cast; a later landing with damage raises it, as any rating.
 						var id = set.Action!.Value.RowId;
 						OtherConfiguration.MeasureAreaShare(id, 0f, IsCleanAreaReading(battle, false));
 						MarkMeasuredUnmitigated(id);

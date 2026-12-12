@@ -184,18 +184,18 @@ jobs:
         run: python3 .github/scripts/audit/check_learned_writes.py
 
       # Since stage 2 a figure taken over from an earlier game version saves nothing until the running version confirms
-      # it (concept 13, his decision A451). A saving reader that does not ask lets an outdated figure take the cover of
+      # it (concept 13, A451). A saving reader that does not ask lets an outdated figure take the cover of
       # the first cast after a patch; a reader in a new file is not yet sorted into saving or protecting.
       - name: Check the learned tables' saving readers ask for confirmation
         run: python3 .github/scripts/audit/check_learned_readers.py
 
       # A sheet text compared with an English phrase is read from the English sheet: without a language Dalamud returns the
-      # client's, and the owner's German client found no status lowering HP recovery (A547).
+      # client's, and a German client found no status lowering HP recovery (A547).
       - name: Check sheet texts compared with English phrases come from the English sheet
         run: python3 .github/scripts/audit/check_sheet_language.py
 
       # The list window shows every learned store with its state under the game version (concept 13, "Stufe 5"); a store
-      # added without a tab is one whose decisions the owner cannot see.
+      # added without a tab is one whose decisions the player cannot see.
       - name: Check every learned store has a tab in the list window
         run: python3 .github/scripts/audit/check_learned_display.py
 
@@ -213,12 +213,18 @@ jobs:
       - name: Check every fork setting explains its effect in the fight
         run: python3 .github/scripts/audit/check_setting_tooltips.py
 
-      # The owner's rule: no fixed values in the code, everything derived from the game, and an
+      # No fixed values in the code, everything derived from the game, and an
       # exception only after a loop that asked whether the game can supply the value after all.
       # Every number on a line the fork added has to be listed - as an exception with its loop in
       # AUDIT_LOG.md, or as a loop still open. A new number listed nowhere fails here.
       - name: Check no fixed value entered without a loop
         run: python3 .github/scripts/audit/check_fixed_values.py
+
+      # A comment says what the code does and why - mechanics, measured value, condition, price -, never who wanted,
+      # said or decided it (code.md, "Kommentare"; concept 24). Reads the comments of the C# code, of the scripts,
+      # hooks and workflows; the attributions no pattern knows are left to the writer.
+      - name: Check code comments carry no personal remarks
+        run: python3 .github/scripts/audit/check_code_comments.py
 
       # A member the fork adds to a class of upstream goes into a partial file of its own; the list of members that
       # stood in upstream's files before only shrinks (code.md, "Struktur und Kosten"; concept 24).
@@ -269,7 +275,7 @@ jobs:
       # The shipped area and tankbuster lists carry the casts cactbot announces (concept 13, A620). The file is generated
       # from a cactbot checkout; this holds its reading of the triggers and every id against the Action sheet (an enemy
       # action, no player action), skipping the sheet part when xivapi is unreachable.
-      # Action ids for searches in his recordings come from the action matrix, never from memory (A940, A949).
+      # Action ids for searches in ACT recordings come from the action matrix, never from memory (A940, A949).
       - name: Check the action id lookup
         run: python3 .github/scripts/audit/action_ids.py --self-test
       - name: Check the cast lists taken from cactbot
@@ -290,7 +296,7 @@ jobs:
         run: python3 .github/scripts/audit/gaze_actions.py --self-test
       - name: Check the gaze actions against the Action sheet
         run: python3 .github/scripts/audit/gaze_actions.py --check
-      # Predictions for the owner's next upload, judged by rule against DefenseTrace.log (archiv-todo.md, A792); this
+      # Predictions for the next uploaded trace, judged by rule against DefenseTrace.log (archiv-todo.md, A792); this
       # holds the judging and every prediction's form.
       - name: Check the prediction judge and the predictions
         run: python3 .github/scripts/audit/evaluate_predictions.py --self-test
@@ -422,7 +428,7 @@ jobs:
       - name: Check TODO.md holds open work only
         run: python3 .github/scripts/audit/check_todo_open.py
 
-      # The measuring tool for heals over time reads his ACT logs, which are not in the repository; only its reading
+      # The measuring tool for heals over time reads ACT logs, which are not in the repository; only its reading
       # is tried here, against constructed log lines (A430).
       - name: Check the heal-over-time measuring tool against constructed log lines
         run: python3 .github/scripts/audit/act_heal_need.py --self-test
@@ -438,8 +444,8 @@ jobs:
       # ---- 4. The repository: identities and the version the fork claims (the remote is fetched in 0).
 
       # Second line behind .githooks/pre-commit, for a clone that has no core.hooksPath set. Six
-      # commits went out carrying the owner's real name and his private address in this public
-      # repository, and GitHub's own "block pushes that expose my email" did not stop them: it
+      # commits went out carrying a real name and a private address in this public repository,
+      # and GitHub's own guard against pushes that expose a private email did not stop them: it
       # only recognises addresses listed on the pushing account, and that one was not. Reporting
       # here is late - a commit is permanent - but it names them while the number is small.
       # It needs upstream/main, fetched in the step above, to tell the fork's commits from
@@ -526,7 +532,7 @@ jobs:
       # just name: SMNGauge.Attunement became a bit field in 7.01 and was read as a plain number
       # until upstream switched after a Dalamud update. The compiler says so as CS0618/CS0612, and a
       # warning in a green run is read by nobody, so here - and only here, not in the projects, where
-      # it would stop the owner's own build on the next Dalamud release - it fails the check.
+      # it would stop a local build on the next Dalamud release - it fails the check.
       # Every self-test below first builds its probe without the switch: if that fails, a failure with the
       # switch would prove nothing about it. Then the switch must fail the probe, with each expected code.
       - name: Self-test the obsolete-use switch
@@ -538,8 +544,8 @@ jobs:
           bash .github/scripts/ci_switch_probe.sh "$probe" "-warnaserror:CS0618,CS0612" CS0618 CS0612
 
       # The projects ban LINQ through BannedSymbols.txt, found as $(SolutionDir)BannedSymbols.txt. The
-      # owner builds the solution, where SolutionDir is set; this job builds a project, where it is empty,
-      # the list is not found, and the analyzer bans nothing - so a LINQ call reached the owner's build
+      # local build builds the solution, where SolutionDir is set; this job builds a project, where it is empty,
+      # the list is not found, and the analyzer bans nothing - so a LINQ call reached the local build
       # as RS0030 while every run here stayed clean (A250). SolutionDir is passed explicitly, and RS0030
       # fails the check like an obsolete call. The probe is wired exactly like the projects and built with the same
       # arguments: if the list is not found, the probe builds and the step fails.
@@ -553,7 +559,7 @@ jobs:
 
       # The XML documentation is part of what derived rotations read, and its warnings went unread here
       # as well: a cref that named two overloads (CS0419, A230) and a record whose doc comment covered four
-      # of nine parameters (CS1573, A282) both reached the owner's own build. The documentation codes fail
+      # of nine parameters (CS1573, A282) both reached the local build. The documentation codes fail
       # the check like an obsolete call. The probe raises each listed code once, so a code missing from the
       # switch, or a probe that writes no documentation, fails this step.
       - name: Self-test the documentation switch
@@ -593,7 +599,7 @@ jobs:
       # for DataCenter or StatusHelper that is all of RSR. The build only warns (CS8601 assignment, CS8602 dereference,
       # CS8604 argument; value types read 0 and stay silent), and two such reads came through upstream's split of
       # c170c9cd5 that way (concept 24, A878). Like the switches above, here and not in the projects: a Dalamud release
-      # with changed annotations must not stop the owner's own build. The probe reads a field of another part file.
+      # with changed annotations must not stop a local build. The probe reads a field of another part file.
       - name: Self-test the initialization-order switch
         if: ${{ !cancelled() && steps.inputs.outputs.build == 'true' && steps.inputs.outputs.switches == 'true' }}
         run: |

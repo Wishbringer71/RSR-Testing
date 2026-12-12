@@ -30274,6 +30274,851 @@ verhindert den zweiten.
   be2e210f7): zwei Commits an `repo.json` (Versionsverweise auf Argus und Charon), nichts für RSR; eingetragen.
   XelsCombatAI war nicht erreichbar. Release-Text um A1027 und A1028 ergänzt.
 
+### A1029 · Release 7.5.8.16+wsh1 und neuer Arbeits-Branch (09.12.2026)
+
+- *Auftrag:* „sync mit upstream, branch zu main, compile, release, neuer branch“ (09.12.2026).
+- *Umgebung:* neuer Container mit flachem Klon auf dem Sitzungs-Branch `claude/repo-privacy-settings-f06dqh` (351744d0a).
+  Volle Historie geholt, `upstream` neu als Remote eingetragen. Der Sitzungs-Branch war vollständig in `origin/main`, ohne
+  Remote: lokal gelöscht (`git branch -d`). Die Sitzung gibt diesen Namen als Arbeits-Branch vor; nach seiner Vorgabe
+  heißt der Branch `claude/fixes-after-<letztes Fork-Release>`.
+- *Upstream:* `upstream/main` steht bei aed18130c (7.5.8.16, 05.12.2026). `main` und der Arbeits-Branch enthalten ihn;
+  nichts zu mergen, nichts auszuwerten.
+- *Compile:* `cloud_build.sh` fehlerfrei, 70 Prüfschritte grün am Arbeits-Branch (c45e78fe5); `build.yaml` per
+  `workflow_dispatch` grün (Lauf 1391).
+- *Branch zu main:* PR #30 fertig gemeldet und gemergt (867f31cf2). Der Baum von `main` gleicht dem geprüften c45e78fe5.
+- *Release:* `publish.yaml` per `workflow_dispatch` mit 7.5.8.16+wsh1 grün (Lauf 20). Das Release zeigt auf 867f31cf2,
+  trägt `latest.zip` (3.926.463 Bytes, über die Release-API gemessen) und den Text seit 7.5.8.12+wsh2 (5.828 Zeichen).
+- *Neuer Branch:* `claude/fixes-after-7.5.8.16` von `main`. Der Release-Text steht jetzt nach Thema in
+  `fork-changes-in-play.md`. Die Bewegungspunkte stehen unter einem eigenen Unterabschnitt, weil die Liste davor nur mit
+  der Bewegungsprüfung von BossMod gilt. `fork-changes-since-last-release.md` beginnt neu bei 7.5.8.16+wsh1.
+- *Löschfall:* `claude/fixes-after-7.5.8.12` ist vollständig gemergt; das Löschen von Refs ist dieser Sitzung gesperrt.
+- *Prüfgrad:* Workflow-Läufe, Release und Anhang über die API gemessen; das Paket ist nicht im Spiel geladen.
+
+### A1030 · Upload 09.12.2026 (Spur 05.–07.12., zwei Mitschnitte) und neue Stände der Quellen (09.12.2026)
+
+- *Upload:* `7e57e5ac-RotationSolver.7z` (`DefenseTrace.log` 05.12. bis 07.12.2026, 57 Tabellen, `BestiaryTrace.log`) und
+  `fflogsarchive.7z` (ACT 06.12. 16:11 bis 21:27 und 07.12.). Neu gegenüber A1020 sind vier Sitzungen:
+  - 06.12. 14:50 und 16:03 (Build 4a940d099), 16:52 (c4ff7df95);
+  - 07.12. 18:12 bis 21:34 (c45e78fe5, Stand des Releases 7.5.8.16+wsh1).
+  - Gespielt: Weißmagier, Beschwörer, Dunkelritter, Beastmaster. Inhalte: Etappen von Jeuno und Windurst, Feste Dzemael,
+    Kloster von Orbonne, Euphoratron, Vanaspati, Pilgers Pfad 71–100, Schatzkarten-Dungeons, Arkadion, Omega,
+    Crucible Brett 3, offene Gebiete.
+- *Vorhersagen (`evaluate_predictions.py`):* 69 bestanden, 36 offen, 6 gescheitert. Unter den bestandenen:
+  `crucible-sale-confirmed` und `crucible-sale-prompt-matches` (A1027; RSR verkaufte am 07.12. das Grimoire der Reflexion
+  selbst, Rückfrage und Kontrolle wie vorgesehen) sowie die neu gefassten aus A1024. Die gescheiterten:
+  - `deep-dungeon-sleep-lands` (A992): echter Defekt. Schlummer landete zweimal (ACT 20:02:13,9 und 16,5), die Spur
+    erkannte keine Landung (TODO „Tiefe Gewölbe: RSR erkennt die Landung seines Schlafs nicht“).
+  - `own-speed-at-combat-start` (A872): Die Zeile fiel auf das Laden des Plugins mitten im Kampf. Erste Einordnung
+    „harmlos“; auf seine Frage neu geprüft: RSR zählt das Laden als Kampfbeginn (TODO „Plugin mitten im Kampf geladen“).
+  - `riches-weighed` (A829): keine Zeile, weil `TokensToKeep` nur bei getragenem Weg und nur bei geändertem Wert schreibt,
+    über Läufe hinweg (TODO „Talerregen-Zeile“).
+  - `exception-none` (A798): eine abgefangene `UnauthorizedAccessException` beim Speichern, mit Wiederholversuch. Die
+    Spur nennt weder Datei noch Ausgang (TODO „Speichern: Datei und Ausgang …“).
+  - `team-start-event` (A821): Den Start drückte RSR selbst („crucible start: pressed …“), die Vorhersage kennt nur den
+    Klick von Hand.
+  - `out-of-combat-sanctuary-hold` (A1010): Keine Heilung war in einem Sanktuarium nötig; die Vorhersage verlangt eines.
+  - Die letzten zwei und die drei davor stehen im TODO „Fünf Vorhersagen messen etwas anderes, als sie sollen“.
+- *Seine Frage (09.12.2026):* ob Fehlschläge ohne Folgen harmlos sind oder ein Indiz, dass etwas nicht wie geplant
+  arbeitet; vorausschauendes Planen löse Probleme, bevor sie entstehen. Geprüft je Fall: Drei der fünf als harmlos
+  eingeordneten zeigten eine Ursache mit möglicher Folge (Kampfbeginn beim Laden, verlorene Speicherung, ungeprüfte
+  Talerregen-Regel). Die zwei übrigen zeigen Vorhersagen, die ich nicht nachzog, als sich der Weg änderte (Start über RSR)
+  oder deren Lage zu weit gefasst war. Die Einordnung „harmlos“ ohne diese Prüfung war falsch (Widerruf C247).
+- *Tode deiner Figur (beide Mitschnitte, alle sechs):*
+  - Windurst, Alexander: drei Treffer von Verbannen IV zugleich (rund 280.000 gegen 197.953 LP), Mechanik.
+  - Feste Dzemael, Weißmagier auf Stufe synchronisiert: Der Tank fiel in 1,5 s von 76 % auf 0 (großer Zug), die erste
+    kritische Heilung kam 0,7 s vor seinem Tod; die Stufe hat keine sofortige Heilfähigkeit. Danach Spontaneität und
+    Wiederbeleben. Kein Heilfehler belegbar [Schätzung: ob ein früheres Regena half, zeigt der Mitschnitt nicht].
+  - Arkadion M4, Lindwurm: Tod ohne Treffer bei vollen LP, Mechanik (Sturz).
+  - Kloster von Orbonne: „Tödlicher Hieb“ eines Adds (25.151 gegen 20.596 LP) und „Schlag des Polarsterns“ (999.999),
+    Mechaniken.
+  - Pilgers Pfad 91–100: „Schwanzfetzer“ des Dahak (843.754), Mechanik.
+- *Abweisungen:* „refused by the game without a reason“ 2.777-mal in 269 Kämpfen (10,3 je Kampf). Bekannt seit A957.
+- *Stoppen gegnerischer Wirken:* 15 Stopps (Schlaf, Sanctus, Sanctga) auf gelernte und unterbrechbare Wirken.
+- *Tabellen (54, gegen den Upload vom 06.12.):* 23 geändert. `HarmfulEnemyCasts` +97 (90 Status auf ein Mitglied, 7
+  Stärkung eines Gegners), passend zu den vielen Inhalten. `AreaPotentialUnmitigated` +27, `HostileCastingAreaPotential`
+  +24/~21, Tankbuster +5/~7, Schlaf zwei neue immune Arten (Mimik).
+- *Crucible, 07.12., Brett 3:* Leveln nicht angeboten (keiner unter 16), gespielt als Safe win; die Kaderzeile nennt
+  trotzdem „goal Level“ (TODO). Laden: Verkauf durch RSR, fünf Käufe. Er verließ das Brett nach Kampf 16, ohne
+  Abrechnung.
+- *Quellen (`check_source_updates.py`):* 13 neue Stände, 31 aktuell, XelsCombatAI nicht erreichbar.
+  - Ohne Nutzen für RSR: ClientStructs (Strukturen, die RSR nicht liest), awgil/ffxiv_bossmod (neue Module, RSR nutzt
+    BossModReborn), Beiruta (= Upstream aed18130c, gemergt), lalalazy (Oberflächenbibliothek), Dalamud (ClientStructs
+    nachgezogen), ECommons (`Player.MaxLevel` jetzt `int`, RSR liest es als `int`; Nullbarkeit an `IsNullOrEmpty`),
+    RebornMaterial (Hold-Knopf, den RSR nicht nutzt), cactbot (Übersetzungen), DalamudPlugins (Zähler), XivAlexander
+    (Readme), KosHome (CI-Sicherheit), Splatoon (Skriptliste).
+  - Mit möglichem Nutzen: Daedalus a6d3148 (Flächen auf ungezogene Gegner, Fernkampf-GCD des Tanks), TODO „Daedalus: …“.
+- *Umfang:* 4 von 4 neuen Sitzungen auf Zeilenarten; 111 von 111 Vorhersagen beurteilt, 6 von 6 Fehlschlägen am Code
+  geprüft; 6 von 6 eigenen Toden in 2 von 2 Mitschnitten; 54 von 54 Tabellen verglichen; 13 von 13 neuen Quellständen
+  gelesen.
+- *Prüfgrad:* Spur, Mitschnitte, Tabellen und Code gelesen; nichts geändert außer TODO und Archiv.
+
+### A1031 · Crucible: Talerregen-Zeile je Lauf mit Grund, Kaderzeile mit dem gespielten Ziel (09.12.2026)
+
+- *Anlass:* TODO „Talerregen-Zeile: Zustand je Lauf nicht zurückgesetzt, kein Grund bei ungetragenem Weg“ und „Kaderzeile
+  nennt „goal Level“, gespielt wird Safe win“ (Befunde aus A1030, Widerruf C247).
+- *Ursache, am Code:* `TokensToKeep` hielt in `_richesKeepTraced` nur den zuletzt geschriebenen Wert, nicht den Lauf; ein
+  zweiter Lauf mit demselben Wert schrieb nichts. Bei ungetragenem Weg und auf einem Brett ohne Talerregen kehrte die
+  Methode ohne Zeile zurück. Am 07.12. stand deshalb an keinem Laden eine Zeile, und ob die Regel lief, war nicht
+  prüfbar. `RequestCrucibleTeam` schrieb `CrucibleGoalNow` (das gewählte Ziel), nicht `CrucibleGoalPlayed`.
+- *Behebung:* Zustand `(Lauf, Zustand)`; die Zeile kommt im ersten Laden jedes Laufs und bei jeder Änderung, auch mit
+  den Gründen „Talerregen is not awarded on this board“ und „no tokens kept … you do not carry the way …“. Die
+  Kaderzeile nennt das gespielte Ziel und am Ende das gewählte, wenn es hier nicht angeboten ist. Konzept 21, Regel 2
+  („Spur (A1031)“) und Z1.
+- *Wirkung im Kampf:* keine; beide Zeilen entscheiden nichts. Sie machen prüfbar, ob die Talerregen-Regel im Laden lief
+  und mit welchem Ziel der Kader gewählt wurde.
+- *Vorhersage:* `riches-weighed` (neu gefasst, deckt jetzt alle vier Ausgänge) und `crucible-team-names-played-goal`
+  (`predictions/2026-12-09.json`): In einem Lauf mit Laden steht eine „crucible score: …Talerregen…“-Zeile; wo „Level is
+  not offered“ steht, endet die Kaderzeile mit „; chosen …, not offered on this board“.
+- *Prüfgrad:* Compile, Prüfskripte; Laufzeit offen (Vorhersagen).
+
+### A1032 · Tiefe Gewölbe: die Landung des eigenen Schlafs am Status (09.12.2026)
+
+- *Anlass:* TODO „Tiefe Gewölbe: RSR erkennt die Landung seines Schlafs nicht“; gescheiterte Vorhersage
+  `deep-dungeon-sleep-lands` (A992, A1030).
+- *Messung:* Pilgers Pfad 91, 07.12.2026, Build c45e78fe5, Weißmagier: Schlummer landete auf dem Wallfahrt-Yateveo um
+  20:02:13,9 und 16,5 (ACT) und brach nach 0,4 und 1,4 s. Die Spur schrieb in der Sitzung kein „sleep landed“ bei 16
+  Wahlen. Das zweite Schlummer begann 13,2, bevor das erste gelandet war. Welche Id die Landung erwartete, zeigt die Spur
+  nicht: RSR schrieb keinen Druck. Statisch nicht entscheidbar, weil die Erkennung an der einen Id des zuletzt gedrückten
+  Schlafs hing (`_pendingId`, `NoteAsleep`) – jeder zweite Druck, ein Schlaf aus dem Schutz gegen ein Wirken oder einer von
+  Hand blieb unerkannt.
+- *Behebung (die Klasse, nicht der eine Pfad):* `DeepDungeonCrowd.NoteOwnSleeps` erkennt jeden eigenen Schlaf an seinem
+  Status auf jedem Gegner, Bild für Bild (neu oder länger als im Bild davor, um eine Bildzeit geglättet); `IsPending` gilt
+  auch, solange der Spieler einen Schlaf auf den Gegner wirkt; jeder Druck schreibt „deep dungeon: sleep pressed on …“.
+  `NoteAsleep` und `_pendingSleepLeft` entfallen (einziger Aufrufer war die Landung an der Id). Konzept 23, „Die Landung am
+  Status selbst (A1032)“.
+- *Wirkung im Kampf:* Ein Gegner, dessen Schlaf brach, wird markiert (G7) und nicht sofort neu eingeschläfert; kein
+  zweiter Schlaf auf einen Gegner, auf den schon einer gewirkt wird (am 07.12. ein verlorener GCD).
+- *Gegenthese:* „Ein Schlaf eines Mitspielers zählt als eigener.“ Widerlegt am Code: `StatusTime(true, …)` liest nur
+  Status mit dem Spieler als Quelle.
+- *Vorhersage:* `deep-dungeon-sleep-landed` (`predictions/2026-12-09.json`): Auf „sleep pressed on“ folgt in der Sitzung
+  „sleep landed on“.
+- *Code-Review (09.12.2026, vor dem Commit):* Die erste Fassung leerte die Liste der eigenen Schlafe außerhalb des Kampfes
+  jedes Bild; ein Schlaf, der dort lag, wäre jedes Bild neu als „gelandet“ geschrieben worden. Behoben: Die Liste verliert
+  einen Gegner nur, wenn sein Schlaf vergeht (`NoteOwnSleeps`). Bleibt (gering): Ein Schlaf, der beim Laden des Plugins
+  schon liegt, wird im ersten Bild als gelandet geschrieben, ohne dass RSR ihn drückte – nur eine Spurzeile, keine
+  Wirkung im Kampf.
+- *Prüfgrad:* Compile, Prüfskripte; Laufzeit offen (Vorhersage).
+
+### A1033 · Ein Kampf, der vor dem Laden des Plugins begann (09.12.2026)
+
+- *Anlass:* TODO „Plugin mitten im Kampf geladen: die Kampfzeit beginnt beim Laden“; gescheiterte Vorhersage
+  `own-speed-at-combat-start` (A872, A1030); seine Frage nach Fehlschlägen ohne Folgen (C247).
+- *Messung:* 06.12.2026, 16:03:58: Die Spur beginnt, und RSR schreibt „combat started“ für einen Kampfstatus von 3 s beim
+  Betreten von Vanaspati. `ActionUpdater.UpdateCombatTime` setzt den Beginn an die erste Flanke in den Kampf, und das erste
+  Bild nach dem Laden ist eine. Ob Client oder Bibliotheken den wahren Beginn führen: gesucht in FFXIVClientStructs
+  0db4247b, Dalamud 2f9bd339 und ECommons d8bc8eb (je Stand 08.12.2026) nach Namen mit CombatStart, CombatTime,
+  CombatTimer, CombatElapsed, CombatDuration, CombatBegin, InCombatSince, BattleTime, BattleStart, EngageTime, PullTime;
+  kein Treffer, bei 115, 102 und 26 Dateien, die „combat“ führen (dieselbe Suche trifft RSRs `CombatTimeRaw`). Eine
+  erfolglose Namenssuche belegt kein Fehlen [Schätzung: die Instanzzeit wäre ein Ersatz, nur in Instanzen und nicht der
+  Zug].
+- *Leser, erhoben:* `CombatElapsedLess`/`CombatElapsedLessGCD` (Opener von Monk, Ninja, Schnitter, Krieger,
+  Dunkelritter, Weißmagier, Samurai, dazu die Churin- und Beiruta-Rotationen); direkte Vergleiche in `PCT_Reborn` (3),
+  `BLM_Reborn` (1), `MCH_Reborn` (1); `LastPullSeconds`/`LastPullTime` (Trank, Länge des letzten Zugs im Gebiet);
+  `TinctureClock` → `_secondBurstAt` (Trankplanung je Gebiet, behält das Minimum); `TankbusterForecast.NextOnPlayerIn`
+  (Abstand vom Beginn zum ersten Treffer); `IsEvenMinute` (nur RabbsBLM, fremd). Relative Zeiten (BurstClock,
+  GroupBurstWatch, Phantom) rechnen ab dem Laden in sich stimmig.
+- *Behebung:* `DataCenter.CombatStartUnknown` (gesetzt an der Flanke, wenn RSR das Bild davor nicht sah; endet mit dem
+  Kampf). `CombatElapsedLess` antwortet dann nein; die fünf direkten Vergleiche fragen `CombatElapsedLess`; die Länge
+  eines solchen Kampfs gilt nicht als letzter Zug im Gebiet (`LastPullTerritoryId` 0); sein zweiter Burst prägt nicht die
+  Trankplanung; der Tankbuster-Abstand lässt den Beginn aus. Spur: „combat joined at plugin load - …“, am Ende „combat
+  ended after at least … s“. Konzept 03, „Ein Kampf, der vor dem Laden begann“ (A1033).
+- *Zweiter Befund derselben Ursache:* Die Zeile vom 06.12. hatte keine GCD-Tabelle, weil `MajorUpdater` die Kampfzeit vor
+  der Rotation aktualisiert und im ersten Bild keine Rotation geladen ist. Daran scheiterte `own-speed-at-combat-start`.
+  `OwnSpeed` schreibt jetzt „GCD table follows once a rotation is loaded“ und im ersten Bild mit Rotation die Tabelle
+  nach.
+- *Wirkung im Kampf:* Nach einem Neuladen mitten im Bosskampf kein Opener (Perfect Balance, Bunshin, Trank des
+  Schwarzmagiers in den ersten Sekunden, Starry Muse erst nach dem „Opener“) an einer Stelle, an der der Burst längst lief;
+  der nächste Zug im Gebiet richtet seinen Trank nicht nach einer zu kurz gemessenen Länge.
+- *Falsifikation:* Kein Defekt – widerlegt am Code (Beginn = Laden). Option falsch – eine fremde Rotation, die `CombatTime`
+  direkt vergleicht, rechnet weiter ab dem Laden (Churin, Beiruta, Rabbs: ihr Stand). Ausgeliefert, nichts ändert sich –
+  möglich, weil das Laden mitten im Bosskampf selten ist; gemessen an der Spurzeile.
+- *Vorhersage:* `combat-joined-at-load`, `gcd-table-after-load` (neu) und `own-speed-at-combat-start` (neu gefasst),
+  `predictions/2026-12-09.json` und `2026-11-17.json`.
+- *Prüfgrad:* Compile, Prüfskripte; Laufzeit offen (Vorhersagen).
+
+### A1034 · Speichern mit Datei und Ausgang; drei Vorhersagen neu gefasst oder entfernt (09.12.2026)
+
+- *Anlass:* TODO „Speichern: Datei und Ausgang des Wiederholversuchs fehlen in der Spur“ und „Fünf Vorhersagen messen
+  etwas anderes, als sie sollen“ (A1030, C247); zwei der fünf neu gefasst in A1031 und A1033.
+- *Speichern, am Code:* `OtherConfiguration.WriteFile` versucht das Verschieben dreimal im Abstand von 1 s. Die Spur
+  zeigte am 07.12., 19:35:19, nur die Ausnahme (`ExceptionTrace`), ohne Datei und Ausgang. Jedes Speichern schreibt den
+  ganzen Stand aus dem Speicher (`PrepareWrite`, `Save` beim Entladen); verloren ist ein Stand also nur, wenn auch das
+  letzte Speichern dieser Tabelle in der Sitzung scheitert. *Behebung:* je Neuversuch „save: <Datei> - <Typ> on attempt
+  n of 3, retry in 1 s“, danach „save: <Datei> written on attempt n of 3“ oder „… NOT written … - kept in memory, written
+  with the next save of this store or at unload“. Nur der Dateiname: Der Pfad trägt den Windows-Benutzerordner. Konzept
+  13 (Tabelle der Speicherfehler), Konzept 24 („Ursachen, nicht nur Symptome“).
+- *Vorhersagen:*
+  - `exception-none` neu gefasst: ausgenommen nur die abgefangene `UnauthorizedAccessException`/`IOException` in
+    `WriteFile` – eine Ursache außerhalb von RSR, ohne Ausnahme nicht feststellbar (jede Prüfung, ob die Datei gehalten
+    wird, wirft selbst). Geprüft am Muster: Die Zeile vom 07.12. fällt heraus, eine `NullReferenceException` in
+    `ActionPenaltyWatch.Update` bleibt drin. Ihr Ausgang: neu `save-retry-ends` (auf einen Neuversuch folgt „written on
+    attempt …“).
+  - `team-start-event` (A821) entfernt: Sie erwartete den Start im Teamfenster; A824 fand ihn in der Brettwahl, und dort
+    drückt ihn RSR seit K7 selbst („crucible start: pressed …“). Kein Leser außer dem Auswerter; `board-start-event`
+    bleibt.
+  - `out-of-combat-sanctuary-hold` (A1010) entfernt: Ihre Lage, jede Sperre, unterscheidet nicht, ob in einer Ruhezone
+    eine Heilung anstand; am 07.12. stand in Limsa (Gebiet 128) keine Sperre, alle 239 Sperren lagen in Gebieten mit
+    Gegnern. Der Messweg bleibt von Hand: Spurzeile und Mitschnitt nach einem Jobwechsel in der Stadt (Konzept 07).
+- *Dabei gefunden (Zustand ohne Rücksetzung):* Die Zeile der Heilsperre stand je Aktion einmal zwischen zwei Kämpfen; nach
+  einer Sperre im offenen Gebiet fehlte die Zeile in der Stadt. Jetzt je Aktion und Ort (`(Id, danger)`). Wirkung im
+  Kampf keine; die Spur zeigt die Sperre in der Ruhezone wieder.
+- *Prüfgrad:* Compile, Prüfskripte, Muster gegen die Zeile vom 07.12.; Laufzeit offen (Vorhersagen).
+
+### A1035 · Daedalus-Ideen: freundliche Flächen mit Schaden und der Fernangriff des Tanks (09.12.2026)
+
+- *Anlass:* TODO „Daedalus: Flächen auf ungezogene Gegner und der Fernkampf-GCD des Tanks“ (A1030; Daedalus a6d3148,
+  08.12.2026, Werkzeugquelle, Feldnotizen aus Eureka Pyros, kein Beleg am Spiel).
+- *Flächen, am Code:* Flächen um dich mit Schaden stuft RSR seit A826/A832 als Angriff ein; die Zug-Sperre gilt für sie.
+  Offen war die freundliche Fläche an anderem Ort: Erdstern (7439; xivapi v2, 09.12.2026, wörtlich: Bodenziel, Radius 20,
+  Schaden „to all nearby enemies“, heilt die Gruppe). `PullsAround` nimmt freundliche Aktionen aus, `FindTargetAreaFriend`
+  prüfte keine Sperre. *Gebaut:* `ActionTargetInfo.PullsAt(spot)` für jede freundliche Fläche, deren Wirktext eine
+  Potenz und Gegner nennt; die Platzierung weicht auf den besten Punkt an einem Mitglied aus, der nicht zieht
+  (`GroundAreaCoveringMost`), und `BaseAction.CanUse` prüft jeden Pfad zuletzt („PullsNewEnemies“). Konzept 03, „Flächen, die
+  Gegner treffen, und Gegner, die noch nicht kämpfen“, Absatz „Eine Fläche, die an anderem Ort Schaden macht“. Verworfen: Einstufung als Angriff (A832, die Heilung fiele unter „AoE
+  usage: Off“); nur sperren ohne Ausweichen (wartet, wo ein anderer Punkt deckte).
+- *Fernangriff des Tanks, am Code:* `ProvokeGCD` setzte außer dem Blaumagier keine Rotation um; ein Gegner auf einem
+  Nicht-Tank bekam nur Provozieren, abgeklungen nichts. Spielblatt (xivapi v2, 09.12.2026): Shield Lob (24), Tomahawk
+  (46), Unmend (3624), Lightning Shot (16143) mit 20 y Reichweite und `PreservesCombo`. *Gebaut:*
+  `CustomRotation.TankRangedPickUp` (Rolle: nur Tank, nicht PvP, Provozieren kommt nicht in diesem GCD, Ziel der erste
+  Provozieren-Kandidat in Reichweite, der einen Nicht-Tank angreift); je Tank eine Zeile `ProvokeGCD` in der Teildatei
+  seiner Basis (`*Rotation.TankPickUp.cs`), damit auch Churin und Beiruta sie erben. Spur „tank ranged pick-up: …“ je
+  Gegner einmal, solange er Kandidat bleibt und die Frage nicht einen GCD ruhte. Konzept 03, „Ein Gegner auf einem Nicht-Tank, während Provozieren
+  abklingt“. Einschränkung: Der Fernangriff nimmt nur Ziele ab 3 y (`MeleeRangedAttack`); ein Gegner neben dem Tank
+  bleibt den Nahkampf-GCDs.
+- *Wirkung im Kampf:* Der Astrologe legt den Stern nicht mehr in ein ungezogenes Rudel; der Tank holt einen Gegner vom
+  Heiler, während Provozieren abklingt, für einen GCD von 150 Potenz statt eines Kombo-GCDs.
+- *Vorhersage:* `tank-pick-up-line` (`predictions/2026-12-09.json`): jede „tank ranged pick-up“-Zeile nennt Aktion, Gegner
+  und die Restzeit von Provozieren. Von Hand am Mitschnitt: Nach der Zeile wechselt der Gegner binnen zwei GCDs auf den
+  Tank (ACT Zeile 21 seiner Angriffe).
+- *Code-Review (09.12.2026, vor dem Commit):* (1) `PullsAt` hätte jede freundliche Fläche mit einer Potenz im Wirktext
+  erfasst, auch eine reine Heilung („cure potency“), und deren Platz verschoben. Behoben: Der Wirktext muss zudem Gegner
+  nennen („enemies“). (2) Die Spur „tank ranged pick-up“ setzte ihren Merker nur zurück, solange die Frage lief; ein
+  Gegner, der nach einer Pause erneut einen Nicht-Tank angriff, blieb ohne Zeile. Behoben: Ruht die Frage länger als einen
+  GCD, gilt der nächste Fall als neu. Beide Korrekturen ohne weitere Prüfrunde.
+- *Prüfgrad:* Spielblatt, Compile, Prüfskripte; Laufzeit offen.
+- *Auftragsende (09.12.2026):* Upstream gemessen, 0 ausstehend. Quellen: Die 13 neuen Stände aus A1030 festgehalten
+  (`--record`); drei zogen seitdem weiter und sind gelesen, ohne Nutzen für RSR: RebornMaterial a413ba9 (neue Bausteine
+  für Tabellen und Fenster, Abstand der Seitenleiste; RSR bezieht das Paket 7.5.8.7, die Änderung käme erst mit Upstreams
+  Paketwechsel), lalalazy 644071c8 (LazyCrafter, LazyHub, LazyWTMath, nicht LazyCrucible), ClientStructs 72cb1757
+  (Leerzeichen in `EmoteController`, IDA-Liste). XelsCombatAI nicht erreichbar. Umfang: 13 von 13 bewegten Quellen.
+
+### A1036 · Upload 09.12.2026 abends: allgemeine Auswertung; Bereitschaftsanfrage an ihren Meldungen; Benediktion hinter dem eingereihten GCD (10.12.2026)
+
+- *Anlass:* Upload ohne Frage: ACT-Mitschnitt `Network_30307_20261209` und `RotationSolver.7z` (`DefenseTrace.log`,
+  gelernte Tabellen). Zwei Spursitzungen, beide auf Build 58484f4b5 (Release 7.5.8.16+wsh1, vor f3cd8f86a): 11:16 bis
+  13:04 Weißmagier (Seiryu Extrem, P1T6 Extrem, Clyteum mit Panzerauge und Chort, Bombenring, Vampirring u. a.), 13:52
+  bis 20:12 Weißmagier, ab etwa 18:48 Maschinist (Agdistis, San d'Oria zweite Stufe, Leviathan, Turm von Babil,
+  Nebeltrift, Shinryu in Gebiet 1372 von 18:48 bis 19:52).
+- *Vorhersagen (`evaluate_predictions.py`):* 27 PASS, 2 FAIL, 77 OPEN, 9 UNBOUND (die neuen vom 09.12. standen nicht im
+  gespielten Build). FAIL `mch-checkmate-hides-double-check`: seit A968 widerlegt und weiter fehlschlagend, jetzt
+  entfernt. FAIL `pull-no-opening-during-ready-check` (A879): Zeilen 4319 und 4474 eröffneten bei Countdown 0,8 und
+  0,9 s mit „ready check 1 not answered“ – daraus der Befund unten.
+- *Befund 1, Bereitschaftsanfrage bleibt „offen“:* Der Chat zeigt die Anfrage um 19:02:24 und keine Abschlussmeldung
+  (Gebietswechsel 19:02:45); RSR zählte um 19:08:00 noch „1 not answered“, um 15:35:33 noch 24 offene eine Sekunde nach
+  „23/24 bereit“, um 12:18:53 40 in einer Allianz von 24. Ursache am Code: `PullGuard` zählte die Einträge von
+  `AgentReadyCheck` mit Status „AwaitingResponse“; der Agent hat kein Feld „läuft“ (ClientStructs 72cb1757,
+  09.12.2026), seine 48 Einträge behalten ihren letzten Stand. Wirkung im Kampf: Um 19:03:14 hielt die Sperre einen
+  Angriff auf Shinryu einen Bildwechsel lang (Luftanker 14,009, nächster GCD 2,46 s später; kein messbarer Verlust); in
+  einer Lage ohne Countdown hätte sie den ersten Angriff bis zum Kampfbeginn durch andere verzögert.
+  *Behebung:* Die Anfrage gilt ab ihrer Meldung als offen und endet mit der Abschlussmeldung, dem Kampf oder dem
+  Gebietswechsel: `IChatGui.LogMessage` (Dalamud 2f9bd339, in der laufenden Verteilung vorhanden), Zeilen des Blatts
+  LogMessage 3790, 3791 (Beginn) und 3794 (Abschluss; xivapi v2, 09.12.2026, wörtlich gelesen). Konzept 03, „Den Kampf
+  eröffnen: Bereitschaftsanfrage und Countdown“, Absatz „Wann eine Anfrage offen ist“, mit Optionen, SWOT und
+  Gegenthesen. *Feste Werte:* 3790, 3791 und 3794 sind Zeilen-Ids des Blatts, Identitäten der Meldung und keine
+  Größe; eine Suche nach dem Text hinge am Wortlaut und endete bei derselben Id (Ausnahme in `fixed_values.json`).
+- *Befund 2, Benediktion kommt nicht vor den eingereihten GCD (behoben in A1038):* Fünf Zeilen „emergency heal ahead of …“.
+  11:45:09,247: Benediktion auf ein Mitglied bei 21 % nach angenommener Wiederbelebung; nicht gedrückt, der eingereihte
+  GCD Resega lief (Wirkbeginn 09,583). Das Mitglied handelte um 10,076 (Ende des Schutzes nach dem Wiederaufstehen) und
+  starb an „Augen auf“ (102.055 Schaden gegen 37.827 HP); mit Benediktion hätte es volle HP gehabt (180.133) und
+  überlebt. 15:32:51,607: „Benediktion refused by the game“ – nicht die Sperre von RSR (sie hätte das Drücken
+  verhindert), sondern das Spiel: Die Anfrage für Afflatus solatii lag schon beim Server („request without an answer“),
+  er wirkte um 51,839 und heilte das Mitglied. 15:41:11,958: Benediktion erst nach dem GCD Regena, 1,2 s später. 11:50:08 und 14:41:41: gedrückt. Ursache am Code:
+  `ActionUpdater.IsPlayerOccupied` (Upstream 9a401a4b0, 02.09.2025) sperrt jedes Drücken, solange die Warteschlange des
+  Spiels (`ActionManager.ActionQueued`, `QueuedActionId`) eine andere Aktion hält; eine Notfallfähigkeit, die nach dem
+  Einreihen des GCD gewählt wird, kommt nicht davor. Gegenprobe: Von 14 Zeilen „Benediktion refused by the game without
+  a reason“ folgte die Benediktion bei 13 binnen 0,3 s (Mitschnitt, Zeile 21 deiner Figur); nur 15:32:51 blieb ohne.
+  Behoben in A1038.
+  Konzept 07, „Die Notfallheilung zwischen zwei Zaubern“, wird vor jeder Änderung fortgeschrieben.
+- *Todesfälle deiner Figur (Maschinist, Shinryu):* 19:07:27 nach Schweifklapser (41 %) und Rückstoß ohne Treffer
+  [Schätzung: Sturz]; 19:19:01 Flutwelle, Rückstoß der ganzen Gruppe; 19:26:02 nach dem Tod beider Tanks 28 s
+  Autoangriffe beider Schwingen, Chakra um 19:24:11 genutzt und in der Abklingzeit, Abtausch um 19:25:33 gegen den
+  Rückstoß. Kein Defekt von RSR. Ultratrank und Tinktur wies das Spiel in Gebiet 1372 ab (Status 583).
+- *Ausnahmen:* zwei `UnauthorizedAccessException` in `OtherConfiguration.WriteFile` (12:07:51, 14:41:09), der Fall aus
+  A1034; der gespielte Build schrieb den Ausgang noch nicht.
+- *Gelernte Tabellen gegen den Upload vom 07.12.:* Fläche 6 neu, 11 geändert; Tankbuster 8 Werte neu (Knöchelschlag
+  37845, Hemitheisches Windra 30729), Akh Morn 50255 unter Verwundbarkeit 0 → 2,93; Trefferserien 5 neu, Abstände 7
+  neu; gezielte Treffer 2 geändert; Markerzeiten 2 neu, 1 geändert. Plausibel am Mitschnitt: Flut 44390 traf ein
+  Mitglied mit 105 % der maximalen HP (Wert 1,0), Höllenfeuer 50231 bis 94 %, Akh Morn bis 102 %. Schichten: Spielversion
+  2026.11.25 wie in der Kopfzeile, Quarantäne 0, keine widerlegten neu. Crucible-Tabellen unverändert (kein Brett gespielt).
+- *Zeilenarten:* 5580 Zeilen, je Art gezählt. „refused by the game without a reason“ bleibt das häufigste Rauschen (A957);
+  66 Zeilen „critical class … no heal ability“: als Maschinist ohne Heilfähigkeit richtig, als Weißmagier während eines
+  laufenden Zaubers (Benediktion folgte binnen 0,3 s, außer in den Fällen von Befund 2).
+- *Vorhersagen neu (`predictions/2026-12-09.json`):* `ready-check-ends` (eine offene Anfrage endet binnen 31 s),
+  `pull-held-line-form`; `pull-no-opening-during-ready-check` und `board-familiar-loss` neu gefasst.
+- *Prüfgrad:* Compile, Prüfskripte; Laufzeit offen (Vorhersagen).
+- Umfang: Spursitzungen 2 von 2; Zeilenarten alle gezählt, im Einzelnen gelesen: die mit Bezug zu Tod, Heilung,
+  Eröffnung, Ausnahme. Gelernte Tabellen 54 von 54 Dateien verglichen. ACT: Todesfälle deiner Figur 3 von 3, Treffer
+  der geänderten Spitzenwerte 3 von 3. Vorhersagen: 115 von 115 maschinenlesbaren; die von Hand im Archiv nicht einzeln,
+  weil ihre Inhalte (Crucible, Tiefe Gewölbe, Kreszentia) an diesem Abend nicht gespielt wurden.
+
+### A1037 · Upstream 7.5.8.18 (3546f2905) gemergt: Fensterrahmen, PvP-Sprint, Guardian des Paladins (10.12.2026)
+
+- *Inhalt:* Upstream #1439 und #1440 (0194c52a0, 301ad8d2b): Haupt-, Steuer- und Statusfenster auf dem Fensterrahmen von
+  RebornMaterial 7.5.8.12 (Anheften, Durchklicken, Deckkraft; der Sperrknopf im Steuerfenster entfällt, die Einstellung
+  „Lock Control window“ bleibt), ECommons 3.2.1.28, PvP-Sprint ohne Ziel, Guardian des PvP-Paladins als eine Auswahl.
+  `main` gemergt und gepusht (7a1832425), Fork-Version 7.5.8.18 (ce01ff1bb), dann in den Arbeits-Branch.
+- *Konflikte:* `StateUpdater` nur die Reihenfolge der usings (Upstreams). `FullControlWindow`: Upstream ersetzt
+  `PostDraw` durch `PostDrawThemed`; die Prüfung des Forks, ob der Spieler das Fenster selbst schloss
+  (`WindowCloseButton`), steht danach. Getragen, weil `M3Window.PostDraw` versiegelt ist und `PostDrawThemed` im selben
+  Bild aufruft (RebornMaterial 345836d, 09.12.2026, `M3Window.cs`).
+- *PvP-Sprint, im Kampf:* `SpeedAbility` drückte Sprint in PvP schon „ohne Ziel“, lief aber nur, wenn die Flagge
+  `AutoStatus.Speed` stand, und die setzte `ShouldAddSpeed` in PvP nur außerhalb des Kampfes. Konzept 25 („Sprint und
+  Hidden enden mit jeder Aktion“) beschrieb also ein Verhalten, das im Kampf nicht eintrat (Text widerspricht Code).
+  Upstreams neue erste Bedingung in `ShouldAddSpeed` (PvP, in Bewegung, Option an, kein Ziel) schließt das: Wer ohne Ziel
+  läuft, sprintet; mit Ziel bleibt Sprint aus, weil jede Aktion ihn beendet. Keine Doppelung mit dem Fork.
+- *Guardian, PvP-Paladin:* Vorher zwei Schalter; „frei“ prüfte `CanUse` ohne `skipStatusNeed` und verlangte damit
+  ebenfalls Hallowed Ground (`ModifyGuardianPvP`, `StatusNeed`), war also wirkungslos. Jetzt eine Auswahl, ab Werk „Only
+  with Hallowed Ground“ wie bisher; „Freely“ springt ohne Hallowed Ground. Der Sprung zum Mitglied bleibt
+  `FriendlyMovingForward` mit der Wegprüfung des Forks (Konzept 25, „PvP: Bewegung“). Gespeicherte Werte der alten
+  Schalter fallen weg; ab Werk entspricht der alte Stand.
+- *Referenzen:* `refscan` (Selbsttest ok): RebornMaterial 391, ECommons 1167, RotationSolver 1760 Verweise, 0 offen.
+- *Prüfgrad:* Compile, Prüfskripte (70), Referenzscan; Fenster nicht mit `window_layout_model.py` gemessen, weil der Fork
+  daran nur die Schließprüfung trägt. Laufzeit offen.
+- Umfang: 4 von 4 Upstream-Commits, 18 von 18 Dateien; 16 im ganzen Diff gelesen, Status- und Hinweisfenster nur auf
+  Schließen, Anzeige und Einstellungen. Je Änderung mit Wirkung im Kampf ein Loop (Sprint, Guardian); die übrigen sind
+  Oberfläche ohne Fork-Regel außer der Schließprüfung.
+
+### A1038 · Die Notfallheilung überholt einen eingereihten GCD (10.12.2026)
+
+- *Anlass:* Befund 2 aus A1036, TODO „Eine Notfallfähigkeit kommt nicht vor den eingereihten GCD“. Clyteum 09.12.,
+  11:45: Benediktion um 09,247 gemeldet, Resega seit 08,859 eingereiht; das Mitglied bei 21 % starb um 10,344 an
+  „Augen auf“. Eald'narche, 15:41: Benediktion 1,14 s nach der Meldung, erst nach Regena.
+- *Ursache am Code:* drei Sperren. `ActionUpdater.IsPlayerOccupied` lässt nichts drücken, solange die Warteschlange des
+  Spiels eine andere Aktion hält (Upstream eb794a4e4, 21.04.2023, „fixed with action ahead“: vorher sperrte jede
+  eingereihte Aktion, seitdem nur eine andere als die gemeldete). `RSCommands.CanDoAnAction` und `DoAction` halten
+  Fähigkeiten in der letzten halben Sekunde vor dem GCD zurück. A479 hatte den Rest „GCD schon eingereiht“ als Preis
+  stehen lassen, ohne den Weg über `UseActionLocation` zu prüfen.
+- *Grundlagen:* FFXIVClientStructs 72cb1757 (09.12.2026): `UseAction` reiht kurz vor der Verfügbarkeit ein,
+  `UseActionLocation` führt sofort aus und „skips queueing“; BossModReborn e1da3f58 (06.12.2026) führt jede Aktion so aus.
+  Unbelegt bleibt, ob die Warteschlange danach stehen bleibt; die neue Zeile misst es an jedem Fall.
+- *Gebaut:* `CustomRotation.EmergencyHealAhead` (gesetzt nur, wenn `EmergencyHealAheadOfGcd` eine Fähigkeit meldet,
+  geleert in `TryInvoke`); die drei Sperren gelten für sie nicht; `DoAction` führt sie mit `BaseAction.UseAheadOfQueue`
+  aus (`UseActionLocation`, Buchführung des Drückens gemeinsam mit `Use` in `RecordOwnPress`). Spur „emergency heal ahead
+  of the queue: <Aktion> #<Id> executed|refused, GCD left <s>, game queue <vorher> -> <nachher>“, eine Zeile je Ergebnis,
+  eine abgelehnte Serie einmal. Konzept 07, „Hinter dem eingereihten GCD“, mit Optionen (0) bis (e), SWOT und
+  Gegenthesen; der Zeitpunkt des Drückens in „Was gilt“ und der Preis sind fortgeschrieben (Sperre minus Restzeit statt
+  ganzer Sperre). Verworfen: Warteschlange leeren (wartet bis zum freien GCD, schreibt Speicher), `UseAction` (unbelegt,
+  ob es ersetzt), GCD nicht einreihen (kostet jede Kette, hilft dem späten Fall nicht).
+- *Wirkung im Kampf:* Rückt ein Mitglied in den letzten rund 0,5 s vor dem GCD in Klasse 1, geht die Notfallfähigkeit
+  sofort, nicht nach dem nächsten Zauber. Am Fall 11:45 wirksam um 09,78 bis 10,08; das Mitglied behält nach dem Treffer
+  78.078 von 180.133 LP. Resega beginnt etwa 0,27 s später. Auch ohne eingereihten GCD geht sie früher und verschiebt den
+  GCD weniger. Betroffen: jeder Job, dessen Heilpfade eine Fähigkeit für Klasse 1 liefern, PvE und PvP; fremde
+  Rotationen erben es über `CustomRotation`.
+- *Vorhersagen (`predictions/2026-12-10.json`):* `emergency-ahead-executed` (die Zeile mit „executed“ erscheint),
+  `emergency-ahead-keeps-queue` (wo vorher eine Aktion eingereiht war, steht danach dieselbe). Widerlegt die zweite, geht
+  der GCD nicht verloren: RSR reiht ihn im nächsten Bild neu ein; dann wird der Text in Konzept 07 berichtigt.
+- *Unabhängige Prüfung:* keine. Die Regel hält keinen Schutz zurück und kann nicht schlechter werden als vorher: Scheitert
+  der Druck, geschieht das Bisherige; ihr Preis ist der der Regel aus A479, kleiner. Meine Entscheidung im Loop (Pflicht
+  laut „Prüfgrad“ für drehen, bewegen, Schutz zurückhalten).
+- *Prüfgrad:* Compile, Prüfskripte (70), Muster der Vorhersagen an konstruierten Zeilen; Laufzeit offen.
+- *Auftragsende (10.12.2026):* Upstream gemessen, 0 ausstehend. Quellen: 4 von 45 bewegt, gelesen und festgehalten, ohne
+  Nutzen für RSR: lalalazy 7097ff4c (LazyCrafter, nicht LazyCrucible), RebornMaterial 345836d (Fensteraktionen; kommt
+  mit Upstreams Paketwechsel), cactbot 36b206c78 (Welt-Ids, kein Mitschnittformat), t3knical fa6047a (Downloadzahlen).
+  XelsCombatAI nicht erreichbar. Umfang: 4 von 4 bewegten Quellen.
+
+### A1039 · Sein Hinweis: Der Schutz nach der Wiederbelebung endet mit dem ersten Angriff (10.12.2026)
+
+- *Seine Worte (Hinweis, 10.12.2026):* „Nach einem rezz ist man kurzfristig unverwundbar. Wenn man aber nicht auf einen
+  Health wartet und sofort wieder angreift, verschwindet diese mit dem gestarteten Angriff.“
+- *Am Artefakt geprüft:* Wirktext von Status 418 („Status ends upon execution of an action“, Konzept 11), 208 Fenster
+  seiner Mitschnitte vom 25.10. bis 03.11.2026 (A539). Fall 09.12., 11:45 im Mitschnitt: Annahme 08,828 mit Temporärer
+  Unverwundbarkeit 5 s und Schwäche; das Mitglied griff um 10,076 an (Schuppensprung), der Status fiel in derselben
+  Millisekunde; „Augen auf“ um 10,344 mit 102.055 gegen 37.827 LP, LP 0 um 11,325, Zeile 25 „killed by Panzerauge“. Die
+  Zeile 37 um 11,325 trägt die Folgenummer 0000464B von „Augen auf“: Der Treffer wurde erst dort angerechnet; die
+  Aktionen des Mitglieds um 10,879 liegen zwischen Treffer und Anrechnung und widerlegen den Tod durch ihn nicht.
+- *Im Code:* Die eigene Figur hält jede Aktion unter dem Schutz außer Heilung und Abwehr bei Gefahr (A539,
+  `MaySpendRaiseProtection`). Ein Wiederbelebter in der Gruppe gilt als ungeschützt (Status 418 nicht in
+  `NoNeedHealingStatus`) und steht unter der Linie in Klasse 1 – deshalb galt ihm die Benediktion um 09,247. Abweichung:
+  `DRK_Reborn.CanUseOnLowestBelow` lässt The Blackest Night und Oblation an einem Wiederbelebten vorbei, solange er den
+  Status trägt (berichtigt in A1040) (Upstream
+  352f77f8f, 11.01.2026, ohne Grund); neu im TODO „Dunkelritter: kein Schild auf einen Wiederbelebten“.
+- *Eingetragen:* Konzept 11, „Nach der eigenen Wiederbelebung“ (Mechanik), Konzept 07, „Hinter dem eingereihten GCD“
+  (Absatz „Der Wiederbelebte gilt als ungeschützt“).
+- *Nicht geändert:* das Warten der eigenen Figur auch nach einer Heilung. Schaden nach erhaltener Heilung früher
+  freizugeben brächte ein bis zwei GCDs je eigener Wiederbelebung, einen Gewinn im Promillebereich gegen den Schutz vor
+  unangekündigten Treffern (7 von 208 Fenstern) – keine Abwägung, die ich gegen eine Sicherheitsentscheidung vorlege.
+- *Prüfgrad:* statisch (Code, Wirktext, Mitschnitt).
+
+### A1040 · Die Vollheilung als letzter Ausweg (10.12.2026)
+
+- *Seine Worte (Präzisierungen seiner Vorgabe aus A180, 10.12.2026):* „benediction gilt nur für frisch gerezzte, wenn
+  danach ein gegnerisches schadensevent ansteht. nicht für den selbst verschuldeten frühzeitigen angriff. da gilt ein
+  normaler heal und ein hot, der dann zum maximum hp aufschließt.“ – „und selbst beim gegnersischen schadensevent muss
+  berücksichtigt werde, wieviel schaden voaussichtlich entstehen wird. der spieler soll überleben. das geht meist auch
+  ohne volle hp“ – „benediction ist der letzte ausweg, wenn andere heals und hots in der verbleibenden zeit nicht zum
+  überleben ausreichen“ – „es ist in solchen fällen nicht das mittel erster wahl“.
+- *Befund am Code:* `ObjectHelper.IsUnderThreat` gab die teuerste Einzelheilung aller vier Heiler frei, sobald irgendein
+  bewerteter oder unbewerteter Flächenzauber im Landefenster lief (`IsHostileCastingAOE`, gruppenweit), ein Gegner das
+  Mitglied angriff oder seine Gesundheit irgendwie fiel – ohne Größe, ohne Zeit bis zum Treffer, ohne das Schutzfenster.
+  Fall 09.12., 11:45: Benediktion um 09,247 auf das frisch Wiederbelebte Mitglied, weil „Augen auf“ gewirkt wurde, das
+  um 10,344 im Fenster bis 13,83 landete.
+- *Gebaut:* `DataCenter.LastResortDeficit` (je Mitglied: Schaden, den kein Heil-GCD mehr erreicht, nach gemessenem
+  Anteil gegen die Linie der kritischen Klasse; ungemessen wie bisher frei; im Schutzfenster nur Schaden danach),
+  `LastResortHeal` (Fenster ab Status 418 bis zum ursprünglichen Ende, Lernen nach einem Fehlschlag je Aktion und
+  Gebiet), `ObjectHelper.NeedsLastResortHeal` statt `IsUnderThreat` in Weißmagier, Gelehrtem, Weisem, Astrologe;
+  Weißmagier: Tetragrammaton statt Benediktion, wo seine gemessene Heilmenge mehr als das Fehlende deckt, sofort.
+  Optionstexte der vier Heiler beschreiben die Regel. `check_emergency_heal_threat.py` prüft die neuen Teile, Selbsttest
+  je Teil.
+- *Unabhängige Prüfung* (eine Runde, Anforderungen L1 bis L6 in Konzept 07, statisch): ein Befund hoher Schwere – ein
+  Mitglied an der Linie unter den Schlägen des Bosses, dessen Verlauf Gegenheilung flach hält, bekam keine Vollheilung,
+  und kein Halt wurde gelernt. Befund am Vorgehen: Meine Prämisse „Aggro allein ist keine Gefahr, ihren Schaden misst
+  der Verlauf“ trug nicht, und seine Worte im selben Auftrag nennen Aggro als Gefahr („erst bei aggro oder
+  schadensevent müsste stärker geheilt werden“). Zurück zur Anforderung L1: Ein angegriffenes Mitglied hat ungemessene
+  Autoangriffe in der Reichweite vor sich, die Vollheilung ist frei wie vor der Regel; gemessene Autoangriffe als TODO
+  „Autoangriffe messen für den letzten Ausweg“. Mittel, eingearbeitet: Treffer in der Reichweite werden zusammengezählt
+  (die Meldung von BossModReborn nicht doppelt, wenn derselbe Zauber auf dem Schirm steht); Tetragrammaton muss mehr als
+  das Fehlende decken und geht dann sofort, vor Asylum und Divine Benison; eine solche Deckung wird gemerkt und gilt nach
+  einem Fehlschlag im Gebiet nicht mehr („last-resort heal covered …“, „… cover failed …“); die Rechenbeispiele in
+  Konzept 07 berichtigt. Niedrig: offene Halte verfallen mit dem Kampf (der Kommentar versprach es, der Code tat es
+  nicht); die Deckung wird erst nach dem Fehlbetrag gefragt (`LastResortShortfall`, `CoveredBy`). Die übrigen mit Preis
+  in Konzept 07, „Unabhängige Prüfung“. Die Korrekturen hat keine weitere Prüfrunde gesehen.
+- *Optionen, Abwägung, Gegenthesen:* Konzept 07, „Der letzte Ausweg“. Zweiter Fall vom 09.12. (15:41) am Mitschnitt
+  geprüft: Nach dem Treffer um 11,407 traf das Mitglied kein Schaden mehr; die Vollheilung war dort nicht nötig.
+- *Konzeptstellen nachgezogen:* Konzept 07 (Gefahr, Tabelle der Größen, Aggro, Fallabschnitt, Wiederbelebter),
+  Konzept 13 (Leser von `IsHostileCastingAOE`, mitgliedsgenaue Gefahrenfrage jetzt gebaut), Konzept 11 (Verweis). TODO:
+  Dunkelritter berichtigt (der Filter greift nur, solange der Status steht; meine Wirkungsangabe in A1039 „greift er
+  sofort an, … steht er … ohne den Schild“ war falsch), neu „Günstigere Sofortheilung vor der teuersten: Gelehrter,
+  Weiser, Astrologe“.
+- *Vorhersage:* `DefenseTrace.log` einer Heilersitzung zeigt „last-resort heal held: …“ (`last-resort-held`), und keine
+  Zeile „last-resort heal hold underestimated“ folgt (`last-resort-hold-survived`); eine solche Zeile zeigt, dass ein
+  gemessener Anteil zu klein war, und die Aktion gilt danach im Gebiet als ungemessen. Ebenso „last-resort heal covered: …“
+  bei einem Weißmagier mit gemessenem Tetragrammaton (`last-resort-covered`), ohne folgendes „… cover failed“
+  (`last-resort-cover-held`).
+- *Prüfgrad:* Compile, Prüfskript mit Selbsttest; Laufzeit offen (Vorhersagen oben).
+
+### A1041 · Ohne Gefahr trägt der HoT (10.12.2026)
+
+- *Sein Vorschlag (Gedankenspiel, 10.12.2026):* „normalerweise, wenn keine aggro auf spieler und kein anstehendes
+  schadensevent, dann würden doch mehrere aufeinanderfoldende hots (immer nach ablauf des vorhergehenden) ausreichen, um
+  spieler zu heilen. sowie die sebstheilung. erst bei aggro oder schadensevent müsste stärker geheilt werden, damit es
+  überstanden werden kann.“ Eingeordnet als Vorschlag, im Loop geprüft.
+- *Befund am Code:* Die Einzelschwelle sank mit einem HoT nur von 65 % auf 55 % (`HealthSingleSpellHot`, gewichtet mit
+  der HoT-Restzeit über 15 s), ohne nach Gefahr zu fragen; ein Mitglied bei 50 % unter Regen bekam Cure II, auch wenn
+  nichts anstand. Die Flächenschwelle las die Gruppenwerte ebenso.
+- *Gebaut:* `HotCarry.CarriesOutOfDanger` (Engine): im Kampf außerhalb von PvP ein HoT, kein Gegner zielt auf das
+  Mitglied oder traf es im letzten Servertick (`DotTickTracker.TickMs`, Effekt-Handler über `HotCarry.NoteHit`), seine
+  LP liegen unter keinem Stand dieses Ticks, kein angekündigter Schaden bringt es nach gemessenem Anteil auf oder unter
+  die Linie der kritischen Klasse bis zur Reichweite des letzten Auswegs plus einer GCD-Länge, es steht über der
+  Untergrenze (kritische Linie plus der größte Schaden binnen eines Ticks an einem Mitglied ohne Aggro in diesem Gebiet;
+  vor dem ersten Treffer unerreichbar), kein Verhängnis. Gelesen von `ShouldHealSingle` (Parameter `leaveToHot`, im
+  Gießabbruch `NeedsSingleHealSpell` aus), über `AnyBelowNotCarried` von `ShouldHealArea`, und von der Zielwahl mit
+  Bedarfsfilter (`ActionTargetInfo.Filtering`, die selbstzentrierte Flächenheilung in `ActionTargetInfo.Result`), außer
+  in der Füllheilung (`IBaseAction.HealRatioOverride`). Lernen: Ein überlassenes Mitglied bleibt beobachtet, bis es über
+  `HealthSingleSpell` steht; tot oder mit gesunkener Gesundheit in der kritischen Klasse heißt: Regel im Gebiet aus.
+  `DataCenter.LastResortDeficit` bekam den Horizont als Parameter, damit beide Regeln dieselbe Rechnung lesen. Option
+  „Leave a member out of danger to his heal over time“, ab Werk an. `check_emergency_heal_threat.py` prüft jede
+  Bedingung, die Messung der Untergrenze, alle Leser samt der zwei Ausnahmen, den Treffer im Effekt-Handler, Option,
+  Lernen und Verdrahtung, Selbsttest je Teil auf beiden Seiten.
+- *Unabhängige Prüfung* (eine Runde, `review_rounds.json`): ein hoher Befund, sechs mittlere, acht niedrige; je Befund
+  die Behandlung im Konzept 07, Absatz „Unabhängige Prüfung“. Der hohe (H1) war ein Fehler meiner Prämisse: Ich nahm
+  `GetCorrectedTTK` als Maß eines fallenden Verlaufs; am Code (`ComputeTTK`: Fall vom höchsten nicht vollen Stand der
+  letzten vier Minuten) misst es das nicht, ein Mitglied mit einem Treffer vor einer Minute galt als fallend, eines mit
+  frischem Schaden je nach Stichprobe nicht. Ebenso M2: `LastResortDeficit` lässt nicht gelistete Flächenzauber aus, und
+  die Zeitleiste von BossModReborn ist ab Werk aus – meine Annahme „kein angekündigter Schaden“ deckte unangekündigten
+  nicht. Beides nach Loop-Stufe 1 neu gefasst: Fall und Treffer im letzten Servertick, Untergrenze aus Messung. Die
+  Korrekturen hat keine Prüfrunde mehr gesehen.
+- *Nachgetragen (N7):* Commit df90824a9 trägt den Parameter `horizon` von `LastResortDeficit` schon; seine Nachricht nennt
+  nur den letzten Ausweg. Er ist gepusht und bleibt so.
+- *Zwei Zahlen ohne Literal:* Die Reichweite ist `DefaultGCDRemain` plus zweimal `DefaultGCDTotal` – die des letzten
+  Auswegs und ein Heil-GCD davor, damit nach der Freigabe zuerst eine kleinere Heilung landet (seine Vorgabe vom
+  10.12.2026, Benediction „nicht das mittel erster wahl“); die Untergrenze ohne Messung ist `float.PositiveInfinity`.
+- *Optionen, Abwägung, Gegenthesen:* Konzept 07, „Ohne Gefahr trägt der HoT“. Die Selbstheilung anderer Spieler trägt
+  die Regel nicht (Verhalten anderer Spieler ist eine Annahme).
+- *Vorhersage:* `DefenseTrace.log` einer Heilersitzung zeigt „heal over time left alone: … at …, heal over time … s,
+  floor …, no aggro, no hit or fall within a tick …“ (`hot-left-alone`), und keine Zeile „… off in this area“ folgt
+  (`hot-left-alone-survived`); eine solche zeigt Schaden, den weder Treffer noch Ankündigung noch Untergrenze erfassten,
+  und die Regel ist danach im Gebiet aus.
+- *Prüfgrad:* Compile (0 Warnungen), Prüfskript mit Selbsttest, `run_ci_checks.py` 70 Schritte grün; Laufzeit offen
+  (Vorhersagen oben).
+
+### A1042 · Heilkonzepte gesamt: Audit (10.12.2026)
+
+- *Sein Auftrag (10.12.2026):* „kritische prüfung der gesamten heilkonzepte im vollen loop mit antithese und swot,
+  audit, codereview, fehlerbeseitigung“. Bereich: Konzept 07 ganz, 08 in den Heilteilen (Zeilen 211–221, 444–534,
+  1114–1535, 2064–2228 am Stand des Audits), 02 Zeilen 12–66 (Wiederbelebung mit Swiftcast), 11 ganz.
+- *Durchgang 1, mechanisch* (10.12.2026, Stand df90824a9 mit den offenen Änderungen von A1041): jeder Bezeichner in
+  Backticks des Bereichs gegen Code, Prüfskripte und CI gesucht. 692 Bezeichner, 7 ohne Treffer, alle extern oder als
+  entfernt geführt: `ActionManagerEx.ExecuteAction` (Client), `IsEnemyTo` (Spielblatt), `AIHints.Enemy.PriorityForbidden`
+  und `A14ShadowLord` (BossModReborn), `AutoRaise` (xan), `deathPartyIds` und `TargetColor` (im Konzept als entfernt
+  genannt). Kein Befund.
+- *Durchgang 2, inhaltlich* (10.12.2026, derselbe Stand), Befunde nach Klasse:
+  - *Text widerspricht Code:* Konzept 07 nannte für `AutoHealRatio` einen anderen Wert als den Code (0,80), beschrieb
+    die Vollheilung nicht als letzten Ausweg und einen Satz zum Verhalten außerhalb des Kampfes falsch – berichtigt.
+    Konzept 11: Die Zeilen der Tabelle „Ursache“ nannten die alte Fensterfrage statt `ActionHelper.AbilityWindowFor` und
+    `AbilityClipWindow` (`CanDoAnAction`); „Warum er nichts verdrängt“ nannte zwei Zweige für Second Wind, es ist einer;
+    `AnyLivingRaiser` hat zwei Parameter – berichtigt. Konzept 02 Zeilen 12–66: `SwiftRaisePending` 17 Stellen (vier
+    Definitionen, 13 Leser), stimmig.
+  - *Gelernte Maxima ohne Alterung:* Die gelernte DoT-Stärke (`DotReading`, `OtherConfiguration.DotOnParty`) steigt nur
+    und hat keine Schicht je Spielversion (A456) – ins TODO, „Gelernte DoT-Stärke altert nicht“.
+  - *Zustand ohne Rücksetzung:* `HotCarry` am Code geprüft: Beobachtung und Verlauf enden mit dem Kampf, Abschaltung und
+    Messung mit dem Gebiet; kein Befund.
+  - Mit A1041 nachgezogen: Konzept 07, Füllheilung (ein überlassenes Mitglied heilt sie wie jedes), Konzept 08 (Satz zur
+    HoT-Regel unter „Was RSR ohne H1 tut“, Absatz „Das Tor“).
+- *Prüfgrad:* statisch am Code; Code-Review folgt.
+- *Code-Review* (10.12.2026, Stufe hoch, `ee0741318..HEAD -- RotationSolver`, zwei Befunde, beide behoben):
+  - Wichtig: Zeile „heal over time left alone: …“ und Beobachtung entstanden für jedes Mitglied, das die Regel als
+    überlassen wertete, auch über seiner Schwelle – die Zielwahl und die Flächenzählung fragten sie für jedes Mitglied.
+    Im Kampf: Ein Mitglied bei 90 % unter Medica II schrieb die Zeile, ohne dass eine Heilung zurückgehalten wurde, und
+    die Vorhersage `hot-left-alone` hätte ohne Wirkung der Regel bestanden. Behoben: `HotCarry.Decide` merkt nur die
+    Entscheidung; `HotCarry.NoteLeftAlone` beobachtet und schreibt, aufgerufen nur von der Einzelflagge unter ihrer
+    Schwelle (`ShouldHealSingle` fragt die Regel jetzt nach dem Schwellenvergleich) und von der Flächenschwelle, wenn
+    jedes Mitglied unter ihr überlassen ist. Konzept 07, „Lernen im Spiel“, fortgeschrieben.
+  - Gering: Die Bemerkung an `DataCenter.LastResortDeficit` nannte als Horizont der HoT-Regel das Minderungsfenster von
+    BossModReborn; der Code übergibt die Reichweite des letzten Auswegs plus eine Heil-GCD. Text berichtigt.
+  - Prüfmittel: `check_emergency_heal_threat.py` verlangt die Frage nach dem Schwellenvergleich mit `NoteLeftAlone`, das
+    Notieren der Mitglieder bei zurückgehaltener Flächenheilung, kein Notieren in Zielwahl und `Decide`; Selbsttest
+    beider Seiten. Build 0 Warnungen, `run_ci_checks.py` 70 Schritte ohne Fehler. Die Korrekturen sah keine Prüfrunde.
+
+### A1043 · Gelernte DoT-Stärke je Spielversion (10.12.2026)
+
+- *Anlass:* TODO-Defekt „Gelernte DoT-Stärke altert nicht“ aus dem Audit A1042 (Klasse „gelernte Maxima ohne
+  Alterung“).
+- *Befund am Code:* `DotReading.AddTick`, `AddEnd` und `Higher` hielten Stärke und Lebensdauer als Höchstwert über alle
+  Sitzungen und Versionen. Nach dem ersten Tick entscheidet der gemessene Tick (`DotOnParty.TryDamageAhead`); der gelernte
+  Wert wirkt vor dem ersten Tick je Auflegen und, bei Status ohne eigenes Ende, über die Lebensdauer. Schwächte ein Patch
+  einen DoT, legte „Heal over time against an enemy's damage over time“ im Gebiet bei jedem Auflegen einen HoT vor dem
+  ersten Tick, ohne Ende. Konzept 13 („Stufe 1“, Umfang) hatte die nur schützend gelesenen Speicher auf „die Regel, die
+  sie einmal senkt“ verschoben; seine Anforderung dort (28.10.2026): „alte daten [nicht] dauerhaft unwidersprochen“.
+- *Klasse:* Dieselbe Lücke haben `HitSeriesOnPlayer`, `AreaSeriesSpan` und `TankbusterMarkerHits`; dort kostet ein zu
+  niedriger Wert Schutz, die Regel des DoT trägt also nicht ungeprüft hinüber – neuer TODO-Defekt „Schützend gelesene
+  gelernte Speicher ohne Senkung“.
+- *Optionen:* Nullvariante; Schichten mit den Regeln 5 und 5b aus Konzept 13; erste Messung einer neuen Version beginnt
+  die laufende Schicht (gewählt); Abklingen mit der Zeit; nur die laufende Sitzung. Abwägung und Preis in Konzept 08,
+  „Spielversion“ im Bauplan der DoT-Regel. Ausschlaggebend: Regel 5 verlangt eine gleich große Streuung der neuen
+  Version, die bei DoT-Ticks (Verteidigung des Trägers, Minderung, Teilschild) selten zustande kommt; ein zu niedriger
+  Wert kostet hier nur den Vorlauf bis zum ersten Tick und führt auf das Verhalten ohne den Pfad zurück.
+- *Eigener Entwurfsfehler, vor dem Code behoben:* Die erste Fassung führte eine Version je Eintrag und für die Werte davor
+  keine. Beim Durchspielen der Zusammenführung (v1 1000, v2 500, gespeichert, v3 300) hob das Speichern die Werte davor
+  wieder auf 1000, den Stand von vor zwei Versionen. Jetzt hat jede Größe zwei Schichten mit je ihrer Version, und die
+  Zusammenführung nimmt die neueste ältere Schicht.
+- *Gebaut:* `DotReading` mit `TickGame`, `PreviousTicks`, `PreviousTickAmount`, `PreviousTickGame` und dem Gleichen für
+  das Ende; die bisherigen Felder sind die laufenden Schichten, damit eine ältere RSR-Fassung nichts verliert.
+  `TickRead`/`EndRead` für den Leser (`DotOnParty.Learned`) und die Anzeige („(earlier version)“); Schreiber übergeben
+  `OtherConfiguration.GameVersion`.
+- *Prüfmittel:* `revision_harness/Dot.cs` gegen ein Orakel aus den Messungen (300 Läufe: READ, LAYERS, SAVE, NO RETURN,
+  ROUND TRIP halten), vier neue Mutanten in `prepare.py`; Selbsttest „each of 22 defects is caught“.
+- *Falsifikation:* Kein Defekt? Der Höchstwert war gewollt (A432), aber über alle Versionen widerspricht er seiner
+  Anforderung, und die Kosten enden nie. Option falsch? Ein zu niedriger Wert lässt den Fall den Heilschwellen und dem
+  gemessenen Tick, keine Lage liegt darunter. Ausgeliefert, und nichts ändert sich? Nur ohne lesbare Spielversion; dann
+  bleibt es beim Höchstwert wie vorher.
+- *Vorhersage:* `DotOnParty.json` eines Uploads nach einem Kampf mit gegnerischem DoT trägt bei neu gemessenen Einträgen
+  `TickGame` gleich der Spielversion in der Kopfzeile des `DefenseTrace.log`; leer bleibt es nur bei Einträgen ohne neue
+  Messung. Ein Eintrag mit Messung in dieser Sitzung und leerem `TickGame` zeigt, dass die Version nicht gelesen wurde.
+- *Prüfgrad:* Compile (0 Warnungen), `run_ci_checks.py` 70 Schritte grün, Prüfrahmen mit Selbsttest; im Spiel nicht
+  beobachtet (Vorhersage oben).
+
+### A1044 · Dunkelritter: Schild und Oblation auch auf einen Wiederbelebten (10.12.2026)
+- *Anlass:* TODO aus A1039, im Auftrag „kritische prüfung der gesamten heilkonzepte … fehlerbeseitigung“.
+- *Befund:* `DRK_Reborn.CanUseOnLowestBelow` übersprang ein Mitglied unter Temporärer Unverwundbarkeit (Status 418) –
+  Upstream 352f77f8f, ohne Grund. Im Kampf: Ein Raidwide gleich nach dem Schutzfenster traf den Wiederbelebten ohne
+  Barriere, obwohl The Blackest Night (7 s) und Oblation (10 s) das Fenster (5 s) überdauern.
+- *Messung* (ACT-Mitschnitt 09.12.2026, `Network_30307_20261209`; Umfang: dieser eine Mitschnitt von dreien, weil eine
+  einzige angenommene Barriere die Frage beantwortet und die Gesundheit beim Wiederbeleben vom Inhalt kaum abhängt
+  [Schätzung]): 49 Schutzfenster; Gesundheit bei Schutzbeginn kleinster Wert und Median 21 % (Zeile 39 nach Zeile 26 mit
+  Status 1A2); fremde Status im Fenster u. a. Taurochole, Barriere aus Göttliche Umarmung, Seraphenbelehrt – Barrieren
+  kommen auf ihm an.
+- *Entscheidung:* Filter gestrichen; Loop mit Optionen, Abwägung und Falsifikation in Konzept 10, „Der Wiederbelebte“;
+  Konzept 07 verweist darauf. Beide Optionen ab Werk aus. Kein eigenes Prüfskript (Begründung im Konzept).
+- *Prüfgrad:* statisch am Code, Compile; im Spiel nicht beobachtet – die Wirkung zeigt das Spiel am Ziel der Barriere.
+
+### A1045 · Die günstigere Sofortheilung vor der teuersten, für alle vier Heiler (10.12.2026)
+- *Anlass:* TODO aus A1040 (N6), im Auftrag „kritische prüfung der gesamten heilkonzepte … fehlerbeseitigung“; seine
+  Vorgabe vom 10.12.2026: „es ist in solchen fällen nicht das mittel erster wahl“.
+- *Befund:* Gelehrter, Weiser und Astrologe nahmen bei einem Fehlbetrag Weise Voraussicht, Taurochole oder die letzte
+  Ladung Essenzielle Würde, auch wo Revitalisierung, Druochole oder Kongruenz das Fehlende deckten; im Kampf fehlte die
+  teure Heilung beim nächsten Tankbuster (45 s, 45 s, 40 s Abklingzeit; Spielblätter, xivapi v2, 10.12.2026).
+- *Umsetzung:* Eine Stelle für alle vier: `CustomRotation.ChooseLastResort` (Fehlbetrag, dann Deckung über
+  `CheaperHealCover`: dasselbe Ziel, kleinste gemessene Heilmenge im Gebiet). Weißmagier darauf umgestellt
+  (`TetragrammatonCover` und die Teildatei `WHM_Reborn.HealTarget.cs` entfallen, einziger Leser war der Zweig);
+  Gelehrter in beiden Zweigen von Weise Voraussicht und im Auslöser von Recitation, Weiser bei Taurochole, Astrologe im
+  Fähigkeits- und im GCD-Pfad. `ObjectHelper.NeedsLastResortHeal` hatte danach keinen Aufrufer und ist entfernt (Verweise
+  in Code, Konzept 07 und Prüfskript nachgezogen; es fragte nur `LastResortShortfall > 0`, das bleibt). Optionstexte
+  nennen die günstigere Heilung. Loop in Konzept 07, „Die günstigere Sofortheilung je Heiler“; Anforderung L4
+  erweitert.
+- *Prüfmittel:* `check_emergency_heal_threat.py` prüft die gemeinsame Wahl und die Pfade aller vier Heiler, Selbsttest
+  beider Seiten je Teil.
+- *Prüfgrad:* statisch am Code, Compile (0 Warnungen); im Spiel nicht beobachtet – Zeile „last-resort heal covered: …“
+  zeigt jede Deckung. Keine Prüfrunde gesehen.
+
+### A1046 · Autoangriffe im letzten Ausweg: gemessen, widerlegt, zurückgebaut; Lernsperre vollständig (10.12.2026)
+- *Anlass:* TODO „Autoangriffe messen für den letzten Ausweg“ aus A1040, im Auftrag „kritische prüfung der gesamten
+  heilkonzepte … fehlerbeseitigung“: Unter Aggro gab der letzte Ausweg die Vollheilung frei, auch wo Cure II die nächsten
+  Schläge abfing.
+- *Gebaut und nicht ausgeliefert:* `AutoAttackStream` (je Gegner und Mitglied größter Schlag und kürzester Takt) und im
+  Aggro-Zweig von `DataCenter.LastResortDeficit` die Summe der Schläge in der Reichweite statt des ganzen Fehlbetrags;
+  Grundlage der Mitschnitt vom 09.12.2026.
+- *Unabhängige Prüfung* (eine Runde, Register `review_rounds.json`): ein Befund hoher Schwere – Sofortaktionen ohne
+  Zauberleiste, Folgetreffer und DoT-Ticks galten unter Aggro als null; vorher deckte die Aggro sie mit. Am Mitschnitt
+  nachgerechnet (Umfang: der ganze Mitschnitt vom 09.12., 13 880 Zeitpunkte angegriffener Mitglieder, davon 9528
+  gemessen): Autoangriffe allein übertrafen die Vorhersage in 3 Zeitpunkten um die Linie, mit Sofortaktionen und
+  DoT-Ticks in 48 (bis 40 Punkte), mit Folgetreffern in 126; Sofortaktionen derselben Gegner bis 56 % der maximalen
+  Gesundheit. Auch mit Sperre nach dem ersten solchen Treffer blieben 12 von 7766 (bis 38 Punkte): der erste ist nicht
+  vorhersagbar. Befund am Vorgehen: Die Prämisse „Schaden unter Aggro sind Autoangriffe“ hatte ich nicht geprüft; ich
+  hatte die Schläge gemessen, nicht den Schaden unter Aggro.
+- *Entscheidung* (Loop in Konzept 07, „Autoangriffe im letzten Ausweg“, Anforderung L7 neu gefasst): Aggro bleibt
+  ungemessen, die Vollheilung frei wie vor A1046. Jede messende Bauart behält den ersten Treffer ohne Zauberleiste als
+  Preis; die einzige, die ihn beseitigt (je Gegnerart im Gebiet lernen), bleibt beim Boss ungemessen, wo der Tankbuster
+  kommt, für den Benediktion aufgespart werden sollte. Bilanz des Rückbaus: `AutoAttackStream` war nie committet, hatte
+  außer dem Aggro-Zweig keinen Leser; mit ihm entfallen die Verdrahtung in `Watcher.Universal`, `TargetUpdater`,
+  `RotationSolverPlugin` und seine Muster im Prüfskript.
+- *Lernsperre* (mittlere Befunde M2, M3, die L5 verletzten): `LastResortDeficit` liefert jeden Treffer, auf dem ein
+  Halt ruht (`LastResortRelied`), nicht nur den größten; `LastResortHeal` wertet einen Halt bei jedem Stand vom Landen
+  bis eine GCD-Länge danach, nicht nur am Ende; endet der Kampf, gilt ein Halt, dessen Treffer gelandet ist, beim Tod des
+  Mitglieds als gescheitert, statt ungewertet zu verfallen. Im Kampf: Ruhte ein Halt auf zwei Treffern und war der
+  kleinere unterschätzt, hielt er beim nächsten Mal allein wieder; fiel das Mitglied auf 3 % und fing die Benediktion es
+  auf, wiederholte sich der Halt; starb es daran und die Gruppe danach, lernte die Regel nichts.
+- *Übrige Befunde:* M1 (Gegner außerhalb der Gegnerliste), N2, N3 mit dem Rückbau gegenstandslos; N1 (Zahlen im
+  Konzept: 139 statt 423 Paare, Mediane der Paare als Schläge ausgegeben) berichtigt; N4 (Prüfskript als Surrogat)
+  gegenstandslos, das Skript verlangt den ganzen Fehlbetrag im Aggro-Zweig.
+- *Prüfmittel:* `check_emergency_heal_threat.py`: ganzer Fehlbetrag unter Aggro, jeder tragende Treffer in der Liste und
+  im Merken, Wertung ab dem Landen, Wertung beim Kampfende; Selbsttest beider Seiten, dazu die alten Formen (nur der
+  größte, erst nach einer GCD, ungewertet beim Kampfende); am Stand 79c043868 schlagen die vier neuen Teile an.
+- *Vorhersage:* die aus A1040 (`last-resort-held`, `last-resort-hold-survived`) gelten weiter; die Lernsperre schlägt
+  jetzt auch bei einem Einbruch zwischen Landen und Wertung an, „last-resort heal hold underestimated“ also öfter, wenn
+  ein Anteil zu klein war.
+- *Prüfgrad:* statisch am Code, Compile (0 Warnungen), Prüfskript; Nachstellung am Mitschnitt für die verworfene Bauart.
+  Die Neufassung von L7, der Rückbau und die Lernsperre hat keine Prüfrunde gesehen.
+
+### A1047 · Serie, Pause der Serie und Dauer der Flächenserie senken über Spielversionen (10.12.2026)
+- *Anlass:* TODO-Defekt „Schützend gelesene gelernte Speicher ohne Senkung“, im Auftrag „kritische prüfung der gesamten
+  heilkonzepte … fehlerbeseitigung“ und „Bitte mache dort weiter, wo du aufgehört hast“; Anforderung seine Vorgabe vom
+  28.10.2026 („bestätigt … oder eben falsifiziert“), Entscheidung „asymmetrisch“ (29.10.) nur für die einsparende Seite.
+- *Befund:* `HitSeriesOnPlayer`, `HitSeriesGapOnPlayer` und `AreaSeriesSpan` stiegen nur. Ein Patch, der eine Serie kürzt,
+  ließ die Glocke für immer auf Auslöser warten, die nicht kommen, und zählte eine Minderung nicht, die bis zum echten
+  Ende der Flächenserie stand.
+- *Umsetzung:* Konzept 13, „Stufe 6“ (Optionen (0) bis (d), Entscheidung (b)). Je Speicher ein `RevisedStore`
+  (`OtherConfiguration.cs`), die Dateien laden über ihn. Saubere Messung ist eine ganze Serie an ihrem Ende:
+  `HitSeries.Close` beim Ablauf ihres Fensters (Zahl und längste Pause), die Flächenserie, wenn dieselbe Aktion nach
+  einer Wirkzeit wieder landet (`Watcher.AreaDamage.SeriesShare`). Ein Anstieg mitten in einer Serie geht sofort als
+  unsaubere Messung ein. Die drei `Save*`-Methoden hatten danach keinen Aufrufer und sind entfernt
+  (`fork_placement.json` nachgezogen). Kopfzeile des `DefenseTrace.log`: „series revisions: …“.
+- *Nicht mit:* `TankbusterMarkerHits` (Textschlüssel, ein Treffer einer anderen Aktion ersetzt den Eintrag), Rest des
+  TODO-Defekts; die gelernten Merkmale außerhalb von Konzept 13 als neuer TODO-Punkt.
+- *Eigener Fehler, im selben Zug berichtigt:* Im Konzept stand zuerst, bei Trefferzahlen liege jede kleinere ganze Zahl
+  „bis 20“ unter der Toleranz; die Toleranz ist 1,05/0,95 (rund 10,5 %), also bis 10. Darüber widerlegt erst ein Abfall um
+  mehr als ein Zehntel; Preis im Konzept.
+- *Prüfmittel:* `check_learned_writes.py` erweitert: Revision und Laden je Speicher, Endstand sauber, Anstieg unsauber,
+  Schließen der Glockenserie, Schreibsperre für die drei Tabellen; Selbsttest beider Seiten. Am Stand 797ca2248 meldet
+  es elf fehlende Teile, am neuen keine. Dabei behoben: `evaluate_predictions.py` verwarf die Zeile „trace started“, eine
+  Vorhersage mit dieser Situation (A987, „foreign-plugin-exception-not-rsr“) blieb deshalb immer OPEN; Regressionsfall
+  schlug vor der Behebung fehl.
+- *Vorhersage:* Kopfzeile jeder Sitzung ab diesem Build „series revisions: hits game <Version>, method 1: … | gaps game
+  … | area spans game …“ (`series-revisions-head`); neben den gelernten Dateien liegen `HitSeriesOnPlayer.rev.json`,
+  `HitSeriesGapOnPlayer.rev.json` und `AreaSeriesSpan.rev.json`. Nicht wirksam wäre: „game NOT READABLE“ oder keine
+  `.rev.json`. Eine Widerlegung („hit series #…: taken-over … refuted“) erst nach einem Patch, der eine Serie kürzt.
+- *Prüfgrad:* statisch am Code, Prüfskript mit Regressionsfall, Compile; im Spiel nicht beobachtet. Keine Prüfrunde
+  gesehen.
+
+### A1048 · Markertreffer: Spielversion je Eintrag, Widerlegung eines später gelegten Treffers (10.12.2026)
+- *Anlass:* Rest des TODO-Defekts „Schützend gelesene gelernte Speicher ohne Senkung“ nach A1047, im selben Auftrag.
+- *Befund am Code:* Ein veralteter kürzester Verzug kostet nicht nur Abklingzeit, wie Konzept 13 („Im Kampf heute“) und
+  die Klasse dort sagten: `TankbusterMarkerWatch.LearnedHitOn` liefert nach Ablauf der gelernten Zeit keinen Rest über
+  null, `DataCenter.TankProtection` und `TankbusterForecast.AddLearnedCast` verlangen ihn. Legt ein Patch den Treffer
+  später, enden Plan und Erkennung vor ihm; eine geplante Unverwundbarkeit, die noch aussteht, kommt nicht. Konzept 13 an
+  beiden Stellen berichtigt (meine Aussage aus A1047 im selben Auftrag, vor dem Push).
+- *Umsetzung:* Konzept 13, „Stufe 6“, Markertreffer; Konzept 09, „Gelernt“. `TankbusterMarkerHit` trägt die Spielversion
+  der letzten Bestätigung und die gesammelten späteren Messungen einer anderen Version. Die Messung sitzt im Speicher
+  (`OtherConfiguration.MeasureMarkerHit`): andere Aktion ersetzt, dieselbe bestätigt bis Verzug mal Toleranz (der kürzere
+  bleibt), drei spätere in Folge in einer anderen Version, untereinander in der Toleranz, ersetzen ihn durch ihren
+  kürzesten – der gleichbleibende Abfall der Stufe 3 im Kehrwert, ohne neue Zahl (`SteadyReadings`, `Roll`). Zeile
+  „tankbuster marker …: … refuted …“. Nicht über `RevisedStore`: Textschlüssel, ein Wert je Marker, die Ersetzung ist keine
+  Höhe.
+- *Prüfmittel:* `check_learned_writes.py` sperrt Schreiben der Markertreffer außerhalb des Speichers. Prüfrahmen
+  (`revision_harness`): neues Orakel `Markers.cs` – sechs feste Fälle und 300 Zufallsläufe (102 Widerlegungen gesehen),
+  fünf neue Defekte im Selbsttest. Der erste Selbsttest fand zwei Lücken des Orakels: Eine spätere Messung in der
+  bestätigten Version und das Behalten gesammelter Messungen nach einer bestätigenden in unlesbarer Version blieben
+  ungesehen, weil Zufallsläufe solche Folgen kaum erzeugen; dafür die festen Fälle und Läufe mit häufig späten Treffern. Dabei behoben: Der Prüfrahmen baute seit A1047 nicht (zwei Stores mit demselben Sperrobjekt, das
+  `prepare.py` doppelt anlegte); Regressionsfall im Selbsttest von `prepare.py`. Der Rahmen läuft nicht in der CI, und
+  ich hatte ihn vor dem Commit von A1047 nicht laufen lassen.
+- *Am Auftragsende:* Upstream unverändert (`check_sync_state.py`, 10.12.2026). `check_source_updates.py`:
+  FFXIVClientStructs 6b8d80954 → 5910dbad7 (CI-Aktionen, Dokumentation und eine Überladung von `SetPose` in
+  `EmoteController`; RSR nutzt `EmoteController` nicht, Textsuche) – ohne Nutzen, eingetragen; XelsCombatAI weiter nicht
+  erreichbar. Eigener Fehler dabei: Ich trug zuerst eine vertippte kurze Id ein, das Werkzeug nahm sie an (die nächste
+  Messung hätte die Quelle wieder als bewegt gemeldet); berichtigt, und `--record` nimmt seitdem nur die ganze Id,
+  Regressionsfall im Selbsttest.
+- *Vorhersage:* Eine Widerlegung zeigt sich erst nach einem Patch, der einen Treffer nach einem Marker später legt –
+  keine maschinenlesbare Vorhersage. In der Datei `TankbusterMarkerHits.json` trägt jeder nach diesem Build bestätigte
+  Eintrag `"Game"` mit der Spielversion der Kopfzeile; fehlt es bei lesbarer Version nach einem Kampf mit dem Marker,
+  wirkt es nicht.
+- *Prüfgrad:* statisch am Code, Compile, Prüfrahmen gegen das Orakel mit eingesetzten Defekten; im Spiel nicht
+  beobachtet. Keine Prüfrunde gesehen.
+
+### A1049 · Gelernte Listen außerhalb der Schadenstabellen: Sichtungen der schädlichen Casts (10.12.2026)
+- *Anlass:* TODO „Gelernte Merkmale außerhalb von Konzept 13 über Spielversionen“, im Auftrag „mache dort weiter, wo du
+  aufgehört hast“.
+- *Erhebung:* alle 35 gelernten Einträge in `OtherConfiguration.Files`; 17 tragen die Stufen 1 bis 6, 18 nicht. Je
+  Speicher Leser, Richtung und Bauart in Konzept 13, „Stufe 7“ (Umfang: 18 von 18).
+- *Befund:* Konzept 08 sagte, ein veralteter schädlicher Cast koste „höchstens einen Versuch“, weil `SleepOutcomes` ihn
+  danach sperre. Das gilt nur, wenn der Schlaf das Wirken nicht stoppt; stoppt er es, sperrt nichts, und ein Patch, der
+  den Status entfernte, lässt jeden Cast weiter gestoppt werden (C248).
+- *Umsetzung:* `HarmfulEnemyCasts` bekommt die Sichtungen der Stufe 4 (`HarmfulCastSightings.json`, mit Sicherung);
+  `PenaltySighting`/`PenaltySightingRules` heißen jetzt `Sighting`/`SightingRules` und sind allgemein beschrieben. Mit:
+  jede Landung mit Merkmal. Ohne: eine Landung einer gelernten Aktion, die den Ort jedes gelernten Merkmals erreichte –
+  ein Mitglied, eines deiner Objekte, nur mit Schaden, für einen Status; irgendein Ziel für Stärken oder Heilen eines
+  Gegners – und nichts davon zeigte. Widerlegt liest `HarmfulCasts.Of` keine Merkmale; Zeilen „… refuted, its casts are no
+  longer worth stopping“ und „… harmed again - no longer refuted …“. Reiter „Harmful casts“: Zustand und Sichtungen.
+  Unterbrechbare Arten, Gefahrgebiete, Summen, Überschriebenes und Ränge bleiben ohne Widerlegung, mit Grund und Preis
+  in Konzept 13; die Crucible-Höchstwerte gehen als TODO „Crucible-Höchstwerte über Spielversionen“ weiter.
+- *Eigene Fehler:* (1) Ich hatte zuerst auch die unterbrechbaren Arten mit Sichtungen gebaut (Feld, Datei, Leser im
+  Brett). Eine Art, die in einem Kampf nicht zaubert, wäre nach zwei ruhigen Kämpfen widerlegt, und dann fehlte der
+  Unterbrecher gegen Confound; vor dem Commit zurückgebaut, Konzept 21 nennt den Grund. (2) Die erste Fassung zählte
+  jede Landung, die irgendein Ziel erreichte, als ohne – auch eine nur auf Gegnern für einen Status auf Mitgliedern;
+  vor dem Commit auf den Ort je Merkmal eingeschränkt. (3) Eine Schätzung (Wiederbelebung der Lamia erst nach einem
+  Tod) stand ungekennzeichnet im Konzept; gekennzeichnet.
+- *Prüfmittel:* `check_learned_writes.py` hält die sechs Teile der Verdrahtung; Selbsttest je Teil (sieben Fälle), am
+  Stand vor A1049 meldet es alle sechs. `check_learned_display.py` schlug auf die neue Datei ohne Reiter an; Reiter
+  erweitert. Prüfrahmen der Revisionen (Fall PENALTY prüft `SightingRules`) grün nach der Umbenennung.
+- *Nicht gemessen:* Das Fenstermodell (`window_layout_model.py`) bildet die Reiter der gelernten Listen nicht ab; die
+  drei neuen Spalten stehen in der gemeinsamen Tabelle mit Clipper wie die anderen Reiter.
+- *Vorhersage:* Nach einem Kampf mit einem gelernten schädlichen Cast liegt `HarmfulCastSightings.json` neben
+  `HarmfulEnemyCasts.json`, mit `"Game"` der Kopfzeile des `DefenseTrace.log` und `With` über null für jede Aktion, die
+  im Kampf ihren Status legte; fehlt die Datei bei lesbarer Version, wirkt es nicht. Eine Zeile „refuted, its casts are
+  no longer worth stopping“ ohne Patch dazwischen widerlegt die Regel (ein Status, der bei jeder Landung mit Schaden
+  kommt, blieb aus) – keine maschinenlesbare Vorhersage, weil eine Widerlegung erst nach einem Patch erwartet wird.
+- *Prüfgrad:* statisch am Code, Compile, Prüfskript mit Selbsttest, Prüfrahmen; im Spiel nicht beobachtet. Keine
+  Prüfrunde gesehen.
+
+### A1050 · Crucible-Werte je Rangstufe über Spielversionen (10.12.2026)
+- *Anlass:* TODO „Crucible-Höchstwerte über Spielversionen“ aus A1049, im selben Auftrag.
+- *Befund im Loop:* Der Plan aus A1049 (Zahl der Läufe in eigene Dateien, dann Revision für alle sechs Speicher) hätte
+  auch den Höchstwert über alle Läufe gesenkt. Der ist der Rückfall für einen Kader ohne gemessene Stufe; Läufe eines
+  starken Kaders hätten ihn für einen schwachen gesenkt (Messwert hängt am Kader, den RSR selbst wählt). Zweiter Befund:
+  Die Werte je Lauf (Verlust der Begleiter, Einsätze der Größe nach) stehen erst fest, wenn der letzte Begleiter das
+  Brett verließ, und der schwerste Einsatz je Kampf ist als Einzeleinsatz keine vergleichbare Messung – ein kurzer
+  Einsatz widerlegte sonst den schweren.
+- *Umsetzung:* Konzept 13, „Stufe 7“; Konzept 21, „Gelernte Werte und der Rang der Begleiter“. `RevisedStore` nimmt
+  einen Schlüsselfilter: Nur die Werte haben Schichten, die Laufzähler gehen aus der alten Datei unverändert in die
+  Tabelle. Drei Revisionen (`CrucibleFightLoadsByRank`, `CrucibleFightNetByRank`, `CrucibleFamiliarLossByRank`).
+  `LearnByRank` gibt jede Messung in die Revision, auch die niedrigere (bis dahin schrieb es nur höhere). Last,
+  Nettoverlust und Senke sauber am Kampfende; ein Einsatz und die Werte je Lauf unsauber beim Einsatz und sauber, sobald
+  der nächste Lauf seinen ersten Verlust meldet (`CloseRunLosses`), der schwerste Einsatz je Kampf als eine Messung je
+  Lauf. Höchstwerte über alle Läufe unverändert nur steigend. Kopfzeile des `DefenseTrace.log`: „crucible revisions: …“.
+- *Preis:* Werte aus der Datei vor den Revisionen tragen keine Spielversion; drei gleichbleibend niedrigere Läufe
+  derselben Stufe senken einen davon schon in dieser Version (Regel 7, gleichbleibender Abfall). Ein Kampf, den ein
+  Patch ganz harmlos machte (0 %), widerlegt nicht; der letzte Lauf einer Sitzung schließt seine Werte je Lauf nicht
+  sauber. Alles in Konzept 13.
+- *Prüfmittel:* `check_learned_writes.py` hält fünfzehn weitere Teile der Verdrahtung (Selbsttest für acht davon, am Stand vor
+  A1050 meldet es alle fünfzehn) und sperrt Schreiben der Rangtabellen außerhalb des Speichers. Testprogramm der
+  Revisionen: Fall „passthrough“ auf der Deklaration des Plugins, zwei neue Defekte; Selbsttest: alle 29 erkannt.
+- *Vorhersage:* `crucible-revisions-head` (maschinenlesbar): Die Kopfzeile jeder Sitzung trägt „crucible revisions:
+  loads game …“ mit lesbarer Spielversion. Nach dem ersten Lauf liegen `CrucibleFightLoadsByRank.rev.json` und die
+  beiden anderen `.rev.json` neben ihren Dateien, und die Laufzähler (ungerade Schlüssel) stehen weiter in den alten
+  Dateien und in keiner `.rev.json`; steht ein ungerader Schlüssel in einer `.rev.json`, wirkt der Filter nicht.
+- *Am Auftragsende:* Upstream unverändert (`check_sync_state.py`, 10.12.2026). `check_source_updates.py`: drei bewegt,
+  alle ohne Nutzen und eingetragen – FFXIVClientStructs 5910dbad7 → 9dcfe993e (Pfad der Animationspakete,
+  `PapLoadTableResourceHandle`, und Strukturen der IDA-Datei; RSR nutzt keinen davon, Textsuche), Henchman 57f4c0bd5 →
+  28a226013 (Wegfindung der Jagdaufträge, Multiboxing; kein Kampfverhalten), t3knical/DalamudPlugins fa6047a9a →
+  f286fa7ff (nur Downloadzahlen); XelsCombatAI weiter nicht erreichbar.
+- *Prüfgrad:* statisch am Code, Compile, Prüfskript mit Selbsttest, Testprogramm mit Mutanten; im Spiel nicht
+  beobachtet. Keine Prüfrunde gesehen.
+
+### A1051 · Kommentare ohne persönliche Anmerkungen (11.12.2026)
+- *Anlass:* Seine Rüge (11.12.2026): „was haben persönliche anmerkungen in den codekommentaren zu suchen? die
+  codekommentare sind zum verständnis des codes da, was er bewirken soll, nicht für persönliche anmerkungen“. Geprüft
+  vor der Zustimmung: Er hat recht. Die Kommentare des Forks trugen Zuschreibungen, Upstreams keine.
+- *Befund:* Am Stand vor der Behebung (HEAD 489 Zeilen in 179 von 707 geprüften Dateien, mit den endgültigen Mustern):
+  „On by default - the owner's rule (29.09.2026)“ an Voreinstellungen, „his note/question/proposal of …“, deutsche Zitate
+  aus dem Gespräch, „his ACT log of …“ an Messwerten, „my“, „I found“, „an addition of mine“ für eigene Arbeitsschritte;
+  im C#-Code unter `RotationSolver/` wie in Prüfskripten, Modellen, Hooks und Workflows. Upstream: 0 in 358 Dateien.
+  Eigener Fehler: Ich habe diese Kommentare über Monate selbst so geschrieben; Herkunft gehörte ins Archiv, in den
+  Kommentar gehörte der Grund im Kampf.
+- *Lesart:* Persönlich ist jede Zuschreibung an ihn oder mich, ein Zitat aus dem Gespräch, eine Sitzung oder ein
+  Mitschnitt als seiner. Stehen geblieben: Verweise auf Konzept und Archiv, Lesedaten von Spieldatenquellen, datierte
+  Spuren als Beleg ohne Person („trace of 18.10.2026, A327“), „he/his“ für den Spieler im Spielgeschehen, „the user“ für
+  den Nutzer, wo der Code mit dessen Eingabe arbeitet (`stop_check.py` liest seine letzte Nachricht).
+- *Umsetzung:* Jede Fundstelle umgeschrieben auf das, was der Code bewirkt und warum: Voreinstellungen mit ihrem Grund im
+  Kampf (aus Optionstext und vorhandenem Kommentar, kein erfundener Grund), Messwerte mit Umfang statt Person und Datum,
+  Zitate als englische Umschreibung ihres Inhalts, ein Verweis auf die A-Nummer, wo der Kommentar Herkunft brauchte. Im
+  Beschwörer-Modell heißt die Regel aus Konzept 12 („Seine Vorgabe“, Punkte 1 bis 6) jetzt „the phase rule“. Optionstexte
+  und Tooltips (Zeichenketten im C#-Code) geprüft: keine Zuschreibung. Regel: `code.md`, „Kommentare“, mit Verweis in
+  `pruefmittel.md`; Konzept 24, „Kommentare: Wirkung statt Zuschreibung“. Beim Umschreiben sichtbar geworden: Der
+  Kommentar über `LuxSolarisDecision` in `SMN_Reborn.cs` nannte Konzept 08 „Wann Lux Solaris zuendet“ über zwei Zeilen
+  umgebrochen, darum fand `check_concept_refs.py` ihn nie; der Titel lautet „Wann Lux Solaris zündet“, berichtigt.
+- *Prüfmittel:* `check_code_comments.py`, CI-Schritt „Check code comments carry no personal remarks“: Kommentare des
+  C#-Codes (Zeichenketten ausgenommen), Kommentare und Docstrings der Python-Skripte unter `.github/` und `.githooks/`,
+  Kommentare der Shell-Skripte und Workflows. Selbsttest beider Seiten (24 Zuschreibungen gefunden, 9 neutrale Fälle,
+  Zeichenketten und Python-Daten nicht). Am Stand vor der Behebung schlägt es an (489 Zeilen), am behobenen nicht, an
+  Upstream nicht. Eigener Fehler im ersten Entwurf: Die Ausblendung von Titeln in geraden Anführungszeichen nahm die
+  drei Anführungszeichen eines Docstrings für einen Titel und blendete jeden einzeiligen Docstring mit großem
+  Anfangsbuchstaben aus („The highest of the owner's levels“ blieb unentdeckt); behoben, Regressionsfall im Selbsttest.
+  Die Handsuche nach weiteren Wörtern (user, owner, request, proposal, reported, „his ACT log“, datierte Angaben) fand
+  Lücken der Muster („the user warned“, „the user's objection“, „of mine“, „his ACT logs“, „his results/goal/picture“,
+  „proposal of 06.11.2026“); die Muster sind darum erweitert, jede Klasse mit einem Fall im Selbsttest. *Grenze:* Eine
+  Zuschreibung ohne Schlüsselwort („the reason is the user's“) findet kein Muster. Zweiter eigener Fehler: Solange das
+  Skript nicht im Index stand, prüfte es sich selbst nicht (`git ls-files`); im Index meldete es einen eigenen Kommentar
+  mit einem über zwei Zeilen umgebrochenen Beispieltitel, umgeschrieben.
+- *Umfang:* erfasst 489 von 489 Musterzeilen in 179 Dateien; dazu die Handsuche über alle 707 Dateien und alle
+  Zeichenketten des C#-Codes. Bewusst stehen gelassen: 249 datierte Kommentarzeilen ohne Person (Lesedaten, Spuren mit
+  A-Nummer, Versionen).
+- *Prüfgrad:* statisch, Prüfskript mit Selbsttest, Compile (`cloud_build.sh`, 0 Fehler), alle CI-Prüfungen lokal
+  (`run_ci_checks.py`). Verhalten im Kampf unverändert: Geändert sind nur Kommentare, Docstrings und der Text der
+  Abweisung in `concept_first.py`. Keine Prüfrunde gesehen.
+- *Am Auftragsende:* Upstream unverändert (`check_sync_state.py`, 11.12.2026). `check_source_updates.py`: eine bewegt,
+  ohne Nutzen und eingetragen – xivintheshell cfaa25dc0 → 0d2ae2ef9 (der Simulator zeigt Soulsow auf dem Knopf von
+  Harvest Moon, solange Soulsow fehlt; nur seine Oberfläche, RSR führt beide Aktionen getrennt, `RPR_Reborn`);
+  XelsCombatAI weiter nicht erreichbar.
+
+### A1052 · Upstream 7.5.8.19: Ninja-Mudras über die Rotation, Fensterdarstellung; Quellen (12.12.2026)
+- *Anlass:* Sein Auftrag (12.12.2026): Upstream abgleichen, andere Repositories auf Aktualisierungen prüfen, nutzbaren
+  Inhalt im Loop abgleichen, dann Branch nach main, kompilieren, Release, neuer Branch.
+- *Upstream:* zwei Commits, f278d3ba6 (Tag 7.5.8.19), 207d2414c. Konflikte in `RSCommands_Actions.cs` (DoAction) und
+  `RotationSolverPlugin.cs` (Dispose). Gemergt in den Arbeits-Branch (933418803), der mit dem PR nach main geht; der
+  Merge dort hätte dieselben Konflikte gegen den älteren Stand von main ein zweites Mal gebracht.
+- *Je Änderung, Wirkung im Kampf und mit den Regeln des Forks:*
+  - `TryUseAction`: Jede Aktion geht über die Rotation; ab Werk `Use()`. Konflikt: Die Notfallheilung vor der
+    Warteschlange (A1036) bleibt vorne, sie ist nie ein Mudra; alles andere über `TryUseAction`. Kein anderer Pfad des
+    Forks drückt eine Aktion der Rotation an DoAction vorbei (Textsuche `.Use()` unter Commands, Updaters, Engine).
+    `PullGuard.NoteOwnAction` steht vor dem Drücken und schreibt nur einmal je Pull; ein zurückgehaltener Mudra ändert
+    daran nichts, weil der erste Druck schon geschrieben hat.
+  - `WaitingForActionUpdate`, `HoldAutomaticAbilities`: `GCD()` liefert nichts, der Fähigkeitenpfad nach dem befohlenen
+    oGCD nichts, auch keine Notfallheilung; beim Ninja bis zu einer Sekunde nach einem Mudra, bis das Spiel die nächste
+    Stufe zeigt, und solange eine Ninjutsu-Stufe ansteht. Vorher sperrte nur der Mudra-Status, der erst mit der Antwort
+    des Servers kommt: In dieser Lücke konnte ein zweiter Druck oder eine Fähigkeit die Folge zum Hasen machen. Die
+    Mudra-Prüfungen des Forks (Second Wind, Bloodbath im Ninja, Stolperfalle, Arm's Length, True North) stehen hinter dem
+    Halt und bleiben als zweite Sperre; sie zu entfernen brächte nichts und kostete Merge-Logistik.
+  - *Synergie, umgesetzt:* Der Ersatz-GCD D2 (Konzept 03, „Dynamische Rotation“) geht an `GCD()` vorbei, und `GCD()`
+    hält unter `WaitingForActionUpdate` mit Absicht. D2 hält dort jetzt ebenso; die Bedrohung „eine Rotation, die
+    absichtlich keinen GCD wählt“ aus der SWOT von D2 meldet die Rotation damit selbst, auch eine abgeleitete. Eigener
+    Fehler im ersten Entwurf: Ich begründete die Änderung mit einem Defekt beim Ninja (D2 drückt eine Waffenfertigkeit
+    in der Sekunde nach einem Mudra). Das Spielblatt widerlegt ihn: Jeder Mudra löst die Abklingzeit der
+    Waffenfertigkeiten von 0,5 s mit aus (Action 2259: AdditionalCooldownGroup 58; 18805: CooldownGroup 58, Recast 0,5 s;
+    Wirktext „Triggers the cooldown of weaponskills“). `DataCenter.DefaultGCDRemain` liest dieselbe Gruppe (über
+    Heated Split Shot 7411, CooldownGroup 58, `ActionManagerHelper.GetDefaultRecastTime`), `GcdIdleWatch.Frame` schließt
+    bei `DefaultGCDRemain > 0` die Leerlaufstrecke, und D2 greift dort nicht. Berichtigt vor dem Push.
+  - Ninja: `_sawActiveNinjutsu` ersetzt die Erkennung über die zuletzt gedrückte Aktion; Kassatsu wird nicht mehr für
+    den Burst gehalten, sobald eine Stufe gesehen wurde. Die Änderungen des Forks am Ninja (Goka gegen Hyosho, Hellfrog
+    gegen Bhavacakra, Heilfähigkeiten) liegen an anderen Stellen und mergten ohne Konflikt; `SetNinjutsu` bleibt der
+    einzige Weg zum Ziel, und `TryUseAction` verweigert nur einen schon gesendeten Schritt.
+  - Fensterdarstellung: Deckkraft und Unschärfe je Fenster (`WindowAppearanceStore`), Einstellungsfenster anheftbar und
+    durchklickbar. Nur Fenster mit `IWindowAppearance`; keines der Fork-Fenster setzt es um, ihr Verhalten bleibt.
+  - RebornMaterial 7.5.8.12 → 7.5.8.14: refscan nach dem Build, 0 nicht auflösbare Referenzen in RebornMaterial,
+    ECommons und RotationSolver.
+- *Falsifikation der D2-Änderung:* (1) kein Defekt – für den Ninja gilt das (siehe oben); die Bedingung hält den
+  Vertrag des Signals für jede Rotation, die es meldet, und kostet eine Abfrage. (2) Option falsch – das Signal des
+  Ninja gilt höchstens eine Sekunde und nur, solange die Stufe sich nicht ändert; eine Rotation, die es dauerhaft
+  meldete, hielte auch ihren eigenen GCD, D2 änderte daran nichts Gutes. (3) ausgeliefert, nichts ändert sich – für
+  die mitgelieferten Rotationen erwartet; die Bedingung wirkt erst bei einem Signal ohne Abklingzeit der
+  Waffenfertigkeiten. Keine Vorhersage: Im Spiel ist keine Änderung zu erwarten.
+- *Quellen (`check_source_updates.py`, 12.12.2026):* sechs bewegt, keine mit Nutzen, alle eingetragen.
+  FFXIVClientStructs 9dcfe993e → 8de5337fa (Prüfwerkzeug CP0006, `HousingManager.RequestWardInfo` nicht mehr
+  statisch; RSR nutzt keines davon), Dalamud 2f9bd3396 → ccac3bfac (Abzeichen in der Oberfläche, Build 15.0.4.3),
+  ECommons d8bc8ebf9 → 0c175f096 (Marktbrett und Textvergleich), RebornMaterial 345836d33 → 754ebd5b0 (was 7.5.8.14
+  bringt, kommt mit Upstream; 7.5.8.15 nur ein Ko-fi-Knopf, darum bleibt Upstreams Pin), lalalazy de1da9cee → e2974d5d1
+  (Bibliothekstausch, Versionen), t3knical/DalamudPlugins f286fa7ff → fed27a4e1 (Downloadzahlen); XelsCombatAI weiter
+  nicht erreichbar.
+- *Prüfgrad:* statisch am Code und am Diff, Compile (0 Warnungen, 0 Fehler), refscan; Konzepte 03 („Rotation wartet,
+  Rotation hält“, D2) und 07 fortgeschrieben. Im Spiel nicht beobachtet. Keine Prüfrunde gesehen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
@@ -30675,3 +31520,5 @@ geben den Stand vom 14.10.2026 wieder.
 | C244 | A1015 (06.12.2026), Konzept 21 (SWOT des Tauschs, Gegenthese aus A1013) und Bericht: Ausweichen als Beispiel eines Werts, den die Skala nicht zählt | Widerrufen in A1016: Die Skala zählt Ausweichen auf dem physischen Teil der Last (`GearFold.Add`, seit A570); gemessen wirkt es auf Auto-Angriffe, nicht auf Magie. |
 | C245 | Konzept 21, Schritt 3: „Nicht gezählt: Blockstärke (wie oft du blockst, ist unbekannt) … die Liste unterschätzt diese Stücke, sie überschätzt keines“ | Widerlegt in A1016: 28,2 % der Treffer auf ihn wurden geblockt (19 Mitschnitte). Seit dem Verkauf nach Skalenwert (A1009–A1015) kostet das Unterschätzen Schutz. |
 | C246 | A1018 (06.12.2026) und Bericht: „Im Lauf fiel kein Begleiter; es gab nichts wiederzubeleben“ (Lauf 06.12. ab 10:39) | Widerlegt in A1020: Der ACT-Mitschnitt zeigt den Raptor um 10:49:48 im Sirenen-Kampf gefallen, mit einem Horn im Inventar und Weg vor dem Endkampf. Die Spur des alten Builds hatte keine Zeile für einen Sturz. |
+| C247 | Mein Zwischenstand am 09.12.2026: drei gescheiterte Vorhersagen „harmlos“ (Ausnahme beim Speichern, Kampfbeginn beim Laden des Plugins, fehlende Talerregen-Zeile) | Widerlegt in A1030 auf seine Frage: Jede zeigte eine Ursache mit möglicher Folge (verlorene Speicherung, Kampfzeit ab dem Laden, ungeprüfte Regel); im TODO |
+| C248 | Konzept 08, Tabelle der gelernten Dateien (A995): „Ein veralteter Eintrag kostet höchstens einen Versuch, den `SleepOutcomes` danach als nicht stoppbar sperrt“ | Widerlegt in A1049: `SleepOutcomes` sperrt nur, was ein Schlaf nicht stoppt; stoppt er das Wirken, kehrt der Stopp bei jedem Cast wieder. Seitdem Sichtungen je Spielversion. |

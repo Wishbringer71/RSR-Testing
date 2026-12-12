@@ -119,14 +119,14 @@ internal static class CrucibleBoard
 	// (ECommons EffectEntry.AttackType; the third byte of ACT's effect flags) - the game's layout of a hit, not a tuned value.
 	private const int AspectShift = 4;
 
-	// A582: the weakness bonus measured in his logs of 04 and 05.11.2026 - 18 pairs of enemies of one resistance grade on the
+	// A582: the weakness bonus measured in 18 pairs of enemies of one resistance grade on the
 	// first board, weighted 1.271 -, until this board measures its own. A fallback from measurement, not a game value.
 	private const float WeaknessBonusFallback = 0.27f;
 	private static readonly Dictionary<byte, HashSet<uint>> _hitElements = [];
 
 	// A586: the familiars' damage by source since RSR loaded - auto-attack, Trick, Tempered Release, the rest (Parting Blow's
-	// Aetheric Burst) -, and the shares measured on the first board in his logs of 04 and 05.11.2026 (74,200 damage of all
-	// familiars: 32, 18, 19 and 32 %) until every source has hit.
+	// Aetheric Burst) -, and the shares measured on the first board (74,200 damage of all familiars: 32, 18, 19 and 32 %)
+	// until every source has hit.
 	private static double _familiarAuto, _familiarTrick, _familiarRelease, _familiarOther;
 	private static readonly (float Auto, float Trick, float Release, float Parting) FamiliarSharesFallback = (0.32f, 0.18f, 0.19f, 0.32f);
 	private static readonly Dictionary<uint, HashSet<uint>> _actionElementsSeen = [];
@@ -150,8 +150,8 @@ internal static class CrucibleBoard
 
 	// A830: the player's own damage on the enemies since RSR loaded - all of it and its physical and magic parts by the attack
 	// type of each hit -, and per action his critical and his plain hits, for his share of the team's damage and what a
-	// critical hit adds. Until measured, his log of 15.11.2026 (ACT, Crucible, two sessions): 68 % of the team's damage was
-	// his, a critical hit dealt 1.42 times a plain one - fallbacks from measurement, not game values.
+	// critical hit adds. Until measured, as measured in two Crucible sessions: 68 % of the team's damage was the player's,
+	// a critical hit dealt 1.42 times a plain one - fallbacks from measurement, not game values.
 	private static double _playerDamage, _playerPhysical, _playerMagic;
 
 	// Review A830: the familiars' damage by its kind, and the player's damage taken in all and from enemy auto-attacks - the
@@ -161,8 +161,8 @@ internal static class CrucibleBoard
 	private const float PlayerShareFallback = 0.68f;
 	private const float CritGainFallback = 0.42f;
 
-	// A830: until measured, the share of his damage taken that came from enemy auto-attacks in his log of 15.11.2026 (ACT,
-	// board 2: 3,239 of 5,631) - a fallback from measurement, not a game value.
+	// A830: until measured, the share of the player's damage taken that came from enemy auto-attacks, as measured on board 2
+	// (3,239 of 5,631) - a fallback from measurement, not a game value.
 	private const float AutoTakenFallback = 0.57f;
 
 	// The game's mark of a critical hit in an effect's first parameter (ACT's effect flags 0x2000, measured 15.11.2026).
@@ -200,7 +200,7 @@ internal static class CrucibleBoard
 
 	// A1016 (concept 21, "Wirkungen außerhalb der Skala"): the hits on the player since RSR loaded that landed and those he
 	// blocked; per action the damage of its plain hits; the cut of each blocked hit against them per point of block strength
-	// worn; the damage per aspect. Until measured, his 19 Crucible logs of 11.11.-05.12.2026 (ACT, 2549 hits on him): 28 % of
+	// worn; the damage per aspect. Until measured, 19 Crucible ACT logs (2549 hits on the player): 28 % of
 	// the hits blocked, a block cut 21 % without block strength - fallbacks from measurement, not game values.
 	private static int _hitsLanded, _hitsBlocked;
 	private static readonly Dictionary<uint, (double Sum, int Hits)> _plainByAction = [];
@@ -212,8 +212,8 @@ internal static class CrucibleBoard
 	private const int PlainHitsForCut = 3;
 	private const int BlocksMeasured = 10;
 
-	// A1019: the familiars felled since RSR loaded, against the fights ended. Until ten fights, his logs of 11.11.-05.12.2026
-	// (ACT, 223 fights on the boards): 8 falls - a fallback from measurement, not a game value.
+	// A1019: the familiars felled since RSR loaded, against the fights ended. Until ten fights, as measured in 223 fights on
+	// the boards: 8 falls - a fallback from measurement, not a game value.
 	private static int _familiarFalls;
 	private const float FallsPerFightFallback = 8f / 223f;
 	private const int FightsForFalls = 10;
@@ -333,8 +333,8 @@ internal static class CrucibleBoard
 	// A1026 (concept 21, "Wirkungen außerhalb der Skala", stage 4): the player's TP gains in fights by size, each taken back to
 	// what it is without the TP accumulation worn; the TP recovered after an Intentional Combo against the recoveries the
 	// chance worn let expect; his hits; his crits with critical hit power worn apart from the others. A recovery gives 100
-	// TP (his logs of 11.11.-06.12.2026: every one of ten, 125 with +25 % TP accumulation), and until five are expected the
-	// rate stands at his logs' 10 of 22.75 expected - fallbacks from measurement, not game values.
+	// TP (measured: every one of ten, 125 with +25 % TP accumulation), and until five are expected the rate stands at the
+	// measured 10 of 22.75 expected - fallbacks from measurement, not game values.
 	private static int _tpLast = -1;
 	private static DateTime _tpLastAt;
 	private static readonly Dictionary<int, int> _tpGains = [];
@@ -635,8 +635,11 @@ internal static class CrucibleBoard
 			}
 
 			// A729: and at the team's rank, the run counted with the net loss.
-			byRank = LearnByRank(OtherConfiguration.CrucibleFightNetByRank, _fight, _teamRank, netPercent, true);
-			byRank |= LearnByRank(OtherConfiguration.CrucibleFightNetByRank, dipKey, _teamRank, dipPercent, false);
+			// A1050: a fight at its end is a whole reading.
+			byRank = LearnByRank(OtherConfiguration.CrucibleFightNetByRank, OtherConfiguration.CrucibleRankStore.Net, _fight,
+				_teamRank, netPercent, true, true);
+			byRank |= LearnByRank(OtherConfiguration.CrucibleFightNetByRank, OtherConfiguration.CrucibleRankStore.Net, dipKey,
+				_teamRank, dipPercent, false, true);
 		}
 
 		if (changed)
@@ -1429,8 +1432,8 @@ internal static class CrucibleBoard
 		DefenseTrace.Line($"crucible agents ({when}): {team} | {field} | {StateAndConditions()}");
 	}
 
-	// A576: whether RSR was on and which of the game's states that turn it off or end its update were set - his report of
-	// 05.11.2026 that turning RSR on at the horn screen did not stay.
+	// A576: whether RSR was on and which of the game's states that turn it off or end its update were set - RSR turned on
+	// at the horn screen did not stay on.
 	private static string StateAndConditions()
 	{
 		var flags = new List<string>();
@@ -1716,6 +1719,12 @@ internal static class CrucibleBoard
 
 	private static readonly uint RankSlots = (uint)Enum.GetValues<RankSlot>().Length;
 
+	/// <summary>
+	/// A1050: whether a key of a store by rank holds a value, not the runs counted - the revision of the store (concept 13,
+	/// "Stufe 7") revises only the values.
+	/// </summary>
+	internal static bool IsRankValueKey(uint code) => code % RankSlots == (uint)RankSlot.Value;
+
 	// A729: the key of a value or of its runs at a rank in a store by rank; null where it leaves a uint.
 	private static uint? RankKey(uint key, int rank, RankSlot slot)
 	{
@@ -1757,28 +1766,26 @@ internal static class CrucibleBoard
 		return wide <= uint.MaxValue ? (uint)wide : null;
 	}
 
-	// A729: a value into its rank's heaviest, and a run counted there. The caller holds the store's gate.
-	private static bool LearnByRank(Dictionary<uint, int> store, uint key, int rank, int value, bool countRun)
+	// A729: a value at its rank, and a run counted there. A1050 (concept 13, "Stufe 7"): every reading goes into the store's
+	// revision, the lower one too - only it can refute a value of an earlier game version -, and the revision sets and saves
+	// the value; clean only for a whole value. Returns whether a run was counted, which the caller saves. The caller holds
+	// the store's gate.
+	private static bool LearnByRank(Dictionary<uint, int> store, OtherConfiguration.CrucibleRankStore which, uint key, int rank,
+		int value, bool countRun, bool clean)
 	{
 		if (rank <= 0 || RankKey(key, rank, RankSlot.Value) is not { } at || RankKey(key, rank, RankSlot.Runs) is not { } runs)
 		{
 			return false;
 		}
 
-		var changed = false;
-		if (!store.TryGetValue(at, out var known) || known < value)
+		OtherConfiguration.MeasureCrucibleByRank(which, at, value, clean);
+		if (!countRun)
 		{
-			store[at] = value;
-			changed = true;
+			return false;
 		}
 
-		if (countRun)
-		{
-			store[runs] = store.GetValueOrDefault(runs) + 1;
-			changed = true;
-		}
-
-		return changed;
+		store[runs] = store.GetValueOrDefault(runs) + 1;
+		return true;
 	}
 
 	// A729: the ranks to read for a team at <rank> - the measured ones at or below it, nearest first, until they count the
@@ -2286,7 +2293,7 @@ internal static class CrucibleBoard
 
 	/// <summary>
 	/// A586 (concept 21, "K1 über alle Schadensquellen"): the share of familiar damage each source carries - measured over
-	/// every familiar's hits since RSR loaded once each source has hit, else the shares of the first board in his logs.
+	/// every familiar's hits since RSR loaded once each source has hit, else the shares measured on the first board.
 	/// </summary>
 	internal static (float Auto, float Trick, float Release, float Parting) FamiliarDamageShares
 	{
@@ -2780,12 +2787,14 @@ internal static class CrucibleBoard
 
 		if (_lossRun != _run)
 		{
+			CloseRunLosses();
 			_lossRun = _run;
 			_runFamiliarLoss = 0;
 
 			// A807: a run's first loss after its final fight ended (the familiar out leaving) still closes it.
 			_lossFinalOver = _finalOverRun == _run;
 			_runUseLosses.Clear();
+			_runUseMax.Clear();
 		}
 
 		_runFamiliarLoss += loss;
@@ -2814,6 +2823,11 @@ internal static class CrucibleBoard
 
 		var key = UseLossKey(battle);
 		var value = (int)Math.Min(int.MaxValue, loss);
+		if (!_runUseMax.TryGetValue(battle, out var runMax) || runMax < loss)
+		{
+			_runUseMax[battle] = loss;
+		}
+
 		bool heaviest;
 		bool byRank;
 		lock (OtherConfiguration.CrucibleFamiliarLossGate)
@@ -2824,9 +2838,10 @@ internal static class CrucibleBoard
 				OtherConfiguration.CrucibleFamiliarLoss[key] = value;
 			}
 
-			// A729: and at the team's rank, the run counted once per fight.
-			byRank = LearnByRank(OtherConfiguration.CrucibleFamiliarLossByRank, key, _teamRank, value,
-				_teamRank > 0 && _useRunCounted.Add(battle));
+			// A729: and at the team's rank, the run counted once per fight. A1050: a use is no whole reading - the fight's
+			// heaviest use is, once the run is over (CloseRunLosses).
+			byRank = LearnByRank(OtherConfiguration.CrucibleFamiliarLossByRank, OtherConfiguration.CrucibleRankStore.FamiliarLoss, key,
+				_teamRank, value, _teamRank > 0 && _useRunCounted.Add(battle), false);
 		}
 
 		if (byRank)
@@ -2898,12 +2913,17 @@ internal static class CrucibleBoard
 					changed = true;
 				}
 
-				byRank |= LearnByRank(OtherConfiguration.CrucibleFamiliarLossByRank, key, _teamRank, use, false);
+				byRank |= LearnByRank(OtherConfiguration.CrucibleFamiliarLossByRank, OtherConfiguration.CrucibleRankStore.FamiliarLoss,
+					key, _teamRank, use, false, false);
 			}
 
 			// A729: the run at the team's rank, counted once: the final fight's end closes it, a later use only adds to it.
-			byRank |= LearnByRank(OtherConfiguration.CrucibleFamiliarLossByRank, board, _teamRank, loss, _rankRunLearned != _run);
+			// A1050: so its values are whole only when the next run begins (CloseRunLosses); until then they rise unclean.
+			byRank |= LearnByRank(OtherConfiguration.CrucibleFamiliarLossByRank, OtherConfiguration.CrucibleRankStore.FamiliarLoss,
+				board, _teamRank, loss, _rankRunLearned != _run, false);
 			_rankRunLearned = _run;
+			_closingBoard = board;
+			_closingRank = _teamRank;
 		}
 
 		if (byRank)
@@ -2923,6 +2943,45 @@ internal static class CrucibleBoard
 
 	// A729: the run whose loss was last counted at its rank.
 	private static int _rankRunLearned = -1;
+
+	// A1050: the board and team rank of the run whose final fight closed its familiar loss; 0 when none waits to be closed.
+	private static uint _closingBoard;
+	private static int _closingRank;
+
+	// A1050: per fight of the run, its heaviest use.
+	private static readonly Dictionary<uint, uint> _runUseMax = [];
+
+	// A1050 (concept 13, "Stufe 7"): the run before is over - the next one reports its first loss -, so its values by rank are
+	// whole: the run's loss, its uses by size and each fight's heaviest use go in as clean readings, one each. A run its final
+	// fight did not close (left, or the familiar loss started in another run) has none.
+	private static void CloseRunLosses()
+	{
+		var board = _closingBoard;
+		_closingBoard = 0;
+		if (board == 0 || _closingRank <= 0 || _lossRun < 0 || _rankRunLearned != _lossRun || _runFamiliarLoss <= 0)
+		{
+			return;
+		}
+
+		var uses = new List<uint>(_runUseLosses);
+		uses.Sort((a, b) => b.CompareTo(a));
+		lock (OtherConfiguration.CrucibleFamiliarLossGate)
+		{
+			_ = LearnByRank(OtherConfiguration.CrucibleFamiliarLossByRank, OtherConfiguration.CrucibleRankStore.FamiliarLoss, board,
+				_closingRank, (int)Math.Min(int.MaxValue, _runFamiliarLoss), false, true);
+			for (var i = 0; i < uses.Count && i < FamiliarKeyStride - 1; i++)
+			{
+				_ = LearnByRank(OtherConfiguration.CrucibleFamiliarLossByRank, OtherConfiguration.CrucibleRankStore.FamiliarLoss,
+					(board * FamiliarKeyStride) + (uint)i + 1, _closingRank, (int)uses[i], false, true);
+			}
+
+			foreach (var (battle, heaviest) in _runUseMax)
+			{
+				_ = LearnByRank(OtherConfiguration.CrucibleFamiliarLossByRank, OtherConfiguration.CrucibleRankStore.FamiliarLoss,
+					UseLossKey(battle), _closingRank, (int)Math.Min(int.MaxValue, heaviest), false, true);
+			}
+		}
+	}
 
 	/// <summary>K7 team size (A698): the most HP the familiars lost together in one run on <paramref name="board"/>; null before one was measured.</summary>
 	internal static int? FamiliarLossOf(uint board)
@@ -3107,7 +3166,9 @@ internal static class CrucibleBoard
 			}
 
 			// A729: and at the team's rank, the run counted.
-			byRank = LearnByRank(OtherConfiguration.CrucibleFightLoadsByRank, _fight, _teamRank, percent, true);
+			// A1050: a fight at its end is a whole reading.
+			byRank = LearnByRank(OtherConfiguration.CrucibleFightLoadsByRank, OtherConfiguration.CrucibleRankStore.Load, _fight,
+				_teamRank, percent, true, true);
 		}
 
 		if (byRank)
@@ -3137,7 +3198,7 @@ internal static class CrucibleBoard
 
 	/// <summary>
 	/// K1 (A549, A582): how much more a hit on a weakness deals on this board - measured where this board has measured it,
-	/// else the fallback measured in his logs. 0 outside the Crucible.
+	/// else the measured fallback. 0 outside the Crucible.
 	/// </summary>
 	internal static float WeaknessBonus => MeasuredWeaknessBonus ?? (DataCenter.IsInCrucible ? WeaknessBonusFallback : 0f);
 

@@ -105,8 +105,8 @@ public partial class CustomRotation
 	/// <remarks>
 	/// Arm's Length does not touch the hit that strikes it - "When you are struck by a physical attack,
 	/// the striker will be afflicted with Slow" - so its only worth in a defence is slowing the attacks
-	/// that follow, and that is a pack of ordinary enemies on the tank. The owner observed it cast on a
-	/// boss's tankbuster to no effect (01.10.2026); counted with the pack, a boss also let two enemies -
+	/// that follow, and that is a pack of ordinary enemies on the tank. Cast on a boss's tankbuster it
+	/// was seen to have no effect; counted with the pack, a boss also let two enemies -
 	/// boss and one add - read as a pull. Spent there, it is missing for the knockback it is the tank's
 	/// only answer to.
 	/// </remarks>
@@ -356,9 +356,8 @@ public partial class CustomRotation
 	/// </summary>
 	/// <remarks>
 	/// Reprisal acts on the enemy: every hit it deals during the 15 s is reduced, the tankbuster and the
-	/// raidwide alike (the owner's hint, 01.10.2026). Only when the raidwide lands after Reprisal has run out
-	/// and before it is back does using it now cost the party its 10 % at the raidwide. Then the owner's
-	/// criterion decides: who does going without put in serious danger. The tank meets its tankbuster with
+	/// raidwide alike. Only when the raidwide lands after Reprisal has run out and before it is back does
+	/// using it now cost the party its 10 % at the raidwide. Then the criterion decides: who does going without put in serious danger. The tank meets its tankbuster with
 	/// its own big mitigation already running - one of Rampart or the 40 % cooldown plus the short ones is the
 	/// standard answer (The Balance) - while the party has no personal tool of that size; party tools belong
 	/// on raid-wide damage (The Balance). So Reprisal waits when the tankbuster is on the player and he is

@@ -3,12 +3,12 @@
 
 CLAUDE.md holds what applies in every situation and loads whole into every session; the rest lies once in
 .claude/rules (loaded when a matching file is touched) and .claude/skills (loaded when invoked), each named in the
-table with its occasion (the owner's rule of 27.10.2026: in the repository, editable, no copies). What can go wrong
+table with its occasion (in the repository, editable, no copies). What can go wrong
 is silent: a rule file the table does not name is read by chance only; a path rule whose globs match nothing never
 loads; a rule file without `paths:` loads every session and saves nothing; a rule standing in two files ages in one
 of them; a skill without its name or description is never offered. This fails on each, and on a hook of any event
-that points at a script that does not exist. The REGEL at the top of CLAUDE.md is his text: its block is held against
-the checksum in regel.sha256, so no change to it passes unseen (issue #26, 16.11.2026); a change he made is recorded.
+that points at a script that does not exist. The REGEL at the top of CLAUDE.md is held against
+the checksum in regel.sha256, so no change to it passes unseen (issue #26, 16.11.2026); a deliberate change is recorded.
 
   check_rule_files.py                the repository
   check_rule_files.py --record-regel record the checksum of the REGEL as it stands now - only for his change

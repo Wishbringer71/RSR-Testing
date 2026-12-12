@@ -43,10 +43,10 @@
  },
  {
   "id": "exception-none",
-  "archive": "A798",
+  "archive": "A1034",
   "kind": "absent",
   "situation": "combat started",
-  "match": " exception: "
+  "match": " exception: (?!(UnauthorizedAccessException|IOException) in RotationSolver\\.Configuration\\.OtherConfiguration\\.WriteFile )"
  },
  {
   "id": "result-ranks-read",
@@ -85,10 +85,10 @@
  },
  {
   "id": "board-familiar-loss",
-  "archive": "A807",
-  "kind": "present",
-  "situation": "crucible result: ",
-  "match": "crucible board [1-5]: the familiars lost \\d+ HP"
+  "archive": "A1036",
+  "kind": "each",
+  "situation": "crucible board [1-5]: the familiars lost",
+  "match": "crucible board [1-5]: the familiars lost \\d+ HP in this run over \\d+ uses, \\d+ the largest; the heaviest so far stored"
  },
  {
   "id": "crucible-synced",

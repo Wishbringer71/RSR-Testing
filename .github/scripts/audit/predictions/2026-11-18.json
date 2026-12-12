@@ -1,10 +1,10 @@
 [
  {
   "id": "pull-no-opening-during-ready-check",
-  "archive": "A879",
+  "archive": "A1036",
   "kind": "absent",
   "situation": "pull: ",
-  "match": "pull: RSR opened .* ready check [0-9]+ not answered"
+  "match": "pull: RSR opened .* countdown 0,0 s \\| ready check open"
  },
  {
   "id": "pull-held-names-enemy",

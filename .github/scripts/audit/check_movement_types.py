@@ -9,10 +9,10 @@ movement command unchecked; upstream added the type to three actions by hand in 
 
 This reads every action with `AffectsPosition` from xivapi v2, PvE and PvP, maps it to its identifier through
 `ActionId.resx`, and requires a moving `setting.SpecialType` in its `Modify<Name>PvE` or `Modify<Name>PvP` under
-the job base classes (`layout.base_rotation_files`) or `RotationSolver/Rotations/Duties`. Until A756 PvP was left out as outside the owner's profile, and
+the job base classes (`layout.base_rotation_files`) or `RotationSolver/Rotations/Duties`. Until A756 PvP was left out as outside the player profile, and
 Onslaught, Plunge, Rough Divide and five more PvP jumps went out from 20 yalms unchecked (concept 25, "PvP: Bewegung"). Measured are every job action, the Blue Mage included, and every content action (Phantom jobs, Bozja, quest
 battles) that a rotation casts - a `<Name>.CanUse(` outside a comment; one nobody casts never moves the player through
-RSR. Until A519 the Blue Mage and all content actions were left out as outside the owner's profile, and J Kick, Flying
+RSR. Until A519 the Blue Mage and all content actions were left out as outside the player profile, and J Kick, Flying
 Frenzy, Phantom Kick and Occult Featherfoot went out unchecked. Actions that move the player but cannot be measured are
 listed in ACCEPTED with their reason; an accepted action that has a type by now is reported as stale. An unreachable
 xivapi skips the comparison: an outage is not a defect.

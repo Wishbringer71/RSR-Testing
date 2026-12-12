@@ -83,8 +83,8 @@ public sealed partial class SMN_Reborn : SummonerRotation
 	#endregion
 
 	#region Tracking Properties
-	// What the Searing Light rules decide from, and what they cost, for the owner to read during a
-	// fight - not for anybody to evaluate afterwards. The held time is the drift: every second the
+	// What the Searing Light rules decide from, and what they cost, to be read during a fight - not
+	// for anybody to evaluate afterwards. The held time is the drift: every second the
 	// big summon waits moves it, and every demi after it, out of the party's two-minute window.
 	public override void DisplayRotationStatus()
 	{
@@ -242,7 +242,7 @@ public sealed partial class SMN_Reborn : SummonerRotation
 		return base.HealSingleAbility(nextGCD, out act);
 	}
 
-	// Owner's rule: lowest percentage first, and the caster himself when there is nobody else.
+	// Lowest percentage first, and the caster himself when there is nobody else.
 	//
 	// It used to be TargetType.LowHP, which sorts by CURRENT health points, not by share. Those are
 	// different questions and the difference decides who gets the heal: a caster at full health can
@@ -302,8 +302,8 @@ public sealed partial class SMN_Reborn : SummonerRotation
 	}
 
 	/// <summary>
-	/// Whether Lux Solaris should go out now - the owner's rule, concept 08 "Wann Lux Solaris
-	/// zuendet", asked in its order: prohibitions, the radius, the heal landing in full, a member in
+	/// Whether Lux Solaris should go out now - concept 08, "Wann Lux Solaris zündet", asked in
+	/// its order: prohibitions, the radius, the heal landing in full, a member in
 	/// danger, and the expiry of Refulgent Lux.
 	/// </summary>
 	private bool LuxSolarisDecision(bool manual, out string why)
@@ -346,7 +346,7 @@ public sealed partial class SMN_Reborn : SummonerRotation
 		}
 
 		// The action's own AoE count, "Number of targets needed to use this action". The setting text
-		// binds (owner's rule), and for a heal a target is a hurt member: the self-centred heal path in
+		// binds, and for a heal a target is a hurt member: the self-centred heal path in
 		// ActionTargetInfo counts them so (GetCanAffects drops the full ones), for every use, the heal
 		// command included. By default it is 1 - "somebody in the radius is hurt".
 		var hurt = 0;
@@ -491,7 +491,7 @@ public sealed partial class SMN_Reborn : SummonerRotation
 			return true;
 		}
 
-		// The tincture under the own Searing Light whenever it is usable and at hand (his rule, A500), here as in every
+		// The tincture under the own Searing Light whenever it is usable and at hand (A500), here as in every
 		// other rotation of the fork: after the heal and defence passes and the shield ahead of a raidwide (A497). Where
 		// is "Tincture usage" alone; upstream's three potion switches (444388102) asked it again and are gone.
 		if (HasSearingLight && InCombat && UseBurstMedicine(out act))
@@ -531,16 +531,16 @@ public sealed partial class SMN_Reborn : SummonerRotation
 		// Which block to fall back into, and the answer is not fixed: it depends on where the player
 		// is standing. Ifrit is the strongest on paper - 632 potency per GCD against Titan's 464 -
 		// but that figure includes Crimson Cyclone, which is a gap closer into melee range. Run into
-		// a burst phase for it and the block is bought with a position risk the owner does not take.
+		// a burst phase for it and the block is bought with a position risk: the dash leaves a safe spot.
 		// Without the gap closer the ranking inverts inside the buff: Titan three attacks for 1300
 		// potency, Ifrit one to two for 800 to 1420, and Titan's are instant while Ifrit's second
 		// slot waits on Ruby Rite's cast time (concept 12).
 		//
 		// So Ifrit takes precedence only where its premise already holds - the player stands at the
 		// target anyway, so there is nothing to run into and the full block is free. Standing at the
-		// target means 0 yalms, hitbox to hitbox, the distance the game shows - the owner's own limit:
-		// "wenn der beschwörer bereits beim boss steht (0 yalm), dann wäre der gapcloser nur noch
-		// damage und kein risiko". Crimson Strike's reach (3 yalms) was used here before, and Crimson
+		// target means 0 yalms, hitbox to hitbox, the distance the game shows: a Summoner already
+		// standing at the boss moves nowhere, so the gap closer is damage and no risk there. Crimson
+		// Strike's reach (3 yalms) was used here before, and Crimson
 		// Cyclone pulls the player across exactly that distance. The movement safety check reads the
 		// same measure (ActionTargetInfo.StandsAtTarget), so both places answer "does the gap closer
 		// move him" alike. CrimsonCycloneDistance stays the player's limit for the gap closer itself.
@@ -592,8 +592,7 @@ public sealed partial class SMN_Reborn : SummonerRotation
 			: SummonBahamutPvE.Cooldown.WillHaveOneCharge(WeaponRemain);
 		// Only ahead of the summon that opens the burst - Solar Bahamut, or Demi-Bahamut below its
 		// level - unless another Summoner took that phase from us, which opens the minor summons as well
-		// (the owner's rule, concept 12: try the next burst phase "when another Summoner got there
-		// first"). Without the condition, a Summoner whose charge had come loose from Solar fired it
+		// (concept 12: try the next burst phase when another Summoner got there first). Without the condition, a Summoner whose charge had come loose from Solar fired it
 		// ahead of Bahamut or Phoenix and stayed off Solar for the rest of the fight.
 		var minorSummonsOpen = AnotherSummonerInParty && BurstPhaseHeldByAnother;
 		var burstAboutToStart = IsBurst && bigSummonReady
@@ -628,8 +627,8 @@ public sealed partial class SMN_Reborn : SummonerRotation
 		// a hard-cast Resurrection takes eight seconds: the buff fired now would run while the summon
 		// waits, and the last GCDs of the Solar phase would fall outside its 20 s. This asks what the
 		// next GCD IS NOT, so it is not the chicken-and-egg above - the summon still does not have to be
-		// announced first. The raise keeps its priority (the owner's safety rule), and the buff stays
-		// with Solar (concept 12) (A206).
+		// announced first. The raise keeps its priority, as a living member deals more than the buff adds,
+		// and the buff stays with Solar (concept 12) (A206).
 		var higherGcdFirst = nextGCD.IsTheSameTo(false, ResurrectionPvE, PhysickPvE);
 
 		if (mayFireSearingLight && !higherGcdFirst)
@@ -956,9 +955,8 @@ public sealed partial class SMN_Reborn : SummonerRotation
 		// looks: the weave slots behind the summon also lie before the first damage, but if both are
 		// taken (Lux Solaris, Addle, a potion) the buff lands behind the first Umbral Impulse - and
 		// since both cooldowns run from use, it then stays behind in every later Solar phase, the
-		// first Umbral Impulse unbuffed each time. That is the drift the owner reported ("cooldown von
-		// searing light ist später nicht fertig, wenn burst phase läuft"). The wait pulls it back each
-		// cycle. The trance runs 15s inside a 20s buff, so the phase still fits whole.
+		// first Umbral Impulse unbuffed each time: Searing Light's cooldown is not back when a later burst
+		// phase runs. The wait pulls it back each cycle. The trance runs 15s inside a 20s buff, so the phase still fits whole.
 		//
 		// Three arms, and the last two are what keep the wait from costing the phase itself: a charge
 		// that is already spent is not coming back inside this window, and below level 66 there is no
@@ -995,17 +993,15 @@ public sealed partial class SMN_Reborn : SummonerRotation
 		// short of ready used to count as settled: the summon went without it, the buff followed inside
 		// the phase, and its next cooldown ended later still.
 		//
-		// The bound follows a suggestion of the owner, put forward for checking, not as a rule: "es
-		// geht einfach um ein bis zwei sekunden am anfang ... den demi so zu verschieben, dass er erst
-		// startet, wenn searing light verfügbar ist ... die primal rota muss nicht beendet werden." The
-		// summon waits only for a buff that can still be woven into the GCD spent waiting - back
+		// The bound: a delay of a second or two at the start moves the demi to when Searing Light is
+		// ready, and the primal rotation need not be finished for it (concept 12). The summon waits only for a buff that can still be woven into the GCD spent waiting - back
 		// before that GCD's weave window closes, which is one GCD from now less the action-ahead
 		// margin that ends every weave window. A buff back any later would miss that window too and
 		// cost a second waiting GCD. What the waiting GCD is, is not chosen here: the primal branches
 		// decide, and a cast without weave room behind it (Ruby Rite) cannot carry the buff, so the
 		// summon then waits one more GCD. Every GCD waited shifts every later demi with it.
 		//
-		// With another Summoner in the party - the second half of the same suggestion - the charge is
+		// With another Summoner in the party the charge is
 		// not tied to this summon: the firing window above widens to every big summon and, when all of
 		// them are held, to the strongest primal block. So the summon does not wait for a cooling buff
 		// there at all; the charge goes out in the first window that rule opens once it is back.
@@ -1015,7 +1011,7 @@ public sealed partial class SMN_Reborn : SummonerRotation
 		// - Any Searing Light, not only our own. The buff does not stack and ours cannot be cast over a
 		//   running one (StatusProvide with StatusFromSelf = false). With a second Summoner's buff up,
 		//   ours was ready, could not go out, and the summon waited for his buff to run out - every
-		//   demi of the fight, the delay the owner named.
+		//   demi of the fight.
 		// - Burst switched off. The slot ahead of the summon is opened by burstAboutToStart, which reads
 		//   IsBurst; with burst off the buff never goes there, and a ready buff held the summon for good.
 		// - A summon that is not the burst one, unless another Summoner took the burst phase from us.

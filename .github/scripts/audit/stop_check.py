@@ -66,13 +66,12 @@ def prose(message):
     return message
 
 
-# His words that ask for every element of a set (CLAUDE.md, "Wenn er etwas sagt"); "allerdings" is none of them.
+# Words in the user's last message that ask for every element of a set (CLAUDE.md, "Wenn er etwas sagt"); "allerdings" is none of them.
 COMPLETE = re.compile(r"\b(?:vollständig\w*|umfassend\w*|alle[nrs]?)\b", re.I)
 EXTENT = re.compile(r"^\s*(?:[-*]\s*)?(?:\*\*)?Umfang(?:\*\*)?\s*:", re.M)
-# Text the harness wraps around or into a message: reminders, commands, notifications - not his words.
-# A967: he asked for the TODO to be worked through, and the turn ended with points open (three times rebuked, the
-# last on 21.11.2026: "warum sind dann immer noch todos offen?"). Only Defekte and Offene Arbeit count: technical debt
-# carries its own condition and waiting points wait on him or on data.
+# Text the harness wraps around or into a message: reminders, commands, notifications - not the user's text.
+# A967: a message asked for the TODO to be worked through, and the turn ended with points open. Only Defekte and
+# Offene Arbeit count: technical debt carries its own condition and waiting points wait on a decision or on data.
 ASKS_TODO = re.compile(r"\btodos?\b", re.I)
 TODO_FILE = Path(__file__).resolve().parents[3] / "TODO.md"
 WORKED_SECTIONS = ("## Defekte", "## Offene Arbeit")
@@ -96,7 +95,7 @@ def open_todo(path=TODO_FILE):
 TAGGED = re.compile(r"<(system-reminder|command-[\w-]+|local-command-[\w-]+|task-notification)>.*?</\1>", re.S)
 
 
-# A decision put to him (CLAUDE.md, "Vorlagen an ihn", his rule of 21.11.2026): it is his only once the problem is
+# A decision put to the user (CLAUDE.md, "Vorlagen an ihn"): it counts as one only once the problem is
 # described, a recommendation is given with its grounds, and both were worked in the loop to the plateau. The hook
 # finds the parts by name; whether they are thorough it cannot tell.
 ASKS_DECISION = re.compile(r"\bdeine\s+entscheidung\b|\bzur\s+entscheidung\b|\bentscheid(?:e|est)\s+du\b|"

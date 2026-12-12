@@ -28,9 +28,13 @@ Bedingungen schließen einander aus:
 | Stelle | Bedingung | Schicht |
 |---|---|---|
 | `CustomRotation_GCD.RaiseSpell`, Zweig `RaisePlayerBySwift` | wählt Spontanität **nur** bei `WeaponRemain <= 0.5f` | Auswahl |
-| `RSCommands_Actions.DoAction` | verweigert **jede** Fähigkeit bei `0 < DefaultGCDRemain <= 0.5f` | Ausführung |
-| `RSCommands_Actions.cs:40` | dieselbe Sperre im Klick-Gate (`DefaultGCDRemain`) | Ausführung |
-| `CustomRotation.Ability`, Einschiebesperre (`WeaponRemain <= 0.5f`) | dieselbe Sperre im Fähigkeiten-Dispatcher | Auswahl |
+| `RSCommands_Actions.DoAction` | verweigert **jede** Fähigkeit bei `0 < DefaultGCDRemain <= 0.5f`; heute im Fenster der Aktion (`ActionHelper.AbilityWindowFor`) | Ausführung |
+| `RSCommands_Actions.CanDoAnAction` | dieselbe Sperre im Klick-Gate (`DefaultGCDRemain`), heute `ActionHelper.AbilityClipWindow` | Ausführung |
+| `CustomRotation.Ability`, Einschiebesperre (`WeaponRemain <= 0.5f`, heute `ActionHelper.AbilityClipWindow`) | dieselbe Sperre im Fähigkeiten-Dispatcher | Auswahl |
+
+Das Fenster ist seit der Fork-Arbeit nicht mehr fest 0,5 s, sondern das gemessene Fenster vor dem GCD, ohne Messung 0,5 s
+(`ActionHelper.Timing`); der Zweig im GCD-Pfad fragt weiter fest `WeaponRemain <= 0.5f`. An der Kopplung ändert das
+nichts: Beide Bedingungen lesen dieselbe Uhr.
 
 Spontanität ist eine Fähigkeit. Die beiden Fenster decken sich bis auf den einzigen Punkt
 `DefaultGCDRemain == 0`. Daraus folgt das beobachtete Verhalten vollständig:
@@ -174,8 +178,8 @@ die Prüfung für ihre Begründung ein zweites Mal und schrieb deshalb „an ene
   die Wiederbelebung höchstens um diese Zeit. Dafür trägt die Zeile jetzt den richtigen Grund, und eine längere
   Bewegung wird erkennbar.
 
-**Warum er nichts verdrängt.** Nach ihm stehen in `EmergencyAbility` nur zwei Zweige, beide Second
-Wind für Nahkämpfer beziehungsweise physische Fernkämpfer bei Doom-Status. Für einen Rezzer ist dort
+**Warum er nichts verdrängt.** Nach ihm steht in `EmergencyAbility` nur ein Zweig: Second Wind für Nahkämpfer und
+physische Fernkämpfer bei Doom-Status. Für einen Rezzer ist dort
 nichts, was ausfallen könnte. Verbraucht wird ein Einschiebefenster, einmal je Gelegenheit.
 
 **Der Zielüberschreibungs-Fallstrick.** Wiederbelebungsaktionen führen keinen eigenen Zieltyp, sie
@@ -432,10 +436,10 @@ andere: Hartwirken kostet acht Sekunden GCD und lohnt nur, wenn es sonst niemand
 | Ausdruckskraft | Größenvergleich | „niemand außer mir" |
 
 Beide Fragen — die des Hartwirkens und die der Feder — laufen über
-`DataCenter.AnyLivingRaiser(excludeSelf)`. Derselbe Satz Rezzerjobs, dieselbe Bezugsmenge; der
-Parameter trägt den einzigen echten Unterschied. Die Feder fragt „kann das niemand richtig" und zählt
-den Spieler mit, weil ein lebender Rezzer statt ihrer den Zauber wirkt. Die Nur-Heiler-Modi fragen
-„kann es außer mir jemand", und dort ist der Spieler der Entscheidende.
+`DataCenter.AnyLivingRaiser(excludeSelf, healersOnly)`: dieselbe Bezugsmenge und dieselbe Stufenprüfung; die beiden
+Parameter tragen die beiden echten Unterschiede. Die Feder fragt „kann das niemand richtig", zählt jeden Rezzer und den
+Spieler mit, weil ein lebender Rezzer statt ihrer den Zauber wirkt. Die Nur-Heiler-Modi fragen „kann es außer mir ein
+Heiler" (`excludeSelf` und `healersOnly`, `CustomRotation_GCD`), und dort ist der Spieler der Entscheidende.
 
 Die Bezugsmenge folgt `RaiseType`. Bei `PartyOnly` und `PartyHealersOnly` bleibt es die Gruppe. Unter
 den Allianzmodi, `All` und `AllOutOfDuty` („Raise All.") zählt die Allianz mit, weil die anderen Allianzen echte
@@ -780,6 +784,11 @@ Entscheidungszeilen wären nur bei einem offenen Pfad gekommen, und bei 21 % lag
 **Mechanik, gemessen** (alle ACT-Mitschnitte vom 25.10. bis 03.11.2026, fünf Abende, jeder Spieler der Gruppe):
 - Wirktext: „Recently resurrected and temporarily invulnerable to most damage. Status ends upon execution of an
   action." (deutsch „Wird nach dem Ausführen eines Kommandos automatisch entfernt.", xivapi Status 418).
+- *Sein Hinweis (10.12.2026):* „Nach einem rezz ist man kurzfristig unverwundbar. Wenn man aber nicht auf einen Health
+  wartet und sofort wieder angreift, verschwindet diese mit dem gestarteten Angriff.“ Deckt sich mit dem Wirktext und
+  den 208 Fenstern; Fall vom 09.12.2026, 11:45 (A1036): Das Mitglied griff 1,25 s nach der Annahme an; 0,27 s später traf
+  es „Augen auf“ tödlich, das es unter dem Schutz nicht getroffen hätte. Welches Heilmittel ein Wiederbelebter bekommt,
+  regelt Konzept 07, „Der letzte Ausweg“ (A1040): die Vollheilung nur für Schaden nach dem Fenster.
 - 208 Fenster. Die Unverwundbarkeit endete auf die Millisekunde mit dem *Beginn* eines Zaubers (Zeile 20, etwa
   Vitra, Kurieren, Karfunkel-Beschwörung), mit jeder sofortigen Aktion, mit einem Gegenstand und mit dem Reittier. Ein
   Zauber kostet sie also schon beim Beginn, nicht erst bei der Wirkung.

@@ -1,0 +1,72 @@
+[
+ {
+  "id": "emergency-ahead-executed",
+  "archive": "A1038",
+  "kind": "present",
+  "situation": "emergency heal ahead of the queue: ",
+  "match": "emergency heal ahead of the queue: .+ #[0-9]+ executed, GCD left [0-9.,]+ s"
+ },
+ {
+  "id": "emergency-ahead-keeps-queue",
+  "archive": "A1038",
+  "kind": "each",
+  "situation": "emergency heal ahead of the queue: .+ executed, GCD left [0-9.,]+ s, game queue #[0-9]+",
+  "match": "game queue (#[0-9]+) -> \\1$"
+ },
+ {
+  "id": "last-resort-held",
+  "archive": "A1040",
+  "kind": "present",
+  "situation": "last-resort heal held: ",
+  "match": "last-resort heal held: .+ for .+ at [0-9]+ ?%, .+ #[0-9]+ in [0-9.,]+ s measured survivable"
+ },
+ {
+  "id": "last-resort-hold-survived",
+  "archive": "A1040",
+  "kind": "absent",
+  "situation": "last-resort heal held: ",
+  "match": "last-resort heal hold underestimated: "
+ },
+ {
+  "id": "last-resort-covered",
+  "archive": "A1040",
+  "kind": "present",
+  "situation": "last-resort heal covered: ",
+  "match": "last-resort heal covered: .+ for .+ at [0-9]+ ?%, the cheaper heal covers [0-9]+ ?% of [0-9]+ ?% missing"
+ },
+ {
+  "id": "last-resort-cover-held",
+  "archive": "A1040",
+  "kind": "absent",
+  "situation": "last-resort heal covered: ",
+  "match": "last-resort heal cover failed: "
+ },
+ {
+  "id": "hot-left-alone",
+  "archive": "A1041",
+  "kind": "present",
+  "situation": "heal over time left alone: ",
+  "match": "heal over time left alone: .+ at [0-9]+ ?%, heal over time [0-9.,]+ s, floor [0-9]+ ?%, no aggro, no hit or fall within a tick"
+ },
+ {
+  "id": "hot-left-alone-survived",
+  "archive": "A1041",
+  "kind": "absent",
+  "situation": "heal over time left alone: .+ at [0-9]+ ?%",
+  "match": "; off in this area$"
+ },
+ {
+  "id": "series-revisions-head",
+  "archive": "A1047",
+  "kind": "present",
+  "situation": " \\| commit [0-9a-f]+",
+  "match": "series revisions: hits game (?!NOT READABLE)[^,]+, method 1: [0-9]+ measured in it .+; gaps game .+; area spans game .+"
+ },
+ {
+  "id": "crucible-revisions-head",
+  "archive": "A1050",
+  "kind": "present",
+  "situation": " \\| commit [0-9a-f]+",
+  "match": "crucible revisions: loads game (?!NOT READABLE)[^,]+, method 1: [0-9]+ measured in it .+; net losses game .+; familiar losses game .+"
+ }
+]

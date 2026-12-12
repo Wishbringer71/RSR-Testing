@@ -29,8 +29,8 @@ internal static partial class DataCenter
 	/// health a heal can restore. <paramref name="who"/> names the first such member.
 	/// </summary>
 	/// <remarks>
-	/// <para>The owner's second stage: "die aktuelle hp liegt unter dem schadenswert. dann wäre aber eine heilung
-	/// sinnvoll bis max maxhp." A heal comes first where the hit reaches the health a member has; concept 08's table
+	/// <para>The second stage: where the current health is below the size of the hit, a heal up to full health
+	/// comes first. A heal comes first where the hit reaches the health a member has; concept 08's table
 	/// answers a hit below it with cover alone. Asked on the critical class's footing rather than at zero, as the
 	/// barrier of the holds is (A159, A283): a member the hit leaves at a few percent is lost to the next tick, so
 	/// the safe direction is to heal him first. The member is then missing at least one minus the hit's share minus
@@ -46,6 +46,171 @@ internal static partial class DataCenter
 	internal static bool AnnouncedHitCallsForHealFirst(out string who)
 	{
 		return AnnouncedHitDropsBelow(Service.Config.HealthForDyingTanks, true, true, out who);
+	}
+
+	private static readonly List<(uint Action, float LandsIn)> _lastResortRelied = [];
+
+	/// <summary>
+	/// The measured hits the last <see cref="LastResortDeficit"/> found the member surviving by their sum, each with the
+	/// seconds until it lands. Read right after a call that returned false; after true it means nothing.
+	/// </summary>
+	internal static IReadOnlyList<(uint Action, float LandsIn)> LastResortRelied => _lastResortRelied;
+
+	/// <summary>
+	/// Whether the next damage on <paramref name="member"/> that no heal GCD can still answer leaves him at or below the
+	/// critical class's line, and by how much (<paramref name="deficit"/>, a share of his maximum HP; the whole of it when
+	/// the damage has no measured size). Concept 07, "Der letzte Ausweg" (A1040).
+	/// </summary>
+	/// <remarks>
+	/// <para>The last-resort heal goes only when other heals and HoTs do not keep the member alive in the time left, and
+	/// the damage expected to land counts. A heal GCD begun at
+	/// the next free GCD has landed after the time left to it plus one GCD - a GCD rather than the heal's cast, so the
+	/// doubt frees the last resort earlier. Damage landing later meets the smaller heals first; asked again every frame,
+	/// the last resort is freed as it comes closer while they have not been enough.</para>
+	/// <para>Inside a raise window (<paramref name="raiseWindowLeft"/>) only damage landing after it counts: before, the
+	/// protection covers it or the member forfeited it by acting early. A marker and the falling course have no landing
+	/// time; they count once the window ends before a heal GCD could land, the falling course only after it ended.</para>
+	/// <para>The measured hits landing in that time are added up: two hits of ten percent each leave a member at 28 % at 8 %,
+	/// though each alone leaves 18 %. An enemy that targets the member (<see cref="TargetedPartyMembers"/>) lands its
+	/// auto-attacks in that time too, and with them actions without a cast bar, later hits of a cast and damage over time that
+	/// no figure foresees: the whole deficit, as before the rule - aggro or a damage event is what calls for the stronger
+	/// heal (concept 07, "Autoangriffe im letzten Ausweg", A1046).</para>
+	/// <para><see cref="LastResortRelied"/> lists every measured hit the member survives by their sum, with the seconds until
+	/// it lands: what a hold rests on, for <see cref="LastResortHeal.NoteHeld"/>. All of them, as any one can be the hit
+	/// that proves larger than its figure (concept 07, "Lernen im Spiel").</para>
+	/// <para><paramref name="horizon"/>: how far ahead announced damage counts; the reach of a heal GCD when left out. The
+	/// heal over time left alone asks one heal GCD further, so a smaller heal lands before the last resort would be called
+	/// for (concept 07, "Ohne Gefahr trägt der HoT", A1041); the falling course is still asked at the reach of a heal GCD.</para>
+	/// </remarks>
+	internal static bool LastResortDeficit(IBattleChara member, float raiseWindowLeft, out float deficit, float horizon = 0f)
+	{
+		deficit = 0f;
+		_lastResortRelied.Clear();
+		if (member == null || member.IsDead || member.MaxHp == 0)
+		{
+			return false;
+		}
+
+		var reach = DefaultGCDRemain + DefaultGCDTotal;
+		horizon = Math.Max(horizon, reach);
+		if (raiseWindowLeft >= horizon)
+		{
+			return false;
+		}
+
+		// Time and size unknown: as before the rule.
+		if (IsCastingAreaVfx() || IsTankbusterVfxOn(member.GameObjectId))
+		{
+			deficit = 1f;
+			return true;
+		}
+
+		// Auto-attacks of an enemy holding the member land within a heal GCD too, of no measured size.
+		if (raiseWindowLeft < reach && TargetedPartyMembers.Contains(member.GameObjectId))
+		{
+			deficit = 1f;
+			return true;
+		}
+
+		var line = Service.Config.HealthForDyingTanks;
+		var health = member.GetForecastEffectiveHp() / (float)member.MaxHp;
+		var total = 0f;
+		var announced = AnnouncedAreaAction;
+		var announcedCounted = false;
+
+		var casters = AreaCasters;
+		for (var i = 0; casters != null && i < casters.Count; i++)
+		{
+			var h = casters[i];
+			if (h == null || !h.IsValid() || !h.IsCasting || !IsAreaCastEnemy(h))
+			{
+				continue;
+			}
+
+			var landsIn = Math.Max(0f, h.TotalCastTime - h.CurrentCastTime);
+			if (landsIn <= raiseWindowLeft || landsIn > horizon || !TryGetCastAction(h, out var act))
+			{
+				continue;
+			}
+
+			var id = h.CastActionId;
+			var aimed = h.CastTargetObjectId == member.GameObjectId;
+			var listed = OtherConfiguration.HostileCastingArea.Contains(id) && AreaCastReaches(h, act, member);
+			if (!aimed && !listed)
+			{
+				continue;
+			}
+
+			// A rating of 0 from the area table is a landing measured without damage (A366); 0 from the aimed tables is none.
+			var share = 0f;
+			var measured = listed
+				? AreaShareNow(id, h, out share)
+				: (share = member.IsJobCategory(JobRole.Tank)
+					? TankbusterTable.PredictedShare(id, member, h)
+					: TankbusterTable.PredictedAimedShare(id, member, h)) > 0f;
+			if (!measured || LastResortHeal.IsUnderestimated(id))
+			{
+				deficit = 1f;
+				return true;
+			}
+
+			total += share;
+			announcedCounted |= listed && id == announced;
+			_lastResortRelied.Add((id, landsIn));
+		}
+
+		if (Service.Config.UseBmrTimeline)
+		{
+			var raidwide = BMRNextRaidwideIn;
+			// The cast on screen is counted above already; BossModReborn announces the same hit then.
+			if (!announcedCounted && raidwide > raiseWindowLeft && raidwide <= horizon)
+			{
+				// BossModReborn names no size; the cast announced now is the only figure there is (AnnouncedAreaShare).
+				var share = AnnouncedAreaShare;
+				if (share <= 0f || LastResortHeal.IsUnderestimated(announced))
+				{
+					deficit = 1f;
+					return true;
+				}
+
+				total += share;
+				_lastResortRelied.Add((announced, raidwide));
+			}
+
+			var tankbuster = BMRNextTankbusterIn;
+			if (member.IsJobCategory(JobRole.Tank) && tankbuster > raiseWindowLeft && tankbuster <= horizon)
+			{
+				deficit = 1f;
+				return true;
+			}
+		}
+
+		// The measured hits together, against the health he has. No hit, no danger from hits: a member low by his own early
+		// attack meets a heal and a heal over time first (concept 07, "Der letzte Ausweg").
+		var endangered = total > 0f && health - total <= line;
+		if (endangered)
+		{
+			deficit = line - (health - total);
+		}
+
+		// Falling on balance - net of every heal, barrier and mitigation already in the course: where it stands once a heal
+		// GCD could have landed. Not inside a raise window: what falls there, he took by acting early.
+		if (raiseWindowLeft <= 0f && !float.IsNaN(member.GetCorrectedTTK()))
+		{
+			var then = member.GetHealthRatioIn(reach);
+			if (then <= line)
+			{
+				deficit = Math.Max(deficit, line - then);
+				endangered = true;
+			}
+		}
+
+		if (endangered)
+		{
+			_lastResortRelied.Clear();
+		}
+
+		return endangered;
 	}
 
 	/// <summary>

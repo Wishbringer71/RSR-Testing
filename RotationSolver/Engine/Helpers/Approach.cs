@@ -5,8 +5,8 @@ namespace RotationSolver.Engine.Helpers;
 
 /// <summary>
 /// Enemies that run to another enemy, when each arrives and whether its arrival reaches the player's side (concept 21,
-/// K3, "Gegner, die zu einem Verbündeten laufen", A660, A724; the owner's hint of 07.11.2026 on the Ogre's wisps, which
-/// fly from four sides to the Ogre and hurt the player when they reach him).
+/// K3, "Gegner, die zu einem Verbündeten laufen", A660, A724; the Ogre's wisps fly from four sides to the Ogre and hurt
+/// the player when they reach him).
 /// </summary>
 /// <remarks>
 /// <para>The goal is the enemy with the most HP that could be fought in this combat; it stays the goal while it lives,
@@ -15,7 +15,7 @@ namespace RotationSolver.Engine.Helpers;
 /// <para>An enemy runs to the goal when it has a target of its enmity, has looked at none of the player's side since it
 /// was first seen, has closed in on the goal by more than its own size and has been watched for longer than a GCD. The
 /// gaze tells it from an attacker running at a player who stands at the goal: an enemy that attacks someone looks at
-/// him from its first step, one that follows a script looks at nobody (his recording of 11.11.2026: none of 24 wisps
+/// him from its first step, one that follows a script looks at nobody (measured: none of 24 wisps
 /// ever took a gaze target, every attacking kind did within one reading of its first step; approach_model.py).</para>
 /// <para>It arrives at its distance now less the distance at which one of its kind arrived, over the rate it has closed
 /// in at during the last one to two GCDs - a wisp stands for a moment before it walks, and the rate since it was first

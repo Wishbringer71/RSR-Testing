@@ -159,8 +159,8 @@ internal static partial class DataCenter
 	/// Aegis and Addle go out on area casts, sometimes not".</para>
 	///
 	/// <para><b>Why it is not a return to what A9 removed.</b> A9 took out a fallback that raised the
-	/// defence from the ENEMY COUNT - no evidence of danger at all, and the owner reported it firing
-	/// with nothing happening. This asks the opposite: it requires a figure measured from an actual
+	/// defence from the ENEMY COUNT - no evidence of danger at all, and it fired with nothing
+	/// happening. This asks the opposite: it requires a figure measured from an actual
 	/// landing, at or above what the largest barrier in the game absorbs. A cast nobody has been hit
 	/// by carries no figure and opens nothing.</para>
 	///
@@ -169,8 +169,9 @@ internal static partial class DataCenter
 	/// size measured, the filter no longer has to carry that job alone.</para>
 	///
 	/// <para>Deliberately a separate property rather than a loosening of
-	/// <see cref="IsHostileCastingAOE"/>: that one also feeds <c>ObjectHelper.IsUnderThreat</c> and
-	/// through it the White Mage's Benediction guard. Widening it would move two paths at once.</para>
+	/// <see cref="IsHostileCastingAOE"/>: that one also fed <c>ObjectHelper.IsUnderThreat</c> and
+	/// through it the White Mage's Benediction guard, so widening it would have moved two paths at once; the guard reads
+	/// its own measure since A1040 (<c>DataCenter.LastResortDeficit</c>).</para>
 	///
 	/// <para><b>This answers what is being cast, not what anyone wants done about it</b>, so the
 	/// setting that governs the mitigation decision is checked by its reader and not here. Built the

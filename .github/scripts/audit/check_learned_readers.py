@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Every reader of the area, tankbuster and aimed-hit tables that would leave protection out asks whether the running game version
-has confirmed the figure (concept 13, "Stufe 2", rule 11; his decision A451).
+has confirmed the figure (concept 13, "Stufe 2", rule 11; A451).
 
 Since stage 2 a figure taken over from an earlier game version protects as before but saves nothing until a clean reading
 of the running version confirms it. The readers that save are few and named in the concept's table; each must ask

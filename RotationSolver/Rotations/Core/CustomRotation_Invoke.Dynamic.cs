@@ -13,13 +13,14 @@ public partial class CustomRotation
 	/// a fight for longer than a GCD and the rotation chose none - its own conditions hold every GCD, as the samurai's Kenki
 	/// guards did for 28 s (A923, A925). Then the rotation's damage GCD with the highest potency its text states goes that the
 	/// game takes now, asked without the rotation's own conditions but with every central check. Not during a sequence a
-	/// foreign GCD breaks (mudras, Ten Chi Jin, dance steps), not for limited jobs (Final Sting and Self-destruct state the
+	/// foreign GCD breaks (mudras, Ten Chi Jin, dance steps), nor while the rotation waits for a step it has sent to show
+	/// (<see cref="WaitingForActionUpdate"/>, under which GCD() holds on purpose; D2 would bypass that hold, A1052), not for limited jobs (Final Sting and Self-destruct state the
 	/// highest potency and cost the life), not in PvP, and not while a raise is due.
 	/// </summary>
 	private IBaseAction? DynamicFallback()
 	{
 		if (!DataCenter.InCombat || DataCenter.IsPvP || DataCenter.DefaultGCDTotal <= 0f
-			|| GcdIdleWatch.IdleSeconds < DataCenter.DefaultGCDTotal || DataCenter.DeathTarget != null
+			|| GcdIdleWatch.IdleSeconds < DataCenter.DefaultGCDTotal || DataCenter.DeathTarget != null || WaitingForActionUpdate
 			|| Player is not { } player || player.ClassJob.Value.IsLimitedJob
 			|| StatusHelper.PlayerHasStatus(true, StatusID.Mudra, StatusID.TenChiJin, StatusID.StandardStep, StatusID.TechnicalStep))
 		{

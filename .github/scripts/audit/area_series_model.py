@@ -9,7 +9,7 @@ member took. Two rules are compared:
            after its own previous landing has cast anew: the landing starts a new series. Untargetable casters (mechanic
            objects, helpers) are left to the gap rule.
 
-From his ACT logs of 25.10. to 01.11.2026 (every measured area action replayed, landings of one caster within 0.05 s
+From ACT logs (every measured area action replayed, landings of one caster within 0.05 s
 merged): the series with more than one caster, as (seconds after the first landing, caster index, targetable). Targetable
 is read in the log as "hit by a player" - a stand-in for IsTargetable, which the log does not carry.
 ASSUMPTION for the run-on study: a pack whose casters recast every interval +-20 % at a random phase, every member hit by
@@ -85,7 +85,7 @@ def report():
 
 
 def self_test():
-    # In his logs the round rule changes no series.
+    # In the measured logs the round rule changes no series.
     for name, (cast, landings) in LOGGED.items():
         assert len(series(landings, cast, "TODAY")) == len(series(landings, cast, "ROUND")) == 1, name
     # A run-on pack is bounded to one round: the sum stays at casters x share, while today it runs past it.

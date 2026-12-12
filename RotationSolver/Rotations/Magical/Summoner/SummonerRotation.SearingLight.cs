@@ -8,7 +8,7 @@ public partial class SummonerRotation
 	/// Did somebody else's Searing Light stand at any time in the own last burst window (Solar Bahamut,
 	/// below its level Demi-Bahamut), or does it stand in the current one?
 	///
-	/// The owner's rule moves to Bahamut or Phoenix only when another Summoner got there first
+	/// The narrow rule moves to Bahamut or Phoenix only when another Summoner got there first
 	/// (concept 12, points 2 to 4); without that, a charge that comes free in a minor phase waits for the
 	/// next Solar instead of drifting onto the minor phases for the rest of the fight. Observed over the
 	/// whole window rather than on entering it: the phase book judges on entry, and a buff cast a moment

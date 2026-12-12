@@ -28,7 +28,7 @@ public partial class CustomRotation
 			}
 		}
 
-		if (DataCenter.MergedStatus.HasFlag(AutoStatus.NoCasting))
+		if (WaitingForActionUpdate || DataCenter.MergedStatus.HasFlag(AutoStatus.NoCasting))
 		{
 			return null;
 		}
@@ -98,7 +98,7 @@ public partial class CustomRotation
 				}
 			}
 
-			// The owner's experiment of 18.10.2026 and his rules of 23.10.2026: an enemy's cast stopped by the job's own
+			// An enemy's cast stopped by the job's own
 			// stun or a sleep (concept 08, "Ein gegnerisches Wirken stoppen").
 			if (StopEnemyCast(out act))
 			{
@@ -319,7 +319,7 @@ public partial class CustomRotation
 
 			if (!DataCenter.MergedStatus.HasFlag(AutoStatus.NoCasting))
 			{
-				// The owner's proposal of 27.10.2026 (concept 08, "Schaden über Zeit: HoT gegen DoT"): a heal over time on
+				// Concept 08, "Schaden über Zeit: HoT gegen DoT": a heal over time on
 				// whom an enemy's damage over time alone takes below the single-heal threshold before it ends - after every
 				// heal, defence and raise above, ahead of the damage GCDs.
 				if (CanCastHeals && HotAgainstDot(out act))
@@ -474,12 +474,12 @@ public partial class CustomRotation
 	/// The reference set lives in <see cref="DataCenter.AnyLivingRaiser(bool, bool)"/>, shared with
 	/// the Phoenix Down decision, which asks the same question with the player counted.
 	///
-	/// Healers only, and that is the user's instruction rather than a narrowing of my own: every
-	/// one of these modes says "other <i>healers</i> are dead" in its own option text, and the
+	/// Healers only, as the option texts bind: every one of these modes says "other <i>healers</i>
+	/// are dead" in its own option text, and the
 	/// wider raiser set would hold the hard cast back because a Summoner is alive - an assumption
 	/// about what a stranger is going to do with a corpse. In an eight-man party with one healer
 	/// down that is the difference between the dead player getting up now and waiting on somebody
-	/// else. The feather keeps the wide set; there his instruction says raiser.
+	/// else. The feather keeps the wide set; there the option text says raiser.
 	/// </summary>
 	private static bool AnyOtherLivingRaiser()
 	{

@@ -6,8 +6,8 @@ namespace RotationSolver.Updaters;
 
 internal static partial class StateUpdater
 {
-	// Owner's rule, second stage: "die aktuelle hp liegt unter dem schadenswert. dann wäre aber eine
-	// heilung sinnvoll bis max maxhp."
+	// Second stage: where the current health is below the size of the hit, a heal up to full health
+	// comes first.
 	//
 	// Every threshold below reads the health a member HAS. None of them reads the health he will
 	// have once the cast already on screen lands, so the hit counts for nothing until it has landed:

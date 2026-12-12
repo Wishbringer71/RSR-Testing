@@ -12,7 +12,7 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 	[RotationConfig(CombatType.PvE, Name = "Limit Liturgy Of The Bell to multihit party stacks")]
 	public bool MultiHitRestrict { get; set; } = false;
 
-	// The owner's decision of 25.10.2026 (concept 08, "Glockenspiel"): beside the stacks, the bell also goes before a hit
+	// Concept 08, "Glockenspiel": beside the stacks, the bell also goes before a hit
 	// the measured size says would put a member in danger, and into an attack that hits in a series without a marker.
 	[RotationConfig(CombatType.PvE, Name = "Also before a hit that would put a party member in danger", Parent = nameof(MultiHitRestrict),
 		Tooltip = "In a fight: the bell also goes before an announced area hit that would leave an unprotected "
@@ -86,26 +86,30 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 	[RotationConfig(CombatType.PvE, Name = "Minimum health threshold party member needs to be to use Benediction")]
 	public float BenedictionHeal { get; set; } = 0.3f;
 
-	// The user reported Benediction going out on a player the moment he was raised. A resurrected
+	// Benediction went out on a player the moment he was raised. A resurrected
 	// player holds a few percent, carries no aggro and is taking no damage, so the health threshold
 	// above reads him as the most urgent member in the party while nothing is happening to him - and
 	// the once-per-90s full heal is gone when the tank next needs it.
 	//
-	// His requirement names the condition rather than the case: the emergency heal is right "falls
-	// Gefahr bevorsteht, z.B. grosser heftiger AoE", and where there is no aggro, no announced area
-	// cast and no damage arriving, "wuerde doch HoT oder kleinere Heals bzw. beides reichen". That
-	// is what IsUnderThreat asks, and it holds for anyone - a damage dealer who just ran out of an
+	// The condition, not the case: the emergency heal is right when danger is coming, a big heavy
+	// area attack for one, and where there is no aggro, no announced area cast and no damage
+	// arriving, a HoT or smaller heals or both are enough. That is what ChooseLastResort asks, and it holds for anyone - a damage dealer who just ran out of an
 	// area effect is the same situation.
 	//
 	// Nothing else is needed to get the smaller heals: with Benediction held, this same method falls
 	// through to Asylum, Divine Benison and Tetragrammaton, and the GCD path still has Regen and
 	// Cure II. The target is not being passed over, only the most expensive answer to it.
 	//
+	// Sharper (concept 07, "Der letzte Ausweg", A1040): Benediction is the last resort, for when other
+	// heals and HoTs do not keep the member alive in the time left; the size of the coming hit counts,
+	// a freshly raised member counts only hits after his protection, and it is not the first choice
+	// there - Tetragrammaton goes first where it covers what is missing.
+	//
 	// On by default: this implements a reported malfunction against the user's own requirement.
 	// Whoever wants the upstream behaviour back turns it off.
-	[RotationConfig(CombatType.PvE, Name = "Benediction only on a target in danger",
-		Tooltip = "In a fight: Benediction goes only to a member who is attacked, cast at, under an announced "
-			+ "area cast or measurably falling, so the tank keeps it.\nOff: the health threshold alone decides.")]
+	[RotationConfig(CombatType.PvE, Name = "Benediction only as the last resort",
+		Tooltip = "In a fight: Benediction only for a member the next hit would leave near death; Tetragrammaton first where it covers.\n"
+			+ "Adds up the measured hits a heal spell can no longer answer; an attacking enemy counts unmeasured; after a raise, only after the protection.\nOff: the health threshold alone decides.")]
 	public bool BenedictionNeedsThreat { get; set; } = true;
 
 	[Range(0, 1, ConfigUnitType.Percent)]
@@ -146,8 +150,7 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 			+ "radius.\nLower: it waits for thin packs too. Higher: only big packs make it wait.")]
 	public int StretchHolyMinHostiles { get; set; } = 3;
 
-	// The third timing of the rule in concept 08; the user asked for it directly after seeing Holy
-	// cast into a slow that had just landed. Held for as long as the slow carries, with no
+	// The third timing of the rule in concept 08, for Holy cast into a slow that had just landed. Held for as long as the slow carries, with no
 	// replacement guarantee: the held GCDs go to DoTs and then Glare (A178).
 	[RotationConfig(CombatType.PvE, Name = "Hold Holy while the pack is slowed",
 		Tooltip = "In a fight: Holy waits while the pack is already slowed, typically by the tank's Arm's "
@@ -240,7 +243,7 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 		}
 
 		// The tincture when Presence of Mind is about to go, whenever it is usable and at hand; where is "Tincture usage"
-		// alone (his rule, A500) - the rotation's own switch asked it a second time.
+		// alone (A500) - the rotation's own switch asked it a second time.
 		if (InCombat && !PresenceOfMindPvE.Cooldown.IsCoolingDown && UseBurstMedicine(out act))
 		{
 			return true;
@@ -357,8 +360,8 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 	[RotationDesc(ActionID.LiturgyOfTheBellPvE_28509, ActionID.AsylumPvE)]
 	protected override bool HealAreaAbility(IAction nextGCD, out IAction? act)
 	{
-		// The owner's proposals (23. and 24.10.2026, concept 08): the rest of the bell's stacks pays only while the party
-		// lacks that much - read here by the area-heal path opening at his thresholds -, and after a hit that drops the
+		// Concept 08: the rest of the bell's stacks pays only while the party lacks that much - read here by the area-heal
+		// path opening at the player's thresholds -, and after a hit that drops the
 		// party it heals at once instead of when the bell runs out. A free oGCD heal ahead of the ones that cost.
 		if (LiturgySecondPress && LiturgyOfTheBellPvE_28509.CanUse(out act, skipAoeCheck: true))
 		{
@@ -376,10 +379,22 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 	protected override bool HealSingleAbility(IAction nextGCD, out IAction? act)
 	{
 		if (BenedictionPvE.CanUse(out act) &&
-			BenedictionPvE.Target.Target.GetForecastHealthRatio(true) < BenedictionHeal &&
-			(!BenedictionNeedsThreat || BenedictionPvE.Target.Target.IsUnderThreat()))
+			BenedictionPvE.Target.Target.GetForecastHealthRatio(true) < BenedictionHeal)
 		{
-			return true;
+			if (!BenedictionNeedsThreat)
+			{
+				return true;
+			}
+
+			// Concept 07, "Der letzte Ausweg": Benediction only for what nothing cheaper answers; Tetragrammaton covering
+			// it goes now, ahead of Asylum and Divine Benison.
+			switch (ChooseLastResort(BenedictionPvE, BenedictionPvE.Target.Target, TetragrammatonPvE, true))
+			{
+				case LastResortChoice.LastResort:
+					return true;
+				case LastResortChoice.Cheaper when TetragrammatonPvE.CanUse(out act, usedUp: true):
+					return true;
+			}
 		}
 
 		if (IsLastAction(ActionID.BenedictionPvE))
@@ -505,8 +520,8 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 		}
 
 		// Below RegenHeal the emergency belongs to Cure II and Benediction - except under Walking
-		// Dead, where the dark knight heals himself by attacking and the owner's rule asks for a HoT
-		// as the light support (concept 09), and where neither Cure II nor Cure can be cast (moving,
+		// Dead, where the dark knight heals himself by attacking and a HoT is the light support he
+		// needs (concept 09), and where neither Cure II nor Cure can be cast (moving,
 		// out of their reach, short of MP): a HoT heals, the damage GCD that comes otherwise does not
 		// (concept 07, A694).
 		if (RegenPvE.CanUse(out act)

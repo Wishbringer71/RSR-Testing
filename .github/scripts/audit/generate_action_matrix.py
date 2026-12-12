@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate the dependency matrix of every job's actions, and which of them the rotation uses.
 
-The owner's request (concept 14): for each job, how its spells, abilities and weaponskills depend on
+Concept 14: for each job, how its spells, abilities and weaponskills depend on
 each other, and whether any of them is never used. Two layers are read and kept apart, because they
 answer different questions and a disagreement between them is itself a finding:
 
@@ -12,7 +12,7 @@ answer different questions and a disagreement between them is itself a finding:
           ComboIds, ActionCheck) and the job's default rotation (every `X.CanUse(` and the other
           actions its condition reads).
 
-Actions are placed on the owner's levels (CLAUDE.md, "Universell zuerst"): all jobs, the role groups,
+Actions are placed on the rule levels (CLAUDE.md, "Universell zuerst"): all jobs, the role groups,
 damage dealers as a whole, their three kinds, the melee pairs, and only then the job.
 
 What this cannot see, and says so in its output rather than guessing:
@@ -44,7 +44,7 @@ PROPERTIES = ROOT / "RotationSolver.SourceGenerators" / "Properties"
 CENTRAL = layout.CORE
 OUTPUT = ROOT / "docs" / "action-matrix"
 
-# The owner's levels. Job codes as the effect texts print them; a class code (GLA, CNJ, ...) counts
+# The rule levels. Job codes as the effect texts print them; a class code (GLA, CNJ, ...) counts
 # for the job it grows into.
 CLASS_OF = {
     "GLA": "PLD", "MRD": "WAR", "PGL": "MNK", "LNC": "DRG", "ARC": "BRD", "CNJ": "WHM",
@@ -651,7 +651,7 @@ def load():
 
 
 def level_of(ident, actions, job):
-    """The highest of the owner's levels on which every member job has this action."""
+    """The highest of the rule levels on which every member job has this action."""
     info = actions[ident]
     for group, members in GROUPS:
         if job in members and (info["all"] or all(member in info["jobs"] for member in members)):

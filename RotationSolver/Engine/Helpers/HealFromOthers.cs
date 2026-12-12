@@ -7,7 +7,7 @@ namespace RotationSolver.Engine.Helpers;
 /// abbrechen, den andere überflüssig gemacht haben", A545).
 /// </summary>
 /// <remarks>
-/// <para>An action's effect arrives before the health it brings - in his log of 04.11.2026 a Cure's 1.0 s and Storm's
+/// <para>An action's effect arrives before the health it brings - measured, a Cure's 1.0 s and Storm's
 /// Path's 1.5 s before the rise. So a heal is held from its effect until the member's health has risen by it, counted
 /// from the lowest health since; that moment is its landing, and a heal reported before a cast began still lands during
 /// it. A heal over time arrives as one tick for all of them, without its sources (cactbot LogGuide, line 24): it lands

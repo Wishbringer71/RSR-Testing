@@ -9,10 +9,10 @@ namespace RotationSolver.Updaters;
 /// lands although it is not in the set read that frame (concept 01, "Blaumagier", stage 0, A506).
 /// </summary>
 /// <remarks>
-/// The owner's report of 03.11.2026: 1000 Needles is not in his set and is cast all the same. RSR's basic check refuses
+/// 1000 Needles was cast although it was not in the active set. RSR's basic check refuses
 /// every Blue Mage spell outside the set it reads (<c>ActionBasicInfo.IsOnSlot</c>), and nothing in the repository
 /// writes the set. Which of the three readings holds - the active set does hold it, the read gives something else, or a
-/// path goes past the check - only his client can show; these two lines show it.
+/// path goes past the check - only a client in play can show; these two lines show it.
 /// </remarks>
 internal static class BlueMageSetTrace
 {

@@ -5,9 +5,9 @@ ActionId.resx leaves the number blank where a trait changes it ("Duration: s"), 
 of Reprisal, Feint, Addle, Sheltron and Nascent Flash is missing from the effect texts (concept 09,
 A266). The game states it in the trait that changes it: "Extends the duration of Reprisal to 15
 seconds", learned at level 98. In the game the plugin reads that trait itself (TraitDurations) - what
-the game gives at runtime weighs more (the owner's rule, 12.10.2026). This table, fetched from the
+the game gives at runtime weighs more. This table, fetched from the
 game data through xivapi with date and source, is the fallback where the game gives nothing and the
-cross-check: weighting, not exclusion (his precision).
+cross-check: weighting, not exclusion.
 
 The same holds for a damage reduction a trait raises: "Improves Troubadour's damage reduction effect
 to 15%" (Enhanced Troubadour II, level 98) leaves the figure blank in the effect text, so Troubadour,

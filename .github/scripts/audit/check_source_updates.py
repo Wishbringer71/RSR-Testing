@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Whether the sources RSR's concepts were checked against have moved on since they were last evaluated.
 
-The owner's rule (07.11.2026): "Und immer auch ob Aktualisierungen da sind, welche Nutzen bringen" - with every research
+Whether updates are there that bring a use: with every research
 and at the end of every task, the known sources are measured against their remote, and each update is read for what it
 brings RSR, as an upstream sync is. source_versions.json holds each source at the commit last evaluated; this script asks
 each remote for its default branch's head (git ls-remote, no clone) and names the ones that moved. After an update has
@@ -9,7 +9,7 @@ been evaluated, --record moves its entry to the new commit and today's date.
 
 What this checks, stated honestly: that a source has new commits, not that they matter. Reading them is the work.
 
-Usage: python3 .github/scripts/audit/check_source_updates.py [--self-test] [--record <owner/repo> <commit>]
+Usage: python3 .github/scripts/audit/check_source_updates.py [--self-test] [--record <owner/repo> <full commit hash>]
 """
 import datetime
 import json
@@ -62,8 +62,9 @@ def load(path=LIST):
 
 
 def record(repo, commit, path=LIST):
-    # A commit is a hash; on 15.11.2026 a second repository name given after the first was stored as its commit.
-    if not all(c in "0123456789abcdef" for c in commit.lower()) or not 7 <= len(commit) <= 40:
+    # A commit is a whole hash; on 15.11.2026 a second repository name given after the first was stored as its commit,
+    # and on 10.12.2026 a mistyped short hash that no commit has (A1048): only the full 40 characters are taken.
+    if not all(c in "0123456789abcdef" for c in commit.lower()) or len(commit) != 40:
         return False
     data = load(path)
     for entry in data["sources"]:
@@ -125,6 +126,7 @@ def self_test():
         assert record("t/moved", second, listing) and load(listing)["sources"][0]["commit"] == second
         assert not record("t/none", second, listing)
         assert not record("t/moved", "other/repo", listing), "a repository name is no commit"
+        assert not record("t/moved", second[:10], listing), "a short hash may be mistyped and is refused"
 
     data = load()
     for entry in data["sources"]:

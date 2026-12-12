@@ -83,8 +83,7 @@ internal static partial class DataCenter
 	/// <summary>
 	/// Whether the player stands above the level the current content syncs to - an unrestricted party in older content.
 	/// A hit taken there is a smaller share than in sync, and every learned size - area, tankbuster, damage over time -
-	/// would rate the action too small for the next synced run, where a saving decision reads it (concept 13, his test
-	/// cases of 29.10.2026, A452). Content without a level sync - the open world - counts as in sync; an item level above
+	/// would rate the action too small for the next synced run, where a saving decision reads it (concept 13, A452). Content without a level sync - the open world - counts as in sync; an item level above
 	/// the content's limit at the same level is not seen here.
 	/// </summary>
 	internal static bool AboveContentLevel
@@ -323,7 +322,7 @@ internal static partial class DataCenter
 	/// the other tank - Intervention, Heart of Corundum on the tankbuster's target, Reprisal on the enemy -
 	/// so the flag itself stays as it is. A tank's own cooldowns, though, were spent on every announced
 	/// tankbuster and every cast an enemy aimed at its own target, whoever that was: Damnation and Rampart
-	/// for a buster BossModReborn had marked as not hitting him (the owner's trace, 30.09.2026).
+	/// for a buster BossModReborn had marked as not hitting him.
 	///
 	/// Sources: a tankbuster marker on the player or a listed tankbuster cast at him; for a tank also any
 	/// cast an enemy aims at him as its target, and the pull rule; and an announced BossModReborn tankbuster
@@ -880,7 +879,7 @@ internal static partial class DataCenter
 	/// a barrier, or a new job action with a larger one, now moves this threshold with it instead of
 	/// leaving a number behind that nothing reads as wrong.
 	///
-	/// The smaller barriers name 10%, 15% and 20%, which is the other end of the user's requirement:
+	/// The smaller barriers name 10%, 15% and 20%, which is the other end of the size rule:
 	/// below a small shield the hit only matters to someone already low. That end needs no constant,
 	/// because the buffer comparison below is exactly that question.
 	///
@@ -895,7 +894,7 @@ internal static partial class DataCenter
 	/// Whether an incoming area cast is big enough that the party mitigation is worth its cooldown.
 	/// </summary>
 	/// <remarks>
-	/// The user's requirement: an area action whose damage stays below what a small shield absorbs
+	/// The size rule: an area action whose damage stays below what a small shield absorbs
 	/// does not need to be treated as a big hit; one at or above the size of a large shield does.
 	/// What is actually spent on a trivial hit is not the shield but the **cooldown** - a Reprisal
 	/// laid on a two-percent tick is missing at the next real one.
@@ -1241,7 +1240,7 @@ internal static partial class DataCenter
 
 	// Kept separate from the verdict below, and called before it, for two reasons. The figure
 	// describes the incoming cast, not this rule's opinion of it - and a second reader, the healing
-	// flag, needs it whether or not the owner wants small casts mitigated. Recorded inside the
+	// flag, needs it whether or not small casts are to be mitigated. Recorded inside the
 	// verdict it sat behind SkipMitigationForSmallAreaCasts, which would have left that reader blind
 	// to every cast whenever the switch was off.
 	private static void RecordAnnouncedAreaShare(uint actionId, IBattleChara caster)
@@ -1326,7 +1325,7 @@ internal static partial class DataCenter
 	// piece of gear. Asking the fight instead costs nothing - the effect handler already sees every
 	// heal we land, with the real number.
 	//
-	// The SMALLEST amount seen is kept, not a mean. Owner's rule: a heal can land as a critical hit
+	// The SMALLEST amount seen is kept, not a mean: a heal can land as a critical hit
 	// and be much larger, and a need is judged against the least the heal will surely restore, never
 	// the most. Only amounts that measure the whole heal count: one that met more missing health than
 	// it restored (nothing was lost to overheal), or any amount once the packet is seen to report
@@ -1342,8 +1341,8 @@ internal static partial class DataCenter
 	// is a claim about the next few seconds, and the next few seconds answer it.
 	//
 	// This is the difference between a counter and a probe that decides. A counter would have to be
-	// read by somebody and reported back, which costs a fight, a reading and a round per figure -
-	// the owner's standing objection. This one scores itself: every hold is checked against what
+	// read by somebody and reported back, which costs a fight, a reading and a round per figure.
+	// This one scores itself: every hold is checked against what
 	// actually landed, and the rule stops holding once its own record says it is wrong.
 	private static DateTime _holdExpectsHitUntil = DateTime.MinValue;
 

@@ -3,17 +3,17 @@ namespace RotationSolver.Engine.Helpers;
 
 /// <summary>
 /// What a Sleep or Repose aimed at an enemy's cast did, as the fight shows it: whether it landed, whether the cast
-/// stopped or went on, and how long a sleep takes from the end of its cast to its effect. The experiment the owner
-/// asked for on 18.10.2026 (concept 08, "Ein gegnerisches Wirken stoppen"): can Sleep stop enemy casts, and which?
+/// stopped or went on, and how long a sleep takes from the end of its cast to its effect (concept 08, "Ein
+/// gegnerisches Wirken stoppen"): can Sleep stop enemy casts, and which?
 /// </summary>
 /// <remarks>
 /// <para>No game text says that Sleep interrupts a cast. Its status (row 3) locks actions and movement as Stun
 /// (row 2) does, and a stun stops the cast of an enemy that is not immune (the tree's Low Blow rule); community
 /// sources say the same of Sleep (Final Fantasy Wiki: "Sleep can potentially be used to interrupt casting if the
-/// target is vulnerable to the status"). His traces of 19.-22.10.2026 show it stopping casts the game marks
+/// target is vulnerable to the status"). Traces over four days show it stopping casts the game marks
 /// uninterruptible, when it lands early enough (A334).</para>
 ///
-/// <para>What it learns is kept over every session, after his model, the learned area table (23.10.2026): the enemy
+/// <para>What it learns is kept over every session, after the model of the learned area table: the enemy
 /// kinds that resisted a sleep as a status (<see cref="OtherConfiguration.SleepResistantKinds"/>), and per enemy
 /// action the casts a sleep stopped and the ones that went off (<see cref="OtherConfiguration.SleepOutcomes"/>). The
 /// conclusions - how long a sleep takes to stop a cast, how much of a cast it has to leave, which action it cannot
@@ -109,7 +109,7 @@ public static class SleepInterruptWatch
 	/// cast took to stop - plus one frame. Zero until one has.
 	/// </summary>
 	/// <remarks>
-	/// A sleep does not stop a cast the moment its effect arrives. In his traces of 19.-22.10.2026 every cast it cut
+	/// A sleep does not stop a cast the moment its effect arrives. In four days of traces every cast it cut
 	/// short ended 0.7 to 1.2 s after the sleep landed, and both that went off had landed 0.5 s before their end
 	/// (A334). Such a cast proves the timing wrong, not the action unstoppable.
 	/// </remarks>
@@ -342,11 +342,9 @@ public static class SleepInterruptWatch
 	/// Whether <paramref name="enemy"/>'s cast is worth stopping by any means: an area attack that reaches the party
 	/// (<see cref="IsAreaCastToStop"/>), where each sleep goes on testing whether it stops it; any cast the game marks
 	/// interruptible; a cast on a single target that a sleep has stopped before; or a cast seen to harm beyond the hit
-	/// (<see cref="IsKnownHarmful"/>, his note of 30.11.2026). The stop is the healers' and casters'
-	/// counterpart to the melee interrupt (his rule of 23.10.2026: "schlaf sollte doch als meleependant für
-	/// unterbrechungen genutzt werden, also auch auf unterbrechbare casts, solange das zeitfenster reicht"), and since his
-	/// rule of 27.10.2026 for every cast known to be stoppable: "sleep auf alle als unterbrechbare aktionen ausweiten,
-	/// nicht nur auf aoes. wenn die zeit reicht und die aktion bekannt unterbrechbar ist, sleep versuchen".
+	/// (<see cref="IsKnownHarmful"/>). The stop is the healers' and casters' counterpart to the melee interrupt: it
+	/// goes on interruptible casts too while the time is enough, and on every cast known to be stoppable, not only on
+	/// area attacks (concept 08, "Ein gegnerisches Wirken stoppen").
 	/// </summary>
 	/// <remarks>
 	/// The interruptible cast is taken as the game marks it, without the melee interrupt's limits (ObjectHelper.CanInterrupt:
@@ -541,7 +539,7 @@ public static class SleepInterruptWatch
 	{
 		// From the end of the cast the client showed, within one GCD of it, as everywhere a cast's effect is timed. A
 		// sleep without a cast bar (Swiftcast, Dualcast) is timed from its press. The press alone gave no reading in
-		// four days of his traces (A334): the cast is what can be seen to have happened.
+		// four days of traces (A334): the cast is what can be seen to have happened.
 		var now = DateTime.Now;
 		DateTime? castEnded = _castAction == actionId && Math.Abs((now - _castEnd).TotalSeconds) <= DataCenter.DefaultGCDTotal
 			? _castEnd
@@ -764,7 +762,7 @@ public static class SleepInterruptWatch
 		// The answer is the cast's effect, which arrives after the cast bar: ObserveEnemyAction settles a cast that went
 		// off. Until A364 a bar that ended before its time by more than the round trip and a frame counted as stopped at
 		// once, and the effect was no longer watched for - but a cast bar the client shows can end that early by itself:
-		// one went off 0.5 s before its time, and three "stops" in his traces of 22.-25.10.2026 ended 0.1-0.3 s early,
+		// one went off 0.5 s before its time, and three "stops" in four days of traces ended 0.1-0.3 s early,
 		// 0.5-1.2 s after the sleep landed, as a cast that ran its course does.
 		if ((now - watch.CastGoneAt).TotalSeconds <= DataCenter.DefaultGCDTotal)
 		{

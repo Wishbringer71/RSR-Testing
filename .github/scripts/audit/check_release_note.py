@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Does the release description describe one release, and is it still the next one?
 
-Owner's rule: **a release description carries the differences, not the standing picture.** So
+**A release description carries the differences, not the standing picture.** So
 `docs/fork-changes-since-last-release.md` is the release text, and it names the release it starts
 from in its heading - "Changes since 7.5.6.10+wsh1". `docs/fork-changes-in-play.md` keeps the whole
 distance from upstream and takes each release's text over once that release has shipped.

@@ -10,6 +10,35 @@ public partial struct ActionTargetInfo
 	/// fighting yet. Read over every enemy figure, not the list of targets: an engage setting that skips enemies not fighting
 	/// yet leaves them out of that list, while the area hits them all the same (A834).
 	/// </summary>
+	/// <summary>
+	/// Concept 03, "Flächen, die Gegner treffen, und Gegner, die noch nicht kämpfen" (A1035): whether this friendly area - one that heals or
+	/// protects and whose effect text states damage to enemies, as Earthly Star - placed at <paramref name="spot"/> would
+	/// reach an enemy that is not fighting yet and that the pull guard spares. False for every other action.
+	/// </summary>
+	internal readonly bool PullsAt(Vector3 spot)
+	{
+		// The cheap reads first: this runs for each spot a friendly ground area weighs.
+		if (!action.Setting.IsFriendly || EffectRange <= 0 || !DataCenter.AreaMaySparePull(true)
+			|| !ActionTooltip.TryStatedPotency(action.ID, out _) || !ActionTooltip.Text(action.ID).Contains("enemies", StringComparison.Ordinal))
+		{
+			return false;
+		}
+
+		foreach (var t in DataCenter.AllTargets)
+		{
+			if (t == null || t.IsDead || !DataCenter.NotFightingYet(t) || !t.IsEnemy() || !DataCenter.PullsIfHit(t, true)
+				|| Vector3.Distance(spot, t.Position) - t.HitboxRadius > EffectRange)
+			{
+				continue;
+			}
+
+			DeepDungeonCrowd.TraceWait(action.ID, t);
+			return true;
+		}
+
+		return false;
+	}
+
 	private readonly bool PullsAround(IBattleChara centre, bool aroundPlayer)
 	{
 		var healsToo = ActionTooltip.HealsToo(action.ID);

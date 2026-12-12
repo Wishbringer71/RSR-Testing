@@ -2,15 +2,15 @@
 """When Capture marks a falling enemy (concept 01, "Was gilt beim Anfreunden", A2; A523, A525).
 
 Not a code scanner - a model calculator. A pact can only come from an enemy that dies while it carries Interest
-Captured, and the mark arrives after Capture's effect: 0.62 s later in both of the owner's recordings (02.11.2026
-Killermantis, 03.11.2026 Flechten-Goobbue), 0.69 s from the press on 04.11.2026 (Zorniger Ichor). The chance is higher
+Captured, and the mark arrives after Capture's effect: 0.62 s later in both recordings measured (Killermantis,
+Flechten-Goobbue), 0.69 s from the press (Zorniger Ichor). The chance is higher
 the lower the enemy's HP when Capture goes off ("Success rate is inversely proportional to the target's HP at the time
 of execution"). The rules for the weaponskill that marks, read at the moments a GCD becomes ready:
   OLD   the time to kill as RSR filed it once a second (up to a second old) is at most one GCD
   NEW   the time to kill counted from now: the enemy outlives the mark of this GCD, not that of the next one -
         landing < remaining <= landing + GCD (A523)
   FIRST one GCD of reserve on NEW, with no lower bound: remaining <= landing + 2 GCD
-  FALL  his precept of 04.11.2026 ("anfreunden hat oberste priorität ... so sicher sein, dass immer genug zeit bleibt"):
+  FALL  befriending comes first, sure enough that there is always time left (A525):
         Capture now when waiting for the next GCD could let the enemy fall before that mark lands - by the largest fall
         its own health history shows over that span (sampled at 1 Hz, the span rounded up to whole samples), or by
         NEW's forecast - with no lower bound, so a mark that may come too late still goes (A525)
@@ -19,8 +19,8 @@ The enemy's health is simulated in steps of 0.1 s: its last 30 s from full to ze
 come); and speeding up by a factor over its last seconds (a burst the history has not seen yet - the danger for every
 rule that reads the past). Measured over the enemy's death at every phase against the GCD and the sampling: the share
 of kills on which the mark lands before death, and the HP share left when Capture goes off.
-A second part models trash that falls within seconds of the first hit (his note of 04.11.2026: "anfreunden ist immer
-noch viel zu spät gerade bei einfachen trashmobs wie apkallu sterben die mobs viel zu schnell"; A527):
+A second part models trash that falls within seconds of the first hit - on simple trash such as apkallu the enemies
+die too fast for a late Capture (A527):
   FALL   as above, with RSR's history as it was: it starts with the first sample after the first hit (an enemy at full
          health has none), sampled once a second, no mark without two samples, never on the pull (in combat only)
   QUICK  the history begins with the last sample at full health, the health of this moment counts as the newest
@@ -277,7 +277,7 @@ def self_test():
     # The forecast as filed is up to a second long, and the mark needs its landing: the old rule misses kills on an
     # even course, the new one marks them.
     assert old < 0.9 and new > 0.97, (old, new)
-    # His precept: the rule on the largest fall marks every kill on an even course and in bursts.
+    # FALL: the rule on the largest fall marks every kill on an even course and in bursts.
     assert fall > 0.99, fall
     burst_new, _ = run("NEW", "burst", cases=1500)
     burst_fall, _ = run("FALL", "burst", cases=1500)
@@ -291,7 +291,7 @@ def self_test():
     # Constructed defect: the safe rule without the landing (span of one GCD only) is caught on bursts.
     short, _ = run("FALL", "burst", landing=-GCD, cases=1500)
     assert short < burst_fall, (short, burst_fall)
-    # His note of 04.11.2026: on trash the history as it was comes too late; the quick reading marks the later kills.
+    # On trash the history as it was comes too late; the quick reading marks the later kills (A527).
     _, fall_later, _ = trash_run("FALL", kills=20, areas=60)
     _, quick_later, _ = trash_run("QUICK", kills=20, areas=60)
     assert fall_later < 0.7 and quick_later > 0.95 and quick_later > fall_later + 0.25, (fall_later, quick_later)

@@ -31,6 +31,32 @@ internal static partial class DataCenter
 
 	internal static uint LastPullTerritoryId { get; set; }
 
+	// A1033 (concept 03, "Ein Kampf, der vor dem Laden begann"): RSR counts combat time from the first frame it sees
+	// combat. Loaded in the middle of a fight, that is the moment of loading, not the pull - so a rule asking "early in
+	// the fight" would take the middle of it for the opener. Set from the edge into combat to the edge out of it.
+	private static bool _combatFrameSeen;
+
+	/// <summary>
+	/// True through a fight that was already on at the first frame RSR counted combat time: its start is not known, and
+	/// the combat time counts from the plugin's load. <c>CombatElapsedLess</c> answers no while it holds.
+	/// </summary>
+	internal static bool CombatStartUnknown { get; private set; }
+
+	/// <summary>Called by <c>ActionUpdater</c> every frame it reads the combat state, after it did.</summary>
+	internal static void CombatFrame(bool starts, bool ends)
+	{
+		if (starts)
+		{
+			CombatStartUnknown = !_combatFrameSeen;
+		}
+		else if (ends)
+		{
+			CombatStartUnknown = false;
+		}
+
+		_combatFrameSeen = true;
+	}
+
 	/// <summary>
 	/// The party's first living tank, or null if there is none.
 	/// </summary>
@@ -269,10 +295,10 @@ internal static partial class DataCenter
 	/// The two "only healer" hard cast modes ask for this, because their option text does: "Raise
 	/// while Swiftcast is on cooldown and other <i>healers</i> are dead". The wider question - can
 	/// anybody raise - would hold the hard cast back on the strength of a living Summoner, that is
-	/// on an assumption about what another player is going to do. The user's instruction is the
-	/// text: those modes wait for healers and for nobody else.
+	/// on an assumption about what another player is going to do. The option text binds: those
+	/// modes wait for healers and for nobody else.
 	///
-	/// The feather keeps the wide set, because his instruction there is the opposite one and says
+	/// The feather keeps the wide set, because its option text is the opposite one and says
 	/// raiser: a Phoenix Down goes out when nobody left can raise at all.
 	///
 	/// The level check applies either way - a healer below <see cref="RaiseLevel"/> has no raise to
@@ -791,8 +817,8 @@ internal static partial class DataCenter
 	/// </summary>
 	/// <remarks>
 	/// <para>BossModReborn names no action for a prediction. Its time does not tie it to a cast either: against a
-	/// running listed cast the predicted landing lay 0.4 to 2.9 s after the cast's end in his traces of 04. to
-	/// 16.10.2026, depending on the module. Its start does: a cast-bound raidwide component adds the prediction
+	/// running listed cast the predicted landing lay 0.4 to 2.9 s after the cast's end in 13 days of traces,
+	/// depending on the module. Its start does: a cast-bound raidwide component adds the prediction
 	/// when the cast begins and drops it when the cast ends (<c>Components.RaidwideCast</c>, landing
 	/// <c>CastFinishAt</c>), so a landing time that appears in the same update as a cast's start came with that
 	/// cast.</para>
@@ -900,8 +926,7 @@ internal static partial class DataCenter
 	/// nothing restores what a member loses but his own heals: the heals a tank or damage dealer holds back for the
 	/// healers go (<c>CustomRotation.HoldPartyHeal</c>, <c>GcdHealsAllowed</c>), and so does the defence the player
 	/// keeps (<see cref="UnhealedUnderAttack"/>, A361). A living raiser does not count here: whether he raises, and
-	/// when, is another player's doing, and a Phoenix Down in someone's bag cannot be seen at all (the owner's note,
-	/// 25.10.2026). One definition for the three callers that carried it as their own loop.
+	/// when, is another player's doing, and a Phoenix Down in someone's bag cannot be seen at all. One definition for the three callers that carried it as their own loop.
 	/// </summary>
 	/// <param name="excludeSelf">Skip the player, for a healer asking whether another healer is there.</param>
 	/// <returns>True when a healer of the party is alive.</returns>

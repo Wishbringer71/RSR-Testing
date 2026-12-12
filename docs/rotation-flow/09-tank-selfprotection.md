@@ -605,7 +605,9 @@ Blitzga und Blitzbogen, die danach gemessen wurden.
   die Zeit vom Erscheinen des Markers bis zu ihm – als Aktion die Id, unter der die Tabelle seine Serie ablegt, die des
   Casts, wenn einer ihn erklärt (Konzept 13, A454). Eine Aktion, die schon die ganze Gruppe traf, bestätigt den Marker,
   wird aber nicht gelernt (Raidwide-Regel, A337). Folgt beim nächsten Mal eine andere Aktion, ersetzt sie den Eintrag;
-  dieselbe Aktion behält die kürzere Zeit, damit eine danach getaktete Abwehr eher früh als spät kommt.
+  dieselbe Aktion behält die kürzere Zeit, damit eine danach getaktete Abwehr eher früh als spät kommt. Über
+  Spielversionen widerlegt (Konzept 13, „Stufe 6“, Markertreffer): Kommt sie in einer neuen Version dreimal in Folge
+  fest später, gilt die neue Zeit – sonst endete der Plan vor dem Treffer.
 - **Genutzt** (`TankbusterForecast`, `Learned`): Steht ein nicht verworfener Marker auf dir, kommt kein Wirken auf dich
   zu und hat die Tabelle die gelernte Aktion gemessen, gilt sie als Tankbuster auf dich, fällig nach der gelernten
   Zeit ab dem Erscheinen des Markers. Gerechnet wird ohne Debuffs am Gegner – der Treffer kann von einem Helfer kommen,

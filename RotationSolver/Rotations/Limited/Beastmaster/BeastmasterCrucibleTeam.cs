@@ -4,7 +4,7 @@ using FFXIVClientStructs.FFXIV.Client.UI.Agent;
 namespace RotationSolver.Rotations.Limited.Beastmaster;
 
 /// <summary>
-/// K7, "Ziel des Laufs" (concept 21, A804; his proposal of 14.11.2026): what a Crucible run plays for - the team RSR
+/// K7, "Ziel des Laufs" (concept 21, A804): what a Crucible run plays for - the team RSR
 /// recommends follows it (A806: the goals differ in the team alone - on the board every goal plays safe, then for the
 /// highest score). Stored by name in the rotation's settings.
 /// </summary>
@@ -129,7 +129,7 @@ public partial class BeastmasterRotation
 			}
 		}
 
-		// A807: the ratio the game shows, not a figure in the code - floor(VIT x 6.7) in all 57 pairs of his uploads. The
+		// A807: the ratio the game shows, not a figure in the code - floor(VIT x 6.7) in all 57 measured pairs. The
 		// smallest pair's: a stale rank too low raises a pair's ratio and would give every other familiar too many HP.
 		var perVitality = 0d;
 		foreach (var candidate in all)
@@ -209,7 +209,7 @@ public partial class BeastmasterRotation
 	}
 
 	/// <summary>
-	/// K7 "Leveln" (his rules of 14.11.2026, A806, summing up A579, A796, A805): every place goes to a familiar below the
+	/// K7 "Leveln" (A806, summing up A579, A796, A805): every place goes to a familiar below the
 	/// board's cap (its sync rank) - first those that heal or protect as B5 asks before the boss and the interrupter, then
 	/// the lowest in rank. With fewer of them than places, the lowest at or above the cap fill one by one while the team is
 	/// endangered: it does not carry the board's measured losses at its rank step with one in reserve, counted on the
@@ -219,7 +219,7 @@ public partial class BeastmasterRotation
 	/// <paramref name="learning"/> receives each familiar that lags behind: true when it fights only when too few others live.
 	/// </summary>
 	/// <summary>
-	/// K7 (A822, his rule of 15.11.2026): the rank Level levels up to on <paramref name="board"/> - its cap, and where a next
+	/// K7 (A822): the rank Level levels up to on <paramref name="board"/> - its cap, and where a next
 	/// board follows, that board's recommended rank when it lies higher: below it a familiar fights there only when too few
 	/// others live (K6).
 	/// </summary>
@@ -231,9 +231,9 @@ public partial class BeastmasterRotation
 	}
 
 	/// <summary>
-	/// K7 (A899, his goal of 19.11.2026 - the whole roster leveled evenly for the next boards): with none below this board's
+	/// K7 (A899: the whole roster leveled evenly for the next boards): with none below this board's
 	/// level limit, the next board on which familiars of known rank stand below its limit - up to its cap they draw the full
-	/// share of a run, above a cap half and less (his results of 14. to 18.11.2026). Names it as the game's board screen
+	/// share of a run, above a cap half and less (measured in the result windows, A899). Names it as the game's board screen
 	/// does; empty when no later board has one. Which boards he has unlocked RSR does not read: the note chooses nothing.
 	/// </summary>
 	private static string LevelsElsewhere(uint board, List<TeamCandidate> candidates)
@@ -386,7 +386,7 @@ public partial class BeastmasterRotation
 		return carries == null ? null : !carries.Value;
 	}
 
-	// K7 (A806, his rule of 14.11.2026 for the best bonus): the strongest of `pool` first - the healers and the interrupter
+	// K7 (A806, the best bonus): the strongest of `pool` first - the healers and the interrupter
 	// before them -, as few as carry the board's measured losses with one in reserve (no smaller one is endangered); the
 	// full size while unmeasured (the safe side).
 	private static List<TeamCandidate> FewestStrong(uint board, int size, List<TeamCandidate> pool, Dictionary<uint, int> weight,
@@ -409,7 +409,7 @@ public partial class BeastmasterRotation
 		return order.GetRange(0, keep);
 	}
 
-	// K7 (A806, A807; his rule "die niedrigsten vorrang, ausser ... gefährdet"): while the team is endangered (with
+	// K7 (A806, A807; the lowest go first unless the team is endangered): while the team is endangered (with
 	// `unknownEndangers`, also while unmeasured), the first of `outside` - in its order, the lowest first - that is
 	// stronger takes the team's weakest place, one at a time: the fewest HP at the rank it fights with, at equal the later
 	// in the team's order (the one it wanted last); a place that holds a role only goes to one that holds the same. The
@@ -545,7 +545,7 @@ public partial class BeastmasterRotation
 	/// <summary>
 	/// Whether the Crucible's team screen is open: the pet-party agent active, not in the horn screen, with a board in
 	/// ContentId (Daedalus 74659a6, CrucibleRosterLoader), and not on a board - the team is fixed for the run, and there the
-	/// same agent stands at the campsite, while feeding and between fights (his report of 06.11.2026, A634).
+	/// same agent stands at the campsite, while feeding and between fights (A634).
 	/// <paramref name="board"/> is that XBMContent row.
 	/// </summary>
 	public static unsafe bool CrucibleTeamScreenOpen(out uint board)
@@ -641,7 +641,7 @@ public partial class BeastmasterRotation
 
 		// A1018: a familiar below the sync the game gives no rank and no result window has shown has never stood in a run - it
 		// is new, on the lowest rank -, as long as the game gave a rank for another in this query (on 14.11.2026 every query
-		// gave 0). His trace of 06.12.2026: the freshly caught Behemoth and Dullahan read 0 and stayed out of a Level team.
+		// gave 0). Without it a freshly caught Behemoth and Dullahan read 0 and stayed out of a Level team.
 		var anyGame = false;
 		foreach (var pet in _rankSources.Keys)
 		{
@@ -666,7 +666,7 @@ public partial class BeastmasterRotation
 			anyRank |= candidate.Rank > 0;
 		}
 
-		// A806 (his rules of 14.11.2026): the goals differ in the team alone. Level - every place below the board's cap, above
+		// A806: the goals differ in the team alone. Level - every place below the board's cap, above
 		// it only against danger; Safe win - the lowest as long as passing is safe; Score - the best, as few as pass safely.
 		var learning = new Dictionary<BeastmasterPet, bool>();
 		var leveled = false;
@@ -675,7 +675,7 @@ public partial class BeastmasterRotation
 		var sync = CrucibleBoard.SyncRank(board);
 		var health = ShownHealth(all, sync);
 
-		// A821 (his rules of 15.11.2026): only the goals that hold on this board are offered. Level while a familiar of known
+		// A821: only the goals that hold on this board are offered. Level while a familiar of known
 		// rank stands below the level limit (A822: the cap, or the next board's recommended rank) - else it has no place to fill, and Safe win takes more familiars along (all on
 		// the highest rank: Score). Score where one has reached the cap; with none there, only while its team is measured not
 		// endangered. A goal chosen and not offered plays as Safe win here.
@@ -829,7 +829,7 @@ public partial class BeastmasterRotation
 					covers |= weight.ContainsKey(element) && covered.GetValueOrDefault(element) == 0;
 				}
 
-				// A806 (his rules of 14.11.2026): for leveling, one below the cap (`lowFirstFrom`) first, then the lowest in
+				// A806: for leveling, one below the cap (`lowFirstFrom`) first, then the lowest in
 				// rank; a weakness covered anew only at equal rank (not asked while a healer or the interrupter is wanted - any
 				// of those is needed), then worth, then one not in the last run's team (in turns). Whether the team carries the
 				// board, LevelTeam measures.
@@ -1174,7 +1174,9 @@ public partial class BeastmasterRotation
 			named.Add(_teamRanks.TryGetValue(pet, out var rank) ? $"{pet} {rank}" : pet.ToString());
 		}
 
-		DefenseTrace.Line($"crucible team: goal {CrucibleGoalNow} - requested {string.Join(", ", named)}");
+		// A1031: the goal played on this board; a goal chosen and not offered here follows at the end.
+		DefenseTrace.Line($"crucible team: goal {CrucibleGoalPlayed} - requested {string.Join(", ", named)}"
+			+ (CrucibleGoalPlayed != CrucibleGoalNow ? $"; chosen {CrucibleGoalNow}, not offered on this board" : string.Empty));
 	}
 
 	// K7: one step of a requested change each time the team has taken the last one, at most one GCD after it; a joiner the
@@ -1184,8 +1186,8 @@ public partial class BeastmasterRotation
 	internal static void FollowTeamRequest(CrucibleGoal goal)
 	{
 		// A806: the team the screen showed when it opened - the last run's - for the turns among equals; after an Apply the
-		// screen shows the requested team, and comparing with it flipped the recommendation on every click (his trace of
-		// 14.11.2026, 17:24: Uragnite and Sabotender, then Salamander and Worm, then back).
+		// screen shows the requested team, and comparing with it flipped the recommendation on every click (traced: Uragnite
+		// and Sabotender, then Salamander and Worm, then back).
 		var open = CrucibleTeamScreenOpen(out var board);
 		if (!open)
 		{

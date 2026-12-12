@@ -4,8 +4,8 @@ using System.Text.RegularExpressions;
 
 namespace RotationSolver.Rotations.Limited.Beastmaster;
 
-// A1016 (concept 21, "Wirkungen außerhalb der Skala"; his rule of 06.12.2026: "entweder hat ein gegenstand einen nutzen,
-// oder er hat keinen, wenn er nutzen hat, ist das zu belegen, zu messen und zu bewerten" - and the same without one): the
+// A1016 (concept 21, "Wirkungen außerhalb der Skala"; an item either has a use or has none, and a use is shown, measured
+// and weighed - and so is its absence): the
 // effects of beast gear beyond its stats - block strength, an element absorbed as HP, and the statuses it grants on an
 // event - read from the English effect text, weighed over the hits of the heaviest fight with the rates the fights measure.
 public partial class BeastmasterRotation
@@ -512,7 +512,7 @@ public partial class BeastmasterRotation
 
 	/// <summary>
 	/// A1026: what a set's movement speed makes of the part of your load that came from named actions, not enemy
-	/// auto-attacks - 1 / (1 + speed): with +50 % his logs show 0.59 and 0.61 of it per minute on boards 1 and 3.
+	/// auto-attacks - 1 / (1 + speed): with +50 % the logs show 0.59 and 0.61 of it per minute on boards 1 and 3.
 	/// </summary>
 	private static float MovementFactor(float movement)
 	{

@@ -541,7 +541,7 @@ public partial class BeastmasterRotation
 		CrucibleShopOpen = true;
 
 		// A806 (cause, not symptom): the window shows before the game fills its values; ECommons' reader then throws
-		// (ArgumentOutOfRangeException in AtkReader.EnsureCount, his trace of 14.11.2026, 17:30). Read only once the values
+		// (ArgumentOutOfRangeException in AtkReader.EnsureCount). Read only once the values
 		// hold the stock count and every row it names - the stock starts at value 3, five values a row.
 		if (shop->AtkValuesCount <= ShopStockCountValue || shop->AtkValues[ShopStockCountValue].Type != FFXIVClientStructs.FFXIV.Component.GUI.AtkValueType.UInt
 			|| shop->AtkValuesCount < ShopStockFirstValue + (shop->AtkValues[ShopStockCountValue].UInt * ShopStockRowValues))
@@ -568,7 +568,7 @@ public partial class BeastmasterRotation
 		{
 			if (prompt != null && prompt->IsVisible)
 			{
-				// The game asks: his answer decides. The wait for the row starts once the prompt has closed.
+				// The game asks: the player's answer decides. The wait for the row starts once the prompt has closed.
 				if (_shopLastBuy is { } last)
 				{
 					_shopLastBuy = (last.Row, DateTime.Now);
@@ -1892,7 +1892,7 @@ public partial class BeastmasterRotation
 		// A1009: less the healing the spoils bring before the final fight.
 		var healable = Math.Max(0f, worst - (holding * (1f + now.Recovery)) - healedChosen - SpoilsInflow().Heal);
 
-		// A796 (his rule of 14.11.2026, "entweder sinnvoll nutzen, oder nicht zum kauf vorschlagen"): K8 takes healing,
+		// A796 (an item is used to good effect or not recommended for purchase): K8 takes healing,
 		// protection and smoke bombs only below the potion line while an item bonus stands, so they are worth only the part
 		// of the way's demand that would take you below it - what you have above the line comes off first. A804, seventh review: K8's and the route's own tests, not a model of them. K8 holds healing and protection back
 		// exactly while KeepsNoItemBonus; without that it protects against every announced hit and drinks every heal in the

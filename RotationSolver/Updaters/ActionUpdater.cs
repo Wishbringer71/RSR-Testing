@@ -154,7 +154,12 @@ internal static partial class ActionUpdater
 		var lastInCombat = DataCenter.InCombat;
 		DataCenter.InCombat = Svc.Condition[ConditionFlag.InCombat];
 
-		if (!lastInCombat && DataCenter.InCombat)
+		var starts = !lastInCombat && DataCenter.InCombat;
+		var ends = lastInCombat && !DataCenter.InCombat;
+		// Read before the end clears it: the length of a fight joined at load is not its length (A1033).
+		var joined = DataCenter.CombatStartUnknown;
+		DataCenter.CombatFrame(starts, ends);
+		if (starts)
 		{
 			_startCombatTime = now;
 			DataCenter.EnemyHitPlayerThisFight = false;
@@ -164,17 +169,23 @@ internal static partial class ActionUpdater
 			// The speeds and the meal with its values and remaining time, read once here (concept 03, A872).
 			var spellJob = DataCenter.Role is JobRole.Healer or JobRole.RangedMagical;
 			var ordinary = ActionManagerHelper.GetDefaultAdjustedRecastTime();
+			if (DataCenter.CombatStartUnknown)
+			{
+				DefenseTrace.Line("combat joined at plugin load - its start is not known, so no rule takes it for the opener");
+			}
+
 			DefenseTrace.Line($"combat started; ordinary GCD {ordinary:F2} s "
 				+ $"({(spellJob ? "spell" : "weaponskill")}), weaponskill "
 				+ $"{ActionManager.GetAdjustedRecastTime(ActionType.Action, (uint)ActionID.HeatedSplitShotPvE) / 1000f:F2} s; "
 				+ OwnSpeed.CombatStarted(now, ordinary));
 		}
-		else if (lastInCombat && !DataCenter.InCombat)
+		else if (ends)
 		{
 			OwnSpeed.CombatEnded();
-			DefenseTrace.Line($"combat ended after {(now - _startCombatTime).TotalSeconds:F0} s");
+			DefenseTrace.Line($"combat ended after {(joined ? "at least " : string.Empty)}{(now - _startCombatTime).TotalSeconds:F0} s");
 			DataCenter.LastPullSeconds = (float)(now - _startCombatTime).TotalSeconds;
-			DataCenter.LastPullTerritoryId = DataCenter.Territory?.Id ?? 0;
+			// A fight joined at load is no pull whose length the next one here can go by (A1033): no territory, no length.
+			DataCenter.LastPullTerritoryId = joined ? 0 : DataCenter.Territory?.Id ?? 0;
 			// A809 (concept 13, "Kampfende"): a fight's gaze registrations end here, also with RSR off after a wipe.
 			GazeWatch.EndFight();
 			// A820 (concept 03, "Bereit, aber nicht genutzt"): which cooldowns stood ready in this fight and did not come.
@@ -396,11 +407,13 @@ internal static partial class ActionUpdater
 			return true;
 		}
 
+		// The emergency heal ability goes past a GCD the game has queued (concept 07, "Hinter dem eingereihten GCD", A1036).
 		var am = ActionManager.Instance();
 		if (am != null
 			&& am->ActionQueued
 			&& NextAction != null
-			&& am->QueuedActionId != NextAction.AdjustedID)
+			&& am->QueuedActionId != NextAction.AdjustedID
+			&& !CustomRotation.IsEmergencyHealAhead(NextAction))
 		{
 			return true;
 		}

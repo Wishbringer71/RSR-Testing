@@ -266,7 +266,7 @@ internal static class DeathCounterMove
 		}
 	}
 
-	// Concept 03, "KI im Modus „Positional only“" (A1003): in that mode BossMod's AI only walks to positionals, and while it
+	// Concept 03, the section on BossMod's AI in "Positional only" mode (A1003): in that mode BossMod's AI only walks to positionals, and while it
 	// is on BossMod's own movement module - RSR's preset - does nothing. RSR cannot read whether the AI is on, so it sets
 	// the mode to "Full" whenever it reads "PositionalOnly"; with the AI off the field does nothing. True while it stands
 	// on "Full" by RSR for this counter.

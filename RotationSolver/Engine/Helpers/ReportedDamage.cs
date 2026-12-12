@@ -9,8 +9,8 @@ namespace RotationSolver.Engine.Helpers;
 /// tötet", A617).
 /// </summary>
 /// <remarks>
-/// <para>The game reports a hit (its action effect) before it takes the health: in his logs of 25.10.-05.11.2026 the
-/// result came 0.58 s later in the median, within 1.34 s for 95 %, at the longest 3.6 s (690 hits on him, line 21/22
+/// <para>The game reports a hit (its action effect) before it takes the health: measured over 690 hits on the player,
+/// the result came 0.58 s later in the median, within 1.34 s for 95 %, at the longest 3.6 s (ACT line 21/22
 /// against line 37 of the same sequence). The client keeps the reported effects per character and marks each confirmed
 /// once its result arrives (<c>BattleChara.ActionEffectHandler.IncomingEffects</c>, <c>TargetConfirmed</c>; ClientStructs
 /// 0adb2e5). This reads that list for the player.</para>
@@ -30,7 +30,7 @@ internal static unsafe class ReportedDamage
 
 	private static readonly Dictionary<uint, Seen> _firstSeen = [];
 	// Entries that have landed by the fall of health and barrier, kept until the list drops them: measured once, never again
-	// counted (his trace of 06.11.2026: measured every frame, the longest wait grew by a frame at a time to 100 s, A634).
+	// counted (measured every frame, the longest wait grew by a frame at a time to 100 s, A634).
 	private static readonly HashSet<uint> _landed = [];
 	private static readonly HashSet<uint> _present = [];
 	private static readonly List<uint> _gone = [];

@@ -11,6 +11,9 @@ namespace ECommons.Logging
 namespace RotationSolver.Engine.Helpers
 {
 	public static class DefenseTrace { public static void Line(string s) => Harness.Log.Add(s); }
+
+	// The key filter of the Crucible's stores by rank (A1050), in the plugin's encoding: value slot 0, runs slot 1 of two.
+	public static class CrucibleBoard { public static bool IsRankValueKey(uint code) => code % 2 == 0; }
 }
 
 public static class Harness
@@ -27,6 +30,12 @@ namespace RotationSolver.Configuration
 		// The stores, their tables and gates come from OtherConfiguration.cs (prepare.py writes Stores.cs): a copy here
 		// missed the aimed hit store added on 05.11.2026, and the harness did not build until 18.11.2026 (A878).
 		internal static bool IsWithinWholeHealth(float share) => share <= 1f;
+
+		// The hits after a tankbuster marker (Markers.cs): a table of the plugin's OtherConfiguration.cs outside the stores.
+		public static Dictionary<string, TankbusterMarkerHit> TankbusterMarkerHits = [];
+
+		// The plugin reads the game version once per session; the marker runs move it between readings, as sessions would.
+		public static void ForgetGameVersion() => _gameVersion = null;
 
 		internal static Task SaveList(string name) => Task.CompletedTask;
 

@@ -672,7 +672,12 @@ public partial struct ActionTargetInfo
 				//
 				// This is not overhealing: the cut exists to keep a cast from being spent on somebody
 				// who does not need it, and somebody who will be at 34% when the cast lands does.
-				if (!IBaseAction.AutoHealCheck || o.GetForecastHealthRatio(instantHeal) < healRatio)
+				//
+				// A member left to his heal over time (concept 07, "Ohne Gefahr trägt der HoT", A1041) is out as well, so the
+				// heal goes to the member who raised the flag; not in the downtime heal, whose text names a line of its own.
+				if (!IBaseAction.AutoHealCheck
+					|| (o.GetForecastHealthRatio(instantHeal) < healRatio
+						&& (IBaseAction.HealRatioOverride != null || !HotCarry.CarriesOutOfDanger(o))))
 				{
 					filteredGameObjects.Add(o);
 				}
@@ -903,7 +908,7 @@ public partial struct ActionTargetInfo
 			}
 		}
 
-		// Classes 2 and 3 of the owner's triage (concept 07), below class 1 and the self short-cut.
+		// Classes 2 and 3 of the triage (concept 07), below class 1 and the self short-cut.
 		//
 		// Class 2: a healer or tank under their role threshold who is also being attacked. The
 		// threshold says "low enough", the aggro "and actually taking damage" - without it a tank would
@@ -954,7 +959,7 @@ public partial struct ActionTargetInfo
 			{
 				// The role thresholds differ (tank 0.45, healer 0.40 by default), and they stand in for the damage
 				// rate: the tank takes the hits, the healer stands still. In this class both are being attacked, so
-				// that reason does not hold, and a healer at 42 % lost to a tank at 44 % - against the owner's
+				// that reason does not hold, and a healer at 42 % lost to a tank at 44 % - against the
 				// triage, the one most likely to die first and a healer before a tank at equal health (concept 07).
 				// A threshold says when a role is low enough to come first, not that a lower member of the other
 				// role must wait: whoever is being attacked and stands as low as the pick or lower joins it (A283).
@@ -1434,7 +1439,7 @@ public partial struct ActionTargetInfo
 		// mitigation (DefensiveValues.MitigationByStatusId) or a barrier (StatusHelper.ShieldStatus), from anyone.
 		// Without it every help went to the same one of them, by health: with two tanks under one double tankbuster
 		// a White Mage put Divine Benison and Aquaveil on one tank, whose hit the barrier took whole, while the other
-		// took 74 % of his HP under a vulnerability (his trace of 25.10.2026, A364). One member, or all equal: as given.
+		// took 74 % of his HP under a vulnerability (A364). One member, or all equal: as given.
 		static List<IBattleChara> LeastProtected(List<IBattleChara> aimedAt)
 		{
 			if (aimedAt.Count <= 1)

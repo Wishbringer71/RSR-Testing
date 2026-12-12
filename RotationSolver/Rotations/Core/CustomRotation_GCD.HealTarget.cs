@@ -139,7 +139,7 @@ public partial class CustomRotation
 	/// <summary>
 	/// Whether a raise takes the Swiftcast or Dualcast already running. With "Raise with Swiftcast or Dualcast" on, always.
 	/// Off, the setting's text holds and the next spells spend it - until it would run out unused: when the next GCD is
-	/// its last chance, it goes into the raise. The owner's rule (03.11.2026): what would be wasted is used first, as the
+	/// its last chance, it goes into the raise: what would be wasted is used first, as the
 	/// bell and Lux Solaris are used before they run out (A504).
 	/// </summary>
 	protected bool RunningSwiftGoesToRaise => Service.Config.RaisePlayerBySwift
@@ -147,8 +147,7 @@ public partial class CustomRotation
 
 	/// <summary>
 	/// A heal over time on a party member whom an enemy's damage over time alone takes below the single-heal threshold
-	/// before a heal over time laid now would run out - the owner's proposal of 27.10.2026 as the loop left it (concept
-	/// 08, "Schaden über Zeit: HoT gegen DoT", A432). Healers only, with the job's own heals over time
+	/// before a heal over time laid now would run out (concept 08, "Schaden über Zeit: HoT gegen DoT", A432). Healers only, with the job's own heals over time
 	/// (<see cref="HotAgainstDotByJob"/>); who needs one, and the measurement behind it, is DotOnParty's.
 	/// </summary>
 	private bool HotAgainstDot(out IAction? act)

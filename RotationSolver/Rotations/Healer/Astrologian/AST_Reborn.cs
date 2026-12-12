@@ -94,12 +94,14 @@ public sealed partial class AST_Reborn : AstrologianRotation
 	[RotationConfig(CombatType.PvE, Name = "Minimum HP threshold party member needs to be to use Essential Dignity last charge")]
 	public float EssentialDignityLast { get; set; } = 0.6f;
 
-	// The owner's rule, first built for Benediction (BenedictionNeedsThreat): an emergency measure only
+	// First built for Benediction (BenedictionNeedsThreat): an emergency measure only
 	// where there is danger, otherwise a HoT and the smaller heals are enough. Every healer carries one,
-	// so the rule reads the same shared check (ObjectHelper.IsUnderThreat) on each.
-	[RotationConfig(CombatType.PvE, Name = "Last charge of Essential Dignity only on a target in danger",
-		Tooltip = "In a fight: the last charge of Essential Dignity goes only to a member who is attacked, cast "
-			+ "at, under an announced area cast or measurably falling.\nOff: the health threshold alone decides.")]
+	// so the rule reads the same shared choice (CustomRotation.ChooseLastResort) on each: since 10.12.2026 only where the
+	// smaller heals in the time left would not keep the member alive, and the cheaper instant heal in its place where it
+	// covers that (concept 07, "Der letzte Ausweg", A1040, A1045).
+	[RotationConfig(CombatType.PvE, Name = "Last charge of Essential Dignity only as the last resort",
+		Tooltip = "In a fight: the last charge of Essential Dignity only for a member the next hit would leave near death; Celestial Intersection first where it covers.\n"
+			+ "Adds up the measured hits a heal spell can no longer answer; an attacking enemy counts unmeasured; after a raise, only after the protection.\nOff: the health threshold alone decides.")]
 	public bool EssentialDignityNeedsThreat { get; set; } = true;
 
 	[RotationConfig(CombatType.PvE, Name = "Prioritize Essential Dignity over single target GCD heals when available")]
@@ -319,10 +321,21 @@ public sealed partial class AST_Reborn : AstrologianRotation
 		// answer; the last one does, and only it waits for danger.
 		if (EssentialDignityPvE.Cooldown.CurrentCharges == 1 && EssentialDignityPvE.CanUse(out act, usedUp: true))
 		{
-			if (EssentialDignityPvE.Target.Target?.GetForecastHealthRatio(true) < EssentialDignityLast
-				&& (!EssentialDignityNeedsThreat || (EssentialDignityPvE.Target.Target?.IsUnderThreat() ?? false)))
+			if (EssentialDignityPvE.Target.Target?.GetForecastHealthRatio(true) < EssentialDignityLast)
 			{
-				return true;
+				if (!EssentialDignityNeedsThreat)
+				{
+					return true;
+				}
+
+				// Concept 07, "Die günstigere Sofortheilung je Heiler" (A1045): Celestial Intersection in its place where it covers.
+				switch (ChooseLastResort(EssentialDignityPvE, EssentialDignityPvE.Target.Target, CelestialIntersectionPvE, true))
+				{
+					case LastResortChoice.LastResort:
+						return true;
+					case LastResortChoice.Cheaper when CelestialIntersectionPvE.CanUse(out act, usedUp: true):
+						return true;
+				}
 			}
 		}
 
@@ -566,7 +579,9 @@ public sealed partial class AST_Reborn : AstrologianRotation
 					&& EssentialDignityPvE.Cooldown.CurrentCharges == EssentialDignityPvE.Cooldown.MaxCharges))
 			&& EssentialDignityPvE.CanUse(out _, usedUp: true)
 			&& (EssentialDignityPvE.Cooldown.CurrentCharges > 1 || !EssentialDignityNeedsThreat
-				|| (EssentialDignityPvE.Target.Target?.IsUnderThreat() ?? false));
+				// The last charge, or Celestial Intersection in its place (A1045): either goes as an ability.
+				|| ChooseLastResort(EssentialDignityPvE, EssentialDignityPvE.Target.Target, CelestialIntersectionPvE, true)
+					!= LastResortChoice.None);
 
 		if (shouldUseEssentialDignity)
 		{

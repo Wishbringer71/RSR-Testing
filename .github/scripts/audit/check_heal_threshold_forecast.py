@@ -18,7 +18,7 @@ emergency and Recitation, the downtime heal) read the level while their single-t
 forecast; `PartyMembersForecastAverHP` and `DataCenter.ForecastMinHp` are the forecast spellings. Mitigation thresholds (dying tank, Intervention, Cover,
 The Blackest Night) are not healing thresholds and are left alone, and so are the PvP rotations
 and the third-party rotations (layout.is_third_party), which are not the fork's to edit. The duty rotations were left out
-as well until A519, as outside the owner's profile: Occult Crescent is in it, and the Phantom heals
+as well until A519, as outside the player profile: Occult Crescent is in it, and the Phantom heals
 (Occult Potion, Occult Elixir, Occult Chakra, Occult Resuscitation, Blessing, Phantom Judgment) and
 the Mega Potion of the Monster Hunter rotation read the health shown now.
 

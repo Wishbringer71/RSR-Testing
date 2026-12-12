@@ -16,7 +16,7 @@ internal static class BossModMove
 	/// <summary>
 	/// BossMod's AI has walked the player in this fight. BossMod only says whether its AI has a target right now
 	/// (<c>AI.IsNavigating</c>), and only an enabled AI has one; between two targets it says no. Read alone, the positional
-	/// move opened in every such gap and closed 20 to 50 ms later (his trace of 23.11.2026). Once seen, it counts until
+	/// move opened in every such gap and closed 20 to 50 ms later. Once seen, it counts until
 	/// the fight ends.
 	/// </summary>
 	internal static bool AiWalks()

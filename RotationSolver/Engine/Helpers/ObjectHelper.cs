@@ -155,8 +155,8 @@ public static partial class ObjectHelper
 	/// Two readings, both of the co-tank the enemy attacks:
 	/// <list type="bullet">
 	/// <item>At the HP the user set for a tank in danger, unless he rides an invulnerability (Superbolide leaves him
-	/// at 1 HP on purpose), and not while the player himself is in danger after a tankbuster - the owner's rule of
-	/// 04.10.2026: the enemy comes back only once his debuff and his critical state are over.</item>
+	/// at 1 HP on purpose), and not while the player himself is in danger after a tankbuster: the enemy comes back
+	/// only once his debuff and his critical state are over.</item>
 	/// <item>What <see cref="TankSwapWatch"/> names to be taken: he shirked to the player, or BossModReborn announces
 	/// the next tankbuster and he would take it vulnerable or not survive it - before its target is fixed.</item>
 	/// </list>

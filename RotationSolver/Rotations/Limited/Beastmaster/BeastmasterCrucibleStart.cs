@@ -8,8 +8,8 @@ namespace RotationSolver.Rotations.Limited.Beastmaster;
 
 public partial class BeastmasterRotation
 {
-	// Concept 21, K7 "Kader stimmt" (A821, A846): the game starts a board from the board choice, measured in his trace of
-	// 16.11.2026 twice - a ButtonClick with parameter 9 there, then the duty confirmation. RSR sends exactly that event to
+	// Concept 21, K7 "Kader stimmt" (A821, A846): the game starts a board from the board choice, measured twice in a
+	// trace - a ButtonClick with parameter 9 there, then the duty confirmation. RSR sends exactly that event to
 	// exactly that window, as a mouse click does, and nothing else.
 	private const string BoardChoiceWindow = "XBMStageDetailList";
 	private const int BoardStartParam = 9;

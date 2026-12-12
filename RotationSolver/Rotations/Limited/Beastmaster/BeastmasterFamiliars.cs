@@ -414,19 +414,19 @@ public partial class BeastmasterRotation
 			checkRecastActive: false, checkCastingActive: false) == 0;
 	}
 
-	// A2 (concept 01, A523): the mark of Capture arrives after its effect - 0.62 s later in both of the owner's recordings
-	// (02.11.2026 Killermantis, 03.11.2026 Flechten-Goobbue). Until RSR has measured it from the press, that delay.
+	// A2 (concept 01, A523): the mark of Capture arrives after its effect - 0.62 s later in both recordings measured
+	// (Killermantis, Flechten-Goobbue). Until RSR has measured it from the press, that delay.
 	private const float RecordedMarkDelay = 0.62f;
 	private static float _captureLanding = -1f;
 
 	/// <summary>
 	/// How long the mark of Capture takes from pressing it to arriving on the enemy: last measured in this session, or the
-	/// delay the owner's recordings showed before the first measurement (A2, A523).
+	/// delay the recordings showed before the first measurement (A2, A523).
 	/// </summary>
 	public static float CaptureLanding => _captureLanding >= 0f ? _captureLanding : RecordedMarkDelay;
 
 	/// <summary>
-	/// A2 of concept 01 (his precept of 04.11.2026: "so sicher sein, dass immer genug zeit bleibt"; A525, A527): whether
+	/// A2 of concept 01 (A525, A527: sure enough that there is always time left): whether
 	/// waiting for the next weaponskill could let <paramref name="target"/> fall before that Capture's mark arrives. The
 	/// span is what remains of the running weaponskill, one more and the landing; it could, when the target holds no more
 	/// health than the larger of two falls within such a span - its own since its last full health, and the largest any
@@ -618,8 +618,8 @@ public partial class BeastmasterRotation
 	// B1: XBMPet leads to the familiar's Pet row through a column Lumina leaves unnamed. Of its three id columns (EXDSchema:
 	// Pet, Action, Location), the one whose values differ across all familiars and lead to Pet rows with abilities is it -
 	// the Pet ids do; action ids lead to no Pet row, the places they are found at repeat. None or several: no catalog, and
-	// the configured order stands. Until A520 only the last two were asked, and the catalog was never built on the
-	// owner's client. Sheets only, no tooltip: cheap.
+	// the configured order stands. Until A520 only the last two were asked, and the catalog was never built.
+	// Sheets only, no tooltip: cheap.
 	private static Dictionary<byte, FamiliarRow> BuildFamiliarRows()
 	{
 		var catalog = new Dictionary<byte, FamiliarRow>();
@@ -856,10 +856,10 @@ public partial class BeastmasterRotation
 		_ => 0,
 	};
 
-	// B5 (concept 01, "Belegung der Hörner in der Rotation", A520 to A522): the server command of the owner's
-	// BestiaryTrace.log of 03.11.2026. 2420 assigns the three horns, with the familiars' numbers in the book, one per horn
+	// B5 (concept 01, "Belegung der Hörner in der Rotation", A520 to A522): the server command BestiaryTrace.log
+	// recorded. 2420 assigns the three horns, with the familiars' numbers in the book, one per horn
 	// (0 empties one): ten assignments, each shown by the slots 10 to 16 ms later. The server takes it out of combat in
-	// every situation tried and in combat in none (04.11.2026, A521).
+	// every situation tried and in combat in none (A521).
 	private const int AssignBattlehornsCommand = 2420;
 
 	private static byte[] _assignAwaited = [];

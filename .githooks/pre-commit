@@ -3,14 +3,14 @@
 # repository publishes under.
 #
 # Why a hook and not a rule in CLAUDE.md: a rule depends on the discipline of whoever writes the
-# commit, and that failed. Six commits in September went out carrying the owner's real name and
-# his private address in a public repository, because a `git -c user.name=... -c user.email=...`
+# commit, and that failed. Six commits in September went out carrying a real name and a private
+# address in a public repository, because a `git -c user.name=... -c user.email=...`
 # was placed in front of each commit, overriding the repository's already correct configuration.
 #
-# GitHub's own guard did not catch it. "Block command line pushes that expose my email" checks
+# GitHub's own guard against command line pushes that expose a private email did not catch it. It checks
 # whether the author address is a private email ON the pushing account; an address the account
 # does not list is not recognised as private and passes. The credential in that environment
-# authenticates AS the repository owner, so the commits arrived as his own pushes.
+# authenticates AS the repository's account, so the commits arrived as that account's own pushes.
 #
 # A commit is public and permanent, and rewriting history does not reach the commits GitHub keeps
 # for a pull request. So this has to be refused before the commit exists, not repaired after.

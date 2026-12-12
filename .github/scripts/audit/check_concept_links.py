@@ -119,7 +119,7 @@ def check_outside(known, paths=OUTSIDE):
 
 
 # An entry of TODO.md: a heading `### Titel`, or a bullet with a bold title `- **Titel** …` (A905: the reader knew only the
-# first form and a bold `**Konzept:**` line, while the TODO writes `*Konzept:* 03, „Abschnitt"` inside the entry - every
+# first form and a bold `**Konzept:**` line, while the TODO writes `*Konzept:* 03` and a quoted section inside the entry - every
 # entry counted as one without a concept, and the report said nothing wrong).
 ENTRY = re.compile(r'^(?:### (?P<heading>.+)|- \*\*(?P<bullet>[^*]+)\*\*)')
 CONCEPT_MARK = re.compile(r'(?:\*{1,2}Konzept:\*{1,2}|\bKonzept)\s*(?P<refs>(?:`?\d\d-[a-z0-9-]+\.md`?|\d\d\b)(?:\s*(?:,|und)\s*(?:`?\d\d-[a-z0-9-]+\.md`?|\d\d\b))*)')
