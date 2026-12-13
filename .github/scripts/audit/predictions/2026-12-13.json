@@ -61,5 +61,19 @@
   "kind": "each",
   "situation": "crucible shop: sell .+ - the last shop before the final fight",
   "match": "crucible shop: sell .+ \\(\\+\\d+ tokens\\) - the last shop before the final fight: (it cannot act in the final fight|its tokens reach Talerregen \\(\\d+\\))( - it brings nothing on the way left)?$"
+ },
+ {
+  "id": "crucible-run-recorded-line-form",
+  "archive": "A1062",
+  "kind": "each",
+  "situation": "crucible board [0-9]+: run recorded - ",
+  "match": "crucible board [0-9]+: run recorded - rank step [0-9]+, [0-9]+ familiars, [0-9]+ fell, (the final fight ended|ended before the final fight's end|more entries than kept|followed from the middle of the board), [0-9]+ uses \\([0-9]+ HP, the largest [0-9]+\\), [0-9]+ campsites; slot [1-5] of 5$"
+ },
+ {
+  "id": "crucible-team-score-chance-line-form",
+  "archive": "A1062",
+  "kind": "each",
+  "situation": "crucible team: size - (.+ )?Score: .+ runs measured on this board",
+  "match": "crucible team: size - (.+ )?Score: the [0-9]+ strongest carry [0-9]+ of [0-9]+ runs measured on this board( with the rests at their campsites \\(Sleepless Survival given up\\))? - [0-9]+ points for a small team; more than half, the most points expected \\((losses measured for this team: [0-9]+ HP over [0-9]+ uses, the heaviest [0-9]+|no losses measured for this team yet)\\)\\.( The game gave no familiar's rank.*)?$"
  }
 ]

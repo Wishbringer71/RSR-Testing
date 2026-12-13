@@ -3194,6 +3194,36 @@
    "status": "exception",
    "loop": "A1055",
    "reason": "The game's id for no object (as in DeepDungeonPomanders, A625, and DataCenter.AreaDamage, A982): a figure whose owner field carries it belongs to no one; a sentinel, not a quantity of the game."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/CrucibleBoard.cs",
+   "code": "NoBeastLeftBehind = 3,",
+   "values": [
+    "3"
+   ],
+   "status": "exception",
+   "loop": "A1062",
+   "reason": "Row id of XBMScoreBonus (\"No Beast Left Behind\", xivapi 13.12.2026) and index into XBMContent's BonusPoints: a reference into the game's sheets, not a figure; the points are read from XBMContent (A1062)."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/CrucibleBoard.cs",
+   "code": "SleeplessSurvival = 21,",
+   "values": [
+    "21"
+   ],
+   "status": "exception",
+   "loop": "A1062",
+   "reason": "Row id of XBMScoreBonus (\"Sleepless Survival\", xivapi 13.12.2026) and index into XBMContent's BonusPoints: a reference into the game's sheets, not a figure; the points are read from XBMContent (A1062)."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/CrucibleBoard.Runs.cs",
+   "code": "private const int RunsKept = 5;",
+   "values": [
+    "5"
+   ],
+   "status": "exception",
+   "loop": "A1062",
+   "reason": "The runs kept per Crucible board for Score's odds (Z29): odd so a majority never ties, the smallest odd count above twice the spread threshold (SpreadRuns 2, A729) so a majority stands on more runs than that threshold; more would hold an earlier game version longer. A count of the store, chosen against that trade-off, not a figure of the game (A1062)."
   }
  ]
 }

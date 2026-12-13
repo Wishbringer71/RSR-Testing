@@ -363,6 +363,17 @@ internal sealed partial class OtherConfiguration
 	internal static readonly object CrucibleCampPoolsGate = new();
 
 	/// <summary>
+	/// K7 of the Crucible (concept 21, "Score mit Risiko", Z29, A1062): per board, its last runs one by one - rank step, team
+	/// size, familiars fallen, whether the final fight ended, and each use and campsite in order -, a ring the newest
+	/// overwrites at its oldest (CrucibleBoard.RunKey). Changed and read on the game thread under
+	/// <see cref="CrucibleFamiliarRunsGate"/>; a save keeps what memory holds, so an overwritten run stays overwritten.
+	/// </summary>
+	internal static Dictionary<uint, int> CrucibleFamiliarRuns = [];
+
+	/// <summary>Guards <see cref="CrucibleFamiliarRuns"/> against the save on a pool thread.</summary>
+	internal static readonly object CrucibleFamiliarRunsGate = new();
+
+	/// <summary>
 	/// Per enemy kind (base id), the fewest sleeps it had taken in a fight before it resisted the next one - the
 	/// point where the halving of repeated sleeps ends in a temporary immunity. Learned in play over every session,
 	/// stored like <see cref="SleepOutcomes"/>; merged with the file by the lower count.
@@ -1067,6 +1078,9 @@ internal sealed partial class OtherConfiguration
 		new LearnedFile<int>(nameof(CrucibleHpPoints), () => CopyUnder(CrucibleHpPointsGate, CrucibleHpPoints),
 			v => { lock (CrucibleHpPointsGate) { CrucibleHpPoints = v; } },
 			Math.Max, state => CrucibleByRankStoreState[nameof(CrucibleHpPoints)] = state, "Crucible result(s) of HP at the end"),
+		new LearnedFile<int>(nameof(CrucibleFamiliarRuns), () => CopyUnder(CrucibleFamiliarRunsGate, CrucibleFamiliarRuns),
+			v => { lock (CrucibleFamiliarRunsGate) { CrucibleFamiliarRuns = v; } },
+			(inMemory, _) => inMemory, state => CrucibleByRankStoreState[nameof(CrucibleFamiliarRuns)] = state, "Crucible run record value(s)"),
 		new LearnedFile<int>(nameof(CrucibleCampPools), CopyCrucibleCampPools,
 			v => { lock (CrucibleCampPoolsGate) { CrucibleCampPools = v; } },
 			Math.Min, state => CrucibleCampPoolsStoreState = state, "Crucible board(s) with a read campsite rest"),
