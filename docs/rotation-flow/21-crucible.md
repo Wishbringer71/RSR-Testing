@@ -3638,6 +3638,8 @@ on a pack once a fight, all of them in the final fight (Crucible only)".
       Punkte aus Größe oder Gattung, und die Gefährdungsprüfung hält die Reserve. [Schätzung: Ein schwächerer Begleiter
       auf einem Reserveplatz senkt die Punkte für LP am Ende kaum, weil die Hornwahl (K6) je Kampf die Stärkeren
       einsetzt; unbelegt, kein Lauf mit Safe win und Nachzüglern ist gemessen.]
+    - *Spur:* Die Zeile „crucible team: size - Safe win: …“ nennt Größe, Tausche (die des Score-Kaders gegen gemessene
+      Gefahr und die von Safe win gegen Gefahr oder fehlende Messung zusammen), Nachzügler und die gewogenen Verluste.
     - *Unterschied zu Score:* Score nimmt keinen Nachzügler, nimmt das Team einer Gattung in voller Größe auch ungemessen
       und tauscht ungemessen nicht. *Unterschied zu Level:* Level füllt jeden Platz mit Begleitern unter der
       Levelgrenze (Z2, Z16) und verkleinert nie für Punkte.

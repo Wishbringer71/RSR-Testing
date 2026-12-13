@@ -868,7 +868,7 @@ public partial class BeastmasterRotation
 			// else familiars that still level in the places behind the core and the fewest that carry (AddLaggers).
 			var pick = ScoreTeam(board, size, all, weight, needs, team, health);
 			chosen = pick.Team;
-			var swapped = 0;
+			var swapped = pick.Swapped;
 			GambitPick? gambit = null;
 			if (TeamEndangered(board, chosen, recommended, health) != false)
 			{
@@ -883,7 +883,7 @@ public partial class BeastmasterRotation
 					}
 				}
 
-				swapped = Strengthen(board, chosen, outside, needs, sync, recommended, health, true);
+				swapped += Strengthen(board, chosen, outside, needs, sync, recommended, health, true);
 			}
 			else if (GambitTeam(all, size, weight, needs, team, board, chosen, chosen.Count, health) is { } kinTeam
 				&& TeamEndangered(board, kinTeam.Team, recommended, health) == false)
