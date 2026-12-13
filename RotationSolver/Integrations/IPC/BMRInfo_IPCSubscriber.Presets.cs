@@ -22,6 +22,14 @@ internal static partial class BMRInfo_IPCSubscriber
 	[EzIPC("Presets.ClearActive", true)]
 	internal static readonly Func<bool>? PresetsClearActive;
 
+	// BossMod's force disable: up to 7.5.8.15 the empty preset, from 7.5.8.16 its plan suspension (pull before the
+	// countdown ended or without one, death in combat), which SetActive and ClearActive lift (concept 03, A1054).
+	[EzIPC("Presets.GetForceDisabled", true)]
+	internal static readonly Func<bool>? PresetsGetForceDisabled;
+
+	[EzIPC("Presets.SetForceDisabled", true)]
+	internal static readonly Func<bool>? PresetsSetForceDisabled;
+
 	// Preset, module type, track, option: a value that holds until the preset is changed or cleared.
 	[EzIPC("Presets.AddTransientStrategy", true)]
 	internal static readonly Func<string, string, string, string, bool>? PresetsAddTransientStrategy;

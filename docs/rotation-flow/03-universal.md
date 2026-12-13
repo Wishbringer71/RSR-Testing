@@ -3180,7 +3180,8 @@ dort: auf einer der vier Kacheln um die Mitte, die in vier Schritten zu je 2 s a
 - *E, eigener Weg von RSR:* RSR kennt keine Kachel. Jeder Kampf bräuchte ein eigenes Modul in RSR, das BossMod schon hat.
   Verworfen wie B1 in Konzept 02.
 - *K, BossMods KI einschalten:* bewegt, zielt und folgt dann für alles, nicht nur für den Zähler. Verworfen: Das ist
-  seine Wahl, nicht RSRs.
+  seine Wahl, nicht RSRs. Seit BossModReborn 7.5.8.16 schaltet BossMod die KI für die Dauer von RSRs Voreinstellung
+  selbst ein (unten, „BossModReborn ab 7.5.8.16“); außerhalb bleibt sie aus.
 - *B, BossMods Bewegungsmodul für die Dauer des Zählers:* Gewählt. Stärken: dieselbe Wegsuche, die bei
   Positionals schon läuft; jedes Modul, das die Heilung als Zielzone oder Verbotszone beschreibt, wirkt ohne eigene Zeile in
   RSR; Flächen meidet sie (eine Bewegung aus der Gefahr, nie hinein). Schwächen: Ohne BossMod oder ohne Modul gilt N,
@@ -3211,7 +3212,8 @@ Strecke und die Ladezeit (beim Taurus rund 8 s abseits) und nur, solange der Zä
 - *KI im Modus „Positional only“ (BossModReborn 3014155f0, 30.11.2026; A1003):* In diesem Modus läuft die KI nur für
   Positionals (`AIBehaviour.BuildNavigationDecision` → `BuildPositionalDecision`): Steht er im Nahkampf nahe der
   gewünschten Seite, ersetzt sie die Zielzonen des Moduls durch die Seite, sonst bleibt sie stehen. Zur Heilung geht sie
-  nie. RSRs eigene Voreinstellung hilft nicht: `NormalMovement` tut nichts, solange die KI eingeschaltet ist
+  nie; ab 7.5.8.16 ebenso (`AIBehaviour.PlanNavigation` → `PlanPositional`, bevor es RSRs Ziel liest). RSRs eigene
+  Voreinstellung hilft nicht: `NormalMovement` tut nichts, solange die KI eingeschaltet ist
   (`AIManager.Instance?.Beh != null`, „prevent both AI movement modes from being active at the same time“), und die KI
   setzt bei einem Ziel ihre eigene Voreinstellung (`autorot.Preset = AIPreset`). Ob die KI eingeschaltet ist, sagt
   BossMod über keine Schnittstelle; `AI.IsNavigating` ist auch bei eingeschalteter KI zwischen zwei Zielen falsch, und
@@ -3225,7 +3227,8 @@ Strecke und die Ladezeit (beim Taurus rund 8 s abseits) und nur, solange der Zä
     Voraussetzung oben für den Modus „Full“ annimmt.
 
   *Gewählt:* (2), unabhängig davon, ob die KI eingeschaltet ist, weil RSR das nicht lesen kann: Bei ausgeschalteter
-  KI ist der Modus ein Feld ohne Wirkung, und RSRs Voreinstellung geht wie bisher. Den Modus liest RSR je Zähler einmal
+  KI ist der Modus bis 7.5.8.15 ein Feld ohne Wirkung, und RSRs Voreinstellung geht wie bisher; ab 7.5.8.16 schaltet
+  RSRs Voreinstellung die KI ein, und der Modus wirkt immer. Den Modus liest RSR je Zähler einmal
   über `Configuration` mit `["AIConfig", "MovementMode"]`. Steht er auf „PositionalOnly“, stellt RSR ihn auf „Full“ und
   prüft durch erneutes Lesen, dass „Full“ steht. Geht danach die KI, gibt RSRs Voreinstellung nach wie bisher; der
   Modus bleibt „Full“ bis zum Ende des Zählers. Eine fremde Voreinstellung hält nur RSRs Voreinstellung zurück, nicht
@@ -3241,6 +3244,62 @@ Strecke und die Ladezeit (beim Taurus rund 8 s abseits) und nur, solange der Zä
   nicht. Kennt BossMod das Feld nicht (ältere Fassung), antwortet es mit einer Fehlermeldung, und RSR ändert nichts.
   Spur: „death counter move: … runs, … s left - BossMod's AI walks you in movement mode Full“, „death counter move:
   movement mode PositionalOnly given back“.
+- *BossModReborn ab 7.5.8.16 (6489ec632, veröffentlicht 12.12.2026; A1054): Voreinstellungen laufen über die KI.*
+  Das gilt für beide Bewegungen, die Positional-Bewegung (Konzept 02, B2b) und die zum Ende eines Zählers.
+  - *Was sich in BossMod änderte:*
+    - Die Module einer Voreinstellung führt nur noch die KI aus (`AIPresetModules`, aufgerufen aus `AIManager.Update`,
+      das ohne eingeschaltete KI sofort endet). `NormalMovement` bewegt nicht mehr selbst; seine Spuren – Ziel, Abstand,
+      Puffer – liest die KI.
+    - `Presets.SetActive` setzt die Voreinstellung der KI. Eine ausgeschaltete KI schaltet es dabei im Folgemodus ein
+      (`SetPreset(…, true)` → `SwitchToFollow(FollowSlot)`). `Presets.ClearActive` schaltet sie wieder aus, wenn die
+      Voreinstellung sie eingeschaltet hatte (`SwitchToIdle`, das ihr Ziel im selben Aufruf leert).
+    - Beide Aufrufe heben BossMods Planaussetzung auf (`PlanSuspended = false`). Diese Aussetzung trägt seither die
+      frühere Zwangsabschaltung (`Presets.GetForceDisabled`). BossMod setzt sie bei einem Pull vor Ende des Countdowns,
+      bei einem Pull ohne Countdown mit gewähltem Plan und bei deinem Tod im Kampf, damit sein Plan dich nach der
+      Wiederbelebung nicht gleich wieder tötet.
+  - *Ohne Anpassung im Kampf:*
+    - Das erste Fenster schaltet die KI ein, und sie bekommt ein Ziel (`AI.IsNavigating`). RSR liest das im nächsten
+      Bild als „die KI geht selbst“ und schließt. Bis zum Kampfende öffnet dann kein Fenster mehr: Die
+      Positional-Bewegung ging ein Bild lang, die zum Ende eines Zählers nicht mehr, und der Zähler tötet wie unter N.
+    - Dazu höbe RSR mit jedem Fenster eine Aussetzung auf, die BossMod nach deinem Tod gesetzt hat.
+  - *Was gilt:*
+    - (a) Ein Ziel der KI zählt nicht als „die KI geht“, solange RSRs eigene Voreinstellung die aktive ist
+      (`BossModMove.AiWalks`). Geprüft wird das an `Presets.GetActive`, nicht an RSRs Merker, denn dann geht die KI für
+      RSR. Bis 7.5.8.15 setzt eine eingeschaltete KI bei einem Ziel ihre eigene Voreinstellung; dann ist RSRs nicht mehr
+      aktiv, und das Ziel zählt wie bisher.
+    - (b) Eine Planaussetzung zählt wie eine fremde Voreinstellung (`BossModMove.ForeignPreset`,
+      `Presets.GetForceDisabled`): RSR öffnet kein Fenster darüber. Bis 7.5.8.15 meldet derselbe Aufruf die
+      Zwangsabschaltung, die dort schon als leerer Name zählte.
+    - (c) Setzt BossMod während eines Fensters aus (dein Tod), schaltet RSR seine Voreinstellung ab und stellt die
+      Aussetzung gleich danach wieder her (`BossModMove.Clear`, `Presets.SetForceDisabled`). Bis 7.5.8.15 ersetzt die
+      Zwangsabschaltung RSRs Voreinstellung, und RSR schaltet nichts ab.
+    - Bis 7.5.8.15 ändert sich damit nichts.
+  - *Preis:*
+    - Für die Dauer des Fensters läuft BossMods KI mit deinen Einstellungen (`AIConfig`). Ab Werk wählt sie keine Ziele
+      (`AllowActions` aus) und folgt niemand anderem (`FollowSlot` 0, du selbst). Mit „Follow target“ (ab Werk an) legt
+      sie beim Zähler schwache Zielzonen um dein Ziel (Gewicht 1 und 2) neben die Heilung des Moduls (beim Taurus 10
+      und 50). [Schätzung: Die Heilung gewinnt.]
+    - Hast du Zielwahl oder einen anderen Folgeplatz eingestellt, wählt sie im Fenster Ziele oder folgt ihm. Das kostet
+      Schaden, ist keine Gefahr und wirkt nur im Fenster.
+    - Mit „Forbid movement“ geht sie nicht; die Selbstkontrolle urteilt dann wie bei einem Stillstand.
+    - Option K ist damit für die Dauer des Fensters BossMods eigenes Verhalten; außerhalb bleibt die KI aus.
+    - Neue Mechanik zur Abwehr dieser Einstellungen baut RSR nicht: Sie kosten nur Schaden und nur im Fenster.
+    - Der Plan läuft seit 7.5.8.16 neben der Voreinstellung (`AIPresetModules.Rebuild` nimmt beide). Bis 7.5.8.15 setzte
+      eine aktive Voreinstellung ihn aus (Prüfungsbefund 6, unten).
+  - *Falsifikation:*
+    - (1) *Kein Defekt* – „ein Ziel der KI ist ein Gehen der KI“: Die Sperre hat ihren Grund darin, dass die KI selbst
+      zur Heilung geht. Hier geht sie nur, weil RSR sie rief, und die Sperre beendet genau diesen Gang. Am Quelltext
+      widerlegt.
+    - (2) *Option falsch* – „ein Ziel deiner eigenen KI bleibt im Fenster ungezählt“: Deine KI mit eigener
+      Voreinstellung sperrt als fremde Voreinstellung. Deine KI ohne Voreinstellung führt im Fenster RSRs Voreinstellung
+      aus, mit denselben Zonen. Nach dem Fenster zählt wieder jedes Ziel. Hält nicht.
+    - (2) „Ein alter Wert nach dem Abschalten zählt“: RSR liest `AI.IsNavigating` am Anfang des Bildes (`BossModUpdater`
+      in `ActivatedCoreUpdate`, vor den Bewegungen), und das Abschalten leert das Ziel der KI sofort. Hält nicht.
+    - (3) *Ausgeliefert, und nichts ändert sich*: mit BossModReborn bis 7.5.8.15, weil der alte Weg unverändert bleibt,
+      oder wenn eine Einstellung der KI das Gehen verbietet; dann schreibt die Spur den Grund.
+  - *Tragende Annahme:* Unbelegt ist die Laufzeit, denn keine Spur zeigt 7.5.8.16. Die Vorhersage
+    `predictions/2026-12-13.json`, „positional-move-reaches-press“, sagt: Nach „BossMod walks you to the …“ folgt ein
+    beurteilter Druck. Dazu kommt „death-counter-move-outcome“ (A990).
 - *Im Fenster:* RSR legt einmal je Sitzung die Voreinstellung „RSR Death Counter“ an („Automatic movement“: Ziel Pathfind)
   und aktiviert sie; das Positional-Fenster schließt solange („a death counter runs“). Endet der Zähler oder eine
   Bedingung, deaktiviert RSR sie wieder; du bleibst stehen, wo du bist.
@@ -3289,16 +3348,18 @@ Strecke und die Ladezeit (beim Taurus rund 8 s abseits) und nur, solange der Zä
 gegen D3) und 2 (Urteil im falschen Bild, gegen D2) sind eingearbeitet (oben). Befund 3: Das Taurus-Modul schaltet
 seine Kacheln ab, sobald irgendein Akteur sein Verhängnis verliert (`TaurusPiece.Doom.OnStatusLose`, d73435e), nicht
 nur der Spieler. Trägt ein Begleiter Verhängnis und verliert es zuerst, enden die Zielzonen, während deines läuft.
-Unbelegt, ob Begleiter Verhängnis tragen; behebbar nur in BossModReborn. Niedrig, mit Preis: (4) Ist BossMods KI an, ging aber in diesem Kampf noch
-nicht (sie pausiert), aktiviert RSR seine Voreinstellung; die KI überschreibt sie, und ein Ablauf zählt als Fehlschlag,
+Unbelegt, ob Begleiter Verhängnis tragen; behebbar nur in BossModReborn. Niedrig, mit Preis: (4) Bis 7.5.8.15: Ist BossMods KI an, ging aber in diesem
+Kampf noch nicht (sie pausiert), aktiviert RSR seine Voreinstellung; die KI überschreibt sie, und ein Ablauf zählt als Fehlschlag,
 ohne dass RSR ging – höchstens eine Abschaltung für den Status im Gebiet, keine Gefahr. (6) BossMods Zwangsabschaltung
 (leerer Name, beim Pull ohne Countdown) zählt seitdem als fremde Voreinstellung; vorher hätte RSR sie aufgehoben, auch
-in der Positional-Bewegung. Eine aktive Voreinstellung setzt außerdem einen Plan von ihm aus; RSR erkennt Pläne nicht.
+in der Positional-Bewegung. Bis 7.5.8.15 setzt eine aktive Voreinstellung außerdem einen Plan von ihm aus; RSR erkennt Pläne nicht. Ab 7.5.8.16
+trägt die Planaussetzung die Zwangsabschaltung und zählt ebenso als fremde Voreinstellung („BossModReborn ab 7.5.8.16“, (b)).
 (7) Spielt RSR nicht, liest es `AI.IsNavigating` nicht neu; ein alter Wert hält die Sperre bis Kampfende – die sichere
 Seite. (8) Zielzonen liest die Wegsuche nur, solange du nicht zauberst und dein Punkt ganz sicher ist
 (`NavigationDecision`); in einer bleibenden Fläche führt sie dich zuerst hinaus. Gehen dreht die Figur auch, wenn ein
 Blick ansteht und keine Zielzone lockt.
-*Tragende Annahmen:* BossMods Wegsuche liest die Zielzonen des Moduls auch ohne seine KI (Quelltext: `AIHintsBuilder`
+*Tragende Annahmen:* Bis BossModReborn 7.5.8.15 liest BossMods Wegsuche die Zielzonen des Moduls auch ohne seine KI
+(ab 7.5.8.16 führt die KI die Voreinstellung aus, „BossModReborn ab 7.5.8.16“; Quelltext bis 7.5.8.15: `AIHintsBuilder`
 füllt die Hinweise ohne KI, `RotationModuleManager` baut die Module der aktiven Voreinstellung, `NormalMovement` hält
 nur mit KI an, `Plugin.ExecuteHints` gibt die Richtung an `MovementOverride`; Werkzeugquelle, die Prüfung bestätigt den
 Weg; Laufzeit unbelegt, auch für die Positional-Bewegung: Keine Spur zeigt sie gehen) – geprüft durch „cleansed“ in der nächsten Spur mit Verhängnis. Die Kacheln brauchen

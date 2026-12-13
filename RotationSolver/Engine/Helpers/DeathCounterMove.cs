@@ -56,7 +56,7 @@ internal static class DeathCounterMove
 			_leftoverChecked = true;
 			if (!Active && BMRInfo_IPCSubscriber.PresetsGetActive?.Invoke() == PresetName)
 			{
-				_ = BMRInfo_IPCSubscriber.PresetsClearActive?.Invoke();
+				BossModMove.Clear(PresetName, "death counter move");
 				DefenseTrace.Line($"death counter move: {PresetName} was still active from an earlier session - switched off");
 			}
 		}
@@ -347,10 +347,7 @@ internal static class DeathCounterMove
 		}
 
 		Active = false;
-		if (BMRInfo_IPCSubscriber.PresetsGetActive?.Invoke() == PresetName)
-		{
-			_ = BMRInfo_IPCSubscriber.PresetsClearActive?.Invoke();
-		}
+		BossModMove.Clear(PresetName, "death counter move");
 	}
 
 	private static void Stop(string why)

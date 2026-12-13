@@ -440,13 +440,16 @@ die Teile gilt N.
   Attack), hält das Fenster zu, bis er gedrückt ist.
 - *Voraussetzungen:* BossMod läuft, seine KI ist in diesem Kampf nicht gegangen (seit A990: ab ihrem ersten Ziel bis
   Kampfende, Konzept 03, „Tödlicher Zähler“ – bis dahin öffnete das Fenster in jeder Lücke zwischen zwei Zielen der KI
-  und schloss 20 bis 50 ms später, seine Spur vom 23.11.2026), keine andere Voreinstellung ist aktiv (die für einen
-  tödlichen Zähler nimmt Vorrang: Läuft einer, schließt das Fenster), und kein Blick
+  und schloss 20 bis 50 ms später, seine Spur vom 23.11.2026), keine andere Voreinstellung ist aktiv und BossMod
+  hat seinen Plan nicht ausgesetzt (die für einen tödlichen Zähler nimmt Vorrang: Läuft einer, schließt das Fenster),
+  und kein Blick
   steht an (Konzept 13, Blickwache: im Standardmodus dreht Gehen die Figur; ob BossMods Bewegung die Blickrichtung hält,
   ist unbelegt).
 - *Im Fenster:* RSR legt einmal je Sitzung die Voreinstellung „RSR Positionals“ an („Automatic movement“: Ziel
   Pathfind; „Goes to specified positional“: Kantenpuffer 0,5 y), setzt deren Seite als vorübergehende Strategie auf die
-  des GCD und aktiviert sie; am Ende des Fensters deaktiviert RSR sie wieder. Er bleibt danach stehen, wo er ist.
+  des GCD und aktiviert sie; am Ende des Fensters deaktiviert RSR sie wieder. Er bleibt danach stehen, wo er ist. Ab BossModReborn 7.5.8.16
+  führt BossMods KI die Voreinstellung aus und schaltet sich dafür selbst ein, nur für das Fenster; ihr Ziel zählt dann
+  nicht als „die KI geht“ (Konzept 03, „Tödlicher Zähler“, „BossModReborn ab 7.5.8.16“, A1054).
   Mit BossMods „Follow RotationSolverReborn's desired positional“ (ab Werk an) nimmt das Modul statt der Strategie RSRs
   gemeldete Seite (`GoToPositional.Execute`); beide sind dieselbe, denn das Fenster nimmt seine Seite aus
   `ActionUpdater.DesiredPositional`. Die Strategie trägt die Seite, wo er den Schalter abstellt. Bis Upstream b515647b7
@@ -506,8 +509,9 @@ die Teile gilt N.
 *Tragende Annahmen:*
 - A1: Modul-, Spur- und Optionsnamen gelten in seinem BossMod wie in 8d5ff8e21. Prüfung: `Presets.Create` antwortet
   „false“, die Spur schreibt es.
-- A2: Deaktivieren hält die Bewegung im selben Frame an. [Schätzung: BossMods Modul läuft nur aus der aktiven
-  Voreinstellung.] Prüfung: „positional move: … arrived“ gegen den Abstand beim Druck.
+- A2: Deaktivieren hält die Bewegung im selben Frame an. [Schätzung bis 7.5.8.15: BossMods Modul läuft nur aus der
+  aktiven Voreinstellung.] Ab 7.5.8.16 am Quelltext: `Presets.ClearActive` schaltet die von der Voreinstellung
+  eingeschaltete KI aus und leert ihr Ziel im selben Aufruf (`SwitchToIdle`, `Controller.Clear`). Prüfung: „positional move: … arrived“ gegen den Abstand beim Druck.
 
 **Wechselwirkungen**
 - *Bewegungssperre beim Wirken (Konzept 03):* BossMods Gehen für Positionals fällt zwischen die GCDs. Die
