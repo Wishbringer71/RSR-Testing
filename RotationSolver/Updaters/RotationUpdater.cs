@@ -481,6 +481,14 @@ internal static class RotationUpdater
 
 	public static void ChangeRotation(ICustomRotation rotation)
 	{
+		foreach (var config in rotation.Configs.Configs)
+		{
+			if (config is RotationConfigBase baseConfig)
+			{
+				baseConfig.ApplyStoredValue();
+			}
+		}
+
 		// Which rotation decides, and from which library: a session with every rule of a rotation built and none of its
 		// lines written could not tell a rotation that never ran from rules that never fired (concept 01, A490).
 		DefenseTrace.Line($"rotation {rotation.GetType().FullName} from {rotation.GetType().Assembly.GetName().Name}"

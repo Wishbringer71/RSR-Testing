@@ -489,8 +489,10 @@ folgenlos.
 
 **Randbedingungen.** Der Opener bleibt außen vor: Im Countdown gibt es weder Tankbuster noch Pull,
 eine engere Stufe würde dort nur Dark Arts für die Eröffnung kosten. Rotationskonfigurationen
-speichern Enums als **Namen**, nicht als Ordinalzahlen (`RotationConfigBase.cs:240`, `Enum.Parse`) — die
-Reihenfolge der Stufen ist frei, ihre Bezeichner sind Vertrag. Den MP-Haushalt führt
+speichern Enums als **Namen**, nicht als Ordinalzahlen (`RotationConfigBase.cs:243`, `Enum.Parse`) — die
+Reihenfolge der Stufen ist frei, ihre Bezeichner sind Vertrag. Ein gespeicherter Name, den das Enum nicht mehr kennt,
+fällt auf die Voreinstellung der Eigenschaft zurück, seit Upstream 7.5.8.22 (6840fe963) nicht mehr auf das erste
+Element; eine umbenannte Stufe verliert also die Wahl des Spielers, nicht mehr als das. Den MP-Haushalt führt
 `CheckDarkSide`: Edge gibt MP oberhalb von 8500 frei; im Burst und gegen das Auslaufen von Darkside nur, solange danach
 die Kosten von The Blackest Night übrig bleiben („Keep at least 3000 MP", beide Kosten aus dem Spiel, A406), mit Dark
 Arts immer. Den Fall „Dark Arts liegt an, während die Barriere noch läuft" behandelt es selbst.

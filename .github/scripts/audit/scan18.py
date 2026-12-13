@@ -51,6 +51,9 @@ ACCEPTED = {
         'internal persisted index, no UI and no label - stored state, not a promise to the user',
     'ForkVersion':
         'the fork migration count, read in Configs.Migrate in the same file; no UI and no label - stored state (A500)',
+    'UiCompactLayout':
+        'read by RebornMaterial through IM3Settings (M3Appearance.Density, 7.5.8.15); Configs is handed over in '
+        'M3.Initialize, and upstream f496e08b9 moved the read there from RotationSolverPlugin (A1054)',
     'SpacingDefaultUpdated':
         'stored state without a label: upstream\'s one-time flag that moves a padding scale left at the old '
         'default of 1.5 to the new 1.0, read in Configs.UpdateSpacingDefault in the same file (7ad68bdc5, A971)',

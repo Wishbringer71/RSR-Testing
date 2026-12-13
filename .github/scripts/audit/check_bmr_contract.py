@@ -3,7 +3,7 @@
 
 `BossModUpdater` casts the integers BossModReborn sends over IPC straight into `SpecialMode` and `PredictedDamageType`
 (`RotationSolver/Engine/Data/BossModEnums.cs`): `(PredictedDamageType)damageType`, `(SpecialMode)...`. Nothing in the
-compiler ties those numbers to BossModReborn's own enums (`BossMod/BossModule/AIHints.cs`) - should BossModReborn insert
+compiler ties those numbers to BossModReborn's own enums (`BossMod/Encounters/AIHints.cs`, moved there in BossModReborn 6489ec632) - should BossModReborn insert
 or reorder a member, a raidwide arrives here as a tankbuster, or a no-movement window as Pyretic, and every rule reading
 them decides on the wrong event (CLAUDE.md, "Verträge"). This reads BossModReborn's file from its repository and
 compares member by member: name and ordinal, in both directions. Before A362 nothing checked it.
@@ -21,7 +21,7 @@ import urllib.request
 from pathlib import Path
 
 RSR = Path('RotationSolver/Engine/Data/BossModEnums.cs')
-BMR_URL = 'https://raw.githubusercontent.com/FFXIV-CombatReborn/BossmodReborn/main/BossMod/BossModule/AIHints.cs'
+BMR_URL = 'https://raw.githubusercontent.com/FFXIV-CombatReborn/BossmodReborn/main/BossMod/Encounters/AIHints.cs'
 ENUMS = ('SpecialMode', 'PredictedDamageType')
 
 COMMENT = re.compile(r'//[^\n]*|/\*.*?\*/', re.DOTALL)
