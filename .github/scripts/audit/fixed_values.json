@@ -3206,16 +3206,6 @@
    "reason": "Row id of XBMScoreBonus (\"No Beast Left Behind\", xivapi 13.12.2026) and index into XBMContent's BonusPoints: a reference into the game's sheets, not a figure; the points are read from XBMContent (A1062)."
   },
   {
-   "file": "RotationSolver/Engine/Helpers/CrucibleBoard.cs",
-   "code": "SleeplessSurvival = 21,",
-   "values": [
-    "21"
-   ],
-   "status": "exception",
-   "loop": "A1062",
-   "reason": "Row id of XBMScoreBonus (\"Sleepless Survival\", xivapi 13.12.2026) and index into XBMContent's BonusPoints: a reference into the game's sheets, not a figure; the points are read from XBMContent (A1062)."
-  },
-  {
    "file": "RotationSolver/Engine/Helpers/CrucibleBoard.Runs.cs",
    "code": "private const int RunsKept = 5;",
    "values": [

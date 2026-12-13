@@ -608,29 +608,19 @@ public partial class MainWindow
 				newest++;
 				long loss = 0;
 				var largest = 0;
-				var uses = 0;
-				var camps = 0;
-				foreach (var entry in run.Entries)
+				foreach (var use in run.Uses)
 				{
-					if (entry > 0)
-					{
-						uses++;
-						loss += entry;
-						largest = Math.Max(largest, entry);
-					}
-					else
-					{
-						camps++;
-					}
+					loss += use;
+					largest = Math.Max(largest, use);
 				}
 
 				rows.Add([$"board {board}", newest.ToString(), run.RankStep.ToString(), run.TeamSize.ToString(), run.Falls.ToString(),
-					run.Finished ? "yes" : "no", $"{uses} ({loss} HP, largest {largest})", camps.ToString()]);
+					run.Won ? "won" : "lost", run.Complete ? "yes" : "no", $"{run.Uses.Count} ({loss} HP, largest {largest})"]);
 			}
 		}
 
-		return new LearnedTab("Crucible runs", ["Board", "Run, newest 1", "Rank step", "Familiars", "Fell", "Final fight ended",
-			"Uses", "Campsites"], rows);
+		return new LearnedTab("Crucible runs", ["Board", "Run, newest 1", "Rank step", "Familiars", "Fell", "Outcome", "Every use kept",
+			"Uses"], rows);
 	}
 
 	// K7 of the Crucible (concept 21, "Leveln", A799): this character's familiars with the true rank the last board's result

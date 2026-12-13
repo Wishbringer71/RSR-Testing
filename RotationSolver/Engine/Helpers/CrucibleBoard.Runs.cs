@@ -29,25 +29,25 @@ internal static partial class CrucibleBoard
 		/// <summary>The familiars that fell in the run.</summary>
 		Falls,
 
-		/// <summary>1 when the final fight ended, 0 when the run ended before (lost, left, or more entries than kept).</summary>
-		Finished,
+		/// <summary>1 when the run was won - its final fight ended on the board with the player alive -, 0 when it was lost:
+		/// the player fell, or left before the final fight's end.</summary>
+		Won,
+
+		/// <summary>1 when every use is kept - followed from the board's entry and no more entries than room -, else 0.</summary>
+		Complete,
 
 		/// <summary>The entries that follow.</summary>
 		EntryCount,
 
-		/// <summary>The first entry: a use's loss in HP, or a campsite as the complement of the familiars that may rest
-		/// there (0 unknown).</summary>
+		/// <summary>The first entry: a use's loss in HP.</summary>
 		FirstEntry,
 	}
 
 	/// <summary>
-	/// A1062: one run of a board as kept - <paramref name="Entries"/> in the order of the run, a use as its loss in HP (above
-	/// 0), a campsite as the complement of how many may rest there (<see cref="CampsiteLimitOf"/>).
+	/// A1062: one run of a board as kept - <paramref name="Uses"/> each use's loss in HP in the order of the run, all of them
+	/// only where <paramref name="Complete"/>.
 	/// </summary>
-	internal readonly record struct FamiliarRun(int Sequence, int RankStep, int TeamSize, int Falls, bool Finished, List<int> Entries);
-
-	/// <summary>A1062: the familiars that may rest at a campsite entry of <see cref="FamiliarRun.Entries"/>; 0 unknown.</summary>
-	internal static int CampsiteLimitOf(int entry) => ~entry;
+	internal readonly record struct FamiliarRun(int Sequence, int RankStep, int TeamSize, int Falls, bool Won, bool Complete, List<int> Uses);
 
 	/// <summary>A1062: the fewest runs at a team's rank step or below that give it a chance - the spread threshold (A729).</summary>
 	internal static int RunsForChance => SpreadRuns;
@@ -62,6 +62,7 @@ internal static partial class CrucibleBoard
 	private static int _runRecordedRun = -1;
 	private static int _runSlot;
 	private static int _runSequence;
+	private static bool _runWon;
 
 	// A1062: the writes of runs so far - what the runs read last were read at.
 	private static int _runsWritten;
@@ -74,7 +75,7 @@ internal static partial class CrucibleBoard
 	}
 
 	// A1062: whether RSR has followed the player outside a board since it loaded - only then did a run begin at the board's
-	// entry. Loaded on a board, the run so far is missing its first uses, and it never counts as finished.
+	// entry. Loaded on a board, the run so far is missing its first uses, and it is never replayed.
 	private static bool _outsideSeen;
 
 	// A1062: outside a board.
@@ -91,7 +92,7 @@ internal static partial class CrucibleBoard
 		_runTeamSize = 0;
 	}
 
-	// A1062: an entry of the run; past the room of a run the run stops being finished, so it never counts as carried.
+	// A1062: an entry of the run; past the room of a run the run is no longer complete, so it is never replayed.
 	private static void AddRunEntry(int entry)
 	{
 		// The board is resolved from the territory's content row, which the first frame in it can still lack.
@@ -115,23 +116,12 @@ internal static partial class CrucibleBoard
 		AddRunEntry((int)Math.Min(int.MaxValue, loss));
 		if (_runRecordedRun == _run)
 		{
-			RecordRun(true);
+			RecordRun(_runWon);
 		}
 	}
 
-	// A1062: a campsite reached - one entry, none before the first use (nothing to heal) or right after another campsite.
-	private static void NoteRunCampsite()
-	{
-		if (_runEntries.Count == 0 || _runEntries[^1] < 0)
-		{
-			return;
-		}
-
-		AddRunEntry(~(CrucibleRoute.CampsiteLimit() ?? 0));
-	}
-
-	// A1062: a run that ends without its final fight's end - lost or left - written as not finished, once; nothing without
-	// a use.
+	// A1062: a run that ends without its final fight's end on the board - the player fell or left - written as lost, once;
+	// nothing without a use.
 	private static void CloseRunRecord()
 	{
 		if (_runRecordedRun != _run && _runEntries.Count > 0)
@@ -140,13 +130,12 @@ internal static partial class CrucibleBoard
 		}
 	}
 
-	// A1062: a run counts as finished only where its final fight ended, it was followed from the board's entry and every
-	// entry was kept.
-	private static bool Whole(bool finished) => finished && _runWhole && !_runEntriesFull;
+	// A1062: every use of the run kept - followed from the board's entry, no more entries than room.
+	private static bool RunComplete => _runWhole && !_runEntriesFull;
 
-	// A1062: the run into its slot - on its first write the oldest slot of the board, after that the same one. A finished
-	// run without a loss counts too: it is the run every team carries.
-	private static void RecordRun(bool finished)
+	// A1062: the run into its slot - on its first write the oldest slot of the board, after that the same one. A won run
+	// without a loss counts too: it is the run every team carries.
+	private static void RecordRun(bool won)
 	{
 		if (_runBoard == 0)
 		{
@@ -154,14 +143,14 @@ internal static partial class CrucibleBoard
 		}
 
 		var board = _runBoard;
-		if (board == 0 || (!finished && _runEntries.Count == 0))
+		if (board == 0 || (!won && _runEntries.Count == 0))
 		{
 			return;
 		}
 
 		var loss = 0L;
 		var largest = 0;
-		var camps = 0;
+		_runWon = won;
 		lock (OtherConfiguration.CrucibleFamiliarRunsGate)
 		{
 			var store = OtherConfiguration.CrucibleFamiliarRuns;
@@ -203,7 +192,8 @@ internal static partial class CrucibleBoard
 			Set(RunField.RankStep, _teamRank);
 			Set(RunField.TeamSize, _runTeamSize);
 			Set(RunField.Falls, _runFalls);
-			Set(RunField.Finished, Whole(finished) ? 1 : 0);
+			Set(RunField.Won, won ? 1 : 0);
+			Set(RunField.Complete, RunComplete ? 1 : 0);
 			Set(RunField.EntryCount, _runEntries.Count);
 			for (var i = 0; i < _runEntries.Count; i++)
 			{
@@ -213,15 +203,8 @@ internal static partial class CrucibleBoard
 					store[at] = entry;
 				}
 
-				if (entry > 0)
-				{
-					loss += entry;
-					largest = Math.Max(largest, entry);
-				}
-				else
-				{
-					camps++;
-				}
+				loss += entry;
+				largest = Math.Max(largest, entry);
 			}
 
 			void Set(RunField field, int value)
@@ -235,9 +218,8 @@ internal static partial class CrucibleBoard
 
 		_runsWritten++;
 		DefenseTrace.Line($"crucible board {board}: run recorded - rank step {_teamRank}, {_runTeamSize} familiars, {_runFalls} fell, "
-			+ (Whole(finished) ? "the final fight ended" : !finished ? "ended before the final fight's end"
-				: _runWhole ? "more entries than kept" : "followed from the middle of the board")
-			+ $", {_runEntries.Count - camps} uses ({loss} HP, the largest {largest}), {camps} campsites; slot {_runSlot + 1} of {RunsKept}");
+			+ (won ? "won" : "lost") + (RunComplete ? "" : _runWhole ? " (more entries than kept)" : " (followed from the middle of the board)")
+			+ $", {_runEntries.Count} uses ({loss} HP, the largest {largest}); slot {_runSlot + 1} of {RunsKept}");
 		_ = OtherConfiguration.SaveCrucibleFamiliarRuns();
 	}
 
@@ -309,7 +291,8 @@ internal static partial class CrucibleBoard
 				}
 
 				read.Runs.Add(new FamiliarRun(sequence, Value(slot, RunField.RankStep) ?? 0, Value(slot, RunField.TeamSize) ?? 0,
-					Value(slot, RunField.Falls) ?? 0, Value(slot, RunField.Finished) == 1 && entries.Count == count, entries));
+					Value(slot, RunField.Falls) ?? 0, Value(slot, RunField.Won) == 1, Value(slot, RunField.Complete) == 1 && entries.Count == count,
+					entries));
 			}
 
 			read.Runs.Sort((a, b) => b.Sequence.CompareTo(a.Sequence));

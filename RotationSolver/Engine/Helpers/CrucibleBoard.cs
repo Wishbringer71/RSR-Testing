@@ -846,9 +846,6 @@ internal static partial class CrucibleBoard
 
 		/// <summary>"Talerregen" (Rolling in Riches): at least 2,000 territory tokens held (A829).</summary>
 		RollingInRiches = 20,
-
-		/// <summary>"Schlaflose Nächte" (Sleepless Survival): no rest at a campsite (A1062).</summary>
-		SleeplessSurvival = 21,
 	}
 
 	private static uint _boardContent;
@@ -1258,10 +1255,10 @@ internal static partial class CrucibleBoard
 		FollowPlayerHp();
 		if (!DataCenter.IsInCrucible)
 		{
-			EndFight();
+			EndFight(false);
 			EndStretch();
 
-			// A1062: a run left without its final fight's end - lost or left - into the record as not finished.
+			// A1062: a run left without its final fight's end - fallen or left - into the record as lost.
 			CloseRunRecord();
 			NoteOutsideBoard();
 			_tracedArea = 0;
@@ -1273,7 +1270,7 @@ internal static partial class CrucibleBoard
 		var fights = Fights;
 		if (_tracedArea != DataCenter.TerritoryID)
 		{
-			EndFight();
+			EndFight(false);
 			EndStretch();
 			CloseRunRecord();
 			_run++;
@@ -1528,7 +1525,6 @@ internal static partial class CrucibleBoard
 			{
 				// A570: a campsite closes the stretch of fights since the board's entry or the last campsite.
 				EndStretch();
-				NoteRunCampsite();
 			}
 		}
 	}
@@ -1565,7 +1561,8 @@ internal static partial class CrucibleBoard
 	/// <summary>A714: whether the final fight of the run in progress is over - the board is done, nothing after it counts for the run.</summary>
 	internal static bool FinalFightOver => _finalOverRun == _run;
 
-	private static void EndFight()
+	// `onBoard`: the fight ended with the player still on the board (combat over), not by leaving it (A1062).
+	private static void EndFight(bool onBoard = true)
 	{
 		if (_fight != 0)
 		{
@@ -1578,7 +1575,10 @@ internal static partial class CrucibleBoard
 				_finalOverRun = _run;
 				_lossFinalOver = true;
 				LearnFamiliarLoss();
-				RecordRun(true);
+
+				// A1062: won only where the final fight ended on the board with the player alive; fallen, or left during it,
+				// the run is lost.
+				RecordRun(onBoard && Player.Object is { IsDead: false });
 			}
 		}
 

@@ -364,7 +364,7 @@ internal sealed partial class OtherConfiguration
 
 	/// <summary>
 	/// K7 of the Crucible (concept 21, "Score mit Risiko", Z29, A1062): per board, its last runs one by one - rank step, team
-	/// size, familiars fallen, whether the final fight ended, and each use and campsite in order -, a ring the newest
+	/// size, familiars fallen, won or lost, whether every use was kept, and each use in order -, a ring the newest
 	/// overwrites at its oldest (CrucibleBoard.RunKey). Changed and read on the game thread under
 	/// <see cref="CrucibleFamiliarRunsGate"/>; a save keeps what memory holds, so an overwritten run stays overwritten.
 	/// </summary>

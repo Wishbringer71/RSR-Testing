@@ -459,18 +459,11 @@ public partial class BeastmasterRotation
 	private static float RestPool()
 	{
 		var board = CrucibleRoute.LastBattle.Board;
-		return _restPoolRead.TryGetValue((board, CrucibleRoute.Current), out var here) ? here : RestPoolOn(board);
-	}
+		if (_restPoolRead.TryGetValue((board, CrucibleRoute.Current), out var here))
+		{
+			return here;
+		}
 
-	/// <summary>
-	/// Z29 (A1062): the share each of the player and <paramref name="familiars"/> familiars recover in a rest on
-	/// <paramref name="board"/> where no prompt is open - for a kept run, whose campsites are past: the smallest whole read
-	/// on the board, else the smallest known.
-	/// </summary>
-	private static float RestShareOn(uint board, int familiars) => Math.Min(1f, RestPoolOn(board) / (1 + familiars));
-
-	private static float RestPoolOn(uint board)
-	{
 		lock (OtherConfiguration.CrucibleCampPoolsGate)
 		{
 			return OtherConfiguration.CrucibleCampPools.TryGetValue(board, out var percent)
