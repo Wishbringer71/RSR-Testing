@@ -298,10 +298,6 @@
    "member": "public static MobResistance ResistanceTo(uint nameId, Lumina.Excel.Sheets.Action action)"
   },
   {
-   "file": "RotationSolver/Engine/Helpers/ObjectHelper.cs",
-   "member": "private static bool TakesEnemyFromCoTank(IBattleChara enemy)"
-  },
-  {
    "file": "RotationSolver/Engine/Helpers/StatusHelper.cs",
    "member": "internal static void NoteOwnedObjects()"
   },

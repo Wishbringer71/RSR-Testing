@@ -689,4 +689,59 @@ public static partial class ObjectHelper
 
 		return (Svc.Condition[ConditionFlag.BoundByDuty] || Svc.Condition[ConditionFlag.BoundByDuty56]) && battleChara.IsEngaged();
 	}
+
+	/// <summary>
+	/// The setting "Take the enemy from a co-tank in danger" (concept 09, "Tankwechsel nach einem Tankbuster").
+	/// Two readings, both of the co-tank the enemy attacks:
+	/// <list type="bullet">
+	/// <item>At the HP the user set for a tank in danger, unless he rides an invulnerability (Superbolide leaves him
+	/// at 1 HP on purpose), and not while the player himself is in danger after a tankbuster: the enemy comes back
+	/// only once his debuff and his critical state are over.</item>
+	/// <item>What <see cref="TankSwapWatch"/> names to be taken: he shirked to the player, or BossModReborn announces
+	/// the next tankbuster and he would take it vulnerable or not survive it - before its target is fixed.</item>
+	/// </list>
+	/// No distance gate: any healthy tank should react.
+	/// </summary>
+	private static bool TakesEnemyFromCoTank(IBattleChara enemy)
+	{
+		if (!Service.Config.TakeEnemyFromCoTankInDanger)
+		{
+			return false;
+		}
+
+		if (enemy.GameObjectId == TankSwapWatch.TakeOverSourceId)
+		{
+			return true;
+		}
+
+		return Svc.Objects.SearchById(enemy.TargetObjectId) is IBattleChara holder
+			&& holder.IsJobCategory(JobRole.Tank)
+			&& !IsOutsider(holder)
+			&& !holder.IsDead
+			&& holder.GameObjectId != Player.Object?.GameObjectId
+			&& holder.CanBeHealed()
+			&& holder.GetEffectiveHpPercent() <= Service.Config.HealthForDyingTanks * 100f
+			&& !TankSwapWatch.PlayerInDanger;
+	}
+
+	/// <summary>
+	/// Concept 03, "Provoziert wird nur für die eigene Gruppe" (A1055): a player outside the party, or a figure such a
+	/// player owns. The settings name a "non-tank party member" and the "co-tank"; an enemy chasing someone else is left to
+	/// him. A figure no player owns - a trust companion, an escort - counts as the party's side, as before.
+	/// </summary>
+	private static bool IsOutsider(IBattleChara holder)
+	{
+		if (holder.IsParty())
+		{
+			return false;
+		}
+
+		if (holder is IPlayerCharacter)
+		{
+			return true;
+		}
+
+		return holder.OwnerId is not 0 and not 0xE0000000
+			&& Svc.Objects.SearchById(holder.OwnerId) is IPlayerCharacter owner && !owner.IsParty();
+	}
 }

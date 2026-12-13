@@ -1880,6 +1880,38 @@ hat ein Ziel und bleibt Kandidat; daran ändert sich nichts.
 und meist zaubert nur einer. Dann ändert sich nichts; es ändert sich, sobald mehrere zaubern oder einer außer Reichweite
 vorn steht – in Rudeln mit mehreren Magiern, in der offenen Welt und in Kreszentia mit vielen Gegnern im Umkreis.
 
+**Provoziert wird nur für die eigene Gruppe (A1055).**
+- *Was gilt:* Ein Gegner, der einen Spieler außerhalb deiner Gruppe angreift oder dessen Begleiter, ist kein Ziel für
+  Provozieren (`ObjectHelper.CanProvoke`). Für die Lage „ein Co-Tank in Gefahr“ (`TakesEnemyFromCoTank`) gilt dasselbe.
+  Mit „Provoke any enemy not on the Don't provoke list“ entfällt sie für den allgemeinen Fall, wie dessen Text sagt
+  („Skips RSR's usual checks“). Für den Co-Tank gilt sie immer, denn dessen Text nennt den Co-Tank. Dieselbe Liste trägt den Fernangriff des Tanks (unten), der damit ebenso nur für die eigene Gruppe geht.
+- *Was als Gruppe zählt:* Mitglieder, die RSR als Gruppe führt (`IsParty`: die Gruppenliste des Spiels und, nach deinen
+  Einstellungen, Chocobo, NPC-Begleiter und freundliche NPCs). Dazu kommt jede Figur, die kein Spieler ist und keinem
+  fremden Spieler gehört. Trust-Begleiter und Eskorten bleiben so Ziele wie bisher, auch wenn ihre Einstellung aus ist.
+- *Bindender Text:* „Provoke an enemy that is attacking a non-tank party member“ („Provoke when there is another tank in
+  the party“) und „you provoke an enemy off the co-tank“ („Take the enemy from a co-tank in danger“). Der Code prüfte nur,
+  ob das Ziel des Gegners kein Tank ist, mit jeder Figur in 48 y. Außer in deiner eigenen FATE provozierte ein Tank
+  deshalb einen Gegner, der einen Fremden jagte, und zog ihn auf sich. Das betrifft die offene Welt, Eureka, Bozja und
+  Kreszentia.
+- *Anlass:* Daedalus cefa3204 (12.12.2026, Werkzeugquelle, eine Notiz): In Eureka nahm sein Tank einen Gegner, der einen
+  Fremden an der Gruppe vorbei jagte. Am Code von RSR bestätigt.
+- *Im Kampf:* In Kreszentia jagt ein Gegner einen fremden Magier an dir vorbei. Bisher provozierte RSR ihn und zog ihn
+  auf dich; dein Heiler musste dann einen Gegner mehr tragen. Jetzt läuft er weiter. Greift er dich oder dein Mitglied
+  an, provoziert RSR wie bisher.
+- *Allianz:* Ein Mitglied einer anderen Gruppe der Allianz ist nach dem Text kein Gruppenmitglied, und ihr Tank nimmt
+  den Gegner selbst. Bisher provozierte RSR auch dort; das entfällt.
+- *Optionen:*
+  - (0) Nullvariante: Der Tank zieht fremde Gegner, gegen den Text.
+  - (a) Gewählt: Fremde Spieler und ihre Begleiter ausnehmen, Gruppe und NPCs wie bisher.
+  - (b) Nur `IsParty`: Trust-Begleiter fielen heraus, wenn ihre Heil-Einstellung aus ist. Für deine Begleiter wäre das
+    eine Verschlechterung.
+  - (c) Auch die Allianz einschließen: gegen den Text. Beide Tanks provozierten im Wechsel.
+- *Gegenthesen:*
+  - (1) „Einem Fremden zu helfen ist gut.“ Ob er Hilfe will, entscheidet nicht RSR. Ein gezogener Gegner kostet deine
+    Gruppe Sicherheit, und das wiegt schwerer (Spielweise).
+  - (2) „In einer FATE helfen alle.“ Gegner deiner eigenen FATE nahm die Prüfung schon vorher aus.
+  - (3) *Ausgeliefert, und nichts ändert sich:* in Inhalten ohne fremde Spieler, also in Instanzen der eigenen Gruppe.
+
 ## Ein Gegner auf einem Nicht-Tank, während Provozieren abklingt
 
 *Was gilt (A1035):* Greift ein Gegner ein Mitglied an, das kein Tank ist, und steht er unter den Provozieren-Zielen
