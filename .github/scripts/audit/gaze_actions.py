@@ -15,7 +15,9 @@ location only for a ground-targeted action; the packet's place is the caster's f
 
   generate <BossmodReborn checkout>   writes RotationSolver/Engine/Data/Resources/GazeActions.g.cs.
   --check       the file in the tree: ids ascending and unique, none in both lists, every id an enemy action of the
-                Action sheet (xivapi v2; skipped when xivapi cannot be reached).
+                Action sheet (xivapi v2; skipped when xivapi cannot be reached), and written from the BossModReborn
+                commit source_versions.json records as evaluated - recording a newer one without generating again
+                left 15 gazes out for a month (A1054).
   --self-test   the module reading and the check against constructed cases.
 
 Usage: python3 .github/scripts/audit/gaze_actions.py generate <bmr> | --check | --self-test
@@ -28,6 +30,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 OUT = ROOT / 'RotationSolver/Engine/Data/Resources/GazeActions.g.cs'
+VERSIONS = ROOT / '.github/scripts/audit/source_versions.json'
 API = 'https://v2.xivapi.com/api'
 
 AID_ENUM = re.compile(r'enum\s+AID\b[^{]*\{(.*?)\}', re.S)
@@ -192,6 +195,20 @@ def problems(lists, rows):
 
 
 
+def stale(text, versions):
+    """The file's source commit against the BossModReborn commit recorded in source_versions.json."""
+    m = re.search(r'from FFXIV-CombatReborn/BossmodReborn ([0-9a-f]{7,40}) ', text)
+    recorded = next((s.get('commit', '') for s in versions.get('sources', [])
+                     if s.get('repo') == 'FFXIV-CombatReborn/BossmodReborn'), None)
+    if m is None:
+        return ['no BossModReborn commit in the header']
+    if recorded is None:
+        return ['no BossModReborn entry in source_versions.json']
+    if not recorded.startswith(m.group(1)):
+        return [f'written from BossModReborn {m.group(1)}, source_versions.json records {recorded[:9]}: generate it again']
+    return []
+
+
 def sheet_rows(ids, fetch):
     rows = {}
     ordered = sorted(ids)
@@ -206,10 +223,11 @@ def sheet_rows(ids, fetch):
 
 
 def check(fetch=fetch_json):
-    lists = parse_generated(OUT.read_text(encoding='utf-8'))
+    text = OUT.read_text(encoding='utf-8')
+    lists = parse_generated(text)
     ids = set(lists.get('Gazes', [])) | set(lists.get('Inverted', []))  # Unsure holds helper rows without a name too
     rows = sheet_rows(ids, fetch)
-    found = problems(lists, rows)
+    found = problems(lists, rows) + stale(text, json.loads(VERSIONS.read_text(encoding='utf-8')))
     for p in found:
         print(p)
     if rows is None:
@@ -259,11 +277,19 @@ def self_test():
     assert problems({'Gazes': [1], 'Inverted': []}, None) == ['Unsure: list missing']
     assert problems({'Gazes': [5], 'Inverted': [], 'Unsure': []}, {5: {'IsPlayerAction': True}}) == ['Gazes: 5 is a player action']
     assert problems({'Gazes': [6], 'Inverted': [], 'Unsure': []}, {}) == ['Gazes: 6 is no row of the Action sheet']
+    head = '// Written by .github/scripts/audit/gaze_actions.py from FFXIV-CombatReborn/BossmodReborn 078172423 2026-12-12;'
+    entry = {'sources': [{'repo': 'FFXIV-CombatReborn/BossmodReborn', 'commit': '078172423' + '0' * 31}]}
+    assert stale(head, entry) == []
+    older = {'sources': [{'repo': 'FFXIV-CombatReborn/BossmodReborn', 'commit': '30dea8fa2' + '0' * 31}]}
+    assert stale(head, older) == ['written from BossModReborn 078172423, source_versions.json records 30dea8fa2: '
+                                  'generate it again'], stale(head, older)
+    assert stale('// no header', entry) == ['no BossModReborn commit in the header']
+    assert stale(head, {'sources': []}) == ['no BossModReborn entry in source_versions.json']
     print('self-test ok: AID enums are read across a module directory, hex and decimal; CastGaze and CastGazes give '
           'their ids, inverted by name or position; unknown names are reported; a module\'s own gaze class gives its '
           'ids as unsure, or as gazes when it inverts nothing and places the eye at the cast without a setting; the '
           'file round-trips; disorder, overlap of any two lists, a missing list, player actions and missing rows are '
-          'reported')
+          'reported; a file from another BossModReborn commit than the recorded one is reported, the same one not')
     return 0
 
 

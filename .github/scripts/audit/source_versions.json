@@ -39,8 +39,8 @@
   },
   {
    "repo": "FFXIV-CombatReborn/BossmodReborn",
-   "commit": "30dea8fa2589a7c1a0fcc6ee1a3a640ac5d9959f",
-   "date": "2026-12-05",
+   "commit": "078172423ccddae143b63d073adde920d71b61f0",
+   "date": "2026-12-13",
    "use": "Crucible-Module, Mechaniken, Vertrag mit RSR (Konzept 21, Code.md), Blickliste GazeActions.g.cs (Konzept 13), Projektion in die 3D-Welt und Ringe im Modulcode (Konzept 13, A921)"
   },
   {
