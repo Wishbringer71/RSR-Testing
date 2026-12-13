@@ -3,7 +3,7 @@
  "sources": [
   {
    "repo": "aers/FFXIVClientStructs",
-   "commit": "383b04e40eb351cbb993fcf5432de16fd6bebb76",
+   "commit": "dd686ca4d98b59851f844ee34ce3fdae666fe605",
    "date": "2026-12-13",
    "use": "Client-API"
   },
@@ -21,7 +21,7 @@
   },
   {
    "repo": "awgil/ffxiv_bossmod",
-   "commit": "70cc8ec27859c03f57b99940a477b31972ef919f",
+   "commit": "5d026337306f7be4261f7e9d7c0114a4a71e68ad",
    "date": "2026-12-13",
    "use": "BossMod (Original)"
   },
@@ -117,7 +117,7 @@
   },
   {
    "repo": "ofnature/Daedalus",
-   "commit": "23acafaf95a9e5bfdd11b9cfc5c88c522d7b388d",
+   "commit": "2faeed132cca8233a28c64271ce5ef4fe9a6d134",
    "date": "2026-12-13",
    "use": "Feldnotizen, Rotationen aller Jobs, Crucible (A600, A660)"
   },
@@ -183,7 +183,7 @@
   },
   {
    "repo": "t3knical/DalamudPlugins",
-   "commit": "b02438df2b0558b3ea40d9836d806f21c4f87c00",
+   "commit": "0d83cb26371275231b49f3f2b4b5d4a260737a93",
    "date": "2026-12-13",
    "use": "Tekz-BossmodReborn-Fork (Zielvorrang je Kampf), BeastMasterHelper (A667)"
   },
