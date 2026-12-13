@@ -33,5 +33,12 @@
   "kind": "each",
   "situation": "emergency heal ahead of the queue: .+ waits for its charge",
   "match": "emergency heal ahead of the queue: .+ #[0-9]+ waits for its charge, back in [0-9]+[,.][0-9]{2} s, GCD left [0-9]+[,.][0-9]{2} s$"
+ },
+ {
+  "id": "crucible-team-size-line-form",
+  "archive": "A1059",
+  "kind": "each",
+  "situation": "crucible team: size - Score: ",
+  "match": "crucible team: size - Score: the .+ \\((losses measured for this team: [0-9]+ HP over [0-9]+ uses, the heaviest [0-9]+|no losses measured for this team yet)\\)\\.( The game gave no familiar's rank.*)?$"
  }
 ]

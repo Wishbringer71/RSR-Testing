@@ -31375,6 +31375,48 @@ verhindert den zweiten.
   Korrekturen zur Laufzeit ist unbelegt. *Vorhersage:* `predictions/2026-12-13.json`, „raise-window-end-no-exception“
   und „emergency-ahead-waits-for-charge-line-form“.
 
+### A1059 · Beastmaster: Score ordnet zum Verkleinern nach LP und verkleinert nur für Punkte; Safe win erfüllt die Vorgabe schon (13.12.2026)
+- *Anlass:* Sein Auftrag vom 13.12.2026: „warum ergibt beim beastmaster die brettauswahl safewin und score gegenüber
+  leveling keinen besseren rang? ziel ist es, legendär und besser zu erreichen. score soll darauf hinarbeiten. safewin
+  soll im gegenzug zu leveling nur dann zu levelnde begleiter hinzufügen, wenn es dennoch safe ist.“ Konzept 21, Z26
+  (Vorgabe) und Z27 (Präzisierung von Z5).
+- *Umfang:* Crucible-Läufe im Upload 3 von 3 (Brett 3, Sync 15, Größe 14; 17:01 Score, fortgesetzt; 17:16 Score;
+  17:32 Safe win), je mit Kaderzeile, Abrechnung (`XBMResult`) und Begleiter-LP der Spur; Kaderwahlen in der Spur 3 von 3.
+- *Antwort auf „warum“:* Unter jedem Ziel wählte das Fenster 14 Begleiter auf Rang 16 oder 17; Level war nicht
+  angeboten, weil keiner unter der Levelgrenze 16 stand. Gleiche Größe, also gleiche Boni (3.500, 3.000, 3.250);
+  Ergebnisse 12.485, 11.460, 12.231, je „Elitär“, Legendary ab 17.875 (consolegameswiki, gelesen 11.11.2026).
+- *Ursache 1:* Score ordnete nach Kampfrang; über dem Sync sind alle gleich, und die gemessene Tragfähigkeit hing am
+  schwersten Einsatz (2.943 LP, übernommener Wert der Revision, Konzept 13), den nur der Büffel (3.318 LP) trägt. Ohne
+  ihn vorn trug keine kleinere Größe. *Ursache 2:* Score verkleinerte auf jede tragende Zahl, auch ohne Punkte.
+  *Ursache 3 (Beobachtbarkeit):* Der Grund der Größe stand nur im Fenster, nicht in der Spur.
+- *Behoben* (Konzept 21, „Score auf dem Weg zu Legendary, Safe win mit Nachzüglern“): `FewestStrong` sucht die kleinste
+  tragende Zahl in LP-Reihenfolge (`FightStrength`, A807), verkleinert nur auf eine Größe mit Punkten für In Unterzahl
+  und nimmt darin die größte tragende; ohne Punkte die volle Größe, nach Kampfrang und Schwäche wie zuvor, mit Tausch
+  gegen gemessene Gefahr (`Strengthen`); ist die volle Größe gemessen gefährdet und die kleinste tragende nicht, diese.
+  Die Zeile „crucible team: size - …“ nennt Größe, tragende Zahl, Tausche und die gewogenen Verluste, einmal je Fenster
+  und bei jeder Änderung.
+- *Modell Brett 3* (gelernte Werte 13.12., Rang 15; Skripte im Notizordner): Hüllkurve 17.964 LP über 16 Einsätze;
+  erst 8 tragen mit einem in Reserve, also keine Punktstufe, Score bleibt bei 14. Mit den sauberen Werten der laufenden
+  Version (11.218 LP, 13 Einsätze) trügen 5 (2.500 Punkte). Legendary auf Brett 3 ist mit diesen Messungen ohne fallende
+  Begleiter nicht erreichbar; seine Spielweise schließt das aus.
+- *Safe win (Z27):* erfüllt durch Bauart: die Rangniedrigsten zuerst, `Strengthen` tauscht, solange der Kader gemessen
+  gefährdet oder ungemessen ist. Keine Änderung.
+- *Verworfen:* Rast einrechnen (auf Brett 3 kein Rastplatz auf jedem Weg, `XBMContentStageEventMap`), nur Werte der
+  laufenden Version lesen (Konzept 13, Stufe 6, asymmetrisch), mehr Gefahr für Legendary (Spielweise), reine
+  LP-Reihenfolge auch bei voller Größe (verdrängt die Schwächenabdeckung ohne Sicherheitsgewinn; im Code-Review gefunden).
+- *Code-Review (high):* 4 Befunde, alle behoben – LP-Reihenfolge bei voller Größe, volle Größe trotz gemessener Gefahr,
+  Verluste der Zeile über andere Begleiter als die Gefahrenprüfung, Zeilenzweig bei kleinem Kader.
+- *Nebenbefund am Prüfmittel:* `check_source_updates.py --record` meldete einen kurzen Hash als „not listed“; die
+  Meldung nennt jetzt den Grund. Quellen ausgewertet: dajoey/lalalazy f3654053a (PvPSolver übernimmt Upstreams
+  Rückfall für unbekannte Aufzählungstexte; im Fork seit A1054 enthalten, nichts Neues), BossmodReborn 7a157cc18 (DSR
+  P6, Zuweisungen; kein Vertrag mit RSR berührt).
+- *Prüfgrad:* statisch, Modell, Compile (0 Warnungen, 0 Fehler), `run_ci_checks.py` (72 Schritte grün). Laufzeit
+  unbelegt. *Tragende Annahme:* Ein kleinerer Kader verliert nicht mehr LP als der volle; unbelegt, jeder gemessene
+  Lauf trug 14.
+- *Vorhersage:* `predictions/2026-12-13.json`, „crucible-team-size-line-form“ (jede Score-Zeile in dieser Form).
+  Wirkt: Die Zeile nennt auf Brett 3 „the full team of 14 - 8 would carry …“ oder eine kleinere Größe mit Punkten,
+  sobald die Revision die übernommenen Werte senkt; wirkt nicht: keine Zeile oder ein verkleinerter Kader ohne Punkte.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
