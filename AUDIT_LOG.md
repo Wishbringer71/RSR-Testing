@@ -31145,6 +31145,108 @@ verhindert den zweiten.
 - *Löschfall:* `claude/fixes-after-7.5.8.16` ist vollständig gemergt; das Löschen von Refs ist dieser Sitzung gesperrt.
 - *Prüfgrad:* Workflow-Läufe, Release und Anhang über die API gemessen; das Paket ist nicht im Spiel geladen.
 
+### A1054 · Upstream 7.5.8.22: Konfiguration je Rotation, Barde, Weiser; BossModReborn 7.5.8.16; Quellen (13.12.2026)
+- *Anlass:* Sein Auftrag (13.12.2026): „sync mit upstream, änderungen inhaltlich bewerten und mit konzepten vergleichen.“
+- *Upstream:* vier Commits vom 12.12.2026, 6840fe963 (Tag 7.5.8.22), 5b52263b2 (PR #1442, Barde und Weiser), f496e08b9
+  (Oberfläche), 3ed2d390f (Fehlerprotokoll). Gemergt in den Arbeits-Branch (69e4b4393), nicht zuerst in main wie im
+  Skill: Auf main schlägt `check_release_note.py` an, weil die Übernahme des Release-Texts von 7.5.8.19 nur im
+  Arbeits-Branch liegt (61186d238), und das Pre-Push-Gate hätte main nicht durchgelassen. Abweichung wie in A1052, aus
+  anderem Grund. Fork-Version 7.5.8.22+wsh1 (8ba1d5b84).
+- *Je Änderung, Wirkung im Kampf und mit den Regeln des Forks:*
+  - Gespeicherte Werte der Rotationsoptionen gelten erst beim Wechsel der Rotation (`ApplyStoredValue` in
+    `RotationUpdater.ChangeRotation`), je Job und Rotationswahl. Vorher lasen alle beim Laden gebauten Rotationen den
+    Speicher des aktuellen Jobs; die übrigen trugen damit fremde Werte, bis man sie wählte. Eine Behebung; Konflikt mit der
+    Spur des Forks in `ChangeRotation` aufgelöst (Upstreams Schleife zuerst, dann die Spur, Konzept 01, A490).
+  - Unbekannter Enum-Name in der gespeicherten Konfiguration fällt auf den Vorgabewert der Eigenschaft zurück, nicht mehr
+    auf das erste Element. Konzept 10 nennt das (verschobene Zeile, `RotationConfigBase.cs:243`).
+  - `IsMainWindowLock` entfällt; kein Leser im Fork. Reiter „UI“ geteilt in „Appearance“ und „Windows“; der Reiter wird
+    nicht gespeichert, kein Konzept nennt ihn. RebornMaterial 7.5.8.14 → 7.5.8.15: Dichte über `IM3Settings`
+    (`M3Appearance.Density`); `scan18` nimmt `UiCompactLayout` deshalb als gelesen an (RebornMaterial liest es über die
+    übergebenen `Configs`). Wiederherstellen minimierter Fenster ins Bild verschoben.
+  - Barde: Sturmbiss und Ätzender Biss übergehen in den ersten 7,5 s des Kampfes die Sperre durch Hawk's Eye
+    (`OpenerDots`); `HasStatus` verhindert doppeltes Legen. `CombatElapsedLess` liest den unbekannten Kampfbeginn des
+    Forks (A1033) mit: eine Synergie. Das Lied des Openers geht im Fähigkeitenpfad vor der Tinktur des Forks. Upstreams
+    7,5 s bleiben Upstreams Wert; unberührt.
+  - Weiser: Ab 5 s Countdown setzt er Eukrasia für die Eukrasian Dosis des ersten GCD (`CountdownDosisAim`). Upstream
+    schob dafür Phlegma hinter Dyskrasia und die eukrasischen Schritte. *Befund:* Im Rudel nimmt Dyskrasia II jeden GCD,
+    Phlegma kam nie, und seine Ladungen liefen über; bei drei Gegnern 1380 Potenz je Phlegma-GCD gegen 510.
+    *Behoben* (61707fd43, Konzept 01, „Phlegma vor dem Flächenschaden“): Phlegma nach den Pneuma-Abfragen, vor Toxikon und
+    Dyskrasia, nur nicht unter aktivem Eukrasia, damit Upstreams Countdown-DoT zuerst geht. Verworfen: Upstreams
+    Reihenfolge unverändert, die alte Reihenfolge (DoT des Countdowns einen GCD später).
+- *BossModReborn 7.5.8.16 (6489ec632, 078172423; 2681 Dateien, veröffentlicht 12.12.2026):*
+  - Vertrag: `SpecialMode` (5 Glieder) und `PredictedDamageType` (4) unverändert; `AIHints.cs` liegt jetzt unter
+    `BossMod/Encounters/`, `check_bmr_contract.py` liest dort. Schnittstellen: alle 69 Namen bestehen, die 39, die RSR
+    nutzt, mit gleicher Signatur. `Plan.GetUpcomingActions` liefert nichts mehr, wenn BossMod die geplanten Aktionen
+    selbst drückt: kein Doppeldruck mit RSRs Planabgleich.
+  - *Befund, behoben* (a685bb7d4, Konzepte 02 und 03, „BossModReborn ab 7.5.8.16“): Voreinstellungen laufen nur noch über
+    die KI, und `Presets.SetActive` schaltet eine ausgeschaltete KI für sie ein. RSR las das Ziel der KI für seine eigene
+    Voreinstellung als „die KI geht selbst“: Die Positional-Bewegung ging ein Bild lang, die Bewegung zum Ende eines
+    tödlichen Zählers nicht mehr, bis zum Kampfende; dort tötet der Zähler wie ohne die Regel. Dazu hoben
+    `SetActive` und `ClearActive` BossMods Planaussetzung auf, die es beim Tod im Kampf setzt. Jetzt zählt ein Ziel der KI
+    nicht, solange RSRs Voreinstellung die aktive ist (an `Presets.GetActive` geprüft), eine Planaussetzung zählt als
+    fremde Voreinstellung, und eine im Fenster gesetzte stellt RSR nach dem Abschalten wieder her. Bis 7.5.8.15 bleibt
+    alles wie vorher. Preis: Im Fenster läuft BossMods KI mit seinen KI-Einstellungen (ab Werk ohne Zielwahl, ohne fremden
+    Folgeplatz).
+  - *Blickliste* (cc4b30e87, Konzept 13): Die Liste stand seit dem 13.11. auf 35a908ad7, obwohl am 05.12. 30dea8fa2 als
+    ausgewertet erfasst wurde; dessen Module hätten netto 13 Blicke mehr geliefert. Neu erzeugt aus 078172423: 15 Blicke
+    mehr (darunter #3499 bei Angra Mainyu und #49434 im Crucible), #7197 jetzt unsicher. Im Kampf dreht RSR vor diesen
+    15 weg. `gaze_actions.py --check` weist jetzt eine Liste aus einem anderen als dem erfassten Stand ab (Selbsttest
+    beider Seiten); am Stand vor der Behebung schlägt es an (35a908ad7 gegen 30dea8fa2). Fehlerursache am System: Das
+    Erfassen eines Stands verlangte kein Neuerzeugen, und keine Prüfung hielt beides zusammen.
+  - Seit 7.5.8.16 kennt BossModReborn #3499; sein Halt vor Blicken („NoCasting“) kommt dort jetzt auch (Konzept 13).
+- *Quellen (`check_source_updates.py`, 13.12.2026):* sieben bewegt. Ohne Nutzen für RSR: FFXIVClientStructs 8de5337fa →
+  383b04e40 (`RequestWardInfo` nur im IDA-Verzeichnis verschoben), awgil/ffxiv_bossmod e1da3f58d → 70cc8ec27 (eigene
+  Autorotation, Prioritäten der Wiederbelebung in BossMods Caster-KI, Arenen), lalalazy e2974d5d1 → 91f6ed1d6
+  (Bibliothekstausch), RebornMaterial 754ebd5b0 → fecbfe0ea (zusätzliche Knöpfe beim Einklappen, erst in 7.5.8.16, das
+  Upstream nicht nutzt), t3knical/DalamudPlugins fed27a4e1 → b02438df2 (Downloadzahlen), xivintheshell 0d2ae2ef9 →
+  beef6940f (Knopf im Simulator, kein Spielwert). Mit Nutzen: Daedalus a6d3148ab → ee0fb3593, ac7d09c1 (Erdstern zündet,
+  bevor ein ungezogener Gegner in seinen Kreis läuft), gegen Konzept 03, Gegenthese (1) zu A1035; ausgewertet in A1055.
+  BossModReborn oben. XelsCombatAI weiter nicht erreichbar.
+- *Eigene Fehler:* Die erste Fassung der Nachricht zum Weiser-Commit nannte „1380 gegen 510 je zwei Ladungen“; es ist je
+  GCD. Vor dem Push berichtigt.
+- *Prüfgrad:* statisch am Code und am Quelltext von BossModReborn (alter Stand 30dea8fa2, neuer 078172423), Compile
+  (0 Warnungen, 0 Fehler), Prüfskripte. Laufzeit unbelegt: keine Spur mit BossModReborn 7.5.8.16. *Vorhersage:*
+  `predictions/2026-12-13.json`, „positional-move-reaches-press“, dazu „death-counter-move-outcome“ (A990). Die Änderung
+  an der Bewegung sah keine Prüfrunde: Die Anforderungen von Konzept 03 (D1–D5) und 02 (P1–P5) sind unverändert, nur die
+  Plattform; eine zweite Runde gibt es nur bei geänderten Anforderungen.
+
+### A1055 · Daedalus ee0fb3593: Provozieren nur für die eigene Gruppe, Erdstern vor einem ankommenden Gegner (13.12.2026)
+- *Anlass:* Auswertung der Quelle Daedalus (a6d3148ab → ee0fb3593) im Auftrag vom 13.12.2026 (A1054). Zwei Commits mit
+  Nutzen für RSR, je am Code von RSR geprüft; die übrigen (Oberfläche, eigene Planung, Tests) ohne Gegenstück.
+- *Provozieren* (cefa3204, Werkzeugquelle, Notiz aus Eureka): *Befund* am bindenden Text der Einstellungen („Provoke an
+  enemy that is attacking a non-tank party member“, „you provoke an enemy off the co-tank“): `ObjectHelper.CanProvoke`
+  prüfte nur, ob das Ziel des Gegners kein Tank ist, mit jeder Figur in 48 y; `TakesEnemyFromCoTank` ebenso. Im Kampf:
+  Außer in der eigenen FATE provozierte ein Tank einen Gegner, der einen Fremden jagte, und zog ihn auf sich – offene
+  Welt, Eureka, Bozja, Kreszentia. *Behoben* (149b4370e, Konzept 03, „Provoziert wird nur für die eigene Gruppe“): Ein
+  Spieler außerhalb der Gruppe oder eine Figur, die einem solchen gehört, ist kein Grund mehr; Trust-Begleiter und
+  Eskorten bleiben. `TakesEnemyFromCoTank` zog in die Teildatei `ObjectHelper.Universal.cs` um. Verworfen: nur die
+  Gruppenliste (`IsParty`) – sie ließe Trust-Begleiter mit ausgeschalteter Einstellung ungeschützt.
+- *Erdstern* (ac7d09c1, Werkzeugquelle, Notiz: 3 von 65 Sternen in Eureka Hydatos platzten auf einem ungezogenen Gegner):
+  widerlegt Gegenthese (1) zu A1035 („nicht abwendbar“); meine Ableitung von dort war falsch. *Grundlagen am Artefakt:*
+  der Stern ist eine Figur (Mitschnitt 09.12.2026, 12:28:09,54: „Irdischer Stern“, BNpcName 6565, Besitzer der Astrologe,
+  Explosion 20,5 s später von dort), Wirkradius 20 y (Spielblatt 7439, 8324), Sterndetonation unter Earthly Dominance
+  erlaubt (Wirktext 8324), RSR verlangte Giant Dominance. *Umgesetzt* (Konzept 03, „Ein Gegner, der in den liegenden
+  Stern läuft“): RSR löst den eigenen Stern aus, wenn ein von der Sperre geschützter ungezogener Gegner außerhalb seines
+  Kreises bei der über den letzten GCD gemessenen Annäherung den Rand innerhalb eines GCD erreicht; steht einer schon
+  drin, wartet er. Erkennung allgemein in `HostileMovement` (eigene Spur aller ungezogenen Figuren, nur solange gefragt),
+  Auslösung als Schritt vor den Notfallfähigkeiten (`CustomRotation.KeepPlacedAreaOffIdleEnemies`), gefüllt in
+  `AstrologianRotation` – für jede Astrologen-Rotation, auch BeirutaAST. Verworfen: Daedalus' fester Saum von 8 y und
+  Legen nur ohne Gegner in 28 y (feste Zahl ohne Quelle; ein stehender Gegner kostete den Stern, das Legen wartete öfter).
+- *Fester Wert, Loop:* `EarthlyStarName = 6565` ist die Zeile des Blatts BNpcName, eine Kennung der Figur, keine Größe
+  des Spiels. Kein Blatt verbindet die Aktion mit der Figur; die Suche über den Namen hinge an der Sprache des Clients und
+  endete in derselben Zeile. Ausnahme in `fixed_values.json`. Dabei meldete `check_fixed_values.py` drei Zahlen aus
+  diesem Auftrag: `0xE0000000` in `IsOutsider` (die Kennung des Spiels für „kein Objekt“, wie A625 und A982; Ausnahme),
+  die nach `ObjectHelper.Universal.cs` umgezogene Umrechnung `* 100f` (A340; Eintrag umgeschrieben) und die `2` der
+  Phlegma-Ladungen, die ich mit der Zeile aus Upstream verschoben hatte (61707fd43): jetzt
+  `PhlegmaPvE.Cooldown.MaxCharges`, die Ladungen aus dem Spiel; gleiches Verhalten bei zwei Ladungen.
+- *Quelle erfasst:* Daedalus auf ee0fb3593 (`check_source_updates.py --record`).
+- *Eigene Fehler:* Gegenthese (1) zu A1035 stand als „nicht abwendbar“ ohne Prüfung, ob die Sterndetonation es abwendet.
+- *Prüfgrad:* statisch am Code, am Mitschnitt und an den Spielblättern, Compile (0 Warnungen, 0 Fehler), Prüfskripte.
+  Laufzeit unbelegt: kein Mitschnitt mit RSR als Astrologe neben einem Gegner auf Patrouille. *Messmittel:*
+  `DefenseTrace.log` („earthly star set off early: …“, „earthly star went off with an enemy not fighting yet in
+  reach“). *Vorhersage:* `predictions/2026-12-13.json`, „earthly-star-no-pull-after-rule“. Keine Prüfrunde: Die Regel
+  hält nichts zurück, dreht und bewegt nicht; sie gibt eine Heilung früher aus, nur wenn sonst ein Rudel gezogen würde.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
