@@ -43,9 +43,9 @@
  },
  {
   "id": "crucible-team-safe-win-line-form",
-  "archive": "A1059",
+  "archive": "A1060",
   "kind": "each",
   "situation": "crucible team: size - Safe win: ",
-  "match": "crucible team: size - Safe win: the full team, the lowest in rank as long as passing is safe.* \\((losses measured for this team: [0-9]+ HP over [0-9]+ uses, the heaviest [0-9]+|no losses measured for this team yet)\\)\\.( The game gave no familiar's rank.*)?$"
+  "match": "crucible team: size - Safe win: .+ \\((losses measured for this team: [0-9]+ HP over [0-9]+ uses, the heaviest [0-9]+|no losses measured for this team yet)\\)\\.( The game gave no familiar's rank.*)?$"
  }
 ]

@@ -31435,6 +31435,33 @@ verhindert den zweiten.
   Wirkt: Die Zeile nennt auf Brett 3 „the full team of 14 - 8 would carry …“ oder eine kleinere Größe mit Punkten,
   sobald die Revision die übernommenen Werte senkt; wirkt nicht: keine Zeile oder ein verkleinerter Kader ohne Punkte.
 
+### A1060 · Beastmaster: Safe win sicher, dann bestmöglicher Score, Nachzügler nur auf Reserveplätzen (13.12.2026)
+- *Anlass:* Seine Präzisierung vom 13.12.2026 nach A1059: „Safewin soll einen sicheren Sieg gewährleisten bei dabei
+  bestmöglichen Score“. Einordnung: Präzisierung von Z5 und Z27 (Konzept 21, Z28). Lesart: Rangfolge sicher, dann
+  Punkte, dann Nachzügler. Sie grenzt Z5 („immer die niedrigsten, solange sicher“) dort ein, wo die Niedrigsten Punkte
+  kosten; Z27 bleibt (Nachzügler nur, solange sicher).
+- *Widerruf:* A1059 und Konzept 21 sagten, Safe win erfülle den Auftrag schon (C249). Seine Frage war, warum Safe win
+  keinen besseren Rang bringt als Level; ein Kader aus den Rangniedrigsten bekommt nie Punkte für In Unterzahl und
+  wählt nicht nach Schwächen, auch wo alle mit dem Sync kämpfen. Die Antwort prüfte nur Z27, nicht seine Frage.
+- *Behoben* (Konzept 21, „Safe win (Z27, Z28, A1060)“): Safe win nimmt den Kader von Score (`ScoreTeam`, vorher
+  `FewestStrong`). Ist er nicht gemessen ungefährdet, tauscht `Strengthen` wie bisher (ungemessen zählt als gefährdet).
+  Gemessen ungefährdet: das Team einer Gattung, wo auch dieses gemessen ungefährdet ist; sonst setzt `AddLaggers`
+  Begleiter unter der Levelgrenze auf Plätze hinter dem Kern und der kleinsten tragenden Zahl, vom letzten an, jeden
+  nur, solange der Kader gemessen ungefährdet bleibt. Die Größe ändert sich dabei nie. Die Zeile „crucible team:
+  size - Safe win: …“ nennt Größe, Tausche, Nachzügler und die gewogenen Verluste.
+- *Im Kampf:* Auf Brett 3 mit den Messungen vom 13.12. wählt Safe win denselben Kader wie Score, weil keiner unter der
+  Levelgrenze 16 steht und erst eine Größe ohne Punkte trägt. Auf einem Brett mit Nachzüglern und tragender Punktstufe
+  bekommt Safe win die Punkte für In Unterzahl, Level nicht.
+- *Verworfen:* Safe win gleich Score ohne Nachzügler (verletzt Z27); Nachzügler auf jedem Platz, solange sicher (der
+  Kern trägt die Schwächen, die die Kämpfe kurz halten; verletzt Z28); eine strengere Sicherheit als die
+  Gefährdungsprüfung nur für Safe win (keine Messung, die sie trüge; neue Mechanik ohne Anforderung).
+- *Tragende Annahme:* Ein Nachzügler auf einem Reserveplatz kostet keine Punkte. [Schätzung, unbelegt; kein Lauf mit
+  Safe win und Nachzüglern ist gemessen.] Messweg: Abrechnung (`crucible result`) von Safe-win-Läufen mit und ohne
+  Nachzügler auf demselben Brett.
+- *Prüfgrad:* statisch, Compile (0 Warnungen, 0 Fehler), `run_ci_checks.py` (72 Schritte grün). Laufzeit unbelegt.
+- *Vorhersage:* `predictions/2026-12-13.json`, „crucible-team-safe-win-line-form“ (aus A1059, vor jedem Spiel an die
+  neuen Zeilenformen angepasst, jetzt A1060).
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
@@ -31838,3 +31865,4 @@ geben den Stand vom 14.10.2026 wieder.
 | C246 | A1018 (06.12.2026) und Bericht: „Im Lauf fiel kein Begleiter; es gab nichts wiederzubeleben“ (Lauf 06.12. ab 10:39) | Widerlegt in A1020: Der ACT-Mitschnitt zeigt den Raptor um 10:49:48 im Sirenen-Kampf gefallen, mit einem Horn im Inventar und Weg vor dem Endkampf. Die Spur des alten Builds hatte keine Zeile für einen Sturz. |
 | C247 | Mein Zwischenstand am 09.12.2026: drei gescheiterte Vorhersagen „harmlos“ (Ausnahme beim Speichern, Kampfbeginn beim Laden des Plugins, fehlende Talerregen-Zeile) | Widerlegt in A1030 auf seine Frage: Jede zeigte eine Ursache mit möglicher Folge (verlorene Speicherung, Kampfzeit ab dem Laden, ungeprüfte Regel); im TODO |
 | C248 | Konzept 08, Tabelle der gelernten Dateien (A995): „Ein veralteter Eintrag kostet höchstens einen Versuch, den `SleepOutcomes` danach als nicht stoppbar sperrt“ | Widerlegt in A1049: `SleepOutcomes` sperrt nur, was ein Schlaf nicht stoppt; stoppt er das Wirken, kehrt der Stopp bei jedem Cast wieder. Seitdem Sichtungen je Spielversion. |
+| C249 | A1059 und Konzept 21: „Safe win erfüllt die Vorgabe schon“ (Z27), Antwort auf seine Frage, warum Safe win keinen besseren Rang bringt als Level | Widerrufen in A1060: Die Bauart erfüllte Z27, aber nicht seine Frage; ein Kader aus den Rangniedrigsten bekommt keine Punkte für In Unterzahl. Seine Präzisierung (Z28): sicher, dann bestmöglicher Score. |

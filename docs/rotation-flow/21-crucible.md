@@ -442,8 +442,9 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
     trifft, mindestens so viele Heiler und Schützer hält, wie das gemischte für den Boss braucht, und den Unterbrecher,
     wo das Brett einen verlangt und das gemischte einen hält (nur Seelen-Begleiter unterbrechen, K4). Dann ist es so sicher wie das gemischte und
     bringt 750 Punkte mehr, dazu die Punkte seiner Größe; unter mehreren das mit den meisten Punkten. Unter dem Ziel
-    „Level" gilt es erst, wenn kein Begleiter mehr zurückliegt; unter „Safe win" nie (K7, „Ziel des Laufs", A806); seine
-    Größe wählt es wie „Score": die wenigsten stärksten dieser Gattung, die nicht gefährdet sind. *Im Kampf:* Wo
+    „Level" gilt es erst, wenn kein Begleiter mehr zurückliegt; unter „Safe win" nur gemessen ungefährdet (Z28, A1060;
+    bis dahin nie, A806); seine Größe wählt es wie „Score": nur für Punkte, in der Stufe die größte, die nicht gefährdet
+    ist (A1059). *Im Kampf:* Wo
     eine Gattung die Schwächen nicht trägt, ändert sich nichts. *Gegenthese:* Gleiche Abdeckung heißt nicht gleicher
     Schaden – ein Begleiter, der eine Schwäche nur schwach trifft, verlängert den Kampf. Die Hornwahl wägt im Kampf nach
     gemessenem Schaden (K16); die Kaderwahl hat diese Messung je Begleiter erst nach einem Lauf. *Preis:* Ein Kampf
@@ -3463,7 +3464,7 @@ on a pack once a fight, all of them in the final fight (Crucible only)".
   | Z2 | „beim leveln werden alle plätze mit begleitern unter dem levelcap aufgefüllt" | unter Level jeder Platz an einen Begleiter mit echtem Rang bis zum Cap (A822), solange es sie gibt | `LevelTeam` | Spur: Rang und „levels" je Begleiter |
   | Z3 | „wenn nicht genug … unter levelcap …, wird geprüft, ob das erfolgreiche bestehen des brettes gefährdet ist, dann mit den niedrigsten begleitern über cap auffüllen, bis keine gefährdung mehr" | fehlen Begleiter unter dem Cap, füllen die rangniedrigsten am oder über dem Cap nur, solange der Kader gefährdet ist | `LevelTeam`, `TeamEndangered` | Fensterhinweis „… at or above it against danger" |
   | Z4 | „die niedrigsten begleiter vorrang, ausser wichtige gründe … nur, wenn sonst das erfolgreiche bewältigen des brettes in frage gestellt ist"; „also die summe aller niedrigen begleiter" | einziger Grund gegen einen niedrigen ist die Gefährdung, gemessen am ganzen Kader | `TeamEndangered` | wie Z3 |
-  | Z5 | „bei der auswahl sicheres bestehen, werden auch immer die niedrigsten begleiter ausgewählt, solange das bestehen sicher ist" | Safe win: volle Größe, die rangniedrigsten; ein stärkerer nur, solange der Kader nicht nachweislich sicher ist | `RecommendCrucibleTeam` (Safe win) | Fensterhinweis „{n} stronger in place of low ones" |
+  | Z5 | „bei der auswahl sicheres bestehen, werden auch immer die niedrigsten begleiter ausgewählt, solange das bestehen sicher ist" | Safe win: die niedrigsten, die noch leveln, auf jedem Platz, den der Kader für Sicherheit und Punkte nicht braucht, solange er nachweislich sicher bleibt (eingegrenzt durch Z28) | `RecommendCrucibleTeam` (Safe win) | Fensterhinweis „{n} stronger in place of low ones" |
   | Z6 | „beim ziel maximalen bonus werden die besten begleiter ausgewählt, so dass am wenigsten begleiter genommen werden müssen, um das brett zu bestehen" | Score: die stärksten, die kleinste Zahl, die nicht gefährdet ist | `FewestStrong` | Fensterhinweis „Score: the {n} strongest …" |
   | Z7 | „alle anderen regeln zum kauf, equipment, verbrauchsgegenständenutzung richten sich danach immer sicher zu sein und die hochmöglichste bonuszahl zu bekommen" | im Brett unter jedem Ziel K15 (sicher, dann Bonus) | K8, K10, K13, K15 | Spur „crucible score: …" |
   | Z8 | „du hast zu schauen, wie und ob safe win regeln in den anderen aufgehen können" | keine Regel nur für ein Ziel, wo eine gemeinsame trägt | dieser Abschnitt, „Was aufging" | – |
@@ -3486,6 +3487,7 @@ on a pack once a fight, all of them in the final fight (Crucible only)".
   | Z25 | „ebenso jeden kampf … analysieren …, dabei auch die adds des gegners beachten“ (05.12.) | ein Schadensgegenstand geht sofort, wenn die Gegner in seiner Reichweite deinen Begleiter schneller töten, als sie fallen, und der Wurf so viele tötet, dass er die übrigen überlebt | `DamageItem` | Spur „crucible item: … saves …“ |
   | Z26 | „ziel ist es, legendär und besser zu erreichen. score soll darauf hinarbeiten“ (Vorgabe, 13.12.) | unter Score der Kader mit den meisten Punkten, den die gemessenen Verluste tragen: verkleinert nur auf eine Größe, die Punkte bringt, und dort die größte – Rollen, dann je Schwäche der stärkste, der sie trifft, dann die Stärksten nach LP auf dem Kampfrang (A807); in voller Größe nach Kampfrang und Schwäche, gegen gemessene Gefahr der Tausch nach LP | `FewestStrong`, `ChooseTeam` | Spur „crucible team: size - Score: …“ |
   | Z27 | „safewin soll im gegenzug zu leveling nur dann zu levelnde begleiter hinzufügen, wenn es dennoch safe ist“ (Präzisierung von Z5, 13.12.) | Safe win nimmt einen Begleiter, der levelt, nur, solange der Kader nicht gefährdet ist; gemessen gefährdet oder ungemessen tritt an seine Stelle ein stärkerer | `RecommendCrucibleTeam` (Safe win), `Strengthen` | Spur „crucible team: size - Safe win: …“ |
+  | Z28 | „Safewin soll einen sicheren Sieg gewährleisten bei dabei bestmöglichen Score“ (Präzisierung von Z5 und Z27, 13.12.) | Safe win in dieser Ordnung: gemessen sicher (ungemessen zählt als gefährdet), dann die meisten Punkte, dann Nachzügler. Den Kader für die Punkte wählt Safe win wie Score (Größe nach Punkten, Team einer Gattung), aber nur, wo er gemessen nicht gefährdet ist; Begleiter unter der Levelgrenze nehmen danach nur Plätze außerhalb des Kerns und der kleinsten tragenden Zahl ein, je einer nur, solange der Kader gemessen nicht gefährdet bleibt | `RecommendCrucibleTeam` (Safe win), `ScoreTeam`, `AddLaggers` | Spur „crucible team: size - Safe win: …“ |
   *Grundlagen (belegt):* Der Levelcap ist der Synchronrang des Bretts (`XBMContent`, Spalte 36: 5, 10, 15, 20, 25); wer
   darüber steht, kämpft mit ihm, wer darunter steht, mit dem eigenen. Jeder Begleiter im Kader bekommt Erfahrung, mit
   oder ohne Horn (sein Hinweis), höchstens 255 je Lauf, nach Rang gegenüber dem Brett
@@ -3535,7 +3537,7 @@ on a pack once a fight, all of them in the final fight (Crucible only)".
   | Ziel | Reihenfolge nach den Rollen | Auffüllen | Unbekannte Gefährdung |
   |---|---|---|---|
   | Level | unter dem Cap zuerst, dann der niedrigste Rang; bei gleichem Rang wer eine Schwäche neu abdeckt, dann der Schwächenwert, dann wer im letzten Lauf fehlte | jeder Platz unter dem Cap; fehlen welche, die niedrigsten am oder über dem Cap, bis nicht gefährdet; ist auch ein voller Kader unter dem Cap gefährdet, tritt an die Stelle des schwächsten Platzes der rangniedrigste außerhalb, der mehr LP hat (eine Rolle nur gegen dieselbe) – zuerst unter dem Cap, dann am oder über ihm –, bis nicht gefährdet | als gefährdet beim Auffüllen (volle Größe); kein Tausch eines Kaders unter dem Cap (Z2) |
-  | Safe win | der niedrigste Rang insgesamt, dann wie Level | volle Größe; solange gefährdet, tritt an die Stelle des schwächsten Platzes der rangniedrigste außerhalb, der mehr LP hat (eine Rolle nur gegen dieselbe) | als gefährdet: getauscht, bis keiner stärker kämpft |
+  | Safe win | wie Score (Z28, A1060); danach auf den Plätzen hinter dem Kern und der kleinsten tragenden Zahl, vom letzten an, je ein Begleiter unter der Levelgrenze, der niedrigste zuerst, solange der Kader gemessen nicht gefährdet bleibt | wie Score, das Team einer Gattung nur gemessen ungefährdet; ist der Kader danach nicht gemessen ungefährdet, tritt an die Stelle des schwächsten Platzes der erste Stärkere außerhalb (eine Rolle nur gegen dieselbe) | als gefährdet: getauscht, bis keiner stärker kämpft; kein Nachzügler |
   | Score | zum Verkleinern nach Rollen, dann je Schwäche der stärkste, der sie neu trifft, dann der stärkste nach den LP auf dem Rang, mit dem er kämpft (A807, „Stärker“; ohne gezeigtes Verhältnis LP/VIT der Kampfrang), einer unter dem empfohlenen Rang zählt 0; in voller Größe der höchste Kampfrang, gegen gemessene Gefahr der Tausch nach LP wie bei Safe win (A1059); bei gleichem wer eine Schwäche neu abdeckt, dann der Schwächenwert, dann wer im letzten Lauf fehlte (Z9: reihum auch nach dem Höchstrang) | ab der kleinsten Zahl ab dem Kern (Rollen und jede Schwäche, höchstens die Größe des Bretts), die nicht gefährdet ist, die Größe mit den meisten Punkten für In Unterzahl und darin die größte; bringt keine kleinere Punkte, die volle Größe, außer sie ist nach dem Tausch gemessen gefährdet und eine kleinere trägt: dann die größte tragende kleinere (A1059); dann ein Team einer Gattung, wo es mehr Punkte bringt, dieselben Schwächen und Rollen hält (Rollen nur mit Begleitern, die kämpfen) und selbst nicht gefährdet ist – kleiner als die Größe des Bretts nur, wenn gemessen ungefährdet | volle Größe; ein Team einer Gattung nur in voller Größe |
   Ohne Begleiter unter Rang 25 wählt Level wie Score (seine Vorgabe: danach „weniger, so dass punktezahl erhöht werden
   kann").
@@ -3568,7 +3570,7 @@ on a pack once a fight, all of them in the final fight (Crucible only)".
     - *Angebot:* Score gilt als angeboten, wenn ein Begleiter den Cap erreicht hat oder der Kader, den Score spielen
       würde, gemessen nicht gefährdet ist. Vor A1059 prüfte das Angebot den kleinsten tragenden Kader, auch wo Score ihn
       nicht spielte.
-    - Safe win bleibt, wie es ist (unten). Jede Kaderwahl schreibt ihre Begründung als Zeile „crucible team: size - …“
+    - Safe win wählt seit A1060 zuerst denselben Kader (unten, Z28). Jede Kaderwahl schreibt ihre Begründung als Zeile „crucible team: size - …“
       in die Spur, einmal je Fenster und bei jeder Änderung; die Score-Zeile nennt die gewogenen Verluste, auch beim Team
       einer Gattung.
   - *Im Kampf, 13.12.2026* (Build 96b5e9701, Brett 3, Sync 15, drei Läufe, zwei mit Score, einer mit Safe win):
@@ -3616,17 +3618,41 @@ on a pack once a fight, all of them in the final fight (Crucible only)".
       Weg ohne Gefahr hergibt, entscheidet K15 je Lauf; belegt ist das für Brett 3 nicht.
     - Score arbeitet darauf hin: Es nimmt jede Punktstufe, sobald die Messung sie trägt, und der Laden und die
       Gegenstände halten unter jedem Ziel die Boni, die der Weg ohne Gefahr hergibt (K15).
-  - *Safe win (Z27):* Die Bauart erfüllt seine Präzisierung schon.
-    - Safe win nimmt volle Größe, die Rangniedrigsten zuerst; das sind die, die leveln.
-    - Ist der Kader gemessen gefährdet oder ungemessen, tritt an die Stelle des schwächsten Platzes der rangniedrigste
-      stärkere (`Strengthen`). Ein Begleiter unter dem empfohlenen Rang zählt dabei 0 und weicht zuerst.
-    - Ein Begleiter, der levelt, bleibt also nur, solange der Kader die Verluste trägt.
-    - Unterschied zu Level: Level füllt jeden Platz mit Begleitern unter der Levelgrenze und tauscht einen vollen Kader
-      unter ihr nicht (Z2). Safe win tauscht, bis der Kader trägt.
-    - Am 13.12. stand keiner unter der Grenze; die Regel lief, ohne einen solchen Begleiter zu haben.
-    - Rest: Hält ein solcher Begleiter einen Rollenplatz und steht kein stärkerer derselben Rolle außen, bleibt er,
-      obwohl der Kader gefährdet ist (Rollen gehen vor, K7). Die Zeile sagt dann, dass der Kader weiter als gefährdet
-      gemessen ist.
+  - *Safe win (Z27, Z28, A1060):* Bis A1060 nahm Safe win volle Größe mit den Rangniedrigsten. Das erfüllte Z27
+    (ein Nachzügler nur, solange sicher), aber nicht seine Frage, warum Safe win keinen besseren Rang bringt als Level:
+    Ein Kader aus den Niedrigsten bekommt nie die Punkte für In Unterzahl und wählt nicht nach Schwächen, auch wo alle
+    über dem Cap mit demselben Rang kämpfen (Brett 3: Rang 16 vor 17, beide kämpfen mit 15). Meine Aussage in A1059,
+    die Bauart erfülle den Auftrag schon, ist widerrufen (C249).
+    - *Geltender Stand:* Safe win wählt zuerst den Kader von Score (Größe nach Punkten, Team einer Gattung, volle Größe
+      nach Kampfrang und Schwäche). Ist er nicht gemessen ungefährdet – gefährdet oder ungemessen –, tritt an die Stelle
+      des schwächsten Platzes der erste Stärkere außerhalb, bis keiner stärker kämpft (`Strengthen`, ungemessen zählt
+      als gefährdet). Das Team einer Gattung nimmt Safe win nur gemessen ungefährdet; Score nimmt es in voller Größe auch
+      ungemessen.
+    - *Nachzügler (Z27):* Ist der Kader gemessen ungefährdet, nimmt ein Begleiter unter der Levelgrenze (`LevelLimit`,
+      bekannter Rang) einen Platz hinter dem Kern (Rollen und je Schwäche ein Treffer, A698) und hinter der kleinsten
+      tragenden Zahl ein, vom letzten Platz an, der niedrigste zuerst. Jeder Tausch bleibt nur, wenn der Kader danach
+      gemessen ungefährdet ist; sonst geht der Platz zurück. Die Größe ändert sich nie, also auch nicht die Punkte für In
+      Unterzahl.
+    - *Warum nur dort:* Die Plätze des Kerns tragen die Schwächen und Rollen, die die Kämpfe kurz halten; die kleinste
+      tragende Zahl trägt die gemessenen Verluste. Die übrigen Plätze sind Reserve. Ein Nachzügler dort kostet keine
+      Punkte aus Größe oder Gattung, und die Gefährdungsprüfung hält die Reserve. [Schätzung: Ein schwächerer Begleiter
+      auf einem Reserveplatz senkt die Punkte für LP am Ende kaum, weil die Hornwahl (K6) je Kampf die Stärkeren
+      einsetzt; unbelegt, kein Lauf mit Safe win und Nachzüglern ist gemessen.]
+    - *Unterschied zu Score:* Score nimmt keinen Nachzügler, nimmt das Team einer Gattung in voller Größe auch ungemessen
+      und tauscht ungemessen nicht. *Unterschied zu Level:* Level füllt jeden Platz mit Begleitern unter der
+      Levelgrenze (Z2, Z16) und verkleinert nie für Punkte.
+    - *Wenn Level gewählt und nicht angeboten ist,* steht keiner unter der Levelgrenze; Safe win nimmt dann keinen
+      Nachzügler und kann für Punkte verkleinern. Preis: Auf einem Brett, auf dem keiner mehr levelt, bekommen dann
+      weniger Begleiter die halbe oder geringere Erfahrung über dem Cap (A899). Das Fenster nennt das nächste Brett mit
+      Nachzüglern (A899).
+    - Rest: Hält ein Begleiter einen Rollenplatz und steht kein stärkerer derselben Rolle außen, bleibt er, obwohl der
+      Kader gefährdet ist (Rollen gehen vor, K7). Die Zeile sagt dann, dass der Kader weiter als gefährdet gemessen ist.
+    - *Falsifikation:* (1) *Kein Defekt:* widerlegt – am 13.12. wählte Safe win 14 Begleiter auf Rang 16 und 17, ohne
+      jeden Bonus aus dem Kader, wie Score. (2) *Option falsch, Nachzügler kosten Punkte:* auf Reserveplätzen nur über
+      die Kampfdauer (Schätzung oben); Größe, Gattung und Kern bleiben. Wo die Prüfung einen Nachzügler zurückweist,
+      bleibt der Stärkere. (3) *Ausgeliefert, und nichts ändert sich, warum?* Auf Brett 3 trägt heute erst eine Größe
+      ohne Punkte (oben), und keiner steht unter der Levelgrenze: Safe win wählt dann denselben Kader wie Score, nur
+      ungemessen mit Tausch. Sichtbar an der Zeile „crucible team: size - Safe win: …“.
   - *Optionen:*
     - (0) *Wie bisher.* Score bleibt auf Brett 3 bei 14, und die Spur sagt nicht warum.
     - (a) *LP-Reihenfolge und Größe nach Punkten* (gewählt). Stärken: Die Gefährdungsprüfung bekommt die Begleiter, die
@@ -3671,10 +3697,10 @@ on a pack once a fight, all of them in the final fight (Crucible only)".
   sie entfällt, denn Z7 verlangt unter jedem Ziel „sicher, dann Bonus", und K15 hält einen Bonus nur, solange der Weg
   ohne die Handlung sicher ist. Was die Prüfrunden zu ihr fanden, gilt jetzt für alle Ziele: der Laden fragt die
   Prüfungen von K8 und Weg statt eines Modells (K10, „Nur was K8 benutzt"), was der letzte GCD des Endkampfs kauft, wiegt
-  nur Punkte gegen Punkte (A712, A695, K8 Schaden). Im Kader gingen die drei Ziele in eine Bauart auf; was Safe win
-  von Level unterscheidet, ist nur das Auffüllen: Safe win füllt jeden Platz und verlangt den Nachweis der Sicherheit,
-  Level füllt unter dem Cap ohne Nachweis und darüber nur gegen Gefährdung. Ein eigenes Ziel bleibt es, weil es den Preis
-  „weniger Erfahrung für mehr Reserve" anders wählt (Wahl des Spielers, seine Präzisierung vom 03.11.2026).
+  nur Punkte gegen Punkte (A712, A695, K8 Schaden). Im Kader gingen die drei Ziele in eine Bauart auf: Level füllt
+  unter dem Cap ohne Nachweis und darüber nur gegen Gefährdung; Safe win nimmt den Kader von Score, verlangt den
+  Nachweis der Sicherheit und setzt Nachzügler nur auf Reserveplätze (Z28, A1060). Ein eigenes Ziel bleibt es, weil es
+  den Preis „weniger Erfahrung für mehr Reserve" anders wählt (Wahl des Spielers, seine Präzisierung vom 03.11.2026).
   *Wechselwirkungen:* Die Hornwahl (K6) wählt je Kampf unter dem Kader – ein schwacher Kader verlängert Kämpfe, und die
   Lasten des Spielers je Rangstufe fallen bis zur ersten Messung auf die schwersten aller Läufe zurück (A729): Bonuswahl
   (K15) und Wegtest rechnen dann zu günstig, die Heilung unter der Trankschwelle (K8) bleibt. Die Größe nach Punkten
@@ -3723,8 +3749,8 @@ on a pack once a fight, all of them in the final fight (Crucible only)".
     - *Füllen (Z2):* Unter Level füllen zuerst Begleiter unter der Levelgrenze jeden Platz, die niedrigsten zuerst.
       Wer zwischen Cap und Grenze steht, kämpft mit dem Cap, also voll; der Kader wird dadurch nicht schwächer.
     - Steht keiner unter der Grenze, hat Level nach Z2 keinen Platz zu füllen: Es nähme nur die Rollen und füllte gegen
-      Gefährdung auf. Damit bekämen weniger Begleiter Erfahrung als unter Safe win, der volle Größe mit den
-      niedrigsten nimmt. Ist Level gewählt und nicht angeboten, spielt RSR auf diesem Brett Safe win; stehen alle auf
+      Gefährdung auf, ohne dass einer levelt. Ist Level gewählt und nicht angeboten, spielt RSR auf diesem Brett Safe
+      win (seit A1060 sicher, dann Punkte, Z28); stehen alle auf
       Rang 25, Score (seine Vorgabe nach dem Höchstrang, oben).
   - *Score* wird angeboten, wenn ein Begleiter den Cap erreicht. Steht keiner darauf, nur wenn der Score-Kader gemessen
     ungefährdet ist (`TeamEndangered` false). „Ungemessen" oder „gefährdet" ist nicht „absolut sicher". Ist Score
@@ -3735,7 +3761,7 @@ on a pack once a fight, all of them in the final fight (Crucible only)".
   - *Falsifikation:* (1) *Kein Defekt:* Level ohne Begleiter unter dem Cap nahm einen kleinen Kader (Code `LevelTeam`:
     Nachzügler zählten bis Rang 25, gefüllt wurde nur unter dem Cap). (2) *Option falsch – Leveln über dem Cap lohnt
     doch:* Wenig – über dem Cap bekommt ein Begleiter die Hälfte und weniger (A899, „Zusammengeführt"). RSR spielt dann
-    Safe win, das alle mitnimmt, und nennt das nächste Brett, auf dem sie bis zum Cap stehen. (3) *Ausgeliefert, nichts ändert sich:* Wenn kein Rang bekannt ist. Dann zählt niemand als unter dem
+    Safe win (seit A1060 sicher, dann Punkte; Nachzügler gibt es hier keine) und nennt das nächste Brett, auf dem sie bis zum Cap stehen. (3) *Ausgeliefert, nichts ändert sich:* Wenn kein Rang bekannt ist. Dann zählt niemand als unter dem
     Cap, Level fehlt, und Safe win spielt; das Fenster sagt es (A804).
 - *Kader stimmt: Start statt Apply (A821):*
   - *Seine Vorgabe (15.11.2026):* „wenn am anfang des brettes die auswahl der begleiter mit den vorgeschlagenen
