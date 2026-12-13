@@ -1477,10 +1477,61 @@ ist, etwa beim Heiler statt am Tank vor dem nächsten Rudel; nur wo jeder Punkt 
 dann der Rest des Heilers. Ein gezogenes Rudel,
 das auf dem Heiler landet, kostet mehr als ein späterer Stern (Sicherheit vor Schaden). Mit dem Schalter aus gilt die Sperre
 nicht, wie für jede Fläche.
-*Gegenthesen:* (1) „Ein Gegner wandert nach dem Legen in den Kreis.“ Nicht abwendbar: Der Stern explodiert spätestens nach
-20 s von selbst; RSR prüft beim Legen. Preis wie bei jeder Fläche mit Wirkzeit. (2) „Die Sterndetonation zieht.“ Sie
-löst nur früher aus, was ohnehin explodiert; eine Prüfung dort verschöbe die Explosion höchstens bis zum Ablauf.
-(3) Ausgeliefert, und nichts ändert sich: wenn der Wirktext keine Potenz nennt; der Erdstern nennt zwei (205, 310).
+*Gegenthesen:* (1) „Ein Gegner wandert nach dem Legen in den Kreis.“ Hier stand bis A1055 „nicht abwendbar“; das war
+falsch: Die Sterndetonation löst den Stern aus, bevor der Gegner im Kreis ist (Absatz unten). (2) „Die Sterndetonation
+zieht.“ Sie löst nur früher aus, was ohnehin explodiert; steht ein ungezogener Gegner schon im Kreis, zieht sie ihn nur
+früher, darum wartet sie dann. (3) Ausgeliefert, und nichts ändert sich: wenn der Wirktext keine Potenz nennt; der
+Erdstern nennt zwei (205, 310).
+
+*Ein Gegner, der in den liegenden Stern läuft (A1055):* *Anlass:* Daedalus ac7d09c1 (12.12.2026, Werkzeugquelle, eine
+Notiz, kein Beleg am Spiel): In Eureka Hydatos platzten an einem Nachmittag 3 von 65 Sternen nach 20 s von selbst auf
+einem Gegner, den niemand bekämpfte, einmal auf einem Rudel aus drei, das auf den Astrologen ging. Die Prüfung beim Legen
+sieht nicht, was in den 20 s danach herankommt.
+*Grundlagen:* (i) Der Stern ist eine eigene Figur. Im Mitschnitt vom 09.12.2026 (12:28:09,54) erscheint „Irdischer Stern“
+(BNpcName 6565, englisch „Earthly Star“, xivapi v2 gelesen 13.12.2026; BNpcID 0x1C4D) mit dem Astrologen als Besitzer
+0,4 s vor dessen Aktionszeile; die Stellare Explosion um 12:28:30,08 geht von dieser Figur und ihrer Position aus. RSR
+findet den Stern also auch, wenn der Spieler ihn von Hand legt. (ii) Wirkradius 20 y für Erdstern (7439) und
+Sterndetonation (8324), Spielblatt. (iii) Wirktext der Sterndetonation: „While under the effect of Earthly Dominance,
+detonates …“ – sie ist schon in den ersten 10 s erlaubt; RSR verlangt dafür bisher Giant Dominance (`StatusNeed`), das
+überspringt die neue Regel. (iv) Das Spiel gibt keine Bewegung eines Gegners an; RSR misst sie wie bei den
+Schadensflächen (Konzept 04, A350) an der Spur der Positionen über den letzten GCD. Die vorhandene Spur führt nur die
+Gegner der Zielliste, und die lässt je nach Einstellung „Engage“ ungezogene Gegner aus; die Regel braucht eine eigene
+Spur über alle Figuren, die noch nicht kämpfen.
+*Anforderung:* Schützt die Gruppe des Astrologen davor, dass sein eigener Stern ein Rudel zieht, das noch nicht kämpft,
+unter derselben Sperre wie das Legen (`PullsIfHit` als Heilung mit Schaden: „Don't pull new enemies with AoE“, in den
+Tiefen Gewölben deren Option für Heilungen). Ohne sie trifft die Explosion jeden ungezogenen Gegner, der in den 20 s in
+den Kreis läuft, und das Rudel greift den an, der oben auf seiner Feindliste steht, meist den Heiler.
+*Optionen:* (0) Nullvariante. (a) Wie Daedalus: ein fester Saum von 8 y um den Rand löst aus, und gelegt wird nur ohne
+ungezogenen Gegner in 28 y. Eine feste Zahl ohne Quelle; ein Gegner, der 25 y entfernt steht und stehen bleibt, kostet
+den Stern, und das Legen wartet öfter. (b) Annäherung: Ein geschützter Gegner außerhalb des Kreises, der über den
+letzten GCD auf den Rand zugegangen ist, erreicht ihn bei dieser Geschwindigkeit innerhalb eines GCD – dann löst RSR
+aus. Ein GCD ist die längste Wartezeit bis zum nächsten Fenster für eine Fähigkeit. (c) Später legen: verschiebt nur
+die Lage. *Gewählt:* (b). Steht schon ein geschützter Gegner im Kreis, löst RSR nicht aus: Das zöge ihn sofort, und er
+kann wieder hinausgehen, bevor der Stern von selbst platzt.
+*Ort:* Erkennung allgemein in der Gegnerbewegung (`HostileMovement`, eigene Spur der ungezogenen Figuren, geführt nur,
+solange jemand fragt), Auslösung als eigener Schritt vor den Notfallfähigkeiten jedes Jobs
+(`CustomRotation.KeepPlacedAreaOffIdleEnemies`), gefüllt nur beim Astrologen (`AstrologianRotation`), damit jede
+Astrologen-Rotation ihn hat, auch eine fremde. Die Stufen darüber bleiben leer: Kein anderer Job legt eine freundliche
+Fläche, die erst später Schaden macht und sich vorher auslösen lässt.
+*Abwägung im Kampf:* Ein Rudel auf Patrouille kommt auf den Stern zu; einen GCD bevor es den Rand erreicht, platzt der
+Stern mit 540 statt 720 Heilung (oder 205 statt 310 Schaden), nur auf dem, was schon kämpft, und das Rudel zieht
+weiter. Ein Gegner, der steht, kostet nichts. Preis: Ein Gegner, der eine Kurve läuft, löst den Stern aus, obwohl er am
+Rand vorbeigegangen wäre – das kostet die restliche Heilung, nicht die Gruppe. Nicht abgedeckt: ein Gegner, der aus dem
+Stand direkt am Rand losläuft und vor dem nächsten Fenster drin ist, und einer, der im Kreis erscheint. Sicherheit vor
+Schaden: ein gezogenes Rudel auf dem Heiler wiegt mehr als ein Drittel der Sternheilung. Mit der Sperre aus gilt nichts davon.
+*Falsifikation:* (1) Kein Defekt: Der Stern platzt nach 20 s sicher (Wirktext), ungezogene Gegner auf Patrouille gibt es
+in offener Welt, Eureka und Dungeons; dass sie in den Kreis laufen, belegt für RSR nur die Notiz von Daedalus, den
+Mechanismus belegen Wirktext und Figur. Hält nicht. (2) Option falsch: Die Geschwindigkeit über einen GCD unterschätzt
+einen Gegner, der gerade erst losläuft – dann kommt die Auslösung zu spät, nie zu früh; der Fall steht oben als nicht
+abgedeckt. (3) Ausgeliefert, und nichts ändert sich: wenn die Fähigkeit nie drankommt (ein feindlicher Stopp
+`NoCasting`, das halbe Sekunde vor dem GCD freigehaltene Fenster – beide nur kurz), wenn die Sterndetonation an
+`StatusNeed` scheitert (übersprungen) oder wenn die Figur nicht gefunden wird (Besitzer und BNpcName aus dem Mitschnitt).
+*Messmittel:* `DefenseTrace.log` schreibt je Stern einmal „earthly star set off early: …“ mit Abstand und Zeit bis zum
+Rand, und „earthly star went off with an enemy not fighting yet in reach“, wenn ein Stern verschwindet, während ein
+geschützter Gegner drinstand – der Fall, den die Regel nicht abwenden konnte. *Vorhersage* (predictions/2026-12-13.json,
+`earthly-star-no-pull-after-rule`): Hat die Regel in einer Sitzung ausgelöst, folgt keine Zeile, dass ein Stern mit
+einem ungezogenen Gegner im Kreis platzte; eine solche Zeile zeigt einen der nicht abgedeckten Fälle oder einen Fehler
+der Messung.
 
 *„Previously engaged" heißt: schon im Kampf mit dir oder der Gruppe (A976).* Der Text der Einstellung bindet: „Previously
 engaged targets (Non-Tanks)“ und in der Gruppe ebenso „All targets when solo …, or previously engaged“. RSR las ihn als „hat

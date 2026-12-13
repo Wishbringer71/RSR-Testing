@@ -5,5 +5,12 @@
   "kind": "present",
   "situation": "positional move: BossMod walks you to the (rear|flank) for ",
   "match": "positional move: .+ pressed -?[0-9]+[,.][0-9]° inside its side, true north (yes|no) - (hit|miss|unknown)$"
+ },
+ {
+  "id": "earthly-star-no-pull-after-rule",
+  "archive": "A1055",
+  "kind": "absent",
+  "situation": "earthly star set off early: ",
+  "match": "earthly star went off with an enemy not fighting yet in reach"
  }
 ]

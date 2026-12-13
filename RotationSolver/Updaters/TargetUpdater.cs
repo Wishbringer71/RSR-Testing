@@ -281,6 +281,7 @@ internal static partial class TargetUpdater
 		}
 		// Which of them moved since the last update, and which came into combat, for the damage areas (A350, A353).
 		HostileMovement.Update(hostileTargets);
+		HostileMovement.TrackIdle(DataCenter.AllTargets);
 
 		// Which of them run to another enemy, and when each arrives (concept 21, K3, A660).
 		Approach.Update(hostileTargets);

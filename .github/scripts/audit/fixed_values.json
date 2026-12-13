@@ -103,7 +103,7 @@
    "reason": "IPC ordinal contract with BossModReborn: the value arrives as a bare int without a name, so it cannot be derived at runtime; mapping verified against BMR's source in A119"
   },
   {
-   "file": "RotationSolver/Engine/Helpers/ObjectHelper.cs",
+   "file": "RotationSolver/Engine/Helpers/ObjectHelper.Universal.cs",
    "code": "&& holder.GetEffectiveHpPercent() <= Service.Config.HealthForDyingTanks * 100f",
    "values": [
     "100"
@@ -3174,6 +3174,26 @@
    "status": "exception",
    "loop": "A1036",
    "reason": "Row 3794 of the LogMessage sheet, \"Ready check complete...\" (xivapi v2, 09.12.2026) - an identity of the game's message, not a figure; finding the row by its text instead would depend on the wording and still end in this id (A1036)."
+  },
+  {
+   "file": "RotationSolver/Rotations/Healer/Astrologian/AstrologianRotation.Universal.cs",
+   "code": "private const uint EarthlyStarName = 6565;",
+   "values": [
+    "6565"
+   ],
+   "status": "exception",
+   "loop": "A1055",
+   "reason": "Row 6565 of the BNpcName sheet, \"Earthly Star\" (xivapi v2, 13.12.2026), the figure a placed star stands as (ACT log of 09.12.2026: BNpcNameID 0x19A5, owner the Astrologian) - an identity of the game's figure, not a figure of play; no sheet links the action to it, and finding it by its name would depend on the client language and still end in this id (A1055)."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/ObjectHelper.Universal.cs",
+   "code": "return holder.OwnerId is not 0 and not 0xE0000000",
+   "values": [
+    "0xE0000000"
+   ],
+   "status": "exception",
+   "loop": "A1055",
+   "reason": "The game's id for no object (as in DeepDungeonPomanders, A625, and DataCenter.AreaDamage, A982): a figure whose owner field carries it belongs to no one; a sentinel, not a quantity of the game."
   }
  ]
 }

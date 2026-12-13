@@ -1,3 +1,5 @@
+using ECommons.DalamudServices;
+
 namespace RotationSolver.Engine.Helpers;
 
 /// <summary>
@@ -42,6 +44,8 @@ internal static class HostileMovement
 	private static readonly object _gradeGate = new();
 	private static LaidArea? _laid;
 	private static float _tankReach;
+	private static readonly Dictionary<ulong, List<(DateTime At, Vector3 Pos)>> _idleTracks = [];
+	private static DateTime _idleAskedUntil;
 
 	private static TimeSpan Window => TimeSpan.FromSeconds(DataCenter.DefaultGCDTotal);
 
@@ -79,23 +83,7 @@ internal static class HostileMovement
 				_tracks[id] = track;
 			}
 
-			var at = enemy.Position;
-			if (track!.Count == 0 || track[^1].Pos != at)
-			{
-				track.Add((now, at));
-			}
-
-			// The last position held before the window began stays: it is where the enemy stood at its start.
-			var keepFrom = 0;
-			while (keepFrom + 1 < track.Count && track[keepFrom + 1].At <= start)
-			{
-				keepFrom++;
-			}
-
-			if (keepFrom > 0)
-			{
-				track.RemoveRange(0, keepFrom);
-			}
+			Keep(track!, now, start, enemy.Position);
 
 			if (enemy.IsDummy())
 			{
@@ -144,10 +132,115 @@ internal static class HostileMovement
 		Grade(hostiles, now);
 	}
 
+	/// <summary>
+	/// Takes the positions of every figure not fighting yet (<see cref="DataCenter.NotFightingYet"/>) in
+	/// <paramref name="figures"/> - all targetable ones, since an engage setting leaves such enemies out of the hostile list
+	/// while an area hits them all the same. Kept only while <see cref="IdleArrival"/> has been asked within the last GCD,
+	/// so no job pays for it that has nothing placed (concept 03, A1055).
+	/// </summary>
+	internal static void TrackIdle(List<IBattleChara> figures)
+	{
+		var now = DateTime.Now;
+		if (now > _idleAskedUntil)
+		{
+			_idleTracks.Clear();
+			return;
+		}
+
+		var start = now - Window;
+		_present.Clear();
+		foreach (var figure in figures)
+		{
+			if (figure == null || figure.IsDead || !DataCenter.NotFightingYet(figure) || !figure.IsEnemy())
+			{
+				continue;
+			}
+
+			var id = figure.GameObjectId;
+			_ = _present.Add(id);
+			if (!_idleTracks.TryGetValue(id, out var track))
+			{
+				track = [];
+				_idleTracks[id] = track;
+			}
+
+			Keep(track, now, start, figure.Position);
+		}
+
+		_gone.Clear();
+		foreach (var id in _idleTracks.Keys)
+		{
+			if (!_present.Contains(id))
+			{
+				_gone.Add(id);
+			}
+		}
+
+		foreach (var id in _gone)
+		{
+			_ = _idleTracks.Remove(id);
+		}
+	}
+
+	/// <summary>
+	/// Seconds until the first enemy not fighting yet that hitting would pull (<see cref="DataCenter.PullsIfHit"/>, as an
+	/// action that also heals with <paramref name="healsToo"/>) reaches the edge of the area of <paramref name="radius"/>
+	/// around <paramref name="centre"/>, at the rate it has closed in on it over the last GCD; <see cref="float.MaxValue"/>
+	/// when none outside is closing in. <paramref name="inside"/>: one such enemy is inside the area now, its hitbox within
+	/// the radius as the game's area check has it. <paramref name="gap"/>: how far the first one still is from the edge.
+	/// Keeps the figures' track for one more GCD (concept 03, "Flächen, die Gegner treffen, und Gegner, die noch nicht kämpfen", A1055).
+	/// </summary>
+	internal static float IdleArrival(Vector3 centre, float radius, bool healsToo, out bool inside, out float gap)
+	{
+		var now = DateTime.Now;
+		var window = Window;
+		_idleAskedUntil = now + window;
+		inside = false;
+		gap = float.MaxValue;
+		var first = float.MaxValue;
+		foreach (var (id, track) in _idleTracks)
+		{
+			if (track.Count == 0 || Svc.Objects.SearchById(id) is not IBattleChara enemy || enemy.IsDead
+				|| !DataCenter.PullsIfHit(enemy, healsToo))
+			{
+				continue;
+			}
+
+			var hitbox = enemy.HitboxRadius;
+			var gapNow = Vector3.Distance(centre, enemy.Position) - hitbox - radius;
+			if (gapNow <= 0f)
+			{
+				inside = true;
+				continue;
+			}
+
+			// The position held at the start of the GCD was held until its next point: from then on, not from when the
+			// enemy first stood there, or a long stop would dilute the rate of the walk after it.
+			var (at, pos) = track[0];
+			var since = at > now - window ? at : now - window;
+			var span = (float)(now - since).TotalSeconds;
+			var closed = Vector3.Distance(centre, pos) - hitbox - radius - gapNow;
+			if (span <= 0f || closed <= 0f)
+			{
+				continue;
+			}
+
+			var seconds = gapNow / (closed / span);
+			if (seconds < first)
+			{
+				first = seconds;
+				gap = gapNow;
+			}
+		}
+
+		return first;
+	}
+
 	/// <summary>Forgets every enemy, when there are none; an area still being graded is written as it stands.</summary>
 	internal static void Clear()
 	{
 		_tracks.Clear();
+		_idleTracks.Clear();
 		_outOfCombat.Clear();
 		_cameIntoCombat.Clear();
 		lock (_gradeGate)
@@ -316,6 +409,27 @@ internal static class HostileMovement
 		DefenseTrace.Line($"damage area {laid.Name} ({laid.Duration:F0} s, on {laid.LaidOn.Count}): enemies in it "
 			+ $"{laid.Held:F1} s, the ones it was laid on alive outside it {laid.Left:F1} s"
 			+ (Service.Config.DamageAreasWhereEnemiesStay ? string.Empty : " (rule off)"));
+	}
+
+	// A new point whenever the position changes; the last position held before the window began stays: it is where the
+	// enemy stood at its start.
+	private static void Keep(List<(DateTime At, Vector3 Pos)> track, DateTime now, DateTime start, Vector3 at)
+	{
+		if (track.Count == 0 || track[^1].Pos != at)
+		{
+			track.Add((now, at));
+		}
+
+		var keepFrom = 0;
+		while (keepFrom + 1 < track.Count && track[keepFrom + 1].At <= start)
+		{
+			keepFrom++;
+		}
+
+		if (keepFrom > 0)
+		{
+			track.RemoveRange(0, keepFrom);
+		}
 	}
 
 	private static bool NearTank(Vector3 pos, float hitbox)

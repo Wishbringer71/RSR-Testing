@@ -6,6 +6,18 @@ namespace RotationSolver.Rotations;
 public partial class CustomRotation
 {
 	/// <summary>
+	/// An ability that keeps an area the player has placed - one that bursts on every enemy in reach later - from reaching
+	/// an enemy not fighting yet, ahead of the emergency abilities: a pack pulled onto the party costs more than any of
+	/// them gains (concept 03, "Flächen, die Gegner treffen, und Gegner, die noch nicht kämpfen", A1055). Only the Astrologian places such an
+	/// area; for every other job there is none.
+	/// </summary>
+	private protected virtual bool KeepPlacedAreaOffIdleEnemies(out IAction? act)
+	{
+		act = null;
+		return false;
+	}
+
+	/// <summary>
 	/// The automatic area heal abilities, the duty's before the job's, with the heal target order and the need filter.
 	/// The caller has set the heal path's target override.
 	/// </summary>
