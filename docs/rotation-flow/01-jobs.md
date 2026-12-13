@@ -109,8 +109,8 @@ Hook-Profil
 GeneralGCD
   ├ 0  Kurzschluss    Swift + Raise → base
   ├ 1  Reaktiv        DoEukrasianPrognosis II / Prognosis / Diagnosis
-  ├ 2  Ressource      Phlegma (Ladungs-Overcap)
-  ├ 3  Zustand        Party-/Tank-Scan
+  ├ 2  Zustand        Party-/Tank-Scan (Pneuma)
+  ├ 3  Ressource      Phlegma (Ladungs-Overcap, in Bewegung auch die letzte), nicht unter Eukrasia
   ├ 4  Bewegung       Toxikon bei IsMoving; Eukrasian Dosis vor ihrer Zeit als Eukrasia-Ziel, wenn kein Zauber startbar ist (A603)
   ├ 5  AoE            Eukrasian Dyskrasia → Dyskrasia
   ├ 6  DoT            Eukrasian Dosis III → II → Dosis  (Level-Kette)
@@ -125,6 +125,20 @@ kennt — die acht Stufen sind größtenteils diesem Modell geschuldet. Der frü
 Erneuerungsgrund; Schaden verbraucht sie, und der Zweig legte sie im Pull alle paar Sekunden neu auf. Die
 Barriere im Pull läuft über die gemeinsame Heilerregel `TryPullUpkeepOnTank` als Eukrasia-Ziel in Stufe 1
 (`PullBarrierDue`, Option `UsePreEukrasianDiagnosis`, ab Werk an; Konzept 15, V1).
+**Phlegma vor dem Flächenschaden, nach Pneuma, nicht unter Eukrasia (Upstream 6840fe963, A1054).** Upstream hat Phlegma
+hinter Eukrasian Dosis und Dyskrasia geschoben, damit der erste GCD nach dem Countdown die Eukrasian Dosis ist, auf die
+der Countdown Eukrasia setzt. Im Rudel hätte das Phlegma ganz verdrängt: Dyskrasia II geht, sobald genug Gegner in 5 y
+stehen, und Phlegma kam nie an die Reihe, seine Ladungen liefen über. Phlegma III trifft mit 690 Potenz das Ziel und mit
+345 jeden Nachbarn, Dyskrasia II mit 170 jeden Gegner (Wirktexte, xivapi `ActionTransient` 24313 und 24315,
+13.12.2026); bei drei Gegnern sind das 1380 gegen 510 je GCD, verloren alle 40 s eine Ladung. Phlegma steht deshalb
+wieder vor Toxikon und Dyskrasia und wartet nur, solange Eukrasia schon aktiv ist: Dann geht zuerst die eukrasische
+Aktion, für die Eukrasia gesetzt war, und kein Eukrasia verfällt. Die Pneuma-Abfrage der Gruppe und des Tanks steht
+vor Phlegma, wie Upstream sie gestellt hat: Heilung vor Schaden. Ausgeschlossen: Upstreams Reihenfolge unverändert
+(kostet im Rudel jede Ladung), die alte Reihenfolge (Phlegma vor der eukrasischen Aktion legt den DoT des Countdowns
+einen GCD später und zog Phlegma vor Pneuma). Mit Countdown wartet auch die Barriere des Pulls (`PullBarrierDue`)
+diesen einen GCD, weil Upstreams Countdown das Eukrasia-Ziel bis zur Eukrasian Dosis festhält; sie gilt einem Rudel am
+Tank, und ein Countdown geht meist einem Boss voraus.
+
 Unter Eukrasia geht keiner der Grundzauber, die Eukrasia umwandelt (Dosis I–III, Diagnosis, Prognosis, Dyskrasia I–II;
 `ActionCheck`, Upstream 7.5.8.11, 38afb1730, ausgewertet A971): Das Spiel macht aus dem gedrückten Grundzauber die
 eukrasische Fassung, ein Dosis III unter einem Eukrasia, das für eine Barriere gesetzt war, legte also Eukrasian Dosis
