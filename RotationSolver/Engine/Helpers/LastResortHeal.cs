@@ -42,7 +42,7 @@ internal static class LastResortHeal
 			var member = party[i];
 			if (member != null && !member.IsDead && member.HasStatus(false, StatusID.Transcendent))
 			{
-				_raiseWindowEnds[member.GameObjectId] = now.AddSeconds(member.StatusTime(false, StatusID.Transcendent));
+				_raiseWindowEnds[member.GameObjectId] = now.AddSeconds(StatusHelper.TimedStatusLeft(member, (uint)StatusID.Transcendent));
 			}
 		}
 

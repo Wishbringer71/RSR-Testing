@@ -99,7 +99,13 @@ kein Heil-GCD mehr erreicht, Gesundheit fehlt.
   einer frühen Aktion bis zu seinem ursprünglichen Ende –, zählt nur Schaden, der nach dem Fenster landet. Was davor
   landet, deckt der Schutz; greift das Mitglied vorher an, ist der Verlust selbst verschuldet, und es bekommt die normalen
   Heilungen. Marker zählen dann erst, wenn das Fenster endet, bevor ein Heil-GCD landet; der fallende Verlauf zählt im
-  Fenster nicht.
+  Fenster nicht. Das Fenster liest die rohe Restzeit des Status (`StatusHelper.TimedStatusLeft`), nicht `StatusTime`:
+  Der Client zählt Status 418 auf 0 herunter, bevor die Meldung des Servers über sein Ende eintrifft – in seinen
+  Mitschnitten vom 10. bis 13.12.2026 lag die Spur 0,66 bis 0,95 s vor dem Mitschnitt –, und `StatusTime` liest eine
+  Restzeit von 0 als dauerhaften Status (`float.MaxValue`). Die Addition auf die Uhr warf dort in jedem Frame bis zum
+  Ende des Status und brach den Zielupdater hinter dem letzten Ausweg ab: Fortgetragene HoTs, Tankbuster-Zauber,
+  Provozieren- und Unterbrechungsziel blieben bis zu einer Sekunde nach jeder Wiederbelebung auf dem Stand davor
+  (A1058). Eine Restzeit von 0 heißt hier: Das Fenster endet jetzt.
 - *Nicht das Mittel erster Wahl:* Der Weißmagier nimmt Tetragrammaton, wenn es jetzt auf dasselbe Ziel gehen kann und
   seine gemessene Heilmenge (`GetObservedHealPerCast`, kleinster Wert im Gebiet) mehr als das Fehlende deckt – genau das
   Fehlende brächte das Mitglied nur auf die Linie, also in die kritische Klasse –, und zwar sofort, vor Asylum und Divine
@@ -960,6 +966,17 @@ an jedem Fall. Bleibt sie nicht stehen, drückt RSR den GCD im nächsten Bild ne
 der Preis ist dann eine Anfrage, kein verlorener GCD. Scheitert der Druck, geschieht, was bisher geschah – die Regel
 kann nichts verschlechtern, deshalb keine Abschaltung nach einem Fehlschlag (`code.md`, „Entscheidung zur Laufzeit“:
 was nur Zeit kostet, darf bleiben).
+
+*Erst mit einer Ladung* (sein Upload vom 13.12.2026, A1058). `CanUse` lässt eine Fähigkeit zu, deren Ladung erst
+innerhalb des restlichen GCD zurückkommt – gedacht für den Weg über die Warteschlange, die sie bis dahin hält.
+`UseActionLocation` führt sofort aus und hält nichts: Der Server wies 2 von 13 so gedrückten Notfallheilungen mit
+„Not yet ready.“ ab (LogMessage 582; Refugium 11:36:24, Tetragrammaton 12:02:51 in San d'Oria: zwei Ladungen um 12:01:05
+und 12:01:59 genommen, die nächste kam um 12:02:53, gedrückt 0,5 bis 1 s davor). Die Heilung kam erst eine Antwort des
+Servers und einen neuen Druck später. `UseAheadOfQueue` drückt deshalb nur, wenn die Fähigkeit jetzt eine Ladung hat
+(`Cooldown.HasOneCharge`); sonst drückt es in diesem Bild nichts und fragt im nächsten wieder, sodass die Heilung mit
+der Ladung geht und der eingereihte GCD unberührt bleibt. Universell: jede Notfallfähigkeit jedes Jobs. Preis: keiner,
+denn der Druck vor der Ladung brachte nur die Abweisung. Die Zeile schreibt dann einmal „… waits for its charge, back
+in <s>“.
 
 *Gegenthesen.* *Kein Defekt:* Das Mitglied wäre auch mit Benediktion gestorben – widerlegt: 180.133 LP gegen 102.055
 Schaden, und Benediktion wäre vor 10,076 wirksam gewesen (spätestens 10,08 bei 0,3 s Latenz; im ungünstigsten Fall

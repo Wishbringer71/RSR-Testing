@@ -23,6 +23,25 @@ public static partial class StatusHelper
 		return false;
 	}
 
+	/// <summary>
+	/// Seconds left on a timed status as the client counts them, any source; 0 when it is not there or has counted out.
+	/// <see cref="StatusTime"/> reads a remaining time of 0 as a lasting status (float.MaxValue), but a timed one shows 0
+	/// in the client up to a second before the server's word that it ended arrives (A1058: Transcendent, 0.66 to 0.95 s,
+	/// 10.-13.12.2026) - added to a clock there, that threw at the end of every raise window.
+	/// </summary>
+	internal static float TimedStatusLeft(IBattleChara battleChara, uint statusId)
+	{
+		foreach (ref readonly var status in battleChara.GetStatuses())
+		{
+			if (status.StatusId == statusId && status.RemainingTime > 0f)
+			{
+				return status.RemainingTime;
+			}
+		}
+
+		return 0f;
+	}
+
 	/// <summary>The name of a status in the client's language, empty without a row (A864: the sheet's row read safely, as every
 	/// other status reader does).</summary>
 	internal static string StatusNameOf(uint statusId)
