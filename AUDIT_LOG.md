@@ -31390,11 +31390,13 @@ verhindert den zweiten.
   ihn vorn trug keine kleinere Größe. *Ursache 2:* Score verkleinerte auf jede tragende Zahl, auch ohne Punkte.
   *Ursache 3 (Beobachtbarkeit):* Der Grund der Größe stand nur im Fenster, nicht in der Spur.
 - *Behoben* (Konzept 21, „Score auf dem Weg zu Legendary, Safe win mit Nachzüglern“): `FewestStrong` sucht die kleinste
-  tragende Zahl in LP-Reihenfolge (`FightStrength`, A807), verkleinert nur auf eine Größe mit Punkten für In Unterzahl
-  und nimmt darin die größte tragende; ohne Punkte die volle Größe, nach Kampfrang und Schwäche wie zuvor, mit Tausch
-  gegen gemessene Gefahr (`Strengthen`); ist die volle Größe gemessen gefährdet und die kleinste tragende nicht, diese.
-  Die Zeile „crucible team: size - …“ nennt Größe, tragende Zahl, Tausche und die gewogenen Verluste, einmal je Fenster
-  und bei jeder Änderung.
+  tragende Zahl in der Reihenfolge Rollen, je Schwäche der stärkste Treffer, dann LP auf dem Kampfrang (`FightStrength`,
+  A807, in Punkten Vitalität), verkleinert nur auf eine Größe mit Punkten für In Unterzahl und nimmt darin die größte
+  tragende, die volle Zahl eingeschlossen; ohne Punkte die volle Größe nach Kampfrang und Schwäche wie zuvor, mit Tausch
+  gegen gemessene Gefahr (`Strengthen`); ist dieser gespielte Kader danach noch gemessen gefährdet, die größte tragende
+  kleinere. Die Zeile „crucible team: size - …“ nennt Größe, tragende Zahl, Tausche und die gewogenen Verluste, unter
+  Score, Safe win und beim Team einer Gattung, einmal je Fenster und bei jeder Änderung; jeder Durchgang setzt die
+  Begründung zurück. Safe win sagt, wenn ein Rollenplatz den Kader gefährdet lässt.
 - *Modell Brett 3* (gelernte Werte 13.12., Rang 15; Skripte im Notizordner): Hüllkurve 17.964 LP über 16 Einsätze;
   erst 8 tragen mit einem in Reserve, also keine Punktstufe, Score bleibt bei 14. Mit den sauberen Werten der laufenden
   Version (11.218 LP, 13 Einsätze) trügen 5 (2.500 Punkte). Legendary auf Brett 3 ist mit diesen Messungen ohne fallende
@@ -31406,14 +31408,30 @@ verhindert den zweiten.
   LP-Reihenfolge auch bei voller Größe (verdrängt die Schwächenabdeckung ohne Sicherheitsgewinn; im Code-Review gefunden).
 - *Code-Review (high):* 4 Befunde, alle behoben – LP-Reihenfolge bei voller Größe, volle Größe trotz gemessener Gefahr,
   Verluste der Zeile über andere Begleiter als die Gefahrenprüfung, Zeilenzweig bei kleinem Kader.
+- *Unabhängige Prüfung* (eine Runde, `review_once.py`; am Stand vor dem Umbau unten): *hoch:* In reiner LP-Reihenfolge
+  rückt ein Begleiter, der als einziger eine Schwäche trifft, nach hinten; der Kern (A698) reicht bis zu ihm, und Score
+  prüft nie eine Punktstufe – am Code bestätigt (`core` zählt bis zur letzten neuen Abdeckung). Befund am Vorgehen:
+  Die Ordnung war nur gegen die Tragfähigkeit gedacht, nicht gegen den Kern. Zurück zur Anforderung: Der Kern trägt die
+  Abdeckung (Rollen, je Schwäche ein Treffer, A698), die LP entscheiden innerhalb und danach; umgebaut wie oben.
+  *mittel, eingearbeitet:* geprüft wurde ein anderer voller Kader als der gespielte (jetzt der gespielte); die
+  Legendary-Aussage war zu weit (jetzt „über die Kaderwahl allein“, die übrigen Boni und der Grad offen, Konzept 21);
+  tragende Annahme „kleiner Kader verliert nicht mehr“ ohne Beleg (jetzt mit Abweichungen und Selbstkorrektur: ein
+  Sturz lernt den Einsatz mit allen LP, `RecordFamiliarLoss`, und vergrößert den nächsten Kader; Preis ein Begleiter je
+  Brett und Rangstufe). *niedrig, eingearbeitet:* größte tragende statt kleinster bei Gefahr; volle Zahl in der Stufe;
+  Gleichstand nach Schätzrauschen (jetzt Vitalität); Angebot von Score prüft den gespielten Kader (Verhaltensänderung,
+  sicherere Seite, im Konzept); Begründung beim Team einer Gattung und nach Level, Rücksetzen bei fehlender Größe; Text
+  der Zeile Z26. *Ohne Defekt:* Safe win (Z27) im Normalfall, LP/VIT 0, unbekannter Rang, kleiner Bestand. Der Umbau
+  nach der Prüfung ist von keiner Prüfrunde gesehen (keine zweite Runde für dieselben Anforderungen).
 - *Nebenbefund am Prüfmittel:* `check_source_updates.py --record` meldete einen kurzen Hash als „not listed“; die
-  Meldung nennt jetzt den Grund. Quellen ausgewertet: dajoey/lalalazy f3654053a (PvPSolver übernimmt Upstreams
+  Meldung nennt jetzt den Grund. Mit dem neuen Stand von BossModReborn ist `GazeActions.g.cs` neu erzeugt (nur die
+  Kopfzeile mit dem Commit ändert sich; 98 Blicke, 3 umgekehrt, 50 unsicher, wie zuvor). Quellen ausgewertet: dajoey/lalalazy f3654053a (PvPSolver übernimmt Upstreams
   Rückfall für unbekannte Aufzählungstexte; im Fork seit A1054 enthalten, nichts Neues), BossmodReborn 7a157cc18 (DSR
   P6, Zuweisungen; kein Vertrag mit RSR berührt).
 - *Prüfgrad:* statisch, Modell, Compile (0 Warnungen, 0 Fehler), `run_ci_checks.py` (72 Schritte grün). Laufzeit
   unbelegt. *Tragende Annahme:* Ein kleinerer Kader verliert nicht mehr LP als der volle; unbelegt, jeder gemessene
   Lauf trug 14.
-- *Vorhersage:* `predictions/2026-12-13.json`, „crucible-team-size-line-form“ (jede Score-Zeile in dieser Form).
+- *Vorhersage:* `predictions/2026-12-13.json`, „crucible-team-size-line-form“ (jede Score-Zeile in dieser Form, auch
+  nach einer Level-Begründung) und „crucible-team-safe-win-line-form“.
   Wirkt: Die Zeile nennt auf Brett 3 „the full team of 14 - 8 would carry …“ oder eine kleinere Größe mit Punkten,
   sobald die Revision die übernommenen Werte senkt; wirkt nicht: keine Zeile oder ein verkleinerter Kader ohne Punkte.
 

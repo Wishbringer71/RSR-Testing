@@ -3484,7 +3484,7 @@ on a pack once a fight, all of them in the final fight (Crucible only)".
   | Z23 | „wofür waren die immunitätstränke am ende gedacht?“ (Frage, 05.12.) | K8 setzt ein Serum gegen jeden Zustand des laufenden Kampfes, gegen den der Laden es kauft; Laden, Tausch und Verkauf lesen die Kämpfe auf dem Weg | `AgainstAilments`, `BoardLoad` | Spur „crucible item: … against … in this fight“ |
   | Z24 | „ich habe den opferring verkauft, weil du es anscheinend nicht konntest“ (Hinweis, 05.12.) | „Buy“ hält vor einem Tausch an, solange kein Platz frei ist; jede Empfehlung mit Grund | `BuyNext`, `_shopSwap` | Spur „… waits for the sale of … - stopped“ |
   | Z25 | „ebenso jeden kampf … analysieren …, dabei auch die adds des gegners beachten“ (05.12.) | ein Schadensgegenstand geht sofort, wenn die Gegner in seiner Reichweite deinen Begleiter schneller töten, als sie fallen, und der Wurf so viele tötet, dass er die übrigen überlebt | `DamageItem` | Spur „crucible item: … saves …“ |
-  | Z26 | „ziel ist es, legendär und besser zu erreichen. score soll darauf hinarbeiten“ (Vorgabe, 13.12.) | unter Score der Kader mit den meisten Punkten, den die gemessenen Verluste tragen: die Stärksten nach LP auf dem Kampfrang (A807), verkleinert nur auf eine Größe, die Punkte bringt, und dort die größte | `FewestStrong`, `ChooseTeam` | Spur „crucible team: size - Score: …“ |
+  | Z26 | „ziel ist es, legendär und besser zu erreichen. score soll darauf hinarbeiten“ (Vorgabe, 13.12.) | unter Score der Kader mit den meisten Punkten, den die gemessenen Verluste tragen: verkleinert nur auf eine Größe, die Punkte bringt, und dort die größte – Rollen, dann je Schwäche der stärkste, der sie trifft, dann die Stärksten nach LP auf dem Kampfrang (A807); in voller Größe nach Kampfrang und Schwäche, gegen gemessene Gefahr der Tausch nach LP | `FewestStrong`, `ChooseTeam` | Spur „crucible team: size - Score: …“ |
   | Z27 | „safewin soll im gegenzug zu leveling nur dann zu levelnde begleiter hinzufügen, wenn es dennoch safe ist“ (Präzisierung von Z5, 13.12.) | Safe win nimmt einen Begleiter, der levelt, nur, solange der Kader nicht gefährdet ist; gemessen gefährdet oder ungemessen tritt an seine Stelle ein stärkerer | `RecommendCrucibleTeam` (Safe win), `Strengthen` | Spur „crucible team: size - Safe win: …“ |
   *Grundlagen (belegt):* Der Levelcap ist der Synchronrang des Bretts (`XBMContent`, Spalte 36: 5, 10, 15, 20, 25); wer
   darüber steht, kämpft mit ihm, wer darunter steht, mit dem eigenen. Jeder Begleiter im Kader bekommt Erfahrung, mit
@@ -3536,22 +3536,41 @@ on a pack once a fight, all of them in the final fight (Crucible only)".
   |---|---|---|---|
   | Level | unter dem Cap zuerst, dann der niedrigste Rang; bei gleichem Rang wer eine Schwäche neu abdeckt, dann der Schwächenwert, dann wer im letzten Lauf fehlte | jeder Platz unter dem Cap; fehlen welche, die niedrigsten am oder über dem Cap, bis nicht gefährdet; ist auch ein voller Kader unter dem Cap gefährdet, tritt an die Stelle des schwächsten Platzes der rangniedrigste außerhalb, der mehr LP hat (eine Rolle nur gegen dieselbe) – zuerst unter dem Cap, dann am oder über ihm –, bis nicht gefährdet | als gefährdet beim Auffüllen (volle Größe); kein Tausch eines Kaders unter dem Cap (Z2) |
   | Safe win | der niedrigste Rang insgesamt, dann wie Level | volle Größe; solange gefährdet, tritt an die Stelle des schwächsten Platzes der rangniedrigste außerhalb, der mehr LP hat (eine Rolle nur gegen dieselbe) | als gefährdet: getauscht, bis keiner stärker kämpft |
-  | Score | zum Verkleinern der stärkste nach den LP auf dem Rang, mit dem er kämpft (A807, „Stärker“; ohne gezeigtes Verhältnis LP/VIT der Kampfrang), einer unter dem empfohlenen Rang zählt 0; in voller Größe der höchste Kampfrang, gegen gemessene Gefahr der Tausch nach LP wie bei Safe win (A1059); bei gleichem wer eine Schwäche neu abdeckt, dann der Schwächenwert, dann wer im letzten Lauf fehlte (Z9: reihum auch nach dem Höchstrang) | ab der kleinsten Zahl ab dem Kern (Rollen und jede Schwäche, höchstens die Größe des Bretts), die nicht gefährdet ist, die Größe mit den meisten Punkten für In Unterzahl und darin die größte; bringt keine kleinere Punkte, die volle Größe, außer sie ist gemessen gefährdet und die kleinste tragende nicht (A1059); dann ein Team einer Gattung, wo es mehr Punkte bringt, dieselben Schwächen und Rollen hält (Rollen nur mit Begleitern, die kämpfen) und selbst nicht gefährdet ist – kleiner als die Größe des Bretts nur, wenn gemessen ungefährdet | volle Größe; ein Team einer Gattung nur in voller Größe |
+  | Score | zum Verkleinern nach Rollen, dann je Schwäche der stärkste, der sie neu trifft, dann der stärkste nach den LP auf dem Rang, mit dem er kämpft (A807, „Stärker“; ohne gezeigtes Verhältnis LP/VIT der Kampfrang), einer unter dem empfohlenen Rang zählt 0; in voller Größe der höchste Kampfrang, gegen gemessene Gefahr der Tausch nach LP wie bei Safe win (A1059); bei gleichem wer eine Schwäche neu abdeckt, dann der Schwächenwert, dann wer im letzten Lauf fehlte (Z9: reihum auch nach dem Höchstrang) | ab der kleinsten Zahl ab dem Kern (Rollen und jede Schwäche, höchstens die Größe des Bretts), die nicht gefährdet ist, die Größe mit den meisten Punkten für In Unterzahl und darin die größte; bringt keine kleinere Punkte, die volle Größe, außer sie ist nach dem Tausch gemessen gefährdet und eine kleinere trägt: dann die größte tragende kleinere (A1059); dann ein Team einer Gattung, wo es mehr Punkte bringt, dieselben Schwächen und Rollen hält (Rollen nur mit Begleitern, die kämpfen) und selbst nicht gefährdet ist – kleiner als die Größe des Bretts nur, wenn gemessen ungefährdet | volle Größe; ein Team einer Gattung nur in voller Größe |
   Ohne Begleiter unter Rang 25 wählt Level wie Score (seine Vorgabe: danach „weniger, so dass punktezahl erhöht werden
   kann").
   *Score auf dem Weg zu Legendary, Safe win mit Nachzüglern (sein Auftrag vom 13.12.2026, Z26 und Z27, A1059):*
-  - *Geltender Stand:* Für das Verkleinern ordnet Score nach den LP auf dem Kampfrang. Verkleinert wird der Kader nur auf eine Größe, die
-    Punkte für In Unterzahl bringt (6–7 1.250, 4–5 2.500, 1–3 4.250, `XBMContent.BonusPoints`), und innerhalb dieser
-    Stufe auf die größte, die die gemessenen Verluste trägt. Bringt keine tragende Größe Punkte, bleibt die volle Größe –
-    außer der volle Kader ist gemessen gefährdet und die kleinste tragende Zahl nicht: Dann spielt Score diese. Der volle
-    Kader liest seine Verluste auf seiner eigenen Rangstufe, und die Schwächeren, die er dazunimmt, senken sie auf Läufe
-    mit schwereren Verlusten; gemessen sicherer ist dann der kleinere (Spielweise: Sicherheit vor Punkten). Bleibt die
-    volle Größe, wählt Score sie wie zuvor nach Kampfrang und Schwäche, und nur solange dieser Kader gemessen gefährdet
-    ist, tritt an den Platz mit den wenigsten LP der erste Stärkere von außen (`Strengthen`, wie bei Safe win). Sein
-    Kader umfasst mehr als 14 Begleiter (Score und Safe win wählten am 13.12. verschiedene 14): Eine reine
-    LP-Reihenfolge hätte bei voller Größe Begleiter ohne Schwäche des Bretts aufgenommen, ohne dass die Sicherheit es
-    verlangt. Safe win bleibt, wie es ist (unten). Jede Kaderwahl schreibt ihre Begründung als Zeile „crucible team: size - …“ in
-    die Spur.
+  - *Geltender Stand:*
+    - *Verkleinern:* Score verkleinert den Kader nur auf eine Größe, die Punkte für In Unterzahl bringt (6–7 1.250,
+      4–5 2.500, 1–3 4.250, `XBMContent.BonusPoints`), und nimmt in dieser Stufe die größte, die die gemessenen Verluste
+      mit einem in Reserve trägt; die volle Zahl zählt mit, wo sie in derselben Stufe liegt (Team einer Gattung mit
+      höchstens 7). Gesucht wird in dieser Reihenfolge: die Rollen (Heiler, Unterbrecher, B5), dann je Schwäche des
+      Bretts der Begleiter mit den meisten LP auf dem Kampfrang, der sie neu trifft, dann die übrigen nach LP (A807).
+      Grund der Reihenfolge: Der Kern (Rollen und jede Schwäche, A698) ist die kleinste Zahl, die Score prüft. Ordnet man
+      nur nach LP, rückt ein Begleiter, der als einziger eine Schwäche trifft, nach hinten, der Kern reicht bis zu ihm,
+      und keine Punktstufe wird je geprüft (Befund der unabhängigen Prüfung, A1059). Je Schwäche der stärkste hält den
+      Kern so klein wie die Schwächen und so stark wie möglich.
+    - *Volle Größe:* Bringt keine tragende Größe Punkte, wählt Score die volle Größe wie zuvor nach Kampfrang und
+      Schwäche (mehr Treffer auf Schwächen, kürzere Kämpfe), und nur solange dieser Kader gemessen gefährdet ist, tritt an
+      den Platz mit den wenigsten LP der erste Stärkere von außen (`Strengthen`, wie bei Safe win). Sein Kader umfasst
+      mehr als 14 Begleiter (Score und Safe win wählten am 13.12. verschiedene 14); eine reine LP-Reihenfolge hätte bei
+      voller Größe Begleiter ohne Schwäche des Bretts aufgenommen, ohne dass die Sicherheit es verlangt.
+    - *Sicherheit vor Punkten:* Ist dieser volle Kader nach dem Tausch noch gemessen gefährdet und trägt eine kleinere
+      Zahl, spielt Score die größte tragende kleinere. Der volle Kader liest seine Verluste auf seiner eigenen Rangstufe,
+      und die Schwächeren, die er dazunimmt, senken sie auf Läufe mit schwereren Verlusten; gemessen sicherer ist dann
+      der kleinere, und die größte tragende behält die meiste Reserve. Geprüft wird der Kader, der gespielt wird, nicht
+      eine andere Reihenfolge derselben Größe.
+    - *Stärke beim Ordnen und Tauschen:* die LP auf dem Kampfrang, gerechnet in Punkten Vitalität (LP geteilt durch das
+      gezeigte Verhältnis LP/VIT, gerundet). Begleiter im Kader zeigen ihre LP genau, die übrigen sind daraus geschätzt
+      und liegen bis zu zwei LP darunter (A807). In LP gerechnet gewann bei gleicher Vitalität stets der, der schon im
+      Kader steht, gegen das Reihum (Z9) und die Schwäche; in Vitalität sind beide gleich. Die Tragfähigkeit selbst rechnet
+      weiter in LP.
+    - *Angebot:* Score gilt als angeboten, wenn ein Begleiter den Cap erreicht hat oder der Kader, den Score spielen
+      würde, gemessen nicht gefährdet ist. Vor A1059 prüfte das Angebot den kleinsten tragenden Kader, auch wo Score ihn
+      nicht spielte.
+    - Safe win bleibt, wie es ist (unten). Jede Kaderwahl schreibt ihre Begründung als Zeile „crucible team: size - …“
+      in die Spur, einmal je Fenster und bei jeder Änderung; die Score-Zeile nennt die gewogenen Verluste, auch beim Team
+      einer Gattung.
   - *Im Kampf, 13.12.2026* (Build 96b5e9701, Brett 3, Sync 15, drei Läufe, zwei mit Score, einer mit Safe win):
     - Jeder Kader hatte 14 Begleiter, alle auf Rang 16 oder 17.
     - Ergebnisse 12.485, 11.460 und 12.231 Punkte, jedes „Elitär“. Legendary beginnt bei 17.875 (consolegameswiki,
@@ -3582,15 +3601,21 @@ on a pack once a fight, all of them in the final fight (Crucible only)".
       einem in Reserve. Mit den Einsätzen des sauber gemessenen Laufs der laufenden Version (11.218 LP, 13 Einsätze) trügen
       es 5.
     - Score bleibt auf Brett 3 also bei voller Größe, bis die Revision (Konzept 13, Stufe 7) die übernommenen Werte
-      senkt. Dann bringt dieselbe Regel 4–5 (2.500).
+      senkt. Dann prüft dieselbe Regel die Stufe 4–5 (2.500). Ob sie trägt, hängt zusätzlich am Kern: Rollen und je
+      Schwäche ein Begleiter stehen vorn, auch wo sie weniger LP haben als die Stärksten des Modells (unbelegt für
+      Brett 3; das Modell ordnete nur nach LP).
     - Legendary braucht auf Brett 3, Grad „Normal“, rund 8.900 bis 9.400 Bonuspunkte. Selbst die Größe 1–3 (4.250) und
       das Team einer Gattung (750) reichten mit den übrigen Boni dieser Läufe nicht. Drei Begleiter (höchstens 9.204 LP)
       tragen keinen gemessenen Lauf mit einem in Reserve.
-    - Legendary auf Brett 3 ist mit diesem Kader nur erreichbar, wenn Begleiter fallen dürfen. Seine Spielweise schließt
-      das aus („nie soweit reduzieren, dass große gefahr besteht, durch tode von begleitern geringere punktzahl zu
-      bekommen“).
-    - Score arbeitet darauf hin: Es nimmt jede Größe, sobald die Messung sie trägt, und der Laden und die Gegenstände
-      halten unter jedem Ziel die Boni, die der Weg ohne Gefahr hergibt (K15).
+    - Über die Kaderwahl allein ist Legendary auf Brett 3 mit diesen Messungen nicht erreichbar, ohne dass Begleiter
+      fallen dürfen; seine Spielweise schließt das aus („nie soweit reduzieren, dass große gefahr besteht, durch tode von
+      begleitern geringere punktzahl zu bekommen“). Offen ist der Weg über die übrigen Boni, die nicht an der Größe hängen
+      und in diesen Läufen fehlten (etwa ohne Rast 1.000, alle Begleiter mit vollen LP 1.000, Fütterung, gehaltene
+      Gegenstände; consolegameswiki, gelesen 11.11.2026), und über den Grad des Laufs (4.000, 6.250, 9.000), den der
+      Spieler vor dem Lauf wählt. [Schätzung: Zusammen liegen sie in der Größenordnung des Fehlbetrags.] Welche davon der
+      Weg ohne Gefahr hergibt, entscheidet K15 je Lauf; belegt ist das für Brett 3 nicht.
+    - Score arbeitet darauf hin: Es nimmt jede Punktstufe, sobald die Messung sie trägt, und der Laden und die
+      Gegenstände halten unter jedem Ziel die Boni, die der Weg ohne Gefahr hergibt (K15).
   - *Safe win (Z27):* Die Bauart erfüllt seine Präzisierung schon.
     - Safe win nimmt volle Größe, die Rangniedrigsten zuerst; das sind die, die leveln.
     - Ist der Kader gemessen gefährdet oder ungemessen, tritt an die Stelle des schwächsten Platzes der rangniedrigste
@@ -3599,13 +3624,16 @@ on a pack once a fight, all of them in the final fight (Crucible only)".
     - Unterschied zu Level: Level füllt jeden Platz mit Begleitern unter der Levelgrenze und tauscht einen vollen Kader
       unter ihr nicht (Z2). Safe win tauscht, bis der Kader trägt.
     - Am 13.12. stand keiner unter der Grenze; die Regel lief, ohne einen solchen Begleiter zu haben.
+    - Rest: Hält ein solcher Begleiter einen Rollenplatz und steht kein stärkerer derselben Rolle außen, bleibt er,
+      obwohl der Kader gefährdet ist (Rollen gehen vor, K7). Die Zeile sagt dann, dass der Kader weiter als gefährdet
+      gemessen ist.
   - *Optionen:*
     - (0) *Wie bisher.* Score bleibt auf Brett 3 bei 14, und die Spur sagt nicht warum.
     - (a) *LP-Reihenfolge und Größe nach Punkten* (gewählt). Stärken: Die Gefährdungsprüfung bekommt die Begleiter, die
       sie tragen; ohne Punkte wird nicht verkleinert, innerhalb einer Stufe die größte Zahl. Schwäche: Ein Begleiter mit
       vielen LP, der keine Schwäche trifft, verlängert Kämpfe. Beseitigt für die volle Größe: Dort wählt Score nach
-      Schwäche und tauscht nur gegen gemessene Gefahr. Im verkleinerten Kader bleibt sie; die Rollen gehen vor, unter
-      gleichen LP entscheidet die Schwäche, und die Hornwahl (K6) wählt je Kampf nach Schaden. Chance: Sinken die
+      Schwäche und tauscht nur gegen gemessene Gefahr. Im verkleinerten Kader gehen Rollen und je Schwäche ein Treffer
+      vor, erst danach zählen die LP; die Hornwahl (K6) wählt je Kampf nach Schaden. Chance: Sinken die
       übernommenen Werte, verkleinert dieselbe Regel ohne neuen Build. Bedrohung: keine neue; die Gefährdungsprüfung
       bleibt dieselbe.
     - (b) *Rast in die Tragfähigkeit einrechnen.* Auf Brett 3 liegt kein Rastplatz auf jedem Weg: Die Felder 7 und 14
@@ -3622,15 +3650,23 @@ on a pack once a fight, all of them in the final fight (Crucible only)".
       widersprach A807.
     - (2) *Option falsch, die LP-Reihenfolge schwächt den Kader im Kampf:* Bei voller Größe widerlegt, dort gilt sie
       nicht (oben). Im verkleinerten Kader teilweise: Ein Begleiter mit vielen LP ohne Schwäche des Bretts verlängert
-      einen Kampf. Die Rollen und unter gleichen LP die Schwäche gehen vor, und K6 wählt je
-      Kampf. Preis: in einem kleinen Kader trifft einer weniger eine Schwäche.
+      einen Kampf. Widerlegt für die erste Abdeckung: Rollen und je Schwäche ein Treffer gehen vor. Preis: Über den Kern
+      hinaus zählt die zweite Abdeckung einer Schwäche weniger als die LP.
     - (3) *Ausgeliefert, und nichts ändert sich, warum?* Auf Brett 3 bleibt Score heute bei 14, weil erst 8 tragen.
       Sichtbar wird das an der Zeile „crucible team: size - Score: …“ mit der Zahl, die trägt. Eine Änderung zeigt sich,
       sobald die Revision die übernommenen Werte senkt, oder auf einem Brett mit kleineren Verlusten.
   - *Tragende Annahme:* Ein kleinerer Kader verliert im Lauf nicht mehr LP als der volle. Die Hornwahl setzt je Kampf bis
-    zu drei ein, gleich welche Größe. Unbelegt für kleine Kader, weil jeder gemessene Lauf 14 trug. Messweg: die Zeile
+    zu drei ein, gleich welche Größe; die Zahl der Einsätze hängt an den Kämpfen, nicht an der Kadergröße. Unbelegt für
+    kleine Kader, weil jeder gemessene Lauf 14 trug. Zwei Abweichungen vom Modell: Die Hornwahl (K6) wählt nach Schaden
+    mit eigener LP-Prüfung und verteilt die Einsätze nicht so günstig wie `CarriesLosses`; fehlt im kleinen Kader eine
+    Schwäche, dauern Kämpfe länger. Puffer ist der eine Begleiter in Reserve. *Wenn sie nicht stimmt:* Fällt ein
+    Begleiter, lernt `RecordFamiliarLoss` den Einsatz mit allen LP, die er hatte; dieser Einsatz ist danach nur getragen,
+    wenn ein Begleiter mit mehr LP im Kader steht, und Score wählt im nächsten Lauf auf diesem Brett und dieser Rangstufe
+    größer oder stärker. Preis: ein gefallener Begleiter je Brett und Rangstufe, im Lauf, in dem es geschieht (dort
+    fallen „keine Verluste“ und „alle mit vollen LP“ weg). Vor A1059 verkleinerte Score auf jede tragende Zahl; A1059
+    verkleinert seltener. Messweg: die Zeile
     „crucible board N: the familiars lost …“ eines Laufs mit kleinerem Kader gegen die Zahl, mit der er gewählt wurde.
-    Vorhersage `predictions/2026-12-13.json`, „crucible-team-size-line-form“.
+    Vorhersagen `predictions/2026-12-13.json`, „crucible-team-size-line-form“ und „crucible-team-safe-win-line-form“.
   *Was aufging (Z8):* Im Brett hatte A804 für Safe win eine eigene Regel („jede Entscheidung, als gäbe es keinen Bonus");
   sie entfällt, denn Z7 verlangt unter jedem Ziel „sicher, dann Bonus", und K15 hält einen Bonus nur, solange der Weg
   ohne die Handlung sicher ist. Was die Prüfrunden zu ihr fanden, gilt jetzt für alle Ziele: der Laden fragt die
