@@ -6,7 +6,7 @@ namespace RotationSolver.Configuration.RotationConfig;
 /// <summary>
 /// Base class for rotation configuration.
 /// </summary>
-internal abstract class RotationConfigBase : IRotationConfig
+internal abstract partial class RotationConfigBase : IRotationConfig
 {
 	private readonly PropertyInfo _property;
 	private readonly ICustomRotation? _rotation;
@@ -71,7 +71,7 @@ internal abstract class RotationConfigBase : IRotationConfig
 				return DefaultValue;
 			}
 
-			return !Service.Config.RotationConfigurations.TryGetValue(Name, out var config) ? DefaultValue : config;
+			return Service.Config.StoredRotationConfiguration(OwnChoiceKey(), Name) ?? DefaultValue;
 		}
 		set
 		{
@@ -86,7 +86,7 @@ internal abstract class RotationConfigBase : IRotationConfig
 			}
 			else
 			{
-				Service.Config.RotationConfigurations[Name] = value;
+				Service.Config.StoreRotationConfiguration(OwnChoiceKey(), Name, value);
 			}
 
 			SetValue(value);

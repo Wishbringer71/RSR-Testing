@@ -31279,6 +31279,37 @@ verhindert den zweiten.
 - *Prüfgrad:* Selbsttest, Messung an zwei echten Commits, Trockenlauf des Workflow-Schritts, `run_ci_checks.py` (72
   Schritte grün). Der erste Lauf auf GitHub steht aus; er läuft beim nächsten Öffnen oder Fertigmelden eines PR.
 
+### A1057 · Rotationsoptionen unter dem Schlüssel der laufenden Rotation (13.12.2026)
+- *Anlass:* Seine Meldung (13.12.2026), Dalamud-Protokoll 16:43:16: „[ExceptionTrace] System.FormatException in
+  RotationConfigBase.ChangeType: Invalid enum value 'Use all charges' for type 'ThinAirUsageStrategy'“, gerufen aus
+  `RotationUpdater.ChangeRotation` über `UpdateCustomRotation`.
+- *Fehlerbild und Fehler:* Die Ausnahme ist abgefangen; `SetValue` setzt danach die Voreinstellung. `ExceptionTrace`
+  (A798) zeigt sie, wie gebaut. Der Fehler dahinter: „Use all charges“ steht nur in BeirutaWHM (`git log -S`), geworfen
+  wurde beim Wechsel auf WHM_Reborn. Die Einstellungen liegen je Job unter der gewählten Rotation (`[JobChoiceConfig]`,
+  seit 2024) und wurden unter der gewählten gelesen und geschrieben, nicht unter der laufenden.
+  `UpdateCustomRotation` nimmt die erste Rotation ohne `[ExtraRotation]`, wenn die gewählte nicht unter den ladbaren
+  ist. Seit Upstream 7.5.8.22 wendet `ChangeRotation` die gespeicherten Werte an (A1054); damit bekam die
+  Ersatzrotation die Werte der gewählten. Die Oberfläche zeigt und schreibt nur die Optionen der laufenden Rotation
+  (`DrawRotationConfiguration`); ein anderer Weg dorthin besteht nicht.
+- *Klasse, erhoben über alle Jobs:* 27 von 494 Optionsnamen tragen zwei Rotationen desselben Jobs und Kampftyps
+  (Beschwörer 8, Astrologe 7, Rotmagier 6, Weißmagier 3, Weiser 2, Piktomant 1); Typnamen gleich, beim Weißmagier aber
+  zwei verschiedene Aufzählungen gleichen Namens. *Im Kampf:* Zahlen und Schalter gingen still über, soweit er sie in
+  der gewählten Rotation geändert hatte; beim Weißmagier etwa die Schwelle für Benediktion (ab Werk BeirutaWHM 15 %,
+  WHM_Reborn 30 %).
+- *Ursache, warum BeirutaWHM fehlte:* unbelegt; die eine Zeile zeigt es nicht. Möglich sind ein gescheiterter
+  Konstruktor (dann „Failed to create the rotation: BeirutaWHM“ im Protokoll und ein neuer Versuch), eine
+  abgeschaltete Rotation oder ein nicht zugelassener Rotationstyp.
+- *Behoben* (Konzept 03, „Jede Rotation ihre eigenen Werte“): `RotationConfigBase` liest und schreibt unter dem
+  Schlüssel, der die eigene Rotation nennt: die Wahl, wenn sie sie nennt; der leere Schlüssel, wenn nichts gewählt ist
+  und sie die Ersatzrotation ist; sonst ihr voller Typname, den auch das Fenster beim Wählen schreibt. Die Wahl bleibt
+  unverändert. Die Ersatzregel steht jetzt an einer Stelle (`RotationUpdater.Fallback`), für die Wahl und für den
+  Schlüssel. Verworfen: Voreinstellungen für die Ersatzrotation (eine Änderung im Fenster ginge weiter unter den
+  fremden Schlüssel) und das Umschreiben der Wahl (eine gewählte Rotation, die nur kurz fehlt, wäre verloren).
+- *Betroffene:* jeder Job, jede Rotation, auch die fremden (Churin, Beiruta); gleich im Code von Upstream. Eine
+  Meldung an Upstream steht nicht an: Es ist nicht sein Repository.
+- *Prüfgrad:* statisch, Compile (0 Warnungen, 0 Fehler), `run_ci_checks.py` (72 Schritte grün). Laufzeit unbelegt.
+  *Vorhersage:* `predictions/2026-12-13.json`, „rotation-options-own-values“.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

@@ -949,6 +949,41 @@ merklich schneller zu beenden; sie kostet Geld, und sie für einen gewöhnlichen
     seine Abschriften bleiben. Ändern muss sich etwas bei jedem Job und jeder Rotation ohne Eintrag: Dort liest die
     Rotation jetzt ihre eigene Voreinstellung. Für den Defekt widerlegt; für seine heutigen Jobs ist die Wirkung keine,
     das ist der Preis.
+- *Jede Rotation ihre eigenen Werte* (A1057). Die Einstellungen einer Rotation liegen je Job unter dem Namen der gewählten
+  Rotation (`RotationChoice`, `[JobChoiceConfig]`). Gelesen und geschrieben wurden sie unter der *gewählten*, nicht unter
+  der *laufenden* Rotation. Fallen beide auseinander, trägt die laufende die Werte der gewählten.
+  - *Wann sie auseinanderfallen:* `RotationUpdater.UpdateCustomRotation` nimmt die gewählte, wenn sie unter den ladbaren
+    Rotationen des Jobs ist, sonst die erste ohne `[ExtraRotation]`. Die gewählte fehlt, wenn ihr Konstruktor scheitert
+    (bis zum nächsten Versuch), sie abgeschaltet ist, ihr Rotationstyp für den Job nicht zugelassen ist oder es sie
+    nicht mehr gibt. Upstream 7.5.8.22 wendet die gespeicherten Werte beim Wechsel an (`ApplyStoredValue`); seitdem
+    greifen sie in diesem Fall auf die Ersatzrotation durch.
+  - *Im Kampf (seine Meldung, 13.12.2026, 16:43:16):* „Invalid enum value 'Use all charges' for type
+    'ThinAirUsageStrategy'“ beim Wechsel auf WHM_Reborn. „Use all charges“ steht nur in BeirutaWHM (`git log -S`); RSR
+    wandte BeirutaWHMs Werte auf WHM_Reborn an. Die Aufzählung fiel auf die Voreinstellung zurück, weil die Typen
+    verschieden sind. Gleichnamige Zahlen und Schalter gingen dagegen still durch, soweit er sie bei BeirutaWHM geändert
+    hatte (gespeichert wird ein Wert erst beim Ändern): `ThinAirNeed`, ab welchem MP-Preis Thin Air geht, und
+    `BenedictionHeal`, die LP-Schwelle für Benediktion – ab Werk bei BeirutaWHM 15 %, bei WHM_Reborn 30 %. WHM_Reborn
+    heilte dann mit BeirutaWHMs Schwelle. Erhebung am 13.12.2026: 27 von 494 Optionsnamen teilen sich zwei Rotationen desselben Jobs (Beschwörer 8,
+    Astrologe 7, Rotmagier 6, Weißmagier 3, Weiser 2, Piktomant 1), alle mit gleichem Typnamen. Warum BeirutaWHM
+    fehlte, zeigt die eine Zeile nicht [Schätzung: ein gescheiterter Konstruktor beim Laden; dann steht „Failed to
+    create the rotation: BeirutaWHM“ im Protokoll].
+  - *Optionen:* (0) Nullvariante. (a) Die Ersatzrotation liest Voreinstellungen, solange sie nicht gewählt ist; was er
+    in der Zeit an ihr ändert, ginge weiter unter den Schlüssel der gewählten. (b) Die Wahl auf die Ersatzrotation
+    umschreiben: Die gewählte, die nur kurz fehlt, wäre danach verloren. (c) Jede Rotation liest und schreibt unter dem
+    Schlüssel, der sie selbst nennt: die Wahl, wenn sie diese Rotation nennt; der leere Schlüssel, wenn nichts gewählt
+    ist und sie die Ersatzrotation ist (so liegen die Werte aller, die nie gewählt haben); sonst ihr voller Typname, den
+    auch das Fenster beim Wählen schreibt. *Gewählt:* (c), an einer Stelle (`RotationConfigBase`), für jeden Job und
+    jede Rotation. Die Wahl bleibt stehen; kommt die gewählte zurück, liest sie wieder ihre Werte.
+  - *Abwägung im Kampf:* Mit (c) heilt WHM_Reborn als Ersatz mit seinen eigenen Werten oder, nie eingestellt, mit
+    seinen Voreinstellungen. Eine Schwelle, die er für BeirutaWHM gesetzt hat, gilt dort nicht mehr. Das ist gewollt:
+    Gleiche Namen bedeuten in zwei Rotationen nicht dasselbe. Preis: Eine Rotation, die umbenannt wurde und die
+    `MatchesRotationName` nicht mehr erkennt, beginnt mit ihren Voreinstellungen.
+  - *Falsifikation:* (1) Kein Defekt: Seine Zeile zeigt den Wechsel mit fremden Werten. Hält nicht. (2) Option falsch:
+    Die Werte eines Spielers, der nie gewählt hat, liegen unter dem leeren Schlüssel; (c) liest ihn für die
+    Ersatzrotation weiter. Hält nicht. (3) Ausgeliefert, und nichts ändert sich: wenn die gewählte gar nicht fehlte,
+    sondern er im Fenster wechselte. Dann wäre sie gewählt und nennte sich selbst; die Zeile käme nicht. Vorhersage
+    (`predictions/2026-12-13.json`, „rotation-options-own-values“): Keine Zeile „Invalid enum value“ beim Wechsel
+    einer Rotation mehr, solange keine Aufzählung umbenannt wird.
 - *Die Schwelle nach der Vorhersage, wo kein Heiler lebt* (A641). „Use HP potions below this HP" liest deine LP jetzt – und lebt kein Heiler in der Gruppe
   (`DataCenter.AnyLivingHealer`), zusätzlich deine LP beim nächsten Webfenster, einen GCD voraus, so wie RSR die kritische
   Klasse vorhersagt (`GetForecastPlayerHealthRatio`, aus der Gesundheitshistorie). Liegt eine der beiden unter der
