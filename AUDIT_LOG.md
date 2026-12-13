@@ -31247,6 +31247,38 @@ verhindert den zweiten.
   reach“). *Vorhersage:* `predictions/2026-12-13.json`, „earthly-star-no-pull-after-rule“. Keine Prüfrunde: Die Regel
   hält nichts zurück, dreht und bewegt nicht; sie gibt eine Heilung früher aus, nur wenn sonst ein Rudel gezogen würde.
 
+### A1056 · TODO im vollen Loop: Modelle nur bei geändertem Code; Durchgang durch die übrigen Punkte (13.12.2026)
+- *Anlass:* Sein Auftrag (13.12.2026): „wenn in todo noch was offen ist, im vollen loop abarbeiten“. Unter „Defekte“ und
+  „Offene Arbeit“ stand nichts; offen waren die technische Schuld (13 Punkte) und die Wartepunkte (14).
+- *Abgearbeitet – Modelle laufen in der CI auch bei reinen Kommentaränderungen:* Kosten gemessen in A1053 (PR #31: 21
+  Modelle, 6:49 min). Beim Research gefunden: Zwei Modelle importieren andere (`bst_assign_model` → `bst_horn_model`,
+  `tank_pull_defense_model` → `party_ttk_model`). Änderte sich nur das importierte, lief das importierende nicht.
+  *Optionen:* (0) Nullvariante; (a) Kommentarzeilen aus dem Textvergleich filtern – sieht Docstrings nicht, und ein `#`
+  in einer Zeichenkette täuscht sie; (b) Syntaxbaum ohne Docstrings vergleichen, samt lokaler Importe. *Gewählt:* (b),
+  Konzept 24, „Kosten der CI“, Option (8). `model_code_changed.py` mit Selbsttest beider Seiten (Kommentar, Docstring
+  und Leerraum laufen nicht; geänderter Code, eine ausgegebene oder zugewiesene Zeichenkette, Code des importierten
+  Moduls, ein neues und ein nicht mehr lesbares Modell laufen). Workflow: der Schritt fragt es je Modell; ohne bekannte
+  Basis laufen weiter alle. *Nachweis an echten Commits:* 605bcf9d9 – Text von 21 Modellen geändert, Code von keinem;
+  dbf71f9ae – nur `bst_horn_model` geändert, jetzt läuft `bst_assign_model` mit. Trockenlauf des Schritts gegen main:
+  30 Modelle, keines läuft. *Falsifikation:* kein Defekt – widerlegt durch A1053; Option falsch – ein Modell, das
+  seinen eigenen Text liest: keines der 30 (`__doc__`, `inspect`, `getsource` gesucht; `__file__` nur für den
+  Suchpfad); ausgeliefert, nichts ändert sich – wenn die CI die Basis nicht kennt, dann laufen alle wie bisher.
+- *Geprüft, Bedingung nicht erfüllt, bleiben stehen:*
+  - Lumina `ExtractText`: Die Dalamud-Verteilung vom 13.12.2026 bringt Lumina 7.7.0+b92c0cbd; der Build lief ohne
+    Warnung, der angekündigte Bruch ist noch nicht da.
+  - BossModReborn, FATE-Modul in Occult Crescent: In 078172423 setzt `SimpleBossModule.UpdateModule` die Arenamitte
+    weiter auf den Spieler, und `OpenWorldFate.CheckReset` misst dorthin; unverändert. Adressat BossModReborn, nicht
+    sein Repository.
+  - Die übrigen Wartepunkte warten auf seine Mitschnitte: Der jüngste Upload ist vom 09.12.2026, ausgewertet in A1030
+    und A1036; seither liegt keiner vor.
+  - Technische Schuld: Searing-Light-, Maschinist-, Samurai- und Monk-Modelle (keine Änderung an den nachgebildeten
+    Regeln seither), Bozja (nicht genannt), Schildrestzeit, Geschwister-Ids, Minderungsbilanz, Aquapolis (je ohne
+    Quelle oder Verbraucher), Zustandskommandos (Laufzeitbeobachtung), Dunkelritter (kein zweiter Fall), Viper (Adressat
+    Upstream), Fork-Member (wandern beim nächsten Eingriff; heute `TakesEnemyFromCoTank`, A1055), BurstWatch (kein
+    Merkmal im Blatt), Plugin-Identität (keine zweite Installation verlangt).
+- *Prüfgrad:* Selbsttest, Messung an zwei echten Commits, Trockenlauf des Workflow-Schritts, `run_ci_checks.py` (72
+  Schritte grün). Der erste Lauf auf GitHub steht aus; er läuft beim nächsten Öffnen oder Fertigmelden eines PR.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

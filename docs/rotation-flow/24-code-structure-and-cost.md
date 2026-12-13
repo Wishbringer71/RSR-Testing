@@ -624,6 +624,24 @@ unter 30 s; sie aufzublähen ist nicht die Ursache.
     *Aufwand gegen Nutzen:* ein Modul, vier Aufrufstellen, ein CI-Schritt von wenigen Sekunden gegen einen Schaden an
     seinen Branches.
 
+- (8) *Modelle nur bei geändertem Code* (A1056): Der Schritt „Run the models whose script changed“ startete ein Modell,
+  sobald sein Skript sich textlich änderte. Nach den Kommentar-Umschreibungen von A1051 liefen beim PR #31 alle 21
+  geänderten Modelle, 6:49 min, ohne dass sich eine Rechnung geändert hatte (A1053). Umgekehrt lief ein Modell nicht,
+  dessen Rechnung sich mit einem importierten Modell änderte: `bst_assign_model` importiert `bst_horn_model`,
+  `tank_pull_defense_model` importiert `party_ttk_model`.
+  - *Anforderung:* Ein Modell läuft genau dann, wenn sich sein Code oder der Code eines lokalen Moduls, das es
+    importiert, gegenüber der Vergleichsbasis ändert. Code ist der Syntaxbaum von Python ohne Kommentare und ohne
+    Docstrings; jede andere Zeichenkette zählt. Schützt sein CI-Kontingent; ohne die Auswahl kostet jede reine
+    Kommentar- oder Docstring-Änderung an Modellen bis zu 7 Minuten je Lauf.
+  - *Gebaut:* `model_code_changed.py` vergleicht die Syntaxbäume beider Stände, samt der lokal importierten Module,
+    rekursiv. Ein Modell, das es an der Basis nicht gibt, läuft. Ist die Basis unbekannt, laufen weiter alle.
+  - *Bedrohung:* Ein Modell, das seinen eigenen Text liest (`__doc__`, `inspect`), würde eine Docstring-Änderung
+    nicht bemerken. Gemessen am 13.12.2026: keines der 30 Modelle tut das; beide nutzen `__file__` nur für den
+    Suchpfad. Ein Modell, das eine Datei außerhalb seines Codes liest (C# im Modus „plugin“), lief schon bisher nur
+    bei Änderung seines Skripts (Technische Schuld in `TODO.md`).
+  - *Aufwand gegen Nutzen:* ein Skript mit Selbsttest, eine Zeile im Workflow, gegen bis zu 7 Minuten je
+    Kommentarlauf und die Lücke bei importierten Modellen.
+
 *Abwägung:*
 - (1) verliert die Gleichheit mit dem Release, das `publish.yaml` weiter auf Windows baut. *Bedrohung:* ein Fehler,
   der nur unter Windows auftritt. Linux unterscheidet Groß- und Kleinschreibung in Pfaden; was dort baut, findet
