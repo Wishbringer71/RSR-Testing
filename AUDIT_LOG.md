@@ -31497,6 +31497,70 @@ verhindert den zweiten.
 - *Vorhersage:* `predictions/2026-12-13.json`, „crucible-shop-left-out-line-form“ und „crucible-last-shop-sale-reason“.
   Von Hand am nächsten Upload: zu jedem „crucible shop: sold X“ kein „bought row“ desselben Stücks im selben Laden davor.
 
+### A1062 · Beastmaster: Score mit Gewinnchance über der Hälfte, Safe win nur auf gemessene Größen (13.12.2026)
+- *Anlass:* sein Auftrag vom 13.12.2026: „Score soll durchaus ein gewisses Risiko haben, aber eine Gewinnchance über 50%,
+  Ziel: dabei höchstmöglichen Score, Ziel legendary“ (Z29, Präzisierung von Z26). Dazu die Befunde der Prüfrunde zu Z28
+  (A1060): hoch 1, mittel 2 und 3, niedrig 4 bis 7.
+- *Messung:* Die drei Läufe vom 13.12.2026 auf Brett 3 aus den LP-Zeilen „crucible agents“ nachgebildet (Skript im
+  Notizordner): Lauf 1 ab der Fortsetzung 8 Einsätze, 6.188 LP (nicht jeder Einsatz erfasst); Lauf 2: 9, 7.022 LP; Lauf 3:
+  13, 11.098 LP. Ohne Rast je Lauf gepackt: 2 Begleiter tragen nur Lauf 1, 3 die Läufe 1 und 2, ab 4 alle drei. Gezählt
+  werden Läufe 2 und 3: 3 Begleiter 1 von 2 (keine Mehrheit), 4 und 5 je 2 von 2. Score wählte 5 (In Unterzahl 2.500)
+  [Schätzung: ≈14.000–15.000 Punkte je Lauf, mit einem Team einer Gattung bis ≈15.700; mit 3 Begleitern, sobald gemessen,
+  bis ≈17.450; Legendär ab 17.875 liegt über dem, was die Größe allein bringt].
+- *Gebaut* (Konzept 21, „Score mit Risiko, Safe win nur auf gemessene Größen“):
+  - Speicher je Lauf `CrucibleFamiliarRuns` (fünf Läufe je Brett: Rangstufe, Größe, Stürze, gewonnen oder verloren, ob
+    jeder Einsatz erfasst ist, Einsätze in Reihenfolge), Reiter in den gelernten Tabellen, Spurzeile „crucible board N:
+    run recorded - …“. Gewonnen nur, wo der Endkampf im Brett bei lebendem Spieler endet.
+  - Score: Gewinnchance je Größe über die gezählten Läufe – ein Lauf in dieser Größe oder kleiner mit seinem Ausgang,
+    sonst die Wiedergabe ohne Sturz und ohne Rast; nach einem verlorenen Lauf in dieser Größe oder kleiner nur noch die
+    gespielten. Unter den Größen mit Mehrheit die mit den meisten Punkten bei gewonnenem Lauf (In Unterzahl und die
+    Punkte nach Stürzen, `TeamValue`), nur wenn sie Punkte über der vollen Größe bringt. Mit Chance entfällt die
+    Verkleinerung nach der Hüllkurve.
+  - Safe win (Prüfbefund hoch 1): verkleinert nur auf eine Größe, die ein gewonnener Lauf ohne Sturz gemessen getragen hat
+    (`MeasuredSize`); ist der volle Kader nach der Hüllkurve gefährdet, die größte gemessene kleinere, sonst die größte
+    tragende (Code-Review).
+  - Mittel 2: `Fixed` deckt Kern und kleinste tragende Zahl der Hüllkurve. Mittel 3: das Team einer Gattung unter Safe win
+    nur gemessen ungefährdet, jede Größe, sonst die nächste Gattung oder der gemischte Kader. Niedrig 4: Nachzügler stehen
+    als „levels“. Niedrig 5: kein Nachzügler auf dem Platz des letzten Treffers einer Schwäche (`LastHitter`).
+  - Niedrig 6 bleibt: Die Vorhersage zu Safe win prüft die Form der Zeile, ein Surrogat. Niedrig 7 bleibt: Kosten je Frame
+    außerhalb des Kampfes höher (`ScoreTeam` zweimal, Wiedergaben je Größe, Lesecache je Brett); nicht gemessen, nur
+    außerhalb des Kampfes.
+- *Eigene Fehler beim Bauen, vor der Prüfung behoben:* Ein Lauf, den das Plugin erst mitten im Brett verfolgte, hätte als
+  beendet gezählt (`_outsideSeen`); ein Lauf mit Sturz und unbekannter Größe hätte seinen Sturz verloren (`TeamSize > 0`);
+  ein Lauf ohne Verlust wurde nicht geschrieben; die erste Fassung der Rastwahl zog den Lauf ohne Rast vor, sobald er eine
+  Mehrheit hatte (mit der Rast-Variante entfallen).
+- *Code-Review (hoch):* zwei wichtige Befunde – `Fixed` fiel unter Safe win ohne gemessene kleinere Größe auf den Kern
+  zurück; die Verkleinerung gegen Gefahr prüfte keine gemessene Größe – behoben; Brettnummer eines Laufs im ersten Frame
+  0 – behoben; Lesecache für ein Brett – je Brett; Lagerplatz an Modus 4 – an der Spur widerlegt (100 Ladenzeilen, keine
+  Lagerplatzzeile außerhalb eines Lagerplatzes).
+- *Unabhängige Prüfung (Z29, eine Runde):* Zwei Befunde hoher Schwere, beide am ersten Entwurf bestätigt:
+  - (H1) Ein Lauf galt als beendet, sobald der Endkampf endete, auch wenn der Spieler dabei fiel oder das Brett mitten
+    im Endkampf verließ (`EndFight` lief vor `CloseRunRecord`). Ein verlorener Lauf wäre in Score und Safe win als
+    getragen eingegangen.
+  - (H2) Die Rast-Variante setzte Rasten voraus, die K10 nur bei tragbaren LP des Spielers wählt und die der Spieler
+    klickt; eine Größe, die nur mit Rast die Mehrheit trägt, liegt ohne sie bei höchstens der Hälfte.
+  - Nach der Regel zurück zu Stufe 1: Die falsche Prämisse war „beendet = gewonnen“ und „getragen = gewonnen“. Neu
+    gebaut: Ausgang je Lauf; gespielte Läufe zählen mit ihrem Ausgang und ihren Stürzen; Wiedergaben nur ohne Sturz, ohne
+    Rast und nur bei erfassten Einsätzen; ein verlorener Lauf in kleiner Größe schaltet die Wiedergaben ab (`code.md`,
+    „Entscheidung zur Laufzeit“). Die Rast-Wiedergabe, die Lagerplatz-Einträge, `RestShareOn` und der Wert für
+    Schlaflose Nächte sind entfernt: Sie trugen nur die verworfene Rast-Variante.
+  - Mittlere Befunde: M3 (Maß und Erwartungswert widersprachen sich) – gewählt wird jetzt das Maximum der Punkte bei
+    gewonnenem Lauf unter seiner Grenze, mit den Stürzen der gespielten Läufe; M4 (Wiedergabe zu günstig) – ein Lauf mit
+    Sturz geht nie als Wiedergabe ein; M5 (Selbstkorrektur zu spät) – nach dem ersten verlorenen Lauf zählen nur
+    gespielte; M6 (unvollständige Läufe als verloren) – ihr Ausgang zählt, wiedergegeben werden sie nicht.
+  - Niedrige: L7 (verlorener Lauf ohne Rangstufe fiel heraus) – zählt jetzt für jeden Kader; L8 (1.000 gegen 250) –
+    entfällt mit der neuen Wertung; L9, L10 (Konzepttext) – berichtigt. L11 (Konfidenz bei wenigen Läufen) als Schätzung
+    im Konzept.
+  - Die Neufassung sah keine weitere Prüfrunde (eine je Anforderungssatz); sie ist ungeprüft bis auf Eigenkontrolle,
+    Build und Prüfskripte.
+- *Prüfgrad:* statisch, Modell (Wiedergabe der drei Läufe), Compile (0 Warnungen, 0 Fehler), 72 Prüfschritte ohne
+  Fehlschlag. Laufzeit unbelegt: kein Lauf mit Score nach Chance gemessen. Tragende Annahme (c) – ein Endkampf, an dessen
+  Ende der Spieler lebt und im Brett ist, ist gewonnen – prüft die Abrechnung nach dem nächsten Lauf.
+- *Vorhersage:* `predictions/2026-12-13.json`, „crucible-run-recorded-line-form“ (jeder Lauf schreibt seine Zeile) und
+  „crucible-team-score-chance-line-form“ (Surrogat: Form der Zeile). Von Hand am nächsten Upload: nach zwei gewonnenen
+  Läufen auf einem Brett nennt die Zeile „crucible team: size - Score: …“ gewonnene von gezählten Läufen; zu jeder Zeile
+  „run recorded - … won“ folgt eine Abrechnung „crucible result: …“ desselben Laufs, zu „lost“ keine.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
@@ -31901,3 +31965,4 @@ geben den Stand vom 14.10.2026 wieder.
 | C247 | Mein Zwischenstand am 09.12.2026: drei gescheiterte Vorhersagen „harmlos“ (Ausnahme beim Speichern, Kampfbeginn beim Laden des Plugins, fehlende Talerregen-Zeile) | Widerlegt in A1030 auf seine Frage: Jede zeigte eine Ursache mit möglicher Folge (verlorene Speicherung, Kampfzeit ab dem Laden, ungeprüfte Regel); im TODO |
 | C248 | Konzept 08, Tabelle der gelernten Dateien (A995): „Ein veralteter Eintrag kostet höchstens einen Versuch, den `SleepOutcomes` danach als nicht stoppbar sperrt“ | Widerlegt in A1049: `SleepOutcomes` sperrt nur, was ein Schlaf nicht stoppt; stoppt er das Wirken, kehrt der Stopp bei jedem Cast wieder. Seitdem Sichtungen je Spielversion. |
 | C249 | A1059 und Konzept 21: „Safe win erfüllt die Vorgabe schon“ (Z27), Antwort auf seine Frage, warum Safe win keinen besseren Rang bringt als Level | Widerrufen in A1060: Die Bauart erfüllte Z27, aber nicht seine Frage; ein Kader aus den Rangniedrigsten bekommt keine Punkte für In Unterzahl. Seine Präzisierung (Z28): sicher, dann bestmöglicher Score. |
+| C250 | Konzept 21 und Commit c8a407cc8 (A1062, erste Fassung): „Ein verlorener oder verlassener Lauf zählt als nicht getragen“; Score wählt nach Chance mit und ohne Rast | Widerrufen in A1062 nach der Prüfrunde: Der Code schrieb einen Lauf als beendet, sobald der Endkampf endete, auch bei gefallenem Spieler oder Verlassen mitten im Endkampf; die Rast-Variante baute auf Rasten, die K10 nicht zusagt. Neu: Ausgang je Lauf (gewonnen nur bei lebendem Spieler im Brett), keine Rast-Wiedergabe. |
