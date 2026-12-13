@@ -140,6 +140,8 @@ if __name__ == "__main__":
         self_test()
     elif "--record" in sys.argv:
         repo, commit = option_values(sys.argv, "--record", 2)
+        if not all(c in "0123456789abcdef" for c in commit.lower()) or len(commit) != 40:
+            sys.exit(f"{commit} is not a full commit hash: --record takes all 40 characters")
         if not record(repo, commit):
             sys.exit(f"{repo} is not listed in {LIST.name}")
     else:

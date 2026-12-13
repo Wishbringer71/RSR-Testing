@@ -33,13 +33,13 @@
   },
   {
    "repo": "dajoey/lalalazy",
-   "commit": "91f6ed1d69383cb9f67251448cae2a23420426ed",
+   "commit": "f3654053af58f90928316872cce2ff983a591b55",
    "date": "2026-12-13",
    "use": "GluttonyCombo, LazyCrucible: Crucible-Aufzeichnungen, Sanduhr, Futter (A674, A679)"
   },
   {
    "repo": "FFXIV-CombatReborn/BossmodReborn",
-   "commit": "078172423ccddae143b63d073adde920d71b61f0",
+   "commit": "7a157cc18bafd99d133f6f8d35faf909a70e27b8",
    "date": "2026-12-13",
    "use": "Crucible-Module, Mechaniken, Vertrag mit RSR (Konzept 21, Code.md), Blickliste GazeActions.g.cs (Konzept 13), Projektion in die 3D-Welt und Ringe im Modulcode (Konzept 13, A921)"
   },
