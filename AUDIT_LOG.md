@@ -31310,6 +31310,71 @@ verhindert den zweiten.
 - *Prüfgrad:* statisch, Compile (0 Warnungen, 0 Fehler), `run_ci_checks.py` (72 Schritte grün). Laufzeit unbelegt.
   *Vorhersage:* `predictions/2026-12-13.json`, „rotation-options-own-values“.
 
+### A1058 · Uploads vom 10. bis 13.12.2026: Auswertung gegen die Konzepte, Ende des Wiederbelebungsfensters, Vorlauf erst mit Ladung (13.12.2026)
+- *Anlass:* Sein Upload vom 13.12.2026 (`RotationSolver.7z`, zwei ACT-Archive) mit dem Auftrag, zuerst allgemein
+  auszuwerten, ob die Daten mit den Konzepten übereinstimmen, dann die Brettwahl des Beastmasters (eigener Eintrag).
+- *Umfang:* `DefenseTrace.log` 10 von 10 Sitzungen (8 neu seit A1036; Builds 58484f4b5 ×2, d2a525364, 94baf9cd7,
+  61186d238 ×3, 96b5e9701 ×3). ACT-Mitschnitte 5 von 5 (10.12. Beschwörer in Necron Extrem u. a.; 11.12. Pharos Sirius;
+  12.12. Weißmagier in Eden Umbra, Dunkler Ritter; 13.12. Weißmagier in Windurst und San d'Oria, Dunkler Ritter;
+  13.12. Beastmaster im Crucible, drei Läufe auf Brett 3). Gruppentode in Heilerinhalten 35 von 35 eingeordnet (Umbra 7,
+  Windurst 14, San d'Oria 12, Heldengauntlet 2). Eigene Tode als Beschwörer 17 von 17. Gelernte Tabellen alle gegen
+  den Stand vom 09.12. Vorhersagen 131 von 131 (`evaluate_predictions.py`: 77 PASS, 7 FAIL, 44 OPEN, 3 UNBOUND).
+- *Befund 1, Ausnahme am Ende jedes Wiederbelebungsfensters:* `ArgumentOutOfRangeException` in
+  `LastResortHeal.Update` (10.12. 20:35:32, 12.12. 10:59:12, 13.12. 11:05:12). Transzendent (418) zeigt im Client bis
+  zu 0,66 bis 0,95 s vor dem Ende 0 s Restzeit. `StatusHelper.StatusTime` liest 0 als dauerhaft (`float.MaxValue`), und
+  `AddSeconds` warf. *Im Kampf:* Die Zielaktualisierung brach nach `LastResortHeal` ab, bis zu einer Sekunde nach jeder
+  Wiederbelebung. In dieser Zeit blieben HoT-Übertrag, Tankbuster-Wirkbeginne, Provozieren- und Unterbrechungsziel auf
+  dem Stand davor. *Klasse:* alle 84 Stellen mit `AddSeconds`/`TimeSpan.FromSeconds` geprüft; nur diese konnte einen
+  unbegrenzten Wert erhalten. Dieselbe Lesart trugen `RaiseProtection.Remaining` (der Schutz hätte jeden angekündigten
+  Treffer abgewartet und die Zeile doppelt geschrieben) und eine private Kopie in `DeathCounterMove`. *Behoben:*
+  `StatusHelper.TimedStatusLeft` liest die rohe Restzeit, 0 heißt abgelaufen. Alle drei Stellen nutzen sie; die Kopie
+  entfällt. Konzept 07 („Nach der Wiederbelebung“), Konzept 11.
+- *Befund 2, Notfallheilung vor der Warteschlange ohne Ladung:* 2 von 13 Drücken vor der Warteschlange lehnte der
+  Server mit „Not yet ready.“ (582) ab (Refugium 11:36:24, Tetragrammaton 12:02:51). `CooldownCheck` lässt eine
+  Fähigkeit durch, deren Ladung innerhalb des restlichen GCD zurückkommt, weil die Warteschlange sie hält.
+  `UseActionLocation` hält nichts. *Behoben:* `UseAheadOfQueue` wartet auf `Cooldown.HasOneCharge` und wird im nächsten
+  Frame erneut gefragt; die Zeile „… waits for its charge, back in <s> s, GCD left <s> s“ steht einmal je Wartezeit.
+  Preis: keiner, die Fähigkeit konnte vorher ohnehin nicht wirken. Konzept 07, „Erst mit einer Ladung“.
+- *Befund 3, Tod trotz Deckung des letzten Auswegs* (13.12. 12:02:56, San d'Oria, Tank): Benediktion wurde
+  zurückgehalten, weil Tetragrammaton „29 % von 3 % fehlenden“ deckte. Tetragrammaton fehlte die Ladung (Befund 2). Die
+  zweite Welle der Raketenschlag-Serie (B075, dann B076 alle etwa 2,1 s, 77 % seiner HP) tötete ihn. Die Serie stand
+  in keiner Serien- oder Flächentabelle, nur als schädlicher Wirkbeginn. Gemessen: Jede der 7 Deckungen folgte auf einen
+  großen Treffer (58 bis 95 %); „die Deckung muss den letzten Treffer übersteigen“ trennt die Fälle also nicht. Defekt
+  im TODO, „Der letzte Ausweg übersieht Folgewellen einer Flächenserie“. Die zweite fehlgeschlagene Deckung
+  (11:35:42) fiel in 7,8 s, in denen der Spieler nicht handeln konnte („gcd idle“, BasicCheck:Casting); das war kein
+  Fehler der Deckung. Der gelernte Fehlschlag irrt dort zur sicheren Seite.
+- *Ohne Befund:* Die übrigen Gruppentode in Heilerinhalten trafen von voller HP (Mechanik); RSR-bezogen sind nur
+  12:02:56 (Befund 3) und 11:35:49 (Spieler handlungsunfähig). Die eigenen 17 Tode als Beschwörer sind Treffer der
+  Mechanik; 6 unter voller HP geprüft, Tränke kamen. „item refused 583“ ist bekannt (A687). „dynamic rotation … refused
+  without a reason“ (2425 Zeilen) erscheint wie gebaut einmal je Aktion, Ziel und Kampf (Konzept 03). Die
+  FormatException ThinAir (13.12. 10:41, 16:43) ist seit A1057 behoben. Gelernte Tabellen: neue `.rev`-Dateien für
+  Serien und Crucible (A1047, A1050 wirken), `HarmfulCastSightings` neu (115 Einträge), `HarmfulEnemyCasts` 164 auf 297,
+  keine Entfernung. Alle Schichten in Spielversion 2026.11.25, Quarantäne 0.
+- *Vorhersagen, Urteile mit Datum 13.12.2026:*
+  - `exception-none` (A1034) widerlegt, durch Befund 1; behoben.
+  - `last-resort-cover-held` (A1040) widerlegt, durch Befund 3; Defekt im TODO.
+  - `bst-chain-carried` (A886) im Crucible beobachtet: 16 Zeilen „Rally carries chain … on“ in der Crucible-Sitzung.
+  - Beobachtet: `crucible-challenge-saves-familiar` (A1021), von Hand. Die 4 Herausforderungen (17:03, 17:35, 17:37,
+    17:41) retteten ihren Begleiter; der einzige Fall (17:13:04) betraf einen anderen Begleiter in einem anderen Kampf.
+  - Beobachtet: `series-revisions-head` (A1047) und `crucible-revisions-head` (A1050), an den `.rev`-Dateien.
+  - Beobachtet: `pull-held-names-enemy` (A879) in neuer Form, über `pull-held-line-form` (A1036).
+  - Übrige: 77 beobachtet laut Skript; 44 offen, weil der Inhalt nicht gespielt wurde; 3 ungebunden, weil ihr Build
+    jünger ist (A1057, A1058).
+- *Fehlerhafte Vorhersagen, eigene Fehler:* Fünf FAIL-Urteile kommen aus der Vorhersage, nicht aus dem Verhalten:
+  - `series-revisions-head` und `crucible-revisions-head` werten „NOT READABLE“ im Kopf als unwirksam. Das widerspricht
+    A738: Der Kopf entsteht vor der Anmeldung, und jede Messung liest die Version später.
+  - `crucible-challenge-saves-familiar` ist sitzungsweit gefasst. Sie kann „der herausgeforderte Begleiter fällt“ nicht
+    ausdrücken und schlägt bei jedem Fall eines anderen Begleiters an.
+  - `pull-held-names-enemy` erwartet die Zeilenform von vor A1036. Die Änderung der Zeile ließ die alte Vorhersage stehen.
+  - `bst-chain-carried` greift mit der Situation „crucible“. Seit A1050 nennt der Kopf jeder Sitzung die
+    Crucible-Schichten, also greift sie auch außerhalb des Crucible.
+
+  Nach der REGEL sind sie benannt und nicht umgeschrieben. Beim Fassen jeder neuen Vorhersage prüfe ich ihre Situation
+  gegen den Kopf und gegen frühere Vorhersagen derselben Zeile.
+- *Prüfgrad:* Analyse am Mitschnitt und an der Spur; Compile (0 Warnungen, 0 Fehler); Prüfskripte. Die Wirkung beider
+  Korrekturen zur Laufzeit ist unbelegt. *Vorhersage:* `predictions/2026-12-13.json`, „raise-window-end-no-exception“
+  und „emergency-ahead-waits-for-charge-line-form“.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
