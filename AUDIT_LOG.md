@@ -31462,6 +31462,41 @@ verhindert den zweiten.
 - *Vorhersage:* `predictions/2026-12-13.json`, „crucible-team-safe-win-line-form“ (aus A1059, vor jedem Spiel an die
   neuen Zeilenformen angepasst, jetzt A1060).
 
+### A1061 · Crucible-Laden: nichts verkaufen, was eben gekauft wurde, und nichts ohne Ertrag (13.12.2026)
+- *Anlass:* seine Rüge vom 13.12.2026: „Und du hast im Laden Dinge gekauft, die du danach wieder verkauft hast. Das ist
+  blödsinn“. Einordnung: Rüge, Defekt (Konzept 21, Z30). Geprüft an allen sechs Verkäufen der Spur vom 13.12.2026
+  (drei Läufe auf Brett 3): zwei verkauften Gekauftes, einer davon im selben Laden.
+- *Befund:*
+  - Lauf 2, letzter Laden: Die Heiltranksammlung stand mit Randwert (~2 %) auf der Liste. Nach dem Rundschild fiel sie aus
+    der neu gerechneten Liste; `BuyNext` kaufte sie trotzdem aus der beim Klick gemerkten Liste, und zwar im selben Frame,
+    in dem es den vorigen Kauf bestätigte. Eine Millisekunde danach riet die Liste zum Verkauf („it does nothing after
+    it“), das Stirnband wartete darauf: 210 Marken bezahlt, 189 zurück.
+  - Lauf 3: Heiltrank III im ersten Laden für 250 gekauft; im letzten nach der Engelsrobe als ohne Nutzen für 113
+    verkauft, ohne dass ein Kauf oder Talerregen die Marken brauchte.
+  - Die vier übrigen Verkäufe waren Beute, die im Endkampf nicht wirken konnte.
+- *Ursachen am System:* Die Kaufschleife prüfte nur den Verkauft-Merker, nicht die neu gerechnete Liste. Kein Verkaufsweg
+  (Vorrat `SalePool`, Tausch `TradeFor`, Beuteplatz `SellAdvice`) kannte die Käufe des offenen Ladens. Der Verkauf im
+  letzten Laden (A1027, meine Erweiterung vom Horn auf jedes Stück) verkaufte auch, was im Endkampf wirkt, wenn die Marken
+  nichts trugen.
+- *Behoben* (Konzept 21, „Nichts verkaufen, was eben gekauft wurde“):
+  - `BuyNext` sendet nach einem bestätigten Kauf erst im nächsten Frame weiter und lässt eine Zeile aus, die die neu
+    gerechnete Liste nicht mehr empfiehlt („crucible shop: row N left out - …“). Eine Tauschzeile des Klicks bleibt
+    (`_clickTrades`): Ihr Stück ist vor den Käufen verkauft, und die Liste kann den freien Platz anders füllen.
+  - `_boughtHere` (aus den gekauften Zeilen des Ladens) und `MaySellHere`: Kein Verkaufsweg nimmt eine im offenen Laden
+    gekaufte Kopie.
+  - `LastShopSales`: Im letzten Laden geht ohne Kauf, was im Endkampf nicht wirken kann (`ActsInFinalFight`); was dort
+    wirken kann, nur, solange die Marken am Ende Talerregen ohne die Verkäufe verfehlen und mit ihnen erreichen.
+- *Im Kampf:* Lauf 2 hätte die Sammlung ausgelassen (210 Marken, zwei Rückfragen gespart); Lauf 3 hätte Heiltrank III in den
+  Endkampf mitgenommen. Horn und Seren gehen weiter wie in A1027.
+- *Verworfen:* LP-Gewinn als Lastsenkung in der Skala (neue Rechnung für ein bis zwei Prozent, Mechanik unbelegt; die
+  Prüfung der Kaufschleife fängt jede Verschiebung ab); alle Käufe beim Klick gegen den Endbestand wägen (jede
+  Verschiebung nach dem Klick bliebe unbeachtet).
+- *Prüfgrad:* statisch, Compile (0 Warnungen, 0 Fehler). Die Vorhersage „crucible-last-shop-sale-reason“ verfehlt alle
+  sieben Verkaufszeilen des alten Builds im letzten Laden (Regressionsfall). Sie prüft die Form des Grunds, nicht die Art
+  des Stücks: ein Surrogat. Laufzeit unbelegt.
+- *Vorhersage:* `predictions/2026-12-13.json`, „crucible-shop-left-out-line-form“ und „crucible-last-shop-sale-reason“.
+  Von Hand am nächsten Upload: zu jedem „crucible shop: sold X“ kein „bought row“ desselben Stücks im selben Laden davor.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

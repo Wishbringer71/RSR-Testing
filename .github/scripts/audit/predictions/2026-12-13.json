@@ -47,5 +47,19 @@
   "kind": "each",
   "situation": "crucible team: size - Safe win: ",
   "match": "crucible team: size - Safe win: .+ \\((losses measured for this team: [0-9]+ HP over [0-9]+ uses, the heaviest [0-9]+|no losses measured for this team yet)\\)\\.( The game gave no familiar's rank.*)?$"
+ },
+ {
+  "id": "crucible-shop-left-out-line-form",
+  "archive": "A1061",
+  "kind": "each",
+  "situation": "crucible shop: row \\d+ left out",
+  "match": "crucible shop: row \\d+ left out - the list, weighed again with the purchases before it, no longer recommends it$"
+ },
+ {
+  "id": "crucible-last-shop-sale-reason",
+  "archive": "A1061",
+  "kind": "each",
+  "situation": "crucible shop: sell .+ - the last shop before the final fight",
+  "match": "crucible shop: sell .+ \\(\\+\\d+ tokens\\) - the last shop before the final fight: (it cannot act in the final fight|its tokens reach Talerregen \\(\\d+\\))( - it brings nothing on the way left)?$"
  }
 ]

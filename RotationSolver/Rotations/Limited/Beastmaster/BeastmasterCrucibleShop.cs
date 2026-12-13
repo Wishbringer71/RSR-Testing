@@ -462,6 +462,12 @@ public partial class BeastmasterRotation
 	// A1014: the pieces of the pool the picks need sold - Buy waits for them.
 	private static List<string> _shopSales = [];
 
+	// A1061: the pieces bought in the open shop, one entry each - no way of selling takes them in the same visit.
+	private static readonly List<ushort> _boughtHere = [];
+
+	// A1061: the rows of the click that were trades - bought even when the list, weighed again after their sale, drops them.
+	private static readonly List<int> _clickTrades = [];
+
 	// A1027: the held pieces a trade of the list sells first - row, kind and name, for "Sell and buy".
 	private static readonly List<(ushort Id, bool Gear, string Name)> _shopTradeDrops = [];
 
@@ -483,6 +489,73 @@ public partial class BeastmasterRotation
 	private static bool LastShopSells((ushort Id, bool Gear, int Price, bool ForTokens) piece)
 		=> SpoilsAhead() is 0 && piece.ForTokens && (piece.Gear || !NoItemBonusAtStake);
 
+	/// <summary>
+	/// A1061 (concept 21, "Nichts verkaufen, was eben gekauft wurde"): of the pieces not yet <paramref name="sold"/> the last
+	/// shop may sell without a purchase, the ones it sells and why. A piece that cannot act in the final fight goes (A1027).
+	/// One that can - a healing or protective item, gear - goes only while the tokens at the end, <paramref name="tokens"/>,
+	/// miss Talerregen without the sales and reach it with them, the best paid first until they do: after the last shop
+	/// tokens count only there, and a piece sold for nothing is the reserve against a final fight heavier than measured.
+	/// </summary>
+	private static List<(int Index, string Why)> LastShopSales(List<(ushort Id, bool Gear, int Price, bool ForTokens)> pieces,
+		bool[] sold, int tokens)
+	{
+		var sales = new List<(int, string)>();
+		var acting = new List<int>();
+		for (var i = 0; i < pieces.Count; i++)
+		{
+			if (sold[i] || !LastShopSells(pieces[i]))
+			{
+				continue;
+			}
+
+			if (ActsInFinalFight(pieces[i].Id, pieces[i].Gear))
+			{
+				acting.Add(i);
+			}
+			else
+			{
+				sales.Add((i, "the last shop before the final fight: it cannot act in the final fight"));
+				tokens += pieces[i].Price;
+			}
+		}
+
+		var needed = CrucibleBoard.BonusPoints(CrucibleBoard.ScoreBonus.RollingInRiches) > 0 ? RichesTokens : 0;
+		var offered = 0;
+		foreach (var i in acting)
+		{
+			offered += pieces[i].Price;
+		}
+
+		if (acting.Count == 0 || needed <= 0 || tokens >= needed || tokens + offered < needed)
+		{
+			return sales;
+		}
+
+		acting.Sort((a, b) => pieces[b].Price.CompareTo(pieces[a].Price));
+		foreach (var i in acting)
+		{
+			if (tokens >= needed)
+			{
+				break;
+			}
+
+			sales.Add((i, $"the last shop before the final fight: its tokens reach Talerregen ({needed})"));
+			tokens += pieces[i].Price;
+		}
+
+		return sales;
+	}
+
+	/// <summary>
+	/// A1061: whether a piece can still act in the final fight - gear while worn, an item that heals, protects or raises HP
+	/// in a fight. Not a cure or serum (a kept one is never in the pool: the board inflicts its status), a smoke bomb, the
+	/// Blessed Horn (between fights only), or an item for tokens or spoils.
+	/// </summary>
+	private static bool ActsInFinalFight(ushort id, bool gear)
+		=> gear || CrucibleItems.TryGetValue(id, out var item) && item.Kind is CrucibleItemKind.Heal or CrucibleItemKind.AutoPotion
+			or CrucibleItemKind.Mitigate or CrucibleItemKind.NullifyPhysical or CrucibleItemKind.ReflectMagic
+			or CrucibleItemKind.AbsorbElement or CrucibleItemKind.CureFamiliar or CrucibleItemKind.MaxHp;
+
 	/// <summary>K10: sell what the list sells (A1027), then buy the recommended rows, one at a time, each checked before the next.</summary>
 	public static void RequestCrucibleShop()
 	{
@@ -502,6 +575,12 @@ public partial class BeastmasterRotation
 		}
 
 		sells.AddRange(_shopTradeDrops);
+		_clickTrades.Clear();
+		foreach (var (row, _) in _shopSwaps)
+		{
+			_clickTrades.Add(row);
+		}
+
 		_sellWanted = sells;
 		_shopLastSell = null;
 		_shopWanted = rows;
@@ -759,6 +838,10 @@ public partial class BeastmasterRotation
 
 			_ = wanted.Remove(last.Row);
 			DefenseTrace.Line($"crucible shop: bought row {last.Row}");
+
+			// A1061: the next row waits for the list weighed with what this purchase holds now - sent in the same frame, it
+			// went on the list of the click (13.12.2026: a Beast Potion Kit the list had dropped, bought and sold again).
+			return;
 		}
 
 		if (wanted.Count == 0)
@@ -773,6 +856,24 @@ public partial class BeastmasterRotation
 		if (row >= stock.Count || stock[row].Bought || !stock[row].Listed)
 		{
 			_ = wanted.Remove(row);
+			return;
+		}
+
+		// A1061: only a row the list still recommends with what the purchases before it hold - one it dropped brings
+		// nothing, and the last shop would sell it again.
+		// A trade of the click stays: its piece went before the purchases, and the list weighed again with the slot it freed
+		// may fill that slot otherwise.
+		var listed = _clickTrades.Contains(row);
+		foreach (var pick in CrucibleShopRecommendation)
+		{
+			listed |= pick.Row == row;
+		}
+
+		if (!listed)
+		{
+			_ = wanted.Remove(row);
+			DefenseTrace.Line($"crucible shop: row {row} left out - the list, weighed again with the purchases before it, "
+				+ "no longer recommends it");
 			return;
 		}
 
@@ -865,9 +966,14 @@ public partial class BeastmasterRotation
 		var loads = CrucibleBoard.Loads;
 		var stretch = CrucibleBoard.FightsPerStretch;
 		var boughtRows = 0;
+		_boughtHere.Clear();
 		foreach (var entry in stock)
 		{
 			boughtRows += entry.Bought ? 1 : 0;
+			if (entry.Bought && entry.Item is > 0 and <= ushort.MaxValue)
+			{
+				_boughtHere.Add((ushort)entry.Item);
+			}
 		}
 
 		var key = (budget, boughtRows, owned.Count, heldItems.Count, board,
@@ -1103,13 +1209,11 @@ public partial class BeastmasterRotation
 				}
 			}
 
-			// A1027: the last shop - whatever of no use may go for tokens goes, bought for or not.
-			for (var i = 0; i < pool.Count; i++)
+			// A1027, A1061: the last shop - what of no use cannot act in the final fight goes, bought for or not; what can,
+			// only for Talerregen.
+			foreach (var (i, why) in LastShopSales(pool, sold, tokensHeld + proceeds - spent))
 			{
-				if (!sold[i] && LastShopSells(pool[i]))
-				{
-					Sell(i, "the last shop before the final fight: it does nothing after it");
-				}
+				Sell(i, why);
 			}
 
 			for (var i = 0; i < pool.Count; i++)
@@ -1140,13 +1244,11 @@ public partial class BeastmasterRotation
 		else if (keepSpending)
 		{
 			// A1027: Geizhals spends no token on a sale - the last shop sells there too, untouched by the purchases.
-			foreach (var piece in SalePool(heldItems, owned, board))
+			var unsold = SalePool(heldItems, owned, board);
+			foreach (var (i, why) in LastShopSales(unsold, new bool[unsold.Count], tokensHeld))
 			{
-				if (LastShopSells(piece))
-				{
-					sales.Add(new CrucibleSellAdvice(ClientItemName(piece.Id, EnglishItemName(piece.Id)), piece.Price,
-						"the last shop before the final fight: it does nothing after it", piece.Id, piece.Gear));
-				}
+				sales.Add(new CrucibleSellAdvice(ClientItemName(unsold[i].Id, EnglishItemName(unsold[i].Id)), unsold[i].Price, why,
+					unsold[i].Id, unsold[i].Gear));
 			}
 		}
 

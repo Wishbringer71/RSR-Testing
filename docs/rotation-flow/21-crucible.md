@@ -635,7 +635,8 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
     Schatz-Skala (A657). Grund: Vorher rechnete die Liste es als zweites Stück auf das erste (erlittener Schaden −15 %
     zweimal) und empfahl die Mithril-Rüstung für 858 Marken, die du trugst; „Buy" endete an der abgelehnten Zeile.
     *Was gilt:* Solange der Laden offen ist, zeigt das Fenster „RSR - Crucible shop" eine Kaufliste mit Preis und Grund
-    je Posten; „Buy" kauft sie Zeile für Zeile, geprüft am Verkauft-Merker. Fragt das Spiel nach, wartet RSR auf deine
+    je Posten; „Buy" kauft sie Zeile für Zeile, geprüft am Verkauft-Merker, und jede erst, wenn die Liste sie mit dem
+    Bestand nach den vorigen Käufen noch empfiehlt (A1061, unten „Nichts verkaufen, was eben gekauft wurde, und nichts ohne Ertrag“). Fragt das Spiel nach, wartet RSR auf deine
     Antwort: nach Ja die nächste Zeile, nach Nein endet der Kauf; ebenso, wenn das Spiel eine Zeile nicht annimmt (ob der
     Kauf nachfragt, ist unbelegt – BeastHelper be40a1e beantwortet eine Kaufrückfrage, „noch nicht im Spiel bestätigt").
     Ohne den Klick kauft RSR nichts (wie K7, Entscheidung C in A533: ein Schritt, den keiner zurücknimmt, nur auf deinen
@@ -1579,9 +1580,10 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
        Weg trägst (K15). Ein gefallener Begleiter fehlt in jedem weiteren Kampf; das Horn gibt ihn sicher zurück.
     3. *Halten und Verkaufen:* Gehalten wird das Horn, solange ein Begleiter gefallen ist oder vor dem Endkampf noch ein
        Kampf liegt, in dem einer fallen kann. Im letzten Laden ohne gefallenen Begleiter kann es nichts mehr bewirken: Es
-       hat dann den Wert 0 und geht mit dem Vorrat (A1014), wenn ein Kauf seine 135 Marken oder seinen Platz braucht.
-       Sonst bleibt es; Marken ohne Kauf bringen nach dem letzten Laden nichts, ein gehaltener Gegenstand kann für
-       Sammelleidenschaft zählen.
+       hat dann den Wert 0 und geht mit dem Vorrat (A1014), wenn ein Kauf seine 135 Marken oder seinen Platz braucht,
+       und sonst auch ohne Kauf, weil es im Endkampf nicht wirken kann (A1027, „Im letzten Laden und durch RSR selbst“).
+       Es bleibt, solange Sammelleidenschaft auf dem Spiel steht oder Sparsamkeit steht. Ein Stück, das im Endkampf
+       wirken kann, geht ohne Kauf nur für Talerregen (A1061).
     4. Die Zeile nennt die gemessene Sturzrate und die Kämpfe bis zum Endkampf, also die erwarteten Stürze, oder dass
        keiner mehr möglich ist.
   - *SWOT:* Stärke: Ein gefallener Begleiter kämpft wieder, auch im Endkampf. Schwäche: Ein Horn hält einen Platz, bis
@@ -2961,7 +2963,8 @@ on a pack once a fight, all of them in the final fight (Crucible only)".
            „Verworfen“ (a) und (b)).
          - (D) verengt den Fall: Jedes Stück ohne Nutzen ist im letzten Laden gleich überflüssig (Universell zuerst).
        - *Regel:* Im letzten Laden (kein Kampf mehr vor dem Endkampf) verkauft die Liste jedes Stück ohne Nutzen aus dem
-         Vorrat, das für Marken gehen darf, auch ohne Kauf.
+         Vorrat, das für Marken gehen darf, auch ohne Kauf – eines, das im Endkampf wirken kann, seit A1061 nur für
+         Talerregen (unten).
          - Nicht, solange Sammelleidenschaft auf dem Spiel steht oder die Ausrüstung für Wettrüsten zählt. Das ist die
            bestehende Sperre „für Marken“.
          - Nicht ein Gegenstand, solange Sparsamkeit steht. Ob ein Verkauf als Benutzung zählt, ist unbelegt; der Preis
@@ -2975,14 +2978,100 @@ on a pack once a fight, all of them in the final fight (Crucible only)".
          - Nach deinem „Ja“ prüft RSR, dass das Stück fehlt. Fehlt es nach einem GCD nicht, hält RSR an.
          - Danach kauft „Buy“ wie bisher.
        - *Gegenthese:* „Ein Verkauf ohne Kauf bringt keine Punkte.“ Er kostet keine, solange Sparsamkeit und
-         Sammelleidenschaft ausgenommen sind. Die Marken zählen für Talerregen, und das Stück wirkt nach diesem Laden
-         nicht mehr.
+         Sammelleidenschaft ausgenommen sind und das Stück im Endkampf nicht wirken kann. Für ein Stück, das dort wirkt,
+         hält die Gegenthese, solange die Marken Talerregen nicht erreichen (A1061, unten).
        - *Falsifikation, ausgeliefert und nichts ändert sich?*
          - Steht Sparsamkeit noch, bleibt ein Gegenstand liegen; die Zeile nennt den Grund.
          - Drückst du „Sell and buy“ nicht, verkauft RSR nichts.
          - Kein Defekt? Widerlegt: Das Horn blieb liegen.
        - *Tragende Annahme:* Rückruf und Platz nach Daedalus. Messweg: die Spurzeilen „crucible shop: selling …“ und
          „sold …“ (Vorhersage `crucible-sale-confirmed`).
+       - *Nichts verkaufen, was eben gekauft wurde, und nichts ohne Ertrag* (A1061; seine Rüge vom 13.12.2026: „Und du
+         hast im Laden Dinge gekauft, die du danach wieder verkauft hast. Das ist blödsinn“; Einordnung: Rüge, Defekt):
+         - *Befund (Spur 13.12.2026, alle sechs Verkäufe der drei Läufe auf Brett 3):*
+           - Lauf 2, letzter Laden, 17:27: Die Liste nannte Antiparalyse-Serum II, Rundschild (Punkte), Heiltranksammlung
+             („~2 % of the ~52 % your healing leaves“), Heiltrank III und Verdrehtes Stirnband. Nach dem Rundschild maß RSR
+             den schwersten Kampf mit 27 statt 28 % deiner LP, und die neu gerechnete Liste ließ die Sammlung fallen. „Sell
+             and buy“ klickte sie trotzdem: Es arbeitete die beim Klick gemerkte Liste ab und sandte die nächste Zeile im
+             selben Frame, in dem es den vorigen Kauf bestätigte, also vor der neuen Rechnung. Eine Millisekunde nach dem
+             Kauf riet die Liste zum Verkauf („the last shop before the final fight: it does nothing after it“), und das
+             Stirnband wartete darauf: 210 Marken bezahlt, 189 zurück, zwei Rückfragen mehr.
+           - Lauf 3: Heiltrank III im ersten Laden für 250 Marken gekauft (heilt ~36 %, schwerster Kampf 62 %). Im letzten
+             Laden senkte die Engelsrobe den Bedarf des schwersten Wegs von 100 auf 86 %; danach galt der Trank als ohne
+             Nutzen und ging für 113 Marken. Talerregen stand nicht auf dem Spiel („1629 tokens and 0 to come“), gekauft
+             wurde danach nichts: Die Marken brachten nichts, und der Endkampf verlor einen Trank, den K8 unter der Linie
+             getrunken hätte, wäre er schwerer ausgefallen als gemessen.
+           - Die übrigen vier Verkäufe waren Beute: Antiblind-Serum II zweimal, Blitzresistenzmittel I, Horn der Rückkehr.
+             Sie konnten im Endkampf nicht wirken (kein Kampf des Bretts setzt ihren Zustand; das Horn wirkt nur zwischen
+             Kämpfen). Lauf 1 verkaufte das Serum für den Platz der Beute; die drei im letzten Laden brachten Marken, die
+             nichts mehr kauften. Gekauftes wurde also zweimal verkauft, einmal im selben Laden.
+         - *Ursachen:*
+           1. Die Kaufschleife prüfte eine Zeile nur am Verkauft-Merker, nicht daran, ob die Liste sie mit dem Bestand nach
+              den vorigen Käufen noch empfiehlt.
+           2. Ein Kauf mit Randwert fällt schon bei kleinen Verschiebungen der Messung auf null; hier rechnete die Liste die
+              Lasten des Rundschilds noch als Anteil an den alten LP. Welche Verschiebung es ist, ist gleich: Ursache 1 lässt
+              jede durch.
+           3. Der Verkauf im letzten Laden (A1027) verkaufte jedes Stück ohne Nutzen, auch wenn die Marken weder einen Kauf
+              noch Talerregen tragen. Für ein Stück, das im Endkampf wirken kann, bringt der Verkauf dann nichts und nimmt
+              die Reserve gegen einen Endkampf, der schwerer ausfällt als der schwerste gemessene.
+           4. Kein Verkaufsweg – Vorrat, Tausch, Platz für die Beute – kannte, was im selben Laden gekauft wurde.
+         - *Optionen:*
+           - (0) belassen.
+           - (A) „Sell and buy“ kauft eine Zeile nur, solange die mit dem Bestand nach den vorigen Käufen neu gerechnete
+             Liste sie empfiehlt; nach jedem bestätigten Kauf wartet es auf diese Rechnung.
+           - (B) A, und ein im offenen Laden gekauftes Stück steht in keinem Verkaufsweg: weder im Vorrat noch als Tausch
+             noch für die Beute.
+           - (C) B, und im letzten Laden geht ohne Kauf ein Stück, das im Endkampf wirken kann (Heil-, Schutz- und
+             Auto-Trank-Gegenstände, Ausrüstung), nur, solange seine Marken Talerregen am Ende erreichen.
+           - (D) Die Skala rechnet den LP-Gewinn eines Stücks als Senkung der Lastanteile, damit die Liste in sich stimmt.
+           - (E) Beim Klick alle Käufe gemeinsam gegen den Endbestand wägen und danach nicht mehr prüfen.
+         - *SWOT:*
+           - (0): Schwäche: Marken und Rückfragen für nichts. Bedrohung: Ein Trank fehlt im Endkampf.
+           - (A): Stärke: Gekauft wird nur, was der Bestand nach den vorigen Käufen noch braucht, gleich welche Messung sich
+             verschiebt. Schwäche: Die Liste im Fenster kann länger sein, als gekauft wird; die Spur nennt jede ausgelassene
+             Zeile mit Grund. Bedrohung: Eine Zeile mit Randwert fällt aus, die bei anderer Reihenfolge gekauft worden wäre;
+             Preis höchstens ihr Randwert.
+           - (B): Stärke: Was der Laden eben kaufte, verkauft er im selben Besuch nicht, auch nicht für Platz oder Marken
+             eines späteren Kaufs – sonst war der frühere Kauf der Fehler, und (A) verhindert den späteren. Schwäche: Wird
+             ein gekauftes Stück durch einen späteren Kauf wertlos, bleibt es liegen; Preis höchstens sein Verkaufspreis.
+           - (C): Stärke: Ein Verkauf, dessen Marken nichts tragen, unterbleibt; die Reserve bleibt. Was im Endkampf nicht
+             wirken kann, geht weiter wie in A1027 – das war der Fall seiner Frage zum Horn. Schwäche: Ein Platz bleibt
+             belegt, den nach dem letzten Laden nichts mehr braucht – ohne Preis.
+           - (D): Stärke: Die Liste stimmt in sich. Schwäche: neue Rechnung für ein bis zwei Prozent, und ob die LP beim
+             Anlegen mitsteigen, ist unbelegt; (A) fängt die Folge ohnehin ab. Verworfen: neue Mechanik ohne Anforderung,
+             die (A) schon trägt.
+           - (E): Jede Verschiebung nach dem Klick bliebe unbeachtet; das ist Ursache 1 in anderer Form. Verworfen.
+         - *Wahl:* (C) mit (A) und (B).
+         - *Regel:*
+           - „Sell and buy“ sendet nach einem bestätigten Kauf die nächste Zeile erst im nächsten Frame, nach der neuen
+             Rechnung. Empfiehlt die Liste die Zeile dann nicht mehr, lässt RSR sie aus, schreibt „crucible shop: row N left
+             out - …“ und kauft die nächste. Ausgenommen ist eine Tauschzeile des Klicks: Ihr Stück ging vor den Käufen, und
+             die Liste, mit dem freien Platz neu gerechnet, kann ihn anders füllen; ohne sie wäre es verkauft und nichts
+             gekauft.
+           - Was im offenen Laden gekauft wurde, je Stück gezählt, steht in keinem Verkaufsweg. Ein älteres Stück desselben
+             Gegenstands bleibt verkäuflich.
+           - Im letzten Laden geht ohne Kauf weiter, was im Endkampf nicht wirken kann. Ein Stück, das dort wirken kann,
+             geht nur, solange die Marken am Ende ohne es Talerregen verfehlen und mit den Verkäufen erreichen – das am
+             besten bezahlte zuerst, bis es reicht; sonst keines.
+         - *Gegenthesen:*
+           - „Ein Stück ohne Nutzen für Marken zu verkaufen, ist nie falsch.“ Widerlegt für den Fall ohne Verwendung: Nach
+             dem letzten Laden zählen Marken nur für Talerregen. Ohne ihn ist der Erlös null, der Trank aber im Endkampf
+             einsetzbar.
+           - „Ein Trank aus einem früheren Laden, der jetzt einen Kauf bezahlt, ist auch gekauft und verkauft.“ Bleibt
+             erlaubt: Der Bedarf hat sich geändert, und der Erlös kauft, was die Skala höher wiegt; die Spur nennt beide
+             Seiten. Preis: der Unterschied von Kauf- zu Verkaufspreis.
+         - *Falsifikation:*
+           - *Kein Defekt:* widerlegt, zwei Fälle in einer Sitzung.
+           - *Option falsch:* (A) lässt eine Zeile aus, die nur kurz aus der Liste fällt, weil eine Messung im Laden
+             schwankt. Die Liste wird nur bei geändertem Schlüssel neu gerechnet (Marken, gekaufte Zeilen, Bestand, Brett,
+             Lasten); im Laden ändern sich die Lasten nicht. Preis: ein Kauf mit Randwert.
+           - *Ausgeliefert, und nichts ändert sich – warum?* Wenn der Bestand im Frame der Bestätigung noch alt wäre,
+             rechnete die Liste mit ihm. Die Spur vom 13.12. zeigt den neuen Bestand im selben Frame („5 item slot(s) free“
+             nach dem Kauf, der Verkaufsrat zur gekauften Sammlung eine Millisekunde danach).
+         - *Vorhersage:* `crucible-shop-left-out-line-form` (Form der Zeile) und `crucible-last-shop-sale-reason`
+           (jeder Verkauf im letzten Laden ohne Kauf nennt seinen Grund: wirkt nicht im Endkampf oder erreicht
+           Talerregen). Dass kein im selben Laden gekauftes Stück verkauft wird, prüft keine Zeilenform; von Hand am
+           nächsten Upload: je „crucible shop: sold X“ kein „bought row“ desselben Stücks im selben Laden davor.
   - *Im Kampf, nachgerechnet:*
     - *Brett 2, 30.11.2026:* Erster Laden, sieben Plätze frei. Bis zum Endkampf liegen drei Beutefenster (Kämpfe 8, 10
       und 11), mal 1,78 sind 5,3 Gegenstände erwartet. Damit bleibt ein Platz für Käufe der Skala: ein Trank statt zwei
@@ -3488,6 +3577,7 @@ on a pack once a fight, all of them in the final fight (Crucible only)".
   | Z26 | „ziel ist es, legendär und besser zu erreichen. score soll darauf hinarbeiten“ (Vorgabe, 13.12.) | unter Score der Kader mit den meisten Punkten, den die gemessenen Verluste tragen: verkleinert nur auf eine Größe, die Punkte bringt, und dort die größte – Rollen, dann je Schwäche der stärkste, der sie trifft, dann die Stärksten nach LP auf dem Kampfrang (A807); in voller Größe nach Kampfrang und Schwäche, gegen gemessene Gefahr der Tausch nach LP | `FewestStrong`, `ChooseTeam` | Spur „crucible team: size - Score: …“ |
   | Z27 | „safewin soll im gegenzug zu leveling nur dann zu levelnde begleiter hinzufügen, wenn es dennoch safe ist“ (Präzisierung von Z5, 13.12.) | Safe win nimmt einen Begleiter, der levelt, nur, solange der Kader nicht gefährdet ist; gemessen gefährdet oder ungemessen tritt an seine Stelle ein stärkerer | `RecommendCrucibleTeam` (Safe win), `Strengthen` | Spur „crucible team: size - Safe win: …“ |
   | Z28 | „Safewin soll einen sicheren Sieg gewährleisten bei dabei bestmöglichen Score“ (Präzisierung von Z5 und Z27, 13.12.) | Safe win in dieser Ordnung: gemessen sicher (ungemessen zählt als gefährdet), dann die meisten Punkte, dann Nachzügler. Den Kader für die Punkte wählt Safe win wie Score (Größe nach Punkten, Team einer Gattung), aber nur, wo er gemessen nicht gefährdet ist; Begleiter unter der Levelgrenze nehmen danach nur Plätze außerhalb des Kerns und der kleinsten tragenden Zahl ein, je einer nur, solange der Kader gemessen nicht gefährdet bleibt | `RecommendCrucibleTeam` (Safe win), `ScoreTeam`, `AddLaggers` | Spur „crucible team: size - Safe win: …“ |
+  | Z30 | „Und du hast im Laden Dinge gekauft, die du danach wieder verkauft hast. Das ist blödsinn“ (Rüge, 13.12.) | kein Kauf, den die Liste nach den vorigen Käufen nicht mehr empfiehlt; kein Verkauf eines im selben Laden gekauften Stücks; im letzten Laden ohne Kauf kein Verkauf eines im Endkampf wirksamen Stücks außer für Talerregen (A1061, „Nichts verkaufen, was eben gekauft wurde“) | `BuyNext`, `SalePool`, `LastShopSales`, `MaySellHere` | Spur „crucible shop: row N left out - …“; Verkaufsgrund im letzten Laden |
   *Grundlagen (belegt):* Der Levelcap ist der Synchronrang des Bretts (`XBMContent`, Spalte 36: 5, 10, 15, 20, 25); wer
   darüber steht, kämpft mit ihm, wer darunter steht, mit dem eigenen. Jeder Begleiter im Kader bekommt Erfahrung, mit
   oder ohne Horn (sein Hinweis), höchstens 255 je Lauf, nach Rang gegenüber dem Brett

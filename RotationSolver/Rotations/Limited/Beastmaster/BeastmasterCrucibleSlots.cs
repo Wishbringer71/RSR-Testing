@@ -211,6 +211,38 @@ public partial class BeastmasterRotation
 		return false;
 	}
 
+	/// <summary>
+	/// A1061 (concept 21, "Nichts verkaufen, was eben gekauft wurde"): whether a held copy of <paramref name="id"/> may be sold
+	/// in the open shop - not while every copy held was bought in it: a piece bought and sold in one visit was the wrong
+	/// purchase. A piece of gear is held once.
+	/// </summary>
+	private static bool MaySellHere(ushort id, List<ushort> heldItems, bool gear)
+	{
+		var bought = 0;
+		foreach (var here in _boughtHere)
+		{
+			bought += here == id ? 1 : 0;
+		}
+
+		if (bought == 0)
+		{
+			return true;
+		}
+
+		if (gear)
+		{
+			return false;
+		}
+
+		var held = 0;
+		foreach (var copy in heldItems)
+		{
+			held += copy == id ? 1 : 0;
+		}
+
+		return held > bought;
+	}
+
 	/// <summary>The row of a piece of gear in <c>XBMItem</c>; 0 when the table does not hold it.</summary>
 	private static ushort GearIdOf(CrucibleGear piece)
 	{
@@ -322,10 +354,12 @@ public partial class BeastmasterRotation
 		var armory = CrucibleBoard.BonusPoints(CrucibleBoard.ScoreBonus.WalkingArmory) > 0;
 		var hoarder = HoarderBonusAtStake;
 		var candidates = new List<(ushort Id, bool Gear, int Price)>();
+		// A1061: the copies bought in the open shop stay.
+		var boughtHere = new List<ushort>(_boughtHere);
 		foreach (var piece in owned)
 		{
 			var id = GearIdOf(piece);
-			if (id != 0 && !KeptPiece(id, harms) && !(lastShop && piece.MaxHp > 0f))
+			if (id != 0 && !boughtHere.Remove(id) && !KeptPiece(id, harms) && !(lastShop && piece.MaxHp > 0f))
 			{
 				candidates.Add((id, true, SellPriceOf(id)));
 			}
@@ -334,7 +368,7 @@ public partial class BeastmasterRotation
 		foreach (var id in heldItems)
 		{
 			if (items.TryGetValue(id, out var item) && item.Kind is not (CrucibleItemKind.Damage or CrucibleItemKind.Buff)
-				&& !KeptPiece(id, harms))
+				&& !boughtHere.Remove(id) && !KeptPiece(id, harms))
 			{
 				candidates.Add((id, false, SellPriceOf(id)));
 			}
@@ -473,7 +507,7 @@ public partial class BeastmasterRotation
 				foreach (var piece in restGear)
 				{
 					var id = GearIdOf(piece);
-					if (id != 0 && !KeptPiece(id, harms) && !(lastShop && piece.MaxHp > 0f))
+					if (id != 0 && MaySellHere(id, restHeld, true) && !KeptPiece(id, harms) && !(lastShop && piece.MaxHp > 0f))
 					{
 						ids.Add(id);
 					}
@@ -484,7 +518,7 @@ public partial class BeastmasterRotation
 				foreach (var id in restHeld)
 				{
 					if (items.TryGetValue(id, out var item) && item.Kind is not (CrucibleItemKind.Damage or CrucibleItemKind.Buff)
-						&& !KeptPiece(id, harms) && !ids.Contains(id))
+						&& !ids.Contains(id) && MaySellHere(id, restHeld, false) && !KeptPiece(id, harms))
 					{
 						ids.Add(id);
 					}
@@ -552,7 +586,8 @@ public partial class BeastmasterRotation
 				foreach (var piece in owned)
 				{
 					var id = GearIdOf(piece);
-					if (id != 0 && seen.Add(id) && !KeptPiece(id, harms) && HeldWorth(id, heldItems, owned, load) <= 0f)
+					if (id != 0 && seen.Add(id) && MaySellHere(id, heldItems, true) && !KeptPiece(id, harms)
+						&& HeldWorth(id, heldItems, owned, load) <= 0f)
 					{
 						useless.Add((id, SellPriceOf(id)));
 					}
@@ -563,7 +598,7 @@ public partial class BeastmasterRotation
 				foreach (var id in heldItems)
 				{
 					if (seen.Add(id) && items.TryGetValue(id, out var item) && item.Kind is not (CrucibleItemKind.Damage or CrucibleItemKind.Buff)
-						&& !KeptPiece(id, harms) && HeldWorth(id, heldItems, owned, load) <= 0f)
+						&& MaySellHere(id, heldItems, false) && !KeptPiece(id, harms) && HeldWorth(id, heldItems, owned, load) <= 0f)
 					{
 						useless.Add((id, SellPriceOf(id)));
 					}
