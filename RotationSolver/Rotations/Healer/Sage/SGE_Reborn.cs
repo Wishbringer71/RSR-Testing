@@ -967,7 +967,7 @@ public sealed partial class SGE_Reborn : SageRotation
 
 		// Concept 01, "Phlegma vor dem Flächenschaden" (A1054): ahead of Dyskrasia, which takes every GCD in a pack and
 		// let the charges overflow; under Eukrasia the eukrasian action it was set for goes first (the countdown's dot).
-		if (!HasEukrasia && PhlegmaPvE.CanUse(out act, usedUp: IsMoving || PhlegmaPvE.Cooldown.WillHaveXChargesGCD(2, 1)))
+		if (!HasEukrasia && PhlegmaPvE.CanUse(out act, usedUp: IsMoving || PhlegmaPvE.Cooldown.WillHaveXChargesGCD(PhlegmaPvE.Cooldown.MaxCharges, 1)))
 		{
 			return true;
 		}
