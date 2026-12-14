@@ -21,8 +21,8 @@
   },
   {
    "repo": "awgil/ffxiv_bossmod",
-   "commit": "5d026337306f7be4261f7e9d7c0114a4a71e68ad",
-   "date": "2026-12-13",
+   "commit": "0be4fc0c6033342b9a0e60d22173d415d2a18959",
+   "date": "2026-12-14",
    "use": "BossMod (Original)"
   },
   {
@@ -99,8 +99,8 @@
   },
   {
    "repo": "LTS-FFXIV/RebornMaterial",
-   "commit": "fecbfe0ea82ebfae31d4deff6617100621efe5bf",
-   "date": "2026-12-13",
+   "commit": "65ec99c6d5236b3fbed4bd535b9972d20d1d1b76",
+   "date": "2026-12-14",
    "use": "Oberfläche (Hilfsfenster)"
   },
   {

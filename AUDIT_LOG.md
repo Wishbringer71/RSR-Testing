@@ -31580,6 +31580,37 @@ verhindert den zweiten.
   Arbeit im TODO („Changelog-Prüfung der Paketoberfläche“).
 - *Prüfgrad:* statisch (Diff und Herkunft je Fundstelle), Prüfskripte. Keine Laufzeitfrage.
 
+### A1064 · Upstream 7.5.8.23: RebornMaterial 7.5.8.18, Steuerfenster beim Einklappen; Quellen (14.12.2026)
+- *Anlass:* Sync am Auftragsende (Skill `upstream-sync`), nach A1063.
+- *Upstream:* 9e2fe5629 (13.12.2026, Tag 7.5.8.23) und Merge ff2199884. RebornMaterial 7.5.8.15 → 7.5.8.18
+  (`RotationSolver.csproj`, `packages.lock.json`). `StateControlWindow` und `FullControlWindow`: Solange das Fenster
+  eingeklappt ist, schaltet es das Ein- und Ausblenden ab und setzt Größe und Lage nicht zurück; beim Schließen gibt es
+  das Ausblenden wieder frei. Im Spiel: Ein eingeklapptes Steuerfenster blendet nicht mehr ein und aus und springt
+  nach „Größe zurücksetzen“ nicht auf die volle Größe, solange es eingeklappt ist. Der Fork hat an beiden Fenstern nichts
+  Eigenes (`git log upstream/main..HEAD --no-merges` leer), Konzept 03 („Hilfsfenster“) nennt das Einklappen nicht; kein
+  Leser von `DisableFadeInFadeOut` außerhalb der beiden Dateien. Keine Synergie, kein Widerspruch zu einer Regel des
+  Forks; keine Kampfregel berührt.
+- *Merge:* in den Arbeits-Branch (d393e781f), ohne Konflikt; Fork-Version 7.5.8.23+wsh1 (f33538c35). Nicht in main:
+  Ein Merge in main (Konflikte in `BRD_Reborn.cs` und `RotationUpdater.cs`, aufgelöst wie in 69e4b4393, beide Seiten
+  gleich deren Eltern) schlug in `run_ci_checks.py` an drei Prüfungen an, deren Behebung nur im Arbeits-Branch liegt:
+  `scan18.py` (`UiCompactLayout` aus 7.5.8.22 ohne Leser, Ausnahme im Branch), `check_doc_references.py` (Konzept 10
+  zitiert `RotationConfigBase.cs:240`, im Branch 243) und `check_bmr_contract.py` (BossModReborn verschob
+  `AIHints.cs` nach `BossMod/Encounters/`, 6489ec632; im Branch nachgezogen). Das Pre-Push-Gate hätte main nicht
+  durchgelassen; die lokalen Commits auf main sind verworfen, main kommt mit dem PR nach. `check_release_note.py`
+  blockiert main dagegen nicht: Das Gate überspringt es dort (`pre_push_gate.py`). A1054 nannte es als Grund – falsch,
+  widerrufen in C251.
+- *Referenzen gegen Dalamud* (RebornMaterial geändert, Konzept 24): `.github/tools/refscan/run.sh` am gebauten Branch:
+  Selbsttest ok; RebornMaterial 399, ECommons 1167, RotationSolver 1769 Memberverweise, je 0 ungelöst, keine Zeile
+  „MISSING“. Die nicht geprüften Verweise auf generische Typinstanzen sind die Grenze des Werkzeugs.
+- *Quellen* (`check_source_updates.py`): awgil/ffxiv_bossmod 0be4fc0c6 (13.12.2026) ändert nur das Modul A15 King
+  Behemoth des Originals; RSR liest BossModReborn, kein Nutzen. LTS-FFXIV/RebornMaterial fc0091c und 65ec99c6d
+  (13.12.2026): Fenstergröße wird beim Schließen im eingeklappten Zustand richtig gespeichert, Combo- und
+  Schiebereglerdetails; im Tag 7.5.8.18, also die Fassung, die RSR jetzt bezieht; kein Fork-Code berührt. Beide mit
+  `--record` eingetragen. Landelor/XelsCombatAI weiter nicht erreichbar.
+- *Prüfgrad:* Compile (0 Warnungen, 0 Fehler), Referenzprüfung, `run_ci_checks.py` 72 Schritte ohne Fehlschlag,
+  `check_fork_version.py --require-tags`. Das Verhalten der Fenster im Spiel ist nicht beobachtet; es ist Upstreams
+  Oberflächenkorrektur ohne Kampfwirkung.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
@@ -31985,3 +32016,4 @@ geben den Stand vom 14.10.2026 wieder.
 | C248 | Konzept 08, Tabelle der gelernten Dateien (A995): „Ein veralteter Eintrag kostet höchstens einen Versuch, den `SleepOutcomes` danach als nicht stoppbar sperrt“ | Widerlegt in A1049: `SleepOutcomes` sperrt nur, was ein Schlaf nicht stoppt; stoppt er das Wirken, kehrt der Stopp bei jedem Cast wieder. Seitdem Sichtungen je Spielversion. |
 | C249 | A1059 und Konzept 21: „Safe win erfüllt die Vorgabe schon“ (Z27), Antwort auf seine Frage, warum Safe win keinen besseren Rang bringt als Level | Widerrufen in A1060: Die Bauart erfüllte Z27, aber nicht seine Frage; ein Kader aus den Rangniedrigsten bekommt keine Punkte für In Unterzahl. Seine Präzisierung (Z28): sicher, dann bestmöglicher Score. |
 | C250 | Konzept 21 und Commit c8a407cc8 (A1062, erste Fassung): „Ein verlorener oder verlassener Lauf zählt als nicht getragen“; Score wählt nach Chance mit und ohne Rast | Widerrufen in A1062 nach der Prüfrunde: Der Code schrieb einen Lauf als beendet, sobald der Endkampf endete, auch bei gefallenem Spieler oder Verlassen mitten im Endkampf; die Rast-Variante baute auf Rasten, die K10 nicht zusagt. Neu: Ausgang je Lauf (gewonnen nur bei lebendem Spieler im Brett), keine Rast-Wiedergabe. |
+| C251 | A1054 (13.12.2026): main nicht gemergt, weil dort `check_release_note.py` anschlage und das Pre-Push-Gate main nicht durchließe | Widerrufen in A1064: Das Gate überspringt `check_release_note` bei einem Push auf main. Was main tatsächlich sperrte, waren Prüfungen, deren Behebung nur im Arbeits-Branch lag (`scan18.py`, `check_doc_references.py`, `check_bmr_contract.py`); die Entscheidung, main mit dem PR nachzuziehen, bleibt, ihr Grund ist ein anderer. |
