@@ -31561,6 +31561,25 @@ verhindert den zweiten.
   Läufen auf einem Brett nennt die Zeile „crucible team: size - Score: …“ gewonnene von gezählten Läufen; zu jeder Zeile
   „run recorded - … won“ folgt eine Abrechnung „crucible result: …“ desselben Laufs, zu „lost“ keine.
 
+### A1063 · CHANGELOG: Abschnitte für 7.5.8.16+wsh1 und 7.5.8.19+wsh1 nachgetragen (14.12.2026)
+- *Anlass:* seine Frage vom 14.12.2026: „kann es sein, dass du das changelog.md nicht weiter gepflegt hast?“ Ja: der
+  letzte Abschnitt war 7.5.8.12+wsh2; die Releases 7.5.8.16+wsh1 (09.12.) und 7.5.8.19+wsh1 (12.12.) hatten keinen.
+- *Messung:* Diff aller Zeilen, die mit `public` oder `protected` beginnen, unter `RotationSolver/` von 636b14651
+  (7.5.8.12+wsh2) bis c4214b0bd: 92 Zeilen. Je Fundstelle Herkunft (`git log -S`, Vorfahre von `upstream/main` oder
+  nicht) und Sichtbarkeit des umgebenden Typs. Upstream: `Configs.IsMainWindowLock`, `WindowOpacities`,
+  `WindowBlurs`, `RotationConfigCombo.IsSegmented`/`Segments`, `RotationConfigAttribute.Segmented`, PLD-PvP
+  `GuardianUsage`, `WaitingForActionUpdate`/`HoldAutomaticAbilities` – nicht Sache des Fork-Changelogs. Fork, aber in
+  internen Typen (`Configs`, `ActionTooltip`, `HitSeries`, `Watcher.AreaSeries`, `CrucibleBoard`, Oberfläche): keine
+  Paketoberfläche. Fork auf der Paketoberfläche: 7.5.8.16+wsh1 `BeastmasterRotation.CrucibleSellAdvice` und
+  `CrucibleShopSells` (2036c83be, A1009); 7.5.8.19+wsh1 `CustomRotation.TankRangedPickUp` und `ProvokeGCD` in den vier
+  Tank-Basisklassen (f3cd8f86a, A1035). Seit 7.5.8.19+wsh1 keine.
+- *Ursache am System:* Die Pflege hing an keiner geschriebenen Regel und an keiner Prüfung; `release-texte.md` nannte nur
+  den Release-Text. Die Suche über Zeilenanfänge ist eine Messung von Hand, sie sieht keine Änderung an einem Member,
+  dessen Deklaration nicht mit dem Schlüsselwort beginnt.
+- *Behoben:* beide Abschnitte in `CHANGELOG.md`; Regel in `.claude/rules/release-texte.md`; Durchsetzung als offene
+  Arbeit im TODO („Changelog-Prüfung der Paketoberfläche“).
+- *Prüfgrad:* statisch (Diff und Herkunft je Fundstelle), Prüfskripte. Keine Laufzeitfrage.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

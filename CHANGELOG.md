@@ -23,6 +23,25 @@ are not reconstructed here.
 
 ## Unreleased
 
+## 7.5.8.19+wsh1
+
+### Addition to RotationSolver: a tank's ranged pick-up while Provoke recovers
+
+New protected member of `CustomRotation`: `TankRangedPickUp(IBaseAction ranged, out IAction? act)` uses `ranged` on the
+first provoke candidate in its reach that attacks a member who is no tank, while Provoke does not come back within this
+GCD; an enemy to be taken from a co-tank stays Provoke's. `DarkKnightRotation`, `GunbreakerRotation`, `PaladinRotation`
+and `WarriorRotation` now override `ProvokeGCD` with it (Unmend, Lightning Shot, Shield Lob, Tomahawk). A rotation
+derived from one of them that does not override `ProvokeGCD` gets this GCD; one that overrides it keeps its own. No
+signature changed or went away.
+
+## 7.5.8.16+wsh1
+
+### Addition to RotationSolver: the sell advice of a Crucible shop
+
+New public members of `BeastmasterRotation`: `CrucibleShopSells`, what the open shop advises selling, empty while no
+shop is open; each entry a `CrucibleSellAdvice` with the piece's name, the tokens it brings, why, and its row and
+whether it is gear. No signature changed or went away.
+
 ## 7.5.8.12+wsh2
 
 The code of 7.5.8.12+wsh1, which was published without its package.

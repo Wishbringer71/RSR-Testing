@@ -44,6 +44,14 @@ Archiv A1058.
 
 ## Offene Arbeit
 
+### Changelog-Prüfung der Paketoberfläche · R
+*Wirkung:* Autoren abgeleiteter Rotationen erfahren eine Änderung an öffentlichen oder geschützten Membern nur, wenn
+`CHANGELOG.md` sie nennt; 7.5.8.16+wsh1 und 7.5.8.19+wsh1 gingen ohne ihre Einträge hinaus (A1063).
+*Ort:* neues Prüfskript unter `.github/scripts/audit/`, gerufen vor `publish.yaml` und im Pre-Push-Gate.
+*Nächster Schritt:* die Oberfläche der gebauten Bibliothek (öffentliche und geschützte Member öffentlicher Typen) gegen
+die des letzten Release-Commits vergleichen, Fork-Commits von Upstream trennen und einen Abschnitt für das kommende
+Release verlangen, sobald eine Fork-Änderung da ist; Selbsttest mit Fund und ohne. Regel: `.claude/rules/release-texte.md`.
+
 ## Technische Schuld
 
 Ohne Wirkung im Kampf oder bewusst eingegangen; je Kosten und Auflösungsbedingung.
