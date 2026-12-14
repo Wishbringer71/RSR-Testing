@@ -128,6 +128,7 @@ internal class FullControlWindow : FullCtrlWindow, IWindowAppearance
 	private float _pendingWidth;
 	private float? _backgroundBlur;
 	private bool _resetSizeAndPos;
+	private bool _foldDisabledFade;
 
 	public float? BackgroundBlur
 	{
@@ -157,6 +158,7 @@ internal class FullControlWindow : FullCtrlWindow, IWindowAppearance
 			_fold.Reset();
 		}
 
+		UpdateFoldFade(false);
 		base.OnClose();
 	}
 
@@ -200,9 +202,24 @@ internal class FullControlWindow : FullCtrlWindow, IWindowAppearance
 		}
 	}
 
+	private void UpdateFoldFade(bool active)
+	{
+		if (active && !DisableFadeInFadeOut)
+		{
+			DisableFadeInFadeOut = true;
+			_foldDisabledFade = true;
+		}
+		else if (!active && _foldDisabledFade)
+		{
+			DisableFadeInFadeOut = false;
+			_foldDisabledFade = false;
+		}
+	}
+
 	protected override void PostDrawThemed()
 	{
 		_fold.PopStyle();
+		UpdateFoldFade(_fold.IsActive);
 		base.PostDrawThemed();
 		// The window's own close button turns the setting off; Escape closes it through Dalamud,
 		// and without this the next framework update would open it again.
@@ -260,7 +277,7 @@ internal class FullControlWindow : FullCtrlWindow, IWindowAppearance
 			_resetSizeAndPos = true;
 		}
 
-		if (_resetSizeAndPos)
+		if (_resetSizeAndPos && !_fold.IsActive)
 		{
 			_resetSizeAndPos = false;
 			var resetSize = DefaultSize * ImGuiHelpers.GlobalScale;
