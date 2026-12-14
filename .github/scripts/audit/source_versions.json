@@ -3,8 +3,8 @@
  "sources": [
   {
    "repo": "aers/FFXIVClientStructs",
-   "commit": "dd686ca4d98b59851f844ee34ce3fdae666fe605",
-   "date": "2026-12-13",
+   "commit": "7032db42d8ba803df288fd34d070a035c44abe85",
+   "date": "2026-12-14",
    "use": "Client-API"
   },
   {
@@ -33,8 +33,8 @@
   },
   {
    "repo": "dajoey/lalalazy",
-   "commit": "f3654053af58f90928316872cce2ff983a591b55",
-   "date": "2026-12-13",
+   "commit": "4a9f85f4e99e9563b54aec2e4f94cad319c5b2ee",
+   "date": "2026-12-14",
    "use": "GluttonyCombo, LazyCrucible: Crucible-Aufzeichnungen, Sanduhr, Futter (A674, A679)"
   },
   {
@@ -99,7 +99,7 @@
   },
   {
    "repo": "LTS-FFXIV/RebornMaterial",
-   "commit": "65ec99c6d5236b3fbed4bd535b9972d20d1d1b76",
+   "commit": "fbbaa4c46db4c0a0eb9484cc2dca53c8e916fbc2",
    "date": "2026-12-14",
    "use": "Oberfläche (Hilfsfenster)"
   },

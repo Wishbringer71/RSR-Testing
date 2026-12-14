@@ -31611,6 +31611,52 @@ verhindert den zweiten.
   `check_fork_version.py --require-tags`. Das Verhalten der Fenster im Spiel ist nicht beobachtet; es ist Upstreams
   Oberflächenkorrektur ohne Kampfwirkung.
 
+### A1065 · Upstream 02d0ee4b2: Übersetzungsschicht, Crowdin, RebornMaterial 7.5.8.20; Strukturprüfung (14.12.2026)
+- *Anlass:* `check_sync_state.py` meldete vor der Arbeit an K9 ausstehende Upstream-Commits (Skill `upstream-sync`).
+- *Upstream:* 02d0ee4b2 (Merge #1444 „crowdinsupport“), a87df91c3 und c9e0c683c (README), alle 14.12.2026.
+  `Loc.Get(Schlüssel, englischer Text)` liefert den Text aus einer erzeugten Tabelle (`LocalizationGenerator`, Quelle
+  `Localization/*.json`); ausgeliefert ist nur `zh-Hans`. `en.json` ist die Ausgangssprache für Crowdin und keine
+  Laufzeittabelle: Der Generator legt `en` nur als Vergleich für die Warnung RS005 an. Neue Option `UiLanguage`
+  (`PluginLanguage`, ab Werk `Auto` nach der Dalamud-Sprache), Schriften je Schrift über RebornMaterial 7.5.8.20
+  (`Loc.ApplyFonts`), Nutzungshinweise als Enum (`UsageHint.cs`), Suchschlüssel, Namen und Beschreibungen der
+  Einstellungen über `Loc`. Dazu ein Leerraumdurchgang über viele Dateien.
+- *Im Spiel:* Mit deutschem oder englischem Client gibt es keine Tabelle (`de` fehlt), `Loc.Get` gibt den Text aus dem
+  Code zurück; Texte des Forks und Upstreams bleiben unverändert. Mit chinesischem Client erscheinen Upstreams Texte
+  übersetzt, die des Forks englisch. Keine Kampfregel berührt; Upstreams Änderung an `ActionManagerEx.cs` macht nur
+  drei Hook-Felder `readonly`.
+- *Konflikte:* acht. Sieben Dateien (`ActionTargetInfo.Filtering.cs`, `ActionTargetInfo.Result.cs`,
+  `CustomRotation_Ability.cs`, `RedMageRotation.cs`, `GNB_Reborn.cs`, `WAR_Reborn.cs`, `MainWindow_Actions.cs`) änderte
+  Upstream nur im Leerraum (`git diff -w` leer); sie behalten den Fork-Text. `Searchable.cs`: Filter `Sleep` des Forks
+  behalten, Upstreams lokalisierte `Name`, `Description` und `SearchingKeys` übernommen; keine Überschreibung im Fork
+  liest `_searchingKeys` (`CheckBoxSearch.Description` ruft `base.Description`).
+- *RS005* („en.json is out of date: 115 new, 20 changed, 10 removed“): bleibt als Warnung stehen. Die neuen Schlüssel
+  sind zum großen Teil Texte des Forks. Neu erzeugt (`Localization/Export.cs`) trügen sie den Fork in Upstreams
+  Crowdin-Quelle, und jede Änderung Upstreams an `en.json` würde zum Konflikt; zur Laufzeit liest niemand `en.json`.
+  `cloud_build.sh` macht RS005 nicht zum Fehler.
+- *Kosten:* `Name` und `Description` bauen je Zugriff einen Schlüssel aus zwei Teilen zusammen, auch ohne Tabelle; das
+  läuft nur, während das Hauptfenster zeichnet, nicht im Kampfpfad (Konzept 24, „Struktur und Kosten“). Keine Änderung.
+- *Prüfmittel:* `check_cs_structure.py` meldete sieben Zeilen in `Localization/Export.cs`, einem .NET-Programm mit
+  Anweisungen auf oberster Ebene: Die Prüfung nahm ohne `namespace` Tiefe 1 als Member-Ebene eines Typs, dort ist es der
+  Rumpf eines `if` oder einer lokalen Funktion. Behoben in 1b2e4a24c: Member-Ebene ist, wo die innerste offene Klammer
+  einen Typrumpf öffnet (Deklaration am Anfang verankert, damit `foreach (var record in …)` und `where T : class` nicht
+  zählen); verschachtelte Typen werden seitdem mitgeprüft. Selbsttest um das saubere Programm, seinen Zwilling mit
+  verwaistem Rumpf in einem Typ und einen verschachtelten Typ ergänzt. Am Ausgangsstand meldet die alte Fassung die
+  sieben Zeilen, die neue keine; 889 Typrümpfe erkannt, die Differenz zu den Deklarationszeilen sind Records ohne Rumpf.
+- *Eigener Fehler:* Für den Vergleich alte gegen neue Prüffassung legte ich den laufenden Merge mit `git stash` ab;
+  das löschte `MERGE_HEAD` und den Index. Der Arbeitsbaum stimmte danach Datei für Datei mit `git merge-tree` von
+  HEAD und `upstream/main` überein (sieben Dateien Fork-Stand mit Upstream-Leerraum, `Searchable.cs` wie oben), dann
+  `MERGE_HEAD` neu gesetzt; Merge 0aa1bc9fc trägt beide Eltern.
+- *Referenzen gegen Dalamud* (RebornMaterial geändert, Konzept 24): `.github/tools/refscan/run.sh`, Selbsttest ok;
+  RebornMaterial 7.5.8.20 (Binärgleichheit mit dem NuGet-Paket gemessen) 404, ECommons 1167, RotationSolver 1772
+  Memberverweise, je 0 ungelöst.
+- *Quellen* (`check_source_updates.py`): RebornMaterial 0df376c und fbbaa4c (Schriften je Sprache), in 7.5.8.20 und
+  damit die bezogene Fassung; aers/FFXIVClientStructs 7fcf22ab, 7032db42 (Lichtstruktur, Format); dajoey/lalalazy bis
+  4a9f85f4 (LazyWTMath und LazyHub, Fenster-Werkzeugsatz, LazyCrucible unberührt). Keine Kampfwirkung, alle mit
+  `--record` eingetragen.
+- *Prüfgrad:* Compile (0 Fehler, 1 Warnung RS005), Referenzprüfung, `check_fork_version.py --require-tags`
+  (7.5.8.23 unverändert), `run_ci_checks.py` am Merge mit der korrigierten Strukturprüfung. Die Übersetzung im
+  chinesischen Client ist nicht beobachtet; sie ist Upstreams Oberfläche ohne Kampfwirkung.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
