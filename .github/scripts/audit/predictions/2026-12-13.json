@@ -1,0 +1,79 @@
+[
+ {
+  "id": "positional-move-reaches-press",
+  "archive": "A1054",
+  "kind": "present",
+  "situation": "positional move: BossMod walks you to the (rear|flank) for ",
+  "match": "positional move: .+ pressed -?[0-9]+[,.][0-9]° inside its side, true north (yes|no) - (hit|miss|unknown)$"
+ },
+ {
+  "id": "earthly-star-no-pull-after-rule",
+  "archive": "A1055",
+  "kind": "absent",
+  "situation": "earthly star set off early: ",
+  "match": "earthly star went off with an enemy not fighting yet in reach"
+ },
+ {
+  "id": "rotation-options-own-values",
+  "archive": "A1057",
+  "kind": "absent",
+  "situation": "^rotation .+ from .+ for ",
+  "match": "exception: FormatException in RotationSolver\\.Configuration\\.RotationConfig\\.RotationConfigBase\\.ChangeType.*Invalid enum value"
+ },
+ {
+  "id": "raise-window-end-no-exception",
+  "archive": "A1058",
+  "kind": "absent",
+  "situation": "raise: .+ raised, not yet accepted",
+  "match": "exception: ArgumentOutOfRangeException in RotationSolver\\.Engine\\.Helpers\\.LastResortHeal\\.Update"
+ },
+ {
+  "id": "emergency-ahead-waits-for-charge-line-form",
+  "archive": "A1058",
+  "kind": "each",
+  "situation": "emergency heal ahead of the queue: .+ waits for its charge",
+  "match": "emergency heal ahead of the queue: .+ #[0-9]+ waits for its charge, back in [0-9]+[,.][0-9]{2} s, GCD left [0-9]+[,.][0-9]{2} s$"
+ },
+ {
+  "id": "crucible-team-size-line-form",
+  "archive": "A1059",
+  "kind": "each",
+  "situation": "crucible team: size - (.+ )?Score: the ",
+  "match": "crucible team: size - (.+ )?Score: the .+ \\((losses measured for this team: [0-9]+ HP over [0-9]+ uses, the heaviest [0-9]+|no losses measured for this team yet)\\)\\.( The game gave no familiar's rank.*)?$"
+ },
+ {
+  "id": "crucible-team-safe-win-line-form",
+  "archive": "A1060",
+  "kind": "each",
+  "situation": "crucible team: size - Safe win: ",
+  "match": "crucible team: size - Safe win: .+ \\((losses measured for this team: [0-9]+ HP over [0-9]+ uses, the heaviest [0-9]+|no losses measured for this team yet)\\)\\.( The game gave no familiar's rank.*)?$"
+ },
+ {
+  "id": "crucible-shop-left-out-line-form",
+  "archive": "A1061",
+  "kind": "each",
+  "situation": "crucible shop: row \\d+ left out",
+  "match": "crucible shop: row \\d+ left out - the list, weighed again with the purchases before it, no longer recommends it$"
+ },
+ {
+  "id": "crucible-last-shop-sale-reason",
+  "archive": "A1061",
+  "kind": "each",
+  "situation": "crucible shop: sell .+ - the last shop before the final fight",
+  "match": "crucible shop: sell .+ \\(\\+\\d+ tokens\\) - the last shop before the final fight: (it cannot act in the final fight|its tokens reach Talerregen \\(\\d+\\))( - it brings nothing on the way left)?$"
+ },
+ {
+  "id": "crucible-run-recorded-line-form",
+  "archive": "A1062",
+  "kind": "each",
+  "situation": "crucible board [0-9]+: run recorded - ",
+  "match": "crucible board [0-9]+: run recorded - rank step [0-9]+, [0-9]+ familiars, [0-9]+ fell, (won|lost)( \\((more entries than kept|followed from the middle of the board)\\))?, [0-9]+ uses \\([0-9]+ HP, the largest [0-9]+\\); slot [1-5] of 5$"
+ },
+ {
+  "id": "crucible-team-score-chance-line-form",
+  "archive": "A1062",
+  "kind": "each",
+  "situation": "crucible team: size - (.+ )?Score: .+ runs counted on this board",
+  "match": "crucible team: size - (.+ )?Score: the [0-9]+ strongest would have won [0-9]+ of [0-9]+ runs counted on this board( \\(only runs played at this size or smaller, one of them lost\\))? - [0-9]+ points for a small team; more than half, the most points in a won run \\((losses measured for this team: [0-9]+ HP over [0-9]+ uses, the heaviest [0-9]+|no losses measured for this team yet)\\)\\.( The game gave no familiar's rank.*)?$"
+ }
+]

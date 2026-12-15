@@ -99,7 +99,7 @@ public partial class CustomRotation
 			return EmergencyHealAheadOfGcd(nextGCD, out act);
 		}
 
-		if (InvulnerabilityAgainstReportedDeath(out act))
+		if (InvulnerabilityAgainstReportedDeath(out act) || KeepPlacedAreaOffIdleEnemies(out act))
 		{
 			return true;
 		}

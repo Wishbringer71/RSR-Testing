@@ -11,6 +11,9 @@ internal partial class OtherConfiguration
 	/// <summary>A1011 of the Crucible (concept 21, P7): writes what a board's result gave for the HP at the end.</summary>
 	internal static Task SaveCrucibleHpPoints() => SaveList(nameof(CrucibleHpPoints));
 
+	/// <summary>Z29 of the Crucible (concept 21, "Score mit Risiko", A1062): writes the runs kept per board.</summary>
+	internal static Task SaveCrucibleFamiliarRuns() => SaveList(nameof(CrucibleFamiliarRuns));
+
 	/// <summary>The Crucible's stores by rank whose values revise over game versions (concept 13, "Stufe 7", A1050).</summary>
 	internal enum CrucibleRankStore
 	{

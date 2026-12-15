@@ -20,7 +20,7 @@ namespace RotationSolver.Engine.Helpers;
 /// <para>Recognition only: the rules that read it - K2 holding a horn, B3 valuing a Trick, K3 ordering the targets - decide
 /// what a figure is worth.</para>
 /// </remarks>
-internal static class CrucibleBoard
+internal static partial class CrucibleBoard
 {
 	/// <summary>
 	/// One enemy of a fight: its name as the game's objects carry it, its weakness, its sheet ratings - strength and
@@ -219,7 +219,13 @@ internal static class CrucibleBoard
 	private const int FightsForFalls = 10;
 
 	/// <summary>A1019: a familiar fell in its use.</summary>
-	internal static void RecordFamiliarFall() => _familiarFalls++;
+	internal static void RecordFamiliarFall()
+	{
+		_familiarFalls++;
+
+		// A1062: and the run's own count, for its record.
+		_runFalls++;
+	}
 
 	/// <summary>A1019: the share of the fights that felled a familiar - measured after ten fights, else the fallback.</summary>
 	internal static float FallsPerFight => _allLoads.Fights >= FightsForFalls ? _familiarFalls / (float)_allLoads.Fights : FallsPerFightFallback;
@@ -808,6 +814,9 @@ internal static class CrucibleBoard
 	/// </summary>
 	internal enum ScoreBonus : byte
 	{
+		/// <summary>"Keine Verluste" (No Beast Left Behind): no familiar incapacitated (A1062).</summary>
+		NoBeastLeftBehind = 3,
+
 		/// <summary>"In Unterzahl I" (Beast Squad I): a team of the sizes its condition names (6 or 7).</summary>
 		SquadI = 4,
 
@@ -1246,8 +1255,12 @@ internal static class CrucibleBoard
 		FollowPlayerHp();
 		if (!DataCenter.IsInCrucible)
 		{
-			EndFight();
+			EndFight(false);
 			EndStretch();
+
+			// A1062: a run left without its final fight's end - fallen or left - into the record as lost.
+			CloseRunRecord();
+			NoteOutsideBoard();
 			_tracedArea = 0;
 			_upcoming = 0;
 			CrucibleRoute.Reset();
@@ -1257,9 +1270,11 @@ internal static class CrucibleBoard
 		var fights = Fights;
 		if (_tracedArea != DataCenter.TerritoryID)
 		{
-			EndFight();
+			EndFight(false);
 			EndStretch();
+			CloseRunRecord();
 			_run++;
+			StartRunRecord(CurrentBoard);
 			_runFights = 0;
 			_teamRank = 0;
 			_petRanks.Clear();
@@ -1546,7 +1561,8 @@ internal static class CrucibleBoard
 	/// <summary>A714: whether the final fight of the run in progress is over - the board is done, nothing after it counts for the run.</summary>
 	internal static bool FinalFightOver => _finalOverRun == _run;
 
-	private static void EndFight()
+	// `onBoard`: the fight ended with the player still on the board (combat over), not by leaving it (A1062).
+	private static void EndFight(bool onBoard = true)
 	{
 		if (_fight != 0)
 		{
@@ -1559,6 +1575,10 @@ internal static class CrucibleBoard
 				_finalOverRun = _run;
 				_lossFinalOver = true;
 				LearnFamiliarLoss();
+
+				// A1062: won only where the final fight ended on the board with the player alive; fallen, or left during it,
+				// the run is lost.
+				RecordRun(onBoard && Player.Object is { IsDead: false });
 			}
 		}
 
@@ -2073,6 +2093,7 @@ internal static class CrucibleBoard
 		var count = 0;
 		long allSum = 0;
 		var allCount = 0;
+		var size = 0;
 		var ranks = new Dictionary<BeastmasterPet, int>();
 		foreach (var member in party->SelectedPets.AsSpan())
 		{
@@ -2080,6 +2101,8 @@ internal static class CrucibleBoard
 			{
 				continue;
 			}
+
+			size++;
 
 			var trueRank = TrueRankOf(party, (BeastmasterPet)member.PetId);
 			var over = party->IsPetOverSyncedRank(member.PetId);
@@ -2101,6 +2124,8 @@ internal static class CrucibleBoard
 			}
 		}
 
+		// A1062: the team's size, for the run's record.
+		_runTeamSize = size;
 		var step = count > 0 ? RankStep(sum, count) : RankStep(allSum, allCount);
 		if (step <= 0)
 		{
@@ -2799,6 +2824,7 @@ internal static class CrucibleBoard
 
 		_runFamiliarLoss += loss;
 		_runUseLosses.Add(loss);
+		NoteRunUse(loss);
 		LearnUseLoss(_fight != 0 ? _fight : _lastFight, loss);
 		if (_lossFinalOver)
 		{

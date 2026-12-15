@@ -75,7 +75,7 @@ public partial class CustomRotation
 			// Use() on whatever is reported. That second call is not discarded: UseAction queues an
 			// action that arrives during a lock, which its own documentation says outright. And even
 			// where the game refuses it, DoAction books the result of that second call as the
-			// outcome, so CurrentAction, _lastActionID and _lastUsedTime all follow a call that did
+			// outcome, so CurrentAction, _lastActionID and _lastUsedTick all follow a call that did
 			// not do the work. The reason for casting here is gone anyway: BaseItem.Use gives item
 			// 4570 its own branch targeting DataCenter.DeathTarget, HQ and NQ included.
 			//

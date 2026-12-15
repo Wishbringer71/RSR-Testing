@@ -1,4 +1,3 @@
-using System.Globalization;
 using Dalamud.Interface.Colors;
 using Dalamud.Interface.Utility.Raii;
 using ECommons.ExcelServices;
@@ -6,6 +5,7 @@ using ECommons.GameHelpers;
 using ECommons.ImGuiMethods;
 using RebornMaterial;
 using RotationSolver.UI.SearchableConfigs;
+using System.Globalization;
 
 namespace RotationSolver.UI;
 
@@ -24,7 +24,7 @@ public partial class MainWindow
 		{
 			using var card = M3Card.Begin("rotation_summary", rotation.Name, FontAwesomeIcon.Sync,
 				rotation.IsExtra() ? M3.Scheme.Tertiary : M3.Scheme.Primary, M3CardStyle.Elevated);
-			using var color = ImRaii.PushColor(ImGuiCol.Text, M3.Alpha(M3.Scheme.OnSurfaceVariant, 0.95f));
+			using var color = ImRaii.PushColor(ImGuiCol.Text, M3.TextColor(M3.Scheme.OnSurfaceVariant, 0.95f));
 			ImGuiEx.TextWrappedCopy(desc);
 		}
 
@@ -79,7 +79,7 @@ public partial class MainWindow
 				var isOnCommand = attr.IsOnCommand;
 				if (isOnCommand)
 				{
-					ImGui.PushStyleColor(ImGuiCol.Text, ImGuiColors.DalamudYellow);
+					ImGui.PushStyleColor(ImGuiCol.Text, M3.TextColor(ImGuiColors.DalamudYellow));
 				}
 
 				ImGui.Text(" " + attr.Type.GetDescription());

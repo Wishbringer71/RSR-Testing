@@ -762,6 +762,9 @@ nicht messbar. Wer sie an hat, konnte ohne Swiftcast niemanden hochholen.
   `DefenseTrace.log` schreibt je Fenster einmal, ob und warum RSR den Schutz für eine solche Aktion aufgibt („raise
   protection given up for <Aktion>: <Treffer> lands … s after it" oder „… <Mitglied> is about to die") oder hält („raise
   protection kept for <Aktion>: <Treffer> can land within it"). Für Schaden schreibt es nichts; der wartet wie bisher.
+  Die Restzeit ist die rohe des Status (`StatusHelper.TimedStatusLeft`): In der letzten Sekunde zählt der Client sie
+  auf 0, bevor das Ende vom Server eintrifft, und `StatusTime` liest 0 als dauerhaft – dort hielte RSR den Schutz für
+  jeden angekündigten Treffer, gleich wann er landet, und schriebe die Zeile ein zweites Mal (A1058).
 - **Wieder an nach der Wiederbelebung:** Hat `Turn off when you die` RSR im Kampf ausgeschaltet, schaltet
   `Turn back on when you are raised in combat` (ab Werk an, unter `Turn off when you die`) es in derselben Art (Auto,
   Manuell, nur Ziel) wieder an, sobald er lebt und noch im Kampf ist. Nicht danach: Hat er RSR zwischendurch selbst

@@ -1,78 +1,97 @@
-# Changes since 7.5.8.16+wsh1
+# Changes since 7.5.8.19+wsh1
 
 What this release changes in the fight. For the whole distance from upstream, see
 [`fork-changes-in-play.md`](fork-changes-in-play.md).
 
-## Pulling enemies
+Everything here is established in the code and compiled; none of it is measured in a fight yet.
 
-- **A ready check ends with its completion message.** The pull guard treats a ready check as
-  open only from its start message until "Ready check complete", the fight or a zone change.
-  Before, a finished check could stay "open" for minutes and hold your first attack.
+## Beastmaster on the Crucible boards: enmity where the fight takes place
 
-- **Earthly Star no longer pulls new packs.** A friendly ground area that also damages
-  enemies, such as Earthly Star, is not placed where its area holds an enemy that is not
-  fighting yet and that the pull guard protects. RSR moves it to the party member spot that
-  covers the most members and pulls nothing; with no such spot it waits. This holds for every
-  job and every rotation.
+`Use Snarl and Challenge based on your HP and your familiar's HP (Crucible only)`, **on by default**.
+An enemy walks to whoever holds it, and the familiar barely moves. Before, a Snarl after you had
+pulled an enemy out of an area attack sent it back to the familiar, out of your reach, and you dealt
+no damage for a long time. Snarl and Challenge have recasts of their own (15 s each), and the rules
+now follow where the fight takes place:
 
-## Healing
+- **Challenge brings your target to you.** When the familiar holds your target out of your reach
+  and you came no closer for a GCD, Challenge pulls it to you.
+- **The pull is kept until relief really comes.** After a pull you hold the enemy until it has
+  arrived and the familiar can take it over within your reach; with the familiar too far away,
+  until the target dies. Without a known time to kill there is no pull.
+- **Snarl no longer turns your target away.** A Snarl by your thresholds waits while a pull is
+  open, and does not send your target out of your reach unless the familiar stands within reach of
+  you or of the target.
+- **It checks itself.** An enemy kind that does not come closer after a pull, or stays by you after
+  a Snarl, ends the pull or the hold for that kind in the area, with a line in the trace.
 
-- **An emergency heal ability no longer waits behind a queued GCD.** When a party member is
-  about to fall before a heal spell could land, the heal ability RSR picks for them (Benediction,
-  Essential Dignity and the like) now goes as soon as its own animation lock allows - also when
-  RSR has already queued the next GCD in the game. The GCD follows after the ability, a
-  fraction of a second later. Before, the ability waited until after that
-  GCD, one whole spell later.
+`Only use Snarl and Challenge on Last Horn`, **on by default**: Challenge still comes on every horn
+when the familiar would fall and you would not, and to bring your target to you; on the other horns
+no Snarl relieves you afterwards, so the pull is brought only while your health carries that target
+until it dies.
 
-- **The full heal is the last resort.** Benediction, Excogitation, Taurochole as a heal and the
-  last charge of Essential Dignity go only when the next damage that no heal spell can still
-  answer would leave the member near death. RSR adds up the measured hits within one heal GCD,
-  counts an attacked member as facing damage it cannot measure, and inside a raise window counts
-  only the damage after it. Before, these heals went whenever any area cast was coming, the target
-  was attacked or its health fell at all. A hold that left a member near death or dead makes that
-  hit count as unmeasured in the area from then on.
+## Beastmaster on the Crucible boards: team choice by measured outcomes
 
-- **The cheaper instant heal comes first.** Every healer uses Tetragrammaton, Lustrate, Druochole
-  or Celestial Intersection on the same member before the last-resort heal where its measured heal
-  covers what is missing. Recitation goes on Excogitation only where Lustrate falls short.
+- **Score plays for the win odds it has measured.** Each board keeps its last five runs. A team
+  size's odds are the share of those runs it won with its fighters' health; among sizes that win
+  more than half, Score takes the one with the most points in a won run, squad points included.
+  A run counts as won only when its final fight ends on the board with you alive.
+- **Safe win: a safe win first, then the best score, then levelling.** It starts from Score's team
+  and shrinks only to a size a finished run without a fall has measured to carry. Measured safe, it
+  takes a one-kin team where that is measured safe too, or fills the places behind the core with
+  familiars still below the level limit, each only while the team stays measured safe.
+- **Score's core order.** Roles first, then the strongest hitter per weakness, then health, so a
+  lone hitter of a weakness is not pushed back by a sturdier familiar.
+- A trace line names each team size and its reason.
 
-- **A member out of danger is left to his heal over time.** New option, on by default: in a fight
-  outside PvP, a member under a heal over time who is unhurt and unattacked gets no GCD heal while
-  he stands well above the critical line. Aggro, a hit, falling health or a dangerous announced hit
-  end it at once; a member who fell near death while left to it turns the rule off in that area.
+## Crucible shop
 
-- **The heal over time against damage over time follows a patch.** The learned strength of an
-  enemy damage over time is kept per game version. After a patch that weakens it, the heal over
-  time is no longer laid early against it for good.
+A shop never sells a piece it bought in the same visit, and never sells for nothing. The last shop
+sells a piece that can act in the final fight without a purchase only when the tokens reach
+Rolling in Riches.
 
-## Tanks
+## Sage: Phlegma ahead of Dyskrasia
 
-- **The ranged attack takes an enemy off a non-tank.** While Provoke recovers, a tank uses
-  Tomahawk, Shield Lob, Unmend or Lightning Shot on an enemy that attacks a member who is no
-  tank, from 3 y to 20 y. It costs one GCD of a combo step, which the ranged attack keeps.
+In a pack, Dyskrasia took every GCD, so Phlegma never came and its charges overflowed, although at
+three enemies a Phlegma deals 1380 potency against Dyskrasia's 510. Phlegma now comes right after
+the Pneuma checks and waits behind an active Eukrasia, which keeps the countdown DoT first. Its
+overcap check reads the charges from the game.
 
-- **Dark Knight: The Blackest Night and Oblation also on a raised member.** A member just raised
-  counts like any other member below the threshold; his raise protection ends with his first
-  action, before the barrier would.
+## Astrologian: Earthly Star before a wandering enemy walks in
 
-## Learned values after a patch
+Where the pull guard spares enemies not fighting yet, a placed Earthly Star is set off while such an
+enemy is still outside its reach and would reach the edge within a GCD. Before, a patrol that walked
+into the star was pulled onto the party when it burst by itself. A star placed by hand counts too.
 
-- **Learned figures follow a patch down, not only up.** Hit series, the gaps between their hits,
-  the span of area series, the delay of a tankbuster after its marker, the harmful enemy casts
-  RSR stops, and the Crucible values by rank (heaviest load, net loss, familiar loss) are now
-  revised per game version. After a patch that shortens a series, delays a tankbuster, removes a
-  status from a cast or eases a board, RSR stops planning for the old figure: no protection laid
-  for hits that no longer come, no plan that ends before the later hit, fewer rests and purchases
-  than the old board needed.
+## Tanks: Provoke only for the own party
 
-## Deep dungeons
+`Provoke when there is another tank in the party` and `Take the enemy from a co-tank in danger`
+answered any non-tank figure within 48 y, so a tank outside its own FATE provoked enemies chasing
+strangers and pulled them onto itself. A player outside the party, or a figure such a player owns,
+is no longer a reason to provoke; trust companions and escorts still are.
 
-- **Every own sleep is recognised.** RSR sees its sleep at the enemy's status, whichever
-  press, rule or hand put it there. An enemy whose sleep broke is marked as fought, and no
-  second sleep goes on an enemy you are already casting one on.
+## BossMod moves with BossModReborn 7.5.8.16 and later
 
-## Plugin loaded in a fight
+BossModReborn now runs presets only through its AI. RSR read the AI's goal under RSR's own preset as
+"BossMod walks you", so the positional move closed after one frame and the death counter move for
+the rest of the fight. A goal under one of RSR's presets no longer counts as BossMod walking, and a
+plan suspension set while RSR's preset ran is set again after clearing it. Older BossModReborn
+versions behave as before.
 
-- **A running fight is not taken for the pull.** When the plugin loads while you are already
-  in combat, no opener rule (Pictomancer, Black Mage, Machinist), tankbuster forecast or
-  second-burst timing counts that moment as the start of the fight.
+## Gaze attacks
+
+The gaze list is generated from a newer BossModReborn: 15 gazes added, among them Angra Mainyu,
+Forgall, the Ruby Weapon and the Crucible's King Ahriman.
+
+## Raise and emergency presses
+
+- A timed status the client shows at 0 s, such as Transcendent in its last second, is read as
+  running out, not as lasting forever. Before, the target lists stopped updating for up to a
+  second after every raise.
+- An emergency ability pressed ahead of the queue waits for its charge; before, the server refused
+  some of these presses with "Not yet ready".
+
+## Rotation options per rotation
+
+A rotation's options are read and written under the rotation that actually runs. When the chosen
+rotation could not be loaded and another of the job ran instead, that one took over the chosen
+one's values for settings of the same name, such as a Benediction threshold of 15 % instead of 30 %.

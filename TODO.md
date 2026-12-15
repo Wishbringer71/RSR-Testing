@@ -30,7 +30,27 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 ## Defekte
 
+### Der letzte Ausweg übersieht Folgewellen einer Flächenserie · N
+*Im Kampf:* Am 13.12.2026 (San d'Oria, zweiter Gang, 12:02:56) hielt der Weißmagier Benediktion zurück, weil
+Tetragrammaton „29 % von 3 % fehlenden“ deckte. Die zweite Welle der Raketenschlag-Serie (B075, danach B076 alle etwa
+2,1 s) traf den Tank mit 77 % seiner HP, und er starb; Benediktion hätte ihn gehalten. Die Deckung rechnet nur mit dem
+gelernten Treffer auf das Mitglied selbst. Die Serie stand in keiner Serien- oder Flächentabelle, weil sie den Spieler nie getroffen hatte. B076 war nur als
+schädlicher Wirkbeginn gelernt (`HarmfulCastSightings`, 5 Treffer).
+*Ort:* `DataCenter.LastResortDeficit`, `CheaperHealCover`; Wissen über Serien in `AreaSeriesSpan` und
+`HitSeriesOnPlayer` (nur auf den Spieler gelernt).
+*Nächster Schritt:* Konzept 07, „Der letzte Ausweg“: Serienwissen aus Treffern auf jedes Gruppenmitglied lernen und in
+die Deckung einrechnen. Voller Loop. Weil es über Leben und Tod entscheidet, prüft ein unabhängiger Prüfer.
+Archiv A1058.
+
 ## Offene Arbeit
+
+### Changelog-Prüfung der Paketoberfläche · R
+*Wirkung:* Autoren abgeleiteter Rotationen erfahren eine Änderung an öffentlichen oder geschützten Membern nur, wenn
+`CHANGELOG.md` sie nennt; 7.5.8.16+wsh1 und 7.5.8.19+wsh1 gingen ohne ihre Einträge hinaus (A1063).
+*Ort:* neues Prüfskript unter `.github/scripts/audit/`, gerufen vor `publish.yaml` und im Pre-Push-Gate.
+*Nächster Schritt:* die Oberfläche der gebauten Bibliothek (öffentliche und geschützte Member öffentlicher Typen) gegen
+die des letzten Release-Commits vergleichen, Fork-Commits von Upstream trennen und einen Abschnitt für das kommende
+Release verlangen, sobald eine Fork-Änderung da ist; Selbsttest mit Fund und ohne. Regel: `.claude/rules/release-texte.md`.
 
 ## Technische Schuld
 

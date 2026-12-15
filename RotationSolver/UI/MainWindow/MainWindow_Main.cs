@@ -15,14 +15,14 @@ public partial class MainWindow
 		using (var hero = M3Card.Begin("about_hero", null, style: M3CardStyle.Elevated))
 		{
 			using (ImRaii.PushFont(M3.TitleLarge))
-			using (ImRaii.PushColor(ImGuiCol.Text, scheme.Primary))
+			using (ImRaii.PushColor(ImGuiCol.Text, M3.TextColor(scheme.Primary)))
 			{
 				ImGui.TextWrapped(UiString.ConfigWindow_About_Punchline.GetDescription());
 			}
 
 			ImGui.Dummy(new Vector2(0f, M3.Space2));
 
-			using (ImRaii.PushColor(ImGuiCol.Text, M3.Alpha(scheme.OnSurfaceVariant, 0.95f)))
+			using (ImRaii.PushColor(ImGuiCol.Text, M3.TextColor(scheme.OnSurfaceVariant, 0.95f)))
 			{
 				ImGui.TextWrapped(UiString.ConfigWindow_About_Description.GetDescription());
 			}
@@ -35,7 +35,7 @@ public partial class MainWindow
 			ImGui.Dummy(new Vector2(0f, M3.Space3));
 
 			if (M3Widgets.Button("##about_tutorial",
-				CNLanguageClient ? "打开初次启动向导" : "Open first start tutorial",
+				UiString.ConfigWindow_About_OpenTutorial.GetDescription(),
 				M3ButtonStyle.Filled, FontAwesomeIcon.GraduationCap))
 			{
 				RotationSolverPlugin.OpenFirstStartTutorial();
@@ -43,7 +43,7 @@ public partial class MainWindow
 
 			ImGui.SameLine(0f, M3.Space2);
 
-			if (M3Widgets.Button("##about_changelog", CNLanguageClient ? "更新说明" : "What's new",
+			if (M3Widgets.Button("##about_changelog", UiString.ConfigWindow_About_WhatsNew.GetDescription(),
 				M3ButtonStyle.Tonal, FontAwesomeIcon.Newspaper))
 			{
 				RotationSolverPlugin.OpenChangelog();
@@ -51,16 +51,16 @@ public partial class MainWindow
 
 			ImGui.SameLine(0f, M3.Space2);
 
-			if (M3Widgets.Button("##about_kofi", "Ko-fi", M3ButtonStyle.Tonal, FontAwesomeIcon.MugHot))
+			if (M3Support.DiscordButton("##about_discord"))
 			{
-				OpenLinkSafely("https://ko-fi.com/ltscombatreborn");
+				OpenLinkSafely(DiscordUrl);
 			}
 
 			ImGui.SameLine(0f, M3.Space2);
 
-			if (M3Widgets.Button("##about_discord", "Discord", M3ButtonStyle.Outlined, FontAwesomeIcon.Comments))
+			if (M3Support.KofiButton("##about_kofi"))
 			{
-				OpenLinkSafely("https://discord.gg/r9V4RHYt6v");
+				OpenLinkSafely(M3Support.KofiUrl);
 			}
 
 			var clickingCount = OtherConfiguration.RotationSolverRecord.ClickingCount;
@@ -257,7 +257,7 @@ public partial class MainWindow
 
 			if (!string.IsNullOrEmpty(item.Features))
 			{
-				using (ImRaii.PushColor(ImGuiCol.Text, M3.Alpha(scheme.OnSurfaceVariant, 0.9f)))
+				using (ImRaii.PushColor(ImGuiCol.Text, M3.TextColor(scheme.OnSurfaceVariant, 0.9f)))
 				{
 					ImGui.TextWrapped(item.Features);
 				}
@@ -319,16 +319,16 @@ public partial class MainWindow
 
 		ImGui.SameLine(0f, M3.Space2);
 
-		if (M3Widgets.Button("##links_discord", "Discord", M3ButtonStyle.Outlined, FontAwesomeIcon.Comments))
+		if (M3Support.DiscordButton("##links_discord"))
 		{
-			OpenLinkSafely("https://discord.gg/r9V4RHYt6v");
+			OpenLinkSafely(DiscordUrl);
 		}
 
 		ImGui.SameLine(0f, M3.Space2);
 
-		if (M3Widgets.Button("##links_kofi", "Ko-fi", M3ButtonStyle.Outlined, FontAwesomeIcon.MugHot))
+		if (M3Support.KofiButton("##links_kofi"))
 		{
-			OpenLinkSafely("https://ko-fi.com/ltscombatreborn");
+			OpenLinkSafely(M3Support.KofiUrl);
 		}
 	}
 }

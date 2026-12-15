@@ -6,7 +6,7 @@ namespace RotationSolver.Configuration.RotationConfig;
 /// <summary>
 /// Base class for rotation configuration.
 /// </summary>
-internal abstract class RotationConfigBase : IRotationConfig
+internal abstract partial class RotationConfigBase : IRotationConfig
 {
 	private readonly PropertyInfo _property;
 	private readonly ICustomRotation? _rotation;
@@ -71,7 +71,7 @@ internal abstract class RotationConfigBase : IRotationConfig
 				return DefaultValue;
 			}
 
-			return !Service.Config.RotationConfigurations.TryGetValue(Name, out var config) ? DefaultValue : config;
+			return Service.Config.StoredRotationConfiguration(OwnChoiceKey(), Name) ?? DefaultValue;
 		}
 		set
 		{
@@ -86,7 +86,7 @@ internal abstract class RotationConfigBase : IRotationConfig
 			}
 			else
 			{
-				Service.Config.RotationConfigurations[Name] = value;
+				Service.Config.StoreRotationConfiguration(OwnChoiceKey(), Name, value);
 			}
 
 			SetValue(value);
@@ -142,11 +142,11 @@ internal abstract class RotationConfigBase : IRotationConfig
 			Type = CombatType.None;
 			Parent = string.Empty;
 		}
+	}
 
-		if (Service.Config.RotationConfigurations.TryGetValue(Name, out var value))
-		{
-			SetValue(value);
-		}
+	internal void ApplyStoredValue()
+	{
+		SetValue(Value);
 	}
 	protected RotationConfigBase(DutyRotation rotation, PropertyInfo property)
 	{
@@ -219,7 +219,10 @@ internal abstract class RotationConfigBase : IRotationConfig
 		}
 		catch (Exception ex)
 		{
-			PluginLog.Error($"Failed to convert type: {ex.Message}");
+			if (!type.IsEnum || ex is not FormatException)
+			{
+				PluginLog.Error($"Failed to convert type: {ex.Message}");
+			}
 			try
 			{
 				_property.SetValue(currentRotation, ChangeType(DefaultValue, type));
@@ -249,8 +252,7 @@ internal abstract class RotationConfigBase : IRotationConfig
 				}
 			}
 
-			PluginLog.Warning($"Invalid enum value '{value}' for type '{type.Name}'. Using default value.");
-			return Enum.GetValues(type).GetValue(0) ?? throw new InvalidOperationException($"No default value available for enum type '{type.Name}'.");
+			throw new FormatException($"Invalid enum value '{value}' for type '{type.Name}'.");
 		}
 		else if (type == typeof(bool))
 		{

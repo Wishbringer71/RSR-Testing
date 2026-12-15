@@ -221,7 +221,8 @@ dem man nicht hinsehen darf).
   18:28: Angra Mainyu wirkt „Tödlicher Blick“ zweimal zugleich.
   - #3281 dauert 3 s und trägt das Blick-Kennzeichen (`VFX` 25). Ein Helfer wirkt #3499, 4,5 s, ohne Kennzeichen.
   - Verhängnis (#210, 10 s) kam beide Male 0,6 s nach #3499, zuerst auf 2, dann auf 9 Spieler.
-  - BossModReborns Modul (`A31AngraMainyu`, Stand ef3da084b) kennt nur #3281, seine Automatik erkennt #3499 nicht.
+  - BossModReborns Modul (`A31AngraMainyu`, Stand ef3da084b) kennt nur #3281, seine Automatik erkennt #3499 nicht. Seit
+  BossModReborn 7.5.8.16 (6489ec632) führt das Modul #3499 als `MortalGaze2` (`CastGaze`).
   - Nach #3281 dreht BossModReborn nicht mehr weg. Eine Aktion auf den Boss dreht die Figur in den zweiten Blick.
   - Verhängnis lässt sich hier nur auf einer leuchtenden Glyphe aufheben (consolegameswiki, „Doom (Status Effect)“),
     also durch Bewegung, und Esuna wirkt nicht (`CanDispel` false). RSR bewegt nicht; schützen kann nur das Nicht-Hinsehen.
@@ -524,10 +525,18 @@ Mainyu wurde von jedem GCD zurück ins Auge gedreht. BossModReborn nimmt nur 0 a
   - *Umgekehrter Blick:* Dort trifft, wer wegsieht. Für diese Ids gilt die Regel umgekehrt. Eine Aktion, die dreht,
     nimmt kein Ziel außerhalb von 45° um die Richtung des Wirkenden. Die gleichnamige Erweiterung gilt nicht für
     umgekehrte Blicke, weil ein Name dort zwei Bedeutungen haben kann.
+  - *Stand der Liste* (A1054): BossModReborn 078172423 (12.12.2026), 98 Blicke, 3 umgekehrte, 50 unsichere. Der
+    Generator läuft mit jeder Erfassung von BossModReborn in `source_versions.json`; `gaze_actions.py --check` weist in
+    der CI eine Liste aus einem anderen Stand ab. Grund: Die Liste blieb vom 13.11. bis 12.12. beim Stand 35a908ad7,
+    obwohl am 05.12. 30dea8fa2 als ausgewertet erfasst wurde. Dessen Module hätten netto 13 Blicke mehr geliefert. Gegen
+    den heutigen Stand kamen 15 hinzu, darunter #3499 (Angra Mainyu), `A22Forgall`, `Ex4RubyWeapon` und #49434
+    (`KingAhrimanPiece`, Crucible). Einer fiel heraus: #7197 (`A36DiabolosHollow`), dessen Auge das Modul seitdem
+    selbst setzt (`GenericGaze`, unsicher). Im Kampf dreht RSR vor diesen 15 weg; vorher galten dort nur das Kennzeichen
+    und der Name.
   - *Gegenthese (veraltet):* Ein neuer Kampf kommt erst mit dem nächsten Lauf des Generators. Bis dahin gelten das
     Kennzeichen und der Name.
 - *Optionen:* (0) nichts. (1) Upstreams Liste „Gaze/Stop“ füllen: eine Id je Kampf, und sie sperrt nur Zauber.
-  (2) BossModReborn fragen: Seine verbotenen Richtungen gibt es nicht heraus (A575), und #3499 kennt es nicht. (3) Die
+  (2) BossModReborn fragen: Seine verbotenen Richtungen gibt es nicht heraus (A575), und #3499 kannte es bis 7.5.8.15 nicht. (3) Die
   Regel oben. *Gewählt:* (3). Sie deckt jeden Kampf aus dem Blatt, auch ohne BossModReborn, und mit ihm wirkt sie in
   dieselbe Richtung, ohne Doppel.
 - *Gegenthese 1 (kein Defekt, er dreht sich selbst weg):* Das tut er, und RSR drehte ihn mit der nächsten Aktion
@@ -654,7 +663,7 @@ und an seinen Mitschnitten; im Spiel ist kein Teil der Blickwache beobachtet.
 - *Abweisen ohne sichere Richtung* (B4, B1; A809): Findet das Auslösen für einen Blick in diesem Zeitraum keine sichere
   Richtung im Kegel der Aktion, geht sie nicht – auch aus der Warteschlange des Spiels und von Hand gedrückt.
   BossModReborn lässt im selben Hook alles durch und hält über seine KI und über „NoCasting“ (unten); RSR hält hier,
-  weil es eigene Blicke kennt, die BossModReborn nicht kennt (#3499, Destrudo). Vorher drehte RSR dann nicht, schaltete „Auto face target“ aus, und die Aktion ging mit der
+  weil es eigene Blicke kennt, die BossModReborn nicht kennt (Destrudo; #3499 bis BossModReborn 7.5.8.15). Vorher drehte RSR dann nicht, schaltete „Auto face target“ aus, und die Aktion ging mit der
   Richtung auf das Auge. Preis: Ein eigener Druck auf den Wirkenden geht in diesem Zeitraum nicht; die Spur sagt es
   einmal je Blick („gaze: refused …“, mit dem Blick, der die Richtung nimmt, auch einem, der nur noch sperrt). Legt
   das Spiel RSRs Druck in die Warteschlange und weist RSR ihn bei der Ausführung ab, zählt RSR ihn trotzdem als
@@ -748,7 +757,7 @@ und an seinen Mitschnitten; im Spiel ist kein Teil der Blickwache beobachtet.
   verbotene Richtung weniger als 0,75 s voraus liegt, für den Rest der Mechanik oder 1 s (`AIHintsBuilder`, 35a908ad7,
   Zeilen 100–122). Bei jedem Blick, den BossModReborn kennt, steht RSR so etwa 2 s still, auch wenn er richtig steht (B2).
   RSR behält das: Über die Schnittstelle kommt nur der Zustand, nicht welche Mechanik ihn setzt, und eine verbotene
-  Richtung, die RSR nicht kennt, schützte sonst niemand. Für #3499 und Destrudo kommt der Halt nicht; dort schützt RSR selbst.
+  Richtung, die RSR nicht kennt, schützte sonst niemand. Für Destrudo kommt der Halt nicht, für #3499 erst ab BossModReborn 7.5.8.16; wo er fehlt, schützt RSR selbst.
 - *Marker ohne Auge* (T8, A809): Findet ein Marker kein Wirken, das mit ihm endet, schreibt RSR das einmal („gaze: marker
   … no eye found“); dann dreht das Spiel wie ohne die Regel. Wie das Fenster der Zuordnung liegen muss, entscheidet erst
   ein Mitschnitt aus Windurst (M4 der vierten Prüfung, unbelegt).
@@ -3098,6 +3107,7 @@ die Einstellungen sind keine gelernten Listen):
 | `CrucibleFightLoads`, `CrucibleFightNet`, `CrucibleFamiliarLoss` und je `…ByRank` (Konzept 21, A661, A706, A710, A729) | Laden, Laden im Lager, Kadergröße, schützend | Höchstwert je Kampf; die Rangdateien halten Höchstwert und Zahl der Läufe im selben Wörterbuch | Mehr Heilung und mehr Begleiter als nötig – Zeit und Taler, kein Schutz weniger. |
 | `CrucibleFamiliarHits`, `…ByRank`, `CrucibleSpoilsYield` (Konzept 21, A711, A1009) | Kaderwahl, Plätze über das Brett | Summen und Häufigkeiten über alle Läufe | Nach einem Patch verwässert: Die neue Version gewinnt mit jeder Messung Gewicht. |
 | `CrucibleHpPoints`, `CrucibleCampPools` | Punkte, Lager | letzte Messung überschreibt | Die erste Messung der neuen Version ersetzt den Wert. |
+| `CrucibleFamiliarRuns` (Konzept 21, Z29, A1062; ergänzt 13.12.2026) | Kadergröße unter Score (Chance je Lauf) und Safe win (gemessene Größe); Score nimmt Risiko, Safe win schützend | Ring der letzten fünf Läufe je Brett, der neue ersetzt den ältesten; die Datei behält beim Zusammenführen den Stand im Speicher | Nach einem Patch zählen Läufe der alten Version mit, bis fünf neue sie verdrängt haben; ein verlorener Lauf in kleiner Größe schaltet die Wiedergaben dieser Größe sofort ab, ein Sturz senkt ihre Punkte. Keine Schicht nötig: Der Ring altert selbst. |
 | `CrucibleFamiliarRank` | Rangstufe des Laufs | Fortschritt seiner Begleiter | Keine Spieldaten: Ränge ändert kein Patch. |
 | `DangerousAreas` (Konzept 01, A638) | ein heilender Begleiter mehr ab dem ersten Pull, schützend | höchste Stufe der Gefahr je Gebiet | Ein Begleiter, der heilt oder schützt, wo keiner nötig wäre, bis du das Gebiet überstufst. |
 | `NorthHornWeaknessRecords`, `SouthHornWeaknessRecords`, `RotationSolverRecord` | nur Diagnosefenster und Zähler | – | Kein Leser im Kampf. |

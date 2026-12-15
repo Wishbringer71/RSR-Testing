@@ -156,6 +156,7 @@ public partial class MainWindow
 			CrucibleFamiliarLossTab(),
 			CrucibleFightNetTab(),
 			CrucibleCampPoolTab(),
+			CrucibleFamiliarRunsTab(),
 			CrucibleFamiliarRankTab(),
 			CrucibleSpoilsYieldTab(),
 			CrucibleHpPointsTab(),
@@ -592,6 +593,34 @@ public partial class MainWindow
 
 		Sort(rows);
 		return new LearnedTab("Crucible campsites", ["Board", "A rest shares, smallest read"], rows);
+	}
+
+	// K7 of the Crucible (concept 21, "Score mit Risiko", Z29, A1062): per board its runs kept, newest first - what Score's
+	// odds and Safe win's measured size are counted over.
+	private static LearnedTab CrucibleFamiliarRunsTab()
+	{
+		var rows = new List<string[]>();
+		foreach (var board in CrucibleBoard.BoardsWithRuns())
+		{
+			var newest = 0;
+			foreach (var run in CrucibleBoard.FamiliarRunsOf(board))
+			{
+				newest++;
+				long loss = 0;
+				var largest = 0;
+				foreach (var use in run.Uses)
+				{
+					loss += use;
+					largest = Math.Max(largest, use);
+				}
+
+				rows.Add([$"board {board}", newest.ToString(), run.RankStep.ToString(), run.TeamSize.ToString(), run.Falls.ToString(),
+					run.Won ? "won" : "lost", run.Complete ? "yes" : "no", $"{run.Uses.Count} ({loss} HP, largest {largest})"]);
+			}
+		}
+
+		return new LearnedTab("Crucible runs", ["Board", "Run, newest 1", "Rank step", "Familiars", "Fell", "Outcome", "Every use kept",
+			"Uses"], rows);
 	}
 
 	// K7 of the Crucible (concept 21, "Leveln", A799): this character's familiars with the true rank the last board's result

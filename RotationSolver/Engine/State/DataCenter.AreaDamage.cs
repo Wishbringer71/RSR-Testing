@@ -489,6 +489,21 @@ internal static partial class DataCenter
 		return true;
 	}
 
+	// Whether `path` starts with one of the marker paths of `prefixes`. Upstream dropped it with its fixed prefixes in
+	// IsTrackedVfxPath (5c0ae7580); the marker readers of the fork go on reading the lists.
+	private static bool StartsWithAny(string path, FrozenSet<string> prefixes)
+	{
+		foreach (var p in prefixes)
+		{
+			if (path.StartsWith(p, PathCmp))
+			{
+				return true;
+			}
+		}
+
+		return false;
+	}
+
 	public static bool IsCastingAreaVfx()
 	{
 		return IsCastingVfx(VfxDataQueue, s =>

@@ -3,8 +3,8 @@
  "sources": [
   {
    "repo": "aers/FFXIVClientStructs",
-   "commit": "8de5337fa4288a68ff049247619d52a4c92fbaaa",
-   "date": "2026-12-12",
+   "commit": "7032db42d8ba803df288fd34d070a035c44abe85",
+   "date": "2026-12-14",
    "use": "Client-API"
   },
   {
@@ -21,8 +21,8 @@
   },
   {
    "repo": "awgil/ffxiv_bossmod",
-   "commit": "e1da3f58d13b0da1ebfe8b4d96495bf40f382e26",
-   "date": "2026-12-09",
+   "commit": "0be4fc0c6033342b9a0e60d22173d415d2a18959",
+   "date": "2026-12-14",
    "use": "BossMod (Original)"
   },
   {
@@ -33,14 +33,14 @@
   },
   {
    "repo": "dajoey/lalalazy",
-   "commit": "e2974d5d102c72f4bdbf64f207f48c1cdacd7c58",
-   "date": "2026-12-12",
+   "commit": "4a9f85f4e99e9563b54aec2e4f94cad319c5b2ee",
+   "date": "2026-12-14",
    "use": "GluttonyCombo, LazyCrucible: Crucible-Aufzeichnungen, Sanduhr, Futter (A674, A679)"
   },
   {
    "repo": "FFXIV-CombatReborn/BossmodReborn",
-   "commit": "30dea8fa2589a7c1a0fcc6ee1a3a640ac5d9959f",
-   "date": "2026-12-05",
+   "commit": "7a157cc18bafd99d133f6f8d35faf909a70e27b8",
+   "date": "2026-12-13",
    "use": "Crucible-Module, Mechaniken, Vertrag mit RSR (Konzept 21, Code.md), Blickliste GazeActions.g.cs (Konzept 13), Projektion in die 3D-Welt und Ringe im Modulcode (Konzept 13, A921)"
   },
   {
@@ -99,8 +99,8 @@
   },
   {
    "repo": "LTS-FFXIV/RebornMaterial",
-   "commit": "754ebd5b0c054cac50b1378342b852446fbafb7e",
-   "date": "2026-12-12",
+   "commit": "fbbaa4c46db4c0a0eb9484cc2dca53c8e916fbc2",
+   "date": "2026-12-14",
    "use": "Oberfläche (Hilfsfenster)"
   },
   {
@@ -117,8 +117,8 @@
   },
   {
    "repo": "ofnature/Daedalus",
-   "commit": "a6d3148abde53c90fe7f805b8bd2adbfc2ff23d6",
-   "date": "2026-12-09",
+   "commit": "2faeed132cca8233a28c64271ce5ef4fe9a6d134",
+   "date": "2026-12-13",
    "use": "Feldnotizen, Rotationen aller Jobs, Crucible (A600, A660)"
   },
   {
@@ -183,8 +183,8 @@
   },
   {
    "repo": "t3knical/DalamudPlugins",
-   "commit": "fed27a4e11032f57aae0e20bc793c5beeac1e381",
-   "date": "2026-12-12",
+   "commit": "0d83cb26371275231b49f3f2b4b5d4a260737a93",
+   "date": "2026-12-13",
    "use": "Tekz-BossmodReborn-Fork (Zielvorrang je Kampf), BeastMasterHelper (A667)"
   },
   {
@@ -267,8 +267,8 @@
   },
   {
    "repo": "xivintheshell/xivintheshell",
-   "commit": "0d2ae2ef9ea43c57d80bbf897709d12143bd7031",
-   "date": "2026-12-11",
+   "commit": "beef6940fc689cb8a83c867f09461c1a31cab3c1",
+   "date": "2026-12-13",
    "use": "Jobsimulatoren aller Jobs samt Blaumagier: Potenzen, Ticks, Zeiten (Konzept 14, A1005)"
   }
  ]

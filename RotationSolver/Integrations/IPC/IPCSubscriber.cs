@@ -1,6 +1,6 @@
-﻿using ECommons.DalamudServices;
+﻿using System.Collections.Concurrent;
+using ECommons.DalamudServices;
 using ECommons.EzIpcManager;
-using ECommons.Reflection;
 #pragma warning disable CS0169 // Field is never used
 #pragma warning disable CS0649 // Field is never assigned to, and will always have its default value
 #nullable disable
@@ -120,14 +120,14 @@ namespace RotationSolver.Integrations.IPC
 			{
 				case SetResult.Okay:
 				case SetResult.OkayWorking:
-					return true;
+				return true;
 				case SetResult.InvalidLease:
-					_curLease = null;
-					Register();
-					return false;
+				_curLease = null;
+				Register();
+				return false;
 				case SetResult.BlacklistedLease:
-					_curLease = null;
-					return false;
+				_curLease = null;
+				return false;
 				case SetResult.IPCDisabled:
 				case SetResult.Duplicate:
 				case SetResult.PlayerNotAvailable:
@@ -135,7 +135,7 @@ namespace RotationSolver.Integrations.IPC
 				case SetResult.InvalidValue:
 				case SetResult.IGNORED:
 				default:
-					return false;
+				return false;
 			}
 		}
 
@@ -214,8 +214,8 @@ namespace RotationSolver.Integrations.IPC
 			_curLease = null;
 		}
 
-		private static readonly TimeSpan RegisterRetryInterval = TimeSpan.FromSeconds(5);
-		private static DateTime _lastRegisterAttempt = DateTime.MinValue;
+		private const long RegisterRetryIntervalMs = 5000;
+		private static long _lastRegisterAttemptTick = long.MinValue;
 
 		private static bool Register()
 		{
@@ -224,12 +224,12 @@ namespace RotationSolver.Integrations.IPC
 				return true;
 			}
 
-			var now = DateTime.Now;
-			if (now - _lastRegisterAttempt < RegisterRetryInterval)
+			var now = Environment.TickCount64;
+			if (_lastRegisterAttemptTick != long.MinValue && now - _lastRegisterAttemptTick < RegisterRetryIntervalMs)
 			{
 				return false;
 			}
-			_lastRegisterAttempt = now;
+			_lastRegisterAttemptTick = now;
 
 			if (!IsEnabled)
 			{
@@ -247,25 +247,30 @@ namespace RotationSolver.Integrations.IPC
 
 	internal class IPCSubscriber_Common
 	{
-		private static readonly Dictionary<string, (bool Ready, long CheckedAt)> _readyCache = [];
-		private const long ReadyCacheMs = 5000;
+		private static readonly ConcurrentDictionary<string, (bool IsLoaded, long ExpiresAtTick)> _readyCache = new(StringComparer.OrdinalIgnoreCase);
+		private const long ReadyCacheMs = 1000;
 
 		internal static bool IsReady(string pluginName)
 		{
 			var now = Environment.TickCount64;
-			lock (_readyCache)
+			if (_readyCache.TryGetValue(pluginName, out var cached) && now < cached.ExpiresAtTick)
 			{
-				if (_readyCache.TryGetValue(pluginName, out var cached) && now - cached.CheckedAt < ReadyCacheMs)
+				return cached.IsLoaded;
+			}
+
+			var ready = false;
+			foreach (var plugin in Svc.PluginInterface.InstalledPlugins)
+			{
+				if ((plugin.InternalName.Equals(pluginName, StringComparison.OrdinalIgnoreCase)
+						|| plugin.Name.Equals(pluginName, StringComparison.OrdinalIgnoreCase))
+					&& plugin.IsLoaded)
 				{
-					return cached.Ready;
+					ready = true;
+					break;
 				}
 			}
 
-			var ready = DalamudReflector.TryGetDalamudPlugin(pluginName, out _, false, true);
-			lock (_readyCache)
-			{
-				_readyCache[pluginName] = (ready, now);
-			}
+			_readyCache[pluginName] = (ready, now + ReadyCacheMs);
 			return ready;
 		}
 

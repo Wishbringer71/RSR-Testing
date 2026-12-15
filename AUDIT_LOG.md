@@ -31119,6 +31119,699 @@ verhindert den zweiten.
 - *Prüfgrad:* statisch am Code und am Diff, Compile (0 Warnungen, 0 Fehler), refscan; Konzepte 03 („Rotation wartet,
   Rotation hält“, D2) und 07 fortgeschrieben. Im Spiel nicht beobachtet. Keine Prüfrunde gesehen.
 
+### A1053 · Release 7.5.8.19+wsh1 und neuer Arbeits-Branch (12.12.2026)
+
+- *Auftrag:* „sync mit upstream und andere repos auf aktualisierungen prüfen. abgleich des nutzbaren inhalts per loop.
+  branch zu main, compile, release, neuer branch“ (12.12.2026). Sync und Quellen: A1052.
+- *Release-Text:* Er nannte nur die Arbeit vom 09.12. und die Notfallheilung vor einem GCD in der Warteschlange. Ergänzt
+  um die Arbeit vom 10.12. (Vollheilung als letzter Ausweg, günstigere Sofortheilung zuerst, HoT ohne Gefahr, DoT-Stärke
+  je Spielversion, The Blackest Night und Oblation auf Wiederbelebten, gelernte Werte über Spielversionen; 1b6f2c71c).
+  `check_release_note.py` grün, 4.594 Zeichen.
+- *Compile:* Pre-Push-Gate zweimal grün (75241ebd9, 1b6f2c71c), `cloud_build.sh` an `main` 0 Warnungen, 0 Fehler.
+- *Branch zu main:* PR #31 fertig gemeldet, `build.yaml` am Kopf grün (Lauf 48954045187), gemergt (c1a3cc906);
+  `build.yaml` per `workflow_dispatch` an `main` grün (Lauf 48954827275).
+- *Release:* `publish.yaml` per `workflow_dispatch` mit 7.5.8.19+wsh1 grün (Lauf 21). Das Release zeigt auf c1a3cc906,
+  trägt `latest.zip` (3.996.261 Bytes, über die Release-API gemessen) und den Text seit 7.5.8.16+wsh1 (4.672 Zeichen).
+- *Neuer Branch:* `claude/fixes-after-7.5.8.19` von `main`. `fork-changes-in-play.md` übernimmt den Release-Text nach
+  Thema und nennt 7.5.8.19+wsh1; er ersetzt die überholten Stellen: die großen Einzelheilungen „warten auf Gefahr“
+  (jetzt letzter Ausweg, Einstellungen „… only as the last resort“), die Notfallheilung „sobald der GCD frei ist“ (jetzt
+  vor einem GCD in der Warteschlange), die Ready-Check-Sperre (endet mit der Abschlussmeldung).
+  `fork-changes-since-last-release.md` beginnt neu bei 7.5.8.19+wsh1.
+- *Laufzeit des PR-Builds:* 8:06 min statt 1:37 bis 1:50 min in den vorigen PR-Läufen. 6:49 min davon im Schritt
+  „Run the models whose script changed“: 21 Modellskripte wichen nach den Kommentar-Umschreibungen von A1051 (605bcf9d9)
+  von `main` ab, also liefen alle 21; das längste, `searing_light_coverage`, rund 4 min. Einmalig, weil die Skripte jetzt
+  auf `main` liegen; die Ursache – ein Modell läuft auch bei reiner Kommentaränderung – steht als technische Schuld im
+  TODO („Modelle laufen in der CI auch bei reinen Kommentaränderungen“).
+- *Löschfall:* `claude/fixes-after-7.5.8.16` ist vollständig gemergt; das Löschen von Refs ist dieser Sitzung gesperrt.
+- *Prüfgrad:* Workflow-Läufe, Release und Anhang über die API gemessen; das Paket ist nicht im Spiel geladen.
+
+### A1054 · Upstream 7.5.8.22: Konfiguration je Rotation, Barde, Weiser; BossModReborn 7.5.8.16; Quellen (13.12.2026)
+- *Anlass:* Sein Auftrag (13.12.2026): „sync mit upstream, änderungen inhaltlich bewerten und mit konzepten vergleichen.“
+- *Upstream:* vier Commits vom 12.12.2026, 6840fe963 (Tag 7.5.8.22), 5b52263b2 (PR #1442, Barde und Weiser), f496e08b9
+  (Oberfläche), 3ed2d390f (Fehlerprotokoll). Gemergt in den Arbeits-Branch (69e4b4393), nicht zuerst in main wie im
+  Skill: Auf main schlägt `check_release_note.py` an, weil die Übernahme des Release-Texts von 7.5.8.19 nur im
+  Arbeits-Branch liegt (61186d238), und das Pre-Push-Gate hätte main nicht durchgelassen. Abweichung wie in A1052, aus
+  anderem Grund. Fork-Version 7.5.8.22+wsh1 (8ba1d5b84).
+- *Je Änderung, Wirkung im Kampf und mit den Regeln des Forks:*
+  - Gespeicherte Werte der Rotationsoptionen gelten erst beim Wechsel der Rotation (`ApplyStoredValue` in
+    `RotationUpdater.ChangeRotation`), je Job und Rotationswahl. Vorher lasen alle beim Laden gebauten Rotationen den
+    Speicher des aktuellen Jobs; die übrigen trugen damit fremde Werte, bis man sie wählte. Eine Behebung; Konflikt mit der
+    Spur des Forks in `ChangeRotation` aufgelöst (Upstreams Schleife zuerst, dann die Spur, Konzept 01, A490).
+  - Unbekannter Enum-Name in der gespeicherten Konfiguration fällt auf den Vorgabewert der Eigenschaft zurück, nicht mehr
+    auf das erste Element. Konzept 10 nennt das (verschobene Zeile, `RotationConfigBase.cs:243`).
+  - `IsMainWindowLock` entfällt; kein Leser im Fork. Reiter „UI“ geteilt in „Appearance“ und „Windows“; der Reiter wird
+    nicht gespeichert, kein Konzept nennt ihn. RebornMaterial 7.5.8.14 → 7.5.8.15: Dichte über `IM3Settings`
+    (`M3Appearance.Density`); `scan18` nimmt `UiCompactLayout` deshalb als gelesen an (RebornMaterial liest es über die
+    übergebenen `Configs`). Wiederherstellen minimierter Fenster ins Bild verschoben.
+  - Barde: Sturmbiss und Ätzender Biss übergehen in den ersten 7,5 s des Kampfes die Sperre durch Hawk's Eye
+    (`OpenerDots`); `HasStatus` verhindert doppeltes Legen. `CombatElapsedLess` liest den unbekannten Kampfbeginn des
+    Forks (A1033) mit: eine Synergie. Das Lied des Openers geht im Fähigkeitenpfad vor der Tinktur des Forks. Upstreams
+    7,5 s bleiben Upstreams Wert; unberührt.
+  - Weiser: Ab 5 s Countdown setzt er Eukrasia für die Eukrasian Dosis des ersten GCD (`CountdownDosisAim`). Upstream
+    schob dafür Phlegma hinter Dyskrasia und die eukrasischen Schritte. *Befund:* Im Rudel nimmt Dyskrasia II jeden GCD,
+    Phlegma kam nie, und seine Ladungen liefen über; bei drei Gegnern 1380 Potenz je Phlegma-GCD gegen 510.
+    *Behoben* (61707fd43, Konzept 01, „Phlegma vor dem Flächenschaden“): Phlegma nach den Pneuma-Abfragen, vor Toxikon und
+    Dyskrasia, nur nicht unter aktivem Eukrasia, damit Upstreams Countdown-DoT zuerst geht. Verworfen: Upstreams
+    Reihenfolge unverändert, die alte Reihenfolge (DoT des Countdowns einen GCD später).
+- *BossModReborn 7.5.8.16 (6489ec632, 078172423; 2681 Dateien, veröffentlicht 12.12.2026):*
+  - Vertrag: `SpecialMode` (5 Glieder) und `PredictedDamageType` (4) unverändert; `AIHints.cs` liegt jetzt unter
+    `BossMod/Encounters/`, `check_bmr_contract.py` liest dort. Schnittstellen: alle 69 Namen bestehen, die 39, die RSR
+    nutzt, mit gleicher Signatur. `Plan.GetUpcomingActions` liefert nichts mehr, wenn BossMod die geplanten Aktionen
+    selbst drückt: kein Doppeldruck mit RSRs Planabgleich.
+  - *Befund, behoben* (a685bb7d4, Konzepte 02 und 03, „BossModReborn ab 7.5.8.16“): Voreinstellungen laufen nur noch über
+    die KI, und `Presets.SetActive` schaltet eine ausgeschaltete KI für sie ein. RSR las das Ziel der KI für seine eigene
+    Voreinstellung als „die KI geht selbst“: Die Positional-Bewegung ging ein Bild lang, die Bewegung zum Ende eines
+    tödlichen Zählers nicht mehr, bis zum Kampfende; dort tötet der Zähler wie ohne die Regel. Dazu hoben
+    `SetActive` und `ClearActive` BossMods Planaussetzung auf, die es beim Tod im Kampf setzt. Jetzt zählt ein Ziel der KI
+    nicht, solange RSRs Voreinstellung die aktive ist (an `Presets.GetActive` geprüft), eine Planaussetzung zählt als
+    fremde Voreinstellung, und eine im Fenster gesetzte stellt RSR nach dem Abschalten wieder her. Bis 7.5.8.15 bleibt
+    alles wie vorher. Preis: Im Fenster läuft BossMods KI mit seinen KI-Einstellungen (ab Werk ohne Zielwahl, ohne fremden
+    Folgeplatz).
+  - *Blickliste* (cc4b30e87, Konzept 13): Die Liste stand seit dem 13.11. auf 35a908ad7, obwohl am 05.12. 30dea8fa2 als
+    ausgewertet erfasst wurde; dessen Module hätten netto 13 Blicke mehr geliefert. Neu erzeugt aus 078172423: 15 Blicke
+    mehr (darunter #3499 bei Angra Mainyu und #49434 im Crucible), #7197 jetzt unsicher. Im Kampf dreht RSR vor diesen
+    15 weg. `gaze_actions.py --check` weist jetzt eine Liste aus einem anderen als dem erfassten Stand ab (Selbsttest
+    beider Seiten); am Stand vor der Behebung schlägt es an (35a908ad7 gegen 30dea8fa2). Fehlerursache am System: Das
+    Erfassen eines Stands verlangte kein Neuerzeugen, und keine Prüfung hielt beides zusammen.
+  - Seit 7.5.8.16 kennt BossModReborn #3499; sein Halt vor Blicken („NoCasting“) kommt dort jetzt auch (Konzept 13).
+- *Quellen (`check_source_updates.py`, 13.12.2026):* sieben bewegt. Ohne Nutzen für RSR: FFXIVClientStructs 8de5337fa →
+  383b04e40 (`RequestWardInfo` nur im IDA-Verzeichnis verschoben), awgil/ffxiv_bossmod e1da3f58d → 70cc8ec27 (eigene
+  Autorotation, Prioritäten der Wiederbelebung in BossMods Caster-KI, Arenen), lalalazy e2974d5d1 → 91f6ed1d6
+  (Bibliothekstausch), RebornMaterial 754ebd5b0 → fecbfe0ea (zusätzliche Knöpfe beim Einklappen, erst in 7.5.8.16, das
+  Upstream nicht nutzt), t3knical/DalamudPlugins fed27a4e1 → b02438df2 (Downloadzahlen), xivintheshell 0d2ae2ef9 →
+  beef6940f (Knopf im Simulator, kein Spielwert). Mit Nutzen: Daedalus a6d3148ab → ee0fb3593, ac7d09c1 (Erdstern zündet,
+  bevor ein ungezogener Gegner in seinen Kreis läuft), gegen Konzept 03, Gegenthese (1) zu A1035; ausgewertet in A1055.
+  BossModReborn oben. XelsCombatAI weiter nicht erreichbar.
+- *Eigene Fehler:* Die erste Fassung der Nachricht zum Weiser-Commit nannte „1380 gegen 510 je zwei Ladungen“; es ist je
+  GCD. Vor dem Push berichtigt.
+- *Prüfgrad:* statisch am Code und am Quelltext von BossModReborn (alter Stand 30dea8fa2, neuer 078172423), Compile
+  (0 Warnungen, 0 Fehler), Prüfskripte. Laufzeit unbelegt: keine Spur mit BossModReborn 7.5.8.16. *Vorhersage:*
+  `predictions/2026-12-13.json`, „positional-move-reaches-press“, dazu „death-counter-move-outcome“ (A990). Die Änderung
+  an der Bewegung sah keine Prüfrunde: Die Anforderungen von Konzept 03 (D1–D5) und 02 (P1–P5) sind unverändert, nur die
+  Plattform; eine zweite Runde gibt es nur bei geänderten Anforderungen.
+
+### A1055 · Daedalus ee0fb3593: Provozieren nur für die eigene Gruppe, Erdstern vor einem ankommenden Gegner (13.12.2026)
+- *Anlass:* Auswertung der Quelle Daedalus (a6d3148ab → ee0fb3593) im Auftrag vom 13.12.2026 (A1054). Zwei Commits mit
+  Nutzen für RSR, je am Code von RSR geprüft; die übrigen (Oberfläche, eigene Planung, Tests) ohne Gegenstück.
+- *Provozieren* (cefa3204, Werkzeugquelle, Notiz aus Eureka): *Befund* am bindenden Text der Einstellungen („Provoke an
+  enemy that is attacking a non-tank party member“, „you provoke an enemy off the co-tank“): `ObjectHelper.CanProvoke`
+  prüfte nur, ob das Ziel des Gegners kein Tank ist, mit jeder Figur in 48 y; `TakesEnemyFromCoTank` ebenso. Im Kampf:
+  Außer in der eigenen FATE provozierte ein Tank einen Gegner, der einen Fremden jagte, und zog ihn auf sich – offene
+  Welt, Eureka, Bozja, Kreszentia. *Behoben* (149b4370e, Konzept 03, „Provoziert wird nur für die eigene Gruppe“): Ein
+  Spieler außerhalb der Gruppe oder eine Figur, die einem solchen gehört, ist kein Grund mehr; Trust-Begleiter und
+  Eskorten bleiben. `TakesEnemyFromCoTank` zog in die Teildatei `ObjectHelper.Universal.cs` um. Verworfen: nur die
+  Gruppenliste (`IsParty`) – sie ließe Trust-Begleiter mit ausgeschalteter Einstellung ungeschützt.
+- *Erdstern* (ac7d09c1, Werkzeugquelle, Notiz: 3 von 65 Sternen in Eureka Hydatos platzten auf einem ungezogenen Gegner):
+  widerlegt Gegenthese (1) zu A1035 („nicht abwendbar“); meine Ableitung von dort war falsch. *Grundlagen am Artefakt:*
+  der Stern ist eine Figur (Mitschnitt 09.12.2026, 12:28:09,54: „Irdischer Stern“, BNpcName 6565, Besitzer der Astrologe,
+  Explosion 20,5 s später von dort), Wirkradius 20 y (Spielblatt 7439, 8324), Sterndetonation unter Earthly Dominance
+  erlaubt (Wirktext 8324), RSR verlangte Giant Dominance. *Umgesetzt* (Konzept 03, „Ein Gegner, der in den liegenden
+  Stern läuft“): RSR löst den eigenen Stern aus, wenn ein von der Sperre geschützter ungezogener Gegner außerhalb seines
+  Kreises bei der über den letzten GCD gemessenen Annäherung den Rand innerhalb eines GCD erreicht; steht einer schon
+  drin, wartet er. Erkennung allgemein in `HostileMovement` (eigene Spur aller ungezogenen Figuren, nur solange gefragt),
+  Auslösung als Schritt vor den Notfallfähigkeiten (`CustomRotation.KeepPlacedAreaOffIdleEnemies`), gefüllt in
+  `AstrologianRotation` – für jede Astrologen-Rotation, auch BeirutaAST. Verworfen: Daedalus' fester Saum von 8 y und
+  Legen nur ohne Gegner in 28 y (feste Zahl ohne Quelle; ein stehender Gegner kostete den Stern, das Legen wartete öfter).
+- *Fester Wert, Loop:* `EarthlyStarName = 6565` ist die Zeile des Blatts BNpcName, eine Kennung der Figur, keine Größe
+  des Spiels. Kein Blatt verbindet die Aktion mit der Figur; die Suche über den Namen hinge an der Sprache des Clients und
+  endete in derselben Zeile. Ausnahme in `fixed_values.json`. Dabei meldete `check_fixed_values.py` drei Zahlen aus
+  diesem Auftrag: `0xE0000000` in `IsOutsider` (die Kennung des Spiels für „kein Objekt“, wie A625 und A982; Ausnahme),
+  die nach `ObjectHelper.Universal.cs` umgezogene Umrechnung `* 100f` (A340; Eintrag umgeschrieben) und die `2` der
+  Phlegma-Ladungen, die ich mit der Zeile aus Upstream verschoben hatte (61707fd43): jetzt
+  `PhlegmaPvE.Cooldown.MaxCharges`, die Ladungen aus dem Spiel; gleiches Verhalten bei zwei Ladungen.
+- *Quelle erfasst:* Daedalus auf ee0fb3593 (`check_source_updates.py --record`).
+- *Eigene Fehler:* Gegenthese (1) zu A1035 stand als „nicht abwendbar“ ohne Prüfung, ob die Sterndetonation es abwendet.
+- *Prüfgrad:* statisch am Code, am Mitschnitt und an den Spielblättern, Compile (0 Warnungen, 0 Fehler), Prüfskripte.
+  Laufzeit unbelegt: kein Mitschnitt mit RSR als Astrologe neben einem Gegner auf Patrouille. *Messmittel:*
+  `DefenseTrace.log` („earthly star set off early: …“, „earthly star went off with an enemy not fighting yet in
+  reach“). *Vorhersage:* `predictions/2026-12-13.json`, „earthly-star-no-pull-after-rule“. Keine Prüfrunde: Die Regel
+  hält nichts zurück, dreht und bewegt nicht; sie gibt eine Heilung früher aus, nur wenn sonst ein Rudel gezogen würde.
+
+### A1056 · TODO im vollen Loop: Modelle nur bei geändertem Code; Durchgang durch die übrigen Punkte (13.12.2026)
+- *Anlass:* Sein Auftrag (13.12.2026): „wenn in todo noch was offen ist, im vollen loop abarbeiten“. Unter „Defekte“ und
+  „Offene Arbeit“ stand nichts; offen waren die technische Schuld (13 Punkte) und die Wartepunkte (14).
+- *Abgearbeitet – Modelle laufen in der CI auch bei reinen Kommentaränderungen:* Kosten gemessen in A1053 (PR #31: 21
+  Modelle, 6:49 min). Beim Research gefunden: Zwei Modelle importieren andere (`bst_assign_model` → `bst_horn_model`,
+  `tank_pull_defense_model` → `party_ttk_model`). Änderte sich nur das importierte, lief das importierende nicht.
+  *Optionen:* (0) Nullvariante; (a) Kommentarzeilen aus dem Textvergleich filtern – sieht Docstrings nicht, und ein `#`
+  in einer Zeichenkette täuscht sie; (b) Syntaxbaum ohne Docstrings vergleichen, samt lokaler Importe. *Gewählt:* (b),
+  Konzept 24, „Kosten der CI“, Option (8). `model_code_changed.py` mit Selbsttest beider Seiten (Kommentar, Docstring
+  und Leerraum laufen nicht; geänderter Code, eine ausgegebene oder zugewiesene Zeichenkette, Code des importierten
+  Moduls, ein neues und ein nicht mehr lesbares Modell laufen). Workflow: der Schritt fragt es je Modell; ohne bekannte
+  Basis laufen weiter alle. *Nachweis an echten Commits:* 605bcf9d9 – Text von 21 Modellen geändert, Code von keinem;
+  dbf71f9ae – nur `bst_horn_model` geändert, jetzt läuft `bst_assign_model` mit. Trockenlauf des Schritts gegen main:
+  30 Modelle, keines läuft. *Falsifikation:* kein Defekt – widerlegt durch A1053; Option falsch – ein Modell, das
+  seinen eigenen Text liest: keines der 30 (`__doc__`, `inspect`, `getsource` gesucht; `__file__` nur für den
+  Suchpfad); ausgeliefert, nichts ändert sich – wenn die CI die Basis nicht kennt, dann laufen alle wie bisher.
+- *Geprüft, Bedingung nicht erfüllt, bleiben stehen:*
+  - Lumina `ExtractText`: Die Dalamud-Verteilung vom 13.12.2026 bringt Lumina 7.7.0+b92c0cbd; der Build lief ohne
+    Warnung, der angekündigte Bruch ist noch nicht da.
+  - BossModReborn, FATE-Modul in Occult Crescent: In 078172423 setzt `SimpleBossModule.UpdateModule` die Arenamitte
+    weiter auf den Spieler, und `OpenWorldFate.CheckReset` misst dorthin; unverändert. Adressat BossModReborn, nicht
+    sein Repository.
+  - Die übrigen Wartepunkte warten auf seine Mitschnitte: Der jüngste Upload ist vom 09.12.2026, ausgewertet in A1030
+    und A1036; seither liegt keiner vor.
+  - Technische Schuld: Searing-Light-, Maschinist-, Samurai- und Monk-Modelle (keine Änderung an den nachgebildeten
+    Regeln seither), Bozja (nicht genannt), Schildrestzeit, Geschwister-Ids, Minderungsbilanz, Aquapolis (je ohne
+    Quelle oder Verbraucher), Zustandskommandos (Laufzeitbeobachtung), Dunkelritter (kein zweiter Fall), Viper (Adressat
+    Upstream), Fork-Member (wandern beim nächsten Eingriff; heute `TakesEnemyFromCoTank`, A1055), BurstWatch (kein
+    Merkmal im Blatt), Plugin-Identität (keine zweite Installation verlangt).
+- *Prüfgrad:* Selbsttest, Messung an zwei echten Commits, Trockenlauf des Workflow-Schritts, `run_ci_checks.py` (72
+  Schritte grün). Der erste Lauf auf GitHub steht aus; er läuft beim nächsten Öffnen oder Fertigmelden eines PR.
+
+### A1057 · Rotationsoptionen unter dem Schlüssel der laufenden Rotation (13.12.2026)
+- *Anlass:* Seine Meldung (13.12.2026), Dalamud-Protokoll 16:43:16: „[ExceptionTrace] System.FormatException in
+  RotationConfigBase.ChangeType: Invalid enum value 'Use all charges' for type 'ThinAirUsageStrategy'“, gerufen aus
+  `RotationUpdater.ChangeRotation` über `UpdateCustomRotation`.
+- *Fehlerbild und Fehler:* Die Ausnahme ist abgefangen; `SetValue` setzt danach die Voreinstellung. `ExceptionTrace`
+  (A798) zeigt sie, wie gebaut. Der Fehler dahinter: „Use all charges“ steht nur in BeirutaWHM (`git log -S`), geworfen
+  wurde beim Wechsel auf WHM_Reborn. Die Einstellungen liegen je Job unter der gewählten Rotation (`[JobChoiceConfig]`,
+  seit 2024) und wurden unter der gewählten gelesen und geschrieben, nicht unter der laufenden.
+  `UpdateCustomRotation` nimmt die erste Rotation ohne `[ExtraRotation]`, wenn die gewählte nicht unter den ladbaren
+  ist. Seit Upstream 7.5.8.22 wendet `ChangeRotation` die gespeicherten Werte an (A1054); damit bekam die
+  Ersatzrotation die Werte der gewählten. Die Oberfläche zeigt und schreibt nur die Optionen der laufenden Rotation
+  (`DrawRotationConfiguration`); ein anderer Weg dorthin besteht nicht.
+- *Klasse, erhoben über alle Jobs:* 27 von 494 Optionsnamen tragen zwei Rotationen desselben Jobs und Kampftyps
+  (Beschwörer 8, Astrologe 7, Rotmagier 6, Weißmagier 3, Weiser 2, Piktomant 1); Typnamen gleich, beim Weißmagier aber
+  zwei verschiedene Aufzählungen gleichen Namens. *Im Kampf:* Zahlen und Schalter gingen still über, soweit er sie in
+  der gewählten Rotation geändert hatte; beim Weißmagier etwa die Schwelle für Benediktion (ab Werk BeirutaWHM 15 %,
+  WHM_Reborn 30 %).
+- *Ursache, warum BeirutaWHM fehlte:* unbelegt; die eine Zeile zeigt es nicht. Möglich sind ein gescheiterter
+  Konstruktor (dann „Failed to create the rotation: BeirutaWHM“ im Protokoll und ein neuer Versuch), eine
+  abgeschaltete Rotation oder ein nicht zugelassener Rotationstyp.
+- *Behoben* (Konzept 03, „Jede Rotation ihre eigenen Werte“): `RotationConfigBase` liest und schreibt unter dem
+  Schlüssel, der die eigene Rotation nennt: die Wahl, wenn sie sie nennt; der leere Schlüssel, wenn nichts gewählt ist
+  und sie die Ersatzrotation ist; sonst ihr voller Typname, den auch das Fenster beim Wählen schreibt. Die Wahl bleibt
+  unverändert. Die Ersatzregel steht jetzt an einer Stelle (`RotationUpdater.Fallback`), für die Wahl und für den
+  Schlüssel. Verworfen: Voreinstellungen für die Ersatzrotation (eine Änderung im Fenster ginge weiter unter den
+  fremden Schlüssel) und das Umschreiben der Wahl (eine gewählte Rotation, die nur kurz fehlt, wäre verloren).
+- *Betroffene:* jeder Job, jede Rotation, auch die fremden (Churin, Beiruta); gleich im Code von Upstream. Eine
+  Meldung an Upstream steht nicht an: Es ist nicht sein Repository.
+- *Prüfgrad:* statisch, Compile (0 Warnungen, 0 Fehler), `run_ci_checks.py` (72 Schritte grün). Laufzeit unbelegt.
+  *Vorhersage:* `predictions/2026-12-13.json`, „rotation-options-own-values“.
+
+### A1058 · Uploads vom 10. bis 13.12.2026: Auswertung gegen die Konzepte, Ende des Wiederbelebungsfensters, Vorlauf erst mit Ladung (13.12.2026)
+- *Anlass:* Sein Upload vom 13.12.2026 (`RotationSolver.7z`, zwei ACT-Archive) mit dem Auftrag, zuerst allgemein
+  auszuwerten, ob die Daten mit den Konzepten übereinstimmen, dann die Brettwahl des Beastmasters (eigener Eintrag).
+- *Umfang:* `DefenseTrace.log` 10 von 10 Sitzungen (8 neu seit A1036; Builds 58484f4b5 ×2, d2a525364, 94baf9cd7,
+  61186d238 ×3, 96b5e9701 ×3). ACT-Mitschnitte 5 von 5 (10.12. Beschwörer in Necron Extrem u. a.; 11.12. Pharos Sirius;
+  12.12. Weißmagier in Eden Umbra, Dunkler Ritter; 13.12. Weißmagier in Windurst und San d'Oria, Dunkler Ritter;
+  13.12. Beastmaster im Crucible, drei Läufe auf Brett 3). Gruppentode in Heilerinhalten 35 von 35 eingeordnet (Umbra 7,
+  Windurst 14, San d'Oria 12, Heldengauntlet 2). Eigene Tode als Beschwörer 17 von 17. Gelernte Tabellen alle gegen
+  den Stand vom 09.12. Vorhersagen 131 von 131 (`evaluate_predictions.py`: 77 PASS, 7 FAIL, 44 OPEN, 3 UNBOUND).
+- *Befund 1, Ausnahme am Ende jedes Wiederbelebungsfensters:* `ArgumentOutOfRangeException` in
+  `LastResortHeal.Update` (10.12. 20:35:32, 12.12. 10:59:12, 13.12. 11:05:12). Transzendent (418) zeigt im Client bis
+  zu 0,66 bis 0,95 s vor dem Ende 0 s Restzeit. `StatusHelper.StatusTime` liest 0 als dauerhaft (`float.MaxValue`), und
+  `AddSeconds` warf. *Im Kampf:* Die Zielaktualisierung brach nach `LastResortHeal` ab, bis zu einer Sekunde nach jeder
+  Wiederbelebung. In dieser Zeit blieben HoT-Übertrag, Tankbuster-Wirkbeginne, Provozieren- und Unterbrechungsziel auf
+  dem Stand davor. *Klasse:* alle 84 Stellen mit `AddSeconds`/`TimeSpan.FromSeconds` geprüft; nur diese konnte einen
+  unbegrenzten Wert erhalten. Dieselbe Lesart trugen `RaiseProtection.Remaining` (der Schutz hätte jeden angekündigten
+  Treffer abgewartet und die Zeile doppelt geschrieben) und eine private Kopie in `DeathCounterMove`. *Behoben:*
+  `StatusHelper.TimedStatusLeft` liest die rohe Restzeit, 0 heißt abgelaufen. Alle drei Stellen nutzen sie; die Kopie
+  entfällt. Konzept 07 („Nach der Wiederbelebung“), Konzept 11.
+- *Befund 2, Notfallheilung vor der Warteschlange ohne Ladung:* 2 von 13 Drücken vor der Warteschlange lehnte der
+  Server mit „Not yet ready.“ (582) ab (Refugium 11:36:24, Tetragrammaton 12:02:51). `CooldownCheck` lässt eine
+  Fähigkeit durch, deren Ladung innerhalb des restlichen GCD zurückkommt, weil die Warteschlange sie hält.
+  `UseActionLocation` hält nichts. *Behoben:* `UseAheadOfQueue` wartet auf `Cooldown.HasOneCharge` und wird im nächsten
+  Frame erneut gefragt; die Zeile „… waits for its charge, back in <s> s, GCD left <s> s“ steht einmal je Wartezeit.
+  Preis: keiner, die Fähigkeit konnte vorher ohnehin nicht wirken. Konzept 07, „Erst mit einer Ladung“.
+- *Befund 3, Tod trotz Deckung des letzten Auswegs* (13.12. 12:02:56, San d'Oria, Tank): Benediktion wurde
+  zurückgehalten, weil Tetragrammaton „29 % von 3 % fehlenden“ deckte. Tetragrammaton fehlte die Ladung (Befund 2). Die
+  zweite Welle der Raketenschlag-Serie (B075, dann B076 alle etwa 2,1 s, 77 % seiner HP) tötete ihn. Die Serie stand
+  in keiner Serien- oder Flächentabelle, nur als schädlicher Wirkbeginn. Gemessen: Jede der 7 Deckungen folgte auf einen
+  großen Treffer (58 bis 95 %); „die Deckung muss den letzten Treffer übersteigen“ trennt die Fälle also nicht. Defekt
+  im TODO, „Der letzte Ausweg übersieht Folgewellen einer Flächenserie“. Die zweite fehlgeschlagene Deckung
+  (11:35:42) fiel in 7,8 s, in denen der Spieler nicht handeln konnte („gcd idle“, BasicCheck:Casting); das war kein
+  Fehler der Deckung. Der gelernte Fehlschlag irrt dort zur sicheren Seite.
+- *Ohne Befund:* Die übrigen Gruppentode in Heilerinhalten trafen von voller HP (Mechanik); RSR-bezogen sind nur
+  12:02:56 (Befund 3) und 11:35:49 (Spieler handlungsunfähig). Die eigenen 17 Tode als Beschwörer sind Treffer der
+  Mechanik; 6 unter voller HP geprüft, Tränke kamen. „item refused 583“ ist bekannt (A687). „dynamic rotation … refused
+  without a reason“ (2425 Zeilen) erscheint wie gebaut einmal je Aktion, Ziel und Kampf (Konzept 03). Die
+  FormatException ThinAir (13.12. 10:41, 16:43) ist seit A1057 behoben. Gelernte Tabellen: neue `.rev`-Dateien für
+  Serien und Crucible (A1047, A1050 wirken), `HarmfulCastSightings` neu (115 Einträge), `HarmfulEnemyCasts` 164 auf 297,
+  keine Entfernung. Alle Schichten in Spielversion 2026.11.25, Quarantäne 0.
+- *Vorhersagen, Urteile mit Datum 13.12.2026:*
+  - `exception-none` (A1034) widerlegt, durch Befund 1; behoben.
+  - `last-resort-cover-held` (A1040) widerlegt, durch Befund 3; Defekt im TODO.
+  - `bst-chain-carried` (A886) im Crucible beobachtet: 16 Zeilen „Rally carries chain … on“ in der Crucible-Sitzung.
+  - Beobachtet: `crucible-challenge-saves-familiar` (A1021), von Hand. Die 4 Herausforderungen (17:03, 17:35, 17:37,
+    17:41) retteten ihren Begleiter; der einzige Fall (17:13:04) betraf einen anderen Begleiter in einem anderen Kampf.
+  - Beobachtet: `series-revisions-head` (A1047) und `crucible-revisions-head` (A1050), an den `.rev`-Dateien.
+  - Beobachtet: `pull-held-names-enemy` (A879) in neuer Form, über `pull-held-line-form` (A1036).
+  - Übrige: 77 beobachtet laut Skript; 44 offen, weil der Inhalt nicht gespielt wurde; 3 ungebunden, weil ihr Build
+    jünger ist (A1057, A1058).
+- *Fehlerhafte Vorhersagen, eigene Fehler:* Fünf FAIL-Urteile kommen aus der Vorhersage, nicht aus dem Verhalten:
+  - `series-revisions-head` und `crucible-revisions-head` werten „NOT READABLE“ im Kopf als unwirksam. Das widerspricht
+    A738: Der Kopf entsteht vor der Anmeldung, und jede Messung liest die Version später.
+  - `crucible-challenge-saves-familiar` ist sitzungsweit gefasst. Sie kann „der herausgeforderte Begleiter fällt“ nicht
+    ausdrücken und schlägt bei jedem Fall eines anderen Begleiters an.
+  - `pull-held-names-enemy` erwartet die Zeilenform von vor A1036. Die Änderung der Zeile ließ die alte Vorhersage stehen.
+  - `bst-chain-carried` greift mit der Situation „crucible“. Seit A1050 nennt der Kopf jeder Sitzung die
+    Crucible-Schichten, also greift sie auch außerhalb des Crucible.
+
+  Nach der REGEL sind sie benannt und nicht umgeschrieben. Beim Fassen jeder neuen Vorhersage prüfe ich ihre Situation
+  gegen den Kopf und gegen frühere Vorhersagen derselben Zeile.
+- *Prüfgrad:* Analyse am Mitschnitt und an der Spur; Compile (0 Warnungen, 0 Fehler); Prüfskripte. Die Wirkung beider
+  Korrekturen zur Laufzeit ist unbelegt. *Vorhersage:* `predictions/2026-12-13.json`, „raise-window-end-no-exception“
+  und „emergency-ahead-waits-for-charge-line-form“.
+
+### A1059 · Beastmaster: Score ordnet zum Verkleinern nach LP und verkleinert nur für Punkte; Safe win erfüllt die Vorgabe schon (13.12.2026)
+- *Anlass:* Sein Auftrag vom 13.12.2026: „warum ergibt beim beastmaster die brettauswahl safewin und score gegenüber
+  leveling keinen besseren rang? ziel ist es, legendär und besser zu erreichen. score soll darauf hinarbeiten. safewin
+  soll im gegenzug zu leveling nur dann zu levelnde begleiter hinzufügen, wenn es dennoch safe ist.“ Konzept 21, Z26
+  (Vorgabe) und Z27 (Präzisierung von Z5).
+- *Umfang:* Crucible-Läufe im Upload 3 von 3 (Brett 3, Sync 15, Größe 14; 17:01 Score, fortgesetzt; 17:16 Score;
+  17:32 Safe win), je mit Kaderzeile, Abrechnung (`XBMResult`) und Begleiter-LP der Spur; Kaderwahlen in der Spur 3 von 3.
+- *Antwort auf „warum“:* Unter jedem Ziel wählte das Fenster 14 Begleiter auf Rang 16 oder 17; Level war nicht
+  angeboten, weil keiner unter der Levelgrenze 16 stand. Gleiche Größe, also gleiche Boni (3.500, 3.000, 3.250);
+  Ergebnisse 12.485, 11.460, 12.231, je „Elitär“, Legendary ab 17.875 (consolegameswiki, gelesen 11.11.2026).
+- *Ursache 1:* Score ordnete nach Kampfrang; über dem Sync sind alle gleich, und die gemessene Tragfähigkeit hing am
+  schwersten Einsatz (2.943 LP, übernommener Wert der Revision, Konzept 13), den nur der Büffel (3.318 LP) trägt. Ohne
+  ihn vorn trug keine kleinere Größe. *Ursache 2:* Score verkleinerte auf jede tragende Zahl, auch ohne Punkte.
+  *Ursache 3 (Beobachtbarkeit):* Der Grund der Größe stand nur im Fenster, nicht in der Spur.
+- *Behoben* (Konzept 21, „Score auf dem Weg zu Legendary, Safe win mit Nachzüglern“): `FewestStrong` sucht die kleinste
+  tragende Zahl in der Reihenfolge Rollen, je Schwäche der stärkste Treffer, dann LP auf dem Kampfrang (`FightStrength`,
+  A807, in Punkten Vitalität), verkleinert nur auf eine Größe mit Punkten für In Unterzahl und nimmt darin die größte
+  tragende, die volle Zahl eingeschlossen; ohne Punkte die volle Größe nach Kampfrang und Schwäche wie zuvor, mit Tausch
+  gegen gemessene Gefahr (`Strengthen`); ist dieser gespielte Kader danach noch gemessen gefährdet, die größte tragende
+  kleinere. Die Zeile „crucible team: size - …“ nennt Größe, tragende Zahl, Tausche und die gewogenen Verluste, unter
+  Score, Safe win und beim Team einer Gattung, einmal je Fenster und bei jeder Änderung; jeder Durchgang setzt die
+  Begründung zurück. Safe win sagt, wenn ein Rollenplatz den Kader gefährdet lässt.
+- *Modell Brett 3* (gelernte Werte 13.12., Rang 15; Skripte im Notizordner): Hüllkurve 17.964 LP über 16 Einsätze;
+  erst 8 tragen mit einem in Reserve, also keine Punktstufe, Score bleibt bei 14. Mit den sauberen Werten der laufenden
+  Version (11.218 LP, 13 Einsätze) trügen 5 (2.500 Punkte). Legendary auf Brett 3 ist mit diesen Messungen ohne fallende
+  Begleiter nicht erreichbar; seine Spielweise schließt das aus.
+- *Safe win (Z27):* erfüllt durch Bauart: die Rangniedrigsten zuerst, `Strengthen` tauscht, solange der Kader gemessen
+  gefährdet oder ungemessen ist. Keine Änderung.
+- *Verworfen:* Rast einrechnen (auf Brett 3 kein Rastplatz auf jedem Weg, `XBMContentStageEventMap`), nur Werte der
+  laufenden Version lesen (Konzept 13, Stufe 6, asymmetrisch), mehr Gefahr für Legendary (Spielweise), reine
+  LP-Reihenfolge auch bei voller Größe (verdrängt die Schwächenabdeckung ohne Sicherheitsgewinn; im Code-Review gefunden).
+- *Code-Review (high):* 4 Befunde, alle behoben – LP-Reihenfolge bei voller Größe, volle Größe trotz gemessener Gefahr,
+  Verluste der Zeile über andere Begleiter als die Gefahrenprüfung, Zeilenzweig bei kleinem Kader.
+- *Unabhängige Prüfung* (eine Runde, `review_once.py`; am Stand vor dem Umbau unten): *hoch:* In reiner LP-Reihenfolge
+  rückt ein Begleiter, der als einziger eine Schwäche trifft, nach hinten; der Kern (A698) reicht bis zu ihm, und Score
+  prüft nie eine Punktstufe – am Code bestätigt (`core` zählt bis zur letzten neuen Abdeckung). Befund am Vorgehen:
+  Die Ordnung war nur gegen die Tragfähigkeit gedacht, nicht gegen den Kern. Zurück zur Anforderung: Der Kern trägt die
+  Abdeckung (Rollen, je Schwäche ein Treffer, A698), die LP entscheiden innerhalb und danach; umgebaut wie oben.
+  *mittel, eingearbeitet:* geprüft wurde ein anderer voller Kader als der gespielte (jetzt der gespielte); die
+  Legendary-Aussage war zu weit (jetzt „über die Kaderwahl allein“, die übrigen Boni und der Grad offen, Konzept 21);
+  tragende Annahme „kleiner Kader verliert nicht mehr“ ohne Beleg (jetzt mit Abweichungen und Selbstkorrektur: ein
+  Sturz lernt den Einsatz mit allen LP, `RecordFamiliarLoss`, und vergrößert den nächsten Kader; Preis ein Begleiter je
+  Brett und Rangstufe). *niedrig, eingearbeitet:* größte tragende statt kleinster bei Gefahr; volle Zahl in der Stufe;
+  Gleichstand nach Schätzrauschen (jetzt Vitalität); Angebot von Score prüft den gespielten Kader (Verhaltensänderung,
+  sicherere Seite, im Konzept); Begründung beim Team einer Gattung und nach Level, Rücksetzen bei fehlender Größe; Text
+  der Zeile Z26. *Ohne Defekt:* Safe win (Z27) im Normalfall, LP/VIT 0, unbekannter Rang, kleiner Bestand. Der Umbau
+  nach der Prüfung ist von keiner Prüfrunde gesehen (keine zweite Runde für dieselben Anforderungen).
+- *Nebenbefund am Prüfmittel:* `check_source_updates.py --record` meldete einen kurzen Hash als „not listed“; die
+  Meldung nennt jetzt den Grund. Mit dem neuen Stand von BossModReborn ist `GazeActions.g.cs` neu erzeugt (nur die
+  Kopfzeile mit dem Commit ändert sich; 98 Blicke, 3 umgekehrt, 50 unsicher, wie zuvor). Quellen ausgewertet: dajoey/lalalazy f3654053a (PvPSolver übernimmt Upstreams
+  Rückfall für unbekannte Aufzählungstexte; im Fork seit A1054 enthalten, nichts Neues), BossmodReborn 7a157cc18 (DSR
+  P6, Zuweisungen; kein Vertrag mit RSR berührt).
+- *Prüfgrad:* statisch, Modell, Compile (0 Warnungen, 0 Fehler), `run_ci_checks.py` (72 Schritte grün). Laufzeit
+  unbelegt. *Tragende Annahme:* Ein kleinerer Kader verliert nicht mehr LP als der volle; unbelegt, jeder gemessene
+  Lauf trug 14.
+- *Vorhersage:* `predictions/2026-12-13.json`, „crucible-team-size-line-form“ (jede Score-Zeile in dieser Form, auch
+  nach einer Level-Begründung) und „crucible-team-safe-win-line-form“.
+  Wirkt: Die Zeile nennt auf Brett 3 „the full team of 14 - 8 would carry …“ oder eine kleinere Größe mit Punkten,
+  sobald die Revision die übernommenen Werte senkt; wirkt nicht: keine Zeile oder ein verkleinerter Kader ohne Punkte.
+
+### A1060 · Beastmaster: Safe win sicher, dann bestmöglicher Score, Nachzügler nur auf Reserveplätzen (13.12.2026)
+- *Anlass:* Seine Präzisierung vom 13.12.2026 nach A1059: „Safewin soll einen sicheren Sieg gewährleisten bei dabei
+  bestmöglichen Score“. Einordnung: Präzisierung von Z5 und Z27 (Konzept 21, Z28). Lesart: Rangfolge sicher, dann
+  Punkte, dann Nachzügler. Sie grenzt Z5 („immer die niedrigsten, solange sicher“) dort ein, wo die Niedrigsten Punkte
+  kosten; Z27 bleibt (Nachzügler nur, solange sicher).
+- *Widerruf:* A1059 und Konzept 21 sagten, Safe win erfülle den Auftrag schon (C249). Seine Frage war, warum Safe win
+  keinen besseren Rang bringt als Level; ein Kader aus den Rangniedrigsten bekommt nie Punkte für In Unterzahl und
+  wählt nicht nach Schwächen, auch wo alle mit dem Sync kämpfen. Die Antwort prüfte nur Z27, nicht seine Frage.
+- *Behoben* (Konzept 21, „Safe win (Z27, Z28, A1060)“): Safe win nimmt den Kader von Score (`ScoreTeam`, vorher
+  `FewestStrong`). Ist er nicht gemessen ungefährdet, tauscht `Strengthen` wie bisher (ungemessen zählt als gefährdet).
+  Gemessen ungefährdet: das Team einer Gattung, wo auch dieses gemessen ungefährdet ist; sonst setzt `AddLaggers`
+  Begleiter unter der Levelgrenze auf Plätze hinter dem Kern und der kleinsten tragenden Zahl, vom letzten an, jeden
+  nur, solange der Kader gemessen ungefährdet bleibt. Die Größe ändert sich dabei nie. Die Zeile „crucible team:
+  size - Safe win: …“ nennt Größe, Tausche, Nachzügler und die gewogenen Verluste.
+- *Im Kampf:* Auf Brett 3 mit den Messungen vom 13.12. wählt Safe win denselben Kader wie Score, weil keiner unter der
+  Levelgrenze 16 steht und erst eine Größe ohne Punkte trägt. Auf einem Brett mit Nachzüglern und tragender Punktstufe
+  bekommt Safe win die Punkte für In Unterzahl, Level nicht.
+- *Verworfen:* Safe win gleich Score ohne Nachzügler (verletzt Z27); Nachzügler auf jedem Platz, solange sicher (der
+  Kern trägt die Schwächen, die die Kämpfe kurz halten; verletzt Z28); eine strengere Sicherheit als die
+  Gefährdungsprüfung nur für Safe win (keine Messung, die sie trüge; neue Mechanik ohne Anforderung).
+- *Tragende Annahme:* Ein Nachzügler auf einem Reserveplatz kostet keine Punkte. [Schätzung, unbelegt; kein Lauf mit
+  Safe win und Nachzüglern ist gemessen.] Messweg: Abrechnung (`crucible result`) von Safe-win-Läufen mit und ohne
+  Nachzügler auf demselben Brett.
+- *Prüfgrad:* statisch, Compile (0 Warnungen, 0 Fehler), `run_ci_checks.py` (72 Schritte grün). Laufzeit unbelegt.
+- *Vorhersage:* `predictions/2026-12-13.json`, „crucible-team-safe-win-line-form“ (aus A1059, vor jedem Spiel an die
+  neuen Zeilenformen angepasst, jetzt A1060).
+
+### A1061 · Crucible-Laden: nichts verkaufen, was eben gekauft wurde, und nichts ohne Ertrag (13.12.2026)
+- *Anlass:* seine Rüge vom 13.12.2026: „Und du hast im Laden Dinge gekauft, die du danach wieder verkauft hast. Das ist
+  blödsinn“. Einordnung: Rüge, Defekt (Konzept 21, Z30). Geprüft an allen sechs Verkäufen der Spur vom 13.12.2026
+  (drei Läufe auf Brett 3): zwei verkauften Gekauftes, einer davon im selben Laden.
+- *Befund:*
+  - Lauf 2, letzter Laden: Die Heiltranksammlung stand mit Randwert (~2 %) auf der Liste. Nach dem Rundschild fiel sie aus
+    der neu gerechneten Liste; `BuyNext` kaufte sie trotzdem aus der beim Klick gemerkten Liste, und zwar im selben Frame,
+    in dem es den vorigen Kauf bestätigte. Eine Millisekunde danach riet die Liste zum Verkauf („it does nothing after
+    it“), das Stirnband wartete darauf: 210 Marken bezahlt, 189 zurück.
+  - Lauf 3: Heiltrank III im ersten Laden für 250 gekauft; im letzten nach der Engelsrobe als ohne Nutzen für 113
+    verkauft, ohne dass ein Kauf oder Talerregen die Marken brauchte.
+  - Die vier übrigen Verkäufe waren Beute, die im Endkampf nicht wirken konnte.
+- *Ursachen am System:* Die Kaufschleife prüfte nur den Verkauft-Merker, nicht die neu gerechnete Liste. Kein Verkaufsweg
+  (Vorrat `SalePool`, Tausch `TradeFor`, Beuteplatz `SellAdvice`) kannte die Käufe des offenen Ladens. Der Verkauf im
+  letzten Laden (A1027, meine Erweiterung vom Horn auf jedes Stück) verkaufte auch, was im Endkampf wirkt, wenn die Marken
+  nichts trugen.
+- *Behoben* (Konzept 21, „Nichts verkaufen, was eben gekauft wurde“):
+  - `BuyNext` sendet nach einem bestätigten Kauf erst im nächsten Frame weiter und lässt eine Zeile aus, die die neu
+    gerechnete Liste nicht mehr empfiehlt („crucible shop: row N left out - …“). Eine Tauschzeile des Klicks bleibt
+    (`_clickTrades`): Ihr Stück ist vor den Käufen verkauft, und die Liste kann den freien Platz anders füllen.
+  - `_boughtHere` (aus den gekauften Zeilen des Ladens) und `MaySellHere`: Kein Verkaufsweg nimmt eine im offenen Laden
+    gekaufte Kopie.
+  - `LastShopSales`: Im letzten Laden geht ohne Kauf, was im Endkampf nicht wirken kann (`ActsInFinalFight`); was dort
+    wirken kann, nur, solange die Marken am Ende Talerregen ohne die Verkäufe verfehlen und mit ihnen erreichen.
+- *Im Kampf:* Lauf 2 hätte die Sammlung ausgelassen (210 Marken, zwei Rückfragen gespart); Lauf 3 hätte Heiltrank III in den
+  Endkampf mitgenommen. Horn und Seren gehen weiter wie in A1027.
+- *Verworfen:* LP-Gewinn als Lastsenkung in der Skala (neue Rechnung für ein bis zwei Prozent, Mechanik unbelegt; die
+  Prüfung der Kaufschleife fängt jede Verschiebung ab); alle Käufe beim Klick gegen den Endbestand wägen (jede
+  Verschiebung nach dem Klick bliebe unbeachtet).
+- *Prüfgrad:* statisch, Compile (0 Warnungen, 0 Fehler). Die Vorhersage „crucible-last-shop-sale-reason“ verfehlt alle
+  sieben Verkaufszeilen des alten Builds im letzten Laden (Regressionsfall). Sie prüft die Form des Grunds, nicht die Art
+  des Stücks: ein Surrogat. Laufzeit unbelegt.
+- *Vorhersage:* `predictions/2026-12-13.json`, „crucible-shop-left-out-line-form“ und „crucible-last-shop-sale-reason“.
+  Von Hand am nächsten Upload: zu jedem „crucible shop: sold X“ kein „bought row“ desselben Stücks im selben Laden davor.
+
+### A1062 · Beastmaster: Score mit Gewinnchance über der Hälfte, Safe win nur auf gemessene Größen (13.12.2026)
+- *Anlass:* sein Auftrag vom 13.12.2026: „Score soll durchaus ein gewisses Risiko haben, aber eine Gewinnchance über 50%,
+  Ziel: dabei höchstmöglichen Score, Ziel legendary“ (Z29, Präzisierung von Z26). Dazu die Befunde der Prüfrunde zu Z28
+  (A1060): hoch 1, mittel 2 und 3, niedrig 4 bis 7.
+- *Messung:* Die drei Läufe vom 13.12.2026 auf Brett 3 aus den LP-Zeilen „crucible agents“ nachgebildet (Skript im
+  Notizordner): Lauf 1 ab der Fortsetzung 8 Einsätze, 6.188 LP (nicht jeder Einsatz erfasst); Lauf 2: 9, 7.022 LP; Lauf 3:
+  13, 11.098 LP. Ohne Rast je Lauf gepackt: 2 Begleiter tragen nur Lauf 1, 3 die Läufe 1 und 2, ab 4 alle drei. Gezählt
+  werden Läufe 2 und 3: 3 Begleiter 1 von 2 (keine Mehrheit), 4 und 5 je 2 von 2. Score wählte 5 (In Unterzahl 2.500)
+  [Schätzung: ≈14.000–15.000 Punkte je Lauf, mit einem Team einer Gattung bis ≈15.700; mit 3 Begleitern, sobald gemessen,
+  bis ≈17.450; Legendär ab 17.875 liegt über dem, was die Größe allein bringt].
+- *Gebaut* (Konzept 21, „Score mit Risiko, Safe win nur auf gemessene Größen“):
+  - Speicher je Lauf `CrucibleFamiliarRuns` (fünf Läufe je Brett: Rangstufe, Größe, Stürze, gewonnen oder verloren, ob
+    jeder Einsatz erfasst ist, Einsätze in Reihenfolge), Reiter in den gelernten Tabellen, Spurzeile „crucible board N:
+    run recorded - …“. Gewonnen nur, wo der Endkampf im Brett bei lebendem Spieler endet.
+  - Score: Gewinnchance je Größe über die gezählten Läufe – ein Lauf in dieser Größe oder kleiner mit seinem Ausgang,
+    sonst die Wiedergabe ohne Sturz und ohne Rast; nach einem verlorenen Lauf in dieser Größe oder kleiner nur noch die
+    gespielten. Unter den Größen mit Mehrheit die mit den meisten Punkten bei gewonnenem Lauf (In Unterzahl und die
+    Punkte nach Stürzen, `TeamValue`), nur wenn sie Punkte über der vollen Größe bringt. Mit Chance entfällt die
+    Verkleinerung nach der Hüllkurve.
+  - Safe win (Prüfbefund hoch 1): verkleinert nur auf eine Größe, die ein gewonnener Lauf ohne Sturz gemessen getragen hat
+    (`MeasuredSize`); ist der volle Kader nach der Hüllkurve gefährdet, die größte gemessene kleinere, sonst die größte
+    tragende (Code-Review).
+  - Mittel 2: `Fixed` deckt Kern und kleinste tragende Zahl der Hüllkurve. Mittel 3: das Team einer Gattung unter Safe win
+    nur gemessen ungefährdet, jede Größe, sonst die nächste Gattung oder der gemischte Kader. Niedrig 4: Nachzügler stehen
+    als „levels“. Niedrig 5: kein Nachzügler auf dem Platz des letzten Treffers einer Schwäche (`LastHitter`).
+  - Niedrig 6 bleibt: Die Vorhersage zu Safe win prüft die Form der Zeile, ein Surrogat. Niedrig 7 bleibt: Kosten je Frame
+    außerhalb des Kampfes höher (`ScoreTeam` zweimal, Wiedergaben je Größe, Lesecache je Brett); nicht gemessen, nur
+    außerhalb des Kampfes.
+- *Eigene Fehler beim Bauen, vor der Prüfung behoben:* Ein Lauf, den das Plugin erst mitten im Brett verfolgte, hätte als
+  beendet gezählt (`_outsideSeen`); ein Lauf mit Sturz und unbekannter Größe hätte seinen Sturz verloren (`TeamSize > 0`);
+  ein Lauf ohne Verlust wurde nicht geschrieben; die erste Fassung der Rastwahl zog den Lauf ohne Rast vor, sobald er eine
+  Mehrheit hatte (mit der Rast-Variante entfallen).
+- *Code-Review (hoch):* zwei wichtige Befunde – `Fixed` fiel unter Safe win ohne gemessene kleinere Größe auf den Kern
+  zurück; die Verkleinerung gegen Gefahr prüfte keine gemessene Größe – behoben; Brettnummer eines Laufs im ersten Frame
+  0 – behoben; Lesecache für ein Brett – je Brett; Lagerplatz an Modus 4 – an der Spur widerlegt (100 Ladenzeilen, keine
+  Lagerplatzzeile außerhalb eines Lagerplatzes).
+- *Unabhängige Prüfung (Z29, eine Runde):* Zwei Befunde hoher Schwere, beide am ersten Entwurf bestätigt:
+  - (H1) Ein Lauf galt als beendet, sobald der Endkampf endete, auch wenn der Spieler dabei fiel oder das Brett mitten
+    im Endkampf verließ (`EndFight` lief vor `CloseRunRecord`). Ein verlorener Lauf wäre in Score und Safe win als
+    getragen eingegangen.
+  - (H2) Die Rast-Variante setzte Rasten voraus, die K10 nur bei tragbaren LP des Spielers wählt und die der Spieler
+    klickt; eine Größe, die nur mit Rast die Mehrheit trägt, liegt ohne sie bei höchstens der Hälfte.
+  - Nach der Regel zurück zu Stufe 1: Die falsche Prämisse war „beendet = gewonnen“ und „getragen = gewonnen“. Neu
+    gebaut: Ausgang je Lauf; gespielte Läufe zählen mit ihrem Ausgang und ihren Stürzen; Wiedergaben nur ohne Sturz, ohne
+    Rast und nur bei erfassten Einsätzen; ein verlorener Lauf in kleiner Größe schaltet die Wiedergaben ab (`code.md`,
+    „Entscheidung zur Laufzeit“). Die Rast-Wiedergabe, die Lagerplatz-Einträge, `RestShareOn` und der Wert für
+    Schlaflose Nächte sind entfernt: Sie trugen nur die verworfene Rast-Variante.
+  - Mittlere Befunde: M3 (Maß und Erwartungswert widersprachen sich) – gewählt wird jetzt das Maximum der Punkte bei
+    gewonnenem Lauf unter seiner Grenze, mit den Stürzen der gespielten Läufe; M4 (Wiedergabe zu günstig) – ein Lauf mit
+    Sturz geht nie als Wiedergabe ein; M5 (Selbstkorrektur zu spät) – nach dem ersten verlorenen Lauf zählen nur
+    gespielte; M6 (unvollständige Läufe als verloren) – ihr Ausgang zählt, wiedergegeben werden sie nicht.
+  - Niedrige: L7 (verlorener Lauf ohne Rangstufe fiel heraus) – zählt jetzt für jeden Kader; L8 (1.000 gegen 250) –
+    entfällt mit der neuen Wertung; L9, L10 (Konzepttext) – berichtigt. L11 (Konfidenz bei wenigen Läufen) als Schätzung
+    im Konzept.
+  - Die Neufassung sah keine weitere Prüfrunde (eine je Anforderungssatz); sie ist ungeprüft bis auf Eigenkontrolle,
+    Build und Prüfskripte.
+- *Prüfgrad:* statisch, Modell (Wiedergabe der drei Läufe), Compile (0 Warnungen, 0 Fehler), 72 Prüfschritte ohne
+  Fehlschlag. Laufzeit unbelegt: kein Lauf mit Score nach Chance gemessen. Tragende Annahme (c) – ein Endkampf, an dessen
+  Ende der Spieler lebt und im Brett ist, ist gewonnen – prüft die Abrechnung nach dem nächsten Lauf.
+- *Vorhersage:* `predictions/2026-12-13.json`, „crucible-run-recorded-line-form“ (jeder Lauf schreibt seine Zeile) und
+  „crucible-team-score-chance-line-form“ (Surrogat: Form der Zeile). Von Hand am nächsten Upload: nach zwei gewonnenen
+  Läufen auf einem Brett nennt die Zeile „crucible team: size - Score: …“ gewonnene von gezählten Läufen; zu jeder Zeile
+  „run recorded - … won“ folgt eine Abrechnung „crucible result: …“ desselben Laufs, zu „lost“ keine.
+
+### A1063 · CHANGELOG: Abschnitte für 7.5.8.16+wsh1 und 7.5.8.19+wsh1 nachgetragen (14.12.2026)
+- *Anlass:* seine Frage vom 14.12.2026: „kann es sein, dass du das changelog.md nicht weiter gepflegt hast?“ Ja: der
+  letzte Abschnitt war 7.5.8.12+wsh2; die Releases 7.5.8.16+wsh1 (09.12.) und 7.5.8.19+wsh1 (12.12.) hatten keinen.
+- *Messung:* Diff aller Zeilen, die mit `public` oder `protected` beginnen, unter `RotationSolver/` von 636b14651
+  (7.5.8.12+wsh2) bis c4214b0bd: 92 Zeilen. Je Fundstelle Herkunft (`git log -S`, Vorfahre von `upstream/main` oder
+  nicht) und Sichtbarkeit des umgebenden Typs. Upstream: `Configs.IsMainWindowLock`, `WindowOpacities`,
+  `WindowBlurs`, `RotationConfigCombo.IsSegmented`/`Segments`, `RotationConfigAttribute.Segmented`, PLD-PvP
+  `GuardianUsage`, `WaitingForActionUpdate`/`HoldAutomaticAbilities` – nicht Sache des Fork-Changelogs. Fork, aber in
+  internen Typen (`Configs`, `ActionTooltip`, `HitSeries`, `Watcher.AreaSeries`, `CrucibleBoard`, Oberfläche): keine
+  Paketoberfläche. Fork auf der Paketoberfläche: 7.5.8.16+wsh1 `BeastmasterRotation.CrucibleSellAdvice` und
+  `CrucibleShopSells` (2036c83be, A1009); 7.5.8.19+wsh1 `CustomRotation.TankRangedPickUp` und `ProvokeGCD` in den vier
+  Tank-Basisklassen (f3cd8f86a, A1035). Seit 7.5.8.19+wsh1 keine.
+- *Ursache am System:* Die Pflege hing an keiner geschriebenen Regel und an keiner Prüfung; `release-texte.md` nannte nur
+  den Release-Text. Die Suche über Zeilenanfänge ist eine Messung von Hand, sie sieht keine Änderung an einem Member,
+  dessen Deklaration nicht mit dem Schlüsselwort beginnt.
+- *Behoben:* beide Abschnitte in `CHANGELOG.md`; Regel in `.claude/rules/release-texte.md`; Durchsetzung als offene
+  Arbeit im TODO („Changelog-Prüfung der Paketoberfläche“).
+- *Prüfgrad:* statisch (Diff und Herkunft je Fundstelle), Prüfskripte. Keine Laufzeitfrage.
+
+### A1064 · Upstream 7.5.8.23: RebornMaterial 7.5.8.18, Steuerfenster beim Einklappen; Quellen (14.12.2026)
+- *Anlass:* Sync am Auftragsende (Skill `upstream-sync`), nach A1063.
+- *Upstream:* 9e2fe5629 (13.12.2026, Tag 7.5.8.23) und Merge ff2199884. RebornMaterial 7.5.8.15 → 7.5.8.18
+  (`RotationSolver.csproj`, `packages.lock.json`). `StateControlWindow` und `FullControlWindow`: Solange das Fenster
+  eingeklappt ist, schaltet es das Ein- und Ausblenden ab und setzt Größe und Lage nicht zurück; beim Schließen gibt es
+  das Ausblenden wieder frei. Im Spiel: Ein eingeklapptes Steuerfenster blendet nicht mehr ein und aus und springt
+  nach „Größe zurücksetzen“ nicht auf die volle Größe, solange es eingeklappt ist. Der Fork hat an beiden Fenstern nichts
+  Eigenes (`git log upstream/main..HEAD --no-merges` leer), Konzept 03 („Hilfsfenster“) nennt das Einklappen nicht; kein
+  Leser von `DisableFadeInFadeOut` außerhalb der beiden Dateien. Keine Synergie, kein Widerspruch zu einer Regel des
+  Forks; keine Kampfregel berührt.
+- *Merge:* in den Arbeits-Branch (d393e781f), ohne Konflikt; Fork-Version 7.5.8.23+wsh1 (f33538c35). Nicht in main:
+  Ein Merge in main (Konflikte in `BRD_Reborn.cs` und `RotationUpdater.cs`, aufgelöst wie in 69e4b4393, beide Seiten
+  gleich deren Eltern) schlug in `run_ci_checks.py` an drei Prüfungen an, deren Behebung nur im Arbeits-Branch liegt:
+  `scan18.py` (`UiCompactLayout` aus 7.5.8.22 ohne Leser, Ausnahme im Branch), `check_doc_references.py` (Konzept 10
+  zitiert `RotationConfigBase.cs:240`, im Branch 243) und `check_bmr_contract.py` (BossModReborn verschob
+  `AIHints.cs` nach `BossMod/Encounters/`, 6489ec632; im Branch nachgezogen). Das Pre-Push-Gate hätte main nicht
+  durchgelassen; die lokalen Commits auf main sind verworfen, main kommt mit dem PR nach. `check_release_note.py`
+  blockiert main dagegen nicht: Das Gate überspringt es dort (`pre_push_gate.py`). A1054 nannte es als Grund – falsch,
+  widerrufen in C251.
+- *Referenzen gegen Dalamud* (RebornMaterial geändert, Konzept 24): `.github/tools/refscan/run.sh` am gebauten Branch:
+  Selbsttest ok; RebornMaterial 399, ECommons 1167, RotationSolver 1769 Memberverweise, je 0 ungelöst, keine Zeile
+  „MISSING“. Die nicht geprüften Verweise auf generische Typinstanzen sind die Grenze des Werkzeugs.
+- *Quellen* (`check_source_updates.py`): awgil/ffxiv_bossmod 0be4fc0c6 (13.12.2026) ändert nur das Modul A15 King
+  Behemoth des Originals; RSR liest BossModReborn, kein Nutzen. LTS-FFXIV/RebornMaterial fc0091c und 65ec99c6d
+  (13.12.2026): Fenstergröße wird beim Schließen im eingeklappten Zustand richtig gespeichert, Combo- und
+  Schiebereglerdetails; im Tag 7.5.8.18, also die Fassung, die RSR jetzt bezieht; kein Fork-Code berührt. Beide mit
+  `--record` eingetragen. Landelor/XelsCombatAI weiter nicht erreichbar.
+- *Prüfgrad:* Compile (0 Warnungen, 0 Fehler), Referenzprüfung, `run_ci_checks.py` 72 Schritte ohne Fehlschlag,
+  `check_fork_version.py --require-tags`. Das Verhalten der Fenster im Spiel ist nicht beobachtet; es ist Upstreams
+  Oberflächenkorrektur ohne Kampfwirkung.
+
+### A1065 · Upstream 02d0ee4b2: Übersetzungsschicht, Crowdin, RebornMaterial 7.5.8.20; Strukturprüfung (14.12.2026)
+- *Anlass:* `check_sync_state.py` meldete vor der Arbeit an K9 ausstehende Upstream-Commits (Skill `upstream-sync`).
+- *Upstream:* 02d0ee4b2 (Merge #1444 „crowdinsupport“), a87df91c3 und c9e0c683c (README), alle 14.12.2026.
+  `Loc.Get(Schlüssel, englischer Text)` liefert den Text aus einer erzeugten Tabelle (`LocalizationGenerator`, Quelle
+  `Localization/*.json`); ausgeliefert ist nur `zh-Hans`. `en.json` ist die Ausgangssprache für Crowdin und keine
+  Laufzeittabelle: Der Generator legt `en` nur als Vergleich für die Warnung RS005 an. Neue Option `UiLanguage`
+  (`PluginLanguage`, ab Werk `Auto` nach der Dalamud-Sprache), Schriften je Schrift über RebornMaterial 7.5.8.20
+  (`Loc.ApplyFonts`), Nutzungshinweise als Enum (`UsageHint.cs`), Suchschlüssel, Namen und Beschreibungen der
+  Einstellungen über `Loc`. Dazu ein Leerraumdurchgang über viele Dateien.
+- *Im Spiel:* Mit deutschem oder englischem Client gibt es keine Tabelle (`de` fehlt), `Loc.Get` gibt den Text aus dem
+  Code zurück; Texte des Forks und Upstreams bleiben unverändert. Mit chinesischem Client erscheinen Upstreams Texte
+  übersetzt, die des Forks englisch. Keine Kampfregel berührt; Upstreams Änderung an `ActionManagerEx.cs` macht nur
+  drei Hook-Felder `readonly`.
+- *Konflikte:* acht. Sieben Dateien (`ActionTargetInfo.Filtering.cs`, `ActionTargetInfo.Result.cs`,
+  `CustomRotation_Ability.cs`, `RedMageRotation.cs`, `GNB_Reborn.cs`, `WAR_Reborn.cs`, `MainWindow_Actions.cs`) änderte
+  Upstream nur im Leerraum (`git diff -w` leer); sie behalten den Fork-Text. `Searchable.cs`: Filter `Sleep` des Forks
+  behalten, Upstreams lokalisierte `Name`, `Description` und `SearchingKeys` übernommen; keine Überschreibung im Fork
+  liest `_searchingKeys` (`CheckBoxSearch.Description` ruft `base.Description`).
+- *RS005* („en.json is out of date: 115 new, 20 changed, 10 removed“): bleibt als Warnung stehen. Die neuen Schlüssel
+  sind zum großen Teil Texte des Forks. Neu erzeugt (`Localization/Export.cs`) trügen sie den Fork in Upstreams
+  Crowdin-Quelle, und jede Änderung Upstreams an `en.json` würde zum Konflikt; zur Laufzeit liest niemand `en.json`.
+  `cloud_build.sh` macht RS005 nicht zum Fehler.
+- *Kosten:* `Name` und `Description` bauen je Zugriff einen Schlüssel aus zwei Teilen zusammen, auch ohne Tabelle; das
+  läuft nur, während das Hauptfenster zeichnet, nicht im Kampfpfad (Konzept 24, „Struktur und Kosten“). Keine Änderung.
+- *Prüfmittel:* `check_cs_structure.py` meldete sieben Zeilen in `Localization/Export.cs`, einem .NET-Programm mit
+  Anweisungen auf oberster Ebene: Die Prüfung nahm ohne `namespace` Tiefe 1 als Member-Ebene eines Typs, dort ist es der
+  Rumpf eines `if` oder einer lokalen Funktion. Behoben in 1b2e4a24c: Member-Ebene ist, wo die innerste offene Klammer
+  einen Typrumpf öffnet (Deklaration am Anfang verankert, damit `foreach (var record in …)` und `where T : class` nicht
+  zählen); verschachtelte Typen werden seitdem mitgeprüft. Selbsttest um das saubere Programm, seinen Zwilling mit
+  verwaistem Rumpf in einem Typ und einen verschachtelten Typ ergänzt. Am Ausgangsstand meldet die alte Fassung die
+  sieben Zeilen, die neue keine; 889 Typrümpfe erkannt, die Differenz zu den Deklarationszeilen sind Records ohne Rumpf.
+- *Eigener Fehler:* Für den Vergleich alte gegen neue Prüffassung legte ich den laufenden Merge mit `git stash` ab;
+  das löschte `MERGE_HEAD` und den Index. Der Arbeitsbaum stimmte danach Datei für Datei mit `git merge-tree` von
+  HEAD und `upstream/main` überein (sieben Dateien Fork-Stand mit Upstream-Leerraum, `Searchable.cs` wie oben), dann
+  `MERGE_HEAD` neu gesetzt; Merge 0aa1bc9fc trägt beide Eltern.
+- *Referenzen gegen Dalamud* (RebornMaterial geändert, Konzept 24): `.github/tools/refscan/run.sh`, Selbsttest ok;
+  RebornMaterial 7.5.8.20 (Binärgleichheit mit dem NuGet-Paket gemessen) 404, ECommons 1167, RotationSolver 1772
+  Memberverweise, je 0 ungelöst.
+- *Quellen* (`check_source_updates.py`): RebornMaterial 0df376c und fbbaa4c (Schriften je Sprache), in 7.5.8.20 und
+  damit die bezogene Fassung; aers/FFXIVClientStructs 7fcf22ab, 7032db42 (Lichtstruktur, Format); dajoey/lalalazy bis
+  4a9f85f4 (LazyWTMath und LazyHub, Fenster-Werkzeugsatz, LazyCrucible unberührt). Keine Kampfwirkung, alle mit
+  `--record` eingetragen.
+- *Prüfgrad:* Compile (0 Fehler, 1 Warnung RS005), Referenzprüfung, `check_fork_version.py --require-tags`
+  (7.5.8.23 unverändert), `run_ci_checks.py` am Merge mit der korrigierten Strukturprüfung. Die Übersetzung im
+  chinesischen Client ist nicht beobachtet; sie ist Upstreams Oberfläche ohne Kampfwirkung.
+
+### A1066 · K9 als Ganzes neu: wo gekämpft wird, Heranholen, getrennte Abklingzeiten (14.12.2026)
+- *Anlass:* seine Meldung zum Upload vom 14.12.2026 (ACT-Mitschnitt 17:26 bis 17:48, `DefenseTrace.log`): Er weicht
+  Flächen aus, provoziert, damit der Gegner mitkommt, der Begleiter holt ihn kurz danach zurück, und der Gegner steht
+  lange außerhalb seiner Reichweite; der Score-Lauf war schlechter als die Läufe unter Leveling. Dazu: „was bringt es,
+  wenn ich meilenweit vom gegner entfernt stehen muss?“, „eigentlich sollte auch rsr alles automatisch machen …“, und
+  seine Rüge, ein gesamtheitliches Konzept statt Flickwerk zu liefern (kritisch nach REGEL).
+- *Messung am Mitschnitt* (Spieler über Zeile 02, Aktionen 21/22, Status 26/30, Positionen aus 21/22 und 261):
+  - Er wirkte nur Provozieren (11-mal); alle 13 Zähnefletschen und 2 weitere Provozieren mit Spurzeile wirkte RSR.
+  - Getrennte Abklingzeiten: Zähnefletschen 0,75 s und 1,8 s nach Provozieren (17:39:12,03/12,78; 17:39:30,23/32,01),
+    dieselbe Aktion nie unter 15,0 s; das Aktionsblatt gibt beiden Gruppe 81 (xivapi, 46750 und 46751).
+  - Der Gegner läuft zu dem, der seine Feindseligkeit hält; Begleiter stehen im Kampf fast still (Karlabos 7 y in
+    83 s, Riesenwurm 0 y in 32 s) und folgten einmal einem Gegner, der zum Spieler lief (Behemoth 17:38:19 bis 21).
+  - Catblepus: zweimal holte RSRs Zähnefletschen den Gegner zurück, den er gerade herangeholt hatte: 14,4 s und 8,4 s
+    ohne Treffer von ihm.
+  - Score-Lauf 17:36:13: RSRs Provozieren mit „Raptor holds 1970 HP, it would lose 3336 … largest hit 553“ – der
+    Schadensstrom aller Gegner mal 15 s, ein gemeinsames Fenster, das es nicht gibt. 30 s später traf ihn ungedeckt die
+    Furchtschwemme (Status 130A „Schaden -“, 30 s), Gewitzt war verloren; ob die Deckung sie abgefangen hätte, ist
+    unbelegt (am 13.12. trug er unter Deckung Status 154B „Schaden -“ und erhielt Gewitzt).
+  - Abschnitte, in denen der Begleiter sein Ziel hielt und er einen GCD außer Reichweite stand, ohne näherzukommen
+    (Reichweite je Gegner aus seinen Grundschlägen): 14.12. fünf (42 s), 13.12. elf (58,5 s), samt eigenem Rückweg.
+- *Defekte:* D1 RSRs Zähnefletschen nach LP überschrieb jedes Provozieren sofort, auch seins; D2 kein Heranholen;
+  D3 ein Zähnefletschen zog den Gegner aus seiner Reichweite; D4 das falsche gemeinsame Fenster (A610) vergrößerte den
+  erwarteten Verlust des Begleiters und löste Provozieren aus (Score-Lauf); D5 Zähnefletschen schrieb keine Spurzeile.
+- *Konzept:* K9 in Konzept 21 als Ganzes neu (Mechanik, Anforderungen, tragende Annahmen, Regeln 0 bis 6,
+  Selbstkontrolle, Optionen O0 bis O6 mit SWOT, Falsifikation, Gegenthese); Konzept 01 „Tanken“ auf Wirktexte, Zyklus
+  und Verweis gekürzt. Verworfen: O2 (nur Fenster), O3 (ohne Heranholen, gegen seine Vorgabe), O5 (Gegner immer beim
+  Spieler, Deckung fehlt), O6 (immer beim Begleiter, Lücken bleiben).
+- *Gebaut:* `BST_Reborn.FamiliarTankSwapAbility` rechnet je Halter sein Fenster (Begleiter bis Provozieren bereit,
+  Spieler bis Zähnefletschen bereit, je plus `GetHealLeadTime`; ohne Zähnefletschen auf diesem Horn dessen ganze
+  Abklingzeit), der Verlust darin mindestens der größte Treffer des Halters in diesem Kampf, für dich neu gemessen (ein
+  Fenster aus Vorlauf allein deckt mit einer Rate keinen schweren Einzeltreffer); neue Teildatei `BST_Reborn.Enmity.cs`: Reichweite des Ziels je Bild (`Shieldsplitter`, Trefferkreis zu
+  Trefferkreis), Heranholen (Regel 4) samt Selbstkontrolle je Art und Gebiet, Abwarten der Ankunft (5), Lageprüfung
+  vor einem Zähnefletschen nach Lage (6), Spurzeilen „pull-in: …“, „Snarl: …“, „Snarl waits: …“, „Snarl held: …“,
+  „Challenge: …“, auch für das Zähnefletschen gegen Status 2552. `ObjectHelper.EdgeDistance` aus
+  `StatusHelper.TankProtection` an die allgemeine Stelle gezogen, `KillOrder.OwnSpeed` für die Ankunftsschätzung.
+  Optionstexte von „Use Snarl and Challenge …“ und „Only use Snarl and Challenge on Last Horn“ nennen das neue Verhalten.
+- *Eigenes Code-Review* (fünf Befunde): (1) Die Selbstkontrolle maß den Abstand; wer nach dem Heranholen weiter
+  ausweicht, hätte einen folgenden Gegner als „did not come“ gesperrt – jetzt an der Lage des Gegners gemessen.
+  (2) Auf einem Horn ohne Zähnefletschen gibt es nach dem Heranholen keine Ablöse; das Fenster reicht dort bis zum Tod
+  des Ziels (`GetCorrectedTTK`), unbekannt kein Heranholen (Konzept 21, K9, Regel 0). (3) Ein Ziel, das kurz niemanden
+  oder einen Dritten anvisiert, setzt die Spanne nicht mehr zurück. (4) „Snarl held“ einmal je Gegner bis zum nächsten
+  Zähnefletschen statt je GCD. (5) Der größte Treffer auf dich zählt jeden Fall der LP von Bild zu Bild, auch
+  gleichzeitige Treffer: bewusst vorsichtig, unverändert.
+- *Eigene Fehler:* (1) Ich stellte die Zähnefletschen zuerst als seine dar; er wirkte nur Provozieren (berichtigt
+  im Gespräch). (2) A610 nahm das gemeinsame Fenster aus der Abklingzeit-Gruppe des Blatts, ohne es am Spiel zu messen
+  (C252). (3) Mein erster Entwurf behob D1 bis D3 einzeln; nach seiner Rüge als ein Konzept neu gefasst.
+- *Unabhängige Prüfung* (eine Runde, frischer Hilfsagent, statisch; Konzept 21, K9): drei Befunde hoher Schwere, also
+  ein Befund am Vorgehen; zurück zur Anforderung statt Flicken. Falsche Prämissen: (P1) Regel 0 nahm an, du hältst nach
+  einem Heranholen nur, bis Zähnefletschen bereit ist – Regel 6 lässt die Ablöse aber nur durch, wenn der Begleiter
+  nahe steht; Folge war ein Heranholen bei Untergrenze plus Vorlauf und das Zurückschicken kurz nach der Ankunft
+  (Befund 1). Jetzt reicht das Fenster des Heranholens bis zu der Ablöse, die wirklich kommt: Ankunft plus Vorlauf,
+  wenn der Begleiter in deiner Reichweite von dir steht, sonst Ankunft plus Zeit bis zum Tod des Ziels – auf jedem
+  Horn dieselbe Rechnung (`PullWindowHeld`). (P2) Die Selbstkontrolle setzte bei jedem Wirken aus und zählte jede
+  Verschiebung als Laufen (Befund 2); jetzt setzt nur das Wirken aus, das beim Provozieren lief, und es zählt nur
+  Annäherung an den Ort, an dem du jetzt stehst. (P3) Ich hielt nur das Provozieren für einen Eingriff; das
+  Zurückhalten von Zähnefletschen nach 6 hält Schutz zurück (code.md) und hatte keine Selbstkontrolle (Befund 3); jetzt
+  prüft RSR nach jedem Zähnefletschen in der Lage von 6, ob der Gegner zum Begleiter läuft, und hält für eine Art, die
+  bleibt, nicht mehr zurück (Tragende Annahme d). Mittlere Befunde: (4) Regel 6 wartet bei einem Ziel außerhalb deiner
+  Reichweite nur noch, solange das Heranholen offen ist – der Text sagte das nicht, der Code hielt immer; ein
+  Zähnefletschen auf einen anderen Gegner als dein Ziel geht durch. (5) Der Vorrang von K11 Stufe 2 vor 3, K3 und 6
+  (A590) steht jetzt in K9; Code unverändert, er folgte K11. (6) Anforderung 1 nennt ihren Geltungsbereich, der
+  Tooltip von „Only use Snarl and Challenge on Last Horn“ den Preis des Heranholens auf den anderen Hörnern. (7) Die
+  Vorhersage „crucible-snarl-states-reason“ war ein Surrogat (jede Zeile entsteht aus derselben Funktion) und ist
+  ersetzt durch „crucible-snarl-leaves-you“; die Lage von „crucible-pull-arrives“ trifft nicht mehr die Zeile „did
+  not go off“. Niedrige: (8) Zustand nach einer Pause von RSR verworfen; (11) Präfix „pull-in:“, weil „pull:“ die Spur
+  des Kampfbeginns führt (`PullGuard`), „did not go off“ und der Beginn einmal je Ziel, das Zähnefletschen gegen Status 2552 mit
+  eigenem Schlüssel der Spur; (12) mit 6 erledigt. Ohne Änderung: (9) Abwarten nach 5 im ersten GCD einer Spanne – ob
+  das Ziel kommt, zeigt erst dieser GCD, und 1 und 3 gehen vor; (10) größter Treffer bewusst vorsichtig. Eine
+  zweite Runde gibt es nicht; die Korrekturen sind ungeprüft.
+- *Vorhersage:* `predictions/2026-12-14.json` (A1066): nach „pull-in: Challenge on …“ folgt „pull-in: … arrived after
+  … s“; kein „did not come“ (Tragende Annahme a); kein „Snarl check: … stayed by you“ (Tragende Annahme d). Im
+  ACT-Mitschnitt: nach einer Spurzeile „pull-in: Challenge on“ trifft der
+  Spieler das Ziel binnen Ankunft und eines GCD; kein Zähnefletschen zwischen Provozieren und Ankunft außer mit Grund
+  „floor“ oder „would lose“; die Lücken nach einem Ausweichen unter 8 s statt 8,4 bis 14,4 s [Schätzung: rund 5 s].
+  Ein „Challenge: … holds N HP, it would lose L“ nur mit N ≤ L bei einem Fenster aus Vorlauf und Restzeit.
+- *Prüfgrad:* statisch und Compile; im Spiel nicht beobachtet. Die Wirkung im Kampf zeigen die Spurzeilen und der
+  ACT-Mitschnitt des nächsten Uploads.
+
+### A1067 · Upload 14.12.2026: allgemeine Auswertung (Spur, gelernte Tabellen, Vorhersagen) (14.12.2026)
+- *Anlass:* Skill `upload-auswertung`, nach seiner Frage zur Feindseligkeit im Crucible (A1066). Eine Sitzung,
+  17:27:31 bis 17:48:16, Build 3281c04af (7.5.8.23), drittes Brett, sechs Kämpfe (14, 15, 17, 18, 19, 21).
+- *Im Kampf:* kein Tod des Spielers, kein gefallener Begleiter („run recorded … 14 familiars, 0 fell, won“);
+  27 Tode im Mitschnitt, alle Gegner.
+- *Zeilenarten* (907 Zeilen, je Art gezählt): bekannt und wie gebaut „dynamic rotation … refused by the game without a
+  reason“ (43, fast alle in den ersten Sekunden eines Kampfs, Abstand zum Ziel laut Mitschnitt 0,4 bis 5,8 y, also
+  nicht außer Reichweite; einmal je Aktion, Ziel und Kampf, A957, A1058), „request without an answer“ (64, A1036),
+  „horn relief … gone … after it was sent off“ (13, A708, A800). Kein Zähnefletschen schrieb eine Zeile (D5 in A1066).
+- *Gelernte Tabellen* gegen den Upload vom 13.12.: 19 von 62 Dateien geändert oder neu, alle Zuwächse aus den sechs
+  Kämpfen; `CrucibleFightNet` Kampf 15 von 61 auf 62 % passt zur Spurzeile „net loss 62 %“. Neu
+  `CrucibleFamiliarRuns.json` (A1062). Aus `TankbusterMarkerWithoutHit` und `…Game` fiel der Marker
+  `tank_lockon02k1` im Gebiet 1341: Um 17:43:03 folgte ihm ein gezielter Treffer auf den Spieler (Gesang der
+  Gemarterten, 8 %); die Sperre hob sich wie gebaut (A338, A340).
+- *Vorhersagen* (`evaluate_predictions.py`): 140, davon 50 beobachtet, 84 offen (Inhalt nicht gespielt), 3 ungebunden
+  (A1066, jünger als der Build), 3 widerlegt:
+  - `series-revisions-head` (A1047) und `crucible-revisions-head` (A1050): fehlerhaft gefasst, schon in A1058 benannt
+    („NOT READABLE“ im Kopf entsteht vor der Anmeldung, A738).
+  - `crucible-tp-weighed` (A1026): fehlerhaft gefasst. Ihre Situation trifft jede Ladenzeile eines TP-Teils, auch
+    Käufe aus anderen Schritten: Genji-Handschuhe um 17:37:21 als Schutz gegen Paralyse (Schritt 2, „immune to …“),
+    Schattenmantel um 17:45:23 für Punkte vor dem Endkampf. Dort wiegt RSR keinen Wert, die TP gehören nicht in die
+    Zeile. Die gewogene Zeile um 17:45:13 nennt sie („~0,1 TP a second more“). Nach der REGEL benannt, nicht
+    umgeschrieben.
+- *Umfang:* Zeilenarten 907 von 907 Zeilen; gelernte Tabellen 62 von 62 Dateien verglichen, die 19 geänderten
+  inhaltlich; Vorhersagen 140 von 140.
+- *Prüfgrad:* Analyse an Spur, Tabellen und Mitschnitt.
+
+### A1068 · Upstream 2141ce16d: Uhren auf Ticks, gedrosselte Zielliste, Vorfilter der Effekte (15.12.2026)
+
+- *Anlass:* Abgleich nach K9 (A1066), auf seinen Auftrag vom 15.12.2026 („danach sync mit upstream …“). Neu: 181715777
+  (RebornMaterial-Paket), 5c0ae7580 („Caching fixes and RBMT text and color QOL“), Übersetzungen (de, fr, ja, ko,
+  zh-Hans, zh-Hant). Upstream-Versionen 7.5.8.24 (181715777) und 7.5.8.25 (cb79d9b4a, Merge von 5c0ae7580); die
+  erste Messung nannte „keine neue Version“, weil die Tags noch nicht geholt waren – das Pre-Push-Gate fand sie.
+  Fork-Version auf 7.5.8.25 nachgezogen (eigener Commit).
+- *Konflikte (7) und ihre Auflösung:*
+  - `Service.cs`: Upstream liest den Pfad eines Effekts nur noch nach einem Vorfilter auf `vfx/lockon/` und zwei
+    Gimmick-Pfade. Die Fork-Zeilen (Dauer nur bei einer Figur der Gegnerseite, A334; `GazeWatch.NoteVfx`, A789) stehen
+    jetzt in dessen Zweig. Gemessen: Jeder aktive Pfad der Fork-Listen beginnt mit `vfx/lockon/` oder ist einer der
+    zwei Gimmick-Pfade (`mon_eisyo03t` ist auskommentiert); es geht keine Markierung verloren. *Preis:* Ein künftiger
+    Pfad außerhalb von `vfx/lockon/` muss auch in den Vorfilter von `Service.cs` und in `IsTrackedVfxPath`, sonst
+    erreicht er keinen Leser.
+  - `DataCenter.Combat.cs`: `IsTrackedVfxPath` von Upstream übernommen (gleicher Inhalt, keine Fork-Zeile mehr dort).
+    Das Merkfeld `_hasTankbusterTargets` und Upstreams neue Fassung von `IsCastingTankVfx` entfallen: Der Fork baut
+    `TankbusterTargetIds` einmal je Frame neu (`UpdateTankbusterTargets`, A328), und `IsCastingTankVfx` liest nur die
+    Anzahl – die Ersparnis von Upstream ist dort schon vorhanden. `StartsWithAny`, das Upstream löschte und vier
+    Fork-Teildateien lesen, steht jetzt in `DataCenter.AreaDamage.cs`.
+  - `ActionUpdater.cs`: Upstreams Uhr in Millisekunden-Ticks (`Environment.TickCount64`) übernommen; Kampfbeginn,
+    Kampfende, `LastPullSeconds` und die Spurzeile „combat ended after … s“ rechnen damit. `OwnSpeed` rechnet weiter mit
+    `DateTime` und bekommt `DateTime.Now`.
+  - `BossModUpdater.cs`: Upstreams `Enum.IsDefined<T>` (ohne Boxing) mit den Fork-Zeilen der Zielmaske.
+  - `MajorUpdater.cs`, `TargetUpdater.cs`: Upstream baut die Listen bei ausgeschaltetem RSR mit nur automatischem Start
+    außerhalb des Kampfs alle 200 ms. `HostileListLive` hieß im Fork „in diesem Frame gebaut“, war aber an die
+    Einstellung gebunden; es folgt jetzt dem Aufbau (`TargetUpdater.UpdatedThisFrame`), sonst läsen die Dienste
+    (Hornzuteilung zwischen den Kämpfen, K4, B5) bis 200 ms alte Gegner. `ReportedDamage.Update` (A617) und
+    `NoteOwnedObjects` (A514) laufen weiter in jedem Frame, vor der Drosselung. Konzept 03, „Gegnerliste“,
+    fortgeschrieben.
+  - `RotationUpdater.cs`: beide Zeilen (Upstreams Zeitstempel der Aktionsliste, der Vorab-Übersetzung A739).
+- *Ohne Konflikt, bewertet:* Ticks statt `DateTime` in RandomDelay, ObjectListDelay (Listen wiederverwendet; einziger
+  Nutzer `TargetUpdater` liest sie im selben Frame), VfxNewData, Sonderzustand, IPC (Bereitschaft über
+  `InstalledPlugins`, 1 s gepuffert), Kompatibilitätsliste (1 s gepuffert), Fenster (Zeichnen ausgesetzt, wenn keins
+  offen ist), Texte und Kontrast der Oberfläche (neue Option „Text contrast“, ab Werk 0). Keine berührt eine Regel des
+  Forks im Kampf; das automatische Einschalten liest Ziele nur in einem Frame, der sie gebaut hat.
+- *Prüfskripte nach dem Merge:* `scan18.py` meldete „Text contrast“ ohne Leser. Gemessen an den Metadaten von
+  RebornMaterial 7.5.8.22: `IM3Settings.UiTextContrast` ist ein Schnittstellenmitglied mit Standardfassung, das `Configs`
+  überschreibt, gelesen in `M3.get_TextContrast`, `M3Appearance.Normalize` und `M3Appearance.ThemeCard`; als akzeptiert
+  eingetragen wie zuvor „Compact layout“. Dessen Eintrag fiel weg: Upstream liest `UiCompactLayout` jetzt selbst in
+  `RotationSolverPlugin.OnDraw`. `check_fixed_values.py` meldete den Faktor 0,001 in der Fork-Zeile zu
+  `LastPullSeconds`; die Sekunden kommen jetzt aus `TimeSpan.FromMilliseconds`, einmal für Spurzeile und Wert.
+- *Code-Review der Auflösung, ein Befund:* `RefreshTargets` kehrt bei leerer Objektliste vor der Marke „in diesem Frame
+  gebaut“ zurück. Mit der Auflösung hieß das `HostileListLive = false`, obwohl die Listen leer gebaut sind; vor dem
+  Merge galten sie als gebaut. Behoben mit der Marke auch im leeren Zweig; Upstreams Zeile bleibt, wo sie steht.
+  Upstreams eigener Leser (automatisches Einschalten, `RSCommands_Actions`) findet mit leeren Listen weder Gruppe noch
+  Ziel und schaltet nicht ein – unverändert. Geprüft ohne Befund: Rücksetzen der Drosselung bei eingeschaltetem RSR
+  (`UpdateTargets`), kein Fork-Aufrufer der entfallenen `IsHostileCastingToTankNow`, `OnDraw` ohne Fork-Zeile hinter
+  der neuen frühen Rückkehr (jedes offene Fenster hält das Zeichnen).
+- *Prüfgrad:* Compile, Prüfskripte (`run_ci_checks.py`); im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
@@ -31522,3 +32215,7 @@ geben den Stand vom 14.10.2026 wieder.
 | C246 | A1018 (06.12.2026) und Bericht: „Im Lauf fiel kein Begleiter; es gab nichts wiederzubeleben“ (Lauf 06.12. ab 10:39) | Widerlegt in A1020: Der ACT-Mitschnitt zeigt den Raptor um 10:49:48 im Sirenen-Kampf gefallen, mit einem Horn im Inventar und Weg vor dem Endkampf. Die Spur des alten Builds hatte keine Zeile für einen Sturz. |
 | C247 | Mein Zwischenstand am 09.12.2026: drei gescheiterte Vorhersagen „harmlos“ (Ausnahme beim Speichern, Kampfbeginn beim Laden des Plugins, fehlende Talerregen-Zeile) | Widerlegt in A1030 auf seine Frage: Jede zeigte eine Ursache mit möglicher Folge (verlorene Speicherung, Kampfzeit ab dem Laden, ungeprüfte Regel); im TODO |
 | C248 | Konzept 08, Tabelle der gelernten Dateien (A995): „Ein veralteter Eintrag kostet höchstens einen Versuch, den `SleepOutcomes` danach als nicht stoppbar sperrt“ | Widerlegt in A1049: `SleepOutcomes` sperrt nur, was ein Schlaf nicht stoppt; stoppt er das Wirken, kehrt der Stopp bei jedem Cast wieder. Seitdem Sichtungen je Spielversion. |
+| C249 | A1059 und Konzept 21: „Safe win erfüllt die Vorgabe schon“ (Z27), Antwort auf seine Frage, warum Safe win keinen besseren Rang bringt als Level | Widerrufen in A1060: Die Bauart erfüllte Z27, aber nicht seine Frage; ein Kader aus den Rangniedrigsten bekommt keine Punkte für In Unterzahl. Seine Präzisierung (Z28): sicher, dann bestmöglicher Score. |
+| C250 | Konzept 21 und Commit c8a407cc8 (A1062, erste Fassung): „Ein verlorener oder verlassener Lauf zählt als nicht getragen“; Score wählt nach Chance mit und ohne Rast | Widerrufen in A1062 nach der Prüfrunde: Der Code schrieb einen Lauf als beendet, sobald der Endkampf endete, auch bei gefallenem Spieler oder Verlassen mitten im Endkampf; die Rast-Variante baute auf Rasten, die K10 nicht zusagt. Neu: Ausgang je Lauf (gewonnen nur bei lebendem Spieler im Brett), keine Rast-Wiedergabe. |
+| C251 | A1054 (13.12.2026): main nicht gemergt, weil dort `check_release_note.py` anschlage und das Pre-Push-Gate main nicht durchließe | Widerrufen in A1064: Das Gate überspringt `check_release_note` bei einem Push auf main. Was main tatsächlich sperrte, waren Prüfungen, deren Behebung nur im Arbeits-Branch lag (`scan18.py`, `check_doc_references.py`, `check_bmr_contract.py`); die Entscheidung, main mit dem PR nachzuziehen, bleibt, ihr Grund ist ein anderer. |
+| C252 | A610 (06.11.2026) und Konzept 01, „Tanken“: Zähnefletschen und Provozieren teilen ihre Abklingzeit (Gruppe 81, 15 s), nach einem Wechsel hält der neue Halter das ganze Fenster | Widerrufen in A1066: Der Mitschnitt vom 14.12.2026 zeigt Zähnefletschen 0,75 s und 1,8 s nach Provozieren; jede Aktion hat ihre eigene Abklingzeit von 15 s. Das Fenster eines Halters endet, wenn der Gegenwechsel bereit ist (Konzept 21, K9, Regel 0). |

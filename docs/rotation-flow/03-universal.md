@@ -126,8 +126,12 @@ wenn es gebraucht wird:
   gesetzten Zustände des Spiels. Daedalus bedient das Hornfenster in jedem Frame, nur an „eingeloggt, Spielfigur da"
   gebunden (74659a6, `Plugin.OnFrameworkUpdate`, Werkzeugquelle aus dem Spielbetrieb); dieselbe Bindung gilt hier.
 - *Gegnerliste:* `TargetUpdater` baut die Listen nur bei eingeschaltetem RSR oder eingeschaltetem automatischen Start,
-  und nie beim Gebietswechsel. Ein Dienst, der Gegner liest, fragt `DataCenter.HostileListLive` (in diesem Frame
-  gebaut) und wartet sonst. Ein Dienst, der etwas schreibt, das das Spiel beim Laden ersetzt (das Set des
+  und nie beim Gebietswechsel; bei ausgeschaltetem RSR mit nur automatischem Start außerhalb des Kampfs alle 200 ms
+  statt in jedem Frame (Upstream 5c0ae7580, Kosten). Ein Dienst, der Gegner liest, fragt `DataCenter.HostileListLive`
+  (in diesem Frame gebaut, `TargetUpdater.UpdatedThisFrame`, auch leer gebaut, wenn es kein Objekt gibt) und wartet
+  sonst; zwischen zwei Aufbauten sähe er die
+  Gegner des vorigen. Die Zuteilung der Hörner zwischen den Kämpfen (Konzept 21) läuft dann seltener, nicht später als
+  200 ms. Ein Dienst, der etwas schreibt, das das Spiel beim Laden ersetzt (das Set des
   Blaumagiers), prüft den Gebietswechsel selbst.
 - *Was „aus" weiter heißt:* Aus wählt RSR keine Kampfaktion. Ein Dienst handelt nur unter seiner eigenen Einstellung,
   deren Text sagt, was er tut, und hat dort sein „Off"; ist die Rotation abgeschaltet, läuft keiner.
@@ -949,6 +953,41 @@ merklich schneller zu beenden; sie kostet Geld, und sie für einen gewöhnlichen
     seine Abschriften bleiben. Ändern muss sich etwas bei jedem Job und jeder Rotation ohne Eintrag: Dort liest die
     Rotation jetzt ihre eigene Voreinstellung. Für den Defekt widerlegt; für seine heutigen Jobs ist die Wirkung keine,
     das ist der Preis.
+- *Jede Rotation ihre eigenen Werte* (A1057). Die Einstellungen einer Rotation liegen je Job unter dem Namen der gewählten
+  Rotation (`RotationChoice`, `[JobChoiceConfig]`). Gelesen und geschrieben wurden sie unter der *gewählten*, nicht unter
+  der *laufenden* Rotation. Fallen beide auseinander, trägt die laufende die Werte der gewählten.
+  - *Wann sie auseinanderfallen:* `RotationUpdater.UpdateCustomRotation` nimmt die gewählte, wenn sie unter den ladbaren
+    Rotationen des Jobs ist, sonst die erste ohne `[ExtraRotation]`. Die gewählte fehlt, wenn ihr Konstruktor scheitert
+    (bis zum nächsten Versuch), sie abgeschaltet ist, ihr Rotationstyp für den Job nicht zugelassen ist oder es sie
+    nicht mehr gibt. Upstream 7.5.8.22 wendet die gespeicherten Werte beim Wechsel an (`ApplyStoredValue`); seitdem
+    greifen sie in diesem Fall auf die Ersatzrotation durch.
+  - *Im Kampf (seine Meldung, 13.12.2026, 16:43:16):* „Invalid enum value 'Use all charges' for type
+    'ThinAirUsageStrategy'“ beim Wechsel auf WHM_Reborn. „Use all charges“ steht nur in BeirutaWHM (`git log -S`); RSR
+    wandte BeirutaWHMs Werte auf WHM_Reborn an. Die Aufzählung fiel auf die Voreinstellung zurück, weil die Typen
+    verschieden sind. Gleichnamige Zahlen und Schalter gingen dagegen still durch, soweit er sie bei BeirutaWHM geändert
+    hatte (gespeichert wird ein Wert erst beim Ändern): `ThinAirNeed`, ab welchem MP-Preis Thin Air geht, und
+    `BenedictionHeal`, die LP-Schwelle für Benediktion – ab Werk bei BeirutaWHM 15 %, bei WHM_Reborn 30 %. WHM_Reborn
+    heilte dann mit BeirutaWHMs Schwelle. Erhebung am 13.12.2026: 27 von 494 Optionsnamen teilen sich zwei Rotationen desselben Jobs (Beschwörer 8,
+    Astrologe 7, Rotmagier 6, Weißmagier 3, Weiser 2, Piktomant 1), alle mit gleichem Typnamen. Warum BeirutaWHM
+    fehlte, zeigt die eine Zeile nicht [Schätzung: ein gescheiterter Konstruktor beim Laden; dann steht „Failed to
+    create the rotation: BeirutaWHM“ im Protokoll].
+  - *Optionen:* (0) Nullvariante. (a) Die Ersatzrotation liest Voreinstellungen, solange sie nicht gewählt ist; was er
+    in der Zeit an ihr ändert, ginge weiter unter den Schlüssel der gewählten. (b) Die Wahl auf die Ersatzrotation
+    umschreiben: Die gewählte, die nur kurz fehlt, wäre danach verloren. (c) Jede Rotation liest und schreibt unter dem
+    Schlüssel, der sie selbst nennt: die Wahl, wenn sie diese Rotation nennt; der leere Schlüssel, wenn nichts gewählt
+    ist und sie die Ersatzrotation ist (so liegen die Werte aller, die nie gewählt haben); sonst ihr voller Typname, den
+    auch das Fenster beim Wählen schreibt. *Gewählt:* (c), an einer Stelle (`RotationConfigBase`), für jeden Job und
+    jede Rotation. Die Wahl bleibt stehen; kommt die gewählte zurück, liest sie wieder ihre Werte.
+  - *Abwägung im Kampf:* Mit (c) heilt WHM_Reborn als Ersatz mit seinen eigenen Werten oder, nie eingestellt, mit
+    seinen Voreinstellungen. Eine Schwelle, die er für BeirutaWHM gesetzt hat, gilt dort nicht mehr. Das ist gewollt:
+    Gleiche Namen bedeuten in zwei Rotationen nicht dasselbe. Preis: Eine Rotation, die umbenannt wurde und die
+    `MatchesRotationName` nicht mehr erkennt, beginnt mit ihren Voreinstellungen.
+  - *Falsifikation:* (1) Kein Defekt: Seine Zeile zeigt den Wechsel mit fremden Werten. Hält nicht. (2) Option falsch:
+    Die Werte eines Spielers, der nie gewählt hat, liegen unter dem leeren Schlüssel; (c) liest ihn für die
+    Ersatzrotation weiter. Hält nicht. (3) Ausgeliefert, und nichts ändert sich: wenn die gewählte gar nicht fehlte,
+    sondern er im Fenster wechselte. Dann wäre sie gewählt und nennte sich selbst; die Zeile käme nicht. Vorhersage
+    (`predictions/2026-12-13.json`, „rotation-options-own-values“): Keine Zeile „Invalid enum value“ beim Wechsel
+    einer Rotation mehr, solange keine Aufzählung umbenannt wird.
 - *Die Schwelle nach der Vorhersage, wo kein Heiler lebt* (A641). „Use HP potions below this HP" liest deine LP jetzt – und lebt kein Heiler in der Gruppe
   (`DataCenter.AnyLivingHealer`), zusätzlich deine LP beim nächsten Webfenster, einen GCD voraus, so wie RSR die kritische
   Klasse vorhersagt (`GetForecastPlayerHealthRatio`, aus der Gesundheitshistorie). Liegt eine der beiden unter der
@@ -1477,10 +1516,61 @@ ist, etwa beim Heiler statt am Tank vor dem nächsten Rudel; nur wo jeder Punkt 
 dann der Rest des Heilers. Ein gezogenes Rudel,
 das auf dem Heiler landet, kostet mehr als ein späterer Stern (Sicherheit vor Schaden). Mit dem Schalter aus gilt die Sperre
 nicht, wie für jede Fläche.
-*Gegenthesen:* (1) „Ein Gegner wandert nach dem Legen in den Kreis.“ Nicht abwendbar: Der Stern explodiert spätestens nach
-20 s von selbst; RSR prüft beim Legen. Preis wie bei jeder Fläche mit Wirkzeit. (2) „Die Sterndetonation zieht.“ Sie
-löst nur früher aus, was ohnehin explodiert; eine Prüfung dort verschöbe die Explosion höchstens bis zum Ablauf.
-(3) Ausgeliefert, und nichts ändert sich: wenn der Wirktext keine Potenz nennt; der Erdstern nennt zwei (205, 310).
+*Gegenthesen:* (1) „Ein Gegner wandert nach dem Legen in den Kreis.“ Hier stand bis A1055 „nicht abwendbar“; das war
+falsch: Die Sterndetonation löst den Stern aus, bevor der Gegner im Kreis ist (Absatz unten). (2) „Die Sterndetonation
+zieht.“ Sie löst nur früher aus, was ohnehin explodiert; steht ein ungezogener Gegner schon im Kreis, zieht sie ihn nur
+früher, darum wartet sie dann. (3) Ausgeliefert, und nichts ändert sich: wenn der Wirktext keine Potenz nennt; der
+Erdstern nennt zwei (205, 310).
+
+*Ein Gegner, der in den liegenden Stern läuft (A1055):* *Anlass:* Daedalus ac7d09c1 (12.12.2026, Werkzeugquelle, eine
+Notiz, kein Beleg am Spiel): In Eureka Hydatos platzten an einem Nachmittag 3 von 65 Sternen nach 20 s von selbst auf
+einem Gegner, den niemand bekämpfte, einmal auf einem Rudel aus drei, das auf den Astrologen ging. Die Prüfung beim Legen
+sieht nicht, was in den 20 s danach herankommt.
+*Grundlagen:* (i) Der Stern ist eine eigene Figur. Im Mitschnitt vom 09.12.2026 (12:28:09,54) erscheint „Irdischer Stern“
+(BNpcName 6565, englisch „Earthly Star“, xivapi v2 gelesen 13.12.2026; BNpcID 0x1C4D) mit dem Astrologen als Besitzer
+0,4 s vor dessen Aktionszeile; die Stellare Explosion um 12:28:30,08 geht von dieser Figur und ihrer Position aus. RSR
+findet den Stern also auch, wenn der Spieler ihn von Hand legt. (ii) Wirkradius 20 y für Erdstern (7439) und
+Sterndetonation (8324), Spielblatt. (iii) Wirktext der Sterndetonation: „While under the effect of Earthly Dominance,
+detonates …“ – sie ist schon in den ersten 10 s erlaubt; RSR verlangt dafür bisher Giant Dominance (`StatusNeed`), das
+überspringt die neue Regel. (iv) Das Spiel gibt keine Bewegung eines Gegners an; RSR misst sie wie bei den
+Schadensflächen (Konzept 04, A350) an der Spur der Positionen über den letzten GCD. Die vorhandene Spur führt nur die
+Gegner der Zielliste, und die lässt je nach Einstellung „Engage“ ungezogene Gegner aus; die Regel braucht eine eigene
+Spur über alle Figuren, die noch nicht kämpfen.
+*Anforderung:* Schützt die Gruppe des Astrologen davor, dass sein eigener Stern ein Rudel zieht, das noch nicht kämpft,
+unter derselben Sperre wie das Legen (`PullsIfHit` als Heilung mit Schaden: „Don't pull new enemies with AoE“, in den
+Tiefen Gewölben deren Option für Heilungen). Ohne sie trifft die Explosion jeden ungezogenen Gegner, der in den 20 s in
+den Kreis läuft, und das Rudel greift den an, der oben auf seiner Feindliste steht, meist den Heiler.
+*Optionen:* (0) Nullvariante. (a) Wie Daedalus: ein fester Saum von 8 y um den Rand löst aus, und gelegt wird nur ohne
+ungezogenen Gegner in 28 y. Eine feste Zahl ohne Quelle; ein Gegner, der 25 y entfernt steht und stehen bleibt, kostet
+den Stern, und das Legen wartet öfter. (b) Annäherung: Ein geschützter Gegner außerhalb des Kreises, der über den
+letzten GCD auf den Rand zugegangen ist, erreicht ihn bei dieser Geschwindigkeit innerhalb eines GCD – dann löst RSR
+aus. Ein GCD ist die längste Wartezeit bis zum nächsten Fenster für eine Fähigkeit. (c) Später legen: verschiebt nur
+die Lage. *Gewählt:* (b). Steht schon ein geschützter Gegner im Kreis, löst RSR nicht aus: Das zöge ihn sofort, und er
+kann wieder hinausgehen, bevor der Stern von selbst platzt.
+*Ort:* Erkennung allgemein in der Gegnerbewegung (`HostileMovement`, eigene Spur der ungezogenen Figuren, geführt nur,
+solange jemand fragt), Auslösung als eigener Schritt vor den Notfallfähigkeiten jedes Jobs
+(`CustomRotation.KeepPlacedAreaOffIdleEnemies`), gefüllt nur beim Astrologen (`AstrologianRotation`), damit jede
+Astrologen-Rotation ihn hat, auch eine fremde. Die Stufen darüber bleiben leer: Kein anderer Job legt eine freundliche
+Fläche, die erst später Schaden macht und sich vorher auslösen lässt.
+*Abwägung im Kampf:* Ein Rudel auf Patrouille kommt auf den Stern zu; einen GCD bevor es den Rand erreicht, platzt der
+Stern mit 540 statt 720 Heilung (oder 205 statt 310 Schaden), nur auf dem, was schon kämpft, und das Rudel zieht
+weiter. Ein Gegner, der steht, kostet nichts. Preis: Ein Gegner, der eine Kurve läuft, löst den Stern aus, obwohl er am
+Rand vorbeigegangen wäre – das kostet die restliche Heilung, nicht die Gruppe. Nicht abgedeckt: ein Gegner, der aus dem
+Stand direkt am Rand losläuft und vor dem nächsten Fenster drin ist, und einer, der im Kreis erscheint. Sicherheit vor
+Schaden: ein gezogenes Rudel auf dem Heiler wiegt mehr als ein Drittel der Sternheilung. Mit der Sperre aus gilt nichts davon.
+*Falsifikation:* (1) Kein Defekt: Der Stern platzt nach 20 s sicher (Wirktext), ungezogene Gegner auf Patrouille gibt es
+in offener Welt, Eureka und Dungeons; dass sie in den Kreis laufen, belegt für RSR nur die Notiz von Daedalus, den
+Mechanismus belegen Wirktext und Figur. Hält nicht. (2) Option falsch: Die Geschwindigkeit über einen GCD unterschätzt
+einen Gegner, der gerade erst losläuft – dann kommt die Auslösung zu spät, nie zu früh; der Fall steht oben als nicht
+abgedeckt. (3) Ausgeliefert, und nichts ändert sich: wenn die Fähigkeit nie drankommt (ein feindlicher Stopp
+`NoCasting`, das halbe Sekunde vor dem GCD freigehaltene Fenster – beide nur kurz), wenn die Sterndetonation an
+`StatusNeed` scheitert (übersprungen) oder wenn die Figur nicht gefunden wird (Besitzer und BNpcName aus dem Mitschnitt).
+*Messmittel:* `DefenseTrace.log` schreibt je Stern einmal „earthly star set off early: …“ mit Abstand und Zeit bis zum
+Rand, und „earthly star went off with an enemy not fighting yet in reach“, wenn ein Stern verschwindet, während ein
+geschützter Gegner drinstand – der Fall, den die Regel nicht abwenden konnte. *Vorhersage* (predictions/2026-12-13.json,
+`earthly-star-no-pull-after-rule`): Hat die Regel in einer Sitzung ausgelöst, folgt keine Zeile, dass ein Stern mit
+einem ungezogenen Gegner im Kreis platzte; eine solche Zeile zeigt einen der nicht abgedeckten Fälle oder einen Fehler
+der Messung.
 
 *„Previously engaged" heißt: schon im Kampf mit dir oder der Gruppe (A976).* Der Text der Einstellung bindet: „Previously
 engaged targets (Non-Tanks)“ und in der Gruppe ebenso „All targets when solo …, or previously engaged“. RSR las ihn als „hat
@@ -1879,6 +1969,38 @@ hat ein Ziel und bleibt Kandidat; daran ändert sich nichts.
 *Gegenthese 3 (ausgeliefert, und nichts ändert sich):* In der Gruppe schloss die Zielart ungezogene Gegner schon aus,
 und meist zaubert nur einer. Dann ändert sich nichts; es ändert sich, sobald mehrere zaubern oder einer außer Reichweite
 vorn steht – in Rudeln mit mehreren Magiern, in der offenen Welt und in Kreszentia mit vielen Gegnern im Umkreis.
+
+**Provoziert wird nur für die eigene Gruppe (A1055).**
+- *Was gilt:* Ein Gegner, der einen Spieler außerhalb deiner Gruppe angreift oder dessen Begleiter, ist kein Ziel für
+  Provozieren (`ObjectHelper.CanProvoke`). Für die Lage „ein Co-Tank in Gefahr“ (`TakesEnemyFromCoTank`) gilt dasselbe.
+  Mit „Provoke any enemy not on the Don't provoke list“ entfällt sie für den allgemeinen Fall, wie dessen Text sagt
+  („Skips RSR's usual checks“). Für den Co-Tank gilt sie immer, denn dessen Text nennt den Co-Tank. Dieselbe Liste trägt den Fernangriff des Tanks (unten), der damit ebenso nur für die eigene Gruppe geht.
+- *Was als Gruppe zählt:* Mitglieder, die RSR als Gruppe führt (`IsParty`: die Gruppenliste des Spiels und, nach deinen
+  Einstellungen, Chocobo, NPC-Begleiter und freundliche NPCs). Dazu kommt jede Figur, die kein Spieler ist und keinem
+  fremden Spieler gehört. Trust-Begleiter und Eskorten bleiben so Ziele wie bisher, auch wenn ihre Einstellung aus ist.
+- *Bindender Text:* „Provoke an enemy that is attacking a non-tank party member“ („Provoke when there is another tank in
+  the party“) und „you provoke an enemy off the co-tank“ („Take the enemy from a co-tank in danger“). Der Code prüfte nur,
+  ob das Ziel des Gegners kein Tank ist, mit jeder Figur in 48 y. Außer in deiner eigenen FATE provozierte ein Tank
+  deshalb einen Gegner, der einen Fremden jagte, und zog ihn auf sich. Das betrifft die offene Welt, Eureka, Bozja und
+  Kreszentia.
+- *Anlass:* Daedalus cefa3204 (12.12.2026, Werkzeugquelle, eine Notiz): In Eureka nahm sein Tank einen Gegner, der einen
+  Fremden an der Gruppe vorbei jagte. Am Code von RSR bestätigt.
+- *Im Kampf:* In Kreszentia jagt ein Gegner einen fremden Magier an dir vorbei. Bisher provozierte RSR ihn und zog ihn
+  auf dich; dein Heiler musste dann einen Gegner mehr tragen. Jetzt läuft er weiter. Greift er dich oder dein Mitglied
+  an, provoziert RSR wie bisher.
+- *Allianz:* Ein Mitglied einer anderen Gruppe der Allianz ist nach dem Text kein Gruppenmitglied, und ihr Tank nimmt
+  den Gegner selbst. Bisher provozierte RSR auch dort; das entfällt.
+- *Optionen:*
+  - (0) Nullvariante: Der Tank zieht fremde Gegner, gegen den Text.
+  - (a) Gewählt: Fremde Spieler und ihre Begleiter ausnehmen, Gruppe und NPCs wie bisher.
+  - (b) Nur `IsParty`: Trust-Begleiter fielen heraus, wenn ihre Heil-Einstellung aus ist. Für deine Begleiter wäre das
+    eine Verschlechterung.
+  - (c) Auch die Allianz einschließen: gegen den Text. Beide Tanks provozierten im Wechsel.
+- *Gegenthesen:*
+  - (1) „Einem Fremden zu helfen ist gut.“ Ob er Hilfe will, entscheidet nicht RSR. Ein gezogener Gegner kostet deine
+    Gruppe Sicherheit, und das wiegt schwerer (Spielweise).
+  - (2) „In einer FATE helfen alle.“ Gegner deiner eigenen FATE nahm die Prüfung schon vorher aus.
+  - (3) *Ausgeliefert, und nichts ändert sich:* in Inhalten ohne fremde Spieler, also in Instanzen der eigenen Gruppe.
 
 ## Ein Gegner auf einem Nicht-Tank, während Provozieren abklingt
 
@@ -3180,7 +3302,8 @@ dort: auf einer der vier Kacheln um die Mitte, die in vier Schritten zu je 2 s a
 - *E, eigener Weg von RSR:* RSR kennt keine Kachel. Jeder Kampf bräuchte ein eigenes Modul in RSR, das BossMod schon hat.
   Verworfen wie B1 in Konzept 02.
 - *K, BossMods KI einschalten:* bewegt, zielt und folgt dann für alles, nicht nur für den Zähler. Verworfen: Das ist
-  seine Wahl, nicht RSRs.
+  seine Wahl, nicht RSRs. Seit BossModReborn 7.5.8.16 schaltet BossMod die KI für die Dauer von RSRs Voreinstellung
+  selbst ein (unten, „BossModReborn ab 7.5.8.16“); außerhalb bleibt sie aus.
 - *B, BossMods Bewegungsmodul für die Dauer des Zählers:* Gewählt. Stärken: dieselbe Wegsuche, die bei
   Positionals schon läuft; jedes Modul, das die Heilung als Zielzone oder Verbotszone beschreibt, wirkt ohne eigene Zeile in
   RSR; Flächen meidet sie (eine Bewegung aus der Gefahr, nie hinein). Schwächen: Ohne BossMod oder ohne Modul gilt N,
@@ -3211,7 +3334,8 @@ Strecke und die Ladezeit (beim Taurus rund 8 s abseits) und nur, solange der Zä
 - *KI im Modus „Positional only“ (BossModReborn 3014155f0, 30.11.2026; A1003):* In diesem Modus läuft die KI nur für
   Positionals (`AIBehaviour.BuildNavigationDecision` → `BuildPositionalDecision`): Steht er im Nahkampf nahe der
   gewünschten Seite, ersetzt sie die Zielzonen des Moduls durch die Seite, sonst bleibt sie stehen. Zur Heilung geht sie
-  nie. RSRs eigene Voreinstellung hilft nicht: `NormalMovement` tut nichts, solange die KI eingeschaltet ist
+  nie; ab 7.5.8.16 ebenso (`AIBehaviour.PlanNavigation` → `PlanPositional`, bevor es RSRs Ziel liest). RSRs eigene
+  Voreinstellung hilft nicht: `NormalMovement` tut nichts, solange die KI eingeschaltet ist
   (`AIManager.Instance?.Beh != null`, „prevent both AI movement modes from being active at the same time“), und die KI
   setzt bei einem Ziel ihre eigene Voreinstellung (`autorot.Preset = AIPreset`). Ob die KI eingeschaltet ist, sagt
   BossMod über keine Schnittstelle; `AI.IsNavigating` ist auch bei eingeschalteter KI zwischen zwei Zielen falsch, und
@@ -3225,7 +3349,8 @@ Strecke und die Ladezeit (beim Taurus rund 8 s abseits) und nur, solange der Zä
     Voraussetzung oben für den Modus „Full“ annimmt.
 
   *Gewählt:* (2), unabhängig davon, ob die KI eingeschaltet ist, weil RSR das nicht lesen kann: Bei ausgeschalteter
-  KI ist der Modus ein Feld ohne Wirkung, und RSRs Voreinstellung geht wie bisher. Den Modus liest RSR je Zähler einmal
+  KI ist der Modus bis 7.5.8.15 ein Feld ohne Wirkung, und RSRs Voreinstellung geht wie bisher; ab 7.5.8.16 schaltet
+  RSRs Voreinstellung die KI ein, und der Modus wirkt immer. Den Modus liest RSR je Zähler einmal
   über `Configuration` mit `["AIConfig", "MovementMode"]`. Steht er auf „PositionalOnly“, stellt RSR ihn auf „Full“ und
   prüft durch erneutes Lesen, dass „Full“ steht. Geht danach die KI, gibt RSRs Voreinstellung nach wie bisher; der
   Modus bleibt „Full“ bis zum Ende des Zählers. Eine fremde Voreinstellung hält nur RSRs Voreinstellung zurück, nicht
@@ -3241,6 +3366,62 @@ Strecke und die Ladezeit (beim Taurus rund 8 s abseits) und nur, solange der Zä
   nicht. Kennt BossMod das Feld nicht (ältere Fassung), antwortet es mit einer Fehlermeldung, und RSR ändert nichts.
   Spur: „death counter move: … runs, … s left - BossMod's AI walks you in movement mode Full“, „death counter move:
   movement mode PositionalOnly given back“.
+- *BossModReborn ab 7.5.8.16 (6489ec632, veröffentlicht 12.12.2026; A1054): Voreinstellungen laufen über die KI.*
+  Das gilt für beide Bewegungen, die Positional-Bewegung (Konzept 02, B2b) und die zum Ende eines Zählers.
+  - *Was sich in BossMod änderte:*
+    - Die Module einer Voreinstellung führt nur noch die KI aus (`AIPresetModules`, aufgerufen aus `AIManager.Update`,
+      das ohne eingeschaltete KI sofort endet). `NormalMovement` bewegt nicht mehr selbst; seine Spuren – Ziel, Abstand,
+      Puffer – liest die KI.
+    - `Presets.SetActive` setzt die Voreinstellung der KI. Eine ausgeschaltete KI schaltet es dabei im Folgemodus ein
+      (`SetPreset(…, true)` → `SwitchToFollow(FollowSlot)`). `Presets.ClearActive` schaltet sie wieder aus, wenn die
+      Voreinstellung sie eingeschaltet hatte (`SwitchToIdle`, das ihr Ziel im selben Aufruf leert).
+    - Beide Aufrufe heben BossMods Planaussetzung auf (`PlanSuspended = false`). Diese Aussetzung trägt seither die
+      frühere Zwangsabschaltung (`Presets.GetForceDisabled`). BossMod setzt sie bei einem Pull vor Ende des Countdowns,
+      bei einem Pull ohne Countdown mit gewähltem Plan und bei deinem Tod im Kampf, damit sein Plan dich nach der
+      Wiederbelebung nicht gleich wieder tötet.
+  - *Ohne Anpassung im Kampf:*
+    - Das erste Fenster schaltet die KI ein, und sie bekommt ein Ziel (`AI.IsNavigating`). RSR liest das im nächsten
+      Bild als „die KI geht selbst“ und schließt. Bis zum Kampfende öffnet dann kein Fenster mehr: Die
+      Positional-Bewegung ging ein Bild lang, die zum Ende eines Zählers nicht mehr, und der Zähler tötet wie unter N.
+    - Dazu höbe RSR mit jedem Fenster eine Aussetzung auf, die BossMod nach deinem Tod gesetzt hat.
+  - *Was gilt:*
+    - (a) Ein Ziel der KI zählt nicht als „die KI geht“, solange RSRs eigene Voreinstellung die aktive ist
+      (`BossModMove.AiWalks`). Geprüft wird das an `Presets.GetActive`, nicht an RSRs Merker, denn dann geht die KI für
+      RSR. Bis 7.5.8.15 setzt eine eingeschaltete KI bei einem Ziel ihre eigene Voreinstellung; dann ist RSRs nicht mehr
+      aktiv, und das Ziel zählt wie bisher.
+    - (b) Eine Planaussetzung zählt wie eine fremde Voreinstellung (`BossModMove.ForeignPreset`,
+      `Presets.GetForceDisabled`): RSR öffnet kein Fenster darüber. Bis 7.5.8.15 meldet derselbe Aufruf die
+      Zwangsabschaltung, die dort schon als leerer Name zählte.
+    - (c) Setzt BossMod während eines Fensters aus (dein Tod), schaltet RSR seine Voreinstellung ab und stellt die
+      Aussetzung gleich danach wieder her (`BossModMove.Clear`, `Presets.SetForceDisabled`). Bis 7.5.8.15 ersetzt die
+      Zwangsabschaltung RSRs Voreinstellung, und RSR schaltet nichts ab.
+    - Bis 7.5.8.15 ändert sich damit nichts.
+  - *Preis:*
+    - Für die Dauer des Fensters läuft BossMods KI mit deinen Einstellungen (`AIConfig`). Ab Werk wählt sie keine Ziele
+      (`AllowActions` aus) und folgt niemand anderem (`FollowSlot` 0, du selbst). Mit „Follow target“ (ab Werk an) legt
+      sie beim Zähler schwache Zielzonen um dein Ziel (Gewicht 1 und 2) neben die Heilung des Moduls (beim Taurus 10
+      und 50). [Schätzung: Die Heilung gewinnt.]
+    - Hast du Zielwahl oder einen anderen Folgeplatz eingestellt, wählt sie im Fenster Ziele oder folgt ihm. Das kostet
+      Schaden, ist keine Gefahr und wirkt nur im Fenster.
+    - Mit „Forbid movement“ geht sie nicht; die Selbstkontrolle urteilt dann wie bei einem Stillstand.
+    - Option K ist damit für die Dauer des Fensters BossMods eigenes Verhalten; außerhalb bleibt die KI aus.
+    - Neue Mechanik zur Abwehr dieser Einstellungen baut RSR nicht: Sie kosten nur Schaden und nur im Fenster.
+    - Der Plan läuft seit 7.5.8.16 neben der Voreinstellung (`AIPresetModules.Rebuild` nimmt beide). Bis 7.5.8.15 setzte
+      eine aktive Voreinstellung ihn aus (Prüfungsbefund 6, unten).
+  - *Falsifikation:*
+    - (1) *Kein Defekt* – „ein Ziel der KI ist ein Gehen der KI“: Die Sperre hat ihren Grund darin, dass die KI selbst
+      zur Heilung geht. Hier geht sie nur, weil RSR sie rief, und die Sperre beendet genau diesen Gang. Am Quelltext
+      widerlegt.
+    - (2) *Option falsch* – „ein Ziel deiner eigenen KI bleibt im Fenster ungezählt“: Deine KI mit eigener
+      Voreinstellung sperrt als fremde Voreinstellung. Deine KI ohne Voreinstellung führt im Fenster RSRs Voreinstellung
+      aus, mit denselben Zonen. Nach dem Fenster zählt wieder jedes Ziel. Hält nicht.
+    - (2) „Ein alter Wert nach dem Abschalten zählt“: RSR liest `AI.IsNavigating` am Anfang des Bildes (`BossModUpdater`
+      in `ActivatedCoreUpdate`, vor den Bewegungen), und das Abschalten leert das Ziel der KI sofort. Hält nicht.
+    - (3) *Ausgeliefert, und nichts ändert sich*: mit BossModReborn bis 7.5.8.15, weil der alte Weg unverändert bleibt,
+      oder wenn eine Einstellung der KI das Gehen verbietet; dann schreibt die Spur den Grund.
+  - *Tragende Annahme:* Unbelegt ist die Laufzeit, denn keine Spur zeigt 7.5.8.16. Die Vorhersage
+    `predictions/2026-12-13.json`, „positional-move-reaches-press“, sagt: Nach „BossMod walks you to the …“ folgt ein
+    beurteilter Druck. Dazu kommt „death-counter-move-outcome“ (A990).
 - *Im Fenster:* RSR legt einmal je Sitzung die Voreinstellung „RSR Death Counter“ an („Automatic movement“: Ziel Pathfind)
   und aktiviert sie; das Positional-Fenster schließt solange („a death counter runs“). Endet der Zähler oder eine
   Bedingung, deaktiviert RSR sie wieder; du bleibst stehen, wo du bist.
@@ -3289,16 +3470,18 @@ Strecke und die Ladezeit (beim Taurus rund 8 s abseits) und nur, solange der Zä
 gegen D3) und 2 (Urteil im falschen Bild, gegen D2) sind eingearbeitet (oben). Befund 3: Das Taurus-Modul schaltet
 seine Kacheln ab, sobald irgendein Akteur sein Verhängnis verliert (`TaurusPiece.Doom.OnStatusLose`, d73435e), nicht
 nur der Spieler. Trägt ein Begleiter Verhängnis und verliert es zuerst, enden die Zielzonen, während deines läuft.
-Unbelegt, ob Begleiter Verhängnis tragen; behebbar nur in BossModReborn. Niedrig, mit Preis: (4) Ist BossMods KI an, ging aber in diesem Kampf noch
-nicht (sie pausiert), aktiviert RSR seine Voreinstellung; die KI überschreibt sie, und ein Ablauf zählt als Fehlschlag,
+Unbelegt, ob Begleiter Verhängnis tragen; behebbar nur in BossModReborn. Niedrig, mit Preis: (4) Bis 7.5.8.15: Ist BossMods KI an, ging aber in diesem
+Kampf noch nicht (sie pausiert), aktiviert RSR seine Voreinstellung; die KI überschreibt sie, und ein Ablauf zählt als Fehlschlag,
 ohne dass RSR ging – höchstens eine Abschaltung für den Status im Gebiet, keine Gefahr. (6) BossMods Zwangsabschaltung
 (leerer Name, beim Pull ohne Countdown) zählt seitdem als fremde Voreinstellung; vorher hätte RSR sie aufgehoben, auch
-in der Positional-Bewegung. Eine aktive Voreinstellung setzt außerdem einen Plan von ihm aus; RSR erkennt Pläne nicht.
+in der Positional-Bewegung. Bis 7.5.8.15 setzt eine aktive Voreinstellung außerdem einen Plan von ihm aus; RSR erkennt Pläne nicht. Ab 7.5.8.16
+trägt die Planaussetzung die Zwangsabschaltung und zählt ebenso als fremde Voreinstellung („BossModReborn ab 7.5.8.16“, (b)).
 (7) Spielt RSR nicht, liest es `AI.IsNavigating` nicht neu; ein alter Wert hält die Sperre bis Kampfende – die sichere
 Seite. (8) Zielzonen liest die Wegsuche nur, solange du nicht zauberst und dein Punkt ganz sicher ist
 (`NavigationDecision`); in einer bleibenden Fläche führt sie dich zuerst hinaus. Gehen dreht die Figur auch, wenn ein
 Blick ansteht und keine Zielzone lockt.
-*Tragende Annahmen:* BossMods Wegsuche liest die Zielzonen des Moduls auch ohne seine KI (Quelltext: `AIHintsBuilder`
+*Tragende Annahmen:* Bis BossModReborn 7.5.8.15 liest BossMods Wegsuche die Zielzonen des Moduls auch ohne seine KI
+(ab 7.5.8.16 führt die KI die Voreinstellung aus, „BossModReborn ab 7.5.8.16“; Quelltext bis 7.5.8.15: `AIHintsBuilder`
 füllt die Hinweise ohne KI, `RotationModuleManager` baut die Module der aktiven Voreinstellung, `NormalMovement` hält
 nur mit KI an, `Plugin.ExecuteHints` gibt die Richtung an `MovementOverride`; Werkzeugquelle, die Prüfung bestätigt den
 Weg; Laufzeit unbelegt, auch für die Positional-Bewegung: Keine Spur zeigt sie gehen) – geprüft durch „cleansed“ in der nächsten Spur mit Verhängnis. Die Kacheln brauchen

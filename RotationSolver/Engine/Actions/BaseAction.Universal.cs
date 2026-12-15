@@ -11,6 +11,7 @@ public partial class BaseAction : IBaseAction
 	// A1036: the last outcome written by UseAheadOfQueue, so a press the game keeps refusing writes one line, not one a frame.
 	private static uint _aheadTracedId;
 	private static bool _aheadTracedUsed;
+	private static bool _aheadWaitTraced;
 
 	/// <summary>
 	/// The press's bookkeeping, from the moment it leaves: the tankbuster plan counts its own press before the server
@@ -64,8 +65,27 @@ public partial class BaseAction : IBaseAction
 			location = targetObject.Position;
 		}
 
-		var queuedBefore = actionManager->ActionQueued ? actionManager->QueuedActionId : 0u;
 		var gcdLeft = DataCenter.DefaultGCDRemain;
+
+		// A1058: CanUse lets an ability through whose charge returns within the GCD left, for the queue to hold until then;
+		// UseActionLocation holds nothing, and the server refused such a press as "Not yet ready." (582). It waits for the
+		// charge here and is asked again next frame, leaving the queued GCD as it is.
+		if (!Cooldown.HasOneCharge)
+		{
+			if (_aheadTracedId != adjustId || !_aheadWaitTraced)
+			{
+				DefenseTrace.Line($"emergency heal ahead of the queue: {Name} #{adjustId} waits for its charge, back in "
+					+ $"{Cooldown.RecastTimeRemainOneChargeRaw:F2} s, GCD left {gcdLeft:F2} s");
+			}
+
+			_aheadTracedId = adjustId;
+			_aheadTracedUsed = false;
+			_aheadWaitTraced = true;
+			return false;
+		}
+
+		_aheadWaitTraced = false;
+		var queuedBefore = actionManager->ActionQueued ? actionManager->QueuedActionId : 0u;
 		var used = actionManager->UseActionLocation(ActionType.Action, adjustId, targetId, &location);
 		var queuedAfter = actionManager->ActionQueued ? actionManager->QueuedActionId : 0u;
 		if (used)

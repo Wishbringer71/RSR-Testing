@@ -55,6 +55,8 @@ public sealed class BRD_Reborn : BardRotation
 			+ "goes out and takes one weave slot in the burst.")]
 	private bool BurstDefense { get; set; } = false;
 
+	private static bool OpenerDots => InCombat && CombatElapsedLess(7.5f);
+
 	// The time left in a song when the next one starts: its duration from the game, less the uptime set above.
 	private float WANDRemainTime => SongDuration(TheWanderersMinuetPvE) - WANDTime;
 	private float MAGERemainTime => SongDuration(MagesBalladPvE) - MAGETime;
@@ -302,29 +304,34 @@ public sealed class BRD_Reborn : BardRotation
 			}
 		}
 
-		if (Song == Song.None)
+		if (TryOpeningSong(out act))
 		{
-			if (TrySongTrackAction(FirstSong, out act))
-			{
-				return true;
-			}
-
-			if (TrySongTrackAction(SecondSong, out act))
-			{
-				return true;
-			}
-
-			if (TrySongTrackAction(ThirdSong, out act))
-			{
-				return true;
-			}
+			return true;
 		}
 
 		return base.GeneralAbility(nextGCD, out act);
 	}
 
+	private bool TryOpeningSong(out IAction? act)
+	{
+		act = null;
+		if (!InCombat || Song != Song.None)
+		{
+			return false;
+		}
+
+		return TrySongTrackAction(FirstSong, out act)
+			|| TrySongTrackAction(SecondSong, out act)
+			|| TrySongTrackAction(ThirdSong, out act);
+	}
+
 	protected override bool AttackAbility(IAction nextGCD, out IAction? act)
 	{
+		if (TryOpeningSong(out act))
+		{
+			return true;
+		}
+
 		// The tincture in the burst whenever it is usable and at hand; where is "Tincture usage" alone (A500). Before, only in the countdown.
 		if (InBurstStatus && InCombat && UseBurstMedicine(out act))
 		{
@@ -524,7 +531,7 @@ public sealed class BRD_Reborn : BardRotation
 
 		if (StormbitePvE.EnoughLevel)
 		{
-			if (StormbitePvE.CanUse(out act))
+			if (StormbitePvE.CanUse(out act, skipStatusProvideCheck: OpenerDots))
 			{
 				if ((DOTBoss && StormbitePvE.Target.Target.IsBossFromIcon()) || !DOTBoss)
 				{
@@ -537,7 +544,7 @@ public sealed class BRD_Reborn : BardRotation
 		}
 		if (CausticBitePvE.EnoughLevel)
 		{
-			if (CausticBitePvE.CanUse(out act))
+			if (CausticBitePvE.CanUse(out act, skipStatusProvideCheck: OpenerDots))
 			{
 				if ((DOTBoss && CausticBitePvE.Target.Target.IsBossFromIcon()) || !DOTBoss)
 				{

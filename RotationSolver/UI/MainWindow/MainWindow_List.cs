@@ -5,6 +5,7 @@ using ECommons.DalamudServices;
 using ECommons.GameHelpers;
 using ECommons.ImGuiMethods;
 using ECommons.Logging;
+using RebornMaterial;
 using GAction = Lumina.Excel.Sheets.Action;
 using Status = Lumina.Excel.Sheets.Status;
 
@@ -346,7 +347,7 @@ public partial class MainWindow
 				var filtered = _statusPopupResults;
 				if (filtered.Count == 0)
 				{
-					ImGui.TextColored(ImGuiColors.DalamudRed, "No matching statuses found.");
+					ImGui.TextColored(M3.TextColor(ImGuiColors.DalamudRed), "No matching statuses found.");
 					return;
 				}
 
@@ -753,7 +754,7 @@ public partial class MainWindow
 			{
 				if (string.IsNullOrWhiteSpace(_actionPopupSearching))
 				{
-					ImGui.TextColored(ImGuiColors.DalamudYellow, "Enter a search term to filter actions.");
+					ImGui.TextColored(M3.TextColor(ImGuiColors.DalamudYellow), "Enter a search term to filter actions.");
 					if (!string.IsNullOrEmpty(_lastActionPopupSearching) || !string.IsNullOrEmpty(_lastActionPopupId))
 					{
 						_lastActionPopupId = string.Empty;
@@ -828,7 +829,7 @@ public partial class MainWindow
 
 					if (shown == 0)
 					{
-						ImGui.TextColored(ImGuiColors.DalamudRed, "No matching actions found.");
+						ImGui.TextColored(M3.TextColor(ImGuiColors.DalamudRed), "No matching actions found.");
 					}
 				}
 			}

@@ -56,7 +56,7 @@ internal static class DeathCounterMove
 			_leftoverChecked = true;
 			if (!Active && BMRInfo_IPCSubscriber.PresetsGetActive?.Invoke() == PresetName)
 			{
-				_ = BMRInfo_IPCSubscriber.PresetsClearActive?.Invoke();
+				BossModMove.Clear(PresetName, "death counter move");
 				DefenseTrace.Line($"death counter move: {PresetName} was still active from an earlier session - switched off");
 			}
 		}
@@ -82,7 +82,7 @@ internal static class DeathCounterMove
 
 			Stop("you died");
 		}
-		else if (Acting && Remaining(player!, _status) <= 0f)
+		else if (Acting && StatusHelper.TimedStatusLeft(player!, _status) <= 0f)
 		{
 			_verdictDue = (_status, _statusName, _left, (float)(DateTime.Now - _openedAt).TotalSeconds,
 				DateTime.Now.AddSeconds(_left + DataCenter.DefaultGCDTotal));
@@ -91,7 +91,7 @@ internal static class DeathCounterMove
 		else if (Acting)
 		{
 			// A second counter with less time does not change which one RSR walks for: the move runs until this one ends.
-			_left = Remaining(player!, _status);
+			_left = StatusHelper.TimedStatusLeft(player!, _status);
 		}
 
 		if (status == 0)
@@ -167,19 +167,6 @@ internal static class DeathCounterMove
 		}
 
 		return (found, found == 0 ? 0f : least);
-	}
-
-	private static float Remaining(IBattleChara player, uint statusId)
-	{
-		foreach (ref readonly var status in player.GetStatuses())
-		{
-			if (status.StatusId == statusId && status.RemainingTime > 0f)
-			{
-				return status.RemainingTime;
-			}
-		}
-
-		return 0f;
 	}
 
 	// The counter RSR walked for ended: a death before its verdict is due is a failure, none a cleanse.
@@ -347,10 +334,7 @@ internal static class DeathCounterMove
 		}
 
 		Active = false;
-		if (BMRInfo_IPCSubscriber.PresetsGetActive?.Invoke() == PresetName)
-		{
-			_ = BMRInfo_IPCSubscriber.PresetsClearActive?.Invoke();
-		}
+		BossModMove.Clear(PresetName, "death counter move");
 	}
 
 	private static void Stop(string why)

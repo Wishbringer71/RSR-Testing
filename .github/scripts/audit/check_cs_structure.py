@@ -14,11 +14,16 @@ Two checks, because one does not cover the other:
    included - and character literals. A file that does not close at zero cannot compile. This is
    what catches the leftover-body case, whose closing brace has no opener left.
 
-2. Statements at member level. Inside a type, that depth holds declarations only: a `foreach`,
-   `if`, `return` or `var` sitting there is a body without a signature. A move can leave one while
-   the braces still balance out, which check 1 would then pass. Only lines that start a statement
-   are examined - a line whose predecessor did not end in ; { or } is treated as a continuation and
-   skipped, which keeps multi-line conditions and expression-bodied members out of it.
+2. Statements at member level. Directly inside a type's braces only declarations are legal: a
+   `foreach`, `if`, `return` or `var` sitting there is a body without a signature. A move can leave
+   one while the braces still balance out, which check 1 would then pass. A brace counts as a type
+   body when the text before it declares a type (`class Name`, `struct Name`, `record Name`,
+   `interface Name`, `enum Name`); a generic constraint such as `where T : class` is not followed by
+   a name and does not count. Depth alone cannot say this: in a file of top-level statements (a
+   .NET file-based program) depth 1 is the body of an `if` or of a local function, not of a type.
+   Only lines that start a statement are examined - a line whose predecessor did not end in ; { or }
+   is treated as a continuation and skipped, which keeps multi-line conditions and expression-bodied
+   members out of it.
 
 Neither check is a compiler. A file that passes can still be wrong in every way a type checker
 would catch; what it can no longer be is unparseable. That is the whole point - the cheap half of
@@ -27,6 +32,7 @@ the answer, available in a second on the Linux job instead of after the Windows 
 Usage: python3 .github/scripts/audit/check_cs_structure.py
 """
 import os
+import re
 import sys
 
 SKIP_DIRS = {'.git', 'obj', 'bin', 'node_modules', '__pycache__', 'Dalamud'}
@@ -128,13 +134,18 @@ def strip_code(text):
     return ''.join(out)
 
 
-def member_depth(stripped):
-    """Depth at which a type's own members sit: 1 for a file-scoped namespace, 2 for a block one."""
-    for line in stripped.split('\n'):
-        s = line.strip()
-        if s.startswith('namespace '):
-            return 1 if s.endswith(';') else 2
-    return 1
+# A type declaration: attributes and modifiers, then the keyword, then a name. Anchored at the start,
+# so `foreach (var record in list)` - `record` as a variable name - and `where T : class` do not count.
+TYPE_HEADER = re.compile(
+    r'^(?:\[[^\]]*\]\s*)*'
+    r'(?:(?:public|private|protected|internal|static|sealed|abstract|partial|readonly|unsafe|new|file|ref)\s+)*'
+    r'(?:class|struct|interface|record|enum)\s+[A-Za-z_@]')
+
+
+def declares_type(header):
+    """Does the text before an opening brace declare a type? Preprocessor lines are not part of it."""
+    kept = [line for line in header.split('\n') if not line.strip().startswith('#')]
+    return bool(TYPE_HEADER.match(' '.join(' '.join(kept).split())))
 
 
 def check(path):
@@ -151,16 +162,29 @@ def check(path):
     lowest = 0
     lowest_line = 0
     lines = stripped.split('\n')
-    depth_at_line_start = []
+    # Per line: is the innermost brace open at its start a type body? The header is the text since
+    # the last ; { or }, which is what stands before an opening brace.
+    in_type_body = []
+    owners = []
+    header = []
     for number, line in enumerate(lines, 1):
-        depth_at_line_start.append(depth)
-        for ch in line:
+        in_type_body.append(bool(owners) and owners[-1])
+        for ch in line + '\n':
             if ch == '{':
                 depth += 1
+                owners.append(declares_type(''.join(header)))
+                header = []
             elif ch == '}':
                 depth -= 1
+                if owners:
+                    owners.pop()
+                header = []
                 if depth < lowest:
                     lowest, lowest_line = depth, number
+            elif ch == ';':
+                header = []
+            else:
+                header.append(ch)
     if depth != 0:
         findings.append('%s: braces do not balance - %+d at end of file%s' % (
             path, depth,
@@ -168,7 +192,6 @@ def check(path):
     elif lowest < 0:
         findings.append('%s: an unmatched closing brace at line %d' % (path, lowest_line))
 
-    want = member_depth(stripped)
     raw = text.split('\n')
     previous = ''
     for number, line in enumerate(lines, 1):
@@ -176,8 +199,10 @@ def check(path):
         if not s:
             continue
         starts_statement = previous == '' or previous.endswith((';', '{', '}'))
-        if starts_statement and depth_at_line_start[number - 1] == want:
-            first = s.split('(')[0].split()[0].rstrip(';').strip()
+        if starts_statement and in_type_body[number - 1]:
+            # A line opening with `(` - a tuple return type - has no leading word and no keyword.
+            words = s.split('(')[0].split()
+            first = words[0].rstrip(';').strip() if words else ''
             if first in STATEMENT_STARTERS:
                 findings.append('%s:%d: `%s` sits at member level - a body without a signature: %s'
                                 % (path, number, first, raw[number - 1].strip()[:70]))
@@ -244,7 +269,66 @@ public class C
     return false;
 }
 '''
-    cases = [(good, 0), (orphan, None), (balanced_orphan, None)]
+    # A file-based program: statements at the top, inside if-blocks and in local functions are
+    # legal; a generic constraint `where T : class` and a loop variable named `record` open no type body.
+    top_level = '''using System;
+
+var root = Find(Environment.CurrentDirectory);
+if (root == null)
+{
+    return 1;
+}
+return 0;
+
+static string? Find(string start)
+{
+    for (var i = 0; i < 3; i++)
+    {
+        return start;
+    }
+    return null;
+}
+
+static T Make<T>() where T : class, new()
+{
+    var made = new T();
+    return made;
+}
+
+static int Count(int[] list)
+{
+    foreach (var record in list)
+    {
+        if (record > 0)
+        {
+            return record;
+        }
+    }
+    return 0;
+}
+'''
+    # Its dangerous twin: the same kind of file with a type whose body lost a signature.
+    top_level_orphan = top_level + '''
+class Holder
+{
+    private int f;
+    return f;
+}
+'''
+    # A nested type's members are checked too, in a block-scoped namespace.
+    nested_orphan = '''namespace X
+{
+    public class Outer
+    {
+        private sealed record Inner(int A)
+        {
+            return A;
+        }
+    }
+}
+'''
+    cases = [(good, 0), (orphan, None), (balanced_orphan, None), (top_level, 0),
+             (top_level_orphan, None), (nested_orphan, None)]
     for source, expected in cases:
         fd, path = tempfile.mkstemp(suffix='.cs')
         try:
@@ -257,8 +341,9 @@ public class C
                 raise AssertionError('a defect went unnoticed in:\n%s' % source)
         finally:
             os.unlink(path)
-    print('self-test ok: clean file accepted, orphaned body caught by the brace count, '
-          'orphaned body with balanced braces caught at member level\n')
+    print('self-test ok: clean file and file-based program accepted, orphaned body caught by the '
+          'brace count, orphaned body with balanced braces caught in a type, a nested type and a '
+          'file-based program\n')
 
 
 def main():

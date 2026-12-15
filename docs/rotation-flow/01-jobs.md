@@ -109,8 +109,8 @@ Hook-Profil
 GeneralGCD
   ├ 0  Kurzschluss    Swift + Raise → base
   ├ 1  Reaktiv        DoEukrasianPrognosis II / Prognosis / Diagnosis
-  ├ 2  Ressource      Phlegma (Ladungs-Overcap)
-  ├ 3  Zustand        Party-/Tank-Scan
+  ├ 2  Zustand        Party-/Tank-Scan (Pneuma)
+  ├ 3  Ressource      Phlegma (Ladungs-Overcap, in Bewegung auch die letzte), nicht unter Eukrasia
   ├ 4  Bewegung       Toxikon bei IsMoving; Eukrasian Dosis vor ihrer Zeit als Eukrasia-Ziel, wenn kein Zauber startbar ist (A603)
   ├ 5  AoE            Eukrasian Dyskrasia → Dyskrasia
   ├ 6  DoT            Eukrasian Dosis III → II → Dosis  (Level-Kette)
@@ -125,6 +125,20 @@ kennt — die acht Stufen sind größtenteils diesem Modell geschuldet. Der frü
 Erneuerungsgrund; Schaden verbraucht sie, und der Zweig legte sie im Pull alle paar Sekunden neu auf. Die
 Barriere im Pull läuft über die gemeinsame Heilerregel `TryPullUpkeepOnTank` als Eukrasia-Ziel in Stufe 1
 (`PullBarrierDue`, Option `UsePreEukrasianDiagnosis`, ab Werk an; Konzept 15, V1).
+**Phlegma vor dem Flächenschaden, nach Pneuma, nicht unter Eukrasia (Upstream 6840fe963, A1054).** Upstream hat Phlegma
+hinter Eukrasian Dosis und Dyskrasia geschoben, damit der erste GCD nach dem Countdown die Eukrasian Dosis ist, auf die
+der Countdown Eukrasia setzt. Im Rudel hätte das Phlegma ganz verdrängt: Dyskrasia II geht, sobald genug Gegner in 5 y
+stehen, und Phlegma kam nie an die Reihe, seine Ladungen liefen über. Phlegma III trifft mit 690 Potenz das Ziel und mit
+345 jeden Nachbarn, Dyskrasia II mit 170 jeden Gegner (Wirktexte, xivapi `ActionTransient` 24313 und 24315,
+13.12.2026); bei drei Gegnern sind das 1380 gegen 510 je GCD, verloren alle 40 s eine Ladung. Phlegma steht deshalb
+wieder vor Toxikon und Dyskrasia und wartet nur, solange Eukrasia schon aktiv ist: Dann geht zuerst die eukrasische
+Aktion, für die Eukrasia gesetzt war, und kein Eukrasia verfällt. Die Pneuma-Abfrage der Gruppe und des Tanks steht
+vor Phlegma, wie Upstream sie gestellt hat: Heilung vor Schaden. Ausgeschlossen: Upstreams Reihenfolge unverändert
+(kostet im Rudel jede Ladung), die alte Reihenfolge (Phlegma vor der eukrasischen Aktion legt den DoT des Countdowns
+einen GCD später und zog Phlegma vor Pneuma). Mit Countdown wartet auch die Barriere des Pulls (`PullBarrierDue`)
+diesen einen GCD, weil Upstreams Countdown das Eukrasia-Ziel bis zur Eukrasian Dosis festhält; sie gilt einem Rudel am
+Tank, und ein Countdown geht meist einem Boss voraus.
+
 Unter Eukrasia geht keiner der Grundzauber, die Eukrasia umwandelt (Dosis I–III, Diagnosis, Prognosis, Dyskrasia I–II;
 `ActionCheck`, Upstream 7.5.8.11, 38afb1730, ausgewertet A971): Das Spiel macht aus dem gedrückten Grundzauber die
 eukrasische Fassung, ein Dosis III unter einem Eukrasia, das für eine Barriere gesetzt war, legte also Eukrasian Dosis
@@ -1571,11 +1585,12 @@ Beastmaster noch, nicht alle Fähigkeiten stehen am Anfang zur Verfügung.
 - *Tanken:* nur im Crucible (Wirktexte, xivapi v2 Action 46750–46752, en und de, 04.11.2026). Zähnefletschen
   (Snarl, 15 s Abklingzeit): Der Begleiter setzt Drohen (Threaten) – höchste Feindseligkeit für 15 s –, nimmt 45 s
   sämtlichen Schaden, der dir galt (dein Status „Gedeckt", seiner „Deckung"), und nimmt dir „Erhöhte Feindseligkeit".
-  Provozieren (Challenge, 15 s): du stehst 30 s oben auf der Liste, die Deckung endet. Außerhalb des Crucible ist kein
-  Weg belegt.
-  - *In RSR:* die Einstellung „Use Snarl and Challenge …" (Upstream, im Fork ab Werk an, unten): Zähnefletschen ab 70 % LP des
-    Begleiters, Provozieren bei 30 %, unter 30 % deiner LP trägt der Begleiter alles, auch bis zu seinem Tod; wahlweise
-    nach dem Vergleich beider LP; ab Werk nur auf dem letzten Horn, also wenn kein anderes Horn bereitsteht. Dazu ein
+  Provozieren (Challenge, 15 s): du stehst 30 s oben auf der Liste, die Deckung endet. Beide treffen einen Gegner bis
+  25 y; ihre Abklingzeiten laufen getrennt, obwohl das Blatt beiden die Gruppe 81 gibt (gemessen 14.12.2026, Konzept 21,
+  K9). Außerhalb des Crucible ist kein Weg belegt.
+  - *In RSR:* die Einstellung „Use Snarl and Challenge …" (Upstream, im Fork ab Werk an): wer die Treffer nimmt und wo
+    gekämpft wird, entscheidet Konzept 21, K9 – Untergrenze deiner LP, Fall des Begleiters, Heranholen des Gegners,
+    Schutz nach den Schwellen oder dem Vergleich der LP, ab Werk Zähnefletschen nur auf dem letzten Horn. Dazu ein
     Zähnefletschen ohne Schalter gegen Status 2552 im ersten Kampf des ersten Bretts (Upstream-Kommentar; dort wehrt
     der Knochenritter mit Forward Guard Angriffe von vorn ab, nicht die der Begleiter, consolegameswiki).
   - *Zyklus und Deckung (A530):* Solange der Begleiter draußen dich deckt, schickt ihn RSR nicht für den Zyklus weg –
@@ -1591,36 +1606,6 @@ Beastmaster noch, nicht alle Fähigkeiten stehen am Anfang zur Verfügung.
     Zähnefletschen auf den Riesenwurm; er deckte 3,7 s bis zu seinem Rückzug, Cu Sith kam um 20:43:19,70 und deckte erst
     ab 20:43:29,87. Ohne das Zähnefletschen auf den gehenden deckt der nächste ab seinem Ruf. *Preis:* die 2 bis 4 s
     zwischen Scheidendem Schlag und Rückzug trägst du selbst; dafür 10 s Deckung durch den nächsten.
-  - *Ab Werk an (K9, A550):* Ohne Tank greift der Gegner nur dich an. Fällst du, ist der Lauf verloren, fällt ein
-    Begleiter, fehlt nur er bis zum Horn der Rückkehr. Die LP der Begleiter sind also ein zweiter Vorrat, und Sicherheit
-    geht vor (CLAUDE.md, „Spielweise"). Der Preis bleibt: LP bleiben über das ganze Brett stehen (gemessen 04.11.2026),
-    und die Campsite heilt dich allein um 90 %, mit einem Begleiter je 45 %, mit zweien je 30 % (consolegameswiki).
-    Verteilter Schaden kostet dort also Heilung.
-  - *Provozieren am größten Treffer (K9, A550):* Zusätzlich zu den Schwellen holt Provozieren den Schaden zurück, sobald
-    der Begleiter nicht mehr LP hält als der größte Treffer, den ein Begleiter in diesem Kampf nahm. Gemessen wird er als
-    größter Fall seiner LP von einem Bild zum nächsten; mehrere Treffer im selben Bild zählen zusammen, also eher zu groß.
-    So fällt er nicht am nächsten solchen Treffer. Unter deiner LP-Untergrenze trägt er weiter alles.
-    - *Ein Fall auf 0 LP zählt nicht* (A582): Zieht sich ein Begleiter zurück (Scheidender Schlag, ein Entfesseln, nach
-      dem er geht), zeigt das Spiel ihn ein Bild lang mit 0 LP, ohne Treffer – im Mitschnitt vom 05.11.2026 der
-      Riesenwurm um 20:43:18,58 von 608 auf 0, nach seinem Ätherschub. Ein tödlicher Treffer zeigt ebenso nur den Rest,
-      nicht seine Größe. RSR zählte beides: Danach galt jeder Begleiter mit höchstens 608 LP als „fällt am nächsten
-      Treffer", und auf jedes Zähnefletschen folgte 0,6 bis 1,8 s später Provozieren – in Kampf 1 fünfmal von 20:43:31
-      bis 20:44:34, auf den vollen Cu Sith; die Treffer, die er tragen sollte, nahmst du. In Kampf 4 und 5 ebenso (Schleim
-      347 und Pugil 424 LP gegen den Rückzug der Fledermaus mit 458). Dasselbe Maß hätte den Bestien-Heiltrank (K8,
-      Schritt 7) in volle Begleiter gegeben. *Preis:* Ein tödlicher Treffer hebt das Maß nicht; seine Größe war ohnehin
-      nicht ablesbar, und der Begleiter ist dann fort.
-  - *Über das ganze Fenster* (A610; Quelle CrucibleSux be66eda, `AggroAdvisor`): Zähnefletschen und Provozieren teilen
-    ihre Abklingzeit (Aktionsblatt 46751, 46750: Gruppe 81, 15 s). Wer die Gegner nach einem Wechsel hält, hält sie also
-    das ganze Fenster; der größte Einzeltreffer allein sagt nicht, ob er es übersteht. Der erwartete Verlust eines
-    Darstellers im Fenster ist der größere aus seinem Schaden je Sekunde, solange er hält, mal 15 s, und seinem größten
-    Treffer. Der Schaden je Sekunde wird je Kampf gemessen, für den Begleiter je Begleiter (ein neuer misst neu), solange er
-    hält; ohne Messung zählt der gemessene Schadensstrom der Gegner (`EnemyDanger`, A541). Dann gilt:
-    - Zähnefletschen nur auf einen Begleiter, der das Fenster übersteht – außer du hältst es selbst nicht über deiner
-      LP-Untergrenze; dann trägt er es, wie bisher unter der Untergrenze (dein Fall beendet den Lauf, seiner kostet nur ihn).
-    - Provozieren, sobald der Begleiter das nächste Fenster nicht übersteht und du es über deiner Untergrenze hältst.
-    - Hält es keiner, bleibt die Aggro beim Begleiter.
-    *Preis:* Ein Begleiter, der vorher bei gleichem LP-Anteil die Treffer nahm, nimmt sie jetzt nicht, wenn sein Strom ihn im
-    Fenster fallen ließe – die LP trägst dann du, solange du über der Untergrenze bleibst.
 - *Schwächen der Gegner:* nur im Crucible, aus dem Blatt `XBMBattleDetail` (K1); außerhalb führt das Spiel keine. Dazu
   die Schwächungen, die ein Begleiter selbst legt.
 

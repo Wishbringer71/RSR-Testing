@@ -69,7 +69,7 @@ public static partial class StatusHelper
 		var enemyInReach = false;
 		foreach (var hostile in DataCenter.AllHostileTargets)
 		{
-			if (hostile != null && EdgeDistance(battleChara, hostile) <= reach)
+			if (hostile != null && ObjectHelper.EdgeDistance(battleChara, hostile) <= reach)
 			{
 				enemyInReach = true;
 				break;
@@ -121,14 +121,6 @@ public static partial class StatusHelper
 
 	/// <summary>When each bearer's Walking Dead was first seen, with his health and the time left then.</summary>
 	private static readonly Dictionary<ulong, (DateTime At, float Ratio, float Remaining)> WalkingDeadSeen = [];
-
-	/// <summary>Hitbox-to-hitbox distance on the ground plane, as the game measures action range.</summary>
-	private static float EdgeDistance(IBattleChara a, IBattleChara b)
-	{
-		var dx = a.Position.X - b.Position.X;
-		var dz = a.Position.Z - b.Position.Z;
-		return MathF.Max(0f, MathF.Sqrt((dx * dx) + (dz * dz)) - a.HitboxRadius - b.HitboxRadius);
-	}
 
 	/// <summary>
 	/// Is the fall to zero still the likely continuation for a bearer at this health?

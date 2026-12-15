@@ -137,6 +137,8 @@ public sealed partial class SGE_Reborn : SageRotation
 
 	#region Tracking Properties
 	private IBaseAction? _lastEukrasiaActionAim = null;
+	private bool _countdownEukrasia = false;
+	private DateTime _lastCountdownEukrasia = DateTime.MinValue;
 	public override void DisplayRotationStatus()
 	{
 		ImGui.Text($"Last E.Action Aim Cleared From Queue: {_lastEukrasiaActionAim}");
@@ -164,9 +166,20 @@ public sealed partial class SGE_Reborn : SageRotation
 			return act;
 		}
 
-		if (remainTime <= 5 && EukrasiaPvE.CanUse(out act))
+		if (remainTime <= 5)
 		{
-			return act;
+			var dosisAim = CountdownDosisAim();
+			if (dosisAim != null)
+			{
+				_EukrasiaActionAim = dosisAim;
+				_countdownEukrasia = true;
+				_lastCountdownEukrasia = DateTime.Now;
+
+				if (!HasEukrasia && EukrasiaPvE.CanUse(out act))
+				{
+					return act;
+				}
+			}
 		}
 
 		return base.CountDownAction(remainTime);
@@ -178,6 +191,19 @@ public sealed partial class SGE_Reborn : SageRotation
 		if (IsInCountdown)
 		{
 			return;
+		}
+
+		if (_countdownEukrasia)
+		{
+			var countdownCancelled = !InCombat && DateTime.Now - _lastCountdownEukrasia > TimeSpan.FromSeconds(3);
+			if (countdownCancelled || (InCombat && !HasEukrasia))
+			{
+				_countdownEukrasia = false;
+			}
+			else
+			{
+				return;
+			}
 		}
 
 		if (IsLastGCD(false, EukrasianPrognosisIiPvE, EukrasianPrognosisPvE,
@@ -557,6 +583,26 @@ public sealed partial class SGE_Reborn : SageRotation
 		}
 	}
 
+	private IBaseAction? CountdownDosisAim()
+	{
+		if (EukrasianDosisIiiPvE.EnoughLevel && EukrasianDosisIiiPvE.IsEnabled)
+		{
+			return EukrasianDosisIiiPvE;
+		}
+
+		if (EukrasianDosisIiPvE.EnoughLevel && EukrasianDosisIiPvE.IsEnabled)
+		{
+			return EukrasianDosisIiPvE;
+		}
+
+		if (EukrasianDosisPvE.EnoughLevel && EukrasianDosisPvE.IsEnabled)
+		{
+			return EukrasianDosisPvE;
+		}
+
+		return null;
+	}
+
 	private void ChoiceEukrasia()
 	{
 		// Only decide the aim; do not require Eukrasia to be currently usable here.
@@ -896,11 +942,6 @@ public sealed partial class SGE_Reborn : SageRotation
 			return true;
 		}
 
-		if (PhlegmaPvE.CanUse(out act, usedUp: IsMoving || PhlegmaPvE.Cooldown.WillHaveXChargesGCD(2, 1)))
-		{
-			return true;
-		}
-
 		foreach (var member in PartyMembers)
 		{
 			if (member.GetForecastHealthRatio() < PneumaSTPartyHeal && !member.IsDead)
@@ -922,6 +963,13 @@ public sealed partial class SGE_Reborn : SageRotation
 					return true;
 				}
 			}
+		}
+
+		// Concept 01, "Phlegma vor dem Flächenschaden" (A1054): ahead of Dyskrasia, which takes every GCD in a pack and
+		// let the charges overflow; under Eukrasia the eukrasian action it was set for goes first (the countdown's dot).
+		if (!HasEukrasia && PhlegmaPvE.CanUse(out act, usedUp: IsMoving || PhlegmaPvE.Cooldown.WillHaveXChargesGCD(PhlegmaPvE.Cooldown.MaxCharges, 1)))
+		{
+			return true;
 		}
 
 		if (IsMoving && ToxikonPvE.CanUse(out act))

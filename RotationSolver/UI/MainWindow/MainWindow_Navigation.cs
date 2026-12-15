@@ -108,13 +108,11 @@ public partial class MainWindow
 
 		foreach (var item in _navigableTabs)
 		{
-			var displayName = CNLanguageClient ? item.CNString() : item.ToString();
+			var displayName = Loc.Name(item);
 
 			if (item == MainWindowTab.Job && Player.Object != null)
 			{
-				displayName = CNLanguageClient
-					? Player.ClassJob.ValueNullable?.Name.ExtractText() ?? Player.Job.ToString()
-					: Player.Job.ToString();
+				displayName = JobDisplayName();
 			}
 			else if (item == MainWindowTab.DutyRotation)
 			{
@@ -143,29 +141,23 @@ public partial class MainWindow
 		return items;
 	}
 
+	private static string JobDisplayName()
+	{
+		return Loc.Current == PluginLanguage.English
+			? Player.Job.ToString()
+			: Player.ClassJob.ValueNullable?.Name.ExtractText() ?? Player.Job.ToString();
+	}
+
 	private static string GetDutyRotationTabName()
 	{
-		if (CNLanguageClient)
-		{
-			return true switch
-			{
-				var _ when DataCenter.IsInOccultCrescentOp => $"副本 - {DutyRotation.ActivePhantomJob}",
-				var _ when DataCenter.InVariantDungeon => "副本 - 多变迷宫",
-				var _ when DataCenter.IsInBozja => "副本 - 博兹雅",
-				var _ when DataCenter.IsInMonsterHunterDuty => "副本 - 怪猎联动",
-				var _ when DataCenter.Orbonne => "Duty - 瓯博讷修道院",
-				_ => "Duty",
-			};
-		}
-
 		return true switch
 		{
-			var _ when DataCenter.IsInOccultCrescentOp => $"Duty - {DutyRotation.ActivePhantomJob}",
-			var _ when DataCenter.InVariantDungeon => "Duty - Variant",
-			var _ when DataCenter.IsInBozja => "Duty - Bozja",
-			var _ when DataCenter.IsInMonsterHunterDuty => "Duty - Monster Hunter",
-			var _ when DataCenter.Orbonne => "Duty - Orbonne Monastery",
-			_ => "Duty",
+			var _ when DataCenter.IsInOccultCrescentOp => string.Format(UiString.ConfigWindow_DutyTab_OccultCrescent.GetDescription(), DutyRotation.ActivePhantomJob),
+			var _ when DataCenter.InVariantDungeon => UiString.ConfigWindow_DutyTab_Variant.GetDescription(),
+			var _ when DataCenter.IsInBozja => UiString.ConfigWindow_DutyTab_Bozja.GetDescription(),
+			var _ when DataCenter.IsInMonsterHunterDuty => UiString.ConfigWindow_DutyTab_MonsterHunter.GetDescription(),
+			var _ when DataCenter.Orbonne => UiString.ConfigWindow_DutyTab_Orbonne.GetDescription(),
+			_ => UiString.ConfigWindow_DutyTab.GetDescription(),
 		};
 	}
 
@@ -186,7 +178,7 @@ public partial class MainWindow
 		{
 			drawList.AddRectFilled(origin, max, M3.U32(scheme.OnSurface, M3.StateHover), M3.ShapeMedium);
 			ImGui.SetMouseCursor(ImGuiMouseCursor.Hand);
-			M3Tooltip.Show(nameof(MainWindowTab.About));
+			M3Tooltip.Show(Loc.Name(MainWindowTab.About));
 		}
 
 		M3Draw.FocusRing(origin, max, M3.ShapeMedium);
@@ -220,11 +212,11 @@ public partial class MainWindow
 			}
 
 			var top = logoMin.Y + ((size - titleHeight - versionHeight - lineGap) * 0.5f);
-			drawList.AddText(titleFont, titleSize, new Vector2(textX, top), M3.U32(scheme.OnSurface), M3Brand.Name);
+			drawList.AddText(titleFont, titleSize, new Vector2(textX, top), M3.TextU32(scheme.OnSurface), M3Brand.Name);
 
 			using (ImRaii.PushFont(M3.LabelSmall))
 			{
-				drawList.AddText(new Vector2(textX, top + titleHeight + lineGap), M3.U32(scheme.OnSurfaceVariant, 0.9f), version);
+				drawList.AddText(new Vector2(textX, top + titleHeight + lineGap), M3.TextU32(scheme.OnSurfaceVariant, 0.9f), version);
 			}
 		}
 
@@ -330,7 +322,7 @@ public partial class MainWindow
 			var displaySize = ImGui.CalcTextSize(displayName);
 			drawList.AddText(
 				new Vector2(min.X + ((wholeWidth - displaySize.X) * 0.5f), iconMin.Y + iconExtent + nameGap),
-				M3.U32(rotation.IsExtra() ? scheme.Tertiary : scheme.Primary, 0.98f),
+				M3.TextU32(rotation.IsExtra() ? scheme.Tertiary : scheme.Primary, 0.98f),
 				displayName);
 		}
 
@@ -338,7 +330,7 @@ public partial class MainWindow
 		{
 			ImguiTooltips.ShowTooltip(() =>
 			{
-				ImGui.TextColored(rotation.GetColor(), $"{rotation.Name ?? string.Empty} ({attribute.Name ?? string.Empty})");
+				ImGui.TextColored(M3.TextColor(rotation.GetColor()), $"{rotation.Name ?? string.Empty} ({attribute.Name ?? string.Empty})");
 				attribute.Type.Draw();
 
 				if (!string.IsNullOrEmpty(rotation.Description))
@@ -419,7 +411,7 @@ public partial class MainWindow
 		}
 
 		using var wrap = ImRaii.TextWrapPos(ImGui.GetCursorPosX() + wholeWidth);
-		using var color = ImRaii.PushColor(ImGuiCol.Text, M3.Scheme.Error);
+		using var color = ImRaii.PushColor(ImGuiCol.Text, M3.TextColor(M3.Scheme.Error));
 		ImGui.TextWrapped(text);
 		ImguiTooltips.HoveredTooltip("Update your rotations.");
 	}
@@ -435,7 +427,7 @@ public partial class MainWindow
 		var rotations = RotationUpdater.GetRotations(Player.Job, DataCenter.IsPvP ? CombatType.PvP : CombatType.PvE);
 
 		using (ImRaii.PushFont(M3.LabelSmall))
-		using (ImRaii.PushColor(ImGuiCol.Text, M3.Scheme.OnSurfaceVariant))
+		using (ImRaii.PushColor(ImGuiCol.Text, M3.TextColor(M3.Scheme.OnSurfaceVariant)))
 		{
 			ImGui.TextUnformatted(UiString.ConfigWindow_Helper_SwitchRotation.GetDescription().ToUpperInvariant());
 		}
@@ -549,7 +541,7 @@ public partial class MainWindow
 		if (copy)
 		{
 			ImGui.SetClipboardText(BuildDiagnosticInfo(out _));
-			M3Snackbar.Show(CNLanguageClient ? "诊断信息已复制到剪贴板" : "Diagnostic info copied to clipboard");
+			M3Snackbar.Show(UiString.ConfigWindow_DiagnosticCopied.GetDescription());
 		}
 
 		if (OtherConfiguration.RotationSolverRecord.TicTacToeWinStar == true)

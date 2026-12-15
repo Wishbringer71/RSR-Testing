@@ -1,6 +1,6 @@
 # What this fork does differently in a fight
 
-The whole distance from upstream **7.5.8.16**, as of release `7.5.8.16+wsh1`. What a single
+The whole distance from upstream **7.5.8.19**, as of release `7.5.8.19+wsh1`. What a single
 release changed is in [`fork-changes-since-last-release.md`](fork-changes-since-last-release.md),
 which is the text of the release description; this document is the standing picture and takes
 each release's text over once it has shipped.
@@ -149,11 +149,15 @@ the low 16 bits only, and a raidwide that hit a tank harder than that could be r
   about to fall and that member is missing health; otherwise it waits and heals what the hit took, so
   no Medica or Cure III lands on a full party. The White Mage's Afflatus Rapture at full lilies waits
   for an announced raidwide to land, unless a fourth lily would otherwise be lost.
-- **The big single-target heals wait for danger.** Benediction (`Benediction needs a reason`), the
-  last charge of Essential Dignity, Excogitation as a heal and Taurochole as a heal go only to a
-  target being attacked or cast at, with an area cast announced, or with health measurably falling.
-  Each has its own setting, on by default. A player who was just raised and takes no damage gets the
-  smaller heals.
+- **The full heal is the last resort.** Benediction (`Benediction only as the last resort`), Excogitation as a heal,
+  Taurochole as a heal and the last charge of Essential Dignity go only when the next damage that no heal spell can
+  still answer would leave the member near death. RSR adds up the measured hits within one heal GCD, counts an attacked
+  member as facing damage it cannot measure, and inside a raise window counts only the damage after it. Each has its
+  own setting, on by default. A hold that left a member near death or dead makes that hit count as unmeasured in the
+  area from then on.
+- **The cheaper instant heal comes first.** Every healer uses Tetragrammaton, Lustrate, Druochole or Celestial
+  Intersection on the same member before the last-resort heal where its measured heal covers what is missing.
+  Recitation goes on Excogitation only where Lustrate falls short.
 - **Area heals centred on you read the need where they land.** Medica, Helios, Succor, Lux Solaris
   and the other area heals around the caster read the hurt, living party members inside the heal's
   radius, not whoever stands at 0 yalms — usually the caster. The AoE setting is about attacks only:
@@ -220,10 +224,18 @@ the low 16 bits only, and a raidwide that hit a tank harder than that could be r
   Adloquium, Succor, Prognosis) at most half a second is left before the next GCD, and abilities are never woven into
   that last half second, so a healer chaining Cure II never reached Benediction: a tank under a whole pack fell to 43 HP
   with Benediction ready. When a party member would die before a GCD heal begun now could land (the critical class,
-  "HealthForDyingTanks"), the job's heal ability for that member is now pressed the moment the GCD comes free, and the
-  GCD follows after its animation lock. Which ability goes, and on whom, still follow each job's own thresholds and
+  "HealthForDyingTanks"), the job's heal ability for that member now goes as soon as its own animation lock allows -
+  also when RSR has already queued the next GCD in the game - and the GCD follows after it, a fraction of a second
+  later. Which ability goes, and on whom, still follow each job's own thresholds and
   danger checks - Benediction stays the absolute emergency. Each such heal, and each critical member left without one,
   writes a line to `DefenseTrace.log`.
+- **A member out of danger is left to his heal over time.** `Leave a member out of danger to his heal over time`,
+  **on by default**: in a fight outside PvP, a member under a heal over time who is unhurt and unattacked gets no GCD
+  heal while he stands well above the critical line. Aggro, a hit, falling health or a dangerous announced hit end it at
+  once; a member who fell near death while left to it turns the rule off in that area.
+- **The heal over time against damage over time follows a patch.** The learned strength of an enemy damage over time
+  is kept per game version. After a patch that weakens it, the heal over time is no longer laid early against it for
+  good.
 - **HP potions by the forecast when no healer lives.** `Use HP potions below this HP` read your HP now; with a fast fall
   the potion came only at the next weave window, a GCD later. With no healer alive in the party it now also reads your
   HP at the next weave window, a GCD ahead, as the critical class does; the guard against overhealing stays. The
@@ -647,6 +659,9 @@ the low 16 bits only, and a raidwide that hit a tank harder than that could be r
   one in its own range. The same for Provoke: an enemy on your healer 10 yalms away is taken even while
   another one 30 yalms away attacks a mage. `Interrupt delay range` and `Provoke delay range` work as
   before.
+- **The ranged attack takes an enemy off a non-tank.** While Provoke recovers, a tank uses Tomahawk, Shield Lob, Unmend
+  or Lightning Shot on an enemy that attacks a member who is no tank, from 3 y to 20 y. It costs one GCD of a combo
+  step, which the ranged attack keeps.
 - **No interrupt, stun or sleep on an enemy that is not fighting.** An enemy that has not been pulled -
   in the combat state, with a target, or casting at someone - and casts for itself is left alone:
   stopping it protects nobody and pulls it, which in a deep dungeon brings a second pack. This applies
@@ -668,6 +683,9 @@ the low 16 bits only, and a raidwide that hit a tank harder than that could be r
   gone, so one broken sleep no longer stops the sleep on other enemies.
 - **Your own auto-attack no longer wakes the sleep.** The enemy RSR targets for its sleep no
   longer counts as fought, so the choice no longer jumps between enemies every frame.
+- **Every own sleep is recognised.** RSR sees its sleep at the enemy's status, whichever press, rule or hand put it
+  there. An enemy whose sleep broke is marked as fought, and no second sleep goes on an enemy you are already casting
+  one on.
 
 - **A sleep that did not go out names the first reason.** "sleep not cast …" names the first reason the rule gave
   after the sleep was chosen, and the last when it differs; "the cast ended" follows every lapsed sleep and no longer
@@ -761,7 +779,8 @@ the low 16 bits only, and a raidwide that hit a tank harder than that could be r
   after the stun ends, longer only while a Holy is visibly being cast into the pack. The white mage
   can hold Holy while a tank carries the barrier (`HoldHolyForBlackestNight`). It and Oblation on a
   low party member are not held in the burst window, and they pick their target among the members under
-  their health threshold.
+  their health threshold, a member just raised included: his raise protection ends with his first action, before
+  the barrier would.
 - **Dark Knight: `Keep at least 3000 MP` also when Darkside runs out.** Edge of Shadow keeps what The
   Blackest Night costs, unless Dark Arts makes it free; with little MP, Darkside may lapse until there is
   enough.
@@ -1079,6 +1098,12 @@ off.
 - **The marker and lock files keep a backup.** The tankbuster marker files and the new lock files fall back to their
   last read-back copy when unreadable, so a measured hit after a marker is not lost with a broken file.
 
+- **Learned figures follow a patch down, not only up.** Hit series, the gaps between their hits, the span of area
+  series, the delay of a tankbuster after its marker, the harmful enemy casts RSR stops, and the Crucible values by
+  rank (heaviest load, net loss, familiar loss) are revised per game version. After a patch that shortens a series,
+  delays a tankbuster, removes a status from a cast or eases a board, RSR stops planning for the old figure: no
+  protection laid for hits that no longer come, no plan that ends before the later hit, fewer rests and purchases than
+  the old board needed.
 - **A series of hits ends with its own rhythm.** RSR learns how often an enemy action hits you and the party in a row
   and kept a series open for the whole duration of Liturgy of the Bell. A series that ended early – part of it dodged,
   another phase – still counted hits to come, and Liturgy of the Bell, Panhaima, Macrocosmos or Seraphism could go after
@@ -1087,6 +1112,9 @@ off.
 
 ## Damage and rotation
 
+- **A running fight is not taken for the pull.** When the plugin loads while you are already in combat, no opener rule
+  (Pictomancer, Black Mage, Machinist), tankbuster forecast or second-burst timing counts that moment as the start of
+  the fight.
 - **RSR replaces XivAlexander, NoClippy and BossMod's action tweaks, without a value to set.** The delay to each of
   your own actions' answers is measured always, per zone. The animation lock is cut by the zone's lowest measured
   round trip plus a controller's extra that rises with each answer and falls with each instant request the server
@@ -2063,6 +2091,10 @@ off.
   all nearby enemies and count as attacks now, so `AoE usage` set to Off stops them and they spare an enemy no area may
   touch, such as a sleeping one. `Don't pull new enemies with AoE` is asked by every area, those around you included
   (Overpower, Total Eclipse, Holy and every other), and by a rotation that skips the minimum enemy count.
+- **Earthly Star no longer pulls new packs.** A friendly ground area that also damages enemies, such as Earthly Star,
+  is not placed where its area holds an enemy that is not fighting yet and that the pull guard protects. RSR moves it to
+  the party member spot that covers the most members and pulls nothing; with no such spot it waits. This holds for
+  every job and every rotation.
 - **Areas spare the enemies your engage setting does not attack.** With "Previously engaged targets (Non-Tanks)", or
   the default in a party, no area reaches an enemy that is not fighting yet and that RSR would not attack itself; a
   priority target, or an object RSR attacks anyway, stays in reach. With "All targets that are in range for any
@@ -2070,7 +2102,9 @@ off.
 - **No fight opened while a ready check waits for an answer.** Out of combat and without a countdown, RSR attacks no
   enemy that is not fighting yet while a party member has not answered a ready check - whatever the engage setting or
   a priority rule allows. A countdown is the signal to pull. `DefenseTrace.log` writes "pull: RSR opened ..." whenever
-  RSR's own action opens a fight, with the engage setting, countdown and ready check.
+  RSR's own action opens a fight, with the engage setting, countdown and ready check. A ready check counts as open only
+  from its start message until "Ready check complete", the fight or a zone change, so a finished one no longer holds
+  your first attack for minutes.
 - **Why a tincture did not come.** When the rule holds a tincture in a fight, the trace says why, once per pull:
   "Tincture usage" allows none in this content, none of your job's kind is in the bags, the one you hold is switched
   off in the item list, or it waits for a later burst.

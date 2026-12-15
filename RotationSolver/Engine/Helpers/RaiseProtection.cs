@@ -27,9 +27,7 @@ internal static class RaiseProtection
 		get
 		{
 			var player = Player.Object;
-			return player != null && player.HasStatus(false, StatusID.Transcendent)
-				? player.StatusTime(false, StatusID.Transcendent)
-				: 0f;
+			return player != null ? StatusHelper.TimedStatusLeft(player, (uint)StatusID.Transcendent) : 0f;
 		}
 	}
 

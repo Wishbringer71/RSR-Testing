@@ -255,7 +255,7 @@ internal class ActionTimelineWindow : Window
 		bool locked = config.IsActionTimelineLock;
 
 		var pressed = M3Widgets.WindowActions("##timeline_actions", topRight, locked ? LockedActions : UnlockedActions,
-			out var closed, M3.Scheme.SurfaceContainerHigh, "Hide the timeline. Turn it back on in the UI settings.");
+			out var closed, M3.Scheme.SurfaceContainerHigh, "Hide the timeline. Turn it back on in the Windows settings.");
 
 		if (pressed == 0)
 		{
@@ -263,7 +263,7 @@ internal class ActionTimelineWindow : Window
 		}
 		else if (pressed == 1)
 		{
-			RotationSolverPlugin.ShowConfigWindow(MainWindowTab.UI);
+			RotationSolverPlugin.ShowConfigWindow(MainWindowTab.Windows);
 		}
 
 		if (closed)
@@ -505,7 +505,7 @@ internal class ActionTimelineWindow : Window
 		}
 
 		var position = new Vector2(((axis.Left + axis.NowX) - size.X) * 0.5f, ((top + bottom) - size.Y) * 0.5f);
-		drawList.AddText(position, M3.U32(M3.Scheme.OnSurfaceVariant, 0.7f), EmptyText);
+		drawList.AddText(position, M3.TextU32(M3.Scheme.OnSurfaceVariant, 0.7f), EmptyText);
 	}
 
 	#endregion
@@ -516,7 +516,7 @@ internal class ActionTimelineWindow : Window
 	{
 		ImGui.TextUnformatted(string.IsNullOrEmpty(item.Name) ? "Unknown action" : item.Name);
 
-		using var color = ImRaii.PushColor(ImGuiCol.Text, M3.Scheme.OnSurfaceVariant);
+		using var color = ImRaii.PushColor(ImGuiCol.Text, M3.TextColor(M3.Scheme.OnSurfaceVariant));
 		ImGui.TextUnformatted(Describe(item));
 		ImGui.TextUnformatted(item.State == TimelineItemState.Casting
 			? "Casting now"

@@ -207,7 +207,7 @@ public partial struct ActionTargetInfo
 			switch (castType)
 			{
 				case CastType.Circle:
-					return Vector3.Distance(targetPos, subPos) - subRadius <= effectRange;
+				return Vector3.Distance(targetPos, subPos) - subRadius <= effectRange;
 
 				case CastType.Cone:
 					{
@@ -258,14 +258,14 @@ public partial struct ActionTargetInfo
 					}
 
 				default:
-					return false;
+				return false;
 			}
 		}
 
 		switch (castType)
 		{
 			case CastType.Circle:
-				return Vector3.Distance(targetPos, subPos) - subRadius <= effectRange;
+			return Vector3.Distance(targetPos, subPos) - subRadius <= effectRange;
 
 			case CastType.Cone:
 				{
@@ -328,7 +328,7 @@ public partial struct ActionTargetInfo
 				}
 
 			default:
-				return false;
+			return false;
 		}
 	}
 

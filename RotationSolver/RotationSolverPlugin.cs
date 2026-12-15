@@ -25,8 +25,12 @@ public sealed partial class RotationSolverPlugin : IAsyncDalamudPlugin
 	private readonly WindowSystem windowSystem;
 	private readonly WindowAppearanceStore windowAppearance = new();
 	private bool windowAppearancePending;
+	private bool? _lastCompactLayout;
+	private float _windowCloseTimeLeft;
 
 	private static MainWindow? _mainWindow;
+	private static bool _restoreMainWindowPending;
+	private static bool _restoreStateWindowPending;
 	private static FullControlWindow? _fullControlWindow;
 	private static NextActionWindow? _nextActionWindow;
 	private static InterceptedActionWindow? _interceptedActionWindow;
@@ -50,7 +54,7 @@ public sealed partial class RotationSolverPlugin : IAsyncDalamudPlugin
 	{
 		ECommonsMain.Init(pluginInterface, this, ECommons.Module.DalamudReflector, ECommons.Module.ObjectFunctions, ECommons.Module.SplatoonAPI);
 
-		M3.ElementBaseline = 0.75f;
+		M3.ElementBaseline = M3Appearance.StandardElementBaseline;
 		M3.Initialize(pluginInterface, Service.Config);
 		M3Tooltip.Handler = ImguiTooltips.ShowTooltip;
 
@@ -299,6 +303,20 @@ public sealed partial class RotationSolverPlugin : IAsyncDalamudPlugin
 		DataCenter.ResetAllRecords();
 	}
 
+	private bool HasOpenWindow()
+	{
+		var windows = windowSystem.Windows;
+		for (var i = 0; i < windows.Count; i++)
+		{
+			if (windows[i].IsOpen)
+			{
+				return true;
+			}
+		}
+
+		return false;
+	}
+
 	private void OnDraw()
 	{
 		if (Svc.GameGui.GameUiHidden)
@@ -306,8 +324,39 @@ public sealed partial class RotationSolverPlugin : IAsyncDalamudPlugin
 			return;
 		}
 
-		M3Window.DefaultDensity = Service.Config.UiCompactLayout ? M3Density.Tight : M3Density.Compact;
+		if (HasOpenWindow() || Service.Config.ShowStateControlWindow.Value || _restoreMainWindowPending || _restoreStateWindowPending)
+		{
+			_windowCloseTimeLeft = 0.1f;
+		}
+		else if (_windowCloseTimeLeft > 0)
+		{
+			_windowCloseTimeLeft -= ImGui.GetIO().DeltaTime;
+		}
+		else if (!windowAppearancePending)
+		{
+			return;
+		}
+
+		Loc.ApplyFonts();
+		var compactLayout = Service.Config.UiCompactLayout;
+		if (_lastCompactLayout != compactLayout)
+		{
+			_lastCompactLayout = compactLayout;
+			M3Appearance.ApplyDensity();
+		}
 		M3.BeginFrame();
+		if (_restoreMainWindowPending)
+		{
+			_restoreMainWindowPending = false;
+			_mainWindow?.Restore();
+		}
+
+		if (_restoreStateWindowPending)
+		{
+			_restoreStateWindowPending = false;
+			_stateControlWindow?.Restore();
+		}
+
 		if (windowAppearance.Sync(windowSystem, Service.Config.WindowOpacities, Service.Config.WindowBlurs))
 		{
 			windowAppearancePending = true;
@@ -343,7 +392,7 @@ public sealed partial class RotationSolverPlugin : IAsyncDalamudPlugin
 	{
 		if (_mainWindow is { IsOpen: true, IsMinimized: true })
 		{
-			_mainWindow.Restore();
+			_restoreMainWindowPending = true;
 			return;
 		}
 
@@ -354,7 +403,7 @@ public sealed partial class RotationSolverPlugin : IAsyncDalamudPlugin
 	{
 		if (_stateControlWindow is { IsOpen: true, IsMinimized: true })
 		{
-			_stateControlWindow.Restore();
+			_restoreStateWindowPending = true;
 			return;
 		}
 
@@ -429,7 +478,7 @@ public sealed partial class RotationSolverPlugin : IAsyncDalamudPlugin
 		_interceptedActionWindow!.IsOpen = isValid && Service.Config.ShowInterceptedActionWindow;
 		_diagnosticsWindow!.IsOpen = isValid && Service.Config.ShowDiagnosticsWindow;
 		UpdateActionTimeline(isValid);
-		_overlayWindow!.IsOpen = isValid && Service.Config.TeachingMode;
+		_overlayWindow!.IsOpen = isValid && Service.Config.TeachingMode && HotbarHighlightManager.Enable && HotbarHighlightManager.Elements2D.Length > 0;
 	}
 
 	private static void UpdateActionTimeline(bool isValid)

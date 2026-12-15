@@ -6,7 +6,7 @@ using ECommons.Logging;
 
 namespace RotationSolver.Updaters;
 
-internal static class RotationUpdater
+internal static partial class RotationUpdater
 {
 	internal record CustomRotationGroup(Job JobId, Job[] ClassJobIds, Type[] Rotations);
 
@@ -443,15 +443,7 @@ internal static class RotationUpdater
 		{
 			var desiredRotationName = DataCenter.IsPvP ? Service.Config.PvPRotationChoice : Service.Config.RotationChoice;
 
-			var rotation = validCustomRotationsList[0];
-			foreach (var possibleRotation in validCustomRotationsList)
-			{
-				if (!possibleRotation.IsExtra())
-				{
-					rotation = possibleRotation;
-					break;
-				}
-			}
+			var rotation = Fallback(validCustomRotationsList);
 
 			foreach (var possibleRotation in validCustomRotationsList)
 			{
@@ -481,6 +473,14 @@ internal static class RotationUpdater
 
 	public static void ChangeRotation(ICustomRotation rotation)
 	{
+		foreach (var config in rotation.Configs.Configs)
+		{
+			if (config is RotationConfigBase baseConfig)
+			{
+				baseConfig.ApplyStoredValue();
+			}
+		}
+
 		// Which rotation decides, and from which library: a session with every rule of a rotation built and none of its
 		// lines written could not tell a rotation that never ran from rules that never fired (concept 01, A490).
 		DefenseTrace.Line($"rotation {rotation.GetType().FullName} from {rotation.GetType().Assembly.GetName().Name}"
@@ -497,6 +497,7 @@ internal static class RotationUpdater
 		}
 
 		CurrentRotationActions = rotation.AllActions;
+		_actionsRefreshTick = Environment.TickCount64;
 
 		// A739 (concept 24): the chosen rotation compiled ahead, off the game's thread.
 		WarmUp.Rotation(rotation.GetType());
@@ -669,7 +670,7 @@ internal static class RotationUpdater
 		return types.Length > 0 ? types[0] : null;
 	}
 
-	private static bool MatchesRotationName(Type type, string? name)
+	internal static bool MatchesRotationName(Type type, string? name)
 	{
 		if (string.IsNullOrEmpty(name))
 		{

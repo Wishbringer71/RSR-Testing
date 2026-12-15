@@ -36,11 +36,35 @@ internal static partial class TargetUpdater
 
 	private static long _lastUpdateTimeToKill;
 	private const long TimeToKillUpdateIntervalMs = 1000;
+	private static long _lastAutoOnTargetTick = long.MinValue;
+	private const long AutoOnTargetIntervalMs = 200;
+	private static DateTime _lastTargetFrame;
+	internal static bool UpdatedThisFrame => _lastTargetFrame == Svc.Framework.LastUpdateUTC;
 
 	internal static void UpdateTargets()
 	{
 		// Damage reported on the player and not yet taken, every frame, so its waits are measured in and out of combat (A617).
 		ReportedDamage.Update();
+		_lastAutoOnTargetTick = long.MinValue;
+		RefreshTargets();
+	}
+
+	internal static void UpdateTargetsForAutoOn()
+	{
+		// Every frame here too, ahead of the throttle (A617).
+		ReportedDamage.Update();
+		var now = Environment.TickCount64;
+		if (!DataCenter.InCombat && _lastAutoOnTargetTick != long.MinValue && now - _lastAutoOnTargetTick < AutoOnTargetIntervalMs)
+		{
+			return;
+		}
+
+		RefreshTargets();
+		_lastAutoOnTargetTick = now;
+	}
+
+	private static void RefreshTargets()
+	{
 		DataCenter.TargetsByRange.Clear();
 		DataCenter.AllTargets = GetAllTargets();
 
@@ -81,10 +105,13 @@ internal static partial class TargetUpdater
 			DataCenter.ProvokeTarget = null;
 			DataCenter.InterruptTarget = null;
 			UpdateTimeToKill();
+			// Built in this frame too: the cleared lists are this frame's lists (HostileListLive).
+			_lastTargetFrame = Svc.Framework.LastUpdateUTC;
 			return;
 		}
 
 		UpdateLists();
+		_lastTargetFrame = Svc.Framework.LastUpdateUTC;
 		// Figures only healing defeats, after the party list they are told apart from (A516).
 		HealToDefeat.Update();
 		UpdateAreaCasters();
@@ -281,6 +308,7 @@ internal static partial class TargetUpdater
 		}
 		// Which of them moved since the last update, and which came into combat, for the damage areas (A350, A353).
 		HostileMovement.Update(hostileTargets);
+		HostileMovement.TrackIdle(DataCenter.AllTargets);
 
 		// Which of them run to another enemy, and when each arrives (concept 21, K3, A660).
 		Approach.Update(hostileTargets);

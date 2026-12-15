@@ -121,8 +121,8 @@ internal static partial class DataCenter
 			{
 				case JobRole.Tank:
 				case JobRole.Melee:
-					radius = IsPvP ? 5 : 3;
-					break;
+				radius = IsPvP ? 5 : 3;
+				break;
 			}
 
 			return radius;

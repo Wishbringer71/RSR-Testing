@@ -17,27 +17,62 @@ internal static class BossModMove
 	/// BossMod's AI has walked the player in this fight. BossMod only says whether its AI has a target right now
 	/// (<c>AI.IsNavigating</c>), and only an enabled AI has one; between two targets it says no. Read alone, the positional
 	/// move opened in every such gap and closed 20 to 50 ms later. Once seen, it counts until
-	/// the fight ends.
+	/// the fight ends. A goal the AI has while one of RSR's presets is BossMod's active one is RSR's: from BossModReborn
+	/// 7.5.8.16 the AI runs presets and switches itself on for one (concept 03, A1054).
 	/// </summary>
 	internal static bool AiWalks()
 	{
 		if (!DataCenter.InCombat)
 		{
 			_aiWalkedInFight = false;
-			return DataCenter.BMRIsNavigating;
+			return DataCenter.BMRIsNavigating && !OwnPresetRuns();
 		}
 
-		_aiWalkedInFight |= DataCenter.BMRIsNavigating;
+		_aiWalkedInFight |= DataCenter.BMRIsNavigating && !OwnPresetRuns();
 		return _aiWalkedInFight;
 	}
 
+	// Asked of BossMod, not of RSR's flags: up to 7.5.8.15 an enabled AI puts its own preset in place once it has a goal.
+	private static bool OwnPresetRuns()
+	{
+		return (PositionalMove.Active || DeathCounterMove.Active)
+			&& BMRInfo_IPCSubscriber.PresetsGetActive?.Invoke() is PositionalPreset or DeathCounterPreset;
+	}
+
 	/// <summary>
-	/// The active BossMod preset when it is not one of RSR's own - the player's, which RSR does not touch. An empty name is
-	/// BossMod's forced disable (<c>RotationModuleManager.ForceDisable</c>, set at a pull without countdown); activating a
-	/// preset over it would lift it (review A990).
+	/// Switches RSR's <paramref name="preset"/> off while it is BossMod's active one. From BossModReborn 7.5.8.16 clearing
+	/// also lifts BossMod's plan suspension, which it sets at the player's death in combat so its plan does not kill him
+	/// right after a raise; one set while RSR's preset ran is set again (concept 03, A1054). Up to 7.5.8.15 the force
+	/// disable replaces RSR's preset, and nothing is cleared.
+	/// </summary>
+	internal static void Clear(string preset, string move)
+	{
+		if (BMRInfo_IPCSubscriber.PresetsGetActive?.Invoke() != preset)
+		{
+			return;
+		}
+
+		var suspended = BMRInfo_IPCSubscriber.PresetsGetForceDisabled?.Invoke() == true;
+		_ = BMRInfo_IPCSubscriber.PresetsClearActive?.Invoke();
+		if (suspended && BMRInfo_IPCSubscriber.PresetsGetForceDisabled?.Invoke() == false)
+		{
+			_ = BMRInfo_IPCSubscriber.PresetsSetForceDisabled?.Invoke();
+			DefenseTrace.Line($"{move}: BossMod's plan suspension kept");
+		}
+	}
+
+	/// <summary>
+	/// The active BossMod preset when it is not one of RSR's own - the player's, which RSR does not touch - or BossMod's
+	/// force disable: up to 7.5.8.15 the empty preset (<c>RotationModuleManager.ForceDisable</c>), from 7.5.8.16 the plan
+	/// suspension (<c>Presets.GetForceDisabled</c>); activating a preset over it would lift it (review A990, A1054).
 	/// </summary>
 	internal static string? ForeignPreset()
 	{
+		if (BMRInfo_IPCSubscriber.PresetsGetForceDisabled?.Invoke() == true)
+		{
+			return "force disable";
+		}
+
 		var active = BMRInfo_IPCSubscriber.PresetsGetActive?.Invoke();
 		return active is null or PositionalPreset or DeathCounterPreset ? null : active.Length == 0 ? "force disable" : active;
 	}

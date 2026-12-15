@@ -32,6 +32,8 @@ INDIRECT = {
     'TankbusterPotential': 'OtherConfiguration.TankbusterRevisionSnapshot',
     # A1009: the tab shows the means the shop reads, not the counts per item row.
     'CrucibleSpoilsYield': 'BeastmasterRotation.SpoilsYield',
+    # A1062: the tab shows each board's runs as the readers get them, decoded from the ring's keys.
+    'CrucibleFamiliarRuns': 'CrucibleBoard.FamiliarRunsOf',
 }
 
 # Stores that show nothing of their own.

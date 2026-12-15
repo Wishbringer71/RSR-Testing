@@ -390,13 +390,13 @@ internal static partial class DataCenter
 		{
 			case ActionCate.Spell:
 			case ActionCate.Weaponskill:
-				LastAction = LastGCD = id;
-				break;
+			LastAction = LastGCD = id;
+			break;
 			case ActionCate.Ability:
-				LastAction = LastAbility = id;
-				break;
+			LastAction = LastAbility = id;
+			break;
 			default:
-				return;
+			return;
 		}
 
 		lock (_actionsLock)
@@ -664,15 +664,15 @@ internal static partial class DataCenter
 			switch (hostile.CastActionId)
 			{
 				case 46115:
-					_hasCastScythe = true;
-					break;
+				_hasCastScythe = true;
+				break;
 				case 46114:
-					_hasCastAxe = true;
-					break;
+				_hasCastAxe = true;
+				break;
 				case 46117:
-					anyCurrentlyCastingCharyb = true;
-					_wasCastingCharyb = true;
-					break;
+				anyCurrentlyCastingCharyb = true;
+				_wasCastingCharyb = true;
+				break;
 			}
 		}
 
@@ -807,23 +807,12 @@ internal static partial class DataCenter
 	], StringComparer.OrdinalIgnoreCase);
 
 	private static readonly StringComparison PathCmp = StringComparison.OrdinalIgnoreCase;
+
 	internal static bool IsTrackedVfxPath(string path)
 	{
-		return path.StartsWith("vfx/lockon/", PathCmp) || StartsWithAny(path, SharedDamagePaths) || StartsWithAny(path, MultiHitSharedPaths)
-			|| StartsWithAny(path, SpreadDamagePaths) || StartsWithAny(path, TankbusterPaths);
-	}
-
-	private static bool StartsWithAny(string path, FrozenSet<string> prefixes)
-	{
-		foreach (var p in prefixes)
-		{
-			if (path.StartsWith(p, PathCmp))
-			{
-				return true;
-			}
-		}
-
-		return false;
+		return path.StartsWith("vfx/lockon/", PathCmp)
+			|| path.StartsWith("vfx/monster/gimmick2/eff/z3o7_b1_g06c0t", PathCmp)
+			|| path.StartsWith("vfx/monster/gimmick4/eff/z5r1_b4_g09c0c", PathCmp);
 	}
 
 	private static readonly FrameCached<bool> _isHostileCastingAoe = new(() => InCombat && (IsCastingAreaVfx() || IsAnyHostileCastingArea()));

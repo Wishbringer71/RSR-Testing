@@ -24,6 +24,9 @@ internal static class PositionalMove
 		+ "\"" + PositionalModule + "\":[{\"Track\":\"EdgeBuffer\",\"Option\":\"Small\"}]}}";
 
 	private static bool _created, _refused, _active, _leftoverChecked;
+
+	/// <summary>RSR's preset walks the player into a positional's side now.</summary>
+	internal static bool Active => _active;
 	private static uint _windowAction;
 	private static ulong _windowTarget;
 	private static EnemyPositional _windowSide;
@@ -52,7 +55,7 @@ internal static class PositionalMove
 			_leftoverChecked = true;
 			if (!_active && BMRInfo_IPCSubscriber.PresetsGetActive?.Invoke() == PresetName)
 			{
-				_ = BMRInfo_IPCSubscriber.PresetsClearActive?.Invoke();
+				BossModMove.Clear(PresetName, "positional move");
 				DefenseTrace.Line($"positional move: {PresetName} was still active from an earlier session - switched off");
 			}
 		}
@@ -212,10 +215,7 @@ internal static class PositionalMove
 		}
 
 		_active = false;
-		if (BMRInfo_IPCSubscriber.PresetsGetActive?.Invoke() == PresetName)
-		{
-			_ = BMRInfo_IPCSubscriber.PresetsClearActive?.Invoke();
-		}
+		BossModMove.Clear(PresetName, "positional move");
 
 		// Pressed: the next GCD is another one now; its answer judges the move.
 		if (ActionUpdater.NextGCDAction?.ID != _windowAction)

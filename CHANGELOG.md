@@ -23,6 +23,53 @@ are not reconstructed here.
 
 ## Unreleased
 
+## 7.5.8.25+wsh1
+
+No public or protected member of a public type was added, changed or removed. Four changes alter behaviour that a
+derived rotation inherits:
+
+### Behaviour change in RotationSolver: rotation options under the running rotation's key
+
+`RotationConfigBase` reads and writes a rotation's options under the key of the rotation that runs. When the chosen
+rotation of a job could not be loaded and another one ran in its place, that one read and wrote the chosen one's stored
+values for every setting of the same name. A rotation now sees only its own stored values, or its defaults.
+
+### Behaviour change in RotationSolver: an emergency press ahead of the queue waits for a charge
+
+`BaseAction` presses an emergency ability ahead of the queue only once a charge is there. Before, an ability whose charge
+returned within the remaining GCD was pressed and refused by the server ("Not yet ready").
+
+### Behaviour change in RotationSolver: `AstrologianRotation` sets off Earthly Star before an idle enemy walks in
+
+`CustomRotation` gained a step ahead of the emergency abilities, `KeepPlacedAreaOffIdleEnemies` (`private protected
+virtual`, so not overridable outside this assembly). `AstrologianRotation` fills it: where the pull guard spares enemies
+not fighting yet, it uses Stellar Detonation while such an enemy is outside the star and would reach its edge within a
+GCD. A rotation derived from `AstrologianRotation` gets this step; every other rotation is unchanged.
+
+### Behaviour change in RotationSolver: Provoke only for the own party
+
+The provoke target the engine chooses (`ProvokeTarget`, read by the tank rotations' Provoke) no longer names an enemy
+because it attacks a player outside the party or a figure such a player owns; trust companions and escorts still count.
+
+## 7.5.8.19+wsh1
+
+### Addition to RotationSolver: a tank's ranged pick-up while Provoke recovers
+
+New protected member of `CustomRotation`: `TankRangedPickUp(IBaseAction ranged, out IAction? act)` uses `ranged` on the
+first provoke candidate in its reach that attacks a member who is no tank, while Provoke does not come back within this
+GCD; an enemy to be taken from a co-tank stays Provoke's. `DarkKnightRotation`, `GunbreakerRotation`, `PaladinRotation`
+and `WarriorRotation` now override `ProvokeGCD` with it (Unmend, Lightning Shot, Shield Lob, Tomahawk). A rotation
+derived from one of them that does not override `ProvokeGCD` gets this GCD; one that overrides it keeps its own. No
+signature changed or went away.
+
+## 7.5.8.16+wsh1
+
+### Addition to RotationSolver: the sell advice of a Crucible shop
+
+New public members of `BeastmasterRotation`: `CrucibleShopSells`, what the open shop advises selling, empty while no
+shop is open; each entry a `CrucibleSellAdvice` with the piece's name, the tokens it brings, why, and its row and
+whether it is gear. No signature changed or went away.
+
 ## 7.5.8.12+wsh2
 
 The code of 7.5.8.12+wsh1, which was published without its package.

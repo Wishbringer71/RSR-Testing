@@ -70,6 +70,7 @@ internal class StateControlWindow : M3Window, IWindowAppearance
 	private float _minimumWidth;
 	private float? _backgroundBlur;
 	private bool _resetSizeAndPos;
+	private bool _foldDisabledFade;
 
 	public float? BackgroundBlur
 	{
@@ -134,6 +135,7 @@ internal class StateControlWindow : M3Window, IWindowAppearance
 	public override void OnClose()
 	{
 		_fold.Reset();
+		UpdateFoldFade(false);
 		base.OnClose();
 	}
 
@@ -183,9 +185,24 @@ internal class StateControlWindow : M3Window, IWindowAppearance
 		}
 	}
 
+	private void UpdateFoldFade(bool active)
+	{
+		if (active && !DisableFadeInFadeOut)
+		{
+			DisableFadeInFadeOut = true;
+			_foldDisabledFade = true;
+		}
+		else if (!active && _foldDisabledFade)
+		{
+			DisableFadeInFadeOut = false;
+			_foldDisabledFade = false;
+		}
+	}
+
 	protected override void PostDrawThemed()
 	{
 		_fold.PopStyle();
+		UpdateFoldFade(_fold.IsActive);
 	}
 
 	public override void Draw()
@@ -245,7 +262,7 @@ internal class StateControlWindow : M3Window, IWindowAppearance
 			_resetSizeAndPos = true;
 		}
 
-		if (_resetSizeAndPos)
+		if (_resetSizeAndPos && !_fold.IsActive)
 		{
 			_resetSizeAndPos = false;
 			var resetSize = DefaultSize * ImGuiHelpers.GlobalScale;
@@ -359,10 +376,10 @@ internal class StateControlWindow : M3Window, IWindowAppearance
 		var textY = origin.Y + ((height - textHeight) * 0.5f);
 		using (ImRaii.PushFont(M3.TitleMedium))
 		{
-			drawList.AddText(new Vector2(textX, textY), M3.U32(s.OnSurface), M3Navigation.Truncate(Title, textWidth));
+			drawList.AddText(new Vector2(textX, textY), M3.TextU32(s.OnSurface), M3Navigation.Truncate(Title, textWidth));
 		}
 
-		drawList.AddText(new Vector2(textX, textY + titleSize.Y + lineGap), M3.U32(Segments[current].Accent(s)),
+		drawList.AddText(new Vector2(textX, textY + titleSize.Y + lineGap), M3.TextU32(Segments[current].Accent(s)),
 			M3Navigation.Truncate(status, textWidth));
 
 		_fold.BarTop = (height - pillSize.Y) * 0.5f;
@@ -515,7 +532,7 @@ internal class StateControlWindow : M3Window, IWindowAppearance
 				}
 
 				var textLeft = contentLeft + (showIcon ? iconSize + gap : 0f);
-				draw.AddText(new Vector2(textLeft, centre.Y - (labelSize.Y * 0.5f)), M3.U32(content), label);
+				draw.AddText(new Vector2(textLeft, centre.Y - (labelSize.Y * 0.5f)), M3.TextU32(content), label);
 			}
 		}
 
@@ -610,7 +627,7 @@ internal class StateControlWindow : M3Window, IWindowAppearance
 
 			var label = AoeOptions[i].Label;
 			var labelSize = ImGui.CalcTextSize(label);
-			draw.AddText((segMin + segMax - labelSize) * 0.5f, M3.U32(content), label);
+			draw.AddText((segMin + segMax - labelSize) * 0.5f, M3.TextU32(content), label);
 		}
 
 		draw.PopClipRect();
