@@ -432,8 +432,19 @@ internal static partial class RotationUpdater
 			return;
 		}
 
+		RotationBuild? build = null;
 		if (!CustomRotationsLookup.TryGetValue(nowJob, out _))
 		{
+			// A1071 (concept 24, "Der erste Aufbau der Rotationen eines Jobs"): the job's rotations compiled first, off
+			// the game's thread; until then no rotation acts.
+			if (!CompiledAhead(nowJob, out var ahead))
+			{
+				DataCenter.CurrentRotation = null;
+				CurrentRotationActions = [];
+				return;
+			}
+
+			build = new RotationBuild(nowJob, ahead);
 			InitReferenceDict(nowJob);
 		}
 
@@ -459,9 +470,11 @@ internal static partial class RotationUpdater
 				ChangeRotation(rotation);
 			}
 
+			build?.Report(validCustomRotationsList.Count);
 			return;
 		}
 
+		build?.Report(0);
 		if (DataCenter.CurrentRotation != null)
 		{
 			PluginLog.Verbose($"No valid {curCombatType} rotations found for {nowJob}");

@@ -125,6 +125,47 @@ ohne Vorübersetzen, waren es 27,2 ms. Kein Frame des ersten Kampfes überschrei
 Bildern. Die 13 bis 15 s statt der 0,5 s im Container sind seine Maschine unter dem laufenden Spiel; der Kampf
 begann jeweils Minuten danach.
 
+### Der erste Aufbau der Rotationen eines Jobs
+
+*Befund* (15.12.2026, A1071): Nach jedem Login stand das Bild einmal fast
+eine halbe Sekunde – Dalamud meldet `MajorUpdater::OnUpdate` mit 446,98 und 447,72 ms, je eine Meldung je Start, um
+18:28:00 in Build 1e910399c und um 19:57:35 in 7.5.8.25, beide Male im Frame, in dem die Rotation des Jobs zum ersten
+Mal entstand. Das Vorübersetzen des Kerns war Minuten vorher fertig. Lud das Plugin mitten im Kampf (18:52:19, Thok ast
+Thok), kostete der Schritt „rotation load“ 821 ms und der Frame 1,1 s; die Übersetzung im Spielthread betrug über
+diesen Kampf 1,5 s für 1.628 Methoden. Über alle 32 Kämpfe mit Kostenzeile des Uploads blieb „rotation load“ sonst unter
+12 ms. *Ursache:* Der Spielthread baut beim ersten Wechsel auf einen Job jede Rotation dieses Jobs (`InitReferenceDict`),
+und `ChangeRotation` liest ihre Optionen und Aktionen. Dabei läuft fast jede Methode der Basisklassen zum ersten Mal:
+Eigenschaften der Aktionen, ihre `Modify`-Teile, die Optionen. Das Vorübersetzen schließt Rotationen samt
+Basisklassen aus dem Kern aus und übersetzt die gewählte Rotation erst nach dem Aufbau. Gemessen an der gebauten
+Bibliothek (Testprogramm, Container, 15.12.2026): Die Konstruktoren der Weißmagier-Gruppe samt Basisklassen kosten
+24 ms, die Basisklassen haben 1.017 Methoden. Auf seinem Rechner übersetzte das Vorübersetzen derselben Klassen nach dem
+Aufbau 1.151 Methoden in 329 ms. Das passt zu den 447 ms; was davon Übersetzung ist und was das erste Lesen der Blätter,
+ist unbelegt.
+*Im Kampf:* Ein stehendes Bild hält auch das Spiel des Spielers an. Er kann nicht ausweichen, während der Kampf auf dem
+Server weiterläuft. Außerhalb des Kampfes sieht er nur einen Ruckler beim Betreten des Gebiets.
+*Optionen:* (0) Nichts tun. (a) Nach dem Kern alle Rotationen aller Jobs vorübersetzen: gemessen 12.013 Methoden in 10 bis 11 s im
+Container, auf seinem Rechner nach dem Verhältnis beim Kern rund siebenmal so lang [Schätzung: über eine Minute
+Rechenzeit eines Kerns je Start], dazu der Speicher für Rotationen, die er in dieser Sitzung nie spielt. (b) Die Gruppe des Jobs
+vorübersetzen, sobald der Spielthread sie bauen will, und den Bau bis dahin aufschieben. Ohne Kampf wird nicht
+begrenzt. Im Kampf wartet der Bau höchstens einen GCD und läuft dann wie bisher. (c) Die Rotationen im Hintergrund
+bauen: Ihre Konstruktoren lesen Blätter und den Zustand des Spiels, deshalb verworfen.
+*Gewählt:* (b). Im Kampf ändert sich gegenüber (0): Die Rotation setzt ihre erste Aktion nach der Übersetzung der Gruppe
+im Hintergrund statt nach einem stehenden Bild gleicher Größenordnung, und das Spiel läuft weiter. Die Grenze von einem
+GCD ist die Einheit, in der die Rotation handelt. Wartet sie länger, verliert sie mehr GCDs, als das stehende Bild
+kostet (gemessen 0,45 bis 1,1 s, ein GCD 2,35 bis 2,5 s). *Preis:* Nach dem Login und nach jedem ersten Wechsel auf
+einen Job handelt die Rotation erst nach der Übersetzung der Gruppe (bei ihm 0,3 bis 0,5 s für eine Rotation samt
+Basisklassen). Übersetzt werden dabei auch die nicht gewählten Rotationen der Gruppe; ihre Konstruktoren und Aktionen
+laufen beim Bau ohnehin. Das Fenster „Rotation wechseln“ baut die Gruppe beim Öffnen weiter sofort
+(`GetRotations`); es öffnet nur auf seinen Klick.
+*Messmittel:* Die Zeile „rotations of … built on the game thread“ nennt je Bau die Dauer im Spielthread und die
+Übersetzung darin, und ob die Gruppe vorübersetzt war.
+*Falsifikation.* Kein Defekt? Ein Bild, das 0,45 s steht, meldet Dalamud als Ruckler, und im Kampf stand es 1,1 s.
+Option falsch? Ist der Bau überwiegend das erste Lesen der Blätter, bleibt die Dauer hoch, und die Übersetzung in der
+Zeile ist klein; dann ist der nächste Schritt, die Blätter vorzuladen. Ausgeliefert, und nichts ändert sich? Möglich,
+wenn der Bau Methoden außerhalb der Gruppe zum ersten Mal ruft, etwa der Oberfläche oder fremder Bibliotheken. Die
+Übersetzung in der Zeile zeigt das.
+*Vorhersage:* `predictions/2026-12-15.json`, „rotation-build-compiled-ahead“.
+
 ### Ein Ergebnis gilt, bis sich seine Grundlage ändert
 
 *Der Grundsatz* hinter „auf ein Bild reduziert": Eine Antwort wird so lange behalten, wie sich das nicht ändert, wovon

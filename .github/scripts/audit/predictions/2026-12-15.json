@@ -12,5 +12,12 @@
     "kind": "each",
     "situation": "rotation option .+ the stored value",
     "match": "rotation option \\w+ of [\\w.]+: the stored value '.*' names no choice of \\w+; '\\w+' applies$"
+  },
+  {
+    "id": "rotation-build-compiled-ahead",
+    "archive": "A1071",
+    "kind": "each",
+    "situation": "rotations of \\w+ built on the game thread: .*, compiled ahead",
+    "match": "in \\d{1,2}[,.]\\d ms, JIT \\d{1,2}[,.]\\d ms for \\d+ method\\(s\\), compiled ahead"
   }
 ]
