@@ -17,7 +17,7 @@
   "id": "rotation-options-own-values",
   "archive": "A1057",
   "kind": "absent",
-  "situation": "^rotation .+ from .+ for ",
+  "situation": "rotation .+ from .+ for ",
   "match": "exception: FormatException in RotationSolver\\.Configuration\\.RotationConfig\\.RotationConfigBase\\.ChangeType.*Invalid enum value"
  },
  {
