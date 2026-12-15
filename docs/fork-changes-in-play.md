@@ -166,7 +166,7 @@ the low 16 bits only, and a raidwide that hit a tank harder than that could be r
   `UsePreAspectedBenefic` (Astrologian), each with two enemy-count thresholds. Both actions are
   instant, so nothing is lost while moving. **Confirmed in play.**
 - **Scholar: Recitation is not wasted.** For a tank it asks for the same danger as the Excogitation
-  that follows it (`Excogitation as a heal only on a target in danger`). If its reason goes away before
+  that follows it (`Excogitation as a heal only as the last resort`). If its reason goes away before
   its heal comes, it goes in its last moment into an Excogitation on the tank, or with Excogitation on
   cooldown into an Adloquium barrier on him.
 - **A single-target heal is broken off only once its target has been healed** —
@@ -352,7 +352,7 @@ the low 16 bits only, and a raidwide that hit a tank harder than that could be r
   job order and never moved it, so after a tank swap it healed the tank who no longer took damage.
   Kardion now goes to the tank the most dangerous enemies target - by their measured damage per
   second, before that by their maximum HP - and moves once another tank has held that aggro for a
-  GCD. The job order of `Kardia tank priority` decides only at a tie or when no enemy targets a tank.
+  GCD. The job order of `Kardia Tank Priority` decides only at a tie or when no enemy targets a tank.
 - **A blue mage counts in the role of his Aetheric Mimicry.** Every question RSR asks about a party
   member's role (`IsJobCategory`) now answers a blue mage under "Aetheric Mimicry: Healer" as a healer
   and one under "Aetheric Mimicry: Tank" as a tank. With such a healer in the party, a tank or damage
@@ -444,7 +444,7 @@ the low 16 bits only, and a raidwide that hit a tank harder than that could be r
   the Lilies go as before.
 - **No raise delay by default.** `Raise delay range` starts at no delay; when the fallen member gets up is
   his choice when he accepts. A configuration saved earlier keeps its value.
-- **`Raise All.` counts the alliance's living raisers** the way `Raise All In Duty.` does: the
+- **`Raise everyone.` counts the alliance's living raisers** the way `Raise everyone in the duty.` does: the
   healer-only hard-cast modes and the Phoenix Down wait while one of them lives. Strangers outside a
   duty never count.
 - **The healer-only hard-cast modes** hold the Swiftcast reservation their text promises:
@@ -1225,9 +1225,9 @@ off.
   instead of Hyosho Ranryu under Kassatsu, counted on the enemies Goka reaches; Doton only while the
   enemies live through its duration, otherwise Katon.
 - **Black Mage: Foul from two enemies**, weighed against Xenoglossy with the tooltip potencies.
-- **Black Mage: Ley Lines by default** — `Use Leylines in combat when standing still`, **on by default**. It
-  goes down once you stand still in combat with an enemy in range, keeps the second charge unless `Use both
-  stacks of Leylines automatically` is on, and waits while an enemy casts an area attack you may have to
+- **Black Mage: Ley Lines by default** — `Use Ley Lines automatically`, **on by default**. It
+  goes down once you stand still in combat, keeps the second charge for raid buffs and burst unless `Use all Ley
+  Lines charges on cooldown` is on, and waits while an enemy casts an area attack you may have to
   leave the circle for. If you place it yourself, turn the setting off.
 - **Scholar: Bio by the measured time to kill.** The ballpark estimate of `Enable ballpark DoT time-to-kill
   estimator` holds Bio back only until a time to kill is measured for the enemy.
@@ -1479,8 +1479,8 @@ off.
   Black Mage now uses Xenoglossy (or Foul where it hits harder) and, in Astral Fire, a Firestarter
   Fire III before Scathe. Polyglot was otherwise held until it overflowed while Scathe took the GCD for
   800 MP; the Powerdox rotation used nothing.
-- **Retrace on by default.** `Use Retrace when out of Leylines in combat and standing still` is now on
-  in both Black Mage rotations: once you stand outside your Ley Lines in combat, Retrace brings the
+- **Retrace on by default.** `Use Retrace when outside Ley Lines` is now on
+  in the Black Mage rotation: once you stand outside your Ley Lines in combat, Retrace brings the
   circle back under you while it still lasts beyond the next GCD, never right after placing it.
 - **No ranged attack while closing in.** A Samurai, Dragoon, Ninja, Reaper or Viper running at its
   target no longer throws its ranged attack when the first melee hit is only a moment away: it waits
@@ -2122,7 +2122,7 @@ off.
 - **A placed Earthly Star goes off before a wandering enemy walks in.** The star stands up to 20 s and bursts by itself
   on every enemy in reach. Where the pull guard spares enemies not fighting yet, the Astrologian sets it off while such
   an enemy is still outside and would reach its edge within a GCD; a star placed by hand counts too.
-- **Areas spare the enemies your engage setting does not attack.** With "Previously engaged targets (Non-Tanks)", or
+- **Areas spare the enemies your engage setting does not attack.** With "Previously engaged targets (non-tanks)", or
   the default in a party, no area reaches an enemy that is not fighting yet and that RSR would not attack itself; a
   priority target, or an object RSR attacks anyway, stays in reach. With "All targets that are in range for any
   abilities (Tanks/Autoduty)" only "Don't pull new enemies with AoE" decides.
@@ -2181,7 +2181,7 @@ off.
   target with 1,200, and each combo is weighed with the damage your own combos dealt. Trick waits with the axes
   outside a chain, so it pairs with the finisher. In your runs no finisher came at all. Setting: "Hold the axes for a
   finisher on a pack while it is worth more", on by default. The trace writes "bst finisher: axes held ...".
-- **Reaper waits for Radiant Finale again.** "Perfectio on raid buffs" no longer missed the bard's Radiant Finale on
+- **Reaper waits for Radiant Finale again.** "> Release Perfectio under other raid buffs" no longer missed the bard's Radiant Finale on
   the party.
 - **Spoils after a fight (Crucible).** A window "RSR - Crucible spoils" now shows which spoils to take and why. It
   says "Take all" when everything fits and nothing costs more than it brings. It names a piece to leave when your
