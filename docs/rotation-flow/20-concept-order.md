@@ -147,7 +147,7 @@ erzeugten Matrixdateien wurde ganz gelesen und gegen Code und Archiv gehalten. D
 | Klasse | Beispiel | Ursache |
 |---|---|---|
 | K1 Bezeichner umbenannt | `FewestStrong` statt `ScoreTeam`, `EffectEndTime` statt `_effectEndTick` | U1 |
-| K2 Pfad, Datei oder Namensraum verlegt | `RotationSolver/Basic`, `BLM_RP.cs`, `ExtraRotations` | U1, U3 |
+| K2 Pfad, Datei oder Namensraum verlegt | der Ordner Basic unter RotationSolver, die Datei BLM_RP.cs, der Ordner ExtraRotations | U1, U3 |
 | K3 zitierter Text der Oberfläche oder der Spur geändert | „Use BMR intergration …“, „not now – the target faces you“ | U1, U3 |
 | K4 Voreinstellung ohne gelesenen Namen behauptet | „Sicherheitscheck über BossModReborn (ab Werk aus)“ | U1 |
 | K5 aus dem Code gezählte Zahl gealtert | Optionen je Job (02.10.), Aufrufstellen, Bibliotheksversionen | U1, U4 |

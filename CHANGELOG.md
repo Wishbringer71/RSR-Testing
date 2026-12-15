@@ -1,22 +1,14 @@
 # Changelog
 
-Changes in this fork that a consumer has to act on, kept because the version number cannot carry
+Changes in this fork that an author of a derived rotation has to act on, kept because the version number cannot carry
 them.
 
-`Directory.Build.props` ties `<Version>` to the upstream release the fork is based on. The package
-carries the fork marker as the **pre-release label** `-wsh1`, which is part of the version identity
-and survives normalization — unlike the build metadata `+wsh1`, which NuGet strips (`1.0.7+r3456` is
-treated as `1.0.7`,
-[Package versioning](https://learn.microsoft.com/nuget/concepts/package-versioning#normalized-version-numbers)).
-The assembly and informational versions keep `+wsh1`, since that is what the settings window shows.
-
-The number therefore identifies the fork, but it still cannot express *what changed*: the numeric
-part follows the upstream release the fork tracks, not this fork's own compatibility, so a breaking
-change to the package surface has nowhere to show up under Semantic Versioning's rules. That is what
-this file is for.
-
-Consuming the package means opting into pre-release versions — reference the exact version, or allow
-pre-release in the client. That is the price of sharing `PackageId` with upstream.
+No package is built: since upstream 7.5.7.11 a rotation is built inside this solution, against the public types of
+the plugin (since upstream 7.5.8.5 under `RotationSolver.Engine`, `RotationSolver.Configuration` and
+`RotationSolver.Rotations`, before that `RotationSolver.Basic`). `Directory.Build.props` ties `<Version>` to the
+upstream release the fork is based on; the fork marker `+wsh<n>` stands in the informational version, which the
+settings window shows. The numeric part follows upstream, not this fork's own compatibility, so a breaking change to
+the public surface has nowhere to show up under Semantic Versioning's rules. That is what this file is for.
 
 Entries below the unreleased section start with the first release that carries one; earlier releases
 are not reconstructed here.

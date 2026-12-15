@@ -16,19 +16,19 @@ no plugin repository manifest of its own, so the install instructions below add 
 `InternalName: RotationSolver` and the upstream `RepoUrl` included — so a fork build presents
 itself to Dalamud under the same plugin identity as upstream.
 
-**`RotationSolver.Basic`** is no project of its own any more: since upstream 7.5.7.11 its sources live
-under `RotationSolver/Basic` in the plugin, with their namespaces unchanged, and the releases carry
-neither a `.nupkg` nor a `RotationSolver.Basic.dll`. The plugin loads rotations from its own assembly
-only, so a rotation is built as part of this solution. Changes to the public surface of the
-`RotationSolver.Basic` namespaces are listed in [CHANGELOG.md](CHANGELOG.md), because the version
-number cannot express them — its numeric part follows the upstream release, not this fork's own
+**`RotationSolver.Basic`** is no project of its own any more: since upstream 7.5.7.11 its sources live in the
+plugin, and since upstream 7.5.8.5 under the namespaces `RotationSolver.Engine`, `RotationSolver.Configuration` and
+`RotationSolver.Rotations`. No package is built, and the releases carry no `RotationSolver.Basic.dll`. The plugin
+loads rotations from its own assembly only, so a rotation is built as part of this solution. Changes to the public
+surface of these namespaces, and to behaviour a derived rotation inherits, are listed in [CHANGELOG.md](CHANGELOG.md),
+because the version number cannot express them — its numeric part follows the upstream release, not this fork's own
 compatibility.
 
 **Where the fork documents itself**
 
 | | |
 |---|---|
-| [`CHANGELOG.md`](CHANGELOG.md) | changes an author building on the `RotationSolver.Basic` namespaces has to act on |
+| [`CHANGELOG.md`](CHANGELOG.md) | changes an author of a derived rotation has to act on |
 | [`docs/rotation-flow/`](docs/rotation-flow) | design documents for the areas this fork changes |
 | [`AUDIT_LOG.md`](AUDIT_LOG.md) | archive of completed reviews, including the claims that were withdrawn |
 | [`TODO.md`](TODO.md) | open work only, separated into defects, technical debt and planned work |
