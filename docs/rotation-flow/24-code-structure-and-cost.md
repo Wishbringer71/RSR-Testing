@@ -544,6 +544,27 @@ bevor RSR neu erscheint; dasselbe gilt heute schon für jeden der übrigen Clien
 
 ## Wie es gemessen bleibt
 
+### Ein Source Generator, der nicht läuft
+
+Die Aufzählungen `ActionID`, `StatusID`, `NPCName`, die Aktionen jeder Basisklasse samt ihrer `Modify…`-Methoden und
+die Einstellungen in `Configs` erzeugt `RotationSolver.SourceGenerators` beim Übersetzen. Lädt der Compiler den
+Generator nicht, fehlen sie alle. Der Build meldet dann tausende Folgefehler (CS0759, CS0103, CS0246, CS0115, CS0535),
+und die Ursache steht nur als Warnung dazwischen: CS8032 (keine Instanz), CS9057 (Generator verlangt einen neueren
+Compiler), CS8784 und CS8785 (Generator scheitert). Ein Fehler im Generator selbst steht dagegen als
+`#error Source generation failed` im Code (`StaticCodeGenerator.Execute`).
+*Fall* (15.12.2026, A1071): Sein Build in Visual Studio 2026 endete mit 877 × CS0759, 539 × CS0115, 429 × CS0103 und
+161 × CS0246, ohne `#error`. Der Generator lief also gar nicht. Sein letzter erfolgreicher Build war 1e910399c
+(14.12.2026); seither ist am Generator und an seiner Einbindung nichts geändert (`git diff 1e910399c` über
+`RotationSolver.SourceGenerators/`, `RotationSolver.csproj` bis auf RebornMaterial, `Directory.Build.props` bis auf
+die Version). Derselbe Baum baut hier mit .NET SDK 10.0.405 in Debug und Release über die Projektmappe ohne Fehler.
+Ein Compiler älter als Roslyn 5 scheidet aus: Dalamud.NET.Sdk 15 setzt C# 14, und ein älterer hätte CS1617 gemeldet.
+Die Ursache liegt in seiner Build-Umgebung und ist unbelegt. Es fehlt die Warnung aus seiner Ausgabe, die ihm
+vorausging.
+*Anforderung:* Lädt oder läuft ein Generator nicht, steht die Ursache als Fehler da, nicht als Warnung zwischen
+tausenden Folgefehlern. *Gebaut:* `RotationSolver.csproj` behandelt CS8032, CS8784, CS8785 und CS9057 als Fehler.
+Das trifft auch die fremden Analyzer (BannedApiAnalyzers): Lädt einer nicht, prüft er still nichts. *Preis:* Ein
+Analyzer, der nur für eine neuere Compilerfassung gebaut ist, hält den Build an, statt still zu fehlen.
+
 ### Referenzen fertig gebauter Bibliotheken gegen Dalamud
 
 ECommons und RebornMaterial kommen fertig gebaut, gegen die Dalamud-Fassung ihres Builds. Fehlt einer ihrer Member im

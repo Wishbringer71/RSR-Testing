@@ -5,6 +5,10 @@
 		<SupportedOSPlatformVersion>10.0.17763.0</SupportedOSPlatformVersion>
 		<EnableWindowsTargeting>true</EnableWindowsTargeting>
 		<OutputPath>$(MSBuildThisFileDirectory)..\bin\$(Configuration)\</OutputPath>
+		<!-- A source generator or analyzer that does not load or run is reported as a warning only, buried under the
+		     thousands of errors its missing output causes (ActionID, StatusID, Configs, the Modify partials). As errors
+		     they name the cause (concept 24, "Ein Source Generator, der nicht läuft", A1071). -->
+		<WarningsAsErrors>$(WarningsAsErrors);CS8032;CS8784;CS8785;CS9057</WarningsAsErrors>
 	</PropertyGroup>
 
 	<ItemGroup>

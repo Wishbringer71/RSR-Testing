@@ -19,8 +19,6 @@ auswahl und das timing der beschwörung" – je Kampf aller fünf Bretter (Gegne
 BossMod-Module) die Rotation des Beastmasters, die Wahl der Begleiter und den Zeitpunkt ihres Aufrufs im Loop prüfen
 (Beispiel seiner Beobachtung: der Raptor gegen Feuer, bevor feueranfällige Gegner da waren; A581).
 
-Was auf Daten oder auf ihn wartet, steht unten.
-
 Danach die technische Schuld, soweit ihre Auflösungsbedingung erfüllt ist. Warten auf Daten: unten.
 
 Ablauf danach (sein Auftrag, 05.11.2026): „nach abarbeitung der aktuellen todo, alle restlichen todos abarbeiten, dann
@@ -93,8 +91,10 @@ Ordinalvertrag. `AutodutyUpdateState` dupliziert `UpdateState` und löst sich mi
 `BlackestNightMinHostiles` und `BlackestNightHealthRatio` erscheinen ohne `Parent`; `ParentValue` kennt nur einen Wert.
 *Auflösung:* beim Tooltip belassen, solange kein zweiter Fall auftritt. *Konzept:* 10.
 
-### VPR: leerer Zweig einer Struktur, die anderswo entscheidet · U
-`VPR_Reborn.GeneralGCD`, Swiftskin's Bite und Sting. *Auflösung:* Adressat Upstream; bewusst nicht gelöscht (A11). *Konzept:* 19.
+### VPR: doppelter Vorspann in der Wahl von Swiftskin's Bite · U
+`VPR_Reborn`: Vor `!IsSwift` prüft `!IsHunter && !IsSwift` dieselbe Aktion; ohne Wirkung im Kampf. An der Stelle von
+Swiftskin's Sting fehlt der Vorspann. *Auflösung:* Adressat Upstream; bewusst nicht gelöscht, weil offen ist, welche
+der beiden Stellen die beabsichtigte ist (A11). *Konzept:* 19.
 
 ### Die Modelle von Maschinist, Samurai und Monk bilden ihre Rotation von Hand nach · R
 *Kosten:* Ändert sich der Ruf der Königin oder die GCD-Folge in `MCH_Reborn`, die GCD-Folge oder der Meikyo-Zweig in
@@ -102,8 +102,7 @@ Ordinalvertrag. `AutodutyUpdateState` dupliziert `UpdateState` und löst sich mi
 `samurai_balance_model.py` und `monk_balance_model.py` weiter die alte Regel, und Konzept 14 nennt ihre Ergebnisse. *Auflösung:* jede solche Änderung trägt im selben Commit die Anpassung des Modells. *Konzept:* 14.
 
 ### Fork-Member in Dateien von Upstream · U
-276 Member (`fork_placement.json`; 563 bei A742, 390 nach A746, 314 nach A749, 311 vor A825, 276 nach A825), vor allem statische Felder mit Startwert
-und Einstellungen, die stehen bleiben müssen, dazu Structs, Interfaces und kleinere Dateien. *Kosten:* Ein Sync, der neben ihnen ändert, kann einen
+Die Member in `fork_placement.json`, vor allem statische Felder mit Startwert und Einstellungen, die stehen bleiben müssen, dazu Structs, Interfaces und kleinere Dateien. *Kosten:* Ein Sync, der neben ihnen ändert, kann einen
 Konflikt bringen. *Auflösung:* Ein Member zieht beim nächsten Eingriff in ihn in die Teildatei seiner Klasse
 (`code.md`, „Struktur und Kosten"); neue lässt `check_fork_placement.py` nicht zu. *Konzept:* 24.
 
@@ -112,10 +111,8 @@ Konflikt bringen. *Auflösung:* Ein Member zieht beim nächsten Eingriff in ihn 
 ohne Schaden, die keine Rotation fragt; die Ausnahmen gelten nur Aktionen aller Klassen, GCDs, Abwehr und Bewegung
 (A855, A864). *Kosten:* eine Angabe ohne Wirkung im Kampf in jeder Zeile des Beastmasters. *Auflösung:* ein
 Merkmal aus den Blättern, das Hilfsaktionen von Fähigkeiten mit Wirkung trennt, ohne echte Abklingzeiten wie Buffs
-auszuschließen. Die Vorhersage `burstwatch-no-all-class-actions` (A1024) prüft nur Aktionen aller Klassen und lässt
-„Analysieren" deshalb aus.
-Gesucht am 20.11.2026 (A937): Im Aktionsblatt gleicht Gauge in Kategorie, Ziel, Reichweite, Abklingzeit und Kosten
-Capture; kein Feld trennt sie.
+auszuschließen; im Aktionsblatt trennt kein Feld Gauge von Capture (A937). Die Vorhersage
+`burstwatch-no-all-class-actions` (A1024) prüft nur Aktionen aller Klassen und lässt „Analysieren" deshalb aus.
 *Konzept:* 03, „Bereit, aber nicht genutzt".
 
 ### Plugin-Identität ist die des Upstreams · N
@@ -126,7 +123,13 @@ nebeneinander braucht: neuer interner Name mit Übernahme des Ordners, angezeigt
 
 ## Warten auf Daten oder Fremde
 
-- **Lumina: `ExtractText` veraltet** (A971). *Im Kampf:* nichts; der Build bricht an 127 Stellen, sobald Dalamud die
+- **Visual Studio 2026: der Source Generator läuft nicht** (A1071). *Im Kampf:* nichts, solange er nicht bauen kann.
+  Ohne Build gibt es kein Plugin von seinem Stand. *Ort:* `RotationSolver.SourceGenerators`, Einbindung in
+  `RotationSolver.csproj`. *Nächster Schritt:* Die ersten Warnungen seiner Build-Ausgabe (CS8032, CS8784, CS8785,
+  CS9057, im Build als Fehler gesetzt) oder seine VS-Version nennen die Ursache. Hier baut derselbe Stand ohne Fehler.
+  *Konzept:* 24, „Ein Source Generator, der nicht läuft“.
+
+- **Lumina: `ExtractText` veraltet** (A971). *Im Kampf:* nichts; der Build bricht an jeder Stelle, die `ExtractText` ruft, sobald Dalamud die
   Lumina-Fassung ab 88c106d (24.11.2026) liefert, und ohne Build kein Plugin. *Auflösung:* mit dieser Dalamud-Fassung
   auf `ToString()` umstellen, im selben Build gegen eine Stichprobe von Texten mit Makros geprüft. *Konzept:* 24.
 
@@ -153,12 +156,8 @@ nebeneinander braucht: neuer interner Name mit Übernahme des Ordners, angezeigt
   die von the balance zu werden.“ – gemessen an Potenz über den Kampf; wo eine Sicherheitsregel bewusst Schaden kostet,
   zählt das nicht als schlechter (CLAUDE.md, „Spielweise“). *Wirkung im Kampf:* Wo ein Merkmal, ein Status oder eine
   Aktion eine andere verstärkt oder freischaltet und die Rotation das nicht nutzt, fehlt Schaden in jedem Kampf.
-  *Stand:* drei Durchgänge über alle Rotationen, die er in den Mitschnitten vom 10. bis 19.11.2026 spielte (A931 bis
-  A933): Freischalter, Burst-Procs, Burstfenster und die messbaren Regeln von xivanalysis; gebaut daraus Lilie im Laufen
-  (Weißmagier) und Life Surge (Dragoon); diese beiden Klassen auch in den 13 Churin- und Beiruta-Rotationen geprüft,
-  ohne Befund. Die 13 Churin- und Beiruta-Rotationen sind verträglich (A936).
-  Ihre 157 Einstellungstexte decken sich mit dem Code (A936). Blaumagier statisch: jeder Zauber, den die Matrix als
-  ungenutzt führte, gebaut oder mit Grund ausgeschlossen (A940 bis A945). Beastmaster am Mitschnitt vom 21. bis 23.11.2026 (21 Kämpfe auf Brett 2 und 3, A979): Ketten getragen, Abschlüsse aus Grund gehalten, kein Verlust außer der Hornlücke (Wartepunkt „Beastmaster: nach dem Fall des Begleiters kein Horn mehr“). *Nächster Schritt:* Blaumagier und die
+  *Stand:* A931 bis A945 und A979 (Archiv); die Churin- und Beiruta-Rotationen sind verträglich (A936).
+  *Nächster Schritt:* Blaumagier und die
   Burstfolgen der 13 am nächsten Mitschnitt, in dem sie laufen. *Konzept:* 14 (je Job), 03 „F · Über den Augenblick hinaus“.
 
 - **Blaumagier: Apokalypsis** (A944). *Im Kampf:* Liegt Apokalypsis ohne Sterblichkeit im Set, wirkt RSR ihn nie.
@@ -168,21 +167,15 @@ nebeneinander braucht: neuer interner Name mit Übernahme des Ordners, angezeigt
   Mitschnitt, in dem er gewirkt wird (ACT Zeile 24 je Tick oder FFLogs-Ticks); dann Wert gegen den Füller im Loop.
   *Konzept:* 01, „Angriffs- und Kontrollzauber“.
 
-- **Todeswand ohne BossMod-Modul lernen** (A934, O3 in Konzept 05, „Arenagrenzen ohne BossMod-Modul“). Sein Hinweis
-  und Vorschlag vom 20.11.2026, in Arbeit (A935): „meist enteht in der anfangsphase dort ein vfx, um den rand optisch
-  anzuzeigen oder die texturbeschaffenheit oder meshes sind ort anders (stecheln, zacken oder was, wasdas spielfeld
-  nicht hat. kann man das erkennen? voller loop“; sein Hinweis desselben Tages: „manche arenen sind eckig, andere rund,
-  einige haben sonderformen“. Geprüft in A935: Effekt und Textur sagen nicht, wo die Grenze liegt; als erster Kontakt dient
-  die Spurzeile „arena edge: …“. Auflösung jetzt: diese Zeile in einem Upload, dann die Lernregel nach
-  Winkelsektoren im Loop. Abgrund und
-  Löcher prüft vnavmesh; eine Todeswand ohne Modul kennt RSR nicht – sie ist keine Kollision, und ihr Blatt nennt den
-  inneren Radius nicht. Im Kampf: Ein Sprung von RSR könnte in sie landen. Auflösung: der erste beobachtete Treffer
-  einer namenlosen Ringaktion ohne Wirkzeit auf ihn oder ein Mitglied ohne Modul (ACT-Mitschnitt); dann Lernregel je
-  Gebiet im Loop.
+- **Todeswand ohne BossMod-Modul lernen** (A934, A935; O3 in Konzept 05, „Arenagrenzen ohne BossMod-Modul“). *Im
+  Kampf:* Ein Sprung von RSR kann in eine Todeswand landen, die kein Modul kennt: Sie ist keine Kollision (Abgrund und
+  Löcher prüft vnavmesh), und ihr Blatt nennt den inneren Radius nicht; Effekt und Textur sagen nicht, wo die Grenze
+  liegt (A935, zu seinem Vorschlag vom 20.11.2026, Effekt, Textur und Form der Arena zu lesen). *Auflösung:* die
+  Spurzeile „arena edge: …“ oder der erste beobachtete Treffer einer namenlosen Ringaktion ohne Wirkzeit auf ihn oder
+  ein Mitglied ohne Modul in einem Upload; dann die Lernregel je Gebiet nach Winkelsektoren im Loop.
 
 - **Nebenprojekt: Charakterwerte, Stufen und Materia-Empfehlung** (A874, A875). Konzept 26 steht; seine Angabe
   (17.11.2026): „nebenthema zuende. wird irgendwann von mir neu angesprochen“. Auflösung: sein neuer Auftrag.
-
 
 - **Absturz einer zweiten Installation am 11.11.2026, 21:18** (A736). Das Spiel endete als Dunkelritter in der
   Azim-Steppe 0,5 s nach Kampfbeginn, ohne die Plugins zu entladen; Build b184ee7fc (08.11.2026). Das `DefenseTrace.log`
@@ -208,7 +201,7 @@ nebeneinander braucht: neuer interner Name mit Übernahme des Ordners, angezeigt
   lehnt ab (Gründe in „ready but unused“); gewählt, Tor zu – das Drücken wartet; gewählt, Tor offen, kein Ruf – Spiel oder
   Server („the server rejected …“); dann Loop an der Stelle. *Konzept:* 01, B6 „Wo der Ruf ausbleibt“ und W1.
 
-- **Beastmaster: Bretter 3 bis 5 und die Meisterbretter am ersten Mitschnitt prüfen** (Crucible-Strategien K1 bis K14,
+- **Beastmaster: Brettregeln, die noch kein Lauf brauchte** (Crucible-Strategien K1 bis K14,
   zuletzt A643, A644). Brett 2 lief am 08.11.2026 (A683): Die Tablitauren fielen gemeinsam, die Aetheric Charges zählten
   nach ihrer gemessenen Gefahr. Brett 3 lief am 21., 22. und 23.11.2026 (A973), ohne eine der Regeln unten zu
   brauchen; auf Brett 2 fielen die Taurus-Ebenbilder am 21.11. gemeinsam („kill rule … held/released“). Gebaut, aber an keinem seiner Läufe gesehen, sind diese Regeln (Quellen: Blätter,
