@@ -20,6 +20,17 @@ namespace RotationSolver.Engine.Helpers;
 
 public static partial class ObjectHelper
 {
+	/// <summary>
+	/// Hitbox-to-hitbox distance of two figures on the ground plane, as the game measures action range: tank protection
+	/// (who stands in reach of an attacker) and the Beastmaster's enmity rules in the Crucible (concept 21, K9).
+	/// </summary>
+	internal static float EdgeDistance(IBattleChara a, IBattleChara b)
+	{
+		var dx = a.Position.X - b.Position.X;
+		var dz = a.Position.Z - b.Position.Z;
+		return MathF.Max(0f, MathF.Sqrt((dx * dx) + (dz * dz)) - a.HitboxRadius - b.HitboxRadius);
+	}
+
 	// A845: the object table slot of each wrapper Dalamud handed out - one fixed wrapper per slot and kind
 	// (ObjectTable.CachedEntry) -, read from the table while its figure stood there; the frame the table was last scanned.
 	private static readonly Dictionary<IGameObject, int> _slotOfWrapper = new(ReferenceEqualityComparer.Instance);

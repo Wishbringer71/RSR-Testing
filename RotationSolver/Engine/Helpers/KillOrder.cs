@@ -65,6 +65,12 @@ internal static class KillOrder
 	private static float _path;
 	private static float _pathSeconds;
 
+	/// <summary>
+	/// The player's running speed in yalms per second: BossModReborn's, else the one measured on the last movement of at
+	/// least a GCD; 0 before either.
+	/// </summary>
+	internal static float OwnSpeed => DataCenter.BMRPlayerSpeed > 0f ? DataCenter.BMRPlayerSpeed : _measuredSpeed;
+
 	private static void MeasureOwnSpeed()
 	{
 		var now = DateTime.Now;
@@ -108,7 +114,7 @@ internal static class KillOrder
 	/// </summary>
 	private static float WaySeconds(IBattleChara fallen, IBattleChara survivor)
 	{
-		var speed = DataCenter.BMRPlayerSpeed > 0f ? DataCenter.BMRPlayerSpeed : _measuredSpeed;
+		var speed = OwnSpeed;
 		if (speed <= 0f)
 		{
 			return 0f;
