@@ -213,6 +213,12 @@ internal abstract partial class RotationConfigBase : IRotationConfig
 			return;
 		}
 
+		if (type.IsEnum && !TryParseEnum(value, type, out _))
+		{
+			ReportUnusableStoredValue(value);
+			value = DefaultValue;
+		}
+
 		try
 		{
 			_property.SetValue(currentRotation, ChangeType(value, type));
@@ -238,21 +244,9 @@ internal abstract partial class RotationConfigBase : IRotationConfig
 	{
 		if (type.IsEnum)
 		{
-			if (Enum.IsDefined(type, value))
-			{
-				return Enum.Parse(type, value);
-			}
-
-			foreach (var field in type.GetFields())
-			{
-				var descriptionAttribute = field.GetCustomAttribute<DescriptionAttribute>();
-				if (descriptionAttribute != null && descriptionAttribute.Description == value)
-				{
-					return Enum.Parse(type, field.Name);
-				}
-			}
-
-			throw new FormatException($"Invalid enum value '{value}' for type '{type.Name}'.");
+			return TryParseEnum(value, type, out var member) && member != null
+				? member
+				: throw new FormatException($"Invalid enum value '{value}' for type '{type.Name}'.");
 		}
 		else if (type == typeof(bool))
 		{

@@ -985,9 +985,46 @@ merklich schneller zu beenden; sie kostet Geld, und sie für einen gewöhnlichen
   - *Falsifikation:* (1) Kein Defekt: Seine Zeile zeigt den Wechsel mit fremden Werten. Hält nicht. (2) Option falsch:
     Die Werte eines Spielers, der nie gewählt hat, liegen unter dem leeren Schlüssel; (c) liest ihn für die
     Ersatzrotation weiter. Hält nicht. (3) Ausgeliefert, und nichts ändert sich: wenn die gewählte gar nicht fehlte,
-    sondern er im Fenster wechselte. Dann wäre sie gewählt und nennte sich selbst; die Zeile käme nicht. Vorhersage
-    (`predictions/2026-12-13.json`, „rotation-options-own-values“): Keine Zeile „Invalid enum value“ beim Wechsel
-    einer Rotation mehr, solange keine Aufzählung umbenannt wird.
+    sondern er im Fenster wechselte. Dann wäre sie gewählt und nennte sich selbst; die Zeile käme nicht.
+  - *Widerlegt am 15.12.2026* (A1071): Im Build 1e910399c, der (c) enthält, kam dieselbe Zeile beim ersten Laden des
+    Weißmagiers erneut (Spur 18:27:59, vor der Zeile „rotation … WHM_Reborn“). Der fremde Text liegt also unter dem
+    Schlüssel, den WHM_Reborn heute liest: seiner Wahl oder dem leeren. Wie er dorthin kam, ist unbelegt; seine
+    `RotationSolver.json` lag nicht bei. (c) trennt, was künftig geschrieben wird; was vor A1057 unter einem
+    Schlüssel landete, bleibt dort. Die Vorhersage dazu war falsch gebaut: Sie prüfte erst ab der Zeile „rotation …“,
+    die Ausnahme fällt davor; `evaluate_predictions.py` meldete deshalb OPEN statt FAIL.
+- *Ein gespeicherter Wert, den die Rotation nicht nehmen kann* (A1071). Eine Auswahl (Aufzählung) speichert, was das
+  Fenster beim Wählen schreibt. Das war der angezeigte Text (`[Description]`), nicht der Name des Elements. Steht unter
+  dem Schlüssel der Rotation ein Text, den ihre Aufzählung nicht kennt, gilt die Voreinstellung.
+  - *Wann das geschieht:* (1) Ein fremder Wert aus der Zeit vor A1057, wie oben. (2) Upstream ändert einen angezeigten
+    Text: Die gespeicherte Wahl verfällt still für jeden, der sie getroffen hat. Belegt ist das an BeirutaWHM: Upstream
+    5307993f4 (19.11.2026) schrieb die Texte aller Beiruta-Auswahlen neu, darunter „Use all charges“. (3) Ein
+    übersetzter Text, sobald die Auswahl übersetzt angezeigt wird. Die Lokalisierung (Upstream 02d0ee4b2) erfasst die
+    `[Description]`-Texte bereits als Schlüssel.
+  - *Im Kampf vorher:* Die Rotation wirft beim Laden eine abgefangene Ausnahme und setzt die Voreinstellung; beim
+    Weißmagier hält Thin Air seine letzte Ladung für die Wiederbelebung (`ReserveLastChargeForRaise`). Das Fenster
+    zeigt dagegen den ersten Eintrag der Liste, „Use all thin air charges on expensive spells“. `SelectedComboIndex`
+    fällt auf 0 zurück, wenn der gespeicherte Text keinem Eintrag gleicht. Er sieht also „alle Ladungen“, während RSR
+    eine zurückhält. Wählt er den angezeigten Eintrag, ändert sich nichts, weil der Index gleich bleibt. Jeder
+    Rotationswechsel wirft die Ausnahme erneut.
+  - *Optionen:* (0) Nullvariante. (a) Den unbrauchbaren Wert löschen. Ein Wert, den ein Lesefehler falsch einstuft,
+    wäre dann verloren, und Löschen ist nicht umkehrbar. (b) Den Wert stehen lassen, die Voreinstellung ohne Ausnahme
+    anwenden, im Fenster zeigen, was gilt, und einmal je Sitzung eine Zeile in die Spur schreiben. (c) Wie (b) und
+    künftig den Namen des Elements speichern statt des Texts. Gelesen werden beide Formen, wie bisher (`ChangeType`).
+    *Gewählt:* (c). Nur (c) beseitigt (2) und (3); (b) allein beseitigt die Folgen von (1). Der Name eines Elements ist
+    Vertrag (`code.md`, „Verträge“), sein angezeigter Text nicht.
+  - *Abwägung im Kampf:* Mit (c) zeigt das Fenster, was im Kampf gilt. Eine Wahl übersteht eine neue Beschriftung
+    durch Upstream. Ein Wert, den keine Rotation mehr nehmen kann, steht einmal in der Spur, statt eine Ausnahme je
+    Wechsel zu werfen. *Preis:* Wer zu einem Build von Upstream zurückkehrt, behält die Wahl; dessen `ChangeType` liest
+    Namen zuerst. Die Chatmeldung eines Befehls nennt den Namen statt des Texts. Ein fremder Wert unter dem leeren
+    Schlüssel, dessen Name auch in der Aufzählung der Ersatzrotation steht, ginge still durch. Für Zahlen und Schalter
+    gilt das schon heute, und unter dem eigenen Schlüssel schreibt seit A1057 nur die Rotation selbst.
+  - *Falsifikation:* (1) Kein Defekt: Die Spur vom 15.12.2026 zeigt die Ausnahme; das Fenster zeigt nachweislich
+    Index 0. Hält nicht. (2) Option falsch: Liest ein anderer Leser den gespeicherten Text als Text? Gelesen wird er
+    über `ChangeType` (Rotation), `MatchesValue` (Elternoption), `ResolveIndex` (Befehl) und `SelectedComboIndex`
+    (Fenster), alle mit Name und Text. Hält nicht. (3) Ausgeliefert, und nichts ändert sich: wenn der fremde Wert eine
+    Zahl oder ein Schalter ist. Das ist die Grenze aus A1057, oben. Vorhersage (`predictions/2026-12-15.json`,
+    „rotation-option-no-format-exception“): Ab dem Kopf einer Sitzung keine Zeile „exception: FormatException in
+    …ChangeType“. Kommt ein unbrauchbarer Wert, steht dafür „rotation option … names no choice“.
 - *Die Schwelle nach der Vorhersage, wo kein Heiler lebt* (A641). „Use HP potions below this HP" liest deine LP jetzt – und lebt kein Heiler in der Gruppe
   (`DataCenter.AnyLivingHealer`), zusätzlich deine LP beim nächsten Webfenster, einen GCD voraus, so wie RSR die kritische
   Klasse vorhersagt (`GetForecastPlayerHealthRatio`, aus der Gesundheitshistorie). Liegt eine der beiden unter der

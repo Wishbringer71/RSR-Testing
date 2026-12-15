@@ -1,0 +1,16 @@
+[
+  {
+    "id": "rotation-option-no-format-exception",
+    "archive": "A1071",
+    "kind": "absent",
+    "situation": "^==== .* trace started",
+    "match": "exception: FormatException in RotationSolver\\.Configuration\\.RotationConfig\\.RotationConfigBase\\.ChangeType"
+  },
+  {
+    "id": "rotation-option-unusable-line-form",
+    "archive": "A1071",
+    "kind": "each",
+    "situation": "rotation option .+ the stored value",
+    "match": "rotation option \\w+ of [\\w.]+: the stored value '.*' names no choice of \\w+; '\\w+' applies$"
+  }
+]

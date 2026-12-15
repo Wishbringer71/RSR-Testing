@@ -2,7 +2,7 @@
 
 namespace RotationSolver.Configuration.RotationConfig;
 
-internal class RotationConfigCombo : RotationConfigBase
+internal partial class RotationConfigCombo : RotationConfigBase
 {
 	/// <summary>
 	/// Gets the display values for the combo box.
@@ -89,7 +89,7 @@ internal class RotationConfigCombo : RotationConfigBase
 			return false;
 		}
 
-		Value = DisplayValues[ResolveIndex(DisplayValues, EnumNames, Value, str[Name.Length..].Trim())];
+		Value = EnumNames[ResolveIndex(DisplayValues, EnumNames, ShownValue, str[Name.Length..].Trim())];
 		return true;
 	}
 

@@ -489,7 +489,7 @@ folgenlos.
 
 **Randbedingungen.** Der Opener bleibt außen vor: Im Countdown gibt es weder Tankbuster noch Pull,
 eine engere Stufe würde dort nur Dark Arts für die Eröffnung kosten. Rotationskonfigurationen
-speichern Enums als **Namen**, nicht als Ordinalzahlen (`RotationConfigBase.cs:243`, `Enum.Parse`) — die
+speichern Enums als **Namen**, nicht als Ordinalzahlen (`RotationConfigBase.cs:216`, `TryParseEnum`) — die
 Reihenfolge der Stufen ist frei, ihre Bezeichner sind Vertrag. Ein gespeicherter Name, den das Enum nicht mehr kennt,
 fällt auf die Voreinstellung der Eigenschaft zurück, seit Upstream 7.5.8.22 (6840fe963) nicht mehr auf das erste
 Element; eine umbenannte Stufe verliert also die Wahl des Spielers, nicht mehr als das. Den MP-Haushalt führt
