@@ -126,8 +126,12 @@ wenn es gebraucht wird:
   gesetzten Zustände des Spiels. Daedalus bedient das Hornfenster in jedem Frame, nur an „eingeloggt, Spielfigur da"
   gebunden (74659a6, `Plugin.OnFrameworkUpdate`, Werkzeugquelle aus dem Spielbetrieb); dieselbe Bindung gilt hier.
 - *Gegnerliste:* `TargetUpdater` baut die Listen nur bei eingeschaltetem RSR oder eingeschaltetem automatischen Start,
-  und nie beim Gebietswechsel. Ein Dienst, der Gegner liest, fragt `DataCenter.HostileListLive` (in diesem Frame
-  gebaut) und wartet sonst. Ein Dienst, der etwas schreibt, das das Spiel beim Laden ersetzt (das Set des
+  und nie beim Gebietswechsel; bei ausgeschaltetem RSR mit nur automatischem Start außerhalb des Kampfs alle 200 ms
+  statt in jedem Frame (Upstream 5c0ae7580, Kosten). Ein Dienst, der Gegner liest, fragt `DataCenter.HostileListLive`
+  (in diesem Frame gebaut, `TargetUpdater.UpdatedThisFrame`, auch leer gebaut, wenn es kein Objekt gibt) und wartet
+  sonst; zwischen zwei Aufbauten sähe er die
+  Gegner des vorigen. Die Zuteilung der Hörner zwischen den Kämpfen (Konzept 21) läuft dann seltener, nicht später als
+  200 ms. Ein Dienst, der etwas schreibt, das das Spiel beim Laden ersetzt (das Set des
   Blaumagiers), prüft den Gebietswechsel selbst.
 - *Was „aus" weiter heißt:* Aus wählt RSR keine Kampfaktion. Ein Dienst handelt nur unter seiner eigenen Einstellung,
   deren Text sagt, was er tut, und hat dort sein „Off"; ist die Rotation abgeschaltet, läuft keiner.

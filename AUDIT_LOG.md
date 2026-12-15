@@ -31762,6 +31762,54 @@ verhindert den zweiten.
   inhaltlich; Vorhersagen 140 von 140.
 - *Prüfgrad:* Analyse an Spur, Tabellen und Mitschnitt.
 
+### A1068 · Upstream 2141ce16d: Uhren auf Ticks, gedrosselte Zielliste, Vorfilter der Effekte (15.12.2026)
+
+- *Anlass:* Abgleich nach K9 (A1066), auf seinen Auftrag vom 15.12.2026 („danach sync mit upstream …“). Neu: 181715777
+  (RebornMaterial-Paket), 5c0ae7580 („Caching fixes and RBMT text and color QOL“), Übersetzungen (de, fr, ja, ko,
+  zh-Hans, zh-Hant). Keine neue Upstream-Version (`check_fork_version.py`: 7.5.8.23).
+- *Konflikte (7) und ihre Auflösung:*
+  - `Service.cs`: Upstream liest den Pfad eines Effekts nur noch nach einem Vorfilter auf `vfx/lockon/` und zwei
+    Gimmick-Pfade. Die Fork-Zeilen (Dauer nur bei einer Figur der Gegnerseite, A334; `GazeWatch.NoteVfx`, A789) stehen
+    jetzt in dessen Zweig. Gemessen: Jeder aktive Pfad der Fork-Listen beginnt mit `vfx/lockon/` oder ist einer der
+    zwei Gimmick-Pfade (`mon_eisyo03t` ist auskommentiert); es geht keine Markierung verloren. *Preis:* Ein künftiger
+    Pfad außerhalb von `vfx/lockon/` muss auch in den Vorfilter von `Service.cs` und in `IsTrackedVfxPath`, sonst
+    erreicht er keinen Leser.
+  - `DataCenter.Combat.cs`: `IsTrackedVfxPath` von Upstream übernommen (gleicher Inhalt, keine Fork-Zeile mehr dort).
+    Das Merkfeld `_hasTankbusterTargets` und Upstreams neue Fassung von `IsCastingTankVfx` entfallen: Der Fork baut
+    `TankbusterTargetIds` einmal je Frame neu (`UpdateTankbusterTargets`, A328), und `IsCastingTankVfx` liest nur die
+    Anzahl – die Ersparnis von Upstream ist dort schon vorhanden. `StartsWithAny`, das Upstream löschte und vier
+    Fork-Teildateien lesen, steht jetzt in `DataCenter.AreaDamage.cs`.
+  - `ActionUpdater.cs`: Upstreams Uhr in Millisekunden-Ticks (`Environment.TickCount64`) übernommen; Kampfbeginn,
+    Kampfende, `LastPullSeconds` und die Spurzeile „combat ended after … s“ rechnen damit. `OwnSpeed` rechnet weiter mit
+    `DateTime` und bekommt `DateTime.Now`.
+  - `BossModUpdater.cs`: Upstreams `Enum.IsDefined<T>` (ohne Boxing) mit den Fork-Zeilen der Zielmaske.
+  - `MajorUpdater.cs`, `TargetUpdater.cs`: Upstream baut die Listen bei ausgeschaltetem RSR mit nur automatischem Start
+    außerhalb des Kampfs alle 200 ms. `HostileListLive` hieß im Fork „in diesem Frame gebaut“, war aber an die
+    Einstellung gebunden; es folgt jetzt dem Aufbau (`TargetUpdater.UpdatedThisFrame`), sonst läsen die Dienste
+    (Hornzuteilung zwischen den Kämpfen, K4, B5) bis 200 ms alte Gegner. `ReportedDamage.Update` (A617) und
+    `NoteOwnedObjects` (A514) laufen weiter in jedem Frame, vor der Drosselung. Konzept 03, „Gegnerliste“,
+    fortgeschrieben.
+  - `RotationUpdater.cs`: beide Zeilen (Upstreams Zeitstempel der Aktionsliste, der Vorab-Übersetzung A739).
+- *Ohne Konflikt, bewertet:* Ticks statt `DateTime` in RandomDelay, ObjectListDelay (Listen wiederverwendet; einziger
+  Nutzer `TargetUpdater` liest sie im selben Frame), VfxNewData, Sonderzustand, IPC (Bereitschaft über
+  `InstalledPlugins`, 1 s gepuffert), Kompatibilitätsliste (1 s gepuffert), Fenster (Zeichnen ausgesetzt, wenn keins
+  offen ist), Texte und Kontrast der Oberfläche (neue Option „Text contrast“, ab Werk 0). Keine berührt eine Regel des
+  Forks im Kampf; das automatische Einschalten liest Ziele nur in einem Frame, der sie gebaut hat.
+- *Prüfskripte nach dem Merge:* `scan18.py` meldete „Text contrast“ ohne Leser. Gemessen an den Metadaten von
+  RebornMaterial 7.5.8.22: `IM3Settings.UiTextContrast` ist ein Schnittstellenmitglied mit Standardfassung, das `Configs`
+  überschreibt, gelesen in `M3.get_TextContrast`, `M3Appearance.Normalize` und `M3Appearance.ThemeCard`; als akzeptiert
+  eingetragen wie zuvor „Compact layout“. Dessen Eintrag fiel weg: Upstream liest `UiCompactLayout` jetzt selbst in
+  `RotationSolverPlugin.OnDraw`. `check_fixed_values.py` meldete den Faktor 0,001 in der Fork-Zeile zu
+  `LastPullSeconds`; die Sekunden kommen jetzt aus `TimeSpan.FromMilliseconds`, einmal für Spurzeile und Wert.
+- *Code-Review der Auflösung, ein Befund:* `RefreshTargets` kehrt bei leerer Objektliste vor der Marke „in diesem Frame
+  gebaut“ zurück. Mit der Auflösung hieß das `HostileListLive = false`, obwohl die Listen leer gebaut sind; vor dem
+  Merge galten sie als gebaut. Behoben mit der Marke auch im leeren Zweig; Upstreams Zeile bleibt, wo sie steht.
+  Upstreams eigener Leser (automatisches Einschalten, `RSCommands_Actions`) findet mit leeren Listen weder Gruppe noch
+  Ziel und schaltet nicht ein – unverändert. Geprüft ohne Befund: Rücksetzen der Drosselung bei eingeschaltetem RSR
+  (`UpdateTargets`), kein Fork-Aufrufer der entfallenen `IsHostileCastingToTankNow`, `OnDraw` ohne Fork-Zeile hinter
+  der neuen frühen Rückkehr (jedes offene Fenster hält das Zeichnen).
+- *Prüfgrad:* Compile, Prüfskripte (`run_ci_checks.py`); im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

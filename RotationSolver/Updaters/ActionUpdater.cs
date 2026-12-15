@@ -11,7 +11,7 @@ namespace RotationSolver.Updaters;
 
 internal static partial class ActionUpdater
 {
-	internal static DateTime AutoCancelTime { get; set; } = DateTime.MinValue;
+	internal static long AutoCancelTick { get; set; }
 
 	private static readonly EzIPCDisposalToken[] _disposalTokens;
 
@@ -139,17 +139,17 @@ internal static partial class ActionUpdater
 
 	internal static void UpdateCombatInfo()
 	{
-		var now = DateTime.Now;
+		var now = Environment.TickCount64;
 		UpdateCombatTime(now);
 		UpdateSlots();
 		UpdateMoving(now);
 		UpdateLifetime(now);
 		BurstWatch.Frame();
-		OwnSpeed.Frame(now);
+		OwnSpeed.Frame(DateTime.Now);
 	}
 
-	private static DateTime _startCombatTime = DateTime.MinValue;
-	private static void UpdateCombatTime(DateTime now)
+	private static long _startCombatTick;
+	private static void UpdateCombatTime(long now)
 	{
 		var lastInCombat = DataCenter.InCombat;
 		DataCenter.InCombat = Svc.Condition[ConditionFlag.InCombat];
@@ -161,7 +161,7 @@ internal static partial class ActionUpdater
 		DataCenter.CombatFrame(starts, ends);
 		if (starts)
 		{
-			_startCombatTime = now;
+			_startCombatTick = now;
 			DataCenter.EnemyHitPlayerThisFight = false;
 			// Every combat in the trace, independent of the paths that write in it: a session without these lines did not
 			// write at all, one with them and nothing else wrote nothing on its paths (A417). The ordinary GCD at the speed of
@@ -177,13 +177,14 @@ internal static partial class ActionUpdater
 			DefenseTrace.Line($"combat started; ordinary GCD {ordinary:F2} s "
 				+ $"({(spellJob ? "spell" : "weaponskill")}), weaponskill "
 				+ $"{ActionManager.GetAdjustedRecastTime(ActionType.Action, (uint)ActionID.HeatedSplitShotPvE) / 1000f:F2} s; "
-				+ OwnSpeed.CombatStarted(now, ordinary));
+				+ OwnSpeed.CombatStarted(DateTime.Now, ordinary));
 		}
 		else if (ends)
 		{
 			OwnSpeed.CombatEnded();
-			DefenseTrace.Line($"combat ended after {(joined ? "at least " : string.Empty)}{(now - _startCombatTime).TotalSeconds:F0} s");
-			DataCenter.LastPullSeconds = (float)(now - _startCombatTime).TotalSeconds;
+			float pullSeconds = (float)TimeSpan.FromMilliseconds(now - _startCombatTick).TotalSeconds;
+			DefenseTrace.Line($"combat ended after {(joined ? "at least " : string.Empty)}{pullSeconds:F0} s");
+			DataCenter.LastPullSeconds = pullSeconds;
 			// A fight joined at load is no pull whose length the next one here can go by (A1033): no territory, no length.
 			DataCenter.LastPullTerritoryId = joined ? 0 : DataCenter.Territory?.Id ?? 0;
 			// A809 (concept 13, "Kampfende"): a fight's gaze registrations end here, also with RSR off after a wipe.
@@ -194,18 +195,21 @@ internal static partial class ActionUpdater
 			// A969 (concept 08, "Protokoll"): a sleep chosen before the end lapses because the fight ended.
 			SleepInterruptWatch.NoteLapse(null, "the fight ended");
 			DataCenter.EnemyHitPlayerThisFight = false;
-			_startCombatTime = DateTime.MinValue;
+			_startCombatTick = 0;
 
 			if (DataCenter.AutoOffAfterCombatEnabled && !DataCenter.IsHenched && !DataCenter.IsAutoDuty)
 			{
-				AutoCancelTime = now.AddSeconds(Service.Config.AutoOffAfterCombatTime);
+				AutoCancelTick = now + (long)(Service.Config.AutoOffAfterCombatTime * 1000f);
 			}
 		}
 
-		DataCenter.CombatTimeRaw = _startCombatTime == DateTime.MinValue
+		DataCenter.CombatTimeRaw = _startCombatTick == 0
 			? 0
-			: (float)(now - _startCombatTime).TotalSeconds;
+			: Math.Max(0, (now - _startCombatTick) * 0.001f);
 	}
+
+	private static bool _hasBluSlots;
+	private static bool _hasDutyActions;
 
 	private static unsafe void UpdateSlots()
 	{
@@ -217,6 +221,7 @@ internal static partial class ActionUpdater
 
 		if (DataCenter.Job == ECommons.ExcelServices.Job.BLU)
 		{
+			_hasBluSlots = true;
 			for (var i = 0; i < DataCenter.BluSlots.Length; i++)
 			{
 				DataCenter.BluSlots[i] = actionManager->GetActiveBlueMageActionInSlot(i);
@@ -225,51 +230,54 @@ internal static partial class ActionUpdater
 			BlueMageSetTrace.SlotsRead(DataCenter.BluSlots);
 			BlueMageSetTrace.BriefingRead();
 		}
-		else if (DataCenter.BluSlots.AsSpan().ContainsAnyExcept(0u))
+		else if (_hasBluSlots)
 		{
+			_hasBluSlots = false;
 			Array.Clear(DataCenter.BluSlots);
 		}
 
 		if (DataCenter.IsInDuty)
 		{
+			_hasDutyActions = true;
 			for (ushort i = 0; i < DataCenter.DutyActions.Length; i++)
 			{
 				DataCenter.DutyActions[i] = DutyActionManager.GetDutyActionId(i);
 			}
 		}
-		else if (DataCenter.DutyActions.AsSpan().ContainsAnyExcept(0u))
+		else if (_hasDutyActions)
 		{
+			_hasDutyActions = false;
 			Array.Clear(DataCenter.DutyActions);
 		}
 	}
 
 	private static bool _lastIsMoving = false;
-	private static DateTime _startMovingTime = DateTime.MinValue;
-	private static DateTime _stopMovingTime = DateTime.MinValue;
-	private static void UpdateMoving(DateTime now)
+	private static long _startMovingTick = Environment.TickCount64;
+	private static long _stopMovingTick = Environment.TickCount64 - 10000;
+	private static void UpdateMoving(long now)
 	{
 		if (_lastIsMoving && !DataCenter.IsMoving)
 		{
-			_stopMovingTime = now;
+			_stopMovingTick = now;
 		}
 		else if (DataCenter.IsMoving && !_lastIsMoving)
 		{
-			_startMovingTime = now;
+			_startMovingTick = now;
 		}
 
 		DataCenter.StopMovingRaw = DataCenter.IsMoving
 			? 0
-			: Math.Min(10, (float)(now - _stopMovingTime).TotalSeconds);
+			: Math.Min(10, (now - _stopMovingTick) * 0.001f);
 
 		DataCenter.MovingRaw = DataCenter.IsMoving
-			? Math.Min(10, (float)(now - _startMovingTime).TotalSeconds)
+			? Math.Min(10, (now - _startMovingTick) * 0.001f)
 			: 0;
 
 		_lastIsMoving = DataCenter.IsMoving;
 	}
 
-	private static DateTime _startDeadTime = DateTime.MinValue;
-	private static DateTime _startAliveTime = DateTime.Now;
+	private static long _startDeadTick = Environment.TickCount64 - 10000;
+	private static long _startAliveTick = Environment.TickCount64;
 	private static bool _isDead = true;
 	private static bool _changedArea;
 	internal static void MarkAreaChange()
@@ -277,7 +285,7 @@ internal static partial class ActionUpdater
 		_changedArea = true;
 	}
 
-	public static void UpdateLifetime(DateTime now)
+	public static void UpdateLifetime(long now)
 	{
 		var player = Player.Object;
 		if (player == null)
@@ -293,25 +301,25 @@ internal static partial class ActionUpdater
 		if (_changedArea)
 		{
 			_changedArea = false;
-			_startAliveTime = now;
+			_startAliveTick = now;
 		}
 		switch (lastDead)
 		{
 			case true when !_isDead:
-			_startAliveTime = now;
+			_startAliveTick = now;
 			break;
 			case false when _isDead:
-			_startDeadTime = now;
+			_startDeadTick = now;
 			break;
 		}
 
 		DataCenter.DeadTimeRaw = _isDead
-			? Math.Min(10, (float)(now - _startDeadTime).TotalSeconds)
+			? Math.Min(10, (now - _startDeadTick) * 0.001f)
 			: 0;
 
 		DataCenter.AliveTimeRaw = _isDead
 			? 0
-			: Math.Min(10, (float)(now - _startAliveTime).TotalSeconds);
+			: Math.Min(10, (now - _startAliveTick) * 0.001f);
 	}
 
 	internal static bool CanDoAction()

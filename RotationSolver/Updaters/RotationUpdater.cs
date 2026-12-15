@@ -497,6 +497,7 @@ internal static partial class RotationUpdater
 		}
 
 		CurrentRotationActions = rotation.AllActions;
+		_actionsRefreshTick = Environment.TickCount64;
 
 		// A739 (concept 24): the chosen rotation compiled ahead, off the game's thread.
 		WarmUp.Rotation(rotation.GetType());
