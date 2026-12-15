@@ -9,7 +9,9 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-		<PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="5.0.0" PrivateAssets="all" />
+		<!-- Exactly 5.0.0: a bare version is a lower bound, and a build that resolved 5.13 could not load the generator
+		     in a compiler of 5.12 (CS9057, concept 24, "Ein Source Generator, der nicht läuft", A1072). -->
+		<PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="[5.0.0]" PrivateAssets="all" />
 	</ItemGroup>
 
 	<ItemGroup>

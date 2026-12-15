@@ -599,8 +599,17 @@ Compiler), CS8784 und CS8785 (Generator scheitert). Ein Fehler im Generator selb
 `RotationSolver.SourceGenerators/`, `RotationSolver.csproj` bis auf RebornMaterial, `Directory.Build.props` bis auf
 die Version). Derselbe Baum baut hier mit .NET SDK 10.0.405 in Debug und Release über die Projektmappe ohne Fehler.
 Ein Compiler älter als Roslyn 5 scheidet aus: Dalamud.NET.Sdk 15 setzt C# 14, und ein älterer hätte CS1617 gemeldet.
-Die Ursache liegt in seiner Build-Umgebung und ist unbelegt. Es fehlt die Warnung aus seiner Ausgabe, die ihm
-vorausging.
+Mit CS9057 als Fehler nannte sein nächster Build die Ursache (15.12.2026, 21:23): Der Generator verweist auf
+Compiler 5.13.0.0, Visual Studio 2026 führt 5.12.0.0 aus. `RotationSolver.SourceGenerators.csproj` nennt
+`Microsoft.CodeAnalysis.CSharp` 5.0.0; NuGet liest eine Version ohne Klammern als Untergrenze. Hier löst sie auf 5.0.0
+auf (Verweis des gebauten Generators: `Microsoft.CodeAnalysis` 5.0.0.0), auf nuget.org gibt es 5.12.0 und 5.13.0.
+Bei ihm wurde also eine höhere Fassung gewählt; ob aus einer Paketquelle ohne 5.0.0 oder einer Änderung seiner
+Projektdatei in Visual Studio, ist von hier aus unbelegt.
+*Abgesichert:* Die Fassung steht als `[5.0.0]`, genau diese und keine andere. Fehlt sie in seinen Quellen, bricht die
+Wiederherstellung mit NU1102 und nennt sie, statt still eine neuere zu nehmen; eine geänderte Angabe erzwingt auch
+eine neue Auflösung statt eines alten Stands in `obj`. 5.0.0 ist die Fassung, die Upstream seit c79f584a5
+(26.11.2026) nennt; sein Compiler (5.12) liegt darüber. *Preis:* Hebt Upstream die Fassung, steht der Konflikt in
+dieser einen Zeile. *Bleibt offen, wenn:* seine Projektdatei lokal geändert ist; dann zeigt der Abgleich den Konflikt.
 *Anforderung:* Lädt oder läuft ein Generator nicht, steht die Ursache als Fehler da, nicht als Warnung zwischen
 tausenden Folgefehlern. *Gebaut:* `RotationSolver.csproj` behandelt CS8032, CS8784, CS8785 und CS9057 als Fehler.
 Das trifft auch die fremden Analyzer (BannedApiAnalyzers): Lädt einer nicht, prüft er still nichts. *Preis:* Ein

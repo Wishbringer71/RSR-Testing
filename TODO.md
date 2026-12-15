@@ -123,12 +123,6 @@ nebeneinander braucht: neuer interner Name mit Übernahme des Ordners, angezeigt
 
 ## Warten auf Daten oder Fremde
 
-- **Visual Studio 2026: der Source Generator läuft nicht** (A1071). *Im Kampf:* nichts, solange er nicht bauen kann.
-  Ohne Build gibt es kein Plugin von seinem Stand. *Ort:* `RotationSolver.SourceGenerators`, Einbindung in
-  `RotationSolver.csproj`. *Nächster Schritt:* Die ersten Warnungen seiner Build-Ausgabe (CS8032, CS8784, CS8785,
-  CS9057, im Build als Fehler gesetzt) oder seine VS-Version nennen die Ursache. Hier baut derselbe Stand ohne Fehler.
-  *Konzept:* 24, „Ein Source Generator, der nicht läuft“.
-
 - **Lumina: `ExtractText` veraltet** (A971). *Im Kampf:* nichts; der Build bricht an jeder Stelle, die `ExtractText` ruft, sobald Dalamud die
   Lumina-Fassung ab 88c106d (24.11.2026) liefert, und ohne Build kein Plugin. *Auflösung:* mit dieser Dalamud-Fassung
   auf `ToString()` umstellen, im selben Build gegen eine Stichprobe von Texten mit Makros geprüft. *Konzept:* 24.
