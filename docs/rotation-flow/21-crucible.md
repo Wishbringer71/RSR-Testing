@@ -1898,7 +1898,7 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
     „crucible hits:“ am Kampfende) und die Bewertung von Blockstärke, Aufsaugen und den Status bei Block und Treffer
     (`BeastmasterCrucibleEffects.cs`: `BlockFactor` und `EventCover` im Faktor der Ausrüstung, `Fold` und
     `WornFactors`). Die Ladenzeile nennt je Teil, worauf die Bewertung steht (`EffectBasis`), und Status mit anderem
-    Auslöser als „not weighed yet“. Die Stufen 2 bis 4 sind umgesetzt (A1022, A1023, A1026).
+    Auslöser als „not weighed on this scale yet“. Die Stufen 2 bis 4 sind umgesetzt (A1022, A1023, A1026).
     - *Tragende Annahme:* Die Treffer des schwersten Kampfs sind mit der damals getragenen Ausrüstung gemessen; ein
       Treffer, den ein getragener Blink aufhob, fehlt in ihnen. Die Bewertung unterschätzt deshalb, was ein zweites
       Teil derselben Art bringt, und überschätzt nichts.
@@ -3223,7 +3223,8 @@ on a pack once a fight, all of them in the final fight (Crucible only)".
         Bestien-Heiltrank III oder die Sammlung, die im Endkampf heilen, was dir dann fehlt.
     - *Brett 3, 03.12.2026, 20:39:* Zehn Ausrüstungsteile gehalten. Der Schatz misst den Lichtmantel (~9 %) am
       schwächsten Stück ohne Zustandsschutz und ohne zweites Leben, etwa dem Bestienmesser (~0 %, das die Spur vorher mit
-      0 bis 1 % wog). Er empfiehlt „take Lichtmantel - drop Bestienmesser when the game asks“. Der Opferring steht nicht
+      0 bis 1 % wog). Er empfiehlt den Lichtmantel und nennt das Bestienmesser als Abwurf („drop Name when the game asks“).
+      Der Opferring steht nicht
       zur Wahl.
   - *Falsifikation:*
     - *Kein Defekt:* Er hätte die Beute liegen lassen können. Widerlegt: Die Heiltranksammlung heilt im Endkampf, das

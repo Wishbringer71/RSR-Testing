@@ -1806,7 +1806,7 @@ außerhalb des Kampfes in Bewegung, die Einstellung „Use movement speed abilit
 
 *Wer drückte:* unbelegt; die Spur schrieb bis A879 keinen Angriff außerhalb des Kampfes. *Sein Hinweis (18.11.2026):*
 „normal habe ich eigentlich eingestellt, dass kein eigenständiger angriff auf nicht im kampf begriffene gegner erfolgt
-(no-tank)“ – die Einstellung „Previously engaged targets (Non-Tanks)“ (`TargetHostileType.TargetsHaveTarget`). Am Code
+(no-tank)“ – die Einstellung „Previously engaged targets (non-tanks)“ (`TargetHostileType.TargetsHaveTarget`). Am Code
 (`ObjectHelper.IsAttackable`): Damit ist ein Gegner ohne Ziel nur angreifbar, wenn ein Countdown läuft, im PvP, als Black
 Star oder Mythic Idol, wenn er dich anvisiert, im Modus „Henched“, wenn ein anderes Plugin über IPC die Einstellung oder
 einen Namensvorrang setzt, oder über eine Vorrangregel (`IsTopPriorityHostile`): ein Status „stirbt durch jeden Treffer“,
@@ -2683,7 +2683,7 @@ Augenblick. Eine eigene Prüfung der Ausrüstung je Frame gibt es deshalb nicht 
 - *Gewählt:* Läuft kein GCD, gilt die Länge, die das Spiel jetzt für einen gewöhnlichen GCD der eigenen Art rechnet – für
   Heiler und Magier einen Zauber (Cure, Zeile 120, Recast 2,5 s), sonst eine Waffenfertigkeit (Heated Split Shot); also mit
   Ausrüstung, Materia, Essen und Buffs dieses Augenblicks. Läuft ein GCD, bleibt seine Länge maßgeblich.
-- *Antithese, geprüft:* Die Vorausschau „in n GCDs“ ganz auf die gewöhnliche Länge umzustellen, wäre falsch: Innerhalb einer
+- *Antithese, geprüft:* Die Vorausschau über mehrere GCDs ganz auf die gewöhnliche Länge umzustellen, wäre falsch: Innerhalb einer
   Phase verkürzter GCDs sind auch die nächsten verkürzt (Tanzschritte bis zum Finale, Enshroud bis Communio); dort ist die
   laufende Länge die richtige. Zweite Antithese: Der gemerkte letzte GCD trug Tempo-Buffs, die gerade wirkten – die Länge
   des Spiels trägt sie ebenso, sie rechnet mit dem Zustand dieses Augenblicks. Dritte: Im Ruhezustand mitten in einer Phase
@@ -3372,9 +3372,10 @@ Strecke und die Ladezeit (beim Taurus rund 8 s abseits) und nur, solange der Zä
   Positionals (`AIBehaviour.BuildNavigationDecision` → `BuildPositionalDecision`): Steht er im Nahkampf nahe der
   gewünschten Seite, ersetzt sie die Zielzonen des Moduls durch die Seite, sonst bleibt sie stehen. Zur Heilung geht sie
   nie; ab 7.5.8.16 ebenso (`AIBehaviour.PlanNavigation` → `PlanPositional`, bevor es RSRs Ziel liest). RSRs eigene
-  Voreinstellung hilft nicht: `NormalMovement` tut nichts, solange die KI eingeschaltet ist
-  (`AIManager.Instance?.Beh != null`, „prevent both AI movement modes from being active at the same time“), und die KI
-  setzt bei einem Ziel ihre eigene Voreinstellung (`autorot.Preset = AIPreset`). Ob die KI eingeschaltet ist, sagt
+  Voreinstellung hilft nicht: `NormalMovement` führt selbst nichts aus (`Execute` leer, BossModReborn 7a157cc,
+  13.12.2026); ihre Spuren liest nur die KI (`AIPresetModules.Execute` in `AIManager.Update`, nur bei eingeschalteter
+  KI), und im Modus „Positional only“ plant `AIBehaviour.PlanNavigation` die Seite (`PlanPositional`), bevor es das
+  Ziel der Voreinstellung liest. Ob die KI eingeschaltet ist, sagt
   BossMod über keine Schnittstelle; `AI.IsNavigating` ist auch bei eingeschalteter KI zwischen zwei Zielen falsch, und
   ein Nahkämpfer, der schon auf seiner Seite steht, oder ein Fernkämpfer erzeugt im Modus nie ein Ziel. *Optionen:*
   - (0) belassen: Niemand geht zur Heilung, der Zähler tötet.

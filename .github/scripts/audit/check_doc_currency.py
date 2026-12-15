@@ -50,6 +50,12 @@ ENGLISH = re.compile(r"[A-Za-z0-9 ,.'’%()/:;>&+\-?!–]+")
 # A stop-word list let about 40 German quotes through on the tree of 15.12.2026; a test against the code's words alone
 # would skip an old option label whose words the code no longer uses.
 GERMAN_SHARE = 0.5
+# A quote quoting a German sentence word for word ("tu einfach was ich sage") keeps its words out of the prose set, so
+# the share above misses it. One German function word that is no English word marks it as German; homographs such as
+# "was", "die", "in", "an", "also", "will", "den" and "mit" are left out, so an English text never holds one of these.
+GERMAN_WORDS = frozenset("""ich du er wir ihr und oder nicht ist sind der dem des das ein eine einem einen einer eines
+    zu zum zur auf dass wenn auch noch nur tu tue mach kein keine keinen sich bei nach aus wie wird werden kann muss
+    soll aber schon mal jetzt hier dort dann denn doch oft immer""".split())
 # Code, not text: an expression, a call, a comparison.
 CODE_LIKE = re.compile(r"&&|\|\||->|==|[<>]=?\s*\d|\w\(|\b[A-Za-z]+\.[A-Za-z]+\b|\w\s*[+*/]\s*\w")
 # A placeholder of a trace or window text written out in the document: "sold X", "take X - drop Y", "Name +N %", and a
@@ -159,7 +165,7 @@ def english_quotes(line, german):
         if len(q.split()) < 3 or not ENGLISH.fullmatch(q) or CODE_LIKE.search(q):
             continue
         ws = words(q)
-        if not ws or sum(w in german for w in ws) >= GERMAN_SHARE * len(ws):
+        if not ws or sum(w in german for w in ws) >= GERMAN_SHARE * len(ws) or GERMAN_WORDS.intersection(ws):
             continue
         yield q
 
@@ -273,7 +279,9 @@ def self_test():
             "## Score with the risk\n"
             "Der Ausdruck `X.EnoughLevel && X.CanUse` und die Spur „take X - drop Y when asked“ passen.\n"  # 12 clean
             "Die Spur „take X - drop Y when the game asks“ steht nicht im Code.\n"                        # 13 D3
-            "Die Spur „take 1629 - drop 0,5 when asked“ hat Zahlen.\n",                                    # 14 clean
+            "Die Spur „take 1629 - drop 0,5 when asked“ hat Zahlen.\n"                                     # 14 clean
+            "Seine Worte „tu einfach was ich sage“ und „ein Co-Tank in Gefahr“ sind deutsch.\n"           # 15 clean
+            "Die Option „It was never ready for use“ fehlt im Code.\n",                                    # 16 D3
             encoding="utf-8")
         (root / "docs" / "rotation-flow" / "06-fork-audit.md").write_text("Bis A12 galt.\n`docs/gone/x.md`\n",
                                                                          encoding="utf-8")
@@ -288,7 +296,8 @@ def self_test():
         cases = {
             "an existing path with a line reference passes, a gone folder is found": lines["D2"] == [4],
             "an old option label is found; a literal, a quote with an ellipsis over an interpolation, a listed "
-            "foreign text, German quotes, a section title, a code expression and a placeholder text pass": lines["D3"] == [5, 13],
+            "foreign text, German quotes (also word for word, with a function word), a section title, a code expression and a "
+            "placeholder text pass; an English text with the homograph 'was' is still found": lines["D3"] == [5, 13, 16],
             "an entry no document quotes any more is found":
                 any("An entry nobody quotes" in x for x in found["D3"]),
             "'Bis A592' and 'erste Fassung' are found; a range 'A85 bis A104' and a quoted example are not":

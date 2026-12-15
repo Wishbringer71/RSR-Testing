@@ -150,7 +150,7 @@ state duration", ab Werk 3 s); vergeht die Fläche oder dreht sich der Spieler i
 **Arenagrenzen ohne BossMod-Modul** (sein Auftrag vom 19.11.2026: „wie erkennt man aber diese umrandungen bei inhalten
 ohne bmr? über das gelände? über vnavmesh? konzept im vollen kritischen loop mit antithese und research“; A934).
 
-*Sachstand.* Die Prüfung oben lief nur mit „Check movement actions with BossModReborn (Experimental)“, und die stand ab
+*Sachstand.* Die Prüfung oben lief nur mit „Check intercepted movement actions with BossModReborn (Experimental)“, und die stand ab
 Werk aus (Upstream 33e6acb1f, 07.05.2026); der Satz „Vor jeder Bewegungsaktion fragt RSR BossModReborn“ galt also nur
 eingeschaltet. Mit ihr antwortet BossModReborn aus der Arena seines Moduls; ohne Modul gilt seine Vorgabe, ein Quadrat
 von 30 Yalm Halbbreite um den Spieler (`AIHints.DefaultBounds`, 8d5ff8e21), und ohne BossModReborn ist jeder Landepunkt

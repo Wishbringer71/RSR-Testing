@@ -245,7 +245,8 @@ Mainyu wurde von jedem GCD zurück ins Auge gedreht. BossModReborn nimmt nur 0 a
   (A846): Am Blatt gemessen (xivapi v2, 16.11.2026) tragen 55 Namensvettern der 93 Blicknamen eine andere Marke, meist 24;
   BossModReborns Liste führt davon 3 als Blick. Beide BossMod-Fassungen führen die geprüften als Fläche oder Raidwide:
   Tödlicher Strahl des Taurus (#48143, `RaidwideCast` „Raidwide + Doom“ in BossModReborn 8d5ff8e21 und BossMod 9c9e68b3),
-  Mortal Ray in Qarn (#42229, „raidwide doom debuff“), Hex Eye bei Cerberus (#1914, Kreis), Shifting Light (#9818,
+  Mortal Ray in Qarn (#42229, Kreis mit 50 y; BossModReborn 7a157cc führt danach jeden Getroffenen mit Verhängnis zur
+  leuchtenden Plattform, `MortalRay`, und als Unterbrechungshinweis), Hex Eye bei Cerberus (#1914, Kreis), Shifting Light (#9818,
   Raidwide). Über den Namen hielt RSR beim Taurus Aktionen zurück und drehte ihn weg; der Strahl traf ihn trotzdem mit
   Verhängnis, wie jeden (sein Upload vom 16.11.2026, Brett 2). 45 Namensvettern ohne Marke bleiben Blicke, darunter die
   Helferfassungen. Am Blatt gemessen (xivapi v2, 13.11.2026): 230 Aktionen tragen das

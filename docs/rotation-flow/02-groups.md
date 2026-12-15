@@ -450,8 +450,8 @@ die Teile gilt N.
   des GCD und aktiviert sie; am Ende des Fensters deaktiviert RSR sie wieder. Er bleibt danach stehen, wo er ist. Ab BossModReborn 7.5.8.16
   führt BossMods KI die Voreinstellung aus und schaltet sich dafür selbst ein, nur für das Fenster; ihr Ziel zählt dann
   nicht als „die KI geht“ (Konzept 03, „Tödlicher Zähler“, „BossModReborn ab 7.5.8.16“, A1054).
-  Mit BossMods „Follow RotationSolverReborn's desired positional“ (ab Werk an) nimmt das Modul statt der Strategie RSRs
-  gemeldete Seite (`GoToPositional.Execute`); beide sind dieselbe, denn das Fenster nimmt seine Seite aus
+  Mit BossMods „Use Rotation Solver Reborn's positional“ (`AIConfig.FollowRSRDesiredPositional`, ab Werk an; BossModReborn
+  7a157cc, 13.12.2026) nimmt das Modul statt der Strategie RSRs gemeldete Seite (`GoToPositional.Execute`); beide sind dieselbe, denn das Fenster nimmt seine Seite aus
   `ActionUpdater.DesiredPositional`. Die Strategie trägt die Seite, wo er den Schalter abstellt. Bis Upstream b515647b7
   kam die gemeldete Seite nicht an (oben); das Modul las die Seite von BossMods Start und blieb bei „Any“ untätig – eine zweite Ursache seiner Meldung vom
   20.11.2026, dass keine Bewegung erfolgt, neben der Sperre „the target faces you“ (A948, A985).
