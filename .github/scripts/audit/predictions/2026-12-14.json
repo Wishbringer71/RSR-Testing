@@ -1,0 +1,23 @@
+[
+ {
+  "id": "crucible-pull-arrives",
+  "archive": "A1066",
+  "kind": "present",
+  "situation": "pull-in: Challenge on .+ came no closer for a GCD$",
+  "match": "pull-in: .+ arrived after [0-9]+[,.][0-9] s$"
+ },
+ {
+  "id": "crucible-pull-enemy-comes",
+  "archive": "A1066",
+  "kind": "absent",
+  "situation": "pull-in: Challenge on .+ came no closer for a GCD$",
+  "match": "pull-in: .+ did not come"
+ },
+ {
+  "id": "crucible-snarl-leaves-you",
+  "archive": "A1066",
+  "kind": "absent",
+  "situation": "Snarl check: ",
+  "match": "Snarl check: .+ stayed by you a GCD after Snarl"
+ }
+]

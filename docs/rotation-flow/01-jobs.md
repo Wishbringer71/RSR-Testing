@@ -1585,11 +1585,12 @@ Beastmaster noch, nicht alle Fähigkeiten stehen am Anfang zur Verfügung.
 - *Tanken:* nur im Crucible (Wirktexte, xivapi v2 Action 46750–46752, en und de, 04.11.2026). Zähnefletschen
   (Snarl, 15 s Abklingzeit): Der Begleiter setzt Drohen (Threaten) – höchste Feindseligkeit für 15 s –, nimmt 45 s
   sämtlichen Schaden, der dir galt (dein Status „Gedeckt", seiner „Deckung"), und nimmt dir „Erhöhte Feindseligkeit".
-  Provozieren (Challenge, 15 s): du stehst 30 s oben auf der Liste, die Deckung endet. Außerhalb des Crucible ist kein
-  Weg belegt.
-  - *In RSR:* die Einstellung „Use Snarl and Challenge …" (Upstream, im Fork ab Werk an, unten): Zähnefletschen ab 70 % LP des
-    Begleiters, Provozieren bei 30 %, unter 30 % deiner LP trägt der Begleiter alles, auch bis zu seinem Tod; wahlweise
-    nach dem Vergleich beider LP; ab Werk nur auf dem letzten Horn, also wenn kein anderes Horn bereitsteht. Dazu ein
+  Provozieren (Challenge, 15 s): du stehst 30 s oben auf der Liste, die Deckung endet. Beide treffen einen Gegner bis
+  25 y; ihre Abklingzeiten laufen getrennt, obwohl das Blatt beiden die Gruppe 81 gibt (gemessen 14.12.2026, Konzept 21,
+  K9). Außerhalb des Crucible ist kein Weg belegt.
+  - *In RSR:* die Einstellung „Use Snarl and Challenge …" (Upstream, im Fork ab Werk an): wer die Treffer nimmt und wo
+    gekämpft wird, entscheidet Konzept 21, K9 – Untergrenze deiner LP, Fall des Begleiters, Heranholen des Gegners,
+    Schutz nach den Schwellen oder dem Vergleich der LP, ab Werk Zähnefletschen nur auf dem letzten Horn. Dazu ein
     Zähnefletschen ohne Schalter gegen Status 2552 im ersten Kampf des ersten Bretts (Upstream-Kommentar; dort wehrt
     der Knochenritter mit Forward Guard Angriffe von vorn ab, nicht die der Begleiter, consolegameswiki).
   - *Zyklus und Deckung (A530):* Solange der Begleiter draußen dich deckt, schickt ihn RSR nicht für den Zyklus weg –
@@ -1605,36 +1606,6 @@ Beastmaster noch, nicht alle Fähigkeiten stehen am Anfang zur Verfügung.
     Zähnefletschen auf den Riesenwurm; er deckte 3,7 s bis zu seinem Rückzug, Cu Sith kam um 20:43:19,70 und deckte erst
     ab 20:43:29,87. Ohne das Zähnefletschen auf den gehenden deckt der nächste ab seinem Ruf. *Preis:* die 2 bis 4 s
     zwischen Scheidendem Schlag und Rückzug trägst du selbst; dafür 10 s Deckung durch den nächsten.
-  - *Ab Werk an (K9, A550):* Ohne Tank greift der Gegner nur dich an. Fällst du, ist der Lauf verloren, fällt ein
-    Begleiter, fehlt nur er bis zum Horn der Rückkehr. Die LP der Begleiter sind also ein zweiter Vorrat, und Sicherheit
-    geht vor (CLAUDE.md, „Spielweise"). Der Preis bleibt: LP bleiben über das ganze Brett stehen (gemessen 04.11.2026),
-    und die Campsite heilt dich allein um 90 %, mit einem Begleiter je 45 %, mit zweien je 30 % (consolegameswiki).
-    Verteilter Schaden kostet dort also Heilung.
-  - *Provozieren am größten Treffer (K9, A550):* Zusätzlich zu den Schwellen holt Provozieren den Schaden zurück, sobald
-    der Begleiter nicht mehr LP hält als der größte Treffer, den ein Begleiter in diesem Kampf nahm. Gemessen wird er als
-    größter Fall seiner LP von einem Bild zum nächsten; mehrere Treffer im selben Bild zählen zusammen, also eher zu groß.
-    So fällt er nicht am nächsten solchen Treffer. Unter deiner LP-Untergrenze trägt er weiter alles.
-    - *Ein Fall auf 0 LP zählt nicht* (A582): Zieht sich ein Begleiter zurück (Scheidender Schlag, ein Entfesseln, nach
-      dem er geht), zeigt das Spiel ihn ein Bild lang mit 0 LP, ohne Treffer – im Mitschnitt vom 05.11.2026 der
-      Riesenwurm um 20:43:18,58 von 608 auf 0, nach seinem Ätherschub. Ein tödlicher Treffer zeigt ebenso nur den Rest,
-      nicht seine Größe. RSR zählte beides: Danach galt jeder Begleiter mit höchstens 608 LP als „fällt am nächsten
-      Treffer", und auf jedes Zähnefletschen folgte 0,6 bis 1,8 s später Provozieren – in Kampf 1 fünfmal von 20:43:31
-      bis 20:44:34, auf den vollen Cu Sith; die Treffer, die er tragen sollte, nahmst du. In Kampf 4 und 5 ebenso (Schleim
-      347 und Pugil 424 LP gegen den Rückzug der Fledermaus mit 458). Dasselbe Maß hätte den Bestien-Heiltrank (K8,
-      Schritt 7) in volle Begleiter gegeben. *Preis:* Ein tödlicher Treffer hebt das Maß nicht; seine Größe war ohnehin
-      nicht ablesbar, und der Begleiter ist dann fort.
-  - *Über das ganze Fenster* (A610; Quelle CrucibleSux be66eda, `AggroAdvisor`): Zähnefletschen und Provozieren teilen
-    ihre Abklingzeit (Aktionsblatt 46751, 46750: Gruppe 81, 15 s). Wer die Gegner nach einem Wechsel hält, hält sie also
-    das ganze Fenster; der größte Einzeltreffer allein sagt nicht, ob er es übersteht. Der erwartete Verlust eines
-    Darstellers im Fenster ist der größere aus seinem Schaden je Sekunde, solange er hält, mal 15 s, und seinem größten
-    Treffer. Der Schaden je Sekunde wird je Kampf gemessen, für den Begleiter je Begleiter (ein neuer misst neu), solange er
-    hält; ohne Messung zählt der gemessene Schadensstrom der Gegner (`EnemyDanger`, A541). Dann gilt:
-    - Zähnefletschen nur auf einen Begleiter, der das Fenster übersteht – außer du hältst es selbst nicht über deiner
-      LP-Untergrenze; dann trägt er es, wie bisher unter der Untergrenze (dein Fall beendet den Lauf, seiner kostet nur ihn).
-    - Provozieren, sobald der Begleiter das nächste Fenster nicht übersteht und du es über deiner Untergrenze hältst.
-    - Hält es keiner, bleibt die Aggro beim Begleiter.
-    *Preis:* Ein Begleiter, der vorher bei gleichem LP-Anteil die Treffer nahm, nimmt sie jetzt nicht, wenn sein Strom ihn im
-    Fenster fallen ließe – die LP trägst dann du, solange du über der Untergrenze bleibst.
 - *Schwächen der Gegner:* nur im Crucible, aus dem Blatt `XBMBattleDetail` (K1); außerhalb führt das Spiel keine. Dazu
   die Schwächungen, die ein Begleiter selbst legt.
 

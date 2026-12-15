@@ -99,13 +99,17 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 	// run; the familiar's HP are a second store, and a fallen familiar costs that familiar, not the run.
 	[RotationConfig(CombatType.PvE, Name = "Use Snarl and Challenge based on your HP and your familiar's HP (Crucible only)",
 		Tooltip = "Off: Snarl is never used.\nOn: Snarl gives your damage to the familiar and Challenge takes it back, based on the settings below, "
-			+ "and also as soon as the familiar holds no more HP than the largest hit it has taken in this fight - the next one "
-			+ "could fell it. If one of you has to die, it will be the familiar.")]
+			+ "and also as soon as the familiar would fall before Challenge is ready again. If one of you has to die, it will be the familiar.\n"
+			+ "The enemy walks to whoever holds it: a Snarl by the settings below waits while your target comes to you after a "
+			+ "Challenge, and does not turn the enemy away out of your reach; when the familiar holds your target out of your reach "
+			+ "and you come no closer, Challenge brings it to you.")]
 	private bool FamiliarTankSwap { get; set; } = true;
 
 	[RotationConfig(CombatType.PvE, Name = "Only use Snarl and Challenge on Last Horn", Parent = nameof(FamiliarTankSwap),
 		Tooltip = "On: Snarl only on the last horn. Challenge comes on every horn as soon as the familiar would fall and you would not - "
-			+ "a fallen familiar misses every fight left on the board.")]
+			+ "a fallen familiar misses every fight left on the board -, and to bring your target to you when the familiar holds it "
+			+ "out of your reach. On the other horns no Snarl relieves you afterwards: you hold that target until it dies, so it is "
+			+ "brought only while your HP carry that.")]
 	private bool LasthornOnly { get; set; } = true;
 
 	[RotationConfig(CombatType.PvE, Name = "How to decide who takes damage", Parent = nameof(FamiliarTankSwap))]
@@ -219,7 +223,7 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 				}
 			}
 			// A1021 (concept 21, K9): on every horn, Challenge when the familiar would fall and you would not - a fallen
-			// familiar misses the rest of the board; Snarl stays on the last horn.
+			// familiar misses the rest of the board -, and the pull of your target (rule 4, A1066); Snarl stays on the last horn.
 			else if (FamiliarTankSwapAbility(true, out act))
 			{
 				return true;
@@ -244,7 +248,7 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 	private static uint _familiarLastHp;
 
 	// A610: per fight, the HP the familiar out and the player lost while they held the enemies, and for how long - the
-	// familiar's anew with each familiar. Read with the window Snarl and Challenge share (FamiliarTankSwapAbility).
+	// familiar's anew with each familiar. Read with each holder's window (FamiliarTankSwapAbility, K9 rule 0).
 	private static uint _familiarHeldLoss;
 	private static float _familiarHeldSeconds;
 	private static uint _playerHeldLoss;
@@ -487,7 +491,8 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 		return (uint)loss;
 	}
 
-	// `fallOnly` (A1021): only the Challenge that saves a familiar the next loss would fell - on a horn other than the last.
+	// `fallOnly` (A1021): Snarl does not come on this horn - only the Challenge that saves a familiar the next loss would
+	// fell, and the pull of your target (K9 rule 4, A1066).
 	private bool FamiliarTankSwapAbility(bool fallOnly, out IAction? act)
 	{
 		act = null;
@@ -517,16 +522,19 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 			shouldChallenge = !playerCritical && familiarHp <= ChallengeFamiliarHp;
 		}
 
-		// K9 (A550, A610): Snarl and Challenge share one recast, so whoever holds after a swap holds that whole window. The
-		// familiar falls in it when its HP do not cover the larger of its holding rate over the window and its largest hit in
-		// this fight; you hold it while your HP stay over the floor. Unless your HP are at the floor, where the familiar
-		// takes everything: Challenge when the familiar would fall and you would not, no Snarl onto a familiar that would
-		// fall, Snarl when you would not hold the window and it would; when neither would, the familiar keeps it.
-		var window = SnarlPvE.Cooldown.RecastTimeOneChargeRaw;
-		var familiarLoss = Math.Max(HoldingRate(_familiarHeldLoss, _familiarHeldSeconds) * window, _familiarLargestHit);
-		var playerLoss = HoldingRate(_playerHeldLoss, _playerHeldSeconds) * window;
+		// K9 rule 0 (concept 21, A1066): Snarl and Challenge each have their own recast (measured 14.12.2026, C252), so
+		// whoever holds after a swap holds until the other's counter is ready, plus the lead to the next weave window: the
+		// familiar until Challenge is ready again, you until Snarl is; on a horn where Snarl does not come, its whole recast.
+		// The loss in a window is the holder's measured rate over it, at least its largest hit in this fight. Rules 1 to 3: at your floor the familiar takes everything; Challenge when the familiar would fall and you
+		// would not, no Snarl onto a familiar that would fall; Snarl when you would not hold your window.
+		var lead = ObjectHelper.GetHealLeadTime();
+		var familiarWindow = ChallengePvE.Cooldown.RecastTimeRemainOneChargeRaw + lead;
+		var playerWindow = fallOnly ? SnarlPvE.Cooldown.RecastTimeOneChargeRaw : SnarlPvE.Cooldown.RecastTimeRemainOneChargeRaw + lead;
+		var familiarLoss = Math.Max(HoldingRate(_familiarHeldLoss, _familiarHeldSeconds) * familiarWindow, _familiarLargestHit);
+		var playerLoss = Math.Max(HoldingRate(_playerHeldLoss, _playerHeldSeconds) * playerWindow, _playerLargestHit);
 		var nextHitFells = !playerCritical && familiarLoss > 0f && familiar!.CurrentHp <= familiarLoss;
 		var playerHoldsWindow = Player.CurrentHp - playerLoss > PlayerHpFloor * Player.MaxHp;
+		var why = playerCritical ? SnarlWhy.Floor : SnarlWhy.Situation;
 		if (nextHitFells)
 		{
 			shouldSnarl = false;
@@ -534,12 +542,13 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 		}
 		else if (fallOnly)
 		{
-			return false;
+			return !playerCritical && PullTarget(Player, familiar!, false, out act);
 		}
 		else if (!playerCritical && !playerHoldsWindow)
 		{
 			shouldSnarl = true;
 			shouldChallenge = false;
+			why = SnarlWhy.Window;
 		}
 
 		// A660, A724 (concept 21, K3): an enemy running to another arrives within a GCD and blows up there (the Ogre's
@@ -551,6 +560,7 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 		{
 			shouldSnarl = true;
 			shouldChallenge = false;
+			why = SnarlWhy.Arrival;
 			if (_snarlForArrival != CrucibleBoard.Fight)
 			{
 				_snarlForArrival = CrucibleBoard.Fight;
@@ -576,30 +586,62 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 			}
 		}
 
-		// A582: not on a familiar that is leaving - it covers only until it is gone, and the recast would hold the next one's.
-		if (shouldSnarl && !FamiliarLeaving)
+		// K9 rule 5: a Snarl by the situation waits while your target comes to you under Enmity Up - whoever provoked.
+		if (shouldSnarl && why == SnarlWhy.Situation && ArrivalPending(Player, out var coming))
 		{
-			if (SnarlPvE.CanUse(out act, skipTargetStatusNeedCheck: true))
+			shouldSnarl = false;
+			if (EnmityNoteDue(EnmityNote.Waits, coming!.GameObjectId))
 			{
-				return true;
+				DefenseTrace.Line($"Snarl waits: {coming.Name} comes to you under Challenge, {_reachDistance:F1} y off");
 			}
 		}
 
-		if (shouldChallenge && IsFamiliarTanking(familiar))
+		// A582: not on a familiar that is leaving - it covers only until it is gone, and the recast would hold the next one's.
+		if (shouldSnarl && !FamiliarLeaving && SnarlPvE.CanUse(out act, skipTargetStatusNeedCheck: true))
 		{
-			if (ChallengePvE.CanUse(out act))
+			// K9 rule 6: a Snarl by the situation only when it does not take your target out of your reach.
+			var enemy = SnarlPvE.Target.Target;
+			if (why == SnarlWhy.Situation && SnarlHeld(Player, familiar!, enemy, out var held))
 			{
-				if (nextHitFells)
+				act = null;
+				if (EnmityNoteDue(EnmityNote.Held, held!.GameObjectId, once: true))
 				{
-					TraceHorn($"Challenge: {CurrentPet} holds {familiar!.CurrentHp} HP, it would lose {familiarLoss:F0} in the "
-						+ $"{window:F0} s Snarl and Challenge share (largest hit in this fight {_familiarLargestHit}), you {playerLoss:F0}");
+					DefenseTrace.Line(_pullOpen
+						? $"Snarl held: {held.Name} stands out of your reach of {Reach} y - the pull needs Snarl by its arrival"
+						: $"Snarl held: {held.Name} would walk to {CurrentPet}, {ObjectHelper.EdgeDistance(familiar!, held):F1} y from it "
+							+ $"and {ObjectHelper.EdgeDistance(familiar!, Player):F1} y from you - out of your reach of {Reach} y");
+				}
+			}
+			else
+			{
+				if (EnmityNoteDue(EnmityNote.Snarl, (ulong)why))
+				{
+					DefenseTrace.Line(SnarlLine(why, playerHp, familiarHp, playerLoss, playerWindow));
 				}
 
+				ForgetEnmityNote(EnmityNote.Held);
+				SnarlChosen(enemy);
+
 				return true;
 			}
 		}
 
-		return false;
+		if (shouldChallenge && IsFamiliarTanking(familiar) && ChallengePvE.CanUse(out act))
+		{
+			if (EnmityNoteDue(EnmityNote.Challenge, nextHitFells ? 1ul : 0ul))
+			{
+				DefenseTrace.Line(nextHitFells
+					? $"Challenge: {CurrentPet} holds {familiar!.CurrentHp} HP, it would lose {familiarLoss:F0} in the {familiarWindow:F1} s "
+						+ $"until Challenge is ready again (largest hit in this fight {_familiarLargestHit}); you {playerLoss:F0} in "
+						+ $"{playerWindow:F1} s"
+					: $"Challenge: by the situation ({TankSwap}) - {CurrentPet} at {familiarHp:P0}, you at {playerHp:P0}");
+			}
+
+			return true;
+		}
+
+		// K9 rule 4: the pull of your target, while the familiar would not fall; PullTarget checks your window after it.
+		return !playerCritical && !nextHitFells && PullTarget(Player, familiar!, true, out act);
 	}
 	#endregion
 
@@ -835,6 +877,12 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 		{
 			if (SnarlPvE.CanUse(out act))
 			{
+				if (EnmityNoteDue(EnmityNote.Status, SnarlPvE.Target.Target?.GameObjectId ?? 0))
+				{
+					DefenseTrace.Line($"Snarl: {SnarlPvE.Target.Target?.Name} carries status 2552 (first fight of the first board)");
+				}
+
+				SnarlChosen(SnarlPvE.Target.Target);
 				return true;
 			}
 		}
@@ -1592,6 +1640,7 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 		}
 
 		FollowFamiliarHits(FamiliarLeaving);
+		FollowEnmity();
 		FollowRelief();
 		RetreatBeforeNextFight();
 		if ((UseCrucibleSafetyItems || UseCrucibleDamageItems) && DataCenter.State)

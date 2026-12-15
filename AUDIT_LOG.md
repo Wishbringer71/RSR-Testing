@@ -31657,6 +31657,111 @@ verhindert den zweiten.
   (7.5.8.23 unverändert), `run_ci_checks.py` am Merge mit der korrigierten Strukturprüfung. Die Übersetzung im
   chinesischen Client ist nicht beobachtet; sie ist Upstreams Oberfläche ohne Kampfwirkung.
 
+### A1066 · K9 als Ganzes neu: wo gekämpft wird, Heranholen, getrennte Abklingzeiten (14.12.2026)
+- *Anlass:* seine Meldung zum Upload vom 14.12.2026 (ACT-Mitschnitt 17:26 bis 17:48, `DefenseTrace.log`): Er weicht
+  Flächen aus, provoziert, damit der Gegner mitkommt, der Begleiter holt ihn kurz danach zurück, und der Gegner steht
+  lange außerhalb seiner Reichweite; der Score-Lauf war schlechter als die Läufe unter Leveling. Dazu: „was bringt es,
+  wenn ich meilenweit vom gegner entfernt stehen muss?“, „eigentlich sollte auch rsr alles automatisch machen …“, und
+  seine Rüge, ein gesamtheitliches Konzept statt Flickwerk zu liefern (kritisch nach REGEL).
+- *Messung am Mitschnitt* (Spieler über Zeile 02, Aktionen 21/22, Status 26/30, Positionen aus 21/22 und 261):
+  - Er wirkte nur Provozieren (11-mal); alle 13 Zähnefletschen und 2 weitere Provozieren mit Spurzeile wirkte RSR.
+  - Getrennte Abklingzeiten: Zähnefletschen 0,75 s und 1,8 s nach Provozieren (17:39:12,03/12,78; 17:39:30,23/32,01),
+    dieselbe Aktion nie unter 15,0 s; das Aktionsblatt gibt beiden Gruppe 81 (xivapi, 46750 und 46751).
+  - Der Gegner läuft zu dem, der seine Feindseligkeit hält; Begleiter stehen im Kampf fast still (Karlabos 7 y in
+    83 s, Riesenwurm 0 y in 32 s) und folgten einmal einem Gegner, der zum Spieler lief (Behemoth 17:38:19 bis 21).
+  - Catblepus: zweimal holte RSRs Zähnefletschen den Gegner zurück, den er gerade herangeholt hatte: 14,4 s und 8,4 s
+    ohne Treffer von ihm.
+  - Score-Lauf 17:36:13: RSRs Provozieren mit „Raptor holds 1970 HP, it would lose 3336 … largest hit 553“ – der
+    Schadensstrom aller Gegner mal 15 s, ein gemeinsames Fenster, das es nicht gibt. 30 s später traf ihn ungedeckt die
+    Furchtschwemme (Status 130A „Schaden -“, 30 s), Gewitzt war verloren; ob die Deckung sie abgefangen hätte, ist
+    unbelegt (am 13.12. trug er unter Deckung Status 154B „Schaden -“ und erhielt Gewitzt).
+  - Abschnitte, in denen der Begleiter sein Ziel hielt und er einen GCD außer Reichweite stand, ohne näherzukommen
+    (Reichweite je Gegner aus seinen Grundschlägen): 14.12. fünf (42 s), 13.12. elf (58,5 s), samt eigenem Rückweg.
+- *Defekte:* D1 RSRs Zähnefletschen nach LP überschrieb jedes Provozieren sofort, auch seins; D2 kein Heranholen;
+  D3 ein Zähnefletschen zog den Gegner aus seiner Reichweite; D4 das falsche gemeinsame Fenster (A610) vergrößerte den
+  erwarteten Verlust des Begleiters und löste Provozieren aus (Score-Lauf); D5 Zähnefletschen schrieb keine Spurzeile.
+- *Konzept:* K9 in Konzept 21 als Ganzes neu (Mechanik, Anforderungen, tragende Annahmen, Regeln 0 bis 6,
+  Selbstkontrolle, Optionen O0 bis O6 mit SWOT, Falsifikation, Gegenthese); Konzept 01 „Tanken“ auf Wirktexte, Zyklus
+  und Verweis gekürzt. Verworfen: O2 (nur Fenster), O3 (ohne Heranholen, gegen seine Vorgabe), O5 (Gegner immer beim
+  Spieler, Deckung fehlt), O6 (immer beim Begleiter, Lücken bleiben).
+- *Gebaut:* `BST_Reborn.FamiliarTankSwapAbility` rechnet je Halter sein Fenster (Begleiter bis Provozieren bereit,
+  Spieler bis Zähnefletschen bereit, je plus `GetHealLeadTime`; ohne Zähnefletschen auf diesem Horn dessen ganze
+  Abklingzeit), der Verlust darin mindestens der größte Treffer des Halters in diesem Kampf, für dich neu gemessen (ein
+  Fenster aus Vorlauf allein deckt mit einer Rate keinen schweren Einzeltreffer); neue Teildatei `BST_Reborn.Enmity.cs`: Reichweite des Ziels je Bild (`Shieldsplitter`, Trefferkreis zu
+  Trefferkreis), Heranholen (Regel 4) samt Selbstkontrolle je Art und Gebiet, Abwarten der Ankunft (5), Lageprüfung
+  vor einem Zähnefletschen nach Lage (6), Spurzeilen „pull-in: …“, „Snarl: …“, „Snarl waits: …“, „Snarl held: …“,
+  „Challenge: …“, auch für das Zähnefletschen gegen Status 2552. `ObjectHelper.EdgeDistance` aus
+  `StatusHelper.TankProtection` an die allgemeine Stelle gezogen, `KillOrder.OwnSpeed` für die Ankunftsschätzung.
+  Optionstexte von „Use Snarl and Challenge …“ und „Only use Snarl and Challenge on Last Horn“ nennen das neue Verhalten.
+- *Eigenes Code-Review* (fünf Befunde): (1) Die Selbstkontrolle maß den Abstand; wer nach dem Heranholen weiter
+  ausweicht, hätte einen folgenden Gegner als „did not come“ gesperrt – jetzt an der Lage des Gegners gemessen.
+  (2) Auf einem Horn ohne Zähnefletschen gibt es nach dem Heranholen keine Ablöse; das Fenster reicht dort bis zum Tod
+  des Ziels (`GetCorrectedTTK`), unbekannt kein Heranholen (Konzept 21, K9, Regel 0). (3) Ein Ziel, das kurz niemanden
+  oder einen Dritten anvisiert, setzt die Spanne nicht mehr zurück. (4) „Snarl held“ einmal je Gegner bis zum nächsten
+  Zähnefletschen statt je GCD. (5) Der größte Treffer auf dich zählt jeden Fall der LP von Bild zu Bild, auch
+  gleichzeitige Treffer: bewusst vorsichtig, unverändert.
+- *Eigene Fehler:* (1) Ich stellte die Zähnefletschen zuerst als seine dar; er wirkte nur Provozieren (berichtigt
+  im Gespräch). (2) A610 nahm das gemeinsame Fenster aus der Abklingzeit-Gruppe des Blatts, ohne es am Spiel zu messen
+  (C252). (3) Mein erster Entwurf behob D1 bis D3 einzeln; nach seiner Rüge als ein Konzept neu gefasst.
+- *Unabhängige Prüfung* (eine Runde, frischer Hilfsagent, statisch; Konzept 21, K9): drei Befunde hoher Schwere, also
+  ein Befund am Vorgehen; zurück zur Anforderung statt Flicken. Falsche Prämissen: (P1) Regel 0 nahm an, du hältst nach
+  einem Heranholen nur, bis Zähnefletschen bereit ist – Regel 6 lässt die Ablöse aber nur durch, wenn der Begleiter
+  nahe steht; Folge war ein Heranholen bei Untergrenze plus Vorlauf und das Zurückschicken kurz nach der Ankunft
+  (Befund 1). Jetzt reicht das Fenster des Heranholens bis zu der Ablöse, die wirklich kommt: Ankunft plus Vorlauf,
+  wenn der Begleiter in deiner Reichweite von dir steht, sonst Ankunft plus Zeit bis zum Tod des Ziels – auf jedem
+  Horn dieselbe Rechnung (`PullWindowHeld`). (P2) Die Selbstkontrolle setzte bei jedem Wirken aus und zählte jede
+  Verschiebung als Laufen (Befund 2); jetzt setzt nur das Wirken aus, das beim Provozieren lief, und es zählt nur
+  Annäherung an den Ort, an dem du jetzt stehst. (P3) Ich hielt nur das Provozieren für einen Eingriff; das
+  Zurückhalten von Zähnefletschen nach 6 hält Schutz zurück (code.md) und hatte keine Selbstkontrolle (Befund 3); jetzt
+  prüft RSR nach jedem Zähnefletschen in der Lage von 6, ob der Gegner zum Begleiter läuft, und hält für eine Art, die
+  bleibt, nicht mehr zurück (Tragende Annahme d). Mittlere Befunde: (4) Regel 6 wartet bei einem Ziel außerhalb deiner
+  Reichweite nur noch, solange das Heranholen offen ist – der Text sagte das nicht, der Code hielt immer; ein
+  Zähnefletschen auf einen anderen Gegner als dein Ziel geht durch. (5) Der Vorrang von K11 Stufe 2 vor 3, K3 und 6
+  (A590) steht jetzt in K9; Code unverändert, er folgte K11. (6) Anforderung 1 nennt ihren Geltungsbereich, der
+  Tooltip von „Only use Snarl and Challenge on Last Horn“ den Preis des Heranholens auf den anderen Hörnern. (7) Die
+  Vorhersage „crucible-snarl-states-reason“ war ein Surrogat (jede Zeile entsteht aus derselben Funktion) und ist
+  ersetzt durch „crucible-snarl-leaves-you“; die Lage von „crucible-pull-arrives“ trifft nicht mehr die Zeile „did
+  not go off“. Niedrige: (8) Zustand nach einer Pause von RSR verworfen; (11) Präfix „pull-in:“, weil „pull:“ die Spur
+  des Kampfbeginns führt (`PullGuard`), „did not go off“ und der Beginn einmal je Ziel, das Zähnefletschen gegen Status 2552 mit
+  eigenem Schlüssel der Spur; (12) mit 6 erledigt. Ohne Änderung: (9) Abwarten nach 5 im ersten GCD einer Spanne – ob
+  das Ziel kommt, zeigt erst dieser GCD, und 1 und 3 gehen vor; (10) größter Treffer bewusst vorsichtig. Eine
+  zweite Runde gibt es nicht; die Korrekturen sind ungeprüft.
+- *Vorhersage:* `predictions/2026-12-14.json` (A1066): nach „pull-in: Challenge on …“ folgt „pull-in: … arrived after
+  … s“; kein „did not come“ (Tragende Annahme a); kein „Snarl check: … stayed by you“ (Tragende Annahme d). Im
+  ACT-Mitschnitt: nach einer Spurzeile „pull-in: Challenge on“ trifft der
+  Spieler das Ziel binnen Ankunft und eines GCD; kein Zähnefletschen zwischen Provozieren und Ankunft außer mit Grund
+  „floor“ oder „would lose“; die Lücken nach einem Ausweichen unter 8 s statt 8,4 bis 14,4 s [Schätzung: rund 5 s].
+  Ein „Challenge: … holds N HP, it would lose L“ nur mit N ≤ L bei einem Fenster aus Vorlauf und Restzeit.
+- *Prüfgrad:* statisch und Compile; im Spiel nicht beobachtet. Die Wirkung im Kampf zeigen die Spurzeilen und der
+  ACT-Mitschnitt des nächsten Uploads.
+
+### A1067 · Upload 14.12.2026: allgemeine Auswertung (Spur, gelernte Tabellen, Vorhersagen) (14.12.2026)
+- *Anlass:* Skill `upload-auswertung`, nach seiner Frage zur Feindseligkeit im Crucible (A1066). Eine Sitzung,
+  17:27:31 bis 17:48:16, Build 3281c04af (7.5.8.23), drittes Brett, sechs Kämpfe (14, 15, 17, 18, 19, 21).
+- *Im Kampf:* kein Tod des Spielers, kein gefallener Begleiter („run recorded … 14 familiars, 0 fell, won“);
+  27 Tode im Mitschnitt, alle Gegner.
+- *Zeilenarten* (907 Zeilen, je Art gezählt): bekannt und wie gebaut „dynamic rotation … refused by the game without a
+  reason“ (43, fast alle in den ersten Sekunden eines Kampfs, Abstand zum Ziel laut Mitschnitt 0,4 bis 5,8 y, also
+  nicht außer Reichweite; einmal je Aktion, Ziel und Kampf, A957, A1058), „request without an answer“ (64, A1036),
+  „horn relief … gone … after it was sent off“ (13, A708, A800). Kein Zähnefletschen schrieb eine Zeile (D5 in A1066).
+- *Gelernte Tabellen* gegen den Upload vom 13.12.: 19 von 62 Dateien geändert oder neu, alle Zuwächse aus den sechs
+  Kämpfen; `CrucibleFightNet` Kampf 15 von 61 auf 62 % passt zur Spurzeile „net loss 62 %“. Neu
+  `CrucibleFamiliarRuns.json` (A1062). Aus `TankbusterMarkerWithoutHit` und `…Game` fiel der Marker
+  `tank_lockon02k1` im Gebiet 1341: Um 17:43:03 folgte ihm ein gezielter Treffer auf den Spieler (Gesang der
+  Gemarterten, 8 %); die Sperre hob sich wie gebaut (A338, A340).
+- *Vorhersagen* (`evaluate_predictions.py`): 140, davon 50 beobachtet, 84 offen (Inhalt nicht gespielt), 3 ungebunden
+  (A1066, jünger als der Build), 3 widerlegt:
+  - `series-revisions-head` (A1047) und `crucible-revisions-head` (A1050): fehlerhaft gefasst, schon in A1058 benannt
+    („NOT READABLE“ im Kopf entsteht vor der Anmeldung, A738).
+  - `crucible-tp-weighed` (A1026): fehlerhaft gefasst. Ihre Situation trifft jede Ladenzeile eines TP-Teils, auch
+    Käufe aus anderen Schritten: Genji-Handschuhe um 17:37:21 als Schutz gegen Paralyse (Schritt 2, „immune to …“),
+    Schattenmantel um 17:45:23 für Punkte vor dem Endkampf. Dort wiegt RSR keinen Wert, die TP gehören nicht in die
+    Zeile. Die gewogene Zeile um 17:45:13 nennt sie („~0,1 TP a second more“). Nach der REGEL benannt, nicht
+    umgeschrieben.
+- *Umfang:* Zeilenarten 907 von 907 Zeilen; gelernte Tabellen 62 von 62 Dateien verglichen, die 19 geänderten
+  inhaltlich; Vorhersagen 140 von 140.
+- *Prüfgrad:* Analyse an Spur, Tabellen und Mitschnitt.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
@@ -32063,3 +32168,4 @@ geben den Stand vom 14.10.2026 wieder.
 | C249 | A1059 und Konzept 21: „Safe win erfüllt die Vorgabe schon“ (Z27), Antwort auf seine Frage, warum Safe win keinen besseren Rang bringt als Level | Widerrufen in A1060: Die Bauart erfüllte Z27, aber nicht seine Frage; ein Kader aus den Rangniedrigsten bekommt keine Punkte für In Unterzahl. Seine Präzisierung (Z28): sicher, dann bestmöglicher Score. |
 | C250 | Konzept 21 und Commit c8a407cc8 (A1062, erste Fassung): „Ein verlorener oder verlassener Lauf zählt als nicht getragen“; Score wählt nach Chance mit und ohne Rast | Widerrufen in A1062 nach der Prüfrunde: Der Code schrieb einen Lauf als beendet, sobald der Endkampf endete, auch bei gefallenem Spieler oder Verlassen mitten im Endkampf; die Rast-Variante baute auf Rasten, die K10 nicht zusagt. Neu: Ausgang je Lauf (gewonnen nur bei lebendem Spieler im Brett), keine Rast-Wiedergabe. |
 | C251 | A1054 (13.12.2026): main nicht gemergt, weil dort `check_release_note.py` anschlage und das Pre-Push-Gate main nicht durchließe | Widerrufen in A1064: Das Gate überspringt `check_release_note` bei einem Push auf main. Was main tatsächlich sperrte, waren Prüfungen, deren Behebung nur im Arbeits-Branch lag (`scan18.py`, `check_doc_references.py`, `check_bmr_contract.py`); die Entscheidung, main mit dem PR nachzuziehen, bleibt, ihr Grund ist ein anderer. |
+| C252 | A610 (06.11.2026) und Konzept 01, „Tanken“: Zähnefletschen und Provozieren teilen ihre Abklingzeit (Gruppe 81, 15 s), nach einem Wechsel hält der neue Halter das ganze Fenster | Widerrufen in A1066: Der Mitschnitt vom 14.12.2026 zeigt Zähnefletschen 0,75 s und 1,8 s nach Provozieren; jede Aktion hat ihre eigene Abklingzeit von 15 s. Das Fenster eines Halters endet, wenn der Gegenwechsel bereit ist (Konzept 21, K9, Regel 0). |

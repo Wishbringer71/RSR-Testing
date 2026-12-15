@@ -1,6 +1,6 @@
 # BST — Abhängigkeitsmatrix
 
-Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-06; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
+Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-14; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
 
 - Basisrotation: `BeastmasterRotation`
 - Rotation: `RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs`
@@ -142,6 +142,7 @@ direkt: 33 · nur gelesen: 1 · ungenutzt: 6 · über andere Aktion: 8
 | Brutal Rage | Regel prüft | Risen Fall |
 | Calamity | StatusNeed Sunstrider | Brutal Rage |
 | Calamity | StatusNeed Sunstrider | Risen Fall |
+| Challenge | Regel sperrt vorher | Snarl |
 | Cloud Skim | StatusNeed CloudKinship | Status CloudKinship |
 | Cloud Skim | StatusNeed CloudKinship_4646 | Status CloudKinship_4646 |
 | Cloud Skim | StatusNeed CloudKinship | Status CloudKinship |

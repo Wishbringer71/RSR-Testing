@@ -462,36 +462,177 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
   gerufenen Gegner (K2) oder ein Rudel – so hat er es am 04.11.2026 um 19:04 selbst getan. *Gegenthese:* Gegenstände
   sind ein Vorrat für das ganze Brett. Teilweise: Sicherheitsgegenstände gehen nur in der Gefahr; Schadensgegenstände
   nur auf gerufene Gegner oder vor dem Endgegner. Der Punktezuschlag ohne Gegenstände steht dagegen: Option.
-- *K9 – Feindseligkeit (Zähnefletschen, Provozieren).* Gebaut (A550; oben, „Tanken"): ab Werk an, Provozieren dazu am
-  größten Treffer des Kampfs. Neu belegt (Wiki): Hält der Begleiter die Feindseligkeit, trägt er
-  die Schwächungen vermeidbarer Flächen und nimmt aus ihnen keinen Schaden. Zähnefletschen schützt dich also auch dort,
-  wo du nicht ausweichst. *Gegenthese:* Seine LP bleiben über das Brett stehen, ein gefallener fehlt. Teilweise:
-  Provozieren vor seinem Fall (am größten bisher gesehenen Treffer, nicht an festen 30 %) hält ihn; die Campsite heilt
-  dich allein am meisten (gemessen +30 % bei geteilter Rast), also kostet verteilter Schaden dort Heilung. Empfehlung:
-  die Einstellung ab Werk an, auf dem letzten Horn, mit Provozieren am größten Treffer; Loop bei der Umsetzung.
-  - *Provozieren auf jedem Horn (A1021; TODO „Sirenen-Kampf fällt Begleiter“):* Provozieren nimmt die Feindseligkeit
-    auf jedem Horn zurück, sobald der Begleiter fallen würde und du nicht. Fallen würde er, wenn seine LP nicht mehr
-    decken als den größten Treffer des Kampfs oder seinen Verlust über das gemeinsame Fenster von Zähnefletschen und
-    Provozieren. Zähnefletschen bleibt ab Werk auf das letzte Horn beschränkt.
-    - *Grund:* Am 06.12.2026 fiel in 3 von 5 Läufen ein Begleiter im Sirenen-Kampf: der Raptor (erstes Horn, kam mit
-      1300 von 2595 LP, „Wilder Angriff“ 684), die Schaudermilbe (erstes Horn) und der Cu Sith. Die Schutzregel griff nicht,
-      weil „Only use Snarl and Challenge on Last Horn“ (Upstream 07f9f7daf, ab Werk an, in A550 übernommen) auch Provozieren
-      sperrte. Ein gefallener Begleiter fehlt für den Rest des Bretts und kostet 250 Punkte.
-    - *Was im Kampf anders wird:* Die Sirene greift dich statt des Begleiters an. Ihre Auto-Angriffe kosten etwa 100 bis
-      115 LP je 3 s, also rund 1,5 % deiner LP. Dazu kommen „Wilder Angriff“ und die schlurfenden Ebenbilder, die
-      weiter den Begleiter treffen. Der Begleiter bleibt mit seinen LP und kämpft im Endkampf.
-    - *Nicht:* wenn deine LP an der Untergrenze stehen oder du das Fenster nicht hältst. Dann fällt der Begleiter, wie
-      der Optionstext sagt („If one of you has to die, it will be the familiar“). So am 06.12. um 11:48: Du standest bei
-      39 %, und der Cu Sith fiel.
-    - *SWOT:* Stärke: Begleiter und Punkte bleiben. Schwäche: Du nimmst den Schaden der Sirene. Chance: Der Endkampf
-      hat einen Begleiter mehr. Bedrohung: Ein großer Treffer der Sirene trifft dich statt des Begleiters; begrenzt, weil
-      Provozieren nur kommt, wenn du das Fenster hältst.
-    - *Gegenthese:* Upstream wollte Zähnefletschen und Provozieren nur beim letzten Horn. Teilweise widerlegt:
-      Zähnefletschen schiebt Schaden auf den Begleiter und bleibt deshalb beschränkt. Provozieren schützt ihn und ist
-      ohne Preis für die anderen Hörner.
-    - *Falsifikation, ausgeliefert und nichts ändert sich?* Ist Provozieren in der Abklingzeit, weil Zähnefletschen kurz
-      davor kam, fällt der Begleiter trotzdem. Messweg: „Challenge: … would lose …“ in der Spur und ein Sirenen-Kampf
-      ohne „crucible horn: … fell“.
+- *K9 – Feindseligkeit: wer die Treffer nimmt und wo gekämpft wird (Zähnefletschen, Provozieren).* Gebaut A550, A582,
+  A610, A1021; als Ganzes neu gefasst in A1066 (14.12.2026), nach seiner Meldung, der Begleiter ziehe den Gegner aus
+  deiner Reichweite, und seiner Rüge, das nicht wieder zu flicken. Nur der Beastmaster im Crucible hat diese Aktionen;
+  eine höhere Stufe (alle Jobs, Rolle) bleibt deshalb leer (CLAUDE.md, „Universell zuerst“).
+  - *Mechanik* (Wirktexte: Konzept 01, „Tanken“; gemessen am Mitschnitt vom 14.12.2026, drittes Brett):
+    1. Der Gegner läuft zu dem, der seine Feindseligkeit hält. Der Begleiter steht im Kampf fast still (Karlabos 7 y
+       Weg in 83 s, Riesenwurm 0 y in 32 s) und folgt einem Gegner, der zu dir läuft (Behemoth 17:38:19 bis 17:38:21,
+       rund 3 y). Unter Zähnefletschen wird also dort gekämpft, wo der Begleiter steht, unter Provozieren dort, wo du
+       stehst. Ein Zähnefletschen bei Begleiter am Gegner lässt ihn stehen (17:38:25,8, Begleiter 3,8 y vom Gegner,
+       Mitte zu Mitte; der Mitschnitt kennt keine Trefferkreise).
+    2. Zähnefletschen und Provozieren haben je eine eigene Abklingzeit von 15 s, obwohl das Aktionsblatt beiden die
+       Gruppe 81 gibt (46750, 46751): Zähnefletschen kam 0,75 s und 1,8 s nach Provozieren (17:39:12,03 und 12,78;
+       17:39:30,23 und 32,01), dieselbe Aktion nie unter 15,0 s. Die Aussage von A610, beide teilten ihre Abklingzeit,
+       ist widerlegt (C252).
+    3. Beide treffen einen Gegner bis 25 y (CastType 1). Provozieren gibt dir „Erhöhte Feindseligkeit“ (30 s) und
+       beendet „Gedeckt“; Zähnefletschen gibt dir „Gedeckt“ (45 s) und nimmt „Erhöhte Feindseligkeit“. Nach
+       Zähnefletschen hält der Begleiter die Feindseligkeit über die 15 s von Drohen hinaus (17:38:42 bis 17:39:12, bis
+       zum nächsten Provozieren). Hält er sie ohne Zähnefletschen, weil er mehr Feindseligkeit aufgebaut hat, deckt er
+       dich nicht (Fliegenfalle, 17:38:08).
+    4. Unter Deckung traf dich am 14.12. einer von 56 Treffern der Gegner. Gewitzt (1.250 Punkte) verwirkte „Schaden -“
+       (Status 130A, 30 s) aus der Furchtschwemme eines Sahagin-Ebenbilds um 17:36:44, ungedeckt. Am 13.12. um 17:42:30
+       trug der Spieler unter Deckung 4 s „Schaden -“ mit Status 154B (Agonales Klammern), und der Lauf erhielt
+       Gewitzt (12.231 Punkte): Nicht jede Schwächung dieses Namens zählt. Dass ein deckender Begleiter die Schwächung
+       einer vermeidbaren Fläche statt deiner trägt (Wiki, oben „Regeln des Spiels“), zeigt keiner der drei Mitschnitte
+       mit Crucible-Läufen (07., 13., 14.12.2026): Kein Begleiter trug dort eine (unbelegt).
+    5. Deine Reichweite ist die deiner Grundschläge (Schildspalter, Aktionsdaten zur Laufzeit), von Trefferkreis zu
+       Trefferkreis.
+  - *Anforderungen* (Vorgabe → prüfbares Kriterium → Stelle in „Was gilt“ → Beleg → Messweg):
+
+    | Vorgabe | Kriterium | Stelle | Beleg | Messweg |
+    |---|---|---|---|---|
+    | Sicherheit vor Schaden (CLAUDE.md, „Spielweise“); Optionstext „If one of you has to die, it will be the familiar“ | An deiner Untergrenze trägt der Begleiter alles, auch bis zu seinem Fall – auf einem Horn mit Zähnefletschen (ab Werk nur das letzte; auf den anderen nur Provozieren nach 2, und Heranholen nur, wenn du bis zum Tod des Ziels hältst) | 1 | A550 | Spur „Snarl: … your HP at the floor“ |
+    | Ein Begleiter fehlt für den Rest des Bretts (A1021) | Provozieren, bevor sein Verlust bis zur Bereitschaft von Provozieren ihn fällt, wenn du deinen hältst | 2 | 06.12.2026, drei gefallene Begleiter im Sirenen-Kampf | „Challenge: …“, kein „crucible horn: … fell“ |
+    | „wenn ich vom gegner aufgrund flächenschaden weg muss, sollte er mir folgen“ (14.12.2026) | Hält der Begleiter dein Ziel und stehst du einen GCD außer Reichweite, ohne näherzukommen, holt Provozieren es zu dir – wenn du es bis zu der Ablöse hältst, die danach wirklich kommt | 0, 4 | Catblepus 17:39:05 bis 17:39:27 | „pull-in: … arrived after … s“ |
+    | „danach kann gerne sofort wieder der begleiter die aggro haben, falls notwendig oder besser“ | Nach der Ankunft gilt wieder Schutz nach Lage; notwendig (1, 3) sofort, auch vorher | 5, 6 | – | „Snarl: …“ nach „arrived“ |
+    | „was bringt es, wenn ich meilenweit vom gegner entfernt stehen muss?“ | Kein Zähnefletschen, das den Gegner aus deiner Reichweite zieht, außer es ist notwendig | 5, 6 | 17:39:12,78 und 17:39:32,01 | Mitschnitt: keine Lücke über einen GCD nach einem Zähnefletschen nach Lage bei stehendem Spieler (die Spur kennt deine Bewegung nicht) |
+    | „rsr alles automatisch …, so dass ICH überhaupt gar nicht eingreifen müsste“ | 4 ohne dein Zutun; dein eigenes Provozieren gilt wie RSRs (5 liest den Zustand, nicht die Herkunft) | 4, 5 | 11 Provozieren von Hand am 14.12. | „pull-in: …“ ohne Eingabe |
+    | Punkte (K15): Gewitzt, Keine Verluste | Kein Wechsel auf ein Fenster, das es nicht gibt; Heranholen nur, wenn Zähnefletschen bis zur Ankunft bereit ist | 0, 4 | Score-Lauf 14.12.2026: Gewitzt nach RSRs Provozieren verloren | Bonuszeile der Wertung |
+    | Eingriff mit Selbstkontrolle (code.md, „Entscheidung zur Laufzeit“) | Kommt der Gegner nach Provozieren nicht näher, kein Heranholen mehr für seine Art | 4 | – | „pull-in: … did not come“ |
+    | Eingriff mit Selbstkontrolle: Schutz zurückhalten (code.md, ebenda) | Bleibt ein Gegner nach Zähnefletschen bei dir, statt zum Begleiter zu laufen, hält 6 für seine Art nicht mehr zurück | 6 | – | „Snarl check: … stayed“ |
+
+  - *Tragende Annahmen:* (a) Der Gegner läuft nach Provozieren zu dir – gemessen dreimal am 14.12. (17:38:19,
+    17:39:12, 17:39:30), mit rund 4 bis 5 y je Sekunde [Schätzung: zwei Strecken]; wo sie nicht trägt (ein Gegner, der
+    nicht läuft oder aus Abstand wirkt), fängt die Selbstkontrolle sie. (b) Der Begleiter folgt dem Gegner – einmal
+    gemessen; die Regel hängt nicht an ihr: Folgt er nicht, kommt kein Zähnefletschen nach Lage (6), und du trägst, bis
+    1 oder 3 greift. (c) Getrennte Abklingzeiten – zweimal gemessen; der Code liest sie ohnehin je Aktion aus dem Spiel.
+    (d) Nach Zähnefletschen läuft der Gegner zum Begleiter (Mechanik 1); auf ihr hält 6 Zähnefletschen zurück. Wo sie
+    nicht trägt, fängt sie die Selbstkontrolle von 6 nach dem ersten Zähnefletschen auf diese Art.
+  - *Was gilt* (eine Entscheidung je Bild, im Crucible mit Begleiter draußen, in dieser Reihenfolge):
+    0. *Fenster:* Wer nach einem Wechsel hält, hält bis zu der Ablöse, die dann wirklich kommt. Der Begleiter hält, bis
+       Provozieren wieder bereit ist, plus Vorlauf (`GetHealLeadTime`, ein GCD und die Zeit bis zum nächsten
+       Webfenster); Provozieren nach 2 hängt nicht davon ab, wo jemand steht. Du hältst nach Provozieren nach 2 oder
+       nach Lage, bis Zähnefletschen wieder bereit ist, plus Vorlauf – das Maß von 3, dessen Zähnefletschen kommt, gleich
+       wo der Gegner steht. Nach einem Heranholen (4) kommt die Ablöse nach Lage nur, wenn 6 sie durchlässt: Steht der
+       Begleiter in deiner Reichweite von dir, hältst du bis zur Ankunft plus Vorlauf (Zähnefletschen ist dann bereit,
+       4 verlangt es); sonst lässt 6 kein Zähnefletschen durch, und du hältst bis zum Tod des Ziels (korrigierte Zeit
+       bis zum Tod, `GetCorrectedTTK`; unbekannt: kein Heranholen). Ebenso auf einem Horn, auf dem kein Zähnefletschen
+       kommt („Only use Snarl and Challenge on Last Horn“). Der Verlust in einem Fenster ist der größere aus gemessener
+       Rate beim Halten mal Fenster und größtem Treffer dieses Kampfs (Maße unten, „Messung“). Für Provozieren nach 2
+       auf einem Horn ohne Zähnefletschen gilt dessen volle Abklingzeit (A1021) – ohne Provozieren fiele der Begleiter;
+       der Preis ist, dass du danach ohne Ablöse hältst wie bei jedem Gegner, der dich von sich aus angreift. *Warum
+       nicht bis Zähnefletschen bereit ist, auch nach dem Heranholen:* Dann holt RSR heran, solange deine LP einen
+       Vorlauf über der Untergrenze tragen; steht der Begleiter weit weg, hält 6 die Ablöse zurück, und 3 schickt den
+       Gegner kurz nach der Ankunft zurück – beide Aktionen verbraucht, kaum ein Schlag gelandet, die Deckung
+       während des Laufs verloren (unabhängige Prüfung von A1066, Befund 1).
+    1. *Untergrenze:* Stehen deine LP an der Untergrenze, trägt der Begleiter alles (Zähnefletschen), auch bis zu seinem
+       Fall – dein Fall beendet den Lauf, seiner kostet ihn.
+    2. *Fall des Begleiters:* Würde ihn sein Verlust im Fenster fällen und hältst du deins über der Untergrenze,
+       Provozieren, auf jedem Horn (A1021); kein Zähnefletschen auf ihn.
+    3. *Du hältst dein Fenster nicht:* Zähnefletschen, gleich wo der Gegner dann steht – Sicherheit vor Schaden.
+       Ebenso die Ankunftsregel aus K3 (Zähnefletschen vor einer Explosion) und das Zähnefletschen gegen Status 2552
+       im ersten Kampf des ersten Bretts.
+    4. *Heranholen:* Hält der Begleiter dein Ziel, stehst du seit einem GCD außerhalb deiner Reichweite und bist ihm in
+       dieser Zeit nicht nähergekommen, Provozieren. Nur wenn du das Fenster des Heranholens (0) hältst, Zähnefletschen bis zur Ankunft
+       bereit ist oder auf diesem Horn ohnehin nicht kommt, und die Art des Gegners in diesem Gebiet nicht schon einmal
+       nicht kam. Die Ankunft schätzt RSR mit deiner eigenen gemessenen Laufgeschwindigkeit (`KillOrder`, A730): Die
+       gemessenen Gegner liefen langsamer (Tragende Annahme a), die Schätzung kommt also eher zu früh und verlangt
+       Zähnefletschen eher früher; ohne gemessene Geschwindigkeit muss es schon bereit sein. Provozieren trifft das
+       Ziel, das RSR für Einzelziele wählt (allein: das gefährlichste je LP, A541); ist das nicht dein Ziel, holt es
+       nichts heran.
+    5. *Ankunft abwarten:* Trägst du „Erhöhte Feindseligkeit“ und läuft dein Ziel auf dich zu, kommt kein Zähnefletschen
+       nach Lage, bis es in deiner Reichweite ist – gleich, wer provoziert hat. 1 und 3 gehen vor.
+    6. *Schutz nach Lage* (die Einstellung: Schwellen oder Vergleich der LP): Zähnefletschen nur, wenn es dein Ziel
+       nicht aus deiner Reichweite zieht. Steht dein Ziel außerhalb deiner Reichweite, zieht Zähnefletschen es nicht
+       weiter weg, nimmt aber die Abklingzeit, die 4 bis zur Ankunft braucht: Es wartet, solange das Heranholen offen
+       ist (der Begleiter hält dein Ziel, du hältst das Fenster des Heranholens, seine Art ist nicht gescheitert), und
+       kommt sonst. Steht dein Ziel in deiner Reichweite, geht es durch, wenn es einen anderen Gegner trifft als dein
+       Ziel (der getroffene läuft zum Begleiter; dein Ziel bleibt, wo es ist, und die Deckung nimmt seine Treffer), wenn
+       der Begleiter in deiner Reichweite von dir steht (der Gegner läuft neben dich) oder in deiner Reichweite von
+       deinem Ziel (es muss kaum laufen). Sonst hält 6 zurück, und du trägst, bis 1 oder 3 greift. Für eine Art, die nach Zähnefletschen nicht zum Begleiter lief (Selbstkontrolle unten), hält 6 in diesem
+       Gebiet nicht mehr zurück.
+    *Vorrang von K11 Stufe 2:* Auf einen knappen Endkampf-Heiler kommt vor dem Endkampf kein Zähnefletschen außer dem
+    nach 1 (A590) – auch nicht nach 3, nach der Ankunftsregel aus K3 oder nach 6. Du trägst dann bis zur Untergrenze;
+    dort deckt er dich wieder (Preis in K11).
+    Unverändert gelten: kein Zähnefletschen auf einen Begleiter, der geht (A582), kein Wegschicken eines deckenden
+    Begleiters im Zyklus (A530; beide Konzept 01, „Tanken“), Zähnefletschen ab Werk nur auf dem letzten Horn.
+  - *Ab Werk an* (A550): Ohne Tank greift der Gegner nur dich an. Fällst du, ist der Lauf verloren; fällt ein Begleiter,
+    fehlt nur er bis zum Horn der Rückkehr. Seine LP sind ein zweiter Vorrat, und Sicherheit geht vor. *Preis:* LP
+    bleiben über das ganze Brett stehen (gemessen 04.11.2026), und die Campsite heilt dich allein um 90 %, mit einem
+    Begleiter je 45 %, mit zweien je 30 % (consolegameswiki): Verteilter Schaden kostet dort Heilung.
+  - *Selbstkontrolle* (code.md, „Entscheidung zur Laufzeit“). Zwei Eingriffe schaden, wenn ihre Annahme nicht trägt:
+    das Provozieren (4; es kostet die Deckung) und das Zurückhalten von Zähnefletschen (6; es kostet Schutz). Jeder
+    fällt nach seinem ersten Fehlschlag für die Art des Gegners bis zum Verlassen des Gebiets weg.
+    - *Heranholen (4):* Nach Provozieren muss das Ziel in jedem GCD näherkommen, bis es in deiner Reichweite ist –
+      gemessen an seiner eigenen Lage gegen den Ort, an dem du jetzt stehst, nicht am Abstand, weil du währenddessen
+      weiter ausweichen kannst; eine Verschiebung ohne Annäherung (seitwärts, von dir weg) zählt nicht. Nur ein Wirken,
+      das beim Provozieren schon lief, setzt die Messung aus (ein wirkender Gegner läuft nach dem Wirken). Steht es
+      einen GCD lang, ohne näherzukommen, oder beginnt es ein neues Wirken, ohne näherzukommen – es wirkt aus Abstand –,
+      oder wendet es sich nicht dir zu, ist das Heranholen für seine Art gescheitert: kein Heranholen mehr, das Abwarten
+      (5) endet. Das Abwarten endet ebenso nach deinem eigenen Provozieren, sobald der Abstand einen GCD lang nicht
+      sinkt. Holt ein Zähnefletschen nach 1 oder 3 das Ziel vorher zurück, ist das kein Fehlschlag.
+    - *Zurückhalten (6):* Nach jedem Zähnefletschen, gleich nach welcher Regel, auf ein Ziel in deiner Reichweite, von
+      dem der Begleiter außerhalb deiner Reichweite stand – die Lage, in der 6 zurückhält –, muss das Ziel binnen eines
+      GCD dem Begleiter näherkommen (Wirken wie oben). Tut es das nicht, trägt Annahme (d) für seine Art nicht: 6 hält
+      für sie nicht mehr zurück.
+    - War RSR länger als einen GCD aus, gelten die Messungen davor nicht mehr: Beobachtung und Heranholen beginnen neu.
+    Jeder Schritt steht in der Spur: „pull-in: …“, „arrived after … s“, „did not come“, „Snarl check: …“; jedes
+    Zähnefletschen mit seinem Grund. Präfix „pull-in“, weil „pull:“ die Spur des Kampfbeginns führt (`PullGuard`).
+  - *Messung* (aus A550, A582, A610; der größte Treffer auf dich neu in A1066, weil das Fenster jetzt oft nur der Vorlauf
+    ist und eine Rate darüber keinen einzelnen schweren Treffer deckt): Dein größter Treffer in diesem Kampf als größter
+    Fall deiner LP von einem Bild zum nächsten. Größter Treffer eines Begleiters in diesem Kampf als größter Fall
+    seiner LP von einem Bild zum nächsten; ein Fall auf 0 LP ohne Treffer zählt nicht (der Rückzug zeigt ihn ein Bild
+    lang mit 0 LP; am 05.11.2026 machte das jeden Begleiter mit höchstens 608 LP zu einem, „der am nächsten Treffer
+    fällt“, und Provozieren folgte jedem Zähnefletschen). Rate beim Halten je Kampf, für den Begleiter je Begleiter,
+    gemessen, solange er mindestens einen GCD hält; davor der gemessene Schadensstrom der Gegner (`EnemyDanger`, A541).
+  - *Im Kampf* (14.12.2026, drittes Brett):
+    - Catblepus, 17:39:05 bis 17:39:32: Du gingst unter Deckung bis 27 y weg (seine Flächen um sich: Bestialisches
+      Brüllen, Nahe Explosion), provoziertest um 17:39:12,03, der Catblepus lief 5 y auf dich zu, und RSRs
+      Zähnefletschen 0,75 s später drehte ihn zum Begleiter zurück: 14,4 s ohne Treffer. Um 17:39:30,23 dasselbe aus
+      10 y, 8,4 s ohne Treffer. Nach dieser Fassung: Heranholen um 17:39:08 (ein GCD ohne Annäherung), kein
+      Zähnefletschen, bis er dich erreicht; danach Zähnefletschen nur, wenn Karlabos bei ihm steht – er stand 10,6 y
+      entfernt still, also hältst du. [Schätzung: Lücke rund 5 s statt 14,4 s, bei 4 bis 5 y je Sekunde über 20 y.]
+    - Sahagin-Kampf (Score), 17:36:13: RSR provozierte, weil der Raptor „3336 LP in 15 s“ verlöre – der Schadensstrom
+      aller Gegner mal das gemeinsame Fenster, das es nicht gibt. Provozieren war bereit; das Fenster ist der Vorlauf,
+      der Verlust darin der größte Treffer (553) oder wenig mehr [Schätzung: rund 560 bei einem Vorlauf von 2,5 s], bei
+      1.970 LP des Raptors: kein Provozieren, die Deckung bleibt. Ungedeckt traf dich 30 s später die Furchtschwemme,
+      und Gewitzt war verloren; ob die Deckung sie abgefangen hätte, ist unbelegt (Mechanik 4).
+    - Wie oft 4 greift: am 14.12. in 5 Abschnitten (42 s), am 13.12. in 11 (58,5 s), in denen der Begleiter dein Ziel
+      hielt und du einen GCD außer Reichweite standest, ohne näherzukommen (Mitschnitt, Reichweite je Gegner aus deinen
+      Grundschlägen); darin steckt auch dein eigener Rückweg.
+  - *Optionen:* (O0, Null) wie bisher – Zähnefletschen nach LP sofort, auch gegen dein Provozieren; die Lücken bleiben.
+    (O1, Rückbau) die Einstellung ab Werk aus – der Begleiter deckt nie, Sicherheit vor Schaden verletzt. (O2) nur das
+    Fenster (0) berichtigen – Gewitzt im Score-Lauf bleibt, dein Provozieren wird weiter sofort überschrieben. (O3) 0
+    und 5 ohne Heranholen – dein Provozieren wirkt, aber du musst eingreifen, gegen seine Vorgabe. (O4) 0 bis 6, diese
+    Fassung. (O5) der Gegner immer bei dir (Zähnefletschen nur bei 1 und 3) – volle Reichweite, aber du trägst fast
+    alles, und die Deckung, die Gewitzt schützt, fehlt. (O6) der Gegner immer beim Begleiter (kein Heranholen, du
+    läufst) – volle Deckung, die gemessenen Lücken bleiben.
+  - *SWOT von O4:* Stärken: Der Gegner bleibt in deiner Reichweite, ohne dass du eingreifst; Deckung, wo sie ihn nicht
+    wegzieht; Provozieren nur noch, wo der Begleiter wirklich fiele. Schwächen: Zwischen Provozieren und Ankunft bist du
+    ungedeckt (ein laufender Gegner schlägt nicht; andere Gegner, die dich angreifen, treffen dich, bis Zähnefletschen
+    kommt); mit einem Begleiter, der nicht folgt, trägst du nach der Ankunft bis zum Tod des Ziels, und deshalb holt RSR
+    ein Ziel mit viel Leben nur heran, wenn deine LP das tragen – sonst bleibt die Lücke, und du gehst selbst hin
+    (Annahme b trägt nicht, weil sie einmal gemessen ist). Chancen: kürzere Kämpfe, also weniger
+    Schaden insgesamt und mehr Erfahrung je Stunde beim Leveln. Bedrohungen: ein Gegner, der nicht läuft oder aus
+    Abstand wirkt (einmal je Art, dann gesperrt); Flächen um den Gegner, der nun bei dir steht – wie bei jedem Gegner,
+    den du selbst hältst; ein Begleiter, der nach dem Ende von „Erhöhte Feindseligkeit“ (30 s) die Feindseligkeit
+    zurückgewinnt, zieht den Gegner wieder weg, und nach einem GCD holt RSR ihn erneut (unbelegt, ob das vorkommt; die
+    Spur zeigt es als zweites „pull-in:“ auf dasselbe Ziel). Bilanz: Die Lücken von 8 bis 14 s je Ausweichen fallen weg; der Preis ist eine Laufzeit des
+    Gegners ohne Deckung, und die greift nur, wenn Zähnefletschen bei Ankunft bereit ist. Überwiegt.
+  - *Falsifikation:* (H1, kein Defekt) Du kannst selbst zurückgehen. Widerlegt durch seine Vorgabe (er will nicht
+    eingreifen) und den Mitschnitt: Beide langen Lücken folgten darauf, dass RSR dein eigenes Provozieren aufhob. (H2,
+    Option falsch) Das Heranholen bringt den Gegner mitten in die Fläche, der du ausgewichen bist. Widerlegt: Ein
+    wirkender Gegner läuft nicht; er läuft nach dem Wirken zu dir, also außerhalb der Fläche, die um ihn lag. Nicht
+    widerlegt: Steht dort, wo du stehst, eine eigene Gefahr, bringst du den Gegner hinein; RSR bewegt dich nicht, du
+    stehst dort ohnehin. (H3, ausgeliefert und nichts ändert sich) Wenn Provozieren nicht bereit ist (du hast es
+    gerade selbst gesetzt: dann wirkt 5), wenn dein Ziel nicht der Gegner ist, den der Begleiter hält, wenn du binnen
+    eines GCD selbst zurückgehst (dann soll nichts geschehen) und wenn der Begleiter nicht folgt (dann deckt er nach
+    der Ankunft nicht, und der Gegner bleibt bei dir).
+  - *Gegenthese:* Upstream wollte Zähnefletschen und Provozieren nur beim letzten Horn (07f9f7daf). Teilweise
+    widerlegt: Zähnefletschen schiebt Schaden auf den Begleiter und bleibt ab Werk dort; Provozieren schützt ihn (2) oder
+    holt den Gegner (4) und ist auf jedem Horn ohne Preis für die anderen Hörner.
 - *K10 – Zwischen den Kämpfen (Campsite, Laden, Weg, Rauchbombe):* bisher als „nicht RSR" ausgenommen, mit dem Grund,
   dass andere Werkzeuge es führen. Nach seiner Vorgabe vom 05.11.2026 (Spielerlebnis vor Umsetzung) ist das kein Grund
   mehr.
