@@ -31812,6 +31812,27 @@ verhindert den zweiten.
   der neuen frühen Rückkehr (jedes offene Fenster hält das Zeichnen).
 - *Prüfgrad:* Compile, Prüfskripte (`run_ci_checks.py`); im Spiel nicht beobachtet.
 
+### A1069 · Release 7.5.8.25+wsh1 und neuer Arbeits-Branch (15.12.2026)
+
+- *Auftrag:* „danach sync mit upstream. konzeptanpassungen kritisch im loop bewerten, audit, codereview,
+  fehlerbeseitigung. danach branch zu main, compile, release, neuer branch“ (15.12.2026). Sync: A1068.
+- *Release-Text:* die eigenen Änderungen seit 7.5.8.19+wsh1 nach Thema (K9, Teamwahl nach gemessenen Läufen, Laden,
+  Sage, Astrologe, Provozieren, BossMod-Bewegungen, Blicke, Wiederbelebung und Notfalldruck, Rotationsoptionen).
+  `check_release_note.py` grün. `CHANGELOG.md` nennt die vier geerbten Verhaltensänderungen; gemessen am Diff der
+  Deklarationen gegen 7.5.8.19+wsh1: keine öffentliche oder geschützte Deklaration eines öffentlichen Typs geändert
+  (die neuen öffentlichen Felder in c8a407cc8 liegen in einer privaten Klasse des internen `CrucibleBoard`).
+- *Compile:* Pre-Push-Gate grün (874eea295). PR #32 fertig gemeldet, `build.yaml` am Kopf grün (Lauf 49569549803),
+  gemergt (814d67cee); `build.yaml` per `workflow_dispatch` an `main` grün (Lauf 49569595379).
+- *Release:* `publish.yaml` per `workflow_dispatch` mit 7.5.8.25+wsh1 grün (Lauf 22). Das Release zeigt auf 814d67cee,
+  trägt `latest.zip` (4.210.206 Bytes, über die Release-API gemessen) und den Text (5.826 Zeichen).
+- *Neuer Branch:* `claude/fixes-after-7.5.8.25` von `main`. `fork-changes-in-play.md` übernimmt den Release-Text nach
+  Thema und nennt 7.5.8.25+wsh1. Ersetzt: „Snarl and Challenge over the window they share“ (die geteilte Abklingzeit
+  ist widerlegt, C252), die Ziele Safe win und Score und die Teamgröße „as few familiars as the score rewards“ (jetzt
+  nach gemessenen Läufen), die Zahl der Blicke (78, ohne nachvollziehbare Zählung; jetzt 98 und 3 umgekehrte nach
+  `GazeActions.g.cs`). `fork-changes-since-last-release.md` beginnt neu bei 7.5.8.25+wsh1.
+- *Löschfall:* `claude/fixes-after-7.5.8.19` ist vollständig gemergt; das Löschen von Refs ist dieser Sitzung gesperrt.
+- *Prüfgrad:* Workflow-Läufe, Release und Anhang über die API gemessen; das Paket ist nicht im Spiel geladen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

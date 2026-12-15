@@ -1,6 +1,6 @@
 # What this fork does differently in a fight
 
-The whole distance from upstream **7.5.8.19**, as of release `7.5.8.19+wsh1`. What a single
+The whole distance from upstream **7.5.8.25**, as of release `7.5.8.25+wsh1`. What a single
 release changed is in [`fork-changes-since-last-release.md`](fork-changes-since-last-release.md),
 which is the text of the release description; this document is the standing picture and takes
 each release's text over once it has shipped.
@@ -431,6 +431,10 @@ the low 16 bits only, and a raidwide that hit a tank harder than that could be r
 - **Red Mage raises in the burst**: `Prevent raising during burst combos` is **off by default**. In
   the burst, Vercure still waits under `Prevent healing during burst combos`, but no longer when no
   healer is alive or a member is about to die because the healers do not keep up.
+- **A raise no longer stalls the target lists.** A timed status the client shows at 0 s, such as Transcendent in its
+  last second, is read as running out, not as lasting forever; before, the target lists stopped updating for up to a
+  second after every raise. An emergency ability pressed ahead of the queue waits for its charge instead of being
+  refused with "Not yet ready".
 - **Phoenix Down** is wired up and checks target eligibility. **Off by default.** Since patch 7.3 it can be
   thrown in combat in four-player content as an 8-second cast that holds every action and shares its recast
   with the medicines; it waits while you move, while a tankbuster on you would land within the cast, and
@@ -827,6 +831,9 @@ the low 16 bits only, and a raidwide that hit a tank harder than that could be r
   still hits him, RSR stops taking that enemy on an announcement for the rest of the fight.
   `Provoke when there is another tank in the party` does only what its text names, and `Provoke
   any enemy not on the Don't provoke list` respects the list.
+- **Provoke only for the own party.** Both settings answered any non-tank figure within 48 y, so outside its own FATE
+  a tank provoked enemies chasing strangers. A player outside the party, or a figure such a player owns, is no longer
+  a reason to provoke; trust companions and escorts still are.
 - **A tankbuster of several hits is planned as one.** The tankbuster table adds up what all hits of one cast take on a
   tank - also hits that land under another id or from a helper, matched to the cast by its name - and keeps the sum
   under the cast the plan reads, with the time from the first hit to the last. The plan sizes its mitigation for the sum
@@ -957,8 +964,8 @@ off.
 
 - **RSR turns away from a gaze just before it lands.** A gaze is an action with the sheet's gaze mark, an enemy action
   of the same name (Angra Mainyu's second Mortal Gaze in the World of Darkness comes from a helper without the mark),
-  or one of the 78 gazes BossModReborn's fight modules name (Beatrice's Death Foreseen among them, 22 without the mark,
-  3 inverted). RSR keeps fighting until the measured server delay plus a frame before the gaze lands, then turns you
+  or one of the 98 gazes and 3 inverted gazes BossModReborn's fight modules name (Beatrice's Death Foreseen, Angra
+  Mainyu, Forgall, the Ruby Weapon and the Crucible's King Ahriman among them). RSR keeps fighting until the measured server delay plus a frame before the gaze lands, then turns you
   to the middle of the widest safe stretch through the game's own facing call, as BossModReborn does. Setting
   `Turn away from gaze attacks`, **on by default**; without a measured delay or with it off, actions that would turn
   you into the eye wait for the whole cast instead.
@@ -1000,7 +1007,9 @@ off.
   may only move for positionals, it gets full movement for the counter, and its own setting comes
   back afterwards. Positional movement waits while a counter runs.
 - **Positional movement no longer flickers with the AI on.** Once BossMod's AI takes its
-  first goal in a fight, it counts as walking until the fight ends.
+  first goal in a fight, it counts as walking until the fight ends. BossModReborn 7.5.8.16 and later run presets only
+  through the AI: a goal under one of RSR's presets does not count as the AI walking, so the positional and death
+  counter moves keep working, and a plan suspension set while RSR's preset ran is set again after clearing it.
 - **Your facing holds before a march or about-face order.** Actions that turn you or jump
   get no target while such an order is about to run out. This covers the time to reach the
   target, the cast, the lock and the measured lead.
@@ -1394,6 +1403,9 @@ off.
   settings being stored under one name; switching off a role action such as Swiftcast or Arm's Length
   switched it off on every such job. Each job and rotation now starts from its own defaults, and a change
   stays where you make it. Settings saved before keep their values.
+- **A rotation reads only its own settings.** When the chosen rotation of a job could not be loaded and another ran
+  in its place, that one took over the chosen one's stored values for settings of the same name, such as a Benediction
+  threshold of 15 % instead of 30 %. Each rotation now reads and writes under its own key.
 - **The full Limit Break bar is used when no other player is in the party.** New option
   `Use the Limit Break when no other player is in the party`, on by default: in Duty Support or with a
   Trust, the job's Limit Break of the full bar (the level the game names for your class). Before, the
@@ -1482,6 +1494,9 @@ off.
   two charges would not both stand full before it; then one goes now and the other is back for Starry
   Muse. With the burst off RSR never presses Starry Muse, and Striking Muse had waited for it for the
   rest of the fight.
+- **Sage: Phlegma ahead of Dyskrasia.** In a pack Dyskrasia took every GCD, so Phlegma never came and its charges
+  overflowed, although at three enemies a Phlegma deals 1380 potency against Dyskrasia's 510. Phlegma now comes after
+  the Pneuma checks and waits behind an active Eukrasia; its overcap check reads the charges from the game.
 - **Combust and Eukrasian Dosis on the move.** When no spell with a cast time can start and Lightspeed,
   Toxikon or Phlegma are not there, the Astrologian puts Combust and the Sage Eukrasian Dosis on again
   before they are due, instead of leaving the GCD empty - while at most half their duration is left
@@ -1558,12 +1573,19 @@ off.
   the combo count, Kinship and the instincts now come from the gauge layout Dalamud ships, not from a copy
   with fixed offsets. After a patch that moves them, the Beastmaster keeps choosing axes, horns and combos
   from the right values as soon as Dalamud updates.
-- **Snarl and Challenge over the window they share.** The two share one 15 s recast, so whoever holds the
-  enemies after a swap holds them for all of it. No Snarl now goes onto a familiar whose damage taken
-  per second while holding, over that window, or its largest hit would fell it; Challenge takes the
-  enemies back only when you would stay above your HP floor for the window, and Snarl goes when you
-  would not but the familiar would. Rates are measured per fight, per familiar, and fall back to the
-  enemies' measured damage before one has held for a GCD.
+- **Snarl and Challenge where the fight takes place (Crucible).** The two have recasts of their own (15 s each), and
+  an enemy walks to whoever holds it while the familiar barely moves. Whoever holds after a swap holds until the relief
+  that really comes: after you pulled an enemy, until it has arrived and the familiar can take it over within your
+  reach, or with the familiar too far away until the target dies; without a known time to kill there is no pull. No
+  Snarl goes onto a familiar whose damage taken per second while holding, over that time, or its largest hit would
+  fell it; Challenge takes the enemies back only when you would stay above your HP floor, and Snarl goes when you
+  would not but the familiar would. Rates are measured per fight, per familiar, and fall back to the enemies' measured
+  damage before one has held for a GCD.
+- **Challenge brings your target to you (Crucible).** When the familiar holds your target out of your reach and you
+  came no closer for a GCD, Challenge pulls it to you. A Snarl by your thresholds waits while that pull is open and
+  does not send your target out of your reach unless the familiar stands within reach of you or of the target. An enemy
+  kind that does not come closer after a pull, or stays by you after a Snarl, ends the pull or the hold for that kind
+  in the area; the trace says so ("pull-in: ...", "Snarl check: ...").
 - **Familiars by the situation now work.** The familiar catalog was never built: RSR looked for the
   link from a familiar to its actions in the wrong two columns of the game data. Every rule that picks
   a horn by the situation - a healing or protecting familiar when you are in danger, the area familiar
@@ -1714,8 +1736,8 @@ off.
   come later is held at the pull as well.
 - **Goal of a run: Level, Safe win, Score (Crucible).** The team window offers the goals that hold on this board and
   stores your choice (`Goal of a Crucible run`). Level fills every place below the board's cap, or the next board's
-  recommended rank where higher, lowest rank first; Safe win takes the lowest team that passes safely; Score the
-  strongest, as few as are not endangered. On the board every goal plays safe, then for points. Level is offered only
+  recommended rank where higher, lowest rank first; Safe win plays for a safe win, then the best score, then familiars that still
+  level; Score for the most points among the team sizes that won more than half of the board's last five runs. On the board every goal plays safe, then for points. Level is offered only
   while a familiar of known rank stands below that limit, Score without a familiar on the cap only while its team is
   measured not endangered. On the horn screen a familiar below the board's recommended rank fights only when fewer
   others live than horns.
@@ -1916,12 +1938,14 @@ off.
   as before, and once an item has gone everything does. Among safe ways the route takes the one with more points (an
   enemy space 250, an elite space 800), then, while the bonus stands, the one safe without items. The trace names when
   items are kept, when they go again and when the bonus falls.
-- **The team recommendation takes as few familiars as the score rewards and the board allows.** A team of 6 or 7, 4 or
-  5, or 1 to 3 familiars gives 1,250, 2,500 or 4,250 points ("In Unterzahl"); the recommendation filled every board to
-  its limit. RSR now learns per board what each use of a familiar cost, the largest seen for each rank, and recommends
-  the smallest of those sizes that holds every familiar it needs for the weaknesses, healing and interrupts and on
-  whose familiars but one every measured use fits, largest first, without one falling. Until a run on the board was measured it recommends the full team; the window says
-  which and why.
+- **The team size follows the board's measured runs.** A team of 6 or 7, 4 or 5, or 1 to 3 familiars gives 1,250,
+  2,500 or 4,250 points ("In Unterzahl"). Each board keeps its last five runs; a run counts as won only when its final
+  fight ends on the board with you alive. A size's odds are the share of those runs its fighters' health carries;
+  Score takes, among sizes winning more than half, the most points in a won run. Safe win starts from Score's team and
+  shrinks only to a size a finished run without a fall measured to carry; measured safe, it takes a one-kin team
+  measured safe too, or fills the places behind the core with familiars still below the level limit while the team
+  stays measured safe. The core is roles first, then the strongest hitter per weakness, then health. Until a run on
+  the board was measured it recommends the full team; the window and a trace line say which size and why.
 - **A team of one kin where one does as much.** A team of only one kin gives 750 points ("Freund der …"). Where the
   familiars of one kin hit every weakness of the board the mixed team hits, heal and protect as much and interrupt
   where it does, under the same size rule, the recommendation takes that team; levelling swaps only within the kin.
@@ -2095,6 +2119,9 @@ off.
   is not placed where its area holds an enemy that is not fighting yet and that the pull guard protects. RSR moves it to
   the party member spot that covers the most members and pulls nothing; with no such spot it waits. This holds for
   every job and every rotation.
+- **A placed Earthly Star goes off before a wandering enemy walks in.** The star stands up to 20 s and bursts by itself
+  on every enemy in reach. Where the pull guard spares enemies not fighting yet, the Astrologian sets it off while such
+  an enemy is still outside and would reach its edge within a GCD; a star placed by hand counts too.
 - **Areas spare the enemies your engage setting does not attack.** With "Previously engaged targets (Non-Tanks)", or
   the default in a party, no area reaches an enemy that is not fighting yet and that RSR would not attack itself; a
   priority target, or an object RSR attacks anyway, stays in reach. With "All targets that are in range for any
@@ -2181,7 +2208,9 @@ off.
 - **The shop sells for you (Crucible).** "Sell and buy" sells what the list sells, then buys; the game still asks before each
   sale, and RSR stops if it asks about another piece. In the last shop before the final fight, pieces that do nothing
   there, such as a spare Blessed Horn with every familiar alive, are sold without a purchase. An item is not sold
-  this way while Economic Ethos stands, and nothing is sold while Habitual Hoarder is at stake.
+  this way while Economic Ethos stands, and nothing is sold while Habitual Hoarder is at stake. A shop never sells a
+  piece it bought in the same visit, and the last shop sells a piece without a purchase only when the tokens reach
+  Rolling in Riches.
 - **The shop trades (Crucible).** A held piece can pay for a better offer in the same visit, several
   trades go in one visit, and several held pieces can be sold together for one or more
   purchases. In the last shop, trades also count for points.
