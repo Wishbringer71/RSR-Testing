@@ -10,7 +10,7 @@ Statusbegriffe: **GEFIXT** (Code geändert) · **KEIN FEHLER** (geprüft, nichts
 
 ## A · Vorgänge
 
-### A1 · Aggro-Management (Nutzerthema)
+### A1 · Aggro-Management (Nutzerthema) (05.09.2026)
 
 **Anlass:** WHM castete den DoT im Wall-to-Wall wiederholt auf ein Ziel, das bereits auf ihm hing. Daraus ein rollenbewusstes Konzept: Nicht-Tanks vermeiden Aggro, wo es nichts kostet; Tanks übernehmen sie aktiv, auch bei Co-Tank-Tod.
 
@@ -23,7 +23,7 @@ Statusbegriffe: **GEFIXT** (Code geändert) · **KEIN FEHLER** (geprüft, nichts
 | B3 WHM-Dia-Zielumlenkung `TargetType.SafeDotTarget` | GEFIXT → später **entfernt** | ergänzte den Skip aus 716789d um einen Fallback auf ein Ziel ohne Aggro auf dem Heiler; nach dem Revert des WHM-DoT-Blocks (5755ad5b) ohne Aufrufer, entfernt in 2df7dc4e | — |
 | B4 Pre-Pull-Sicherheit | → A2 | | |
 
-### A2 · Pre-Pull- und Sustain-HoT auf dem Tank (#46) mit zehn Nachträgen
+### A2 · Pre-Pull- und Sustain-HoT auf dem Tank (#46) mit zehn Nachträgen (05.09.2026)
 
 **Anlass:** Nutzer-Ziel: HoT/Schild auf dem Tank während des Laufens (Anlauf oder Bewegung im Pull) ohne Swiftcast, einheitlich für alle Heiler.
 
@@ -46,14 +46,14 @@ Statusbegriffe: **GEFIXT** (Code geändert) · **KEIN FEHLER** (geprüft, nichts
 
 Offen gebliebene, dokumentierte Grenzen: `TerritoryContentType` nur `Trials`/`Raids` ausgeschlossen (Alliance/Variant/Deep Dungeon laufen über die Mob-Zahl); Präzedenz für „Aspected Benefic bevorzugt bei Bewegung" war bereits in AST `HealSingleGCD` vorhanden.
 
-### A3 · `AverageTTK`-Nullfallback (Nutzer-Meldung: keine Heilung am Pull-Start)
+### A3 · `AverageTTK`-Nullfallback (Nutzer-Meldung: keine Heilung am Pull-Start) (05.09.2026)
 
 **Anlass:** Party sinkt unter 50 % ohne Heilung, „meist wenn keine oGCDs da sind".
 **Befund:** `_avgTTK = count > 0 ? total / count : 0f` — solange kein Ziel Trefferhistorie hat (`GetTTK` = NaN für ~2,5 s), ist der Mittelwert 0; `CanUseHealAction` verlangt `AverageTTK > AutoHealTimeToKill` → alle Heil-Flags aus, GCD und oGCD. Betrifft die ersten 2,5 s jedes Pulls und jede neue Add-Welle.
 **Fix:** GEFIXT — Fallback `float.PositiveInfinity` (Getter und `ResetAllRecords`). Alle Verbraucher vergleichen `>`/`>=` (`IsLongerThan`, `BaseAction.IsTimeToKillValid`, NinjaRotation), also an der Quelle korrekt. Bug existiert identisch in Upstream.
 **Fortsetzung:** der Rest der Meldung (#54) wurde in A8 gelöst — dieselbe Gate-Kette, anderer Auslöser.
 
-### A4 · Review-Funde #57–#62 (Duplikate, Magic Numbers, Kommentare)
+### A4 · Review-Funde #57–#62 (Duplikate, Magic Numbers, Kommentare) (05.09.2026)
 
 Status: alle sechs umgesetzt, CI grün, Verhalten bei Standardwerten unverändert.
 
@@ -2303,7 +2303,7 @@ Die zweite Fassung verlor die gewebte Fähigkeit des führenden Blocks. Mountain
 
 **Erreichter Prüfgrad:** Statische Selbstprüfung, `check_cs_structure`, `scan17` (keine Kollision mit der Ausführungssperre), Compile in der CI. Nicht im Spiel beobachtet.
 
-### A85 · Schildanrechnung auf die Heilschwelle entfernt (Nutzerentscheidung)
+### A85 · Schildanrechnung auf die Heilschwelle entfernt (Nutzerentscheidung) (13.09.2026)
 
 **Anlass:** Der Auftraggeber hat die Sachfrage gestellt, die der Eingriff nie beantwortet hatte — „der Schild läuft irgendwann ab, ist dann das Ziel geheilt?" — und anschließend das Argument geliefert, das sie entscheidet: **Ein vollgeheilter Tank mit Schild ist besser geschützt als ein geschildeter Tank mit wenig Gesundheit.** Gesundheit und Barriere addieren sich, sie ersetzen einander nicht.
 
@@ -2321,7 +2321,7 @@ Die zweite Fassung verlor die gewebte Fähigkeit des führenden Blocks. Mountain
 
 **Erreichter Prüfgrad:** statische Prüfung, `check_cs_structure`, `scan13`, `scan18`, Compile in der CI. Im Spiel nicht beobachtet — die Wirkung ist die Rückkehr zum Upstream-Verhalten, das der Auftraggeber vor dem Eingriff gespielt hat.
 
-### A86 · Nachprüfung der Wiederbelebungs-Commits vom 11./12.09. (B2, Gruppe Wiederbelebung)
+### A86 · Nachprüfung der Wiederbelebungs-Commits vom 11./12.09. (B2, Gruppe Wiederbelebung) (13.09.2026)
 
 **Anlass:** Schritt 4 des Auftrags vom 12.09. — die Code-Commits des Registers B2 zusammenhängend nachprüfen. Diese Gruppe umfasst `7606f3cbd` (Wiederbeleber statt Heiler zählen), `e0ec82d74` (`SwiftcastComingForRaise` statt `IsCoolingDown`) und `c99da333a` (Swiftcast-Reservierung für `HardCastOnlyHealer`). Alle drei sitzen im selben Dispatch in `CustomRotation_GCD.GCD()`, zweimal ausgeschrieben für Spieler-zuerst und Gruppe.
 
@@ -2337,7 +2337,7 @@ Die zweite Fassung verlor die gewebte Fähigkeit des führenden Blocks. Mountain
 
 **Erreichter Prüfgrad:** statische Prüfung gegen den alten und den neuen Quelltext, Compile in der CI. Im Spiel nicht beobachtet.
 
-### A87 · Nachprüfung der übrigen Code-Commits vom 11./12.09. (B2)
+### A87 · Nachprüfung der übrigen Code-Commits vom 11./12.09. (B2) (13.09.2026)
 
 **Anlass:** Schritt 4 des Auftrags, Fortsetzung von A86. Geprüft wurden die verbleibenden fünfzehn Code-Commits des Registers, gruppiert nach inhaltlichem Zusammenhang statt nach Reihenfolge.
 
@@ -2361,7 +2361,7 @@ Die zweite Fassung verlor die gewebte Fähigkeit des führenden Blocks. Mountain
 
 **Erreichter Prüfgrad:** statische Prüfung gegen Quelltext, Wirktexte in `Action.resx`/`ActionId.resx` und den jeweiligen Vorzustand; `check_cs_structure`, `check_doc_references`, Compile in der CI. Im Spiel nicht beobachtet.
 
-### A88 · Zwei Vorgaben des Auftraggebers umgesetzt: Vorlauf der Totenerweckung, Bezugsmenge der Nur-Heiler-Modi
+### A88 · Zwei Vorgaben des Auftraggebers umgesetzt: Vorlauf der Totenerweckung, Bezugsmenge der Nur-Heiler-Modi (13.09.2026)
 
 **Anlass:** Zwei Rückfragen zum Bericht aus A86/A87, beide mit einer Vorgabe verbunden.
 
@@ -2381,7 +2381,7 @@ Die zweite Fassung verlor die gewebte Fähigkeit des führenden Blocks. Mountain
 
 **Erreichter Prüfgrad:** statische Prüfung gegen Quelltext und Wirktexte, `check_cs_structure`, `check_doc_references`, Compile in der CI. Im Spiel nicht beobachtet.
 
-### A89 · Zielwahl Stufe 1 und Searing Light V8 umgesetzt
+### A89 · Zielwahl Stufe 1 und Searing Light V8 umgesetzt (14.09.2026)
 
 **Anlass:** Auftrag, beide Vorlagen erneut kritisch zu prüfen, die Probleme zu lösen und dann umzusetzen.
 
@@ -2407,7 +2407,7 @@ Dazu kam der Überholfehler des **Selbst-Kurzschlusses**, der bis dahin nur für
 
 **Erreichter Prüfgrad:** statische Prüfung, `check_cs_structure`, `check_doc_references`, `check_heal_target_order`, `check_msbuild_xml`, `check_sync_state`, Selbsttest des Beschwörer-Modells, Compile in der CI. **Unabhängig geprüft ist nichts davon** — es ist Selbstkontrolle am eigenen Diff, ergänzt um Skripte, die ich selbst geschrieben habe. Im Spiel nicht beobachtet.
 
-### A90 · Zweck der Sanctus-Aussetzregeln erhoben, Immunitaetsbedingung in zwei von drei nachgezogen
+### A90 · Zweck der Sanctus-Aussetzregeln erhoben, Immunitaetsbedingung in zwei von drei nachgezogen (16.09.2026)
 
 **Anlass:** Der Auftraggeber hat den Zweck der ganzen Regelfamilie genannt und dabei eine Bedingung als „wichtig" hervorgehoben, die nur eine der drei Regeln fuehrte.
 
@@ -2429,7 +2429,7 @@ Dazu kam der Überholfehler des **Selbst-Kurzschlusses**, der bis dahin nur für
 
 **Erreichter Pruefgrad:** statische Pruefung, `check_cs_structure`, `check_doc_references`, Compile in der CI. Im Spiel nicht beobachtet.
 
-### A91 · Schadensrate je Gruppenmitglied aus der vorhandenen Historie, und der Schutz davor
+### A91 · Schadensrate je Gruppenmitglied aus der vorhandenen Historie, und der Schutz davor (16.09.2026)
 
 **Anlass:** Die Frage des Auftraggebers, was sich rein aus Laufzeitbeobachtung ohne statische Vorgaben umsetzen laesst, samt der Freigabe hybrider Loesungen.
 
@@ -2447,7 +2447,7 @@ Dazu kam der Überholfehler des **Selbst-Kurzschlusses**, der bis dahin nur für
 
 **Erreichter Pruefgrad:** statische Pruefung, `check_cs_structure`, `check_heal_target_order`, `check_doc_references`, `check_sync_state`, Compile in der CI. Im Spiel nicht beobachtet — insbesondere ist die Traegheit von `GetTTK` (Mittel ueber den ganzen Kampf statt ueber die letzten Sekunden) fuer ein Gruppenmitglied nicht gemessen.
 
-### A92 · Die Schaetzung misst ihren eigenen Fehler, ohne externen Beobachter
+### A92 · Die Schaetzung misst ihren eigenen Fehler, ohne externen Beobachter (17.09.2026)
 
 **Anlass:** Zwei Saetze des Auftraggebers. Erstens, dass alle Codeaenderungen dem Spielerlebnis dienen. Zweitens: „die beobachtung … kann der code auch selbst vollbringen. dazu braucht es keinen externen beobachter! weiterhin soll der tank ja nicht fallen, es soll ja vorab eingegriffen werden."
 
@@ -2463,7 +2463,7 @@ Dazu kam der Überholfehler des **Selbst-Kurzschlusses**, der bis dahin nur für
 
 **Erreichter Pruefgrad:** statische Pruefung, `check_cs_structure`, `check_heal_target_order`, Compile in der CI. Im Spiel nicht beobachtet — der Faktor selbst ist das, was dort zu beobachten ist.
 
-### A93 · Der Verbraucher: vorausberechnete Gesundheit an allen Heilentscheidungen
+### A93 · Der Verbraucher: vorausberechnete Gesundheit an allen Heilentscheidungen (17.09.2026)
 
 **Anlass:** Auftrag des Auftraggebers, die vorgelegte Variante D kritisch zu pruefen und, wenn sich nichts Besseres findet, umzusetzen.
 
@@ -2488,7 +2488,7 @@ Dazu kam der Überholfehler des **Selbst-Kurzschlusses**, der bis dahin nur für
 
 **Erreichter Pruefgrad:** statische Pruefung, `check_cs_structure`, `check_heal_target_order`, `check_doc_references`, `scan18` (Einstellung hat einen Leser), Compile in der CI. **Im Spiel nicht beobachtet** — ob der Vorab-Eingriff den Tank haelt, ist die Frage, und sie ist von hier aus nicht zu beantworten. Deshalb Standard aus.
 
-### A94 · Die Notfall-Vollheilung folgt der Gefahr, nicht dem Gesundheitsstand
+### A94 · Die Notfall-Vollheilung folgt der Gefahr, nicht dem Gesundheitsstand (17.09.2026)
 
 **Anlass:** Laufzeitbeobachtung des Auftraggebers — unmittelbar nach einer Wiederbelebung faellt Benediction auf den Wiederbelebten. Auf Nachfrage die Praezisierung, die zugleich die Vorgabe ist: „falls gefahr bevorsteht, z.b. goßer heftiger aoe ist diese notfallmaßnahme gerechtfertigt. wenn der spieler aber keine aggro hat, kein aoe ansteht, oder kein sonstiger schaden ansteht, würde doch hot oder kleinere heals bzw. beides reichen".
 
@@ -2516,7 +2516,7 @@ Dazu kam der Überholfehler des **Selbst-Kurzschlusses**, der bis dahin nur für
 
 **Erreichter Pruefgrad:** statische Pruefung, `check_cs_structure`, `check_emergency_heal_threat`, `check_heal_target_order`, `check_doc_references`, `scan18`, Compile in der CI. **Im Spiel nicht beobachtet.** Offen bleibt insbesondere, wie oft `IsHostileCastingAOE` im Trash-Pull wahr ist — das entscheidet, ob die Regel dort ueberhaupt eintritt, und ist von hier aus nicht messbar.
 
-### A95 · Gegenpruefung der Tagesarbeit: sechs Funde, davon einer in der eigenen Zahl
+### A95 · Gegenpruefung der Tagesarbeit: sechs Funde, davon einer in der eigenen Zahl (17.09.2026)
 
 **Anlass:** Auftrag des Auftraggebers, alle an diesem Tag bearbeiteten Dateien kritisch gegenzupruefen — Konzepte, `TODO.md` und Code —, dabei zu fragen, wo hybride Loesungen besser sind und ob Automation Entscheidungen uebernehmen kann, die sonst ihm vorgelegt werden. Ausdruecklich: vor der Umsetzung auditieren, dann weiter optimieren. Nachgereicht: „immer schauen, wie sich das im spielgeschehen auswirken wird."
 
@@ -2538,7 +2538,7 @@ Dazu kam der Überholfehler des **Selbst-Kurzschlusses**, der bis dahin nur für
 
 **Erreichter Pruefgrad:** statische Pruefung, `check_cs_structure`, `check_emergency_heal_threat` (um die Sanctus-Schranke und beide Zielquellen erweitert), `check_heal_target_order`, `check_doc_references`, `scan18`, Compile in der CI. Im Spiel nicht beobachtet.
 
-### A96 · Konzept 13: Schadenspotential der Flaechenaktionen
+### A96 · Konzept 13: Schadenspotential der Flaechenaktionen (17.09.2026)
 
 **Anlass:** Der Auftraggeber hat den frueher als Nullvariante abgelegten Vorschlag ausgearbeitet vorgelegt — Schadenspotential je Flaechenaktion pruefen und mitspeichern, an Schildgroessen bemessen, zurueckhaltend aufnehmen und ueber Durchlaeufe neu bewerten, bestehende Eintraege nachtraeglich anpassen. Auftrag: Konzept im kritischen Loop verbessern. Waehrend der Arbeit hat er zwei Praezisierungen nachgereicht.
 
@@ -2560,7 +2560,7 @@ Dazu kam der Überholfehler des **Selbst-Kurzschlusses**, der bis dahin nur für
 
 **Erreichter Pruefgrad:** statische Pruefung am Quelltext und an den Wirktexten in `ActionId.resx`, `check_doc_references`. **Kein Code geaendert** — der Auftrag war die Verbesserung des Konzepts.
 
-### A97 · Der Loop hatte keinen Eingang fuer „hier waere etwas moeglich"
+### A97 · Der Loop hatte keinen Eingang fuer „hier waere etwas moeglich" (17.09.2026)
 
 **Anlass:** Auftrag des Auftraggebers, Konzept 13 erneut vollstaendig im Loop zu bewerten, mit hohem Augenmerk auf die visionaere Seite — und **davor** einen eigenen Durchgang zu der Frage, ob der Loop Bewertungskonzepte wie die SWOT-Analyse und verwandte Hilfsmittel braucht, samt Recherche.
 
@@ -2582,7 +2582,7 @@ Dazu kam der Überholfehler des **Selbst-Kurzschlusses**, der bis dahin nur für
 
 **Erreichter Pruefgrad:** Recherche mit Quellenpruefung, statische Bewertung der eigenen Projekthistorie, `check_doc_references`. **Kein Code geaendert.** Die Erweiterungen betreffen die Arbeitsweise; wer sie zuruecknehmen will, streicht drei Absaetze in `CLAUDE.md`.
 
-### A98 · Eine Vorlage, die keine war — und der Fund, der sie widerlegt hat
+### A98 · Eine Vorlage, die keine war — und der Fund, der sie widerlegt hat (17.09.2026)
 
 **Anlass:** Rueckfrage des Auftraggebers, ob die beiden ihm zur Entscheidung vorgelegten Punkte selbst durch den neuen Loop gegangen seien. **Sie waren es nicht.** Beide standen als Empfehlung ohne Optionsstufe, ohne Abwaegung, ohne Falsifikation — und beim ersten ohne den Moeglichkeitssinn, der im selben Zug als vierte Querschnittsanforderung eingefuehrt worden war. Der Loop verlangt fuer diesen Fall das Nachholen, nicht das Anbieten.
 
@@ -2600,7 +2600,7 @@ Dazu kam der Überholfehler des **Selbst-Kurzschlusses**, der bis dahin nur für
 
 **Erreichter Pruefgrad:** statische Pruefung, `check_cs_structure`, `check_set_lookups`, `check_doc_references`, Compile in der CI. Die Verhaltensneutralitaet ist am Quelltext belegt (gleiche Frage, gleiche Rueckgabe), nicht im Spiel beobachtet.
 
-### A99 · Der erste Schritt von Konzept 13 ist gebaut, weil er keine Entscheidung war
+### A99 · Der erste Schritt von Konzept 13 ist gebaut, weil er keine Entscheidung war (17.09.2026)
 
 **Anlass:** Auftrag des Auftraggebers, das Konzept am Maßstab Spielerlebnis nochmals vollstaendig im Loop zu pruefen, Verbesserungen einzuarbeiten — und die Frage: Wenn es zu einer spuerbaren Verbesserung fuehrt und keine Hindernisse oder Risiken aufweist, wie waere dann die Entscheidung? Zwei Praezisierungen kamen waehrend der Arbeit dazu.
 
@@ -2628,7 +2628,7 @@ Dazu kam der Überholfehler des **Selbst-Kurzschlusses**, der bis dahin nur für
 
 **Erreichter Pruefgrad:** statische Pruefung, `check_cs_structure`, `check_set_lookups`, `check_doc_references`, `scan18`, Compile in der CI. Im Spiel nicht beobachtet — und das ist hier kein Mangel, sondern der Zweck: Der erste Schritt existiert, um genau das beobachtbar zu machen.
 
-### A100 · Roter Build, und die Klassenerhebung aus A98 war zu eng
+### A100 · Roter Build, und die Klassenerhebung aus A98 war zu eng (17.09.2026)
 
 **Anlass:** Die CI meldete den Build auf `9ce853ef5` als fehlgeschlagen.
 
@@ -2642,7 +2642,7 @@ Dazu kam der Überholfehler des **Selbst-Kurzschlusses**, der bis dahin nur für
 
 **Erreichter Pruefgrad:** statische Pruefung, `check_cs_structure`, `check_set_lookups` (erweitert), Compile in der CI.
 
-### A101 · Die Auswertung laeuft im Spiel, nicht bei mir
+### A101 · Die Auswertung laeuft im Spiel, nicht bei mir (17.09.2026)
 
 **Anlass:** Zwei Rueckfragen des Auftraggebers, und beide treffen denselben Denkfehler.
 
@@ -2662,7 +2662,7 @@ Die Antwort ist **sofort — und nie**: sofort, weil ein Wert ab dem ersten geme
 
 **Erreichter Pruefgrad:** statische Pruefung, `check_cs_structure`, `check_emergency_heal_threat` (erweitert), `check_set_lookups`, `check_doc_references`, `scan18`, Compile in der CI. Im Spiel nicht beobachtet — und ab hier ist es auch beobachtbar: Die Listenverwaltung zeigt den Bestand, und die Wirkung zeigt sich daran, ob Gruppenminderung bei kleinen Flaechen ausbleibt.
 
-### A102 · Die Sonde zaehlt Aktionen, nicht Bilder — und ein Kommentar log noch
+### A102 · Die Sonde zaehlt Aktionen, nicht Bilder — und ein Kommentar log noch (17.09.2026)
 
 **Anlass:** Auftrag des Auftraggebers, „konzept erneut kritisch im vollstaendigen loop pruefen: umfaenglich, danach audit, umsetzungsplanung, umsetzung, codereview und erneuten loop". Der Loop hatte im Vorgang selbst einen offenen Punkt hinterlassen, den das Konzept als einzigen auswies: die Sonde. Ohne sie verletzt der Baustein die Cynefin-Regel aus A97 — in der komplexen Domaene liegt die Antwort im Handeln, also ist das Messmittel mitzuliefern.
 
@@ -2688,7 +2688,7 @@ Die Antwort ist **sofort — und nie**: sofort, weil ein Wert ab dem ersten geme
 
 **Erreichter Pruefgrad:** statische Selbstpruefung einschliesslich Namenskollisionspruefung gegen den umgebenden Methodenkoerper — die Lehre aus dem CS0136 in A100, den `check_cs_structure` nicht finden kann, weil es Struktur prueft und keine Gueltigkeitsbereiche; `check_cs_structure`, `check_emergency_heal_threat` (erweitert), `check_set_lookups`, `check_doc_references`, `scan12`, `check_sync_state`; Compile in der CI. Im Spiel nicht beobachtet — und ab hier ist die Wirkung dort ablesbar, was vorher nicht der Fall war.
 
-### A103 · Jede Fork-Einstellung sagt jetzt, was sie im Kampf tut
+### A103 · Jede Fork-Einstellung sagt jetzt, was sie im Kampf tut (18.09.2026)
 
 **Anlass:** Vorgabe des Auftraggebers - „einige werte in der ui haben ein symbol, wo man sich tooltips anzeigen lassen kann. im loop pruefen und umsetzen, wo dies bei den im fork eingebrachten einstellungen dies sinnvoll ist. erklaerung = auswirkung auf das spielgeschehen und zusammenhang werte auf spielgeschehen."
 
@@ -2713,7 +2713,7 @@ Die Antwort ist **sofort — und nie**: sofort, weil ein Wert ab dem ersten geme
 
 **Erreichter Pruefgrad:** statische Selbstpruefung, Wirkkette je Einstellung am Code belegt, `check_setting_tooltips`, `check_cs_structure`, `check_action_names`, `check_doc_references`, `scan18`, `check_sync_state`; Compile in der CI. Nicht gepruefte Annahme, die der Compile beantwortet: dass eine Konkatenation von String-Literalen als Attributargument ein konstanter Ausdruck ist. Im Spiel nicht beobachtet - was hier zu beobachten waere, ist allein, ob der Text verstaendlich ist, und das beurteilt der Auftraggeber.
 
-### A104 · `main` auf Upstream 7.5.6.9 gezogen, und eine erfundene Regel raeumt den Weg frei
+### A104 · `main` auf Upstream 7.5.6.9 gezogen, und eine erfundene Regel raeumt den Weg frei (19.09.2026)
 
 **Auftrag:** „fork an upstream anpassen". Die Messung vorweg, weil sie die Aufgabe halbiert: Der Arbeitszweig `claude/raise-swiftcast-weave-2` stand gegen `upstream/main` bei **0 hinter, 529 voraus** und trug den neuesten Upstream-Tag `7.5.6.9` (`83033ed79`) bereits; letzter Upstream-Merge war `948c59bf6` vom 17.09., letzter Upstream-Commit der 16.09. Dort war nichts nachzuziehen.
 
@@ -28782,6 +28782,34 @@ fällt nur, wenn er den Weg trägt, und hier waren es 440 % gegen 100 %. `area-d
 Fensterzeile mit einem Wert „Undefined“ (das Muster trifft die alte Spur 126-mal).
 *Prüfgrad:* statisch an Spur und Quelltext von BossModReborn, Compile, Prüfskripte; Laufzeitbeobachtung offen.
 
+### A990 · Tödlicher Zähler: BossMods Bewegungsmodul führt zur Heilung; Positional-Bewegung flackerte mit der KI (29.11.2026)
+
+*Anlass:* TODO „Crucible, Brett 2: Verhängnis des Taurus lief zweimal ab“ (A989), sein Auftrag „weiter mit todo im vollen
+loop“. *Grundlagen:* 22 Status des Spielblatts töten beim Ablauf ihres Zählers (xivapi v2, 29.11.2026); zwei beendet volles
+Heilen (RSRs Heilung, A573), sechs bannt Esuna; die Heilung der übrigen kennt nur das Modul des Kampfes. BossModReborn
+(d73435e) beschreibt sie als Zielzonen (Taurus), umgekehrte Verbotszonen (Shinryu) oder bannbaren Status (D112); seine
+Wegsuche (`NormalMovement`, Pathfind) folgt Zielzonen und Verbotszonen. *Optionen:* N, Warnung, eigener Weg, BossMods KI
+einschalten, BossMods Bewegungsmodul für die Dauer des Zählers. *Gewählt:* das Bewegungsmodul (Konzept 03, „Tödlicher
+Zähler“, mit Anforderungen D1 bis D5, Abwägung und Falsifikation).
+*Gebaut:* `DeathCounterMove` (Voreinstellung „RSR Death Counter“, Option „Move to end a death counter through BossMod“,
+ab Werk an), `StatusHelper.IsDeathCounter` (Wirktext, nicht bannbar, nicht durch Heilen), `BossModMove` (gemeinsame
+Prüfung beider Bewegungen). Die Positional-Bewegung weicht, solange ein Zähler geführt wird.
+*Nebenbefund, behoben:* In seiner Spur vom 23.11.2026 (17:37:20) öffnete die Positional-Bewegung und schloss 20 bis 50 ms
+später („BossMod's AI walks you“), immer wieder: `AI.IsNavigating` meldet nur, ob die eingeschaltete KI gerade ein Ziel hat
+(Ziel nur mit KI, `AIManager.Beh`). Jetzt gilt die KI ab ihrem ersten Ziel im Kampf bis Kampfende als gehend
+(`BossModMove.AiWalks`). BossMods Zwangsabschaltung (leerer Name) zählt als fremde Voreinstellung; vorher hätte RSR sie
+aufgehoben.
+*Unabhängige Prüfung:* eine Runde, keine hohen, drei mittlere Befunde; zwei eingearbeitet (keine bannbaren Zähler;
+Urteil erst nach Restzeit plus GCD), einer liegt in BossModReborn (`TaurusPiece.Doom` endet bei jedem Akteur, der
+Verhängnis verliert) und steht mit Preis im Konzept; die niedrigen mit Preis ebenda. Die Korrekturen sah keine
+Prüfrunde mehr.
+*Falsifikation:* im Konzept. Ausgeliefert, und nichts ändert sich: ohne BossMod, mit seiner KI, mit eigener
+Voreinstellung oder ohne Modul, das die Heilung beschreibt; die Spur nennt den Grund.
+*Vorhersage:* `predictions/2026-11-29.json`, `death-counter-move-line-form`, `death-counter-move-outcome`: In der nächsten
+Spur mit Verhängnis auf Brett 2 steht nach „death counter move: Doom runs“ ein Urteil; „cleansed“ zeigt, dass es wirkt.
+*Prüfgrad:* statisch am Quelltext von BossModReborn, Compile, Prüfskripte, eine unabhängige Prüfung; Laufzeit unbelegt
+(auch für die Positional-Bewegung zeigt keine Spur ein Gehen).
+
 ### A991 · Tiefe Gewölbe: Schlaf, den der Tank weckt – die Schlafregel prüft jetzt, ob ihr Schlaf hält (29.11.2026)
 
 *Fehlerbild (seine Meldung, 29.11.2026):* „da casted der heiler immer wieder sleep, obwohl der tank aoe-attacken wirkt.
@@ -28811,34 +28839,6 @@ sich? Ein Schlaf auf ein bekämpftes Ziel wird nicht gezählt (er soll aufwachen
 *Vorhersage:* `predictions/2026-11-29.json`, `deep-dungeon-sleep-broken-line-form`, `deep-dungeon-sleep-stops`; im
 Mitschnitt nach einem gebrochenen Schlaf kein weiteres Schlummer im selben Kampf.
 *Prüfgrad:* statisch am Code, Mitschnitt und Spur; Compile, Prüfskripte; Laufzeitbeobachtung offen.
-
-### A990 · Tödlicher Zähler: BossMods Bewegungsmodul führt zur Heilung; Positional-Bewegung flackerte mit der KI (29.11.2026)
-
-*Anlass:* TODO „Crucible, Brett 2: Verhängnis des Taurus lief zweimal ab“ (A989), sein Auftrag „weiter mit todo im vollen
-loop“. *Grundlagen:* 22 Status des Spielblatts töten beim Ablauf ihres Zählers (xivapi v2, 29.11.2026); zwei beendet volles
-Heilen (RSRs Heilung, A573), sechs bannt Esuna; die Heilung der übrigen kennt nur das Modul des Kampfes. BossModReborn
-(d73435e) beschreibt sie als Zielzonen (Taurus), umgekehrte Verbotszonen (Shinryu) oder bannbaren Status (D112); seine
-Wegsuche (`NormalMovement`, Pathfind) folgt Zielzonen und Verbotszonen. *Optionen:* N, Warnung, eigener Weg, BossMods KI
-einschalten, BossMods Bewegungsmodul für die Dauer des Zählers. *Gewählt:* das Bewegungsmodul (Konzept 03, „Tödlicher
-Zähler“, mit Anforderungen D1 bis D5, Abwägung und Falsifikation).
-*Gebaut:* `DeathCounterMove` (Voreinstellung „RSR Death Counter“, Option „Move to end a death counter through BossMod“,
-ab Werk an), `StatusHelper.IsDeathCounter` (Wirktext, nicht bannbar, nicht durch Heilen), `BossModMove` (gemeinsame
-Prüfung beider Bewegungen). Die Positional-Bewegung weicht, solange ein Zähler geführt wird.
-*Nebenbefund, behoben:* In seiner Spur vom 23.11.2026 (17:37:20) öffnete die Positional-Bewegung und schloss 20 bis 50 ms
-später („BossMod's AI walks you“), immer wieder: `AI.IsNavigating` meldet nur, ob die eingeschaltete KI gerade ein Ziel hat
-(Ziel nur mit KI, `AIManager.Beh`). Jetzt gilt die KI ab ihrem ersten Ziel im Kampf bis Kampfende als gehend
-(`BossModMove.AiWalks`). BossMods Zwangsabschaltung (leerer Name) zählt als fremde Voreinstellung; vorher hätte RSR sie
-aufgehoben.
-*Unabhängige Prüfung:* eine Runde, keine hohen, drei mittlere Befunde; zwei eingearbeitet (keine bannbaren Zähler;
-Urteil erst nach Restzeit plus GCD), einer liegt in BossModReborn (`TaurusPiece.Doom` endet bei jedem Akteur, der
-Verhängnis verliert) und steht mit Preis im Konzept; die niedrigen mit Preis ebenda. Die Korrekturen sah keine
-Prüfrunde mehr.
-*Falsifikation:* im Konzept. Ausgeliefert, und nichts ändert sich: ohne BossMod, mit seiner KI, mit eigener
-Voreinstellung oder ohne Modul, das die Heilung beschreibt; die Spur nennt den Grund.
-*Vorhersage:* `predictions/2026-11-29.json`, `death-counter-move-line-form`, `death-counter-move-outcome`: In der nächsten
-Spur mit Verhängnis auf Brett 2 steht nach „death counter move: Doom runs“ ein Urteil; „cleansed“ zeigt, dass es wirkt.
-*Prüfgrad:* statisch am Quelltext von BossModReborn, Compile, Prüfskripte, eine unabhängige Prüfung; Laufzeit unbelegt
-(auch für die Positional-Bewegung zeigt keine Spur ein Gehen).
 
 ### A992 · Tiefe Gewölbe: Die Schlafwahl sprang je Bild, weil RSR den Gewählten selbst anvisierte (29.11.2026)
 
@@ -31832,6 +31832,26 @@ verhindert den zweiten.
   `GazeActions.g.cs`). `fork-changes-since-last-release.md` beginnt neu bei 7.5.8.25+wsh1.
 - *Löschfall:* `claude/fixes-after-7.5.8.19` ist vollständig gemergt; das Löschen von Refs ist dieser Sitzung gesperrt.
 - *Prüfgrad:* Workflow-Läufe, Release und Anhang über die API gemessen; das Paket ist nicht im Spiel geladen.
+
+### A1070 · md-Abgleich: Archivform und Register des Regel-Hooks je Kontext (15.12.2026)
+
+- *Auftrag:* „alle md-dateien auf github kritisch auf aktualität im vollen loop prüfen. auch auf struktur,
+  gesamtheilichkeit, kausalität und unnötige hinweise die nichts mit deren aufgabe zu tun haben“ und „ursache finden,
+  warum überhaupt altersdrift entstand und beseitigen“ (15.12.2026). Dieser Eintrag hält die ersten zwei Behebungen;
+  der Abgleich der Konzepte und die Ursache folgen in eigenen Einträgen.
+- *Archivform:* Teil A trug 28 Überschriften ohne Datum (A1–A4, A85–A104 und vier, deren Titel ein Datum nennt) und
+  A990 hinter A991. Die 24 ohne jedes Datum tragen jetzt das Datum ihres Vorgangs aus dem Text; A990 steht vor A991.
+  `archive.py` fand die Einträge auch vorher, die Form verlangt archiv-todo.md.
+- *Regel-Hook:* `rule_inject.py` führte ein Register je Sitzung. Hilfsagenten laufen in derselben Sitzung mit eigenem
+  Kontext; ihre Aufrufe tragen in der Hook-Eingabe `agent_id`, meine nicht (gemessen 15.12.2026 mit einer Probe im
+  Hook). Zwei Folgen: Eine Regel, die ein Hilfsagent las, galt für mich als geladen, obwohl sie nicht in meinem Kontext
+  stand (Regressionsfall: am alten Stand ließ der Hook mich danach durch); und Hilfsagenten, die zugleich lasen,
+  überschrieben das Register ohne Sperre, sodass mir zweimal eine Regel abverlangt wurde, die ich geladen hatte (code.md, regeldateien.md), und
+  ihnen siebenmal (Bericht des Hilfsagenten für die Regeldateien). Behoben: ein Register je Kontext (Sitzung, dazu
+  `agent_id`), Lesen und Schreiben unter einer Dateisperre. Drei neue Fälle im Selbsttest (19 Fälle, grün).
+  Klasse „Nebenläufigkeit ohne Synchronisierung“ (CLAUDE.md, „Prüfgrad“). CLAUDE.md, Zeile des Hooks in „Was wann gilt“,
+  nennt den Kontext.
+- *Prüfgrad:* Selbsttest; der Regressionsfall am alten Stand mit dem alten Modul.
 
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
