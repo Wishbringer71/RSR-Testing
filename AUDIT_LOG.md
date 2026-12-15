@@ -31766,7 +31766,9 @@ verhindert den zweiten.
 
 - *Anlass:* Abgleich nach K9 (A1066), auf seinen Auftrag vom 15.12.2026 („danach sync mit upstream …“). Neu: 181715777
   (RebornMaterial-Paket), 5c0ae7580 („Caching fixes and RBMT text and color QOL“), Übersetzungen (de, fr, ja, ko,
-  zh-Hans, zh-Hant). Keine neue Upstream-Version (`check_fork_version.py`: 7.5.8.23).
+  zh-Hans, zh-Hant). Upstream-Versionen 7.5.8.24 (181715777) und 7.5.8.25 (cb79d9b4a, Merge von 5c0ae7580); die
+  erste Messung nannte „keine neue Version“, weil die Tags noch nicht geholt waren – das Pre-Push-Gate fand sie.
+  Fork-Version auf 7.5.8.25 nachgezogen (eigener Commit).
 - *Konflikte (7) und ihre Auflösung:*
   - `Service.cs`: Upstream liest den Pfad eines Effekts nur noch nach einem Vorfilter auf `vfx/lockon/` und zwei
     Gimmick-Pfade. Die Fork-Zeilen (Dauer nur bei einer Figur der Gegnerseite, A334; `GazeWatch.NoteVfx`, A789) stehen
