@@ -31990,6 +31990,37 @@ verhindert den zweiten.
 - *Prüfgrad:* Release-Build hier, Verweis des Generators gelesen; sein Build mit Visual Studio unbelegt.
   Der TODO-Eintrag „Visual Studio 2026: der Source Generator läuft nicht“ ist entfernt, die Ursache steht im Konzept.
 
+### A1073 · Abhängigkeiten auf der neuesten Fassung: Compiler 5.13, SDK 11, Actions (15.12.2026)
+
+- *Anlass:* Sein Build um 21:30 meldete weiter CS9057 (Generator verweist auf 5.13.0.0, Visual Studio führt 5.12.0.0
+  aus), dazu seine Vorgaben: „also sorge dafür, dass mit 5.13 alles läuft“, „tu einfach was ich sage“, „wenn ein neues
+  compilerpaket kommt und ein neuer generator, sind diese zu nutzen. so einfach ist das mit vorgaben von mir“, „updates
+  kommen nicht ohne grund. entweder feature erweiterungen oder fehlerbeseitigungen. das ist zu nutzen“. Die genaue
+  Fassung 5.0.0 aus A1072 widerspricht ihnen (C254). Ob sein Build um 21:30 den Stand mit `[5.0.0]` (36b7b3e69, gepusht
+  um 20:27 UTC) schon enthielt, ist unbelegt.
+- *Umgesetzt (Konzept 24, „Ein Source Generator, der nicht läuft“ und „Abhängigkeiten auf dem neuesten Stand“):*
+  `RoslynVersion` 5.13.0 in `Directory.Build.props` für `Microsoft.CodeAnalysis.CSharp` des Generators und
+  `Microsoft.Net.Compilers.Toolset` in `RotationSolver.csproj`, beide genau; `packages.lock.json` nachgezogen. SDK-Kanal
+  11.0 in `cloud_build.sh` (dazu Laufzeit 10 für `refscan` und `revision_harness`), `build.yaml` und `publish.yaml`;
+  `actions/checkout@v7` in `build.yaml`. Neues Prüfskript `check_package_updates.py` in `build.yaml` (Pre-Push-Gate),
+  CLAUDE.md-Punkt unter „Bevor ich Code schreibe“. Nach „Universell zuerst“ auf jede Abhängigkeit mit Fassung
+  angewandt, nicht nur auf die beiden genannten Pakete; heute standen alle übrigen NuGet-Pakete auf der neuesten
+  stabilen Fassung (nuget.org, abgefragt 15.12.2026).
+- *Nebenbefund, vorbestehend:* `lsp_query.py` installierte csharp-ls ohne Fassung; 0.29.0 und 0.30.0 zielen auf .NET 11,
+  unter SDK 10 scheiterte die Installation („DotnetToolSettings.xml was not found“). Mit SDK 11 installiert 0.30.0, es
+  bringt Roslyn 5.12 und fand mit dem Generator für 5.13 nach sieben Minuten kein erzeugtes Symbol
+  (`refs ActionID.SwiftcastPvE`). Behoben: `lsp_query.py` installiert oder aktualisiert csharp-ls und baut den Generator
+  für seinen Lauf gegen dessen Roslyn (aus `deps.json`); der Selbsttest verlangt Verweise auf ein erzeugtes Symbol.
+- *Optionen:* (0) nichts ändern: widerspricht seiner Vorgabe; (a) offene Fassungen (`*`): Die Lock-Datei hielte das
+  Compilerpaket fest, der Generator ohne Lock-Datei stiege, und CS9057 käme zurück; (b) eine Eigenschaft für beide
+  Pakete, genaue Fassung, Prüfskript gegen die Quellen: gewählt. *Falsifikation:* (1) kein Defekt – widerlegt durch
+  seinen Build; (2) Option falsch – das Compilerpaket ist laut Microsoft keine unterstützte Dauerlösung (Preis im
+  Konzept); ohne Paket bricht jeder Build mit Compiler unter 5.13, gemessen mit SDK 10 (CS9057 gegen 5.9.0.0);
+  (3) ausgeliefert, und nichts ändert sich – wenn seine Projektdatei lokal geändert ist oder er vor dem Abgleich baut.
+- *Prüfgrad:* Release-Build mit SDK 10 und SDK 11, Debug der Projektmappe mit SDK 11, gesperrte Wiederherstellung mit
+  SDK 11, Spieldaten-Generator mit SDK 11, `revision_harness` mit SDK 11, Selbsttest und Gegenprobe des Prüfskripts am
+  Stand vor der Umstellung (vier Befunde). Sein Build in Visual Studio und IntelliSense dort: unbelegt.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
@@ -32398,3 +32429,4 @@ geben den Stand vom 14.10.2026 wieder.
 | C251 | A1054 (13.12.2026): main nicht gemergt, weil dort `check_release_note.py` anschlage und das Pre-Push-Gate main nicht durchließe | Widerrufen in A1064: Das Gate überspringt `check_release_note` bei einem Push auf main. Was main tatsächlich sperrte, waren Prüfungen, deren Behebung nur im Arbeits-Branch lag (`scan18.py`, `check_doc_references.py`, `check_bmr_contract.py`); die Entscheidung, main mit dem PR nachzuziehen, bleibt, ihr Grund ist ein anderer. |
 | C252 | A610 (06.11.2026) und Konzept 01, „Tanken“: Zähnefletschen und Provozieren teilen ihre Abklingzeit (Gruppe 81, 15 s), nach einem Wechsel hält der neue Halter das ganze Fenster | Widerrufen in A1066: Der Mitschnitt vom 14.12.2026 zeigt Zähnefletschen 0,75 s und 1,8 s nach Provozieren; jede Aktion hat ihre eigene Abklingzeit von 15 s. Das Fenster eines Halters endet, wenn der Gegenwechsel bereit ist (Konzept 21, K9, Regel 0). |
 | C253 | A1057 (13.12.2026): Rotationsoptionen „behoben“, die Ersatzrotation liest keine fremden Werte mehr | Widerrufen in A1071: Am 15.12.2026 kam die FormatException in 1e910399c wieder, der c25069e31 enthält; ein fremder Wert unter dem eigenen Schlüssel blieb stehen |
+| C254 | A1072 (15.12.2026): Generator auf genau `[5.0.0]` gepinnt, CS9057 damit „behoben“ | Widerrufen in A1073: Sein Build um 21:30 meldete weiter CS9057; seine Vorgabe verlangt die neueste Fassung, `RoslynVersion` 5.13.0 mit Compilerpaket ersetzt die Pinnung |

@@ -605,15 +605,59 @@ Compiler 5.13.0.0, Visual Studio 2026 führt 5.12.0.0 aus. `RotationSolver.Sourc
 auf (Verweis des gebauten Generators: `Microsoft.CodeAnalysis` 5.0.0.0), auf nuget.org gibt es 5.12.0 und 5.13.0.
 Bei ihm wurde also eine höhere Fassung gewählt; ob aus einer Paketquelle ohne 5.0.0 oder einer Änderung seiner
 Projektdatei in Visual Studio, ist von hier aus unbelegt.
-*Abgesichert:* Die Fassung steht als `[5.0.0]`, genau diese und keine andere. Fehlt sie in seinen Quellen, bricht die
-Wiederherstellung mit NU1102 und nennt sie, statt still eine neuere zu nehmen; eine geänderte Angabe erzwingt auch
-eine neue Auflösung statt eines alten Stands in `obj`. 5.0.0 ist die Fassung, die Upstream seit c79f584a5
-(26.11.2026) nennt; sein Compiler (5.12) liegt darüber. *Preis:* Hebt Upstream die Fassung, steht der Konflikt in
-dieser einen Zeile. *Bleibt offen, wenn:* seine Projektdatei lokal geändert ist; dann zeigt der Abgleich den Konflikt.
+*Gebaut, auf seine Vorgabe (15.12.2026, A1073: „sorge dafür, dass mit 5.13 alles läuft“, „tu einfach was ich sage“):* Eine
+Eigenschaft `RoslynVersion` in `Directory.Build.props` nennt eine Fassung für zwei Pakete: `Microsoft.CodeAnalysis.CSharp`,
+gegen das der Generator gebaut wird, und `Microsoft.Net.Compilers.Toolset`, dessen Compiler `RotationSolver.csproj`
+statt des mitgebrachten von Visual Studio oder SDK nutzt. Der Compiler, der den Generator lädt, hat damit überall genau
+die Fassung, auf die der Generator verweist: mit SDK 11.0.101 (eigener Compiler 5.12), mit SDK 10.0.405 (5.9) und in
+der CI; in Visual Studio 2026 (eigener Compiler 5.12) [Schätzung: ebenso – das Paket wählt unter dem MSBuild von
+Visual Studio seinen eigenen Compiler (`Microsoft.Net.Compilers.Toolset.props`); gemessen erst mit seinem nächsten Build]. Die Klammern halten beide genau; fehlt eine in den Paketquellen, bricht die
+Wiederherstellung mit NU1102, statt still eine andere zu nehmen. Welche Fassung gilt, hält
+„Abhängigkeiten auf dem neuesten Stand“ (unten). Gemessen (15.12.2026): Mit `RoslynVersion` 5.13.0 baut der Baum mit
+SDK 10 in Release und mit SDK 11 in Release und Debug ohne Fehler, `csc.dll` kommt aus dem Paket, der Generator verweist auf
+`Microsoft.CodeAnalysis` 5.13.0.0. Ohne das Compilerpaket meldet derselbe Build CS9057 gegen Compiler 5.9.0.0.
+*Preis:* Das Compilerpaket ist laut seiner Beschreibung für schnelle Korrekturen gedacht; als Dauerlösung für einen
+neueren Compiler unter älterem MSBuild unterstützt Microsoft es ausdrücklich nicht („can and will break on a regular
+basis“, Paketbeschreibung 5.13.0, gelesen 15.12.2026). Werkzeuge, die den Generator mit eigenem Roslyn laden, sehen
+ihn nur, wenn ihr Roslyn mindestens so neu ist: Der Editor von Visual Studio nutzt für IntelliSense seinen eigenen
+Compiler; [Schätzung: Bis Visual Studio selbst `RoslynVersion` mitbringt, lädt er den Generator dort nicht und
+unterstreicht erzeugte Member, obwohl der Build gelingt.] csharp-ls 0.30.0 bringt Roslyn 5.12 und fand mit dem
+Generator für 5.13 kein erzeugtes Symbol (`lsp_query.py refs ActionID.SwiftcastPvE`: nichts gefunden, 15.12.2026);
+`lsp_query.py` baut den Generator deshalb für seinen Lauf gegen die Roslyn-Fassung von csharp-ls. Hebt Upstream seine
+Fassung (heute 5.0.0, seit c79f584a5), steht der Konflikt in der Zeile des Generators. *Rückbau:* Bringen Visual Studio
+und das SDK der CI selbst mindestens `RoslynVersion` mit, entfällt das Compilerpaket.
 *Anforderung:* Lädt oder läuft ein Generator nicht, steht die Ursache als Fehler da, nicht als Warnung zwischen
 tausenden Folgefehlern. *Gebaut:* `RotationSolver.csproj` behandelt CS8032, CS8784, CS8785 und CS9057 als Fehler.
 Das trifft auch die fremden Analyzer (BannedApiAnalyzers): Lädt einer nicht, prüft er still nichts. *Preis:* Ein
 Analyzer, der nur für eine neuere Compilerfassung gebaut ist, hält den Build an, statt still zu fehlen.
+
+### Abhängigkeiten auf dem neuesten Stand
+
+*Anlass, seine Vorgabe (15.12.2026, A1073):* „wenn ein neues compilerpaket kommt und ein neuer generator, sind diese zu nutzen“;
+„updates kommen nicht ohne grund. entweder feature erweiterungen oder fehlerbeseitigungen. das ist zu nutzen“. Das
+Beispiel nennt Compiler und Generator; der Grund gilt für jede Abhängigkeit des Builds.
+*Anforderung:* Jede Abhängigkeit, die das Repository mit Fassung nennt, steht auf der neuesten stabilen Fassung ihrer
+Quelle: jedes NuGet-Paket und MSBuild-SDK einer Projektdatei, der Kanal des .NET SDK in `cloud_build.sh` und in
+`setup-dotnet` der Workflows, jede Action der Workflows mit ihrer Hauptfassung. Eine Vorabfassung zählt nicht: Sie ist
+vom Hersteller als unfertig gekennzeichnet. Was ohne Fassung läuft (`imgui-bundle` des Fenstermodells, csharp-ls in
+`lsp_query.py`), holt bei jedem Lauf die neueste.
+*Gebaut:* `check_package_updates.py` misst jede dieser Angaben gegen nuget.org, den Freigabeindex von .NET und die Tags
+der Action, und jede `packages.lock.json` gegen ihre Projektdatei (die Wiederherstellung von `publish.yaml` läuft
+gesperrt und baut sonst eine andere Fassung). Eine Eigenschaft wie `RoslynVersion`, die mehrere Pakete lesen, hält es
+auf der neuesten Fassung, die alle haben. Es läuft in `build.yaml` und damit im Pre-Push-Gate: Erscheint eine neue
+Fassung, nimmt kein Push sie aus, bis sie eingetragen, gebaut und geprüft ist. Eine unerreichbare Quelle nennt es als
+nicht gemessen, ohne den Lauf scheitern zu lassen; ein Ausfall von nuget.org sagt nichts über das Repository.
+Selbsttest beider Seiten: ältere Fassung, älterer Kanal, ältere Action, falscher Eintrag der Lock-Datei werden
+gemeldet; die aktuelle Fassung, eine neuere Vorabfassung, eine Eigenschaft, deren neuere Fassung nur eines ihrer Pakete
+hat, und eine unerreichbare Quelle nicht. Gegenprobe am Stand vor der Umstellung (15.12.2026): gemeldet wurden
+`Microsoft.CodeAnalysis.CSharp` 5.0.0 statt 5.13.0, der SDK-Kanal 10.0 statt 11.0 in beiden Workflows und
+`actions/checkout@v6` statt v7.
+*Grenze, technisch:* Das Plugin zielt auf `net10.0`, weil Dalamud .NET 10 ausführt; das SDK 11 baut dieses Ziel, und
+`cloud_build.sh` holt die Laufzeit 10 für die eigenen Werkzeuge daneben (`refscan`, `revision_harness`). Eine neue
+Fassung von ECommons, RebornMaterial oder Dalamud.NET.Sdk geht zusätzlich durch `refscan` (unten), weil sie gegen eine
+andere Dalamud-Fassung gebaut sein kann. *Preis:* Eine neue Fassung kann Verhalten ändern oder brechen; Build, Prüfungen
+und `refscan` fangen, was übersetzt oder verweist, nicht was erst im Spiel anders wirkt. Hebt Upstream eine Fassung
+anders, steht der Konflikt in der einen Zeile.
 
 ### Referenzen fertig gebauter Bibliotheken gegen Dalamud
 

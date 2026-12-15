@@ -68,7 +68,8 @@ Diese Datei gilt in jeder Lage. Die übrigen Regeln stehen je genau einmal im Re
 - Upstream-Sync gemessen (Skill `upstream-sync`).
 - Konzept vollständig, alle drei Falsifikationshypothesen widerlegt (→ „Definition of Ready").
 - Keine neue Zahl ohne Loop (→ „Keine festen Werte", `code.md`).
-- Eine neue Abhängigkeit – NuGet-Paket, Python-Modul, Werkzeug der CI – nehme ich erst auf, wenn geprüft ist, dass sie unter diesem Namen existiert, gepflegt wird und tut, was erwartet ist; einen Paketnamen nehme ich nie aus dem Gedächtnis, und ich halte die Version fest (meine Ableitung, ohne eigenen Fall: Ein erinnerter Name kann zu einem fremden Paket gleichen Namens führen, das mit dem Build ins Spiel kommt).
+- Eine neue Abhängigkeit – NuGet-Paket, Python-Modul, Werkzeug der CI – nehme ich erst auf, wenn geprüft ist, dass sie unter diesem Namen existiert, gepflegt wird und tut, was erwartet ist; einen Paketnamen nehme ich nie aus dem Gedächtnis (meine Ableitung, ohne eigenen Fall: Ein erinnerter Name kann zu einem fremden Paket gleichen Namens führen, das mit dem Build ins Spiel kommt).
+- Jede Abhängigkeit steht auf ihrer neuesten stabilen Fassung; erscheint eine neue, ziehe ich sie nach, baue und prüfe (seine Vorgabe, 15.12.2026: „updates kommen nicht ohne grund. entweder feature erweiterungen oder fehlerbeseitigungen. das ist zu nutzen“). Eine ältere bleibt nur aus technischer Notwendigkeit, mit Grund im Konzept (das Ziel `net10.0`, weil Dalamud .NET 10 ausführt). Durchgesetzt: `check_package_updates.py` im Pre-Push-Gate (Konzept 24, „Abhängigkeiten auf dem neuesten Stand“).
 - Was Analyse klären kann, ist geklärt; eine Anzeige trägt keine offene Annahme (→ „Option und Beobachtbarkeit", `code.md`).
 
 **Bevor ich ihn frage oder ihm etwas vorlege**

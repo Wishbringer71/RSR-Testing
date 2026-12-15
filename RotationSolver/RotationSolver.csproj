@@ -17,6 +17,14 @@
 			<PrivateAssets>all</PrivateAssets>
 			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
 		</PackageReference>
+		<!-- The compiler that loads the source generator must be at least the Microsoft.CodeAnalysis version the
+		     generator references (RoslynVersion, Directory.Build.props). Visual Studio and the SDK bring their own,
+		     often older one; this package makes every build use that version (concept 24,
+		     "Ein Source Generator, der nicht läuft", A1073). -->
+		<PackageReference Include="Microsoft.Net.Compilers.Toolset" Version="[$(RoslynVersion)]">
+			<PrivateAssets>all</PrivateAssets>
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+		</PackageReference>
 		<PackageReference Include="RebornMaterial" Version="7.5.8.22" />
 		<PackageReference Update="DotNet.ReproducibleBuilds" Version="2.0.5" />
 		<Reference Include="Dalamud.Common" Private="false" />

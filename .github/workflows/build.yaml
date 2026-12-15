@@ -26,7 +26,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           # Full history, because the fork version check asks `git describe` which upstream release
           # this code sits on, and the default checkout is one commit deep.
@@ -426,6 +426,15 @@ jobs:
       - name: Check the source update check against constructed repositories
         run: python3 .github/scripts/audit/check_source_updates.py --self-test
 
+      # Every NuGet package, MSBuild SDK, .NET SDK channel and action stands at its newest stable release: a release
+      # brings fixes or features (concept 24, "Abhängigkeiten auf dem neuesten Stand", A1073). Against nuget.org, the
+      # .NET release index and the actions' tags; an unreachable source is named, not failed.
+      - name: Check the dependency update check against constructed indexes
+        run: python3 .github/scripts/audit/check_package_updates.py --self-test
+
+      - name: Check every dependency is at its newest stable release
+        run: python3 .github/scripts/audit/check_package_updates.py
+
       - name: Check every Markdown table has its header and delimiter row
         run: python3 .github/scripts/audit/check_md_tables.py
 
@@ -514,7 +523,7 @@ jobs:
         if: ${{ !cancelled() && steps.inputs.outputs.build == 'true' }}
         uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: '10.0.x'
+          dotnet-version: '11.0.x'
 
       - name: Download Dalamud Latest
         if: ${{ !cancelled() && steps.inputs.outputs.build == 'true' }}
