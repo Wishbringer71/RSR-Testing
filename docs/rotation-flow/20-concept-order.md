@@ -126,3 +126,87 @@ Umgesetzt am 07.11.2026 (A648):
 4. Archiv bleibt, wie es ist: Es ist die Geschichte; `archive.py` findet die Konzepte eines Eintrags durch Suche in
    allen Dateien, auch in den neuen.
 5. TODO-Einträge, deren *Konzept:* auf einen umgezogenen Abschnitt zeigt, auf die neue Datei.
+
+## Aktualität der Dokumente
+
+Sein Auftrag (15.12.2026): „alle md-dateien auf github kritisch auf aktualität im vollen loop prüfen. auch auf struktur,
+gesamtheilichkeit, kausalität und unnötige hinweise die nichts mit deren aufgabe zu tun haben“ und „ursache finden,
+warum überhaupt altersdrift entstand und beseitigen“. Dieser Abschnitt trägt die Ursache und ihre Durchsetzung; der
+Abgleich selbst steht im Archiv (A1070 und folgende).
+
+**Wirkung im Kampf:** mittelbar, über die nächste Entscheidung. Ein Konzept, das einen überholten Stand trägt, ist die
+Grundlage des nächsten Loops: Konzept 04 nannte die Prüfung der Landepunkte „ab Werk aus“, obwohl sie an ist, und
+leitete daraus ihre Abwägung ab; Konzept 03 trug an einer Stelle den widerrufenen Unterschied „unter 0,1 s“ für
+Sacrificium (C227) neben dem berichtigten; `fork-changes-in-play.md`, das er liest, nannte acht Einstellungen unter
+Namen, die die Oberfläche nicht mehr zeigt. Wer danach sucht, findet die Einstellung nicht oder entscheidet auf einem
+Stand, den es nicht mehr gibt.
+
+**Befund (gemessen am 15.12.2026, Stand 31edb33e4):** Jede der 71 versionierten md-Dateien außer dem Archiv und den
+erzeugten Matrixdateien wurde ganz gelesen und gegen Code und Archiv gehalten. Die Defekte fallen in diese Klassen:
+
+| Klasse | Beispiel | Ursache |
+|---|---|---|
+| K1 Bezeichner umbenannt | `FewestStrong` statt `ScoreTeam`, `EffectEndTime` statt `_effectEndTick` | U1 |
+| K2 Pfad, Datei oder Namensraum verlegt | `RotationSolver/Basic`, `BLM_RP.cs`, `ExtraRotations` | U1, U3 |
+| K3 zitierter Text der Oberfläche oder der Spur geändert | „Use BMR intergration …“, „not now – the target faces you“ | U1, U3 |
+| K4 Voreinstellung ohne gelesenen Namen behauptet | „Sicherheitscheck über BossModReborn (ab Werk aus)“ | U1 |
+| K5 aus dem Code gezählte Zahl gealtert | Optionen je Job (02.10.), Aufrufstellen, Bibliotheksversionen | U1, U4 |
+| K6 Fassungsgeschichte im Text | „Bis A592 …“, „Prüfrunde …“, „Ergänzt (A1010)“; 200 Treffer der engen Muster in 20 Konzepten | U2 |
+| K7 dieselbe Tatsache an mehreren Stellen, eine nachgezogen | Snarl und Challenge dreimal, Sanctus zweimal, Revision „nur nach oben“ neben „Senken gebaut“ | U2 |
+| K8 Arbeitsstand bleibt nach dem Bau stehen | „(in Arbeit, A901)“, „entschieden, nicht gebaut“, „Künftig Stun“ | U2 |
+| K9 Archivform | 28 Überschriften ohne Datum, A990 hinter A991 | U2 |
+| K10 Regel lädt nicht an ihrem Anlass | „Gemessene Zahlen nur datiert“ stand in der Regeldatei der Prüfmittel, die für `docs/` und `TODO.md` nicht lädt | U4 |
+
+**Ursachen:**
+
+- *U1 – Abschrift ohne Bindung:* Ein Dokument schreibt eine Tatsache des Codes ab – Name, Pfad, Text, Voreinstellung,
+  Zahl. Ändert sich der Code, schlägt nichts an: `check_concept_identifiers.py` meldete fehlende Bezeichner, ließ den
+  Lauf aber grün (seine Begründung: Prosa lasse sich nicht von einem Tippfehler trennen, ein scheiternder Lauf werde
+  abgeschaltet), `check_concept_defaults.py` liest eine Voreinstellung nur neben einem Bezeichner in Backticks, und
+  Pfade und zitierte Texte prüfte keine Prüfung.
+- *U2 – Anhängen statt Einarbeiten:* Eine neue Erkenntnis kam an die Stelle, an der gearbeitet wurde, als Nachtrag;
+  die übrigen Stellen derselben Tatsache blieben (Fokus auf die zuletzt bearbeitete Stelle). „Keine Chronik, keine
+  Nachträge“ steht in `konzepte.md` als Textregel, `check_concept_structure.py` prüft nur Überschriften.
+- *U3 – Upstream baut um:* Ein Sync prüft Code und Konflikte, nicht die Dokumente, die verlegte Dateien und
+  umbenannte Texte nennen (Upstream a1013370d und c170c9cd5 verlegten `RotationSolver.Basic`, die Lokalisierung
+  02d0ee4b2 zog Texte in `UiString`).
+- *U4 – Regel am falschen Ort:* Eine Regel, die für jedes Dokument gilt, stand in einer Regeldatei mit engerem Anlass.
+
+**Anforderungen:**
+
+| # | Kriterium | Durchsetzung | Was sie nicht erfasst |
+|---|---|---|---|
+| D1 | Jeder Bezeichner in Backticks in einem Dokument existiert im Baum, oder er steht mit Herkunft (fremdes Werkzeug, Spielblatt) in einer Liste; ein Listeneintrag, den kein Dokument mehr nennt, fällt | `check_concept_identifiers.py`, scheiternd | ein Bezeichner ohne Backticks |
+| D2 | Jeder Pfad ins Repository existiert | `check_doc_currency.py` | ein Pfad in Prosa ohne Ordner |
+| D3 | Jeder zitierte englische Text ab drei Wörtern steht im Code (Literal oder Ressource), oder er steht mit Herkunft in einer Liste | `check_doc_currency.py` | ein Zitat, das als Teil eines anderen Texts noch vorkommt |
+| D4 | Jede Behauptung einer Voreinstellung nennt die Einstellung so, dass die Prüfung sie findet (Bezeichner oder Text der Oberfläche) | `check_concept_defaults.py` | eine Behauptung ohne die Wörter „ab Werk“, „Voreinstellung“, „default“ |
+| D5 | Kein Konzept trägt die Wendungen der Fassungsgeschichte („bis A…“ für einen früheren Stand, „Prüfrunde“, „erste Fassung“, „Ergänzt (A…)“, „(in Arbeit, A…)“, „stand hier“) | `check_doc_currency.py` | Fassungsgeschichte in anderen Worten |
+| D6 | Archiv: Vorgänge mit Datum in der Überschrift, Nummern lückenlos aufsteigend, Widerrufe ebenso | `check_doc_currency.py` | der Inhalt eines Eintrags |
+| D7 | Eine aus dem Code gezählte Zahl steht in keinem Dokument außer dem Archiv, außer eine Prüfung hält sie | Textregel in CLAUDE.md, „Bevor ich etwas als fertig melde“ | – nicht maschinell entscheidbar: eine Zahl des Spiels (Potenz, Dauer) ist von einer gezählten nicht zu trennen |
+| D8 | Eine Tatsache steht einmal; jede andere Stelle verweist auf sie | Textregel (`konzepte.md`) | – nicht maschinell entscheidbar: dieselbe Tatsache in anderen Worten findet keine Textsuche |
+| D9 | Ein Upstream-Sync lässt die Prüfungen D1 bis D6 laufen | Pre-Push-Gate, das sie samt der übrigen Prüfungen ausführt | – |
+
+**Warum so:**
+
+- *0 – nichts ändern:* Die Textregeln bestehen seit Oktober; allein die engen Muster der Fassungsgeschichte
+  treffen 200 Stellen. `regeldateien.md` verlangt nach dem zweiten Bruch eine Durchsetzung. Verworfen.
+- *A – nur Textregeln schärfen:* ändert U1 und U3 nicht, weil der Code sich ändert, ohne dass jemand das Dokument
+  öffnet. Verworfen.
+- *B – Prüfungen mit Liste der fremden Namen und Texte:* Die Liste trennt, was die Prosa nicht trennen kann: Jeder
+  Name, der im Baum fehlt, steht entweder dort mit seiner Herkunft oder bricht den Lauf. Der Preis ist ein Eintrag je
+  fremdem Namen oder Text; dafür altert kein Eintrag still, weil ein Eintrag ohne Nennung selbst scheitert. Gewählt.
+- *C – Tatsachen aus dem Code erzeugen:* trägt für Tabellen, die schon erzeugt werden (Aktionsmatrix); für Prosa
+  nicht. Für gezählte Zahlen gilt deshalb D7: nicht abschreiben.
+
+**Gegenthesen:**
+
+- *1 – Kein Defekt, alte Stellen schaden nicht:* Widerlegt an den Beispielen der Wirkung im Kampf: Die Abwägung in
+  Konzept 04 baute auf der falschen Voreinstellung, die Einstellungsnamen in `fork-changes-in-play.md` führen ihn ins
+  Leere.
+- *2 – Option falsch, die Listen wachsen, bis jemand sie abschaltet:* Das war der Grund für den bloßen Bericht. Die
+  Liste ist aber endlich (fremde Werkzeuge, Spieltexte), jeder Eintrag nennt seine Herkunft, und ein Eintrag ohne
+  Nennung scheitert; sie wächst nur mit neuen Zitaten fremder Quellen. Nicht widerlegt bleibt der Aufwand je neuem
+  fremdem Zitat; er ist der Preis.
+- *3 – Ausgeliefert, und nichts ändert sich:* D1 bis D6 erfassen Form, nicht Inhalt. Ein Satz, der falsches Verhalten
+  beschreibt (K7, K8 und die übrigen Befunde zum Verhalten), bleibt grün. Dagegen hilft nur das Lesen gegen den Code
+  beim Bearbeiten einer Stelle; D8 verringert die Zahl der Stellen. Nicht widerlegt; benannt als Grenze.
