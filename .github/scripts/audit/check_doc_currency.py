@@ -10,7 +10,7 @@ history. When the code changes, the copy stays and reads well. Four checks, each
       eight of them stood under their old names in the text he reads; an entry no document quotes any more fails too;
   D5  no concept carries the phrases of its own version history ("bis A123" for an earlier state, "Prüfrunde",
       "erste Fassung", "Ergänzt (A…)", "(in Arbeit, A…)", "stand hier") - a reader of the section alone gets the
-      old state; quoted text („…“, `…`) is exempt, because a rule naming the phrase quotes it;
+      old state; quoted text (German quotation marks, backticks) is exempt, because a rule naming the phrase quotes it;
   D6  the archive: every process heading `### A<n> · title (date)`, numbers without gap and ascending, the
       revocation rows `| C<n> |` likewise - archive.py finds only that form.
 
@@ -23,6 +23,7 @@ Usage: check_doc_currency.py [--strict] [--self-test] [--show FILE]
 Exit code 1 with --strict when a check finds something; the report names file and line.
 """
 
+import os
 import json
 import re
 import subprocess
@@ -44,7 +45,7 @@ PATH = re.compile(r"(?<![\w./-])((?:RotationSolver(?:\.[A-Za-z]+)?|\.github|\.cl
 # D3: an English text in quotes or backticks, starting with a capital letter.
 QUOTE = re.compile(r"„([^„“\n]{6,200}?)“|\"([A-Z][^\"\n]{6,200}?)\"|`([A-Z][^`\n]{6,200}?)`")
 ENGLISH = re.compile(r"[A-Za-z0-9 ,.'’%()/:;>&+\-?!–]+")
-# A German quote („Vorlagen an ihn“) has no umlaut to give it away. Its words, though, are words of the documents'
+# A German quote of plain words has no umlaut to give it away. Its words, though, are words of the documents'
 # German prose and not of the code's texts; a quote whose words are half or more of that kind is German and skipped.
 # A stop-word list let about 40 German quotes through on the tree of 15.12.2026; a test against the code's words alone
 # would skip an old option label whose words the code no longer uses.
@@ -245,6 +246,10 @@ def check(root):
 
 
 def self_test():
+    # A986: a self-test that builds repositories finds them from its paths, never through a hook's GIT_DIR.
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import gitenv
+    gitenv.scrub()
     failed = []
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)

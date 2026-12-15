@@ -14,12 +14,7 @@ Form: symbol only if meaning exact, else word. Output: A only; C, P on request.
 Persistence: REGEL = priority 1, every input. Context compression → keep REGEL complete; summary only if it contains REGEL. Session start → check REGEL present; missing → tell user. Lost → tell user, request reinjection.
 ```
 
-Ausgang: Fassung V5i aus Wishbringer71/LLM-Framework (Kernregel, Abschnitt „K-REGEL“); seine Einstellungen tragen V5i, bis er den Wortlaut hier übernimmt; eingetragen auf
-seine Anweisung vom 16.11.2026, gegen die vorige Fassung geprüft (A841), auf seine Entscheidung vom 16.11.2026 um die
-Untergrenze der Konfidenz ergänzt (A842), nach der Prüfung jeder Aussage um sieben Stellen geändert (A860, A861:
-Vollständigkeit, aktuelle Absicht, dritter Entwurf, Bias, Ersetzen des Auftrags, Rückfrage, Rüge als kritisch) und nach der zweiten Prüfung mit Antithesen berichtigt (A863: Entwurf bestimmt, Ergänzen statt Ersetzen der Absicht, Schutz gegen das Ausufern zurück, Kritik erst prüfen, Bias offen, Nachbararbeit danach, im Zweifel die höhere Stufe). Was die vorige Fassung hier zusätzlich trug, steht an seinem Anlass:
-„Erreichbarer Prüfgrad“ unter „Prüfgrad“, das Neulesen nach einer Komprimierung unter „Bei Sitzungsbeginn und nach jeder
-Kontextkomprimierung“.
+Ausgang: Fassung V5i aus Wishbringer71/LLM-Framework (Kernregel, Abschnitt „K-REGEL“); seine Einstellungen tragen V5i, bis er den Wortlaut hier übernimmt. Eingetragen auf seine Anweisung vom 16.11.2026; die Änderungen seither stehen im Archiv (A841, A842, A860, A861, A863).
 
 # Was wann gilt
 
@@ -30,7 +25,7 @@ Diese Datei gilt in jeder Lage. Die übrigen Regeln stehen je genau einmal im Re
 | Code unter `RotationSolver*/` lesen oder ändern | `.claude/rules/code.md`: Querschnittsanforderungen, Entwurfsregeln | von selbst beim ersten Dateizugriff |
 | Konzept oder andere Datei unter `docs/`, Recherche | `.claude/rules/konzepte.md`: Quellen, Konzepte | ebenso |
 | `AUDIT_LOG.md` oder `TODO.md` schreiben | `.claude/rules/archiv-todo.md` | ebenso |
-| Prüfskript, Modell, CI unter `.github/` | `.claude/rules/pruefmittel.md` | ebenso |
+| Prüfskript, Modell, CI unter `.github/`, Git-Hook unter `.githooks/` | `.claude/rules/pruefmittel.md` | ebenso |
 | Release-Text, `CHANGELOG.md` | `.claude/rules/release-texte.md` | ebenso |
 | `CLAUDE.md` oder `.claude/` ändern | `.claude/rules/regeldateien.md` | ebenso |
 | Upstream-Sync | `.claude/skills/upstream-sync/SKILL.md` | Skill aufrufen, sonst die Datei lesen |
@@ -41,7 +36,7 @@ Diese Datei gilt in jeder Lage. Die übrigen Regeln stehen je genau einmal im Re
 | Erster Shell-Befehl, Write oder Edit, der einen Pfad eines Anlasses berührt, solange dessen Regeldatei nicht geladen ist | `.github/scripts/audit/rule_inject.py` (PreToolUse-Hook) weist ihn ab und nennt eine Datei des Anlasses; sie mit Read öffnen (limit 1), dann erneut senden | von selbst, je Kontext (mein Verlauf, jeder Hilfsagent) und Abschnitt zwischen zwei Komprimierungen |
 | Code unter `RotationSolver*/` mit Edit, Write oder einem schreibenden Shell-Befehl ändern | `.github/scripts/audit/concept_first.py` (PreToolUse-Hook): weist ab, solange keine Änderung unter `docs/` offen ist, außer im Merge (→ „Definition of Ready") | von selbst |
 | Hilfsagent mit Prüfauftrag starten | `.github/scripts/audit/review_once.py` (PreToolUse-Hook für Agent): weist eine Prüfung ohne genanntes Konzept unter `docs/rotation-flow/` ab, eines ohne schriftliche Anforderungen und jede zweite Runde für dieselben Anforderungen; Register `review_rounds.json` (→ „Prüfgrad“) | von selbst |
-| Zugende | `.github/scripts/audit/stop_check.py` (Stop-Hook): Ankündigung, englische Schlussmeldung, Umfangszeile, wenn seine letzte Nachricht jedes Element verlangt | von selbst |
+| Zugende | `.github/scripts/audit/stop_check.py` (Stop-Hook): leere Schlussmeldung, Ankündigung, englische Schlussmeldung; Umfangszeile, wenn seine letzte Nachricht jedes Element verlangt; Problem, Empfehlung, Begründung und Plateau, wenn sie ihm eine Entscheidung vorlegt; offene Defekte und offene Arbeit im TODO, wenn er die TODO-Arbeit verlangt | von selbst |
 
 - Regeldateien laden über Read, Edit und Write, nicht über die Shell (gemessen 27.10.2026, A423), und erst mit dem Ergebnis des Aufrufs, wie jeder Hook-Text (A682). Deshalb weist `rule_inject.py` den ersten Zugriff ab, der die Regel bräuchte, bis eine Datei ihres Anlasses gelesen ist. Ändert ein Skript Dateien, ohne ihren Pfad im Befehl zu nennen, oder handle ich ohne Dateizugriff nach einem Anlass – Recherche, eine Aussage aus dem Gedächtnis –, lese ich die Datei zuerst.
 - `check_rule_files.py` hält die Tabelle in der CI gegen die Dateien: jede genannt, jede Pfadregel trifft Dateien, kein Punkt wortgleich in zwei Dateien; dieselbe Regel in anderen Worten findet es nicht, die suche ich beim Einarbeiten. Die REGEL hält es gegen ihre Prüfsumme (`regel.sha256`), damit keine Änderung unbemerkt bleibt – nicht, um sie einzufrieren: Sie wird verbessert, wo nötig, und die Arbeitsqualität darf dabei nicht sinken (seine Vorgabe, 15.11.2026, im LLM-Framework). Besteht Bedarf – ein benannter Fall, in dem sie fehlt, unklar ist oder einer Regel hier widerspricht –, ändere ich sie selbst (seine Vorgabe, 17.11.2026: „DU WIRST SIE ÄNDERN WENN BEDARF BESTEHT“), zeichne sie mit `--record-regel` auf und gebe ihm den neuen Wortlaut, weil dieselbe Fassung in seinen Einstellungen steht.
@@ -95,6 +90,7 @@ Diese Datei gilt in jeder Lage. Die übrigen Regeln stehen je genau einmal im Re
 - Konzept, `TODO.md` und Archiv fortgeschrieben.
 - Am Auftragsende Upstream erneut synchronisiert und ausgewertet (Skill `upstream-sync`), die ausgewerteten Quellen auf Aktualisierungen mit Nutzen geprüft (→ „Quellen", `konzepte.md`).
 - Prüfgrad benannt.
+- Keine aus dem Code gezählte Zahl in einem Dokument außer dem Archiv – Zeilen, Optionen, Aufrufstellen, Einträge, Treffer, Versionen einer Bibliothek –, außer eine Prüfung hält sie; trägt die Zahl eine Aussage, steht sie mit dem Datum ihrer Zählung. Grund: Sie altert mit jeder Änderung am Code, ohne dass jemand das Dokument öffnet (Konzept 20, „Aktualität der Dokumente“, D7). Eine Zahl des Spiels (Potenz, Dauer, Reichweite) ist keine gezählte.
 
 **Bevor ich einen Zug beende**
 - Beenden darf ich einen Zug nur mit einem Ergebnis, einem Blocker oder einer Frage, die nur er beantworten kann (seine Vorgabe, zweimal gerügt). Grund: Eine Ankündigung ohne Ausführung lässt ihn warten, und es passiert nichts.
@@ -104,7 +100,6 @@ Diese Datei gilt in jeder Lage. Die übrigen Regeln stehen je genau einmal im Re
 - Identität unverändert, Commit klein.
 - Nach einer Abweisung durch einen Hook oder eine Prüfung im selben Zug `git diff --cached --stat` gegen die Nachricht halten – sonst trägt der Commit eine Beschreibung ohne ihren Inhalt (Fall: e28c95e beschreibt eine Änderung an BurstWatch und ändert nur Konzept 03, A841).
 - Nach einem Merge-Commit die Prüfungen erneut laufen lassen, vor dem Push: Die Merge-Basis wechselt, und was vorher als Fork-Zeile zählte, ist danach Upstreams (A324).
-- Release-Text: Unterschied zum letzten Release, englisch.
 - Die Prüfung eines Pushs ist das Pre-Push-Gate (`.githooks/pre-push`, `pre_push_gate.py`): alle Prüfungen und der Build hier, am gepushten Commit aus sauberem Arbeitsbaum. Auf GitHub läuft `build.yaml` nur beim Öffnen oder Fertigmelden eines PR und auf Anforderung; vor jedem Release starte ich es per `workflow_dispatch` und warte das Ereignis ab, nie über eine zeitgesteuerte Kontrolle (→ „Vorlagen an ihn"). Grund: Jeder Lauf kostet sein CI-Kontingent (seine Frage, 19.11.2026, ob es in dieser Umgebung laufen kann; A895). Ist ein Lauf rot, messe ich die Ursache im Log, statt „zum Probieren“ neu zu starten (Fall: 33778ad29 rot, weil der Download von Dalamud an einer GitHub-Störung scheiterte, 17.11.2026).
 
 # Loop
@@ -197,7 +192,7 @@ Gilt für jede Regel, im Code wie im Konzept (seine Vorgabe, 26.09.2026; für di
 - Ein Prüfer ist ein LLM: Für seine Befunde gilt die Regel zu LLM-Text (→ „Bevor ich etwas zu einem Thema behaupte“). Sein „kein Defekt“ ist eine Behauptung wie ein Befund; seine tragende Prämisse prüfe ich an der Operation, die wirklich läuft (C204). Eine Korrektur, die keine Prüfrunde mehr sieht, nenne ich im Bericht ungeprüft.
 - *Erreichbarer Prüfgrad* (meine Ableitung, A97): Vor dem Aufwand bestimme ich, wo die Antwort liegt. Liegt sie in der Analyse, genügt eine statische Prüfung. Fällt sie erst im Kampf (Kampfverhalten, fremde Spieler, Laufzeit), liefere ich das Messmittel mit – die Selbstnachsteuerung der Regel, dazu Zähler und Protokolldatei (`code.md`, „Entscheidung zur Laufzeit“), nie eine neue Zeile im Diagnosefenster –, statt „im Spiel nicht beobachtet“ zu vermerken. „Von hier aus nicht messbar“ gilt erst, nachdem geprüft ist, ob der Code es selbst messen kann. Liegen Daten zur Frage vor – ein Mitschnitt, eine Spur –, werte ich sie zuerst ganz aus; ein Messmittel kommt dazu, nie an ihre Stelle (Fall: Ich baute die Messzeile um, statt die vorliegende Puppensitzung auszuwerten, A855, A856).
 - Den Prüfgrad benenne ich — statisch, Prüfskript, Compile, Laufzeitbeobachtung —, und die Formulierung folgt ihm. Prüft ein Test nur, dass etwas irgendwo steht, nicht dass es wirkt, nenne ich ihn ein Surrogat.
-- Ein Audit heißt „vollständig“ erst nach zwei Durchgängen: mechanisch über jede Datei (Abdeckung) und inhaltlich je Bereich gegen benannte Defektklassen, je Durchgang mit Datum, Commit und Ergebnis, auch ohne Befund, im Archiv. Allgemeine Klassen: Messwert hängt von dem ab, was die Regel steuert · Regel ohne Ende · Zustand ohne Rücksetzung · gemischte Einheiten · Text widerspricht Code · Schlüsselkollision · gelernte Maxima ohne Alterung · Nebenläufigkeit ohne Synchronisierung · ein früherer Zweig verdeckt einen späteren. Eigene Fälle tragen davon drei: Text widerspricht Code (C220), gelernte Maxima ohne Alterung (Crucible-Lasten und Trefferserien, die nicht sanken), Zustand ohne Rücksetzung (geprüft in A854); die übrigen sind eine Prüfliste ohne eigenen Fall und kosten je eine Frage im Durchgang.
+- Ein Audit heißt „vollständig“ erst nach zwei Durchgängen: mechanisch über jede Datei (Abdeckung) und inhaltlich je Bereich gegen benannte Defektklassen, je Durchgang mit Datum, Commit und Ergebnis, auch ohne Befund, im Archiv. Die Klassen, je mit ihrem Fall: `docs/method/02-source-audit.md`, „Fehlerklassen für den lesenden Durchgang“.
 - Ein grüner CI-Lauf belegt nur, was die Prüfungen erfassen. Konzepte werden nicht kompiliert (seine Vorgabe): Über ihren Inhalt sagt er nichts. Ihren Inhalt prüfe ich Aussage für Aussage am Code und an den Quellen. Eine Prüfung, die bei einem Konzept anschlägt, etwa auf eine verrutschte Zeilenangabe, zeigt, dass ich Code geändert habe, ohne die Konzeptstelle dazu neu zu lesen. Deshalb prüfe ich den Inhalt der Stelle, nicht nur die Angabe.
 
 **Definition of Ready: erst das vollständige Konzept, dann Code**
@@ -244,9 +239,9 @@ Gilt für jede Regel, im Code wie im Konzept (seine Vorgabe, 26.09.2026; für di
 
 **Commits und Branches**
 - Der Arbeits-Branch heißt `claude/fixes-after-<letztes Fork-Release>`, etwa `claude/fixes-after-7.5.6.13` (seine Vorgabe); nach einem neuen Release ein neuer Branch mit dessen Nummer. Grund: Der Name sagt, auf welchem Release-Stand gearbeitet wird. Gibt die Sitzungsumgebung einen anderen Namen vor, gilt seine Vorgabe, und ich sage es ihm.
-- Klein geschnitten committet. Gepusht wird je abgeschlossenem Auftragspunkt, nicht je Commit, denn jeder Push kostet
-  einen CI-Lauf aus seinem Kontingent (seine Vorgabe, 19.11.2026: „ci minuten generell senken“, A893). Ein eigener
-  Branch je Vorhaben ist nicht nötig.
+- Klein geschnitten committet; gepusht je abgeschlossenem Auftragspunkt. Ein Push startet keinen CI-Lauf auf GitHub
+  (→ „Bevor ich committe und pushe“, A895); ihn prüft das Pre-Push-Gate hier. Ein eigener Branch je Vorhaben ist
+  nicht nötig.
 - Vollständig gemergte Remote-Branches sind Löschfälle; Ref-Löschungen sind dieser Sitzungsart gesperrt (→ „Grenzen und Löschungen“), deshalb melde ich sie ihm. Lokale lösche ich selbst (ebenda).
 - Bleibt ein angeforderter CI-Lauf aus: zuerst `mergeable_state` messen und die Basis mergen.
 - Commit-Identität nicht überschreiben (`user.name = Claude`, `user.email = noreply@anthropic.com`; kein `git -c user.name=… -c user.email=…`). Sein Klarname und seine private Adresse gehören in keinen Commit; `.githooks/pre-commit` (für Merges ohne Konflikt über `pre-merge-commit`) und `check_commit_identity.py` sperren fremde Adressen und Namen; `core.hooksPath` setzt der Sitzungsbrief.
