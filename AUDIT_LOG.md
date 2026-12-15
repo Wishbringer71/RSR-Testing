@@ -31853,6 +31853,124 @@ verhindert den zweiten.
   nennt den Kontext.
 - *Prüfgrad:* Selbsttest; der Regressionsfall am alten Stand mit dem alten Modul.
 
+### A1071 · Upload 15.12.2026: VS-Build ohne Generator, FormatException trotz A1057, Ruckler beim Aufbau der Rotation, allgemeine Auswertung (15.12.2026)
+- *Anlass:* seine Meldungen vom 15.12.2026: Visual Studio 2026 bricht den Build mit Tausenden Fehlern ab, und Dalamud
+  meldet wieder „Invalid enum value 'Use all charges' for type 'ThinAirUsageStrategy'“ in `RotationConfigBase.ChangeType`
+  sowie einen Ruckler von 447 ms in `MajorUpdater::OnUpdate`. Hochgeladen hat er zwei `RotationSolver.7z` (17:33 und
+  19:16), drei `XIVLauncher.7z` und ein weiteres XIVLauncher-Archiv, dazu zwei ACT-Mitschnitte.
+- *VS-Build:* Seine Ausgabe zählt 877 × CS0759, 539 × CS0115, 429 × CS0103 und 161 × CS0246. Alle fallen auf Typen, die
+  `RotationSolver.SourceGenerators` erzeugt (ActionID, StatusID, Configs, die `Modify`-Teile der Basisrotationen). Ein
+  `#error Source generation failed` fehlt, also lief der Generator gar nicht; ein Fehler darin hätte diese Zeile
+  geschrieben. CS1617 fehlt, also kennt sein Compiler LangVersion 14. Zwischen 1e910399c, seinem letzten gebauten Stand,
+  und HEAD änderten sich weder Generator noch Einbindung, nur RebornMaterial (7.5.8.20 → 7.5.8.22, ohne Analyzer und
+  Targets im Paket), die Versionsangaben und die Übersetzungen. Hier baut derselbe Stand ohne Fehler: .NET SDK 10.0.405,
+  Debug über die Projektmappe und Release. *Ursache:* unbelegt. Es fehlen die ersten Warnungen seiner Ausgabe oder
+  seine VS-Version. *Gebaut* (Konzept 24, „Ein Source Generator, der nicht läuft“): CS8032, CS8784, CS8785 und CS9057
+  gelten in `RotationSolver.csproj` als Fehler. Ein Generator oder Analyzer, der nicht lädt oder nicht läuft, steht damit
+  als Ursache oben, statt als Warnung unter seinen Folgefehlern. Offen im TODO unter „Warten auf Daten“.
+- *FormatException:* Sie kam um 18:27:59 in Build 1e910399c wieder, und der enthält c25069e31 (A1057). Unter dem
+  Schlüssel, den WHM_Reborn heute liest, steht also der Anzeigetext „Use all charges“ aus BeirutaWHM. A1057 las nur
+  nicht mehr unter dem fremden Schlüssel, ließ aber einen fremden Wert stehen, der schon unter dem eigenen lag. Wie er
+  dorthin kam, ist unbelegt; seine `RotationSolver.json` lag nicht bei. *Im Kampf:* Ex Machina hielt die letzte Ladung
+  für Wiederbelebungen, während das Fenster „Use all thin air charges …“ zeigte; die Ausnahme kam bei jedem Wechsel auf
+  den Weißmagier, fünfmal in diesen Sitzungen. *Behoben* (Konzept 03, „Ein gespeicherter Wert, den die Rotation nicht
+  nehmen kann“): Ein Wert ohne Gegenstück gilt als Voreinstellung, ohne Ausnahme und mit einer Zeile je Sitzung und
+  Option; das Fenster zeigt, was gilt; gespeichert wird der Name des Members statt des Anzeigetexts. Damit trägt auch
+  ein Wert, dessen Text Upstream umformuliert (5307993f4) oder übersetzt. *Prüfgrad:* statisch, Compile; Laufzeit
+  unbelegt. *Vorhersagen:* `predictions/2026-12-15.json`, „rotation-option-no-format-exception“ und
+  „rotation-option-unusable-line-form“.
+- *Meine Fehler dabei:* A1057 meldete den Defekt als behoben, ohne einen vorhandenen fremden Wert unter dem eigenen
+  Schlüssel zu bedenken (C253). Die Vorhersage „rotation-options-own-values“ war falsch gefasst: Ihre Situation
+  `^rotation .+ from .+ for ` ist an den Zeilenanfang gebunden, jede Spurzeile beginnt aber mit der Uhrzeit. So blieb sie
+  immer offen und hätte nie widerlegt werden können. Nach der REGEL ist sie benannt; berichtigt ist nur der Anker, ihr
+  Urteil für die gespielten Builds lautet von Hand „widerlegt, 15.12.2026“. Die Klasse prüft jetzt
+  `evaluate_predictions.py` (`malformed`: ein Wort am Zeilenanfang, Selbsttest beider Seiten). Am Ausgangsstand schlug
+  der neue Selbsttest an dieser Vorhersage an, nach der Berichtigung nicht mehr. Getroffen war 1 von 140 Vorhersagen.
+- *Ruckler beim ersten Aufbau der Rotationen eines Jobs* (Konzept 24, „Der erste Aufbau der Rotationen eines Jobs“):
+  Dalamud meldet je Start 446,98 ms (18:28:00) und 447,72 ms (19:57:35, 7.5.8.25) im Frame, in dem die Rotation zum
+  ersten Mal entstand. Lud das Plugin im Kampf (18:52:19, Thok ast Thok), dauerte der Schritt „rotation load“ 821 ms;
+  über alle 32 Kämpfe mit Kostenzeile blieb er sonst unter 12 ms. Gemessen an der gebauten Bibliothek: Alle Rotationen
+  vorzuübersetzen kostet 12.013 Methoden in 10 bis 11 s (verworfen). Die Konstruktoren der Weißmagier-Gruppe kosten
+  24 ms, die Basisklassen haben 1.017 Methoden. *Gebaut:* Die Gruppe des Jobs wird im Hintergrund übersetzt, bevor der
+  Spielthread sie baut. Bis dahin handelt keine Rotation, im Kampf höchstens einen GCD lang. Eine Zeile nennt je Bau
+  Dauer und Übersetzung im Spielthread. *Prüfgrad:* Compile, Messprogramm im Container; im Spiel unbelegt.
+  *Vorhersage:* „rotation-build-compiled-ahead“.
+- *Abstürze:* vier, an vier Speicherabbildern und Protokollen gelesen. Kein Rahmen von RSR auf einem Thread (0 Treffer
+  in allen vier Protokollen). RSRs Hooks (Aktion, Fallschaden, Autoangriff, Effekterzeugung, Aktorsteuerung) sitzen auf
+  keinem der vier Fehlerpfade; die Effekterzeugung liest nur und ruft das Original. Ausgeschlossen ist damit nicht, dass
+  ein Teilnehmer im Prozess Speicher beschädigt hat; zwei Signaturen erklärt Software aber nicht:
+  - 18:30:49, Spielcode `ffxiv_dx11.exe+3A5DBF` in der Effektaktualisierung (`Apricot::Engine::Instance::InstanceBase.vf13`),
+    Zugriffsverletzung bei 0x2ECA2B0AD30. Der Code lädt `rax = [rcx]` und liest vier Instruktionen später `[rax]`;
+    dazwischen nur SSE-Befehle. Im Speicher stand laut Absturzprotokoll 0x2CCA2B0AD30, im Register 0x2ECA2B0AD30: genau
+    Bit 37 verschieden. Ursache: ein gekipptes Bit zwischen Speicher und Register [Schätzung: Hardware, CPU oder
+    Speicherpfad].
+  - 19:37:10, CLR-Abbruch 0xc000001d. Der ursprüngliche Ausnahmesatz im Abbild (Stapel des Hauptthreads): unzulässige
+    Instruktion bei `deucalion-1.5.1.dll+0x119E4`, der Netzwerk-DLL des FFXIV-Plugins von ACT (Modulpfad im ACT-Ordner,
+    seine Angabe vom 15.12.2026). Die veröffentlichte DLL 1.5.1 gleicht dem geladenen Modul (Zeitstempel 0x6ACE5FD5,
+    Bildgröße 0x24B000); an der Stelle steht ein gültiges `jle` nach `lock inc [rdx]`, die Register sind schlüssig.
+    Eine gültige Instruktion löst #UD nur aus, wenn ihre Bytes im Speicher verändert sind oder die CPU fehlt; die
+    Codebytes enthält das Abbild nicht [Schätzung: Hardware]. Lemegetons Hook auf `ProcessZonePacketDown` rief das
+    Original, über das deucalions Hook lief; weil die Ausnahme verwaltete Rahmen kreuzte, beendete die CLR den Prozess
+    (`ProcessCLRException`, exceptionhandling.cpp:621 in 10.0.14, aufgelöst mit coreclr.dll und PDB von Microsoft).
+  - 19:54:40, Render-Thread, `ImmediateContextDX11.PreprocessCommands` → `sub_1402320E0`: `rbx = [rdx+0x30]` aus einem
+    Renderbefehl, dann `[rbx+0x60]` auf nicht belegtem Speicher (0x2023048B390). Den Heap enthält das Abbild nicht;
+    wer den Befehl mit dem falschen Zeiger füllte, ist unbelegt.
+  - 19:55:40, 19 s nach dem Spielstart beim Laden von Questionable: In einem Konstruktor, den dessen
+    Dependency Injection aufruft, sprang vorkompilierter Code von `System.Text.RegularExpressions.dll` 10.0.14
+    (`+0x3324A`, Aufruf über eine Indirektionszelle) in nicht ausführbaren Speicher (DEP-Verletzung bei 0x2B19916E4E8,
+    0xA0 vor dem Objekt in `rcx`); danach derselbe CLR-Abbruch. Der Laufzeit-Stub hinter der Zelle liegt nicht im
+    Abbild; die Ursache ist unbelegt.
+
+  Vier Abstürze in 85 Minuten in vier unabhängigen Teilen (Effekte, Netzwerk-Hook, Renderer, .NET beim Laden), zwei
+  davon mit Signaturen, die ein Programmfehler nicht erzeugt: [Schätzung: instabile Hardware, Ryzen 9 7900X3D laut
+  Protokoll]. Gegenposition: Beschädigt ein nativer Hook Speicher, entstehen ebenso Fehler an fremden Stellen; ein
+  gekipptes Bit zwischen Laden und Lesen erklärt das nicht.
+- *Spur:* sieben Sitzungen am 15.12. in Build 1e910399c. Alle 1.333 Zeilen nach 293 Arten gezählt und gegen das Archiv
+  gehalten. Neu im Archiv, aber wie gebaut:
+  - „the server rejected“ (a534cda9f), zweimal: Tetragrammaton um 19:11:57, „Das Ziel ist außer Reichweite“
+    (LogMessage 566); Blendga um 19:19:32, „Falsche Aktion oder Ziel“ (563). Beide Male änderte sich das Ziel zwischen
+    Senden und Antwort [Schätzung]; je eine Aktion in zwei Stunden.
+  - „learned figure not confirmed in this game version“ (Himmelschneider, 14 %) und „BossMod's cast limit of 0,00 s“
+    (Sanctus), je einmal.
+
+  Bekannt: „request without an answer“ (44, A1036), „refused by the game without a reason“ (A1036), „cast broken by
+  moving“ (32, A880). Die Zeile „critical class: … at 11% forecast, no heal ability … ahead of Steinga“ (19:11:24) ist
+  kein Defekt. Das Mitglied stand laut Mitschnitt bei 93 bis 100 %, ein Heil-GCD hätte nur überheilt, und der
+  vorhergesagte Treffer kam nicht.
+- *Tode anderer Spieler laut Mitschnitt* (13 Tode bis 20:12). Jeder ist am Treffer geprüft, und RSR konnte keinen davon
+  verhindern:
+  - M1: der andere Tank, eine Mechanik mit 9.999.999 Schaden.
+  - Alexander, Last des Sohnes: der Paladin (Stufe 60) durch Doppelsprenger, 17.000 Schaden bei 17.290 LP. Die Aktion
+    hat keine Wirkleiste, keinen Marker und kein Modul. Bei einem Tankbuster ohne jede Ankündigung hat RSR kein Signal
+    (Konzept 09, „Tankbuster ohne Messung“, deckt Wirken und Marker, nicht diesen Fall). Wiederbelebt 1,5 s nach dem
+    Tod, mit Spontaneität.
+  - M4: der Beschwörer dreimal. Zweimal starb er an einem einzelnen Treffer über seinen LP (195.234, 318.269). Einmal
+    trafen ihn zwei Mechaniken in 2,3 s, die nur ihn trafen, 49 % und dann 71 % unter Verwundbarkeit. Den GCD hatte RSR
+    vor dem ersten Treffer begonnen. Tetragrammaton hatte beide Ladungen verbraucht (19:22:27 und :45), Benediktion lag
+    seit 19:19:19 auf demselben Spieler.
+  - Interdimensionale Ekliptik: drei Stürze aus der Arena nach Rückstoß ohne Quelle (19:35:14 und :35). Dazu vier Tode
+    um 19:39:08, während er nach seinem Absturz um 19:37 wieder eintrat.
+
+  Der zweite Mitschnitt (18:24 bis 18:30) zeigt nur Limsa Lominsa, keinen Kampf.
+- *Gelernte Tabellen:* 16 von 62 Dateien geändert, alle Zuwächse aus den Kämpfen des Abends (Gebiete 1202, 1262, 1320
+  und die alten Inhalte). `TankbusterMarkerHits` trägt bei drei alten Einträgen nun die Spielversion. `DotOnParty`
+  Gebiet 1320: Die Schicht ohne Spielversion (52 Ticks) wurde zur vorigen, eine neue mit der laufenden Version begann
+  (27 Ticks), wie die Schichten je Spielversion es vorsehen (A1043). `ListChanges` unverändert (16 Dateien).
+  `BestiaryTrace.log`: Bei jedem Login öffnet und schließt das Spiel das Bestienbuch im selben Frame. RSR liest es
+  nur (`BeastmasterFamiliars`, `BestiaryTrace`).
+- *Vorhersagen* (`evaluate_predictions.py`): 69 beobachtet, 60 offen, 7 ungebunden (jünger als der Build), 7 widerlegt.
+  Neu für den 15.12. ist nur `exception-none` (A1034), widerlegt durch die FormatException und oben behoben. Die übrigen
+  widerlegten sind benannte Fehlfassungen (A1058, A1067: `bst-chain-carried`, `pull-held-names-enemy`,
+  `series-revisions-head`, `crucible-revisions-head`, `crucible-tp-weighed`) oder `last-resort-cover-held` (14.12.,
+  A1067).
+- *Umfang:* Sitzungen 7 von 7 (15.12.); Spurzeilen 1.333 von 1.333 in 293 Arten; Absturzprotokolle 4 von 4;
+  Dalamud-Protokolle 2 von 2 (zwei Archive tragen nur Absturzdaten); gelernte Tabellen 62 von 62 verglichen;
+  `ListChanges` 16 von 16; ACT-Mitschnitte 2 von 2, Tode 13 von 13 am Treffer geprüft; Speicherabbilder 4 von 4
+  (Ausnahmesatz, Register, Code an der Fehlerstelle; Heap und Laufzeit-Stubs enthalten sie nicht).
+- *Mein Fehler bei den Abstürzen:* Ich meldete sie zuerst als „nicht RSR“, nur weil kein Rahmen von RSR im Protokoll
+  stand, ohne eine Ursache bestimmt zu haben. Das war meine unbelegte Aussage; ein fehlender Rahmen schließt eine
+  Beschädigung von Speicher nicht aus. Berichtigt durch die Auswertung der Abbilder oben.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
@@ -32260,3 +32378,4 @@ geben den Stand vom 14.10.2026 wieder.
 | C250 | Konzept 21 und Commit c8a407cc8 (A1062, erste Fassung): „Ein verlorener oder verlassener Lauf zählt als nicht getragen“; Score wählt nach Chance mit und ohne Rast | Widerrufen in A1062 nach der Prüfrunde: Der Code schrieb einen Lauf als beendet, sobald der Endkampf endete, auch bei gefallenem Spieler oder Verlassen mitten im Endkampf; die Rast-Variante baute auf Rasten, die K10 nicht zusagt. Neu: Ausgang je Lauf (gewonnen nur bei lebendem Spieler im Brett), keine Rast-Wiedergabe. |
 | C251 | A1054 (13.12.2026): main nicht gemergt, weil dort `check_release_note.py` anschlage und das Pre-Push-Gate main nicht durchließe | Widerrufen in A1064: Das Gate überspringt `check_release_note` bei einem Push auf main. Was main tatsächlich sperrte, waren Prüfungen, deren Behebung nur im Arbeits-Branch lag (`scan18.py`, `check_doc_references.py`, `check_bmr_contract.py`); die Entscheidung, main mit dem PR nachzuziehen, bleibt, ihr Grund ist ein anderer. |
 | C252 | A610 (06.11.2026) und Konzept 01, „Tanken“: Zähnefletschen und Provozieren teilen ihre Abklingzeit (Gruppe 81, 15 s), nach einem Wechsel hält der neue Halter das ganze Fenster | Widerrufen in A1066: Der Mitschnitt vom 14.12.2026 zeigt Zähnefletschen 0,75 s und 1,8 s nach Provozieren; jede Aktion hat ihre eigene Abklingzeit von 15 s. Das Fenster eines Halters endet, wenn der Gegenwechsel bereit ist (Konzept 21, K9, Regel 0). |
+| C253 | A1057 (13.12.2026): Rotationsoptionen „behoben“, die Ersatzrotation liest keine fremden Werte mehr | Widerrufen in A1071: Am 15.12.2026 kam die FormatException in 1e910399c wieder, der c25069e31 enthält; ein fremder Wert unter dem eigenen Schlüssel blieb stehen |
