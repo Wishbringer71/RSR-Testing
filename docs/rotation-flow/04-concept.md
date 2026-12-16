@@ -11,7 +11,7 @@ und die geltende Form bleibt.
 
 | Punkt | Inhalt | Stand |
 |---|---|---|
-| A3 | Base-Call-Wächter in der CI | umgesetzt, `check_base_calls.py` in `build.yaml` |
+| A3 | Base-Call-Wächter in der CI | umgesetzt, `check_base_calls.py` in `build.yaml` (lokal im Pre-Push-Gate) |
 | A2′ | Wächter gegen widersprüchliche Level-Prädikate | umgesetzt, dieselbe Prüfung |
 | A4a | Zweige oberster Ebene zu benannten Stufen | umgesetzt für BLU, PhantomDefault, PCT, SAM, SMN; MCH bewusst ausgelassen |
 | A4b | Die Stufenliste gilt als Reihenfolge, nicht als Namensvorschrift | Konvention, angewandt |
@@ -49,7 +49,7 @@ CustomRotation                     handgeschrieben, gemeinsam
 | Artefakt | Ort | Status |
 |---|---|---|
 | `public partial class WhiteMageRotation` (Gauge, Job-Helfer) | `RotationSolver/Rotations/<Rolle>/<Job>/<Job>Rotation*.cs` (seit Upstream c170c9cd5 im Ordner des Jobs neben seinen Rotationen) | handgeschrieben, eingecheckt |
-| `public abstract partial class WhiteMageRotation : CustomRotation` (alle Aktionen, `AllBaseActions`, `AllTraits`) | `RotationSolver.SourceGenerators/Properties/Rotation.resx`, 23× (2,05 MB am 02.10.2026) | **generierter Text**, eingecheckt |
+| `public abstract partial class WhiteMageRotation : CustomRotation` (alle Aktionen, `AllBaseActions`, `AllTraits`) | `RotationSolver.SourceGenerators/Properties/Rotation.resx`, eine Klasse je Job | **generierter Text**, eingecheckt |
 | Emission zur Compile-Zeit | `StaticCodeGenerator.GenerateRotations` | – |
 | Erzeugung der resx | `RotationSolver.GameData/Program.cs` → `RotationGetter` | offline, **braucht `C:\FF14\game\sqpack`** |
 
@@ -150,8 +150,7 @@ Konfiguration ein Vertrag.
 
 ### B3 · Tanks — Reprisal-Platzierung · umgesetzt
 
-Alle vier Tanks führen Reflexion in `DefenseAreaAbility` und in `DefenseSingleAbility` (00bc9c6f). Vorher fehlte
-sie bei Paladin und Krieger in der Flächenabwehr, obwohl die `RotationDesc` des Kriegers sie dort schon nannte.
+Alle vier Tanks führen Reflexion in `DefenseAreaAbility` und in `DefenseSingleAbility` (00bc9c6f, A7).
 Am Tankbuster wartet sie auf einen angesagten Raidwide, wenn der Tank gedeckt ist (Konzept 08, A244).
 
 ### B4 · Physische Fernkämpfer — Slot-Mengen · umgesetzt
@@ -174,13 +173,13 @@ Nach der Zuordnung zu A4a bleibt von C ein einziger eigenständiger Punkt.
 |---|---|---|
 | BLU · PhantomDefault · PCT · SAM · SMN | 80 / 33 / 32 / 27 / 23 Zweige | A4a, umgesetzt |
 | MCH | 23 Zweige | A4a, bewusst ausgelassen |
-| DRG | 7 `Trait.EnoughLevel`/`!Trait…`-Paare (gezählt am 16.11.2026; am 02.10.2026 sechs) | Vereinfachung verworfen |
+| DRG | `Trait.EnoughLevel`/`!Trait…`-Paare | Vereinfachung verworfen |
 | DRG · VPR | `CountDownAction` nur mit dem Sprung zum Ziel | geschlossen: Sprung außerhalb der Nahkampfreichweite wie beim Monk (unten, „Der Sprung zum Ziel am Ende des Countdowns", A347) |
 | RPR · SAM · WAR | kein `EmergencyAbility` in der Reborn-Datei | keine Lücke: WAR in der Basisschicht, RPR/SAM ohne eigene Notfallaktion |
 
 ### C1 · DRG-Trait-Paare — der Fund, der die Vereinfachung blockiert
 
-Siebenmal steht in `DRG_Reborn.cs` dasselbe Muster (gezählt am 16.11.2026; am 02.10.2026 sechsmal):
+In `DRG_Reborn.cs` steht mehrfach dasselbe Muster:
 
 ```csharp
 if (LanceMasteryIiTrait.EnoughLevel)  { if (HeavensThrustPvE.CanUse(out act)) return true; }
@@ -197,8 +196,8 @@ Schreibweise zusätzlich die Vorgängeraktion, die gegatete nicht.
 
 **Entscheidung: Die Gates bleiben.** Die gegatete Form ist das geltende Verhalten. Es gibt keinen Defekt, den eine
 Vereinfachung beheben würde. Sie wäre nur eine Umformung mit möglicher Verhaltensänderung, also bleibt die Form.
-`BaseAction.Use()` wirkt bei Aktionen auf ein Ziel `AdjustedID`, bei Bodenzielen (Zweig `TargetInfo.IsTargetArea`)
-`ID`. Die frühere Aussage, `Use()` wirke immer `ID`, war falsch (C106).
+`BaseAction.Use()` wirkt `AdjustedID`, bei Aktionen auf ein Ziel über `UseAction`, bei Bodenzielen (Zweig
+`TargetInfo.IsTargetArea`) über `UseActionLocation` (Upstream c79f584a5, 26.11.2026; C106).
 
 ## Was ausgeschlossen wurde und warum
 
@@ -226,8 +225,8 @@ Drei Positionen sind drei Prioritätsaussagen. Ein zentraler Slot kann nur eine 
 ausdrücken und löscht die anderen beiden stillschweigend — Informationsverlust, nicht
 Entdopplung. Konkret: Zieht man den Sustain-Aufruf bei WHM aus `HealSingleGCD` heraus,
 gewinnt Cure II diese GCD, und der Sustain verhungert wieder, sobald der Tank Schaden
-nimmt. Damit ist auch U2 aus `03-universal.md` anders zu bewerten: Die Wiederholung ist
-der Preis dafür, dass ein Job seine Prioritäten pro Dispatch-Slot selbst setzen kann.
+nimmt. Deshalb führt Konzept 03 („E · Universelle Strukturschwächen", U2) die Wiederholung nicht als Schwäche: Sie
+ist der Preis dafür, dass ein Job seine Prioritäten pro Dispatch-Slot selbst setzen kann.
 
 **A2 — `FirstUsable` statt Level-Ketten.** Ausgeschlossen an der Messung. Von **65**
 echten Aufstiegsketten in 16 Dateien sind nur **25** gleichförmig konvertierbar. Die
@@ -292,7 +291,8 @@ des Jobs aus dem Spiel (3 y), gemessen von Trefferkreis zu Trefferkreis wie die 
 - *Warum seine Regel zur Bewegung nicht dagegen steht:* Sie schließt aus, ihn für Schaden aus einer sicheren Position
   zu holen. Zum Pull hat der Gegner noch nichts gewirkt, und die Position eines Nahkämpfers ist dann am Ziel (sein
   Hinweis). Wer zum Pull bewusst Abstand hält – ein Gegner, der zum Kampfbeginn springt oder zurückstößt –, schaltet die
-  Einstellung ab. Der Sicherheitscheck über BossModReborn gilt, wenn er ihn eingeschaltet hat (ab Werk aus).
+  Einstellung ab. Vor dem Sprung prüft „Check where movement actions land" (ab Werk an) den Landepunkt gegen die
+  Gefahrenzonen von BossModReborn und den Boden von vnavmesh (Konzept 05, „Bewegungsfähigkeiten“, A934).
 - *Nicht gebaut:* eine Schwelle an der Stelle, ab der der Sprung schneller ist als die Schritte. Sie bräuchte die
   Laufgeschwindigkeit und die Animationssperre des Sprungs, die keine Quelle nennt; messen ließen sich beide erst aus
   früheren Sprüngen und Wegen. Der Unterschied ist höchstens 0,4 s einmal je Pull, der Gewinn darüber Sekunden.
@@ -305,8 +305,9 @@ bringt die Flächenangriffe (5 y um den Spieler) an fast alle: Modell, 5 Gegner 
 erreicht, beim Halt am ersten erreichbaren Gegner 2,5; der Sprung zum mittigsten Gegner bringt gegenüber dem eigenen Ziel
 nur bei lockeren Rudeln mehr (6 y: 4,1 gegen 3,4). Auf seinen Befehl (Vorwärtsbewegung) springt RSR schon heute zum
 Ziel und holt damit den Großteil. Automatisch im Kampf nicht: Der Sprung endet am Trefferkreis des Ziels auf der Seite,
-von der er kommt – meist vor den Gegnern, die zum Tank schauen –, und deren Flächen sieht RSR ohne BossModReborn-Modul
-nicht; der Sicherheitscheck ist ab Werk aus. Nach seiner Regel geht die Sicherheit der Gruppe, gewichtet mit der
+von der er kommt – meist vor den Gegnern, die zum Tank schauen. Deren Frontalangriffe kennt die Prüfung „Check where
+movement actions land" (ab Werk an) nur als Gefahrenzone eines BossModReborn-Moduls; ohne Modul prüft sie nur Arena und
+Boden, und der Sprung landet ungeprüft vor dem Kegel. Nach seiner Regel geht die Sicherheit der Gruppe, gewichtet mit der
 Wahrscheinlichkeit, vor; Frontalangriffe von Trash-Gruppen sind im Dungeon häufig.
 
 Der Notfallslot ist keine Lücke. Der Krieger hat ihn in der Basisschicht (`WarriorRotation.EmergencyAbility`,
@@ -322,9 +323,9 @@ Tanks, und keiner dort in diesem GCD in den Kampf gekommen** (`CustomRotation.Da
 `HostileMovement.AreaHolds`, A350–A354). Wer sich in der Fläche bewegt,
 wer am Rand einen anderen hinausdrängt und dessen Platz einnimmt, wer dazukommt und wer stirbt, hält sie nicht auf; ein
 Rudel, das weiterzieht oder hindurchläuft, senkt die Zahl und schließt sie, ebenso ein Halt des Tanks, um das nächste
-Rudel zu binden. Betroffen sind die Aktionen, deren Wirktext eine Fläche legt, die „any enemies who enter" trifft:
-Salted Earth (Dunkelritter, um die eigenen Füße), Doton (Ninja, um die eigenen Füße), Slipstream (Beschwörer, Sturm um
-das Ziel). Radius ist der Wirkbereich aus dem Aktionsblatt (je 5 y), gemessen wie die Flächenprüfung des Spiels:
+Rudel zu binden. Betroffen ist jede Aktion, deren Wirktext eine Fläche legt, die „any enemies who enter" trifft
+(`ActionTooltip.LeavesDamageArea`); in den Standardrotationen Salted Earth (Dunkelritter, um die eigenen Füße), Doton
+(Ninja, um die eigenen Füße) und Slipstream (Beschwörer, Sturm um das Ziel). Radius ist der Wirkbereich aus dem Aktionsblatt (je 5 y), gemessen wie die Flächenprüfung des Spiels:
 Trefferkreis im Radius. Einstellung „Lay damage areas only where the enemies stay", ab Werk an: Die Bedingung ist seine,
 das Maß „ein GCD in der Fläche" meine Ableitung und im Kampf noch nicht gesehen; ausgeschaltet fällt die Fläche, sobald
 er selbst steht.
@@ -367,9 +368,9 @@ er selbst steht.
     Voreinstellung von „Engage settings" (je Job) zählt er ungebundene Gegner in der Gruppe nicht für seine
     Flächenschwelle (A357). Das bleibt die Entscheidung des Spielers: Mitzählen hieße, mit der Fläche zu ziehen, was er
     nicht gezogen hat (Konzept 18, „Ziele").
-  - *Bedrohungen, beseitigt:* Add-Wellen im Bosskampf und ein passiver Gegner am Tank im Freien hielten im ersten Wurf
-    jede Fläche zurück – jetzt zählen nur Gegner in der Fläche oder am Tank, der Ungebundene am Tank nur in Instanzen;
-    ein außer Sicht gezogenes Rudel blieb unerkannt – jetzt zählt das erste Sehen im Kampf. *Verbleibend:* ein passiver
+  - *Bedrohungen, beseitigt:* Add-Wellen im Bosskampf und ein passiver Gegner am Tank im Freien halten keine Fläche
+    zurück: Es zählen nur Gegner in der Fläche oder am Tank, der Ungebundene am Tank nur in Instanzen. Ein außer Sicht
+    gezogenes Rudel erkennt die Regel am ersten Sehen im Kampf. *Verbleibend:* ein passiver
     Gegner in der Fläche selbst hält sie zurück, solange er dort steht (sie würde ihn ziehen; ihr Text verspricht das);
     ein Gegner im Kampf ohne Flag und ohne Ziel hielte sie zurück – nicht beobachtet.
   - *Überwiegt:* der Nutzen – eine verschwendete Salted Earth kostet 90 s, die Verzögerung an einem echten Halt einen
@@ -379,14 +380,14 @@ er selbst steht.
   ein Nachzügler erhöht sie; ein abziehendes Rudel senkt sie, weil die, die drin waren, draußen sind und niemand
   nachrückt. Ein bloßer Zähler der Gegner in der Fläche hielte jeden Tod für einen Abgang.
 - *Im Kampf:* Beim Wall-to-wall zieht der Tank Rudel hinter sich her; hält er kurz, laufen sie noch auf ihn zu, und zieht
-  er weiter, folgen sie. Früher fiel die Fläche, sobald der Spieler selbst stand – eine Pause des Tanks genügte, und
-  Salted Earth (90 s Abklingzeit) oder Doton lagen dort, wo das Rudel nicht blieb. Jetzt fällt sie, wenn das Rudel
+  er weiter, folgen sie. Ohne die Regel fällt die Fläche, sobald der Spieler selbst steht – eine Pause des Tanks genügt,
+  und Salted Earth (90 s Abklingzeit) oder Doton liegen dort, wo das Rudel nicht bleibt. Mit ihr fällt sie, wenn das Rudel
   angekommen ist und bleibt, auch wenn es sich am Tank zurechtschiebt, am Rand tauscht oder ausdünnt – und nicht beim
   Halt, an dem der Tank das nächste Rudel bindet. Bleibt der Tank dort, wo er gebunden hat, kommt die Fläche nach seinem
   Flächenangriff und einem GCD.
 - *Modell* (`damage_area_model.py`, Annahmen im Kopf des Skripts: 6 y/s, Gegner wechseln alle 1–2 s ihren Platz am Tank,
   im großen Pull 16 Gegner auf 1–7 y, Fläche 5 y für 15 s):
-  - Tank hält 1,5 s und zieht weiter: früher an der Pause gelegt, 0 von 25 Treffern; jetzt nach der Ankunft an der Wand,
+  - Tank hält 1,5 s und zieht weiter: ohne die Regel an der Pause gelegt, 0 von 25 Treffern; mit ihr nach der Ankunft an der Wand,
     25 von 25. Die Bedingung „keiner bewegt sich" (C126) legte bei einem Rudel, das sich verschiebt, nie.
   - Großer Pull, solange er an der Wand bleibt – Anteil der Zeit, in der die Regel die Fläche freigibt: „keiner, der
     drin war, ist draußen" (A351, C127) 14–40 %, mit Toten 39–51 %; die jetzige 61–62 %, mit Toten 68–75 %. Im Modell
@@ -417,18 +418,21 @@ er selbst steht.
   Weiterziehen noch als Pause gilt. Im Modell verließ das Rudel die Fläche meist erst mehr als einen GCD nach dem
   Legen; ein so langer Zeitraum hielte auch ein Rudel, das nach 10 s Kampf weitergezogen wird, für eine Pause und ließe
   danach jede Fläche so lange warten. Diese Grenze ist eine Abwägung ohne Beleg.
-- *Wo entschieden wird:* Salted Earth in `BaseAction.CanUse` für jede Rotation, die es drückt. Doton beim Beginn der
+- *Wo entschieden wird:* Jede Aktion auf einer Leiste, deren eigener Wirktext die Fläche legt (`ActionTooltip.LaysDamageArea`,
+  so Salted Earth), in `BaseAction.CanUse` für jede Rotation, die sie drückt. Doton beim Beginn der
   Mudras (`NIN_Reborn`): Bleibt das Rudel noch nicht, kommt Katon, Doton mit der nächsten Ladung. Slipstream
   (`SMN_Reborn`): Der Sturm ist nur Zusatzwirkung eines Treffers (520 Potenz auf das Ziel); es wartet, bis die Gegner um
   sein Ziel bleiben, solange Emerald Rites übrig sind, und fällt spätestens, wenn sie verbraucht sind. Eine Aktion, die
   nicht auf einer Leiste liegen kann (Aktionsblatt `IsPlayerAction` – ein Ninjutsu, ein Schritt von Ten Chi Jin), prüft
-  `CanUse` nicht: Sie ist dort entschieden, wo ihre Folge beginnt.
+  `CanUse` nicht: Sie ist dort entschieden, wo ihre Folge beginnt. Flamethrower (Maschinist) liest dieselbe Prüfung
+  (`DamageAreaSettled`) unabhängig von der Einstellung: Der Kanal bindet den Spieler an Ort und Blickrichtung und lohnt nur
+  auf einem stehenden Rudel (Konzept 14, „Maschinist“, A380).
 - *Nicht einbezogen:* Earthly Star (Astrologe) – vor allem eine Heilung; sie wartet nicht auf die Gegner, das hielte eine
   Heilung für Schaden zurück. Ley Lines (Schwarzmagier) ist keine Schadensfläche; ob sie fällt, hängt an der Bewegung des
   Spielers selbst. Ten Chi Jin: Die Folge steht mit ihrem ersten Schritt fest und dauert Sekunden; Doton darin bleibt,
   wie es ist.
 - *Grenzen:* Eine Pause des Tanks, die länger als ein GCD dauert und kein neues Rudel bindet, sieht aus wie ein Halt;
-  zieht er danach weiter, liegt die Fläche, wo er war (Modell: 4 bis 5 von 25 Treffern, wie früher). Bindet der Tank
+  zieht er danach weiter, liegt die Fläche, wo er war (Modell: 4 bis 5 von 25 Treffern, wie ohne die Regel). Bindet der Tank
   aus der Entfernung (ein Fernangriff, dann laufen sie zu ihm), zählen die Gebundenen erst, wenn sie bei ihm oder in der
   Fläche ankommen – dort halten sie die Fläche noch den Rest ihres ersten GCD im Kampf auf. Die Reichweite des Tanks kennt
   die vier Tanks von heute; ein neuer Tank-Job käme in die Liste. Steht der Spieler, während der Tank das Rudel

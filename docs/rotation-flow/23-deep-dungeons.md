@@ -8,11 +8,11 @@ Gilt für jeden Job. Die Regenerationstränke dieser Inhalte stehen bei den Trä
 
 ## Tiefe Gewölbe: Verwandlung
 
-*Was gilt (A614):* Verwandelt ein Gegenstand des Gewölbes dich, drückt RSR die Angriffe der Form, die das Spiel gerade
+*Was gilt (A614):* Verwandelt ein Gegenstand des Gewölbes den Spieler, drückt RSR die Angriffe der Form, die das Spiel gerade
 zulässt – für jeden Job gleich, in allen 52 Gebieten der Tiefen Gewölbe (Blatt `TerritoryType`, Nutzungsart 31, xivapi
-06.11.2026; Pflichtrotation „Deep Dungeon", `DeepDungeonRotation`). Welche Form du hast, fragt RSR nicht ab: Es probiert
+06.11.2026; Pflichtrotation „Deep Dungeon", `DeepDungeonRotation`). Welche Form er hat, fragt RSR nicht ab: Es probiert
 die bekannten Formaktionen, und das Spiel lässt nur die der laufenden Form zu (`ActionManagerStatusValid`). Die
-Pomander stehen unten („Tiefe Gewölbe: Pomander").
+Pomander stehen in „Tiefe Gewölbe: Pomander".
 - Die Formen und ihre Aktionen: Manticore Pummel, Succubus Void Fire II, Kuribu Heavenly Judge (Blatt `Transformation`,
   Zeilen 42, 43, 49); Dreadnaught Wrecking Ball und Rotosmash, Bomb Big Burst (BossMod `DeepDungeon.cs`, Werkzeugquelle;
   das Blatt führt für diese Formen keine Aktion). Reichweite, Wirkzeit, Fläche und Bodenziel kommen aus dem Aktionsblatt
@@ -20,7 +20,7 @@ Pomander stehen unten („Tiefe Gewölbe: Pomander").
 - Beim Dreadnaught geht Wrecking Ball (Fläche, 2,5 s) ab der Gegnerzahl für Flächen, sonst Rotosmash. Die Formen mit
   nur einer Fläche (Succubus, Kuribu, Bomb) greifen auch einen einzelnen Gegner damit an.
 - *Rocky Roll* (Mudball, ein Sprint 25 y nach vorn, Schaden auf dem Weg) geht nur auf den Befehl „Move forward"
-  (`MoveForwardGCD`), wie jeder schadende Sprint aus der Ferne: Selbsttätig holte er dich für Schaden aus deiner
+  (`MoveForwardGCD`), wie jeder schadende Sprint aus der Ferne: Selbsttätig holte er den Spieler für Schaden aus seiner
   Stellung, im Gewölbe womöglich auf eine Falle (seine Spielweise: „Nichts empfehlen, was ihn für Schaden aus einer
   sicheren Position holt"). Er trägt den Bewegungstyp eines festen Sprints wie En Avant, die Weite aus dem
   Aktionsblatt; mit „Check where movement actions land" (ab Werk an, A934) wird sein Landepunkt geprüft.
@@ -30,12 +30,12 @@ Pomander stehen unten („Tiefe Gewölbe: Pomander").
 *Im Kampf:* Im Palast der Toten als Manticore schlägt RSR Pummel auf das Ziel, statt bis zum Ende der Verwandlung
 nichts zu tun; in Eureka Orthos als Dreadnaught gegen drei Gegner Wrecking Ball.
 
-*Begründung:* Verwandelt sind die Aktionen des Jobs gesperrt. RSR prüfte sie weiter, keine ging, und die Formaktionen
-kannte es nur als Pflichtaktionen, die auf der Pflichtleiste stehen müssen (`IsOnSlot`) – dort stehen sie nie. Das
+*Begründung:* Verwandelt sind die Aktionen des Jobs gesperrt. Prüfte RSR die Formaktionen als Pflichtaktionen, die auf
+der Pflichtleiste stehen müssen (`IsOnSlot`), ginge keine – dort stehen sie nie. Das
 Muster, die Leiste nicht zu prüfen und dem Spiel zu folgen, nutzt RSR schon für die Sonderaktionen in Orbonne.
 
 *Verworfen:* (a) Die Form am Status ablesen und je Form eine Liste führen: Für drei Formen nennt das Blatt keine Aktion,
-und das Spiel weiß ohnehin, welche gilt. (b) Rocky Roll selbsttätig auf das Ziel: Bewegung für Schaden (oben).
+und das Spiel weiß ohnehin, welche gilt. (b) Rocky Roll selbsttätig auf das Ziel: Bewegung für Schaden (Punkt *Rocky Roll*).
 
 *Gegenthese 1 – Eine Formfläche zieht Gegner, die noch nicht kämpfen:* wie jede Fläche; in den Gewölben entscheidet
 „Deep dungeons: damage doesn't pull new enemies" (ab Werk an, „Tiefe Gewölbe: Gegnerkontrolle").
@@ -61,9 +61,9 @@ Werk an.
   raises the first party member to be KO'd"), solange er nicht schon wirkt – er greift erst beim K.O., und dann ist es zu
   spät, ihn zu setzen; das Wiki rät genau dazu („Useful if player is about to die during a solo run"). Danach Witching
   („Transforms all targets within range…", Radius der Aktion des Pomanders aus dem Action-Blatt, 6269: 20 y nach der
-  Seite), sobald ein Gegner, der kein Boss ist, dich in diesem Radius angreift: Er wird 30 s zu Frosch, Imp oder Huhn und
-  trifft mit höchstens 60 % (Werkzeugquelle consolegameswiki). Ein zweiter Witching erst, nachdem du die kritische Klasse
-  verlassen hast: Die verwandelten Gegner zielen weiter auf dich, und ohne diese Sperre folgte der nächste, sobald die
+  Seite), sobald ein Gegner, der kein Boss ist, ihn in diesem Radius angreift: Er wird 30 s zu Frosch, Imp oder Huhn und
+  trifft mit höchstens 60 % (Werkzeugquelle consolegameswiki). Ein zweiter Witching erst, nachdem er die kritische Klasse
+  verlassen hat: Die verwandelten Gegner zielen weiter auf ihn, und ohne diese Sperre folgte der nächste, sobald die
   Sperre des ersten endet (A626).
 - **Erkannt am englischen Wirktext** des Blatts `DeepDungeonItem` (wie die Status), nicht an Zeilen: Pomander und
   Protomander derselben Wirkung zählen gleich. Welcher Gegenstand auf welchem der 16 Plätze liegt, sagt das Blatt
@@ -80,8 +80,8 @@ Werk an.
   „allein" sagen.
 
 *Im Kampf:* Allein in Pilgers Pfad stirbt man auf Stein 31 und tiefer ohne aktiven Raising, und der Lauf ist verloren
-(consolegameswiki, „Party KOs"). Bisher setzte RSR keinen Pomander: Steel und Raising lagen im Bestand, während der Boss
-traf und der Spieler fiel. Jetzt betritt er die Arena des Bosses auf Stockwerk 10, RSR setzt Steel, Strength und Haste,
+(consolegameswiki, „Party KOs"). Ohne die Regel lagen Steel und Raising im Bestand, während der Boss traf und der
+Spieler fiel (A625). Mit ihr betritt er die Arena des Bosses auf Stockwerk 10, RSR setzt Steel, Strength und Haste,
 bevor er angreift, und der erste Treffer des Bosses kommt um 40 % gemindert; fällt er unter die Schwelle der kritischen
 Klasse, steht Raising, bevor der nächste Treffer ihn tötet. BossModReborns Gewölbe-Automatik setzt Pomander nur gegen
 Überlauf (drei gleiche, eine goldene Truhe mit einem vierten; 27be422, 05.11.2026), Magicite gar nicht – die beiden setzen
@@ -103,7 +103,7 @@ keine Abwehr fällt. Preis benannt; dagegen steht der Verlust des ganzen Laufs, 
 Abwehr noch kam. Eine flackernde kritische Klasse setzt ihn höchstens früher, er wirkt bis zum K.O.; Witching nur mit
 einem Angreifer in Reichweite.
 *Gegenthese 3 (ausgeliefert, und nichts ändert sich):* Er spielt die Gewölbe nur in der Gruppe, die Option ist aus, oder
-RSR ist vor dem Pull aus (Auto-Start erst im Kampf); dann bleibt es beim Einsatz im Kampf oder wie bisher. Die Spurzeile
+RSR ist vor dem Pull aus (Auto-Start erst im Kampf); dann bleibt es beim Einsatz im Kampf oder bei keinem. Die Spurzeile
 zeigt jeden Einsatz.
 
 ## Tiefe Gewölbe: Magicite, Demiklone und Weihrauch
@@ -136,15 +136,15 @@ when alone", ab Werk an.
   jedem der drei Einsätze, nach denen Titania erschien, verschwand eine 1 aus der Liste –, Wert 2 Mazeroot (Demiklon-Blatt
   4), Wert 3 Poisonfruit (Magicite-Blatt 5). Alle 29 Ablesungen gehen in dieser Lesart auf: Jeder Wechsel ist ein
   benutzter Stein und das Aufrücken, dazu neue Funde.
-  - *Warum nicht mehr wie bisher:* A626 las den Wert als Zeilennummer im Blatt. In Himmelssäule und Orthos stimmen Wert und
-    Zeile überein, weil die Liste dort mit 1, 2, 3 beginnt; in Pilgers Pfad trug keine Ablesung („nothing" auf allen
-    Plätzen), und keine Regel konnte einen Weihrauch setzen. Den Statusagenten (`AgentDeepDungeonStatus`), den A626 zuerst
-    las, zeigte derselbe Lauf mit sinnlosen Einträgen; RSR liest ihn nicht mehr.
+  - *Warum nicht die Zeilennummer (A737):* Als Zeilennummer im Blatt gelesen, stimmen Wert und Zeile nur in Himmelssäule
+    und Orthos überein, weil die Liste dort mit 1, 2, 3 beginnt; in Pilgers Pfad trüge keine Ablesung („nothing" auf allen
+    Plätzen), und keine Regel könnte einen Weihrauch setzen. Den Statusagenten (`AgentDeepDungeonStatus`) zeigte derselbe
+    Lauf mit sinnlosen Einträgen; RSR liest ihn nicht.
 - **Spur:** Je Stockwerk eine Zeile im `DefenseTrace.log` mit den drei Werten und der Sorte je Platz, dazu eine Zeile je
   Einsatz und je Abweisung.
 - **Einsatz wie bei den Pomandern:** einmal je Bild, solange RSR läuft, ohne Animationssperre und ohne Wirken; gilt, bis
   der Platz einen anderen Wert zeigt, höchstens einen GCD; ein abgewiesener Platz erst nach dem Kampf oder auf dem
-  nächsten Stockwerk wieder. Je Anlass einer: eine Rettung erst wieder, nachdem du die kritische Klasse verlassen hast
+  nächsten Stockwerk wieder. Je Anlass einer: eine Rettung erst wieder, nachdem der Spieler die kritische Klasse verlassen hat
   (die Gegner fallen, bevor die Unverwundbarkeit sichtbar ist, und ohne Sperre folgte der zweite Stein); Elder und ein
   Demiklon einmal je Kampf; Barkbalm einmal je Stockwerk, er gilt für das ganze. Nie in der Gruppe: Der Bestand ist geteilt (Wiki, Heaven-on-High: „kept in a shared
   inventory"), dieselbe Prüfung wie bei den Pomandern.
@@ -164,9 +164,9 @@ Bosskampf. In Eureka Orthos kommt Unei zu Beginn des Bosskampfs und heilt mit.
 benannt; der Notfall beendet sonst den Lauf, der Boss nur vielleicht.
 *Gegenthese 2 – Der Tod während der Beschwörung:* „if the user dies during Feo Ul's animation, the attack will not go off,
 but the item will still be consumed" (Poisonfruit). Preis benannt; Raising geht im selben Fall vorher (Pomander zuerst).
-*Gegenthese 3 (ausgeliefert, und nichts ändert sich):* Fall A807: In der Himmelssäule galt kein Gebiet als Tiefes
-Gewölbe, weil ihr Gebietsblatt keine `ContentFinderCondition` nennt und `IsInDeepDungeons` die Art 0 las – Pomander und
-Magicite ruhten dort. Es gilt die `ContentFinderCondition`, die das Gebiet nennt (Konzept 03, „Inhalt eines
+*Gegenthese 3 (ausgeliefert, und nichts ändert sich):* Gälte ein Gebiet nicht als Tiefes Gewölbe, ruhten Pomander und
+Magicite dort (Fall A807: Das Gebietsblatt der Himmelssäule nennt keine `ContentFinderCondition`). RSR liest die
+`ContentFinderCondition`, die das Gebiet nennt (Konzept 03, „Inhalt eines
 Gebiets"). Die Zuordnung der Werte zu den Sorten ist für Pilgers Pfad gemessen (A737), für Himmelssäule und Eureka
 Orthos aus der Liste `MagiciteSlot` abgeleitet; stimmt sie dort nicht, nennt die Spurzeile je Stockwerk eine falsche
 Sorte, und ein Upload zeigt den Widerspruch.
@@ -181,19 +181,19 @@ Sein Hinweis (16.11.2026): „Man kann Schlaf auch verlängern, hält nur kürze
 (16.11.2026): „die gegner, welche irrtümlich mit schlafen, werden durch den nächsten angriff durch gruppenmitglieder eh
 geweckt". Seine Präzisierung (16.11.2026): „der schlaf ist wie gesagt dafür da, dass angreifende gegner besser
 crowdcontrolled werden. der tank sucht sich dann das nächste schlafende ziel, wenn alle anderen angreifer tot sind."
-Vorher (A833): „Gerade in Deep Dungeons ist aggrokontrolle und gegnermanagement überlebenswichtig", und für Dungeons
+Dazu (A833): „Gerade in Deep Dungeons ist aggrokontrolle und gegnermanagement überlebenswichtig", und für Dungeons
 und FATEs „gut, wenn alle Gegner in der Nähe schnell zusammen kommen".
 
 *Anforderungen (A834; seine Worte → prüfbares Kriterium → Stelle → Messweg):*
 | # | Seine Angabe | Kriterium | Stelle | Messweg |
 |---|---|---|---|---|
-| G1 | „regulär weiter mit aoes gepullt werden kann und auch geheilt" | außerhalb der Tiefen Gewölbe ändert keine der neuen Optionen etwas; „Don't pull new enemies with AoE" bleibt dort der Schalter (ab Werk aus); in den Gewölben entscheiden deren Optionen (seit A837) | `DataCenter.PullsIfHit` | Spur: keine Zeile außerhalb der Gewölbe |
+| G1 | „regulär weiter mit aoes gepullt werden kann und auch geheilt" | außerhalb der Tiefen Gewölbe ändert keine der neuen Optionen etwas; „Don't pull new enemies with AoE" bleibt dort der Schalter (ab Werk aus); in den Gewölben entscheiden deren Optionen (A837) | `DataCenter.PullsIfHit` | Spur: keine Zeile außerhalb der Gewölbe |
 | G2 | „einmal für heilung (mit dem damit verbundenen Schaden)" | in den Gewölben trifft eine Aktion, die die Gruppe heilt und dabei Gegner trifft (Assise, Makrokosmos, Pneuma, am gelegten Punkt der Erdstern, A1035), keinen Gegner, der noch nicht kämpft – außer ein Gruppenmitglied ist in der kritischen Klasse | Option „heals that also deal damage", `ActionTooltip.HealsToo` | Spur „deep dungeon: … waits" |
 | G3 | „einmal für Schaden (z.b. beim pullen, aber auch bei laufenden Kämpfen um adds zu vermeiden)" | in den Gewölben zieht keine Fläche RSRs einen Gegner, der noch nicht kämpft – Schaden wie Schlaf; im Kampf kein neues Ziel, das noch nicht kämpft; das Ziel des Pulls selbst bleibt | Option „damage", `PullsIfHit`, `ObjectHelper.IsAttackable` | Spur „deep dungeon: … not a new target" |
 | G4 | „crowd Control von geaggroedent mobs durch sleep" (Vorschlag) | greifen in den Gewölben mehrere Gegner die Gruppe an (ihr Ziel ist ein Gruppenmitglied, allein der Spieler), legt ein Heiler oder Magier die schlafen, die nicht bekämpft werden – bekämpft ist das Ziel des Spielers und jedes Ziel eines Tanks der Gruppe (Präzisierung 16.11.2026); RSRs Flächen wecken sie nicht, und angegriffen werden sie erst, wenn kein wacher mehr steht | Option „sleep", `DeepDungeonCrowd` | Spur „deep dungeon: sleep …" |
 | G5 | „Man kann Schlaf auch verlängern, hält nur kürzer. Am besten bevor er ausläuft." (Hinweis) | ein Schläfer, dessen Schlaf vor dem nächsten möglichen Schlaf ausliefe, wird erneut schlafen gelegt, solange ein wacher Gegner bekämpft wird und die Art nicht abgenutzt ist; nicht früher, weil die Verlängerung kürzer hält | Option „sleep", `SleepFurtherAttacker` | Spur „deep dungeon: sleep renewed …" |
-| G7 | „da casted der heiler immer wieder sleep, obwohl der tank aoe-attacken wirkt. also unnütz, da betäubung, aufhebung der betäubung, neue betäubung. dabei wird der aoe stun und die heilung vernachlässigt" (Meldung, 29.11.2026); dazu sein Vorschlag (30.11.2026): „einfach nur prüfen, ob schlaf vor ablauf des zählers beim gegner beendet wurde, das als gewollt markieren und nicht erneut versuchen" | kein Schlaf auf einen Gegner, den ein Mitspieler in der letzten GCD-Länge getroffen hat; ein Gegner, dessen Schlaf vor Ablauf endete, gilt bis Kampfende als gewollt bekämpft und wird nicht erneut eingeschläfert | `DeepDungeonCrowd`, „Selbstkontrolle des Schlafs" | Spur „deep dungeon: … not slept"
-| G6 | „dran denken, dass einige schlaf spells aoe sind. da sind dann sofort mehrere betäubt. also zielwahl eher mittig aller attackierenden gegner" (Hinweis und Vorschlag, 16.11.2026; „betäubt" meint hier eingeschläfert) | ein Schlaf mit Wirkbereich (Schlaf des Magiers, 5 y um das Ziel) geht auf den Gegner, dessen Kreis die meisten wachen Angreifer einschläfert, die danach schlafen bleiben; ein Schlaf ohne Wirkbereich (Schlummer) wählt wie bisher | `SleepFurtherAttacker` | Spur „deep dungeon: sleep chosen … N more asleep in its area“ |
+| G6 | „dran denken, dass einige schlaf spells aoe sind. da sind dann sofort mehrere betäubt. also zielwahl eher mittig aller attackierenden gegner" (Hinweis und Vorschlag, 16.11.2026; „betäubt" meint hier eingeschläfert) | ein Schlaf mit Wirkbereich (Schlaf des Magiers, 5 y um das Ziel) geht auf den Gegner, dessen Kreis die meisten wachen Angreifer einschläfert, die danach schlafen bleiben; ein Schlaf ohne Wirkbereich (Schlummer) wählt ohne diese Zählung | `SleepFurtherAttacker` | Spur „deep dungeon: sleep chosen … N more asleep in its area“ |
+| G7 | „da casted der heiler immer wieder sleep, obwohl der tank aoe-attacken wirkt. also unnütz, da betäubung, aufhebung der betäubung, neue betäubung. dabei wird der aoe stun und die heilung vernachlässigt" (Meldung, 29.11.2026); dazu sein Vorschlag (30.11.2026): „einfach nur prüfen, ob schlaf vor ablauf des zählers beim gegner beendet wurde, das als gewollt markieren und nicht erneut versuchen" | kein Schlaf auf einen Gegner, den ein Mitspieler in der letzten GCD-Länge getroffen hat; ein Gegner, dessen Schlaf vor Ablauf endete, gilt bis Kampfende als gewollt bekämpft und wird nicht erneut eingeschläfert | `DeepDungeonCrowd`, „Selbstkontrolle des Schlafs" | Spur „deep dungeon: … not slept" |
 
 *Grundlagen:*
 - *Was zieht:* Schaden an einem Gegner, der noch nicht kämpft. Heilhass verteilt das Spiel auf die Gegner im Kampf
@@ -219,10 +219,10 @@ und FATEs „gut, wenn alle Gegner in der Nähe schnell zusammen kommen".
   2013 und 2016: „30s, 15s, 8s, then immune"; kein Spieltext – die Zahlen sind unbestätigt, die Regel braucht sie nicht). Wie viele Schlafe eine Art
   verträgt, lernt die Schlafwache je Art (`SleepDiminishing`) und zählt die gelandeten je Kampf; `CanStillBeSlept` sperrt
   den Schlaf, sobald die Grenze erreicht ist.
-- *Was RSR vor A834 nicht tat:* Einen schlafenden Gegner schützte keine Fläche, außer er trug eine Stopp-Markierung („Never
-  attack targets with stop markers"); die Zielwahl griff ihn an wie jeden. Ein schlafen gelegter Zusatzgegner wachte
-  beim nächsten Flächenangriff auf. Die Zielart ab Werk („All targets when solo in duty") wählte allein in den Gewölben
-  auch im Kampf einen Gegner, der noch nicht kämpft, als neues Ziel.
+- *Ohne die Gegnerkontrolle (A834):* Einen schlafenden Gegner schützt keine Fläche, außer er trägt eine Stopp-Markierung
+  („Never attack targets with stop markers"); die Zielwahl greift ihn an wie jeden. Ein schlafen gelegter Zusatzgegner
+  wacht beim nächsten Flächenangriff auf. Die Zielart ab Werk („All targets when solo in duty") wählt allein in den
+  Gewölben auch im Kampf einen Gegner, der noch nicht kämpft, als neues Ziel.
 - *Wie eine Aktion ihr Ziel findet:* Jede feindliche Aktion wählt ihr Ziel aus der Liste der Ziele
   (`TargetHelper.GetTargetsByRange` → `DataCenter.AllHostileTargets`), und eine Fläche auf ein Ziel scheidet aus, wenn ihr
   Kreis einen Unberührbaren fängt (`HitsUntouchable`, `MustNotBeHit`). Ein gehaltener Schläfer steht nicht in der Liste
@@ -252,19 +252,19 @@ und FATEs „gut, wenn alle Gegner in der Nähe schnell zusammen kommen".
   ein Drittel. *Schwächen:* je Schlaf ein GCD mit Wirkzeit; eine Fläche trifft nur die Wachen, der Kampf dauert länger;
   ein Schlafender wacht nach 30 s oder bei jedem Schaden (Gift, eine Fläche eines Mitspielers). *Bedrohungen:* Immunität
   ohne Status – der erste Schlaf geht ins Leere (Preis: ein GCD je Art, dann gelernt und je Spielversion gespeichert); in der Gruppe weckt
-  ein Mitspieler ihn. Nur Gegner zu schlafen, die den Spieler selbst angreifen (meine Ableitung, A836), trägt nicht: In
-  der Gruppe hält der Tank die Feindschaft, und dann schlief nie einer. Nach seiner Präzisierung (16.11.2026) gilt der
+  ein Mitspieler ihn. Nur Gegner zu schlafen, die den Spieler selbst angreifen (A836), trägt nicht: In
+  der Gruppe hält der Tank die Feindschaft, und dann schliefe nie einer. Nach seiner Präzisierung (16.11.2026) gilt der
   Schlaf allen Angreifern der Gruppe; der Tank nimmt sich den nächsten Schläfer, wenn die übrigen Angreifer tot sind.
 
-*Gebaut (A834, mit den Befunden des unabhängigen Prüfers):*
+*Gebaut (A834):*
 - Drei Optionen unter „Deep dungeon" (Abschnitt der Gewölbe), ab Werk an (code.md: neue Regeln werden getestet):
   „Deep dungeons: heals that also deal damage don't pull new enemies", „Deep dungeons: damage doesn't pull new
   enemies", „Deep dungeons: put further enemies that attack your party to sleep".
 - Heilung mit Schaden: Die Prüfung „würde ziehen" (`DataCenter.GuardsAgainstPull`, `NotFightingYet`) gilt in den Gewölben
   mit der ersten Option für Aktionen, die laut Wirktext die Gruppe heilen, mit der zweiten für jede andere feindliche
   Fläche – auch den Schlaf, der zieht wie Schaden (Grundlagen). *In den Gewölben entscheiden ihre Optionen, außerhalb der
-  allgemeine Schalter* (Konzeptprüfung 16.11.2026): Bis dahin galt der allgemeine Schalter auch in den Gewölben zusätzlich,
-  und mit ihm wartete die Heilung selbst dann, wenn ein Gruppenmitglied kritisch war – die Ausnahme unten griff nicht.
+  allgemeine Schalter* (A837): Gälte der allgemeine Schalter in den Gewölben zusätzlich, wartete mit ihm die Heilung selbst
+  dann, wenn ein Gruppenmitglied kritisch ist – die Ausnahme *Notfall* griffe nicht.
   Zwei Schalter für dieselbe Lage widersprechen sich sonst; der für den Inhalt eigene geht vor. Wer in den Gewölben mit
   Flächen ziehen will, schaltet deren Option ab.
 - *Notfall:* Ist ein Gruppenmitglied in der kritischen Klasse (dieselbe wie in der Heilkette), wartet die Heilung nicht.
@@ -279,23 +279,23 @@ und FATEs „gut, wenn alle Gegner in der Nähe schnell zusammen kommen".
   gezogen – genau der Zusatzgegner, den die Option vermeiden soll.
 - Schlaf: Ein Heiler oder Magier im Kampf in den Gewölben, dessen Gruppe mindestens zwei wache Gegner angreifen (ihr Ziel
   ist ein Gruppenmitglied, allein der Spieler; wie RSR die Gruppe zählt, `IsParty`), legt einen davon schlafen, der nicht bekämpft wird
-  (nicht das Ziel des Spielers, nicht das Ziel eines Tanks der Gruppe; als Ziel des Spielers zählt nicht, was RSR selbst für den Schlaf anvisierte, unten „Das Ziel des Schlafs“), nicht stirbt (`IsDying`), keinen Schaden über Zeit trägt (der
+  (nicht das Ziel des Spielers, nicht das Ziel eines Tanks der Gruppe; als Ziel des Spielers zählt nicht, was RSR selbst für den Schlaf anvisierte, „Das Ziel des Schlafs“), nicht stirbt (`IsDying`), keinen Schaden über Zeit trägt (der
   nächste Tick weckte ihn) und schlafen kann (`CanStillBeSlept`) – nicht, solange ein Gruppenmitglied in der kritischen
   Klasse ist (Heiler), und nicht unter Swiftcast (seine Regel: für die Wiederbelebung). Von mehreren schläft der mit den
   meisten LP zuerst – der Gegner, der am längsten gegen die Gruppe stünde; bei Gleichstand der mit der kleineren Id.
   Grund für die zweite Stufe: Gegner einer Art erscheinen mit gleichen LP, und die Reihenfolge der Gegnerliste wechselt von Frame
-  zu Frame; ohne feste Reihenfolge sprang die Wahl je Frame zwischen ihnen (Upload vom 16.11.2026, Pilgers Pfad: zwei
+  zu Frame; ohne feste Reihenfolge spränge die Wahl je Frame zwischen ihnen (Upload vom 16.11.2026, Pilgers Pfad: zwei
   frisch erschienene Gegner mit je 591 262 LP, bis zu 36 Spurzeilen „sleep chosen“ je Sekunde statt einer). Im Kampf
-  änderte das nur, welchen der beiden der Schlaf traf; die Spur, an der die Regel gemessen wird, war unlesbar.
+  ändert das nur, welchen der beiden der Schlaf trifft; die Spur, an der die Regel gemessen wird, wäre unlesbar.
   *Schlaf mit Wirkbereich (G6):* Der Schlaf des Magiers legt das Ziel und jeden Gegner bis 5 y um es schlafen (Wirktext
   #25880, Blatt `Action`, Wirkbereich 5). Er geht deshalb auf den Gegner, dessen Kreis die meisten Angreifer einschläfert,
   die danach schlafen bleiben – wach, nicht bekämpft, nicht sterbend, ohne Schaden über Zeit, ihre Art schlafbar; in einer
   geschlossenen Gruppe ist das der in der Mitte. Ein schon schlafender Gegner im Kreis zählt dagegen, weil ein neuer Schlaf
-  kürzer hält (G5); erst danach entscheiden die LP und die Id. Die gehaltenen Schläfer liest die Wahl aus ihrer eigenen Liste (`DeepDungeonCrowd.Sleepers`), denn in der Liste der Ziele stehen sie nicht (oben, „Wie eine Aktion ihr Ziel findet“ in den Grundlagen); aus der Liste der Ziele nur einen Schläfer, der bekämpft wird. Gewählt wird nur ein Ziel, dessen Kreis die übrigen Sperren
-  erfüllt (ruhende und unberührbare Gegner, unten). *Verworfen:* der Gegner, der dem Schwerpunkt aller Angreifer am
+  kürzer hält (G5); erst danach entscheiden die LP und die Id. Die gehaltenen Schläfer liest die Wahl aus ihrer eigenen Liste (`DeepDungeonCrowd.Sleepers`), denn in der Liste der Ziele stehen sie nicht („Wie eine Aktion ihr Ziel findet“ in den Grundlagen); aus der Liste der Ziele nur einen Schläfer, der bekämpft wird. Gewählt wird nur ein Ziel, dessen Kreis die übrigen Sperren
+  erfüllt (ruhende und unberührbare Gegner, „Zielen auf den Schläfer“). *Verworfen:* der Gegner, der dem Schwerpunkt aller Angreifer am
   nächsten steht – zwischen zwei Gruppen trifft er keinen weiteren; die Zahl misst, wozu die Mitte dient. *Im Kampf:* Fünf
-  Angreifer, drei dicht beieinander, zwei am Rand: bisher schlief der mit den meisten LP, oft ein Randgegner, allein; jetzt
-  schläft der mittlere der drei und mit ihm die beiden anderen. Für den Weißmagier ändert sich nichts, Schlummer trifft
+  Angreifer, drei dicht beieinander, zwei am Rand: nach den LP allein schliefe der mit den meisten LP, oft ein Randgegner,
+  allein; so schläft der mittlere der drei und mit ihm die beiden anderen. Für den Weißmagier ändert sich nichts, Schlummer trifft
   nur sein Ziel.
 - *Verlängern (G5):* Vor einem neuen Schläfer prüft die Regel die Schlafenden. Liefe ein Schlaf aus, bevor ein Schlaf
   im nächsten GCD noch landen könnte – Restdauer höchstens Wirkzeit, laufender GCD, gemessene Verzögerung bis zur Wirkung
@@ -307,23 +307,23 @@ und FATEs „gut, wenn alle Gegner in der Nähe schnell zusammen kommen".
 - Wer schläft, ob RSR, er oder ein Mitspieler ihn schlafen legte, trifft keine Fläche RSRs (`MustNotBeHit`), und er wird
   Ziel erst, wenn kein wacher Gegner mehr steht. Grund: Der Schlaf eines anderen hält denselben Zusatzgegner fern.
   *Ausnahme:* was bekämpft wird – das Ziel des Spielers und jedes Ziel eines Tanks. Schläft es mit ein, bleibt es Ziel,
-  und der nächste Angriff weckt es (Hinweis unten). Ein Tank mit RSR greift Schläfer erst an, wenn kein wacher Gegner
+  und der nächste Angriff weckt es („Mitschläfer“). Ein Tank mit RSR greift Schläfer erst an, wenn kein wacher Gegner
   mehr steht (seine Präzisierung); seine Flächen sparen sie ebenso aus.
   *Kosten:* Welche Ziele bekämpft und wer zur Gruppe gehört, liest ein Durchgang über die Figuren je Frame vor dem
   Listenbau, nur in den Gewölben mit der Option an.
-- *Zielen auf den Schläfer (Konzeptprüfung 16.11.2026):* Ein Schlaf weckt niemanden. Deshalb zählt ein gehaltener
+- *Zielen auf den Schläfer (A837):* Ein Schlaf weckt niemanden. Deshalb zählt ein gehaltener
   Schläfer für einen Schlaf nicht als unberührbar (`ActionTargetInfo.HitsUntouchable`, für Schlummer und Schlaf) – das
   gilt auch für die Schlafregel gegen gegnerisches Wirken (Konzept 08) in den Gewölben. Und der Schlaf dieser Regel geht
   über ein Regelziel (`ActionTargetInfo.RuleTargetId`) auf genau den gewählten Gegner, auch wenn er nicht in der Liste der
   Ziele steht – geprüft wie ein befohlenes Ziel (Reichweite, Sicht, ob das Spiel die Aktion auf ihn zulässt). Was der
   Kreis sonst nicht treffen darf, prüft die Regel dann selbst: ruhende Gegner (G3) und jeder andere Unberührbare
-  (Stacheln, Stopp-Markierung, von einer Tötungsregel gehalten). Bis dahin gingen beide Wege über die Liste: Eine
-  Verlängerung fand ihr Ziel nie (der Schläfer steht nicht darin), und der Schlaf der Magier schied aus, sobald ein
-  Schläfer im Kreis lag – nach dem ersten Schlaf schlief kein zweiter Gegner daneben ein.
+  (Stacheln, Stopp-Markierung, von einer Tötungsregel gehalten). Über die Liste fände eine Verlängerung ihr Ziel nie (der
+  Schläfer steht nicht darin), und der Schlaf der Magier schiede aus, sobald ein Schläfer im Kreis liegt – nach dem
+  ersten Schlaf schliefe kein zweiter Gegner daneben ein.
 - *Nachsteuerung (code.md, „Entscheidung zur Laufzeit"):* Ob ein Schlaf auf eine Art wirkt, lernt die bestehende
   Schlafwache (`SleepInterruptWatch.ObserveOwnSleep`) aus der Antwort des Spiels für jedes Ziel jedes eigenen Schlafs –
   widerstanden, unberührt, nach mehreren Schlafen abgenutzt –, gespeichert je Art und Spielversion; `CanStillBeSlept`
-  liest sie. Ob ein gelandeter Schlaf hält, misst sie selbst (unten, „Selbstkontrolle des Schlafs“). Sie merkt sich den Gegner, auf den gerade ein Schlaf gedrückt
+  liest sie. Ob ein gelandeter Schlaf hält, misst sie selbst („Selbstkontrolle des Schlafs“). Sie merkt sich den Gegner, auf den gerade ein Schlaf gedrückt
   wurde – von ihr oder von ihm –, bis sein Status erscheinen konnte (Wirkzeit plus ein GCD), damit der nächste GCD ihn
   nicht ein zweites Mal wählt. Ab dem Drücken, nicht ab der Wahl: sonst wählte der nächste Frame vor dem Drücken einen
   anderen Gegner.
@@ -333,8 +333,8 @@ und FATEs „gut, wenn alle Gegner in der Nähe schnell zusammen kommen".
   4 Schlummer; zwei weckte sein eigener Auto-Angriff 0,27 s nach der Landung (20:43:58 Geläuterte Zwietracht, 20:44:07
   Wallfahrt-Amemet), weil der Schläfer durch das Anvisieren sein Ziel geworden war. Keiner der vier hielt länger als
   1,7 s; 10 begonnene Schlummer kosteten 10 GCDs ohne Wirkung. Der Auto-Angriff geht auf das Ziel des Spielers, nicht auf
-  das der nächsten Aktion; A992 hatte nur die Wahl gegen das Anvisieren geschützt (`_ruleAim`), nicht den Schläfer gegen
-  den Auto-Angriff. *Wirkung jetzt:* Der Schlaf geht mit seiner eigenen Ziel-Id ans Spiel; Auto-Angriff und nächste
+  das der nächsten Aktion; Der Schutz aus A992 (`_ruleAim`) schützt die Wahl gegen das Anvisieren, nicht den Schläfer gegen
+  den Auto-Angriff. *Wirkung:* Der Schlaf geht mit seiner eigenen Ziel-Id ans Spiel; Auto-Angriff und nächste
   Aktion bleiben beim wachen Ziel. Das gilt auch für den Schlaf, der ein gegnerisches Wirken stoppt (Konzept 08), weil
   derselbe Auto-Angriff jeden Schläfer weckt. *Preis:* Das Ziel des Spielers zeigt nicht, wen RSR gerade einschläfert;
   die Spur nennt es („sleep chosen for …“). Der Schutz aus A992 (`_ruleAim`) bleibt: Visiert er den Gewählten von Hand an,
@@ -357,13 +357,13 @@ und FATEs „gut, wenn alle Gegner in der Nähe schnell zusammen kommen".
     Gegner, den ein Mitspieler höchstens 2,3 s vorher getroffen hatte; der Schlaf, der 30 s hielt, nicht (2,7 s).
   - *Nach dem Schlaf (sein Vorschlag):* Endet ein Schlaf von RSR, bevor sein Zähler ablief, gilt der Gegner bis
     Kampfende als gewollt bekämpft und wird nicht erneut eingeschläfert. Gleich, wer ihn weckte. Die Landung misst RSR
-    an jedem Gegner, auf den es einen Schlaf drückte, gleich ob er bekämpft ist (A1008): Bis dahin maß es sie nur an
-    gehaltenen Schläfern, und ein Schläfer, den ein Tank anvisierte oder der Spieler, galt als bekämpft, blieb ungemessen
-    und damit ohne diese Markierung. Am 30.11.2026 stand deshalb keine Zeile „sleep landed“ und keine „sleep broken“ in der
-    Spur, obwohl vier Schlafe landeten und brachen. *Am Mitschnitt:* vier
+    an jedem Gegner, auf den es einen Schlaf drückte, gleich ob er bekämpft ist (A1008): Ein Schläfer, den ein Tank oder der
+    Spieler anvisiert, gilt als bekämpft; nur an gehaltenen Schläfern gemessen, bliebe er ungemessen und ohne diese
+    Markierung (am 30.11.2026 stand so keine Zeile „sleep landed“ und keine „sleep broken“ in der Spur, obwohl vier
+    Schlafe landeten und brachen). *Am Mitschnitt:* vier
     der 24 Schlummer gingen auf einen Gegner, dessen Schlaf schon einmal gebrochen war (Eiercreme einmal, Huldu dreimal).
-  - *Die Landung am Status selbst (A1032):* Auch nach A1008 wartete RSR auf die Landung nur an der einen Id des zuletzt
-    gedrückten Schlafs. Am 07.12.2026 (Pilgers Pfad 91, Build c45e78fe5, Weißmagier) landete Schlummer zweimal auf dem
+  - *Die Landung am Status selbst (A1032):* Die eine Id des zuletzt gedrückten Schlafs genügt nicht, um die Landung zu
+    messen. Am 07.12.2026 (Pilgers Pfad 91, Build c45e78fe5, Weißmagier) landete Schlummer zweimal auf dem
     Wallfahrt-Yateveo (ACT 20:02:13,9 und 16,5) und brach nach 0,4 s und 1,4 s; die Spur schrieb in der ganzen Sitzung
     kein „sleep landed“ bei 16 Wahlen, also markierte G7 nie. Das zweite Schlummer begann 20:02:13,2 auf denselben
     Gegner, bevor das erste gelandet war. Welche Id der erste Druck trug, zeigt die Spur nicht; sie schrieb keinen Druck.
@@ -386,7 +386,7 @@ und FATEs „gut, wenn alle Gegner in der Nähe schnell zusammen kommen".
   *Gegenthesen:* (1) „Ein verirrter Treffer sperrt einen Gegner, der danach allein steht." Die Prüfung vor dem Schlaf
   gilt nur eine GCD-Länge; danach ist er wieder schlafbar. Die Markierung nach einem gebrochenen Schlaf gilt bis
   Kampfende – Preis: einmal kein zweiter Versuch auf diesen Gegner. (2) „Allein in den Gewölben ändert sich nichts." Ja:
-  ohne Mitspieler trifft ihn keiner außer dir; die Markierung greift nur, wenn etwas den Schlaf brach (ein Gift, eine Falle).
+  ohne Mitspieler trifft ihn keiner außer dem Spieler; die Markierung greift nur, wenn etwas den Schlaf brach (ein Gift, eine Falle).
   (3) „Ausgeliefert, und nichts ändert sich – warum?" Wirkt ein Mitspieler Flächen erst, nachdem der Schlaf landete, bricht
   der erste Schlaf auf jedem dieser Gegner noch; danach greift die Markierung.
   *Spur:* „deep dungeon: <Gegner> (kind …) not slept – hit by the party <s> s ago" einmal je Gegner und Kampf; „deep
@@ -394,7 +394,7 @@ und FATEs „gut, wenn alle Gegner in der Nähe schnell zusammen kommen".
 - *Mitschläfer (sein Hinweis, 16.11.2026):* Der Schlaf der Magier trifft 5 y um den gewählten Gegner und legt alles darin
   schlafen, auch das Ziel des Spielers. Ein Gegner, der „irrtümlich mitschläft", wird vom nächsten Angriff eines
   Gruppenmitglieds geweckt – allein vom nächsten eigenen. Die Regel wählt auch Zusatzgegner näher als 5 y am Ziel: Ohne
-  sie schlief beim Magier meist keiner, da nahkämpfende Gegner dicht stehen (A835). Das mitschlafende Ziel bleibt Ziel – sonst wechselte RSR davon weg und schonte es mit den Flächen –,
+  sie schliefe beim Magier meist keiner, da nahkämpfende Gegner dicht stehen (A835). Das mitschlafende Ziel bleibt Ziel – sonst wechselte RSR davon weg und schonte es mit den Flächen –,
   und der nächste Angriff weckt es; bis dahin trifft es nicht. Weitere wache Angreifer im Kreis schlafen mit und bleiben
   draußen wie jeder Schläfer. Ruhende Gegner im Kreis sperren den Schlaf weiter (G3).
   - *Gegenthese (das Ziel einzuschläfern kostet):* widerlegt; der Angriff, der es weckt, wäre ohnehin gekommen, und bis
@@ -404,23 +404,9 @@ und FATEs „gut, wenn alle Gegner in der Nähe schnell zusammen kommen".
     selbst; solange es sein Ziel ist, greift RSR es an. *Preis:* ein Schlaf, den er auf sein Ziel legt, ohne umzuschalten,
     hält nur bis zum nächsten Angriff.
 
-*Konzeptprüfung (16.11.2026, A837):* Zwei Befunde hoher Schwere am Code: Die Verlängerung (G5) konnte nie greifen, und
-der Schlaf der Magier ging neben einem Schläfer nicht (beides „Zielen auf den Schläfer"). Ursache: Die Schlafregel nahm
-die Zielwahl der Schadensaktionen, die Schläfer gewollt ausschließt; die Prüfung von G5 rechnete nur den Zeitpunkt nach,
-nicht den Weg zum Ziel. Dazu: Vorrang der Gewölbe-Optionen vor dem allgemeinen Schalter (Notfall griff sonst nicht), der
-Preis eines bewusst gezogenen Gegners, „wacher Angreifer" für die Verlängerung, veraltete Stellen in allen vier
-Abschnitten.
-
-*Unabhängiger Prüfer (A834, eine Runde):* Zwei Befunde hoher Schwere – ein Befund am Vorgehen, nicht am
-Artefakt. (1) Die Regel führte eine eigene Buchführung, ob ein Schlaf landete, und erklärte eine Art für nicht schlafbar,
-wenn einen GCD nach dem Wirken kein Status stand; das doppelte die Schlafwache und hätte bei Verzögerung, Abbruch oder
-einem Schlaf auf ein anderes Ziel falsch gelernt. Die Anforderung G4 verlangt das Lernen, nicht eine zweite Mechanik
-dafür – entfernt, die Schlafwache trägt es. (2) Die Schadensoption galt auch für den Schlaf; der Prüfer las den Text
-„damage" als Grenze. Geprüft am Zweck (REGEL: der erkennbare Zweck entscheidet): G3 will Zusatzgegner vermeiden, und
-ein geschlafener Ruhender ist einer mit 30 s Verzögerung (Grundlagen). Behalten; der Optionstext nennt den Schlaf jetzt.
-Mittlere Befunde eingearbeitet: Notfall (G2), Gruppenheilung statt jeder Heilung im Text, Schaden über Zeit, Spur für
-G2 und G3, Preis der Magier (seit A836 durch seinen Hinweis zu Mitschläfern aufgehoben). Niedrige: die Zuordnung der Spur der parierenden Gegner im Listenbau, Kosten (der
-Schläfer wird je Gegner nur über seinen Status gelesen, nur in den Gewölben).
+*Verworfen (A834):* eine eigene Buchführung der Regel, ob ein Schlaf landete, die eine Art für nicht schlafbar erklärt,
+wenn einen GCD nach dem Wirken kein Status steht. Sie doppelte die Schlafwache und lernte bei Verzögerung, Abbruch oder
+einem Schlaf auf ein anderes Ziel falsch; das Lernen trägt die Schlafwache („Nachsteuerung“).
 
 *Tragende Annahmen und Vorhersage:*
 - Gegner, die das Spiel aneinander bindet (Rudel, die Begleiter der Tisiphone), ziehen einander auch ohne Treffer nach;
@@ -435,8 +421,8 @@ Schläfer wird je Gegner nur über seinen Status gelesen, nur in den Gewölben).
 *Falsifikation:*
 - (1) *Kein Defekt – der allgemeine Schalter genügt:* widerlegt; er gilt überall, und er will in Dungeons und FATEs den
   Zusammenzug (A833).
-- (2) *Option falsch – „noch nicht kämpft" trifft im Gewölbe auch Gegner, die gleich kommen:* Ein Gegner, der dich
-  bemerkt und läuft, hat ein Ziel – er kämpft und zählt nicht als neu. Einer ohne Ziel ruht. Preis: keiner bekannt.
+- (2) *Option falsch – „noch nicht kämpft" trifft im Gewölbe auch Gegner, die gleich kommen:* Ein Gegner, der den
+  Spieler bemerkt und läuft, hat ein Ziel – er kämpft und zählt nicht als neu. Einer ohne Ziel ruht. Preis: keiner bekannt.
 - (3) *Ausgeliefert, und nichts ändert sich:* Er spielt die Gewölbe als Weißmagier oder Magier allein; ohne Gegner im
   Radius ändert sich nichts, mit ruhendem Gegner wartet die Fläche, mit zwei Angreifern schläft einer – sichtbar in der
   Spur. Widersteht eine Art dem Schlaf, lernt die Schlafwache es und speichert es je Spielversion.
@@ -444,8 +430,9 @@ Schläfer wird je Gegner nur über seinen Status gelesen, nur in den Gewölben).
   Wirkzeit (2,5 s) steht gegen 8 s, in denen der Gegner nicht trifft; danach sperrt die gelernte Grenze den Schlaf, und
   die Regel versucht keinen vierten. *Preis:* In der Gruppe kann ein Mitspieler denselben Schläfer verlängern; dann geht
   ein GCD doppelt – die Regel sieht nur eigene Schlafe als laufend.
-- *Ausgeliefert, und die Verlängerung ändert nichts (16.11.2026 gehalten, behoben):* Der Weg zum Ziel führte über die
-  Liste, in der kein Schläfer steht. Seitdem das Regelziel; die Spur „sleep chosen … renewed" zeigt jede Verlängerung.
+- *Ausgeliefert, und die Verlängerung ändert nichts:* Über die Liste, in der kein Schläfer steht, fände sie ihr Ziel nie;
+  sie geht deshalb über das Regelziel (A837, „Zielen auf den Schläfer“), und die Spur „sleep chosen … renewed" zeigt jede
+  Verlängerung.
 - *Gegenthese (Schlaf kostet mehr, als er bringt):* Gegen zwei schwache Gegner wäre eine Fläche schneller. Die These
   gilt für Gegner, die gleich fallen – deshalb nimmt die Regel sie aus (`IsDying`). Für die übrigen widerlegt: Ein GCD
   Wirkzeit steht gegen bis zu 30 s, in denen einer statt zwei trifft; nach seiner Spielweise (Sicherheit vor Schaden,

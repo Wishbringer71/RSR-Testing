@@ -54,7 +54,7 @@ Gemessen am 13.11.2026.
 Was das im Kampf heißt: Im Dauerbetrieb kostet RSR weniger als ein Zwanzigstel eines Frames, die
 Speicherbereinigung läuft oft mit und bleibt unter einem Frame. Spürbar ist nur der erste Pull einer Sitzung: Ein
 Durchlauf von bis zu 64 ms hält das Bild für bis zu vier Frames an (Thok ast Thok, 11.11.2026, 45 ms davon im Schritt
-der Rotation). Seit A739 gebaut (Abschnitt „Der erste Pull"), im Spiel bestätigt am 13.11.2026 (A765).
+der Rotation). Die Behebung steht unter „Der erste Pull“ (A739), im Spiel bestätigt am 13.11.2026 (A765).
 
 **Statisch**, am Quelltext (Stand b0ab17a15):
 
@@ -68,11 +68,13 @@ der Rotation). Seit A739 gebaut (Abschnitt „Der erste Pull"), im Spiel bestät
   `DiagnosticsWindow` gegen zwei Fenster von Upstream, zwei Stellen in `PCT_Reborn`.
 - *Fork-Zeilen in Dateien von Upstream:* `DataCenter.cs` 3.581 von 5.609 Zeilen, `ActionTargetInfo.cs` 1.142,
   `ObjectHelper.cs` 1.149, `CustomRotation_OtherInfo.cs` 1.191, `StatusHelper.cs` 1.156. Davon in ganzen Fork-Membern
-  (Methode, Eigenschaft, Feld, die Upstream nicht kennt): 2.873, 164, 974, 1.070 und 931 Zeilen.
+  (Methode, Eigenschaft, Feld, die Upstream nicht kennt): 2.873, 164, 974, 1.070 und 931 Zeilen. Das ist der
+  Ausgangsstand der Umzüge unter „Fork-Code in eigenen Teildateien“; `DataCenter.cs` hat seither 670 Zeilen (gezählt am
+  16.12.2026).
 - *Speicher:* 40 statische Sammlungen mit einer Objekt-Id als Schlüssel; 36 räumen auf (Kampfende, Gebietswechsel oder
   Verfall). Ohne Räumung: `LastStrikeByEnemy` (geräumt in `TargetUpdater`), `_parriedTraced` (räumt über `RemoveWhere`),
   `_lastHp` (Upstream, je gesehenem Gruppenmitglied ein Eintrag) und `_tankbusterHelpHeld` (Fork, A373: je Gegner und
-  Aktion ein Eintrag, nie entfernt).
+  Aktion ein Eintrag); diesen räumt seit A739 jeder neue Eintrag (Abschnitt „Speicher“).
 
 ## Die Regeln im Einzelnen
 
@@ -147,7 +149,7 @@ Server weiterläuft. Außerhalb des Kampfes sieht er nur einen Ruckler beim Betr
 Container, auf seinem Rechner nach dem Verhältnis beim Kern rund siebenmal so lang [Schätzung: über eine Minute
 Rechenzeit eines Kerns je Start], dazu der Speicher für Rotationen, die er in dieser Sitzung nie spielt. (b) Die Gruppe des Jobs
 vorübersetzen, sobald der Spielthread sie bauen will, und den Bau bis dahin aufschieben. Ohne Kampf wird nicht
-begrenzt. Im Kampf wartet der Bau höchstens einen GCD und läuft dann wie bisher. (c) Die Rotationen im Hintergrund
+begrenzt. Im Kampf wartet der Bau höchstens einen GCD und läuft dann ohne Aufschub. (c) Die Rotationen im Hintergrund
 bauen: Ihre Konstruktoren lesen Blätter und den Zustand des Spiels, deshalb verworfen.
 *Gewählt:* (b). Im Kampf ändert sich gegenüber (0): Die Rotation setzt ihre erste Aktion nach der Übersetzung der Gruppe
 im Hintergrund statt nach einem stehenden Bild gleicher Größenordnung, und das Spiel läuft weiter. Die Grenze von einem
@@ -169,16 +171,18 @@ wenn der Bau Methoden außerhalb der Gruppe zum ersten Mal ruft, etwa der Oberfl
 ### Ein Ergebnis gilt, bis sich seine Grundlage ändert
 
 *Der Grundsatz* hinter „auf ein Bild reduziert": Eine Antwort wird so lange behalten, wie sich das nicht ändert, wovon
-sie abhängt. Hängt sie am Zustand der Figuren, ist das der Frame (`ObjectHelper.ForgetTimeToKill`, Konzept 03). Hängt
+sie abhängt. Hängt sie am Zustand der Figuren, ist das der Frame (`DataCenter.FrameCacheMs`, Konzept 03); die Restzeit
+bis zum Tod eines Gegners gilt bis zur nächsten Messung seiner HP (`ObjectHelper.ForgetTimeToKill`). Hängt
 sie an einem Ereignis – ein betretenes Feld, ein Kampf, ein geladener Plan –, ist es die Fassung dieses Zustands, und
 die Antwort gilt über viele Frames. Variabel ist damit der *Schlüssel*, nicht der Mechanismus.
 
 *Angewandt:* `CrucibleRoute.CampsiteAhead` wird außerhalb des Kampfes jeden Frame gefragt (im Schlüssel des
-Endkampfplans, `BST_Reborn.RefreshFinalPlan`); vorher legte jede Frage zwei Sammlungen an und durchlief das Brett. Die
+Endkampfplans, `BST_Reborn.RefreshFinalPlan`); ohne den Schlüssel legte jede Frage zwei Sammlungen an und durchlief das
+Brett (A739). Die
 Antwort hängt am Brett, am Feld und daran, ob es erledigt ist – genau diese drei sind ihr Schlüssel, und sie gilt, bis
 sich einer ändert.
 *Nicht angewandt, mit Grund:* die Erkennungsabfragen von `DataCenter` und `HostileTarget` (Konzept 03, „Nicht
-umgestellt"): Ohne Messung, welcher Teil trägt, bleibt A310. Die Kostenzeile mit Übersetzungszeit trennt jetzt den
+umgestellt"): Ohne Messung, welcher Teil trägt, bleibt A310. Die Kostenzeile mit Übersetzungszeit trennt den
 einmaligen vom dauernden Anteil; ein dauernder Anteil über einem Frame wäre der Beleg.
 
 ### Entscheiden erst, wenn gedrückt werden kann
@@ -200,7 +204,8 @@ erheben. (3) Der Gewinn ist der Anteil dieser Frames am Rotationsschritt: bei Za
 (Übersetzung) berührt es nicht.
 *Entscheidungszeit:* Der Klickverzug zählt ab dem letzten Klick, nicht ab der Entscheidung
 (`RSCommands.CanDoAnAction`), und der Rotationsschritt läuft im selben Durchlauf vor dem Schritt, der drückt. Wer erst
-im Frame entscheidet, in dem das Tor aufgeht, drückt also im selben Frame wie heute; einen Vorlauf für die Rechenzeit
+im Frame entscheidet, in dem das Tor aufgeht, drückt also im selben Frame wie mit der Entscheidung in jedem Frame; einen
+Vorlauf für die Rechenzeit
 braucht es nicht, solange ein Durchlauf unter einem Frame bleibt (Median 3,8 %).
 *Die eigentliche Bedingung – Beobachten und Entscheiden getrennt:* Im Entscheidungspfad stehen 29 Zeitstempel in 16
 Dateien der Rotationen und 58 in Hilfsklassen, dazu 186 Protokollaufrufe (Zählung 13.11.2026). Ein Teil davon merkt sich,
@@ -238,10 +243,10 @@ gewollt.
 
 ### Eine Suche, austauschbare Bedingungen
 
-`CrucibleRoute` durchlief das Brett in sechs Fassungen derselben Breitensuche, je mit eigener Fund- und
-Abbruchbedingung. Jetzt eine Suche (`Walk`) mit einem Besucher, der je Feld sagt: weiter, hier nicht weiter oder fertig.
-Im Kampf ändert sich nichts; eine Korrektur an der Suche gilt für alle sechs Fragen. `RaiseProtection` lief zweimal
-über die wirkenden Gegner mit fast gleicher Auswahl; jetzt eine Schleife mit der Auswahl als Parameter – eine
+`CrucibleRoute` durchsucht das Brett mit einer Suche (`Walk`) und einem Besucher, der je Feld sagt: weiter, hier nicht
+weiter oder fertig – statt sechs Fassungen derselben Breitensuche, je mit eigener Fund- und Abbruchbedingung (A739).
+Im Kampf ändert sich nichts; eine Korrektur an der Suche gilt für alle sechs Fragen. `RaiseProtection` geht in einer
+Schleife über die wirkenden Gegner, mit der Auswahl als Parameter, statt zweimal mit fast gleicher Auswahl – eine
 statische Bedingung, die ihre Werte als Zustand bekommt, damit der allgemeine Weg je Frage nichts anlegt.
 Status über die ganze Gruppe und Unverwundbarkeit fragt der Fork über die gemeinsamen Funktionen von `StatusHelper`, die
 Upstream 7.5.8.4 eingeführt hat (`AnyPartyMemberHasStatus`, `HasInvincibleStatus`), statt eigener Schleifen über
@@ -274,24 +279,34 @@ noch (17.11.2026). Aufwand ein Textvergleich je Datei.
 `NullReferenceException`, und die Zielaktualisierung bricht für den Frame ab (A291). Die Ziellisten lassen solche Figuren
 aus (`HasNativeState`). Eine Schleife direkt über `Svc.Objects` sieht dagegen jede Figur des Spiels. Seine Meldung vom
 06.12.2026 zeigt den Abbruch zweimal, aus `ActionPenaltyWatch.Update` (seit ce7866f7c, 29.10.2026). Von den zwölf Schleifen
-über die Tabelle las nur diese Cast-Daten ungeschützt; `TankbusterForecast.LongestCopy` fängt die Ausnahme selbst, die
+über die Tabelle (A1028) las nur diese Cast-Daten ungeschützt; `TankbusterForecast.LongestCopy` fängt die Ausnahme selbst, die
 übrigen lesen keine Cast-Daten.
 *Prüfmittel:* `check_object_table_casts.py` weist jede Schleife über `Svc.Objects` ab, die einen Cast-Getter liest, ohne
 `HasNativeState` im selben Rumpf. Anforderung: Die Klasse ist zweimal aufgetreten (A291, A1028). Eine neue Schleife
 kompiliert und läuft, bis eine solche Figur in der Tabelle steht; dann fehlen die Ziele dieses Frames. Aufwand ein
 Textvergleich je Datei. Nicht erfasst ist ein Cast-Getter in einer aufgerufenen Funktion; die Erhebung von A1028 fand
 keinen solchen Weg außer `LongestCopy`, das selbst fängt.
+*Gegner im Umkreis (A825):* Die Klonsuche vom 15.11.2026 (jscpd 4.0.5, Einstellungen wie unter „Stand der Codebasis“:
+1.269 von 94.882 Zeilen, 1,34 %, 58 Klone; die Zunahme seit A739 sind die Köpfe der Teildateien, gleiche `using`-Zeilen
+ohne Code) fand mit Fork-Zeilen einen echten Klon: `SurveyStuns`, `SurveyHostileOutput` und `SurveyHostileStatus`
+(`CustomRotation_OtherInfo.Universal.cs`) gingen dieselbe Gegnerliste im selben Umkreis durch und unterschieden sich nur
+in dem, was sie je Gegner zählen. Sie gehen über eine Schleife `SurveyHostiles` mit einem Zähler als Parameter (eine
+Struktur je Frage, über eine Schnittstelle als generische Einschränkung, damit kein Abschluss und keine Anlage je Aufruf
+entsteht). Die drei geschützten Methoden bleiben als Schnittstelle für abgeleitete Rotationen, mit gleichem Verhalten.
+Grund: Eine Korrektur am Umkreis oder an der Liste (Helfer, Tote) gälte sonst nur für eine Kopie.
 *Nicht angewandt:* das Fensterverhalten der Infofenster – zwei der drei Fenster gehören Upstream, und eine gemeinsame
-Hilfe nur im Fork-Fenster spart nichts.
+Hilfe nur im Fork-Fenster spart nichts; `DiagnosticsWindow` gegen `NextActionWindow` ist Fensterrahmen ohne Wirkung im
+Kampf. Die Klone in Upstreams PvP-Rotationen, Konfigurationsklassen und Jobrotationen behandelt „Analyzer auf
+Fork-Zeilen“.
 
 **Eine Zielbedingung je Aufruf geht als Zielfilter, nie als getauschte Einstellung** (A971). `CanUse` nimmt seit
 Upstream 7.5.8.11 (38afb1730, 21.11.2026) einen Filter, den die Zielwahl zusätzlich zu `CanTarget` der Aktion fragt,
-für diesen einen Aufruf. Vorher tauschten Nascent Flash des Kriegers, die Barriere des Dunkelritters auf das
+für diesen einen Aufruf (A971). Ohne ihn tauschten Nascent Flash des Kriegers, die Barriere des Dunkelritters auf das
 schwächste Mitglied unter der Schwelle (`CanUseOnLowestBelow`), der Schlaf auf den gewählten Gegner
 (`CustomRotation_GCD.HitResponse`) und die Hilfe für das Ziel eines Tankbusters (`HelpTankbusterTarget`) `CanTarget` der
 geteilten Einstellung aus und stellten es im `finally` zurück. Im Kampf wählt der Filter dieselben Ziele; anders wird
 der Bau: Keine geteilte Einstellung trägt während eines Aufrufs die Bedingung eines Aufrufers, und vier Stellen
-schreiben den Tausch nicht mehr selbst, die Upstream an seiner eigenen (Nascent Flash) schon ersetzt hat und die sonst
+schreiben den Tausch nicht selbst, die Upstream an seiner eigenen (Nascent Flash) schon ersetzt hat und die sonst
 bei jedem Merge gegen seine Fassung stünden. Einen Leser, der den getauschten Wert im Kampf falsch las, gab es nicht
 (alles läuft im Frame nacheinander). Der Filter wirkt auf jedem Weg, der
 `CanTarget` fragt: auf den gewöhnlichen Kandidaten, den Figuren, die nur Heilung besiegt, den Gegnern mit Stacheln,
@@ -339,44 +354,51 @@ eigenen Membern.
 3.708 Zeilen in 30 Teildateien. Dazu zwei Grenzen mehr: Kein Startwert wandert, auch kein Instanzfeld (ihre Reihenfolge
 über Teildateien ist ebenso offen), und keine Einstellung (`RotationConfig`, `UI`), weil das Einstellungsfenster sie in
 der Reihenfolge ihrer Deklaration zeigt. Die Aktionsliste einer Rotation erzeugt der Source Generator aus den
-Basisklassen; eine gewanderte Eigenschaft ändert sie nicht. In `fork_placement.json` stehen danach 390 Member.
+Basisklassen; eine gewanderte Eigenschaft ändert sie nicht.
 *Prüfmittel:* Der Matrix-Generator las nur die Hauptdatei und hätte beim Beschwörer Addle als ungenutzt geführt;
 `check_marker_lists`, `check_set_lookups`, `check_heal_target_order` und `scan13` hätten still weniger geprüft. Alle
-lesen eine Klasse jetzt samt Teildateien (`classfile.read`, Selbsttest), und die Regel steht in `pruefmittel.md`.
+lesen eine Klasse samt Teildateien (`classfile.read`, Selbsttest), und die Regel steht in `pruefmittel.md`.
 *Dritte Runde (A749):* 15 weitere Klassen (darunter `StateUpdater`, `TimeToKillTracker`, `CancelCastUpdater`,
 `HpPotionItem`, `BaseItem`, `RotationSolverPlugin` und die Basisklassen von Maschinist, Weißmagier und Tänzer), 857
-Zeilen; `fork_placement.json` 390 → 314. Eine Datei, die mit einer Bytefolge (BOM) vor `namespace` beginnt, gab dem
-Werkzeug keinen Namensraum mit – die Teildatei lag im globalen Namensraum, und der Build schlug an; das Werkzeug liest die
-Zeile jetzt auch hinter einer BOM, und jede Teildatei trägt ihren Namensraum.
+Zeilen. Jede Teildatei trägt den Namensraum ihrer Klasse.
+*Vierte Runde (A825):* 35 weitere ziehen in Teildateien je Thema, jede Codezeile genau einmal
+(gemessen als Zeilenmenge vor und nach dem Umzug, 15.11.2026, A825): `DataCenter` (11 nach Universal, TankProtection, HitResponse,
+AreaDamage), `ActionBasicInfo` (10, neu `.Universal` für die Sperren des Zauberbeginns und `.Raise` für die
+MP-Reserve der Wiederbelebung), `BaseAction` (4) und `IBaseAction` (10 statische Pfadflaggen). Upstreams Dateien ändern
+sich dabei nur in der Typdeklaration (`partial`) und um die herausgelösten Member. Es bleiben Einstellungen (ihre
+Reihenfolge ist die des Fensters), Felder mit Startwert, `OtherConfiguration` (statische Felder mit Startwert) und die
+Instanzmember von `ActionTargetInfo`: Ein Struct mit Primärkonstruktor – sein Parameter `action` gilt nur im Teil mit
+der Parameterliste, und diese Member lesen ihn alle. Statische Member ohne ihn können in eine Teildatei
+(`ActionTargetInfo.AreaDamage.cs`, A826).
 
 *Upstreams eigene Aufteilung (c170c9cd5, A878):* Upstream teilte sechs Klassen selbst in Teildateien (`DataCenter` in
 `.BMR`, `.Combat`, `.JobAndGcd`, `.Pets`, `.Territory`; `ObjectHelper`, `ActionTargetInfo`, `StatusHelper`, `Configs`,
 `CustomRotation_OtherInfo`) und verschob den Namensraum `RotationSolver.Basic`. Jeder Fork-Member ging in die Teildatei
-von Upstream, in der sein Nachbar landete, in der Reihenfolge des Forks; die Teildateien des Forks blieben. Ein Werkzeugfehler
-setzte dabei 31 Member an den Anfang ihrer Klasse; sie stehen wieder hinter ihrem Vorgänger (A878). Die Reihenfolge der
+von Upstream, in der sein Nachbar landete, in der Reihenfolge des Forks, jeder hinter seinem Vorgänger; die Teildateien
+des Forks blieben (A878). Die Reihenfolge der
 Einstellungen im Fenster ist je Filtergruppe unverändert (316 von 316, gemessen 18.11.2026); zwei Gruppen reichen über
 `Configs.CombatAndTarget.cs` und `Configs.cs`, deren Übersetzungsreihenfolge unter Windows und Linux dieselbe ist –
 `Configs.DutiesAndPvP.cs` steht unter Windows vor, unter Linux hinter `Configs.cs`, trägt aber keine geteilte Gruppe.
 
 *Was der Fork aus Upstreams Umbau mitnimmt (A882):* Fork-Felder mit Startwert standen in Upstreams Dateien, weil ihre
-Reihenfolge über Teildateien offen ist. Die Grenze ist seit A878 schärfer gefasst und in der CI gesperrt: Ein Startwert,
+Reihenfolge über Teildateien offen ist. Die Grenze ist schärfer gefasst (A878) und in der CI gesperrt: Ein Startwert,
 der kein anderes statisches Mitglied liest, ist an keine Datei gebunden. Gemessen standen 467 Zeilen solcher Fork-Felder in
 35 Dateien von Upstream, die meisten in `StatusHelper.Tables.cs` (172 Zeilen, 24 Listen) – die Datei, die Upstream am
 häufigsten ändert (viermal seit dem 18.08.2026, beim Sync 7.5.8.4 mit zwölf Konflikten, A853). 19 dieser Listen und 14
-Felder aus `DataCenter.cs`, `.BMR.cs` und `.Combat.cs` stehen jetzt in der Fork-Teildatei, die sie liest (Heilziel,
+Felder aus `DataCenter.cs`, `.BMR.cs` und `.Combat.cs` stehen in der Fork-Teildatei, die sie liest (Heilziel,
 Wiederbelebung, Tankschutz, Flächen, Kanäle, allgemein); jede Zeile ist danach genau einmal da, kein Startwert liest vor
 seiner Belegung. Es bleiben die, die etwas lesen (`NoNeedHealingStatus` und was darauf baut, die Gruppe der Heilprognose
 mit `_hpBuffer`, `ShieldStatus` und `StunStatus`, die Upstreams Listen lesen), die Einstellungen in `Configs` (Reihenfolge
 im Fenster) und öffentliche Listen, die viele Teile lesen. *Verworfen:* die Crucible- und Carnivale-Helfer des Forks in
 die Jobordner zu ziehen – Upstream lässt seine eigenen (`BestiaryHelper`, `MaskedCarnivaleHelper`) in `Engine/Helpers`
 und legt in die Jobordner nur Typen aus den Dateien der Basisklasse; Fork-Dateien kosten keine Merge-Logistik. Die
-Generatoren fassen Einstellungen jetzt je Typ zusammen und vertrügen Teildateien; die Grenze für Einstellungen bleibt,
+Generatoren fassen Einstellungen je Typ zusammen und vertrügen Teildateien; die Grenze für Einstellungen bleibt,
 weil das Fenster ihre Deklarationsreihenfolge zeigt.
 
 ### Speicher
 
-`_tankbusterHelpHeld` (Fork) behält je Gegner und Aktion einen Zeitpunkt, gelesen nur innerhalb eines GCD; ältere
-Einträge räumt jetzt jeder neue. `_lastHp` (Upstream) wächst um ein Mitglied je gesehenem Mitglied, einige KB über
+`_tankbusterHelpHeld` (Fork) behält je Gegner und Aktion einen Zeitpunkt, gelesen nur innerhalb eines GCD; Einträge,
+die älter als ein GCD sind, räumt jeder neue (A739). `_lastHp` (Upstream) wächst um ein Mitglied je gesehenem Mitglied, einige KB über
 eine lange Sitzung: unverändert, kein Nutzen im Kampf gegen eine Zeile Merge-Logistik. Die Sammlungen der wirkenden
 Gegner (`TargetUpdater.UpdateAreaCasters`: `AreaCasters`, `AreaCastHelperIds`, `CastingEnemies`) werden je Bild geleert
 und neu gefüllt, nicht neu angelegt (A750). Ihre Leser lesen sie nur im selben Bild.
@@ -386,9 +408,9 @@ und neu gefüllt, nicht neu angelegt (A750). Ihre Leser lesen sie nur im selben 
 *Anforderung (A794).* Kein Fehler in RSR beendet das Spiel. Geschützt wird der Spieler und, in einem Inhalt mit
 Gruppe, die Gruppe: Ein Absturz trennt ihn mitten im Kampf, die Gruppe verliert einen Spieler bis zur Rückkehr, im
 Crucible ist der Lauf verloren. Sein Auftrag (14.11.2026): „alles mit den änderungen crucible seit dem letzten
-erfolgreichen crucible ingame lauf kritisch prüfen. es darf nicht sein, dass der part nun jedes mal crashed und du
-immer nur einen kleinen teil anpasst". Seit dem letzten Lauf ohne Absturz (11.11.2026, Build 03af7190f) endete jeder
-Versuch im Crucible mit einem Absturz, zweimal beim Lesen von Fensterwerten (A764, A787), einmal durch eine Ausnahme
+erfolgreichen crucible ingame lauf kritisch prüfen. es darf nicht sein, dass der part nun jedes mal crashed“. Zwischen
+dem Lauf ohne Absturz vom 11.11.2026 (Build 03af7190f) und dem 14.11.2026 endete jeder Versuch im Crucible mit einem
+Absturz, zweimal beim Lesen von Fensterwerten (A764, A787), einmal durch eine Ausnahme
 aus einem Hook (A793). Jede Behebung schloss die eine Stelle, nicht die Klasse.
 
 *Die Klassen und was sie trifft* (ISO/IEC 25010, Zuverlässigkeit: Fehlertoleranz):
@@ -417,7 +439,7 @@ Aktion das Spiel beendet. Preis: einige Zeilen Merge-Logistik in vier Dateien vo
 einem Aufgerufenen öffnet die Klasse wieder. (1) Gewählt: ganzer Detour außer dem Originalaufruf im try, lexikalisch
 in der CI geprüft. (2) Die Aufgerufenen transitiv auf Fork-Änderungen prüfen – ein Aufrufgraph über Eigenschaften,
 Schnittstellen und Delegaten ist ohne Compiler unvollständig, und eine Lücke bliebe still. (3) Auch den Originalaufruf
-in das try – doppelter Aufruf der Spielfunktion (oben). (4) Rückbau: die Hooks des Forks entfernen – nimmt die
+in das try – doppelter Aufruf der Spielfunktion („Gewählt für Klasse 1“). (4) Rückbau: die Hooks des Forks entfernen – nimmt die
 Blickwache, die Zeitmessung der Aktionen und den Ausgleich der Bildrate.
 *Prüfmittel:* `check_hook_guards.py` (CI) findet die Detours an ihrer Anmeldung (`HookFrom…`, `[EzHook(…, nameof(…))]`),
 nicht an ihrem Namen; ein angemeldeter Detour ohne gefundenen Rumpf schlägt an. Selbsttest gegen konstruierte Fehler.
@@ -425,14 +447,14 @@ nicht an ihrem Namen; ein angemeldeter Detour ohne gefundenen Rumpf schlägt an.
 abgefangener Fehler lässt einen halben Zustand zurück – geprüft je Detour: die Blickrichtung stellt ein eigenes,
 geschütztes `finally` zurück, der Bildratenausgleich wird im `finally` beendet, die übrigen schreiben nur eigene
 Messungen. Ausgeliefert, und nichts ändert sich? Möglich, wenn der nächste Absturz aus Klasse 2 oder 3 kommt; dafür die
-Prüfung der Zeiger und Schleifen unten. *Vorhersage* (`predictions/2026-11-14.json`, „hook-no-fault"): In keiner
+Prüfung der Zeiger und Schleifen („Klassen 2 bis 4 über alle Änderungen seit 03af7190f“). *Vorhersage* (`predictions/2026-11-14.json`, „hook-no-fault"): In keiner
 Sitzung mit Kampf steht „hook fault:"; steht eine, nennt sie Stelle und Ausnahme, und das Spiel lief weiter.
 
 *Ursachen, nicht nur Symptome (A798, seine Vorgabe vom 14.11.2026):* „die ausnahme verhindert ja nur das ergebnis crash.
 es ist also nur symptombehandlung. ursachenforschung muss dennoch sein, damit ursachen beseitigt werden können." Ein
-`catch` hält das Spiel am Leben; die Ursache bleibt. Von 154 Fangstellen in RSR schrieben 60 nur eine Warnung ins
-Dalamud-Protokoll, und sein Protokoll vom 14.11.2026 führt keine einzige Warnung (Protokollstufe): Was RSR dort abfing,
-war für ihn und mich unsichtbar. *Gewählt:* `ExceptionTrace` meldet jede .NET-Ausnahme, die in RSRs Code entsteht – auch
+`catch` hält das Spiel am Leben; die Ursache bleibt. Von 154 Fangstellen in RSR schrieben am 14.11.2026 60 nur eine
+Warnung ins Dalamud-Protokoll, und sein Protokoll vom 14.11.2026 führt keine einzige Warnung (Protokollstufe): Was RSR
+dort abfing, blieb unsichtbar. *Gewählt:* `ExceptionTrace` meldet jede .NET-Ausnahme, die in RSRs Code entsteht – auch
 eine, die später abgefangen wird –, beim ersten Mal je Stelle und Sitzung: im `DefenseTrace.log` („exception: <Typ> in
 <Methode> …"), das er hochlädt, und mit Stapel als Fehler im Dalamud-Protokoll, das jede Stufe zeigt. Mittel ist .NETs
 `AppDomain.FirstChanceException`; ob die Ausnahme RSR betrifft, sagt der Stapel des werfenden Threads (der erste Rahmen
@@ -447,7 +469,7 @@ Ausnahme dort, die RSR auslöst, bleibt gemeldet, ebenso eine in RSRs IPC-Anbiet
 Fehlerzeile, die RSR schreiben lässt, obwohl nichts fehlt, ist dieselbe falsche Spur von der anderen Seite. Fall (sein
 Protokoll, 29.11.2026, in allen acht Sitzungen): Beim Start meldete Dalamud „Command /rotation not found“ und „Command
 /rsr not found“. `ChangeUITranslation` ruft `RSCommands.Disable()` vor dem ersten `Enable()`, und `Disable` entfernt die
-Befehle ungeprüft. Es entfernt sie jetzt nur, wenn `Enable` sie angelegt hat – in Upstreams Fassung (ab85a41d0,
+Befehle ungeprüft. Es entfernt sie nur, wenn `Enable` sie angelegt hat – in Upstreams Fassung (ab85a41d0,
 30.11.2026), die dasselbe tut wie die des Forks und keine Fork-Zeile mehr braucht (A998). *Optionen:* (0) Nullvariante – Ursachen bleiben unsichtbar. (1) Jede der 154 Fangstellen umbauen –
 Merge-Logistik in Upstreams Dateien, und eine neue Fangstelle fällt wieder heraus. (2) Gewählt: eine Stelle für alle,
 auch künftige. *Kosten:* ein Stapel je geworfener Ausnahme im Prozess (alle Plugins teilen ihn); Ausnahmen sind selten,
@@ -464,12 +486,12 @@ eigene Vorhersage („save-retry-ends“, A1034): Auf jeden Neuversuch folgt „
 - *Ereignisquellen fangen ab:* ECommons' `ProcessActionEffectDetour` je Abonnent, Dalamuds `AddonLifecycle` je Listener
   (`InvokeListenersSafely`), `Framework.Update` je Delegat (`ProfileAndInvoke`), `UiBuilder.Draw`, die IPC über
   `EzIPC` mit `SafeWrapper.AnyException`. Eine Ausnahme dort kostet RSRs Teil für dieses Ereignis, nicht das Spiel.
-- *Figuren über Bilder gehalten – ein Absturzweg (A827, widerlegt A795):* Dalamuds `IsValid()` prüft nur, ob der
+- *Figuren über Bilder gehalten – ein Absturzweg (A827; C204 widerruft A795):* Dalamuds `IsValid()` prüft nur, ob der
   eigene Charakter geladen ist, nicht ob die Figur noch besteht, und fast jede Eigenschaft einer Figur ruft über die
   virtuelle Tabelle der Spielstruktur: `GameObjectId`, `Name`, `IsDead`, `IsTargetable`, `StatusList` und jede
-  Wirk-Eigenschaft über `GetCastInfo` (Platz 80; Dalamud 43b3411, ClientStructs 80cb4a7). A795 hielt das für harmlos,
-  weil der Speicherblock der Kampffiguren bestehen bleibt. Sein Absturz vom 15.11.2026, 18:54 (Build 77af8f6d6, Crucible,
-  Ahriman-Ebenbilder) widerlegt es: `GazeWatch.AddLandings` fragte eine gehaltene Figur nach `IsCasting`, zwei Sekunden
+  Wirk-Eigenschaft über `GetCastInfo` (Platz 80; Dalamud 43b3411, ClientStructs 80cb4a7). Dass der Speicherblock der
+  Kampffiguren bestehen bleibt, schützt nicht. Fall: Absturz vom 15.11.2026, 18:54 (Build 77af8f6d6, Crucible,
+  Ahriman-Ebenbilder): `GazeWatch.AddLandings` fragte eine gehaltene Figur nach `IsCasting`, zwei Sekunden
   nach ihrem Blick; `IsDead` lief noch, der Aufruf über Platz 80 nicht – der Platz gehörte inzwischen keiner Kampffigur
   mehr, und eine Zugriffsverletzung fängt .NET nicht ab. Innerhalb einer Sitzung bleibt der Speicher lesbar, die
   Funktionstabelle nicht; beim Ausloggen gibt das Spiel auch den Speicher frei, und das Lesen eines Felds der Figur
@@ -477,7 +499,7 @@ eigene Vorhersage („save-retry-ends“, A1034): Auf jeden Neuversuch folgt „
   *Regel, ohne Ausnahme:* Was über ein Bild hinaus lebt, hält die Id (beim Anlegen aus der frischen Figur gelesen) und
   löst die Figur dort, wo es sie liest, über die Objekttabelle auf (`SearchById`); eine gehaltene Figur wird nach keiner
   Eigenschaft gefragt, auch nicht nach ihrer Id. Konzept 03, „Dritte Invariante", führt die Regel; die Blickwache hält
-  sie jetzt typsicher ein (der Blick trägt nur noch die Id).
+  sie typsicher ein (der Blick trägt nur die Id).
 - *Rekursion im Brett* (`CrucibleRoute.WorstNeedAhead`): Der Platz wurde erst nach dem Abstieg gemerkt; ein Rückweg in
   den Spieldaten (`XBMContentStageEventMap`) liefe bis zum Stapelüberlauf, den .NET nicht abfängt. Die Bretter führen
   heute nur vorwärts – darauf darf das Spiel nicht hängen. Behoben wie in den drei Suchen daneben: Der Platz zählt
@@ -498,8 +520,14 @@ eigene Vorhersage („save-retry-ends“, A1034): Auf jeden Neuversuch folgt „
 
 ### Analyzer auf Fork-Zeilen
 
-- *Behoben:* `MainWindow_Debug` las ein Aktionsblatt mit `GetRow`, das für eine unbekannte Id eine Ausnahme wirft;
-  die Prüfung auf `null` danach war tot (CA1508) – jetzt `GetRowOrDefault`. Versiegelt: zehn Fork-Klassen (CA1852);
+- *Stand (gemessen am 15.11.2026 auf efa5580c5, A825, Einstellungen wie unter „Stand der Codebasis“):* 639 Befunde,
+  50 auf Fork-Zeilen (Zeilen, die `upstream/main...HEAD` hinzufügt). Alle sind die unter *Bleibt* geführten Ausnahmen:
+  CA1802 in `Configs` und den Teildateien von Einstellungen, CA1819 an öffentlichen Statuslisten von `StatusHelper`
+  (dazu `PvPGuardStatuses`, `GuardWastedStatuses`, gleiche Begründung), CA1822 an `RunningSwiftGoesToRaise`, CA1508 an
+  `Player.Object` und an einer Abwehr gegen einen ungenannten Wert von `HornOrder`, CA1852 an zwei öffentlichen
+  Klassen, die abgeleitete Rotationen erweitern dürfen. Kein Befund mit Wirkung.
+- *Behoben (am Stand vom 13.11.2026):* `MainWindow_Debug` las ein Aktionsblatt mit `GetRow`, das für eine unbekannte Id eine Ausnahme wirft;
+  die Prüfung auf `null` danach war tot (CA1508) – es liest mit `GetRowOrDefault`. Versiegelt: zehn Fork-Klassen (CA1852);
   `DRK_Reborn.GroupStunRunning` statisch (CA1822); `Regex.Count` statt einer Trefferliste (CA1875); elf Vorbelegungen
   mit dem Standardwert entfernt (CA1805). Im Kampf ohne messbare Wirkung, ohne Preis.
 - *Bleibt:* CA1802 in den `Configs`-Dateien – die Felder sind das Muster, aus dem der Source Generator die Einstellungen baut;
@@ -511,7 +539,7 @@ eigene Vorhersage („save-retry-ends“, A1034): Auf jeden Neuversuch folgt „
   Klon ändert dort nichts am Kampf, Fehler darin behandelt Konzept 25. CA1851 in `ActionTargetInfo`: Die Folge ist an
   diesen Stellen schon eine Liste, der zweite Lauf kostet keine neue Auswahl.
 - *Keine Prüfung in der CI:* Ein zweiter Build mit allen Regeln kostete jeden Lauf rund 40 s für Befunde ohne Wirkung im
-  Kampf; die Zahlen hier sind datiert und werden beim nächsten Audit neu erhoben.
+  Kampf; die Zahlen dieses Abschnitts sind datiert und werden beim nächsten Audit neu erhoben.
 
 ### Kommentare: Wirkung statt Zuschreibung
 
@@ -521,7 +549,7 @@ eigene Vorhersage („save-retry-ends“, A1034): Auf jeden Neuversuch folgt „
   Zuschreibungen – „the owner's rule (29.09.2026)“ an jeder Voreinstellung, seine Notizen, Fragen und Vorschläge mit
   Datum, deutsche Zitate aus dem Gespräch, „his ACT log of …“ an Messwerten, „my“ und „I found“ für eigene Arbeitsschritte;
   im C#-Code wie in Prüfskripten, Modellen, Hooks und Workflows. Upstreams Kommentare tragen keine (dieselben Muster,
-  0 Treffer in 358 Dateien). Gelesen als persönlich: jede Zuschreibung an ihn oder mich, Zitate aus dem Gespräch, seine
+  0 Treffer in 358 Dateien). Gelesen als persönlich: jede Zuschreibung an eine Person, Zitate aus dem Gespräch, seine
   Sitzungen und Mitschnitte als seine („his log“). Nicht persönlich und deshalb stehen gelassen: Verweise auf Konzept und
   Archiv (sie führen zur Begründung), das Datum, an dem eine Spieldatenquelle gelesen wurde (es sagt, welcher Stand eine
   Zahl trägt), eine datierte Spur als Beleg ohne Person („trace of 18.10.2026, A327“ – Geschichte des Gegenstands, keine
@@ -539,12 +567,12 @@ eigene Vorhersage („save-retry-ends“, A1034): Auf jeden Neuversuch folgt „
   eingeschlossen, die Vorlage im Generator), in Kommentaren und Docstrings der Python-Skripte unter `.github/` und
   `.githooks/` und in den Kommentaren der Shell-Skripte und Workflows. Ein Titel in geraden Anführungszeichen mit großem
   Anfangsbuchstaben gilt als Verweis und wird vor den Mustern ausgeblendet; die Anführungszeichen eines Docstrings werden
-  vorher entfernt, sonst blendete die Ausblendung jeden einzeiligen Docstring aus (gefunden an „The highest of the
-  owner's levels“). Selbsttest beider Seiten: jede Zuschreibung wird gefunden, auch in einem einzeiligen Docstring;
+  vorher entfernt, sonst blendete die Ausblendung jeden einzeiligen Docstring aus. Selbsttest beider Seiten: jede
+  Zuschreibung wird gefunden, auch in einem einzeiligen Docstring;
   „his maximum HP“, „the user's own setting“, ein Konzeptverweis mit deutschem Titel, ein Lesedatum einer Quelle, ein
   Zeichenkettenliteral und Python-Daten nicht. *Grenze:* Eine Zuschreibung ohne Schlüsselwort („as asked on 12.10.“,
-  „the reason is the user's“) findet kein Muster; ich habe den Baum dafür zusätzlich mit weiteren Wörtern durchsucht
-  (user, owner, request, proposal, reported, datierte Angaben). Aufwand: ein Skript ohne Build, unter einer Sekunde.
+  „the reason is the user's“) findet kein Muster; eine Handsuche über den Baum mit weiteren Wörtern
+  (user, owner, request, proposal, reported, datierte Angaben) ergänzte die Muster am 11.12.2026 (A1051). Aufwand: ein Skript ohne Build, unter einer Sekunde.
 
 ### Spieldaten lesen: gemeinsame Bibliothek oder direkt
 
@@ -568,7 +596,7 @@ liest die Status einer Figur direkt aus FFXIVClientStructs (`StatusHelper.GetSta
 *These (sein Hinweis):* Der allgemeine Teil wird von den Bibliotheken für alle Plugins nachgezogen, also ist er der
 robustere. Für Umbenennungen zwischen zwei RSR-Builds trifft das zu (Beleg `SourceId`).
 *Antithese 1 – Kosten je Frame:* Dalamuds Weg legt bei jeder Statusprüfung Objekte an; RSR prüft Status hunderte Male je
-Frame (A325). Das ist Speicherbereinigung im Spielthread (oben, „Struktur und Kosten“). Wie viel davon die Statusprüfung
+Frame (A325). Das ist Speicherbereinigung im Spielthread (`code.md`, „Struktur und Kosten“). Wie viel davon die Statusprüfung
 trägt, ist nicht gemessen (unbelegt; Upstream nennt „drastically improved performance … on larger pulls and weaker
 hardware“ ohne Zahl).
 *Antithese 2 – das Risiko ist angekündigt und abgedeckt:* ClientStructs entfernt einen Member erst nach einer Zeit als
@@ -597,15 +625,15 @@ Compiler), CS8784 und CS8785 (Generator scheitert). Ein Fehler im Generator selb
 161 × CS0246, ohne `#error`. Der Generator lief also gar nicht. Sein letzter erfolgreicher Build war 1e910399c
 (14.12.2026); seither ist am Generator und an seiner Einbindung nichts geändert (`git diff 1e910399c` über
 `RotationSolver.SourceGenerators/`, `RotationSolver.csproj` bis auf RebornMaterial, `Directory.Build.props` bis auf
-die Version). Derselbe Baum baut hier mit .NET SDK 10.0.405 in Debug und Release über die Projektmappe ohne Fehler.
+die Version). Derselbe Baum baut im Linux-Container mit .NET SDK 10.0.405 in Debug und Release über die Projektmappe ohne Fehler.
 Ein Compiler älter als Roslyn 5 scheidet aus: Dalamud.NET.Sdk 15 setzt C# 14, und ein älterer hätte CS1617 gemeldet.
 Mit CS9057 als Fehler nannte sein nächster Build die Ursache (15.12.2026, 21:23): Der Generator verweist auf
-Compiler 5.13.0.0, Visual Studio 2026 führt 5.12.0.0 aus. `RotationSolver.SourceGenerators.csproj` nennt
-`Microsoft.CodeAnalysis.CSharp` 5.0.0; NuGet liest eine Version ohne Klammern als Untergrenze. Hier löst sie auf 5.0.0
-auf (Verweis des gebauten Generators: `Microsoft.CodeAnalysis` 5.0.0.0), auf nuget.org gibt es 5.12.0 und 5.13.0.
-Bei ihm wurde also eine höhere Fassung gewählt; ob aus einer Paketquelle ohne 5.0.0 oder einer Änderung seiner
-Projektdatei in Visual Studio, ist von hier aus unbelegt.
-*Gebaut, auf seine Vorgabe (15.12.2026, A1073: „sorge dafür, dass mit 5.13 alles läuft“, „tu einfach was ich sage“):* Eine
+Compiler 5.13.0.0, Visual Studio 2026 führt 5.12.0.0 aus. `RotationSolver.SourceGenerators.csproj` nannte
+`Microsoft.CodeAnalysis.CSharp` 5.0.0; NuGet liest eine Version ohne Klammern als Untergrenze. Im Container löste sie
+auf 5.0.0 auf (Verweis des gebauten Generators: `Microsoft.CodeAnalysis` 5.0.0.0), auf nuget.org gab es 5.12.0 und
+5.13.0. Bei ihm wurde also eine höhere Fassung gewählt; ob aus einer Paketquelle ohne 5.0.0 oder einer Änderung seiner
+Projektdatei in Visual Studio, ist unbelegt.
+*Gebaut, auf seine Vorgabe (15.12.2026, A1073: „sorge dafür, dass mit 5.13 alles läuft“):* Eine
 Eigenschaft `RoslynVersion` in `Directory.Build.props` nennt eine Fassung für zwei Pakete: `Microsoft.CodeAnalysis.CSharp`,
 gegen das der Generator gebaut wird, und `Microsoft.Net.Compilers.Toolset`, dessen Compiler `RotationSolver.csproj`
 statt des mitgebrachten von Visual Studio oder SDK nutzt. Der Compiler, der den Generator lädt, hat damit überall genau
@@ -613,7 +641,7 @@ die Fassung, auf die der Generator verweist: mit SDK 11.0.101 (eigener Compiler 
 der CI; in Visual Studio 2026 (eigener Compiler 5.12) [Schätzung: ebenso – das Paket wählt unter dem MSBuild von
 Visual Studio seinen eigenen Compiler (`Microsoft.Net.Compilers.Toolset.props`); gemessen erst mit seinem nächsten Build]. Die Klammern halten beide genau; fehlt eine in den Paketquellen, bricht die
 Wiederherstellung mit NU1102, statt still eine andere zu nehmen. Welche Fassung gilt, hält
-„Abhängigkeiten auf dem neuesten Stand“ (unten). Gemessen (15.12.2026): Mit `RoslynVersion` 5.13.0 baut der Baum mit
+„Abhängigkeiten auf dem neuesten Stand“. Gemessen (15.12.2026): Mit `RoslynVersion` 5.13.0 baut der Baum mit
 SDK 10 in Release und mit SDK 11 in Release und Debug ohne Fehler, `csc.dll` kommt aus dem Paket, der Generator verweist auf
 `Microsoft.CodeAnalysis` 5.13.0.0. Ohne das Compilerpaket meldet derselbe Build CS9057 gegen Compiler 5.9.0.0.
 *Preis:* Das Compilerpaket ist laut seiner Beschreibung für schnelle Korrekturen gedacht; als Dauerlösung für einen
@@ -626,7 +654,7 @@ für 5.13 bleibt der Hover auf `ActionID.SwiftcastPvE` in einer Rotation leer, m
 Text (gemessen 16.12.2026, A1075). `lsp_query.py` baut den Generator deshalb für seinen Lauf gegen die Roslyn-Fassung
 von csharp-ls. Ein Symbol, das nur der Generator anlegt, findet die Symbolsuche von csharp-ls nie (`refs` und `hover`
 über den Namen); seine Verwendungen sucht man als Text. Hebt Upstream seine
-Fassung (heute 5.0.0, seit c79f584a5), steht der Konflikt in der Zeile des Generators. *Rückbau:* Bringen Visual Studio
+Fassung (5.0.0 seit c79f584a5, Stand `upstream/main` 2141ce16d, 15.12.2026), steht der Konflikt in der Zeile des Generators. *Rückbau:* Bringen Visual Studio
 und das SDK der CI selbst mindestens `RoslynVersion` mit, entfällt das Compilerpaket.
 *Anforderung:* Lädt oder läuft ein Generator nicht, steht die Ursache als Fehler da, nicht als Warnung zwischen
 tausenden Folgefehlern. *Gebaut:* `RotationSolver.csproj` behandelt CS8032, CS8784, CS8785 und CS9057 als Fehler.
@@ -656,7 +684,8 @@ hat, und eine unerreichbare Quelle nicht. Gegenprobe am Stand vor der Umstellung
 `actions/checkout@v6` statt v7.
 *Grenze, technisch:* Das Plugin zielt auf `net10.0`, weil Dalamud .NET 10 ausführt; das SDK 11 baut dieses Ziel, und
 `cloud_build.sh` holt die Laufzeit 10 für die eigenen Werkzeuge daneben (`refscan`, `revision_harness`). Eine neue
-Fassung von ECommons, RebornMaterial oder Dalamud.NET.Sdk geht zusätzlich durch `refscan` (unten), weil sie gegen eine
+Fassung von ECommons, RebornMaterial oder Dalamud.NET.Sdk geht zusätzlich durch `refscan` („Referenzen fertig gebauter
+Bibliotheken gegen Dalamud“), weil sie gegen eine
 andere Dalamud-Fassung gebaut sein kann. *Preis:* Eine neue Fassung kann Verhalten ändern oder brechen; Build, Prüfungen
 und `refscan` fangen, was übersetzt oder verweist, nicht was erst im Spiel anders wirkt. Hebt Upstream eine Fassung
 anders, steht der Konflikt in der einen Zeile.
@@ -672,7 +701,7 @@ Weiterleitungen gefolgt. Ein Selbsttest baut zwei Fassungen einer Bibliothek, vo
 nicht mehr hat, und verlangt genau diesen einen Befund. Ungeprüft bleiben nur Referenzen innerhalb derselben Assembly
 und die Array-Zugriffe der Laufzeit; das Werkzeug zählt sie getrennt. Es ersetzt `RefCheck` aus Retainer-Repricer, das
 eine zweite Sitzung mit diesem Repository verlangte (A423), und ist eigener Code (A972). Nicht in der CI: Es kostet zwei
-Builds je Lauf und sagt nur nach einem solchen Sync etwas Neues (Kosten der CI, unten).
+Builds je Lauf und sagt nur nach einem solchen Sync etwas Neues („Kosten der CI“).
 
 ### Kosten der CI
 
@@ -718,8 +747,8 @@ unter 30 s; sie aufzublähen ist nicht die Ursache.
   - `build.yaml` läuft danach beim Öffnen, Wiedereröffnen und Fertigmelden eines PR und auf Anforderung vor jedem
     Release. Ein Push kostet dann keine Minute.
   - *Gemessen am ersten Handstart (Lauf 44485713822, 19.11.2026):* 8:41 Minuten, davon 7:24 für alle Modelle, 30 s für
-    die Prüfungen, 41 s für den Build-Teil (Build allein 10 s; unter Windows 16 s). Seither laufen ohne Vorstand nur
-    die Modelle, deren Skript von `main` abweicht, wie bei einem Push die geänderten. So kostet ein Handstart rund
+    die Prüfungen, 41 s für den Build-Teil (Build allein 10 s; unter Windows 16 s). Ohne Vorstand laufen nur die
+    Modelle, deren Code von der Merge-Basis mit `main` abweicht (Option 8). So kostet ein Handstart rund
     2 Minuten [Schätzung: ohne geänderte Modelle].
   - *Bedrohung:* Diese Umgebung ist ein Linux-Container, kein frischer Läufer. Ein Werkzeug, das hier liegt und dort
     fehlt, fiele erst beim nächsten GitHub-Lauf auf, spätestens vor dem Release. Auf `main` lässt das Gate
@@ -747,15 +776,18 @@ unter 30 s; sie aufzublähen ist nicht die Ursache.
   dessen Rechnung sich mit einem importierten Modell änderte: `bst_assign_model` importiert `bst_horn_model`,
   `tank_pull_defense_model` importiert `party_ttk_model`.
   - *Anforderung:* Ein Modell läuft genau dann, wenn sich sein Code oder der Code eines lokalen Moduls, das es
-    importiert, gegenüber der Vergleichsbasis ändert. Code ist der Syntaxbaum von Python ohne Kommentare und ohne
+    importiert, gegenüber der Vergleichsbasis ändert. Die Vergleichsbasis ist bei jedem der drei Auslöser von
+    `build.yaml` die Merge-Basis mit `main`, weil keiner einen Vorstand liefert (`github.event.before` trägt nur ein
+    Push in einen offenen PR, `synchronize`; Nutzlastschemata von octokit/webhooks, gelesen 16.12.2026,
+    Werkzeugquelle). Code ist der Syntaxbaum von Python ohne Kommentare und ohne
     Docstrings; jede andere Zeichenkette zählt. Schützt sein CI-Kontingent; ohne die Auswahl kostet jede reine
     Kommentar- oder Docstring-Änderung an Modellen bis zu 7 Minuten je Lauf.
   - *Gebaut:* `model_code_changed.py` vergleicht die Syntaxbäume beider Stände, samt der lokal importierten Module,
     rekursiv. Ein Modell, das es an der Basis nicht gibt, läuft. Ist die Basis unbekannt, laufen weiter alle.
   - *Bedrohung:* Ein Modell, das seinen eigenen Text liest (`__doc__`, `inspect`), würde eine Docstring-Änderung
     nicht bemerken. Gemessen am 13.12.2026: keines der 30 Modelle tut das; beide nutzen `__file__` nur für den
-    Suchpfad. Ein Modell, das eine Datei außerhalb seines Codes liest (C# im Modus „plugin“), lief schon bisher nur
-    bei Änderung seines Skripts (Technische Schuld in `TODO.md`).
+    Suchpfad. Ein Modell, das eine Datei außerhalb seines Codes liest (C# im Modus „plugin“), läuft nur bei Änderung
+    seines Codes, wie vor der Auswahl nach Code bei Änderung seines Skripts (Technische Schuld in `TODO.md`).
   - *Aufwand gegen Nutzen:* ein Skript mit Selbsttest, eine Zeile im Workflow, gegen bis zu 7 Minuten je
     Kommentarlauf und die Lücke bei importierten Modellen.
 
@@ -766,33 +798,38 @@ unter 30 s; sie aufzublähen ist nicht die Ursache.
 - (2) verliert nichts: Ohne Änderung an einer Eingabe baut derselbe Code wie im letzten Lauf. Ist der vorige Stand
   unbekannt (neuer PR, Force-Push, Handstart), baut es immer.
 
-*Gewählt:* alle außer (0); mit (7) entfällt der Lauf je Push ganz, (1) bis (5) gelten für die Läufe, die bleiben. Je Push mit Code: ein Linux-Job, Prüfungen rund 40 s und Build rund 60 s
-[Schätzung: Linux-Build wie der Windows-Build ohne dessen langsameres Einrichten], also 2 Minuten statt 5. Je Push
-ohne Build-Eingabe: 1 Minute statt 5. Der Release-Lauf (`publish.yaml`, Windows) bleibt; er läuft nur bei einem
-Release.
+*Gewählt:* alle außer (0). Mit (7) startet ein Push keinen Lauf auf GitHub; `build.yaml` läuft beim Öffnen,
+Wiedereröffnen und Fertigmelden eines PR und auf Anforderung. Je Lauf ein Linux-Job, Prüfungen rund 40 s und Build rund
+60 s [Schätzung: Linux-Build wie der Windows-Build ohne dessen langsameres Einrichten], also 2 Minuten statt 5, dazu die
+Modelle mit geändertem Code (8). (2) und (5) greifen nur mit bekanntem Vorstand; diese drei Auslöser liefern keinen
+(Option 8, „Anforderung“), also baut jeder Lauf und prüft die Compilerschalter. Der Release-Lauf (`publish.yaml`,
+Windows) bleibt; er läuft nur bei einem Release.
 *Falsifikation:*
 - *Kein Defekt:* Er hat ihn gemessen (1.850 von 2.000).
 - *Option falsch:* Ein Linux-Lauf kostet so viel wie ein Windows-Lauf. Widerlegt durch seinen Hinweis und die
   Abrechnung je Minute und Job.
-- *Ausgeliefert, und nichts ändert sich:* Die Entscheidung über den Build fiele immer auf „bauen". Messweg: Die
-  Zeile „build inputs changed: …" im Lauf nennt die Dateien; ein Push nur mit Docs zeigt „none", und die Schritte
-  des Builds stehen als übersprungen da. Die Dauer des Jobs zeigt, ob er unter zwei Minuten bleibt.
+- *Ausgeliefert, und nichts ändert sich:* Für (2) trifft das zu: Die Entscheidung über den Build fällt in jedem Lauf
+  auf „bauen“, weil keiner einen Vorstand hat; die Zeile „build inputs changed: previous head unknown - build“ im Lauf
+  zeigt es. Die Ersparnis trägt (7): Ein Push kostet keine Minute. Die Dauer des Jobs zeigt, ob ein Lauf unter zwei
+  Minuten bleibt.
+
+### Prüfungen der Struktur und Messung im Kampf
 
 - Die Arbeitsregeln daraus stehen in `.claude/rules/code.md`, „Struktur und Kosten", und greifen schon im Konzept: Die
   Definition of Ready verlangt für Code seinen Ort und, läuft er je Frame, seine Kosten (CLAUDE.md, A742).
 - `check_fork_placement.py` (CI) lehnt einen neuen Fork-Member in einer Datei von Upstream ab. Fork-Member erkennt
   es an ihrer Signatur: Weder die Merge-Basis noch `upstream/main` führen sie in dieser Datei, und Upstream kennt keinen
   Member dieses Namens (eine geänderte Signatur bleibt Upstreams Member; Preis: eine neue Überladung einer Methode von
-  Upstream geht unbemerkt durch). Die 563 Member, die am 13.11.2026 in 75 Dateien von Upstream standen, führt
-  `fork_placement.json`; die Liste wird nur kürzer, weil ein Member beim nächsten Eingriff in seine Teildatei zieht.
+  Upstream geht unbemerkt durch). `fork_placement.json` führt die Fork-Member, die noch in Dateien von Upstream stehen:
+  563 in 75 Dateien am 13.11.2026, 305 (gezählt am 16.12.2026). Kürzer wird die Liste, wenn ein Member
+  beim nächsten Eingriff in seine Teildatei zieht (Runden unter „Fork-Code in eigenen Teildateien“) oder eine Art von
+  Member nicht umziehen muss (A891: Einstellungen und Startwerte); länger, wenn die Prüfung Dateien erfasst, die
+  sie zuvor übersah (A878: 138 Member des Beastmasters und Blaumagiers in „Limited Jobs“, beim Merge von c170c9cd5).
   Ausgenommen: fremde Rotationen und die `Configs`-Dateien (`Configs.cs`, `.CombatAndTarget.cs`, `.DutiesAndPvP.cs` seit
   Upstreams Aufteilung c170c9cd5; alle Einstellungen in einer Klasse, das Muster von Upstream, das der Source Generator
   liest). Stehen bleiben nach den beiden Grenzen der zweiten Runde auch Einstellungen (`RotationConfig`, `UI`) und
   Felder und Eigenschaften mit Startwert; die Deklaration eines Members ist seine eigene Zeile hinter allen Attributen,
-  auch hinter deren Fortsetzungszeilen, nicht der Tooltip einer mehrzeiligen Einstellung (A891): Mit dem Tooltip als
-  Deklaration galten Einstellungen von Upstream mit neuem Fork-Tooltip als Fork-Member, und Fork-Einstellungen in Dateien,
-  deren Upstream-Fassung irgendeine `Tooltip`-Zeile trägt, sah die Prüfung gar nicht (die Signatur „Tooltip“ war
-  bekannt).
+  auch hinter deren Fortsetzungszeilen, nicht der Tooltip einer mehrzeiligen Einstellung (A891).
 
 - Der Plugin-Build der CI behandelt CS8600 bis CS8604 als Fehler (`build.yaml`, mit Gegenprobe; A878). Wogegen: einen
   Startwert, der ein noch nicht belegtes statisches Mitglied liest (Grenze unter „Fork-Code in eigenen Teildateien");
@@ -809,33 +846,4 @@ Release.
   18.11.2026 keine weitere Stelle (A878).
 - Nach jedem Kampf die Kostenzeile mit Übersetzungszeit; nach dem Laden und jedem Rotationswechsel die Zeile
   „warm-up". Ein langsamster Durchlauf über einem Frame mit wenig Übersetzungszeit ist der nächste Befund.
-- Analyzer und Klonsuche wie oben (Befehle im Archiv, A739), bei jedem Audit neu.
-
-### Analyzer, Klone und Teildateien: Stand und Entscheidungen
-
-- *Analyzer* (wie oben, gemessen am 15.11.2026 auf efa5580c5, A825): 639 Befunde, 50 auf Fork-Zeilen (Zeilen, die `upstream/main...HEAD`
-  hinzufügt). Alle sind die oben geführten Ausnahmen: CA1802 in `Configs` und den Teildateien von Einstellungen,
-  CA1819 an öffentlichen Statuslisten von `StatusHelper` (neu: `PvPGuardStatuses`, `GuardWastedStatuses`, gleiche
-  Begründung), CA1822 an `RunningSwiftGoesToRaise`, CA1508 an `Player.Object` und an einer Abwehr gegen einen
-  ungenannten Wert von `HornOrder`, CA1852 an zwei öffentlichen Klassen, die abgeleitete Rotationen erweitern dürfen.
-  Kein neuer Befund mit Wirkung.
-- *Doppelter Code* (jscpd 4.0.5, wie oben): 1.269 von 94.882 Zeilen, 1,34 %, 58 Klone. Die Zunahme seit A739 sind die
-  Köpfe der Teildateien (gleiche `using`-Zeilen in Zeile 1, kein Code). Mit Fork-Zeilen ein echter Klon:
-  `SurveyStuns`, `SurveyHostileOutput` und `SurveyHostileStatus` (`CustomRotation_OtherInfo.Universal.cs`) gehen
-  dieselbe Gegnerliste im selben Umkreis durch und unterscheiden sich nur in dem, was sie je Gegner zählen.
-  - *Entscheidung:* eine Schleife `SurveyHostiles` mit einem Zähler als Parameter (eine Struktur je Frage, über eine
-    Schnittstelle als generische Einschränkung, damit kein Abschluss und keine Anlage je Aufruf entsteht). Die drei
-    geschützten Methoden bleiben als Schnittstelle für abgeleitete Rotationen, mit gleichem Verhalten. Grund: Eine
-    Korrektur am Umkreis oder an der Liste (Helfer, Tote) gälte sonst nur für eine Kopie.
-  - *Nicht angefasst:* die Klone in Upstreams PvP-Rotationen, Konfigurationsklassen und Jobrotationen (wie oben) und
-    `DiagnosticsWindow` gegen `NextActionWindow` (Fensterrahmen, keine Wirkung im Kampf).
-- *Fork-Member in Dateien von Upstream:* 35 weitere ziehen in Teildateien je Thema, jede Codezeile genau einmal
-  (gemessen als Zeilenmenge vor und nach dem Umzug): `DataCenter` (11 nach Universal, TankProtection, HitResponse,
-  AreaDamage), `ActionBasicInfo` (10, neu `.Universal` für die Sperren des Zauberbeginns und `.Raise` für die
-  MP-Reserve der Wiederbelebung), `BaseAction` (4) und `IBaseAction` (10 statische Pfadflaggen). `fork_placement.json`:
-  311 → 276. Upstreams Dateien ändern sich dabei nur in der Typdeklaration (`partial`) und um die herausgelösten
-  Member.
-  - *Bleibt:* Einstellungen (ihre Reihenfolge ist die des Fensters), Felder mit Startwert, `OtherConfiguration`
-    (statische Felder mit Startwert) und die Instanzmember von `ActionTargetInfo`: Ein Struct mit Primärkonstruktor –
-    sein Parameter `action` gilt nur im Teil mit der Parameterliste, und diese Member lesen ihn alle. Statische Member
-    ohne ihn können in eine Teildatei (`ActionTargetInfo.AreaDamage.cs`, A826).
+- Analyzer und Klonsuche wie unter „Stand der Codebasis“ (Befehle im Archiv, A739), bei jedem Audit neu.
