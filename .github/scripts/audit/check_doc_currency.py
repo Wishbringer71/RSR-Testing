@@ -42,8 +42,10 @@ CONCEPT_EXEMPT = ("docs/rotation-flow/README.md", "docs/rotation-flow/06-fork-au
 PATH = re.compile(r"(?<![\w./-])((?:RotationSolver(?:\.[A-Za-z]+)?|\.github|\.claude|\.githooks|docs)"
                   r"/[\w.*{},/-]*[\w*}/])")
 
-# D3: an English text in quotes or backticks, starting with a capital letter.
-QUOTE = re.compile(r"„([^„“\n]{6,200}?)“|\"([A-Z][^\"\n]{6,200}?)\"|`([A-Z][^`\n]{6,200}?)`")
+# D3: an English text in quotes or backticks; outside a German opening quote it starts with a capital letter. A German
+# opening quote closed by a straight one counts: 2102 quotes of that form stood unread in the documents of 16.12.2026.
+# A quote that stands only in a code comment is foreign here, because the code is read without its comments.
+QUOTE = re.compile(r"„([^„“\"\n]{6,200}?)[“\"]|\"([A-Z][^\"\n]{6,200}?)\"|`([A-Z][^`\n]{6,200}?)`")
 ENGLISH = re.compile(r"[A-Za-z0-9 ,.'’%()/:;>&+\-?!–]+")
 # A German quote of plain words has no umlaut to give it away. Its words, though, are words of the documents'
 # German prose and not of the code's texts; a quote whose words are half or more of that kind is German and skipped.
@@ -55,7 +57,7 @@ GERMAN_SHARE = 0.5
 # "was", "die", "in", "an", "also", "will", "den" and "mit" are left out, so an English text never holds one of these.
 GERMAN_WORDS = frozenset("""ich du er wir ihr und oder nicht ist sind der dem des das ein eine einem einen einer eines
     zu zum zur auf dass wenn auch noch nur tu tue mach kein keine keinen sich bei nach aus wie wird werden kann muss
-    soll aber schon mal jetzt hier dort dann denn doch oft immer""".split())
+    soll aber schon mal jetzt hier dort dann denn doch oft immer diese dieser dieses von durch statt""".split())
 # Code, not text: an expression, a call, a comparison.
 CODE_LIKE = re.compile(r"&&|\|\||->|==|[<>]=?\s*\d|\w\(|\b[A-Za-z]+\.[A-Za-z]+\b|\w\s*[+*/]\s*\w")
 # A placeholder of a trace or window text written out in the document: "sold X", "take X - drop Y", "Name +N %", and a
@@ -66,7 +68,7 @@ PLACEHOLDER = re.compile(r"\b(?:X|Y|N|Name|True|False)\b|\d+(?:[.,]\d+)?")
 CHRONICLE = re.compile(r"\b[Bb]is A\d+\b|\berste[nr]? Fassung\b|Prüfrunde|Ergänzt \(A\d|\(in Arbeit, A\d|"
                        r"\bstand hier\b|\bhieß hier\b|\b[Vv]orher (?:stand|galt|hieß|las|nahm|zählte|prüfte|rechnete)\b")
 RANGE_BEFORE = re.compile(r"[AC]\d+\s*$")
-QUOTED_SPAN = re.compile(r"„[^„“\n]*“|`[^`\n]*`")
+QUOTED_SPAN = re.compile(r"„[^„“\"\n]*[“\"]|`[^`\n]*`")
 
 # D6
 HEADING = re.compile(r"^### A(\d+) · (.+)$")
@@ -193,7 +195,7 @@ def check(root):
     texts = {doc: (root / doc).read_text(encoding="utf-8") for doc in docs}
     prose = set()
     for text in texts.values():
-        prose |= set(re.findall(r"[a-zäöüß]+", re.sub(r"„[^„“\n]*“|`[^`\n]*`|\"[^\"\n]*\"", " ", text).lower()))
+        prose |= set(re.findall(r"[a-zäöüß]+", re.sub(r"„[^„“\"\n]*[“\"]|`[^`\n]*`|\"[^\"\n]*\"", " ", text).lower()))
     german = prose - english
     # A quote that is a heading or a bold paragraph title of a document refers to that section ("Score mit Risiko");
     # it is no text of the code.
@@ -281,7 +283,11 @@ def self_test():
             "Die Spur „take X - drop Y when the game asks“ steht nicht im Code.\n"                        # 13 D3
             "Die Spur „take 1629 - drop 0,5 when asked“ hat Zahlen.\n"                                     # 14 clean
             "Seine Worte „mach das jetzt wie immer“ und „ein Co-Tank in Gefahr“ sind deutsch.\n"           # 15 clean
-            "Die Option „It was never ready for use“ fehlt im Code.\n",                                    # 16 D3
+            "Die Option „It was never ready for use“ fehlt im Code.\n"                                     # 16 D3
+            "Die Option „Check where movement actions land\" und „Use the old pull timer\" mit geradem Ende.\n"  # 17 D3 once
+            "Seine Worte „keine Rast nötig\" bleiben deutsch.\n"                                           # 18 clean
+            "Die Notiz „Augenblickswert statt Verlauf“ und „diese Phase aufgeben“ sind deutsch.\n"         # 19 clean
+            "Die Option „Stop the station timer by distance“ fehlt im Code.\n",                           # 20 D3
             encoding="utf-8")
         (root / "docs" / "rotation-flow" / "06-fork-audit.md").write_text("Bis A12 galt.\n`docs/gone/x.md`\n",
                                                                          encoding="utf-8")
@@ -297,7 +303,9 @@ def self_test():
             "an existing path with a line reference passes, a gone folder is found": lines["D2"] == [4],
             "an old option label is found; a literal, a quote with an ellipsis over an interpolation, a listed "
             "foreign text, German quotes (also word for word, with a function word), a section title, a code expression and a "
-            "placeholder text pass; an English text with the homograph 'was' is still found": lines["D3"] == [5, 13, 16],
+            "placeholder text pass; an English text with the homograph 'was' is still found; a German opening quote closed "
+            "by a straight one is read like the typographic pair; 'statt' and 'diese' mark German, an English word "
+            "that contains them does not": lines["D3"] == [5, 13, 16, 17, 20],
             "an entry no document quotes any more is found":
                 any("An entry nobody quotes" in x for x in found["D3"]),
             "'Bis A592' and 'erste Fassung' are found; a range 'A85 bis A104' and a quoted example are not":
