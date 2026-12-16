@@ -11,11 +11,12 @@ daraus zur Compile-Zeit die `abstract partial class {Job}Rotation`. Erzeugt
 wird die Datei offline von `RotationSolver.GameData` aus den Spieldateien.
 
 Damit ist der Abgleich „was hat der Job" gegen „was benutzt RSR" nicht
-geschätzt, sondern gezählt.
+geschätzt, sondern erzeugt: `generate_action_matrix.py` schreibt ihn je Job nach `docs/action-matrix/`, und die CI
+hält ihn gegen den Code (`--check`).
 
 ## Methodik und ihre Fallstricke
 
-Die Zahlen im Abschnitt „Zahlen" (Zählung vom 05.09.2026, Archiv #69) gelten unter drei Regeln, die diese Art Messung braucht. Alle drei
+Eine Zählung dieser Art gilt nur unter drei Regeln. Alle drei
 sind Scoping-Fragen derselben Art, und jede von ihnen verfälscht das Ergebnis in eine
 andere Richtung:
 
@@ -31,31 +32,21 @@ meldet Lücken, die keine sind.
 
 ## Zahlen
 
-Zählung vom 05.09.2026, vor dem Beastmaster: Seine Aktionen kamen danach in die Datenquelle und sind hier nicht
-gezählt.
-
-| | |
-|---|---|
-| Jobklassen mit generierten Aktionen | 22 |
-| PvE-Aktionen gesamt | **1076** |
-| davon in der Hauptrotation des Jobs verwendet | **879** |
-| nur in einer ExtraRotation verwendet | 20 |
-| nirgends verwendet | **177** |
+Die geltenden Zahlen je Job stehen in `docs/action-matrix/README.md` (Spalten „direkt", „über andere Aktion",
+„ungenutzt"), der Grund je ungenutzter Aktion in der Datei des Jobs. Die Limit Breaks führt die Matrix je Job in einem
+eigenen Abschnitt außerhalb der Zählung.
 
 ## Warum „ungenutzt" meist kein Fehler ist
 
-Die 177 zerfallen fast vollständig in Klassen, in denen Nichtverwendung
-richtig ist:
+Was die Matrix als „ungenutzt" oder „nur gelesen" führt, ist fast vollständig richtig nicht gewirkt. Es zerfällt in
+fünf Klassen: Behälter (der Knopf wird zu einer anderen Aktion, RSR ruft die Zielaktion), Begleiter und Automatik
+(Wirktext „cannot be assigned to a hotbar"), Limit Breaks (RSR wirkt den der vollen Leiste nur ohne anderen Spieler in
+der Gruppe, über die Stufe, nicht über die Aktion je Job), Hilfsaktionen (Rescue, Leg Graze, Foot Graze, das Ablegen
+der Tankhaltung: Sie greifen in die Lage eines Mitspielers oder der Gruppe ein) und den gesperrten Knopfwechsel
+(Detonator). Die Klassen mit jeder Aktion und ihrem Grund stehen in Konzept 14, „Antwort“. Was in keine fällt, steht
+unter „Verbleibender Rest — offene Kandidaten".
 
-| Klasse | Anzahl | Warum korrekt |
-|---|---|---|
-| Limit Breaks | 63 | RSR setzt PvE-Limit-Breaks nur ohne anderen Spieler in der Gruppe (A628), über die Stufe, die das Spiel nennt (`LimitBreak1` bis `LimitBreak3`), nicht über die Aktion je Job (Konzept 03, „Limit Break allein“) |
-| Pet-/Automaton-Aktionen | 49 | Beschreibung sagt selbst „cannot be assigned to a hotbar" — SMN-Demi-Angriffe, MCH-Queen, SCH-Faerie |
-| Stance-Abbruch (`Release*`) | 4 | RSR bricht Tank-Stances nicht ab |
-| Morph-Platzhalter | 3 | VPR `SerpentsTail`/`Twinfang`/`Twinblood` — „Changes to … when requirements are met"; RSR ruft die Zielaktion |
-| Rest | 74 | s. u. |
-
-### `AdjustedID` erklärt den größten Teil des Rests
+### `AdjustedID`: der Griff und das Upgrade
 
 `BaseAction.Use()` castet nicht die deklarierte ID, sondern
 `adjustId = AdjustedID` (Eigenschaft `BaseAction.AdjustedID`, gelesen in `Use()`), und das ist
@@ -70,8 +61,7 @@ richtig und nicht lückenhaft, dass `ArtOfWarIiPvE`, `HighFireIiPvE`,
 `DyskrasiaIiPvE`, `JoltIiPvE`/`JoltIiiPvE`, `GyofuPvE` und
 `ShadowOfTheDestroyerPvE` nirgends vorkommen.
 
-**Die echte Fehlerklasse liegt woanders**, und der Fork hat sie schon zweimal
-getroffen: nicht die *Aktion*, sondern die **Annahme über sie** veraltet mit
+**Die Fehlerklasse liegt woanders:** Nicht die *Aktion*, sondern die **Annahme über sie** veraltet mit
 dem Upgrade. Der Status heißt nach dem Upgrade anders (Thunder → High Thunder),
 die Potenz ändert sich, die Combo-Bedingung kann sich
 ändern. Wer nach `X` sucht, findet solche Fehler nicht; wer nach „Statusliste
@@ -81,7 +71,7 @@ Dieselbe Erkenntnis trifft die level-gestaffelten Ketten: wo SCH sechs Zweige
 zwischen `RuinPvE`/`BroilPvE`/`BroilIiPvE`/`BroilIiiPvE`/`BroilIvPvE`
 unterscheidet, tut das Spiel dasselbe von allein. Entbehrlich werden die Ketten dadurch nicht ohne Weiteres: Sie
 unterscheiden sich vom ungegateten Aufruf, sobald `CanUse` der höheren Stufe aus einem anderen Grund als dem Level
-scheitert. Für DRG ist die Vereinfachung deshalb verworfen (Zielkonzept, C1).
+scheitert. Für DRG ist die Vereinfachung deshalb verworfen (Konzept 04, „C1 · DRG-Trait-Paare — der Fund, der die Vereinfachung blockiert“).
 
 ## Zwei Ebenen der Dispatch-Overrides
 
@@ -136,9 +126,7 @@ einem Sprung – gilt für jeden Job und steht in Konzept 03, „Bewegungsaktion
 
 ## Verbleibender Rest — offene Kandidaten
 
-Nach Abzug von Limit Breaks, Pet-Aktionen, Stance-Abbrüchen,
-Morph-Platzhaltern und Upgrade-Griffen bleiben Aktionen, für die keiner dieser
-Gründe greift. Ihre Einzelprüfung steht im Archiv (#69, abgearbeitet); die heutige
-Einordnung je Job, erzeugt statt gezählt, steht in `14-action-dependency-matrix.md`
-und `docs/action-matrix/`. Keine davon ist ungeprüft nachgerüstet — jede braucht
+Nach Abzug der fünf Klassen und der Upgrade-Griffe bleiben Aktionen, für die keiner dieser
+Gründe greift. Die Bewertung je Kandidat steht in `14-action-dependency-matrix.md`, „Die übrigen Kandidaten,
+bewertet"; die Liste je Job erzeugt die Matrix. Keine davon wird ungeprüft nachgerüstet — jede braucht
 eine Rotationsentscheidung, keine Codeentscheidung.
