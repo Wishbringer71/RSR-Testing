@@ -53,15 +53,18 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 			+ "none of these.")]
 	private bool UseCrucibleSafetyItems { get; set; } = true;
 
-	[RotationConfig(CombatType.PvE, Name = "Use the board's damage items and buffs: damage on a pack once a fight, all of them in the final fight (Crucible only)",
-		Tooltip = "In a fight: on a board, a fang or Celestial Sand goes on a pack once a fight, and every "
-			+ "damage item and buff in the final fight.\nOff: RSR uses none of these.")]
+	// K8 of the Crucible (concept 21, "Schaden dorthin, wo er am meisten bringt", A664).
+	[RotationConfig(CombatType.PvE, Name = "Use the board's damage items and buffs: each in the fight where it does the most, all of them in the final fight (Crucible only)",
+		Tooltip = "In a fight: on a board, a fang or Celestial Sand goes on a pack when it does at least as much here as "
+			+ "in the best fight still to come, and every damage item and buff in the final fight.\nOff: RSR uses none of these.")]
 	private bool UseCrucibleDamageItems { get; set; } = true;
 
-	// K10 of the Crucible (concept 21, Campsite, A564): who rests with you; resting stays your click.
+	// K10 of the Crucible (concept 21, Campsite, A564, A661): who rests with you; resting stays your click.
 	[RotationConfig(CombatType.PvE, Name = "Pick who rests with you at a Crucible campsite (Crucible only)",
-		Tooltip = "In a fight: at a campsite, RSR selects the familiars that rest with you only while you still "
-			+ "come out at full HP, the most wounded first.\nResting stays your click.\nOff: RSR selects nobody.")]
+		Tooltip = "In a fight: at a campsite, RSR selects the familiars that rest with you while your HP after the rest "
+			+ "still carry the heaviest way to the next campsite, each fight at the load measured for it - full HP where a "
+			+ "fight on those ways was never measured -, the most wounded first.\nResting stays your click.\nOff: RSR "
+			+ "selects nobody.")]
 	private bool PickCampsiteRest { get; set; } = true;
 
 	// K10 of the Crucible (concept 21, Laden, A569): what to buy in a shop; buying stays your click.

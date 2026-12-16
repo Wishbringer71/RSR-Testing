@@ -51,8 +51,7 @@ beide Werkzeugquellen; sein Mitschnitt vom 04.11.2026.
   - *Sein Hinweis (11.11.2026):* „jedes brett hat nach dem endboss eine bewertung aufgrund von punkten, die man durch das
     verhalten dort sammelt. die ausbeute ist nicht optimal." Dazu: „bei den brettern gibt es punktebonis wenn man
     gewisse dinge macht oder sein lässt. nicht campt, nicht isst, weniger begleiter mitnimmt etc. recherchiere dazu".
-    Punkte nicht als Ziel einer Regel zu führen (meine Ableitung, Fall A689) kappte die Entscheidung, statt das Optimum
-    zu verbessern (seine Vorgabe vom 07.11.2026). Gebaut in K15 (A689 bis A691, A695, A697) und K7 (Teamgröße A698,
+    Gebaut in K15 (A689 bis A691, A695, A697) und K7 (Teamgröße A698,
     Gattung A699); die Rate der Rest-LP ist gemessen (A800, „Am Ende des Endkampfs").
   - *Was die Wertung bringt* (consolegameswiki, eorzeantavern, abgerufen 11.11.2026): Reste (faded und bright Remnants
     of Resilience) und Begleiter-EP anteilig zur Punktzahl, dazu Beastmaster-EP; neun Ränge von Apprentice bis
@@ -156,7 +155,7 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
   Sekunde bis zu seinem Fall: seine Gefahr je Sekunde geteilt durch die Zeit, bis er fällt. Diese Reihenfolge macht die
   Summe des Schadens über den Kampf am kleinsten (Regel von Smith, Ablaufplanung); „wenigste LP zuerst" ist ihr Sonderfall
   bei gleicher Gefahr aller Gegner. *Gefahr:* sein Schaden an dir und an deinen Begleitern in LP je Sekunde, gleich wen er trifft (`EnemyDanger`; die
-  Gewichtung nach dem Bedarf über das Brett ist verworfen, oben, A660); dazu, was er für andere tut: geheilte
+  Gewichtung nach dem Bedarf über das Brett ist verworfen, A660); dazu, was er für andere tut: geheilte
   LP (Blütenkaktor, Biloko, Kupoheiler), die LP eines zurückgeholten Gegners (Raise der Lamia), der Mehrschaden der
   Gestärkten (Sukkubus-Magierin, Jüngerer Taurus, Melomog), die Wirkung beim Erreichen des Verbündeten (Irrlichter, die zum
   Oger laufen). *Zeit bis zum Fall:* seine LP durch deinen Schaden auf ihm, mit dem Zuschlag seiner Schwäche (K1). *Start
@@ -236,7 +235,7 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
   gegen die Erkennung).
   *Falsifikation:* Kein Unterschied zu „wenigste LP"? Im Atomos-, Medusa- und Oger-Kampf doch. Option falsch? Eine
   verrauschte Messung ließe das Ziel springen – der Wechsel verlangt einen Unterschied über ihrer Unsicherheit. Nichts
-  ändert sich? Im Crucible überschreibt heute A525 die Zielart; die neue Regel tritt dort an ihre Stelle, die Spur nennt
+  ändert sich? Im Crucible tritt diese Reihenfolge an die Stelle der Zielart aus A525 (`EnemyDanger`); die Spur nennt
   jeden Wechsel mit Grund.
   *Verhängnis des Taurus (A683; sein Lauf vom 08.11.2026):* Tödlicher Strahl (Mortal Ray, 48143) trifft alle und legt
   Verhängnis (5421) für 25 s; das Blatt führt es (`XBMBattleDetailAction` Zeile 38 am Taurus-Ebenbild, Kampfzeile 8).
@@ -347,8 +346,8 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
   - *Gegenthese (ausgeliefert, und nichts ändert sich):* Ohne einen der beiden Begleiter im Kader, auf einem Horn ohne
     Entfesseln oder gegen Gegner, die Blind abwehren – die Endgegner wehren fast alles ab außer Poison, Blind oder Heavy,
     dort zählt es also.
-- *K6 – Hörner vor dem Kampf belegen.* B5 setzt die Hörner zwischen den Kämpfen per Serverbefehl, im Crucible bisher
-  nicht. Im Brett öffnet das Spiel vor jedem Kampf das Hornfenster (`XBMPetParty`, `AgentXBMPetParty.Mode` 2); es
+- *K6 – Hörner vor dem Kampf belegen.* B5 setzt die Hörner zwischen den Kämpfen per Serverbefehl; im Crucible setzt RSR
+  sie im Hornfenster (Stufe 4: K6, Hörner im Hornfenster). Im Brett öffnet das Spiel vor jedem Kampf das Hornfenster (`XBMPetParty`, `AgentXBMPetParty.Mode` 2); es
   behält die Hörner nicht zwischen den Kämpfen und füllt sie selbst nur bei höchstens drei im Team (Daedalus 74659a6,
   03.11.2026, `CrucibleHornSetter`, Werkzeugquelle aus dem Spielbetrieb; Wiki). Dort sind der Kader mit LP je Platz
   (`SelectedPets`, `PetCurrentHealth`), die gewählten Plätze (`SelectedPetIds`) und der anstehende Kampf
@@ -408,17 +407,15 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
     Blatts („a team of 6 or 7 familiars"), die Punkte aus `XBMContent` (K15); `TeamSize` (10 bis 15) ist die Obergrenze,
     keine Pflicht. *Im Kampf:* Weniger Begleiter heißt mehr Einsätze je Begleiter, und LP kehren ohne Rast nicht zurück
     (K11). Fehlt am Ende ein Begleiter mit LP, trägt der Spieler die Feindseligkeit (K9), und seine Last steigt über die
-    gelernte; fehlt eine Schwäche, dauert ein Kampf länger. *Regel:* Die gierige Wahl oben ordnet die Begleiter nach
-    ihrem Beitrag; ihre ersten n sind das beste Team der Größe n. Der *Kern* sind die Picks bis zum letzten, der eine
-    Schwäche neu abdeckt oder als Heiler oder Unterbrecher gebraucht wird. RSR empfiehlt die kleinste Größe einer Stufe
-    (ihre Obergrenze: 3, 5, 7), die (1) den Kern fasst und (2) deren LP-Vorrat ohne einen Begleiter – Größe weniger
-    eins, mal mittlere LP der Begleiter im Teamfenster (Schluss: die LP der Begleiter außerhalb des Teams zeigt kein Blatt,
-    `XBMPetParamGrow` führt nur Konstitution) – mindestens die LP fasst, die die Begleiter auf diesem Brett in einem Lauf je verloren haben (gelernt
-    je Brett, der schwerste Lauf, Datei `CrucibleFamiliarLoss.json`). Ohne gemessenen Lauf auf dem Brett bleibt die volle
-    Größe (sichere Seite). Unter dem Ziel „Level" füllen Nachzügler die Plätze über den Kämpfern, solange es sie gibt
-    (K7, „Leveln", A796); die Stufe gilt dann, wo die Größe sie trifft. Seit A806 wählt „Score" die Größe selbst: die
-    kleinste Zahl der stärksten Begleiter, die nicht gefährdet ist (K7, „Ziel des Laufs") – diese Stufenrechnung (A698)
-    ist damit abgelöst. Das Fenster nennt Größe, Bonus und den Vergleich; übernehmen bleibst du (C).
+    gelernte; fehlt eine Schwäche, dauert ein Kampf länger. *Regel:* Die gierige Wahl dieses Abschnitts ordnet die Begleiter
+    nach ihrem Beitrag; ihre ersten n sind das beste Team der Größe n. Der *Kern* sind die Picks bis zum letzten, der
+    eine Schwäche neu abdeckt oder als Heiler oder Unterbrecher gebraucht wird; kleiner als der Kern wird kein Team. Ob
+    eine Größe die Verluste des Bretts trägt, misst die Hülle der Einsätze je Brett (Gegenthese 2, A703); ohne
+    gemessenen Lauf auf dem Brett bleibt die volle Größe (sichere Seite). Welche Größe gilt, wählt das Ziel des Laufs:
+    unter „Score" die kleinste Zahl der stärksten Begleiter, die nicht gefährdet ist (K7, „Ziel des Laufs", A806), nach
+    der Chance je Lauf („Score mit Risiko", A1062); unter „Level" füllen Nachzügler die Plätze über den Kämpfern,
+    solange es sie gibt (K7, „Leveln", A796). Das Fenster nennt Größe, Bonus und den Vergleich; übernehmen bleibst du
+    (C).
     *Gegenthese 1 – Der Verlust wächst mit weniger Begleitern:* Die Gegner teilen denselben Schaden aus, gleich wie viele
     Begleiter ihn tragen; mehr Einsätze je Begleiter verteilen ihn nur anders. Ein Begleiter, der fällt, fehlt danach;
     deshalb zählt der Vorrat einen weniger: Fällt einer, fassen die übrigen den schwersten gemessenen Verlust noch.
@@ -475,8 +472,7 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
        Mitte zu Mitte; der Mitschnitt kennt keine Trefferkreise).
     2. Zähnefletschen und Provozieren haben je eine eigene Abklingzeit von 15 s, obwohl das Aktionsblatt beiden die
        Gruppe 81 gibt (46750, 46751): Zähnefletschen kam 0,75 s und 1,8 s nach Provozieren (17:39:12,03 und 12,78;
-       17:39:30,23 und 32,01), dieselbe Aktion nie unter 15,0 s. Die Aussage von A610, beide teilten ihre Abklingzeit,
-       ist widerlegt (C252).
+       17:39:30,23 und 32,01), dieselbe Aktion nie unter 15,0 s (C252).
     3. Beide treffen einen Gegner bis 25 y (CastType 1). Provozieren gibt dir „Erhöhte Feindseligkeit“ (30 s) und
        beendet „Gedeckt“; Zähnefletschen gibt dir „Gedeckt“ (45 s) und nimmt „Erhöhte Feindseligkeit“. Nach
        Zähnefletschen hält der Begleiter die Feindseligkeit über die 15 s von Drohen hinaus (17:38:42 bis 17:39:12, bis
@@ -486,7 +482,7 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
        (Status 130A, 30 s) aus der Furchtschwemme eines Sahagin-Ebenbilds um 17:36:44, ungedeckt. Am 13.12. um 17:42:30
        trug der Spieler unter Deckung 4 s „Schaden -“ mit Status 154B (Agonales Klammern), und der Lauf erhielt
        Gewitzt (12.231 Punkte): Nicht jede Schwächung dieses Namens zählt. Dass ein deckender Begleiter die Schwächung
-       einer vermeidbaren Fläche statt deiner trägt (Wiki, oben „Regeln des Spiels“), zeigt keiner der drei Mitschnitte
+       einer vermeidbaren Fläche statt deiner trägt (Wiki, „Regeln des Spiels“), zeigt keiner der drei Mitschnitte
        mit Crucible-Läufen (07., 13., 14.12.2026): Kein Begleiter trug dort eine (unbelegt).
     5. Deine Reichweite ist die deiner Grundschläge (Schildspalter, Aktionsdaten zur Laufzeit), von Trefferkreis zu
        Trefferkreis.
@@ -527,7 +523,7 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
        nicht bis Zähnefletschen bereit ist, auch nach dem Heranholen:* Dann holt RSR heran, solange deine LP einen
        Vorlauf über der Untergrenze tragen; steht der Begleiter weit weg, hält 6 die Ablöse zurück, und 3 schickt den
        Gegner kurz nach der Ankunft zurück – beide Aktionen verbraucht, kaum ein Schlag gelandet, die Deckung
-       während des Laufs verloren (unabhängige Prüfung von A1066, Befund 1).
+       während des Laufs verloren (A1066).
     1. *Untergrenze:* Stehen deine LP an der Untergrenze, trägt der Begleiter alles (Zähnefletschen), auch bis zu seinem
        Fall – dein Fall beendet den Lauf, seiner kostet ihn.
     2. *Fall des Begleiters:* Würde ihn sein Verlust im Fenster fällen und hältst du deins über der Untergrenze,
@@ -634,9 +630,8 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
   - *Gegenthese:* Upstream wollte Zähnefletschen und Provozieren nur beim letzten Horn (07f9f7daf). Teilweise
     widerlegt: Zähnefletschen schiebt Schaden auf den Begleiter und bleibt ab Werk dort; Provozieren schützt ihn (2) oder
     holt den Gegner (4) und ist auf jedem Horn ohne Preis für die anderen Hörner.
-- *K10 – Zwischen den Kämpfen (Campsite, Laden, Weg, Rauchbombe):* bisher als „nicht RSR" ausgenommen, mit dem Grund,
-  dass andere Werkzeuge es führen. Nach seiner Vorgabe vom 05.11.2026 (Spielerlebnis vor Umsetzung) ist das kein Grund
-  mehr.
+- *K10 – Zwischen den Kämpfen (Campsite, Laden, Weg, Rauchbombe):* RSR führt sie, auch wo andere Werkzeuge es tun (seine
+  Vorgabe vom 05.11.2026: Spielerlebnis vor Umsetzung).
   - *Campsite, gebaut (A564):* Das Campsite-Fenster ist der Begleiter-Agent im Modus 4 mit sichtbarem `XBMPetParty`
     (Daedalus 74659a6, `CrucibleAutoPilot.Rest`, im Spielbetrieb 25. und 27.10.2026; FFXIVClientStructs aad0de6 nennt
     Modus 4 „buy feed result" – darum prüft RSR nach jedem Klick die Auswahl). Die Liste zeigt den Kader in
@@ -714,8 +709,8 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
     und Fliegenfalle. Du bei 40 %, Strecke bis zur nächsten Rast 55 %: Mit einem kommst du auf 85 %, mit zweien auf 70 %
     – beides über 55 %; RSR nimmt zwei. Kennt RSR einen Kampf der Strecke noch nicht, ruhst du allein (85 % statt voll).
     *Im Kampf (seine Lage, 07.11.2026, Brett 1):* Lager für zwei, du bei 876 LP (rund 68 %), Goobbue 55 %, Spriggan
-    116/491 (24 %). Mit einem kommst du voll heraus, mit zweien auf 98 %. Die Regel vor A661 nahm nur den Goobbue („you
-    come out at full HP"); er setzte den Spriggan von Hand dazu. Mit den Lasten seines Laufs vom 07.11.: Auf Zug 3 liegen
+    116/491 (24 %). Mit einem kommst du voll heraus, mit zweien auf 98 %. Mit der Bedingung „voll herauskommen" ruhte nur der
+    Goobbue, und er setzte den Spriggan von Hand dazu (Fall A661). Mit den Lasten seines Laufs vom 07.11.: Auf Zug 3 liegen
     rechts bis zur Campsite auf Zug 7 die Kämpfe auf Zug 4 und 6 (3 + 17 = 20 %), links über den Schatz bis
     einschließlich des Endkampfs 55 % – 98 % liegen darüber, Goobbue und Spriggan ruhen, der Spriggan steht danach bei
     54 %. Auf Zug 7 (nur noch der Endkampf, 35 %) ebenso.
@@ -724,19 +719,19 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
     Tod im nächsten Kampf). (b) Linie plus größter bisheriger Verlust je Kampf: ein Kampf statt der Strecke, und der
     größte bisherige unterschätzt den Endkampf (35 gegen 18 % auf Brett 1). (c) Daedalus' feste 50 %: eine Zahl ohne
     Herleitung, nur ein Begleiter, und zwischen 50 und 55 % kämst du nicht voll heraus. (d) Voll herauskommen, immer
-    (A564 bis A661, meine Ableitung): Du kommst nie schlechter heraus als allein, aber ein Begleiter auf 24 % bleibt
+    (A564): Du kommst nie schlechter heraus als allein, aber ein Begleiter auf 24 % bleibt
     draußen, wo dir 2 % fehlen, die keine Strecke braucht – seine Meldung. (e) Jeder Kampf so schwer wie der schwerste
-    gemessene (die Obergrenze des Ladens vor A661): unterschätzt den Endkampf wie (b). (f) Bis zum Endkampf statt bis zur
+    gemessene: unterschätzt den Endkampf wie (b). (f) Bis zum Endkampf statt bis zur
     nächsten Rast: Die nächste Rast heilt dich allein um 90 %, bis dorthin musst du tragen; der Weg über den Schatz
     zählt den Endkampf ohnehin mit.
-    *Gegenthese 1 (erledigt mit A661):* Bei 54 % und einem Begleiter auf 5 % ruhtest du allein; du gewönnest 45 % für ihn
-    gegen 1 % für dich. Jetzt ruht er mit, sobald die Strecke weniger als 99 % kostet; nur auf einem Brett, dessen
-    Kämpfe RSR noch nicht kennt, bleibt es beim alten Preis (er geht mit 5 % in den nächsten Kampf; K8 und K9 bleiben,
+    *Gegenthese 1:* Bei 54 % und einem Begleiter auf 5 % gewönnest du allein 1 %, er 45 %. Widerlegt (A661): Er ruht
+    mit, sobald die Strecke weniger als 99 % kostet; nur auf einem Brett, dessen Kämpfe RSR noch nicht kennt, ruhst du
+    allein (er geht mit 5 % in den nächsten Kampf; K8 und K9 bleiben,
     und mit einem Klick nimmt er ihn dazu). *Gegenthese A661-1:* Ein Kampf trifft dich schwerer als je zuvor. Dann
     kommst du tiefer an als in jedem früheren Lauf; die Heilgegenstände (K8) bleiben, und RSR merkt sich den neuen
     Höchstwert. Die Strecke zählt jeden Kampf mit seinem schwersten Lauf, zusammen also schwerer als jeder einzelne Lauf.
     *Gegenthese A661-4:* Ein Kampf, in dem du fielst, steht mit dem Schaden bis zu deinem Fall in der Datei, also mit
-    rund einer vollen Leiste; jede Strecke über ihn verlangt danach volle LP wie vor A661. Nicht widerlegt, Preis
+    rund einer vollen Leiste; jede Strecke über ihn verlangt danach volle LP. Nicht widerlegt, Preis
     benannt: Ein Kampf, der dich einmal ganz geleert hat, kann es wieder; die Begleiter ruhen dort seltener mit. Der Reiter
     „Crucible fights" zeigt den Wert; die Datei löschst du von Hand, wenn du anders spielst. *Gegenthese A661-2:* Du nimmst den leichteren Weg. Dann war die Bedingung strenger als nötig; ein Begleiter ruht
     vielleicht nicht mit, wo er dürfte – Preis klein, Richtung sicher. *Gegenthese A661-3:* Die Begleiter heilen dich im
@@ -768,9 +763,9 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
     14.11.2026, je Fenster derselbe Opferring auf Platz 1. Mit jeder Auffrischung eines dieser Fenster gilt seine Liste;
     was RSR aus einem Schatz nimmt, zählt dazu, bis ein Fenster es listet (eine Auffrischung kann noch die Liste von
     vorher zeigen). Jede Änderung geht in die Spur („crucible
-    gear held: …"). *Warum:* Vorher kannte RSR nur, was der letzte Laden zeigte und was es selbst aus Schätzen nahm.
-    Ausrüstung aus der Beute, aus einem von Hand genommenen Schatz oder von Hand gekauft nach dem letzten Lesen fehlte:
-    Am 14.11.2026 um 14:43 (Lauf seiner Meldung „es wurde ein equipment gegenstand vorgeschlagen, der bereits vorhanden
+    gear held: …"). *Warum:* Ohne diese Fenster kennt RSR nur, was der letzte Laden zeigte und was es selbst aus
+    Schätzen nahm; Ausrüstung aus der Beute, aus einem von Hand genommenen Schatz oder von Hand gekauft nach dem letzten
+    Lesen fehlt. Am 14.11.2026 um 14:43 (Lauf seiner Meldung „es wurde ein equipment gegenstand vorgeschlagen, der bereits vorhanden
     war") und um 17:33 empfahl der Schatz den Ring der Heilung, den das Schatzfenster schon als getragen führte, und
     Schatz, Lager, Weg und Gegenstände rechneten ohne Lichtring und Mithril-Sollerets. Das Fenster zur Entscheidung ist
     selbst eines der vier: Laden und Schatz entscheiden mit der Liste, die sie gerade zeigen.
@@ -826,14 +821,14 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
        „anti-paralysis mandatory"); die Blätter geben für jedes Brett mindestens diese.
     5. Heiltränke, der stärkste zuerst, bei Gleichstand der billigere.
     6. Schutzgegenstände: Minderung nach ihrem Anteil, Abwehr physischer, Reflexion magischer Angriffe.
-    *Eine Skala, sobald ein Kampf gemessen ist (A659; TODO aus A656):* Nach 1, 2 und 4 wählt RSR Ausrüstung,
+    *Eine Skala, sobald ein Kampf gemessen ist (A659, A656):* Nach 1, 2 und 4 wählt RSR Ausrüstung,
     Heilgegenstände und Schutzgegenstände zusammen auf der Skala des Schatzes (K13, „Eine Skala für Ausrüstung und
     Gegenstände"): der Anteil deiner LP, den jedes Angebot über die Kämpfe bis zum Endgegner bringt. Gewählt wird Stück
     für Stück das mit dem größten Wert je Marke, neu gerechnet nach jedem Stück (Ausrüstung auf die gewählte, Tränke auf
     die gewählten), über jede Startwahl wie in 3; von allen Auswahlen gilt die mit dem größten Wert, bei Gleichstand die
     billigere. Das Bestien-Ausdauermittel zählt hier mit seinem Heilanteil, weil K8 es unter der Linie nimmt (A973, K8
     Regel 1). Ein Heilgegenstand zählt höchstens, was du noch heilen kannst: die Kämpfe auf dem schwersten Weg bis
-    einschließlich des Endkampfs, jeder mit seiner Last je Kampf (Campsite oben, A661), ein noch ungelernter so schwer wie
+    einschließlich des Endkampfs, jeder mit seiner Last je Kampf (K10, „Campsite", A661), ein noch ungelernter so schwer wie
     dein schwerster gemessener, plus was dir jetzt fehlt, abzüglich der Heilung, die du schon hältst und die die Auswahl
     schon nahm. Grund (Fall A659): Mit jeder Ausrüstung mit messbarem Gewinn vor jedem Trank empfahl RSR im Laden auf
     Zug 8 von Brett 1 (nur noch der Endgegner, 07.11.2026) die Mithril-Rüstung für 858 Marken mit „+4 %"; der
@@ -841,7 +836,7 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
     Gegenteil, zehn Tränke für drei Kämpfe zu 18 %. *Nur was K8 benutzt (A796, seine Vorgabe vom 14.11.2026: „entweder
     sinnvoll nutzen, oder nicht zum kauf vorschlagen"):* Ein Gegenstand zählt höchstens den Teil dieses Bedarfs, den K8
     oder der Weg mit ihm wirklich deckt, und der Laden fragt dafür dieselben Prüfungen, nicht ein Modell von ihnen
-    (Befund der Prüfung, A804). Heil- und Schutzgegenstände: solange K8 sie für einen Bonus zurückhält
+    (A804). Heil- und Schutzgegenstände: solange K8 sie für einen Bonus zurückhält
     (`KeepsNoItemBonus` – ein Gegenstandsbonus steht auf dem Spiel, und der Weg ist ohne sie getragen), nur den Teil, der
     dich unter deine Trankschwelle („Use HP potions below this HP") brächte – über ihr nimmt K8 sie dann nicht. Sonst –
     Bonus verwirkt, Weg nicht getragen oder ungemessen – nimmt K8 Schutz gegen jeden angekündigten Treffer (er zählt voll)
@@ -850,10 +845,10 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
     Rauchbomben setzt der Weg ein, nur wo der Kampfweg unsicher ist – sie zählen den Teil des Netto-Bedarfs des Wegs
     (`CarriesToFinal`, A709), der über deine LP, die gehaltene und schon gewählte Heilung und die Kämpfe hinausgeht, die
     gehaltene Bomben schon ersparen; ist ein Kampf ungemessen, nach dem rohen Bedarf mit der schwersten Last (der Weg
-    setzt einen gewöhnlichen Kampf dann mit dem Mittel an – die Bombe zählt höchstens etwas zu viel; Prüfung A805). *Preis:* Die Rast am Lager und die Wahl des besseren Wegs an einer Gabelung rechnet der
+    setzt einen gewöhnlichen Kampf dann mit dem Mittel an – die Bombe zählt höchstens etwas zu viel; A805). *Preis:* Die Rast am Lager und die Wahl des besseren Wegs an einer Gabelung rechnet der
     Wegtest des Ladens nicht ein (er nimmt den schwersten Weg ohne Rast), der Weg selbst schon – vor einem Lager oder
     einer Gabelung zählt eine Bombe höchstens zu viel. Das gilt unter jedem Ziel des Laufs (A806). Was du über der Schwelle hast, zieht RSR vom Bedarf ab: max(0, Bedarf − (deine LP jetzt − Schwelle) − gehaltene
-    Heilung). Ausrüstung wirkt ohne Zutun und bleibt auf der Skala wie bisher; damit geht bleibende Ausrüstung vor
+    Heilung). Ausrüstung wirkt ohne Zutun und bleibt auf der Skala; damit geht bleibende Ausrüstung vor
     Verbrauchsmitteln, wo der Weg dich nicht unter die Schwelle bringt. *Im Kampf (14.11.2026, Brett 2, erster Laden):*
     Ein Kampf kostete dich 4 %, sieben lagen vor dir; RSR empfahl Bestien-Heiltrank II, Bestien-Pulver II und ein Grimoire,
     am Ende lagen drei Grimoires, zwei Tränke III und ein Trank IV ungenutzt. Mit der Regel empfiehlt der Laden dort nur
@@ -869,10 +864,10 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
     Aktionen, Schaden über Zeit, der dich auch bei vollen LP weiter trifft; die Skala wiegt nur LP. Fall A659: Mit 3
     vor 4 ging eine Rüstung mit wenigen Prozent einem Paralyse-Serum vor, wenn die Marken nicht für beides reichten.
     *Gegenthese (Vorrat für spätere Läden):* Marken, die jetzt in Tränke gehen, fehlen einem besseren Angebot später.
-    Seit A1009 teilweise beantwortet: Der Laden kauft Gegenstände der Skala nur in die Plätze, die der erwartete Zufluss
+    Teilweise beantwortet (A1009): Der Laden kauft Gegenstände der Skala nur in die Plätze, die der erwartete Zufluss
     der Beute frei lässt, und zieht dessen Heilung vom Bedarf ab („Plätze über das Brett“). Die Marken gehen damit öfter
     an den letzten Laden vor dem Endkampf, der den Bestand kennt. Was ein späterer Laden anbietet, steht weiter nirgends.
-    Nie Futter in dieser Liste (die Rast beendet es, Campsite oben); Futter für den Endkampf empfiehlt das Fenster
+    Nie Futter in dieser Liste (die Rast beendet es, K10, „Campsite"); Futter für den Endkampf empfiehlt das Fenster
     getrennt darunter, für die freien Futterplätze der Begleiter des Endkampfplans (K14, A631, A657, sein Vorschlag vom
     06.11.2026); Ausrüstung, die dir selbst einen Zustand zufügt (Thunder Axe:
     Betäubung, Demonic Helm: Verhängnis, Flame Knife: Chains of Condemnation, Wind Mask: Keen Edge, Schaden über Zeit auf
@@ -920,8 +915,8 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
     oder drei Lager (`XBMContentCamp`: 2, 2, 2, 2, 3), die Strecken ähneln sich also; die Ausrüstung hält den ganzen
     Lauf, und für ihn zählt die übliche Strecke, nicht die laufende. Bis zur ersten Messung zählt n = 1 und damit Schutz
     vor Heilung am Kampfende. Es bleibt: Ist die nächste Strecke kürzer als die gemessenen, überschätzt RSR den Ring;
-    Preis: die Minderung im schwersten Kampf dieser Strecke. Den Weg, den du nimmst, kennt RSR nicht; seit A631 kennt es
-    das Brett und den letzten Kampf (K14).
+    Preis: die Minderung im schwersten Kampf dieser Strecke. Den Weg, den du nimmst, kennt RSR nicht; es kennt das Brett
+    und den letzten Kampf (K14, A631).
   - *Weg:* Seine Vorgabe (06.11.2026): „und auf den brettern von crucible generell hinweise, welche wege man nehmen sollte,
     basierend auf gesundheit der begleiter, ausstattung, verbrauchsgegenständen, eigenen heilbedarf", „immer für den
     nächsten schritt", „die empfehlung soll sich am aktuellen stand des fortschritts ausrichten" und „den kann man halt
@@ -937,12 +932,11 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
     Was nicht vorhersehbar ist (Zufallsfelder, Angebote, Beute), geht als schlechtester Ausgang oder gelernter Mittelwert
     ein und wird durch das Ergebnis ersetzt, sobald es da ist. Die beiden Präzisierungen widersprechen sich nicht: „nicht
     am anfang fürs ganze brett voraussehen" schließt einen festen Plan beim Betreten aus, nicht die Rechnung bis zum
-    Endkampf – Schach und Navi rechnen weit voraus und legen nur den nächsten Zug fest. A632 las daraus eine Grenze der
-    Rechentiefe; das war meine Ableitung (C205), und die verworfene Option „mehrere Strecken voraus" stand nur auf
-    gemittelten Lasten, die es seit A661 (je Kampf) und A729 (je Rang) nicht mehr sind. Wo der Lauf seine Mittel über den
+    Endkampf – Schach und Navi rechnen weit voraus und legen nur den nächsten Zug fest. Eine Grenze der Rechentiefe
+    folgt daraus nicht (C205); die Lasten sind je Kampf (A661) und je Rang (A729) gelernt. Wo der Lauf seine Mittel über den
     ganzen Weg einteilt, steht unter K15, „Haushalt bis zum Endkampf". Gebaut wird der Hinweis für die nächste Gabelung, nicht das Laufen: Das Brett wird gelaufen, nicht
-    geklickt (Daedalus läuft es mit vnavmesh ab), und danach hat er nicht gefragt. Die Felder und Wege liest RSR seit A631
-    aus den Blättern (K14, „Der Weg aus den Blättern").
+    geklickt (Daedalus läuft es mit vnavmesh ab), und danach hat er nicht gefragt. Die Felder und Wege liest RSR
+    aus den Blättern (A631; K14, „Der Weg aus den Blättern").
     *Wo du stehst (A632, A715):* Am Hornfenster das Feld des Kampfs (K14) – ein Feld mit diesem Kampf oder ein
     Zufallsfeld, das er werden kann: Die Kämpfe der Zufallsfelder stehen in den Blättern nur als deren Möglichkeit
     (Bretter 2 bis 5, neun Felder; ffxiv-datamining 52a72b3). Öffnet danach das Fenster einer Campsite, eines Ladens
@@ -974,9 +968,9 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
       keine Bedingung des Spiels, die ihn festhält – Ereignis, Zwischensequenz, Gebietswechsel (ECommons
       `GenericHelpers.IsOccupied`).
     - *Warum:* Kauf, Schatz, Beute und Rast ändern, womit der Weg rechnet: LP, Heilgegenstände, Rauchbomben,
-      Ausrüstung mit Wirkung auf dem Weg. Vorher zeigte das Fenster schon die Rechnung mit dem Stand davor.
+      Ausrüstung mit Wirkung auf dem Weg. Ginge das Fenster vorher auf, zeigte es die Rechnung mit dem Stand davor.
     - *Was bleibt:* Der Lauf folgt den Feldern weiter in jedem Frame (das Fenster, das aufgeht, setzt ihn); nur die
-      Anzeige wartet. Der Laden und der Schatz rechnen wie bisher mit dem Weg voraus.
+      Anzeige wartet. Der Laden und der Schatz rechnen unabhängig davon mit dem Weg voraus.
     - *Wirkung:* Er sieht den Weg einmal, mit dem Stand, mit dem er losgeht, und nicht vorher eine Empfehlung, die der
       Kauf wieder umwirft.
     - *Falsifikation:* (1) *Kein Defekt:* Die Anzeige zeigte während Laden und Beute den Stand vor dem Kauf (Code: die
@@ -1003,9 +997,9 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
       Screenshot vom 07.11.2026: Brett 1, nach Zug 1 links Gegner und Campsite, rechts Gegner und Schatz; nach dem
       Elitegegner links Schatz, rechts Campsite – so steht es im Plan. Auf allen fünf Brettern liegen die Abzweige
       jeder Gabelung in verschiedenen Spalten (Daedalus' Brettdaten aus dem Client, 31.10.2026; Werkzeugquelle). Die
-      „vertauschten Seiten", deretwegen A632 nur das Feld nannte, betrafen die Reihenfolge der Zeilen in
+      „vertauschten Seiten" (A632) betreffen die Reihenfolge der Zeilen in
       `XBMContentStageEvent` und die Weltkoordinaten von Daedalus' Laufweg (`KnownFlippedForks`, 27.10.2026), nicht den
-      gezeichneten Plan. Das Feld steht weiter dabei, falls die Kamera anders blickt.
+      gezeichneten Plan. Das Feld steht dabei, falls die Kamera anders blickt.
     - *Vorausrechnung (seine Präzisierung: wie beim Schach; seine Vorgabe vom 07.11.2026: „sich immer auf die summe
       der anstehenden kämpfe ausrichten"; A663):* je Abzweig alle Felder bis einschließlich des Endkampfs. An einer
       Gabelung dazwischen die bessere Fortsetzung (die wählst du dann selbst), an einem Zufallsfeld die schlechtere
@@ -1048,14 +1042,13 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
       Beute. *Gegenthese A671-2 (Flucht nicht genommen):* Fliehst du nicht, stimmt die Rechnung nicht mehr. Widerlegt: Nach
       dem Feld rechnet RSR mit deinen LP neu (Vorausrechnung).
     - *Sicher* ist ein Abzweig, wenn du in jedem Kampf bis einschließlich des Endkampfs mit Vorrat lebst – dein
-      tiefster Stand auf dem Weg, jeder Kampf mit seiner Senke auf dem Stand davor, die Rasten dazwischen (A721; bis
-      dahin zählte nur der Stand nach dem Endkampf, und eine Rast spät am Weg glich einen Stand unter null davor
-      rechnerisch aus) –, und wenn der schwächste Endkampf-Heiler vor dem Endkampf einen Einsatz
+      tiefster Stand auf dem Weg, jeder Kampf mit seiner Senke auf dem Stand davor, die Rasten dazwischen (A721: Zählte
+      nur der Stand nach dem Endkampf, glich eine Rast spät am Weg einen Stand unter null davor rechnerisch aus) –, und wenn der schwächste Endkampf-Heiler vor dem Endkampf einen Einsatz
       übersteht (seine LP über seinem größten Verlust je Einsatz, wie „übersteht den Einsatz" am Hornfenster, K6) oder
       voll ist: Mehr als volle LP bringt ihm kein Weg, an ihm liegt es dann nicht (A716). Kostet ein Einsatz mehr, als
       der kleinste Heiler LP hat, war sonst jeder Weg unsicher – am 11.11.2026 in Lauf 3: ein Einsatz bis 522 LP, Puk hat
       521, „no way is safe" bei 26 % eigenen LP nach dem Endkampf, empfohlen die Rast statt des Schatzes; derselbe
-      Ausfall wie vor A663 mit zwei Verlusten.
+      Ausfall wie im Fall A663, dort mit zwei Verlusten.
       Empfohlen wird unter den sicheren der mit den meisten Feldern, die Gegenstände bringen (Schatz, Laden; ein
       Zufallsfeld nur, wenn schon seine schlechteste Möglichkeit einer ist), sonst der mit den meisten LP danach; ist
       keiner sicher, der, nach dem du mit Vorrat am höchsten stehst, bei Gleichstand der mit den gesünderen
@@ -1069,7 +1062,7 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
     - *Seine Frage (07.11.2026):* „es wird immer nur camp vorgeschlagen. ist die auswahl so korrekt?" Nein (A663), aus
       drei Gründen, je an ihrer Stelle: zwei Verluste je Einsatz für den Heiler (*Warum nicht zwei Verluste*), ein
       Laden auf jedem Weg (*Gegenstände je Feld*, unten) und die Rechnung, die vor der nächsten Rast endete
-      (*Vorausrechnung*). Sein Log prüft das nach (Skill „upload-auswertung").
+      (*Vorausrechnung*).
     - *Vor der ersten Last:* Kennt RSR einen Kampf auf einem Weg weder aus der Last je Kampf noch aus einem gemessenen
       Kampf dieser Sitzung, keine Rechnung: die Campsite, solange du oder ein Endkampf-Heiler nicht voll steht, sonst der
       Abzweig mit Gegenständen. Das Fenster sagt es.
@@ -1093,8 +1086,8 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
       nannte Gesundheit, Ausrüstung, Vorrat und Heilbedarf; (c) die Rechnung bis zum ersten Kampf des Abzweigs (A632) –
       sie sah nicht, was die Abzweige unterscheidet: Auf Brett 1 liegen Campsite und Schatz hinter je einem Gegner, das
       Fenster verglich zwei gleiche Gegner und nannte die Seite nicht.
-    - *Gegenthese 1:* Die mittlere Last stammt aus anderen Kämpfen; der nächste ist schwerer. Seit A661 trägt jeder Kampf,
-      den RSR einmal sah, seine eigene schwerste Last; die Mittelung bleibt nur für Kämpfe, die es auf keinem Lauf sah,
+    - *Gegenthese 1:* Die mittlere Last stammt aus anderen Kämpfen; der nächste ist schwerer. Jeder Kampf,
+      den RSR einmal sah, trägt seine eigene schwerste Last (A661); die Mittelung bleibt nur für Kämpfe, die es auf keinem Lauf sah,
       und Elite und Endgegner rechnen dann mit der schwersten. *Gegenthese A663-1 (Heiler im Kampf):* Verlangt eine
       Gefahr im Gebiet einen Heiler mehr (B5), kommt ein knapper Endkampf-Heiler doch auf ein Horn und verliert mehr, als
       die Rechnung annimmt. Preis benannt: selten, und das Hornfenster zeigt es. *Gegenthese A663-2 (Summe statt
@@ -1118,13 +1111,13 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
   (`Option`) ist eine Schätzung aus Blättern – Potenz, Reichweite, Schwäche, Natur des Horns (das Entfesseln zählt nur
   auf einem Horn mit „Tempered") –; ob sie den Kampf trifft, misst RSR an keinem Ausgang, und gleiche Werte entscheidet
   der Zufall der Reihenfolge.
-  - *Messen (A711; die Fassung aus A692 ist widerrufen, C185):* Je Kampf (Zeile von `XBMBattleDetail`) und Begleiter der
+  - *Messen (A711, C185):* Je Kampf (Zeile von `XBMBattleDetail`) und Begleiter der
     Schaden je Potenz seiner Treffer mit Dressur und Entfesseln: Summe des Schadens über Summe der Potenzen der Blätter,
     über alle Sitzungen aufaddiert (`CrucibleFamiliarHits.json`). Je Treffer gemessen, hängt der Wert nicht daran, wie
-    lange der Begleiter draußen war und welche Rolle er im Kampf hatte. A692 teilte den Schaden durch die Zeit zwischen
-    erstem und letztem Treffer und hielt den besten Wert: Ein Begleiter, der nur für Entfesseln und Scheidenden Schlag
-    kam, lag weit über dem, der blieb, und zwei Treffer kurz nacheinander ergaben beliebig hohe Werte – das Maß
-    belohnte die Rolle, die B3 dem Begleiter mit der schwächeren Dressur gibt.
+    lange der Begleiter draußen war und welche Rolle er im Kampf hatte. *Ausgeschlossen (A692, C185):* den Schaden durch
+    die Zeit zwischen erstem und letztem Treffer teilen und den besten Wert halten. Ein Begleiter, der nur für Entfesseln
+    und Scheidenden Schlag kommt, läge weit über dem, der bleibt, und zwei Treffer kurz nacheinander ergäben beliebig
+    hohe Werte – das Maß belohnte die Rolle, die B3 dem Begleiter mit der schwächeren Dressur gibt.
   - *Nachsteuern:* Die Schätzung rechnet je Begleiter Potenz mal einem Zuschlag für die Schwäche. Für jeden im Kampf
     gemessenen Begleiter bildet RSR das Verhältnis gemessen zu geschätzt (Schaden je Potenz über dem Zuschlag der
     Schätzung) und multipliziert die Schadenswertung eines Begleiters mit seinem Verhältnis über dem Mittel der
@@ -1139,12 +1132,12 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
   - *Gegenthese 2 – Der Auto-Angriff fehlt:* Er hat keine Potenz im Blatt und zählt in der Schätzung der Hornwahl nicht;
     gemessen und geschätzt decken dieselben Quellen.
   - *Gegenthese 3 (ausgeliefert, und nichts ändert sich):* Ein Begleiter, den RSR nie setzt, wird nie gemessen. Er
-    behält die Schätzung, und wo sie gleichauf liegt, entscheidet die Reihenfolge wie bisher.
+    behält die Schätzung, und wo sie gleichauf liegt, entscheidet die Reihenfolge.
   - *Anzeige und Spur:* Reiter „Crucible familiars" unter den gelernten Werten (Kampf, Begleiter, Schaden je Potenz,
     gemessene Potenz); je Kampfende eine Zeile „crucible fight …: familiar damage per potency".
   - *Teamgröße und Gattung:* im Kader (K7, „Teamgröße nach Punkten" A698, „Team aus einer Gattung" A699); die Größe
     misst den Verlust der Begleiter je Brett.
-- *Gelernte Werte und der Rang der Begleiter* (A729; Befund der Quellcode-Prüfung, A728). *Was gilt:* Jeder im Crucible
+- *Gelernte Werte und der Rang der Begleiter* (A729, A728). *Was gilt:* Jeder im Crucible
   gelernte Wert – deine rohe Last je Kampf (`CrucibleFightLoads`), Nettoverlust und Senke (`CrucibleFightNet`), der
   Verlust der Begleiter je Lauf, je Einsatz und je Kampf (`CrucibleFamiliarLoss`), der Schaden je Potenz der Begleiter
   (`CrucibleFamiliarHits`) – wird zusätzlich je **Rangstufe** gelernt (Dateien `…ByRank.json`) und aus der Stufe
@@ -1152,7 +1145,7 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
   - *Rangstufe des Laufs:* das abgerundete Mittel der Kampfränge der Begleiter, die die Hornwahl einsetzt – über dem
     Synchronrang oder ab dem empfohlenen Rang (K6); ohne solche aller. Je Begleiter der echte Rang (`GetSyncedRank`,
     A803), höchstens der Synchronrang des Bretts (`XBMContent.SyncRank`) und genau dieser, wenn der Begleiter über ihm
-    steht (`IsPetOverSyncedRank`). Lernen und Lesen zählen dieselben (A807, unabhängige Prüfung, mittel): Zählte das
+    steht (`IsPetOverSyncedRank`). Lernen und Lesen zählen dieselben (A807): Zählte das
     Lernen alle, lernte ein Lauf mit zwei Kämpfern auf Rang 15 und fünf Nachzüglern auf Rang 3 die Stufe 6, und ein Kader
     mit Kämpfern auf Rang 7 las die Verluste, die Rang-15-Begleiter getragen hatten. Gelesen, wenn das Teamfenster das Brett zeigt (`AgentXBMPetParty.ContentId`):
     beim Betreten und mit jedem Hornfenster vor einem Kampf; die Spur nennt sie („crucible team rank …"). Vor dem Brett
@@ -1180,7 +1173,7 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
     Treffern von früher.
   - *Gegenthese 1 – Kein Defekt, der Rang ändert die Last kaum:* widerlegt durch das Blatt. Die Werte steigen je Rang
     deutlich (oben). Ob ein Lauf leichter war, entscheidet ohnehin die Messung: Ist die stärkere Stufe nicht leichter,
-    liest RSR dieselben Werte wie vorher.
+    liest RSR dieselben Werte wie ohne Rangstufe.
   - *Gegenthese 2 – Option falsch, das Mittel des Kaders misst nicht, wer kämpft:* Auf die Hörner kommen drei aus dem
     Kader, und K6 wählt sie je Kampf. Zwei Kader mit gleichem Mittel können verschieden kämpfen, etwa einer mit zwei
     schwachen Begleitern zum Leveln (A579). Teilweise widerlegt: Gelernt und gelesen wird mit demselben Maß, und jede
@@ -1191,15 +1184,15 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
     Trankschwelle lesen keinen dieser Werte und bleiben unberührt. Was ein Kampf über seinen Wert hinaus kostet, zeigt
     `LoadLeft` als unbekannt, und RSR rechnet für den Rest auf der sicheren Seite.
   - *Gegenthese 3 – Ausgeliefert, und nichts ändert sich:* (a) Ist der Rang im Teamfenster nicht lesbar, ist die Stufe
-    unbekannt, und es gilt der Höchstwert über alle Läufe wie bisher. Die Spur zeigt das an der Zeile „crucible team rank".
+    unbekannt, und es gilt der Höchstwert über alle Läufe. Die Spur zeigt das an der Zeile „crucible team rank".
     (b) Stehen alle Begleiter schon über dem Synchronrang, lernen die neuen Läufe auf der obersten Stufe. Die alten Läufe
     mit schwächeren Begleitern stehen nur im Höchstwert über alle Läufe, und nach zwei neuen Läufen gilt die oberste
     Stufe. (c) Ein Kader, der schwächer ist als jeder gemessene, findet keine Stufe unter sich. Dann gilt der Höchstwert
-    über alle Läufe, also dasselbe wie bisher.
+    über alle Läufe, also dasselbe wie ohne Rangstufe.
   - *Ausgeschlossen:* (1) Den Höchstwert verfallen lassen oder nach jedem Rangaufstieg löschen. Das verwirft auch die
     schweren Läufe, die noch gelten, und jeder Aufstieg begänne mit einem Brett ohne Messung. (2) Die Last nach dem
     Verhältnis der Werte im Blatt umrechnen. Das braucht eine Schadensformel der Begleiter, und die nennt keine Quelle.
-- *K15 – Punkte der Bewertung* (seine Hinweise vom 11.11.2026, Grundlagen oben; A689). *Im Kampf und auf dem Weg:* Jeder
+- *K15 – Punkte der Bewertung* (seine Hinweise vom 11.11.2026, Grundlagen unter „Leitfrage"; A689). *Im Kampf und auf dem Weg:* Jeder
   Lauf vom 11.11.2026 verschenkte „kein Gegenstand" (750) schon vor dem ersten Kampf mit Sand der Zeit als Versicherung,
   „keine Marken ausgegeben" (500) mit dem ersten Kauf und „keine Ausrüstung" (750) mit einem Schatz; Lauf 3 rastete
   (1.000). Gestorben ist er dabei nie; die schwerste Last war der Endkampf mit 60 % seiner LP ohne Ausrüstung.
@@ -1246,10 +1239,10 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
       die schwersten der verbleibenden. Ein Kampf ist geplant, wenn auf dem Weg voraus mit den meisten schwereren Kämpfen
       (gelernte tiefste Senke, A709; ungemessen gilt schwerer; ein Zufallsfeld zählt einmal, wenn einer seiner Kämpfe
       schwerer ist) weniger solche Kämpfe liegen, als Schutzgegenstände gehalten werden – gezählt je Weg, nicht über alle
-      Abzweige zusammen (Befund 4 der Prüfung, A830). In einem geplanten Kampf geht der Schutz wie im Endkampf: gegen
+      Abzweige zusammen (A830). In einem geplanten Kampf geht der Schutz wie im Endkampf: gegen
       einen angekündigten Treffer auf dich und sobald ein Gegner dich angreift. Ein ungemessener laufender Kampf ist nicht
       geplant. Neu gerechnet wird mit jedem Kampf; sind
-      die Wege noch nicht gelesen, höchstens einmal je GCD (Code-Review A832: sonst legte jeder Bild im Kampf eine Suche an).
+      die Wege noch nicht gelesen, höchstens einmal je GCD (A832: sonst legte jedes Bild im Kampf eine Suche an).
     - *Regel 2 – Talerregen im Laden:* Vergibt das Brett Talerregen, hält der Laden so viele Marken, dass du ohne weiteren
       Kauf mit 2.000 endest – deine Marken jetzt plus, was die Kämpfe bis zum Endkampf auf dem kürzesten Weg bringen (je
       Kampf der kleinste Ertrag, der zwischen zwei Läden desselben Laufs gemessen wurde – Schatz und Zufallsfelder machen
@@ -1257,12 +1250,12 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
       gehaltener Heilung trägst wie bei Geizhals. Kauft der Laden, dann nur aus dem Überschuss darüber; der Schutz gegen einen
       Zustand, der unabhängig von den LP tötet, geht wie bei Geizhals aus allen Marken. Ein zweites Leben (Lebensring,
       Wiederaufstehen) kauft er unter dem Rest nur aus dem Überschuss: Es ist eine Versicherung ohne Gefahr, solange du den
-      Weg trägst – der Grundsatz oben, wie bei Geizhals (Code-Review A832: „ein zweites Leben fehlt"; geprüft und so
-      gewollt, denn der Rest gilt nur, wenn der Weg nach den gemessenen Lasten getragen ist). Reichen die Marken mit dem Ertrag
+      Weg trägst – der Grundsatz oben, wie bei Geizhals (A832: Der Rest gilt
+      nur, wenn der Weg nach den gemessenen Lasten getragen ist). Reichen die Marken mit dem Ertrag
       nicht bis 2.000 oder ist der Ertrag ungemessen und die Marken jetzt unter 2.000, steht der Bonus nicht auf dem Spiel,
-      und der Laden kauft wie bisher. Gemessen wird in jeder Sitzung neu.
+      und der Laden kauft ohne diesen Vorbehalt. Gemessen wird in jeder Sitzung neu.
       *Spur (A1031):* Die Zeile „crucible score: …Talerregen…“ steht im ersten Laden jedes Laufs und danach bei jeder Änderung;
-      bei ungetragenem Weg und auf einem Brett ohne den Bonus nennt sie den Grund. Grund (Befund A1030): Schrieb sie nur bei
+      bei ungetragenem Weg und auf einem Brett ohne den Bonus nennt sie den Grund. Grund (Fall A1030): Schrieb sie nur bei
       geändertem Wert über alle Läufe hinweg und bei ungetragenem Weg gar nicht, stand am 07.12.2026 an keinem Laden
       eine, und ob die Regel lief, war nicht prüfbar.
     - *Optionen:* (0) Nullvariante: nichts ändern – Grimoires bleiben liegen, Talerregen fällt bei jedem Kauf. (1) Laden kauft
@@ -1281,25 +1274,22 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
     - *Falsifikation:* (1) *Kein Defekt:* widerlegt – drei Läufe mit ungenutztem Grimoire, Talerregen nur ohne Kauf.
       (2) *Option falsch – ein Grimoire gehört an den Begleiter:* Schritt 7 schützt ihn gegen angekündigte Treffer, wenn er
       fiele; die Regel ändert dort nichts. (3) *Ausgeliefert, und nichts ändert sich:* Greift dich in keinem Kampf ein
-      Gegner an und ist kein Treffer auf dich angekündigt, bleibt das Grimoire liegen wie bisher; dann bewertet der Laden
-      es weiter für das Fenster des schwersten Kampfs (Preis: Marken, jetzt gegen Talerregen gewogen). Nach dem nächsten
+      Gegner an und ist kein Treffer auf dich angekündigt, bleibt das Grimoire liegen; dann bewertet der Laden
+      es weiter für das Fenster des schwersten Kampfs (Preis: Marken, gegen Talerregen gewogen). Nach dem nächsten
       Upload zeigt die Spur „crucible item: … planned fight", ob ein Schutz in einem geplanten Kampf ging, und „crucible
       score: shop keeps … for Talerregen", ob der Laden Marken hielt.
   - *Woran ein leichtes Brett feststeht (A705, A706, A709; sein Auftrag vom 11.11.2026: „sobald feststeht, dass das
     aktuelle brett einfach zu lösen ist, können weniger begleiter mitgenommen werden, kann auf essen verzichtet werden,
     kann auf campen verzichtet werden"):* An dem, was er auf dem Weg wirklich verliert, Kampf für Kampf, ohne die Mittel,
     um die es geht.
-    - *Sachstand vor A706:* Der Test des Wegs summierte je Kampf den rohen Schaden am Spieler (`LearnLoad`). Die Heilung
-      eines Begleiters fehlte darin. Gelernt waren am 11.11.2026 für Brett 1 7, 22, 22, 21 und 60 % seiner LP ohne
-      Ausrüstung, zusammen 132 %, für Brett 2 zusammen 151 % (`CrucibleFightLoads.json` aus seinem Upload): Am Anfang
-      eines Bretts trug er den Weg nach dieser Rechnung nie.
     - *Was gemessen wird:* je Kampf zwei Größen, als Anteil seiner LP ohne Ausrüstung, je die größte über alle Läufe:
       der *Nettoverlust* (LP zu Beginn weniger LP am Ende) und die *tiefste Senke* (LP zu Beginn weniger die niedrigsten LP
       im Kampf) – beide **ohne seine eigene Heilung** (Gegenstände, eigene Aktionen), mit der Heilung der Begleiter.
       Die eigene Heilung zieht RSR in dem Augenblick ab, in dem seine LP um sie steigen, längstens einen GCD nach
       ihrer Meldung (A720): Was bis dahin nicht als Anstieg ankam – ein Treffer im selben Augenblick nahm es –, verfällt,
       statt später die Heilung eines Begleiters als eigene abzuziehen und den Kampf schwerer zu schreiben, als er war.
-      A706 zog sie nicht ab: Es maß, was mit den Gegenständen übrig blieb, und sparte dann genau diese Gegenstände ein.
+      Ohne den Abzug mäße RSR, was mit den Gegenständen übrig blieb, und sparte dann genau diese Gegenstände ein (Fall
+      A706).
     - *Der Test:* Der Weg verlangt so viele LP, dass er in jedem Kampf über der Trankschwelle bleibt („Use HP potions
       below this HP") – unter ihr ginge ohnehin ein Heilgegenstand, und Sparsamkeit wäre verloren. Der Bedarf eines Wegs
       ist, von hinten gerechnet: die Senke des Kampfs, oder sein Nettoverlust plus der Bedarf des Wegs danach, je nachdem
@@ -1307,10 +1297,14 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
       wenn seine LP (mit gehaltener Heilung, wo die Regel sie zählt) über Bedarf plus Trankschwelle liegen. Ein Kampf
       ohne Messung macht den Test unbekannt (sichere Seite). `CarriesToFinal` rechnet so; Sparsamkeit,
       Sammelleidenschaft, Geizhals, Mit leeren Händen, Schlaflose Nächte und Heilfasten lesen es. Die Teamgröße liest
-      die Einsätze der Begleiter (K7). Die Wegempfehlung rechnet seit A721 mit denselben beiden Größen (K10, „Weg",
+      die Einsätze der Begleiter (K7). Die Wegempfehlung rechnet mit denselben beiden Größen (A721; K10, „Weg",
       Felder). Die rohe Last (A661) bleibt für die Rast nach K10, den Laden und die Heilung, die kein Kampf mehr
       braucht, wo sie Mittel dosiert: Sie rechnet ohne die Heilung der Begleiter und hält deshalb eher zu viel Heilung
       vor als zu wenig – der Preis sind Marken und ungenutzte Heilgegenstände am Ende, nicht LP.
+    - *Ausgeschlossen – die rohe Last als Test (A706):* Sie summiert je Kampf den rohen Schaden am Spieler (`LearnLoad`);
+      die Heilung eines Begleiters fehlt darin. Gelernt waren am 11.11.2026 für Brett 1 7, 22, 22, 21 und 60 % seiner LP
+      ohne Ausrüstung, zusammen 132 %, für Brett 2 zusammen 151 % (`CrucibleFightLoads.json` aus seinem Upload): Am
+      Anfang eines Bretts trüge er den Weg nach dieser Rechnung nie.
     - *Modell an seinen fünf Läufen vom 11.11.2026* (ACT, gerechnet wie der Code misst: die eigene Heilung abgezogen,
       sobald die LP um sie steigen; Anteile der LP mit der Ausrüstung des jeweiligen Laufs; Nettoverlust/Senke, je der
       größte über die Läufe): Brett 1 – Kampf 1 7/7, Kampf 3 23/23, Kampf 4 4/4, Kampf 5 23/23, Endkampf 12/12 %. Bedarf
@@ -1320,14 +1314,14 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
       11/11, 8/8, Endkampf 48/48 %: ab Brettbeginn 109 %, vor dem Endkampf 48 + 40 = 88 %; er stand dort in beiden
       Läufen bei 96 % und trug ihn. Zieht das Modell die eigene Heilung schon mit ihrer Meldung ab, bevor die LP
       steigen, rechnet es die Senken der Kämpfe mit Heiltrank zu tief (Fall A709: Kampf 5 43, Endkampf Brett 1 36,
-      Kampf 10 33, Endkampf Brett 2 76 %); der Code misst seit A709 beim Anstieg (C186).
+      Kampf 10 33, Endkampf Brett 2 76 %); der Code misst beim Anstieg (A709, C186).
       *Ergebnis:* Leicht ist ein Brett nicht als Ganzes, sondern ab der Stelle, von der an der Rest leicht ist; RSR
       stellt das an jeder Entscheidung neu fest. Mit stärkeren Begleitern sinken die Verluste, und die gelernten Werte
       folgen ihnen je Rangstufe („Gelernte Werte und der Rang der Begleiter", A729).
-    - *Gegenthesen:* (1) *Kein Defekt:* widerlegt – A706 lernte für den Endkampf von Brett 1 einen Nettoverlust von 0 %,
+    - *Gegenthesen:* (1) *Kein Defekt:* widerlegt – im Fall A706 lernte RSR für den Endkampf von Brett 1 einen Nettoverlust von 0 %,
       weil ein Bestien-Heiltrank 505 LP heilte. (2) *Option falsch – ohne die Gegenstände wären auch die Begleiter anders
       eingesetzt worden:* Der Test misst, was mit dem Kader und der Hornwahl des gemessenen Laufs geschah; hält die
-      Vorhersage nicht, greift die Heilung unter der Trankschwelle wie bisher, und der Kampf lernt seinen höheren Wert.
+      Vorhersage nicht, greift die Heilung unter der Trankschwelle, und der Kampf lernt seinen höheren Wert.
       Preis: ein Bonus, der in diesem Lauf verloren geht. (3) *Ausgeliefert, und nichts ändert sich:* Bei seinen Werten
       trägt er beide Bretter erst vor dem Endkampf – dort entfallen Rast, Futter und Käufe; mehr ändert sich, sobald
       seine Begleiter den Rang des Bretts erreichen.
@@ -1351,13 +1345,13 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
     des Gifts trägt das Gegenmittel gegen Gift, nicht der Schutz. *Gegenthese 2 – Die gemessene Größe unterschätzt:* Die
     Tabelle hält je Treffer den größten gemessenen Anteil; ein größerer bringt ihn unter die Trankschwelle, dort greift
     die Heilung, und die Tabelle lernt den größeren Anteil. *Preis:* einmal Heilung unter der Schwelle statt Schutz davor. *Gegenthese 3 (ausgeliefert, und nichts ändert sich):* Die Größe ist auf einem Brett nie
-    gemessen – dann geht der Schutz wie bisher, und die Tabelle lernt aus dem Treffer. Die Versicherungen ohne Gefahr – Sand der Zeit, Wiederaufstehen, Auto-Trank gegen
+    gemessen – dann geht der Schutz ohne diese Prüfung, und die Tabelle lernt aus dem Treffer. Die Versicherungen ohne Gefahr – Sand der Zeit, Wiederaufstehen, Auto-Trank gegen
     einen Endgegner – gehen bei erhaltenem Bonus nur, wenn der Spieler die schwerste Last
     bis einschließlich Endkampf nicht mit seinen LP trägt (`CrucibleRoute.WorstAhead` ohne Lager, mit der getragenen
     Ausrüstung) oder der Endkampf auf diesem Brett nie gemessen wurde (sichere Seite: er ist schwerer als die übrigen,
     A661). Ein anderer Kampf, der nie gemessen wurde, zählt so schwer wie der schwerste gemessene des Bretts – wie im
     Laden (K13). *Im Kampf (14.11.2026, Brett 2):* Vor Kampf 8 nahm RSR den Sand der Zeit („a fight on the way to the final
-    fight was never measured"), bei 4 % Last je Kampf; das kostete Sparsamkeit (750). Die Spur nennt jetzt den Kampf,
+    fight was never measured"), bei 4 % Last je Kampf; das kostete Sparsamkeit (750). Die Spur nennt den Kampf,
     der ungemessen ist. *Schaden, TP und Stärkung aus Gegenständen*
     gehen bei erhaltenem Bonus nur, wenn belegt ist, dass er den Weg nicht trägt – eine unbekannte Last gibt sie nicht frei
     (A796): Sie schützen nicht, und die unmittelbare Gefahr deckt die Heilung unter der Trankschwelle. *Im Kampf
@@ -1372,7 +1366,7 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
       LP-Rechnung. Kein zweites Leben, keine Ausrüstung, keine Heilung. Gekauft gilt, sobald der Laden eine Zeile als
       gekauft zeigt, von RSR oder von Hand.
     - *Schatz:* Solange in diesem Lauf keine Ausrüstung erworben ist und der Spieler den Weg trägt, empfiehlt der Schatz
-      das beste Angebot ohne Ausrüstung, wenn es eines gibt; sonst wie bisher.
+      das beste Angebot ohne Ausrüstung, wenn es eines gibt; sonst wählt er wie ohne den Bonus.
     - *Im Kampf:* Auf Brett 1 verliert er so weder 500 noch 750 für Käufe, die die gelernten Lasten nicht verlangen;
       auf Brett 2 kauft er weiter den Schutz gegen Verhängnis, wenn der Laden ihn führt.
     - *Gegenthese:* Ein zweites Leben schützt gegen alles. Teilweise widerlegt: Der Lasttest deckt die Kämpfe, die
@@ -1396,7 +1390,7 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
       Verluste", 1.000). Teilweise widerlegt: Fällt einer, verliert der Lauf diesen Bonus, nicht den Sieg; Preis
       benannt. Ein gefallener Begleiter kommt mit dem Horn der Rückkehr zurück.
   - *Weg (gebaut A689):* Unter sicheren Wegen der mit mehr Punkten – Gegnerfeld 250, Elitefeld 800 –, dann der, der bei erhaltenem
-    Bonus ohne Gegenstände sicher ist, dann wie bisher mehr Felder mit Gegenständen, mehr LP – unter jedem Ziel (A806).
+    Bonus ohne Gegenstände sicher ist, dann mehr Felder mit Gegenständen, mehr LP – unter jedem Ziel (A806).
     Ein Lager auf dem Weg
     kostet nur, wenn gerastet wird.
   - *Woher RSR weiß, was erhalten ist:* je Lauf (`CrucibleBoard.Run`) aus dem, was es sieht – Gegenstände im
@@ -1408,8 +1402,8 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
     Werte geprüft an ffxiv-datamining 52a72b3 vom 10.11.2026). RSR liest sie für das laufende Brett, das `XBMContent` über
     die ContentFinderCondition nennt (1088 bis 1092; A695), im Kaderfenster für das Brett des Agenten (`ContentId`). Das
     Gebietsblatt nennt für die Bretter keine ContentFinderCondition (Gebiete 1339 bis 1343: 0); es gilt die, die das
-    Gebiet nennt (Konzept 03, „Inhalt eines Gebiets", A807). Bis dahin las RSR auf dem Brett kein Brett: jeder Bonus 0,
-    kein Teamrang, kein Verlust je Brett. Die Punkte je Feld (250, 800) führt kein Blatt; sie stehen
+    Gebiet nennt (Konzept 03, „Inhalt eines Gebiets", A807). Ohne sie läse RSR auf dem Brett kein Brett: jeder Bonus 0,
+    kein Teamrang, kein Verlust je Brett (Fall A807). Die Punkte je Feld (250, 800) führt kein Blatt; sie stehen
     fest im Code, mit Quelle (A689). Spur: „crucible score: …", wenn die Gegenstände für den Bonus liegen bleiben oder
     wieder gehen und wenn der Bonus fällt.
   - *Sammelleidenschaft (1.000, außer Brett 1; `XBMScoreBonus` 16; gebaut A695):* Zehn Gegenstände am Ende – alle zehn
@@ -1425,7 +1419,7 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
       (`PackTimeToKill` höchstens `DefaultGCDTotal`), nimmt die übrige Heilung den kleinsten Gegenstand, der den Spieler
       auf 100 % bringt; Überheilung kostet dort nichts mehr. Steht noch ein Gegenstandsbonus auf dem Spiel, geht in
       diesem letzten GCD gar keine übrige Heilung mehr, auch wenn der Weg vorher als nicht getragen galt (A712): Der
-      Kampf endet, und der Bonus wiegt mehr als die 250. Vorher wie bisher der größte ohne Überheilung: Die LP am
+      Kampf endet, und der Bonus wiegt mehr als die 250. Vor diesem letzten GCD der größte ohne Überheilung: Die LP am
       Ende sind Anfangs-LP plus jede Heilung minus jeder Schaden, solange nichts überheilt – wann ein Gegenstand geht,
       ändert sie nicht, nur der letzte entscheidet über die 100 %.
     - *Vorlauf des Auffüllens (A908, seine Läufe vom 18.11.2026):* Drei Läufe auf Brett 1 endeten ohne „Unversehrter
@@ -1436,7 +1430,7 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
       Darum beginnt das Auffüllen so viele GCDs vor dem Ende, wie Heilgegenstände da sind, plus einen für das Eintreffen
       (`FinalFightEndsWithin`): mit einem Gegenstand zwei GCDs, mit drei vier. Steht ein Gegenstandsbonus, gilt weiter: nichts im
       letzten GCD (A712). *Gegenthese:* Ein Treffer nach dem frühen Auffüllen senkt die LP wieder. Dann füllt der nächste
-      Gegenstand auf; ist keiner mehr da, fehlen die 250 wie vorher, die LP-Punkte bleiben höher. *Vorhersage:* nach seinem
+      Gegenstand auf; ist keiner mehr da, fehlen die 250 wie ohne Vorlauf, die LP-Punkte bleiben höher. *Vorhersage:* nach seinem
       nächsten Lauf mit übrigem Heilgegenstand und ohne Bonus „Unversehrter Bändiger" in der Abrechnung.
       *Vorrang des Begleiters im Vorlauf (A910):* Der Vorlauf beginnt vor dem Fenster von „Unversehrte Bestien" (unten,
       ein GCD). Solange der Begleiter im Feld lebt, alle übrigen bei voller LP stehen und dessen Bonus die
@@ -1499,8 +1493,8 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
   - *Nicht hier:* Teamgröße und Gattung (bis 4.250 und 750) gehören zum Kader (K7, „Teamgröße nach Punkten", „Team aus
     einer Gattung").
   - *Gegenthese 1 – Die schwerste gelernte Last unterschätzt den nächsten Lauf:* Ein Kampf kann schwerer werden als je
-    gesehen (anderer Begleiter, Pech bei Zuständen). Seit A729 liest RSR die Lasten der Läufe mit einem gleich starken
-    oder schwächeren Kader, mindestens zwei Läufe, und nicht mehr den Höchstwert über alle; die gelesene Last liegt
+    gesehen (anderer Begleiter, Pech bei Zuständen). RSR liest die Lasten der Läufe mit einem gleich starken oder
+    schwächeren Kader, mindestens zwei Läufe, nicht den Höchstwert über alle (A729); die gelesene Last liegt
     dadurch näher am Lauf („Gelernte Werte und der Rang der Begleiter"). Teilweise widerlegt: Die unmittelbare Gefahr im Kampf bleibt
     abgedeckt – Heilung unter der Trankschwelle, Schutz vor angekündigten Treffern –, nur die Versicherung im Voraus
     entfällt. Preis: Ein Tod, den Sand der Zeit aufgefangen hätte, wenn ein Kampf alle LP über der Trankschwelle in
@@ -1509,7 +1503,7 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
   - *Gegenthese 2 – Er will die Punkte nicht:* Er nannte die Ausbeute selbst als Ziel; Sicherheit bleibt durch den Test
     gewahrt.
   - *Gegenthese 3 (ausgeliefert, und nichts ändert sich):* Ohne gemessene Lasten (erster Lauf auf einem Brett) gilt der
-    Lauf als unbekannt, und alles geht wie bisher. Ab dem zweiten Lauf greift die Regel.
+    Lauf als unbekannt, und jeder Gegenstand geht wie ohne den Bonus. Ab dem zweiten Lauf greift die Regel.
 - *K14 – Endkampf vorbereiten: Lager und Futter* (A631; seine Vorschläge vom 06.11.2026: „beim letzten rasten vor dem
   endgegnern im brett wäre eine empfehlung hilfreich, welche beiden begleiter man zum heilen auswählen sollte" und „beim
   händler für essen im brett sollte nahrung für die begleiter gegen endgegner brett empfohlen werden, welche nahrung für
@@ -1555,9 +1549,8 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
     zwei, Geist fünf. Das Begleiterfenster (`XBMPetParty`) führt je Begleiter, wie viele er trägt und tragen kann, und
     welche (ECommons `FedCurrent`, `FedMax`, `FedItems`, Werte 72, 73 und ab 7 einer Zeile, Werkzeugquelle; Daedalus
     2644cbe liest 72 an derselben Stelle). RSR merkt sich das je Begleiter, sooft das Fenster steht – am Hornfenster vor
-    jedem Kampf, an der Campsite, beim Füttern –, für diesen Lauf (A662: bis dahin für das Gebiet; ein neuer Lauf auf
-    demselben Brett ist dasselbe Gebiet und erbte so die Plätze und die Ausrüstung des vorigen, bis das Fenster wieder
-    stand). Ein Begleiter frisst dasselbe Futter nicht zweimal: Das Spiel lehnt
+    jedem Kampf, an der Campsite, beim Füttern –, für diesen Lauf (A662: Ein neuer Lauf auf demselben Brett ist dasselbe
+    Gebiet; je Gebiet gemerkt, erbte er die Plätze und die Ausrüstung des vorigen, bis das Fenster wieder stand). Ein Begleiter frisst dasselbe Futter nicht zweimal: Das Spiel lehnt
     eine Wiederholung ab (LazyCrucible, dajoey/lalalazy cb5bf32, `DESIGN.md` §2: in ihren aufgezeichneten Futterfenstern
     war jede Ablehnung eine Wiederholung; Werkzeugquelle) – RSR empfiehlt keinem Begleiter ein Futter, das er schon trägt
     oder das ihm die Liste schon zuteilt (A679). Empfohlen wird nur für einen freien Platz, Stück für Stück (A662): das Paar aus Futter und Begleiter, das
@@ -1576,8 +1569,8 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
     jeder Reihenfolge, die der Liste folgt, dieselben Empfänger. *Gegenthese:* Ein Schadensbegleiter auf wenig LP bekommt
     nichts, solange einem Heiler ein Futter noch etwas bringt. Nicht widerlegt, Preis benannt: Schaden vor Sicherheit
     tauscht seine Vorgabe nicht; sein Futter kommt, sobald die Heiler nichts mehr gewinnen oder keinen Platz haben. Grund
-    der Plätze: Vorher empfahl RSR jedem Begleiter eins, ohne seine
-    Plätze zu kennen, und nahm das erste passende Angebot auch ohne Gewinn: Bananen-Simulakrum für Drakon, der beide
+    der Plätze: Ohne sie empfiehlt RSR jedem Begleiter eins, ohne seine
+    Plätze zu kennen, und nimmt das erste passende Angebot auch ohne Gewinn – so kam ein Bananen-Simulakrum für Drakon, der beide
     Plätze belegt hatte, mit „effective HP rises 0 %"; „heals or protects" vor dem Grund war die Rolle des Begleiters
     und las sich als Wirkung des Futters.
     *Seine Lage (07.11.2026, Laden auf Zug 8 von Brett 1, danach der Endgegner):* Plan Adaman-Taimai, Drakon, Kaktor.
@@ -1601,19 +1594,19 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
     geht es verloren oder hält den Begleiter vom Rasten ab; (c) Futter nach Schaden zuerst – Sicherheit vor Schaden.
   - *Der Plan des Endkampfs (A662; seine Meldung vom 07.11.2026: „ich sollte gobue füttern und dann wird sie nicht für
     den kampf genommen. also war das futter verschwendet"):* Futter, Rast für den Endkampf und Reserve (K11) lesen einen
-    Plan; das Hornfenster des Endkampfs wählt die Hörner. Beides ist jetzt dieselbe Rechnung mit denselben Eingaben: LP
+    Plan; das Hornfenster des Endkampfs wählt die Hörner. Beides ist dieselbe Rechnung mit denselben Eingaben: LP
     jetzt (K11, wie das Hornfenster sie liest), „übersteht den Einsatz", synchronisierter Rang, Futter. RSR rechnet den
     Plan neu, sobald sich davon etwas ändert, außerhalb des Kampfes auf dem Brett, nicht nur am Hornfenster vor einem
-    anderen Kampf (wie bisher nur mit „Set the battlehorns between fights", denn ohne sie wählt RSR die Hörner nicht).
+    anderen Kampf (nur mit „Set the battlehorns between fights", denn ohne sie wählt RSR die Hörner nicht).
     „Übersteht den Einsatz" zählt im Plan mit den LP von jetzt erst, wenn keine Campsite mehr kommen kann: Davor zählen
     alle als überstehend, weil eine Rast ihre LP noch hebt und der Plan sagt, wen sie heben soll (K11: ein knapper
     Endkampf-Heiler ruht zuerst); danach sind die LP von jetzt die im Endkampf. Futter zählt in jeder Hornwahl auf dem Brett (K6): Ein Begleiter mit „Damage Dealt +x %", Hast oder
     Kritrate bringt entsprechend mehr Schaden (Futterfaktor, K13 „Tempo"), einer mit „Damage Taken −x %" übersteht einen Einsatz, wenn seine LP über dem größten
     Verlust je Einsatz mal dem verbleibenden Anteil liegen. Damit hebt Futter nur den Wert dessen, der es frisst: Ein
     Plan, der ihn enthielt, bleibt der beste oder wird von einem anderen mit ihm geschlagen – das Futter geht nicht an
-    einen, den die Hornwahl danach liegen lässt. *Im Kampf vorher:* Der Plan stammte vom Hornfenster vor dem Elitekampf,
-    mit den LP von damals, ohne „übersteht den Einsatz" (alle zählten als überstehend) und ohne Futter; am Endkampf wählte
-    RSR mit den LP danach, mit dieser Prüfung und wieder ohne Futter neu. In seinem Lauf stand im Laden „Meerengel →
+    einen, den die Hornwahl danach liegen lässt. *Grund (Fall A662):* Stammt der Plan vom Hornfenster vor dem
+    Elitekampf – mit den LP von damals, ohne „übersteht den Einsatz" und ohne Futter – und wählt RSR am Endkampf mit den
+    LP danach, mit dieser Prüfung und wieder ohne Futter neu, laufen zwei Rechnungen. In seinem Lauf stand im Laden „Meerengel →
     Goobbue, heals or protects in the final" und „Champignon → Kolibri"; gefüttert wurden der Goobbue, am Endkampf lagen
     Karpfenkröte, Morbol und Kobalos auf den Hörnern. Welche der Abweichungen dort den Ausschlag gab, zeigt keine Spur
     (keine Datei zu diesem Lauf); dass zwei Rechnungen mit verschiedenen Eingaben liefen, ist am Code belegt.
@@ -1625,10 +1618,10 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
     Gefütterter an der Campsite und kommt der Laden ohne Kampf danach (Brett 1: Zug 7 Campsite, Zug 8 Laden), sieht RSR
     seine Plätze noch belegt, bis das Fenster wieder steht. Nicht widerlegt, Preis benannt: Die Ladenliste empfiehlt ihm
     dann zu wenig; beim Füttern liest RSR die Plätze neu und nennt ihn. RSR selbst lässt keinen Gefütterten ruhen
-    (Campsite oben). *Gegenthese 2:* Ein Zufallsfeld wird
+    (K10, „Campsite"). *Gegenthese 2:* Ein Zufallsfeld wird
     keine Campsite, und die als „nicht letzte" gezeigte war doch die letzte. Preis: Die Empfehlung fürs Ende fehlt dort,
-    die Vorauswahl bleibt. *Gegenthese 3:* Ob „Maximum HP +X %" die aktuellen LP mit hebt, war offen; gerechnet wurde
-    ohne. Sein Mitschnitt vom 07.11.2026 bestätigt das: Kaktor stand vor dem Frischkäse-Simulakrum (+50 % maximale LP,
+    die Vorauswahl bleibt. *Gegenthese 3:* „Maximum HP +X %" hebt die aktuellen LP nicht mit; gerechnet wird ohne.
+    Beleg: sein Mitschnitt vom 07.11.2026: Kaktor stand vor dem Frischkäse-Simulakrum (+50 % maximale LP,
     26 % beim Fressen) auf 550/550 und danach auf 763/823 – die LP bleiben, die Heilung beim Fressen zählt auf das neue
     Maximum (550 + 26 % von 823 = 764). *Ausgeliefert, und nichts ändert sich?* Ohne Hornfenster in diesem Lauf (kein letzter
     Kampf bekannt) oder ohne Futter im Angebot.
@@ -1650,7 +1643,7 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
   Ausrüstung nur über den Tausch (A1009, „Plätze über das Brett“).
   *Fenster:* „RSR - Crucible treasure" mit der Empfehlung, dem Grund und einem Knopf „Take", der genau sie nimmt; ohne
   Klick nimmt RSR nichts (wie Laden und Kader, Entscheidung C, A533). Einstellung „Recommend what to take from a
-  Crucible treasure or spoils" (seit A892 auch für die Beute, K17), ab Werk an.
+  Crucible treasure or spoils" (auch für die Beute, K17, A892), ab Werk an.
   *Eine Skala für Ausrüstung und Gegenstände (A656; seine Fragen vom 07.11.2026 zu einem Schatz mit
   Ninja-Augenklappe, Mystischen Schuhen, Bestien-Pulver III und Flammenschild, empfohlen war das Pulver: „warum ein
   verbrauchsgegenstand, warum kein permanentes item für alle noch anstehenden kämpfe? ist die auswahl korrekt? und
@@ -1676,16 +1669,16 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
   nur einem Weg ist nicht sicher – die Skala unterschätzt ihn eher. Eine Rauchbombe (A671) zählt die Last des schwersten
   Gegnerkampfs auf dem kürzesten Weg zum Endgegner, den die gehaltenen Bomben noch nicht abdecken (die zweite Bombe den
   zweitschwersten); das Feiglingsmesser seine Fluchtchance mal die Last aller Gegnerkämpfe auf diesem Weg – beides nur,
-  weil das Wegfenster die Flucht empfiehlt (Weg, „Flucht"). *Grund (A668):* Bis dahin zählte ein Schutzgegenstand den ganzen schwersten Kampf. Auf Brett 1 dauerte ein Kampf
+  weil das Wegfenster die Flucht empfiehlt (Weg, „Flucht"). *Grund (A668):* Zählte ein Schutzgegenstand den ganzen schwersten Kampf: Auf Brett 1 dauerte ein Kampf
   61 bis 148 s (15 Kämpfe am 07.11.2026, ACT-Mitschnitt); das beste 30-s-Fenster hielt 51 bis 100 % seines Schadens, im
   Endkampf 55 %, das beste 60-s-Fenster im Endkampf 83 %, das 90-s-Fenster 92 %; die fünf stärksten Treffer in Folge 48
   bis 100 %, im Endkampf 48 % (27 Treffer, 23 davon Auto-Angriffe; alle Werte über alle Angriffsarten, den magischen
-  Anteil trennt der Mitschnitt nicht). Ein Gegenstand von 30 s zählte so im Endkampf fast doppelt und konnte einen
+  Anteil trennt der Mitschnitt nicht). Ein Gegenstand von 30 s zählte im Endkampf fast doppelt und konnte einen
   Heilgegenstand verdrängen, der mehr bringt. Eine gleichmäßige Verteilung (Dauer durch
   Kampflänge, dort 20 bis 49 %) unterschätzt: Der Schaden ballt sich. *Gegenthese A668-1 (bestes Fenster):* K8 setzt
   Schutz gegen einen angekündigten Treffer oder im Endkampf, solange ein Gegner dich angreift – nicht genau am Anfang des
   besten Fensters. Nicht widerlegt; das beste Fenster ist eine obere Grenze, die Skala überschätzt Schutz weniger als
-  zuvor, nicht gar nicht – Preis benannt. *Gegenthese A668-2 (Schleife ohne Seren):* Seren, die erst ein späterer Laden
+  über den ganzen Kampf, nicht gar nicht – Preis benannt. *Gegenthese A668-2 (Schleife ohne Seren):* Seren, die erst ein späterer Laden
   bringt, zählen beim Kauf der Schleife nicht. Nicht widerlegt; was ein Laden anbietet, steht nirgends. *Gegenthese
   A668-3 (Messung der Sitzung):* Die Treffer gelten seit dem Laden von RSR; nach einem Neustart zählt bis zum ersten
   Kampf der ganze Kampf. Widerlegt für die Skala: Ohne gemessenen Kampf gilt sie ohnehin nicht (Reihenfolge oben).
@@ -1755,7 +1748,8 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
   - *Was die Skala zählt:* maximale LP, erlittenen Schaden, physische und magische Verwundbarkeit, Ausweichen (auf den
     physischen Teil deiner Last), Mehrheilung, LP am Kampfende, einen Gegenstand je Lager, die Flucht vor Feindfeldern
     und das Tempo (Schaden, physischer und magischer Schaden, Kritrate, Hast, Verlangsamung) auf dem Teil deiner Last aus
-    Auto-Angriffen. Zweites Leben und Resistenzen wiegt sie nicht, weil die Schritte 1, 2 und 4 sie vorher setzen.
+    Auto-Angriffen; dazu Block, Aufsaugen und Status nach einem Ereignis über die *Bewertung* dieses Abschnitts (A1017,
+    A1022). Zweites Leben und Resistenzen wiegt sie nicht, weil die Schritte 1, 2 und 4 sie vorher setzen.
   - *Ausweichen ist Schadensminderung und zählt.* Ein ausgewichener Treffer richtet nichts an; die Skala nimmt den Wert
     als Anteil der physischen Treffer, denen du entgehst. Gemessen an deinen 19 ACT-Mitschnitten des Crucible
     (11.11.–05.12.2026), Treffer von Gegnern auf dich, die Ausrüstung je Zeitpunkt aus „crucible gear held“ deiner
@@ -1763,7 +1757,7 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
     0,4 % (3 von 738); Magie mit getragenem Ausweichen 0 von 189. Benannte physische Aktionen trafen dich mit
     Ausweichen nur fünfmal; ob es dort wirkt, ist unbelegt. Ihr Anteil an deinem Schaden ist klein: Auto-Angriffe
     47,1 %, Magie 44,5 %, benannte physische Aktionen 8,4 %.
-  - *Nicht gezählt*, über alle 75 Teile der Ausrüstung in `XBMItem` (xivapi v2, englisch und deutsch, gelesen
+  - *Außerhalb der Faktoren* (gewogen über *Messung* und *Bewertung* dieses Abschnitts), über alle 75 Teile der Ausrüstung in `XBMItem` (xivapi v2, englisch und deutsch, gelesen
     06.12.2026); Umfang: 75 von 75 Wirktexten, je Text jede Zeile gegen die Leseregeln des Codes gehalten:
     - Schutz: Blockstärke (Wasserschild, Kraftschild, Genji-Schild, Meisterschild, Flammenschild, Rundschild);
       Aufsaugen eines Elements zu 30 % (Eisschild, Erdschild, Wasserschild, Windschild, Donnerrüstung, Flammenschild);
@@ -1779,29 +1773,29 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
     - Ertrag und Weg: Beuterate (Diebesgewand, -handschuhe, -stiefel), Marken (Händlerkappe, -gewand, -schuhe),
       Gegenstände auf Schatzfeldern (Diebesmesser, liest der Weg), Bewegungstempo (Mystische Schuhe, Genji-Rüstung,
       Streitaxt; nur genannt).
-  - *Warum nicht (Ursache am System):* Die Skala rechnet Faktoren auf deine gemessene Last je Kampf (A570, A659). Eine
+  - *Warum eine eigene Messung:* Die Skala rechnet Faktoren auf deine gemessene Last je Kampf (A570, A659). Eine
     Wirkung nach einem Ereignis – beim Block, bei einem Treffer, bei Krit, bei einer Tötung, nach einer Kombo – braucht
-    eine Rate je Kampf, und das Aufsaugen den Anteil eines Elements an deiner Last; beides führt das Modell nicht. Die
-    alte Begründung „wie oft du blockst, ist unbekannt“ ist widerlegt: Von 2549 Treffern auf dich wurden 28,2 %
+    eine Rate je Kampf, und das Aufsaugen den Anteil eines Elements an deiner Last; beides liefert die *Messung* dieses
+    Abschnitts. Wie oft du blockst, ist messbar: Von 2549 Treffern auf dich wurden 28,2 %
     geblockt, Magie eingeschlossen, 3,5 % pariert. Ein geblockter Treffer brachte ohne Blockstärke im Median 0,79 des
     ungeblockten derselben Aktion (41 Aktionen); mit Blockstärke weniger: +30 % 0,75 (10 Aktionen), +75 % 0,65 (2),
     +100 % 0,68 (3), +205 % 0,46 (1) [Schätzung: Blockminderung etwa 21 % × (1 + Blockstärke); zu wenige Fälle für die
     Form]. Damit bringt Blockstärke +125 % (Meisterschild) [Schätzung: etwa 0,28 × 0,21 × 1,25 ≈ 7 % deines Schadens],
     so viel wie „Damage Taken −7 %“, das die Skala zählt.
-  - *Der Fehler darin:* „Die Liste unterschätzt diese Stücke, sie überschätzt keines“ galt als sicher, solange die Skala
-    nur kaufte. Seit A1009 (Verkauf für die Beute), A1013 und A1015 (Tausch) und A1014 (Vorrat) verkauft sie Teile mit
-    Skalenwert 0 als „ohne Nutzen“, und Trugweste, Erdschild, Wasserschild, Windschild, Donnerrüstung und Schützender
-    Schild tragen nur ungezählte Schutzwirkungen. Unterschätzen kostet dort Schutz: Ein Windschild, der bei jedem
-    zweiten Block einen Blink gibt, ginge für Marken weg.
-  - *Die Nennung „not counted“ ist unvollständig:* `UncountedEffects` nennt nur Werte der Form „Name +N %“ und das
-    Aufsaugen. Status nach einem Ereignis (Blink, Steinhaut, Reflexion, Rehabilitation, Excellence, High Wire,
-    magische Verwundbarkeit −5 %), Gegen- und Zusatzschaden, TP-Erholung und Krit-Stärke fehlen; Resistenzen nennt sie
-    als ungezählt, obwohl die Schritte 2 und 4 sie wiegen.
+  - *Warum gewogen statt nur genannt:* Die Skala verkauft Teile mit Skalenwert 0 als „ohne Nutzen“ (A1009 Verkauf für die
+    Beute, A1013 und A1015 Tausch, A1014 Vorrat). Trugweste, Erdschild, Wasserschild, Windschild, Donnerrüstung und
+    Schützender Schild tragen nur Schutzwirkungen nach einem Ereignis; ungewogen gingen sie für Marken weg, ein
+    Windschild, der bei jedem zweiten Block einen Blink gibt, samt diesem Schutz.
+  - *Was die Ladenzeile nennt (A1017):* je Teil die gemessene Grundlage seiner Wirkungen (`EffectBasis`): Blockanteil
+    und Blockminderung, den Anteil des Elements beim Aufsaugen, die Rate jedes Auslösers; was davon nicht gewogen ist,
+    mit Grund (ein Status nach einer Flucht: der Text nennt keine Dauer; Krit-Stärke, bis zehn Krits mit ihr gemessen
+    sind). Danach steht als „not weighed: …“ jeder Wert der Form „Name +N %“, den keine Leseregel kennt
+    (`UncountedEffects`); Resistenzen nennt sie nicht, weil die Schritte 2 und 4 sie wiegen.
   - *Seine Vorgabe (06.12.2026):* „entweder hat ein gegenstand einen nutzen, oder er hat keinen, wenn er nutzen hat, ist
     das zu belegen, zu messen und zu bewerten“; „und wenn er keinen nutzen hat, ist das ebenfalls zu belegen, zu messen
     und zu bewerten“. Ein Schutz, der Ungezähltes nur behält (Option A), erfüllt sie nicht; er hat ihn verworfen. Es gilt
     B: Jede Wirkung jedes Teils wird aus dem Wirktext belegt, zur Laufzeit gemessen und auf der Skala bewertet; steht
-    ein Teil danach bei 0, nennt die Zeile die gemessene Größe, an der es 0 ist, statt „not counted“. Feste Raten (C)
+    ein Teil danach bei 0, nennt die Zeile die gemessene Größe, an der es 0 ist, statt „not weighed“. Feste Raten (C)
     nur als Rückfall bis zur ersten eigenen Messung, belegt an seinen Mitschnitten.
   - *Messung (Effekt-Handler, jeder Treffer eines Gegners auf dich im Crucible):* sein Ausgang (Treffer, Block, Parade,
     ausgewichen), Angriffsart, Element (die obere Hälfte des zweiten Parameters, wie K1 sie liest), Betrag und Zeit im
@@ -1960,12 +1954,12 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
     Sitzung; vor der ersten Messung 57 % aus seinem Mitschnitt): Last mal (1 − Anteil + Anteil / Tempo). Beispiel:
     Tempo 1,1 bei 57 % senkt die Last um 5 %, so viel wie „Damage Taken −5 %". Das Fenster nennt bei jedem
     Angriffsstück sein Tempo.
-  - *Futter im Tempo (TODO „Tempo für Begleiter und Futter", geschlossen):* Futter mit „Damage Dealt", physischem oder
+  - *Futter im Tempo:* Futter mit „Damage Dealt", physischem oder
     magischem Schaden, Kritrate oder Hast macht den Begleiter, der es frisst, schneller – mit demselben Faktor wie ein
     Ausrüstungsstück, auf den physischen Anteil der Begleiter. Der Begleiterfaktor im Tempo ist das Mittel über den
     Kader, je Begleiter sein Futter (gefressen zählt, was das Begleiterfenster führt). Es gilt für jede Ausrüstung
     gleich, auch für keine: Das Tempo eines Stücks ist das Verhältnis mit und ohne es, und das Futter darf nicht als
-    Wirkung des ersten Stücks erscheinen (Code-Review A832). Die Hornwahl (K6, K7) zählt den
+    Wirkung des ersten Stücks erscheinen (A832). Die Hornwahl (K6, K7) zählt den
     Schaden eines Begleiters mit diesem Futterfaktor statt nur mit „Damage Dealt"; die Futterempfehlung bricht einen
     Gleichstand der wirksamen LP mit ihm. Grund (Fall A830): RSR las „Physical Damage Dealt +25 %" (Eier-Simulakrum)
     als „Damage Dealt" und zählte Hast und Kritrate im Futter gar nicht.
@@ -1976,7 +1970,7 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
     jedes Treffers), den Krit-Mehrschaden (je Aktion kritische gegen gewöhnliche Treffer, Kennzeichen im Treffer) und den
     Anteil der Auto-Angriffe an deiner Last – laufend, über die Sitzung. Bis zur ersten Messung gelten die Werte aus
     seinem Mitschnitt (68 %, 42 %; physisch: alle gemessenen Waffenkünste physisch; Auto-Angriffe 57 %).
-  - *Verworfen (A830, Befund der Prüfung vom 15.11.2026):* Das Tempo als Teiler jeder Last, auch im Test des Wegs und
+  - *Verworfen (A830):* Das Tempo als Teiler jeder Last, auch im Test des Wegs und
     beim Lernen.
     Die Annahme „Last wächst mit der Dauer" ist für die Senke nicht belegt, und die Tafeln halten den schwersten Wert:
     Ein schneller Lauf hätte die Last dauerhaft verzerrt, ein noch schnellerer sie unterschätzt. Der Weg galt dann als
@@ -1994,8 +1988,7 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
   - *Gegenthesen:* (1) *Angriffswerte schützen dich auch über die Fähigkeiten der Gegner:* unbelegt, siehe oben; gezählt
     wird nur der Anteil der Auto-Angriffe. (2) *Ausgeliefert, und nichts ändert sich:* Ohne Angriffsstück im Angebot
     bleibt die Wahl gleich; sonst steht es mit einem Wert und seinem Tempo im Fenster, und die Spur „crucible pace: …"
-    zeigt Anteil, Krit-Mehrschaden und Auto-Anteil. Prüfung des eigenen Nullbefunds (konzepte.md, „Quellen"): Eine erste
-    Zählung nur über die Aktionen 7 und 8 ergab „keine Auto-Angriffe" und stand als Sachstand in A830 (C207).
+    zeigt Anteil, Krit-Mehrschaden und Auto-Anteil.
   *Grund im Fenster:* Jedes Angebot steht im Fenster mit seinem Namen in der Sprache des Clients, seinem Wert auf der
   Skala und dem, was sie nicht misst; das empfohlene zuerst, mit dem Abstand zum nächstbesten.
   *Seine Lage (07.11.2026, Zahlen aus seinem Routenfenster kurz davor):* Ein Kampf kostete rund 4 %, Vorrat 36 %,
@@ -2003,11 +1996,7 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
   Teil von drei Kämpfen, rund 1 %, und +15 % auf 36 % Vorrat,
   rund 5 % – zusammen rund 6 %, dazu 50 % schneller laufen (nicht gemessen). Das Bestien-Pulver III: 40 % für dich und
   die Verbündeten in der Nähe, einmal. Ninja-Augenklappe und Flammenschild: keine Sicherheit auf der Skala (Hast,
-  kritische Treffer, Block, Schaden, Feuer absorbieren). Die Wahl stimmt also; ihr Grund im Fenster fehlte. Der Grund
-  war vorher schwächer, als er schien: Die Rangfolge stellte jede Ausrüstung mit messbarem Gewinn vor jeden
-  Heilgegenstand, und die Schuhe zählten nur nicht, weil die Laden-Skala ihre Mehrheilung allein an der im Kampf
-  gemessenen Heilung maß. Mit gezählter Mehrheilung hätte die alte Rangfolge die Schuhe (rund 6 %) vor das Pulver
-  (40 %) gestellt.
+  kritische Treffer, Block, Schaden, Feuer absorbieren). Die Wahl stimmt also; ihr Grund im Fenster fehlte.
   *Der Laden:* Er wählt mehrere Stücke mit Marken auf derselben Skala, Stück für Stück nach dem Wert je Marke (K10,
   „Eine Skala, sobald ein Kampf gemessen ist", A659).
   *Gegenthese 1 (Ausrüstung unbekannt):* Vor dem ersten Laden kennt RSR deine Ausrüstung nicht, und was ein Zufallsfeld
@@ -2020,10 +2009,10 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
   ist, und kann sie erneut empfehlen. Nicht widerlegt; das Spiel gibt sie nicht zweimal, und die zweite Wahl trifft er.
 
 - *K17 – Beute nach dem Kampf* (A892; seine Meldung vom 18.11.2026: „brett 3, kampf gegen vogel: es erscheint kein
-  vorschlag, was als loot zu nehmen ist"; Einordnung: Defekt, dieselbe Klasse wie K13 vor A578). *Fehlerbild:* Nach
-  jedem Kampf mit Beute bleibt RSR stumm. Er nannte den Vogelkampf des dritten Bretts (Montisaurus mit Hahn und Henne).
-  *Ursache:* Kein Code liest das Beutefenster für eine Empfehlung, auf keinem Brett. Nur der Weg wartet, bis es zu ist
-  (A821), und die Ausrüstung liest es mit (A808).
+  vorschlag, was als loot zu nehmen ist"). Nach jedem Kampf mit Beute empfiehlt RSR, was zu nehmen ist (Option 1,
+  *Wahl*). *Grund (Fall A892):* Ohne Empfehlung blieb RSR nach jedem Kampf mit Beute stumm; er nannte den Vogelkampf
+  des dritten Bretts (Montisaurus mit Hahn und Henne). Das Beutefenster lasen nur der Weg, der wartet, bis es zu ist
+  (A821), und die Ausrüstung (A808).
   *Mechanik:* Das Fenster `XBMContentsBooty` („Du hast Beute gefunden. Nimm sie gesammelt entgegen oder wähle einzelne
   Beutestücke aus.") bietet die Marken des Kampfs (Wert 4, genommen 5) und bis zu vier Stücke. Je Stück k steht an
   6 + 5·k, ob es da ist, an 9 + 5·k seine `XBMItem`-Zeile und an 129 + k, ob es genommen ist. Belegt durch:
@@ -2110,7 +2099,7 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
       *Gesehen (sein Lauf vom 08.11.2026, Kampf 11; A683):* Der Ältere wurde bei 414 LP gehalten (Rücklage 576 LP).
       Danach war er für seinen Endlos-Schwung 26 s nicht anwählbar. Der Jüngere wurde bei 176 LP gehalten, bis der
       Ältere zurück war. Beide fielen 2 s nacheinander, ohne Endless Slashes. Weil RSR den Älteren in diesen 26 s nicht
-      mitzählte, war der Jüngere frei und kam dem Fall auf etwa 3 s nahe; seitdem zählt jedes lebende Mitglied (Konzept
+      mitzählte, war der Jüngere frei und kam dem Fall auf etwa 3 s nahe; deshalb zählt jedes lebende Mitglied (Konzept
       03, „Tötungsregeln", Gegenthese 1).
     - *Lamien, Medusa-Kampf, Brett 5 – gemeinsam:* lamia piece (14661). Eine lebende Lamia wirkt Raise (49287, 10 s) auf
       eine tote; unterbrechbar (K4). Fenster 10 s. Daedalus (02.11.2026): „should just balance anyway".
@@ -2257,7 +2246,7 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
   ist `SelectedPets` in Fensterreihenfolge, `SelectedPetIds` hält die gewählten Plätze, nicht Begleiter. Ob sie bei
   geschlossenen Fenstern stehen bleiben, zeigt die Sonde (A556, A561): Sie schreibt sie beim Betreten des Bretts, beim
   Öffnen des Hornfensters, beim Erkennen eines Kampfes und an seinem Ende („crucible agents …"), nur Felder, keine
-  Spielfunktion. Die Planungsregel setzt am Hornfenster an (K6); der Loop am Ende des TODO baut darauf auf.
+  Spielfunktion. Die Planungsregel setzt am Hornfenster an (K6).
   *Was die Sonde zeigt (05.11.2026, Brett 1):* Kader und LP sind im Hornfenster, im Kampf und an der Campsite gefüllt;
   der Feldagent nennt nur den anstehenden Kampf (eine Zeile), den weiteren Weg nicht. Sicher kommt nur der Endkampf.
   *Die LP des Kaders hängen einen Kampf nach* (A585): Der Agent übernimmt die Verluste eines Kampfes erst mit der
@@ -2312,13 +2301,13 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
     verlor 1.209. Brett 2: bis 728 LP je Einsatz bei rund 1.000 LP je Begleiter. Für mehrere Kämpfe taugt also, wer in
     vielen Kämpfen eine Schwäche trifft (K7 zählt das) und dort nicht der ist, der bleibt; wer bleibt, taugt für einen
     schweren Kampf oder zwei leichte.
-  - *Defekt:* Die Reserve (Stufe 1 und 2) maß mit dem größten Verlust irgendeines Einsatzes auf dem Brett. Nach dem
+  - *Grund (Fall A710):* Die Reserve (Stufe 1 und 2) maß mit dem größten Verlust irgendeines Einsatzes auf dem Brett. Nach dem
     ersten Lauf hieß es vor Kampf 1: „held for the final fight, a use costing up to 500 HP: Puk, Pugil" – Pugil mit 667
     LP galt als knapp (667 unter zweimal 500), obwohl Kampf 1 höchstens 187 LP je Einsatz kostete; in 17 von 25
     Hornfenstern hielt RSR Begleiter zurück. Die Heiler fehlten in frühen Kämpfen, die sie kaum etwas gekostet hätten.
   - *Optionen:* (a) Nullvariante. (b) Verlust je Begleiter lernen – er folgt der Rolle, nicht dem Begleiter (oben).
     (c) Verlust je Kampf: der größte eines Einsatzes in diesem Kampf, über die Sitzungen gelernt; für den anstehenden
-    Kampf sein Wert, für den Endkampf seiner, ohne Messung der größte des Bretts wie bisher. (d) Dazu je Rolle (wer
+    Kampf sein Wert, für den Endkampf seiner, ohne Messung der größte eines Einsatzes auf dem Brett in dieser Sitzung. (d) Dazu je Rolle (wer
     bleibt, wer kurz kommt) – die Rolle fällt erst im Kampf (B3), das Hornfenster kennt sie nicht.
   - *Abwägung im Kampf:* (c) *Stärken:* Ein Heiler des Endkampfs kommt in einem leichten Kampf auf ein Horn, wenn ihm
     danach noch ein Einsatz im Endkampf bleibt: Pugil mit 667 LP vor Kampf 1 (187) und einem Endkampf, dessen Einsatz
@@ -2332,19 +2321,19 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
   - *Falsifikation:* *Kein Defekt:* widerlegt an Pugil vor Kampf 1. *Option falsch:* Der Verlust im Endkampf ist nie
     gemessen, weil der Begleiter erst nach dem Kampf abtritt – der Einsatz schließt beim Rückzug nach dem Kampf und
     zählt für den zuletzt geführten Kampf. *Ausgeliefert, und nichts ändert sich:* Vor der ersten Messung eines Kampfs
-    gilt der größte Wert des Bretts wie bisher.
+    gilt der größte Verlust eines Einsatzes auf dem Brett in dieser Sitzung.
   *Stufe 2, gebaut (A590): Zähnefletschen und Campsite nach Bedarf.* Endkampf-Heiler heißen die Begleiter, die in der
-  Wahl für den Endkampf heilen oder schützen (Stufe 1; seit A662 neu gerechnet, sobald sich LP, Futter oder Hörner
-  ändern, mit der Rechnung des Hornfensters, K14 „Der Plan des Endkampfs"); knapp ist
-  einer, dem nach einem weiteren Verlust in Höhe des größten auf dem Brett weniger als ein solcher bliebe – dasselbe Maß
-  wie die Reserve.
+  Wahl für den Endkampf heilen oder schützen (Stufe 1; neu gerechnet, sobald sich LP, Futter oder Hörner ändern,
+  mit der Rechnung des Hornfensters, K14 „Der Plan des Endkampfs", A662); knapp ist einer, dem nach einem Einsatz im
+  anstehenden Kampf – an der Campsite einem wie im Endkampf – weniger als ein Einsatz im Endkampf bliebe (A710) –
+  dasselbe Maß wie die Reserve.
   - *Zähnefletschen:* In einem Kampf vor dem Endkampf geht es nicht auf einen knappen Endkampf-Heiler, außer deine LP
     stehen an der Untergrenze (`PlayerHpFloor`). Unter Zähnefletschen nimmt er alles, was dir galt (Brett 1: Cu Sith
     verlor so 277 LP, der größte Verlust des Bretts), und seine LP kommen nur über Gegenstände und die Campsite zurück;
     deine heilen er und die anderen Heiler im Endkampf mit jeder Dressur wieder auf. *Im Kampf:* Vor Kampf 5 auf Brett 1
     stand die Fledermaus mit 458 LP bei einem Maß von 283 – knapp; deckte sie dich dort, fehlte sie im Endkampf. *Preis:*
     Du trägst die Treffer dieses Kampfes selbst, bis zur Untergrenze; dort deckt sie dich wieder.
-  - *Campsite:* Unter den Verwundeten ruhen zuerst die knappen Endkampf-Heiler, dann wie bisher die am stärksten
+  - *Campsite:* Unter den Verwundeten ruhen zuerst die knappen Endkampf-Heiler, dann die am stärksten
     verwundeten (K10). *Im Kampf:* Ein Heiler bei 60 % ruht vor einem Schadensbegleiter bei 40 %, wenn die Campsite nur
     einen mitnimmt und der Heiler knapp ist; der Schadensbegleiter verliert die Heilung, nicht den Endkampf.
   - *Verworfen:* Unersetzliche Schwächentreffer für den Endkampf zurückhalten wie die Heiler. Sie bringen dort Schaden,
@@ -2361,9 +2350,9 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
   *Stufe 3, gebaut (A643): der einzige Unterbrecher für einen späteren Kampf.* Steht im lebenden Kader genau ein
   Seelen-Begleiter (Soul Crush über Borrow, K4) und verbraucht ein Horn One with Nature für Borrow, dann gehört er zur
   Reserve, wenn ein noch erreichbarer Kampf des Bretts eine Gegnerart führt, die RSR unterbrechbar zaubern sah
-  (`InterruptibleCasterKinds.json`, K4), der anstehende aber keine – mit demselben Maß und denselben Grenzen wie die
-  Endkampf-Heiler: knapp, wenn ihm nach einem weiteren Verlust in Höhe des größten auf dem Brett weniger als ein solcher
-  bliebe; zurückgehalten nur, solange die Hörner sich füllen und dieser Kampf genug heilende oder schützende behält.
+  (`InterruptibleCasterKinds.json`, K4), der anstehende aber keine – mit denselben Grenzen wie die Endkampf-Heiler:
+  knapp, wenn ihm nach einem Einsatz im anstehenden Kampf weniger bliebe als der größte Verlust eines Einsatzes auf dem
+  Brett in dieser Sitzung, mindestens der des anstehenden (den späteren Kampf kennt das Hornfenster nicht); zurückgehalten nur, solange die Hörner sich füllen und dieser Kampf genug heilende oder schützende behält.
   *Noch erreichbar:* die Kämpfe auf den Wegen ab dem anstehenden Feld (`CrucibleRoute.BattlesAhead`, auch was ein
   Zufallsfeld werden kann, der Endkampf eingeschlossen); sind die Wege nicht gelesen, alle Kämpfe des Bretts.
   - *Im Kampf:* Auf Brett 4 zaubert der Administrator Confound („you will get confused for 12 seconds and most likely
@@ -2388,7 +2377,7 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
     – Endkampf-Heiler und den einzigen Unterbrecher – und hat das Zurückhalten der Schwächentreffer mit Grund verworfen
     (Stufe 2). Daedalus' Liste je Kampf ist ein fester Plan für einen Grad und ein Brett. *Keine Änderung.*
   - *Ein Trank bleibt, wenn eine Campsite folgt; dort nur unter 20 % LP*, mit der Begründung „the camp heals 90%“. Das
-    gilt, wenn du allein ruhst (oben, „Campsite“: allein 90 %, mit einem Begleiter je 45 %, mit zweien je 30 %); RSRs
+    gilt, wenn du allein ruhst (K10, „Campsite“: allein 90 %, mit einem Begleiter je 45 %, mit zweien je 30 %); RSRs
     Rast (K10) rechnet damit. RSR heilt unter seiner Trankschwelle („Use HP potions below this HP“), und die Reserve
     rechnet die nächste Campsite schon ein (Stufe 1, „Gegenthese 1“). Eine feste Schwelle von 20 % stünde gegen seine
     Regel, dass Sicherheit vor dem Vorrat geht. *Keine Änderung.*
@@ -2418,11 +2407,11 @@ beim Betreten, ob es die Daten des Bretts gelesen hat.
 
 *Stufen* (alle gebaut): 1. Daten zur Laufzeit (Schwäche und Gegnerliste je Kampf, Schadensart je Begleiter) mit K1, K2
 und K3; 2. K11 (Bedarfsliste und LP je Begleiter) mit K9, Stufe 3 A643; 3. K8; 4. K6 und K7; danach K4, K5 (Stufe 2 A644),
-K10 (Campsite A564, Laden A569, Weghinweis A632). Brett 2 lief am 08.11.2026 (A683). Offen ist nur die Prüfung der
-Bretter 3 bis 5 und der Meisterbretter an seinem ersten Lauf dort (TODO, „Warten auf Daten": „Beastmaster: Bretter 3
-bis 5 und die Meisterbretter am ersten Mitschnitt prüfen").
+K10 (Campsite A564, Laden A569, Weghinweis A632). Brett 2 lief am 08.11.2026 (A683), Brett 3 ab dem 18.11.2026 (A892,
+A973). Offen sind die Regeln, die noch kein Lauf brauchte (TODO, „Beastmaster: Brettregeln, die noch kein Lauf
+brauchte").
 
-**Stufe 1, erster Teil: Daten und K2** (A548, gebaut; K1 und der Rest von K3 folgen):
+**Stufe 1, erster Teil: Daten und K2** (A548, gebaut; K1 und der Rest von K3: „Stufe 1, zweiter Teil"):
 - *Kämpfe aus dem Blatt:* `XBMBattleDetail` hat eine Zeile je Kampf und eine Unterzeile je Gegner. Gelesen werden der
   Name (`BNpcName`) und die Schwäche (`XBMElement`). Die Reihenfolge der Spalten belegt EXDSchema, Zweig latest
   (abgerufen 05.11.2026, Werkzeugquelle): Name, Icon, Action1, Action2, Resist, Strength, Intelligence, PhysResistance,
@@ -2443,21 +2432,96 @@ bis 5 und die Meisterbretter am ersten Mitschnitt prüfen").
   Zeile sagt es. Erkennt RSR einen Kampf, nennt eine Zeile die Anwesenden und die Kommenden mit ihrer Schwäche.
 - *K2, gebaut:* In der Hornwahl nach Lage (B3, unter „Choose the battlehorn by the situation") wird ein bereites Horn im Zyklus
   übersprungen, dessen Begleiter die Schwäche eines kommenden Gegners trifft und keine der Anwesenden. Das gilt nur,
-  solange ein anderes, nicht gehaltenes Horn bereit ist; sonst kommt er wie bisher (Falsifikation oben). Erscheint ein
+  solange ein anderes, nicht gehaltenes Horn bereit ist; sonst kommt er (*Falsifikation*, „Crucible of the Unbroken: Bretter, Kämpfe, Strategien"). Erscheint ein
   Kommender, dessen Schwäche ein bereiter Begleiter trifft, wird dieser zuerst gerufen – nach Gefahr (B1) und dem
   Aufhalten eines Rudels (C1). Eine Zeile nennt das Halten einmal je Kampf und Horn und den Ruf.
 - *Im Kampf:* Seelenlose (Stich), Raptor auf einem Horn (Entfesseln Feuer), Sukkubi (Feuer) nach 45 s. Der Raptor
   bleibt im Zyklus zurück, solange ein anderes Horn bereit ist, und kommt, sobald die Sukkubi erscheinen.
 - *Beim Anziehen (A581; sein Hinweis vom 05.11.2026: „raptor für feuer, wo noch keine adds waren, die gegen feuer
-  allergisch sind"):* Der erste Begleiter kommt mit dem Anziehen, Sekunden bevor das Spiel den Kampf meldet; bis dahin
-  war kein Kampf bekannt, und K2 hielt nichts zurück – am 05.11.2026 kam der Raptor um 21:05:38, der Kampf begann
-  21:05:42, die Sukkubi 21:06:34. Jetzt gilt bis zur Meldung der Kampf, den das Hornfenster zuletzt nannte
-  (`CrucibleBoard.Upcoming`), mit den Gegnern, die gerade in der Gegnerliste stehen (`PresentNow`); wer aus seinem Blatt
-  dort fehlt, kommt noch. Ohne Hornfenster (kein Kampf genannt) bleibt es wie vorher.
+  allergisch sind"):* Der erste Begleiter kommt mit dem Anziehen, Sekunden bevor das Spiel den Kampf meldet. Bis zur
+  Meldung gilt der Kampf, den das Hornfenster zuletzt nannte (`CrucibleBoard.Upcoming`), mit den Gegnern, die gerade in
+  der Gegnerliste stehen (`PresentNow`); wer aus seinem Blatt dort fehlt, kommt noch. Ohne Hornfenster (kein Kampf
+  genannt) ist bis zur Meldung kein Kampf bekannt, und K2 hält nichts zurück – so kam am 05.11.2026 der Raptor um
+  21:05:38, der Kampf begann 21:05:42, die Sukkubi 21:06:34.
+
+**Stufe 1, zweiter Teil: K1 und der Rest von K3** (A549, gebaut; Daten in `CrucibleBoard`):
+- *Elemente eines Begleiters* (A718): Welche Schwächen Trick, Release und Auto-Angriff eines Begleiters treffen, liest
+  RSR aus dem Aktionsblatt und, sobald ein Treffer der Aktion gesehen wurde, aus dem Treffer (A582). K2 und die
+  Teamempfehlung lesen das je Begleiter zusammengefasst und neu, sobald ein Treffer die Elemente einer Aktion anders
+  gelehrt hat; ohne das blieb die erste Zusammenfassung der Sitzung stehen (Fall A718). Für die Begleiter nennt das
+  Blatt Aspekt und Angriffsart (alle 50 Auto-Angriffe, ffxiv-datamining 52a72b3), der Fall ist also selten.
+- *K1, Zuschlag gemessen* (A549, neu gefasst A582): Keine Quelle nennt ihn; consolegameswiki, Eorzean Tavern,
+  fullboosts und mmogah sagen nur, dass Schwächen zählen (05.11.2026). RSR misst ihn an jedem Treffer von dir und deinen
+  Begleitern auf einen Gegner des laufenden Kampfs, je Aktion und Brett.
+  - *Was ein Treffer trifft, sagt der Treffer:* Das Spiel meldet je Treffer im Effekteintrag Element und Angriffsart
+    (zweiter Parameter: oben das Element, Feuer 1 bis Wasser 6, Ohne 7; unten die Angriffsart, Hieb 1, Stich 2,
+    Schlag 3, Magie 5; ECommons `EffectEntry.AttackType`, im ACT-Mitschnitt das dritte Byte der Flaggen). Das
+    Aktionsblatt führt bei deinen Äxten und deinem Auto-Angriff keine Angriffsart; das Spiel trifft mit ihnen als Hieb
+    (0x71 bei jedem Axthieb und jedem deiner Auto-Angriffe auf Brett 1, 05.11.2026). Bei Dressur und Entfesseln stimmen
+    Blatt und Treffer überein (Frostiger Atem 0x25 Eis, Fauliger Atem 0x15 Feuer, Gnadenloser Prankenhieb 0x71 Hieb);
+    die Auto-Angriffe der Begleiter sind eigene Aktionen mit eigenem Element (Cu Sith Stich, Raptor und Fliegenfalle
+    Eis, Pugil Wasser, Riesenwurm Erde).
+  - *Gezählt* werden Aktionen mit fester Potenz: einer einfachen im Wirktext (`ActionTooltip.TryPlainPotency`) oder
+    Auto-Angriffe (Kategorie Auto-attack). Die Dressuren steigen mit dem TP des Begleiters und bleiben draußen.
+  - *Verglichen* wird je Aktion der Schaden auf schwache Gegner mit dem auf andere derselben Abwehrstufe aus dem Blatt
+    (`PhysResistance` bei Hieb, Stich und Schlag, sonst `MagResistance`). So fallen Stärke und Rang des Begleiters und die
+    Abwehr der Gegner heraus. Die Abwehr wiegt: Derselbe Auto-Angriff des Schleims traf die Terrormilbe (Stufe 2) mit 57,
+    die Seelenlose (Stufe 5) mit 37.
+  - Der Zuschlag ist das Mittel der Verhältnisse, gewichtet nach der kleineren Zahl der Treffer.
+  - *Bis zur ersten Messung auf dem Brett* gilt +27 %: gemessen in seinen Mitschnitten vom 04. und 05.11.2026 an 18
+    Paaren gleicher Abwehrstufe, gewichtet 1,271 (Hiebe auf das Pisco-Dämonen-Ebenbild gegen die Knochen +26 bis +30 %,
+    Schildansturm als Schlag auf die Knochen gegen das Pisco +28 bis +30 %, Eis der Fliegenfalle auf die Terrormilbe
+    gegen den Oger +26 %; A582). Ein Rückfall, keine Spielangabe; die Messung des Bretts ersetzt ihn.
+  - Eine Zeile nennt den ersten Messwert je Brett.
+  - *Warum neu gefasst* (A582): Auf Brett 1 maß RSR am 05.11.2026 in fünf Kämpfen keinen Zuschlag. Die Äxte galten ohne
+    Angriffsart, die Dressuren haben keine feste Potenz, die Auto-Angriffe keine im Text; übrig blieben einige
+    Entfesseln, und keines traf beide Arten. Was den Zuschlag liest, lief ohne ihn: K1 in der Hornwahl, K6 auf dem
+    Hornfenster, K3, die Reißzähne (K8) und die Flutwelle (A558). Im ersten Kampf belegte RSR die Hörner mit Raptor,
+    Riesenwurm und Cu Sith gegen die schlagschwachen Knochen, obwohl der Büffel (Dressur Schlag, Entfesseln betäubt das
+    Rudel) im Kader stand; in den Kämpfen 3 bis 5 rief es den Begleiter, der die Schwäche traf, zuerst (Cu Sith gegen
+    das Pisco, Raptor gegen die Milben, Fliegenfalle gegen den Oger): Er bekam den kurzen Einsatz statt des langen.
+- *K1 in der Hornwahl (B3):* Der Wert einer Dressur zählt jeden getroffenen Gegner mit dem Zuschlag auf den Anteil des
+  Begleiterschadens, der seine Schwäche trifft („K1 über alle Schadensquellen"). Der passende Begleiter bleibt so
+  länger draußen.
+- *K3, Zeit bis zum Fall:* Seine LP geteilt durch eins plus Zuschlag mal Anteil. Der Anteil ist der Teil deines Schadens
+  in diesem Kampf, den Aktionen mit seiner Schwäche brachten. Gemessen, ohne Annahme, wer mehr Schaden macht.
+- *K3 vor der ersten Messung:* Hat noch kein Gegner getroffen, reiht RSR im Crucible nach dem größeren Wert aus Stärke und
+  Intelligenz des Blatts geteilt durch die LP. Bei Gleichstand und außerhalb des Crucible gilt: wenigste LP zuerst. Die
+  Blattwerte sind Stufen von 1 bis 4, kein Schaden; sie ordnen nur, bis die Messung da ist.
+- *Gegenthese 1 (Abwehr):* Die Abwehr schwacher und anderer Gegner unterscheidet sich und verzerrt den Zuschlag.
+  Widerlegt (A582): Verglichen wird nur innerhalb derselben Abwehrstufe; die 18 Paare streuen von 1,21 bis 1,40,
+  physisch wie magisch.
+- *Gegenthese 2 (Rückfall):* Der Wert von Brett 1 (Stufe 30) gilt auf anderen Brettern nicht. Unbelegt; die Messung des
+  Bretts ersetzt ihn, sobald eine Aktion einen schwachen und einen gleich gepanzerten anderen Gegner getroffen hat –
+  deine Äxte tun das in jedem Brett, das einen hiebschwachen Gegner führt. Bis dahin verschiebt ein falscher Wert nur,
+  welcher Begleiter den langen Einsatz bekommt und welcher Gegner zuerst fällt; Schutz und Heilung wählt B2 vorher.
+- *Ausgeliefert, und nichts ändert sich?* Wählen die Hörner und das Ziel ohnehin den Schwächentreffer, ändert der Zuschlag
+  nichts. Auf Brett 1 änderte er drei Rufe und eine Hornbelegung („Warum neu gefasst"). Fehlt auf einem Brett jedes gleich gepanzerte
+  Paar, bleibt der Rückfall; die Zeile zum ersten Messwert fehlt dann.
+- *K1 über alle Schadensquellen* (A586): Ein Begleiter schlägt mit vier Quellen zu – Auto-Angriff, Dressur,
+  Entfesseln, Scheidender Schlag. Auf Brett 1 (04. und 05.11.2026, alle Begleiter zusammen, 74.200 Schaden) trugen die
+  Auto-Angriffe 32 %, Scheidender Schlag 32 %, Entfesseln 19 %, die Dressur 18 % (je Begleiter: Auto-Angriffe 17 bis
+  57 %, Dressur 7 bis 43 %). Grund (Fall A586): Zählte der Wert eines Begleiters (B3, K6) die Schwäche nur über Dressur
+  und Entfesseln, zählte K6 sie für den ganzen Begleiter: Der Raptor (Dressur Eis) galt gegen die Milben voll als
+  Schwächentreffer, die Fliegenfalle (Dressur Wind, Auto-Angriff Eis) gar nicht.
+  - *Was gilt:* Der Zuschlag wirkt auf den Teil des Schadens, dessen Quelle die Schwäche trifft: Wert × (1 + Zuschlag ×
+    Anteil). Anteil = Summe der Anteile der Quellen mit diesem Element, geteilt durch die Summe der Quellen, die der
+    Begleiter auf diesem Horn hat (Entfesseln nur auf einem Horn, das One with Nature dafür verbraucht); Scheidender
+    Schlag trifft nie (ohne Element). Die Anteile misst RSR an den Treffern aller Begleiter seit dem Laden; bis jede
+    Quelle getroffen hat, gelten die Anteile von Brett 1.
+  - *Auto-Angriff:* `XBMPet.Action` (Lumina `Unknown5`, neben `Pet`; EXDSchema latest: Description, TrickDescription,
+    TemperedDescription, Icon, Pet, Action, …), erkannt als die Spalte, deren Zeilen alle auf einen Auto-Angriff
+    zeigen. Sein Element zählt auch für K2 (wen der Begleiter trifft) und K7 (welche Schwächen der Kader deckt).
+  - *Im Kampf (Brett 1):* Gegen die Milben (Eis) zählt der Raptor (Dressur Eis, Auto-Angriff Eis, Entfesseln Feuer) mit
+    einem Anteil von 0,50 auf einem Entfessel-Horn, die Fliegenfalle (Auto-Angriff Eis) mit 0,32; gegen die Seelenlose
+    (Stich) Cu Sith über seine Auto-Angriffe mit 0,32, ohne sie gar nicht.
+  - *Gegenthese:* Die Anteile je Begleiter weichen stark ab (Schleim 57 % Auto-Angriff, Raptor 17 %). Nicht widerlegt;
+    gemessen wird über alle Begleiter, weil je Begleiter die Treffer eines Bretts nicht reichen. Der Fehler verschiebt
+    nur, wie stark eine Schwäche zählt, nicht ob.
 
 **Stufe 3: K8, Gegenstände des Bretts** (A551 bis A555, gebaut). Zwei Einstellungen, beide ab Werk an: „Use the
-board's items that keep you and your familiar alive (Crucible only)" und „Use the board's damage items and buffs: damage
-on a pack once a fight, all of them in the final fight (Crucible only)".
+board's items that keep you and your familiar alive (Crucible only)" und „Use the board's damage items and buffs: each in
+the fight where it does the most, all of them in the final fight (Crucible only)".
 - *Welche* (`XBMItem`, xivapi Schema a1e24a0c, 05.11.2026; Name in Spalte 2, englischer Wirktext in Spalte 3, daraus Art
   und Größe; die deutschen Namen aus demselben Blatt mit `language=de`, Zeilen in `action_names_de.json`):
   - Heilung: Bestien-Heiltrank I bis IV („Restores 10/23/36/50% of HP to self or familiar") und Bestien-Pulver I bis III
@@ -2519,8 +2583,8 @@ on a pack once a fight, all of them in the final fight (Crucible only)".
      HP"). Unter der Linie zählt es deshalb als Heilgegenstand mit diesem Anteil, auch gegen Gegner ohne Boss-Symbol.
      Hebt auch ein Gegenstand, der nur heilt, über die Linie, geht dieser vor, auch wenn er mehr heilt; das
      Ausdauermittel kommt erst, wo keiner das schafft, und unter mehreren, die es nicht schaffen, bei gleicher Heilung
-     nach dem reinen. So bleibt es für den Boss (11), wo es zusätzlich das Maximum hebt (Code-Review A980: Bis dahin nahm
-     K8 das kleinste Mittel, das hebt, und damit das Ausdauermittel vor jedem größeren Heiltrank; der Preis der Regel ist
+     nach dem reinen. So bleibt es für den Boss (11), wo es zusätzlich das Maximum hebt (A980: Nähme
+     K8 das kleinste Mittel, das hebt, käme das Ausdauermittel vor jedem größeren Heiltrank; der Preis der Regel ist
      ein Heiltrank, der mehr heilt als nötig). Nicht in den Wegen, die auf volle LP füllen (das letzte Auffüllen im Endkampf, A695;
      der Begleiter für „Unversehrte Bestien"; die Heilung, die keiner mehr braucht, A664): Es hebt das Maximum, das die
      Heilung füllen soll (A717). Laden und Weg zählen seinen Anteil wie den eines Heilgegenstands, weil Regel 1 ihn nimmt.
@@ -2535,7 +2599,7 @@ on a pack once a fight, all of them in the final fight (Crucible only)".
      er vor. *Gegenthese 2 (es hätte ihn nicht gerettet):* 10 % sind 515 von 5.146 LP, bei 55 LP je Sekunde rund 9 s. Für
      Kampf 16 allein stimmt das; der Laden hätte aber mehrere gekauft (sechs freie Gegenstandsplätze), und jeder zählt
      im nächsten Kampf wieder. *Gegenthese 3 (ausgeliefert, und nichts ändert sich):* Es wirkt nur, wenn er Ausdauermittel
-     hält. Laden und Schatz zählen sie jetzt (eine Skala, K13); die Beute nimmt sie wie bisher, solange Plätze frei
+     hält. Laden und Schatz zählen sie (eine Skala, K13); die Beute nimmt sie, solange Plätze frei
      sind. *Preis:* Das Blutsaugerserum (10 % des
      eigenen Schadens als LP, 60 s) bleibt ohne Heilwert: Wie viel es heilt, hängt an deinem Schaden in den 60 s, und
      K8 setzt es nicht gezielt gegen eine Gefahr ein (unbelegt, welcher Anteil dabei herauskäme).
@@ -2665,8 +2729,7 @@ on a pack once a fight, all of them in the final fight (Crucible only)".
     die Heilung der Begleiter danach überheilt (A1011, P5; 05.12.2026, Lauf 2: 2 s nach Beginn getrunken, Ende bei 78 %).
     Das Warten gilt nur, solange deine LP minus der schwersten gemessenen Last dieses Kampfes (`LoadNow`, sonst der
     schwerste je gemessene Kampf) über deiner Trank-Linie liegen und kein Treffer auf dich angekündigt ist; sonst geht
-    ohne Warten der größte Trank, der nicht überheilt (Befund H1 der Prüfung A1012: Regel 1 sieht nur die LP jetzt,
-    keinen
+    ohne Warten der größte Trank, der nicht überheilt (A1012: Regel 1 sieht nur die LP jetzt, keinen
     angekündigten Treffer, und der Wegtest rechnet die gehaltene Heilung als verfügbar). Unter der Trank-Linie heilt
     Regel 1 auch im Endkampf sofort.
   - *Schaden dorthin, wo er am meisten bringt (zu 13):* Jeder Schadensgegenstand hat in jedem Kampf einen Wert –
@@ -2674,8 +2737,7 @@ on a pack once a fight, all of them in the final fight (Crucible only)".
     trifft; in einem anstehenden Kampf (`CrucibleRoute.BattlesAhead`, der Endkampf eingeschlossen) jede Gegnerart, die
     das Blatt für ihn führt, einmal – mehr Gegner einer Art kennt das Blatt nicht, die Schätzung liegt eher zu tief, und
     der Gegenstand geht eher jetzt als später. Er geht jetzt, wenn er hier mindestens so viel bringt wie im besten
-    anstehenden Kampf; im Endkampf jeder. Das ersetzt „einer je Kampf" – die Setzung stand nur, weil die Kämpfe davor
-    unbekannt waren (K14 kennt sie). So bleibt für den Endkampf, was dort am meisten bringt (ein Element, das die Schwäche
+    anstehenden Kampf; im Endkampf jeder (A664; die Kämpfe davor kennt K14). So bleibt für den Endkampf, was dort am meisten bringt (ein Element, das die Schwäche
     des Endgegners trifft), und ein Reißzahn für Rudel geht im Rudel.
   - *Zeitpunkt im Kampf (zu 13; A665; sein Hinweis vom 07.11.2026):* „bei rückstoßeffekt wird einer der gegner ins aus
     geschleudert, die anderen sind vom effekt zu weit entfernt. somit war der effekt wahrscheinlich zu früh." Sein
@@ -2702,20 +2764,20 @@ on a pack once a fight, all of them in the final fight (Crucible only)".
     Schadensstrom (`EnemyDanger.Rate`, je Gegner) liegt unter der längsten Restzeit dieser Gegner (unbekannt zählt als
     länger) –, und wenn der Wurf so viele von ihnen tötet (gemessener Schaden je Potenz gegen ihre LP), dass der
     Begleiter die übrigen überlebt. Ein Gegenstand mit Rückstoß folgt weiter seiner eigenen Regel. Grund für die zweite
-    Bedingung (Code-Prüfung A1012): Hält der Begleiter einen Boss, ist die erste fast immer wahr; ein Wurf auf den Boss
+    Bedingung (A1012): Hält der Begleiter einen Boss, ist die erste fast immer wahr; ein Wurf auf den Boss
     allein rettet ihn nicht und kostet den Gegenstand.
     - *Anlass:* 05.12.2026, Brett 3, Kampf 19, Lauf 2. Die drei schlurfenden Ebenbilder griffen den Drakon an, 21 s lang
       (2.153 → 1.201 LP durch ihre Hiebe, dann zwei Eindreschen zu je rund 570 und Hiebe bis 0). Der Feuerzahn wartete
       auf das kriechende Ebenbild außerhalb seiner 12 y und blieb für den Endkampf. Im ersten Lauf traf Sternensturm
       alle vier Ebenbilder 3 s nach ihrem Erscheinen, und keiner fiel.
-    - *Optionen:* (0) belassen; (A) nie auf ferne Gegner warten; (B) wie oben; (C) Regel 7 gibt den letzten
+    - *Optionen:* (0) belassen; (A) nie auf ferne Gegner warten; (B) die Regel dieses Punkts; (C) Regel 7 gibt den letzten
       Heilgegenstand für den Begleiter frei; (D) der Begleiter zieht sich zurück, wenn er fiele.
-    - *Grenzen (Befund der Prüfung A1012):* Eine unbekannte Restzeit eines Angreifers zählt als ein GCD, nicht als
-      unendlich (M3):
+    - *Grenzen (A1012):* Eine unbekannte Restzeit eines Angreifers zählt als ein GCD, nicht als
+      unendlich:
       sonst ginge der Wurf beim ersten Treffer eines frisch erschienenen Adds, und die Wartezeit aus A665 entfiele. Der
       Strom ist `EnemyDanger.Rate` (Schaden auf die Gruppe samt Heilgewinn); er überschätzt den Strom auf den Begleiter
       eher, Preis: ein Wurf zu früh. Solange ein Gegenstandsbonus steht und der Weg getragen ist, wirft K8 keinen
-      Schadensgegenstand (`NonSafetyItemsGo`), auch nicht für den Begleiter (M4): Sparsamkeit oder Sammelleidenschaft
+      Schadensgegenstand (`NonSafetyItemsGo`), auch nicht für den Begleiter: Sparsamkeit oder Sammelleidenschaft
       (750 bis 1.000 Punkte) wiegen mehr als die 250 für Keine Verluste.
     - *SWOT:*
       - (A) stärkt jeden Wurf früher, schwächt ihn um jeden Gegner, der noch käme. Fast immer greift jemand an, A hebt
@@ -2852,10 +2914,10 @@ on a pack once a fight, all of them in the final fight (Crucible only)".
     früheren übertrifft. *Gegenthese A664-2 (Schätzung der Gegner):* Ein späterer Kampf mit vielen Gegnern einer Art wäre
     der bessere Ort. Nicht widerlegt; die Schätzung irrt zu früh statt zu spät, und zu spät heißt nach dem Endkampf
     verfallen – seine Meldung. *Gegenthese A664-3 (Stärkung früher):* Hält er mehr Mittel eines Status, als der Endkampf
-    nacheinander nimmt, verfällt der Rest. Nicht widerlegt; die Spur nennt seit A665 zu Beginn und Ende jedes Kampfes,
-    was er hält („Nachweis zur Laufzeit"). *Ausgeliefert, und nichts
+    nacheinander nimmt, verfällt der Rest. Nicht widerlegt; die Spur nennt zu Beginn und Ende jedes Kampfes,
+    was er hält („Nachweis zur Laufzeit", A665). *Ausgeliefert, und nichts
     ändert sich?* Ohne Weg aus den Blättern (dann zählt kein anstehender Kampf, und der Gegenstand geht wie im Endkampf)
-    und wo Schutz, Seren und Resistenzmittel an Anlässen hängen, die nicht kommen – die bleiben, wie bisher.
+    und wo Schutz, Seren und Resistenzmittel an Anlässen hängen, die nicht kommen – diese bleiben liegen.
   - *Gegenthese A665-1 (Warten kostet den Endkampf):* Der Gegenstand wartet auf die Sukkubi, und der Endgegner fällt
     vorher. Widerlegt: Er geht spätestens, wenn der Endgegner nach seiner korrigierten Restzeit fällt, bevor jeder
     gehaltene Gegenstand einen GCD bekam; ist die Restzeit nicht bekannt (unverwundbar, eben erst getroffen), wartet er
@@ -2864,10 +2926,10 @@ on a pack once a fight, all of them in the final fight (Crucible only)".
     der weder trifft noch wirkt (eingeschläfert, gelähmt, ein Objekt), hält den Gegenstand auf. Nicht widerlegt; außerhalb
     des Endkampfs bleibt er für die anstehenden, im Endkampf geht er vor dessen Ende – Preis: die Treffer auf Gegner, die
     in der Wartezeit fallen. *Gegenthese A665-3 (Überschuss):* Ein Treffer auf einen Gegner mit weniger LP als der Treffer
-    zählt voll – die Milben (522 LP) nahmen 1.304 bis 1.600. Seit A672 widerlegt, sobald ein Gegenstand gemessen ist:
+    zählt voll – die Milben (522 LP) nahmen 1.304 bis 1.600. Widerlegt, sobald ein Gegenstand gemessen ist (A672):
     je Gegner höchstens seine LP (13, „Überschuss"). *Ausgeliefert, und nichts ändert sich?* Wenn die kommenden Gegner beim
     Erscheinen schon getroffen oder gewirkt haben, oder das Blatt die späte Art nicht führt – dann geht der Gegenstand
-    wie bisher.
+    ohne diese Wartezeit.
 - *Plätze über das Brett (A1009). Anlass:*
   - *Seine Rüge vom 05.12.2026:* „und du hast nicht bemerkt, dass in crucible zu viele dinge gekauft wurden, obwohl kein
     platz mehr vorhanden war und ich weniger teure dinge entsorgen musste?“
@@ -2915,18 +2977,15 @@ on a pack once a fight, all of them in the final fight (Crucible only)".
     - Voll waren die Gegenstände in zwei Läufen (30.11. und 02.12.), die Ausrüstung in zwei (30.11. vor dem Endkampf,
       03.12.). Bei den Gegenständen warf er einmal ab, bei der Ausrüstung viermal.
     - Läden mit Heilgegenstand im Angebot: 81 von 131 verschiedenen Angebotslisten.
-  - *Ursachen:*
-    1. *Kauf ohne Zufluss:* Der Laden rechnet mit den jetzt freien Plätzen und mit dem Heilbedarf des Wegs abzüglich der
-       gehaltenen Heilung. Den Zufluss aus der Beute der anstehenden Kämpfe kennt keine Rechnung. So kauft er Plätze voll,
-       die die Beute kostenlos füllt, und Heilung, die die Beute kostenlos bringt.
-    2. *Kein Tausch:* Beute, Schatz und Laden kennen bei vollem Inventar nur „kein Platz“. Die Gegenthese „Tausch gegen
-       Gehaltenes“ (K17) stand auf der Annahme, das Inventar sei nie voll, und die Spur widerlegt sie.
-    3. *Ein angenommener freier Ausrüstungsplatz:* `ReadHoldings` setzt die Ausrüstungsplätze auf „gehalten plus eins“,
-       sobald sie nicht über dem Gehaltenen liegen. Gedacht war das vor dem ersten Fenster, das die Ausrüstung listet (so sein Kommentar im Code). Es galt aber auch, wenn ein Fenster zehn von zehn listete. So empfahl der Schatz am 03.12.2026
+  - *Ursachen (Fall A1009):*
+    1. *Kauf ohne Zufluss:* Der Laden rechnete mit den freien Plätzen und mit dem Heilbedarf des Wegs abzüglich der
+       gehaltenen Heilung. Den Zufluss aus der Beute der anstehenden Kämpfe kannte keine Rechnung. So kaufte er Plätze voll,
+       die die Beute kostenlos füllte, und Heilung, die die Beute kostenlos brachte.
+    2. *Kein Tausch:* Beute, Schatz und Laden kannten bei vollem Inventar nur „kein Platz“.
+    3. *Ein angenommener freier Ausrüstungsplatz:* `ReadHoldings` setzte die Ausrüstungsplätze auf „gehalten plus eins“,
+       sobald sie nicht über dem Gehaltenen lagen. Gedacht war das vor dem ersten Fenster, das die Ausrüstung listet (so sein Kommentar im Code). Es galt aber auch, wenn ein Fenster zehn von zehn listete. So empfahl der Schatz am 03.12.2026
        Ausrüstung bei vollen Plätzen.
-    4. *Einsatz ohne Platzpreis:* K8 hält Gegenstände für spätere Kämpfe, als koste ein Platz nichts.
-
-    In der Auswertung A1008 habe ich die Käufe und Entnahmen nicht gegen die Plätze geprüft. Der Befund fehlte dort.
+    4. *Einsatz ohne Platzpreis:* K8 hielt Gegenstände für spätere Kämpfe, als koste ein Platz nichts.
   - *Optionen:*
     - (0) *Nullvariante:* Er wirft von Hand ab. Das ist das Fehlerbild.
     - (1) *Tausch am vollen Inventar:* in Beute, Schatz und Laden.
@@ -3036,8 +3095,8 @@ on a pack once a fight, all of them in the final fight (Crucible only)".
          Ausrüstung, solange Wettrüsten Punkte gibt, und keinen Gegenstand, solange Sammelleidenschaft auf dem Spiel
          steht; der Erlös solcher Stücke zählt dann auch nicht in die Marken der Wahl. „Buy“ hält an, bis die Verkäufe
          getan sind; danach wiegt der Laden neu.
-         - *Optionen:* (0) belassen; (A) wie oben; (B) Suche über alle Verkaufs- und Kaufkombinationen; (C) auch Stücke
-           mit Wert mitwägen. A gewählt, C folgt als Tausch mehrere gegen eins (A1015, unten); B wächst kombinatorisch.
+         - *Optionen:* (0) belassen; (A) die Regel dieses Punkts; (B) Suche über alle Verkaufs- und Kaufkombinationen; (C) auch Stücke
+           mit Wert mitwägen. A gewählt, C ist der „Tausch mehrere gegen eins“ (A1015); B wächst kombinatorisch.
        - *Tausch mehrere gegen eins (A1015; sein Auftrag vom 06.12.2026: „auch die bewusste grenze im vollen loop lösen.
          nur nicht ändern, wenn es weder bei sicherheit, bei geschwindigkeit oder punktestand keine weiteren
          verbesserungen mehr gibt“):* Die Grenze „keine gemeinsame Währung aus Schutz und Erlös“ (A1014) war falsch
@@ -3053,9 +3112,9 @@ on a pack once a fight, all of them in the final fight (Crucible only)".
          - *Nie verkauft:* geschützte Stücke, Schadens- und Stärkungsgegenstände, im letzten Laden ein Teil mit mehr
            maximaler LP; nur für Marken keine Ausrüstung, solange Wettrüsten Punkte gibt, und kein Gegenstand, solange
            Sammelleidenschaft auf dem Spiel steht.
-         - *SWOT:* Stärke: Sicherheit steigt, wo bisher nur ein Stück wich. Schwäche: mehr Verkäufe von Hand. Chance:
-           teure starke Teile werden erreichbar. Bedrohung: Der Wert eines Stücks, den die Skala nicht zählt (Block,
-           Blink, Aufsaugen), geht verloren (TODO, „Skala zählt Block, Aufsaugen und Zufallsschutz nicht“).
+         - *SWOT:* Stärke: Sicherheit steigt, wo sonst nur ein Stück wiche. Schwäche: mehr Verkäufe von Hand. Chance:
+           teure starke Teile werden erreichbar. Bedrohung: Der Wert eines Stücks, den die Skala nicht wiegt, geht
+           verloren („Wirkungen außerhalb der Skala“).
          - *Gegenthese:* Einzeln gewogen, unterschätzt die Summe den gemeinsamen Wert zweier Stücke, die zusammen wirken.
            Widerlegt durch das Wiegen gegen den Rest ohne die schon gewählten: Das zweite trägt den Wert, den das erste
            nicht mehr deckt. Zweite Gegenthese: Die Last des Bretts hängt an der gehaltenen Ausrüstung und wäre nach dem
@@ -3076,9 +3135,9 @@ on a pack once a fight, all of them in the final fight (Crucible only)".
          Punkte der Differenz (gelernte Punkte je LP × deine maximalen LP × Unterschied der Anteile) über der Schwelle
          liegen und die Marken samt Erlös reichen. Wettrüsten bleibt dabei erhalten, die Zahl der Teile ändert sich nicht.
        - *Gegenthese:* Ein Teil ohne Wert auf der Skala kann im Endkampf doch nützen (Block, Blink, Tempo). Teilweise
-         widerlegt: Die Skala wiegt das Tempo, soweit es deine Last senkt (A830); was sie nicht zählt, nennt die
-         Empfehlung („not counted“), nur zum Teil (unten). Preis: ein ungezählter Schutz-, Tempo- oder Ertragsnutzen
-         des verkauften Teils (TODO, „Skala zählt Block, Aufsaugen und Zufallsschutz nicht“).
+         widerlegt: Die Skala wiegt das Tempo, soweit es deine Last senkt (A830); Block, Aufsaugen und Status nach
+         einem Ereignis wiegt sie ebenfalls (A1017, „Wirkungen außerhalb der Skala“); was sie nicht wiegt, nennt die
+         Empfehlung („not weighed“). Preis: ein ungewogener Nutzen des verkauften Teils.
        - *SWOT:* Stärke: mehr Schutz oder Punkte für dieselben Marken. Schwäche: Jeder Tausch kostet einen Klick mehr
          (Verkauf von Hand). Chance: Teure Teile werden erreichbar. Bedrohung: Er verkauft und kauft dann nicht;
          dann fehlt das Stück. Gemildert: Die Empfehlung nennt beides in einer Zeile, „Buy“ hält vor der Zeile.
@@ -3117,20 +3176,20 @@ on a pack once a fight, all of them in the final fight (Crucible only)".
            „Verworfen“ (a) und (b)).
          - (D) verengt den Fall: Jedes Stück ohne Nutzen ist im letzten Laden gleich überflüssig (Universell zuerst).
        - *Regel:* Im letzten Laden (kein Kampf mehr vor dem Endkampf) verkauft die Liste jedes Stück ohne Nutzen aus dem
-         Vorrat, das für Marken gehen darf, auch ohne Kauf – eines, das im Endkampf wirken kann, seit A1061 nur für
-         Talerregen (unten).
+         Vorrat, das für Marken gehen darf, auch ohne Kauf – eines, das im Endkampf wirken kann, nur für
+         Talerregen (A1061).
          - Nicht, solange Sammelleidenschaft auf dem Spiel steht oder die Ausrüstung für Wettrüsten zählt. Das ist die
            bestehende Sperre „für Marken“.
          - Nicht ein Gegenstand, solange Sparsamkeit steht. Ob ein Verkauf als Benutzung zählt, ist unbelegt; der Preis
            eines Irrtums wären die Punkte von Sparsamkeit gegen wenige Marken.
          - Gilt auch, während Geizhals steht: Ein Verkauf gibt keine Marke aus.
-       - *Ausführung („Buy“, jetzt „Sell and buy“, sobald die Liste verkauft):*
+       - *Ausführung („Sell and buy“, sobald die Liste verkauft, sonst „Buy“):*
          - Zuerst die Verkäufe der Liste: der Vorrat, die Stücke eines Tauschs und die für die Beute.
          - Je Stück sucht RSR seinen Platz: beim Gegenstand im Inventar des Bretts, bei der Ausrüstung in der Liste des
            Ladens. Dann sendet RSR den Rückruf.
          - Nennt die Rückfrage des Spiels das Stück nicht, hält RSR an und sagt es dir.
          - Nach deinem „Ja“ prüft RSR, dass das Stück fehlt. Fehlt es nach einem GCD nicht, hält RSR an.
-         - Danach kauft „Buy“ wie bisher.
+         - Danach kauft RSR die Käufe der Liste.
        - *Gegenthese:* „Ein Verkauf ohne Kauf bringt keine Punkte.“ Er kostet keine, solange Sparsamkeit und
          Sammelleidenschaft ausgenommen sind und das Stück im Endkampf nicht wirken kann. Für ein Stück, das dort wirkt,
          hält die Gegenthese, solange die Marken Talerregen nicht erreichen (A1061, unten).
@@ -3321,13 +3380,13 @@ on a pack once a fight, all of them in the final fight (Crucible only)".
     - Folge: Der erste Laden kaufte keine Verbrauchsgegenstände, der letzte gab danach alles auf einmal aus.
   - *Was gilt (Behebung):*
     1. Laden, Tausch, Verkauf und Wert der Gegenstände lesen die Zustände der Kämpfe, die auf dem Weg noch erreichbar
-       sind (`CrucibleRoute.BattlesAhead`, Zufallsfelder eingeschlossen). Ist der Weg ungelesen, gelten wie bisher alle
+       sind (`CrucibleRoute.BattlesAhead`, Zufallsfelder eingeschlossen). Ist der Weg ungelesen, gelten alle
        Kämpfe des Bretts.
     2. K8 setzt ein Serum gegen jeden Zustand ein, den der laufende Kampf laut Blatt gibt und gegen den der Laden es
        kaufen würde (`HarmsOf`), nicht nur gegen sperrende oder tödliche. Ein Serum, das mit deiner Ausrüstung als
-       Heilung zählt (Karmesinband), geht nur gegen gefährliche Zustände: Der Wegtest rechnet es als Heilung (Befund
-       M2 der Prüfung A1012). Der Zufluss der Beute zählt Augen, Sand und Reraiser nie als Platz, auch wenn K8 sie für
-       einen Bonus hält; der Laden hält dann einen Platz zu wenig frei (N6, Preis benannt).
+       Heilung zählt (Karmesinband), geht nur gegen gefährliche Zustände: Der Wegtest rechnet es als Heilung
+       (A1012). Der Zufluss der Beute zählt Augen, Sand und Reraiser nie als Platz, auch wenn K8 sie für
+       einen Bonus hält; der Laden hält dann einen Platz zu wenig frei (Preis benannt).
     3. Der Zufluss zählt nur Gegenstände, die einen Platz halten. Augen, Sand der Zeit und Reraiser verbraucht K8 beim
        Nehmen, wenn ihr Status nicht schon steht.
     4. „Buy“ hält vor einem Tausch an, solange kein Platz der Art frei ist. Der Status nennt das Stück, das zuerst zu
@@ -3370,27 +3429,26 @@ on a pack once a fight, all of them in the final fight (Crucible only)".
       Schritten der Sicherheit Ausrüstung nach Punkten: Wettrüsten, wenn die gehaltenen und gekauften Teile alle
       Plätze füllen, und je Teil die Punkte seiner maximalen LP (gelernte Steigung × deine maximalen LP × sein Anteil).
       Trägst du den Weg zum Endkampf schon ohne weitere Käufe (Wegtest K15), wählt der Laden diese Teile nach dem zweiten
-      Leben, der Deckung gegen tödliche Zustände und der gegen Zustände, die Sicherheit kosten (Schritte 1, 2 und 4; Befund
-      M1 der Prüfung A1012), und vor der Skala, sonst mit dem, was danach übrig ist. Ausgeschlossen sind Teile, die dich
+      Leben, der Deckung gegen tödliche Zustände und der gegen Zustände, die Sicherheit kosten (Schritte 1, 2 und 4;
+      A1012), und vor der Skala, sonst mit dem, was danach übrig ist. Ausgeschlossen sind Teile, die dich
       langsamer machen
-      (Bewegung, Verlangsamung; N1). Solange Geizhals steht und noch keine Marke ausgegeben ist, kauft die Punktephase nur
-      über dessen Punkten (N2). „Letzter Laden“ heißt: Auf dem kürzesten Weg folgt kein Kampf mehr; führt eine Gabelung
+      (Bewegung, Verlangsamung). Solange Geizhals steht und noch keine Marke ausgegeben ist, kauft die Punktephase nur
+      über dessen Punkten. „Letzter Laden“ heißt: Auf dem kürzesten Weg folgt kein Kampf mehr; führt eine Gabelung
       über einen Gegnerplatz, kostet das Plätze oder einen Bonus, keine Sicherheit, weil der Wegtest den schwersten Weg
-      rechnet (N3, Preis benannt). Erkennbar: Lauf 1 vom 05.12. hätte den Rundschild (322) statt Bestien-Pulver III
+      rechnet (Preis benannt). Erkennbar: Lauf 1 vom 05.12. hätte den Rundschild (322) statt Bestien-Pulver III
       (560) genommen, zehn Teile, +500. Gegenthese: Ein Teil für Punkte fehlt als Heilung im Endkampf. Widerlegt, wo der
       Wegtest ohne ihn trägt; sonst kommen die Punkte erst nach der Sicherheit.
     - P7 *Gelernte Steigung der LP-Punkte:* aus jeder Abrechnung je Brett die LP und ihre Punkte; die Steigung erst ab zwei
       verschiedenen LP. Ohne sie bewertet P6 nur Wettrüsten. Eine Abrechnung mit 0 Punkten zählt nicht: Unter einer
-      Schwelle werden die Punkte auf 0 gekappt (15.11.2026, Brett 1: 252 LP, 0 Punkte), und sie läge nicht auf der Geraden
-      (N5).
-  - *Offen (TODO, mit Konzeptstelle):*
-    - Entschieden (A1012), *Wegtest mit dem Laden vor dem Endkampf:* Gemessen über alle Spuren führten 44 von 60 Läden
+      Schwelle werden die Punkte auf 0 gekappt (15.11.2026, Brett 1: 252 LP, 0 Punkte), und sie läge nicht auf der Geraden.
+  - *Entschieden (A1012):*
+    - *Wegtest mit dem Laden vor dem Endkampf:* Gemessen über alle Spuren führten 44 von 60 Läden
       Heilung (73 %), der Laden vor dem Endkampf 28 von 38 (74 %); welcher, zeigt erst der Laden. Ohne Rast ginge Lauf 1
       in einem von vier Fällen mit der Wegrechnung „−44 %“ in den Endkampf. Die Rast kostet 1.000 Punkte sicher, ein
       verlorener Lauf rund 9.000; sie lohnt, sobald die Wahrscheinlichkeit zu fallen ohne Heilung über 43 % liegt. Diese
       Wahrscheinlichkeit ist unbelegt, die Wegrechnung sagt den Fall voraus: Die Rast bleibt (Sicherheit nach
       Wahrscheinlichkeit, seine Spielweise). Preis: 1.000 Punkte in etwa drei von vier solchen Läufen.
-    - Entschieden (A1012), *Schutzgegenstände beim Verkauf:* Auf der Sicherheitsskala ist ein Schutz null wert, wenn
+    - *Schutzgegenstände beim Verkauf:* Auf der Sicherheitsskala ist ein Schutz null wert, wenn
       deine LP und die gehaltene Heilung den schwersten Weg tragen; der Verkaufsrat nennt ihn nur, wenn sonst die Beute
       keinen Platz hat – die Alternative ist die Abwurffrage des Spiels, und die Marken zählen im letzten Laden für Punkte
       (P6). Kein Defekt. Dass K8 das Grimoire im Endkampf nahm, folgt daraus, dass dort jeder Gegenstand frei ist.
@@ -3420,24 +3478,22 @@ on a pack once a fight, all of them in the final fight (Crucible only)".
     Gegner greift nicht automatisch an; mehrere Gegner auf dich können Stapel kosten. Preis benannt.
   - Die Sammlung heilt den nächsten Zustand, auch einen harmlosen (Heavy). Nicht widerlegt; Preis: eine Sammlung. Das
     Serum ist für seinen Status sicher und geht deshalb vor.
-  - Ein Schadensgegenstand je Kampf vor dem Endkampf war eine Setzung (Zahl der Kämpfe unbekannt); seit A664 entscheidet
-    der Wert hier gegen den besten anstehenden Kampf („Über das Brett").
   - Ausgeliefert, und nichts ändert sich: Hält er keine dieser Gegenstände, oder erkennt RSR den Kampf nicht (Zeile
     „crucible fight …" fehlt), ruhen 8, 9, 12 und 13 und der Endkampf; die Spur zeigt beides.
   - Das Resistenzmittel hilft nur, wenn der Cast das Element trägt, das er anzeigt; ein Treffer, den nur BossModReborn
     ankündigt, nennt keines, dann wartet es. Preis benannt.
-- *Nicht in diesem Teil:* Die „Ungezähmten" Mittel (Ungezähmte Bestien-Stärkungsmittel und verwandte) legen dir selbst
-  Stun, Nightmare, Petrification, Blind oder Pollen auf – RSR setzt sie nie ein (Sicherheit). Das Horn der Rückkehr
-  belebt einen gefallenen Begleiter nur auf dem Brett, außerhalb eines Kampfes; welcher gefallen ist, könnten die LP je
-  Begleiter in `AgentXBMPetParty` zeigen – ob sie im Brett gefüllt sind, misst die Sonde aus K11 (A556). Bestien-Rauchbombe (Flucht über das Brett-Fenster), Auge des Diebs und des
-  Händlers (Beute und Marken, keine Wirkung im Kampf): kein Einsatz durch RSR. Grimoire der Zauberschmiede und des
-  Stahlstachels machen allen Schaden magisch oder physisch, auch den der Begleiter; ob das gegen einen Gegner hilft,
-  hängt an seinen Resistenzen (`PhysResistance`, `MagResistance` im Blatt, Bedeutung der Zahlen unbelegt) – kein
-  Einsatz, bis das belegt ist.
+- *Andernorts geregelt:* Die Ungezähmten Mittel legen dir selbst einen Zustand auf; RSR nimmt sie nur, solange
+  getragene Ausrüstung gegen genau diesen Zustand feit, Nightmare und Pollen nie (K8, „Ungezähmte Mittel", A673). Das
+  Horn der Rückkehr belebt einen gefallenen Begleiter außerhalb eines Kampfes („Horn der Rückkehr", A1019). Merchant's
+  Eye und Thief's Eye gehen vor dem Kampf, in dem sie sich lohnen, je eines je Kampf und nicht, solange ein
+  Gegenstandsbonus gehalten wird (K15, „Merchant's Eye und Thief's Eye", A908). Die Grimoires der Zauberschmiede und
+  des Stahlstachels gehen im Endkampf, sobald RSR auf dem Brett gemessen hat, dass sie den Schaden heben, ungemessen zum
+  Ende des Kampfs, nie nach einer Messung ohne Gewinn (K8, „Zauberbücher", A678). Die Bestien-Rauchbombe setzt RSR
+  nicht ein: Die Flucht wählt der Spieler am Gegnerfeld, der Weg zählt die gehaltenen Bomben (K10, „Flucht", A671).
 
 **Stufe 4: K6, Hörner im Hornfenster** (A561, A562, gebaut):
 - *Wann:* Das Hornfenster ist offen (`AgentXBMPetParty` aktiv, `Mode` 2), außerhalb des Kampfes, die Einstellung „Set
-  the battlehorns between fights for the next one" (B5) ist an; ihr Text nennt das Crucible jetzt. Ob RSR an ist, zählt
+  the battlehorns between fights for the next one" (B5) ist an; ihr Text nennt das Crucible. Ob RSR an ist, zählt
   nicht; K7, die Rast und der Laden laufen ebenso als Dienst außerhalb des Kampfes (Konzept 03, „Vierte Invariante").
   Grund (Fall A576): Lief die Wahl nur bei eingeschaltetem RSR, blieben die Hörner, wie sie standen, denn RSR war vor
   dem Hornfenster stets schon aus (30 s nach dem Kampf, Gebietswechsel; seine Meldung, 05.11.2026); ebenso K7, die
@@ -3540,7 +3596,7 @@ on a pack once a fight, all of them in the final fight (Crucible only)".
   mit allen vier (`CrucibleBoard.PetRank`), mit dem Schalter des Agenten wie `IsPetOverSyncedRank`: so liest es
   denselben Rang, den das „+" vergleicht; Hornwahl und Laststufe rechnen daraus den angeglichenen (`FightingRank`).
   Am 14.11.2026 stand das „+" je Begleiter verschieden (elf mit, einer ohne), bei Rang 0 für alle: Der Schalter des
-  Agenten stand dort auf 0, und `PetRank` liest das Feld der echten Ränge (Schluss aus der Spur, unabhängige Prüfung
+  Agenten stand dort auf 0, und `PetRank` liest das Feld der echten Ränge (Schluss aus der Spur,
   A804). *Folge:* Die Laststufe des Kaders (A729, „crucible team rank …") lernt je Rangstufe; an Rang 0 brach sie ab und
   lief nie (Fall A803). Auch das Bestiarium zeigt den echten Rang (sein Hinweis vom 14.11.2026, sein Bild: Cu Sith „RANG
   11", Schaudermilbe „RANG 6"); die Feldnotiz von Daedalus vom 31.10.2026, es zeige ihn nicht, ist damit widerlegt. Das
@@ -3548,7 +3604,7 @@ on a pack once a fight, all of them in the final fight (Crucible only)".
   Fensterspur vom 14.11.2026). Das Brett nennt
   Synchronrang und empfohlenen Rang (`XBMContent`, Spalten 36 und 35, der empfohlene ist der Wert minus 2: erstes Brett
   1 und 5, zweites 6 und 10, drittes 11 und 15, Erstes Meisterbrett 16 und 20, Zweites 21 und 25).
-  *Was falsch war (A796):* (1) Der *Kern* der gierigen Wahl sollte bis zum letzten Begleiter reichen, der eine Schwäche
+  *Grund (Fall A796):* (1) Der *Kern* der gierigen Wahl sollte bis zum letzten Begleiter reichen, der eine Schwäche
   neu abdeckt (A698); der Code zählte jeden, der überhaupt eine Schwäche des Bretts trifft – bei abnehmendem Gewicht ist
   das fast jeder, der Kern war der ganze Kader. Darum blieb die Verkleinerung nach Punkten aus. (2) Der Tausch zum
   Leveln tauschte nur eins gegen eins und nur, wo der Ersatz jede Schwäche trifft, die im Kader nur der Ersetzte trifft;
@@ -3657,7 +3713,7 @@ on a pack once a fight, all of them in the final fight (Crucible only)".
   Rangstufe fallen die Lasten des Spielers je Kampf auf die schwersten aller Läufe zurück, gemessen mit stärkeren Kadern –
   Bonuswahl (K15) und Wegtest rechnen dann zu günstig; die Heilung unter der Trankschwelle (K8) bleibt.
   Gibt es keinen Begleiter unter 25 mehr, gilt die Größe nach Punkten (Score). *Größe und Punkte:* Die Punktzahl änderte
-  die Erfahrung ab Rang 8 nicht (oben, „Zusammengeführt"); unter Level bringt eine Stufe In Unterzahl also keine
+  die Erfahrung ab Rang 8 nicht („Zusammengeführt"); unter Level bringt eine Stufe In Unterzahl also keine
   Erfahrung, und die Größe folgt allein den Begleitern bis zum Cap (seine Wertung: „viele begleiter mitnehmen lohnt für
   das leveln").
   *Einstellung:* das Ziel des Laufs „Level" (unten), ab Werk. Die anderen Ziele bilden den Kader ohne Nachzügler.
@@ -3706,7 +3762,7 @@ on a pack once a fight, all of them in the final fight (Crucible only)".
   *Anforderungen (seine Worte vom 14. und 15.11.2026 → prüfbares Kriterium → Stelle → Messweg):*
   | # | Seine Angabe | Kriterium | Stelle | Messweg |
   |---|---|---|---|---|
-  | Z1 | „einen von drei buttons auswählen, und begleiterauswahl basiert darauf" (Vorschlag) | drei Ziele im Kaderfenster | `CrucibleTeamWindow`, `CrucibleGoal` | Spur „crucible team: goal …": das gespielte Ziel; ist das gewählte hier nicht angeboten, nennt die Zeile es am Ende (A1031; bis dahin nannte sie das gewählte, am 07.12.2026 „Level“ bei gespieltem Safe win) |
+  | Z1 | „einen von drei buttons auswählen, und begleiterauswahl basiert darauf" (Vorschlag) | drei Ziele im Kaderfenster | `CrucibleTeamWindow`, `CrucibleGoal` | Spur „crucible team: goal …": das gespielte Ziel; ist das gewählte hier nicht angeboten, nennt die Zeile es am Ende (A1031) |
   | Z2 | „beim leveln werden alle plätze mit begleitern unter dem levelcap aufgefüllt" | unter Level jeder Platz an einen Begleiter mit echtem Rang bis zum Cap (A822), solange es sie gibt | `LevelTeam` | Spur: Rang und „levels" je Begleiter |
   | Z3 | „wenn nicht genug … unter levelcap …, wird geprüft, ob das erfolgreiche bestehen des brettes gefährdet ist, dann mit den niedrigsten begleitern über cap auffüllen, bis keine gefährdung mehr" | fehlen Begleiter unter dem Cap, füllen die rangniedrigsten am oder über dem Cap nur, solange der Kader gefährdet ist | `LevelTeam`, `TeamEndangered` | Fensterhinweis „… at or above it against danger" |
   | Z4 | „die niedrigsten begleiter vorrang, ausser wichtige gründe … nur, wenn sonst das erfolgreiche bewältigen des brettes in frage gestellt ist"; „also die summe aller niedrigen begleiter" | einziger Grund gegen einen niedrigen ist die Gefährdung, gemessen am ganzen Kader | `TeamEndangered` | wie Z3 |
@@ -3729,7 +3785,7 @@ on a pack once a fight, all of them in the final fight (Crucible only)".
   | Z21 | „die erreichte punktzahl war nicht akzeptabel“ (Rüge, 05.12.) | der letzte Laden vor dem Endkampf wählt Ausrüstung nach Punkten (Wettrüsten, LP am Ende je gelernter Steigung), nach zweitem Leben und Deckung gegen tödliche Zustände | `PointPicks`, `RankOffers(lifeAndCoverOnly)`, `HpPointsPerHp` | Spur „crucible shop: … points before the final fight …“, „crucible result: … HP at the end brought …“ |
   | Z22 | wie Z21 | überzählige Heilung geht im Endkampf erst im Fenster vor seinem Ende; unter der Trank-Linie heilt Regel 1 sofort | `SpareHeal` | Spur „crucible item: … the final fight ends in …“ |
   | Z23 | „wofür waren die immunitätstränke am ende gedacht?“ (Frage, 05.12.) | K8 setzt ein Serum gegen jeden Zustand des laufenden Kampfes, gegen den der Laden es kauft; Laden, Tausch und Verkauf lesen die Kämpfe auf dem Weg | `AgainstAilments`, `BoardLoad` | Spur „crucible item: … against … in this fight“ |
-  | Z24 | „ich habe den opferring verkauft, weil du es anscheinend nicht konntest“ (Hinweis, 05.12.) | „Buy“ hält vor einem Tausch an, solange kein Platz frei ist; jede Empfehlung mit Grund | `BuyNext`, `_shopSwap` | Spur „… waits for the sale of … - stopped“ |
+  | Z24 | „ich habe den opferring verkauft, weil du es anscheinend nicht konntest“ (Hinweis, 05.12.) | „Buy“ hält vor einem Tausch an, solange kein Platz frei ist; jede Empfehlung mit Grund | `BuyNext`, `_shopSwaps` | Spur „… waits for the sale of … - stopped“ |
   | Z25 | „ebenso jeden kampf … analysieren …, dabei auch die adds des gegners beachten“ (05.12.) | ein Schadensgegenstand geht sofort, wenn die Gegner in seiner Reichweite deinen Begleiter schneller töten, als sie fallen, und der Wurf so viele tötet, dass er die übrigen überlebt | `DamageItem` | Spur „crucible item: … saves …“ |
   | Z26 | „ziel ist es, legendär und besser zu erreichen. score soll darauf hinarbeiten“ (Vorgabe, 13.12.) | unter Score der Kader mit den meisten Punkten, den die gemessenen Verluste tragen: verkleinert nur auf eine Größe, die Punkte bringt, und dort die größte – Rollen, dann je Schwäche der stärkste, der sie trifft, dann die Stärksten nach LP auf dem Kampfrang (A807); in voller Größe nach Kampfrang und Schwäche, gegen gemessene Gefahr der Tausch nach LP | `ScoreTeam`, `ChooseTeam` | Spur „crucible team: size - Score: …“ |
   | Z27 | „safewin soll im gegenzug zu leveling nur dann zu levelnde begleiter hinzufügen, wenn es dennoch safe ist“ (Präzisierung von Z5, 13.12.) | Safe win nimmt einen Begleiter, der levelt, nur, solange der Kader nicht gefährdet ist; gemessen gefährdet oder ungemessen tritt an seine Stelle ein stärkerer | `RecommendCrucibleTeam` (Safe win), `Strengthen` | Spur „crucible team: size - Safe win: …“ |
@@ -3766,22 +3822,22 @@ on a pack once a fight, all of them in the final fight (Crucible only)".
   nach dem anderen, bis er nicht mehr gefährdet ist – nicht der stärkste. *Stärker* heißt mehr LP auf dem Rang, mit dem
   er kämpft (die Größe, an der die Gefährdung hängt); wer unter dem empfohlenen Rang steht, zählt 0. Der Rang allein
   taugt nicht: Auf Rang 10 reicht die VIT von 130 (Baumhörnchen, Mandragora, Uragnit) bis 197 (Eisgolem, Kobra), und ein
-  Büffel auf Rang 7 hat mehr LP als ein Baumhörnchen auf Rang 8 (A807, unabhängige Prüfung, hoch). Ohne gezeigtes
+  Büffel auf Rang 7 hat mehr LP als ein Baumhörnchen auf Rang 8 (A807). Ohne gezeigtes
   Verhältnis LP/VIT zählt der Kampfrang. Er ersetzt den schwächsten Platz (die wenigsten LP; bei gleichen der spätere in
   der Reihenfolge, also der, den die Reihenfolge zuletzt wollte), für den einer außerhalb mehr LP hat und dieselbe Rolle
-  trägt, wo der Platz eine hält – so auch der Text der Einstellung „Goal of a Crucible run …“ (A807: vorher war jeder Rollenträger
-  ausgenommen – ein Heiler auf Rang 7 blieb auch, wenn ein Heiler auf Rang 10 zu Hause stand). *Eine Rolle muss kämpfen:* Die Hornwahl
+  trägt, wo der Platz eine hält – so auch der Text der Einstellung „Goal of a Crucible run …“ (A807: Wäre jeder Rollenträger
+  ausgenommen, bliebe ein Heiler auf Rang 7 auch, wenn ein Heiler auf Rang 10 zu Hause steht). *Eine Rolle muss kämpfen:* Die Hornwahl
   setzt einen Begleiter unter dem empfohlenen Rang nur ein, wenn weniger andere leben als Hörner da sind (K6); ein
-  Heiler dort fehlte vor dem Boss (unabhängige Prüfung A806, hoch). Darum nimmt jede Rolle zuerst einen Begleiter ab dem
+  Heiler dort fehlte vor dem Boss (A806). Darum nimmt jede Rolle zuerst einen Begleiter ab dem
   empfohlenen Rang – unter Level und Safe win davon den rangniedrigsten, unter Score den stärksten –, einen darunter nur,
   wo keiner ab ihm die Rolle trägt. *LP eines Begleiters (A807):* die gezeigten, wo das Teamfenster ihn im Kader zeigt;
   sonst seine VIT auf dem Rang, mit dem er auf diesem Brett kämpft, mal dem Verhältnis von LP zu VIT der gezeigten
   Begleiter, abgerundet. Das Verhältnis kommt aus dem Spiel, nicht als Zahl in den Code: das kleinste, das das Fenster
   gerade zeigt (6,7 in allen 57 Paaren; das kleinste, weil ein veralteter zu niedriger Rang das Verhältnis eines Paars
   hebt und dann jedem anderen zu viele LP gäbe); zeigt das Fenster keinen Begleiter mit bekanntem Rang, ist die
-  Gefährdung unbekannt. Damit macht ein Tausch den Kader messbar stärker, wenn der neue mehr LP hat (oben). Vorher setzte die
-  Prüfung für jeden nicht gezeigten die kleinsten gezeigten LP an: Ein stärkerer brachte so keine LP, und Level und
-  Safe win tauschten bei gemessener Gefährdung jeden Platz ohne Rolle (unabhängige Prüfung A806, mittel).
+  Gefährdung unbekannt. Damit macht ein Tausch den Kader messbar stärker, wenn der neue mehr LP hat (*Tausch gegen Gefährdung*). Mit
+  den kleinsten gezeigten LP für jeden nicht gezeigten brächte ein stärkerer keine LP, und Level und Safe win tauschten
+  bei gemessener Gefährdung jeden Platz ohne Rolle (A806).
   | Ziel | Reihenfolge nach den Rollen | Auffüllen | Unbekannte Gefährdung |
   |---|---|---|---|
   | Level | unter dem Cap zuerst, dann der niedrigste Rang; bei gleichem Rang wer eine Schwäche neu abdeckt, dann der Schwächenwert, dann wer im letzten Lauf fehlte | jeder Platz unter dem Cap; fehlen welche, die niedrigsten am oder über dem Cap, bis nicht gefährdet; ist auch ein voller Kader unter dem Cap gefährdet, tritt an die Stelle des schwächsten Platzes der rangniedrigste außerhalb, der mehr LP hat (eine Rolle nur gegen dieselbe) – zuerst unter dem Cap, dann am oder über ihm –, bis nicht gefährdet | als gefährdet beim Auffüllen (volle Größe); kein Tausch eines Kaders unter dem Cap (Z2) |
@@ -3799,9 +3855,9 @@ on a pack once a fight, all of them in the final fight (Crucible only)".
       Bretts der Begleiter mit den meisten LP auf dem Kampfrang, der sie neu trifft, dann die übrigen nach LP (A807).
       Grund der Reihenfolge: Der Kern (Rollen und jede Schwäche, A698) ist die kleinste Zahl, die Score prüft. Ordnet man
       nur nach LP, rückt ein Begleiter, der als einziger eine Schwäche trifft, nach hinten, der Kern reicht bis zu ihm,
-      und keine Punktstufe wird je geprüft (Befund der unabhängigen Prüfung, A1059). Je Schwäche der stärkste hält den
+      und keine Punktstufe wird je geprüft (A1059). Je Schwäche der stärkste hält den
       Kern so klein wie die Schwächen und so stark wie möglich.
-    - *Volle Größe:* Bringt keine tragende Größe Punkte, wählt Score die volle Größe wie zuvor nach Kampfrang und
+    - *Volle Größe:* Bringt keine tragende Größe Punkte, wählt Score die volle Größe nach Kampfrang und
       Schwäche (mehr Treffer auf Schwächen, kürzere Kämpfe), und nur solange dieser Kader gemessen gefährdet ist, tritt an
       den Platz mit den wenigsten LP der erste Stärkere von außen (`Strengthen`, wie bei Safe win). Sein Kader umfasst
       mehr als 14 Begleiter (Score und Safe win wählten am 13.12. verschiedene 14); eine reine LP-Reihenfolge hätte bei
@@ -3817,9 +3873,8 @@ on a pack once a fight, all of them in the final fight (Crucible only)".
       Kader steht, gegen das Reihum (Z9) und die Schwäche; in Vitalität sind beide gleich. Die Tragfähigkeit selbst rechnet
       weiter in LP.
     - *Angebot:* Score gilt als angeboten, wenn ein Begleiter den Cap erreicht hat oder der Kader, den Score spielen
-      würde, gemessen nicht gefährdet ist. Vor A1059 prüfte das Angebot den kleinsten tragenden Kader, auch wo Score ihn
-      nicht spielte.
-    - Safe win wählt seit A1060 zuerst denselben Kader (unten, Z28). Jede Kaderwahl schreibt ihre Begründung als Zeile „crucible team: size - …“
+      würde, gemessen nicht gefährdet ist.
+    - Safe win wählt zuerst denselben Kader (A1060, Z28). Jede Kaderwahl schreibt ihre Begründung als Zeile „crucible team: size - …“
       in die Spur, einmal je Fenster und bei jeder Änderung; die Score-Zeile nennt die gewogenen Verluste, auch beim Team
       einer Gattung.
   - *Im Kampf, 13.12.2026* (Build 96b5e9701, Brett 3, Sync 15, drei Läufe, zwei mit Score, einer mit Safe win):
@@ -3831,8 +3886,7 @@ on a pack once a fight, all of them in the final fight (Crucible only)".
     - Level war nicht angeboten: Kein Begleiter stand unter der Levelgrenze 16. Damit wählte das Kaderfenster unter
       jedem Ziel 14 Begleiter, und die Wertung bekam unter jedem Ziel dieselben Boni.
   - *Ursache 1, Reihenfolge:* Score ordnete „die Stärksten“ nach dem Kampfrang. Über dem Sync kämpfen alle mit dem Sync,
-    also waren alle gleich stark; es entschied die Schwäche, nicht die LP. A807 hatte „stärker“ für den Tausch schon als
-    „mehr LP auf dem Kampfrang“ gefasst; die Score-Reihenfolge war dahinter zurückgeblieben.
+    also waren alle gleich stark; es entschied die Schwäche, nicht die LP.
     - *Wirkung:* Der schwerste gemessene Einsatz auf Rang 15 kostete 2.943 LP, so viel, wie die meisten Begleiter auf
       diesem Rang haben. Er gilt nur getragen, wenn ein Begleiter mit mehr LP im Kader steht: Ein Einsatz mit genau
       seinen LP ist einer, in dem er fiel.
@@ -3872,8 +3926,7 @@ on a pack once a fight, all of them in the final fight (Crucible only)".
   - *Safe win (Z27, Z28, A1060):* Grund (Fall A1060): Volle Größe mit den Rangniedrigsten erfüllte Z27 (ein
     Nachzügler nur, solange sicher), aber nicht seine Frage, warum Safe win keinen besseren Rang bringt als Level:
     Ein Kader aus den Niedrigsten bekommt nie die Punkte für In Unterzahl und wählt nicht nach Schwächen, auch wo alle
-    über dem Cap mit demselben Rang kämpfen (Brett 3: Rang 16 vor 17, beide kämpfen mit 15). Meine Aussage in A1059,
-    die Bauart erfülle den Auftrag schon, ist widerrufen (C249).
+    über dem Cap mit demselben Rang kämpfen (Brett 3: Rang 16 vor 17, beide kämpfen mit 15).
     - *Geltender Stand:* Safe win wählt zuerst den Kader von Score nach der Hüllkurve (Größe nach Punkten, Team einer
       Gattung, volle Größe nach Kampfrang und Schwäche), kleiner als die volle Größe aber nur auf eine Größe, die auf
       diesem Brett gemessen getragen hat (A1062, unten); nie nach der Chance von Z29. Ist er nicht gemessen ungefährdet – gefährdet oder ungemessen –, tritt an die Stelle
@@ -3908,7 +3961,7 @@ on a pack once a fight, all of them in the final fight (Crucible only)".
       ohne Punkte (oben), und keiner steht unter der Levelgrenze: Safe win wählt dann denselben Kader wie Score, nur
       ungemessen mit Tausch. Sichtbar an der Zeile „crucible team: size - Safe win: …“.
   - *Optionen:*
-    - (0) *Wie bisher.* Score bleibt auf Brett 3 bei 14, und die Spur sagt nicht warum.
+    - (0) *Nullvariante.* Score bleibt auf Brett 3 bei 14, und die Spur sagt nicht warum.
     - (a) *LP-Reihenfolge und Größe nach Punkten* (gewählt). Stärken: Die Gefährdungsprüfung bekommt die Begleiter, die
       sie tragen; ohne Punkte wird nicht verkleinert, innerhalb einer Stufe die größte Zahl. Schwäche: Ein Begleiter mit
       vielen LP, der keine Schwäche trifft, verlängert Kämpfe. Beseitigt für die volle Größe: Dort wählt Score nach
@@ -3924,8 +3977,8 @@ on a pack once a fight, all of them in the final fight (Crucible only)".
       Begleiter.
     - (c) *Nur die Werte der laufenden Version lesen.* Dann trügen es auf Brett 3 fünf. Verworfen: Die übernommenen Werte
       gelten schützend bis zu ihrer Widerlegung; das ist seine Entscheidung „asymmetrisch“ (Konzept 13, Stufe 6).
-    - (d) *Score nimmt mehr Gefahr für Legendary.* Verworfen in A1059; seit Z29 (seine Präzisierung vom 13.12.2026)
-      gebaut mit der Schranke „Gewinnchance über 50 %“, unten, „Score mit Risiko“.
+    - (d) *Score nimmt mehr Gefahr für Legendary.* Gebaut mit der Schranke „Gewinnchance über 50 %“ (Z29, seine
+      Präzisierung vom 13.12.2026; „Score mit Risiko“).
   - *Falsifikation:*
     - (1) *Kein Defekt:* Widerlegt am 13.12.: Score kam mit 14, ohne Grund in der Spur. Die Ordnung nach Kampfrang
       widersprach A807.
@@ -3944,11 +3997,10 @@ on a pack once a fight, all of them in the final fight (Crucible only)".
     Begleiter, lernt `RecordFamiliarLoss` den Einsatz mit allen LP, die er hatte; dieser Einsatz ist danach nur getragen,
     wenn ein Begleiter mit mehr LP im Kader steht, und Score wählt im nächsten Lauf auf diesem Brett und dieser Rangstufe
     größer oder stärker. Preis: ein gefallener Begleiter je Brett und Rangstufe, im Lauf, in dem es geschieht (dort
-    fallen „keine Verluste“ und „alle mit vollen LP“ weg). Vor A1059 verkleinerte Score auf jede tragende Zahl; A1059
-    verkleinert seltener. Messweg: die Zeile
+    fallen „keine Verluste“ und „alle mit vollen LP“ weg). Messweg: die Zeile
     „crucible board N: the familiars lost …“ eines Laufs mit kleinerem Kader gegen die Zahl, mit der er gewählt wurde.
     Vorhersagen `predictions/2026-12-13.json`, „crucible-team-size-line-form“ und „crucible-team-safe-win-line-form“.
-  - *Score mit Risiko, Safe win nur auf gemessene Größen* (sein Auftrag vom 13.12.2026, Z29; Prüfbefund zu Z28; A1062):
+  - *Score mit Risiko, Safe win nur auf gemessene Größen* (sein Auftrag vom 13.12.2026, Z29; Z28; A1062):
     - *Geltender Stand:*
       - *Messung je Lauf* (`CrucibleFamiliarRuns`, Konzept 13): Je Brett hält RSR die letzten fünf Läufe einzeln:
         Rangstufe des Kaders (wie `TeamRank`), Kadergröße, gefallene Begleiter, Ausgang und in der Reihenfolge des Laufs
@@ -3978,31 +4030,31 @@ on a pack once a fight, all of them in the final fight (Crucible only)".
         gewonnenem Lauf: In Unterzahl (`XBMContent.BonusPoints`) und, gemittelt über ihre gewonnenen Läufe, die Punkte
         nach Stürzen (Keine Verluste bei keinem, Minimale Verluste III, II, I bei einem, zwei, drei; Zeilen 3 bis 0). Bei
         Gleichstand die größere. Ist das die volle Stufe (keine Punkte für In Unterzahl gegenüber der vollen Größe),
-        wählt Score die volle Größe wie bisher (Kampfrang, Schwäche, Tausch gegen gemessene Gefahr). Ohne Chance – zu
+        wählt Score die volle Größe wie unter *Volle Größe* (Kampfrang, Schwäche, Tausch gegen gemessene Gefahr). Ohne Chance – zu
         wenige Läufe – die Hüllkurve mit einem in Reserve (A1059). Level ohne Begleiter, der zurückliegt, wählt wie Score
         (seine Vorgabe, „Ohne Begleiter unter Rang 25 wählt Level wie Score“), also mit derselben Chance.
       - *Angebot:* Score gilt als angeboten, wenn ein Begleiter den Cap erreicht hat, der gewählte kleinere Kader eine
         Chance über der Hälfte hat, oder der Kader gemessen nicht gefährdet ist.
-      - *Safe win (Prüfbefund hoch zu Z28):* Verkleinert für Punkte nur auf eine Größe, die auf diesem Brett gemessen
+      - *Safe win (Z28):* Verkleinert für Punkte nur auf eine Größe, die auf diesem Brett gemessen
         getragen hat: ein gewonnener Lauf ohne gefallenen Begleiter mit höchstens dieser Größe und derselben oder einer
         schwächeren Rangstufe. Die Hüllkurve mit einem in Reserve gilt zusätzlich. Ohne solchen Lauf bleibt die volle
         Größe; für Punkte extrapoliert Safe win nicht. Gegen Gefahr gilt eine Ausnahme: Ist der volle Kader nach der
         Hüllkurve gefährdet, nimmt Safe win die größte kleinere Größe, die gemessen getragen hat und die Hüllkurve trägt;
-        gibt es keine, die größte, die die Hüllkurve trägt (Code-Review A1062: Dasselbe Modell, das den vollen Kader
+        gibt es keine, die größte, die die Hüllkurve trägt (A1062: Dasselbe Modell, das den vollen Kader
         gefährdet nennt, nennt die kleinere sicher; den gefährdeten zu spielen wäre nach ihm das größere Risiko). Die
         kleinste tragende Zahl für die festen Plätze (unten) ist die der Hüllkurve, unabhängig davon, ob sie gemessen ist:
         Sie sagt, wie viele Kämpfer die Verluste brauchen, nicht ob verkleinert wird.
-      - *Team einer Gattung:* Unter Score zählt dieselbe Chance, wo sie vorliegt; ohne sie wie bisher. Unter Safe win nur
+      - *Team einer Gattung:* Unter Score zählt dieselbe Chance, wo sie vorliegt; ohne sie die Hüllkurve mit einem in Reserve. Unter Safe win nur
         ein Team, das gemessen nicht gefährdet ist, jeder Größe; unter den zulässigen das mit den meisten Punkten
-        (Prüfbefund mittel: Prüft Safe win nur das beste, fällt es ohne Rückfall auf den gemischten Kader zurück, und
+        (A1062: Prüft Safe win nur das beste, fällt es ohne Rückfall auf den gemischten Kader zurück, und
         ein gefährdetes Team voller Größe geht durch).
-      - *Nachzügler unter Safe win:* nur hinter dem Kern und hinter der kleinsten tragenden Zahl (`Fixed`, Prüfbefund
-        mittel: hinter dem Kern allein reicht nicht); nie auf den Platz des letzten Treffers einer Schwäche des Bretts
-        (Prüfbefund niedrig); jeder Nachzügler steht im Fenster als „levels“ (Prüfbefund niedrig).
+      - *Nachzügler unter Safe win:* nur hinter dem Kern und hinter der kleinsten tragenden Zahl (`Fixed`;
+        hinter dem Kern allein reicht nicht); nie auf den Platz des letzten Treffers einer Schwäche des Bretts
+        ; jeder Nachzügler steht im Fenster als „levels“.
       - *Spur:* Die Zeile „crucible team: size - Score: …“ nennt bei einer Wahl nach Chance Größe, gewonnene von
         gezählten Läufen, ob nur gemessene zählen, und die Punkte. Jeder geschriebene Lauf steht als Zeile „crucible
         board N: run recorded - …“ mit seinem Ausgang.
-    - *Was Score auf Brett 3 damit erreichen kann* (die drei Läufe vom 13.12.2026 nachgebildet; Skript im Notizordner,
+    - *Was Score auf Brett 3 damit erreichen kann* (die drei Läufe vom 13.12.2026 nachgebildet,
       A1062): Die Läufe sind nicht einzeln gespeichert. Nachgebildet aus den LP der Begleiter in den Zeilen „crucible agents“
       der Spur: jeder Rückgang eines Begleiters zwischen zwei Zeilen als Einsatz. Lauf 1 (ab der Fortsetzung, also nicht
       jeder Einsatz erfasst): 8 Einsätze, 6.188 LP; Lauf 2: 9, 7.022 LP; Lauf 3: 13, 11.098 LP. Lauf 3 deckt sich mit dem sauber
@@ -4014,14 +4066,14 @@ on a pack once a fight, all of them in the final fight (Crucible only)".
       - Mit den übrigen Boni dieser Läufe (Grundpunkte 8.460 bis 8.985, Boni 3.000 bis 3.500) ergäbe das rund 14.000
         bis 15.000 Punkte, mit dem Team einer Gattung (750) bis rund 15.700; mit 3 Begleitern (4.250) rund 15.700 bis
         16.700 und 17.450. [Schätzung: Legendary (17.875) liegt auf Brett 3 über dem, was die Größe allein bringt; der
-        Rest liegt am Grad des Laufs und an Boni, die nicht an der Größe hängen (oben, „Was Score auf Brett 3 erreichen
+        Rest liegt am Grad des Laufs und an Boni, die nicht an der Größe hängen („Was Score auf Brett 3 erreichen
         kann“).]
     - *Grundlagen:*
       - Der Lauf ist verloren, wenn der Spieler fällt; ein gefallener Begleiter kostet Punkte, nicht den Lauf
         (`XBMScoreBonus` 0 bis 3: „Clear the board with 3 incapacitated familiars“ bis „no incapacitated familiars“,
         xivapi, gelesen 13.12.2026). Ein Brett mit gefallenen Begleitern wird also abgeschlossen.
       - Punkte: Keine Verluste 1.000, Minimale Verluste III (einer gefallen) 750, In Unterzahl 1.250, 2.500 und 4.250
-        (Brett 3, `XBMContent.BonusPoints`; oben, „Boni“). Ein gefallener Begleiter kostet also 250, ein Stufensprung
+        (Brett 3, `XBMContent.BonusPoints`; „Boni“). Ein gefallener Begleiter kostet also 250, ein Stufensprung
         der Größe 1.250 bis 1.750.
     - *Gewinnchance, was sie misst:* Ein gemessener Lauf zählt mit seinem Ausgang. Eine Wiedergabe zählt nur, wo kein
       Begleiter fiele: Das ist eine untere Schranke des Siegs, solange der Spieler nicht fällt, während seine Begleiter
@@ -4048,7 +4100,7 @@ on a pack once a fight, all of them in the final fight (Crucible only)".
         fünf Läufe geben eine grobe Chance (0, 20, … 100 %). Chancen: Mit jedem Lauf in kleinerer Größe misst Score genau
         die Größe, die es spielt. Bedrohungen: ein Patch, der die Lasten ändert (der Ring braucht fünf Läufe, bis er nur
         noch die neue Version hält).
-      - (C′) *Wie C, dazu Wiedergabe mit Rast an den Rastplätzen des Laufs* (verworfen nach Prüfbefund): Die Rast
+      - (C′) *Wie C, dazu Wiedergabe mit Rast an den Rastplätzen des Laufs* (verworfen, A1062): Die Rast
         wählt K10 nur, wo der Spieler die Rast trägt, und den Klick macht der Spieler; nichts sagt K10, dass Score auf
         sie gebaut hat. Eine Größe, die nur mit Rast die Mehrheit trägt, läge ohne sie bei höchstens der Hälfte – unter
         Z29.
@@ -4059,7 +4111,7 @@ on a pack once a fight, all of them in the final fight (Crucible only)".
         Schwäche, dauern Kämpfe länger. Nicht widerlegt. Abfang: Der Lauf in kleiner Größe wird selbst gemessen; ein
         Sturz kostet 250 und geht in die Punkte ein, ein verlorener Lauf schaltet die Wiedergaben dieser und jeder
         größeren Größe ab, bis er aus dem Ring fällt. Preis: ein verlorener Lauf, bevor die Größe gesperrt ist.
-      - *Die Wiedergabe ist zu günstig* (Prüfbefund): Die Einträge kennen keine Kampfgrenzen; zwei Einsätze desselben
+      - *Die Wiedergabe ist zu günstig* (A1062): Die Einträge kennen keine Kampfgrenzen; zwei Einsätze desselben
         Kampfs können auf einen Begleiter fallen. Im Spiel teilen sich weniger Begleiter einen Kampf ebenso. Ein Einsatz,
         in dem ein Begleiter fiel, zählt nur seine LP bis zum Sturz; deshalb geht ein Lauf mit Sturz nie als Wiedergabe
         ein, nur als gemessener Lauf seiner eigenen oder einer größeren Größe.
@@ -4067,7 +4119,7 @@ on a pack once a fight, all of them in the final fight (Crucible only)".
         [Schätzung: mit gleichverteiltem Vorwissen P(Chance > 50 %) ≈ 0,88 bei 2 von 2, 0,69 bei 2 von 3, 0,66 bei 3 von
         5]. Z29 verlangt eine Schwelle, keine Konfidenz; die Mehrheit der gezählten Läufe ist die strengste Lesart, die
         mit fünf Läufen prüfbar ist. Mehr Läufe hielten einen Patch länger fest (Bedrohung oben).
-      - *Safe win wird wieder 14* (Preis des Prüfbefunds): Solange Score keine kleinere Größe gemessen hat, verkleinert
+      - *Safe win wird wieder 14* (Preis von Z28): Solange Score keine kleinere Größe gemessen hat, verkleinert
         Safe win nicht mehr. Das ist die Ordnung von Z28: sicher vor Punkten.
     - *Falsifikation:*
       - (1) *Kein Defekt:* Widerlegt: Score blieb am 13.12. bei 14 (A1059), Z29 verlangt Risiko bis 50 %.
@@ -4095,9 +4147,9 @@ on a pack once a fight, all of them in the final fight (Crucible only)".
   (K15) und Wegtest rechnen dann zu günstig, die Heilung unter der Trankschwelle (K8) bleibt. Die Größe nach Punkten
   bringt In Unterzahl, wo Score oder Level ohne Nachzügler unter sieben bleibt. Das Reihum vergleicht mit dem Kader beim
   Öffnen des Fensters (A806), nicht mit dem nach „Apply". Die Abrechnung hebt den gelernten Rang (A799). Die Punkte von
-  In Unterzahl und des Teams einer Gattung liest das Kaderfenster für das Brett des Agenten (A807); vorher fragte es das
-  Brett, auf dem der Spieler steht – im Kaderfenster keines –, bekam 0, und weder die kleinere Größe noch ein Team einer
-  Gattung brachte je einen Punkt.
+  In Unterzahl und des Teams einer Gattung liest das Kaderfenster für das Brett des Agenten (A807): Das Brett, auf dem
+  der Spieler steht, gibt es im Kaderfenster nicht; mit ihm brächten weder die kleinere Größe noch ein Team einer
+  Gattung je einen Punkt.
   *Falsifikation:* (1) *Kein Defekt:* widerlegt – am 14.11.2026 (Builds 13e4a15d0 und fcd5c89c3) blieben die Begleiter
   unter dem Cap bis auf zwei zu Hause, er wählte selbst. (2) *Bauart falsch – die Gefährdung misst nur die Verluste der
   Begleiter, nicht den Spieler:* Der Spieler ist im Brett durch K8, K15 und den Wegtest geschützt, die mit seinen eigenen
@@ -4110,12 +4162,10 @@ on a pack once a fight, all of them in the final fight (Crucible only)".
   (Fall A807; seine Läufe vom 14.11.2026: Verluste je Kampf gelernt, je Brett keiner, Teamrang nie gelesen, alle
   Tabellen „by rank" leer). Der erste Endkampf je Brett lehrt ihn (A807); bis dahin gilt der Kader als ungemessen
   (Preis: ein Lauf je Brett ohne Größe nach Punkten unter Score, unter Safe win der stärkste Kader).
-  *Vorhersage:* „level-core-low" (A805) und „level-below-cap" (A806) galten Brett 2, und die Zeile „crucible team: goal
-  Level - requested …" nennt das Brett nicht. Auf Brett 3 schlugen beide an, obwohl die Wahl stimmte; beide sind
-  entfernt (A1024). Die Wahl der niedrigsten unter der Grenze beurteilt die Auswertung eines Uploads von Hand, am
+  *Vorhersage:* Die Wahl der niedrigsten unter der Grenze beurteilt die Auswertung eines Uploads von Hand (A1024), am
   06.12.2026 auf Brett 3 bestätigt: angefordert Rang 14 und 15, liegen blieben die auf Rang 16. „board-familiar-loss" (A807, neu gefasst A1036): Die Zeile
   „crucible board N: the familiars lost …" steht nur, wenn der Lauf einen neuen Höchstwert speichert; die Vorhersage prüft
-  deshalb ihre Form, nicht ihr Erscheinen nach jeder Abrechnung; „team-rank-step-runs" (A803) wird damit erstmals beurteilbar: „crucible team rank …" auf jedem Brett.
+  deshalb ihre Form, nicht ihr Erscheinen nach jeder Abrechnung; „team-rank-step-runs" (A803) ist damit beurteilbar: „crucible team rank …" auf jedem Brett.
 - *Angebotene Ziele (A821):* Das Kaderfenster bietet nur Ziele an, die auf diesem Brett tragen.
   - *Seine Vorgaben (15.11.2026):* „wenn im brett alle begleiter über der maximalstufe des brettes sind, dann leveln nicht
     mehr anbieten" und „umgekehrt, wenn im brett kein begleiter auf maximalstufe ist, dann bonus nur anzeigen, wenn
@@ -4139,7 +4189,7 @@ on a pack once a fight, all of them in the final fight (Crucible only)".
       Wer zwischen Cap und Grenze steht, kämpft mit dem Cap, also voll; der Kader wird dadurch nicht schwächer.
     - Steht keiner unter der Grenze, hat Level nach Z2 keinen Platz zu füllen: Es nähme nur die Rollen und füllte gegen
       Gefährdung auf, ohne dass einer levelt. Ist Level gewählt und nicht angeboten, spielt RSR auf diesem Brett Safe
-      win (seit A1060 sicher, dann Punkte, Z28); stehen alle auf
+      win (sicher, dann Punkte, Z28, A1060); stehen alle auf
       Rang 25, Score (seine Vorgabe nach dem Höchstrang, oben).
   - *Score* wird angeboten, wenn ein Begleiter den Cap erreicht. Steht keiner darauf, nur wenn der Score-Kader gemessen
     ungefährdet ist (`TeamEndangered` false). „Ungemessen" oder „gefährdet" ist nicht „absolut sicher". Ist Score
@@ -4150,7 +4200,7 @@ on a pack once a fight, all of them in the final fight (Crucible only)".
   - *Falsifikation:* (1) *Kein Defekt:* Level ohne Begleiter unter dem Cap nahm einen kleinen Kader (Code `LevelTeam`:
     Nachzügler zählten bis Rang 25, gefüllt wurde nur unter dem Cap). (2) *Option falsch – Leveln über dem Cap lohnt
     doch:* Wenig – über dem Cap bekommt ein Begleiter die Hälfte und weniger (A899, „Zusammengeführt"). RSR spielt dann
-    Safe win (seit A1060 sicher, dann Punkte; Nachzügler gibt es hier keine) und nennt das nächste Brett, auf dem sie bis zum Cap stehen. (3) *Ausgeliefert, nichts ändert sich:* Wenn kein Rang bekannt ist. Dann zählt niemand als unter dem
+    Safe win (sicher, dann Punkte, A1060; Nachzügler gibt es hier keine) und nennt das nächste Brett, auf dem sie bis zum Cap stehen. (3) *Ausgeliefert, nichts ändert sich:* Wenn kein Rang bekannt ist. Dann zählt niemand als unter dem
     Cap, Level fehlt, und Safe win spielt; das Fenster sagt es (A804).
 - *Kader stimmt: Start statt Apply (A821):*
   - *Seine Vorgabe (15.11.2026):* „wenn am anfang des brettes die auswahl der begleiter mit den vorgeschlagenen
@@ -4161,7 +4211,7 @@ on a pack once a fight, all of them in the final fight (Crucible only)".
     `ConfirmSelection` (ClientStructs) behandelt das Ereignis mit Wert 1 und arbeitet an der Begleiterliste. Welches
     Ereignis das Brett startet, zeigt weder der gelesene Teil noch eine Quelle. Ein geratener Aufruf einer Spielfunktion
     kann das Spiel beenden (A793, A794) oder etwas anderes auslösen.
-  - *Gebaut, jetzt:*
+  - *Gebaut (A821):*
     - Stimmt der Kader mit der Empfehlung überein (gleiche Begleiter) und läuft keine Übernahme, steht statt „Apply"
       die Zeile „Team ready".
     - Messmittel: Die Fensterspur schreibt jedes Ereignis des Teamfensters (`XBMPetParty`, Dalamud
@@ -4181,12 +4231,12 @@ on a pack once a fight, all of them in the final fight (Crucible only)".
       in seiner Spur vom 18.11.2026: 1,7 s danach, zweimal. Ein Fehlschlag ist deshalb erst eines von beiden: Die
       Brettwahl steht wieder offen, ohne dass eine Bestätigung kam, oder der Gebietswechsel führt nicht ins Brett. Dann
       schreibt die Spur es, und RSR bietet „Start“ in dieser Sitzung nicht mehr an; den Klick macht er selbst.
-      Dazwischen wartet RSR, ohne feste Frist, weil das Spiel jeden Ausgang selbst anzeigt. *Vorher* galt schon das
-      Schließen der Brettwahl ohne Bestätigung als Fehlschlag. In beiden Läufen vom 18.11.2026 urteilte RSR 7 ms nach
-      dem Druck, „Beginnen“ drückte er selbst, und „Start“ fehlte für den Rest der Sitzung. „Beginnen“ drückt RSR erst, wenn der Knopf aktiv ist. Schließt die Bestätigung, ohne
+      Dazwischen wartet RSR, ohne feste Frist, weil das Spiel jeden Ausgang selbst anzeigt. Grund (Fall A897): Gälte
+      schon das Schließen der Brettwahl ohne Bestätigung als Fehlschlag, urteilte RSR 7 ms nach dem Druck – so in beiden
+      Läufen vom 18.11.2026: „Beginnen“ drückte er selbst, und „Start“ fehlte für den Rest der Sitzung. „Beginnen“ drückt RSR erst, wenn der Knopf aktiv ist. Schließt die Bestätigung, ohne
       dass er das Gebiet wechselt, und steht die Brettwahl noch – zurückgezogen –, gilt das nicht als Fehlschlag; „Start“
       steht wieder bereit.
-    - *Im Kampf:* Vorher drei Klicks (Teamfenster prüfen, Herausfordern, Beginnen), jetzt einer in RSRs Fenster.
+    - *Im Kampf:* ein Klick in RSRs Fenster statt dreier (Teamfenster prüfen, Herausfordern, Beginnen).
     - *Spur:* „crucible start: …“ beim Druck, bei „Beginnen“ und bei jedem Abbruch.
   - *Gegenthese (gleich bauen, Knopf über seinen Text suchen):* Der Text des Startknopfs steht in keinem gelesenen
     Blatt, und der Knopf daneben kann das Brett verlassen. Ein Fehlgriff kostet den Lauf; das Warten kostet einen
@@ -4195,13 +4245,11 @@ on a pack once a fight, all of them in the final fight (Crucible only)".
     Dann zeigt das Ereignis die Taste, nicht den Knopf; auch das wird mitgeschrieben.
   - *Falsifikation (A824): Der Start liegt gar nicht im Teamfenster.* LazyCrucible (lalalazy cdd5085, 14.11.2026,
     `ActuationGuard`) zählt die Eingaben auf, die es nie sendet, darunter „board select, challenge = [8]" im Fenster
-    `XBMStageDetailList` und „commence" in `ContentsFinderConfirm`. Liegt der Startknopf dort oder folgt auf das
-    Teamfenster noch eine Bestätigung, schriebe die Spur nur `XBMPetParty` mit, und sein Klick fehlte in jeder Sitzung –
-    der Punkt wartete vergeblich. Deshalb schreibt sie die Klicks und Eingaben des Teamfensters, der Brettwahl
+    `XBMStageDetailList` und „commence" in `ContentsFinderConfirm`. Bestätigt (A846, *Gemessen*): Gestartet wird in
+    der Brettwahl. Die Spur schreibt deshalb die Klicks und Eingaben des Teamfensters, der Brettwahl
     (`XBMStageList`, `XBMStageDetailList`, `XBMStageMap`) und von `ContentsFinderConfirm`, dieses nur, solange eines
     der Crucible-Fenster seit dem letzten Gebietswechsel ein Ereignis hatte – sonst stünde jede Inhaltsbestätigung im
-    Spiel in der Spur. Kosten: Dalamud ruft die Spur nur für diese fünf Fenster; Mausbewegungen bleiben draußen. Die Reihenfolge der Zeilen zeigt dann, ob
-    Teamfenster, Brettwahl oder Bestätigung das Brett startet, und der Knopf nimmt das letzte Ereignis vor dem Betreten.
+    Spiel in der Spur. Kosten: Dalamud ruft die Spur nur für diese fünf Fenster; Mausbewegungen bleiben draußen.
 - *Umsetzen:* erst die Abgänge, dann die Zugänge, je ein `TogglePet`; danach wartet RSR, bis der Kader sich ändert,
   höchstens einen GCD. Nimmt das Spiel einen Zugang nicht, fällt er für diese Sitzung aus der Empfehlung, und es geht
   weiter; geht ein Abgang nicht, hört RSR auf. Jede Stufe steht in der Spur („crucible team: …"); bestätigen und
@@ -4211,80 +4259,5 @@ on a pack once a fight, all of them in the final fight (Crucible only)".
   schwacher Begleiter mit passender Schwäche einen starken verdrängen kann. Darum nur auf Klick.
 - *Gegenthese 2 (Absturz durch Spielfunktionen):* `TogglePet` ist die Funktion des Fensters selbst, Daedalus ruft sie im
   Spielbetrieb; RSR ruft sie nur auf Knopfdruck und nur bei offenem Teamfenster.
-
-**Stufe 1, zweiter Teil: K1 und der Rest von K3** (A549, gebaut; Daten in `CrucibleBoard`):
-- *Elemente eines Begleiters* (A718): Welche Schwächen Trick, Release und Auto-Angriff eines Begleiters treffen, liest
-  RSR aus dem Aktionsblatt und, sobald ein Treffer der Aktion gesehen wurde, aus dem Treffer (A582). K2 und die
-  Teamempfehlung lesen das je Begleiter zusammengefasst und neu, sobald ein Treffer die Elemente einer Aktion anders
-  gelehrt hat; ohne das blieb die erste Zusammenfassung der Sitzung stehen (Fall A718). Für die Begleiter nennt das
-  Blatt Aspekt und Angriffsart (alle 50 Auto-Angriffe, ffxiv-datamining 52a72b3), der Fall ist also selten.
-- *K1, Zuschlag gemessen* (A549, neu gefasst A582): Keine Quelle nennt ihn; consolegameswiki, Eorzean Tavern,
-  fullboosts und mmogah sagen nur, dass Schwächen zählen (05.11.2026). RSR misst ihn an jedem Treffer von dir und deinen
-  Begleitern auf einen Gegner des laufenden Kampfs, je Aktion und Brett.
-  - *Was ein Treffer trifft, sagt der Treffer:* Das Spiel meldet je Treffer im Effekteintrag Element und Angriffsart
-    (zweiter Parameter: oben das Element, Feuer 1 bis Wasser 6, Ohne 7; unten die Angriffsart, Hieb 1, Stich 2,
-    Schlag 3, Magie 5; ECommons `EffectEntry.AttackType`, im ACT-Mitschnitt das dritte Byte der Flaggen). Das
-    Aktionsblatt führt bei deinen Äxten und deinem Auto-Angriff keine Angriffsart; das Spiel trifft mit ihnen als Hieb
-    (0x71 bei jedem Axthieb und jedem deiner Auto-Angriffe auf Brett 1, 05.11.2026). Bei Dressur und Entfesseln stimmen
-    Blatt und Treffer überein (Frostiger Atem 0x25 Eis, Fauliger Atem 0x15 Feuer, Gnadenloser Prankenhieb 0x71 Hieb);
-    die Auto-Angriffe der Begleiter sind eigene Aktionen mit eigenem Element (Cu Sith Stich, Raptor und Fliegenfalle
-    Eis, Pugil Wasser, Riesenwurm Erde).
-  - *Gezählt* werden Aktionen mit fester Potenz: einer einfachen im Wirktext (`ActionTooltip.TryPlainPotency`) oder
-    Auto-Angriffe (Kategorie Auto-attack). Die Dressuren steigen mit dem TP des Begleiters und bleiben draußen.
-  - *Verglichen* wird je Aktion der Schaden auf schwache Gegner mit dem auf andere derselben Abwehrstufe aus dem Blatt
-    (`PhysResistance` bei Hieb, Stich und Schlag, sonst `MagResistance`). So fallen Stärke und Rang des Begleiters und die
-    Abwehr der Gegner heraus. Die Abwehr wiegt: Derselbe Auto-Angriff des Schleims traf die Terrormilbe (Stufe 2) mit 57,
-    die Seelenlose (Stufe 5) mit 37.
-  - Der Zuschlag ist das Mittel der Verhältnisse, gewichtet nach der kleineren Zahl der Treffer.
-  - *Bis zur ersten Messung auf dem Brett* gilt +27 %: gemessen in seinen Mitschnitten vom 04. und 05.11.2026 an 18
-    Paaren gleicher Abwehrstufe, gewichtet 1,271 (Hiebe auf das Pisco-Dämonen-Ebenbild gegen die Knochen +26 bis +30 %,
-    Schildansturm als Schlag auf die Knochen gegen das Pisco +28 bis +30 %, Eis der Fliegenfalle auf die Terrormilbe
-    gegen den Oger +26 %; A582). Ein Rückfall, keine Spielangabe; die Messung des Bretts ersetzt ihn.
-  - Eine Zeile nennt den ersten Messwert je Brett.
-  - *Warum neu gefasst* (A582): Auf Brett 1 maß RSR am 05.11.2026 in fünf Kämpfen keinen Zuschlag. Die Äxte galten ohne
-    Angriffsart, die Dressuren haben keine feste Potenz, die Auto-Angriffe keine im Text; übrig blieben einige
-    Entfesseln, und keines traf beide Arten. Was den Zuschlag liest, lief ohne ihn: K1 in der Hornwahl, K6 auf dem
-    Hornfenster, K3, die Reißzähne (K8) und die Flutwelle (A558). Im ersten Kampf belegte RSR die Hörner mit Raptor,
-    Riesenwurm und Cu Sith gegen die schlagschwachen Knochen, obwohl der Büffel (Dressur Schlag, Entfesseln betäubt das
-    Rudel) im Kader stand; in den Kämpfen 3 bis 5 rief es den Begleiter, der die Schwäche traf, zuerst (Cu Sith gegen
-    das Pisco, Raptor gegen die Milben, Fliegenfalle gegen den Oger): Er bekam den kurzen Einsatz statt des langen.
-- *K1 in der Hornwahl (B3):* Der Wert einer Dressur zählt jeden getroffenen Gegner mit dem Zuschlag auf den Anteil des
-  Begleiterschadens, der seine Schwäche trifft (unten, „K1 über alle Schadensquellen"). Der passende Begleiter bleibt so
-  länger draußen.
-- *K3, Zeit bis zum Fall:* Seine LP geteilt durch eins plus Zuschlag mal Anteil. Der Anteil ist der Teil deines Schadens
-  in diesem Kampf, den Aktionen mit seiner Schwäche brachten. Gemessen, ohne Annahme, wer mehr Schaden macht.
-- *K3 vor der ersten Messung:* Hat noch kein Gegner getroffen, reiht RSR im Crucible nach dem größeren Wert aus Stärke und
-  Intelligenz des Blatts geteilt durch die LP. Bei Gleichstand und außerhalb des Crucible gilt: wenigste LP zuerst. Die
-  Blattwerte sind Stufen von 1 bis 4, kein Schaden; sie ordnen nur, bis die Messung da ist.
-- *Gegenthese 1 (Abwehr):* Die Abwehr schwacher und anderer Gegner unterscheidet sich und verzerrt den Zuschlag.
-  Widerlegt seit A582: Verglichen wird nur innerhalb derselben Abwehrstufe; die 18 Paare streuen von 1,21 bis 1,40,
-  physisch wie magisch.
-- *Gegenthese 2 (Rückfall):* Der Wert von Brett 1 (Stufe 30) gilt auf anderen Brettern nicht. Unbelegt; die Messung des
-  Bretts ersetzt ihn, sobald eine Aktion einen schwachen und einen gleich gepanzerten anderen Gegner getroffen hat –
-  deine Äxte tun das in jedem Brett, das einen hiebschwachen Gegner führt. Bis dahin verschiebt ein falscher Wert nur,
-  welcher Begleiter den langen Einsatz bekommt und welcher Gegner zuerst fällt; Schutz und Heilung wählt B2 vorher.
-- *Ausgeliefert, und nichts ändert sich?* Wählen die Hörner und das Ziel ohnehin den Schwächentreffer, ändert der Zuschlag
-  nichts. Auf Brett 1 änderte er drei Rufe und eine Hornbelegung (oben). Fehlt auf einem Brett jedes gleich gepanzerte
-  Paar, bleibt der Rückfall; die Zeile zum ersten Messwert fehlt dann.
-- *K1 über alle Schadensquellen* (A586): Ein Begleiter schlägt mit vier Quellen zu – Auto-Angriff, Dressur,
-  Entfesseln, Scheidender Schlag. Auf Brett 1 (04. und 05.11.2026, alle Begleiter zusammen, 74.200 Schaden) trugen die
-  Auto-Angriffe 32 %, Scheidender Schlag 32 %, Entfesseln 19 %, die Dressur 18 % (je Begleiter: Auto-Angriffe 17 bis
-  57 %, Dressur 7 bis 43 %). Grund (Fall A586): Zählte der Wert eines Begleiters (B3, K6) die Schwäche nur über Dressur
-  und Entfesseln, zählte K6 sie für den ganzen Begleiter: Der Raptor (Dressur Eis) galt gegen die Milben voll als
-  Schwächentreffer, die Fliegenfalle (Dressur Wind, Auto-Angriff Eis) gar nicht.
-  - *Was gilt:* Der Zuschlag wirkt auf den Teil des Schadens, dessen Quelle die Schwäche trifft: Wert × (1 + Zuschlag ×
-    Anteil). Anteil = Summe der Anteile der Quellen mit diesem Element, geteilt durch die Summe der Quellen, die der
-    Begleiter auf diesem Horn hat (Entfesseln nur auf einem Horn, das One with Nature dafür verbraucht); Scheidender
-    Schlag trifft nie (ohne Element). Die Anteile misst RSR an den Treffern aller Begleiter seit dem Laden; bis jede
-    Quelle getroffen hat, gelten die Anteile von Brett 1.
-  - *Auto-Angriff:* `XBMPet.Action` (Lumina `Unknown5`, neben `Pet`; EXDSchema latest: Description, TrickDescription,
-    TemperedDescription, Icon, Pet, Action, …), erkannt als die Spalte, deren Zeilen alle auf einen Auto-Angriff
-    zeigen. Sein Element zählt auch für K2 (wen der Begleiter trifft) und K7 (welche Schwächen der Kader deckt).
-  - *Im Kampf (Brett 1):* Gegen die Milben (Eis) zählt der Raptor (Dressur Eis, Auto-Angriff Eis, Entfesseln Feuer) mit
-    einem Anteil von 0,50 auf einem Entfessel-Horn, die Fliegenfalle (Auto-Angriff Eis) mit 0,32; gegen die Seelenlose
-    (Stich) Cu Sith über seine Auto-Angriffe mit 0,32, vorher gar nicht.
-  - *Gegenthese:* Die Anteile je Begleiter weichen stark ab (Schleim 57 % Auto-Angriff, Raptor 17 %). Nicht widerlegt;
-    gemessen wird über alle Begleiter, weil je Begleiter die Treffer eines Bretts nicht reichen. Der Fehler verschiebt
-    nur, wie stark eine Schwäche zählt, nicht ob.
 
 ---

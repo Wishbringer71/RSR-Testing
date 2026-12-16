@@ -1032,7 +1032,8 @@ public partial class BeastmasterRotation
 	/// worth one above the board's rank first, then the higher true rank, then one in the team already. The
 	/// <paramref name="goal"/> (A804) decides the rest: under <see cref="CrucibleGoal.Level"/> familiars that lag behind
 	/// fill the team (A796), under <see cref="CrucibleGoal.Score"/> it shrinks for the score where the measured losses allow
-	/// it (A698, A699), under <see cref="CrucibleGoal.SafeWin"/> it stays at the board's size.
+	/// it (A698, A699, A1062), under <see cref="CrucibleGoal.SafeWin"/> it takes Score's team, smaller only to a size measured
+/// to carry, and strengthens it while it is not measured safe (Z28, A1060, A1062).
 	/// </summary>
 	internal static unsafe List<CrucibleTeamPick> RecommendCrucibleTeam(uint board, CrucibleGoal goal)
 	{

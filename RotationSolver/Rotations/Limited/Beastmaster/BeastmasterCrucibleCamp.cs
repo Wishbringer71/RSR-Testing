@@ -8,9 +8,10 @@ using FFXIVClientStructs.FFXIV.Component.GUI;
 namespace RotationSolver.Rotations.Limited.Beastmaster;
 
 /// <summary>
-/// K10 of the Crucible (concept 21, "K10 – Zwischen den Kämpfen", Campsite, A564): at a campsite RSR picks who rests with
-/// the player - familiars only when he still comes out at full HP, so he never comes out worse than resting alone; the
-/// number that brings the familiars the most HP, the most hurt standing, unfed ones. Resting stays his click.
+/// K10 of the Crucible (concept 21, "K10 – Zwischen den Kämpfen", Campsite, A564, A661): at a campsite RSR picks who rests
+/// with the player - familiars only while the player's HP after the rest still carry the heaviest way to the next campsite,
+/// each fight at its learned load, full HP where a fight on those ways was never measured; the number that brings the
+/// familiars the most HP, the most hurt standing, unfed ones. Resting stays the player's click.
 /// </summary>
 public partial class BeastmasterRotation
 {
