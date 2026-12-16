@@ -32325,6 +32325,21 @@ verhindert den zweiten.
   - Das Verbot des Betrugs bleibt: vereinfachen, verfälschen, Code herausschneiden. Die Berichtigung hat jetzt eine
     Pflicht und einen Nachweis.
   - Mit `--record-regel` aufgezeichnet. Ihm gegeben, weil dieselbe Fassung in seinen Einstellungen steht.
+- *Auftragsende:* `upstream/main` ohne neue Commits. `check_source_updates.py`: 45 Quellen, eine bewegt, 43 aktuell, eine
+  unerreichbar (XelsCombatAI).
+  - Bewegt: FFXIV-CombatReborn/BossmodReborn, 7a157cc18 → e12406745. Die IPC-Werte, die RSR liest
+    (`Hints.NextDamageIn`, `Hints.ForbiddenZonesNextActivation`, `Hints.NextRaidwideDamageIn`,
+    `Hints.NextTankbusterDamageIn`, Sondermodus, `Timeline.Next*In`), rechnen jetzt gegen die Zeit des Weltzustands statt
+    gegen `DateTime.Now`. Die Zeit des Weltzustands ist die Startzeit plus der Leistungszähler des Frames
+    (`WorldStateGameSync.cs`, Zeile 239), also dieselbe Uhr, aus der BMR die Aktivierungen setzt.
+  - Im Kampf liest RSR damit eine Restzeit, die um höchstens die Zeit seit Beginn des Frames länger ist. Das ist unter
+    einem Frame und ändert keine Entscheidung von RSR. Die Ordinale des Vertrags sind unverändert (`check_bmr_contract.py`
+    grün).
+  - Crucible, `EndlessSwing` (zweites Brett): Die Fläche gilt jetzt über alle 23 Schläge und erneuert ihre Aktivierung je
+    Schlag. Das ist Ausweichen durch BMR; RSR liest dieses Modul nicht.
+  - Der Rest betrifft Replays, Terrain der Wegfindung, Quest- und Ultimate-Module. Nichts davon ändert RSR. Aufgezeichnet.
+  - `GazeActions.g.cs` aus e12406745 neu erzeugt (das Gate verlangt es, sobald sich der Stand der Quelle ändert):
+    98 Blicke, 3 umgekehrt, 50 unsicher, wie zuvor; nur die Kopfzeile mit dem Commit änderte sich.
 - *Prüfgrad:* Selbsttests beider Skripte (gegen konstruierte Repositories), dazu der Regressionsfall gegen die alte Form.
   Der Sitzungsbrief wurde einmal laufen gelassen. Der Selbsttest von `lsp_query` lief gegen csharp-ls.
 
