@@ -31,8 +31,8 @@ compatibility.
 | [`CHANGELOG.md`](CHANGELOG.md) | changes an author of a derived rotation has to act on |
 | [`docs/rotation-flow/`](docs/rotation-flow) | design documents for the areas this fork changes |
 | [`AUDIT_LOG.md`](AUDIT_LOG.md) | archive of completed reviews, including the claims that were withdrawn |
-| [`TODO.md`](TODO.md) | open work only, separated into defects, technical debt and planned work |
-| [`.github/scripts/audit/`](.github/scripts/audit) | the static scans that found the recorded defect classes, kept as regression protection |
+| [`TODO.md`](TODO.md) | open work only: defects, open work, technical debt, and items waiting for data or others |
+| [`.github/scripts/audit/`](.github/scripts/audit) | the checks the CI and the pre-push gate run, the models behind measured rules, the static scans that found the recorded defect classes, and the hooks of the working rules |
 | [`CLAUDE.md`](CLAUDE.md) | the working rules this fork is developed under |
 
 Documents addressed to consumers are written in English; the working documents (`AUDIT_LOG.md`,
