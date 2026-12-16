@@ -14,6 +14,7 @@ to 15%" (Enhanced Troubadour II, level 98) leaves the figure blank in the effect
 Tactician and Shield Samba had none in the table (A286, G6). Those traits go under "values".
 
 Run when the game data changes:  python3 .github/scripts/audit/fetch_trait_durations.py
+Any argument prints this and writes nothing (exit 2): writing replaces the table and its date.
 """
 import datetime
 import json
@@ -75,6 +76,9 @@ def self_test():
 
 
 def main():
+    if sys.argv[1:]:
+        print(__doc__)
+        return 2
     if not self_test():
         return 2
     found = fetch(f'{API}/search?sheets=TraitTransient&query=Description~%22Extends%20the%20duration%20of%22'

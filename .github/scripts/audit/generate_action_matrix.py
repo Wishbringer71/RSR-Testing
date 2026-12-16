@@ -23,6 +23,7 @@ What this cannot see, and says so in its output rather than guessing:
 Usage:
     generate_action_matrix.py          write docs/action-matrix/
     generate_action_matrix.py --check  exit 1 when the written files are out of date
+    any other argument prints this and writes nothing (exit 2)
 """
 
 import csv
@@ -1156,8 +1157,20 @@ def render_csv(result, actions):
     return buf.getvalue()
 
 
+def mode_of(args):
+    """"write", "check", or None for anything else: an unknown argument writes nothing, because writing replaces
+    every matrix file and its date (a --help once rewrote all of them)."""
+    if not args:
+        return "write"
+    if args == ["--check"]:
+        return "check"
+    return None
+
+
 def self_test():
     import tempfile
+    assert mode_of([]) == "write" and mode_of(["--check"]) == "check", "the two modes are read"
+    assert mode_of(["--help"]) is None and mode_of(["--self-test"]) is None, "an unknown argument writes nothing"
     with tempfile.TemporaryDirectory() as folder:
         part_root = Path(folder)
         (part_root / "Foo.cs").write_text("AddlePvE.CanUse", encoding="utf-8")
@@ -1450,6 +1463,10 @@ def generate():
 
 
 def main():
+    mode = mode_of(sys.argv[1:])
+    if mode is None:
+        print(__doc__.split("Usage:")[1].rstrip())
+        return 2
     failure = self_test()
     if failure:
         print(f"self-test failed: {failure}")
@@ -1457,7 +1474,7 @@ def main():
     print("self-test ok: combo, button change, shared recast, status need and grant, cost are read; "
           "comments and strings are not code; rule edges and base settings are read.")
     files = generate()
-    if "--check" in sys.argv:
+    if mode == "check":
         stale = [name for name, content in files.items()
                  if not (OUTPUT / name).exists()
                  or re.sub(r"\d{4}-\d{2}-\d{2}", "", (OUTPUT / name).read_text(encoding="utf-8"))
