@@ -621,9 +621,11 @@ neueren Compiler unter älterem MSBuild unterstützt Microsoft es ausdrücklich 
 basis“, Paketbeschreibung 5.13.0, gelesen 15.12.2026). Werkzeuge, die den Generator mit eigenem Roslyn laden, sehen
 ihn nur, wenn ihr Roslyn mindestens so neu ist: Der Editor von Visual Studio nutzt für IntelliSense seinen eigenen
 Compiler; [Schätzung: Bis Visual Studio selbst `RoslynVersion` mitbringt, lädt er den Generator dort nicht und
-unterstreicht erzeugte Member, obwohl der Build gelingt.] csharp-ls 0.30.0 bringt Roslyn 5.12 und fand mit dem
-Generator für 5.13 kein erzeugtes Symbol (`lsp_query.py refs ActionID.SwiftcastPvE`: nichts gefunden, 15.12.2026);
-`lsp_query.py` baut den Generator deshalb für seinen Lauf gegen die Roslyn-Fassung von csharp-ls. Hebt Upstream seine
+unterstreicht erzeugte Member, obwohl der Build gelingt.] csharp-ls 0.30.0 bringt Roslyn 5.12: Mit dem Generator
+für 5.13 bleibt der Hover auf `ActionID.SwiftcastPvE` in einer Rotation leer, mit dem für 5.12 zeigt er den erzeugten
+Text (gemessen 16.12.2026, A1075). `lsp_query.py` baut den Generator deshalb für seinen Lauf gegen die Roslyn-Fassung
+von csharp-ls. Ein Symbol, das nur der Generator anlegt, findet die Symbolsuche von csharp-ls nie (`refs` und `hover`
+über den Namen); seine Verwendungen sucht man als Text. Hebt Upstream seine
 Fassung (heute 5.0.0, seit c79f584a5), steht der Konflikt in der Zeile des Generators. *Rückbau:* Bringen Visual Studio
 und das SDK der CI selbst mindestens `RoslynVersion` mit, entfällt das Compilerpaket.
 *Anforderung:* Lädt oder läuft ein Generator nicht, steht die Ursache als Fehler da, nicht als Warnung zwischen

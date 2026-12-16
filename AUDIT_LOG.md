@@ -32021,6 +32021,51 @@ verhindert den zweiten.
   SDK 11, Spieldaten-Generator mit SDK 11, `revision_harness` mit SDK 11, Selbsttest und Gegenprobe des Prüfskripts am
   Stand vor der Umstellung (vier Befunde). Sein Build in Visual Studio und IntelliSense dort: unbelegt.
 
+### A1074 · Ley Lines und Flamethrower lasen das Minderungsurteil (16.12.2026)
+
+- *Anlass:* Abgleich der Dokumente mit dem Baum (Auftrag „alle md-dateien … kritisch auf aktualität im vollen loop
+  prüfen“, D1): Konzept 13, „Wen die Unterdrückung erreicht“, nannte als Leser `ObjectHelper.IsUnderThreat`, entfernt
+  mit A1040 (13dcffdcd), und kannte zwei heutige Leser nicht: Ley Lines (`ModifyLeyLinesPvE`, A386) und Flamethrower
+  (`FlamethrowerFits`, A380).
+- *Befund:* Beide lasen `IsHostileCastingAOE` und erbten das Minderungsurteil hinter „Skip mitigation for small area
+  casts“ (ab Werk an). Eine Fläche, die alle über der Schwelle der Gruppenheilung lässt, gab Kreis und Kanal frei, obwohl
+  beide Regeln nach der Bewegung fragen (A386: „vertut ihn, wenn er gleich laufen muss“). Dieselbe Klasse wie die drei
+  in `IsHostileCastingAreaUnrated` beschriebenen Kopplungen: Eine Erkennung darf keine Entscheidung enthalten. Weitere
+  Leser von `IsHostileCastingAOE` mit Wirkung: keine (Suche über `RotationSolver*`, 16.12.2026: Minderung über
+  `IsHostileCastingAOEForMyDefense`, sonst Diagnose und Listenverwaltung).
+- *Optionen:* (0) belassen: der Defekt bleibt ab Werk; (a) `AreaHitAnnounced`, die vorhandene Erkennung ohne Urteil
+  (Markierung, gelistete Fläche, große gemessene, Raidwide der BossMod-Zeitleiste im Fenster); (b) nur die gelisteten
+  und großen Flächen ohne BossMod. Gewählt (a): Der Raidwide der Zeitleiste ist dasselbe Ereignis aus anderer Quelle,
+  und kein neuer Begriff entsteht. *Preis:* Vor einem kleinen Flächenangriff kommen Kreis und Kanal bis zur Landung
+  später, mit der Zeitleiste auch im Fenster davor (ab Werk 5 s).
+- *Falsifikation:* (1) kein Defekt – die Höhe des Treffers sagt nichts über den Ort danach; widerlegt nur für Inhalte, in
+  denen kleine Raidwides nie mit Bewegung kommen, und dort kostet die Sperre nur die Verzögerung. (2) Option falsch –
+  das Fenster der Zeitleiste könnte Ley Lines zu oft verschieben; es gilt nur mit eingeschalteter Zeitleiste und nur
+  bis zur Landung. (3) ausgeliefert, und nichts ändert sich – wenn er die Bagatelloption aus hat; dann war das Verhalten
+  schon vorher richtig.
+- *Umgesetzt:* `BlackMageRotation.ModifyLeyLinesPvE` und `MachinistRotation.FlamethrowerFits` lesen `AreaHitAnnounced`;
+  Konzept 13 (Lesertabelle) und Konzept 14 (Flamethrower) nachgezogen; Kommentar an
+  `IsHostileCastingAOEForMyDefense` ohne den entfernten Leser.
+- *Vorhersage:* In einem ACT-Mitschnitt als Schwarzmagier mit diesem Build fällt Ley Lines (Zeile 21) nie zwischen dem
+  Wirkbeginn (Zeile 20) einer gelisteten Fläche und ihrer Landung; als Maschinist beginnt Flamethrower dort nie. Ein
+  solcher Fall widerlegt die Änderung. `DefenseTrace.log` zeigt es nicht.
+- *Prüfgrad:* Compile (0 Fehler, Warnung RS005 wie A1065); im Spiel nicht beobachtet.
+
+### A1075 · lsp_query: ein erzeugtes Symbol über den Hover statt die Symbolsuche (16.12.2026)
+
+- *Befund:* Die Behebung in A1073 verlangte im Selbsttest Verweise auf `ActionID.SwiftcastPvE`. Gemessen mit csharp-ls
+  0.30.0 (Roslyn 5.12) und dem Generator für 5.12: Der Hover auf `ActionID.SwiftcastPvE` in `SMN_Reborn.cs` zeigt den
+  erzeugten Text („[7561] … Next spell is cast immediately“), `textDocument/definition` liefert dort nichts, und
+  `workspace/symbol` erfasst keine erzeugten Dateien. Darum finden `refs` und `hover` über den Namen ein Symbol, das nur
+  der Generator anlegt, nie; das lag nicht am Generator. Gegenprobe: mit dem Generator für 5.13 bleibt der Hover leer.
+- *Umgesetzt:* Funktion `hover_at` (Hover an einer Fundstelle im Text); der Selbsttest verlangt „[7561]“ im Hover.
+  Docstring nennt die Grenze der Symbolsuche.
+- *Fehlerhafter Test, unverändert:* Die Annahme `len(projects) >= 2` im Selbsttest kann seit Upstream 7.5.7.11 nicht
+  halten: RotationSolver.Basic ging im Plugin auf, alle gemessenen Verweise (8 in 6 Dateien) liegen in einem Projekt.
+  Nach der REGEL nicht angepasst; benannt im Bericht an ihn.
+- *Prüfgrad:* Sonden gegen csharp-ls 0.30.0 mit beiden Generatoren; der volle Selbsttest von `lsp_query.py` scheitert an
+  der genannten Annahme.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
@@ -32430,3 +32475,4 @@ geben den Stand vom 14.10.2026 wieder.
 | C252 | A610 (06.11.2026) und Konzept 01, „Tanken“: Zähnefletschen und Provozieren teilen ihre Abklingzeit (Gruppe 81, 15 s), nach einem Wechsel hält der neue Halter das ganze Fenster | Widerrufen in A1066: Der Mitschnitt vom 14.12.2026 zeigt Zähnefletschen 0,75 s und 1,8 s nach Provozieren; jede Aktion hat ihre eigene Abklingzeit von 15 s. Das Fenster eines Halters endet, wenn der Gegenwechsel bereit ist (Konzept 21, K9, Regel 0). |
 | C253 | A1057 (13.12.2026): Rotationsoptionen „behoben“, die Ersatzrotation liest keine fremden Werte mehr | Widerrufen in A1071: Am 15.12.2026 kam die FormatException in 1e910399c wieder, der c25069e31 enthält; ein fremder Wert unter dem eigenen Schlüssel blieb stehen |
 | C254 | A1072 (15.12.2026): Generator auf genau `[5.0.0]` gepinnt, CS9057 damit „behoben“ | Widerrufen in A1073: Sein Build um 21:30 meldete weiter CS9057; seine Vorgabe verlangt die neueste Fassung, `RoslynVersion` 5.13.0 mit Compilerpaket ersetzt die Pinnung |
+| C255 | A1073 (15.12.2026): „der Selbsttest verlangt Verweise auf ein erzeugtes Symbol“ als Behebung von `lsp_query.py` | Widerrufen in A1075: Die Symbolsuche von csharp-ls erfasst keine erzeugten Dateien, Verweise über den Namen finden nie eines; der Selbsttest prüft den Hover | `lsp_query.py` |

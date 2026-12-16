@@ -8,9 +8,14 @@ name; the server finds the references to one symbol across all projects, an over
 another type left out, and shows the documentation of a Dalamud, ECommons or FFXIVClientStructs member from its
 package (A362).
 
-Needs csharp-ls (installed here with `dotnet tool install --global csharp-ls` when missing) and a Debug build of
-RotationSolver.SourceGenerators: without it the server holds an unresolved analyzer reference, and every reference
-search fails inside Roslyn (measured 25.10.2026). Loading the solution takes one to three minutes.
+Needs csharp-ls (installed or updated here to its newest release) and a Debug build of RotationSolver.SourceGenerators:
+without it the server holds an unresolved analyzer reference, and every reference search fails inside Roslyn (measured
+25.10.2026). The server carries its own Roslyn, often older than the RoslynVersion the build uses; a generator built
+against a newer one does not load in it, and a search for a generated symbol finds nothing (csharp-ls 0.30.0 with Roslyn
+5.12 against a generator for 5.13, 15.12.2026, A1073). So the generator is built for this run against the server's
+Roslyn, read from its deps.json (a hover where a rotation uses ActionID.SwiftcastPvE then shows the generated text,
+16.12.2026). A symbol only the generator declares is not in the server's symbol search: `refs` and `hover` by its
+name find nothing; search its uses as text. Loading the solution takes one to three minutes.
 
 Usage:
   python3 .github/scripts/lsp_query.py refs  DataCenter.AnyLivingHealer
@@ -42,13 +47,25 @@ def environment():
     return env
 
 
+def server_roslyn(store):
+    """The Microsoft.CodeAnalysis version the installed csharp-ls runs, from its deps.json, or None."""
+    for deps in sorted(store.glob('csharp-ls/*/csharp-ls/*/tools/*/any/*.deps.json')):
+        for library in json.loads(deps.read_text(encoding='utf-8')).get('libraries', {}):
+            name, _, version = library.partition('/')
+            if name == 'Microsoft.CodeAnalysis.Common':
+                return version
+    return None
+
+
 def prepare(env):
-    if not shutil.which('csharp-ls', path=env['PATH']):
-        subprocess.run(['dotnet', 'tool', 'install', '--global', 'csharp-ls'], env=env, check=True,
-                       stdout=subprocess.DEVNULL)
-    if not list((GENERATOR / 'bin' / 'Debug').glob('*/RotationSolver.SourceGenerators.dll')):
-        subprocess.run(['dotnet', 'build', '--no-restore', '-c', 'Debug', str(GENERATOR / 'RotationSolver.SourceGenerators.csproj'),
-                        '-p:EnableWindowsTargeting=true'], env=env, check=True, stdout=subprocess.DEVNULL)
+    verb = 'update' if shutil.which('csharp-ls', path=env['PATH']) else 'install'
+    subprocess.run(['dotnet', 'tool', verb, '--global', 'csharp-ls'], env=env, check=True, stdout=subprocess.DEVNULL)
+    roslyn = server_roslyn(DOTNET / 'tools' / '.store')
+    if roslyn is None:
+        sys.exit('csharp-ls names no Microsoft.CodeAnalysis.Common in its deps.json; the generator cannot be matched to it')
+    subprocess.run(['dotnet', 'build', '-c', 'Debug', str(GENERATOR / 'RotationSolver.SourceGenerators.csproj'),
+                    '-p:EnableWindowsTargeting=true', f'-p:RoslynVersion={roslyn}'], env=env, check=True,
+                   stdout=subprocess.DEVNULL)
 
 
 class Server:
@@ -171,15 +188,40 @@ def hover(server, name):
     return texts
 
 
+def hover_at(server, path, text):
+    """The hover text at the first occurrence of `text` in `path`, waiting while the solution loads."""
+    source = path.read_text(encoding='utf-8-sig')
+    lines = source.split('\n')
+    line = next(i for i, l in enumerate(lines) if text in l)
+    position = {'line': line, 'character': lines[line].index(text) + len(text) - 1}
+    server.notify('textDocument/didOpen', {'textDocument': {'uri': path.as_uri(), 'languageId': 'csharp', 'version': 1,
+                                                            'text': source}})
+    end = time.time() + LOAD_TIMEOUT
+    while time.time() < end:
+        result = server.request('textDocument/hover', {'textDocument': {'uri': path.as_uri()}, 'position': position})
+        if result:
+            contents = result['contents']
+            return contents['value'] if isinstance(contents, dict) else str(contents)
+        time.sleep(10)
+    return ''
+
+
 def self_test():
     server = start()
     try:
         found = references(server, 'DataCenter.AnyLivingHealer')
+        # A symbol only the source generator declares, hovered where a rotation uses it: its text (action 7561) comes
+        # from the generator, so it shows only when the server loaded the generator. The symbol search does not cover
+        # generated files, so a reference search by name cannot be the test.
+        generated = hover_at(server, ROOT / 'RotationSolver/Rotations/Magical/Summoner/SMN_Reborn.cs',
+                             'ActionID.SwiftcastPvE')
     finally:
         server.close()
     projects = {f.split('/')[0] for f in found}
     assert len(found) >= 3 and len(projects) >= 2, f'references to DataCenter.AnyLivingHealer across projects: {found}'
-    print(f'self-test ok: {len(found)} references to DataCenter.AnyLivingHealer in {len(projects)} projects')
+    assert '[7561]' in generated, f'hover on the generated ActionID.SwiftcastPvE: {generated!r}'
+    print(f'self-test ok: {len(found)} references to DataCenter.AnyLivingHealer in {len(projects)} projects; '
+          'the generated ActionID.SwiftcastPvE resolves')
 
 
 def main():
