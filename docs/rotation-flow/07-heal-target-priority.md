@@ -1342,8 +1342,8 @@ ffxiv_bossmod (seine Angabe, 03.11.2026).
   Drachenflug durch oder stirbt ein Angeleinter, fliegen sie auf: Schaden und 60 s Schaden-runter auf die ganze Gruppe
   (Wiki); ungeheilt töten sie mit der Zeit die Angeleinten (sein Hinweis). In Phase 1 einmal (Zeitleiste von
   BossModReborn: Erscheinen 214 s, Ende Drachenflug 251,5 s nach dem ersten Cast), in Phase 2 einmal je Rotation, bis
-  zu zweimal. Quellen: BossModReborn, Modul `Un2Shinryu` (Commit 89387f4 vom 20.10.2026, aus zwei Mitschnitten des
-  Autors; Klon auf 577675d vom 31.10.2026), Werkzeugquelle; consolegameswiki, Seite „Shinryu's Domain (Unreal)",
+  zu zweimal. Quellen: BossModReborn, Modul `Un5Shinryu` (7a157cc vom 13.12.2026, „Reiryu spawn" bei 214,3 s; entstanden
+  mit Commit 89387f4 vom 20.10.2026 aus zwei Mitschnitten des Autors), Werkzeugquelle; consolegameswiki, Seite „Shinryu's Domain (Unreal)",
   zuletzt bearbeitet am 01.07.2026, Gemeinschaftsquelle. Die Folgen des Scheiterns und Phase 2 stehen nur im Wiki.
 - *Gemessen in seinem Mitschnitt* (ACT, 03.11.2026, zwei Läufe, vier Wellen, 16 Reiryu; er spielte Beschwörer, die
   beiden Heiler waren andere Spieler):

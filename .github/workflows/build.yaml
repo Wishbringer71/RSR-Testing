@@ -340,9 +340,10 @@ jobs:
       # A concept naming an identifier the tree does not have describes a tree that does not exist.
       # `DataCenter.AggroedMembers` was such a name - the field is TargetedPartyMembers - and the
       # next pass looks for the wrong name, finds nothing and concludes the block is missing.
-      # Reported, never failed: a removed or proposed name is legitimate and says so in its line.
+      # A name of another tool, of the game or of the past stands in doc_identifiers_foreign.json
+      # with its source (concept 20, "Aktualität der Dokumente", D1); anything else fails.
       - name: Check the identifiers named in the concepts exist
-        run: python3 .github/scripts/audit/check_concept_identifiers.py
+        run: python3 .github/scripts/audit/check_concept_identifiers.py --strict
 
       # Concept 20, "Aktualität der Dokumente", D2, D3, D5, D6: paths into the repository, quoted
       # English texts, a concept's own version history and the archive's form. A document copies a

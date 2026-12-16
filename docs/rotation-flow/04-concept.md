@@ -127,7 +127,7 @@ Diese Ordnung — Recovery vor Resource vor Burst vor Dot vor Aoe vor Combo vor 
 ist eine Prioritätsaussage und über alle Jobs vergleichbar. **Der Name dagegen ist die
 Information des Jobs.** `BLM_Reborn` zeigt es: Seine Helfer heißen
 `TryEnterStanceFromNeutral`, `TryDowntimeMaintenance`, `TryMovementFallbackGCD`, `TryUsePolyglot` —
-`TryDowntimeMaintenance` sagt mehr als `IceRecovery`, und eine erzwungene Taxonomie würde die Datei verschlechtern. Beides in
+`TryDowntimeMaintenance` sagt mehr als ein Name der Taxonomie wie IceRecovery, und eine erzwungene Taxonomie würde die Datei verschlechtern. Beides in
 einen Bezeichner zu zwingen wäre der Fehler; die Reihenfolge ist gemeinsam, der Name
 gehört dem Job.
 

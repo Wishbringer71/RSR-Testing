@@ -3367,10 +3367,10 @@ Strecke und die Ladezeit (beim Taurus rund 8 s abseits) und nur, solange der Zä
   Positional-Bewegung deshalb in jeder solchen Lücke und schloss 20 bis 50 ms später wieder (seine Spur 17:37:20, A990).
   Seit A990 gilt die KI ab ihrem ersten Ziel im Kampf bis zu seinem Ende als gehend, für beide Bewegungen über dieselbe
   Prüfung (`BossModMove`). Preis: Schaltet er sie mitten im Kampf ab, bewegt RSR erst im nächsten.
-- *KI im Modus „Positional only“ (BossModReborn 3014155f0, 30.11.2026; A1003):* In diesem Modus läuft die KI nur für
-  Positionals (`AIBehaviour.BuildNavigationDecision` → `BuildPositionalDecision`): Steht er im Nahkampf nahe der
+- *KI im Modus „Positional only“ (BossModReborn 7a157cc, 13.12.2026; A1003):* In diesem Modus läuft die KI nur für
+  Positionals (`AIBehaviour.PlanNavigation` → `PlanPositional`, bevor es RSRs Ziel liest): Steht er im Nahkampf nahe der
   gewünschten Seite, ersetzt sie die Zielzonen des Moduls durch die Seite, sonst bleibt sie stehen. Zur Heilung geht sie
-  nie; ab 7.5.8.16 ebenso (`AIBehaviour.PlanNavigation` → `PlanPositional`, bevor es RSRs Ziel liest). RSRs eigene
+  nie. RSRs eigene
   Voreinstellung hilft nicht: `NormalMovement` führt selbst nichts aus (`Execute` leer, BossModReborn 7a157cc,
   13.12.2026); ihre Spuren liest nur die KI (`AIPresetModules.Execute` in `AIManager.Update`, nur bei eingeschalteter
   KI), und im Modus „Positional only“ plant `AIBehaviour.PlanNavigation` die Seite (`PlanPositional`), bevor es das
@@ -3612,8 +3612,9 @@ vorhergesagte bewegungen nicht von allen jobs gelesen? gründe?"; an der Version
 **Vorbild: die Kampfrotationen von BossMod** (seine Frage, 19.11.2026: „bringt eigentlich der ai-kampf modus in bossmod
 reborn oder in bossmod was? ist da was, dass rsr verbessern könnte? … ich meine die dortige kampfrotation";
 Werkzeugquelle, gelesen am Quelltext, BSD-3-Lizenz; Ideen, kein übernommener Code):
-- *BossModReborn* (8d5ff8e21, 15.11.2026) hat keine Kampfrotation mehr – kein Rotationsmodul, keine `RaidCooldowns`. Es
-  liefert RSR nur Zeitleiste und Hinweise.
+- *BossModReborn* (7a157cc, 13.12.2026) hat keine Kampfrotation: Seine Rotationsmodule je Klasse
+  (`Automation/Planner/Utility`) setzen nur Hilfs- und Schutzaktionen für den Abklingzeitplaner („This is NOT a rotation
+  preset"), und `RaidCooldowns` schätzt nur, wann die Raidbuffs der Gruppe kommen. RSR liefert es Zeitleiste und Hinweise.
 - *BossMod* (awgil, 1758cc8e, 17.11.2026) hat sie (`BossMod.Autorotation`, Rotationen der Autoren xan, akechi, kage,
   veyn für alle Jobs). Was RSR davon fehlt:
   - *Gemeinsame Planungsgrößen in einer Basisklasse* (`Basexan`): Raidbuffs in/übrig, Pause in, Rückkehr in, nächste
