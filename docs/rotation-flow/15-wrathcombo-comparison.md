@@ -9,28 +9,26 @@ Das Dokument gibt den geltenden Stand; die Prüfhistorie steht in `AUDIT_LOG.md`
 **Auftrag (seine Vorgabe, 27.09.2026):** „sind darin ideen zu rotationen und unseren bisherigen patches
 vorhanden, die den eigenen plugin verbessern könnten? im loop nach erledigter arbeit prüfen".
 
-**Quelle und ihr Status:** `PunishXIV/WrathCombo`, Stand 16.10.2026 (5365eb1ed), BSD-3-Lizenz, nur gelesen
-(Kopie unter `/home/user/punishxiv/wrathcombo`, keine Änderung dort). Ein anderes Rotations-Plugin, keine
-Spielquelle: Es zeigt, wie ein zweites Werkzeug entscheidet. Spielmechanik ist am offiziellen Job-Guide
-belegt, wo sie trägt. Code wird nicht übernommen.
+**Quelle und ihr Status:** `PunishXIV/WrathCombo`, BSD-3-Lizenz, nur gelesen, ausgewertet bis 1e64c866c
+(03.11.2026; A169, A296, A608). Ein anderes Rotations-Plugin, keine Spielquelle: Es zeigt, wie ein zweites Werkzeug
+entscheidet. Spielmechanik ist am offiziellen Job-Guide belegt, wo sie trägt. Code wird nicht übernommen.
 
-**Nachgeprüft am 06.11.2026 (1e64c866c, 03.11.2026; A608):** fünf Commits seit 5365eb1ed – Ninja-Mudras innen umgebaut,
-eine Konfliktwarnung gegen BossMods Autorotation per Reflexion; für RSR nichts zu übernehmen (Begründung im Archiv).
-
-**Nachgeprüft am 16.10.2026: 33 Commits seit dem 25.09.2026 (A296).** Seine Frage: „bringen die änderungen inhaltlich
-sinn für rsr und bringt eine adaptierung was?"
-- *Gewinn, indirekt:* WrathCombo zieht ECommons nach. ECommons 3.2.1.26 (Commit 26d30b9, 15.10.2026) liest die
-  Aktionsart im Effektkopf als ein Byte und behebt damit einen offenen Defekt, den RSR nur für sich umgangen hatte
-  (Konzept 13). RSR bindet 3.2.1.26 ein. Im Kampf: Ein eigener Trank oder ein anderer Gegenstand mit Ziel galt bisher als
-  Aktion derselben Nummer — als zuletzt gewirkte Aktion verbucht, dem Tankbuster-Plan als eigene Aktion gemeldet und mit
-  seiner Heilmenge dieser falschen Aktion zugeschrieben. Jetzt zählt er nicht als Aktion.
+**Seine Frage zu den Änderungen von WrathCombo** (16.10.2026, A296): „bringen die änderungen inhaltlich
+sinn für rsr und bringt eine adaptierung was?" Ergebnis über die Commits bis 1e64c866c (A296, A608):
+- *Gewinn, indirekt:* WrathCombo zieht ECommons nach. ECommons ab 3.2.1.26 (Commit 26d30b9, 15.10.2026) liest die
+  Aktionsart im Effektkopf als ein Byte und behebt damit einen Defekt, den RSR nur für sich umgangen hatte
+  (Konzept 13); RSR bindet eine Fassung ab 3.2.1.26 ein. Im Kampf: Ein eigener Trank oder ein anderer Gegenstand mit
+  Ziel zählt nicht als Aktion derselben Nummer – weder als zuletzt gewirkte Aktion noch im Tankbuster-Plan noch mit
+  seiner Heilmenge.
+- *Nichts zu übernehmen* (A608): Ninja-Mudras innen umgebaut, eine Konfliktwarnung gegen BossMods Autorotation per
+  Reflexion.
 - *Schon vorhanden:* Ninjutsu unter Kassatsu nach synchronisierter Stufe (WrathCombo behebt, dass Goka Mekkyaku und Hyosho
   Ranryu unter Stufe 76 gewählt wurden; `NIN_Reborn` fragt `EnoughLevel` und fällt auf Katon, Raiton, Huton zurück).
-  Divine Caress vor Ablauf von Divine Grace: WrathCombo wirkt es jetzt, sobald es bereit ist, ohne Gesundheitsprüfung;
+  Divine Caress vor Ablauf von Divine Grace: WrathCombo wirkt es, sobald es bereit ist, ohne Gesundheitsprüfung;
   `WHM_Reborn` wirkt es auf einen angekündigten Treffer hin und spätestens zwei GCDs vor Ablauf. Das bleibt, weil die
   Barriere so den Schaden trifft.
 - *Ohne Gegenstück, das davon gewinnen würde:* PvP-Aktionen (der Abgleich mit WrathCombos PvP steht in Konzept 25); feste Opener (Samurai FRU, eine
-  7-s-Variante des Tänzers „only for coordinated use", der Trank im Opener); WrathComboS Hotbar-Ersetzung (Rückgabe der
+  7-s-Variante des Tänzers „only for coordinated use", der Trank im Opener); WrathCombos Hotbar-Ersetzung (Rückgabe der
   Basis-Id statt `OriginalHook`, Bereitschaftsprüfung beim Abfangen, Zielumlenkung der Gelehrten-DoTs); Bedienung
   (DTR-Klick, Chatausgabe, entfernte Zieleinstellung des Maschinisten); eine Mehrdeutigkeit mit ECommons' `HasStatus`,
   die RSR mit eigener Signatur nicht trifft.
@@ -59,7 +57,7 @@ Arms mit Kanal-Sperre, die bis zum Treffer hält, ab Werk an (A164, A250). Impro
 
 | # | Idee (WrathCombo) | Was sich im Kampf ändert | Woran die Wahrscheinlichkeit gemessen wird | Einordnung |
 |---|---|---|---|---|
-| V1 | Vorbeugendes Regen oder Schild auf den Tank **ohne Countdown**, sobald er außerhalb des Kampfs nahe an Gegner kommt (WrathCombo: `PreEmptiveHot`, `PreEmptiveShield`; Weißmagier Regen, Astrologe Aspected Benefic, Weiser Eukrasian Diagnosis, Gelehrter Adloquium) | Dungeon-Pulls: Der Tank hat Regen oder Schild, bevor der erste Treffer fällt; ohne die Regel geschah das nur im Countdown (Weißmagier „UsePreRegen") | Tank außerhalb des Kampfs in Reichweite eines Gegners — der Pull ist nah | **Gebaut (A184)** auf Stufe „Heiler", je Heiler eine Option; Weiser ab Werk an (A251) |
+| V1 | Vorbeugendes Regen oder Schild auf den Tank **ohne Countdown**, sobald er außerhalb des Kampfs nahe an Gegner kommt (WrathCombo: `PreEmptiveHot`, `PreEmptiveShield`; Weißmagier Regen, Astrologe Aspected Benefic, Weiser Eukrasian Diagnosis, Gelehrter Adloquium) | Dungeon-Pulls: Der Tank hat Regen oder Schild, bevor der erste Treffer fällt; ohne die Regel geschähe das nur im Countdown | Tank außerhalb des Kampfs in Reichweite eines Gegners — der Pull ist nah | **Gebaut (A184)** auf Stufe „Heiler", je Heiler eine Option; Weiser ab Werk an (A251) |
 | V2 | Zielmarkierungen: allgemeiner Präfix `vfx/lockon/eff/tank` statt einzelner Tank-Marker, dazu die bei RSR fehlenden Einträge (`sharelaser2tank`, `share_1`, zwei Dungeon-Sammelmarker) | Mehr Tankbuster und Sammeltreffer werden erkannt, bevor sie fallen; Einzel- und Flächenabwehr öffnen öfter rechtzeitig | Marker über dem Ziel — der Treffer ist angekündigt | **Gebaut (A189)** mit der Negativliste aus seiner Vorgabe, siehe „V2: Tankbuster-Marker breiter erkennen" |
 | V3 | Kuratierte Raidwide-, Tankbuster- und Ignorier-Listen je Begegnung (WrathCombo: `BattleData`, etwa Blicke, die wie Raidwides aussehen) | Weniger Fehlalarme bei Blickmechaniken, Raidwides ohne Flächen-Wurftyp werden erkannt | angekündigter Cast mit bekannter Wirkung | **Geprüft (A190):** keine Übernahme, siehe „V3: Begegnungsdaten" |
 | V4 | Samurai Meditate erst nach kurzem Stillstand | Weniger abgebrochenes Meditate beim kurzen Anhalten zwischen zwei Bewegungen | — | **Geprüft (A188):** nicht gebaut, siehe „V4: Meditate erst nach Stillstand" |
@@ -115,9 +113,9 @@ in Gefahr war.
 
 | Heiler | Aktion | Stand |
 |---|---|---|
-| Weißmagier | Regen, auch im Countdown | vorhanden (`UsePreRegen`), über die gemeinsame Regel |
-| Astrologe | Aspected Benefic | vorhanden (`UsePreAspectedBenefic`), über die gemeinsame Regel |
-| Weiser | Eukrasia + Eukrasian Diagnosis, beide sofort | **neu** (`UsePreEukrasianDiagnosis`, ab Werk **an**, A251: Er hat die Erneuerung bei Ablauf und Verfall ausdrücklich verlangt, Wortlaut in der Tabelle oben). Rang in der Eukrasia-Wahl: nach Flächen- und Einzelabwehr, vor den DoTs. Nicht gelegt, solange der Tank Galvanize oder Eukrasian Prognosis trägt (laut Wirktext nicht stapelbar): Der Tank trägt dann schon eine Barriere, und die Pflege hält eine, nicht die größte. Die Einzelabwehr dagegen sperrt nur Eukrasian Diagnosis und Galvanize (Upstream) und legt über eine Eukrasian Prognosis hinweg — richtig, weil die neuere Barriere des Weisen die ältere ganz ersetzt (Wiki „Eukrasian Diagnosis", Community-Quelle, nicht offiziell) und die der Diagnose größer ist (Heilung 300 × 180 % gegen 100 × 320–360 %, Job-Guide); vor einem Tankbuster ist das Zugewinn, kein verschenkter GCD. Keine Gesundheitsuntergrenze: Anders als Regen ist Eukrasian Diagnosis selbst der beste Sofort-GCD im Notfall. Außerhalb des Kampfs erst, wenn ein Gegner in Reichweite des Weisen ist — sonst nimmt die bestehende Eukrasia-Bereinigung den Status wieder ab. |
+| Weißmagier | Regen, auch im Countdown | „Keep Regen on the tank through a pull", über die gemeinsame Regel |
+| Astrologe | Aspected Benefic | „Keep Aspected Benefic on the tank through a pull", über die gemeinsame Regel |
+| Weiser | Eukrasia + Eukrasian Diagnosis, beide sofort | „Keep Eukrasian Diagnosis on the tank through a pull", ab Werk **an** (A251: Er hat die Erneuerung bei Ablauf und Verfall ausdrücklich verlangt, Wortlaut unter „Seine Angaben zu den Vorschlägen"). Rang in der Eukrasia-Wahl: nach Flächen- und Einzelabwehr, vor den DoTs. Nicht gelegt, solange der Tank Galvanize oder Eukrasian Prognosis trägt (laut Wirktext nicht stapelbar): Der Tank trägt dann schon eine Barriere, und die Pflege hält eine, nicht die größte. Die Einzelabwehr dagegen sperrt nur Eukrasian Diagnosis und Galvanize (Upstream) und legt über eine Eukrasian Prognosis hinweg — richtig, weil die neuere Barriere des Weisen die ältere ganz ersetzt (Wiki „Eukrasian Diagnosis", Community-Quelle, nicht offiziell) und die der Diagnose größer ist (Heilung 300 × 180 % gegen 100 × 320–360 %, Job-Guide); vor einem Tankbuster ist das Zugewinn, kein verschenkter GCD. Keine Gesundheitsuntergrenze: Anders als Regen ist Eukrasian Diagnosis selbst der beste Sofort-GCD im Notfall. Außerhalb des Kampfs erst, wenn ein Gegner in Reichweite des Weisen ist — sonst nimmt die bestehende Eukrasia-Bereinigung den Status wieder ab. |
 | Gelehrter | kein Sofortschild (Adloquium 2 s Wirkzeit) | nicht gebaut: Stehenbleiben erst am Ende des Wall-to-Wall (seine Präzisierung). Sein Vorschlag Aetherpact/Fey Union als Vorab-HoT ist geprüft und nicht gebaut (A283): Aetherpact ist ein sofortiger oGCD, beim ersten Schaden kostet er im Pull keinen GCD, anders als Regen und Aspected Benefic, deren Vorab-Wirkung genau den GCD spart; vorab gewirkt verbraucht Fey Union je Takt 10 Feenanzeige an einem vollen Tank (Job-Guide: „the Faerie Gauge drops by 10 periodically"), während die Fee ohnehin mit Embrace auf Schaden antwortet. Weitere Gegenargumente: Jede andere Feenaktion (Whispering Dawn, Fey Illumination, Fey Blessing) beendet die Verbindung; Nachschub an Feenanzeige gibt es nur über Aetherflow-Aktionen, je +10. Die 30-y-Grenze zählt nicht, der Heiler folgt dem Tank (sein Hinweis). Ob die Fee während Fey Union Embrace aussetzt, ist nicht belegt. Er kollidiert zudem mit zwei bestehenden Einstellungstexten („Remove Aetherpact if … above 90 %", „Do not start Aetherpact if … above 80 %"), deren Zweck genau dieser Verbrauch an einem gesunden Ziel ist. |
 
 ### Was die Erneuerung im Kampf kostet
@@ -152,9 +150,9 @@ Position wählt über die bestehende Partnerwahl neu.
   Tänzern in der Gruppe endete sonst die Partnerschaft alle 30 s zugunsten des Partners des anderen, und Closed
   Position wählte denselben Partner wieder (A211).
   Und nur, wer in Reichweite von Closed Position steht (30 y, Spieldaten; `TargetInfo.Range`). Dieselbe Grenze
-  gilt seit A223 für die Partnerwahl selbst: Sie las die Gruppenliste ohne Reichweite, und nach ihr prüft nichts
-  mehr die Entfernung. Ein unerreichbarer Partner ging ans Spiel, wurde abgelehnt und im nächsten Frame erneut
-  gewählt, an der Spitze der oGCD-Reihenfolge des Tänzers (Schluss aus dem Code, nicht beobachtet). Ohne
+  gilt für die Partnerwahl selbst (A223), weil nach ihr nichts mehr die Entfernung prüft: Ein unerreichbarer Partner
+  ginge ans Spiel, würde abgelehnt und im nächsten Frame erneut gewählt, an der Spitze der oGCD-Reihenfolge des Tänzers
+  (Schluss aus dem Code, nicht beobachtet). Ohne
   Mitglied in Reichweite bleibt der Tänzer ohne Partner, bis eines hineinkommt.
 - **Zeitpunkt:** Für einen Wechsel erst, wenn Closed Position bereit ist (30 s Abklingzeit, Job-Guide) — sonst
   hätte der Tänzer bis dahin keinen Partner. Nie während eines Tanzes, damit das Finish den Partner noch
@@ -199,10 +197,12 @@ Pfade sind Spieldaten (Asset-Namen), kein übernommener Code.
   Auftreten galt der Marker als verworfen, sein Treffer nahm ihn wieder herunter: Jeder zweite Marker eines echten
   Tankbusters bekam keine Abwehr, die nur an ihm hing (Hitzesublimierung um 17:56:58 und 17:58:46 desselben Kampfes,
   dazwischen verworfen). Wo ein anderer Treffer den Markierten im Fenster der zweiten Beobachtung erreichte oder der
-  Marker die Warteschlange vor dem Treffer verließ, blieb es aus. Spätere Treffer zählen seit A340 nicht mehr als die des Markers – wie vorher, als die Beobachtung schon fort war.
+  Marker die Warteschlange vor dem Treffer verließ, blieb es aus. Spätere Treffer nach dem Ende der Beobachtung zählen nicht als die des Markers (A340).
 - **Selbstkorrektur statt Zählschwelle:** Die Beobachtung läuft für gelistete Pfade weiter; ein späterer Treffer
   nach demselben Marker im selben Gebiet nimmt den Eintrag wieder heraus. Ein falscher Eintrag kostet eine ausgelassene Abwehr beim
-  nächsten Auftreten und korrigiert sich dann. Deshalb genügt eine Beobachtung, und es gibt keine feste Zahl.
+  nächsten Auftreten und korrigiert sich dann. Deshalb genügt eine Beobachtung, und es gibt keine feste Zahl. Ein Eintrag sperrt nur in der Spielversion, in der der Marker ohne
+  Treffer blieb; aus einer früheren Version übernommen, gilt der Marker wieder als Tankbuster (`DataCenter.MarkerLockHolds`;
+  Konzept 13, „Stufe 4").
 - **Wann eine Beobachtung endet:** wenn der Marker die VFX-Warteschlange verlassen hat — dieselbe Warteschlange,
   aus der die Entscheidung liest — und jeder gegnerische Zauber, der lief, solange der Marker stand, geendet
   hat, plus ein GCD für das Eintreffen. Gezählt werden die anvisierbaren Gegner und die unsichtbaren Helfer, was
@@ -211,14 +211,14 @@ Pfade sind Spieldaten (Asset-Namen), kein übernommener Code.
   bleibt Tankbuster — der Fehler liegt auf der sicheren Seite. Es zählen nicht nur Zauber, die schon beim Erscheinen
   liefen: Sonst lag ein Zauber, der erst nach dem Marker begann, außerhalb des Fensters (A211). Belegter Fall
   (BossModReborn, Kam'lanaut, Princely Blow): Marker, 0,3 s später beginnt der sichtbare Cast des Bosses (8,0 s),
-  der Treffer des unsichtbaren Helfers kommt 8,3 s nach dem Marker. Mit dem alten Fenster (Marker fünf Sekunden
-  in der Warteschlange plus ein GCD) schloss die Beobachtung vorher, und ein echter Tankbuster wurde widerlegt.
+  der Treffer des unsichtbaren Helfers kommt 8,3 s nach dem Marker. Ein Fenster aus fünf Sekunden Warteschlange
+  plus ein GCD schlösse die Beobachtung vorher, und ein echter Tankbuster würde widerlegt.
 - **Ohne Urteil verworfen:** Das markierte Mitglied ist beim Ende tot oder nicht mehr in der Gruppe; der Kampf
   endet vorher.
 - **Speicherung:** `TankbusterMarkerWithoutHit.json` im Konfigurationsordner, kein Download. Die frühere Datei `TankbusterMarkerFalsified.json` wird nicht gelesen: Ihre Einträge entstanden unter dem fehlerhaften Kriterium (geblockt, pariert oder abgewiesen galt als kein Treffer, A211). Ein zu Unrecht gelisteter echter Tankbuster hätte einmal keine Abwehr bekommen. Ein zu Unrecht gestrichener Eintrag kostet dagegen nur eine überflüssige Abwehr, bis er neu gelernt ist. Es gelten die Schutzwege
   aller Listen: nie geschrieben, wenn nicht geladen; atomar über eine Temporärdatei; eine unlesbare Datei wird
   beiseitegelegt statt überschrieben. Geändert wird die Liste nur im Spielthread, geschrieben wird eine dort
-  gezogene Kopie — seit A224 auch im Gesamtspeichern, das sie vorher erst auf dem Pool-Thread zog. Zurücksetzen: Datei löschen („Keine Funktion ohne Bedarf").
+  gezogene Kopie, auch im Gesamtspeichern (A224). Zurücksetzen: Datei löschen („Keine Funktion ohne Bedarf").
 
 **Grenze:** Die Warteschlange hält einen Marker auf einem Gruppenmitglied fünf Sekunden (bestehender Wert in
 `MajorUpdater` für eine unbekannte Dauer). Als Dauer übernimmt sie die Restwirkzeit der Figur, auf der der Effekt
@@ -237,8 +237,8 @@ Arten von Daten. Ergebnis je Art:
 
 | Art | Ableitbar im Spiel? | RSR | Folge |
 |---|---|---|---|
-| Raidwide-Ids | **ja**, aus dem Treffer: trifft eine Aktion jedes Gruppenmitglied, ist sie eine Gruppenaktion | die Flächenliste lernt so (unter „Record enemy AoE actions"), die Schadenstabelle misst die Größe (A177, A185); seit A620 liefert RSR dazu die Casts mit, die cactbot als Raidwide ansagt (`CactbotCasts.HostileCastingArea`, 688 Ids, Stand 16.11.2026) | keine Übernahme nötig. Beleg: zwei Ids aus WrathCombos Liste für The Clyteum (48896, 48920) stehen in RSRs Liste und in seiner Schadenstabelle |
-| Tankbuster-Ids | **teilweise**: ein Zauber mit Wirkzeit auf ein Gruppenmitglied, der nur dieses trifft | kuratierte Liste (`ActionLists.HostileCastingTank`, 31 Ids), seit A620 die Tankbuster-Ansagen von cactbot (`CactbotCasts.HostileCastingTank`, 401 Ids, Stand 16.11.2026), dazu für Tanks die Regel „Zauber auf das aktuelle Ziel"; Marker (V2) | Lernen im Spiel wäre möglich, braucht aber eine Größenschwelle für „Tankbuster"; nicht gebaut |
+| Raidwide-Ids | **ja**, aus dem Treffer: trifft eine Aktion jedes Gruppenmitglied, ist sie eine Gruppenaktion | die Flächenliste lernt so (unter „Record enemy AoE actions"), die Schadenstabelle misst die Größe (A177, A185); dazu liefert RSR die Casts mit, die cactbot als Raidwide ansagt (`CactbotCasts.HostileCastingArea`, A620) | keine Übernahme nötig. Beleg: zwei Ids aus WrathCombos Liste für The Clyteum (48896, 48920) stehen in RSRs Liste und in seiner Schadenstabelle |
+| Tankbuster-Ids | **teilweise**: ein Zauber mit Wirkzeit auf ein Gruppenmitglied, der nur dieses trifft | kuratierte Liste (`ActionLists.HostileCastingTank`), die Tankbuster-Ansagen von cactbot (`CactbotCasts.HostileCastingTank`, A620), dazu für Tanks die Regel „Zauber auf das aktuelle Ziel"; Marker (V2) | Lernen im Spiel wäre möglich, braucht aber eine Größenschwelle für „Tankbuster"; nicht gebaut |
 | zu ignorierende Raidwides (Blicke) | **teilweise**: eine gelistete Flächenaktion, die landet und niemandem Schaden zufügt | bleibt unbewertet und gilt damit als „lohnt Minderung" | Ableitbar über „landet ohne Schadenseintrag". Gegenrisiko: Eine ausweichbare Fläche, der alle ausgewichen sind, sähe genauso aus. Ein Blick steht in keinem Feld der Aktion (Konzept 13, „Raidwide oder ausweichbare Fläche", A750); nicht gebaut |
 | Pausen (Blicke, Scanner) | **nein**: begegnungsspezifische Skripte (Blickrichtung, Position eines Helfers) | keine; BossModReborn deckt das im eigenen Modul | nicht übertragbar |
 | Unverwundbarkeit je Begegnung | **nein** allgemein: Plattform- oder Farbzuordnung je Kampf | Statusliste `InvincibleStatus` | nicht übertragbar |
@@ -297,7 +297,7 @@ Warum die These nicht trägt:
 
 Was die These richtig sieht: Zwei volle Gruppenminderungen auf einen Treffer, der auch mit einer gehalten würde, sind
 ein verschenkter zweiter Treffer. Das beantwortet schon die Schranke der Minderung (Konzept 13): Ein als klein
-gemessener Treffer löst die Abwehr nicht aus, und seit die Schadenstabelle misst (A185), greift sie.
+gemessener Treffer löst die Abwehr nicht aus; die Größe misst die Schadenstabelle (A185).
 
 ## Nicht übernommen, mit Grund
 

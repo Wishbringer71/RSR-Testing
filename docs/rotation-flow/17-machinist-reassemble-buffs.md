@@ -8,7 +8,7 @@ frühere Empfehlung in C105. Vorgeschichte: Konzept 16, Maschinist.
 
 ## Entscheidung
 
-**Nein. Reassemble fällt wie bisher auf das nächste Werkzeug; RSR hält keine Ladung für fremde Buffs und reagiert
+**Nein. Reassemble fällt auf das nächste Werkzeug; RSR hält keine Ladung für fremde Buffs und reagiert
 auch nicht auf einen liegenden Buff mit einer anderen Werkzeugwahl.** Nicht gebaut (A246).
 
 **Sein Auftrag (01.10.2026):** prüfen, „wer alles in der gruppe ist und gruppenbuffs liefern kann, wie häufig diese
@@ -22,7 +22,7 @@ effekt hat … wie optimaler schaden erzielt werden kann vs. den nachteilen eine
   derselbe Buff zweimal im Abstand seiner Abklingzeit gesehen – sagt fremdes Verhalten voraus, statt es zu sehen. Ohne
   fremde Buffs gibt es keinen Gewinn; die Abhängigkeit ist das Wesen der Regel.
 - **Der Gewinn liegt im Promillebereich:** 0,1 bis 0,5 % in vollen Gruppen, höchstens 0,2 % in seinen leichten Gruppen
-  mit null bis zwei Buff-Jobs (Modell unten, angenommene Spielerwerte). Ein Gewinn dieser Größe ist nach seinen Regeln
+  mit null bis zwei Buff-Jobs (Abschnitte „Die Gruppenbuffs (Spieldaten)" und „Grenzen der Zahlen", angenommene Spielerwerte). Ein Gewinn dieser Größe ist nach seinen Regeln
   keine Abwägung gegen eine Regel, die auf fremdem Verhalten ruht.
 - **Die Reaktion ohne Vorhersage** – liegt ein Buff, darf Reassemble auch auf Drill – stützt sich nicht auf fremdes
   Verhalten, bringt laut Simulation aber höchstens einen Reassemble mehr ins Fenster je zehn Minuten (11/2 gegen 11/3),
@@ -41,7 +41,7 @@ Aus den Wirktexten (xivapi, 01.10.2026); alle 20 s Dauer, 120 s Abklingzeit, Rad
 | Searing Light, Embolden, Brotherhood, Starry Muse, Technical Finish | Beschwörer, Rotmagier, Mönch, Piktomant, Tänzer | +5 % Schaden | je 1,8 % |
 | Dokumori | Ninja | +5 % erlittener Schaden (Gegner) | 1,8 % |
 | Arcane Circle | Schnitter | +3 % Schaden | 1,1 % — am niedrigsten |
-| Battle Voice | Barde | +20 % Direkttreffer-Rate | nicht bezifferbar (unten) |
+| Battle Voice | Barde | +20 % Direkttreffer-Rate | nicht bezifferbar (siehe „Warum die Krit-Buffs vorn liegen") |
 | Devilment | Tänzer | +20 % Krit- und Direkttreffer-Rate | nur für den Tanzpartner |
 
 **Warum die Krit-Buffs vorn liegen:** Laut Wirktext erhöht ein Buff auf Krit- oder Direkttreffer-Rate unter
@@ -89,7 +89,7 @@ zwei verschobene Ladungen je zwei Minuten — zusammen etwa eine halbe 660er-Pot
   Countdown-Einsatz) blendet Überhitzung und andere Verzögerungen der Werkzeuge aus. Das begünstigt die Nullvariante,
   weil die Werkzeuge im Spiel gegen das Raster wandern. Reassembles gesamt / im Fenster:
 
-  | Lage der Buff-Fenster | heute | nur Drill im Fenster (O5) | halten (O1) |
+  | Lage der Buff-Fenster | Nullvariante (Stand des Codes) | nur Drill im Fenster (O5) | halten (O1) |
   |---|---|---|---|
   | im Zwei-Minuten-Takt ab Pull | 11 / 4 | 11 / 4 | 10 / 5 |
   | 30 s versetzt | 11 / 4 | 11 / 4 | 10 / 9 |

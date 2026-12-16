@@ -43,7 +43,7 @@ für alle gleich gilt.
 | Alle Jobs | `03`, dazu die Kampfantwort nach ihrer Frage: `07` Heilziel, `08` Antwort auf einen Treffer, `09` Schutz des Tanks, `11` Wiederbelebung, `13` Größe einer Fläche |
 | Rolle: Heiler, Tanks, Damage Dealer (Nahkampf, physischer Fernkampf, Magie) | `02` |
 | Nahkampf-Paare (Mönch und Samurai, Dragoon und Schnitter, Ninja und Viper) | leer: keine Regel gilt heute für genau ein Paar (`20`) |
-| Job, die begrenzten eingeschlossen | `01`, dazu `10` (Dunkelritter), `12` (Beschwörer), `17` (Maschinist) |
+| Job, die begrenzten eingeschlossen | `01`; die Einzelfragen `10` (Dunkelritter), `12` (Beschwörer), `17` (Maschinist) führt `20` ohne Ebene, nach ihrer Frage („Die Ordnung“) |
 
 **Inhalte**: eigene Konzepte, wo ein Inhalt ein eigenes Regelwerk trägt; sonst die Abschnitte, an denen seine Lage
 einer allgemeinen Regel steht.

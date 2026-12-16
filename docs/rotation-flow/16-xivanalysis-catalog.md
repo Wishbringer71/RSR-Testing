@@ -19,9 +19,9 @@ RSR deckt die mechanisch prüfbaren Regeln ab oder weicht mit Grund ab — meist
 gewollt. Eine Lücke fand der Abgleich, sie ist geschlossen:
 
 - **Beschwörer: Searing Flash fällt auch im letzten Einschiebefenster vor dem Ende von Ruby's Glimmer**
-  (`IsLastChanceBeforeStatusEnds`, A234). Außerhalb einer Demi wirkte `SMN_Reborn` es vorher nur auf einen
-  sterbenden Boss. Mit weiteren Beschwörern fällt Searing Light auch in einen Titan- oder Ifrit-Block (Konzept
-  12); die nächste Demi liegt dann weiter weg, als Ruby's Glimmer hält, und die Aktion ging verloren. Als einziger Beschwörer ändert sich nichts: Dort liegt Searing Light vor
+  (`IsLastChanceBeforeStatusEnds`, A234). Mit weiteren Beschwörern fällt Searing Light auch in einen Titan- oder
+  Ifrit-Block (Konzept 12); die nächste Demi liegt dann weiter weg, als Ruby's Glimmer hält, und ohne die Regel ginge
+  die Aktion verloren: Außerhalb einer Demi wirkt `SMN_Reborn` sie sonst nur auf einen sterbenden Boss. Als einziger Beschwörer ändert sich nichts: Dort liegt Searing Light vor
   Solar Bahamut, und Searing Flash fällt in der Demi.
 
 ## Allgemeine Regeln (alle Jobs)
@@ -31,7 +31,7 @@ gewollt. Eine Lücke fand der Abgleich, sie ist geschlossen:
 | GCD rollen lassen (Always Be Casting), nicht zu viel einweben | Ausführungssperre, Animationssperre, Einweben nach Fenster | abgedeckt |
 | Kombos nicht brechen | Kombologik je Aktion | abgedeckt |
 | Procs nicht verfallen lassen, nicht überschreiben | „Granted windows" (seit 7.5.6.13): Aktionen mit Statusbedarf bis zum Ablauf nutzbar; je Job Regeln „vor Ablauf" | abgedeckt; Lücke nur, wo eine Rotation die Aktion zusätzlich an ein Fenster bindet (Searing Flash, behoben) |
-| DoTs nicht auf unverwundbare Ziele, nicht zu früh erneuern | Ziele mit Unverwundbarkeit ausgeschlossen (`InvincibleStatus`); Erneuerung auf dem letzten GCD ohne verlorenen Tick und nicht vor dem Tod des Ziels (Upstreams DoT-Planer, ab Werk an, A341) für DoTs mit Potenzangaben, sonst nach „Number of GCDs before the DOT/Status effect is reapplied"; auf mehreren Gegnern zuerst auf den mit den meisten HP, dann in Ablaufreihenfolge (seine Vorgabe, Konzept 03, „Wahl des DoT-Ziels") | abgedeckt; Zeitpunkt der Erneuerung ist Einstellung, Wirkung nicht gemessen |
+| DoTs nicht auf unverwundbare Ziele, nicht zu früh erneuern | Ziele mit Unverwundbarkeit ausgeschlossen (`InvincibleStatus`); Erneuerung auf dem letzten GCD ohne verlorenen Tick und nicht vor dem Tod des Ziels („Time DoT refreshes from DoT ticks and time to kill (Experimental)", Upstreams DoT-Planer, ab Werk an, A341) für DoTs mit Potenzangaben, sonst nach „GCDs left on the DoT or status when it is reapplied" (je Aktion; für einen DoT ausgeblendet, solange der Planer an ist); auf mehreren Gegnern zuerst auf den mit den meisten HP, dann in Ablaufreihenfolge (seine Vorgabe, Konzept 03, „Wahl des DoT-Ziels") | abgedeckt; Zeitpunkt der Erneuerung ist Einstellung, Wirkung nicht gemessen |
 | Flächenaktionen nur gegen genug Ziele | `AoeCount` je Aktion | abgedeckt |
 | Swiftcast vor Ablauf für einen Zauber nutzen | Bei Jobs mit Wiederbelebung für sie zurückgehalten | **abweichend mit Grund:** seine Vorgabe |
 | Lucid Dreaming auf Abklingzeit halten | Bei MP-Schwelle | **abweichend mit Grund, seine Entscheidung (01.10.2026):** „lucid dreaming ist absichtlich an mp gebunden, da ansonsten evtl. cast, wenn full mp und das fehlt später, wenn dann wirklicher bedarf an mp herrscht. auch das ist sicherheit!" — bei vollem MP verfiele die Wirkung, und die Abklingzeit fehlte, wenn MP wirklich gebraucht wird. The Balance (White Mage Basic Guide, 02.10.2026): „around 80% MP and keeping it on cooldown“; RSRs Schwelle steht ab Werk bei 6000 MP (60 %) |
@@ -53,10 +53,10 @@ Füllerplätze je Minute, mit kürzerem GCD mehr; Ruin IV hat unter den Füllern
 Verloren geht es nur, wenn eine Wiederbelebung oder Heilung diesen Platz nimmt — gewollt. Höchstens zwei Ruin III je Minute: folgt aus der Reihenfolge
 (Beschwörungen und Riten vor Füllern), nicht gemessen. Enkindle und Deathflare je Demi, Rekindle je Phoenix,
 Mountain Buster nach jedem Topaz — abgedeckt. Sechs Demi-GCDs je Beschwörung — abgedeckt, außer wo eine
-Wiederbelebung oder Heilung einen Platz nimmt (gewollt). Searing Flash je Searing Light — behoben (oben).
+Wiederbelebung oder Heilung einen Platz nimmt (gewollt). Searing Flash je Searing Light — behoben (Abschnitt „Antwort").
 Slipstream über die volle Dauer: hängt am Gegner, nicht steuerbar. Physick „in Gruppeninhalten nicht":
 **abweichend mit Grund** — RSR heilt als Nicht-Heiler nach seinen Einstellungen, Sicherheit vor Schaden.
-Swiftcast: siehe oben.
+Swiftcast: siehe „Allgemeine Regeln (alle Jobs)".
 
 **Weißmagier.** Glare IV alle drei Ladungen, Lilien nicht überlaufen lassen, Blood Lily nicht überlaufen,
 Afflatus Solace vor Cure II, Divine Caress nach Temperance — abgedeckt. Divine Benison und Aquaveil „so oft
@@ -64,11 +64,11 @@ wie möglich", Temperance „oft", Divine Benison „nicht für Tankbuster halte
 setzt sie gefahrbezogen ein und streckt sie über die Zeit (Konzept 08), Sicherheit vor Schaden. Nur an der
 Ladungsgrenze geht Divine Benison auch ohne Gefahr auf den Angegriffenen (A376): Die zweite Ladung bleibt
 für die Gefahr, und die Wiederaufladung läuft wieder. Dia nicht zu
-früh erneuern: Einstellung, siehe allgemeine Regeln.
+früh erneuern: siehe „Allgemeine Regeln (alle Jobs)".
 
 **Krieger.** Beast Gauge nicht überlaufen (Infuriate nur bis 50), Nascent Chaos nicht überschreiben (Infuriate
 liefert den Status), Inner Release, Primal Wrath und Primal Ruination nutzen, Surging Tempest halten —
-abgedeckt. Primal Rend nur in Zielnähe (`PrimalRendDistance2`, sonst nur mit den YEET-Optionen):
+abgedeckt. Primal Rend nur in Zielnähe („Max distance you can be from the boss for Primal Rend use (Danger, setting too high will get you killed)", sonst nur mit „Use Primal Rend while moving (Dangerous)" oder „Use Primal Rend while standing still outside of configured melee range (Dangerous)"):
 **abweichend mit Grund** — seine Bewegungsregel; verfällt Primal Rend Ready, weil das Ziel weiter weg steht,
 ist das gewollt.
 
@@ -100,7 +100,7 @@ treffen mehrere Gegner mit dem garantierten Treffer, Drill einen. Der volle Loop
 (Konzept 14, „Werden die Fenster genutzt", A165–A167): Die Aktionsmatrix listet jeden Verbraucher eines
 Fensters, dessen Aufrufe alle an eine eigene Bedingung gebunden sind und keinen Rückfall vor Ablauf tragen;
 jeder Kandidat ist dort von Hand bewertet. Die xivanalysis-Regeln dieser Klasse decken sich mit dieser Liste.
-Searing Flash führt die Matrix „mit Rückfall vor Ablauf" (oben). Die übrigen Kandidaten tragen eine Bedingung, die das Fenster selbst ist (Schnitter, Viper, Monk,
+Searing Flash führt die Matrix „mit Rückfall vor Ablauf" (Abschnitt „Antwort"). Die übrigen Kandidaten tragen eine Bedingung, die das Fenster selbst ist (Schnitter, Viper, Monk,
 Ninja-Mudras, Rotmagier, Pictomancer), deren Zweck sie ist (Heilbedarf, Burst, Tanzschritte) oder eine
 Sicherheitsregel (Primal Rend).
 
@@ -120,11 +120,11 @@ gelaufen, zeigt sie (er zeichnet mit ACT auf).
 - **xivanalysis als Maßstab für „besser"**: ausgeschlossen. Weniger Schaden aus einer Sicherheitsregel ist
   gewollt (seine Präzisierung); der Abgleich nennt Abweichung und Grund.
 - **Laufzeitmessung über FFLogs als Teil einer Regel**: ausgeschlossen, sie wartete auf sein Hochladen und
-  eine spätere Auswertung (`CLAUDE.md`, „Entscheidung zur Laufzeit"). Ein Report bleibt ein Prüfmittel.
+  eine spätere Auswertung (`.claude/rules/code.md`, „Entscheidung zur Laufzeit"). Ein Report bleibt ein Prüfmittel.
 
 ## Begründung und Grenzen der Searing-Flash-Regel
 
-- Außerhalb einer Demi verlangte die Rotation einen sterbenden Boss; Ruby's Glimmer läuft unabhängig davon ab.
+- Außerhalb einer Demi verlangt die Rotation sonst einen sterbenden Boss; Ruby's Glimmer läuft unabhängig davon ab.
   Deshalb die Regel.
 - Searing Flash kostet keinen GCD; im letzten Fenster vor Ablauf verdrängt es nichts, was später noch ginge. Lux
   Solaris hat bei ihrem eigenen Ablauf Vorrang (Konzept 08).

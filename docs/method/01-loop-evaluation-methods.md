@@ -1,16 +1,17 @@
 # 01 · Bewertungswerkzeuge für den Loop
 
-Entwurfsdokument nach ADR-Struktur, auf Auftrag des Auftraggebers: zu prüfen, ob der Loop
+Dokument nach ADR-Struktur, auf Auftrag des Auftraggebers: zu prüfen, ob der Loop
 Bewertungskonzepte wie die SWOT-Analyse und verwandte Hilfsmittel braucht. Es stellt den geltenden
 Sachstand dar; die bindenden Regeln stehen in `CLAUDE.md`, die Prüfhistorie in `AUDIT_LOG.md` (A97).
 
 ## Ergebnis
 
-**Der Loop ist ein Fehlerbehebungsverfahren und hat keinen Eingang für „hier wäre etwas möglich".**
-Er beginnt mit „Research: Fehlerbild vom Fehler trennen" und bewertet Optionen gegen Schweregrad,
+**Der Loop war bis A97 ein Fehlerbehebungsverfahren ohne Eingang für „hier wäre etwas möglich".**
+Er begann mit „Research: Fehlerbild vom Fehler trennen" und bewertete Optionen gegen Schweregrad,
 Aufwand, Blast Radius und Folgekosten. Alle vier Größen messen **Kosten und Risiko**. Keine Stufe
-fragt, was ein Baustein **eröffnet**. Das ist kein Ausführungsmangel, sondern eine Lücke im Verfahren:
-Wo kein Defekt vorliegt, springt der Loop gar nicht erst an.
+fragte, was ein Baustein **eröffnet**. Das war kein Ausführungsmangel, sondern eine Lücke im Verfahren:
+Wo kein Defekt vorlag, sprang der Loop gar nicht erst an. Die Werkzeuge unter „Was aufgenommen wird, und wogegen es
+belegt ist" schließen sie; die geltende Fassung des Loops steht in `CLAUDE.md`, „Loop", und `code.md`.
 
 **Belegt an der eigenen Historie, nicht behauptet.** Jede größere Möglichkeit dieses Projekts kam vom
 Auftraggeber, nicht aus dem Loop:
@@ -24,12 +25,13 @@ Auftraggeber, nicht aus dem Loop:
 
 **Vier Werkzeuge schließen die belegten Lücken; drei weitere sind geprüft und nicht aufgenommen.**
 Aufgenommen sind die SWOT-Bilanz als Form der Abwägung (Stufe 3) und der Auslieferung (seine Vorgabe,
-25.10.2026), die Chancenfrage aus SWOT/TOWS als vierte Querschnittsanforderung, das Premortem als
+25.10.2026), die Chancenfrage aus SWOT/TOWS als dritte Querschnittsanforderung („Möglichkeitssinn“), das Premortem als
 dritte Hypothese der Falsifikationsstufe und Cynefin als Einordnung, welcher Prüfgrad überhaupt
 erreichbar ist.
 
 **Was nicht geschieht: eine Methodensammlung.** Der Loop hat zehn Stufen und vier
-Querschnittsanforderungen, die vierte ist die Chancenfrage (unten); jede weitere Stufe verteuert jeden Vorgang. Aufgenommen wird nur, wofür
+Querschnittsanforderungen, die dritte ist die Chancenfrage (Abschnitt „Die Chancenfrage — als Querschnittsanforderung“);
+jede weitere Stufe verteuert jeden Vorgang. Aufgenommen wird nur, wofür
 ein Fehlschlag in der eigenen Historie vorliegt.
 
 ## Die Quellenlage, geprüft statt übernommen
@@ -64,18 +66,17 @@ Spieler, BossMod, Patch. Jede Wirkung trägt ihre Wahrscheinlichkeit; daraus fol
 Schwächen und Bedrohungen werden vor der Auslieferung beseitigt, was bleibt, mit Preis benannt
 (`CLAUDE.md`, „Maßstab: das Spielgeschehen", Stufen 3 und 5, „Definition of Done").
 
-**Warum vollständig.** Bis 25.10.2026 galt hier allein die Zelle *Opportunities*: Die übrigen drei
-schienen durch die Kosten- und Risikogrößen der Abwägung abgedeckt. Sie waren es nicht. Diese Größen
+**Warum vollständig.** Die Kosten- und Risikogrößen der Abwägung decken die übrigen drei Zellen nicht ab: Sie
 messen den Preis einer Änderung, nicht ihre Wirkung im Kampf in beide Richtungen; eine Regel, die nur
-in ihrer gewollten Richtung geprüft war, ging mit verschwiegenem Preis hinaus. Der Auftraggeber hat das
-als allgemeine Regel gesetzt: „immer mit kausaler kette, welche auswirkungen hat entscheidung …
+in ihrer gewollten Richtung geprüft ist, geht mit verschwiegenem Preis hinaus. Der Auftraggeber hat das
+als allgemeine Regel gesetzt (25.10.2026): „immer mit kausaler kette, welche auswirkungen hat entscheidung …
 wo sind sie negativ, wo positiv? was überwiegt? (SWOT-Analyse und beseitigung von threats und
 weaknesses)". Belegt am selben Tag: Die Schadensflächen-Regel A352 lag an jedem Aggro-Halt des Tanks
 falsch (C128), und die Fassung für den Aggro-Halt hielt im ersten Wurf in jedem Bosskampf mit
 Add-Wellen und bei einem passiven Gegner am Tank im Freien die Fläche zurück (A354) – beides
 Bedrohungen, die die Abwägung ohne Gegenrichtung nicht gesucht hatte.
 
-### Die Chancenfrage — als vierte Querschnittsanforderung
+### Die Chancenfrage — als Querschnittsanforderung
 
 **Das Werkzeug.** Eine Liste von Chancen allein ist kein Ergebnis. Was etwas erzeugt, ist die
 **TOWS-Matrix** (Heinz Weihrich, 1982), die Strategien aus Kreuzungen ableitet — insbesondere die
@@ -85,17 +86,17 @@ dem Tisch liegen, und der Loop ohne Defekt gar nicht anspringt.
 
 **Warum genau diese Zelle.** Dieses Projekt hat eine ungewöhnlich große Stärkenseite, die im Loop
 nicht vorkommt: eine Gesundheitshistorie über vier Minuten, ein Effekt-Handler, der jeden Treffer
-sieht, eine Vorhersage fremder Casts, damals dazu eine Diagnoseanzeige. Jede der vier oben belegten
+sieht, eine Vorhersage fremder Casts, damals dazu eine Diagnoseanzeige. Jede der vier unter „Ergebnis“ belegten
 Möglichkeiten war eine Kreuzung aus einer dieser Stärken mit einer offenen Frage — und jede wurde
 übersehen, weil der Loop bei der offenen Frage begann und nur nach ihrer Behebung suchte. Die
-Diagnoseanzeige zählt heute nicht mehr zu den Stärken: Er nutzt das Diagnosefenster nicht (seine
+Diagnoseanzeige zählt nicht mehr zu den Stärken: Er nutzt das Diagnosefenster nicht (seine
 Vorgabe, `code.md`, „Option und Beobachtbarkeit“).
 
 **Nicht als Stufe, sondern als Bedingung jeder Stufe.** Eine eigene Stufe stünde an einem Ort und
 wäre damit überspringbar; die Lücke ist aber überall. Die Erhebung (Stufe 1) hat zu fragen, was die
 Stelle **könnte**, nicht nur, was an ihr falsch ist. Die Optionen (Stufe 2) haben die Möglichkeit
 mitzuführen, nicht nur die Behebung. Die Abwägung (Stufe 3) hat dem Aufwand einen Ertrag
-gegenüberzustellen, den sie heute gar nicht erhebt.
+gegenüberzustellen, den sie ohne diese Anforderung nicht erhob.
 
 **Denkhilfe innerhalb dieser Anforderung: das Kano-Modell** (Noriaki Kano, 1984) mit seiner
 Unterscheidung in Basis-, Leistungs- und Begeisterungsmerkmale. Es ist kein eigener Schritt, aber es
@@ -125,8 +126,8 @@ kompliziert, komplex, chaotisch und verworren — und weist jeder ein anderes Vo
 zählt die Grenze zwischen **kompliziert** (analysierbar, Expertenurteil führt zur Antwort) und
 **komplex** (Muster zeigen sich erst im Handeln; das Vorgehen ist *probe – sense – respond*).
 
-**Der Befund, der die Aufnahme trägt, steht in fast jedem Archiveintrag dieses Projekts:** „Im Spiel
-nicht beobachtet." Das ist kein Mangel an Sorgfalt, sondern die Folge davon, ein **komplexes** System
+**Der Befund, der die Aufnahme trägt, steht in 353 von 1075 Archiveinträgen dieses Projekts (gezählt am 16.12.2026):**
+„Im Spiel nicht beobachtet." Das ist kein Mangel an Sorgfalt, sondern die Folge davon, ein **komplexes** System
 wie ein **kompliziertes** zu behandeln. Kampfverhalten in einer Live-Instanz mit fremden Spielern ist
 nicht durch statische Analyse abschließend beurteilbar — nicht, weil die Analyse zu schwach wäre,
 sondern weil die Antwort dort nicht liegt.
@@ -141,7 +142,7 @@ die Regel sein muss und nicht der Einzelfall.
 **Gegenprobe an einem Fall, in dem es getragen hat:** Die Aussage „wie oft `IsHostileCastingAOE` im
 Trash-Pull wahr ist, ist von hier aus nicht messbar" stand in A94 als Grenze. Eine Anzeige der drei
 Gefahrenquellen je Mitglied hat sie in A95 aufgehoben. Die Sonde kostete wenige Zeilen; die Grenze war
-keine. Heute ist die Sonde keine Anzeige mehr, sondern die Selbstnachsteuerung der Regel mit Zähler und
+keine. Die Sonde ist keine Anzeige mehr, sondern die Selbstnachsteuerung der Regel mit Zähler und
 Protokolldatei (`CLAUDE.md`, „Erreichbarer Prüfgrad“; `code.md`, „Entscheidung zur Laufzeit“).
 
 ## Was geprüft und nicht aufgenommen wurde
@@ -167,7 +168,7 @@ in der Querschnittsanforderung Kausalität enthalten.
 ## Konsequenzen
 
 **Für den Loop.** Vier Ergänzungen, keine neue Stufe. Die SWOT-Bilanz in Stufe 3, im Review (Stufe 5)
-und in der Definition of Done (`CLAUDE.md`, „Maßstab: das Spielgeschehen“), die Chancenfrage als vierte
+und in der Definition of Done (`CLAUDE.md`, „Maßstab: das Spielgeschehen“), die Chancenfrage als dritte
 Querschnittsanforderung (`code.md`, „Möglichkeitssinn“), das Premortem als dritte Hypothese in Stufe 6
 (`CLAUDE.md`, „Loop“), die Domänenfrage als erreichbarer Prüfgrad (`CLAUDE.md`, „Prüfgrad“).
 

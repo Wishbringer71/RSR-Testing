@@ -8,77 +8,24 @@ Abgearbeitet nach seiner Vorgabe vom 26.10.2026: „todo nach priorität und ums
 
 ## Sachstand
 
-- **Abgeschlossen:** mechanische Scans über alle Bäume (A8), Rotationsbäume, Konfiguration, Oberfläche, Kommandos, IPC
-  und BossMod-Updater (A10), der zweite Durchgang mit allen Prüfskripten (A82), die Einzelprüfung der Fork-Commits
-  (A286–A290). Was davon in der CI weiterläuft, steht in `run_ci_checks.py`.
-- **`DataCenter`, mechanisch:** 486 Mitglieder, neun ohne Leser im Baum (26.10.2026). Sieben sind öffentliche Werte, die
-  abgeleitete Rotationen lesen dürfen (`IsOnStaging`, `IsInM12S`, `IsInTheAquapolis`, `IsInDeepDungeons`,
-  `SylphManagementFinished`, `PartyMembersDifferHP`, `LowestPartyMembersDifferHP`), `AreaMeasurementTally` ist die
-  öffentliche Sicht neben der gelesenen Textform. `RaidTimeRaw` ist intern und ohne Leser – der Rest einer
-  Zeitleisten-Funktion von Upstream (`57ad3f81d`, 27.02.2024); Adressat Upstream, nicht gelöscht, weil der Fork sonst
-  einen Konflikt in fremdem Code trägt und nichts im Kampf gewinnt.
-- **`DataCenter`, inhaltlich (26.10.2026, abgeschlossen):** jede Region gelesen. Drei Defekte mit Wirkung im Kampf:
-  Die Pull-Regel der Tanks verlangte zusätzlich, dass mehr als 30 % der Gegner in 25 Yalm bei ihm stehen, und blieb
-  neben ungezogenen Rudeln zu (behoben A393, Konzept 09, „Die Abwehr im Pull"). Im M9 stand der Spread-Marker von
-  Aetherletting auch unter den Stacks und öffnete den Selbstschutz für einen Spread auf einem anderen (behoben A394,
-  Konzept 13, „Marker"; alle übrigen Markerpfade gegen Lockon-Blatt und BossMod geprüft). Die Pull-Rückhaltung der
-  großen Minderung fiel bei jedem nicht unterbrechbaren Trash-Zauber auf das Ziel eines Gegners (behoben A395, Konzept
-  09). Ohne Wirkung im Kampf, berichtigt (A396): eine Beschreibung an der falschen Eigenschaft, ein Kommentar auf dem
-  Stand vor A303, die Personenmaske von BossModReborn blieb beim Zurücksetzen stehen. Die Liste der Allianzraids deckt
-  sich mit den Spielblättern (`TerritoryIntendedUse` 8, 18 Gebiete, 26.10.2026); sie altert mit dem nächsten
-  Allianzraid, die Fähigkeitsprüfung über das Blatt wäre die Konstruktion ohne Pflege – heute ohne Wirkung, Adressat
-  Upstream. Begegnungsspezifische Sonderfälle von Upstream (M10S, M11S, Orbonne, Lakshmi, Lich) sind gelesen, nicht
-  gegen die Kämpfe geprüft: Sie liegen außerhalb dessen, was sich hier belegen lässt, und gelten nur in ihrem Gebiet.
-- **`BaseAction` mit `ActionBasicInfo` und `ActionCooldownInfo` (26.10.2026):** gelesen. Ein Defekt mit Wirkung:
-  `JustUsedAfter` hielt eine bereite Aktion für eben benutzt – Uncoiled Fury des Vipers ging neben einem bereiten
-  Serpent's Ire, Perfect Balance des Monks blieb mit zwei Ladungen gesperrt (behoben A397).
-- **`ActionTargetInfo` bis zur Bodenplatzierung (26.10.2026):** gelesen. Freundliche Bodenflächen gingen an die
-  Arenamitte, solange irgendwer dort stand; jetzt an die Stelle, die mehr Mitglieder deckt, wenn es sie gibt (A398,
-  Konzept 07, Option ab Werk an).
-- **`ActionTargetInfo`, AoE-Zählung (26.10.2026):** gelesen. Linien mit Ziel zählten nach der Blickrichtung des
-  Spielers statt zum Ziel hin (behoben A399, Konzept 03, C3).
-- **`ActionTargetInfo.FindTargetByType` (26.10.2026):** gelesen bis auf die Zielarten, die die Konzepte 07 und 09 gegen
-  den Code führen; ohne Befund (A400). Klassensuche nach Abklingzeit-Fragen in den Rotationen: ohne Defekt, eine tote
-  Bedingung beim Ninja (A400).
-- **Rotationen, begonnen (26.10.2026):** Weißmagier vollständig – Thin Air wirkte Raise hart, gleich was die
-  Einstellung sagte (behoben A401, Konzept 11) –, Maschinist vollständig ohne Befund; Klassensuche Wiederbelebung:
-  Swiftcast auf die Wiederbelebung ging an „Raise with Swiftcast or Dualcast" vorbei (behoben A402); Beschwörer bis
-  zur Burst-Logik ohne Befund, die Burst- und Beschwörungslogik führt Konzept 12 gegen den Code; die Leser der breiten Tankbuster-Lesart (`IsHostileCastingToTank`) sind nach A395 nur noch die
-  Öffnung der Einzelabwehr für Tanks und Heiler, wie Konzept 09 sie führt. Gelehrter vollständig ohne Befund;
-  Astrologe vollständig – die Strategie für Essential Dignity hielt die GCD-Heilungen auch, wenn die letzte Ladung auf
-  Gefahr wartete (behoben A403, Konzept 07), „Prioritize Microcosmos over all other healing" hielt Oracle und den
-  Trank mit (behoben A404, Konzept 08); Weiser vollständig – Taurochole, für Gefahr zurückgehalten, hielt Druochole
-  mit (behoben A405, Konzept 07). Paladin und Krieger vollständig ohne Befund; Dunkelritter vollständig – „Keep at
-  least 3000 MP" galt nicht, wenn Darkside auslief (behoben A406, Konzept 10); Revolverklinge vollständig ohne Befund.
-- **Übrige Damage Dealer, Klassensuchen (26.10.2026):** jede Rotationsoption hat einen Leser (291, auch ohne
-  `nameof`); jede einschränkende Option („Only", „Prevent", „Keep", „Limit" …) wird an allen Aufrufstellen ihrer Aktion
-  gefragt; Bewegungsaktionen im Schadenspfad laufen über die zentrale Sprungprüfung (A358); Abwehr- und Heilpfade von
-  Barde, Tänzer, Rotmagier, Schwarzmagier, Pictomancer und Beschwörer gelesen, Barde und Tänzer bis zur
-  Schadenslogik. Ohne Befund.
-- **Oberfläche (26.10.2026):** `SearchableConfigs` gelesen – „Reset to Default Value." schaltete jeden `bool`-Schalter
-  ab, statt die Voreinstellung zu setzen (behoben A407, Konzept 18). Ohne Befund: jede Zahleneinstellung trägt einen
-  Wertebereich; ausgeblendete Unteroptionen der Rotationen wirken nur, solange ihr Schalter an ist; die
-  Aktionseinstellungen (`MainWindow_Actions`), die Statuslisten (`MainWindow_List`, Hinzufügen, Entfernen, Speichern) und
-  die AoE-Umschaltung der Steuerfenster („Auto" setzt „Full", „Manual" den gemerkten Typ – so gebaut, ohne
-  widersprechenden Text). Nur anzeigend und ohne Wirkung im Kampf, nicht zeilenweise gelesen: Diagnose-, Zeitleisten-,
-  Lehr-, Tutorial-, Änderungs- und Osterei-Fenster.
-- **Schadenslogik der Damage Dealer (26.10.2026), abgeschlossen:** Dragoon ohne Befund; Samurai – Feint fiel unter seiner
-  eigenen Gesundheitsschwelle ohne Treffer in Sicht (behoben A408, Konzept 08), sonst vollständig ohne Befund; Schnitter vollständig –
-  Einschubsperren von Schnitter, Viper und Samurai auf Sicherheitspfaden wichen der Schranke nicht (behoben A409,
-  Konzept 08); Viper und Rotmagier in Abwehr, Heilung, Wiederbelebung und den Hauptpfaden der GCDs ohne Befund; Ninja:
-  die Mudra-Sperre sitzt zentral im Fähigkeitspfad (`CustomRotation_Ability`), Shade Shift kann die Ninjutsu nicht
-  brechen; Schwarzmagier: die Ley-Lines-Sperre bei Flächencasts sitzt in `ModifyLeyLinesPvE` und gilt für beide
-  Rotationen. Ninja (Ninjutsu-Wahl, Ausführung, GCDs), Pictomancer, Schwarzmagier, Beschwörer außerhalb von Konzept 12
-  (Lux Solaris nach Konzept 08, Physick über „Use GCDs to heal"), Barde (Lieder, Fähigkeiten) und Tänzer gelesen: ohne
-  Defekt; Forked Raiju sprintet nur mit seiner als gefährlich bezeichneten Option, die übrigen Angriffe mit Sprung sind
-  an der Aufrufstelle begrenzt. Pictomancer: Text und Code der Farbgrenze gehen unter Hyperphantasia auseinander,
-  ohne eindeutige Lesart (A411). Monk vollständig, zuletzt nach seinem Profil: Das gerade Burstfenster verlor seinen
-  ersten Perfect Balance, wenn Brotherhood vor der Opo-opo-Waffenfertigkeit hinausging, und mit dem zweiten eine Ladung
-  (behoben A412, Konzept 14); Six-sided Star verlangte ein offenes Chakra, das das Spiel nicht verlangt (A413); Abwehr,
-  Heilung und Opener ohne Befund (A414).
-- **Das Audit ist abgeschlossen** (A414): jeder Bereich der Codebasis gelesen, `RebornRotations` Zeile für Zeile,
-  `ExtraRotations` nur, wo eine zentrale Änderung sie berührt, Churin ausgenommen. Neue Befunde aus dem Spiel oder
-  aus einem Upstream-Sync laufen über ihren eigenen Loop, nicht über dieses Konzept.
+**Das Audit ist abgeschlossen** (A414): jeder Bereich der Codebasis gelesen, die Rotationen `{Job}_Reborn` Zeile für
+Zeile, die übrigen Rotationen (`Churin*`, `Beiruta*`, `RabbsBLM`) nur, wo eine zentrale Änderung sie berührt. Neue
+Befunde aus dem Spiel oder aus einem Upstream-Sync laufen über ihren eigenen Loop, nicht über dieses Konzept. Der Stand
+jeder behobenen Stelle steht im genannten Konzept, Befund und Behebung im Archiv.
+
+| Bereich | Gelesen | Behoben (Archiv, Konzept mit dem Stand) | Bleibt, mit Grund |
+|---|---|---|---|
+| Alle Bäume, mechanisch | Scans (A8), zweiter Durchgang mit allen Prüfskripten (A82) | – | Was davon weiterläuft, steht in `run_ci_checks.py` |
+| Rotationsbäume, Konfiguration, Oberfläche, Kommandos, IPC, BossMod-Updater | A10 | – | – |
+| Fork-Commits einzeln | A286–A290 | – | – |
+| `DataCenter`, mechanisch | 26.10.2026 | – | Mitglieder ohne Leser im Baum: öffentliche Werte, die abgeleitete Rotationen lesen dürfen (`IsOnStaging`, `IsInM12S`, `IsInTheAquapolis`, `IsInDeepDungeons`, `SylphManagementFinished`, `PartyMembersDifferHP`, `LowestPartyMembersDifferHP`), `AreaMeasurementTally` als öffentliche Sicht neben der gelesenen Textform; `RaidTimeRaw` intern ohne Leser, Rest einer Zeitleisten-Funktion von Upstream (`57ad3f81d`, 27.02.2024): Adressat Upstream, nicht gelöscht, weil der Fork sonst einen Konflikt in fremdem Code trägt und nichts im Kampf gewinnt |
+| `DataCenter`, inhaltlich | 26.10.2026, jede Region | Pull-Regel der Tanks (A393, Konzept 09, „Die Abwehr im Pull“); Spread-Marker unter den Stacks (A394, Konzept 13, „Marker“); Pull-Rückhaltung der großen Minderung (A395, Konzept 09); drei Stellen ohne Wirkung im Kampf (A396) | Die Liste der Allianzraids deckt sich mit den Spielblättern (`TerritoryIntendedUse` 8, 26.10.2026) und altert mit dem nächsten Allianzraid; die Fähigkeitsprüfung über das Blatt wäre die Konstruktion ohne Pflege, ohne Wirkung im Kampf, Adressat Upstream. Begegnungsspezifische Sonderfälle von Upstream (M10S, M11S, Orbonne, Lakshmi, Lich) gelesen, nicht gegen die Kämpfe geprüft: Sie gelten nur in ihrem Gebiet und lassen sich hier nicht belegen |
+| `BaseAction`, `ActionBasicInfo`, `ActionCooldownInfo` | 26.10.2026 | `JustUsedAfter` (A397) | – |
+| `ActionTargetInfo` | 26.10.2026 | Bodenflächen an die Stelle, die mehr Mitglieder deckt (A398, Konzept 07); Linien mit Ziel zum Ziel hin gezählt (A399, Konzept 03, C3) | `FindTargetByType`: die Zielarten, die die Konzepte 07 und 09 gegen den Code führen, stehen dort (A400) |
+| Heiler und Tanks | 26.10.2026, jede Rotation vollständig | Thin Air (A401, Konzept 11); Swiftcast auf die Wiederbelebung (A402); Essential Dignity (A403, Konzept 07); „Prioritize Microcosmos over all other healing“ (A404, Konzept 08); Taurochole und Druochole (A405, Konzept 07); „Keep at least 3000 MP“ (A406, Konzept 10) | – |
+| Damage Dealer | 26.10.2026, jede Rotation | Feint des Samurai (A408, Konzept 08); Einschubsperren auf Sicherheitspfaden (A409, Konzept 08); Perfect Balance im geraden Burstfenster (A412, Konzept 14); Six-sided Star (A413) | Pictomancer: Text und Code der Farbgrenze gehen unter Hyperphantasia auseinander, ohne eindeutige Lesart (A411). Burst- und Beschwörungslogik des Beschwörers führt Konzept 12 gegen den Code |
+| Rotationsoptionen, Klassensuchen | 26.10.2026 | – | Jede Rotationsoption hat einen Leser, jede einschränkende Option wird an allen Aufrufstellen ihrer Aktion gefragt, Bewegungsaktionen im Schadenspfad laufen über die zentrale Sprungprüfung (A358) |
+| Oberfläche | 26.10.2026, `SearchableConfigs`, `MainWindow_Actions`, `MainWindow_List`, Steuerfenster | „Reset to Default Value.“ (A407, Konzept 18) | Nur anzeigend und ohne Wirkung im Kampf, nicht zeilenweise gelesen: Diagnose-, Zeitleisten-, Lehr-, Tutorial-, Änderungs- und Osterei-Fenster |
 
 ## Methode
 

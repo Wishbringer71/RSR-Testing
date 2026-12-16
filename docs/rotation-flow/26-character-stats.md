@@ -49,6 +49,7 @@ Stufensynchronisation.
 | Unbeugsamkeit (19) | erlittener Schaden (Tanks) | (1000 − ⌊200 · (W − Sub) / Div⌋) / 1000 | 13,9 |
 | Schnelligkeit (45), Zaubertempo (46) | GCD, Wirkzeit | ⌊GCD₀ · (1000 + ⌈130 · (Sub − W) / Div⌉) / 10000⌋ / 100 | 21,4 je Tempostufe |
 | Schnelligkeit, Zaubertempo | Stärke von DoT, HoT, Autoangriff | (1000 + ⌊130 · (W − Sub) / Div⌋) / 1000 | 21,4 |
+| Hast (47) | GCD, Wirkzeit | Wert in Prozent: 100 ohne Hast, 80 unter 20 % Hast (gemessen: GCD 1,90 statt 2,38 s, A877; Konzept 03, „Die eigene Geschwindigkeit: Ausrüstung, Materia, Essen“) | aus Buffs, nicht aus Materia |
 | Frömmigkeit (6) | MP je Tick (Heiler) | 200 + ⌊150 · (W − Main) / Div⌋ | Div/150 = 18,5 |
 | Verteidigung (21), Magieabwehr (24) | erlittener Schaden | (100 − ⌊15 · W / Div⌋) / 100 | Div/15 = 185 |
 | Konstitution (3) | LP | Faktor je Stufe und Rolle (Werkzeugtabelle) | stetig |
@@ -61,7 +62,7 @@ Länge um 0,01 s etwa alle vier Tempostufen (akhmorning). Kleine Stufen (Direkte
 große (Entschlossenheit 20, Unbeugsamkeit 25, Tempo 21 und GCD rund 86) viel.
 
 **Keine feste Reihenfolge der Schadenswerte** (seine Frage, 17.11.2026: „also ist bei schaden wahrscheinlich crit vor direkt
-vor entschlossenheit?“). Gerechnet mit den Formeln oben, Gewinn an Schaden durch +108 Punkte (zwei Materia XII) an drei
+vor entschlossenheit?“). Gerechnet mit den Formeln der Tabelle, Gewinn an Schaden durch +108 Punkte (zwei Materia XII) an drei
 Beispielen [Schätzung: die Werte sind gewählt, nicht seine]: Kritisch 2500, Direkt 1500, Entschlossenheit 2000 – Kritisch
 0,55 %, Direkt 0,52 %, Entschlossenheit 0,56 %; 3000/1800/2300 – 0,58 / 0,49 / 0,55 %; 3300/1200/2600 – 0,53 / 0,51 / 0,54 %.
 Die drei liegen auf wenige Hundertstel Prozent beieinander, und die Sprünge der Stufen entscheiden, welcher vorn liegt;
@@ -78,7 +79,7 @@ vorteil mehr bringt?“):
   Gegenstands, und jeder Wert wird auf die Grenze der Inhaltsstufe gekappt (Gear Planner, `Item-Level-Syncing.md`; die
   Formel dort ist „derived from testing, so may not be the actual formula“). Eine Empfehlung gilt deshalb für den Inhalt auf
   der Stufe des Sets; darunter ist sie wirkungslos.
-- *Stufen:* zwischen zwei Stufen ohne Wirkung (oben); kein Kappen, aber dieselbe Folge für die Punkte dazwischen.
+- *Stufen:* zwischen zwei Stufen ohne Wirkung (*Die Sprünge*); kein Kappen, aber dieselbe Folge für die Punkte dazwischen.
 - *In den Formeln selbst* keine Obergrenze für Kritisch, Direkt, Entschlossenheit, Unbeugsamkeit, Frömmigkeit oder Tempo bis
   zu Werten, die Ausrüstung erreicht; Verteidigung und GCD sind nach unten bei 0 begrenzt (`Math.max(0, …)` in `xivmath.ts`).
   Was ein Job praktisch braucht – eine Tempostufe für seine Buff-Fenster, MP beim Heiler –, ist keine Grenze des Spiels.
@@ -108,8 +109,8 @@ dass man erst einmal sieht, was man überhaupt einsetzen könnte, und daraus hal
 
 **Schritt 1 – je angelegtem Gegenstand, was einsetzbar ist** (alles aus Spiel und Blättern, nichts angenommen):
 - *Plätze:* `Item.MateriaSlotCount` feste Plätze; `Item.IsAdvancedMeldingPermitted`, ob zusätzliche Plätze gehen; höchstens
-  fünf Materia je Gegenstand (`InventoryItem` führt fünf Felder `Materia` und `MateriaGrades`). Beispiel aus dem heutigen
-  Stand (Blatt `Item`, 17.11.2026; Stufe 790, ohne 790er Beute 780): „Augmented Bygone Brass Cap of Fending“ (Zeile 49603,
+  fünf Materia je Gegenstand (`InventoryItem` führt fünf Felder `Materia` und `MateriaGrades`). Beispiel vom
+  17.11.2026 (Blatt `Item`; Stufe 790, ohne 790er Beute 780): „Augmented Bygone Brass Cap of Fending“ (Zeile 49603,
   Stufe 790) und „Bygone Brass Cap of Fending“ (49526, Stufe 780) haben je 2 feste Plätze, kein Overmelding. Sein Hinweis
   (17.11.2026): Overmelding geht meist nur bei selbst gefertigter Ausrüstung, auf 780/790 ist es eher unwahrscheinlich; das
   Feld entscheidet je Gegenstand, die Empfehlung rechnet zusätzliche Plätze nur, wo es sie erlaubt.
@@ -155,7 +156,7 @@ den Schmuck für einen Job festlegen, dem ein anderer die bessere Verteilung abn
 Job häufiger spielt, kann ihn höher gewichten (seine Wahl, er spielt alle Kampfjobs, den Maschinisten öfter – CLAUDE.md,
 „Nutzungsprofil“). Tempostufe und Rolle (Unbeugsamkeit, Frömmigkeit) gelten je Job, nicht je Gegenstand.
 
-**Schritt 2 – das Optimum darin:** über alle Gegenstände die erreichbaren Summen je Wert, bewertet wie unten, ohne Essen
+**Schritt 2 – das Optimum darin:** über alle Gegenstände die erreichbaren Summen je Wert, bewertet wie unter „Was eine Empfehlung braucht“, ohne Essen
 (siehe „Essen“); danach der Hinweis zum Essen für das gefundene Set. **Umgekehrt** dient das freie Optimum – die beste Verteilung derselben Zahl Punkte ohne Plätze und Grenzen –
 als obere Schranke: Es zeigt, was die Grenzen des Sets kosten, und kürzt die Suche (eine Teilbelegung, die selbst mit dem
 freien Rest die beste gefundene nicht mehr erreicht, fällt weg). Ergebnis je Platz: Wert und Grad, ob vorhanden, ob
@@ -205,7 +206,7 @@ zweiten. Wegen der Sprünge erreichen oft viele Belegungen dieselbe Stufe des er
   (`PlayerState.Attributes`, Konzept 03) als Gegenprobe der Summe; Job und Stufe (Stufenwerte, Rolle für Unbeugsamkeit).
 - *Bewertung:* je Rolle in der Rangfolge aus „Was zuerst zählt, je Rolle“; der Schadensfaktor aus den Werten, die Materia
   bewegt: f(Entschlossenheit) · f(Unbeugsamkeit, nur Tanks) · (1 + Chance_krit · (Schaden_krit − 1)) · (1 + 0,25 ·
-  Chance_direkt), dazu das Tempo (unten). Hauptwert und
+  Chance_direkt), dazu das Tempo (*Tempo*). Hauptwert und
   Waffenschaden bewegt Materia auf Stufe 100 nicht; sie sind für den Vergleich zweier Melds ein gemeinsamer Faktor und fallen
   heraus – der unbelegte Faktor des Hauptwerts trägt die Empfehlung also nicht.
 - *Tempo:* Mehr Tempo bringt GCDs je Zeit und stärkere DoTs und Autoangriffe, aber ob eine Tempostufe einem Job nützt, hängt
@@ -216,7 +217,7 @@ zweiten. Wegen der Sprünge erreichen oft viele Belegungen dieselbe Stufe des er
   Materia je Platz zu wählen verfehlt das Optimum, wo ein Punkt eine Stufe verfehlt. Die Belegungen aus Schritt 1 sind je
   Gegenstand wenige, über 11 oder 12 Gegenstände viele: Über die Gegenstände hinweg werden die erreichbaren Summen fortgeschrieben,
   dominierte verworfen, mit dem freien Optimum als Schranke; am Ende jede Summe ohne Essen exakt bewertet. Für das beste Set
-  dann jedes Essen einzeln: Wert mit Essen = Wert + min(Obergrenze, ⌊Wert · Anteil⌋), bewertet wie oben.
+  dann jedes Essen einzeln: Wert mit Essen = Wert + min(Obergrenze, ⌊Wert · Anteil⌋), bewertet wie unter *Bewertung*.
 
 ## Wege zur Empfehlung
 
@@ -224,7 +225,7 @@ zweiten. Wegen der Sprünge erreichen oft viele Belegungen dieselbe Stufe des er
   jeden Job. Schwäche: zwei fremde Werkzeuge, xivgear außerhalb des Spiels, das angelegte Set muss er übertragen.
 - *1 – Stufen anzeigen:* je Wert der nächste und vorige Stufenwert und die Punkte ohne Wirkung, aus dem angelegten Set. Stärke:
   klein, exakt, ohne Annahme über Rotationen. Schwäche: keine Empfehlung; deckt sich mit Character Panel Refined.
-- *2 – Melds empfehlen ohne Simulation (empfohlen):* Bewertung wie oben bei fester GCD-Stufe, Lösung über die Summen.
+- *2 – Melds empfehlen ohne Simulation (empfohlen):* Bewertung wie unter „Was eine Empfehlung braucht“ bei fester GCD-Stufe, Lösung über die Summen.
   Stärke: im Spiel, aus dem angelegten Set, unabhängig vom Essen, dazu der Hinweis auf das beste Essen, für jeden Job gleich (Ebene „alle“), Sprünge und Grenzen
   exakt. Schwäche: Tempo nur als gewählte Stufe; Jobs, deren Wert stark an der Tempostufe hängt, brauchen die Wahl des
   Spielers.
@@ -255,7 +256,6 @@ zweiten. Wegen der Sprünge erreichen oft viele Belegungen dieselbe Stufe des er
   Charakterfenster unbelegt am Spiel.
 - Der Faktor des Hauptwerts je Stufe (Werkzeugtabelle „after some testing“): für die Empfehlung ohne Belang (fällt heraus),
   für jede Aussage über absoluten Schaden unbelegt.
-- Ob Hast (BaseParam 47) einen Wert trägt, zeigt die Spur aus Konzept 03 (A872).
 - Ob Entschlossenheit (und Unbeugsamkeit) auch empfangene Heilung hebt (seine Frage, 17.11.2026). Der Text des Spiels lässt es
   offen (`BaseParam` 44, deutsch: „desto höher … die Höhe der durch Magie geheilten LP“; englisch: „the amount of HP restored
   by healing spells“; 19: „regenerierte LP“); akhmorning sagt für beide „It does not affect the heals you receive“ –
