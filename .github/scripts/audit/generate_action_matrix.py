@@ -664,7 +664,9 @@ def central_code():
 
 
 HELPER_DEF = re.compile(r"\b(?:protected|private|public|internal)\s+(?:static\s+)?bool\s+(\w+)\s*\(\s*out\s+IAction\?\s+act\s*\)\s*\{")
-LOCAL_ACTION = re.compile(r"\bvar\s+(\w+)\s*=\s*([^;]*\w+PvE(?:_\d+)?[^;]*);")
+# A local given an action: declared with it (`var sleep = ... SleepPvE;`) or assigned later in a branch
+# (`thunderAction = HighThunderPvE;` after `IBaseAction thunderAction;`). `==`, `!=`, `<=` and `>=` are no assignment.
+LOCAL_ACTION = re.compile(r"\b(\w+)\s*(?<![=!<>])=(?!=)\s*([^;]*\w+PvE(?:_\d+)?[^;]*);")
 
 
 def local_casts(code):
@@ -759,6 +761,8 @@ def analyse(job, actions, job_actions, traits, general_actions, central, central
 
     direct = set(CAST.findall(rotation_code)) | set(CAST.findall(base_outside))
     direct |= set(RETURNED.findall(rotation_code)) | set(RETURNED.findall(base_outside))
+    # A cast through a local of the rotation (BLM's thunderAction) is a cast like the central ones (A1076).
+    direct |= local_casts(rotation_code) | local_casts(base_outside)
     probed = (set(CANUSE.findall(rotation_code)) | set(CANUSE.findall(base_outside))) - direct
     direct |= {a for a in central if a in nodes}
     # A central helper a rotation calls casts for that job only (A943).
@@ -1392,6 +1396,20 @@ def self_test():
     ''')
     if local_casts(reused) != {"SleepPvE"}:
         return f"a local name reused in another method lent its action: {sorted(local_casts(reused))}"
+    # A typed local assigned in branches (BLM's thunderAction) casts every action assigned to it; a bool local whose
+    # value only probes an action casts nothing, and neither does a comparison.
+    branches = strip_code('''
+        private bool T(out IAction? act)
+        {
+            IBaseAction thunder;
+            if (aoe) { thunder = HighThunderIiPvE; } else { thunder = ThunderPvE; }
+            bool ready = FirePvE.CanUse(out _);
+            if (x == BlizzardPvE) { }
+            return thunder.CanUse(out act);
+        }
+    ''')
+    if local_casts(branches) != {"HighThunderIiPvE", "ThunderPvE"}:
+        return f"a local assigned in branches was not read as cast, or more was: {sorted(local_casts(branches))}"
     return None
 
 
