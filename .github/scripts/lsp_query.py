@@ -217,11 +217,16 @@ def self_test():
                              'ActionID.SwiftcastPvE')
     finally:
         server.close()
-    projects = {f.split('/')[0] for f in found}
-    assert len(found) >= 3 and len(projects) >= 2, f'references to DataCenter.AnyLivingHealer across projects: {found}'
+    # The server must resolve a symbol beyond the documents that declare it. Since upstream 7.5.7.11 merged
+    # RotationSolver.Basic into the plugin, every C# reference lies in one project; the one project boundary left is
+    # the generator, loaded as analyzer, which the hover covers (A1082).
+    files = {f.rpartition(':')[0] for f in found}
+    elsewhere = {f for f in files if not Path(f).name.startswith('DataCenter')}
+    assert len(found) >= 3 and len(elsewhere) >= 2, \
+        f'references to DataCenter.AnyLivingHealer outside its declaring files: {found}'
     assert '[7561]' in generated, f'hover on the generated ActionID.SwiftcastPvE: {generated!r}'
-    print(f'self-test ok: {len(found)} references to DataCenter.AnyLivingHealer in {len(projects)} projects; '
-          'the generated ActionID.SwiftcastPvE resolves')
+    print(f'self-test ok: {len(found)} references to DataCenter.AnyLivingHealer in {len(elsewhere)} files outside '
+          'its declaring ones; the generated ActionID.SwiftcastPvE resolves')
 
 
 def main():

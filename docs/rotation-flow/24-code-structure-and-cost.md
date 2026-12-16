@@ -716,6 +716,30 @@ und die Array-Zugriffe der Laufzeit; das Werkzeug zählt sie getrennt. Es ersetz
 eine zweite Sitzung mit diesem Repository verlangte (A423), und ist eigener Code (A972). Nicht in der CI: Es kostet zwei
 Builds je Lauf und sagt nur nach einem solchen Sync etwas Neues („Kosten der CI“).
 
+### Zustand der Remote-Branches
+
+*Anlass (A1082):* Mein Schlussbericht vom 16.12.2026 nannte zwei Remote-Branches, die er löschen müsse. Gemessen hatte
+ich sie nicht: Der Satz kam aus Zusammenfassungen meines Verlaufs, und beide Branches waren schon gelöscht.
+`check_sync_state.py` maß bis dahin nur lokale Branches gegen ihren Remote. Ein Remote-Branch kam in keiner Messung vor,
+also widersprach auch nichts der weitergetragenen Aussage.
+*Anforderung:* Jede Aussage über Remote-Branches stützt sich auf eine Messung im selben Abschnitt der Sitzung. Der
+Sitzungsbrief nennt bei jedem Sitzungsbeginn und nach jeder Komprimierung jeden Remote-Branch von `origin`, dessen
+Änderungen `origin/main` vollständig enthält, unter derselben Id oder als gleicher Patch. Das sind die Löschfälle nach
+CLAUDE.md, „Commits und Branches“. Gibt es keinen, steht das ausdrücklich da. Nicht genannt werden `main` und der Branch,
+den HEAD verfolgt.
+*Schaden ohne Schutz:* Ihm wird ein Handgriff aufgetragen, den es nicht mehr gibt. Umgekehrt bleibt ein gemergter Branch
+ungemeldet, wenn ich ihn nie messe.
+*Gebaut:* `check_sync_state.py` misst die Remote-Branches nach dem Fetch mit `--prune`, also gegen den Stand des Remotes.
+Sein Selbsttest verlangt dreierlei:
+- einen gemergten Branch als Löschfall, auch einen, den `main` nur als gleichen Patch enthält;
+- einen Branch mit eigener Änderung nicht als Löschfall;
+- „keiner“, wenn keiner gemergt ist.
+
+`session_brief.py` gibt die Ausgabe ab den lokalen Branches vollständig wieder; vorher waren es die letzten sechs
+Zeilen, und die schnitten eine längere Liste ab.
+*Preis:* ein `git cherry` je Remote-Branch, beim Sitzungsbeginn und nach einer Komprimierung. Ob ich eine Aussage
+trotzdem ohne Messung mache, entscheidet kein Skript. Der Brief stellt der Aussage aber die Messung daneben.
+
 ### Kosten der CI
 
 *Anlass (seine Vorgabe vom 19.11.2026):* „Die usagelimits von GitHub für November (2000 Minuten CI) sind mit 1850 fast

@@ -104,7 +104,10 @@ def main(argv):
     lines = ["Sitzungsbrief (SessionStart-Hook, .github/scripts/audit/session_brief.py)"]
     if "--no-sync" not in argv:
         lines.append("Abgleich (check_sync_state.py):")
-        lines += [" " + l for l in run([sys.executable, str(AUDIT / "check_sync_state.py")], 120)[-6:]]
+        # From the local branches on, in full: a fixed tail cut a longer list of branches (A1082).
+        sync = run([sys.executable, str(AUDIT / "check_sync_state.py")], 120)
+        start = next((i for i, l in enumerate(sync) if l.startswith("local branches measured")), max(0, len(sync) - 6))
+        lines += [" " + l for l in sync[start:]]
         lines += [" " + l for l in git_guards()]
         lines.append("Offene Issues (Weitergaben aus seinen anderen Repositories kommen hier an):")
         lines += [" " + l for l in open_issues()]
