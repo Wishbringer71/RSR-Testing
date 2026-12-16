@@ -268,7 +268,7 @@ public partial class CustomRotation
 	/// The melee's dash at the end of a countdown: in its last <see cref="PullDashLead"/> seconds, when the target - an
 	/// enemy - stands beyond the range of <paramref name="reach"/>, the job's opening weaponskill. So the first weaponskill
 	/// lands at the pull instead of after the walk there; in range, no charge and no animation lock is spent. Governed by
-	/// "Dash to the target at the end of the countdown when out of melee range" (concept 04, A347).
+	/// "Dash to the target at the end of the countdown when out of melee range" (concept 03, A347).
 	/// </summary>
 	/// <param name="remainTime">Seconds left on the countdown.</param>
 	/// <param name="dash">The job's target dash.</param>
@@ -297,7 +297,7 @@ public partial class CustomRotation
 	/// yet in combat in the area or within a tank's reach and a group picked up within that GCD - a tank stopping for the
 	/// next group. For every class with damage areas: only once the movement after a wall-to-wall pull stops, with enemies
 	/// moving inside an area, swaps in a big pull, deaths and the tank's stop to pick up the next group read as such
-	/// (concept 04, A350-A353).
+	/// (concept 03, A350-A353).
 	/// </summary>
 	/// <param name="area">The action that lays the area; its radius is the game's effect range.</param>
 	/// <param name="centre">Where the area is laid: the target of an area laid around it, none for one at the player's feet.</param>

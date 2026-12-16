@@ -207,7 +207,7 @@ def main():
     if problems:
         print('\n'.join(problems))
         print('An action that moves the player needs a moving SpecialType, or the movement safety check never runs '
-              'for it (concept 05, A498, A519).')
+              'for it (concept 03, A498, A519).')
         return 1
     print('Every one of them carries a movement type, or is accepted with its reason.')
     return 0

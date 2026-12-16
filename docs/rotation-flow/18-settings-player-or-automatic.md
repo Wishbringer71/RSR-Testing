@@ -180,7 +180,7 @@ Kegel. Die Grenze stand in der Zielwahl der Vorstöße und blieb dort. Primal Re
 Umbau keinen wirksamen Vorstoßtyp (die Zeile stand auskommentiert) und brachten eigene Grenzen mit; Stardiver,
 Dragonfire Dive und Forked Raiju bekamen den Typ im Fork (A174), für die Bewegungsprüfung mit BossModReborn;
 Upstream setzte ihn in 7.5.7.14 ebenso. Welche Aktion bewegt, sagen die Blätter, und die CI hält jede gegen einen
-Bewegungstyp (Konzept 05, A498).
+Bewegungstyp (Konzept 03, A498).
 
 *Welches Ziel ein Sprung nimmt (A961).* Ein Sprungangriff wählt sein Ziel unter denen innerhalb der zentralen Grenze,
 sobald dort eines steht; erst wenn keines dort steht, bleiben alle in Reichweite, und es entscheiden die
@@ -209,7 +209,7 @@ steht, nicht auf ein fernes mit mehr HP; die Lücke zum nächsten Rudel schließ
 geht nur, wenn keines innerhalb steht – das ist, was die Grenze verspricht. (3) Der Schildansturm des Beastmasters
 nimmt ein Ziel, das er berührt, vor einem bis 3 y entfernten; weiter als bis zur Nahkampfreichweite geht er nie (seine
 Entscheidung W5 unverändert). Eine künftige Sprungaktion ohne den Typ läse die Grenze weiter nicht; die CI hält jede
-bewegende Aktion gegen einen Bewegungstyp (Konzept 05, A498).
+bewegende Aktion gegen einen Bewegungstyp (Konzept 03, A498).
 
 *Ausgeschlossen:* die Grenzen der Rotationen entfernen – sie dürfen enger sein als die zentrale, und ihr Text („Max
 distance") verspricht nur eine Obergrenze, die weiter gilt; die Rückwärtssprünge mit Angriff (Displacement, Yaten)

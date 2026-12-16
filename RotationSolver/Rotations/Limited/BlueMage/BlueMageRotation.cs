@@ -115,7 +115,7 @@ public partial class BlueMageRotation
 	static partial void ModifyFlyingFrenzyPvE(ref ActionSetting setting)
 	{
 		// "Delivers a jumping physical attack to target" (effect text): a leap onto the target, so its path is checked and
-		// it stays within the reach the player allows damaging gap closers (concept 05, A519).
+		// it stays within the reach the player allows damaging gap closers (concept 03, A519).
 		setting.SpecialType = SpecialActionType.HostileMovingAttack;
 		setting.CanTarget = static t => GapCloserAllowed(t, pressed: ActionID.FlyingFrenzyPvE);
 		setting.AttackTypeOverride = AttackType.Physical;
@@ -155,7 +155,7 @@ public partial class BlueMageRotation
 	static partial void ModifyLoomPvE(ref ActionSetting setting)
 	{
 		// "Move quickly to the specified location": placed ahead by the area-move logic, its way checked, and a press of
-		// the player's own is not intercepted (concept 05, A520). As a ground heal it landed at the party or the boss.
+		// the player's own is not intercepted (concept 03, A520). As a ground heal it landed at the party or the boss.
 		setting.TargetType = TargetType.Move;
 		setting.SpecialType = SpecialActionType.GroundTargetMove;
 		setting.AttackTypeOverride = AttackType.Magic;
@@ -914,7 +914,7 @@ public partial class BlueMageRotation
 
 	static partial void ModifyJKickPvE(ref ActionSetting setting)
 	{
-		// A leap onto the target like Flying Frenzy (effect text), up to 25 yalms (concept 05, A519).
+		// A leap onto the target like Flying Frenzy (effect text), up to 25 yalms (concept 03, A519).
 		setting.SpecialType = SpecialActionType.HostileMovingAttack;
 		setting.CanTarget = static t => GapCloserAllowed(t, pressed: ActionID.JKickPvE);
 		setting.AttackTypeOverride = AttackType.Physical;

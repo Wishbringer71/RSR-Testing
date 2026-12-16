@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Melee gap closers: the dash at the end of a countdown, and the dash into a gathered pack (concept 04, "Countdown und
+"""Melee gap closers: the dash at the end of a countdown, and the dash into a gathered pack (concept 03, "Countdown und
 Notfallslot", A347).
 
 Not a code scanner - a model calculator. A melee belongs in reach of its target; a dash that lands in the middle of a

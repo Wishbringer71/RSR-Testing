@@ -423,7 +423,7 @@ public partial class NinjaRotation
 	{
 		// "Move quickly to the specified location", cast on Move Forward (MoveForwardAbility): placed ahead by the area-move
 		// logic, its way checked, a press of the player's own not intercepted. Untyped it went to the hostile area
-		// placement, onto enemies (concept 05, A520).
+		// placement, onto enemies (concept 03, A520).
 		setting.TargetType = TargetType.Move;
 		setting.SpecialType = SpecialActionType.GroundTargetMove;
 		setting.UnlockedByQuestID = 65752;
@@ -790,7 +790,7 @@ public partial class NinjaRotation
 
 	static partial void ModifyShukuchiPvP(ref ActionSetting setting)
 	{
-		// "Move quickly to the specified location" (effect text), as Shukuchi in PvE (concept 05, A520; concept 25, A756).
+		// "Move quickly to the specified location" (effect text), as Shukuchi in PvE (concept 03, A520; concept 25, A756).
 		setting.TargetType = TargetType.Move;
 		setting.SpecialType = SpecialActionType.GroundTargetMove;
 	}

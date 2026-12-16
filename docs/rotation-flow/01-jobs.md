@@ -270,7 +270,7 @@ Die wenigsten Optionen aller Jobs (3, gezählt am 16.12.2026). Höchste Kartusch
 Auffällig: **sieben** `if (Trait.EnoughLevel) / if (!Trait.EnoughLevel)`-Paare (gezählt am 16.12.2026)
 hintereinander — die Combo ist nach Trait-Stufen dupliziert statt datengetrieben.
 `CountDownAction` springt mit Winged Glide zum Ziel, nur von außerhalb der Nahkampfreichweite (`PullGapCloser`;
-Konzept 04, „Der Sprung zum Ziel am Ende des Countdowns", A347).
+Konzept 03, „Der Sprung zum Ziel am Ende des Countdowns", A347).
 
 ### MNK
 
@@ -339,7 +339,7 @@ direkt in `GeneralGCD`.
 
 Einziger Job, der `switch` über Status-Tupel verwendet statt `if`-Ketten — die
 kompakteste Combo-Darstellung im Repo. `CountDownAction` springt mit Slither zum Ziel, nur von außerhalb der
-Nahkampfreichweite (`PullGapCloser`; Konzept 04, „Der Sprung zum Ziel am Ende des Countdowns", A347).
+Nahkampfreichweite (`PullGapCloser`; Konzept 03, „Der Sprung zum Ziel am Ende des Countdowns", A347).
 
 ---
 
@@ -1551,7 +1551,7 @@ Beastmaster noch, nicht alle Fähigkeiten stehen am Anfang zur Verfügung.
 - *Borrow nach Familie:* Beastkin – Beastskin (−25 % physischer Schaden, +5 % kritisch, 30 s); Vilekin – Vileskin (Block
   100 %, kein Rückstoß); Cloudkin – Cloud Skim (Bewegung in die Richtung, die der Spieler wählt, +5 % Ausweichen 60 s; RSR
   drückt ihn nie, weil er ihn aus seiner Stellung holt – CLAUDE.md, „Spielweise“ –, und 5 % Ausweichen tragen keinen
-  Druck; drückt er ihn selbst, prüft Konzept 05 den Landeort; A940); Seedkin – Seedsower (Gegner −10 % Schaden, Gift); Wavekin –
+  Druck; drückt er ihn selbst, prüft Konzept 03 den Landeort; A940); Seedkin – Seedsower (Gegner −10 % Schaden, Gift); Wavekin –
   Quelling Wave (350, TP); Scalekin – Scaleskin (Barriere 8 % gegen Magie); Soulkin – Soul Crush (Unterbrechung, 1.000);
   Ashkin – Scouring Ash (reinigt, heilt 10 %).
 

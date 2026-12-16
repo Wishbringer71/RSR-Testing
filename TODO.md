@@ -169,7 +169,7 @@ nebeneinander braucht: neuer interner Name mit Übernahme des Ordners, angezeigt
   Mitschnitt, in dem er gewirkt wird (ACT Zeile 24 je Tick oder FFLogs-Ticks); dann Wert gegen den Füller im Loop.
   *Konzept:* 01, „Angriffs- und Kontrollzauber“.
 
-- **Todeswand ohne BossMod-Modul lernen** (A934, A935; O3 in Konzept 05, „Arenagrenzen ohne BossMod-Modul“). *Im
+- **Todeswand ohne BossMod-Modul lernen** (A934, A935; O3 in Konzept 03, „Arenagrenzen ohne BossMod-Modul“). *Im
   Kampf:* Ein Sprung von RSR kann in eine Todeswand landen, die kein Modul kennt: Sie ist keine Kollision (Abgrund und
   Löcher prüft vnavmesh), und ihr Blatt nennt den inneren Radius nicht; Effekt und Textur sagen nicht, wo die Grenze
   liegt (A935, zu seinem Vorschlag vom 20.11.2026, Effekt, Textur und Form der Arena zu lesen). *Auflösung:* die

@@ -1545,7 +1545,7 @@ public partial class BeastmasterRotation
 	static partial void ModifyCloudSkimPvE(ref ActionSetting setting)
 	{
 		// A move to a spot on the ground in a chosen direction: placed by the area-move logic, its way checked, a press of
-		// the player's own not intercepted (concept 05, A520).
+		// the player's own not intercepted (concept 03, A520).
 		setting.TargetType = TargetType.Move;
 		setting.SpecialType = SpecialActionType.GroundTargetMove;
 		setting.ActionCheck = () => KinshipBattlehorn > 0 && KinshipKinType == BeastmasterKinType.Cloudkin;
@@ -1557,7 +1557,7 @@ public partial class BeastmasterRotation
 	static partial void ModifyCloudSkimPvE_45038(ref ActionSetting setting)
 	{
 		// A move to a spot on the ground in a chosen direction: placed by the area-move logic, its way checked, a press of
-		// the player's own not intercepted (concept 05, A520).
+		// the player's own not intercepted (concept 03, A520).
 		setting.TargetType = TargetType.Move;
 		setting.SpecialType = SpecialActionType.GroundTargetMove;
 		setting.StatusNeed = [StatusID.CloudKinship, StatusID.CloudKinship_4646];
@@ -1568,7 +1568,7 @@ public partial class BeastmasterRotation
 	static partial void ModifyCloudSkimPvE_45039(ref ActionSetting setting)
 	{
 		// A move to a spot on the ground in a chosen direction: placed by the area-move logic, its way checked, a press of
-		// the player's own not intercepted (concept 05, A520).
+		// the player's own not intercepted (concept 03, A520).
 		setting.TargetType = TargetType.Move;
 		setting.SpecialType = SpecialActionType.GroundTargetMove;
 		setting.StatusNeed = [StatusID.CloudKinship, StatusID.CloudKinship_4646];
@@ -1579,7 +1579,7 @@ public partial class BeastmasterRotation
 	static partial void ModifyCloudSkimPvE_45040(ref ActionSetting setting)
 	{
 		// A move to a spot on the ground in a chosen direction: placed by the area-move logic, its way checked, a press of
-		// the player's own not intercepted (concept 05, A520).
+		// the player's own not intercepted (concept 03, A520).
 		setting.TargetType = TargetType.Move;
 		setting.SpecialType = SpecialActionType.GroundTargetMove;
 		setting.StatusNeed = [StatusID.CloudKinship, StatusID.CloudKinship_4646];
@@ -1590,7 +1590,7 @@ public partial class BeastmasterRotation
 	static partial void ModifyCloudSkimPvE_45041(ref ActionSetting setting)
 	{
 		// A move to a spot on the ground in a chosen direction: placed by the area-move logic, its way checked, a press of
-		// the player's own not intercepted (concept 05, A520).
+		// the player's own not intercepted (concept 03, A520).
 		setting.TargetType = TargetType.Move;
 		setting.SpecialType = SpecialActionType.GroundTargetMove;
 		setting.StatusNeed = [StatusID.CloudKinship, StatusID.CloudKinship_4646];

@@ -4,7 +4,7 @@ using ECommons.EzIpcManager;
 
 namespace RotationSolver.Integrations.IPC;
 
-// Concept 05, "Arenagrenzen ohne BossMod-Modul" (A934): vnavmesh's mesh, built from the zone's collision, says whether a
+// Concept 03, "Arenagrenzen ohne BossMod-Modul" (A934): vnavmesh's mesh, built from the zone's collision, says whether a
 // landing point has floor under it (awgil/ffxiv_navmesh 38d2a24, IPCProvider).
 internal static class Navmesh_IPCSubscriber
 {

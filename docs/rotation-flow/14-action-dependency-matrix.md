@@ -450,7 +450,7 @@ Rückfall-Horizont die Wirkzeit deckt, prüft die Liste nicht; das steht je Fall
   gelten 30 s laut Job-Guide, ein Tanz ist kürzer), Lux Solaris (Konzept 08, „Wann Lux Solaris zündet“), Ruin IV
   (Konzept 16, „Jobs in seinem Schwerpunkt“), Slipstream (wartet, bis die Gegner um sein Ziel bleiben, und fällt spätestens, sobald die
   Emerald Rites verbraucht sind; Garuda's Favor endet nicht mit der Zeit, nur mit bestimmten Beschwörer-Aktionen,
-  Job-Guide – Konzept 04, „Schadensflächen erst, wo die Gegner bleiben"). Searing Flash fällt
+  Job-Guide – Konzept 03, „Schadensflächen erst, wo die Gegner bleiben"). Searing Flash fällt
   vor dem Ende von Ruby's Glimmer im Rückfall: Mit weiteren Beschwörern fällt Searing Light auch in
   einen Titan- oder Ifrit-Block, und die nächste Demi kommt nach dem Ende des Status (Konzept 16).
 - *Sicherheit:* Krieger Primal Rend auf Distanz nur mit den Sprung-Optionen — seine Vorgabe zu Bewegung.
@@ -723,7 +723,7 @@ zurück, wo eine Zahl fehlt. `DefenseTrace.log` nennt einmal je Aktion und Stufe
   - *Unverändert, gerechnet:* Katon statt Raiton ab 3 (350 je Gegner gegen 740 plus den Raiju, den Raiton gewährt, 700
     statt eines Kombo-GCDs); Huton statt Suiton ab 3; Doton statt Raiton ab 3. *Unverändert, nicht gebaut:* Death
     Blossom und Hakke Mujinsatsu lohnen ohne liegendes Doton erst ab 4 (110 je Gegner gegen rund 410 der
-    Einzelkombo); RSR legt Doton ab 3 Gegnern selbst, sobald der Ninja steht und das Rudel bleibt (Konzept 04,
+    Einzelkombo); RSR legt Doton ab 3 Gegnern selbst, sobald der Ninja steht und das Rudel bleibt (Konzept 03,
     „Schadensflächen erst, wo die Gegner bleiben"); im Anlauf eines Rudels kommt Katon.
 
 ### Dragoon und Viper: Opener
@@ -744,7 +744,7 @@ Hier der Vorlauf (A343); Ressourcen und Buffs stehen unter „Schadensausteiler:
   nächsten GCD endet; dann fiele der große Treffer heraus. Im Kampf: 120 Potenz je Fehlgriff, mal dem Aufschlag des
   kritischen Treffers, unter beiden Buffs.
 - *Viper* (Openers, Patch 7.55): Slither bei −0,5 s – RSR springt in der letzten halben Sekunde, wenn das Ziel
-  außerhalb der Nahkampfreichweite steht (Konzept 04, „Der Sprung zum Ziel am Ende des Countdowns", A347); der Trank
+  außerhalb der Nahkampfreichweite steht (Konzept 03, „Der Sprung zum Ziel am Ende des Countdowns", A347); der Trank
   fällt nach dem dritten GCD. RSR nimmt die Tinktur im Kampf mit Burst an ab 5 s vor dem Ende der Abklingzeit von Serpent's Ire und, solange
   Serpent's Ire bereit liegt, also auch im Opener (`WillHaveOneCharge`, A342); in welchen Inhalten, entscheidet „Tincture
   usage" (A500).
@@ -1225,7 +1225,7 @@ festen Opener führt keine.
 | Rotmagier, Schwarzmagier | ein Zauber vorgewirkt: Veraero III bei −5 s (Opener-Bild), Fire III | derselbe Zauber um seine Wirkzeit vor dem Pull | deckt sich |
 | Pictomancer | Motive vor dem Kampf, Rainbow Drip vorgewirkt, Striking Muse | Motive außerhalb des Kampfs, Striking Muse und Rainbow Drip um ihre Wirkzeit vor dem Pull | deckt sich |
 | Barde | Heartbreak Shot und Stormbite zum Pull, der Trank nach dem zweiten GCD (Opener-Bild „Adjusted Standard Opener") | Trank bei −0,7 s, wenn die Burst-Medizin im Countdown erlaubt ist; danach die Prioritäten | Trank rund 5 s früher. Beide Trankfenster (30 s) decken Raging Strikes, Battle Voice und Radiant Finale aus dem Opener ganz; verschoben ist nur, welche fünf Sekunden am Rand darunter liegen. Nicht geändert |
-| Samurai, Monk | siehe „Samurai: Meikyo Shisui und Higanbana" und „Monk: Perfect Balance und das Burstfenster"; der Sprung zum Ziel steht in Konzept 04 (A347) | | |
+| Samurai, Monk | siehe „Samurai: Meikyo Shisui und Higanbana" und „Monk: Perfect Balance und das Burstfenster"; der Sprung zum Ziel steht in Konzept 03 (A347) | | |
 
 ### Schadensausteiler: Ressourcen und Buffs
 

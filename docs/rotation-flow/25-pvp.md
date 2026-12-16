@@ -131,7 +131,7 @@ gelten beide als Guard.
 ## PvP: Bewegung
 
 *Was gilt (A756):* Jede PvP-Aktion, die dich bewegt (`AffectsPosition` im Aktionsblatt), trägt ihre Bewegungsart wie in
-PvE (`05-action-coverage.md`, „Bewegungsfähigkeiten"). Damit gilt „Only use damaging gap closers within this distance"
+PvE (`03-universal.md`, „Welche Aktion bewegt, sagen die Blätter"). Damit gilt „Only use damaging gap closers within this distance"
 (ab Werk 3 Yalm, die Grenze eingeschlossen) auch in PvP, und mit „Check where movement actions land" (ab Werk an, A934) wird der Weg geprüft.
 - *Sprung auf das Ziel mit Schaden* (`HostileMovingAttack`): Onslaught, Primal Rend, Plunge, Rough Divide, High Jump,
   Forked Raiju, Fleeting Raiju, Hissatsu: Soten. Dazu Intervene, Seraph Strike und Crimson Cyclone.

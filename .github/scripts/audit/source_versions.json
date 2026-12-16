@@ -245,7 +245,7 @@
    "repo": "awgil/ffxiv_navmesh",
    "commit": "38d2a24",
    "date": "2026-11-06",
-   "use": "vnavmesh: floor under a landing point (IPC), concept 05, A934"
+   "use": "vnavmesh: floor under a landing point (IPC), concept 03, A934"
   },
   {
    "repo": "baanderson40/unbroken-helper",

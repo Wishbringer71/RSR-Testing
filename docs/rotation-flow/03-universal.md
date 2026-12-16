@@ -1590,7 +1590,7 @@ findet den Stern also auch, wenn der Spieler ihn von Hand legt. (ii) Wirkradius 
 Sterndetonation (8324), Spielblatt. (iii) Wirktext der Sterndetonation: „While under the effect of Earthly Dominance,
 detonates …“ – sie ist schon in den ersten 10 s erlaubt; RSR verlangt dafür sonst Giant Dominance (`StatusNeed`), die
 Regel überspringt das. (iv) Das Spiel gibt keine Bewegung eines Gegners an; RSR misst sie wie bei den
-Schadensflächen (Konzept 04, A350) an der Spur der Positionen über den letzten GCD. Die Spur der Schadensflächen führt nur die
+Schadensflächen („Schadensflächen erst, wo die Gegner bleiben“, A350) an der Spur der Positionen über den letzten GCD. Die Spur der Schadensflächen führt nur die
 Gegner der Zielliste, und die lässt je nach Einstellung „Engage“ ungezogene Gegner aus; die Regel braucht eine eigene
 Spur über alle Figuren, die noch nicht kämpfen.
 *Anforderung:* Schützt die Gruppe des Astrologen davor, dass sein eigener Stern ein Rudel zieht, das noch nicht kämpft,
@@ -1744,6 +1744,132 @@ Preis einer Lücke, nicht eines Fehlgriffs.
 enthält ebenfalls „deals" – so die Sterndetonation. Widerlegt mit der Regel „der Satz beginnt mit Deals"; geprüft an
 allen Job-Aktionen dieser Einstufung (A832): Sie trifft dieselben wie jedes „deals", nur die Sterndetonation nicht.
 
+## Schadensflächen erst, wo die Gegner bleiben
+
+**Eine Schadensfläche fällt erst, wenn mindestens ein Gegner seit einem GCD in ihrem Radius ist und jetzt nicht weniger
+Gegner darin sind, als von den noch lebenden zu Beginn dieses GCD darin waren – und der Tank das Rudel eingesammelt
+hat: kein Gegner außerhalb des Kampfes in der Fläche oder, in einem Inhalt, in dem gezogen wird, in Reichweite eines
+Tanks, und keiner dort in diesem GCD in den Kampf gekommen** (`CustomRotation.DamageAreaSettled`,
+`HostileMovement.AreaHolds`, A350–A354). Wer sich in der Fläche bewegt,
+wer am Rand einen anderen hinausdrängt und dessen Platz einnimmt, wer dazukommt und wer stirbt, hält sie nicht auf; ein
+Rudel, das weiterzieht oder hindurchläuft, senkt die Zahl und schließt sie, ebenso ein Halt des Tanks, um das nächste
+Rudel zu binden. Betroffen ist jede Aktion, deren Wirktext eine Fläche legt, die „any enemies who enter" trifft
+(`ActionTooltip.LeavesDamageArea`); in den Standardrotationen Salted Earth (Dunkelritter, um die eigenen Füße), Doton
+(Ninja, um die eigenen Füße) und Slipstream (Beschwörer, Sturm um das Ziel). Radius ist der Wirkbereich aus dem Aktionsblatt (je 5 y), gemessen wie die Flächenprüfung des Spiels:
+Trefferkreis im Radius. Einstellung „Lay damage areas only where the enemies stay", ab Werk an: Die Bedingung ist seine,
+das Maß „ein GCD in der Fläche" meine Ableitung und im Kampf noch nicht gesehen; ausgeschaltet fällt die Fläche, sobald
+er selbst steht.
+
+- *Seine Angaben (25.10.2026):* „Wichtig bei allen Klassen mit Schadensflächen: erst dann, wenn Bewegung nach
+  walltowall stoppt. Prüfen im Loop" – Hinweis (eine Fläche bleibt liegen, ein Rudel, das seinem Tank folgt, läuft
+  hinaus) und Vorschlag für die Bedingung. Dazu zwei Hinweise: „gegner [können sich] innerhalb der schadensfläche
+  bewegen …, ohne diese zu verlassen"; und „gerade bei großen pulls kann es sein, dass am ende nicht alle gegner in eine
+  begrenzte schadensfläche passen. dass ein nachdrängender gegner einen vorhandenen rausdrängt und seinen platz
+  einnimmt. aber es sterben auch gegner mit der zeit, also kann es nicht einfach nur ein zähler der gegner innerhalb der
+  schadensfläche sein." Was eine Fläche verschwendet, ist das Rudel, das weiterzieht – nicht ein Gegner, der in ihr den
+  Platz wechselt, ein Tausch am Rand oder ein Toter. Und als Hinweis: „ein tank hält zwischendurch mal an, um einen
+  flächenschaden MIT AGGRO zu generieren und die neue gruppe zu aggroen. da die rotation aber da gerade an anderer
+  stelle sein kann, muss er einen augenblick warten, bis der aoe-flächenschaden MIT aggro gewirkt ist, bevor er
+  weiterziehen kann."
+- *Warum der Kampfzustand der Gegner zählt:* Beim Aggro-Halt steht das neue Rudel bis zum Flächenangriff des Tanks
+  still, wo es stand – nach seiner Spur ist es geblieben –, und das mitgebrachte Rudel sammelt sich um den Tank, während
+  er wartet; danach zieht er sofort weiter. Ein Gegner außerhalb des Kampfes in der Fläche oder in Reichweite des Tanks
+  ist einer, den er gleich bindet; ein eben gebundenes Rudel ist eines, mit dem er weiterzieht. Darum wartet die Fläche,
+  bis dort kein ungebundener Gegner mehr steht und keiner dort seit weniger als einem GCD im Kampf ist. Gezählt wird
+  nur, wer in der Fläche oder am Tank steht: Eine Welle von Adds am anderen Ende des Raums hält nichts auf. Wer schon im
+  Kampf in Sicht kommt, gilt als eben gebunden – so zeigt sich ein Rudel, das der Tank hinter einer Ecke gezogen hat.
+  Ein ungebundener Gegner am Tank zählt nur in einem Inhalt, in dem gezogen wird (gebunden an eine Instanz, keine
+  Feldoperation): Dort zieht der Tank jeden, an dem er steht; im Freien kann ein passiver Gegner dauerhaft neben ihm
+  stehen. In der Fläche selbst zählt er überall, denn sie würde ihn ziehen – nebenbei legt sie sich so nie auf ein
+  Rudel, das niemand gezogen hat. Außerhalb des Kampfes heißt: Kampf-Flag des Gegners aus und kein Ziel; WrathCombo
+  (keine Spielquelle) liest dasselbe Flag für „Only Attack Targets Already In Combat" und für die Wahl des nächsten
+  Gegners im Kampf. Reichweite des Tanks ist der Wirkbereich der ersten Flächenangriffe der vier Tanks aus dem
+  Aktionsblatt (Total Eclipse, Overpower, Unleash, Demon Slice, je 5 y um den Tank), für jeden lebenden Tank der
+  Gruppe. Ein Übungsziel bewegt sich nie und zählt nicht.
+- *Bilanz im Kampf (SWOT):*
+  - *Stärken:* keine Fläche am Aggro-Halt (Modell: an keinem der 22 Halte statt an jedem, 44–45 statt 0–9 von 45
+    Treffern) – Salted Earth mit 90 s Abklingzeit und Doton liegen dort, wo das Rudel bleibt; keine Fläche auf einem
+    ungezogenen Rudel in ihrem Radius, also kein zusätzlicher Pull durch den Spieler.
+  - *Schwächen:* Bleibt der Tank, wo er gebunden hat, kommt die Fläche nach seinem Flächenangriff und einem GCD (Modell:
+    3,6 s später, dieselben Treffer, solange keiner stirbt); der Ninja wirft so lange Katon statt Doton. Das Kampf-Flag
+    ist durch WrathCombo belegt, nicht durch eine Spielquelle.
+  - *Chancen:* Die Zeile in `DefenseTrace.log` zeigt in seinen Kämpfen, ob Flächen noch verlassen werden. Für den
+    Tank selbst, der ein neues Rudel schneller binden soll, ist der Kampfzustand nicht der Engpass: Mit der
+    Voreinstellung von „Engage settings" (je Job) zählt er ungebundene Gegner in der Gruppe nicht für seine
+    Flächenschwelle (A357). Das bleibt die Entscheidung des Spielers: Mitzählen hieße, mit der Fläche zu ziehen, was er
+    nicht gezogen hat (Konzept 18, „Ziele").
+  - *Bedrohungen, beseitigt:* Add-Wellen im Bosskampf und ein passiver Gegner am Tank im Freien halten keine Fläche
+    zurück: Es zählen nur Gegner in der Fläche oder am Tank, der Ungebundene am Tank nur in Instanzen. Ein außer Sicht
+    gezogenes Rudel erkennt die Regel am ersten Sehen im Kampf. *Verbleibend:* ein passiver
+    Gegner in der Fläche selbst hält sie zurück, solange er dort steht (sie würde ihn ziehen; ihr Text verspricht das);
+    ein Gegner im Kampf ohne Flag und ohne Ziel hielte sie zurück – nicht beobachtet.
+  - *Überwiegt:* der Nutzen – eine verschwendete Salted Earth kostet 90 s, die Verzögerung an einem echten Halt einen
+    GCD bei voller Wirkdauer danach.
+- *Warum ein Vergleich derselben Gegner und kein Zähler:* Gezählt werden zu Beginn des GCD nur die, die jetzt noch
+  leben. Ein Tausch am Rand lässt die Zahl gleich (einer hinaus, einer hinein), ein Toter fällt auf beiden Seiten heraus,
+  ein Nachzügler erhöht sie; ein abziehendes Rudel senkt sie, weil die, die drin waren, draußen sind und niemand
+  nachrückt. Ein bloßer Zähler der Gegner in der Fläche hielte jeden Tod für einen Abgang.
+- *Im Kampf:* Beim Wall-to-wall zieht der Tank Rudel hinter sich her; hält er kurz, laufen sie noch auf ihn zu, und zieht
+  er weiter, folgen sie. Ohne die Regel fällt die Fläche, sobald der Spieler selbst steht – eine Pause des Tanks genügt,
+  und Salted Earth (90 s Abklingzeit) oder Doton liegen dort, wo das Rudel nicht bleibt. Mit ihr fällt sie, wenn das Rudel
+  angekommen ist und bleibt, auch wenn es sich am Tank zurechtschiebt, am Rand tauscht oder ausdünnt – und nicht beim
+  Halt, an dem der Tank das nächste Rudel bindet. Bleibt der Tank dort, wo er gebunden hat, kommt die Fläche nach seinem
+  Flächenangriff und einem GCD.
+- *Modell* (`damage_area_model.py`, Annahmen im Kopf des Skripts: 6 y/s, Gegner wechseln alle 1–2 s ihren Platz am Tank,
+  im großen Pull 16 Gegner auf 1–7 y, Fläche 5 y für 15 s):
+  - Tank hält 1,5 s und zieht weiter: ohne die Regel an der Pause gelegt, 0 von 25 Treffern; mit ihr nach der Ankunft an der Wand,
+    25 von 25. Die Bedingung „keiner bewegt sich" (C126) legte bei einem Rudel, das sich verschiebt, nie.
+  - Großer Pull, solange er an der Wand bleibt – Anteil der Zeit, in der die Regel die Fläche freigibt: „keiner, der
+    drin war, ist draußen" (A351, C127) 14–40 %, mit Toten 39–51 %; die jetzige 61–62 %, mit Toten 68–75 %. Im Modell
+    wechseln Gegner ihren Platz auch nach außen ohne Nachrücker; im Spiel drängen sie zum Tank, die Freigabe liegt dort
+    eher höher.
+  - Tank zieht das große Rudel weiter, der Spieler steht: im GCD danach gibt die jetzige Regel noch 0–39 % der Zeit frei;
+    Regeln, die nur verlangen, dass die meisten oder der Schwerpunkt bleiben, wären zwar immer frei, solange das Rudel
+    bleibt, aber im GCD nach dem Abzug 51–67 % – sie legten die Fläche öfter auf ein abziehendes Rudel. Eine Verzögerung
+    kostet wenig (die Fläche wirkt danach ihre volle Dauer), eine Fläche auf einem abziehenden Rudel ganz.
+  - Aggro-Halt (Tank bringt 5 Gegner, hält bei einem ungebundenen Rudel von 4, wartet 0,8–3,2 s auf seinen
+    Flächenangriff, zieht 0,3 s danach zur Wand; der Spieler ist der Tank oder ein Nahkämpfer 0,6 s und 2 y hinter ihm):
+    ohne den Kampfzustand an jedem dieser 16 Halte gelegt, 0 bis 9 von 45 Treffern; mit ihm an der Wand, 45 von 45. Steht
+    das neue Rudel 5 y jenseits des Tanks, außerhalb der Fläche eines Nahkämpfers 3 y hinter ihm, legt auch die Prüfung nur
+    der eigenen Fläche am Halt (0 bis 3 von 45); erst die Reichweite des Tanks hält sie bis zur Wand (44–45 von 45).
+    Bleibt der Tank, wo er gebunden hat, fällt die Fläche 3,6 s später als ohne die Prüfung, mit denselben Treffern.
+    Annahme, keine Quelle: Wartezeit aus dem Rest seines GCD und einem eingeschobenen Angriff.
+- *Gemessen:* Das Spiel gibt nur für den Spieler an, ob er sich bewegt. Für Gegner führt RSR eine Spur der Positionen
+  über den letzten GCD, einen Punkt bei jeder Änderung. Ein GCD in der Fläche unterscheidet den Halt von der Pause: Ein
+  Rudel, das seinem Tank mit Laufgeschwindigkeit folgt, durchquert 5 y in unter einer Sekunde. Ein Gegner, der eben erst
+  erscheint, ist noch nirgends geblieben. Tote und Gegner, die aus der Feindliste fallen, zählen nicht. Eben in den
+  Kampf gekommen heißt: bei einer Zielaktualisierung außerhalb des Kampfes gesehen und bei einer späteren im Kampf, oder
+  zum ersten Mal gesehen und schon im Kampf – einen GCD lang.
+- *Selbstbewertung:* Jede Fläche, die der Spieler legt (Wirktext „enemies who enter", auch als Zusatzwirkung), bewertet
+  sich über ihre Dauer und schreibt eine Zeile in `DefenseTrace.log`: wie lange Gegner in ihr standen, und wie lange die
+  Gegner, auf die sie gelegt wurde, außerhalb von ihr noch lebten – ein Rudel, das weiterzog. Eine Fläche, die RSR nicht
+  verfolgt hat (RSR aus), bleibt ohne Zeile: Ein einzelner Blick kann die Zeit dazwischen nicht bewerten. Die Regel steuert die
+  Wartezeit daraus nicht selbst nach: Ein Lernen der Pausenlänge müsste festlegen, ab welcher Verweildauer ein
+  Weiterziehen noch als Pause gilt. Im Modell verließ das Rudel die Fläche meist erst mehr als einen GCD nach dem
+  Legen; ein so langer Zeitraum hielte auch ein Rudel, das nach 10 s Kampf weitergezogen wird, für eine Pause und ließe
+  danach jede Fläche so lange warten. Diese Grenze ist eine Abwägung ohne Beleg.
+- *Wo entschieden wird:* Jede Aktion auf einer Leiste, deren eigener Wirktext die Fläche legt (`ActionTooltip.LaysDamageArea`,
+  so Salted Earth), in `BaseAction.CanUse` für jede Rotation, die sie drückt. Doton beim Beginn der
+  Mudras (`NIN_Reborn`): Bleibt das Rudel noch nicht, kommt Katon, Doton mit der nächsten Ladung. Slipstream
+  (`SMN_Reborn`): Der Sturm ist nur Zusatzwirkung eines Treffers (520 Potenz auf das Ziel); es wartet, bis die Gegner um
+  sein Ziel bleiben, solange Emerald Rites übrig sind, und fällt spätestens, wenn sie verbraucht sind. Eine Aktion, die
+  nicht auf einer Leiste liegen kann (Aktionsblatt `IsPlayerAction` – ein Ninjutsu, ein Schritt von Ten Chi Jin), prüft
+  `CanUse` nicht: Sie ist dort entschieden, wo ihre Folge beginnt. Flamethrower (Maschinist) liest dieselbe Prüfung
+  (`DamageAreaSettled`) unabhängig von der Einstellung: Der Kanal bindet den Spieler an Ort und Blickrichtung und lohnt nur
+  auf einem stehenden Rudel (Konzept 14, „Maschinist“, A380).
+- *Nicht einbezogen:* Earthly Star (Astrologe) – vor allem eine Heilung; sie wartet nicht auf die Gegner, das hielte eine
+  Heilung für Schaden zurück. Ley Lines (Schwarzmagier) ist keine Schadensfläche; ob sie fällt, hängt an der Bewegung des
+  Spielers selbst. Ten Chi Jin: Die Folge steht mit ihrem ersten Schritt fest und dauert Sekunden; Doton darin bleibt,
+  wie es ist.
+- *Grenzen:* Eine Pause des Tanks, die länger als ein GCD dauert und kein neues Rudel bindet, sieht aus wie ein Halt;
+  zieht er danach weiter, liegt die Fläche, wo er war (Modell: 4 bis 5 von 25 Treffern, wie ohne die Regel). Bindet der Tank
+  aus der Entfernung (ein Fernangriff, dann laufen sie zu ihm), zählen die Gebundenen erst, wenn sie bei ihm oder in der
+  Fläche ankommen – dort halten sie die Fläche noch den Rest ihres ersten GCD im Kampf auf. Die Reichweite des Tanks kennt
+  die vier Tanks von heute; ein neuer Tank-Job käme in die Liste. Steht der Spieler, während der Tank das Rudel
+  weiterzieht, kann die Fläche im ersten Teil des GCD danach noch fallen (Modell: bis 39 % der Zeit); der Dunkelritter
+  als Tank bewegt sich dann selbst, und das sperrt. Fremde Rotationen, die Salted Earth drücken, folgen der Prüfung mit;
+  Doton und Slipstream nur in den Standardrotationen.
+
 ## Den Kampf eröffnen: Bereitschaftsanfrage und Countdown
 
 *Was gilt (A879, A1036):* Solange eine Bereitschaftsanfrage offen ist und kein Countdown läuft, greift RSR außerhalb des Kampfes keinen Gegner an, der noch nicht kämpft (`DataCenter.NotFightingYet`:
@@ -1856,6 +1982,65 @@ erledigt; eine Sperre gegen seine eigenen Tasten baut RSR nicht.
 *Vorhersage:* Im nächsten Kampf mit Bereitschaftsanfrage ohne Countdown, in dem ein Gegner vor dem Kampf angegriffen
 wird: entweder „pull: held“ und kein „pull: RSR opened“ vor „combat started“, oder ein „pull: RSR opened“ nur mit
 „ready check none“.
+
+### Countdown und Notfallslot
+
+Die Countdown-Aktionen aller Standardrotationen decken sich mit den Openern von The Balance (gelesen 25.10.2026, A346):
+Vorwirken des ersten Zaubers bei Paladin, Heilern, Black Mage, Summoner, Red Mage, Pictomancer und Reaper; Fernangriff
+kurz vor dem Pull bei Warrior und Gunbreaker; The Blackest Night und Unmend beim Dark Knight; Mudras und Suiton beim
+Ninja; Meikyo Shisui und True North beim Samurai; Standard Step beim Dancer; Reassemble und Air Anchor beim
+Maschinisten. Beim Trank liegen einige um Sekunden anders (Gunbreaker vor dem Pull statt nach dem zweiten GCD, Dancer
+im Kampf statt bei −1 s); seine 30 s decken die Fenster in beiden Fällen. Dragoon: Standard-Opener ohne Vorlauf, True
+Thrust zum Pull, Trank nach dem zweiten GCD; die Variante mit Piercing Talon gilt bei einem Ziel, das vorher nicht
+erreichbar ist, mit laut The Balance vergleichbarem Schaden, nicht gebaut.
+
+#### Der Sprung zum Ziel am Ende des Countdowns
+
+**Monk, Viper und Dragoon springen in der letzten halben Sekunde des Countdowns ans Ziel, wenn es außerhalb der
+Nahkampfreichweite steht; in Reichweite nicht** (`CustomRotation.PullGapCloser`, A347). Monk mit Thunderclap, Viper mit
+Slither, Dragoon mit Winged Glide; alle drei treffen nicht und bewegen nur. Einstellung „Dash to the target at the end of
+the countdown when out of melee range", ab Werk an. Nahkampfreichweite ist die Reichweite der ersten Waffenfertigkeit
+des Jobs aus dem Spiel (3 y), gemessen von Trefferkreis zu Trefferkreis wie die Anzeige des Spiels.
+
+- *Seine Angaben (25.10.2026):* „Ich spiele bislang keinen monk, also weiß ich es nicht. Monk ist nahkämpfer, daher
+  sollte er im angriffsrange stehen." – Hinweis. „Gerade wenn man Gegner explizit bei Wall-to-wall so anspringt, dass
+  man mittig für aoe Angriffe rauskommt, kann es Sinn machen." – Vorschlag, unten geprüft.
+- *Quellen:* The Balance, Viper-Opener (Patch 7.55): Slither bei −0,5 s. Gunbreaker: „Trajectory can be used at
+  -0.66s to replace Lightning Shot". Monk Basic Guide: „uptime should be your top priority … how physically close you
+  are to an enemy". Dragoon Basic Guide: Winged Glide „does not deal damage so you can use it freely whenever you need
+  to gapclose longer distances". Job-Guide 7.5: Thunderclap, Slither, Winged Glide „Rush to a targeted enemy's
+  location", 20 y.
+- *Im Kampf* (`melee_gapcloser_model.py`; Laufgeschwindigkeit und Animationssperre nennt keine Quelle, gerechnet mit
+  5–7 y/s und 0,5–0,9 s): Steht er zum Pull 8 y entfernt, fällt die erste Waffenfertigkeit zu Fuß 0,8 s später, bei
+  12 y 1,5 s, bei 20 y 2,8 s; mit dem Sprung 0–0,4 s später. Knapp außerhalb der Reichweite, bis 4–6 y je nach
+  Annahme, kostet der Sprung bis 0,4 s mehr als die Schritte (Mitte der Annahmen 0,2 s); das Modell rechnet den Weg ab
+  dem Pull, ohne die Zeit, bis er losläuft. Upstreams Monk sprang auch in Reichweite – eine Ladung und bis 0,4 s
+  Animationssperre für nichts – und mit gesetztem Fokus auf einem Gruppenmitglied zu diesem; beides entfällt.
+- *Warum seine Regel zur Bewegung nicht dagegen steht:* Sie schließt aus, ihn für Schaden aus einer sicheren Position
+  zu holen. Zum Pull hat der Gegner noch nichts gewirkt, und die Position eines Nahkämpfers ist dann am Ziel (sein
+  Hinweis). Wer zum Pull bewusst Abstand hält – ein Gegner, der zum Kampfbeginn springt oder zurückstößt –, schaltet die
+  Einstellung ab. Vor dem Sprung prüft „Check where movement actions land" (ab Werk an) den Landepunkt gegen die
+  Gefahrenzonen von BossModReborn und den Boden von vnavmesh („Sicherheit des Landepunkts“, A934).
+- *Nicht gebaut:* eine Schwelle an der Stelle, ab der der Sprung schneller ist als die Schritte. Sie bräuchte die
+  Laufgeschwindigkeit und die Animationssperre des Sprungs, die keine Quelle nennt; messen ließen sich beide erst aus
+  früheren Sprüngen und Wegen. Der Unterschied ist höchstens 0,4 s einmal je Pull, der Gewinn darüber Sekunden.
+- *Nicht einbezogen:* Samurai (Gyoten kostet 10 Kenki, zum Pull keine), Reaper (Hell's Ingress springt 15 y in
+  Blickrichtung, nicht zum Ziel), Ninja (Shukuchi zielt auf einen Ort), Tanks (ihr Pull ist eine eigene Regel:
+  Fernangriff, beim Dark Knight Shadowstride).
+
+**Sein Vorschlag Wall-to-wall: geprüft, nicht automatisiert.** Ein Sprung auf einen Gegner eines gesammelten Rudels
+bringt die Flächenangriffe (5 y um den Spieler) an fast alle: Modell, 5 Gegner im Umkreis 4 y, im Mittel 4,6 bis 4,8
+erreicht, beim Halt am ersten erreichbaren Gegner 2,5; der Sprung zum mittigsten Gegner bringt gegenüber dem eigenen Ziel
+nur bei lockeren Rudeln mehr (6 y: 4,1 gegen 3,4). Auf seinen Befehl (Vorwärtsbewegung) springt RSR schon heute zum
+Ziel und holt damit den Großteil. Automatisch im Kampf nicht: Der Sprung endet am Trefferkreis des Ziels auf der Seite,
+von der er kommt – meist vor den Gegnern, die zum Tank schauen. Deren Frontalangriffe kennt die Prüfung „Check where
+movement actions land" (ab Werk an) nur als Gefahrenzone eines BossModReborn-Moduls; ohne Modul prüft sie nur Arena und
+Boden, und der Sprung landet ungeprüft vor dem Kegel. Nach seiner Regel geht die Sicherheit der Gruppe, gewichtet mit der
+Wahrscheinlichkeit, vor; Frontalangriffe von Trash-Gruppen sind im Dungeon häufig.
+
+Der Notfallslot ist keine Lücke. Der Krieger hat ihn in der Basisschicht (`WarriorRotation.EmergencyAbility`,
+Holmgang). Schnitter und Samurai haben keine eigene Notfallaktion; ihre Abwehr läuft über die Abwehrslots, und den
+Rollen-Notfall stellt `CustomRotation.EmergencyAbility`.
 
 ## Tötungsregeln: zuerst, gemeinsam, erst danach
 
@@ -3055,6 +3240,221 @@ nimmt“, A961). Eine Ablehnung nach `CanUse` erscheint in der Zeile als „not 
   - *Falsche Ruhe:* Eine Aktion, die nie bereit ist, erscheint nicht – richtig so, denn sie lässt nichts liegen.
 - *Messweg:* Zeile „ready but unused over the fight: …" in `DefenseTrace.log`. Vorhersage `burst-held-traced` (A820):
   Nach jedem Kampf von mehr als einem GCD gibt es diese Zeile oder keine Aktion, die länger bereit stand.
+
+## Bewegungsaktionen: Landepunkt, Bewegungstyp, Zielwahl
+
+Welche Aktion eines Jobs bewegt und wo sie verdrahtet ist, steht in Konzept 05, „Bewegungsfähigkeiten“; hier steht, was jede
+Bewegungsaktion darf.
+
+**Sicherheit des Landepunkts (A313, A498, A934).** Mit „Check where movement actions land" (ab Werk an) fragt RSR vor
+jeder Bewegungsaktion BossModReborn, ob der Weg in eine Gefahrenzone führt, und vnavmesh, ob am Landepunkt Boden liegt
+(`ActionTargetInfo.CheckMovementSafety`; je Aktion abschaltbar mit „Skip the check where this movement action lands
+(BossModReborn, vnavmesh)", `SkipPositionSafetyCheck`). Den Landepunkt rechnet RSR selbst und fragt
+`Hints.IsDashSafe(from, to)`:
+- Sprung auf ein Ziel: bis zum Rand seiner Trefferfläche; steht der Spieler schon dort (0 Yalm), nichts zu prüfen.
+- fester Sprung entlang der Blickrichtung: die Weite aus dem Wirktext (`ActionSetting.BackstepDistance`) – Hell's
+  Ingress und Smudge („Quickly dash 15 yalms forward"), Aetherial Shift (ebenso), En Avant („Quickly dash 10 yalms
+  forward"), Hell's Egress („… 15 yalms backwards"), Elusive Jump („Executes a jump to a location 15 yalms behind
+  you"), im PvP Elusive Jump, Epicycle und Hell's Ingress mit denselben Texten. Ohne bekannte Weite kein Landepunkt: mit
+  BossModReborn abgelehnt, ohne es erlaubt. Da die Prüfung im Kampf läuft (A498), ginge ein fester Sprung ohne Weite
+  neben BossModReborn nie; deshalb trägt jeder feste Sprung der Basisrotationen seine Weite.
+- Rücksprung vom Ziel (Displacement 15, Hissatsu: Yaten 10, Repelling Shot 10 Yalm, Wirktexte): weg vom Ziel um diese
+  Weite. Repelling Shot („Jump 10 yalms away from current target") ist ein solcher Rücksprung (A313): Als fester
+  Rückwärtssprung zielte es auf den Spieler selbst, was die Aktion nicht annimmt.
+
+Ein fester Sprung hat kein Ziel (Reichweite und Wirkradius 0 in den Blättern). Für solche Aktionen gibt die Zielwahl
+sofort den Spieler zurück (`FindTarget`), und die Prüfung sitzt deshalb in diesem Pfad selbst. Grund (Fall A498):
+Stand sie nur hinter ihm, wurde kein fester Sprung im Kampf geprüft; Hell's Ingress lief auf „Move Forward" in eine
+angekündigte Fläche, während das Aktionsfenster „Fail" zeigte. Im Kampf: Auf einen Bewegungsbefehl bleibt der feste Sprung aus,
+solange sein Landepunkt in einer Gefahrenzone liegt. Der Befehl gilt weiter, solange seine Dauer läuft („Special
+state duration", ab Werk 3 s); vergeht die Fläche oder dreht sich der Spieler in der Zeit, geht der Sprung, sonst gar nicht.
+
+**Arenagrenzen ohne BossMod-Modul** (sein Auftrag vom 19.11.2026: „wie erkennt man aber diese umrandungen bei inhalten
+ohne bmr? über das gelände? über vnavmesh? konzept im vollen kritischen loop mit antithese und research“; A934).
+
+*Sachstand.* Die Prüfung aus „Sicherheit des Landepunkts" („Check where movement actions land") steht ab Werk an (A934);
+ihr Name in der gespeicherten Konfiguration bleibt (`BmrSafetyCheckAuto`). BossModReborn antwortet aus der Arena seines
+Moduls; ohne Modul gilt seine Vorgabe, ein Quadrat von 30 Yalm Halbbreite um den Spieler (`AIHints.DefaultBounds`,
+8d5ff8e21), und ohne BossModReborn ist jeder Landepunkt für diese Frage sicher (`DataCenter.IsFixedDashSafe`). Den
+Abgrund und das Loch im Boden kennt die Bodenprüfung über vnavmesh, mit und ohne Modul (`DataCenter.FloorAt`): Ein
+Landepunkt ohne Boden gilt als unsicher, ein unbekannter (kein vnavmesh, kein Netz, der Spieler selbst nicht auf dem
+Netz) als sicher. Im Kampf: Ohne Modul springt Elusive Jump, Hell's Egress, Displacement, Repelling Shot oder Hissatsu:
+Yaten rückwärts, En Avant, Smudge oder Aetherial Shift vorwärts nicht mehr über eine Kante; eine Todeswand ohne Modul
+kennt nichts (O3, offen). Rückstöße betrifft das nicht: Arm's Length und Surecast gehen auf jeden gelisteten Rückstoß,
+der den Spieler erreicht (Konzept 13, A701).
+
+*Grundlagen (Quellen, 19.11.2026).*
+- *Wie das Spiel den Rand führt:* drei Arten. Ein Abgrund, wo der Boden endet; eine unsichtbare Wand, die nur hält;
+  eine Todeswand am Rand, die beim Pull entsteht. Die Todeswand ist ein Objekt in der Mitte (BossModReborn führt es als
+  „Deathwall“, 43 Dateien) und trifft mit einer namenlosen Ringaktion ohne Wirkzeit; ihr Blatt nennt den Ring als Form
+  (`CastType` 10) und den äußeren Radius (`EffectRange` 30 oder 60), nicht den inneren, also nicht den Rand (Action 24246,
+  24711, 41400, 49557 u. a., xivapi). Ihr Name steht nur in BossModReborns Listen, nicht im Spielblatt.
+- *vnavmesh* (awgil/ffxiv_navmesh 38d2a24, 06.11.2026) baut sein Netz aus der Kollision der Zone: Löcher in Arenen
+  (Materialbit 0x2000000) und unsichtbare Zonenwände sind nicht begehbar. Über IPC fragt man `Nav.IsReady` und
+  `Query.Mesh.IsPointOnMesh(Punkt, halbe Höhe, auch Unerreichbares)`: ob unter einem Punkt Netz liegt. Eine Todeswand
+  kennt es nicht – sie ist keine Kollision; keine Stelle im Quelltext nennt sie.
+- *BossModReborn* führt jede Arena von Hand je Modul (`ArenaBounds`), die Todeswand meist als Änderung der Arena beim
+  Pull; ohne Modul hat es keine.
+- *Seine Mitschnitte* (20 Dateien, 10. bis 19.11.2026): keine der 20 Todeswand-Aktionen, die BossModReborn kennt, traf ihn
+  oder ein Mitglied; kein Tod durch Sturz. Gemessen, wie oft die Lage eintrat: nie – sie zählt über alle Inhalte, nicht
+  über seine Abende (CLAUDE.md, „Maßstab“).
+
+*Optionen.*
+- *O0 Nullvariante:* unverändert. Ohne Schalter und ohne Modul springt RSR blind.
+- *O1 Schalter ab Werk an:* die bestehende Prüfung läuft immer; mit Modul kennt sie Rand und Flächen.
+- *O2 Boden über vnavmesh:* unter dem Landepunkt muss Netz liegen; zuvor die Gegenprobe, dass unter dem Spieler selbst
+  Netz liegt – sonst beschreibt das Netz diese Arena nicht (eine Plattform, die erst im Kampf erscheint), und die Frage
+  bleibt offen.
+- *O3 Todeswand lernen:* trifft eine namenlose Ringaktion ohne Wirkzeit und ohne Omen ein Mitglied, liegt der Rand
+  innerhalb seines Abstands zur Quelle; Mitglieder, die sie nicht traf, liegen innen. Je Gebiet gelernt.
+- *O4 Ohne Modul in einem Bosskampf kein fester Sprung.*
+
+*Abwägung im Kampf.*
+- *O1:* Stärke: Jeder Sprung eines Moduls geht nicht mehr in eine angekündigte Fläche oder über den Rand. Schwäche: Ein
+  Sprung, dessen Weg eine Fläche kreuzt, bleibt aus – der Nahkämpfer erreicht das Ziel einen Moment später, ein
+  Rücksprung mit Proc (Elusive Jump, Hell's Egress) fällt, solange die Fläche liegt. Seine Regel „Sicherheit vor Schaden“
+  und das Text-Code-Gebot (dieser Abschnitt sagt „vor jeder Bewegungsaktion“) sprechen für an.
+- *O2:* Stärke: ein Abgrund oder ein Loch im Boden ohne Modul und mit Modul, dessen Arena das Loch nicht kennt. Schwäche:
+  braucht vnavmesh mit geladenem Netz für das Gebiet; ohne es prüft nur BossModReborn. Netz endet einen halben Yalm vor der Kante
+  (Agentenradius): ein Sprung bis knapp an die Kante bleibt aus – der Preis ist ein Sprung, nicht ein Leben.
+- *O3:* Stärke: kennt die Todeswand nach dem ersten Treffer. Schwäche: der erste Treffer, und in seinen Mitschnitten trat
+  die Lage nie ein; ein Ring ohne Wirkzeit ist auch manche gewöhnliche Mechanik (Bedrohung: falsch gelernter Rand sperrt
+  Sprünge in der Mitte). Bauen ohne einen einzigen beobachteten Fall hieße Mechanik ohne Anforderung (CLAUDE.md,
+  „Prüfgrad“).
+- *O4:* kappt die Entscheidung statt sie zu verbessern (CLAUDE.md, „Optimum“): Jeder Sprung fiele auch auf sicherem
+  Boden weg.
+
+*Antithesen.* (1) *Kein Defekt:* Er springt selten, BossModReborn hat für fast jeden Inhalt seines Profils ein Modul –
+widerlegt für die Lage ohne Schalter: Dann fragt RSR auch mit Modul nicht, und der Schalter stand vor A934 ab Werk aus. (2) *O2
+falsch:* Das Netz kennt keine Plattformen, die eine Phase bringt – abgefangen durch die Gegenprobe am eigenen Standort.
+(3) *Ausgeliefert, und nichts ändert sich:* Ohne vnavmesh oder ohne Netz für das Gebiet antwortet O2 nicht. Bei ihm
+läuft vnavmesh und lädt beim Gebietswechsel sein Netz (Dalamud-Protokoll vom 16.11.2026, „Starting transition … to
+'ffxiv/…'“); offen bleibt, ob es das Netz einer Instanz rechtzeitig fertig hat – bis dahin antwortet es „nicht bereit“,
+und es gilt O1 allein. Eine Todeswand ohne Modul bleibt unbekannt (O3, offen).
+
+*Entscheidung.* O1 und O2 zusammen, O3 als offene Arbeit mit Auflösungsbedingung: der erste beobachtete Treffer einer
+Todeswand ohne Modul. Umgesetzt wie unter *Sachstand* beschrieben. Geprüft werden die Landepunkte, die RSR selbst rechnet: fester Sprung, Rücksprung vom Ziel und Ort am Boden; ein Sprung
+auf ein Ziel endet bei dem, der auf dem Boden steht. Kein unabhängiger Prüfer: Die Regel bewegt nicht, sie hält eine
+Bewegung zurück, und ihr Fehler kostet einen Sprung.
+
+*Am Effekt, an Textur oder Mesh erkennen?* (sein Hinweis und Vorschlag vom 20.11.2026: „meist enteht in der
+anfangsphase dort ein vfx, um den rand optisch anzuzeigen oder die texturbeschaffenheit oder meshes sind ort anders
+(stecheln, zacken …). kann man das erkennen?“; sein Hinweis desselben Tages: „manche arenen sind eckig, andere rund,
+einige haben sonderformen“; A935.)
+- *Was der Client führt* (FFXIVClientStructs 80cb4a7b, 10.11.2026): Das Layout der Zone hält seine Teile getrennt nach
+  Art, darunter Effekte (`VfxLayoutInstance`: Lage, Drehung, Größe, Prüfsumme des Pfads), Gruppen mit Zeitleiste
+  (`SharedGroupLayoutInstance`: Lage, laufende Zeitleiste), Modelle (`BgPart`) und Kollision. Ein Rand, der beim Pull
+  erscheint, ist im Client ein Effekt oder eine Gruppe, die ein Kartenereignis einschaltet (ACT-Zeile 257).
+- *Was das sagt:* *dass* und *wo* etwas erscheint – der Mittelpunkt aus der Lage –, nicht, *wie weit* es reicht und
+  welche Form es hat. Die Ausdehnung steckt in der Effektdatei (Emitter, Partikel), und die sichtbare Linie ist nicht
+  zwingend die Linie, an der der Server trifft. Seine Formen – eckig, rund, Sonderform – lassen sich aus Lage und Größe
+  nicht ablesen.
+- *Beleg aus dem Vorbild:* BossModReborn (8d5ff8e21) liest dasselbe Ereignis (`OnMapEffect`/`OnEventEnvControl`, 237
+  Module) und trägt die Form danach von Hand ein – `new ArenaBoundsSquare(20f)` in D062Amalgam; kein Modul leitet sie
+  aus dem Effekt ab.
+- *In seinen Mitschnitten:* Kartenereignisse in fast jedem Inhalt, hundertfach (Second Board 1278, M4 400, Pilgrim's
+  Traverse 91–100 288) – auch Licht, Plattformen, Türen; allein ist das Ereignis kein Rand.
+- *Textur und Mesh (Stacheln, Zacken):* Das sind Modelle mit Material zum Zeichnen. Die Materialbits der Kollision, die
+  vnavmesh auswertet, heißen Durchflug, nicht landbar, nicht begehbar, Angelplatz – kein Schaden [Schätzung: Das Spiel
+  führt Schaden am Rand nur am Server; belegt ist, dass weder vnavmesh noch BossModReborn ein solches Bit lesen]. Haben sie Kollision, stehen sie in vnavmeshs Netz und gelten als
+  nicht begehbar; dann deckt sie die Bodenprüfung (*Sachstand*).
+- *Was die Grenze wirklich verrät:* der Treffer. Eine Todeswand trifft mit einer Ringaktion ohne Wirkzeit und ohne
+  Namen im Spielblatt; ihr Ursprung ist die Mitte. In seinen Mitschnitten trafen 452 verschiedene ungewirkte
+  Gegneraktionen Spieler, darunter 4 Ringe, alle mit Namen (Bastion of Twilight, Bog Bequest, Rapid Rotary, Growing
+  Circles of Ablution) – keine Todeswand. Der fehlende Name trennt beides.
+- *Daraus O3 in einer Form, die jede Form trägt:* je Gebiet die Trefferpunkte einer namenlosen Ringaktion ohne Wirkzeit,
+  um ihren Ursprung nach Richtung geordnet (Winkelsektoren); ein Landepunkt im selben Sektor mindestens so weit draußen
+  gilt als unsicher. Eckig, rund und Sonderform ergeben je Sektor ihren eigenen Abstand.
+- *Entscheidung:* Kein Erkennen am Effekt oder an der Textur – beides sagt nicht, wo die Grenze liegt. Als ersten
+  billigen Kontakt (archiv-todo.md) schreibt RSR jeden solchen Treffer einmal je Aktion und Gebiet in die Spur
+  („arena edge: …“, `ArenaEdgeWatch`); die Lernregel nach Sektoren folgt, wenn die Zeile im Spiel erscheint und ihre
+  Annahmen trägt (Ursprung in der Mitte, kein Name). Antithesen: (1) *kein Defekt* – richtig für Inhalte mit Modul, nicht
+  für neue Inhalte in den Tagen nach einem Patch, bevor BossMod Module hat; (2) *Option falsch* – eine namenlose
+  Ringaktion, die kein Rand ist, lernte einen falschen Rand; die Spur zeigt das, bevor eine Regel danach handelt;
+  (3) *ausgeliefert, und nichts ändert sich* – trifft der Rand niemanden, entsteht keine Zeile; das ist der erwünschte
+  Fall.
+
+| Anforderung | Kriterium | Stelle | Beleg | Messweg |
+|---|---|---|---|---|
+| Kein Sprung von RSR über einen Abgrund | Landepunkt ohne Netz → abgelehnt | `ActionTargetInfo.MovementSafety`, `DataCenter.FloorAt` | vnavmesh `IsPointOnMesh` | Spurzeile „… lands where vnavmesh has no floor“ |
+| Jede Ablehnung lesbar, ohne Flut | je Aktion und Grund eine Zeile je Gebiet, auch wenn mehrere Sprünge im selben Frame abgelehnt werden (Code-Review A934) | `ActionTargetInfo.TraceRefusal` | – | Spurzeile „movement check: … held - …“ |
+| Kein falscher Abbruch auf unbekanntem Boden | Spieler nicht auf dem Netz → keine Antwort | `DataCenter.FloorAt` | Gegenprobe | keine Ablehnung aus diesem Grund, wo er steht |
+| Prüfung ab Werk | Schalter an | `Configs.CombatAndTarget` | seine Regel „Sicherheit vor Schaden“ | Einstellungsfenster |
+
+**Welche Aktion bewegt, sagen die Blätter** (`Action.AffectsPosition`). `check_movement_types.py` hält jede
+Aktion des PvE mit diesem Merkmal gegen einen Bewegungstyp in ihrer Basisrotation: jede Jobaktion, der Blaumagier
+eingeschlossen, und jede Inhaltsaktion, die eine Rotation wirkt (Phantomjobs in Kreszentia, Bozja, Quest-Gefechte); eine
+ohne Typ fällt in der CI. Upstream setzte den Typ in 7.5.7.14 für Dragonfire Dive, Stardiver und Forked Raiju, die ihn im
+Fork schon trugen (A174); En Avant, Smudge, Aetherial Shift und Elusive Jump hatten keinen und gingen auf den
+Bewegungsbefehl ungeprüft.
+
+Den Blaumagier und die Inhaltsaktionen erfasst die Prüfung, weil beide zu seinem Profil gehören (A519). Ohne sie blieben
+ungeprüft (Fall A519):
+- *Gewissenstritt (J Kick) und Rasender Sturz (Flying Frenzy)*, Blaumagier, „Delivers a jumping physical attack to
+  target". Die Rotation wirkt Gewissenstritt im Mondflöten-Fenster und Rasenden Sturz als Flächenfüller, aus jedem
+  Abstand in Reichweite (25 und 20 Yalm), ohne Prüfung des Wegs.
+- *Treten (Phantom Kick)*, Phantommönch, „Leap towards your target". Ab Werk aus. Eingeschaltet galt nur die eigene
+  Grenze der Phantom-Rotation (ab Werk 5 Yalm), nicht „Only use damaging gap closers within this distance".
+- *Kreszenter Schritt (Occult Featherfoot)*, Phantomwaldläufer, „Quickly dash 15 yalms forward". Lief auf „Move
+  Forward" in eine angekündigte Fläche wie En Avant im Fall A498.
+
+Es gilt:
+- Die drei Sprünge auf das Ziel sind `HostileMovingAttack` und tragen die Grenze „Only use damaging gap closers within
+  this distance" (`GapCloserAllowed` in der Basisrotation, wie Intervene und die Ansturme des Beastmasters, A358). Die
+  Grenze der Phantom-Rotation bleibt als zweite Obergrenze.
+- Kreszenter Schritt ist ein fester Sprung mit 15 Yalm aus dem Wirktext.
+- Im Kampf: Gewissenstritt und Rasender Sturz gehen erst, wenn der Blaumagier nah genug am Ziel steht (ab Werk bis
+  einschließlich 3 Yalm), auf einen Bewegungsbefehl, im Countdown oder wenn er sie selbst drückt; sonst bleiben sie
+  bereit, und im Mondflöten-Fenster fehlt dann Gewissenstritt. Die Prüfung des Wegs läuft mit „Check where movement
+  actions land" (ab Werk an, A934); die Abstandsgrenze gilt immer.
+
+Ausnahmen, je mit Grund im Skript:
+- Rescue: bewegt das Gruppenmitglied, nicht den Spieler.
+- Steadfast Stance (Phantomtänzer): RSR wirkt es nur auf den Spieler. Den Ansturm gibt es nur auf ein Gruppenmitglied.
+- Night Stallion (Quest-Gefecht): Die Weite des Rutschens nennt kein Text, und ohne Weite lehnte die Prüfung neben
+  BossModReborn ab.
+- Lost Seraph Strike: Bozja liegt außerhalb seines Profils und kommt in keinem seiner Mitschnitte vom 25.10. bis
+  03.11.2026 vor. Erfasst, nicht bearbeitet.
+
+**Bewegung zu einem Ort am Boden** (`SpecialActionType.GroundTargetMove`, A520): Böse Ahnung (Loom, Blaumagier),
+Shukuchi (Ninja) und Cloud Skim (Beastmaster, alle fünf Fassungen) bewegen den Spieler zu einem Ort, den die Aktion setzt
+(„Move quickly to the specified location", „… in the selected direction").
+- *Fall A520, ohne Bewegungstyp und ohne Bewegungszielwahl:* Böse Ahnung galt als Bodenheilung (`IsFriendly`) und landete
+  auf „Move Forward" an einem gespeicherten Punkt, an der Arenamitte, unter dem Boss oder bei einem Gruppenmitglied.
+  Shukuchi, das die Ninja-Basisschicht auf „Move Forward" wirkt (`MoveForwardAbility`), lief in die Platzierung der
+  Flächenangriffe, also auf Gegner. Beide ohne Prüfung des Wegs.
+- *Gebaut:* Die Zielwahl für Bewegung (`TargetType.Move`, `FindTargetAreaMove`) setzt den Ort. Mit „Move as far as
+  possible with ground-targeted movement actions" (ab Werk aus) liegt er in voller Reichweite in Blickrichtung oder zur
+  Bildschirmmitte („Aim movement actions at the screen center"). Sonst liegt er beim entferntesten Mitspieler oder Gegner
+  im Kegel vor ihm („Movement target angle"), in Reichweite der Aktion. Der Weg dorthin wird geprüft
+  (`MovementSafety`, wie beim Objekt-Sprung). Drückt er die Aktion selbst, fängt RSR sie nicht ab
+  (`ActionQueueManager`): Den Ort, den er setzt, ersetzte sonst die Zielwahl.
+- *Die Grenze im Kegel:* Die Zielwahl für Bewegung liest „Only use damaging gap closers within this distance" (ab Werk
+  3 Yalm) nicht. Ihr Text nimmt den Bewegungsbefehl aus („Not limited: a move-forward command"), und diese Zielwahl läuft nur
+  auf ihn: für die Bodenziele, für die Sprünge mit Schaden (`HostileMovingAttack`) und für Freundessprünge ohne
+  Fokus. Upstream setzte die Grenze dort im Oktober 2026 (6b52e1dfd). Der Text bindet: Dort begrenzt nur die Reichweite
+  der Aktion (A520). Im Kampf: Auf „Move Forward" springen Intervene, Gewissenstritt oder Icarus ohne Fokus auf den
+  entferntesten Kandidaten im Kegel, nicht nur auf einen bis 3 Yalm. Vorstöße auf Gegner (`HostileMovingForward`) nehmen
+  auf den Befehl dein Ziel.
+
+**Nach einem Sprung zum Ziel kein Fernangriff** (`MeleeRangedAfterMove`, Upstream). Die Fernangriffe mit diesem Typ –
+Piercing Talon, Throwing Dagger, Lightning Shot, Writhing Snap, Enpi, Shield Lob, Tomahawk, Harpe; beim Dunkelritter
+ist Unmend nicht so markiert – bleiben einen Zug aus, wenn die letzte Aktion den Spieler zum Ziel
+oder nach vorn bewegt hat – dort ist er jetzt im Nahkampf, und die Entfernung von vorher wählte sonst den schwächeren
+Fernangriff. Welche Aktion das ist, sagt ihr Bewegungstyp (`IActionHelper.LastActionMovedForward`). Ein Rücksprung zählt nicht: Nach Elusive Jump ist Piercing Talon
+gerade die Folge, die der Sprung freischaltet.
+
+BossModReborns eigener Endpunkt `Hints.IsFixedDashSafe` nimmt Weite und Richtung aus der Blickrichtung, nicht zwei
+Punkte; RSR abonniert ihn so (`BossModUpdater`, `(float, bool)`). Abonniert als `(Vector3, Vector3)`, wie seit Upstream
+`33e6acb1f` (07.05.2026), schlug jeder Aufruf fehl, der sichere Wrapper lieferte „unsicher", und solange BossModReborn
+lief, ging kein fester Sprung und kein Rücksprung.
+
+**Eine Prüfung, zwei Leser** (A465, für feste Sprünge A498). Das Aktionsfenster („BMR Safetycheck")
+zeigt das Ergebnis und den Grund der Prüfung, die im Kampf entscheidet (`ActionTargetInfo.MovementSafety`), ohne eine
+Ablehnung zu buchen.
+`CheckMovementSafety` bucht sie für das Protokoll. Das Fenster rechnet die Prüfung nicht selbst nach: Eine eigene
+Rechnung kannte die Regel „am Ziel ist ein Sprung nur Schaden" nicht und zeigte „Fail" für einen Gapcloser, den RSR im
+Kampf drückte (Fall A465).
 
 ## Bewegungssperre beim Wirken und die KI von BossMod
 

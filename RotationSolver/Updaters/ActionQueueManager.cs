@@ -142,7 +142,7 @@ namespace RotationSolver.Updaters
 							var matchingAction = ((ActionID)adjustedActionId).GetActionFromID(false, rotationActions, dutyActions);
 
 							// A move to a spot on the ground is placed by the player's own press; intercepted, RSR would place it
-							// elsewhere (concept 05, A520).
+							// elsewhere (concept 03, A520).
 							if (matchingAction is IBaseAction { Setting.SpecialType: SpecialActionType.GroundTargetMove }
 								&& _useActionHook?.Original != null)
 							{

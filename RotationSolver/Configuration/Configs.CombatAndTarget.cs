@@ -626,7 +626,7 @@ internal partial class Configs
 	// Damage areas only once the movement after a wall-to-wall pull stops: enemies move inside an area without leaving
 	// it, swap at its edge in a big pull and die, and a tank stops to
 	// pick up the next group and waits for his area attack before he moves on. A GCD in the area as the sign of a stop
-	// is a derivation, not shown in play yet, hence the switch (concept 04, A350-A353).
+	// is a derivation, not shown in play yet, hence the switch (concept 03, A350-A353).
 	[ConditionBool, UI("Lay damage areas only where the enemies stay",
 		Description = "In a fight: Salted Earth, Doton and Slipstream go down once the pack has stood in their "
 			+ "radius for a GCD.\nNot onto a group the tank is still pulling.\nOff: they go out as soon as you "
@@ -634,7 +634,7 @@ internal partial class Configs
 		Filter = AutoActionUsage)]
 	private static readonly bool _damageAreasWhereEnemiesStay = true;
 
-	// Concept 05, "Arenagrenzen ohne BossMod-Modul" (A934): on by default - safety before damage; the saved name stays.
+	// Concept 03, "Arenagrenzen ohne BossMod-Modul" (A934): on by default - safety before damage; the saved name stays.
 	[ConditionBool, UI("Check where movement actions land",
 		Description = "In a fight: before RSR moves you with an action, it asks BossModReborn's danger zones and "
 			+ "vnavmesh's floor.\nA jump into a zone or over an abyss stays out.\nOff: it jumps unchecked.",

@@ -3,7 +3,7 @@ namespace RotationSolver.Engine.Actions;
 public partial struct ActionTargetInfo
 {
 	/// <summary>
-	/// Concept 05, "Arenagrenzen ohne BossMod-Modul" (A934): a landing point RSR computes itself that vnavmesh says has no
+	/// Concept 03, "Arenagrenzen ohne BossMod-Modul" (A934): a landing point RSR computes itself that vnavmesh says has no
 	/// floor under it - an abyss or a hole in the arena - refuses the move, with BossModReborn's module or without it. Floor
 	/// lower than the move is long counts as none. Null when there is floor or nothing can say.
 	/// </summary>
