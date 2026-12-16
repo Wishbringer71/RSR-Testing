@@ -436,6 +436,7 @@ jobs:
 
       # review_once.py counts the independent review rounds per concept and its written requirements and refuses a
       # second round for the same requirements (A815): nine rounds on the gaze watch, under a text rule misread once.
+      # Only a concept declared in "Prüfrunde: ..." counts (A1084).
       - name: Check the review-round hook against constructed agent calls
         run: python3 .github/scripts/audit/review_once.py --self-test
 

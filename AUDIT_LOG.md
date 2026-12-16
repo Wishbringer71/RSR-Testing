@@ -32372,6 +32372,39 @@ verhindert den zweiten.
   nennt. Ein Fehlgriff dabei sperrt nicht, er schreibt still einen falschen Eintrag, und der sperrt später eine echte
   Runde. Das stand seit A1076 fest und fehlte im TODO. Jetzt steht es unter „Defekte“.
 
+### A1084 · Prüfrunden zählen nur, was als Runde erklärt ist (16.12.2026)
+
+- *Anlass, sein Auftrag (16.12.2026):* „todo abarbeiten im vollen loop abarbeiten“. Der einzige offene Punkt war der
+  Defekt aus A1083.
+- *Messung am Verlauf vom 10. bis 16.12.2026:* 15 Agent-Aufträge hatten ein Prüfwort und einen Konzeptpfad, mit dem
+  Ergebnis des Hooks je Auftrag. Zwei Fehlbilder:
+  - Ein Umschreibauftrag (16.12., 05:36) trug Runden für die Konzepte 20 und 21 ein. „Prüfrunde“ stand darin nur als
+    Wort, das er aus dem Text entfernen sollte, und Konzept 20 war der Maßstab.
+  - Vier Aufrufe wurden zu Unrecht abgewiesen:
+    - drei Umschreibaufträge vom 16.12.: zweimal, weil Konzept 20 schon eine Runde hatte, einmal, weil Konzept 09 keine
+      Anforderungen trägt;
+    - eine echte Prüfung von Konzept 21 vom 14.12., weil sie Konzept 01 als Kontext nannte.
+- *Loop:* Anforderung, Optionen (0) bis (3), Abwägung und Falsifikation stehen in Konzept 24, „Zählung der
+  Prüfrunden“. Gewählt ist (2): Eine Zeile `Prüfrunde: <Konzept>` zählt genau die dort genannten Konzepte, und
+  `Keine Prüfrunde: <Grund>` lässt einen anderen Auftrag durch. Ein Prüfwort ohne eine der beiden Zeilen weist ab.
+  - Verworfen ist (1), das Prüfwort nur in der Kurzbeschreibung: Es lässt das Fehlbild vom 14.12. offen.
+  - Verworfen ist (3), Runden nur von Hand einzutragen: Es gibt den Zweck auf.
+- *Preis:* Eine echte Prüfung lässt sich als `Keine Prüfrunde` erklären. Das erkennt kein Skript, weil es am Inhalt
+  hängt. Vorher ging eine Prüfung ohne Prüfwort genauso still durch. Jetzt steht die Erklärung im Verlauf und lässt
+  sich nachprüfen.
+- *Selbsttest:* Die bisherigen Fälle stehen in der erklärten Form, unverändert streng. Neu sind vier Fälle:
+  - ein Prüfwort ohne Erklärung wird abgewiesen und schreibt nichts;
+  - eine erklärte andere Aufgabe geht durch und zählt nicht;
+  - ein Kontextkonzept ohne Anforderungen wird weder geprüft noch gezählt;
+  - eine erklärte Runde ohne Konzeptpfad wird abgewiesen.
+
+  Gegen die alte Entscheidung laufen sechs Fälle fehl (Regressionsfall). Dazu zwei Aufrufe über die echte Hook-Eingabe:
+  abgewiesen mit rc 2 und durchgelassen mit rc 0, das Register unverändert.
+- *Nachgezogen:* CLAUDE.md, „Was wann gilt“ (Zeile des Hooks), der Docstring und der Kommentar in `build.yaml`. Der
+  TODO-Eintrag ist entfernt.
+- *Prüfgrad:* Selbsttest und Regressionsfall (Prüfskript). Die nächste echte Prüfrunde läuft zum ersten Mal mit der
+  Erklärung; ob ich sie richtig erkläre, prüft kein Skript.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

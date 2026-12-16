@@ -740,6 +740,62 @@ Zeilen, und die schnitten eine längere Liste ab.
 *Preis:* ein `git cherry` je Remote-Branch, beim Sitzungsbeginn und nach einer Komprimierung. Ob ich eine Aussage
 trotzdem ohne Messung mache, entscheidet kein Skript. Der Brief stellt der Aussage aber die Messung daneben.
 
+### Zählung der Runden unabhängiger Prüfer
+
+*Zweck (A815, CLAUDE.md, „Prüfgrad“):* Ein Konzept, das über Leben und Tod eingreift, prüft vor der Auslieferung einmal
+ein unabhängiger Prüfer. Eine weitere Runde gibt es nur, wenn sich seine Anforderungen ändern. `review_once.py` zählt
+die Runden je Konzept und Fingerabdruck der Anforderungen in `review_rounds.json`.
+*Befund (A1076, A1083, A1084):* Der Hook erkannte eine Runde an einem Prüfwort irgendwo im Auftrag und zählte jedes
+Konzept, dessen Pfad im Auftrag stand. Aus dem Verlauf vom 10. bis 16.12.2026 hatten 15 Agent-Aufträge beides. Zwei
+Fehlbilder folgten:
+- *Falsch eingetragen:* Der Auftrag „D5 Konzept 21 umschreiben“ vom 16.12. nannte Konzept 20 als Maßstab. Er enthielt
+  „Prüfrunde“ als eines der Wörter, die er aus dem Text entfernen sollte. Damit trug er für die Konzepte 20 und 21
+  Runden ein, die nie stattfanden. Ein solcher Eintrag sperrt später die echte Runde, und das Konzept geht dann
+  ungeprüft hinaus.
+- *Falsch abgewiesen:* Drei gleichartige Umschreibaufträge vom selben Morgen wurden abgewiesen. Zwei scheiterten daran,
+  dass Konzept 20 schon „seine Runde“ hatte. Einer scheiterte daran, dass Konzept 09 keine Anforderungen trägt. Am
+  14.12. scheiterte zudem eine echte Prüfung von Konzept 21, weil sie Konzept 01 als Kontext nannte, und Konzept 01 trägt
+  keine Anforderungen.
+*Anforderung:*
+- Eine Runde zählt nur für das Konzept, das der Auftrag ausdrücklich als geprüft erklärt. Ein Konzept, das nur als
+  Kontext genannt wird, zählt nicht und wird nicht geprüft.
+- Ein Fehlgriff weist den Aufruf ab, statt still einen Eintrag zu schreiben.
+- Jede zweite Runde für dieselben Anforderungen bleibt gesperrt, ebenso eine Runde ohne genanntes Konzept und eine
+  gegen ein Konzept ohne schriftliche Anforderungen.
+
+*Optionen:*
+- (0) Nullvariante, Prüfwort und alle genannten Konzepte: beide Fehlbilder bleiben.
+- (1) Prüfwort nur in der Kurzbeschreibung des Auftrags: Die Umschreibaufträge wären durchgegangen. Der Auftrag vom
+  14.12. hätte Konzept 01 aber weiter mitgezählt und wäre abgewiesen worden. Ein Teilschutz.
+- (2) Erklärung im Auftrag: Eine Zeile `Prüfrunde: docs/rotation-flow/<name>.md` zählt genau die dort genannten Konzepte.
+  Eine Zeile `Keine Prüfrunde: <Grund>` lässt einen anderen Auftrag durch, ohne zu zählen. Ein Auftrag mit Prüfwort und
+  ohne eine der beiden Zeilen wird abgewiesen und nennt die zwei Formen.
+- (3) Eine Runde nur von Hand eintragen (`--record`): Dann schützt nichts mehr, das Vergessen ersetzt den Fehlgriff.
+
+*Abwägung:*
+- (2) beseitigt beide Fehlbilder.
+  - Ein Fehlgriff kostet nur eine Abweisung mit Anleitung. Vorher kostete er einen falschen Eintrag, oder er sperrte
+    einen Auftrag, der gar keine Prüfung war.
+  - Der Zweck der Runde steht in einer Zeile, die im Verlauf nachlesbar ist.
+- *Schwäche:* Eine echte Prüfung lässt sich als `Keine Prüfrunde` erklären, und der Hook erkennt das nicht. Dasselbe
+  galt schon vorher: Ein Auftrag ohne Prüfwort ging immer ungezählt durch.
+  - Die Erklärung macht die Umgehung ausdrücklich und im Verlauf sichtbar. Vorher reichte eine stille Wortwahl.
+  - Ob eine Prüfung als solche erklärt ist, kann ein Skript nicht entscheiden, weil das am Inhalt hängt.
+- (1) lässt das Fehlbild vom 14.12. bestehen. (3) gibt den Zweck auf.
+
+*Falsifikation:*
+- *Kein Defekt:* widerlegt. Die zwei falschen Einträge und die vier Abweisungen sind im Verlauf gemessen.
+- *Option falsch:* (1) wäre einfacher, lässt aber das gemessene Fehlbild vom 14.12. offen.
+- *Ausgeliefert, und nichts ändert sich – warum?* Das wäre der Fall, wenn ich jede Prüfung als `Keine Prüfrunde`
+  erkläre. Das bleibt eine Textregel (CLAUDE.md, „Prüfgrad“). Die Erklärung steht aber im Verlauf und lässt sich
+  nachprüfen.
+
+*Gebaut:* `review_once.py` nach (2). Sein Selbsttest hält beide Fehlbilder als Fälle:
+- Ein Kontextkonzept wird weder gezählt noch geprüft.
+- Ein Auftrag mit Prüfwort ohne Erklärung wird abgewiesen.
+
+Am alten Stand schlagen beide Fälle fehl.
+
 ### Kosten der CI
 
 *Anlass (seine Vorgabe vom 19.11.2026):* „Die usagelimits von GitHub für November (2000 Minuten CI) sind mit 1850 fast
