@@ -794,10 +794,15 @@ public partial class CustomRotation
 		// A693: in the late weave window, not the first. The raise comes with the next GCD all the same; the first window stays
 		// for another ability (the White Mage's Thin Air, which the raise then takes), and the span in which another healer
 		// raises the same corpse first shrinks to the late window.
+		//
+		// A1076 (concept 11): only before a raise with a cast time. Swiftcast shortens nothing before an instant raise
+		// (Occult Raise), would lapse into the next damage spell, and be on cooldown for the next corpse that only a cast
+		// raise lifts. Read from the action's cast time, so a raise a patch makes instant drops out by itself.
 		if (Service.Config.RaisePlayerBySwift && DataCenter.CanRaise() && CanLateWeave
-			&& ((Raise != null && nextGCD.IsTheSameTo(true, Raise))
+			&& ((((Raise != null && nextGCD.IsTheSameTo(true, Raise))
 				// Upstream c79f584a5: a raise of the content (Variant, Bozja, Occult Crescent) takes Swiftcast as well.
-				|| nextGCD.IsTheSameTo(true, ActionID.VariantRaisePvE, ActionID.VariantRaiseIiPvE, ActionID.LostArisePvE, ActionID.OccultRaisePvE)
+				|| nextGCD.IsTheSameTo(true, ActionID.VariantRaisePvE, ActionID.VariantRaiseIiPvE, ActionID.LostArisePvE, ActionID.OccultRaisePvE))
+					&& nextGCD is IBaseAction nextRaise && nextRaise.Info.CastTime > 0)
 				|| RaisePendingAndCastable()))
 		{
 			if (SwiftcastPvE.CanUse(out act))

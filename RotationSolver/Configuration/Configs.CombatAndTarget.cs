@@ -1237,7 +1237,7 @@ internal partial class Configs
 		PvEFilter = JobFilterType.Interrupt, PvPFilter = JobFilterType.NoJob)]
 	[Range(0, 3, ConfigUnitType.Seconds, 0.002f)]
 	// Default none: an interrupt that waits can miss its cast, and the setting exists to look less mechanical, not to
-	// play better (concept 11, A338). Upstream's old default of 0.5 to 1 s is cut to none on load (A500).
+	// play better (concept 18, "Tarnung: Zufallsverzögerungen", A338). Upstream's old default of 0.5 to 1 s is cut to none on load (A500).
 	public Vector2 InterruptDelay { get; set; } = new(0, 0);
 
 	[UI("Provoke delay range", Parent = nameof(AutoProvokeForTank),

@@ -167,7 +167,7 @@ public partial class CustomRotation
 	/// </summary>
 	private bool RaisePendingAndCastable()
 	{
-		if (Raise == null || !DataCenter.MergedStatus.HasFlag(AutoStatus.Raise) || HasSwift)
+		if (Raise == null || Raise.Info.CastTime <= 0 || !DataCenter.MergedStatus.HasFlag(AutoStatus.Raise) || HasSwift)
 		{
 			return false;
 		}
