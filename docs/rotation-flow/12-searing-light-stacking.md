@@ -195,8 +195,8 @@ Beschwörung wartet, solange er fällig und wirkbar ist — auch eine, die nicht
 ausgeschaltetem Burst. Ohne BossModReborn-Modul bleibt nur die Flagge, also ein Cast, der schon läuft;
 das ist die Grenze des reaktiven Wegs.
 Nach der Beschwörung bleibt der Schild für RSR der eigene, obwohl das Karfunkel, das ihn gelegt hat, ersetzt ist
-(Konzept 03, „Vom Spieler heißt auch: von einem Objekt, das ihm gehörte", A514). Vorher galt er dann als fremd, und
-die nächste Abwehr zündete die zweite Ladung auf den stehenden Schild.
+(Konzept 03, „Vom Spieler heißt auch: von einem Objekt, das ihm gehörte", A514). Galt er als fremd, zündete die nächste
+Abwehr die zweite Ladung auf den stehenden Schild.
 
 **Warum so:** Der angekündigte Schild steht in `GeneralAbility`, das die Kette erst **nach** dem
 Angriffszweig fragt. Ohne den Vorrang nähme Searing Light den einzigen Platz vor der Demi, und der Schild
@@ -580,8 +580,8 @@ rechnet damit (`smn_phase_potency.py`).
 
 **Woher die Potenzen kommen.** Ohne Merkmalsaufwertung aus `ActionId.resx` in diesem Repository: Umbral
 Impulse 640, Luxwave 160, Wyrmwave 150, Scarlet Flame 150, Sunflare 1000, Exodus 1500, Deathflare 500, Akh
-Morn 1300, Revelation 1300, Necrotize 500, Searing Flash 700, Energy Drain 200 (die Zeile des Beschwörers, 16508; die
-100 bis A375 waren die des Gelehrten). Wo ein Merkmal die Zahl im
+Morn 1300, Revelation 1300, Necrotize 500, Searing Flash 700, Energy Drain 200 (die Zeile des Beschwörers, 16508, nicht
+die 100 des Gelehrten; A375). Wo ein Merkmal die Zahl im
 Tooltip überschreibt, steht in `ActionId.resx` „with a potency of .“; diese vierzehn Werte stammen aus dem
 offiziellen Job-Guide (Stufe 100, abgerufen 02.10.2026): Astral Impulse 500, Fountain of Fire 580, Ruin III
 400, Ruin IV 520, Ruby Rite 620, Topaz Rite 340, Emerald Rite 280, Crimson Cyclone 560, Crimson Strike 560,

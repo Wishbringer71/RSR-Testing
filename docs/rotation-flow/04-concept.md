@@ -387,7 +387,7 @@ er selbst steht.
 - *Modell* (`damage_area_model.py`, Annahmen im Kopf des Skripts: 6 y/s, Gegner wechseln alle 1–2 s ihren Platz am Tank,
   im großen Pull 16 Gegner auf 1–7 y, Fläche 5 y für 15 s):
   - Tank hält 1,5 s und zieht weiter: früher an der Pause gelegt, 0 von 25 Treffern; jetzt nach der Ankunft an der Wand,
-    25 von 25. Die erste Fassung („keiner bewegt sich", C126) legte bei einem Rudel, das sich verschiebt, nie.
+    25 von 25. Die Bedingung „keiner bewegt sich" (C126) legte bei einem Rudel, das sich verschiebt, nie.
   - Großer Pull, solange er an der Wand bleibt – Anteil der Zeit, in der die Regel die Fläche freigibt: „keiner, der
     drin war, ist draußen" (A351, C127) 14–40 %, mit Toten 39–51 %; die jetzige 61–62 %, mit Toten 68–75 %. Im Modell
     wechseln Gegner ihren Platz auch nach außen ohne Nachrücker; im Spiel drängen sie zum Tank, die Freigabe liegt dort

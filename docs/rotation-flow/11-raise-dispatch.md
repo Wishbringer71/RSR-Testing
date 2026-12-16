@@ -101,8 +101,8 @@ nach den allgemeinen Sperren zurückkehrt, bevor `EmergencyAbility` gefragt wird
 Notfallheilung zwischen zwei Zaubern", A479). Der Zweig kann also nur bei `WeaponRemain > 0,5 s`
 greifen — dem Einschiebefenster, in dem die Ausführungssperre nicht gilt.
 
-**Im späten Webfenster, nicht im ersten (A693).** Bis A693 verlangte der Zweig das erste Webfenster nach einem GCD
-(`IsLastActionGCD`, seit 05e109580). In seinen Mitschnitten vom 10. und 11.11.2026 kostete das zweimal Zeit:
+**Im späten Webfenster, nicht im ersten (A693).** Das erste Webfenster nach einem GCD zu verlangen (`IsLastActionGCD`,
+eingeführt mit 05e109580), kostete in seinen Mitschnitten vom 10. und 11.11.2026 zweimal Zeit:
 - *Ein anderes oGCD belegte das erste Fenster:* Der Weißmagier legt bei anstehender Wiederbelebung Ex Machina dorthin
   (`WHM_Reborn.EmergencyAbility`), oder Assise ging dorthin. Swiftcast kam einen GCD später, und dieser GCD war Schaden,
   der Ex Machina verbrauchte (M4 18:55, Yuweyawata 16:51: 7,6 und 6,6 s vom Tod bis zur Wiederbelebung statt rund 2 s).
@@ -501,7 +501,7 @@ Inhaltsverbot braucht keine eigene Prüfung — `BaseItem.CanUse` fragt den Spie
 **Zieleignung.** Die Frage „darf diese Feder auf diesen Leichnam" wird an den Spielclient gestellt:
 `GetActionStatus(ActionType.Item, 4570, Ziel)` muss genau `0` liefern. Damit beantwortet das Spiel
 Reichweite, Sichtlinie, Wiederbelebbarkeit des Ziels, Inhaltsverbot und einen bereits laufenden
-Wiederbelebungsstatus in einer einzigen Frage. Zuvor stand hier `ObjectHelper.CanBeRaised`, also
+Wiederbelebungsstatus in einer einzigen Frage. Sie ersetzt `ObjectHelper.CanBeRaised`, also
 `CanUseActionOnTarget` gegen den **Zauber** Wiederbelebung — eine Aktionsfrage an der Stelle einer
 Zielfrage, und ausgerechnet für die Jobs, die eine Feder tragen, eine Frage nach einem Zauber, den
 sie nicht besitzen. Dass diese Prüfung nicht blockierte, ist aus der Beobachtung des Auftraggebers
@@ -612,8 +612,8 @@ womit `IsTargetMoving` und `IsTargetable` als Ursache ausscheiden.
 
 **`H2` folgt seinem Optionstext (A145).** „Raise non-Healers from bottom of party list to the top
 (Light Party 2 Healer Behavior)": Bei `H2` werden die Listen der toten Tanks, der Nebenheiler und der
-übrigen umgedreht, die der Heiler nicht. Bis A145 drehte der Code auch die Heilerliste; der
-Sonderfall für `PartyAndAllianceHealers` stand also schon im Einklang mit dem Text. Vorgabe des
+übrigen umgedreht, die der Heiler nicht (A145: der Code drehte auch die Heilerliste; der
+Sonderfall für `PartyAndAllianceHealers` stand schon im Einklang mit dem Text). Vorgabe des
 Auftraggebers: Die Regeln der Einstellungstexte sind einzuhalten.
 
 **Der Einschiebezweig für Swiftcast erkennt die Wiederbelebung an `Raise` (A141)**, nicht an einer Liste
@@ -708,7 +708,7 @@ sie ein Leben rettet (ihr Ziel trägt einen Zustand, der am Ende tötet); sonst 
   „(Experimental)" ein (4919e1ad5): Spontanität für die Wiederbelebung nur einschieben, solange vom GCD
   **mehr** als dieser Wert übrig ist – ein Mindestabstand, damit die Animationssperre von Spontanität den
   folgenden GCD nicht hinauszögert. Ihre Dokumentation behauptete das Gegenteil (warten, bis nur noch so viel
-  übrig ist); dieses Konzept hatte bis A339 die Dokumentation gelesen statt des Codes (C121). Den Leser
+  übrig ist), und dieses Konzept las die Dokumentation statt des Codes (C121, berichtigt in A339). Den Leser
   entfernte Upstream im Juni 2025 (22fca7d86), fünfzehn Monate vor dem Umbau dieses Konzepts – an den
   ausbleibenden Wiederbelebungen hatte sie keinen Anteil.
   Wieder verdrahtet, gewönne sie wenig und kostete viel. Bis 0,5 s deckt die Ausführungssperre denselben
@@ -730,8 +730,8 @@ sie ein Leben rettet (ihr Ziel trägt einen Zustand, der am Ende tötet); sonst 
 ## Der Abbruch eines laufenden Zaubers trifft keine Wiederbelebung
 
 **Der Abbruch bei totem Zielobjekt (`CancelCastUpdater`) gilt nur für feindliche Ziele** (Upstream 7.5.6.10, A119).
-Vorher prüfte er allein `castTarget.CurrentHp == 0` — und das trifft **jedes** Wiederbelebungsziel; wer
-`UseStopCasting` eingeschaltet hatte, brach damit jede hart gewirkte Wiederbelebung selbst ab.
+Allein `castTarget.CurrentHp == 0` trifft **jedes** Wiederbelebungsziel; wer `UseStopCasting` eingeschaltet hatte, brach
+damit jede hart gewirkte Wiederbelebung selbst ab.
 
 **Die beiden Behebungen greifen ineinander, und erst zusammen tragen sie:** Der Fork sorgt dafür,
 dass Swiftcast für die Wiederbelebung fällt und die Ankündigung nicht auf sich selbst wartet;

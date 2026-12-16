@@ -164,9 +164,9 @@ Bosskampf. In Eureka Orthos kommt Unei zu Beginn des Bosskampfs und heilt mit.
 benannt; der Notfall beendet sonst den Lauf, der Boss nur vielleicht.
 *Gegenthese 2 – Der Tod während der Beschwörung:* „if the user dies during Feo Ul's animation, the attack will not go off,
 but the item will still be consumed" (Poisonfruit). Preis benannt; Raising geht im selben Fall vorher (Pomander zuerst).
-*Gegenthese 3 (ausgeliefert, und nichts ändert sich):* In der Himmelssäule galt bis A807 kein Gebiet als Tiefes
-Gewölbe: Ihr Gebietsblatt nennt keine `ContentFinderCondition`, und `IsInDeepDungeons` las die Art 0 – Pomander und
-Magicite ruhten dort. Seit A807 gilt die `ContentFinderCondition`, die das Gebiet nennt (Konzept 03, „Inhalt eines
+*Gegenthese 3 (ausgeliefert, und nichts ändert sich):* Fall A807: In der Himmelssäule galt kein Gebiet als Tiefes
+Gewölbe, weil ihr Gebietsblatt keine `ContentFinderCondition` nennt und `IsInDeepDungeons` die Art 0 las – Pomander und
+Magicite ruhten dort. Es gilt die `ContentFinderCondition`, die das Gebiet nennt (Konzept 03, „Inhalt eines
 Gebiets"). Die Zuordnung der Werte zu den Sorten ist für Pilgers Pfad gemessen (A737), für Himmelssäule und Eureka
 Orthos aus der Liste `MagiciteSlot` abgeleitet; stimmt sie dort nicht, nennt die Spurzeile je Stockwerk eine falsche
 Sorte, und ein Upload zeigt den Widerspruch.
@@ -252,11 +252,11 @@ und FATEs „gut, wenn alle Gegner in der Nähe schnell zusammen kommen".
   ein Drittel. *Schwächen:* je Schlaf ein GCD mit Wirkzeit; eine Fläche trifft nur die Wachen, der Kampf dauert länger;
   ein Schlafender wacht nach 30 s oder bei jedem Schaden (Gift, eine Fläche eines Mitspielers). *Bedrohungen:* Immunität
   ohne Status – der erste Schlaf geht ins Leere (Preis: ein GCD je Art, dann gelernt und je Spielversion gespeichert); in der Gruppe weckt
-  ein Mitspieler ihn. Bis A836 schlief die Regel deshalb nur Gegner, die den Spieler selbst angreifen – meine Ableitung;
-  in der Gruppe hält der Tank die Feindschaft, und dann schlief nie einer. Nach seiner Präzisierung (16.11.2026) gilt der
+  ein Mitspieler ihn. Nur Gegner zu schlafen, die den Spieler selbst angreifen (meine Ableitung, A836), trägt nicht: In
+  der Gruppe hält der Tank die Feindschaft, und dann schlief nie einer. Nach seiner Präzisierung (16.11.2026) gilt der
   Schlaf allen Angreifern der Gruppe; der Tank nimmt sich den nächsten Schläfer, wenn die übrigen Angreifer tot sind.
 
-*Gebaut (A834, nach der Prüfrunde überarbeitet):*
+*Gebaut (A834, mit den Befunden des unabhängigen Prüfers):*
 - Drei Optionen unter „Deep dungeon" (Abschnitt der Gewölbe), ab Werk an (code.md: neue Regeln werden getestet):
   „Deep dungeons: heals that also deal damage don't pull new enemies", „Deep dungeons: damage doesn't pull new
   enemies", „Deep dungeons: put further enemies that attack your party to sleep".
@@ -393,9 +393,8 @@ und FATEs „gut, wenn alle Gegner in der Nähe schnell zusammen kommen".
   dungeon: sleep broken on <Gegner> (kind …) after <s> s – not slept again in this fight".
 - *Mitschläfer (sein Hinweis, 16.11.2026):* Der Schlaf der Magier trifft 5 y um den gewählten Gegner und legt alles darin
   schlafen, auch das Ziel des Spielers. Ein Gegner, der „irrtümlich mitschläft", wird vom nächsten Angriff eines
-  Gruppenmitglieds geweckt – allein vom nächsten eigenen. Bis A835 wählte die Regel deshalb keinen Zusatzgegner näher
-  als 5 y am Ziel; da nahkämpfende Gegner dicht stehen, schlief beim Magier dann meist keiner. *Jetzt:* Die Regel wählt
-  auch nahe Gegner. Das mitschlafende Ziel bleibt Ziel – sonst wechselte RSR davon weg und schonte es mit den Flächen –,
+  Gruppenmitglieds geweckt – allein vom nächsten eigenen. Die Regel wählt auch Zusatzgegner näher als 5 y am Ziel: Ohne
+  sie schlief beim Magier meist keiner, da nahkämpfende Gegner dicht stehen (A835). Das mitschlafende Ziel bleibt Ziel – sonst wechselte RSR davon weg und schonte es mit den Flächen –,
   und der nächste Angriff weckt es; bis dahin trifft es nicht. Weitere wache Angreifer im Kreis schlafen mit und bleiben
   draußen wie jeder Schläfer. Ruhende Gegner im Kreis sperren den Schlaf weiter (G3).
   - *Gegenthese (das Ziel einzuschläfern kostet):* widerlegt; der Angriff, der es weckt, wäre ohnehin gekommen, und bis
@@ -412,7 +411,7 @@ nicht den Weg zum Ziel. Dazu: Vorrang der Gewölbe-Optionen vor dem allgemeinen 
 Preis eines bewusst gezogenen Gegners, „wacher Angreifer" für die Verlängerung, veraltete Stellen in allen vier
 Abschnitten.
 
-*Prüfrunde (A834, unabhängiger Prüfer, eine Runde):* Zwei Befunde hoher Schwere – ein Befund am Vorgehen, nicht am
+*Unabhängiger Prüfer (A834, eine Runde):* Zwei Befunde hoher Schwere – ein Befund am Vorgehen, nicht am
 Artefakt. (1) Die Regel führte eine eigene Buchführung, ob ein Schlaf landete, und erklärte eine Art für nicht schlafbar,
 wenn einen GCD nach dem Wirken kein Status stand; das doppelte die Schlafwache und hätte bei Verzögerung, Abbruch oder
 einem Schlaf auf ein anderes Ziel falsch gelernt. Die Anforderung G4 verlangt das Lernen, nicht eine zweite Mechanik

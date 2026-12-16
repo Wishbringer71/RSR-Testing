@@ -41,7 +41,8 @@ flowchart TD
 4. **`CanHealSingleSpell`/`CanHealAreaSpell`** lesen dieselbe Methode, `base && GcdHealsAllowed(GCDHeal)`: Mit
    „Use GCDs to heal" aus gehen GCD-Heilungen, wenn kein anderer Heiler lebt oder ein Mitglied in der kritischen Klasse
    steht – die universelle Schicht, der jede strategische Rückhaltung weicht (Konzept 08, A360). Paladin, Rotmagier und
-   Beschwörer lesen sie ebenso; bis A360 trugen alle sieben je eine wortgleiche Kopie ohne die Gefahrenausnahme.
+   Beschwörer lesen sie ebenso, keiner trägt eine eigene Kopie (A360: die wortgleichen Kopien je Job ließen die
+   Gefahrenausnahme aus).
 
 ### Ähnlich, aber abweichend
 

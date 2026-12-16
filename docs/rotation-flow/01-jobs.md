@@ -488,7 +488,7 @@ zu seinem Profil. Namen: deutsch nach den Spielblättern (xivapi, `language=de`,
   geführt), UltimateCombo 7fa9359 vom 04.10.2026 (StackBLU): Werkzeugquellen, Code nur gelesen.
 - **consolegameswiki**, „Blue Mage": Regeln des Sets, Stufe 80.
 
-**Befund vor Stufe 1** (am Code von `BLU_Reborn` und `BlueMageRotation` bis A506; behoben mit A507, Regeln unter „Wert
+**Befund vor Stufe 1** (am Code von `BLU_Reborn` und `BlueMageRotation`, A506; behoben mit A507, Regeln unter „Wert
 statt Reihenfolge" und „Mondflöte"):
 - *D1, 1000 Nadeln* (Id 11397, vom Kaktor gelernt; vermutlich sein „Kaktor-Zauber"):
   - Er stand in `UseSituational` vor allen Füllzaubern. Seine einzige Bedingung war, dass das Ziel mindestens 1000 HP
@@ -871,8 +871,8 @@ längeren Kampf fehlte sein Schaden über Zeit.
   - Jede Änderung steht im `DefenseTrace.log` mit Platz, altem und neuem Zauber und Grund.
 - *Option* „Improve the Blue Mage set from your learned spells" in der Rotation, ab Werk an (seine Vorgabe „nutze alle
   gelernten spells optimal aus"). Seine gespeicherten Sets im Zauberbuch bleiben; ein Klick stellt sein Set wieder her.
-  Die Hotbar bleibt unberührt. Die Verbesserung läuft auch bei ausgeschaltetem RSR; bis A576 lief sie nur in den 30 s
-  nach einem Kampf, bevor RSR sich abschaltete (Konzept 03, „Vierte Invariante").
+  Die Hotbar bleibt unberührt. Die Verbesserung läuft auch bei ausgeschaltetem RSR, nicht nur in den 30 s nach einem
+  Kampf, bevor RSR sich abschaltet (A576; Konzept 03, „Vierte Invariante").
 - *Bedrohung:* Ein Absturz beim Schreiben. Dagegen: der im Betrieb erprobte Weg, nur außerhalb des Kampfes, ein Platz je
   Frame, Rücklesen. Ob das Spiel einen Platz mit einem abklingenden Zauber ablehnt oder den Zauber verwirft, ist nicht
   belegt; RSR überschreibt einen solchen Platz nicht.
@@ -1243,8 +1243,8 @@ eingearbeitet werden, situationsbezogen"; A487, A488, A522):
     Bestienbuch offen ist, plant RSR nicht. Eine Änderung zählt als seine, wenn sie nicht die ist, die RSR zuletzt
     geschickt hat. Sonst nähme RSR ihm eine bewusste Wahl vor dem Pull im selben Augenblick wieder weg. Keine Hand ist
     die Leerung der Hörner im Crucible: Dort leert das Spiel sie nach jedem Kampf (A580), und RSR übernimmt jeden Stand
-    dort ohne Wertung. Bis A696 übersprang die Beobachtung das Brett ganz; beim Verlassen sah sie die Hörner von vor dem
-    Brett gegen die geleerten und schrieb nach jedem Brett „battlehorns changed by hand to None" (seine Läufe vom
+    dort ohne Wertung. Grund (Fall A696): Übersprang die Beobachtung das Brett, sah sie beim Verlassen die Hörner von vor
+    dem Brett gegen die geleerten und schrieb nach jedem Brett „battlehorns changed by hand to None" (seine Läufe vom
     11.11.2026: 0,26 s nach dem Gebietswechsel). B5 setzte danach bis zum Ende des nächsten Kampfes nichts: Ein Kampf
     außerhalb direkt nach dem Brett begann ohne Begleiter auf den Hörnern.
     Keine Hand ist auch die Wiederherstellung beim Verlassen: Seit 7.58 setzt das Spiel die Hörner von vor dem Brett
@@ -1682,8 +1682,8 @@ Lage.
   der drei Id-Spalten (Lumina `Unknown4` bis `Unknown6`, im EXDSchema in dieser Reihenfolge Pet, Action, Location), deren
   Werte über alle Begleiter verschieden sind – die Pet-Ids (47 bis 97) sind es, Aktionen und Fundorte nicht – und deren
   Pet-Zeile Aktionen führt. Trifft das auf keine oder mehrere zu, gibt es keinen Katalog, und die eingestellte Reihenfolge
-  gilt. Bis A520 prüfte RSR nur `Unknown5` und `Unknown6`, also Action und Location: Auf seinem Client entstand der Katalog
-  nie (Protokoll vom 03.11.2026, jede Zustandszeile „NO CATALOG: the familiars' Pet column cannot be told (neither of
+  gilt. Grund (Fall A520): Mit nur `Unknown5` und `Unknown6`, also Action und Location, entstand der Katalog auf seinem
+  Client nie (Protokoll vom 03.11.2026, jede Zustandszeile „NO CATALOG: the familiars' Pet column cannot be told (neither of
   two)"), und B1 bis B3, C1 bis C3 und die Dressur nach Affinität wirkten nicht; es galt nur B0. Form und Reichweite der Dressur aus dem Aktionsblatt (`CastType`, `EffectRange`),
   Attacke-Wert aus dem Tooltip (`ActionTooltip`, der erste genannte, auf der Stufe des Spielers). Die Zuordnung aus den
   Blättern entsteht einmal; was ein Begleiter bringt, liest RSR erst für die Begleiter auf den Hörnern und neu mit jeder
@@ -2187,7 +2187,7 @@ gilt für jeden Job.
   - *Preis von B:* Der Schildansturm kann ihn bis zu 3 y ins Rudel ziehen, auch aus einer Stelle, an die er vor einer
     Fläche ausgewichen ist, wenn BossModReborn die Fläche nicht kennt.
   - *Haltezeile:* Liegt er bereit, mit mehr als einem Gegner in Reichweite, und kommt nicht, schreibt RSR einmal je
-    Kampf und Art des Grundes (bis A528 je Wortlaut, und der nannte den Abstand, der sich jeden Frame änderte), woran es
+    Kampf und Art des Grundes (nicht je Wortlaut: der nennt den Abstand, der sich jeden Frame ändert; A528), woran es
     liegt – ausgeschaltet, AoE-Einstellung, kein erlaubtes Ziel (mit Abstand zum nächsten
     Gegner, Nahkampfreichweite, Abstandseinstellung und „No new hostiles"), oder das Ziel erreicht nur einen Gegner.
   - *Preis:* Dressur oder Axt kommen dann einen Platz später; ihre Abklingzeiten sind kurz, die 60 s des Ansturms laufen
@@ -2197,8 +2197,8 @@ gilt für jeden Job.
   gesehen"; A524). Borgen gibt die Kinship der Familie des Begleiters; Bestienkönnen wird dann zur Aktion dieser Familie
   (Familie aus XBMPet, im Spiel Addon 17741–17748; deutsche Namen xivapi Action language=de):
   - *Biesthaut* (Beastkin, etwa Opo-Opo, Büffel) und *Saatsäher* (Seedkin, etwa Fliegenfalle): sofort im Kampf, sobald
-    Borgen sie freigibt. Saatsäher stand bis A524 als letzte Angriffsfähigkeit, hinter Schildansturm und Seelenschmerz,
-    obwohl B2 und B5 einen Seedkin auf einem Borgen-Horn als Schutz zählen.
+    Borgen sie freigibt, nicht als letzte Angriffsfähigkeit hinter Schildansturm und Seelenschmerz: B2 und B5 zählen
+    einen Seedkin auf einem Borgen-Horn als Schutz (A524).
   - *Schuppenpanzer* (Scalekin, etwa Raptor): in der Gefahr sofort, sonst für einen angekündigten Treffer oder ohne
     Heiler (B2).
   - *Seelenschmerz* (Soulkin): zum Unterbrechen (W4), sonst als letzte Angriffsfähigkeit.
@@ -2219,9 +2219,9 @@ gilt für jeden Job.
     Kämpfen kommt es oft gar nicht an die Reihe; sein Bestienkönnen dann auch nicht.
 - *Kampfzeile* (A524): Am Ende jedes Kampfes schreibt RSR, wie oft Schildansturm, Borgen und jedes Bestienkönnen kamen –
   von RSR oder von ihm, gezählt an den Wirkungen – und wie lange Schildansturm bei mehr als einem Gegner in Reichweite
-  bereit lag, ohne zu kommen. Bis A525 zählte sie jede Aktion in jedem Frame neu („Shield Charge 73" in einem Kampf am
-  04.11.2026), weil sie den Zeitpunkt aus der Zeit seit der letzten Aktion zurückrechnete; jetzt zählt sie die
-  Aufzeichnung der Aktionen nach ihrer Zeit.
+  bereit lag, ohne zu kommen. Sie zählt die Aufzeichnung der Aktionen nach ihrer Zeit, nicht aus der Zeit seit der
+  letzten Aktion zurückgerechnet: Das zählte jede Aktion in jedem Frame neu („Shield Charge 73" in einem Kampf am
+  04.11.2026, A525).
 
 *Was WrathCombo hat* (PunishXIV/WrathCombo d9c63e468 vom 27.10.2026, BST-Dateien zuletzt am 28.09.2026 geändert;
 Werkzeugquelle, nur gelesen):

@@ -163,8 +163,7 @@ beendet es seinen eigenen Kanal also mit dem nächsten GCD oder der nächsten F�
   Präzisierung, und ab Werk an steht sie nach seiner Regel für Voreinstellungen (A250). Ohne Sperre
   schützt die Aktion niemanden, wenn der Treffer nach RSRs nächster Aktion landet — spätestens nach
   einem GCD —, und ihre Abklingzeit ist verbraucht. Ohne die Frage nach dem Treffer hielte der GCD-Pfad,
-  bis eine Fähigkeit den Kanal beendet — bis zu 18 s ohne GCD, der Fall seines Extrembeispiels; so war
-  es bis A164.
+  bis eine Fähigkeit den Kanal beendet — bis zu 18 s ohne GCD, der Fall seines Extrembeispiels (A164).
 - **Astrologe:** Die Minderung bleibt nach dem Abbruch; der Kanal verlängert nur das Regen. Die Sperre
   hielte dafür bis zum Treffer auch die GCD-Heilungen des Astrologen zurück. Ohne Sperre verliert er
   wenig; deshalb steht sie ab Werk aus.
@@ -352,8 +351,8 @@ an ist: ab Werk an und ohne Schalter in der Oberfläche, eine abgeleitete Rotati
 Fork hatte den Schalter entfernt, weil ihn nichts setzte; er gehört aber zur öffentlichen Schnittstelle des Pakets und
 steht seit A434 wieder wie bei Upstream.
 
-**Warum so:** Bis A166 war eine solche Aktion gesperrt, sobald ihr Status in `StatusRefreshGcdCount`
-GCDs (ab Werk 2, rund 5 s) endete. Die Einstellung heißt in der Oberfläche „Number of GCDs before the
+**Warum so:** Eine solche Aktion ist nicht gesperrt, sobald ihr Status in `StatusRefreshGcdCount`
+GCDs (ab Werk 2, rund 5 s) endet (A166). Die Einstellung heißt in der Oberfläche „Number of GCDs before the
 DOT/Status effect is reapplied" und erscheint nur bei Aktionen, die einen Status vergeben; ihr Text
 bindet, und er spricht vom Erneuern, nicht vom Verbrauchen. Eingeführt hatte die Verwendung auf der
 Bedarfsseite Upstream-Commit `dc067e0d3` (April 2025, „for better status determination"); vorher lag
@@ -523,7 +522,7 @@ Unverwundbarkeit, ein Kanal –, lohnt nur, solange es etwas zu treffen gibt.
   Unbekannt, solange kein Gegner einen gemessenen Verlust hat; dann lässt jeder Leser die Aktion durch wie bisher.
 - **Leser:** die Restzeit-Sperre jeder Aktion („Time-to-kill threshold required for this action to be used",
   `BaseAction`), `IsLongerThan` (Ninja, die Heilsperre am Kampfende), Doton, Flamethrower, die Bereitschaft der
-  Unverwundbarkeit. Bis A591 lasen sie den Mittelwert der Restzeiten aller Gegner (`AverageTTK`, Upstream). Der
+  Unverwundbarkeit. Sie lesen nicht den Mittelwert der Restzeiten aller Gegner (`AverageTTK`, Upstream; A591). Der
   Mittelwert beantwortet „wann fällt der durchschnittliche Gegner", nicht „wann fällt der letzte":
   - Ein Gegner ohne gemessenen Verlust fehlte im Mittel. Schlug der Maschinist einen Gegner aus einer Gruppe an, galt
     dessen Restzeit als die des Kampfes: Fiel er in 3 s, sperrte die Sperre (16 s) die Königin, obwohl drei weitere
@@ -646,8 +645,8 @@ Sekundentakt") und löst die GCD-Abklingzeit aus; jede andere Aktion, Bewegung u
   Gegner verliert er gegen die Heated-Kombination (320), auf zwei bringt er 600 gegen 320 – mit dem Wert von Heat und
   Batterie, die der Füller einbringt, 596: gleichauf. Ab drei liegt er auch dann vorn (900 gegen 848, gegen Scattergun).
   The Balance: „If gauge is not usable, beats filler on 2+". Beide Lesarten von „gauge is not usable" – die Leiste ist
-  gerade nicht ausgebbar, oder was der Füller einbringt, wird nicht mehr ausgegeben – ergeben dieselbe Zahl. Die AoE-Zahl
-  stand bis A380 auf 6 („Beats Air Anchor (incl. battery) on 6+"); gewirkt hat RSR ihn nie.
+  gerade nicht ausgebbar, oder was der Füller einbringt, wird nicht mehr ausgegeben – ergeben dieselbe Zahl. Mit der AoE-Zahl 6
+  („Beats Air Anchor (incl. battery) on 6+") wirkte RSR ihn nie (A380).
 - *Zielwahl, ein Defekt der Klasse:* Das Spielblatt führt Flamethrower als auf den Wirkenden gezielt (`CastType` 1,
   Reichweite 0, Wirkradius 12). Die Zielwahl hielt ihn deshalb für eine Einzelzielaktion, suchte ein Ziel in 0 Yalm,
   fand keins und überging die AoE-Zahl – auch die Oberfläche blendete sie aus. Unter allen Spieleraktionen haben nur
@@ -679,7 +678,7 @@ Sekundentakt") und löst die GCD-Abklingzeit aus; jede andere Aktion, Bewegung u
 | Bioblaster | schlägt Drill ab 3, Air Anchor ab 4, nie Chain Saw/Excavator | vor Air Anchor, Drill, Excavator und Chain Saw, ab 3 Gegnern | Bei genau drei Gegnern und gleichzeitig bereitem Air Anchor kommt Bioblaster einen GCD früher. Beide fallen innerhalb zweier GCDs; gleich ist die Potenz, nur Air Anchor oder Chain Saw rückt einen GCD nach hinten. Die Grenze 4 hängt am Wert der Batterie, den kein Tooltip nennt (The Balance: 266 Potenz je 10 Batterie, Stand 7.3). Nicht gebaut |
 | Automatenkönigin | 60 im Opener, 90 nach einer Minute, danach 100 direkt nach Air Anchor in jedem Zwei-Minuten-Fenster | dieselben ersten beiden; danach ruft sie der Schutz gegen das Überlaufen der Batterie | Modell über zehn Minuten (24.10.2026): keine Batterie verloren, die Königinnen verlassen nach der zweiten Minute die Zwei-Minuten-Fenster. Ihr Schaden zieht aus keinem eigenen Buff des Maschinisten Nutzen (Wildfire zählt nur seine Waffenfertigkeiten); der Gewinn der Ausrichtung kommt allein aus den Buffs der anderen. Nach seiner Regel ist fremdes Verhalten kein tragender Grund – derselbe Schluss wie für Reassemble (Konzept 17). Nicht gebaut |
 | Flamethrower | ab 2 Gegnern, wenn die Leiste nicht nutzbar ist; nie vor Hypercharge und den Werkzeugen; keine große Abklingzeit in den 11 s des Kanals | anstelle des Füllers, Einsatzregel oben | deckt sich bis auf die Länge des Fensters (A380) |
-| Wildfire im Zwei-Minuten-Fenster | „Not drifting Air Anchor, Chainsaw, Barrel Stabilizer, and Wildfire"; bei 2,50 s „Excavator > Full Metal Field > (Hypercharge + Wildfire)", im Opener vor Full Metal Field geweaved (Basic Guide und Openers, Patch 7.3, gelesen 21.11.2026) | Wildfire nur im späten Weave unmittelbar vor Full Metal Field (`nextGCD` ist Full Metal Field) oder, wenn Full Metal Field schon gefallen ist, im Weave danach vor Hypercharge (A957) | Gemessen am 20.11.2026 (2,44 s GCD): Full Metal Field fiel um 18:26:26,9, 0,2 s nachdem Wildfire bereit war; das Spiel nennt eine Aktion in ihrer letzten halben Sekunde schon frei (`IsActionOffCooldown`: „off-cooldown or slidecastable"), Full Metal Field ging, für den Weave davor war kein Platz. Bis A957 wartete Wildfire dann auf das nächste Full Metal Field zwei Minuten später: Wildfire alle 240 s statt 120 s. Jetzt geht es nach Full Metal Field mit Hypercharge, wie der Guide es für 2,50 s nennt. *Ohne anstehendes Full Metal Field (A964):* Steht kein Full Metal Field an und kommt Barrel Stabilizer nicht innerhalb der Dauer von Wildfire zurück (Wirktext, 10 s), geht Wildfire im späten Weave mit der nächsten Überhitzung, sobald Hypercharge darf (`ToolChargeSoon`), und Hypercharge folgt. Das ist das Raster des Guides („Not drifting … Wildfire“); bis A964 wartete Wildfire auf das nächste Full Metal Field (Fall 20.11.2026: nach dem Jobwechsel bereit um 18:23:18, gewartet bis 18:24:26, 68 s). *Rechnung (Wirktext: 240 Potenz je gelandeter Waffenfertigkeit, höchstens 6):* Ein Fenster mit Full Metal Field (es und fünf Blazing Shots) und eines ohne (fünf Blazing Shots und der nächste GCD in den 10 s) tragen beide 6 Stapel, 1.440 Potenz; die Ausrichtung auf Barrel Stabilizer bringt dem eigenen Schaden nichts. Das Warten verschiebt jeden folgenden Wildfire um die Wartezeit und kostet einen Einsatz, wo das Kampfende in diese Spanne fällt; sofort kostet keinen. *Preis:* Die Fenster liegen danach neben Barrel Stabilizer und neben den Buffs der Gruppe – nach seiner Regel kein tragender Grund (fremdes Verhalten, wie bei der Automatenkönigin) |
+| Wildfire im Zwei-Minuten-Fenster | „Not drifting Air Anchor, Chainsaw, Barrel Stabilizer, and Wildfire"; bei 2,50 s „Excavator > Full Metal Field > (Hypercharge + Wildfire)", im Opener vor Full Metal Field geweaved (Basic Guide und Openers, Patch 7.3, gelesen 21.11.2026) | Wildfire nur im späten Weave unmittelbar vor Full Metal Field (`nextGCD` ist Full Metal Field) oder, wenn Full Metal Field schon gefallen ist, im Weave danach vor Hypercharge (A957) | Gemessen am 20.11.2026 (2,44 s GCD): Full Metal Field fiel um 18:26:26,9, 0,2 s nachdem Wildfire bereit war; das Spiel nennt eine Aktion in ihrer letzten halben Sekunde schon frei (`IsActionOffCooldown`: „off-cooldown or slidecastable"), Full Metal Field ging, für den Weave davor war kein Platz. Wildfire wartet dann nicht auf das nächste Full Metal Field zwei Minuten später (das ergab Wildfire alle 240 s statt 120 s), sondern geht nach Full Metal Field mit Hypercharge, wie der Guide es für 2,50 s nennt. *Ohne anstehendes Full Metal Field (A964):* Steht kein Full Metal Field an und kommt Barrel Stabilizer nicht innerhalb der Dauer von Wildfire zurück (Wirktext, 10 s), geht Wildfire im späten Weave mit der nächsten Überhitzung, sobald Hypercharge darf (`ToolChargeSoon`), und Hypercharge folgt. Das ist das Raster des Guides („Not drifting … Wildfire“); ein Warten auf das nächste Full Metal Field kostete Zeit (Fall 20.11.2026: nach dem Jobwechsel bereit um 18:23:18, gewartet bis 18:24:26, 68 s). *Rechnung (Wirktext: 240 Potenz je gelandeter Waffenfertigkeit, höchstens 6):* Ein Fenster mit Full Metal Field (es und fünf Blazing Shots) und eines ohne (fünf Blazing Shots und der nächste GCD in den 10 s) tragen beide 6 Stapel, 1.440 Potenz; die Ausrichtung auf Barrel Stabilizer bringt dem eigenen Schaden nichts. Das Warten verschiebt jeden folgenden Wildfire um die Wartezeit und kostet einen Einsatz, wo das Kampfende in diese Spanne fällt; sofort kostet keinen. *Preis:* Die Fenster liegen danach neben Barrel Stabilizer und neben den Buffs der Gruppe – nach seiner Regel kein tragender Grund (fremdes Verhalten, wie bei der Automatenkönigin) |
 
 ### AoE-Schwellen aller Jobs
 

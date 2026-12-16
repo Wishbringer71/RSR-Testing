@@ -17,9 +17,8 @@ sind, die durch routinen und ingame auswertungen besser geregelt werden können.
   er stand; der Dragoon mit Stardiver und Dragonfire Dive ebenso, weil seine eigenen Grenzen ab Werk 20 Yalm sind. Jetzt
   liest jeder dieser Sprünge die zentrale Grenze (`CustomRotation.GapCloserAllowed`), eine Grenze der Rotation gilt
   zusätzlich (unten, „Abstand für Sprungangriffe"). Die Grenze gilt einschließlich, wie „within" sagt: Steht sie auf
-  0 Yalm, geht ein Sprung auf ein Ziel, das er schon berührt – dann ist er nur Schaden (seine Regel). Bis A528 verlangte
-  RSR „näher als", und mit 0 Yalm ging kein Sprung mehr; so stand seine Einstellung am 04.11.2026, und der Schildansturm
-  kam nie. Ausnahme nach seiner Entscheidung vom 04.11.2026: Der Schildansturm des Beastmasters geht bis zur
+  0 Yalm, geht ein Sprung auf ein Ziel, das er schon berührt – dann ist er nur Schaden (seine Regel). Mit „näher als"
+  ging bei 0 Yalm kein Sprung mehr; so stand seine Einstellung am 04.11.2026, und der Schildansturm kam nie (A528). Ausnahme nach seiner Entscheidung vom 04.11.2026: Der Schildansturm des Beastmasters geht bis zur
   Nahkampfreichweite, unabhängig von dieser Grenze, und nie weiter (Konzept 01, W5; A529).
 - **Die Heilschwellen auf den Gruppendurchschnitt lasen den Stand – behoben.** „Heal ahead of incoming damage"
   verspricht die Vorausschau für jede Heilschwelle; sechs Schwellen der Heiler-Rotationen und die Füllheilung lasen

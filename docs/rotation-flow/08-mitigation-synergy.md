@@ -214,8 +214,8 @@ Ein HP-Trank geht unter seiner eigenen HP-Schwelle aus (`CustomRotation.UseHpPot
 die Schwelle fallen und behält nur die Prüfung, dass genug HP fehlen, damit der Trank nicht verpufft. Er gilt
 für einen Tankbuster, der den Spieler erreicht: ein Tankbuster-Cast auf ihn, oder ein von BossModReborn
 vorhergesagter, dessen Maske ihn nennt; ohne Maske für einen Tank oder ohne lebenden Tank in der Gruppe
-(`DataCenter.BMRTankbusterReachesPlayer`, dieselbe Regel wie die Einzelabwehr, A220). Bis A284 fragte der
-BossModReborn-Teil nur, ob ein Tankbuster kommt: Ein Weißmagier bei 60 % trank für einen Tankbuster auf den
+(`DataCenter.BMRTankbusterReachesPlayer`, dieselbe Regel wie die Einzelabwehr, A220). Grund (Fall A284): Fragte der
+BossModReborn-Teil nur, ob ein Tankbuster kommt, trank ein Weißmagier bei 60 % für einen Tankbuster auf den
 Tank — 40 % fehlten, der Ultratrank heilt 25 %, die Prüfung war erfüllt. `DefenseTrace.log` schreibt jeden
 gewählten Trank mit dem Zweig, der ihn freigab, und den HP.
 
@@ -462,9 +462,8 @@ fehlender Gesundheit — dem Mitglied fehlen mindestens eins minus Trefferanteil
 aufzufüllen. Ein Mitglied bei voller Gesundheit löst nichts aus; für es sind Barriere und Minderung die
 Antwort, und die Schranke öffnet sie für denselben Treffer.
 
-**Ausgeschlossen: die Heilschwellen der Flaggen als Linie** (`HealthAreaAbility`, `HealthAreaSpell`). So war
-die Regel bis A292 gebaut, mit der Begründung, sie heile nur, wo der Baum ohnehin heilen würde, einen Cast
-früher. Das trug nicht: Ein 45-%-Raidwide drückt eine volle Gruppe unter 65 %, also ging vor jedem solchen
+**Ausgeschlossen: die Heilschwellen der Flaggen als Linie** (`HealthAreaAbility`, `HealthAreaSpell`; A292). Die
+Begründung, sie heile nur, wo der Baum ohnehin heilen würde, einen Cast früher, trägt nicht: Ein 45-%-Raidwide drückt eine volle Gruppe unter 65 %, also ging vor jedem solchen
 Treffer eine Flächenheilung auf volle Gesundheit — eine direkte ganz verschwendet, ein HoT um seinen
 Sofortanteil. Sein Hinweis (15.10.2026): „bei aoe-hots noch evtl. vertretbar, bei direkt aoe-heals jedoch
 verschwendung". Dieselbe Heilung nach dem Einschlag landet auf fehlender Gesundheit.
@@ -585,7 +584,7 @@ wie ein ruhiger Kampf. Die Diagnoseseite „BMR Data" nennt das aktive Modul und
 Ereignisart, ob es dafuer ueberhaupt eine Vorhersage liefert. Ohne Modul hält `ShouldSustainMitigationDebuff`
 die Gegner-Debuffs über die Gegnerzahl (`MitigationSustainHostileCount`) aufrecht, weil Trash meist kein Modul hat:
 sobald der Debuff auf dem Ziel fehlt oder in so vielen GCDs endet, wie die Einstellung der Aktion nennt („Number of
-GCDs before the DOT/Status effect is reapplied"; bis A340 fest zwei, an der Einstellung vorbei).
+GCDs before the DOT/Status effect is reapplied"; keine feste Zahl an der Einstellung vorbei, A340).
 
 **Seine Begruendung, woertlich:** „daher die eigene liste mit dem aoe-schadensausmaß.“ Die Messung je
 Aktion ist als **Ersatz** fuer die fehlende Verlaesslichkeit gedacht, nicht als Zusatz — und sie
@@ -649,8 +648,8 @@ Auftraggebers, am Merkmal bestätigt); Troubadour, Tactician und Shield Samba ha
 Ereignis zurück ist. Übergeben werden seit A592 Troubadour, Tactician und Shield Samba (über
 `BMRShouldRefreshBefore(vorhergesagt, Aktion)`), Schimmerschild nicht. Für eine bereite Aktion mit einer Ladung beginnt
 mit dem Ausgeben die volle Abklingzeit, und die Rechnung zählt diese, nicht die Restzeit einer Ladung, die noch gar
-nicht lädt. Die Reserve ist bei den dreien also immer echt, und ihre Zurückhaltung gilt unverändert. Bis A592 übergab
-kein Aufrufer eine Aktion, die Rechnung lief also nie; übergeben hätte sie für eine bereite Aktion mit einer Ladung
+nicht lädt. Die Reserve ist bei den dreien also immer echt, und ihre Zurückhaltung gilt unverändert. Fall A592: Kein
+Aufrufer übergab eine Aktion, die Rechnung lief nie; übergeben hätte sie für eine bereite Aktion mit einer Ladung
 „sofort zurück" gelesen und die Zurückhaltung abgeschaltet.
 
 **Warum die Reserve überhaupt zählt:** A9 (`6704335d`) hat den ungegateten Radiant-Aegis-Zweig auf seine Meldung hin
@@ -743,9 +742,9 @@ im Modul ein Raidwide auf einen Cast des Bosses an sich selbst, den Schaden brin
 Abwehr, Abschütteln und Reflexion gingen hinaus, und im ganzen Kampf steht kein Treffer auf ihn. Ob er nicht
 getroffen wurde oder das Protokoll die Quelle nicht sieht, ist nicht bestimmt. Am Quelltext belegt ist ein Weg für
 das Zweite: ECommons löst die Quelle über die Objekttabelle auf, und einen Satz ohne auflösbare Quelle verwirft der
-Effekt-Handler für Schadensaufnahme und Messung (`Watcher.ActionFromEnemy` endet ohne Quelle); bis A299 auch ohne Zeile.
-Seither schreibt das Protokoll jeden Treffer aus einer Quelle, die RSR nicht als Gegner liest, auch aus einer, die die
-Objekttabelle nicht hält (`TraceHitFromUnreadSource`). Sein Protokoll vom 18.10.2026 belegt einen zweiten Weg: Alle
+Effekt-Handler für Schadensaufnahme und Messung (`Watcher.ActionFromEnemy` endet ohne Quelle), nicht ohne Zeile: Das
+Protokoll schreibt jeden Treffer aus einer Quelle, die RSR nicht als Gegner liest, auch aus einer, die die
+Objekttabelle nicht hält (`TraceHitFromUnreadSource`, A299). Sein Protokoll vom 18.10.2026 belegt einen zweiten Weg: Alle
 47 Treffer des Dungeonbosses Hammerschädel kamen aus Figuren in der Objekttabelle, die der Handler nur nicht las – er
 nahm von nicht anvisierbaren Figuren nur Kämpfer an, und Teile eines Gegners oder Figuren ohne Unterart fielen heraus.
 Seit A327 liest er jede Figur der Gegnerseite (`ObjectHelper.IsEnemySideFigure`), und die Protokollzeile nennt bei
@@ -879,7 +878,7 @@ Raidwide 10 % jedes Mitglieds.
 
 **Im Tankbuster-Plan dieselbe Regel (A302):** Für einen gemessenen Tankbuster ist Reflexion dann ein vorbehaltenes Glied;
 gewählt wird zuerst das billigste Bündel ohne sie, und nur wenn keines ohne sie überlebt, geht sie (Konzept 09,
-„Reflexion für den Raidwide"). Vorher nahm der Plan sie als billigstes Glied, und am Raidwide fehlten jedem 10 %.
+„Reflexion für den Raidwide"). Nähme der Plan sie als billigstes Glied, fehlten am Raidwide jedem 10 %.
 
 ## Wann Lux Solaris zündet
 
@@ -1263,8 +1262,8 @@ fällt – und das ist selten.
   `StatusHelper.AreaHots` und `SingleHots` bleiben Rückfall; es zählt der am längsten laufende (A442). Die Einzelschwelle
   liest ihn auf dem Mitglied, die Flächenschwelle das Mittel über die lebenden Mitglieder (`PartyHealingOfTimeRatio`):
   Eine Bodenregeneration, die der andere Heiler abseits des Spielers legt, zählt, ein Regen auf dem Spieler allein nur
-  für ihn. Bis A442 las die Flächenschwelle nur einen Listen-HoT auf dem Spieler, die Einzelschwelle nur einen
-  Einzel-HoT der Liste – unter Kerachole, Celestial Opposition oder Aurora heilte RSR, als liefe nichts. Der Spaltentext
+  für ihn (A442). Grund: Las die Flächenschwelle nur einen Listen-HoT auf dem Spieler, die Einzelschwelle nur einen
+  Einzel-HoT der Liste, heilte RSR unter Kerachole, Celestial Opposition oder Aurora, als liefe nichts. Der Spaltentext
   der Schwellen sagt „Targets with Heal-over-Time".
 - *Womit:* je Job; beim Weißmagier Afflatus solatii zuerst, dann Regen, solange das Ziel über `RegenHeal` (30 %) steht
   und keins trägt, sonst Cure II; für die Gruppe Afflatus laetitiae zuerst, Resega, wenn höchstens die Hälfte der
@@ -1786,7 +1785,7 @@ Wirken zur Wirkung hängt an der Verbindung und wird in jeder Sitzung neu gemess
 |---|---|
 | Stopper des Jobs gewählt | „stop a cast -> Sanctga …" |
 | Schlaf gewählt | „sleep to stop a cast -> …" (Gegner, Art, Aktion, Restzeit, Unterbrechbarkeit, benötigte Zeit) |
-| gewählt, aber nicht gewirkt | „sleep not cast on …", mit dem ersten Grund, aus dem die Regel den Schlaf nach der Wahl nicht mehr wählte, und dem letzten, wenn er abweicht: in Bewegung oder sonst nicht wirkbar, ein Mitglied in der kritischen Klasse, zu wenig Zeit (Rest gegen Bedarf), der Stopper des Jobs, Swiftcast, das Wirken beendet; ohne Grund kam ein GCD davor im Pfad. Der erste entscheidet: Er fiel, als der GCD anders ging; „das Wirken beendet" folgt jedem verfallenen Schlaf und überschrieb ihn bis A738 Endet der Kampf nach der Wahl, heißt der Grund „the fight ended“ (A969: zweimal stand dort „a GCD ahead of it in the path“, obwohl der Kampf 1 s nach der Wahl endete und die Regel deshalb nicht mehr gefragt wurde). |
+| gewählt, aber nicht gewirkt | „sleep not cast on …", mit dem ersten Grund, aus dem die Regel den Schlaf nach der Wahl nicht mehr wählte, und dem letzten, wenn er abweicht: in Bewegung oder sonst nicht wirkbar, ein Mitglied in der kritischen Klasse, zu wenig Zeit (Rest gegen Bedarf), der Stopper des Jobs, Swiftcast, das Wirken beendet; ohne Grund kam ein GCD davor im Pfad. Der erste entscheidet: Er fiel, als der GCD anders ging; „das Wirken beendet" folgt jedem verfallenen Schlaf und überschreibt ihn nicht (A738). Endet der Kampf nach der Wahl, heißt der Grund „the fight ended“ (A969: zweimal stand dort „a GCD ahead of it in the path“, obwohl der Kampf 1 s nach der Wahl endete und die Regel deshalb nicht mehr gefragt wurde). |
 | widerstanden | „sleep resisted by …: immune, its kind is stored" bzw. „… after N sleep(s) in this fight: worn down" |
 | unverwundbar | „sleep did not reach …" (nur für die Sitzung) |
 | Wirken bricht ab: der Zauberbalken endet früher als Laufzeit einer Anfrage und ein Bild, und binnen eines GCD folgt keine Wirkung | „sleep stopped …" mit der Zeit seit der Landung |
@@ -2088,14 +2087,14 @@ Er leistet damit mehr, als eine berichtete Spielsitzung leisten koennte.
 - **Gelesen wird die korrigierte Zeit** (`GetCorrectedTTK` = `GetTTK` geteilt durch den Faktor). Die
   Korrektur kostet keine einzige gesetzte Zahl; sie faellt aus der Beobachtung.
 - **Von jetzt an gerechnet.** Abgelegt wird die Vorhersage einmal je Abtastung (1 Hz); gelesen wird sie
-  abzueglich der Zeit seit der Ablage, nie unter 0. Bis A523 kam sie so zurueck, wie sie abgelegt war, also bis zu
+  abzueglich der Zeit seit der Ablage, nie unter 0 (A523). Fall A523: Kam sie so zurueck, wie sie abgelegt war, war sie bis zu
   1 s zu lang. Das traf jede Regel mit einem Fenster unter einer Sekunde: Anfreunden des Beastmasters (Konzept 01,
   A2) kam dadurch bei rund der Haelfte der Kills nach dem Fall (gerechnet, `bst_capture_model.py`); Six-sided Star
   als letzter Schlag (Konzept 14, A413) konnte so den letzten GCD verpassen (Schluss aus dem Code).
 - **Gefuehrt fuer jedes Gruppenmitglied und jeden Gegner** (`TargetUpdater.UpdateTimeToKill`, A463). Fuer
   einen Gegner liest `GetTTK` Upstreams Tracker, eine Gerade ueber 30 s, die zu Beginn eines Bursts
-  hinterherlaeuft; der Faktor misst genau das. Bis A463 wurde er nur fuer die Gruppe gefuehrt, und
-  `GetCorrectedTTK` war fuer jeden Gegner unbekannt: Six-sided Star als letzter Schlag (Konzept 14,
+  hinterherlaeuft; der Faktor misst genau das. Fall A463: Nur fuer die Gruppe gefuehrt, war
+  `GetCorrectedTTK` fuer jeden Gegner unbekannt: Six-sided Star als letzter Schlag (Konzept 14,
   A413) und die Messung, die beim Gelehrten ueber Bio entscheidet (Konzept 18, A387), liefen nie in
   ihrem Zeitpfad.
 
@@ -2209,8 +2208,8 @@ an der er sie haben will: **bei gleicher Gefaehrdung**, nicht davor.
   aus), und nur so, wie ihr Text sagt: Das Ziel brauchte die Heilung beim Beginn, Heilung eines anderen ist seitdem auf
   ihm gelandet, und es braucht sie nicht mehr (`CancelCastUpdater.ShouldStopHealing`, A332, A545; Konzept 07, „Einen
   Heilzauber abbrechen, den andere überflüssig gemacht haben"). Flacht nur der Trend ab, ohne dass jemand heilt, laeuft
-  der Cast weiter; ebenso, wenn nur die natuerliche Regeneration oder eigene Heilung das Ziel hebt. Seit Upstream 7.5.7.5 wirkt diese Einstellung ueberhaupt; bis A332 fragte sie, ob noch irgendwer
-  eine Heilung braucht, und brach damit eine Heilung fuer vorhergesagte Gefahr ab, sobald der Trend abflachte.
+  der Cast weiter; ebenso, wenn nur die natuerliche Regeneration oder eigene Heilung das Ziel hebt. Seit Upstream 7.5.7.5 wirkt diese Einstellung ueberhaupt. Sie fragt nicht, ob noch irgendwer eine
+  Heilung braucht: Das brach eine Heilung fuer vorhergesagte Gefahr ab, sobald der Trend abflachte (A332).
 
 **Standard an** (seit 29.09.2026, seine Regel: Voreinstellung ist der im Kampf sinnvollere Wert). Belegt ist die
 Wirkung mit den hier verfuegbaren Mitteln nicht — statische Pruefung und Kompilierung sagen nichts darueber, ob
@@ -2493,8 +2492,8 @@ Anwendung (The Balance: „halving its duration with each application"). Sobald 
 Statusliste steht, gilt deren Restzeit, und ihre volle Länge korrigiert die Zählung.
 
 **Seine Bedingung über allem.** Läuft im Radius keine Betäubung und hat der eben gelandete Sanctus
-niemanden betäubt, gibt es nichts zu strecken; Sanctus geht hinaus. Bis A272 galt ein Gegner ohne
-Betäubung und ohne Resistenzstatus als frisch und bekam eine volle Anwendung zugerechnet; weil das Spiel
+niemanden betäubt, gibt es nichts zu strecken; Sanctus geht hinaus (A272). Grund: Galt ein Gegner ohne
+Betäubung und ohne Resistenzstatus als frisch und bekam eine volle Anwendung zugerechnet, weil das Spiel
 die Abnahme nicht als Status zeigt, hielt die Regel so auch Rudel fest, die nicht mehr betäubt werden
 konnten — in seinem Protokoll vom 04.–10.10.2026 bei 134 von 180 Wahlen nach einem Sanctus.
 

@@ -253,7 +253,8 @@ nächsten Schläge ihn über der Linie ließen und Cure II reichte; sie fehlt da
   im Konzept – berichtigt (Grundlagen); (N2) Grundlage nach dem Namen, Code nach der Kategorie – mit (0) gegenstandslos;
   (N3) der Takt aus zwei Schlägen – mit (0) gegenstandslos; (N4) das Prüfskript ein Surrogat – mit (0) gegenstandslos:
   Es verlangt nur noch den ganzen Fehlbetrag im Aggro-Zweig, eine Zeile, die es am Code findet; die Nachstellung bleibt
-  Messung im Archiv, kein Prüfmittel, weil (0) nichts vorhersagt. Die Korrekturen hat keine weitere Prüfrunde gesehen.
+  Messung im Archiv, kein Prüfmittel, weil (0) nichts vorhersagt. Die Korrekturen sind ungeprüft: Kein Prüfer hat sie
+  gesehen.
 - *Prüfmittel:* `check_emergency_heal_threat.py` verlangt im Aggro-Zweig den ganzen Fehlbetrag und in der Lernsperre
   jeden Treffer des Halts, jeden Stand vom Landen bis eine GCD-Länge danach und die Wertung der Toten beim Kampfende.
 
@@ -275,7 +276,7 @@ verschwendet, nicht gefährlich; (N4) der Kommentar versprach das Leeren außerh
 jetzt verfallen offene Halte mit dem Kampf; (N5) die Deckung wurde vor dem Fehlbetrag gefragt – jetzt erst danach;
 (N6) Gelehrter, Weiser und Astrologe ohne günstigere Sofortheilung – TODO; (N7) ob Heilung und HoT den Wiederbelebten
 bis zum Maximum bringen, prüft die Regel nicht – unbelegt, Gegenstand von „Ohne Gefahr trägt der HoT“. Die Korrekturen
-hat keine weitere Prüfrunde gesehen.
+sind ungeprüft: Kein Prüfer hat sie gesehen.
 
 *Gegenthesen.* *Kein Defekt:* Benediktion am 09.12. war richtig, das Mitglied starb ja – widerlegt durch seine Vorgabe:
 Der Treffer lag im Schutzfenster, der Tod folgte dem eigenen Angriff. *Option falsch:* Die Reichweite des Heil-GCD könnte
@@ -382,8 +383,8 @@ binnen eines Ticks, und dann gilt die Regel nicht. *Ausgeliefert, und nichts än
 der Schwelle mit HoT liegt (große Treffer ohne Aggro), wo jeder Heiler ohnehin nur HoTs legt, oder wo das Mitglied stets
 angegriffen wird (Tank); die Zeile „heal over time left alone“ zeigt, wo sie greift. *Rückbau:* Option aus.
 
-*Unabhängige Prüfung* (eine Runde für die Anforderungen T1 bis T5, 10.12.2026, statisch am Code; A1041). Hoch: (H1) Die
-erste Fassung las „Verlauf fällt nicht“ an `GetCorrectedTTK`. Das misst den Fall seit dem höchsten nicht vollen Stand der
+*Unabhängige Prüfung* (eine Runde für die Anforderungen T1 bis T5, 10.12.2026, statisch am Code; A1041). Hoch: (H1) Der
+Entwurf las „Verlauf fällt nicht“ an `GetCorrectedTTK`. Das misst den Fall seit dem höchsten nicht vollen Stand der
 letzten vier Minuten und bleibt nach diesem Stand 2,5 s leer (`ComputeTTK`, `CheckSpan`): Ein Mitglied, das je bei 95 %
 stand, galt nach einem Raidwide als fallend und wurde nie überlassen, und nach einem unangekündigten Treffer blieb es bis
 zu drei Sekunden überlassen – gegen T2 und den Text der Option. Das war ein Fehler in der Prämisse, nicht im Code: Das
@@ -399,7 +400,7 @@ Schwelle mit HoT – neu gerechnet. Niedrig: (N1) die Zeile behauptete „nothin
 Minderungseinstellung – jetzt die Reichweite des letzten Auswegs plus eine GCD-Länge; (N4) die Zielwahl kannte das Überlassen nicht – eingearbeitet; (N5) Job-
 schwellen und „Only heal yourself“ sind genannt; (N6) PvP ausgenommen; (N7) Commit df90824a9 trägt den Parameter
 `horizon` schon, seine Nachricht nennt nur den letzten Ausweg – gepusht, im Archiv vermerkt; (N8) ein Fehlschlag gilt
-über einen Wipe hinaus, benannt. Die Korrekturen hat keine Prüfrunde mehr gesehen.
+über einen Wipe hinaus, benannt. Die Korrekturen sind ungeprüft: Kein Prüfer hat sie gesehen.
 
 **Gilt für jeden Heiler, nicht nur den Weißmagier** (A180, sein Profil umfasst alle Kampfjobs). Dieselbe Prüfung (seit A1040 `LastResortShortfall`, seit A1045 über `CustomRotation.ChooseLastResort` mit der günstigeren Sofortheilung je Heiler, oben „Der letzte Ausweg“) steht vor der teuersten Einzelheilung jedes Heilers, jeweils hinter einer eigenen Einstellung, ab Werk an: Benediction (Weißmagier), Excogitation als Heilung (Gelehrter, auch unter Recitation; der Auslöser von Recitation für Excogitation fragt dasselbe – auch, ob Revitalisierung deckt –, sonst ginge Recitation für einen Tank ohne Gefahr raus und verfiele, A280), Taurochole als Heilung (Weiser) und die **letzte** Ladung Essential Dignity (Astrologe). Bei Essential Dignity nur die letzte: Die ersten Ladungen laden hintereinander nach, eine davon auszugeben lässt den Tank nicht ohne Antwort; die letzte schon. Hält die Strategie „Prioritize Essential Dignity over single target GCD heals when available" die GCD-Heilungen für Essential Dignity zurück, dann nur, solange es jetzt gehen kann: Wartet die letzte Ladung auf Gefahr, bekommt das Ziel die kleineren Heilungen, die der Text der Gefahrenbindung verspricht (A403). Ebenso beim Weisen: Druochole wartet auf Taurochole nur, solange Taurochole gehen kann, nicht, während es auf Gefahr wartet (A405). Die Verteidigungspfade (Excogitation, Taurochole, Haima) bleiben unberührt — sie laufen nur, wenn eine Abwehr angefordert ist, also bei Gefahr.
 
@@ -408,8 +409,8 @@ Aspected Benefic, Taurochole, Krasis, Soteria, Pneuma, Kardia, Benediction, Exco
 Aetherpact, Clemency, Bloodwhetting, Thrill of Battle, Equilibrium, Nascent Flash, Second Wind, Bloodbath und
 die Untergrenze der Pull-Pflege; ebenso die Heilungen der Inhaltsrotationen (A519): in Kreszentia Occult Potion,
 Occult Elixir, Occult Chakra, Occult Resuscitation, Blessing und Phantom Judgment, im Monster-Hunter-Kampf Mega Potion.
-Bis A519 lasen diese den Stand, weil der Prüfer die Inhaltsrotationen als außerhalb seines Profils ausließ und seine
-Liste der Heilnamen ihre Namen nicht kannte. Abwehrschwellen (sterbender Tank, Intervention, Cover, The Blackest Night)
+Grund (Fall A519): Ließ das Prüfskript die Inhaltsrotationen als außerhalb seines Profils aus, und kannte seine Liste
+der Heilnamen ihre Namen nicht, lasen sie den Stand. Abwehrschwellen (sterbender Tank, Intervention, Cover, The Blackest Night)
 sind keine Heilschwellen und bleiben am Stand. `check_heal_threshold_forecast.py` hält das in der CI fest.
 
 **Sternenfall vor einer laufenden Phantom-Verjüngung** (A885; Anlass Daedalus 3189316, v0.1.124, „Rejuvenation is timed
@@ -1072,8 +1073,8 @@ nimmt, läuft vorher und bleibt unberührt: die regulären Heilpfade mit Filter,
 Pull-Pflege mit Regen auf den Tank (im allgemeinen GCD-Zweig). Eine Vorhersage von BossModReborn liest sie nicht. Ein
 Mitglied, das seinem HoT überlassen ist („Ohne Gefahr trägt der HoT“), heilt sie wie jedes unter ihrer Linie.
 
-**Der Defekt bis A477.** Sie schaltete den Bedarfsfilter (`AutoHealCheck`) nicht ein und heilte so Mitglieder über
-ihrer eigenen Linie. Am Prätorium (Stufe 50, sein Upload vom 01.11.2026, A476): Gaius wurde unanvisierbar, der Tank stand
+**Der Bedarfsfilter gilt auch hier (A477).** Ohne den Bedarfsfilter (`AutoHealCheck`) heilte sie Mitglieder über ihrer
+eigenen Linie. Am Prätorium (Stufe 50, sein Upload vom 01.11.2026, A476): Gaius wurde unanvisierbar, der Tank stand
 bei 75 % und trug Regen, und die Füllheilung ging als Regen auf den Schwarzmagier bei 95 %. Das widersprach dem Eingang
 dieses Konzepts („`FindHealTarget` bekommt bereits ein durch `healRatio` gefiltertes Feld") und seiner Vorgabe für die
 Heilung („es soll ja nicht großartig überheilt werden", Konzept 18). Dieselbe Lücke hatte ihre Flächenheilung, zweifach:
@@ -1195,9 +1196,9 @@ bleiben, weil ihr Text bindet. Konzept 09, Abschnitt zum Krieger.
 
 **Die übrigen Fundstellen derselben Bauform** (gemessen 16.11.2026): Nach Punkten wählt nur noch der Dunkelritter
 seine Barriere und Oblation (`DRK_Reborn.CanUseOnLowestBelow`), und dort ist das Punktemaß nach der Tabelle oben das
-richtige — gegen einen Treffer zählt eine absolute Zahl. Bis A283 kam die Wahl vor der Schwelle `BlackLanternRatio`:
-Stand das Mitglied mit den wenigsten Punkten über ihr, ging die Barriere an niemanden, obwohl ein anderes darunter stand.
-Seither filtert die Schwelle zuerst. Die Revolverklinge (Heart of Corundum, Heart of Stone, Aurora) und die
+richtige — gegen einen Treffer zählt eine absolute Zahl. Die Schwelle `BlackLanternRatio` filtert zuerst, die Wahl kommt
+danach (A283): Kam die Wahl zuerst und stand das Mitglied mit den wenigsten Punkten über der Schwelle, ging die Barriere
+an niemanden, obwohl ein anderes darunter stand. Die Revolverklinge (Heart of Corundum, Heart of Stone, Aurora) und die
 PvP-Rotationen sortieren nirgends mehr nach Punkten.
 
 ## Heilung außerhalb des Kampfes
@@ -1220,7 +1221,7 @@ zwischen zwei Kämpfen eine Spurzeile „out-of-combat heal held: …“. Nicht 
 Begleiter ihre Verluste bis zum Ende tragen (Konzept 21, K11). Unberührt: Wiederbelebung, Esuna, Schilde und Abwehr vor
 dem Pull (Pre-Regen im Countdown ist ein HoT und bleibt).
 
-**Ergänzt (A1010).**
+**Keine Heilung, wo kein Gegner angreift (A1010).**
 - *Anlass:* seine Meldung vom 05.12.2026: „nach einem jobwechsel heilen sich heiler unter verbrauch von vielen
   heilzaubern voll, obwohl dafür überhaupt kein bedarf besteht, da nicht im kampf oder nicht in instanz. absolut
   überflüssige aktion“.
@@ -1274,8 +1275,8 @@ dem Pull (Pre-Regen im Countdown ist ein HoT und bleibt).
   - *Tragende Annahme:* Das Flag des Spiels deckt sich mit „kein Gegner greift an“. Belegt ist nur seine Bedeutung
     Ruhebonus, nicht sein Wert im Gold Saucer am 05.12.2026. Gilt es dort nicht, wirkt RSR dort wie im offenen Gebiet:
     nur Regena. Messweg: die Spurzeile „… in a sanctuary no enemy attacks …“ nach einem Jobwechsel in der Stadt, von Hand
-    gegen den Mitschnitt. Die Spur schreibt sie je Aktion und Ort einmal zwischen zwei Kämpfen; bis A1034 je Aktion, also
-    nach einer Sperre im offenen Gebiet nicht mehr in der Stadt. Eine maschinelle Vorhersage trägt das nicht: Die Spur
+    gegen den Mitschnitt. Die Spur schreibt sie je Aktion und Ort einmal zwischen zwei Kämpfen, nicht nur je Aktion: Das
+    verschwieg nach einer Sperre im offenen Gebiet die in der Stadt (A1034). Eine maschinelle Vorhersage trägt das nicht: Die Spur
     zeigt nicht, ob in der Stadt eine Heilung anstand (am 07.12.2026 in Limsa keine Sperre, die Vorhersage scheiterte nur
     daran; entfernt in A1034).
   - *Ausgeliefert, und nichts ändert sich – warum?* Wenn eine Rotation an `BasicCheck` vorbei wirkt. Die Sperre sitzt
@@ -1485,7 +1486,7 @@ später (`StatusHelper`, Abgrenzung zu `HealingIneffectiveStatus`).
 - *Welche Status:* Jeder, dessen Wirktext im Statusblatt sagt, dass die LP-Erholung sinkt oder aufgehoben ist („HP
   recovery … reduced", „reducing HP recovery", „nullified"), beim ersten Gebrauch aus dem Blatt gelesen – aus dem
   englischen, gleich welche Sprache der Client spricht. Ohne Angabe liefert Dalamud die Sprache des Clients; mit seinem
-  deutschen Client fand die erste Fassung keinen Status, und die Flächenheilung zählte jeden Träger ganz (A547;
+  deutschen Client fand eine Abfrage ohne Angabe keinen Status, und die Flächenheilung zählte jeden Träger ganz (A547;
   `check_sheet_language.py` hält das in der CI). Die Blätter
   nennen über 30 solcher Status, die meisten ohne Stärke (Heilung -, Infirmity, Healing Magic Down, Biolysis …); die
   Stärke misst RSR selbst.

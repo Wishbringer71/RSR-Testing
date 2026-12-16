@@ -404,9 +404,9 @@ Stand 02.10.2026.
 C9 belegt, wie weit eine an einer Stelle plausible Änderung an diesem Flag reicht.
 
 **Die Rate aus der Gesundheitshistorie** (`GetCorrectedTTK`). Sie ist netto, nach jeder Heilung; die Barriere
-trifft den Schaden vor der Heilung. Gelesen wird deshalb die Schadensaufzeichnung des Effekt-Handlers (Sachstand). Bis
-A340 stand hier, das Messen brauche einen eigenen Ringpuffer und der Strom der letzten Sekunden sage nichts über die
-nächsten sieben (C123): Den Puffer führt Upstream ohnehin, und die Gegnerzahl schließt ebenso aus der Gegenwart auf
+trifft den Schaden vor der Heilung. Gelesen wird deshalb die Schadensaufzeichnung des Effekt-Handlers (Sachstand). Einen
+eigenen Ringpuffer braucht das Messen nicht, und der Einwand, der Strom der letzten Sekunden sage nichts über die
+nächsten sieben, trägt nicht (C123, A340): Den Puffer führt Upstream ohnehin, und die Gegnerzahl schließt ebenso aus der Gegenwart auf
 die nächsten sieben Sekunden, nur gröber.
 
 **Eine reine MP-Schwelle.** Begrenzt, wie oft die Fähigkeit ausfällt, nicht ob sie sich lohnt. Bei
@@ -435,8 +435,8 @@ wirkungslos.
 
 **Endnutzer (N).** Der Party-Zweig greift nur mit `BlackLantern`, ab Werk aus; wer die Fähigkeit auf
 Gruppenmitglieder legen will, schaltet die Option ein. Gewählt wird das Mitglied mit den wenigsten Punkten unter
-den Mitgliedern unter `BlackLanternRatio` (Oblation ebenso unter `OblationLanternRatio`); bis A283 kam die Wahl
-zuerst und die Schwelle danach, und stand das gewählte Mitglied darüber, ging die Barriere an niemanden. Der Selbstschutz folgt `BlackestNightUsage`.
+den Mitgliedern unter `BlackLanternRatio` (Oblation ebenso unter `OblationLanternRatio`), die Schwelle zuerst (A283:
+Kam die Wahl zuerst und stand das gewählte Mitglied über der Schwelle, ging die Barriere an niemanden). Der Selbstschutz folgt `BlackestNightUsage`.
 
 **Der Wiederbelebte** (A1044). *Fehler:* Seit Upstream 352f77f8f (11.01.2026, ohne Grund im Commit) überspringen
 beide Zweige ein Mitglied unter Temporärer Unverwundbarkeit (Status 418, 5 s). Ein Wiederbelebter steht dabei fast

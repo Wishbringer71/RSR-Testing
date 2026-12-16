@@ -60,8 +60,8 @@ Bestandsaufnahme umfasst Fork, Upstream und alles, was aus anderen Werkzeugen ü
      nahm PvP aus, ohne Grund im Commit).
    - Notfallheilung vor dem GCD (`07-heal-target-priority.md`, „Die Notfallheilung zwischen zwei Zaubern"): Die
      PvP-Rotationen von Astrologe, Gelehrtem und Tänzer haben Heilfähigkeiten, die dort genauso früher gehen.
-   - Abfangen eigener Tastendrücke („Intercept your action presses", bis A756 mit „(PvE only)", Upstream 11.08.2025, ohne Grund im
-     Commit): gilt in PvP wie in PvE, außer für die gemeinsamen Aktionen (unten, „PvP: Abfangen eigener
+   - Abfangen eigener Tastendrücke („Intercept your action presses", ohne den Zusatz „(PvE only)", den Upstream am 11.08.2025 ohne Grund im
+     Commit setzte; A756): gilt in PvP wie in PvE, außer für die gemeinsamen Aktionen (unten, „PvP: Abfangen eigener
      Tastendrücke").
 3. *Nicht aufgehoben, meine Grenze:* Upstream sperrt in PvP die Steuerung von RSR durch andere Plugins über IPC, schaltet
    RSR in PvP ab, solange „Auto PvP Series Grind" geladen ist, und wählt in PvP kein Ziel von selbst, wenn keines gewählt
@@ -171,8 +171,8 @@ voll ist (das Spiel lässt ihn vorher nicht zu), mit einer Bedingung je Art:
   unter 50 % LP („incapacitating foes whose HP is below 50%"). Zantetsuken: auf ein Ziel mit Kuzushi („deals damage equal
   to 100% of their maximum HP"), sonst nicht. Kuzushi trägt der Gegner, der dich unter Hissatsu: Chiten trifft;
   Mineuchi verlängert es auf bis zu 6 s und betäubt. Zantetsuken wählt sein Ziel unter den Gegnern mit Kuzushi
-  (`TargetStatusNeed`, A761), nicht das Ziel der Zielart, das Kuzushi oft nicht trägt: Bis A761 prüfte RSR Kuzushi erst
-  an diesem Ziel und ließ den sicheren Kill an einem anderen aus.
+  (`TargetStatusNeed`, A761), nicht das Ziel der Zielart, das Kuzushi oft nicht trägt: Kuzushi erst an diesem Ziel zu
+  prüfen ließ den sicheren Kill an einem anderen aus.
 - *Auf ein Ziel gerichtet* (das Blatt erlaubt ein feindliches Ziel mit Reichweite): World-swallower, Afflatus
   Purgation, Southern Cross, Primal Scream: auf ein Ziel, das sie in jedem Fall trifft.
 - *Kreis um dich:* Relentless Rush (6 y), Tenebrae Lemurum (10 y), Contradance (15 y), Celestial River (15 y),

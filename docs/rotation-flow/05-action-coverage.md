@@ -46,7 +46,7 @@ richtig ist:
 
 | Klasse | Anzahl | Warum korrekt |
 |---|---|---|
-| Limit Breaks | 63 | bis A628 setzte RSR keine PvE-Limit-Breaks; seither nur ohne anderen Spieler in der Gruppe, über die Stufe, die das Spiel nennt (`LimitBreak1` bis `LimitBreak3`), nicht über die Aktion je Job (Konzept 03, „Limit Break allein“) |
+| Limit Breaks | 63 | RSR setzt PvE-Limit-Breaks nur ohne anderen Spieler in der Gruppe (A628), über die Stufe, die das Spiel nennt (`LimitBreak1` bis `LimitBreak3`), nicht über die Aktion je Job (Konzept 03, „Limit Break allein“) |
 | Pet-/Automaton-Aktionen | 49 | Beschreibung sagt selbst „cannot be assigned to a hotbar" — SMN-Demi-Angriffe, MCH-Queen, SCH-Faerie |
 | Stance-Abbruch (`Release*`) | 4 | RSR bricht Tank-Stances nicht ab |
 | Morph-Platzhalter | 3 | VPR `SerpentsTail`/`Twinfang`/`Twinblood` — „Changes to … when requirements are met"; RSR ruft die Zielaktion |
@@ -141,9 +141,9 @@ Landepunkt rechnet RSR selbst und fragt `Hints.IsDashSafe(from, to)`:
   Rückwärtssprung zielte es auf den Spieler selbst, was die Aktion nicht annimmt.
 
 Ein fester Sprung hat kein Ziel (Reichweite und Wirkradius 0 in den Blättern). Für solche Aktionen gibt die Zielwahl
-sofort den Spieler zurück (`FindTarget`), und die Prüfung sitzt deshalb in diesem Pfad selbst. Bis A498 stand sie nur
-hinter ihm: Kein fester Sprung wurde im Kampf geprüft, Hell's Ingress lief auf „Move Forward" in eine angekündigte
-Fläche, während das Aktionsfenster „Fail" zeigte. Im Kampf jetzt: Auf einen Bewegungsbefehl bleibt der feste Sprung aus,
+sofort den Spieler zurück (`FindTarget`), und die Prüfung sitzt deshalb in diesem Pfad selbst. Grund (Fall A498):
+Stand sie nur hinter ihm, wurde kein fester Sprung im Kampf geprüft; Hell's Ingress lief auf „Move Forward" in eine
+angekündigte Fläche, während das Aktionsfenster „Fail" zeigte. Im Kampf: Auf einen Bewegungsbefehl bleibt der feste Sprung aus,
 solange sein Landepunkt in einer Gefahrenzone liegt. Der Befehl gilt weiter, solange seine Dauer läuft („Special
 state duration", ab Werk 3 s); vergeht die Fläche oder dreht sich der Spieler in der Zeit, geht der Sprung, sonst gar nicht.
 
@@ -267,17 +267,17 @@ ohne Typ fällt in der CI. Upstream setzte den Typ in 7.5.7.14 für Dragonfire D
 Fork schon trugen (A174); En Avant, Smudge, Aetherial Shift und Elusive Jump hatten keinen und gingen auf den
 Bewegungsbefehl ungeprüft.
 
-Den Blaumagier und alle Inhaltsaktionen nahm die Prüfung bis A519 aus, weil beide als außerhalb seines Profils galten.
-Ungeprüft blieben deshalb:
+Den Blaumagier und die Inhaltsaktionen erfasst die Prüfung, seit beide zu seinem Profil gehören (A519). Ohne sie blieben
+ungeprüft (Fall A519):
 - *Gewissenstritt (J Kick) und Rasender Sturz (Flying Frenzy)*, Blaumagier, „Delivers a jumping physical attack to
   target". Die Rotation wirkt Gewissenstritt im Mondflöten-Fenster und Rasenden Sturz als Flächenfüller, aus jedem
   Abstand in Reichweite (25 und 20 Yalm), ohne Prüfung des Wegs.
 - *Treten (Phantom Kick)*, Phantommönch, „Leap towards your target". Ab Werk aus. Eingeschaltet galt nur die eigene
   Grenze der Phantom-Rotation (ab Werk 5 Yalm), nicht „Only use damaging gap closers within this distance".
 - *Kreszenter Schritt (Occult Featherfoot)*, Phantomwaldläufer, „Quickly dash 15 yalms forward". Lief auf „Move
-  Forward" in eine angekündigte Fläche wie vor A498 En Avant.
+  Forward" in eine angekündigte Fläche wie En Avant im Fall A498.
 
-Jetzt gilt:
+Es gilt:
 - Die drei Sprünge auf das Ziel sind `HostileMovingAttack` und tragen die Grenze „Only use damaging gap closers within
   this distance" (`GapCloserAllowed` in der Basisrotation, wie Intervene und die Ansturme des Beastmasters, A358). Die
   Grenze der Phantom-Rotation bleibt als zweite Obergrenze.
@@ -298,24 +298,24 @@ Ausnahmen, je mit Grund im Skript:
 **Bewegung zu einem Ort am Boden** (`SpecialActionType.GroundTargetMove`, A520): Böse Ahnung (Loom, Blaumagier),
 Shukuchi (Ninja) und Cloud Skim (Beastmaster, alle fünf Fassungen) bewegen den Spieler zu einem Ort, den die Aktion setzt
 („Move quickly to the specified location", „… in the selected direction").
-- *Bis A520:* ohne Bewegungstyp und ohne Bewegungszielwahl. Böse Ahnung galt als Bodenheilung (`IsFriendly`) und landete
+- *Fall A520, ohne Bewegungstyp und ohne Bewegungszielwahl:* Böse Ahnung galt als Bodenheilung (`IsFriendly`) und landete
   auf „Move Forward" an einem gespeicherten Punkt, an der Arenamitte, unter dem Boss oder bei einem Gruppenmitglied.
   Shukuchi, das die Ninja-Basisschicht auf „Move Forward" wirkt (`MoveForwardAbility`), lief in die Platzierung der
   Flächenangriffe, also auf Gegner. Beide ohne Prüfung des Wegs. Das Skript führte Shukuchi als „von keiner
   Fork-Rotation gewirkt"; das stimmte nicht.
-- *Jetzt:* Die Zielwahl für Bewegung (`TargetType.Move`, `FindTargetAreaMove`) setzt den Ort. Mit „Move as far as
+- *Gebaut:* Die Zielwahl für Bewegung (`TargetType.Move`, `FindTargetAreaMove`) setzt den Ort. Mit „Move as far as
   possible with ground-targeted movement actions" (ab Werk aus) liegt er in voller Reichweite in Blickrichtung oder zur
   Bildschirmmitte („Aim movement actions at the screen center"). Sonst liegt er beim entferntesten Mitspieler oder Gegner
   im Kegel vor ihm („Movement target angle"), in Reichweite der Aktion. Der Weg dorthin wird geprüft
   (`MovementSafety`, wie beim Objekt-Sprung). Drückt er die Aktion selbst, fängt RSR sie nicht ab
   (`ActionQueueManager`): Den Ort, den er setzt, ersetzte sonst die Zielwahl.
-- *Die Grenze im Kegel:* Die Zielwahl für Bewegung las „Only use damaging gap closers within this distance" (ab Werk
-  3 Yalm). Ihr Text nimmt den Bewegungsbefehl aus („Not limited: a move-forward command"), und diese Zielwahl läuft nur
+- *Die Grenze im Kegel:* Die Zielwahl für Bewegung liest „Only use damaging gap closers within this distance" (ab Werk
+  3 Yalm) nicht. Ihr Text nimmt den Bewegungsbefehl aus („Not limited: a move-forward command"), und diese Zielwahl läuft nur
   auf ihn: für die Bodenziele, für die Sprünge mit Schaden (`HostileMovingAttack`) und für Freundessprünge ohne
-  Fokus. Upstream setzte die Grenze dort im Oktober 2026 (6b52e1dfd); erreicht wurde sie bis A520 nur von diesen
-  Sprüngen. Der Text bindet: Jetzt begrenzt dort nur die Reichweite der Aktion. Im Kampf: Auf „Move Forward" springen
-  Intervene, Gewissenstritt oder Icarus ohne Fokus jetzt auf den entferntesten Kandidaten im Kegel, nicht nur auf einen
-  bis 3 Yalm. Vorstöße auf Gegner (`HostileMovingForward`) nehmen auf den Befehl wie bisher dein Ziel.
+  Fokus. Upstream setzte die Grenze dort im Oktober 2026 (6b52e1dfd). Der Text bindet: Dort begrenzt nur die Reichweite
+  der Aktion (A520). Im Kampf: Auf „Move Forward" springen Intervene, Gewissenstritt oder Icarus ohne Fokus auf den
+  entferntesten Kandidaten im Kegel, nicht nur auf einen bis 3 Yalm. Vorstöße auf Gegner (`HostileMovingForward`) nehmen
+  auf den Befehl dein Ziel.
 
 **Nach einem Sprung zum Ziel kein Fernangriff** (`MeleeRangedAfterMove`, Upstream). Die Fernangriffe mit diesem Typ –
 Piercing Talon, Throwing Dagger, Lightning Shot, Writhing Snap, Enpi, Shield Lob, Tomahawk, Harpe; beim Dunkelritter
@@ -330,11 +330,12 @@ BossModReborns eigener Endpunkt `Hints.IsFixedDashSafe` nimmt Weite und Richtung
 Abonniert als `(Vector3, Vector3)` schlug jeder Aufruf fehl, und der sichere Wrapper lieferte „unsicher": Solange
 BossModReborn lief, lehnte RSR jeden festen Sprung und jeden Rücksprung ab (seit `33e6acb1f`, Upstream, 07.05.2026).
 
-**Eine Prüfung, zwei Leser** (A465, für feste Sprünge erst seit A498 wahr). Das Aktionsfenster („BMR Safetycheck")
+**Eine Prüfung, zwei Leser** (A465, für feste Sprünge A498). Das Aktionsfenster („BMR Safetycheck")
 zeigt das Ergebnis und den Grund der Prüfung, die im Kampf entscheidet (`ActionTargetInfo.MovementSafety`), ohne eine
 Ablehnung zu buchen.
-`CheckMovementSafety` bucht sie für das Protokoll. Vorher rechnete das Fenster die Prüfung selbst nach und kannte die
-Regel „am Ziel ist ein Sprung nur Schaden" nicht: Es zeigte „Fail" für einen Gapcloser, den RSR im Kampf drückte.
+`CheckMovementSafety` bucht sie für das Protokoll. Das Fenster rechnet die Prüfung nicht selbst nach: Eine eigene
+Rechnung kannte die Regel „am Ziel ist ein Sprung nur Schaden" nicht und zeigte „Fail" für einen Gapcloser, den RSR im
+Kampf drückte (Fall A465).
 
 ## Verbleibender Rest — offene Kandidaten
 
