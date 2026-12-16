@@ -32066,6 +32066,97 @@ verhindert den zweiten.
 - *Prüfgrad:* Sonden gegen csharp-ls 0.30.0 mit beiden Generatoren; der volle Selbsttest von `lsp_query.py` scheitert an
   der genannten Annahme.
 
+### A1076 · md-Abgleich: zwei Durchgänge über 46 Dateien, Ursache der Altersdrift, Befunde am Code (16.12.2026)
+
+- *Auftrag:* „alle md-dateien auf github kritisch auf aktualität im vollen loop prüfen. auch auf struktur,
+  gesamtheilichkeit, kausalität und unnötige hinweise die nichts mit deren aufgabe zu tun haben“ und „ursache finden,
+  warum überhaupt altersdrift entstand und beseitigen“ (15.12.2026). A1070 hält die ersten zwei Behebungen, dieser
+  Eintrag den Abgleich, die Ursache und was dabei am Code auffiel.
+- *Gegenstand:* 71 versionierte md-Dateien (gezählt am 16.12.2026). Abgeglichen: 46. Nicht inhaltlich: das Archiv
+  (wird gezielt gelesen, seine Form halten `archive.py` und D6) und die 24 erzeugten Matrixdateien (sie hält
+  `generate_action_matrix.py --check` gegen den Code).
+- *Durchgang 1, lesend (15.12.2026, Stand 31edb33e4):* acht Hilfsagenten über alle 46 Dateien, je Datei ganz nach
+  ihrer Angabe, ohne zu ändern; ihre Befunde standen als Register im Notizordner und sind je Punkt am Code geprüft
+  (Konzept 20, „Aktualität der Dokumente“, Klassen K1 bis K10). Gelesene Zeilen nach Angabe der Agenten: 21 1–4275,
+  01 1–2396, 09 1–2320, 03 1–3898, 13 1–3384, 02 1–634, 08 1–2615, 07 1–1739; die übrigen 38 Dateien ganz, ohne
+  Zeilenangabe.
+- *Durchgang 2, berichtigend (15. und 16.12.2026):* je Bereich gegen dieselben Klassen; 21 (07ef18b9c), 01, 02, 09, 13
+  (97c3267a3), 03, 07, 08 (f44537c54), 05, 15–17, 19, 22, 25, 26, Index, Methodik und `fork-changes-in-play.md`
+  (911e5b374), 04, 10, 12, 18, 23, 24 (8a792c0a1), 11 (08c018319), 14 (860624ecc), 06 und 20 (f2c352220), README und
+  TODO (94369b593), Regeldateien und Skills (a3e1b9440, 8c5fdfd9b), Audit-README (275302414). Gelesene Zeilen nach
+  Angabe der Agenten: 01 1–2396, 09 1–2320, 08 1–2614, 07 1–1740, 03 1–3938, `fork-changes-in-play.md` 1–2502; ganz
+  05 (347), 15 (311), 16 (134), 17 (100), 19 (91), 22 (224), 25 (302), 26 (265), Index (72), Methodik 01 (183) und 02
+  (122), 04 (437), 10 (512), 11 (934), 12 (910), 14 (1298), 18 (467), 23 (453), 24 (842). 06 und 20 von mir.
+- *Umfang:* 46 von 46 Dateien in beiden Durchgängen; 24 von 24 Matrixdateien mechanisch über den Generator; das Archiv
+  nur in Form und Verweisen (D6, `check_concept_links.py`), weil es Geschichte hält und nicht veralten kann.
+- *Struktur (16.12.2026, e66b992be):* Was für jeden Job gilt, stand in 04 (Countdown und Sprung zum Ziel,
+  Schadensflächen) und in 05 (alles, was eine Bewegungsaktion darf); beides steht jetzt in 03 nach der Ordnung in
+  Konzept 20. Verworfen: „Stufe 7“ aus 13 nach 21 zu ziehen – sie trägt alle gelernten Listen außerhalb der
+  Schadenstabellen, die Speicher des Crucible sind nur ein Teil davon.
+- *Ursache der Altersdrift:* Konzept 20, „Aktualität der Dokumente“, U1 bis U4; gebaut D1 bis D9 (6c6301914,
+  1adebedcd, 10ad68e6b, af7f0ba1d, 581ca2ef4, 42bd2e167, 20b0e589e). Der Kern: Eine Aussage über den Code stand im
+  Dokument, ohne dass eine Prüfung sie an den Code band; jede Änderung am Code ließ sie unbemerkt altern.
+- *Am Code gefunden und behoben:* Swiftcast vor einer Wiederbelebung ohne Wirkzeit (Occult Raise, `Cast100ms` 0;
+  Variant Raise 80, Variant Raise II 13, Lost Arise 30; xivapi v2, 16.12.2026): Er verkürzte nichts und fehlte für den
+  nächsten Toten; jetzt nur vor einer mit Wirkzeit (08c018319, Konzept 11). Die Aktionsmatrix führte Würfe über eine
+  lokale Variable der Rotation nicht als direkt (Thunder bis High Thunder II beim Schwarzmagier; 860624ecc, Konzept
+  14). Tooltip des Crucible-Ziels nach Z28 und Z29, Kommentare in SGE und `scan16.py` (df87569ae). Kommentare der CI
+  zu den Auslösern seit A895 und zur Platzierungsliste (10a737b05). `check_package_updates.py` las keine
+  `#:package`-Zeilen; `Localization/Export.cs` stand deshalb auf 5.0.0 und lief nicht (CS1705), ECommons auf 3.2.1.28
+  statt 3.2.1.30 (27192554e; refscan 0 offene Verweise; RSR nutzt aus der neuen Fassung nur `EzHook`, die Änderungen
+  betreffen `EzPatchWithPointer` und Hilfen für Markt, Text, Tabellen und Aufgaben). RS005 bleibt nach A1065.
+  Kommentare mit Zuschreibung an eine Person in Formen, die `check_code_comments.py` nicht kannte (7e255ab21,
+  Konzept 24). Die drei Generatoren aus dem Code schrieben bei jedem unbekannten Argument (353123355).
+- *Prüfmittel:* `session_brief.py` löschte bei der Komprimierung eines Hilfsagenten das Register des Hauptverlaufs:
+  Agent a07a387 komprimierte um 10:57:21, SessionStart:compact lief um 10:57:24, das Register des Hauptverlaufs war
+  um 10:57:36 weg. Die Eingabe trägt `agent_id` (Claude-Code-Dokumentation, Hooks, gelesen 16.12.2026); jetzt löscht
+  eine Komprimierung nur das Register ihres eigenen Kontexts (ad5c20d80, Regressionsfall schlägt am alten Stand fehl).
+  `scan4.py` las nur `Configs.CombatAndTarget.cs` statt aller Teildateien (52 → 63 Paare, 0 Befunde), fünf Docstrings
+  veraltet (275302414). `scan13.py` läuft als Schranke in `build.yaml`; Gegenprobe: eine Id entfernt → rc 1, wieder
+  eingefügt → 0, Laufzeit 0,1 s (stand nur in der Audit-README).
+- *Quellen (7804dceee):* neun bewegte Quellen ausgewertet, keine ändert RSR.
+- *Eigene Fehler:* (1) a3e1b9440 ersetzte die Sync-Regel „main selbst pushen“ durch „main folgt dem PR“, gestützt auf
+  den einen abgewiesenen Push in A982; direkte Pushes auf main gingen am 29.11., 02.12., 06.12. und 10.12.2026 durch,
+  und die Regel ist seine Vorgabe (C62). Zurückgenommen in 8c5fdfd9b. (2) Konzept 20 nannte jede Datei „ganz gelesen
+  und gegen Code und Archiv gehalten“; gelesen hatten Hilfsagenten, nachgeprüft habe ich an Stichproben. Berichtigt
+  in f2c352220. (3) Ein Agent strich „Druide“ in 07 als „kein Spieljob“; ClassJob 6 ist der Druide (DRU, Klasse vor
+  dem Weißmagier; xivapi v2 de, 16.12.2026) und `TargetUpdater` liest ihn über `Job.CNJ`. Wieder eingesetzt. (4) Die
+  Umstellung auf Roslyn 5.13 (A1073) ließ `Export.cs` stehen. (5) Zwei Prüfrunden vom 16.12.2026 stehen fälschlich in
+  `review_rounds.json` (Konzept 20 `5134657dbb73dfeb`, Konzept 21 `be8dac98d38b64ba`): Agent-Aufträge zum Abgleich
+  trugen Wörter, die `review_once.py` als Prüfauftrag zählt. Die Datei ist nicht committet.
+- *Aus den Konzepten entfernt, hier gehalten:*
+  - 03, C1: „Gezählt am 02.10.2026: 56 Vorkommen [von `X.EnoughLevel && X.CanUse`], davon 44 außerhalb von
+    `ExtraRotations`.“ C4: „Gezählt am 02.10.2026 in neun Reborn-Rotationen“ (Fernkampf-Rückfall am Ende von
+    `GeneralGCD`). Beide Zählungen alterten seither (Konzept 20, K5).
+  - 03, „Arzneien“: das Rügenzitat zur Mehrheit steht in A781.
+  - 07: drei Protokolle unabhängiger Prüfungen (10.12.2026), die A1040, A1041 und A1046 nur nennen:
+    zu A1046 Hoch (H1) „unter Aggro zählten nur noch die Autoangriffe“ → zurückgebaut, Entscheidung (0); Mittel (M1)
+    Gegner außerhalb der Liste – gegenstandslos mit (0), (M2) Lernsperre verfiel mit dem Kampfende ungewertet –
+    behoben, (M3) Lernsperre traf nur den größten Treffer – behoben; Niedrig (N1) bis (N4) berichtigt oder
+    gegenstandslos. Zu A1040 Hoch (H1) „Aggro misst der Verlauf“ trug nicht → Aggro ist wieder Gefahr, ungemessen;
+    Mittel (M1) Treffer einzeln statt zusammen, (M2) Tetragrammaton zu spät und nicht gelernt, (M3) Rechenbeispiele
+    gegen den Code, (M4) ungelisteter Zauber eines Helfers unsichtbar; Niedrig (N1) bis (N7) mit Preis geführt. Zu
+    A1041 Hoch (H1) „Verlauf fällt nicht“ an `GetCorrectedTTK` maß den Fall seit dem höchsten Stand der letzten vier
+    Minuten → neu gefasst (Fall im letzten Servertick, Treffer, Untergrenze aus Messung); Mittel (M1) bis (M6)
+    eingearbeitet; Niedrig (N1) bis (N8). Die Korrekturen aller drei sah kein Prüfer.
+  - 07: der mit A977 verworfene Entwurf des Wartens auf die Gruppe (Uhr der Gruppe aus Raidbuffs nach einer Lücke,
+    Takt als Median, Warten nur auf eine vorhergesagte Ankunft bis einen GCD danach, `HoldCostsUse`) mit den
+    Gegenthesen 1 bis 6 (die Gruppe drückt ohnehin; die Zeitleiste stimmt nicht; Halten kostet einen Einsatz; wer
+    wartet auf wen; erst messen).
+  - 07: „er hat sie an …“ als Begründung einer Voreinstellung; 08: eine alte Jobregel, die den Knopf las, und feste
+    30/20 s beim Astrologen (Ursprung 1026d5f37) – beide ohne A-Nummer, abgelöst durch die geltende Regel im Konzept.
+  - 09: die Entfernung von `TrySustainEukrasianDiagnosisOnTank` stand nur in Commit 5755ad5b8 (A5); die Option
+    „Provoke the enemy off a co-tank at the invulnerability HP“ ist der alte Name von „Take the enemy from a co-tank in
+    danger“ (A321); `CreditShieldToEffectiveHp` (Anrechnung entfernt 13.09.2026).
+  - 21: K10 war früher als „nicht RSR“ ausgenommen, aufgehoben durch seine Vorgabe vom 05.11.2026; die alte Begründung
+    „wie oft du blockst, ist unbekannt“ (vor A1016); „Die Liste unterschätzt diese Stücke, sie überschätzt keines“
+    (vor A1009, A1017); Vorhersagen level-core-low (A805) und level-below-cap (A806), entfernt mit A1024.
+  - A250 nannte `UseActionLocation` mit der Grund-Id; seit Upstream c79f584a5 übergibt RSR `AdjustedID`.
+- *Prüfgrad:* Prüfskripte der Dokumente (D1 bis D6, Verweise, Voreinstellungen; Tabellen über alle 71), Compile, Selbsttests
+  der geänderten Skripte mit Regressionsfällen. Die Lesungen und Berichtigungen der Agenten sind die Arbeit eines LLM;
+  nachgeprüft habe ich jede Code-Aussage, die eine Berichtigung trug, und Stichproben der übrigen. Die Berichtigungen
+  sah kein unabhängiger Prüfer.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
