@@ -114,8 +114,7 @@ internal static partial class DataCenter
 	/// <summary>
 	/// <see cref="IsHostileCastingAOE"/> for the player's own area defence: under "Skip area defence for
 	/// casts that missed you", a listed cast whose last landing left the living player untouched does
-	/// not count (A205). Only the defence flag reads this; healing ahead and the threat check keep the
-	/// party's view.
+	/// not count (A205). Only the defence flag reads this; every other reader keeps the party's view.
 	/// </summary>
 	public static bool IsHostileCastingAOEForMyDefense =>
 		!Service.Config.SkipAreaCastsThatMissedMe

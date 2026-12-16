@@ -1047,15 +1047,28 @@ die Datei für die ganze Sitzung stumm – am 26.10.2026 zwei Kämpfe ohne eine 
 
 ## Wen die Unterdrückung erreicht
 
-Erhoben am Code (12.10.2026): `AreaCastIsWorthMitigating` sitzt in `IsHostileCastingArea`, und über
-`IsHostileCastingAOE` hat diese Frage **zwei** Leser, die etwas bewirken, und zwei Anzeigen.
+Erhoben am Code (16.12.2026): `AreaCastIsWorthMitigating` sitzt in `IsHostileCastingArea`, und über
+`IsHostileCastingAOE` liest nur noch die Minderung das Urteil. Jeder andere Leser fragt die Erkennung ohne Urteil
+(`AreaHitAnnounced` oder `IsHostileCastingAreaUnrated`), weil eine Erkennung keine Entscheidung enthalten darf (unten).
 
-| Leser | Wirkung der Unterdrückung |
-|---|---|
-| `StateUpdater` → `AutoStatus.DefenseArea` (hinter `UseAoeDefense`, über `IsHostileCastingAOEForMyDefense`) | die gemeinte: keine Gruppenminderung auf eine Bagatelle |
-| `ObjectHelper.IsUnderThreat`, zweiter Arm (bis zur mitgliedsgenauen Messung, A1040) | die Bagatellfläche hielt die Notfall-Vollheilung nicht mehr frei — **gewollt**, der Fall aus der Rezz-Meldung; seit A1040 fragt die Vollheilung ihre eigene, mitgliedsgenaue Messung (`DataCenter.LastResortDeficit`, Konzept 07, „Der letzte Ausweg“) |
-| Diagnosezeile der Gruppe, Feld `IsHostileCastingAOE` | keine, Anzeige |
-| Listenverwaltung, Spalte je Aktion | keine, Anzeige |
+| Leser | Was er liest | Wirkung der Unterdrückung |
+|---|---|---|
+| `StateUpdater` → `AutoStatus.DefenseArea` (hinter `UseAoeDefense`, über `IsHostileCastingAOEForMyDefense`) | das Urteil | die gemeinte: keine Gruppenminderung auf eine Bagatelle |
+| Ley Lines, jede Schwarzmagier-Rotation (`ModifyLeyLinesPvE`, A386) | `AreaHitAnnounced` | keine: Der Kreis wartet auf jeden angekündigten Flächenangriff, weil der Spieler für ihn den Kreis verlassen kann, gleich wie hart er trifft |
+| Flamethrower, Maschinist (`FlamethrowerFits`, A380) | `AreaHitAnnounced` | keine: Der Kanal von 11 s beginnt nicht, solange ein Flächenangriff angekündigt ist, gleich wie hart er trifft |
+| die Notfall-Vollheilung des Weißmagiers | ihre eigene, mitgliedsgenaue Messung (`DataCenter.LastResortDeficit`, A1040; Konzept 07, „Der letzte Ausweg“) | keine |
+| Diagnosezeile der Gruppe, Feld `IsHostileCastingAOE` | das Urteil | keine, Anzeige |
+| Listenverwaltung, Spalte je Aktion | das Urteil | keine, Anzeige |
+
+*Warum Ley Lines und Flamethrower die Erkennung lesen (A1074):* Bis dahin lasen beide `IsHostileCastingAOE` und
+erbten mit ihm das Minderungsurteil hinter „Skip mitigation for small area casts“ (ab Werk an). Eine Fläche, die alle
+über der Schwelle der Gruppenheilung lässt, gab den Kreis und den Kanal frei, obwohl ihre Regel nach der Bewegung fragt,
+nicht nach der Höhe des Treffers. *Im Kampf:* Der Schwarzmagier legt Ley Lines nicht mehr unter einen kleinen Raidwide,
+nach dem er laufen muss, und verliert den Kreis nicht; der Maschinist beginnt Flamethrower nicht in einen solchen hinein.
+*Preis:* Vor einem kleinen Flächenangriff kommen beide bis zu seiner Landung später; mit der Zeitleiste von BossMod auch
+in dem Fenster davor („Area mitigation lead time“, ab Werk 5 s). *Gegenthese:* „Ein kleiner Raidwide verlangt keine
+Bewegung.“ Das sagt die Höhe des Treffers nicht: Sie misst Schaden, nicht den Ort danach, und A386 begründet die Sperre
+mit dem Ort. Hält die Gegenthese für einen Inhalt, kostet die Sperre dort nur die Verzögerung oben.
 
 **Ein dritter wirksamer Leser wurde erwogen und wieder abgetrennt, und das ist der Grund für
 `IsHostileCastingAreaUnrated`.** Die Vorausheilung sollte zunächst dieselbe Frage lesen. Sie arbeitet

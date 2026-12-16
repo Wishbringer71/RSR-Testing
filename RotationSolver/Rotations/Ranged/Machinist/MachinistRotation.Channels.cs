@@ -52,14 +52,14 @@ public partial class MachinistRotation
 	/// its tooltip's "Duration" from the press; Drill, with its charges, counts once it would fill up, since only then the
 	/// channel costs it time. Reassemble, Double Check and Checkmate are not waited for: the guide does not name them, and a
 	/// third of a charge lost at the cap weighs less than the channel gains on two enemies. The channel binds the player to his place and facing, so the pack stands
-	/// (<see cref="CustomRotation.DamageAreaSettled(IBaseAction, IBattleChara?)"/>), no hostile casts an area attack, and the
+	/// (<see cref="CustomRotation.DamageAreaSettled(IBaseAction, IBattleChara?)"/>), no area attack is announced however hard it hits, and the
 	/// enemies live through the channel where their time to kill is known (A380).
 	/// </summary>
 	/// <param name="wildfireHeld">The rotation keeps Wildfire back here regardless, so a ready Wildfire waits on nothing.</param>
 	/// <returns>True when Flamethrower may go out now.</returns>
 	protected bool FlamethrowerFits(bool wildfireHeld = false)
 	{
-		if (!InCombat || IsOverheated || HasExcavatorReady || HasFullMetalMachinist || DataCenter.IsHostileCastingAOE
+		if (!InCombat || IsOverheated || HasExcavatorReady || HasFullMetalMachinist || DataCenter.AreaHitAnnounced
 			|| !ActionTooltip.TryStatedDuration(FlamethrowerPvE.ID, out var duration)
 			|| (DataCenter.IsPackTimeToKillKnown && DataCenter.PackTimeToKill < duration) || !DamageAreaSettled(FlamethrowerPvE))
 		{
