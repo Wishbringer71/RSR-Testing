@@ -50,7 +50,7 @@ ENGLISH = re.compile(r"[A-Za-z0-9 ,.'’%()/:;>&+\-?!–]+")
 # A stop-word list let about 40 German quotes through on the tree of 15.12.2026; a test against the code's words alone
 # would skip an old option label whose words the code no longer uses.
 GERMAN_SHARE = 0.5
-# A quote quoting a German sentence word for word ("tu einfach was ich sage") keeps its words out of the prose set, so
+# A quote of a German sentence keeps its words out of the prose set, so
 # the share above misses it. One German function word that is no English word marks it as German; homographs such as
 # "was", "die", "in", "an", "also", "will", "den" and "mit" are left out, so an English text never holds one of these.
 GERMAN_WORDS = frozenset("""ich du er wir ihr und oder nicht ist sind der dem des das ein eine einem einen einer eines
@@ -280,7 +280,7 @@ def self_test():
             "Der Ausdruck `X.EnoughLevel && X.CanUse` und die Spur „take X - drop Y when asked“ passen.\n"  # 12 clean
             "Die Spur „take X - drop Y when the game asks“ steht nicht im Code.\n"                        # 13 D3
             "Die Spur „take 1629 - drop 0,5 when asked“ hat Zahlen.\n"                                     # 14 clean
-            "Seine Worte „tu einfach was ich sage“ und „ein Co-Tank in Gefahr“ sind deutsch.\n"           # 15 clean
+            "Seine Worte „mach das jetzt wie immer“ und „ein Co-Tank in Gefahr“ sind deutsch.\n"           # 15 clean
             "Die Option „It was never ready for use“ fehlt im Code.\n",                                    # 16 D3
             encoding="utf-8")
         (root / "docs" / "rotation-flow" / "06-fork-audit.md").write_text("Bis A12 galt.\n`docs/gone/x.md`\n",

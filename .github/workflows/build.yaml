@@ -344,6 +344,14 @@ jobs:
       - name: Check the identifiers named in the concepts exist
         run: python3 .github/scripts/audit/check_concept_identifiers.py
 
+      # Concept 20, "Aktualität der Dokumente", D2, D3, D5, D6: paths into the repository, quoted
+      # English texts, a concept's own version history and the archive's form. A document copies a
+      # fact of the code, the code changes, and nothing reports it unless this fails.
+      - name: Self-test of the document currency check
+        run: python3 .github/scripts/audit/check_doc_currency.py --self-test
+      - name: Check the documents still describe the tree
+        run: python3 .github/scripts/audit/check_doc_currency.py --strict
+
       # A document that states "default off" about a setting the code ships as on is worse than one
       # that says nothing: the next pass reads it and recommends switching on what was on all along.
       # That has happened here once. Nothing fails when it does - the sentence stays readable.
