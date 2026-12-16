@@ -86,13 +86,15 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 			+ "and recommends the safe one that scores most.\nOff: no window.")]
 	private bool RecommendCrucibleRoute { get; set; } = true;
 
-	// K7, "Ziel des Laufs" (concept 21, A804, A806): three goals, chosen in the team window; the
-	// team follows them, the board plays safe, then for the highest score, under each. It replaces "Prefer familiars that lag
+	// K7, "Ziel des Laufs" (concept 21, A804, A806; Safe win Z28, A1060, A1062; Score Z29, A1062): three goals, chosen in
+	// the team window; the team follows them. It replaces "Prefer familiars that lag
 	// behind in rank" (A579, A796), whose "off" carries over as Score.
 	[RotationConfig(CombatType.PvE, Name = "Goal of a Crucible run (also the three buttons of the team window)",
-		Tooltip = "In a fight: Level gives familiars below the board's cap the places, Safe win the full team "
-			+ "that passes safely, Score the strongest few that are safe.\nUnder every goal, safety comes before "
-			+ "points.")]
+		Tooltip = "In a fight: nothing. The team it recommends: Level gives the places to familiars below the board's cap; "
+			+ "Safe win takes the team that scores most at a size measured to carry on this board, familiars below the cap "
+			+ "only while it stays safe; Score takes the size with the most points that would have won more than half of the "
+			+ "board's counted runs.\nLevel and Safe win put safety before points; Score takes a risk while its chance to win "
+			+ "stays above one half.")]
 	private CrucibleGoal CrucibleGoal { get; set; } = CrucibleGoal.Level;
 
 	// A804: "Prefer familiars that lag behind in rank" set off carries over as the goal Score, once.

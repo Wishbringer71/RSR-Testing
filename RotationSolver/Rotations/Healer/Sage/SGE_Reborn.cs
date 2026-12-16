@@ -433,9 +433,9 @@ public sealed partial class SGE_Reborn : SageRotation
 			taurocholeHeld = true;
 		}
 
-		// Druochole waits for Taurochole while that can go. Held for want of danger, Taurochole kept Druochole back too, and
-		// the target got no heal from the sage where "Taurochole as a heal only on a target in danger" gives him the
-		// smaller heals (A405).
+		// Druochole waits for Taurochole while that can go. Taurochole held for the last resort lets Druochole through:
+		// otherwise the target gets no heal from the sage where "Taurochole as a heal only as the last resort" gives him
+		// the smaller heals (A405).
 		if ((!TaurocholePvE.EnoughLevel || TaurocholePvE.Cooldown.IsCoolingDown || taurocholeHeld) && DruocholePvE.CanUse(out act))
 		{
 			return true;
