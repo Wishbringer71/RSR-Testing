@@ -43,19 +43,8 @@ Zwei Achsen, und jede Regel steht an genau einer Stelle:
     Der Index (`README.md`, „Inhalte") nennt je Inhalt die Abschnitte.
 - **Übrige Konzepte** nach ihrer Frage, ohne Ebene: `04` (Umbau), `05` und `14` (Aktionsabdeckung, Abhängigkeiten),
   `06` (Archiv), `10` (Barriere des Dunkelritters), `12` (Searing Light), `15` und `16` (fremde Werkzeuge), `17`
-  (Maschinist), `18` (Einstellungen), `19` (Audit), `20` (diese Ordnung), `24` (Struktur und Kosten des Codes).
-
-## Der Bestand vor der Ordnung
-
-Erhoben am 07.11.2026:
-
-- 19 Konzepte, 18.345 Zeilen. `01-jobs.md` allein 3.179: Blaumagier 492, Beastmaster 2.246, davon das Crucible 1.062.
-  `03-universal.md` 1.607, davon die Tiefen Gewölbe 158.
-- Inhaltsthemen über die Konzepte verteilt (Treffer je Datei): Crucible 01 (70) und 03 (10), Masked Carnivale 01 (11),
-  Tiefe Gewölbe 03 (8), Occult Crescent in acht Konzepten (je 1 bis 3), Savage in sieben, Dungeon in zwölf.
-- Verweise: 511 Code-Kommentare der Form „concept NN", davon rund 30 auf Abschnitte, die umziehen (Crucible, Carnivale,
-  Tiefe Gewölbe); 704 Nennungen im Archiv; 25 in den Ausnahmen fester Werte. Die Prüfskripte lesen
-  `docs/rotation-flow/*.md` flach.
+  (Maschinist), `18` (Einstellungen), `19` (Audit), `20` (diese Ordnung), `24` (Struktur und Kosten des Codes), `26`
+  (Charakterwerte und Materia).
 
 ## Wirkung im Kampf
 
@@ -63,8 +52,8 @@ Mittelbar. Eine Regel, die im Abschnitt eines Jobs steht, sucht niemand für den
 Fall dort auffällt. Beispiele, an denen die Regel zu spät oder doppelt stand: der Fernkampf-Rückfall beim Annähern
 (A605, für fünf Nahkämpfer, steht in `03` C4), die Tinktur außerhalb des Kampfes (A433, bei Upstream in drei Rotationen,
 zentral in `03`), die Zielart ohne Tank und Heiler (A541, für Beastmaster und Blaumagier, steht in `03`). Die Ordnung
-nach Ebenen besteht also schon für die meisten Regeln; was fehlt, sind die Inhalte als eigene Achse und ein Index,
-der beide Achsen zeigt.
+nach Ebenen bestand schon für die meisten Regeln; es fehlten die Inhalte als eigene Achse und ein Index, der beide
+Achsen zeigt (beides gebaut, A648).
 
 ## Warum diese Ordnung
 
@@ -73,8 +62,8 @@ der beide Achsen zeigt.
 - **0 – nichts:** Die Konzepte bleiben, wie sie sind.
 - **A – volle Hierarchie in Verzeichnissen:** je Ebene ein Verzeichnis (alle, Rollen, Paare, Jobs, Inhalte), jede Regel
   aus `07` bis `13` an ihre Ebene verschoben, jeder Job eine Datei.
-- **B – Inhalte als eigene Konzepte, Index mit beiden Achsen:** Die drei Inhalte mit eigenem Regelwerk ziehen aus `01`
-  und `03` in eigene Konzepte; der Index zeigt Ebenen und Inhalte; die Paar-Stufe bleibt begründet leer; Code-Verweise
+- **B – Inhalte als eigene Konzepte, Index mit beiden Achsen:** Die Inhalte mit eigenem Regelwerk (bei der Entscheidung
+  drei: Crucible, Carnivale, Gewölbe) ziehen aus `01` und `03` in eigene Konzepte; der Index zeigt Ebenen und Inhalte; die Paar-Stufe bleibt begründet leer; Code-Verweise
   auf die umgezogenen Abschnitte werden umgeschrieben, und eine Prüfung hält jeden Code-Verweis „concept NN, "Titel"" an
   einer Überschrift der Datei NN.
 - **C – nur der Index:** wie B, ohne Umzug.
@@ -85,7 +74,7 @@ der beide Achsen zeigt.
   dem Beastmaster; wer eine Regel eines Inhalts sucht (Dungeon, Occult Crescent), öffnet bis zu zwölf Dateien.
 - **A:** Stärke – jede Ebene hat ihren Ort. Schwäche – die Ketten der Kampfantwort (`08` verbindet Heilung, Barriere,
   Minderung über alle Rollen) zerfielen in Rollendateien, dieselbe Kette an drei Stellen, gegen die Vorgabe vom
-  01.10.2026; die Prüfskripte lesen keine Unterverzeichnisse; 511 Code-Verweise und alle Abschnittstitel müssten
+  01.10.2026; die Prüfskripte lesen keine Unterverzeichnisse; 511 Code-Verweise (gezählt am 07.11.2026) und alle Abschnittstitel müssten
   umziehen. Bedrohung – jeder Verweis, der beim Umzug übersehen wird, zeigt auf einen Abschnitt, den es dort nicht mehr
   gibt, und nichts schlägt an.
 - **B:** Stärke – die drei Inhalte, die ein eigenes Regelwerk tragen, stehen für sich und werden unter ihrem Namen
@@ -111,28 +100,22 @@ der beide Achsen zeigt.
   Regel geschrieben und gesucht wird. Messbar ist das am Index und an der Prüfung der Verweise; ein falscher Verweis
   fällt in der CI auf. Für den Auftrag – Regeln auffindbar machen – nicht widerlegt; der Preis ist ein Umzug.
 
-## Der Umzug
+## Wie die Ordnung gehalten wird
 
-Umgesetzt am 07.11.2026 (A648):
-
-1. `21-crucible.md` aus `01` (Beastmaster, ab „Crucible of the Unbroken"), `22-masked-carnivale.md` aus `01`
-   (Blaumagier, „Masked Carnivale", „Satz je Stufe aus den Stufenführern", „Schwäche und Immunität der Stufe"),
-   `23-deep-dungeons.md` aus `03` (die drei Abschnitte „Tiefe Gewölbe"). Text unverändert, davor ein Kopf mit Leitfrage und
-   dem Verweis auf die Ebene, auf der er aufbaut; an der alten Stelle ein Satz mit dem Verweis.
-2. Index: Ebenen-Tabelle und Inhalte-Tabelle in `README.md`.
-3. Code-Verweise auf die umgezogenen Abschnitte umschreiben; neue Prüfung `check_concept_refs.py`: Jeder Code-Kommentar
-   „concept NN, "Titel"" nennt eine Überschrift oder einen fetten Absatztitel der Datei NN; Selbsttest gegen einen
-   konstruierten falschen Verweis.
-4. Archiv bleibt, wie es ist: Es ist die Geschichte; `archive.py` findet die Konzepte eines Eintrags durch Suche in
-   allen Dateien, auch in den neuen.
-5. TODO-Einträge, deren *Konzept:* auf einen umgezogenen Abschnitt zeigt, auf die neue Datei.
+- Der Index (`README.md`) zeigt beide Achsen: Ebenen und Inhalte, je Inhalt die Abschnitte.
+- `check_concept_refs.py` hält jeden Code-Kommentar „concept NN, "Titel"" an einer Überschrift oder einem fetten
+  Absatztitel der Datei NN; ein umbenannter oder umgezogener Abschnitt bricht den Lauf.
+- Wohin eine neue Regel gehört, sagt `.claude/rules/konzepte.md` nach dieser Ordnung; ein neues Konzept steht im selben
+  Zug im Index.
+- Die Inhaltskonzepte `21`, `22` und `23` entstanden durch Umzug aus `01` und `03`, `25` als eigenes Konzept; Erhebung
+  vor dem Umzug und seine Schritte: A648.
 
 ## Aktualität der Dokumente
 
 Sein Auftrag (15.12.2026): „alle md-dateien auf github kritisch auf aktualität im vollen loop prüfen. auch auf struktur,
 gesamtheilichkeit, kausalität und unnötige hinweise die nichts mit deren aufgabe zu tun haben“ und „ursache finden,
 warum überhaupt altersdrift entstand und beseitigen“. Dieser Abschnitt trägt die Ursache und ihre Durchsetzung; der
-Abgleich selbst steht im Archiv (A1070 und folgende).
+Abgleich selbst steht im Archiv (A1070, A1076).
 
 **Wirkung im Kampf:** mittelbar, über die nächste Entscheidung. Ein Konzept, das einen überholten Stand trägt, ist die
 Grundlage des nächsten Loops: Konzept 04 nannte die Prüfung der Landepunkte „ab Werk aus“, obwohl sie an ist, und
@@ -141,8 +124,10 @@ Sacrificium (C227) neben dem berichtigten; `fork-changes-in-play.md`, das er lie
 Namen, die die Oberfläche nicht mehr zeigt. Wer danach sucht, findet die Einstellung nicht oder entscheidet auf einem
 Stand, den es nicht mehr gibt.
 
-**Befund (gemessen am 15.12.2026, Stand 31edb33e4):** Jede der 71 versionierten md-Dateien außer dem Archiv und den
-erzeugten Matrixdateien wurde ganz gelesen und gegen Code und Archiv gehalten. Die Defekte fallen in diese Klassen:
+**Befund (gemessen am 15. und 16.12.2026, ausgehend von Stand 31edb33e4):** Von den 71 versionierten md-Dateien sind 46
+Gegenstand des Abgleichs, das Archiv und die 24 erzeugten Matrixdateien nicht (gezählt am 16.12.2026). Gelesen haben
+sie Hilfsagenten, je Datei ganz nach ihrer Angabe; ihre Berichtigungen sind an Stichproben gegen Code und Archiv
+nachgeprüft (Umfang je Datei und Prüfgrad: A1076). Die Defekte fallen in diese Klassen:
 
 | Klasse | Beispiel | Ursache |
 |---|---|---|

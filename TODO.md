@@ -62,6 +62,18 @@ Patch 7.3, gelesen 16.12.2026). Dieselbe Lesart trägt der Astrologe bei Astral 
 Jobs, je Leser von `IsBurst` die Bedeutung bestimmen, voller Loop; die Aussage zur Rücklage beim Maschinisten
 (Abschnitt zur Puppensitzung, A968) dort berichtigen. *Konzept:* 03.
 
+### Kommentare schreiben Regeln einer Person zu, die Prüfung erkennt die Form nicht · R, U
+*Im Kampf:* nichts; wer den Code liest, findet statt des Grundes im Spiel eine Herkunft („The user states it as the
+condition on every hold“, dazu Zahlen, die er genannt habe, und eine eigene erfundene Zahl in `WHM_Reborn.cs`) und kann
+die Regel nicht ohne das Gespräch prüfen.
+*Ort:* unter anderem `WHM_Reborn.cs`, `WHM_Reborn.HitResponse.cs`, `WHM_Reborn.Universal.cs`,
+`ObjectHelper.HitResponse.cs`, `ObjectHelper.Universal.cs`, `ActionTargetInfo.Filtering.cs`,
+`CustomRotation_OtherInfo.HitResponse.cs`; `check_code_comments.py` kennt die Form „the user …“ nicht (Textsuche
+16.12.2026; „the user's own setting“ als Einstellung des Spielers ist keine Zuschreibung).
+*Nächster Schritt:* jede Fundstelle der Klasse (auch „he“, „his“, „I“) als Grund im Spiel umschreiben, Herkunft per
+A-Nummer; das Prüfskript um die Form erweitern, Selbsttest beider Seiten (Zuschreibung, Einstellung des Spielers).
+*Konzept:* `.claude/rules/code.md`, „Kommentare“.
+
 ## Technische Schuld
 
 Ohne Wirkung im Kampf oder bewusst eingegangen; je Kosten und Auflösungsbedingung.

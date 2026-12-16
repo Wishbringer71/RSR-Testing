@@ -57,12 +57,8 @@ WHMs Regen und ASTs Aspected Benefic sind HoTs und ticken ihre Dauer ab; für
 sie trägt derselbe Helfer und bleibt. **Nur SGE war betroffen, Feature
 entfernt.**
 
-**Stand 03.10.2026:** Seit A184 (28.09.2026) gibt es die Pull-Barriere des Weisen
-wieder, als Option `UsePreEukrasianDiagnosis`, seit 03.10.2026 ab Werk an (A251). Anlass ist seine V1-Vorgabe
-(27.09.2026, Konzept 15): „schild bei schildheilern … mit regelmäßiger erneuerung bei
-ablauf/verfall solange walltowall läuft". Sie erneuert bei jedem Bruch, also
-genau wie oben beschrieben — das verlangt seine Vorgabe ausdrücklich, und den MP-Preis nimmt sie an. Die
-Entfernung oben traf eine Barriere, die niemand verlangt hatte.
+Die Pull-Barriere des Weisen kam später auf seine Vorgabe zurück (A184, A251); ihr geltender Stand steht in
+Konzept 01, „SGE“, und in `docs/fork-changes-in-play.md`.
 
 ### 2.2 Weakness-Schwellenfaktor heilte praktisch immer
 
