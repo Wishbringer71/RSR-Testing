@@ -32343,6 +32343,35 @@ verhindert den zweiten.
 - *Prüfgrad:* Selbsttests beider Skripte (gegen konstruierte Repositories), dazu der Regressionsfall gegen die alte Form.
   Der Sitzungsbrief wurde einmal laufen gelassen. Der Selbsttest von `lsp_query` lief gegen csharp-ls.
 
+### A1083 · Das Register der Prüfrunden: kein Grund, es liegen zu lassen (16.12.2026)
+
+- *Anlass, sein Auftrag (16.12.2026):* „liefere begründung für review_rounds.json. im vollen loop mit antithese“.
+- *Befund:* Ich hatte das Register seit A1076 nicht committet und zweimal mit einer „Projektregel“ begründet, es nie zu
+  committen. Diese Regel gibt es nicht. Der Docstring von `review_once.py` nennt die Datei „versioned, so they hold
+  across sessions“, und sie war bis zum 15.12. achtmal committet. Die „Regel“ entstand in der Zusammenfassung meines
+  Verlaufs: Aus dem Satz in A1076 „Die Datei ist nicht committet“, einer Zustandsangabe, wurde „NIE stagen“.
+- *Inhalt der Änderung, gemessen gegen den heutigen Fingerabdruck der Anforderungen:*
+  - Konzept 07, `6e3d0399f729ced9`: die echte Runde aus A1077, gleich dem heutigen Fingerabdruck. Sie sperrt eine zweite
+    Runde für A1077.
+  - Konzept 20, `5134657dbb73dfeb`, und Konzept 21, `be8dac98d38b64ba`: falsch (A1076, Aufträge zum md-Abgleich).
+    Heute lauten die Fingerabdrücke `a38056b185805866` und `e9da36d5c4e5059d`; die beiden Einträge sperren also nichts.
+- *Preis des Liegenlassens:* Ging der Container verloren, war auch die echte Runde zu Konzept 07 verloren, und eine
+  neue Sitzung hätte eine zweite Runde für A1077 zugelassen (gegen A815).
+- *Antithesen:*
+  - (1) Nicht committen halte falsche Einträge aus dem Register. Für die zwei falschen stimmt das. Es opfert aber den
+    echten Eintrag, und das Entfernen der falschen erreicht dasselbe ohne diesen Preis.
+  - (2) Das Register sei Zustand der Sitzung. Widerlegt durch den Docstring und die Versionsgeschichte.
+  - (3) Einträge aus einem Kontrollregister zu entfernen, sei Manipulation. Die zwei Einträge beschreiben Runden, die
+    nie stattfanden. Sie zu entfernen stellt den wahren Stand her und hebt keine wirksame Sperre auf. Die einzige
+    wirksame Sperre, die für Konzept 07, wird mit dem Commit erst dauerhaft.
+  - Gegenprobe: Einer der Abgleich-Aufträge könnte doch eine Prüfung von Konzept 21 gewesen sein. Der Auftrag war
+    Aktualität nach K1 bis K10 und kein Angriff auf Anforderungen oder tragende Annahmen. Die Gegenprobe hält nicht.
+- *Umgesetzt:* Den Eintrag für Konzept 07 committet, die zwei falschen Einträge entfernt. Meine Frage an ihn, ob ich
+  das tun soll, war falsch: Es ist mein Hilfsmittel (CLAUDE.md, „Vorlagen an ihn“).
+- *Klasse:* `review_once.py` zählt jeden Agent-Auftrag mit einem Prüfwort als Runde für jedes Konzept, das der Auftrag
+  nennt. Ein Fehlgriff dabei sperrt nicht, er schreibt still einen falschen Eintrag, und der sperrt später eine echte
+  Runde. Das stand seit A1076 fest und fehlte im TODO. Jetzt steht es unter „Defekte“.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
@@ -32755,3 +32784,4 @@ geben den Stand vom 14.10.2026 wieder.
 | C255 | A1073 (15.12.2026): „der Selbsttest verlangt Verweise auf ein erzeugtes Symbol“ als Behebung von `lsp_query.py` | Widerrufen in A1075: Die Symbolsuche von csharp-ls erfasst keine erzeugten Dateien, Verweise über den Namen finden nie eines; der Selbsttest prüft den Hover | `lsp_query.py` |
 | C256 | A968 (21.11.2026): die Ablehnungen „Cooldown:ChargesKept“ des Maschinisten seien die gewollte Rücklage einer Ladung für den Burst, kein Defekt | Widerrufen in A1078: Die Rücklage hielt bis kurz vor dem Überlaufen, nicht für den Burst, und griff nur, weil `IsBurst` in jener Sitzung falsch war; mit „Burst automatically“ verbrauchte der Maschinist jede Ladung sofort | Konzept 03, K6 |
 | C257 | A1075 (16.12.2026): der Selbsttest von `lsp_query.py` mit der unmöglichen Bedingung „zwei Projekte“ sei nach der REGEL nicht anzupassen und ihm zu benennen | Widerrufen in A1082: Er ist mein Prüfmittel; einen nachweislich falschen Fall berichtige ich selbst und gleich streng (A841). Berichtigt, bestanden | — |
+| C258 | A1076 (16.12.2026) und meine Berichte an ihn vom 16.12.2026: `review_rounds.json` werde nach Projektregel nie committet | Widerrufen in A1083: Eine solche Regel gibt es nicht. Das Register ist laut `review_once.py` versioniert; die echte Runde für Konzept 07 ist jetzt committet, die zwei falschen Einträge sind entfernt | — |

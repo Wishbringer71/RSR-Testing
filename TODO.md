@@ -28,7 +28,11 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 ## Defekte
 
-Keine.
+- **Register der Prüfrunden zählt Aufträge, die keine Prüfrunde sind.** Ohne Wirkung im Kampf, aber auf die Prüfung
+  von Konzepten, die über Leben und Tod eingreifen: Ein Agent-Auftrag, der ein Prüfwort und einen Konzeptpfad enthält,
+  wird still als Runde eingetragen. Dieser Eintrag sperrt später die echte unabhängige Runde, und das Konzept geht dann
+  ungeprüft hinaus. Ort: `review_once.py`, `decide`. Nächster Schritt: Anforderung in Konzept 24 und eine Bauart, bei
+  der ein Fehlgriff abweist statt still einzutragen. Archiv A1076, A1083.
 
 ## Offene Arbeit
 
