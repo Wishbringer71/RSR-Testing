@@ -32468,6 +32468,56 @@ verhindert den zweiten.
   - Ob die Klausel in langen Sitzungen hält, misst sie nicht.
   - `check_rule_files.py` ist grün.
 
+### A1086 · Alle Konzepte einzeln auf Fehler geprüft, Schritt 1: Vorgehen; Konzepte 17, 19 und 20 (16.12.2026)
+
+- *Auftrag:* seiner vom 16.12.2026: „alle konzepte erneut kritisch auf fehler prüfen. ich meine ALLE konzepte. im
+  vollen kritischen loop mit antithese zu jedem thema. dann audit pro konzept, danach vergleich code vs. konzepte im
+  vollen kritischen loop“.
+- *Eigener Fehler und seine Rügen:* Ich plante, Fehlerprüfung, Audit und Codevergleich in einem Durchgang je Abschnitt
+  zu erledigen, bündelte kleine Konzepte zu Paketen und zog Audit-Punkte in den Auftrag für Schritt 1. Seine Worte:
+  „erst konzepte einzeln prüfen auf fehler. das hat zunächst gar nichts mit dem code zu tun. der vergleich code zu den
+  dann korrigierten konzepten ist der zweite teil. vermische das nicht ungefragt“; „dein zusammenfügen von aufgaben ist
+  auch nicht autorisiert“. Folge: drei getrennte Schritte in seiner Reihenfolge, ein Konzept je Auftrag; neuer Punkt in
+  `CLAUDE.md`, „Wenn er etwas sagt“.
+- *Seine Vorgabe während der Arbeit:* „konzepte haben inhaltlich komplett zu sein und nicht irgendwas zitieren“, „nach
+  urteilsstil“; auf meinen Eintrag als neue Vorgabe: „das waren alles schon gegebene vorgaben“. Geprüft: Der
+  Urteilsstil ist seine Vorgabe vom 08.09.2026 (A33) und stand in `konzepte.md`; dass eine Aussage ihren Inhalt selbst
+  trägt statt eines Verweises, stand dort nicht ausdrücklich. Der Punkt „Urteilsstil“ in `konzepte.md` trägt es jetzt:
+  Ein Verweis oder Zitat belegt den Inhalt und ersetzt ihn nie. Das Kriterium gehört zu Schritt 1 (Art „Inhalt fehlt“).
+- *Seine Frage, mit „danach“ gestellt:* was Herkunfts-, Fassungs- und Datumsangaben in den Regeln zur Regeleinhaltung
+  beitragen. Steht als offene Arbeit im TODO („Herkunfts-, Fassungs- und Datumsangaben in den Regeln“); beantwortet
+  wird sie nach dieser Prüfung.
+- *Verfahren Schritt 1:* 26 Konzepte, an Abschnittsgrenzen in 53 Abschnitte von höchstens rund 80 KB geteilt, nie über
+  ein Konzept hinweg. Je Abschnitt liest ein frischer Hilfsagent Zeile für Zeile, ohne Code, und schreibt einen
+  Bericht: je Thema Aussage, Prämissen, drei Antithesen, Fehlersuche (Logik, Rechnung, Spielmechanik, Widerspruch,
+  Einheiten, Vorgaben, Mehrdeutigkeit, fehlender Inhalt). Die kleinen Konzepte 17, 19 und 20 habe ich selbst gelesen.
+  Jeden Befund prüfe ich an Konzept und Quelle, bevor ich das Konzept ändere. Die Aufträge tragen „Keine Prüfrunde“:
+  Es ist die von ihm angeordnete Neuprüfung aller Konzepte, nicht die eine Runde eines unabhängigen Prüfers vor einer
+  Auslieferung; `review_rounds.json` zählt sie deshalb nicht.
+- *Konzept 20 (6 Befunde, 2 mittel):* Die Liste „Nur im Index“ nannte „Endgegner“ ohne Zeile im Index und die
+  Phantom-Aktionen in anderen Konzepten als der Index (jetzt nennt sie nur der Index). Gegenthese 3 der Ordnung hieß
+  „nicht widerlegt“ bei Ergebnis B (jetzt: widerlegt für den Auftrag, im Kampf mittelbar). K8 und K10 hatten keine
+  Anforderung (jetzt D11, D12, beide Textregeln mit ihrer Grenze). Der Grund für die Ein-Job-Konzepte 10, 12, 17 und
+  der bleibende Preis der Gegenthesen 2 und 3 der Aktualität fehlten.
+- *Konzept 19 (6 Befunde, 3 mittel):* Die Tabelle nannte Befunde nur als Archivnummer; je Zelle steht jetzt, was falsch
+  war und was gilt. Die Abweichung von Text und Code beim Pictomancer (A411) stand als „Bleibt“; nach der Definition
+  in `archiv-todo.md` ist sie ein Defekt, jetzt im TODO. „Lassen sich hier nicht belegen“ für Upstreams
+  begegnungsspezifische Sonderfälle war eine Grenze ohne ausgeschöpfte Quellen (BossMod-Module, FFLogs), jetzt im TODO.
+  Der Sachstand trägt Datum und Einschränkungen; der Ninja-Befund aus A400 fehlte unter „Bleibt“.
+- *Konzept 17 (7 Befunde, 3 mittel):* Der Gewinn des Haltens stand brutto: Die Tabelle zeigt für das Halten zehn statt
+  elf Reassembles, der fehlende ist 485 Potenz-Gegenwert wert; im Gleichtakt der Buffs ist das Halten netto ein Verlust
+  (−300), 30 s versetzt +440, 70 s versetzt +1110. O5 (unter liegendem Buff auch auf Drill) war nur mit der Größe des
+  Gewinns verworfen, ohne Preis im Kampf, und das eigene Trankfenster fehlte als Lage; beide hängen nicht an fremdem
+  Verhalten und stehen jetzt als „Offen“ im Konzept und im TODO. „1 bis 4 Prozent“ war 1,1 bis 3,0; die Karten des
+  Astrologen fehlten. Die Entscheidung gegen das Halten für fremde Buffs bleibt und ist durch die Nettozahlen stärker.
+- *Eigener Fehler beim Einarbeiten:* Die Zeile zu A393 in Konzept 19 schrieb ich zuerst aus dem Titel des Eintrags
+  falsch herum; am Eintrag berichtigt, bevor sie committet war.
+- *Quellen:* Job-Guide (na.) der Jobs Maschinist, Dragoon, Gelehrter, Astrologe, Barde, Beschwörer, Rotmagier, Mönch,
+  Piktomant, Tänzer, Ninja, Schnitter, 16.12.2026, wörtlich gelesen: alle Werte der Tabelle in Konzept 17 bestätigt.
+  xivapi v2, `TerritoryType` 174 und 1178: `TerritoryIntendedUse` 8. `reassemble_buff_model.py`, Lauf vom 16.12.2026.
+- *Prüfgrad:* Lesen gegen Quellen und Archiv, Rechnungen am Modell nachgerechnet; kein Code gelesen (Schritt 3). Die
+  Berichtigungen hat kein zweiter Leser gesehen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

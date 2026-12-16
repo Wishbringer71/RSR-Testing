@@ -37,14 +37,16 @@ Zwei Achsen, und jede Regel steht an genau einer Stelle:
     nur Blaumagier), die Tiefen Gewölbe (`23-deep-dungeons.md`, alle Jobs), PvP (`25-pvp.md`, alle Jobs mit PvP: eigene
     Aktionen je Job, eigene Zustände, Spieler als Gegner). Jedes trägt Bretter, Stufen oder Böden,
     Gegenstände und Fenster, die es nur dort gibt, auf hunderten Zeilen.
-  - *Nur im Index:* Dungeons, Endgegner, Savage und High-End, Unreal, Occult Crescent, Eureka und Bozja. Ihre Regeln
-    sind Lagen einer allgemeinen Regel (der Pull in `09`, die Tinktur in High-End-Inhalten in `03`, Phantom-Aktionen in
-    `03`, `07`, `08`, `11`, `13`); aus ihnen ein eigenes Konzept zu bauen, hieße die Regel zu teilen oder zu kopieren.
-    Der Index (`README.md`, „Inhalte") nennt je Inhalt die Abschnitte.
+  - *Nur im Index:* Dungeons, Savage und High-End, Unreal, Occult Crescent, Eureka und Bozja. Ihre Regeln
+    sind Lagen einer allgemeinen Regel (etwa der Pull in `09`, die Tinktur in High-End-Inhalten in `03`); aus ihnen ein
+    eigenes Konzept zu bauen, hieße die Regel zu teilen oder zu kopieren. Welche Abschnitte je Inhalt gelten, nennt
+    allein der Index (`README.md`, „Inhalte").
 - **Übrige Konzepte** nach ihrer Frage, ohne Ebene: `04` (Umbau), `05` und `14` (Aktionsabdeckung, Abhängigkeiten),
   `06` (Archiv), `10` (Barriere des Dunkelritters), `12` (Searing Light), `15` und `16` (fremde Werkzeuge), `17`
   (Maschinist), `18` (Einstellungen), `19` (Audit), `20` (diese Ordnung), `24` (Struktur und Kosten des Codes), `26`
-  (Charakterwerte und Materia).
+  (Charakterwerte und Materia). `10`, `12` und `17` sind Einzelfragen je eines Jobs; nach der Regel „steht beim Job“
+  gehörten sie in `01`. Sie stehen für sich, weil sie vor dieser Ordnung entstanden sind und jede eine ganze
+  Entscheidung mit Optionen, Modell und Ausgeschlossenem trägt; der Index führt sie in der Zeile „Job“.
 
 ## Wirkung im Kampf
 
@@ -96,9 +98,10 @@ Achsen zeigt (beides gebaut, A648).
   Index.
 - *2 – Option falsch, A ist richtig:* Die volle Hierarchie folgt dem Wortlaut seines Auftrags. Sie bricht aber die
   Kampfantwort in Rollendateien und kopiert die Kette; sein Auftrag sagt „immer da, wo bedarf besteht". Widerlegt.
-- *3 – Ausgeliefert, und nichts ändert sich:* Im Kampf ändert der Umzug nichts unmittelbar; er ändert, wo die nächste
-  Regel geschrieben und gesucht wird. Messbar ist das am Index und an der Prüfung der Verweise; ein falscher Verweis
-  fällt in der CI auf. Für den Auftrag – Regeln auffindbar machen – nicht widerlegt; der Preis ist ein Umzug.
+- *3 – Ausgeliefert, und nichts ändert sich:* Widerlegt für den Auftrag, Regeln auffindbar zu machen: Der Umzug
+  ändert, wo die nächste Regel geschrieben und gesucht wird, messbar am Index und an der Prüfung der Verweise (ein
+  falscher Verweis fällt in der CI auf). Im Kampf ändert er unmittelbar nichts; das trifft zu und ist die Wirkung, die
+  „Wirkung im Kampf“ als mittelbar nennt. Der Preis ist ein Umzug.
 
 ## Wie die Ordnung gehalten wird
 
@@ -171,6 +174,8 @@ nachgeprüft (Umfang je Datei und Prüfgrad: A1076). Die Defekte fallen in diese
 | D8 | Eine Tatsache steht einmal; jede andere Stelle verweist auf sie | Textregel (`konzepte.md`) | – nicht maschinell entscheidbar: dieselbe Tatsache in anderen Worten findet keine Textsuche |
 | D9 | Ein Upstream-Sync lässt die Prüfungen D1 bis D6 laufen | Pre-Push-Gate, das sie samt der übrigen Prüfungen ausführt | – |
 | D10 | Jede Änderung des Forks an einer öffentlichen oder geschützten Deklaration eines öffentlichen Typs unter `RotationSolver/` seit dem letzten Fork-Release nennt ihren Namen in `CHANGELOG.md` oberhalb des Abschnitts dieses Releases (A1063, A1080) | `check_changelog_surface.py`, im Pre-Push-Gate; ein Release geht nur von einem gepushten Commit aus | eine Änderung, deren Deklaration über mehrere Zeilen läuft und deren erste Zeile gleich bleibt; geerbtes Verhalten ohne geänderte Deklaration; ob der Eintrag stimmt |
+| D11 | Schließt ein Loop einen Punkt, zieht derselbe Zug jede Konzeptstelle nach, die ihn offen oder in Arbeit nennt (K8) | Textregel (`archiv-todo.md`: Suche nach dem Titel des Punkts und nach „offen“); die Wendung „(in Arbeit, A…)“ hält D5 | – nicht maschinell entscheidbar: ein Arbeitsstand in anderen Worten („entschieden, nicht gebaut“, „künftig“) ist von einer geltenden Aussage nicht zu trennen |
+| D12 | Eine Regel, die in jeder Lage gilt, steht in `CLAUDE.md`, jede andere in der Regeldatei ihres Anlasses (K10, U4) | Textregel (`regeldateien.md`); `check_rule_files.py` hält, dass jede Regeldatei in der Lesetabelle steht und ihre Pfadregel Dateien trifft | ob eine Regel an ihrem Anlass steht: Das hängt an ihrem Inhalt |
 
 **Warum so:**
 
@@ -201,7 +206,9 @@ nachgeprüft (Umfang je Datei und Prüfgrad: A1076). Die Defekte fallen in diese
 - *2 – Option falsch, die Listen wachsen, bis jemand sie abschaltet:* Das war der Grund für den bloßen Bericht. Die
   Liste ist aber endlich (fremde Werkzeuge, Spieltexte), jeder Eintrag nennt seine Herkunft, und ein Eintrag ohne
   Nennung scheitert; sie wächst nur mit neuen Zitaten fremder Quellen. Nicht widerlegt bleibt der Aufwand je neuem
-  fremdem Zitat; er ist der Preis.
+  fremdem Zitat; er ist der Preis, und keine Konstruktion beseitigt ihn, weil die Herkunft eines fremden Texts aus dem
+  Text nicht zu erraten ist.
 - *3 – Ausgeliefert, und nichts ändert sich:* D1 bis D6 erfassen Form, nicht Inhalt. Ein Satz, der falsches Verhalten
   beschreibt (K7, K8 und die übrigen Befunde zum Verhalten), bleibt grün. Dagegen hilft nur das Lesen gegen den Code
-  beim Bearbeiten einer Stelle; D8 verringert die Zahl der Stellen. Nicht widerlegt; benannt als Grenze.
+  beim Bearbeiten einer Stelle; D8 verringert die Zahl der Stellen. Nicht widerlegt; benannt als Grenze, die keine
+  Textprüfung aufhebt: Ob ein Satz das Verhalten des Codes trifft, entscheidet nur der Vergleich mit dem Code.

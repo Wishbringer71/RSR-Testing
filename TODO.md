@@ -28,11 +28,38 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 ## Defekte
 
-Keine.
+### Pictomancer: Farbgrenze unter Hyperphantasia · N
+
+„Paint overcap protection limit … (Setting is ignored when you have Hyperphantasia)“: Der Code setzt die Grenze nur
+unter Starry Muse aus. Hyperphantasia (30 s) kann Starry Muse (20 s) überdauern; mit gesenkter Grenze fällt Holy in
+White dann entgegen dem Text. Ab Werk (5) kein Unterschied. Ort: `PCT_Reborn`, `SpendPaint`. Nächster Schritt: im Loop
+klären, welches Verhalten im Kampf besser ist, dann Text oder Code angleichen. Konzept 19, Zeile „Damage Dealer“.
 
 ## Offene Arbeit
 
-Keine.
+### Herkunfts-, Fassungs- und Datumsangaben in den Regeln
+
+Seine Frage vom 16.12.2026, gestellt mit „danach“ (nach der laufenden Prüfung aller Konzepte): „was sollen solche
+hinweise in den regeln, die auf ursprünge verweisen und auf regelversionierungen oder datum? … Was hilft das bei der
+regeleinhaltung?“, am Beispiel der Zeile „Ausgang: Fassung V5i …“ unter der REGEL in `CLAUDE.md`. Ohne Wirkung im
+Kampf; jede solche Angabe kostet Kontext in jeder Sitzung. Nächster Schritt: ihm die Frage beantworten (welche Angabe
+eine Entscheidung beim Arbeiten ändert, welche nicht); danach, was er dazu aufträgt. Maßstab: `regeldateien.md`
+(„Jede Regel hier ändert eine Entscheidung beim Arbeiten“).
+
+### Maschinist: Reassemble unter liegendem Buff und im eigenen Trankfenster · N
+
+Konzept 17 verwirft „im liegenden Gruppenbuff Reassemble auch auf Drill“ (O5) nur mit der Größe des Gewinns, ohne
+einen Preis im Kampf zu nennen, und betrachtet das eigene Trankfenster nicht (The Balance: „Reassemble charges can be
+held for a pot window at two minutes“) – beides hängt nicht am Verhalten anderer Spieler. Im Kampf: höchstens ein
+Reassemble mehr im Buff je zehn Minuten (O5, Modell); für den Trank nicht gerechnet. Nächster Schritt: voller Loop am
+Modell (`reassemble_buff_model.py`, um das Trankfenster erweitert; mehrere Ziele, weil Chain Saw und Excavator den
+garantierten Treffer auf mehrere legen), dann Konzept 17, dann Code.
+
+### Begegnungsspezifische Sonderfälle von Upstream ungeprüft · N, U
+
+Die Sonderfälle für M10S, M11S, Orbonne, Lakshmi und Lich in `DataCenter` sind gelesen, nicht gegen ihre Kämpfe
+geprüft (Konzept 19, Zeile „`DataCenter`, inhaltlich“). Nächster Schritt: je Sonderfall das BossMod-Modul und, wo
+vorhanden, einen FFLogs-Report des Kampfes dagegenhalten; was nicht stimmt, als Defekt erfassen.
 
 ## Technische Schuld
 

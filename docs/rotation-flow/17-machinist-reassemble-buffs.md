@@ -8,8 +8,11 @@ frühere Empfehlung in C105. Vorgeschichte: Konzept 16, Maschinist.
 
 ## Entscheidung
 
-**Nein. Reassemble fällt auf das nächste Werkzeug; RSR hält keine Ladung für fremde Buffs und reagiert
-auch nicht auf einen liegenden Buff mit einer anderen Werkzeugwahl.** Nicht gebaut (A246).
+**Nein. Reassemble fällt auf das nächste Werkzeug; RSR hält keine Ladung für fremde Buffs.** Nicht gebaut (A246).
+
+**Offen** sind die zwei Fälle, die nicht am Verhalten anderer Spieler hängen: unter einem liegenden Buff Reassemble
+auch auf Drill (O5) und eine Ladung für das eigene Trankfenster. Beide sind nicht gebaut und nicht zu Ende geprüft
+(Abschnitt „Offen“; TODO, „Maschinist: Reassemble unter liegendem Buff und im eigenen Trankfenster“).
 
 **Sein Auftrag (01.10.2026):** prüfen, „wer alles in der gruppe ist und gruppenbuffs liefern kann, wie häufig diese
 gecasted werden könnten und wie die abklingzeit wäre, und welcher der gerade möglichen gruppenbuffs den größten
@@ -21,18 +24,18 @@ effekt hat … wie optimaler schaden erzielt werden kann vs. den nachteilen eine
   in `CLAUDE.md`: „Das Verhalten anderer Spieler ist eine Annahme, nie ein tragender Grund." Auch ein gemessener Takt –
   derselbe Buff zweimal im Abstand seiner Abklingzeit gesehen – sagt fremdes Verhalten voraus, statt es zu sehen. Ohne
   fremde Buffs gibt es keinen Gewinn; die Abhängigkeit ist das Wesen der Regel.
-- **Der Gewinn liegt im Promillebereich:** 0,1 bis 0,5 % in vollen Gruppen, höchstens 0,2 % in seinen leichten Gruppen
-  mit null bis zwei Buff-Jobs (Abschnitte „Die Gruppenbuffs (Spieldaten)" und „Grenzen der Zahlen", angenommene Spielerwerte). Ein Gewinn dieser Größe ist nach seinen Regeln
-  keine Abwägung gegen eine Regel, die auf fremdem Verhalten ruht.
-- **Die Reaktion ohne Vorhersage** – liegt ein Buff, darf Reassemble auch auf Drill – stützt sich nicht auf fremdes
-  Verhalten, bringt laut Simulation aber höchstens einen Reassemble mehr ins Fenster je zehn Minuten (11/2 gegen 11/3),
-  also ebenfalls Promille.
+- **Der Gewinn liegt im Promillebereich und kann negativ sein:** je zehn Minuten höchstens rund 0,55 % in vollen Gruppen und
+  rund 0,2 % in seinen leichten Gruppen mit null bis zwei Buff-Jobs; endet der Kampf, während die Ladung gehalten
+  wird, fehlt ein ganzer Reassemble, und im Gleichtakt der Buffs ist das mehr, als das Halten in zehn Minuten einbringt
+  (Abschnitt „Grenzen der Zahlen", angenommene Spielerwerte). Diese Zahlen tragen die Entscheidung nicht; sie fällt am
+  ersten Grund.
 
 ## Die Gruppenbuffs (Spieldaten)
 
-Aus den Wirktexten (xivapi, 01.10.2026); alle 20 s Dauer, 120 s Abklingzeit, Radiant Finale 110 s:
+Aus den Wirktexten (xivapi, 01.10.2026; am Job-Guide, na., am 16.12.2026 wörtlich nachgelesen); die Gruppenbuffs alle
+20 s Dauer, 120 s Abklingzeit, Radiant Finale 110 s:
 
-| Buff | Job | Wirkung | Wert für einen Reassemble-Treffer (Modell) |
+| Buff | Job | Wirkung | Gewinn, wenn ein Reassemble in den Buff rückt, als Anteil eines Reassemble-Treffers (Modell) |
 |---|---|---|---|
 | Battle Litany | Dragoon | +10 % Krit-Rate | 3,0 % — am höchsten |
 | Chain Stratagem | Gelehrter | +10 % Krit-Rate (auf dem Gegner) | 3,0 % — am höchsten |
@@ -43,6 +46,7 @@ Aus den Wirktexten (xivapi, 01.10.2026); alle 20 s Dauer, 120 s Abklingzeit, Rad
 | Arcane Circle | Schnitter | +3 % Schaden | 1,1 % — am niedrigsten |
 | Battle Voice | Barde | +20 % Direkttreffer-Rate | nicht bezifferbar (siehe „Warum die Krit-Buffs vorn liegen") |
 | Devilment | Tänzer | +20 % Krit- und Direkttreffer-Rate | nur für den Tanzpartner |
+| The Spear, The Balance (Karten) | Astrologe | +6 % bzw. +3 % Schaden auf einem Mitglied, 15 s (Fernkämpfer: The Spear 6 %, The Balance 3 %) | 2,2 % bzw. 1,1 %, nur wenn die Karte auf ihm liegt |
 
 **Warum die Krit-Buffs vorn liegen:** Laut Wirktext erhöht ein Buff auf Krit- oder Direkttreffer-Rate unter
 Reassemble den Schaden. Wie stark, sagt das Spiel nicht; Gemeinschaftsquellen (consolegameswiki, Allagan Studies)
@@ -57,9 +61,12 @@ Fenster je zwei Minuten; in Zufallsgruppen liegen sie auseinander. Reassemble l�
 Stufe 84, Enhanced Reassemble): Je zwei Minuten ließen sich höchstens zwei Ladungen in ein Fenster legen.
 
 **Größenordnung** (`.github/scripts/audit/reassemble_buff_model.py`, angenommene Werte gekennzeichnet): Eine
-Reassemble ist etwa drei Viertel einer 660er-Potenz wert (1320 gegen 835). In ein Buff-Fenster verschoben, bringt sie
-je Buff 1 bis 4 Prozent eines Reassemble-Treffers mehr; in einer vollen Gruppe mit sechs Buffs rund 14 Prozent, bis zu
-zwei verschobene Ladungen je zwei Minuten — zusammen etwa eine halbe 660er-Potenz je zwei Minuten.
+Reassemble ist etwa drei Viertel einer 660er-Potenz wert: Ein Werkzeug mit Potenz 660 trifft mit Reassemble als
+kritischer Direkttreffer mit dem Gegenwert 1320, ohne im Mittel mit 835 (angenommen: Krit-Multiplikator 1,6, Krit-Rate
+25 %, Direkttreffer-Rate 40 %); der Unterschied von 485 ist der Wert einer Ladung. In ein Buff-Fenster verschoben,
+bringt sie je Buff 1,1 bis 3,0 Prozent eines Reassemble-Treffers mehr (15 bis 39); in einer vollen Gruppe mit den
+sechs stärksten Buffs rund 14 Prozent (185), bei bis zu zwei verschobenen Ladungen je zwei Minuten zusammen etwa eine
+halbe 660er-Potenz je zwei Minuten.
 
 ## Was RSR zur Laufzeit weiß
 
@@ -77,11 +84,27 @@ zwei verschobene Ladungen je zwei Minuten — zusammen etwa eine halbe 660er-Pot
   55 s Warten und den Bonus, nicht die Ladung; Kampfende und Pausen ließen sich über `GetCorrectedTTK` und
   `BMRDowntimeWithin` abfangen, ein belegter Einwebeplatz über `BurstWeaveSlotContested` –, aber keine davon hebt den
   tragenden Grund auf. Unter Stufe 84 (eine Ladung) hätte sie ohnehin nicht halten dürfen.
-- **Nur für das eigene Zwei-Minuten-Fenster halten (O2):** trifft die Gruppe nur zufällig.
+- **Nur für das eigene Zwei-Minuten-Fenster halten, um die Gruppenbuffs zu treffen (O2):** trifft die Gruppe nur
+  zufällig. Der Maschinist trägt in seinem Fenster keinen eigenen Schadensbuff; das eigene Trankfenster ist ein
+  anderer Fall (Abschnitt „Offen“).
 - **Ein Planer über alle kommenden Fenster (O3):** dieselbe Abhängigkeit mit mehr Vorhersagen.
-- **Im Fenster Reassemble auch auf Drill (O5):** ohne fremdes Verhalten, aber Promille (Begründung).
 - **Full Metal Field als Ziel im Fenster:** Der Wirktext sagt „Delivers a critical direct hit … This action is not
   affected by Reassemble."
+
+## Offen
+
+Zwei Fälle stützen sich nicht auf fremdes Verhalten; der Grund der Entscheidung trifft sie nicht, und die Größe des
+Gewinns allein verwirft keine Lösung, die im Kampf besser ist.
+
+- **Unter einem liegenden Buff Reassemble auch auf Drill (O5):** RSR sieht den Buff, es sagt ihn nicht voraus. Laut
+  Simulation kommt höchstens ein Reassemble mehr ins Fenster je zehn Minuten (70 s versetzt: 3 statt 2 von 11), bei
+  gleicher Gesamtzahl; in einer vollen Gruppe sind das rund 185 Potenz-Gegenwert, knapp 0,1 %. Ein Preis ist nicht
+  gerechnet: Gegen mehrere Ziele trägt Chain Saw oder Excavator den garantierten Treffer auf alle, Drill auf eines –
+  eine Ladung, die auf Drill fiel, kann dort fehlen.
+- **Eine Ladung für das eigene Trankfenster:** Den Trank setzt RSR selbst (unter Wildfire, Konzept 14, Maschinist,
+  „Trank im Opener“). The Balance (Leitfaden, keine Spielquelle): „Reassemble charges can be held for a pot window at
+  two minutes". Nicht gerechnet: wie viele Reassembles ohne Halten schon im Trankfenster liegen und was eine gehaltene
+  Ladung dort mehr bringt.
 
 ## Grenzen der Zahlen
 
@@ -95,6 +118,15 @@ zwei verschobene Ladungen je zwei Minuten — zusammen etwa eine halbe 660er-Pot
   | 30 s versetzt | 11 / 4 | 11 / 4 | 10 / 9 |
   | 70 s versetzt | 11 / 2 | 11 / 3 | 11 / 8 |
 
-- Der Gewinn je zehn Minuten: volle Gruppe, sechs Buffs, rund 180 Potenz-Gegenwert im Gleichtakt und 900–1100 versetzt
-  (gut ein GCD); leichte Gruppe 25–70 bzw. 125–420 – bei rund 240 GCDs in zehn Minuten 0,1 bis 0,5 Prozent.
+- Der Gewinn des Haltens (O1) je zehn Minuten ist die Zahl der zusätzlichen Reassembles im Fenster mal dem Gewinn je
+  verschobener Ladung. Volle Gruppe mit den sechs stärksten Buffs (185 je Ladung): im Gleichtakt einer mehr, rund 185;
+  30 s versetzt fünf mehr, rund 920; 70 s versetzt sechs mehr, rund 1110. Leichte Gruppe mit einem Buff von 5 % (24)
+  bis zu den zwei stärksten (78): 24 bis 78 im Gleichtakt, 120 bis 470 versetzt.
+- Der Preis des Haltens: In den Zeilen „Gleichtakt“ und „30 s versetzt“ endet O1 mit zehn statt elf Reassembles – die
+  gehaltene Ladung ist am Ende der zehn Minuten ungenutzt. Sie ist 485 wert. Netto bleiben in der vollen Gruppe im
+  Gleichtakt rund −300, 30 s versetzt rund +440, 70 s versetzt +1110; in der leichten Gruppe ist das Halten außer bei
+  70 s Versatz ein Verlust. Der Verlust fällt einmal je Kampf an, der Gewinn je zehn Minuten.
+- In Prozent: Bezugsgröße sind 240 GCDs in zehn Minuten, jeder wie ein Werkzeug ohne Reassemble gerechnet (835), also
+  rund 200.000. [Schätzung: Die Füll-GCDs sind schwächer als ein Werkzeug, Fähigkeiten und die Königin fehlen; die
+  Größenordnung trägt, die zweite Stelle nicht.] Daraus: volle Gruppe −0,15 bis +0,55 %, leichte Gruppe bis +0,23 %.
 - Ob die Reassembles im Spiel im Fenster lagen, zeigt ein FFLogs-Report.
