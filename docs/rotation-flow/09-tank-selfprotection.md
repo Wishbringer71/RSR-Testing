@@ -86,7 +86,7 @@ Die Hilfe für andere – Einzelabwehr der Heiler, Hilfe der Tanks – sitzt in 
 helfen (Abschnitt „Hilfe für das Ziel eines Tankbusters", A373); Damage Dealer betrifft sie nicht.
 - Erkennung in `TankbusterForecast`: Sie liest keine Option und wählt keine Aktion. Sie liest die Casts aller Gegner,
   auch unsichtbarer Helfer, die einen gelisteten oder gemessenen Tankbuster auf ihn wirken (`DataCenter.AreaCasters`,
-  A303); vorher sah sie nur anvisierbare Gegner.
+  A303), nicht nur anvisierbare Gegner.
   - Dazu ein Cast, den die Tabelle nur als Wirken eines Gegners auf sein eigenes Ziel kennt (A452), wenn ein
     anvisierbarer Gegner, der ihn angreift, ihn auf ihn wirkt. Für ihn plant RSR wie für jeden gemessenen, hält aber
     nichts weiter zurück, außer unter einer geplanten Unverwundbarkeit (`Cast.Announced`): Im Pull ist er jeder
@@ -100,7 +100,7 @@ helfen (Abschnitt „Hilfe für das Ziel eines Tankbusters", A373); Damage Deale
     springt zurück) braucht den Marker wieder. Ein Cast auf ein anderes Mitglied ist dessen Tankbuster.
   - Das Protokoll schreibt solche Casts als „tankbuster coming at you (by the marker on you)".
 - Entscheidung in `CustomRotation_Tankbuster.cs`: `UpdateTankbusterPlan` (je Durchlauf), `TankbusterPlanAbility`
-  (Ausführung, Fähigkeiten-Slot 9), `HoldDefenceForTankbuster` (Zurückhalten über `IBaseAction.HoldDefenceOnSelf`,
+  (Ausführung, Fähigkeiten-Slot 11, Konzept 03, „B · Die Slot-Kette (identisch für jeden Job)“), `HoldDefenceForTankbuster` (Zurückhalten über `IBaseAction.HoldDefenceOnSelf`,
   Gatter in `BaseAction.CanUse`, Ablehnung „HeldForTheInvulnerability").
 - Für Heiler: `StateUpdater.ShouldAddDefenseSingle` (Unverwundbarkeit); die Hilfe für andere nach der Größe des
   gemessenen Treffers in `TankbusterHelp`, gelesen von `ActionTargetInfo` und `BaseAction.CanUse`.
@@ -147,7 +147,7 @@ beiden Optionen an ist:
   der TTK-Schwelle der Aktion und vor dem letzten GCD abgeklungen (`InvulnerabilityReadyBy`). Das ist alles, was
   RSRs eigene Prüfung ablehnen würde und vorher feststeht.
 - **Eine Ablehnung der Unverwundbarkeit beim Druck macht nie Z4.** Was sie im Spiel ablehnt – Stun, Amnesie –,
-  lehnt jede andere Fähigkeit ebenso ab (Mechanik unten). „Alles" könnte also auch nicht hinausgehen. Gälte das
+  lehnt jede andere Fähigkeit ebenso ab (Abschnitt „Mechanik (Belege)"). „Alles" könnte also auch nicht hinausgehen. Gälte das
   einmal nicht, endet das Zurückhalten im letzten GCD, und die anderen Pfade sind frei.
 - **Ablehnung einer Minderung:** Lehnt `CanUse` ab, ohne dass Animationssperre, eigener Zauber oder eine Sperre jeder
   Fähigkeit (Stun, Amnesie) das erklärt, wird sie einen GCD lang nicht gedrückt. Für die Frage, ob ein Bündel reicht, zählt sie weiter, solange ihre Sperre vor dem
@@ -216,11 +216,10 @@ nicht nennt.
 (`TankbusterReading.Span`, Konzept 13); für einen Tankbuster aus einem Treffer ist H_S = H. Was den Treffer mindert oder
 auffängt – die Minderungen in P, die Barrieren in B, jedes Glied und sein Fenster –, muss bis H_S stehen: Die Summe P
 gilt nur, wenn die Minderung bei jedem ihrer Treffer steht.
-- *Warum:* Dass der GCD mehrfache und nachlaufende Treffer decke (die Annahme zu H vor A454), ist widerlegt
-  (C135): Crush Helm trifft groß 6,1 s, Void Meteor 4,1 s nach dem Balken, Valfodr in seinem Mitschnitt bis 7 s danach
-  (Konzept 13, „Ein Tankbuster ist der Cast samt seiner Treffer"). Eine Minderung von 8 s durfte der Plan bei einem GCD
-  von 2,5 s ab 5,5 s vor dem Ende des Balkens drücken; so gedrückt, endete sie 3,6 s vor dem großen Treffer von Crush Helm, und der Plan
-  zählte sie trotzdem.
+- *Warum:* Dass der GCD mehrfache und nachlaufende Treffer decke, ist widerlegt (C135): Crush Helm trifft groß 6,1 s, Void Meteor 4,1 s nach dem Balken, Valfodr in seinem Mitschnitt bis 7 s danach
+  (Konzept 13, „Ein Tankbuster ist der Cast samt seiner Treffer"). Mit H allein dürfte der Plan eine Minderung von 8 s
+  bei einem GCD von 2,5 s ab 5,5 s vor dem Ende des Balkens drücken; so gedrückt, endete sie 3,6 s vor dem großen
+  Treffer von Crush Helm, und der Plan zählte sie trotzdem.
 - *Preis* (Stufe 3): Glieder, die nicht bis H_S reichen, zählen nicht – bei Crush Helm, dessen großer Treffer 6,1 s
   nach dem Balken kommt, keines mit 8 s Wirkdauer –; der Plan wählt dann längere oder die Unverwundbarkeit. Das gilt
   auch für eine Barriere (Schwärzeste Nacht, Herz des Korunds), die der erste Treffer schon aufbrauchen könnte: Wie viel
@@ -228,11 +227,11 @@ gilt nur, wenn die Minderung bei jedem ihrer Treffer steht.
   GCD-Marge liegt auch auf H_S, weil die Dauer vom ersten Treffer an gemessen ist und der Marker ohne Wirken keinen
   Balken hat.
 - *Erst ab dem zweiten Cast:* Beim ersten kennt die Tabelle die Serie nicht und hält nichts oder einen einzelnen
-  Treffer; dann gilt H_S = H wie vor A454.
+  Treffer; dann gilt H_S = H.
 - *Die Unverwundbarkeit, H_I:* Sie deckt c, wenn sie bis H_S steht; wo keine bis dahin reicht, so weit, wie eine am
   letzten GCD gedrückte reichte: H_I = min(H_S, R + Wirkdauer − GCD). Gedrückt wird sie so spät, dass sie bis H_S steht:
   Ihr Fenster öffnet bei R ≤ Wirkdauer − GCD − Dauer der Serie, spätestens bei R = GCD, wo das Zurückhalten von Z3 endet.
-  Ein Fenster ab R ≤ Wirkdauer − GCD (A454) öffnete für 10 s schon 7,5 s vor dem Ende des Balkens; so früh gedrückt,
+  Ein Fenster schon ab R ≤ Wirkdauer − GCD öffnete für 10 s 7,5 s vor dem Ende des Balkens; so früh gedrückt,
   endete sie 2,5 s nach ihm – vor dem zweiten Treffer von Bitter Whirlwind (3,3 s danach), den BossModReborn mit
   Unverwundbarkeit oder Tankwechsel lösen lässt, und vor dem großen von Crush Helm (6,1 s danach). Alle vier
   Unverwundbarkeiten dauern 10 s (Spielblätter, Wirktexte); bei R = GCD gedrückt, decken sie bei einem GCD von 2,5 s bis
@@ -254,7 +253,7 @@ gilt nur, wenn die Minderung bei jedem ihrer Treffer steht.
 seine Unverwundbarkeit selbst (`EmergencyAbility`), sobald der Treffer gelandet ist – Bündel und Unverwundbarkeit wären
 dann beide weg, und bis dahin steht der Tank mit fast nichts vor dem nächsten Auto-Angriff. Reicht kein Bündel bis über
 die Linie, plant RSR gleich die Unverwundbarkeit, sonst „alles". Die Linie ist seine Einstellung, keine gewählte Zahl;
-auf 0 gestellt gilt die Rechnung bis zum Tod wie vor A304. Das Modell (`tankbuster_model.py`, Prüfung O9 und eigene
+auf 0 gestellt gilt die Rechnung bis zum Tod. Das Modell (`tankbuster_model.py`, Prüfung O9 und eigene
 Szenarien) hält fest, dass ein geplantes Bündel den Tank über der Linie lässt.
 
 **Ohne Risiko,** wie er es für jedes Mittel unterhalb der Unverwundbarkeit verlangt: die höchste gemessene Summe eines
@@ -349,9 +348,9 @@ am Tankbuster und am Raidwide"). Der Plan folgt derselben Regel in seiner eigene
 vorbehaltenes Glied (`PlanCandidate.Reserved`, Bedingung `RaidwideAfterEffectBeforeRecast` wie in
 `HoldReprisalForRaidwide`). Gewählt wird zuerst das billigste Bündel ohne vorbehaltenes Glied, dann mit ihm, zuletzt
 mit einem eben abgelehnten. „Gedeckt" heißt hier: ein Bündel ohne Reflexion überlebt. Reicht keines ohne sie, geht sie –
-nach seinem Kriterium kommt dann der Tank ohne sie in ernste Bedrängnis. Vor A302 wählte der Plan Reflexion ab Stufe 98
-(Dauer aus dem Merkmal, A266) als billigstes Glied (60 s Wiederholzeit) auch dann, und am folgenden Raidwide fehlten
-jedem 10 %. Das Protokoll nennt es: „(Reprisal kept for the announced raidwide)".
+nach seinem Kriterium kommt dann der Tank ohne sie in ernste Bedrängnis. Ohne den Vorbehalt wählte der Plan Reflexion ab
+Stufe 98 (Dauer aus dem Merkmal, A266) als billigstes Glied (60 s Wiederholzeit) auch dann, und am folgenden Raidwide
+fehlten jedem 10 %. Das Protokoll nennt es: „(Reprisal kept for the announced raidwide)".
 
 ### Spielerweite Sperre und Frist
 
@@ -374,7 +373,7 @@ Glieder bis dahin hineinpassen.
      RSR, vom Spieler oder aus der Warteschlange des Spiels: Ihre Sequenz ändert sich (`ActionManagerEx`), und die
      Wirkung, die dieselbe Sequenz zurückträgt (`SourceSequence`), beendet die Messung. Eine eingereihte oder
      abgewiesene Anfrage ändert keine Sequenz und zählt nicht. Es gilt die letzte Messung.
-   - Ab dem eigenen Druck zu messen, wenn keine Animationssperre läuft, und nach Aktions-Id zu paaren (A340),
+   - *Nicht* ab dem eigenen Druck gemessen, wenn keine Animationssperre läuft, und nach Aktions-Id gepaart (A340): Das
      prüft die Wiederholzeit des GCDs nicht: RSR drückt den nächsten GCD bis `CalculatedActionAhead` vor ihrem Ende
      (ab Werk ein Viertel GCD), das Spiel reiht ihn dann ein (ClientStructs: „action is queued"). Meldet `UseAction`
      dabei Erfolg – unbelegt, keine Quelle nennt den Rückgabewert –, zählt die Wartezeit zum Umlauf, und der Abstand
@@ -398,10 +397,9 @@ Glieder bis dahin hineinpassen.
    Zeile im Protokoll.
 
 **Im Kampf:** Nach einem kurzen Stun gehen die Glieder im ersten Durchlauf danach; bleiben zu wenige Plätze, geht die
-Unverwundbarkeit allein. Vorher sperrte eine Ablehnung unter Stun das Glied einen GCD: Reichte diese Sperre in den
-letzten GCD, fiel es aus dem Plan, und der Plan zog die Unverwundbarkeit, wo nach dem Stun noch Zeit für das Bündel
-war. Ein Druck, der nach dem Snapshot ankäme, unterbleibt; vorher kostete er eine Abklingzeit, ohne den Treffer zu
-ändern. Endet der Stun nach dem Ende des Wirkens, geht für diesen Treffer nichts hinaus.
+Unverwundbarkeit allein. Sperrte eine Ablehnung unter Stun das Glied einen GCD, fiele es aus dem Plan, sobald diese
+Sperre in den letzten GCD reicht, und der Plan zöge die Unverwundbarkeit, wo nach dem Stun noch Zeit für das Bündel ist.
+Ein Druck, der nach dem Snapshot ankäme, unterbleibt; er kostete eine Abklingzeit, ohne den Treffer zu ändern. Endet der Stun nach dem Ende des Wirkens, geht für diesen Treffer nichts hinaus.
 
 **Warum so, und was ausgeschlossen ist:**
 - Vorbeugend vor einem Stun zu drücken scheidet aus: Ein Stun ist nur über ein BossModReborn-Modul vorhersagbar, und
@@ -409,13 +407,13 @@ war. Ein Druck, der nach dem Snapshot ankäme, unterbleibt; vorher kostete er ei
 - Die Sperre an `GetActionStatus` zu erkennen scheidet aus: Welche Rückgabe einen Stun meint, ist unbelegt; der Status
   ist belegt und nennt die Restzeit.
 - Ein falsch erkannter Status mit `LockActions`, unter dem Fähigkeiten doch gehen, kostet nichts: keine Ablehnung
-  notiert, Neuversuch in jedem Durchlauf. Eine übersehene Sperre lässt das alte Verhalten stehen – sichere Richtung.
+  notiert, Neuversuch in jedem Durchlauf. Eine übersehene Sperre lässt das Verhalten ohne Erkennung stehen – sichere Richtung.
 - Die Frist kommt aus der gemessenen Laufzeit, nicht aus einer festen Marge; läge der Snapshot später als belegt,
   unterbliebe sonst ein Druck, der noch gewirkt hätte.
 - Die Abklinggruppe der großen Minderungen und die Frist für die Unverwundbarkeit bleiben unberührt.
 - Nur Druckplätze ohne die Frist, oder nur die Sperre ohne die Plätze, scheidet aus: Ohne Plätze bliebe nach einem
-  späten Stun ein Bündel geplant, das nicht mehr ganz hinausgeht, und der Tank stürbe. Die alte Sperre für einen GCD
-  hatte diesen Fall zufällig verdeckt, weil sie die Glieder aus dem Plan nahm.
+  späten Stun ein Bündel geplant, das nicht mehr ganz hinausgeht, und der Tank stürbe. Eine Sperre des Glieds für einen
+  GCD verdeckte diesen Fall nur zufällig, weil sie die Glieder aus dem Plan nahm.
 
 **Dieselbe Frist für die Ansagen von BossModReborn (A319, Stufe „alle", `DataCenter.PressReachesBeforeSnapshot`):**
 Jeder Pfad, der auf eine Ansage hin drückt – die Fenster für Tankbuster, Flächentreffer und Rückstoß, die
@@ -428,10 +426,10 @@ Markern ohne Wirken eine Schätzung des Modulautors), keine feste Grenze von 0,6
 *Im Kampf:* Ein Druck, der nach dem Snapshot ankäme, unterbleibt und die Abklingzeit bleibt für den nächsten Treffer;
 einer, der noch rechtzeitig ankommt, geht auch unter 0,6 s. *Grenze:* Für Barrieren, Heilungen und den Schutz vor
 Rückstoß zählt vermutlich das Zufügen, das nach dem Snapshot liegt (unbelegt); dort ist die Frist um diesen Abstand zu
-früh – dieselbe Richtung wie die alte Grenze, nur kürzer.
+früh – dieselbe Richtung wie eine feste Grenze von 0,6 s, nur kürzer.
 
 **Grenzen:** Vor der ersten gemessenen Laufzeit und dem ersten gemessenen Abstand – praktisch nur bis zur ersten Anfrage
-ohne Wirkzeit nach dem Laden des Plugins – gilt das alte Verhalten. Die letzte Messung schwankt mit dem Netz; eine zu lange macht die
+ohne Wirkzeit nach dem Laden des Plugins – liegt die Frist am Ende des Wirkens, und der Plan zählt keine Plätze. Die letzte Messung schwankt mit dem Netz; eine zu lange macht die
 Frist zu früh, eine zu kurze zu spät. Die Plätze rechnen nicht mit Fenstern, die sich erst nach dem ersten Platz öffnen;
 nach Invariante 5 öffnet sich jedes Fenster mehr als einen GCD vor dem Einschlag.
 
@@ -579,13 +577,13 @@ Risiko"; die Neurechnung gibt sie zurück, wenn die Heilung vor dem Ziehen kommt
   Aktion, und beim ersten Auftreten ist nichts gemessen – mehr als die reaktive Unverwundbarkeit gibt es dort ohne
   Annahme nicht. Ein Marker neben dem zielosen Wirken einer gemessenen Aktion ist geplant (Erkennung, A308), ein
   Marker ganz ohne Wirken mit dem gelernten Treffer (nächster Abschnitt). Die Marker-Zeit ist die der Warteschlange (fünf Sekunden für einen Marker auf einem
-  Gruppenmitglied, Upstream; seit A334 nicht mehr dessen eigene Restwirkzeit); ein Cast, der erst danach beginnt, wird
+  Gruppenmitglied, Upstream; nicht dessen eigene Restwirkzeit, A334); ein Cast, der erst danach beginnt, wird
   ihm nicht zugerechnet.
 - *Tankwechsel:* hält bei bereiter Unverwundbarkeit, die RSR für jeden nächsten Treffer nutzen würde
   (`CustomRotation.InvulnerabilityUsable`).
 - *Der Boss trägt den ganzen Kampf ein Damage Up:* kein Treffer wird gespeichert, kein Plan.
 
-**Warum nicht die alte Abwehr:** Sie gibt je Tankbuster eine große Minderung. Ein gemessener Treffer, der zwei braucht,
+**Warum nicht die Staffelung allein:** Sie gibt je Tankbuster eine große Minderung. Ein gemessener Treffer, der zwei braucht,
 tötet damit – seine Präzisierung nennt genau das –, und die reaktive Unverwundbarkeit zündet unter der
 Sterbe-Schwelle, die ein Treffer von voller Gesundheit in einem Schritt überspringt. Die Staffelung aus seinem
 Protokoll vom 01.10.2026 (zwei große auf einen Tankbuster, nichts auf den nächsten) entsteht im Plan nur, wenn jeder
@@ -633,7 +631,7 @@ Blitzga und Blitzbogen, die danach gemessen wurden.
   simulierte Welt laufen: Bilder unterschiedlicher Länge mit Rucklern, Erhebung nach der Rotation, Laufzeit zum
   Server, Status vor oder nach der Bestätigung, Ablehnungen, ein Stun beim Druck der Unverwundbarkeit, Abschütteln und
   Urflackern als freie Pfade, andere Pfade, die jederzeit drücken wollen, alle vier Schalterstellungen, knappe
-  Treffer, bei denen jedes Glied gebraucht wird; seit A307 ein Stun, der alle Pfade sperrt (im Fenster, kurz vor dem
+  Treffer, bei denen jedes Glied gebraucht wird; ein Stun, der alle Pfade sperrt (A307) (im Fenster, kurz vor dem
   Ende, vom Anfang bis kurz vor das Ende), und der Einschlag nach dem Snapshot: Eine Minderung zählt, wenn der Server
   sie bis zum Ende des Wirkens angewandt hat, Holmgang bis zum Zufügen.
   - Geprüft: überlebt, was der Plan überlebbar nannte (an der wahren Welt); nach der Unverwundbarkeit nichts
@@ -641,12 +639,13 @@ Blitzga und Blitzbogen, die danach gemessen wurden.
     wird bis dahin genau einmal gezählt; ein freier Pfad macht aus einem überlebten Treffer keinen Tod und erzwingt
     keine Unverwundbarkeit; „alles" nur, solange die Unverwundbarkeit nicht verfügbar ist; keine Minderung des Plans
     kommt nach dem Snapshot an (O10); bleibt nach einem Stun ein Druck und ist die Unverwundbarkeit verfügbar, überlebt
-    der Tank (O11); seit A454 ein Tankbuster aus mehreren Treffern: Was der Plan überlebbar nannte, übersteht jeden
+    der Tank (O11); ein Tankbuster aus mehreren Treffern (A454): Was der Plan überlebbar nannte, übersteht jeden
     Treffer der Serie unter dem, was bei ihm wirklich steht (O12).
-  - Der Selbsttest schaltet die Defekte ein, die frühere Fassungen des Codes hatten (Archiv A263, A267), dazu die
-    Sperre für einen GCD unter Stun, den Druck bis zum Ende des Wirkens und die Bündelwahl ohne Druckplätze (A307),
-    seit A454 die Bewertung je Treffer und die Summe ohne die Dauer der Serie; jeder muss gefunden werden.
-  - Ausgelassen: ein langer Stun, bevor der Abstand der Drücke gemessen ist (Grenze oben).
+  - Der Selbsttest schaltet bekannte Defektklassen ein (Archiv A263, A267), dazu die Sperre für einen GCD unter Stun,
+    den Druck bis zum Ende des Wirkens und die Bündelwahl ohne Druckplätze (A307), die Bewertung je Treffer und die
+    Summe ohne die Dauer der Serie (A454); jeder muss gefunden werden.
+  - Ausgelassen: ein langer Stun, bevor der Abstand der Drücke gemessen ist („Grenzen“ unter „Spielerweite Sperre und
+    Frist“).
   - Nicht abgedeckt, dort trägt nur die Herleitung: ein zweites Wirken und BossModReborn-Vorhersagen, Befehle, die
     Unverwundbarkeit nach einem Bündel bei fallenden LP, Minderung je Schadensart, die Kopplung über Eid, die anderen
     drei Tanks (gleiche Rechnung, andere Zahlen). Das Modell übernimmt H = R + GCD und H_S = H + Dauer der Serie
@@ -673,17 +672,17 @@ Vigil oder Shadow Wall, Great Nebula oder Nebula – und Schutzwall warten, bis 
 Netto-Verlauf innerhalb ihrer eigenen Wirkdauer unter „Health the big mitigation waits for" (ab Werk 30 %) fiele
 (`CustomRotation.BigMitigationHeldInPull`, `GetHealthRatioIn` mit der selbstkorrigierten Zeit bis zum Tod; Wirkdauer aus
 den Wirktexten). Vor dem ersten Verlauf eines Pulls – die ersten 2,5 s – warten sie auch. Danach geht jede, sobald sie
-gebraucht wird; feste Abstände gibt es dann nicht mehr, sie schließen einander nur noch über ihren Status aus. Option
+gebraucht wird; feste Abstände gibt es dann nicht, sie schließen einander nur über ihren Status aus. Option
 „Hold the big mitigation and Rampart in a pull until your health needs them", ab Werk an.
 
 Die Rückhaltung gilt nur, wenn allein der Pull die Abwehr geöffnet hat. Ein bekannter Tankbuster auf ihn oder den
 anderen Tank – Marker, Wirken aus der Tankbuster-Liste oder der gemessenen Tabelle –, eine Tankbuster-Vorhersage von
-BossModReborn oder sein Befehl öffnen sie ohne Rückhaltung und mit der alten Staffel. Das ungelistete Wirken eines
+BossModReborn oder sein Befehl öffnen sie ohne Rückhaltung und mit der festen Staffel. Das ungelistete Wirken eines
 Gegners auf sein Ziel öffnet die Abwehr, hebt die Rückhaltung aber nicht auf: Es trifft jeden nicht unterbrechbaren
 Trash-Zauber im Pull, und mit dem ersten kam die Staffel zurück (A395). Sein Preis: Wirkt ein Boss mit Adds an ihm (oder
 allein, wenn die Gegnerzahl auf 1 steht) einen Tankbuster, den weder Liste noch Tabelle noch Marker noch BossModReborn
-kennen, trifft der erste ohne große Minderung – die kurze liegt, und die kritische Klasse hebt die Rückhaltung auf. Seit
-A452 lernt die Tabelle ihn aus diesem ersten Treffer, gekennzeichnet als nur als Wirken auf das Ziel bekannt. Ab dem
+kennen, trifft der erste ohne große Minderung – die kurze liegt, und die kritische Klasse hebt die Rückhaltung auf. Die
+Tabelle lernt ihn aus diesem ersten Treffer (A452), gekennzeichnet als nur als Wirken auf das Ziel bekannt. Ab dem
 zweiten plant RSR für ihn (Abschnitt „Gemessener Tankbuster: das geringste Mittel"), die Unverwundbarkeit eingeschlossen.
 Ein bekannter Tankbuster ist er damit nicht: Er öffnet die Abwehr nicht ohne Rückhaltung, und der Plan hält für ihn
 nichts weiter zurück – sonst hätte jeder gelernte Trash-Zauber im Pull die Staffel zurückgebracht.
@@ -691,8 +690,8 @@ Als strategische Rückhaltung läuft sie über die universelle Schicht (`HoldSin
 der kritischen Klasse, fällt sie weg. Lebt kein Heiler, entfallen Rückhaltung und Staffel ganz (Abschnitt „Ohne
 Heiler: den eigenen Tod hinauszögern").
 
-Eine Methode für alle vier Tanks: `StaggeredBigMitigation(big, upgraded)` trägt, was Paladin, Krieger, Dunkelritter und
-Revolverklinge als je eigene, wortgleiche Kopie führten; die vier Rotationen rufen sie mit ihren Aktionen auf.
+Eine Methode für alle vier Tanks: `StaggeredBigMitigation(big, upgraded)`; Paladin, Krieger, Dunkelritter und
+Revolverklinge rufen sie mit ihren Aktionen auf.
 
 **Warum.** Die Gegnerzahl sagt, dass ein Pull da ist, nicht, ob er die großen Abklingzeiten braucht – zwei schwache
 Gegner kosteten eine große Minderung, die beim nächsten großen Pull fehlte. Ob ein Pull bewältigbar ist, misst der
@@ -705,14 +704,14 @@ Einstellung; die Laufzeit urteilt, ob die Lage sie erreicht (Konzept 18, „Halt
 Regel; je Fall 100 zufällige Dungeon-Läufe zu 20 Pulls – kleine Rudel, Wall-to-Wall-Pulls von 6 bis 12 Gegnern,
 einzelne starke Gegner; Summen, gerechnet am 25.10.2026):
 
-| Fall | heute: Tote / s unter 30 % | gebaut: Tote / s unter 30 % | große + Schutzwall heute / gebaut | GCD-Heilungen heute / gebaut |
+| Fall | ohne Rückhaltung: Tote / s unter 30 % | mit Rückhaltung: Tote / s unter 30 % | große + Schutzwall ohne / mit | GCD-Heilungen ohne / mit |
 |---|---|---|---|---|
 | Grundfall | 19 / 506 | 5 / 180 | 1161 / 783 | 5824 / 5845 |
 | 25 % mehr Schaden | 147 / 2086 | 83 / 1292 | 1161 / 929 | 7696 / 7687 |
 | schwächerer Heiler | 78 / 1584 | 36 / 948 | 1161 / 863 | 7086 / 7167 |
 | großer Pull, die ersten 4 s doppelt hart | 64 / 1352 | 27 / 768 | 1161 / 846 | 6872 / 6826 |
 
-In den ersten 5 s eines großen Pulls ist die Zeit unter 30 % gleich (harter Auftakt: 72 s wie heute): Die Rückhaltung
+In den ersten 5 s eines großen Pulls ist die Zeit unter 30 % gleich (harter Auftakt: 72 s wie ohne Rückhaltung): Die Rückhaltung
 kostet den Auftakt nichts, weil dort die kurzen Mittel fallen und der Verlauf nach 2,5 s steht. Die Linie, gerechnet im
 Grundfall: 15 % – 3 Tote, 248 s; 30 % – 5 Tote, 180 s; 45 % – 8, 274; 65 % – 13, 355. Je tiefer die Linie, desto mehr
 Abklingzeit bleibt für den Moment, in dem sie gebraucht wird; bei 15 % steht er schon länger tief und der Heiler heilt
@@ -725,18 +724,18 @@ Mittel dort liegen. Leicht mehr GCD-Heilungen des Heilers (0,4 % im Grundfall, 1
 schwächeren Heiler). *Chance:* Ein menschlicher Heiler, der
 spät heilt, löst sie über den Verlauf früher aus – die Regel misst das Ergebnis, nicht seine Absicht. *Bedrohung:* Ein
 Rudel, das in den ersten Sekunden sehr hart zuschlägt (Zauber aller Gegner zugleich); gerechnet als doppelter Auftakt,
-dort nicht schlechter als heute, mit der Gefahrenklasse als Netz. *Überwiegt:* der Nutzen, deutlich – weniger Tote und
+dort nicht schlechter als ohne Rückhaltung, mit der Gefahrenklasse als Netz. *Überwiegt:* der Nutzen, deutlich – weniger Tote und
 weniger Zeit tief in jedem gerechneten Fall.
 
 **Ausgeschlossen.** *Ein Mindestanteil der Gegner in 25 Yalm, die bei ihm stehen* (Upstream, mehr als 30 %, ohne
-Begründung im Code, entfernt A393): Er zählte ungezogene Rudel, Zauberer auf Distanz und die Gegner am anderen Tank
+Begründung im Code; A393): Er zählte ungezogene Rudel, Zauberer auf Distanz und die Gegner am anderen Tank
 gegen ihn. Hält er drei Gegner und stehen zwei ungezogene Rudel zu je vier 20 Yalm entfernt, waren es 3 von 11 – die
 Abwehr blieb zu, obwohl die Einstellung erfüllt war; ebenso bei zwei Nahkämpfern und fünf Zauberern, die auf ihn
 wirken, und im Allianzraid, wenn der andere Tank mehr Adds in der Nähe hält. Das Modell rechnete ohne ihn; was ein
 Pull über die Zahl hinaus braucht, misst der Verlauf. *Ein zusätzlicher Auslöser bei weniger Gegnern* (die Abwehr öffnet auch bei einem Gegner, wenn der
 Verlauf fällt): im Modell in jedem Fall schlechter, weil er Abklingzeiten an einzelnen starken Gegnern verbraucht, die
 der Heiler trägt. *Die große sofort ab sechs Gegnern:* im harten Auftakt etwas besser (24 statt 27 Tote), sonst gleich
-oder schlechter; die Sechs leitet sich aus nichts ab. *Die alte Staffel unter der Rückhaltung behalten:* im Modell nur
+oder schlechter; die Sechs leitet sich aus nichts ab. *Die feste Staffel unter der Rückhaltung behalten:* im Modell nur
 Kosten (Grundfall 10 statt 5 Tote). *Die mittleren Abklingzeiten* (Camouflage, Dark Mind, Bulwark, Kampfrausch): nicht
 modelliert, also nicht einbezogen; Kampfrausch hat seine eigene Verlaufsregel.
 
@@ -754,11 +753,8 @@ Rolle:
 1. *Die Einzelabwehr öffnet*, sobald ein Gegner den Spieler als Ziel hat und ihn in diesem Kampf ein Gegner getroffen hat
    (`StateUpdater.ShouldAddDefenseSingle`, `DataCenter.UnhealedUnderAttack`, `DataCenter.EnemyHitPlayerThisFight`, A818)
    – nicht erst bei einem Tankbuster oder ab der Pull-Zahl. Die übrigen Quellen bleiben, wie sie sind. Das Ziel allein
-   genügt nicht (A818): Eine Trainingspuppe hält den Spieler als Ziel und trifft nie; allein an ihr öffnete die Abwehr für jede
-   Rolle, und RSR drückte Schimmerschild, Taktiker und jede andere Selbstabwehr ins Leere (seine Meldung vom 15.11.2026:
-   „auch alle anderen klassen nutzen an der trainingspuppe defensiveskills. beschwörer schimmerschild, maschinist
-   tactican nur als beispiele“; seine Spur vom 11.11.2026: 70 s an der Puppe, die Abwehr die ganze Zeit offen, „no healer
-   alive, an enemy attacks you“). Getroffen heißt: ein Effekt-Paket eines Gegners mit Schaden auf ihm, Auto-Angriffe
+   genügt nicht (A818): Eine Trainingspuppe hält den Spieler als Ziel und trifft nie; allein daran öffnete die Abwehr
+   für jede Rolle, und RSR drückte Schimmerschild, Taktiker und jede andere Selbstabwehr ins Leere. Getroffen heißt: ein Effekt-Paket eines Gegners mit Schaden auf ihm, Auto-Angriffe
    eingeschlossen (`Watcher.ActionFromEnemy`); es gilt bis zum Kampfende. *Preis:* Der erste Treffer eines Kampfs ohne
    Heiler kommt ohne Minderung – meist ein Auto-Angriff; ein Tankbuster öffnet die Abwehr unabhängig davon.
 2. *Eine Minderung auf ihn geht, sobald sie bis zum nächsten fälligen Tankbuster wieder bereit ist*: eine Ladung bleibt
@@ -775,6 +771,10 @@ Rolle:
 4. *Tank, gemessener Tankbuster:* Der Plan drückt sein billigstes Bündel wie sonst; den Rest hält er nicht mehr für den
    nächsten zurück (`HoldDefenceForTankbuster`), er geht über die Einzelabwehr mit auf diesen. Unter einer
    Unverwundbarkeit über den Treffer bleibt alles zurückgehalten.
+
+Unabhängig davon geht *Holy Sheltron bei voller Eid-Leiste* (Paladin, `WhenToSheltron`, ab Werk 100) auch ohne
+Angriff: Die Leiste füllt sich mit jedem Auto-Angriff, auch an der Puppe, und über 100 verfällt jeder weitere Punkt. Der
+Druck kostet nur die 50 Punkte, die sonst verfielen; 50 bleiben für einen Tankbuster. Kein Defekt (A817).
 
 Ein lebender Wiederbeleber ändert daran nichts. Die Prüfung gilt je Kampf: Ein Toter kann erst zum Startpunkt der
 Instanz zurück, wenn niemand mehr im Kampf ist (Return), also kehrt der Heiler zwischen zwei Kämpfen zurück – nach jedem
@@ -805,11 +805,12 @@ nächsten fälligen Tankbuster statt einer Rückhaltung nach Gesundheit.
 
 **Modell** (`tank_pull_defense_model.py`, Abschnitt ohne Heiler; der Heiler stirbt zu einem zufälligen Zeitpunkt des
 Kampfs; Selbstheilung des Tanks pauschal 15 % alle 25 s unter 75 %, Unverwundbarkeit bei 15 %; gerechnet am 25.10.2026).
-*Großer Pull*, Heiler stirbt in den ersten 60 %, 400 Pulls: Der Tank stirbt heute in 142, gebaut in 133, mit Staffel statt
-ohne in 163; gebaut rettet ihn in 9 Pulls, in denen er heute stirbt, und verliert ihn in keinem, den er heute übersteht.
+*Großer Pull*, Heiler stirbt in den ersten 60 %, 400 Pulls: Der Tank stirbt ohne die Regel in 142, gebaut in 133, mit
+Staffel statt ohne in 163; gebaut rettet ihn in 9 Pulls, in denen er ohne sie stirbt, und verliert ihn in keinem, den er
+ohne sie übersteht.
 *Boss*, Sekunden, die er nach dem Heiler lebt, je 200 Kämpfe:
 
-| Fall | heute | Plan ohne Reserve | dazu Öffnen ohne Prüfung | gebaut | mit bekanntem nächstem Tankbuster |
+| Fall | ohne die Regel | Plan ohne Reserve | dazu Öffnen ohne Prüfung | gebaut | mit bekanntem nächstem Tankbuster |
 |---|---|---|---|---|---|
 | Heiler stirbt nach 40–120 s | 62,1 | 79,4 | 72,5 | 79,4 (+28 %) | 79,7 |
 | dasselbe, 25 % mehr Schaden | 48,9 | 63,3 | 57,5 | 63,3 | 63,6 |
@@ -819,21 +820,21 @@ ohne in 163; gebaut rettet ihn in 9 Pulls, in denen er heute stirbt, und verlier
 **Bilanz im Kampf.** *Stärke:* Er lebt nach dem Tod des Heilers länger – im großen Pull übersteht er mehr, gegen einen
 Boss mit Tankbustern gut ein Viertel länger, gegen einen ohne gut ein Drittel –, Zeit für eine Feder oder eine
 Wiederbelebung. *Schwäche:* Stirbt der Heiler vor dem ersten Tankbuster eines Bosses und sagt kein BossModReborn-Modul ihn
-voraus, findet der erste weniger bereit (66,8 statt 80,9 s, noch über heute). *Chance:* Mit laufendem Modul kennt die
+voraus, findet der erste weniger bereit (66,8 statt 80,9 s, noch über dem Wert ohne die Regel). *Chance:* Mit laufendem Modul kennt die
 Regel den nächsten Tankbuster; die Spalte „bekannt" zeigt, dass dann nichts verloren geht. *Bedrohung:* Mit „Heal and raise
 Party NPCs" aus zählt der Heiler einer Begleitgruppe nicht als Mitglied – dann gilt die Regel trotz lebendem Heiler; das
 kostet bereitliegende Abklingzeiten, keinen Schaden außer dem MP des Dunkelritters für The Blackest Night, die auch dann
 nur fällt, wenn der Schaden sie brechen würde (A338). Allein unterwegs gilt sie ebenso, mit denselben Kosten.
-*Überwiegt:* der Nutzen, in jedem gerechneten Fall gleich oder besser als heute.
+*Überwiegt:* der Nutzen, in jedem gerechneten Fall gleich oder besser als ohne die Regel.
 
 **Ausgeschlossen.** *Nur ohne lebenden Wiederbeleber:* ob und wann er wiederbelebt, ist das Verhalten eines anderen
 Spielers, nach seiner Regel nie ein tragender Grund; eine Feder in fremder Tasche ist unsichtbar; und bis ein
 Wiederbelebter heilt, vergehen Wirken, Annehmen und Schwäche. *Trash und Boss getrennt behandeln:* seine Angabe, eine
 Regel je Kampf; im Pull ist kein Tankbuster fällig, also greift dort nichts zurück. *Die Abwehr öffnen ohne Prüfung auf
 den nächsten Tankbuster:* mit Tankbustern schlechter als nur die Reserve aufzuheben (72,5 statt 79,4 s). *Die Staffel
-behalten:* im Pull 163 statt 133 Tote. *Eine Rechnung, die die Pulls eines Dungeons als eine Kette mit
-dauerhaft totem Heiler nahm* und die Pull-Rückhaltung deshalb unverändert ließ, ist auf seinen Hinweis verworfen
-(A361). *Flächenabwehr:* unverändert – das Strecken verteilt Abdeckung auf mehrere Treffer, was ohne Heiler ebenso gilt,
+behalten:* im Pull 163 statt 133 Tote. *Die Pulls eines Dungeons als eine Kette mit
+dauerhaft totem Heiler rechnen* und die Pull-Rückhaltung deshalb unverändert lassen: Auf seinen Hinweis ist jeder Pull
+für sich zu rechnen (A361). *Flächenabwehr:* unverändert – das Strecken verteilt Abdeckung auf mehrere Treffer, was ohne Heiler ebenso gilt,
 und „Skip mitigation for small area casts" misst den Treffer an der Gesundheit der Mitglieder (`HitDropsBelow`), mindert
 also wieder, sobald die Gruppe ohne Heilung tiefer steht.
 *Living Dead, Holmgang, Superbolide:* unverändert; Walking Dead trägt der Dunkelritter mit seinen eigenen Angriffen
@@ -870,17 +871,16 @@ Notschwelle „Use invulnerability below this HP" bleiben, wie sie sind.
   zugefügt – Schaden über den Tod hinaus, unter einer Unverwundbarkeit, ganz in einer Barriere (BossModReborn: „we won't
   get confirmation") –, endet er nach der längsten Wartezeit von Meldung bis Zufügen, die RSR in dieser Sitzung gemessen
   hat, vor der ersten Messung nach einem GCD (über dem 99. Perzentil von 2,1 s der Mitschnitte). Ein Eintrag, der
-  zugefügt ist, misst seine Wartezeit einmal und zählt danach nicht mehr, solange das Spiel ihn noch führt (A634): Am
-  06.11.2026 maß RSR einen zugefügten Eintrag in jedem Durchlauf neu, die längste Wartezeit wuchs um einen Durchlauf je
-  Durchlauf bis auf rund 100 s, und ein nie zugefügter Treffer hätte so lange als ausstehend gezählt. Was beim Laden, nach einem Tod oder
-  einem Gebietswechsel schon im Speicher steht, zählt nicht: Die Sequenz des Servers steigt, ein neuer Treffer liegt
-  über allen alten.
+  zugefügt ist, misst seine Wartezeit einmal und zählt danach nicht mehr, solange das Spiel ihn noch führt (A634): Neu
+  gemessen in jedem Durchlauf, wüchse die längste Wartezeit um einen Durchlauf je Durchlauf, und ein nie zugefügter
+  Treffer zählte so lange als ausstehend. Was beim Laden, nach einem Tod oder einem Gebietswechsel schon im Speicher
+  steht, zählt nicht: Die Sequenz des Servers steigt, ein neuer Treffer liegt über allen, die vorher im Speicher standen.
 - *Was nicht gegengerechnet wird:* gemeldete Heilungen. Ob sie vor oder nach dem Treffer zugefügt werden, sagt die
   Meldung nicht, und eine Heilung danach rettet nicht. Die Barriere zählt (`ShieldPercentage` der Maximalgesundheit),
   weil sie den Treffer beim Zufügen auffängt; zieht die Meldung sie schon ab, löst die Regel zu spät aus, nie zu früh.
-- *Im Kampf vorher:* Ein Krieger bei 25 % LP nimmt im Pull eine Welle von Angriffen über 30 %; die Meldungen kommen
-  0,6 s vor dem Abzug. Holmgang ging erst unter 15 % angezeigter LP, die nie angezeigt wurden – er fiel. *Nachher:*
-  Holmgang geht in diesen 0,6 s, er steht mit 1 LP, und die Heiler haben 10 s.
+- *Im Kampf:* Ein Krieger bei 25 % LP nimmt im Pull eine Welle von Angriffen über 30 %; die Meldungen kommen
+  0,6 s vor dem Abzug. *Ohne die Regel* ginge Holmgang erst unter 15 % angezeigter LP, die nie angezeigt werden – er
+  fällt. *Mit ihr* geht Holmgang in diesen 0,6 s, er steht mit 1 LP, und die Heiler haben 10 s.
 - *Preis:* Ein Fehlauslöser – eine Heilung, die doch vorher landet, eine Barriere, die die Meldung schon abzieht –
   verbraucht die Unverwundbarkeit, die der Plan für den nächsten gemessenen tödlichen Tankbuster gewählt hätte. Er wählt
   dann Minderungen, und reichen sie nicht, kommt dieser Treffer ohne. Der Tankwechsel nach einem Tankbuster (Abschnitt
@@ -924,12 +924,12 @@ braucht, trägt deshalb keinen Grund, Nascent Flash zurückzuhalten.
 
 ### Sachstand im Code
 
-- **Defekt, behoben (A226): Nascent Flash ging nur an Unverwundbare.** Der Zielfilter las
-  `!t.NoNeedHealingInvuln()`. Die Funktion ist wahr, solange **keine** Unverwundbarkeit liegt; die Negation ließ
-  also nur Geschützte durch — einen Tank unter Holmgang, Superbolide, Hallowed Ground oder Living Dead, sonst
-  niemanden. Seit Upstream c3fac720b heilte der Krieger damit praktisch nie ein anderes Mitglied; der in A191
-  vorgelegte Konflikt am Tankbuster trat so gar nicht auf. Dieselbe Verwechslung ist die dritte ihrer Art im Baum
-  (Heilzielwahl, Excogitation); `check_invuln_polarity.py` hält sie in der CI.
+- **Nascent Flash geht an jedes Mitglied, das nicht unverwundbar ist** (A226). Der Zielfilter liest
+  `IsUnprotectedForHealing()`: `CanBeHealed()` (bis Upstream 7.5.7.1 `NoNeedHealingInvuln()`), wahr, solange **keine**
+  Unverwundbarkeit liegt, mit Living Dead nicht gezählt, solange seine Rückhaltung aus ist (A306). Negiert ließe er nur
+  Geschützte durch – einen Tank unter Holmgang, Superbolide, Hallowed Ground oder Living Dead –, und der Krieger heilte
+  praktisch nie ein anderes Mitglied (so in Upstream seit c3fac720b). `check_invuln_polarity.py` hält die Polarität in
+  der CI, auch an Heilzielwahl und Excogitation.
 - Nascent Flash liegt im Heilpfad der Fähigkeiten (`HealSingleAbility`, Upstream c3fac720b). Dieser läuft im
   Dispatch vor der Einzelabwehr und vor dem allgemeinen Pfad. Ziel ist ein Mitglied unter
   `Nascent Flash Heal Threshold` (0,6, Vorausschau), nicht unverwundbar, gewählt nach „Nascent Flash target
@@ -937,22 +937,18 @@ braucht, trägt deshalb keinen Grund, Nascent Flash zurückzuhalten.
   Einstellungen nach dem niedrigsten **Prozentsatz der aktuellen Gesundheit** (ohne Vorausschau, ohne Barriere),
   Heiler zuerst oder nur Heiler (Stand 16.11.2026).
 - Bloodwhetting fällt für sich
-  - in der Einzelabwehr (Tankbuster, Beschuss) mit „Use Bloodwhetting/Raw intuition on single enemies" oder
-    bei mehr als zwei Gegnern in Reichweite, und nur, solange der Gegner den Krieger anvisiert;
+  - in der Einzelabwehr (Tankbuster, Beschuss) mit „Use Bloodwhetting/Raw intuition on single enemies" (ab Werk
+    **an**, A237, seine Regel für Voreinstellungen; aus fällt Bloodwhetting vor einem Boss-Tankbuster nicht, erst
+    danach reaktiv) oder bei mehr als zwei Gegnern in Reichweite, und nur, solange der Gegner den Krieger anvisiert;
   - im allgemeinen Pfad reaktiv unter „Bloodwhetting/Raw intuition heal threshold" (0,7);
   - im allgemeinen Pfad bei jeder Abklingzeit, solange kein Heiler lebt und ein Gegner ihn angreift
     (`DataCenter.UnhealedUnderAttack`, mit „Without a living healer, spend your defence to stay alive longer", Abschnitt „Ohne Heiler: den eigenen Tod
-    hinauszögern"; A817, A818). Upstream (5afb824d4, 25.04.2026) fragte dort „allein in der Gruppe und ein Gegner in
-    Reichweite“ (seine Meldung vom 15.11.2026: Defensive an der Trainingspuppe). Der Zweck der Upstream-Bedingung –
-    allein heilt ihn niemand – ist der Fall „ohne Heiler“; ersetzt, nicht gestrichen: Allein gegen Gegner, die ihn
-    angreifen, geht Urimpuls weiter bei jeder Abklingzeit, auch mit „single enemies“ aus. An der Puppe hielt das erst mit
-    A818: „angreifen“ hieß bis dahin nur „als Ziel halten“, und die Puppe hält ihn als Ziel. Andere Tanks haben keine
-    solche Abkürzung (Suche über alle Rotationen, 15.11.2026).
-- *Holy Sheltron bei voller Eid-Leiste* (Paladin, `WhenToSheltron`, ab Werk 100) geht auch ohne Angriff: Die Leiste
-  füllt sich mit jedem Auto-Angriff, auch an der Puppe, und über 100 verfällt jeder weitere Punkt. Der Druck kostet nur
-  die 50 Punkte, die sonst verfielen; 50 bleiben für einen Tankbuster. Kein Defekt (A817).
-  „single enemies" steht ab Werk **an** (A237, seine Regel für Voreinstellungen); bis dahin stand es aus, und vor
-  einem Boss-Tankbuster fiel Bloodwhetting gar nicht, erst danach reaktiv. Mit der Einstellung aus gilt das weiter.
+    hinauszögern"; A817, A818). Upstream (5afb824d4, 25.04.2026) fragt dort „allein in der Gruppe und ein Gegner in
+    Reichweite“; der Zweck – allein heilt ihn niemand – ist der Fall „ohne Heiler“, deshalb ersetzt, nicht gestrichen:
+    Allein gegen Gegner, die ihn angreifen, geht Urimpuls weiter bei jeder Abklingzeit, auch mit „single enemies“ aus.
+    „Angreifen“ heißt, dass ein Treffer von ihm kommt, nicht nur, dass er den Krieger als Ziel hält (A818): Eine
+    Trainingspuppe hält ihn als Ziel und greift nicht an. Andere Tanks haben keine solche Abkürzung (Suche über alle
+    Rotationen, 15.11.2026).
 
 ### Bewertung nach seinen Kriterien
 
@@ -1048,24 +1044,24 @@ Bloodwhetting überlebt hätte, und folgt damit seiner Ordnung.
 - Die Näherung „wen sein Ziel anvisiert, der bekommt den Tankbuster" kann irren; dann hält der Krieger
   Nascent Flash für einen Treffer, der den anderen Tank trifft — und gerade der könnte es brauchen. Der Fehler geht
   in die vorsichtige Richtung und endet, sobald der Tankbuster im Minderungsfenster steht und die Maske ihn richtig
-  zuordnet. Die Triage kann einen Schadensausteiler kosten (Gegenposition oben).
+  zuordnet. Die Triage kann einen Schadensausteiler kosten („Gegenposition“ unter „Die Triage: wer verzichtet, wenn
+  beide es brauchen“).
 - Ohne Tankbuster-Signal greift nur (b). Ohne Bloodwhetting in der
-  Einzelabwehr greift nur (b) — richtig so, siehe oben. Mit „By danger" ändert sich die Wahl nur, wo kritische
+  Einzelabwehr greift nur (b) — richtig so („Wird Bloodwhetting für den Tankbuster überhaupt gewirkt?“). Mit „By danger" ändert sich die Wahl nur, wo kritische
   Klasse, Barriere oder Verlauf vom Prozentsatz abweichen; sonst wählt sie denselben.
 
 ### Gebaut
 
 Umgesetzt mit A226.
 
-
 - `WAR_Reborn.BloodwhettingForDefense`: die Bedingung der Einzelabwehr, gelesen von ihr und von der Zurückhaltung.
 - Einstellung **„Keep Bloodwhetting for yourself when you need it"**, ab Werk **an** (seine Regel für Voreinstellungen,
   29.09.2026): hält Nascent Flash nach (a)/(b) und der Triage zurück.
 - Vierte Zielwahl **„By danger"**, ab Werk gewählt (angehängt; Rotationseinstellungen speichern den Namen).
 - Heilung-wirkungslos-Ausschluss in allen vier Zielwahlen.
-- Der Zielfilter liest `CanBeHealed()` (bis Upstream 7.5.7.1 `NoNeedHealingInvuln()`) mit der richtigen Polarität (belegter Defekt, ohne Schalter).
+- Der Zielfilter liest die Polarität richtig (Abschnitt „Sachstand im Code“; belegter Defekt, ohne Schalter).
 - **Nascent Flash vor dem Tankbuster eines anderen** (A328): Option „Use Nascent Flash on another party member a
-  tankbuster is aimed at", ab Werk an; in der Einzelabwehr nach Urimpuls für sich, mit der Triage oben (Abschnitt
+  tankbuster is aimed at", ab Werk an; in der Einzelabwehr nach Urimpuls für sich, mit der Triage (Abschnitt
   „Hilfe für das Ziel eines Tankbusters"). The Balance, Warrior Basic Guide, Abschnitt Makros (abgerufen 02.10.2026):
   „Nascent Flash goes on a friend. Most often on the co-tank of your eight-person party."
 
@@ -1079,7 +1075,7 @@ Beobachtung mit Hinweis auf die Lage, Frage, Prüfauftrag.
 
 **Maßstab:** seine Spielweise — Sicherheit vor Schaden, gewichtet mit der Wahrscheinlichkeit des Treffers. Ein
 gemessener Tankbuster gehört dem Plan (Abschnitt „Gemessener Tankbuster: das geringste Mittel"): Sein Zurückhalten
-lässt aus den Pfaden unten nur seine Glieder durch. Ohne Messung gilt ein angekündigter Tankbuster auf ihn als
+lässt aus den Pfaden unter „Wie RSR sie nutzt, und was davon richtig ist" nur seine Glieder durch. Ohne Messung gilt ein angekündigter Tankbuster auf ihn als
 wahrscheinlich und möglicherweise tödlich (Abschnitt „Krieger: Urimpuls für sich oder Urflackern für andere"). Für einen Pull misst die Wahrscheinlichkeit der gemessene Gesundheitsverlauf. Keine
 der Abwehrfähigkeiten kostet Schaden; ihr Preis ist allein die Abklingzeit, also ob sie beim nächsten Bedarf fehlt.
 Referenz für Rotationen: The Balance, Warrior Basic Guide, „Staying Alive" (abgerufen 01.10.2026).
@@ -1119,25 +1115,30 @@ getroffen). Je Einwebeplatz fällt die erste passende Fähigkeit in dieser Reihe
 1. **Verdammnis/Rachsucht**, dann **Schutzwall** für einen von BossModReborn vorhergesagten Tankbuster, vor allen
    kurzen (A241). Schutzwall nur, wenn die große Minderung nicht läuft und nicht eben fiel (A243): je Tankbuster eine
    der beiden.
-2. **Abtausch** auf einem Rudel gewöhnlicher Gegner für den Slow, Bosse nicht mitgezählt (A236). *Richtig:* Er mindert
-   den Treffer nicht, der ihn auslöst. Die zentrale Rückfallstufe, die ihn auf jeden Tankbuster warf, ist geschlossen.
+2. **Abtausch** auf einem Rudel gewöhnlicher Gegner für den Slow, Bosse nicht mitgezählt, mit „Use Arm's Length on a
+   pull for its Slow" (ab Werk an; nicht, wenn BossModReborn einen Rückstoß ankündigt, für den er bleiben muss; A236).
+   *Richtig:* Er mindert den Treffer nicht, der ihn auslöst; auf einen Tankbuster fällt er nicht.
 3. **Urimpuls/Urinstinkt** mit „single enemies" (ab Werk an, A237) oder mehr als zwei Gegnern. *Richtig:* Er ist der
    Kern jedes Stapels und heilt im Pull je Treffer.
 4. **Kampfrausch** vor einem Tankbuster auf ihn innerhalb seiner Wirkdauer (A237).
 5. **Verdammnis/Rachsucht** und **Schutzwall** ohne Vorhersage, über die gemeinsame Methode aller Tanks
    (`StaggeredBigMitigation`, Abschnitt „Die Abwehr im Pull"): im Pull erst, wenn der gemessene Verlauf sie braucht;
-   sonst gestaffelt wie bisher – Verdammnis, wenn Schutzwall bereit ist oder vor mehr als 60 s fiel; Schutzwall, wenn
+   sonst gestaffelt – Verdammnis, wenn Schutzwall bereit ist oder vor mehr als 60 s fiel; Schutzwall, wenn
    Verdammnis vor mehr als 30 s fiel (unterhalb der Stufe von Rachsucht ohne Bedingung). Beide schließen einander über
    `StatusHelper.RampartStatus` aus.
 6. **Reflexion**, nachgeführt oder sobald sie fehlt; am Tankbuster zurückgehalten, wenn er gedeckt ist und ein
    Raidwide nach ihrem Ende ansteht (`HoldReprisalForRaidwide`, A244).
 
 Außerhalb der Einzelabwehr:
-- **Kampfrausch** und **Äquilibrium** reaktiv unter je 0,6 Gesundheit (Vorausschau bis zur Landung); Kampfrausch steht
+- **Kampfrausch** und **Äquilibrium** reaktiv unter „Thrill Of Battle Heal Threshold" und „Equilibrium Heal Threshold"
+  (ab Werk je 0,6; Vorausschau bis zur Landung); Kampfrausch steht
   davor, also wirkt Äquilibrium unter ihm wie von The Balance empfohlen.
 - **Kampfrausch** zusätzlich, wenn die Gesundheit beim gemessenen Verlauf **innerhalb seiner Wirkdauer** unter diese
-  Schwelle fiele (A239).
-- **Urimpuls** reaktiv unter 0,7, solo immer.
+  Schwelle fiele („Use Thrill of Battle when your health will fall below its threshold within its duration", ab Werk
+  an; A239).
+- **Urimpuls** reaktiv unter „Bloodwhetting/Raw intuition heal threshold" (ab Werk 0,7), solange ein Gegner in Reichweite
+  ist; ohne lebenden Heiler bei jeder Abklingzeit, solange ihn ein Gegner angreift (`DataCenter.UnhealedUnderAttack`,
+  A817; Abschnitt „Sachstand im Code“ unter „Krieger: Urimpuls für sich oder Urflackern für andere“).
 - **Holmgang** als Notfall bei „Use invulnerability below this HP" (ab Werk 15 %).
 - **Abschütteln** als Gruppenheilung und Flächenabwehr.
 - **Urflackern**: Abschnitt „Krieger: Urimpuls für sich oder Urflackern für andere".
@@ -1146,21 +1147,20 @@ Außerhalb der Einzelabwehr:
 
 ### Die Regeln je Fähigkeit, mit Grund
 
-**1. Urimpuls hält Verdammnis, Schutzwall und Reflexion nicht zurück (A238).** Zwei Sperren taten dasselbe: Die
-Einzelabwehr brach ab, solange Urimpuls oder Urinstinkt lief (Upstream, seit 141f9b27a), und Urimpuls stand in
+**1. Urimpuls hält Verdammnis, Schutzwall und Reflexion nicht zurück (A238).** Die Einzelabwehr bricht nicht ab,
+solange Urimpuls oder Urinstinkt läuft (Upstream bricht seit 141f9b27a ab), und Urimpuls steht nicht in
 `RampartStatus`, der Liste der *großen* Minderungen, die Schutzwall und Verdammnis als Doppelbelegungssperre tragen.
-Im Kampf hieß das:
-- Am **Pullbeginn**, wenn das Rudel vollzählig ist, kamen Verdammnis und Reflexion erst nach den acht Sekunden von
+Mit einer der beiden Sperren hieße das im Kampf:
+- Am **Pullbeginn**, wenn das Rudel vollzählig ist, kämen Verdammnis und Reflexion erst nach den acht Sekunden von
   Urimpuls.
-- Bei **jedem Tankbuster**, für den Urimpuls fiel, kamen Verdammnis und Schutzwall gar nicht. Seit „single enemies" ab
-  Werk an ist (A237), wäre das jeder Tankbuster eines einzelnen Bosses gewesen. Die Sperre hätte die Änderung von A237
-  ins Gegenteil verkehrt.
+- Bei **jedem Tankbuster**, für den Urimpuls fällt, kämen Verdammnis und Schutzwall gar nicht – mit „single enemies" ab
+  Werk an (A237) bei jedem Tankbuster eines einzelnen Bosses.
 
 Die Liste beschreibt sich selbst als „the big personal mitigations"; Urimpuls ist die kurze Abklingzeit des Kriegers wie
-Heart of Corundum, Holy Sheltron und The Blackest Night bei den anderen, und von denen steht keine darin. Der Eintrag
-widersprach also dem erklärten Zweck der Liste, und der Code folgt dem Kommentar. Beide Sperren sind entfernt;
-Schutzwall und Verdammnis staffeln weiter gegeneinander. Andere Leser der Liste: `HasMajorMitigation` (nur Dunkelritter,
-der nie Urimpuls trägt) und seit A244 `HoldReprisalForRaidwide` (alle Tanks, für den eigenen Charakter). Gegenposition: Ohne Sperre überlappen Urimpuls und Verdammnis. Das ist der Stapel „Damnation +
+Heart of Corundum, Holy Sheltron und The Blackest Night bei den anderen, und von denen steht keine darin. Ein Eintrag
+für Urimpuls widerspräche dem erklärten Zweck der Liste; der Code folgt dem Kommentar. Schutzwall und Verdammnis
+staffeln weiter gegeneinander. Andere Leser der Liste: `HasMajorMitigation` (nur Dunkelritter, der nie Urimpuls trägt)
+und `HoldReprisalForRaidwide` (alle Tanks, für den eigenen Charakter, A244). Gegenposition: Ohne Sperre überlappen Urimpuls und Verdammnis. Das ist der Stapel „Damnation +
 Bloodwhetting" der Referenz und kostet nichts, weil Urimpuls nach 25 s wieder bereit ist.
 
 **2. Kampfrausch vor dem Treffer (A237, A239).**
@@ -1187,17 +1187,17 @@ Bloodwhetting" der Referenz und kostet nichts, weil Urimpuls nach 25 s wieder be
 - *Grenze:* Der Verlauf ist linear fortgeschrieben. Ein Rudel, das stirbt, fällt langsamer als vorhergesagt; dann fiel
   Kampfrausch etwas zu früh, in die vorsichtige Richtung.
 
-**3. Urimpuls vor dem Tankbuster eines einzelnen Bosses (A237).** „single enemies" stand ab Werk aus, also
-fiel er gegen einen einzelnen Boss erst nach dem Treffer. Nach seiner Regel für Voreinstellungen (A227) steht er an.
+**3. Urimpuls vor dem Tankbuster eines einzelnen Bosses (A237).** „single enemies" steht ab Werk an, nach seiner
+Regel für Voreinstellungen (A227); aus fiele Urimpuls gegen einen einzelnen Boss erst nach dem Treffer.
 *Restrisiko:* Die Einzelabwehr öffnet auch für einen ungelisteten Zauber eines Gegners auf ihn. Dann kann Urimpuls beim
 eigentlichen Tankbuster noch abklingen (25 s).
 
 **4. Kein Abtausch auf einen Boss-Tankbuster (A236).**
 
 **5. Je vorhergesagtem Tankbuster ohne Messung eine große Minderung oder Schutzwall (A243).** Für einen gemessenen
-ersetzt der Plan diese Staffelung. Beide Zweige
-für einen vorhergesagten Tankbuster prüften nur, ob ihr eigener Status bis zum Treffer abläuft, und übergingen die
-gegenseitige Sperre. Lagen beide bereit, fielen beide auf denselben Tankbuster.
+ersetzt der Plan diese Staffelung. Prüfte jeder der beiden Zweige für einen vorhergesagten Tankbuster nur, ob sein
+eigener Status bis zum Treffer abläuft, fielen beide auf denselben Tankbuster, sobald beide bereit liegen – so im
+Protokoll vom 01.10.2026 (*Beleg*).
 
 *Beleg, sein Protokoll vom 01.10.2026, Restaurierter Löwe:* Tankbuster etwa alle 61 s.
 - 20:13:43: Verdammnis und Schutzwall, Treffer 30 %.
@@ -1212,7 +1212,7 @@ Bei Neo Garula dasselbe: 27 % unter beiden, 49 s später 65 % ohne. Abwechselnd 
 
 *Regel:* Schutzwall fällt für einen vorhergesagten Tankbuster nur, wenn die große Minderung ihn nicht nimmt — sie läuft
 nicht und fiel nicht eben erst (`RampartTakesPredictedTankbuster`, zentral). Das gilt für alle vier Tanks. Die kurzen
-Minderungen (Urimpuls, Kampfrausch, Heart of Corundum, Oblation, Sheltron, The Blackest Night) kommen wie bisher dazu.
+Minderungen (Urimpuls, Kampfrausch, Heart of Corundum, Oblation, Sheltron, The Blackest Night) kommen dazu.
 Das Fenster für Schutzwall ist seine Dauer aus dem Wirktext, keine feste Zahl.
 
 *Gegenpositionen:*
@@ -1229,8 +1229,8 @@ Mittel liegen beide Varianten höchstens 3 Prozentpunkte auseinander, mal die ei
 Vorhersage ändert die Reihenfolge nichts. Ohne einen Unterschied im Kampf gibt es keinen Grund für einen Eingriff. Die
 Zahlen 30 und 60 bleiben als offene feste Werte geführt.
 
-**6. Abschütteln gegen die eigenen Status und gegen den Raidwide (A245).** Abschütteln hat zwei Wege, und beide
-wirkten es als Erstes, ohne einen eigenen Status zu prüfen:
+**6. Abschütteln gegen die eigenen Status und gegen den Raidwide (A245).** Abschütteln hat zwei Wege; beide prüfen
+die eigenen Status und den angesagten Raidwide (Tabelle), statt es als Erstes zu wirken:
 - *Einzelheilung* (`HealSingleAbility`): Sie öffnet, sobald irgendein Mitglied in der Vorausschau unter
   „HealthSingleAbility" fällt (ab Werk 0,7).
 - *Flächenabwehr:* Sie öffnet bei einem erkannten Flächenzauber oder einem angesagten Raidwide.
@@ -1240,7 +1240,7 @@ Abklingzeit 90 s. Es hebt Kampfrausch, Verdammnis und Urimpuls auf, je +2 % Barr
 sich an seiner Maximalgesundheit vor der Aufhebung (The Balance). The Balance führt Abschütteln unter den
 Gruppenwerkzeugen, die auf raidweiten Schaden gehören.
 
-| Fall | Gewinn | Kosten | Jetzt |
+| Fall | Gewinn | Kosten | RSR |
 |---|---|---|---|
 | Einzelheilung, Verdammnis/Rachsucht oder Urimpuls läuft | +2 % Barriere, Heilung für ein Mitglied unter 70 % | bis 15 s −40 % (−30 %) auf ihn, oder Urimpuls' Minderung und Heilung | **wartet**, bis sie enden |
 | Einzelheilung, Raidwide nach Ende der Barriere und vor neuer Bereitschaft angesagt | Barriere für eine Einzellage | fehlt der Gruppe am Raidwide | **wartet** |
@@ -1267,10 +1267,10 @@ Bereitschaft landet. Dann wartet sie, wenn der Tank seinen Tankbuster schon mit 
 nimmt. Fälle, Quellen und Grenzen in Konzept 08, „Gegner-Debuffs am Tankbuster und am Raidwide", weil die Regel dort für
 alle Rollen sitzt.
 
-**8. Die große Minderung zuerst (A241).** Sein Protokoll, 21:11:58: Marker auf ihm, dann
-Urimpuls, Kampfrausch und Verdammnis erst 0,7 s vor dem Treffer. Das Fenster der Einzelabwehr öffnet bei einer
-Vorhersage wenige Sekunden vorher, und die kleinen Minderungen standen vorn. Deshalb stehen die Zweige für einen
-vorhergesagten Tankbuster bei allen vier Tanks am Anfang. Zusammen mit Befund 5 fällt dort je Tankbuster eine große
+**8. Die große Minderung zuerst (A241).** Die Zweige für einen vorhergesagten Tankbuster stehen bei allen vier Tanks am
+Anfang der Einzelabwehr. Ihr Fenster öffnet bei einer Vorhersage wenige Sekunden vorher; stehen die kleinen
+Minderungen vorn, kommt die große zu spät – sein Protokoll, 21:11:58: Marker auf ihm, dann Urimpuls, Kampfrausch und
+Verdammnis erst 0,7 s vor dem Treffer. Zusammen mit Befund 5 fällt dort je Tankbuster eine große
 Minderung oder Schutzwall, dann die kurzen.
 
 **9. Reflexion und Gruppenwerkzeug wechseln sich über eine Folge von Raidwides ab** (alle vier Tanks,
@@ -1280,8 +1280,8 @@ aus dem Wirktext, eine Barriere, bis sie verbraucht ist (fehlt ihr Status beim T
 gehen zusammen, wenn ein Mitglied in Gefährdungsklasse 1 steht oder der angekündigte Treffer, wie gemessen, ein
 ungeschütztes dorthin brächte – die Schranke der allgemeinen Streckung (Konzept 08, „Die Abwehrsperren"). Option „Spread
 Reprisal and the party mitigation over a run of area attacks", ab Werk an.
-- *Befund:* Alle vier Rotationen wirkten das Gruppenwerkzeug und im nächsten Einwebeplatz Reflexion, beide auf
-  denselben Raidwide (sein Protokoll vom 01.10.2026, A340).
+- *Ohne die Regel* wirkt jede der vier Rotationen das Gruppenwerkzeug und im nächsten Einwebeplatz Reflexion, beide
+  auf denselben Raidwide (sein Protokoll vom 01.10.2026, A340).
 - *Referenz:* The Balance stapelt beide für einen großen Treffer und verteilt sie über mehrere. Die Größe misst die
   Flächentabelle; die Schranke liest sie, ohne die schon stehende Minderung abzuziehen, also bekommt ein großer Treffer
   weiter beide. Sein Grundsatz (Konzept 08, „Wozu die Aussetzbedingungen da sind"): die Dauer der Drosselung zählt,
@@ -1338,21 +1338,20 @@ der gemessene Tankbuster keine Hilfe braucht (A373, Zielwahl).
 
 **Im Kampf:** Trägt der andere Tank einen Tankbuster-Marker oder wirkt ein Gegner einen bekannten Tankbuster auf ihn,
 bekommt er vor dem Einschlag deine Hilfe, und von den Heilern ihre Einzelabwehr statt dessen, den der Boss gerade
-angreift (A328). Ohne diese Regel erreichte ihn keine dieser Hilfen gezielt: Herz des Korunds ging in der Einstellung ab Werk („Only
-use on tankbuster targets prioritizing self") nie an ihn und an dich selbst nur mit Marker; Intervention ging an den,
-den sein eigenes Ziel angreift, auch bei einem Pull, und nur an einen Tank mit Haltung; Urflackern und The Blackest
-Night gingen nur nach Gesundheitsschwellen; Aquaveil, Exaltation und die übrige Einzelabwehr der Heiler gingen an den
-Angegriffenen, auch wenn der Marker den anderen Tank nannte.
+angreift (A328). Ohne diese Regel erreichte ihn keine dieser Hilfen gezielt: Herz des Korunds ginge in der Einstellung
+ab Werk („Only use on tankbuster targets prioritizing self") nie an ihn und an dich selbst nur mit Marker; Intervention
+ginge an den, den sein eigenes Ziel angreift, auch bei einem Pull, und nur an einen Tank mit Haltung; Urflackern und
+The Blackest Night gingen nur nach Gesundheitsschwellen; Aquaveil, Exaltation und die übrige Einzelabwehr der Heiler
+gingen an den Angegriffenen, auch wenn der Marker den anderen Tank nennt.
 
 **Herz des Korunds mit „Full target usage"** (`GNB_Reborn.DefenseSingleAbility`, A467): erst das Ziel eines
 Tankbusters, er selbst vor anderen (`TargetType.Tankbuster`, wie ab Werk); sonst das Mitglied, das die Heilzielwahl
-vorn sieht (`TargetType.Heal`: die kritische Klasse zuerst, unter der Heilschwelle der Aktion, Konzept 07) – nicht mehr
-das mit den wenigsten Lebenspunkten (`TargetType.LowHP`), meist ein unverletzter Magier mit kleinem Vorrat, während er
-selbst den Treffer nahm. Kommt ein Tankbuster auf ihn, bevor Herz des Korunds wieder bereit ist, geht es an einen
+vorn sieht (`TargetType.Heal`: die kritische Klasse zuerst, unter der Heilschwelle der Aktion, Konzept 07) – nicht
+das mit den wenigsten Lebenspunkten (`TargetType.LowHP`): Das ist meist ein unverletzter Magier mit kleinem Vorrat,
+während er selbst den Treffer nimmt. Kommt ein Tankbuster auf ihn, bevor Herz des Korunds wieder bereit ist, geht es an einen
 anderen nur, wenn der die Triage gewinnt (`HelpWinsTriage`, wie Urflackern): Das Herz kostet ihn – anders als
-Urflackern den Krieger – die eigene Minderung. Dieselbe Lehre zog schon die Zielwahl von Rekindle beim Beschwörer
-(niedrigster Anteil statt wenigster Punkte) und die Barriere des Dunkelritters auf andere (erst die Schwelle, dann die
-Wahl).
+Urflackern den Krieger – die eigene Minderung. Ebenso wählen Rekindle beim Beschwörer (niedrigster Anteil statt
+wenigster Punkte) und die Barriere des Dunkelritters auf andere (erst die Schwelle, dann die Wahl).
 
 **Erkennung** (Stufe „alle", ohne Option, `DataCenter.IsTankbusterAimedAt`): ein bekannter Tankbuster zielt auf das
 Mitglied –
@@ -1368,29 +1367,29 @@ trifft jeden ununterbrechbaren Trash-Zauber auf den Tank eines Pulls und ist fü
 falsch (C10, wie `TankbusterOnMe`). Eine gemessene Aktion ist ab ihrem zweiten Wirken bekannt.
 
 **Flagge:** Ein Tankbuster-Marker auf einem Mitglied der Gruppe öffnet die Einzelabwehr (`IsCastingTankVfx`), beim Tank
-auch auf dem anderen Tank, nicht nur auf ihm selbst (A328; Upstream `a89f402d0` zählte nur diesen, eine Bedingung aus
-der Zeit, als seine Einzelabwehr nur seine eigene Minderung war). Seit A233 fragt, was nur ihn schützt, ob
-der Treffer ihn erreicht (`SingleHitReachesPlayer`), und die Flagge trägt die Hilfe für andere und Reflexion. Ein
-Marker außerhalb der Gruppe – auf einem anderen Allianztrupp – öffnet nichts, wie bei den Flächenmarkern (A220). Die
-Liste entsteht nicht als Nebenwirkung dieser Antwort (A328): So entstand sie nur, wenn der Zustand sie abfragte
-(Upstream `e34a801fe`), und ein Schadensausteiler, ausgeschaltete Einzelabwehr oder eine vorher greifende Pull-Regel
-ließen sie veralten.
+auch auf dem anderen Tank, nicht nur auf ihm selbst (A328; Upstream `a89f402d0` zählt nur diesen, eine Bedingung aus
+der Zeit, als seine Einzelabwehr nur seine eigene Minderung war). Was nur ihn schützt, fragt, ob der Treffer ihn
+erreicht (`SingleHitReachesPlayer`, A233), und die Flagge trägt die Hilfe für andere und Reflexion. Ein Marker außerhalb
+der Gruppe – auf einem anderen Allianztrupp – öffnet nichts, wie bei den Flächenmarkern (A220). Die Liste entsteht je
+Bild im `TargetUpdater`, nicht als Nebenwirkung dieser Antwort (A328): Entstünde sie nur, wenn der Zustand sie abfragt
+(so Upstream `e34a801fe`), ließen ein Schadensausteiler, ausgeschaltete Einzelabwehr oder eine vorher greifende
+Pull-Regel sie veralten.
 
 **Zielwahl** (zentral, `ActionTargetInfo`):
 - Zieltyp `Tankbuster`: unter den Mitgliedern, die die Aktion nehmen kann (Reichweite, eigene Filter, Prüfung des
   Spiels), eines, auf das ein Tankbuster zielt; du zuerst, wie „prioritizing self" sagt.
 - Zieltyp „angegriffen", den die Einzel- und die Flächenabwehr für jede freundliche Aktion ohne eigene Zielangabe
-  setzen: Steht unter den Kandidaten eines, auf das ein Tankbuster zielt, nur diese; sonst wie bisher, wen sein eigenes
-  Ziel angreift.
+  setzen: Steht unter den Kandidaten eines, auf das ein Tankbuster zielt, nur diese; sonst, wen sein eigenes Ziel
+  angreift.
 - Unter „Spend only the mitigation a measured tankbuster needs" fällt ein Mitglied heraus, das jeden auf es
   gerichteten Tankbuster unter Heiligem Boden oder Meteoritenfall nimmt (sein Vorschlag vom 04.10.2026). Bei einem
   Marker oder einer Vorhersage gilt das nicht, beide nennen hier keine Einschlagszeit.
 - Ebenso hält der Heiler unter „Spend only the mitigation a measured tankbuster needs" (`HoldMitigationUnderInvulnerability`) seine Minderung nur zurück, wenn jedes Mitglied,
   auf das ein Tankbuster gewirkt wird, darunter steht (`StateUpdater.TankbusterTargetsAllImpervious`). Gezählt werden
   dieselben Wirkenden wie in der Tankbuster-Flagge, Helfer mit gelistetem Tankbuster eingeschlossen (`AreaCasters`,
-  A750); bis dahin las die Prüfung nur die Gegnerliste. *Im Kampf:* Wirkt der Boss auf den Tank unter Heiligem Boden und
-  zugleich ein Helfer auf den zweiten Tank, hielt der Heiler zurück, und der zweite Tank bekam keine Minderung. Wirkt
-  nur ein Helfer auf den Geschützten, gab er sie umsonst.
+  A750). *Im Kampf:* Wirkt der Boss auf den Tank unter Heiligem Boden und zugleich ein Helfer auf den zweiten Tank,
+  hielte der Heiler mit der Gegnerliste allein zurück, und der zweite Tank bekäme keine Minderung; wirkt nur ein Helfer
+  auf den Geschützten, gäbe er sie umsonst.
 - Unter derselben Option fällt ein anderes Mitglied heraus, dessen gemessener Tankbuster keine Hilfe braucht (A373):
   Er nimmt weniger, als ein großer Schild auffängt (The Blackest Night, 25 % laut Wirktext, `LargestStatedBarrierShare`),
   und lässt ihm mit dem, was beim Einschlag steht, mindestens die Schwelle, ab der deine Rotation ihn mit einem
@@ -1401,7 +1400,7 @@ ließen sie veralten.
     gelernte Treffer (Abschnitt „Ein Marker ohne Wirken"). Gerechnet wie im Plan des Tanks: die höchste gemessene
     Summe des Casts unter der Minderung, die bis H_S steht, gegen LP jetzt plus die Barrieren, die bis dahin stehen
     („Die Rechnung", A454).
-  - Nichts gesagt, also Hilfe wie bisher: zwei Tankbuster auf ihm, ein ungemessener, ein Marker ohne Wirken und ohne
+  - Nichts gesagt, also Hilfe: zwei Tankbuster auf ihm, ein ungemessener, ein Marker ohne Wirken und ohne
     gelernten Treffer, eine BossModReborn-Vorhersage auf ihm, ein Mitglied, das kein Tank ist (die Tabelle bemisst
     Treffer auf Tanks, A312).
   - Nicht für dich selbst – dein Plan entscheidet für dich –, nicht in der Einzelabwehr, die du befiehlst, und nicht
@@ -1415,13 +1414,13 @@ ließen sie veralten.
   (`TankbusterHelp`), damit Zielwahl und Aktionsprüfung nicht auseinanderlaufen.
 - Ein so herausgefallenes Mitglied kommt in der Einzelabwehr nicht über den Ersatz „wen sein Ziel angreift" zurück
   (A373). Eine BossModReborn-Vorhersage hält die Einzelabwehr des Heilers neben einem gedeckten Tankbuster offen (sie
-  nennt kein Ziel, Review von A260), und über diesen Ersatz ging die Hilfe dann doch an den Tank, den der Boss angreift
-  – Wasserschleier auf einen Tank unter Heiligem Boden. In seinen Protokollen trugen 96 von 118 Entscheidungen der
+  nennt kein Ziel, Review von A260), und über diesen Ersatz ginge die Hilfe dann doch an den Tank, den der Boss
+  angreift – Wasserschleier auf einen Tank unter Heiligem Boden. In seinen Protokollen trugen 96 von 118 Entscheidungen der
   Einzelabwehr mit Tankbuster-Quelle auch eine solche Vorhersage (gemessen 26.10.2026). Heilpfad, Flächenabwehr und
   die befohlene Einzelabwehr behalten den Ersatz.
 - Zielt ein Tankbuster auf mehrere (ein doppelter Tankbuster auf beide Tanks), geht die Hilfe an das Ziel, auf dem die
   wenigsten schadensmindernden Wirkungen stehen – Minderung mit Wirktextwert oder Barriere, von wem auch immer
-  (`LeastProtected`, A364); bei Gleichstand wie bisher. Bis dahin entschied nur die Gesundheit, und alle Hilfe ging an
+  (`LeastProtected`, A364); bei Gleichstand nach der Gesundheit. Nach der Gesundheit allein ginge alle Hilfe an
   denselben: Im Protokoll vom 25.10.2026 setzte ein Weißmagier Göttlichen Segen und Wasserschleier auf einen Tank,
   dessen Treffer die Barriere ganz nahm, während der andere 74 % seiner LP nahm. Du selbst bleibst zuerst. Die
   Streckung des Heilers fragt das gewählte Ziel (Konzept 08, „Die Abwehrsperren", A440): Nach dem Segen auf den einen
@@ -1459,7 +1458,7 @@ entscheidet die Triage K2–K4 (Abschnitt „Andere Pfade, die dem Plan ein Glie
 - Voreinstellung nach seiner Regel (29.09.2026): an, auch die Paladin-Option (A328; zu ihrer Wirkung A201).
 
 **Ausgeschlossen:**
-- Die Lesart „Wirken auf sein Ziel" als Erkennung (oben, C10).
+- Die Lesart „Wirken auf sein Ziel" als Erkennung (C10; „Erkennung" in diesem Abschnitt).
 - BossModReborn für andere: Nur Bit 0 der Maske ist belegt (Konzept 07). Ein nur von BossModReborn angekündigter
   Tankbuster auf den anderen Tank öffnet deine Einzelabwehr, nennt aber kein Ziel; dann bleibt die Hilfe aus.
 - Cover: übernimmt den Treffer, der Paladin nähme den Tankbuster selbst; bleibt Notfall unter seiner Schwelle.
@@ -1472,8 +1471,8 @@ entscheidet die Triage K2–K4 (Abschnitt „Andere Pfade, die dem Plan ein Glie
 - Reflexion neben einer BossModReborn-Vorhersage: Sie geht weiter, auch wenn der sichtbare Tankbuster nur ein Mitglied
   trifft, das nichts braucht. Die Vorhersage nennt hier kein Ziel und kann einen zweiten Treffer auf den anderen Tank
   meinen (Grund der Entscheidung aus A261); anders als die Hilfe auf ein Ziel mindert Reflexion auch diesen. In seinen
-  Protokollen trug das 96 von 118 Entscheidungen mit Tankbuster-Quelle – die Regel unten wirkt also vor allem in
-  Kämpfen ohne Modul.
+  Protokollen trug das 96 von 118 Entscheidungen mit Tankbuster-Quelle (gemessen 26.10.2026) – die Regel für Reflexion
+  (`OnlyForMembersNeedingNothing`, „Zielwahl" in diesem Abschnitt) wirkt also vor allem in Kämpfen ohne Modul.
 
 **Lagen:**
 - *Zwei RSR-Tanks:* Der Getroffene schützt sich, der andere hilft ihm. Dieselbe Hilfe zweimal verhindert die
@@ -1488,7 +1487,7 @@ entscheidet die Triage K2–K4 (Abschnitt „Andere Pfade, die dem Plan ein Glie
 - *BossModReborn ohne Modul:* unverändert, Marker und Wirken tragen.
 - *Tankbuster ohne Marker, auf den Wirker selbst gewirkt oder nie gemessen:* nicht erkannt, keine Hilfe; eine
   gemessene Aktion, die auf das Mitglied gewirkt wird, ab ihrem zweiten Wirken.
-- *Kleiner Tankbuster beim ersten Auftreten:* Hilfe wie bisher; die Messung entsteht erst mit dem Treffer. So lag der
+- *Kleiner Tankbuster beim ersten Auftreten:* Hilfe; die Messung entsteht erst mit dem Treffer. So lag der
   Fall aus seinem Protokoll vom 25.10.2026: Doppeleinschlag war vor der Entscheidung nie gemessen und wurde mit dem
   Treffer gespeichert (20 % ungemindert), samt dem Treffer nach dem Marker. Beim nächsten Mal trägt beides.
 - *Ein Tankbuster aus mehreren Treffern derselben Aktion:* Die Tabelle führt den höchsten Einzeltreffer, die Regel
@@ -1496,7 +1495,7 @@ entscheidet die Triage K2–K4 (Abschnitt „Andere Pfade, die dem Plan ein Glie
   belegt ist der Fall also nicht, ausgeschlossen auch nicht. Die Grenze trifft den Plan des Tanks ebenso.
 
 **Messmittel:** `DefenseTrace.log` schreibt „single defence -> Intervention … on <Mitglied>" (Urflackern, The Blackest
-Night, Herz des Korunds; das Ziel seit A335, wenn es nicht der Spieler ist) mit den Quellen der Abwehr – Marker auf wem,
+Night, Herz des Korunds; das Ziel, wenn es nicht der Spieler ist, A335) mit den Quellen der Abwehr – Marker auf wem,
 Wirken auf wen – und danach die „used"-Zeile; eine Hilfe, die für einen gemessenen kleinen Tankbuster ausbleibt, einmal
 je Treffer „tankbuster help held: … takes …% of max HP and leaves …%", eine zurückgehaltene Reflexion als Ablehnung
 „NoTankbusterHereNeedsIt" in der nächsten Zeile der Einzelabwehr. Die Entscheidung fällt aus Marker und Wirken;
@@ -1523,19 +1522,18 @@ die höchste gesundheit."
 - *Präzisierung (als Frage gestellt, geprüft und übernommen):* „müsste das zurückprovozieren nicht erst dann
   erfolgen, wenn auch der andere tank einen tankbuster bekommen hat?"
 - *Hinweis (17.10.2026, zur Vorlage „Tankwechsel von der anderen Seite"):* „der andere tank kann ebenfalls aggro
-  abgeben und auf mich übertragen." Mechanik belegt (Geteiltes Leid, unten): Sein Geteiltes Leid gibt dir 25 % seiner
-  Feindseligkeit und bewegt den Gegner nur, wenn du schon über der Hälfte seiner liegst. Auf deiner Seite war es
-  bedacht (kein Zurückgeben an einen Tank in Gefahr; seine Geste steht nur im Protokoll), in der Vorlage für die andere
-  Seite nicht; dort eingearbeitet (Abschnitt „Die andere Seite“).
+  abgeben und auf mich übertragen." Mechanik belegt (Abschnitt „Mechanik", Geteiltes Leid): Sein Geteiltes Leid gibt dir 25 % seiner
+  Feindseligkeit und bewegt den Gegner nur, wenn du schon über der Hälfte seiner liegst. Auf deiner Seite gilt:
+  kein Zurückgeben an einen Tank in Gefahr, seine Geste steht nur im Protokoll; auf der anderen Seite ist sie Auslöser D
+  (Abschnitt „Die andere Seite: den Gegner einem Co-Tank in Gefahr abnehmen“).
 - *Hinweis (17.10.2026):* „aktives agieren des anderen tanks wäre eigentlich ein hinweis darauf, dass er den
   tankbuster nicht nehmen will, weil z.b. sein invul noch nicht wieder da ist." Seine Geste ist damit das Zeichen für
-  einen gewollten Wechsel; eingearbeitet in die Vorlage (Variante D).
+  einen gewollten Wechsel; sie ist Auslöser D der anderen Seite.
 - *Frage (17.10.2026), geprüft:* „ist es bei beginnendem wirken eines tankbusters nicht bereits zu spät, das ziel zu
-  wechseln?" Ja, für das gezielte Wirken und den Marker (unten, Mechanik „Wann eine Herausforderung den Treffer noch
-  umlenkt"). Seine eigene Angabe vom 15.08.2026 (Archiv, B2b) sagte dasselbe: ein angekündigter Tankbuster ist nicht
+  wechseln?" Ja, für das gezielte Wirken und den Marker (Abschnitt „Mechanik", „Wann eine Herausforderung den
+  Treffer noch umlenkt"). Seine eigene Angabe vom 15.08.2026 (Archiv, B2b) sagte dasselbe: ein angekündigter Tankbuster ist nicht
   mehr umlenkbar, bei mehreren Einschlägen bleibt zwischen ihnen rund 1 s.
-- *Frage (17.10.2026):* „wer sagt, dass meine haltung aus ist?" Niemand – die Vorlage hatte es ungekennzeichnet
-  angenommen. Die Regel liest die Haltung (`HasTankStance`), statt sie anzunehmen.
+- *Frage (17.10.2026):* „wer sagt, dass meine haltung aus ist?" Niemand. Die Regel liest die Haltung (`HasTankStance`), statt sie anzunehmen.
 
 **Gebaut (A255–A257), Option „Shirk the co-tank after a tankbuster that leaves you in danger", ab Werk an:**
 Erkennung in `TankSwapWatch`, Entscheidung in `CustomRotation.TankSwapAbility`, für alle Tanks an einer Stelle (Stufe
@@ -1568,7 +1566,7 @@ anderen Tank, wenn alles zutrifft:
 zurück, sobald
 - der Tank, der ihn jetzt hält, den nächsten Tankbuster dieses Gegners genommen hat,
 - die Verwundbarkeit abgelaufen ist und LP mit Schild über dem liegen, was eine Wiederholung erwartbar kostet
-  (wie oben), und
+  (wie in Bedingung 2), und
 - deine Unverwundbarkeit wieder bereit ist. Wo RSR sie gar nicht einsetzen würde (auf dieser Stufe nicht erlernt,
   abgeschaltet, Schwelle 0), wartet es darauf nicht.
 
@@ -1588,7 +1586,7 @@ Wechsel.
 **Kein Zurückholen, solange du in Gefahr bist:** Die automatische Herausforderung nimmt einem Co-Tank den Gegner ab,
 der unter `HealthForDyingTanks` fällt (`ObjectHelper.CanProvoke`, Option „Take the enemy from a co-tank in danger").
 Solange du selbst nach einem Tankbuster in Gefahr
-bist, tut sie das nicht mehr. Ohne diese Sperre hätte sie dir den Gegner zurückgeholt, während dein Debuff noch
+bist, tut sie das nicht. Ohne diese Sperre holte sie dir den Gegner zurückgeholt, während dein Debuff noch
 läuft – genau das, was seine Vorgabe ausschließt. Diese Sperre gilt unabhängig von der Option, weil sie eine
 bestehende Regel an seine Vorgabe bindet.
 
@@ -1603,8 +1601,7 @@ Inhalten gibt es genau einen anderen.
 
 **Seine Entscheidung (17.10.2026):** „die kombination im loop genau prüfen und umsetzen" – B, C und D der Vorlage; ab
 Werk an nach seiner Regel für Voreinstellungen. Gebaut mit A321 unter der Option **„Take the enemy from a co-tank in
-danger"** (vorher „Provoke the enemy off a co-tank at the invulnerability HP", nur die Rettung unter
-`HealthForDyingTanks`). Erkennung in `TankSwapWatch` (Stufe „alle", ohne Option), Entscheidung in
+danger"**. Erkennung in `TankSwapWatch` (Stufe „alle", ohne Option), Entscheidung in
 `ObjectHelper.CanProvoke` (Stufe „Tanks"), gedrückt über die Herausforderung des Baums.
 
 RSR nimmt einem anderen Tank der Gruppe den Gegner, der ihn angreift, wenn
@@ -1619,7 +1616,7 @@ RSR nimmt einem anderen Tank der Gruppe den Gegner, der ihn angreift, wenn
    mehr angreift.
 
 **(C) Die Haltung zuerst:** Der Pfad der Herausforderung schaltet sie vorher ein, wenn sie aus ist
-(`CustomRotation_Ability`, Herausforderung); das galt schon für jede automatische Herausforderung. Ob sie an ist,
+(`CustomRotation_Ability`, Herausforderung), wie für jede automatische Herausforderung. Ob sie an ist,
 liest RSR (`HasTankStance`).
 
 **Nicht** – für B und D: solange du selbst nach einem Tankbuster in Gefahr bist oder eine Verwundbarkeit trägst (bei B:
@@ -1633,7 +1630,7 @@ steht (Ziel fest); und für einen Gegner, dessen Tankbuster ihn nach einer
 
 **Warum so:** Der gefährliche Treffer ist der nächste; umlenken lässt er sich nur vor seinem Wirkbeginn oder Marker.
 Die Wahrscheinlichkeit misst B an der Ankündigung, D an seiner Entscheidung (seine Regel „Sicherheit … gewichtet mit
-der Wahrscheinlichkeit"). Die Verwundbarkeit allein (Variante A) sagt nicht, ob ein Treffer kommt, und blieb verworfen.
+der Wahrscheinlichkeit"). Die Verwundbarkeit allein (Variante A) sagt nicht, ob ein Treffer kommt, und ist verworfen.
 
 **Selbst nachgesteuert:** Greift der Gegner nach der Herausforderung dich an, ist die Übernahme offen; der nächste
 Tankbuster dieses Gegners entscheidet. Trifft er dich: gehalten. Trifft er weiter ihn, war sein Ziel anders festgelegt
@@ -1688,15 +1685,15 @@ Leid sofort und festigt den Wechsel, wie es die Referenz vorsieht.
   Regel hält. Das ist richtig: Ohne Haltung behielte er den Gegner nicht. Vor einer Herausforderung schaltet RSR deine
   Haltung ein, wenn sie aus ist; zwei Haltungen stehen dann, bis der Co-Tank seine ablegt. Behält er sie und holt den
   Gegner mit seinem Schaden zurück, steht „take-over undone" im Protokoll. Stirbt der Haupttank, legt RSR die Haltung
-  an. Gezählt wird so seit Upstream 7.5.7.5 (A332). Die Allianzliste enthält die eigene Gruppe nie; mit ihr legten in einer
-  Gruppe mit zwei Tanks legten beide die Haltung an, und im Allianzraid hielt die Haltung eines
-  Tanks aus einer anderen Gruppe deine zurück, sobald `RaiseType` die Allianz einschloss.
+  an. Gezählt wird die eigene Gruppe, nicht die Allianzliste (seit Upstream 7.5.7.5, A332): Die Allianzliste enthält
+  die eigene Gruppe nie; mit ihr legten in einer Gruppe mit zwei Tanks beide die Haltung an, und im Allianzraid hielte
+  die Haltung eines Tanks aus einer anderen Gruppe deine zurück, sobald `RaiseType` die Allianz einschließt.
 - **Automatische Herausforderung** (`ObjectHelper.CanProvoke`): Gegner auf Nicht-Tanks nach „Provoke when there is another tank in the party" (bei zwei Tanks in der eigenen Gruppe nur mit ihr, ab Werk an), und – unter eigener Option
-  „Take the enemy from a co-tank in danger", ab Werk an (A318, A321) – der Gegner eines Co-Tanks in Gefahr (oben, „Die
-  andere Seite"). Mit der ersten Option aus nimmt RSR in einer Gruppe mit zwei Tanks keinem Nicht-Tank den Gegner ab;
+  „Take the enemy from a co-tank in danger", ab Werk an (A318, A321) – der Gegner eines Co-Tanks in Gefahr („Die
+  andere Seite: den Gegner einem Co-Tank in Gefahr abnehmen"). Mit der ersten Option aus nimmt RSR in einer Gruppe mit zwei Tanks keinem Nicht-Tank den Gegner ab;
   das überlässt du dann dem anderen Tank, so sagt es ihr Text. Wirksam ist das seit Upstream 7.5.7.5 (A332): Mit der
   Allianzliste fand die Prüfung den zweiten Tank nie und provozierte trotzdem. Eine Rettung des Nicht-Tanks gegen
-  die ausgeschaltete Option ist nicht gebaut: Sie fiele genau in den Fall, den ihr Text ausschließt. Mit „Provoke any enemy not on the Don't provoke list" gilt die Übernahme ebenso. Sie ruht, solange du selbst in Gefahr bist (oben, „Kein Zurückholen").
+  die ausgeschaltete Option ist nicht gebaut: Sie fiele genau in den Fall, den ihr Text ausschließt. Mit „Provoke any enemy not on the Don't provoke list" gilt die Übernahme ebenso. Sie ruht, solange du selbst in Gefahr bist („Kein Zurückholen, solange du in Gefahr bist").
 - **Zwei RSR-Tanks, die andere Seite:** Er wirkt Geteiltes Leid auf dich (seine Regel), du provozierst (B oder D) –
   beide schieben den Gegner zu dir. Zurück holt er ihn nach seiner eigenen Regel, weil sein Geteiltes Leid ihn bewegt
   hat; nach deiner Herausforderung allein holst du ihn nicht zurück, du gibst ihn nach deinem nächsten gefährlichen
@@ -1713,14 +1710,14 @@ Leid sofort und festigt den Wechsel, wie es die Referenz vorsieht.
   Male ohne vorher gewählte Abwehr; die 30 bis 39 % davor und danach kamen nach Verdammnis und Schutzwall. Dass beim
   85-%-Treffer keine Minderung bereit war, ist geschlossen, nicht gemessen; ob dort ein zweiter Tank in der Gruppe war,
   zeigt das Protokoll nicht. Wie oft der Fall vorkommt, ist offen.
-- Die Herausforderung des Co-Tanks wirkt sicherer, aber die drückt der andere Spieler. Die Gegenseite baut A321
-  (oben, „Die andere Seite"). Ohne BossModReborn-Modul und ohne seine Geste nimmt RSR ihm den Gegner erst unter
+- Die Herausforderung des Co-Tanks wirkt sicherer, aber die drückt der andere Spieler. Die Gegenseite trägt der Abschnitt „Die andere Seite: den Gegner einem Co-Tank in Gefahr
+  abnehmen" (A321). Ohne BossModReborn-Modul und ohne seine Geste nimmt RSR ihm den Gegner erst unter
   `HealthForDyingTanks`. Unmittelbar nach einem Treffer kann sein LP-Verlauf steiler sein als nach der Heilung; B nimmt
   dann früher als nötig – die sichere Richtung. Ein Tankbuster auf die ersten beiden der Feindseligkeit trifft ihn auch
   nach einem Wechsel; dann kostet B eine Herausforderung.
 - Spielt der Co-Tank ohne Haltung, wirkt die Regel nie, weil sie dort nichts bewirken könnte. Das Protokoll schreibt je
-  Tankbuster den Grund; eine falsche Prognose zieht die Regel selbst nach (unten).
-- Das Zurückholen folgt dem Takt der Tankbuster (oben). Dass der Wechsel bei bereiter Unverwundbarkeit hält, trägt auch
+  Tankbuster den Grund; eine falsche Prognose zieht die Regel selbst nach („Messmittel und Nachsteuerung").
+- Das Zurückholen folgt dem Takt der Tankbuster („Zurückholen"). Dass der Wechsel bei bereiter Unverwundbarkeit hält, trägt auch
   gegen einen tödlichen Treffer: Vor einem gemessenen Tankbuster, den nichts Geringeres trägt, zieht der Plan sie
   (Abschnitt „Gemessener Tankbuster: das geringste Mittel"). Für Tankbuster nur als Marker oder Vorhersage und für
   ungemessene Aktionen zündet sie weiter erst unter der Sterbe-Schwelle.
@@ -1736,8 +1733,8 @@ Wechsel in diesem Kampf mehr als das Verhältnis, das versagt hat. Gezählt wird
 ohne Ausführung verschiebt nichts. Den Erfolg zeigt schon das Ziel des Gegners: Wechselt es auf den Empfänger, gilt
 der Wechsel sofort als gelungen. Wartet das Zurückholen, steht einmal je Wechsel „tank swap back waits: …"
 (der Co-Tank hat noch keinen Tankbuster genommen, Unverwundbarkeit noch nicht bereit, Herausforderung im
-Abklingen oder außer Reichweite); trifft der Tankbuster den Co-Tank, steht „tankbuster on …; holt RSR zurück, steht
-„tank swap back … -> Provoke". Ob die Geste des Co-Tanks (Geteiltes Leid auf dich) als eigener Effektsatz bei dir
+Abklingen oder außer Reichweite); trifft der Tankbuster den Co-Tank, steht „tankbuster on …: … - the enemy may come
+back once you are safe"; holt RSR zurück, steht „tank swap back (…) on … -> Provoke". Ob die Geste des Co-Tanks (Geteiltes Leid auf dich) als eigener Effektsatz bei dir
 ankommt, ist nicht beobachtet; fehlt die Zeile „… shirked to you", entfällt D, B bleibt.
 
 Die andere Seite schreibt: „take-over from … held: …; …" einmal je Co-Tank und Grund (kein Angekündigtes, Ziel fest,
@@ -1751,8 +1748,8 @@ zurückspringt.
 
 Mehrere Tank-Fähigkeiten warten auf ein **Ereignis**, das fremde Heilung abfangen kann. Tragend ist dabei nicht die
 Rückhaltung, sondern die richtige Heilzielwahl: `CanBeHealed()` (bis Upstream 7.5.7.1 `NoNeedHealingInvuln()`) liefert `true`, wenn *kein* Schutzstatus
-liegt; zwei Aufrufer lasen sie mit dem entgegengesetzten Vorzeichen, und die generische Zielwahl war dadurch blind für
-den am schwersten Verletzten (Abschnitt „Gebaut"). Die Rückhaltung selbst ist ein eng umgrenzter Sonderfall: Von den
+liegt. Mit dem entgegengesetzten Vorzeichen gelesen, wäre die generische Zielwahl blind für den am schwersten
+Verletzten; `check_invuln_polarity.py` hält das Vorzeichen in der CI (Abschnitt „Gebaut"). Die Rückhaltung selbst ist ein eng umgrenzter Sonderfall: Von den
 Lagen (Abschnitt „Lagen und richtige Handlung“) bleibt ein echter Rückhaltefall, Living Dead, umgesetzt als Uhrregel hinter einer
 Option (ab Werk aus, Grund unter „Die Living-Dead-Rückhaltung“).
 Für The Blackest Night ist keine eigene Rückhalteregel richtig: Heilung berührt den Auslöser nicht, und ein
@@ -1841,8 +1838,8 @@ Schilde von Schnitter (Arcane Crest, ab Stufe 84) und Piktomant, die ein Heiler 
 Dringlichkeitsfrage: Ein Träger mit TBN ist bereits geschützt und deshalb weniger dringend
 zu versorgen als ein ungeschütztes Gruppenmitglied. Das beantwortet die Zielwahl: `StatusID.BlackestNight` steht in
 `StatusHelper.ShieldStatus`, die effektive Gesundheit (`GetEffectiveHp`) zählt die Barriere mit, und die
-Gefährdungsklasse 1 ordnet nach ihr (Konzept 07). Die Heilschwelle liest die Barriere nicht; eine frühere
-Anrechnung dort verschob, **ob** überhaupt geheilt wird, statt **wen** zuerst, und ist entfernt (A85).
+Gefährdungsklasse 1 ordnet nach ihr (Konzept 07). Die Heilschwelle liest die Barriere nicht: Eine
+Anrechnung dort verschöbe, **ob** überhaupt geheilt wird, statt **wen** zuerst (A85).
 
 #### Klasse B — Unverwundbarkeit
 
@@ -1904,8 +1901,8 @@ als eine Uhr.** Die Zurückhaltung endet einen Vorlauf von zwei GCDs vor Ablauf,
 die Heilung noch landen kann — **aber nur, solange der Träger über
 `HealthForDyingTanks` steht.** Darunter läuft sie bis zum Ablauf durch, weil dort der
 Fall auf 0 die wahrscheinliche Fortsetzung ist und der Vorlauf sonst genau den Auslöser
-wegheilen würde, für den die ganze Regel da ist. Die Uhr allein hätte die Fälle 1c und
-1e (Tabelle „Lagen und richtige Handlung“) nicht mehr unterschieden: Sie beantwortet „wie viel Zeit
+wegheilen würde, für den die ganze Regel da ist. Die Uhr allein unterschiede die Fälle 1c und
+1e (Tabelle „Lagen und richtige Handlung“) nicht: Sie beantwortet „wie viel Zeit
 bleibt", nicht „kommt der Tod noch".
 
 **Phase 2 — heilt er sich schnell genug selbst?** Walking Dead verlangt kumuliert
@@ -1998,7 +1995,8 @@ zurückhalten" ist aus den vorhandenen Größen **nicht herstellbar**:
 - **Ein Tankbuster ist nicht ein Einschlag.** Mehrfach einschlagende Buster sind eine
   Folge von Treffern; die Vorhersage von BossModReborn nennt den Beginn, nicht die Anzahl und
   nicht die Gesamtsumme. Für einen gemessenen Tankbuster kennt die Tabelle Summe und Dauer
-  seiner Serie (Konzept 13, A454); die Living-Dead-Regel liest sie nicht (unten, A306).
+  seiner Serie (Konzept 13, A454); die Living-Dead-Regel liest sie nicht (A306, Begründung im
+  folgenden Absatz).
 - **Manche Buster töten auch einen vollgeheilten und geschildeten Tank.** Die
   stillschweigende Annahme „wenn ich rechtzeitig heile, überlebt er" trifft dort nicht
   zu.
@@ -2011,7 +2009,7 @@ liest ihn nicht, und das ist entschieden (A306).** In keiner Richtung trägt er 
   brächte (Fall 1d): Die Tabelle führt nur den **höchsten** gesehenen Wert. Sie sagt „kann töten", nicht „tötet". Für
   den Plan ist das die sichere Richtung, er nimmt eher zu viel Abwehr; für die Rückhaltung die gefährliche. Liegt der
   wirkliche Treffer unter der Gesundheit, steht der Träger nach ihm mit einem Rest, ungeheilt, und Living Dead läuft
-  im selben oder nächsten GCD ab – heute wäre die Heilung vor dem Treffer gekommen. Der Gewinn steht dem nur in einem
+  im selben oder nächsten GCD ab – ohne die Verlängerung käme die Heilung vor dem Treffer. Der Gewinn steht dem nur in einem
   gleich schmalen Band gegenüber: Wo die Heilung ihn ohnehin nicht über den Treffer hebt, spart er einen Heil-GCD;
   wo sie es täte, bleibt der Auslöser erhalten. Beides ohne Untergrenze des Treffers nicht zu trennen.
 - *Früher freigeben* — weil der Tankbuster ihn nicht auf 0 bringt: Der übrige Schadensstrom kann es weiter, und in
@@ -2077,26 +2075,22 @@ bis 4b gelten in beiden Stellungen.
 `WillStatusEnd` → `StatusTime` (beide in `StatusHelper.cs`) liefert bei
 **fehlendem** Status die Zeit `0f`, und `(0 >= 0 || !HasStatus) && 0 <= time` ergibt
 `true`. Der Rückgabewert bedeutet also: *kein schützender Status aktiv, Heilung ist
-zuzulassen* — der Name sagt das Gegenteil, was die ganze Defektklasse erklärt.
+zuzulassen*; der frühere Name `NoNeedHealingInvuln` sagte das Gegenteil, was die ganze Defektklasse erklärt.
 
-`GeneralHealTarget` sammelte mit `if (!o.NoNeedHealingInvuln())` folglich genau die
-Gruppenmitglieder mit **aktivem Schutz**. Im Regelfall blieb die Liste leer, alle
-darauf aufbauenden Stufen liefen ins Leere, und der Aufrufer fiel auf den Träger der
-Tank-Haltung zurück. Praktisch: **Die generische Heilzielwahl war blind für den am
-schwersten verletzten Gruppenteil und wählte faktisch immer den Tank.** War die Liste
-einmal gefüllt, wurde bevorzugt der Unverwundbare geheilt. Derselbe Fehler stand ein
-zweites Mal in der Excogitation-Heilzielwahl von `SCH_Reborn`, wo Excogitation nur auf gerade unverwundbare
-Ziele ging; dort liest sie `CanBeHealed()` ohne Negation.
+`GeneralHealTarget` ordnet die Kandidaten nach `IsUnprotectedForHealing()` – Ungeschützte vor Geschützten, in
+jeder Gruppe die geringste vorausberechnete Gesundheit zuerst. Geschützte Ziele sind
+**nachrangig, nicht ausgeschlossen**, und `HallowedGround`, `HallowedGround_1302` und `UndeadRebirth` stehen in der
+Schutzliste; sie ändern nur die *Reihenfolge*, nicht das *Ob*. Mit der negierten Lesart sammelte die Zielwahl genau
+die Mitglieder mit **aktivem Schutz**, blieb im Regelfall leer und fiel auf den Träger der Tank-Haltung zurück: **Sie
+war blind für den am schwersten Verletzten und wählte faktisch immer den Tank** (behoben mit A27, `f1e8844a`). Die
+Excogitation-Heilzielwahl von `SCH_Reborn` liest `CanBeHealed()` ebenso ohne Negation; negiert ginge Excogitation nur
+auf gerade Unverwundbare.
 
-Umgesetzt ist beides zusammen, denn getrennt wäre der erste Schritt schädlich: Sobald
-die Liste normale Ziele enthält, fielen die geschützten heraus und der Zufallszustand
-kippte in den entgegengesetzten. Geschützte Ziele sind seither **nachrangig, nicht
-ausgeschlossen**, und die fehlenden Ids `HallowedGround`, `HallowedGround_1302` und
-`UndeadRebirth` sind ergänzt — zwingend nach dem Umbau, weil sie davor das *Ob* und
-danach nur noch die *Reihenfolge* ändern.
+Reihenfolge statt Ausschluss und die Polarität gehören zusammen: Mit der richtigen Polarität allein fielen die
+Geschützten heraus, und der Fehler kippte in den entgegengesetzten.
 
-Im `StateUpdater` senkt ein Schutzstatus seither die Heilschwelle auf
-`HealthProtectedRatio`, statt das Heilflag zu unterdrücken. Ohne diese Umstellung
+Im `StateUpdater` senkt ein Schutzstatus die Heilschwelle auf `HealthProtectedRatio`, statt das Heilflag zu
+unterdrücken. Ohne diese Umstellung
 erreicht die Herabstufung ihren Zweck nicht: Ohne Flag ruft der Dispatcher
 `HealSingleGCD` gar nicht auf.
 
@@ -2141,7 +2135,6 @@ Die Option ist nötig, weil RSR Living Dead selbst als Notrettung bei
 `HealthForDyingTanks` zündet. Dort ist der Tod die Katastrophe, und Walking Dead
 verlangt danach eine volle Maximalgesundheit an Heilung in zehn Sekunden.
 
-
 **Der Hebel ist die Option, nicht der Grenzwert.** Je nach Stellung von `WithholdHealingForLivingDead`:
 - **Option an:** Der Träger wird gar nicht geheilt, solange das Todesfenster läuft
   (`IsHeldForDeathTrigger`). Das Fenster endet zwei GCDs vor Ablauf, außer der Träger steht auf oder
@@ -2150,12 +2143,11 @@ verlangt danach eine volle Maximalgesundheit an Heilung in zehn Sekunden.
   die Vorausheilung vor einem angekündigten Treffer lesen `ObjectHelper.IsUnprotectedForHealing`, das Living Dead
   dann nicht als Schutz zählt (A306). Der Einstellungstext verspricht für Aus „he is healed normally, the death
   never happens", und er nennt als Grund für Aus die Notrettung, mit der RSR Living Dead bei `HealthForDyingTanks`
-  selbst zündet. Fall A306: Las die Heilkette Living Dead auch dann als Unverwundbarkeit und senkte die Schwelle
-  für die erste Hälfte auf `HealthProtectedRatio` (0,15), zog die Heilung bei gleicher Voreinstellung beider Werte
-  den Notgeretteten knapp über 15 % und ließ ihn dort; der Strom, der ihn zuvor auf 15 % gebracht hatte,
-  brachte ihn auf 0 und in Walking Dead, das dann eine volle Maximalgesundheit an Heilung in zehn Sekunden
-  verlangt. Ein Fall auf 0 unter Living Dead ist kein verschonter Treffer wie unter Holmgang, sondern der
-  Übergang in diese Frist.
+  selbst zündet. Läse die Heilkette Living Dead auch dann als Unverwundbarkeit und senkte die Schwelle
+  auf `HealthProtectedRatio` (ab Werk 0,15), zöge die Heilung bei gleicher Voreinstellung beider Werte
+  den Notgeretteten knapp über 15 % und ließe ihn dort; der Strom, der ihn auf 15 % gebracht hat, brächte ihn auf 0
+  und in Walking Dead, das dann eine volle Maximalgesundheit an Heilung in zehn Sekunden verlangt (A306). Ein Fall
+  auf 0 unter Living Dead ist kein verschonter Treffer wie unter Holmgang, sondern der Übergang in diese Frist.
 
 `HealthProtectedRatio` gilt damit für Living Dead in keiner Stellung, nur für die übrigen Invulnerabilitäten der
 Liste (Holmgang, Superbolide, Hallowed Ground); seine Beschreibung sagt das. Die Leser, die fragen, ob ein Treffer
@@ -2167,9 +2159,9 @@ Einstellung spricht von Heilung.
 
 | Fähigkeit | Pfad | Wirkung auf die Heilschwelle |
 |---|---|---|
-| Living Dead | Option an: `IsHeldForDeathTrigger`; Option aus: keine (`IsUnprotectedForHealing`) | an: keine Heilung im Todesfenster; aus: die normale Schwelle, wie oben |
+| Living Dead | Option an: `IsHeldForDeathTrigger`; Option aus: keine (`IsUnprotectedForHealing`) | an: keine Heilung im Todesfenster; aus: die normale Schwelle („Der Hebel ist die Option, nicht der Grenzwert") |
 | Walking Dead | in `NoNeedHealingStatus` auskommentiert | keine — richtig, dort ist Heilung überlebensnotwendig |
-| The Blackest Night | Schildanteil des Spiels (`ShieldPercentage`) im effektiven Puffer | keine auf die Schwelle, seit die Schildanrechnung entfernt ist (A85); der Schild zählt im Puffer der Vorausschau und der Sterbegefährdung (`GetEffectiveHp`) |
+| The Blackest Night | Schildanteil des Spiels (`ShieldPercentage`) im effektiven Puffer | keine auf die Schwelle (A85, „Die Barriere senkt den Heilbedarf nicht"); der Schild zählt im Puffer der Vorausschau und der Sterbegefährdung (`GetEffectiveHp`) |
 | Shadow Wall, Rampart | `RampartStatus` | keine: gelesen als `StatusProvide`, von `HasMajorMitigation` und von `HoldReprisalForRaidwide`, jeweils für den eigenen Charakter |
 | Dark Mind, Oblation, Dark Missionary, Reprisal | in keiner heilrelevanten Liste bzw. am Gegner | keine |
 
@@ -2184,9 +2176,9 @@ vergrößern, nicht der Grund, es kleiner zu lassen. Läuft sie ungenutzt ab, st
 unverändert tief; fängt sie den Treffer, ist sie verbraucht und er steht ebenso tief — verändert hat
 sich nur die verbleibende Zeit.
 
-Die frühere Anrechnung (`CreditShieldToEffectiveHp`) rechnete den Schild auf die Gesundheitsquote und
-verzögerte damit die Einzelziel-Heilung um die Barrierengröße — bei The Blackest Night 25
-Prozentpunkte. Sie ist entfernt (A85); das Verhalten entspricht wieder dem Upstream.
+Deshalb rechnet RSR den Schild nicht auf die Gesundheitsquote der Heilschwelle, wie Upstream (A85, seine
+Entscheidung): Angerechnet verzögerte er die Einzelziel-Heilung um die Barrierengröße — bei The Blackest Night 25
+Prozentpunkte.
 
 **Heilung steht dem Aufzehren der Barriere nicht entgegen**, und darin liegt der Unterschied zur
 Minderungssperre: Wie schnell eine Barriere verbraucht wird, hängt allein am eingehenden Schaden. Die
@@ -2195,16 +2187,16 @@ verhindert, ist Schadensminderung, und dagegen steht die Sperre in Konzept 10.
 
 #### Schildanrechnung: Divine Benison und Intersection
 
-| Stelle | Wirkung | Stand |
+| Stelle | Stand | Wirkung ohne ihn |
 |---|---|---|
-| `ModifyDivineBenisonPvE` setzte `StatusProvide` statt `TargetStatusProvide` | Divine Benison geht auf **fremde** Ziele. Die Doppelbelegungssperre prüfte damit den Spieler statt das Ziel und griff nie; zugleich sperrte sie die Aktion ganz, sobald der Weißmagier den Schild selbst trug. Die drei Geschwister (`AdloquiumPvE`, `EukrasianDiagnosisPvE`, `CelestialIntersectionPvE`) nutzen `TargetStatusProvide` | behoben, beide Ids auf der Zielseite |
-| `StatusID.Intersection` (1889) und `Intersection_4040` fehlten in `StatusHelper.ShieldStatus` | Beide sind als „A magicked barrier is nullifying damage" ausgewiesen. Der Schild eines Astrologen zählte nicht zur effektiven Gesundheit; sein Ziel erschien verletzter, als es ist | behoben (A43) |
+| `ModifyDivineBenisonPvE` | setzt `TargetStatusProvide`, beide Ids auf der Zielseite (A37), wie die drei Geschwister `AdloquiumPvE`, `EukrasianDiagnosisPvE`, `CelestialIntersectionPvE` | Divine Benison geht auf **fremde** Ziele; mit `StatusProvide` prüfte die Doppelbelegungssperre den Spieler statt das Ziel und griff nie, und sie sperrte die Aktion ganz, sobald der Weißmagier den Schild selbst trägt |
+| `StatusHelper.ShieldStatus` | führt `StatusID.Intersection` (1889) und `Intersection_4040` (A43); beide sind als „A magicked barrier is nullifying damage" ausgewiesen | der Schild eines Astrologen zählte nicht zur effektiven Gesundheit; sein Ziel erschiene verletzter, als es ist |
 
 #### Prüfmittel und Prüfgrad
 
 `.github/scripts/audit/scan8.py` meldet Prädikate mit negierendem Namen, die im Baum mit beiden Polaritäten gelesen
-werden, `check_invuln_polarity.py` jede negierte Lesart von `CanBeHealed` (und dem alten Namen) ohne Grund – genau die hier
-gefundene Defektklasse. Prüfgrad: Prüfskripte, Fallmatrix, Compile über die CI; im Spiel nicht beobachtet. Dass die
+werden, `check_invuln_polarity.py` jede negierte Lesart von `CanBeHealed` (und dem alten Namen) ohne Grund – die
+Defektklasse aus „Die Zielwahl (Rangstufe 1)". Prüfgrad: Prüfskripte, Fallmatrix, Compile über die CI; im Spiel nicht beobachtet. Dass die
 Rückhaltung besser spielt, ist nicht belegt und steht deshalb hinter einer Option; die Richtigstellung der Zielwahl
 ist eine belegte Defektbehebung und hat keinen Schalter – er würde den fehlerhaften Zustand konservieren.
 
@@ -2213,8 +2205,8 @@ ist eine belegte Defektbehebung und hat keinen Schalter – er würde den fehler
 **Nullvariante** — nichts ändern. Ausgeschlossen: zwei belegte Defekte der Rangstufe 1
 blieben stehen.
 
-**Nur Living Dead behandeln, Zielwahl unangetastet.** Ausgeschlossen: Es hätte den
-größeren, bereits belegten Fehler stehen gelassen, um einen Sonderfall zu bedienen.
+**Nur Living Dead behandeln, Zielwahl unangetastet.** Ausgeschlossen: Es ließe den
+größeren, belegten Fehler stehen, um einen Sonderfall zu bedienen.
 
 **Eine Rückhaltung von Heilung für The Blackest Night oder Excogitation.**
 Ausgeschlossen für **Excogitation**, weil sein Auslöser nicht vorhersehbar ist: Ob der
@@ -2233,14 +2225,13 @@ heißt `CatharsisOfCorundum` (2685, in Dawntrail zusätzlich 4296); `ClarityOfCo
 **Eine Gesundheitsschwelle statt der Prioritätsstufe.** Ausgeschlossen, weil sie
 Fall 14 nicht trifft: Sie kennt den Vergleich mit anderen Gruppenmitgliedern nicht.
 Die Prioritätsstufe leistet beides, und `GeneralHealTarget` besitzt die Rangfolge
-bereits — es fehlte nur eine Ebene.
+ohnehin; sie bekommt nur eine Ebene dazu.
 
 **Ein eigener Messbaustein für Heilraten auf Gruppenmitglieder.** Ausgeschlossen und
-überflüssig. Ausgeschlossen war er, weil die Uhrregel seinen einzigen
-vorgesehenen Verbraucher ersetzt; überflüssig ist er, weil die Größe ohne neuen
-Baustein entstanden ist: `DataCenter.RecordedHP` nimmt die Gruppenmitglieder seit A91
-mit auf, und `GetTTK` wertet sie seitdem für jede Gruppen-Id aus. Der Eingriff war eine
-Schleife neben der bestehenden, kein Ringpuffer und kein dritter Effekt-Handler.
+überflüssig: Die Uhrregel ersetzt seinen einzigen vorgesehenen Verbraucher, und die
+Größe gibt es ohne neuen Baustein: `DataCenter.RecordedHP` nimmt die Gruppenmitglieder
+mit auf (A91), und `GetTTK` wertet sie für jede Gruppen-Id aus – eine Schleife neben der
+bestehenden, kein Ringpuffer und kein dritter Effekt-Handler.
 
 | Größe | Vorhanden? | Beleg |
 |---|---|---|
@@ -2294,16 +2285,13 @@ wenn der Tank bereits ungeschützt ist. Eine Fähigkeit ohne Wirkzeit würde bei
 — welche Heilung gleich fällt, ist jedoch eine Rotationsentscheidung, die die zentrale
 Schicht weder kennt noch erzwingen kann.
 
-**Die gestaffelte Phase-2-Unterstützung** (Fälle 4 und 4a) ist gebaut (A147, Abschnitt „Phase 2: Walking Dead"):
-`WalkingDeadCarriedBySelfHeal` lässt nur HoTs an den Träger, solange er sich selbst trägt, und gibt die volle
-Unterstützung bei den dort genannten Auslösern frei. Die Kursprognose rechnet die Gesundheit seit Beginn des Fensters
-auf die Restzeit hoch, nicht die aufgenommene Heilmenge; fallen Heilung und Schaden in dieselbe Abtastung, unterschätzt
-sie den Kurs (Grenze unter „Ausgeschlossen").
+**Die gestaffelte Phase-2-Unterstützung** (Fälle 4 und 4a) und ihre Grenzen stehen im Abschnitt „Phase 2: Walking
+Dead"; die Grenze der Kursprognose (Gesundheit statt aufgenommener Heilmenge) unter „Ausgeschlossen".
 
 ### Betroffene
 
 **Endnutzer.** Die Heilzielwahl aller Jobs folgt der Rangfolge: Der am schwersten verletzte Schadensausteiler ist
-wählbar, wo vor der Richtigstellung regelmäßig der Tank gewählt wurde.
+wählbar; mit der negierten Lesart wählte sie regelmäßig den Tank.
 
 **Autoren abgeleiteter Rotationen.** `NoNeedHealingStatus` behält seine Signatur,
 ändert aber seinen Inhalt — eine Verhaltensänderung ohne Compilerfehler für jede

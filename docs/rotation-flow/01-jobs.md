@@ -4,12 +4,11 @@ Bestandsaufnahme, kein Entwurf. Grundlage: Override-Matrix und
 `GeneralGCD`-Skelette, beide maschinell aus dem Quellcode extrahiert, nicht aus dem
 Gedächtnis rekonstruiert.
 
-Hook-Profile, Zeilenumfänge und Optionszahlen sind am 02.10.2026 aus dem Quellcode gemessen. Die Leitern wurden an
-diesem Tag gegen die oberste Ebene von `GeneralGCD` geprüft. Für die
-fünf Dateien, deren `GeneralGCD` nach `04-concept.md` A4a in benannte Stufen zerlegt
-wurde — BLU, PhantomDefault, PCT, SAM, SMN —, ist die dortige Zweigzahl die vor dem
-Umbau; die Aufrufreihenfolge ist unverändert. Wer die aktuellen Zahlen braucht, misst
-sie neu, statt sie hier zu lesen.
+Die Hook-Profile sind am 16.12.2026 gegen die Overrides der Reborn-Rotationen geprüft. Die Leitern geben die oberste
+Ebene von `GeneralGCD` am 02.10.2026 wieder; für die fünf Dateien, deren `GeneralGCD` nach `04-concept.md` A4a in
+benannte Stufen zerlegt wurde — BLU, PhantomDefault, PCT, SAM, SMN —, ist die dortige Zweigzahl die vor dem Umbau, die
+Aufrufreihenfolge ist unverändert. Zeilenumfänge und Optionszahlen je Job führt dieses Dokument nicht: Sie ändern sich
+mit jeder Änderung am Code; wer sie braucht, misst sie.
 
 **Zwei Nachbarkonzepte beantworten Fragen, die hier bewusst offen bleiben:** Welche Aktionen ein
 Job überhaupt besitzt und welche davon der Baum benutzt, steht in `05-action-coverage.md`; was innerhalb
@@ -53,7 +52,7 @@ Wiederkehrende Rollen (in allen Jobs dieselbe Bedeutung):
 
 ## Heiler
 
-### WHM — 1118 LOC, 26 Configs
+### WHM
 
 ```
 Hook-Profil
@@ -74,10 +73,10 @@ GeneralGCD
   └ 9  DoT            Aero-Kette, zweiter Durchgang
 ```
 
-Der frühere zweite Kurzschluss (Thin Air + Raise → `RaiseGCD`) umging die Einstellung „Hard-cast raise" und ist
-entfernt (A401, Konzept 11). Die Level-Kette ist mit sechs Gliedern die längste im gesamten Repo.
+Einen zweiten Kurzschluss über Thin Air + Raise → `RaiseGCD` gibt es nicht: Er umginge die Einstellung „Hard-cast
+raise" (A401, Konzept 11).
 
-### AST — 765 LOC, 21 Configs
+### AST
 
 ```
 Hook-Profil
@@ -98,7 +97,7 @@ GeneralGCD
 Die flachste Heiler-Leiter: drei reine Level-Ketten hintereinander, keine
 Ressourcenlogik in `GeneralGCD` (Karten laufen komplett über oGCD-Slots).
 
-### SGE — 1004 LOC, 24 Configs
+### SGE
 
 ```
 Hook-Profil
@@ -120,9 +119,9 @@ GeneralGCD
 
 Einziger Heiler mit einem zweistufigen Cast-Modell (Eukrasia + Folgeaktion).
 Das erzwingt eine eigene Vorstufe (`_EukrasiaActionAim`), die kein anderer Job
-kennt — die acht Stufen sind größtenteils diesem Modell geschuldet. Der frühere Sustain-Zweig
-`TrySustainEukrasianDiagnosisOnTank` ist entfernt (5755ad5b, A5): Er prüfte die Barriere selbst als
-Erneuerungsgrund; Schaden verbraucht sie, und der Zweig legte sie im Pull alle paar Sekunden neu auf. Die
+kennt — die acht Stufen sind größtenteils diesem Modell geschuldet. Einen eigenen Sustain-Zweig für Eukrasian
+Diagnosis auf dem Tank gibt es nicht (5755ad5b, A5): Prüfte er die Barriere selbst als Erneuerungsgrund, legte er sie im
+Pull alle paar Sekunden neu auf, weil Schaden sie verbraucht. Die
 Barriere im Pull läuft über die gemeinsame Heilerregel `TryPullUpkeepOnTank` als Eukrasia-Ziel in Stufe 1
 (`PullBarrierDue`, Option `UsePreEukrasianDiagnosis`, ab Werk an; Konzept 15, V1).
 **Phlegma vor dem Flächenschaden, nach Pneuma, nicht unter Eukrasia (Upstream 6840fe963, A1054).** Upstream hat Phlegma
@@ -131,11 +130,11 @@ der Countdown Eukrasia setzt. Im Rudel hätte das Phlegma ganz verdrängt: Dyskr
 stehen, und Phlegma kam nie an die Reihe, seine Ladungen liefen über. Phlegma III trifft mit 690 Potenz das Ziel und mit
 345 jeden Nachbarn, Dyskrasia II mit 170 jeden Gegner (Wirktexte, xivapi `ActionTransient` 24313 und 24315,
 13.12.2026); bei drei Gegnern sind das 1380 gegen 510 je GCD, verloren alle 40 s eine Ladung. Phlegma steht deshalb
-wieder vor Toxikon und Dyskrasia und wartet nur, solange Eukrasia schon aktiv ist: Dann geht zuerst die eukrasische
+vor Toxikon und Dyskrasia und wartet nur, solange Eukrasia schon aktiv ist: Dann geht zuerst die eukrasische
 Aktion, für die Eukrasia gesetzt war, und kein Eukrasia verfällt. Die Pneuma-Abfrage der Gruppe und des Tanks steht
 vor Phlegma, wie Upstream sie gestellt hat: Heilung vor Schaden. Ausgeschlossen: Upstreams Reihenfolge unverändert
-(kostet im Rudel jede Ladung), die alte Reihenfolge (Phlegma vor der eukrasischen Aktion legt den DoT des Countdowns
-einen GCD später und zog Phlegma vor Pneuma). Mit Countdown wartet auch die Barriere des Pulls (`PullBarrierDue`)
+(kostet im Rudel jede Ladung), Phlegma vor der eukrasischen Aktion (legt den DoT des Countdowns einen GCD später und
+zöge Phlegma vor Pneuma). Mit Countdown wartet auch die Barriere des Pulls (`PullBarrierDue`)
 diesen einen GCD, weil Upstreams Countdown das Eukrasia-Ziel bis zur Eukrasian Dosis festhält; sie gilt einem Rudel am
 Tank, und ein Countdown geht meist einem Boss voraus.
 
@@ -147,18 +146,18 @@ verliert dadurch nichts.
 
 **Kardia folgt der Aggro (A567).** Kardion heilt seinen Träger, wenn der Weise bestimmte Schadenszauber landet (170
 Potenz je Treffer; Kardia ist eine Fähigkeit ohne Mana mit 5 s Wiederverwendung, Job-Guide und xivapi, 05.11.2026).
-Bisher ging Kardion auf den ersten Tank in Haltung nach der Liste „Kardia Tank Priority" (Upstream: Paladin, Krieger,
-Revolverklinge, Dunkelritter) und blieb dort, solange irgendein Mitglied das eigene Kardion trug – auch nach einem
+Nach der Liste „Kardia Tank Priority" allein (Upstream: Paladin, Krieger, Revolverklinge, Dunkelritter) ginge Kardion
+auf den ersten Tank in Haltung und bliebe dort, solange irgendein Mitglied das eigene Kardion trägt – auch nach einem
 Tankwechsel, auf dem Tank, der keinen Schaden mehr nimmt. Seine Vorgabe (Konzept 07, „Vorgabe des Auftraggebers"):
 Hält der Tank die Aggro, hat er die Heilpriorität.
 - *Was gilt:* Kardion geht auf den lebenden Tank, auf den die gefährlichsten Gegner zielen: je Tank die Summe der
   gemessenen Gefahr je Sekunde der Gegner, deren Ziel er ist (`EnemyDanger.Rate`, A541, in jedem Kampf gemessen); ehe
   ein Treffer gemessen ist, die Summe ihrer maximalen LP (der Boss überwiegt). Zielt dieses Gewicht einen GCD lang auf
   einen anderen Tank als den Träger, setzt RSR Kardia neu. Zielt kein Gegner auf einen Tank, und bei Gleichstand, gilt
-  die Liste wie bisher. Allein bleibt Kardion beim Spieler, ohne Tank wie bisher bei Nahkämpfern und anderen.
-- *Im Kampf:* Zwei Tanks, der Paladin hält den Boss, der Krieger übernimmt nach dem ersten Tankbuster: Bisher heilte
-  Kardion weiter den Paladin, der nun nichts mehr nahm, und der Krieger lebte von den Heilschwellen allein. Jetzt wechselt
-  Kardion einen GCD nach der Übernahme auf den Krieger.
+  die Liste. Allein bleibt Kardion beim Spieler, ohne Tank bei Nahkämpfern und anderen (Upstream).
+- *Im Kampf:* Zwei Tanks, der Paladin hält den Boss, der Krieger übernimmt nach dem ersten Tankbuster: Kardion wechselt
+  einen GCD nach der Übernahme auf den Krieger. Nach der Liste allein heilte es weiter den Paladin, der nun nichts mehr
+  nimmt, und der Krieger lebte von den Heilschwellen allein.
 - *Gegenthese 1:* Ein Tankbuster auf den Nebentank zieht Kardion nicht mit – der Boss zielt dabei weiter auf den, der
   die Aggro hält. Nicht widerlegt, Preis benannt: Kardions Heilung fehlt dem Nebentank für diesen einen Treffer; die
   Abwehr des Tankbusters (Konzept 09) und die Heilschwellen tragen ihn.
@@ -168,7 +167,7 @@ Hält der Tank die Aggro, hat er die Heilpriorität.
   Kardion wird nur genommen, wenn der andere die Aggro nicht hält; mit ihr hat die Aggro Vorrang – zwei Kardion auf dem
   Tank, der Schaden nimmt, heilen beide.
 
-### SCH — 951 LOC, 24 Configs
+### SCH
 
 ```
 Hook-Profil
@@ -193,11 +192,11 @@ hat Wirkzeit), und Stehenbleiben ist erst am Ende des Wall-to-Wall vorgesehen (K
 **Deployment Tactics nur mit jemandem, der den Schild bekommt (A597).** Die Aktion verbreitet das Galvanize ihres
 Ziels auf die Gruppenmitglieder im Umkreis (Wirktext PvE: „Extends Galvanize effect cast on self or target party member
 to other nearby party members"; Aktionsblatt: Wirkradius 30 y, Abklingzeit 120 s, ab Stufe 88 laut Merkmal 90 s; Catalyze verbreitet nur die PvP-
-Fassung). Die Zielwahl (`FindDeploymentTacticsTarget`, Upstream 14b907736) nahm das Mitglied mit dem größten Catalyze-
-bzw. Galvanize-Schild und meldete „nearby allies“, ohne sie zu zählen. Jetzt zählt ein Kandidat nur, wenn mindestens
-ein anderes lebendes Mitglied im Wirkradius um ihn steht. Im Kampf: Steht der Tank mit dem kritischen Adloquium allein
-am Boss, während die Gruppe weiter als 30 y entfernt ist, ging Deployment Tactics bisher für niemanden hinaus und fehlte
-beim nächsten Raidwide; jetzt wartet es. Ob es einen kleineren Galvanize eines Mitglieds ersetzt, nennt keine Quelle;
+Fassung). Die Zielwahl (`FindDeploymentTacticsTarget`) nimmt das Mitglied mit dem größten Catalyze- bzw.
+Galvanize-Schild, aber nur, wenn mindestens ein anderes lebendes Mitglied im Wirkradius um ihn steht; Upstreams Fassung
+(14b907736) meldete „nearby allies“, ohne sie zu zählen. Im Kampf: Steht der Tank mit dem kritischen Adloquium allein
+am Boss, während die Gruppe weiter als 30 y entfernt ist, wartet Deployment Tactics, statt für niemanden hinauszugehen
+und beim nächsten Raidwide zu fehlen. Ob es einen kleineren Galvanize eines Mitglieds ersetzt, nennt keine Quelle;
 Mitglieder mit Galvanize zählen deshalb mit (Daedalus zählt nur die ohne).
 
 ---
@@ -208,7 +207,7 @@ Gemeinsam: alle vier belegen `CountDownAction`, `GeneralGCD`, `AttackAbility`, `
 `DefenseSingleAbility`, und alle vier melden `HasOwnArmsLengthPullRule`. Keiner hat Raise. GCD-Heilung hat nur der
 Paladin (Clemency).
 
-### PLD — 565 LOC, 16 Configs
+### PLD
 
 ```
 Hook-Profil
@@ -220,7 +219,7 @@ Hook-Profil
 Einziger Tank mit `HealSingleGCD` (Clemency) und `CanHealSingleSpell`. Nutzt
 als einziger Tank eine Magie-/Physik-Phasenteilung (Requiescat-Fenster).
 
-### WAR — 688 LOC, 17 Configs
+### WAR
 
 ```
 Hook-Profil
@@ -233,7 +232,7 @@ Kein `EmergencyAbility`-Override in der Reborn-Datei; Holmgang liegt in der Basi
 (`WarriorRotation.EmergencyAbility`, Konzept 05 „Zwei Ebenen“). Die Selbstheilungen (Bloodwhetting, Thrill of Battle, Equilibrium) laufen über
 `HealSingleAbility`; die Abwehr steht in Konzept 09.
 
-### DRK — 840 LOC, 12 Configs
+### DRK
 
 ```
 Hook-Profil
@@ -244,7 +243,7 @@ Hook-Profil
 
 Einziger Job im Repo mit `CanHealSingleAbility`-Override (TBN-Logik).
 
-### GNB — 607 LOC, 3 Configs
+### GNB
 
 ```
 Hook-Profil
@@ -253,14 +252,14 @@ Hook-Profil
   Flags   HasOwnArmsLengthPullRule
 ```
 
-Mit dem Schnitter die wenigsten Configs aller Jobs (3). Höchste Kartuschen-/Combo-Dichte in
+Die wenigsten Optionen aller Jobs (3, gezählt am 16.12.2026). Höchste Kartuschen-/Combo-Dichte in
 `GeneralGCD`, aber fast keine Nutzer-Stellschrauben.
 
 ---
 
 ## Melee
 
-### DRG — 421 LOC, 5 Configs
+### DRG
 
 ```
 ├ 1  AoE       Coerthan Torment / Sonic Thrust
@@ -268,11 +267,12 @@ Mit dem Schnitter die wenigsten Configs aller Jobs (3). Höchste Kartuschen-/Com
 └ 3  Ranged    Piercing Talon
 ```
 
-Auffällig: **sechs** `if (Trait.EnoughLevel) / if (!Trait.EnoughLevel)`-Paare
+Auffällig: **sieben** `if (Trait.EnoughLevel) / if (!Trait.EnoughLevel)`-Paare (gezählt am 16.12.2026)
 hintereinander — die Combo ist nach Trait-Stufen dupliziert statt datengetrieben.
-Kein `CountDownAction`.
+`CountDownAction` springt mit Winged Glide zum Ziel, nur von außerhalb der Nahkampfreichweite (`PullGapCloser`;
+Konzept 04, „Der Sprung zum Ziel am Ende des Countdowns", A347).
 
-### MNK — 625 LOC, 5 Configs
+### MNK
 
 ```
 ├ 1  Ressource   Beast-Chakra-Zustand
@@ -285,7 +285,7 @@ Kein `CountDownAction`.
 Formen-Zustandsautomat statt linearer Combo. Second Wind und Bloodbath in `HealSingleAbility`, Earth's Reply und
 Mantra in `HealAreaAbility` (4b3c9412).
 
-### NIN — 1152 LOC, 5 Configs
+### NIN
 
 ```
 ├ 1  Burst      Trick/Mug-Fenster + Ninjutsu-Vorbedingung
@@ -295,10 +295,9 @@ Mantra in `HealAreaAbility` (4b3c9412).
 └ 5  Leerlauf   Hide-Verwaltung außerhalb Kampf
 ```
 
-Eine der größten Dateien (nach PhantomDefault, SMN und WHM) bei nur 5 Configs. Der Mudra-Zustandsautomat ist die
-einzige Stelle im Repo, an der ein GCD über mehrere Frames „im Bau" ist.
+Der Mudra-Zustandsautomat ist die einzige Stelle im Repo, an der ein GCD über mehrere Frames „im Bau" ist.
 
-### RPR — 594 LOC, 3 Configs
+### RPR
 
 ```
 ├ 1  Combo-Rettung  ablaufende Combo
@@ -314,7 +313,7 @@ einzige Stelle im Repo, an der ein GCD über mehrere Frames „im Bau" ist.
 Einer von zwei Jobs mit `HasOwnInterruptGate` und eigenem
 `AntiKnockbackAbility`-Override — beides wegen Combo-Sicherheit.
 
-### SAM — 620 LOC, 4 Configs
+### SAM
 
 ```
 ├ 1  Burst      Ogi Namikiri / Kaeshi
@@ -328,7 +327,7 @@ Einer von zwei Jobs mit `HasOwnInterruptGate` und eigenem
 Einziger Job mit expliziter, mehrstufiger Gegnerzahl-Staffelung (≥3 / ≥2)
 direkt in `GeneralGCD`.
 
-### VPR — 1058 LOC, 9 Configs
+### VPR
 
 ```
 ├ 1  Burst      Ouroboros / Generation-Kette (4 Stufen)
@@ -339,13 +338,14 @@ direkt in `GeneralGCD`.
 ```
 
 Einziger Job, der `switch` über Status-Tupel verwendet statt `if`-Ketten — die
-kompakteste Combo-Darstellung im Repo. Kein `CountDownAction`.
+kompakteste Combo-Darstellung im Repo. `CountDownAction` springt mit Slither zum Ziel, nur von außerhalb der
+Nahkampfreichweite (`PullGapCloser`; Konzept 04, „Der Sprung zum Ziel am Ende des Countdowns", A347).
 
 ---
 
 ## Physische Fernkämpfer
 
-### BRD — 687 LOC, 12 Configs
+### BRD
 
 ```
 ├ 1  DoT        Iron Jaws (zwei Zweige: normal + Vorzieh-Refresh)
@@ -357,16 +357,17 @@ kompakteste Combo-Darstellung im Repo. Kein `CountDownAction`.
 
 Einziger Fernkämpfer mit `DispelAbility`-Override.
 
-### MCH — 701 LOC, 7 Configs
+### MCH
 
 ```
 Hook-Profil  CountDown · GeneralGCD · Emergency · Attack · DefenseArea · DefenseSingle · HealSingle
+             · DisplayRotationStatus
 ```
 
-**12 Level-Ketten-Glieder** — mit Abstand die meisten aller Jobs. MCHs
+**12 Level-Ketten-Glieder** (gezählt am 02.10.2026) — mit Abstand die meisten aller Jobs. MCHs
 `GeneralGCD` ist fast vollständig eine Abfolge von Aufstiegsstufen.
 
-### DNC — 563 LOC, 4 Configs
+### DNC
 
 ```
 Hook-Profil  CountDown · GeneralGCD · Emergency · Attack · DefenseArea · DefenseSingle
@@ -380,7 +381,7 @@ Einziger Fernkämpfer mit `HealAreaAbility` (Curing Waltz, Improvisation); `Defe
 
 ## Magische Fernkämpfer
 
-### SMN — 1433 LOC, 13 Configs
+### SMN
 
 Die Zündregel von Searing Light samt ihrer Abhängigkeit von der Gruppenzusammensetzung steht in
 `12-searing-light-stacking.md` — hier nur die Ablaufstruktur.
@@ -396,7 +397,7 @@ Die Zündregel von Searing Light samt ihrer Abhängigkeit von der Gruppenzusamme
 └ 8  Filler     Ruin III → Ruin II → Ruin  (Level-Kette)
 ```
 
-### RDM — 707 LOC, 9 Configs
+### RDM
 
 ```
 ├ 1  Finisher   ManaStacks == 3
@@ -410,7 +411,7 @@ Die Zündregel von Searing Light samt ihrer Abhängigkeit von der Gruppenzusamme
 Der Mana-Balance-Zweig ist die einzige Stelle im Repo, die zwei Ressourcen
 gegeneinander abwägt statt eine gegen eine Schwelle.
 
-### PCT — 614 LOC, 8 Configs
+### PCT
 
 ```
 ├ 1  Opener     CombatTime < 5
@@ -424,9 +425,9 @@ gegeneinander abwägt statt eine gegen eine Schwelle.
 Die 12 Farbaktionen sind faktisch eine Level-Kette mit sechs parallelen
 Strängen — die breiteste Filler-Struktur im Repo.
 
-### BLM — rund 1700 LOC, 10 Configs *(BLM_Reborn)*
+### BLM
 
-Gezählt am 27.11.2026.
+Leiter gemessen am 27.11.2026.
 
 ```
 ├ 1  Notfall   Manafont am Ende von Astral Fire (NeedManafont)
@@ -441,33 +442,27 @@ Fast die gesamte Logik liegt in privaten Hilfsmethoden statt in `GeneralGCD` —
 allen anderen Jobs** und der einzige Job, dessen `GeneralGCD` beim Lesen ohne
 Kommentare verständlich ist.
 
-**Mana-Brunnen (Manafont) kommt mit Thunderhead** (A820): Die Basis führte Thunderhead als `StatusProvide` von
-Mana-Brunnen. Damit lehnte RSR Mana-Brunnen ab, solange Thunderhead stand. Das sind nach jedem Feuga rund 30 s, also
-fast jedes Verzweiflung mit 0 MP.
-- *Gemessen am 15.11.2026* (ACT, Schwarzmagier an der Puppe, 7 min): Mana-Brunnen kam 2-mal statt bis zu 4-mal.
-  Zwischen 21:44 und 24:44 stand es bereit, und sechs Feuerphasen endeten mit Transposition statt mit Mana-Brunnen.
-  Bei jedem dieser Verzweiflung lief Thunderhead (Status 3870, Gewinn bei Feuga, Verlust beim Donner).
-- *Wirkung im Kampf:* Je ausgelassenem Mana-Brunnen fehlt eine Feuerphase mit Paradox, drei Feuka und Flammenstern.
+**Mana-Brunnen (Manafont) kommt mit Thunderhead** (A820): Für jede Schwarzmagier-Rotation führt Mana-Brunnen
+Thunderhead nicht als `StatusProvide` (`BlackMageRotation.ModifyManafontPvE`); RSR lehnt ihn also nicht ab, solange
+Thunderhead steht. Das sind nach jedem Feuga rund 30 s, also fast jedes Verzweiflung mit 0 MP.
+- *Wirkung im Kampf:* Je ausgelassenem Mana-Brunnen fehlte eine Feuerphase mit Paradox, drei Feuka und Flammenstern.
   Mana-Brunnen bei stehendem Thunderhead frischt diesen nur auf; verloren geht höchstens ein Donner, der ohnehin mit
   dem nächsten Elementwechsel kommt.
-- *Behoben, für jede Schwarzmagier-Rotation:* Mana-Brunnen führt Thunderhead nicht mehr als `StatusProvide`
-  (`BlackMageRotation.ModifyManafontPvE`). RabbsBLM überging die Sperre schon mit `skipStatusProvideCheck`.
-- *Klasse geprüft:* alle 385 `StatusProvide` der Basisrotationen. Sonst sperrt dort ein Proc derselben Aktion, damit
-  er zuerst verbraucht wird (Feuer und Firestarter, Jolt und Dualcast, Kaskade und Silken Symmetry) – das ist gewollt.
-  Nur bei Mana-Brunnen sperrte ein häufiger, unabhängig entstehender Status die Hauptwirkung.
-
-*Hinweis:* `BLM_RP.cs` (199 LOC, 4 Configs) ist eine zweite, alternative BLM-Rotation mit eigener,
-deutlich flacherer Thunder-Level-Kette. Die Override-Matrix oben führt beide
-unter „BLM" zusammen und ist für `BLM_RP` deshalb nicht belastbar.
+- *Beleg des Fehlerbilds mit der Sperre* (ACT, Schwarzmagier an der Puppe, 15.11.2026, 7 min): Mana-Brunnen kam 2-mal
+  statt bis zu 4-mal; zwischen 21:44 und 24:44 stand es bereit, und sechs Feuerphasen endeten mit Transposition statt
+  mit Mana-Brunnen, jedes Mal unter Thunderhead (Status 3870, Gewinn bei Feuga, Verlust beim Donner).
+- *Klasse geprüft* (15.11.2026): alle `StatusProvide` der Basisrotationen. Sonst sperrt dort ein Proc derselben Aktion,
+  damit er zuerst verbraucht wird (Feuer und Firestarter, Jolt und Dualcast, Kaskade und Silken Symmetry) – das ist
+  gewollt. Nur bei Mana-Brunnen sperrte ein häufiger, unabhängig entstehender Status die Hauptwirkung.
 
 ---
 
 ## Limited Jobs
 
-### BLU — 1001 LOC, 10 Configs
+### BLU
 
-Belegt die meisten Dispatch-Slots im Repo (28 überschriebene Mitglieder einschließlich Flags). `GeneralGCD` hatte
-81 Zweige auf einer Ebene; seit A4a ist es ein Dispatcher über benannte Stufen, die Reihenfolge unverändert.
+Belegt die meisten Dispatch-Slots im Repo (gezählt am 16.12.2026). `GeneralGCD` ist ein Dispatcher über benannte
+Stufen (`04-concept.md`, A4a).
 
 **Zielart:** Ohne Tank und Heiler neben ihm greift der Blaumagier den Gegner mit den wenigsten LP zuerst an, wie der
 Beastmaster; ein Blaumagier neben ihm zählt in der Rolle seiner Mimikry (Konzept 03, „Zielart ohne Tank und Heiler";
@@ -481,7 +476,7 @@ zu seinem Profil. Namen: deutsch nach den Spielblättern (xivapi, `language=de`,
 
 *Quellen* (Stand 03.11.2026):
 - **Spielblätter:** alle 125 Blaumagier-Aktionen mit Wirktext, Wirk- und Abklingzeit, Reichweite und Abklinggruppe
-  (xivapi). Die Werte unten stammen daraus.
+  (xivapi). Die Werte dieses Abschnitts stammen daraus.
 - **Blue Academy** (`blue-academy.pages.dev`, „Updated for Patch 7.5 (May 16, 2026)"): Spielerquelle für den Blaumagier,
   wie The Balance für die anderen Jobs.
 - **WrathCombo** 1e64c866c vom 03.11.2026, BossMod `ffxiv_bossmod` 3bbbdf5e0 vom 02.11.2026 (Rotation „xan BLU", als WIP
@@ -530,12 +525,12 @@ statt Reihenfolge" und „Mondflöte"):
   Status sperrt es dann; es ging nie.
 - *D9, Tatami-gaeshi:* Seine Einstellung nannte Kribbeln als Zustand auf dem Ziel, ein Klon aus Kribbeln; laut Blatt setzt
   es Stun.
-- *D11, Mette marcato:* Die vierte Schwinge des Urteils gibt Winged Redemption (10 s, Mette 440 statt 220); RSR wirkte
-  Mette nie. Replikator (Peripheral Synthesis) stand ohne Bedingung vor allen Füllzaubern (220 in 2 s), auch gegen ein Ziel, das
-  gegen Lightheaded schon immun war. (Behoben mit A508, Stufe 2.)
 - *D10, Einstieg in den Rösselsprung-Kreislauf:* Er übersprang die eigene Statusvoraussetzung des Spielers statt der des
   Ziels (`skipStatusNeed` statt `skipTargetStatusNeedCheck`) und ging nie; ein Rösselsprung fiel nur, wenn Bind oder
   Slow schon von anderswo auf dem Ziel standen.
+- *D11, Mette marcato:* Die vierte Schwinge des Urteils gibt Winged Redemption (10 s, Mette 440 statt 220); RSR wirkte
+  Mette nie. Replikator (Peripheral Synthesis) stand ohne Bedingung vor allen Füllzaubern (220 in 2 s), auch gegen ein Ziel, das
+  gegen Lightheaded schon immun war. (Behoben mit A508, Stufe 2.)
 
 **Das Set** (sein Hinweis vom 03.11.2026: RSR wirke offenbar Zauber außerhalb des Sets oder schreibe es im Kampf um;
 1000 Nadeln stehe bei ihm nicht im Set und werde trotzdem gewirkt):
@@ -549,8 +544,9 @@ statt Reihenfolge" und „Mondflöte"):
   - Ein Blaumagier-Zauber besteht die Grundprüfung nur im Set (`ActionBasicInfo.IsOnSlot`). Außerhalb des Sets gehen nur
     Folgezauber, die das Spiel an die Stelle eines gesetzten Zaubers legt: Weißer Tod (23268) über Eisiger Nebel,
     Göttlicher Katarakt (23274) über Barriere.
-  - Einen Aufruf, der das Set schreibt (`SetBlueMageActions`, `AssignBlueMageActionToSlot`), gibt es im ganzen
-    Repository nicht.
+  - Das Set schreibt RSR nur Platz für Platz über `AssignBlueMageActionToSlot`: außerhalb des Kampfes in der
+    Setverbesserung („Alle gelernten Zauber nutzen: das Set") und im Masked Carnivale auf seinen Klick den Satz einer
+    Stufe (`22-masked-carnivale.md`). `SetBlueMageActions` ruft RSR nicht.
   - Die Aktionsliste der Einstellungen zeigt dagegen jeden Blaumagier-Zauber mit Schalter, auch die außerhalb des Sets
     (in einer Gruppe ohne Namen, `RotationUpdater.GroupActions`). Das legt nahe, RSR könne sie nutzen.
 - *Andere Werkzeuge:*
@@ -575,14 +571,10 @@ statt Reihenfolge" und „Mondflöte"):
 - *Widerspruch, aufgelöst durch Beobachtung (A970):* Code und Spielregel sagen, 1000 Nadeln geht nur im aktiven Set.
   Seine Beobachtung vom 03.11.2026 sagte etwas anderes. In vier Blaumagier-Sitzungen mit dem Messmittel (15.11.2026
   dreimal, 20.11.2026) stand das Set in der Spur, und keine Zeile „blue mage spell outside the active set“ – RSR wirkte
-  keinen Zauber außerhalb des Sets. Am wahrscheinlichsten trifft der erste der drei Fälle unten zu, den der alte Setzer
-  hinterließ [Schätzung: Der Setzer ist seither ersetzt, belegt ist nur das Ausbleiben]. Die drei Fälle, die vorher
-  offen waren:
-  - Das aktive Set enthält den Zauber doch; gespeicherte Sets und Hotbar zeigen etwas anderes. Möglich ist, dass der
-    alte Setzer ihn einmal gesetzt hat (Schluss).
-  - Die Lesung liefert etwas anderes als erwartet.
-  - Ein Weg umgeht die Prüfung.
-  Statisch nicht entscheidbar; Messmittel unter Stufe 0 – es fand in vier Sitzungen keinen Fall.
+  keinen Zauber außerhalb des Sets. [Schätzung: Sein aktives Set enthielt den Zauber doch, wohl einmal gesetzt von
+  Upstreams altem Setzer, während gespeicherte Sets und Hotbar etwas anderes zeigten; belegt ist nur das Ausbleiben.]
+  Die beiden anderen Erklärungen – die Lesung liefert etwas anderes als erwartet, ein Weg umgeht die Prüfung – fand das
+  Messmittel (Stufe 0) in keiner der vier Sitzungen.
 
 **Synergien aus den Wirktexten** (Spielblätter; wo eine Wirkung über den Text hinaus angenommen ist, steht es dabei):
 
@@ -602,7 +594,7 @@ statt Reihenfolge" und „Mondflöte"):
 | Pfeife (18309) | +80 % auf den nächsten physischen Zauber | Dreizack (23264, 3 × 150), Schwinge, Messer gegen Stun | lohnt ab 263 Potenz | eigener GCD. Nicht mit Borstigkeit zusammen (Harmonized/Boost) |
 | Kribbeln (23265) | +100 Potenz auf den nächsten physischen Zauber, selbst 100 Potenz | Dreizack (+100 je Treffer nach Spielerpraxis, Text nennt es nicht), Schwinge | Dreizack: +400 gegen 210 | eigener GCD, 2 s |
 | Borstigkeit (11393) | +50 % auf den nächsten Zauber | Matra-Magie (800 unter DPS-Mimikry), Zauberatem (Schaden über Zeit), Göttlicher Katarakt, Weißer Tod | lohnt ab 420 Potenz | Vor Gesang der Gemarterten (550 über die ganze Dauer) bringt sie +275 gegen 210, wenig |
-| Mondflöte (11415) | +50 % auf allen Schaden 15 s, dann 15 s nichts | Burst (unten) | +3035 je Fenster mit Burst, −840 ohne | Sicherheit, unten |
+| Mondflöte (11415) | +50 % auf allen Schaden 15 s, dann 15 s nichts | Burst („Der Burst wartet“ unter „Mondflöte“) | +3035 je Fenster mit Burst, −840 ohne | „Sicherheit“ unter „Mondflöte“ |
 | Einschüchtern (11411) oder Unheimliche Aura (11421), gemeinsame Abklingzeit 60 s | +5 % erlittener Schaden (Aura nur Magie, aber Fläche) | ganze Gruppe | Gruppenwert | 15 s, passt auf das Mondflöten-Fenster |
 | Äther-Mimikry (18322) | DPS / Tank / Heiler | Matra-Magie ×2; Verschlingen 70 s, Katarakt 1000, Drachenkraft 40 %, Skiltron 100; Vitakupo 500, Gobhaut 250, Exuviation 300, Stotram heilt | Rolle | Ziel ist ein Gruppenmitglied der Rolle, nicht man selbst. Die Rolle wählt der Spieler; RSR liest sie (`IsTank`, `IsHealer`) |
 | Totalabwehr (11417) | −40 % Schaden erlitten und ausgeteilt | Goblingruß (34563): 220, von vorn 320 | Tank | nur als Tank oder allein |
@@ -635,14 +627,13 @@ statt Reihenfolge" und „Mondflöte"):
     Sicherheit stellen, ab Werk aus (CLAUDE.md, „Spielweise"; Option „Use Wild Rage for damage“, A941). Auch mit Option
     nur, wenn die LP über seinen Kosten liegen (ob das Spiel ihn darunter sperrt oder den Spieler tötet, ist unbelegt), nicht
     unter Tank- oder Heiler-Mimikry (der Heiler ist die Rettung der Gruppe; Code-Review A946) und nicht, solange `AreaDefenseDanger` einen Treffer auf ein Mitglied meldet; er geht vor dem
-    Füller nur, wo seine Potenz über alle Ziele je Zeit den Überschallknall schlägt (`OverSonicBoom`). Preis, den die
+    Füller nur, wo seine Potenz über alle Ziele je Zeit die Schallwelle schlägt (`OverSonicBoom`). Preis, den die
     Option nennt: Ein Treffer, den nichts ankündigt, trifft danach einen Spieler mit halben LP.
 
 **Rachestoß: Schaden aus niedrigen LP, ohne Preis** (Befund 20.11.2026, A941)
 - Wirktext (Rachestoß, 18316): Potenz 50, „Potency is increased to 500 when your HP is below 20%“. Er kostet keine LP und
   hält den Spieler nicht unten; die Heil-GCDs laufen vor `GeneralGCD` (`CustomRotation_GCD.cs`, Heilzweig vor dem
-  allgemeinen Zweig), also nimmt er nur einen GCD, den die Heilregel dem Schaden überlassen hat. Darum keine Option –
-  meine frühere Einordnung (03.11.2026, zusammen mit Bestialischem Zorn hinter einer Option) trug für ihn keinen Grund.
+  allgemeinen Zweig), also nimmt er nur einen GCD, den die Heilregel dem Schaden überlassen hat. Darum keine Option.
 - Defekt, den das behebt: Upstreams Rotation verlangte effektive LP von höchstens 20 %, seine Einstellung
   (`ModifyRevengeBlastPvE`, a1013370d) LP über 20 % – beides zugleich gilt nie, er fiel nie.
 - Regel: nur, solange die LP ohne Schild unter dem Anteil liegen, den sein Text nennt (`TryStatedHealthBelow`; das Spiel
@@ -653,10 +644,10 @@ statt Reihenfolge" und „Mondflöte"):
 
 **Minderung: Stumpfsinn, Kraftfeld, Absichern** (Befund 20.11.2026, A943)
 - *Stumpfsinn (Addle, 7560):* „Lowers target's physical damage dealt by 5% and magic damage dealt by 10%“. Der Blaumagier
-  fragte es nie; jeder andere Magier legt es über dieselbe Regel (`UseAddle`, zentral auf `CustomRotation`: vor
-  vorhergesagtem Schaden oder auf einem Rudel erneuert, sonst wenn der Abwehrzweig offen ist und das Ziel es nicht trägt;
-  Konzept 02, „Identisch in allen vier“). Der Blaumagier nutzt sie jetzt in beiden Abwehrzweigen; die vier Kopien der
-  Regel bei Beschwörer, Rotmagier, Piktomant und Schwarzmagier rufen denselben Helfer.
+  legt es in beiden Abwehrzweigen über dieselbe Regel wie jeder andere Magier (`UseAddle`, zentral auf `CustomRotation`:
+  vor vorhergesagtem Schaden oder auf einem Rudel erneuert, sonst wenn der Abwehrzweig offen ist und das Ziel es nicht
+  trägt; Konzept 02, „Identisch in allen vier“); Beschwörer, Rotmagier, Piktomant und Schwarzmagier rufen denselben
+  Helfer.
 - *Kraftfeld (34575):* 10 s „either Physical Vulnerability Down or Magic Vulnerability Down“, je 50 % weniger
   erlittener Schaden dieser Art, eigene Abklingzeit. Welche der beiden Wirkungen kommt, sagt der Text nicht (unbelegt);
   auch dann halbiert es eine der beiden Schadensarten des angekündigten Treffers. Es steht im Abwehrzweig für Einzelziele
@@ -665,30 +656,28 @@ statt Reihenfolge" und „Mondflöte"):
   certain attacks“ ohne Liste. Bewusst nicht: Es verschiebt Schaden auf einen anderen, dessen Überleben RSR nicht
   vorhersagt, und welche Angriffe es nicht deckt, sagt keine Quelle (CLAUDE.md, „Spielweise“: Sicherheit der Gruppe).
 
-**Angriffs- und Kontrollzauber, die RSR nie fragte** (Befund 20.11.2026, A944). Wirktexte aus `ActionId.resx`, Wirk- und
+**Angriffs- und Kontrollzauber** (Befund 20.11.2026, A944). Wirktexte aus `ActionId.resx`, Wirk- und
 Abklingzeiten aus dem Blatt (xivapi v2, 20.11.2026).
 - *Geiststoß (Mind Blast, 11394):* 200 auf alle Gegner um den Spieler (6 Yalm), jeder weitere 50 % weniger, dazu
   Paralyse; 1 s Wirkzeit. Ein Flächenfüller wie die übrigen: in der Füllregel, wo `OverSonicBoom` ihn vorn sieht.
 - *Rubin-Dynamo (Ruby Dynamics, 34571):* 220 im Kegel (12 Yalm), 2 s Wirkzeit, 30 s Abklingzeit, teilt sie mit
   Schildkrötentor und Rose der Zerstörung. Nach der Rose: Liegt sie im Set, nimmt sie die gemeinsame Abklingzeit zuerst;
   sonst Rubin-Dynamo, wo `OverSonicBoom` ihn vorn sieht – auf ein einzelnes Ziel nie, weil seine Wirkzeit länger ist
-  als die des Überschallknalls.
+  als die der Schallwelle.
 - *Gemeinsame Abklingzeit mit dem Schildkrötentor* (Code-Review 20.11.2026, A946): Unter Tank-Mimikry und mit dem Tor
   im Set nehmen Rose und Rubin-Dynamo die 30 s nur, wenn innerhalb ihrer Abklingzeit kein Tankbuster auf den Spieler
   angekündigt ist (`TankbusterOnMeWithin`); sonst bliebe dem Tank für den Treffer kein Tor. Ohne Ankündigung (kein
   Modul, kein gemessener Wirkbeginn) geht der Schaden vor – sonst läge die Abklingzeit im Trash ungenutzt; der Preis:
-  Ein Tankbuster, den nichts ankündigt, trifft ohne Tor. Für die Rose galt das vorher nicht; ihre Abklingzeit nahm das
-  Tor ebenso.
+  Ein Tankbuster, den nichts ankündigt, trifft ohne Tor.
 - *Bewusst nicht:*
   - Laserauge (34577): 220 um das Ziel (8 Yalm) und 5 Yalm Rückstoß für alle Gegner darin – der Rückstoß zerstreut das
-    Rudel, auf das sein Flächenwert zählt; auf ein Ziel schlägt ihn der Überschallknall (2 s gegen 1 s Wirkzeit).
+    Rudel, auf das sein Flächenwert zählt; auf ein Ziel schlägt ihn die Schallwelle (2 s gegen 1 s Wirkzeit).
   - Perpetueller Strahl (18314) als Öffner für Blankes Messer: Seine Betäubung hält 1 s, Blankes Messer wirkt 1 s
     (Blatt) – die Betäubung endet vor dem Treffer. WrathCombo kombiniert beide (Werkzeugquelle, a457838); das trägt
     gegen die Zeiten nicht. Als Füller schon ausgeschlossen (Füllreihenfolge).
   - Eichelbombe (11392): Schlaf auf Ziel und Umgebung; der erste Treffer weckt, und RSR plant keine Kontrolle (Konzept
     14, „Hilfsaktionen“). Schlaf (25880) dagegen nutzt RSR zentral, um einen gegnerischen Zauber zu stoppen
-    (`StopEnemyCast`); die Aktionsmatrix führte ihn bei allen Magiern und Heilern als ungenutzt, weil sie den Aufruf über
-    eine lokale Variable nicht las (A944).
+    (`StopEnemyCast`, A944).
 - *Offen:* Apokalypsis (34581), ein Kanal für 140 Schaden über Zeit in einer Linie, 10 s, 120 s Abklingzeit, teilt sie
   mit Sterblichkeit (die RSR nutzt). Ob er sich gegen vier GCDs lohnt, hängt an seinem Tickabstand, den weder Text noch
   Blatt nennen (weiß nicht; der Simulator XIV in the Shell, 573e6ac, rechnet 140 je Sekunde, eine Werkzeugquelle,
@@ -699,7 +688,7 @@ Abklingzeiten aus dem Blatt (xivapi v2, 20.11.2026).
 - Wirktexte: Mjam Mjam Matschkuchen (34569) 100 Potenz auf Ziel und Umgebung, jeder weitere 50 % weniger, dazu Begrimed
   (10 Potenz je Tick, 9 s). Großes Reinemachen (34570) 220 auf alle nahen Gegner, jeder weitere 50 % weniger; je Gegner
   mit Begrimed ein Stapel Spick-and-span (Regen 50, mit den Stapeln bis 300, 15 s; weitere Stapel verlängern nicht),
-  Begrimed endet. Vorher fragte der Code keinen der beiden (Aktionsmatrix: „ungenutzt“).
+  Begrimed endet.
 - *Regel:* Reinemachen, sobald ein Gegner in Reichweite die eigene Begrimed trägt und die Stapel unter der Höchstzahl
   liegen, die das Statusblatt nennt (`Status.MaxStacks`; Upstream hielt sie als feste 6). Matschkuchen nur unter
   Tank-Mimikry, nur mit Reinemachen im Set und auf Stufe, nur auf mehr als einen Gegner (sonst bringen zwei Füller mehr
@@ -712,9 +701,8 @@ Abklingzeiten aus dem Blatt (xivapi v2, 20.11.2026).
   Flächenzauber nicht; Reinemachen geht dort nur, wenn Begrimed schon liegt.
 - *Unbelegt:* wie die Heilwirkung mit den Stapeln wächst (der Text nennt nur 50 bis 300); die Regel hängt nicht daran.
 
-**Ewige Flammen: eine Wirkung, die bis zum Tod brennt** (Befund 20.11.2026, A940). Die Ziel-Rotation nennt Ewige Flammen,
-`MaintainDoTs` fragte ihn nie (Aktionsmatrix: „ungenutzt"); legte der Spieler ihn ins Set, ging er nie, und in jedem
-längeren Kampf fehlte sein Schaden über Zeit.
+**Ewige Flammen: eine Wirkung, die bis zum Tod brennt** (Befund 20.11.2026, A940). Die Ziel-Rotation nennt Ewige Flammen;
+ohne Regel fehlt in jedem längeren Kampf sein Schaden über Zeit.
 - *Wirktext und Blatt:* 40 Potenz je Tick, „Only one effect inflicted by this action can be active at a time", wirkt nur
   im Kampf und endet mit ihm; der Status (3643, „Flames will continue to burn until death", im Blatt dauerhaft) hat keine
   Dauer. Ein Tick alle 3 s (`DotTickTracker.TickMs`). Denselben Satz „only one effect" trägt nur noch Zauberatem; über
@@ -732,8 +720,8 @@ längeren Kampf fehlte sein Schaden über Zeit.
   200 Ticks, 8.000 Potenz für einen GCD. Ein Gegner, der stirbt, bevor sich der GCD bezahlt macht, bekommt ihn nicht.
 - *Setverbesserung* (A945): Ist Ewige Flammen gelernt und fehlt im Set, nimmt sie ihn nach den Kettenpartnern und vor
   den Zaubern mit Abklingzeit auf, nur auf einen freien Platz oder den eines Füllers, den RSR nicht wirkt. Grund: Er
-  macht sich ab etwa sechs Ticks bezahlt (Überschallknall 210 gegen 40 je Tick), also auf jedem Ziel, das länger als
-  rund 18 s lebt; ob er auf ein Ziel geht, entscheidet die Regel oben im Kampf, der Platz kostet sonst nichts. Als
+  macht sich ab etwa sechs Ticks bezahlt (Schallwelle 210 gegen 40 je Tick), also auf jedem Ziel, das länger als
+  rund 18 s lebt; ob er auf ein Ziel geht, entscheidet die Regel im Kampf, der Platz kostet sonst nichts. Als
   Schaden über Zeit ist er kein schlichter Füller (`IsPlainFiller` liest „over time“ als Bedingung) und macht später
   keinem anderen Zauber Platz.
 - *Gegenthese:* „Ewige Flammen lohnt nur im Boss" – trifft die Regel, weil sie an der Lebenszeit rechnet, nicht an der
@@ -755,8 +743,8 @@ längeren Kampf fehlte sein Schaden über Zeit.
 - *Raketenwerfer, Dimensionsverschiebung:* der Anteil aus dem Wirktext mal die HP aller erreichten Gegner, gegen den
   Füllschaden über die Wirkzeit. Beim Raketenwerfer ist der Anteil das Mittel der vier zufälligen Anteile im Text.
 - *Geringe Chance:* Die Einstellung „Use Low Chance abilities" bindet nach ihrem Text.
-  - Rakete nennt im Wirktext eine geringe Trefferchance und geht nur unter ihr; bisher ging sie ohne.
-  - Der Raketenwerfer nennt keine und geht nach Wert; bisher stand er unter dem Schalter.
+  - Rakete nennt im Wirktext eine geringe Trefferchance und geht nur unter ihr.
+  - Der Raketenwerfer nennt keine und geht nach Wert.
   - Schweifschraube, Verhängnis und Todesstufe 5 bleiben darunter.
 - *Höhere Stufe:* Jeder Zauber mit festem oder tödlichem Schaden („Has no effect on enemies whose level is higher than
   your own") geht nicht gegen einen Gegner höherer Stufe.
@@ -775,22 +763,22 @@ längeren Kampf fehlte sein Schaden über Zeit.
     Füllzauber, auch gegen Feuersturm mit 220 in 2 s.
   - Steht sein verstärkender Zustand schon auf dem Ziel (Bind, Slow, Stun, Petrifikation, Deep Freeze), gilt die
     verstärkte Potenz, und er geht vor ihr.
-  - Ohne Schallwelle im Set bleibt die bisherige Reihenfolge.
-  - Im Masked Carnivale zählt jede Potenz mit dem Faktor des Ziels für den Zauber (unten, „Schwäche und Immunität der
+  - Ohne Schallwelle im Set gilt die Reihenfolge der Füllregel im Code (`OverSonicBoom` lässt dann jeden Zauber durch).
+  - Im Masked Carnivale zählt jede Potenz mit dem Faktor des Ziels für den Zauber („Schwäche und Immunität der
     Stufe", A647).
   - Heiligenstrahl geht damit ab drei Gegnern (100 je Gegner gegen 210); auf einem Ziel erst, wenn RSR dessen Art als
     untot gelernt hat (Stufe 2). Perpetueller
     Strahl (220 in 3 s) geht nie als Füllzauber.
 - *Verstärker (D4, D8):*
   - Pfeife nur vor einem physischen Zauber, der damit über einen Füllzauber kommt: vor dem Dreizack (dreimal 150, +80 %:
-    +360 gegen 210). Nicht mehr vor dem Gesang der Gemarterten, einem magischen Zauber.
-  - Kribbeln vor dem Dreizack. Bisher verlangte RSR, dass der letzte GCD schon Kribbeln war; weil Kribbeln nicht über
-    seinen eigenen Status gesetzt wird, ging es nie.
+    +360 gegen 210). Nicht vor dem Gesang der Gemarterten, einem magischen Zauber.
+  - Kribbeln vor dem Dreizack, ohne Bedingung an den letzten GCD: Kribbelns eigener Status sperrt es sonst (D8).
   - Reihenfolge Pfeife, Kribbeln, Dreizack, sobald der Dreizack in so vielen GCDs bereit ist, wie Verstärker fehlen.
-  - Borstigkeit bleibt vor dem Gesang (550 über die Dauer, +50 %: +275 gegen 210). Der Gesang wartet nicht mehr auf den
-    Status der Pfeife, nur auf den der Borstigkeit.
-- *Tatami-gaeshi (D9):* Die Einstellung nannte Kribbeln als Zustand auf dem Ziel, ein Klon aus Kribbeln. Laut Blatt setzt
-  es Stun für 3 s. Künftig Stun, und der Masked Carnivale sperrt es gegen Gegner ohne Stun-Anfälligkeit.
+  - Borstigkeit bleibt vor dem Gesang (550 über die Dauer, +50 %: +275 gegen 210). Der Gesang wartet nur auf den Status
+    der Borstigkeit, nicht auf den der Pfeife.
+- *Tatami-gaeshi (D9):* Laut Blatt setzt es Stun für 3 s; die Rotation führt es als Stun-Zauber mit Stun als Zustand auf
+  dem Ziel (`IsStunSpell`, `TargetStatusProvide`, A507). Im Masked Carnivale sperrt es die Einstellung „Don't use Stun
+  actions on immune enemies" (ab Werk aus) gegen Gegner, die Stun abwehren.
 
 **Mondflöte** (D2, D7; Stufe 1, gebaut mit A507; seine Regel, mit der Wahrscheinlichkeit gewichtet):
 - *Wert:* Das Fenster geht, wenn der Zuschlag auf das, was in Waxing fällt, den Verlust durch Waning übersteigt.
@@ -804,7 +792,7 @@ längeren Kampf fehlte sein Schaden über Zeit.
     bis dahin. Eine Mondflöte kurz vor dem Ende kostet dann nur ihren eigenen GCD.
   - Sagt BossMod in Waxing eine Downtime voraus, geht kein Fenster.
   - Mehrfachtreffer (Dreizack, Matra-Magie, die Steigerung der Surpanakha) zählen nur mit der ersten Potenz. Das
-    Fenster geht also eher zu selten als zu oft; mit dem Burst liegt es weit über der Schwelle (+3035 gegen −840, oben).
+    Fenster geht also eher zu selten als zu oft; mit dem Burst liegt es weit über der Schwelle (+3035 gegen −840, „Synergien aus den Wirktexten“).
 - *Der Burst wartet:* Kommt die Mondflöte (Wert und Sicherheit erfüllt, weder Waxing noch Waning), warten die
   Schadensfähigkeiten mit Abklingzeit und der Beginn der Surpanakha-Kette.
   - Vorher gehen Pfeife und Kribbeln, wenn der Dreizack in Waxing bereit ist; sie fallen so nicht in die Waxing-GCDs.
@@ -829,9 +817,9 @@ längeren Kampf fehlte sein Schaden über Zeit.
     Inhalten für mehrere Spieler; die Bedingung sperrte die Flöte im Masked Carnivale ganz. Volle Gesundheit sagt nicht,
     ob in Waning Schaden kommt; das sagt der Verlauf, allein wie in der Gruppe.
 - *Diamantrücken (D7):* Laut Wirktext wechselt er aus Waxing sofort in Waning und macht 10 s unbeweglich, bei −90 %
-  Schaden. Bisher nahm RSR ihn am Ende jedes Waxing, sobald er im Set war: Waxing endete bis zu zwei GCDs früher, und der
-  Spieler konnte in Waning keiner Fläche ausweichen. Künftig nur, wenn die eigene Gesundheit über Waning fortgeschrieben
-  in die kritische Klasse fiele; dann wiegt der Schaden schwerer als die Bewegung.
+  Schaden. RSR nimmt ihn am Ende von Waxing nur, wenn die eigene Gesundheit über Waning fortgeschrieben in die kritische
+  Klasse fiele (`WaxingNocturneWillEnd`, `PlayerFallsInWaning`); dann wiegt der Schaden schwerer als die Bewegung. Sonst
+  beendete er Waxing bis zu zwei GCDs früher, und der Spieler könnte in Waning keiner Fläche ausweichen.
 - Für Spieler, die Schaden vorziehen, schaltet die Option die Sicherheitsbedingungen ab; Wert und Diamantrücken bleiben.
 
 **Alle gelernten Zauber nutzen: das Set** (seine Vorgabe):
@@ -860,19 +848,19 @@ längeren Kampf fehlte sein Schaden über Zeit.
     feuerschwachen); als Füllzauber gemessen wäre sie ersetzbar, und Schallwelle (Wind) träfe dort vielleicht einen
     immunen Gegner.
 - *Schreiben* nur unter diesen Bedingungen:
-  - während RSR an ist; außerhalb des Kampfes, ohne Ziel, ohne laufenden Zauber und ohne vorgemerkte Aktion, wie
+  - auch bei ausgeschaltetem RSR; außerhalb des Kampfes, ohne Ziel, ohne laufenden Zauber und ohne vorgemerkte Aktion, wie
     UltimateCombo;
   - auf dem Spiel-Thread, aus dem Frame-Update der Rotation, nie aus einem Konstruktor;
   - Platz für Platz über `AssignBlueMageActionToSlot`, den Weg, den WrathCombo (auf Klick) und UltimateCombo (für den
     Schatzkarten-Tank) im Betrieb nutzen; RSRs ClientStructs führt dieselbe Signatur. Nicht über `SetBlueMageActions`:
-    Daran stürzte Upstreams Setzer vermutlich ab (unvollständiges Feld, oben);
+    Daran stürzte Upstreams Setzer vermutlich ab (unvollständiges Feld, „Upstream hatte einen Setzer“);
   - eine Änderung je Frame; im nächsten Frame liest RSR den Platz zurück. Steht der Zauber nicht dort, hat das Spiel
     abgelehnt, etwa in einem Inhalt, der den Wechsel verbietet: Dann schreibt RSR in diesem Gebiet nichts mehr.
   - Jede Änderung steht im `DefenseTrace.log` mit Platz, altem und neuem Zauber und Grund.
 - *Option* „Improve the Blue Mage set from your learned spells" in der Rotation, ab Werk an (seine Vorgabe „nutze alle
   gelernten spells optimal aus"). Seine gespeicherten Sets im Zauberbuch bleiben; ein Klick stellt sein Set wieder her.
-  Die Hotbar bleibt unberührt. Die Verbesserung läuft auch bei ausgeschaltetem RSR, nicht nur in den 30 s nach einem
-  Kampf, bevor RSR sich abschaltet (A576; Konzept 03, „Vierte Invariante").
+  Die Hotbar bleibt unberührt. Die Verbesserung läuft auch bei ausgeschaltetem RSR (A576; Konzept 03, „Vierte
+  Invariante").
 - *Bedrohung:* Ein Absturz beim Schreiben. Dagegen: der im Betrieb erprobte Weg, nur außerhalb des Kampfes, ein Platz je
   Frame, Rücklesen. Ob das Spiel einen Platz mit einem abklingenden Zauber ablehnt oder den Zauber verwirft, ist nicht
   belegt; RSR überschreibt einen solchen Platz nicht.
@@ -917,7 +905,7 @@ längeren Kampf fehlte sein Schaden über Zeit.
     setzen einen Zustand oder töten; wie das Spiel dort eine verfehlte Chance meldet, ist nicht belegt, also lehren sie
     nichts. Die gelernte Immunität sperrt aber die ganze Klasse (Schluss: Eine Art, gegen die Prozentschaden nichts
     tut, ist meist auch gegen Tod immun).
-- *Stufe 3, Set* (gebaut mit A509): „Verbessern statt ersetzen" oben; der Satz je Stufe aus den Stufenführern auf
+- *Stufe 3, Set* (gebaut mit A509): „Verbessern statt ersetzen"; der Satz je Stufe aus den Stufenführern auf
   Klick mit A627; Schwäche und Immunität der Stufe in Kampf und Satz mit A647.
 
 **Falsifikation:**
@@ -939,7 +927,7 @@ längeren Kampf fehlte sein Schaden über Zeit.
     mehr als sie kostet; die 120-s-Fähigkeiten sind zur Minute ohnehin nicht bereit, das 2-Minuten-Fenster verschiebt
     sich nicht. Eine Ankerregel (nur mit Monddämmerung) trüge auf niedriger Stufe ohne Monddämmerung gar kein Fenster.
   - *Ausgeliefert, und nichts ändert sich?*
-    - Liest RSR den Wirktext der Mondflöte nicht, geht sie nicht mehr; vorher ging sie immer. Das ist die sichere
+    - Liest RSR den Wirktext der Mondflöte nicht, geht sie nicht. Das ist die sichere
       Richtung, und `DefenseTrace.log` nennt jeden Wirktext ohne Potenz einmal.
     - Ohne Messung des Schadens je Potenz geht 1000 Nadeln nicht. Die erste eigene Schallwelle misst ihn.
     - Meldet das Spiel Immunität gegen festen Schaden anders als ohne Schaden, ohne Fehlschlag und ohne
@@ -951,18 +939,18 @@ längeren Kampf fehlte sein Schaden über Zeit.
     Immunität kennt. Gegen Bosse ist das die Regel; die Bedingung „noch betäubbar" fängt den zweiten Versuch.
   - *Ausgeliefert, und nichts ändert sich?* Jede Kette braucht beide Zauber im Set; ohne Stufe 3 entscheidet sein Set.
 - *Stufe 3, gebaut:*
-  - *Kein Defekt?* Am Code belegt: Außerhalb des Sets besteht kein Blaumagier-Zauber die Grundprüfung, und nichts schrieb
-    das Set; ein gelernter Zauber, der fehlt, fiel nie.
+  - *Kein Defekt?* Am Code belegt: Außerhalb des Sets besteht kein Blaumagier-Zauber die Grundprüfung, und ohne Stufe 3
+    schreibt nichts das Set; ein gelernter Zauber, der fehlt, fällt nie.
   - *Option falsch?* Ein Set, das RSR ganz nach Rolle neu wählt, nähme dem Spieler Werkzeuge, die er selbst drückt
     (Bewegung, Mimikry, Zauber für eine Strategie); die Rollenseiten von Blue Academy nennen je Rolle 26 bis 35 Zauber
     für 24 Plätze, ohne Rangfolge. Darum nur Verbessern.
   - *Ausgeliefert, und nichts ändert sich?* Ein volles Set ohne ersetzbaren Füllzauber bleibt, wie es ist; das ist
     gewollt. Lehnt das Spiel einen Platz ab, schreibt RSR in dem Gebiet nichts mehr; die Zeile „now holds" fehlt dann.
 - *Prüfgrad:* statisch an Code, Blättern, Spieler- und Werkzeugquellen; die Mondflöten-Rechnung aus Blattpotenzen;
-  Compile und alle 43 Prüfschritte grün. Das Nachziehen von Dauerschaden in Waxing ist Spielerpraxis. Im Spiel steuern
+  Compile und alle Prüfschritte der CI grün (A509). Das Nachziehen von Dauerschaden in Waxing ist Spielerpraxis. Im Spiel steuern
   sich Schaden je Potenz und gelernte Immunität selbst nach; Fensterwert und Haltegrund schreibt das Protokoll.
 
-### BST — 538 LOC, 13 Configs
+### BST
 
 Seit dem Upstream-Umbau (07f9f7daf, 30.09.2026) eine eigene Rotation: `GeneralGCD` mit Quelling Wave,
 Shieldsplitter, Axeblade Bite und Smash Axe. Begrenzter Job seit Patch 7.56 (Stufe 50, eigenes Solo-Duell „Crucible of
@@ -1009,7 +997,7 @@ Reichweite). Jeder andere Teilgrund widerlegt die Zuordnung (Vorhersagen `bst-ho
 
 **Die Leiste liest RSR aus ClientStructs (A621):** TP, TP des Begleiters, aktives Horn, Kompass, Kombozahl,
 Verwandtschaft und Instinkte kommen aus `JobGaugeManager.Instance()->Beastmaster` (FFXIVClientStructs
-`BeastmasterGauge`, in Dalamuds Verteilung vom 20.10.2026), nicht mehr aus Upstreams eigener Kopie mit festen
+`BeastmasterGauge`, in Dalamuds Verteilung vom 20.10.2026), nicht aus Upstreams eigener Kopie mit festen
 Abständen (`TempGauge`, 2fe925f41, 10.09.2026; beide Lagen sind heute gleich). Im Kampf: Verschiebt ein Patch die
 Felder, folgt RSR mit Dalamuds Aktualisierung, ohne neu gebaut zu werden – die Kopie läse falsche Bytes, und der
 Beastmaster wählte Äxte, Hörner und Kombos nach Unsinn, bis jemand sie nachzöge. `TjobGauge` und `JobGauge` bleiben
@@ -1024,10 +1012,8 @@ A508) am Beastmaster gesucht.
   Sunstrider und Moonstalker.
 - *Quelling Wave* (350, +10 TP, mit Auflösung +50 TP; Wirktext): Es geht zuerst mit einem Buff zum Auflösen, ohne ihn
   erst nach der Kombo. Mitten in der Kombo bräche es sie (160, 500, 600: im Mittel 420 je GCD gegen 350); so steht es.
-- Seit A507 misst `OwnHitWatch` auch beim Beastmaster den Schaden je Potenz (Smash Axe nennt eine bedingungslose
-  Potenz); heute liest ihn keine Beastmaster-Regel.
-- Die beiden damals offenen Punkte sind erledigt: Die Regeln schreiben ihre Zeilen, belegt an seinen Protokollen
-  (Anfreunden, A523 bis A528), und RSR belegt die Hörner selbst (B5, A522).
+- `OwnHitWatch` misst auch beim Beastmaster den Schaden je Potenz (A507; Smash Axe nennt eine bedingungslose Potenz);
+  keine Beastmaster-Regel liest ihn.
 
 **Anfreunden und Analysieren** (seine Frage vom 02.11.2026, ob sich vor dem Tod eines Gegners prüfen lässt, ob man sich
 mit ihm anfreunden kann, und das Talent dann so einsetzen, dass es wahrscheinlich gelingt; A483):
@@ -1047,7 +1033,7 @@ mit ihm anfreunden kann, und das Talent dann so einsetzen, dass es wahrscheinlic
       liegt; über deiner Stufe ist kein Pakt möglich.
     - Der beste Zeitpunkt ist also der letzte vor dem tödlichen Treffer. Weil das Talent selbst nicht tötet, geht es
       auch bei 1 LP gefahrlos.
-- *Gemessen:* Die Stufe von Analysieren rechnet die aktuellen LP nicht ein (unten, „Analysieren rechnet die LP nicht
+- *Gemessen:* Die Stufe von Analysieren rechnet die aktuellen LP nicht ein („Analysieren rechnet die LP nicht
   ein").
 - *Nicht belegt:* ob der Sieg durch einen Mitspieler zählt; eine Prozentzahl; ob ein zweites Anfreunden auf eine schon markierte Bestie die LP neu festhält
   (consolegameswiki, „Beastmaster", Tipps: „use Capture again to get a better chance before finishing it off";
@@ -1063,12 +1049,9 @@ mit ihm anfreunden kann, und das Talent dann so einsetzen, dass es wahrscheinlic
   (Werkzeugquelle); von den zehn Grundzeilen mit dem Modell des Eichhörnchens tragen vier die 5. Was die Spalte
   bedeutet, nennt keine Quelle. Die freigeschalteten Begleiter führt das Spiel in `XBMManager` (`IsPetUnlocked`, mit
   der XBMPet-Id).
-- *RSR vor A487:* Die Beastmaster-Rotation setzte keines der beiden Talente ein. Die Basisschicht gab Anfreunden
-  widersprüchliche Bedingungen: `TargetStatusNeed` und `TargetStatusProvide` verlangten beide Interest Captured
-  (`ModifyCapturePvE`); das wirkte nicht, solange es niemand rief.
 
 **Was gilt beim Anfreunden** (Option „Capture familiars you do not have yet", ab Werk an; A487):
-- *A1 – Wen:* einen Gegner, der nach den Blättern ein Begleiter ist (oben), den du nach `XBMManager` noch nicht hast,
+- *A1 – Wen:* einen Gegner, der nach den Blättern ein Begleiter ist („Was eine Bestie ist, sagen die Blätter“), den du nach `XBMManager` noch nicht hast,
   der nicht schon markiert ist (Interest Captured, 4626), nicht über deiner Stufe steht und höchstens 10 y entfernt
   ist; solange du nicht schon einen markierst (Capturing Interest, 4624). Hat das Spiel die Liste noch nicht geladen
   (`XBMManager.State`), oder lehnt es Anfreunden für dieses Ziel ab (`GetActionStatus` mit dem Ziel, ohne
@@ -1096,11 +1079,11 @@ mit ihm anfreunden kann, und das Talent dann so einsetzen, dass es wahrscheinlic
     Treffer, eine je Sekunde, und den tödlichen Treffer tastet RSR nie ab. Ohne Historie markierte die Regel nicht; der
     erste Treffer, oft der größte Teil, fehlte im Einbruch. Ein Gegner, der zwei, drei GCDs nach dem ersten Treffer
     fällt, war tot, bevor die Regel etwas sah. Gerechnet (`bst_capture_model.py`, 04.11.2026; Trash fällt 2 bis 8 s nach
-    dem ersten Treffer, stoßweise): Die Regel aus A525 markierte 64 % dieser Kills rechtzeitig, die jetzige 99 % ab dem
-    zweiten Kill im Gebiet; den ersten Kill eines Gebiets 68 %, weil noch nichts gelernt ist. Nachgespielt an seinem
+    dem ersten Treffer, stoßweise): Nur mit dem eigenen Einbruch (A525) markierte die Regel 64 % dieser Kills
+    rechtzeitig, mit dem des Gebiets 99 % ab dem zweiten Kill im Gebiet; den ersten Kill eines Gebiets 68 %, weil noch nichts gelernt ist. Nachgespielt an seinem
     Mitschnitt vom 04.11.2026 nachmittags (Build 59065ea56, vor dieser Regel; Annahme: Anfreunden ginge zu jedem seiner
     GCDs ab dem ersten Treffer): rechtzeitig markiert hätte sie Drakon 12 von 12, Apkallu 11 von 11, Sandwurm 42 von 42,
-    Coeurl 5 von 5, Sandstein-Golem 7 von 8, Kolibri 3 von 5. Die Regel davor markierte in dieser Sitzung fünfmal selbst;
+    Coeurl 5 von 5, Sandstein-Golem 7 von 8, Kolibri 3 von 5. Die Restzeit-Regel (A523) markierte in dieser Sitzung fünfmal selbst;
     siebenmal wählte sie Anfreunden auf einen Drakon, der fiel, bevor der GCD frei war. 13 Markierungen drückte er
     selbst, elf davon bei vollen LP.
   - *Preis auf Trash:* Wer schneller fällt als eine Spanne, wird schon mit dem ersten GCD markiert, im Modell bei 96 % LP:
@@ -1133,13 +1116,6 @@ mit ihm anfreunden kann, und das Talent dann so einsetzen, dass es wahrscheinlic
     für die sichere: Ein verpasster Kill ist sicher verloren, eine Markierung bei mehr LP nur unwahrscheinlicher.
   - *Restzeit von jetzt:* Die korrigierte Restzeit wird einmal je Sekunde abgelegt. Gelesen wird sie abzüglich ihres
     Alters, sonst ist sie bis zu 1 s zu lang (gilt für jeden Leser, `GetCorrectedTTK`).
-  - *Die Regeln davor:*
-    - „Restzeit nicht länger als ein GCD", aus der abgelegten Restzeit, ohne Landezeit: Sie kam am 04.11.2026 zweimal zu
-      spät. Morgens fiel Anfreunden auf den Zornigen Ichor 1,1 s vor dem Kampfende in die zweite Hälfte eines GCD. Um
-      10:47 wählte RSR es 1,7 s vor seinem Fall, und es ging nicht mehr hinaus (Build 0ee04305b).
-    - „Der letzte GCD, dessen Markierung noch ankommt" (Landezeit < Restzeit ≤ Landezeit + ein GCD, A523): Sie kam am
-      04.11.2026 nicht zum Zug, weil er Anfreunden um 11:52:46 selbst drückte (Build 3ec6f295b; keine Zeile „Capture on"
-      von RSR). Im Modell verliert sie in Stößen ein Viertel der Kills.
   - *Spur:* Wählt RSR Anfreunden, schreibt es eine Zeile mit dem Grund: größter Einbruch über die Spanne und die LP
     des Gegners, oder seine Restzeit. Danach schreibt es, wann die Markierung ankam (Landezeit), bei wie viel LP, und ob
     RSR oder er sie gedrückt hat – RSR, wenn es Anfreunden auf diesen Gegner innerhalb eines GCD vor dem Drücken gewählt
@@ -1149,6 +1125,11 @@ mit ihm anfreunden kann, und das Talent dann so einsetzen, dass es wahrscheinlic
     hieß es beim Schleim und beim Sandwurm „no pact", obwohl beide kamen (A528). Fällt ein Gegner, der ein fehlender
     Begleiter wäre, ohne Markierung, schreibt es auch das, mit seiner letzten Restzeit.
   - *Verworfen:*
+    - „Restzeit nicht länger als ein GCD", aus der abgelegten Restzeit, ohne Landezeit: am 04.11.2026 zweimal zu spät.
+      Morgens fiel Anfreunden auf den Zornigen Ichor 1,1 s vor dem Kampfende in die zweite Hälfte eines GCD; um 10:47
+      wählte RSR es 1,7 s vor seinem Fall, und es ging nicht mehr hinaus (Build 0ee04305b).
+    - „Der letzte GCD, dessen Markierung noch ankommt" (Landezeit < Restzeit ≤ Landezeit + ein GCD, A523): Im Modell
+      verliert sie in Stößen ein Viertel der Kills.
     - Eine zweite Markierung später, bei weniger LP: Ob das Spiel sie annimmt und ob sie die Chance neu setzt, belegt
       keine Quelle (Wirktext; consolegameswiki, eorzeantavern, ffxiv-offduty, 04.11.2026). Messen lässt es sich nicht:
       Die Markierung trägt keinen Wert (Statusparameter 0 bei 100 und bei 12,5 % LP), der Wurf ist unsichtbar. Sie
@@ -1173,8 +1154,8 @@ mit ihm anfreunden kann, und das Talent dann so einsetzen, dass es wahrscheinlic
   04.11.2026 und zum Wiki („intrinsic").
   - *Was daraus folgt:* Keine Regel braucht Analysieren. Die Chance hängt bei jeder Bestie gleich an ihren LP beim
     Markieren (Wirktext von Anfreunden). Der beste Zeitpunkt ist deshalb bei jeder Stufe derselbe: der letzte sichere
-    (A2). Die Stufe ändert nur, wie viele Versuche es braucht, nicht wann markiert wird. RSR drückt Analysieren nicht mehr,
-    und die Sonde ist entfernt (A683). Sie kostete je fehlender Bestie zwei Webfenster und vier Chatzeilen.
+    (A2). Die Stufe ändert nur, wie viele Versuche es braucht, nicht wann markiert wird. RSR drückt Analysieren nicht
+    (A683); eine Sonde dafür kostete je fehlender Bestie zwei Webfenster und vier Chatzeilen.
   - *Verworfen: Analysieren als Prüfung vor dem Anfreunden.* „Mit diesem Ziel ist ein Pakt nicht möglich" würde den GCD
     des Anfreundens sparen. Am 04.11.2026 kam aber jede markierte Art zum Pakt, und keine Bestie der Blätter ist als
     paktlos beobachtet. Die Prüfung kostete also an jeder fehlenden Bestie ein Webfenster und zwei Chatzeilen, für einen
@@ -1183,7 +1164,7 @@ mit ihm anfreunden kann, und das Talent dann so einsetzen, dass es wahrscheinlic
     Markierungen, bei Coeurl vier, bei Golem drei, bei Kolibri und Drakon je zwei (beim Drakon kam eine zu spät). Bei
     Schleim, Dullahan, Riesenwurm, Morbol und Treiberameise reichte je eine. Die Fehlschläge häufen sich also bei
     einzelnen Arten.
-- *Zweites Anfreunden* (Gemeinschaftsquelle, ungeprüft; oben): Träfe der Tipp zu, könnte RSR früh markieren und spät
+- *Zweites Anfreunden* (Gemeinschaftsquelle, ungeprüft; „Nicht belegt“): Träfe der Tipp zu, könnte RSR früh markieren und spät
   nachmarkieren. Die frühe Markierung wäre sicher, die späte brächte die Chance – A2 ohne sein Risiko. Heute schließt A1
   markierte Bestien aus.
   - *Gemessen:* Das Spiel nimmt ein zweites Anfreunden an. Am 08.11.2026 gab es für beide markierten Chimären Status 0
@@ -1195,10 +1176,11 @@ mit ihm anfreunden kann, und das Talent dann so einsetzen, dass es wahrscheinlic
 - *Gegenhypothesen:*
   - Bedeutet die 5 etwas anderes, versucht RSR es an Gegnern ohne Pakt; das Spiel lehnt das Ziel dann ab, oder es
     kostet einen GCD je Gegner, nicht mehr.
-  - *Kein Defekt?* Die Regel davor hätte am 04.11.2026 um 11:52 vielleicht rechtzeitig markiert; sie kam nicht zum Zug.
+  - *Kein Defekt?* Die Restzeit-Regel (A523) hätte am 04.11.2026 um 11:52 vielleicht rechtzeitig markiert; sie kam nicht
+    zum Zug, weil er Anfreunden um 11:52:46 selbst drückte.
     Der gemessene Schaden am Ichor war aber stoßweise (Höchstwert über 4 s gut das Doppelte des Mittels), und dort
     verliert sie im Modell ein Viertel der Kills.
-  - *Option falsch?* Der Preis oben. Er hält als Einschränkung; nach seiner Vorgabe überwiegt die Sicherheit.
+  - *Option falsch?* „Der Preis“ unter A2. Er hält als Einschränkung; nach seiner Vorgabe überwiegt die Sicherheit.
   - *Ausgeliefert, und nichts ändert sich – warum?* Ein Stoß größer als jeder der letzten 30 s (das erste Entfesseln
     nach einer Pause, Bestienkönnen) bleibt das Restrisiko, im Modell bei Verdopplung 15 bis 17 % der Kills. Der erste
     schnell fallende Gegner eines Gebiets bleibt ein Risiko, solange RSR dort noch keinen Fall gelernt hat; dann sagt die
@@ -1223,30 +1205,30 @@ eingearbeitet werden, situationsbezogen"; A487, A488, A522):
   - *Im Kampf:* zwölf Versuche, keiner angenommen. Die Hornplätze behielten die Belegung, der Server meldete nichts.
   - *Außerhalb des Kampfes:* vier von vier angenommen, nach 0,08 bis 0,38 s, auch mit Begleiter draußen und gezogener
     Waffe.
-  - Die Probe ist mit ihrer Option und ihren Protokollzeilen entfernt (seine Vorgabe, 04.11.2026: „da der experimentelle
+  - Eine Probe im Kampf gibt es nicht (seine Vorgabe, 04.11.2026: „da der experimentelle
     versuch der neubelegung der hörner im kampf erfolglos war, kann der teil inkl. logging dieser funktion entfernt
-    werden. nicht. dass ein anderer spieler diese option irrtümlich aktiviert, die keinen nutzen hat"). Sie kostete je
+    werden. nicht. dass ein anderer spieler diese option irrtümlich aktiviert, die keinen nutzen hat"); sie kostete je
     Sitzung bis zu 27 s ohne Begleiter.
 - *B5 – Belegung vor dem nächsten Kampf* (sein Vorschlag vom 04.11.2026, eine Mischung aus „nach dem letzten Kampf" und
   „feste Vorlagen je Inhaltsart": „im dungeon hat man walltowall pulls für trashmobs. da sind aoe schäden am
   hilfreichsten, also wie daedalus. aber wenn man zum boss kommt, vor kampfbeginn, wechsel auf eine kombination für
   bosse/einzelgegener. zwischen den trashmob-kämpfen feststellung ob eher schutz oder dmg benötigt wird, bzw. heilung.
   wechsel wenn ausserhalb des aggrobereiches"; Option „Set the battlehorns between fights for the next one", ab Werk an):
-  - *Wann:* nur außerhalb des Kampfes. „Außerhalb des Aggrobereichs" heißt für den Server: nicht im Kampf (oben). Auch
-    bei ausgeschaltetem RSR, solange die Gegnerliste gebaut wird (automatischer Start an); ohne sie sieht die Wahl den
+  - *Wann:* nur außerhalb des Kampfes. „Außerhalb des Aggrobereichs" heißt für den Server: nicht im Kampf („Im Kampf
+    nimmt der Server keine Zuweisung an"). Auch bei ausgeschaltetem RSR, solange die Gegnerliste gebaut wird (automatischer Start an); ohne sie sieht die Wahl den
     nächsten Gegner nicht und wartet (A576, Konzept 03, „Vierte Invariante"). RSR
     plant neu, sobald sich ändert, was die Wahl liest – ein Kampf endet, ein anderer Gegner wird zum nächsten, ein Boss
     taucht auf, Gebiet, Stufe oder Hörner wechseln –, und schickt eine Zuweisung nur, wenn die beste Belegung von der
     stehenden abweicht. Nicht beim Wirken, nicht tot, nicht ohne geladene Begleiterliste oder Katalog, nicht im Crucible:
-    Dort stellt das Brett die Begleiter (`XBMPetParty`, BeastHelper), und ob der Server dort zuweist, ist nicht gemessen.
+    Dort leert das Spiel die Hörner nach jedem Kampf (A580), und vor jedem Kampf belegt sie K6 im Hornfenster
+    (`XBMPetParty`; Konzept 21, „K6 – Hörner vor dem Kampf belegen").
   - *Seine Hand geht vor:* Ändert er die Hörner selbst, gilt seine Belegung bis zum Ende des nächsten Kampfes; solange das
     Bestienbuch offen ist, plant RSR nicht. Eine Änderung zählt als seine, wenn sie nicht die ist, die RSR zuletzt
     geschickt hat. Sonst nähme RSR ihm eine bewusste Wahl vor dem Pull im selben Augenblick wieder weg. Keine Hand ist
     die Leerung der Hörner im Crucible: Dort leert das Spiel sie nach jedem Kampf (A580), und RSR übernimmt jeden Stand
-    dort ohne Wertung. Grund (Fall A696): Übersprang die Beobachtung das Brett, sah sie beim Verlassen die Hörner von vor
-    dem Brett gegen die geleerten und schrieb nach jedem Brett „battlehorns changed by hand to None" (seine Läufe vom
-    11.11.2026: 0,26 s nach dem Gebietswechsel). B5 setzte danach bis zum Ende des nächsten Kampfes nichts: Ein Kampf
-    außerhalb direkt nach dem Brett begann ohne Begleiter auf den Hörnern.
+    dort ohne Wertung. Sonst gälten die geleerten Hörner beim Verlassen als seine Hand (Spurzeile
+    „battlehorns changed by hand to None"), B5 setzte bis zum Ende des
+    nächsten Kampfes nichts, und ein Kampf direkt nach dem Brett begänne ohne Begleiter auf den Hörnern (A696).
     Keine Hand ist auch die Wiederherstellung beim Verlassen: Seit 7.58 setzt das Spiel die Hörner von vor dem Brett
     zurück (Patchnotes vom 10.11.2026, Konzept 21, Grundlagen). Die erste Änderung nach dem Brett, die genau diese
     Belegung zeigt, übernimmt RSR ohne Wertung (A730); als Hand gezählt, hätte sie B5 bis zum Ende des nächsten Kampfes
@@ -1278,8 +1260,8 @@ eingearbeitet werden, situationsbezogen"; A487, A488, A522):
       kämpfe durchgeführt werden, damit nicht immer die falschen begleiter vorab ausgesucht werden"). RSR merkt sich je
       Gebiet die höchste Stufe, auf der dort eine Gefahr eintrat (gelernte Datei `DangerousAreas.json`, nur steigend).
       Betrittst du das Gebiet auf dieser Stufe oder darunter, gilt die Gefahr ab dem ersten Pull: vor jedem Rudel einer,
-      vor jedem Boss drei, die heilen oder schützen – wie bisher erst nach der ersten Gefahr. Auf einer höheren Stufe
-      weiß RSR es nicht und wartet wie bisher.
+      vor jedem Boss drei, die heilen oder schützen – sonst erst nach der ersten Gefahr. Auf einer höheren Stufe
+      weiß RSR es nicht und wartet auf die erste Gefahr.
       Über Spielversionen ohne Widerlegung (Konzept 13, „Stufe 7"): Ruhige Kämpfe im Gebiet macht der zusätzliche Begleiter
       selbst; Preis: ein Begleiter mehr, der heilt oder schützt, in einem Gebiet, das ein Patch entschärfte, bis du es
       überstufst.
@@ -1297,8 +1279,8 @@ eingearbeitet werden, situationsbezogen"; A487, A488, A522):
         aber keine Schadenswerte und keine Rudel. Vorab aus ihnen gelesen hätte B5 vor einem Boss nur, was es dort ohnehin
         tut: zwei, die heilen oder schützen. In Sägerschrei kam die Gefahr im dritten Rudel, vor jedem Boss. Deshalb nicht
         gebaut; die Gefahr eines Rudels sagt vor dem ersten Lauf keine Quelle voraus.
-      - *Preis:* Auf dieser Stufe gehen auch die Rudel des Gebiets mit einem Schadensbegleiter weniger – wie heute nach
-        der ersten Gefahr („Bis zum Gebietswechsel" oben).
+      - *Preis:* Auf dieser Stufe gehen auch die Rudel des Gebiets mit einem Schadensbegleiter weniger – wie nach
+        der ersten Gefahr („Bis zum Gebietswechsel").
       - *Gegenthese (ausgeliefert, und nichts ändert sich):* Beim ersten Lauf und auf einer höheren Stufe gilt nichts
         Neues; trat die Gefahr wie am 06.11.2026 früh im Lauf ein, änderte sich nur der Anfang. Der Gewinn liegt im
         zweiten und jedem weiteren Lauf auf seiner Stufe – beim Fangen läuft er dieselben Dungeons mehrmals.
@@ -1326,8 +1308,8 @@ eingearbeitet werden, situationsbezogen"; A487, A488, A522):
       (BossMods BST-Rotation von xan, awgil/ffxiv_bossmod 6e410ef8b, 03.11.2026, Werkzeugquelle). Keine Zuweisung
       wartet auf den Server, er tritt nicht schon ab. Das Spiel nimmt den Befehl an
       (`ActionManager.GetActionStatus(PetAction, 1)` ist 0). Nicht auf einem Brett des Crucible: Dort setzt das
-      Hornfenster vor jedem Kampf die Hörner, und der Begleiter draußen geht mit ihm. Am 08.11.2026 rief RSR auf Brett 1
-      und 2 nach jedem Rückzug sofort neu, und nach dem Hornfenster kam ein zweiter Ruf; der erste brachte nichts (A683).
+      Hornfenster vor jedem Kampf die Hörner, und der Begleiter draußen geht mit ihm; ein Ruf nach dem Rückzug brächte
+      dort nichts, weil nach dem Hornfenster ein zweiter folgt (gemessen 08.11.2026, A683).
     - *Gemessen (08.11.2026, Build b184ee7fc, zwei Sitzungen):* 30 Rückzüge, 17 außerhalb der Bretter (Sägerschrei,
       Mor Dhona) und 13 auf ihnen. Der Begleiter ging nach 0,07 bis 0,45 s. Außerhalb der Bretter kam der neue Ruf vor
       dem nächsten Pull, in einer Kette kurzer Kämpfe etwa 43 ms vor Kampfbeginn. Zweimal lehnte das Spiel im Augenblick
@@ -1338,13 +1320,13 @@ eingearbeitet werden, situationsbezogen"; A487, A488, A522):
       Steht derselbe Begleiter einen GCD nach dem Befehl noch draußen, schickt RSR ihn in dieser Sitzung nicht mehr
       (Zeile „beastmaster: Away did not retreat …" in `DefenseTrace.log`). Beginnt davor ein Kampf, urteilt RSR nicht:
       Dann kann der Kampf den Begleiter gehalten haben. Lehnt das Spiel ab, nennt die Zeile
-      „beastmaster: the game refuses Away (status …)" den Grund, einmal je Sitzung. In beiden Fällen bleibt der heutige
-      Ablauf (unten, „Preis").
+      „beastmaster: the game refuses Away (status …)" den Grund, einmal je Sitzung. In beiden Fällen gilt der Ablauf
+      ohne Rückzug („Preis").
     - *Was im Kampf anders wird* (aus den Wirktexten gerechnet, nicht gemessen):
       - *Ohne Rückzug:* Der alte Begleiter geht am nächsten Pull beim ersten Webfenster mit dem Scheidenden Schlag
         (1.000, 8 y). Sein Horn klingt ab da 90 s ab, und erst der nächste Ruf (1 s) bringt ein Entfesseln oder Borrow.
       - *Mit Rückzug:* Der nächste Begleiter steht am Pull mit One with Nature draußen. Sein Entfesseln – vor einem Rudel
-        etwa War Cry, 750 und 15 s Betäubung (oben) – fällt einen GCD und den Ruf früher.
+        etwa War Cry, 750 und 15 s Betäubung – fällt einen GCD und den Ruf früher.
       - *Über den Kampf:* Jedes Horn ruft im Kampf einmal je 90 s, denn sein Rückzug startet die Abklingzeit. Ohne
         Rückzug verbraucht der alte Begleiter den Platz seines Horns mit einem Scheidenden Schlag ohne Entfesseln. Mit
         Rückzug bringt dieses Horn einen ganzen Zyklus: ein Entfesseln oder Borrow mehr. Dessen Lingering Vantage (ab
@@ -1360,7 +1342,8 @@ eingearbeitet werden, situationsbezogen"; A487, A488, A522):
     - *Universell zuerst:* nur beim Beastmaster. Bei keinem anderen Job gibt ein Ruf einen Vorrat, der mit dem
       Begleiter wechselt; Beschwörer und Gelehrter rufen ohne solchen Zusatz. Die Stufen darüber bleiben leer.
     - *Gegenthesen, mit Versuch der Widerlegung:*
-      - „Kein Defekt, der alte Begleiter schlägt ja zu": Der Schlag ersetzt kein Entfesseln; gerechnet oben.
+      - „Kein Defekt, der alte Begleiter schlägt ja zu": Der Schlag ersetzt kein Entfesseln; gerechnet unter „Was im Kampf
+        anders wird“.
       - „Ein Ruf eines anderen Horns tauscht den Begleiter auch, ohne Befehl": Ob der Server einen Ruf annimmt, während
         ein anderer Begleiter draußen ist, ist nicht gemessen. Das Horn des Begleiters draußen ließe sich so nicht neu
         rufen, und B5 könnte es nicht setzen. Der Rückzug deckt beides.
@@ -1368,7 +1351,7 @@ eingearbeitet werden, situationsbezogen"; A487, A488, A522):
         das einmal und bleibt beim Ablauf ohne Rückzug. Ebenso, wenn der Begleiter schon im Kampf abtrat, wenn er die
         Kinship trägt oder unter Stufe 18.
   - *Was im Kampf anders wird* (seine Hörner vom 02.11.2026: Gespenst – sein Entfesseln Odium heilt –, Fledermaus –
-    ihre Dressur heilt –, Opo-Opo; Ergebnis des Modells unten):
+    ihre Dressur heilt –, Opo-Opo; Ergebnis des Modells unter „Gerechnet“):
     - Vor einem Rudel setzt RSR Büffel und Raptor auf die beiden Hörner, die entfesseln. War Cry trifft das Rudel mit
       750 und betäubt es 15 s, Foul Breath trifft es mit 1.000; Opo-Opo bleibt auf dem Horn, das borgt (Fläche wie die
       anderen).
@@ -1381,7 +1364,7 @@ eingearbeitet werden, situationsbezogen"; A487, A488, A522):
       zu 100 % gedeckt.
     - Über 324 Fälle (Rudel 15 bis 90 s mit 2 bis 8 Gegnern, Boss 60 bis 300 s, Gefahr ab 2, 30 oder 100 s, vier
       Hornsätze): auf den Rudeln nie weniger. Ohne Gefahr am Boss −2,5 % schlimmstenfalls, −0,3 % im Mittel; mit
-      Gefahr bis −15,2 %, weil B2 den heilenden Begleiter draußen hält (Preis von B2, unten). Die Gefahr nie schlechter
+      Gefahr bis −15,2 %, weil B2 den heilenden Begleiter draußen hält (Preis von B2, „B2 – Gefahr zuerst“). Die Gefahr nie schlechter
       gedeckt als mit seinen Hörnern, im Mittel um 0,29 des Anteils besser.
   - *Lagen:* In der offenen Welt und in FATEs ebenso: Ein Rudel ist, was zuletzt zugleich kämpfte; ein FATE-Boss mit
     Symbol gilt als Boss. In der Gruppe mit Heiler sieht RSR seltener eine Gefahr; die Rudel bleiben dann reiner Schaden.
@@ -1405,10 +1388,10 @@ eingearbeitet werden, situationsbezogen"; A487, A488, A522):
       gälte „Rudel" auch für den Boss.
     - Einer statt zwei vor dem Boss: ohne Gefahr +5,7 % am Boss im Mittel, aber in 36 von 324 Fällen eine spätere Gefahr
       schlechter gedeckt, bis auf 0 %; das Horn des einen heilenden Begleiters klingt dann ab.
-    - Nur die Dressur werten (erster Entwurf): Er wählte Schutz statt Schaden aus Entfesseln (Pugil statt Raptor) und
+    - Nur die Dressur werten: Das wählte Schutz statt Schaden aus Entfesseln (Pugil statt Raptor) und
       brachte die Fledermaus nicht zurück; auf den Rudeln −0,6 %, die Gefahr am Boss zu 23 % statt 100 % gedeckt.
     - Das Horn des Begleiters draußen mit umsetzen: Was mit ihm geschieht, ist nicht gemessen. Der Rückzug vor dem
-      nächsten Kampf (oben, A681) macht das Horn frei, ohne darauf angewiesen zu sein.
+      nächsten Kampf („Rückzug vor dem nächsten Kampf“, A681) macht das Horn frei, ohne darauf angewiesen zu sein.
     - Einen Heiler in der Gruppe eigens zählen: Die gemessene Gefahr enthält ihn schon.
   - *Antithesen, mit Versuch der Widerlegung:*
     - „Eine Boss-Belegung bringt keinen Schaden, jede Dressur hat 500": Für die Dressur auf ein Ziel stimmt das. Vor dem
@@ -1429,7 +1412,7 @@ eingearbeitet werden, situationsbezogen"; A487, A488, A522):
     - Option falsch: siehe Antithesen. Ein Gegner ohne Boss-Symbol (Elite, manche FATE-Gegner) gilt als Rudel der letzten
       Größe; B2 und B3 wählen im Kampf weiter.
     - Ausgeliefert, und nichts ändert sich – warum? Ohne Begleiterliste oder Katalog plant RSR nicht (Zustandszeile),
-      im Crucible nicht, ohne sichtbaren Gegner nicht. Folgt ein Kampf ohne Pause auf den anderen, gibt es kein Fenster
+      im Crucible nicht (dort K6, Konzept 21), ohne sichtbaren Gegner nicht. Folgt ein Kampf ohne Pause auf den anderen, gibt es kein Fenster
       außerhalb des Kampfes. Nimmt der Server nicht an, zeigt es die Zeile „NOT TAKEN".
 - *Der Weg über das Bestienbuch* (Daedalus, ofnature/Daedalus e3a16de vom 01.11.2026, `BattlehornAssigner`,
   `BattlehornGame`; Werkzeugquelle, nach eigener Angabe im Spiel aufgezeichnet): Ein Plugin bedient das Buch wie der
@@ -1446,7 +1429,7 @@ eingearbeitet werden, situationsbezogen"; A487, A488, A522):
     Set steht (`ActionBasicInfo.IsOnSlot` in der Grundprüfung). Ausnahme sind die Folgezauber, die das Spiel an die
     Stelle eines gesetzten Zaubers legt: White Death über Cold Fog, Divine Cataract über Chelonian Gate
     (`RequiredBluSlotActionId`). Ein Zauber außerhalb des Sets geht nicht. Das Set schreibt RSR nur außerhalb des Kampfes,
-    Platz für Platz (oben, „Alle gelernten Zauber nutzen: das Set“, A509).
+    Platz für Platz („Alle gelernten Zauber nutzen: das Set“, A509).
   - *Setzer im Client:* Für den Blaumagier kennt FFXIVClientStructs Setzer (`ActionManager.SetBlueMageActions`,
     `AssignBlueMageActionToSlot`, `SwapBlueMageActionSlots`), für Kreszentia
     `PublicContentOccultCrescent.ChangeSupportJob(byte)`. Beides gilt auf b69073a vom 02.11.2026.
@@ -1457,8 +1440,8 @@ eingearbeitet werden, situationsbezogen"; A487, A488, A522):
   - *Für den Beastmaster:* Die Leseseite ist dieselbe. RSR liest die drei Hörner aus dem `ActionManager`
     (`BeastmasterRotation.CurrentPets`), wie das Blaumagier-Set. Die Folgeaktionen eines Begleiters hängen an seinem
     Horn wie Folgezauber an ihrem Platz. Eine Funktion wie `ChangeSupportJob` kennt der Client für die Hörner nicht;
-    die Zuweisung ist ein allgemeiner Serverbefehl (oben, „Der Befehl").
-  - *Was davon nutzbar ist:* Der Klick im Buch geht über `GameMain.ExecuteCommand` (oben, „Der Befehl"). RSR setzt
+    die Zuweisung ist ein allgemeiner Serverbefehl („Der Befehl").
+  - *Was davon nutzbar ist:* Der Klick im Buch geht über `GameMain.ExecuteCommand` („Der Befehl"). RSR setzt
     die Hörner wie BOCCHI den Phantomjob nur außerhalb des Kampfes (B5) und liest die Hornplätze danach zurück.
 
 **Aufzeichnung des Bestienbuchs** (sein Auftrag vom 02.11.2026: „bau die aufzeichnung, sie soll sich dann aktivieren,
@@ -1486,7 +1469,7 @@ wenn das buch auf ist, und deaktivieren, wenn es geschlossen wurde"; A488):
 Daedalus RSR verbessern können; A488; Stand: Kriss-Hietala/BeastmasterAssist db9e2e3 vom 14.09.2026, MIT;
 Rin-0617/BeastHelper be40a1e vom 26.10.2026, AGPL-3.0; lexxxgo/Masterbeast 712bddd vom 19.09.2026, ohne Lizenz;
 ofnature/Daedalus e3a16de vom 01.11.2026, GPL-3.0 und LGPL-3.0). Alle Werkzeugquellen; Code nur gelesen.
-- *Daedalus* (Rotation für alle Jobs, Beastmaster „Artemis"): der Weg über das Bestienbuch (oben); der Hinweis, der
+- *Daedalus* (Rotation für alle Jobs, Beastmaster „Artemis"): der Weg über das Bestienbuch („Der Weg über das Bestienbuch“); der Hinweis, der
   zu R1 führte; vorgefertigte Belegungen nach Inhalt (Einzelziel, Dungeon-Rudel, Gruppenunterstützung, Leveln) mit
   Begleitern, deren Wert jenseits von Schaden, Heilung und Schutz liegt (Betäubung, Einfrieren, Verwundbarkeit,
   Gruppenstärkung) – daraus C1 bis C3 unter „Was gilt" (A491). Geprüft ohne Defekt: Daedalus wartet nach der Dressur, bis die
@@ -1499,11 +1482,11 @@ ofnature/Daedalus e3a16de vom 01.11.2026, GPL-3.0 und LGPL-3.0). Alle Werkzeugqu
 - *BeastmasterAssist* (Anzeige, keine Automatik): Empfehlungen zu den Aktionen der Kinships (Soul Crush, Scouring Ash,
   Vileskin, Scaleskin, Beastskin, Seedsower, Quelling Wave); RSR setzt alle schon ein. Neu wäre nur „TP für die
   Abschlüsse halten" (ab Stufe 50, 250 TP); ohne Messung, wie viel Potenz die Äxte darunter verlieren, nicht gewertet.
-- *Crucible: Bretter, Schwächen, Gegenstände:* unten, „Crucible of the Unbroken: Bretter, Kämpfe, Strategien" (A532).
+- *Crucible: Bretter, Schwächen, Gegenstände:* „Crucible of the Unbroken: Bretter, Kämpfe, Strategien" (A532).
 - *BeastHelper, Masterbeast*: auf den Crucible ausgerichtet (Wege über das Brett, Teamwahl über `XBMPetParty`,
   Gegenstände); für die Rotation nichts Neues.
-- *WrathCombo* (d9c63e468 vom 27.10.2026): `OnLastHorn` liest die Hörner wie RSR bisher, ohne das Horn des Begleiters
-  draußen auszunehmen.
+- *WrathCombo* (d9c63e468 vom 27.10.2026): `OnLastHorn` liest die Hörner, ohne das Horn des Begleiters draußen
+  auszunehmen; RSR nimmt es aus (R1).
 
 **Begleiter nach Lage: Schaden, Heilung, Schutz** (A485). Sein Auftrag vom 02.11.2026: die Rotation mit eigenen Ideen
 so ausbauen, dass die vorhandenen Begleiter passend zu Art und Zahl der Gegner möglichst viel Schaden machen, alle
@@ -1530,7 +1513,7 @@ Beastmaster noch, nicht alle Fähigkeiten stehen am Anfang zur Verfügung.
 - *Dressur* (3 s): die Instinktfertigkeit des Begleiters, ab 100 Begleiter-TP, Attacke-Wert 500 bis 1.250 (bei neun
   Begleitern 450 bis 1.500) mit den Begleiter-TP; sie gibt das Herz seiner Affinität. Begleiter-TP kommen aus seinen
   automatischen Angriffen und dem Ätherstoß (Stufe 8) und aus Rallying Cheer.
-- *Entfesseln* (30 s) und *Borrow* (30 s): je Begleiter verschieden (unten). Beide geben ab Stufe 44 und 46 Lingering
+- *Entfesseln* (30 s) und *Borrow* (30 s): je Begleiter verschieden („Die 50 Begleiter“). Beide geben ab Stufe 44 und 46 Lingering
   Vantage: der nächste Scheidende Schlag mit 1.500 statt 1.000. Borrow gibt die Kinship seiner Familie für 90 s; ihr
   Ablauf steht still, solange der Begleiter draußen ist. Das Beast Mode dazu hat 90 s Abklingzeit (Scouring Ash 60 s).
   Was Entfesseln auf die Gruppe legt (Lebensentzug 21 s, −20 % Verwundbarkeit 48 s), läuft nach dem Rückzug weiter.
@@ -1578,7 +1561,7 @@ Beastmaster noch, nicht alle Fähigkeiten stehen am Anfang zur Verfügung.
   XBMPet RowIds"), die freigeschalteten im `XBMManager` (50 Bits, `IsPetUnlocked`); FFXIVClientStructs b69073a vom
   02.11.2026, Werkzeugquelle. Eine Funktion, die die Zuordnung setzt, führt es dort nicht; das Buch setzt sie mit einem
   Serverbefehl. Im Kampf nimmt der Server keine Zuweisung an (gemessen, A521); zwischen den Kämpfen setzt RSR sie
-  selbst (B5, oben „Belegung der Hörner in der Rotation").
+  selbst (B5, „Belegung der Hörner in der Rotation").
 - *Heilen:* ja, über die heilende Dressur (Schleim, Fledermaus) und Odium. Scouring Ash heilt 10 % nur, wenn es einen
   schädlichen Effekt entfernt. Schützen über Beastskin, Scaleskin und Seedsower (Borrow) sowie Vulcanize, Harden Shell,
   Water Wall, Smoldering Scales und Strut (Entfesseln); dazu Kontrolle.
@@ -1613,8 +1596,8 @@ Beastmaster noch, nicht alle Fähigkeiten stehen am Anfang zur Verfügung.
 („What to use One with Nature on …", ab Werk 1. und 2. Horn Entfesseln, 3. Borrow). Sobald es verbraucht ist und ein
 anderes Horn bereitsteht, folgt Scheidender Schlag, dann der nächste Ruf. Steht kein Horn bereit, bleibt der Begleiter,
 bis das erste wieder bereit ist (90 s nach seinem Rückzug). Über einen langen Kampf: zwei kurze Einsätze, ein langer, und
-so fort. Die Reihenfolge ist eingestellt („First/Second/Third Horn"); die Option unten ordnet die bereiten Hörner nach
-Lage.
+so fort. Die Reihenfolge ist eingestellt („First/Second/Third Horn"); die Option „Choose the battlehorn by the
+situation" ordnet die bereiten Hörner nach Lage.
 
 **Was gilt** (B0 immer; B1 bis B3 unter der Option „Choose the battlehorn by the situation", ab Werk an):
 - *B0 – Was er hat, nach Stufe* (seine Vorgaben).
@@ -1624,10 +1607,10 @@ Lage.
     Aktion kommen kann: Der Spieler hat sie (Stufe, Freischaltung), sie ist in RSR eingeschaltet, und bei Borrow läuft
     nicht schon die Kinship dieses Horns (die verweigert Borrow, und ihr Ablauf steht, solange der Begleiter draußen
     ist). Steht es auf Borrow, und Borrow kann nicht kommen (Stufe 18 bis 21, abgeschaltet), verbraucht es One with
-    Nature für Entfesseln; auf „Neither" wartet es auf nichts. Bisher wartete jedes Horn, bis weder Entfesseln noch Borrow bereit war. One with Nature blieb dann
-    stehen und hielt Entfesseln bereit, also kam kein Scheidender Schlag: Der Begleiter blieb draußen, die anderen
-    Hörner ruhten (ab Werk das dritte Horn auf Stufe 20 und 21; auf „Neither" auf jeder Stufe ab 18). Ein Defekt, keine
-    Wahl; deshalb nicht hinter der Option.
+    Nature für Entfesseln; auf „Neither" wartet es auf nichts. Wartete jedes Horn, bis weder Entfesseln noch Borrow
+    bereit ist, bliebe One with Nature stehen und hielte Entfesseln bereit, also käme kein Scheidender Schlag: Der
+    Begleiter bliebe draußen, die anderen Hörner ruhten (ab Werk das dritte Horn auf Stufe 20 und 21; auf „Neither" auf
+    jeder Stufe ab 18). Das ist ein Defekt, keine Wahl; deshalb steht die Regel nicht hinter der Option.
   - *R1 – Abtreten nur mit Ersatz* (A488). Zwei Aktionen lassen den Begleiter abtreten: Scheidender Schlag immer;
     Entfesseln bei einem Begleiter, dessen Entfesseln es laut Wirktext tut („Familiar retreats from combat upon
     execution"; heute nur Wespes Schlussstich, xivapi v2 Action 44954, language=de: 2.000 bis 3.000, steigend mit
@@ -1646,7 +1629,7 @@ Lage.
       kämpft weiter und geht, sobald ein anderes Horn bereit ist; der Scheidende Schlag wartet ohnehin auf Entfesseln.
       „Only use Snarl and Challenge on Last Horn" liest dieselbe Frage: der letzte Begleiter heißt, kein anderes Horn
       ist bereit.
-    - *Gilt seit A624, im Endkampf eines Bretts:* Fällt die Gruppe, bevor ein anderes Horn bereit wird – die gemessene
+    - *Gilt im Endkampf eines Bretts (A624):* Fällt die Gruppe, bevor ein anderes Horn bereit wird – die gemessene
       Zeit, bis der letzte Gegner im Kampf fällt (`DataCenter.PackTimeToKill`, Konzept 14, „Das Ende der Gruppe"), gegen
       die Restzeit der Abklingzeiten der übrigen Hörner (`BeastmasterRotation.ReplacementHornReadyWithin`) –, geht
       Schlussstich sofort, außer die Wespe deckt dich nach Zähnefletschen. Nach dem Endkampf endet das Brett, kein Horn wird
@@ -1663,28 +1646,28 @@ Lage.
       Hörner; die Potenz steigt um höchstens 1.000 über den LP-Anteil, der in der Zeit fällt. Beispiel Seelenlose (19.617
       LP, in seinem Mitschnitt rund 60 s): 10 s Halten bringen etwa 170 Potenz und schieben den nächsten Begleiter um
       10 s – bei drei Einsätzen zu je rund 2.500 Potenz in 90 s rund 830. Die Empfehlung gilt dort, wo die Wespe der
-      letzte Begleiter des Kampfes ist; das ist der Fall oben.
+      letzte Begleiter des Kampfes ist; das ist der Endkampf eines Bretts („Gilt im Endkampf eines Bretts“).
     - *Nicht gebaut – Schlussstich erst im letzten GCD vor dem Fall* (wie Queen Overdrive, A591): Vom Entfesseln bis zur
       Aktion des Begleiters vergingen in seinen Mitschnitten im Median 0,09 s, bei 8 % über 2,5 s, bis 10,8 s, wenn er
       erst hinlaufen muss (229 Fälle, 25.10.–05.11.2026); im letzten GCD ginge jeder zwölfte verloren. Wer die
       Verzögerung je Sitzung misst, könnte später halten – eine zweite Stufe.
-    - *Bisher:* Für den Scheidenden Schlag genügte irgendein bereites Horn, Schlussstich prüfte keines. Meldet das Spiel
-      das Horn des Begleiters draußen als bereit – seine Abklingzeit läuft ja noch nicht –, ging er mit 1.000 oder 1.500,
-      und du standest bis zu 90 s ohne Begleiter: keine Dressur, keine Kombo, kein Entfesseln, keine Heilung aus ihm.
+    - *Ohne R1:* Genügte für den Scheidenden Schlag irgendein bereites Horn und meldete das Spiel das Horn des
+      Begleiters draußen als bereit – seine Abklingzeit läuft ja noch nicht –, ginge er mit 1.000 oder 1.500, und du
+      stündest bis zu 90 s ohne Begleiter: keine Dressur, keine Kombo, kein Entfesseln, keine Heilung aus ihm.
       Ob das Spiel es so meldet, ist unbelegt; die Bedingung ist in beiden Fällen richtig, für Schlussstich ohnehin.
     - *Preis:* Der Scheidende Schlag ohne Ersatz am Ende eines Kampfes (bis 1.500) bleibt aus: Ohne Entfesseln danach
       bringt er weniger als der Begleiter, der bis zum Fall weiterkämpft und sein Horn für den nächsten Kampf frei hält
-      (außerhalb des Kampfes beginnt keine Abklingzeit). Die Zeit bis zum Fall zählt seit A591 jeden Gegner im Kampf,
-      nicht mehr nur das Ziel; Gegner, die erst noch kommen, kennt sie nicht. Unter Stufe 10, mit einem Horn, kein
+      (außerhalb des Kampfes beginnt keine Abklingzeit). Die Zeit bis zum Fall zählt jeden Gegner im Kampf, nicht nur
+      das Ziel (A591); Gegner, die erst noch kommen, kennt sie nicht. Unter Stufe 10, mit einem Horn, kein
       Scheidender Schlag.
 - *B1 – Katalog aus den Spieldaten.* Je Begleiter auf einem Horn: Dressur und Entfesseln aus `Pet.Abilities` (erste und
   zweite Aktion). Zum Begleiter führt `XBMPet`; die Spalte mit seiner Pet-Zeile hat in Lumina keinen Namen. Gelesen wird die
   der drei Id-Spalten (Lumina `Unknown4` bis `Unknown6`, im EXDSchema in dieser Reihenfolge Pet, Action, Location), deren
   Werte über alle Begleiter verschieden sind – die Pet-Ids (47 bis 97) sind es, Aktionen und Fundorte nicht – und deren
   Pet-Zeile Aktionen führt. Trifft das auf keine oder mehrere zu, gibt es keinen Katalog, und die eingestellte Reihenfolge
-  gilt. Grund (Fall A520): Mit nur `Unknown5` und `Unknown6`, also Action und Location, entstand der Katalog auf seinem
-  Client nie (Protokoll vom 03.11.2026, jede Zustandszeile „NO CATALOG: the familiars' Pet column cannot be told (neither of
-  two)"), und B1 bis B3, C1 bis C3 und die Dressur nach Affinität wirkten nicht; es galt nur B0. Form und Reichweite der Dressur aus dem Aktionsblatt (`CastType`, `EffectRange`),
+  gilt. Nur `Unknown5` und `Unknown6` zu lesen, also Action und Location, ließe den Katalog nie entstehen; dann wirkten
+  B1 bis B3, C1 bis C3 und die Dressur nach Affinität nicht, und es gälte nur B0 (A520). Form und Reichweite der
+  Dressur aus dem Aktionsblatt (`CastType`, `EffectRange`),
   Attacke-Wert aus dem Tooltip (`ActionTooltip`, der erste genannte, auf der Stufe des Spielers). Die Zuordnung aus den
   Blättern entsteht einmal; was ein Begleiter bringt, liest RSR erst für die Begleiter auf den Hörnern und neu mit jeder
   Stufe, auch einer synchronisierten: beim Leveln ändert sich, was eine Aktion bringt. RSR drückt die Dressur,
@@ -1710,8 +1693,8 @@ Lage.
     geht er mit Schlussstich (2.000 bis 3.000, dazu Lingering Vantage für den nächsten Scheidenden Schlag) – derselbe
     Rückzug (A624). Am 04.11.2026 um 13:16:27 ging die Wespe in der Gefahr mit dem Scheidenden Schlag, Schlussstich verfiel.
   - Einer, dessen Dressur heilt, bleibt draußen, solange die Gefahr anhält: kein Scheidender Schlag für den Zyklus; einer,
-    der dich nach Zähnefletschen deckt, ebenso, auch ohne Gefahr (oben, „Zyklus und Deckung"). Seine
-    Heilung kommt nur, solange er draußen ist. Was Entfesseln oder Borrow bringt, läuft nach dem Rückzug weiter (oben);
+    der dich nach Zähnefletschen deckt, ebenso, auch ohne Gefahr („Zyklus und Deckung"). Seine
+    Heilung kommt nur, solange er draußen ist. Was Entfesseln oder Borrow bringt, läuft nach dem Rückzug weiter („Was der Beastmaster hat“);
     ein Begleiter, der so schützt, geht wie im Zyklus, und der nächste Ruf ist wieder einer, der heilt oder schützt.
   - Scaleskin (Barriere gegen Magie) setzt RSR in der Gefahr sofort ein, sonst nur für einen angekündigten Treffer oder
     ohne Heiler. Beastskin und Seedsower setzt es ohnehin ein, sobald Borrow sie freigibt.
@@ -1732,34 +1715,34 @@ Lage.
       Abklingzeiten der Hörner. Ohne Treffer der Gegner gibt es keinen Grund zum Halten.
     - *Danach wieder einer, der heilt* (A639, bei der Prüfung seines Vorschlags unter B3 gefunden). Geht er, weil ein
       anderes Horn mit heilender Dressur bereit ist, kommt dieses als nächstes. Unter derselben Bedingung – kein Heiler
-      lebt, und du fielest ohne Heilung, bevor die Gegner fallen (Zeit bis zum Fall wie oben gegen
+      lebt, und du fielest ohne Heilung, bevor die Gegner fallen („Zeit bis zum Fall ohne ihn“ gegen
       `DataCenter.PackTimeToKill`, ohne Messung unendlich) – ruft RSR unter den bereiten Hörnern zuerst einen Begleiter,
-      dessen Dressur heilt, in der eingestellten Reihenfolge; vor K2 und B3, nach C1 beim Pull. Bisher behielt der
-      heilende bei gleichem Wert den langen Einsatz und kam deshalb zuletzt: Dazwischen kam ein anderer für einen kurzen
-      Einsatz (Entfesseln oder Borrow, eine Dressur, Scheidender Schlag), und so lange fehlte die Heilung.
+      dessen Dressur heilt, in der eingestellten Reihenfolge; vor K2 und B3, nach C1 beim Pull. Ohne diese Regel
+      behielte der heilende bei gleichem Wert den langen Einsatz (B3) und käme zuletzt: Dazwischen käme ein anderer für
+      einen kurzen Einsatz (Entfesseln oder Borrow, eine Dressur, Scheidender Schlag), und so lange fehlte die Heilung.
       - *Im Kampf:* Gegen den Riesen-Tunnelwurm wäre die Fledermaus mit dieser Regel bis 18:13:04 geblieben, als das Horn
-        des Schleims zurück war; danach käme bisher Cu Sith für einen kurzen Einsatz, erst dann der Schleim. Die
+        des Schleims zurück war; ohne die Regel käme danach Cu Sith für einen kurzen Einsatz, erst dann der Schleim. Die
         Fledermaus heilte dort rund 23 bis 47 LP je Sekunde (Wurm 65 bis 89, Verlust mit ihr 42); ein kurzer Einsatz von
         rund 5 s (Annahme des Modells) kostete rund 100 bis 250 LP. *Nachher:* Der Schleim folgt der Fledermaus direkt.
         Eine Rechnung, nicht gemessen; er starb um 18:12:58, vor diesem Augenblick.
       - *Preis:* Der andere Begleiter kommt erst, wenn kein heilender bereit ist oder die Rechnung keinen mehr verlangt –
-        in dieser Lage ein Ruf weniger; den heilenden hält dann ohnehin die Regel oben.
+        in dieser Lage ein Ruf weniger; den heilenden hält dann ohnehin die Regel aus A636.
       - *Gegenthese (ausgeliefert, und nichts ändert sich):* Steht deine Gesundheit schon unter der Linie, ruft B2 ohnehin
-        zuerst einen, der heilt; ist die Dressur des heilenden weniger wert als die des anderen, kam er schon bisher
-        zuerst. Die Regel wirkt dazwischen: Gefahr im Verlauf, nicht im Augenblick, bei gleichem oder höherem Wert. Mit
-        einem lebenden Heiler gilt sie nicht, wie die Regel oben.
+        zuerst einen, der heilt; ist die Dressur des heilenden weniger wert als die des anderen, kommt er ohnehin
+        zuerst (B3). Die Regel wirkt dazwischen: Gefahr im Verlauf, nicht im Augenblick, bei gleichem oder höherem Wert. Mit
+        einem lebenden Heiler gilt sie nicht, wie die Regel aus A636.
     - *Wechsel zum heilenden Begleiter nach dem Verlauf* (A642, Erhebung „Augenblickswert statt Verlauf" seines Auftrags
       vom 06.11.2026). Unter derselben Bedingung – kein Heiler lebt, du fielest ohne Heilung, bevor die Gegner fallen –
       geht ein Begleiter, der weder heilt noch schützt, sobald ein Horn mit heilender Dressur bereit ist, auch ohne Gefahr
-      im Augenblick: wie oben mit Schlussstich, wenn er mit seinem Entfesseln abtritt, sonst – nachdem er sein One with
+      im Augenblick: wie unter B2 mit Schlussstich, wenn er mit seinem Entfesseln abtritt, sonst – nachdem er sein One with
       Nature verbraucht hat (B0), denn es ist noch keine Gefahr da – mit dem Scheidenden Schlag; nicht, solange er dich
-      nach Zähnefletschen deckt. Bisher wechselte B2 erst, wenn deine vorausberechnete Gesundheit
-      schon unter der Linie lag; der heilende Begleiter kam damit erst, als die Gefahr da war, und heilte von dort.
+      nach Zähnefletschen deckt. Ohne diese Regel wechselte B2 erst, wenn deine vorausberechnete Gesundheit
+      schon unter der Linie liegt; der heilende Begleiter käme damit erst mit der Gefahr und heilte von dort.
       - *Im Kampf:* Nach dem Pull steht ein Begleiter ohne Heilung draußen, die Gegner treffen dich mit 80 LP je Sekunde,
         2.400 LP tragen dich 30 s, die Gegner brauchen 50 s. Sobald das Horn des Schleims zurück ist, geht der andere, und
         der Schleim heilt ab da – nicht erst, wenn du unter der Heillinie stehst (bei 50 % rund 15 s später). Eine
         Rechnung mit gleichbleibenden Raten, nicht gemessen.
-      - *Messgröße der Wahrscheinlichkeit:* dieselbe wie oben – Schadensraten der Gegner gegen ihre gemessene Fallzeit.
+      - *Messgröße der Wahrscheinlichkeit:* dieselbe wie bei A636 – Schadensraten der Gegner gegen ihre gemessene Fallzeit.
       - *Preis:* Der lange Einsatz des anderen endet früher; sein Scheidender Schlag kommt dafür früher, und der heilende
         Begleiter bringt sein eigenes One with Nature.
       - *Gegenthese (ausgeliefert, und nichts ändert sich):* Ist kein Horn mit heilender Dressur bereit, ändert sich
@@ -1778,11 +1761,11 @@ Lage.
       Begleiters, der Kampf dauert länger. Die Regel liest die längere Fallzeit der Gegner und hält dann weiter – gewollt,
       denn ohne die Heilung fällst du zuerst.
     - *Mit einem Heiler in der Gruppe gilt sie nicht:* Dessen Heilung steckt nicht im Schaden der Gegner, die Regel hielte
-      den heilenden Begleiter sonst in fast jedem Gruppenkampf; dort gilt B2 wie oben.
+      den heilenden Begleiter sonst in fast jedem Gruppenkampf; dort gilt B2 im Augenblick.
     - *Verworfen:* (a) Deine Fallzeit aus der eigenen Gesundheitshistorie (`GetCorrectedTTK`) gegen die Fallzeit der
       Gegner: Sie enthält die Heilung des Begleiters, beginnt erst mit dem ersten Treffer und stand um 18:12:16 bei rund
-      68 s gegen rund 60 s – die Fledermaus wäre trotzdem gegangen. (b) Den heilenden Begleiter immer halten (verworfen
-      unten): Ohne Treffer kostet das je 90 s einen kurzen Einsatz für nichts.
+      68 s gegen rund 60 s – die Fledermaus wäre trotzdem gegangen. (b) Den heilenden Begleiter immer halten (KEEP_HEALER,
+      „Geprüft und nicht gebaut“ unter B3): Ohne Treffer kostet das je 90 s einen kurzen Einsatz für nichts.
     - *Gegenthese (ausgeliefert, und nichts ändert sich):* Früh im Kampf stehen wenige Treffer, die Rate schwankt. Um
       18:12:16 standen zwei; selbst mit dem gemittelten Wert des ganzen Kampfes (65 bis 80 LP je Sekunde, 30 bis 36 s)
       liegt der Fall weit vor der Entlastung (48 s). Ohne gemessene Fallzeit der Gegner zählt nur das nächste heilende
@@ -1822,10 +1805,10 @@ Lage.
       Gegner nachkommen, die ein anderer an ihrer Schwäche trifft (K2). In der Gefahr nur, wenn er heilt oder schützt.
       Welcher wartet, entschiede sonst die Reihenfolge von B3, und die ruft im Rudel einen heilenden Begleiter mit
       Einzeldressur zuerst: Auf Vorrat bliebe der mit der Flächendressur. Gerechnet (Gefahr ab einer beliebigen Sekunde
-      bis zum Ende, Rudel aus vier für 40 s, dann ein Gegner): mit Puk, Wespe und Schleim heute 84 % der Gefahr gedeckt,
+      bis zum Ende, Rudel aus vier für 40 s, dann ein Gegner): mit Puk, Wespe und Schleim im Zyklus 84 % der Gefahr gedeckt,
       mit Vorrat 55 %; mit Coblyn statt Schleim 38 % gegen 5 %. Ein Begleiter fiel auf Brett 1 nie (K6); wie oft er
       anderswo fällt, ist nicht gemessen.
-    - *Was heute schon einen Nachfolger stellt:* Vor einem Boss setzt B5 zwei Begleiter, die heilen oder schützen, nach
+    - *Was schon einen Nachfolger stellt:* Vor einem Boss setzt B5 zwei Begleiter, die heilen oder schützen, nach
       einer Gefahr im Gebiet drei. Zwei mit heilender Dressur lösen einander ab: Der eine geht, wenn das Horn des anderen
       bereit ist, und der andere kommt als nächster (B2, „Danach wieder einer, der heilt"). Gerechnet (Wespe, Schleim
       und ein zweiter heilender Begleiter, ein Ziel, 180 s): Der Zyklus deckt 100 % der Gefahrenbeginne innerhalb eines
@@ -1833,11 +1816,11 @@ Lage.
       hält ihn A636, sobald ein Gegner getroffen oder angekündigt hat und kein Heiler lebt.
     - *Was offen bleibt, mit Preis:* Ein einzelner heilender Begleiter, der geht, bevor ein Gegner getroffen oder
       angekündigt hat – im Rudel ruft B3 ihn bei Einzeldressur zuerst –, fehlt danach bis zu 90 s. Das Modell kennt
-      A636 nicht; seine Werte für heute sind eine Untergrenze: Mit Puk, Wespe und Schleim findet die Gefahr ihn im
+      A636 nicht; seine Werte für den Zyklus sind eine Untergrenze: Mit Puk, Wespe und Schleim findet die Gefahr ihn im
       Rudelkampf in 22 % (60 s) bis 46 % (30 s) der Fälle innerhalb eines GCD. Die Lücke ist der Augenblick vor dem ersten
       Treffer; trifft ein Gegner, solange er draußen ist, bleibt er.
     - *Geprüft und nicht gebaut:*
-      - Sein Vorschlag wörtlich, irgendein Horn auf Vorrat: Kosten oben, der Schutz hängt am Zufall der Reihenfolge, im
+      - Sein Vorschlag wörtlich, irgendein Horn auf Vorrat: Kosten unter „Was ein Nachfolger kostet“, der Schutz hängt am Zufall der Reihenfolge, im
         Rudel sinkt er.
       - Ein Horn, das heilt oder schützt, auf Vorrat, gerufen erst in der Gefahr (Regel SAFE_RESERVE): 100 % der
         Gefahrenbeginne gedeckt, 8 bis 26 % weniger Schaden. Die Heilung beginnt aber erst, wenn deine vorausberechnete
@@ -1850,7 +1833,7 @@ Lage.
         Vor einem Rudel setzt B5 nach einer Gefahr meist einen, der es aufhält (C1), und den ruft C1 beim Pull ohnehin
         zuerst.
     - *Gegenthesen:* Kein Defekt – richtig für die Lagen mit zwei Heilenden und für die Zeit nach dem ersten Treffer;
-      offen bleibt die Lücke oben. Option falsch – die Varianten sind gerechnet, keine deckt mehr, ohne in jedem Kampf
+      offen bleibt die Lücke unter „Was offen bleibt, mit Preis“. Option falsch – die Varianten sind gerechnet, keine deckt mehr, ohne in jedem Kampf
       einen Ruf zu kosten. Ausgeliefert, und nichts ändert sich – hier: nichts ausgeliefert; die Ablösung unter B2 ändert
       nur, wer nach einem heilenden Begleiter kommt.
   - *Gleichmäßig verteilt statt drei beim Pull* (seine Rückfrage vom 06.11.2026: „wieso kommen in drei minuten drei rufe.
@@ -1860,11 +1843,11 @@ Lage.
     - *Die Prämisse:* Die Erholung eines Horns beginnt mit dem Rückzug seines Begleiters, nicht mit dem Ruf (R1). Rufe bei
       0, 30 und 60 s brächten das erste Horn nicht bei 90 s zurück, sondern 90 s nach seinem Rückzug bei 30 s, also bei
       120 s; der dritte Begleiter bliebe von 60 bis 120 s. Drei Rufe je Erholung gehen nur, wenn jeder Begleiter eine halbe
-      Erholung bleibt: draußen 45 s (Rufe bei 0, 45, 90, 135 s), auf Brett 1 rund 33 s. Die drei Rufe in drei Minuten
-      der vorigen Antwort gehörten zum Nachfolger auf Vorrat, nicht zu dieser Verteilung.
+      Erholung bleibt: draußen 45 s (Rufe bei 0, 45, 90, 135 s), auf Brett 1 rund 33 s. Drei Rufe in drei Minuten
+      gehören zum Nachfolger auf Vorrat, nicht zu dieser Verteilung.
     - *Durchgespielt* (`bst_horn_model.py`, Regeln RULES, SPREAD, EVEN, RESERVE; Puk, Wespe, Schleim; Annahmen dort, darunter
       200 Potenz je Sekunde eigener Schaden und 5 s für einen kurzen Einsatz; Erholung 90 s draußen, 66 s auf dem Brett):
-      - *Heute* (zwei kurz, einer lang): drei Rufe in den ersten 10 s, danach zwei je Erholung – draußen in drei Minuten
+      - *Zyklus* (zwei kurz, einer lang): drei Rufe in den ersten 10 s, danach zwei je Erholung – draußen in drei Minuten
         fünf, auf dem Brett sieben. Ein Nachfolger steht nach dem Pull fast nie bereit (3 bis 8 % der Zeit in Kämpfen ab
         zwei Minuten). Nach dem Pull ist ohnehin immer nur ein Horn bereit; der lange Einsatz wechselt reihum zwischen
         allen drei Begleitern.
@@ -1873,11 +1856,11 @@ Lage.
         solange das dritte Horn noch nie gerufen war). Kosten: in 30 s 41 % (ein Ziel) bis 58 % (Rudel aus vier)
         weniger Schaden, in 60 s 9 bis 38 %, in zwei bis fünf Minuten 3 bis 16 % – die Entfesseln und Scheidenden
         Schläge des Pulls fehlen, und im Rudel bleibt die Flächendressur nur ein Drittel der Zeit draußen.
-      - *Mischform* (SPREAD, beim Pull wie heute, danach geht der Begleiter in der Mitte bis zur Rückkehr des
+      - *Mischform* (SPREAD, beim Pull wie im Zyklus, danach geht der Begleiter in der Mitte bis zur Rückkehr des
         übernächsten Horns statt bei der des nächsten – 45 und 45 s statt 5 und 85 s): gleich viele Rufe beim Pull, auf
         lange Sicht dieselbe Rate; ein Nachfolger steht 13 bis 32 % der Zeit bereit. Endet der Kampf mitten in einem
         solchen Abschnitt, fehlt der zweite Ruf: −3 bis −8 %, in anderen Längen ±0 bis +4 %.
-      - *Nachfolger auf Vorrat* (RESERVE, oben): immer ein Nachfolger, ein Ruf je Erholung, 9 bis 37 % weniger.
+      - *Nachfolger auf Vorrat* (RESERVE, „Kein Nachfolger auf Vorrat“): immer ein Nachfolger, ein Ruf je Erholung, 9 bis 37 % weniger.
     - *Bewertet im Kampf:* Der Nachfolger zählt nur, wenn er heilt oder schützt und die Gefahr dann kommt, wenn der
       Begleiter draußen fällt, oder wenn Gegner nachkommen. Vor einem Boss lösen die zwei heilenden Begleiter aus B5
       einander ohnehin ab (B2, „Danach wieder einer, der heilt").
@@ -1912,8 +1895,8 @@ Lage.
       04.11.2026, 13:25): Raptor, Büffel und Fliegenfalle brachten auf das Rudel je 500, den Gleichstand entschied die
       Reihenfolge, der Raptor verbrauchte Entfesseln für Schaden, und als 1,5 s später die Gefahr kam, lag War Cry in der
       gemeinsamen Abklingzeit; 781 auf 57 LP in 9 s, tot. Mit dem Büffel zuerst betäubt War Cry das Rudel 15 s, bevor es
-      Schaden macht. Preis: der Schaden aus dem Entfesseln des anderen Begleiters kommt später. Mit Tank zählt wie zuvor
-      nur, wer dich anvisiert.
+      Schaden macht. Preis: der Schaden aus dem Entfesseln des anderen Begleiters kommt später. Mit Tank zählt nur, wer
+      dich anvisiert.
     - *Ein Angreifer allein zählt nicht.* Das ist der Fall des Elitegegners oder Bosses (seine drei Tode vom 02.11.2026,
       A489). Ist der Gegner immun, ohne dass das Spiel es zeigt, stünde die Gefahr ohne Schutz da, und der heilende
       Begleiter käme zu spät.
@@ -1922,9 +1905,9 @@ Lage.
       schon an dir steht. Verhängnis und einstellige LP – nur eine Chance. Stone Gaze (Kobra) – trifft nur das Ziel, also
       nie ein Rudel.
   - *C2 – Elementarschutz zählt nicht als Schutz* (Defekt in B1, ohne Option). Strut (Dodo: Erdschaden −15 %) und Formic
-    Pheromones (Treiberameise: Wasser-, Erd- und Eisschaden −15 %) galten wegen „damage taken" als Schutz. Gegen
-    physischen oder nicht-elementaren Schaden halten sie nichts ab, und welches Element ein Gegner nutzt, sagt kein
-    Blatt. Jetzt zählt „damage taken" nur, wenn der Satz kein Element nennt. Smoldering Scales (magische Verwundbarkeit
+    Pheromones (Treiberameise: Wasser-, Erd- und Eisschaden −15 %) zählen nicht als Schutz, obwohl ihr Text „damage
+    taken" nennt: Gegen physischen oder nicht-elementaren Schaden halten sie nichts ab, und welches Element ein Gegner
+    nutzt, sagt kein Blatt. „damage taken" zählt nur, wenn der Satz kein Element nennt. Smoldering Scales (magische Verwundbarkeit
     −20 %) und Beastskin (physischer Schaden −25 %) bleiben Schutz.
   - *C3 – Kein Schaden für dich in der Gefahr.* Hypodermic Hustle (Kaktor) gibt der Gruppe +20 % Schaden, „but inflicts
     damage over time"; wie viel, nennt kein Text. Solange du in Gefahr bist, wartet dieses Entfesseln. Der Kaktor bleibt
@@ -1934,8 +1917,8 @@ Lage.
       ausrichten bringt zwischen −1,8 und +1,3 % (B4, verworfen).
     - Reinigen (Ultrasonics, Fledermaus): Die Fledermaus zählt schon über ihre heilende Dressur.
     - Stärkung entfernen (Bloodcurdling Caw, Kapgeier): Welche Stärkung eines Gegners zählt, liest RSR nirgends.
-    - Belegungen nach Inhalt wie bei Daedalus: Das ist die Wahl der drei Begleiter (B5, oben „Belegung der Hörner in
-      der Rotation"), nicht die Wahl unter ihnen.
+    - Belegungen nach Inhalt wie bei Daedalus: Das ist die Wahl der drei Begleiter (B5, „Belegung der Hörner in der
+      Rotation"), nicht die Wahl unter ihnen.
   - *Gegenhypothesen:*
     - Kein Gewinn: Ohne Rudel und ohne Gefahr ändert C1 nichts. C2 ändert nur etwas mit Dodo oder Treiberameise auf einem
       Horn.
@@ -1944,6 +1927,86 @@ Lage.
       Tiefkühlung bleibt das offen. Der Preis ist ein Ruf, danach kommt der nächste sichere.
     - Ausgeliefert, und nichts ändert sich: wenn er keinen Begleiter mit Kontrolle hat (Büffel ab Stufe 8 einfangbar,
       Ziz ab 16, Chimäre ab 38), Entfesseln nicht hat (vor Stufe 18) oder die Hörner auf Borrow stehen.
+- *B6 – Die Ablöse: Der Begleiter geht erst, wenn der Nachfolger folgen kann* (A708; sein Auftrag vom 11.11.2026:
+  „innerhalb der kämpfe, wie da die beste ablöse erfolgt zwischen den hörnern").
+  - *Mechanik:* Nach dem Scheidenden Schlag braucht der Begleiter rund 2,25 s, bis er fort ist (gemessen 11.11.2026 an drei
+    Ablösen: Schlag im Mitschnitt, „out None" im Protokoll 2,25 bis 2,28 s später). Erst dann nimmt das Spiel den Ruf des
+    nächsten Horns, eine Fähigkeit mit 1,0 s Wirkzeit (Action 44881, 44892, 44894: Cast100ms 10, xivapi v2). RSR beginnt
+    sie nur, wo ihr Ende vor dem Fenster liegt, das vor dem GCD frei bleibt (W1, A486: GCD-Rest weniger Wirkzeit über
+    `ActionHelper.AbilityClipWindow`), und nur, wo ein Wirkvorgang beginnen kann – nicht im Laufen ohne Bewegungssperre.
+    Ein Ruf eines anderen Horns, solange ein Begleiter draußen ist, kommt in seinen Mitschnitten nicht vor (0 von 77
+    Rufen am 11.11.2026); ob der Server ihn annimmt, ist unbelegt.
+  - *Gemessen (seine fünf Läufe vom 11.11.2026, 51 Ablösen des Zyklus):* Fiel der Schlag höchstens 1,0 s nach einem GCD,
+    kam der Ruf im Stand 2,5 s später (Median, 21 Fälle); fiel er später im GCD, erst 4,1 s später (9 Fälle im Stand):
+    Der Begleiter war fort, als das Ruffenster dieses GCD schon zu war, und der Ruf wartete auf den nächsten. Lief er
+    zwischen Schlag und Ruf (21 von 51), dauerte es im Median 4,0 bis 4,4 s, im Endkampf von Lauf 1 12 s (15:07:45 bis
+    15:07:57): Pugil, der Heiler, ging, er lief 10 s, und kein Horn konnte gewirkt werden. Er stand dabei bei 83 bis 80 %
+    LP; in den 12 s griffen ihn zwei Gegner an, und er verlor 44 von 1.420 LP. Gekostet hat die Lücke vor allem den
+    Schaden und die Heilung des Begleiters.
+  - *Optionen:* (a) Nullvariante. (b) Der Schlag des Zyklus fällt nur, wenn der Begleiter fort ist, bevor das Ruffenster
+    des nächsten GCD schließt; sonst nach dem nächsten GCD. (c) Der Schlag des Zyklus wartet, solange der Ruf jetzt nicht
+    beginnen könnte (Laufen ohne Sperre, Gefahr am Platz unter der Sperre, BossMods Wirkgrenze). (d) Die Bewegungssperre
+    für den Ruf: trägt ihn schon, wo „Lock movement while casting" an ist (der Ruf ist ein Wirkvorgang); ab Werk aus,
+    seine Entscheidung (A651). (e) Ruf eines anderen Horns ohne Schlag: unbelegt, und er verschenkte den Schlag (1.000
+    Potenz auf Ziel und Umstehende). (f) Der Ruf im späten Fenster des GCD: schiebt den nächsten GCD (W1).
+  - *Abwägung im Kampf:* (b) *Stärken:* Der Ruf kommt zum selben Zeitpunkt wie ohne die Regel (der nächste GCD plus sein
+    Fenster), der Begleiter draußen bleibt bis dahin rund 1,6 s länger und schlägt weiter zu; die Zeit ohne Begleiter
+    sinkt in 35 % der Ablösen von 4,1 auf 2,5 s. *Schwächen:* Sein Horn beginnt die Erholung bis zu einen GCD später (sie
+    beginnt mit dem Abtreten); über einen Kampf von 60 bis 130 s ein bis drei Ablösen, je bis 2,4 s. *Bedrohungen:* Die
+    Zeit bis zum Abtreten schwankt (Entfernung, Animation); RSR misst sie je Abtreten selbst und rechnet mit der längsten
+    der Sitzung – zu lang gemessen heißt einen GCD später schlagen, nie eine längere Lücke. Die Regel hält höchstens
+    einen GCD: Passt auch das erste Fenster des nächsten GCD nicht (ein kürzerer GCD unter Tempo, etwa Hasty Spirit des
+    Bestien-Aufbrausmittels), bringt Warten nichts, und der Schlag fällt. Rollt kein GCD (kein Ziel in Reichweite), gilt
+    sie nicht: Dann nimmt das Spiel den Ruf, sobald der Begleiter fort ist. (c) *Stärken:* Wer läuft,
+    behält den Begleiter, der zuschlägt, die Feindseligkeit hält und heilt; der Schlag geht nicht verloren, er fällt,
+    sobald er steht. Der Fall vom Endkampf (Schlag 1,2 s nach dem GCD, dann 10 s Lauf) fällt mit (b) und (c) weg: (b)
+    hält den Schlag bis nach dem nächsten GCD, da läuft er schon, und Pugil bleibt. *Schwächen:* Wer dauernd läuft,
+    wechselt nicht; der Nachfolger könnte dann ohnehin nicht kommen. *Bedrohungen:* Er bleibt nach dem Schlag doch
+    stehen oder läuft erst danach los – wie ohne die Regel. (d) hängt an seiner Einstellung, die RSR nicht ändert. (e), (f)
+    unter „Optionen“.
+  - *Gewählt:* (b) und (c) zusammen, für jeden Rückzug des Zyklus: den Scheidenden Schlag und das Entfesseln, nach dem
+    der Begleiter geht (Final Sting, R1). *Nicht* für die Ablösung in der Gefahr (B2): Dort zählt, wann der Heiler kommt;
+    der Schlag im Laufen bringt ihn 2,25 s früher, sobald er steht, und eine zu lang gemessene Abtretzeit käme ihn
+    einen GCD kosten. *Nicht* für das Entfesseln vor dem Fall des Rudels im Endkampf (A624): Dort folgt keiner.
+  - *Wechselwirkungen:* B3 (der zuletzt Gerufene bleibt) und R1 (nur mit bereitem Ersatzhorn) bleiben Vorbedingung; A530
+    (Deckung nach Zähnefletschen) und B2/A636 (heilender Begleiter in der Gefahr) halten und gehen vor. K11
+    (LP der Begleiter): ein GCD länger draußen ist ein GCD länger im Schaden – wo ein Begleiter fiele, hält K9 ihn
+    ohnehin nicht im Feld. Kreszentia, Maskenkarneval: keine Hörner. Außerhalb des Crucible gilt dieselbe Regel.
+  - *Ebene:* nur der Beastmaster ruft Begleiter mit einer Fähigkeit mit Wirkzeit; die Stufen darüber bleiben leer.
+  - *Falsifikation:* *Kein Defekt:* widerlegt an 18 von 51 späten Schlägen mit 1,6 s mehr Lücke und an den 12 s im
+    Endkampf. *Option falsch:* Das Halten kostet Schaden – der Schlag fällt mit gleicher Potenz einen GCD später, der
+    Ruf zur selben Zeit; es kostet nur die spätere Erholung des Horns. Die Messung der Abtretzeit trügt – sie steuert
+    selbst nach, in die sichere Richtung. *Ausgeliefert, und nichts ändert sich:* Er steht fast immer und RSRs Schlag
+    fiel schon früh im GCD – dann bleibt es bei 2,5 s; die kann nur ein Ruf ohne Abtreten kürzen (unbelegt).
+  - *Messmittel:* Je Abtreten des Zyklus schreibt RSR, wie lange der Begleiter bis zum Verschwinden brauchte und wie
+    lange danach kein Begleiter draußen war; hält die Regel den Schlag, eine Zeile mit dem Grund, einmal je Halt.
+  - *Wo der Ruf ausbleibt (A975):* *Anforderung:* Am 21.11.2026 auf Brett 3 kam nach dem Fall des Geists zweimal kein
+    Begleiter mehr, 18 und 19 s bis zu seinem Tod, obwohl Gigantoad und Lamb auf bereiten Hörnern standen und er
+    stillstand; kein Ruf begann zu wirken (ACT, Zeile 20). W1 verspricht höchstens einen GCD Verzug. Die Spur zeigt
+    nicht, woran es lag: Die Ablehnungen der Hörner zählt sie nur über den ganzen Kampf (Animationssperre,
+    `CastRunsIntoGCD`), eine Ablehnung durch das Spiel nur einmal je Kampf, eine Ablehnung des Servers gab es in diesem
+    Build noch nicht als Zeile (A971). Ohne Messung bleibt jede Behebung eine Vermutung; der Schaden ist ein Begleiter,
+    der 18 s fehlt, und mit ihm das Ziel der nächsten Deckung. *Bauart:* Die Ablöse misst ohnehin die Strecke ohne
+    Begleiter; sie beginnt auch, wenn der Begleiter fällt (nicht nur beim Fortschicken), und zu Kampfbeginn ohne
+    Begleiter – ein ausbleibender erster Ruf kostet dasselbe –, dann mit „from the pull“ in der Zeile, damit die Auswertung
+    der Ablöse sie nicht mitzählt (Code-Review A980). Sie zählt je Frame, ob ein
+    Horn mit Begleiter bereit ist, ob die Rotation es als nächste Aktion gewählt hat, ob das Tor zum Drücken dabei zu ist
+    (Wirkzeit oder Animationssperre, `ActionUpdater.GateClosedByCastOrLock`) und wie oft ein Ruf zu wirken beginnt. Ist
+    die Strecke länger als ein GCD, steht das am Ende in ihrer Zeile – auch wenn kein Begleiter mehr kommt (Kampfende,
+    eigener Fall). *Auswertung:* „chosen 0 s" bei bereitem Horn heißt, die Wahl lehnt ab – die Gründe nennt die Zeile
+    „ready but unused"; gewählt, aber das Tor zu, heißt, das Drücken wartet; gewählt, Tor offen und kein Wirkbeginn
+    heißt, das Spiel oder der Server nimmt den Ruf nicht („the server rejected …", A971). Kosten je Frame: ein Vergleich
+    und drei Abfragen, nur ohne Begleiter im Kampf.
+  - *Vorrang des Rufs (A800):* Ist kein Begleiter draußen, geht der Ruf des nächsten Horns vor jede andere Fähigkeit;
+    davor bleibt nur Schutz in der Gefahr (Scaleskin, B2). *Gemessen (sein Lauf vom 14.11.2026, Brett 2):* Nach dem
+    Abtreten kam der Nachfolger 0,9 s später, wo keine andere Fähigkeit dazwischenkam, und 3,1 bis 3,4 s später, wo RSR
+    das Ruffenster vor dem nächsten GCD mit Beastskin, Rally oder Gale Axe belegte (Kampf 8: Beastskin direkt nach dem
+    Abtreten, dann der GCD; Anspornen und Hiebsturm ebenso). Der Ruf stand in `GeneralAbility` hinter Beastskin, und
+    `AttackAbility` mit Rally, Rallying Cheer und Gale Axe läuft vor ihr. *Im Kampf:* Ohne Begleiter greifen die Gegner dich
+    an, und sein Schaden fehlt; jede Ablöse gewinnt rund einen GCD. *Preis:* Beastskin (30 s, solange die
+    Bestienverwandtschaft steht) und die TP-Fähigkeiten (Rally, Rallying Cheer: 120 s) kommen ein Fenster später; Gale
+    Axe verschiebt sich um ein Fenster. *Gegenthese:* Beastskin schützt dich in der Lücke. Teilweise widerlegt: Der
+    zurückkehrende Begleiter zieht die Gegner von dir weg; in der Gefahr geht Scaleskin vor.
 - Jede Wahl und jeder Wechsel aus Gefahr schreibt eine Zeile ins `DefenseTrace.log`: Horn, Begleiter, Grund.
 - *Zustandszeile* (A489): Sobald sich ändert, was diese Regeln und das Anfreunden lesen, schreibt RSR eine Zeile
   „beastmaster state": Begleiter der drei Hörner, wie RSR sie liest; das Horn draußen; die Optionen „Choose the
@@ -1987,14 +2050,14 @@ gehört dem Flächenbegleiter, wenn er beim Rufen erkannt ist; ein Wechsel nur f
 unter 10 ein Horn, unter 20 zwei, keine Wahl bei einem; unter 8 keine Dressur, alle Begleiter gleich; unter 18 kein One
 with Nature, also kein Entfesseln und kein Borrow, „sicher" heißt dann nur eine heilende Dressur; unter 22 kein Borrow, ein
 Horn darauf entfesselt (B0); unter 30 und 34 setzt ein Ruf die Abklingzeit von Entfesseln und Borrow nicht zurück, und das
-Horn wartet auf seine Aktion, höchstens deren 30 s, statt One with Nature verfallen zu lassen. Bisher wartete es meist
-schon, weil die andere Aktion unter One with Nature bereit stand; ging es ohne, weil beide abklangen, verfiel One with
-Nature. Über einen Zyklus der drei Hörner sind das drei Entfesseln statt eines (Schluss aus dem Code, nicht gemessen). Stufensynchronisation: dieselben Grenzen auf der synchronisierten Stufe.
-Option aus: die eingestellte Reihenfolge wie bisher, B0 gilt. BossModReborn liest die Regel nicht.
+Horn wartet auf seine Aktion, höchstens deren 30 s, statt One with Nature verfallen zu lassen: Ginge es ohne Warten,
+wenn beide abklingen, verfiele One with Nature; über einen Zyklus der drei Hörner bringt das Warten so bis zu drei
+Entfesseln statt eines (Schluss aus dem Code, nicht gemessen). Stufensynchronisation: dieselben Grenzen auf der
+synchronisierten Stufe. Option aus: die eingestellte Reihenfolge, B0 gilt. BossModReborn liest die Regel nicht.
 
 *Belegung der Hörner:* Im Kampf wählt RSR unter den drei Begleitern der Hörner; welche drei das sind, entscheidet die
 Wahl am meisten. Zwischen den Kämpfen setzt RSR sie nach dem nächsten Kampf: vor einem Rudel Flächen, vor einem Boss
-zwei, die heilen oder schützen (B5, oben „Belegung der Hörner in der Rotation").
+zwei, die heilen oder schützen (B5, „Belegung der Hörner in der Rotation").
 
 *Preis:* Die Wahl liest nur, was beim Rufen steht. Ändert sich die Zahl der Gegner im langen Einsatz, bleibt der
 Begleiter. Kegel und Linie zählt B3 wie einen Kreis um das Ziel (die Stellung des Begleiters ist beim Rufen unbekannt) –
@@ -2002,94 +2065,15 @@ bei verteilten Gegnern zu viele Treffer. Bleibt ein heilender Begleiter in der G
 kurzen Einsätze der anderen (Entfesseln, Scheidender Schlag).
 
 *Verworfen:*
-- Die Zuordnung im Kampf ändern: Der Server nimmt sie im Kampf nicht an (gemessen, A521; oben, „Belegung der Hörner in
-  der Rotation").
+- Die Zuordnung im Kampf ändern: Der Server nimmt sie im Kampf nicht an (gemessen, A521; „Belegung der Hörner in der
+  Rotation").
 - Für Fläche mitten im Einsatz wechseln: kostet den Rest des laufenden und 90 s Horn.
 - Eine feste Drei als Schwelle (sein Vorschlag): Die Dressur trifft je Gegner gleich stark; schon ab zwei Gegnern im
   Wirkradius bringt die Flächendressur mehr. Die Drei bleibt als sein Beispiel.
-- *B6 – Die Ablöse: Der Begleiter geht erst, wenn der Nachfolger folgen kann* (A708; sein Auftrag vom 11.11.2026:
-  „innerhalb der kämpfe, wie da die beste ablöse erfolgt zwischen den hörnern").
-  - *Mechanik:* Nach dem Scheidenden Schlag braucht der Begleiter rund 2,25 s, bis er fort ist (gemessen 11.11.2026 an drei
-    Ablösen: Schlag im Mitschnitt, „out None" im Protokoll 2,25 bis 2,28 s später). Erst dann nimmt das Spiel den Ruf des
-    nächsten Horns, eine Fähigkeit mit 1,0 s Wirkzeit (Action 44881, 44892, 44894: Cast100ms 10, xivapi v2). RSR beginnt
-    sie nur, wo ihr Ende vor dem Fenster liegt, das vor dem GCD frei bleibt (W1, A486: GCD-Rest weniger Wirkzeit über
-    `ActionHelper.AbilityClipWindow`), und nur, wo ein Wirkvorgang beginnen kann – nicht im Laufen ohne Bewegungssperre.
-    Ein Ruf eines anderen Horns, solange ein Begleiter draußen ist, kommt in seinen Mitschnitten nicht vor (0 von 77
-    Rufen am 11.11.2026); ob der Server ihn annimmt, ist unbelegt.
-  - *Gemessen (seine fünf Läufe vom 11.11.2026, 51 Ablösen des Zyklus):* Fiel der Schlag höchstens 1,0 s nach einem GCD,
-    kam der Ruf im Stand 2,5 s später (Median, 21 Fälle); fiel er später im GCD, erst 4,1 s später (9 Fälle im Stand):
-    Der Begleiter war fort, als das Ruffenster dieses GCD schon zu war, und der Ruf wartete auf den nächsten. Lief er
-    zwischen Schlag und Ruf (21 von 51), dauerte es im Median 4,0 bis 4,4 s, im Endkampf von Lauf 1 12 s (15:07:45 bis
-    15:07:57): Pugil, der Heiler, ging, er lief 10 s, und kein Horn konnte gewirkt werden. Er stand dabei bei 83 bis 80 %
-    LP; in den 12 s griffen ihn zwei Gegner an, und er verlor 44 von 1.420 LP. Gekostet hat die Lücke vor allem den
-    Schaden und die Heilung des Begleiters.
-  - *Optionen:* (a) Nullvariante. (b) Der Schlag des Zyklus fällt nur, wenn der Begleiter fort ist, bevor das Ruffenster
-    des nächsten GCD schließt; sonst nach dem nächsten GCD. (c) Der Schlag des Zyklus wartet, solange der Ruf jetzt nicht
-    beginnen könnte (Laufen ohne Sperre, Gefahr am Platz unter der Sperre, BossMods Wirkgrenze). (d) Die Bewegungssperre
-    für den Ruf: trägt ihn schon, wo „Lock movement while casting" an ist (der Ruf ist ein Wirkvorgang); ab Werk aus,
-    seine Entscheidung (A651). (e) Ruf eines anderen Horns ohne Schlag: unbelegt, und er verschenkte den Schlag (1.000
-    Potenz auf Ziel und Umstehende). (f) Der Ruf im späten Fenster des GCD: schiebt den nächsten GCD (W1).
-  - *Abwägung im Kampf:* (b) *Stärken:* Der Ruf kommt zum selben Zeitpunkt wie ohne die Regel (der nächste GCD plus sein
-    Fenster), der Begleiter draußen bleibt bis dahin rund 1,6 s länger und schlägt weiter zu; die Zeit ohne Begleiter
-    sinkt in 35 % der Ablösen von 4,1 auf 2,5 s. *Schwächen:* Sein Horn beginnt die Erholung bis zu einen GCD später (sie
-    beginnt mit dem Abtreten); über einen Kampf von 60 bis 130 s ein bis drei Ablösen, je bis 2,4 s. *Bedrohungen:* Die
-    Zeit bis zum Abtreten schwankt (Entfernung, Animation); RSR misst sie je Abtreten selbst und rechnet mit der längsten
-    der Sitzung – zu lang gemessen heißt einen GCD später schlagen, nie eine längere Lücke. Die Regel hält höchstens
-    einen GCD: Passt auch das erste Fenster des nächsten GCD nicht (ein kürzerer GCD unter Tempo, etwa Hasty Spirit des
-    Bestien-Aufbrausmittels), bringt Warten nichts, und der Schlag fällt. Rollt kein GCD (kein Ziel in Reichweite), gilt
-    sie nicht: Dann nimmt das Spiel den Ruf, sobald der Begleiter fort ist. (c) *Stärken:* Wer läuft,
-    behält den Begleiter, der zuschlägt, die Feindseligkeit hält und heilt; der Schlag geht nicht verloren, er fällt,
-    sobald er steht. Der Fall vom Endkampf (Schlag 1,2 s nach dem GCD, dann 10 s Lauf) fällt mit (b) und (c) weg: (b)
-    hält den Schlag bis nach dem nächsten GCD, da läuft er schon, und Pugil bleibt. *Schwächen:* Wer dauernd läuft,
-    wechselt nicht; der Nachfolger könnte dann ohnehin nicht kommen. *Bedrohungen:* Er bleibt nach dem Schlag doch
-    stehen oder läuft erst danach los – wie heute. (d) hängt an seiner Einstellung, die RSR nicht ändert. (e), (f) oben.
-  - *Gewählt:* (b) und (c) zusammen, für jeden Rückzug des Zyklus: den Scheidenden Schlag und das Entfesseln, nach dem
-    der Begleiter geht (Final Sting, R1). *Nicht* für die Ablösung in der Gefahr (B2): Dort zählt, wann der Heiler kommt;
-    der Schlag im Laufen bringt ihn 2,25 s früher, sobald er steht, und eine zu lang gemessene Abtretzeit käme ihn
-    einen GCD kosten. *Nicht* für das Entfesseln vor dem Fall des Rudels im Endkampf (A624): Dort folgt keiner.
-  - *Wechselwirkungen:* B3 (der zuletzt Gerufene bleibt) und R1 (nur mit bereitem Ersatzhorn) bleiben Vorbedingung; A530
-    (Deckung nach Zähnefletschen) und B2/A636 (heilender Begleiter in der Gefahr) halten wie bisher und gehen vor. K11
-    (LP der Begleiter): ein GCD länger draußen ist ein GCD länger im Schaden – wo ein Begleiter fiele, hält K9 ihn
-    ohnehin nicht im Feld. Kreszentia, Maskenkarneval: keine Hörner. Außerhalb des Crucible gilt dieselbe Regel.
-  - *Ebene:* nur der Beastmaster ruft Begleiter mit einer Fähigkeit mit Wirkzeit; die Stufen darüber bleiben leer.
-  - *Falsifikation:* *Kein Defekt:* widerlegt an 18 von 51 späten Schlägen mit 1,6 s mehr Lücke und an den 12 s im
-    Endkampf. *Option falsch:* Das Halten kostet Schaden – der Schlag fällt mit gleicher Potenz einen GCD später, der
-    Ruf zur selben Zeit; es kostet nur die spätere Erholung des Horns. Die Messung der Abtretzeit trügt – sie steuert
-    selbst nach, in die sichere Richtung. *Ausgeliefert, und nichts ändert sich:* Er steht fast immer und RSRs Schlag
-    fiel schon früh im GCD – dann bleibt es bei 2,5 s; die kann nur ein Ruf ohne Abtreten kürzen (unbelegt).
-  - *Messmittel:* Je Abtreten des Zyklus schreibt RSR, wie lange der Begleiter bis zum Verschwinden brauchte und wie
-    lange danach kein Begleiter draußen war; hält die Regel den Schlag, eine Zeile mit dem Grund, einmal je Halt.
-  - *Wo der Ruf ausbleibt (A975):* *Anforderung:* Am 21.11.2026 auf Brett 3 kam nach dem Fall des Geists zweimal kein
-    Begleiter mehr, 18 und 19 s bis zu seinem Tod, obwohl Gigantoad und Lamb auf bereiten Hörnern standen und er
-    stillstand; kein Ruf begann zu wirken (ACT, Zeile 20). W1 verspricht höchstens einen GCD Verzug. Die Spur zeigt
-    nicht, woran es lag: Die Ablehnungen der Hörner zählt sie nur über den ganzen Kampf (Animationssperre,
-    `CastRunsIntoGCD`), eine Ablehnung durch das Spiel nur einmal je Kampf, eine Ablehnung des Servers gab es in diesem
-    Build noch nicht als Zeile (A971). Ohne Messung bleibt jede Behebung eine Vermutung; der Schaden ist ein Begleiter,
-    der 18 s fehlt, und mit ihm das Ziel der nächsten Deckung. *Bauart:* Die Ablöse misst ohnehin die Strecke ohne
-    Begleiter; sie beginnt jetzt auch, wenn der Begleiter fällt (nicht nur beim Fortschicken), und zu Kampfbeginn ohne
-    Begleiter – ein ausbleibender erster Ruf kostet dasselbe –, dann mit „from the pull“ in der Zeile, damit die Auswertung
-    der Ablöse sie nicht mitzählt (Code-Review A980). Sie zählt je Frame, ob ein
-    Horn mit Begleiter bereit ist, ob die Rotation es als nächste Aktion gewählt hat, ob das Tor zum Drücken dabei zu ist
-    (Wirkzeit oder Animationssperre, `ActionUpdater.GateClosedByCastOrLock`) und wie oft ein Ruf zu wirken beginnt. Ist
-    die Strecke länger als ein GCD, steht das am Ende in ihrer Zeile – auch wenn kein Begleiter mehr kommt (Kampfende,
-    eigener Fall). *Auswertung:* „chosen 0 s" bei bereitem Horn heißt, die Wahl lehnt ab – die Gründe nennt die Zeile
-    „ready but unused"; gewählt, aber das Tor zu, heißt, das Drücken wartet; gewählt, Tor offen und kein Wirkbeginn
-    heißt, das Spiel oder der Server nimmt den Ruf nicht („the server rejected …", A971). Kosten je Frame: ein Vergleich
-    und drei Abfragen, nur ohne Begleiter im Kampf.
-  - *Vorrang des Rufs (A800):* Ist kein Begleiter draußen, geht der Ruf des nächsten Horns vor jede andere Fähigkeit;
-    davor bleibt nur Schutz in der Gefahr (Scaleskin, B2). *Gemessen (sein Lauf vom 14.11.2026, Brett 2):* Nach dem
-    Abtreten kam der Nachfolger 0,9 s später, wo keine andere Fähigkeit dazwischenkam, und 3,1 bis 3,4 s später, wo RSR
-    das Ruffenster vor dem nächsten GCD mit Beastskin, Rally oder Gale Axe belegte (Kampf 8: Beastskin direkt nach dem
-    Abtreten, dann der GCD; Anspornen und Hiebsturm ebenso). Der Ruf stand in `GeneralAbility` hinter Beastskin, und
-    `AttackAbility` mit Rally, Rallying Cheer und Gale Axe läuft vor ihr. *Im Kampf:* Ohne Begleiter greifen die Gegner dich
-    an, und sein Schaden fehlt; jede Ablöse gewinnt rund einen GCD. *Preis:* Beastskin (30 s, solange die
-    Bestienverwandtschaft steht) und die TP-Fähigkeiten (Rally, Rallying Cheer: 120 s) kommen ein Fenster später; Gale
-    Axe verschiebt sich um ein Fenster. *Gegenthese:* Beastskin schützt dich in der Lücke. Teilweise widerlegt: Der
-    zurückkehrende Begleiter zieht die Gegner von dir weg; in der Gefahr geht Scaleskin wie bisher vor.
 - *B4, Schwächung oder Stärkung zuerst* (Entfesseln, das die Dressur eines anderen trifft oder dich stärkt): gerechnet
   zwischen −1,8 % (ein Gegner) und +1,3 %. Die geänderte Reihenfolge verschiebt den Zyklus der Hörner mehr, als die 20 % auf
   eine Dressur bringen.
-- Jeden Begleiter, der heilt oder schützt, in der Gefahr draußen halten (der erste Entwurf von B2): Ein Schutz aus
+- Jeden Begleiter, der heilt oder schützt, in der Gefahr draußen halten: Ein Schutz aus
   Entfesseln läuft nach 48 s ab, und solange er draußen bleibt, kommt kein anderer (Gerechnet).
 - Vileskin in der Gefahr: Was ein Block beim Beastmaster abfängt, ist unbelegt; für einen Rückstoß fehlte es dann 90 s.
 - Einen Begleiter als Nachfolger zurückhalten, auch den heilenden: B3, „Kein Nachfolger auf Vorrat" (A639).
@@ -2153,8 +2137,8 @@ gilt für jeden Job.
   der Affinitäten bleibt (Sunstrider vor Moonstalker); die Universality-Kombo bleibt, wo sie war. Steht er weiter als
   10 y, geht Risen Fall aus 25 y; nur Hawkish Talons wartet dann auf die Grenze aus W2.
 - *W4 – Soul Crush unterbricht.* Er bringt 300, beim Unterbrechen 1.000 und 100 TP („Potency increases to 1,000 … upon
-  interruption"). RSR setzte ihn nur in `AttackAbility` auf das Ziel. *Gilt:* zuerst im Unterbrechungspfad auf einen
-  Wirker, dessen Wirken sich unterbrechen lässt; sonst wie bisher. Zurückgehalten für eine Unterbrechung wird er nicht:
+  interruption"). *Gilt:* zuerst im Unterbrechungspfad auf einen Wirker, dessen Wirken sich unterbrechen lässt; sonst
+  in `AttackAbility` auf das Ziel. Zurückgehalten für eine Unterbrechung wird er nicht:
   Wie oft in 30 s eine kommt, hängt am Inhalt, und jede verpasste Abklingzeit kostet 300.
 - *W5 – Schildansturm auf ein Rudel vorn* (seine Beobachtung vom 04.11.2026: „schildansturm wird anscheinend nicht als
   aoe genutzt. selbst wenn man in der gegnergruppe steht"; seine Vorgabe vom selben Tag: „ansturm unter 3y nutzen, auf
@@ -2177,22 +2161,22 @@ gilt für jeden Job.
     Gegner in 3 y, und kam nicht; RSR schrieb keine Zeile „Shield Charge on". Einige Anstürme im Mitschnitt drückte er
     selbst („ich habe die fähigkeiten zwischendurch manuell ausgelöst, da sie nicht kamen").
   - *Die Ursache* (Haltezeile am Nachmittag, Build 59065ea56, A528): Seine Einstellung „Only use damaging gap closers
-    within this distance" steht auf 0,0 y. RSR verlangte „näher als" die Einstellung, und näher als 0 y steht kein
-    Gegner: Jeder Ansturm war gesperrt, Schildansturm wie Brutal Rage und Hawkish Talons, bei jedem Job. Jetzt gilt die
-    Grenze einschließlich, wie der Text „within" sagt und wie seine Regel: Bei 0 y am Ziel ist ein Ansturm nur Schaden.
+    within this distance" steht auf 0,0 y. Näher als 0 y steht kein Gegner: Mit „näher als" die Einstellung war jeder
+    Ansturm gesperrt, Schildansturm wie Brutal Rage und Hawkish Talons, bei jedem Job. Die Grenze gilt deshalb
+    einschließlich, wie der Text „within" sagt und wie seine Regel: Bei 0 y am Ziel ist ein Ansturm nur Schaden.
     In 79 der 1.051 Haltezeilen stand der nächste Gegner bei 0,0 y. Zwischen 0 und 3 y widersprachen sich seine Vorgabe
-    „unter 3y" und seine Einstellung 0 y; ihm vorgelegt, er entschied B: der Schildansturm nach eigener Grenze (oben),
+    „unter 3y" und seine Einstellung 0 y; ihm vorgelegt, er entschied B: der Schildansturm nach eigener Grenze („Gilt“ unter W5),
     die Einstellung für alle anderen Anstürme. Verworfen (A): die Einstellung auf 3 y, sie hätte jeden Ansturm aller
     Jobs bis 3 y freigegeben.
   - *Preis von B:* Der Schildansturm kann ihn bis zu 3 y ins Rudel ziehen, auch aus einer Stelle, an die er vor einer
     Fläche ausgewichen ist, wenn BossModReborn die Fläche nicht kennt.
   - *Haltezeile:* Liegt er bereit, mit mehr als einem Gegner in Reichweite, und kommt nicht, schreibt RSR einmal je
-    Kampf und Art des Grundes (nicht je Wortlaut: der nennt den Abstand, der sich jeden Frame ändert; A528), woran es
+    Kampf und Art des Grundes (nicht je Wortlaut, weil der den Abstand nennt, der sich jeden Frame ändert; A528), woran es
     liegt – ausgeschaltet, AoE-Einstellung, kein erlaubtes Ziel (mit Abstand zum nächsten
     Gegner, Nahkampfreichweite, Abstandseinstellung und „Don't pull new enemies with AoE"), oder das Ziel erreicht nur einen Gegner.
   - *Preis:* Dressur oder Axt kommen dann einen Platz später; ihre Abklingzeiten sind kurz, die 60 s des Ansturms laufen
-    früher an. Steht er weiter als 3 y vom nächsten Gegner, kommt der Ansturm nicht, auch nicht als Einzelziel; das war
-    vorher bis zur Abstandseinstellung möglich.
+    früher an. Steht er weiter als 3 y vom nächsten Gegner, kommt der Ansturm nicht, auch nicht als Einzelziel innerhalb
+    der Abstandseinstellung.
 - *Bestienkönnen nach Borgen* (seine Beobachtung vom 04.11.2026: „das jeweilige bestienkönnen habe ich auch nicht
   gesehen"; A524). Borgen gibt die Kinship der Familie des Begleiters; Bestienkönnen wird dann zur Aktion dieser Familie
   (Familie aus XBMPet, im Spiel Addon 17741–17748; deutsche Namen xivapi Action language=de):
@@ -2220,8 +2204,7 @@ gilt für jeden Job.
 - *Kampfzeile* (A524): Am Ende jedes Kampfes schreibt RSR, wie oft Schildansturm, Borgen und jedes Bestienkönnen kamen –
   von RSR oder von ihm, gezählt an den Wirkungen – und wie lange Schildansturm bei mehr als einem Gegner in Reichweite
   bereit lag, ohne zu kommen. Sie zählt die Aufzeichnung der Aktionen nach ihrer Zeit, nicht aus der Zeit seit der
-  letzten Aktion zurückgerechnet: Das zählte jede Aktion in jedem Frame neu („Shield Charge 73" in einem Kampf am
-  04.11.2026, A525).
+  letzten Aktion zurückgerechnet, die jede Aktion in jedem Frame neu zählte (A525).
 
 *Was WrathCombo hat* (PunishXIV/WrathCombo d9c63e468 vom 27.10.2026, BST-Dateien zuletzt am 28.09.2026 geändert;
 Werkzeugquelle, nur gelesen):
@@ -2229,11 +2212,11 @@ Werkzeugquelle, nur gelesen):
   Stützt W2 und W3 unabhängig.
 - Die Affinität jeder Dressur als Tabelle von 50 Aktionen; daraus Dressur und Axt im Uhrzeigersinn in beide Richtungen
   (Dressur zuerst oder als zweite). RSR setzt die Dressur, sobald irgendein Herz steht, ohne ihre Affinität; die steht im
-  Tooltip („Instinctual Affinity: Eldritch"). Umgesetzt als K1 (unten, „Kompass: Dressur und Axt im
+  Tooltip („Instinctual Affinity: Eldritch"). Umgesetzt als K1 („Kompass: Dressur und Axt im
   Uhrzeigersinn").
 - Anfreunden: ein Ziel als Begleiter erkannt über `BNpcBase` und Modell, freigeschaltet über
-  `XBMManager.IsPetUnlocked`, laufender Versuch am Status „Interest Captured" (4626). Umgesetzt in A1 (oben, „Was gilt
-  beim Anfreunden"); WrathComboʼs Weg über `Pet.AllowedPetMirage` heißt in der gebauten Lumina `Pet.Unknown8`.
+  `XBMManager.IsPetUnlocked`, laufender Versuch am Status „Interest Captured" (4626). Umgesetzt in A1 („Was gilt beim
+  Anfreunden"); WrathComboʼs Weg über `Pet.AllowedPetMirage` heißt in der gebauten Lumina `Pet.Unknown8`.
 - Entfesseln nicht für Wespe (Final Sting), ein Burst aus Dressur, Axt, Rally und Rallying Cheer, eine Ladung Shield Charge
   zurückgehalten: ohne Begründung in der Quelle, nicht übernommen.
 
@@ -2257,19 +2240,19 @@ der Traits Wild Heart III und IV, xivapi v2):
   Begleiters, im Tooltip „Instinctual Affinity" (Digest: Eldritch).
 - Wie viel Zusatzschaden eine Kombo bringt, nennt kein Text; die Kombo-Aktionen (44910–44916) haben keinen Wirktext.
 
-*Wie RSR heute verkettet* (`BST_Reborn.AttackAbility`):
+*Wie RSR verkettet* (`BST_Reborn.AttackAbility`):
 - Zweig 1, wenn Mastered Instinct fehlt (deine Axt soll schließen): Dressur, dann die Axt, deren Bedingung das
   stehende Herz ist – also die im Uhrzeigersinn folgende. Absichtlich.
-- Zweig 2, wenn Natural Instinct fehlt (der Begleiter soll schließen): eine Axt ohne Blick auf das Herz, in fester
-  Reihenfolge Gale, Spinning, Mistral, Avalanche, danach die Dressur. Absichtlich wird das nur zufällig: nach Gale nur
-  mit einem Rampant-Begleiter, und Gale selbst nur nach einem Eldritch-Herz.
+- Zweig 2, wenn Natural Instinct fehlt (der Begleiter soll schließen): eine Axt, danach die Dressur; welche Axt, sagt K1.
+  In der festen Reihenfolge Gale, Spinning, Mistral, Avalanche würde das nur zufällig absichtlich: nach Gale nur mit
+  einem Rampant-Begleiter, und Gale selbst nur nach einem Eldritch-Herz.
 
 *Was gilt (K1, ohne Option):* In Zweig 2 die Axt, die den Kompass im Uhrzeigersinn hält:
 - Steht ein Herz, die Axt, die ihm folgt (ihre Bedingung ist dieses Herz).
 - Steht keines, die Axt vor der Affinität der Dressur, damit die Dressur danach absichtlich schließt: vor Eldritch
   Mistral, vor Volant Spinning, vor Rampant Gale, vor Durant Avalanche.
-- Fehlt diese Axt (Stufe), oder ist die Affinität unbekannt (kein Katalog), die bisherige Reihenfolge.
-- Kosten wie bisher: eine Axt, dieselben TP, dieselbe Abklingzeit; nur welche der vier.
+- Fehlt diese Axt (Stufe), oder ist die Affinität unbekannt (kein Katalog), die feste Reihenfolge.
+- Kosten wie ohne K1: eine Axt, dieselben TP, dieselbe Abklingzeit; nur welche der vier.
 
 *Gerechnet* (`bst_compass_model.py`, erschöpfend über jedes Herz und jede Affinität, jede Stufe der Äxte): K1 bringt in
 jedem Fall mindestens so viele absichtliche Glieder wie die feste Reihenfolge, in 12 von 20 Fällen eines mehr (ohne Herz
@@ -2284,14 +2267,14 @@ und Gale als Starter waren es nur bei einem Rampant-Begleiter zwei). Nichts wird
 - Eine Tabelle der 50 Affinitäten (WrathCombo): Der Tooltip hat sie.
 
 *Gegenhypothesen:* Kein Gewinn, weil der Unterschied klein ist? Den Betrag nennt kein Text; K1 kostet nichts und verliert
-nirgends. Ausgeliefert, und nichts ändert sich? Mit einem Rampant-Begleiter war Gale schon die richtige Axt; ohne Katalog
-bleibt die alte Reihenfolge.
+nirgends. Ausgeliefert, und nichts ändert sich? Mit einem Rampant-Begleiter ist Gale auch in fester Reihenfolge die richtige
+Axt; ohne Katalog gilt die feste Reihenfolge.
 
 **Ketten: Rally und Rallying Cheer tragen die Kette weiter** (A886; Anlass A885).
 
 *Was das Spiel festlegt* (Wirktexte, xivapi v2, 18.11.2026; Job-Guide na, „Instinctual Combos"):
 - Jede Axt verbraucht alle TP, mindestens 100, mit 400 bis 1.000 Potenz nach den TP (Action 44884). Trick verbraucht
-  mindestens 100 TP des Begleiters, mit 500 bis 1.250 nach ihnen (47093; oben, „Dressur"). Rally gibt 40 TP plus 70 je
+  mindestens 100 TP des Begleiters, mit 500 bis 1.250 nach ihnen (47093; „Was der Beastmaster hat“, Dressur). Rally gibt 40 TP plus 70 je
   Mastered Instinct, Rallying Cheer 30 TP des Begleiters plus 70 je Natural Instinct, je 120 s (44905, 44904).
 - Eine Instinktfertigkeit gibt ihr Herz für 7 s; die nächste in dieser Zeit schließt eine Kombo und gibt ihr eigenes
   Herz. Jede Fertigkeit nach der ersten schließt also eine weitere Kombo, solange keine Lücke über 7 s entsteht.
@@ -2304,12 +2287,12 @@ später eine mit Wirkung): 58 und 43 Kombos, jede Kette genau eine; die nächste
 und Rally gingen vor die Dressur und die Axt derselben ersten Kombo. Kombos trugen am 14.11. 5,1 und 7,0 % des Schadens
 von Spieler und Begleiter.
 
-*Was falsch lief:* RSR setzte Rallying Cheer, sobald seine TP mit denen des Begleiters 100 bis 250 ergaben, und Rally
-auf Stufe 50 mit drei Mastered Instinct und Sunstrider oder Moonstalker, darunter wie Cheer. Beide füllten so die Seite
-einer Kombo auf, die ohnehin kam; ihre TP gingen in eine stärkere Axt oder Dressur derselben Kombo. Dabei verlieren Äxte
-und Dressur nichts, wenn dieselben TP auf zwei Einsätze verteilt werden: Beide steigen linear (Axt: 400 bei 100 TP, 4 je
-weiteren; zwei Äxte zu 100 TP 800 wie eine zu 200). Getrennt aber schließt jeder Einsatz eine weitere Kombo mit dem
-höheren Kettenfaktor. Zudem rechnete RSR Rallying Cheer mit 40 statt 30 Grund-TP (`TPRestoredByStacks` für beide).
+*Warum die Auffüller warten:* Setzt RSR Rallying Cheer, sobald seine TP mit denen des Begleiters 100 bis 250 ergeben,
+füllt es die Seite einer Kombo auf, die ohnehin kommt; seine TP gehen in eine stärkere Axt oder Dressur derselben
+Kombo. Äxte und Dressur verlieren aber nichts, wenn dieselben TP auf zwei Einsätze verteilt werden: Beide steigen linear
+(Axt: 400 bei 100 TP, 4 je weiteren; zwei Äxte zu 100 TP 800 wie eine zu 200). Getrennt schließt jeder Einsatz eine
+weitere Kombo mit dem höheren Kettenfaktor. Wie viele TP Rally und Rallying Cheer geben, liest RSR je Aktion aus ihrem
+Wirktext (Rallying Cheer 30, Rally 40 Grund-TP; `RestoredByStacks`).
 
 *Was gilt* (Option „Keep Rally and Rallying Cheer to carry a combo chain on", ab Werk an):
 - *In der Kette* – ein Herz, Sunstrider oder Moonstalker steht noch länger als ein GCD: Kann weder die Dressur
@@ -2318,10 +2301,10 @@ höheren Kettenfaktor. Zudem rechnete RSR Rallying Cheer mit 40 statt 30 Grund-T
   Äxte bereit sind. Die folgende Fertigkeit schließt die nächste Kombo. Rally für den Abschluss auf Stufe 50 (drei
   Mastered Instinct, Sunstrider oder Moonstalker: 250 TP für Universality) bleibt.
 - *Außerhalb einer Kette* warten beide, außer ihre Stapel sind voll (drei): Dann ginge der Stapel der nächsten Kombo
-  verloren, und sie füllen wie bisher auf.
+  verloren, und sie füllen sofort auf.
 - Die Werte kommen aus dem Wirktext der laufenden Fassung (`ActionTooltip`), Rally und Rallying Cheer je für sich.
-- *Im Kampf* (Brett 1, ein Kampf von 90 s): Bisher Cheer, Rally, Dressur, Axt – eine Kombo zum Faktor 1,0, die nächste
-  30 s später. Jetzt Dressur, Axt (Kombo 1, Faktor 1,0), Cheer, Dressur (Kombo 2, 1,5), Rally, Axt (Kombo 3, 2,0):
+- *Im Kampf* (Brett 1, ein Kampf von 90 s): Ohne die Regel Cheer, Rally, Dressur, Axt – eine Kombo zum Faktor 1,0, die
+  nächste 30 s später. Mit ihr Dressur, Axt (Kombo 1, Faktor 1,0), Cheer, Dressur (Kombo 2, 1,5), Rally, Axt (Kombo 3, 2,0):
   dieselben TP, drei Kombos statt einer, 4,5-facher statt einfacher Kombowert in diesem Fenster *[Schätzung, aus den
   Faktoren des Wikis]*.
 - *Verworfen:* Daedalus' feste Folge der Stufe 50 („beast → you → Rallying Cheer → beast → Rally → finisher"). Sie ist
@@ -2338,8 +2321,7 @@ höheren Kettenfaktor. Zudem rechnete RSR Rallying Cheer mit 40 statt 30 Grund-T
   in `predictions/2026-11-18.json`.
 
 **Die Rotation als Ganzes: Wann die TP in Äxte gehen und wann in den Abschluss** (A889; sein Auftrag vom 18.11.2026,
-„aufbau einer richtigen umfassenden schadensrotation so wie bei anderen jobs“, mit seiner Rüge, dass das früher hätte
-geprüft werden müssen).
+„aufbau einer richtigen umfassenden schadensrotation so wie bei anderen jobs“).
 
 *Grundlagen* (Wirktexte aller 32 Aktionen des Jobs, xivapi v2, 18.11.2026; seine Mitschnitte vom 14.11.2026):
 - *TP:* Die GCD-Kombo gibt sie (Axeblade Bite +13, Shieldsplitter +15 je drei GCDs, 44883, 44885), Rally dazu. Eine Axt
@@ -2350,7 +2332,7 @@ geprüft werden müssen).
   absichtliche Kombo 568 bis 716, instinktive 558. Kombos, Äxte und Abschlüsse treffen je nur ihr Ziel (nur Zeilen mit
   einem Ziel); einen Abschluss gab es in seinen Läufen nie.
 - *Folge:* Eine Kombo ist mehr wert als die Axt, die sie schließt. Deshalb gehen die TP in Äxte, sobald 100 stehen –
-  jeder Einsatz ist eine Kombo mehr (oben, „Ketten“). Auf einem Rudel dreht sich das: Ein Abschluss trifft jeden Gegner
+  jeder Einsatz ist eine Kombo mehr („Ketten: Rally und Rallying Cheer tragen die Kette weiter“). Auf einem Rudel dreht sich das: Ein Abschluss trifft jeden Gegner
   um das Ziel.
 
 *Was gilt* (Option „Hold the axes for a finisher on a pack while it is worth more", ab Werk an; ab Stufe 50, wo es die
@@ -2359,16 +2341,15 @@ Abschlüsse gibt):
   der n Gegner und eine Kombo. Die Äxte warten, wenn 1.200 · n + K > 4 · 250 + 2,5 · K; K ist der gemessene Wert einer
   Kombo in Potenz (ihr mittlerer Schaden durch den gemessenen Schaden je Potenz, `OwnHitWatch`). Mit den Werten vom
   14.11. (K rund 630) lohnt das ab zwei Gegnern *[Schätzung]*. Die Zahlen kommen aus den Wirktexten der laufenden
-  Fassung (Potenz, TP-Kosten), K aus der Messung; vor der ersten gemessenen Kombo gilt die Regel vorher.
+  Fassung (Potenz, TP-Kosten), K aus der Messung; vor der ersten gemessenen Kombo gilt die Regel nicht.
 - *Zeit:* Nur wenn das Rudel länger lebt (`PackTimeToKill`) als die TP bis 250 brauchen, beim gemessenen TP-Gewinn je
   Sekunde. Sonst gingen Äxte verloren, und das Rudel fiele ohne Abschluss.
 - *Während des Wartens* wartet auch die Dressur, damit sie sich mit dem Abschluss zur Kombo paart, außer die TP des
   Begleiters stehen voll (250) – dann ginge mehr verloren.
-- *Im Kampf* (Brett 3, drei Gegner im Kreis um das Ziel, 60 s Lebenszeit): Bisher alle 27 s eine Axt (400) mit Kombo, je
-  Ziel nur eines. Jetzt nach etwa 40 s ein Abschluss: 1.200 auf alle drei und eine Kombo – 3.600 statt rund 1.000 Potenz
+- *Im Kampf* (Brett 3, drei Gegner im Kreis um das Ziel, 60 s Lebenszeit): Ohne die Regel alle 27 s eine Axt (400) mit
+  Kombo, je Ziel nur eines. Mit ihr nach etwa 40 s ein Abschluss: 1.200 auf alle drei und eine Kombo – 3.600 statt rund 1.000 Potenz
   aus denselben TP *[Schätzung]*.
-- *Verworfen:* Immer bis 250 sparen – gegen einen Gegner verliert das 1,5 Kombos je 250 TP. Den Abschluss nur über Rally
-  (bisheriger Stand) – Rally kommt alle 120 s, ein Rudel hält länger zwischen zwei.
+- *Verworfen:* Immer bis 250 sparen – gegen einen Gegner verliert das 1,5 Kombos je 250 TP. Den Abschluss nur über Rally – Rally kommt alle 120 s, ein Rudel hält länger zwischen zwei.
 - *SWOT:* Stärke: Fläche aus denselben TP. Schwäche: Fällt das Rudel früher als vorhergesagt, gehen die gesparten TP in
   den nächsten Kampf (ob TP ohne Kampf stehen bleiben: unbelegt), und eine Kombo fällt aus. Chance: Rudel auf den
   Brettern und in der offenen Welt. Bedrohung: Die Lebenszeit des Rudels ist eine Vorhersage.
@@ -2385,12 +2366,12 @@ Stufen. Es baut auf den Regeln dieses Abschnitts auf (Hörner nach Lage B0 bis B
 
 | Kennzahl | Wert | Bedeutung |
 |---|---|---|
-| Rotationsdateien mit `GeneralGCD`-Override | 24 / 24 | einziger wirklich universeller Hook |
-| Rotationsdateien mit `AttackAbility`-Override | 24 / 24 | zweiter universeller Hook |
-| Jobs ohne `CountDownAction` | 0 (16.11.2026) | DRG und VPR seit 060b8fc82 mit dem Sprung zum Ziel am Pull (`04`, „Der Sprung zum Ziel am Ende des Countdowns“) |
-| Jobs ohne `EmergencyAbility` in der Reborn-Datei | 3 (RPR, SAM, WAR) | keine Lücke: WAR in der Basisschicht, RPR/SAM ohne eigene Notfallaktion (Konzept 04) |
+| Reborn-Rotationen mit `GeneralGCD`-Override | 23 / 23 (16.12.2026) | einziger wirklich universeller Hook |
+| Reborn-Rotationen mit `AttackAbility`-Override | 23 / 23 (16.12.2026) | zweiter universeller Hook |
+| Jobs ohne `CountDownAction` | 0 (16.12.2026) | DRG und VPR mit dem Sprung zum Ziel am Pull (`04`, „Der Sprung zum Ziel am Ende des Countdowns“) |
+| Jobs ohne `EmergencyAbility` in der Reborn-Datei | 3: RPR, SAM, WAR (16.12.2026) | keine Lücke: WAR in der Basisschicht, RPR/SAM ohne eigene Notfallaktion (Konzept 04) |
 | Echte Aufstiegsketten | 65 in 16 Dateien, davon 25 sauber gleichförmig (Zählung vom 20.08.2026) | siehe 04, Punkt A2 |
-| Redundantes `X.EnoughLevel && X.CanUse` | 63, davon 43 außerhalb `ExtraRotations` (16.11.2026) | `CanUse` prüft das bereits selbst |
-| Swiftcast/Raise-Kurzschluss | 13 Verwendungen von `SwiftRaisePending`, vier gleichlautende private Definitionen (eine je Heiler, weil `SwiftLogic` eine Einstellung jeder Rotation ist; 16.11.2026) | siehe 04, B1 |
-| Spannweite Dateigröße | 211 (BLM_RP) – 2969 (BST) LOC, ohne Duty- und PvP-Rotationen, Teildateien zusammengezählt (16.11.2026) | Faktor 14 |
-| Spannweite Configs | 3 (GNB) – 28 (WHM) (16.11.2026) | Faktor 9 |
+| Redundantes `X.EnoughLevel && X.CanUse` | 52, davon 39 in den Reborn-Rotationen und 13 in Churin und Beiruta (16.12.2026) | `CanUse` prüft das bereits selbst |
+| Swiftcast/Raise-Kurzschluss | 13 Verwendungen von `SwiftRaisePending`, vier gleichlautende private Definitionen (eine je Heiler, weil `SwiftLogic` eine Einstellung jeder Rotation ist; 16.12.2026) | siehe 04, B1 |
+| Spannweite Dateigröße | 540 (PLD) – 3854 (BST) Zeilen der Reborn-Rotationen, Teildateien zusammengezählt (16.12.2026) | Faktor 7 |
+| Spannweite Optionen | 3 (GNB) – 29 (WHM) `RotationConfig` je Reborn-Rotation (16.12.2026) | Faktor 10 |
