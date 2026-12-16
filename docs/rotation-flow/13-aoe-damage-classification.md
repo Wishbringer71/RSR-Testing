@@ -1647,6 +1647,11 @@ Helfer, und ausweichbare kommen nie in die Liste, weil ihnen jemand ausweicht. O
   fälschlich liest, verzögert ein Limit Break oder einen Kanal bis nach dem Treffer, oder er gibt die Bewegung frei.
   Ein übersehener lässt den Spieler in der Fläche stehen. Die Abwehrflaggen bleiben bei `AreaCasters`: Dort kostet
   ein Fehlgriff eine Minderung, die später fehlt.
+- *Auch der letzte Ausweg der Heiler* liest `CastingEnemies` (Konzept 07, „Ungelistete Flächenwürfe im letzten
+  Ausweg“, A1077): Ein ungelisteter Wurf, der ein Mitglied unter der Schwelle der Vollheilung erreicht, gibt sie frei.
+  Die Asymmetrie ist dieselbe wie bei der Abwehr – ein Fehlgriff kostet eine Benediktion, die später fehlt –, doch der
+  übersehene Wurf kostet hier ein Leben (am 13.12.2026 den Tank), und gefragt wird nur für ein Mitglied, das schon
+  unter der Schwelle steht.
 - *Preis:* Eine Figur der Gegnerseite ohne Gruppenzugehörigkeit, deren Cast den Spieler erreicht, aber nicht trifft,
   etwa ein Verbündeter in einer Soloinstanz, zählt mit. Das Limit Break wartet dann bis zum Ende ihres Casts. Belegt
   ist kein solcher Fall.

@@ -32157,6 +32157,51 @@ verhindert den zweiten.
   nachgeprüft habe ich jede Code-Aussage, die eine Berichtigung trug, und Stichproben der übrigen. Die Berichtigungen
   sah kein unabhängiger Prüfer.
 
+### A1077 · Letzter Ausweg: ungelistete Flächenwürfe zählen, Freigabe bis nach der Landung (16.12.2026)
+
+- *Anlass:* Defekt im TODO, „Der letzte Ausweg übersieht Folgewellen einer Flächenserie“ (A1058, Befund 3): Am 13.12.
+  (San d'Oria, zweiter Gang) starb der Tank an der zweiten Welle von Raketenschlag (B076), während Benediktion zurückblieb.
+- *Ursache am Code:* `DataCenter.LastResortDeficit` las nur die Würfe der Abwehrregeln (`AreaCasters`), die ein
+  unanwählbares Hilfsobjekt erst mit gelisteter Aktion führen, und übersprang einen Wurf, der weder gelistet noch auf
+  das Mitglied gezielt war. B076 kam von vier Hilfsobjekten und stand in keiner Liste; er zählte weder gemessen noch als
+  ungemessen, gegen L2. Die Annahme des TODO, die Welle sei ohne Ankündigung gekommen und brauche Serienwissen, ist
+  widerlegt: Von 52,99 bis 53,69 stand ihre Zauberleiste auf seinem Ort (Spur und Mitschnitt, Zeiten in der Spur).
+- *Optionen* (Konzept 07, „Ungelistete Flächenwürfe im letzten Ausweg“): (0) überspringen wie bisher; (a) jeder Wurf auf
+  dem Schirm, dessen Fläche das Mitglied erreicht, zählt, ohne Messwert ungemessen; (b) dazu eine eigene Tabelle für
+  ungelistete Treffer; (c) Wellen je Aktion lernen und vor der Zauberleiste zählen; (d) Rückbau. Für Würfe ohne Fläche
+  (e1) nie, (e2) immer, (e3) außer bei gelernter reiner Stärkung eines Gegners. Gewählt (a) mit (e3); (b) ohne belegten
+  Schaden ohne sie, (c) gäbe für jedes Mitglied frei, das eine frühere Welle traf.
+- *Messungen:* fünf Mitschnitte vom 10. bis 13.12., je ganz: 175 ungelistete, ungemessene Aktionen mit Zauberleiste,
+  973 Treffer, 35 auf ein Mitglied unter 30 %, davon 18 mindestens so groß wie seine Gesundheit. Ausgelieferte Liste:
+  1.275 Ids, 171 ohne Fläche, 154 davon Zauber auf sich selbst mit Reichweite 0 (xivapi v2, 16.12.2026; Stichprobe von
+  10 gegen xivapi ohne Abweichung). Gelernte Tabelle schädlicher Würfe (Upload 15.12.): 21 Stärkungen und 13 schädliche
+  Würfe derselben Form. Neun Mitschnitte vom 06. bis 15.12., je ganz: 1.630 Beginne ungelisteter Würfe ohne Fläche der
+  Form „auf sich selbst“; danach 106-mal 30 % oder mehr aus Sofortaktionen auf ein Mitglied, 64-mal ein Mitglied unter
+  30 % während des Wurfs. Die Zählungen widerlegen (e1).
+- *Umgesetzt:* `LastResortDeficitNow` fragt jeden Wurf auf dem Schirm (`CastingEnemies`) und zählt einen ungelisteten,
+  der das Mitglied nach `AreaCastReaches` erreicht, als ungemessen, außer `HarmfulCasts.Of` zeigt `AidsEnemy` ohne
+  `HarmsMember`. `LastResortDeficit` hält eine Freigabe durch einen Wurf in der Reichweite je Mitglied bis eine
+  GCD-Länge nach dem Ende seiner Zauberleiste. `LastResortHeal.NoteFreed` schreibt „last-resort heal freed: …
+  unlisted …“ einmal je Mitglied, Aktion und Kampf. Konzept 07 (Abschnitt, L2, Betroffene), Konzept 13 (Leser von
+  `CastingEnemies`). `check_emergency_heal_threat.py` prüft die Arme samt der Freigabe und der Ausnahme; sein Selbsttest
+  bricht jeden an der alten Form, der Lauf am Stand vor der Änderung schlägt an.
+- *Unabhängige Prüfung* (eine Runde, `review_once.py`): ein Befund hoher Schwere – die Prämisse „Wirkungsreichweite 0 =
+  Stärkung“ des ersten Entwurfs war ungeprüft und trennte nicht; ersetzt durch (e3) –, drei mittlere (die Freigabe endete
+  mit der Zauberleiste, gegen L5; ein falscher Restpreis im Konzept; das Prüfskript prüfte nur das Vorhandensein, ein
+  Surrogat) und fünf niedrige (Text der Spurzeile, Betroffene samt `HotCarry`, Kosten, Zahlen: 42 statt 41 %, Beginn von
+  Tetragrammaton 53,65). Alle eingearbeitet; die Korrekturen hat keine Prüfrunde mehr gesehen.
+- *Eigene Fehler im Entwurf:* die genannte Prämisse; die Abwägung von (b) mit einem Argument, das den gelisteten Pfad
+  ebenso trifft; „Verhalten vor A1040“ statt „ohne Gefahrenbindung (vor A180)“; die Zahlen oben.
+- *Korrektur zu A1058, Befund 3:* „Die Serie stand in keiner Serien- oder Flächentabelle“ stimmt; die Folgerung im TODO,
+  die Regel brauche Serienwissen, nicht: Die Welle war angekündigt, die Regel las die Ankündigung nicht.
+- *Vorhersage:* maschinell `last-resort-unlisted-area-frees` (`predictions/2026-12-16.json`): Jede Zeile „last-resort
+  heal freed: …“ nennt eine ungelistete Aktion mit Landung in höchstens 5 s. Von Hand am nächsten Mitschnitt als
+  Heiler: Steht ein Mitglied unter der Schwelle der Vollheilung in der Fläche eines ungelisteten Wurfs, geht die
+  Vollheilung, wenn sie bereit ist und eine Webe-Lücke vor der Landung liegt; bleibt sie in dieser Lage aus und
+  „last-resort heal held“ oder „… covered …“ steht in der Spur, ist die Änderung widerlegt.
+- *Prüfgrad:* Compile (0 Fehler, Warnung RS005 wie A1065), Prüfskript mit Selbsttest, Mitschnittanalyse; die Wirkung im
+  Spiel ist unbelegt.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

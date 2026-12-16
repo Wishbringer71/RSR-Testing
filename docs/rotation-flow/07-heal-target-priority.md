@@ -63,7 +63,7 @@ nicht, dass irgendetwas ansteht, sondern dass das Mitglied den nächsten Schaden
 | # | Vorgabe | prüfbares Kriterium | Ort | Beleg heute | Messweg |
 |---|---|---|---|---|---|
 | L1 | Nur bei Gefahr (A180), nur als letzter Ausweg (10.12.); Gefahr ist „aggro oder schadensevent“ (10.12.) | frei nur, wenn der Schaden, den kein Heil-GCD mehr erreicht, das Mitglied auf oder unter die Linie der kritischen Klasse bringt; greift ein Gegner es an, kommt sein Schaden ungemessen in dieser Zeit (L7) | „Was gilt“, Reichweite und Fehlbetrag | Code, Compile | „last-resort heal held …“ |
-| L2 | Wie viel Schaden voraussichtlich entsteht (10.12.) | gemessene Anteile aller Treffer in der Reichweite, zusammengezählt, gegen die vorausberechnete effektive Gesundheit; ungemessen frei | „Wie viel fehlt“ | Code | „… measured survivable“ |
+| L2 | Wie viel Schaden voraussichtlich entsteht (10.12.) | gemessene Anteile aller Treffer in der Reichweite, zusammengezählt, gegen die vorausberechnete effektive Gesundheit; ungemessen frei, auch ein Wurf ohne Listeneintrag, dessen Fläche das Mitglied erreicht, von einem Gegner oder einem unanwählbaren Hilfsobjekt | „Wie viel fehlt“, „Ungelistete Flächenwürfe im letzten Ausweg“ | Code; Fall 13.12., 12:02:56 | „… measured survivable“, „last-resort heal freed …“ |
 | L3 | Frisch Wiederbelebte nur bei Schaden danach, nicht für den eigenen frühen Angriff (10.12.) | im Fenster ab Status 418 bis zu seinem ursprünglichen Ende zählt nur Schaden danach, auch nach einer frühen Aktion | „Nach der Wiederbelebung“ | Code; Fall 09.12., 11:45 | keiner im Protokoll; Fall nachrechenbar am Mitschnitt |
 | L4 | Nicht das Mittel erster Wahl (10.12.) | die günstigere Sofortheilung statt der teuersten, wo ihre gemessene Heilmenge mehr als das Fehlende deckt, und dann sofort: Tetragrammaton statt Benediktion, Revitalisierung statt Weise Voraussicht, Druochole statt Taurochole, Kongruenz statt der letzten Ladung Essenzielle Würde | „Nicht das Mittel erster Wahl“ | Code | „last-resort heal covered …“ |
 | L5 | Kein Supergau, im Spiel lernen (14.11.) | steht das Mitglied nach einem Halt tot oder kritisch da, irgendwann vom Landen bis eine GCD-Länge danach, auch wenn der Kampf dazwischen endet und es tot ist, gilt jeder Treffer, auf dem der Halt ruhte, im Gebiet als ungemessen; eine Deckung, die so endete, gilt im Gebiet nicht mehr | „Lernen im Spiel“ | Code | „… hold underestimated …“, „… cover failed …“ |
@@ -88,8 +88,13 @@ kein Heil-GCD mehr erreicht, Gesundheit fehlt.
   (`AnnouncedAreaShare`; nicht ein zweites Mal, wenn derselbe Zauber schon auf dem Schirm gezählt ist). Ohne Treffer kein
   Fehlbetrag aus Treffern: Wer nur durch den eigenen frühen Angriff tief steht, bekommt Heilung und HoT (seine Worte).
   Fällt seine Gesundheit messbar, zählt der Stand nach der Reichweite des Heil-GCD
-  (`GetHealthRatioIn`). Ohne Messwert – ungemessene Aktion, Stapel- oder Streumarker, Tankbuster-Marker auf ihm, ein Tankbuster aus
-  BossModReborn auf einen Tank – fehlt ihm alles, und es gilt das Verhalten ohne die Regel: Die Vollheilung ist frei.
+  (`GetHealthRatioIn`). Ohne Messwert – ungemessene Aktion, ein Flächenwurf ohne Listeneintrag, dessen Fläche ihn
+  erreicht („Ungelistete Flächenwürfe im letzten Ausweg“), Stapel- oder Streumarker, Tankbuster-Marker auf ihm, ein
+  Tankbuster aus BossModReborn auf einen Tank – fehlt ihm alles, und es gilt das Verhalten ohne die Regel: Die
+  Vollheilung ist frei. Gefragt wird jeder Wurf auf dem Schirm (`CastingEnemies`), nicht nur die Würfe, die die
+  Abwehrregeln lesen (`AreaCasters`): Diese führen ein unanwählbares Hilfsobjekt erst, wenn seine Aktion gelistet ist,
+  weil die Liste dort der Beleg ist, dass eine Abwehr lohnt (Konzept 13, A277); hier ist ein unbekannter Treffer die
+  Gefahr selbst.
 - *Aggro:* Greift ein Gegner das Mitglied an (`TargetedPartyMembers`), landen seine Autoangriffe in der Reichweite des
   Heil-GCD, ohne Zauberleiste, und mit ihnen Sofortaktionen, Folgetreffer und DoT-Ticks, die keine Messung vorhersagt:
   Dem Mitglied fehlt alles, die Vollheilung ist frei, wie ohne die Regel („Autoangriffe im letzten Ausweg“). Seine Worte nennen Aggro neben dem Schadensereignis als den Fall, in dem stärker geheilt werden muss. Der Verlauf
@@ -255,8 +260,118 @@ zeige sie – widerlegt: Gegenheilung hält den Verlauf flach, der nächste Auto
 der Gefahrenbindung aus, dann entscheidet die Schwelle allein; oder die Treffer sind ungemessen, dann ist die
 Vollheilung frei. Beides zeigt die Zeile „last-resort heal …“ nicht, weil die Regel nicht hält.
 
+**Ungelistete Flächenwürfe im letzten Ausweg** (A1077; Anforderungen L2, L5). *Sachstand:* Jeder Wurf auf dem Schirm
+zählt, dessen Fläche das Mitglied erreicht und der in der Reichweite landet, ob die Aktion gelistet ist oder nicht und ob
+ein Gegner oder ein unanwählbares Hilfsobjekt sie wirkt. Ohne Messwert in der Flächentabelle fehlt dem Mitglied alles,
+und die Vollheilung ist frei, sobald es unter ihrer Schwelle steht. Ein Wurf ohne Fläche (Wirkungsreichweite 0) erreicht
+nach `AreaShapeReaches` jeden, wie die gelisteten Würfe dieser Form; ausgenommen ist nur eine Aktion, die das Spiel als
+Stärkung oder Heilung eines Gegners gelernt hat und die kein Mitglied schädigt (`HarmfulCasts.Of`: `AidsEnemy` ohne
+`HarmsMember`, Konzept 08, „Andere schädliche Wirkungen“). Hat ein Wurf auf dem Schirm die Vollheilung freigegeben,
+bleibt sie für dieses Mitglied frei, bis eine GCD-Länge nach dem Ende seiner Zauberleiste vergangen ist – die Spanne, in
+der L5 eine Landung noch ihrem Wurf zurechnet. Gibt ein ungelisteter Wurf die Vollheilung frei, schreibt die Spur je
+Mitglied und Aktion im Kampf einmal „last-resort heal freed: … unlisted, reaches … in … s, size unmeasured“; die Zeile
+nennt die Antwort der Regel, nicht den Einsatz – der Astrologe fragt sie auch ohne die Schwelle von Essential Dignity
+(seine Strategie für die GCD-Heilungen, „Gilt für jeden Heiler, nicht nur den Weißmagier“), der Auslöser von Recitation
+vor Excogitation.
+- *Fehler* (A1058, Befund 3): Die Erkennung übersprang einen Flächenwurf, der weder gelistet noch auf das Mitglied
+  gezielt war, und las nur die Würfe der Abwehrregeln (`AreaCasters`), in denen ein Hilfsobjekt mit ungelisteter Aktion
+  fehlt. Der Wurf zählte damit weder gemessen noch als ungemessen – gegen L2, nach der ungemessen frei ist. *Zweiter
+  Fehler* (Prüfung A1077): Die Freigabe durch einen Wurf endete mit seiner Zauberleiste. Der Treffer landet danach (am
+  13.12. 0,28 s später); dazwischen hielt die Regel ohne Grundlage, und ein Halt ohne gemessenen Treffer wird nicht
+  notiert, also lernte „Lernen im Spiel“ aus einem Tod dort nichts – gegen L5.
+- *Im Kampf* (sein Mitschnitt vom 13.12.2026, San d'Oria, zweiter Gang, und seine Spur, die 0,27 s vor dem Mitschnitt
+  liegt; Zeiten in der Spur): Raketenschlag (B075, Zauberleiste 8,7 s) landete, danach wirkten vier Hilfsobjekte alle
+  2,14 s Raketenschlag (B076, Zauberleiste 0,7 s, Landung 0,98 s nach Beginn) auf vier Orte. Die erste Welle nahm dem
+  Tank 71 % der maximalen Gesundheit und ließ ihn bei 11 %. Um 51,845 deckte Tetragrammaton „29 % von 3 % fehlenden“ –
+  der Fehlbetrag kam aus dem fallenden Verlauf, die zweite Welle war noch nicht angekündigt –, und Benediktion blieb
+  zurück; Tetragrammaton fehlte die Ladung (A1058, Befund 2). Von 52,99 bis 53,69 standen die Zauberleisten der zweiten
+  Welle auf dem Schirm, eine davon auf seinem Ort, und der Tank stand unter 30 %; Tetragrammaton ging um 53,65 los, seine
+  Gesundheit stieg um 54,19. Die Regel übersprang die Welle. Sie landete um 53,97 mit 77 % auf ihm bei 42 %, und er
+  starb. Unter dieser Regel ist die Vollheilung ab 52,99 frei, bis eine GCD-Länge nach 53,69; Benediktion hätte ihn mit
+  23 % stehen lassen.
+- *Grundlagen* (seine fünf Mitschnitte vom 10. bis 13.12.2026, je ganz; gezählt: Treffer von Aktionen eines Gegners mit
+  eigener Zauberleiste, die nicht gelistet und nicht gemessen sind, auf Mitglieder seiner Gruppe): 175 Aktionen, 973
+  Treffer, 35 davon auf ein Mitglied unter 30 %. 18 dieser 35 waren mindestens so groß wie seine Gesundheit davor, 17
+  kleiner, der kleinste 4 % (darunter alle sechs Treffer von Korrumpierende Spucke in Pharos Sirius, 4 bis 13 %;
+  Zählung vom 16.12.2026). Nicht gezählt
+  sind Mitglieder, die aus der Fläche gingen, bevor sie landete; für sie gibt die Regel die Vollheilung ebenso frei.
+  *Würfe ohne Fläche* (seine neun Mitschnitte vom 06. bis 15.12.2026, je ganz; Zählung vom 16.12.2026): 1.630
+  Zauberbeginne ungelisteter Würfe ohne Fläche, die nicht auf ein Ziel gehen (Form „auf sich selbst“), 20 davon gelernte
+  Stärkungen eines Gegners. Ihre eigene Aktion traf danach nur zweimal ein Mitglied; der Schaden kommt über eine andere
+  Aktion. Von 0,5 s vor dem Ende der Zauberleiste bis eine GCD-Länge danach nahm ein Mitglied in 106 Fällen 30 % seiner
+  maximalen Gesundheit oder mehr aus Sofortaktionen eines Gegners (ohne eigene Zauberleiste, ohne Autoangriffe), in 148
+  Fällen 10 bis 30 %, in 148 weniger und in 1.208 nichts [Schätzung: das Fenster zählt auch Sofortaktionen anderer
+  Gegner mit, die zufällig hineinfallen]. Am häufigsten mit 30 % oder mehr: Blaue Schockwelle (17 von 22), Eissturm,
+  Doppeltes Verderben, Letzte Umarmung. In 64 Fällen stand während des Wurfs ein Mitglied unter 30 %; in 18 davon traf
+  ein Gegner dieses Mitglied bis eine GCD-Länge nach der Zauberleiste, Autoangriffe eingeschlossen.
+- *Optionen.* (0) Ungelistete, nicht gezielte Würfe überspringen, wie bisher. (a) Jeder Wurf auf dem Schirm, dessen
+  Fläche das Mitglied erreicht, zählt; ohne Messwert ungemessen; die Freigabe hält bis nach der Landung. (b) Wie (a),
+  doch zusätzlich ungelistete Flächentreffer in eine eigene Tabelle messen, die nur der letzte Ausweg liest, sodass ein
+  kleiner Wurf nach seinem ersten Treffer gemessen zählt. (c) Wie (a), dazu je Aktion lernen, dass sie in Wellen
+  wiederkehrt, mit Abstand und Dauer, und die nächste Welle zählen, bevor ihre Zauberleiste erscheint – der nächste
+  Schritt, den das TODO nannte. (d) Rückbau: die Option „…only on a target in danger“ aus. Für Würfe ohne Fläche: (e1)
+  nie zählen, (e2) immer zählen, (e3) zählen, außer die gelernte Wirkung zeigt eine Stärkung eines Gegners.
+- *Abwägung.* (a) Stärke: Der Wurf, der den Tank am 13.12. tötete, gibt die Vollheilung frei, sobald seine Zauberleiste
+  steht, und bis nach seiner Landung, sodass ein Heiler, der gerade einen GCD wirkt, sie danach noch weben kann; mit ihm
+  jeder ungelistete Wurf auf einen Ort, um einen Gegner oder als Linie, der ein Mitglied unter der Schwelle trifft – in
+  den fünf Mitschnitten 18 tödliche Treffer. Die Fläche wird an ihrer Form gemessen (`AreaCastReaches`): Ein Mitglied
+  außerhalb behält die Regel. Schwäche: Sie gibt frei, wo ein kleiner Wurf trifft (17 von 35) oder das Mitglied
+  ausweicht; das ist dort das Verhalten ohne Gefahrenbindung (vor A180), nie schlechter. Restpreis: Landet der Treffer,
+  bevor der Heiler eine Webe-Lücke hat, kommt die Vollheilung zu spät; die Regel hält dann nicht, sie gibt frei, und das
+  ist kein Fall für „Lernen im Spiel“, weil ohne die Regel dasselbe geschähe. (b) Stärke: Der kleine Wurf behält die
+  Vollheilung nach seinem ersten Treffer. Die Messung trüge wie die gelisteten Würfe (größter Anteil einer Landung,
+  `highestShare`) und ihre Lernsperre (L5); die Abwehrregeln läsen eine eigene Tabelle nicht. Schwäche, und sie
+  entscheidet: Sie schützt vor keinem gemessenen Schaden – in den Mitschnitten fehlte Benediktion nie, weil sie zuvor
+  für einen kleinen ungelisteten Wurf ging –, kostet aber eine weitere gelernte Tabelle samt Speicher, und ihr erster
+  Fehlgriff (ein am Rand gemessener Wurf mit Abfall zur Mitte) ist ein Beinahe-Tod, bevor die Lernsperre greift. Ein
+  neuer Mechanismus nur gegen eine schriftliche Anforderung mit Schaden ohne ihn (CLAUDE.md, „Prüfgrad“); gebaut wird er,
+  sobald ein Mitschnitt zeigt, dass Benediktion für einen tödlichen Treffer fehlte, weil ein kleiner sie verbrauchte.
+  (c) Stärke: frei schon vor der Zauberleiste der nächsten Welle. Schwäche, und sie entscheidet: Bevor die Zauberleiste
+  steht, weiß niemand, wohin die Welle fällt; die Regel gäbe die Vollheilung für jedes Mitglied frei, das eine frühere
+  Welle traf. (a) nimmt den Preis des Ausweichens auch hin, aber nur für ein Mitglied, das jetzt in der angezeigten
+  Fläche steht; (c) für eines, das irgendwo steht. Den Fall vom 13.12. deckt (a) ab 52,99. (0) ließ den Tank sterben.
+  (d) gibt die Vollheilung bei jeder Schwelle frei. (e1) übersieht einen ungelisteten Raidwide ohne Fläche bei seinem
+  ersten Auftreten, wenn ein Mitglied schon unter der Schwelle steht (neuer Inhalt, kein Modul von BossMod, keine Aggro,
+  flacher Verlauf) – in den neun Mitschnitten 106 Würfe, nach denen ein Mitglied 30 % oder mehr nahm –, und ihre
+  Begründung, so sähen Stärkungen aus, trennt nicht: Von den 171 Aktionen ohne Fläche in der
+  ausgelieferten Liste sind 154 von derselben Form wie die Stärkungen (Zauber auf sich selbst, Reichweite 0, xivapi v2,
+  16.12.2026), und in seiner gelernten Tabelle schädlicher Würfe (Upload 15.12.) stehen 21 Stärkungen eines Gegners mit
+  Zauberleiste ohne Fläche neben 13 schädlichen Würfen derselben Form. (e2) gibt bei jeder Stärkung frei. (e3) gibt bei
+  der ersten Sichtung einer Stärkung einmal frei, danach nicht mehr.
+- *Entscheidung:* (a) mit (e3). Sie bringt die Sicherheit der Variante ohne die Regel genau dort, wo ein unbekannter
+  Treffer das Mitglied erreicht, und lässt die Regel überall sonst stehen; (b) und (c) tauschen einen Teil dieser
+  Sicherheit gegen eine gesparte Benediktion, ohne dass ein Schaden belegt ist, den sie verhindern. Der Preis von (e3):
+  Eine Aktion, die einen Gegner stärkt und zugleich Schaden ohne Status macht, gilt als Stärkung und zählt nicht
+  [Schätzung: selten; belegt ist kein Fall]. Ein harmloser Wurf dieser Form gibt die Vollheilung für ein Mitglied unter
+  der Schwelle frei – in den neun Mitschnitten 64 Mal, in 46 davon ohne Treffer auf dieses Mitglied danach. Das ist das
+  Verhalten ohne Gefahrenbindung (vor A180); dagegen stehen die 106 Würfe, nach denen ein Mitglied 30 % oder mehr nahm.
+  Ein Lernen je Aktion, ob ihr Schaden folgt, beseitigte den Preis nicht: Der Schaden kommt über eine andere Aktion und
+  oft von einem anderen Wirkenden, und die Zuordnung im Fenster (siehe die Schätzung oben) machte aus einem zufälligen
+  Treffer eine gelernte Gefahr und aus einem verschobenen eine gelernte Harmlosigkeit – dieselbe Schwäche wie (b), ohne
+  belegten Schaden ohne sie.
+- *Falsifikation.* Kein Defekt? Die Deckung um 51,845 war nach dem Stand auf dem Schirm richtig – widerlegt erst ab
+  52,99: Ab da stand die Zauberleiste der tödlichen Welle auf seinem Ort, und die Regel las sie nicht. Option falsch?
+  (a) gäbe die Vollheilung bei jedem kleinen ungelisteten Wurf frei – ja, wo das Mitglied unter der Schwelle steht und
+  die Fläche es erreicht, und das ist das Verhalten ohne Gefahrenbindung (vor A180); die Mitschnitte zeigen 18 tödliche
+  gegen 17 kleine Treffer. Ausgeliefert, und nichts ändert sich – warum? Der Treffer landet, bevor der Heiler weben
+  kann, oder der Heiler hat die Vollheilung nicht bereit; dann zeigt die Spur „last-resort heal freed …“ für ein
+  Mitglied unter der Schwelle seiner Vollheilung ohne die Vollheilung danach. Oder die Fläche ist eine Form, die
+  `AreaCastReaches` nicht kennt; dann fehlt die Zeile, und der Fall steht als „cover failed“ oder „hold underestimated“
+  in der Spur.
+- *Kosten je Bild:* Neu ist `AreaCastReaches` für jeden ungelisteten Wurf je gefragtem Mitglied – über den Halt des
+  HoT (`HotCarry`) für jedes Mitglied mit HoT, über den letzten Ausweg für das Ziel der Vollheilung –, dazu
+  `HarmfulCasts.Of` für einen Wurf ohne Fläche und ein Nachschlagen je Mitglied in einer Tabelle der gehaltenen
+  Freigaben. Kein LINQ, keine Anlage je Aufruf; die Spurzeile entsteht einmal je Mitglied, Aktion und Kampf.
+- *Prüfmittel:* `check_emergency_heal_threat.py` verlangt, dass die Erkennung jeden Wurf auf dem Schirm liest
+  (`CastingEnemies`, ohne Filter auf die Würfe der Abwehr), einen ungelisteten Flächenwurf, der das Mitglied erreicht,
+  als ungemessen zählt, einen Wurf ohne Fläche nur bei gelernter Stärkung auslässt, die Freigabe bis nach der Landung
+  hält und den Speicher des ungelisteten Wurfs je Frage leert; sein Selbsttest prüft jede dieser Stellen an der alten
+  Form.
+
 **Betroffene:** die vier Heiler des Forks (Option ab Werk an, ihr Text beschreibt die Regel); fremde Heilrotationen
-rufen die Prüfung nicht. Die Zielwahl der Heilung („Gefährdungsklassen statt einer Kette von Kurzschlüssen“) bleibt unberührt: Der Gefährdete wird nicht übergangen,
+rufen die Prüfung nicht. Der Halt des HoT („Ohne Gefahr trägt der HoT“) fragt dieselbe Erkennung und gibt einen
+Überlassenen bei jedem Wurf frei, der ihn in seiner Reichweite erreicht, auch einem ungelisteten – die sichere Seite: ein
+Heil-GCD mehr statt Schaden. Die Zielwahl der Heilung („Gefährdungsklassen statt einer Kette von Kurzschlüssen“) bleibt unberührt: Der Gefährdete wird nicht übergangen,
 nur die teuerste Antwort auf ihn.
 
 **Gilt für jeden Heiler, nicht nur den Weißmagier** (A180, sein Profil umfasst alle Kampfjobs). Dieselbe Prüfung (`LastResortShortfall`, A1040; über `CustomRotation.ChooseLastResort` mit der günstigeren Sofortheilung je Heiler, A1045; „Der letzte Ausweg“) steht vor der teuersten Einzelheilung jedes Heilers, jeweils hinter einer eigenen Einstellung, ab Werk an: Benediction (Weißmagier), Excogitation als Heilung (Gelehrter, auch unter Recitation; der Auslöser von Recitation für Excogitation fragt dasselbe – auch, ob Revitalisierung deckt –, sonst ginge Recitation für einen Tank ohne Gefahr raus und verfiele, A280), Taurochole als Heilung (Weiser) und die **letzte** Ladung Essential Dignity (Astrologe). Bei Essential Dignity nur die letzte: Die ersten Ladungen laden hintereinander nach, eine davon auszugeben lässt den Tank nicht ohne Antwort; die letzte schon. Hält die Strategie „Prioritize Essential Dignity over single target GCD heals when available" die GCD-Heilungen für Essential Dignity zurück, dann nur, solange es jetzt gehen kann: Wartet die letzte Ladung auf Gefahr, bekommt das Ziel die kleineren Heilungen, die der Text der Gefahrenbindung verspricht (A403). Ebenso beim Weisen: Druochole wartet auf Taurochole nur, solange Taurochole gehen kann, nicht, während es auf Gefahr wartet (A405). Die Verteidigungspfade (Excogitation, Taurochole, Haima) bleiben unberührt — sie laufen nur, wenn eine Abwehr angefordert ist, also bei Gefahr.

@@ -31,6 +31,7 @@ internal static class LastResortHeal
 	private static readonly HashSet<uint> _coverFailed = [];
 	private static readonly List<ulong> _ended = [];
 	private static readonly List<(ulong Member, uint Action)> _scored = [];
+	private static readonly HashSet<(ulong Member, uint Action)> _freed = [];
 
 	/// <summary>Once per frame, after the party list: the raise windows, and the holds whose hit has landed.</summary>
 	internal static void Update()
@@ -68,6 +69,7 @@ internal static class LastResortHeal
 		if (ended)
 		{
 			_holds.Clear();
+			_freed.Clear();
 		}
 	}
 
@@ -76,6 +78,23 @@ internal static class LastResortHeal
 	{
 		_raiseWindowEnds.Clear();
 		_holds.Clear();
+		_freed.Clear();
+	}
+
+	/// <summary>
+	/// The last-resort heal <paramref name="healId"/> is free for <paramref name="member"/> because the unlisted area cast
+	/// <paramref name="actionId"/>, landing in <paramref name="landsIn"/> seconds, reaches him with no measured size
+	/// (concept 07, "Ungelistete Flächenwürfe im letzten Ausweg", A1077). Written once per member and action in a fight.
+	/// </summary>
+	internal static void NoteFreed(IBattleChara member, uint actionId, float landsIn, uint healId)
+	{
+		if (!_freed.Add((member.GameObjectId, actionId)))
+		{
+			return;
+		}
+
+		DefenseTrace.Line($"last-resort heal freed: {NameOf(healId)} for {member.Name.TextValue} at {member.GetHealthRatio():P0},"
+			+ $" {NameOf(actionId)} #{actionId} unlisted, reaches {member.Name.TextValue} in {landsIn:F1} s, size unmeasured");
 	}
 
 	/// <summary>A new area: what was learned about its hits does not hold elsewhere.</summary>

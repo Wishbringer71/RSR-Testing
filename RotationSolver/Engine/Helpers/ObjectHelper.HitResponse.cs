@@ -150,6 +150,12 @@ public static partial class ObjectHelper
 			return 0f;
 		}
 
+		var unlisted = DataCenter.LastResortUnlisted;
+		if (unlisted.Action != 0)
+		{
+			LastResortHeal.NoteFreed(member, unlisted.Action, unlisted.LandsIn, heal.ID);
+		}
+
 		return deficit;
 	}
 

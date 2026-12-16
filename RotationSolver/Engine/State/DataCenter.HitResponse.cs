@@ -56,6 +56,15 @@ internal static partial class DataCenter
 	/// </summary>
 	internal static IReadOnlyList<(uint Action, float LandsIn)> LastResortRelied => _lastResortRelied;
 
+	private static (uint Action, float LandsIn) _lastResortUnlisted;
+
+	/// <summary>
+	/// The unlisted area cast that made the last <see cref="LastResortDeficit"/> answer with the whole deficit, with the
+	/// seconds until it lands; no action when something else answered (concept 07, "Ungelistete Flächenwürfe im letzten
+	/// Ausweg", A1077). Read right after the call.
+	/// </summary>
+	internal static (uint Action, float LandsIn) LastResortUnlisted => _lastResortUnlisted;
+
 	/// <summary>
 	/// Whether the next damage on <paramref name="member"/> that no heal GCD can still answer leaves him at or below the
 	/// critical class's line, and by how much (<paramref name="deficit"/>, a share of his maximum HP; the whole of it when
@@ -75,6 +84,10 @@ internal static partial class DataCenter
 	/// auto-attacks in that time too, and with them actions without a cast bar, later hits of a cast and damage over time that
 	/// no figure foresees: the whole deficit, as before the rule - aggro or a damage event is what calls for the stronger
 	/// heal (concept 07, "Autoangriffe im letzten Ausweg", A1046).</para>
+	/// <para>Every cast on screen counts whose area reaches the member, listed or not, of an enemy or an untargetable
+	/// helper; an unlisted one has no size, and the whole deficit stands (<see cref="LastResortUnlisted"/>; concept 07,
+	/// "Ungelistete Flächenwürfe im letzten Ausweg", A1077). One without an area counts unless it was seen to only aid an
+	/// enemy. A cast that freed the last resort keeps it free for the member until a GCD after its cast bar ends.</para>
 	/// <para><see cref="LastResortRelied"/> lists every measured hit the member survives by their sum, with the seconds until
 	/// it lands: what a hold rests on, for <see cref="LastResortHeal.NoteHeld"/>. All of them, as any one can be the hit
 	/// that proves larger than its figure (concept 07, "Lernen im Spiel").</para>
@@ -84,8 +97,57 @@ internal static partial class DataCenter
 	/// </remarks>
 	internal static bool LastResortDeficit(IBattleChara member, float raiseWindowLeft, out float deficit, float horizon = 0f)
 	{
+		if (LastResortDeficitNow(member, raiseWindowLeft, out deficit, horizon, out var castLandsIn))
+		{
+			// A cast within the last resort's own reach keeps it free until its hit has landed (A1077).
+			if (castLandsIn >= 0f && castLandsIn <= DefaultGCDRemain + DefaultGCDTotal)
+			{
+				var until = Environment.TickCount64 + (long)((castLandsIn + DefaultGCDTotal) * 1000f);
+				if (!_lastResortCastFreed.TryGetValue(member.GameObjectId, out var known) || known.Until < until)
+				{
+					_lastResortCastFreed[member.GameObjectId] = (until, deficit);
+				}
+			}
+
+			return true;
+		}
+
+		if (member != null && _lastResortCastFreed.TryGetValue(member.GameObjectId, out var kept))
+		{
+			if (!member.IsDead && Environment.TickCount64 <= kept.Until)
+			{
+				deficit = kept.Deficit;
+				return true;
+			}
+
+			_ = _lastResortCastFreed.Remove(member.GameObjectId);
+		}
+
+		return false;
+	}
+
+	// Concept 07, "Ungelistete Flächenwürfe im letzten Ausweg" (A1077): a cast that freed the last resort keeps it free for the
+	// member until a GCD after its cast bar ends - its hit lands after the bar (0.28 s after it on 13.12.2026), the span in
+	// which a landing still counts as the cast's (L5), and a heal GCD begun meanwhile would otherwise find no danger and hold
+	// on nothing it could learn from. In ticks, so a new fight needs no reset; the entry goes when it is read past its end.
+	private static readonly Dictionary<ulong, (long Until, float Deficit)> _lastResortCastFreed = [];
+
+	// What the game was seen to do with this action where it landed (concept 08, "Andere schädliche Wirkungen"): strengthen
+	// or heal an enemy and harm no member - an enemy's buff on itself, which has the shape of a party-wide cast.
+	private static bool OnlyAidsEnemy(uint actionId)
+	{
+		var marks = HarmfulCasts.Of(actionId);
+		return marks.HasFlag(HarmfulCast.AidsEnemy) && !marks.HasFlag(HarmfulCast.HarmsMember);
+	}
+
+	// The question at this frame; castLandsIn: when the cast that made the answer true lands, -1 when no cast on screen did.
+	private static bool LastResortDeficitNow(IBattleChara member, float raiseWindowLeft, out float deficit, float horizon,
+		out float castLandsIn)
+	{
 		deficit = 0f;
+		castLandsIn = -1f;
 		_lastResortRelied.Clear();
+		_lastResortUnlisted = default;
 		if (member == null || member.IsDead || member.MaxHp == 0)
 		{
 			return false;
@@ -118,11 +180,14 @@ internal static partial class DataCenter
 		var announced = AnnouncedAreaAction;
 		var announcedCounted = false;
 
-		var casters = AreaCasters;
-		for (var i = 0; casters != null && i < casters.Count; i++)
+		// Every cast on screen, every one by an enemy-side figure (concept 07, "Ungelistete Flächenwürfe im letzten Ausweg",
+		// A1077): the casters the defences read leave out a helper whose action is not listed, as the list is their evidence
+		// that a defence is worth it; here a hit of unknown size reaching the member is the danger itself.
+		var casters = CastingEnemies;
+		for (var i = 0; i < casters.Count; i++)
 		{
 			var h = casters[i];
-			if (h == null || !h.IsValid() || !h.IsCasting || !IsAreaCastEnemy(h))
+			if (h == null || !h.IsValid() || !h.IsCasting)
 			{
 				continue;
 			}
@@ -135,7 +200,20 @@ internal static partial class DataCenter
 
 			var id = h.CastActionId;
 			var aimed = h.CastTargetObjectId == member.GameObjectId;
-			var listed = OtherConfiguration.HostileCastingArea.Contains(id) && AreaCastReaches(h, act, member);
+			var onList = OtherConfiguration.HostileCastingArea.Contains(id);
+			var listed = onList && AreaCastReaches(h, act, member);
+
+			// An unlisted area reaching him has no size: unmeasured, as before the rule. One without an area (effect range 0)
+			// reaches everyone, as the listed ones of that form; only an action the game was seen to strengthen or heal an
+			// enemy with, and to harm no member with, is no hit (HarmfulCasts, A1077).
+			if (!onList && !aimed && !OnlyAidsEnemy(id) && AreaCastReaches(h, act, member))
+			{
+				_lastResortUnlisted = (id, landsIn);
+				castLandsIn = landsIn;
+				deficit = 1f;
+				return true;
+			}
+
 			if (!aimed && !listed)
 			{
 				continue;
@@ -150,6 +228,7 @@ internal static partial class DataCenter
 					: TankbusterTable.PredictedAimedShare(id, member, h)) > 0f;
 			if (!measured || LastResortHeal.IsUnderestimated(id))
 			{
+				castLandsIn = landsIn;
 				deficit = 1f;
 				return true;
 			}
@@ -157,6 +236,7 @@ internal static partial class DataCenter
 			total += share;
 			announcedCounted |= listed && id == announced;
 			_lastResortRelied.Add((id, landsIn));
+			castLandsIn = Math.Max(castLandsIn, landsIn);
 		}
 
 		if (Service.Config.UseBmrTimeline)
@@ -169,6 +249,7 @@ internal static partial class DataCenter
 				var share = AnnouncedAreaShare;
 				if (share <= 0f || LastResortHeal.IsUnderestimated(announced))
 				{
+					castLandsIn = -1f;
 					deficit = 1f;
 					return true;
 				}
@@ -180,6 +261,7 @@ internal static partial class DataCenter
 			var tankbuster = BMRNextTankbusterIn;
 			if (member.IsJobCategory(JobRole.Tank) && tankbuster > raiseWindowLeft && tankbuster <= horizon)
 			{
+				castLandsIn = -1f;
 				deficit = 1f;
 				return true;
 			}
@@ -191,6 +273,11 @@ internal static partial class DataCenter
 		if (endangered)
 		{
 			deficit = line - (health - total);
+		}
+		else
+		{
+			// Only the casts' own sum keeps the answer after the bars end; the course and BossModReborn are asked anew.
+			castLandsIn = -1f;
 		}
 
 		// Falling on balance - net of every heal, barrier and mitigation already in the course: where it stands once a heal
