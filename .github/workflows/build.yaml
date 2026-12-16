@@ -32,9 +32,9 @@ jobs:
           # this code sits on, and the default checkout is one commit deep.
           fetch-depth: 0
 
-      # A893 (concept 24, "Kosten der CI"): the build (section 6) runs only when this push changes what the compiler reads. Docs,
-      # archive, TODO, the audit scripts, rules and hooks are not compiled; a push of only those builds the same code as
-      # the run before. Unknown previous head (a new pull request, a force push) or a manual run: build.
+      # A893 (concept 24, "Kosten der CI"): the build (section 6) is skipped when the run knows the previous head and the
+      # change reaches nothing the compiler reads. The triggers since A895 (a pull request opened, reopened or marked
+      # ready, a manual run) carry no previous head, so every run builds; the comparison stays for a trigger that does.
       - name: Check the pre-push gate against constructed pushes
         run: python3 .github/scripts/audit/pre_push_gate.py --self-test
 
@@ -231,7 +231,8 @@ jobs:
         run: python3 .github/scripts/audit/check_code_comments.py
 
       # A member the fork adds to a class of upstream goes into a partial file of its own; the list of members that
-      # stood in upstream's files before only shrinks (code.md, "Struktur und Kosten"; concept 24).
+      # stood in upstream's files before shrinks as they move, and grows only when the check reaches files it did not
+      # read (A878) (code.md, "Struktur und Kosten"; concept 24).
       - name: Check fork members stay out of upstream's files
         run: python3 .github/scripts/audit/check_fork_placement.py
 
@@ -504,6 +505,7 @@ jobs:
             git fetch --quiet --no-recurse-submodules origin main || true
             base="$(git merge-base "$after" origin/main 2>/dev/null || true)"
           else
+            # Only a trigger with a previous head reaches this; none of the current ones has it (A895).
             base="$before"
           fi
           # A1056: a model runs when its code or that of a local module it imports changed - not on a comment or
