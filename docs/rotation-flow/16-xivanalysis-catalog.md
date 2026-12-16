@@ -10,7 +10,9 @@ Das Dokument gibt den geltenden Stand; die Prüfhistorie steht in `AUDIT_LOG.md`
 verbesserungswürdig wäre". Dazu seine Präzisierung: Sicherheit geht vor; eine Rotation, die deshalb weniger
 Schaden macht als die Erwartung von FFLogs, ist nicht schlechter.
 
-**Quelle und ihr Status:** `xivanalysis/xivanalysis`, Stand 25.09.2026 (f532855), MIT-Lizenz, nur gelesen.
+**Quelle und ihr Status:** `xivanalysis/xivanalysis`, MIT-Lizenz, nur gelesen. Der Abgleich Regel für Regel gilt
+dem Stand 25.09.2026 (f532855); die Regeln, die ein Mitschnitt messen kann, sind am Stand 08.11.2026 (deb2253) an
+seinen Mitschnitten gemessen (Konzept 14, „Werden die Fenster genutzt?", dritter Durchgang).
 Es wertet FFLogs-Reports je Job aus, Patch 7.0 bis 7.5, und bewertet auf Schaden hin. Eine
 Community-Auswertung, keine Spielquelle; Code wird nicht übernommen. Der Katalog sind die Vorschlagstexte und
 Erwartungen der Module unter `src/parser/core/modules` und `src/parser/jobs/<job>/modules`.
@@ -39,7 +41,7 @@ gewollt. Eine Lücke fand der Abgleich, sie ist geschlossen:
 | Overheal vermeiden | Heilziel nach Gefahr, Vorab-Heilung, Schild nicht als Heilung (Konzept 07) | abweichend, wo die Sicherheit früher heilen lässt |
 | Nicht sterben | — | Sicherheitsregeln |
 
-## Jobs in seinem Schwerpunkt
+## Beschwörer, Weißmagier, Krieger, Maschinist: Regel für Regel
 
 **Beschwörer.** Aetherflow nicht verlieren: Fester und Necrotize fallen spätestens, wenn Energy Drain in so vielen
 Einwebungen bereitsteht, wie Ladungen liegen (`WillHaveOneChargeGCD(AetherflowStacks)`), außer sie warten auf das
@@ -48,8 +50,9 @@ Energy Drain: abgedeckt, gerechnet aus Spieldaten (xivapi, 01.10.2026). Energy D
 60 s und hat 60 s Abklingzeit; RSR wirkt es in jeder Demi. Ein Minutenzyklus mit 2,5-s-GCD braucht: Demi 15 s,
 Ifrit 13,5 s (Beschwörung 2,5 + zwei Ruby Rite je 3,0 + Crimson Cyclone und Strike je 2,5), Titan 12,5 s
 (Beschwörung + vier Topaz Rite je 2,5), Garuda 12 s (Beschwörung 2,5 + vier Emerald Rite je 1,5 + Slipstream
-3,5) — zusammen 53 s, mit einer Demi-Beschwörung als GCD 55,5 s. Es bleiben 4,5 bis 7 s, also ein bis zwei
-Füllerplätze je Minute, mit kürzerem GCD mehr; Ruin IV hat unter den Füllern den ersten Platz (`UseFillers`).
+3,5) — zusammen 53 s, dazu die Beschwörung der Demi, die selbst ein GCD ist (Aktionsblatt, xivapi v2, 16.12.2026:
+Summon Bahamut liegt neben seiner eigenen Abklinggruppe in Gruppe 58, der des GCD), also 55,5 s. Es bleiben 4,5 s: ein
+Füllerplatz je Minute, ab einem GCD von etwa 2,47 s zwei; Ruin IV hat unter den Füllern den ersten Platz (`UseFillers`).
 Verloren geht es nur, wenn eine Wiederbelebung oder Heilung diesen Platz nimmt — gewollt. Höchstens zwei Ruin III je Minute: folgt aus der Reihenfolge
 (Beschwörungen und Riten vor Füllern), nicht gemessen. Enkindle und Deathflare je Demi, Rekindle je Phoenix,
 Mountain Buster nach jedem Topaz — abgedeckt. Sechs Demi-GCDs je Beschwörung — abgedeckt, außer wo eine
@@ -89,10 +92,12 @@ Spielquelle): „we can place Reassemble on any four of these GCDs depending on 
 buffs we have in our party" und „Attempt to use a Reassemble under raid buffs if you can. Reassemble charges can
 be held for a pot window at two minutes". RSR legt Reassemble auf das nächste geeignete Werkzeug, sobald eine
 Ladung da ist (`usedUp: true`), ohne Blick auf Gruppenbuffs. Drill einfach zuzulassen, änderte daran nichts —
-eine Ladung ginge nur früher weg. Wert bekommt Drill erst mit einer Regel, die eine Ladung für das Buff-Fenster
-aufhebt: Drill hat zwei Ladungen und steht dort fast immer bereit. Diese Regel ist nicht gebaut (Konzept 17). Wie groß der Gewinn ist, hängt an Gruppe und
-Buff-Zeiten und ist von hier nicht bezifferbar. Mehrzielig bleibt Drill unterlegen: Chain Saw und Excavator
-treffen mehrere Gegner mit dem garantierten Treffer, Drill einen. Der volle Loop dazu steht in Konzept 17.
+eine Ladung ginge nur früher weg. Wert bekommt Drill erst in einem Fenster: Es hat zwei Ladungen und steht dort fast
+immer bereit. Eine Ladung für fremde Buffs zu halten, ist nicht gebaut, weil es auf dem Verhalten anderer Spieler
+ruht; der Gewinn läge je zehn Minuten bei höchstens rund einem halben Prozent, und im Gleichtakt der Buffs ist das
+Halten netto ein Verlust (Modell in Konzept 17, „Grenzen der Zahlen"). Offen sind dort die zwei Fälle ohne fremdes
+Verhalten: Drill unter einem liegenden Buff und eine Ladung für das eigene Trankfenster. Mehrzielig bleibt Drill
+unterlegen: Chain Saw und Excavator treffen mehrere Gegner mit dem garantierten Treffer, Drill einen.
 
 ## Übrige Kampfjobs
 
@@ -108,10 +113,13 @@ Am Code nachgesehen, weil xivanalysis sie eigens nennt: Baneful Impaction, Fire'
 Prefulgence, Tenri Jindo, Zanshin tragen eine Ablaufregel; Polyglot, Esprit, Federn, Munition, Blood, MP des
 Dunkelritters eine Leistengrenze; Karten des Astrologen werden vor dem nächsten Ziehen ausgespielt.
 
-Nicht einzeln geprüft sind die Fenstererwartungen (etwa acht GCDs je Lance Charge, zwölf je Heiltrank) und die
-Reihenfolgeregeln (Viper, Schnitter, Paladin im Fight or Flight). Sie hängen an der Fensterplanung der
-Rotationen und lassen sich am Code nicht ohne Kampfverlauf beurteilen; ein FFLogs-Report, durch xivanalysis
-gelaufen, zeigt sie (er zeichnet mit ACT auf).
+Die Fenstererwartungen (etwa acht GCDs je Lance Charge) hängen an der Fensterplanung der Rotationen und lassen sich
+am Code nicht ohne Kampfverlauf beurteilen. Sie sind an seinen ACT-Mitschnitten vom 10. bis 19.11.2026 gemessen, für
+21 von 23 Jobs mit Burstfenster: Fight or Flight, No Mercy, Delirium, Lance Charge, Technical Finish, Starry Muse,
+Reawakened, Divination und Chain Stratagem sind voll, die übrigen Lücken erklärt eine Abklingzeit oder die Folge der
+Aktionen (Konzept 14, „Werden die Fenster genutzt?", dritter Durchgang). Nicht gemessen sind der Blaumagier (kein
+Mitschnitt), der Beastmaster und die Regeln zu Leisten, die in keiner Zeile eines Mitschnitts stehen; diese prüft der
+Abgleich je Job am Code (Konzept 14, „Vergleich mit The Balance").
 
 ## Ausgeschlossen
 

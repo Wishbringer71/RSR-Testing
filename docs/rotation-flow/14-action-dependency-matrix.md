@@ -448,7 +448,7 @@ Rückfall-Horizont die Wirkzeit deckt, prüft die Liste nicht; das steht je Fall
   Encore, Reawaken, Starfall Dance, Technical Step, Flourish), Tanzschritte vor den Procs (Tänzer: Reverse
   Cascade, Fountainfall, Rising Windmill, Bloodshower warten, solange ein Schritt bereit ist; die Procs
   gelten 30 s laut Job-Guide, ein Tanz ist kürzer), Lux Solaris (Konzept 08, „Wann Lux Solaris zündet“), Ruin IV
-  (Konzept 16, „Jobs in seinem Schwerpunkt“), Slipstream (wartet, bis die Gegner um sein Ziel bleiben, und fällt spätestens, sobald die
+  (Konzept 16, „Beschwörer, Weißmagier, Krieger, Maschinist: Regel für Regel“), Slipstream (wartet, bis die Gegner um sein Ziel bleiben, und fällt spätestens, sobald die
   Emerald Rites verbraucht sind; Garuda's Favor endet nicht mit der Zeit, nur mit bestimmten Beschwörer-Aktionen,
   Job-Guide – Konzept 03, „Schadensflächen erst, wo die Gegner bleiben"). Searing Flash fällt
   vor dem Ende von Ruby's Glimmer im Rückfall: Mit weiteren Beschwörern fällt Searing Light auch in
