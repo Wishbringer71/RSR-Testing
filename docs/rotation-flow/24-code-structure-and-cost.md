@@ -667,21 +667,27 @@ Analyzer, der nur für eine neuere Compilerfassung gebaut ist, hält den Build a
 „updates kommen nicht ohne grund. entweder feature erweiterungen oder fehlerbeseitigungen. das ist zu nutzen“. Das
 Beispiel nennt Compiler und Generator; der Grund gilt für jede Abhängigkeit des Builds.
 *Anforderung:* Jede Abhängigkeit, die das Repository mit Fassung nennt, steht auf der neuesten stabilen Fassung ihrer
-Quelle: jedes NuGet-Paket und MSBuild-SDK einer Projektdatei, der Kanal des .NET SDK in `cloud_build.sh` und in
+Quelle: jedes NuGet-Paket und MSBuild-SDK einer Projektdatei, jedes Paket eines Dateiskripts (`#:package` in
+`Localization/Export.cs`), der Kanal des .NET SDK in `cloud_build.sh` und in
 `setup-dotnet` der Workflows, jede Action der Workflows mit ihrer Hauptfassung. Eine Vorabfassung zählt nicht: Sie ist
 vom Hersteller als unfertig gekennzeichnet. Was ohne Fassung läuft (`imgui-bundle` des Fenstermodells, csharp-ls in
 `lsp_query.py`), holt bei jedem Lauf die neueste.
 *Gebaut:* `check_package_updates.py` misst jede dieser Angaben gegen nuget.org, den Freigabeindex von .NET und die Tags
 der Action, und jede `packages.lock.json` gegen ihre Projektdatei (die Wiederherstellung von `publish.yaml` läuft
 gesperrt und baut sonst eine andere Fassung). Eine Eigenschaft wie `RoslynVersion`, die mehrere Pakete lesen, hält es
-auf der neuesten Fassung, die alle haben. Es läuft in `build.yaml` und damit im Pre-Push-Gate: Erscheint eine neue
+auf der neuesten Fassung, die alle haben. Ein Dateiskript, das ein Paket einer solchen Eigenschaft liest, muss deren
+Fassung nennen: `Export.cs` bindet den Generator ein, und zwei Fassungen von Roslyn in einem Lauf scheitern mit CS1705
+(gemessen 16.12.2026: Mit `RoslynVersion` 5.13.0 und `#:package Microsoft.CodeAnalysis.CSharp@5.0.0` lief der Export
+nicht). Es läuft in `build.yaml` und damit im Pre-Push-Gate: Erscheint eine neue
 Fassung, nimmt kein Push sie aus, bis sie eingetragen, gebaut und geprüft ist. Eine unerreichbare Quelle nennt es als
 nicht gemessen, ohne den Lauf scheitern zu lassen; ein Ausfall von nuget.org sagt nichts über das Repository.
 Selbsttest beider Seiten: ältere Fassung, älterer Kanal, ältere Action, falscher Eintrag der Lock-Datei werden
 gemeldet; die aktuelle Fassung, eine neuere Vorabfassung, eine Eigenschaft, deren neuere Fassung nur eines ihrer Pakete
-hat, und eine unerreichbare Quelle nicht. Gegenprobe am Stand vor der Umstellung (15.12.2026): gemeldet wurden
+hat, und eine unerreichbare Quelle nicht; ein Skriptpaket wird gegen seine Eigenschaft oder die neueste Fassung gemeldet,
+eines auf ihr nicht. Gegenprobe am Stand vor der Umstellung (15.12.2026): gemeldet wurden
 `Microsoft.CodeAnalysis.CSharp` 5.0.0 statt 5.13.0, der SDK-Kanal 10.0 statt 11.0 in beiden Workflows und
-`actions/checkout@v6` statt v7.
+`actions/checkout@v6` statt v7; am 16.12.2026 nach der Erweiterung `Export.cs` mit 5.0.0 statt 5.13.0 und ECommons
+3.2.1.28 statt 3.2.1.30.
 *Grenze, technisch:* Das Plugin zielt auf `net10.0`, weil Dalamud .NET 10 ausführt; das SDK 11 baut dieses Ziel, und
 `cloud_build.sh` holt die Laufzeit 10 für die eigenen Werkzeuge daneben (`refscan`, `revision_harness`). Eine neue
 Fassung von ECommons, RebornMaterial oder Dalamud.NET.Sdk geht zusätzlich durch `refscan` („Referenzen fertig gebauter

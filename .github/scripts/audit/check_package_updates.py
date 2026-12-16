@@ -7,6 +7,9 @@ This measures each dependency the repository pins against its source and names t
 - every PackageReference and MSBuild SDK in a tracked .csproj, against nuget.org; a version given through a property of
   Directory.Build.props (RoslynVersion) is held at the newest stable release that every package reading it has, because
   the compiler package and the generator's Microsoft.CodeAnalysis must stay equal (CS9057);
+- every `#:package` directive of a tracked C# file-based script (Localization/Export.cs), against nuget.org; one that
+  reads a package held by a property must name the property's version, because the script compiles against the
+  generator built with it (CS1705 otherwise, measured 16.12.2026);
 - every packages.lock.json: each direct dependency resolved at the version its project asks for, so the locked restore
   of publish.yaml builds what the project names;
 - the .NET SDK channel of cloud_build.sh and of the workflows' setup-dotnet, against the newest supported channel;
@@ -36,6 +39,7 @@ PROPERTY = re.compile(r'<(\w+)>([^<]*)</\1>')
 REFERENCE = re.compile(r'^\[?\$\((\w+)\)\]?$')
 SDK_CHANNEL_SCRIPT = re.compile(r'^DOTNET_SDK_CHANNEL=(\d+)\.(\d+)\s*$', re.M)
 SDK_CHANNEL_WORKFLOW = re.compile(r"dotnet-version:\s*'(\d+)\.(\d+)\.x'")
+FILE_PACKAGE = re.compile(r'^#:package\s+([\w.]+)@(\S+)\s*$', re.M)
 USES = re.compile(r'^\s*(?:-\s*)?uses:\s*([\w.-]+/[\w.-]+)@v(\d+)\s*$', re.M)
 
 
@@ -101,6 +105,27 @@ def references(projects, properties):
     return found
 
 
+def script_findings(scripts, refs, versions_of):
+    """A file-based script's #:package behind: at the version of the property that holds the same package, else at the
+    newest stable release."""
+    held = {name: current for name, current, prop, _ in refs if prop}
+    behind, unmeasured = [], []
+    for path, text in scripts:
+        for name, version in FILE_PACKAGE.findall(text):
+            if name in held:
+                if version != held[name]:
+                    behind.append((f'{name} ({path.name})', version, held[name]))
+                continue
+            versions = versions_of(name)
+            if versions is None:
+                unmeasured.append(name)
+                continue
+            newest = max(stable(versions), key=key, default=None)
+            if newest and key(newest) > key(version):
+                behind.append((f'{name} ({path.name})', version, newest))
+    return behind, unmeasured
+
+
 def package_findings(refs, versions_of):
     """(behind, unmeasured): behind as (what, current, newest)."""
     behind, unmeasured, by_property, cache = [], [], {}, {}
@@ -163,10 +188,13 @@ def action_findings(workflows, majors_of):
     return behind, unmeasured
 
 
-def run(projects, props_text, locks, sdk_texts, workflows, versions_of, channels_of, majors_of):
+def run(projects, props_text, locks, sdk_texts, workflows, versions_of, channels_of, majors_of, scripts=()):
     properties = dict(PROPERTY.findall(props_text))
     refs = references(projects, properties)
     behind, unmeasured = package_findings(refs, versions_of)
+    more, missing = script_findings(scripts, refs, versions_of)
+    behind += more
+    unmeasured += missing
     behind += lock_findings(locks, {name: current for name, current, _, _ in refs})
     more, missing = sdk_findings(sdk_texts, channels_of())
     behind += more
@@ -184,7 +212,10 @@ def main():
     workflows = [(p, p.read_text(encoding='utf-8')) for p in tracked('.github/workflows/*.yaml')]
     script = ROOT / '.github/scripts/cloud_build.sh'
     sdk_texts = [(script, script.read_text(encoding='utf-8'))] + workflows
-    behind, unmeasured = run(projects, props, locks, sdk_texts, workflows, nuget_versions, sdk_channels, action_majors)
+    scripts = [(p, p.read_text(encoding='utf-8')) for p in tracked('*.cs')]
+    scripts = [(p, t) for p, t in scripts if t.startswith('#:') or '\n#:package' in t]
+    behind, unmeasured = run(projects, props, locks, sdk_texts, workflows, nuget_versions, sdk_channels, action_majors,
+                             scripts)
     for what, current, newest in behind:
         print(f'behind: {what}: {current}, newest {newest}')
     for what in unmeasured:
@@ -219,8 +250,11 @@ def self_test():
                 "        with:\n          dotnet-version: '10.0.x'\n      - uses: gone/action@v1\n")
     script = (root / 'cloud_build.sh', 'DOTNET_SDK_CHANNEL=11.0\n')
     majors = {'actions/checkout': [4, 5, 6, 7], 'actions/setup-dotnet': [5, 6], 'gone/action': None}
+    export = (root / 'Export.cs', '#:project ../Gen/Gen.csproj\n#:package Roslyn.Api@5.0.0\n'
+              '#:package Pkg.Current@1.1.0\n#:package Pkg.Old@1.0.0\n')
+    held = (root / 'Same.cs', '#:package Roslyn.Api@5.12.0\n')
     behind, unmeasured = run(projects, props, locks, [script, workflow], [workflow], index.get,
-                             lambda: [(11, 0), (10, 0)], majors.get)
+                             lambda: [(11, 0), (10, 0)], majors.get, [export, held])
     found = sorted((w, c, n) for w, c, n in behind)
     expected = sorted([
         ('Pkg.Old (A.csproj)', '1.0.0', '2.0.0'),                     # behind; the pre-release 3.0.0 does not count
@@ -228,6 +262,8 @@ def self_test():
         ('Pkg.Old in A/packages.lock.json (net10.0)', '0.9.0', '1.0.0'),  # lock resolves another version
         ('.NET SDK channel (w.yaml)', '10.0', '11.0'),
         ('actions/checkout (w.yaml)', 'v6', 'v7'),
+        ('Roslyn.Api (Export.cs)', '5.0.0', '5.12.0'),  # a script's package held by a property: the property's version
+        ('Pkg.Old (Export.cs)', '1.0.0', '2.0.0'),      # any other script package: the newest stable release
     ])
     assert found == expected, found
     assert unmeasured == ['Pkg.Gone', 'gone/action'], unmeasured
@@ -236,7 +272,7 @@ def self_test():
     assert not [b for b in behind if b[0].startswith('.NET')], behind
     print('self-test ok: an older package, SDK, property, lock entry and action are named; the current ones, a newer '
           'pre-release, a property newer in only one of its packages, transitive lock entries and unreachable sources '
-          'are not counted as behind')
+          'are not counted as behind; a script package is held at its property or at the newest release')
 
 
 if __name__ == '__main__':
