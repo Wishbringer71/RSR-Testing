@@ -14,6 +14,7 @@ import json
 import re
 import subprocess
 import sys
+import tempfile
 import urllib.request
 from pathlib import Path
 
@@ -79,6 +80,16 @@ def git_guards():
     return out
 
 
+def forget_rules(data):
+    """After a compaction or a clear, drop rule_inject.py's record of the context that lost its rule files.
+
+    A subagent's compaction fires SessionStart in the same session with its `agent_id`; without it, a subagent's
+    compaction deleted the main thread's record, and the main thread was refused for rules still in its context
+    (measured 16.12.2026: agent a07a387 compacted at 10:57:21, the main record was gone by 10:57:36)."""
+    if data.get("source") in ("compact", "clear"):
+        marker_path(data.get("session_id"), data.get("scratchpad_dir"), data.get("agent_id")).unlink(missing_ok=True)
+
+
 def run(args, timeout):
     try:
         done = subprocess.run(args, cwd=ROOT, capture_output=True, text=True, timeout=timeout)
@@ -89,8 +100,7 @@ def run(args, timeout):
 
 def main(argv):
     data = {} if "--no-sync" in argv else (read_hook_input() or {})
-    if data.get("source") in ("compact", "clear"):
-        marker_path(data.get("session_id"), data.get("scratchpad_dir")).unlink(missing_ok=True)
+    forget_rules(data)
     lines = ["Sitzungsbrief (SessionStart-Hook, .github/scripts/audit/session_brief.py)"]
     if "--no-sync" not in argv:
         lines.append("Abgleich (check_sync_state.py):")
@@ -124,8 +134,31 @@ def self_test():
     ])
     got = todo_open(sample)
     assert got == ["Defekte:", "Offene Arbeit:", "- Bullet title", "- Heading title · R"], got
+    with tempfile.TemporaryDirectory() as tmp:
+        main_record, agent_record = marker_path("s1", tmp), marker_path("s1", tmp, "a1")
+
+        def records_after(event):
+            main_record.write_text("[]", encoding="utf-8")
+            agent_record.write_text("[]", encoding="utf-8")
+            forget_rules({"session_id": "s1", "scratchpad_dir": tmp, **event})
+            return main_record.exists(), agent_record.exists()
+
+        cases = {
+            "a subagent's compaction drops only its own record": records_after({"source": "compact", "agent_id": "a1"}),
+            "the main thread's compaction drops only its own record": records_after({"source": "compact"}),
+            "a clear drops the record": records_after({"source": "clear"}),
+            "a resume keeps both records": records_after({"source": "resume"}),
+        }
+        expected = {
+            "a subagent's compaction drops only its own record": (True, False),
+            "the main thread's compaction drops only its own record": (False, True),
+            "a clear drops the record": (False, True),
+            "a resume keeps both records": (True, True),
+        }
+        failed = [name for name, got in cases.items() if got != expected[name]]
+        assert not failed, failed
     print("self-test ok: bold bullets and headings under the open sections are listed, other sections and "
-          "continuation lines left out")
+          "continuation lines left out; a compaction drops the rule record of the context it compacted, not another's")
 
 
 if __name__ == "__main__":
