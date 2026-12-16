@@ -1,6 +1,15 @@
 #!/usr/bin/env python3
-"""Phase 4: config declarations - default outside declared range. Self-test included."""
-import re, sys
+"""Phase 4: config declarations - default outside declared range. Self-test included.
+
+Reads `Configs` with every partial part (`classfile.read`'s rule): a setting that moves into `Configs.Topic.cs` stays
+checked.
+
+Usage: python3 .github/scripts/audit/scan4.py
+"""
+import os, re, sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import classfile
 
 rng = re.compile(r'Range\(\s*([-\d.eEfF]+)\s*,\s*([-\d.eEfF]+)\s*,\s*ConfigUnitType\.(\w+)')
 decl = re.compile(r'^\s*(?:public|private|internal|protected)\s+(?:readonly\s+)?[\w<>?\[\]]+\s+(\w+)\s*(?:\{[^{}]*\})?\s*=\s*([^;]+);')
@@ -50,7 +59,9 @@ assert pr == 3, f'pairs={pr}'
 assert len(res) == 2, res
 print('self-test ok: %d pairs, %d defects detected\n' % (pr, len(res)))
 
-files = ['RotationSolver/Configuration/Configs.CombatAndTarget.cs']
+files = [str(p) for p in classfile.parts('RotationSolver/Configuration/Configs.cs')]
+assert 'RotationSolver/Configuration/Configs.cs' in files and len(files) > 1, \
+    f'Configs is read with its partial parts: {files}'
 total_pairs = 0
 for path in files:
     lines = open(path, encoding='utf-8').read().split('\n')

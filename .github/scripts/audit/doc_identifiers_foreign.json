@@ -122,7 +122,6 @@
  "NextDamageBuffIn2": "BossModReborn 7a157cc (13.12.2026), BossMod/Encounters/RaidCooldowns.cs",
  "NumTargets": "BossModReborn 7a157cc (13.12.2026), BossMod/Game/ActionManagerEx.cs",
  "ObjectTable.CachedEntry": "Dalamud.dll der Dalamud-Verteilung, Typ oder Member",
- "OldUpdateTargets": "Fundort eines behobenen Befunds (A8), Fallbeispiel im README der Audit-Skripte",
  "OnEventEnvControl": "BossModReborn 8d5ff8e21, Werkzeugquelle (Konzept 05)",
  "OnMapEffect": "BossModReborn 7a157cc (13.12.2026), BossMod/Encounters/BossComponent.cs",
  "OpenWorldFate": "BossModReborn 7a157cc (13.12.2026), BossMod/Encounters/SimpleBossModule.cs",

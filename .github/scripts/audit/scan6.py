@@ -8,9 +8,9 @@ which accepts numbers too). Renumbering a member of such an enum therefore silen
 settings that are already on disk: the value stays, its meaning changes.
 
 The scan compares every enum in the tree against the base revision and reports members whose ordinal
-moved. Enums that are reachable from a persisted configuration are reported as contract breaks, the
-rest as informational - a purely in-memory enum may be renumbered freely, which is why the SpecialMode
-change in this fork stayed harmless.
+moved. Enums that are bound - reachable from a persisted configuration, or filled by a cast from a
+foreign int such as SpecialMode from BossModReborn's ordinal over IPC (A286) - are reported as contract
+breaks; the rest, purely in-memory enums, may be renumbered freely and are informational.
 
 Usage: python3 .github/scripts/audit/scan6.py [base-ref]   (default: upstream/main)
 """

@@ -71,10 +71,6 @@ Ohne Wirkung im Kampf oder bewusst eingegangen; je Kosten und Auflösungsbedingu
 rechnet `searing_light_coverage.py` weiter die alte Regel, und Konzept 12 argumentiert mit ihren Zahlen. *Auflösung:*
 jede solche Änderung trägt im selben Commit die Anpassung des Modus „plugin". *Konzept:* 12.
 
-### Status-Einstellungen auf der falschen Seite der Aktion · N, U
-Fundstellen in Bozja (`scan11.py`), außerhalb seines Profils; je eine Richtungsentscheidung, die eine Beobachtung im
-Inhalt verlangt. *Auflösung:* erst, wenn er Bozja nennt. *Konzept:* 19.
-
 ### `HasSurvivingShield` misst die kürzeste Schildrestzeit · N, R
 Öffentlich, ohne Leser im Baum; der Tankbuster-Plan liest dieselbe Regel aus der Statusliste. Das Maximum tauschte den
 Fehler in die gefährliche Richtung. *Auflösung:* eine Quelle für die Aufteilung des Schildwerts je Status. *Konzept:*

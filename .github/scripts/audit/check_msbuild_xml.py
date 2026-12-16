@@ -2,13 +2,13 @@
 """Are the MSBuild files well-formed XML?
 
 A malformed `Directory.Build.props` fails every project in the tree at import time, before a single
-line is compiled - and it costs a full Windows build to find out. The failure that prompted this
+line is compiled - and it costs a full build to find out. The failure that prompted this
 check was a comment containing `--`, which XML forbids: the file held a git command line in prose,
 `git describe --tags --abbrev=0`, and the build died with MSB4024 on the SDK's own props import.
 
 The check parses every MSBuild file with an XML parser. That is exactly what MSBuild does first, so
-a file that parses here cannot fail there for this reason. It runs in the Linux job, in under a
-second, where the equivalent finding otherwise costs a minute of Windows runner.
+a file that parses here cannot fail there for this reason. It runs in under a second, before the
+build that would otherwise be the first to find it.
 
 It does not validate MSBuild semantics - a well-formed file can still be wrong. The class it closes
 is the one where nothing compiles at all.
