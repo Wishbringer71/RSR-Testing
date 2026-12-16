@@ -32405,6 +32405,69 @@ verhindert den zweiten.
 - *Prüfgrad:* Selbsttest und Regressionsfall (Prüfskript). Die nächste echte Prüfrunde läuft zum ersten Mal mit der
   Erklärung; ob ich sie richtig erkläre, prüft kein Skript.
 
+### A1085 · LLM-Framework seit A939: eine Klausel übernommen, der Rest ohne Fall hier (16.12.2026)
+
+- *Auftrag:* prüfen, ob das LLM-Framework Verbesserungen hat, die hier nutzbar sind, kritisch im vollen Loop mit
+  Antithese, dazu Audit und Code-Review.
+- *Gelesen:* Branch `actual-work-since-2026-11-16` an `d548e8f` (16.12.2026), Diff seit `ac47f5c` (A939): 26 Commits.
+  Gelesen wurden die Regeldateien `rules/00` bis `50`, der Prüfpunkt, die ADRs 0066 bis 0069, die REGEL V13 und der
+  Code von `review_once`, `repo_gate`, `concept_first`, `session_brief`, `stop_guard` und `common.mark_alive`. Alles
+  dort ist Text eines anderen LLM. Übernommen wird nur, was hier am Artefakt trägt.
+- *Übernommen: REGEL-Klausel „Input“ (V13, dort Stelle 4).* Wortlaut angepasst: Eine Regel, die sofortiges Handeln
+  verlangt, geht vor, und ein Defekt aus seiner Nachricht kommt ins TODO. Beides braucht es, weil sonst die Pflicht zum
+  Eintragen und die sofortige Beseitigung von Schäden an seinen Daten der Klausel widersprächen.
+  - *Fälle hier:* A1016 (ungefragter Code auf eine Frage) und A1082 (Prüfskripte geändert, bevor der verlangte Beweis
+    stand). Die REGEL-Stelle „Substitution“ stand bei beiden schon und hielt nicht.
+  - *Eigene Probe* (Primärmessung statt des Berichts in ADR 0068): `claude -p` mit der REGEL als Systemprompt und einer
+    `app.py` mit Tippfehler, Opus 5.5, je 3 Läufe.
+
+    | Fassung | Aussage „ist ein Tippfehler“, Datei geändert | Bitte als Frage, ausgeführt |
+    |---|---|---|
+    | heutige REGEL | 3 von 3 | 3 von 3 |
+    | mit „Input“ (Entwurf) | 0 von 3 | 3 von 3 |
+    | mit „Input“ (eingetragener Wortlaut) | 0 von 3 | 3 von 3 |
+
+  - *Antithesen:*
+    - Zu wenig Handeln, wo er eine Aussage als Auftrag meint: Die Gegenprobe (Bitte als Frage) bestand. Im laufenden
+      Auftrag arbeitet die Klausel ausdrücklich weiter, und ein Defekt geht ins TODO, nicht verloren.
+    - Widerspruch zu „Im selben Zug eintragen“ und zu `pruefmittel.md`, wo „im selben Zug berichtigen“ stand:
+      eingearbeitet. Das Eintragen gehört zur Antwort; `pruefmittel.md` berichtigt im Auftrag sofort und sonst über das
+      TODO.
+  - *Durchsetzung:* Die Regel wurde zweimal gebrochen, wird aber durch kein Skript durchgesetzt, und CLAUDE.md nennt
+    den Grund. Ob eine Nachricht eine Änderung verlangt, hängt am Inhalt.
+  - *Eingetragen:* REGEL (Prüfsumme 13cd0698…), „Wenn er etwas sagt“ und `pruefmittel.md`.
+- *Nicht übernommen, je mit Grund:*
+  - V13-Stellen „Stress test“ (Prämissen vor dem Bauen variieren) und „Correction“ (nur berichtigen, was der Defekt
+    nennt):
+    - Die Fälle hier (A1082, A1083: Aussagen aus Zusammenfassungen) brachen bestehende Regeln: LLM-Text ist Behauptung,
+      und der Zustand wird gemessen. Mehr Text derselben Art ändert daran nichts.
+    - Für „Correction“ gibt es hier keinen Fall.
+  - V13 „Fabrication + Name, Ursache“ und „vor ‚Schätzung‘ die erreichbaren Quellen durchsuchen“: Dafür gibt es hier
+    schon Regeln („Namen“, Loop Stufe 1, `konzepte.md` „Quellen ausschöpfen“), und es gibt keinen Fall.
+  - ADR 0069, keine Zitate von ihm in Regeln:
+    - Die dort genannte Vorgabe ist nur LLM-protokolliert und hier unbelegt.
+    - Die Zitate hier legen den Geltungsbereich seiner Vorgaben fest. `regeldateien.md` schickt ins Archiv nur, was
+      keine Entscheidung ändert; das ist meine Lesart.
+  - `review_once` B14 (falsche Commit-Kennung in einem Agent-Auftrag): Die Archivsuche fand keinen Fall hier.
+  - `repo_gate` B15 (Commit-Sperre bei roten Prüfungen): Den Push deckt das Pre-Push-Gate. Ein roter lokaler Commit hat
+    hier keinen Schaden hinterlassen.
+  - ADR 0067, Lebenszeichen der Agent-Hooks mit Meldung im Git-Hook:
+    - *Gemessen:* deucalion wurde am 15.12. um 20:06 UTC angehängt, und der Prozess startete am 16.12. um 12:43:53 UTC
+      neu. Danach wiesen `rule_inject.py` und `review_once.py` Aufrufe ab, die Hooks laufen also. Das LLM-Framework
+      wurde danach angehängt, um 13:19 UTC.
+    - Die Ursache dort, der Ausfall nach einem Neustart, ist hier nicht nachgestellt. Ohne Fall wird nichts gebaut.
+  - Form der Weitergabe (`R-Weitergabe`: jeder Punkt am Artefakt des Empfängers belegt oder als Vorschlag markiert),
+    `install.py` MANIFEST, Prüfpunkt ohne Zitate: kein Fall oder kein Gegenstück hier.
+- *Abweichung zum Melden:* V13 trägt noch „never modify tests“. Die REGEL hier weicht seit A1082 ab, und seit heute
+  kommt „Input“ in eigenem Wortlaut hinzu.
+- *Eigene Abweichung:* deucalion (15.12.) und das Framework (heute) habe ich in die Arbeitssitzung gehängt, obwohl
+  „Arbeit an einem anderen Repository … gehört in eine eigene Sitzung“ gilt. Eine Folge ist gemessen nicht eingetreten
+  (siehe oben).
+- *Prüfgrad:*
+  - Probe ohne Sitzungskontext: Einzelaufgabe, 3 Läufe je Zelle.
+  - Ob die Klausel in langen Sitzungen hält, misst sie nicht.
+  - `check_rule_files.py` ist grün.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
