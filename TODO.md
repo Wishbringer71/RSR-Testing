@@ -40,18 +40,6 @@ Keine.
 die des letzten Release-Commits vergleichen, Fork-Commits von Upstream trennen und einen Abschnitt für das kommende
 Release verlangen, sobald eine Fork-Änderung da ist; Selbsttest mit Fund und ohne. Regel: `.claude/rules/release-texte.md`.
 
-### Ladungen für das eigene Fenster: `IsBurst` ist die Freigabe, nicht das Fenster · N
-*Im Kampf:* Mit „Auto Burst“ (ab Werk an) ist `IsBurst` immer wahr (`StateUpdater.StatusFromCmdOrCondition`). Der
-Maschinist verbraucht Doppelschach und Schachmatt deshalb ganz, sobald sie bereit sind (`MCH_Reborn`,
-`usedUp: IsBurst || IsOverheated`), und bringt keine Ladung in Wildfeuer, die Verstärker der Gruppe oder das
-Trankfenster. The Balance verlangt dagegen, sie dafür zu sammeln, ohne sie überlaufen zu lassen (Basic Guide, Stand
-Patch 7.3, gelesen 16.12.2026). Dieselbe Lesart trägt der Astrologe bei Astral Draw.
-*Ort:* jeder Leser von `IsBurst` in der Bedeutung „im Fenster verbrauchen“; die Rücklage selbst kann
-`ActionCooldownInfo.CooldownCheck` („Cooldown:ChargesKept“) schon.
-*Nächster Schritt:* Konzept 03, K6: ein Signal „eigenes Fenster offen“ (eigener Verstärker oder Burst-Uhr) für alle
-Jobs, je Leser von `IsBurst` die Bedeutung bestimmen, voller Loop; die Aussage zur Rücklage beim Maschinisten
-(Abschnitt zur Puppensitzung, A968) dort berichtigen. *Konzept:* 03.
-
 ## Technische Schuld
 
 Ohne Wirkung im Kampf oder bewusst eingegangen; je Kosten und Auflösungsbedingung.

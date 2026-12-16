@@ -32202,6 +32202,42 @@ verhindert den zweiten.
 - *Prüfgrad:* Compile (0 Fehler, Warnung RS005 wie A1065), Prüfskript mit Selbsttest, Mitschnittanalyse; die Wirkung im
   Spiel ist unbelegt.
 
+### A1078 · Ladungen für das Fenster der Gruppe und den Trank (16.12.2026)
+
+- *Anlass:* offene Arbeit im TODO, „Ladungen für das eigene Fenster: `IsBurst` ist die Freigabe, nicht das Fenster“.
+- *Befund:* Mit „Burst automatically“ (ab Werk an) ist `IsBurst` immer wahr. `MCH_Reborn` gab Doppelschach und
+  Schachmatt mit `usedUp: IsBurst || IsOverheated` frei und verbrauchte sie, sobald sie bereit waren. The Balance
+  (Machinist Basic Guide, Patch 7.3, wörtlich gelesen 16.12.2026): „Weave Checkmate and Double Check as necessary to not
+  overcap their charges. However, try to pool them for all burst windows and especially all pot windows.“ Beim
+  Astrologen ist `usedUp: IsBurst` an Astral Draw ohne Wirkung (keine Ladungen, xivapi v2, 16.12.2026); unverändert.
+- *Messung:* sein Mitschnitt vom 09.12.2026, ganz: 512 Einsätze von Doppelschach und Schachmatt, 253 (49 %) unter einem
+  Raidbuff der Gruppe auf ihm oder seinem Ziel oder unter dem Trank. Die Fenster deckten 29 % der Kampfzeit, ohne Lieder
+  22 %. Lieder sind Auren von 5 s; `GroupBurstWatch` führte sie nie (A977).
+- *Optionen und Entscheidung* (Konzept 03, „K6 – Ladungen für das Fenster der Gruppe und den Trank“): (0), (a) Raidbuffs
+  aus `GroupBurstWatch` auf Spieler oder Ziel und der Trank, (b) Wildfeuer, (c) jeder Status, der den Schaden erhöht,
+  (d) Burst-Uhr, (e) vorhergesagter Gruppenburst. Gewählt (a).
+- *Umgesetzt:* `GroupBurstWatch.ActiveOn` (Status einer beobachteten Nutzung auf dem Spieler, bei einem Raidbuff auf
+  den Gegner auf dem Ziel); `CustomRotation.DamageWindowOpen` (öffentlich, Eintrag in `CHANGELOG.md`); `MCH_Reborn` gibt
+  die vier Ladungsaktionen bei `IsOverheated || DamageWindowOpen` frei, sonst mit `gcdCountForAbility: 1`.
+- *Widerruf:* A968 nannte die Ablehnungen „Cooldown:ChargesKept“ die gewollte Rücklage für den Burst und keinen Defekt
+  (C256).
+- *Vorhersage:* Am nächsten Mitschnitt mit eigenem Doppelschach in einer Gruppe mit Raidbuffs liegen mehr als 49 % der
+  Einsätze von Doppelschach und Schachmatt unter einem Raidbuff der Gruppe oder dem Trank (Zeile 21 gegen die Zeilen 26
+  und 30 der Raidbuffs, wie am 09.12. gezählt). Bleibt der Anteil bei der Abdeckung durch Zufall, ist die Änderung
+  widerlegt. `DefenseTrace.log` zeigt es nicht.
+- *Prüfgrad:* Compile (0 Fehler, Warnung RS005 wie A1065), Mitschnittanalyse vorher; die Wirkung im Spiel ist unbelegt.
+
+### A1079 · Zwei rote Prüfungen vor dem Push: Tooltips des Crucible, Millisekunden im letzten Ausweg (16.12.2026)
+
+- *Befund:* `run_ci_checks.py` am Stand nach A1078 meldete zwei Fehlschläge. `check_setting_tooltips.py`: Die Tooltips von
+  „Goal of a Crucible run“, „Pick who rests with you at a Crucible campsite“ und „Use the board's damage items and buffs“
+  hatten Zeilen von 61, 51 und 38 Wörtern (Grenze 25, Windows UX Guide), nach dem Kürzen vier und fünf Zeilen (Grenze
+  drei). Eingeführt in 07ef18b9c und df87569ae, lokal committet ohne den vollen Prüflauf; der Pre-Commit-Hook führt diese
+  Prüfung nicht. `check_fixed_values.py`: `* 1000f` in `LastResortDeficit` (A1077) war eine ungelistete Zahl.
+- *Behoben:* Die drei Texte sagen dasselbe in drei Zeilen zu höchstens 25 Wörtern (Wirkung, Grenze, Aus). Die Spanne
+  rechnet über `TimeSpan.FromSeconds`; `check_emergency_heal_threat.py` prüft diese Form, sein Selbsttest bricht sie.
+- *Prüfgrad:* Prüfskripte (78 Schritte, 0 Fehlschläge), Compile.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
@@ -32612,3 +32648,4 @@ geben den Stand vom 14.10.2026 wieder.
 | C253 | A1057 (13.12.2026): Rotationsoptionen „behoben“, die Ersatzrotation liest keine fremden Werte mehr | Widerrufen in A1071: Am 15.12.2026 kam die FormatException in 1e910399c wieder, der c25069e31 enthält; ein fremder Wert unter dem eigenen Schlüssel blieb stehen |
 | C254 | A1072 (15.12.2026): Generator auf genau `[5.0.0]` gepinnt, CS9057 damit „behoben“ | Widerrufen in A1073: Sein Build um 21:30 meldete weiter CS9057; seine Vorgabe verlangt die neueste Fassung, `RoslynVersion` 5.13.0 mit Compilerpaket ersetzt die Pinnung |
 | C255 | A1073 (15.12.2026): „der Selbsttest verlangt Verweise auf ein erzeugtes Symbol“ als Behebung von `lsp_query.py` | Widerrufen in A1075: Die Symbolsuche von csharp-ls erfasst keine erzeugten Dateien, Verweise über den Namen finden nie eines; der Selbsttest prüft den Hover | `lsp_query.py` |
+| C256 | A968 (21.11.2026): die Ablehnungen „Cooldown:ChargesKept“ des Maschinisten seien die gewollte Rücklage einer Ladung für den Burst, kein Defekt | Widerrufen in A1078: Die Rücklage hielt bis kurz vor dem Überlaufen, nicht für den Burst, und griff nur, weil `IsBurst` in jener Sitzung falsch war; mit „Burst automatically“ verbrauchte der Maschinist jede Ladung sofort | Konzept 03, K6 |

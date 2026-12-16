@@ -102,7 +102,7 @@ internal static partial class DataCenter
 			// A cast within the last resort's own reach keeps it free until its hit has landed (A1077).
 			if (castLandsIn >= 0f && castLandsIn <= DefaultGCDRemain + DefaultGCDTotal)
 			{
-				var until = Environment.TickCount64 + (long)((castLandsIn + DefaultGCDTotal) * 1000f);
+				var until = Environment.TickCount64 + (long)TimeSpan.FromSeconds(castLandsIn + DefaultGCDTotal).TotalMilliseconds;
 				if (!_lastResortCastFreed.TryGetValue(member.GameObjectId, out var known) || known.Until < until)
 				{
 					_lastResortCastFreed[member.GameObjectId] = (until, deficit);

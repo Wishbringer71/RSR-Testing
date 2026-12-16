@@ -139,7 +139,7 @@ KEEP_PARTS = (
                                              r'\s*out\s+var\s+castLandsIn\)')),
     ('only a cast within the rule\'s reach', re.compile(
         r'castLandsIn\s*>=\s*0f\s*&&\s*castLandsIn\s*<=\s*DefaultGCDRemain\s*\+\s*DefaultGCDTotal')),
-    ('the freedom until a GCD after the bar', re.compile(r'\(castLandsIn\s*\+\s*DefaultGCDTotal\)\s*\*\s*1000f')),
+    ('the freedom until a GCD after the bar', re.compile(r'TimeSpan\.FromSeconds\(\s*castLandsIn\s*\+\s*DefaultGCDTotal\s*\)')),
     ('the kept freedom read', re.compile(
         r'_lastResortCastFreed\.TryGetValue\(member\.GameObjectId,\s*out\s+var\s+kept\)\s*\)\s*\{\s*if\s*\(\s*!member\.IsDead'
         r'\s*&&\s*Environment\.TickCount64\s*<=\s*kept\.Until\s*\)\s*\{\s*deficit\s*=\s*kept\.Deficit;\s*return\s+true;')),
@@ -874,7 +874,7 @@ def self_test():
             {
                 if (castLandsIn >= 0f && castLandsIn <= DefaultGCDRemain + DefaultGCDTotal)
                 {
-                    var until = Environment.TickCount64 + (long)((castLandsIn + DefaultGCDTotal) * 1000f);
+                    var until = Environment.TickCount64 + (long)TimeSpan.FromSeconds(castLandsIn + DefaultGCDTotal).TotalMilliseconds;
                     _lastResortCastFreed[member.GameObjectId] = (until, deficit);
                 }
                 return true;
@@ -958,7 +958,7 @@ def self_test():
              'if (LastResortDeficitNow(member, raiseWindowLeft, out deficit, horizon, out _)) { return true; } if (false)'),
             ('only a cast within the rule\'s reach', 'castLandsIn >= 0f && castLandsIn <= DefaultGCDRemain + DefaultGCDTotal',
              'castLandsIn >= 0f'),
-            ('the freedom until a GCD after the bar', '(castLandsIn + DefaultGCDTotal) * 1000f', 'castLandsIn * 1000f'),
+            ('the freedom until a GCD after the bar', 'TimeSpan.FromSeconds(castLandsIn + DefaultGCDTotal)', 'TimeSpan.FromSeconds(castLandsIn)'),
             ('the kept freedom read', 'deficit = kept.Deficit;\n                    return true;', 'deficit = 0f;'),
             ('the learned aid to an enemy', 'HarmfulCasts.Of(actionId)', 'HarmfulCast.None'),
             ('aid without harm', ' && !marks.HasFlag(HarmfulCast.HarmsMember)', '')):

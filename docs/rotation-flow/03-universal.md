@@ -3181,8 +3181,11 @@ nimmt“, A961). Eine Ablehnung nach `CanUse` erscheint in der Zeile als „not 
     *geklärt am 20.11.2026 (A968):* Die Hypothese, `MCH_Reborn` frage nach gesperrtem Schachmatt Doppelschach gar nicht,
     ist widerlegt. In der Puppensitzung nach dem Barden stand Doppelschach mit „refused ChargesKept 2043, AnimationLock
     1615“ in der Messzeile, nicht mit „not asked“: Die Rotation fragte, und `CanUse` hielt die letzte Ladung außerhalb
-    des Bursts (`usedUp: IsBurst || IsOverheated`) oder der Weave-Platz war belegt. Das ist die gewollte Rücklage einer
-    Ladung für den Burst; die 30 s vom 15.11. erklärt sie ebenso („Doppelschach hielt eine Ladung“). Kein Defekt.
+    des Bursts (`usedUp: IsBurst || IsOverheated`) oder der Weave-Platz war belegt; die 30 s vom 15.11. erklärt sie
+    ebenso („Doppelschach hielt eine Ladung“). Die Rücklage hielt aber nicht für den Burst, sondern bis kurz vor dem
+    Überlaufen, und sie griff nur, weil `IsBurst` falsch war – mit „Burst automatically“ (ab Werk an) ist es immer wahr
+    [Schätzung: in dieser Sitzung war die Option aus; seine Einstellung ist nicht messbar]. Der Defekt lag im Signal
+    (A1078, „K6 – Ladungen für das Fenster der Gruppe und den Trank“).
 - *Ursache des späten ersten Bursts an der Puppe (A867):* keine Rotation, sondern der Jobwechsel. Abklinggruppen sind
   Nummern, die verschiedene Jobs für verschiedene Aktionen nutzen, und die Gruppe läuft beim Wechsel weiter. In der
   Puppensitzung vom 15.11.2026 endete die Gruppe der Burst-Aktion jedes betroffenen Jobs zu der Zeit, zu der die Aktion kam,
@@ -4202,10 +4205,9 @@ den jobweisen Abläufen.
   automatically" an ist) steht in vielen Rotationen, aber in zwei Bedeutungen: als Freigabe des Burstbeginns (Technical Step,
   Devilment, Embolden, Divination, Brotherhood, Starry Muse, Arcane Circle, Serpent's Ire) und als „im Fenster
   verbrauchen" (`usedUp: IsBurst` beim Maschinisten für Checkmate und Double Check, beim Astrologen für Astral Draw).
-  Ihn vor einer Pause zu senken, hielte also auch Ladungen zurück, die laufen sollen. *Nebenbefund für K6:* Weil der
-  Schalter ab Werk immer an ist, verbraucht der Maschinist seine Ladungen immer ganz; ein Halten für das eigene Fenster
-  findet nie statt (offen in `TODO.md`, „Ladungen für das eigene Fenster: `IsBurst` ist die Freigabe, nicht das
-  Fenster“).
+  Ihn vor einer Pause zu senken, hielte also auch Ladungen zurück, die laufen sollen. Die zweite Bedeutung liest der
+  Maschinist seit A1078 nicht mehr („K6 – Ladungen für das Fenster der Gruppe und den Trank“); beim Astrologen ist sie
+  ohne Wirkung, weil Astral Draw keine Ladungen hat.
 - *Der allgemeine Ort:* Jede Aktion nennt die Status, die sie gibt (`ActionSetting.StatusProvide`), und
   `BasicCheck` prüft jede Aktion. Ein Verstärker ist erkennbar am englischen Wirktext seines Status („damage dealt is
   increased", kritische Treffer, Direkttreffer; wie der DoT an „Sustaining damage over time", „Wahl des DoT-Ziels“), seine Dauer am Wirktext
@@ -4321,6 +4323,67 @@ den jobweisen Abläufen.
 nächsten Gruppenburst nach der Uhr der Gruppe gewartet, höchstens bis zu ihm plus einen GCD und nur, wenn das bis zum
 Kampfende keinen Einsatz kostet (`HoldCostsUse`), wie Phantom Aim auf den eigenen Burst. Die Vorhersage trägt nicht
 („Gemessen: Warten auf die Uhr verworfen“), und ein Halten nach ihr hätte öfter gegen den Burst gewartet als mit ihm.
+
+**K6 – Ladungen für das Fenster der Gruppe und den Trank** (gebaut A1078; Ebene: alle Jobs, Leser heute der
+Maschinist):
+- *Anforderung:* The Balance, Machinist Basic Guide (Stand Patch 7.3, wörtlich gelesen am 16.12.2026): „Weave Checkmate
+  and Double Check as necessary to not overcap their charges. However, try to pool them for all burst windows and
+  especially all pot windows.“ Im Kampf: Eine Ladung, die in einem Raidbuff der Gruppe oder im Trank fällt, trifft um
+  dessen Aufschlag härter; eine, die überläuft, ist verloren.
+- *Sachstand vorher:* `MCH_Reborn` gab Doppelschach und Schachmatt (darunter Gauss Round und Ricochet) mit `usedUp:
+  IsBurst || IsOverheated` frei. `IsBurst` ist mit „Burst automatically“ (ab Werk an) immer wahr
+  (`StateUpdater.StatusFromCmdOrCondition`); jede Ladung ging, sobald sie bereit war, und keine wartete auf ein Fenster.
+  Mit der Option aus hielt `CooldownCheck` („Cooldown:ChargesKept“) sie bis kurz vor dem Überlaufen und ließ sie nur
+  in der Überhitzung frei, auch in keinem Fenster.
+- *Gemessen* (sein Mitschnitt vom 09.12.2026, ganz, der einzige mit eigenem Doppelschach; Zählung vom
+  16.12.2026): 512 Einsätze von Doppelschach und Schachmatt, davon 253
+  (49 %) unter einem Raidbuff der Gruppe auf ihm oder seinem Ziel oder unter dem Trank. 234 der übrigen fielen, als nach
+  einem Lademodell (drei Ladungen, 30 s, 15 s weniger je Blazing Shot oder Heat Blast) noch keine dritte Ladung drohte
+  [Schätzung: das Modell kennt die Ladungen zu Kampfbeginn nicht]. Die Fenster deckten 29 % seiner Kampfzeit (ohne die
+  Lieder des Barden 22 %), der Trank 3 %.
+- *Die Lieder des Barden:* Sie liegen als Aura von 5 s auf den Mitgliedern, die ständig erneuert wird (am Mitschnitt
+  alle Lieder mit 4,96 oder 5,00 s, die Raidbuffs mit 20 s), und `GroupBurstWatch` hat sie nie als Raidbuff geführt
+  (A977: zwölf erkannte Raidbuffs, kein Lied). Ein Fenster aus den beobachteten Raidbuffs schließt sie damit aus.
+- *Optionen.* (0) wie bisher. (a) Fenster offen, wenn ein Status, den `GroupBurstWatch` als Raidbuff eines anderen
+  Mitglieds beobachtet hat, auf dem Spieler liegt oder – bei einem Raidbuff auf den Gegner (Chain Stratagem, Dokumori) –
+  auf seinem Ziel, oder wenn der Spieler unter dem Trank steht (`Medicated`). (b) Das eigene Wildfeuer als Fenster.
+  (c) Jeder Status, der den Schaden des Spielers erhöht (`RaisesDamageDealt`, jede Quelle). (d) Die Burst-Uhr
+  (`BurstClock.InBurstNow`). (e) Der vorhergesagte Gruppenburst (`GroupBurstWatch.NextIn`).
+- *Abwägung.* (a) Stärke: liest, was jetzt auf dem Spieler liegt, keine Vorhersage; trägt jeden Raidbuff aller Jobs
+  aus ihrem Wirktext (K3), auch in Zufallsgruppen. Schwäche: Allein ohne Trank gibt es kein Fenster; dann gehen die
+  Ladungen kurz vor dem Überlaufen, so viele wie bisher. (b) Wildfeuer zählt nur Waffenfertigkeiten (Job-Guide), eine
+  Fähigkeit darin trifft nicht härter; was es mit dem Fenster der Gruppe teilt, liest (a) direkt. (c) Die Lieder und
+  das Tanzpartner-Finale liegen fast ständig an: Das Fenster stünde fast immer offen, und nichts würde gesammelt.
+  (d) Beim Maschinisten fragt die Rotation die Tinktur nur im Wildfeuer – derselbe Einwand wie (b). (e) Die Vorhersage
+  traf in seinen Inhalten 36 von 90 Mal auf ±5 s (A977). Die Lieder im Fenster (Gegenthese): Sie fehlen in (a) zu
+  Recht – ein Lied bringt 1 bis 3 %, und mit ihnen als Fenster sammelte der Maschinist in einer Gruppe mit Barde nie.
+- *Entscheidung:* (a), als allgemeine Größe `DamageWindowOpen` für jede Rotation. Der Maschinist gibt seine Ladungen
+  frei bei `IsOverheated` (Blazing Shot nimmt beiden je 15 s, ohne Verbrauch liefen sie über) oder `DamageWindowOpen`,
+  sonst hält `CooldownCheck` sie, bis alle Ladungen binnen des laufenden und des nächsten GCD voll wären
+  (`gcdCountForAbility: 1`): Doppelschach und Schachmatt laden gleichzeitig nach und laufen zusammen über; ein GCD
+  früher gibt ihnen zwei Webe-Plätze mehr neben Reassemble, Hypercharge, Wildfeuer und der Königin.
+- *Andere Jobs:* Wo die Rotationen des Forks `usedUp` an ein Fenster binden, lesen sie ihren eigenen Verstärker
+  (Dragoon Lance Charge, Rotmagier Embolden, Revolverklinge No Mercy, Paladin Fight or Flight, Krieger Inner Release,
+  Ninja Trick Attack; Suche über `RotationSolver/Rotations` ohne Churin, Beiruta, PvP und begrenzte Jobs, 16.12.2026);
+  ihr Fenster ist ihr eigener Buff, auf den die Gruppe ihren legt. Die übrigen Leser binden es an Bewegung oder eine
+  eigene Ressource (Weiser, Schwarzmagier, Samurai, Weißmagier). Ob sie
+  zusätzlich ein Fenster der Gruppe ohne den eigenen Buff nutzen, ist je Job zu prüfen (K6); gebaut ist es nur beim
+  Maschinisten, der keinen Verstärker für seine Fähigkeiten hat. Der Astrologe liest `usedUp: IsBurst` bei Astral Draw
+  ohne Wirkung: Astral Draw hat keine Ladungen (xivapi v2, 16.12.2026), `ChargesKept` greift erst ab zwei (Upstream,
+  a1013370d); unverändert.
+- *„Burst automatically“:* Ihr Text sagt, die Rotationen nutzten ihre Burst-Fähigkeiten, sobald sie bereit sind.
+  Doppelschach und Schachmatt sind keine – sie geben keinen Verstärker –, die Option bleibt unberührt.
+- *Falsifikation.* Kein Defekt? 234 Einsätze außerhalb jedes Fensters bei freier Ladung, gegen The Balance. Option
+  falsch? Ein Fenster fällt, während beide Ladungen leer sind – dann ist es dasselbe wie bisher; eine Ladung läuft über,
+  weil beide Plätze belegt sind – der Preis von höchstens einer Ladezeit, gegen den `gcdCountForAbility: 1` steht.
+  Ausgeliefert, und nichts ändert sich – warum? Allein ohne Trank, oder kein Mitglied legt Raidbuffs; dann gehen die
+  Ladungen kurz vor dem Überlaufen, so oft wie bisher. *Vorhersage* (von Hand am nächsten Mitschnitt mit eigenem
+  Doppelschach in einer Gruppe, gezählt wie am 09.12.): mehr als 49 % der Einsätze unter einem Raidbuff oder dem Trank;
+  wirkt es nicht, bleibt der Anteil bei der Abdeckung der Fenster durch Zufall.
+- *Prüfmittel:* keines. Die Wirkung zeigt nur ein Mitschnitt (Vorhersage oben); ein Skript, das die Zeile im Code sucht,
+  prüfte nur, dass sie steht, nicht dass sie wirkt.
+- *Kosten je Bild:* eine Schleife über die beobachteten Raidbuffs (je Kampf eine Handvoll) und die Status des Spielers
+  oder Ziels, einmal je Frage nach `AttackAbility`; nichts wird angelegt.
 
 ## Offene Punkte zu diesem Konzept
 

@@ -55,16 +55,15 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 
 	// K8 of the Crucible (concept 21, "Schaden dorthin, wo er am meisten bringt", A664).
 	[RotationConfig(CombatType.PvE, Name = "Use the board's damage items and buffs: each in the fight where it does the most, all of them in the final fight (Crucible only)",
-		Tooltip = "In a fight: on a board, a fang or Celestial Sand goes on a pack when it does at least as much here as "
-			+ "in the best fight still to come, and every damage item and buff in the final fight.\nOff: RSR uses none of these.")]
+		Tooltip = "In a fight: a fang or Celestial Sand goes on a pack doing at least as much as in any fight still to "
+			+ "come.\nEvery damage item and buff goes in the final fight.\nOff: RSR uses none of these.")]
 	private bool UseCrucibleDamageItems { get; set; } = true;
 
 	// K10 of the Crucible (concept 21, Campsite, A564, A661): who rests with you; resting stays your click.
 	[RotationConfig(CombatType.PvE, Name = "Pick who rests with you at a Crucible campsite (Crucible only)",
-		Tooltip = "In a fight: at a campsite, RSR selects the familiars that rest with you while your HP after the rest "
-			+ "still carry the heaviest way to the next campsite, each fight at the load measured for it - full HP where a "
-			+ "fight on those ways was never measured -, the most wounded first.\nResting stays your click.\nOff: RSR "
-			+ "selects nobody.")]
+		Tooltip = "In a fight: at a campsite, RSR selects who rests with you, the most wounded first; resting stays your "
+			+ "click.\nIt selects only while your HP after the rest still carry the heaviest way to the next campsite; an "
+			+ "unmeasured fight needs full HP.\nOff: RSR selects nobody.")]
 	private bool PickCampsiteRest { get; set; } = true;
 
 	// K10 of the Crucible (concept 21, Laden, A569): what to buy in a shop; buying stays your click.
@@ -90,11 +89,10 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 	// the team window; the team follows them. It replaces "Prefer familiars that lag
 	// behind in rank" (A579, A796), whose "off" carries over as Score.
 	[RotationConfig(CombatType.PvE, Name = "Goal of a Crucible run (also the three buttons of the team window)",
-		Tooltip = "In a fight: nothing. The team it recommends: Level gives the places to familiars below the board's cap; "
-			+ "Safe win takes the team that scores most at a size measured to carry on this board, familiars below the cap "
-			+ "only while it stays safe; Score takes the size with the most points that would have won more than half of the "
-			+ "board's counted runs.\nLevel and Safe win put safety before points; Score takes a risk while its chance to win "
-			+ "stays above one half.")]
+		Tooltip = "In a fight: nothing. Level gives the team's places to familiars below the board's cap.\nSafe win: the "
+			+ "highest-scoring team at a size measured to carry on this board, with familiars below the cap only while safe."
+			+ "\nScore: the size with the most points that would have won over half the board's counted runs; a risk Level and "
+			+ "Safe win avoid.")]
 	private CrucibleGoal CrucibleGoal { get; set; } = CrucibleGoal.Level;
 
 	// A804: "Prefer familiars that lag behind in rank" set off carries over as the goal Score, once.

@@ -15,6 +15,13 @@ are not reconstructed here.
 
 ## Unreleased
 
+### Added in RotationSolver: `CustomRotation.DamageWindowOpen`
+
+`public static bool DamageWindowOpen` tells whether a damage window is open now: a raid buff that another party member
+was seen to set in this fight lies on the player, or one that raises the damage an enemy takes lies on the current
+target, or the player is Medicated. The player's own raid buffs and the bard's songs do not count. `IsBurst` does not
+answer this: with `Burst automatically` on (the default) it is always true.
+
 ## 7.5.8.25+wsh1
 
 No public or protected member of a public type was added, changed or removed. Four changes alter behaviour that a

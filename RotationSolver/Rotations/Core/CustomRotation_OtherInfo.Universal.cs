@@ -23,6 +23,16 @@ public partial class CustomRotation
 		&& (ActionBasicInfo.CastStartBlockedNow(false) || ActionBasicInfo.NoCastFitsNow());
 
 	/// <summary>
+	/// A damage window is open: a raid buff another member was seen to set in this fight lies on the player, or one that
+	/// raises the damage an enemy takes lies on the current target, or the player is under a tincture (Medicated). An ability
+	/// charge spent there hits harder by the buff; one kept for it waits at most until the charges would overflow (concept 03,
+	/// "K6", A1078). The player's own raid buff and the bard's songs do not count.
+	/// </summary>
+	[Description("Damage window open")]
+	public static bool DamageWindowOpen => StatusHelper.PlayerHasStatus(true, StatusID.Medicated)
+		|| GroupBurstWatch.ActiveOn(Player, CurrentTarget);
+
+	/// <summary>
 	/// Whether a melee job's ranged attack should wait because the player is closing on his target: reaching the range of
 	/// the combo starter in t seconds, waiting pays while t &lt; GCD * (1 - ranged potency / starter potency) - the whole
 	/// sequence shifts by t and loses t / GCD of a melee GCD at the end, while the first GCD lands as a melee hit instead of
