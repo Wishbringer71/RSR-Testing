@@ -236,7 +236,7 @@ und FATEs „gut, wenn alle Gegner in der Nähe schnell zusammen kommen".
 - (2) Zwei Optionen nur für die Gewölbe, Heilung mit Schaden und Schaden, ab Werk an; der allgemeine Schalter bleibt
   daneben – gewählt.
 - (3) Wie (2), dazu die Zielwahl im Kampf der Gewölbe nur unter kämpfenden Gegnern (Teil von G3) – gewählt; über die
-  Zielart „Solo Deep Dungeons" ginge das nur allein und nur mit Umstellen der Zielart, die auch außerhalb gilt.
+  Zielart „Solo deep dungeons" ginge das nur allein und nur mit Umstellen der Zielart, die auch außerhalb gilt.
 - (4) Zusatzgegner schlafen (G4) – mit Flächenschutz und Zurückstellen des Schlafenden in der Zielwahl; ohne beides weckt
   RSR ihn selbst.
 - Rückbau: drei Optionen aus; nichts Gespeichertes hängt daran.

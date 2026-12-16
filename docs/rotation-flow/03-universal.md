@@ -1635,7 +1635,7 @@ Gegner und Frame: bis zu 32 Vergleiche gegen die Feindliste.
 Einstellung nicht selbst angriffe (`ObjectHelper.IsAttackable` lehnt ihn ab), wird auch von keiner Fläche getroffen – mit
 und ohne „Don't pull new enemies with AoE", außerhalb der Tiefen Gewölbe (dort entscheiden deren Optionen). Grund: Der Text
 der Einstellung sagt „Which enemies RSR attacks", und eine Fläche, die einen unbeteiligten Gegner trifft, greift ihn an;
-mit „Previously engaged targets (Non-Tanks)", seiner Einstellung (sein Hinweis, 18.11.2026), und mit der Voreinstellung in
+mit „Previously engaged targets (non-tanks)", seiner Einstellung (sein Hinweis, 18.11.2026), und mit der Voreinstellung in
 einer Gruppe wählte RSR einen solchen Gegner nie als Ziel, zog ihn aber als Nebenziel einer Fläche. Ein Gegner, den RSR
 trotzdem angriffe – eine Vorrangregel, ein Objekt wie die Wurzel in Dohn Meg –, bleibt treffbar; mit „All targets … (Tanks)"
 gilt nur der Schalter, wie bisher. *Quelle:* Daedalus v0.1.126 (ofnature/Daedalus fdb0811, 17.11.2026, Werkzeugquelle)

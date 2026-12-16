@@ -1612,7 +1612,7 @@ Einzelanteil in der Tabelle, nicht ihre Summe.
 
 **Ein anvisierbarer Gegner, den die Gegnerliste ausschließt, zählt ebenso** (A566). Die Gegnerliste
 (`AllHostileTargets`, Upstream) lässt einen Gegner aus, der einen Status der Unverwundbarkeitsliste trägt (oder das
-Symbol 15024), außer Sicht oder weiter als 48 y steht oder auf „No hostile names" steht: Er ist kein Ziel für Angriffe.
+Symbol 15024), außer Sicht oder weiter als 48 y steht oder auf der Liste „Don't target" steht: Er ist kein Ziel für Angriffe.
 Seine Casts treffen die Gruppe trotzdem, und `AreaCasters` nimmt nicht nur nicht anvisierbare Figuren dazu (A566) –
 sonst öffnete ein Boss hinter einer Unverwundbarkeit, der einen gelisteten Flächenangriff oder Tankbuster wirkt, keine Abwehr
 und keine Vorausheilung. Belegt ist die Lage in seinem Mitschnitt vom 26.10.2026 (Ultima-Waffe: Irdene Ewigkeit 32,7 s
@@ -1632,7 +1632,7 @@ Feindseligkeit. Darüber lesen die Tankbuster-Erkennung (`IsHostileCastingToTank
 die Vorhersage des Tankbuster-Plans (`TankbusterForecast`) und die Rückstoßerkennung (`AreHostilesCastingKnockback`).
 Für einen Helfer zählt nur ein gelisteter Tankbuster: Der Rückfall „ein Gegner wirkt auf sein eigenes Ziel" liest den
 Angriff eines anvisierbaren Gegners auf den, den er bekämpft, und ein Helfer hat daran keinen Teil. Den Rückstoß
-beantwortet RSR damit, wie der Text von „Automatically use Anti-Knockback role actions" zusagt, nach der Liste; der Weg
+beantwortet RSR damit, wie der Text von „Use anti-knockback actions" zusagt, nach der Liste; der Weg
 über BossModReborn tat das für angekündigte Rückstöße von Helfern schon vorher. Ein Rückstoß, den die Mechanik
 braucht, ist durch die Liste so wenig geschützt wie bei einem anvisierbaren Gegner; die Liste ist von Hand
 bearbeitbar.
@@ -2966,8 +2966,8 @@ Schlüssel ist die Aktion:
 **Zustand** heißt in den Reitern mit Revision: „confirmed in this game version" (eine saubere Messung der laufenden
 Version, Regel 4), „measured in this version, not cleanly yet", „taken over from game version …" oder „taken over from
 the file before the revisions", dazu „refuted: was …", wenn eine Widerlegung (Stufe 3) den Wert senkte, und
-„quarantined", wenn ein ungültiger Wert ruht (Regel 7). In den Sperren: „holds in this game version", „taken over, one
-try left", „taken over, try spent", „refuted"; beim Pyretisch-Wirken „holds spells" oder „refuted"; bei den schädlichen Casts „stopped" oder „refuted: not
+„quarantined", wenn ein ungültiger Wert ruht (Regel 7). In den Sperren: „holds in this game version", „taken over from an earlier version, one
+try left", „taken over, its try in this version spent", „refuted"; beim Pyretisch-Wirken „holds spells" oder „refuted"; bei den schädlichen Casts „stopped" oder „refuted: not
 stopped". Spielversion nicht
 lesbar: Der Kopf des Abschnitts sagt es, und jeder Zustand folgt Regel 7.
 

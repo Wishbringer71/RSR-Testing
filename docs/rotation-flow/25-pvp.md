@@ -64,7 +64,7 @@ Bestandsaufnahme umfasst Fork, Upstream und alles, was aus anderen Werkzeugen ü
      Commit setzte; A756): gilt in PvP wie in PvE, außer für die gemeinsamen Aktionen (unten, „PvP: Abfangen eigener
      Tastendrücke").
 3. *Nicht aufgehoben, meine Grenze:* Upstream sperrt in PvP die Steuerung von RSR durch andere Plugins über IPC, schaltet
-   RSR in PvP ab, solange „Auto PvP Series Grind" geladen ist, und wählt in PvP kein Ziel von selbst, wenn keines gewählt
+   RSR in PvP ab, solange „Auto PVP Series Grind" geladen ist, und wählt in PvP kein Ziel von selbst, wenn keines gewählt
    ist (Upstream 26.07.2025: „Enhanced target logic for botters"). Diese drei Sperren verhindern, dass RSR ohne
    anwesenden Spieler PvP-Partien spielt. Das ginge zulasten der anderen Spieler einer Partie, die gegen oder mit einem
    unbesetzten Platz spielen. Sie sind keine technische Notwendigkeit; ich hebe sie trotzdem nicht auf. Das Spiel eines

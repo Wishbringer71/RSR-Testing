@@ -656,7 +656,7 @@ Aktion (`ActionTargetInfo`: keine `IsDutyAction` auf einem Toten, `ObjectHelper.
   `Raise.CanUse` fragt das Spiel ohne Ziel (`GetActionStatus(ActionType.Action, ID)`), `CanBeRaised` nur die Zielart
   (`CanUseActionOnTarget`). Ein Heiler wirkte Swiftcast und Raise auf einen Toten, den Raise nicht aufhebt. Lehnt das Spiel
   den Zauber beim Auslösen ab, wählt RSR ihn im nächsten Bild wieder: Der GCD bleibt leer, solange der Tote liegt – mit
-  „Raise Player First" auch für jede Heilung; lässt es ihn wirken, kostet jeder Versuch 8 s und 2400 MP. Welches von
+  „Raise before healing or mitigating" auch für jede Heilung; lässt es ihn wirken, kostet jeder Versuch 8 s und 2400 MP. Welches von
   beiden das Spiel tut, ist von hier nicht messbar; beides ist Verlust, die Behebung gilt für beide.
 - *Im Kampf nachher:* Der Heiler heilt und greift weiter an, während der Tote liegt; hat er Revive oder Occult Raise,
   hebt er ihn damit auf. Ein Beschwörer oder Rotmagier verliert kein Swiftcast an einen Rezz, der nicht wirkt. Die

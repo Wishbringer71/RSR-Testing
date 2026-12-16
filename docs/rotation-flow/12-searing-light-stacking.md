@@ -570,7 +570,7 @@ Crimson Strike in 21 von 32 Runden an die Demi (sein Mitschnitt vom 26.10.2026);
 oben, weil Titans Sofortzauber die Webplätze frei lassen. `AddCrimsonCyclone`, ab Werk **aus**, überspringt laut seinem
 Optionstext und der Bedingung vor Crimson Cyclone in `SMN_Reborn` – `AddCrimsonCyclone ||
 GapCloserAllowed(Ziel, CrimsonCycloneDistance)` – die Distanzprüfung: Mit ihr springt RSR aus beliebiger Entfernung
-heran. Aus gilt die kleinere der beiden Grenzen `CrimsonCycloneDistance` (ab Werk 3 Yalm) und „Distance for moving"
+heran. Aus gilt die kleinere der beiden Grenzen `CrimsonCycloneDistance` (ab Werk 3 Yalm) und „Only use damaging gap closers within this distance"
 (`DistanceForMoving2`), außer bei gesetztem Vorwärts-Befehl und im Countdown (`GapCloserAllowed`, Konzept 23).
 
 **Gieß- und Wiederholzeiten** (Action-Tabelle über xivapi, 12.10.2026, und Job-Guide, 02.10.2026): Ruby Rite

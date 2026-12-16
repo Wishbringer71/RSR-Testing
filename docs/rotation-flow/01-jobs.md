@@ -147,7 +147,7 @@ verliert dadurch nichts.
 
 **Kardia folgt der Aggro (A567).** Kardion heilt seinen Träger, wenn der Weise bestimmte Schadenszauber landet (170
 Potenz je Treffer; Kardia ist eine Fähigkeit ohne Mana mit 5 s Wiederverwendung, Job-Guide und xivapi, 05.11.2026).
-Bisher ging Kardion auf den ersten Tank in Haltung nach der Liste „Kardia tank priority" (Upstream: Paladin, Krieger,
+Bisher ging Kardion auf den ersten Tank in Haltung nach der Liste „Kardia Tank Priority" (Upstream: Paladin, Krieger,
 Revolverklinge, Dunkelritter) und blieb dort, solange irgendein Mitglied das eigene Kardion trug – auch nach einem
 Tankwechsel, auf dem Tank, der keinen Schaden mehr nimmt. Seine Vorgabe (Konzept 07, „Vorgabe des Auftraggebers"):
 Hält der Tank die Aggro, hat er die Heilpriorität.
@@ -2189,7 +2189,7 @@ gilt für jeden Job.
   - *Haltezeile:* Liegt er bereit, mit mehr als einem Gegner in Reichweite, und kommt nicht, schreibt RSR einmal je
     Kampf und Art des Grundes (nicht je Wortlaut: der nennt den Abstand, der sich jeden Frame ändert; A528), woran es
     liegt – ausgeschaltet, AoE-Einstellung, kein erlaubtes Ziel (mit Abstand zum nächsten
-    Gegner, Nahkampfreichweite, Abstandseinstellung und „No new hostiles"), oder das Ziel erreicht nur einen Gegner.
+    Gegner, Nahkampfreichweite, Abstandseinstellung und „Don't pull new enemies with AoE"), oder das Ziel erreicht nur einen Gegner.
   - *Preis:* Dressur oder Axt kommen dann einen Platz später; ihre Abklingzeiten sind kurz, die 60 s des Ansturms laufen
     früher an. Steht er weiter als 3 y vom nächsten Gegner, kommt der Ansturm nicht, auch nicht als Einzelziel; das war
     vorher bis zur Abstandseinstellung möglich.

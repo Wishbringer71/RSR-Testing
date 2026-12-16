@@ -1648,7 +1648,7 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
   das zuletzt aufgefrischte Fenster des Bretts zeigt, das sie führt (A808, unten „Was du trägst"). Ein freier
   Ausrüstungsplatz wird nur angenommen, solange im Lauf kein solches Fenster gelesen ist; listet es zehn von zehn, kommt
   Ausrüstung nur über den Tausch (A1009, „Plätze über das Brett“).
-  *Fenster:* „RSR – Crucible treasure" mit der Empfehlung, dem Grund und einem Knopf „Take", der genau sie nimmt; ohne
+  *Fenster:* „RSR - Crucible treasure" mit der Empfehlung, dem Grund und einem Knopf „Take", der genau sie nimmt; ohne
   Klick nimmt RSR nichts (wie Laden und Kader, Entscheidung C, A533). Einstellung „Recommend what to take from a
   Crucible treasure or spoils" (seit A892 auch für die Beute, K17), ab Werk an.
   *Eine Skala für Ausrüstung und Gegenstände (A656; seine Fragen vom 07.11.2026 zu einem Schatz mit
@@ -2441,7 +2441,7 @@ bis 5 und die Meisterbretter am ersten Mitschnitt prüfen").
 - *Selbstprüfung beim Betreten:* Eine Zeile „crucible: … fights … read" nennt, wie viele Kämpfe und Gegner gelesen sind,
   und als Probe die Schwäche des ersten Gegners. Fehlt sie oder steht dort 0, ruhen die Regeln dieser Stufe, und die
   Zeile sagt es. Erkennt RSR einen Kampf, nennt eine Zeile die Anwesenden und die Kommenden mit ihrer Schwäche.
-- *K2, gebaut:* In der Hornwahl nach Lage (B3, unter „familiars by the situation") wird ein bereites Horn im Zyklus
+- *K2, gebaut:* In der Hornwahl nach Lage (B3, unter „Choose the battlehorn by the situation") wird ein bereites Horn im Zyklus
   übersprungen, dessen Begleiter die Schwäche eines kommenden Gegners trifft und keine der Anwesenden. Das gilt nur,
   solange ein anderes, nicht gehaltenes Horn bereit ist; sonst kommt er wie bisher (Falsifikation oben). Erscheint ein
   Kommender, dessen Schwäche ein bereiter Begleiter trifft, wird dieser zuerst gerufen – nach Gefahr (B1) und dem
@@ -3502,7 +3502,7 @@ on a pack once a fight, all of them in the final fight (Crucible only)".
 **Stufe 4, zweiter Teil: K7, Kader auf Wunsch** (A563, gebaut; Entscheidung C, A533):
 - *Wann:* Das Teamfenster des Crucible ist offen – `AgentXBMPetParty` aktiv, nicht im Hornfenster (`Mode` 2), mit
   einem Brett in `ContentId` (Daedalus 74659a6, `CrucibleRosterLoader`, aus dem Spielbetrieb), und nicht auf einem
-  Brett. Dann zeigt RSR ein Fenster „RSR – Crucible team" mit der Empfehlung und einem Knopf „Apply"; ohne Klick ändert
+  Brett. Dann zeigt RSR ein Fenster „RSR - Crucible team" mit der Empfehlung und einem Knopf „Apply"; ohne Klick ändert
   es nichts. *Nicht auf dem Brett* (seine Meldung, 06.11.2026, A634): Der Kader steht für den Lauf fest, aber derselbe
   Agent ist dort an der Campsite (`Mode` 4), beim Füttern (3 bis 5) und zwischen den Kämpfen (6) aktiv; RSR bot den
   Wechsel um 17:35 und 17:38 an, das Spiel nahm ihn nicht („The game did not remove Treant"). Daedalus'

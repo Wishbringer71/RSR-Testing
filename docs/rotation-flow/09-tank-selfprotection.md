@@ -165,7 +165,7 @@ Bündel, auf dessen Druck die Rotation nur hoffen kann, ist nicht „ohne Risiko
 wird aus Z3 Z4.
 
 **Wann zurückgehalten wird:** nur mit „Spend only …" und nur, wenn c das einzige bekannte Wirken auf dich ist – kein
-zweites Wirken auf dich, gemessen oder nicht, und keine BossModReborn-Vorhersage vor c (bei „Use BMR timeline", gleich
+zweites Wirken auf dich, gemessen oder nicht, und keine BossModReborn-Vorhersage vor c (bei „Use BossModReborn's timeline for proactive mitigation", gleich
 wie weit voraus). Ein Tankbuster-Marker auf dir, während c läuft, gilt als der von c. Z1 hält auch neben einem zweiten
 Wirken zurück, wenn die Deckung über jedes Wirken reicht.
 

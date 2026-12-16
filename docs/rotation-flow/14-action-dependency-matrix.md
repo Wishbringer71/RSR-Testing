@@ -158,7 +158,7 @@ beendet es seinen eigenen Kanal also mit dem nächsten GCD oder der nächsten F�
   oder BossMod-Raidwide im Fenster). Die Sperre hält GCD und Fähigkeiten, solange der Treffer aussteht
   (`DataCenter.AreaHitPending`: das Flächensignal oder ein BossMod-Raidwide im Fenster, auch in den
   letzten 0,6 s, in denen das Signal schon losgelassen hat); danach beendet die nächste Aktion den
-  Kanal. So verlangt es der Einstellungstext („during AOE mitigations"). Der Treffer ist angekündigt,
+  Kanal. So verlangt es der Einstellungstext von „Don't break Passage of Arms" („is up for AoE mitigation"). Der Treffer ist angekündigt,
   die Wahrscheinlichkeit also hoch; die Sperre kostet GCDs bis zum Treffer — das trägt seine
   Präzisierung, und ab Werk an steht sie nach seiner Regel für Voreinstellungen (A250). Ohne Sperre
   schützt die Aktion niemanden, wenn der Treffer nach RSRs nächster Aktion landet — spätestens nach
@@ -520,7 +520,7 @@ Unverwundbarkeit, ein Kanal –, lohnt nur, solange es etwas zu treffen gibt.
   ihren gemeinsamen LP-Verlust je Sekunde (Anteil je Sekunde mal maximale LP aus der LP-Historie, `TimeToKillTracker`).
   Das ist die Zeit, bis der letzte fällt, wenn dein Schaden und der der Gruppe nach jedem Fall auf die übrigen geht.
   Unbekannt, solange kein Gegner einen gemessenen Verlust hat; dann lässt jeder Leser die Aktion durch wie bisher.
-- **Leser:** die Restzeit-Sperre jeder Aktion („Time-to-kill threshold required for this action to be used",
+- **Leser:** die Restzeit-Sperre jeder Aktion („Time to kill needed to use this action",
   `BaseAction`), `IsLongerThan` (Ninja, die Heilsperre am Kampfende), Doton, Flamethrower, die Bereitschaft der
   Unverwundbarkeit. Sie lesen nicht den Mittelwert der Restzeiten aller Gegner (`AverageTTK`, Upstream; A591). Der
   Mittelwert beantwortet „wann fällt der durchschnittliche Gegner", nicht „wann fällt der letzte":
