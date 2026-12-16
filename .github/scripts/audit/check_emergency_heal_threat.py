@@ -224,7 +224,7 @@ SET_SOURCES = (
 # fire for as long as the party stays out of combat.
 SET_CLEAR = re.compile(r'DataCenter\.TargetedPartyMembers\.Clear\(\)')
 
-# The other rule in this file that used to decide on an invented number. The user's bound on the
+# The other rule in this file that used to decide on an invented number. The bound on the
 # Sanctus hold is that the incoming damage must stay manageable; that was a made-up enemy-output
 # figure and is now the measured question "does anyone actually fall inside the GCD this costs".
 # Losing the call puts the invented number back in charge, and the optional ceiling must stay off by

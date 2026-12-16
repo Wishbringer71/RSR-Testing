@@ -572,7 +572,14 @@ eigene Vorhersage („save-retry-ends“, A1034): Auf jeden Neuversuch folgt „
   „his maximum HP“, „the user's own setting“, ein Konzeptverweis mit deutschem Titel, ein Lesedatum einer Quelle, ein
   Zeichenkettenliteral und Python-Daten nicht. *Grenze:* Eine Zuschreibung ohne Schlüsselwort („as asked on 12.10.“,
   „the reason is the user's“) findet kein Muster; eine Handsuche über den Baum mit weiteren Wörtern
-  (user, owner, request, proposal, reported, datierte Angaben) ergänzte die Muster am 11.12.2026 (A1051). Aufwand: ein Skript ohne Build, unter einer Sekunde.
+  (user, owner, request, proposal, reported, datierte Angaben) ergänzte die Muster am 11.12.2026 (A1051). Die Muster
+  lesen je Zeile: Eine Zuschreibung, die über den Zeilenumbruch läuft („the adaptation the user / asks for“), findet
+  keines. *Nachbefund (16.12.2026, A1076):* 17 Zeilen in neun Dateien schrieben Regeln weiter einer Person zu, in Formen,
+  die kein Muster kannte – „the user states“, „the user had called“, „The user's bound“, „is the user's too“, „his
+  ranking“, „a figure I invented“ –, vor allem an der Holy-Regel des Weißmagiers und der Frage, ob jemand im Fenster
+  eines Einschubs fällt. Die Muster tragen diese Formen jetzt, der Selbsttest dazu ihre Gegenstücke: „the user set“ für
+  einen Wert der Einstellung, „the user's enmity“ und „the user's single-target mitigation window“ für den Spieler im
+  Kampf. Aufwand: ein Skript ohne Build, unter einer Sekunde.
 
 ### Spieldaten lesen: gemeinsame Bibliothek oder direkt
 

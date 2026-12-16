@@ -74,7 +74,7 @@ public static partial class ObjectHelper
 	/// Is anybody in the party going to fall before a heal decided on now could reach them?
 	/// </summary>
 	/// <remarks>
-	/// The user's bound on every rule that yields a GCD: suspending something is only right while
+	/// The bound on every rule that yields a GCD: suspending something is only right while
 	/// the incoming damage is still manageable. Manageable is not a number of enemies and not a sum
 	/// of their output - it is whether the group holds, and that is measured rather than set.
 	///
@@ -90,8 +90,8 @@ public static partial class ObjectHelper
 	///
 	/// It answers for the whole party rather than for the tank alone, which is deliberately
 	/// conservative: a damage dealer standing in fire blocks the hold even though the stun would not
-	/// have helped him. The cost of that is one GCD of stun stretching, and the user's standing
-	/// order puts the group's survival ahead of output.
+	/// have helped him. The cost of that is one GCD of stun stretching, and the group's
+	/// survival ranks ahead of output.
 	/// </remarks>
 	internal static bool AnyPartyMemberFallingWithinHealWindow()
 	{

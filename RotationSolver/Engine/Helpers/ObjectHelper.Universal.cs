@@ -415,8 +415,8 @@ public static partial class ObjectHelper
 	/// Why it matters for the thing being built rather than for the statistic: a forecast that runs
 	/// optimistic is worse than none, because the rule hanging on it would step in too late. With
 	/// the bias measured, the same forecast divided by it is the corrected one, and the correction
-	/// costs no configured value - it comes out of the observation. That is the adaptation the user
-	/// asks for in the other concepts as well: assume, watch, correct.
+	/// costs no configured value - it comes out of the observation. That is the adaptation the
+	/// other concepts use as well: assume, watch, correct.
 	///
 	/// Only falls are compared. A rising ratio means healing reached the target, which says nothing
 	/// about how well the fall was predicted, so those samples are skipped rather than folded in as
