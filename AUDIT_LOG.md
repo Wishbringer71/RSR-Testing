@@ -32257,6 +32257,17 @@ verhindert den zweiten.
 - *Lauf am Stand:* seit 7.5.8.25+wsh1 eine Änderung (`DamageWindowOpen`, A1078), in `CHANGELOG.md` genannt.
 - *Prüfgrad:* Prüfskript mit Selbsttest beider Seiten, Gegenprobe an den Releases aus A1063.
 
+### A1081 · Auftragsende 16.12.2026: Upstream-Abgleich und Quellen (16.12.2026)
+
+- *Upstream:* beide Remotes geholt; `upstream/main` ohne neue Commits seit dem letzten Abgleich, `main` gleichauf.
+- *Quellen (`check_source_updates.py`, 45):* zwei bewegt, 42 aktuell, eine unerreichbar (Landelor/XelsCombatAI, wie
+  zuvor). NightmareXIV/ECommons 0c175f096 → 8669f3d44: `EzPatchWithPointer` und `MemoryProtectionInfo`, Version
+  3.2.1.30; RSR nutzt `EzPatchWithPointer` nicht und bindet 3.2.1.30 schon ein (`check_package_updates.py`: 0 Befunde).
+  dajoey/lalalazy b78c09fa0 → ef4f3e445: PvPSolver portiert Upstreams 5c0ae7580 (in RSR seit A1068) und setzt in
+  `RandomDelay` das Zurücksetzen vor das Lesen des Bereichs; RSR hat diese Reihenfolge schon
+  (`RotationSolver/Engine/Data/RandomDelay.cs`). Sonst Fensterbibliothek und Versionen. Keine ändert RSR; beide
+  aufgezeichnet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

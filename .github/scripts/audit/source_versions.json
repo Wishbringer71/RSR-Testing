@@ -33,7 +33,7 @@
   },
   {
    "repo": "dajoey/lalalazy",
-   "commit": "b78c09fa077e7c1487b0f380a191d18a91fde587",
+   "commit": "ef4f3e44569ca366b6ad069e29e09c90d2721f69",
    "date": "2026-12-16",
    "use": "GluttonyCombo, LazyCrucible: Crucible-Aufzeichnungen, Sanduhr, Futter (A674, A679)"
   },
@@ -105,8 +105,8 @@
   },
   {
    "repo": "NightmareXIV/ECommons",
-   "commit": "0c175f096d40f4bb339835185d4dff2988848dc3",
-   "date": "2026-12-12",
+   "commit": "8669f3d44c113c54b0fa1e22f9338be6ad634c01",
+   "date": "2026-12-16",
    "use": "Client-API"
   },
   {
