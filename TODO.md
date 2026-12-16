@@ -26,6 +26,13 @@ konzeptverbesserungen durchgehen, audit, codereview. dann wieder todo abarbeiten
 der Beastmaster-Vorrang, dann jeder übrige Punkt dieser Liste, dann die Konzepte auf Verbesserungen, ein Audit und ein
 Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge, jeder Schritt im vollständigen Loop.
 
+Laufender Auftrag und seine Reihenfolge (16.12.2026, sein Wort: „halte dich an die reihenfolge der vorherigen befehle:
+konzepte in sich selbst, dann code mit konzepten abgleichen und nicht immer alles miteinander vermischen! trial & error
+ist untersagt“): (1) alle Konzepte einzeln auf Fehler prüfen, ohne Code; (2) Audit je Konzept; (3) Code gegen die
+berichtigten Konzepte; danach, jeweils getrennt und in dieser Folge, die Punkte unter „Offene Arbeit“, die sein Datum
+16.12.2026 tragen: die Frage zu den Herkunftsangaben in den Regeln, der Limit Break bei Shinryu, die überflüssigen
+Heilungen, zuletzt die Plugins, die einen Limit Break verhindern können.
+
 ## Defekte
 
 ### Pictomancer: Farbgrenze unter Hyperphantasia · N
@@ -46,6 +53,32 @@ Kampf; jede solche Angabe kostet Kontext in jeder Sitzung. Nächster Schritt: ih
 eine Entscheidung beim Arbeiten ändert, welche nicht); danach, was er dazu aufträgt. Maßstab: `regeldateien.md`
 („Jede Regel hier ändert eine Entscheidung beim Arbeiten“).
 
+### Limit Break bei Shinryu (Unreal) wird nicht ausgeführt · N
+
+Sein Auftrag vom 16.12.2026, mit „danach“: „herausfinden, warum der limitbreak bei unreal shinryu immer noch nicht
+funktioniert. was ihn daran hindert, ausgeführt zu werden.“ Lage (seine Angabe): Beschwörer auf dem Rücken von
+Shinryu, der Limit Break soll auf Shinryu in der Mitte gehen und ihn samt beiden Flügeln treffen. Im Kampf: Der
+Limit Break fällt nicht, die Phase dauert länger oder scheitert. Material: seine Uploads vom 16.12.2026
+(ACT-Mitschnitte, `DefenseTrace.log`, Plugin-Konfigurationen). Nächster Schritt: Ursache am Mitschnitt und an der Spur
+belegen, erst dann Konzept 03 („Limit Break allein“), dann Code.
+
+### Überflüssige Heilungen: Schwelle, Umfang, Mana und oGCD-Vorrat · N
+
+Sein Auftrag vom 16.12.2026: „generell mal prüfen, wieviele heilungen überflüssig waren. ich habe heilungen gesehen,
+obwohl alle gruppenmitglieder über den schwellenwerten lagen. ich habe glockenspiel gesehen, wo ein einfacher
+gruppenhot ausgereicht hätte. heilungen nach heilschwelle und umfang beurteilen. es muss manaeffizient sein, darf aber
+auch die ogcds nicht sinnlos verschwenden, da man diese für spontane heilungen benötigt“. Im Kampf: verschwendetes
+Mana und verbrauchte Fähigkeiten, die bei einem plötzlichen Treffer fehlen. Material: die Uploads vom 16.12.2026.
+Nächster Schritt: jede Heilung der Mitschnitte gegen die Heilschwellen und den Bedarf messen (Überheilung, Stand der
+Gruppe davor, kleinstes ausreichendes Mittel), dann Konzept 07 und 08, dann Code.
+
+### Plugins, die einen Limit Break verhindern können
+
+Sein Auftrag vom 16.12.2026, „am ende“: Recherche, welches der bei ihm aktivierten Plugins (seine
+`dalamudConfig.json`, Plugin-Konfigurationen) einen Limit Break verhindern kann, am Fall des Beschwörers bei Shinryu
+(Unreal). Nächster Schritt: Liste der aktivierten Plugins aus dem Upload, je Plugin am Quelltext prüfen, ob es
+Aktionen abfängt, sperrt oder Ziele ändert.
+
 ### Maschinist: Reassemble unter liegendem Buff und im eigenen Trankfenster · N
 
 Konzept 17 verwirft „im liegenden Gruppenbuff Reassemble auch auf Drill“ (O5) nur mit der Größe des Gewinns, ohne
@@ -54,6 +87,20 @@ held for a pot window at two minutes“) – beides hängt nicht am Verhalten an
 Reassemble mehr im Buff je zehn Minuten (O5, Modell); für den Trank nicht gerechnet. Nächster Schritt: voller Loop am
 Modell (`reassemble_buff_model.py`, um das Trankfenster erweitert; mehrere Ziele, weil Chain Saw und Excavator den
 garantierten Treffer auf mehrere legen), dann Konzept 17, dann Code.
+
+### The Blackest Night im Pull: Sperre für jede Minderung, offene Lagen · N
+
+Konzept 10 nennt als Umfang seiner Vorgabe („steht die Barriere, keine Schadensminderung“, Gruppenpull) jede eigene
+Minderung ohne Überlebensgrund; gebaut sind nach dem Konzept nur Reflexion und Abtausch. Im Kampf: Fällt nach der
+Barriere Dark Mind, Oblation oder Dark Missionary, braucht sie mehr Strom zum Bruch und läuft eher aus – 3000 MP ohne
+Dark Arts. Nächste Schritte, in dieser Folge: (1) in Schritt 3 am Code messen, was bei stehender Barriere fällt, und die
+Sperre auf Oblation auf sich, Dark Mind und Dark Missionary ausdehnen; (2) die Regel für die Minderungen anderer Jobs
+auf dem Träger im Loop prüfen (Stufen „alle“ und „Rolle“); (3) die Spurzeilen „broke (Dark Arts)“ gegen ausgelaufene
+Barrieren in seinen Uploads auswerten – sie beantworten die tragende Annahme der Messung (Pullende, Ende einer
+Betäubung) und die Dauer seiner Pulls; (4) offene Lagen im Loop: die Barriere auf die Auto-Angriffe eines Bosses, die
+Barriere im Countdown als zweiter Tank oder gegen schwache Auto-Angriffe, die Barriere bei einem gemessenen Tankbuster
+außerhalb des billigsten Bündels (sie kostet beim Bruch keine MP), die Barriere unter einer großen Minderung, wenn der
+gemessene Strom sie trotzdem bräche (berührt seine Vorgabe „allein“ – nur als Vorlage). Konzept 10.
 
 ### Begegnungsspezifische Sonderfälle von Upstream ungeprüft · N, U
 

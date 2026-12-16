@@ -32518,6 +32518,75 @@ verhindert den zweiten.
 - *Prüfgrad:* Lesen gegen Quellen und Archiv, Rechnungen am Modell nachgerechnet; kein Code gelesen (Schritt 3). Die
   Berichtigungen hat kein zweiter Leser gesehen.
 
+### A1087 · Alle Konzepte einzeln auf Fehler geprüft, Schritt 1: Konzepte 05, 10 und 16 (16.12.2026)
+
+- *Auftrag und Verfahren:* wie A1086 (jedes Konzept einzeln, ohne Code, je Thema Antithesen; Berichte im Notizordner).
+  Konzept 05 und 16 selbst gelesen; Konzept 10 von einem Hilfsagenten (39 Themen, 24 Befunde), jeder Befund danach von
+  mir an Konzepttext, Archiv und Quelle geprüft. Keine Prüfrunde im Sinn von „Prüfgrad“: angeordnete Neuprüfung, nicht
+  die eine Runde vor einer Auslieferung.
+- *Konzept 05 (Aktions-Abdeckung).* (1) Die Handzählung vom 05.09.2026 widersprach sich: 1076 PvE-Aktionen in 22
+  Jobklassen, 879 in der Hauptrotation verwendet, 20 nur in einer ExtraRotation, 177 nirgends; die Klassen der 177
+  summierten sich aber auf 193 (Limit Breaks 63, Pet-/Automaton-Aktionen 49, Stance-Abbruch 4, Morph-Platzhalter 3,
+  Rest 74). Sie stand nur im Konzept und ist hier festgehalten; das Konzept nennt jetzt die erzeugte Matrix
+  (`docs/action-matrix/README.md`, von `--check` gehalten) und keine gezählte Zahl. (2) Die Klassentabelle stand
+  doppelt, in 05 mit vier und in 14 mit fünf Klassen; 05 nennt die fünf im Satz und verweist auf 14, „Antwort“. (3) Der
+  Erzeuger der Matrix schrieb je Job „RSR castet keine PvE-Limit-Breaks (Konzept 05)“ gegen Konzept 03, „Limit Break
+  allein“; Text im Erzeuger berichtigt, 47 Dateien neu erzeugt. (4) „Der Fork hat sie schon zweimal getroffen“
+  (veraltete Annahme nach einem Upgrade): kein Fall im Archiv gefunden (gesucht: High Thunder, Thunder, Statusliste,
+  Upgrade; Zeilen 1 bis 700 des Archivs), Zählung gestrichen. (5) Bloße Verweise („Zielkonzept, C1“, „Archiv #69“)
+  durch Abschnittstitel ersetzt. Eigener Fehler beim Berichtigen: „die Matrix führt die Limit Breaks nicht“ – sie führt
+  sie je Job in einem eigenen Abschnitt außerhalb der Zählung; vor dem Commit berichtigt.
+- *Konzept 16 (xivanalysis-Katalog).* Quellenstand je Teil genannt (Regel für Regel am 25.09.2026, messbare Regeln am
+  08.11.2026, deb2253); Beschwörer-Zyklus mit der Demi-Beschwörung als GCD gerechnet (55,5 s, 4,5 s Rest); Absatz zum
+  Maschinisten an Konzept 17 angeglichen; Fenstererwartungen als gemessen geführt (Konzept 14, dritter Durchgang);
+  Überschrift „Jobs in seinem Schwerpunkt“ in „Beschwörer, Weißmagier, Krieger, Maschinist: Regel für Regel“ umbenannt
+  (er spielt alle Kampfjobs), Verweis in Konzept 14 nachgezogen.
+- *Konzept 10 (The Blackest Night), berichtigt:*
+  - Widerspruch zu Konzept 09 (hoch): 10 sagte, beim Tankbuster gelte keine Bedingung und Stapeln sei richtig; 09 hält
+    bei einem gemessenen Tankbuster alles außerhalb des billigsten Bündels zurück, die Barriere eingeschlossen. 10 nennt
+    jetzt beide Fälle (gemessen: der Plan; ungemessen: sofort). Seine Aussage vom 10.09.2026 („Stapeln ist korrekt“,
+    A47) steht neben seiner späteren („gilt immer das geringste notwendige mittel“, Konzept 09); offen als Lage im TODO.
+  - Umfang der Sperre: Seine Vorgabe sagt „keine Schadensminderung“; das Konzept beschrieb nur Reflexion und Abtausch.
+    Jetzt: jede eigene Minderung ohne Überlebensgrund (dazu Oblation auf sich, Dark Mind, Dark Missionary); große
+    Minderung und Schutzwall folgen Konzept 09, „Die Abwehr im Pull“. Gebaut ist nach dem Konzept nur der alte Umfang –
+    Defekt im TODO, Code in Schritt 3.
+  - Falsche Begründungen: „jenseits der Linie, ab der die Barriere nicht mehr aufgezehrt wird“ – eine solche Linie
+    gibt es nicht, der Bruch hängt am absoluten Strom; die Sperren unter großer Minderung und Verlangsamung stehen auf
+    seiner Vorgabe „allein“ (A47), der Preis ist genannt. Verlangsamung +20 % lässt 83 % der Angriffe (C57), nicht 80.
+    „95 Sekunden“ gilt nur nacheinander gelegt und ab Stufe 98. Stärkegrenze je Status, nicht das Produkt (drei
+    schwache zusammen 27 %).
+  - Rechnung: Die Tabelle der Lücken zwischen zwei Betäubungen nannte 1,5 s und „einen GCD plus 1,5 s“, getragen von
+    der GCD-Frist; nach den Zeiten in Konzept 08 sind es 0,5 s sowie 1,0 und 0,5 s, getragen vom sichtbaren Wirken.
+  - Fehlende Lage: der Zeitverlauf eines Pulls mit Abtausch und Weißmagier (Verlangsamung, dann Betäubungskette, dann
+    Barriere, rund 30 bis 40 s, als Schätzung); „ein Zustand, in dem beide warten, ist nicht erreichbar“ gilt nur für
+    Betäubung und Barriere. Die Messung hieß „Garantie“; sie ist eine tragende Annahme mit zwei Lagen, in denen sie
+    versagt (Pullende, Ende einer Betäubung), Messweg im TODO.
+  - Opener: „Dark Arts steht zum Kampfbeginn bereit“ gilt nur, wenn die Barriere bis +4 s bricht; Preis genannt,
+    Kriterium offen (TODO).
+  - Der Wiederbelebte: Abwägung um den Spiegelfall (handelt er nicht, liegen 5 von 7 s auf einem Unverwundbaren) und
+    um Option (d) ergänzt; Entscheidung (a) bleibt, begründet mit der gefährlichen Lage (frühe Aktion bei niedriger
+    Gesundheit). „Immer unter der Schwelle“ war aus Median und kleinstem Wert nicht belegt.
+  - Spieltatsachen: Edge of Shadow 460 Potenz, nicht 600; Sanctus ist nicht der einzige Flächenzauber des Weißmagiers
+    (Glare IV, Afflatus Misery); Variant Ultimatum gehört zu den Variant-Gewölben, nicht zu Occult Crescent; The
+    Blackest Night ist nicht die einzige Barriere mit Anteil im Wirktext (Manaward 30 %, Shake It Off 15 %); vor ihr
+    stehen Crest of Time Borrowed und die Tempera-Schilde.
+  - Verweise ohne Inhalt (C9, C10, C18, A157) ausgeschrieben; „drei Stellen wirken die Fähigkeit“ auf fünf Wege
+    berichtigt; „zusätzlich Gesundheit ≤“ als Oder gefasst, „engste Stufe“ durch „bedingte Stufe“ ersetzt.
+- *Nicht übernommen aus dem Agentenbericht, mit Grund:* (B2, B3) die Sperren unter großer Minderung und Verlangsamung
+  und „Reflexion zuerst“ aufzuheben – beide gehen auf seine Angaben vom 10.09.2026 zurück („allein stehen“, A47;
+  „Reflexion und Abtausch zuerst“, A46, A53); berichtigt sind ihre Begründungen, die Regel bleibt, die Frage steht als
+  Vorlage im TODO.
+- *Quellen, am 16.12.2026 gelesen:* The Balance, Dark Knight Basic Guide („Last Updated: 14 Aug, 2026“, „Patch
+  Applicable: 7.5“), wörtlich, über direkten Abruf der Seite; xivapi v2 `ActionTransient` 16470, 29730, 37009, 16535,
+  7393, wörtlich; Archiv A45 bis A51, A53, A157, A340, C9, C10, C18, C57; Konzepte 08, 09, 13 an den genannten Stellen.
+- *Für Schritt 3 vorgemerkt (Aussagen der Konzepte über den Code, hier nicht geprüft):* Konzept 05 – Datenquelle,
+  `Use()`/`AdjustedID`, beide Dispatch-Ebenen, Bewegungstabelle (die Sammelzeile nennt keine Aktion je Job). Konzept
+  10 – was bei stehender Barriere fällt; ob „Reflexion erledigt“ eine abgeschaltete oder zurückgehaltene Reflexion
+  einschließt; ob die Sanctus-Rückhaltung Bosse ausnimmt und eine Barriere für einen Tankbuster nicht hält; die
+  Gegnerzahl der Heilerseite.
+- *Prüfgrad:* inhaltliche Prüfung am Text, Rechnungen nachgerechnet, Spieltatsachen an xivapi und The Balance; kein
+  Code gelesen, keine Laufzeitbeobachtung. Die Berichtigungen an Konzept 10 hat kein zweiter Leser gesehen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
