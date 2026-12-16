@@ -32238,6 +32238,25 @@ verhindert den zweiten.
   rechnet über `TimeSpan.FromSeconds`; `check_emergency_heal_threat.py` prüft diese Form, sein Selbsttest bricht sie.
 - *Prüfgrad:* Prüfskripte (78 Schritte, 0 Fehlschläge), Compile.
 
+### A1080 · Changelog-Prüfung der Paketoberfläche (16.12.2026)
+
+- *Anlass:* offene Arbeit im TODO, „Changelog-Prüfung der Paketoberfläche“ (A1063: zwei Releases ohne ihre Einträge,
+  die Textregel zweimal gebrochen).
+- *Anforderung:* Konzept 20, D10, mit verworfenen Wegen (Vergleich der gebauten Bibliotheken, Textregel allein).
+- *Umgesetzt:* `check_changelog_surface.py`: Diff der Deklarationszeilen unter `RotationSolver/` zwischen dem letzten
+  Fork-Release-Tag und HEAD; gezählt wird eine Zeile mit `public` oder `protected` (nicht `private protected`) in
+  öffentlichen, nicht versiegelten Typen, auch ein `override`, nicht ein weiterer Teil eines partiellen Typs; Herkunft
+  Fork, wenn weder `upstream/main` noch der gemergte Upstream-Stand die Zeile hat (Hinzufügung) oder der gemergte Stand
+  sie noch hat (Entfernung); verschobene Zeilen heben sich auf. Jeder Name muss in `CHANGELOG.md` oberhalb des
+  Abschnitts des letzten Releases stehen. Schritt in `build.yaml` (Pre-Push-Gate); `release-texte.md` nennt die
+  Durchsetzung und ihre Grenze.
+- *Gegenprobe an A1063:* von 7.5.8.12+wsh2 bis 7.5.8.19+wsh1 findet es genau die dort von Hand gefundenen Deklarationen
+  (`TankRangedPickUp`, `CrucibleSellAdvice`, `CrucibleShopSells`, `ProvokeGCD` in vier Tank-Basisklassen) und nichts von
+  Upstream. Die erste Fassung fand dabei weitere Teile partieller Klassen, nannte `record struct` „struct“, übersah die
+  Overrides und zählte von Upstream später geänderte Fenstermember als Fork; jeder Fall steht jetzt im Selbsttest.
+- *Lauf am Stand:* seit 7.5.8.25+wsh1 eine Änderung (`DamageWindowOpen`, A1078), in `CHANGELOG.md` genannt.
+- *Prüfgrad:* Prüfskript mit Selbsttest beider Seiten, Gegenprobe an den Releases aus A1063.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

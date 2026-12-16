@@ -170,6 +170,7 @@ nachgeprüft (Umfang je Datei und Prüfgrad: A1076). Die Defekte fallen in diese
 | D7 | Eine aus dem Code gezählte Zahl steht in keinem Dokument außer dem Archiv, außer eine Prüfung hält sie | Textregel in CLAUDE.md, „Bevor ich etwas als fertig melde“ | – nicht maschinell entscheidbar: eine Zahl des Spiels (Potenz, Dauer) ist von einer gezählten nicht zu trennen |
 | D8 | Eine Tatsache steht einmal; jede andere Stelle verweist auf sie | Textregel (`konzepte.md`) | – nicht maschinell entscheidbar: dieselbe Tatsache in anderen Worten findet keine Textsuche |
 | D9 | Ein Upstream-Sync lässt die Prüfungen D1 bis D6 laufen | Pre-Push-Gate, das sie samt der übrigen Prüfungen ausführt | – |
+| D10 | Jede Änderung des Forks an einer öffentlichen oder geschützten Deklaration eines öffentlichen Typs unter `RotationSolver/` seit dem letzten Fork-Release nennt ihren Namen in `CHANGELOG.md` oberhalb des Abschnitts dieses Releases (A1063, A1080) | `check_changelog_surface.py`, im Pre-Push-Gate; ein Release geht nur von einem gepushten Commit aus | eine Änderung, deren Deklaration über mehrere Zeilen läuft und deren erste Zeile gleich bleibt; geerbtes Verhalten ohne geänderte Deklaration; ob der Eintrag stimmt |
 
 **Warum so:**
 
@@ -182,6 +183,15 @@ nachgeprüft (Umfang je Datei und Prüfgrad: A1076). Die Defekte fallen in diese
   fremdem Namen oder Text; dafür altert kein Eintrag still, weil ein Eintrag ohne Nennung selbst scheitert. Gewählt.
 - *C – Tatsachen aus dem Code erzeugen:* trägt für Tabellen, die schon erzeugt werden (Aktionsmatrix); für Prosa
   nicht. Für gezählte Zahlen gilt deshalb D7: nicht abschreiben.
+
+- *D10 – Paketoberfläche im Changelog:* Ein Autor einer abgeleiteten Rotation erfährt eine Änderung an der
+  Oberfläche nur aus `CHANGELOG.md`; zwei Releases gingen ohne ihre Einträge hinaus (A1063), weil die Pflege an keiner
+  Prüfung hing (U1). Gemessen wird am Diff der Deklarationszeilen zwischen dem letzten Fork-Release-Tag und dem Stand:
+  eine Zeile, die der Fork hinzufügte oder entfernte (nicht in `upstream/main` gleich vorhanden oder gleich entfernt),
+  mit `public` oder `protected` (nicht `private protected`, nicht `override`), in einem Typ, dessen umschließende Typen
+  alle öffentlich sind; eine Zeile, die nur die Datei wechselte, zählt nicht. Verworfen: der Vergleich der gebauten
+  Bibliotheken – er bräuchte einen Build des Release-Commits je Lauf und trennt Fork und Upstream nicht; die Textregel
+  allein – zweimal gebrochen.
 
 **Gegenthesen:**
 

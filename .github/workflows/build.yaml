@@ -354,6 +354,14 @@ jobs:
       - name: Check the documents still describe the tree
         run: python3 .github/scripts/audit/check_doc_currency.py --strict
 
+      # Concept 20, D10 (A1080): an author of a derived rotation learns of a change to the public
+      # surface only from CHANGELOG.md. Every fork change since the last fork release tag must be named
+      # there above that release's section; needs the tags and upstream/main fetched above.
+      - name: Self-test of the changelog surface check
+        run: python3 .github/scripts/audit/check_changelog_surface.py --self-test
+      - name: Check every fork change to the public surface is in the changelog
+        run: python3 .github/scripts/audit/check_changelog_surface.py
+
       # A document that states "default off" about a setting the code ships as on is worse than one
       # that says nothing: the next pass reads it and recommends switching on what was on all along.
       # That has happened here once. Nothing fails when it does - the sentence stays readable.
