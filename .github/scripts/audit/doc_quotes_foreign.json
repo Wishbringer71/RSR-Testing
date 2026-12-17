@@ -79,6 +79,7 @@
  "Not limited: a move-forward command": "Text der Einstellung „Only use damaging gap closers within this distance“ über zwei Literale, Configs.CombatAndTarget.cs",
  "Not yet ready": "Spielblatt LogMessage 582 „Not yet ready.“ (xivapi v2, geprüft 15.12.2026)",
  "Not yet ready.": "Spielblatt LogMessage 582 (xivapi v2, geprüft 15.12.2026)",
+ "One per group": "Blue Academy, /gameplay/dps/ (gelesen 17.12.2026, wörtlich; Konzept 01, Blaumagier)",
  "Only Attack Targets Already In Combat": "WrathCombo, Option der Zielwahl (Konzept 04)",
  "Only available for use in Pilgrim's Traverse": "Wirktext des Wallfahrt-Tranks, Spielblatt Item (Konzept 03)",
  "Only use potion during a big summon": "entfernte Upstream-Option des Beschwörers (fork-changes-in-play.md, Tinkturen)",

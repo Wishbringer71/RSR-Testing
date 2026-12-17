@@ -199,9 +199,11 @@ def check(root):
     german = prose - english
     # A quote that is a heading or a bold paragraph title of a document refers to that section ("Score mit Risiko");
     # it is no text of the code.
+    # A TODO heading ends in its marker (" · N", " · N, U"); a reference names the title without it.
     titles = set()
     for text in texts.values():
-        titles |= {norm(t) for t in re.findall(r"^#+\s+(.+?)\s*$", text, re.M)}
+        titles |= {re.sub(r"\s+·\s+[A-Z](?:,\s*[A-Z])*$", "", norm(t))
+                   for t in re.findall(r"^#+\s+(.+?)\s*$", text, re.M)}
         titles |= {norm(t).rstrip(".:") for t in re.findall(r"\*\*([^*\n]+)\*\*", text)}
     try:
         foreign = json.loads(FOREIGN.read_text(encoding="utf-8")) if root == ROOT else {}
@@ -287,13 +289,16 @@ def self_test():
             "Die Option „Check where movement actions land\" und „Use the old pull timer\" mit geradem Ende.\n"  # 17 D3 once
             "Seine Worte „keine Rast nötig\" bleiben deutsch.\n"                                           # 18 clean
             "Die Notiz „Augenblickswert statt Verlauf“ und „diese Phase aufgeben“ sind deutsch.\n"         # 19 clean
-            "Die Option „Stop the station timer by distance“ fehlt im Code.\n",                           # 20 D3
+            "Die Option „Stop the station timer by distance“ fehlt im Code.\n"                            # 20 D3
+            "Offen: TODO, „Take movement actions when asked“.\n"                                                  # 21 clean: TODO title
+            "Die Spur „Take movement actions when not asked“ fehlt.\n",                               # 22 D3
             encoding="utf-8")
         (root / "docs" / "rotation-flow" / "06-fork-audit.md").write_text("Bis A12 galt.\n`docs/gone/x.md`\n",
                                                                          encoding="utf-8")
         (root / "foreign.json").write_text(json.dumps({"Remove extra animation lock delay": "BossModReborn",
                                                        "An entry nobody quotes any more": "BossModReborn"}),
                                            encoding="utf-8")
+        (root / "TODO.md").write_text("# TODO\n\n### Take movement actions when asked · N, U\n", encoding="utf-8")
         (root / "AUDIT_LOG.md").write_text("### A1 · Erster (01.01.2026)\n### A3 · Dritter\n| C1 | x |\n| C3 | y |\n",
                                            encoding="utf-8")
         subprocess.run(["git", "-C", str(root), "add", "-A"], check=True)
@@ -305,7 +310,8 @@ def self_test():
             "foreign text, German quotes (also word for word, with a function word), a section title, a code expression and a "
             "placeholder text pass; an English text with the homograph 'was' is still found; a German opening quote closed "
             "by a straight one is read like the typographic pair; 'statt' and 'diese' mark German, an English word "
-            "that contains them does not": lines["D3"] == [5, 13, 16, 17, 20],
+            "that contains them does not; a TODO title without its marker passes, a longer text is still found":
+                lines["D3"] == [5, 13, 16, 17, 20, 22],
             "an entry no document quotes any more is found":
                 any("An entry nobody quotes" in x for x in found["D3"]),
             "'Bis A592' and 'erste Fassung' are found; a range 'A85 bis A104' and a quoted example are not":
