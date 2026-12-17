@@ -273,6 +273,23 @@ Ort: Verzögerung der Reinigung.
 Nächster Schritt: Loop zur Konstruktion im Konzept, Code in Schritt 3.
 Konzept 18, „Tarnung: Zufallsverzögerungen“.
 
+### Crucible: Sticky Tongue zieht das Ziel aus deiner Reichweite · N
+
+Das Entfesseln der Karpfenkröte zieht sein Ziel zum Begleiter; steht der fern, verlierst du dein Ziel aus der
+Reichweite, und das Heranholen kostet danach Provozieren und die Deckung.
+Ort: Schutz nach Lage des Beastmaster im Crucible (K9, Regel 6) und die Wahl des Entfesselns.
+Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Konzept 21, „K9 – Feindseligkeit: wer die Treffer nimmt und wo gekämpft wird“.
+
+### Crucible: Ankunftsschätzung kürzt das Fenster des Heranholens · N
+
+Die Ankunft des herangeholten Gegners wird mit deiner Laufgeschwindigkeit geschätzt, also zu früh; das Fenster, das
+du danach hältst, wird zu kurz bemessen, und RSR holt heran, obwohl deine LP den Verlust mit weiteren Angreifern nicht
+tragen.
+Ort: Heranholen des Beastmaster im Crucible (K9, Regeln 0 und 4).
+Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Konzept 21, „K9 – Feindseligkeit: wer die Treffer nimmt und wo gekämpft wird“.
+
 ## Offene Arbeit
 
 ### Herkunfts-, Fassungs- und Datumsangaben in den Regeln
@@ -1296,6 +1313,46 @@ während sie weiter treffen; ohne lebenden Heiler kann er am Ende eines Rudels s
 Ort: `StateUpdater`.
 Nächster Schritt: Loop zur Konstruktion im Konzept, Code in Schritt 3.
 Konzept 18, „Heilung“.
+
+### Crucible: Gerufene enden mit dem Hauptgegner · N
+
+Fällt der Hauptgegner, verschwinden die Gegner, die er im Kampf gerufen hat; die Zielreihenfolge rechnet ihren Schaden
+bis zu ihrem eigenen Fall und schlägt sie zuerst, auch wenn der Hauptgegner gleich fiele und sie mitnähme.
+Ort: Zielreihenfolge des Beastmaster im Crucible (K3).
+Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Konzept 21, „K3 – Wen RSR angreift: größter Nutzen für den Kampf und das Brett“.
+
+### Crucible: Untergrenze und Ankunftsregel nur ohne bereites Horn · N
+
+Ab Werk kommt Zähnefletschen nur, wenn kein anderes Horn bereit ist; steht eines bereit, deckt dich der Begleiter an
+deiner Untergrenze und vor einer Irrlicht-Explosion nicht, und ein weiterer Treffer kann den Lauf beenden.
+Ort: Zähnefletschen des Beastmaster im Crucible (K9, Regeln 1 und 3; K3, Ankunftsregel).
+Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Konzept 21, „K9 – Feindseligkeit: wer die Treffer nimmt und wo gekämpft wird“.
+
+### Crucible: Rückstoßrolle im Kader ohne belegten Schaden · N
+
+Die Kaderwahl hält einen Unhold für jeden Rückstoß, den BossModReborn nennt, auch wo der Stoß folgenlos bleibt; unter
+„Score“ kostet der Platz eine Bonusstufe der Teamgröße oder den Bonus des Teams einer Gattung.
+Ort: Kaderempfehlung im Crucible (K7, Gattungen aus BossModReborn).
+Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Konzept 21, „K7 – Kader vor dem Brett“.
+
+### Crucible: gesenkte Treffsicherheit zählt gleichrangig als Schutz · N
+
+Ultrasonics und Sticky Tongue zählen in der Hornwahl wie ein Schutzentfesseln, obwohl unbelegt ist, wie viel Schaden
+10 % Treffsicherheit abhält; sie können einen Begleiter verdrängen, der jeden Treffer seiner Art mindert.
+Ort: Hornwahl des Beastmaster (B2, B5) und Hornfenster im Crucible (K5, Stufe 2).
+Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Konzept 21, „K5 – Zustände“.
+
+### Crucible: Elementarschutz nach den Aktionen des Blatts · N
+
+Formic Pheromones und Strut zählen im Crucible nie als Schutz, obwohl das Blatt die Aktionen jedes Gegners nennt und
+das Aktionsblatt ihr Element; gegen Wasser-, Erd- oder Eiszauber bleibt dieser Schutz ungezählt.
+Ort: Hornwahl des Beastmaster im Crucible (C2, K5).
+Nächster Schritt: Zuordnung von `Action.Aspect` belegen, Konstruktion im Konzept prüfen, Code in Schritt 3.
+Konzept 21, „K5 – Zustände“.
 
 ### Begegnungsspezifische Sonderfälle von Upstream ungeprüft · N, U
 

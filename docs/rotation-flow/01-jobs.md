@@ -2104,7 +2104,7 @@ situation" ordnet die bereiten Hörner nach Lage.
   - *C2 – Elementarschutz zählt nicht als Schutz* (Defekt in B1, ohne Option). Strut (Dodo: Erdschaden −15 %) und Formic
     Pheromones (Treiberameise: Wasser-, Erd- und Eisschaden −15 %) zählen nicht als Schutz, obwohl ihr Text „damage
     taken" nennt: Gegen physischen oder nicht-elementaren Schaden halten sie nichts ab, und welches Element ein Gegner
-    nutzt, sagt kein Blatt. „damage taken" zählt nur, wenn der Satz kein Element nennt. Smoldering Scales (magische Verwundbarkeit
+    nutzt, sagt außerhalb des Crucible kein Blatt im Voraus (im Crucible: Konzept 21, K5, „Nicht gebaut, mit Grund“). „damage taken" zählt nur, wenn der Satz kein Element nennt. Smoldering Scales (magische Verwundbarkeit
     −20 %) und Beastskin (physischer Schaden −25 %) bleiben Schutz.
   - *C3 – Kein Schaden für dich in der Gefahr.* Hypodermic Hustle (Kaktor) gibt der Gruppe +20 % Schaden, „but inflicts
     damage over time"; wie viel, nennt kein Text. Solange du in Gefahr bist, wartet dieses Entfesseln. Der Kaktor bleibt

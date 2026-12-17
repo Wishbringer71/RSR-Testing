@@ -34006,6 +34006,81 @@ das während des Wirkens stirbt“, „Stop healing when enemies will die within
   (gelesen, nicht geändert); `archive.py show A961`, C190; Konzept 01 (W5), Konzept 08 („Der Verbraucher:
   vorausberechnete Gesundheit statt zweiter Mechanismus“), Konzept 09 („Die Abwehr im Pull“), Konzept 14 („Tanks“).
 
+### A1120 · Alle Konzepte einzeln auf Fehler geprüft, Schritt 1: Konzept 21, 1. Teil (17.12.2026)
+
+Konzept 21, Abschnitt bis K9 (Regeln des Spiels, Bretter, K1 bis K9), dazu die Stellen, die dieselben Tatsachen
+tragen (K8 „Zeitpunkt im Kampf“, Stufe 2 der Wirkungen, Konzept 01 C2). 21 Befunde: 1 hoch, 7 mittel, 13 niedrig;
+20 bestätigt und eingearbeitet, einer (Zählung der Irrlichter) ohne belegbaren Widerspruch. Neu im TODO: Defekte
+„Crucible: Sticky Tongue zieht das Ziel aus deiner Reichweite“, „Crucible: Ankunftsschätzung kürzt das Fenster des
+Heranholens“; offene Arbeit „Crucible: Gerufene enden mit dem Hauptgegner“, „Crucible: Untergrenze und Ankunftsregel
+nur ohne bereites Horn“, „Crucible: Rückstoßrolle im Kader ohne belegten Schaden“, „Crucible: gesenkte
+Treffsicherheit zählt gleichrangig als Schutz“, „Crucible: Elementarschutz nach den Aktionen des Blatts“.
+
+- *Hoch:*
+  - Kampfende: K3 ließ offen, ob ein Kampf mit dem Fall des Hauptgegners endet, K8 setzte es als Tatsache, K3 an der
+    Ankunftsregel ließ alle Gerufenen am Kampfende verschwinden, Stufe 2 der Wirkungen verlangte den Fall aller.
+    Gemessen an seinen Mitschnitten vom 02., 06. und 14.12.2026 (je Kampf: Gegner mit den meisten LP, sein Tod, Schicksal
+    jedes anderen): Wer von Beginn an kämpft, kämpft nach dem Fall des Hauptgegners weiter (Älteres Taurus-Ebenbild
+    3,6 s, Töffelchen 33 und 38 s, Sahagin-Ebenbild 35 und 5 s danach; am 14.12. wirkte es danach Aqua); wen er im Kampf
+    ruft oder erweckt, verschwindet mit ihm (drei Knochen-Bischöfe 1.553/1.553 LP 0,4 s nach dem letzten Treffer auf das
+    Kavaliers-Ebenbild, 06.12.; ein Zombie 877/1.344 LP mit dem Leerenmagus, 02.12.). Am 13.12. lebte bei keinem
+    Hauptgegner ein Gegner länger; der Mitschnitt vom 07.12. lieferte mit dem Auswerteskript keinen Kampf und ist
+    nicht ausgewertet. Berichtigt an allen vier Stellen; die Reihenfolge nach Smith ist für Gerufene offen mit Preis
+    (Konstruktion: der Hauptgegner zählt mit der Gefahr der lebenden Gerufenen; für einen Gerufenen exakt, Vergleich
+    beider Reihenfolgen nachgerechnet).
+- *Mittel:*
+  - K4: Seelen-Begleiter sind fünf, Kobalos fehlte (ffxiv-datamining `XBMPet.csv`: Zeilen 7, 18, 23, 29, 47 mit
+    `InflictsInterrupt`, alle `Classification` 7). Damit fiel auch „Sein Kader vom 05.11.2026 hat keinen“: Sein
+    Bestiarium führt spätestens seit 07.11.2026 einen Kobalos (A662).
+  - K9, Regel 1: Die Untergrenze gilt ab Werk nur ohne bereites anderes Horn („Only use Snarl and Challenge on Last
+    Horn“), was die Anforderungstabelle sagte, Regel 1, die Ankunftsregel in K3 und deren Falsifikation aber nicht.
+    Nachgezogen; Wirkung auf jedem Horn offen mit Preis. Die Voreinstellung geht nicht auf ihn zurück (A550: meine
+    Abwägung neben Upstreams Option).
+  - K7, Teamgröße: „die kleinste Zahl“ unter Score widersprach Z26 und der Gattungsregel („in der Stufe die größte“);
+    nach Z26 berichtigt.
+  - K7, Gattungen: Die Begründung „kommen in jedem Kampf“ unterschied nicht zwischen schädlichen und folgenlosen
+    Mechaniken; für die Rückstöße ist der Schaden unbelegt. Preis unter Score ergänzt, Rolle offen mit Preis.
+  - K9, Mechanik: Sticky Tongue zieht sein Ziel zum Begleiter (Wirktext 44996), keine Regel von K9 prüft es; Defekt
+    gegen seine Anforderung „Kein Zähnefletschen, das den Gegner aus deiner Reichweite zieht“.
+  - Regeln des Spiels: Das Konzept gab das Wiki als „trägt er sie, und Schaden nimmt er aus ihnen keinen“ wieder; das
+    Wiki sagt, Schaden und Schwächung einer vermeidbaren Fläche treffen bei seiner Feindseligkeit ihn statt dich, und
+    nur im Stehen in einer nimmt er nichts. Berichtigt; O5 begründet ohne die unbelegte Prämisse.
+  - K5, Stufe 2: „eine Größe wie die der Schutzentfesseln“ setzte 10 % Treffsicherheit einer Schadensminderung gleich;
+    gestrichen, Rang offen mit Preis.
+- *Niedrig:*
+  - K9, Regel 4: Die Ankunftsschätzung mit deiner Laufgeschwindigkeit liegt für die Bereitschaft auf der sicheren
+    Seite, für das Fenster des Heranholens nicht; ergänzt, Defekt im TODO.
+  - K5: Der Grund gegen Formic Pheromones war verkürzt; C2 (Konzept 01) begründet mit dem unbekannten Element. Im
+    Crucible nennt das Blatt die Aktionen je Gegner, das Aktionsblatt ihr Element (`Action.Aspect`); C2 auf „außerhalb
+    des Crucible“ eingegrenzt, im Crucible offen mit Preis.
+  - Biloko: heilt (Aktion 48782, Natural Nurture, de Wasserheilung), nicht „stärkt“.
+  - Ruf der Sukkubi: 45 s (04.11., nach Kampfbeginn) und 48 bis 50 s (07.11., nach dem ersten Treffer) mit ihren
+    Bezugspunkten genannt; abgleichen lässt sich das ohne den Mitschnitt vom 04.11. nicht.
+  - „In allen vier vom 07.11.2026“ nannte drei Zeitpunkte; drei Fälle (C176).
+  - Bonuswerte: Spieldaten entscheiden; 1.500 für das Füttern auf Brett 3 und 5, Universality 150/300/450 nur auf
+    Brett 5. Die Werte 750 und 250/500/750 stehen nur in der Vorlagezeile 0 von `XBMContent`.
+  - Campsite-Teilung im Preis von K9 ohne die Einschränkung aus „Regeln des Spiels“; nachgezogen.
+  - K8: zwei Freigaben für Schadensgegenstände in einem Absatz, beide überholt; auf die Regel „Schaden dorthin, wo er
+    am meisten bringt“ gestellt.
+  - Smith: „wenigste LP zuerst“ ist der Sonderfall erst bei gleicher Gefahr und gleichem Schaden auf jedem.
+  - Verhängnis: Ob Ultrasonics („Removes a single detrimental effect …“, 44972) es entfernt, ist unbelegt; genannt.
+  - „Milbenbrut“ ist kein Spielname: Schattenmilben-Ebenbild (BNpcName 14537, `BNpcResist` 249, Stun offen); auf
+    Brett 1 sonst nur die Sukkubus-Ritterin (251).
+  - Bilanz von O4: Die Lücken schrumpfen auf die Laufzeit des Gegners, sie fallen nicht weg; im Beispiel Catblepus
+    hängt das Heranholen am Fenster bis zu seinem Tod.
+  - Ohne Änderung: 24 Irrlichter in drei Kämpfen und vier Explosionen am 11.11. widersprechen sich nicht (eine Welle
+    je Kampf, eine Explosion je ankommendem Irrlicht); der Mitschnitt liegt nicht mehr vor.
+- *Für Schritt 3 vorgemerkt:* ob der Code Gerufene (erst im Kampf erschienene Gegner) vom Hauptgegner trennt; ob die
+  Liste der Unterbrecher `XBMPet.InflictsInterrupt` liest oder Namen führt (Kobalos); ob Regel 1 und die Ankunftsregel
+  an „Only use Snarl and Challenge on Last Horn“ hängen; wie die Hornwahl Ultrasonics und Sticky Tongue gegen
+  Schutzentfesseln reiht; ob Sticky Tongue in K9 vorkommt; wie die Ankunft für das Fenster des Heranholens geschätzt
+  wird; wie der Kader unter Score innerhalb einer Bonusstufe wählt; Gefahrart des Biloko.
+- *Quellen, am 17.12.2026 selbst gelesen:* ffxiv-datamining master `csv/en/` `XBMPet`, `Pet`, `XBMContent`,
+  `XBMBattleDetail`, `XBMBattleDetailAction`, `BNpcResist`, `BNpcName`; xivapi v2 (Schema e773c41a) `ActionTransient`
+  44996, 44972, 44942, 45008, 44902, `Action` 48143 (`Aspect`), 48782, 46928 (en, de), `BNpcName` 14536, 14537,
+  14622 (de), `Pet` (de); consolegameswiki, Seite Crucible of the Unbroken (wörtlich); seine ACT-Mitschnitte vom 02.,
+  06., 13. und 14.12.2026; Archiv A550, A665, A724, A662, C176; Konzept 01, C2 und R1.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
@@ -34425,3 +34500,8 @@ geben den Stand vom 14.10.2026 wieder.
 | C262 | A933 (19.11.2026): „21 von 23 Jobs mit Burstfenster gemessen“ (Weiser ohne Burst-Status, Blaumagier ohne Mitschnitt, Beastmaster nicht ausgewertet) | Widerrufen in A1116: Ohne die drei genannten sind es 20 von 23 | Konzept 14, „Dritter Durchgang: Inhalt der Burstfenster und Regeln von xivanalysis“ |
 | C263 | A187 (28.09.2026): „das Warten kostet Addersgall-Überlauf, Regen und MP; der Nutzen hängt am Zeitpunkt des anderen Heilers“, Ergebnis Nullvariante | Widerrufen in A1118: Der Addersgall-Schutz wirkt Druochole vor dem Überlauf; zurückgehaltenes Kerachole liegt sicher auf dem nächsten Treffer, die Entscheidung liest einen gemessenen Zustand. V6 ist offen, als Teil der Streckung der Heiler | Konzept 15, „V6: Kerachole über Sacred Soil“ |
 | C264 | A189 (28.09.2026): „Was geschieht, wenn der Treffer nach dem Fenster fällt? Ein falscher Eintrag, beim nächsten Mal korrigiert“ | Widerrufen in A1118: Fällt der Treffer bei jedem Auftreten nach dem Fenster, korrigiert ihn keine Beobachtung; er bleibt gelistet | Konzept 15, „V2: Tankbuster-Marker breiter erkennen“ |
+| C265 | A583 und Konzept 21 K4 (05.11.2026): „Seelen-Begleiter sind die vier, die `XBMPet.InflictsInterrupt` markiert: Dullahan, Golem, Spriggan, Eisgolem“ | Widerrufen in A1120: Das Blatt markiert fünf, dazu Kobalos (`XBMPet` Zeile 7, `Classification` 7). | Konzept 21 K4 |
+| C266 | A665 und Konzept 21 K8 (07.11.2026): „der Gegner mit den meisten LP – mit ihm endet der Kampf“ | Widerrufen in A1120: Wer von Beginn an kämpft, kämpft nach seinem Fall weiter (Mitschnitte 02., 06., 14.12.2026); nur die Gerufenen verschwinden mit ihm. | Konzept 21 K3, K8 |
+| C267 | A724 und Konzept 21 K3 (12.11.2026): „Am Kampfende verschwinden alle Gerufenen mit vollem Leben“ | Widerrufen in A1120: Sie verschwinden mit dem Fall des Hauptgegners, mit ihren LP, auch angeschlagen (Zombie 877/1.344, 02.12.2026). | Konzept 21 K3 |
+| C268 | A532 und Konzept 21, Bretter (05.11.2026): „Biloko stärkt“ | Widerrufen in A1120: Seine Aktion ist Natural Nurture (48782, de Wasserheilung), eine Heilung. | Konzept 21, Bretter |
+| C269 | A589 und Konzept 21 K5 (05.11.2026): „Auf Brett 1 sind nur Milbenbrut und Sukkubus-Ritterin für Stun offen“ | Widerrufen in A1120: „Milbenbrut“ ist kein Spielname; gemeint ist das Schattenmilben-Ebenbild (BNpcName 14537). | Konzept 21 K5 |
