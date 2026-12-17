@@ -1246,7 +1246,8 @@ nicht beobachtet. Weg B in seiner ersten Form ist verworfen (A430).
   Brandwunde 4 von 23; Tiefkühlung und Umschlungen nie. In seinen Mitschnitten waren Gift und Stromschlag entfernbar, Blutung,
   Brandwunde, Giftpollen und Verdauung nicht; Pollen bei Zeromus ebenso nicht. Ein entfernbarer DoT auf mehr als einem
   Mitglied wird beim Heiler nicht gereinigt, solange ein Gegner in Reichweite ist und der Job einen Gruppen-HoT hat –
-  dieser Pfad antwortet ihm (sein Hinweis vom 05.11.2026, „Blutung ist eher etwas, was man mit einem HoT
+  ihm antworten beim Weißmagier und Astrologen dieser Pfad, wo der DoT bis zur Schwelle drückt, sonst die Heilschwellen,
+  beim Gelehrten und Weisen ihre Fähigkeiten über die Heilschwellen (sein Hinweis vom 05.11.2026, „Blutung ist eher etwas, was man mit einem HoT
   entgegenwirkt"); auf einem einzigen reinigt ihn RSR, sobald keine Heilung ansteht (Konzept 07, „Reinigung oder
   Heilung", A565).
 - *HoT-Potenzen* (Job-Guide, 27.10.2026): Regen 250 je Tick für 18 s, 400 MP; Resega (Medica III) 250 sofort und 175
@@ -1341,7 +1342,10 @@ fällt – und das ist selten.
   „Ohne Gefahr trägt der HoT“, A1041). Ein DoT, den der HoT nicht ausgleicht, beendet das mit seinem ersten Tick.
 - *Laufender HoT:* senkt die Schwellen von `HealthSingleSpell` (65 %) zu `HealthSingleSpellHot` (55 %), linear nach
   seiner Restzeit über pauschal 15 s (`StateUpdater.GetHealingOfTimeRatio`), aus jeder Quelle – ohne zu wissen, wie
-  stark er gegen den Strom ist. Als HoT gilt jeder Status, dessen eigener Wirktext „regenerating HP over time" sagt
+  stark er gegen den Strom ist. Die 15 s sind eine feste Zahl ohne Herleitung; HoTs laufen 15 s (Medica II, Aspected
+  Helios), 18 s (Regen), 21 s (Whispering Dawn) oder 24 s (Asylum) (*Offen*, TODO, „Laufender HoT: Schwellensenkung
+  über pauschal 15 s“; Konstruktion: die Laufzeit des HoT aus seinem Wirktext, `DefensiveValues.DurationOf`, wie im
+  Bauplan). Als HoT gilt jeder Status, dessen eigener Wirktext „regenerating HP over time" sagt
   (`StatusHelper.IsAnyHealOverTime`, 84 Status im Spielblatt vom 29.10.2026: Kerakeia aus Kerachole, Opposition aus
   Celestial Opposition, Aurora, Knight's Benediction, Equilibrium, Wheel of Fortune und die Heiler-HoTs), die Listen
   `StatusHelper.AreaHots` und `SingleHots` bleiben Rückfall; es zählt der am längsten laufende (A442). Die Einzelschwelle
@@ -1369,13 +1373,16 @@ dann fehlenden Leben:
 
 **Das Mittelmaß sind zwei Fragen, nicht eine Zahl** – wie in Konzept 07 „wer" und „womit" getrennt sind:
 1. *Ob:* Die heutige Regel bleibt die Untergrenze – wer nach ihr Heilung braucht, bekommt sie. Darüber hinaus: Fiele
-   das Mitglied innerhalb der Laufzeit des HoT unter die Einzelschwelle, durch den gemessenen DoT bis zu seinem Ende und
-   angekündigte Treffer, abzüglich der laufenden HoT-Ticks? Dann der HoT jetzt, auch bei voller Gesundheit. Anderen
+   das Mitglied innerhalb der Laufzeit des HoT unter die Einzelschwelle, durch den gemessenen DoT bis zu seinem Ende,
+   abzüglich der laufenden HoT-Ticks? Dann der HoT jetzt, auch bei voller Gesundheit. Angekündigte Treffer rechnet sie
+   nicht (Bauplan, „Angekündigte Treffer“). Anderen
    Schaden schreibt diese Frage nicht über die HoT-Laufzeit fort: Kein Client kennt ihn, und der Gesundheitstrend
    überschätzt ihn nach jedem Treffer (Abschnitt „Die Wege und was sie im Kampf ändern", B mit Trend). Was ein
    schwacher DoT nimmt, füllt die nächste Heilung auf, die ohnehin kommt – seine „heilung nach minuten", hergeleitet
    statt gesetzt.
-2. *Womit:* das Mittel, das am meisten auf fehlende Gesundheit legt, je Schaden, den es kostet: Lilien zuerst (mit
+2. *Womit:* gegen den Verlust, den der DoT bis zu seinem Ende bringt, ein HoT: Er landet Tick für Tick auf dem, was der
+   DoT nimmt, eine direkte Heilung bei voller Gesundheit dagegen auf nichts. Was jetzt schon fehlt, heilt die Regel ohne
+   H1 mit dem Mittel, das am meisten auf fehlende Gesundheit legt, je Schaden, den es kostet: Lilien zuerst (mit
    Afflatus miseriae schadensneutral), dann je GCD, bei Gleichstand je MP. Ein HoT schlägt die direkte Heilung, sobald
    er mehr landet als sie: Regen (1500) gegen Cure II (800) also, wenn mindestens 800/1500 ≈ 53 % seiner Ticks landen –
    aus den beiden Potenzen, nicht gesetzt; mit gemessenen Beträgen dasselbe in Lebenspunkten.
@@ -1447,14 +1454,17 @@ DoT kein Schaden, „mit Schwelle" ist also H1 (Abschnitt „Die Wege und was si
 - *Besser* nur als Puffer gegen Schaden, der folgt: Wer bei einem starken DoT dauerhaft unter einem HoT steht, liegt
   rund zehn Punkte höher, wenn der nächste Treffer kommt; Preis ein GCD je HoT-Laufzeit.
 - *Gleich* nach einem Raidwide, weil dort der HoT mit Schwelle ohnehin fällt.
-- *Wo der Puffer hingehört:* Den Treffer, der folgt, liest Frage 1 schon mit – angekündigte Treffer aus BossMod, ohne
-  Modul erst am Wirkbalken des Gegners. Ist einer angekündigt, fällt der HoT auch bei voller Gesundheit; ist keiner
-  angekündigt, bleibt der GCD für Schaden. Ohne Schwelle zahlt der Heiler den Puffer auch dann, wenn nichts kommt.
+- *Wo der Puffer hingehört:* vor einem angekündigten Treffer (aus BossMod, ohne Modul erst am Wirkbalken des Gegners);
+  ist keiner angekündigt, bleibt der GCD für Schaden. Heute legt ihn dort nur die Vorausheilung, und nur, wo der Treffer
+  ein ungeschütztes Mitglied, dem Gesundheit fehlt, in Gefährdungsklasse 1 brächte; Frage 1 rechnet angekündigte
+  Treffer nicht (Bauplan, „Angekündigte Treffer“). Ohne Schwelle zahlt der Heiler den Puffer auch dann, wenn nichts
+  kommt.
 - *Lesart der unteren Schwelle* (Regen nur über `RegenHeal`, 30 %): Ohne sie bekäme ein Mitglied bei 25 % unter einem
   DoT von 6 % je Tick Regen (3,4 % je Tick) statt Cure II (10,9 % sofort) und fiele weiter. Diese Schwelle bleibt.
 
-Ergebnis: mit Schwelle besser. Ohne Schwelle lohnt der HoT nur dort, wo ein weiterer Treffer wahrscheinlich ist, und
-genau das misst Frage 1 an den angekündigten Treffern.
+Ergebnis: mit Schwelle besser. Ohne Schwelle lohnt der HoT nur dort, wo ein weiterer Treffer wahrscheinlich ist; das
+zeigt ein angekündigter Treffer, den Frage 1 dafür mitrechnen muss (*Offen, mit Preis*, Bauplan, „Angekündigte
+Treffer“).
 
 ### Die Wege und was sie im Kampf ändern
 
@@ -1464,10 +1474,10 @@ genau das misst Frage 1 an den angekündigten Treffern.
 | **A – Neutralisieren nach Verhältnis** (HoT, wenn *d* mindestens ein fester Anteil von *h*) | einfach | feste Zahl; heilt einen schwachen DoT nie und einen gleich starken auch dann, wenn nichts fehlt und nichts droht |
 | **B – nach wirksamer Heilung über die HoT-Laufzeit** (erste Form) | wer allen künftigen Schaden kennt, hält den Tiefpunkt höher | kein Client kennt ihn; mit dem Gesundheitstrend fortgeschrieben heilt B einen einzelnen Raidwide von 30 % mit drei GCDs auf volle Gesundheit, wo ohne H1 keiner fällt – **verworfen** |
 | **C – B und die Schwellensenkung aus der Stärke des laufenden HoT** | Folgeheilungen auch neben fremden HoTs passend | die Vorausschau liest den flacheren Verlauf schon, Doppelzählung – **verworfen** |
-| **H1 – schmale Mischform:** Regel ohne H1 als Untergrenze; dazu ein GCD-HoT, wo der gemessene DoT allein (mit angekündigten Treffern) bis zu seinem Ende unter die Schwelle drückt; Gruppen-HoT ab zwei solchen Mitgliedern; Lilien und freie HoTs wie ohne H1 | in keiner Lage mehr GCDs als ohne H1, Tiefpunkt überall mindestens so hoch; starker DoT 71 % statt 60 % mit 800 statt 1400 MP (Modell) | greift nur bei mittleren und starken DoTs, in seinem Hauptinhalt selten; braucht die Tickmessung |
+| **H1 – schmale Mischform:** Regel ohne H1 als Untergrenze; dazu ein GCD-HoT, wo der gemessene DoT allein bis zu seinem Ende unter die Schwelle drückt; Gruppen-HoT ab zwei solchen Mitgliedern; Lilien und freie HoTs wie ohne H1 | im Modell mit einem Heiler in keiner Lage mehr GCDs als ohne H1, Tiefpunkt überall mindestens so hoch (mit zweitem Heiler kann H1 einen GCD kosten, den dessen spätere Heilung erspart hätte; darauf baut die Regel nicht, weil das Verhalten anderer Spieler kein Grund ist); starker DoT 71 % statt 60 % mit 800 statt 1400 MP (Modell) | greift bei mittleren und starken DoTs, bei einem schwachen nur, wenn das Mitglied schon nahe der Schwelle steht; in seinem Hauptinhalt selten; braucht die Tickmessung |
 | **H2 – Kosten nach Verdrängtem:** dazu oGCD-HoTs nach Bedarf, mit Vorbehalt ihrer Abklingzeit für den nächsten Raidwide | gilt für alle vier Heiler gleich | oGCD-HoTs kosten keinen Schaden, zu sparen ist nichts; braucht die Zeit bis zum nächsten Raidwide (BossMod oder gelernt) – **zurückgestellt**, bis ein Bedarf gemessen ist |
 | **H3 – nur messen** | Tickbeträge für spätere Regeln | ändert im Kampf nichts |
-| **H1 mit Lernen:** H1, dazu Stärke (Anteil der maximalen HP je Tick) und Lebensdauer je Status und Gebiet aus früheren Treffern, gespeichert wie die übrigen gelernten Tabellen; ab dem zweiten Treffer fällt der HoT beim Auflegen, vor dem ersten Tick, und ein DoT ohne festes Ende wird mit seiner gelernten Lebensdauer fortgeschrieben | sein „sofortiger HoT": HoT und DoT ticken vom ersten Tick an zusammen; Zeromus-artiger DoT (15 % je Tick, vier Ticks) Tiefpunkt 64,5 % statt 57,7 % ohne H1, kein GCD mehr (Modell) | wirkt erst ab dem zweiten Treffer desselben Status im selben Gebiet; eine weitere gelernte Tabelle |
+| **H1 mit Lernen:** H1, dazu Stärke (Betrag je Tick in Lebenspunkten, je Mitglied in seinen Anteil umgerechnet) und Lebensdauer je Status und Gebiet aus früheren Treffern, gespeichert wie die übrigen gelernten Tabellen; ab dem zweiten Treffer fällt der HoT beim Auflegen, vor dem ersten Tick, und ein DoT ohne festes Ende wird mit seiner gelernten Lebensdauer fortgeschrieben | sein „sofortiger HoT": HoT und DoT ticken vom ersten Tick an zusammen; Zeromus-artiger DoT (angenommen 15 % je Tick, vier Ticks) Tiefpunkt 64,5 % statt 57,7 % ohne H1, kein GCD mehr (Modell); bei einem tödlichen DoT von 25 % je Tick nur 35,4 statt 32 %, den Tod verhindern dort die direkten Heilungen an den Schwellen | wirkt erst ab dem zweiten Treffer desselben Status im selben Gebiet; eine weitere gelernte Tabelle |
 | **H1 mit Schätzung:** Ende unbekannt, so viele Ticks erwartet, wie schon gelaufen sind | ohne frühere Treffer | beim Zeromus-artigen DoT ein GCD mehr ohne höheren Tiefpunkt, beim kurzen DoT (7,5 %, drei Ticks) ein HoT, den niemand braucht – **verworfen** |
 
 Das Modell, einzelnes Mitglied mit Weißmagier-Voreinstellungen; „B mit Trend" ist B, wie ein Client es rechnen könnte
@@ -1481,8 +1491,13 @@ Das Modell, einzelnes Mitglied mit Weißmagier-Voreinstellungen; „B mit Trend"
 | Tank, DoT 3 % und Auto-Angriffe 2 % je Tick | 2 GCDs, 60 % | 3 GCDs, 75 % | 2 GCDs, 66 % | 2 GCDs, 66 % |
 | Ein Raidwide von 30 %, dann nichts | kein GCD, 70 % | 3 GCDs, 2400 MP | kein GCD, 70 % | kein GCD, 70 % |
 | Raidwide von 30 % und DoT in Stärke eines Regen-Ticks | 1 GCD, 67 % | 4 GCDs, 3400 MP | 1 GCD, 67 % | 1 GCD, 67 % |
-| Zeromus-artig: 15 % je Tick, vier Ticks, Ende im Status unbekannt | 2 GCDs, 58 % | 3 GCDs, 72 % | 2 GCDs, 61 % (Ende als bekannt gerechnet) | 2 GCDs, 64,5 % |
+| Zeromus-artig (Annahme; Stärke und Dauer nennt keine Quelle): 15 % je Tick, vier Ticks, Ende im Status unbekannt | 2 GCDs, 58 % | 3 GCDs, 72 % | 2 GCDs, 61 % (Ende als bekannt gerechnet) | 2 GCDs, 64,5 % |
 | Wie Halbverschlungen: 7,5 % je Tick, drei Ticks, Ende unbekannt | kein GCD, 78 % | kein GCD | kein GCD | kein GCD |
+| Tödlicher DoT (Annahme): 25 % je Tick, vier Ticks | 6 GCDs, 32 % | 6 GCDs, 32 % | 6 GCDs, 32 % | 6 GCDs, 35,4 % |
+
+Die Zeile „Tödlicher DoT“ ist am 17.12.2026 mit demselben Modell gerechnet. Das angenommene Zeromus-Beispiel ist nicht
+tödlich (vier Ticks zu 15 % lassen auch ohne Heilung 40 %); bei einem tödlichen DoT trägt der HoT je Tick einen Regen-Tick
+(3,4 %), und den Tod verhindern die direkten Heilungen an den Schwellen.
 
 „H1" rechnet hier mit bekanntem Ende; ohne gelernte Lebensdauer lässt H1 einen DoT ohne festes Ende der Regel ohne H1.
 Die Stärke des Zeromus-DoT ist unbelegt; 15 % je Tick ist eine Annahme für „extrem stark".
@@ -1508,7 +1523,7 @@ Gesundheitstrend, den RSR hat, überschätzt ihn nach jedem Treffer (Modelltabel
   nach dem dritten Tick, Cure II bei 62 %; H1 legt Regen beim ersten. Was das im Kampf bringt, zeigt nur das Modell –
   darum hinter einer Option.
 - *Option falsch?* Widerlegt, soweit prüfbar: Der Tickbetrag steht nach dem Schild (gemessen), ein geschluckter Tick
-  meldet 0, und H1 wartet zu Recht, bis Schaden ankommt. Entfernbare DoTs auf einem einzigen Mitglied entfernt Esuna, sobald nichts ansteht; auf mehreren antwortet H1 (Konzept 07, A565).
+  meldet 0, und H1 wartet zu Recht, bis Schaden ankommt. Entfernbare DoTs auf einem einzigen Mitglied entfernt Esuna, sobald nichts ansteht; auf mehreren reinigt der Heiler nicht, und es antworten beim Weißmagier und Astrologen H1, wo der DoT bis zur Schwelle drückt, sonst die Heilschwellen (Konzept 07, „Reinigung oder Heilung", A565).
   Die HoT-Ticks des zweiten Heilers stecken in der Messung (0x604); nur ein HoT, den er im selben Augenblick legt, ist
   nicht zu sehen – Preis ein GCD. Ob prozentuale Minderung den Tick senkt, ist unbelegt; die Messung je Tick führt sie
   ohnehin mit. Ein DoT ohne festes Ende (Restzeit 9999, etwa Halbverschlungen und Giftpollen, die mit der Mechanik
@@ -1518,7 +1533,9 @@ Gesundheitstrend, den RSR hat, überschätzt ihn nach jedem Treffer (Modelltabel
   falsch sein, wenn derselbe Status im selben Gebiet verschieden stark trifft; der erste Tick misst nach, Preis
   höchstens ein HoT.
 - *Ausgeliefert, nichts ändert sich – warum?* Widerlegt für das Spiel, nicht für seinen Hauptinhalt. Im Pilgerpfad
-  (0,59 % je Tick) greift H1 nie: Sechs Ticks nehmen 3,5 %. Aber gegnerische DoTs auf Spielern gibt es in mindestens 128
+  (0,59 % je Tick) greift H1 nur bei einem Mitglied nahe der Schwelle: Sechs Ticks nehmen 3,5 %, also ab rund 68,5 %;
+  dort kommt der HoT etwas früher als die Heilung an der Schwelle, ohne zusätzlichen GCD (Modell: Tiefpunkt 68 statt
+  65 %). Aber gegnerische DoTs auf Spielern gibt es in mindestens 128
   Kämpfen, 29 davon Savage, Extreme, Ultimate oder Criterion, sechs mit einem DoT auf der ganzen Gruppe (Abschnitt „DoTs
   über alle Inhalte"). Sichtbar wird H1 dort und bei mittleren DoTs: Tiefkühlung (20 s, rund 10 % je Tick auf zwei
   Mitgliedern, 25.10.2026) drückt beide ohne Heilung binnen vier Ticks unter 65 %, H1 legt beim ersten Tick den
@@ -1544,7 +1561,7 @@ Spieler, nicht der HoT ohne jede Schwelle. Bestandteile:
    Regel ohne H1.
 3. *Ob:* die Regel ohne H1 als Untergrenze; dazu ein GCD-HoT, wenn der DoT bis zu seinem Ende, abzüglich der laufenden
    HoT-Ticks, das Mitglied innerhalb der HoT-Laufzeit unter die Einzelschwelle drückt – beim ersten Treffer ab dem
-   ersten Tick, danach beim Auflegen des Status. Angekündigte Treffer trägt die Vorausheilung, nicht dieser Pfad.
+   ersten Tick, danach beim Auflegen des Status. Angekündigte Treffer rechnet dieser Pfad nicht (Bauplan, „Angekündigte Treffer“).
 4. *Wer:* ab zwei solchen Mitgliedern im Wirkbereich der Gruppen-HoT (Resega, Medica II, Helios Conjunction, Aspected
    Helios), sonst der Einzel-HoT (Regen, Aspected Benefic).
 5. *Womit:* gegen den drohenden Verlust ein HoT; Lilien und Cure II bleiben bei der Regel ohne H1, für das, was
@@ -1565,8 +1582,10 @@ optimiert werden kann. danach umsetzung, audit, codereview, fehlerbeseitigung". 
 - *Womit:* Bei einem drohenden Verlust durch einen DoT ist das Mittel ein HoT, nicht eine Lilie: Der Verlust liegt in
   der Zukunft, eine direkte Heilung bei voller Gesundheit fiele ganz auf volle Gesundheit. Lilien bleiben bei der
   Regel ohne H1, für das, was jetzt fehlt.
-- *Stärke in Lebenspunkten:* gelernt wird der Betrag je Tick, nicht der Anteil an der maximalen HP – ein Tank verliert
-  denselben Betrag, aber einen kleineren Anteil; umgerechnet wird je Mitglied. Ein Tick von 0 (ganz vom Schild
+- *Stärke in Lebenspunkten:* gelernt wird der Betrag je Tick, nicht der Anteil an der maximalen HP – der Anteil hängt an der
+  maximalen HP des Trägers und ist auf ein anderes Mitglied nicht übertragbar; umgerechnet wird je Mitglied. Ein Tank
+  nimmt weniger (Tank Mastery: 20 % weniger Schaden, dazu höhere Verteidigung); der Höchstwert eines Nicht-Tanks
+  überschätzt ihn, auf der sicheren Seite. Ein Tick von 0 (ganz vom Schild
   geschluckt) lehrt nichts und ersetzt beim Messen nicht die gelernte Stärke. Gelernt wird der Höchstwert je
   Spielversion (Punkt *Spielversion* im Bauplan): Ein teilweise geschluckter Tick, die Minderung eines Tanks oder ein von der Mechanik
   verkürzter Status drückten ein Mittel unter das, was der DoT kann – und der gelernte Wert entscheidet gerade vor dem
@@ -1603,8 +1622,15 @@ optimiert werden kann. danach umsetzung, audit, codereview, fehlerbeseitigung". 
   an (seine Präzisierung, 28.10.2026: Schalter, die eine neue Regel sperren, stehen zum Testen ab Werk an; A433). Ein
   Wert, den er selbst gesetzt hat, bleibt: Gespeichert wird nur, was er in der Oberfläche ändert
   (`RotationConfigBase.Value`).
-- *Angekündigte Treffer* rechnet dieser Pfad nicht: Die Vorausheilung („Heilung vor dem angekündigten Treffer“) trägt sie schon, doppelt gezählt hieße
-  doppelt geheilt.
+- *Angekündigte Treffer* rechnet dieser Pfad nicht. Die Vorausheilung („Heilung vor dem angekündigten Treffer“) trägt
+  sie nur, wo der Treffer ein ungeschütztes Mitglied, dem Gesundheit fehlt, in Gefährdungsklasse 1 brächte; ein Mitglied
+  bei voller Gesundheit löst dort nichts aus. Die Linien sind verschieden (Einzelschwelle gegen die Linie der Klasse 1),
+  doppelt geheilt würde also nicht. *Offen, mit Preis* (TODO, „HoT gegen DoT: angekündigter Treffer in Frage 1 nicht gerechnet“): Ein Mitglied bei 100 % mit einem DoT von 4 % je
+  Tick fällt in sechs Ticks auf 76 %, über die Einzelschwelle, und bekommt keinen HoT; ein angekündigter Raidwide von
+  30 % brächte es allein auf 70 %, nicht in Klasse 1, und die Vorausheilung schweigt; beides zusammen drückt es auf
+  46 %, und vor dem Treffer heilt niemand. Konstruktion: Frage 1 rechnet angekündigte Treffer mit gemessenem Anteil, die
+  das Mitglied nach der Maske treffen. Preis: Landet der Treffer kleiner als gemessen oder nicht auf ihm, kostet der HoT
+  einen GCD, den die Heilung danach erspart hätte.
 - *Gruppe:* der Gruppen-HoT, wenn mehr als ein Bedürftiger in seinem Wirkbereich steht – ein Einzel-HoT deckt genau
   einen, der Gruppen-HoT spart also ab dem zweiten einen GCD; gezählt, nicht gesetzt.
 - *Platz in der GCD-Folge:* nach Notheilung, Abwehr und Wiederbelebung, vor den Schadens-GCDs, nicht unter
@@ -1775,6 +1801,7 @@ Belege abgerufen 18.10.2026 (xivapi v2, Blätter `Action` und `Status`, englisch
 | Sanctus-Zurückhaltung für die Barriere des Dunkelritters und bei verlangsamter Gruppe | hält Sanctus zurück | Der Stopp geht vor: Ein laufender Angriff ist sicher, die Gründe der Zurückhaltung sind spätere oder Ressourcen-Gründe (seine Spielweise). |
 | Heilung, Notfall | der GCD des Heilers | Steht ein Mitglied in der kritischen Klasse, gehört der GCD der Heilung. |
 | Wiederbelebung, Swiftcast | der GCD, Spontanzauber | Swiftcast wird nie für den Stopp verbraucht (seine Vorgabe). |
+| Wiederbelebung ohne Swiftcast | derselbe GCD | Der Stopp geht vor: Er verhindert einen Treffer jetzt; die Wiederbelebung verschiebt sich um einen GCD, ihr Ergebnis nicht. |
 | Unterbrechung und Betäubung anderer Spieler | dasselbe Wirken | Annahme über fremde Spieler, kein Grund zu warten; bei unterbrechbarem Wirken sagt die Protokollzeile, dass ein anderer es gewesen sein kann. |
 | BossModReborn | – | Seine Module markieren Wirken zum Unterbrechen oder Betäuben, geben das aber nicht über IPC heraus (Stand 20.10.2026). |
 
@@ -1799,7 +1826,9 @@ Belege abgerufen 18.10.2026 (xivapi v2, Blätter `Action` und `Status`, englisch
     schädlichen Status legte (dann nur auf ein einzelnes Ziel, aus demselben Grund) oder einen Gegner stärkte oder
     heilte (in jeder Form) – gelernt in `HarmfulEnemyCasts` („Andere schädliche Wirkungen");
 - für den Schlaf: ohne Sleep Resistance, nicht von einer gespeicherten widerstehenden Art, in diesem Kampf seltener
-  eingeschläfert, als seine Art (sonst irgendeine Art) vor einem Widerstand vertrug, und nicht gerade von einem Schlaf
+  eingeschläfert, als seine Art vor einem Widerstand vertrug (für eine Art ohne eigenen Eintrag legt dieses Konzept
+  nicht fest, welcher Eintrag gilt: *Offen*, TODO, „Schlaf: Abnutzung bei einer Art ohne eigenen Eintrag und nach dem
+  Ende der Immunität“), und nicht gerade von einem Schlaf
   getroffen (sein Status zeigt sich erst später; am 21.10.2026 gingen zwei Schlafe auf dasselbe Wirken). Gezählt wird
   jeder Schlaf auf den Gegner, wer ihn auch wirkte; und seine Aktion ist nicht als vom Schlaf nicht stoppbar
   gespeichert („Gespeichertes Wissen“). Für die Betäubung gilt diese Sperre nicht: Eine Betäubung bricht auch ein Wirken ab, das unter
@@ -1834,6 +1863,16 @@ die sie erreicht, damit ein ferner Wirker den nahen nicht verdeckt, A1001), und 
 in der Unterbrechung wirken); nie unter Mudra. Die Zeile ist dieselbe wie
 beim Weißmagier („stop a cast -> Stolperfalle …"). Der Tank bleibt beim Tiefschlag, der jedes nicht unterbrechbare Wirken
 eines kämpfenden Nicht-Bosses betäubt (`ModifyLowBlowPvE`).
+
+*Offen, mit Preis* (TODO, „Stolperfalle und Tiefschlag: unterbrechbares Wirken außerhalb der Grenzen der
+Unterbrechung“): Die Unterbrechung nimmt nur Wirken ab 2 s, keinen Kegel, keinen Ring und keine Fläche unter 8 y
+(`CanInterrupt`), und mit ausgeschalteter „Interrupt enemy casts" keines. Das unterbrechbare Wirken außerhalb dieser
+Grenzen stoppt beim Nahkämpfer und Tank keiner der beiden Wege, während Heiler und Magier es stoppen („Erkennung“): Ein
+Nicht-Boss wirkt einen unterbrechbaren Kegel auf die Gruppe, der Weißmagier stoppt ihn mit Sanctga, der Mönch mit
+bereiter Stolperfalle nicht. Konstruktion: Stolperfalle und Tiefschlag nehmen jedes stoppenswerte Wirken, das die
+Unterbrechung nicht nimmt; Grund wie bei Heilern und Magiern: Die Form ändert nichts daran, dass ein Abbruch hilft.
+Preis: 40 s Abklingzeit der Stolperfalle für ein Wirken, das sonst landete; ein Spieler, der „Interrupt enemy casts"
+ausschaltet, bekommt den Stopp über die Betäubung trotzdem, wie beim Heiler und Magier.
 
 ### Gespeichertes Wissen
 
@@ -1895,7 +1934,8 @@ Wirkung einmal gesehen hat und die Zeit reicht. Messweg: die Zeile „learned: �
   jedes Einzelziel-Wirken, das ein Schlaf einmal abbrach. In seinem Lauf durch Pilgers Pfad am 29.11.2026 wählte die
   Regel beide Debuff-Wirken von Nicht-Bossen, die dort vorkamen: Heißes Herz (#43322, Pyretisch, laut Blatt ein Kreis
   von 10 y um das Ziel, also eine Fläche) dreimal, Boshaftigkeit des Mimik (#44852, Verwünschung, im Spiel
-  unterbrechbar) dreimal. Ungestoppt bleibt ein nicht unterbrechbares Wirken auf ein einzelnes Ziel und eines, das
+  unterbrechbar) dreimal; mit welchem Stopper, halten Spur und Archiv nicht fest – nach der Zeitrechnung („Grenzen und
+  Lagen“, „Kurzes Wirken“) ein Schlaf nur unter Dualcast oder Triplecast. Ungestoppt bleibt ein nicht unterbrechbares Wirken auf ein einzelnes Ziel und eines, das
   Gegner stärkt: Es wird nie versucht, also lernt `SleepOutcomes` nie, dass ein Schlaf es abbricht.
 - *Umfang seiner Daten:* alle 30 verschiedenen ACT-Mitschnitte (Uploads bis 29.11.2026). Gegnerische
   Wirken auf einen Spieler, deren Landung ihm binnen 1 s einen Status von diesem Gegner legte: 25 Aktionen. Davon
@@ -1939,7 +1979,14 @@ Wirkung einmal gesehen hat und die Zeit reicht. Messweg: die Zeile „learned: �
   jedem Inhalt und über Sitzungen. Die vorhandenen Sperren gelten weiter: Ein Schlaf, der das Wirken nicht abbricht,
   sperrt die Aktion für den Schlaf (`IsUnstoppable`), Sanctga betäubt weiter.
 - Schwächen: Die erste Landung je Aktion trifft. Ein schädlicher Status von kurzer Dauer kostet einen GCD ohne Schaden
-  für wenig – gewollt nach seiner Spielweise, weil der Status sicher landet, wenn niemand stoppt.
+  für wenig. Dass der Status sicher landet, wenn niemand stoppt, sagt nicht, dass er sicher schadet: Seine Spielweise
+  wiegt die Wahrscheinlichkeit des Schadens, und diese Regel misst nur, dass ein Status der Kategorie „schädlich“ landete
+  (*Offen, mit Preis*, TODO, „Stopp schädlicher Wirkungen: Wahrscheinlichkeit des Schadens nicht gemessen“).
+  Konstruktion: gestoppt wird ein Wirken, dessen gelernter Status über den Treffer hinaus schadet – Schaden über Zeit,
+  Aktionssperre, Verhängnis, Heilsenkung oder eine Dauer über der Zeit bis zum nächsten Wirken desselben Gegners; ein
+  Status, der nur den Schaden des nächsten Treffers hebt, zählt wie Schaden, den Heilung und Schutz billiger tragen als
+  ein GCD je Wirken (Grund wie Option 3). Preis: Eine Verwundbarkeit, die einem großen Treffer vorausgeht, geht durch,
+  und der Treffer fällt größer aus.
 - Chancen: Tiefe Gewölbe und Dungeons mit wiederkehrenden Gegnerarten; Gegner, die sich gegenseitig heilen.
 - Bedrohungen: Ein Gegner, dessen Wirken nur nebenbei einen schädlichen Status legt (etwa Verwundbarkeit nach einem
   Treffer), wird ebenso gestoppt; das kostet den GCD, schützt aber vor dem Status. Begleiter (Chocobo) und die Bestien
@@ -1969,7 +2016,8 @@ Wirkung einmal gesehen hat und die Zeit reicht. Messweg: die Zeile „learned: �
 - Ein Fehlschlag mit wenig Rest beweist den falschen Zeitpunkt, nicht eine nicht stoppbare Aktion.
 - Ob ein Wirken losging, zeigt seine Wirkung im Effekt-Handler, nicht das Ende des Zauberbalkens: Der Balken endet im
   Client unterschiedlich früh, die Wirkung kommt nur, wenn das Wirken ausgeführt wurde.
-- Voreinstellung an, nach seiner Regel (29.09.2026).
+- Voreinstellung an: Eine neue Regel steht als Option ab Werk an, damit sie im Spiel getestet wird; ausgeschaltet gilt
+  das Verhalten ohne sie (seine Regel, 29.09.2026).
 
 ### Ausgeschlossen
 
@@ -1983,7 +2031,9 @@ Wirkung einmal gesehen hat und die Zeit reicht. Messweg: die Zeile „learned: �
 - *Betäubung erschöpft:* Nach wiederholter Betäubung ist ein Gegner vorübergehend immun (`StunWatch`); dann bleibt der
   Schlaf.
 - *Lange Kämpfe:* Die Abnutzung endet nach einer Weile wieder; die Regel sperrt den Gegner trotzdem bis zum Kampfende,
-  weil die Dauer unbelegt ist. Das kostet höchstens einen möglichen Schlaf auf einem langlebigen Gegner.
+  weil die Dauer unbelegt ist. Das kostet je Ende der Immunität (Gemeinschaftsquellen: 30 bis 60 s) die Schlafe, die
+  der Gegner danach wieder vertrüge – nur auf einem Nicht-Boss, der so lange lebt (*Offen*, TODO, „Schlaf: Abnutzung bei
+  einer Art ohne eigenen Eintrag und nach dem Ende der Immunität“).
 - *Wiederholtes Wirken:* Wirkt der geweckte Gegner erneut, kostet jeder Abbruch wieder einen GCD.
 - *Gewählt, aber nicht gewirkt:* Die Wahl gilt nur für den Augenblick; bewegt er sich danach oder fällt ein Mitglied
   in die kritische Klasse, geht der GCD anders – beides gewollt. Ein oGCD schließt das Fenster nicht: Ein bereiter GCD
@@ -2002,7 +2052,8 @@ Wirkung einmal gesehen hat und die Zeit reicht. Messweg: die Zeile „learned: �
 - *Kein Defekt:* widerlegt – ein Schlaf, wo Sanctga betäubt hätte, kostet einen GCD und den Schaden; ohne Speicher
   begänne jede Sitzung leer.
 - *Option falsch:*
-  - Sanctga gegen einen einzelnen Gegner kostet gegenüber Blendka rund 160 Potenz; der Schlaf kostet den ganzen GCD.
+  - Sanctga gegen einen einzelnen Gegner kostet gegenüber Blendga 200 Potenz (350 gegen 150); der Schlaf kostet den
+    ganzen GCD, also 350.
   - Eine verbrauchte Betäubung fehlt der Streckung später; ein laufender Angriff wiegt schwerer (seine Spielweise).
   - Eine falsch gespeicherte nicht stoppbare Aktion bliebe für den Schlaf gesperrt; Sanctga versucht sie weiter. Sie
     wird nur gespeichert, wenn der Schlaf mindestens die gemessene Haltezeit vor dem Ende lag und kein Abbruch der

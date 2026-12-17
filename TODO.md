@@ -629,6 +629,46 @@ Ort: proaktive Ebene der Abwehr.
 Nächster Schritt: BossModReborn-Module und Guides auf periodische Treffer ohne Wirkbalken erheben, dann entscheiden.
 Konzept 08, „Die proaktive Schicht hängt fast vollständig an BossModReborn“.
 
+### HoT gegen DoT: angekündigter Treffer in Frage 1 nicht gerechnet · N
+
+Ein Mitglied unter einem DoT, das ein angekündigter Treffer zusammen mit dem DoT unter die Einzelschwelle, aber nicht in
+Gefährdungsklasse 1 drückt, bekommt vor dem Treffer weder einen HoT noch eine Vorausheilung.
+Ort: Pfad „HoT gegen DoT“ (Frage 1).
+Nächster Schritt: angekündigte Treffer mit gemessenem Anteil und Maske in Frage 1 rechnen; Code in Schritt 3.
+Konzept 08, „Bauplan nach dem Loop über H1 mit Lernen“.
+
+### Laufender HoT: Schwellensenkung über pauschal 15 s · N
+
+Die Einzel- und Flächenschwelle sinken mit einem laufenden HoT linear über feste 15 s, gleich ob er 15, 18, 21 oder
+24 s läuft; ein langer HoT zählt anders, als er wirkt.
+Ort: `StateUpdater.GetHealingOfTimeRatio`.
+Nächster Schritt: Laufzeit aus dem Wirktext lesen; Code in Schritt 3.
+Konzept 08, „Was RSR ohne H1 tut (die Untergrenze, die H1 behält)“.
+
+### Stolperfalle und Tiefschlag: unterbrechbares Wirken außerhalb der Grenzen der Unterbrechung · N
+
+Ein unterbrechbares Wirken unter 2 s, als Kegel, Ring oder kleine Fläche, oder jedes bei ausgeschalteter „Interrupt
+enemy casts", stoppen Nahkämpfer und Tank nicht, obwohl Stolperfalle oder Tiefschlag bereit ist.
+Ort: `StopEnemyCastByStun`, `ModifyLowBlowPvE`.
+Nächster Schritt: jedes stoppenswerte Wirken nehmen, das die Unterbrechung nicht nimmt; Code in Schritt 3.
+Konzept 08, „Entscheidung“.
+
+### Stopp schädlicher Wirkungen: Wahrscheinlichkeit des Schadens nicht gemessen · N
+
+Ein Gegner, der mit jedem Wirken eine kurze Verwundbarkeit legt, kostet ab dem zweiten Wirken jedes Mal einen GCD ohne
+Schaden, auch wenn der Status folgenlos bleibt.
+Ort: `HarmfulEnemyCasts`, `IsCastWorthStopping`.
+Nächster Schritt: nur Status stoppen, die über den Treffer hinaus schaden; Code in Schritt 3.
+Konzept 08, „Andere schädliche Wirkungen“.
+
+### Schlaf: Abnutzung bei einer Art ohne eigenen Eintrag und nach dem Ende der Immunität · N
+
+Für eine Art ohne eigenen Eintrag ist offen, nach wie vielen Schlafen sie ruht; nach dem Ende der Immunität bleibt ein
+Gegner bis zum Kampfende gesperrt und verliert die Schlafe, die er wieder vertrüge.
+Ort: `SleepDiminishing`.
+Nächster Schritt: Regel für eine Art ohne Eintrag festlegen, das Ende der Immunität lernen; Code in Schritt 3.
+Konzept 08, „Erkennung“.
+
 ### Begegnungsspezifische Sonderfälle von Upstream ungeprüft · N, U
 
 Die Sonderfälle für M10S, M11S, Orbonne, Lakshmi und Lich in `DataCenter` sind gelesen, nicht gegen ihre Kämpfe

@@ -33337,6 +33337,44 @@ und „Periodische Treffer ohne Wirkbalken: Erhebung über alle Inhalte“ (B8).
   („Duration is 10s prior to learning the Enhanced … trait“); Archiv A596; Konzept 07, Zeilen 785–793; Konzept 09,
   Zeilen 30–37.
 
+### A1104 · Alle Konzepte einzeln auf Fehler geprüft, Schritt 1: Konzept 08, dritter Teil (17.12.2026)
+
+Abschnitt K08c, Konzept 08, Zeilen 1105–1922 (vor den Ersetzungen aus A1102 und A1103 gezählt). Der Bericht nennt
+17 Befunde (3 hoch, 4 mittel, 10 niedrig) zu 51 Themen. Jeden habe ich am Konzepttext und, wo er eine Spieltatsache,
+Archivstelle, Modellzahl oder Rechnung trägt, an der Quelle geprüft; alle trugen und sind eingearbeitet (26
+Ersetzungen). Fünf verlangen eine andere Wirkung im Kampf und stehen als offene Arbeit im TODO: „HoT gegen DoT:
+angekündigter Treffer in Frage 1 nicht gerechnet“ (B1), „Laufender HoT: Schwellensenkung über pauschal 15 s“ (B11),
+„Stolperfalle und Tiefschlag: unterbrechbares Wirken außerhalb der Grenzen der Unterbrechung“ (B5), „Stopp schädlicher
+Wirkungen: Wahrscheinlichkeit des Schadens nicht gemessen“ (B6), „Schlaf: Abnutzung bei einer Art ohne eigenen Eintrag
+und nach dem Ende der Immunität“ (B13, B14).
+
+- *Hoch:* Frage 1 und Option H1 rechneten angekündigte Treffer mit, der Bauplan nicht, mit der Begründung „doppelt
+  gezählt hieße doppelt geheilt“. Die Vorausheilung heilt aber nur, wo ein Treffer ein Mitglied, dem Gesundheit fehlt, in
+  Gefährdungsklasse 1 brächte; die Linien sind verschieden, und die Lage „DoT und Treffer zusammen unter die
+  Einzelschwelle“ deckt keiner. Das Konzept beschreibt jetzt den Bauplan, nennt die Lücke mit Rechnung (100 − 24 − 30 =
+  46 %) und Preis, und die Begründung gegen „HoT ohne Schwelle“ stützt sich nicht mehr auf ein Verhalten, das der Bauplan
+  ausschließt. H1 mit Lernen lernt den Betrag je Tick, nicht den Anteil. Frage 2 nennt gegen den kommenden Verlust den
+  HoT, Lilien nur für das, was schon fehlt.
+- *Mittel:* Der Betrag statt des Anteils ist richtig, weil der Anteil an der maximalen HP des Trägers hängt; ein Tank
+  nimmt weniger (Tank Mastery, Merkmal 317–320: „Reduces damage taken by 20%“). Stolperfalle und Tiefschlag lassen das
+  unterbrechbare Wirken außerhalb der Grenzen von `CanInterrupt` ungestoppt. Der Stopp schädlicher Wirkungen setzte
+  „Status landet sicher“ mit „Schaden tritt sicher ein“ gleich. Das Zeromus-Beispiel ist eine Annahme und nicht tödlich;
+  mit demselben Modell (`dot_hot_model.py`, `run`) gerechnet: 25 % je Tick über vier Ticks, ohne H1 6 GCDs und Tiefpunkt
+  32 %, H1 mit Lernen 35,4 %, als Zeile in der Modelltabelle.
+- *Niedrig:* H1 greift im Pilgerpfad nahe der Schwelle (Modell 68 statt 65 %). „In keiner Lage mehr GCDs“ gilt im Modell
+  mit einem Heiler. Sanctga gegen Blendga kostet 200 Potenz (350 gegen 150), nicht 160 gegen Blendka. Die Schwellensenkung
+  über pauschal 15 s ist eine feste Zahl ohne Herleitung (HoTs laufen 15 bis 24 s). Auf einen entfernbaren DoT auf
+  mehreren antworten beim Gelehrten und Weisen die Heilschwellen, nicht H1 (Konzept 07). „Sonst irgendeine Art“ legte
+  nicht fest, welcher Eintrag gilt. Lange Kämpfe kosten je Ende der Immunität mehrere Schlafe. Die Wiederbelebung ohne
+  Swiftcast steht mit Grund in der Tabelle. Mit welchem Stopper Boshaftigkeit dreimal gewählt wurde, halten Spur und A995
+  nicht fest. Die Voreinstellung nennt den Inhalt seiner Regel vom 29.09.2026.
+- *Für Schritt 3 vorgemerkt:* ob Frage 1 im Code angekündigte Treffer liest; die Formel in
+  `StateUpdater.GetHealingOfTimeRatio`; welcher Eintrag von `SleepDiminishing` für eine Art ohne eigenen Eintrag gilt;
+  ob `StopEnemyCastByStun` unterbrechbares Wirken außerhalb von `CanInterrupt` ausschließt.
+- *Quellen, am 17.12.2026 selbst gelesen:* xivapi v2, Action/ActionTransient 25859, 25860, 37009, 137, 16537, 3569, 133,
+  3601, 7568; Trait 317–320 samt TraitTransient; Archiv A995; Konzept 07, Zeilen 1804, 1838–1842;
+  `.github/scripts/audit/dot_hot_model.py`, Funktion `run`, gerechnet für 15 und 25 % je Tick.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
