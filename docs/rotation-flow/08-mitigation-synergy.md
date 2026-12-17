@@ -573,16 +573,19 @@ genau entlang der Frage, woher die Vorhersage kommt.
 
 | Ebene | Ausloeser | Quelle | Faellt aus, wenn |
 |---|---|---|---|
-| **proaktiv** — mindern, **bevor** etwas ankommt | `BMRShouldRefreshBefore(BMRTankbusterIn \| BMRRaidwideIn \| BMRDamageIn, …)` bei allen vier Tanks, bei Barde, Maschinist, Taenzer, beim Beschwoerer (Schimmerschild) und zentral für Addle, Feint und Reflexion (`ShouldSustainMitigationDebuff`); `IsHostileCastingLargeArea` als einziger Weg aus der eigenen Messung | BMR, bis auf den großen gemessenen Cast | kein Modul, oder ein Modul ohne diese Ereignisart |
-| **reaktiv** — antworten, wenn der Cast **laeuft** | `IsHostileCastingAOE`, `IsHostileCastingToTank`, `IsHostileCastingTankBusterAtMe`, Gegnerzahl in `ShouldSustainMitigationDebuff` | eigene Beobachtung | der Cast ist unterbrechbar, zu kurz, oder ausserhalb des Ein-GCD-Fensters |
+| **proaktiv** — mindern, **bevor** etwas ankommt | `BMRShouldRefreshBefore(BMRTankbusterIn \| BMRRaidwideIn \| BMRDamageIn, …)` bei allen vier Tanks, bei Barde, Maschinist, Taenzer, beim Beschwoerer (Schimmerschild) und zentral für Addle, Feint und Reflexion (`ShouldSustainMitigationDebuff`) | BMR | kein Modul, oder ein Modul ohne diese Ereignisart |
+| **reaktiv** — antworten, wenn der Cast **laeuft** | `IsHostileCastingAOE`, `IsHostileCastingToTank`, `IsHostileCastingTankBusterAtMe`, `IsHostileCastingLargeArea` (großer gemessener Cast), Gegnerzahl in `ShouldSustainMitigationDebuff` | eigene Beobachtung, beim großen Cast die eigene Messung | der Cast ist unterbrechbar, zu kurz, oder ausserhalb des Ein-GCD-Fensters |
 
 **Kein Alleinstand, aber eine vollstaendige Ebene.** Jede proaktive Stelle hat einen reaktiven
-Nachbarn, die Abwehr faellt also nicht aus — sie kommt **spaeter**, naemlich erst, wenn der Cast
-schon laeuft und den Vorfilter passiert hat. Das ist der Unterschied zwischen „vor dem Einschlag
-gedeckt" und „waehrend des Einschlags gedeckt".
+Nachbarn: Fällt die Vorhersage aus, kommt die Abwehr **spaeter**, naemlich erst, wenn der Cast
+laeuft und den Vorfilter passiert hat. Das ist der Unterschied zwischen „vor dem Einschlag
+gedeckt" und „waehrend des Einschlags gedeckt". Ganz aus fällt sie, wo auch die reaktive Ebene nichts sieht: ohne
+Wirkbalken, bei einem unterbrechbaren oder zu kurzen Cast und außerhalb des Ein-GCD-Fensters (Grenze in „Die eigene
+Messung ersetzt BossModReborn dort, wo sie es kann“).
 
 **Gruppenminderungen nur über diese Ebenen.** Feint, Addle und Reprisal fallen bei jedem Job allein in den
-Abwehrpfaden, also für einen angekündigten oder gemessenen Treffer. Auch der Zweig des Samurai unter seiner
+Abwehrpfaden: für einen angekündigten oder gemessenen Treffer und, ohne Modul, über die Gegnerzahl („Der Ausfall ist
+still, und das ist der eigentliche Mangel“). Auch der Zweig des Samurai unter seiner
 eigenen Gesundheitsschwelle („Health threshold needed to use Tengentsu/ThirdEye outside of AOE mit scenarios.", deren
 Text nur Tengentsu und Third Eye nennt) wirkt nur diese beiden, kein Feint; sonst fehlte Feint für den nächsten
 Raidwide (A408).
@@ -636,9 +639,12 @@ Vorhaben, nicht beauftragt. Die einfachere Form, die Daedalus baut – je Mitgli
 nächste vorhersagen (`DamageTrendService.PredictNextSpike`, ab drei Spitzen) –, fände in seinen Mitschnitten nichts, was
 RSR nicht schon sieht (A596): Von 4.212 Treffern ab 20 % der maximalen LP auf Mitglieder (25.10. bis 05.11.2026) kehren
 nur 9 Reihen ohne Wirkbalken derselben Quelle in festem Abstand wieder; 5 davon sind Auto-Angriffe im Takt von 3 bis 4 s,
-die der gemessene Schadenseingang in der vorausberechneten Gesundheit schon trägt, eine ist unregelmäßig, und die 4
-übrigen (Eissturm, 29,6 s) haben doch einen Wirkbalken, den eine andere Figur oder eine andere Aktions-Id zaubert. Nicht
-gebaut.
+die der gemessene Schadenseingang in der vorausberechneten Gesundheit schon trägt, eine ist unregelmäßig, und die
+übrigen (Eissturm, 29,6 s) haben doch einen Wirkbalken, den eine andere Figur oder eine andere Aktions-Id zaubert. Die 9
+sind eine Obergrenze, weil die Zählung Helfer nicht ihrer Quelle zuordnet. **Nicht gebaut, vorläufig:** Die Entscheidung
+ruht nur auf seinen Mitschnitten; ob periodische Treffer ohne Wirkbalken und ohne Modul in anderen Inhalten (Savage,
+Extreme, Ultimate, Inhalte außerhalb seiner Uploads) vorkommen, ist nicht erhoben (*Offen*, TODO, „Periodische Treffer
+ohne Wirkbalken: Erhebung über alle Inhalte“).
 
 ### BMR sagt wann, nicht wie hart — und daran wird die Abklingzeit verschenkt
 
@@ -648,15 +654,17 @@ oder Tactician geht dafuer hinaus, und beim zweiten ist die Barriere aufgebrauch
 abgelaufen.
 
 **Die Ursache steht in der Bedingung selbst.** `BMRShouldRefreshBefore` prueft die **Zeit** bis zum
-naechsten Ereignis und ob der eigene Status bis dahin abgelaufen waere — mehr nicht. Eine Groesse
+naechsten Ereignis, ob der Status der Aktion bis dahin abgelaufen waere – bei Troubadour, Tactician und Shield Samba
+der ganzen Familie, gleich von wem („Eine fremde Minderung derselben Familie zählt wie die eigene“) –, und für eine
+übergebene Aktion, ob das Ausgeben die Reserve nimmt („Zwei Ladungen: Schimmerschild wartet trotzdem“). Eine Groesse
 kommt darin nicht vor, und BMR liefert auch keine: Die Schnittstelle nennt den Zeitpunkt, nicht die
 Wucht. **Das ist das Loch, das die Groessenbewertung offen laesst:** Der reaktive Weg fragt „ist
 dieser Treffer eine Abklingzeit wert" (A108); der proaktive fragt es nur über die Zurückhaltung („Die Groesse eines
 laufenden Casts ist bekannt“).
 
 **Eine Barriere ist dabei der klarere Fall als eine Minderung**, und das folgt aus dem Unterschied,
-den dieses Konzept ohnehin fuehrt: Sie gibt **feste Punkte** aus, also frisst ein kleiner Treffer sie
-ganz auf. Eine Minderung skaliert mit dem Treffer und geht nicht verloren — sie laeuft nur ab, bevor
+den dieses Konzept ohnehin fuehrt: Sie gibt **feste Punkte** aus: Ein kleiner Treffer verbraucht davon so viel, wie er
+austeilt, und dem grossen bleibt nur der Rest. Eine Minderung skaliert mit dem Treffer und geht nicht verloren — sie laeuft nur ab, bevor
 der grosse kommt.
 
 **Die Groesse eines laufenden Casts ist bekannt.** Sie wird je Aktion gemessen. Laeuft also gerade
@@ -668,6 +676,16 @@ an**, mit `ProactiveMitigationHeld` als Sonde.
 **Als Heuristik gekennzeichnet, nicht als Beweis:** Nichts hier belegt, dass die Vorhersage den Cast
 meint, der gerade laeuft. Laeuft nichts, oder ist der laufende Cast nie gemessen worden, wird keine
 Aussage getroffen und die Vorhersage befolgt.
+
+*Offen, mit Preis* (TODO, „Zurückhaltung bei kleinem Cast: proaktive Zuordnung über den Beginn“): Die Flächenabwehr
+ordnet dieselbe Frage genauer zu, über den Beginn des Casts („Eine Vorhersage, die mit einem kleinen Cast kam, öffnet die
+Flächenabwehr nicht“); die proaktive Ebene nimmt jede Vorhersage als die des kleinen Casts, solange er läuft. Läuft ein
+kleiner Cast, auch der eines Adds, während BossModReborn einen davon unabhängigen großen Raidwide vorhersagt, halten
+Barde, Maschinist, Tänzer und Beschwörer ihre Minderung bis zum Ende des kleinen Casts; landet der große kurz danach,
+kommt sie zu spät. Konstruktion: dieselbe Zuordnung über den Beginn für beide Ebenen, jeder unbekannte Fall befolgt die
+Vorhersage, und dieselbe Grenze (weniger als ein Druckplatz zwischen kleinem und großem Treffer). Preis: Ein Modul, das
+die Vorhersage nicht am Beginn des Casts anlegt, verliert die Zurückhaltung, und die Minderung fällt dort wieder auf den
+kleinen Treffer.
 
 #### Zwei Ladungen: Schimmerschild wartet trotzdem
 
@@ -702,9 +720,22 @@ beantworten das. Der Effekt-Handler sieht jeden eingehenden Treffer; kommt inner
 einer auf Höhe der großen Barriere, war die Zurückhaltung richtig, sonst hat sie eine Minderung
 verschenkt.
 
-**Und die Regel handelt nach ihrem eigenen Ergebnis:** Unterhalb des Gleichstands — öfter falsch als
-richtig — hält sie nicht mehr zurück. Der Gleichstand ist keine gesetzte Zahl, sondern der
-Break-even des Tauschs, den sie macht. Die Bilanz gilt je Kampf und wird mit
+**Und die Regel handelt nach ihrem eigenen Ergebnis:** Unterhalb des Break-even des Tauschs, den sie macht, hält sie
+nicht mehr zurück. Er ist keine gesetzte Zahl: Richtig gehalten deckt die Minderung den großen Treffer (Gewinn G),
+falsch gehalten fehlt sie am kleinen (Verlust V); das Halten lohnt, solange die Quote richtiger Zurückhaltungen über
+V/(G+V) liegt. Das sind 50 % nur, wenn beide Treffer gleich groß sind; weil die Minderung mit dem Treffer skaliert und
+der große größer ist, liegt der Break-even darunter, und „öfter falsch als richtig“ ist nicht das Maß.
+
+*Offen, mit Preis* (TODO, „Zurückhaltung bei kleinem Cast: Erfolgsmaß, Break-even und Sonde“): Das Erfolgsmaß „auf Höhe
+der großen Barriere“ trägt nur beim Schimmerschild; Tactician, Troubadour und Shield Samba sind keine Barriere. Und ein
+großer Treffer, der landet, solange noch gehalten wird, zählt nach dem Wortlaut als Erfolg, obwohl die Zurückhaltung ihn
+ungedeckt ließ. Je Kampf tritt die Lage nur wenige Male ein; ohne Mindestzahl entscheidet der erste Fall für den Rest.
+Konstruktion: (1) richtig, wenn nach dem Ende des kleinen Casts und dem Druck der gehaltenen Minderung innerhalb ihrer
+Wirkdauer ein Treffer landet, den die Größenregel des Cast-Wegs als minderungswürdig wertet; falsch, wenn ein solcher
+landet, solange noch gehalten wird, oder keiner kommt; (2) Break-even V/(G+V) aus den gemessenen Größen beider Treffer;
+(3) eine Mindestzahl von Fällen, bevor die Wertung entscheidet, hergeleitet aus der Zahl der Fälle je Kampf. Preis: Bis
+zur Mindestzahl hält die Regel ohne eigenes Urteil, also nach ihrer Voreinstellung; ist die Zuordnung in einem Modul
+falsch, fehlt die Minderung an den ersten großen Treffern. Die Bilanz gilt je Kampf und wird mit
 `DataCenter.ResetAllRecords` verworfen; sie von einem Boss in den nächsten zu tragen hieße, den einen
 nach dem Muster des anderen zu beurteilen.
 
@@ -733,8 +764,10 @@ trifft — und nicht besser.
 
 ### Wann eine BossModReborn-Vorhersage ihn betrifft
 
-**Eine Raidwide-Vorhersage öffnet die Abwehr, wenn sie ihn oder seine Gruppe trifft oder nicht sagt, wen** — eine
-weitere Zurückhaltung gibt es nicht. Eine Ankündigung ist nach seiner Spielweise der Grund für Schutz, und
+**Eine Raidwide-Vorhersage öffnet die Abwehr, wenn sie ihn oder seine Gruppe trifft oder nicht sagt, wen, und nicht
+mit einem klein bewerteten gelisteten Cast kam** (Flächenabwehr: „Eine Vorhersage, die mit einem kleinen Cast kam, öffnet
+die Flächenabwehr nicht“; Auffrischung davor: „BMR sagt wann, nicht wie hart — und daran wird die Abklingzeit
+verschenkt“). Eine weitere Zurückhaltung gibt es nicht. Eine Ankündigung ist nach seiner Spielweise der Grund für Schutz, und
 BossModReborn sagt zu einer Vorhersage nur, wann und wen, nicht welche Aktion (Tabelle in „Die genaue Frage lässt sich nicht stellen, und das ist gemessen“). Was darüber hinaus zu
 prüfen wäre, lässt sich an dieser Schnittstelle nicht prüfen, ohne die Abwehr vor echten Raidwides mitzunehmen
 („Ausgeschlossen").
@@ -799,7 +832,12 @@ gelistete Casts mit 1 bis 23 %.
   (dieselbe Größenregel wie der Cast-Weg, `AreaShareCallsForMitigation`) und alle noch gewirkt werden. Nach ihrem Ende
   kann hinter der Vorhersage ein späterer Treffer stehen; dann antwortet der Zweig auf sie. Jeder unbekannte Fall –
   kein Cast kam mit der Vorhersage, einer ist ungelistet oder ungemessen – öffnet.
-- `DefenseTrace.log` schreibt je Vorhersage „area defence held: … came with …, rated …".
+- `DefenseTrace.log` schreibt je Vorhersage „area defence held: … came with …, rated …". Eine Selbstbewertung wie die
+  der proaktiven Zurückhaltung hat diese Zurückhaltung nicht, obwohl der Abschnitt „Was ein Baustein mehrfach trägt“
+  für jede Regel dieser Familie eine Sonde verlangt, die zur Laufzeit erhebt und bewertet. Trifft die Zuordnung in einem
+  Modul falsch, hält die Flächenabwehr bei jeder Wiederholung erneut, und die Gruppe nimmt den großen Treffer ungemindert
+  (*Offen, mit Preis*, TODO, „Zurückhaltung bei kleinem Cast: Erfolgsmaß, Break-even und Sonde“; Konstruktion und Preis
+  wie in „Die Regel bewertet sich selbst, statt eine Ablesung zu verlangen“).
 - *Grenzen:* Verdeckt die Vorhersage des kleinen Casts eine spätere große, die BossModReborn erst danach nennt,
   öffnet die Abwehr für die große erst, wenn der kleine Cast endet; liegen beide weniger als einen Druckplatz
   auseinander, kann die Minderung zu spät kommen, die ohne Zuordnung beim kleinen gefallen wäre und den großen mitgedeckt
@@ -845,13 +883,16 @@ In jeder anderen Lage fällt Reflexion wie ohne diese Regel. Das gilt für alle 
   ist immer die frage, wie stark der tankbuster und wie stark die raidwides sind, kommt der tank ohne den skill beim
   tankbuster in ernste bedrängnis, oder eher die anderen bei raidwides".
 - *Hinweis, Mechanik:* „die benannte debuffs wirken auf den schadensgeber und damit sind dann einzelperson wie auch
-  gruppe geschützt". Bestätigt am Wirktext (Job-Guide): Reflexion „Reduces damage dealt by nearby enemies by 10 %"
-  für 15 s; Zermürben und Stumpfsinn mindern den Schaden des Ziels.
+  gruppe geschützt". Bestätigt am Wirktext (Job-Guide): Reflexion „Reduces damage dealt by nearby enemies by 10 %";
+  Zermürben und Stumpfsinn mindern den Schaden des Ziels (Zermürben körperlichen um 10 %, magischen um 5 %, Stumpfsinn
+  umgekehrt). Alle drei wirken ab Stufe 98 15 s (Merkmale Enhanced Reprisal, Enhanced Feint, Enhanced Addle),
+  darunter 10 s.
 
 **Was daraus folgt, und was nicht:**
 - Der Debuff wird nicht „an" einen Treffer gegeben. Er liegt auf dem Gegner und mindert jeden Treffer, den der
-  während der 15 s austeilt.
-- Liegen Tankbuster und Raidwide innerhalb von 15 s, deckt ein rechtzeitig gelegter Debuff beide, gleich in welcher
+  während seiner Wirkdauer austeilt.
+- Liegen Tankbuster und Raidwide innerhalb der Wirkdauer bei der aktuellen Stufe (15 s, stufensynchron unter Stufe 98
+  10 s), deckt ein rechtzeitig gelegter Debuff beide, gleich in welcher
   Reihenfolge. Hier gibt es nichts zu entscheiden; der Code tut es bereits, weil der Debuff beim ersten der beiden
   fällt.
 - Eine Wahl gibt es nur, wenn der zweite Treffer nach dem Ende des Debuffs und vor seiner neuen Bereitschaft landet
@@ -875,10 +916,17 @@ In jeder anderen Lage fällt Reflexion wie ohne diese Regel. Das gilt für alle 
 | eigene große Minderung oder Schutzwall läuft | gedeckt; die 10 % fehlen ihm, die Deckung trägt | jedes Mitglied verliert 10 %, kein persönliches Werkzeug dieser Größe | **halten** für den Raidwide |
 | keine eigene Deckung (alles verbraucht) | ernste Bedrängnis möglich (ohne Messung gilt ein angesagter Tankbuster als möglicherweise tödlich, Konzept 09) | wie oben | **an den Tankbuster** |
 | Spieler oder ein Tank in Gefährdungsklasse 1 | — | — | an den Tankbuster (die Rückhaltung weicht) |
-| Tankbuster auf einem anderen Tank | dessen Deckung ist hier nicht bekannt | wie oben | an den Tankbuster |
+| Tankbuster auf einem anderen Tank | seine Deckung ist am Mitglied lesbar (Status mit Restzeit), wird aber nicht gelesen | wie oben | an den Tankbuster (*Offen, mit Preis*, unten) |
 | Pull | — | — | ohne Rückhaltung (kein Tankbuster, Reflexion trifft das ganze Rudel) |
 | kein Modul oder keine Raidwide-Ansage | — | Raidwide nicht bekannt | an den Tankbuster |
 
+*Offen, mit Preis* (TODO, „Rückhaltung der Gegner-Debuffs: Deckung des anderen Tanks und der Schadensausteiler nicht
+gelesen“): Nach seinem Kriterium entscheidet, ob der Getroffene ohne den Debuff in ernste Bedrängnis kommt; das gilt für
+den anderen Tank wie für ihn selbst. Trägt der andere Tank seine große Minderung, Schutzwall oder eine Unverwundbarkeit
+über den Treffer hinaus, geht Reflexion heute trotzdem an den Tankbuster, und der Raidwide danach trifft jedes Mitglied
+ohne die 10 %. Konstruktion: dieselbe Bedingung 2 für den Getroffenen, am Mitglied gelesen, mit einer Restzeit über den
+vorhergesagten Treffer hinaus. Preis: Ohne Messung der Tankbuster-Größe gilt der andere Tank unter Rampart als gedeckt
+wie der Spieler selbst; dasselbe Restrisiko, das die Regel für ihn schon trägt.
 **Grenzen:**
 - *Hilfsfiguren:* Kommt der angesagte Raidwide von einer Hilfsfigur, wirkt Reflexion dort vermutlich nicht. Dann hält
   die Regel umsonst; der Tank war am Tankbuster gedeckt, verloren sind 10 % an ihm. Ob ein Raidwide von einer Hilfsfigur
@@ -887,9 +935,16 @@ In jeder anderen Lage fällt Reflexion wie ohne diese Regel. Das gilt für alle 
   (A272, Konzept 13).
 - *Andere Spieler:* Ein zweiter Tank kann den Raidwide mit seiner Reflexion decken. Das ist Verhalten eines anderen
   Spielers, kein tragender Grund.
-- *Zermürben und Stumpfsinn:* Die Einzelabwehr eines Schadensausteilers öffnet für einen Tankbuster auf ihn selbst. Eine
-  große persönliche Minderung hat er nicht, die Bedingung „gedeckt" gilt nie. Die Stufe der Schadensausteiler bleibt
-  deshalb leer; ihre Debuffs fallen ohne diese Rückhaltung.
+- *Zermürben und Stumpfsinn:* Die Einzelabwehr eines Schadensausteilers öffnet für einen Tankbuster auf ihn selbst; ihre
+  Debuffs fallen dabei ohne diese Rückhaltung. Gedeckt im Sinne der Regel kann aber auch er sein: der Mönch unter Riddle
+  of Earth (20 %, 10 s, 120 s Abklingzeit), Schwarzmagier, Ninja, Piktomant und Beschwörer unter ihrer persönlichen
+  Barriere (Manaward 30 %, Shade Shift, Tempera Coat und Schimmerschild 20 % der maximalen LP); Third Eye, Tengentsu und
+  Arcane Crest decken mit 10 % weniger als die große Minderung eines Tanks. Nach „Universell zuerst“ gehört die
+  Rückhaltung deshalb auf die Ebene aller Rollen, „gedeckt“ je Rolle aus ihrer eigenen Deckung (*Offen, mit Preis*, TODO,
+  „Rückhaltung der Gegner-Debuffs: Deckung des anderen Tanks und der Schadensausteiler nicht gelesen“). Preis: Eine
+  Barriere deckt Punkte, keine Quote; ob sie den Tankbuster trägt, hängt an dessen Größe, und ein gehaltener Debuff fehlt
+  dann einem Spieler, der weniger aushält als ein Tank. Die Lage ist selten, weil Tankbuster in Gruppeninhalten Tanks
+  treffen.
 
 **Belege aus seinen Protokollen vom 01.10.2026:** Krieger, Restaurierter Löwe. Tankbuster kamen etwa alle 61 s und
 trafen ihn mit 30–47 % unter einer großen Minderung, mit 85 % ohne. Seine Raidwides wurden mit bis zu 37 % gemessen
@@ -1006,9 +1061,11 @@ diese, weil ihr Einstellungstext jede Verwendung bindet.
   Lux nicht, ausser ueber Punkt 4 oder wenn dem Beschwoerer oder jedem anderen im Radius eine volle
   Heilung fehlt — Lux ist
   reaktiv, die Vorausheilung bleibt Sache der Heiler.
-- Ein Dunkelritter unter Walking Dead steht bei 1 HP in Gefaehrdungsklasse 1; Lux faellt dann sofort.
-  Das ist gewollt (Punkt 1, seine Entscheidung): die aufgehobene Heilung fuer mehrere, einschliesslich
-  des Tanks.
+- Ein Dunkelritter unter Walking Dead steht bei 1 HP in Gefaehrdungsklasse 1, solange `WithholdHealingForLivingDead`
+  aus ist (ab Werk): Er gilt dann als ungeschützt (Konzept 07, „Gefährdungsklassen statt einer Kette von
+  Kurzschlüssen“), und Lux faellt sofort. Ist der Schalter an, gilt er als geschützt und steht nicht in Klasse 1; Lux
+  faellt dann über Punkt 3 oder 5, und er zaehlt dabei als Verletzter (Punkt 2). In beiden Stellungen ist das gewollt
+  (Punkt 1, seine Entscheidung): die aufgehobene Heilung fuer mehrere, einschliesslich des Tanks.
 - **Der Rand des Radius bleibt großzügig gezählt** (A340). Die Zielwahl rechnet Trefferfläche zu Trefferfläche
   (`GetCanAffects` über `TargetHelper.GetTargetsByRange`, Leser: die Flächenheilungen um den Wirkenden samt Lux Solaris
   und der Zielwahl daraus) und zählt ein Mitglied bis etwa einen Yalm jenseits des Radius mit. Für gegnerische Flächen
@@ -1051,8 +1108,9 @@ bestaetigen; dann ist der Fehlbetrag zu klein angesetzt, und der Wurf gilt womoe
 was das Minimum senkt (Lux faellt dann eher). Ein zweiter eigener Heilwurf im selben Fenster schliesst
 den ersten vorzeitig ab.
 
-Lux Solaris laeuft **nicht** durch den Flaechenheil-Zweig („Area heal around you"): Sie wird auf den
-Wirkenden gezielt.
+Lux Solaris wird nicht über die Einstellung „Area heal around you" ausgelöst, sondern über `LuxSolarisDecision`
+(Punkte 1 bis 5). Ihr Ziel ist der Wirkende; wen sie erreicht, zählt die Zielwahl der Flächenheilungen um den Wirkenden
+(`GetCanAffects`, Punkt 2).
 
 **Verworfen, mit Grund:** der groesste Einzelfehlbetrag der ganzen Gruppe als Ausloeser (A150: misst
 ausserhalb des Radius, zuendet bei einem Mitglied, uebergeht den Living-Dead-Traeger); die Vorhersage des

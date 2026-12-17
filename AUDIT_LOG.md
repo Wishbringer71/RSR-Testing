@@ -33299,6 +33299,44 @@ Gruppenminderung anderer Familie“.
   16472, 25874, 25862, 24298, 24303, 25758, 7433, 16536; Archiv A90, A441; Konzept 13, Zeilen 45–56, 1950–1958,
   2155–2165; Konzept 09, Zeilen 70–78; `action_names_de.json`.
 
+### A1103 · Alle Konzepte einzeln auf Fehler geprüft, Schritt 1: Konzept 08, zweiter Teil (17.12.2026)
+
+Abschnitt K08b, Konzept 08, Zeilen 530–1104 (vor den Ersetzungen aus A1102 gezählt). Der Bericht nennt 15 Befunde
+(2 hoch, 7 mittel, 6 niedrig) zu 38 Themen. Jeden habe ich am Konzepttext und, wo er eine Spieltatsache, Archivstelle
+oder Rechnung trägt, an der Quelle geprüft; alle trugen und sind eingearbeitet (18 Ersetzungen). Fünf verlangen eine
+andere Wirkung im Kampf oder eine Erhebung und stehen im TODO: als Defekt „Rückhaltung der Gegner-Debuffs: Deckung des
+anderen Tanks und der Schadensausteiler nicht gelesen“ (B7, B9: sein Kriterium „kommt der tank ohne den skill beim
+tankbuster in ernste bedrängnis“ gilt für jeden Getroffenen), als offene Arbeit „Zurückhaltung bei kleinem Cast:
+Erfolgsmaß, Break-even und Sonde“ (B3, B5), „Zurückhaltung bei kleinem Cast: proaktive Zuordnung über den Beginn“ (B4)
+und „Periodische Treffer ohne Wirkbalken: Erhebung über alle Inhalte“ (B8).
+
+- *Hoch:* `BMRShouldRefreshBefore` prüft nach dem Konzept selbst mehr als den eigenen Status: die Familie von
+  Troubadour, Tactician und Shield Samba, gleich von wem, und für eine übergebene Aktion die Reserve. Der Leitsatz „eine
+  weitere Zurückhaltung gibt es nicht“ ließ die Zurückhaltung bei einem klein bewerteten gelisteten Cast aus, die im
+  selben Abschnitt steht.
+- *Mittel:* Der Break-even der Selbstbewertung ist V/(G+V), nicht „öfter falsch als richtig“; das Erfolgsmaß „auf Höhe
+  der großen Barriere“ trägt bei Minderungen nicht und wertet einen großen Treffer während des Haltens als Erfolg; eine
+  Mindestzahl fehlt. Die proaktive Zurückhaltung ordnet über „läuft gerade“, die Flächenabwehr genauer über den Beginn.
+  Die Zurückhaltung der Flächenabwehr hat nur eine Protokollzeile, keine Sonde. Reflexion, Zermürben und Stumpfsinn
+  wirken erst ab Stufe 98 15 s, darunter 10 s. Die Deckung des anderen Tanks ist am Mitglied lesbar. Die Entscheidung
+  gegen die Vorhersage periodischer Spitzen ruht nur auf seinen Mitschnitten (CLAUDE.md, „Maßstab: das
+  Spielgeschehen“); sie steht jetzt als vorläufig. Schadensausteiler können gedeckt sein (Riddle of Earth 20 %,
+  persönliche Barrieren 20–30 %).
+- *Niedrig:* `IsHostileCastingLargeArea` antwortet auf einen laufenden Cast und steht jetzt auf der reaktiven Ebene;
+  die Abwehr fällt ganz aus, wo auch die reaktive Ebene nichts sieht. Die Gegner-Debuffs fallen ohne Modul auch über die
+  Gegnerzahl. Ein kleiner Treffer verbraucht nur einen Teil einer Barriere. Walking Dead steht nur mit
+  `WithholdHealingForLivingDead` aus in Klasse 1 (Konzept 07). Lux Solaris wird über `LuxSolarisDecision` ausgelöst,
+  ihre Zielzählung folgt den Flächenheilungen um den Wirkenden. Die Aufteilung der 9 Reihen in A596 („5 Auto-Angriffe,
+  eine unregelmäßig, 4 × Eissturm“) ergibt nicht 9; das Konzept nennt die übrigen jetzt ohne Zahl, weil der Mitschnitt
+  hier nicht zur Nachzählung vorliegt, und die 9 als Obergrenze.
+- *Für Schritt 3 vorgemerkt:* ob die Selbstbewertung von `HoldProactiveMitigationForSmallCast` gegen 50 % oder den
+  Break-even wertet und was sie als Erfolg zählt; ob `HoldReprisalForRaidwide` die Deckung des anderen Tanks liest; ob
+  die Wirkdauer der Gegner-Debuffs aus dem Status gelesen oder als 15 s gesetzt ist.
+- *Quellen, am 17.12.2026 selbst gelesen:* xivapi v2, Trait 640, 641, 643; Action und ActionTransient 7535, 7549, 7560,
+  7394, 157, 2241, 34685, 25799, 24404, 7498, 36962; ffxiv.consolegameswiki.com, Seiten Reprisal, Feint, Addle, wörtlich
+  („Duration is 10s prior to learning the Enhanced … trait“); Archiv A596; Konzept 07, Zeilen 785–793; Konzept 09,
+  Zeilen 30–37.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

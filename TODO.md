@@ -90,6 +90,15 @@ Gewinn im Promillebereich, gegen seine Spielweise. Ort: `HoldAreaDefense`, Burst
 Schritt: Halten nur ohne angekündigten Treffer, Option für Schaden ab Werk aus, Code in Schritt 3. Konzept 08, „Was
 die Sperren im Spiel bewirken“.
 
+### Rückhaltung der Gegner-Debuffs: Deckung des anderen Tanks und der Schadensausteiler nicht gelesen · N
+
+Trägt der andere Tank beim Tankbuster seine große Minderung, Schutzwall oder eine Unverwundbarkeit, oder ein
+Schadensausteiler seine eigene Deckung (Riddle of Earth, persönliche Barriere), geht Reflexion, Zermürben oder Stumpfsinn
+trotzdem an den Tankbuster, und der folgende Raidwide trifft jedes Mitglied ohne die 10 %.
+Ort: Rückhaltung der Gegner-Debuffs (`HoldReprisalForRaidwide`), Bedingung „gedeckt“.
+Nächster Schritt: Bedingung „gedeckt“ am Getroffenen lesen, auf der Ebene aller Rollen; Code in Schritt 3.
+Konzept 08, „Gegner-Debuffs am Tankbuster und am Raidwide“.
+
 ## Offene Arbeit
 
 ### Herkunfts-, Fassungs- und Datumsangaben in den Regeln
@@ -592,6 +601,33 @@ Konstruktion im Konzept, Code in Schritt 3. Konzept 08, „Warum die Schranke so
 Mit zwei Heilern fallen beide Heilerminderungen auf den ersten Raidwide, der zweite steht ohne sie. Ort:
 Streckungsbaustein. Nächster Schritt: Loop zur Konstruktion im Konzept, Code in Schritt 3. Konzept 08, „Was die
 Sperren im Spiel bewirken“.
+
+### Zurückhaltung bei kleinem Cast: Erfolgsmaß, Break-even und Sonde · N
+
+Die proaktive Zurückhaltung wertet einen großen Treffer, der noch während des Haltens landet, als Erfolg, misst bei
+Tactician, Troubadour und Shield Samba an einer Barrierenhöhe und hat keine Mindestzahl; die Zurückhaltung der
+Flächenabwehr bewertet sich gar nicht. Eine falsche Zuordnung in einem Modul kostet die Minderung am großen Treffer bei
+jeder Wiederholung.
+Ort: Selbstbewertung von `HoldProactiveMitigationForSmallCast`; Zurückhaltung der Flächenabwehr bei kleinem Cast.
+Nächster Schritt: Erfolgsmaß, Break-even V/(G+V) und Mindestzahl herleiten, beide Zurückhaltungen bewerten; Code in
+Schritt 3.
+Konzept 08, „Die Regel bewertet sich selbst, statt eine Ablesung zu verlangen“.
+
+### Zurückhaltung bei kleinem Cast: proaktive Zuordnung über den Beginn · N
+
+Läuft ein kleiner Cast, während BossModReborn einen davon unabhängigen großen Raidwide vorhersagt, halten Barde,
+Maschinist, Tänzer und Beschwörer ihre Minderung bis zum Ende des kleinen Casts und kommen am großen zu spät.
+Ort: `BMRShouldRefreshBefore` mit `HoldProactiveMitigationForSmallCast`.
+Nächster Schritt: dieselbe Zuordnung über den Beginn wie die Flächenabwehr; Code in Schritt 3.
+Konzept 08, „BMR sagt wann, nicht wie hart — und daran wird die Abklingzeit verschenkt“.
+
+### Periodische Treffer ohne Wirkbalken: Erhebung über alle Inhalte · N
+
+Die Entscheidung gegen eine Vorhersage periodischer Spitzen ruht nur auf seinen Mitschnitten; kommen solche Treffer ohne
+Wirkbalken und ohne Modul in Savage, Extreme oder Ultimate vor, nimmt die Gruppe sie ohne Minderung.
+Ort: proaktive Ebene der Abwehr.
+Nächster Schritt: BossModReborn-Module und Guides auf periodische Treffer ohne Wirkbalken erheben, dann entscheiden.
+Konzept 08, „Die proaktive Schicht hängt fast vollständig an BossModReborn“.
 
 ### Begegnungsspezifische Sonderfälle von Upstream ungeprüft · N, U
 
