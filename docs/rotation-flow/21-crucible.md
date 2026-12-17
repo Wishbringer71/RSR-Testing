@@ -1898,7 +1898,14 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
     Spuren: Auto-Angriffe mit getragenem Ausweichen (im Mittel 10,1 %) zu 8,5 % ausgewichen (47 von 555), ohne zu
     0,4 % (3 von 738); Magie mit getragenem Ausweichen 0 von 189. Benannte physische Aktionen trafen dich mit
     Ausweichen nur fünfmal; ob es dort wirkt, ist unbelegt. Ihr Anteil an deinem Schaden ist klein: Auto-Angriffe
-    47,1 %, Magie 44,5 %, benannte physische Aktionen 8,4 %.
+    47,1 %, Magie 44,5 %, benannte physische Aktionen 8,4 %. Getragenes Ausweichen von im Mittel 10,1 % hob den Anteil
+    ausgewichener Auto-Angriffe um 8,1 Punkte (8,5 gegen 0,4 %), also um rund 0,8 des Nennwerts; die Skala nimmt den
+    Nennwert. Der Rückfall des Auto-Anteils im *Tempo* (57 %) stammt aus zwei Mitschnitten eines Bretts vom 15.11.2026;
+    über alle 19 sind es 47,1 %. *Offen, mit Preis* (TODO, „Crucible: Skala nimmt Nennwert und alten Rückfall statt der
+    eigenen Messung“): Konstruktion: Ausweichen mit dem gemessenen Faktor (ausgewichener Anteil mit gegen ohne, geteilt
+    durch das getragene Ausweichen), Rückfall 0,8; der Auto-Anteil vor der ersten Messung 47 % aus den 19 Mitschnitten.
+    Preis: Der Faktor steht auf 555 Auto-Angriffen mit Ausweichen; vor der ersten Messung wiegt ein Ausweichteil rund
+    ein Fünftel, ein Angriffsteil rund ein Sechstel weniger als heute.
   - *Außerhalb der Faktoren* (gewogen über *Messung* und *Bewertung* dieses Abschnitts), über alle 75 Teile der Ausrüstung in `XBMItem` (xivapi v2, englisch und deutsch, gelesen
     06.12.2026); Umfang: 75 von 75 Wirktexten, je Text jede Zeile gegen die Leseregeln des Codes gehalten:
     - Schutz: Blockstärke (Wasserschild, Kraftschild, Genji-Schild, Meisterschild, Flammenschild, Rundschild);
@@ -1907,14 +1914,15 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
       einem Treffer (Trugweste); Rehabilitation bei einem Treffer (Engelsrobe) oder Krit (Kaiserinnenspange);
       Excellence nach einer Kombo („Nullifies most attacks“, Heldenkrone); High Wire, −5 % erlittener Schaden je
       Stapel, bei Krit (Donnerrüstung) oder Tötung (Dämonische Rüstung); magische Verwundbarkeit −5 % je Block, bis
-      acht Stapel (Schützender Schild); Ausweichen +4 % nach einer Flucht (Feiglingsmesser).
+      acht Stapel (Schützender Schild); Schaden +18 % und Ausweichen +4 % nach einer Flucht (Guerrilla Tactics,
+      Feiglingsmesser).
     - Tempo: Gegenschaden bei physischem Treffer (Rosenrüstung); Zusatzschaden nach jedem Auto-Angriff (sechs
       Äxte); Krit-Stärke (Grünes Barett); TP-Erholung (Genji-Handschuhe, Schattenmantel, Schattenring, Goldspange);
       Schnelle Wiederkehr (Lichtmantel, Lichtring, Lichtarmreif, Goldspange); TP-Aufbau (Ring der Euphorie,
       Dämonischer Helm, Dämonische Rüstung); Stapel nach Bedingung (Ninja-Gewand, Bestienmesser).
     - Ertrag und Weg: Beuterate (Diebesgewand, -handschuhe, -stiefel), Marken (Händlerkappe, -gewand, -schuhe),
       Gegenstände auf Schatzfeldern (Diebesmesser, liest der Weg), Bewegungstempo (Mystische Schuhe, Genji-Rüstung,
-      Streitaxt; nur genannt).
+      Streitaxt; gewogen in Stufe 4).
   - *Warum eine eigene Messung:* Die Skala rechnet Faktoren auf deine gemessene Last je Kampf (A570, A659). Eine
     Wirkung nach einem Ereignis – beim Block, bei einem Treffer, bei Krit, bei einer Tötung, nach einer Kombo – braucht
     eine Rate je Kampf, und das Aufsaugen den Anteil eines Elements an deiner Last; beides liefert die *Messung* dieses
@@ -1945,8 +1953,8 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
     *k* je Punkt Blockstärke, aus geblocktem gegen ungeblockten Betrag derselben Aktion im selben Kampf, geteilt durch
     1 + getragene Blockstärke (A1020: über Kämpfe verglichen, zählte eine neue Rüstung wie ein stärkerer Block – am
     06.12.2026 stieg *k* nach dem Kauf der Mithril-Rüstung in einem Kampf von 20 % auf 39 %, ohne Blockstärke) [Schätzung: Form linear; die Messung je getragener Blockstärke prüft sie]; die Anteile der Elemente an
-    deiner Last; und die Treffer des schwersten Kampfs in Folge, mit Ausgang und Element. Bis zur ersten Messung gilt
-    *b* = 0,28 und *k* = 0,21 aus seinen 19 Mitschnitten (A1016).
+    deiner Last; und die Treffer des schwersten Kampfs in Folge, mit Ausgang und Element. Bis zehn eigene Blöcke gemessen
+    sind, gilt *b* = 0,28 und *k* = 0,21 aus seinen 19 Mitschnitten (A1016; *Feste Werte*).
   - *Bewertung:* über die Trefferfolge des schwersten Kampfs, als Erwartung je Treffer; der Anteil am verhinderten
     Schaden gilt für den mittleren Kampf ebenso.
     - Blockstärke *X*: Ein Block nimmt zusätzlich *k* × *X* des ungeblockten Betrags. Das verhindert *b* × *k* × *X*
@@ -1961,7 +1969,13 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
       - Rehabilitation heilt 3 % deiner maximalen LP je Takt (12 s), höchstens was du noch heilen kannst
         [unbelegt: Takt von 3 s, der Takt der Wirkungen über Zeit].
       Die Wahrscheinlichkeit, dass eine Wirkung zum Treffer *i* steht, ist 1 − (1 − Auslöserate)^(Treffer in ihrer
-      Dauer davor); bei Blink und Steinhaut zieht der Verbrauch ab.
+      Dauer davor); bei Blink und Steinhaut zieht der Verbrauch ab. Wie viele Stapel einer stapelnden Wirkung
+      (Schützender Schild, bis acht) zum Treffer stehen, legt die Formel nicht fest: Sie gibt nur, ob einer steht.
+      Ebenso offen ist, ob Excellence („Nullifies most attacks“) einen Treffer ganz aufhebt. *Offen, mit Preis* (TODO,
+      „Crucible: Bewertung zählt keine Stapel und keine Teilwirkung von Excellence“): Konstruktion: Die erwarteten
+      Stapel zum Treffer *i* sind die Auslösungen in ihrer Dauer davor, höchstens acht; Excellence zählt den Treffer als
+      aufgehoben, als obere Grenze. Preis: Excellence wiegt eher zu viel, solange unbelegt ist, welche Angriffe es nicht
+      aufhebt.
     - Stufe 2, Auslöser außerhalb der Treffer (umgesetzt in A1022):
       - *Gemessen:* deine Krits je Sekunde im Kampf; deine Kombos je Sekunde (die Kombo-Aktionen 44910 bis 44916, eine
         Nutzung je Aktion, auch wenn sie mehrere Gegner trifft); die Kampfdauer vom Ansagen des Kampfs bis zu seinem Ende.
@@ -1973,11 +1987,24 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
           [Schätzung: so viele Stapel wie Gegner je Kampf, höchstens vier] – 180 s reichen über den Kampf und den Weg zum
           nächsten. Bei Krits (Donnerrüstung, 5 %) stehen deine Krits je Sekunde × 5 % × 180 s Stapel, höchstens vier.
         - Excellence nach jeder Kombo (Heldenkrone, „Nullifies most attacks“, 9 s): Ein Treffer fällt mit der
-          Wahrscheinlichkeit Kombos je Sekunde × 9 s in ein solches Fenster, höchstens 1.
+          Wahrscheinlichkeit Kombos je Sekunde × 9 s in ein solches Fenster, höchstens 1. Heldenkrone und die Teile mit
+          TP-Erholung tragen denselben Auslöser („upon completing a combo with a beastmaster instinctual skill“); hier
+          zählen alle sieben Kombo-Aktionen, bei der TP-Erholung (Stufe 4) nur die Intendierten (44914, 44915), an denen
+          sie gemessen ist. Die Instinktiven Kombos (44910 bis 44913, englisch „Instinctual Combo“) tragen das Wort des
+          Wirktexts; welche Menge auslöst, ist unbelegt. *Offen, mit Preis* (TODO, „Crucible: Kombo-Auslöser zählen für
+          Excellence und TP-Erholung verschiedene Mengen“): Konstruktion: eine Menge für alle Teile mit diesem Auslöser,
+          gelernt je Kombo-Art aus den Auslösungen mit getragenem Teil; bis dahin die Menge, an der die TP-Erholung
+          gemessen ist. Preis: Bis zur Messung wiegt die Heldenkrone zu wenig, falls auch die übrigen Kombos auslösen.
         - Rehabilitation bei Krit (Kaiserinnenspange, 2 %): Krits je Sekunde × 2 % × Kampfdauer Auslösungen, je 3 % deiner
           maximalen LP je Takt.
-      - *Nicht gewogen, mit Grund in der Ladenzeile:* Ausweichen +4 % nach einer Flucht (Feiglingsmesser), weil der Text
-        keine Dauer nennt; Hast-Stapel beim Ausweichen und Schaden-hoch-Stapel bei Krit sind Tempo (Stufe 3).
+      - *Nicht gewogen, mit Grund in der Ladenzeile:* Guerrilla Tactics nach einer Flucht (Feiglingsmesser, `XBMItem`
+        31: „Increases damage dealt by 18% and evasion by 4%“), weil der Text keine Dauer nennt. Die Dauer eines Status
+        auf dir ist beim Erhalt messbar, und seine Vorgabe verlangt jede Wirkung gemessen und bewertet (*Seine Vorgabe
+        (06.12.2026)*). *Offen, mit Preis* (TODO, „Crucible: Guerrilla Tactics des Feiglingsmessers nicht gewogen“):
+        Konstruktion: die Dauer an der Restzeit des Status beim ersten Erhalt messen, bis dahin nur den Kampf direkt nach
+        der Flucht zählen (untere Grenze); den Schaden ins Tempo, das Ausweichen in den Schutz, wie oft du fliehst, aus
+        der Fluchtrate des Wegs. Preis: Bis zur ersten Flucht mit dem Messer wiegt es nur seine +1 % Schaden und kann
+        verkauft werden. Hast-Stapel beim Ausweichen und Schaden-hoch-Stapel bei Krit sind Tempo (Stufe 3).
     - Stufe 3, Tempo und Ertrag (umgesetzt in A1023):
       - *Tempo, auf deinen Anteil am Schaden des Teams (A830):*
         - Zusatzschaden nach jedem Auto-Angriff (Äxte, 240 Potenz; nur ein solches Teil wirkt): deine Auto-Angriffe je
@@ -2005,18 +2032,22 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
           ein solches Teil: nie (0 von 658 Intendierten Kombos). Mit: zehnmal in 141; nach der Chance im Wirktext wären
           es 22,8 gewesen. Belegt ist der Betrag; die Rate liegt bei 0,44 der genannten Chance [Schätzung: zu wenige
           Fälle für die Ursache].
-        - Schnelle Wiederkehr verkürzt die Abklingzeit von Fähigkeiten. Bei Fähigkeiten, die RSR einsetzt, sobald sie
-          bereit sind, ist das am kürzesten Abstand zweier Nutzungen zu sehen: Zähnefletschen mit +15 % 12,8 s statt
-          15 s (Blatt 15 s); Scheidender Schlag mit +25 % 7,5 s statt 10 s. Mit +40 % aus zwei Teilen 11,1 s statt
-          9 s [Schätzung: Teile addieren sich nicht voll, oder die Nutzung bremst]. Die Abstände der GCDs bleiben gleich.
+        - Schnelle Wiederkehr verkürzt die Abklingzeit von Fähigkeiten. Zu sehen ist das am kürzesten Abstand zweier
+          Nutzungen einer Fähigkeit, die wenigstens einmal sofort bei Bereitschaft ging: Scheidender Schlag mit +25 %
+          7,5 s statt 10 s; Zähnefletschen mit +15 % 12,8 s statt 15 s (Blatt 15 s), obwohl RSR es nach LP setzt (K9) –
+          sein kürzester Abstand ist eine obere Grenze der Abklingzeit. Mit +40 % aus zwei Teilen lag der kürzeste Abstand
+          bei 11,1 s statt 9 s [Schätzung: nach den 15 s im Blatt Zähnefletschen]; weil es nach LP geht, belegt das
+          nicht, ob sich die Teile voll addieren (unbelegt). Die Abstände der GCDs bleiben gleich.
           Das deckt sich mit consolegameswiki („Beast Gear“, gelesen 06.12.2026, wörtlich: „will reduce all Ability
           cooldowns by the percentage indicated … It does not affect GCD actions“; Gemeinschaftsquelle).
         - Bewegungstempo +50 % (Mystische Schuhe): Benannte Gegneraktionen trafen dich auf Brett 1 0,53-mal statt
           2,81-mal je Minute, auf Brett 3 1,5-mal statt 3,54-mal; ihr Schaden je Minute fiel auf 0,59 und 0,61. Das
           passt zu 1/(1 + 0,5) = 0,67 [Schätzung: Lernen über die Zeit und andere Teile mischen mit]. −20 % (Genji-Rüstung,
           Streitaxt) trug er nur 6 Minuten, zu wenig für ein Urteil.
-        - Krit-Stärke: Den Grünen Barett trug er in einem Lauf; eine Aktion hatte genug Krits (1,82 gegen 2,02 ohne).
-          Die Einheit ist damit nicht belegt.
+        - Krit-Stärke: Den Grünen Barett trug er in einem Lauf; eine Aktion hatte genug Krits. Die beiden Werte dazu
+          (1,82 mit, 2,02 ohne) nennen weder ihre Größe noch die Aktion; als Verhältnis von Krit zu gewöhnlichem Treffer
+          lägen sie über dem gemessenen 1,42-Fachen (*Tempo*) und mit dem Barett unter dem Wert ohne. Eine Wirkung
+          belegen sie nicht (unbelegt).
       - *Bewertung:*
         - TP: Was ein TP bringt, ist die Potenz der Lawinenaxt je TP ihrer Kosten, wie in „Die Rotation als Ganzes“
           (Konzept 01). RSR zählt im Kampf jeden TP-Gewinn, auf den Wert ohne getragenen TP-Aufbau zurückgerechnet. Die
@@ -2034,7 +2065,14 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
         - Bewegung: Der Teil deiner Last aus benannten Aktionen (nicht aus Auto-Angriffen) zählt mit 1/(1 + Tempo).
           Ein langsamerer Satz trägt damit mehr Last, ein schnellerer weniger.
       - *SWOT:* Stärke: Jede Wirkung steht auf einer Messung aus seinen Läufen und im Kampf. Schwäche: Bewegung und
-        Erholungsrate stehen auf wenigen Läufen. Chance: Die Messung im Kampf korrigiert beide. Bedrohung: Spielt er
+        Erholungsrate stehen auf wenigen Läufen. Chance: Die Messung im Kampf korrigiert die Erholungsrate (ab fünf
+        erwarteten Erholungen). Die Bewegung korrigiert keine Messung: Sie zählt fest mit 1/(1 + Tempo), auf einer
+        Schätzung aus zwei Brettern, und −20 % ist ungemessen. Mit 52,9 % deiner Last aus benannten Aktionen wiegen die
+        Mystischen Schuhe so viel wie „Damage Taken −17,6 %“, Genji-Rüstung und Streitaxt kosten 13 % Last (meine
+        Rechnung aus den Anteilen unter *Ausweichen ist Schadensminderung*). *Offen, mit Preis* (TODO, „Crucible:
+        Bewegungstempo ohne Messung im Kampf gewogen“): Konstruktion: benannte Treffer je Minute mit und ohne getragenes
+        Bewegungstempo je Brett über die Sitzung messen, mit dem Rückfall 1/(1 + Tempo) bis zu einer Mindestzahl Minuten.
+        Preis: bis zu dieser Mindestzahl wie heute. Bedrohung: Spielt er
         später mit mehr Erfahrung, rechnet das Modell die Bewegung zu hoch; die Bewegung wiegt aber nur den Teil der
         Last aus benannten Aktionen.
       - *Gegenthese:* „Der Schaden je TP aus der Lawinenaxt unterschätzt die Instinktaktionen bei 250 TP.“ Zutreffend
@@ -2044,11 +2082,18 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
   - *Umgesetzt, Stufe 1:* Messung je Treffer (`CrucibleBoard.RecordTaken`: Block, Parade, Aspekt, Aktion; Spurzeile
     „crucible hits:“ am Kampfende) und die Bewertung von Blockstärke, Aufsaugen und den Status bei Block und Treffer
     (`BeastmasterCrucibleEffects.cs`: `BlockFactor` und `EventCover` im Faktor der Ausrüstung, `Fold` und
-    `WornFactors`). Die Ladenzeile nennt je Teil, worauf die Bewertung steht (`EffectBasis`), und Status mit anderem
-    Auslöser als „not weighed on this scale yet“. Die Stufen 2 bis 4 sind umgesetzt (A1022, A1023, A1026).
+    `WornFactors`). Die Ladenzeile nennt je Teil, worauf die Bewertung steht (`EffectBasis`); nicht gewogen und so
+    genannt ist nur, was „Nicht gewogen, mit Grund in der Ladenzeile“ (Stufe 2) nennt. Die Stufen 2 bis 4 sind
+    umgesetzt (A1022, A1023, A1026).
     - *Tragende Annahme:* Die Treffer des schwersten Kampfs sind mit der damals getragenen Ausrüstung gemessen; ein
       Treffer, den ein getragener Blink aufhob, fehlt in ihnen. Die Bewertung unterschätzt deshalb, was ein zweites
-      Teil derselben Art bringt, und überschätzt nichts.
+      Teil derselben Art bringt, und ebenso das getragene Teil selbst: Seine Wirkung wird auf eine Folge gerechnet, aus
+      der es sie schon entfernt hat. Verkauf und Tausch wiegen es damit zu niedrig (*Warum gewogen statt nur genannt*);
+      ein Windschild kann gegen ein schwächeres Teil gehen, und danach landen die zuvor aufgehobenen Treffer.
+      Überschätzt wird nichts. *Offen, mit Preis* (TODO, „Crucible: getragener Blink unterschätzt sein eigenes Teil“):
+      Konstruktion: Ein aufgehobener Treffer zählt in der Folge mit dem Betrag des letzten landenden Treffers derselben
+      Aktion; ob der Effekt-Handler ihn sieht, ist unbelegt (Messweg: Ausgang der Treffer auf dich unter Blink in der
+      Spur „crucible hits:“). Preis: Ohne landenden Vergleichstreffer derselben Aktion bleibt er ungezählt.
     - *Feste Werte (Ausnahmen, A1016):* die Rückfälle 0,28 und 0,21 aus seinen Mitschnitten, bis zehn eigene Blöcke
       gemessen sind; drei ungeblockte Treffer einer Aktion als Vergleich für einen Block; der Takt von 3 s der
       Rehabilitation; der Faktor 2 beim Aufsaugen (der Treffer fällt weg und kommt als LP zurück).
@@ -2074,7 +2119,7 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
     auto-attack delay" (Ninja-Gewand, Rahmkäse-Simulakrum) – deine Waffenkünste und Auto-Angriffe kommen um den Anteil
     schneller.
   - *Wen es trifft:* Bestienausrüstung wirkt auf dich; nur ein Stück mit „※Effects also apply to summoned familiar"
-    (Krone der Wildheit, Stab der Weisen) auch auf den Begleiter. Futter wirkt auf den Begleiter, der es frisst.
+    (Krone der Wildheit, Stab der Weisheit) auch auf den Begleiter. Futter wirkt auf den Begleiter, der es frisst.
   - *Wie viel Schaden du selbst machst (gemessen, ACT 15.11.2026, Crucible, zwei Mitschnitte):* Auf die Gegner kamen von
     dir 369.979, von deinen Begleitern 177.261 Schaden, von anderen 12.952 – du machst rund zwei Drittel (68 %) des
     Teamschadens, mit Schildspalter, Klingenbiss, Schmetteraxt, Schildansturm und 39.333 aus Auto-Angriffen.
@@ -2112,7 +2157,8 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
   - *Was RSR selbst misst (Z15):* deinen Anteil am Teamschaden, deinen und den physischen Anteil der Begleiter (Angriffsart
     jedes Treffers), den Krit-Mehrschaden (je Aktion kritische gegen gewöhnliche Treffer, Kennzeichen im Treffer) und den
     Anteil der Auto-Angriffe an deiner Last – laufend, über die Sitzung. Bis zur ersten Messung gelten die Werte aus
-    seinem Mitschnitt (68 %, 42 %; physisch: alle gemessenen Waffenkünste physisch; Auto-Angriffe 57 %).
+    seinem Mitschnitt (68 %, 42 %; physisch: alle gemessenen Waffenkünste physisch; Auto-Angriffe 57 %, über alle 19 Mitschnitte 47,1 %: offen mit
+    Preis unter *Ausweichen ist Schadensminderung*).
   - *Verworfen (A830):* Das Tempo als Teiler jeder Last, auch im Test des Wegs und
     beim Lernen.
     Die Annahme „Last wächst mit der Dauer" ist für die Senke nicht belegt, und die Tafeln halten den schwersten Wert:
@@ -2136,10 +2182,13 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
   Skala und dem, was sie nicht misst; das empfohlene zuerst, mit dem Abstand zum nächstbesten.
   *Seine Lage (07.11.2026, Zahlen aus seinem Routenfenster kurz davor):* Ein Kampf kostete rund 4 %, Vorrat 36 %,
   danach noch drei Kämpfe (Gegner, Elitegegner, Endgegner). Die Mystischen Schuhe: Ausweichen 8 % auf den physischen
-  Teil von drei Kämpfen, rund 1 %, und +15 % auf 36 % Vorrat,
+  Teil von drei Kämpfen, rund 0,5 % (12 % Last, davon 55,5 % physisch), und +15 % auf 36 % Vorrat,
   rund 5 % – zusammen rund 6 %, dazu 50 % schneller laufen (nicht gemessen). Das Bestien-Pulver III: 40 % für dich und
-  die Verbündeten in der Nähe, einmal. Ninja-Augenklappe und Flammenschild: keine Sicherheit auf der Skala (Hast,
-  kritische Treffer, Block, Schaden, Feuer absorbieren). Die Wahl stimmt also; ihr Grund im Fenster fehlte.
+  die Verbündeten in der Nähe, einmal. Ninja-Augenklappe und Flammenschild: damals keine Sicherheit auf der Skala (Hast,
+  kritische Treffer, Block, Schaden, Feuer absorbieren). Heute wiegt sie Block und Aufsaugen (*Wirkungen außerhalb der
+  Skala*) und das Tempo auf dem Auto-Anteil (*Tempo*); die Blockstärke des Flammenschilds (+50 %) brächte auf drei
+  Kämpfe zu 4 % rund 0,35 % (0,28 × 0,21 × 0,5 × 12 %, meine Rechnung), dazu sein Aufsaugen nach dem Feueranteil der
+  Last – weit unter den 40 % des Pulvers. Die Wahl stimmt also; ihr Grund im Fenster fehlte.
   *Der Laden:* Er wählt mehrere Stücke mit Marken auf derselben Skala, Stück für Stück nach dem Wert je Marke (K10,
   „Eine Skala, sobald ein Kampf gemessen ist", A659).
   *Gegenthese 1 (Ausrüstung unbekannt):* Vor dem ersten Laden kennt RSR deine Ausrüstung nicht, und was ein Zufallsfeld
@@ -2189,8 +2238,9 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
   *Wahl:*
   1. Stücke, die schon gehalten oder getragen werden, scheiden aus, ebenso alles schon Genommene.
   2. Steht „Mit leeren Händen" noch (keine Ausrüstung in diesem Lauf) und trägt der Spieler den schwersten Weg bis zum
-     Endkampf ohne sie (`CarriesToFinal`, wie beim Schatz, A690), bleibt jede Ausrüstung liegen. Grund: 750 Punkte ohne
-     Verlust an Sicherheit.
+     Endkampf ohne sie (`CarriesToFinal`, wie beim Schatz, A690), bleibt jede Ausrüstung liegen. Grund: 750 Punkte; der
+     Lasttest deckt die gemessenen Kämpfe. Preis: ein Tod, den ein zweites Leben aus der Beute aufgefangen hätte, wenn
+     ein Kampf alle LP über der Trankschwelle in einem Zug nimmt (wie im Laden, K15, „Keine Marken ausgegeben“).
   3. Dann die Rangfolge des Ladens (`RankOffers`, Preis null, eine Skala): zweites Leben, Schutz gegen einen tödlichen
      Zustand des Bretts, Ausrüstung nach LP nach der Strecke, übrige Zustände, Heilung, Schutz.
   4. Danach jeder übrige Gegenstand, solange ein Platz frei ist. Danach jede übrige Ausrüstung, die dir nicht schadet,
@@ -2203,8 +2253,9 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
   Einstellung des Schatzes gilt für beide: „Recommend what to take from a Crucible treasure or spoils", ab Werk an. Es
   ist dieselbe Entscheidung auf derselben Skala, und eine zweite Einstellung trüge keinen eigenen Grund.
   *Im Kampf:* Nach dem Vogelkampf des dritten Bretts sieht er „Take all" mit Zauberbuch, Tome of the Impervious und
-  Temporal Sand. Bei vollem Inventar sieht er das Zauberbuch (Schaden) hinter dem Tome (Schutz gegen physische
-  Treffer) und dass es liegen bleibt. Bei einer Ausrüstung in der Beute, ohne dass er im Lauf schon eine trägt und
+  Temporal Sand. Ist nur ein Platz frei, sieht er das Zauberbuch (Schaden) hinter dem Tome (Schutz gegen
+  physische Treffer) und dass es liegen bleibt; bei vollem Inventar gilt der Tausch (*Gegenthese (Tausch gegen
+  Gehaltenes)*). Bei einer Ausrüstung in der Beute, ohne dass er im Lauf schon eine trägt und
   während er den Weg ohne sie trägt, sieht er sie mit „leave: keeps Mit leeren Händen (750)".
   *Falsifikation:*
   - *Kein Defekt:* Er sieht die Beute ja im Spiel. Widerlegt: Gemeldet ist die fehlende Empfehlung, und für Schatz und
@@ -2251,7 +2302,11 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
       will cause confuse debuff as well, must be eaten by AbaddonPiece"; sein Zauber Delusion Dust trifft jeden mit
       „Confused", eorzeantavern). Ein abaddon piece ist kein Ziel, solange ein morpho piece lebt: Er frisst sie (BossModReborn:
       „Don't kill until all MorphoPiece are dead"; GluttonyCombo: nie vor ihnen töten). Ihn treffende Flächen bleiben
-      erlaubt: Er hat viele LP, und erst sein Fall vor dem letzten Morpho schadet. *Verworfen:* GluttonyCombos „bis 35 %
+      erlaubt: Er hat viele LP, und erst sein Fall vor dem letzten Morpho schadet. Die Erlaubnis gilt aber auch, wenn
+      seine LP unter einen deiner Flächentreffer sinken; dann tötet eine Fläche ihn vor dem letzten Morpho, und der Tod
+      jedes weiteren Morpho verwirrt dich. *Offen, mit Preis* (TODO, „Crucible: Flächen auf Abaddon ohne Grenze seiner
+      LP“): Konstruktion: Flächen auf ihn bleiben erlaubt, solange seine LP über deinem größten Flächentreffer liegen.
+      Preis: Darunter warten deine Flächen auf die Gegner bei ihm, und der Kampf dauert länger. *Verworfen:* GluttonyCombos „bis 35 %
       anschlagen und halten" – eine Zahl ohne Herleitung; die Zeit bis zum Fressen kürzt es nicht, und seine Regeneration
       (Rehabilitation, eine Minute, mit jedem Morpho erneuert; Quelling Wave entfernte sie in 15 Würfen nie) hebt den
       Halt wieder. Lebt kein Abaddon mehr, fallen Morphos wie jeder Gegner (Wit's End verwirrt nach 16 Stufen ohnehin).
@@ -2414,12 +2469,14 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
     dieselbe Wahl wie dort (Boss, so viele, die heilen oder schützen, wie `BossSafeFamiliars` verlangt, nach einer Gefahr
     im Gebiet einer mehr), aus dem lebenden Kader mit seinen LP. Die heilenden oder schützenden davon sind die Reserve.
   - *Verlust je Einsatz:* gemessen im Kampf, je Ruf: LP beim Erscheinen minus LP beim Gehen (beim Fall alle). Maß ist
-    der größte Verlust auf dem Brett (eher zu groß).
-  - *Regel:* Ein Reserve-Begleiter geht in einem früheren Kampf auf kein Horn, wenn ihm nach einem weiteren solchen
-    Verlust weniger als ein Verlust für den Endkampf bliebe – solange ohne ihn so viele heilende oder schützende
+    der Verlust je Einsatz des Kampfs: der größte eines Einsatzes in diesem Kampf, über die Sitzungen gelernt; ohne
+    Messung der größte eines Einsatzes auf dem Brett in dieser Sitzung (*Das Maß je Kampf statt je Brett*, A710).
+  - *Regel:* Ein Reserve-Begleiter geht in einem früheren Kampf auf kein Horn, wenn ihm nach dem Verlust des
+    anstehenden Kampfs weniger als der Verlust des Endkampfs bliebe – solange ohne ihn so viele heilende oder schützende
     Begleiter bleiben, wie dieser Kampf verlangt, und jedes Horn belegt wird. Sonst wird der mit den meisten LP zuerst
     wieder zugelassen. Vor der ersten Messung keine Sperre. Eine Zeile je gesperrtem Begleiter.
-  - *Im Kampf (Brett 1, gerechnet):* Vor Kampf 5 lag das Maß bei 283 (Schleim in Kampf 4). Fledermaus (458) und
+  - *Im Kampf (Brett 1, gerechnet mit dem Maß je Brett, vor A710):* Vor Kampf 5 lag das Maß bei 283 (Schleim in
+    Kampf 4). Fledermaus (458) und
     Schleim (228; der Agent zeigte noch 511), die Heiler des Endkampfs, wären in Kampf 5 nicht auf ein Horn gekommen,
     solange andere die Hörner füllen und dieser Kampf keinen Heiler verlangt; er setzte die Fledermaus dort von Hand,
     sie verlor nichts. Der Fall
@@ -2432,7 +2489,8 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
     Heiler auf einem anderen Horn verliert weniger. Nicht widerlegt; das Maß hält eher zu oft zurück, nie zu selten.
   - *Gegenthese 3 (früher Tod):* Wer die Reserve schont, kann im frühen Kampf fallen. Widerlegt, soweit RSR es sieht:
     Verlangt der Kampf heilende oder schützende Begleiter, bleiben sie; nur Schaden geht verloren.
-  - *Ausgeliefert, und nichts ändert sich?* Wenn die Reserve genug LP für zwei Verluste hat, oder vor der ersten Messung,
+  - *Ausgeliefert, und nichts ändert sich?* Wenn der Reserve nach dem Verlust des anstehenden Kampfs noch der des
+    Endkampfs bleibt, oder vor der ersten Messung,
     oder wenn er die Hörner von Hand setzt.
   *Das Maß je Kampf statt je Brett (A710; sein Auftrag vom 11.11.2026: „analyse, welche begleiter am besten für mehrere
   Kämpfe auf dem brett geeignet sind").*
@@ -2472,9 +2530,9 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
   dasselbe Maß wie die Reserve.
   - *Zähnefletschen:* In einem Kampf vor dem Endkampf geht es nicht auf einen knappen Endkampf-Heiler, außer deine LP
     stehen an der Untergrenze (`PlayerHpFloor`). Unter Zähnefletschen nimmt er alles, was dir galt (Brett 1: Cu Sith
-    verlor so 277 LP, der größte Verlust des Bretts), und seine LP kommen nur über Gegenstände und die Campsite zurück;
+    verlor so 277 LP), und seine LP kommen nur über Gegenstände und die Campsite zurück;
     deine heilen er und die anderen Heiler im Endkampf mit jeder Dressur wieder auf. *Im Kampf:* Vor Kampf 5 auf Brett 1
-    stand die Fledermaus mit 458 LP bei einem Maß von 283 – knapp; deckte sie dich dort, fehlte sie im Endkampf. *Preis:*
+    stand die Fledermaus mit 458 LP bei einem Maß von 283 (je Brett, vor A710) – knapp; deckte sie dich dort, fehlte sie im Endkampf. *Preis:*
     Du trägst die Treffer dieses Kampfes selbst, bis zur Untergrenze; dort deckt sie dich wieder.
   - *Campsite:* Unter den Verwundeten ruhen zuerst die knappen Endkampf-Heiler, dann die am stärksten
     verwundeten (K10). *Im Kampf:* Ein Heiler bei 60 % ruht vor einem Schadensbegleiter bei 40 %, wenn die Campsite nur
@@ -2483,8 +2541,8 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
     kein Überleben; früh geschont, verlängern sie die frühen Kämpfe um denselben Schaden. Die Bilanz ist offen, solange
     kein Endkampf am Schaden scheitert; der Endkampf wählt sie ohnehin (K6, Schwäche im Wert).
   - *Gegenthese 1:* Die Endkampf-Wahl stammt aus dem letzten Hornfenster; seither können LP und Kader sich geändert
-    haben. Teilweise: Die Wahl ändert sich nur mit dem Kader, die LP liest die Regel jetzt (Begleiter draußen,
-    Campsite-Fenster). *Gegenthese 2:* Ohne Zähnefletschen fällst du schneller. Widerlegt bis zur Untergrenze, ab der es
+    haben. Widerlegt: Die Wahl wird neu gerechnet, sobald sich LP, Futter oder Hörner ändern
+    (Stufe 2, A662); die LP liest die Regel jetzt (Begleiter draußen, Campsite-Fenster). *Gegenthese 2:* Ohne Zähnefletschen fällst du schneller. Widerlegt bis zur Untergrenze, ab der es
     wieder gilt. *Ausgeliefert, und nichts ändert sich?* Vor der ersten Verlustmessung, im Endkampf und wenn die
     Endkampf-Heiler genug LP haben; die Spur nennt jedes verweigerte Zähnefletschen.
   - *Campsite und Agent:* Die Campsite-Wahl (K10) liest Fenster und Agent und überlässt dir die Wahl, wenn ihre LP sich
@@ -2503,7 +2561,16 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
     Kämpfen davor auf ein Horn, nahm er dort Schaden und stand im Kampf des Administrators mit zu wenig LP – oder fiel.
     *Nachher:* Er bleibt in den Kämpfen davor vom Horn, sobald ein weiterer Einsatz ihn unter das Maß brächte. Gelernt
     sind bisher zwei Arten von Brett 1 (BNpcName 14531, 14542, seine Datei vom 06.11.2026); jede weitere lernt RSR beim
-    ersten Zauber.
+    ersten Zauber. Im ersten Lauf eines Bretts greift die Stufe deshalb nicht (K4, „Welche Kämpfe, gebaut“: RSR
+    übernimmt BossModReborns Liste nicht): Auf Brett 4 kommt der einzige Seelen-Begleiter in den Kämpfen davor auf ein
+    Horn und fehlt im Kampf des Administrators. Das Maß nimmt den größten Verlust auf dem Brett, obwohl die Stufe die
+    erreichbaren Kämpfe kennt (*Noch erreichbar*) und Verluste je Kampf gelernt sind (*Das Maß je Kampf statt je
+    Brett*); die Begründung „den späteren Kampf kennt das Hornfenster nicht“ trägt nicht. *Offen, mit Preis* (TODO,
+    „Crucible: Reserve des Unterbrechers mit Brett-Maximum und erst nach dem ersten Zauber“): Konstruktion: Maß ist der
+    größte gelernte Verlust je Einsatz unter den erreichbaren Kämpfen mit einer Unterbrecher-Art, ohne Messung der
+    größte auf dem Brett; bis eine Art gelernt ist, gelten die Arten, deren unterbrechbaren Zauber BossModReborns Module
+    nennen (K4). Preis: Eine dort falsch geführte Art hält einen Seelen-Begleiter zurück, bis ihr Kampf sie widerlegt
+    (K4, Gegenthese 2).
   - *Nicht so – der einzige Schwächentreffer eines späteren Kampfes:* aus demselben Grund wie für den Endkampf (Stufe 2,
     verworfen): Er bringt dort Schaden, kein Überleben, und früh geschont verlängert er die frühen Kämpfe um denselben
     Schaden. Ein Heiler für einen späteren gefährlichen Kampf: Die Gefahr eines Kampfes kennt RSR vorher nicht; nach einer
@@ -2521,8 +2588,8 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
     (Stufe 2). Daedalus' Liste je Kampf ist ein fester Plan für einen Grad und ein Brett. *Keine Änderung.*
   - *Ein Trank bleibt, wenn eine Campsite folgt; dort nur unter 20 % LP*, mit der Begründung „the camp heals 90%“. Das
     gilt, wenn du allein ruhst (K10, „Campsite“: allein 90 %, mit einem Begleiter je 45 %, mit zweien je 30 %); RSRs
-    Rast (K10) rechnet damit. RSR heilt unter seiner Trankschwelle („Use HP potions below this HP“), und die Reserve
-    rechnet die nächste Campsite schon ein (Stufe 1, „Gegenthese 1“). Eine feste Schwelle von 20 % stünde gegen seine
+    Rast (K10) rechnet damit. RSR heilt unter seiner Trankschwelle („Use HP potions below this HP“), unabhängig von einer
+    folgenden Campsite; die Reserve der Begleiter rechnet die Campsite nicht ein (Stufe 1, „Gegenthese 1 (Campsite)“). Eine feste Schwelle von 20 % stünde gegen seine
     Regel, dass Sicherheit vor dem Vorrat geht. *Keine Änderung.*
   - *Tome of the Impervious gegen einen physischen Tankbuster, ein Schutzmittel gegen magischen:* RSR wählt den Schutz
     schon nach der Angriffsart (Schritt 6, `CrucibleItemKind.NullifyPhysical` und `ReflectMagic`). *Keine Änderung.*
@@ -2544,7 +2611,11 @@ von seiner Hand; die Meisterbretter haben Rang 20 und 25 und Gegner ohne Schwäc
 Zuschlag ist wirkungslos, aber nicht falsch; K2 kann ein Horn umsonst halten, wenn ein gerufener Gegner nie erscheint
 oder der Kampf vorher endet. Gehalten wird deshalb nur, solange ein anderer Begleiter draußen steht oder ein anderes Horn
 bereit ist; ist das gehaltene das einzige und keiner draußen, ruft RSR es: Ohne Begleiter fehlen Dressur, Kombo und
-Heilung sofort, der Zuschlag gegen die Adds später nur vielleicht. Ausgeliefert, und nichts ändert sich? Liest Lumina die XBM-Spalten
+Heilung sofort, der Zuschlag gegen die Adds später nur vielleicht. Die gebaute Regel (*K2, gebaut*) hält enger:
+nur, solange ein anderes, nicht gehaltenes Horn bereit ist; steht ein Begleiter draußen und ist kein anderes Horn
+bereit, kommt der gehaltene und ersetzt ihn. *Offen, mit Preis* (TODO, „Crucible: K2 hält ein Horn nur, solange ein
+anderes bereit ist“): Konstruktion: die Bedingung dieser Falsifikation an beiden Stellen. Preis: Tritt der Begleiter
+draußen ab, ruft RSR den gehaltenen erst dann. Ausgeliefert, und nichts ändert sich? Liest Lumina die XBM-Spalten
 anders als das Schema (wie bei `XBMPet`, Spalte `Unknown4`), fehlen Schwäche und Gegnerliste still; RSR schreibt deshalb
 beim Betreten, ob es die Daten des Bretts gelesen hat.
 

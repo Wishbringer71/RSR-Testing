@@ -34212,6 +34212,68 @@ Senke statt des Fangwerts“, „Crucible: Horn im Schatz vor einem zweiten Lebe
   `archive.py show` A689, A704, A799, A800; xivapi v2 `XBMItem` 96, 100, 101, 169, 177, `XBMScoreBonus` 15 (Typen und
   Wirktexte aus dem Prüfbericht, Futter- und Typwerte selbst abgerufen); `git log -S` zu den Blind-Stellen.
 
+### A1123 · Alle Konzepte einzeln auf Fehler geprüft, Schritt 1: Konzept 21, 4. Teil (17.12.2026)
+
+Konzept 21, „Wirkungen außerhalb der Skala“, „Tempo“, Schatz-Fenster, K17 (Beute), Begegnungen von Brett 5, K11 (alle
+drei Stufen, Abgleich mit Daedalus) und die allgemeine Falsifikation samt K2. 25 Befunde: 1 hoch, 9 mittel, 15 niedrig;
+alle an der Quelle geprüft und eingearbeitet. Neu im TODO: Defekte „Crucible: Reserve des Unterbrechers mit
+Brett-Maximum und erst nach dem ersten Zauber“, „Crucible: Flächen auf Abaddon ohne Grenze seiner LP“, „Crucible:
+Guerrilla Tactics des Feiglingsmessers nicht gewogen“, „Crucible: getragener Blink unterschätzt sein eigenes Teil“;
+offene Arbeit „Crucible: Kombo-Auslöser zählen für Excellence und TP-Erholung verschiedene Mengen“, „Crucible:
+Bewertung zählt keine Stapel und keine Teilwirkung von Excellence“, „Crucible: Bewegungstempo ohne Messung im Kampf
+gewogen“, „Crucible: Skala nimmt Nennwert und alten Rückfall statt der eigenen Messung“, „Crucible: K2 hält ein Horn
+nur, solange ein anderes bereit ist“.
+
+- *Hoch:*
+  - K11, Stufe 1 maß die Reserve mit dem größten Verlust des Bretts; „Das Maß je Kampf statt je Brett“ (A710) hat das
+    ersetzt (Pugil vor Kampf 1, 17 von 25 Hornfenstern zurückgehalten). Maß, Regel und „Ausgeliefert“ auf je Kampf
+    gefasst; die beiden Beispiele mit 283 als Fälle mit dem Maß je Brett gekennzeichnet.
+- *Mittel:*
+  - Kombo-Auslöser: Heldenkrone und TP-Teile tragen denselben Wirktext, die Skala zählt alle sieben Kombos gegen nur die
+    Intendierten; `Action` 44910 bis 44913 heißen „Instinctual Combo“. Offen mit Preis.
+  - Guerrilla Tactics (`XBMItem` 31: Schaden +18 %, Ausweichen +4 %): der Schaden fehlte im Katalog; „keine Dauer im
+    Text“ hält gegen seine Vorgabe vom 06.12.2026 nicht, weil die Dauer beim Erhalt messbar ist. Katalog ergänzt, offen
+    mit Preis.
+  - Tragende Annahme „überschätzt nichts“: Das getragene Blink-Teil selbst wird unterschätzt; ergänzt, offen mit Preis.
+  - SWOT der Stufe 4: „Die Messung im Kampf korrigiert beide“ gilt für die Bewegung nicht; berichtigt, mit der Rechnung
+    (−17,6 % und +13 % Last) und offen mit Preis.
+  - Abgleich Daedalus: „die Reserve rechnet die nächste Campsite schon ein“ gegen Stufe 1, Gegenthese 1 (rechnet sie
+    nicht ein); berichtigt.
+  - Stufe 2, Gegenthese 1: „ändert sich nur mit dem Kader“ gegen die Festlegung „neu gerechnet, sobald sich LP, Futter
+    oder Hörner ändern“ (A662, neuer); berichtigt.
+  - K2: Die Falsifikation hält, solange ein Begleiter draußen steht oder ein anderes Horn bereit ist, die gebaute Regel
+    nur bei einem anderen bereiten Horn (6d73d2750, nach dem Konzept 7bf0bc673). Die Falsifikation trägt den Grund;
+    offen mit Preis.
+  - Stufe 3: Maß des Unterbrechers mit dem Brett-Maximum, begründet mit „den späteren Kampf kennt das Hornfenster
+    nicht“, obwohl `BattlesAhead` die erreichbaren Kämpfe nennt und Verluste je Kampf gelernt sind; im ersten Lauf
+    greift die Stufe gar nicht (K4 lernt die Arten erst). Offen mit Preis.
+- *Niedrig:*
+  - „not weighed on this scale yet“ als Ladenzeile gewogener Status; auf „Nicht gewogen, mit Grund“ gestellt.
+  - Bewegungstempo „nur genannt“; gewogen in Stufe 4.
+  - Wiederkehr: Zähnefletschen geht nach LP, nicht sobald bereit; der kürzeste Abstand ist nur eine obere Grenze, die
+    11,1 s belegen die Addition nicht.
+  - Krit-Stärke „1,82 gegen 2,02“ ohne Größe und Aktion; als unbelegt gekennzeichnet.
+  - Rückfall des Auto-Anteils 57 % (zwei Mitschnitte) gegen 47,1 % (19 Mitschnitte) und Ausweichen zum Nennwert gegen
+    gemessene 0,8; offen mit Preis.
+  - Rückfall *b*, *k* „bis zur ersten Messung“ gegen „bis zehn eigene Blöcke“ (*Feste Werte*); auf die zehn gefasst.
+  - Stapelnde Status und „most attacks“ in der Bewertung ohne Festlegung; offen mit Preis.
+  - Beute: „750 Punkte ohne Verlust an Sicherheit“ schloss ein zweites Leben ein; Preis ergänzt.
+  - Beute-Beispiel bei vollem Inventar widersprach dem Tausch; auf einen freien Platz gefasst.
+  - Abaddon: Flächen ohne Grenze seiner LP erlaubt; offen mit Preis.
+  - Deutscher Name „Stab der Weisen“ ist „Stab der Weisheit“ (`XBMItem` 8, deutsch).
+  - Seine Lage vom 07.11.2026: Ausweichen auf den physischen Teil rund 0,5 %, nicht 1 %; Flammenschild „keine
+    Sicherheit auf der Skala“ beschrieb den Stand vor A1017, heute rund 0,35 % aus der Blockstärke.
+  - Cu Sith „der größte Verlust des Bretts“: Schleim und Fliegenfalle verloren mehr; Superlativ entfernt.
+- *Für Schritt 3 vorgemerkt:* womit Stufe 1 und 2 der Reserve heute messen; welche Kombos Excellence und TP-Erholung
+  zählen; ob Guerrilla Tactics gewogen ist; wie ein von Blink aufgehobener Treffer in der Folge zählt; ob die Bewegung
+  nachgesteuert wird; wann die Rückfälle *b*, *k* enden; wie die Bewertung Stapel zählt; welchen Auto-Anteil und
+  welchen Ausweichfaktor die Skala nimmt; welche Haltebedingung K2 hat; mit welchem Maß Stufe 3 rechnet; ob Flächen auf
+  Abaddon eine Grenze haben.
+- *Quellen, am 17.12.2026 selbst gelesen:* Konzept 21 (die genannten Abschnitte, K4 „Welche Kämpfe, gebaut“); xivapi v2
+  `XBMItem` 8 (englisch und deutsch), 12, 19, 27, 31, 32, 33, 46, 64, 66, 169, 177, `Action` 44910 bis 44916 (englisch,
+  44910 und 44914 deutsch); `git log -S` zu K2 (6d73d2750, 7bf0bc673), Stufe 2 (07ef18b9c) und dem Rückfall *b*, *k*
+  (66f8c4843).
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

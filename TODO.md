@@ -341,6 +341,39 @@ Ort: Nutzung des Horns außerhalb eines Kampfs (Horn der Rückkehr, Regel 1).
 Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
 Konzept 21, „Horn der Rückkehr“.
 
+### Crucible: Reserve des Unterbrechers mit Brett-Maximum und erst nach dem ersten Zauber · N
+
+Im ersten Lauf eines Bretts hält RSR den einzigen Seelen-Begleiter nicht zurück; auf Brett 4 fehlt er im Kampf des
+Administrators, und Confound verwirrt dich 12 s. Danach hält das Maß des ganzen Bretts ihn auch in leichten Kämpfen
+vom Horn.
+Ort: Reserve, Stufe 3 (K11).
+Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Konzept 21, „K11 – Begleiter über das Brett planen“.
+
+### Crucible: Flächen auf Abaddon ohne Grenze seiner LP · N
+
+Sinken die LP des abaddon piece unter einen deiner Flächentreffer, tötet eine Fläche ihn vor dem letzten Morpho; der
+Tod jedes weiteren Morpho verwirrt dich.
+Ort: Zielwahl im Drachen-Kampf, Brett 5 (K12, Morpho und Abaddon).
+Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Konzept 21, „K12 – Die Eier des Zu“.
+
+### Crucible: Guerrilla Tactics des Feiglingsmessers nicht gewogen · N
+
+Nach einer Flucht gibt das Feiglingsmesser +18 % Schaden und +4 % Ausweichen; die Skala wiegt beides mit 0 und kann
+das Messer verkaufen oder tauschen.
+Ort: Skala für Ausrüstung, Stufe 2.
+Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Konzept 21, „Wirkungen außerhalb der Skala“.
+
+### Crucible: getragener Blink unterschätzt sein eigenes Teil · N
+
+Treffer, die ein getragener Blink aufhob, fehlen in der Trefferfolge; Verkauf und Tausch wiegen Trugweste und
+Windschild zu niedrig, und nach einem Tausch landen die zuvor aufgehobenen Treffer.
+Ort: Bewertung der Status bei Treffer und Block.
+Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Konzept 21, „Wirkungen außerhalb der Skala“.
+
 ## Offene Arbeit
 
 ### Herkunfts-, Fassungs- und Datumsangaben in den Regeln
@@ -1438,6 +1471,47 @@ zweites Leben fehlt dann der Schutz gegen den eigenen Tod.
 Ort: Schatzwahl (Horn der Rückkehr, Regel 2; K13, „Wahl“).
 Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
 Konzept 21, „Horn der Rückkehr“.
+
+### Crucible: Kombo-Auslöser zählen für Excellence und TP-Erholung verschiedene Mengen · N
+
+Heldenkrone und die Teile mit TP-Erholung haben denselben Auslöser, die Skala zählt ihn verschieden; eines der
+beiden Teile wiegt falsch, und welche Kombos auslösen, ist unbelegt.
+Ort: Skala für Ausrüstung, Stufen 2 und 4.
+Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Konzept 21, „Wirkungen außerhalb der Skala“.
+
+### Crucible: Bewertung zählt keine Stapel und keine Teilwirkung von Excellence · N
+
+Wie viele Stapel des Schützenden Schilds zum Treffer stehen und ob Excellence jeden Angriff aufhebt, legt die
+Bewertung nicht fest; der Schild wiegt je nach Lesart 5 oder bis 40 % auf die magischen Treffer.
+Ort: Bewertung der Status bei Treffer und Block.
+Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Konzept 21, „Wirkungen außerhalb der Skala“.
+
+### Crucible: Bewegungstempo ohne Messung im Kampf gewogen · N
+
+Die Mystischen Schuhe wiegen so viel wie −17,6 % erlittener Schaden, Genji-Rüstung und Streitaxt kosten 13 % Last,
+beides auf einer Schätzung aus zwei Brettern, die keine Messung im Kampf korrigiert.
+Ort: Skala für Ausrüstung, Stufe 4.
+Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Konzept 21, „Wirkungen außerhalb der Skala“.
+
+### Crucible: Skala nimmt Nennwert und alten Rückfall statt der eigenen Messung · N
+
+Ausweichen zählt mit dem Nennwert, gemessen wirkte es zu rund 0,8; der Auto-Anteil vor der ersten Messung ist 57 %
+statt der über 19 Mitschnitte gemessenen 47,1 %. Ausweich- und Angriffsteile wiegen um ein Fünftel bis ein Sechstel
+zu hoch.
+Ort: Skala für Ausrüstung, Ausweichen und Tempo.
+Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Konzept 21, „Wirkungen außerhalb der Skala“.
+
+### Crucible: K2 hält ein Horn nur, solange ein anderes bereit ist · N
+
+Steht ein Begleiter draußen und ist kein anderes Horn bereit, kommt der für spätere Gegner gehaltene und ersetzt
+ihn; gegen die erwarteten Gegner fehlt er dann.
+Ort: Hornwahl nach Lage (K2, gebaut).
+Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Konzept 21, „Crucible of the Unbroken: Bretter, Kämpfe, Strategien“.
 
 ### Begegnungsspezifische Sonderfälle von Upstream ungeprüft · N, U
 
