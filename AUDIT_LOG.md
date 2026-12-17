@@ -32937,6 +32937,59 @@ an der Primärquelle geprüft; alle trugen und sind eingearbeitet (37 Ersetzunge
 - *Prüfgrad:* inhaltliche Prüfung am Text, Rechnungen nachgerechnet, Spieltatsachen an xivapi und consolegameswiki;
   kein Code des Forks gelesen; keine Laufzeitbeobachtung. Die Berichtigungen hat kein zweiter Leser gesehen.
 
+### A1094 · Alle Konzepte einzeln auf Fehler geprüft, Schritt 1: Konzept 03, Teil 5 (17.12.2026)
+
+Fortsetzung von A1093. Abschnitt K03f von Konzept 03 (Zeilen 3462–3952 des Stands 1076e2022: Bewegungssperre beim
+Wirken und die KI von BossMod, Zauberbeginn vor dem eigenen Gehen, tödlicher Zähler, universelle Strukturschwächen).
+Der Bericht nennt 20 Befunde (1 hoch, 9 mittel, 10 niedrig) zu 32 Themen. Jeden habe ich am Konzepttext und, wo er
+eine Spieltatsache, Rechnung oder Archivstelle trägt, an der Primärquelle geprüft; alle trugen und sind eingearbeitet
+(28 Ersetzungen).
+
+- *Bauart:* wie A1089. Offen mit Preis und Konstruktion, je ein TODO-Punkt unter „Offene Arbeit“: „Waffengang in
+  Gefahr: Arms Up nach dem Abbruch, Band der 15 %, Reflexion als Ersatz“, „Tanzimprovisation in Gefahr: Improvised
+  Finish vor dem Schritt“, „Bewegungssperre: Gefahr, die weder BossMod noch RSR am eigenen Ort erkennt“,
+  „BossMod-Schnittstellen: fehlende Funktion als ‚BossMod sagt nichts‘“, „Zauberbeginn vor dem eigenen Gehen: mit
+  Bewegungssperre und Schwelle über dem Median“, „Tödlicher Zähler: True Walking Dead, Blick nach dem ersten
+  Fehlschlag, Zauber im Fenster, PvP“.
+- *Hoch:* „Geht er, verliert die Gruppe die Minderung“ – die Prämisse, auf der das Halten des Waffengangs in Gefahr
+  ruht, ist falsch. Arms Up (Status 1176) bleibt nach dem Abbruch liegen: The Balance nennt 5 s, das Wiki 3 bis 5 s, das
+  Spielblatt keine Dauer. Im eigenen Beispiel des Konzepts (Fläche in 2 s, Raidwide in 4 s) verlöre die Gruppe durch
+  das Gehen nichts. Dasselbe gilt für den Kanalbeginn vor einer Fläche unter dem Paladin.
+- *Spieltatsachen berichtigt:* Reflexion mindert 10 % und nur bei Gegnern in 5 Yalm, Heiliger Quell ist eine Barriere
+  von 10 % der LP des Paladins mit 400 Potenz Heilung – kein gleichwertiger Ersatz für 15 % Minderung. Die
+  Tanzimprovisation trägt außer dem Regen die Stapel für Improvised Finish (Barriere 5 bis 10 % für 30 s), die mit dem
+  Schritt entfällt. True Walking Dead (2303) endet durch Heilung in Höhe der maximalen LP und zählt trotzdem zur
+  Bewegung, gegen D3.
+- *Rechnungen berichtigt:* Waffengang rettet ein Mitglied mit h LP nur bei einem Treffer h ≤ D < h/0,85 (bei 25 % LP
+  zwischen 25 % und 29,4 %); „der Heiler überlebt den Raidwide“ folgte nicht. Verhängnis 25 s, Tod 26,5 s und rund
+  26 s nach der Aktion (nicht „25 s später“).
+- *Widersprüche und Begründungen berichtigt:* „alles, was sie tut, ist ohne Preis an der Sicherheit“ gegen das Halten
+  des Waffengangs und die Mechaniken ohne Fläche am eigenen Ort; „BossMod ohne diese Schnittstellen gibt es nicht“ deckt
+  nur ältere BossModReborn-Fassungen; die klassische KI hat jetzt eine Lesart (sofortige Freigabe); „die Bewegung kostet
+  nur Schaden“ gegen den Blick, der sie dreht; das Urteil der Selbstkontrolle widerspricht sich nicht mehr („oder
+  vorher“ nur bei höchstens einem GCD Rest, wie A1001); „keine Gefahr“ und „die sichere Seite“ für Lagen, in denen der
+  Zähler tötet, ersetzt; Option (1) im Modus „Positional only“ mit beiden Ständen von BossModReborn begründet;
+  Gegenthese (b) zum Vorlauf ruht nicht mehr auf C6, das keine Sofortheilungen trägt.
+- *Messung und Vorhersage:* Die 108 Abbrüche „Cancelled“ vom 17.11.2026 nennen keine Ursache; die 58,3 s sind die
+  Obergrenze, kein gemessener Verlust. Die Vorhersage im Konzept verglich Zeilen „cast broken by moving“ mit allen
+  Abbrüchen – zwei Größen, und sie wäre auch ohne Wirkung der Regel erfüllt gewesen. Berichtigt auf einen Vergleich
+  derselben Zeile mit und ohne Lernwert bei gleichem Inhalt. Die maschinenlesbaren Vorhersagen aus A880
+  („move-forecast-line-form“, „move-forecast-learns“) prüfen nur Form und Vorhandensein und sind davon nicht berührt.
+- *Inhalt statt Verweis:* D2 trägt jetzt den Inhalt seiner Vorgabe vom 14.11.2026.
+- *Für Konzept 14 vorgemerkt:* Die Tabelle der Kanäle („Was nach dem Abbruch bleibt“) nennt für Passage of Arms
+  „nichts“; widerlegt durch The Balance (Arms Up 5 s).
+- *Quellen, am 17.12.2026 selbst gelesen:* xivapi v2, Status 1176, 2303, 5421, 1769, 5473; Action und ActionTransient
+  16014, 25789, 7535, 3540, 125, 7385. The Balance, Paladin Basic Guide (wörtlich). consolegameswiki, „Passage of Arms“
+  (Rohtext, wörtlich, Gemeinschaftsquelle). Archiv A989, A1003; Vorhersagen `predictions/2026-11-18.json`. Die übrigen
+  Angaben des Berichts (Job-Guide, Zählung der 24 Zeilen „counter reaches zero“) habe ich nicht selbst nachgelesen.
+- *Für Schritt 3 vorgemerkt:* ob die Sperre den Paladin auch hält, wenn der Treffer in die Dauer von Arms Up fällt; wie
+  der Code „Reflexion bereit“ liest; ob ein Standardwert einer fehlenden BossMod-Funktion als Aussage gelesen wird;
+  welche Lesart der klassischen KI der Code umsetzt; ob 2303 zur Bewegung zählt; wie der Code das Urteil der
+  Selbstkontrolle bei einem Tod vor dem Ende des Zählers fällt.
+- *Prüfgrad:* inhaltliche Prüfung am Text, Rechnungen nachgerechnet, Spieltatsachen an xivapi, The Balance und
+  consolegameswiki; kein Code des Forks gelesen; keine Laufzeitbeobachtung. Die Berichtigungen hat kein zweiter Leser
+  gesehen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

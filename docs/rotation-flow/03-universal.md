@@ -3852,20 +3852,38 @@ party member in danger before an announced hit and no other party mitigation is 
     Mit BossMods Bewegungsmodul sagt dessen Spielraum auf dem eigenen Weg, wie lange du noch stehen kannst
     (BossModReborn `Hints.MaxCastTime` = `LeewaySeconds` des Wegs, `NormalMovement`): Die Sperre hält, solange er über null liegt –
     dieselbe Grenze, bis zu der BossMod selbst einen Zauber zu Ende wirken lässt. Die klassische KI meldet keinen
-    Spielraum (Grenze unbegrenzt); dann gibt die Sperre frei, sobald eine Fläche an deinem Ort vor dem Ende seines Zwecks
-    plus dem Weg zum Ziel der KI aktiv wird (`AI.NaviTargetPos`, `AI.PlayerSpeed`), oder ein Treffer aus RSRs Erkennung.
+    Spielraum (Grenze unbegrenzt); dann gibt die Sperre sofort frei, sobald BossMod an deinem Ort eine Fläche führt,
+    die vor dem Ende seines Zwecks plus dem Weg zum Ziel der KI aktiv wird (`AI.NaviTargetPos`, `AI.PlayerSpeed`), oder
+    sobald ein Treffer aus RSRs Erkennung ansteht; sie wartet nicht bis kurz vor der Aktivierung.
     Der Zweck eines Gruppenschutzes wie Waffengang endet mit dem angekündigten Gruppentreffer (BossMods Raidwide oder
     ein gelisteter Flächenzauber im Wirken), der eines anderen Kanals mit seiner Restzeit.
     Die Aktivierung je Ort liest RSR aus BossMods Flächenliste (`AIHints.ForbiddenZones`: Form und Aktivierung je
     Fläche, über `DalamudReflector`), sonst gilt die früheste Fläche überhaupt (`Hints.ForbiddenZonesNextActivation`).
   - *Waffengang hält in Gefahr*, solange sein Arms Up ein anderes Mitglied in der kritischen Klasse deckt, ein
     Gruppentreffer aussteht (`DataCenter.AreaHitPending`), du selbst nicht in ihr stehst und weder Heiliger Quell noch
-    Reflexion bereit ist – mit einer von beiden geht der Paladin, und RSRs Flächenabwehr setzt sie für den Treffer
-    (Konzept 09, Regel 9). Die Gruppe verliert dann keine Minderung, und der Tank steht nicht in der Fläche. Numinosum
-    und Tanzimprovisation halten so nicht: Die Minderung des Numinosums (Status 849, 10 s) vergibt das Wirken einmal und
-    sie bleibt nach dem Abbruch (Wirktext, Schluss aus dem Textaufbau); der Kanal erneuert nur das Regen im Ring, der
-    Tanz nur sein Regen. Was das Regen nach dem Gang nicht mehr heilt, heilt RSRs Heilung nach den LP – gehen kostet
-    dort nichts, was nicht ersetzt wird.
+    Reflexion bereit ist; mit einer von beiden geht der Paladin, und RSRs Flächenabwehr setzt sie für den Treffer
+    (Konzept 09, Regel 9). Arms Up (Status 1176, 15 % weniger Schaden) liegt nach dem Ende des Kanals weiter auf jedem
+    Mitglied, das im Kegel stand: The Balance nennt 5 s nach dem Abbruch (Paladin Basic Guide, wörtlich gelesen
+    17.12.2026), das Wiki 3 bis 5 s, das Spielblatt keine Dauer. Landet der Gruppentreffer in dieser Zeit nach dem
+    Schritt, verliert die Gruppe durch das Gehen nichts, und die Regel hält den Paladin ohne Ertrag in der Fläche. Die
+    Ersatzminderungen sind nicht gleichwertig: Heiliger Quell ist eine Barriere von 10 % der maximalen LP des Paladins auf
+    jedem Mitglied in 30 Yalm, dazu eine Heilung von 400 Potenz; Reflexion mindert den Schaden der Gegner im Umkreis von
+    5 Yalm um den Paladin um 10 % und trägt nur, wenn der wirkende Gegner dort steht (Wirktexte 3540 und 7535, xivapi,
+    17.12.2026). *Offen, mit Preis* (TODO, „Waffengang in Gefahr: Arms Up nach dem Abbruch, Band der 15 %, Reflexion als Ersatz“): Konstruktion – in Gefahr freigeben, sobald der Gruppentreffer vor dem
+    Ablauf des liegenden Arms Up landet (Restdauer am Status des Mitglieds gelesen), halten nur danach; Reflexion nur als
+    Ersatz, wenn der Wirker nach dem Schritt in 5 Yalm steht. Preis bis dahin: Der Paladin nimmt in solchen Lagen eine
+    Fläche, deren Schaden das Konzept nicht kennt, ohne dass die Gruppe etwas gewinnt; geht er mit nur Reflexion bereit,
+    bleibt ein Mitglied ohne Minderung, wenn der Wirker fern steht oder ein Helfer wirkt.
+  - *Numinosum und Tanzimprovisation* halten so nicht. Die Minderung des Numinosums (Status 849, 10 s) vergibt das
+    Wirken einmal, und sie bleibt nach dem Abbruch (Wirktext, Schluss aus dem Textaufbau); der Kanal erneuert danach nur
+    das Regen im Ring. Was das Regen nach dem Gang nicht mehr heilt, heilt RSRs Heilung nach den LP. Tanzimprovisation
+    trägt mehr als ihr Regen: Alle 3 s baut sie einen Stapel Rising Rhythm (höchstens 4), und nur solange sie läuft,
+    lässt sich Improvised Finish wirken, eine Barriere von 5 % (ohne Stapel) bis 10 % (4 Stapel) der maximalen LP auf
+    dem Tänzer und der Gruppe in der Nähe für 30 s (Wirktexte 16014 und 25789, xivapi, 17.12.2026). Ein Schritt beendet
+    die Improvisation, und mit ihr entfällt die Barriere; eine Barriere verhindert Schaden, den keine spätere Heilung
+    ungeschehen macht. *Offen, mit Preis* (TODO, „Tanzimprovisation in Gefahr: Improvised Finish vor dem Schritt“):
+    Konstruktion – vor der Freigabe in Gefahr wirkt RSR Improvised Finish mit den erreichten Stapeln, dann geht die
+    Figur. Preis bis dahin: Gibt die Sperre den Tänzer frei, verliert die Gruppe die Barriere des Abschlusses.
   - *Meditieren* hält nur gegen die KI und nur, solange BossMods Zeitleiste die Pause länger anzeigt als den Weg zum
     Ziel der KI (`Timeline.NextDowntimeEndIn`): RSR wirkt es nur in einer Pause ohne Gegner in Reichweite
     (`InCombatPause`), und das Kenki ist dann gewonnen, ohne dass der Samurai zu spät kommt. Ohne bekanntes Pausenende,
@@ -3879,13 +3897,22 @@ party member in danger before an announced hit and no other party mitigation is 
   Winkel oder ein Ring mit Innenradius aus dem Omen (Konzept 13, „Wen die Form erreicht", A731), nicht auf dich
   gezielt, die dich erreicht und ein lebendes Mitglied auslässt – dem entgeht ein Schritt; ein Zauber, der alle erreicht,
   ist ein Raidwide, und vor ihm beginnt Waffengang gerade. Waffengang für einen Raidwide in 3 s beginnt also auch, wenn
-  unter dem Paladin eine Fläche in 8 s folgt. Numinosum beginnt immer: Seine Minderung bleibt nach dem Abbruch.
+  unter dem Paladin eine Fläche in 8 s folgt. Vor einer Fläche unter ihm, die vor dem Raidwide landet, beginnt er
+  nicht, obwohl Drücken und Gehen die Minderung über das liegende Arms Up gäbe, wenn der Raidwide in dessen Dauer nach
+  dem Druck landet (offen, „Waffengang in Gefahr: Arms Up nach dem Abbruch, Band der 15 %, Reflexion als Ersatz“). Numinosum beginnt immer: Seine Minderung bleibt nach dem Abbruch.
 - *Zauberbeginn:* Keinen Zauber über BossMods Wurfzeitgrenze (A649); passt kein Zauber des Jobs, gilt „kein Zauber
   startbar" für C6 (A650).
-- *BossMod ohne diese Schnittstellen* gibt es im Spiel nicht: Ältere Fassungen laufen nach Dalamud-Änderungen und
+- *BossMod ohne diese Schnittstellen:* Ältere Fassungen von BossModReborn laufen nach Dalamud-Änderungen und
   Spielpatches nicht mehr (sein Hinweis, 07.11.2026). Die jüngste der gelesenen Funktionen kam mit BossmodReborn f4764f0
-  (21.07.2026); Dalamud zog danach Lumina 7.7.0 für einen Spielpatch nach (09505638, 22.09.2026). Den Standardwert, den
-  eine fehlende Funktion unter `SafeWrapper.AnyException` liefert (Grenze 0 s, „kein Ort sicher"), sieht RSR deshalb nicht.
+  (21.07.2026); Dalamud zog danach Lumina 7.7.0 für einen Spielpatch nach (09505638, 22.09.2026). Eine ältere Fassung
+  ohne diese Funktionen läuft also nicht. Offen bleiben ein anderes BossMod – das ursprüngliche von awgil, dessen
+  Schnittstellen nicht die von BossModReborn sein müssen (unbelegt, welche fehlen) – und eine künftige Fassung, die eine
+  Funktion umbenennt oder entfernt; mit ihr rechnen „Gegenthesen“, 2 (e), und der „Tödliche Zähler“ selbst. Dann liefert
+  die fehlende Funktion unter `SafeWrapper.AnyException` einen Standardwert: Mit „Grenze 0 s“ beginnt RSR keinen Zauber
+  mehr, und ein Zaubernder spielt nur Sofort-GCDs; mit „kein Ort sicher“ gibt die Sperre immer frei, und kein Kanal aus
+  der Liste beginnt. *Offen, mit Preis* (TODO, „BossMod-Schnittstellen: fehlende Funktion als ‚BossMod sagt nichts‘“):
+  Konstruktion – fehlt eine Funktion, gilt für sie „BossMod sagt nichts“ (Grenze unbegrenzt, Ort ohne Urteil), und RSR
+  entscheidet aus der eigenen Erkennung. Preis bis dahin: der genannte Ausfall der Zauber oder der Kanäle.
 - *Spurzeilen:* je Freigabe eine (Grund, Aktion, Restzeit, Ort sicher), und je Episode eine, ob die Figur ging, während die
   Sperre hielt und BossMod gehen wollte – zugleich die Messung, nach der sich der Kanalbeginn richtet.
 
@@ -3910,6 +3937,13 @@ party member in danger before an announced hit and no other party mitigation is 
 Passt so kein Zauber, gehen die Sofortzauber (C6). Je gebrochenem Zauber eine Spurzeile „cast broken by moving“ mit
 Aktion, Zeit im Zauber, gelerntem Vorlauf und gelernter Pause; je neuem Lernwert „move forecast“.
 
+*Mit eingeschalteter Bewegungssperre* gilt das nicht. Die Sperre hält dich dort nicht, wo dein Ort in Gefahr ist
+(„Zauber“ in „Bewegungssperre beim Wirken und die KI von BossMod“), und RSR beginnt einen Zauber, solange du stehst.
+Gehst du dann nach deinem Maß vor der Landung, bricht der Zauber wie ohne Option. Einen Grund für die Einschränkung
+nennt das Konzept nicht, und seine Vorgabe vom 18.11.2026 hängt nicht an der Option. *Offen, mit Preis* (TODO, „Zauberbeginn vor dem eigenen Gehen: mit Bewegungssperre und Schwelle über dem Median“):
+Konstruktion – Vorlauf, Pause und Eingabe gelten in beiden Stellungen dort, wo die Sperre nicht hält (Ort in Gefahr,
+Gleitfenster). Preis bis dahin: Mit Option bricht in Gefahr derselbe Zauber, den die Regel ohne Option zurückhält.
+
 *Seine Vorgabe (18.11.2026):* „wenn ich aus schadensflächen laufe, dann warte ich nicht bis zum letzten augenblick, ob ein
 cast noch durchgeht. ebenso muss man für wechsel shinryu, herz und schwanz, für das weggehen vor eispfeilen oder das
 sammeln im wasser oder das verteilen bei blitz sich halt bewegen. da ist sicherheit wichtiger als dmg.“ Daraus: RSR richtet
@@ -3918,25 +3952,42 @@ den Zauberbeginn nach seinem Gehen, nicht sein Gehen nach dem Zauber.
 *Messung (Mitschnitt 17.11.2026, 108 eigene Abbrüche „Cancelled“, 58,3 s im Zauber, 26 in den ersten 0,25 s):* in den
 4 s davor ein gegnerischer Zauberbeginn 34 (19,0 s), ein Wechsel der Anvisierbarkeit 25 (12,4 s; zum Teil nur ein
 neu beschworener Begleiter), ein eigener Abbruch 18 (8,9 s), ein Kopfmarker 6 (4,5 s), nichts davon 25 (13,5 s). Darunter
-zwei Wiederbelebungen (1,2 und 1,7 s) und eine Heilung.
+zwei Wiederbelebungen (1,2 und 1,7 s) und eine Heilung. Die Zeile „Cancelled“ nennt keine Ursache: Darin stecken Brüche
+durch Gehen, RSRs eigene Abbrüche (`CancelCastUpdater`) und Abbrüche, weil das Ziel unanvisierbar wurde [Schätzung: das
+Spiel bricht einen Zauber dann selbst ab]. Die 58,3 s sind deshalb die Obergrenze des Verlusts durch Gehen, kein
+gemessener Verlust. Die Einteilung nach dem, was in den 4 s davor geschah, trennt ein Gehen wegen einer Mechanik nicht vom
+Zufall, denn im Bosskampf liegt vor fast jedem 4-s-Fenster ein gegnerischer Zauberbeginn [Schätzung]. Wie viele der 108
+Abbrüche die Regel erreichen kann (erkannter ausweichbarer Treffer oder Fläche auf deinem Ort), ist nicht gemessen.
 
 *Ohne Vorlauf und Pause* hielte der Zauberbeginn nur bei einem sicheren Treffer, der vor dem Ende des eigenen Zaubers
 landet, bei BossMods Wurfzeitgrenze und bei sichtbarer Bewegung (`Player.IsMoving` erst, wenn sich der Ort geändert hat).
 Wer früh geht, bräche damit jeden Zauber, der zwischen Ankündigung und Landung beginnt.
 
-*Optionen:* (0) nichts – 58 s im Zauber verloren, darunter Wiederbelebungen. (1) feste Wartezeiten wie BossMod – feste
+*Optionen:* (0) nichts – bis zu 58 s im Zauber verloren, darunter Wiederbelebungen. (1) feste Wartezeiten wie BossMod – feste
 Werte, und sie passen nicht zu seinem Maß. (2) gelernter Vorlauf, gelernte Pause, Eingabe – gewählt. (3) Zauber an
 Mechanik-Erkennung je Kampf (Marker, Phasenwechsel) – je Inhalt gebaut, und die Pause deckt den Wechsel ohne Erkennung.
 *SWOT (2):* Stärke – weniger gebrochene Zauber, Sofortzauber statt verlorener Wirkzeit, sein Gehen bleibt ungehindert.
 Schwäche – ein Zauber wartet, wo er ihn hätte zu Ende stehen können; die Pause kostet nach einem echten Halt einmal sein
 Maß. Chance – lernt sich pro Spieler und Sitzung. Bedrohung – ein ungewöhnlich frühes Gehen verschiebt den Median kaum;
-ohne Treffererkennung oder BossMod-Fläche (unbekannte Mechanik) greift nur die Pause.
+ohne Treffererkennung oder BossMod-Fläche (unbekannte Mechanik) greift nur die Pause. Der Median schützt gegen
+Ausreißer, er ist aber keine hergeleitete Schwelle: In der Hälfte der Fälle geht er früher als der Median-Vorlauf, und
+ein Zauber, der zwischen seinem Losgehen und dem Zeitpunkt Landung minus Median endete, bricht weiter; bei der Pause ebenso. *Offen,
+mit Preis* (TODO, „Zauberbeginn vor dem eigenen Gehen: mit Bewegungssperre und Schwelle über dem Median“): Konstruktion – Schwelle ist das Quantil seines Vorlaufs mit dem kleinsten erwarteten
+Verlust (ein gebrochener Zauber kostet die verstrichene Wirkzeit, ein zurückgehaltener den Unterschied zum Sofort-GCD);
+der Median gilt, solange zu wenige Messungen vorliegen. Preis bis dahin: [Schätzung: Die Regel vermeidet höchstens rund
+die Hälfte der Brüche, die sie erreichen kann.]
 *Gegenthesen:* (a) kein Defekt – Abbrüche sind der Preis seiner Spielweise: widerlegt, der Preis fällt in der Wirkzeit an,
-die ein Sofortzauber gefüllt hätte. (b) Option falsch – der Vorlauf sperrt Heilungen in Not: Ein Heiler wirkt in Not
-weiter Sofortheilungen (C6), und eine gebrochene Heilung heilt gar nicht. (c) Ausgeliefert, und nichts ändert sich – die
+die ein Sofortzauber gefüllt hätte. (b) Option falsch – der Vorlauf sperrt Heilungen in Not: Er hält nur Zauber mit
+Wirkzeit zurück; Fähigkeiten und GCDs ohne Wirkzeit (Lilien, eukrasische Heilungen, Zauber unter Lightspeed) gehen weiter.
+Hat ein Heiler keine davon bereit, wartet die Heilung mit Wirkzeit bis nach seinem Schritt. Dieser Preis fällt nur an, wo
+er den Zauber zu Ende gestanden hätte; ging er, wäre eine begonnene Heilung gebrochen und hätte ebenfalls nicht geheilt.
+Teilweise widerlegt; der Rest ist die Schwäche im SWOT. (c) Ausgeliefert, und nichts ändert sich – die
 Abbrüche ohne erkannten Treffer: Für sie greift die Pause; die Zeile „cast broken by moving“ zeigt den Rest.
-*Vorhersage:* weniger Zeilen „cast broken by moving“ je Kampf als Abbrüche im Mitschnitt vom 17.11. bei vergleichbaren
-Inhalten; jede solche Zeile trägt den gelernten Vorlauf.
+*Vorhersage:* je Kampf weniger Zeilen „cast broken by moving“ mit gelerntem Vorlauf als in den ersten Kämpfen derselben
+Sitzung ohne Lernwert (Vorlauf „ohne Messung“), bei gleichem Inhalt; jede solche Zeile trägt den gelernten Vorlauf. Die
+frühere Fassung verglich diese Zeilen mit allen Abbrüchen „Cancelled“ des Mitschnitts vom 17.11.: zwei verschiedene
+Größen, denn die Zeile zählt nur Brüche durch Gehen ohne RSRs eigene Abbrüche. Sie wäre auch erfüllt gewesen, wenn die
+Regel nichts bewirkt.
 
 Einen laufenden Zauber bricht BossMod selbst nur bei Blick- und Pyretisch-Mechaniken ab (`ForceCancelCastMechanic`,
 `Plugin.cs` mit `CancelCastTweak`); der zweite Abbruchweg in `CancelCastUpdater` hängt an „Use BossModReborn's timeline
@@ -4018,19 +4069,32 @@ auf unsicherem Boden.
   (`mustMoveNow`); es kennt Weg, Spielraum und Ziel, RSR nicht. Nach dem Abbruch hält BossMod neue Zauber zurück, bis die
   Figur steht (`CastSettleHold`), RSR wirkt bis dahin nicht (`BMRIsMoving`) – keine Schleife.
 - *Im Kanal kostet eine Freigabe den Kanal,* weil die KI ihn nicht kennt und sofort geht. Deshalb hält die Sperre dort, bis
-  Gehen nötig wird: mit BossMods Spielraum auf dem eigenen Weg genau so lange wie BossMod einen Zauber, ohne ihn bis zur
-  Fläche an deinem Ort, gerechnet mit Restzeit und Weg. Ohne gehende KI gibt sie frei wie im Zauber.
-- *Schutzkanal gegen Tank:* Bleibt der Tank in der Fläche, nimmt er den Treffer; geht er, verliert die Gruppe die Minderung.
+  Gehen nötig wird: mit BossMods Spielraum auf dem eigenen Weg genau so lange wie BossMod einen Zauber. Ohne ihn
+  (klassische KI) gibt sie sofort frei, sobald BossMod an deinem Ort eine Fläche führt, die früher aktiv wird als das
+  Ende des Zwecks plus die Gehzeit zum Ziel der KI; sie wartet nicht bis kurz vor der Aktivierung. Der Kanal verliert
+  dann die Zeit bis zur Fläche – der Preis dafür, dass RSR BossMods echten Weg nicht kennt. Ohne gehende KI gibt sie
+  frei wie im Zauber.
+- *Schutzkanal gegen Tank:* Bleibt der Tank in der Fläche, nimmt er den Treffer. Geht er, verliert die Gruppe die
+  Minderung nur für einen Treffer, der nach dem Ablauf des liegenden Arms Up landet (rund 5 s nach dem Schritt, „Kanäle“).
   Die Lösung nimmt beides mit: Hat der Paladin eine andere Gruppenminderung bereit (Heiliger Quell, Reflexion), geht er,
   und RSRs Flächenabwehr setzt sie für denselben Treffer. Nur ohne Ersatz entscheidet seine Regel „Sicherheit der Gruppe
   geht vor, gewichtet mit der Wahrscheinlichkeit" zur Laufzeit: Halten nur, wo die Minderung ein Leben schützt (ein
   gedecktes Mitglied in der kritischen Klasse, Gruppentreffer angekündigt) und der Tank nicht selbst in Not ist.
   Beispiel: Paladin mit Waffengang für einen Raidwide in 4 s, eine Fläche unter ihm in 2 s, hinter ihm ein Heiler mit 25 %
   LP und Arms Up. Ist Heiliger Quell bereit, geht er, und der Schild liegt vor dem Raidwide auf dem Heiler; sind beide
-  verbraucht, bleibt er, nimmt die Fläche und der Heiler überlebt den Raidwide. Steht niemand gefährdet im Kegel, geht er.
-- *Heilkanäle in Gefahr:* Numinosum und Tanzimprovisation tragen nach dem Wirken nur noch ein Regen. Geht der Heiler oder
-  Tänzer, heilt RSR das Fehlende nach den LP; bleibt er, nimmt er die Fläche für ein Regen. Gehen verliert nichts, was
-  nicht ersetzt wird.
+  verbraucht, bleibt er und nimmt die Fläche. Dass der Heiler dadurch überlebt, folgt aus der Bedingung nicht: Mit h LP
+  überlebt er ohne Waffengang einen Treffer D < h, mit ihm D < h/0,85 ≈ 1,18·h. Die 15 % retten ihn nur im Band
+  h ≤ D < 1,18·h, bei 25 % LP also bei einem Treffer zwischen 25 % und 29,4 % seiner maximalen LP; darüber stirbt er
+  trotzdem, darunter überlebte er ohnehin. Die kritische Klasse des Mitglieds misst dieses Band nicht. Im Beispiel landet
+  der Raidwide zudem 2 s nach dem Schritt, in der Dauer des liegenden Arms Up: Gehen kostete die Gruppe nichts. Steht
+  niemand gefährdet im Kegel, geht er. *Offen, mit Preis* (TODO, „Waffengang in Gefahr: Arms Up nach dem Abbruch, Band der 15 %, Reflexion als Ersatz“): Konstruktion – halten nur, wenn der gemessene
+  Anteil des angekündigten Treffers (Flächentabelle) das gedeckte Mitglied ohne die 15 % tötet und mit ihnen nicht; für
+  einen ungemessenen Treffer legt das Konzept die Seite nach der Wahrscheinlichkeit fest. Preis bis dahin: Der Tank
+  nimmt eine Fläche unbekannter Größe auch außerhalb des Bands, ohne Ertrag.
+- *Heilkanäle in Gefahr:* Das Numinosum trägt nach dem Wirken nur noch ein Regen. Geht der Heiler, heilt RSR das
+  Fehlende nach den LP; bleibt er, nimmt er die Fläche für ein Regen. Gehen verliert dort nichts, was nicht ersetzt wird.
+  Die Tanzimprovisation trägt dazu die Stapel für Improvised Finish; mit dem Schritt entfällt dessen Barriere, und die
+  ersetzt keine Heilung („Kanäle“, offen).
 - *Meditieren:* Es füllt eine Pause, in der der Samurai zum nächsten Ziel geht. Die Sperre hält es deshalb nur dort, wo
   bekannt ist, dass beides geht – BossMods Zeitleiste zeigt die Pause länger als den Weg –, und nie gegen die Hand des
   Spielers. So ist das Kenki gewonnen, ohne dass der Samurai zu spät kommt, und das Häkchen steht ab Werk an.
@@ -4040,7 +4104,14 @@ auf unsicherem Boden.
 - *Was die Option selbst bleibt:* „Lock movement while casting" an heißt auch, dass RSR einen Spieler, der mit der Hand
   geht, für einen Zauber anhält. Ob er das will, ist seine Spielweise: Sein absichtlicher Schritt und der Schritt, den die
   Sperre verhindern soll, sind dieselbe Eingabe, keine Konstruktion trennt sie. Deshalb bleibt sie eine Option, ab Werk
-  aus wie bei Upstream; alles, was sie tut, ist ohne Preis an der Sicherheit.
+  aus wie bei Upstream. An der Sicherheit kostet sie zweierlei. Bei Mechaniken, die weder BossMod noch RSR als Gefahr an
+  deinem Ort erkennen – Sammeln, Verteilen, ein Stellungswechsel ohne Fläche unter dir –, hält sie dich bis zum
+  Gleitfenster, beim Wiederbeleben bis zu 7,5 s, wenn du nicht die Löse-Taste drückst; allein und ohne Modul bleibt nur
+  BossMods Zeichen. Und sie hält den Paladin unter den Bedingungen von „Waffengang hält in Gefahr“ in einer Fläche. Der
+  Optionstext („It never holds you in danger“) verspricht für die erste Lage mehr, als sie hält. *Offen, mit Preis*
+  (TODO, „Bewegungssperre: Gefahr, die weder BossMod noch RSR am eigenen Ort erkennt“): Konstruktion – weil der
+  Optionstext bindet, eine Erkennung solcher Mechaniken (etwa Kopfmarker für Sammeln und Verteilen), wo das Spiel sie
+  liefert. Preis bis dahin: Wer dem Text vertraut, steht bei einem Verteilen ohne Fläche unter sich bis zum Gleitfenster.
 
 **Verworfen:**
 - *A, so lassen:* Fälle 1 und 2 treffen; ohne KI steht der Spieler in der Fläche fest.
@@ -4076,8 +4147,8 @@ auf unsicherem Boden.
 ### Tödlicher Zähler: BossMod führt dich zur Heilung
 
 *Anlass (seine Spur vom 28.11.2026, A989; gebaut A990):* Im Crucible, zweites Brett, Kampf 8, legte Tödlicher Strahl des Taurus
-(48143) zweimal Verhängnis (5421) auf den Beastmaster, und 25 s später war er tot: 01:58:37 → 01:59:04 und 02:00:46 →
-02:01:12. Zweimal davor im selben Kampf stand er rechtzeitig auf einer Kachel. Geheilt wird dieses Verhängnis nur
+(48143) zweimal Verhängnis (5421) für 25 s auf den Beastmaster; tot war er 26,5 s und rund 26 s nach der Aktion
+(01:58:37,96 → 01:59:04,43 und 02:00:46,41 → 02:01:12). Zweimal davor im selben Kampf stand er rechtzeitig auf einer Kachel. Geheilt wird dieses Verhängnis nur
 dort: auf einer der vier Kacheln um die Mitte, die in vier Schritten zu je 2 s aufladen (BossModReborn d73435e,
 `TaurusPiece.Doom`, Werkzeugquelle). Esuna wirkt nicht (`CanDispel` false), Heilen auch nicht.
 
@@ -4086,7 +4157,12 @@ dort: auf einer der vier Kacheln um die Mitte, die in vier Schritten zu je 2 s a
   (xivapi v2, `Status`, englisch, 29.11.2026; dazu „Zombification when …“ und ein Söldnervertrag, die nicht töten).
   Zwei enden beim Heilen auf volle LP („dissipates once fully healed“, 1769 und 5473); diesen Weg geht RSRs Heilung
   schon (`DoomNeedHealing`, A573). Einer endet, wenn Heilung insgesamt die maximalen LP erreicht (2303, True Walking
-  Dead); den erkennt RSRs Heilung nicht, er zählt hier mit. Von den übrigen 19 lassen sich sechs bannen (`CanDispel`),
+  Dead: „Effect dissipates upon being healed by an amount that totals your maximum HP“, xivapi, 17.12.2026). Den
+  erkennt RSRs Heilung nicht, und er zählt hier mit, obwohl ihn Heilung beendet – gegen D3 und gegen den Grund, aus dem
+  bannbare Zähler ausgenommen sind (die Bewegung brächte dort nur ihren Preis). *Offen, mit Preis* (TODO, „Tödlicher Zähler: True Walking Dead, Blick nach dem ersten Fehlschlag, Zauber im Fenster, PvP“):
+  Konstruktion – 2303 ausnehmen und seinen Träger heilen, bis der Status endet, auch über volle LP hinaus, nach „Was
+  keine Reinigung nimmt, nimmt volle Heilung“ (Konzept 07). Preis bis dahin: Trägt er 2303, führt BossMod ihn zu einer
+  Zielzone des Moduls, und der Zähler endet nur durch Heilung, die RSR nicht ansteuert. Von den übrigen 19 lassen sich sechs bannen (`CanDispel`),
   dreizehn nicht: Diese heilt nur eine Mechanik des Kampfes, oder nichts.
 - *Wer die Mechanik kennt:* nur das Modul des Kampfes. BossModReborn beschreibt sie seinen Modulen je eigen: beim Taurus
   Zielzonen auf den Kacheln (Gewicht 10, auf einer ladenden 50), bei Shinryu (Unreal) eine umgekehrte Verbotszone,
@@ -4103,7 +4179,7 @@ dort: auf einer der vier Kacheln um die Mitte, die in vier Schritten zu je 2 s a
 | # | Seine Vorgabe | Prüfbares Kriterium | Stelle | Beleg | Messweg |
 |---|---|---|---|---|---|
 | D1 | Sicherheit vor Schaden, gewichtet mit der Wahrscheinlichkeit (Spielweise) | Läuft ein tödlicher Zähler, den RSR nicht selbst beendet, führt BossMod dich zur Heilung, wo sein Modul sie kennt | „Was gilt“ | Spur 28.11., BossMod-Quelltext | „death counter move“ |
-| D2 | Kein Supergau, im Spiel lernen (14.11.) | Ein Fehlschlag kostet höchstens zweimal je Status und Gebiet; danach gilt N | „Selbstkontrolle“ | statisch | „death counter move: … ran out“ |
+| D2 | Eine neue Regel darf nicht dazu führen, dass er bis zur Behebung immer wieder an ihr stirbt; sie wertet im Spiel aus und lernt daraus (14.11.2026) | Ein Fehlschlag kostet höchstens zweimal je Status und Gebiet; danach gilt N | „Selbstkontrolle“ | statisch | „death counter move: … ran out“ |
 | D3 | Nichts, was ihn für Schaden aus einer sicheren Position holt (Spielweise) | bewegt wird nur, solange ein Zähler läuft, den kein Bannen und kein Heilen beendet, nie für Schaden | „Was gilt“ | Code | – |
 | D4 | Universell zuerst | jeder Job, jeder Inhalt mit Modul, jeder tödliche Zähler nach dem Blatt | „Grundlagen“ | Blatt | – |
 | D5 | Option, ab Werk an (code.md, „Option und Beobachtbarkeit“) | Einstellung mit Text, der das Verhalten nennt | „Option“ | Code | – |
@@ -4135,7 +4211,10 @@ Strecke und die Ladezeit (beim Taurus rund 8 s abseits) und nur, solange der Zä
 *Was gilt (A990, Ebene alle; `DeathCounterMove`, Einstellung „Move to end a death counter through BossMod“):*
 - *Fenster:* Auf dir läuft ein Status, dessen englischer Wirktext „death when“ und „counter reaches zero“ nennt, außer
   einem, den Heilen beendet („Grundlagen“), und einem, den Esuna bannt (`CanDispel`, sechs Zeilen; A990): Den
-  bannt der Heiler. Bleiben 14 Zeilen, darunter 5421. Du bist im Kampf, RSR spielt, nicht im PvP.
+  bannt der Heiler. Bleiben 14 Zeilen, darunter 5421 und 2303 (offen, „Grundlagen“). Du bist im Kampf, RSR spielt,
+  nicht im PvP. Für den Ausschluss von PvP nennt das Konzept keinen technischen Grund; nach seiner Vorgabe vom
+  13.11.2026 bleibt eine Einschränkung in PvP nur, wenn sie technisch nötig ist (offen, „Tödlicher Zähler: True Walking Dead, Blick nach dem ersten Fehlschlag, Zauber im Fenster, PvP“; [Schätzung: Kein
+  PvP-Inhalt legt einen dieser Zähler, dann ist die Bedingung ohne Wirkung]).
 - *Voraussetzungen:* BossMod läuft, seine KI ist in diesem Kampf nicht gegangen (sie geht dann selbst zur Heilung,
   mit denselben Zonen), keine Voreinstellung von dir ist aktiv (die von RSR zählen nicht als deine), und für diesen
   Status in diesem Gebiet ist die Bewegung nicht abgeschaltet (Selbstkontrolle). *Die KI in diesem Kampf:* BossMod
@@ -4155,9 +4234,10 @@ Strecke und die Ladezeit (beim Taurus rund 8 s abseits) und nur, solange der Zä
   BossMod über keine Schnittstelle; `AI.IsNavigating` ist auch bei eingeschalteter KI zwischen zwei Zielen falsch, und
   ein Nahkämpfer, der schon auf seiner Seite steht, oder ein Fernkämpfer erzeugt im Modus nie ein Ziel. *Optionen:*
   - (0) belassen: Niemand geht zur Heilung, der Zähler tötet.
-  - (1) die KI pausieren (`AI.PauseMovement`) und RSRs Voreinstellung aktivieren: wirkt nicht, weil `NormalMovement`
-    auch bei pausierter KI aussetzt (die Prüfung fragt nur nach `Beh`), und die Pause schreibt `ForbidMovement` ohne
-    Rücknahme beim Neuladen von BossMod.
+  - (1) die KI pausieren (`AI.PauseMovement`) und RSRs Voreinstellung aktivieren: wirkt nicht. Bis 7.5.8.15 setzt
+    `NormalMovement` bei jeder eingeschalteten KI aus, auch pausiert (die Prüfung fragt nur nach `Beh`); ab 7.5.8.16
+    führt nur die KI die Voreinstellung aus, und eine pausierte KI geht nicht. Dazu schreibt die Pause `ForbidMovement`
+    ohne Rücknahme beim Neuladen von BossMod.
   - (2) den Modus für die Dauer des Zählers vorübergehend auf „Full“ stellen (`Configuration.SetTransient`, nie
     gespeichert). Dann geht eine eingeschaltete KI selbst zur Heilung, mit den Zonen des Moduls, wie es die
     „Voraussetzungen“ für den Modus „Full“ annehmen.
@@ -4242,21 +4322,27 @@ Strecke und die Ladezeit (beim Taurus rund 8 s abseits) und nur, solange der Zä
 - *Zauber:* Bewegt BossMod dich, beginnt RSR keinen Zauber (`Movement.IsMoving`, `CastStartBlockedNow`). Ein laufender
   Zauber hält BossMods Weg zur Zielzone an, bis er endet (Zielzonen liest die Wegsuche nicht während eines Zaubers).
 - *Blicke:* Die Bewegung wartet nicht auf einen anstehenden Blick. Gehen dreht die Figur (Konzept 13, B6), und ein Blick,
-  auf den du zuläufst, trifft dich. Das ist derselbe Preis, den der Gang zur Kachel von Hand hat: Er fällt in dasselbe
-  Fenster. Beim Taurus legt der Blick des Ahriman ein weiteres Verhängnis, der Zähler tötet sicher. Die Positional-Bewegung
+  auf den du zuläufst, trifft dich. Von Hand fällt derselbe Preis in dasselbe Fenster, nur wählt er dort den Augenblick
+  des Schritts selbst. Beim Taurus legt der Blick des Ahriman ein weiteres Verhängnis; ob es den laufenden Zähler
+  verkürzt und wie lange es läuft, ist unbelegt. Die Positional-Bewegung
   wartet dagegen, denn sie geht für Schaden.
 - *Selbstkontrolle* (code.md, „Entscheidung zur Laufzeit“):
   - Urteil: Endet der Status, den RSR führte, wartet das Urteil seine letzte Restzeit und einen GCD ab. Stirbst du in
-    dieser Zeit oder vorher, ist es ein Fehlschlag; sonst ist er geheilt. Grund (A990): Beim Ablauf
+    dieser Zeit oder vorher, während der Zähler zuletzt höchstens einen GCD zeigte, ist es ein Fehlschlag; sonst ist er
+    geheilt. Grund (A990): Beim Ablauf
     kann der Tod ein Bild nach dem Ende des Status ankommen, und ein Bild kann länger sein als das mittlere; ein
     Urteil im selben Bild schriebe dann „cleansed“, und die Abschaltung nach zwei Fehlschlägen griffe nie. Preis: Ein
-    Tod aus anderem Grund in dieser Spanne zählt als Fehlschlag. Ein Tod, während der Zähler zuletzt noch mehr als einen
+    Tod aus anderem Grund im letzten GCD des Zählers oder in der Spanne danach zählt als Fehlschlag. Ein Tod, während der Zähler zuletzt noch mehr als einen
     GCD zeigte, kommt dagegen nicht von ihm und ist kein Fehlschlag (A1001): Er tötet erst bei null, und
     zwei solche Tode hätten die Bewegung für den Status bis zum Gebietswechsel abgeschaltet.
   - Ein zweiter Zähler mit weniger Restzeit wechselt nicht, für welchen RSR geht: Die Bewegung läuft, bis der erste endet.
-  - Die Bewegung kostet bei falscher Annahme nur Schaden (BossMod führt nicht hinein, sondern aus Flächen). Darum
-    bleibt sie nach dem ersten Fehlschlag. Nach dem zweiten für diesen Status in diesem Gebiet ist sie für ihn bis zum
-    Gebietswechsel aus; dann gilt N.
+  - Die Bewegung führt aus Flächen, nicht hinein; darum bleibt sie nach dem ersten Fehlschlag. Nach dem zweiten für
+    diesen Status in diesem Gebiet ist sie für ihn bis zum Gebietswechsel aus; dann gilt N. Bei falscher Annahme kostet
+    sie aber mehr als Schaden: Sie dreht die Figur in einen anstehenden Blick („Blicke“), und nach dem ersten Fehlschlag
+    gibt eine Regel jeden Eingriff auf, der bei falscher Annahme schaden kann (code.md, „Entscheidung zur Laufzeit“).
+    *Offen, mit Preis* (TODO, „Tödlicher Zähler: True Walking Dead, Blick nach dem ersten Fehlschlag, Zauber im Fenster, PvP“): Konstruktion – steht ein Blick an (Blickliste, Konzept 13), gilt nach dem ersten
+    Fehlschlag für diesen Status im Gebiet N; ohne anstehenden Blick bleibt die Bewegung bis zum zweiten. Preis bis
+    dahin: Nach einem ersten Ablauf führt RSR ihn beim nächsten Zähler wieder los, auch in einen Blick.
   - Spur: „death counter move: <Status> runs, <s> left – BossMod walks you“, „… ended after <s> s, <s> left (cleansed)“,
     „… ran out while BossMod walked you“, „… you died with <s> left – not the counter“, „off for <Status> – <Grund>“,
     „not now – <Grund>“ (einmal je Grund).
@@ -4270,7 +4356,13 @@ Strecke und die Ladezeit (beim Taurus rund 8 s abseits) und nur, solange der Zä
   seine Taste vor).
 - *2 – Option falsch:* (a) „BossMods Wegsuche findet die Kachel nicht.“ Sie geht zur Zielzone höchsten Werts. Ob sie
   in 25 s ankommt, hängt am Weg; das misst die Selbstkontrolle (Erfolg oder Ablauf). (b) „Ein Zauber hält ihn fest.“
-  RSR beginnt keinen, solange BossMod gehen will; ein laufender endet in höchstens seiner Wirkzeit. (c) „Die Regel
+  RSR beginnt keinen, solange BossMod gehen will; ein laufender endet in höchstens seiner Wirkzeit. Das trägt nur zum
+  Teil: Während eines Zaubers bildet die Wegsuche kein Ziel, BossMod will dann nicht gehen, und RSR drückt den nächsten
+  Zauber mit seinem Vorlauf vor dem Ende des laufenden. Folgen lange Zauber aufeinander, entsteht kein Bild ohne Zauber,
+  in dem BossMod ein Ziel bildet [Schätzung: betrifft Zauber mit einer Wirkzeit nahe dem GCD oder darüber, etwa
+  Wiederbeleben mit 8 s]. *Offen, mit Preis* (TODO, „Tödlicher Zähler: True Walking Dead, Blick nach dem ersten Fehlschlag, Zauber im Fenster, PvP“): Konstruktion – solange das Fenster offen ist, beginnt RSR
+  keinen Zauber mit Wirkzeit; Sofort-GCDs und Fähigkeiten gehen weiter. Preis bis dahin: Ein Heiler beginnt bei
+  laufendem Zähler ein Wiederbeleben, und BossMod führt ihn erst danach los. (c) „Die Regel
   folgt jeder Zielzone, nicht nur der Heilung.“ Bestätigt (A990): BossMods Bewegungsmodul setzt selbst
   Zielzonen – zu einem Ziel, mit dem du interagieren sollst (Gewicht 100), und für einen Tank, den ein Gegner mit
   Wunschposition angreift, zu dieser Position (`NormalMovement`) –, und das Modul des Kampfes setzt sie für andere
@@ -4285,12 +4377,12 @@ seine Kacheln ab, sobald irgendein Akteur sein Verhängnis verliert (`TaurusPiec
 nur der Spieler. Trägt ein Begleiter Verhängnis und verliert es zuerst, enden die Zielzonen, während deines läuft.
 Unbelegt, ob Begleiter Verhängnis tragen; behebbar nur in BossModReborn. Niedrig, mit Preis: (4) Bis 7.5.8.15: Ist BossMods KI an, ging aber in diesem
 Kampf noch nicht (sie pausiert), aktiviert RSR seine Voreinstellung; die KI überschreibt sie, und ein Ablauf zählt als Fehlschlag,
-ohne dass RSR ging – höchstens eine Abschaltung für den Status im Gebiet, keine Gefahr. (6) BossMods Zwangsabschaltung
+ohne dass RSR ging; dann geht niemand, und der Zähler tötet wie unter N. (6) BossMods Zwangsabschaltung
 (leerer Name, beim Pull ohne Countdown) zählt als fremde Voreinstellung; sonst höbe RSR sie auf, auch
 in der Positional-Bewegung. Bis 7.5.8.15 setzt eine aktive Voreinstellung außerdem einen Plan von ihm aus; RSR erkennt Pläne nicht. Ab 7.5.8.16
 trägt die Planaussetzung die Zwangsabschaltung und zählt ebenso als fremde Voreinstellung („BossModReborn ab 7.5.8.16“, (b)).
-(7) Spielt RSR nicht, liest es `AI.IsNavigating` nicht neu; ein alter Wert hält die Sperre bis Kampfende – die sichere
-Seite. (8) Zielzonen liest die Wegsuche nur, solange du nicht zauberst und dein Punkt ganz sicher ist
+(7) Spielt RSR nicht, liest es `AI.IsNavigating` nicht neu; ein alter Wert hält die Sperre bis Kampfende; dann gilt
+N. (8) Zielzonen liest die Wegsuche nur, solange du nicht zauberst und dein Punkt ganz sicher ist
 (`NavigationDecision`); in einer bleibenden Fläche führt sie dich zuerst hinaus. Gehen dreht die Figur auch, wenn ein
 Blick ansteht und keine Zielzone lockt.
 *Tragende Annahmen:* Bis BossModReborn 7.5.8.15 liest BossMods Wegsuche die Zielzonen des Moduls auch ohne seine KI

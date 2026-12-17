@@ -374,6 +374,44 @@ Vor der ersten gemessenen Sperre einer Fähigkeit rechnet die Webregel mit 0,5 s
 den GCD einmal je Fähigkeit und Sitzung um bis zu 0,1 s. Nächster Schritt: Loop zur zuletzt gemessenen Sperre einer
 anderen Fähigkeit. Konzept 03, „Weben, Animationssperre und Latenz“.
 
+### Waffengang in Gefahr: Arms Up nach dem Abbruch, Band der 15 %, Reflexion als Ersatz · N
+
+Arms Up bleibt nach dem Ende des Kanals rund 5 s liegen; trotzdem hält die Sperre den Paladin in einer Fläche für einen
+Gruppentreffer, der in dieser Zeit landet, und die 15 % retten das gedeckte Mitglied nur in einem schmalen Band.
+Reflexion gilt als Ersatz, obwohl sie nur 10 % und nur bei Gegnern in 5 Yalm mindert. Nächster Schritt: Loop zur
+Konstruktion im Konzept. Konzept 03, „Bewegungssperre beim Wirken und die KI von BossMod“.
+
+### Tanzimprovisation in Gefahr: Improvised Finish vor dem Schritt · N
+
+Gibt die Sperre den Tänzer in Gefahr frei, beendet der Schritt die Improvisation, und die Gruppe verliert die Barriere
+von Improvised Finish (5 bis 10 % der maximalen LP). Nächster Schritt: Loop zur Konstruktion im Konzept. Konzept 03,
+„Bewegungssperre beim Wirken und die KI von BossMod“.
+
+### Bewegungssperre: Gefahr, die weder BossMod noch RSR am eigenen Ort erkennt · N
+
+Bei Sammeln, Verteilen oder einem Stellungswechsel ohne Fläche unter ihm hält die Sperre ihn bis zum Gleitfenster,
+obwohl der bindende Optionstext sagt, sie halte nie in Gefahr. Nächster Schritt: Loop zur Erkennung solcher Mechaniken.
+Konzept 03, „Bewegungssperre beim Wirken und die KI von BossMod“.
+
+### BossMod-Schnittstellen: fehlende Funktion als ‚BossMod sagt nichts‘ · N
+
+Fehlt einem anderen oder künftigen BossMod eine gelesene Funktion, liefert sie „Grenze 0 s“ oder „kein Ort sicher“:
+Dann beginnt RSR keinen Zauber, oder kein Kanal aus der Liste beginnt. Nächster Schritt: Loop zur Konstruktion im
+Konzept. Konzept 03, „Bewegungssperre beim Wirken und die KI von BossMod“.
+
+### Zauberbeginn vor dem eigenen Gehen: mit Bewegungssperre und Schwelle über dem Median · N
+
+Mit eingeschalteter Bewegungssperre greifen Vorlauf und Pause nicht, und ein Zauber bricht in Gefahr wie ohne Regel;
+der Median als Schwelle lässt rund die Hälfte der erreichbaren Brüche durch. Nächster Schritt: Loop zur Konstruktion im
+Konzept. Konzept 03, „Zauberbeginn vor dem eigenen Gehen: gelernter Vorlauf und Pause“.
+
+### Tödlicher Zähler: True Walking Dead, Blick nach dem ersten Fehlschlag, Zauber im Fenster, PvP · N
+
+True Walking Dead endet durch Heilung, zählt aber zur Bewegung, und RSRs Heilung steuert es nicht an; nach dem ersten
+Fehlschlag führt die Bewegung auch in einen anstehenden Blick; lange Zauber im Fenster halten BossMods Weg an; PvP ist
+ohne technischen Grund ausgenommen. Nächster Schritt: Loop zu den Konstruktionen im Konzept. Konzept 03, „Tödlicher
+Zähler: BossMod führt dich zur Heilung“.
+
 ### Begegnungsspezifische Sonderfälle von Upstream ungeprüft · N, U
 
 Die Sonderfälle für M10S, M11S, Orbonne, Lakshmi und Lich in `DataCenter` sind gelesen, nicht gegen ihre Kämpfe
