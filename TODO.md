@@ -42,6 +42,15 @@ unter Starry Muse aus. Hyperphantasia (30 s) kann Starry Muse (20 s) überdauern
 White dann entgegen dem Text. Ab Werk (5) kein Unterschied. Ort: `PCT_Reborn`, `SpendPaint`. Nächster Schritt: im Loop
 klären, welches Verhalten im Kampf besser ist, dann Text oder Code angleichen. Konzept 19, Zeile „Damage Dealer“.
 
+### Stacheln: Magier und Heiler als Fernangriff, Muster, magische Aktionen der Krieger · N
+
+Magier und Heiler gelten als „aus der Ferne“ und greifen bei Leviathan (The Whorleater, Hard, Extreme, Unreal) weder
+Kopf noch Schwanz an, obwohl der Rückwurf „ranged attacks“ nur physische Fernangriffe trifft – entgegen „Do not attack
+enemies whose spikes damage their attackers“. Dazu laufen magische Aktionen von Paladin, Dunkelritter, Schnitter und
+Ninja in einen magischen Rückwurf, und Ice Spikes 1307 und 1720 sowie Magitek Field 2166 trifft das Textmuster nicht.
+Nächster Schritt: Loop zu den drei Konstruktionen, dann Abgleich mit dem Code (Schritt 3). Konzept 03, „Gegner mit
+Stacheln“.
+
 ## Offene Arbeit
 
 ### Herkunfts-, Fassungs- und Datumsangaben in den Regeln
@@ -282,6 +291,46 @@ Benediktion-Schwelle), ohne Spurzeile. Nächster Schritt: Loop zum Schreiben unt
 In den letzten Sekunden jedes gegnerischen Zaubers springen die Einzelzielangriffe des Beastmasters oder Blaumagiers
 allein auf den Wirker, auch wenn er vor dem Zauberende nicht fallen kann. Nächster Schritt: Loop zur Bedingung „Fall vor
 dem Zauberende möglich“. Konzept 03, „Gefahr je Sekunde eines Gegners“.
+
+### Gerichtete Parade: Gegner, der dich im Visier hat, und anderer Gegner außer Reichweite · N
+
+Hat der Gegner mit Gerichteter Parade dich im Visier und schützt vorn, wird jeder Schlag pariert, und RSR bleibt auf
+ihm, auch neben einem anderen angreifbaren Gegner. Offen auch, was gilt, wenn der andere Gegner außer Reichweite steht.
+Nächster Schritt: Loop, beim Tank mit der Frage, ob ein parierter Schlag die Feindseligkeit hält. Konzept 03, „Gegner,
+die deine Seite pariert“.
+
+### Tank im Rudel: Fläche um sich trotz eines Gegners, den keine Fläche treffen darf · N
+
+Ein einziger Gegner mit Stacheln, Stopp-Markierung oder Tötungsregel im Radius sperrt jede Fläche um den Tank; der Rest
+des Rudels geht auf die Gruppe. Nächster Schritt: Bilanz je Lage (Rückwurf auf den Tank gegen ein Rudel auf der
+Gruppe), Loop. Konzept 03, „Gegner, die keine Fläche treffen darf“.
+
+### Previously engaged: Feldoperationen als Instanz mit fremden Kämpfen · N
+
+Zählt eine Feldoperation als Instanz, greift RSR in Kreszentia, Eureka und Bozja Gegner an, die Fremde bekämpfen, und
+trifft sie mit Flächen. Nächster Schritt: am Code klären, ob `BoundByDuty` dort gilt (Schritt 3), dann Loop zur
+Konstruktion „Instanz ohne Feldoperation“. Konzept 03, „Flächen, die Gegner treffen, und Gegner, die noch nicht
+kämpfen“.
+
+### AoE usage: Off – Heilungen mit Schaden gegen Gruppenheilungen in Konzept 07 · N
+
+Mit „AoE usage: Off“ entfallen Assise und Makrokosmos auch im Bosskampf ohne ruhenden Gegner; Konzept 07 lässt
+Gruppenheilungen unter „Off“ zu, Konzept 03 sperrt diese. Nächster Schritt: Loop zur Konstruktion „geht weiter, wenn
+das Wirkgebiet keinen geschützten Gegner einschließt“, beide Konzepte angleichen. Konzept 03, „Flächen, die Gegner
+treffen, und Gegner, die noch nicht kämpfen“; Konzept 07.
+
+### Sprünge der Nahkämpfer: Landeseite am Pull, Wall-to-wall als Option · N
+
+Der Sprung am Ende des Countdowns landet vor dem Boss, und ohne Modul sieht die Landeprüfung keinen Frontalangriff;
+sein Vorschlag Wall-to-wall ist mit seiner Sicherheitsregel verworfen statt als Option ab Werk aus geprüft. Nächster
+Schritt: Loop mit Optionen (0), (a), (b) und dem Preis am Pull. Konzept 03, „Der Sprung zum Ziel am Ende des
+Countdowns“.
+
+### Tötungsregel 2: Rücklage kleiner als ein Treffer · N
+
+Ist ein einzelner Treffer größer als die Rücklage L, fällt ein Mitglied von über L direkt, während das andere noch voll
+steht, und dessen Aktion beginnt. Nächster Schritt: Loop zur Rücklage „mindestens der größte gemessene Einzelverlust“,
+mit Bilanz. Konzept 03, „Tötungsregeln: zuerst, gemeinsam, erst danach“.
 
 ### Begegnungsspezifische Sonderfälle von Upstream ungeprüft · N, U
 

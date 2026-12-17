@@ -32828,6 +32828,63 @@ eingearbeitet (36 Ersetzungen).
   BossModReborn; kein Code des Forks gelesen außer der Definition des Tyrann-Indikators, um den Inhalt der Stelle zu
   benennen; keine Laufzeitbeobachtung. Die Berichtigungen hat kein zweiter Leser gesehen.
 
+### A1092 · Alle Konzepte einzeln auf Fehler geprüft, Schritt 1: Konzept 03, Teil 3 (17.12.2026)
+
+Fortsetzung von A1091. Abschnitt K03c von Konzept 03 (Zeilen 1370–2157 des Stands vor A1090: Gegner mit Stacheln,
+Gerichtete Parade, Gegner, die keine Fläche treffen darf, Flächen und Gegner, die noch nicht kämpfen, Irdischer Stern,
+„Previously engaged“, Trainingspuppen, Schadensflächen, Bereitschaftsanfrage, Pull ohne Countdown, Countdown und Sprung,
+Tötungsregeln). Der Bericht nennt 22 Befunde (1 hoch, 9 mittel, 12 niedrig). Jeden habe ich am Konzepttext und, wo er
+eine Spieltatsache oder Rechnung trägt, an der Primärquelle geprüft; alle trugen und sind eingearbeitet (42
+Ersetzungen).
+
+- *Bauart:* wie A1089. Offen mit Preis und Konstruktion, je ein TODO-Punkt: unter „Defekte“ „Stacheln: Magier und
+  Heiler als Fernangriff, Muster, magische Aktionen der Krieger“; unter „Offene Arbeit“ „Gerichtete Parade: Gegner, der
+  dich im Visier hat, und anderer Gegner außer Reichweite“, „Tank im Rudel: Fläche um sich trotz eines Gegners, den keine
+  Fläche treffen darf“, „Previously engaged: Feldoperationen als Instanz mit fremden Kämpfen“, „AoE usage: Off –
+  Heilungen mit Schaden gegen Gruppenheilungen in Konzept 07“, „Sprünge der Nahkämpfer: Landeseite am Pull,
+  Wall-to-wall als Option“, „Tötungsregel 2: Rücklage kleiner als ein Treffer“.
+- *Hoch:* Die Regel zu Stacheln wertet Rolle 3 und 4 als „aus der Ferne“. Rolle 3 führt auch alle Magier (Schwarzmagier,
+  Beschwörer, Rotmagier, Piktomant, Blaumagier; ClassJob, xivapi v2), Rolle 4 die Heiler; der Rückwurf „ranged attacks“
+  (Veil of the Whorl 478) trifft physische Fernangriffe. Bei Leviathan greifen Magier und Heiler so weder Kopf (478)
+  noch Schwanz (Mantle of the Whorl 477) an – ihr Schaden entfällt für den ganzen Kampf. Im Konzept als offen mit
+  Konstruktion, im TODO als Defekt.
+- *Spieltatsachen berichtigt:* Ice Spikes 1307 und 1720 und Magitek Field 2166 trifft keines der genannten Textmuster;
+  der Satz „deckt jeden Stachelzustand“ ist eingeschränkt. Paladin, Dunkelritter, Schnitter und Ninja führen magische
+  Aktionen (`AttackType` 5: 7384, 16459, 16470, 24386, 2267), die nach der Disziplin als physisch gelten. Standard
+  Finish, Technical Finish, Tillana, Finishing Move (15 y) und Tenka Goken (8 y) treffen Gegner um dich, ihr Wirktext
+  beginnt aber mit „Delivers an attack“, nicht mit „Deals“; ob die Einstufung sie erfasst, ist unbelegt. Wirkzeit im
+  Blatt 6,0 s (Endlos-Schwung 48206) und 9,0 s (Endlos-Schlag 48214) gegen 5,7 und 8,7 s im Mitschnitt; beide stehen
+  jetzt da. Thunderclap und Slither lauten „Rush to a targeted enemy's or party member's location.“ Deutsche Namen nach
+  dem Spielblatt (`language=de`): Irdischer Stern (7439), Stellare Detonation (8324), Kahlrodung, Eklipse, Sanctus; „Stellare Explosion“ ist der Name des
+  Spielblatts (7441, Stellar Explosion) und steht jetzt mit Id.
+- *Rechnungen berichtigt:* Früh ausgelöster Stern: ein Viertel weniger Heilung, ein Drittel weniger Schaden, nur in den
+  ersten 10 s; liegt er für einen späteren Treffer, entgeht die ganze Heilung. Durchqueren der Fläche: 1,7 bis 2,3 s bei
+  6 y/s, nicht „unter einer Sekunde“. Die 22 Halte des Modells sind 16 mit dem Rudel am Tank und 6 mit dem Rudel 5 y
+  jenseits (Lauf von `damage_area_model.py` am 17.12.2026). Tötungsregel 2: „beide fallen in rund 3,5 s“ folgt aus den
+  genannten Zahlen nicht (C260); jetzt gut 2 s bei 570 LP/s, knapp 8 s bei 155 LP/s. Der Begleiter folgt bis 1,7 s,
+  zweimal 4 bis 6 s – im längsten Fall fast die Hälfte der Rücklage. „Eine kleinere Rücklage hält früher“ kehrte die
+  Richtung um.
+- *Begründungen berichtigt:* „Warten kostet Schaden, keine LP“ (Stacheln, Flächen) – der Gegner greift in der längeren
+  Kampfzeit weiter an; Gegenthese 2 der Stacheln stützte sich auf das Verhalten anderer Spieler. Wall-to-wall war mit
+  seiner Sicherheitsregel verworfen; nach seiner Präzisierung vom 03.11.2026 trägt sie die Voreinstellung einer Option,
+  nicht das Verwerfen. „AoE usage: Off“ sperrt Assise und Makrokosmos mit einer Begründung, die nur den Zugschalter
+  trägt; Konzept 07 sagt für Gruppenheilungen das Gegenteil. Die Vorhersage zum Stern erklärte jeden Gegenbefund vorab zum
+  Messfehler; jetzt mit widerlegendem Fall. „Die Sperre kostet nichts“ widersprach der eigenen SWOT.
+- *Widersprüche aufgelöst:* Tinkturen in der Pull-Vorbereitung ohne Countdown (gehen dort nicht); Dunkelritter am Pull
+  „Shadowstride“ gegen „The Blackest Night und Unmend“ (jetzt der Countdown-Abschnitt).
+- *Quellen, am 16. und 17.12.2026 selbst gelesen:* xivapi v2, Status 477, 478, 1307, 1720, 2166; ClassJob (Rolle und
+  Kategorie, auch PCT 42); Action 7384, 16459, 16470, 24386, 2267, 3571, 25874, 48206, 48214, 16003, 16004, 25790, 7488,
+  36984, 7439, 7440, 7441, 8324; ActionTransient 25762, 34646, 36951 und die Tanzabschlüsse; deutsche Namen. Lauf
+  `damage_area_model.py`. Archiv A688, A734. Die Seite von consolegameswiki zu Leviathan hat der Prüfer gelesen
+  (16.12.2026); das Zitat steht mit diesem Status.
+- *Für Schritt 3 vorgemerkt:* ob die Einstufung „Flächen um dich“ Waffenfertigkeiten mit „Delivers an attack“ erfasst;
+  ob die Musterliste Magitek Field 2166 trifft; ob `BoundByDuty` in Feldoperationen gesetzt ist; ob die Spurzeile des
+  Sterns Abstand und Bewegung nennt; ob der Dunkelritter am Pull Shadowstride oder Unmend wirkt.
+- *Für Konzept 23 vorgemerkt (sein eigener Prüfabschnitt):* „Erdstern“ in Zeile 191 ist kein Name des Spielblatts
+  (Irdischer Stern, 7439).
+- *Prüfgrad:* inhaltliche Prüfung am Text, Rechnungen nachgerechnet, Spieltatsachen an xivapi, das Flächenmodell
+  ausgeführt; kein Code des Forks gelesen; keine Laufzeitbeobachtung. Die Berichtigungen hat kein zweiter Leser gesehen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
@@ -33242,3 +33299,4 @@ geben den Stand vom 14.10.2026 wieder.
 | C257 | A1075 (16.12.2026): der Selbsttest von `lsp_query.py` mit der unmöglichen Bedingung „zwei Projekte“ sei nach der REGEL nicht anzupassen und ihm zu benennen | Widerrufen in A1082: Er ist mein Prüfmittel; einen nachweislich falschen Fall berichtige ich selbst und gleich streng (A841). Berichtigt, bestanden | — |
 | C258 | A1076 (16.12.2026) und meine Berichte an ihn vom 16.12.2026: `review_rounds.json` werde nach Projektregel nie committet | Widerrufen in A1083: Eine solche Regel gibt es nicht. Das Register ist laut `review_once.py` versioniert; die echte Runde für Konzept 07 ist jetzt committet, die zwei falschen Einträge sind entfernt | — |
 | C259 | A603 (06.11.2026): ein DoT vor seiner Zeit lege seine MP je MP mindestens so gut an wie der Füller im Stand, solange R ≤ D/2 („MP nie schlechter angelegt als im Stand“) | Widerrufen in A1090: Die Bilanz ließ die MP des Füllers aus, der im Stand an die Stelle der ersparten Erneuerung tritt; bei gleichen MP kostet der frühe DoT immer die vollen MP eines GCD und bringt (D − R)/D eines Füllers, je MP also stets weniger als der Füller im Stand | Konzept 03, C6, „Ein DoT vor seiner Zeit“ |
+| C260 | A688 (11.11.2026): mit dem Höchstwert fielen beide Tablitauren „in rund 3,5 s, gut innerhalb von 8,7 s“ | Widerrufen in A1092: Die Zahl folgt aus den genannten Werten nicht; der Rest beider (höchstens 698 + 526 LP) fällt bei 570 LP/s in gut 2 s, bei 155 LP/s in knapp 8 s – beides innerhalb von 8,7 s | Konzept 03, „Tötungsregeln: zuerst, gemeinsam, erst danach“ |

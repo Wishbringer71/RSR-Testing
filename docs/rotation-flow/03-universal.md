@@ -1568,6 +1568,33 @@ Ziel eines Angriffs, den der Zustand trifft, solange er steht. Der Text nennt be
   Beastmaster) greifen physisch an, Magierdisziplinen (31) magisch, die Rollen Fernkampf und Heiler (3, 4) aus der Ferne;
   der Blaumagier mit Zaubern jeder Art zählt für alle drei.
 
+*Offen, mit Preis* (TODO, „Stacheln: Magier und Heiler als Fernangriff, Muster, magische Aktionen der Krieger“):
+- *Aus der Ferne:* Rolle 3 führt im Jobblatt nicht nur Barde, Maschinist und Tänzer, sondern auch alle Magier
+  (Schwarzmagier, Beschwörer, Rotmagier, Piktomant, Blaumagier); Rolle 4 sind die Heiler (ClassJob, xivapi v2,
+  16.12.2026). Nach dieser Zuordnung greifen Magier und Heiler zugleich magisch und aus der Ferne an. Der Rückwurf
+  „ranged attacks" (Veil of the Whorl 478, „Reflecting damage dealt by ranged attacks.") trifft aber physische
+  Fernangriffe: Bei Leviathan trägt der Kopf 478 und der Schwanz Mantle of the Whorl 477 („Reflecting damage dealt by
+  magic attacks."), und Magier und Heiler schlagen den Kopf (consolegameswiki, „The Whorleater (Hard)", wörtlich gelesen
+  16.12.2026: „casters will want to focus on the head, and ranged players will be on the tail"). Nach der Regel ist für
+  Magier und Heiler keiner der beiden Teile ein Ziel, solange beide Zustände stehen – in The Whorleater (Hard, Extreme,
+  Unreal) entfällt ihr Schaden, bis der Spieler die Einstellung abschaltet oder selbst drückt. Konstruktion: aus der
+  Ferne greift an, wer einer Kriegerdisziplin (30) mit Rolle 3 angehört (Barde, Maschinist, Tänzer); der Blaumagier
+  zählt weiter für alle drei Arten.
+- *Magische Aktionen der Krieger:* Paladin, Dunkelritter, Schnitter und Ninja sind Kriegerdisziplinen und führen Aktionen,
+  die das Aktionsblatt als magisch führt (`AttackType` 5: Holy Spirit 7384, Confiteor 16459, Edge of Shadow 16470, Harpe
+  24386, Raiton 2267; xivapi v2, 17.12.2026). Nach der Disziplin gelten sie als physisch; gegen einen Gegner mit
+  magischem Rückwurf (Reflect, Repelling Spray 342, 556, 558, Mantle of the Whorl) nimmt der Spieler mit ihnen den
+  Rückwurf. Der Wert 5 ist verlässlich, wo das Blatt ihn führt – das Konzept benutzt ihn für Quelling Wave selbst; die
+  Unzuverlässigkeit unter „Verworfen" (d) betrifft den Wert 0. Konstruktion: Eine Aktion mit `AttackType` 5 gilt in
+  beiden Richtungen als magisch, jede andere nach der Disziplin.
+- *Muster:* Zwei Stachelzustände trifft keines der genannten Muster: Ice Spikes 1307 und 1720 („Upon taking physical
+  damage, sharpened spikes deal ice damage to the attacking opponent, potentially slowing them."). Magitek Field 2166
+  („Magic attacks are being absorbed and reflected.") steht unter den Belegen als magischer Rückwurf, sein Text enthält
+  aber weder „reflected back" noch „Reflecting …"; ob RSR ihn meidet, beantwortet die Musterliste oben nicht (Status
+  ganz gelesen, xivapi v2, 16./17.12.2026). Konstruktion: die Muster um „deal … damage to the attacking opponent" mit
+  „Upon taking physical damage" (physisch) und um „absorbed and reflected" mit „Magic" (magisch) ergänzen und das Muster
+  gegen das ganze Statusblatt prüfen.
+
 Eine Aktion, die genau diesen Zustand entfernt (`TargetStatusNeed`: Quelling Wave des Beastmaster auf Blaze Spikes und
 Needles Out), darf ihn wählen; Bannen geht vor Meiden, weil es die Stacheln für alle beendet. Seine Zauber zählen weiter
 für Flächen und Tankbuster (A566). RSR schreibt je Gegner und Zustand eine Zeile ins `DefenseTrace.log`, wenn es ihn
@@ -1605,16 +1632,20 @@ und 2337, Mantle of the Whorl 477, Magitek Field 2166, Fire-, Ice- und Lightning
 aus der Ferne Veil of the Whorl 478. Quelling Wave: `ActionCategory` 2 („Spell"), `AttackType` 5 (Aktionsblatt 44900).
 
 *Begründung:* Der Rückwurf trifft mit jedem Schlag sicher; wie viel, nennt kein Blatt. Warten, bis die Stacheln ablaufen
-oder gebannt sind, kostet Schaden, keine LP – Sicherheit vor Schaden. Die Erkennung am Wirktext statt an einer Liste
-deckt jeden Stachelzustand, auch einen künftigen.
+oder gebannt sind, kostet Schaden und damit Kampfzeit, in der der Gegner weiter angreift; der Rückwurf kostet LP mit
+jedem eigenen Schlag, sicher – Sicherheit vor Schaden, solange Stacheln nicht den ganzen Kampf stehen (Gegenthese 1).
+Die Erkennung am Wirktext statt an einer Liste deckt jeden Zustand, dessen Text eines der Muster trägt, auch einen
+künftigen; einen Zustand mit anderer Formulierung erst, wenn das Muster ihn kennt (Ice Spikes 1307 und 1720 unter
+„Offen, mit Preis“ oben).
 
 *Verworfen:* (a) Upstreams Liste um 2528 und die übrigen ergänzen: ein neuer Stachelzustand fehlte wieder, und das Bannen
 bliebe blockiert. (b) Den Gegner nur nach hinten reihen: Der einzige Gegner mit Stacheln würde weiter geschlagen – genau
-Daedalus' Feldfall. (c) Den Rückwurf messen und gegen eine Schwelle wägen: eine Zahl ohne Herleitung, und das Warten
-kostet keine LP. (d) Die Angriffsart je Aktion statt je Job (A588): Das Aktionsblatt führt sie nicht verlässlich – die
-Äxte und der Auto-Angriff des Beastmaster tragen `AttackType` 0 und treffen als Hieb (A586). Die Disziplin des Jobs
-trifft jede seiner Aktionen; es bleibt, dass eine magische Aktion eines Kriegers (etwa Quelling Wave) einen Gegner mit
-physischem Gegenangriff nur wählt, wenn sie seinen Zustand entfernt. (e) „Radiant Shield" 313 („Increasing physical
+Daedalus' Feldfall. (c) Den Rückwurf messen und gegen eine Schwelle wägen: eine Zahl ohne Herleitung; den Betrag je Schlag
+nennt kein Blatt. (d) Die Angriffsart je Aktion statt je Job (A588): Das Aktionsblatt führt sie nicht verlässlich – die
+Äxte und der Auto-Angriff des Beastmaster tragen `AttackType` 0 und treffen als Hieb (A586). Gilt die Disziplin
+des Jobs für jede seiner Aktionen, wählt eine magische Aktion eines Kriegers (etwa Quelling Wave) einen Gegner mit
+physischem Gegenangriff nur, wenn sie seinen Zustand entfernt, und trifft einen Gegner mit magischem Rückwurf; den
+zweiten Fall und seine Konstruktion nennt „Offen, mit Preis“ oben. (e) „Radiant Shield" 313 („Increasing physical
 damage taken by attackers") und Arm's Length 2172 („Weakening enemies when attacked") mitnehmen: Sie schwächen den
 Angreifer, sie fügen ihm keinen Schaden zu; die Einstellung nennt Schaden, und ihr Text bindet. (f) Elementbezogene
 Rückwürfe („-aspected") für Krieger mitzählen: Ihre Waffenfertigkeiten tragen in der Regel kein Element. *Unbelegte
@@ -1624,9 +1655,10 @@ Annahme;* ein Krieger mit elementarem Angriff (Ninjutsu) schlägt einen solchen 
 einer eigenen Aktion an, und eine Aktion, die sie entfernt, bleibt erlaubt; die Spurzeile sagt, warum RSR wartet, und mit
 der Einstellung oder einem eigenen Schlag greift der Spieler an. Es bleibt: Gegen Stacheln ohne Ablauf und ohne Bannen
 steht RSR, bis er eingreift.
-*Gegenthese 2:* Ein Tank, der nicht schlägt, verliert die Feindseligkeit. Teilweise widerlegt: Wer mit RSR spielt, schlägt
-ebenso nicht, die Feindseligkeit bleibt beim Höchsten; Fähigkeiten ohne Schaden (Provokation) bleiben. Es bleibt: Ein
-Spieler ohne RSR schlägt weiter und kann sie ziehen; Preis: ein Treffer auf ihn, bis die Stacheln fallen.
+*Gegenthese 2:* Ein Tank, der nicht schlägt, verliert die Feindseligkeit. Teilweise widerlegt: Fähigkeiten ohne Schaden
+(Provokation) bleiben ihm. Es bleibt: Wer weiter schlägt – ein Spieler, der Stacheln nicht meidet, oder der Begleiter
+eines Beschwörers –, kann sie ziehen; Preis: die Angriffe des Gegners auf ihn, solange die Stacheln stehen, nicht nur
+ein Treffer. Für ein ganzes Rudel um den Tank gilt die Lage unter „Gegner, die keine Fläche treffen darf“.
 *Gegenthese 3 (ausgeliefert, und nichts ändert sich):* Das Bannen fände den Gegner weiterhin nicht, weil die Gegnerliste
 ihn ausschließt. Widerlegt: Gegner mit Stacheln stehen in einer eigenen Liste, aus der nur Aktionen wählen, die einen
 ihrer Zustände entfernen – wie die Figuren, die nur Heilung besiegt (A516).
@@ -1634,8 +1666,8 @@ ihrer Zustände entfernen – wie die Figuren, die nur Heilung besiegt (A516).
 ## Gegner, die deine Seite pariert
 
 *Was gilt (A734):* Ein Gegner mit „Gerichtete Parade" (Status 680, Directional Parry), der dich nicht selbst im Visier
-hat, ist kein Ziel deiner Angriffe, solange du auf einer Seite stehst, die er schützt, und ein anderer Gegner anwählbar
-ist. Steht keiner sonst zur Wahl, bleibt er Ziel. Gilt für jeden Job.
+hat, ist kein Ziel deiner Angriffe, solange du auf einer Seite stehst, die er schützt, und ein anderer Gegner angreifbar
+ist (A734: „solange ein anderer angreifbar ist"). Steht keiner sonst zur Wahl, bleibt er Ziel. Gilt für jeden Job.
 - *Die Seite:* der Viertelkreis um seine Blickrichtung, in dem du stehst – vorn, hinten oder seitlich, getrennt an den
   Diagonalen. Welche Seiten er schützt, steht in den unteren Bits des Zusatzwerts des Status: 1 vorn, 2 hinten, 4 und 8
   die Seiten (BossModReborn `Components/DirectionalParry`, 2087153c2, Werkzeugquelle; dort ist offen, welches Bit links
@@ -1648,14 +1680,25 @@ ist. Steht keiner sonst zur Wahl, bleibt er Ziel. Gilt für jeden Job.
   freien Seite stehst; dann ist er wieder Ziel. Du wirst nicht bewegt (seine Vorgabe: nichts, was dich für Schaden aus
   einer sicheren Position holt); BossMods KI geht mit einem Modul selbst auf die freie Seite.
 - *Ausgenommen:* ein Gegner, der dich im Visier hat. Er dreht sich zu dir, jede Seite, auf die du gehst, ist vorn; der
-  Tank hält ihn so (BossModReborn gibt dort ebenso keine Hinweise). Und Flächen: Sie treffen ihn weiter, wo sie ohnehin
-  fallen – pariert wird nur dein Treffer auf ihn, die anderen Gegner trifft die Fläche voll.
+  Tank hält ihn so. Und Flächen: Sie treffen ihn weiter, wo sie ohnehin fallen – pariert wird nur dein Treffer auf ihn,
+  die anderen Gegner trifft die Fläche voll.
+- *Offen, mit Preis* (TODO, „Gerichtete Parade: Gegner, der dich im Visier hat, und anderer Gegner außer Reichweite“):
+  Die Ausnahme „hat dich im Visier“ begründet, dass Gehen nichts nützt, nicht dass Schlagen lohnt. Schützt er vorn und
+  hat er dich im Visier, stehst du immer vorn, und jeder Schlag wird pariert – im Lauf vom 11.11.2026 gingen so zwölf
+  Angriffe in 11 s ins Leere. Gerade dann wäre ein anderer angreifbarer Gegner das bessere Ziel. Übernommen ist die
+  Ausnahme aus BossModReborn, wo sie Positionshinweise betrifft (dort keine Hinweise, solange er den Spieler im Visier
+  hat), nicht die Zielwahl. Gegen den Wechsel spräche beim Tank die Feindseligkeit: ob ein parierter Schlag sie hält,
+  belegt keine Quelle. Konstruktion: die Regel auch dann anwenden, wenn er dich im Visier hat, beim Tank erst nach
+  dieser Prüfung. Ebenso offen: ob ein anderer Gegner, der angreifbar, aber außer Reichweite deiner Aktionen steht,
+  „zur Wahl steht“ – dann wirkt RSR beim Nahkämpfer gar nichts statt Schlägen ohne Schaden, die eine Kombo fortsetzen
+  können (ob ein parierter Schlag die Kombo fortsetzt, ist unbelegt).
 - *Gegenthese 1 – Der Zielwechsel kostet die Kombo oder einen DoT:* Ein Schlag ohne Schaden kostet mehr als ein
   Kombo-Schritt auf einem anderen Ziel; die Zielwahl nimmt den nächsten nach ihrer Art.
 - *Gegenthese 2 – Die Tötungsregel will ihn zuerst:* Eine Regel „zuerst" („Tötungsregeln: zuerst, gemeinsam, erst danach“) bleibt bestehen,
   aber ein parierter Schlag bringt seinen Fall nicht näher; mit einem anderen Ziel fällt der Rest der Gruppe früher.
 - *Gegenthese 3 (ausgeliefert, und nichts ändert sich):* Ist er der einzige Gegner, bleibt er Ziel; dann schlägt RSR
   weiter ins Leere, und nur ein Schritt auf die freie Seite hilft – den macht BossMods KI mit Modul, sonst er selbst.
+  Hat er dich im Visier, bleibt er nach der Ausnahme oben Ziel, auch neben einem anderen Gegner („Offen, mit Preis“).
 - *Ausgeschlossen:* den Gegner ganz aus der Zielwahl nehmen wie Stacheln – der Beastmaster könnte seine Begleiter nicht
   mehr auf ihn lenken, und deren Angriffe pariert er nicht.
 
@@ -1675,7 +1718,16 @@ Gegner sind:
 Gegner, die nur unverwundbar sind, gehören nicht dazu: Sie zu treffen kostet nichts.
 
 *Begründung:* Die Gefahr liegt im Treffer, nicht in der Zielwahl; eine Regel, die nur das Ziel ausschließt, lässt jede
-Fläche durch. Eine Fläche ohne den Gegner kostet Schaden, keine LP.
+Fläche durch. Eine Fläche mit anderem Mittelpunkt kostet Schaden; eine Fläche, die wartet, dazu die Kampfzeit, in der
+die übrigen Gegner weiter angreifen.
+
+*Offen, mit Preis* (TODO, „Tank im Rudel: Fläche um sich trotz eines Gegners, den keine Fläche treffen darf“): Für
+einen Tank ist die Fläche um ihn das Mittel, die Feindseligkeit eines Rudels zu halten, und um ihn gibt es keinen anderen
+Mittelpunkt. Ein einziger Gegner im Radius mit Stacheln, Stopp-Markierung oder einer Tötungsregel sperrt jede Fläche um
+den Tank; die übrigen Gegner des Rudels gehen auf Heiler und Schadensklassen. Wie oft Gegner in Gruppeninhalten
+Stacheln tragen, belegt der Abschnitt „Gegner mit Stacheln“ nicht (genannt sind drei Crucible-Gegner). Konstruktion:
+für den Tank die Bilanz je Lage – Rückwurf auf ihn gegen ein Rudel auf der Gruppe – und danach die Fläche um ihn
+zulassen, wo der Rückwurf weniger kostet; bei Stopp-Markierung bindet der Text der Einstellung.
 
 *Verworfen:* (a) Nur das Ziel ausschließen (A571): Jede Fläche trifft weiter. (b) Flächen ganz sperren, solange
 ein solcher Gegner lebt: Auch eine Fläche weit weg von ihm entfiele.
@@ -1708,18 +1760,26 @@ dazu die Gruppe.
   darunter; Holy, Holy III und Flammenwerfer hatte Upstream von Hand auf feindlich gestellt. Erhoben am Spielblatt
   (ffxiv-datamining, 15.11.2026): Von den 195 Job-Aktionen dieser Einstufung richten laut Wirktext 26 selbst Schaden an
   Gegnern um dich an; außerhalb des Blaumagiers und des PvP diese vier und König der Kronen (Lord of Crowns, 7444, Karte
-  des Astrologen), dazu Flammenwerfer im Kegel. Die Sterndetonation lässt ihn an anderem Ort anrichten (A832). Ohne den
-  Filter „Spieleraktion" gezählt: Sterndetonation und König der Kronen führt das Blatt nicht als solche, RSR stuft sie
-  trotzdem ein.
+  des Astrologen), dazu Flammenwerfer im Kegel. Die Stellare Detonation (Stellar Detonation, 8324) lässt ihn an anderem
+  Ort anrichten (A832). Ohne den Filter „Spieleraktion" gezählt: Stellare Detonation und König der Kronen führt das
+  Blatt nicht als solche, RSR stuft sie trotzdem ein. *Unbelegt:* ob die Zählung jede Aktion dieser Einstufung erfasst.
+  Weitere Waffenfertigkeiten ohne Gegnerziel treffen Gegner um dich, und ihr Satz beginnt mit „Delivers an attack …
+  to all nearby enemies": Standard Finish (16003), Technical Finish (16004), Tillana (25790) und Finishing Move (36984)
+  des Tänzers mit 15 y, Tenka Goken (7488) des Samurai mit 8 y (Action und ActionTransient, xivapi v2, 17.12.2026:
+  `CanTargetHostile` nein, `CanTargetSelf` ja, `CastType` 2). Das Muster „Deals …“ unter „Gebaut“ trifft sie nicht.
+  Fallen sie unter die Einstufung, sperrt „AoE usage: Off" sie nicht, und „Don't pull new enemies with AoE", Stacheln,
+  Stopp-Markierung und Tötungsregeln schützen vor ihnen nicht – ein Standard Finish in der Pull-Vorbereitung erreicht
+  jeden ruhenden Gegner in 15 y; ob eine weitere Bedingung Waffenfertigkeiten ausnimmt, beantwortet der Code
+  (für Schritt 3 vorgemerkt).
 - „Don't pull new enemies with AoE" las nur die Zählung des allgemeinen Pfads; die Flächen um dich prüften den Schalter
-  nicht (Überwältigen, Totale Eklipse, Holy und jede andere), und mit `skipAoeCheck` ging ein Mittelpunkt mit 0 durch.
+  nicht (Kahlrodung, Eklipse, Sanctus und jede andere), und mit `skipAoeCheck` ging ein Mittelpunkt mit 0 durch.
 
 *Gebaut:*
 - Die Einstufung liest den Wirktext: Wer laut Text selbst Schaden an Gegnern um dich anrichtet – ein Satz, der mit
   „Deals … damage … to all nearby enemies" beginnt –, ist nicht freundlich. Gelesen wird der Text des Blatts ohne
   Auswertung (`ActionTooltip.DamagesEnemiesAround`), denn die Einstufung fällt, wenn die Aktion angelegt wird, und die
   Formulierung hängt nicht an der Stufe. Die Handkorrekturen von Upstream bleiben; sie sagen dasselbe.
-- *Nicht:* eine Aktion, die etwas an anderem Ort auslöst, das dort Schaden macht. Sterndetonation (Stellar Detonation,
+- *Nicht:* eine Aktion, die etwas an anderem Ort auslöst, das dort Schaden macht. Stellare Detonation (Stellar Detonation,
   8324): „detonates the currently deployed Earthly Star, creating a Stellar Burst that deals … to all nearby enemies"
   – der Schaden fällt um den gelegten Stern, und die Gruppe wird dort geheilt. RSR rechnet eine Fläche ohne Reichweite
   um dich; als Angriff eingestuft, hätte sie einen Gegner in 20 y um dich verlangt und mit „AoE usage: Off" gar nicht
@@ -1736,12 +1796,12 @@ dazu die Gruppe.
   der Schwarzmagier wirkte dort Einzelzauber statt Flare und Foul –, und sie las in den Tiefen Gewölben den allgemeinen
   Schalter statt deren Optionen.
 
-*Eine Fläche, die an anderem Ort Schaden macht (A1035):* Der Erdstern (Earthly Star, 7439; Spielblatt über xivapi v2,
+*Eine Fläche, die an anderem Ort Schaden macht (A1035):* Der Irdische Stern (Earthly Star, 7439; Spielblatt über xivapi v2,
 09.12.2026, wörtlich gelesen: Wirkradius 20 y, Bodenziel, „dealing unaspected damage with a potency of … to all nearby
 enemies. Also restores own HP and the HP of all nearby party members“) bleibt freundlich, weil er die Gruppe heilt und
 sein Schaden nicht mit „Deals“ beginnt; die Einstufung als Angriff („Gebaut“, erster Punkt) trifft ihn deshalb nicht. Er explodiert spätestens nach 20 s von
-selbst, auch ohne Sterndetonation. *Anlass:* Daedalus a6d3148 (08.12.2026, Werkzeugquelle, eine Notiz, kein Beleg am
-Spiel): Erdstern zog in Eureka Pyros neue Gegner auf die Heiler. Am Code bestätigt: `PullsAround` nahm jede freundliche
+selbst, auch ohne Stellare Detonation. *Anlass:* Daedalus a6d3148 (08.12.2026, Werkzeugquelle, eine Notiz, kein Beleg am
+Spiel): Der Irdische Stern zog in Eureka Pyros neue Gegner auf die Heiler. Am Code bestätigt: `PullsAround` nahm jede freundliche
 Aktion aus, und das Legen einer freundlichen Bodenfläche (`FindTargetAreaFriend`) fragte keine Sperre.
 *Was gilt:* Jede freundliche Fläche, deren Wirktext eine Potenz nennt (`ActionTooltip.TryStatedPotency`) und Gegner
 („enemies“) – eine reine Heilung mit Heilpotenz zählt so nicht –, geht
@@ -1752,7 +1812,7 @@ Zieht der übliche Punkt (`PlaceGroundAreaFriend`), nimmt RSR unter den Punkten 
 `BaseAction.CanUse` den gewählten Punkt für jeden Pfad (auch „nur auf dich“ und den Punkt am Tank) – für jeden Job und
 jede Rotation.
 *Optionen:* (0) Nullvariante: Der Stern zieht weiter. (a) Die Einstufung als Angriff („Gebaut“): Dann gälte „AoE usage:
-Off" für eine Heilung, und der Stern läge auf einem Gegner statt bei der Gruppe – verworfen wie die Sterndetonation in A832.
+Off" für eine Heilung, und der Stern läge auf einem Gegner statt bei der Gruppe – verworfen wie die Stellare Detonation in A832.
 (b) Dieselbe Sperre am gewählten Punkt: Der Stern wartet, auch wo ein anderer Punkt die Gruppe ebenso deckte. (c) Gewählt:
 (b), und vorher unter den Punkten, die RSR ohnehin prüft, einer, der deckt und nicht zieht – kein zweites Verfahren, nur
 eine Bedingung mehr in der bestehenden Suche.
@@ -1761,10 +1821,10 @@ ist, etwa beim Heiler statt am Tank vor dem nächsten Rudel; nur wo jeder Punkt 
 dann der Rest des Heilers. Ein gezogenes Rudel,
 das auf dem Heiler landet, kostet mehr als ein späterer Stern (Sicherheit vor Schaden). Mit dem Schalter aus gilt die Sperre
 nicht, wie für jede Fläche.
-*Gegenthesen:* (1) „Ein Gegner wandert nach dem Legen in den Kreis.“ Abwendbar (A1055): Die Sterndetonation löst den Stern aus, bevor der Gegner im Kreis ist („Ein Gegner, der in den liegenden Stern läuft“). (2) „Die Sterndetonation
+*Gegenthesen:* (1) „Ein Gegner wandert nach dem Legen in den Kreis.“ Abwendbar (A1055): Die Stellare Detonation löst den Stern aus, bevor der Gegner im Kreis ist („Ein Gegner, der in den liegenden Stern läuft“). (2) „Die Stellare Detonation
 zieht.“ Sie löst nur früher aus, was ohnehin explodiert; steht ein ungezogener Gegner schon im Kreis, zieht sie ihn nur
 früher, darum wartet sie dann. (3) Ausgeliefert, und nichts ändert sich: wenn der Wirktext keine Potenz nennt; der
-Erdstern nennt zwei (205, 310).
+Irdische Stern nennt zwei (205, 310).
 
 *Ein Gegner, der in den liegenden Stern läuft (A1055):* *Anlass:* Daedalus ac7d09c1 (12.12.2026, Werkzeugquelle, eine
 Notiz, kein Beleg am Spiel): In Eureka Hydatos platzten an einem Nachmittag 3 von 65 Sternen nach 20 s von selbst auf
@@ -1772,9 +1832,9 @@ einem Gegner, den niemand bekämpfte, einmal auf einem Rudel aus drei, das auf d
 sieht nicht, was in den 20 s danach herankommt.
 *Grundlagen:* (i) Der Stern ist eine eigene Figur. Im Mitschnitt vom 09.12.2026 (12:28:09,54) erscheint „Irdischer Stern“
 (BNpcName 6565, englisch „Earthly Star“, xivapi v2 gelesen 13.12.2026; BNpcID 0x1C4D) mit dem Astrologen als Besitzer
-0,4 s vor dessen Aktionszeile; die Stellare Explosion um 12:28:30,08 geht von dieser Figur und ihrer Position aus. RSR
-findet den Stern also auch, wenn der Spieler ihn von Hand legt. (ii) Wirkradius 20 y für Erdstern (7439) und
-Sterndetonation (8324), Spielblatt. (iii) Wirktext der Sterndetonation: „While under the effect of Earthly Dominance,
+0,4 s vor dessen Aktionszeile; die Stellare Explosion (Stellar Explosion, 7441) um 12:28:30,08 geht von dieser Figur und ihrer Position aus. RSR
+findet den Stern also auch, wenn der Spieler ihn von Hand legt. (ii) Wirkradius 20 y für den Irdischen Stern (7439) und
+die Stellare Detonation (8324), Spielblatt. (iii) Wirktext der Stellaren Detonation: „While under the effect of Earthly Dominance,
 detonates …“ – sie ist schon in den ersten 10 s erlaubt; RSR verlangt dafür sonst Giant Dominance (`StatusNeed`), die
 Regel überspringt das. (iv) Das Spiel gibt keine Bewegung eines Gegners an; RSR misst sie wie bei den
 Schadensflächen („Schadensflächen erst, wo die Gegner bleiben“, A350) an der Spur der Positionen über den letzten GCD. Die Spur der Schadensflächen führt nur die
@@ -1797,24 +1857,29 @@ solange jemand fragt), Auslösung als eigener Schritt vor den Notfallfähigkeite
 Astrologen-Rotation ihn hat, auch eine fremde. Die Stufen darüber bleiben leer: Kein anderer Job legt eine freundliche
 Fläche, die erst später Schaden macht und sich vorher auslösen lässt.
 *Abwägung im Kampf:* Ein Rudel auf Patrouille kommt auf den Stern zu; einen GCD bevor es den Rand erreicht, platzt der
-Stern mit 540 statt 720 Heilung (oder 205 statt 310 Schaden), nur auf dem, was schon kämpft, und das Rudel zieht
-weiter. Ein Gegner, der steht, kostet nichts. Preis: Ein Gegner, der eine Kurve läuft, löst den Stern aus, obwohl er am
-Rand vorbeigegangen wäre – das kostet die restliche Heilung, nicht die Gruppe. Nicht abgedeckt: ein Gegner, der aus dem
+Stern, nur auf dem, was schon kämpft, und das Rudel zieht weiter. In den ersten 10 s (Earthly Dominance) platzt er mit
+540 statt 720 Heilung (ein Viertel weniger) und 205 statt 310 Schaden (ein Drittel weniger), danach voll (Wirktext 7439,
+8324). Lag er für einen späteren Treffer, entgeht dessen Heilung ganz, wenn beim Auslösen niemand verletzt ist. Ein
+Gegner, der steht, kostet nichts. Preis: Ein Gegner, der eine Kurve läuft, löst den Stern aus, obwohl er am Rand
+vorbeigegangen wäre – das kostet Heilung, nicht die Gruppe. Nicht abgedeckt: ein Gegner, der aus dem
 Stand direkt am Rand losläuft und vor dem nächsten Fenster drin ist, und einer, der im Kreis erscheint. Sicherheit vor
-Schaden: ein gezogenes Rudel auf dem Heiler wiegt mehr als ein Drittel der Sternheilung. Mit der Sperre aus gilt nichts davon.
+Schaden: ein gezogenes Rudel auf dem Heiler wiegt mehr als die Heilung eines Sterns. Mit der Sperre aus gilt nichts davon.
 *Falsifikation:* (1) Kein Defekt: Der Stern platzt nach 20 s sicher (Wirktext), ungezogene Gegner auf Patrouille gibt es
 in offener Welt, Eureka und Dungeons; dass sie in den Kreis laufen, belegt für RSR nur die Notiz von Daedalus, den
 Mechanismus belegen Wirktext und Figur. Hält nicht. (2) Option falsch: Die Geschwindigkeit über einen GCD unterschätzt
 einen Gegner, der gerade erst losläuft – dann kommt die Auslösung zu spät, nie zu früh; der Fall steht unter „Abwägung im
 Kampf“ als nicht abgedeckt. (3) Ausgeliefert, und nichts ändert sich: wenn die Fähigkeit nie drankommt (ein feindlicher Stopp
-`NoCasting`, das halbe Sekunde vor dem GCD freigehaltene Fenster – beide nur kurz), wenn die Sterndetonation an
+`NoCasting`, das halbe Sekunde vor dem GCD freigehaltene Fenster – beide nur kurz), wenn die Stellare Detonation an
 `StatusNeed` scheitert (übersprungen) oder wenn die Figur nicht gefunden wird (Besitzer und BNpcName aus dem Mitschnitt).
 *Messmittel:* `DefenseTrace.log` schreibt je Stern einmal „earthly star set off early: …“ mit Abstand und Zeit bis zum
 Rand, und „earthly star went off with an enemy not fighting yet in reach“, wenn ein Stern verschwindet, während ein
 geschützter Gegner drinstand – der Fall, den die Regel nicht abwenden konnte. *Vorhersage* (predictions/2026-12-13.json,
 `earthly-star-no-pull-after-rule`): Hat die Regel in einer Sitzung ausgelöst, folgt keine Zeile, dass ein Stern mit
-einem ungezogenen Gegner im Kreis platzte; eine solche Zeile zeigt einen der nicht abgedeckten Fälle oder einen Fehler
-der Messung.
+einem ungezogenen Gegner im Kreis platzte. So gefasst kann sie nicht scheitern, wenn jede Gegenzeile als nicht
+abgedeckter Fall oder Messfehler gilt. Widerlegt ist die Regel, wenn ein Stern mit einem ungezogenen Gegner im Kreis
+platzt, der sich vorher mindestens einen GCD lang auf den Rand zubewegt hat; die nicht abgedeckten Fälle (Losgehen aus
+dem Stand am Rand, Erscheinen im Kreis) trennt davon nur eine Spurzeile mit Abstand und Bewegung des Gegners. Ob die
+Zeile beides nennt, beantwortet der Code (für Schritt 3 vorgemerkt).
 
 *„Previously engaged" heißt: schon im Kampf mit dir oder der Gruppe (A976).* Der Text der Einstellung bindet: „Previously
 engaged targets (Non-Tanks)“ und in der Gruppe ebenso „All targets when solo …, or previously engaged“. RSR las ihn als „hat
@@ -1827,6 +1892,12 @@ Prüfung `IsEngaged` (A612: Kampfmerker, Ziel, ein Wirken auf einen anderen): au
 der offenen Welt also deren Ziele.
 (d) Treffer der Gruppe selbst mitschreiben: dieselbe Antwort wie (b) und (c), mit eigener Buchführung. *Gewählt:*
 Ein Ziel, (b) und (c) zusammen, (c) nur in einer Instanz (`BoundByDuty`), wo jeder Gegner im Kampf mit deiner Gruppe kämpft.
+*Offen, mit Preis* (TODO, „Previously engaged: Feldoperationen als Instanz mit fremden Kämpfen“): In Feldoperationen
+(Eureka, Bozja, Kreszentia) kämpfen Gegner mit fremden Spielern wie in der offenen Welt; der Abschnitt „Schadensflächen erst,
+wo die Gegner bleiben“ trennt sie ausdrücklich („gebunden an eine Instanz, keine Feldoperation“), diese Stelle
+nicht. Zählt eine Feldoperation als Instanz, greift RSR in Kreszentia einen Gegner an, den Fremde bekämpfen, und trifft
+ihn mit Flächen – der Fall, den Gegenthese 1 ausschließen will. Ob `BoundByDuty` dort gesetzt ist, ist unbelegt (für
+Schritt 3 vorgemerkt). Konstruktion: (c) nur in einer Instanz, die keine Feldoperation ist.
 *Abwägung im Kampf:* (b) deckt jeden Gegner, den du schon angegriffen hast – Zephirin nach dem ersten Treffer um 18:22:22.
 (c) deckt in der Instanz auch ein Add, das wirkend erscheint und noch keiner traf. Keines zieht einen neuen Gegner: Ein
 Rudel, das noch nicht kämpft, steht in keiner Feindliste und trägt keinen Kampfmerker. *Gegenthese 1 (offene Welt):*
@@ -1858,9 +1929,17 @@ ansammeln will, lässt den Schalter aus (ab Werk aus). Einen schlafenden Gegner 
 Stopp-Markierung trägt oder in den Tiefen Gewölben schläft, solange dort die Schlafoption an ist – gleich, wer ihn schlafen
 legte (Konzept 23, A834, A835). Ohne Markierung weckt Assise auch einen Schlafenden (C209).
 
-*Gegenthese 1 (Assise ist eine Heilung):* Ihr Heilanteil ginge mit der Sperre verloren. Nicht widerlegt, aber gewollt:
-Der Schalter fragt, ob eine Aktion Gegner trifft, nicht wozu sie gedrückt wird; eine Heilung, die einen neuen Pack
-zieht, kostet mehr LP, als sie bringt.
+*Gegenthese 1 (Assise ist eine Heilung):* Ihr Heilanteil ginge mit der Sperre verloren. Für „Don't pull new enemies"
+widerlegt: Eine Heilung, die einen neuen Pack zieht, kostet mehr LP, als sie bringt. Für „AoE usage: Off" nicht
+widerlegt: Im Bosskampf ohne ruhenden Gegner zieht nichts, und mit „Off" entfallen trotzdem Assise (Heilpotenz 400) und
+Makrokosmos (heilt 50 % des in 15 s erlittenen Schadens und Potenz 200; Wirktexte 3571, 25874, xivapi v2, 16.12.2026).
+Seine Meldung zählt Assise zu den Flächen, die der Schalter abschaltet, und nennt als Zweck, keine neuen Gegner zu ziehen.
+*Offen, mit Preis* (TODO, „AoE usage: Off – Heilungen mit Schaden gegen Gruppenheilungen in Konzept 07“): Ein Astrologe
+mit „Off“ verliert Makrokosmos vor einem Raidwide, und die Gruppe nimmt den Schaden ungeheilt. Für den Irdischen Stern
+verwirft derselbe Abschnitt genau das (Optionen, (a)), und Konzept 07 („Unter „Cleave" und „Off" gehen Gruppenheilungen
+und Gruppenminderungen wie unter „Full"“) sagt für Gruppenheilungen das Gegenteil dieser Stelle. Konstruktion: Eine
+Aktion, die Gegner trifft und die Gruppe heilt, geht unter „Off" weiter, wenn ihr Wirkgebiet keinen Gegner einschließt,
+den eine Sperre schützt; sonst den Grund nennen, warum der Preis für Makrokosmos gilt und für den Stern nicht.
 *Trainingspuppen kämpfen nie und ziehen nichts (A923):* Eine Puppe (`IsDummy`) kämpft nie „noch nicht“
 (`DataCenter.NotFightingYet`) – für die Flächen, „Don't pull new enemies with AoE", die Einstellung zum Angriff und die
 Schlafregel gleich. Grund: Eine Puppe greift nicht an; eine Fläche, die sie streift, zieht nichts in den Kampf. Sie hält
@@ -1928,8 +2007,8 @@ jetzt gewählte Lösung übervorsichtig." *Geprüft:*
 am Blatt für die vier genannten; ein anders formulierter Text bleibt bei der Einstufung nach Ziel und Reichweite – der
 Preis einer Lücke, nicht eines Fehlgriffs.
 *Gegenthese 4 (eine Heilung wird zum Angriff, A832):* Eine Aktion, deren Schaden an einem gelegten Objekt entsteht,
-enthält ebenfalls „deals" – so die Sterndetonation. Widerlegt mit der Regel „der Satz beginnt mit Deals"; geprüft an
-allen Job-Aktionen dieser Einstufung (A832): Sie trifft dieselben wie jedes „deals", nur die Sterndetonation nicht.
+enthält ebenfalls „deals" – so die Stellare Detonation. Widerlegt mit der Regel „der Satz beginnt mit Deals"; geprüft an
+allen Job-Aktionen dieser Einstufung (A832): Sie trifft dieselben wie jedes „deals", nur die Stellare Detonation nicht.
 
 ## Schadensflächen erst, wo die Gegner bleiben
 
@@ -1974,7 +2053,8 @@ er selbst steht.
   Aktionsblatt (Total Eclipse, Overpower, Unleash, Demon Slice, je 5 y um den Tank), für jeden lebenden Tank der
   Gruppe. Ein Übungsziel bewegt sich nie und zählt nicht.
 - *Bilanz im Kampf (SWOT):*
-  - *Stärken:* keine Fläche am Aggro-Halt (Modell: an keinem der 22 Halte statt an jedem, 44–45 statt 0–9 von 45
+  - *Stärken:* keine Fläche am Aggro-Halt (Modell: an keinem der 22 Halte – 16 mit dem Rudel am Tank, 6 mit dem Rudel 5 y jenseits
+    des Tanks – statt an jedem, 44–45 statt 0–9 von 45
     Treffern) – Salted Earth mit 90 s Abklingzeit und Doton liegen dort, wo das Rudel bleibt; keine Fläche auf einem
     ungezogenen Rudel in ihrem Radius, also kein zusätzlicher Pull durch den Spieler.
   - *Schwächen:* Bleibt der Tank, wo er gebunden hat, kommt die Fläche nach seinem Flächenangriff und einem GCD (Modell:
@@ -2023,7 +2103,10 @@ er selbst steht.
     Annahme, keine Quelle: Wartezeit aus dem Rest seines GCD und einem eingeschobenen Angriff.
 - *Gemessen:* Das Spiel gibt nur für den Spieler an, ob er sich bewegt. Für Gegner führt RSR eine Spur der Positionen
   über den letzten GCD, einen Punkt bei jeder Änderung. Ein GCD in der Fläche unterscheidet den Halt von der Pause: Ein
-  Rudel, das seinem Tank mit Laufgeschwindigkeit folgt, durchquert 5 y in unter einer Sekunde. Ein Gegner, der eben erst
+  Rudel, das seinem Tank mit Laufgeschwindigkeit folgt, durchquert die Fläche – bis 10 y und zweimal seinen
+  Trefferkreis – bei 6 y/s in 1,7 s (ohne Trefferkreis) bis 2,3 s (2 y Trefferkreis); vom Mittelpunkt zum Rand braucht es
+  unter einer Sekunde. Die Marge zum GCD (2,5 s, kürzer unter Tempozuschlägen) ist damit klein: Bei großem Trefferkreis
+  oder kurzem GCD zählt ein durchlaufender Gegner als „seit einem GCD darin“. Ein Gegner, der eben erst
   erscheint, ist noch nirgends geblieben. Tote und Gegner, die aus der Feindliste fallen, zählen nicht. Eben in den
   Kampf gekommen heißt: bei einer Zielaktualisierung außerhalb des Kampfes gesehen und bei einer späteren im Kampf, oder
   zum ersten Mal gesehen und schon im Kampf – einen GCD lang.
@@ -2112,7 +2195,8 @@ Puppe einen Gegner angreift, pullt ohne Countdown – das ist der Normalfall (A9
   True North, Maschinist Reassemble, Tänzer Standard Step und Schritte, Monk Meditation und Form Shift, Schnitter Soulsow,
   Piktomant Striking Muse, Beschwörer und Gelehrter ihr Begleiter, Astrologe Earthly Star und Astral Draw, Weiser
   Eukrasia, Dunkelritter The Blackest Night, Paladin Divine Veil (Option), Gelehrter Recitation (Option), Tinkturen (nur wo
-  „Tincture usage“ sie zulässt). Angriffe, die den Pull selbst bilden: vorgewirkte Zauber (Malefic, Stone, Ruin, Fire III,
+  „Tincture usage“ sie zulässt). Die Tinkturen gehen am Pull ohne Countdown nicht: Eine Burst-Arznei geht nur im Kampf
+  oder im Countdown („Tinkturen“). Angriffe, die den Pull selbst bilden: vorgewirkte Zauber (Malefic, Stone, Ruin, Fire III,
   Veraero, Holy Spirit), Harpe, Air Anchor, Tomahawk, Lightning Shot, Unmend, Lückenschließer.
 - *Ausgenommen, mit Grund:* Fenster mit Untergrenze (Weißmagier Regen und Benison bei 3 bis 5 s, Gelehrter Adloquium bei 6
   bis 7 s und Deployment bei 3 bis 4 s) erreicht Restzeit 0 nicht; für den Tank vor dem Pull gibt es die vorbeugenden
@@ -2163,7 +2247,7 @@ während der Anfrage ziehen will, drückt selbst; danach kämpft der Gegner, und
 wer zieht. Bedrohung – eine Anfrage, deren Ende RSR nicht sieht; sie enden an Meldung, Gebiet oder Kampf („Wann eine Anfrage
 offen ist“, A1036).
 *Gegenthesen:* (a) kein Defekt – mit seiner Einstellung zog RSR nicht: möglich, deshalb die Spurzeile; die Sperre
-kostet nichts. (b) Option falsch – ein Countdown während der offenen Anfrage: Der Countdown gibt frei. (c) Ausgeliefert,
+kostet nur, was unter SWOT als Schwäche und Bedrohung steht. (b) Option falsch – ein Countdown während der offenen Anfrage: Der Countdown gibt frei. (c) Ausgeliefert,
 und nichts ändert sich: Er drückte selbst – dann zeigt die Spur keine Zeile „pull: RSR opened“, und der Befund ist
 erledigt; eine Sperre gegen seine eigenen Tasten baut RSR nicht.
 *Vorhersage:* Im nächsten Kampf mit Bereitschaftsanfrage ohne Countdown, in dem ein Gegner vor dem Kampf angegriffen
@@ -2195,8 +2279,9 @@ des Jobs aus dem Spiel (3 y), gemessen von Trefferkreis zu Trefferkreis wie die 
 - *Quellen:* The Balance, Viper-Opener (Patch 7.55): Slither bei −0,5 s. Gunbreaker: „Trajectory can be used at
   -0.66s to replace Lightning Shot". Monk Basic Guide: „uptime should be your top priority … how physically close you
   are to an enemy". Dragoon Basic Guide: Winged Glide „does not deal damage so you can use it freely whenever you need
-  to gapclose longer distances". Job-Guide 7.5: Thunderclap, Slither, Winged Glide „Rush to a targeted enemy's
-  location", 20 y.
+  to gapclose longer distances". Job-Guide 7.5: Thunderclap und Slither „Rush to a targeted enemy's or party member's
+  location.", Winged Glide „Rush to a targeted enemy's location", 20 y (ActionTransient 25762, 34646, 36951, xivapi v2,
+  16.12.2026).
 - *Im Kampf* (`melee_gapcloser_model.py`; Laufgeschwindigkeit und Animationssperre nennt keine Quelle, gerechnet mit
   5–7 y/s und 0,5–0,9 s): Steht er zum Pull 8 y entfernt, fällt die erste Waffenfertigkeit zu Fuß 0,8 s später, bei
   12 y 1,5 s, bei 20 y 2,8 s; mit dem Sprung 0–0,4 s später. Knapp außerhalb der Reichweite, bis 4–6 y je nach
@@ -2207,13 +2292,18 @@ des Jobs aus dem Spiel (3 y), gemessen von Trefferkreis zu Trefferkreis wie die 
   zu holen. Zum Pull hat der Gegner noch nichts gewirkt, und die Position eines Nahkämpfers ist dann am Ziel (sein
   Hinweis). Wer zum Pull bewusst Abstand hält – ein Gegner, der zum Kampfbeginn springt oder zurückstößt –, schaltet die
   Einstellung ab. Vor dem Sprung prüft „Check where movement actions land" (ab Werk an) den Landepunkt gegen die
-  Gefahrenzonen von BossModReborn und den Boden von vnavmesh („Sicherheit des Landepunkts“, A934).
+  Gefahrenzonen von BossModReborn und den Boden von vnavmesh („Sicherheit des Landepunkts“, A934). *Offen, mit Preis*
+  (TODO, „Sprünge der Nahkämpfer: Landeseite am Pull, Wall-to-wall als Option“): Der Sprung endet am Trefferkreis des
+  Ziels auf der Seite, von der er kommt; am Pull ist das die Seite der wartenden Gruppe, vor dem Boss, bis der Tank ihn
+  dreht. Ohne Modul kennt die Landeprüfung keinen Frontalangriff, und zum Pull hat ein Modul noch keine Gefahrenzone
+  gemeldet. Preis: Ein Frontalangriff als erste Aktion des Bosses trifft den Nahkämpfer, der vorn gelandet ist; wie
+  oft Bosse so eröffnen, ist unbelegt.
 - *Nicht gebaut:* eine Schwelle an der Stelle, ab der der Sprung schneller ist als die Schritte. Sie bräuchte die
   Laufgeschwindigkeit und die Animationssperre des Sprungs, die keine Quelle nennt; messen ließen sich beide erst aus
   früheren Sprüngen und Wegen. Der Unterschied ist höchstens 0,4 s einmal je Pull, der Gewinn darüber Sekunden.
 - *Nicht einbezogen:* Samurai (Gyoten kostet 10 Kenki, zum Pull keine), Reaper (Hell's Ingress springt 15 y in
   Blickrichtung, nicht zum Ziel), Ninja (Shukuchi zielt auf einen Ort), Tanks (ihr Pull ist eine eigene Regel:
-  Fernangriff, beim Dark Knight Shadowstride).
+  Fernangriff kurz vor dem Pull, beim Dark Knight The Blackest Night und Unmend, „Countdown und Notfallslot“).
 
 **Sein Vorschlag Wall-to-wall: geprüft, nicht automatisiert.** Ein Sprung auf einen Gegner eines gesammelten Rudels
 bringt die Flächenangriffe (5 y um den Spieler) an fast alle: Modell, 5 Gegner im Umkreis 4 y, im Mittel 4,6 bis 4,8
@@ -2222,8 +2312,14 @@ nur bei lockeren Rudeln mehr (6 y: 4,1 gegen 3,4). Auf seinen Befehl (Vorwärtsb
 Ziel und holt damit den Großteil. Automatisch im Kampf nicht: Der Sprung endet am Trefferkreis des Ziels auf der Seite,
 von der er kommt – meist vor den Gegnern, die zum Tank schauen. Deren Frontalangriffe kennt die Prüfung „Check where
 movement actions land" (ab Werk an) nur als Gefahrenzone eines BossModReborn-Moduls; ohne Modul prüft sie nur Arena und
-Boden, und der Sprung landet ungeprüft vor dem Kegel. Nach seiner Regel geht die Sicherheit der Gruppe, gewichtet mit der
-Wahrscheinlichkeit, vor; Frontalangriffe von Trash-Gruppen sind im Dungeon häufig.
+Boden, und der Sprung landet ungeprüft vor dem Kegel. Wie oft Trash-Gruppen frontal angreifen, ist unbelegt. *Offen, mit
+Preis* (TODO, „Sprünge der Nahkämpfer: Landeseite am Pull, Wall-to-wall als Option“): Seine Sicherheitsregel trägt die
+Voreinstellung, nicht das Verwerfen: Wo ein Spieler Schaden gegen Sicherheit anders gewichten kann, wird die Wahl eine
+Option mit seiner Regel als Voreinstellung (CLAUDE.md, „Spielweise“); für Anstürme mit Ladungen im Kampf gilt ebenso
+„als Option, ab Werk aus“. Optionen: (0) nur auf Befehl, wie heute; (a) eine Option, ab Werk aus, für den Sprung in ein
+gebundenes Rudel, mit der Landeprüfung und dem Preis ohne Modul im Text der Option; (b) Verwerfen mit einem Grund, der
+nicht seine Regel ist. Im Kampf: Wer im Rudelzug mittig herauskommen will, hat ohne Option nur den Befehl, und beim
+Halt am ersten Gegner erreichen die Flächen im Modell 2,5 statt 4,6 bis 4,8 von 5 Gegnern.
 
 Der Notfallslot ist keine Lücke. Der Krieger hat ihn in der Basisschicht (`WarriorRotation.EmergencyAbility`,
 Holmgang). Schnitter und Samurai haben keine eigene Notfallaktion; ihre Abwehr läuft über die Abwehrslots, und den
@@ -2247,7 +2343,8 @@ wenn eine Aktion ihn erreicht.
 
 **2 · Gemeinsam fallen.** Eine Gruppe, deren Überlebende beim Fall eines Mitglieds eine Aktion beginnen – Wut, die die
 Arena räumt, oder Wiederbelebung des Gefallenen –, muss so fallen, dass der Letzte vor dem Ende dieser Aktion liegt.
-- *Fenster W:* die Wirkzeit dieser Aktion aus dem Aktionsblatt (`Cast100ms`), zur Laufzeit gelesen.
+- *Fenster W:* die Wirkzeit dieser Aktion aus dem Aktionsblatt (`Cast100ms`), zur Laufzeit gelesen. Das Wirken endet
+  im Mitschnitt 0,3 s vor dem Blattwert (Endlos-Schlag 48214: 8,7 statt 9,0 s); die Marge (W − T)/2 deckt das.
 - *Schadensstrom r:* der größte LP-Verlust je Sekunde, den RSR in diesem Kampf an einem Mitglied der Gruppe gemessen
   hat, aus ihrer LP-Historie (`TimeToKillTracker`, Anteil je Sekunde mal maximale LP) – dein Schaden und der deines
   Begleiters. Du greifst eines nach dem anderen an, und das gerade angegriffene zeigt deinen Strom. Der Höchstwert
@@ -2255,12 +2352,19 @@ Arena räumt, oder Wiederbelebung des Gefallenen –, muss so fallen, dass der L
   und ein frischer Fit über wenige Abtastungen zeigt fast nichts. In seinem Lauf vom 11.11.2026 (Brett 2, Lauf 4) fiel
   der Wert so 0,6 s vor der Freigabe von 155 auf 12 LP/s, während das Jüngere rund 570 LP/s verlor; die Rücklage
   schrumpfte von 698 auf 55 LP, das Ältere (526 LP) wurde frei, und das Jüngere fiel 0,85 s vor dem Ende seines
-  Endlos-Schlags. Mit dem Höchstwert hätte RSR das Ältere gehalten, bis das Jüngere ebenfalls bei 698 LP stand; beide
-  fallen dann in rund 3,5 s.
+  Endlos-Schlags. Mit dem Höchstwert hätte RSR das Ältere gehalten, bis das Jüngere ebenfalls bei 698 LP stand; der Rest
+  beider (höchstens 698 + 526 LP) fällt dann bei 570 LP/s in gut 2 s, beim Höchstwert 155 LP/s in knapp 8 s – beides
+  innerhalb der 8,7 s, die der Endlos-Schlag im Mitschnitt wirkte.
 - *Rücklage L = r × (W − T) / 2, je Paar.* Ein Mitglied mit höchstens L LP hält RSR zurück – kein Ziel, keine Fläche –,
   solange ein anderes lebendes Mitglied mehr als die L dieses Paars hat. Haben alle höchstens L, hält RSR keines mehr;
   die Zielart ordnet. Fällt dann eines, hat jeder Überlebende höchstens L: Bei gleichem Strom liegt er nach dem Weg
-  T und (W − T)/2.
+  T und (W − T)/2. Das setzt voraus, dass ein Mitglied auf dem Weg nach unten im Bereich „höchstens L“ ankommt.
+  *Offen, mit Preis* (TODO, „Tötungsregel 2: Rücklage kleiner als ein Treffer“): Schaden fällt in Treffern. Ist ein
+  Treffer größer als L, fällt ein Mitglied von über L direkt, während das andere noch voll steht. Im Lauf vom 11.11.2026
+  ist L mit dem Höchstwert 155 LP/s und W = 9 s höchstens 698 LP; das Jüngere verlor dort rund 570 LP/s, ein GCD dieses
+  Stroms sind rund 1.400 LP. Konstruktion: die Rücklage mindestens so groß wie der größte in diesem Kampf gemessene
+  einzelne LP-Verlust eines Mitglieds zwischen zwei Abtastungen – zurückzuhalten ist ein Mitglied, sobald der nächste
+  Treffer es fällen kann.
 - *Weg T (A730):* die Zeit, die du vom Gefallenen zum Überlebenden brauchst – ihr Abstand, weniger der Reichweite
   deines Jobs (`DataCenter.JobRange`) und des Trefferkreises des Überlebenden, geteilt durch deine Laufgeschwindigkeit;
   0, wo der Überlebende schon in Reichweite steht, also für Fernkämpfer fast immer. Die Geschwindigkeit liefert
@@ -2286,10 +2390,11 @@ Arena räumt, oder Wiederbelebung des Gefallenen –, muss so fallen, dass der L
 - *Wechsel:* zwei je Gruppe – erst bis L auf das eine, dann bis L auf das andere, dann nacheinander zu Ende. Die Zielart
   „das vollere zuerst" wechselte ohne Spanne mit jedem Treffer, mit fester Spanne (Daedalus: 10 % der LP; BossModReborn:
   30 % der LP des Jüngeren) ist der Rest beim ersten Fall eine Zahl ohne Bezug zum Fenster: bei 30 % ein Drittel der LP in
-  9 s.
-- *Begleiter:* Er folgt deinem Ziel („Gegner mit Stacheln": meist binnen 1,7 s); bis dahin trifft er das
-  zurückgehaltene Mitglied weiter. Was er in dieser Zeit wegschlägt, ist gegen L klein: sein Anteil (Brett 1: rund ein
-  Drittel deines Schadens) eine Sekunde lang gegen W/2 des ganzen Stroms.
+  den 9 s des Endlos-Schlags (48214, `Cast100ms` 90).
+- *Begleiter:* Er folgt deinem Ziel („Gegner mit Stacheln": binnen 0 bis 1,7 s, zweimal 4 bis 6 s); bis dahin trifft
+  er das zurückgehaltene Mitglied weiter. Was er in dieser Zeit wegschlägt: sein Anteil (Brett 1: rund ein Drittel
+  deines Schadens) bis 1,7 s lang gegen W/2 des ganzen Stroms, klein; im längsten Fall (6 s) ein Drittel des Stroms
+  über 6 s, also 2 von 4,5 Strom-Sekunden der Rücklage bei W = 9 s – fast die Hälfte, nicht klein.
 - *Vor der ersten Messung* (r unbekannt) hält RSR nichts: Alle Mitglieder stehen dann noch voll.
 
 **3 · Erst nach einem anderen, nur an einem Ort, oder nur zu einer Zeit.** Ein Gegner, dessen Fall schadet, solange
@@ -2315,7 +2420,7 @@ und das zurückgehaltene fiele doch.
 
 *Gegenthese 1 – Ein Mitglied ist eine Weile nicht anwählbar:* Es zählt weiter („Wer lebt").
 - *Gemessen in seinem Lauf vom 08.11.2026 (Brett 2, A683):* Der Ältere Tablitaur ist für seinen Endlos-Schwung (48206,
-  5,7 s Wirkzeit, danach Treffer im Sekundentakt) 26 s nicht anwählbar.
+  5,7 s Wirkzeit im Mitschnitt, 6,0 s im Blatt, danach Treffer im Sekundentakt) 26 s nicht anwählbar.
 - *Was ohne das geschieht:* Zählt die Regel nur angreifbare Mitglieder, gibt sie in dieser Zeit den Jüngeren frei; im
   Lauf vom 08.11.2026 schlug RSR ihn so von 2393 auf 176 LP. Beide fielen nur deshalb 2 s nacheinander, weil der Ältere
   rechtzeitig zurückkam; bei RSRs Strom fehlten etwa 3 s.
@@ -2331,9 +2436,9 @@ verliert weiter LP. Reicht das bis zu seinem Fall, bevor das andere bei L steht,
 doch – so selten wie ein Begleiter, der eine Rücklage von W/2 des ganzen Stroms allein abträgt.
 *Gegenthese 3 – Die Gruppe steht weit auseinander:* Liegt der Weg zum Überlebenden über W/2, reichte eine Rücklage von
 r × W / 2 nicht. Abgedeckt durch den Weg T („Weg T“, A730): Die Rücklage schrumpft um den Weg, und beide fallen näher
-beieinander. *Preis:* Eine kleinere Rücklage hält früher, und der Kampf dauert um die Zeit länger, in der du ein Mitglied
-nicht angreifst. Wo der Gefallene liegt, schätzt RSR mit seinem jetzigen Ort; wechselst du vorher das Ziel, ist der Weg
-kürzer als gerechnet, und RSR hält nur früher als nötig.
+beieinander. *Preis:* Eine kleinere Rücklage hält später und enger: Beide Mitglieder werden weiter heruntergebracht, bevor eines
+fällt, und der Kampf dauert um Zielwechsel und Weg länger. Wo der Gefallene liegt, schätzt RSR mit seinem jetzigen Ort;
+wechselst du vorher das Ziel, ist der Weg kürzer als gerechnet, und RSR hält nur enger als nötig.
 *Gegenthese 4 (ausgeliefert, und nichts ändert sich):* Die Zielwahl kennt die zurückgehaltenen Gegner weiter. Widerlegt:
 Sie fehlen in der Gegnerliste (`DataCenter.AllHostileTargets`), aus der jede Aktion ihr Ziel wählt, und stehen in der
 Liste, die Flächen meiden.
