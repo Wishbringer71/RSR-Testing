@@ -399,6 +399,23 @@ Ort: Über das Brett, Heilung, die keiner mehr braucht (K8, Regeln 1 und 13).
 Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
 Konzept 21, „Stufe 3: K8, Gegenstände des Bretts“.
 
+### Crucible: Score angeboten nach der Chance statt nur gemessen ungefährdet · N
+
+Steht auf einem Brett kein Begleiter am Cap, bietet RSR Score schon an, wenn ein kleinerer Kader in mehr als der
+Hälfte der gezählten Läufe getragen hätte; bis knapp die Hälfte der Läufe in dieser Größe endet mit Sturz oder
+Niederlage, obwohl seine Vorgabe dafür „absolut sicher“ verlangt.
+Ort: Angebot von Score.
+Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Konzept 21, „Score mit Risiko, Safe win nur auf gemessene Größen“.
+
+### Crucible: Level nach dem Höchstrang übernimmt die Chance von Score · N
+
+Stehen alle Begleiter auf 25 und bleibt das Ziel auf „Level“, spielt RSR einen Kader mit bis knapp 50 % Sturz- oder
+Verlustrisiko; seine Vorgabe nach dem Höchstrang schließt große Gefahr durch gefallene Begleiter aus.
+Ort: Größe unter Level ohne Begleiter unter Rang 25.
+Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Konzept 21, „Leveln“.
+
 ## Offene Arbeit
 
 ### Herkunfts-, Fassungs- und Datumsangaben in den Regeln
@@ -1569,6 +1586,14 @@ der mehr Sicherheit bringt, kann ihm entgehen.
 Ort: Verkaufbarer Vorrat, Optionen (A1014).
 Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
 Konzept 21, „Plätze über das Brett (A1009)“.
+
+### Crucible: Füllen ab der Levelgrenze, wo jeder Nachzügler an der Grenze von 255 steht · N
+
+Unter Level bleiben Plätze leer, die Begleiter ab der Levelgrenze ohne Kosten für die Nachzügler füllen könnten, wo
+jeder Nachzügler ohnehin die Grenze von 255 je Lauf erreicht; Reserve und Erfahrung der Gefüllten fallen weg.
+Ort: Gegenposition (b) unter „Zusammengeführt“.
+Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Konzept 21, „Leveln“.
 
 ### Begegnungsspezifische Sonderfälle von Upstream ungeprüft · N, U
 

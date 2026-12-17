@@ -34386,6 +34386,69 @@ gierig statt über die Kombinationen gewählt“.
   xivapi v2 `XBMItem` 5, 13, 17, 58, 59, 60, 75, 78, 140 (englisch, mit `SellPrice`); `git log -S` zu der Schwelle
   (feec3d584) und der Klickgrenze (0ca58250f); `archive.py show` A1013.
 
+### A1126 · Alle Konzepte einzeln auf Fehler geprüft, Schritt 1: Konzept 21, 7. Teil (17.12.2026)
+
+Konzept 21, K7 „Leveln“, „Ziel des Laufs“ mit Z1 bis Z30, „Bauart“, Score und Safe win (A1059, A1060, A1062),
+„Angebotene Ziele (A821)“, „Kader stimmt: Start statt Apply (A821)“ und die Gegenthesen der Kaderwahl. 20 Befunde: 4
+hoch, 6 mittel, 10 niedrig; alle an der Quelle geprüft und eingearbeitet. Neu im TODO: die Defekte „Crucible: Score
+angeboten nach der Chance statt nur gemessen ungefährdet“ und „Crucible: Level nach dem Höchstrang übernimmt die Chance
+von Score“, die offene Arbeit „Crucible: Füllen ab der Levelgrenze, wo jeder Nachzügler an der Grenze von 255 steht“.
+
+- *Hoch:*
+  - Die Regel unter „Leveln“ und die Tabelle der Bauart trennten unter Level am Cap („unter dem Cap“, „am oder über dem
+    Cap“); die geltende Regel und Konflikt 1 nehmen den Begleiter am Cap als Nachzügler mit, auf Brett 5 aber nicht.
+    Die Trennlinie ist die Levelgrenze aus „Angebotene Ziele“; einmal bestimmt, „Nachzügler“ daran festgelegt, jede
+    Regelstelle danach gefasst.
+  - Tausch eines gefährdeten vollen Kaders: die Regel nahm Rollenträger ganz aus und tauschte nur gegen Begleiter ab dem
+    Cap; die Bauart (A807) tauscht eine Rolle gegen dieselbe und zuerst unter der Grenze. Nach der Bauart gefasst.
+  - „Die anderen Ziele bilden den Kader ohne Nachzügler“ gegen Z5, Z27 und Z28: Safe win nimmt Nachzügler auf
+    Reserveplätze. Berichtigt.
+  - Angebot von Score: Eine Stelle bot Score auch nach der Chance über der Hälfte an; die Chance kam mit c8a407cc8 ohne
+    Grund im Archiv dazu (meine Ableitung, A1062 nennt das Angebot nicht) und verletzt seine Vorgabe vom 15.11.2026
+    („absolut sicher“). Die Regel steht einmal unter „Angebotene Ziele“; die doppelte Stelle unter *Score auf dem Weg
+    zu Legendary* ist entfernt; offen mit Preis (Defekt im TODO).
+- *Mittel:*
+  - Level nach dem Höchstrang übernahm die Chance von Z29 über „Level wie Score“; das war meine Ableitung, und Z29 gilt
+    nach seinem Wortlaut für Score. Nach seiner Vorgabe vom 14.11.2026 („nie soweit reduzieren, dass große gefahr
+    besteht“) wählt Level die Hüllkurve mit Reserve; der Satz, Z29 halte diese Vorgabe ein, ist gestrichen; die
+    überholte Größenregel („die kleinste Stufe“) unter *Nach dem Höchstrang* ist ersetzt. Offen mit Preis (Defekt).
+  - „Bis zum Cap bekommt ein Begleiter den vollen Teil“ gegen die eigenen Messwerte (Rang 6 und 7 über 121, Brett 3 Rang
+    11 über Rang 12); belegt nur am Cap so viel wie knapp darunter. Berichtigt.
+  - Gegenposition (b): Die 255-Grenze treffe nur Kader „unter etwa fünf“; gemessen erreichen niedrige Begleiter sie, bei
+    225 je Begleiter schon bei zehn [Schätzung]. Rechnung: 5,7 heißt höchstens fünf. Die Verwerfung aus A899 trug ihr
+    Grund nicht; offen mit Preis, Konflikt 3 eingeschränkt.
+  - Ungemessene Gefährdung: die Regel „gilt als gefährdet“ gegen die Tabelle (kein Tausch eines vollen Kaders aus
+    Nachzüglern, Z2). Nach der Tabelle gefasst.
+  - Gegenthese „schwächer im Kampf“: „mindestens auf der Empfehlung“ und „die Schwächen trägt der Kern“ gelten unter
+    Level nicht; sein Lauf belegt nur Nachzügler um Rang 6. Hält teilweise; die zweite gleichnamige Gegenthese unter
+    *Im Kampf* in diese eine zusammengeführt, mit vollem Preis.
+  - „Untere Schranke des Siegs“ ruhte auf zwei unbelegten Annahmen (Packung günstiger als K6, kleiner Kader verliert
+    nicht mehr). Als Annahmen gefasst, mit Abfang.
+- *Niedrig:*
+  - 255: Rang 3 auf 6 sind drei Aufstiege, nicht zwei.
+  - „Spalte 35 ist der empfohlene Rang (3, 8, …)“ gegen „Spalte 35 minus 2“; die Werte gegengelesen.
+  - ⌊VIT × 6,7⌋ trifft die Rang-15-Werte 3.318, 2.943, 2.796, 2.595 nicht (je 2 bis 3 darüber); auf Rang 1 bis 10
+    begrenzt, Ursache unbelegt; „bis zu zwei LP darunter“ ebenso.
+  - „unter sieben“ ließ 7 aus und Safe win fehlte.
+  - 8.985 + 3.500 + 4.250 + 750 = 17.485, nicht 17.450.
+  - Preis „ein Lauf je Brett“: je Brett und Rangstufe, die Chance erst nach zwei Läufen.
+  - Gegenthese „Wahl nur über Schwächen“ beschrieb die Empfehlung vor den Zielen; nach der geltenden Ordnung gefasst.
+  - „Nachzügler“ in zwei Bedeutungen (unter 25, unter der Levelgrenze); festgelegt, und der Begleiter mit unbekanntem
+    Rang über dem Synchronrang erhält eine Regel: Level bleibt angeboten, er kommt nach den bekannten Nachzüglern, weil
+    nur ein Lauf seinen Rang liefert (meine Ableitung).
+  - „Das Fenster nennt den Zustand selbst (A802)“, „das Fenster sagt es (A804)“ ohne Inhalt; Inhalt eingesetzt, ohne
+    den Wortlaut (Code, Schritt 3).
+  - „Safe win wählt denselben Kader wie Score“ und „Score bleibt heute bei 14“ galten nur bis zu zwei gezählten Läufen.
+- *Verworfen:* keiner.
+- *Für Schritt 3 vorgemerkt:* ob der Code unter Level die Levelgrenze statt des Caps nimmt und einen gefährdeten
+  vollen Kader nach der Tabelle tauscht; ob Score nach der Chance angeboten wird; ob Level ohne Begleiter unter 25 die
+  Chance nimmt; wie ein Begleiter mit unbekanntem Rang über dem Synchronrang unter Level zählt; der Wortlaut des
+  Fensters, wenn Level nicht angeboten ist.
+- *Quellen, am 17.12.2026 selbst gelesen:* Konzept 21 (die genannten Abschnitte); `archive.py show` A899, A1062, C250;
+  `git log -S` zur Angebotsregel (c8a407cc8); Rechnungen zu ⌊VIT × 6,7⌋, 121 × 12 / 255, 12 × 225 / 255 und 17.485.
+  xivapi v2 `XBMContent` Zeilen 1 bis 5, Spalten 34 bis 36 (10/3/5, 12/8/10, 14/13/15, 12/18/20, 15/23/25), und Zeile 3,
+  Spalten 4 bis 6 (1.250, 2.500, 4.250).
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
