@@ -1281,17 +1281,32 @@ widerspricht ihr. In dieser Reihenfolge:
 2. *Kreis oder Linie ohne Omen:* Es zeichnet die erste Quelle, die es zeichnet:
    - *BossMod*, wenn ein Modul läuft und „Enable projecting radar into the 3D world“ an ist (gelesen über BossMods
      Schnittstelle `Configuration`, neu nur, wenn `Configuration.LastModified` sich ändert). Das Modul kennt die Form
-     aus Mitschnitten, auch wo das Wirken anders trifft, als sein Blatt sagt; RSR zeichnet dann nichts.
-   - *Splatoons Projection*, wenn sie an ist und das Gebiet nicht gesperrt hat: Sie zeichnet Kreise und Linien genau wie
-     RSR („Splatoons Projection am Quelltext“). RSR zeichnet dann nur die Kreise, die Splatoon wegen ihrer Größe auslässt (Reichweite ab
+     aus Mitschnitten, auch wo das Wirken anders trifft, als sein Blatt sagt; RSR zeichnet dann nichts. Nach dem
+     Grundsatz gilt das nur für ein Wirken, das das laufende Modul zeichnet; ein Wirken, das es nicht kennt, zeigt sonst
+     niemand. Sind BossMods Anzeige und Splatoons Projection beide an, zeichnen beide ein solches Wirken, bei einem
+     abweichenden Modul in zwei Formen; RSR kann Splatoon nur über die Sperrliste stillen, und die nimmt die Anzeige auch
+     dort weg, wo BossMod später nicht zeichnet. *Offen, mit Preis* (TODO, „Flächenanzeige: Abstimmung mit BossMods
+     Anzeige in der Welt“): Konstruktion: RSR weicht BossMod je Aktion, die das laufende Modul zeichnet, und zeichnet die
+     übrigen selbst; für die Doppelung mit Splatoon eine Sperre nur, solange das Modul läuft. Preis bis dahin: in einem
+     Modulkampf womöglich keine Anzeige für Wirken, die das Modul nicht kennt, und zwei Formen, wo es vom Blatt
+     abweicht.
+   - *Splatoons Projection*, wenn sie an ist und das Gebiet nicht gesperrt hat: Sie zeichnet Kreise und Linien wie RSR,
+     bis auf Kreise auf einem Ziel: dort ohne dessen Trefferkreis, rund 0,5 Yalm kleiner („Splatoons Projection am
+     Quelltext“); welches Maß das Spiel trifft, ist unbelegt. RSR zeichnet dann nur die Kreise, die Splatoon wegen ihrer Größe auslässt (Reichweite ab
      `Projection.RaidwideSize`, gelesen aus Splatoon), wenn man ihnen entkommen kann.
    - *RSR* sonst (A920): an Ort und Richtung des Wirkbeginns, endend mit der Wirkzeit.
    - Eine Aktion in Splatoons Sperrliste zeichnet RSR nie: Seine eine Liste gilt für beide.
    - Einen Kreis mit festem Mittelpunkt zeichnet RSR nur, wenn man ihm vor dem Treffer entkommen kann: Seine Tiefe am
      Platz des Spielers, Reichweite minus Abstand zum Mittelpunkt, ist kleiner als die Laufgeschwindigkeit
-     (`AI.PlayerSpeed` aus BossMod) mal die Restwirkzeit. Ohne Geschwindigkeit zeichnet er jeden. Ein Kreis, der dem
+     (`AI.PlayerSpeed` aus BossMod) mal die Restwirkzeit. Ohne Geschwindigkeit zeichnet er jeden. Ist ein Kreis einmal
+     gezeichnet, bleibt er bis zum Treffer: Sonst verschwände er, sobald die Restzeit zu kurz wird, während der Spieler
+     noch darin steht. *Preis:* Einem Kreis, dem er nur mit Sprint oder einem Sprung entkäme, zeigt RSR nicht. *Offen, mit
+     Preis* (TODO, „Flächenanzeige: Fluchtbedingung fester Kreise“): Gilt die Bedingung in jedem Bild, verschwindet die
+     Markierung kurz vor dem Treffer; Konstruktion: wie hier, einmal gezeichnet bis zum Treffer; Preis: keiner. Ein Kreis, der dem
      Ziel folgt, entkommt man nicht; er zeigt den anderen, wo sie nicht stehen sollen, und wird immer gezeichnet.
-3. *Kegel und Ringe ohne Omen:* Ihren Winkel oder Innenkreis kennt keine Quelle. RSR zeichnet sie nicht; Splatoon zeichnet
+3. *Kegel und Ringe ohne Omen:* Ihren Winkel oder Innenkreis nennt das Blatt nicht; ein Modul kennt ihn, wo es die
+   Aktion verwendet, und BossMods Anzeige in der Welt zeichnet ihn dann. Sonst kennt keine Quelle die Form. RSR zeichnet
+   sie nie; Splatoon zeichnet
    Kegel als 180°-Hälfte in der richtigen Richtung („Splatoons Projection am Quelltext“, *Kegel*), RSRs Trefferprüfung rechnet sie als vollen Kreis.
 
 Ohne Splatoon zeichnet RSR nichts; was RSR nicht lesen kann (Splatoon oder BossMod in anderer Fassung), behandelt es als
@@ -1322,7 +1337,11 @@ unverändert seit b85045e, 01.08.2026; Werkzeugquelle):
   Splatoon nicht (kein „sircle_“); in seinen Mitschnitten 46 von 380 Ringwirken.
 - *Kegel:* Winkel aus „fan“ und drei Ziffern wie bei RSR (2.675 Aktionen im Blatt); ohne diese Ziffern 180° – bei 874
   Kegeln ohne Omen und 181 mit einem Omen anderer Benennung. Die Richtung stimmt; ob die Hälfte den wahren Winkel
-  einschließt, ist unbelegt.
+  einschließt, ist unbelegt. RSR sperrt die 874 nicht, weil ohne Omen sonst keine Anzeige bliebe; *Preis:* Ist ein Kegel
+  breiter als 180°, zeigt die Hälfte einen Teil der Fläche als sicher. Bei den 181 mit Omen zeichnet das Spiel die
+  wahre Form, und Splatoons Hälfte steht darüber. *Offen, mit Preis* (TODO, „Flächenanzeige: Splatoons Kegel über einem
+  Omen“): Konstruktion: RSR trägt auch diese Kegel in Splatoons Sperrliste ein, wie die falschen Ringe; Preis: keiner,
+  die Markierung des Spiels bleibt.
 - *Ausgelassen:* Kreise ab 30 Yalm (`RaidwideSize`), Formarten 6, 7, 8 und 14.
 - *Steuerung:* Splatoon bietet keine Schnittstelle dafür (IPC nur `IsLoaded`, `Loaded`, `Unloaded`,
   `GetActiveDrawGeometryV1`, `GetRoleOf`). Abschalten oder Sperren geht nur über seine Einstellungen: `EnableProjection`
@@ -1371,7 +1390,7 @@ nicht sehen will.
    falschen Ringe, und RSR zeichnet wie bisher. Eine ältere BossMod-Fassung ohne `Configuration`: RSR nimmt die
    3D-Anzeige als aus und zeichnet. *Messweg:* die Spurzeilen „area display:“ (Quelle je Lage, Sperre je Aktion).
 
-**Ausgeschlossen:** Kegel und Ringe ohne Omen mit geratener Form zu zeichnen (falsch wie Splatoons 180°, nur anders);
+**Ausgeschlossen:** Kegel und Ringe ohne Omen mit geratener Form zu zeichnen (so unbelegt wie Splatoons 180°);
 Wirkformen 6, 7, 8, 14; eine eigene Zeichnung neben Splatoon (Projektion, Clipping, Kosten je Bild für eine Aufgabe, die
 Splatoon kann).
 
@@ -1417,7 +1436,9 @@ er neu gewirkt: Die Runde des Rudels ist vorbei, die Landung beginnt eine neue S
 weiterer Treffer desselben Wirkens und bleibt in der Serie.
 - *Warum:* Ohne diese Grenze läuft die Serie in einem großen Pull weiter, solange irgendein Gegner die Lücke füllt, und die
   Summe wächst mit der Dauer des Pulls statt mit dem Angriff. Abgelegt wird der höchste Wert, der Fehler bliebe also.
-  Nachgerechnet über 200 Pulls zu 45 s (`area_series_model.py`): Drei Gegner, die alle 8 s dieselbe Fläche zu 8 % wirken,
+  Nachgerechnet über 200 Pulls zu 45 s (`area_series_model.py`; Wirkzeit 3 s, jeder Gegner wirkt mit
+  zufälligem Beginn alle 8 oder 12 s ±20 %, jede Landung trifft jedes Mitglied mit 8 %, Heilung zählt nicht, weil die
+  Tabelle summiert, was der Angriff nimmt): Drei Gegner, die alle 8 s dieselbe Fläche zu 8 % wirken,
   stünden mit 64 % statt 24 %, vier bis sechs mit 100 %; bei 12 s ab fünf Gegnern 80 % statt 40 %. Jedes Wirken des
   Rudels zählte dann als fast tödlich: Minderung und Vorausheilung bei jedem, „Skip mitigation for small area casts" spart
   nie, und die mitgelernte Dauer der Serie lässt keine Minderung mehr zählen.
@@ -1435,7 +1456,7 @@ weiterer Treffer desselben Wirkens und bleibt in der Serie.
 - *Verworfen:*
   - Je Wirkendem trennen und nur gleichzeitige Landungen zusammennehmen: zerlegte Ersticken des Fleisches, Chemiebombe
     und Verfluchter Blick in Einzeltreffer, und die Minderung fehlte gegen die ganze Mechanik.
-  - Die Serie auf eine Wirkzeit ab ihrer ersten Landung begrenzen: teilte Ersticken des Fleisches (9 s bei 5,7 s).
+  - Die Serie auf eine Wirkzeit ab ihrer ersten Landung begrenzen: teilte Ersticken des Fleisches (9 s bei 6,0 s Wirkzeit).
   - Eine Höchstzahl von Landungen: eine erfundene Zahl.
 - *Gegenhypothesen:*
   - Kein Defekt: In seinen Mitschnitten läuft keine Serie auf. Der Höchstwert hält aber einen einzigen Lauf fest, und große
@@ -1448,10 +1469,11 @@ lernt wie die Tankbuster-Serie (A454) ihre Dauer vom ersten bis zum letzten Tref
 (`OtherConfiguration.AreaSeriesSpan`), und `DataCenter.AreaShareNow` zählt nur Minderung und Erhöhung der
 Maximalgesundheit, die über die Restzeit des Casts und diese Dauer hinaus stehen. Für alle Leser der Tabelle zugleich:
 die Größenregel, die Vorausheilung, den großen unterbrechbaren Cast und den gehaltenen BossModReborn-Raidwide.
-- *Warum:* Ersticken des Fleisches – vier Türme aus je eigenem 5,7-s-Cast eines Helfers, 3 s versetzt – trifft bis
+- *Warum:* Ersticken des Fleisches – vier Türme aus je eigenem Cast eines Helfers (Bodyweight Exorcism,
+  #48882, 6,0 s laut Blatt), 3 s versetzt – trifft bis
   9 s nach dem ersten Turm (seine Protokolle vom 25. und 29.10.2026). Eine Gruppenminderung von 10 s, 3 s vor dem
-  Ende des ersten Balkens gelegt, endet vor dem dritten Turm; die Größenregel rechnete sie für die ganze Summe, konnte
-  die eigene Minderung auslassen, und die letzten Türme kamen ungemindert.
+  Ende des ersten Balkens gelegt, endet nach dem dritten und vor dem vierten Turm; die Größenregel rechnete sie für die
+  ganze Summe, konnte die eigene Minderung auslassen, und der letzte Turm kam ungemindert.
 - *Preis:* Eine Minderung, die nur die ersten Treffer deckt, zählt gar nicht – gerechnet wird, als träfe die ganze
   Summe ungemindert. RSR mindert dann eher einmal zu viel; nach seiner Spielweise der sichere Fehler, weil die
   Wahrscheinlichkeit des Treffers bekannt ist (er ist angekündigt). Eine Mechanik, die länger trifft, als eine Minderung
@@ -1524,8 +1546,9 @@ Cast, den „Skip mitigation for small area casts" auslässt; trifft er später 
 Wert wie jeden anderen. Die Leser unterscheiden seitdem „nicht bewertet" (kein Eintrag) von 0.
 
 **Aufnahme und Fortschreibung haben verschiedene Bedingungen.** Aufgenommen wird nur, wenn **jedes**
-Gruppenmitglied im selben Effektsatz getroffen wurde — richtig, denn das ist der Grund, warum die
-Liste Raidwides führt und keine örtlichen Flächen. Für die **Fortschreibung** einer bereits
+Gruppenmitglied im selben Effektsatz getroffen wurde — richtig, denn „alle getroffen“ belegt einen Gruppentreffer; ob
+er im laufenden Kampf ausweichbar ist, entscheidet die Anwendung („Raidwide oder ausweichbare Fläche: Die Aufnahme
+trennt nicht, die Anwendung trennt (A750)“). Für die **Fortschreibung** einer bereits
 anerkannten Id ist dieselbe Bedingung falsch: Ein Raidwide, bei dem ein Mitglied tot, unverwundbar
 oder außer Reichweite war, träfe sie nicht und würde die Messung verwerfen — ausgerechnet in den
 harten Kämpfen. Dort genügt ein beobachteter Treffer auf ein Gruppenmitglied. Ebenso greift die
@@ -1564,8 +1587,9 @@ Raidwides. Was ein Blick ist, steht in keinem Feld der Aktion; BossModReborn erk
   jemand hinsieht, weiß RSR nicht.
 - *Preis:* Ein Raidwide, dessen Form ein lebendes Mitglied nicht erreicht, etwa einen Fernkämpfer jenseits von
   Reichweite 30, gilt in den Sperren als ausweichbar. Limit Break und langer Kanal warten dann bis nach dem Treffer, so
-  wie heute schon bei jedem ungelisteten Cast, der den Spieler erreicht. Unwahrscheinlich, denn Raidwides reichen 30 bis
-  100 Yalm und eine Arena selten über 20.
+  wie heute schon bei jedem ungelisteten Cast, der den Spieler erreicht. Raidwides reichen 30 bis 100 Yalm (Blatt, „BossModReborns
+  Anzeige in der Welt“); einen Fernkämpfer verfehlen sie nur, wenn der Wirkende weit von ihm am Rand steht. Wie oft das
+  vorkommt, ist unbelegt.
 
 ## Der Maßstab: der gemessene Anteil, mit belegter Obergrenze
 
@@ -1607,8 +1631,9 @@ es auch vom Anteil an der Maximalgesundheit, und der ist der gewählte Maßstab 
 `AUDIT_LOG.md` A24).
 
 **Was für die Potenz spricht, und nicht kleinzureden ist: sie wäre minderungsfrei.** Der beobachtete
-Schaden trägt die gerade wirkende Minderung mit; zurückgerechnet wird seit A441, was die Wirktexte beziffern, eine
-Barriere und eine unbezifferte Minderung nicht. Die Potenz wäre davon ganz frei. Findet sich eine
+Schaden trägt die gerade wirkende Minderung mit; zurückgerechnet wird seit A441, was die Wirktexte beziffern. Eine
+Barriere verfälscht nichts, der Betrag enthält, was sie auffing („Grenzen der Messung“); es bleibt die unbezifferte
+Minderung. Die Potenz wäre davon ganz frei. Findet sich eine
 auswertbare Potenz für Gegneraktionen, gehört sie **neben** den Anteil, nicht an seine Stelle.
 
 **Was dagegen spricht, in der Reihenfolge des Gewichts:**
@@ -1653,9 +1678,9 @@ verschwinden kann.
 
 **Was eine Datei mit `{}` sagt, und was nicht.** Sie entsteht auf genau zwei Wegen: beim ersten Start ohne Datei (das Laden legt die leere Tabelle an) oder in der Sitzung nach einer unlesbaren Datei (die liegt dann als `.corrupt` daneben). Jedes andere Speichern schreibt mindestens einen Eintrag, weil die alte Datei jeden gültigen Messwert behält, auch einen widerlegten (Abschnitt „Stufe 3: Senken nach Regel 5, 5b und gleichbleibendem Abfall“). Seit dem Ladefix heißt `{}` also: **in keiner Sitzung seither wurde ein Wert gemessen.** Die Datei sagt nicht, warum — das sagt nur die Messstelle.
 
-**Die Messung hat sechs Tore**, jedes einzeln hinreichend, um sie zu verhindern: der Effekt-Hook liefert überhaupt Treffer; die Quelle ist ein Gegner, anvisierbar oder ein nicht anvisierbarer Kämpfer (Helfer, Boss außerhalb des Felds, A277); eine Aktion mit Wirkzeit; eine reguläre Aktion der Kategorie Zauber, Waffenfertigkeit oder Fähigkeit; ihre Id in der Flächenliste; ein Betrag über null bei einem Gruppenmitglied.
+**Die Messung hat diese Tore**, jedes einzeln hinreichend, um sie zu verhindern: Der Effekt-Hook liefert überhaupt Treffer; die Quelle ist ein Gegner der Gegnerliste, eine nicht anvisierbare Figur der Gegnerseite (Kämpfer, Teil eines Gegners, Helfer, ohne Unterart; kein Gruppenmitglied) oder eine anvisierbare Figur der Gegnerseite, deren Aktion ein Gruppenmitglied erreicht („Casts unsichtbarer Helfer zählen wie die sichtbarer Gegner“); eine Aktion mit Wirkzeit; eine reguläre Aktion der Kategorie Zauber, Waffenfertigkeit oder Fähigkeit; ihre Id in der Flächenliste; ein Betrag über null bei einem Gruppenmitglied, der die ganze Gesundheit samt Barriere nicht erreicht („Gemessen wird nur ein Treffer, den das Mitglied überleben kann“); der Spieler nicht über der Synchronisationsstufe und nicht in einer Gruppe ohne Beschränkung („Ohne Stufensynchronisation: nicht abgelegt“). Ausnahme vom Betrag: Trägt jedes erreichte Mitglied, mindestens zwei, null und keines eine Barriere, bekommt eine unbewertete Aktion den Wert 0 („Null ohne Barriere ist kein Schaden“).
 
-**`Record enemy AoE actions` und die Gruppengröße gelten nur der Aufnahme in die Liste, nicht der Messung.** Die Option stammt von Upstream (2023) und entscheidet, ob neue Ids in die Liste kommen; wer sie ausschaltet, will die kuratierte Liste so behalten, wie sie geliefert wurde. Die Mindestgröße von vier ist die kleinste Gruppenzusammensetzung des Spiels (`ContentMemberType`, Zeile 2: je ein Tank, Heiler, Nahkämpfer, Fernkämpfer); darunter trifft auch ein Kegel oder ein kleiner Kreis alle, und „alle getroffen" belegt keinen Gruppentreffer mehr. Für eine bereits gelistete Id beantwortet die Messung nur, wie hart sie trifft — das hängt an keiner der beiden Bedingungen. Stünde die Messung dahinter, fiele sie für jeden aus, der die Option abschaltet oder mit Duty Support ohne NPC-Gruppenoption spielt, und mit ihr alle drei Leser: das Auslassen kleiner Casts, das Heilen vor einem großen und das Aufheben einer Zurückhaltung. Ein Wert aus einem Lauf ohne Stufensynchronisation fällt zu klein aus; er korrigiert sich wie jede Unterschätzung beim nächsten ungemilderten Treffer, und die Höchstwert-Regel lässt ihn einen höheren Stand derselben Spielversion nie senken. Aus Occult Crescent stand in keinem seiner Protokolle bis zum 17.10.2026 ein Cast in der Liste (A299); ob es an der Gruppengröße lag, nennt seit A299 die Zeile am Ende jedes Kampfes („party of …").
+**`Record enemy AoE actions` und die Gruppengröße gelten nur der Aufnahme in die Liste, nicht der Messung.** Die Option stammt von Upstream (2023) und entscheidet, ob neue Ids in die Liste kommen; wer sie ausschaltet, will die kuratierte Liste so behalten, wie sie geliefert wurde. Die Mindestgröße von vier ist die kleinste Gruppenzusammensetzung des Spiels (`ContentMemberType`, Zeile 2: je ein Tank, Heiler, Nahkämpfer, Fernkämpfer); darunter trifft auch ein Kegel oder ein kleiner Kreis alle, und „alle getroffen" belegt keinen Gruppentreffer mehr. Für eine bereits gelistete Id beantwortet die Messung nur, wie hart sie trifft — das hängt an keiner der beiden Bedingungen. Stünde die Messung dahinter, fiele sie für jeden aus, der die Option abschaltet oder mit Duty Support ohne NPC-Gruppenoption spielt, und mit ihr alle drei Leser: das Auslassen kleiner Casts, das Heilen vor einem großen und das Aufheben einer Zurückhaltung. Eine Messung über der Stufe, auf die der Inhalt synchronisiert, oder in einer Gruppe ohne Beschränkung wird nicht abgelegt („Ohne Stufensynchronisation: nicht abgelegt“): Sie fiele zu klein aus, und im nächsten synchronisierten Lauf ließe die Größenregel die Minderung aus. Aus Occult Crescent stand in keinem seiner Protokolle bis zum 17.10.2026 ein Cast in der Liste (A299); ob es an der Gruppengröße lag, nennt seit A299 die Zeile am Ende jedes Kampfes („party of …").
 
 **Woran die Messung hängenbleibt, zählt das Listenfenster** seit dem Laden je Grund: wie oft ein gegnerischer Cast den Spieler traf und an welchem Tor er hängenblieb („Casts this session"), und davor, was der Effekt-Handler überhaupt erhält („Effect handler": Effektsätze, davon von Gegnern, davon mit Schaden am Spieler, dazu Fehler und der erste Fehlertext). Null Sätze heißt: Der Hook liefert nichts. Sätze ohne Gegnertreffer heißen: Der Filter vor der Messung verwirft sie. Fehler heißen: Der Handler bricht vor der Messung ab.
 
@@ -1687,22 +1712,26 @@ galt als Marker ohne Treffer. Im Kampf, sein Protokoll vom 13.10.2026: Shinryus 
 60 y) wirken fünf Lichtsphären, jede trifft die ganze Gruppe; ihn trafen je Welle bis zu 65 % zusammen, und keine
 Abwehr öffnete, weil die Sphären nicht anvisierbar sind und es für Shinryu Unreal kein BossModReborn-Modul gibt.
 Jetzt kommt die Aktion unter „Record enemy AoE actions" beim ersten Treffer auf alle in die Liste, und ab der nächsten
-Welle öffnet der Cast die Abwehr. Als Beleg der Feindseligkeit dient die Liste selbst: Eine Id steht dort erst, wenn sie die ganze Gruppe
-beschädigt hat; Reichweite und Sicht prüft die Reichweitenprüfung des Casts, weil ein Helfer dort steht, wo seine
+Welle öffnet der Cast die Abwehr. Als Beleg der Feindseligkeit dient die Liste selbst: Eine Id steht dort, weil sie die ganze Gruppe
+beschädigt hat, weil Upstream sie führt oder weil cactbot sie als Raidwide ansagt („Die mitgelieferten Listen:
+Upstream und cactbot“); Reichweite und Sicht prüft die Reichweitenprüfung des Casts, weil ein Helfer dort steht, wo seine
 Fläche liegt.
 
 **Grenzen:** Ein Helfertreffer ohne eigene Wirkzeit (Schaden „no cast", etwa Hail of Hellflares bei Necrophobia)
-bleibt unsichtbar für die Casterkennung; sein sichtbarer Cast bleibt unbewertet, die Zählung weist ihn aus. Der
-Messwert gilt je Aktion, nicht je Welle: Treffen mehrere Helfer zugleich mit derselben Id, steht der höchste
-Einzelanteil in der Tabelle, nicht ihre Summe.
+bleibt unsichtbar für die Casterkennung; sein sichtbarer Cast bleibt unbewertet, die Zählung weist ihn aus. Treffen
+mehrere Helfer zugleich oder kurz nacheinander mit derselben Id, zählt ihre Summe je Mitglied als ein Angriff („Eine
+Serie zählt als ein Angriff“); Shinryus Meteoreinschlag steht so mit dem, was eine Welle ihn traf, nicht mit dem
+Anteil einer Sphäre. Treffer, die je Helfer eine andere Id tragen, summiert die Serie nicht, weil sie je Id gilt.
 
 **Ein anvisierbarer Gegner, den die Gegnerliste ausschließt, zählt ebenso** (A566). Die Gegnerliste
 (`AllHostileTargets`, Upstream) lässt einen Gegner aus, der einen Status der Unverwundbarkeitsliste trägt (oder das
 Symbol 15024), außer Sicht oder weiter als 48 y steht oder auf der Liste „Don't target" steht: Er ist kein Ziel für Angriffe.
 Seine Casts treffen die Gruppe trotzdem, und `AreaCasters` nimmt nicht nur nicht anvisierbare Figuren dazu (A566) –
 sonst öffnete ein Boss hinter einer Unverwundbarkeit, der einen gelisteten Flächenangriff oder Tankbuster wirkt, keine Abwehr
-und keine Vorausheilung. Belegt ist die Lage in seinem Mitschnitt vom 26.10.2026 (Ultima-Waffe: Irdene Ewigkeit 32,7 s
-unter Unverwundbar, Klingenwind 27,7 s unter Sturmwall; beide brachen mit der Phase ab, Schaden entstand dort keiner).
+und keine Vorausheilung. Belegt ist, dass ein Gegner unter Unverwundbarkeit gelistete Casts wirkt: sein Mitschnitt vom
+26.10.2026 (Ultima-Waffe: Irdene Ewigkeit 32,7 s unter Unverwundbar, Klingenwind 27,7 s unter Sturmwall). Beide brachen
+mit der Phase ab, Schaden entstand keiner; das ist der Preisfall der Gegenthese. Dass ein solcher Cast landet, zeigt
+keiner seiner Mitschnitte; die Regel steht für diesen Fall, weil dort ohne sie keine Abwehr öffnet.
 Jetzt nimmt `AreaCasters` auch jede anvisierbare Figur der Gegnerseite auf, die das Spiel als feindlich führt
 (`IsEnemy`), nicht in der Gegnerliste steht und eine gelistete Aktion wirkt; sie zählt nicht als Helfer
 (`AreaCastHelperIds`). Angegriffen wird sie weiterhin nicht. *Gegenthese:* Ein Phasen-Enrage, der abbricht, sobald die
@@ -1748,8 +1777,14 @@ Helfer, und ausweichbare kommen nie in die Liste, weil ihnen jemand ausweicht. O
   etwa ein Verbündeter in einer Soloinstanz, zählt mit. Das Limit Break wartet dann bis zum Ende ihres Casts. Belegt
   ist kein solcher Fall.
 - *Gegenthese – ein ungelisteter Raidwide eines Helfers sperrt das Limit Break:* Das gilt bis zu seinem ersten
-  Treffer. Für einen ungelisteten Cast eines anvisierbaren Bosses gilt es heute schon. Danach steht er in der Liste,
-  und die Form sagt „erreicht alle“; er sperrt nicht mehr (Abschnitt „Raidwide oder ausweichbare Fläche“).
+  Treffer, wenn er dann in die Liste kommt („Record enemy AoE actions“ an, Gruppe ab vier); danach sagt die Form
+  „erreicht alle“, und er sperrt nicht mehr (Abschnitt „Raidwide oder ausweichbare Fläche“). Für einen ungelisteten
+  Cast eines anvisierbaren Bosses gilt es ebenso. Bleibt er ungelistet – Option aus, Gruppe unter vier, Kreszentia
+  allein –, sperrt er bei jedem Wirken; *Preis:* Limit Break, Kanal und Zauberbeginn warten dann jedes Mal bis nach dem
+  Treffer. *Offen, mit Preis* (TODO, „Sperren vor Limit Break und Kanal: ungelisteter Cast, der alle erreicht“):
+  Konstruktion: dieselbe Formprüfung wie bei einer gelisteten Fläche auch für ungelistete Casts – erreicht die Form des
+  Blatts jedes lebende Mitglied, gilt der Cast als unausweichlich; Preis: derselbe wie bei gelisteten Flächen, eine
+  Fläche, in der gerade alle stehen, gilt als unausweichlich.
 - *Kosten:* Der Durchlauf über die Objekttabelle läuft schon jedes Bild. Neu ist ein Eintrag je wirkender Figur. Die
   drei Sammlungen (`AreaCasters`, `AreaCastHelperIds`, `CastingEnemies`) werden je Bild geleert und wiederverwendet;
   der Durchlauf legt keine davon je Bild neu an (A750; Konzept 24, „Speicher“).

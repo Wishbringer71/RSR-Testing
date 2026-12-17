@@ -33709,6 +33709,38 @@ von 1° statt der gemessenen Unschärfe“, „Vorfilter: Zeitfenster an kurzen 
   03, „Tödlicher Zähler: BossMod führt dich zur Heilung“; Konzept 07, „Gilt für jeden Heiler, nicht nur den
   Weißmagier“.
 
+### A1113 · Alle Konzepte einzeln auf Fehler geprüft, Schritt 1: Konzept 13, 3. Teil (17.12.2026)
+
+Bericht K13c (Zeilen 1152 bis 1745 vor A1111, heute „Was die Bewertung im Kampf ändert“ bis vor „Die
+Tankbuster-Tabelle“): 18 Befunde, 3 hoch, 4 mittel, 11 niedrig, alle berichtigt. Neu im TODO unter Offene Arbeit:
+„Flächenanzeige: Abstimmung mit BossMods Anzeige in der Welt“, „Flächenanzeige: Splatoons Kegel über einem Omen“,
+„Flächenanzeige: Fluchtbedingung fester Kreise“, „Sperren vor Limit Break und Kanal: ungelisteter Cast, der alle
+erreicht“.
+
+- *Hoch:* „Treffen mehrere Helfer zugleich mit derselben Id, steht der höchste Einzelanteil in der Tabelle“ stand
+  gegen die Serienregel (A349), die gleichzeitige Landungen summiert; Shinryus Meteoreinschlag wäre mit dem Anteil
+  einer Sphäre gespart worden. „Ein Wert ohne Stufensynchronisation korrigiert sich“ stand gegen A452 und A466: Er wird
+  nicht abgelegt. „Die Messung hat sechs Tore“ nannte als Quelle nur Kämpfer (der Fall A327), kannte die Null-Regel
+  (A366) nicht und ließ A298 und A452 aus.
+- *Mittel:* Splatoons 180°-Kegel „falsch“ gegen „unbelegt“, ohne Preis; bei den 181 mit Omen zeichnet Splatoon über
+  die Markierung des Spiels (offen). „Ihren Winkel kennt keine Quelle“, obwohl ein Modul ihn kennt. BossMods Anzeige
+  und Splatoons Projection zugleich an, und ob RSR je Modul oder je Aktion weicht (offen). Der ungelistete Raidwide
+  sperrt das Limit Break dauerhaft, wo er nie in die Liste kommt (offen; die Konstruktion prüft die Form auch ohne
+  Liste).
+- *Niedrig:* Die Minderung von 10 s endet vor dem vierten, nicht dem dritten Turm; Ersticken des Fleisches wirkt laut
+  Blatt 6,0 s, nicht 5,7 s; Annahmen des Serienmodells fehlten; „die Liste führt keine örtlichen Flächen“ gegen A750;
+  die Liste hält auch Upstreams und cactbots Einträge; die Barriere verfälscht die Messung nicht; der Fall vom
+  26.10.2026 belegt nur den Preis der Regel; „wenn ein Modul läuft“ mehrdeutig; Fluchtbedingung einmal oder je Bild
+  (offen); „genau wie RSR“ trotz des Unterschieds bei Kreisen auf einem Ziel; „eine Arena selten über 20“ ohne Beleg.
+- *Für Schritt 3 vorgemerkt:* Summe gleichzeitiger Helfer in `Watcher.SeriesShare`; Weichen vor BossMod je Modul oder
+  je Aktion; Fluchtbedingung fester Kreise; Formprüfung für ungelistete Casts in `CastCertainlyDodgeable`;
+  `area_series_model.py` führt Ersticken des Fleisches mit 5,7 s statt der 6,0 s des Blatts.
+- *Quellen, am 17.12.2026 selbst gelesen:* xivapi v2 Action 48882 (Bodyweight Exorcism, 6,0 s, Effektreichweite 4,
+  Omen 453), 50283 (Meteor Impact, 5,0 s, 60), 3344 (the Dragon's Voice, 4,5 s, 30, ohne Omen); `area_series_model.py`
+  (Annahmen im Docstring und in `pack_pull`, `stored`: Wirkzeit 3 s, Abstand ±20 %, Anteil 8 %); Konzept 13 an den
+  Stellen der Gegenaussagen (Serienregel, „Ohne Stufensynchronisation: nicht abgelegt“, „Gemessen wird nur ein Treffer,
+  den das Mitglied überleben kann“, „Null ohne Barriere ist kein Schaden“, „Die mitgelieferten Listen“).
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

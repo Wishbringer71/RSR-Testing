@@ -1031,6 +1031,40 @@ Nächster Schritt: die Auszählung an seinen jüngsten Protokollen wiederholen, 
 dieser Bilanz entscheiden.
 Konzept 13, „Der Vorfilter davor: der unterbrechbare Cast“.
 
+### Flächenanzeige: Abstimmung mit BossMods Anzeige in der Welt · N
+
+In einem Kampf mit BossMod-Modul und dessen Anzeige in der Welt zeichnet RSR womöglich auch die Flächen nicht, die das
+Modul nicht kennt; sind dazu Splatoons Projection an, zeigen BossMod und Splatoon dasselbe Wirken, bei abweichendem
+Modul in zwei Formen.
+Ort: Flächenanzeige, Wahl der Quelle.
+Nächster Schritt: RSR weicht BossMod je Aktion, die das Modul zeichnet; Doppelung mit Splatoon nur für die Dauer des
+Moduls sperren; Code in Schritt 3.
+Konzept 13, „Flächenanzeige: eine richtige Anzeige je Wirken (Spiel, BossMod, Splatoon, RSR)“.
+
+### Flächenanzeige: Splatoons Kegel über einem Omen · N
+
+Für 181 Kegel mit Omen ohne Winkelziffern zeichnet Splatoon eine 180°-Hälfte über die Markierung des Spiels; er sieht
+zwei Formen für eine Fläche.
+Ort: Flächenanzeige, Sperrliste der Projection.
+Nächster Schritt: diese Kegel wie die falschen Ringe in Splatoons Sperrliste eintragen; Code in Schritt 3.
+Konzept 13, „Flächenanzeige: eine richtige Anzeige je Wirken (Spiel, BossMod, Splatoon, RSR)“.
+
+### Flächenanzeige: Fluchtbedingung fester Kreise · N
+
+Gilt die Bedingung „man kann dem Kreis entkommen“ in jedem Bild, verschwindet die Markierung kurz vor dem Treffer, während
+er noch darin steht.
+Ort: Flächenanzeige, Kreise mit festem Mittelpunkt.
+Nächster Schritt: am Code prüfen; ein einmal gezeichneter Kreis bleibt bis zum Treffer; Code in Schritt 3.
+Konzept 13, „Flächenanzeige: eine richtige Anzeige je Wirken (Spiel, BossMod, Splatoon, RSR)“.
+
+### Sperren vor Limit Break und Kanal: ungelisteter Cast, der alle erreicht · N
+
+Ein Raidwide, der nie in die Flächenliste kommt (Option aus, Gruppe unter vier, Kreszentia allein), gilt bei jedem Wirken
+als ausweichbar; Limit Break, langer Kanal und Zauberbeginn warten jedes Mal bis nach dem Treffer.
+Ort: `CastingEnemies`, `FirstDodgeableWithin`, `CertainDodgeableWithin`.
+Nächster Schritt: die Formprüfung „erreicht jedes lebende Mitglied“ auch für ungelistete Casts; Code in Schritt 3.
+Konzept 13, „Was nur ein Schritt vermeidet, liest jeden wirkenden Gegner, gelistet oder nicht“.
+
 ### Begegnungsspezifische Sonderfälle von Upstream ungeprüft · N, U
 
 Die Sonderfälle für M10S, M11S, Orbonne, Lakshmi und Lich in `DataCenter` sind gelesen, nicht gegen ihre Kämpfe
