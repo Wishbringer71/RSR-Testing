@@ -33195,6 +33195,42 @@ alle trugen und sind eingearbeitet (33 Ersetzungen). Einer verlangt eine andere 
 - *Quellen, am 17.12.2026 selbst gelesen:* xivapi v2, Action und ActionTransient 16542, 16556, 189, 41640, 41643, 41636
   (en und de), MKDSupportJob 11; Archiv A1041; Konzept 08, Zeilen 880–886 und 1249–1251.
 
+### A1100 · Alle Konzepte einzeln auf Fehler geprüft, Schritt 1: Konzept 07, zweiter Teil (17.12.2026)
+
+Abschnitt K07b, Konzept 07, Zeilen 734–1541. Der Bericht nennt 31 Befunde (1 hoch, 7 mittel, 23 niedrig) zu 77 Themen.
+Jeden habe ich am Konzepttext und, wo er eine Spieltatsache, Archivstelle oder Rechnung trägt, an der Quelle geprüft;
+alle trugen und sind eingearbeitet (35 Ersetzungen). Zwei verlangen eine andere Wirkung im Kampf und stehen als offene
+Arbeit im TODO: „Füllheilung: Abbruch, wenn das Ziel während des Wirkens hochgeheilt wird“ und „Heilsperre ohne Gegner:
+Verstärker der Heilung“.
+
+- *Widersprüche:* Die Notfallheilung vor dem GCD stand an einer Stelle nur für PvE, gilt aber nach „Was gilt“ in PvE und
+  PvP (hoch). Die Tabelle legte Klasse 2 abschließend über die Rollenschwellen fest; nach A283 kommt jeder beschossene
+  Heiler oder Tank hinzu, der gleich tief oder tiefer steht, geordnet nach vorausberechneter Gesundheit. Der Fall vom
+  09.12. stand als Nutzen der Option (a), obwohl „Der letzte Ausweg“ Benediktion dort nicht freigibt; als Beispiel der
+  Option (0) steht jetzt der Fall vom 01.11. Die Sperrenliste der vorgezogenen Heilfähigkeit nennt die allgemeinen
+  Sperren aus „Was gilt“ vollständig. „Kann nichts verschlechtern“ ist berichtigt: Ein gelungener Druck kostet höchstens
+  die Sperre abzüglich der Restzeit.
+- *Spieltatsachen berichtigt:* Tanks nehmen von einem Raidwide 20 % weniger (Tank Mastery, Trait 317). Auf 1 LP stehen
+  Holmgang (Krieger) und Walking Dead (Dunkelritter); Meteoritenfall halbiert die LP (16152). Rekindle löst seine
+  Nachheilung auch bei Ablauf aus (25830); ein nach Punkten gewähltes volles Ziel macht sie zur Überheilung. Fountain
+  of Fire und Brand of Purgatory gibt es auch in PvP (29666, 41485). Guardian (PvP) übernimmt 8 s lang allen Schaden des
+  Ziels (29066), Punktemaß. Living Dead gilt nur mit `WithholdHealingForLivingDead` als geschützt. Aspected Benefic und
+  Medica II heilen auch direkt (3595, 133); zugelassen, Preis genannt. Assise heilt bei 40 s Abklingzeit (3571).
+- *Rechnungen:* Ein Cure II landet nach 1,87 s oder später (`emergency_weave_model.py`); der Tank fiele bis dahin nach
+  dem Mitschnitt auf 10–22 %, nach der Rate allein auf 7–16 %. Benediktion wäre zwischen 09,78 und 10,08 wirksam
+  gewesen, vor dem Treffer um 10,344. Tetragrammaton wurde um 12:02:51 gedrückt, vor der Ladung um 12:02:53. Reiryu:
+  3 bis 4 Heilungen je Reiryu, 12 bis 16 für vier; ein Weißmagier allein liegt an oder über der Frist von rund 38 s.
+- *Inhalt statt Verweis:* seine Vorgabe vom 29.09.2026 zu Voreinstellungen steht mit ihrem Inhalt an beiden Stellen.
+  Die Füllheilung nennt ihren Preis am Ende einer Pause. Spontanität für eine Wiederbelebung und die vorgezogene
+  Heilfähigkeit im selben Fenster: die Heilfähigkeit zuerst, Preis bis zu ein GCD für die Wiederbelebung.
+- *Für Schritt 3 vorgemerkt:* ob der Heilpfad Assise ohne Gegner ruft; die Erkennung der Heilverstärker in der Sperre
+  ohne Gegner; der fehlende Abbruch der Füllheilung (`CancelCastUpdater`); die Reihenfolge von Spontanität und
+  vorgezogener Heilfähigkeit im Code; ob die Zielüberschreibung auf `TargetType.Heal` die Rangfolge samt Bedarfsfilter
+  ruft.
+- *Quellen, am 17.12.2026 selbst gelesen:* xivapi v2, Action 16152, 43, 25830, 29666, 41485, 29066, 3638, 3595, 133,
+  3571, 24300, 24317, 37024, 24294, 3612, 3587; Trait 317; `emergency_weave_model.py` (Selbsttest ok); Archiv A283,
+  A479, A755, A1040.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
