@@ -604,16 +604,29 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
        kommt sonst. Steht dein Ziel in deiner Reichweite, geht es durch, wenn es einen anderen Gegner trifft als dein
        Ziel (der getroffene läuft zum Begleiter; dein Ziel bleibt, wo es ist, und die Deckung nimmt seine Treffer), wenn
        der Begleiter in deiner Reichweite von dir steht (der Gegner läuft neben dich) oder in deiner Reichweite von
-       deinem Ziel (es muss kaum laufen). Sonst hält 6 zurück, und du trägst, bis 1 oder 3 greift. Für eine Art, die nach Zähnefletschen nicht zum Begleiter lief (Selbstkontrolle unten), hält 6 in diesem
-       Gebiet nicht mehr zurück. *Offen, mit Preis* (TODO, „Crucible: Sticky Tongue zieht das Ziel aus deiner
-       Reichweite“): Sticky Tongue zieht dein Ziel zum Begleiter wie ein Zähnefletschen (Mechanik 1), und keine dieser
-       Regeln prüft es. Konstruktion: Es gilt für 6 wie Zähnefletschen – nur, wenn es dein Ziel nicht aus deiner
-       Reichweite zieht; Preis: Das Entfesseln wartet, mit ihm seine 750 Potenz und die gesenkte Treffsicherheit.
-    *Vorrang von K11 Stufe 2:* Auf einen knappen Endkampf-Heiler kommt vor dem Endkampf kein Zähnefletschen außer dem
-    nach 1 (A590) – auch nicht nach 3, nach der Ankunftsregel aus K3 oder nach 6. Du trägst dann bis zur Untergrenze;
-    dort deckt er dich wieder (Preis in K11).
-    Unverändert gelten: kein Zähnefletschen auf einen Begleiter, der geht (A582), kein Wegschicken eines deckenden
-    Begleiters im Zyklus (A530; beide Konzept 01, „Tanken“), Zähnefletschen ab Werk nur auf dem letzten Horn (kein anderes Horn bereit).
+       deinem Ziel (es muss kaum laufen). Sonst hält 6 zurück, und du trägst, bis 1 oder 3 greift. Für eine Art, die
+       nach Zähnefletschen nicht zum Begleiter lief (Selbstkontrolle unten), hält 6 in diesem Gebiet nicht mehr zurück.
+       *Offen, mit Preis* (TODO, „Crucible: Sticky Tongue zieht das Ziel aus deiner Reichweite“): Sticky Tongue zieht
+       dein Ziel zum Begleiter wie ein Zähnefletschen (Mechanik 1), und keine dieser Regeln prüft es. Konstruktion: Es
+       gilt für 6 wie Zähnefletschen – nur, wenn es dein Ziel nicht aus deiner Reichweite zieht; Preis: Das Entfesseln
+       wartet, mit ihm seine 750 Potenz und die gesenkte Treffsicherheit. *Vorrang von K11 Stufe 2:* Auf einen knappen
+       Endkampf-Heiler kommt vor dem Endkampf kein Zähnefletschen außer dem nach 1 (A590) – auch nicht nach 3, nach der
+       Ankunftsregel aus K3 oder nach 6. Du trägst dann bis zur Untergrenze; dort deckt er dich wieder (Preis in K11).
+       Zähnefletschen kommt ab Werk nur auf dem letzten Horn (kein anderes Horn bereit). Dazu gelten:
+    - *Zyklus und Deckung* (A530): Solange der Begleiter draußen dich deckt, schickt ihn RSR nicht für den Zyklus weg –
+      kein Scheidender Schlag, kein Entfesseln, nach dem er geht (Schlussstich der Vespula); die Deckung endet mit ihrer
+      Dauer, mit Provozieren oder mit seinem Fall. Grund: Wer zähnefletschen ließ – du oder die Einstellung –, wollte,
+      dass er deinen Schaden trägt, und im Crucible greift der Gegner nur dich an; ein Treffer ist also sicher. Im
+      Upload vom 04.11.2026 abends endeten 6 von 22 Deckungen nach 0,7 bis 3,4 s durch den Scheidenden Schlag des
+      Zyklus, und die 15 s Abklingzeit sperrten die nächste. Preis: Das nächste Horn kommt bis zu 45 s später, mit ihm
+      sein Entfesseln oder Borrow, und die Abklingzeit des gehaltenen Horns beginnt erst mit seinem Rückzug. Dasselbe
+      gilt in der Gefahr (Konzept 01, Beastmaster, B2).
+    - *Kein Zähnefletschen auf einen Begleiter, der geht* (A582): Hat er seit seinem Ruf Scheidender Schlag oder ein
+      Entfesseln, nach dem er geht, bekommen, deckt er nur noch bis zu seinem Rückzug, und die 15 s Abklingzeit sperren
+      das Zähnefletschen für den nächsten. Am 05.11.2026 um 20:43:14,21 kam Scheidender Schlag, 0,6 s danach
+      Zähnefletschen auf den Riesenwurm; er deckte 3,7 s bis zu seinem Rückzug, Cu Sith kam um 20:43:19,70 und deckte
+      erst ab 20:43:29,87. Ohne das Zähnefletschen auf den gehenden deckt der nächste ab seinem Ruf. *Preis:* die 2 bis
+      4 s zwischen Scheidendem Schlag und Rückzug trägst du selbst; dafür 10 s Deckung durch den nächsten.
   - *Ab Werk an* (A550): Ohne Tank greift der Gegner nur dich an. Fällst du, ist der Lauf verloren; fällt ein Begleiter,
     fehlt nur er bis zum Horn der Rückkehr. Seine LP sind ein zweiter Vorrat, und Sicherheit geht vor. *Preis:* LP
     bleiben über das ganze Brett stehen (gemessen 04.11.2026), und die Campsite teilt ihre Heilung nach dem Wiki zum ersten

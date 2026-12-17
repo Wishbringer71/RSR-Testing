@@ -34716,6 +34716,55 @@ Heilung ±3 %, nicht ±5 %). 2 hoch, 6 mittel, 11 niedrig. Ins TODO nichts: Das 
 - *Quellen, am 17.12.2026 selbst gelesen:* wie oben; die Zählung „21 von 17 509“ aus seinen Mitschnitten nicht erneut
   gezählt.
 
+### A1133 · Audit je Konzept, Schritt 2: Konzept 01 (17.12.2026)
+
+Schritt 2 seines Auftrags vom 16.12.2026 („dann audit pro konzept“): Form, Aktualität und Zuständigkeit von
+`docs/rotation-flow/01-jobs.md` ohne Code, am Stand 6361f1415.
+- *Mechanischer Durchgang* (17.12.2026, 6361f1415, `mech.py` im Notizordner über jede Datei unter `docs/`): für 01
+  169 Archivverweise, 11 Zeilen mit Chronikwort, 1 Positionsverweis („wie oben“ in der Tabelle der Rösselsprünge),
+  8 Zeilen mit Arbeitsstand. Die Chronikwörter sind Geschichte des Gegenstands („nicht mehr“ im Spiel), keine des
+  Dokuments; der Positionsverweis ist ersetzt; die Zeilen „Nicht gebaut“ nennen je ihren Grund und bleiben.
+- *Lesender Durchgang* (17.12.2026, fünf Hilfsagenten über je einen Abschnitt, gegen die Klassen G1 bis G12 aus dem
+  Auftrag; Berichte T01 bis T05 im Notizordner): 86 Befunde, 5 hoch, 35 mittel, 46 niedrig. Jede Klasse hat mindestens
+  einen Befund; G5 (doppelte Tatsache, 24) und G6 (Verweise, 14) am häufigsten.
+- *Hoch, eingearbeitet:* (1) Kopf und Leitfrage widersprachen der Ordnung der Konzepte – neu: Bestand je Job und die
+  Regelwerke von Blaumagier und Beastmaster, Regeln aller Jobs in ihren Konzepten (README, Index). (2) Die Überschrift
+  „kein weiterer Defekt belegbar“ stand gegen den Befund zu Quelling Wave; (3) „greift nur außerhalb der Reichweite“ stand
+  gegen den offenen Defekt – beides jetzt unter *Brechende Welle* (Quelling Wave, 44900) mit dem TODO „Beastmaster:
+  Brechende Welle ohne Stärkung“. (4) Das Webfenster als feste halbe Sekunde stand gegen die Webregel aller Jobs – 01
+  verweist auf Konzept 03, „Weben, Animationssperre und Latenz“, *Webregel*. (5) Biesthaut und Saatsäher „sofort“ stand
+  gegen den Vorrang des Rufs – sie warten dahinter, mit TODO.
+- *Mittel und niedrig, eingearbeitet:* deutsche Begleiternamen nach dem Blatt `Pet` (xivapi v2, Zeilen 47 bis 97, Deutsch);
+  Verweise mit Titel (Konzepte 03, 04, 07, 08, 13, 18, 21); die Regeln „Zyklus und Deckung“ und „Kein Zähnefletschen
+  auf einen Begleiter, der geht“, die nur im Crucible greifen, nach Konzept 21, K9; Urteilsstil in „Kompass“, „Ketten“,
+  „Die Rotation als Ganzes“ und im Ursachenblock des Blaumagiers (geltender Stand zuerst, *Grund* danach); Chronik
+  („heute“, „Stand A525“, „vor dieser Regel“, „Messung vom …“) durch den Inhalt oder ein Datum ersetzt; die Tabelle
+  „Quantitative Auffälligkeiten“ verweist je Zeile auf das Konzept, das die Regel trägt; der Abschnitt „Anforderungen und
+  tragende Annahmen“ neu (G9), mit dem TODO „Konzept 01: Optionen und Falsifikation für eingreifende Regeln“ für den
+  fehlenden Loop-Ertrag. Welche niedrigen Befunde ohne Änderung blieben, ist nicht je Befund aufgezeichnet.
+- *Nach Konzept 03 vertagt* (dort im Audit einzuarbeiten, damit die Tatsache an ihrer Stelle steht): die Grenze für
+  Fähigkeiten mit Wirkzeit gehört in die Webregel, danach verweist W1 nur noch; die Spurzeile „rotation" (A490) gehört
+  nach Konzept 03. Nach Konzept 21: die Wiederholung „jede Kette genau eine Kombo“ wird ein Verweis auf „Ketten: Rally und
+  Rallying Cheer tragen die Kette weiter“.
+- *Eigener Fehler:* Konzept 01 führte selbst gebildete deutsche Namen (Wellenverwandtschaft, Bestienverwandtschaft,
+  Matschkuchen, Astralfeuer, Astralseele, Umbralherzen, Donner, Geshunpest, Eichhörnchen, Drache, Lamm) und gemischt
+  englisch-deutsche Begleiternamen; ersetzt durch die Namen des Blatts oder den englischen Bezeichner. Quelling Wave stand
+  an zwei Stellen mit gegensätzlicher Aussage. In der Berichtigung zerriss ein Skript die Listen unter „Ketten“ (*Grund*
+  als Listenpunkt, doppelte Leerzeilen), stand Zweig 2 des Kompasses doppelt und hieß es zuerst „ein absichtliches Glied
+  weniger“ statt „mindestens ein“; im neuen Anforderungsabschnitt standen zuerst eine Vorgabe ohne Beleg („umfassende
+  schadensrotation“ für die Ketten, A886 entstand aus einem TODO-Punkt), A358 statt A486 für W2, eine selbst abgeleitete
+  Belegung „vor einem Rudel Schaden“ und ein Verweis „RSR am Code“ auf einen Unterpunkt statt auf seinen Titel. Alle am
+  Konzept berichtigt, bevor sie committet wurden.
+- *Widerruf:* C272.
+- *Verweise aus dem Code:* Zwei Kommentare (`BLU_Reborn.cs`, `BlueMageRotation.Jobs.cs`) nannten den alten Titel
+  „Matschkuchen und Reinemachen“; `check_concept_refs.py` schlug an. Nachgezogen ist nur der Titeltext, sonst nichts am
+  Code.
+- *Für Schritt 3 vorgemerkt:* ob *Brechende Welle* nur ohne Stärkung greift; wie viele Ladungen des Schildansturms
+  Upstream (8f258dbc5) ohne Begleiter draußen zurückhält und wofür; die Blaumagier-Leiter ist am Code nicht erhoben; ob
+  die Webregel die Wirkzeit der Hörner rechnet; ob RSR das Wetter für Pitsche, patsche liest.
+- *Prüfgrad:* statisch am Text; `check_doc_currency.py --strict`, `check_md_tables.py`,
+  `check_concept_identifiers.py --strict` und `run_ci_checks.py` grün.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
@@ -35142,3 +35191,4 @@ geben den Stand vom 14.10.2026 wieder.
 | C269 | A589 und Konzept 21 K5 (05.11.2026): „Auf Brett 1 sind nur Milbenbrut und Sukkubus-Ritterin für Stun offen“ | Widerrufen in A1120: „Milbenbrut“ ist kein Spielname; gemeint ist das Schattenmilben-Ebenbild (BNpcName 14537). | Konzept 21 K5 |
 | C270 | A800 (14.11.2026): „rund 0,36 Punkte je LP … Die Regel, Gegenstände bei erhaltenem Bonus liegen zu lassen (A695, A712), ist damit belegt; keine Änderung“ | Widerrufen in A1122: 0,36 ist der Durchschnitt samt Kappung, nicht die Steigung (Brett 2 0,60 je LP, A1011); eine Heilung der halben LP brächte rund 1.020 gegen 750. | Konzept 21, K15 |
 | C271 | A704 (11.11.2026): Schutz und Elementschutz „beide verwirkten Sparsamkeit“ in seinen Läufen vom 11.11.2026 | Widerrufen in A1122: Sparsamkeit war in jedem dieser Läufe schon vor dem ersten Kampf mit dem Sand der Zeit verloren (A689); die Läufe belegen den Fall ohne diesen Verlust. | Konzept 21, K15 |
+| C272 | A506 (03.11.2026) und A507: „Mondflöten-Fenster mit Burst +3035 Potenz“ | Widerrufen in A1133: Die Zahl steht ohne Herleitung; Konzept 01 führt die Angabe der Blue Academy, rund +5.000 Potenz je Fenster mit Burst gegen −840 ohne. | Konzept 01, „Synergien aus den Wirktexten“ |

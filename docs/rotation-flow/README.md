@@ -8,7 +8,7 @@ stünde hier ein zweites Mal und würde altern.
 
 | Konzept | Leitfrage |
 |---|---|
-| [`01-jobs.md`](01-jobs.md) | Welche Dispatch-Slots belegt welcher Job, und wie ist sein Ablauf gebaut? |
+| [`01-jobs.md`](01-jobs.md) | Was gilt für jeden einzelnen Job – welche Dispatch-Slots er belegt, wie sein Ablauf gebaut ist und jede Regel, die nur für ihn gilt? |
 | [`02-groups.md`](02-groups.md) | Was ist innerhalb einer Rollengruppe (Heiler, Tanks, Nahkämpfer, Fernkämpfer, Magier) gleich, ähnlich, verschieden? |
 | [`03-universal.md`](03-universal.md) | Was gibt die zentrale Maschinerie allen Jobs vor — und in welcher Reihenfolge? |
 | [`04-concept.md`](04-concept.md) | Welcher strukturelle Umbau war beschlossen, was davon ist erledigt? |

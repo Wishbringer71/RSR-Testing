@@ -364,7 +364,7 @@ public sealed class BLU_Reborn : BlueMageRotation
 		}
 
 		// Deep Clean turns each enemy under the own Begrimed into a stack of Regen; Peat Pelt lays Begrimed on a pack for the
-		// tank (concept 01, "Matschkuchen und Reinemachen", A942).
+		// tank (concept 01, "Mjam Mjam Matschkuchen und Großes Reinemachen", A942).
 		if (DeepCleanPvE.CanUse(out act))
 		{
 			return true;

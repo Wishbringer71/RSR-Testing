@@ -305,7 +305,7 @@ public partial class BlueMageRotation
 	}
 
 	/// <summary>
-	/// Whether Peat Pelt opens a Deep Clean for the tank (concept 01, "Matschkuchen und Reinemachen", A942): Deep Clean in
+	/// Whether Peat Pelt opens a Deep Clean for the tank (concept 01, "Mjam Mjam Matschkuchen und Großes Reinemachen", A942): Deep Clean in
 	/// the set and at level, Peat Pelt reaching more than one enemy, and Spick-and-span missing or ending before both land.
 	/// </summary>
 	/// <param name="pelt">Peat Pelt, asked after its <c>CanUse</c> chose its targets.</param>

@@ -620,15 +620,24 @@ Legen; die Mondflöte nimmt das erste lohnende Fenster statt des besten; der Ran
 Schallwelle schlagen, ist nicht festgelegt; ein kritischer Direkttreffer lehrt „untot“. Im Kampf: der Tank ohne
 Drachenkraft vor dem Tankbuster, ein Gegner aus dem Rudel gestoßen, Schaden über Zeit ohne den Zuschlag des Fensters,
 Heiligenstrahl mit 100 statt 210; Quasar (gleiche Abklingzeit wie Gewissenstritt, 300, ohne Bewegung) bleibt
-ungenutzt. Nächster Schritt: je Lage Loop mit Rechnung aus den Wirktexten, in Schritt 3 gegen
+ungenutzt; das Fenster der Mondflöte zählt Pitsche, patsche unter Regen mit 500 statt 1000. Nächster Schritt: je Lage Loop mit Rechnung aus den Wirktexten, in Schritt 3 gegen
 den Code. Konzept 01, Blaumagier.
 
-### Beastmaster: Quelling Wave ohne Buff · N
+### Konzept 01: Optionen und Falsifikation für eingreifende Regeln · N
 
-Ohne Buff zum Auflösen ersetzt Quelling Wave in Nahkampfreichweite einen Kombo-GCD (im Mittel 420 Potenz, 9,3 TP)
-durch 350 Potenz und 10 TP, rund 70 Potenz Verlust je Einsatz. Nächster Schritt: Loop, ob der TP-Zugewinn einen Grund
-trägt; sonst ohne Buff nur außerhalb der Kombo-Reichweite. Konzept 01, Beastmaster, „Geprüft am 03.11.2026“.
+Für Kardia, Deployment Tactics, Mana-Brunnen, die Blaumagier-Regeln aus A940 bis A946 sowie W1 bis W4, C1 bis C3 und
+R1 des Beastmasters fehlen Optionen mit Nullvariante oder die Falsifikation. Im Kampf: Eine Regel, deren Alternativen
+nie gerechnet wurden, kann eine bessere übersehen, etwa wen Kardion heilt oder wann ein Horn den GCD verschiebt.
+Nächster Schritt: je Regel Optionen, SWOT im Kampf und die drei Hypothesen nachtragen; Messwege der Anforderungen, die
+unbelegt sind, festlegen. Konzept 01, „Anforderungen und tragende Annahmen“.
 
+### Beastmaster: Brechende Welle ohne Stärkung · N
+
+Brechende Welle ohne Stärkung zum Entfernen ersetzt in Nahkampfreichweite einen Kombo-GCD und kostet dort rund 70
+Potenz je Einsatz; sie gehört nur dorthin, wo kein Glied der Axtkombo das Ziel erreicht. Ob die zweite Zeile hinter der
+Axtkombo (Upstream 2fe925f41) nur dort greift, ist unbelegt. Nächster Schritt: in Schritt 3 am Code klären; greift sie
+auch in Reichweite, nur außerhalb der Kombo-Reichweite zulassen. Konzept 01, Beastmaster, „Bestienkönnen nach Borgen“,
+*Brechende Welle*.
 ### Beastmaster: offene Lagen beim Anfreunden und bei der Hornbelegung · N
 
 Konzept 01 nennt offene Lagen: Der Einbruch des Gebiets zählt Kills fremder Spieler und macht A2 dann zu „sofort
@@ -661,7 +670,9 @@ Schritt: je Lage Loop mit Rechnung, W1 an den Mitschnitten vom 11. und 14.11.202
 
 Der Schildansturm geht ab Werk mit jeder Ladung als Schaden; seine Vorgabe vom 20.11.2026 lässt Anstürme mit Ladungen
 nur hinter einer Option zu, weil die Ladung für den Weg zum nächsten Rudel fehlt, seine Vorgabe vom 04.11.2026 verlangt
-den Schildansturm auf das Rudel. Im Kampf: nach einem Rudel keine Ladung für den Weg. Nächster Schritt: Vorlage an ihn
+den Schildansturm auf das Rudel. Upstream (8f258dbc5) hält ohne Begleiter draußen auf einen Gegner Ladungen zurück; wie
+viele und wofür, ist unbelegt und gehört in dieselbe Frage. Im Kampf: nach einem Rudel keine Ladung für den Weg.
+Nächster Schritt: Upstreams Halten in Schritt 3 am Code erheben, dann Vorlage an ihn
 nach dem Loop (Problem, Empfehlung, Begründung, Plateau), nach Abarbeitung des TODO. Konzept 01, Beastmaster, W5.
 
 ### No-casting debuffs: nur gelistete Status, Wirkung beim Ablauf, 3 s und Auto-Angriffe · N
