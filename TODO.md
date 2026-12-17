@@ -135,6 +135,30 @@ Ort: `TankbusterTable.PredictedShare`, Kandidaten des Plans.
 Nächster Schritt: am Code messen, auf welchem Gegner P die Debuffs liest; Debuffs nur am Wirkenden; Code in Schritt 3.
 Konzept 09, „Die Rechnung“.
 
+### Urflackern: kritischer Schadensausteiler verliert gegen einen ungemessenen Tankbuster · N
+
+Der Krieger hält Urflackern für einen nur möglichen Tod am ungemessenen Tankbuster zurück, und ein Schadensausteiler,
+der am nächsten Treffer sicher stirbt, bekommt es nicht; seine Ordnung stellt die Gefährdung vor die Rolle.
+Ort: `WAR_Reborn.WinsTriageOverWarrior`.
+Nächster Schritt: Triage nach Konzept 09 („Die Triage: wer verzichtet, wenn beide es brauchen“); Code in Schritt 3.
+Konzept 09, „Die Triage: wer verzichtet, wenn beide es brauchen“.
+
+### Doppelter Tankbuster: Hilfe nach der Zahl der Wirkungen statt nach dem Schutz · N
+
+Bei einem Tankbuster auf beide Tanks geht die Hilfe an den Tank mit einer großen Minderung statt an den mit zwei
+kleinen, die zusammen weniger schützen.
+Ort: `LeastProtected`.
+Nächster Schritt: Schutz rechnen wie im Plan; Code in Schritt 3.
+Konzept 09, „Hilfe für das Ziel eines Tankbusters“.
+
+### Urflackern: Unverwundbarkeit, die vor dem Zufügen endet, gilt als Deckung · N
+
+Läuft Holmgang zwischen Wirkbeginn und Zufügen des Tankbusters ab, gibt der Krieger Urflackern ab und steht ohne
+Urimpuls und ohne Untergrenze am Treffer.
+Ort: Zurückhaltung von Urflackern (`NeedsBloodwhettingHimself`).
+Nächster Schritt: Restzeit gegen Ende des Wirkens samt Wartezeit; Code in Schritt 3.
+Konzept 09, „Krieger: Urimpuls für sich oder Urflackern für andere“.
+
 ## Offene Arbeit
 
 ### Herkunfts-, Fassungs- und Datumsangaben in den Regeln
@@ -777,6 +801,47 @@ Nach zwei ausgebliebenen Tankbuster-Abständen gilt der Kampf als weitergegangen
 Ort: `TankbusterForecast.NextOnPlayerIn`.
 Nächster Schritt: Grenze aus der Streuung der gemessenen Abstände ableiten; Code in Schritt 3.
 Konzept 09, „Ohne Heiler: den eigenen Tod hinauszögern“.
+
+### Gemeldeter Treffer: Unverwundbarkeit auch bei kleinem Überschuss · N
+
+Übersteigt ein gemeldeter Treffer LP und Barriere nur knapp, verbraucht der Tank seine Unverwundbarkeit (240 bis
+420 s), wo ein kürzeres eigenes Mittel ihn vielleicht getragen hätte.
+Ort: `CustomRotation.InvulnerabilityAgainstReportedDeath`.
+Nächster Schritt: am Mitschnitt messen, ob ein nach der Meldung gedrücktes Mittel vor dem Zufügen landet; Code in
+Schritt 3.
+Konzept 09, „Ein gemeldeter Treffer, der tötet“.
+
+### Gemeldeter Treffer: Ende eines nie bestätigten Eintrags · N
+
+Ob ein nie zugefügter gemeldeter Treffer nach dem Größeren aus GCD und gemessenem Maximum endet oder ab der ersten
+Messung nach dem Maximum allein, entscheidet, ob ein früher Eintrag vor seinem Zufügen verfällt.
+Ort: `ReportedDamage`.
+Nächster Schritt: Code in Schritt 3 gegen das Größere aus beiden.
+Konzept 09, „Ein gemeldeter Treffer, der tötet“.
+
+### Urflackern im Pull: Urimpuls fehlt dem Krieger · N
+
+Im Pull geht Urflackern an ein nicht kritisches Mitglied unter der Heilschwelle, und Urimpuls fehlt dem Krieger 25 s
+am Pull.
+Ort: `NeedsBloodwhettingHimself`, `TankPullOnPlayer`.
+Nächster Schritt: Bedarf (c) bauen; Code in Schritt 3.
+Konzept 09, „Die Triage: wer verzichtet, wenn beide es brauchen“.
+
+### Urflackern: Ziele unter wirkungsloser Heilung ausgeschlossen · N
+
+Unter Fluch des Drachen und Chaoserde bekommt ein Mitglied kein Urflackern, obwohl Minderung und Barriere dort wirken
+könnten.
+Ort: Zielfilter von Urflackern, `HealingIneffectiveStatus`.
+Nächster Schritt: am Spiel belegen, ob die Barriere dort entsteht; Code in Schritt 3.
+Konzept 09, „Krieger: Urimpuls für sich oder Urflackern für andere“.
+
+### Krieger: unter Holmgang und unter 30 % keine Einzelabwehr · N
+
+Endet Holmgang bei 1 LP, trifft das Rudel den Krieger ohne Verdammnis und Schutzwall, weil sie unter Holmgang nicht
+fielen; die 30 % sind ohne Herleitung.
+Ort: `WAR_Reborn.DefenseSingleAbility`.
+Nächster Schritt: Minderung, deren Wirkdauer Holmgangs Ende überdauert, nach dem Verlauf zulassen; Code in Schritt 3.
+Konzept 09, „Wie RSR sie nutzt, und was davon richtig ist“.
 
 ### Begegnungsspezifische Sonderfälle von Upstream ungeprüft · N, U
 

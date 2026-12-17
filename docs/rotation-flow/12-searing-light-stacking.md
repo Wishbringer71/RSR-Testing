@@ -567,7 +567,7 @@ Anlauf von Crimson Cyclone in eine Burstphase hinein ist ein Positionsrisiko, da
 nicht rechtfertigen. Titan ist sicher, erlaubt Bewegung und kostet drei Potenz Schaden je Zyklus.
 
 **Drei Einstellungen ordnen die Wahl.** `PreferTitanWhileMoving` zieht in `SummonPrimals` Titan bei Bewegung vor,
-unabhängig von der eingestellten Reihenfolge; ab Werk an (seine Regel für Voreinstellungen).
+unabhängig von der eingestellten Reihenfolge; ab Werk an (der im Kampf sinnvollere Wert, seine Vorgabe vom 29.09.2026).
 `PreferIfritWhileCycloneCanFollow` (Fork, ab Werk an, A499) nimmt danach Ifrit zuerst, solange Crimson Cyclone sofort
 folgen darf – im Stehen oder mit „Use Crimson Cyclone when moving", Ziel innerhalb der Grenze des Zyklons –, nicht unter
 Searing Light und nicht mit „Use Crimson Cyclone at any range". Grund: Als letzter Primal verlor Ifrit Zyklon und

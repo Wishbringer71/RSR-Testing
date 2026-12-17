@@ -416,7 +416,7 @@ Wirktexte 37009 und 16535); ein zurückgehaltener GCD fällt sonst auf Einzelzie
 | nur solange die Betäubung noch landen könnte (`headroom`) | mit der Betäubungsimmunität endet die Rückhaltung für den Rest des Pulls |
 | nur solange die Barriere die Wirkzeit überdauert (`WillStatusEnd` gegen `Info.CastTime`) | eine auslaufende Barriere ist kein Wartegrund |
 
-Die Regel steht hinter `HoldHolyForBlackestNight`, ab Werk an (seine Regel für Voreinstellungen, 29.09.2026). `StatusHelper.FullAbsorbRewardStatus`
+Die Regel steht hinter `HoldHolyForBlackestNight`, ab Werk an (der im Kampf sinnvollere Wert, seine Vorgabe vom 29.09.2026). `StatusHelper.FullAbsorbRewardStatus`
 führt nur The Blackest Night: Jede andere Barriere ist reiner Schutz, bei dem ein unverbrauchter Rest
 ein gutes Ergebnis ist — nur hier ist der vollständige Verbrauch die Bedingung einer Belohnung.
 
@@ -593,8 +593,8 @@ Arts immer. Den Fall „Dark Arts liegt an, während die Barriere noch läuft" b
 
 **Was die Messung trägt.** Ob der Strom die Verbrauchsrate erreicht, misst die Regel selbst (`StreamWouldBreakBarrier`,
 „Sachstand“, A340), statt es an der Gegnerzahl anzunehmen; ob die Barriere dann brach, schreibt `DefenseTrace.log` je
-Barriere. Voreinstellung ist die bedingte Stufe mit Notfall (seine Regel für Voreinstellungen,
-29.09.2026: der im Kampf sinnvollere Wert): Sie behält die 3000 MP für Treffer, die die Barriere füllen, und der Notfall
+Barriere. Voreinstellung ist die bedingte Stufe mit Notfall (der im Kampf sinnvollere Wert, seine Vorgabe vom
+29.09.2026): Sie behält die 3000 MP für Treffer, die die Barriere füllen, und der Notfall
 unter der Gesundheitsschwelle bleibt. Ob sie im Ergebnis besser abschneidet als `WheneverDefensesOpen`, ist unbelegt;
 den Vergleich liefern die Spurzeilen über mehrere Pulls.
 

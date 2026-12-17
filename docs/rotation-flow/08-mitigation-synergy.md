@@ -204,7 +204,7 @@ der nicht verzögert (`EnoughWeaveTime`), wie das zeitgesteuerte Feint (A409).
 
 **Barde, Pictomancer, Tänzer:** Deren Einstellung „Prevent the use of defense abilties during burst" sagt
 ohne Ausnahme „verhindern"; ihr Text bindet, die Schranke greift dort deshalb nicht. Sie steht ab Werk
-**aus** (A283), nach seiner Regel für Voreinstellungen und seiner Spielweise: Die Abwehrpfade laufen nur für einen
+**aus** (A283), als der im Kampf sinnvollere Wert (seine Vorgabe, 29.09.2026) und nach seiner Spielweise: Die Abwehrpfade laufen nur für einen
 angekündigten oder gemessenen Treffer, die Flagge ist also das Wahrscheinlichkeitsmaß. Die Einstellung verwirft
 genau diese Treffer im Burst, allein für Schaden. Der Preis von Troubadour, Shield Samba, Tempera und Addle im
 Burst ist ein Einschub, der Gewinn des Haltens Schaden im Promillebereich. Ausgeschlossen: die Einstellung an
@@ -506,7 +506,7 @@ herzugeben. Barrieren vor dem Treffer kommen über die Abwehrkette, nicht über 
 | Schalter | Frage | Stand |
 |---|---|---|
 | `Skip mitigation for small area casts` | Öffnet der Treffer die Abwehrkette? | **an** als Vorgabewert |
-| `Heal ahead of an announced area cast` | Wird vor dem Treffer geheilt? | **an** als Vorgabewert (seine Regel für Voreinstellungen, 29.09.2026) |
+| `Heal ahead of an announced area cast` | Wird vor dem Treffer geheilt? | **an** als Vorgabewert (der im Kampf sinnvollere Wert, seine Vorgabe vom 29.09.2026) |
 
 **Beide Fragen lesen dieselbe gemessene Größe (A99–A102, Konzept 13), an verschiedenen Linien.** Die Minderung
 fragt, ob der Treffer jemanden unter die Flächenheilschwelle drückt (`DataCenter.AnnouncedHitDropsAnyoneBelow`,

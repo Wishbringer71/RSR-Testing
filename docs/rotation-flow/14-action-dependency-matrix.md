@@ -165,7 +165,7 @@ beendet es seinen eigenen Kanal also mit dem nächsten GCD oder der nächsten F�
   letzten 0,6 s, in denen das Signal schon losgelassen hat); danach beendet die nächste Aktion den
   Kanal. So verlangt es der Einstellungstext von „Don't break Passage of Arms" („is up for AoE mitigation"). Der Treffer ist angekündigt,
   die Wahrscheinlichkeit also hoch; die Sperre kostet GCDs bis zum Treffer — das trägt seine
-  Präzisierung, und ab Werk an steht sie nach seiner Regel für Voreinstellungen (A250). Ohne Sperre
+  Präzisierung, und ab Werk an steht sie als der im Kampf sinnvollere Wert (seine Vorgabe, 29.09.2026; A250). Ohne Sperre
   schützt die Aktion niemanden, wenn der Treffer nach RSRs nächster Aktion landet — spätestens nach
   einem GCD —, und ihre Abklingzeit ist verbraucht. Ohne die Frage nach dem Treffer hielte der GCD-Pfad,
   bis eine Fähigkeit den Kanal beendet — bis zu 18 s ohne GCD, der Fall seines Extrembeispiels (A164).

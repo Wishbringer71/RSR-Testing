@@ -33462,6 +33462,52 @@ auch für einen Schadensausteiler“ (B4), „Pull-Rückhaltung: Linie ab Werk n
   Action 7531, 44, 36923, 3636, 36927, 16148, 36935, 7382, 3638 (Abklinggruppen); Trait 209 (Oath Mastery: „Increases
   Oath Gauge by 5 each time an auto-attack lands.“). Archiv A267, A359.
 
+### A1107 · Alle Konzepte einzeln auf Fehler geprüft, Schritt 1: Konzept 09, 2. Teil (17.12.2026)
+
+Bericht K09b (Zeilen 848–1506 vor den Verschiebungen aus A1106): 21 Befunde, 2 hoch, 8 mittel, 11 niedrig, jeder an
+der Quelle nachgeprüft und eingearbeitet. Neu im TODO unter Defekte: „Urflackern: kritischer Schadensausteiler verliert
+gegen einen ungemessenen Tankbuster“, „Doppelter Tankbuster: Hilfe nach der Zahl der Wirkungen statt nach dem Schutz“,
+„Urflackern: Unverwundbarkeit, die vor dem Zufügen endet, gilt als Deckung“; unter Offene Arbeit: „Gemeldeter Treffer:
+Unverwundbarkeit auch bei kleinem Überschuss“, „Gemeldeter Treffer: Ende eines nie bestätigten Eintrags“, „Urflackern
+im Pull: Urimpuls fehlt dem Krieger“, „Urflackern: Ziele unter wirkungsloser Heilung ausgeschlossen“, „Krieger: unter
+Holmgang und unter 30 % keine Einzelabwehr“.
+
+- *Hoch:*
+  - Triage des Kriegers: Ein kritischer Schadensausteiler verlor gegen einen ungemessenen Tankbuster, begründet mit
+    „seiner Rollenordnung“. Seine Ordnung (Konzept 07) stellt die Gefährdung vor die Rolle; die Zeile des Tanks wendet
+    „sicher vor möglich“ an, die des Schadensausteilers nicht. Die Tabelle ist meine Ableitung (A226, „die Regel folgt
+    seiner Ordnung“), deshalb als Offen mit Konstruktion und Preis geführt, nicht als seine Entscheidung.
+  - Mehrtreffer-Tankbuster in der Hilfe-Rückhaltung: „höchster Einzeltreffer“ stand gegen „Summe des Casts“ im selben
+    Abschnitt und im Plan (A454). Berichtigt auf die Summe; die Begründung aus seinen 74 Messungen schloss aus
+    seinen Mitschnitten auf das Spiel.
+- *Mittel:*
+  - Preis der Meldungsregel: Eine Barriere, die die Meldung abzieht, verzögert die Regel nur; Fehlauslöser sind
+    Heilung oder Barriere nach der Meldung. Berichtigt.
+  - „Nichts anderes hilft mehr“: ein eigenes Mittel kann einen kleinen Überschuss decken; Offen.
+  - Ende eines nie bestätigten Eintrags: zwei Lesarten; das Größere aus GCD und Maximum als Anforderung, Offen.
+  - Regel 5: Der Rückfall „Holmgang bei der Notschwelle“ trägt bei einem Treffer über der Maximalgesundheit nicht; der
+    Rückfall ist die Meldungsregel. Das Zitat „one of Rampart or your 40 % cooldown, plus your short cooldown“ steht in
+    keinem der vier Basic Guides von The Balance (C261); ersetzt durch deren Stapeltabelle.
+  - Fehlzuordnung des Tankbusters: nicht „vorsichtig“, sie kostet den Getroffenen; berichtigt mit Preis.
+  - `LeastProtected` zählt Wirkungen statt Schutz; Offen.
+  - Schritt 0 der Einzelabwehr (unter Holmgang und 30 %) von Upstream ohne Bewertung; Offen.
+  - Pull ist kein Bedarf für Urimpuls gegenüber Urflackern; Offen.
+- *Niedrig:* Superbolide als Preis des Fehlauslösers (halbe maximale LP); Verhängnis: nur der Heilanteil hilft;
+  wirkungslose Heilung ausgeschlossen, obwohl Minderung wirkt (Offen); Herz des Korunds gegen Urflackern; Deckung durch
+  eine Unverwundbarkeit nur bis zum Zufügen (Offen); Zielfilter mit zwei GCDs; Abstand 62 bis 77 s und vier statt
+  fünf Tankbuster; Heilbonus von Schutzwall erst ab Stufe 94; „seine Regel für Voreinstellungen“ durch ihren Inhalt
+  ersetzt (der im Kampf sinnvollere Wert, 29.09.2026) – als Klasse auch in Konzept 08, 10, 12 und 14 – und der
+  Verweis auf das widerlegte A201 (C115) gestrichen; Beispiel einer Angriffswelle auf einen einzelnen Treffer
+  berichtigt; Living Dead fängt nur mit Heilung in Walking Dead.
+- *Für Schritt 3 vorgemerkt:* ob `ReportedDamage` das Größere aus GCD und Maximum nimmt; ob die Hilfe-Rückhaltung
+  die Summe des Casts liest; `WinsTriageOverWarrior`, `LeastProtected`, die Zurückhaltung von Urflackern bei
+  ablaufender Unverwundbarkeit und im Pull; Schritt 0 von `WAR_Reborn.DefenseSingleAbility`.
+- *Quellen, am 17.12.2026 selbst gelesen:* The Balance, Warrior Basic Guide (HTML als Text durchsucht: „Stacking
+  Cooldowns“ mit „The 40s“, „The 60s“, „The 80s“, „Kitchen Sink“; „Rampart Affects incoming heals (lv94 trait)“; das
+  Zitat aus A243 nicht gefunden, ebenso nicht in den Basic Guides von Dunkelritter, Paladin und Revolverklinge);
+  xivapi v2 Trait 639 „Enhanced Rampart“, Stufe 94, deutsch „Verbesserter Schutzwall“, TraitTransient 639; Action-
+  Transient 7531; Archiv A226, A227, A243, C115; Konzept 07, „Reinigung oder Heilung“.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
@@ -33877,3 +33923,4 @@ geben den Stand vom 14.10.2026 wieder.
 | C258 | A1076 (16.12.2026) und meine Berichte an ihn vom 16.12.2026: `review_rounds.json` werde nach Projektregel nie committet | Widerrufen in A1083: Eine solche Regel gibt es nicht. Das Register ist laut `review_once.py` versioniert; die echte Runde für Konzept 07 ist jetzt committet, die zwei falschen Einträge sind entfernt | — |
 | C259 | A603 (06.11.2026): ein DoT vor seiner Zeit lege seine MP je MP mindestens so gut an wie der Füller im Stand, solange R ≤ D/2 („MP nie schlechter angelegt als im Stand“) | Widerrufen in A1090: Die Bilanz ließ die MP des Füllers aus, der im Stand an die Stelle der ersparten Erneuerung tritt; bei gleichen MP kostet der frühe DoT immer die vollen MP eines GCD und bringt (D − R)/D eines Füllers, je MP also stets weniger als der Füller im Stand | Konzept 03, C6, „Ein DoT vor seiner Zeit“ |
 | C260 | A688 (11.11.2026): mit dem Höchstwert fielen beide Tablitauren „in rund 3,5 s, gut innerhalb von 8,7 s“ | Widerrufen in A1092: Die Zahl folgt aus den genannten Werten nicht; der Rest beider (höchstens 698 + 526 LP) fällt bei 570 LP/s in gut 2 s, bei 155 LP/s in knapp 8 s – beides innerhalb von 8,7 s | Konzept 03, „Tötungsregeln: zuerst, gemeinsam, erst danach“ |
+| C261 | A243 (02.10.2026): The Balance empfehle je Tankbuster „one of Rampart or your 40 % cooldown, plus your short cooldown“ | Widerrufen in A1107: Das Zitat steht in keinem der Basic Guides der vier Tanks (gelesen 17.12.2026); der Warrior Basic Guide ordnet Verdammnis allein unter „The 40s“ und Verdammnis mit Schutzwall unter „The 60s“ | Konzept 09, „Die Regeln je Fähigkeit, mit Grund“ |
