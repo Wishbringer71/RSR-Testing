@@ -34146,6 +34146,72 @@ der rohen Last statt mit Nettoverlust und Senke“.
   41fdd13e1); Konzept 21, K1 über alle Schadensquellen, K13 „Eine Skala für Ausrüstung und Gegenstände“, „Wirkungen
   außerhalb der Skala“.
 
+### A1122 · Alle Konzepte einzeln auf Fehler geprüft, Schritt 1: Konzept 21, 3. Teil (17.12.2026)
+
+Konzept 21, K15 (Punkte der Bewertung), K14-Kopf, K13 (Schatz) und „Horn der Rückkehr“. 16 Befunde: 3 hoch, 6 mittel,
+7 niedrig; alle an der Quelle geprüft und eingearbeitet. Neu im TODO: Defekte „Crucible: Heilung am Ende gegen einen
+erhaltenen Gegenstandsbonus nach der gelernten Steigung“, „Crucible: Unversehrte Bestien setzt Sparsamkeit ohne
+Ankunftswahrscheinlichkeit ein“, „Crucible: Augentropfen gegen Blind kosten Sparsamkeit ohne Sicherheitsgewinn“,
+„Crucible: Horn der Rückkehr verwirkt Sparsamkeit ohne Abwägung“; offene Arbeit „Crucible: Schutz nach Plan wiegt die
+Senke statt des Fangwerts“, „Crucible: Horn im Schatz vor einem zweiten Leben“.
+
+- *Hoch:*
+  - Wert der Rest-LP: Drei Stellen nannten ihn „rund 0,36 je LP (A800)“, eine „unbelegt“; gemessen sind Steigungen je
+    Brett (1,04, 0,60, 0,238 Punkte je LP, unter einer Schwelle 0; „Alle Brettläufe in seinen Mitschnitten“, A1011).
+    0,36 ist der Durchschnitt 764/2.099 samt Achsenabschnitt der Kappung (764 − 0,60 × 2.099 = −495), nicht die
+    Steigung. Mit ihr übersteigt eine Heilung der halben LP auf Brett 2 den Bonus (773 + 250 gegen 750 und 1.000).
+    Stellen berichtigt; die Regel, die Heilung zurückzuhalten, offen mit Preis (Konstruktion: Punkte nach der Steigung
+    mal Ankunftswahrscheinlichkeit gegen die Boni). Widerruf C270.
+  - Ungemessener Kampf: Grundsatz und Test machten jeden ungemessenen Kampf zum unbekannten Weg; nach A799 zählt ein
+    ungemessener Kampf vor dem Endkampf so schwer wie der schwerste gemessene, unbekannt bleibt nur ein ungemessener
+    Endkampf oder ein Brett ohne Messung. Beide Stellen gefasst, Preis genannt; die Beispiele vom 14.11.2026 (Sand der
+    Zeit vor Kampf 8, Feder im Endkampf) als Fälle vor der Behebung gekennzeichnet; der Verweis „wie im Laden (K13)“
+    auf K10 berichtigt.
+  - Auffüllen nannte als Auslöser den letzten GCD; der Vorlauf (A908) beginnt Heilgegenstände plus einen GCD vor dem
+    Ende. Als eine Regel gefasst (Vorlauf, größter ohne Überheilung, im letzten GCD der kleinste bis 100 %); der Grund
+    für „nichts im letzten GCD“ bei Bonus von „der Bonus wiegt mehr als die 250“ auf die verspätete Heilung gestellt;
+    Gegenthese (1) „innerhalb des Vorlaufs“.
+- *Mittel:*
+  - Unversehrte Bestien bei stehender Sparsamkeit: 1.000 gegen 750 ohne Ankunftswahrscheinlichkeit; lohnt erst über
+    75 %, und im selben Fenster kamen zwei von drei Heilungen zu spät. Gegenthese (2) galt nur ohne Bonus; Preis
+    ergänzt, offen mit Preis.
+  - Blind als unmittelbare Gefahr in Sparsamkeit gegen den Laden („Blind (5381, 5389) nicht: Es senkt nur deine
+    Trefferquote“, Commit ddd08d109; die Stelle in K15 stammt aus 3edfe26b3, A689); offen mit Preis.
+  - Beispiel vom 11.11.2026: Grimoire und Mittel „kosteten Sparsamkeit“, die in denselben Läufen schon mit dem Sand der
+    Zeit verloren war (A689). Berichtigt: Die Läufe belegen den Fall, den das Zurückhalten des Sands erst herstellt.
+    Widerruf C271 für A704.
+  - Regel 1 nannte den Endkampf als Ziel „wo er am meisten fängt“, plant aber nach der tiefsten Senke; auf Brett 1 geht
+    der Schutz so in Kampf 3 (roh 22 %) statt im Endkampf (roh 60 %). Wortlaut auf die Senke gefasst, Grund und Preis
+    genannt, offen mit Preis (Konstruktion: Senke nur bei Gefahr, sonst Fangwert wie im Laden).
+  - Horn der Rückkehr: Nutzung ohne Bedingung zu den Gegenstandsboni, obwohl das Horn ein „Crucible Item“ ist
+    (`XBMItem` 96) und Sparsamkeit „ohne ein Bändigerutensil zu benutzen“ verlangt (`XBMScoreBonus` 15); offen mit
+    Preis.
+  - K13 zählte Rauchbombe und Feiglingsmesser mit der Last der Gegnerkämpfe, der Laden nur mit dem Teil des
+    Netto-Bedarfs über LP und Heilung; die Ladenstelle ist die neuere (A709, A805 gegen A671). K13 auf den Laden
+    gefasst.
+- *Niedrig:*
+  - Regel 1 „wie im Endkampf“: Das Mittel gegen physische Angriffe wartet in einem geplanten Kampf auf den
+    angekündigten Treffer (A910); berichtigt.
+  - Geizhals-Gegenthese verwies auf „Gegenthese 1“ von Sparsamkeit (Gift); den Preis an der Stelle ausgeschrieben.
+  - Schlaflose Nächte: Preis eines gefallenen Begleiters 250 (1.000 gegen 750), nicht 1.000; der Gefallene fehlt bis
+    zum Horn. Berichtigt.
+  - Lauf 3 vom 11.11.2026 mit dem Stand nach der Rast und der rohen Last begründet; neu mit 83 % vor der Rast gegen
+    12 + 40 = 52 % nach dem Modell.
+  - Futter: erlittener Schaden −5 bis −35 % (`XBMItem` 177 Onion Simular −5 %), nicht −10 bis −35 %.
+  - Horn im Schatz „vor jedem anderen Angebot“ gegen K13 „dieselbe Rangfolge wie im Laden“ (zweites Leben zuerst);
+    der Geizhals-Vorbehalt auf den Laden eingegrenzt, die Rangfolge offen mit Preis. Verweis „(oben)“ in K13 auf den
+    Titel gestellt.
+  - Merchant's Eye vor dem Endkampf gegen Regel 2 („der Endkampf zählt nicht“): Ob der Endkampf Marken gibt, ist
+    unbelegt; Messweg und Grund ergänzt.
+- *Für Schritt 3 vorgemerkt:* ob `CarriesToFinal` und die übrigen Leser des Tests einen ungemessenen Kampf vor dem
+  Endkampf wie `WorstAhead` als schwersten gemessenen zählen; wann das Auffüllen ohne Bonus den größten und wann den
+  kleinsten Gegenstand nimmt; womit die Heilung am Ende gegen den Bonus rechnet; ob Augentropfen gegen Blind unter
+  Sparsamkeit gehen; ob die Horn-Nutzung die Gegenstandsboni prüft; welche Rangfolge der Schatz dem Horn gibt; wie der
+  Schatz Rauchbombe und Feiglingsmesser zählt; nach welchem Maß Regel 1 plant.
+- *Quellen, am 17.12.2026 selbst gelesen:* Konzept 21 (K15, K14, K13, Horn, „Alle Brettläufe in seinen Mitschnitten“);
+  `archive.py show` A689, A704, A799, A800; xivapi v2 `XBMItem` 96, 100, 101, 169, 177, `XBMScoreBonus` 15 (Typen und
+  Wirktexte aus dem Prüfbericht, Futter- und Typwerte selbst abgerufen); `git log -S` zu den Blind-Stellen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
@@ -34570,3 +34636,5 @@ geben den Stand vom 14.10.2026 wieder.
 | C267 | A724 und Konzept 21 K3 (12.11.2026): „Am Kampfende verschwinden alle Gerufenen mit vollem Leben“ | Widerrufen in A1120: Sie verschwinden mit dem Fall des Hauptgegners, mit ihren LP, auch angeschlagen (Zombie 877/1.344, 02.12.2026). | Konzept 21 K3 |
 | C268 | A532 und Konzept 21, Bretter (05.11.2026): „Biloko stärkt“ | Widerrufen in A1120: Seine Aktion ist Natural Nurture (48782, de Wasserheilung), eine Heilung. | Konzept 21, Bretter |
 | C269 | A589 und Konzept 21 K5 (05.11.2026): „Auf Brett 1 sind nur Milbenbrut und Sukkubus-Ritterin für Stun offen“ | Widerrufen in A1120: „Milbenbrut“ ist kein Spielname; gemeint ist das Schattenmilben-Ebenbild (BNpcName 14537). | Konzept 21 K5 |
+| C270 | A800 (14.11.2026): „rund 0,36 Punkte je LP … Die Regel, Gegenstände bei erhaltenem Bonus liegen zu lassen (A695, A712), ist damit belegt; keine Änderung“ | Widerrufen in A1122: 0,36 ist der Durchschnitt samt Kappung, nicht die Steigung (Brett 2 0,60 je LP, A1011); eine Heilung der halben LP brächte rund 1.020 gegen 750. | Konzept 21, K15 |
+| C271 | A704 (11.11.2026): Schutz und Elementschutz „beide verwirkten Sparsamkeit“ in seinen Läufen vom 11.11.2026 | Widerrufen in A1122: Sparsamkeit war in jedem dieser Läufe schon vor dem ersten Kampf mit dem Sand der Zeit verloren (A689); die Läufe belegen den Fall ohne diesen Verlust. | Konzept 21, K15 |

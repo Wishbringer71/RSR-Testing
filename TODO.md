@@ -307,6 +307,40 @@ Ort: Nachsteuern der Hornwahl (K16) mit dem Zuschlag aus K1.
 Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
 Konzept 21, „K16 – Hornwahl lernt aus dem Kampf“.
 
+### Crucible: Heilung am Ende gegen einen erhaltenen Gegenstandsbonus nach der gelernten Steigung · N
+
+Bei erhaltenem Gegenstandsbonus bleibt ein Heiltrank am Ende des Endkampfs liegen, obwohl seine LP-Punkte nach der
+gemessenen Steigung den Bonus übersteigen (Brett 2: eine Heilung der halben LP rund 1.020 gegen 750); je Lauf
+mehrere hundert Punkte verschenkt, die Sicherheit ist nicht berührt.
+Ort: Heilung, die kein Kampf mehr braucht, und Auffüllen im Endkampf (K15, „Gegen einen erhaltenen Gegenstandsbonus“).
+Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Konzept 21, „K15 – Punkte der Bewertung“.
+
+### Crucible: Unversehrte Bestien setzt Sparsamkeit ohne Ankunftswahrscheinlichkeit ein · N
+
+Bei stehender Sparsamkeit geht im letzten GCD ein Trank an den Begleiter; kommt er nach dem Kampfende an, sind 750
+Punkte verloren und Unversehrte Bestien nicht erreicht. Im selben Fenster kam die Heilung des Spielers in zwei von
+drei Läufen zu spät.
+Ort: Heilung des Begleiters am Ende des Endkampfs (K15, „Unversehrte Bestien“).
+Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Konzept 21, „K15 – Punkte der Bewertung“.
+
+### Crucible: Augentropfen gegen Blind kosten Sparsamkeit ohne Sicherheitsgewinn · N
+
+Ein Blind auf dem Spieler lässt die Augentropfen als unmittelbare Gefahr gehen und kostet Sparsamkeit (750), bei
+zehn gehaltenen Gegenständen auch Sammelleidenschaft, obwohl Blind nur die Trefferquote senkt.
+Ort: Gegenstandsschritt, unmittelbare Gefahr (K15, „Kein Gegenstand“).
+Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Konzept 21, „K15 – Punkte der Bewertung“.
+
+### Crucible: Horn der Rückkehr verwirkt Sparsamkeit ohne Abwägung · N
+
+Fällt ein Schadensbegleiter, während Sparsamkeit steht und der Weg getragen ist, belebt RSR ihn mit dem Horn und
+verliert 750 Punkte, ohne dass die Sicherheit steigt.
+Ort: Nutzung des Horns außerhalb eines Kampfs (Horn der Rückkehr, Regel 1).
+Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Konzept 21, „Horn der Rückkehr“.
+
 ## Offene Arbeit
 
 ### Herkunfts-, Fassungs- und Datumsangaben in den Regeln
@@ -1387,6 +1421,23 @@ geht mit weniger LP in den Endkampf.
 Ort: Vorauswahl der Campsite (K10, „Last je Kampf“).
 Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
 Konzept 21, „K10 – Zwischen den Kämpfen (Campsite, Laden, Weg, Rauchbombe)“.
+
+### Crucible: Schutz nach Plan wiegt die Senke statt des Fangwerts · N
+
+Ohne Gegenstandsbonus geht ein gehaltener Schutzgegenstand in den Kampf mit der tiefsten Senke; auf Brett 1 in
+Kampf 3 (roh 22 %) statt im Endkampf (roh 60 %), wo er mehr als doppelt so viel abfinge. Die Sicherheit ist nicht
+berührt.
+Ort: Schutz nach Plan im Gegenstandsschritt (K15, „Regel 1 – Schutz nach Plan“).
+Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Konzept 21, „K15 – Punkte der Bewertung“.
+
+### Crucible: Horn im Schatz vor einem zweiten Leben · N
+
+Bietet ein Schatz Horn und zweites Leben und ist ein Begleiter gefallen, nimmt RSR das Horn; ohne gehaltenes
+zweites Leben fehlt dann der Schutz gegen den eigenen Tod.
+Ort: Schatzwahl (Horn der Rückkehr, Regel 2; K13, „Wahl“).
+Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Konzept 21, „Horn der Rückkehr“.
 
 ### Begegnungsspezifische Sonderfälle von Upstream ungeprüft · N, U
 
