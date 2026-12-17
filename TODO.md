@@ -843,6 +843,45 @@ Ort: `WAR_Reborn.DefenseSingleAbility`.
 Nächster Schritt: Minderung, deren Wirkdauer Holmgangs Ende überdauert, nach dem Verlauf zulassen; Code in Schritt 3.
 Konzept 09, „Wie RSR sie nutzt, und was davon richtig ist“.
 
+### Geteiltes Leid: Resistenzsenkung zählt nicht als Verwundbarkeit · N
+
+Legt ein Tankbuster eine Resistenzsenkung statt einer Verwundbarkeit, bleibt Geteiltes Leid aus, und der zweite,
+verstärkte Treffer trifft den Tank; ein Co-Tank mit Resistenzsenkung gilt als sicherer Empfänger.
+Ort: Tankwechsel nach einem Tankbuster (`TankSwapWatch`).
+Nächster Schritt: Status mit Schadenserhöhung je Art erheben; Code in Schritt 3.
+Konzept 09, „Tankwechsel nach einem Tankbuster: Geteiltes Leid auf den anderen Tank“.
+
+### Geteiltes Leid: Bedingung 5 nicht je Kandidat · N
+
+Bei drei und mehr Tanks in der Gruppe kann ein Tank mit zu wenig LP Empfänger von Geteiltem Leid werden.
+Ort: Zielwahl von Geteiltem Leid.
+Nächster Schritt: Bedingung 5 als Filter; Code in Schritt 3.
+Konzept 09, „Tankwechsel nach einem Tankbuster: Geteiltes Leid auf den anderen Tank“.
+
+### Co-Tank in Gefahr: Rechnung gegen den zuletzt gesehenen Tankbuster · N
+
+Vor dem ersten Tankbuster eines Gegners oder vor einem härteren als dem letzten nimmt RSR dem Co-Tank mit niedrigen
+LP den Gegner nicht ab; er nimmt den Treffer.
+Ort: `ObjectHelper.CanProvoke`, Fall B.
+Nächster Schritt: Aktion des angekündigten Treffers oder höchster gemessener des Gegners; Code in Schritt 3.
+Konzept 09, „Die andere Seite: den Gegner einem Co-Tank in Gefahr abnehmen“.
+
+### Rettung des Co-Tanks unter Living Dead · N
+
+Ein Dunkelritter, dessen Living Dead die Notrettung war, wird weiter geschlagen und muss Walking Dead überstehen, auch
+wenn die Heilung Living Dead mit der Option aus nicht als Schutz wertet.
+Ort: `ObjectHelper.CanProvoke`, `CanBeHealed`.
+Nächster Schritt: Rettung an `WithholdHealingForLivingDead` binden; Code in Schritt 3.
+Konzept 09, „Die Living-Dead-Rückhaltung“.
+
+### Living Dead unter der Sterbe-Schwelle: Freigabe, wenn der Schadensstrom abreißt · N
+
+Reißt der Schaden unter `HealthForDyingTanks` vor dem Ablauf von Living Dead ab, steht der Träger nach dem Ablauf bis
+zu zwei GCDs sterblich und ungeheilt.
+Ort: Living-Dead-Rückhaltung, Vorlauf.
+Nächster Schritt: Freigabe ohne angreifenden Gegner; Code in Schritt 3.
+Konzept 09, „Die Living-Dead-Rückhaltung“.
+
 ### Begegnungsspezifische Sonderfälle von Upstream ungeprüft · N, U
 
 Die Sonderfälle für M10S, M11S, Orbonne, Lakshmi und Lich in `DataCenter` sind gelesen, nicht gegen ihre Kämpfe

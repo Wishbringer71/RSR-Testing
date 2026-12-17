@@ -1633,7 +1633,13 @@ anderen Tank, wenn alles zutrifft:
    der Schadensanteil an deinen maximalen LP und die Status, die genau dieser Treffer auf dich legt (Effektsatz).
 2. **Ein zweiter Treffer wäre tödlich.** Entweder trägst du noch eine Verwundbarkeit, die der Tankbuster gelegt hat
    (`VulnerabilityUp`, `PhysicalVulnerabilityUp`, `MagicVulnerabilityUp` – erkannt an den Bezeichnern, die der
-   Generator aus dem englischen Statusblatt bildet, also unabhängig von der Client-Sprache). Oder LP und Schild zusammen liegen nicht über dem
+   Generator aus dem englischen Statusblatt bildet, also unabhängig von der Client-Sprache). Eine Resistenzsenkung
+   („Fire Resistance Down II“, „Blunt Resistance Down“ und ihresgleichen im Statusblatt) macht denselben zweiten Treffer
+   ebenso härter, zählt aber nicht; ob ein Tankbuster sie legt, ist unbelegt (*Offen, mit Preis*, TODO, „Geteiltes
+   Leid: Resistenzsenkung zählt nicht als Verwundbarkeit“: Konstruktion: jeder Status, den genau dieser Tankbuster legt
+   und der den erlittenen Schaden erhöht, auch eine Resistenzsenkung, erkannt am englischen Statusblatt; Preis: ein
+   Status, der den Schaden nur einer anderen Art erhöht, löst einen Wechsel aus, den der zweite Treffer nicht
+   gebraucht hätte). Oder LP und Schild zusammen liegen nicht über dem
    härtesten Anteil, der für diese Aktion in diesem Kampf auf dir gemessen wurde, oder der Vorhersage der
    Tankbuster-Tabelle für dich unter der jetzt stehenden Minderung, je nachdem, was höher ist (Konzept 13, „Die
    Tankbuster-Tabelle"; „eine Wiederholung bringt dich um").
@@ -1660,10 +1666,15 @@ zurück, sobald
 
 Warum erst nach seinem Tankbuster: Ein Wechsel folgt dem Takt der Tankbuster. Früher zurückgeholt, nähmst du den
 nächsten selbst, und die Abklingzeiten, die der Co-Tank dafür bereithält, blieben ungenutzt; der Gegner drehte
-einmal mehr als nötig. Danach wechseln sich die Treffer ab, und trägt er nun selbst eine Verwundbarkeit, ist das
-genau der Moment, in dem er dich braucht. Kommt lange kein Tankbuster, behält er den Gegner. Das ist ungefährlich,
-denn er ist ein Tank, und fällt er unter die Sterbe-Schwelle, nimmt die automatische Herausforderung ihm den Gegner
-ab, sofern du nicht selbst in Gefahr bist. Trifft sein Tankbuster, solange dein Debuff noch läuft, wartet das
+einmal mehr als nötig. Weil das Zurückholen auch auf deine Unverwundbarkeit wartet und Geteiltes Leid nur ging, als
+sie nicht bereit war, liegt es bei 240 bis 420 s Abklingzeit meist mehrere Tankbuster später; die Treffer wechseln
+sich über diese Regel nicht im Takt ab. Bis dahin hält der Co-Tank den Gegner; trägt er nach seinem Tankbuster eine
+Verwundbarkeit, nimmt RSR ihm den Gegner über B (mit BossModReborn-Modul), D (seine Geste) oder die Rettung unter
+`HealthForDyingTanks` ab (Abschnitt „Die andere Seite: den Gegner einem Co-Tank in Gefahr abnehmen“), nicht über das
+Zurückholen; ohne Modul und ohne Geste nimmt er den nächsten Treffer mit Verwundbarkeit. Kommt lange kein Tankbuster,
+behält er den Gegner. Das ist ungefährlich, denn er ist ein Tank, und fällt er unter die Sterbe-Schwelle, nimmt die
+automatische Herausforderung ihm den Gegner ab (Option „Take the enemy from a co-tank in danger", ab Werk an), sofern
+du nicht selbst in Gefahr bist; mit der Option aus behält er ihn bis nach dem nächsten Tankbuster. Trifft sein Tankbuster, solange dein Debuff noch läuft, wartet das
 Zurückholen auf deine übrigen Bedingungen.
 
 Greift der Gegner dich schon wieder an, ist nichts zurückzuholen. Zurückgeholt wird nach jedem Wechsel, bei dem
@@ -1682,7 +1693,9 @@ bestehende Regel an seine Vorgabe bindet.
 Verwundbarkeit tragen und den Gegner nach der Übertragung behalten würden. Davon der, den die wenigsten Gegner
 angreifen, bei Gleichstand der mit den meisten LP. „Am wenigsten Aggro" lese ich als „am wenigsten belastet" (meine
 Ableitung, nicht seine Regel): Wörtlich – die geringste Feindseligkeit auf diesem Gegner – wäre es genau der Tank, bei
-dem Geteiltes Leid am wenigsten bewirkt. Die Frage stellt sich nur bei drei und mehr Tanks in einer Gruppe; in Achter-
+dem Geteiltes Leid am wenigsten bewirkt. Die Zielwahl filtert nach der Verwundbarkeit, nicht nach den LP aus Bedingung
+5; bei drei und mehr Tanks kann so ein Tank mit zu wenig LP Empfänger werden (*Offen, mit Preis*, TODO, „Geteiltes
+Leid: Bedingung 5 nicht je Kandidat“: Konstruktion: Bedingung 5 als Filter jedes Kandidaten; Preis: keiner im Kampf). Die Frage stellt sich nur bei drei und mehr Tanks in einer Gruppe; in Achter-
 Inhalten gibt es genau einen anderen.
 
 ### Die andere Seite: den Gegner einem Co-Tank in Gefahr abnehmen
@@ -1697,7 +1710,12 @@ RSR nimmt einem anderen Tank der Gruppe den Gegner, der ihn angreift, wenn
 2. **(B) BossModReborn den nächsten Tankbuster ankündigt** und er ihn noch mit Verwundbarkeit nähme (Restzeit der
    längsten Verwundbarkeit über der angekündigten Zeit) oder ihn nach seinem LP-Verlauf nicht überlebte: LP zur
    angekündigten Zeit (`GetHealthRatioIn`, der korrigierte Verlauf) mit Schild nicht über dem, was die
-   Tankbuster-Tabelle für den Tankbuster erwartet, mit dem dieser Gegner zuletzt traf. Sofort, sobald das gilt – nicht
+   Tankbuster-Tabelle für den Tankbuster erwartet, mit dem dieser Gegner zuletzt traf. Ohne früheren Tankbuster
+   dieses Gegners im Kampf greift B nur über die Verwundbarkeit; ist der angekündigte ein anderer, härterer als der
+   letzte, bleibt B still, und der Co-Tank nimmt ihn (*Offen, mit Preis*, TODO, „Co-Tank in Gefahr: Rechnung gegen den
+   zuletzt gesehenen Tankbuster“: Konstruktion: kennt die Tabelle die Aktion des angekündigten Treffers, rechnet B mit
+   ihr, sonst mit dem höchsten gemessenen Tankbuster dieses Gegners; Preis: bei einem weicheren angekündigten Treffer
+   nimmt B ihm den Gegner unnötig ab, eine Herausforderung). Sofort, sobald das gilt – nicht
    erst zum Wirken (Mechanik, „Wann eine Herausforderung den Treffer noch umlenkt");
 3. **(D) er Geteiltes Leid auf dich gewirkt hat** und der Gegner ihn weiter angreift – sein Hinweis: Wer abgibt, will
    den nächsten Treffer nicht nehmen. Die Bitte gilt, bis der nächste Tankbuster jemanden trifft oder ihn kein Gegner
@@ -1716,7 +1734,8 @@ richtet – ab Wirkbeginn, nicht erst im letzten GCD wie die Tankbuster-Erkennun
 steht (Ziel fest); und für einen Gegner, dessen Tankbuster ihn nach einer
 Übernahme trotzdem traf. D hält bei Wirken, Marker und dieser Lernliste nicht – es ist seine Bitte, keine Lesart.
 
-**Warum so:** Der gefährliche Treffer ist der nächste; umlenken lässt er sich nur vor seinem Wirkbeginn oder Marker.
+**Warum so:** Der gefährliche Treffer ist der nächste; umlenken lässt er sich vor seinem Wirkbeginn oder Marker, während eines Wirkens auf den Wirker selbst und zwischen den
+Einschlägen eines mehrfachen (Abschnitt „Mechanik“).
 Die Wahrscheinlichkeit misst B an der Ankündigung, D an seiner Entscheidung (seine Regel „Sicherheit … gewichtet mit
 der Wahrscheinlichkeit"). Die Verwundbarkeit allein (Variante A) sagt nicht, ob ein Treffer kommt, und ist verworfen.
 
@@ -1807,8 +1826,11 @@ Leid sofort und festigt den Wechsel, wie es die Referenz vorsieht.
   Tankbuster den Grund; eine falsche Prognose zieht die Regel selbst nach („Messmittel und Nachsteuerung").
 - Das Zurückholen folgt dem Takt der Tankbuster („Zurückholen"). Dass der Wechsel bei bereiter Unverwundbarkeit hält, trägt auch
   gegen einen tödlichen Treffer: Vor einem gemessenen Tankbuster, den nichts Geringeres trägt, zieht der Plan sie
-  (Abschnitt „Gemessener Tankbuster: das geringste Mittel"). Für Tankbuster nur als Marker oder Vorhersage und für
-  ungemessene Aktionen zündet sie weiter erst unter der Sterbe-Schwelle.
+  (Abschnitt „Gemessener Tankbuster: das geringste Mittel"), auch vor einem Marker ohne Wirken, sobald der Treffer nach
+  ihm gelernt und gemessen ist (Abschnitt „Ein Marker ohne Wirken“). Nur vor einem ungelernten Marker, einer bloßen
+  Vorhersage und einer ungemessenen Aktion zündet sie erst unter der Sterbe-Schwelle. Dort hält Bedingung 3 den
+  Wechsel, obwohl ein Treffer von über der Linie den Tank in einem Schritt töten kann; Preis: sein Tod in diesem Fall.
+  Bedingung 2 schränkt ihn ein, weil sie einen gemessenen ersten Treffer derselben Aktion voraussetzt.
 
 ### Messmittel und Nachsteuerung
 
@@ -1859,7 +1881,7 @@ wartet**, das der Heiler abfangen kann.
 |---|---|---|---|---|
 | DRK | Living Dead | HP fallen auf 0 | **der Tod selbst** | verhindert den Tod, also den Übergang in Walking Dead samt dessen Selbstheilung |
 | DRK | The Blackest Night | Barriere wird **vollständig** absorbiert | ein Schadensereignis unterhalb des Todes | **nichts.** Eine Barriere absorbiert vor den HP; ihr Verbrauch hängt am eingehenden Schaden, nicht am Gesundheitsstand. Heilung wirkt hier sogar *für* den Auslöser, weil sie den Tod verhindert, der ihn vereiteln würde |
-| SCH | Excogitation | HP-Schwelle auf dem Ziel | ein Schadensereignis unterhalb des Todes | vorzeitige Heilung entwertet die eigene, bereits gesetzte Fähigkeit |
+| SCH | Excogitation | HP-Schwelle auf dem Ziel, sonst der Ablauf nach 45 s | ein Schadensereignis unterhalb des Todes | wenig: Eine vorzeitige Heilung verschiebt ihre Heilung ans Ende, sie entfällt nicht |
 
 **Die vierte Spalte trennt die Klasse in zwei, und diese Trennung entscheidet über
 alles Weitere.**
@@ -1951,12 +1973,13 @@ kommt.
    zum Ablauf kumuliert Heilung in Höhe der **maximalen** Gesundheit aufgenommen,
    folgt Phase 3; sonst tritt der Tod ein. Die Quelle sagt „an amount of HP totaling
    your maximum HP is restored" ohne Einschränkung auf die Quelle — fremde Heilung
-   zählt mit, und bei heutigen Tank-Gesundheitswerten trägt die Selbstheilung davon
-   nur einen Bruchteil.
-3. **Undead Rebirth**, Restlaufzeit von Walking Dead. Der Dunkelritter kann nicht
-   sterben, und der Auslöser ist eingelöst. Der einzige Zustand der ganzen Taxonomie,
-   in dem Zurückhaltung weder Stufe 1 noch Stufe 2 berührt, sondern rein Stufe 3
-   bedient.
+   zählt mit. Wie viel der maximalen LP die Selbstheilung in 10 s trägt, ist unbelegt;
+   der Kurs (Abschnitt „Phase 2: Walking Dead") misst es je Fall.
+3. **Undead Rebirth**, Restlaufzeit von Walking Dead. Die meisten Angriffe senken
+   die LP nicht unter 1 („most attacks cannot reduce your HP to less than 1“, Status
+   3255), und der Auslöser ist eingelöst. Neben Hallowed Ground mit hohen LP (Zeile 9
+   unter „Lagen und richtige Handlung“) der zweite Zustand, in dem Zurückhaltung rein
+   Stufe 3 bedient; ein Angriff, der die Regel durchbricht, tötet auch hier.
 
 #### Klasse C — reine Schadensreduktion
 
@@ -2124,7 +2147,7 @@ Vollständig über die Dimensionen Fähigkeitsklasse × Gesundheitsstand × Heil
 | 1 | DRK, Living Dead aktiv, **Tod tritt vor Ablauf ein**, Heilkapazität für Phase 2 gesichert | **nein** | **nein** | Stufe 1 ist gesichert, also darf Stufe 2 entscheiden |
 | 1b | dieselbe Lage, **Heilkapazität nicht gesichert** | **ja** | ja | Stufe 1 schlägt Stufe 2: sicheres gegen unsicheres Überleben zu tauschen ist verboten |
 | 1c | DRK, Living Dead aktiv, **Tod würde nicht mehr vor Phasenende eintreten** | **ja, rechtzeitig vor Ablauf** | ja | Die **einzige** Aufhebung in Phase 1 |
-| 1d | DRK, Living Dead aktiv, **Tankbuster-Fenster erkannt** | **nein** | **nein** | Der Buster liefert den Auslöser |
+| 1d | DRK, Living Dead aktiv, **Tankbuster-Fenster erkannt** | **nein**, bis zum Vorlauf; im Vorlauf über `HealthForDyingTanks` **ja** | dito | Der Buster kann den Auslöser liefern; ob er es tut, sagt der Höchstwert der Tabelle nicht. Vor dem Vorlauf hebt er die Rückhaltung nicht auf, im Vorlauf verlängert er sie nicht („Warum eine Überlebensprüfung diese Zusage nicht tragen kann“) |
 | 1e | DRK, Living Dead aktiv, **HP sehr niedrig**, Tod noch vor Ablauf zu erwarten | **nein** | **nein** | Niedrige Gesundheit ist hier erwünschter Zustand, keine Gefahrenmeldung |
 | 2 | DRK, Living Dead aktiv, HP niedrig, Ablauf fern | wie 1 / 1b / 1e | dito | Der Gesundheitsstand entscheidet in dieser Phase nicht |
 | 3 | DRK, Living Dead läuft ab, Tod nicht eingetreten | **ja, dringend** | ja | Ausführungsform von 1c: mit Vorlauf, damit die Heilung vor dem Ablauf wirkt |
@@ -2135,7 +2158,7 @@ Vollständig über die Dimensionen Fähigkeitsklasse × Gesundheitsstand × Heil
 | 6 | GNB, Superbolide aktiv | **ja** | ja | Die HP sind um die Hälfte gesunken; das Fenster ist die einzige gefahrlose Gelegenheit |
 | 7 | WAR, Holmgang aktiv, HP heruntergedrückt | **ja** | ja | wie 6 |
 | 8 | PLD, Hallowed Ground aktiv, beim Zünden wenig HP | **ja** | ja | Die HP bleiben unverändert; nach Ablauf steht er, wo er stand |
-| 9 | PLD, Hallowed Ground aktiv, beim Zünden viel HP | nein, nachrangig | nein | Einziger Fall echter Entbehrlichkeit in Klasse B |
+| 9 | PLD, Hallowed Ground aktiv, beim Zünden viel HP | nein, nachrangig | nein | Einer von zwei Fällen echter Entbehrlichkeit in Klasse B (mit 4b) |
 | 10 | GNB, Heart of Corundum liegt | **nach normaler Regel** | nach normaler Regel | **Kein Rückhaltefall** — der Catharsis-Stoß löst auch bei Ablauf aus |
 | 11 | GNB, Catharsis ausgelöst | **ja** | ja | Der Auslöser ist verbraucht |
 | 12 | Klasse C aktiv | nach normaler Regel | nach normaler Regel | keine Wechselwirkung |
@@ -2147,7 +2170,7 @@ Zeile 14 und 15 sind der Kern: **Der Schutz verschiebt die Reihenfolge, er hebt 
 Bedarf nicht auf.** Handeln schadet nur unter Living Dead in Phase 1 (Zeilen 1, 1d, 1e und 2) —
 und dort nur, solange Stufe 1 gesichert ist. Von einundzwanzig Lagen bleibt damit **ein** echter
 Rückhaltefall (Living Dead, Phase 1), dem drei Aufhebungen (1b, 1c samt Ausführungsform 3, 4a)
-gegenüberstehen; eine Lage ist reine Ressourcenschonung ohne Risiko (4b). Eine Bedingung, die häufiger nicht gilt als gilt,
+gegenüberstehen; zwei Lagen sind reine Ressourcenschonung ohne Risiko (4b, 9). Eine Bedingung, die häufiger nicht gilt als gilt,
 ist kein Leitmotiv: Der belastbare Kern bleibt die Richtigstellung der Zielwahl, und
 der einzige verbliebene Sonderfall ist Living Dead.
 
@@ -2241,6 +2264,12 @@ verlangt danach eine volle Maximalgesundheit an Heilung in zehn Sekunden.
 Liste (Holmgang, Superbolide, Hallowed Ground); seine Beschreibung sagt das. Die Leser, die fragen, ob ein Treffer
 ihn jetzt töten kann, lesen weiter `CanBeHealed`: der Provoke des Co-Tanks, der den Gegner nicht von einem Tank unter
 Living Dead zieht (`451d9e90`), und die eigenen Tankbuster-Cooldowns (`TankbusterOnMeWithin`, Tankbuster-Plan). Die
+Rettung des Co-Tanks wertet Living Dead damit als Schutz, die Heilung mit der Option aus nicht: Ein Dunkelritter, dessen
+Living Dead die Notrettung war, wird weiter geschlagen, fällt auf 0 und muss Walking Dead überstehen. Für die Rettung
+spricht, dass er den Tod als Auslöser gewählt haben kann und eine Übernahme den nächsten Treffer auf dich lenkt (*Offen,
+mit Preis*, TODO, „Rettung des Co-Tanks unter Living Dead“: Konstruktion: die Rettung folgt der Stellung von
+`WithholdHealingForLivingDead` – an wie heute, aus nimmt sie ihm den Gegner unter `HealthForDyingTanks` ab; Preis: mit
+der Option aus nimmst du einem Dunkelritter, der den Weg über Walking Dead gewählt hat, den nächsten Treffer). Die
 Einstellung spricht von Heilung.
 
 **Welche Abwehr des Dunkelritters die Heilentscheidung berührt** (erhoben A141):
@@ -2290,15 +2319,17 @@ ist eine belegte Defektbehebung und hat keinen Schalter – er würde den fehler
 
 ### Ausgeschlossen
 
-**Nullvariante** — nichts ändern. Ausgeschlossen: zwei belegte Defekte der Rangstufe 1
-blieben stehen.
+**Nullvariante** — nichts ändern. Ausgeschlossen: Zwei belegte Defekte der Rangstufe 1
+blieben stehen – die negierte Lesart von `CanBeHealed` in der zentralen Heilzielwahl, die regelmäßig den Tank statt
+des am schwersten Verletzten wählte, und dieselbe Negation in der Zielwahl von Excogitation, die es nur auf gerade
+Unverwundbare gelegt hätte (Abschnitt „Die Zielwahl (Rangstufe 1)“).
 
 **Nur Living Dead behandeln, Zielwahl unangetastet.** Ausgeschlossen: Es ließe den
 größeren, belegten Fehler stehen, um einen Sonderfall zu bedienen.
 
 **Eine Rückhaltung von Heilung für The Blackest Night oder Excogitation.**
-Ausgeschlossen für **Excogitation**, weil sein Auslöser nicht vorhersehbar ist: Ob der
-Schaden kommt, der die Schwelle unterschreitet, ist unbekannt. Ausgeschlossen für
+Ausgeschlossen für **Excogitation**, weil es auch beim Ablauf heilt („or upon effect duration expiration“, Wirktext
+7434): Eine frühere Heilung kostet nur den Zeitpunkt, nicht die Heilung. Ausgeschlossen für
 **The Blackest Night**, weil Heilung dessen Auslöser gar nicht berührt — eine Barriere
 absorbiert vor den HP. Was dort bleibt, ist keine Rückhaltung, sondern die
 Nachrangigkeit eines **zweiten Schildes**; siehe Klasse A+.
@@ -2364,9 +2395,14 @@ Unverwundbarkeit selbst zünden, also die Aussage des Baums über „dieser Tank
 gleich". Darüber kommt der Tod nicht mehr, und die Heilung soll laufen, bevor der
 Träger wieder sterblich ist; darunter kommt er, und nichts darf ihn aufhalten.
 
-**Verloren geht dabei nichts:** Läuft Living Dead ab, endet die Zurückhaltung mit ihm,
-und der Träger ist wieder gewöhnliches Heilziel. Was er nicht mehr kann, ist über die
-Schwelle geheilt zu werden, solange der Auslöser noch erreichbar ist.
+**Preis unter der Linie:** Unter `HealthForDyingTanks` gibt es keinen Vorlauf. Kommt der
+Tod doch nicht – etwa weil der Schadensstrom vor dem Ablauf abreißt –, beginnt die Heilung
+erst mit dem Ablauf und landet bis zu zwei GCDs später; so lange steht der Träger auf
+höchstens `HealthForDyingTanks`, sterblich und ungeheilt. Getragen wird der Preis, weil der
+Vorlauf darüber den Auslöser wegheilen würde (Fall 1e) (*Offen, mit Preis*, TODO, „Living
+Dead unter der Sterbe-Schwelle: Freigabe, wenn der Schadensstrom abreißt“: Konstruktion:
+greift kein Gegner ihn mehr an oder ist keiner anvisierbar, gibt der Vorlauf auch unter der
+Linie frei; Preis: setzt der Strom im Vorlauf wieder ein, ist der Auslöser weggeheilt).
 
 Ein kürzerer Vorlauf senkt den Preis weiter, lässt die Heilung aber nach Ablauf landen,
 wenn der Tank bereits ungeschützt ist. Eine Fähigkeit ohne Wirkzeit würde beides lösen

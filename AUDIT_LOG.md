@@ -33508,6 +33508,40 @@ Holmgang und unter 30 % keine Einzelabwehr“.
   xivapi v2 Trait 639 „Enhanced Rampart“, Stufe 94, deutsch „Verbesserter Schutzwall“, TraitTransient 639; Action-
   Transient 7531; Archiv A226, A227, A243, C115; Konzept 07, „Reinigung oder Heilung“.
 
+### A1108 · Alle Konzepte einzeln auf Fehler geprüft, Schritt 1: Konzept 09, 3. Teil (17.12.2026)
+
+Bericht K09c (Tankwechsel, Klassen der Rückhaltung, Living Dead): 15 Befunde, 0 hoch, 7 mittel, 8 niedrig, jeder an
+der Quelle nachgeprüft. B1 (Superbolide auf 1) war mit A1106 schon berichtigt. Neu im TODO unter Offene Arbeit:
+„Geteiltes Leid: Resistenzsenkung zählt nicht als Verwundbarkeit“, „Geteiltes Leid: Bedingung 5 nicht je Kandidat“,
+„Co-Tank in Gefahr: Rechnung gegen den zuletzt gesehenen Tankbuster“, „Rettung des Co-Tanks unter Living Dead“,
+„Living Dead unter der Sterbe-Schwelle: Freigabe, wenn der Schadensstrom abreißt“.
+
+- *Mittel:*
+  - Unverwundbarkeit vor einem Marker-Tankbuster: Der Plan zieht sie auch vor einem gelernten Marker ohne Wirken; nur
+    vor einem ungelernten Marker, einer Vorhersage und einer ungemessenen Aktion bleibt die Sterbe-Schwelle, mit dem
+    Preis, den Bedingung 3 dort trägt. Berichtigt.
+  - „Danach wechseln sich die Treffer ab“: Das Zurückholen wartet auf die Unverwundbarkeit (240 bis 420 s) und fällt
+    meist mehrere Tankbuster später; den Wechsel zurück tragen B, D und die Rettung. Berichtigt.
+  - Fall B rechnet nur mit dem zuletzt gesehenen Tankbuster; Offen.
+  - Resistenzsenkungen zählen nicht als Verwundbarkeit; ob Tankbuster sie legen, unbelegt; Offen.
+  - Preis unter der Sterbe-Schwelle: Der Satz „Verloren geht dabei nichts“ war falsch; ersetzt durch den Preis,
+    Freigabe bei abreißendem Strom Offen.
+  - Zeile 1d widersprach der Entscheidung aus A306 (im Vorlauf keine Verlängerung); Zeile berichtigt.
+  - Rettung des Co-Tanks wertet Living Dead als Schutz, die Heilung mit der Option aus nicht; Abwägung und Offen.
+- *Niedrig:* Excogitation heilt auch beim Ablauf (Wirktext 7434), Klasse A und Ausschlussgrund berichtigt; Undead
+  Rebirth „kann nicht sterben“ auf „die meisten Angriffe“ (Status 3255) und zweiter Fall reiner Entbehrlichkeit neben
+  Zeile 9; Umlenkung auch während eines Wirkens auf den Wirker und zwischen Einschlägen; Selbstheilung unter Walking
+  Dead „nur ein Bruchteil“ unbelegt; „ungefährlich“ hängt an der Option der Rettung; Bedingung 5 je Kandidat (Offen);
+  die zwei Defekte der Nullvariante benannt.
+- *Für Schritt 3 vorgemerkt:* Zielwahl von Geteiltem Leid gegen Bedingung 5; Fall B in `ObjectHelper.CanProvoke`;
+  Rettung unter Living Dead gegen `WithholdHealingForLivingDead`; Vorlauf der Living-Dead-Rückhaltung bei abreißendem
+  Strom; Zeile 1d gegen den Code.
+- *Quellen, am 17.12.2026 selbst gelesen:* Konzept 09 selbst (Abschnitte „Ein Marker ohne Wirken“, „Warum eine
+  Überlebensprüfung diese Zusage nicht tragen kann“, „Die Living-Dead-Rückhaltung“); Archiv A306; xivapi v2 Status 3255
+  (Undead Rebirth, „Most attacks cannot reduce your HP to less than 1.“) und ActionTransient 7434 (Excogitation, „or
+  upon effect duration expiration“, 45 s). Status 1137 und 1255 („Fire Resistance Down II“, „Fire resistance is
+  significantly reduced.“), 573 und 821 („Blunt Resistance Down“); ob ein Tankbuster sie legt, ist unbelegt.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
