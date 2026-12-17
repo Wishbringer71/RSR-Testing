@@ -33629,6 +33629,41 @@ Light“, „Modell der Beschwörerphasen: ein Mountain Buster je Titan-Block“
   A974. Modellläufe: `smn_phase_potency.py` (Ausgabe und im Speicher mit vier Mountain Buster nachgerechnet, Skript
   unverändert), `searing_light_coverage.py --all` (20 min).
 
+### A1111 · Alle Konzepte einzeln auf Fehler geprüft, Schritt 1: Konzept 13, 1. Teil (17.12.2026)
+
+Bericht K13a (Zeilen 1 bis 390): 19 Befunde, 1 hoch, 7 mittel, 11 niedrig, alle berichtigt. Neu im TODO unter Defekte:
+„Flächenabwehr: „Skip area defence for casts that missed you“ nimmt Casts aus der Gruppenfrage“; unter Offene
+Arbeit: „Erste Stufe der Flächengröße: stehende Barriere nicht gerechnet“, „Flächenabwehr: Einzeltreffer auf den
+Spieler öffnet Gruppenminderungen“, „Flächenform: Wind-up der Art 1 ohne Reichweite auf den Wirkenden“,
+„Einzelabwehr des Tanks: unbekannte Maske zählt als Treffer“.
+
+- *Hoch:* Die Option „Skip area defence for casts that missed you“ nimmt einen Cast, der ihn zuletzt verfehlte, aus
+  der ganzen Abwehrflagge, auch aus der Gruppenfrage; ein Heiler hinter einem Frontalkegel mindert für Tank und
+  Nahkämpfer nie. Das widerspricht „Die Flagge fragt nach der Gruppe“. Die Option ist meine Bauart (A205, damals ab
+  Werk aus); offen als Defekt.
+- *Mittel:* Der Schrille Kreischer belegte das Nachsteuern nicht (der zweite Cast hätte nach 32 % öffnen müssen),
+  und der Fall steht in A335, nicht A334. Die erste Stufe rechnet keine stehende Barriere ein, ohne Grund (offen).
+  Der Zweig „erreicht den Spieler“ öffnet Gruppenminderungen auf einen Einzeltreffer (offen); der Satz zum
+  Tankbuster-Kreis galt nur für die übrigen Mitglieder. Der Bodenkreis ohne Ort ist nicht „eher zu weit“, sondern
+  für einen Kreis weit vom Wirkenden zu eng. „Preis: keiner im Kampf“ bei der Wirkrichtung trotz zum Ziel
+  schnappender Aktionen. Die unbekannte Maske beim Tank wiederholt den Anlassfall 19:43:11, ohne dass die Regel sagt,
+  woran sie die Wahrscheinlichkeit misst (offen). Der Wind-up der Art 1 ohne Reichweite fehlt in der Formliste
+  (offen); sein Folgetreffer hat selbst eine Wirkzeit (43579: 5,5 s).
+- *Niedrig:* „BMR nennt nur den Zeitpunkt“ (auch Art und Getroffene); sein Nachtrag und meine Zählung samt
+  „Totalausfall“ getrennt und berichtigt (die zweite Stufe mindert weiter); die Sonde zählt ausgelassene, nicht
+  gesparte Abwehr; „Null“ gilt je Sitzung und auch ohne gewirkte Aktion; Clawful hat Effektreichweite 5; Tritt und
+  Schwanz wirkt 3,0 s laut Blatt, und der Kreis trifft auch hinter dem Wirkenden; hinter einem Kegel entfällt die
+  Flächenabwehr nur ohne zwei andere Getroffene; zwei gegensätzliche Sätze zur Drehung des Wirkenden; 70 + 54 + 26
+  ergibt 150, nicht 152, und gut 140 Einträge sind nicht aufgeschlüsselt; Holmgang kann einen Gegner als Ziel haben;
+  „Aufgelöst wird das Protokoll“ hätte das Messmittel mehrerer Regeln entfernt.
+- *Für Schritt 3 vorgemerkt:* Voreinstellung von „Skip area defence for casts that missed you“ (A205 ab Werk aus,
+  Konzept ab Werk an); Holmgang mit Gegnerziel in der Lesart „nur den Spieler“ von `BaseAction.CanUse`; Form eines
+  Wind-ups der Art 1 in `DataCenter.AreaCastReaches`; Neuzählung der Formen in der Liste (150 oder 152).
+- *Quellen, am 17.12.2026 selbst gelesen:* xivapi v2 Action 43578 und 43579 (Head-splitting Roar: Art 1, Reichweite 0,
+  5,0 s; Art 2, Effektreichweite 60, 5,5 s), 25742 (Pyric Blast, Effektreichweite 6), 37693 (Clawful, 5), 43132 und
+  43131 (Claw and Tail: Art 12, 8 × 3, 3,0 s; Art 13, 10, ohne Wirkzeit), 43 (Holmgang: `CanTargetHostile` true,
+  Reichweite 6; „When a target is selected, halts their movement with chains.“). Archiv A96, A205, A334, A335.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

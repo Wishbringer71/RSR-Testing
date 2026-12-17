@@ -191,6 +191,14 @@ Ort: Zündausdruck in `SMN_Reborn.AttackAbility`, `SearingLightOnCooldownAlone`,
 Nächster Schritt: Bedingung für jeden Beschwörer, Phasenbuch nur für die Wahl der Burstphase; Code in Schritt 3.
 Konzept 12, „Ein Beschwörer: Zündung vor der Burst-Beschwörung“.
 
+### Flächenabwehr: „Skip area defence for casts that missed you“ nimmt Casts aus der Gruppenfrage · N
+
+Ein Cast, der ihn zuletzt verfehlte, öffnet seine Flächenabwehr nicht mehr, auch wenn er mindestens zwei andere
+Mitglieder trifft; ein Heiler hinter einem Frontalkegel legt für Tank und Nahkämpfer keine Gruppenminderung.
+Ort: `IsHostileCastingAOEForMyDefense`, `DataCenter.AreaCastReachedPlayer`.
+Nächster Schritt: Option nur auf den Zweig „erreicht den Spieler“; Code in Schritt 3.
+Konzept 13, „Wen ein gelisteter Flächencast erreicht“.
+
 ## Offene Arbeit
 
 ### Herkunfts-, Fassungs- und Datumsangaben in den Regeln
@@ -953,6 +961,38 @@ tief (Titan-Block 2320 statt 2800 Potenz, Zyklus 28 990 statt 29 950).
 Ort: `.github/scripts/audit/smn_phase_potency.py` (`PRIMAL_BLOCKS`, Webplätze ohne Titan's Favor, Zuschlag in Solar).
 Nächster Schritt: Modell gegen das Konzept berichtigen, mit Selbsttest; Code in Schritt 3.
 Konzept 12, „Was eine Phase wert ist“.
+
+### Erste Stufe der Flächengröße: stehende Barriere nicht gerechnet · N
+
+Vor einem großen Raidwide, den stehende Schilde schon auffangen, fällt jede weitere Gruppenminderung, und ihre
+Abklingzeit fehlt beim nächsten Treffer.
+Ort: `DataCenter.AreaShareNow`, `DataCenter.AreaCastIsWorthMitigating`.
+Nächster Schritt: Barriere des am wenigsten geschützten Mitglieds abziehen, Bilanz rechnen; Code in Schritt 3.
+Konzept 13, „Antwort“.
+
+### Flächenabwehr: Einzeltreffer auf den Spieler öffnet Gruppenminderungen · N
+
+Ein gelisteter Kreis, der nur ihn trifft, öffnet mit der Flagge auch Divine Veil, Sacred Soil oder Troubadour; die
+Abklingzeit fehlt beim nächsten Raidwide.
+Ort: Flächenabwehr-Flagge (`IsHostileCastingAOEForMyDefense`, Leser im Dispatch).
+Nächster Schritt: Gruppenminderungen ab zwei erreichten Mitgliedern, Spreads über alle Instanzen zählen; Code in Schritt 3.
+Konzept 13, „Wen ein gelisteter Flächencast erreicht“.
+
+### Flächenform: Wind-up der Art 1 ohne Reichweite auf den Wirkenden · N
+
+Ob ein Wind-up wie Head-splitting Roar beim ersten Wirken die Flächenabwehr öffnet, legt das Konzept nicht fest; davon
+hängt ab, ob der Folgetreffer auf die Gruppe vorab gemindert wird.
+Ort: `DataCenter.AreaCastReaches`.
+Nächster Schritt: Verhalten am Code lesen, Form festlegen; Code in Schritt 3.
+Konzept 13, „Wen ein gelisteter Flächencast erreicht“.
+
+### Einzelabwehr des Tanks: unbekannte Maske zählt als Treffer · N
+
+Ein angekündigter Tankbuster auf den anderen Tank, dessen Maske BossModReborn nicht nennt, verbraucht beim Tank
+Verdammnis und Schutzwall, die danach beim eigenen Buster fehlen.
+Ort: `SingleHitReachesPlayer`, Tankzweig von `ShouldAddDefenseSingle`.
+Nächster Schritt: Treffer nur als Ziel des Wirkenden oder mit höchster Feindschaft; Code in Schritt 3.
+Konzept 13, „Wen ein gelisteter Flächencast erreicht“.
 
 ### Begegnungsspezifische Sonderfälle von Upstream ungeprüft · N, U
 
