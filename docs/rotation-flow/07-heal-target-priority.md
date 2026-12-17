@@ -1062,8 +1062,8 @@ Fähigkeiten hintereinander, solange das Mitglied in Klasse 1 bleibt, verschiebe
 endet Klasse 1 mit der ersten, die genug heilt. Eine zweite allein deshalb, weil die LP der ersten erst 0,53 s später
 steigen, gibt es nicht: Vor dem Ende ihrer Ausführungssperre drückt `DoAction` nichts, und sobald ihr Effektpaket da ist,
 rechnet `RefinedHP` ihre Heilung vorab an (`HealHP`, bis zur Sperre plus 1 s; `Watcher`, `DataCenter.GetPartyMemberHPRatio`).
-Eine anstehende Wiederbelebung bleibt, wo sie ist: Spontanität im Notfallzweig des Fähigkeitenpfads, der Zauber im GCD –
-die Heilfähigkeit geht vor diesem GCD. Stehen Spontanität für eine Wiederbelebung und die vorgezogene Heilfähigkeit im
+Eine anstehende Wiederbelebung bleibt, wo sie ist: Spontaneität im Notfallzweig des Fähigkeitenpfads, der Zauber im GCD –
+die Heilfähigkeit geht vor diesem GCD. Stehen Spontaneität für eine Wiederbelebung und die vorgezogene Heilfähigkeit im
 selben Fenster an, geht die Heilfähigkeit zuerst: Das Mitglied in Klasse 1 lebt noch und fällt sonst, der Tote verliert
 durch das Warten nichts außer Zeit. Preis: Die Wiederbelebung kommt bis zu einen GCD später.
 Ein falscher Alarm der Vorhersage (ein Ratensprung, der abebbt) kostet dieselbe Verschiebung; ob die Fähigkeit selbst
@@ -1904,7 +1904,7 @@ zuerst. Der einführende Commit der Anrechnung (`27c7b6942`) nannte im Titel gen
 ## Abgrenzung zur Wiederbelebung
 
 Dieses Konzept ordnet die **Lebenden**. Wer bereits tot ist, fällt nicht unter die Gefährdung,
-sondern unter die Wiederbelebung — deren Auslösung, Reihenfolge und der Spontanitäts-Vorbehalt
+sondern unter die Wiederbelebung — deren Auslösung, Reihenfolge und der Spontaneitäts-Vorbehalt
 stehen in `11-raise-dispatch.md`. Die Berührung der beiden ist real und in Abschnitt 1 belegt: Der
 frisch Wiederbelebte wechselt in dem Moment aus dem einen Konzept in das andere, und genau dort
 hat die Notfall-Vollheilung ihn früher als dringendsten Fall gelesen.

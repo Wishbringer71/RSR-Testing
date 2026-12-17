@@ -159,6 +159,30 @@ Ort: Zurückhaltung von Urflackern (`NeedsBloodwhettingHimself`).
 Nächster Schritt: Restzeit gegen Ende des Wirkens samt Wartezeit; Code in Schritt 3.
 Konzept 09, „Krieger: Urimpuls für sich oder Urflackern für andere“.
 
+### Wiederbelebung: Tank zuerst nur bei zwei toten Tanks, auch in der leichten Gruppe · N
+
+Im 4er-Dungeon und in der 4er-Prüfung wird nach dem Tod des einzigen Tanks zuerst der Heiler aufgehoben, während niemand
+den Gegner hält.
+Ort: `GetPriorityDeathTarget` (`deathTanks.Count > 1`).
+Nächster Schritt: Staffel nach lebendem Tank in der Gruppe des Toten; Code in Schritt 3.
+Konzept 11, „Zielauswahl und `RaiseType`“.
+
+### Wiederbelebung: laufendes Swiftcast oder Dualcast geht bei Rotmagier und Beschwörer an die Heilung · N
+
+Ist der Heiler tot, nimmt Vercure oder Physick den Swiftcast oder das Dualcast, das für die Wiederbelebung lief, und
+der Tote steht einen GCD bis eine Abklingzeit später.
+Ort: GCD-Heilung von `RDM_Reborn` und `SMN_Reborn`, `SwiftRaisePending`.
+Nächster Schritt: Sperre auf allen Wiederbelebern; Code in Schritt 3.
+Konzept 11, „Zustand von Spontaneität“.
+
+### Hartwirk-Modi: Text sagt „while Swiftcast is on cooldown" · N
+
+Mit „Raise with Swiftcast or Dualcast" aus wird bei bereitem Swiftcast hart gewirkt; der Text der vier Hartwirk-Modi
+sagt das nicht.
+Ort: Text von `HardCastRaiseType`.
+Nächster Schritt: Text ergänzen; Code in Schritt 3.
+Konzept 11, „`HardCastRaiseType`“.
+
 ## Offene Arbeit
 
 ### Herkunfts-, Fassungs- und Datumsangaben in den Regeln
@@ -881,6 +905,22 @@ zu zwei GCDs sterblich und ungeheilt.
 Ort: Living-Dead-Rückhaltung, Vorlauf.
 Nächster Schritt: Freigabe ohne angreifenden Gegner; Code in Schritt 3.
 Konzept 09, „Die Living-Dead-Rückhaltung“.
+
+### Spontaneität für die Wiederbelebung, während ein Mitglied kritisch ist · N
+
+Fällt Spontaneität für die Wiederbelebung, halten die Heiler ihre Heil-GCDs zurück, auch wenn ein Mitglied in der
+kritischen Klasse steht; welcher Weg sie im Fall Cuff of the Son zurückhielt, ist unbelegt.
+Ort: Einschub in `EmergencyAbility`, `SwiftRaisePending`.
+Nächster Schritt: Bedingung „kein Mitglied kritisch“ festlegen und am Code prüfen; Code in Schritt 3.
+Konzept 11, „Die Regel“.
+
+### Wiederbelebung anderer unter der eigenen Temporären Unverwundbarkeit · N
+
+Ein frisch aufgehobener Heiler wartet bis zu 5 s mit der nächsten Wiederbelebung, auch wenn kein angekündigter Treffer
+in seinem Schutz landet.
+Ort: Schutz nach der eigenen Wiederbelebung.
+Nächster Schritt: Wiederbelebung ohne angekündigten Treffer zulassen; Code in Schritt 3.
+Konzept 11, „Nach der eigenen Wiederbelebung“.
 
 ### Begegnungsspezifische Sonderfälle von Upstream ungeprüft · N, U
 

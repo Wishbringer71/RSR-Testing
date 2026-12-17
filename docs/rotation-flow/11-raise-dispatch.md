@@ -4,10 +4,12 @@
 
 ## Sachstand
 
-Spontanität für eine anstehende Wiederbelebung fällt im Einschiebefenster, dort, wo die Ausführungsschicht eine
+Spontaneität für eine anstehende Wiederbelebung fällt im Einschiebefenster, dort, wo die Ausführungsschicht eine
 Fähigkeit überhaupt durchlässt (`RaisePendingAndCastable` in `EmergencyAbility`); der GCD-Pfad bleibt unangetastet.
-**Im Spiel bestätigt** (`AUDIT_LOG.md` A73): Die Wiederbelebung fällt teils sofort, teils nach wenigen Sekunden, und
-keine andere Fähigkeit bleibt aus. Ohne diesen Zweig kam sie im automatischen Betrieb nach „über 15 Sekunden oder
+**Im Spiel bestätigt ist der Einschub im Fähigkeitenpfad** (`AUDIT_LOG.md` A73, damals im ersten Webfenster nach dem
+GCD): Die Wiederbelebung fiel teils sofort, teils nach wenigen Sekunden, und keine andere Fähigkeit blieb aus. Der
+heutige Zeitpunkt im späten Webfenster („Im späten Webfenster, nicht im ersten“) ist statisch und an den Mitschnitten
+der Ursachen geprüft, im Spiel nicht beobachtet; die Zeile „raise: …“ zeigt jede weitere Spanne. Ohne diesen Zweig kam sie im automatischen Betrieb nach „über 15 Sekunden oder
 länger" oder gar nicht, weil Auswahl und Ausführung dieselbe Uhr mit einander ausschließenden Bedingungen lesen
 („Ursache").
 
@@ -27,24 +29,25 @@ Bedingungen schließen einander aus:
 
 | Stelle | Bedingung | Schicht |
 |---|---|---|
-| `CustomRotation_GCD.RaiseSpell`, Zweig `RaisePlayerBySwift` | wählt Spontanität **nur** bei `WeaponRemain <= 0.5f` | Auswahl |
+| `CustomRotation_GCD.RaiseSpell`, Zweig `RaisePlayerBySwift` | wählt Spontaneität **nur** bei `WeaponRemain <= 0.5f` | Auswahl |
 | `RSCommands_Actions.DoAction` | verweigert **jede** Fähigkeit bei `0 < DefaultGCDRemain <= 0.5f`; heute im Fenster der Aktion (`ActionHelper.AbilityWindowFor`) | Ausführung |
 | `RSCommands_Actions.CanDoAnAction` | dieselbe Sperre im Klick-Gate (`DefaultGCDRemain`), heute `ActionHelper.AbilityClipWindow` | Ausführung |
 | `CustomRotation.Ability`, Einschiebesperre (`WeaponRemain <= 0.5f`, heute `ActionHelper.AbilityClipWindow`) | dieselbe Sperre im Fähigkeiten-Dispatcher | Auswahl |
 
-Das Fenster ist das gemessene Fenster vor dem GCD, ohne Messung 0,5 s (`ActionHelper.Timing`); der Zweig im GCD-Pfad fragt weiter fest `WeaponRemain <= 0.5f`. An der Kopplung ändert das
-nichts: Beide Bedingungen lesen dieselbe Uhr.
+Das Fenster ist das gemessene Fenster w vor dem GCD, ohne Messung 0,5 s (`ActionHelper.Timing`); der Zweig im
+GCD-Pfad fragt weiter fest `WeaponRemain <= 0.5f`. Beide Bedingungen lesen dieselbe Uhr.
 
-Spontanität ist eine Fähigkeit. Die beiden Fenster decken sich bis auf den einzigen Punkt
-`DefaultGCDRemain == 0`. Daraus folgt das beobachtete Verhalten vollständig:
+Spontaneität ist eine Fähigkeit. Ist w mindestens 0,5 s – ohne Messung genau so –, decken sich die beiden Fenster bis
+auf den einzigen Punkt `DefaultGCDRemain == 0`; ist das gemessene w kleiner, passt der Zweig im Band (w, 0,5 s]. Für
+w ≥ 0,5 s folgt daraus das beobachtete Verhalten vollständig:
 
-- `> 0,5 s`: Spontanität wird nicht einmal gewählt. `RaiseSpell` liefert `false`, der Dispatcher
+- `> 0,5 s`: Spontaneität wird nicht einmal gewählt. `RaiseSpell` liefert `false`, der Dispatcher
   fällt durch, Heilung oder Schaden gewinnt den GCD.
-- `0 – 0,5 s`: Spontanität wird gewählt und im Vorschaufenster angezeigt — und von `DoAction`
+- `0 – 0,5 s`: Spontaneität wird gewählt und im Vorschaufenster angezeigt — und von `DoAction`
   verworfen. In diesem Frame geschieht nichts, denn der GCD-Pfad hat mit `return act` abgebrochen.
 - genau `0`: der einzige Zustand, in dem Auswahl und Ausführung zusammenpassen.
 
-Bewegung spielt keine Rolle: Spontanität hat keine Wirkzeit, die Wirkzeitsperre in
+Bewegung spielt keine Rolle: Spontaneität hat keine Wirkzeit, die Wirkzeitsperre in
 `ActionBasicInfo.NeedsCasting` wird gar nicht erreicht.
 
 ### Der Beleg aus dem Spiel
@@ -65,7 +68,7 @@ ist praktisch immer von laufender Aktion, Animationssperre oder Klickverzögerun
 Die Konstruktion war bei ihrer Einführung richtig und wurde durch eine spätere Änderung an anderer
 Stelle unrichtig, ohne dass etwas fehlschlug — Parnas' *Lack of Movement*.
 
-- `f22be318`, 10.01.2025: der Spontanitäts-Zweig im GCD-Pfad mit `WeaponRemain <= 0.5f`. Eine
+- `f22be318`, 10.01.2025: der Spontaneitäts-Zweig im GCD-Pfad mit `WeaponRemain <= 0.5f`. Eine
   Ausführungssperre für Fähigkeiten in diesem Fenster gab es noch nicht.
 - `92f109d3`, 02.03.2026, vierzehn Monate später: die Sperre in `DoAction` kommt hinzu. Sie ist für
   sich richtig — sie verhindert, dass ein eingeschobenes oGCD den nächsten GCD verzögert — und
@@ -76,9 +79,9 @@ Kopplung an einem anderen Punkt. Zu ersetzen ist die Zuständigkeit für das Ein
 
 ## Die Regel
 
-Der Fähigkeitenpfad zündet Spontanität bereits für die Wiederbelebung, aber nur, wenn diese schon
+Der Fähigkeitenpfad zündet Spontaneität bereits für die Wiederbelebung, aber nur, wenn diese schon
 als nächster GCD gemeldet ist. Das kann den Ablauf nie **starten**, weil die Meldung ihrerseits
-Spontanität voraussetzt. Ergänzt ist genau diese Lücke: Spontanität fällt auch dann, wenn eine
+Spontaneität voraussetzt. Ergänzt ist genau diese Lücke: Spontaneität fällt auch dann, wenn eine
 Wiederbelebung ansteht und wirkbar wäre (`RaisePendingAndCastable`).
 
 Was dabei bewusst **nicht** geschieht, ist die Lehre aus einer Regression, die im Spiel des
@@ -94,17 +97,18 @@ Auftraggebers Schaden angerichtet hat und vollständig zurückgenommen wurde (`A
 Die daraus folgende Regel: Wer eine Meldebedingung lockert, misst ihre Wirkung an beiden Pfaden und
 zählt vorher aus, wer `nextGCD` liest.
 
-**Warum der Zweig im richtigen Fenster läuft.** `Ability()` kehrt bei `0 < WeaponRemain <= 0.5f`
-sofort zurück, und bei freiem GCD ruft `Invoke` den Fähigkeitenpfad nur für die Notfallheilung auf, die
+**Warum der Zweig im richtigen Fenster läuft.** `Ability()` kehrt im Fenster vor dem GCD
+(`ActionHelper.AbilityClipWindow`, ohne Messung 0,5 s) sofort zurück, und bei freiem GCD ruft `Invoke` den Fähigkeitenpfad nur für die Notfallheilung auf, die
 nach den allgemeinen Sperren zurückkehrt, bevor `EmergencyAbility` gefragt wird (Konzept 07, „Die
-Notfallheilung zwischen zwei Zaubern", A479). Der Zweig kann also nur bei `WeaponRemain > 0,5 s`
-greifen — dem Einschiebefenster, in dem die Ausführungssperre nicht gilt.
+Notfallheilung zwischen zwei Zaubern", A479). Der Zweig kann also nur außerhalb dieses Fensters
+greifen — im Einschiebefenster, in dem die Ausführungssperre nicht gilt.
 
 **Im späten Webfenster, nicht im ersten (A693).** Das erste Webfenster nach einem GCD zu verlangen (`IsLastActionGCD`,
 eingeführt mit 05e109580), kostete in seinen Mitschnitten vom 10. und 11.11.2026 zweimal Zeit:
 - *Ein anderes oGCD belegte das erste Fenster:* Der Weißmagier legt bei anstehender Wiederbelebung Ex Machina dorthin
   (`WHM_Reborn.EmergencyAbility`), oder Assise ging dorthin. Swiftcast kam einen GCD später, und dieser GCD war Schaden,
-  der Ex Machina verbrauchte (M4 18:55, Yuweyawata 16:51: 7,6 und 6,6 s vom Tod bis zur Wiederbelebung statt rund 2 s).
+  der Ex Machina verbrauchte (M4 18:55, Yuweyawata 16:51: 7,6 und 6,6 s vom Tod bis zur Wiederbelebung statt rund 2 s; Yuweyawata 16:46:
+  Swiftcast erst nach 5,1 s).
 - *Swiftcast früh im GCD:* Zwischen Swiftcast und der Wiederbelebung im nächsten GCD lag fast ein ganzer GCD. Fünfmal
   belebte in dieser Spanne ein anderer Heiler denselben Toten sofort wieder (0,1 bis 1,1 s nach RSRs Swiftcast).
   Swiftcast verfiel dann in einem Schadenszauber, und die nächste Wiederbelebung innerhalb seiner Abklingzeit wurde voll
@@ -116,12 +120,15 @@ fällt, ändert ihren Zeitpunkt nicht –, das erste Fenster bleibt für Ex Mach
 und die Spanne, in der ein anderer zuvorkommt, schrumpft von fast einem GCD auf höchstens 45 % davon. *Gegenthese:* Ein
 anderes oGCD nimmt das späte Fenster. Widerlegt: `EmergencyAbility` steht vor allen übrigen Fähigkeiten des Spielers,
 der Zweig gewinnt das erste Bild im späten Fenster. *Preis:* Ein GCD mit langer Wirkzeit lässt das späte Fenster erst
-nach dem Wirken offen; dort fällt Swiftcast sofort danach, wie vorher.
+nach dem Wirken offen; dort fällt Swiftcast sofort danach. Bleibt nach dem Wirken nur die Einschiebesperre – 2 s
+Wirkzeit bei 2,5 s GCD (Cure II, Medica II, Jolt III) –, öffnet sich keines, und Swiftcast wartet auf den nächsten
+kürzeren GCD; das galt mit dem ersten Fenster ebenso.
 - *Wechselwirkungen:* Ex Machina des Weißmagiers (`WHM_Reborn`, erstes Fenster bei anstehender Wiederbelebung) und jede
   andere Fähigkeit behalten das erste Fenster; die Wiederbelebung nimmt Ex Machina mit. Belegen zwei frühe Fähigkeiten
   das Fenster so, dass die Animationssperre der zweiten über das späte Fenster reicht, setzt der GCD-Pfad Swiftcast
-  selbst, sobald höchstens 0,5 s des GCD übrig sind (`RaiseSpell`), und die Wiederbelebung folgt mit einem kurzen
-  Versatz statt einen GCD später. Beim Rotmagier geht Dualcast vor Swiftcast und
+  selbst, sobald höchstens 0,5 s des GCD übrig sind (`RaiseSpell`); ausgeführt wird er nur oberhalb des gemessenen
+  Fensters w oder am Punkt 0 („Ursache“). Ist w kleiner als 0,5 s, folgt die Wiederbelebung mit einem kurzen Versatz;
+  ist w 0,5 s oder mehr, greift der Rückfall nur am Punkt 0, und die Wiederbelebung kommt einen GCD später. Beim Rotmagier geht Dualcast vor Swiftcast und
   berührt den Zweig nicht.
 - *Gegenthese 1 – kein Defekt:* widerlegt an den drei Fällen mit belegtem erstem Fenster und den fünf fremden
   Sofort-Wiederbelebungen in der Spanne bis zum nächsten GCD (Mitschnitte vom 10. und 11.11.2026, „Im späten Webfenster, nicht im ersten“). Zweimal (Babil,
@@ -142,7 +149,13 @@ Swiftcast. *World of Darkness 18:24:* Der Leichnam lag 31 bis 36 Yalm entfernt (
 außerhalb der 30 Yalm der Wiederbelebung, bis der Spieler 1 s vor Swiftcast auf 23 Yalm herankam. *Cuff of the Son
 19:20:* Zwei lebende Mitglieder standen bei 0 % Vorhersage („critical class" im Protokoll), RSR heilte sie über
 fünf GCDs, dann folgte Swiftcast. Die Heilung eines Lebenden, der sonst stirbt, geht vor der Wiederbelebung eines
-Toten (Sicherheit der Gruppe). Damit die Ursache einer Spanne, die ein Mitschnitt nicht erklärt, sichtbar wird –
+Toten (Sicherheit der Gruppe) – mit `RaisePlayerFirst` aus (Vorgabe), solange Spontaneität für die Wiederbelebung
+noch nicht läuft. Läuft sie, halten die vier Heiler ihre Heil-GCDs zurück (`SwiftRaisePending`, Konzept 02), und die
+Wiederbelebung nimmt den nächsten GCD; mit der Einstellung an geht sie vor jeder Heilung. Welcher Weg Spontaneität im
+Fall Cuff of the Son fünf GCDs lang zurückhielt, ist unbelegt (*Offen, mit Preis*, TODO, „Spontaneität für die
+Wiederbelebung, während ein Mitglied kritisch ist“: Konstruktion: Spontaneität für die Wiederbelebung fällt nicht,
+solange ein Mitglied in der kritischen Klasse steht und ein Heil-GCD es retten kann; Preis: der Tote steht einen oder
+mehrere GCDs später). Damit die Ursache einer Spanne, die ein Mitschnitt nicht erklärt, sichtbar wird –
 außer Sicht, nicht anwählbar, in Bewegung, eine fremde Wiederbelebung –, schreibt `GetDeath` für jedes tote
 Gruppenmitglied bei jedem Wechsel des Grundes eine Zeile in `DefenseTrace.log`: „raise: … dead x s, y y – Grund",
 mit der Zeit seit RSR es tot sah und dem Abstand; „a candidate" heißt, es ist Ziel der Wiederbelebung. Die Zeile
@@ -206,11 +219,12 @@ Der Wiederbelebungsblock existiert **zweimal**, und eine Einstellung entscheidet
 | an | `CustomRotation.GCD`, Zweig nach `ProvokeGCD` | Notfall, Unterbrechung, Reinigung, Provokation |
 | **aus (Vorgabe)** | `CustomRotation.GCD`, Zweig nach `DefenseSingleGCD`, vor `GeneralGCD` | zusätzlich `MoveForwardGCD`, **die gesamte Heilung** und die Flächen- und Einzelziel-Verteidigung |
 
-Mit der Vorgabe steht die Wiederbelebung hinter jeder Heilung. Das ist die dokumentierte Bedeutung
+Mit der Vorgabe steht die Wiederbelebung hinter jeder Heilung, außer Spontaneität läuft schon für sie (Abschnitt
+„Die Regel“, lange Spannen). Das ist die dokumentierte Bedeutung
 der Einstellung und kein Defekt — es erklärt aber, warum ihre Wahl das beobachtete Verhalten stark
 verändert.
 
-### Zustand von Spontanität
+### Zustand von Spontaneität
 
 | Zustand | Weg | Ergebnis |
 |---|---|---|
@@ -222,9 +236,18 @@ verändert.
 | `NoHardCast` **und** Einstellung aus | keiner | keine Wiederbelebung — beide Wege bewusst abgeschaltet, kein Defekt |
 
 Der Rotmagier fällt aus der Reihe: Dualcast steht in `StatusHelper.SwiftcastStatus`, also ist
-`HasSwift` nach jedem Zauber wahr und Stufe (A) greift mit eingeschalteter Einstellung ohnehin; mit ausgeschalteter
+`HasSwift` nach jedem hartgewirkten Zauber wahr und Stufe (A) greift mit eingeschalteter Einstellung ohnehin; mit ausgeschalteter
 nimmt der nächste Zauber das Dualcast, und Verraise kommt mit einem späteren (Regel unter dieser Tabelle). Hartgewirkt wird Verraise nie: Es
 verlangt Dualcast (`ModifyVerraisePvE`, `StatusNeed`).
+
+Rotmagier und Beschwörer halten ihre GCD-Heilung bei laufendem Swiftcast oder Dualcast für die Wiederbelebung nicht
+zurück; die Sperre `SwiftRaisePending` haben nur die vier Heiler (Konzept 02). Gerade wenn sie wiederbeleben, ist der
+Heiler meist tot, und ihre GCD-Heilung geht, „wenn kein anderer Heiler lebt oder ein Mitglied in der kritischen Klasse
+steht“ (Konzept 02). Mit `RaisePlayerFirst` aus nimmt dann Vercure oder Physick den Status, und Verraise braucht
+einen weiteren hartgewirkten Zauber, Resurrection wirkt 8 s oder wartet auf Swiftcast (*Offen, mit Preis*, TODO,
+„Wiederbelebung: laufendes Swiftcast oder Dualcast geht bei Rotmagier und Beschwörer an die Heilung“: Konstruktion:
+läuft Swiftcast oder Dualcast für eine Wiederbelebung, nimmt sie den nächsten GCD bei jedem Job, der wiederbelebt;
+Preis: die Heilung kommt einen GCD später).
 
 **Mit der Einstellung aus geht ein laufender Swiftcast oder Dualcast erst dann in die Wiederbelebung, wenn er sonst
 ungenutzt abliefe** (seine Vorgabe, 03.11.2026: „bevor was verschwendet wird, ist es zu nutzen. das haben wir auch bei
@@ -249,7 +272,7 @@ heilungen, wo diese innerhalb eines zeitfensters zu nutzen sind. siehe glockensp
 
 **Swiftcast auf die Wiederbelebung entscheidet nur „Raise with Swiftcast or Dualcast" (A402).** Ihr Text sagt (A504):
 aus drückt RSR Swiftcast nie für eine Wiederbelebung, und ein laufender Status geht an die nächsten Zauber, in die
-Wiederbelebung nur, bevor er ungenutzt abliefe („Zustand von Spontanität“). Der allgemeine Zweig der Magier, der
+Wiederbelebung nur, bevor er ungenutzt abliefe („Zustand von Spontaneität“). Der allgemeine Zweig der Magier, der
 Swiftcast auf jeden Zauber ab 5 s Wirkzeit legt (`CustomRotation.EmergencyAbility`; Resurrection und Verraise sind
 solche Zauber), nimmt die eigene Wiederbelebung nur bei eingeschalteter Einstellung. Eine eigene Option des Beschwörers
 dafür gibt es in `SMN_Reborn` nicht – die Einstellung gilt je Job; eine solche Option änderte ausgeschaltet nichts, weil
@@ -334,7 +357,7 @@ einen langen Savage-Kampf). Werte aus den Spielblättern (xivapi, 03.11.2026), S
     Gegner nötig, auch bei voller LP), dann Verraise mit Dualcast (A615, BossMods Magier-KI ebenso). Vercure geht über den
     Hartwirk-Zweig, also nur, wo „Hard-cast raise" einen Hartwirk erlaubt, und nur im Stehen;
   - jede weitere Wiederbelebung einen GCD später;
-  - im Laufen gar nicht, bis der Rotmagier 2 s stehen kann: Acceleration gilt nur für Verthunder III, Veraero III und
+  - im Laufen nur mit schon laufendem Dualcast, sonst erst, wenn der Rotmagier 2 s stehen kann: Acceleration gilt nur für Verthunder III, Veraero III und
     Impact (Wirktext), nicht für Verraise, und Verraise selbst wirkt 10 s.
 - *Bilanz:*
   - Der Schaden entscheidet nur einen Kampf, der den Enrage um weniger als etwa eine Sekunde verfehlt.
@@ -345,33 +368,40 @@ einen langen Savage-Kampf). Werte aus den Spielblättern (xivapi, 03.11.2026), S
     wiegt das schwerer als eine Sekunde frühere Kampfzeit.
   - Ergebnis: Für seine Regel überwiegt die Bereitschaft klar. Der Schalter bleibt für Spieler, die Schaden vorziehen.
 
-**Hartwirken wartet nur auf eine Spontanität, die auch kommt** (A54, A84, A86). Die Modi stehen in
+**Hartwirken wartet nur auf eine Spontaneität, die auch kommt** (A54, A84, A86). Die Modi stehen in
 `CustomRotation.TryRaise` und fragen zwei verschiedene Dinge:
 
-- `HardCastNormal` und `HardCastOnlyHealer` fragen über `SwiftcastComingForRaise`, ob die Rotation Spontanität noch für
+- `HardCastNormal` und `HardCastOnlyHealer` fragen über `SwiftcastComingForRaise`, ob die Rotation Spontaneität noch für
   diese Wiederbelebung ausgeben wird: Einstellung an, Swiftcast gelernt und bereit. Nur wenn nicht, wird hartgewirkt.
 - `HardCastSwiftCooldown` und `HardCastOnlyHealerSwiftCooldown` wägen ab, ob die Wirkzeit kürzer ist als die Wartezeit
-  auf Spontanität (`HardCastBeatsWaitingForSwiftcast`); ist die Einstellung aus oder Swiftcast nicht gelernt, kommt
+  auf Spontaneität (`HardCastBeatsWaitingForSwiftcast`); ist die Einstellung aus oder Swiftcast nicht gelernt, kommt
   nichts, worauf zu warten wäre, und es wird hartgewirkt.
 
-Im Kampf: Mit „Raise with Swiftcast or Dualcast" aus zündet die Rotation Spontanität für die Wiederbelebung nie – für
+Im Kampf: Mit „Raise with Swiftcast or Dualcast" aus zündet die Rotation Spontaneität für die Wiederbelebung nie – für
 einen Heiler sind die beiden anderen Zünder auf `JobRole.RangedMagical` eingeschränkt –, die Erholung tritt nie ein.
 Hinge das Hartwirken an `SwiftcastPvE.Cooldown.IsCoolingDown`, würde niemand wiederbelebt; der Text der Einstellung
-sagt zu, Spontanität nicht *dafür* zu verwenden, nicht, das Wiederbeleben einzustellen. Mit der Einstellung an – der
+sagt zu, Spontaneität nicht *dafür* zu verwenden, nicht, das Wiederbeleben einzustellen. Mit der Einstellung an – der
 Vorgabe – ändert sich nichts.
 
 Verworfen ist `!SwiftcastComingForRaise` in allen Modi: Es hätte in den beiden Abwägungsmodi sofort hartgewirkt, sobald
-Spontanität in Erholung ist, und damit genau die Abwägung entfernt, die dem Wahlwert seinen Namen gibt.
+Spontaneität in Erholung ist, und damit genau die Abwägung entfernt, die dem Wahlwert seinen Namen gibt.
 
 ### `HardCastRaiseType`
 
 | Wert | Optionstext | Code prüft | Bewertung |
 |---|---|---|---|
 | `NoHardCast` | nicht hart wirken | kein Zweig | stimmig |
-| `HardCastNormal` | „while Swiftcast is on cooldown" | „kommt Spontanität noch" | stimmig |
-| `HardCastSwiftCooldown` | „… and cooldown is higher than raise cast time" | genau das | stimmig |
-| `HardCastOnlyHealer` | „while Swiftcast is on cooldown and other **healers** are dead" | Reservierung und Heiler-Bedingung | stimmig |
-| `HardCastOnlyHealerSwiftCooldown` | beides, ebenfalls „healers" | beides | stimmig |
+| `HardCastNormal` | „while Swiftcast is on cooldown" | „kommt Spontaneität noch" | weicht ab: hartgewirkt auch bei bereitem Swiftcast, wenn „Raise with Swiftcast or Dualcast" aus oder Swiftcast nicht gelernt ist |
+| `HardCastSwiftCooldown` | „… and cooldown is higher than raise cast time" | die Abwägung; ohne kommenden Swiftcast keine | weicht ab wie oben |
+| `HardCastOnlyHealer` | „while Swiftcast is on cooldown and other **healers** are dead" | Reservierung und Heiler-Bedingung | weicht ab wie oben |
+| `HardCastOnlyHealerSwiftCooldown` | beides, ebenfalls „healers" | beides | weicht ab wie oben |
+
+Das Verhalten ist im Kampf richtig (Abschnitt „Die Regel“, „Hartwirken wartet nur auf eine Spontaneität, die auch
+kommt“): Mit der Einstellung aus kommt Swiftcast für die Wiederbelebung nie, und an seiner Abklingzeit zu hängen hieße,
+niemanden aufzuheben. Der Text sagt es nicht, und seine Vorgabe verlangt, die Regeln der Einstellungstexte einzuhalten
+(*Offen, mit Preis*, TODO, „Hartwirk-Modi: Text sagt „while Swiftcast is on cooldown"“: Konstruktion: der Text der
+vier Modi nennt den Fall „or always when ‘Raise with Swiftcast or Dualcast’ is off or Swiftcast is not learned“; Preis:
+keiner im Kampf).
 
 Die Reservierung ist in allen vier Hartwirk-Modi geprüft (A84).
 
@@ -393,12 +423,12 @@ Heiler unterhalb der Wiederbelebungsstufe hat nichts, worauf zu warten wäre.
 **Die Feder behält die weite Menge**, weil seine Vorgabe dort die umgekehrte ist und ausdrücklich
 vom Rezzer spricht: Eine Phönixfeder fliegt, wenn niemand mehr überhaupt wiederbeleben kann.
 
-**Die Reservierung fragt zusätzlich, ob Spontanität dem Spieler überhaupt zur Verfügung steht.**
+**Die Reservierung fragt zusätzlich, ob Spontaneität dem Spieler überhaupt zur Verfügung steht.**
 `IsCoolingDown` liest den Recast-Zeitgeber, und eine Aktion, die der Spieler nicht wirken kann, hat
 keinen laufenden. Ohne eine Stufenprüfung meldete der Ausdruck für jeden Rezzer unterhalb der
-Spontanitätsstufe — auch für den gesynchten in älterem Inhalt — dauerhaft „Spontanität ist bereit",
-schloss damit jeden Hartwirk-Zweig, während der Spontanitätspfad an `CanUse` scheiterte: **niemand
-wurde wiederbelebt.** Die Wiederbelebung kommt im Stufenaufstieg deutlich vor der Spontanität, die
+Spontaneitätsstufe — auch für den gesynchten in älterem Inhalt — dauerhaft „Spontaneität ist bereit",
+schloss damit jeden Hartwirk-Zweig, während der Spontaneitätspfad an `CanUse` scheiterte: **niemand
+wurde wiederbelebt.** Die Wiederbelebung kommt im Stufenaufstieg deutlich vor der Spontaneität, die
 Lücke ist also eine ganze Stufenspanne und kein Randfall. `SwiftcastComingForRaise` und
 `HardCastBeatsWaitingForSwiftcast` prüfen deshalb `EnoughLevel` mit; auf voller Stufe ändert das
 nichts (A86).
@@ -445,7 +475,7 @@ Rezzer; die Prüfung wirkte dann nicht, schlechter als ohne sie wäre es nicht.
 
 Verdrahtet im Fähigkeitenpfad (`CustomRotation.Ability`, nach `UseHpPotion`), hinter der Heilung und vor den
 Angriffsfähigkeiten: Jemanden am Leben zu halten geht vor. Im GCD-Pfad fragt `CustomRotation.TryRaise` die Feder als
-Letztes, wenn weder Spontanität noch Hartwirken die Wiederbelebung bringt (Upstream c79f584a5, 26.11.2026). Die Ausführungssperre schluckt sie nicht, weil diese auf
+Letztes, wenn weder Spontaneität noch Hartwirken die Wiederbelebung bringt (Upstream c79f584a5, 26.11.2026). Die Ausführungssperre schluckt sie nicht, weil diese auf
 `nextAction is BaseAction` prüft und ein Gegenstand keiner ist.
 
 **Die Feder wirkt 8 s und teilt ihre Wiederverwendung mit allen Arzneien** (Spieldaten, xivapi, 26.10.2026: Item 4570
@@ -524,13 +554,13 @@ Grund im Kampf; dieselbe Abwägung wie bei Unterbrechung und Provokation (Konzep
 **Wirkt ein anderer Spieler gerade eine Wiederbelebung auf einen Leichnam, wählt RSR ihn nicht**
 (`TargetUpdater.UpdateCastsByOthers`, `DataCenter.RaisedByOthers`, A293). Der `Raise`-Status erscheint erst, wenn
 die Wiederbelebung landet; während eines acht Sekunden langen Hartwirkens blieb der Leichnam Kandidat, und RSR ohne
-Spontanität begann eine eigene Wiederbelebung auf ihn — zwei Casts für einen Leichnam, der langsamere verloren (seine
+Spontaneität begann eine eigene Wiederbelebung auf ihn — zwei Casts für einen Leichnam, der langsamere verloren (seine
 Meldung vom 15.10.2026). Den fremden Cast samt Ziel führt der Client für Gruppenmitglieder; BossModReborn liest ihn
 ebenso, um ein Mitglied der Esuna eines anderen Heilers zu überlassen (`PartyHealth.Update`, ein anderes Werkzeug,
 keine Spielquelle). Für NPC-Heiler (Trust, Duty Support) ist das ein Schluss, nicht belegt; fehlt der Cast, wählt RSR
 den Leichnam wie jeden anderen. Erkannt wird die Wiederbelebung an den Spieldaten wie die eigene
 (`DeadTargetBehaviour` 1), also für jeden Job und jede Sonderaktion. Bricht der andere ab, ist der Leichnam beim nächsten
-Durchlauf wieder Kandidat; landet seine Wiederbelebung, schließt ihn der Status aus. Gilt auch mit eigener Spontanität:
+Durchlauf wieder Kandidat; landet seine Wiederbelebung, schließt ihn der Status aus. Gilt auch mit eigener Spontaneität:
 Swiftcast bleibt für einen Leichnam, den niemand versorgt. *Ausnahme (A693):* Läuft der eigene Swiftcast schon, landet
 RSRs Wiederbelebung mit dem nächsten GCD; landet die fremde erst später als der nächste GCD und ein ganzer GCD danach,
 wählt RSR den Leichnam trotzdem. In Cuff of the Son (11.11.2026, 17:49) wich RSR mit laufendem Swiftcast einem
@@ -558,10 +588,11 @@ consciousness."; xivapi v2). BossModReborn und DelvUI lesen beide; RSR liest in 
 Zwei Lücken bleiben:
 
 - **Gleiche Landezeit.** Beginnen zwei Wirker im selben Augenblick, laufen beide Casts zu Ende.
-- **Die eigene Feder.** Sie hat keine Wirkzeit, die Statusrückmeldung braucht dennoch einen
-  Serverumlauf. In dieser Spanne liest der Leichnam auf unserer Seite weiter als tot. Genau dagegen
-  steht die neue Zieleignung: Sie fragt nicht die eigene Buchführung, sondern den Client, der den
-  eingereihten Vorgang kennt.
+- **Die eigene Feder.** Sie wirkt 8 s; bis sie landet, trägt der Leichnam keinen `Raise`-Status. Für die eigene
+  Zielwahl sperrt das Wirken jede weitere eigene Aktion; danach, bis die Statusrückmeldung eintrifft, liest der Leichnam
+  auf unserer Seite weiter als tot. Dagegen steht die Zieleignung: Sie fragt nicht die eigene Buchführung, sondern den
+  Client, der den eingereihten Vorgang kennt. Ein anderer Spieler erkennt die laufende Feder nur, wenn sein Werkzeug
+  fremde Wirken mit Ziel liest; ob der Client das Wirken der Feder dafür als Aktion meldet, ist unbelegt.
 
 ### Zielauswahl und `RaiseType`
 
@@ -570,13 +601,18 @@ getrennt behandelt, die Allianz-Varianten fügen ohne Doppelzählung hinzu: Die 
 nie (`TargetUpdater.UpdateLists`: Allianz erst im `else` nach `IsParty`, gelesen 16.11.2026); die eigene Menge `deathPartyIds` dafür hat Upstream mit 8eba51387 entfernt (Stand 16.11.2026).
 `GetPriorityDeathTarget` staffelt Tank, Heiler, Ersatzrezzer und Übrige; die Sonderregel für zwei
 tote Tanks ist eine begründete Fallunterscheidung und kein Tippfehler (C36). Die Reihenfolge
-entspricht der Vorgabe des Auftraggebers, wonach eine Feder zuerst einen Heiler aufheben soll.
+gilt für jeden, der wiederbelebt, auch für die Feder, und folgt seiner Vorgabe vom 25.09.2026 (unten).
 
 **Vorgabe des Auftraggebers (25.09.2026):** „der nebenheiler soll den hauptheiler vor dem tank
 rezzen", präzisiert: „ein tank sollte aggro halten. heiler rezzen ist wichtig, aber wenn man in der
-zeit selbst totgeschlagen wird, bringt das nichts." **Der Code erfüllt beides:** Lebt noch ein Tank,
-kommt der Heiler vor dem toten Tank; sind beide Tanks tot, zuerst ein Tank
-(`deathTanks.Count > 1`, Upstream, C36), weil sonst niemand den Gegner hält.
+zeit selbst totgeschlagen wird, bringt das nichts." Die Staffel fragt, wie viele Tanks tot sind
+(`deathTanks.Count > 1`, Upstream, C36): Ist mehr als einer tot, zuerst ein Tank, sonst der Heiler vor dem toten Tank.
+In der Vollgruppe mit zwei Tanks ist das dasselbe wie „kein Tank lebt“. In der leichten Gruppe (4er-Dungeon,
+4er-Prüfung) gibt es einen Tank; stirbt er, geht der Heiler vor ihn, obwohl niemand den Gegner hält – gegen seine
+Präzisierung. Unbelegt ist, ob unter den Allianzmodi tote Tanks anderer Allianzgruppen mitzählen (*Offen, mit Preis*,
+TODO, „Wiederbelebung: Tank zuerst nur bei zwei toten Tanks, auch in der leichten Gruppe“: Konstruktion: die Staffel
+fragt, ob in der Gruppe des Toten noch ein Tank lebt – lebt einer, geht der Heiler vor den toten Tank, sonst zuerst ein
+Tank; Preis: keiner im Kampf).
 
 **Abgleich (02.10.2026):** Das consolegameswiki, „Healer Guide" (Gemeinschaftsquelle), nennt dieselbe Ordnung:
 „If both tanks are KO'd, raise a tank first. If both tanks are alive, raise your co-healer", danach Rotmagier und
@@ -667,10 +703,10 @@ sie ein Leben rettet (ihr Ziel trägt einen Zustand, der am Ende tötet); sonst 
 (A565, Konzept 07, „Reinigung oder Heilung": im Odin-Kampf vom 05.11.2026 nahmen 22 Reinigungen 8.800 MP).
 - *Herkunft:* die Idee des Dunkelritters „Keep at least 3000 MP" (A406) – das Mana für die Schutzaktion bleibt, die
   Schadensfähigkeiten geben nur aus, was darüber liegt –, übertragen auf die Wiederbelebung.
-- *Im Kampf:* Ein Heiler bei 2600 MP wirkt kein Glare mehr, das ihn unter 2400 brächte; er greift auf freie Angriffe
-  (Afflatus Misery, Phlegma, Toxikon) oder wartet, bis das Mana nachläuft, und kann einen Toten sofort aufheben. Ohne
+- *Im Kampf:* Ein Heiler bei 2600 MP wirkt kein Glare mehr, das ihn unter 2400 brächte; er greift auf Angriffe ohne Mana
+  (Afflatus Misery, Toxikon) oder wartet, bis das Mana nachläuft, und kann einen Toten sofort aufheben. Ohne
   die Regel kostet reiner Schaden einen Heiler netto rund 240 MP je GCD (400 je Zauber gegen die Erholung von 200 je
-  3 s, Schluss aus den Wirktexten), also bei 3000 MP den Rest in gut zehn Sekunden. Heilungen hält die Regel nicht:
+  3 s, Schluss aus den Wirktexten), also bei 3000 MP die 600 MP über der Rücklage in rund 6 s (zweieinhalb GCDs). Heilungen hält die Regel nicht:
   Die Lebenden gehen vor.
 - *Preis:* Schaden in Phasen knappen Manas. Ob ein anderer Heiler die Wiederbelebung übernähme, ist eine Annahme über
   ihn und kein tragender Grund.
@@ -686,12 +722,12 @@ sie ein Leben rettet (ihr Ziel trägt einen Zustand, der am Ende tötet); sonst 
   zurückgenommen (C37) — siehe die Vergleichstabelle in „Die Regel“.
 - **`IgnoreClipping` in `DoAction` lesen.** Belebte tote Konfiguration, aber mit einem Wirkungsbereich
   weit über die Wiederbelebung hinaus. Bleibt als eigener Punkt erfasst.
-- **Ausführungssperre für Spontanität ausnehmen.** Behandelte das Symptom in der falschen Schicht und
+- **Ausführungssperre für Spontaneität ausnehmen.** Behandelte das Symptom in der falschen Schicht und
   öffnete das Einschiebefenster für eine Aktion, die dort nicht hingehört.
 - **`SwiftcastBuffer` verdrahten.** Die Einstellung („How early before next GCD should RSR use swiftcast
   for raise", 0 bis 1 s, Vorgabe 0,6) ist entfernt (A339). Upstream führte sie im Januar 2025 als
-  „(Experimental)" ein (4919e1ad5): Spontanität für die Wiederbelebung nur einschieben, solange vom GCD
-  **mehr** als dieser Wert übrig ist – ein Mindestabstand, damit die Animationssperre von Spontanität den
+  „(Experimental)" ein (4919e1ad5): Spontaneität für die Wiederbelebung nur einschieben, solange vom GCD
+  **mehr** als dieser Wert übrig ist – ein Mindestabstand, damit die Animationssperre von Spontaneität den
   folgenden GCD nicht hinauszögert. Ihre Dokumentation behauptete das Gegenteil (warten, bis nur noch so viel
   übrig ist; C121, A339). Den Leser
   entfernte Upstream im Juni 2025 (22fca7d86), fünfzehn Monate vor dem Umbau dieses Konzepts – an den
@@ -700,10 +736,10 @@ sie ein Leben rettet (ihr Ziel trägt einen Zustand, der am Ende tötet); sonst 
   Abstand. Darüber verhindert sie ein Hinauszögern um höchstens den Teil der Animationssperre, der über 0,5 s
   hinausreicht – Zehntelsekunden; die Sperre einer Aktion steht in keinem Spielblatt, die Größe ist unbelegt. Dafür
   wartet die Wiederbelebung in jedem Fenster zwischen 0,5 s und dem Wert einen ganzen GCD, weil
-  `SwiftcastComingForRaise` das harte Wirken zurückhält, solange Spontanität bereitsteht. Nach einem gewirkten
+  `SwiftcastComingForRaise` das harte Wirken zurückhält, solange Spontaneität bereitsteht. Nach einem gewirkten
   Zauber ist das Fenster ohnehin klein: Glare III wirkt 1,5 s bei 2,5 s Abklingzeit (Spielblatt, ohne
   Zaubertempo), es bleibt etwa 1 s abzüglich der Sperre nach dem Wirken. Ab einem Wert in dieser Größe
-  (geschätzt um 0,9 s) schöbe ein Heiler, der nur wirkt, Spontanität nie ein, und die Wiederbelebung käme erst
+  (geschätzt um 0,9 s) schöbe ein Heiler, der nur wirkt, Spontaneität nie ein, und die Wiederbelebung käme erst
   nach einem sofortigen GCD oder einer Bewegung. Ein Mindestabstand aus dem Spiel statt aus der Einstellung
   hätte dieselbe Kostenseite; gehört er irgendwohin, dann in die Ausführungssperre für alle Fähigkeiten.
   Die dokumentierte Bedeutung, auf den Mitheiler zu warten, hängt am Verhalten anderer Spieler und ist durch
@@ -713,6 +749,9 @@ sie ein Leben rettet (ihr Ziel trägt einen Zustand, der am Ende tötet); sonst 
   `GetActionStatus` mit dem Ziel leistet dasselbe, ohne einen eigenen Zustand zu führen.
 
 ## Der Abbruch eines laufenden Zaubers trifft keine Wiederbelebung
+
+Gemeint ist der Abbruch bei totem Zielobjekt. Den Abbruch der eigenen Wiederbelebung, wenn eine fremde auf denselben
+Leichnam früher landet, trägt „Zeitlicher Ablauf: Wirken, Landen, Annehmen“.
 
 **Der Abbruch bei totem Zielobjekt (`CancelCastUpdater`) gilt nur für feindliche Ziele** (Upstream 7.5.6.10, A119).
 Allein `castTarget.CurrentHp == 0` trifft **jedes** Wiederbelebungsziel; wer `UseStopCasting` eingeschaltet hatte, brach
@@ -842,14 +881,19 @@ beendet, gibt es kein „erst am Ende des Fensters beginnen", das sie bis zuletz
   selbst eine Einschaltregel, greift die zuerst. (2) Kein Heil- oder Abwehrpfad wählt etwas: Ein Zauber auf einen
   Nicht-Tank öffnet die Einzelabwehr erst, wenn seine Größe gelernt ist (Konzept 13, „Auf einen Nicht-Tank gezielt",
   A540) – in M4 aus den sauberen Landungen auf vier Mitspieler um 18:34:00; bis dahin bleiben Heilung nach der Schwelle
-  und der Heiltrank nach seiner Schwelle. (3) Die Heilung reicht nicht: In M4 fehlten 75 000 LP in 4,9 s, Benediktion lag
+  und der Heiltrank nach seiner Schwelle. (3) Die Heilung reicht nicht: In M4 fehlten rund 77 000 LP (Treffer 118 379 gegen 41 569 LP) in 4,9 s, Benediktion lag
   auf Abklingzeit (gewirkt 18:33:11), Sterbenselend halbiert die Willenskraft – ob er überlebt hätte, ist unbelegt.
   Die Regel gibt die Zeit zurück; ob sie reicht, entscheidet der Kampf. (4) Das Fenster lief schon: Wird der Zauber
   erst sichtbar, wenn es fast vorbei ist, bleibt wenig gewonnen.
 
 **Grenzen:**
 - Die Wiederbelebung eines anderen Mitglieds wartet unter dem eigenen Schutz; sie ist ein Zauber, der den
-  eigenen Schutz mit seinem Beginn beendet, und lag nicht im Auftrag.
+  eigenen Schutz mit seinem Beginn beendet (Status 418: „Status ends upon execution of an action“). Bedingung 4 gibt den
+  Schutz für ein kritisches Mitglied auf, für ein totes nicht, obwohl im Fast-Wipe die Sekunden bis zur nächsten
+  Wiederbelebung entscheiden (*Offen, mit Preis*, TODO, „Wiederbelebung anderer unter der eigenen Temporären
+  Unverwundbarkeit“: Konstruktion: RSR wiederbelebt ein anderes Mitglied unter dem Schutz, wenn kein angekündigter
+  Treffer in ihm landet (Bedingung 3); Preis: ein unangekündigter Treffer im Rest des Fensters trifft den Aufgehobenen
+  ungeschützt).
 - Gewählt wird über die Pfade, nicht über die Aktion: Die Spielblätter trennen Heilung nicht von Buffs (Cure und
   Battle Litany haben beide keine feindliche Zielbarkeit, Medica und Assize beide Angriffsart Magie). Deshalb merkt sich
   RSR je Durchlauf, welche Aktionen ein Heil- oder Abwehrpfad brauchbar fand (`IBaseAction.ProtectiveChoices`).
@@ -879,12 +923,14 @@ beendet, gibt es kein „erst am Ende des Fensters beginnen", das sie bis zuletz
 ## Grenzen des Nachweises
 
 Statische Prüfung am Quelltext, Versionsgeschichte für die Entstehung, Fremddokumentation für
-`UseAction`, und die Laufzeitbeobachtung des Auftraggebers für die Wirkung: Spontanität erscheint im
+`UseAction`, und die Laufzeitbeobachtung des Auftraggebers für die Wirkung: Spontaneität erscheint im
 Vorschaufenster und wird nicht gewirkt, unabhängig von Bewegung; im manuellen Betrieb mit
 anvisiertem Leichnam fällt die Wiederbelebung sofort.
 
-Für den Kernpfad liegt die Laufzeitbestätigung vor (A73): teils sofortige, teils um
-wenige Sekunden verzögerte Wiederbelebung, ohne Ausfall anderer Fähigkeiten. Kein Vier-Augen-Prinzip.
+Für den Einschub im Fähigkeitenpfad liegt die Laufzeitbestätigung vor (A73, damals im ersten
+Webfenster): teils sofortige, teils um wenige Sekunden verzögerte Wiederbelebung, ohne Ausfall anderer Fähigkeiten.
+Der Zeitpunkt im späten Webfenster ist statisch und an den Mitschnitten der Ursachen geprüft, im Spiel nicht
+beobachtet. Kein Vier-Augen-Prinzip.
 
 **Die einstellungsabhängigen Eingriffe sind statisch belegt, nicht im Spiel beobachtet:** Federverdrahtung,
 Zieleignung über den Gegenstandsstatus, Stufenprüfung der Rezzereigenschaft, Hartwirk-Korrektur, Bezugsmenge und

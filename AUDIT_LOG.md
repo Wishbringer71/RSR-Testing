@@ -33542,6 +33542,45 @@ der Quelle nachgeprüft. B1 (Superbolide auf 1) war mit A1106 schon berichtigt. 
   upon effect duration expiration“, 45 s). Status 1137 und 1255 („Fire Resistance Down II“, „Fire resistance is
   significantly reduced.“), 573 und 821 („Blunt Resistance Down“); ob ein Tankbuster sie legt, ist unbelegt.
 
+### A1109 · Alle Konzepte einzeln auf Fehler geprüft, Schritt 1: Konzept 11 (17.12.2026)
+
+Bericht K11a (ganze Datei): 17 Befunde, 1 hoch, 7 mittel, 9 niedrig, jeder an der Quelle nachgeprüft. Neu im TODO unter
+Defekte: „Wiederbelebung: Tank zuerst nur bei zwei toten Tanks, auch in der leichten Gruppe“, „Wiederbelebung: laufendes
+Swiftcast oder Dualcast geht bei Rotmagier und Beschwörer an die Heilung“, „Hartwirk-Modi: Text sagt „while Swiftcast
+is on cooldown"“; unter Offene Arbeit: „Spontaneität für die Wiederbelebung, während ein Mitglied kritisch ist“,
+„Wiederbelebung anderer unter der eigenen Temporären Unverwundbarkeit“.
+
+- *Hoch:* Die Feder „hat keine Wirkzeit“ – sie wirkt 8 s (Item 4570). Die Lücke liegt in den 8 s ohne `Raise`-Status
+  für andere Wiederbeleber, nicht in einem Serverumlauf nach einer Sofortaktion; berichtigt.
+- *Mittel:*
+  - Rückfall über `RaiseSpell` bei Rest ≤ 0,5 s widersprach „Die beiden Fenster decken sich bis auf den Punkt 0“, sobald
+    das gemessene Fenster kleiner als 0,5 s ist; beide Aussagen an das gemessene Fenster w gebunden, die feste Grenze in
+    „Warum der Zweig im richtigen Fenster läuft“ auf `AbilityClipWindow` gestellt.
+  - Tank-Staffel `deathTanks.Count > 1` in der leichten Gruppe gegen seine Präzisierung („ein tank sollte aggro halten“);
+    der Satz „Der Code erfüllt beides“ war falsch. Offen als Defekt.
+  - Rotmagier und Beschwörer verlieren laufendes Swiftcast oder Dualcast an ihre GCD-Heilung; Offen als Defekt.
+  - „Die Heilung eines Lebenden geht vor“ und „hinter jeder Heilung“ galten nur mit `RaisePlayerFirst` aus und ohne
+    laufende Spontaneität; berichtigt, Bedingung für die kritische Klasse Offen.
+  - Tabelle `HardCastRaiseType` nannte „stimmig“, wo das Verhalten vom Optionstext abweicht; berichtigt, Text Offen.
+  - „Im Spiel bestätigt“ galt dem ersten Webfenster (A73), nicht dem späten (A693, im Spiel nicht beobachtet);
+    berichtigt.
+  - Wiederbelebung anderer unter dem eigenen Schutz ohne Bilanz („lag nicht im Auftrag“); Offen.
+- *Niedrig:* „gut zehn Sekunden“ auf rund 6 s für die 600 MP über der Rücklage; Phlegma III kostet 400 MP und ist kein
+  freier Angriff; 77 000 statt 75 000 LP; Dualcast nur nach hartgewirktem Zauber und im Laufen mit laufendem Dualcast;
+  dritter Fall der Falsifikation (Yuweyawata 16:46) genannt; 2-s-Heilungen lassen kein spätes Webfenster; Abbruch bei
+  totem Ziel abgegrenzt; die Herkunft der Staffel für Federträger richtiggestellt. Der deutsche Name von Swiftcast ist
+  „Spontaneität“ (xivapi Action 7561, `language=de`; `action_names_de.json`); „Spontanität“ stand als selbst gebildeter
+  Name an 31 Stellen in Konzept 11 und 3 in Konzept 07, berichtigt samt dem Abschnittstitel „Zustand von Spontaneität“.
+  Mein eigener Fehler beim Einarbeiten: Ich setzte „Raise player first" als Optionstext in Anführungszeichen; D3 meldete
+  es, ersetzt durch den Bezeichner `RaisePlayerFirst`.
+- *Für Schritt 3 vorgemerkt:* `GetPriorityDeathTarget` in leichter Gruppe und Allianz; GCD-Heilung von `RDM_Reborn`
+  und `SMN_Reborn` unter laufendem Swiftcast oder Dualcast; der Weg, der Spontaneität im Fall Cuff of the Son
+  zurückhielt; Ausführungsfenster gegen `RaiseSpell`.
+- *Quellen, am 17.12.2026 selbst gelesen:* xivapi v2 Item 4570 (Phoenix Down, `CastTimeSeconds` 8); Action 7561 deutsch
+  „Spontaneität“; Action 24313 (Phlegma III, MP 400), 25859 (Glare III, Cast 1,5 s, MP 400), 24316 (Toxikon II,
+  Kostenart 69), 135 (Cure II, Cast 2,0 s, Recast 2,5 s); Status 418 („Status ends upon execution of an action.“);
+  Archiv A693, C36; Konzept 02, „GcdHealsAllowed“-Absatz.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
