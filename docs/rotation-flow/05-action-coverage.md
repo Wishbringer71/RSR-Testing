@@ -69,9 +69,9 @@ neben `X.CanUse` vollständig?" sucht, schon.
 
 Dieselbe Erkenntnis trifft die level-gestaffelten Ketten: wo SCH sechs Zweige
 zwischen `RuinPvE`/`BroilPvE`/`BroilIiPvE`/`BroilIiiPvE`/`BroilIvPvE`
-unterscheidet, tut das Spiel dasselbe von allein. Entbehrlich werden die Ketten dadurch nicht ohne Weiteres: Sie
-unterscheiden sich vom ungegateten Aufruf, sobald `CanUse` der höheren Stufe aus einem anderen Grund als dem Level
-scheitert. Für DRG ist die Vereinfachung deshalb verworfen (Konzept 04, „C1 · DRG-Trait-Paare — der Fund, der die Vereinfachung blockiert“).
+unterscheidet, tut das Spiel dasselbe von allein. Entbehrlich werden die Ketten dadurch nicht ohne Weiteres: Ein
+Gate schützt die Einstellung je Aktion – ist die höhere Stufe abgeschaltet, drückte der ungegatete Aufruf der niederen
+über `AdjustedID` doch die höhere. Für DRG ist die Vereinfachung deshalb verworfen (Konzept 04, „C1 · DRG-Trait-Paare — der Fund, der die Vereinfachung blockiert“).
 
 ## Zwei Ebenen der Dispatch-Overrides
 

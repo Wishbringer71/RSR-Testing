@@ -33102,6 +33102,38 @@ Spieltatsache, Rechnung oder Archivstelle trägt, an der Primärquelle geprüft;
   Spieltatsachen an xivapi und The Balance; kein Code des Forks gelesen; keine Laufzeitbeobachtung. Die Berichtigungen
   hat kein zweiter Leser gesehen.
 
+### A1097 · Alle Konzepte einzeln auf Fehler geprüft, Schritt 1: Konzept 04 (17.12.2026)
+
+Abschnitt K04a, Konzept 04 ganz (Zeilen 1–256). Der Bericht nennt 15 Befunde (0 hoch, 5 mittel, 10 niedrig) zu 24
+Themen. Jeden habe ich am Konzepttext und, wo er eine Spieltatsache, Archivstelle oder Herkunft trägt, an der Quelle
+geprüft; alle trugen und sind eingearbeitet (22 Ersetzungen in Konzept 04, eine in Konzept 05). Keiner verlangt eine
+andere Wirkung im Kampf; kein neuer TODO-Punkt.
+
+- *Spieltatsachen berichtigt:* Mantra heilt nicht, es hebt die empfangene Heilung um 10 % für 15 s (65); Earth's Reply
+  heilt mit 300 Potenz (36944). Heavens' Thrust und Full Thrust haben dieselbe Vorgängeraktion und Reichweite (84,
+  25771); die Begründung der DRG-Gates („die ordnende Form versucht die Vorgängeraktion“) war falsch. Getragen wird die
+  Entscheidung vom Grund in A7: Die Gates schützen die Einstellung je Aktion. Konzept 05 sagte dasselbe Falsche und ist
+  nachgezogen.
+- *Prämisse berichtigt:* Upstream wird per Git gemergt, nicht „inhaltlich nachgezogen, nicht als Patch“; Umbau kostet
+  Konfliktauflösung. Die Prämisse steht seit 08.09.2026 im Dokument, ohne Herkunft von ihm (Versionsgeschichte,
+  Archivsuche); berichtigt als meine.
+- *Widersprüche und Lücken benannt:* Die Stufenliste A4b war als Prioritätsaussage über alle Jobs formuliert, gegen The
+  Balance (Dragoon gegen drei Gegner, wörtlich gelesen) und Konzept 02; jetzt eine Gliederung. A2′ war „vollständig
+  geschlossen“, obwohl es `||` und fremde Gates auslässt. Die Abnahmebedingung 2 nannte nur `return false`, der Fall MCH
+  war `return base`. Der Abschnittskopf B widersprach B1. Sustain gilt nur für Weißmagier und Astrologe. Shield Samba
+  und sein Preis fehlten. Der Prüfgrad für die verhaltensändernden Punkte B3 bis B5 fehlte. Die C#-Regel zu partiellen
+  Klassen war falsch begründet (jeder Teil darf die Basisklasse nennen, wenn alle übereinstimmen; CS0263). „Ein Viertel“
+  waren 25 von 65.
+- *Zahlen datiert:* aus der Versionsgeschichte des Dokuments (20.08. und 08.09.2026); die „neun Fälle“ der Base-Call-
+  Klasse und ihr Rang sind im Archiv nicht belegt und stehen nur noch als damalige Angabe ohne Rang.
+- *Quellen, am 17.12.2026 selbst gelesen:* xivapi v2, Action und ActionTransient 84, 25771, 65, 36944; The Balance,
+  Dragoon Basic Guide (wörtlich); Archiv A7; Konzept 02, Zeilen 52 und 724; `git log -S` für die Herkunft der Zahlen und
+  der Prämisse. Die Angaben des Berichts zur C#-Spezifikation habe ich nicht selbst nachgelesen.
+- *Für Schritt 3 vorgemerkt:* welche 5 Zeilen der A4a-Umbau entfernte; ob Second Wind bei Maschinist, Barde und Mönch
+  einen Webe-Platz nur unter der Heilschwelle belegt; ob A2′ (`check_base_calls.py`) die beschriebene Form prüft.
+- *Prüfgrad:* inhaltliche Prüfung am Text, Spieltatsachen an xivapi und The Balance; kein Code des Forks gelesen. Die
+  Berichtigungen hat kein zweiter Leser gesehen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
