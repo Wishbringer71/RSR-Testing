@@ -32587,6 +32587,72 @@ verhindert den zweiten.
 - *Prüfgrad:* inhaltliche Prüfung am Text, Rechnungen nachgerechnet, Spieltatsachen an xivapi und The Balance; kein
   Code gelesen, keine Laufzeitbeobachtung. Die Berichtigungen an Konzept 10 hat kein zweiter Leser gesehen.
 
+### A1088 · Alle Konzepte einzeln auf Fehler geprüft, Schritt 1: Konzept 02 (17.12.2026)
+
+Fortsetzung von A1086 und A1087 (sein Auftrag vom 16.12.2026, Schritt 1: je Konzept, ohne Code). Konzept 02
+(`02-groups.md`, ein Abschnitt): Bericht eines Hilfsagenten mit 21 Befunden (keiner hoch, 7 mittel, 14 niedrig); jeden
+Befund habe ich am Konzepttext, am Archiv und an der Primärquelle selbst geprüft, bevor ich ihn übernahm.
+
+- *Berichtigt, Tanks:*
+  - Flächen-Combo ab zwei Gegnern stand als Tatsache ohne Preis. Jetzt: Nutzen (jeder Füll-GCD trifft beide Gegner,
+    die Flächen-Aktionen tragen laut Wirktext zusätzliche Feindseligkeit), Preis gegen zwei Gegner je Füll-GCD (Krieger
+    250 statt 360, Dunkelritter 280 statt 387, Revolverklinge 260 statt 380, Paladin 340 gegen 337), die Abweichung von
+    The Balance (Flächen-Combo ab drei), Maß der Wahrscheinlichkeit; Herkunft und Bilanz offen (TODO).
+  - Lohn-Tabelle des Kriegers: „Steel Cyclone gegen Inner Beast (unter Stufe 60)“ war falsch – Inner Beast wird mit 54
+    zu Fell Cleave. Jetzt drei Zeilen: Stufe 45–53 ab 3, 54–59 ab 4 (160·n gegen 580), 72–79 Chaotic Cyclone gegen
+    Fell Cleave nach Potenz ab 3, mit dem Hinweis, dass der sichere kritische Direkttreffer nicht gerechnet ist.
+  - „Die Feindseligkeit … hält die Flächen-Combo“ stand ohne Grund; jetzt mit Grund und Preis (bis zu vier
+    Einzelziel-GCDs unter Inner Release, als Schätzung markiert). „Die anderen Tanks prüfen ihre Flächenversion
+    zuerst“ gilt seit der Lohn-Schwelle nur ab dieser; ergänzt.
+  - Revolverklinge: „So steht es in der Referenz“ deckte den Fünfer-Fall von Sonic Break nicht (eigene Ableitung,
+    jetzt so benannt); Stand der Referenz (17.12.2025, Patch 7.4) und Nachrechnung von Gnashing Fang an den
+    Wirktexten ergänzt (Gleichstand ohne die neue Patrone zwischen drei und vier Gegnern). Unter Stufe 72 gilt die
+    alte Reihenfolge: Das Fehlerbild seines Hinweises besteht dort fort; Preis genannt, offen (TODO). Der Teil „bei
+    einzelnen Gegnern“ des Hinweises ist weder erklärt noch behoben; so benannt, offen (TODO).
+  - Verweise ohne Inhalt ausgeschrieben: Reflexion (00bc9c6f, A244), Abtausch (A236).
+- *Berichtigt, Heiler:* Verweise ohne Inhalt (A401, A5, A433) ausgeschrieben; „HP-Schwelle der Pflege“ ohne Richtung
+  → „Untergrenze, nur darüber“; „Nur an drei Stellen“ → „im Aufbau“; der Gelehrte ohne Pflege im Pull stand als
+  unbegründete Abweichung, obwohl die Zeile den Grund nennt. Offen: Warum „Use GCDs to heal“ beim Weisen ab Werk aus
+  bleibt (TODO).
+- *Berichtigt, Nahkämpfer:*
+  - Wahl nach Stellung stand ohne Rang gegenüber Verstärkungen. Jetzt: Die Verstärkung der anderen Aktion geht vor, wo
+    sie mindestens den Positionsbonus bringt (Schnitter 1180 gegen 1120 je zwei GCDs; Viper 440 gegen 400; Ninja nach
+    Konzept 14). Ob die Rotationen das halten: TODO, Schritt 3.
+  - Bewegung in die Seite: Das Verhältnis zu „nichts, was ihn für Schaden aus einer sicheren Position holt“ stand
+    nirgends (seine Vorgabe vom 19.11.2026 ist die Ausnahme, als Zittern an der Kante). Neu benannt: kein Höchstweg
+    (von vorn bis 11,8 y bei 5 y Abstand), kein Modul des Kampfes verlangt (neue tragende Annahme A3), die
+    Selbstkontrolle zählt Treffer und Verfehlen ohne Bezug zum Schritt; Anforderung P6; Hypothese „Option falsch“ war
+    eingeräumt, nicht widerlegt, und steht jetzt als begrenzt; Hypothese 3 nennt das Abstellen durch die
+    Selbstkontrolle. „Dreht sich mit“ war zweideutig (laufend oder dauerhaft); jetzt laufend, nach A948. Antworten auf
+    die Prüfbefunde B1 und B12 berichtigt (B1 nicht behoben; True North deckt eine Drehung erst nach dem ersten
+    Fehlurteil). Alles Offene in einem TODO-Punkt.
+  - Spieltatsachen: Ten Chi Jin endet laut Wirktext nicht durch Bewegung (gestrichen aus der Liste der Kanäle). „Das
+    Spiel urteilt auf 0,1° genau wie RSR“ sagte mehr als die Messung (zwei Stellungen an einer Grenze eines Ziels).
+    Blaumagier „erfasst, nicht bearbeitet“ widersprach seinem Profil; jetzt mit Regel und Grund für Goblin Punch
+    (meine Ableitung). BossMods Schalter trug zwei Namen und der Kantenpuffer zwei Wertesätze; am Quelltext geklärt.
+    `EmergencyAbility` „fehlt“ bei Schnitter und Samurai → keine job-eigene Notfallaktion (wie Konzept 01).
+- *Nicht übernommen oder verschoben, mit Grund:* (B15) „AoE → DoT → Filler, ohne Ausnahme“ gegen die Leiter des
+  Gelehrten in Konzept 01 – welche Stelle stimmt, entscheidet der Code, also Schritt 3. Die Vorschläge zu B6 bis B8
+  (Höchstweg W, Modulpflicht, engerer Fehlschlag) sind neue Mechanik; sie stehen als offene Arbeit im TODO, nicht als
+  Regel im Konzept (CLAUDE.md, „Prüfgrad“: neue Mechanik erst gegen eine Anforderung, nach dem Loop). Das
+  Viper-Beispiel des Berichts verglich zwei Abschlüsse, die dieselbe Seite haben; die Wahl fällt beim zweiten Schritt
+  der Combo, so steht es jetzt da.
+- *Quellen, am 17.12.2026 selbst gelesen:* Job-Guide (`na.finalfantasyxiv.com/jobguide/`, Patch 7.5) für Krieger,
+  Dunkelritter, Revolverklinge, Paladin, Ninja, Schnitter, Viper, Samurai, wörtlich über direkten Abruf; The Balance,
+  Gunbreaker Basic Guide („Last Updated: 17 Dec, 2025“, „Patch Applicable: 7.4“) und Warrior Basic Guide („27 Dec,
+  2025“, „7.4“), wörtlich; xivapi v2 `ActionTransient` 34563 (Goblin Punch); BossModReborn e124067 (16.12.2026,
+  `AIConfig.cs`, `GoToPositional.cs`); Archiv A2, A5, A7, A236, A244, A401, A433, A471, A473, A819, A926, A928, A948.
+- *Für Schritt 3 vorgemerkt:* Heiler-Leiter des Gelehrten (02 gegen 01); Herkunft von `AoeCount = 2`; was die
+  Lohn-Schwelle zwischen Stufe 72 und 79 wählt; Rang der Verstärkung in den Rotationen von Schnitter und Viper;
+  Fenster, „dreht sich mit“ und Selbstkontrolle von `PositionalMove`; Royal Guard in jeder Lage; die Abschnitte
+  „Ursache am Code“ und alle Tabellen der Hooks.
+- *Eigener Fehler:* In den Fortsetzungsnachrichten an drei Hilfsagenten nannte ich für Konzept 03 einen
+  Dateinamen, den es nicht gibt (die Nummer 03 mit dem Namensteil von Konzept 01); alle drei prüften die richtige Datei
+  (`03-universal.md`) und nannten die Abweichung.
+- *Prüfgrad:* inhaltliche Prüfung am Text, Rechnungen nachgerechnet, Spieltatsachen am Job-Guide, an xivapi und an The
+  Balance, zwei Namen am BossMod-Quelltext; kein Code des Forks gelesen, keine Laufzeitbeobachtung. Die Berichtigungen
+  hat kein zweiter Leser gesehen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

@@ -102,6 +102,52 @@ Barriere im Countdown als zweiter Tank oder gegen schwache Auto-Angriffe, die Ba
 außerhalb des billigsten Bündels (sie kostet beim Bruch keine MP), die Barriere unter einer großen Minderung, wenn der
 gemessene Strom sie trotzdem bräche (berührt seine Vorgabe „allein“ – nur als Vorlage). Konzept 10.
 
+### Bewegung in die Seite: Höchstweg, Kampf ohne BossMod-Modul, Fehlschläge ohne Bezug zum Schritt · N
+
+Seine Vorgabe ist die minimale Bewegung an der Kante („zittern“). Nach Konzept 02 öffnet das Fenster aus jeder
+Stellung, auch von vorn (bei 5 y Abstand bis 11,8 y Weg um das Ziel), verlangt kein BossMod-Modul des Kampfes, und die
+Selbstkontrolle zählt auch Treffer und Verfehlen, die der Schritt nicht verursacht. Im Kampf: Er läuft für 60 Potenz
+um den halben Gegner; ohne Modul kann der Schritt in eine Fläche führen, erst der Treffer stellt ab; ein Marker auf
+ihm stellt die Bewegung für den ganzen Boss ab. Nächste Schritte: (1) in Schritt 3 am Code messen, was das Fenster
+begrenzt und was als „dreht sich mit“ gilt; (2) im Loop: Höchstweg aus Kantenpuffer und Abstand, Voraussetzung „Modul
+des Kampfes aktiv“ (am BossMod-Quelltext belegen, was die Karte ohne Modul führt), Fehlschlag nur bei Treffern, die
+die alte Stellung nicht genommen hätte, Vorlaufzeit von einem Meldetakt, Spurzeile für die Stellung nach dem Fenster
+(tragende Annahme A2). Konzept 02, „Anforderungen“ P1 und P6, „Tragende Annahmen“.
+
+### Revolverklinge: Feindseligkeit unter Stufe 72 und am einzelnen Gegner · N
+
+Unter Stufe 72 zählt die Rotation die Gegner nicht: Burst Strike, Sonic Break und die Gnashing-Fang-Kette stehen vor
+der Flächen-Combo. Im Kampf: In stufensynchronen Dungeons bis Stufe 71 gehen unter No Mercy die meisten GCDs auf einen
+Gegner, die übrigen laufen zu Heiler und Schadensausteilern – sein Hinweis vom 31.10.2026 besteht dort fort. Der Teil
+„bei einzelnen Gegnern“ des Hinweises hat keine belegte Ursache. Nächste Schritte: (1) Loop für Stufe 30 bis 71:
+Gegner zählen und ab drei die Kette nicht beginnen, gegen den Preis (Stufe 60–69: 1500 gegen 1170 Potenz bei drei
+Gegnern; 70–71: 2280); (2) in Schritt 3 am Code prüfen, ob Royal Guard in jeder Lage gehalten wird (nach Tod, nach
+Stufensynchronisation, neben einem zweiten Tank). Konzept 02, „Feindseligkeit im Pull“.
+
+### Tanks: Flächen-Combo ab zwei Gegnern · N
+
+Alle vier Tanks wirken ihre Flächen-Combo ab zwei Gegnern, die Referenz ab drei. Im Kampf: Gegen genau zwei Gegner
+kostet das je Füll-GCD 110 (Krieger), 107 (Dunkelritter) und 120 (Revolverklinge) Potenz, beim Paladin nichts, und
+hält dafür den zweiten Gegner. Nächster Schritt: Herkunft der Zahl messen (Upstream oder Fork, Datum) und die Bilanz
+im Loop ziehen – auch für den Krieger zwischen Stufe 72 und 79, wo Chaotic Cyclone als sicher kritischer Direkttreffer
+gegen Fell Cleave nur nach Potenz verglichen wird. Konzept 02, „Identisch in allen vier“ (Tanks), Punkt 3, und
+„Ausgaben in der Fläche erst, wo sie mindestens so viel bringen“.
+
+### Nahkämpfer: Wahl nach Stellung gegen Verstärkung der anderen Aktion · N
+
+Konzept 02 legt fest, dass eine Verstärkung der anderen Aktion der Stellung vorgeht, wo sie mindestens den
+Positionsbonus bringt (Schnitter Enhanced Gibbet/Gallows, Viper-Gift). Ob die Rotationen das halten, ist nicht
+dokumentiert. Im Kampf: Ein Schnitter, der an einer Seite stehen bleibt, wirkte sonst immer dieselbe unverstärkte
+Aktion, 560 statt im Mittel 590 je Reaver-GCD; bei der Viper 400 statt 440. Nächster Schritt: in Schritt 3 am Code
+prüfen, bei Abweichung beheben. Konzept 02, „Positionals: wo stehen, wer bewegt, wann True North“, Grundlagen.
+
+### Weiser: „Use GCDs to heal“ ab Werk aus · N
+
+Beim Weisen steht der Schalter ab Werk aus; neben einem lebenden zweiten Heiler heilt er per GCD dann nur ein Mitglied
+in der kritischen Klasse. Beim Astrologen wurde dieselbe Voreinstellung umgestellt, weil ihr Grund das Verhalten eines
+anderen Spielers war (A433); für den Weisen nennt kein Eintrag einen Grund. Nächster Schritt: Loop nach der Regel zu
+Voreinstellungen (Konzept 18), Herkunft der Voreinstellung messen. Konzept 02, Heiler, „Zu den Zeilen“.
+
 ### Begegnungsspezifische Sonderfälle von Upstream ungeprüft · N, U
 
 Die Sonderfälle für M10S, M11S, Orbonne, Lakshmi und Lich in `DataCenter` sind gelesen, nicht gegen ihre Kämpfe
