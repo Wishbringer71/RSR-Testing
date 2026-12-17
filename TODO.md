@@ -68,6 +68,20 @@ Abklingzeit). Ort: `ChooseLastResort` mit `CheaperHealCover`, Gelehrter. Nächst
 (Weise Voraussicht als die günstigere, wenn Raffinesse sonst verfiele), Code in Schritt 3. Konzept 07, „Die günstigere
 Sofortheilung je Heiler“.
 
+### Geschwächte Heilung: „Heilung -“ (2852) nicht erkannt · N
+
+Die Erkennungsmuster („HP recovery … reduced", „reducing HP recovery", „nullified") treffen den Wirktext von 2852
+(„Healing effects received are reduced.") nicht; die Flächenheilung zählt die Träger in Windurst weiter mit ihrem
+ganzen Defizit, die Behebung greift im Fall ihres eigenen Befunds nicht. Ort: Erkennung in `HealReduction`. Nächster
+Schritt: Muster nach dem Konzept, Code in Schritt 3. Konzept 07, „Heilung, die nur geschwächt ankommt“.
+
+### Heilabbruch: fremde Heilung, die den Übertritt nicht bewirkt · N
+
+Mit einem fremden HoT auf dem Ziel bricht ein Einzelheilzauber auch ab, wenn die Regeneration das Ziel über die Schwelle
+hebt; es steht dann knapp darüber ohne das Polster der Heilung, gegen den Text der Option. Ort:
+`CancelCastUpdater.ShouldStopHealing`. Nächster Schritt: Bedingung „ohne die fremde Heilung noch Bedarf“, Code in
+Schritt 3. Konzept 07, „Einen Heilzauber abbrechen, den andere überflüssig gemacht haben“.
+
 ## Offene Arbeit
 
 ### Herkunfts-, Fassungs- und Datumsangaben in den Regeln
@@ -520,6 +534,37 @@ Eine Füllheilung bricht nicht ab, wenn ein anderer ihr Ziel während des Wirken
 einen Grund dafür nennt weder Konzept noch Archiv. Ort: `CancelCastUpdater`, `HealingWhileDoingNothing`. Nächster
 Schritt: Loop (Abbruch wie jede Heilung gegen die abgelaufene Wirkzeit), Code in Schritt 3. Konzept 07, „Die
 Füllheilung: heilen, wenn nichts anderes zu tun ist“.
+
+### Geschwächte Heilung: Einzelheilung auf ein Mitglied, bei dem nichts ankommt · N
+
+Unter „Unheilbar" (1488, 2398) oder „Heilung -" 2978 bleibt ein Mitglied das tiefste und Ziel jeder Einzel- und
+Notfallheilung, die verpufft, während ein anderes ohne Heilung bleibt. Ort: Zielwahl der Einzelheilung,
+`HealingIneffectiveStatus`, `TryHealSingleThreshold`. Nächster Schritt: Loop zur Konstruktion im Konzept, Code in
+Schritt 3. Konzept 07, „Heilung, die nur geschwächt ankommt“.
+
+### Geschwächte Heilung: Messung, die den Durchlass unterschätzt · N
+
+Mit nur einem Bezugsmitglied, das kritisch trifft, oder einer gekappten Heilung beim Träger erscheint der Durchlass zu
+klein; die Flächenheilung kommt für Träger einer schwachen Senkung später als ohne die Regel. Ort: Messung in
+`HealReduction`. Nächster Schritt: Loop zur Konstruktion im Konzept, Code in Schritt 3. Konzept 07, „Heilung, die nur geschwächt ankommt“.
+
+### Reinigung: Tödliches vor einem Mitglied der kritischen Klasse · N
+
+Die Reinigung eines Zustands, der erst in mehreren GCDs tötet, geht vor die Heilung eines Mitglieds der kritischen
+Klasse; trifft im selben GCD der nächste Schlag, stirbt dieses. Ort: `HealerDispelTarget`, Slot der Reinigung. Nächster
+Schritt: Loop zur Konstruktion im Konzept, Code in Schritt 3. Konzept 07, „Reinigung oder Heilung“.
+
+### Reinigung: Kontrollverlust am Tank hinter jeder Heilung · N
+
+Eine Betäubung oder Paralyse am Tank bleibt ungereinigt, solange irgendwer unter der Heilschwelle steht, im großen Pull
+oft bis zu ihrem Ende; dem Tank fehlen so lange Aktionen, auch Minderungen. Ort: `HealerDispelTarget`. Nächster
+Schritt: Loop zur Konstruktion im Konzept, Code in Schritt 3. Konzept 07, „Reinigung oder Heilung“.
+
+### Reinigung: Gruppen-HoT ausgeschaltet oder nicht bereit · N
+
+Ist „Heal over time against an enemy's damage over time" aus oder Whispering Dawn bzw. Physis nicht bereit, bekommt ein
+DoT auf der Gruppe weder Reinigung noch gezielten HoT. Ort: `CustomRotation.HasGroupHealOverTime`. Nächster Schritt:
+Loop zur Konstruktion im Konzept, Code in Schritt 3. Konzept 07, „Reinigung oder Heilung“.
 
 ### Begegnungsspezifische Sonderfälle von Upstream ungeprüft · N, U
 

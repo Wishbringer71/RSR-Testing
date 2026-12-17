@@ -1616,10 +1616,25 @@ bei ihm ankommt. Das gilt für die Gruppenmittel der Flächenschwellen (`Compute
 Zahl der Mitglieder unter der Einzelschwelle, ab der eine Flächenheilung kommt (mehr als zwei), und für den Bedarf im
 Radius einer Flächenheilung um den Wirkenden. Eine gezielte Flächenheilung wie Vitaga folgt der Flächenflagge. Einzelheilung,
 Notfallheilung und Klasse 1 bleiben, wie sie sind: Ein Mitglied, bei dem weniger ankommt, braucht mehr Heilung, nicht
-später (`StatusHelper`, Abgrenzung zu `HealingIneffectiveStatus`).
-- *Welche Status:* Jeder, dessen Wirktext im Statusblatt sagt, dass die LP-Erholung sinkt oder aufgehoben ist („HP
-  recovery … reduced", „reducing HP recovery", „nullified"), beim ersten Gebrauch aus dem Blatt gelesen – aus dem
-  englischen, gleich welche Sprache der Client spricht. Ohne Angabe liefert Dalamud die Sprache des Clients; mit seinem
+später (`StatusHelper`, Abgrenzung zu `HealingIneffectiveStatus`). Das trägt, solange nennenswert ankommt. Unter „Heilung
+-" 2978 („HP recovery is reduced by 100%.") und „Unheilbar" (1488, 2398: „All HP restoration is nullified.") verpufft
+jede Einzelheilung; `HealingIneffectiveStatus` führt nur Mounted, Fluch des Drachen und Chaoserde, und die Ausnahme für
+2852 gilt nur in Windurst (xivapi v2, 17.12.2026). Ein Mitglied unter Unheilbar auf 10 % bleibt das tiefste und Ziel
+jeder Einzel- und Notfallheilung, die verpufft, während ein anderes, das Heilung annimmt, ohne sie bleibt. *Offen, mit
+Preis* (TODO, „Geschwächte Heilung: Einzelheilung auf ein Mitglied, bei dem nichts ankommt“): Konstruktion:
+Einzelheilung, Notfallheilung und Klasse 1 lesen denselben Durchlass; ein Mitglied, dessen Wirktext die Heilung ganz
+aufhebt oder bei dem gemessen weniger ankommt, als die günstigste Heilung ihm bis zum nächsten Treffer schließen müsste,
+ist kein Ziel, und die Windurst-Ausnahme geht in dieser Regel auf. Preis: Irrt die Messung nach unten, fehlt einem
+Mitglied die Einzelheilung, die bei ihm noch gewirkt hätte.
+- *Welche Status:* Jeder, dessen Wirktext im Statusblatt sagt, dass die erhaltene Heilung sinkt oder aufgehoben ist,
+  beim ersten Gebrauch aus dem Blatt gelesen – aus dem englischen, gleich welche Sprache der Client spricht. Erkannt an
+  „HP recovery … reduced", „reducing HP recovery" und „nullified". Diese Muster treffen den Status des Befunds nicht:
+  „Heilung -" 2852 lautet „Healing effects received are reduced." Ein bloßes „nullified" trifft dagegen 79 Status, die
+  meisten ohne Bezug zur Heilung (True North, Inner Strength); die Messung (höchstens 1) lässt sie ohne Wirkung, und
+  „Unheilbar" (1488, 2398) erkennt es nur darüber (xivapi v2, Suche über das Statusblatt, 17.12.2026). *Offen, mit
+  Preis* (TODO, „Geschwächte Heilung: „Heilung -“ (2852) nicht erkannt“): Konstruktion: Muster „HP recovery …
+  reduced", „reducing HP recovery", „Healing effects received are reduced", „HP recovery … nullified" und „HP
+  restoration is nullified"; Preis: keiner. Ohne Angabe liefert Dalamud die Sprache des Clients; mit seinem
   deutschen Client fand eine Abfrage ohne Angabe keinen Status, und die Flächenheilung zählte jeden Träger ganz (A547;
   `check_sheet_language.py` hält das in der CI). Die Blätter
   nennen über 30 solcher Status, die meisten ohne Stärke (Heilung -, Infirmity, Healing Magic Down, Biolysis …); die
@@ -1628,46 +1643,61 @@ später (`StatusHelper`, Abgrenzung zu `HealingIneffectiveStatus`).
   die dieselbe Heilung im selben Wurf einem Mitglied ohne solchen Status brachte; je Status gemittelt über die Würfe der
   Sitzung, höchstens 1. Die kleinste, nicht der Median: Ein kritischer Treffer bei einem Mitglied ohne Status ließe den
   Durchlass kleiner erscheinen, als er ist; mit der kleinsten erscheint er eher größer – die Seite, auf der die
-  Flächenheilung wie ohne die Regel geht. Ungemessen gilt 1, also das Verhalten ohne die Regel. Die erste Flächenheilung auf einen Träger misst also, die
+  Flächenheilung wie ohne die Regel geht. Das gilt nur, solange ein Bezugsmitglied nicht kritisch getroffen ist. Steht im
+  Wurf nur eines ohne Status und trifft es kritisch, erscheint der Durchlass um den Faktor des kritischen Treffers
+  kleiner (bei Faktor 1,5 wird 0,8 als 0,53 gemessen), und ein Träger auf 30 % zählt wie einer auf 63 % statt 44 %: Die
+  Flächenheilung kommt für ihn später als ohne die Regel, und das Sitzungsmittel trägt den Wert weiter. Ebenso, wenn
+  die Spieldaten nur die gewirkte Menge melden und die Heilung beim fast vollen Träger gekappt wird. *Offen, mit Preis*
+  (TODO, „Geschwächte Heilung: Messung, die den Durchlass unterschätzt“): Konstruktion: Ein Wurf zählt nur mit
+  mindestens zwei Bezugsmitgliedern und ohne Träger, dessen Fehl-LP vor dem Wurf kleiner als die gewirkte Menge sind;
+  Preis: Es messen weniger Würfe, und der Durchlass steht länger auf 1. Ungemessen gilt 1, also das Verhalten ohne die Regel. Die erste Flächenheilung auf einen Träger misst also, die
   folgenden lesen.
 - *Spur:* eine Zeile je Status beim ersten Messwert und wenn er sich deutlich ändert: „heal reduction: <Status> … lets
   <Anteil> of own heals through".
 
 **Befund** (Windurst, Die dritte Etappe, 03.11.2026): Himmlischer Pfad setzte drei Mitglieder auf 10 % und legte 20 s
-„Heilung -" (2852). RSR wirkte zweimal Afflatus laetitiae (16534), Resega (37010), Vitaga (131) und Assise (3571); bei
+„Heilung -" (2852). RSR wirkte zweimal Afflatus laetitiae (16534), Resega (37010), Vitaga (131) – vier GCDs – und die Fähigkeit Assise
+(3571); bei
 den Getroffenen kamen je 1 bis 2 % an, gemessen rund 98 % weniger. Die Einzelheilung schloss sie schon aus (`TryHealSingleThreshold`, Ausnahme für 2852
 in Windurst); die Flächenheilung zählte sie mit, weil das Mittel der vier Schwächsten bei drei Mitgliedern auf 10 % unter
 jeder Schwelle liegt.
 
 **Bilanz im Kampf.** Besser: Nach der ersten Flächenheilung zählen die Träger mit ihrem schließbaren Defizit – bei 2 %
-Durchlass fast keins –, und die vier weiteren GCDs gehen in Schaden; MP bleibt. Bei einer schwachen Senkung (Durchlass
+Durchlass fast keins –, und die weiteren Flächenheilungen entfallen – im Befund bis zu drei GCDs nach der messenden ersten, die in Schaden
+gehen, und Assise; MP bleibt. Bei einer schwachen Senkung (Durchlass
 80 %) zählt ein Träger auf 30 % wie einer auf 44 %: Die Flächenheilung kommt etwas seltener für ihn allein, seine
 Einzelheilung unverändert. Schlechter: Die erste Flächenheilung auf Träger geht wie ohne die Regel (sie misst). Ein Status, der
-nur Heilmagie senkt, bei einer Fähigkeit gemessen, wird als so schwach gelesen wie bei dieser – beim nächsten Zauber
-korrigiert die Messung.
+nur Heilmagie senkt („HP recovery via healing magic is reduced.", Infirmity 172, Healing Magic Down 422), wird
+schwächer gelesen, als er für Zauber ist, solange auch Fähigkeiten gemessen werden: Das Mittel über die Sitzung nähert
+sich dem Durchlass der Zauber nur an. Der Träger zählt dann mit mehr Defizit, als Zauber schließen können; die
+Flächenheilung kommt etwas zu oft, die sichere Seite.
 
 **Verworfen:** die Windurst-Ausnahme auf Flächenheilungen ausdehnen (eine Inhaltsregel für eine Lage, die überall
 vorkommt); die Stärke aus dem Wirktext lesen (die meisten nennen keine); Träger aus den Mitteln ganz streichen (ein
 Durchlass von 80 % ist Heilung, die er braucht).
 
-**Falsifikation:** Kein Defekt – widerlegt durch die fünf GCDs in Windurst. Option falsch – die stärkste Gegenposition
-ist das Kritrauschen einer Flächenheilung (ein kritischer Treffer je Ziel); der Bezug auf die kleinste Menge ohne Status
-lässt es nur nach oben wirken, und bei 98 % Senkung ist es bedeutungslos. Ausgeliefert, und nichts
-ändert sich – wenn die Spieldaten eine überheilte Menge als ganze Heilung melden, misst ein volles Mitglied ohne Status
-gleich viel wie sonst, der Träger aber weniger; liefern sie nur die gewirkte Menge, sinkt der Nenner bei vollen Mitgliedern
-und der Durchlass wird überschätzt – das geht in die sichere Richtung (es heilt wie ohne die Regel).
+**Falsifikation:** Kein Defekt – widerlegt durch die vier GCDs und Assise in Windurst. Option falsch – die stärkste
+Gegenposition ist das Kritrauschen einer Flächenheilung (ein kritischer Treffer je Ziel). Der Bezug auf die kleinste
+Menge ohne Status lässt es nur nach oben wirken, solange ein Bezugsmitglied nicht kritisch getroffen ist; mit einem
+einzigen hält die Gegenposition (*Messung*, offen mit Preis). Bei 98 % Senkung ist es bedeutungslos. Ausgeliefert, und
+nichts ändert sich – liefern die Spieldaten nur die gewirkte Menge, sinkt bei vollen Mitgliedern ohne Status der Nenner,
+und der Durchlass wird überschätzt (sichere Richtung, es heilt wie ohne die Regel); bei einem fast vollen Träger sinkt
+der Zähler, und er wird unterschätzt (unsichere Richtung, *Messung*). Melden sie eine überheilte Menge als ganze
+Heilung, misst ein volles Mitglied ohne Status gleich viel wie sonst.
 
 ## Einen Heilzauber abbrechen, den andere überflüssig gemacht haben
 
 **Geltender Stand** („Stop single-target GCD heals once the target is above the threshold (Experimental)", ab Werk
-aus; `CancelCastUpdater.ShouldStopHealing`, A332, A545). Der Text der Option bindet: „If another healer's healing puts
-the target above the healing threshold while you're casting, the cast is interrupted so you don't waste MP." Ein
+aus; `CancelCastUpdater.ShouldStopHealing`, A332, A545). Der Text der Option nennt Heilung eines anderen Heilers: „If another healer's healing puts
+the target above the healing threshold while you're casting, the cast is interrupted so you don't waste MP." Gelesen
+nach seinem Zweck – kein Mana für Heilung, die ein anderer überflüssig gemacht hat – zählt jede Heilung außer der des
+Spielers, seiner Objekte und der Gegner. Ein
 Einzelheilzauber (`GCDSingleHeal`) bricht im Kampf ab, wenn alle vier Bedingungen gelten:
 - Das Ziel brauchte die Heilung, als der Zauber begann – dieselbe Entscheidung wie die Heilflagge
   (`StateUpdater.NeedsSingleHealSpell`).
 - Seitdem ist Heilung eines anderen auf ihm gelandet (`HealFromOthers`). Das ist zum einen eine Aktion, deren
-  LP-Anstieg während des Wirkens ankam; als Quelle zählt jeder außer dem Spieler und seinen Objekten, also ein anderer
-  Heiler, ein NPC oder das Ziel selbst (Sturmkeil, Blutbad). Ihre Wirkung darf schon vor dem Beginn gemeldet sein, es
+  LP-Anstieg während des Wirkens ankam; als Quelle zählt jeder außer dem Spieler, seinen Objekten und den Gegnern, also
+  ein anderer Heiler, ein NPC oder das Ziel selbst (Sturmkeil, Blutbad). Ihre Wirkung darf schon vor dem Beginn gemeldet sein, es
   zählt die Landung. Zum anderen zählt ein Tick über Zeit, während das Ziel eine Heilung über Zeit eines anderen trägt.
   Nicht zählen die eigene Heilung, die des eigenen Begleiters (Eos, Selene, Mondstein-Karfunkel; Blatt `Pet`, Zeilen 6,
   7, 16) und die natürliche Regeneration.
@@ -1691,9 +1721,11 @@ oft ein Zauber weiterläuft, den ein Abbruch schon bei jedem Anstieg über die S
   Regeneration. Eine Spielquelle dazu ist nicht gesucht; der Satz steht auf der Messung.
 - Ein Abbruch gibt den GCD frei. Nach dem Abbruch um 09:22:30 begann 0,18 s später Steinra. Verloren ist die
   abgelaufene Wirkzeit, nicht der GCD.
-- Heilungen über Zeit meldet das Spiel je Ziel als einen gesammelten Tick ohne Quelle (cactbot LogGuide, Zeile 24;
-  Werkzeugquelle). Ein Tick zählt deshalb als fremd, wenn das Ziel eine Heilung über Zeit eines anderen trägt. Trägt
-  es dazu eine eigene, zählt er trotzdem ganz.
+- Heilungen über Zeit meldet das Spiel je Ziel als einen gesammelten Tick ohne Quelle; nur Bodeneffekte (Asylum,
+  Sacred Soil, Kerachole) kommen gesondert, mit ihrer Wirkung (cactbot LogGuide, Zeile 24, gelesen 17.12.2026;
+  Werkzeugquelle). Ein gesammelter Tick zählt deshalb als fremd, wenn das Ziel eine Heilung über Zeit eines anderen
+  trägt. Trägt es dazu eine eigene, zählt er trotzdem ganz. Der Tick eines eigenen Bodeneffekts ist eigene Heilung und
+  zählt nicht.
 - Die Selbstheilung einer Angriffsaktion steht im Wirkungspaket beim getroffenen Gegner, gekennzeichnet als „an der
   Quelle": Bit 0x80 im Byte, das ECommons `flags` nennt. Belege: BossModReborn, `ActionEffect.AtSource`, Commit
   27be42256 vom 05.11.2026 (Werkzeugquelle), und im Mitschnitt der Sturmkeil, der den Tank um 104 LP heilte. Der
@@ -1710,19 +1742,26 @@ Abbruch führte das Spiel aber nur einmal aus.
   Steinra, und 3 s später endete der Kampf.
 
 **Bilanz im Kampf.**
-- *Besser:* Die Regel bricht nur ab, wenn Heilung eines anderen das Ziel über die Schwelle gehoben hat. Hebt die
+- *Besser:* Die Regel bricht nur ab, wenn seit Beginn Heilung eines anderen gelandet ist. Hebt ohne sie die
   Regeneration oder ein eigener Regen-Tick ein Ziel knapp unter der Schwelle darüber, läuft der Zauber weiter und heilt
   noch voll. Bräche er ab, begänne er erst eine Wirkzeit später neu. Die Spur nennt nur
   Abbrüche, die das Spiel ausführt, mit ihrem Preis.
 - *Schlechter:* Hebt Eos oder Selene das Ziel über die Schwelle, läuft der Zauber weiter, mit Überheilung und MP
-  wie ohne die Option. Ein gesammelter Tick aus eigenem und fremdem HoT zählt ganz als fremd.
+  wie ohne die Option. Ein gesammelter Tick aus eigenem und fremdem HoT zählt ganz als fremd. Die Bedingungen verlangen
+  nicht, dass die fremde Heilung den Übertritt bewirkt: Landet ein Tick des HoTs eines anderen Heilers und hebt danach
+  die Regeneration das Ziel über die Schwelle, bricht der Zauber ab; trägt das Ziel einen fremden HoT, bricht jeder
+  Übertritt ab, auch der durch die Regeneration. Das Ziel steht dann knapp über der Schwelle ohne das Polster der
+  Heilung, gegen den Text der Option. *Offen, mit Preis* (TODO, „Heilabbruch: fremde Heilung, die den Übertritt nicht
+  bewirkt“): Konstruktion: Abbruch nur, wenn das Ziel ohne die seit Beginn gelandete fremde Heilung noch Bedarf hätte;
+  Preis: Ein Zauber, den fremde Heilung und Regeneration erst gemeinsam überflüssig machen, läuft weiter, mit MP wie
+  ohne die Option.
 - *Was die Option selbst kostet, bleibt:* Ein abgebrochener Zauber fehlt dem Ziel als Polster. Kommt ein Treffer ohne
   Vorwarnung, steht es um die Heilmenge tiefer, als wenn der Zauber gelandet wäre. Deshalb bleibt sie ab Werk aus (Grund:
   Sicherheit vor Schaden, CLAUDE.md, „Spielweise“).
 
 **Verworfen.**
-- *Abbrechen erst, wenn die Heilung zum größten Teil überheilte* (der Vorschlag im TODO): Das widerspricht dem Text
-  („once the target is above the threshold"), und der Text bindet. Die Sorge dahinter, ein Tick knapp über die Schwelle,
+- *Abbrechen erst, wenn die Heilung zum größten Teil überheilte* (der Vorschlag im TODO): Das widerspricht dem
+  Schwellenbegriff des Textes („once the target is above the threshold"). Die Sorge dahinter, ein Tick knapp über die Schwelle,
   trägt die Messung nicht: Keiner der elf Fälle war ein solcher Abbruch.
 - *Einen Anstieg über die Regeneration hinaus verlangen* (mehr als 1 %): eine feste Zahl, und ein eigener Regen-Tick
   zählte weiter.
@@ -1747,17 +1786,21 @@ Abbruch führte das Spiel aber nur einmal aus.
 
 **Wen es betrifft:** die Heiler (Weißmagier, Gelehrter, Astrologe, Weiser) und der Druide als Klasse vor dem Weißmagier: Ihre Reinigung Esuna ist ein GCD
 und kostet 400 MP, sie steht also gegen eine Heilung und gegen deren Mana. Der Barde reinigt mit Warden's Paean, einer
-Fähigkeit ohne Mana, die keinem GCD den Platz nimmt; für ihn gelten die Gründe dieses Abschnitts nicht, nur die Dringlichkeit aus A500.
+Fähigkeit ohne Mana, die keinem GCD den Platz nimmt; für ihn gelten die Gründe dieses Abschnitts nicht, nur die Dringlichkeit aus A500. Der Blaumagier reinigt mit
+Exuviation, einem Zauber (GCD, 200 MP), der alle in der Nähe heilt (50 Potenz, 300 unter Aetheric Mimicry: Healer)
+und bei jedem einen schädlichen Effekt entfernt (xivapi v2, Action 18318, 17.12.2026). Ohne Aetheric Mimicry: Healer
+gelten für ihn die Gründe dieses Abschnitts wie für die Heiler, weil 50 Potenz keine Heilung ersetzen; mit ihr ist
+Exuviation eine Gruppenheilung, die nebenbei reinigt, und steht unter den Heilregeln.
 
 **Was gilt (A565):** Eine Reinigung geht nur dann vor jeder Heilung, wenn sie selbst ein Leben rettet. Alles andere
-reinigt RSR erst, wenn weder Heilung noch Abwehr ansteht, und nicht mit dem Mana, das die Wiederbelebung braucht – außer
-einem Zustand, der beim Ablauf in einen schlimmeren umschlägt (A574). Vier Arten reinigbarer Zustände, jede an den
+reinigt RSR erst, wenn weder Heilung noch Abwehr ansteht; ein Zustand, der beim Ablauf in einen schlimmeren umschlägt,
+wartet darauf nicht (A574). Die Rücklage der Wiederbelebung gilt für alles außer einem Zustand, der am Ende tötet. Vier Arten reinigbarer Zustände, jede an den
 eigenen Daten des Spiels erkannt:
 
 | Art | Erkannt an | Beispiele (Standardliste) | Wann RSR reinigt |
 |---|---|---|---|
 | **tötet am Ende** | Symbol von Verhängnis (215503, sechs Doom-Zeilen) oder Wirktext mit „KO" (Necrosis 2965, Throttle 700; xivapi, 05.11.2026) | Doom (910, 3364, 4594), Necrosis (2965) | sofort, vor jeder Heilung – sie rettet ein Leben |
-| **schlägt beim Ablauf um** (A574) | Wirktext nennt, was beim Ablauf oder ohne Reinigung folgt: „When this effect expires …", „… when effect expires", „If not cured …", „… before it detonates" (xivapi, 05.11.2026) | Freezing 2251 (dann Deep Freeze), Half-asleep 3022 (dann Sleep), Nymian Plague 785 (Verwandlung), Aetherochemical Bomb 723 (detoniert) | vor jeder Heilung, solange kein Mitglied in der kritischen Klasse steht – dessen Heilung rettet jetzt ein Leben, die Reinigung erst beim Ablauf; läuft er innerhalb eines GCD ab, ohne Verzögerung (A500); die Rücklage der Wiederbelebung bleibt |
+| **schlägt beim Ablauf um** (A574) | Wirktext nennt, was beim Ablauf oder ohne Reinigung folgt: „When this effect expires …", „… when effect expires", „If not cured …", „… before it detonates" (xivapi, 05.11.2026) | Freezing 2251 (dann Deep Freeze), Half-asleep 3022 (dann Sleep), Nymian Plague 785 (Verwandlung), Aetherochemical Bomb 723 (detoniert) | vor jeder Heilung, solange kein Mitglied in der kritischen Klasse steht – dessen Heilung rettet jetzt ein Leben, die Reinigung erst beim Ablauf; läuft er innerhalb eines GCD ab, ohne die eingestellte Reinigungsverzögerung (A500), der kritischen Klasse weicht er weiter; die Rücklage der Wiederbelebung bleibt |
 | **Schaden über Zeit** | Wirktext „damage over time" (derselbe Erkenner wie „HoT gegen DoT", Konzept 08) | Bleeding (273), Poison (2104), Concussion (3521) | liegt er, solange ein Gegner in Reichweite ist, auf mehr als einem Mitglied, nie – dann antwortet die Heilung über Zeit für die Gruppe (Weißmagier, Astrologe: „HoT gegen DoT", Konzept 08; Gelehrter, Weiser: ihre Fähigkeiten über die Heilschwellen); auf einem einzigen wie die übrigen |
 | **übrige** | alles andere auf der Liste „Dispellable debuffs" | Stun, Sleep, Silence, Paralysis, Bind, Slow (561 u. a.), Blind | nur ohne Heil- und Abwehranlass und nur mit Mana über der Rücklage der Wiederbelebung |
 
@@ -1778,13 +1821,31 @@ vor dem Umschlagen. Ein Spieler im Deep Freeze oder im Sleep kann nicht ausweich
 ihn voll. Die Reinigung kostet einen GCD Heilung für jemanden, der nicht in der kritischen Klasse steht – sein Abstand
 zum Tod ist größer als ein GCD.
 
-Zustände außerhalb der Liste reinigt der Heiler nach denen auf der Liste und ebenso nur, wenn nichts ansteht, auch
-wenn kein Gegner in Reichweite steht. „Dispel every dispellable debuff" nimmt sie alle
-dazu, vor die Heilung stellt es keine. Die Rücklage ist die der Einstellung „Keep the MP a raise needs" (ab Werk an,
+*Tödliches gegen die kritische Klasse:* Dieselbe Begründung gilt für einen Zustand, der am Ende tötet: Auch seine
+Reinigung rettet erst beim Ablauf, die Heilung eines Mitglieds der kritischen Klasse jetzt. Verhängnis mit 12 s Restzeit
+auf einem Mitglied, ein anderes nach einem Raidwide in der kritischen Klasse: RSR reinigt zuerst, und landet im selben
+GCD der nächste Treffer, stirbt das zweite, obwohl die Reinigung einen GCD später noch rechtzeitig gekommen wäre.
+*Offen, mit Preis* (TODO, „Reinigung: Tödliches vor einem Mitglied der kritischen Klasse“): Konstruktion: Ein Zustand,
+der am Ende tötet, weicht der Heilung eines Mitglieds der kritischen Klasse, solange er nicht innerhalb der Wirkzeit der
+Reinigung und eines weiteren GCD abläuft; Preis: Fällt die Reinigung im nächsten GCD aus (Bewegung, Unterbrechung),
+bleibt für sie ein GCD weniger.
+
+Die ersten beiden Arten gelten nach Wirktext und Symbol, gleich ob der Zustand auf der Liste steht. Von den übrigen
+Zuständen außerhalb der Liste reinigt der Heiler ohne „Dispel every dispellable debuff" nur die nach Upstreams Merkmal
+reinigenswerten (mehr als 20 s Restzeit oder mehr als zwei Stapel), mit der Option alle; beide nach denen der Liste und
+nur, wenn weder Heilung noch Abwehr ansteht, auch wenn kein Gegner in Reichweite steht. Die Option stellt keinen vor die
+Heilung. Die Rücklage ist die der Einstellung „Keep the MP a raise needs" (ab Werk an,
 A469); ihr Text nennt auch die Reinigung. Die Dringlichkeit aus A500 – ein Zustand, der innerhalb eines GCD
 abläuft, geht ohne Verzögerung – gilt für jeden Reiniger, auch den Barden, nur für die ersten beiden Arten: Was nicht tötet und nicht umschlägt,
 endet nur. „Gruppen-HoT des Jobs" heißt auf seiner Stufe gelernt: Medica II oder III (Weißmagier), Aspected Helios oder
-Helios Conjunction (Astrologe), Whispering Dawn mit der Fee (Gelehrter), Physis oder Physis II (Weiser).
+Helios Conjunction (Astrologe), Whispering Dawn mit der Fee (Gelehrter), Physis oder Physis II (Weiser). Gelernt reicht in zwei Lagen nicht: Beim
+Weißmagier und Astrologen antwortet der HoT nur mit eingeschalteter „Heal over time against an enemy's damage over
+time" (ab Werk an, Konzept 08, „Schaden über Zeit: HoT gegen DoT“), und Whispering Dawn und Physis sind Fähigkeiten mit
+60 s Abklingzeit (xivapi v2, Action 16537, 24288). Ist die Option aus oder die Fähigkeit nicht bereit, bekommt ein DoT
+auf der Gruppe weder Reinigung noch gezielten HoT; die Heilschwellen fangen ihn erst, wenn die LP fallen. *Offen, mit
+Preis* (TODO, „Reinigung: Gruppen-HoT ausgeschaltet oder nicht bereit“): Konstruktion: Gruppen-HoT heißt gelernt und
+eingeschaltet (Weißmagier, Astrologe) oder bereit innerhalb der Restdauer des DoTs (Gelehrter, Weiser), sonst gilt der
+DoT wie die übrigen; Preis: eine Reinigung für einen DoT, den kurz darauf ein HoT getragen hätte.
 
 **Belegt am Odin-Kampf (sein Upload vom 05.11.2026, Weißmagier, stufensynchron 50, acht Mitglieder):**
 Odin legt mit Einherjar (39 bis 41 % auf alle acht) Bleeding für 30 s auf jeden, mit anderen Angriffen Slow für 10 s.
@@ -1793,8 +1854,9 @@ Beide stehen auf Upstreams Standardliste gefährlicher Zustände (Slow seit 30.0
 warf 22-mal Esuna – 13-mal auf Bleeding, 9-mal auf Slow –, 400 MP je Wurf, zusammen 8.800 MP. Nach dem ersten
 Einherjar gingen drei Reinigungen hinaus, während ein Mitglied bei 0 % Vorausschau stand; ein anderes fiel 7 s nach
 Einherjar an Sanngetall bei 36 % – ob eine Heilung statt der Reinigung es gehalten hätte, zeigt der Mitschnitt nicht. Ab
-39:00 lag das Mana unter 2.600, um 39:42 bei 268: zu wenig für Heilungen und, unter „Keep the MP a raise needs" (ab
-Werk an; seine Stellung ist unbekannt), für jeden Schadenszauber – darum stand der Heiler in den ruhigen Strecken still (40:26 bis 40:48 kein GCD).
+39:00 lag das Mana unter 2.600, um 39:42 bei 268: zu wenig für Heilungen und, falls „Keep the MP a raise needs" (ab
+Werk an) bei ihm an stand, für jeden Schadenszauber. Der Heiler stand 40:26 bis 40:48 ohne GCD; Steinra (200 MP) war mit
+268 MP wirkbar, still stand er also unter der Rücklage [Schätzung: seine Stellung der Einstellung ist unbekannt].
 Mit dieser Regel: keine der 13 Blutungsreinigungen (acht Mitglieder, der Gruppen-HoT antwortet), die Slow-Reinigungen
 nur, solange keine Heilung ansteht und das Mana über 2.400 plus 400 liegt; mindestens 5.200 MP bleiben für
 Heilungen.
@@ -1813,9 +1875,14 @@ denselben GCD und dasselbe Mana wie ein HoT, der nur einen Teil heilt. (c) Die R
 Merkmal „reinigenswert" für Zustände außerhalb der Liste.
 
 **Gegenthesen.**
-- *Ein betäubter Tank wartet einen GCD auf seine Reinigung, wenn zugleich jemand Heilung braucht.* Nicht widerlegt,
-  Preis benannt: Ein Mitglied unter der Schwelle stirbt am nächsten Treffer sicher, der betäubte Tank nur, wenn in
-  diesem GCD ein Tankbuster landet – dann steht ohnehin die Abwehr an, und für die gilt dasselbe. Die Heilung geht vor.
+- *Ein betäubter Tank wartet auf seine Reinigung, solange zugleich jemand Heilung braucht.* Nicht widerlegt, Preis
+  benannt: Er wartet nicht einen GCD, sondern bis weder Heil- noch Abwehranlass besteht – im großen Pull mit
+  durchgehendem Heilbedarf die ganze Dauer einer Betäubung oder Paralyse, und so lange fehlen ihm Aktionen, auch
+  Minderungen. Ein Mitglied in der kritischen Klasse stirbt am nächsten Treffer, eines nur unter der Heilschwelle kann
+  einen GCD warten; diese Unterscheidung trifft die Tabelle für die übrigen Zustände nicht. *Offen, mit Preis* (TODO,
+  „Reinigung: Kontrollverlust am Tank hinter jeder Heilung“): Konstruktion: Betäubung und Paralyse am Tank, der die
+  Aggro hält, weichen wie die zweite Art nur der kritischen Klasse; Preis: ein GCD Heilung für ein Mitglied unter der
+  Heilschwelle, aber über der kritischen Linie.
 - *Ein Schaden über Zeit auf zwei Mitgliedern, und der Job hat (auf dieser Stufe) keinen Gruppen-HoT:* Zwei
   Reinigungen wären billiger als das Durchheilen. Aufgenommen: Ohne Gruppen-HoT gilt der DoT wie die übrigen und wird
   gereinigt, sobald nichts ansteht. Ebenso ohne Gegner in Reichweite, wo kein GCD gegen Schaden steht.
@@ -1847,19 +1914,20 @@ hat die Notfall-Vollheilung ihn früher als dringendsten Fall gelesen.
 Dieses Konzept beantwortet **wer** zuerst geheilt wird. Ob überhaupt geheilt wird oder stattdessen
 gedeckt — Barriere, Minderung —, entscheidet die Ordnung in `08-mitigation-synergy.md` („Die Antwort
 auf einen eingehenden Treffer"): Heilung geht vor, sobald der angekündigte Treffer die **aktuelle**
-Gesundheit des schwächsten Mitglieds erreicht, und zwar bis zur Maximalgesundheit; darunter genügt
-Deckung in Höhe des Treffers. Beide Konzepte greifen also nacheinander und nicht ineinander — erst
+Gesundheit des schwächsten Mitglieds erreicht, und zwar bis zur Maximalgesundheit; bleibt er unter der aktuellen,
+genügt Deckung in Höhe des Treffers; übersteigt er auch die maximale, kommen Barriere und Minderung hinzu, bis der Rest
+darunter liegt. Beide Konzepte greifen also nacheinander und nicht ineinander — erst
 die Frage nach dem Mittel, dann die nach dem Ziel.
 
 ## Grenzen des Nachweises
 
 Am Quelltext belegt (02.10.2026, für Klasse 2 am 14.10.2026): die Rangfolge samt Vorgabewerten, die
-Klassenordnung, die Gleichheit der drei Werte mit `upstream/main`; eine Umkehr im Band 40–45 % unter Beschuss
-gibt es nicht (A283). Der Prüfgrad der Rangfolge ist statische Selbstprüfung am Quelltext; im Spiel beobachtet ist die
+Klassenordnung, die Gleichheit der drei Werte mit `upstream/main`; mit `HealTargetByDanger` (ab Werk an) gibt es
+unter Beschuss keine Umkehr im Band 40–45 % (A283); ohne die Option besteht sie, wie die Rollenschwellen es festlegen. Der Prüfgrad der Rangfolge ist statische Selbstprüfung am Quelltext; im Spiel beobachtet ist die
 Erkennung der Reiryu („Heilziele außerhalb der Gruppe: Figuren, die nur Einzelheilung besiegt“, A877).
 
-Nicht belegbar: wie oft das Band 40–45 % mit einem gleich tief stehenden, beschossenen Heiler überhaupt
-erreicht wird. Ebenfalls nicht messbar:
+Ungemessen: wie oft das Band 40–45 % mit einem gleich tief stehenden, beschossenen Heiler erreicht wird; es zählt nur
+mit ausgeschalteter `HealTargetByDanger` [Schätzung: RSR könnte es in der Zielwahl zählen]. Ebenfalls nicht messbar:
 die tatsächliche Konfiguration des Auftraggebers.
 
 ## Offene Punkte

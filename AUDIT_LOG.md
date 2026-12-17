@@ -33231,6 +33231,40 @@ Verstärker der Heilung“.
   3571, 24300, 24317, 37024, 24294, 3612, 3587; Trait 317; `emergency_weave_model.py` (Selbsttest ok); Archiv A283,
   A479, A755, A1040.
 
+### A1101 · Alle Konzepte einzeln auf Fehler geprüft, Schritt 1: Konzept 07, dritter Teil (17.12.2026)
+
+Abschnitt K07c, Konzept 07, Zeilen 1542–1802 (nach A1100 verschoben auf 1610–1870). Der Bericht nennt 18 Befunde
+(3 hoch, 6 mittel, 9 niedrig) zu 29 Themen. Jeden habe ich am Konzepttext und, wo er eine Spieltatsache, Archivstelle
+oder Rechnung trägt, an der Quelle geprüft; alle trugen und sind eingearbeitet (25 Ersetzungen in Konzept 07, eine in
+Konzept 03). Sieben verlangen eine andere Wirkung im Kampf und stehen im TODO, zwei als Defekt („Geschwächte Heilung:
+„Heilung -“ (2852) nicht erkannt“, „Heilabbruch: fremde Heilung, die den Übertritt nicht bewirkt“), fünf als offene
+Arbeit (Einzelheilung, bei der nichts ankommt; Messung, die den Durchlass unterschätzt; Tödliches vor der kritischen
+Klasse; Kontrollverlust am Tank; Gruppen-HoT ausgeschaltet oder nicht bereit).
+
+- *Hoch:* Die Erkennungsmuster der geschwächten Heilung treffen „Heilung -" 2852 nicht („Healing effects received are
+  reduced."); ein bloßes „nullified" trifft 79 Status, meist ohne Bezug zur Heilung. Zustände außerhalb der Liste: Die
+  ersten beiden Arten gelten nach Wirktext, gleich ob gelistet; ohne „Dispel every dispellable debuff" reinigt der Heiler
+  von den übrigen nur die nach Upstreams Merkmal reinigenswerten. Konzept 03, Slot 8, ließ die zweite Art hinter jeder
+  Heilung; berichtigt nach A574.
+- *Antithesen, die hielten:* Auch Tödliches rettet erst beim Ablauf und weicht der kritischen Klasse, solange es nicht
+  bald abläuft. Bei Unheilbar und „reduced by 100%" verpufft jede Einzelheilung. Die Messung unterschätzt den Durchlass
+  mit einem einzigen, kritisch getroffenen Bezugsmitglied und bei gekappter Heilung des Trägers; die Falsifikation
+  behauptete das Gegenteil. Die Abbruchbedingungen verlangen nicht, dass die fremde Heilung den Übertritt bewirkt. Die
+  Gegenthese zum betäubten Tank stand auf „stirbt sicher“ unter der Heilschwelle und auf einem einzigen GCD Wartezeit.
+- *Niedrig und mittel:* Assise ist eine Fähigkeit (vier GCDs und Assise in Windurst). Das Sitzungsmittel nähert sich bei
+  Heilmagie-Senkungen dem Zauberwert nur an. Bodeneffekte melden ihre Quelle (cactbot LogGuide, Zeile 24); ein eigener
+  zählt nicht als fremd. Der Optionstext des Abbruchs ist nach seinem Zweck gelesen, Gegner sind als Quelle
+  ausgeschlossen (A545). Der Blaumagier reinigt mit Exuviation. Rücklage der Wiederbelebung und Dringlichkeit aus A500
+  eindeutig. Odin: Der Stillstand folgt nur unter der Rücklage, deren Stellung unbekannt ist. Abgrenzung zur Wahl des
+  Mittels mit der dritten Zeile aus Konzept 08. Das Band 40–45 % gilt nur mit `HealTargetByDanger`.
+- *Für Schritt 3 vorgemerkt:* ob die Erkennung in `HealReduction` 2852 auch über Namen oder Id erfasst; ob
+  `HealerDispelTarget` Zustände außerhalb der Liste wie das Konzept behandelt; ob ein eigener Bodeneffekt-Tick in
+  `HealFromOthers` zählt; ob die Reinigung des Blaumagiers unter die Regel fällt.
+- *Quellen, am 17.12.2026 selbst gelesen:* xivapi v2, Status 2852, 2978, 1488, 2398, 172, 422, 910, 2965, 2251, 3022,
+  785, 723 und Suchen über das Statusblatt („Healing effects received": 1, „nullified": 79); Action 3571, 16534, 37010,
+  131, 18318, 16537, 24288, 127, 7568; cactbot `docs/LogGuide.md`, „Line 24 (0x18): NetworkDoT“, wörtlich; Archiv A500,
+  A544, A545, A565, A574; Konzept 08, Zeilen 85–96 und 1105–1137; Konzept 03, Zeilen 364–366.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

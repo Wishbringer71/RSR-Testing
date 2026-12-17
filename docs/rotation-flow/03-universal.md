@@ -361,9 +361,10 @@ ruhender Gegner hineingeht („Flächen, die Gegner treffen, und Gegner, die noc
 `CriticalHealGcd` den Heilslots voraus (Konzept 07, „Der Heil-GCD für ein Mitglied der kritischen Klasse“), und
 `HotAgainstDot` steht hinter allen Heil-, Abwehr- und Wiederbelebungsslots vor dem Schaden (Konzept 08, „Schaden über Zeit: HoT gegen DoT“).
 
-**GCD-Slot 8 beim Heiler (A565):** Die Reinigung steht vor den Heilungen, nimmt den Platz aber nur, wenn sie ein Leben
-rettet (ein Zustand, der am Ende tötet); alles andere wartet, bis weder Heilung noch Abwehr ansteht – Konzept 07,
-„Reinigung oder Heilung".
+**GCD-Slot 8 beim Heiler (A565, A574):** Die Reinigung steht vor den Heilungen und nimmt den Platz für einen Zustand,
+der am Ende tötet, immer, und für einen, der beim Ablauf in einen schlimmeren umschlägt, solange kein Mitglied in der
+kritischen Klasse steht; alles andere wartet, bis weder Heilung noch Abwehr ansteht – Konzept 07, „Reinigung oder
+Heilung".
 
 **Befohlene Aktionen mit Ziel (Upstream 7.5.6.22, A264):** Ein DoActions-Befehl oder ein abgefangenes Makro kann ein
 Ziel tragen – einen Platzhalter wie `<t>`, `<2>`, `<mo>` oder eine Zielart wie `<LowHP>`. Solange der Befehl in der
