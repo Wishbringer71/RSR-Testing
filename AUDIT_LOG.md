@@ -34619,6 +34619,66 @@ gehalten, einer teilweise; 3 mittel, 5 niedrig. Ins TODO: Defekte
   GitHub Docs, Actions runner pricing und GitHub Actions billing (per curl, wörtlich). Rechnungen 2 × 10/6, 1 + 3,33,
   3,33/4,33, 150/4,33, 3,33 − 1.
 
+### A1131 · Alle Konzepte einzeln auf Fehler geprüft, Schritt 1: Konzept 25 (17.12.2026)
+
+Konzept 25 ganz (Grundlagen, Einschränkungen, gemeinsame Aktionen, Guard, Bewegung, Limit Break, Abfangen, Jobs,
+Wechselwirkungen, Prüfmittel). 24 Befunde des Prüfberichts, alle an den Blättern selbst nachgeprüft (xivapi v2 `Action`
+mit `IsPvP=true`, 419 Zeilen, ihre Wirktexte in `ActionTransient`, `Status` 1302, 3021, 3039, 3051, 3054, 3673, 4096,
+abgerufen 17.12.2026); 23 gehalten, einer berichtigt (31 statt 27 Aktionen mit `AffectsPosition`, die Limit Breaks
+mitgezählt). 1 hoch, 14 mittel, 9 niedrig. Ins TODO: Defekte
+„PvP: Guard unter Hardened Scales und Schutz-Limit-Break an der Guard-Schwelle“,
+„PvP: Undead Redemption gilt als Unverwundbarkeit“,
+„PvP: Purify löst Bind nicht, obwohl Bind jede Bewegungsaktion sperrt“, „PvP: Full Swing stößt das Ziel 30 Yalm weg“;
+offene Arbeit „PvP: Chain Stratagem nur auf Guard, halbierter Guard ausgelassen“,
+„PvP: Zielwahl ohne Verwundbarkeit und Minderung des Ziels“, „PvP: Nebula auch vor einem sicheren Kill gemieden“,
+„PvP: Meteodrive tötet mit 12.000 oder 24.000“, „PvP: Bravery nur auf dich“,
+„PvP: Zeitpunkte von Holy Sheltron, Smite, Swift und Elixier ohne Abwägung“,
+„PvP: Limit Breaks mit Schutz- oder Heilteil nur gegen Gegner“.
+
+- *Hoch:* Die Bewegungsliste ließ sechs Aktionen mit `AffectsPosition` aus: Corps-a-corps (Sprung mit Schaden bis 25 y),
+  Aetherial Manipulation, Hell's Ingress, Epicycle, Regress, Retrograde; PvP-Elusive Jump bewegt ohne das Merkmal.
+  Konzept 03 führte Hell's Ingress und Epicycle schon als feste PvP-Sprünge. Ohne Corps-a-corps in der Liste stünde
+  die Grenze für Sprünge nicht in seiner Basis, und der Rotmagier stürzte aus 25 y in die gegnerische Gruppe. Liste und
+  Jobaufzählung „Im Kampf“ berichtigt (Paladin, Beschwörer, Rotmagier, dazu die stürmenden Limit Breaks von Mönch und
+  Viper).
+- *Mittel:*
+  - Schutz-Limit-Break: drei Bedingungen an drei Stellen; gebaut ist nach A757 „wo Guard fällig ist“, die Falsifikation
+    stützte sich auf „nur in der kritischen Klasse“. Vereinheitlicht, die kritische Klasse mit Inhalt, Falsifikation
+    gegen die gebaute Bedingung geführt; sie hält, offen mit Preis.
+  - Undead Redemption galt als Unverwundbarkeit, „Schaden geht ins Leere“; Schaden senkt die LP bis 1 und nimmt seine
+    Heilung weg. Offen mit Preis.
+  - „Heavy und Bind halten keine Aktion auf“: Bind sperrt 30 PvP-Aktionen. Offen mit Preis.
+  - Hardened Scales in der Guard-Ausnahme ohne Beleg, dass Guard darunter nicht geht; 50 % gegen 99 %. Offen mit Preis.
+  - Chain Stratagem nur auf Guard, und ein Ziel mit halbiertem Guard bleibt für RSR ein Guard-Ziel. Offen mit Preis.
+  - Zielwahl: „die Verwundbarkeit hat keine Zahl“ und „die wenigsten LP fallen am schnellsten“ trugen die Ablehnung
+    nicht. Offen mit Preis.
+  - Nebula: Der Grund der allgemeinen Regel (kein Betrag im Blatt) gilt in PvP nicht. Offen mit Preis.
+  - Stürmende Hinrichtungen nur aus der Nähe: Preis ergänzt (Kuzushi 4 bis 6 s, Zantetsuken aus 20 y).
+  - Meteodrive: 12.000 oder 24.000 nicht festgelegt. Offen mit Preis.
+  - Guard-Falsifikation: „unter die Schwelle“ als „fiele“ gelesen, „genauso“ unbelegt; tragende Annahme mit dem Lauf,
+    der sie prüft, und dem Hinweis, dass keiner vorliegt.
+  - Bravery: „eigener Vorteil“ als „nur eigener Schaden“ gelesen; seine Vorgabe verlangt das Optimum wie in PvE, und die
+    Minderung um 25 % fehlte. Offen mit Preis.
+  - Full Swing stößt 30 y weg; „bereitet den Schaden der Gruppe vor“ trifft nicht. Offen mit Preis.
+  - Holy Sheltron: Die zweite Zeile des Blatts (29068) führt 6 y [Schätzung: der Ausbruch]. Offen unter den Zeitpunkten.
+  - Smite wartet auf 25 % ohne Abwägung. Offen unter den Zeitpunkten.
+- *Niedrig:* Botting-Sperre trifft auch den anwesenden Spieler (Preis ergänzt); Chocobastion ist ein Kreis um dich
+  (8 y) mit Schutzzone, Southern Cross heilt auch (beide offen); Mesotes nullt den Schaden von außerhalb, nicht aus der
+  Zone; Primal Scream setzt Unguarded (Zeile ergänzt); Wirkzeiten höchstens 2,5 s (Comet, 3000-tonze Missile), nicht
+  darunter; Reichweite des Elixiers und Zeitpunkt von Swift ohne Festlegung (offen); `ActionPenaltyWatch` mehrdeutig,
+  jetzt mit Bezug auf Konzept 03. Dazu in Konzept 03: `check_movement_types.py` misst PvE und PvP, nicht nur PvE
+  (Selbsttest und Lauf vom 17.12.2026: „51 PvE and PvP actions move someone“).
+- *Verworfen:* keiner; die Zahl 27 des Prüfers berichtigt.
+- *Für Schritt 3 vorgemerkt:* ob die Basis von Corps-a-corps die Grenze für Sprünge trägt; ob PvP-Elusive Jump eine
+  Bewegungsart und seine Weite trägt; ob die Zielwahl Undead Redemption wie Hallowed Ground auslässt; welche Bedingung
+  der Limit-Break-Pfad für Sky High und Eventide liest; ob eine Hinrichtung Unguarded am Ziel liest.
+- *Quellen, am 17.12.2026 selbst gelesen:* xivapi v2 `Action` (alle 419 PvP-Zeilen: Name, `AffectsPosition`, `Range`,
+  `EffectRange`, `CastType`, `Cast100ms`; dazu `CanTargetHostile`, `CanTargetParty`, `TargetArea` für zehn Sprünge),
+  `ActionTransient` (Wirktexte aller 419), `Status` 1302, 3021, 3039, 3051, 3054, 3673, 4096; Konzept 03, „Status, unter
+  denen nicht gehandelt werden soll“, „Gegner mit Stacheln“, „Bewegungsaktionen: Landepunkt, Bewegungstyp, Zielwahl“;
+  Konzept 07, „Gefährdungsklassen statt einer Kette von Kurzschlüssen“; `archive.py show A757`, `A761`;
+  `check_movement_types.py` (Lauf). Rechnung 99 % / 2 = 49,5 % Minderung, also 50,5 % genommen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

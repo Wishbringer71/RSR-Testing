@@ -465,6 +465,39 @@ ruft. Ort: `.github/tools/refscan`, Pre-Push-Gate, Skill `upstream-sync`.
 Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3. Konzept 24,
 „Referenzen fertig gebauter Bibliotheken gegen Dalamud“.
 
+### PvP: Guard unter Hardened Scales und Schutz-Limit-Break an der Guard-Schwelle · N
+
+Eine Viper unter Hardened Scales nimmt an der Guard-Schwelle 50 % statt 1 % des Schadens, weil Guard dort ausgelassen
+wird; ein Schutz-Limit-Break geht schon an der Guard-Schwelle, nicht erst bei drohendem Tod, und verbraucht die Leiste
+für einen Treffer, den Guard abfinge.
+Ort: `GuardWastedStatuses`, Limit-Break-Pfad in PvP.
+Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Konzept 25, „PvP: Gemeinsame Aktionen“.
+
+### PvP: Undead Redemption gilt als Unverwundbarkeit · N
+
+RSR lässt einen gegnerischen Dunkelritter unter Undead Redemption 10 s lang aus, während er sich mit jeder
+Waffenfertigkeit heilt; der sichere Kill nach Ablauf geht verloren.
+Ort: Zielwahl in PvP, „Ignore invincibility in PvP“.
+Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Konzept 25, „PvP: Wechselwirkungen und Synergien“.
+
+### PvP: Purify löst Bind nicht, obwohl Bind jede Bewegungsaktion sperrt · N
+
+Ein gebundener Spieler in einer gegnerischen Fläche kommt weder zu Fuß noch mit seiner Fluchtaktion heraus, und RSR
+löst Bind nicht, obwohl das MP reicht.
+Ort: Purify in `TryPvPEmergency`.
+Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Konzept 25, „PvP: Gemeinsame Aktionen“.
+
+### PvP: Full Swing stößt das Ziel 30 Yalm weg · N
+
+Der Tank entfernt Guard und stößt das Ziel im selben Zug aus der Reichweite seiner Nahkämpfer; die 4 s ohne Guard nutzt
+kaum jemand.
+Ort: Tank-Rotationen in PvP, Full Swing.
+Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Konzept 25, „PvP: Wechselwirkungen und Synergien“.
+
 ## Offene Arbeit
 
 ### Herkunfts-, Fassungs- und Datumsangaben in den Regeln
@@ -1702,6 +1735,61 @@ Konzept 24, „Kosten der CI“.
 Keine Wirkung im Kampf; ein frisch angelegter Branch ohne eigenen Commit wird ihm als Löschfall gemeldet, obwohl an ihm
 gearbeitet werden kann. Ort: `check_sync_state.py`, Löschfälle der Remote-Branches.
 Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3. Konzept 24, „Zustand der Remote-Branches“.
+
+### PvP: Chain Stratagem nur auf Guard, halbierter Guard ausgelassen · N
+
+Der Gelehrte hält Chain Stratagem zurück, bis ein Gegner Guard zieht; einen Gegner mit halbiertem Guard greift RSR
+selbst nur mit Aktionen an, die Guard übergehen.
+Ort: Gelehrten-Rotation in PvP, Zielwahl unter Guard.
+Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Konzept 25, „PvP: Ziele unter Guard und Unverwundbarkeit“.
+
+### PvP: Zielwahl ohne Verwundbarkeit und Minderung des Ziels · N
+
+Bei gleichen LP schlägt RSR das Ziel unter Rampart (−50 %) statt das unter Rampage (+25 %), und eine Hinrichtung geht
+auf ein Ziel, das sie überlebt.
+Ort: Zielwahl in PvP, Hinrichtungen.
+Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Konzept 25, „PvP: Wechselwirkungen und Synergien“.
+
+### PvP: Nebula auch vor einem sicheren Kill gemieden · N
+
+RSR verzichtet 8 s auf einen Revolverklingen-Kämpfer unter Nebula, auch wenn eine Hinrichtung ihn töten würde oder
+kein anderes Ziel in Reichweite ist.
+Ort: Gegner mit Stacheln in PvP.
+Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Konzept 25, „PvP: Einschränkungen“.
+
+### PvP: Meteodrive tötet mit 12.000 oder 24.000 · N
+
+Mit 24.000 als Maß geht Meteodrive auf ein Ziel, das sich in den 3 s bis zum Nachschlag über die Grenze heilt und
+überlebt; mit 12.000 bleibt ein Ziel verschont, das der Nachschlag sicher tötete.
+Ort: Limit-Break-Pfad in PvP, Meteodrive.
+Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Konzept 25, „PvP: Limit Break“.
+
+### PvP: Bravery nur auf dich · N
+
+Ein Mitglied in der kritischen Klasse, das Bravery 25 % weniger Schaden nehmen ließe, bekommt es nicht.
+Ort: Bravery in den Rotationen des physischen Fernkampfs.
+Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Konzept 25, „PvP: Wechselwirkungen und Synergien“.
+
+### PvP: Zeitpunkte von Holy Sheltron, Smite, Swift und Elixier ohne Abwägung · N
+
+Smite wartet auf 25 % LP, auch gegen ein Ziel unter Guard, das nur Smite träfe; Swift verbraucht sich bei Bereitschaft
+und fehlt beim Stun; Holy Sheltron lässt Gegner bei 5 bis 6 y aus; das Elixier beginnt, während ein Gegner aus 25 y
+trifft.
+Ort: Rotationen der Nahkämpfer, des Paladins, Elixier in `TryPvPEmergency`.
+Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Konzept 25, „PvP: Jobs“.
+
+### PvP: Limit Breaks mit Schutz- oder Heilteil nur gegen Gegner · N
+
+Southern Cross und Advent of Chocobastion gehen nur nach Gegnern, nie zur Rettung eines Mitglieds.
+Ort: Limit-Break-Pfad in PvP.
+Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Konzept 25, „PvP: Limit Break“.
 
 ### Begegnungsspezifische Sonderfälle von Upstream ungeprüft · N, U
 

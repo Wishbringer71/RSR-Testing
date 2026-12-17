@@ -52,10 +52,21 @@ Bestandsaufnahme umfasst Fork, Upstream und alles, was aus anderen Werkzeugen ü
 2. *Ohne technischen Grund, aufgehoben:*
    - Verkürzung der Animationssperre und Ausgleich der Bildrate (`03-universal.md`, „Weben, Animationssperre und
      Latenz"): meine Ableitung aus Fairness (A753).
-   - Wache gegen Strafzustände bei der Landung (`ActionPenaltyWatch`, `03-universal.md`): von Upstreams Sperre
-     übernommen, ohne Wirkung in PvP.
+   - Wache gegen Strafzustände bei der Landung (`ActionPenaltyWatch`, `03-universal.md`,
+     „Status, unter denen nicht gehandelt werden soll“): Die PvP-Ausnahme stammte aus Upstreams Sperre über den
+     liegenden Status; die Wache gilt in PvP mit. Im Kampf ändert das nichts, solange kein Status ihrer Liste in PvP
+     vorkommt (alle aus PvE-Bosskämpfen).
    - Gegner mit Stacheln (`03-universal.md`, „Gegner mit Stacheln"): Nebula des Revolverklingen-Kämpfers (3051) trifft
-     in PvP jeden Angreifer mit 4.000 Potenz je Angriff. RSR meidet ihn wie jeden Gegner mit Stacheln.
+     in PvP jeden Angreifer mit 4.000 Potenz je Angriff (Fated Circle, Aktionsblatt 41511: „Counter Potency: 4,000“, 8
+     s). RSR meidet ihn wie jeden Gegner mit Stacheln.
+     *Offen, mit Preis* (TODO, „PvP: Nebula auch vor einem sicheren Kill gemieden“): Konzept 03 verwirft eine Abwägung,
+     weil kein Blatt den Betrag je Schlag nennt; in PvP nennt ihn das Blatt, und 1 Potenz ist 1 LP. Steht der
+     Revolverklingen-Kämpfer vor einer Hinrichtung (Seiton Tenchu unter 50 % LP, Zantetsuken mit Kuzushi, Marksman's
+     Spite) oder ist er der einzige Gegner in Reichweite, verzichtet RSR 8 s auf ihn. Konstruktion: Gemieden wird er,
+     außer eine Aktion tötet ihn oder kein anderes Ziel ist in Reichweite; dann nimmt RSR den Rückschlag, solange deine
+     LP ihn tragen, ohne dich in die kritische Klasse zu bringen. Preis: Je Treffer 4.000 LP, die ein Heiler ersetzen
+     muss; ein Ziel, das die Hinrichtung doch überlebt (Minderung über dem gemessenen Mittel, „PvP: Limit Break“),
+     kostet den Rückschlag ohne Kill.
    - Stopp-Markierung: Der Text der Einstellung „Never attack targets with stop markers" bindet, auch in PvP (Upstream
      nahm PvP aus, ohne Grund im Commit).
    - Notfallheilung vor dem GCD (`07-heal-target-priority.md`, „Die Notfallheilung zwischen zwei Zaubern"): Die
@@ -63,13 +74,13 @@ Bestandsaufnahme umfasst Fork, Upstream und alles, was aus anderen Werkzeugen ü
    - Abfangen eigener Tastendrücke („Intercept your action presses", ohne den Zusatz „(PvE only)", den Upstream am 11.08.2025 ohne Grund im
      Commit setzte; A756): gilt in PvP wie in PvE, außer für die gemeinsamen Aktionen („PvP: Abfangen eigener
      Tastendrücke").
-3. *Nicht aufgehoben, meine Grenze:* Upstream sperrt in PvP die Steuerung von RSR durch andere Plugins über IPC, schaltet
-   RSR in PvP ab, solange „Auto PVP Series Grind" geladen ist, und wählt in PvP kein Ziel von selbst, wenn keines gewählt
-   ist (Upstream 26.07.2025: „Enhanced target logic for botters"). Diese drei Sperren verhindern, dass RSR ohne
-   anwesenden Spieler PvP-Partien spielt. Das ginge zulasten der anderen Spieler einer Partie, die gegen oder mit einem
-   unbesetzten Platz spielen. Sie sind keine technische Notwendigkeit; ich hebe sie trotzdem nicht auf. Das Spiel eines
-   anwesenden Spielers berührt keine von ihnen: Er wählt sein Ziel selbst, und RSR wählt für jede Aktion ihr Ziel wie
-   in PvE.
+3. *Nicht aufgehoben, meine Grenze:* Upstream sperrt in PvP die Steuerung von RSR durch andere Plugins über IPC,
+   schaltet RSR in PvP ab, solange „Auto PVP Series Grind" geladen ist, und wählt in PvP kein Ziel von selbst, wenn
+   keines gewählt ist (Upstream 26.07.2025: „Enhanced target logic for botters"). Diese drei Sperren verhindern, dass
+   RSR ohne anwesenden Spieler PvP-Partien spielt. Das ginge zulasten der anderen Spieler einer Partie, die gegen oder
+   mit einem unbesetzten Platz spielen. Sie sind keine technische Notwendigkeit; ich hebe sie trotzdem nicht auf. Das
+   Spiel eines anwesenden Spielers berührt die ersten beiden nicht. Die dritte trifft auch ihn: Ohne gewähltes Ziel
+   greift RSR in PvP nicht an, er muss eines wählen; danach wählt RSR für jede Aktion ihr Ziel wie in PvE.
 
 *Im Kampf:* In PvP kommt nach jeder Sofortaktion die nächste Aktion um den gekürzten Netzrest früher. Gegen einen
 Revolverklingen-Kämpfer unter Nebula greift RSR für deren 8 s ein anderes Ziel an, statt je Treffer 4.000 Potenz
@@ -86,8 +97,14 @@ Purify, dann Guard, dann Recuperate oder Elixier. Weißmagier und Barde lösen B
   Gegnern bei 30 % steht, bekäme Guard erst bei 15 % und oft nicht mehr rechtzeitig. Kein Guard, solange er nichts
   bringt oder nicht geht: unter Hallowed Ground (1302), Undead Redemption (3039), Sky High (3180, nicht anvisierbar),
   Hardened Scales (4096), Inner Release (1303, „Cannot execute Guard"), Unguarded (3021) und auf einer Maschine
-  (Mounted, 1420). Unter Hallowed Ground etwa hielte Guard sonst
-  4 s lang jede Aktion zurück („Don't use actions while Guard is up", `PvpGuardControl`), ohne Schaden zu verhindern.
+  (Mounted, 1420). Unter Hallowed Ground etwa hielte Guard sonst 4 s lang jede Aktion zurück
+  („Don't use actions while Guard is up", `PvpGuardControl`), ohne Schaden zu verhindern.
+  *Offen, mit Preis* (TODO, „PvP: Guard unter Hardened Scales und Schutz-Limit-Break an der Guard-Schwelle“): Hardened
+  Scales mindert den Schaden um 50 % (Snake Scales, Aktionsblatt 39185), Guard um 99 %; dass Guard darunter nicht geht,
+  sagt kein Wirktext, anders als bei Inner Release und Unguarded. Eine Viper unter Hardened Scales, deren Vorhersage
+  unter die Schwelle fällt, nimmt also 50 % statt 1 % des Schadens. Konstruktion: Hardened Scales verlässt die Liste;
+  Guard geht darunter wie sonst, wenn er fällig ist. Preis: Ob das Spiel Guard unter Hardened Scales zulässt und ob
+  Guard es vorzeitig beendet (und damit Backlash auslöst), sagt kein Text; ungeprüft, bis eine Partie es zeigt.
 - *Recuperate* heilt 16.000 LP (Job-Guide, seit 7.5; 1 Potenz ist in PvP 1 LP) für 2000 MP. Es geht, wenn dir mindestens
   seine Heilung fehlt; die Menge liest RSR aus dem Wirktext des Clients („Cure Potency"), nicht aus einer Zahl im Code.
   Es lässt das MP für ein Purify übrig (beide Kosten fragt RSR beim Spiel ab),
@@ -95,9 +112,19 @@ Purify, dann Guard, dann Recuperate oder Elixier. Weißmagier und Barde lösen B
   Spieler ohne Purify stirbt im Stun.
 - *„Hold GCDs for heals below 50% HP (Experimental)"* hält die GCDs nur, solange Recuperate auch gehen kann. Mit der Reserve hielte
   RSR sonst bei 2000 bis 4000 MP jeden GCD, ohne dass eine Heilung kommt.
-- *Purify* löst Stun, Silence, Deep Freeze und Miracle of Nature ab Werk, Heavy und Bind nicht (Upstreams Voreinstellung;
-  beide halten keine Aktion auf und kosten dieselben 2000 MP wie eine Heilung).
-- *Elixier* (4,5 s, bricht bei Schaden ab): nur ohne Gegner in Reichweite und unter einem Drittel LP oder MP.
+- *Purify* löst Stun, Silence, Deep Freeze und Miracle of Nature ab Werk, Heavy und Bind nicht (Upstreams
+  Voreinstellung). Heavy verlangsamt nur. Bind dagegen sperrt jede Bewegungsaktion: 30 PvP-Aktionen tragen
+  „Cannot be executed while bound“ oder „Unable to cast if bound“, darunter jede Flucht (Displacement, En Avant, Smudge,
+  Hell's Ingress, Epicycle, Shukuchi, Regress, Retrograde), Guardian und die stürmenden Limit Breaks (Aktionsblatt,
+  17.12.2026). *Offen, mit Preis* (TODO, „PvP: Purify löst Bind nicht, obwohl Bind jede Bewegungsaktion sperrt“): Ein
+  gebundener Spieler in einer Fläche (Salted Earth, Lype, die Linie von Eventide) kommt weder zu Fuß noch mit seiner
+  Fluchtaktion heraus. Konstruktion: Purify löst Bind, wenn eine Aktion fällig ist, die Bind sperrt, oder wenn du in
+  einer gegnerischen Fläche stehst. Preis: 2000 MP, die danach für ein Purify gegen einen Stun fehlen können (Reserve
+  unter *Recuperate*).
+- *Elixier* (4,5 s, bricht bei Schaden ab): nur ohne Gegner in Reichweite und unter einem Drittel LP oder MP. Welche
+  Reichweite gilt, legt das Konzept nicht fest: die der eigenen Rotation, oder die, aus der ein Gegner dich in 4,5 s
+  treffen kann (bis 25 Yalm, mit Sprüngen weiter) – offen unter
+  „PvP: Zeitpunkte von Holy Sheltron, Smite, Swift und Elixier ohne Abwägung“.
 
 *Optionen, Guard:* (a) Nullvariante, aktuelle Gesundheit; (b) Zahl der Gegner, die dich anvisieren, wie BossModReborn
 („Auto": zwei Gegner unter 75 %, sonst 33 %); (c) Vorhersage. (b) zählt Absichten, keinen Schaden: Ein Heiler, der dich
@@ -106,9 +133,13 @@ sie die Lage aus (b) mit erfasst, sobald der Schaden fließt. *Preis:* Ein Burst
 Verlauf hat, bleibt unvorhergesagt; dort greift Guard erst an der Schwelle.
 
 *Falsifikation:* „Ausgeliefert, und nichts ändert sich": wenn die Vorhersage in PvP schlechter wäre als in PvE. Sie
-liest den Gesundheitsverlauf, der in PvP genauso entsteht, und rechnet ihren Fehler je Figur heraus
-(`ScoreTtkForecast`). „Option falsch": Guard hält 4 s jede Aktion; geht es früher als nach der aktuellen Gesundheit, verliert der Spieler diese
-4 s öfter. Gewichtet: Es geht nur, wo die Vorhersage ihn unter die Schwelle bringt, also wo er ohne Guard fiele.
+rechnet ihren Fehler je Figur heraus (`ScoreTtkForecast`); ob sie in PvP trägt, ist damit nicht gezeigt, weil
+PvP-Schaden oft in Einzelschlägen kommt, die kein Verlauf ankündigt (Marksman's Spite 40.000, Zantetsuken mit Kuzushi
+100 % der maximalen LP). *Tragende Annahme:* Die Vorhersage löst in PvP nicht später aus als die aktuelle Gesundheit.
+Geprüft wird sie erst an einem Mitschnitt einer PvP-Partie (Vorhersage gegen eingetretene Gesundheit); keiner liegt vor.
+„Option falsch": Guard hält 4 s jede Aktion; geht es früher als nach der aktuellen Gesundheit, verliert der Spieler
+diese 4 s öfter. Gewichtet: Es geht nur, wo die Vorhersage ihn unter die Schwelle bringt; die Schwelle ist seine
+Einstellung, nicht der Tod, also nimmt er den Preis dort, wo er ihn selbst gesetzt hat.
 
 ## PvP: Ziele unter Guard und Unverwundbarkeit
 
@@ -123,6 +154,14 @@ of Guard" (Smite, Eagle Eye Shot, Drill, Seiton Tenchu, Zantetsuken …), „Rem
 Clients (A757); das Flag `IgnoreGuard` je Aktion gilt daneben. Es fehlt Seiton Tenchu, Zantetsuken,
 Meteodrive und Shield Smite: Ohne den Wirktext ließe RSR für sie gerade die Ziele aus, gegen die sie am meisten bringen. Der Gelehrte wirkt
 Chain Stratagem nur auf ein Ziel unter Guard.
+*Offen, mit Preis* (TODO, „PvP: Chain Stratagem nur auf Guard, halbierter Guard ausgelassen“): Chain Stratagem gibt
+sonst 10 % mehr genommenen Schaden für 10 s, alle 20 s (Aktionsblatt 29716); unter Guard halbiert es dessen Minderung,
+das Ziel nimmt dann 50,5 % statt 1 % des Schadens. Die Festlegung hält es zurück, bis ein Gegner Guard zieht, und RSR
+selbst greift ein Ziel mit halbiertem Guard weiter nur mit Aktionen an, die Guard übergehen; der Nutzen hängt damit am
+Verhalten der Mitspieler. Konstruktion: Chain Stratagem geht auf das Ziel der Gruppe; ist ein Gegner in Reichweite unter
+Guard, geht es auf ihn. Ein Ziel, dessen Guard halbiert ist (Chain Stratagem, Shield Smite), ist für jede Aktion ein
+Ziel. Preis: Ob die Halbierung am Ziel lesbar ist (eigener Status oder nur Wirkung), ist unbelegt; ohne sie bleibt nur
+die Erinnerung an den eigenen Treffer.
 
 *Unbelegt:* wann das Spiel 3673 statt 3054 vergibt. *Preis, wenn 3673 schwächer schützt:* RSR hielte einen Angriff auf
 ein Ziel zurück, das ihn größtenteils nähme. Der Text beider Zeilen ist gleich; ohne Beleg für einen Unterschied
@@ -130,17 +169,24 @@ gelten beide als Guard.
 
 ## PvP: Bewegung
 
-*Was gilt (A756):* Jede PvP-Aktion, die dich bewegt (`AffectsPosition` im Aktionsblatt), trägt ihre Bewegungsart wie in
-PvE (`03-universal.md`, „Welche Aktion bewegt, sagen die Blätter"). Damit gilt „Only use damaging gap closers within this distance"
-(ab Werk 3 Yalm, die Grenze eingeschlossen) auch in PvP, und mit „Check where movement actions land" (ab Werk an, A934) wird der Weg geprüft.
+*Was gilt (A756):* Jede PvP-Aktion, die dich bewegt, trägt ihre Bewegungsart wie in PvE (`03-universal.md`,
+„Welche Aktion bewegt, sagen die Blätter"). Erkannt wird sie am Merkmal `AffectsPosition` im Aktionsblatt; PvP-Elusive
+Jump (29494, „Executes a jump to a location 15 yalms behind you“) trägt es nicht und gehört dennoch dazu. Damit gilt
+„Only use damaging gap closers within this distance" (ab Werk 3 Yalm, die Grenze eingeschlossen) auch in PvP, und mit
+„Check where movement actions land" (ab Werk an, A934) wird der Weg geprüft.
 - *Sprung auf das Ziel mit Schaden* (`HostileMovingAttack`): Onslaught, Primal Rend, Plunge, Rough Divide, High Jump,
-  Forked Raiju, Fleeting Raiju, Hissatsu: Soten. Dazu Intervene, Seraph Strike und Crimson Cyclone.
+  Forked Raiju, Fleeting Raiju, Hissatsu: Soten, Intervene, Seraph Strike, Crimson Cyclone und Corps-a-corps (Rotmagier,
+  3.000 Potenz, bis 25 y).
 - *Sprung zu einem Gruppenmitglied* (`FriendlyMovingForward`): Guardian.
-- *Zu Freund oder Feind* (`HostileFriendlyMovingForward`): Thunderclap, Slither, Icarus.
-- *Fester Sprung nach vorn* (`FixedDistanceMoveForward`, Weite aus dem Wirktext): En Avant 10 y, Smudge 15 y.
+- *Zu Freund oder Feind* (`HostileFriendlyMovingForward`): Thunderclap, Slither, Icarus und Aetherial Manipulation
+  (Schwarzmagier; „Rush to a target's side“, Freund oder Feind).
+- *Fester Sprung nach vorn* (`FixedDistanceMoveForward`, Weite aus dem Wirktext): En Avant 10 y, Smudge, Hell's Ingress
+  und Epicycle je 15 y.
+- *Fester Sprung zurück:* Elusive Jump 15 y.
 - *Rückwärtsschritt mit Angriff* (`HostileAttackBackstep`): Displacement 15 y, Repelling Shot 10 y. Als
   `HostileMovingAttack` prüfte RSR bei Repelling Shot den Punkt am Ziel statt 10 y hinter dir (A756).
-- *Ort am Boden* (`GroundTargetMove`): Shukuchi.
+- *Ort am Boden* (`GroundTargetMove`): Shukuchi; Regress und Retrograde (Rückkehr zum Hellsgate oder Pole Star, die
+  Hell's Ingress und Epicycle am Ausgangspunkt hinterlassen).
 
 *Wie die Grenze greift:* Der Typ allein begrenzt nicht; die Zielwahl für `HostileMovingAttack` filtert nur Lebende
 (A358). Die Grenze sitzt deshalb wie bei Intervene in PvE in der Basis jeder dieser Aktionen
@@ -151,40 +197,63 @@ spränge der Weißmagier mit Seraph Strike aus 20 y in die gegnerische Gruppe. L
 Wirktext: „Rushes target", „charges forward", „jumping … attack"), gehen ebenso nur innerhalb der Grenze.
 `check_movement_types.py` misst auch PvP (A756).
 
-*Im Kampf:* Krieger, Dunkelritter, Revolverklingen-Kämpfer, Weißmagier, Dragoon, Ninja und Samurai springen mit dem
-Schaden ihres Sprungs nur aus der Nähe (ab Werk bis einschließlich 3 y), auf „Move Forward" oder auf deinen Tastendruck –
-nicht aus bis zu 20 y, sobald die Aktion bereit ist, mitten in die gegnerische Gruppe.
+*Im Kampf:* Paladin, Krieger, Dunkelritter, Revolverklingen-Kämpfer, Weißmagier, Dragoon, Ninja, Samurai, Beschwörer und
+Rotmagier springen mit dem Schaden ihres Sprungs nur aus der Nähe (ab Werk bis einschließlich 3 y), auf „Move Forward"
+oder auf deinen Tastendruck – nicht aus bis zu 25 y, sobald die Aktion bereit ist, mitten in die gegnerische Gruppe;
+ebenso Mönch, Ninja, Samurai und Viper mit ihrem stürmenden Limit Break.
 *Preis:* Ein Nahkämpfer, der weiter weg steht, verliert den Schaden des Sprungs, bis er herangeht; Forked Raiju und
-Fleeting Raiju bringen ihren Stun erst aus der Nähe. Er wählt die Grenze selbst. *Grund:* seine Spielweise, „Nichts
-empfehlen, was ihn für Schaden aus einer sicheren Position holt"; sie gilt in PvP wie in PvE.
+Fleeting Raiju bringen ihren Stun erst aus der Nähe. Die stürmenden Hinrichtungen gehen nur aus der Nähe: Ein Ziel mit
+erfüllter Bedingung außerhalb der Grenze – Kuzushi (4 s, mit Mineuchi bis 6 s), unter 50 % LP für Seiton Tenchu, tödlich
+für Meteodrive – bleibt am Leben, bis du herangehst oder die Grenze hebst. Kuzushi trägt auch ein Fernkämpfer, der dich
+aus 25 y unter Hissatsu: Chiten trifft; ihn erreicht Zantetsuken in dieser Zeit meist nicht. Er wählt die Grenze selbst.
+*Grund:* seine Spielweise, „Nichts empfehlen, was ihn für Schaden aus einer sicheren Position holt"; sie gilt in PvP wie
+in PvE.
 
 ## PvP: Limit Break
 
 *Was gilt (A756):* In PvP ist der Limit Break persönlich: jeder Job hat einen eigenen, die Leiste füllt sich je
 Spieler (Job-Guide: „Gauge Charge Time" 60 bis 135 s). Die Basisklasse jedes Jobs führt ihn (`LimitBreakPvP`); der
 Fähigkeitspfad fragt in PvP den Limit Break des Jobs, sobald die Leiste voll ist (das Spiel lässt ihn vorher nicht zu), mit einer Bedingung je Art:
-- *Hinrichtung eines Ziels:* Marksman's Spite (40.000), Meteodrive (12.000 und 12.000 nach 3 s): nur, wenn die Potenz das
-  Ziel tötet, gemessen an seinen LP samt Barriere; die Potenz aus dem Wirktext des Clients. Seiton Tenchu: auf ein Ziel
-  unter 50 % LP („incapacitating foes whose HP is below 50%"). Zantetsuken: auf ein Ziel mit Kuzushi („deals damage equal
-  to 100% of their maximum HP"), sonst nicht. Kuzushi trägt der Gegner, der dich unter Hissatsu: Chiten trifft;
-  Mineuchi verlängert es auf bis zu 6 s und betäubt. Zantetsuken wählt sein Ziel unter den Gegnern mit Kuzushi
-  (`TargetStatusNeed`, A761), nicht das Ziel der Zielart, das Kuzushi oft nicht trägt: Prüfte RSR Kuzushi erst an diesem
-  Ziel, ließe es den sicheren Kill an einem anderen aus.
-- *Auf ein Ziel gerichtet* (das Blatt erlaubt ein feindliches Ziel mit Reichweite): World-swallower, Afflatus
-  Purgation, Southern Cross, Primal Scream: auf ein Ziel, das sie in jedem Fall trifft.
-- *Kreis um dich:* Relentless Rush (6 y), Tenebrae Lemurum (10 y), Contradance (15 y), Celestial River (15 y),
-  Seraphism (30 y), Sky High (über Sky Shatter, 10 y): wenn ein Gegner im Radius des Blatts steht.
-- *Linie, Kegel oder Ort am Boden von dir aus:* Eventide (Linie 30 y; die LP fallen auf 1, Undead Redemption hält sie
-  10 s darüber), Summon Bahamut, Advent of Chocobastion: mit der Gegnerzahl ihrer Einstellung („AoE Count", ab Werk 3,
-  Chocobastion 1), weil sie nur treffen, was in der Richtung oder am Ort steht.
+- *Hinrichtung eines Ziels:* Marksman's Spite (40.000), Meteodrive (12.000 und 12.000 nach 3 s): nur, wenn die Potenz
+  das Ziel tötet, gemessen an seinen LP samt Barriere; die Potenz aus dem Wirktext des Clients. Meteodrive, Seiton
+  Tenchu und Zantetsuken tragen dich auf ihr Ziel und gehen nur innerhalb der Grenze für Sprünge („PvP: Bewegung“).
+  Seiton Tenchu: auf ein Ziel unter 50 % LP („incapacitating foes whose HP is below 50%"). Zantetsuken: auf ein Ziel mit
+  Kuzushi („deals damage equal to 100% of their maximum HP"), sonst nicht. Kuzushi trägt der Gegner, der dich unter
+  Hissatsu: Chiten trifft; Mineuchi verlängert es auf bis zu 6 s und betäubt. Zantetsuken wählt sein Ziel unter den
+  Gegnern mit Kuzushi (`TargetStatusNeed`, A761), nicht das Ziel der Zielart, das Kuzushi oft nicht trägt: Prüfte RSR
+  Kuzushi erst an diesem Ziel, ließe es den sicheren Kill an einem anderen aus.
+  *Offen, mit Preis* (TODO, „PvP: Meteodrive tötet mit 12.000 oder 24.000“): Welche Potenz bei Meteodrive zählt, legt
+  das Konzept nicht fest. In den 3 s bis zum Nachschlag kann das Ziel sich heilen (Recuperate 16.000) oder geheilt
+  werden; Meteodrive hält es nur am Ort, nicht am Handeln. Konstruktion: Meteodrive tötet, wenn 12.000 das Ziel samt
+  Barriere tötet, oder wenn 24.000 es tötet und es in den 3 s weder Recuperate (MP und Bereitschaft) noch einen Heiler
+  in Reichweite hat. Preis: Ein Ziel mit Recuperate bereit bleibt bis 12.000 verschont, obwohl es Recuperate nicht immer
+  drückt.
+- *Auf ein Ziel gerichtet* (das Blatt erlaubt ein feindliches Ziel mit Reichweite): World-swallower, Afflatus Purgation,
+  Southern Cross, Primal Scream: auf ein Ziel, das sie in jedem Fall trifft. Southern Cross geht auch unter ein Mitglied
+  und heilt die Mitglieder im Bereich mit 12.000 Potenz, in der Mitte doppelt (Aktionsblatt 41498).
+- *Kreis um dich:* Relentless Rush (6 y), Tenebrae Lemurum (10 y), Contradance (15 y), Celestial River (15 y), Seraphism
+  (30 y), Sky High (über Sky Shatter, 10 y), Advent of Chocobastion (8 y; stößt Gegner in 15 y zurück, die Zone mindert
+  den Schaden der Mitglieder darin um 25 % und stärkt ihre Heilung um 25 %): wenn ein Gegner im Radius des Blatts steht.
+- *Linie, Kegel oder Ort am Boden von dir aus:* Eventide (Linie 30 y; die LP fallen auf 1, Undead Redemption hält sie 10
+  s darüber), Summon Bahamut: mit der Gegnerzahl ihrer Einstellung („AoE Count", ab Werk 3), weil sie nur treffen, was
+  in der Richtung oder am Ort steht.
+  *Offen, mit Preis* (TODO, „PvP: Limit Breaks mit Schutz- oder Heilteil nur gegen Gegner“): Southern Cross und Advent
+  of Chocobastion haben einen Teil für die Gruppe (Heilung, Schutzzone), den keine Bedingung liest; sie gehen nur nach
+  Gegnern. Die Zuordnung von Chocobastion folgt dem Blatt (Kreis um dich, 8 y); seine Einstellung „AoE Count“ ab Werk 1
+  löst fast gleich aus wie „Gegner im Radius“. Konstruktion: Southern Cross geht auch unter ein Mitglied in der
+  kritischen Klasse mit weiteren Mitgliedern im Bereich, Chocobastion auch als Schutz wie Phalanx. Preis: Die Leiste (90
+  s, 105 s) geht dann an einen Schutz statt an Schaden.
 - *Verstärkung nur für dich* (kein Radius im Blatt): Final Fantasia, Soul Resonance: im Kampf mit einem Gegner in
   Reichweite der Rotation.
-- *Schutz:* Phalanx, Mesotes: wenn du in der kritischen Klasse stehst (Abschnitt „PvP: Gemeinsame Aktionen", *Guard*).
-Die Aktionen, die ein Limit Break freischaltet (Blade of Faith, Disesteem, Star Prism, Flare Star …), führen die
-Rotationen schon. Der Limit-Break-Pfad greift deshalb nur, solange der Knopf einen Limit Break der Leiste trägt: den eigenen oder einen,
-dessen Wirktext die volle Leiste verlangt (Summon Phoenix nach Summon Bahamut), nicht eine Folgeaktion (A760). Sonst drückte er Terminal Trigger sofort nach Relentless Rush (Ende der Schadensminderung und des
-Schadens über Zeit nach weniger als 4 s) oder Sky Shatter mitten in Sky High (Ende der Unerreichbarkeit, gerade wenn
-sie als Flucht diente); beide lösen sich am Ende von selbst aus.
+- *Schutz:* Phalanx, Mesotes, Sky High, Eventide: vor Guard, wo Guard fällig ist (Abschnitt „PvP: Gemeinsame Aktionen",
+  *Guard*); Phalanx und Mesotes außerdem, wenn du in der kritischen Klasse stehst (effektive Gesundheit höchstens
+  „HealthForDyingTanks“, Konzept 07, „Gefährdungsklassen statt einer Kette von Kurzschlüssen“). Die Aktionen, die ein
+  Limit Break freischaltet (Blade of Faith, Disesteem, Star Prism, Flare Star …), führen die Rotationen schon. Der
+  Limit-Break-Pfad greift deshalb nur, solange der Knopf einen Limit Break der Leiste trägt: den eigenen oder einen,
+  dessen Wirktext die volle Leiste verlangt (Summon Phoenix nach Summon Bahamut), nicht eine Folgeaktion (A760). Sonst
+  drückte er Terminal Trigger sofort nach Relentless Rush (Ende der Schadensminderung und des Schadens über Zeit nach
+  weniger als 4 s) oder Sky Shatter mitten in Sky High (Ende der Unerreichbarkeit, gerade wenn sie als Flucht diente);
+  beide lösen sich am Ende von selbst aus.
 
 *Optionen:* (a) Nullvariante, der Spieler drückt ihn selbst; (b) sobald bereit, ohne Bedingung; (c) Bedingung je Art.
 (b) verschwendet die Hinrichtungen auf volle Ziele und die Flächen ins Leere. (a) ist für ihn, der PvP selten spielt,
@@ -215,14 +284,24 @@ Prioritätslisten von Upstream; was hier nicht steht, ist geprüft und ohne Befu
   weder als Zustand des Spielers (`StatusProvide`), den er nie trägt (scan11, README des Prüfordners), noch auf der Seite
   des Ziels: Dort hielte die Prüfung die Kombo an, solange der Schaden des vorigen Durchgangs noch läuft.
 - *Paladin:* Holy Sheltron ist eine Barriere (8.000) für 4 s; bleibt sie stehen, schlägt sie mit 150 % ihres Rests auf
-  Gegner in der Nähe und gibt 15 % Schaden. Jede Seite des Ausgangs nützt. Sie geht deshalb im Kampf, sobald ein Gegner in
-  Nahkampfreichweite steht, nicht erst, wenn RSR Abwehr verlangt (der Wirkradius des Ausbruchs steht
-  in keinem Text; „all nearby enemies"). Die Rotation führt Smite, eine
+  Gegner in der Nähe und gibt 15 % Schaden. Jede Seite des Ausgangs nützt. Sie geht deshalb im Kampf, sobald ein Gegner
+  in Nahkampfreichweite steht, nicht erst, wenn RSR Abwehr verlangt. Der Wirktext nennt den Radius des Ausbruchs nicht
+  („all nearby enemies“); die zweite Zeile „Holy Sheltron“ des Aktionsblatts (29068, ohne Wirktext, Kreis) führt 6 y
+  [Schätzung: Das ist der Ausbruch]. Ein Gegner bei 5 bis 6 y wäre getroffen, löst sie aber nicht aus (offen unter
+  „PvP: Zeitpunkte von Holy Sheltron, Smite, Swift und Elixier ohne Abwägung“). Die Rotation führt Smite, eine
   Rollenaktion der Nahkämpfer; für den Paladin bleibt sie wirkungslos (`StatusNeed` der Rollenwahl).
 - *Weißmagier, Barde:* lösen Bannzustände mit eigener Aktion vor Purify; ohne Befund.
-- *Alle Nahkämpfer:* Smite bei höchstens 25 % LP des Ziels: Das ist die Grenze aus dem Wirktext („reaching its maximum
-  value when the target has 25% HP or less"), keine eigene Zahl. Swift geht bei Bereitschaft (4 s Immunität und Tempo);
-  ohne Beleg für einen besseren Zeitpunkt unverändert.
+- *Alle Nahkämpfer:* Smite bei höchstens 25 % LP des Ziels: Das ist die Grenze aus dem Wirktext
+  („reaching its maximum value when the target has 25% HP or less"), keine eigene Zahl. Swift geht bei Bereitschaft (4 s
+  Immunität und Tempo).
+  *Offen, mit Preis* (TODO, „PvP: Zeitpunkte von Holy Sheltron, Smite, Swift und Elixier ohne Abwägung“): Für Smite
+  trägt der Wirktext die Zahl, nicht das Warten. Smite (6.000 bis 18.000, 15 s Abklingzeit, neu bei Kill oder Assist)
+  übergeht Guard; wer auf 25 % wartet, verschenkt Einsätze und den Durchgriff gegen ein Ziel mit mehr LP unter Guard.
+  Swift löst keinen bestehenden Bannzustand; bei Bereitschaft verbraucht, fehlt er, wenn ein Stun ansteht. Konstruktion:
+  Smite auch auf ein Ziel unter Guard, unabhängig von seinen LP, und eine Rechnung, ob Warten auf 18.000 mit Rücksetzung
+  mehr bringt als Einsätze je Abklingzeit; Swift in der kritischen Klasse oder vor einem angekündigten Bannzustand; Holy
+  Sheltron nach dem Radius des Blatts; für das Elixier die Reichweite, aus der dich ein Gegner in 4,5 s trifft. Preis:
+  je Aktion eine Bedingung, die an Messungen aus PvP hängt, die nicht vorliegen.
 
 ## PvP: Wechselwirkungen und Synergien
 
@@ -235,23 +314,35 @@ Ziel. Erhoben an den Wirktexten aller 21 Jobs (Job-Guide) und den PvP-Rotationen
 |---|---|---|
 | MP: Recuperate, Purify, Haelan (je 2000) | Ein Heilen bis zum letzten MP lässt einen Stun ohne Purify | Recuperate und Haelan lassen das MP für ein Purify, außer in der kritischen Klasse (Haelan: des Ziels) |
 | Guard endet mit jeder Aktion | Jede Aktion, auch Recuperate, ein Limit Break oder ein abgefangener Tastendruck, beendet ihn | „Don't use actions while Guard is up" (`PvpGuardControl`) hält alles; Guard steht vor Recuperate |
-| Guard und Schutz-Limit-Break | Phalanx (10 s unverwundbar, Gruppe −33 %), Mesotes (Schaden aus der Zone genullt), Sky High (4 s unerreichbar, dann 24.000 Barriere) und Eventide (10 s Undead Redemption: „Most attacks cannot reduce your HP to less than 1", jede Waffenfertigkeit heilt ihren Schaden; meine Ableitung, keine Quelle nutzt es so, A761) schützen länger oder mehr als Guard (4 s, nur du) | Wo Guard fällig ist („PvP: Gemeinsame Aktionen"), geht ein bereiter Schutz-Limit-Break vor Guard; Phalanx und Mesotes gehen außerdem in der kritischen Klasse; danach lässt die Liste `GuardWastedStatuses` Guard unter Hallowed Ground, Sky High und Undead Redemption aus |
+| Guard und Schutz-Limit-Break | Phalanx (10 s unverwundbar, Gruppe −33 %), Mesotes (Mitglieder in der Zone nehmen keinen Schaden von Gegnern ohne Lype, also von außerhalb), Sky High (4 s unerreichbar, dann 24.000 Barriere) und Eventide (10 s Undead Redemption: „Most attacks cannot reduce your HP to less than 1", jede Waffenfertigkeit heilt ihren Schaden; meine Ableitung, keine Quelle nutzt es so, A761) schützen länger oder mehr als Guard (4 s, nur du) | Wo Guard fällig ist („PvP: Gemeinsame Aktionen"), geht ein bereiter Schutz-Limit-Break vor Guard; Phalanx und Mesotes gehen außerdem in der kritischen Klasse; danach lässt die Liste `GuardWastedStatuses` Guard unter Hallowed Ground, Sky High und Undead Redemption aus; die Abwägung an der Guard-Schwelle ist offen (TODO, „PvP: Guard unter Hardened Scales und Schutz-Limit-Break an der Guard-Schwelle“) |
 | Guard am Ziel und Aktionen, die ihn übergehen, entfernen oder halbieren | Seiton Tenchu, Zantetsuken, Smite, Eagle Eye Shot, Drill übergehen ihn; Full Swing und Meteodrive entfernen ihn; Shield Smite und Chain Stratagem halbieren ihn | Ob eine Aktion ein Ziel unter Guard wählen darf, liest RSR aus ihrem Wirktext („Ignores the effects of Guard", „Removes … Guard", „defensive bonus of Guard"), daneben über das Flag je Aktion („PvP: Ziele unter Guard und Unverwundbarkeit") |
+| Primal Scream nimmt Gegnern im Kegel 15 s den Guard (Unguarded, 3021: „Unable to execute Guard.“) | Ein Ziel unter Unguarded kann den Nachschlag einer Hinrichtung (Meteodrive) nicht mit Guard abfangen | Keine eigene Regel |
 | Resilience, Guard und andere Immunität am Ziel gegen Bannzustände | Ein Stun verpufft, der Schaden der Aktion nicht | Eine Aktion, deren Wirktext einen Bannzustand setzt („Additional Effect: Stun/Bind/Heavy/Silence/Deep Freeze", Miracle of Nature), wählt unter ihren Kandidaten zuerst einen ohne Immunität; nur ohne ihn trifft sie ein immunes Ziel für ihren Schaden (A757). Immun ist ein Ziel unter einem Zustand, dessen Text die Bannzustände aufhebt („nullified", „immunity" zu Stun oder zu den Zuständen von Purify): Resilience, Guard, Inner Release, Hardened Scales, Swift und weitere, ohne Liste |
-| Unverwundbarkeit am Ziel (Hallowed Ground, Undead Redemption) | Schaden geht ins Leere | „Ignore invincibility in PvP" (ab Werk aus): RSR lässt solche Ziele aus |
+| Unverwundbarkeit am Ziel (Hallowed Ground: „Impervious to most attacks.“) | Schaden geht ins Leere | „Ignore invincibility in PvP" (ab Werk aus): RSR lässt solche Ziele aus |
+| Undead Redemption am Ziel (3039: „Most attacks cannot reduce your HP to less than 1. HP is restored with each weaponskill successfully delivered.“) | Keine Unverwundbarkeit: Schaden senkt die LP bis 1 und nimmt die Heilung seiner Waffenfertigkeiten wieder weg; nach 10 s tötet ihn ein Treffer, wenn er niedrig gehalten wurde | Wie Hallowed Ground ausgelassen („Ignore invincibility in PvP“, ab Werk aus). *Offen, mit Preis* (TODO, „PvP: Undead Redemption gilt als Unverwundbarkeit“): Konstruktion: Er wird wie in PvE ein geschütztes Ziel hinter die übrigen gereiht, nicht ausgelassen. Preis: Schaden auf ihn tötet in den 10 s niemanden |
 | Rückgabe am Ziel (Nebula) | 4.000 je Angriff zurück | Gegner mit Stacheln, `03-universal.md` |
 | Hinrichtung und Tötung | Smite lädt nach einem Kill neu, Seiton Tenchu darf erneut, Sole Survivor gibt 15 % LP und MP | Das Spiel lässt die Aktion wieder zu; RSR prüft sie jeden Frame und drückt sie, sobald sie geht |
 | Sprint und Hidden enden mit jeder Aktion | Der Spieler verliert Tempo oder Tarnung | Sprint geht außerhalb des Kampfes oder ohne Ziel („Sprint with no target, even near enemies", ab Werk an); die Ninja-Rotation drückt unter Hidden nur Assassinate |
 
 *Rolle*
-- *Tanks:* Rampage (+25 % Schaden genommen, 10 s, um dich) und Full Swing (entfernt Guard) bereiten den Schaden der Gruppe
-  vor; beide stehen früh in der Fähigkeitsreihe jeder Tank-Rotation. Full Swing darf ein Ziel unter Guard wählen („PvP: Ziele unter Guard und Unverwundbarkeit").
+- *Tanks:* Rampage (+25 % Schaden genommen, 10 s, um dich) und Full Swing (entfernt Guard) bereiten den Schaden der
+  Gruppe vor; beide stehen früh in der Fähigkeitsreihe jeder Tank-Rotation.
+  *Offen, mit Preis* (TODO, „PvP: Full Swing stößt das Ziel 30 Yalm weg“): Full Swing stößt das Ziel 30 Yalm weg
+  (Aktionsblatt 43245, „30-yalm knockback“), aus der Reichweite jedes Nahkämpfers; die 4 s ohne Guard nutzt dann kaum
+  jemand. Umgekehrt reißt der Rückstoß einen Gegner von einem bedrängten Mitglied weg. Konstruktion: Full Swing als
+  Schutz gegen einen Gegner, der ein Mitglied in der kritischen Klasse angreift, und gegen ein Ziel unter Guard nur,
+  wenn Fernkämpfer der Gruppe es danach erreichen. Preis: Full Swing geht seltener, und sein Schaden (8.000) fehlt in
+  den übrigen Lagen. Full Swing darf ein Ziel unter Guard wählen („PvP: Ziele unter Guard und Unverwundbarkeit").
 - *Heiler:* Haelan teilt das MP mit Purify und Recuperate (Tabelle *Alle Jobs*). Diabrosis (−33 % Heilung am Ziel) und Stoneskin II
   (Barriere für die Gruppe) ohne Wechselwirkung mit einer anderen Regel.
 - *Nahkampf:* Smite übergeht Guard und lädt nach Kill oder Assist neu. Die Sprünge stehen unter der Grenze für Sprünge
   („PvP: Bewegung").
-- *Physischer Fernkampf:* Bravery geht auf dich (`TargetType.Self`); auf ein anderes Mitglied brächte es dessen Schaden,
-  nicht deinen (seine Vorgabe: eigener Vorteil). Eagle Eye Shot übergeht Guard.
+- *Physischer Fernkampf:* Bravery geht auf dich (`TargetType.Self`). Eagle Eye Shot übergeht Guard.
+  *Offen, mit Preis* (TODO, „PvP: Bravery nur auf dich“): Bravery gibt 25 % mehr Schaden und 25 % weniger genommenen
+  Schaden, 15 s, auf ein Mitglied oder dich (Aktionsblatt 43250). Die Begründung „eigener Vorteil“ las seine Vorgabe als
+  „nur der eigene Schaden“; sie verlangt dasselbe Optimum wie in PvE, wo RSR Stärkungen auf Mitglieder setzt, und die
+  Partie gewinnt die Gruppe. Konstruktion: Bravery geht auf ein Mitglied in der kritischen Klasse, das Gegner angreifen,
+  sonst auf dich. Preis: In dieser Lage fehlen dir 15 s lang 25 % Schaden.
 - *Magie:* Phantom Dart (+25 % Schaden genommen, 5 s) geht als zweite Fähigkeit nach Rust, vor den übrigen; Rust (−33 % Schaden und Heilung des
   Ziels) ohne Wechselwirkung.
 
@@ -264,24 +355,38 @@ angreifen (`FindBeAttackedTarget`), Aquaveil das Mitglied mit einem Bannzustand.
 
 Die feindliche Zielwahl folgt in PvP der Zielart des Spielers („Targeting Type", ab Werk
 zuerst die wenigsten LP). Geprüft und nicht geändert: ein eigener PvP-Fokus nach effektiver Gesundheit und Verwundbarkeit.
-*Gründe:* Die Einstellung bindet; die Voreinstellung wählt schon das Ziel, das am schnellsten fällt; die Verwundbarkeit
-nennt das Statusblatt ohne Zahl („Damage taken is increased"), ein Gewicht wäre erfunden. Ein Ziel unter Guard wählen
-Aktionen, die ihn nicht übergehen, ohnehin nicht.
+*Gründe:* Die Einstellung bindet. Ein Ziel unter Guard wählen Aktionen, die ihn nicht übergehen, ohnehin nicht.
+*Offen, mit Preis* (TODO, „PvP: Zielwahl ohne Verwundbarkeit und Minderung des Ziels“): Zwei weitere Gründe tragen
+nicht. „Die wenigsten LP“ ist nicht „fällt am schnellsten“: Es trennt ein Ziel unter Rampart (−50 %) nicht von einem
+unter Rampage (+25 %). Und die Zahlen fehlen nur im Statusblatt („Damage taken is increased“); die Wirktexte der
+Aktionen, die den Zustand setzen, nennen sie (Rampage und Phantom Dart +25 %, Shield Smite, Chain Stratagem und
+Onslaught +10 %, Rampart −50 %, Hissatsu: Chiten −33 %, Bravery −25 %), und RSR liest Potenzen ohnehin aus dem Wirktext.
+Konstruktion: Innerhalb der Zielart des Spielers zählt die effektive Gesundheit (LP samt Barriere, geteilt durch den
+Faktor aus Verwundbarkeit und Minderung, beide aus dem Wirktext ihrer Quelle); dieselbe Rechnung prüft die Hinrichtung
+(„PvP: Limit Break“). Preis: eine Zuordnung von Status zu Wirktext je Quelle, die mit jedem PvP-Patch zu prüfen ist.
 
-*Falsifikation:* „Ausgeliefert, und nichts ändert sich": für Guard-Aktionen, wenn der Text im Client anders lautet als im
-Job-Guide. RSR liest den englischen Text des Clients, wie für die Potenz; die Gegenprobe ist die Liste der Aktionen mit
-Flag, die alle den Satz tragen. „Option falsch": Ein Schutz-Limit-Break vor Guard verbraucht die Leiste für einen
-Notfall, den Guard allein überstünde. Gewichtet: Er geht nur in der kritischen Klasse, wo die Vorhersage den Tod zeigt,
-und schützt bei Phalanx und Mesotes die Gruppe mit.
+*Falsifikation:* „Ausgeliefert, und nichts ändert sich": für Guard-Aktionen, wenn der Text im Client anders lautet als
+im Job-Guide. RSR liest den englischen Text des Clients, wie für die Potenz; die Gegenprobe ist die Liste der Aktionen
+mit Flag, die alle den Satz tragen. „Option falsch": Ein Schutz-Limit-Break vor Guard verbraucht die Leiste für einen
+Notfall, den Guard allein überstünde. Nicht widerlegt: Er geht, wo Guard fällig ist, also an deiner Schwelle
+„Use Guard below this HP“, nicht erst in der kritischen Klasse; an einer Schwelle über dem Tod verbraucht er die Leiste
+(Phalanx 135 s, Mesotes 120 s, Sky High 90 s, Eventide 105 s) für einen Treffer, den Guard 4 s lang zu 99 % abfinge. Für
+ihn spricht, dass er länger schützt, bei Phalanx und Mesotes die Gruppe mit, und dass er anders als Guard keine Aktion
+anhält. Offen unter „PvP: Guard unter Hardened Scales und Schutz-Limit-Break an der Guard-Schwelle“: Konstruktion: Der
+Schutz-Limit-Break geht vor Guard, wo die Vorhersage dich bis zum Ende von Guard in die kritische Klasse bringt; darüber
+geht Guard allein. Preis: Ein Burst, der länger als 4 s dauert, trifft dich nach Guard ohne den bereiten Limit Break,
+bis die nächste Vorhersage ihn auslöst.
 
 ## PvP: Prüfmittel
 
 Was die Prüfskripte in PvP erfassen (A756):
-- `check_movement_types.py` misst auch die PvP-Aktionen mit `AffectsPosition`.
-- `check_setting_tooltips.py` prüft auch die Einstellungen der PvP-Rotationen.
-Die übrigen (`check_channel_locks.py`, `check_heal_threshold_forecast.py`, `generate_action_matrix.py`) bleiben bei
-PvE: Kanäle gibt es in PvP nicht (alle PvP-Wirkzeiten liegen unter 2,5 s oder sind das Elixier), die Heilschwellen der
-PvP-Rotationen sind Teil der offenen Rotationsarbeit, und die Matrix vergleicht PvE-Rotationen mit The Balance.
+- `check_movement_types.py` misst auch die PvP-Aktionen mit `AffectsPosition`. PvP-Elusive Jump (29494) trägt das
+  Merkmal nicht und liegt damit außerhalb der Messung.
+- `check_setting_tooltips.py` prüft auch die Einstellungen der PvP-Rotationen. Die übrigen (`check_channel_locks.py`,
+  `check_heal_threshold_forecast.py`, `generate_action_matrix.py`) bleiben bei PvE: Kanäle gibt es in PvP nicht (alle
+  PvP-Wirkzeiten liegen bei höchstens 2,5 s – Comet und 3000-tonze Missile der Maschine je 2,5 s – oder sind das Elixier
+  mit 4,5 s; Aktionsblatt, 17.12.2026), die Heilschwellen der PvP-Rotationen sind Teil der offenen Rotationsarbeit, und
+  die Matrix vergleicht PvE-Rotationen mit The Balance.
 
 ## PvP: Quellen
 
