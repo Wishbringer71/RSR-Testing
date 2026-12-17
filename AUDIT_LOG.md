@@ -33134,6 +33134,35 @@ andere Wirkung im Kampf; kein neuer TODO-Punkt.
 - *Prüfgrad:* inhaltliche Prüfung am Text, Spieltatsachen an xivapi und The Balance; kein Code des Forks gelesen. Die
   Berichtigungen hat kein zweiter Leser gesehen.
 
+### A1098 · Alle Konzepte einzeln auf Fehler geprüft, Schritt 1: Konzept 06 (17.12.2026)
+
+Abschnitt K06a, Konzept 06 ganz (Zeilen 1–243). Der Bericht nennt 14 Befunde (1 hoch, 2 mittel, 11 niedrig) zu 32
+Themen. Jeden habe ich am Konzepttext und, wo er eine Spieltatsache, Archivstelle oder Herkunft trägt, an der Quelle
+geprüft; alle trugen und sind eingearbeitet (17 Ersetzungen in Konzept 06). Keiner verlangt eine andere Wirkung im
+Kampf; kein neuer TODO-Punkt.
+
+- *Widerspruch zu Konzept 01 und 15 (hoch):* §2.1 führte die Erneuerung der Barriere des Weisen bei Verbrauch als den
+  Fehler; Konzept 01, „SGE“, und Konzept 15, „Die Regel“, legen sie als seine Vorgabe fest (A251). Der Fehler des
+  damaligen Zweigs war seine Stellung vor jedem Schaden, MP ohne Reserve und kein Auftrag; so steht es jetzt da.
+- *Spieltatsachen berichtigt:* Weakness und Brink of Death senken die Hauptwerte um 25 und 50 %, empfangene Heilung
+  ändern sie nicht (Status 43, 44); die Annahme „halbiert Heilung“ ist als falsche Prämisse benannt, die Dauer von 300 s
+  für Brink of Death entfällt (unbelegt). Eukrasian Diagnosis stapelt auch nicht mit Eukrasian Prognosis (24291); die
+  Sekundenangabe für Eukrasia entfällt, weil das Blatt 2,5 s führt und die Wiederverwendung im Spiel davon abweichen
+  kann (unbelegt). Der Countdown ist in jedem Inhalt möglich. Reprisal: drei Status gleichen Namens (753, 1193, 2101),
+  die Aktion setzt 1193 (BossModReborn `e12406745`, `ClassShared.cs`, Werkzeugquelle).
+- *Logik und Zählung:* Die Reproduzierbarkeit über `git diff upstream/main` galt nur am damaligen Stand; die Umfangstabelle
+  zählt hinzugefügte Zeilen; im zweiten Durchgang war es ein Verhaltensfehler in Upstream, nicht zwei; die Aggro-Absicht
+  des WHM-DoT-Guards ist offen statt widerlegt; „~2,5 s“ des TTK-Fallbacks ist unbelegt.
+- *Inhalt statt Verweis:* die Prüfpunkte aus A7 (#63, #65 C1, #69) und die Nachprüfung der Commits vom 11. und
+  12.09.2026 (B2, A85–A87, A286) stehen mit ihrem Inhalt im Konzept; der Preis der reaktiven Zeile gegen einen Buster auf
+  einen Damage Dealer ist genannt, mit Verweis auf Konzept 08, „Die Sonderregeln je Job“.
+- *Für Schritt 3 vorgemerkt:* ob die Statusliste der heutigen Pull-Barriere (`PullBarrierDue`, Eukrasian Diagnosis)
+  Eukrasian Prognosis führt; ob der Schutz des Co-Tank-Provokes (`451d9e90`) Hallowed Ground abdeckt; welche
+  Reprisal-Status der Code heute prüft.
+- *Quellen, am 17.12.2026 selbst gelesen:* xivapi v2, Status 43, 44, 753, 1193, 2101; Action und ActionTransient 24290,
+  24291, 7535, 7549, 7560, 30; BossModReborn `e12406745` (16.12.2026); Archiv A7, B2, A286; Konzept 01, Zeilen 120–134;
+  Konzept 15, Zeilen 101–109; Konzept 08, „Die Sonderregeln je Job“.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

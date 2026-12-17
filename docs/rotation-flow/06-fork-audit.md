@@ -6,9 +6,11 @@ richtig machen" bezeichnet hat. Es beantwortet das nachprüfbar: jede
 Abweichung, ihr Zweck, und wo sie sich als falsch erwiesen hat, was daraus
 geworden ist.
 
-Stand: `upstream/main` = `f5c8432`, Branch `claude/rotation-flow-refactor`.
-Alles unten ist gegen genau diesen Stand gemessen und mit
-`git diff upstream/main` reproduzierbar.
+Stand: Upstream `f5c8432`, Fork-Seite der damalige Kopf von `claude/rotation-flow-refactor` (Prüfung vom
+05.09.2026; die Commits beider Durchgänge nennt §6). Die Zahlen und Befunde gelten für diesen Abstand. `git diff
+upstream/main` zeigt heute einen anderen, späteren Abstand; nachprüfbar ist der damalige über `git diff f5c8432
+<Fork-Commit aus §6>`. Drei Stellen nennen ausdrücklich einen späteren Stand: die Pull-Barriere des Weisen (§2.1),
+die Dauer der Abwehr-Debuffs (§4) und die Prüfschritte der CI (§7).
 
 **Dieses Dokument beschreibt den ersten Durchgang und wird nicht fortgeschrieben.** Seine
 Zahlen — 4474 Zeilen Diff, rund 500 Anweisungen über 43 Dateien — gelten für `f5c8432` und
@@ -23,12 +25,12 @@ dessen, was damals geprüft und was daraufhin zurückgebaut wurde.
 
 | | |
 |---|---|
-| Diff gesamt gegen `upstream/main` | 4474 Zeilen |
+| hinzugefügte Zeilen gegen `f5c8432` | 4474 |
 | davon **Markdown** (`TODO.md`, `AUDIT_LOG.md`, `docs/`) | **3112** — wird nicht ausgeliefert |
 | davon CI (Prüfskript + Workflow-Job) | 268 — läuft nicht im Spiel |
-| davon **C#** | **1094 hinzugefügt, 106 entfernt**, 43 Dateien |
-| davon leer / Klammern / Kommentar | 156 / 234 / 201 |
-| **tatsächliche Anweisungen** | **~500** |
+| davon **C#** | **1094**, 43 Dateien (dazu 106 entfernte C#-Zeilen, nicht in der Summe) |
+| von den 1094 C#-Zeilen leer / Klammern / Kommentar | 156 / 234 / 201 |
+| **tatsächliche Anweisungen** | **503**, rund 500 |
 
 Die Zahl „über 4000" stimmt für den Rohdiff. Für Produktivcode stimmt sie
 nicht: das sind rund 500 Anweisungen über 43 Dateien, im Schnitt zwölf pro
@@ -43,52 +45,53 @@ Reprisal-Statusprüfung.)
 Diese vier Punkte waren echte Fehler. Sie sind entfernt oder
 zurückgebaut — nicht verteidigt.
 
-### 2.1 SGE-Sustain war ein Dauerläufer über den ganzen Pull
+### 2.1 SGE-Sustain stand vor jedem Schaden und ohne MP-Reserve
 
-`EukrasianDiagnosisPvE.Setting.TargetStatusProvide` ist
-`[EukrasianDiagnosis, Galvanize]` — der **Schildstatus selbst**
-(`SageRotation.ModifyEukrasianDiagnosisPvE`). Ein Schild wird durch Schaden aufgebraucht. Im
-Wall-to-Wall, wofür die Funktion geschrieben war, platzt die Barriere in
-Sekunden, `WillStatusEndGCD` meldet „abgelaufen", und der Zweig — der in
-`GeneralGCD` **vor** Phlegma und allem Schaden stand — legte sie neu. Zwei
-GCDs pro Platzer, den ganzen Pull.
+Der damalige eigene Zweig legte Eukrasian Diagnosis auf den Tank, sobald `WillStatusEndGCD` den Status als abgelaufen
+meldete. `EukrasianDiagnosisPvE.Setting.TargetStatusProvide` ist `[EukrasianDiagnosis, Galvanize]` — der
+**Schildstatus selbst** und der des Gelehrten (`SageRotation.ModifyEukrasianDiagnosisPvE`); Eukrasian Prognosis
+stapelt laut Wirktext ebenfalls nicht mit der Barriere („Effect cannot be stacked with Eukrasian Prognosis or
+scholar's Galvanize“, xivapi Action 24291, gelesen 17.12.2026) und fehlte in der Liste. Ein Schild wird durch Schaden
+aufgebraucht: Im Wall-to-Wall, wofür die Funktion geschrieben war, platzt die Barriere in Sekunden, und jede
+Erneuerung kostet Eukrasia und Eukrasian Diagnosis, zwei GCDs (beide setzen die Wiederverwendung aller
+Waffenfertigkeiten und Zauber, xivapi Action 24290 und 24291), statt Phlegma oder Dosis. Der Fehler war die Stellung und der Preis des Zweigs: Er stand in
+`GeneralGCD` **vor** Phlegma und allem Schaden, gab MP ohne Reserve für die eigene Wiederbelebung aus und lief ohne
+Auftrag. **Feature entfernt.**
 
-WHMs Regen und ASTs Aspected Benefic sind HoTs und ticken ihre Dauer ab; für
-sie trägt derselbe Helfer und bleibt. **Nur SGE war betroffen, Feature
-entfernt.**
-
-Die Pull-Barriere des Weisen kam später auf seine Vorgabe zurück (A184, A251); ihr geltender Stand steht in
-Konzept 01, „SGE“, und in `docs/fork-changes-in-play.md`.
+Die Erneuerung bei Verbrauch selbst ist kein Defekt. Die Pull-Barriere des Weisen kam auf seine Vorgabe zurück (A184,
+A251): Sie erneuert bei Ablauf wie bei Verbrauch, solange der Tank eine Gruppe anläuft oder bindet, und gibt nie das
+MP der eigenen Wiederbelebung aus; ihr geltender Stand steht in Konzept 01, „SGE“, und Konzept 15, „Die Regel“. WHMs Regen und
+ASTs Aspected Benefic sind HoTs und ticken ihre Dauer ab; sie lösen die Erneuerung nur bei Ablauf aus.
 
 ### 2.2 Weakness-Schwellenfaktor heilte praktisch immer
 
-Weakness halbiert empfangene Heilung, also wurde die Heilschwelle mit 1,5
-multipliziert. Mit den Standardwerten (`_healthSingleAbility = 0.7`,
-`_healthSingleSpell = 0.65`, `Configs`) ergibt das 1,05 → auf
-1,0 geklemmt, bzw. 0,975. Ein geschwächter Spieler galt damit bei **jeder**
-HP unter voll als heilbedürftig — 100 s lang bei Weakness, 300 s bei Brink of
-Death, also nach jedem Rez.
+Weakness senkt Stärke, Geschick, Intelligenz und Willenskraft um 25 %, Brink of Death um 50 % (xivapi Status 43
+und 44, gelesen 17.12.2026); empfangene Heilung ändern beide nicht. Der Fork nahm trotzdem an, Weakness halbiere die
+empfangene Heilung, und multiplizierte die Heilschwelle Geschwächter mit 1,5. Mit den Standardwerten
+(`_healthSingleAbility = 0.7`, `_healthSingleSpell = 0.65`, `Configs`) wurde die Fähigkeitsschwelle 1,05, auf 1,0
+geklemmt – ein geschwächter Spieler galt für Fähigkeiten bei **jeder** HP unter voll als heilbedürftig –, die
+Zauberschwelle 0,975; das galt nach jeder Wiederbelebung, solange Weakness oder Brink of Death lag.
 
-Die Prämisse war zusätzlich falsch: halbierte Heilung heißt, die HP steigen
-langsamer, und darauf reagieren die bestehenden Schwellen bereits von selbst.
-**Entfernt, samt der nur dafür angelegten `IsWeakened`-Helfer.**
+Die Prämisse war falsch, der Faktor ohne Grund: Er brachte Überheilung und verdrängte Schaden des Heilers. Ein
+geschwächter Heiler heilt schwächer, und darauf reagieren die bestehenden Schwellen von selbst, weil die HP langsamer
+steigen. **Entfernt, samt der nur dafür angelegten `IsWeakened`-Helfer.**
 
 ### 2.3 WHM-DoT-Guard prüfte das Ziel des vorigen Casts
 
 `BaseAction.Target` ist eine schlichte Auto-Property, die **ausschließlich in
 `CanUse`** zugewiesen wird (`BaseAction.cs:335`). Der Guard las
 `DiaPvE.Target.Target` **vor** dem ersten `CanUse` des Frames und prüfte damit
-das Ziel des letzten erfolgreichen Casts. Die Absicht — keine Aggro durch
-DoT-Refresh auf einen Gegner, der schon auf einem drauf ist — trägt ohnehin
-nicht: der Gegner greift bereits an. **Auf Upstream-Form zurückgebaut.**
+das Ziel des letzten erfolgreichen Casts und schützte so nichts von dem, was er sollte. Seine Absicht war, dass
+ein DoT des Heilers einem Gegner, der schon einen anderen angreift, keinen Grund gibt, zum Heiler zu wechseln; ob das
+im Spiel geschieht, hat diese Prüfung nicht beantwortet. **Auf Upstream-Form zurückgebaut.**
 
 ### 2.4 Ein Upstream-Feature war gelöscht
 
 Upstreams WHM castet zwischen 5 s und 3 s auf dem Countdown einen Pre-Pull-Regen
 **und Divine Benison** auf den Tank. Der Fork hatte das entfernt, mit der
-Begründung, Dungeons hätten keinen Countdown. Das stimmt für Dungeons — aber
-Trials und Raids haben einen, und dort tat der Zweig genau das Richtige. Der
-GeneralGCD-Filler deckt den Dungeon-Fall ab; beides ergänzt sich.
+Begründung, Dungeons hätten keinen Countdown. Den Countdown kann jede Gruppe in jedem Inhalt setzen; in Dungeons
+wird meist ohne ihn gepullt, in Prüfungen und Raids regelmäßig mit ihm, und wo er läuft, tut der Zweig genau das
+Richtige. Ohne Countdown deckt der GeneralGCD-Filler den Pull ab; beides ergänzt sich.
 **Wiederhergestellt, `CountDownAction` ist wieder deckungsgleich.**
 
 ### 2.5 Nebenbefunde derselben Art
@@ -117,7 +120,7 @@ warum dieser Fork überhaupt existiert.
 | Datei | Fehler im Original | Wirkung |
 |---|---|---|
 | `ActionTargetInfo.GetCanTargets`, Guard `IsRestrictedDOT` | `continue` in einer inneren `for`-Schleife statt in der äußeren `foreach` — der Block war wirkungslos | Ziele auf der Restricted-DoT-Sperrliste wurden nicht übersprungen. Die **korrekte** Fassung desselben Guards steht in `GetCanAffects` derselben Datei |
-| `DataCenter.AverageTTK` | Fallback `0f`, wenn noch kein Ziel eine Schätzung hat | Jeder TTK-Verbraucher las „Kampf endet sofort" und blockierte u. a. Auto-Heilung für die ersten ~2,5 s jedes Pulls |
+| `DataCenter.AverageTTK` | Fallback `0f`, wenn noch kein Ziel eine Schätzung hat | Jeder TTK-Verbraucher las „Kampf endet sofort" und blockierte u. a. Auto-Heilung am Anfang jedes Pulls, bis das erste Ziel eine Schätzung hatte (Dauer unbelegt) |
 | 9 × `base.X`-Aufrufe | Overrides riefen eine **andere** Basismethode (z. B. `DefenseSingleGCD` → `base.DefenseAreaGCD`) | Dispatch-Kette lief still an falscher Stelle weiter. Kompiliert, im Diff unsichtbar |
 | `RDM_Reborn` Impact | `!ImpactPvE.EnoughLevel && ImpactPvE.CanUse` | Bedingung nie wahr, Zweig tot |
 | `BLM_Default` Thunder | Refresh-Gate listete `HighThunder_3872` nicht | Ab Sync 92 wurde ein frischer AoE-DoT bei jedem Cast abgeschnitten |
@@ -157,7 +160,7 @@ einzuziehen: keine neue Vererbungsebene, keine neuen Dispatch-Slots, keine
 | `TankApproachingMobGroup` — Tank-Sustain im Wall-to-Wall | 1 Helfer, 2 Heiler | Im Spiel vom Nutzer verifiziert; Schwellen als Job-Config, nicht fest verdrahtet |
 | Schild auf Effective-HP anrechnen | 2 Properties in `StateUpdater` | Nur wenn ein Grund für erwarteten Schaden vorliegt, sonst zählt ein frischer Schild ewig |
 | DPS-Selbstschutz (Second Wind / Bloodbath) | je 3–4 Zeilen bei 10 Jobs | Füllt `HealSingleAbility`, die dort leer war |
-| Reaktive Antwort auf einen Buster, der auf einen DPS zielt | je 4 Zeilen bei 12 Jobs | `DefenseSingle` wird für DPS nur bei einem tatsächlich auf sie gerichteten Cast gesetzt; die Antwort ist die reaktive Zeile, die derselbe Job schon für Raidwides hat (Feint · Addle · Troubadour · Tactician · Shield Samba, SAM zusätzlich Third Eye) |
+| Reaktive Antwort auf einen Buster, der auf einen DPS zielt | je 4 Zeilen bei 12 Jobs | `DefenseSingle` wird für DPS nur bei einem tatsächlich auf sie gerichteten Cast gesetzt; die Antwort ist die reaktive Zeile, die derselbe Job schon für Raidwides hat (Feint · Addle · Troubadour · Tactician · Shield Samba, SAM zusätzlich Third Eye). Preis: Feint und Addle (90 s, xivapi Action 7549 und 7560) und die Gruppenabwehr fehlen danach dem nächsten Raidwide, und die eigene Abwehr der übrigen Damage Dealer – Arcane Crest, Shade Shift, Riddle of Earth, Manaward, Radiant Aegis, Tempera Coat – nutzte die Zeile nicht; wie die Abwehr heute zwischen Einzeltreffer und Raidwide abwägt, steht in Konzept 08, „Die Sonderregeln je Job“ |
 | Bewegungsslots GNB · WHM · BRD · SAM | je 8 Zeilen | Laufen nur unter `AutoStatus.MoveForward`/`MoveBack`, können die Schadensrotation nicht erreichen |
 | `SwiftRaisePending` | 1 Property je Heiler | Ersetzt 13 wortgleiche Kopien derselben Bedingung |
 | Lange `GeneralGCD`-Ketten in benannte Stufen (BLU · PhantomDefault · PCT · SAM · SMN) | 208 eingefügte, 5 gelöschte, **0 verschobene** Zeilen | Nur Methodengrenzen eingefügt, `GeneralGCD` wird zum `\|\|`-Dispatcher wie in `ChurinDRK`; Reihenfolge und Verhalten unverändert, MCH wegen eines Abbruch-`return base` in der Kette bewusst ausgelassen |
@@ -183,13 +186,13 @@ Es beschreibt den Abstand zum Original, nicht den Arbeitsvorrat.
 Mehrspieler-Interaktion (zwei Tanks, zwei Melees, zwei Caster in einer Gruppe),
 Randbedingungen (Null-Ziel, Unverwundbarkeit, Level-Sync), Duplikate, tote
 Symbole, Diff-Rauschen. Ergebnis: zwölf Commits — fünf Verhaltensfehler im
-Fork-Code, zwei im Upstream-Code, der Rest Hygiene.
+Fork-Code, einer im Upstream-Code, toter Code je einmal in Fork und Upstream, der Rest Hygiene.
 
 | Commit | Fund | Art |
 |---|---|---|
 | `5bb4d39f` | Der Gegnerzahl-Zweig des Sustain-Helfers ignorierte den Zielstatus; mit `skipStatusProvideCheck` überschrieb der zweite Tank/Melee/Caster den laufenden Reprisal/Feint/Addle | Fehler, Fork |
-| `f107eda9` | Reprisal hatte kein `TargetStatusProvide`, die reaktive Zeile feuerte trotz Co-Tank-Reprisal. Zwei Status-IDs gleichen Namens (753/1193); welche die Aktion setzt, ist offline nicht entscheidbar — beide werden geprüft | Fehler, Upstream |
-| `451d9e90` | Der Co-Tank-Provoke zog den Boss von einem Tank unter Superbolide / Living Dead / Holmgang | Fehler, Fork |
+| `f107eda9` | Reprisal hatte kein `TargetStatusProvide`, die reaktive Zeile feuerte trotz Co-Tank-Reprisal. Das Statusblatt führt drei Status „Reprisal“ (753, 1193, 2101; xivapi, 17.12.2026); die Aktion setzt 1193 (BossModReborn `e12406745`, `ClassShared.cs`: „applied by Reprisal to target“, Werkzeugquelle), die Herkunft von 753 und 2101 ist unbelegt. Geprüft wurden 753 und 1193 | Fehler, Upstream |
+| `451d9e90` | Der Co-Tank-Provoke zog den Boss von einem Tank unter Superbolide / Living Dead / Holmgang; Hallowed Ground (Paladin) nennt der Fund nicht | Fehler, Fork |
 | `5b778336` | Der GCD-Befehlspfad hatte `skipStatusProvideCheck` weiter verloren; nur der oGCD-Zwilling war zurückgesetzt | Fehler, Fork |
 | `28c0e1fc` | NIN fehlte das `HasHostileCountAoeMitigation`-Flag, das alle anderen Sustain-Jobs setzen | Fehler, Fork |
 | `990daaeb` | `ShieldStatus` kannte weder Divine Benison noch The Blackest Night — die Schild-Anrechnung war für die häufigsten Tank-Schilde blind | Lücke, Fork |
@@ -216,7 +219,10 @@ abgearbeitet (Herleitungen in `AUDIT_LOG.md`):
 | `00bc9c6f` | Reprisal-Platzierung PLD/WAR | in `DefenseAreaAbility` wie DRK/GNB |
 | `4b3c9412` | Buster auf einen DPS; Rollen-Lücken MCH/BRD/MNK/DNC | reaktive Zeile je Job, Second Wind, `HealSingleAbility`, `DefenseSingleAbility` |
 | `f90c7bf7` | SAM Yaten ungenutzt | `MoveBackAbility` |
-| — | WHM 0.3 / AST 0.4, DRG-Trait-Gates, PLD-Invuln-Ort, 11 weitere „ungenutzte" Aktionen | geprüft, kein Fehler — Begründung je Punkt in `AUDIT_LOG.md` |
+| — | WHM-Schwelle 0,3, AST-Schwelle 0,4 | kein Fehler: Regen geht reaktiv nur über der Schwelle (reiner HoT), Aspected Benefic nur darunter (Sofortheilung und HoT); die Sustain-Grenze liegt bei beiden lückenlos darüber |
+| — | DRG-Trait-Gates | kein Fehler: `CanUse` prüft über `AdjustedID`; die Gates sind redundant, schützen aber die Einstellung je Aktion |
+| — | PLD-Invuln-Ort | kein Fehler: durch Cover begründet |
+| — | „ungenutzte“ Aktionen | Shade Shift, Shukuchi, Horoscope waren falsch gelistet (Basisteile nicht durchsucht); Tsubame, Tridisaster, Play, Emergency Tactics (37037) sind über Umwandlung oder Zweit-Id genutzt; Meditate, Flamethrower, Six-sided Star, Overdrives, Liturgy, Dissolve Union sind Funktionen ohne Auslöser, kein Fehler |
 | fünf Commits | A4a — `GeneralGCD` von BLU · PhantomDefault · PCT · SAM · SMN in benannte Stufen | nur Methodengrenzen eingefügt (§4) |
 | ein Commit | Sichtfeld-Filter galt für Heilziele | `IsTargetFriendly \|\| TargetOnScreen` |
 
@@ -239,5 +245,7 @@ Workflow hat seit diesem Durchgang weitere Prüfschritte bekommen; die Liste ste
 
 Sie stehen in `TODO.md` und sind dort unter der Überschrift des Eintrags mit **Konzept:** auf dieses
 Dokument gekennzeichnet; am 16.11.2026 steht dort keiner. Dass dieses Dokument nicht fortgeschrieben wird, gilt für
-seinen **Inhalt**: Der erste Durchgang ist abgeschlossen. Die Nachprüfung der vorgemerkten Commits vom 11. und
-12. September 2026 ist es ebenfalls, samt ihrer Befunde (`AUDIT_LOG.md`, B2).
+seinen **Inhalt**: Der erste Durchgang ist abgeschlossen. Die 73 Commits ohne Merges und 5 Merge-Commits vom 11. und
+12. September 2026 entstanden nach diesem Durchgang; auf seinen Auftrag als zweifelhaft vorgemerkt, sind sie
+nachgeprüft (13.09. und 14.10.2026, in zehn Gegenstandsketten), und ihre Befunde stehen in den Konzepten ihrer
+Gegenstände, nicht hier.
