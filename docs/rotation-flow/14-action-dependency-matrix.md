@@ -795,14 +795,16 @@ Schutz gegen das Überlaufen aus (Konzept 16), fielen die beiden Necrotize jedes
 dem Fenster der Gruppe.
 - *Die Regel:* Sind die Burst-Beschwörung (Solar Bahamut, darunter Bahamut) und Searing Light spätestens mit Energy Drain
   wieder bereit und ist die nächste große Beschwörung die des Bursts, wartet der Aetherflow; im Fenster gibt ihn der
-  bestehende Zweig aus, und Energy Drain, das einen leeren Aetherflow verlangt (`ActionCheck`), folgt eine Einwebung
-  später. Der Takt verschiebt sich dadurch einmal um diese Einwebung und bleibt dann, weil Energy Drain und der
+  bestehende Zweig aus, und Energy Drain, das einen leeren Aetherflow verlangt (`ActionCheck`), folgt nach den
+  beiden Necrotize, zwei Einwebungen später (rund ein GCD). Der Takt verschiebt sich dadurch einmal um diese zwei
+  Einwebungen und bleibt dann, weil Energy Drain und der
   Demi-Takt dieselben 60 s haben; das Fenster der Demi (15 s) fasst Energy Drain weiter.
 - *Der Überlaufschutz* rechnet eine Einwebung je Ladung (`WillHaveOneChargeGCD(AetherflowStacks)`): Jede Ladung braucht
   einen Platz.
 - *Im Kampf:* je zwei Minuten zwei Necrotize unter Searing Light (5 %) und den übrigen Buffs der Gruppe statt davor. Der
   eigene Teil: 2 × 500 Potenz × 5 % = 50 Potenz alle zwei Minuten – Promillebereich; der Teil aus den Buffs der anderen
-  ist eine Annahme über sie, kein tragender Grund. Gebaut, weil es aus Spieldaten folgt und nichts kostet.
+  ist eine Annahme über sie, kein tragender Grund. Gebaut, weil es aus Spieldaten folgt. Preis: die einmalige Verschiebung von Energy Drain und höchstens ein GCD Warten,
+  wo das Fenster ausbleibt (*Das Warten endet*).
 - *Nicht gewartet* wird, wenn der Burst automatisch aus ist, die nächste große Beschwörung nicht die des Bursts ist
   (ein anderer Beschwörer hält sie, Konzept 12) oder eine der beiden später zurückkommt als Energy Drain. Stirbt das
   Ziel, gehen die Ladungen ohne Warten.
@@ -825,7 +827,10 @@ Wirktext sagt nur „Effect of Garuda's Favor ends upon execution of certain sum
 Gunst ohne Wirbelströmung (Slipstream) oder Ifrits Gunst ohne Zinnober-Zyklon (Crimson Cyclone), dann mit der nächsten
 Primal- oder Demi-Beschwörung. Bei ihm (26.10.2026, Dungeons) verfiel Slipstream 18-mal bei 69 Gunsten, Crimson Cyclone
 22-mal bei 33.
-- *Crimson Cyclone:* Das Ziel stand jedes Mal weiter als die eingestellten 3 Yalm – seine Regel, gewollt.
+- *Crimson Cyclone:* Das Ziel stand jedes Mal weiter als 3 Yalm, die Voreinstellung der Zyklon-Reichweite. Seine
+  Einstellung ist nicht messbar; genutzte Zyklone bis 10,9 Yalm zeigen, dass sie größer sein kann (*Vorbehalt* unter
+  „Ifrit vor, solange der Zyklon sofort folgen darf“). Ob jeder Verfall außerhalb seiner Einstellung lag und damit
+  seiner Regel folgte, ist unbelegt; ein Verfall innerhalb kostete 1120 Potenz (Crimson Cyclone und Crimson Strike).
 - *Slipstream:* 11-mal mit der Demi, die vorgeht – The Balance: „Will I lose a use of a demi-primal by delaying? …
   Unsure: Do not delay demi-primal." 6-mal mit Ifrit, jedes Mal nach Bewegung, die das Wirken von Slipstream abbrach,
   oft zwischen zwei Gruppen; einmal ohne Folgeaktion.
@@ -853,7 +858,8 @@ Primal- oder Demi-Beschwörung. Bei ihm (26.10.2026, Dungeons) verfiel Slipstrea
   und als letzte Primal verlor Ifrit den Zyklon mit Crimson Strike (1120 Potenz) meist an die Demi.
   - *Gemessen* (sein ACT-Mitschnitt vom 26.10.2026, Beschwörer, Dungeons; Spielabstand Trefferkreis zu Trefferkreis aus
     dem Radius der Zeile 261, wie RSR ihn prüft): Der Zyklon verfiel in 22 von 33 Ifrit-Phasen, in 21 von 32 mit der
-    Demi danach. In 7 der 22 stand er bei einer früheren Beschwörung derselben Runde höchstens 3 Yalm vom Ziel, sechsmal
+    Demi danach. In 7 der 22 stand er bei einer früheren Beschwörung derselben Runde höchstens 3 Yalm vom Ziel (gezählt mit der
+    Voreinstellung; mit seiner größeren Einstellung mehr), sechsmal
     bei Garuda. Slipstream verfiel, wenn die Demi folgte, in 11 von 36 Garuda-Phasen, sonst in 7 von 33.
   - *Gerechnet* (`smn_phase_potency.py`, Frage 4) je Runde, in der die Regel greift: +735 Potenz durch den Zyklon, −49
     durch Slipstream, weil Garuda dann zuletzt kommt; Bilanz +686. An jenem Abend hätte sie in 7 von 33 Runden
@@ -910,17 +916,21 @@ den letzten 40 s vor Embolden galt 60, und der Fall „bis 15 s“ griff nie, we
 läuft. Der Pooling-Pfad daneben liest die verbleibende Zeit. Gemessen am 20.11.2026 mit Upstreams Fassung: Kombo um 19:04:57 bei 67|60, 24 s
 vor Embolden, und um 19:07:11 bei 68|62, 10 s davor; der Rotmagier kam beide Male mit 36|40 und 26|31 ins Fenster und
 hatte darunter keine Kombo ohne Manafication. RSR liest die verbleibende Zeit (A957): An denselben Stellen wartet die
-Kombo bis 70 beziehungsweise 90 und fällt unter Embolden. *Hergeleitet und gemessen (A966):* Die Kosten der Kombo liest RSR aus
+Kombo bis 70 beziehungsweise 90 und fällt unter Embolden. *Gemessen (A966); hergeleitet sind nur die Kosten:* Die Kosten der Kombo liest RSR aus
 dem Aktionsblatt (Enchanted Riposte 20, Zwerchhau und Redoublement je 15, je nach Stufe 20, 35 oder 50); dieselben Kosten
-gelten unter Embolden und zwischen 40 und 80 s davor. Die Leiter davor (60, 70, 90) bleibt: Im Modell
+gelten unter Embolden und zwischen 40 und 80 s davor. Die Leiter davor (60, 70, 90) und ihre Grenzen (80, 40, 15 s) bleiben; sie sind Upstreams feste Werte, nicht
+hergeleitet. Im Modell
 (`redmage_balance_model.py`, Wirktexte 21.11.2026, 39 Fälle aus GCD 2,40 bis 2,50 s und 3 bis 15 min) bringt sie mehr
 Kombos unter Embolden als die Regel von The Balance (50, in den letzten 15 s 73) – bei zehn Minuten 5 statt 3 – und liegt
-in 32 Fällen vor ihr; ein Halten, das nur das Überlaufen bis Embolden prüft, bringt nichts darüber. Ihr einziger Verlust
+in 32 Fällen vor ihr (The Balance bis 0,19 % dahinter); ein Halten, das nur das Überlaufen bis Embolden prüft, bringt nichts darüber. Ihr einziger Verlust
 war das Kampfende: Sie hielt Mana für ein Embolden, das erst nach dem Tod des Ziels zurückkam, und es fehlte eine Kombo
 (4, 8 und 14 min, bis 2,41 %). *Kampfende:* Kommt Embolden erst nach dem Tod des Ziels zurück (`BuffReturnsAfterDeath`,
 die korrigierte Zeit bis zum Tod wie `HoldCostsUse`, nur wenn das Ziel der letzte Gegner in Reichweite ist), beginnt die
 Kombo an ihren Kosten. Im Modell nie unter der Leiter allein (+0,24 % im Mittel) und nie unter The Balance (+0,13 %
-im Mittel, bis +1,43 %). Ohne Messung der Zeit bis zum Tod gilt die Leiter. Leser: `RDM_Reborn` und `BeirutaRDM` (zentral,
+im Mittel, bis +1,43 %). Ohne Messung der Zeit bis zum Tod gilt die Leiter. *Offen, mit Preis* (TODO, „Rotmagier: Manaleiter vor Embolden ohne
+Herleitung“): Konstruktion: die Schwellen aus der Zeit bis Embolden, dem Manazuwachs je GCD und den Kosten der Kombo
+herleiten – so viel Mana, dass bis Embolden keine Kombo verloren geht und darunter eine mehr fällt; Preis: keiner im
+Kampf, solange die Herleitung das Modellergebnis der Leiter mindestens hält. Leser: `RDM_Reborn` und `BeirutaRDM` (zentral,
 keine Richtungsentscheidung). The Balance (Red Mage Basic Guide, Patch 7.4, vom Abrufwerkzeug gelesen,
 wörtliche Ausschnitte, 20.11.2026): „Melee combo at 50|50+ mana“; „Always save enough mana for one melee combo under
 buffs“; Dreifach-Kombo zu zwei Minuten „with 73|73 or above mana (starting 15 seconds before Embolden …)“; „Double combo
@@ -946,7 +956,7 @@ Tankbuster danach nicht zurück. Dieselbe Regel gilt für Celestial Intersection
 | Punkt | The Balance | RSR | Stand |
 |---|---|---|---|
 | Opener | Glare III bei −2,3 s, Trank nach dem Pull, Presence of Mind nach dem dritten, Assize nach dem vierten GCD | Glare im Countdown; mit „Use the balance Opener in High-End Duties" Presence of Mind ab dem dritten, Assize ab dem vierten GCD | deckt sich |
-| Trank im Opener | nach dem Pull | bei unter 3 s im Countdown, im Kampf, sobald Presence of Mind bereit ist, nach „Tincture usage" und der Tinkturregel aller Jobs (Konzept 03, A780, A781) | weicht um rund drei Sekunden ab: Der Trank endet so viel früher, also vor dem letzten Glare seines Fensters. Nicht geändert – der Unterschied liegt unter einem GCD Trankwirkung, und das Fenster der Gruppe ist eine Annahme über sie |
+| Trank im Opener | nach dem Pull | bei unter 3 s im Countdown, im Kampf, sobald Presence of Mind bereit ist, nach „Tincture usage" und der Tinkturregel aller Jobs (Konzept 03, A780, A781) | weicht um rund drei Sekunden ab: Der Trank endet so viel früher; der letzte Glare seines Fensters fällt ohne ihn, bei 2,5 s GCD in einem von fünf Fällen auch der vorletzte (3 s durch 2,5 s). Nicht geändert – die Trankwirkung auf einem, selten zwei GCDs je Trank, Promillebereich; das Fenster der Gruppe ist eine Annahme über sie |
 | Dia | dauerhaft, außer das Ziel stirbt in unter 15 s | DoT-Regel nach Zeit bis zum Tod gegen den Füller (`DotEffect`) | deckt sich, genauer: rechnet die Gewinnschwelle statt fester 15 s |
 | Glare IV | drei Einsätze unter Presence of Mind | sobald verfügbar | deckt sich |
 | Bewegung | Lilien decken „the majority of movement requirements“; Dia vor seiner Zeit nur „for when you are truly out of options“ (Basic Guide 7.3, gelesen 19.11.2026) | ab zwei Lilien eine Lilie vor Dia vor seiner Zeit, eine bleibt (Konzept 03, C6) | deckt sich (A933) |
@@ -1024,19 +1034,20 @@ Gelehrter (7.4, 27.12.2025), Weiser (7.3, 07.08.2025). Keine Änderung außer de
 **Gilt (A962): die Nutzung von The Balance.** The Balance (Samurai Basic Guide, „Patch Applicable: 7.4"; Opener-Bild
 „Dawntrail Patch 7.05") nutzt Meikyo Shisui im Fenster jeder Minute, um Higanbana „right on time" zu setzen – Iaijutsu
 verbraucht keinen Meikyo-Stapel –, und drückt Meikyo nach seiner „15 second rule", wenn Higanbana ausläuft, während die
-Sen noch aufgebaut werden. `SAM_Reborn` tut dasselbe: Higanbana geht auch unter Meikyo; Meikyo verlangt nur, dass Higanbana auf dem Ziel liegt;
+Sen noch aufgebaut werden. `SAM_Reborn` tut dasselbe: Higanbana geht auch unter Meikyo; Meikyo verlangt nur, dass Higanbana auf dem Ziel liegt (unter mehreren Zielen und auf einem neuen Ziel offen, *Grenzen des Modells*);
 und ein dritter Auslöser – Higanbana im Erneuerungsfenster, nicht genau ein Sen, keine Kombo begonnen – nimmt auch die
 letzte Ladung. Die Modellrechnung vergleicht mit der Warteregel: Meikyo wartet, solange Higanbana in sein Erneuerungsfenster
 fällt. Das Erneuerungsfenster bleibt seine Einstellung (ab Werk 6 GCDs).
 
 - *Was es im Kampf ergibt* (`samurai_balance_model.py`, ein Boss, Potenzen Job-Guide 7.5): Über 60 Kombinationen aus
-  GCD-Länge (2,10 bis 2,20 s), Erneuerungsfenster (2, 4, 6 GCDs) und Kampflänge (3 bis 15 min) bringt die Nutzung von
+  GCD-Länge (2,10, 2,14, 2,17, 2,20 s), Erneuerungsfenster (2, 4, 6 GCDs) und Kampflänge (3, 5, 7, 10, 15 min) bringt die Nutzung von
   The Balance gegenüber der Warteregel im Mittel +0,29 % Potenz, zwischen −0,59 % und +1,60 %, in 4 Fällen weniger.
   Bei zehn Minuten und GCD 2,17 s liegt Higanbana 97,3 % statt 93,7 % der Zeit, 79,2 statt 15,8 s werden überschrieben,
   gleich viele Tendo und Midare, keine Ladung verfällt.
 - *Warum keine Mischung:* Kein Teil allein trägt den Gewinn – nur Higanbana unter Meikyo +0,11 % im Mittel, aber bis
   −1,60 %; nur Meikyo nach The Balance −0,02 %. Und keine feste Regel erreicht in jedem Fall das Beste aus beiden: Über
-  30 Fälle (GCD 2,10 bis 2,20 s, 3 bis 15 min) und je fünf Erneuerungsfenster liegt die Nutzung von The Balance mit 6
+  30 Fälle (GCD 2,10 bis 2,20 s, 3 bis 15 min; das Raster nennt A962 nicht, und das Modell legt diese Rechnung nicht ab,
+  sie ist nicht nachrechenbar) und je fünf Erneuerungsfenster liegt die Nutzung von The Balance mit 6
   GCDs im Mittel 0,13 % unter dem Besten je Fall, die Warteregel 0,45 %. Die Fälle, in denen die Warteregel
   vorn lag, wechseln mit der GCD-Länge um Hundertstelsekunden (2,14 s: −0,43 % bei 15 min, 2,17 s: +0,77 %); das ist die
   Lage der Fenster zueinander, keine Lage im Kampf, an der eine Regel ansetzen könnte. *Preis:* in diesen Lagen bis
@@ -1044,9 +1055,16 @@ fällt. Das Erneuerungsfenster bleibt seine Einstellung (ab Werk 6 GCDs).
 - *Kein fester Wert:* „15 second rule" ist der Name bei The Balance; RSR liest keine 15 s, sondern das Erneuerungsfenster
   von Higanbana – seine Einstellung in GCDs, mit der laufenden GCD-Länge. *Geprüft, seine Frage vom 21.11.2026 („wert
   nicht ingame erkennbar?"):* ein Auslöser ganz aus dem Spiel, die Restzeit von Higanbana gegen die kürzeste Kombo bis
-  zu genau einem Sen ohne Meikyo (2 GCDs ohne Sen, 3 mit drei, 5 mit zwei), über 90 Fälle gegen das Erneuerungsfenster:
+  zu genau einem Sen ohne Meikyo (2 GCDs ohne Sen, 3 mit drei, 5 mit zwei), über 90 Fälle (Raster ebenso weder genannt noch im Modell abgelegt) gegen das Erneuerungsfenster:
   im Mittel −0,004 %, in 7 Fällen bis +0,07 %, in 3 bis −0,59 %. Er trägt nichts; es bleibt das Erneuerungsfenster, das
   auch Higanbana selbst liest.
+- *Lage ohne Higanbana:* Unter mehreren Zielen sperrt `HiganbanaTargets` Higanbana, und auf einem neuen Ziel liegt es
+  erst nach dem ersten Higanbana. Wörtlich gelesen geht Meikyo dann nie: Beide Ladungen (55 s) stehen voll, und die
+  Abklingzeit läuft ins Leere; im Rudel fehlen die Meikyo-Folgen mit Flächen-Sen. *Offen, mit Preis* (TODO, „Samurai:
+  Meikyo Shisui ohne Higanbana auf dem Ziel“): Konstruktion: Meikyo verlangt Higanbana auf dem Ziel nur, wo Higanbana
+  gehen darf; sonst geht er, sobald seine Ladungen bis zum nächsten Auslöser voll stünden, wie jede Aktion mit Ladungen
+  (`HoldCapsCharges`, „Ladungen, die voll stehen“). Preis: Auf einem neuen Boss kann eine Ladung vor dem ersten Higanbana
+  fallen und fehlt dem Fenster der ersten Minute, wo sie sonst verfiele.
 - *Grenzen des Modells:* Positionale stets getroffen, keine Kritischen, keine Bewegung und keine Pause, Kenki ausgelassen,
   ein Ziel. Unter mehreren Zielen sperrt `HiganbanaTargets` Higanbana unverändert.
 - *Opener:* The Balance setzt den zweiten Meikyo gleich nach dem ersten Tendo Kaeshi und Higanbana in GCD 7;
@@ -1071,7 +1089,7 @@ jedem Kombo-Schlag bis 100; dann ist kein GCD mehr zulässig, und ausgegeben wir
 nach Ikishoten; die Leiste (Mitschnittzeile 31) stand ab Jinpu um 20:12:54,9 auf 100 Kenki, bis Senei um 20:13:22,5 sie
 auf 75 senkte; „Zanshin Ready“ lag in beiden Strecken ungenutzt (Zanshin ohne Ziel, A923).
 *Klasse (alle Basisrotationen, 19.11.2026):* Leistensperren auf GCDs tragen außer dem Samurai der Krieger (Storm's Path bis
-80 Beast Gauge), der Dunkelritter (Stalwart Soul bis 80 Blood), der Ninja (Armor Crush bis 4 Kazematoi) und der Monk
+80 Beast Gauge), der Dunkelritter (Stalwart Soul bis 80 Blood), der Ninja (Armor Crush nur bei höchstens 3 Kazematoi (er gibt 2, die Leiste fasst 5; sonst verfällt ein Stapel und mit ihm +100 Potenz eines Aeolian Edge)) und der Monk
 (Meditation unter 5 Chakra). Bei allen gibt es neben dem gesperrten GCD einen ohne Sperre (Storm's Eye, Unleash, Aeolian
 Edge, die Formen); nur beim Samurai trägt jeder Kombo-Schlag eine. Den Rest der Klasse – ein GCD, der nicht gehen kann,
 ohne dass eine Alternative kommt – deckt seine Vorgabe zur dynamischen Rotation (TODO).
@@ -1117,7 +1135,7 @@ dann geht auch die Kombo nicht, die Lage ist eine andere.
 | Folge im Enshroud | Void und Cross Reaping viermal im Wechsel; Lemure's Slice nach jedem zweiten; Communio bei einem Lemure-Stapel; Sacrificium einmal | Wechsel nach Enhanced Cross/Void Reaping; Lemure's Slice außerhalb von Arcane Circle erst unter drei Lemure-Stapeln, also nach dem dritten statt dem zweiten Reaping; Communio bei einem Stapel, im Laufen Shadow of Death statt Communio; Sacrificium einmal | deckt sich: beide Lemure's Slice fallen vor Communio, der erste nur einen GCD später; bis dahin liegen höchstens drei Void Shroud |
 | Death's Design | Laufzeit halten, bis 60 s stapelbar; keine Sekundenzahl | zentrale DoT-Planung (`ShadowOfDeathPvE`, 30 s, höchstens 60 s); bis 4 s vor Arcane Circle aufgefüllt, wenn es in 27 s endet, damit es den Burst deckt („Refresh Death's Design shortly before Arcane Circle", ab Werk an, Upstreams Zahlen; Intermediate Guide: „enter the first enshroud with ~30s on Death's Design"); „Refresh Death's Design with this many seconds remaining" (10 s) nur mit „Use custom timing to refresh Death's Design", ab Werk aus | deckt sich |
 | Gluttony, Arcane Circle, Plentiful Harvest | Gluttony auf Abklingzeit, wenn beide Executioner ausgegeben werden können; Arcane Circle auf Abklingzeit; Plentiful Harvest, sobald verfügbar | Gluttony ohne Perfectio Parata und Immortal Sacrifice; Arcane Circle ab 3,5 s Kampfzeit mit Death's Design am Ziel; Plentiful Harvest nach zwei GCDs | deckt sich |
-| Trank im Opener | „Potion (As late as possible without clipping)“ nach Shadow of Death im Opener; „Slice – Potion ends here“; keine eigene Angabe zu 2 Minuten (abgerufen 14.11.2026) | Kein eigener Schalter mehr: Upstreams „Use potion“ und „First Potion timing“ (6462f8a90) sind entfernt (A780), der Schnitter folgt der Tinkturregel aller Jobs (Konzept 03, „Tinktur nur in schwierigen Kämpfen“). In einer nicht abgeschlossenen Inhaltsstufe wartet der erste Trank, bis der letzte Versuch dort den zweiten Burst erreichte; danach wartet er beim Schnitter aufs Zwei-Minuten-Fenster, wo das über den erwarteten Kampf gleich viele Tränke gibt, denn sein Zwei-Minuten-Burst trägt mehr Schaden als der Opener (gemessen, A781). The Balance trinkt im Opener; der Unterschied ist die gemessene Schadensverteilung, nicht die Gewohnheit. | Abweichung begründet (A781) |
+| Trank im Opener | „Potion (As late as possible without clipping)“ nach Shadow of Death im Opener; „Slice – Potion ends here“; keine eigene Angabe zu 2 Minuten (abgerufen 14.11.2026) | Kein eigener Schalter mehr: Upstreams „Use potion“ und „First Potion timing“ (6462f8a90) sind entfernt (A780), der Schnitter folgt der Tinkturregel aller Jobs (Konzept 03, „Tinktur nur in schwierigen Kämpfen“). In einer nicht abgeschlossenen Inhaltsstufe wartet der erste Trank, bis der letzte Versuch dort den zweiten Burst erreichte; danach wartet er beim Schnitter aufs Zwei-Minuten-Fenster, wo das über den erwarteten Kampf gleich viele Tränke gibt, denn sein Zwei-Minuten-Burst trägt mehr Schaden als der Opener: Opener zu Zwei-Minuten-Fenster 0,82 bis 0,89 (eigener Schaden je Sekunde im besten 30-s-Fenster, je vier beste Kämpfe an AAC Heavyweight 101, 103, 104, Tinktur mit 0 % und 11 % herausgerechnet; A781). The Balance trinkt im Opener; der Unterschied ist die gemessene Schadensverteilung, nicht die Gewohnheit. | Abweichung begründet (A781) |
 
 ### Ninja: das Fenster um Kunai's Bane
 
@@ -1131,7 +1149,7 @@ geändert 11.08.2024; eine Reihenfolge nennt er nicht, nur den Inhalt der Fenste
 | Kassatsu, Ten Chi Jin, Tenri Jindo | ein Ninjutsu mehr je Minute (Hyosho Ranryu); Ten Chi Jin und Tenri Jindo im geraden Fenster | Kassatsu nach Suiton; Hyosho Ranryu wartet, solange Kunai's Bane bereit ist oder vor dem Ende von Kassatsu bereit wird, fällt also ins Fenster; Ten Chi Jin in Kunai's Bane ohne Shadow Walker; Tenri Jindo, sobald bereit | deckt sich |
 | Bunshin | auf Abklingzeit, nicht für Kunai's Bane halten | ab 5 s Kampfzeit auf Abklingzeit | deckt sich |
 | Kunai's Bane auf sterbender Gruppe | – (Daedalus' Feldnotiz: Trick Attack auf Gegnern unter 10 % am Ende des Kampfes vertat die 60 s) | Trick Attack und Kunai's Bane (ab Stufe 92 sein Nachfolger mit denselben 60 s und denselben +10 % für 15 s) tragen Upstreams Schwelle „Time to kill" 10 s, gemessen an der Zeit bis zum Fall der Gruppe (A591, A606); ohne Messung zu Beginn eines Pulls gehen sie ohne sie | eigene Regel (A606) |
-| Ninki, Kazematoi | Bhavacakra/Zesho Meppo auf einem oder zwei Zielen, Deathfrog Medium ab drei; Aeolian Edge nur mit Kazematoi | Ausgabe im Fenster, vor Bunshin oder bei vollem Ninki; Wahl zwischen Hellfrog und Bhavacakra aus den Tooltips (A345); Kazematoi A379 | deckt sich |
+| Ninki, Kazematoi | Bhavacakra/Zesho Meppo auf einem oder zwei Zielen, Deathfrog Medium ab drei; Aeolian Edge nur mit Kazematoi | Ausgabe im Fenster, vor Bunshin oder bei vollem Ninki; Wahl zwischen Hellfrog und Bhavacakra aus den Tooltips (A345); Armor Crush nur bei höchstens 3 Kazematoi (er gibt 2, die Leiste fasst 5; sonst verfällt ein Stapel und mit ihm +100 Potenz eines Aeolian Edge), sonst Aeolian Edge | deckt sich |
 
 ### Pictomancer: Motive und Starry Muse
 
@@ -1248,10 +1266,10 @@ festen Opener führt keine.
 |---|---|---|---|
 | Schnitter | Soulsow vor dem Pull, Harpe zum Pull | Soulsow (außerhalb des Kampfs sofort), Harpe um seine Wirkzeit vor dem Pull | deckt sich |
 | Ninja | Suiton: Mudras ab −6,0 s, gewirkt bei etwa −0,9 s (Openers-Seite) | Mudras ab 5 s, Suiton im letzten Vorlauf vor dem Pull, Hide, wenn Ten abkühlt | deckt sich; eine Sekunde später begonnen, die Mudras brauchen weniger |
-| Tänzer | Standard Step bei −15 s, Schritte, Peloton, Trank bei −1 s, Standard Finish zum Pull (Opener-Bild) | Standard Step ab 15 s, danach die Schritte | deckt sich |
+| Tänzer | Standard Step bei −15 s, Schritte, Peloton, Trank bei −1 s, Standard Finish zum Pull (Opener-Bild) | Standard Step ab 15 s, danach die Schritte; der Trank nach der Regel aller Jobs „Opener oder später“ (Konzept 03): Der Tänzer hat den stärkeren Zwei-Minuten-Burst, die Tinktur wartet auf ihn, wo beide Pläne bei der erwarteten Kampflänge gleich viele Tränke bringen | deckt sich bis auf den Trank: weicht ab, wo die Regel ihn warten lässt (gemessene Schadensverteilung, A781) |
 | Rotmagier, Schwarzmagier | ein Zauber vorgewirkt: Veraero III bei −5 s (Opener-Bild), Fire III | derselbe Zauber um seine Wirkzeit vor dem Pull | deckt sich |
 | Pictomancer | Motive vor dem Kampf, Rainbow Drip vorgewirkt, Striking Muse | Motive außerhalb des Kampfs, Striking Muse und Rainbow Drip um ihre Wirkzeit vor dem Pull | deckt sich |
-| Barde | Heartbreak Shot und Stormbite zum Pull, der Trank nach dem zweiten GCD (Opener-Bild „Adjusted Standard Opener") | Trank bei −0,7 s, wenn die Burst-Medizin im Countdown erlaubt ist; danach die Prioritäten | Trank rund 5 s früher. Beide Trankfenster (30 s) decken Raging Strikes, Battle Voice und Radiant Finale aus dem Opener ganz; verschoben ist nur, welche fünf Sekunden am Rand darunter liegen. Nicht geändert |
+| Barde | Heartbreak Shot und Stormbite zum Pull, der Trank nach dem zweiten GCD (Opener-Bild „Adjusted Standard Opener") | Trank bei −0,7 s, wenn die Burst-Medizin im Countdown erlaubt ist, außer die Regel aller Jobs „Opener oder später“ (Konzept 03) lässt ihn auf den Zwei-Minuten-Burst warten: Der Barde hat den stärkeren, gewartet wird, wo beide Pläne bei der erwarteten Kampflänge gleich viele Tränke bringen; danach die Prioritäten | Trank rund 5 s früher. Beide Trankfenster (30 s) decken Raging Strikes, Battle Voice und Radiant Finale aus dem Opener ganz; verschoben ist nur, welche fünf Sekunden am Rand darunter liegen. Nicht geändert |
 | Samurai, Monk | siehe „Samurai: Meikyo Shisui und Higanbana" und „Monk: Perfect Balance und das Burstfenster"; der Sprung zum Ziel steht in Konzept 03 (A347) | | |
 
 ### Schadensausteiler: Ressourcen und Buffs
@@ -1267,7 +1285,7 @@ unter „Schnitter: Enshroud", die Mudra-Planung des Ninja unter „Ninja: das F
 
 | Job | The Balance | RSR | Stand |
 |---|---|---|---|
-| Ninja | Ninki nie überlaufen lassen; Kazematoi nie überlaufen | Ausgabe bei 100 Ninki; Armor Crush nur unter 4 Kazematoi | deckt sich |
+| Ninja | Ninki nie überlaufen lassen; Kazematoi nie überlaufen | Ausgabe bei 100 Ninki; Armor Crush nur bei höchstens 3 Kazematoi | deckt sich |
 | Reaper | Soul Slice ohne Überlauf; Gluttony mit beiden Executioner; Arcane Circle auf Abklingzeit | Soul Slice bis 50 Soul, Gluttony ab 50 (`ActionCheck`); Arcane Circle ab 3,5 s Kampfzeit | deckt sich |
 | Viper | Vicewinder vor der zweiten Ladung; eine Rattling Coil zurück, vor Serpent's Ire ausgeben | Vicewinder mit allen Ladungen; Uncoiled Fury am Höchststand oder an seiner Einstellung, vor dem Tod des Ziels | deckt sich |
 | Samurai | Kenki und Meditation nicht überlaufen | Shoha bei voller Meditation; Kenki-Ausgaben ab 25 bzw. 50 | deckt sich |
@@ -1301,7 +1319,9 @@ die Abklingzeit auf den Buff.
   stünden, statt unbegrenzt zu warten. Der Preis der Regel: Ein Hammer-Kombo fällt dann außerhalb von Starry Muse
   (+5 % der Gruppe); eine Sekunde mit voller Ladung kostet 1/60 eines Kombos, die Ausrichtung bringt 5 % davon – ab drei
   Sekunden überwiegt der Verlust (Rechnung aus diesen Werten). Die übrigen Halteregeln mit Frist betreffen Aktionen mit einer Ladung
-  (Lance Charge, Swiftcast) oder eine Ressource (Bhavacakra, Lord of Crowns), erhoben am 06.11.2026.
+  (Lance Charge, Swiftcast) oder eine Ressource (Bhavacakra, Lord of Crowns), erhoben am 06.11.2026. Nicht darin: Meikyo
+  Shisui (Samurai, zwei Ladungen zu 55 s), der seit A962 auf Higanbana auf dem Ziel wartet; seine Lage ohne Higanbana
+  steht unter „Samurai: Meikyo Shisui und Higanbana“, offen.
 - *Im Kampf, Rotmagier:* Ausgerichtet bleibt jede Manafication, bis die letzte vor dem Tod des Bosses ausfiele; die
   geht dann sofort. Modell (A464; Potenzen des Job-Guides, eigenes Embolden +10 %, Kampfdauer 5 bis 15 min gleich
   verteilt): gegenüber dem bloßen Warten +310 Potenz je Kampf bei genauer Zeit bis zum Tod, +135 bis +176 bei 10 bis
@@ -1315,7 +1335,7 @@ Sein Auftrag vom 20.11.2026 („die 104 restlichen texte auch prüfen“), Stand
 fremden Rotationen ihr Text gegen jede Stelle, die sie liest, auch über eine abgeleitete Eigenschaft.
 - *Umfang:* 157 von 157 Einstellungen – 53 mit Zahl im Text, 104 ohne (BeirutaAST 17, BeirutaSGE 18, BeirutaSCH 27,
   BeirutaWHM 14, BeirutaPCT 9, BeirutaRDM 8, BeirutaNIN 3, ChurinSMN 9; ChurinMNK, ChurinBRD, ChurinDNC, ChurinMCH
-  und ChurinDRK haben keine).
+  und ChurinDRK haben keine). Die Einzelwerte ergeben 105, nicht 104; eine der Zahlen ist falsch gezählt.
 - *Deckungsgleich:* jede. Beispiele, die genau hinzusehen verlangten: Die Bewegungs-Prognosis des Weisen geht nur, wenn
   noch niemand einen Schild trägt (doppelte Verneinung in `CountMissing`); der Gelehrte wirft übrige Aetherflow-Stapel
   vor dem nächsten Aetherflow ab (`FreshAetherflowSoon`); der Weißmagier heilt im Burst nicht nur fürs Laufen

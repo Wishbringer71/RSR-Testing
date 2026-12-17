@@ -33889,6 +33889,36 @@ und Schachmatt verfallen im Flammenwerfer“.
   ausgerechnet, nicht geändert; `archive.py show A306`, `A324`, `A933`, `A963`; erzeugte Matrix `MCH.md`, `BLU.md`,
   `AST.md`, `PLD.md`.
 
+### A1117 · Alle Konzepte einzeln auf Fehler geprüft, Schritt 1: Konzept 14, 2. Teil (17.12.2026)
+
+Zweiter Teil von Konzept 14 (Beschwörer bis Churin- und Beiruta-Rotationen), ohne Code. 10 Befunde des Prüfberichts,
+alle an der Quelle nachgeprüft und berichtigt, 1 hoch, 4 mittel, 5 niedrig. Neu im TODO unter offener Arbeit: „Samurai:
+Meikyo Shisui ohne Higanbana auf dem Ziel“, „Rotmagier: Manaleiter vor Embolden ohne Herleitung“.
+
+- *Hoch:* Die Kazematoi-Grenze von Armor Crush stand dreifach verschieden („bis 4“, „unter 4“, in Konzept 02 „unter
+  vollen Stapeln“), und „Kazematoi A379“ verwies auf einen Eintrag, der Kazematoi nicht nennt. Armor Crush gibt 2, die
+  Leiste fasst 5 (Wirktext 3563): Er schließt nur bei höchstens 3 ab, sonst verfällt ein Stapel und mit ihm +100 Potenz
+  eines Aeolian Edge. An allen Stellen gleich geschrieben, auch in Konzept 02.
+- *Mittel:*
+  - Meikyo wartet auf Higanbana auf dem Ziel; unter mehreren Zielen und auf einem neuen Ziel liegt keines, und die Lage
+    fehlte. Offen mit Preis; die Erhebung der Halteregeln vom 06.11.2026 nennt Meikyo jetzt als nicht enthalten.
+  - Zinnober-Zyklon: Die 22 Verfälle hießen „seine Regel, gewollt“ mit 3 Yalm, während derselbe Abschnitt seine
+    Einstellung für vermutlich größer hält. Jetzt unbelegt, die Zählung „7 der 22“ als mit der Voreinstellung gezählt.
+  - Rotmagier: „Hergeleitet“ galt nur für die Kosten; die Leiter 60, 70, 90 und ihre Grenzen sind Upstreams feste Werte
+    (A966 sagt das selbst). Offen mit Preis.
+  - Trank von Barde und Tänzer: Die Tabelle nannte die Regel aller Jobs „Opener oder später“ nicht, nach der die
+    Tinktur bei beiden auf den stärkeren Zwei-Minuten-Burst warten kann; beim Tänzer stand „deckt sich“.
+- *Niedrig:* die Einzelwerte der Churin- und Beiruta-Zählung ergeben 105, nicht 104; das Raster der 60 Samurai-Fälle
+  (4 GCD-Längen, 3 Fenster, 5 Kampflängen, gelesen im Modell), die Rechnungen über 30 und 90 Fälle sind weder in A962
+  noch im Modell abgelegt; die Necrotize-Rücklage verschiebt Energy Drain um zwei Einwebungen und hat einen Preis; der
+  Trank des Weißmagiers verliert einen, selten zwei GCDs; der Messwert des Schnitters (0,82 bis 0,89) statt nur „A781“.
+- *Für Schritt 3 vorgemerkt:* ob Armor Crush bei höchstens 3 Kazematoi abschließt; was Meikyo unter mehreren Zielen und
+  vor dem ersten Higanbana tut; ob Barde und Tänzer im Countdown trinken, wo die Tinktur warten soll; die Zählung der
+  Churin- und Beiruta-Texte ohne Zahl neu erheben; die Rechnungen über 30 und 90 Samurai-Fälle im Modell ablegen.
+- *Quellen, am 17.12.2026 selbst gelesen:* xivapi v2 (wörtlich): Armor Crush 3563 (2 Kazematoi, höchstens 5, +100 auf
+  Aeolian Edge), Aeolian Edge 2255; `samurai_balance_model.py` (Raster der Schleife, gelesen, nicht geändert);
+  `archive.py show A379`, `A781`, `A962`, `A966`; Konzept 02 (Ninja-Stellung), Konzept 03 („Opener oder später“).
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

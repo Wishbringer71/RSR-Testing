@@ -1186,6 +1186,24 @@ Ort: Einsatzregel des Flammenwerfers.
 Nächster Schritt: eine volle Ladung im Weave vor dem Kanal ausgeben; Code in Schritt 3.
 Konzept 14, „Maschinist“.
 
+### Samurai: Meikyo Shisui ohne Higanbana auf dem Ziel · N
+
+Unter mehreren Zielen und auf einem neuen Ziel liegt kein Higanbana; wartet Meikyo dann darauf, stehen beide Ladungen
+voll, und im Rudel fehlen die Meikyo-Folgen.
+Ort: Meikyo-Regel des Samurai.
+Nächster Schritt: Higanbana nur verlangen, wo es gehen darf, sonst gehen, bevor die Ladungen voll stünden; Code in
+Schritt 3.
+Konzept 14, „Samurai: Meikyo Shisui und Higanbana“.
+
+### Rotmagier: Manaleiter vor Embolden ohne Herleitung · N
+
+Die Schwellen 60, 70, 90 und ihre Grenzen 80, 40, 15 s sind feste Werte; ändern sich GCD, Embolden oder Kosten, wartet
+die Kombo zu lange oder zu kurz.
+Ort: Manaschwellen des Rotmagiers vor Embolden.
+Nächster Schritt: Schwellen aus Zeit bis Embolden, Manazuwachs und Kosten herleiten und am Modell prüfen; Code in
+Schritt 3.
+Konzept 14, „Rotmagier: Mana vor Embolden“.
+
 ### Begegnungsspezifische Sonderfälle von Upstream ungeprüft · N, U
 
 Die Sonderfälle für M10S, M11S, Orbonne, Lakshmi und Lich in `DataCenter` sind gelesen, nicht gegen ihre Kämpfe

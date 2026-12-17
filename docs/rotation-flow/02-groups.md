@@ -373,7 +373,7 @@ Bewegungsmodul“). Seine Vorgabe dazu: minimale Bewegung in die richtige Stellu
       Welche Seite der Abschluss braucht, legt der zweite Schritt der Combo fest – Hunter's Sting führt zu den beiden
       Abschlüssen von der Flanke, Swiftskin's Sting zu den beiden von hinten; der vergiftete Abschluss von der falschen
       Seite bringt 440, ein unvergifteter von der richtigen 400. Ninja: Aeolian Edge nur mit Kazematoi, Armor Crush nur
-      unter vollen Stapeln (Konzept 14); die Stellung wählt nur dazwischen.
+      bei höchstens 3 Kazematoi (er gibt 2, die Leiste fasst 5; Konzept 14); die Stellung wählt nur dazwischen.
     - Frei nach Stellung sind Gekko und Kasha sowie Hunter's Coil und Swiftskin's Coil: Beide fallen ohnehin, die
       Reihenfolge kostet nichts.
     - Ob die Rotationen von Schnitter und Viper diesen Rang halten, ist nicht dokumentiert; offen (TODO, „Nahkämpfer:
