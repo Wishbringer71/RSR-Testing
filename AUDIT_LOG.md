@@ -32725,6 +32725,61 @@ ich nach der Kontextkomprimierung nicht erneut Befund für Befund gegen das Konz
   Prüfskript berichtigt mit Selbsttest und Regressionsfall; kein Code des Forks gelesen, keine Laufzeitbeobachtung.
   Die Berichtigungen hat kein zweiter Leser gesehen.
 
+### A1090 · Alle Konzepte einzeln auf Fehler geprüft, Schritt 1: Konzept 03, Teil 1 (17.12.2026)
+
+Fortsetzung von A1089. Konzept 03 (`03-universal.md`) wird in sieben Abschnitten geprüft; dieser Eintrag gilt dem ersten,
+K03a (Zeilen 1–659 des Stands vor der Berichtigung: Rahmen, vier Invarianten, Kosten, „Vom Spieler“, Slot-Kette,
+No-casting debuffs, Status mit Aktionssperre, C1 bis C6, D, Ziel aus `CanUse`). Der Bericht des Hilfsagenten nennt 24
+Befunde (1 hoch, 6 mittel, 17 niedrig). Jeden habe ich am Konzepttext und an der Primärquelle geprüft, bevor ich ihn
+übernahm; alle 24 trugen und sind eingearbeitet (21 Ersetzungen).
+
+- *Bauart:* wie A1089. Offen mit Preis und Konstruktion, je ein TODO-Punkt: „No-casting debuffs: nur gelistete Status,
+  Wirkung beim Ablauf, 3 s und Auto-Angriffe“, „Heiler: Ein DoT vor seiner Zeit – MP statt Restzeit, Gelehrter“,
+  „Monk: Flächen-GCDs unter Perfect Balance ab zwei Gegnern“, „Samurai: Fernangriff beim Herankommen und in den ersten
+  15 GCDs“, „Dienste mit Gegnerliste ohne automatischen Start“, „Kegel: Halbwinkel 60° für alle Kegel ungeprüft“.
+- *Hoch:* Die Tabelle der Sofort-GCDs in C6 führte beim Beschwörer „Slipstream mit Swiftcast“ als Regelfall, 37 Zeilen
+  nach der Regel, dass Swiftcast nicht zählt, wo der Job damit wiederbelebt. Jetzt: Ruin IV und Topaz Rite; Swiftcast
+  nur hinter Upstreams Option „Swiftcast for movement uptime“, ab Werk aus.
+- *Rechnungen berichtigt:* „Ein DoT vor seiner Zeit“ ließ die MP des Füllers aus, der im Stand an die Stelle der
+  ersparten Erneuerung tritt; mit allen drei Posten kostet der frühe DoT bei gleichen MP immer die vollen MP eines GCD
+  und bringt (D − R)/D eines Füllers, je MP also nie so viel wie der Füller im Stand. R ≤ D/2 ist ein gesetzter
+  Mindestertrag, kein Gleichstand (Widerruf C259). Lilie im Laufen: Die frühe Dia ist rund 130 Potenz wert, nicht 230
+  (es gibt keine zusätzlichen Ticks), netto rund 220, nicht 120. Warteregel beim Herankommen: beim Samurai mit 10 Kenki
+  aus Enpi wartet sie zu lang, nicht zu kurz. Kosten: Vom Rest von 0,44 ms trägt die Entscheidung 0,22 ms, nicht den
+  ganzen Rest.
+- *Widersprüche aufgelöst:* Halter über Frames (Regel Id, Ausnahme Tankwechsel und Tankbuster-Plan mit Bereinigung);
+  Einleitung „Heilzweige vor Verteidigungszweigen“ gegen die Abwehrschritte vor den Heilslots; zweite Invariante „kann
+  eine Heilung nicht erzwingen“ gegen die Heilung aus anderen Slots; „nicht gemessen“ gegen die Kostenzeilen;
+  `HostileTarget` je Bild merken mit einem Einwand verworfen, der nur die zeitbasierte Bauart trifft; Schnitter zwischen
+  „nur `CanUse`“ und der Warteregel der Nahkämpfer (jetzt: Warteregel, wirksam nur mit Enhanced Harpe); Ziel einer
+  Linie vor `CanUse`.
+- *Inhalt statt Verweis:* der Fall C37 in der Einleitung (eine Bedingung, keine Reihenfolge; die Kette endete am
+  Wiederbelebungszweig); „B5, K6“ mit ihrem Inhalt; „Rotation abgeschaltet“ als Rotationsliste, nicht RSR aus.
+- *Lagen offen benannt:* sechste Pyretic-Zeile nicht in der Liste, Causality in alten Dateien, Bauart Liste gegen Text;
+  Wirkung beim Ablauf nach den Wirktexten in drei Fälle geteilt (Extreme Caution straft nach dem Ende; Blickrichtung;
+  Buyer's Remorse ohne Wirkung im Text), 3 s und Auto-Angriffe als Upstream-Werte ohne Herleitung; Fey Union (1222)
+  unter den 23 dauerhaften Status mit `LockActions`, Träger unbelegt; Erhebung der eigenen Objekte bei ausgeschaltetem
+  RSR; Dienste mit Gegnerliste ohne automatischen Start; Monk-Schwelle (Grund „er spielt den Monk nicht“ entfällt: kein
+  Kampfjob liegt außerhalb seines Profils); 15 GCDs des Samurai ohne Herkunft; Kegelwinkel; Gelehrter auf der Stufe der
+  Heiler; Aufzählung der Linien durch die Gestalt (`CastType` 4) ersetzt; Samurai zählt unter Stufe 86 im Kegel von
+  Fuga; Dunkelritter ab drei Gegnern um das Ziel.
+- *Quellen, am 16. und 17.12.2026 selbst gelesen:* xivapi v2, Status 514, 639, 960, 1049, 1072, 1132, 1133, 1222, 1269,
+  1599, 3314, 3522, 4342, 4747, 4748, 4751, Suche `LockActions`, `IsPermanent`, Kategorie 1 (23 Zeilen); Action 86,
+  7397, 16474, 24318, 25757, 25788, 36932 (`CastType` 4). Job-Guide (na.) Monk, Samurai, Ninja, Reaper, Dark Knight,
+  Scholar, Astrologian, Sage, White Mage, Summoner, wörtlich. Archiv A336, A338, A399, A576, A603, C37.
+- *Verweis im Code nachgezogen:* Die Berichtigung des Namens in Konzept 01 (A1089: Barriere statt Schildkrötentor)
+  benannte den Abschnitt „Gemeinsame Abklingzeit mit der Barriere“ um; der Kommentar in
+  `BlueMageRotation.Jobs.cs` verwies noch auf den alten Titel, und `check_concept_refs.py` wies den Push ab. Der
+  Kommentar nennt jetzt den neuen Titel; am Code sonst nichts geändert, der Vergleich bleibt Schritt 3.
+- *Für Schritt 3 vorgemerkt:* welche Pyretic-Zeile in der Liste fehlt; ob `NoteOwnedObjects` bei ausgeschaltetem RSR
+  läuft; was die Zählung des Monk unter Perfect Balance schaltet; Herkunft von `CombatElapsedLessGCD(15)` beim Samurai;
+  ob die Warteregel beim Schnitter greift; ob der Gelehrte im Laufen Biolysis vor ihrer Zeit nimmt.
+- *Für Konzept 14 vorgemerkt (sein eigener Prüfabschnitt):* „AoE-Schwellen aller Jobs“ führt den Monk als nicht
+  nachgerechnet; die Rechnung steht jetzt in Konzept 03, C3. Der Kegelwinkel heißt dort „bewusst hingenommen“.
+- *Prüfgrad:* inhaltliche Prüfung am Text, Rechnungen nachgerechnet, Spieltatsachen an xivapi und Job-Guide; kein Code
+  des Forks gelesen außer dem einen Kommentar, keine Laufzeitbeobachtung. Die Berichtigungen hat kein zweiter Leser
+  gesehen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
@@ -33138,3 +33193,4 @@ geben den Stand vom 14.10.2026 wieder.
 | C256 | A968 (21.11.2026): die Ablehnungen „Cooldown:ChargesKept“ des Maschinisten seien die gewollte Rücklage einer Ladung für den Burst, kein Defekt | Widerrufen in A1078: Die Rücklage hielt bis kurz vor dem Überlaufen, nicht für den Burst, und griff nur, weil `IsBurst` in jener Sitzung falsch war; mit „Burst automatically“ verbrauchte der Maschinist jede Ladung sofort | Konzept 03, K6 |
 | C257 | A1075 (16.12.2026): der Selbsttest von `lsp_query.py` mit der unmöglichen Bedingung „zwei Projekte“ sei nach der REGEL nicht anzupassen und ihm zu benennen | Widerrufen in A1082: Er ist mein Prüfmittel; einen nachweislich falschen Fall berichtige ich selbst und gleich streng (A841). Berichtigt, bestanden | — |
 | C258 | A1076 (16.12.2026) und meine Berichte an ihn vom 16.12.2026: `review_rounds.json` werde nach Projektregel nie committet | Widerrufen in A1083: Eine solche Regel gibt es nicht. Das Register ist laut `review_once.py` versioniert; die echte Runde für Konzept 07 ist jetzt committet, die zwei falschen Einträge sind entfernt | — |
+| C259 | A603 (06.11.2026): ein DoT vor seiner Zeit lege seine MP je MP mindestens so gut an wie der Füller im Stand, solange R ≤ D/2 („MP nie schlechter angelegt als im Stand“) | Widerrufen in A1090: Die Bilanz ließ die MP des Füllers aus, der im Stand an die Stelle der ersparten Erneuerung tritt; bei gleichen MP kostet der frühe DoT immer die vollen MP eines GCD und bringt (D − R)/D eines Füllers, je MP also stets weniger als der Füller im Stand | Konzept 03, C6, „Ein DoT vor seiner Zeit“ |

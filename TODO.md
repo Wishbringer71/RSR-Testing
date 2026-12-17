@@ -207,6 +207,45 @@ nur hinter einer Option zu, weil die Ladung für den Weg zum nächsten Rudel feh
 den Schildansturm auf das Rudel. Im Kampf: nach einem Rudel keine Ladung für den Weg. Nächster Schritt: Vorlage an ihn
 nach dem Loop (Problem, Empfehlung, Begründung, Plateau), nach Abarbeitung des TODO. Konzept 01, Beastmaster, W5.
 
+### No-casting debuffs: nur gelistete Status, Wirkung beim Ablauf, 3 s und Auto-Angriffe · N
+
+Unter der nicht gelisteten Pyretic-Zeile (und unter Causality bei einer Liste von vor Upstream 42cb3a7dd) drückt RSR
+weiter, und jede Aktion kostet Leben; unter Extreme Caution gibt die Sperre den Druck mit dem Ende des Status frei, ab
+dem laut Wirktext gestraft wird; die 3 s und das Ruhen der Auto-Angriffe über die ganze Dauer sind nicht hergeleitet.
+Nächster Schritt: Loop zur Erkennung der ersten Art an jedem getragenen Status, zur Sperre nach dem Ende und zu den
+Upstream-Werten. Konzept 03, „Status, unter denen nicht gehandelt werden soll“.
+
+### Heiler: Ein DoT vor seiner Zeit – MP statt Restzeit, Gelehrter · N
+
+Die Grenze R ≤ D/2 trennt nicht nach dem MP-Bedarf: Ohne Knappheit bleibt im Laufen ein GCD leer (Astrologe bis 135
+Potenz), bei Knappheit gehen 400 MP für höchstens einen Füller, die der Heilung fehlen; der Gelehrte wendet die Regel
+nicht an (höchstens rund 70 Potenz je Lauf-GCD). Nächster Schritt: Loop zum MP-Stand gegen den Bedarf als Maß, gegen
+Konzept 07 und 11. Konzept 03, C6, „Ein DoT vor seiner Zeit“.
+
+### Monk: Flächen-GCDs unter Perfect Balance ab zwei Gegnern · N
+
+Nach den Wirktexten gewinnt die Fläche erst ab drei Gegnern (ohne Fury) oder vier (mit Fury); ab zwei verliert der Monk
+je GCD rund 200 Potenz, drei GCDs je Perfect Balance. Nächster Schritt: Loop zur Schwelle über den Potenzvergleich, die
+Stellung in 3 Yalm getrennt. Konzept 03, C3.
+
+### Samurai: Fernangriff beim Herankommen und in den ersten 15 GCDs · N
+
+Die Warteregel rechnet Enpi ohne seine 10 Kenki und wartet zwischen 0,31 und 0,58 GCD zu lang (bis rund 80 Potenz je
+Anlauf); in den ersten 15 GCDs eines High-End-Kampfs bleibt der GCD außer Reichweite ohne erhobenen Grund leer.
+Nächster Schritt: Herkunft der 15 GCDs erheben, Loop zur Ressource in der Formel. Konzept 03, C4.
+
+### Dienste mit Gegnerliste ohne automatischen Start · N
+
+Mit RSR aus und automatischem Start aus baut niemand die Gegnerliste; der Beastmaster geht nach mehr als 30 s Weg mit der
+Belegung des letzten Kampfes in den Bosskampf. Nächster Schritt: Loop, ob `UpdateServices` die Liste für einen Dienst,
+der sie braucht, selbst bauen lässt. Konzept 03, „Vierte Invariante“.
+
+### Kegel: Halbwinkel 60° für alle Kegel ungeprüft · N
+
+Ist ein Kegel enger oder weiter als 120°, zählt RSR falsch und wählt Fläche oder Einzelziel zur falschen Zeit.
+Nächster Schritt: Winkel je Aktion an Blättern und Werkzeugquellen (BossMod) erheben. Konzept 03, C3, „Die Gestalt der
+Zählung im Zielsystem“.
+
 ### Begegnungsspezifische Sonderfälle von Upstream ungeprüft · N, U
 
 Die Sonderfälle für M10S, M11S, Orbonne, Lakshmi und Lich in `DataCenter` sind gelesen, nicht gegen ihre Kämpfe

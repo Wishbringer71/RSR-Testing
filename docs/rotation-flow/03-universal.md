@@ -5,10 +5,17 @@ zentrale Maschinerie vorgibt — plus die Muster, die zwar in jedem Job einzeln
 stehen, aber überall gleich aussehen.
 
 **Die Reihenfolge der Zweige ist die umgesetzte Antwortordnung.** Was `08-mitigation-synergy.md`
-als Vorgabe führt — Heilung vor Minderung —, steht hier als Dispatch-Reihenfolge: Die
-Heilzweige werden vor den Verteidigungszweigen gefragt, und beide vor dem Angriff. Wer eine Regel
-dieser Familie ändert, ändert entweder die Bedingung **in** einem Zweig oder die Reihenfolge der
-Zweige selbst — das Zweite ist der teurere Eingriff und in C37 bereits einmal schiefgegangen.
+als Vorgabe führt — Heilung vor Minderung —, steht hier als Dispatch-Reihenfolge: Die Heilslots werden vor den
+allgemeinen Abwehrslots gefragt, und beide vor dem Angriff. Davor stehen nur Schritte gegen einen bestimmten,
+gemessenen oder gemeldeten Treffer: die Unverwundbarkeit gegen einen gemeldeten Treffer, `EmergencyAbility`, der
+Tankbuster-Plan, der Tankwechsel und der Rückstoßschutz (Gründe unter „Tankbuster-Plan und Tankwechsel in der Kette“
+und in der Slot-Kette). Wer eine Regel dieser Familie ändert, ändert die Bedingung in einem Zweig oder die Reihenfolge
+der Zweige. Beides verschiebt, was die späteren Zweige sehen: Ein Zweig, der häufiger eine Aktion meldet, beendet die
+GCD-Kette vor allen folgenden und setzt `nextGCD` für den ganzen Fähigkeitenpfad. So ist es am Wiederbelebungspfad
+gescheitert: Eine Änderung meldete den Wiederbelebungszauber fast immer statt fast nie, solange ein Toter in Reichweite
+lag; die GCD-Kette endete dann vor Heilung und Schaden, und beim Beschwörer fiel Schimmerschild aus, weil der
+Fähigkeitenpfad die Wiederbelebung statt des normalen Zaubers als nächsten GCD las. Die Änderung ist zurückgenommen
+(C37). Vor einer solchen Änderung sind alle Leser von `nextGCD` zu erheben.
 
 ---
 
@@ -46,10 +53,10 @@ kann zwei Aktionen ausgeben, keiner kann die Reihenfolge des Rahmens ändern.
 Jobs füllen ausschließlich Slots, sie steuern den Ablauf nicht.
 
 **Zweite Invariante:** `StateUpdater` entscheidet *ob* ein Slot überhaupt
-angefragt wird, der Job entscheidet nur *womit* er ihn füllt. Ein Job kann
-eine Heilung nicht erzwingen, wenn `AutoStatus.HealSingleSpell` nicht gesetzt
-ist — das ist die Ursache fast aller „warum feuert X nicht"-Fälle im
-AUDIT_LOG.
+angefragt wird, der Job entscheidet nur *womit* er ihn füllt. Ohne gesetztes Flag (etwa
+`AutoStatus.HealSingleSpell`) wird der Heilslot nicht gefragt; eine Heilung kommt dann nur aus einem anderen Slot des
+Jobs – Notfall (`EmergencyGCD`, `EmergencyAbility`), `GeneralGCD` (der Sustain-Zweig, C2) oder die Heilung ohne Anlass.
+Ein fehlendes Flag ist die Ursache fast aller „warum feuert X nicht"-Fälle im AUDIT_LOG.
 
 **Dritte Invariante: Ein Objekt aus den Listen gilt für den Frame, in dem die Liste gebaut wurde (A309).** Gruppe,
 Gegner, Flächenwirker und Ziele baut `TargetUpdater` in jedem Durchlauf neu; der Durchlauf läuft auf dem Spielthread
@@ -69,10 +76,12 @@ in einem Zug, dazwischen verschwindet kein Objekt. Über einen Frame hinaus taug
   Kommentare zu harten Abstürzen an sterbenden Zielen (`6baba6a94`) beschreiben denselben Weg.
 
 Was über Frames hinweg lebt, hält deshalb die Id – beim Anlegen aus der frischen Figur gelesen – und löst das Objekt im
-lesenden Frame aus der Tabelle auf (`SearchById`); eine gehaltene Figur wird nach keiner Eigenschaft gefragt, auch nicht
-nach ihrer Id. So halten es der Tankwechsel (`TankSwapWatch`), die Marker-Beobachtung, der Tankbuster-Plan für den
-Wirkenden des geplanten Casts (A309) und die Blickwache (A827). Was eine Figur doch über das Bild hinaus hält,
-fängt eine Prüfung ab, die nichts aus der Figur liest (A827, A845): `ObjectHelper.IsCurrent` vergleicht die Adresse der
+lesenden Frame aus der Tabelle auf (`SearchById`). So halten es die Marker-Beobachtung und die Blickwache (A827).
+Ausnahme mit Absicherung: Der Tankwechsel (`TankSwapWatch`) und der Tankbuster-Plan (für den Wirkenden des geplanten
+Casts, A309) halten die Figur und daneben ihre Id; sie werden zu Beginn jedes Durchlaufs bereinigt, erst über die
+Adresse, danach über die Id. Eine gehaltene Figur wird vor dem bestandenen Adressvergleich nach nichts gefragt, auch
+nicht nach ihrer Id. Was eine Figur über das Bild hinaus hält, fängt diese Prüfung ab, die nichts aus der Figur liest
+(A827, A845): `ObjectHelper.IsCurrent` vergleicht die Adresse der
 Figur mit der, die ihr Tabellenplatz jetzt trägt. Den Platz kennt RSR ohne Lesen: Dalamud legt je Platz und Objektart
 einen festen Wrapper an und gibt ihn bei jedem Lesen des Platzes heraus (`ObjectTable.CachedEntry`, Dalamud 43b3411,
 10.11.2026); ein leerer Platz lässt ihm die alte Adresse. RSR merkt sich je Wrapper seinen Platz, gelesen an der Tabelle,
@@ -136,14 +145,22 @@ Spiels, hängt deshalb nicht an ihm:
   statt in jedem Frame (Upstream 5c0ae7580, Kosten). Ein Dienst, der Gegner liest, fragt `DataCenter.HostileListLive`
   (in diesem Frame gebaut, `TargetUpdater.UpdatedThisFrame`, auch leer gebaut, wenn es kein Objekt gibt) und wartet
   sonst; zwischen zwei Aufbauten sähe er die
-  Gegner des vorigen. Die Zuteilung der Hörner zwischen den Kämpfen (Konzept 21) läuft dann seltener, nicht später als
-  200 ms. Ein Dienst, der etwas schreibt, das das Spiel beim Laden ersetzt (das Set des
+  Gegner des vorigen. Mit automatischem Start läuft ein solcher Dienst bei ausgeschaltetem RSR deshalb seltener, nicht
+  später als 200 ms. Ist RSR aus und der automatische Start aus, baut niemand die Listen, und ein Dienst, der Gegner
+  liest, läuft nicht: Der Beastmaster geht dann nach einem Weg von mehr als 30 s mit der Belegung des letzten Kampfes in
+  den Bosskampf (Konzept 01, „B5 – Belegung vor dem nächsten Kampf“). Die Dienste ohne Gegnerliste (Hornfenster,
+  Teamfenster, Rast, Laden, Set des Blaumagiers) laufen weiter. *Offen:* ob `UpdateServices` die Liste für einen Dienst,
+  der sie braucht, selbst bauen lässt; Preis ist der Aufbau alle 200 ms, den sonst der automatische Start trägt (TODO,
+  „Dienste mit Gegnerliste ohne automatischen Start“). Ein Dienst, der etwas schreibt, das das Spiel beim Laden ersetzt (das Set des
   Blaumagiers), prüft den Gebietswechsel selbst.
 - *Was „aus" weiter heißt:* Aus wählt RSR keine Kampfaktion. Ein Dienst handelt nur unter seiner eigenen Einstellung,
-  deren Text sagt, was er tut, und hat dort sein „Off"; ist die Rotation abgeschaltet, läuft keiner.
+  deren Text sagt, was er tut, und hat dort sein „Off"; ist die Rotation in der Rotationsliste abgeschaltet (nicht: RSR
+  aus), läuft keiner ihrer Dienste.
 - *Gegenthese 1 (wer RSR ausschaltet, will keine Eingriffe):* Nicht widerlegt für den Einzelfall, widerlegt als Regel:
   Der Zustand gilt der Rotation, und RSR schaltet ihn selbst ab, ohne dass der Spieler das wollte. Wer die Hörner oder
-  das Set selbst führen will, schaltet den Dienst ab; eine Handänderung hält ohnehin (B5, K6, Blaumagier-Set).
+  das Set selbst führen will, schaltet den Dienst ab; eine Handänderung hält ohnehin: Setzt er die Belegung, die Hörner
+  oder das Set selbst, übernimmt RSR sie und überschreibt sie nicht (Konzept 01, „B5 – Belegung vor dem nächsten
+  Kampf“; Konzept 21, „K6 – Hörner vor dem Kampf belegen“; Set des Blaumagiers, Konzept 01).
 - *Gegenthese 2 (doppelte Ausführung):* Liefe ein Dienst an beiden Stellen, klickte er zweimal je Frame. Deshalb steht
   er nur in `UpdateServices`.
 - *Gegenthese 3 (ein Frame Versatz):* Im Kampf liest eine Regel in `UpdateInfo`, was ein Dienst im vorigen Frame
@@ -184,11 +201,15 @@ Statusabfragen vervielfacht die Lesungen. Teuer ist, was bei jedem Lesen neu suc
 - *Die Erkennungsabfragen von `DataCenter` je Frame merken* (`IsHostileCastingAOE`, `AreaHitAnnounced` und
   Verwandte): Nach dem Filter laufen sie über wenige Marker und die Wirkenden; A310 hat das Merken öffentlicher
   Eigenschaften ohne Beleg verworfen, und ein Beleg liegt nicht vor.
-- *`HostileTarget` je Frame merken:* eine Suche bis zu den Gegnerplätzen je Lesen; eine zeitbasierte Merkhilfe könnte
-  über die Frame-Grenze greifen, wovor die dritte Invariante warnt.
+- *`HostileTarget` je Frame merken:* Jedes Lesen sucht bis zu den Gegnerplätzen. Ein Merken je Bild (Schlüssel: das
+  Bild, wie bei `GetTTK`) griffe nicht über die Frame-Grenze und wäre baubar; nicht umgestellt, weil die Kostenzeile die
+  Suche nicht als eigenen Posten ausweist (die Rotationsentscheidung kostet insgesamt 0,22 ms). Weist eine Messung sie
+  als Posten aus, folgt das Merken je Bild. Ausgeschlossen bleibt nur eine zeitbasierte Merkhilfe: Sie griffe über die
+  Frame-Grenze, wovor die dritte Invariante warnt.
 - *Dalamuds Statuslisten:* Jeder Zugriff legt eine Liste und je Status ein Objekt an. Kurzlebiger Müll, den die
-  Bereinigung der jüngsten Generation räumt, ohne ihn weiterzureichen – Schluss aus der Lebensdauer, nicht gemessen; ob
-  eine Bereinigung mit der langsamsten Runde zusammenfällt, zeigt die Kostenzeile.
+  Bereinigung der jüngsten Generation räumt, ohne ihn weiterzureichen (Schluss aus der Lebensdauer). Gemessen ist die
+  Folge: Kein langsamster Durchlauf fiel mit einer Bereinigung zusammen (Kostenzeilen, „Gemessen nach dem Umbau“ und
+  „Die Hotbar-Zeit war die Rotfärbung gesperrter Aktionen“).
 - *Die Zielsuche je `CanUse`* (Upstreams Aufbau): ein Umbau des Kerns ohne Messung, welcher Teil trägt.
 
 **Gemessen nach dem Umbau** (sein Protokoll vom 18.10.2026, Build 274ef44de, 84 Kämpfe in Vierer-Instanzen): im
@@ -200,8 +221,9 @@ Posten.
 „hotbar tint" kostete sie 0,78 ms je Durchlauf (Build e012fbcd7, 225 Kämpfe, im Mittel 1,24 ms, 7,9 %). Sie baute
 in jedem Bild die Aktionsliste der Rotation neu (`CustomRotation.AllActions` legt bei jedem Lesen eine neue Liste
 an). Upstream 7.5.7.5 liest dort die einmal gebaute Liste (`RotationUpdater.CurrentRotationActions`). Seitdem kostet
-sie 0,04 ms, und ein Durchlauf im Mittel 0,48 ms, 3,3 % der Framezeit (Build 01048265d, 59 Kämpfe). Den Rest trägt die
-Rotationsentscheidung mit 0,22 ms. Einmalige Spitzen bis 474 ms fielen in den ersten Kampf nach dem Start („rotation
+sie 0,04 ms, und ein Durchlauf im Mittel 0,48 ms, 3,3 % der Framezeit (Build 01048265d, 59 Kämpfe). Vom Rest (0,44 ms)
+trägt die Rotationsentscheidung 0,22 ms; die übrigen 0,22 ms verteilen sich auf die anderen Posten der Kostenzeile
+(Ziele, Flags, Hotbar ohne Rotfärbung). Einmalige Spitzen bis 474 ms fielen in den ersten Kampf nach dem Start („rotation
 load" 397 ms), ohne Bereinigung. Eine Messung im Critical Engagement nach dem Umbau liegt nicht vor.
 
 **Prüfgrad:** statisch am Code und an Dalamuds Quelltext (master, 17.10.2026); Compile im CI-Lauf; Kostenzeilen
@@ -215,7 +237,11 @@ ein Objekt, das ihm in diesem Gebiet gehört hat, auch wenn es nicht mehr da ist
 `StatusHelper.NoteOwnedObjects` einmal je Frame aus dem Update, direkt nach den Zielen (`MajorUpdater`), und behält sie
 bis zum Gebietswechsel; eine Statusabfrage außerhalb des Updates erhebt selbst, wenn die letzte Erhebung älter als ein
 Frame ist. Je Frame statt nur bei Bedarf, damit auch ein Begleiter gesehen wird, der nur zwischen zwei Statusabfragen
-lebt. Eine Id, unter der die Tabelle ein Objekt eines anderen Besitzers zeigt, fällt heraus.
+lebt. Eine Id, unter der die Tabelle ein Objekt eines anderen Besitzers zeigt, fällt heraus. *Offen:* ob die Erhebung
+auch bei ausgeschaltetem RSR läuft; der Rahmen läuft dann nicht („Vierte Invariante“). Läuft sie nicht, kennt RSR nach
+einem Begleiterwechsel bei ausgeschaltetem RSR das alte Objekt nicht und zählt dessen Status als fremd – beim
+Beschwörer eine zweite Ladung Schimmerschild auf einen stehenden Schild, wenn er RSR erst danach einschaltet
+[Schätzung: seltene Lage]. Am Code zu klären (Schritt 3 der Konzeptprüfung, A1090).
 
 **Anlass, seine Meldung (03.11.2026):** „ich caste am anfang als smn schimmerschild und dann obwohl es noch da ist, vor
 schadenseingang nochmal" – die Doppelzündung, die A9 als einen der ersten Fehler des Forks behoben hatte.
@@ -376,21 +402,45 @@ Die Liste `OtherConfiguration.NoCastingStatus` hat in der Oberfläche den Text �
 these debuffs". Ihr Leser ist nicht die NoCasting-Sperre der Slot-Kette (die hängt an der Stopp-Liste gegnerischer
 Casts), sondern der Druck selbst (`RSCommands_Actions`, `CancelCastUpdater`, `AutoAttackUpdater`). Die Liste enthält
 zwei Arten, und RSR behandelt sie getrennt (A338):
-- *Schaden bei jeder Aktion* (Pyretic in fünf Fassungen, seit Upstream 42cb3a7dd auch Causality, 514): kein Druck,
-  solange der Status liegt, und ein laufender Zauber wird abgebrochen. Erkannt am eigenen Wirktext des Status im
-  englischen Blatt des Clients, gleich welche Sprache er zeigt: „with every action" (Pyretic, alle sechs Zeilen des
-  Spiels) oder „each time an action" (Causality) – in den Spielblättern vom 24.10.2026 trifft das genau diese sieben
-  Zeilen (`NoCastingStatusHelper.DamagesEveryAction`). Kein Feld der Blätter trennt die Arten.
-- *Strafe beim Ablauf* (Acceleration Bomb, Extreme Caution, Glossomorph, Flesh Forward und Back, Directed Grotesquerie,
+- *Schaden bei jeder Aktion* (in der Liste Pyretic in fünf Fassungen, seit Upstream 42cb3a7dd auch Causality, 514):
+  kein Druck, solange der Status liegt, und ein laufender Zauber wird abgebrochen. Die Art erkennt RSR am eigenen
+  Wirktext des Status im englischen Blatt des Clients, gleich welche Sprache er zeigt: „with every action" oder „each
+  time an action". Im Statusblatt trifft das sieben Zeilen: Pyretic sechsmal (639, 960, 1049, 1133, 1599, 3522) und
+  Causality (514) (xivapi v2, 16.12.2026; `NoCastingStatusHelper.DamagesEveryAction`). Kein Feld der Blätter trennt die
+  Arten. Die Erkennung ordnet nur ein, was in der Liste steht; eine der sechs Pyretic-Zeilen fehlt dort.
+- *Wirkung beim Ablauf* (Acceleration Bomb, Extreme Caution, Glossomorph, Flesh Forward und Back, Directed Grotesquerie,
   Buyer's Remorse): kein Druck und Abbruch erst, wenn der Status in weniger als 3 s endet
-  (`NoCastingStatusHelper.ResolveWindow`, Upstream); ein Status ohne Restzeit zählt als endlos und sperrt so nie.
+  (`NoCastingStatusHelper.ResolveWindow`, Upstream); ein Status ohne Restzeit zählt als endlos und sperrt so nie. Die
+  Wirktexte (xivapi v2, 16.12.2026) teilen die Art in drei Fälle, die die Sperre verschieden schützt: (a) Strafe für
+  Handeln oder Bewegen beim Ablauf – Acceleration Bomb („Any movement when effect wears off will result in
+  detonation“) und Extreme Caution (1132, 1269: „A penalty will be assessed for any action, auto-attack, or movement
+  taken after status ends“, also nach dem Ende, nicht davor); (b) Wirkung in Blickrichtung beim Ablauf – Glossomorph
+  (3314), Flesh Forward und Back (4747, 4748, Rückstoß) und Directed Grotesquerie (4751, „will spray in the indicated
+  direction“): Hier schützt die Sperre, weil eine Aktion die Figur zu ihrem Ziel dreht; (c) Buyer's Remorse (4342):
+  Der Wirktext nennt keine Wirkung, sie ist unbelegt.
 - Auto-Angriffe ruhen, solange irgendein gelisteter Status liegt. Daneben sperren eigene Wege den Druck für die ganze
   Dauer: Motion Tracker und BossModReborns Sondermodus Pyretic.
 
-Im Kampf: Unter Pyretic oder Causality steht RSR, wie der Text der Liste sagt und wie die Mechanik es verlangt, auch ohne
-BossModReborn-Modul. Ein Heiler heilt in dieser Zeit nicht; jede Heilung kostete ihn selbst Leben. Das gilt während der
-ganzen Dauer des Status, nicht erst in seinen letzten 3 s, und ebenso unter Causality und den Fassungen ohne Restzeit
-(A338).
+Im Kampf: Unter einem gelisteten Status der ersten Art steht RSR, wie der Text der Liste sagt und wie die Mechanik es
+verlangt, auch ohne BossModReborn-Modul. Ein Heiler heilt in dieser Zeit nicht; jede Heilung kostete ihn selbst Leben.
+Das gilt während der ganzen Dauer des Status, nicht erst in seinen letzten 3 s, und ebenso unter Causality und den
+Fassungen ohne Restzeit (A338).
+
+*Offen, mit Preis* (TODO, „No-casting debuffs: nur gelistete Status, Wirkung beim Ablauf, 3 s und Auto-Angriffe“):
+- Unter der nicht gelisteten Pyretic-Zeile drückt RSR weiter, und jede Aktion kostet Leben (am 26.10.2026 rund 1,03 Mio.
+  je Treffer unter #960). Wer den Konfigurationsordner schon vor Upstream 42cb3a7dd hatte, hat auch Causality nicht in
+  der Datei („Die Liste lädt aus Upstreams Repository …“ unten). Für die Status, die die eigenen Aktionen sperren, ist
+  die Erkennung über den Text dagegen die allgemeine Regel, unabhängig von einer Liste („Status, die die eigenen
+  Aktionen sperren“); für diese Art fehlt der Grund für den Unterschied. Konstruktion: die erste Art an jedem Status
+  erkennen, den der Spieler trägt, gelistet oder nicht; die Liste bleibt das Tor für die zweite Art, die kein Text von
+  den übrigen Status trennt.
+- Unter Extreme Caution gibt die Sperre den Druck mit dem Ende des Status frei, laut Wirktext der Augenblick, ab dem
+  jede Aktion bestraft wird. Ob das Spiel so straft, ist unbelegt; Messweg ist ein Mitschnitt mit dem Status.
+- Die 3 s sind Upstreams feste Zahl, nicht hergeleitet; ob sie für die Fälle (a) und (b) reichen oder zu viel sind, ist
+  ungeprüft.
+- Das Ruhen der Auto-Angriffe über die ganze Dauer ist Upstreams Bauart ohne Grund im Konzept. Preis: Unter einer
+  Acceleration Bomb von 15 s und mehr fehlen einem Nahkämpfer die Auto-Angriffe der ganzen Dauer, obwohl nur der Ablauf
+  zählt.
 
 **Vor der Landung** (A439). Ein Status, der jede Aktion bestraft, kommt mit dem Treffer, und eine Aktion, die in diesem
 Augenblick noch läuft, nimmt den Schaden sofort; die Sperren über den liegenden Status kommen dafür zu spät.
@@ -462,7 +512,11 @@ sie sperrt nicht, und die Verwandlungsaktionen der Gewölbe (Konzept 23) gehen w
 dauerhafte nützliche Status mit `LockActions` (xivapi v2, 26.11.2026), darunter Mounted, Passenger, In Event,
 Preoccupied, Affixed, Restricted Access – unter ihnen nimmt das Spiel ohnehin keine Aktion an. *Gegenthese:* Ein solcher
 Status, unter dem das Spiel doch Aktionen annimmt, hielte RSR an. Für „Unlimited“ (2781), „Earthen Accord“ (778) und
-„Resonant“ (1438) ist unbelegt, ob das Spiel darunter eigene oder Inhaltsaktionen annimmt. *Messweg:* Sperrt ein
+„Resonant“ (1438) ist unbelegt, ob das Spiel darunter eigene oder Inhaltsaktionen annimmt. Unter den 23 steht auch
+Fey Union (1222, „Allowing regeneration of HP over time.“) aus dem Aetherpact des Gelehrten („Orders faerie to execute
+Fey Union with target party member“, Job-Guide Scholar, 16.12.2026). Wer ihn trägt, ist unbelegt: Trüge ihn der
+Gelehrte selbst, stünde RSR, solange die Verbindung läuft, und der Heiler heilte nicht [Schätzung: Der Status liegt auf
+der Fee, dann ohne Folge]. Messweg: ein Mitschnitt mit Aetherpact, Zeile 26 mit Status 1222 und ihrem Ziel. *Messweg:* Sperrt ein
 Status ohne Restzeit, schreibt RSR einmal je Status und Gebiet „actions held by a status without an end: …“ ins
 `DefenseTrace.log`; in einem Inhalt, in dem er dabei handeln konnte, zeigt die Zeile den Status, der aus der Regel
 fällt.
@@ -513,25 +567,48 @@ beantwortet, oder vergleicht die Potenzen aus den Tooltips.
 | implizit über `AoeCount` in `CanUse` | alle | Zielsystem entscheidet |
 | Weiche über die AoE-Kombo | Samurai: AoE-Iaijutsu, wenn so viele Gegner im Radius von Fuko (darunter Fuga) stehen, wie dessen AoE-Zahl verlangt (`AoeComboReaches`); Ogi Namikiri im AoE-Zweig, wenn er selbst mehr als einen trifft | dieselbe Menge und Schwelle wie das Zielsystem der Kombo |
 | Potenzvergleich | Dunkelritter: Abyssal Drain statt Carve and Spit, wo er auf den Getroffenen mehr bringt (`ActionTooltip.AreaOutdamagesSingle`, ab Werk ab 3); dazu Auto Crossbow, Hellfrog, Foul (A342–A345) | Tooltips zur Laufzeit, AoE-Zahl als Untergrenze |
-| eigene Zählung mit Absicht | Monk: Perfect Balance für AoE ab zwei Gegnern in 3 Yalm („position yourself in the centre of the mobs") | bleibt; er spielt den Monk bislang nicht |
+| eigene Zählung | Monk: Perfect Balance für AoE ab zwei Gegnern in 3 Yalm, damit er in der Mitte des Rudels steht („position yourself in the centre of the mobs", Upstreams Kommentar) | offen: die Schwelle 2 ist Upstreams Zahl, nicht hergeleitet |
 
-Der Samurai zählt im Radius seiner Kombo (5 Yalm), nicht in Nahkampfreichweite (3 Yalm); der Dunkelritter verlangt keine
-drei Gegner um sich zusätzlich zu zwei um das Ziel von Abyssal Drain. Viper und Blaumagier zählen nicht selbst (nur
+Der Samurai zählt in der Gestalt seiner Kombo, nicht in Nahkampfreichweite (3 Yalm): ab Stufe 86 Fuko, 5 Yalm um ihn;
+darunter Fuga, ein Kegel von 8 Yalm vor ihm (Job-Guide Samurai, 16.12.2026). Der Dunkelritter nimmt Abyssal Drain,
+sobald es drei Gegner um sein Ziel trifft (3 × 240 gegen Carve and Spit 540; zwei genügen nicht, 2 × 240 = 480; Job-Guide
+Dark Knight, 16.12.2026); eine zweite Zählung um ihn selbst gibt es nicht. Viper und Blaumagier zählen nicht selbst (nur
 „ein Gegner in Reichweite").
 
+*Offen, Monk* (TODO, „Monk: Flächen-GCDs unter Perfect Balance ab zwei Gegnern“): Nach den Wirktexten verliert die
+Fläche auf zwei Gegnern. Shadow of the Destroyer 120, Four-point Fury 140, Rockbreaker 150 je Gegner (5 Yalm um den
+Spieler) stehen gegen Leaping Opo 260 (mit Fury 460), Rising Raptor 340 (540) und Pouncing Coeurl 310 (460) (Job-Guide
+Monk, 16.12.2026): auf zwei Gegnern 240, 280, 300; ohne Fury gewinnt die Fläche ab drei, mit Fury ab vier (480, 560,
+600). Schaltet die Zählung die Flächen-GCDs unter Perfect Balance ab zwei Gegnern, verliert der Monk dort je GCD rund
+200 Potenz, drei GCDs je Perfect Balance. Konstruktion: die Schwelle über den Potenzvergleich wie beim Dunkelritter
+(`ActionTooltip.AreaOutdamagesSingle`); die 3 Yalm für die Stellung in der Mitte bleiben davon getrennt.
+
 **Die Gestalt der Zählung im Zielsystem:** Ein Kreis zählt um das Ziel, ein Kegel vom Spieler zum Ziel hin (Halbwinkel
-60°, das Spiel nennt ihn nicht), eine Linie mit Ziel vom Spieler zum Ziel hin, so breit wie ihr `XAxisModifier` – der
+60° für alle Kegel), eine Linie mit Ziel vom Spieler zum Ziel hin, so breit wie ihr `XAxisModifier` – der
 Einsatz dreht den Spieler zum Ziel, und BossMods Autorotation misst sie ebenso (A399). Eine Gestalt ohne Ziel, die der
 Spieler vor sich wirft (Reichweite 0: Flamethrower, Surpanakha, Apokalypsis), zählt in seiner Blickrichtung. Betroffen
-von der Linie: Doom Spike, Draconian Fury und Coerthan Torment (Dragoon), Chain Saw (Maschinist), Apex Arrow und Blast
-Arrow (Barde), Shadowbringer (Dunkelritter), Enlightenment (Monk) – mit gleicher AoE-Zahl nimmt die Zielwahl dann das
-Ziel, dessen Linie die meisten trifft.
+von der Linie ist jede Aktion mit `CastType` 4 und einer Reichweite über 0, bei allen Jobs; Beispiele (Aktionsblatt,
+xivapi v2, 16.12.2026): Doom Spike, Sonic Thrust und Coerthan Torment (Dragoon), Chain Saw (Maschinist), Apex Arrow
+(Barde), Shadowbringer und Disesteem (Dunkelritter), Enlightenment (Monk), Pneuma (Weiser). Mit gleicher AoE-Zahl nimmt
+die Zielwahl das Ziel, dessen Linie die meisten trifft.
+
+*Offen, Kegel* (TODO, „Kegel: Halbwinkel 60° für alle Kegel ungeprüft“): Die 60° sind eine feste Zahl ohne Herleitung.
+Der Job-Guide nennt keinen Winkel („in a cone before you“, Fuga, 16.12.2026); ob ein Blatt oder eine Werkzeugquelle
+(BossMod) ihn je Aktion führt, ist nicht gesucht. Ist ein Kegel enger, zählt RSR Gegner mit, die er nicht trifft, und
+wählt die Fläche auf zu wenigen; ist er weiter, bleibt es zu lang beim Einzelziel.
 
 ### C4 · Ranged-Fallback am Ende von `GeneralGCD`
 
-Tanks und Nahkämpfer: letzter Zweig vor `base.GeneralGCD`; der Mönch hat keinen. Bei den vier Tanks und beim Schnitter gilt nur das eigene `CanUse`. Eigene Bedingungen haben der
-Samurai (nicht in den ersten 15 GCDs eines High-End-Kampfs, `CombatElapsedLessGCD(15)`), der Ninja (nicht während Mudra), der Dragoon (nicht direkt nach
-`WingedGlidePvE`) und die Viper (Option `UFGhosting`).
+Tanks und Nahkämpfer: letzter Zweig vor `base.GeneralGCD`; der Mönch hat keinen. Bei den vier Tanks gilt nur das
+eigene `CanUse`. Beim Schnitter gilt neben dem eigenen `CanUse` nur die Warteregel der Nahkämpfer („Beim Herankommen
+wartet der Nahkämpfer“); sie greift bei ihm nur mit Enhanced Harpe, weil Harpe sonst 1,3 s Wirkzeit hat und im Laufen
+nicht beginnt (Job-Guide Reaper, 16.12.2026: Harpe 300, Slice 420, die Grenze nach der Formel 1 − 300/420 = 0,29 GCD).
+Eigene Bedingungen haben der Samurai (nicht in den ersten 15 GCDs eines High-End-Kampfs, `CombatElapsedLessGCD(15)`),
+der Ninja (nicht während Mudra), der Dragoon (nicht direkt nach `WingedGlidePvE`) und die Viper (Option `UFGhosting`).
+*Offen, Samurai* (TODO, „Samurai: Fernangriff beim Herankommen und in den ersten 15 GCDs“): Die 15 GCDs sind eine feste
+Zahl ohne Herkunft und Grund im Konzept. In den ersten rund 32 s eines High-End-Kampfs bleibt der GCD des Samurai
+außer Reichweite leer, auch wenn er steht oder wegläuft; je GCD fehlen 100 Potenz und 10 Kenki. Ob die Bedingung neben
+der Warteregel noch etwas schützt, ist zu erheben, bevor sie bleibt oder geht.
 
 **Beim Herankommen wartet der Nahkämpfer** (A605; Anlass Daedalus' Feldnotiz vom 24.09.2026, Shinryu: der Samurai warf
 Enpi, während er schon auf sein Ziel zulief). Ist der Rückfall bereit und läuft der Spieler gerade auf sein Ziel zu, nimmt
@@ -539,8 +616,14 @@ der Fernangriff einen GCD, den der Nahkampf einen Augenblick später besser genu
 dann die volle Wiederaufladung ab. Wartet der GCD stattdessen t Sekunden bis zur Reichweite, verschiebt sich die ganze
 Folge um t, und am Kampfende fehlt im Mittel t/GCD eines Nahkampf-GCD; gewonnen ist der Unterschied zwischen Nahkampf und
 Fernangriff. Warten lohnt also, solange t < GCD · (1 − P_Fern / P_Nah) (meine Ableitung). P_Nah ist die Potenz des
-Kombo-Starters laut Wirktext – der schwächste Nahkampf-GCD, die Rechnung wartet so eher zu kurz als zu lang –, P_Fern die
-des Fernangriffs; liegt dessen verstärkte Form an (Enhanced Enpi, Enhanced Piercing Talon), geht er. t ist der Abstand bis
+Kombo-Starters laut Wirktext – der schwächste Nahkampf-GCD, die Rechnung wartet so eher zu kurz als zu lang, solange
+kein GCD eine Ressource einbringt –, P_Fern die des Fernangriffs. Ausnahme Samurai: Enpi bringt 10 Kenki, Gyofu 5;
+25 Kenki sind ein Shinten zu 250 Potenz (Job-Guide Samurai, 16.12.2026). Mit Kenki steht Enpi bei 200 gegen 290, die
+Grenze bei 1 − 200/290 = 0,31 GCD statt 0,58; der Samurai wartet in Anläufen dazwischen (bei 2,14 s GCD 0,66 bis
+1,25 s) zu lang, höchstens rund 80 Potenz je Anlauf. Bei Ninja (Throwing Dagger und Spinning Edge je 5 Ninki), Dragoon
+und Viper verschiebt keine Ressource die Grenze. *Offen:* die Ressource in Potenz ihres Verbrauchers einrechnen (TODO,
+„Samurai: Fernangriff beim Herankommen und in den ersten 15 GCDs“). Liegt die verstärkte Form des Fernangriffs an
+(Enhanced Enpi, Enhanced Piercing Talon), geht er. t ist der Abstand bis
 zur Reichweite des Starters geteilt durch die Geschwindigkeit, mit der der Abstand zum aktuellen Ziel schrumpft
 (`DataCenter.ClosingSpeed`, aus zwei Lesungen; nach mehr als einem GCD ohne Lesung neu). Steht er, weicht er seitlich aus
 oder läuft er weg, ist die Geschwindigkeit null oder negativ, und der Fernangriff geht. Die Regel sitzt auf der
@@ -575,10 +658,12 @@ Zweck hat, vor einem schwächeren und vor keinem. Swiftcast zählt hier nicht, w
 hat einen anderen Zweck – Heilung – und geht trotzdem vor einer Erneuerung des DoT vor seiner Zeit, solange danach ein
 Vorrat bleibt. Grund: Ihre Zahl über den Kampf ist fest, weil der Zähler unterhalb der Grenze stetig weiterläuft; was
 im Laufen gezogen wird, fehlt nicht der Heilung, sondern wird später nicht an der Grenze abgeworfen. Im Kampf: Eine Lilie
-im Laufen ersetzt eine Dia-Erneuerung mit 25 s Rest (85 Potenz direkt, dazu rund 1,7 zusätzliche Ticks zu 85, zusammen
-rund 230), und der Abwurf an der Grenze, der sonst im Stand einen Glare III (350) ersetzt hätte, entfällt; drei Lilien
-und Misery wiegen vier Glare III auf (1400 gegen 4 × 350, The Balance, Skills Overview 7.4, gelesen 19.11.2026). Netto
-rund 120 Potenz je Bewegungs-GCD, und Afflatus Rapture heilt dabei die Gruppe. The Balance: Lilien „can cover the
+im Laufen ersetzt eine Dia-Erneuerung mit 25 s Rest. Diese bringt 85 Potenz direkt und spart 5/30 einer Erneuerung im
+Stand, die dann ein Glare III statt einer Dia wird (5/30 × (350 − 85) = 44), zusammen rund 130; die Ticks laufen mit
+und ohne frühe Erneuerung durchgehend („Ein DoT vor seiner Zeit“). Der Abwurf an der Grenze, der sonst im Stand einen
+Glare III (350) ersetzt hätte, entfällt; drei Lilien und Misery wiegen vier Glare III auf (1400 gegen 4 × 350, The
+Balance, Skills Overview 7.4, gelesen 19.11.2026; Dia 85 direkt und 85 je Tick über 30 s, Glare III 350, Job-Guide White
+Mage, 16.12.2026). Netto rund 220 Potenz je Bewegungs-GCD, und Afflatus Rapture heilt dabei die Gruppe. The Balance: Lilien „can cover the
 majority of movement requirements in any fight", die frühe Dia-Erneuerung ist „for when you are truly out of options"
 (Basic Guide 7.3). Preis: Nach dem Laufen liegt eine Lilie weniger bereit; braucht die Gruppe binnen 20 s mehr als die
 verbliebenen, heilt Cure II statt einer Lilie (1000 MP, im Stand). Deshalb nur, solange mindestens zwei Lilien
@@ -589,11 +674,22 @@ Dia while moving", ab Werk an.
 **Ein DoT vor seiner Zeit** (meine Ableitung, keine Quelle nennt es; The Balance schweigt dazu, Astrologian und Sage
 Basic Guide, 06.11.2026). Bei voller Laufzeit des DoT ist es gleich, wann er erneuert wird; es zählt nur, wie viele
 Erneuerungen im Stand einen Füller kosten. Mit Restzeit R erneut gesetzt, verschiebt er die nächste um D − R nach hinten
-(D seine Dauer) und erspart im Mittel (D − R)/D eines späteren Füllers; seine MP abzüglich der ersparten Erneuerung sind
-der Anteil R/D. Das zahlt sich je MP mindestens so gut aus wie der Füller im Stand, solange R ≤ D · M_Füller /
-(M_Füller + M_DoT) – bei gleichen MP die halbe Dauer. Astrologe: Combust III 70 je 3 s über 30 s, 400 MP, Fall Malefic
-270, 400 MP; Weiser: Eukrasian Dosis III 90 je 3 s über 30 s, 400 MP, Dosis III 400 MP (Spielblätter über xivapi,
-06.11.2026). Gilt nur auf einem Ziel, das die Restzeit überlebt; stirbt es vorher, ist keine Erneuerung zu sparen. Die
+(D seine Dauer) und erspart im Mittel (D − R)/D eines späteren Füllers. Der GCD bliebe ohne ihn leer; über den Kampf
+fällt damit ein GCD mehr. Seine MP-Bilanz gegen den leeren GCD hat drei Posten: die MP des DoT jetzt, abzüglich
+(D − R)/D der ersparten Erneuerung, zuzüglich (D − R)/D der MP des Füllers, der im Stand an ihre Stelle tritt. Bei
+gleichen MP kostet der frühe DoT also immer die vollen MP eines GCD und bringt (D − R)/D eines Füllers. Je MP ist er
+damit für jedes R über 0 schlechter als der Füller im Stand, um den Faktor (D − R)/D; er lohnt, solange die MP nicht
+gebraucht werden. Die Restzeit begrenzt nur den Ertrag: Die Grenze R ≤ D/2 heißt „mindestens ein halber Füller je
+GCD-Kosten“, ein gesetzter Mindestertrag, kein Gleichstand. Beispiel Astrologe mit R = 15 s: 400 MP für 15/30 × 270 =
+135 Potenz, wo ein Fall Malefic im Stand 270 für dieselben 400 MP bringt. Astrologe: Combust III 70 je 3 s über 30 s,
+400 MP, Fall Malefic 270, 400 MP; Weiser: Eukrasian Dosis III 90 je 3 s über 30 s, 400 MP, Dosis III 400 MP
+(Spielblätter über xivapi, 06.11.2026; Job-Guide Astrologian und Sage, 16.12.2026).
+*Offen, mit Preis* (TODO, „Heiler: Ein DoT vor seiner Zeit – MP statt Restzeit, Gelehrter“): Die Restzeit trennt die
+Fälle nicht nach dem, woran es hängt. Sind die MP nicht knapp, verliert der Astrologe mit R zwischen 15 und 30 s je
+Lauf-GCD bis zu 135 Potenz, weil der GCD leer bleibt. Sind sie knapp (eine Wiederbelebung zu 2400 MP steht an), gibt
+er mit R unter 15 s 400 MP für höchstens einen Füller aus, die der Heilung fehlen. Konstruktion: Maß ist der MP-Stand
+des Heilers gegen seinen Bedarf (Wiederbelebung, Heilung bis zur nächsten Erholung), die Restzeit nur der Ertrag; zu
+bauen gegen Konzept 07 und 11. Gilt nur auf einem Ziel, das die Restzeit überlebt; stirbt es vorher, ist keine Erneuerung zu sparen. Die
 Füllheilung („Use GCD heals when there's nothing else to do", Konzept 07) läuft erst, wenn kein Angriffs-GCD geht; heilen
 würde sie, solange das Minimum der Gruppe unter ihrer Linie liegt – dann tritt der DoT zurück, Sicherheit vor Schaden.
 Die Bedingung steht einmal, `CustomRotation.DotWorthWhileCastBlocked`; der DoT-Planer (`DotPlanner`, wann im Stand
@@ -606,13 +702,19 @@ erneuert wird) bleibt unberührt.
 | Weiser | Phlegma, im Laufen auch die letzte Ladung; Toxikon; Eukrasia mit Eukrasian Dosis vor ihrer Zeit nach „Ein DoT vor seiner Zeit“ | Eukrasian Dosis vor ihrer Zeit (A603) |
 | Astrologe | Lightspeed, im Laufen beide Ladungen („Use both stacks of Lightspeed while moving", ab Werk an); Combust vor seiner Zeit nach „Ein DoT vor seiner Zeit“ | Combust vor seiner Zeit (A603) |
 | Schwarzmagier | Triplecast im Laufen; Paradox, Firestarter, High Thunder zur Erneuerung; Xenoglossy oder Foul vor Scathe | Xenoglossy oder Foul vor Scathe (A602) |
-| Beschwörer | Ruin IV, Titans Edelsteine, Slipstream mit Swiftcast (Konzept 14) | deckt sich |
+| Beschwörer | Ruin IV und Titans Edelsteine (Topaz Rite). Swiftcast gehört nicht dazu, weil der Beschwörer damit wiederbelebt; Slipstream oder Ruby Rite mit Swiftcast nur hinter Upstreams Option „Swiftcast for movement uptime“, ab Werk aus, die ausdrückliche Wahl eines Spielers, der Schaden vor Wiederbelebung stellt (Konzept 14) | deckt sich, Option ab Werk aus |
 | Rotmagier | Dualcast-Folge; ohne Dualcast Acceleration, Grand Impact, Enchanted Reprise | deckt sich |
 | Piktomant | Hämmer, Holy in White, Comet in Black (`PaintWhileMoving`) | deckt sich |
 | Blaumagier | die Wertregel wählt unter den Zaubern, die gerade wirkbar sind (Konzept 01) | deckt sich durch die Struktur |
 
 Die Regel steht je Job, weil die Sofort-GCDs und ihre Ressourcen je Job verschieden sind; zentral ist nur die
-Bedingung. Eine Gruppenstufe dazwischen bleibt leer: Weder die Heiler noch die Magier teilen einen Sofort-GCD.
+Bedingung. Auf der Stufe der Heiler steht eine Regel: Alle vier haben ihren DoT als Sofort-GCD (Dia, Biolysis, Combust,
+Eukrasian Dosis), und er geht vor seiner Zeit nach „Ein DoT vor seiner Zeit“, wo kein stärkerer Sofort-GCD da ist.
+Angewandt wird sie beim Weißmagier (nach den Lilien), Weisen und Astrologen. Beim Gelehrten ist Ruin II (220) stärker
+als die frühe Biolysis, außer in deren letzten rund 9 s: Früh gesetzt bringt sie (30 − R)/30 × 320 (Broil IV 320), mehr
+als 220 erst für R unter 9,4 s (Job-Guide Scholar, 16.12.2026). Dort erneuert meist der DoT-Planer ohnehin; der Preis ist
+höchstens rund 70 Potenz je Lauf-GCD (offen im selben TODO). Die Stufe der Magier bleibt leer: Sie teilen keinen
+Sofort-GCD.
 
 ---
 
@@ -650,8 +752,11 @@ gewählt ist. Vor `CanUse` lasen zwei Rotationen:
 - *ChurinDRK:* der Abstand zum Ziel von Disesteem im Burst. Leer galt „weiter als 3 Yalm“, und Disesteem ging beim
   ersten Anlass an den Kombo-Bedingungen vorbei.
 
-Beide meinen das Ziel, das die Aktion träfe; bei einem Sprung auf den Gegner und einer Linie vom Spieler ist das das
-aktuelle Ziel (`CurrentTarget`). Behoben ohne Richtungsentscheidung: Die Stellen lesen `CurrentTarget` (A936).
+Beide meinen das Ziel, das die Aktion träfe. Vor `CanUse` ist es nicht bekannt; als Näherung lesen die Stellen das
+aktuelle Ziel (`CurrentTarget`), behoben ohne Richtungsentscheidung (A936). Bei mehreren Gegnern kann die Zielwahl ein
+anderes nehmen – bei einer Linie das, dessen Linie die meisten trifft (C3, „Die Gestalt der Zählung im Zielsystem“),
+bei Crimson Cyclone (Kreis von 5 Yalm um das Ziel) das mit den meisten Gegnern im Kreis; dann gilt der Abstand zum
+aktuellen Ziel, nicht zu dem der Aktion. Disesteem ist eine Linie von 10 Yalm (Job-Guide Dark Knight, 16.12.2026).
 
 **Pause im Kampf** (`CustomRotation.InCombatPause`): im Kampf, kein Gegner in 25 Yalm. Die allgemeine
 Hälfte der Pausenregel; was ein Job in der Pause wirkt, ist seine Regel (Konzept 14, „Pausen und
