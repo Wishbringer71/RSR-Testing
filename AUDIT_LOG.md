@@ -32990,6 +32990,59 @@ eine Spieltatsache, Rechnung oder Archivstelle trägt, an der Primärquelle gepr
   consolegameswiki; kein Code des Forks gelesen; keine Laufzeitbeobachtung. Die Berichtigungen hat kein zweiter Leser
   gesehen.
 
+### A1095 · Alle Konzepte einzeln auf Fehler geprüft, Schritt 1: Konzept 03, Teil 6 (17.12.2026)
+
+Fortsetzung von A1094. Abschnitt K03e von Konzept 03 (Zeilen 2979–3461 des Stands 1076e2022: ein Kampf, der vor dem
+Laden begann, dynamische Rotation, bereit, aber nicht genutzt, Bewegungsaktionen). Der Bericht nennt 26 Befunde
+(1 hoch, 9 mittel, 16 niedrig). Jeden habe ich am Konzepttext und, wo er eine Spieltatsache, Rechnung oder Archivstelle
+trägt, an der Primärquelle geprüft; alle trugen und sind eingearbeitet (30 Ersetzungen).
+
+- *Bauart:* wie A1089. Offen mit Preis und Konstruktion, je ein TODO-Punkt unter „Offene Arbeit“: „Dynamische Rotation:
+  Ausweg in anhaltender Selbstsperre, Ausnahmen ohne Grund, abgeschaltete Aktionen“, „Bereit, aber nicht genutzt: ‚not
+  asked‘ trennt Nichtfragen und Ablehnung nach CanUse nicht“, „Bewegungsaktionen: Landepunkt oder Weg, Spieler in der
+  Fläche, Rand des Netzes, Sprung auf ein Ziel, Ort ohne Kandidaten“, „Fernangriff nach einem Sprung: Unmend, Sprung
+  nach vorn ohne Nahkampf, Hell's Ingress“, „Kampf vor dem Laden: GCD-Fassung, Trankregel, fremde Rotationen mit
+  direktem Vergleich“; Quasar im bestehenden Punkt „Blaumagier: geteilte Abklingzeiten, Rückstoß und Schaden über Zeit
+  im Fenster“ ergänzt.
+- *Hoch:* Die Regel „Raster von The Balance“ (Ebene alle) galt ohne Einschränkung und widersprach Konzept 12 und A974:
+  Ohne Raidbuff anderer Mitglieder (allein, Tiefe Gewölbe) fiel Searing Light bei Abklingzeit fünfmal 17 bis 32 s vor
+  Sol-Bahamut und deckte die Phase höchstens 3 s. Berichtigt: Das Raster gilt, wo andere Mitglieder in diesem Kampf
+  Raidbuffs setzen; sonst liegt der eigene Buff in der eigenen Burstphase. „Mehr bringt“ heißt jetzt „mehr Schaden
+  bringt“, belegt durch Modell oder Messung; Sicherheitsregeln fallen nicht darunter.
+- *Rechnungen und Messungen berichtigt:* D2 kostet einen GCD je Auslösung, nicht je Sperre; in einer anhaltenden
+  Sperre bleibt etwa jeder zweite Platz leer [Schätzung]. R2 verlangt jetzt höchstens einen leeren GCD und misst den
+  Abstand zweier Zeilen „instead of none“. D2 ist gemessen (16-mal in sieben Sitzungen vom 21. bis 25.11.2026,
+  spätestens nach 5,4 s); die 5,4 s sind nicht erklärt. „Auf eine Sekunde genau“ war falsch (bis 1,5 s). Die Zeiten
+  aus A824 und A867 stehen auf zwei Nullpunkten. Schachmatt ist nicht erklärt, statt einer Schätzung über Gruppe 16.
+  Doppelschach hatte eine Ladung bereit, nicht volle Ladungen.
+- *Spieltatsachen berichtigt:* „Technischer Schritt“ heißt im deutschen Client Komplexe Choreographie (15998).
+  „Wut“ ist kein Name im deutschen Blatt; welche Aktion das Archiv meinte, ist nicht bestimmbar. LogMessage 579 heißt
+  „Cannot execute at this time.“, ein Grund des Augenblicks. Das Beispiel des Kombo-Bruchs nennt jetzt Gyofu (240,
+  +5 Kenki) statt Gekko, mit dem Preis, dass der Ausweg den Kombo-Beginn wiederholt. Die festen Sprünge im PvP sind
+  vollständig (En Avant 10, Smudge 15, Epicycle 15, Hell's Ingress 15, Elusive Jump 15 rückwärts); PvP-Elusive Jump
+  (29494) trägt `AffectsPosition` nicht. Hell's Ingress schaltet Harpe frei wie Elusive Jump Piercing Talon.
+- *Widersprüche und Lücken benannt:* Landepunkt oder Weg; der Spieler in einer Fläche; der letzte halbe Yalm vor der
+  Kante; ein Sprung auf ein Ziel ungeprüft mit unbelegter Prämisse; zwei Endpunkte für den Rücksprung; Ort am Boden ohne
+  Kandidaten; Unmend ohne Typ; ein Sprung nach vorn ohne Nahkampf; „not asked“ für zwei Lagen; Ausnahmen für
+  Beastmaster, Inhaltsrotationen und PvP ohne Grund, beim Blaumagier der ganze Job statt zweier Aktionen; abgeschaltete
+  GCDs im Ausweg. Die Falsifikation des Kampfs vor dem Laden nannte nur einen Messweg und steht jetzt als tragende
+  Annahme mit Vorhersage; die Liste der Abläufe unter D2 ist tragende Annahme A3, Perfect Balance ungeprüfter Kandidat.
+  „4 von 4“ ist eine Annahme über seine Mitschnitte, nicht über alle Inhalte. D1 kostet einen Druck je Aktion und Ziel
+  und lässt Bodenziele aus.
+- *Inhalt statt Verweis:* die Ladungsprüfung mit fremder Gruppendauer (Gleißender Schein 120 s länger, Sol-Bahamut 29 s
+  später; Upstream 14b907736, seither nur für Aktionen mit mehr als einer Ladung).
+- *Quellen, am 17.12.2026 selbst gelesen:* xivapi v2, LogMessage 579; Action 15998, 3624, 18324, 18325, 29494, 29430,
+  39210, 24401, 24386, 7481, 36963 (deutsche und englische Blätter). Konzept 12, Zeilen 16–17 und 153; Archiv A824,
+  A867, A957, A973, A974. Die übrigen Angaben des Berichts habe ich nicht selbst nachgelesen.
+- *Für Schritt 3 vorgemerkt:* ob `CombatElapsedLessGCD` und die Trankregel einen Kampf mit unbekanntem Beginn erkennen;
+  welche fremden Rotationen `CombatTime` direkt vergleichen; ob der Ausweg abgeschaltete Aktionen oder Bedingungen mit
+  Einstellung übergeht; wie „not asked“ entsteht; welche Funktion (`IsDashSafe` oder `IsFixedDashSafe`) je Sprungart
+  läuft; ob `IsPointOnMesh` eine Toleranz hat und welche halbe Höhe die Abfrage nimmt; ob ein Sprung auf ein Ziel
+  geprüft wird; ob `check_movement_types.py` PvP misst (Konzept 25 sagt ja, der PvP-Elusive Jump hat kein Merkmal);
+  welchen Bewegungstyp Unmend trägt; was die Zielwahl ohne Kandidaten tut.
+- *Prüfgrad:* inhaltliche Prüfung am Text, Rechnungen nachgerechnet, Spieltatsachen an xivapi; kein Code des Forks
+  gelesen; keine Laufzeitbeobachtung. Die Berichtigungen hat kein zweiter Leser gesehen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

@@ -3353,7 +3353,9 @@ GCD-Tabelle der Spur macht ihn messbar.
 - *Wer davon liest:* `CombatElapsedLess` und `CombatElapsedLessGCD` in den Rotationen (Opener: Perfect Balance unter 3 s
   beim Monk, Bunshin ab 5 s beim Ninja, Arcane Circle beim Schnitter, die ersten GCDs bei Krieger, Dunkelritter,
   Weißmagier, Samurai); direkte Vergleiche mit `CombatTime` bei Piktomant, Schwarzmagier (auch der Trank in den ersten
-  Sekunden) und Maschinist; die Minutenlogik (`IsEvenMinute`, nur eine fremde Rotation).
+  Sekunden) und Maschinist; die Trankregel der Lernphase („Arzneien“: Die Tinktur wartet im ersten Burst des Zugs, im
+  Countdown und solange ein Opener-Trank noch wirken würde); die Minutenlogik (`IsEvenMinute`, nur eine fremde
+  Rotation).
 - *Optionen:* (0) belassen. (A) Ein Kampf, der beim Laden schon lief, hat einen unbekannten Beginn: Keine Frage nach
   „früh im Kampf“ ist dann wahr, die Kampfzeit zählt ab dem Laden. (B) Den Beginn schätzen, etwa aus der Zeit der Instanz
   – nur in Instanzen, und dort liegt der Zug nicht am Beginn der Instanz. (C) Die Kampfzeit auf einen festen großen Wert
@@ -3365,7 +3367,9 @@ GCD-Tabelle der Spur macht ihn messbar.
   ist wieder ein bekannter.
 - *Umsetzung:* `DataCenter.CombatStartUnknown` wird beim ersten Bild nach dem Laden gesetzt, wenn schon Kampf herrscht, und
   endet mit dem Kampf. `CombatElapsedLess` antwortet dann „nein“; die direkten Vergleiche in `PCT_Reborn`, `BLM_Reborn`
-  und `MCH_Reborn` fragen `CombatElapsedLess`. Drei Leser rechnen mit dem Abstand zum Beginn und lassen ihn in diesem
+  und `MCH_Reborn` fragen `CombatElapsedLess`. Nach Wahl A muss auch `CombatElapsedLessGCD` „nein“ antworten, und die
+  Trankregel der Lernphase darf einen Kampf mit unbekanntem Beginn nicht als ersten Burst des Zugs zählen; beides nennt
+  die Umsetzung nicht (offen, „Kampf vor dem Laden: GCD-Fassung, Trankregel, fremde Rotationen mit direktem Vergleich“). Drei Leser rechnen mit dem Abstand zum Beginn und lassen ihn in diesem
   Kampf aus: Die Länge des Kampfs gilt dem nächsten Zug im Gebiet nicht als „letzter Zug“ (`LastPullTime` 0, wie ohne
   Zug), der zweite Burst dieses Kampfs prägt nicht die Trankplanung des Gebiets, und die Tankbuster-Abstände zählen den
   Abstand vom Beginn zum ersten Treffer nicht mit (ein einzelner Treffer sagt dann keinen nächsten vorher, wie ohne
@@ -3376,9 +3380,16 @@ GCD-Tabelle der Spur macht ihn messbar.
   noch keine Rotation, deren GCDs die Zeile „combat started“ nennen könnte (06.12.2026, 16:03:58: die Zeile ohne
   „GCDs recast/cast“). Sie sagt dann „GCD table follows once a rotation is loaded“, und das erste Bild mit Rotation schreibt
   „combat GCDs … s into the fight, once a rotation loaded; GCDs recast/cast …“ (`OwnSpeed`).
-- *Falsifikation:* Kein Defekt? Widerlegt am Code: Der Beginn ist der Moment des Ladens. Option falsch? Eine fremde
-  Rotation, die `CombatTime` direkt vergleicht, rechnet weiter ab dem Laden; das bleibt ihr Stand. Ausgeliefert, und
-  nichts ändert sich? Möglich, weil das Laden mitten im Bosskampf selten ist; gemessen an der Spurzeile.
+- *Falsifikation:* Kein Defekt? Widerlegt am Code: Der Beginn ist der Moment des Ladens. Option falsch? Nein: Die
+  Regel kostet in einem Kampf mit bekanntem Beginn nichts und nimmt im anderen nur den Opener und den Trank „zum Zug“.
+  Eine fremde Rotation, die `CombatTime` direkt vergleicht, rechnet weiter ab dem Laden und spielt dann ihren Opener
+  mitten im Kampf. Sie auf `CombatElapsedLess` umzustellen verlangt keine Richtungsentscheidung, wie bei `PCT_Reborn`,
+  `BLM_Reborn` und `MCH_Reborn`; einen Grund, sie auszulassen, nennt das Konzept nicht. *Offen, mit Preis* (TODO,
+  „Kampf vor dem Laden: GCD-Fassung, Trankregel, fremde Rotationen mit direktem Vergleich“): Konstruktion – alle Leser der Kampfzeit, die GCD-Fassung und die Trankregel eingeschlossen, antworten für
+  einen Kampf mit unbekanntem Beginn wie A. Preis bis dahin: In diesen Fällen kommen Opener oder Trank mitten im Kampf.
+  Ausgeliefert, und nichts ändert sich? Im Normalfall gewollt. *Tragende Annahme:* Der Kampfstatus beim Laden zeigt den
+  laufenden Kampf. *Vorhersage:* Nach einem Laden mitten im Kampf steht „combat joined at plugin load“ in der Spur, und
+  in diesem Kampf folgt kein Opener-Trank.
 
 ## Dynamische Rotation: geht eine Aktion nicht, kommt eine Alternative
 
@@ -3398,15 +3409,25 @@ eine verbesserung gegen the balance zu bekommen und schneller auf situationen re
 burstphasen beschädigt werden, ist das doch eher kontraproduktiv“. *Gemessen (Upload 20.11.2026, 22 Puppenkämpfe, 19
 Jobs, Build 4f9790fd4 mit D1 und D2):* D1 sperrte keine Aktion (keine Zeile „left out until the game takes it“), D2 griff
 nie (keine Zeile „instead of none“). Die vier gemessenen Schäden an Burstfenstern (A957) hatten andere Ursachen: Wildfire
-nur vor Full Metal Field (Upstream, 02805766b, 2025), die Ladungsprüfung mit fremder Gruppendauer (Upstream, 14b907736,
-2025), die Mana-Schwelle des Rotmagiers nach verstrichener statt verbleibender Zeit (Upstream, 5dd3dac18, 2025) – und
+nur vor Full Metal Field (Upstream, 02805766b, 2025); die Ladungsprüfung, die Gleißender Schein nach dem Jobwechsel
+120 s länger hielt als das Spiel, weil die Gruppe noch die 240 s Gesamtdauer der Ley-Linien trug, und Sol-Bahamut wartete
+29 s darauf (Upstream, 14b907736, 2025; seither gilt die Prüfung nur für Aktionen mit mehr als einer Ladung); die
+Mana-Schwelle des Rotmagiers nach verstrichener statt verbleibender Zeit (Upstream, 5dd3dac18, 2025) – und
 Searing Light an die eigene Solar-Phase gebunden (Fork, Konzept 12) auf der Annahme, der Buff falle mit Solar ohnehin
 zusammen. *Urteil:* D1 und D2 sind nicht die Ursache; sie haben am 20.11. nichts verändert. Der Fehler lag in der
-Bindung eines Gruppen-Buffs an eine eigene Phase, ohne sie gegen The Balance zu rechnen: Sie hielt den Buff,
-sobald die Zeitgeber auseinanderliefen. *Die Regel daraus (Ebene alle):* Die Grundlage jedes Burstfensters ist das
-Raster, das The Balance nennt – Buffs der Gruppe bei Abklingzeit, eigene Abklingzeiten nicht verschoben. Eine lagebezogene
-Abweichung (warten, binden, vorziehen) ist erst erlaubt, wenn ein Modell über den Kampf belegt, dass sie mehr bringt als
-das Raster, und nur für die Lage, die das Modell zeigt (Bewegung, Pause, Tod, zweiter Spieler desselben Jobs). Der
+Bindung eines Gruppen-Buffs an eine eigene Phase in einem Kampf, in dem andere Mitglieder Raidbuffs setzten, ohne sie
+gegen The Balance zu rechnen: Sie hielt den Buff, sobald die Zeitgeber auseinanderliefen. *Die Regel daraus (Ebene
+alle):* Wo andere Mitglieder in diesem Kampf Raidbuffs setzen, ist die Grundlage jedes Burstfensters das Raster, das
+The Balance nennt – Buffs der Gruppe bei Abklingzeit, eigene Abklingzeiten nicht verschoben. Wo kein anderes Mitglied
+einen Raidbuff setzt (allein, Tiefe Gewölbe, eine Gruppe ohne Raidbuff), gibt es kein Raster; dort liegt ein eigener
+Buff in der eigenen Burstphase. Grund (A974): Am 23.11.2026 fiel Searing Light in Pilgers Pfad, ohne Raidbuff eines
+anderen, bei Abklingzeit fünfmal 17 bis 32 s vor Sol-Bahamut; ein Buff von 20 s deckte die Phase von 15 s höchstens 3 s
+oder gar nicht (Konzept 12). Der Fehler vom 20.11. war die Bindung an die eigene Phase in einem Raster, der vom 23.11. das
+Raster ohne Gruppe. Jede andere lagebezogene Abweichung (warten, binden, vorziehen) ist erst erlaubt, wenn ein Modell
+oder eine Messung über den Kampf belegt, dass sie in ihrer Lage mehr Schaden bringt als diese Grundlage, und nur für die
+Lage, die der Beleg zeigt (Bewegung, Pause, Tod, zweiter Spieler desselben Jobs). Eine Sicherheitsregel, die Schaden
+kostet (Swiftcast für die Wiederbelebung, die Trankregel der Lernphase), fällt nicht darunter: Weniger Schaden aus ihr
+ist gewollt. Der
 Abgleich je Job gegen das Raster ist geführt (Konzept 14, „Seine These vom 20.11.2026“, A967). *Gegenthese 1 („feste Folgen
 wie bei The Balance wären besser“):* Sie hätten die drei Upstream-Fehler ebenso, wo sie falsch geschrieben sind, und sie
 reagieren nicht auf Bewegung, Pausen und Tode, für die The Balance selbst Ausnahmen beschreibt. Widerlegt als
@@ -3424,7 +3445,8 @@ Regel für jede neue und jede angefasste Bindung, nicht nur für Searing Light.
   - *D1, das Spiel lehnt ab, RSR nicht:* `CanUse` fragt das Spiel nur nach einigen Gründen und ohne Ziel
     (`BadStatusAction`: nicht gelernt, falscher Job, hier nicht nutzbar, keine Ladung). Gründe wie Statusbann (581,
     etwa Pacification gegen Waffenfertigkeiten), Sichtlinie oder Reichweite aus Sicht des Spiels (562, 566) oder „kann
-    nicht ausgeführt werden“ am Ziel (579) sieht es erst beim Drücken. `RSCommands` drückt, `UseAction` liefert „nein“;
+    gerade nicht ausgeführt werden“ (579, „Cannot execute at this time.“, ein Grund des Augenblicks) sieht es erst beim
+    Drücken. `RSCommands` drückt, `UseAction` liefert „nein“;
     ohne D1 schriebe das nur ein Debug-Protokoll, und im nächsten Frame wählte die Rotation dieselbe Aktion wieder – ohne
     Ende.
   - *D2, die Rotation sperrt sich selbst:* Bedingungen einer Rotation sind teils Vorlieben (Samurai: kein Kombo-Schlag
@@ -3446,32 +3468,54 @@ Regel für jede neue und jede angefasste Bindung, nicht nur für Searing Light.
   eine Spielabfrage je gefragter Aktion (code.md, „Struktur und Kosten“) und deckt D2 nicht. Verworfen.
 - *D1, Sperre nach Ablehnung (gewählt):* Liefert `UseAction` „nein“ und nennt das Spiel für Aktion und Ziel einen Grund,
   ist die Aktion für dieses Ziel gesperrt; `CanUse` fragt das Spiel nur für gesperrte Aktionen, und sobald es 0 sagt,
-  ist die Sperre weg. Kein fester Zeitraum: Das Spiel sagt, wann es wieder geht. Ohne Grund (0 beim Nachfragen, etwa
+  ist die Sperre weg. Kein fester Zeitraum: Das Spiel sagt, wann es wieder geht. D1 gilt für Aktionen mit Ziel;
+  Bodenziele lässt es aus, dort meldet der Server die Ablehnung („Was das Spiel hier ablehnt“). Ohne Grund (0 beim Nachfragen, etwa
   Zeitpunkt) sperrt RSR nicht. Die Spurzeile dazu („refused by the game without a reason“) steht je Aktion und Ziel
   einmal je Kampf (A957): Am 20.11.2026 waren es 5.523 der 6.521 Zeilen einer Sitzung, fast jede Aktion bei ihrem
   ersten Druck, und damit ein Zeitpunkt, kein Befund.
-- *D2, Ausweg aus dem Leerlauf (gewählt):* Steht der GCD länger als einen GCD frei (dieselbe Strecke, die
+- *D2, Ausweg aus dem Leerlauf (gewählt; gemessen in sieben Sitzungen vom 21. bis 25.11.2026: 16-mal gegriffen,
+  spätestens nach 5,4 s – mehr als zwei GCDs von 2,5 s; welcher Job und welche zentrale Prüfung das hielt und ob die
+  gewählten GCDs richtig waren, ist nicht ausgewertet, A973):* Steht der GCD länger als einen GCD frei (dieselbe Strecke, die
   `GcdIdleWatch` misst) und wählt die Rotation keinen, fragt RSR die eigenen Schadens-GCDs der Rotation (mit im
   Wirktext genannter Potenz) ohne deren eigene Bedingungen (`ActionCheck`, `RotationCheck`), aber mit jeder zentralen
   Prüfung (Ziel, Reichweite, Blick, Kanal, Bewegung, Rudel, Wiederbelebungsschutz, Spielstatus) und nimmt den mit der
   höchsten genannten Potenz, den das Spiel für sein Ziel annimmt. Im nächsten GCD fragt RSR wieder zuerst die Rotation.
+  Was mit einer Aktion geschieht, die der Spieler abgeschaltet hat, und mit einer Bedingung, die eine Einstellung der
+  Rotation liest, sagt die Liste der zentralen Prüfungen nicht; nach dem Wortlaut übergeht der Ausweg beides und kann
+  gerade einen abgewählten GCD als den stärksten nehmen. *Offen, mit Preis* (TODO, „Dynamische Rotation: Ausweg in anhaltender Selbstsperre, Ausnahmen ohne Grund, abgeschaltete Aktionen“): Konstruktion – der Ausweg
+  nimmt nur GCDs, die der Spieler nicht abgeschaltet hat, und eine Bedingung, die eine Einstellung liest, gilt weiter;
+  übergangen werden nur Vorlieben der Rotation ohne Schalter.
 - *D2 nicht:* solange ein Ablauf läuft, den ein fremder GCD zerstört (Mudra, Ten Chi Jin, Standard und Technical Step),
   und solange die Rotation auf einen gesendeten Schritt wartet (`WaitingForActionUpdate`: Unter ihm hält `GCD()` mit
   Absicht, und D2 höbe den Halt sonst auf; beim Ninja greift D2 dort ohnehin nicht, weil jeder Mudra die Abklingzeit der
   Waffenfertigkeiten von 0,5 s mit auslöst und damit die Leerlaufstrecke beendet, Action 2259 und 18805, xivapi v2,
   12.12.2026; A1052),
   bei begrenzten Jobs (Blaumagier: Final Sting und Self-destruct tragen die höchste Potenz und kosten das Leben;
-  Beastmaster, Inhaltsrotationen), in PvP, und solange eine Wiederbelebung als nächste Aktion ansteht.
+  Beastmaster, Inhaltsrotationen), in PvP, und solange eine Wiederbelebung als nächste Aktion ansteht. Für Beastmaster,
+  Inhaltsrotationen und PvP nennt das Konzept keinen Grund; nach seiner Vorgabe vom 13.11.2026 bleibt eine Einschränkung
+  in PvP nur, wenn sie technisch nötig ist. Beim Blaumagier trifft der Grund zwei Aktionen, die Ausnahme den ganzen Job;
+  das Merkmal steht im Wirktext („incapacitating self“). *Offen, mit Preis* (TODO, „Dynamische Rotation: Ausweg in anhaltender Selbstsperre, Ausnahmen ohne Grund, abgeschaltete Aktionen“): Konstruktion – der Ausweg
+  nimmt keine Aktion, die den Wirker kampfunfähig macht, statt den Job auszunehmen; für Beastmaster, Inhaltsrotationen
+  und PvP der technische Grund oder D2. Preis bis dahin: Dort bleibt eine Selbstsperre der Rotation bis zu ihrem Ende
+  ein Stillstand; am 21.11.2026 stand der Beastmaster 18 s ohne Horn (A973).
 
 **Abwägung im Kampf (SWOT)**
 - *D1:* Stärke – nach einer Ablehnung kommt im nächsten Frame die nächste Aktion statt Auto-Attacke bis zum Ende der
-  Ursache. Schwäche – ein Druck je Ursache geht verloren. Bedrohung – das Spiel nennt einen Grund, der im nächsten Frame
+  Ursache. Schwäche – ein Druck je Aktion und Ziel geht verloren; ein Statusbann gegen Waffenfertigkeiten kostet einen
+  Druck je Waffenfertigkeit. Bedrohung – das Spiel nennt einen Grund, der im nächsten Frame
   schon weg ist; dann prüft `CanUse` neu und lässt die Aktion zu. Chance – die Spur zählt, wie oft das Spiel
   ablehnt.
-- *D2:* Stärke – ein Stillstand kostet höchstens einen GCD statt bis zum Ende der Selbstsperre (beim Samurai 28 s).
-  Schwäche – der Ausweg kennt Kombos und Leisten nicht; er nimmt einen GCD, den die Rotation an dieser Stelle nicht
-  gewollt hätte (etwa Gekko mit 10 Kenki Überlauf). Ein verlorener GCD wiegt mehr als jeder Überlauf einer Leiste: Ein
-  Kombo-Schlag trägt ein Vielfaches der Potenz von 10 Kenki. Bedrohung – eine Rotation, die absichtlich keinen GCD wählt;
+- *D2:* Stärke – in einer Selbstsperre kommt nach einem leeren GCD ein Schadens-GCD, statt dass bis zum Ende der
+  Sperre keiner kommt (beim Samurai 28 s). Ein GCD ist dabei die Untergrenze des Verlusts je Auslösung: Jede Auslösung
+  verlangt erneut, dass der GCD länger als einen GCD frei steht, und hält die Sperre an, füllt D2 etwa jeden zweiten
+  GCD-Platz [Schätzung: beim Samurai mit 2,18 s GCD rund sechs von 13 Plätzen in 28,3 s leer]. Schwäche – der Ausweg
+  kennt Kombos und Leisten nicht; er nimmt einen GCD, den die Rotation an dieser Stelle nicht gewollt hätte: Nach der
+  ersten genannten Potenz steht Gyofu (240, +5 Kenki) vor Gekko, Kasha und Yukikaze (je 160), und in einer anhaltenden
+  Sperre wiederholt der Ausweg den Kombo-Beginn, ohne Sen aufzubauen (Wirktexte 36963 und 7481, xivapi, 17.12.2026).
+  Ein verlorener GCD wiegt trotzdem mehr als ein Überlauf einer Leiste: Ein Kombo-Schlag trägt ein Vielfaches der
+  Potenz von 10 Kenki (Shinten 250 für 25 Kenki). *Offen, mit Preis* (TODO, „Dynamische Rotation: Ausweg in anhaltender Selbstsperre, Ausnahmen ohne Grund, abgeschaltete Aktionen“): Ob der Ausweg in einer
+  anhaltenden Sperre ohne neue Wartezeit weiterläuft, wägt das Konzept nicht ab; Preis bis dahin: etwa jeder zweite
+  GCD-Platz der Sperre bleibt leer. Bedrohung – eine Rotation, die absichtlich keinen GCD wählt;
   RSRs absichtliche Pausen sind zentrale Prüfungen (Blick, Kanal, Bewegungssperre, Wiederbelebung) und bleiben, und eine
   Rotation, die auf einen gesendeten Schritt wartet, meldet das selbst (`WaitingForActionUpdate`, Upstream 207d2414c);
   D2 hält dann.
@@ -3481,7 +3525,7 @@ Regel für jede neue und jede angefasste Bindung, nicht nur für Searing Light.
 - (1) *Kein Defekt:* widerlegt für D2 am Mitschnitt (A923, A925). Für D1 lag kein Mitschnitt vor, weil RSR die
   Ablehnung ohne D1 nicht schrieb – tragende Annahme A1 („Tragende Annahmen“); die Spur misst sie.
 - (2) *Option falsch:* D2 nimmt einen GCD, der einen Ablauf zerstört. Abgedeckt sind die bekannten (Mudra, Ten Chi Jin,
-  Schritte); ein unbekannter zeigt sich in der Spur „dynamic rotation: … instead of none“.
+  Schritte). Ob die Liste vollständig ist, ist nicht widerlegt, sondern tragende Annahme A3.
 - (3) *Ausgeliefert, nichts ändert sich – warum?* Das Spiel lehnt nie ab, und keine Rotation sperrt sich; dann schreibt
   die Spur nichts, gewollt.
 
@@ -3490,7 +3534,7 @@ Regel für jede neue und jede angefasste Bindung, nicht nur für Searing Light.
 | # | Vorgabe | prüfbares Kriterium | Ort | Beleg | Messweg |
 |---|---|---|---|---|---|
 | R1 | Geht etwas nicht, kommt eine Alternative (19.11.) | nach einer Ablehnung durch das Spiel wird die Aktion bis zur Annahme nicht mehr gewählt | D1 | statisch | „dynamic rotation: … refused by the game“ |
-| R2 | dieselbe | kein Leerlauf über einen GCD, wenn das Spiel einen Schadens-GCD annimmt | D2 | statisch | „dynamic rotation: … instead of none“, keine „gcd idle“-Zeile über zwei GCDs |
+| R2 | dieselbe | nach höchstens einem leeren GCD ein Schadens-GCD, sofern das Spiel einen annimmt und keine zentrale Prüfung hält | D2 | statisch | „dynamic rotation: … instead of none“; zwischen zwei solchen Zeilen derselben Sperre höchstens zwei GCD-Längen |
 | R3 | Sicherheit vor Schaden | jede zentrale Prüfung gilt auch im Ausweg | D2 | Code | – |
 | R4 | Alle Jobs (Universell zuerst) | an einer Stelle für jede Rotation | `BaseAction`, `CustomRotation_Invoke` | Code | Zeilen bei mehreren Jobs |
 
@@ -3498,7 +3542,12 @@ Regel für jede neue und jede angefasste Bindung, nicht nur für Searing Light.
 - A1: `UseAction` liefert „nein“ nur bei einer echten Ablehnung, nicht bei einem Zeitproblem. Gesperrt wird nur, wenn
   das Spiel beim Nachfragen einen Grund nennt; sonst schreibt die Spur die Ablehnung ohne Sperre.
 - A2: Was der Wirktext als erste Potenz nennt, ordnet die Schadens-GCDs eines Jobs hinreichend. [Schätzung: für einen
-  Ausweg, der nur nach einer Selbstsperre greift, genügt das; der Kombo-Zuschlag fehlt in der Ordnung.]
+  Ausweg, der nur nach einer Selbstsperre greift, genügt das; der Kombo-Zuschlag fehlt in der Ordnung.] Preis: In einer
+  anhaltenden Sperre wiederholt der Ausweg den Kombo-Beginn mit der höchsten ersten Potenz.
+- A3: Die Liste der Abläufe, die ein fremder GCD zerstört oder verfälscht (Mudra, Ten Chi Jin, Schritte), ist
+  vollständig. Ungeprüfter Kandidat: Perfect Balance – ein fremder GCD verbraucht einen Stapel und setzt ein Chakra
+  nach der Form, die er wechselt, nicht nach dem Blitz, den die Rotation plante [Schätzung]. Lauf: jede Zeile „instead
+  of none“ unter einem laufenden Ablauf.
 
 *Messweg:* „dynamic rotation: <Aktion> refused by the game on <Ziel> (<Grund>) - left out until the game takes it“,
 „dynamic rotation: <Aktion> taken again“, „dynamic rotation: <Aktion> instead of none - no GCD for <s> s“.
@@ -3529,11 +3578,17 @@ Crimson Cyclone und andere), weil sie Schaden sind; ausgenommen bleiben reine Be
 Sprünge ausnahm. Die Ursache stand erst im Mitschnitt: Der Sprung wählte eine fernere Puppe, und die Grenze für
 Sprungangriffe lehnte ihn nach `CanUse` ab, ohne dass die Zeile einen Grund sah (Konzept 18, „Welches Ziel ein Sprung
 nimmt“, A961). Eine Ablehnung nach `CanUse` erscheint in der Zeile als „not asked“: `CanUse` sagte zu, die Rotation nahm die Aktion danach nicht.
+Damit steht „not asked“ für zwei Lagen – nie gefragt, und gefragt, zugesagt, danach verworfen –, und die zweite ist
+gerade eine Sperre durch eine Prüfung, die die Zeile zeigen soll. *Offen, mit Preis* (TODO, „Bereit, aber nicht genutzt:
+‚not asked‘ trennt Nichtfragen und Ablehnung nach CanUse nicht“): Konstruktion – eine eigene Angabe für „zugesagt, nicht
+genommen“ mit der Zahl der Zusagen. Preis bis dahin: Ein fehlender Burst hinter einer Prüfung nach `CanUse` bleibt
+unerklärt, wie Sternensturz am 20.11.2026.
 
 - *Anlass:* Seine Puppensitzung vom 15.11.2026 (Build 9036b6874):
-  - Der erste Burst kam bei Tänzer, Maschinist und Rotmagier 40 bis 73 s nach Kampfbeginn: Technischer Schritt nach
-    40 s, Laufstabilisator und Wildfeuer nach 42 s, Ermutigen erst im dritten Kampf.
-  - Beim Maschinisten lief 30 s lang gar keine Ability, auch nicht Doppelschach mit vollen Ladungen.
+  - Der erste Burst kam bei Tänzer, Maschinist und Rotmagier 40 bis 73 s nach Kampfbeginn: Komplexe Choreographie
+    nach 40 s, Laufstabilisator und Wildfeuer nach 42 s, Ermutigen erst im dritten Kampf (Zeiten aus A824; A867 nennt
+    für dieselben Einsätze 44,3 s und 48,5 s, gezählt ab einem anderen Nullpunkt, den das Archiv nicht nennt).
+  - Beim Maschinisten lief 30 s lang gar keine Ability, auch nicht Doppelschach, von dem eine Ladung bereit stand.
   - Beim Beschwörer hielt die Abwehr an der Puppe Sol-Bahamut über `RadiantAegisDueBeforeDemi` 40 s zurück (behoben,
     A818).
   - Für die übrigen drei nannte die Spur keinen Grund, denn sie schrieb nur Entscheidungen der Abwehr.
@@ -3543,8 +3598,8 @@ nimmt“, A961). Eine Ablehnung nach `CanUse` erscheint in der Zeile als „not 
     Wildfeuer und Schachmatt kamen direkt nach dem zweiten Luftanker. Ausgeschlossen sind das Weben im Ganzen (88
     Abilities in 77 GCDs über den Kampf) und die offene Abwehrflagge: Nach „single defence open, nothing chosen" läuft
     die Wahl weiter zu `AttackAbility`. Erklärt (A867, A868): Den Laufstabilisator sperrte die Gruppe des Vorjobs bis
-    47,5 s, die Überhitzung folgt ihm (51,0 s). Schachmatt kam bei 53,4 s, seine Gruppe 16 lief nach dem Dunkelritter
-    bis 56,9 s [Schätzung: die Sperre lag in dieser Gruppe; die 3,5 s Abstand erklärt die Messung nicht]. Doppelschach
+    47,5 s, die Überhitzung folgt ihm (51,0 s). Nicht erklärt ist Schachmatt: Es kam bei 53,4 s, 3,5 s bevor seine
+    Gruppe 16 nach dem Dunkelritter (Salzige Erde) bei 56,9 s endete. Doppelschach
     *geklärt am 20.11.2026 (A968):* Die Hypothese, `MCH_Reborn` frage nach gesperrtem Schachmatt Doppelschach gar nicht,
     ist widerlegt. In der Puppensitzung nach dem Barden stand Doppelschach mit „refused ChargesKept 2043, AnimationLock
     1615“ in der Messzeile, nicht mit „not asked“: Die Rotation fragte, und `CanUse` hielt die letzte Ladung außerhalb
@@ -3556,9 +3611,10 @@ nimmt“, A961). Eine Ablehnung nach `CanUse` erscheint in der Zeile als „not 
 - *Ursache des späten ersten Bursts an der Puppe (A867):* keine Rotation, sondern der Jobwechsel. Abklinggruppen sind
   Nummern, die verschiedene Jobs für verschiedene Aktionen nutzen, und die Gruppe läuft beim Wechsel weiter. In der
   Puppensitzung vom 15.11.2026 endete die Gruppe der Burst-Aktion jedes betroffenen Jobs zu der Zeit, zu der die Aktion kam,
-  auf eine Sekunde genau (Schattenschemen 67,8 s gegen 67,0 s, Laufstabilisator 48,5 gegen 47,5, Komplexe Choreographie
-  44,3 gegen 43,3, Präparation und Ermutigen 67,2 und 73,4 gegen 67,2 und 73,4, Hissatsu: Senei 56,2 gegen 56,2,
-  Sternenmuse 21,8 gegen 20,9, Wut 19,6 gegen 18,1); die zweite kam pünktlich. RSR liest dieselbe Gruppe des Spiels und
+  auf höchstens 1,5 s genau (Schattenschemen 67,8 s gegen 67,0 s, Laufstabilisator 48,5 gegen 47,5, Komplexe
+  Choreographie 44,3 gegen 43,3, Präparation und Ermutigen 67,2 und 73,4 gegen 67,2 und 73,4, Hissatsu: Senei 56,2 gegen
+  56,2, Sternenmuse 21,8 gegen 20,9, eine im Archiv „Wut“ genannte Aktion 19,6 gegen 18,1 – das deutsche Blatt führt
+  keine Aktion dieses Namens, welche gemeint war, ist nicht bestimmbar); die zweite kam pünktlich. RSR liest dieselbe Gruppe des Spiels und
   hielt nichts zurück. Für Puppensitzungen nach einem Jobwechsel zählt der erste Burst erst, wenn die Gruppen des Vorjobs
   frei sind; die Messzeile nennt den Fall als `Cooldown:Recast`.
 - *Abdrift über den Kampf (A868):* Wo eine Fähigkeit länger bereit stand, lag es an der Rotation selbst und war gewollt:
@@ -3581,9 +3637,9 @@ nimmt“, A961). Eine Ablehnung nach `CanUse` erscheint in der Zeile als „not 
   wenig: Rollenaktionen haben keine, und Beastskin des Beastmasters steht unter dem Abenteurer.
   Heilfähigkeiten bleiben: Steht ein Heil-oGCD bereit, während ein GCD heilt, kostet das einen Schadens-GCD. Ohne die Jobkategorie
   nannte die Zeile beim Weißmagier Rollenaktionen anderer Rollen als „not asked" (Interject, Peloton; Upload vom
-  15.11.2026 nachmittags, A828), denn die Rotation führt die Rollenaktionen aller Rollen. Dazu gehören Abilities und GCDs mit eigenem Recast wie Technischer
-  Schritt. Ausgenommen sind Abwehr (`DefensiveValues`), Bewegung und alles außerhalb des Kampfes oder ohne Gegner in
-  Reichweite.
+  15.11.2026 nachmittags, A828), denn die Rotation führt die Rollenaktionen aller Rollen. Dazu gehören Abilities und GCDs mit eigenem Recast wie Komplexe
+  Choreographie. Ausgenommen sind Abwehr (`DefensiveValues`), reine Bewegung ohne Schaden und alles außerhalb des
+  Kampfes oder ohne Gegner in Reichweite.
 - *Nur solange RSR spielt:* Spielt er selbst, ruht die Zählung (`DataCenter.IsActivated`). Ein Cooldown, den er
   liegen lässt, ist nicht der Rotation anzulasten, und die Zeile nennte ihn sonst als ihren.
 - *Wann gezählt wird:* solange eine Ladung bereit ist und die Aktion nicht kommt. Eine Zeile entsteht nur, wenn die Zeit
@@ -3625,12 +3681,23 @@ jeder Bewegungsaktion BossModReborn, ob der Weg in eine Gefahrenzone führt, und
 - fester Sprung entlang der Blickrichtung: die Weite aus dem Wirktext (`ActionSetting.BackstepDistance`) – Hell's
   Ingress und Smudge („Quickly dash 15 yalms forward"), Aetherial Shift (ebenso), En Avant („Quickly dash 10 yalms
   forward"), Hell's Egress („… 15 yalms backwards"), Elusive Jump („Executes a jump to a location 15 yalms behind
-  you"), im PvP Elusive Jump, Epicycle und Hell's Ingress mit denselben Texten. Ohne bekannte Weite kein Landepunkt: mit
+  you"). Im PvP: Elusive Jump (15 Yalm rückwärts), Epicycle und Hell's Ingress (je 15 Yalm vorwärts), En Avant (10)
+  und Smudge (15); PvP-Elusive Jump (29494) trägt im Blatt das Merkmal `AffectsPosition` nicht (xivapi, 17.12.2026). Ohne bekannte Weite kein Landepunkt: mit
   BossModReborn abgelehnt, ohne es erlaubt. Da die Prüfung im Kampf läuft (A498), ginge ein fester Sprung ohne Weite
   neben BossModReborn nie; deshalb trägt jeder feste Sprung der Basisrotationen seine Weite.
 - Rücksprung vom Ziel (Displacement 15, Hissatsu: Yaten 10, Repelling Shot 10 Yalm, Wirktexte): weg vom Ziel um diese
   Weite. Repelling Shot („Jump 10 yalms away from current target") ist ein solcher Rücksprung (A313): Als fester
   Rückwärtssprung zielte es auf den Spieler selbst, was die Aktion nicht annimmt.
+
+Ob die Prüfung den Landepunkt oder den Weg dorthin fragt, legt der Abschnitt nicht eindeutig fest: Oben heißt es „ob
+der Weg in eine Gefahrenzone führt“, im Kampf „solange sein Landepunkt in einer Gefahrenzone liegt“, unter O1 „ein
+Sprung, dessen Weg eine Fläche kreuzt“. Der Landepunkt lässt einen Sprung durch eine Linie auf die sichere Seite zu,
+der Weg verbietet ihn. Die Lage „der Spieler steht selbst in einer angekündigten Fläche“ fehlt: Nach dem Weg beginnt
+dann jeder Weg in der Fläche, und der Sprung, mit dem er sie auf Befehl verlassen will, bleibt aus; nach dem Landepunkt
+bleibt er aus, wenn der Landepunkt in einer zweiten Fläche liegt, die später trifft. *Offen, mit Preis* (TODO, „Bewegungsaktionen: Landepunkt oder Weg, Spieler in der Fläche, Rand des Netzes, Sprung auf ein Ziel, Ort ohne Kandidaten“):
+Konstruktion – ein Kriterium festlegen; steht der Spieler in einer Fläche, geht der Sprung, wenn der Landepunkt
+außerhalb jeder Fläche liegt oder in einer, die später trifft als die am Standort. Preis bis dahin: Ein zurückgehaltener
+Sprung aus einer Fläche kostet ihren Treffer, nicht nur einen Sprung.
 
 Ein fester Sprung hat kein Ziel (Reichweite und Wirkradius 0 in den Blättern). Für solche Aktionen gibt die Zielwahl
 sofort den Spieler zurück (`FindTarget`), und die Prüfung sitzt deshalb in diesem Pfad selbst. Grund (Fall A498):
@@ -3674,7 +3741,7 @@ der den Spieler erreicht (Konzept 13, A701).
 - *O1 Schalter ab Werk an:* die bestehende Prüfung läuft immer; mit Modul kennt sie Rand und Flächen.
 - *O2 Boden über vnavmesh:* unter dem Landepunkt muss Netz liegen; zuvor die Gegenprobe, dass unter dem Spieler selbst
   Netz liegt – sonst beschreibt das Netz diese Arena nicht (eine Plattform, die erst im Kampf erscheint), und die Frage
-  bleibt offen.
+  bleibt offen (Lücke am Rand: siehe Abwägung, O2).
 - *O3 Todeswand lernen:* trifft eine namenlose Ringaktion ohne Wirkzeit und ohne Omen ein Mitglied, liegt der Rand
   innerhalb seines Abstands zur Quelle; Mitglieder, die sie nicht traf, liegen innen. Je Gebiet gelernt.
 - *O4 Ohne Modul in einem Bosskampf kein fester Sprung.*
@@ -3686,7 +3753,13 @@ der den Spieler erreicht (Konzept 13, A701).
   und das Text-Code-Gebot (dieser Abschnitt sagt „vor jeder Bewegungsaktion“) sprechen für an.
 - *O2:* Stärke: ein Abgrund oder ein Loch im Boden ohne Modul und mit Modul, dessen Arena das Loch nicht kennt. Schwäche:
   braucht vnavmesh mit geladenem Netz für das Gebiet; ohne es prüft nur BossModReborn. Netz endet einen halben Yalm vor der Kante
-  (Agentenradius): ein Sprung bis knapp an die Kante bleibt aus – der Preis ist ein Sprung, nicht ein Leben.
+  (Agentenradius): ein Sprung bis knapp an die Kante bleibt aus – der Preis ist ein Sprung, nicht ein Leben. Daraus
+  folgt aber auch: Steht der Spieler selbst im letzten halben Yalm vor einer Kante, liegt unter ihm kein Netz, die
+  Gegenprobe schlägt fehl, und jeder Landepunkt gilt als unbekannt und damit sicher – gerade in der Stellung, in der
+  ein Rücksprung über die Kante am wahrscheinlichsten ist (unbelegt, ob `IsPointOnMesh` waagerecht eine Toleranz hat).
+  Ebenso fehlt der Wert der halben Höhe der Abfrage und die Lage Rampe oder Treppe. *Offen, mit Preis* (TODO, „Bewegungsaktionen: Landepunkt oder Weg, Spieler in der Fläche, Rand des Netzes, Sprung auf ein Ziel, Ort ohne Kandidaten“):
+  Konstruktion – liegt unter dem Spieler kein Netz, sucht die Gegenprobe den nächsten Netzpunkt im Umkreis des
+  Agentenradius; die halbe Höhe hergeleitet aus der größten Stufe, die ein Sprung überwindet.
 - *O3:* Stärke: kennt die Todeswand nach dem ersten Treffer. Schwäche: der erste Treffer, und in seinen Mitschnitten trat
   die Lage nie ein; ein Ring ohne Wirkzeit ist auch manche gewöhnliche Mechanik (Bedrohung: falsch gelernter Rand sperrt
   Sprünge in der Mitte). Bauen ohne einen einzigen beobachteten Fall hieße Mechanik ohne Anforderung (CLAUDE.md,
@@ -3703,9 +3776,13 @@ läuft vnavmesh und lädt beim Gebietswechsel sein Netz (Dalamud-Protokoll vom 1
 und es gilt O1 allein. Eine Todeswand ohne Modul bleibt unbekannt (O3, offen).
 
 *Entscheidung.* O1 und O2 zusammen, O3 als offene Arbeit mit Auflösungsbedingung: der erste beobachtete Treffer einer
-Todeswand ohne Modul. Umgesetzt wie unter *Sachstand* beschrieben. Geprüft werden die Landepunkte, die RSR selbst rechnet: fester Sprung, Rücksprung vom Ziel und Ort am Boden; ein Sprung
-auf ein Ziel endet bei dem, der auf dem Boden steht. Kein unabhängiger Prüfer: Die Regel bewegt nicht, sie hält eine
-Bewegung zurück, und ihr Fehler kostet einen Sprung.
+Todeswand ohne Modul. Umgesetzt wie unter *Sachstand* beschrieben. Geprüft werden auf Boden der feste Sprung, der
+Rücksprung vom Ziel und der Ort am Boden; ein Sprung auf ein Ziel nicht, mit der Begründung, er ende bei dem, der auf
+dem Boden steht. Diese Prämisse ist unbelegt – ein Gegner kann neben der Plattform stehen oder über einer Lücke
+schweben –, und den Landepunkt am Rand seiner Trefferfläche rechnet RSR ebenso selbst (oben, „Sprung auf ein Ziel“)
+(offen, „Bewegungsaktionen: Landepunkt oder Weg, Spieler in der Fläche, Rand des Netzes, Sprung auf ein Ziel, Ort ohne Kandidaten“). Kein unabhängiger Prüfer, weil die Regel nicht bewegt, sondern eine Bewegung zurückhält: Das trägt
+nur, solange ihr Fehler einen Sprung kostet; steht der Spieler in einer Fläche, kostet ein zurückgehaltener Sprung ihren
+Treffer (oben, „Landepunkt oder Weg“).
 
 *Am Effekt, an Textur oder Mesh erkennen?* (sein Hinweis und Vorschlag vom 20.11.2026: „meist enteht in der
 anfangsphase dort ein vfx, um den rand optisch anzuzeigen oder die texturbeschaffenheit oder meshes sind ort anders
@@ -3731,7 +3808,8 @@ einige haben sonderformen“; A935.)
 - *Was die Grenze wirklich verrät:* der Treffer. Eine Todeswand trifft mit einer Ringaktion ohne Wirkzeit und ohne
   Namen im Spielblatt; ihr Ursprung ist die Mitte. In seinen Mitschnitten trafen 452 verschiedene ungewirkte
   Gegneraktionen Spieler, darunter 4 Ringe, alle mit Namen (Bastion of Twilight, Bog Bequest, Rapid Rotary, Growing
-  Circles of Ablution) – keine Todeswand. Der fehlende Name trennt beides.
+  Circles of Ablution) – keine Todeswand. In seinen Mitschnitten trennte der fehlende Name beides (4 von 4); ob das über
+  alle Inhalte gilt, ist Annahme und wird an der Zeile „arena edge“ geprüft.
 - *Daraus O3 in einer Form, die jede Form trägt:* je Gebiet die Trefferpunkte einer namenlosen Ringaktion ohne Wirkzeit,
   um ihren Ursprung nach Richtung geordnet (Winkelsektoren); ein Landepunkt im selben Sektor mindestens so weit draußen
   gilt als unsicher. Eckig, rund und Sonderform ergeben je Sektor ihren eigenen Abstand.
@@ -3775,7 +3853,10 @@ Es gilt:
 - Kreszenter Schritt ist ein fester Sprung mit 15 Yalm aus dem Wirktext.
 - Im Kampf: Gewissenstritt und Rasender Sturz gehen erst, wenn der Blaumagier nah genug am Ziel steht (ab Werk bis
   einschließlich 3 Yalm), auf einen Bewegungsbefehl, im Countdown oder wenn er sie selbst drückt; sonst bleiben sie
-  bereit, und im Mondflöten-Fenster fehlt dann Gewissenstritt. Die Prüfung des Wegs läuft mit „Check where movement
+  bereit, und im Mondflöten-Fenster fehlt dann Gewissenstritt. Quasar teilt die Abklingzeit mit Gewissenstritt, trägt
+  dieselbe Potenz (300 auf den ersten Gegner) und trifft ohne Bewegung alle Gegner in 15 Yalm um den Wirker (Wirktext
+  18324, xivapi, 17.12.2026); steht es im Set, ginge es an seiner Stelle (offen, „Blaumagier: geteilte Abklingzeiten,
+  Rückstoß und Schaden über Zeit im Fenster“). Die Prüfung des Wegs läuft mit „Check where movement
   actions land" (ab Werk an, A934); die Abstandsgrenze gilt immer.
 
 Ausnahmen, je mit Grund im Skript:
@@ -3796,7 +3877,9 @@ Shukuchi (Ninja) und Cloud Skim (Beastmaster, alle fünf Fassungen) bewegen den 
 - *Gebaut:* Die Zielwahl für Bewegung (`TargetType.Move`, `FindTargetAreaMove`) setzt den Ort. Mit „Move as far as
   possible with ground-targeted movement actions" (ab Werk aus) liegt er in voller Reichweite in Blickrichtung oder zur
   Bildschirmmitte („Aim movement actions at the screen center"). Sonst liegt er beim entferntesten Mitspieler oder Gegner
-  im Kegel vor ihm („Movement target angle"), in Reichweite der Aktion. Der Weg dorthin wird geprüft
+  im Kegel vor ihm („Movement target angle"), in Reichweite der Aktion. Was ab Werk geschieht, wenn niemand im Kegel
+  steht, und ob ein Gegner zählt, der noch nicht kämpft, sagt das Konzept nicht (offen, „Bewegungsaktionen: Landepunkt oder Weg, Spieler in der Fläche, Rand des Netzes, Sprung auf ein Ziel, Ort ohne Kandidaten“; Konstruktion – ohne
+  Kandidaten volle Reichweite in Blickrichtung wie mit der Option; Kandidaten sind Mitspieler und Gegner im Kampf). Der Weg dorthin wird geprüft
   (`MovementSafety`, wie beim Objekt-Sprung). Drückt er die Aktion selbst, fängt RSR sie nicht ab
   (`ActionQueueManager`): Den Ort, den er setzt, ersetzte sonst die Zielwahl.
 - *Die Grenze im Kegel:* Die Zielwahl für Bewegung liest „Only use damaging gap closers within this distance" (ab Werk
@@ -3812,10 +3895,22 @@ Piercing Talon, Throwing Dagger, Lightning Shot, Writhing Snap, Enpi, Shield Lob
 ist Unmend nicht so markiert – bleiben einen Zug aus, wenn die letzte Aktion den Spieler zum Ziel
 oder nach vorn bewegt hat – dort ist er jetzt im Nahkampf, und die Entfernung von vorher wählte sonst den schwächeren
 Fernangriff. Welche Aktion das ist, sagt ihr Bewegungstyp (`IActionHelper.LastActionMovedForward`). Ein Rücksprung zählt nicht: Nach Elusive Jump ist Piercing Talon
-gerade die Folge, die der Sprung freischaltet.
+gerade die Folge, die der Sprung freischaltet. Drei Lagen trägt diese Begründung nicht: Unmend ist ohne Grund nicht
+markiert, obwohl der Dunkelritter mit Shadowstride ebenso zum Ziel springt (nach Shadowstride käme Unmend mit 150
+Potenz statt eines Nahkampf-GCD); ein Sprung nach vorn bringt nicht in den Nahkampf (Hell's Ingress trägt 15 Yalm, Harpe
+reicht 25); und Hell's Ingress schaltet Harpe ebenso frei wie Elusive Jump Piercing Talon („Next Harpe can be cast
+immediately“, xivapi, 17.12.2026). Was „einen Zug“ hier heißt – eine GCD-Wahl oder mehr –, ist nicht festgelegt.
+*Offen, mit Preis* (TODO, „Fernangriff nach einem Sprung: Unmend, Sprung nach vorn ohne Nahkampf, Hell's Ingress“):
+Konstruktion – die Fernangriffe bleiben für die nächste GCD-Wahl aus, wenn die letzte Aktion den Spieler auf sein Ziel
+getragen hat; ein fester Sprung nach vorn zählt nur, wenn der Spieler danach in Nahkampfreichweite steht; ein Sprung,
+der den Fernangriff freischaltet, zählt nie; Unmend trägt den Typ. Preis bis dahin: Der Schnitter nach Hell's Ingress
+außerhalb des Nahkampfs lässt den sofortigen Harpe (300) aus.
 
-BossModReborns eigener Endpunkt `Hints.IsFixedDashSafe` nimmt Weite und Richtung aus der Blickrichtung, nicht zwei
-Punkte; RSR abonniert ihn so (`BossModUpdater`, `(float, bool)`). Abonniert als `(Vector3, Vector3)`, wie seit Upstream
+Welchen Punkt RSR je Sprungart fragt, sagt dieser Abschnitt an zwei Stellen verschieden: oben `Hints.IsDashSafe(from,
+to)` für alle, hier `Hints.IsFixedDashSafe` mit Weite und Blickrichtung für festen Sprung und Rücksprung. Für den
+Rücksprung vom Ziel, weg vom Ziel und nicht entgegen der Blickrichtung, geben beide Wege bei abgeschaltetem „Auto face“
+verschiedene Punkte (offen, „Bewegungsaktionen: Landepunkt oder Weg, Spieler in der Fläche, Rand des Netzes, Sprung auf ein Ziel, Ort ohne Kandidaten“). BossModReborns eigener Endpunkt `Hints.IsFixedDashSafe` nimmt Weite und Richtung
+aus der Blickrichtung, nicht zwei Punkte; RSR abonniert ihn so (`BossModUpdater`, `(float, bool)`). Abonniert als `(Vector3, Vector3)`, wie seit Upstream
 `33e6acb1f` (07.05.2026), schlug jeder Aufruf fehl, der sichere Wrapper lieferte „unsicher", und solange BossModReborn
 lief, ging kein fester Sprung und kein Rücksprung.
 

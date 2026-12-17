@@ -172,7 +172,8 @@ Blankem Messer ist ungemessen; Ewige Flammen und Zauberatem kennen keinen zweite
 Legen; die Mondflöte nimmt das erste lohnende Fenster statt des besten; der Rang unter mehreren Zaubern, die die
 Schallwelle schlagen, ist nicht festgelegt; ein kritischer Direkttreffer lehrt „untot“. Im Kampf: der Tank ohne
 Drachenkraft vor dem Tankbuster, ein Gegner aus dem Rudel gestoßen, Schaden über Zeit ohne den Zuschlag des Fensters,
-Heiligenstrahl mit 100 statt 210. Nächster Schritt: je Lage Loop mit Rechnung aus den Wirktexten, in Schritt 3 gegen
+Heiligenstrahl mit 100 statt 210; Quasar (gleiche Abklingzeit wie Gewissenstritt, 300, ohne Bewegung) bleibt
+ungenutzt. Nächster Schritt: je Lage Loop mit Rechnung aus den Wirktexten, in Schritt 3 gegen
 den Code. Konzept 01, Blaumagier.
 
 ### Beastmaster: Quelling Wave ohne Buff · N
@@ -411,6 +412,41 @@ True Walking Dead endet durch Heilung, zählt aber zur Bewegung, und RSRs Heilun
 Fehlschlag führt die Bewegung auch in einen anstehenden Blick; lange Zauber im Fenster halten BossMods Weg an; PvP ist
 ohne technischen Grund ausgenommen. Nächster Schritt: Loop zu den Konstruktionen im Konzept. Konzept 03, „Tödlicher
 Zähler: BossMod führt dich zur Heilung“.
+
+### Dynamische Rotation: Ausweg in anhaltender Selbstsperre, Ausnahmen ohne Grund, abgeschaltete Aktionen · N
+
+Hält eine Rotation sich selbst an, füllt der Ausweg nur etwa jeden zweiten GCD-Platz und wiederholt den Kombo-Beginn;
+Beastmaster, Inhaltsrotationen und PvP sind ohne Grund ausgenommen, der Blaumagier ganz statt nur Final Sting und
+Self-destruct; ob ein vom Spieler abgeschalteter GCD als Ausweg gewählt wird, ist offen. Im Kampf: leere GCDs in der
+Sperre, beim Beastmaster 18 s ohne Horn. Nächster Schritt: Loop zu den Konstruktionen im Konzept. Konzept 03,
+„Dynamische Rotation“.
+
+### Bereit, aber nicht genutzt: ‚not asked‘ trennt Nichtfragen und Ablehnung nach CanUse nicht · N
+
+Die Messzeile nennt „not asked“ auch, wenn `CanUse` zusagte und die Rotation die Aktion danach verwarf. Im Kampf: Ein
+fehlender Burst hinter einer Prüfung nach `CanUse` bleibt unerklärt. Nächster Schritt: eigene Angabe „accepted, not
+taken“ im Loop. Konzept 03, „Bereit, aber nicht genutzt“.
+
+### Bewegungsaktionen: Landepunkt oder Weg, Spieler in der Fläche, Rand des Netzes, Sprung auf ein Ziel, Ort ohne Kandidaten · N
+
+Das Kriterium der Sprungprüfung (Landepunkt oder Weg) ist widersprüchlich; steht der Spieler in einer Fläche, bleibt
+der Sprung hinaus aus; im letzten halben Yalm vor einer Kante gilt jeder Landepunkt als sicher; ein Sprung auf ein Ziel
+ist ungeprüft; der Ort am Boden ohne Kandidaten ist unbestimmt; Rücksprung und fester Sprung fragen zwei verschiedene
+Endpunkte. Im Kampf: ein Treffer statt eines Sprungs, ein Rücksprung über die Kante. Nächster Schritt: Loop zu den
+Konstruktionen im Konzept. Konzept 03, „Bewegungsaktionen: Landepunkt, Bewegungstyp, Zielwahl“.
+
+### Fernangriff nach einem Sprung: Unmend, Sprung nach vorn ohne Nahkampf, Hell's Ingress · N
+
+Unmend ist ohne Grund nicht gesperrt, ein Sprung nach vorn sperrt den Fernangriff auch außerhalb des Nahkampfs, und
+nach Hell's Ingress bleibt der freigeschaltete Harpe aus. Im Kampf: Dunkelritter mit Unmend statt Nahkampf-GCD,
+Schnitter ohne sofortigen Harpe (300). Nächster Schritt: Loop zur Konstruktion im Konzept. Konzept 03, „Bewegungsaktionen:
+Landepunkt, Bewegungstyp, Zielwahl“.
+
+### Kampf vor dem Laden: GCD-Fassung, Trankregel, fremde Rotationen mit direktem Vergleich · N
+
+`CombatElapsedLessGCD`, die Trankregel der Lernphase und fremde Rotationen, die `CombatTime` direkt vergleichen,
+behandeln einen Kampf mit unbekanntem Beginn wie einen frischen. Im Kampf: Opener oder Trank mitten im Kampf nach dem
+Laden des Plugins. Nächster Schritt: Loop, dann Code in Schritt 3. Konzept 03, „Ein Kampf, der vor dem Laden begann“.
 
 ### Begegnungsspezifische Sonderfälle von Upstream ungeprüft · N, U
 
