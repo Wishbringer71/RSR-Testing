@@ -33581,6 +33581,54 @@ is on cooldown"“; unter Offene Arbeit: „Spontaneität für die Wiederbelebun
   Kostenart 69), 135 (Cure II, Cast 2,0 s, Recast 2,5 s); Status 418 („Status ends upon execution of an action.“);
   Archiv A693, C36; Konzept 02, „GcdHealsAllowed“-Absatz.
 
+### A1110 · Alle Konzepte einzeln auf Fehler geprüft, Schritt 1: Konzept 12 (17.12.2026)
+
+Bericht K12a (ganze Datei): 18 Befunde, 1 hoch, 4 mittel, 13 niedrig; 17 berichtigt, einer ohne Änderung (B16: „bis zu
+fünf“ in der Achtergruppe ist seine Eingrenzung aus A71, keine Spieltatsache, und steht in seinem Abschnitt). Neu im
+TODO unter Defekte: „Searing Light mit zweitem Beschwörer: Solar läuft dem Buff davon“; unter Offene Arbeit: „Searing
+Light: Ausweichen in den Ifrit-Block ohne Anlauf“, „Garuda nach einer Demi: Emerald Rite vor Slipstream unter Searing
+Light“, „Modell der Beschwörerphasen: ein Mountain Buster je Titan-Block“.
+
+- *Hoch:* Die Nullvariante hieß „für einen Beschwörer richtig und so gebaut“; gebaut zündet der einzige Beschwörer bei
+  schnellerem GCD außerhalb von Solar. Berichtigt auf „nur bei 2,50 s GCD richtig“.
+- *Mittel:*
+  - Titan gewährt mit jedem Topaz Rite Titan's Favor, also vier Mountain Buster je Block, nicht einen. Sonderaktion
+    +640 statt +160, Titan-Block 560 statt 464 je GCD, Ausweichblock Ifrit 4960, Titan 4400, Garuda bis 4740 statt
+    4800, 3920, 4420; Abstand der Reihenfolgen 560 statt 880 Potenz.
+  - Mistwake belegte die Regel „ohne Gruppen-Buffs“ nicht: Dort setzte der Barde Raidbuffs, und es gilt „bei
+    Abklingzeit“; „17 s vor Phönix“ deckt deren erste 3 s, nicht keine.
+  - Der Lauf von Solar gegen den Buff ist nur für den einzigen Beschwörer behoben; mit einem zweiten, der nicht in
+    Solar zündet, bleibt der Verlust von rund 95 s je drittem Zyklus. Offen als Defekt.
+  - Zeitstruktur, Parität im Phasenbuch, Gegenprobe und Modell setzen 60 s je Demi fest; an jeder Stelle auf 2,50 s
+    GCD begrenzt, die Folge für das Phasenbuch genannt, Grenze des Modells ergänzt.
+- *Niedrig:* Die Phasentabelle stand in der Lesart ohne GCD für die Beschwörung (sechs Füller, 7300), obwohl der Text
+  sagt, das Modell rechne mit dem GCD; berichtigt auf dessen Werte (6500, 5050, 4950; je GCD 1083, 842, 825; Primal
+  3150 mit vier Mountain Buster) samt allen Stellen, die 1217, 950, 947, 1600 und 40 Prozent nannten. „Gut die Hälfte
+  des Schadens auf ein Viertel der Zeit“ auf 39 Prozent, mit den in Solar verschobenen Fähigkeiten 44 Prozent; der
+  Zyklus von 29 950 Potenz mit seiner Zusammensetzung. Tinktur keine „Fünfzehn-Minuten-Ressource“ (300 s, HQ 270 s).
+  Ausweichklausel frühestens nach drei, nicht vier Minuten. Das Zitat „do not delay your demi-primals“ trug das
+  Warten um einen GCD nicht; ganz zitiert und der GCD als eigene Abwägung begründet. „Ohne Anlauf kehrt sich die
+  Rangfolge um“ galt nur für die 5 s Restzeit; über 20 s Ausweichblock bringt Ifrit auch ohne Anlauf mehr (offen).
+  Slipstream auf dem zweiten Platz als Reihenfolge der Rotation benannt, Emerald Rite zuerst brächte 1360 (offen).
+  „Warten kostet nichts“ auf „wenig“ mit dem Preis am Kampfende. V5/V6-Zahlen mit ihrer Lage (synchron), „die Hälfte“
+  bei zwei Beschwörern berichtigt, 99 → 60 % auf 99 → 46 %, „53 gegen 78“ als im heutigen Modell nicht mehr ausgegeben
+  unbelegt. „Bei acht nahezu dauerhaft bestätigt“ mit den Regeln, für die das gilt. „Der Vorrang der Burstphasen ist
+  seine Vorgabe“ als Übertragung aus Punkt 3 gekennzeichnet. Das GCD-Raster der Demi-Abklingzeit als Begründung
+  ersetzt.
+- *Für Schritt 3 vorgemerkt:* `smn_phase_potency.py` zählt einen Mountain Buster je Titan-Block, webt ihn ohne
+  Titan's Favor (bei vier Mountain Buster legt es alle vier hinter den ersten Topaz Rite, Restzeit Titan 1780 statt
+  1300) und rechnet den Zuschlag in Solar gegen 7300; die Reihenfolge des Garuda-Blocks in `SMN_Reborn`; Ausweichglied
+  und Bedingungen des einzigen Beschwörers im Zündausdruck.
+- *Quellen, am 17.12.2026 selbst gelesen:* xivapi v2 Action 25824 (Topaz Rite: „Grants Titan's Favor“), 25836
+  (Mountain Buster 160, „Can only be executed while under the effect of Titan's Favor“), 25839 (Summon Titan II, vier
+  Earth Attunement), 25823 (Ruby Rite Cast 2,8 s, Recast 3,0 s), 25837 (Slipstream 3,0 s / 3,5 s), 25825 (Emerald
+  Rite sofort, 1,5 s), 7427 und 25831 (`CooldownGroup` 10, `AdditionalCooldownGroup` 58). The Balance, Summoner Basic
+  Guide („Last Updated: 31 Jul, 2026“, „Patch Applicable: 7.55“), wörtlich: „made available after each cast of Topaz
+  Rite or Topaz Catastrophe“, „do not delay your demi-primals by inserting additional Ruin III casts to fill the
+  gaps“, „Garuda with one Emerald Rite followed by a Swiftcasted Slipstream does slightly higher damage“. Archiv A71,
+  A974. Modellläufe: `smn_phase_potency.py` (Ausgabe und im Speicher mit vier Mountain Buster nachgerechnet, Skript
+  unverändert), `searing_light_coverage.py --all` (20 min).
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

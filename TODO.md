@@ -183,6 +183,14 @@ Ort: Text von `HardCastRaiseType`.
 Nächster Schritt: Text ergänzen; Code in Schritt 3.
 Konzept 11, „`HardCastRaiseType`“.
 
+### Searing Light mit zweitem Beschwörer: Solar läuft dem Buff davon · N
+
+Bei GCD unter 2,50 s und einem zweiten Beschwörer, der nicht im eigenen Solar-Fenster zündet, wartet der Buff je
+dritten Zyklus rund 95 s auf Solar; die Gruppe verliert ihn in dieser Zeit.
+Ort: Zündausdruck in `SMN_Reborn.AttackAbility`, `SearingLightOnCooldownAlone`, `SearingLightInAnyDemiAlone`.
+Nächster Schritt: Bedingung für jeden Beschwörer, Phasenbuch nur für die Wahl der Burstphase; Code in Schritt 3.
+Konzept 12, „Ein Beschwörer: Zündung vor der Burst-Beschwörung“.
+
 ## Offene Arbeit
 
 ### Herkunfts-, Fassungs- und Datumsangaben in den Regeln
@@ -921,6 +929,30 @@ in seinem Schutz landet.
 Ort: Schutz nach der eigenen Wiederbelebung.
 Nächster Schritt: Wiederbelebung ohne angekündigten Treffer zulassen; Code in Schritt 3.
 Konzept 11, „Nach der eigenen Wiederbelebung“.
+
+### Searing Light: Ausweichen in den Ifrit-Block ohne Anlauf · N
+
+Sind alle Burstphasen von anderen belegt und steht der Beschwörer nicht am Ziel, wartet die Ladung auf den
+Titan-Block, obwohl der Ifrit-Block auch ohne Anlauf über 20 s mehr in den Buff bringt (4840 gegen 4400 Potenz).
+Ort: Ausweichglied im Zündausdruck von `SMN_Reborn.AttackAbility`.
+Nächster Schritt: Ausweichen auch im Ifrit-Block ohne Anlauf, Reihenfolge der Primals danach rechnen; Code in Schritt 3.
+Konzept 12, „Mehrere Beschwörer: das Zündfenster“.
+
+### Garuda nach einer Demi: Emerald Rite vor Slipstream unter Searing Light · N
+
+Mit Slipstream auf dem zweiten Platz fällt nach einer Demi nur Aerial Blast (800) in den Rest des Buffs; mit Emerald
+Rite zuerst wären es 1360 Potenz.
+Ort: Reihenfolge des Garuda-Blocks in `SMN_Reborn`.
+Nächster Schritt: Reihenfolge am Code lesen, Preis der späteren Slipstream rechnen; Code in Schritt 3.
+Konzept 12, „Was in die Restzeit von Searing Light noch hineingeht“.
+
+### Modell der Beschwörerphasen: ein Mountain Buster je Titan-Block · N
+
+Kein Kampfverhalten; die Zahlen, mit denen Konzept 12 die Primals und den Ausweichblock abwägt, liegen im Modell zu
+tief (Titan-Block 2320 statt 2800 Potenz, Zyklus 28 990 statt 29 950).
+Ort: `.github/scripts/audit/smn_phase_potency.py` (`PRIMAL_BLOCKS`, Webplätze ohne Titan's Favor, Zuschlag in Solar).
+Nächster Schritt: Modell gegen das Konzept berichtigen, mit Selbsttest; Code in Schritt 3.
+Konzept 12, „Was eine Phase wert ist“.
 
 ### Begegnungsspezifische Sonderfälle von Upstream ungeprüft · N, U
 
