@@ -332,6 +332,48 @@ Ist ein einzelner Treffer größer als die Rücklage L, fällt ein Mitglied von 
 steht, und dessen Aktion beginnt. Nächster Schritt: Loop zur Rücklage „mindestens der größte gemessene Einzelverlust“,
 mit Bilanz. Konzept 03, „Tötungsregeln: zuerst, gemeinsam, erst danach“.
 
+### Provozieren in der eigenen FATE: ausgenommen oder für Fremde gesperrt · N
+
+Je nach Lesart provoziert RSR in der eigenen FATE gar nicht (ein Gegner bleibt auf dem Heiler) oder zieht Gegner von
+Fremden auf die Gruppe. Nächster Schritt: am Code klären, welche Lesart gilt (Schritt 3), dann Loop. Konzept 03,
+„Unterbrechen, Betäuben, Provozieren: welcher Gegner“.
+
+### Fernangriff des Tanks: ohne Haltung und mit zweitem Tank · N
+
+Ohne Haltung hebt der Fernangriff die Feindschaft kaum und wiederholt sich bis zu 12 GCDs ohne Wirkung, während der
+Heiler geschlagen wird; die Lage mit zwei Tanks ist nicht behandelt. Nächster Schritt: Loop zur Bedingung „eigene
+Haltung“ und zur Option für zwei Tanks. Konzept 03, „Ein Gegner auf einem Nicht-Tank, während Provozieren abklingt“.
+
+### Sichtlinie: Tote, die nur der Strahl verdeckt sieht · N
+
+Ein Toter hinter einer Kante, den das Spiel beleben ließe, wird nicht belebt, solange RSRs Strahl ihn verdeckt sieht.
+Nächster Schritt: Loop zur Totenliste ohne Strahl mit der Frage an das Spiel. Konzept 03, „Sichtlinie: das Urteil des
+Spiels zuerst“.
+
+### Limit Break allein: zweiter Balken am letzten Boss, NPC-Begleiter, Raidwide beim Damage Dealer · N
+
+Stufe 1 kurz vor dem letzten Boss kostet den Vorsprung auf Stufe 2; NPC-Begleiter wie Alisaie setzen die Leiste selbst;
+ein Raidwide sperrt das Limit Break des Damage Dealers ohne belegten Grund, sodass es in dichten Kämpfen stehen bleibt;
+offen ist auch, ob eine bereite Flächenheilung dem Limit Break des Heilers vorgeht. Nächster Schritt: Loop mit Bilanz je
+Lage. Konzept 03, „Limit Break allein“.
+
+### Tooltips: drei Zeilen zu je 25 Wörtern gegen den Maßstab von 25 Wörtern · N
+
+Die Regel lässt 75 Wörter je Tooltip zu, der Maßstab (Windows UX Guide) 25 für den ganzen Infotip; längere werden
+seltener gelesen. Nächster Schritt: Abweichung begründen oder Grenze angleichen. Konzept 03, „Hilfsfenster“.
+
+### Bildraten-Ausgleich: Obergrenze eine mittlere Frame-Zeit · N
+
+Nach einem Ruckler schreibt RSR höchstens eine mittlere Frame-Zeit gut, BossModReborn bis 100 ms; der nächste GCD kommt
+mit RSR später, ohne belegten Grund für die Grenze. Nächster Schritt: Verhalten des Servers belegen oder die Grenze am
+Überhang führen, im Modell gegen 100 ms. Konzept 03, „Weben, Animationssperre und Latenz“.
+
+### Webregel: festes Fenster von 0,5 s vor der ersten Messung · N
+
+Vor der ersten gemessenen Sperre einer Fähigkeit rechnet die Webregel mit 0,5 s statt der üblichen 0,6 s und verschiebt
+den GCD einmal je Fähigkeit und Sitzung um bis zu 0,1 s. Nächster Schritt: Loop zur zuletzt gemessenen Sperre einer
+anderen Fähigkeit. Konzept 03, „Weben, Animationssperre und Latenz“.
+
 ### Begegnungsspezifische Sonderfälle von Upstream ungeprüft · N, U
 
 Die Sonderfälle für M10S, M11S, Orbonne, Lakshmi und Lich in `DataCenter` sind gelesen, nicht gegen ihre Kämpfe

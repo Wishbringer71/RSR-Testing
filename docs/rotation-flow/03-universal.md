@@ -2512,26 +2512,33 @@ vorn steht – in Rudeln mit mehreren Magiern, in der offenen Welt und in Kresze
   fremden Spieler gehört. Trust-Begleiter und Eskorten bleiben so Ziele, auch wenn ihre Einstellung aus ist.
 - *Bindender Text:* „Provoke an enemy that is attacking a non-tank party member“ („Provoke when there is another tank in
   the party“) und „you provoke an enemy off the co-tank“ („Take the enemy from a co-tank in danger“). Der Code prüfte nur,
-  ob das Ziel des Gegners kein Tank ist, mit jeder Figur in 48 y. Außer in deiner eigenen FATE provozierte ein Tank
-  deshalb einen Gegner, der einen Fremden jagte, und zog ihn auf sich. Das betrifft die offene Welt, Eureka, Bozja und
+  ob das Ziel des Gegners kein Tank ist, mit jeder Figur in 48 y. Ein Tank provozierte deshalb einen Gegner, der einen
+  Fremden jagte, und zog ihn auf sich. Das betrifft die offene Welt, Eureka, Bozja und
   Kreszentia.
 - *Anlass:* Daedalus cefa3204 (12.12.2026, Werkzeugquelle, eine Notiz): In Eureka nahm sein Tank einen Gegner, der einen
   Fremden an der Gruppe vorbei jagte. Am Code von RSR bestätigt.
 - *Im Kampf:* In Kreszentia jagt ein Gegner einen fremden Magier an dir vorbei. RSR provoziert ihn nicht, und er läuft
   weiter; ohne die Regel zöge RSR ihn auf dich, und dein Heiler müsste einen Gegner mehr tragen. Greift er dich oder
   dein Mitglied an, provoziert RSR.
-- *Allianz:* Ein Mitglied einer anderen Gruppe der Allianz ist nach dem Text kein Gruppenmitglied, und ihr Tank nimmt
-  den Gegner selbst; RSR provoziert dort nicht.
+- *Allianz:* Ein Mitglied einer anderen Gruppe der Allianz ist nach dem bindenden Text („party member“) kein
+  Gruppenmitglied; RSR provoziert dort nicht. Preis: Ein Gegner auf dem Heiler einer anderen Allianzgruppe bleibt dort,
+  bis jemand ihn holt; vor dieser Regel hätte RSR ihn genommen. Ob deren Tank ihn holt, ist kein Grund, denn das
+  Verhalten anderer Spieler trägt keine Regel.
 - *Optionen:*
   - (0) Nullvariante: Der Tank zieht fremde Gegner, gegen den Text.
   - (a) Gewählt: Fremde Spieler und ihre Begleiter ausnehmen; Gruppe und NPCs bleiben Ziele.
   - (b) Nur `IsParty`: Trust-Begleiter fielen heraus, wenn ihre Heil-Einstellung aus ist. Für deine Begleiter wäre das
     eine Verschlechterung.
-  - (c) Auch die Allianz einschließen: gegen den Text. Beide Tanks provozierten im Wechsel.
+  - (c) Auch die Allianz einschließen: gegen den Text; nur mit einem neuen Text einer eigenen Option möglich.
 - *Gegenthesen:*
   - (1) „Einem Fremden zu helfen ist gut.“ Ob er Hilfe will, entscheidet nicht RSR. Ein gezogener Gegner kostet deine
     Gruppe Sicherheit, und das wiegt schwerer (Spielweise).
-  - (2) „In einer FATE helfen alle.“ Gegner deiner eigenen FATE nimmt die Prüfung ohnehin aus.
+  - (2) „In einer FATE helfen alle.“ *Offen, mit Preis* (TODO, „Provozieren in der eigenen FATE: ausgenommen oder für
+    Fremde gesperrt“): Der frühere Stand nannte die eigene FATE als Ausnahme, ohne zu sagen, ob Gegner der eigenen FATE
+    von Provozieren ganz ausgenommen sind (RSR provoziert dort nie) oder nur von der Sperre für Fremde (RSR provoziert
+    dort auch Gegner auf Fremden). Im ersten Fall bleibt ein Gegner der FATE auf deinem Heiler bis zum Fernangriff oder
+    Fall, im zweiten zieht der Tank Gegner von Fremden auf die Gruppe, gegen Gegenthese 1. Welche Lesart der Code
+    umsetzt, ist für Schritt 3 vorgemerkt; nach Gegenthese 1 gilt die Sperre für Fremde auch in der FATE.
   - (3) *Ausgeliefert, und nichts ändert sich:* in Inhalten ohne fremde Spieler, also in Instanzen der eigenen Gruppe.
 
 ## Ein Gegner auf einem Nicht-Tank, während Provozieren abklingt
@@ -2555,11 +2562,21 @@ schon an die Spitze setzt. (c) Den Gegner nur als Ziel der normalen GCD-Folge vo
 auf 20 y nicht, und der Tank müsste das Rudel verlassen.
 *Abwägung im Kampf:* Ein Rudel im Dungeon, einer der Gegner wendet sich dem Heiler zu, Provozieren lief vor 10 s auf
 einen anderen. Mit (a) trifft ihn im nächsten GCD der Fernangriff mit erhöhter Feindschaft, und die Kombo läuft danach
-weiter. Preis: ein GCD von 150 Potenz statt eines Kombo-GCDs, je Gegner einmal, solange er den Nicht-Tank angreift
-[Schätzung: rund 150 bis 300 Potenz je Fall]. Sicherheit vor Schaden: Der Heiler nimmt die Schläge eines Gegners bis
+weiter. Der Fernangriff geht in jedem GCD erneut auf den Gegner, solange er einen Nicht-Tank angreift, unter den
+Provozieren-Zielen steht und Provozieren in diesem GCD nicht bereit wird; die Spur schreibt je Gegner eine Zeile. Preis je
+GCD: ein GCD von 100 (Shield Lob) oder 150 Potenz (Tomahawk, Unmend, Lightning Shot; xivapi v2, 16.12.2026) statt des
+fälligen GCD – im Rudel statt eines Flächen-GCD auf alle Gegner, der auch deren Feindschaft hält; höchstens 12 GCDs
+(30 s Abklingzeit von Provozieren bei 2,5 s GCD). Nicht gewählt: nur ein Versuch je Gegner – hält der erste Treffer ihn
+nicht, bliebe er bis zu 30 s auf dem Heiler. Sicherheit vor Schaden: Der Heiler nimmt die Schläge eines Gegners bis
 30 s lang, in der Wahrscheinlichkeit, dass er angegriffen wird – die misst die Liste selbst.
 *Gegenthesen:* (1) „Ein Treffer holt den Gegner nicht zurück.“ Unbelegt in Zahlen; die Feindschaft eines Tanks in Haltung
 ist höher als die der Heilung, und der Fernangriff kommt jeden GCD wieder, solange der Gegner auf dem Nicht-Tank steht.
+*Offen, mit Preis* (TODO, „Fernangriff des Tanks: ohne Haltung und mit zweitem Tank“): Die Widerlegung setzt die Haltung
+voraus; die Regel nennt sie nicht als Bedingung. Ohne Haltung – ein zweiter Tank, Haltung von Hand aus – hebt der
+Fernangriff die Feindschaft kaum, und er wiederholte sich bis zu 12 GCDs ohne Wirkung, während der Heiler weiter
+geschlagen wird. Die Lage „zwei Tanks in der Gruppe“ (Option „Provoke when there is another tank in the party“) behandelt
+der Abschnitt nicht. Konstruktion: den Fernangriff nur mit eigener Haltung; bei zwei Tanks dieselbe Option wie für
+Provozieren.
 Die Spur zeigt, ob er wechselt („tank ranged pick-up: …“, dann kein weiterer für ihn, bis er nicht mehr zu provozieren
 ist oder die Frage einen GCD lang ruhte). (2) „Der Tank verliert sein
 Rudel.“ Nein: Der Fernangriff bewegt ihn nicht, und die Kombo bleibt. (3) Ausgeliefert, und nichts ändert sich: wenn
@@ -2585,10 +2602,15 @@ Rudel.“ Nein: Der Fernangriff bewegt ihn nicht, und die Kombo bleibt. (3) Ausg
 *Im Kampf:* Ein Mitglied steht hinter einer Säule oder einem Eisblock, um einem Angriff auszuweichen. RSR heilt, wen das
 Spiel heilen lässt. Mit dem Strahl allein gälte: Sieht der Strahl es, das Spiel nicht, wählt RSR die Heilung, das Spiel
 lehnt sie ab, und RSR wählt sie im nächsten Bild wieder – der GCD bleibt leer, solange das Mitglied verdeckt steht; sieht
-das Spiel es, der Strahl nicht, geht die Heilung an einen anderen oder gar nicht, während das Mitglied fällt. In seinen 14 ACT-Mitschnitten
-(25.10.–05.11.2026) steht die Meldung 562 kein einziges Mal; ob das Spiel sie auch für die Aktionen eines Plugins in den
+das Spiel es, der Strahl nicht, geht die Heilung an einen anderen oder gar nicht, während das Mitglied fällt. In den 14 ACT-Mitschnitten, die
+A621 durchsucht hat (25.10.–05.11.2026; die Auswertung der Limit Breaks zählt für denselben Zeitraum 15, welche Zahl den
+Bestand trifft, ist unbelegt), steht die Meldung 562 kein einziges Mal; ob das Spiel sie auch für die Aktionen eines Plugins in den
 Chat schreibt, ist unbelegt, und den zweiten Fall zeigt kein Mitschnitt. Wie oft beide Urteile auseinanderliegen, ist
-damit offen; die Protokollzeile misst es, die Regel folgt in beiden Fällen dem Spiel.
+damit offen; die Protokollzeile misst es. Für Lebende folgt die Regel in beiden Fällen dem Spiel. Für Tote entscheidet
+zuerst der Strahl, denn die Totenliste entsteht ohne Aktion; das Spiel fragt RSR erst für einen Toten, den der Strahl
+sieht. *Offen, mit Preis* (TODO, „Sichtlinie: Tote, die nur der Strahl verdeckt sieht“): Ein Toter hinter einer Kante,
+den das Spiel beleben ließe, wird nicht belebt, solange der Strahl ihn verdeckt sieht – der zweite Fall oben, für Tote.
+Konstruktion: die Totenliste ohne Strahl führen und die Sichtlinie mit der Wiederbelebungsaktion beim Spiel fragen.
 
 *Warum das Spiel zuerst:* Was das Spiel zur Laufzeit liefert, hat Vorrang (seine Vorgabe, 12.10.2026); der Strahl ist
 ein Modell seiner Prüfung, mit einer festen Augenhöhe für jedes Volk und jede Gegnergröße. Andere Werkzeuge fragen das
@@ -2637,12 +2659,14 @@ denselben Weg braucht.
 *Anlass (seine Läufe vom 08.11.2026):* Als Beastmaster ohne Heiler wählte RSR in Sägerschrei unter 43 % LP siebenmal den
 Wallfahrt-Trank (Pilgrim's Potion, „Only available for use in Pilgrim's Traverse"), alle 2,5 s bis zum Tod, in Mor
 Dhona sechsmal, dazu dreimal auf den Brettern des Crucible und einmal in Alexandria: 17-mal in fünf Gebieten. Die Zeile „critical class" nannte ihn bereit. Geheilt hat er nie, laut ACT-Mitschnitt lehnte das Spiel
-jeden Versuch ab. Beide Male lag der gewöhnliche Trank in seiner Abklingzeit; ein anderer Trank hätte nicht geholfen, aber
-jeder Versuch belegte ein Webfenster. RSR plant ihn außerhalb von Pilgers Pfad nicht.
+jeden Versuch ab. In Sägerschrei lag der gewöhnliche Trank in seiner Abklingzeit (Ultratrank um 19:29:18, Tod um
+19:29:42); dort hätte ein anderer Trank nicht geholfen, aber jeder Versuch belegte ein Webfenster. Für die übrigen
+Versuche ist nicht ausgewertet, ob ein anderer Trank bereit war. RSR plant ihn außerhalb von Pilgers Pfad nicht.
 
 *Ursache:* Die Liste `BadStatus` enthielt nur Gründe des Augenblicks – Abklingzeit, kein Gegenstand, Zustand, nicht
-gelernt –, keinen Ortsgrund. Die Regenerationstränke (A613) setzen voraus, dass die Prüfung die Ablehnung des Spiels
-liest (C179).
+gelernt –, keinen Ortsgrund. Die Regel der Regenerationstränke der Sonderinhalte (A613) nahm an, das Spiel prüfe selbst,
+dass sie nur in ihrem Inhalt nutzbar sind. Das Spiel lehnt ab, aber RSRs Prüfung las die Ablehnung nicht, weil der
+Ortsgrund (593, 2651) in der Liste fehlte; deshalb wählte RSR den Trank auch außerhalb (C179).
 
 *Was der Server ablehnt (Upstream 7.5.8.11, 513ed3739, ausgewertet A971):* Eine Aktion, die der Client angenommen
 hat, kann der Server noch ablehnen; er meldet das mit ActorControl 0x2BC, der Aktions-Id und der Nummer der Meldung
@@ -2693,10 +2717,20 @@ nennt das Spiel (`GetActionId`).
 
 **Für alle Rollen:**
 - **Leiste voll:** `LimitBreakController`: Einheiten ≥ Balken × Einheiten je Balken. Gesetzt wird die Stufe der Balkenzahl
-  (`LimitBreak1/2/3` des Jobs, aus `ClassJob` erzeugt). Warten bringt dann nichts mehr: Die Leiste füllt nicht über voll,
-  jede weitere Füllung geht verloren.
+  (`LimitBreak1/2/3` des Jobs, aus `ClassJob` erzeugt). Die Leiste füllt nicht über voll; solange der Inhalt keinen
+  weiteren Balken hinzufügt, geht jede weitere Füllung verloren. In Dungeons kommt der zweite Balken beim Beginn des
+  Kampfs mit dem letzten Boss hinzu, ohne die Füllung zu löschen; gelöscht wird sie nur, wenn ein dritter Balken
+  hinzukommt (consolegameswiki, „Limit Break“, wörtlich gelesen 17.12.2026: „The second bar is added when engaging the
+  final boss.“, „The addition of a third bar resets the progress of the gauge.“). *Offen, mit Preis* (TODO, „Limit
+  Break allein: zweiter Balken am letzten Boss, NPC-Begleiter, Raidwide beim Damage Dealer“): Ein Einsatz der Stufe 1
+  kurz vor dem letzten Boss kostet dort den Vorsprung auf Stufe 2; dafür geht bis dahin keine Füllung verloren. Die
+  Bilanz dieser Lage fehlt.
 - **Allein:** In der Gruppenliste von RSR steht kein Spieler außer dir; NPCs zählen nicht. Mit einem Spieler entscheiden
-  Menschen über die Leiste, und RSR nimmt sie ihnen nicht weg. Eine Leiste gibt es erst ab vier Gruppenmitgliedern
+  Menschen über die Leiste, und RSR nimmt sie ihnen nicht weg. Einzelne NPC-Begleiter setzen das Limit Break selbst:
+  Alisaie „Uses Limit Break against bosses as soon as it becomes available“, Estinien „similarly uses it often“,
+  Minfilia „Never uses Limit Break if the player is a DPS“ (consolegameswiki, „Duty Support“ und „Trust“, wörtlich
+  gelesen 17.12.2026, Gemeinschaftsquelle). Mit einem solchen Begleiter ist die Leiste am Boss oft schon verbraucht,
+  und wo RSR zuerst setzt, nimmt es sie dem NPC-Damage-Dealer (offen, TODO wie oben). Eine Leiste gibt es erst ab vier Gruppenmitgliedern
   (Wiki); ganz allein ist sie leer, und die Regel ruht.
 - **Das Fenster** ist Wirkzeit (Action-Blatt) plus Animationssperre; in ihm kannst du weder handeln noch gehen
   („noticeable animation lock … higher-level limit breaks have longer animation locks", Wiki).
@@ -2722,7 +2756,14 @@ nennt das Spiel (`GetActionId`).
 **Damage Dealer** (Nahkampf, Fernkampf, Magie; A628): sobald die Leiste voll ist, solange in seinem Fenster kein
 angekündigter Treffer auf dich liegt – ein Cast auf dich oder dich erreichend, ein Marker, ein Raidwide oder Tankbuster
 von BossMod (`RaiseProtection.FirstWithin`, dieselbe Frage wie beim Schutz nach der Wiederbelebung) – und du nicht in der
-kritischen Klasse stehst. Schaden lohnt immer; gesperrt wird nur, was dich im Fenster treffen kann.
+kritischen Klasse stehst. Schaden lohnt immer; gesperrt wird nur, was dich im Fenster treffen kann. Ein Raidwide trifft
+dich mit und ohne Limit Break gleich; was es im Fenster sperrt, ist allein, dass du in der Sperre weder deine
+Gruppenminderung (Feint, Addle, Troubadour) noch eine Selbstheilung setzen kannst; als Grund steht das im Abschnitt
+nicht.
+*Offen, mit Preis* (TODO, „Limit Break allein: zweiter Balken am letzten Boss, NPC-Begleiter, Raidwide beim Damage
+Dealer“): In Kämpfen mit dichter Folge von Raidwides findet das Limit Break kein freies Fenster von 8,8 bis 12,9 s, und die
+volle Leiste bleibt stehen. Konstruktion: wie bei Tank und Heiler nur Treffer sperren, denen du durch Gehen ausweichst,
+oder den Grund oben belegen und den Preis nennen.
 
 **Tank** (A630): Das Limit Break mindert den Schaden aller Mitglieder in 50 Yalm, dich eingeschlossen (Stufe 1 20 %,
 Stufe 2 40 %, Stufe 3 80 %; Action-Blatt), ohne Wirkzeit. Es geht, wenn die Abwehr ohnehin fragt:
@@ -2743,8 +2784,9 @@ Stufe 2 40 %, Stufe 3 80 %; Action-Blatt), ohne Wirkzeit. Es geht, wenn die Abwe
 **Heiler** (A630): Das Limit Break heilt dich und alle Mitglieder in 50 Yalm um 25 / 60 / 100 % der maximalen LP nach 2 s
 Wirkzeit (Action-Blatt); Stufe 3 belebt dazu alle Toten mit vollen LP und MP und ohne Schwäche (Wiki; im Spiel: „Raise at
 level 3"). Es geht,
-- wenn mehr als ein Mitglied in Reichweite in der kritischen Klasse steht – ein Einzelheilzauber rettet einen, das Limit
-  Break alle –, oder
+- wenn mehr als ein Mitglied in Reichweite in der kritischen Klasse steht – die volle Leiste kostet nichts außer der
+  Sperre, und ihre Füllung ginge sonst verloren; ob eine bereite sofortige Flächenheilung vorgeht, die ebenfalls alle
+  heilt, ist offen (TODO wie oben) –, oder
 - als Stufe 3, wenn ein Mitglied in Reichweite tot ist und noch nicht belebt wird.
 - Nach der Notfall-Fähigkeit: Ein sofortiger Heilzauber für ein Mitglied in der kritischen Klasse (Benediction,
   Essential Dignity) geht vor, denn in den 2 s Wirkzeit kann es sterben. Das Limit Break nimmt den Platz des nächsten
@@ -2760,10 +2802,12 @@ nicht. Die Flächenliste nimmt auf, was die ganze Gruppe traf; ob sich die Fläc
 Form im Moment (Konzept 13, „Raidwide oder ausweichbare Fläche“, A750). Ein ungelisteter Cast zählt schon, wenn seine
 Form sie erreicht. Die Formfrage sähe nur ein Mitglied draußen, und stehen alle in der Fläche, hielte sie sie für
 unausweichlich. Für ungelistete Flächen ist das die falsche Vermutung: Hätten sie die ganze Gruppe getroffen, stünden
-sie in der Liste. Für gelistete ist es die richtige, denn 60 seiner 63 aufgenommenen Ids sind Gruppentreffer.
+sie in der Liste. Für gelistete ist es die richtige: Von seinen 63 aufgenommenen Ids führt BossModReborn 58 in einem
+  Modul, davon sind 55 Gruppentreffer und 3 ausweichbar; für die 5 ohne Modul ist es aus gleichen Merkmalen geschlossen,
+  nicht belegt (Konzept 13, „Raidwide oder ausweichbare Fläche“).
 - *Im Kampf:* Steht der Heiler im gelisteten Kreis der Hunde in Dun Scaith und ein anderes Mitglied draußen, startet er
-  kein Limit Break und keinen langen Kanal. Ohne diese Prüfung und ohne Modul von BossMod stünde er bis zu 10 s darin, der
-  Tank bis zu 4 s.
+  keinen langen Kanal; ohne diese Prüfung und ohne Modul von BossMod stünde er darin. Für das Limit Break tritt die Lage
+  dort nicht ein: Dun Scaith ist ein Allianzraid ohne Duty Support, und die Regel gilt nur ohne anderen Spieler.
 - *Preis:* Erreicht ein Raidwide ein lebendes Mitglied nicht, etwa einen Fernkämpfer jenseits von Reichweite 30, wartet
   das Limit Break bis nach dem Treffer. So geht RSR mit jedem ungelisteten Cast um, der den Spieler erreicht.
   Dasselbe gilt für einen gelisteten Stack auf einem anderen Mitglied, in dem er schon steht, solange ein Drittes noch
@@ -2782,9 +2826,10 @@ brach BossMod oder das Spiel ab (Dalamud-Log: „[AI] Movement will interrupt ca
 *Im Kampf:* Im Duty Support füllt sich die Leiste über einen Dungeon; ohne die Regel bliebe sie voll stehen.
 - Ein Schwarzmagier setzt Starstorm (3 s Wirkzeit, 10 y) auf die Gruppe, sobald beide Balken voll sind und in den
   nächsten 8,8 s kein Cast auf ihn zielt oder ihn erreicht; kommt ein Raidwide in 6 s, wartet er, bis es vorbei ist.
-- Ein Krieger mit voller Leiste zieht eine große Gruppe; sobald die Zugregel greift, setzt er Stronghold, und für die
-  nächsten Sekunden nehmen er und die NPCs 40 % weniger Schaden, ohne dass Rampart oder Vengeance fallen. Kündigt der
-  Endgegner ein Raidwide an, geht Stronghold kurz davor, und Shake It Off bleibt für das nächste.
+- Ein Krieger mit voller Leiste (vor dem letzten Boss ein Balken) zieht eine große Gruppe; sobald die Zugregel greift,
+  setzt er Shield Wall, und für 10 s nehmen er und die NPCs 20 % weniger Schaden, ohne dass Rampart oder Vengeance
+  fallen. Am letzten Boss (zwei Balken) geht Stronghold (40 %) kurz vor einem angekündigten Raidwide, und Shake It Off
+  bleibt für das nächste.
 - Ein Weißmagier sieht Tank und Nahkämpfer nach einem Raidwide in der kritischen Klasse; Benediction geht auf den Tank,
   danach Breath of the Earth: Nach 2 s stehen alle 60 % höher, und in den gut 5 s Sperre ist niemand mehr in Gefahr. In
   einer Prüfung mit drei Balken belebt er einen toten NPC mit Pulse of Life statt mit Raise – ohne Schwäche, mit vollen
@@ -2797,14 +2842,15 @@ Sperre bleibt; nur dieser Pfad öffnet sie für die Dauer seiner Prüfung (`IBas
 nur für Damage Dealer und nur mit laufendem Modul (A618); Tank und Heiler bietet es nur als Strategie, die der Spieler
 plant (`GenericUtility.LBOption`). RSR braucht kein Modul, weil es die Treffer selbst sieht. Dass das Wiki Heiler-Limit-Breaks
 der Stufen 1 und 2 „not worth using in most situations" nennt, gilt in Gruppen, in denen ein Damage Dealer die Leiste
-besser nutzt; allein gibt es keinen anderen Nutzer, und die Füllung einer vollen Leiste ginge verloren.
+besser nutzt. Allein nutzen sie sonst nur einzelne NPC-Begleiter (Alisaie, Estinien); wo keiner dabei ist, ginge die
+Füllung einer vollen Leiste verloren. Mit einem solchen Begleiter fehlt die Bilanz (offen, „Allein“ oben).
 
 *Nicht gebaut, mit Grund:*
 - Tank und Heiler sofort bei voller Leiste wie die Damage Dealer: Eine Minderung ohne Treffer und eine Heilung ohne
   Verletzte nützen nichts, und die Sperre kostet trotzdem.
 - Eine Schwelle, ab der die Heilmenge des Limit Breaks die der Heilzauber in derselben Zeit übertrifft: Das hinge an
   Zahlen, die nur gemessen gälten (Heilung je Zauber bei Stufensynchronisation); ausgelöst wird stattdessen von der Gefahr
-  selbst, und dort zählt, dass alle zugleich geheilt werden.
+  selbst, und dort zählt, dass die volle Leiste außer der Sperre nichts kostet.
 - Ein Limit Break vor voller Leiste am Ende eines Kampfs: Die Leiste bleibt in der Instanz stehen, außer an Prüfpunkten
   mancher Prüfungen und Raids, an denen das Spiel sie zurücksetzt („the limit break gauge will reset when reaching a
   certain point in the duty", Wiki); dort geht ein Rest verloren. Preis benannt.
@@ -2822,8 +2868,8 @@ das Limit Break folgt denselben Flaggen. Für ein großes Raidwide vor der näch
 Alle stehen dann bei vollen LP; nach Stufe 1 (25 %) und 2 (60 %) ist die Sperre 2 und 5 s lang. Bleibt ein Mitglied
 trotzdem in Gefahr, ist das der Preis.
 *Gegenthese 5 (ausgeliefert, und nichts ändert sich):* Er spielt nur mit anderen Spielern, die Leiste füllt sich nie
-ganz, oder als Tank greift weder Flächenabwehr noch Zugregel (beide stehen ab Werk an) und als Heiler steht nie mehr als
-ein Mitglied in der kritischen Klasse. Dann setzt RSR kein Limit Break.
+ganz, ein NPC-Begleiter verbraucht sie zuerst, oder als Tank greift weder Flächenabwehr noch Zugregel (beide stehen ab
+Werk an) und als Heiler steht nie mehr als ein Mitglied in der kritischen Klasse. Dann setzt RSR kein Limit Break.
 
 ## Hilfsfenster
 
@@ -2907,7 +2953,10 @@ allgemeinen Regeln, nicht die Vorgaben einer Bibliothek:
   *Was gilt:* Höchstens drei Zeilen zu je höchstens 25 Wörtern, jede ein Satz über das Spielgeschehen: (1) „In a fight:“
   was RSR tut und wann, (2) die eine Grenze oder Ausnahme, die man beim Einstellen kennen muss, (3) „Off:“ (oder „Lower:“
   und „Higher:“ für einen Wert) was ohne sie geschieht. Herleitung, Messungen und die übrigen Ausnahmen stehen im
-  Konzept und in `fork-changes-in-play.md`, nicht im Tooltip. Der Text bleibt wahr gegen den Code (der Text bindet,
+  Konzept und in `fork-changes-in-play.md`, nicht im Tooltip. *Offen, mit Preis* (TODO, „Tooltips: drei Zeilen zu je
+  25 Wörtern gegen den Maßstab von 25 Wörtern“): Der Maßstab begrenzt den ganzen Infotip auf 25 Wörter, die Regel lässt
+  75 zu und nennt keinen Grund für die Abweichung; ein Tooltip über 25 Wörtern wird nach dem Maßstab seltener gelesen.
+  Konstruktion: die Abweichung begründen oder die Grenze auf den Maßstab setzen. Der Text bleibt wahr gegen den Code (der Text bindet,
   `code.md`); gekürzt wird, was er erklärt, nicht was er verspricht. `check_setting_tooltips.py` hält die Grenze für die
   Einstellungen des Forks.
 - *Gespeicherte Größe.* Eine Breite unter der Mindestbreite kann unter diesen Regeln nicht entstehen; findet das Fenster
@@ -2988,15 +3037,24 @@ verlangen keinen Mindestabstand.
     ist in PvP nach jeder Sofortaktion die nächste Aktion um den gekürzten Netzrest früher frei, wie in PvE.
 - *Verzug durch die Bildrate* („Remove framerate-induced cooldown delay“, ab Werk an): Löst das Spiel eine eingereihte
   Aktion erst einen Frame nach dem Ende von Sperre oder Abklingzeit aus, schreibt RSR den Überhang der nächsten
-  Abklingzeit und Sperre gut. Gutgeschrieben wird höchstens eine mittlere Frame-Zeit des Gebiets; einen Ruckler darüber
-  kennt der Server nicht. Das Verfahren stammt von BossModReborn, ohne dessen feste Obergrenze von 100 ms. Es gilt wie die
+  Abklingzeit und Sperre gut. Gutgeschrieben wird höchstens eine mittlere Frame-Zeit des Gebiets. Das Verfahren stammt
+  von BossModReborn, ohne dessen feste Obergrenze von 100 ms. *Offen, mit Preis* (TODO, „Bildraten-Ausgleich:
+  Obergrenze eine mittlere Frame-Zeit“): Der frühere Grund („einen Ruckler darüber kennt der Server nicht“) unterscheidet
+  nicht – der Server kennt keinen Frame des Clients, weder den mittleren noch den Ruckler. Nach einem Ruckler von 80 ms
+  bei 60 Bildern je Sekunde schreibt RSR rund 17 ms gut, BossModReborn 80 ms; der nächste GCD kommt mit RSR rund 63 ms
+  später als mit dem Werkzeug, das RSR abschaltet. Ob die größere Gutschrift beim Server trägt, ist unbelegt.
+  Konstruktion: belegen, dass der Server eine um mehr als eine Frame-Zeit frühere Anfrage zurückhält, oder die Grenze am
+  gemessenen Überhang führen und im Modell gegen 100 ms rechnen. Es gilt wie die
   Verkürzung in PvE und PvP.
 - *Webregel* (`ActionHelper.AbilityClipWindow`, `AbilityWindowFor`): Eine Fähigkeit beginnt nur, wenn ihre Sperre samt
   erwartetem Rest endet, bevor der GCD frei wird.
   - Der erwartete Rest ist das, was der aktuelle Schnitt von den Verzögerungen des Gebiets übrig lässt, als Mittel plus
     mittlere Abweichung. Kürzt ein anderes Werkzeug, ist es der gemessene Rest nach allen Werkzeugen.
   - Die eigene Sperre der Fähigkeit zählt, sobald der Server sie einmal gegeben hat. Vor der ersten Messung gilt Upstreams festes
-    Fenster von 0,5 s.
+    Fenster von 0,5 s. *Offen, mit Preis* (TODO, „Webregel: festes Fenster von 0,5 s vor der ersten Messung“): Es liegt
+    unter der üblichen Sperre von 0,6 s; die erste Nutzung jeder Fähigkeit mit 0,5 bis 0,6 s GCD-Rest verschiebt den GCD
+    um bis zu 0,1 s plus Rest, einmal je Fähigkeit und Sitzung. Konstruktion ohne festen Wert: die zuletzt gemessene
+    Sperre einer anderen Fähigkeit.
   - „Action ahead“ bleibt der Vorlauf, ab dem RSR den GCD meldet. Eine Fähigkeit, die nach der Messung noch passt, geht
     auch danach. Dreifach webt RSR also genau dann, wenn es passt.
 - *Andere Werkzeuge* („Take over BossMod's and NoClippy's animation lock functions“, ab Werk an): Solange RSRs Verkürzung
@@ -3041,8 +3099,9 @@ verlangen keinen Mindestabstand.
 - Die Ergebnisse eigener Aktionen kommen auf einem Raster von 44,5 ms an. Die mittlere Phasenabweichung ist 0,039 eines
   Ticks; zufällig wären es 0,25. Der Server löst also im Takt auf (Schluss aus dem Raster).
 - Zwischen zwei Sofortaktionen lagen mindestens 0,53 s (12 Ticks), im Median 0,625 s (14 Ticks). 12 Ticks sind kürzer
-  als die Sperre von 0,6 s. Der Server verarbeitete also zwei Aktionen schneller nacheinander, als die Sperre vorgibt. Er
-  lehnt eine frühe Anfrage demnach nicht ab (Schluss; offen bleibt, ob er sie zurückhält oder die Sperre ignoriert).
+  als die Sperre von 0,6 s. Die Messung vom 15.11.2026 („Gemessen am 15.11.2026“ unten) fand bei 21 Jobs nie weniger als
+  620 ms; geltender Stand ist deshalb, dass der Server die Sperre selbst einhält und frühe Anfragen zurückhält. Woher die
+  0,53 s am 11.11. kommen (Aktionen mit kürzerer Sperre, Zeitstempel von ACT), ist unerklärt.
 - Webte RSR mit weniger als etwa 0,7 s Rest, kam der nächste GCD später: bei rund 0,60 s Rest im Median 0,23 s, im
   oberen Zehntel 0,46 s; bei 0,65 s Rest im oberen Zehntel 0,45 s. Ab 0,70 s Rest gab es keinen Verzug. Drei Fähigkeiten
   zwischen zwei GCDs (Bestienbändiger, 11-mal) verlängerten den GCD im Median um 0,45 s. Eine feste Grenze von 25 % des GCD
@@ -3082,7 +3141,9 @@ bei zu früher Anfrage: zurückhalten, ablehnen, ignorieren.
 - *Nur gemessene Hüllkurve:* nie zu früh, aber langsamer. Die kleinste Verzögerung liegt unter der Laufzeit der meisten
   Anfragen, also bleibt mehr Rest stehen (Burst, 2,0 s GCD, 0,1 s Laufzeit: 1,16 bis 1,34 statt 2,00 Fähigkeiten).
 - *Hüllkurve plus Regler (gewählt):* findet die Grenze des Servers an seiner Verbindung selbst. Ohne Wert zum Eintragen
-  ist er so schnell wie der feste Rest, wo der Server frühe Anfragen hinnimmt, und bricht nicht ein, wo er ablehnt.
+  ist er so schnell wie der feste Rest, wo der Server frühe Anfragen hinnimmt. Wo er ablehnt, bricht der Regler weniger
+  ein als der feste Rest (Modell: 1,30 gegen 1,16 im Mischfall, 2,16 gegen 1,99 im Burst), liegt dann aber 0,04 bis 0,25
+  Fähigkeiten je GCD hinter XivAlexander oder NoClippy.
   Zusammen mit der dynamischen Webregel kommt kein GCD später. In der Not passen eine Minderung und eine Heilfähigkeit
   zwischen zwei Heil-GCDs, ohne den nächsten Heil-GCD zu verschieben; das dient der Sicherheit der Gruppe.
 - *Verworfen, ein Regler mit fester Obergrenze nach der ersten Ablehnung:* Eine frühe Ablehnung legte ihn auf die
@@ -3097,15 +3158,16 @@ bei zu früher Anfrage: zurückhalten, ablehnen, ignorieren.
     Das sind 8 %, bei r um 2,5 %. Der Schnitt blieb bei 1 bis 34 ms, und der Rest nach der Sperre lag im Mittel bei rund
     100 ms. Im Kampf kostete das nichts Sichtbares: Eine Sperre hielt in 637 GCDs einen GCD zurück, 0,00 s. Im
     ACT-Mitschnitt kommt ein GCD nach ein oder zwei Fähigkeiten nicht später als ohne (90 % unter +0,1 s; am 11. und 12.11.
-    ebenso). Ein Heiler webt aber wenig (0,15 Fähigkeiten je GCD). Ob die 8 % Ablehnungen sind oder andere Gründe haben,
-    entscheidet, ob ein Job mit doppeltem Weben Schnitt verschenkt.
+    ebenso). Ein Heiler webt aber wenig (0,15 Fähigkeiten je GCD). Die Messung vom 15.11.2026 an 21 Jobs fand 0 Anfragen
+    ohne Antwort; der Server lehnt danach nicht ab. Die Ursache der 33 Anfragen ohne Antwort vom 13.11. ist unbelegt.
   - *Welche Jobs doppelt und dreifach weben* (seine Frage, 14.11.2026; gemessen an FFLogs, AAC Heavyweight M1, die
     besten ein bis zwei Pulls je Job, Fähigkeiten zwischen zwei GCDs, GCD nach Abklinggruppe 58; Community-Quelle, kein
     Spielblatt): Doppelt in 8 bis 20 % der GCD-Lücken bei Dragoon 20, Barde 19, Paladin 17, Revolverklinge 17, Viper 17,
     Dunkelritter 15, Maschinist 13, Tänzer 13, Rotmagier 12, Beschwörer 10, Astrologe 8, Schnitter 8 %; selten bei
     Mönch, Gelehrtem, Schwarzmagier und Ninja (3–4 %; beim Ninja zählen die Mudras als Fähigkeit), Weißmagier 1 %.
     Dreifach nur vereinzelt: Viper 3 %, Revolverklinge und Barde 1 %, sonst unter 1 %. Krieger, Weise, Samurai und
-    Piktomant lieferte die Abfrage nicht. Für die offene Frage reicht also ein Mitschnitt als Beschwörer oder Schnitter.
+    Piktomant lieferte die Abfrage nicht. Am meisten doppelt weben Dragoon und Barde; ein Mitschnitt mit ihnen zeigt am
+    ehesten, ob unter Last Anfragen ohne Antwort bleiben.
   - *Messmittel:* je Anfrage ohne Antwort im Kampf eine Zeile „request without an answer“. Sie nennt die Aktion, ob GCD
     oder Fähigkeit, die Zeit von der vorigen Antwort bis zur Anfrage und die Sperre jener Antwort. Liegt die Zeit
     meist knapp über der Sperre, lehnt der Server zu frühe Anfragen ab, und der kleine Schnitt ist richtig. Liegt sie
@@ -3137,7 +3199,8 @@ Addition. Je Frame wird nichts angelegt.
   Der Server hält die Sperre also selbst ein. Eine Anfrage, die früher kommt, wartet bei ihm und wird nicht abgelehnt:
   0 Anfragen ohne Antwort.
 - *Doppel-Weave* kostet bei 2,1 bis 2,5 s GCD nichts (Median der Verzögerung des nächsten GCD 0 bis 41 ms).
-- *Dreifach-Weave* verschiebt den GCD um 40 bis 90 ms. Die Fälle: Dragoon mit True North als drittem Weave, Paladin und
+- *Dreifach-Weave* verschiebt den GCD um 40 bis 90 ms (A820); gegen den Grund-GCD von 2,45 bis 2,49 s gerechnet, bei
+  einem GCD-Abstand von 2,45 bis 2,55 s, um 0 bis 90 ms (A871, A873). Die Fälle: Dragoon mit True North als drittem Weave, Paladin und
   Dunkelritter mit Abwehr an der Puppe (A818).
 - *„GCD held back by a lock":* höchstens 0,05 s je Kampf, außer wo Abwehr an der Puppe den letzten Weave nahm. Das waren
   Samurai mit Tengentsu (0,78 s), Schwarzmagier mit Stumpfsinn (1,05 s), Revolverklinge (0,31 s) und Rotmagier
@@ -3146,14 +3209,17 @@ Addition. Je Frame wird nichts angelegt.
   ist er gebaut. Abgezogen wird je Aktion aber höchstens ihre eigene Verzögerung (`Math.Min(cut, delay)`), im Mittel 26
   bis 58 ms. Die angezeigte Zahl ist eine Obergrenze, kein Abzug.
 - *„zone: least 0":* Eine Antwort im selben Frame wie die Anfrage zählt mit 0 ms. Weil der Abzug je Aktion an der
-  eigenen Verzögerung endet, ändert das nichts.
+  eigenen Verzögerung endet, ändert das nichts, sobald der Zuschlag des Reglers die Verzögerung erreicht hat (wie am
+  15.11. mit 62 bis 500 ms). Davor ist die untere Hüllkurve des Gebiets null; in einem neuen Gebiet beginnt der Regler bei
+  null, und bis er die Verzögerung erreicht, bleibt je Aktion mehr Rest. Eine Antwort im Frame der Anfrage ist keine
+  Netzlaufzeit von 0 ms [Schätzung: ein Messartefakt eines langen Frames].
 
 ### Die eigene Geschwindigkeit: Ausrüstung, Materia, Essen
 
 Geltender Stand (A865): RSR rechnet GCD-Länge, Wirkzeit und Abklingzeit nicht selbst aus Werten, sondern liest sie aus dem
 Spiel – die laufende GCD-Länge aus der Abklinggruppe 58, die Wirkzeit aus `GetAdjustedCastTime`, die Abklingzeit einer
 Aktion aus `GetAdjustedRecastTime`. Darin stecken Schnelligkeit und Zaubertempo aus Ausrüstung und Materia, Essen, solange
-sein Status wirkt, und jeder Tempo-Buff (Ley Lines, Shifu, Paeon); läuft das Essen ab, ändert das Spiel den Wert im selben
+sein Status wirkt, und jeder Tempo-Buff (Ley Lines, Fuka des Samurai, Army's Paeon); läuft das Essen ab, ändert das Spiel den Wert im selben
 Augenblick. Eine eigene Prüfung der Ausrüstung je Frame gibt es deshalb nicht und braucht es nicht.
 - *Sein Hinweis (17.11.2026):* „die geschwindigkeit von aktionen wird auch durch das Equipment und das melding beeinflusst“;
   Ausrüstung ändert sich im Kampf nicht („nur zu beginn des kampfes“); Essen wirkt je nach Gericht auf Schnelligkeit,
@@ -3192,8 +3258,9 @@ Augenblick. Eine eigene Prüfung der Ausrüstung je Frame gibt es deshalb nicht 
   Mahlzeiten stapeln bis 60 Minuten (consolegameswiki, „Food“; seine Mitschnitte: 2531 s und 3528 s nach erneutem Essen).
 - *Tempo* (akhmorning, „Speed“, Stand 7.0): GCD = ⌊GCD₀ · (1000 + ⌈130 · (420 − Tempo) / 2780⌉) / 10000⌋ / 100 auf
   Stufe 100, eine Stufe alle 21,38 Punkte; außer Essen hebt kein Buff Schnelligkeit oder Zaubertempo, Tempo-Buffs wirken
-  über einen eigenen Hast-Wert. Der Tandoori-Raptor verkürzt so einen 2,5-s-GCD um 0,02 s (2,49 auf 2,47 s bei 520 und
-  623 Zaubertempo).
+  über einen eigenen Hast-Wert. Der Tandoori-Raptor gibt +10 %, bei HQ höchstens 103 (`ItemFood` 598): Bei 520 Zaubertempo sind das +52, der GCD
+  geht von 2,49 auf 2,48 s; den vollen Zuschlag gibt es erst ab 1030. Gemessen: 1501 → 1604 Zaubertempo (+103), die
+  Formel gibt 2,37 → 2,36 s.
 - *Ausrüstung:* Die Werte des Spielers stehen in `PlayerState.Attributes` je BaseParam (45 Schnelligkeit, 46 Zaubertempo;
   FFXIVClientStructs 80cb4a7, Werkzeugquelle). Im Kampf ändern sie sich nur durch Essen (sein Hinweis).
 - *In seinen Mitschnitten* (11. bis 16.11.2026): Das Essen lief neunmal ab, dreimal im Kampf (Alexandria, Leuchtturm von
@@ -3211,7 +3278,8 @@ Spielers; isst er, folgt „food eaten in combat“ mit Gericht, Effekt und Daue
 aus: Ein Tempo-Buff bewegt sie (Geistesgegenwart), auch während das Essen endet. Damit stehen Auswertungen seiner Mitschnitte auf festgestellten statt angesetzten Zeiten (C223).
 Im Spiel beobachtet (Upload vom 17.11.2026, Build 6a4af80c4, 41 Kampfbeginne, A877): jede Zeile mit Werten, Essen und
 Tabelle; „food eaten in combat“ 0 s nach dem Kampfbeginn, im ACT-Mitschnitt 0,4 s später; zweimal „food ended in
-combat“ zur selben Zeit wie das Statusende im Mitschnitt, mit Zaubertempo 1604 → 1501 und GCD 2,36 → 2,38 s, unter
+combat“ zur selben Zeit wie das Statusende im Mitschnitt, mit Zaubertempo 1604 → 1501 und GCD 2,36 → 2,38 s (die
+Formel gibt für 1501 2,375 s, abgeschnitten 2,37 s; [Schätzung: die Spur rundet, die Formel schneidet ab]), unter
 Stufensynchronisation 545 → 496 und 2,40 → 2,42 s; zweimal endete das Essen außerhalb des Kampfes, ohne Zeile.
 
 **Weben:** Die Webregel nimmt keine Sekunde an. Ihre Größen sind der Rest des laufenden GCD (Abklinggruppe 58 des Spiels),
@@ -3219,16 +3287,19 @@ die Wirkzeit (`GetAdjustedCastTime`), die Sperre, die der Server gab, der gemess
 Anteil der GCD-Länge des Spiels (`DataCenter.CalculatedActionAhead`). Schnelligkeit und Zaubertempo stecken in den ersten
 beiden schon; ein eigener Leser der Werte änderte keine Entscheidung. Was Tempo am Weben ändert: Ein schnellerer GCD lässt
 weniger Platz, ein langsamerer mehr Platz und weniger GCDs; die 0,02 s des Essens verschieben die Zahl der Weaves nur, wo ein
-Fenster auf 0,02 s genau passt (an der Puppe hielten drei Weaves bei 2,45 s ohne messbaren Verzug, A871). Fest bleibt nur
+Fenster auf 0,02 s genau passt (an der Puppe gab es drei Weaves bei 2,45 bis 2,55 s GCD-Abstand, gegen einen Grund-GCD
+von 2,45 bis 2,49 s also 0 bis 90 ms Verzug, A871). Fest bleibt nur
 das Fenster vor der ersten Messung einer Sperre (0,5 s, Upstream, A753).
 
 **Wie stark das Tempo sich ändern müsste** (seine Frage, 17.11.2026; A873): Ein GCD ohne Wirkzeit trägt n Weaves, solange
 (n + 1) Webfenster in ihn passen – die Sperre des GCD selbst und je Weave eine. Das Webfenster ist die Sperre des Servers
 (meist 0,6 s, sie bleibt) plus der Rest nach der Verkürzung; gemessen in seinen 403 Kämpfen vom 15. und 16.11.2026 im Median
-0,635 s (Rest im Mittel 11 bis 12 ms). Daraus:
+0,635 s (Rest im Mittel 11 bis 12 ms). Sperre und mittlerer Rest ergeben 0,611 bis 0,612 s; woher die übrigen rund 23 ms
+des Medians kommen (Sperren über 0,6 s, die mittlere Abweichung, mit der die Webregel rechnet), ist unbelegt. Daraus:
 - *Ein dritter Weave* braucht einen GCD ab 4 · 0,635 = 2,54 s. Das langsamste Tempo der Ausrüstung (Grundwert 420) gibt
-  2,50 s; mehr Tempo verkürzt nur. Über das Tempo ist ein dritter Weave also nie zu gewinnen, nur über ein kürzeres
-  Webfenster: bei 2,50 s höchstens 0,625 s, bei seinen gemessenen 2,44 bis 2,49 s höchstens 0,61 bis 0,62 s.
+  2,50 s; mehr Tempo verkürzt nur. Mit dem Median ist ein dritter Weave über das Tempo also nie zu gewinnen; mit Sperre
+  und mittlerem Rest (0,612 s) passen vier Fenster ab 2,45 s, und an der Puppe gab es Dreifach-Weaves bei 2,45 bis 2,55 s
+  GCD-Abstand mit 0 bis 90 ms Verzug. Zu gewinnen ist er über ein kürzeres Webfenster: bei 2,50 s höchstens 0,625 s, bei seinen gemessenen 2,44 bis 2,49 s höchstens 0,61 bis 0,62 s.
 - *Der zweite Weave* geht verloren unter 3 · 0,635 = 1,91 s. Gemessen an der Puppe (15.11.2026, Median der Abstände
   zwischen zwei Sofort-GCDs ohne Weave): Mönch 1,96 s (0,06 s Abstand), Ninja 2,10, Viper 2,13, Samurai 2,14, alle übrigen
   2,36 bis 2,49 s. Beim Mönch reicht ein Webfenster ab 0,66 s – im Bereich seiner Kämpfe (0,60 bis 0,70 s) –, und der zweite
@@ -3244,8 +3315,9 @@ mit Swiftcast lässt 0,5 s Rest zu (Upstream); `DPSTaken` polstert die Zeitspann
 
 **Rotationen:** Feste Sekundenschwellen in den Reborn-Rotationen (Abklingzeit und Statusdauer): Die von 9 s an richten
 Fähigkeiten an Buff-Fenstern von 60 oder 120 s aus und hängen am Tempo nicht. Die von 1 bis 6 s (etwa „wird
-in 3 s bereit“) meinen einen oder zwei GCDs: Ausrüstungsstufen verschieben sie um Hundertstel, eine dauernde Hast (Viper,
-Ninja, Samurai, Mönch) um bis zu 15 % – mit der die Autoren sie gespielt haben. Ein Befund im Kampf liegt nicht vor; die
+in 3 s bereit“) meinen einen oder zwei GCDs: Ausrüstungsstufen verschieben sie um Hundertstel, eine dauernde Hast um bis zu 20 % (Mönch 20 %,
+Trait 367; Ninja 15 %, Trait 584; Viper 15 %, Swiftscaled; Samurai 13 %, Fuka mit Trait 278; xivapi v2, 17.12.2026) – mit
+der die Autoren sie gespielt haben. Ein Befund im Kampf liegt nicht vor; die
 GCD-Tabelle der Spur macht ihn messbar.
 
 - *Optionen:* 0 nur die Zeiten des Spiels (Stand A865); 1 dazu die Feststellung in der Spur (gewählt); 2 zusätzlich
@@ -3264,7 +3336,10 @@ GCD-Tabelle der Spur macht ihn messbar.
   das Essen, und Auswertungen setzten Sekunden an, C223); „Option falsch“ – hielte, wenn RSR eine Zeit selbst rechnete; es liest sie fertig;
   „ausgeliefert, und nichts ändert sich“ – im Kampf ja, gewollt: Die Feststellung dient der Auswertung.
 - *Messweg:* Zeile „combat started“ mit „skill speed …, spell speed …, haste …“, dem Essen oder „no food“ und „GCDs
-  recast/cast“; Zeilen „food ended in combat“ und „food eaten in combat“. Vorhersagen in A872.
+  recast/cast“; Zeilen „food ended in combat“ und „food eaten in combat“. *Vorhersagen* (A872): Jede Zeile „combat
+  started“ trägt „skill speed“, „spell speed“ und „GCDs recast/cast“; läuft das Essen im Kampf ab, folgt „food ended in
+  combat“ mit der GCD-Länge davor und danach; beim Tandoori-Raptor ist das Zaubertempo danach kleiner und der GCD eines
+  Zauberers um ein bis zwei Hundertstel länger.
 - *Abgrenzung:* Gegnerische Wirkzeiten kommen aus dem Blatt oder der Wirkleiste des Gegners und hängen nicht an der eigenen
   Geschwindigkeit.
 

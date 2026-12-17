@@ -32885,6 +32885,58 @@ Ersetzungen).
 - *Prüfgrad:* inhaltliche Prüfung am Text, Rechnungen nachgerechnet, Spieltatsachen an xivapi, das Flächenmodell
   ausgeführt; kein Code des Forks gelesen; keine Laufzeitbeobachtung. Die Berichtigungen hat kein zweiter Leser gesehen.
 
+### A1093 · Alle Konzepte einzeln auf Fehler geprüft, Schritt 1: Konzept 03, Teil 4 (17.12.2026)
+
+Fortsetzung von A1092. Abschnitt K03d von Konzept 03 (Zeilen 2158–2978 des Stands vor A1090: Unterbrechen und
+Provozieren, Fernangriff des Tanks, Sichtlinie, Ortsgründe des Spiels, Inhalt eines Gebiets, Limit Break allein,
+Hilfsfenster, Weben, Animationssperre und Latenz, eigene Geschwindigkeit). Der Bericht nennt 25 Befunde (1 hoch,
+10 mittel, 14 niedrig). Jeden habe ich am Konzepttext und, wo er eine Spieltatsache, Rechnung oder Archivstelle trägt,
+an der Primärquelle geprüft; alle trugen und sind eingearbeitet (37 Ersetzungen).
+
+- *Bauart:* wie A1089. Offen mit Preis und Konstruktion, je ein TODO-Punkt unter „Offene Arbeit“: „Provozieren in der
+  eigenen FATE: ausgenommen oder für Fremde gesperrt“, „Fernangriff des Tanks: ohne Haltung und mit zweitem Tank“,
+  „Sichtlinie: Tote, die nur der Strahl verdeckt sieht“, „Limit Break allein: zweiter Balken am letzten Boss,
+  NPC-Begleiter, Raidwide beim Damage Dealer“, „Tooltips: drei Zeilen zu je 25 Wörtern gegen den Maßstab von 25
+  Wörtern“, „Bildraten-Ausgleich: Obergrenze eine mittlere Frame-Zeit“, „Webregel: festes Fenster von 0,5 s vor der
+  ersten Messung“.
+- *Hoch:* Der Fernangriff des Tanks kostete laut Preis „je Gegner einmal“ einen GCD, laut Gegenthese kam er „jeden GCD
+  wieder“. Die Widerlegung der Gegenthese trägt die Wiederholung; der Preis nennt jetzt je GCD 100 oder 150 Potenz statt
+  des fälligen GCD, im Rudel statt eines Flächen-GCD, höchstens 12 GCDs. „Je Gegner einmal“ gilt für die Spurzeile.
+- *Spieltatsachen berichtigt:* Shield Lob hat 100 Potenz, nicht 150. In Dungeons kommt der zweite Balken erst am
+  letzten Boss, ohne die Füllung zu löschen; das Beispiel des Kriegers nannte Stronghold (Stufe 2, 40 %) beim Rudelzug,
+  wo nur Shield Wall (Stufe 1, 20 %, 10 s) geht. NPC-Begleiter setzen das Limit Break selbst (Alisaie, Estinien;
+  Minfilia nie, wenn der Spieler Damage Dealer ist). Dauernde Hast: Mönch 20 % (Trait 367), Ninja 15 % (Trait 584),
+  Viper 15 % (Swiftscaled), Samurai 13 % (Fuka, Trait 278); der Status heißt Fuka, nicht Shifu. Tandoori-Raptor: +10 %,
+  höchstens 103 bei HQ; bei 520 Zaubertempo +52, nicht +103.
+- *Rechnungen berichtigt:* Die Formel gibt für 1501 Zaubertempo 2,375 s, abgeschnitten 2,37 s; die Spur zeigte 2,38 s
+  ([Schätzung: Rundung der Spur]). Das Webfenster aus Sperre und mittlerem Rest ist 0,612 s, der Median 0,635 s; die
+  23 ms dazwischen sind unbelegt. „Ein dritter Weave ist über das Tempo nie zu gewinnen“ und „drei Weaves ohne messbaren
+  Verzug“ stehen jetzt mit den Zahlen der Puppe (0 bis 90 ms gegen den Grund-GCD). Der Regler „bricht nicht ein“ –
+  er bricht weniger ein als der feste Rest, liegt dann aber hinter XivAlexander und NoClippy.
+- *Widersprüche aufgelöst:* Server: 0,53 s am 11.11. gegen nie unter 620 ms am 15.11. – geltend ist der zweite Stand
+  (der Server hält die Sperre ein), die 0,53 s sind unerklärt; die „offene Frage“ der 8 % ohne Antwort ist durch 0 ohne
+  Antwort am 15.11. beantwortet, ihre Ursache am 13.11. unbelegt; „reicht ein Mitschnitt als Beschwörer oder Schnitter“
+  folgte nicht aus der Liste (Dragoon und Barde weben am meisten doppelt). 14 gegen 15 Mitschnitte im selben Zeitraum
+  (A621 gegen A628) – unbelegt, welche Zahl stimmt. „Beide Male“ beim Wallfahrt-Trank: belegt ist nur Sägerschrei
+  (Ultratrank um 19:29:18, A683). Dun Scaith als Beispiel für das Limit Break (Allianzraid ohne Duty Support, die Regel
+  gilt nur allein) – jetzt nur für den langen Kanal. 60 von 63 Gruppentreffern – nach Konzept 13 sind es 55 belegte, 3
+  ausweichbar, 5 ohne Modul. Für Tote folgt die Sichtlinie nicht „in beiden Fällen dem Spiel“.
+- *Begründungen berichtigt:* Allianz: „ihr Tank nimmt den Gegner selbst“ stützte sich auf das Verhalten anderer Spieler,
+  „im Wechsel“ folgte nicht aus der Regel; jetzt der bindende Text mit Preis. Heiler-Limit-Break: „ein Einzelheilzauber
+  rettet einen, das Limit Break alle“ trennte nicht von Flächenheilungen; jetzt die Kosten der vollen Leiste. Raidwide
+  beim Damage Dealer: ein Grund fehlt (offen). Bildraten-Ausgleich: „einen Ruckler darüber kennt der Server nicht“
+  unterscheidet nicht (offen). „zone: least 0 ändert nichts“ gilt erst, wenn der Regler die Verzögerung erreicht hat.
+- *Inhalt statt Verweis:* C179 (Regenerationstränke, Ortsgrund) und die Vorhersagen aus A872 ausgeschrieben.
+- *Quellen, am 17.12.2026 selbst gelesen:* xivapi v2, Action 24, 46, 3624, 16143, 34609; ActionTransient derselben;
+  Trait 278, 367, 584; TraitTransient 364 bis 367, 584; Status 1299, 3669; ItemFood 598. consolegameswiki, „Limit
+  Break“, „Duty Support“, „Trust“ (Rohtext, wörtlich, Gemeinschaftsquelle). Archiv A621, A628, A683, A753, A872, C179;
+  Konzept 13, „Raidwide oder ausweichbare Fläche“. Microsoft Learn und die übrigen Zählungen des Berichts habe ich
+  nicht selbst nachgelesen; sie stehen unverändert.
+- *Für Schritt 3 vorgemerkt:* ob der Fernangriff des Tanks je GCD wiederkommt oder je Gegner einmal; ob er eine Haltung
+  verlangt; welche Lesart der eigenen FATE der Code umsetzt; ob die Totenliste die Sichtlinie nur mit dem Strahl prüft.
+- *Prüfgrad:* inhaltliche Prüfung am Text, Rechnungen nachgerechnet, Spieltatsachen an xivapi und consolegameswiki;
+  kein Code des Forks gelesen; keine Laufzeitbeobachtung. Die Berichtigungen hat kein zweiter Leser gesehen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
