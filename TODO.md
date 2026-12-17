@@ -60,6 +60,14 @@ dazu Karte des Astrologen, Gruppe aus zwei und „Burst automatically“ aus unb
 `DamageWindowOpen`. Nächster Schritt: Lademodell mit Überhitzung, Loop zur Konstruktion, Code in Schritt 3.
 Konzept 03, „K6 – Ladungen für das Fenster der Gruppe und den Trank“.
 
+### Gelehrter: Revitalisierung statt Weise Voraussicht unter laufender Raffinesse · N
+
+Steht Raffinesse schon, wählt die Regel der günstigeren Sofortheilung Revitalisierung: Sie kostet einen Ätherfluss, den
+die freie, sicher kritische Weise Voraussicht nicht gekostet hätte, und Raffinesse kann ungenutzt verfallen (90 s
+Abklingzeit). Ort: `ChooseLastResort` mit `CheaperHealCover`, Gelehrter. Nächster Schritt: Loop zur Konstruktion
+(Weise Voraussicht als die günstigere, wenn Raffinesse sonst verfiele), Code in Schritt 3. Konzept 07, „Die günstigere
+Sofortheilung je Heiler“.
+
 ## Offene Arbeit
 
 ### Herkunfts-, Fassungs- und Datumsangaben in den Regeln

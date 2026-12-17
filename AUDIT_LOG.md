@@ -33163,6 +33163,38 @@ Kampf; kein neuer TODO-Punkt.
   24291, 7535, 7549, 7560, 30; BossModReborn `e12406745` (16.12.2026); Archiv A7, B2, A286; Konzept 01, Zeilen 120–134;
   Konzept 15, Zeilen 101–109; Konzept 08, „Die Sonderregeln je Job“.
 
+### A1099 · Alle Konzepte einzeln auf Fehler geprüft, Schritt 1: Konzept 07, erster Teil (17.12.2026)
+
+Abschnitt K07a, Konzept 07, Zeilen 1–733. Der Bericht nennt 17 Befunde (0 hoch, 6 mittel, 11 niedrig) zu 32 Themen.
+Jeden habe ich am Konzepttext und, wo er eine Spieltatsache, Archivstelle oder Rechnung trägt, an der Quelle geprüft;
+alle trugen und sind eingearbeitet (33 Ersetzungen). Einer verlangt eine andere Wirkung im Kampf: TODO-Defekt
+„Gelehrter: Revitalisierung statt Weise Voraussicht unter laufender Raffinesse“.
+
+- *Spieltatsachen berichtigt:* Raffinesse wirkt nur auf Adloquium, Concitation, Indomitability und Excogitation, nicht
+  auf Revitalisierung (16542); unter ihr ist Revitalisierung die teurere, die Abwägung der günstigeren Sofortheilung
+  galt dort nicht. Kongruenz hat bis zu zwei Ladungen (16556). Sternenregen lässt den Wirkenden bei höchstens einem
+  Zehntel, ab 90 % gewirkt bei bis zu 1 % (41640).
+- *Widersprüche und Rechnungen:* Das Band 40–45 % stand als geltend, gilt aber mit `HealTargetByDanger` (ab Werk an)
+  nur für einen unangegriffenen Heiler (A283). Lux Solaris stand als Beispiel des Zweigs um den Wirkenden und zugleich
+  als ausgenommen; aus der Liste genommen. Unter (a) verfehlten 126, nicht 48 Zeitpunkte die Linie; die Gewichtung der
+  Entscheidung (0) nennt jetzt die Häufigkeit (126 von 9528, 12 von 7766) statt einer Schadensgröße. Bodenflächen: bis
+  zu 18 Strahlen. Die HoT-Schwelle steigt mit sinkender Restzeit gegen 65 %; das Raid-Beispiel war nur bei voller
+  Restzeit richtig. Ein Treffer in der Größe des größten gemessenen bringt ein überlassenes Mitglied bis zur Linie, nicht
+  bis zur Untergrenze. Der Puffer folgt aus der effektiven Gesundheit allein. T1 nennt die Ausnahmen aus „Was gilt“.
+- *Fall 13.12.:* Benediktion wäre nur bis etwa 53,43 rechtzeitig gewesen (0,54 s vom Drücken bis zur Heilung); ob der
+  Heiler in den 0,44 s ab 52,99 weben konnte, ist unbelegt und steht so im Konzept.
+- *Einordnung seiner Angaben:* L1 und L7 stützten sich auf seinen Vorschlag vom 10.12.; sie stehen jetzt auf seiner
+  Vorgabe aus A180, der Vorschlag als gleichlautend. „Selbst verschuldet“ nach früher Aktion: die Lesart seines
+  Wortlauts steht mit Grund, Gegenlesart und Preis da; am 09.12. änderte sie nichts (0,27 s).
+- *Namen:* Sternenregen, Phantom-Genesung, Phantom-Seher, Prophezeien (xivapi, `language=de`) statt selbst gebildeter,
+  im Text. Der Abschnittstitel „Sternenfall vor einer laufenden Phantom-Verjüngung“ bleibt bis Schritt 3, weil ein
+  Kommentar in `PhantomDefault.cs` auf ihn verweist (`check_concept_refs.py`); Titel und Verweis ändern dort zusammen.
+- *Für Schritt 3 vorgemerkt:* ob Lux Solaris durch den Zweig um den Wirkenden läuft (Konzept 07 nein, Konzept 08,
+  „Was Lux Solaris ist“, `ActionTargetInfo.FindTarget`: ja); ob die günstigere Sofortheilung unter Raffinesse
+  Revitalisierung wählt.
+- *Quellen, am 17.12.2026 selbst gelesen:* xivapi v2, Action und ActionTransient 16542, 16556, 189, 41640, 41643, 41636
+  (en und de), MKDSupportJob 11; Archiv A1041; Konzept 08, Zeilen 880–886 und 1249–1251.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
