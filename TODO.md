@@ -257,6 +257,22 @@ Ort: `TankbusterMarkerWatch`.
 Nächster Schritt: Loop zur Konstruktion im Konzept, Code in Schritt 3.
 Konzept 15, „V2: Tankbuster-Marker breiter erkennen“.
 
+### Schildansturm: die Einengung der Sprungziele übergeht Entscheidung B · N
+
+Mit seiner Einstellung 0 y engt die Einengung der Sprungziele den Schildansturm auf das berührte Ziel ein, statt unter
+den Gegnern bis 3 y die Mitte der Gruppe zu wählen; am Rand des Rudels trifft er weniger Gegner.
+Ort: Einengung der Sprungziele (`ActionTargetInfo`), Schildansturm des Beastmasters.
+Nächster Schritt: Code in Schritt 3.
+Konzept 18, „Abstand für Sprungangriffe“; Konzept 01, W5.
+
+### Reinigung: Verzögerung endet erst einen GCD vor Ablauf · N
+
+Mit „Dispel delay range“ über 0 hört die Reinigung eines gefährlichen Zustands erst bei einem GCD Rest zu warten auf;
+liegt der nächste freie GCD so weit weg, landet Esuna zu spät, und Verhängnis tötet.
+Ort: Verzögerung der Reinigung.
+Nächster Schritt: Loop zur Konstruktion im Konzept, Code in Schritt 3.
+Konzept 18, „Tarnung: Zufallsverzögerungen“.
+
 ## Offene Arbeit
 
 ### Herkunfts-, Fassungs- und Datumsangaben in den Regeln
@@ -1237,6 +1253,49 @@ Ort: `DancerRotation.DancePartnerNeedsChange`.
 Nächster Schritt: Statuszeilen des alten Partners beim Ending in einem Mitschnitt mit Tänzer messen, dann Loop zur
 Konstruktion im Konzept, Code in Schritt 3.
 Konzept 15, „V5: Tanzpartner neu wählen“.
+
+### Heilung: „Heilen, wo die Heilung ganz trifft“ als wählbare Haltung · N
+
+Wer die Gruppe voller halten will, bekommt mit um 20 Punkte höheren Schwellen dieselbe Sicherheit wie mit der Messregel,
+aber mit knapp einem Heilzauber und bis zu 7 Punkten Überheilung mehr.
+Ort: Heilschwellen der Heiler.
+Nächster Schritt: Loop zur Konstruktion im Konzept, Code in Schritt 3.
+Konzept 18, „Heilung“.
+
+### Einstellungen von PvP, Maskerade, Blaumagier und Beastmaster einordnen · N
+
+Die Erhebung vom 25.10.2026 hat PvP, die Maskerade und die Rotationseinstellungen von Blaumagier und Beastmaster nicht
+bewertet; eine feste Zahl, die das Spiel beantworten könnte, bleibt dort ungeprüft.
+Ort: Einstellungen von PvP, Maskerade, Blaumagier, Beastmaster.
+Nächster Schritt: Erhebung und Einordnung im Konzept.
+Konzept 18, „Bestand“.
+
+### Einstellungen mit fester Zahl für eine Größe zur Laufzeit · N
+
+„Boss time to kill“, „Dying time to kill“, „Dying HP“, „Use Lucid Dreaming below this MP“, „Downtime healing delay
+range“, „Out of combat delay range“ und „Countdown lead time“ tragen eine Größe, die das Spiel oder RSR misst, als feste
+Zahl; eine falsche Bossgrenze greift am falschen Gegner, eine falsche Lucid-Grenze verschenkt MP oder unterschreitet die
+Rücklage.
+Ort: die genannten Einstellungen und ihre Leser.
+Nächster Schritt: je Einstellung den Nachteil der Automatik bestimmen, Loop zur Konstruktion im Konzept, Code in
+Schritt 3.
+Konzept 18, „Ziele“, „Tarnung: Zufallsverzögerungen“, „Wiederbelebung, Verbrauchsgüter, MP“, „Takt“.
+
+### Zauber auf ein Ziel, das während des Wirkens stirbt · N
+
+Ob das Spiel einen solchen Zauber abbricht, ist unbelegt; davon hängt ab, ob „Stop casting when the target dies“ wirkt
+oder 0,5 bis 1 s je Fall kostet.
+Ort: „Stop casting when the target dies“.
+Nächster Schritt: in seinen Mitschnitten messen, dann Konzept.
+Konzept 18, „Tarnung: Zufallsverzögerungen“.
+
+### Stop healing when enemies will die within: keine Gefahrenausnahme · N
+
+Ein Tank oder Damage Dealer bei niedriger Gesundheit hält seine Selbstheilung zurück, solange die Gegner bald sterben,
+während sie weiter treffen; ohne lebenden Heiler kann er am Ende eines Rudels sterben.
+Ort: `StateUpdater`.
+Nächster Schritt: Loop zur Konstruktion im Konzept, Code in Schritt 3.
+Konzept 18, „Heilung“.
 
 ### Begegnungsspezifische Sonderfälle von Upstream ungeprüft · N, U
 

@@ -33967,6 +33967,45 @@ Finish und Devilment des alten Partners“. Widerrufe C263, C264.
   `archive.py show A184`, `A187`, `A189`, `A340`; Konzept 08 („Die Stufen“, „Was die Sperren im Spiel bewirken“),
   Konzept 14 („Rückfälle vor Ablauf, je Job“), Konzept 06 („2.1“), Konzept 09 („Ein Marker ohne Wirken“).
 
+### A1119 · Alle Konzepte einzeln auf Fehler geprüft, Schritt 1: Konzept 18 (17.12.2026)
+
+Konzept 18 ganz (Einstellungen: Entscheidung des Spielers oder Automatik), ohne Code. 16 Befunde des Prüfberichts, alle
+an der Quelle nachgeprüft und berichtigt, 2 hoch, 6 mittel, 8 niedrig. Neu im TODO unter Defekte: „Schildansturm: die
+Einengung der Sprungziele übergeht Entscheidung B“, „Reinigung: Verzögerung endet erst einen GCD vor Ablauf“; unter
+offener Arbeit: „Heilung: „Heilen, wo die Heilung ganz trifft“ als wählbare Haltung“, „Einstellungen von PvP, Maskerade,
+Blaumagier und Beastmaster einordnen“, „Einstellungen mit fester Zahl für eine Größe zur Laufzeit“, „Zauber auf ein Ziel,
+das während des Wirkens stirbt“, „Stop healing when enemies will die within: keine Gefahrenausnahme“.
+
+- *Hoch:*
+  - Onslaught im Burst und Intervene standen als Schaden ab Werk; seit seiner Vorgabe vom 20.11.2026 (A954) fallen die
+    Anstürme der Tanks mit Ladungen als Schaden nur mit ihrer Option, ab Werk aus, und nur gegen einen Boss. Sachstand,
+    Tabelle, „Bewegung“ und Bilanz danach geschrieben.
+  - Der Schildansturm des Beastmasters stand als „unabhängig von dieser Grenze“ und zugleich mit dem Preis, unter der
+    Einengung der Sprungziele das berührte Ziel zu nehmen („W5 unverändert“). Seine Entscheidung B (04.11.2026) legt die
+    Mitte der Gruppe unter den Gegnern bis 3 y fest; die Einengung darf ihn nicht treffen. Preis (3) gestrichen, Defekt
+    im TODO.
+- *Mittel:* „mit den Schwellen billiger zu haben“ widersprach dem eigenen Modellergebnis (die Messregel bringt dieselbe
+  Sicherheit wie +20 Punkte etwas billiger), als wählbare Haltung offen; der Vorlauf der Zeitleiste war mit „ein GCD und
+  die Animationssperre“ begründet, was 3 s übersteigt – die Vorlaufzeit einer Fähigkeit ist die Ausführungssperre oder
+  die Restwirkzeit eines Zaubers (Konzept 08); Boss- und Sterbegrenzen mit „kein Gewinn belegt“ und Umbauaufwand gegen
+  den eigenen Maßstab behalten; Lucid Dreaming „nicht messbar“ und „nur MP“, obwohl der Verbrauch messbar ist und MP bei
+  Heilern die Sicherheit tragen; PvP, Maskerade, Blaumagier und Beastmaster als außerhalb seines Profils geführt; zwei
+  Entprellungen als Tarnung eingeordnet.
+- *Niedrig:* Trajectory und Shadowstride greifen nicht an (Wirktexte 36934, 36926), standen unter den Gapclosern mit
+  Schaden; 300 gegen 80 Kämpfe im Modell (80 ist der Standardlauf, 300 die engen Vergleiche, gelesen in
+  `heal_policy_model.py`); die Gegnerzahl öffnet die Pull-Abwehr erst nach dem ersten Treffer des Kampfs (Konzept 09);
+  die Schwelle der Reinigung ohne Spielraum für den nächsten freien GCD; der Abbruch eines Zaubers auf ein totes Ziel ohne
+  Messweg; „Stop healing when enemies will die within“ als „klein“ ohne Beleg; „Countdown lead time“ ohne Grund als
+  seine Einstellung gegen die Tabelle; die Puppenmessung beschrieb die Wirkung der Einengung als beobachtet, sie ist
+  Vorhersage (A961).
+- *Für Schritt 3 vorgemerkt:* ob Onslaught und Intervene ab Werk als Schaden fallen; ob der Schildansturm
+  `HostileMovingAttack` trägt und unter die Einengung fällt; ob Trajectory und Shadowstride die Grenze lesen; was
+  „Countdown lead time“ steuert; die Verzögerung der Reinigung.
+- *Quellen, am 17.12.2026 selbst gelesen:* xivapi v2 (wörtlich): 36926 Shadowstride, 36934 Trajectory, 7386 Onslaught
+  (drei Ladungen), 16461 Intervene, 7506 Corps-a-corps, 7562 Lucid Dreaming, 7568 Esuna; `heal_policy_model.py`
+  (gelesen, nicht geändert); `archive.py show A961`, C190; Konzept 01 (W5), Konzept 08 („Der Verbraucher:
+  vorausberechnete Gesundheit statt zweiter Mechanismus“), Konzept 09 („Die Abwehr im Pull“), Konzept 14 („Tanks“).
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
