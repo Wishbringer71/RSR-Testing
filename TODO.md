@@ -99,6 +99,33 @@ Ort: Rückhaltung der Gegner-Debuffs (`HoldReprisalForRaidwide`), Bedingung „g
 Nächster Schritt: Bedingung „gedeckt“ am Getroffenen lesen, auf der Ebene aller Rollen; Code in Schritt 3.
 Konzept 08, „Gegner-Debuffs am Tankbuster und am Raidwide“.
 
+### Spielraum der Betäubung: ein betäubter Gegner zählt als nicht mehr betäubbar · N
+
+Steht ein verlangsamtes Rudel oder ein Rudel unter The Blackest Night ganz in einer Betäubung, endet die Rückhaltung
+von Sanctus; der nächste Sanctus fällt in die laufende Betäubung, überschreibt sie und nimmt der Barriere den Strom.
+Ort: `SurveyStuns` (`headroom`), `ShouldHoldHolyWhilePackSlowed`, `ShouldHoldHolyForBarrier`, Barrierenregel des
+Dunkelritters.
+Nächster Schritt: Spielraum als „mindestens ein Gegner im Wirkbereich nicht immun“ messen; Code in Schritt 3.
+Konzept 08, „Wozu die Aussetzbedingungen da sind“; Konzept 10, „Die Gegenrichtung: der Weißmagier hält Sanctus zurück“.
+
+### Heilzielwahl: Anteil 0 schneidet die Restzeit ab · N
+
+Stehen zwei Mitglieder unter der Vorlaufzeit, entscheidet die Rolle statt der Restzeit: Ein Schadensausteiler mit
+0,3 s verliert gegen einen Tank mit 3,7 s und stirbt, obwohl der Tank Zeit für eine zweite Heilung hätte.
+Ort: Vorausschau in der Heilzielwahl (`GetForecastEffectiveHp`, `FindHealTarget`).
+Nächster Schritt: unter der Vorlaufzeit nach korrigierter Restzeit ordnen, wer vor jeder Landung fällt, ausnehmen; Code
+in Schritt 3.
+Konzept 08, „Der Verbraucher: vorausberechnete Gesundheit statt zweiter Mechanismus“.
+
+### Heilung vor Minderung: Minderung ohne Bedingung, dass die Heilung nicht reicht · N
+
+Minderungen fallen auch, wo die Heilung den Fall aufgehalten hätte, und fehlen danach der Streckung; seine Vorgabe
+„Heilung vor Minderung“ ist nur unter The Blackest Night gesichert.
+Ort: Abwehrzweige (`DefenseSingleAbility`, `DefenseAreaAbility`) und die Minderungsregeln der Tanks.
+Nächster Schritt: am Code messen, welche Minderung gegen den laufenden Strom ohne diese Bedingung fällt; Bedingung über
+die Vorausschau; Code in Schritt 3.
+Konzept 08, „Der Verbraucher: vorausberechnete Gesundheit statt zweiter Mechanismus“.
+
 ## Offene Arbeit
 
 ### Herkunfts-, Fassungs- und Datumsangaben in den Regeln
@@ -668,6 +695,39 @@ Gegner bis zum Kampfende gesperrt und verliert die Schlafe, die er wieder vertr�
 Ort: `SleepDiminishing`.
 Nächster Schritt: Regel für eine Art ohne Eintrag festlegen, das Ende der Immunität lernen; Code in Schritt 3.
 Konzept 08, „Erkennung“.
+
+### Weißmagier: Dia in der Fläche nach der Betäubungskette · N
+
+Nach der Betäubungskette fällt Sanctus jeden GCD; Dia läuft auf dem Boss aus und wird nicht erneuert, je 30 s rund
+935 Potenz gegen einen Sanctus mehr.
+Ort: Schadenszweig von `WHM_Reborn` (Sanctus-Block vor dem DoT-Block).
+Nächster Schritt: fälligen DoT vor Sanctus, solange keine Betäubung mehr landen kann; Code in Schritt 3.
+Konzept 08, „Die Lücke“.
+
+### Vorausschau: Vorlauf der GCD-Heilung mit vollem GCD statt Wirkzeit · N
+
+Sofortheilungen wie Afflatus Solace fallen bis zu einen GCD früher, als der Verlauf verlangt, und fehlen danach einem
+echten Notfall.
+Ort: Vorlaufzeit der Vorausschau (GCD-Heilung).
+Nächster Schritt: Vorlauf aus GCD-Rest und angepasster Wirkzeit der gewählten Heilung; Code in Schritt 3.
+Konzept 08, „Der Verbraucher: vorausberechnete Gesundheit statt zweiter Mechanismus“.
+
+### Vorausschau: Konstanten der Schätzung ohne Herleitung, Obergrenze des Korrekturfaktors · N
+
+Fällt ein Mitglied mehr als viermal so schnell wie vorhergesagt, bleibt die korrigierte Restzeit zu lang, und die
+Heilung fällt zu spät; die übrigen Konstanten der Schätzung sind nicht hergeleitet.
+Ort: `GetTTK`, `ScoreTtkForecast`, `GetCorrectedTTK`, `RecordedHP`.
+Nächster Schritt: Herkunft und Herleitung je Konstante, Obergrenze aus dem steilsten beobachteten Einbruch; Code in
+Schritt 3.
+Konzept 08, „Der Grenzwert gilt für den gesamten Schadenseingang“.
+
+### Einschub nach dem Sanctus: fremde Betäubung verlängert ihn · N
+
+Überdauert eine fremde Betäubung auf einem Gegner die Landung des nächsten Sanctus, hält Sanctus einen GCD, obwohl die
+eigene Betäubung des Rudels vorher endet; das Rudel steht bis zu einen GCD länger unbetäubt.
+Ort: `WHM_Reborn.LongestStunInRadius`, `ShouldStretchHolyStun`.
+Nächster Schritt: nur die Betäubung des zuletzt gelandeten Sanctus messen; Code in Schritt 3.
+Konzept 08, „Warum die Bedingung so lautet, wie sie lautet“.
 
 ### Begegnungsspezifische Sonderfälle von Upstream ungeprüft · N, U
 

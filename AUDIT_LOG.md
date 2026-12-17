@@ -33375,6 +33375,53 @@ und nach dem Ende der Immunität“ (B13, B14).
   3601, 7568; Trait 317–320 samt TraitTransient; Archiv A995; Konzept 07, Zeilen 1804, 1838–1842;
   `.github/scripts/audit/dot_hot_model.py`, Funktion `run`, gerechnet für 15 und 25 % je Tick.
 
+### A1105 · Alle Konzepte einzeln auf Fehler geprüft, Schritt 1: Konzept 08, vierter Teil (17.12.2026)
+
+Abschnitt K08d, Konzept 08, Zeilen 1923–2593 (vor den Ersetzungen aus A1102 bis A1104 gezählt). Der Bericht nennt 22
+Befunde (2 hoch, 6 mittel, 14 niedrig) zu 53 Themen. Jeden habe ich am Konzepttext und, wo er eine Spieltatsache,
+Archivstelle, Modellzahl oder Rechnung trägt, an der Quelle geprüft; alle trugen und sind eingearbeitet (28
+Ersetzungen). Sieben verlangen eine andere Wirkung im Kampf. Als Defekt im TODO, weil das beschriebene Verhalten von
+seiner Regel abweicht: „Spielraum der Betäubung: ein betäubter Gegner zählt als nicht mehr betäubbar“ (B8, seine
+Bedingung „solange die Gegner überhaupt noch betäubt werden können“), „Heilzielwahl: Anteil 0 schneidet die Restzeit ab“
+(B6, seine Rangfolge gilt bei gleicher Gefährdung), „Heilung vor Minderung: Minderung ohne Bedingung, dass die Heilung
+nicht reicht“ (B7, Vorgabe 2). Als offene Arbeit: „Weißmagier: Dia in der Fläche nach der Betäubungskette“ (B3),
+„Vorausschau: Vorlauf der GCD-Heilung mit vollem GCD statt Wirkzeit“ (B4), „Vorausschau: Konstanten der Schätzung ohne
+Herleitung, Obergrenze des Korrekturfaktors“ (B5), „Einschub nach dem Sanctus: fremde Betäubung verlängert ihn“ (B17).
+
+- *Hoch:* Die Stunbarkeit stand als `headroom` („weder betäubt noch immun“) „in allen drei Aussetzregeln“, der Einschub
+  misst sie aber über eine laufende oder frisch gelandete Betäubung; nach einem Sanctus, der alle betäubt hat, wäre
+  `headroom` falsch und der Einschub griffe nie. Das Konzept nennt jetzt das Maß je Regel, mit Grund, und die dritte
+  Regel (Aussetzen unter The Blackest Night, Konzept 10) in der Liste. Der Ausschluss eines HP-Vorbehalts schloss die
+  gebaute Schranke am Gesundheitsverlauf mit aus; er gilt jetzt nur für einen kritischen Stand und einen Raidwide aus
+  BossModReborn, die Schranke steht als Bedingung beim Aussetzen bei fremder Drosselung, nicht „über allem“.
+- *Mittel:* Der Einschub setzt Dia nur einmal je Betäubungskette; danach läuft es auf dem Boss aus (935 Potenz je 30 s,
+  Blatt `Action` #16532). Die Vorlaufzeit der GCD-Heilung ist ein voller GCD, zwei Stellen nannten die Wirkzeit; für
+  Sofortheilungen blickt sie einen GCD zu weit. „Keine einzige gesetzte Zahl“ stimmte nicht: Die Schätzung trägt
+  Konstanten ohne Herleitung, die Obergrenze 4 des Korrekturfaktors wirkt in der gefährlichen Richtung. Der Anteil 0
+  schneidet die Restzeit ab, die Rolle entscheidet dann bei ungleicher Gefährdung. „Heilung vor Minderung“ hieß
+  „gegengeprüft und erfüllt“; die Dispatch-Reihenfolge ordnet nur den Platz. `headroom` zählt einen betäubten, noch nicht
+  immunen Gegner nicht.
+- *Niedrig:* Prävention hat Orte (Vorausschau, Abwehr vor angekündigten Treffern); nur die Betäubung hat keinen Zweig.
+  Posten 2 rechnete mit 10-s-Reprisal und 7 s Betäubung in der Spalte „überlappend“; jetzt Stufe 100 6,45 gegen 8,5,
+  unter Stufe 98 5,95 gegen 8,0. Der Preis des Einschubs ist n × 150 − 350, nicht proportional. Die gestreckte Folge
+  liegt erst ab rund 8 s nach dem ersten Sanctus vorn (kumuliert 4,0 gegen 4,5 s bis 6,0 s, 5,0 gegen 5,5 s bis 7,5 s).
+  Die Rate steht nach 2,5 s Beobachtung, nicht ab dem zweiten Treffer. A356 rechnete 300 Kämpfe bei den
+  Voreinstellungen, je 200 bei 50/55 und 80/85 %. Eine Gesundheitsangabe ergibt keine Restzeit. Ein Gegner trägt
+  verlangsamt rund 83, nicht „mindestens 80“. Eine fremde Betäubung verlängert den Einschub. Das Überschreibmodell ist
+  sein Hinweis und am Spiel unbelegt (A231), jetzt als tragende Annahme mit Messweg. Die Betäubung ist je Gegner begrenzt;
+  „einmalig je Pull“ gilt nur, solange der Pull kürzer ist als die unbekannte Immunität. Der Anspruch „zu jedem
+  Zeitpunkt“ ist mit zwei Ausnahmen erfüllt. Betäubung und Verlangsamung werden auch in den Sanctus-Regeln und für
+  Abtausch gelesen. Die stabile Gruppe verläuft als Sägezahn (A356: 34 statt 10 s Fehlalarm im offenen Vergleich).
+- *Für Schritt 3 vorgemerkt:* welches Maß jede Aussetzregel und die Barrierenregel des Dunkelritters für die
+  Stunbarkeit lesen; ob `AnyPartyMemberFallingWithinHealWindow` nur beim Aussetzen bei fremder Drosselung greift; ob ein
+  DoT-Planer Dia in der Fläche nach der Kette setzt; Vorlauf, Konstanten und Begrenzung in `GetTTK`,
+  `ScoreTtkForecast`, `GetCorrectedTTK`; Ordnung bei Anteil 0 in der Heilzielwahl; welche Minderung ohne Bedingung auf
+  die Heilung fällt; ob `LongestStunInRadius` fremde Betäubungen zählt; ob `DefenseTrace.log` die Restzeit nach einer
+  zweiten Anwendung zeigt (dann eine Vorhersage zum Überschreibmodell).
+- *Quellen, am 17.12.2026 selbst gelesen:* xivapi v2, Action/ActionTransient 16532 (Dia), 135 (Cure II), 16531 (Afflatus
+  Solace), 139 (Holy), 25860 (Holy III); dazu aus A1103 und A1104 7535, 25859, Trait 640. Archiv A231, C216, A356;
+  Konzept 10, „Die Gegenrichtung: der Weißmagier hält Sanctus zurück“ und Punkt 4 der Bausteine.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

@@ -2076,17 +2076,30 @@ die Zeit, in der die Gegner sterben (Vorgabe 1). Daraus folgen die Aussetzregeln
 - **Das Aussetzen bei fremder Drosselung.** Traegt bereits eine andere Minderung, ist die Betaeubung
   jetzt weniger wert als spaeter; sie wird aufgehoben, damit sie den Zeitraum verlaengert, statt ihn
   zu verdoppeln.
+- **Das Aussetzen, solange ein Tank The Blackest Night traegt**, ausgeschrieben in Konzept 10, „Die Gegenrichtung:
+  der Weißmagier hält Sanctus zurück“: Eine Betaeubung in der Barriere nimmt ihr den Strom, gegen den sie aufgezehrt
+  werden soll.
 
 **Bedingung ueber allem, und sie gilt fuer jede dieser Regeln: ausgesetzt wird nur, solange die
 Gegner ueberhaupt noch betaeubt werden koennen.** Ist die Betaeubungskette abgearbeitet und alles im
 Wirkbereich immun, gibt es nichts mehr zu strecken und nichts mehr zu sparen - dann ist das Aussetzen
-sinnfrei und kostet nur den Flaechenzauber. Umgesetzt ist das als `headroom` aus `SurveyStuns`, also
-"mindestens ein Gegner ist weder betaeubt noch immun", in allen drei Aussetzregeln und beim Dunkelritter.
+sinnfrei und kostet nur den Flaechenzauber. Gemessen wird die Bedingung je Regel verschieden. Beim Einschub haelt
+Sanctus nur, solange im Wirkradius eine Betaeubung laeuft oder der eben gelandete Sanctus einen Gegner betaeubt hat
+(„Warum die Bedingung so lautet, wie sie lautet“). Beim Aussetzen bei fremder Drosselung, beim Aussetzen fuer The
+Blackest Night und in der Barrierenregel des Dunkelritters gilt `headroom` aus `SurveyStuns`: Mindestens ein Gegner im
+Wirkbereich ist weder betaeubt noch immun. Der Einschub braucht das andere Maß, weil er eine laufende Betaeubung
+streckt: Unmittelbar nach einem Sanctus, der alle betaeubt hat, ist `headroom` falsch, und der Einschub griffe in der
+Lage, fuer die er gebaut ist, nie. Bei den anderen Regeln weicht `headroom` von seiner Bedingung ab: Ein betaeubter,
+noch nicht immuner Gegner kann weiter betaeubt werden, zaehlt aber nicht. Steht ein verlangsamtes Rudel oder ein Rudel
+unter der Barriere ganz in einer Betaeubung, endet die Rueckhaltung, und der naechste Sanctus faellt in die laufende
+Betaeubung, die er ueberschreibt (*Offen, mit Preis*, TODO, „Spielraum der Betäubung: ein betäubter Gegner zählt als
+nicht mehr betäubbar“: Konstruktion: Spielraum heißt, mindestens ein Gegner im Wirkbereich ist nicht immun; Preis: der
+Flächenzauber wartet, bis die laufende Betäubung endet – das ist der Zweck der Rückhaltung).
 Immun heißt, was der Kampf gezeigt hat (`StunWatch`, A272): eine Betäubung, die das Spiel als widerstanden
 meldet, oder eine betäubende Aktion, die traf, ohne zu betäuben. Die Abnahme nach jeder Anwendung zeigt das
 Spiel nicht als Status; „Stun Resistance" (39, 1349) ist die Dauerimmunität bestimmter Gegner (xivapi).
 
-**Zweite Bedingung ueber allem: der verbleibende Strom muss bewaeltigbar sein.** Der Anteil sagt, dass
+**Zweite Bedingung beim Aussetzen bei fremder Drosselung: der verbleibende Strom muss bewaeltigbar sein.** Der Anteil sagt, dass
 gedrosselt wird - er sagt nicht, dass der Rest durchzuheilen ist. Drei Gegner bei voller Leistung
 traegt ein HoT, neun laufen jeder Faehigkeit davon; dort ist die Betaeubung **jetzt** mehr wert als
 spaeter, gleich wie gross der verlangsamte Anteil ist. Eine Drosselung zu strecken, die der Tank
@@ -2095,8 +2108,10 @@ Aussetzregel und nicht ihr Ausloeser — und sie zaehlt nur, wo ueberhaupt betae
 
 **Bewaeltigbar wird gemessen, nicht gesetzt.** Die Frage lautet nicht „wie viele Gegner stehen da",
 sondern „haelt die Gruppe“. `AnyPartyMemberFallingWithinHealWindow` beantwortet sie am
-Gesundheitsverlauf: Faellt ein Mitglied innerhalb der Zeit, die der Einschub kostet — GCD-Rest plus
-ein GCD —, wird nicht ausgesetzt. Faellt niemand, wird ausgesetzt, gleich wie gross das Paket ist.
+Gesundheitsverlauf: Faellt ein Mitglied innerhalb der Zeit, die ein aufgeschobener Sanctus kostet — GCD-Rest plus
+ein GCD —, wird nicht ausgesetzt. Faellt niemand, wird ausgesetzt, gleich wie gross das Paket ist. Beim Einschub nach
+dem Sanctus fehlt die Schranke: Dort laeuft die Betaeubung bis zur Landung des naechsten Sanctus ohnehin, und ein
+sofortiger Sanctus drosselt nichts, er ueberschriebe sie.
 
 **Warum das die Gegnerzahl schlaegt, am Spielgeschehen:** Neun Gegner, die ein Heiler im Griff hat,
 sind genau die Lage, in der das Strecken der Drosselung am meisten bringt — eine Schwelle auf die
@@ -2125,7 +2140,7 @@ auffiel:
 | Minderung **des Tanks persoenlich** — Rampart, Bollwerk, Sentinel, Schattenwall, Vengeance | **nicht als Satz gemessen.** `StatusHelper.RampartStatus` fuehrt die Ids und dient als Doppelbelegungssperre (`StatusProvide`) und als Ja/Nein-Pruefung „gedeckt“ (`HasMajorMitigation`, `HoldReprisalForRaidwide`) — nie zur Messung |
 | Die Saetze dieser Minderungen | **liegen vor**, aus den Wirktexten erzeugt (`DefensiveValues.g.cs`); die Ratenrechnung braucht sie nicht, weil der beobachtete Verlauf netto ist („Was ein beobachteter Verlauf leistet“) |
 
-**Der ganze Anspruch ist aus Laufzeitbeobachtung erfuellt, ohne eine einzige statische Vorgabe.** Das
+**Der Anspruch ist aus Laufzeitbeobachtung erfuellt, ohne einen gesetzten Grenzwert – ausser im Auftakt eines Pulls ohne Ankuendigung und bei der Frage, welches Mittel die Ursache trifft (Punkte „Blind fuer den ersten Treffer“ und „Keine Zuordnung“ in diesem Abschnitt).** Das
 ist der Weg mit dem kleinsten Eingriff und der groessten Deckung, weil die Maschinerie dafuer bereits im
 Baum stand; sie war nur nicht auf die Gruppe angewandt.
 
@@ -2140,7 +2155,7 @@ eigenen Reihe (A341). Der Bezugspunkt des Abfalls rückt zu jeder späteren Prob
 (A356): Bliebe er bei der ersten beschädigten Probe der vier Minuten, läge nach einem harten ersten Treffer eines
 Pulls jede spätere Gesundheit darüber – die Vorausschau sähe für dieses Mitglied bis zu vier Minuten nichts.
 *Bilanz im Kampf* (`party_ttk_model.py`, Regelkreis mit einem Heiler, der nach der Vorausschau heilt, 300 zufällige
-Tank-Kämpfe je Schwellenpaar): Der wandernde Bezugspunkt ist nie schlechter als der feste und braucht nicht mehr
+Tank-Kämpfe bei den Voreinstellungen, je 200 bei den Schwellenpaaren 50/55 % und 80/85 %): Der wandernde Bezugspunkt ist nie schlechter als der feste und braucht nicht mehr
 Heilungen; nach hartem erstem Treffer mit hohen Schwellen (80/85 %) 0,26 statt 0,30 s je Kampf unter 30 %. Der
 Unterschied ist klein, weil der blinde Fleck meist in Sekunden fiel, in denen der Heiler ohnehin heilte. Was
 überwiegt, ist die Vorausschau selbst: Gegen abgeschaltete Vorausschau halbiert sie bei Schwellen von 50/55 % die
@@ -2160,23 +2175,31 @@ unterliegt.
 **Und der Grenzwert wird damit relativ statt absolut.** Die Frage lautet nicht „liegt der
 Schaden unter X", sondern **„ist die Restzeit kuerzer als die Zeit, die die eigene Heilung braucht"** —
 und beide Seiten sind zur Laufzeit bekannt: die Restzeit aus dem Verlauf, die Heilzeit aus der
-Restzeit des GCD und der Wirkzeit des Zaubers. Damit ist keine einzige gesetzte Zahl mehr noetig,
-auch nicht die Grenze zwischen „bewaeltigbar" und „aussichtslos".
+Restzeit des GCD und einem vollen GCD („Der Verbraucher: vorausberechnete Gesundheit statt zweiter Mechanismus“). Ein
+gesetzter Grenzwert ist damit nicht noetig, auch nicht die Grenze zwischen „bewaeltigbar" und „aussichtslos". Die
+Schaetzung selbst traegt Konstanten: 240 Proben Tiefe, eine Probe je Sekunde, 2,5 s Mindestbeobachtung (`CheckSpan`),
+Mittel ueber fuenf Proben, Begrenzung des Korrekturfaktors auf 0,25 bis 4 und dessen Glaettung. Keine davon ist hier
+hergeleitet. Die obere Grenze wirkt in der gefaehrlichen Richtung: Faellt ein Mitglied sechsmal so schnell wie
+vorhergesagt, bleibt die korrigierte Restzeit anderthalbfach zu lang, und die Heilung faellt zu spaet (*Offen, mit
+Preis*, TODO, „Vorausschau: Konstanten der Schätzung ohne Herleitung, Obergrenze des Korrekturfaktors“: Konstruktion:
+je Konstante Herleitung oder Messweg, die Obergrenze aus dem steilsten beobachteten Einbruch; Preis: ohne Begrenzung
+übernähme eine einzelne Spitze den Faktor).
 
 **Heilung verfaelscht die Messung nicht, sie beantwortet die Frage mit.** Steigt der
 Gesundheitsanteil, liefert `GetTTK` `NaN` — kein Todeszeitpunkt absehbar. Der beobachtete Verlauf ist
 also der **Nettotrend** und damit unmittelbar die Antwort auf „komme ich mit dem Heilen nach": Faellt
 er trotz laufender Heilung, reicht sie nicht.
 
-**Die Groesse ist praeventiv, nicht rueckwaertsgewandt.** Bei 90 % Gesundheit meldet `GetTTK`
+**Die Groesse ist praeventiv, nicht rueckwaertsgewandt.** Faellt ein Mitglied von 90 % mit rund 11 % je Sekunde, meldet `GetTTK`
 „in acht Sekunden tot" — das ist die Vorhersage, und sie liegt acht Sekunden vor dem Ereignis, um
 das es geht. Genau darauf zielt die Vorgabe des Auftraggebers, dass **vorab** einzugreifen ist und
 der Tank gar nicht erst fallen soll. Was die Groesse nicht kann:
 
 - **Blind fuer den ersten Treffer.** Vor 2,5 Sekunden Beobachtung (`CheckSpan`) liefert `GetTTK`
   `NaN`, und abgetastet wird einmal je Sekunde. Der Eroeffnungsschlag eines Pulls ist daraus nicht
-  vorhersehbar — dafuer bleibt die Vorhersage von BossModReborn zustaendig. Ab dem zweiten Treffer
-  hat die Reihe eine Rate, und die Vorausschau steht.
+  vorhersehbar — dafuer bleibt die Vorhersage von BossModReborn zustaendig. Erst wenn die Reihe
+  2,5 s Beobachtung traegt, hat sie eine Rate, und die Vorausschau steht; die Treffer dieser ersten Sekunden fallen
+  ungesehen.
   **Für angekündigte Treffer ist die Grenze geschlossen, aus Beobachtung:** Ein angekuendigter Cast, dessen
   Schadenspotential aus frueheren Einschlaegen bekannt ist, sagt den ersten Treffer voraus, bevor er
   faellt (Konzept 13), und die Vorausheilung, das Minderungsurteil, die Schranke und der Tankbuster-Plan lesen ihn,
@@ -2208,7 +2231,8 @@ Er leistet damit mehr, als eine berichtete Spielsitzung leisten koennte.
   negativer Beitrag verrechnet.
 - **Geglaettet und begrenzt** auf 0,25 bis 4, damit eine einzelne Spitze den Faktor nicht uebernimmt.
 - **Gelesen wird die korrigierte Zeit** (`GetCorrectedTTK` = `GetTTK` geteilt durch den Faktor). Die
-  Korrektur kostet keine einzige gesetzte Zahl; sie faellt aus der Beobachtung.
+  Korrektur setzt keinen Grenzwert; sie faellt aus der Beobachtung, mit den Konstanten aus „Der Grenzwert gilt für den
+  gesamten Schadenseingang“.
 - **Von jetzt an gerechnet.** Abgelegt wird die Vorhersage einmal je Abtastung (1 Hz); gelesen wird sie
   abzueglich der Zeit seit der Ablage, nie unter 0 (A523). Kaeme sie so zurueck, wie sie abgelegt war, waere sie bis zu
   1 s zu lang. Das traefe jede Regel mit einem Fenster unter einer Sekunde: Anfreunden des Beastmasters (Konzept 01,
@@ -2267,6 +2291,15 @@ wird an allen Lesern: Heilflaggen (Faehigkeit gegen Zauber), Heilzielwahl (`IsRe
 die Schwellen der Jobrotationen. Die kritische Klasse behaelt den GCD-Vorlauf, weil sie fuer
 Heilung, Abwehr-Halt und Lux Solaris dieselbe Definition ist.
 
+**Der GCD-Vorlauf rechnet einen vollen GCD, nicht die Wirkzeit der Heilung, die faellt.** Fuer Cure II (Wirkzeit
+2,0 s bei 2,5 s Erholzeit, Blatt `Action` #135) blickt er 0,5 s zu weit voraus, fuer eine Sofortheilung – Afflatus
+Solace (#16531, Wirkzeit 0, eine Lilie), Regen – einen ganzen GCD. Die Heilung mit begrenzter Ressource faellt dann bis
+zu 2,5 s frueher, als der Verlauf verlangt, und fehlt danach einem echten Notfall; das ist derselbe Fehler, den der
+oGCD-Vorlauf vermeidet. Einen Grund fuer den vollen GCD nennt das Konzept nicht (*Offen, mit Preis*, TODO,
+„Vorausschau: Vorlauf der GCD-Heilung mit vollem GCD statt Wirkzeit“: Konstruktion: GCD-Rest plus angepasste Wirkzeit
+der Heilung, die die Regel waehlt, 0 bei Sofortheilungen; Preis: Schwelle und Zielwahl haengen dann an der gewaehlten
+Heilung, die bei der Zielwahl noch offen sein kann).
+
 **Heilart heisst, wann die Heilung landet — nicht, ob die Aktion ein oGCD ist** (A221). Vier oGCDs
 heilen erst mit dem naechsten GCD und blicken deshalb wie eine GCD-Heilung voraus, bei der Schwelle wie
 bei der Zielwahl (`ActionSetting.HealsWithNextGcd`, gesetzt in den Basisrotationen):
@@ -2298,10 +2331,12 @@ einer von beiden angefasst wird. Ausserdem haette er zwei Haelften gebraucht, di
 sind — ein Ausloeser ohne Zielwahl heilt den Falschen, eine Zielwahl ohne Ausloeser greift erst,
 wenn ohnehin geheilt wird.
 
-**Selbstbegrenzend im teuren Fall.** Steht die Gruppe stabil, ist der Nettotrend nicht fallend,
-`GetTTK` liefert `NaN` und der Anteil ist 1 — kein Unterschied zum Stand ohne Vorausschau, kein zusaetzlicher Zauber,
-kein MP. Die Vorausschau erscheint genau dann, wenn der Trend nach unten dreht, und waechst mit
-seiner Steilheit.
+**Selbstbegrenzend im teuren Fall.** Ohne Nettoabfall liefert `GetTTK` `NaN`, und der Anteil ist 1 — kein
+Unterschied zum Stand ohne Vorausschau. Eine im Mittel stabile Gruppe verlaeuft aber als Saegezahn: Nach jedem
+Hochpunkt faellt die Gesundheit bis zur naechsten Heilung, und nach 2,5 s Beobachtung erscheint in dieser Delle eine
+Vorausschau. Im Regelkreismodell kostete das keine zusaetzliche Heilung; im offenen Vergleich stand nach einer kleinen
+Delle hinter einem Hochpunkt 34 statt 10 s falscher Alarm im Raidwide-Verlauf (A356). Im Spiel kostet ein Fehlalarm
+einen Schadens-GCD des Heilers; wie oft er faellt, ist unbelegt. Die Vorausschau waechst mit der Steilheit des Falls.
 
 **Was im Kampf anders wird, durchgerechnet.** GCD 2,5 s, halb abgelaufen, Vorlaufzeit 3,75 s.
 
@@ -2312,8 +2347,12 @@ seiner Steilheit.
 | Gruppe stabil bei 80 %, kein Nettoabfall | — | — (identisch) |
 | Zwei Mitglieder, beide Restzeit unter der Vorlaufzeit (Anteil 0) | — | Beide auf 0 Punkten; es entscheidet die Rolle: Heiler vor Tank vor Schadensausteiler |
 
-Die letzte Zeile ist die Rangfolge des Auftraggebers, und sie faellt hier von selbst an der Stelle an,
-an der er sie haben will: **bei gleicher Gefaehrdung**, nicht davor.
+Die letzte Zeile wendet die Rangfolge des Auftraggebers an, die er **bei gleicher Gefaehrdung** haben will. Der Anteil 0
+schneidet die Restzeit aber ab: Ein Schadensausteiler mit 0,3 s und ein Tank mit 3,7 s stehen beide auf 0 Punkten, und
+die Rolle waehlt den Tank, obwohl der Schadensausteiler zuerst stirbt und der Tank Zeit fuer eine zweite Heilung haette
+(*Offen, mit Preis*, TODO, „Heilzielwahl: Anteil 0 schneidet die Restzeit ab“: Konstruktion: unter der Vorlaufzeit
+entscheidet zuerst die kürzere korrigierte Restzeit, erst bei gleicher die Rolle; wer vor der Landung jeder Heilung
+fällt, scheidet aus; Preis: keiner im Kampf).
 
 **Zwei benannte Ungenauigkeiten.**
 
@@ -2379,9 +2418,16 @@ den Schild brechen soll, eine Heilung nimmt ihm nichts.
 
 **Damit ist auch die Richtung der Grenzwertregel festgelegt.** Wird ein Grenzwert ueberschritten, ist
 die erste Antwort die Heilung und nicht die Minderung; gemindert wird, wo die Heilung nicht reicht.
-Gegengeprueft und bereits erfuellt: In beiden Dispatch-Pfaden steht die Heilung vor der Verteidigung
-(`HealAreaAbility`/`HealSingleAbility` vor `DefenseAreaAbility`/`DefenseSingleAbility`, im GCD-Pfad
-ebenso), sodass bei gleichzeitig gesetzten Zustaenden die Heilung ohne weiteres Zutun gewinnt.
+In beiden Dispatch-Pfaden steht die Heilung vor der Verteidigung (`HealAreaAbility`/`HealSingleAbility` vor
+`DefenseAreaAbility`/`DefenseSingleAbility`, im GCD-Pfad ebenso): Sind beide Zustaende gesetzt, gewinnt im selben Platz
+die Heilung. Dass gemindert wird, nur wo die Heilung nicht reicht, folgt daraus nicht: Im naechsten Platz faellt die
+Minderung trotzdem, und eine Bedingung, die vor einer Minderung fragt, ob die Heilung den Fall aufhaelt, beschreiben die
+Konzepte nicht. Gesichert ist die Vorgabe nur unter The Blackest Night (keine Minderung waehrend der Barriere,
+Konzept 10). Wird gemindert, wo die Heilung gereicht haette, steht die Minderung danach nicht zur Streckung bereit
+(Vorgabe 1) (*Offen, mit Preis*, TODO, „Heilung vor Minderung: Minderung ohne Bedingung, dass die Heilung nicht
+reicht“: Konstruktion: eine Minderung gegen den laufenden Strom faellt erst, wenn die Vorausschau zeigt, dass die
+Heilung den Fall nicht aufhaelt; angekuendigte Treffer und Tankbuster bleiben ausgenommen, weil dort vor dem Treffer
+gemindert wird; Preis: kippt der Verlauf erst nach der Heilung, faellt die Minderung einen Platz spaeter).
 
 ### Die Aussetzbedingung ist ein Anteil, mit Schranke
 
@@ -2409,7 +2455,7 @@ Einstellung. Streng mehr als die Hälfte: 3 von 5 hält, 3 von 6 hält nicht, 4 
 
 **Ein Anteil, keine Leistungssumme.** Die Restleistung aller Gegner im Radius gegen `AoeCount * 100`
 beantwortet „lohnt sich für diesen Pull noch ein Flächenzauber", und die Antwort lautet fast immer ja: Ein
-Gegner mehr als `AoeCount` trägt für sich mindestens 80 und hebt die Summe über die Schwelle, gleich wie
+Gegner mehr als `AoeCount` trägt für sich 100, verlangsamt rund 83 (Angriffsrate durch 1,2), und hebt die Summe über die Schwelle, gleich wie
 viele verlangsamt sind (fünf Gegner mit vier verlangsamten: 432 gegen 300). Als Auslöser griff sie im
 Wall-to-Wall nie (C52, C59). Die Regel hat zu fragen: „wird der Strom bereits gebändigt" — ein Anteil.
 Die Leistungsrechnung bleibt als **abschaltbarer Deckel** hinter der gemessenen Schranke
@@ -2437,13 +2483,13 @@ noch Aktionsdaten; gezählt wird deshalb die ganze Gruppe.
 
 ### Die Größenordnung
 
-Die Betäubungsressource ist **einmalig je Pull**, nicht wiederkehrend: Erste
+Die Betäubungsressource ist je Gegner **begrenzt**, nicht laufend nachwachsend: Erste
 Anwendung 4 s, zweite 2 s, dritte 1 s, danach Immunität. The Balance bestätigt die Halbierung und die Summe (White
 Mage Basic Guide, 02.10.2026: „halving its duration with each application until they become temporarily immune to
 stun … the cumulative 7s of stun helps mitigate a significant amount of tank damage in trash pulls"); wie lange
 die Immunität hält, nennt es nicht (45 s steht ohne Quelle). Die Regeln brauchen die Zahl nicht: `StunWatch` liest
-Anwendungen und Immunität aus dem Kampf (A272). Zu verteilen sind damit genau **7 Sekunden
-Betäubung**, und die Frage lautet nicht, wie viele Zyklen man unterbringt, sondern
+Anwendungen und Immunität aus dem Kampf (A272). Zu verteilen sind damit je Gegner **7 Sekunden
+Betäubung** bis zur Immunität, in einem Pull, der kürzer ist als ihre unbekannte Dauer, genau einmal, und die Frage lautet nicht, wie viele Zyklen man unterbringt, sondern
 wie man diese sieben Sekunden legt.
 
 **Posten 1 — Ausnutzung der Dauern.** Bei einem GCD von rund 2,5 s deckt
@@ -2453,16 +2499,19 @@ teilweise. Wird jeweils erst nach Ablauf nachgecastet, stehen die vollen **7 s**
 Verfügung.
 
 **Posten 2 — Entzerrung gegen fremde Mitigation.** Reprisal senkt den Gegnerschaden
-um 10 % für 15 s (unterhalb von Stufe 98 für 10 s). Liegt die Betäubung darin, ist ihr Reprisal-Anteil verloren:
-7 s × 10 % = **0,7 s** je Gegner.
+um 10 % für 15 s (unterhalb von Stufe 98 für 10 s), wert 1,5 betäubungsgleiche Sekunden je Gegner (unter Stufe 98:
+1,0). Liegt die Betäubung darin, ist für ihre Dauer der Reprisal-Anteil verloren: bei 5,5 s Betäubung 0,55, bei 7 s
+0,7.
 
-| | überlappend | entzerrt |
+| Stufe 100 | überlappend | entzerrt |
 |---|---|---|
 | Betäubungsdauer genutzt | 5,5 s | 7,0 s |
-| Reprisal-Anteil erhalten | 0,3 | 1,0 |
-| **Summe je Gegner** | **5,8** | **8,0** |
+| Reprisal-Anteil erhalten | 0,95 | 1,5 |
+| **Summe je Gegner** | **6,45** | **8,5** |
 
-Posten 1 ist damit mehr als doppelt so schwer wie Posten 2: Die Streckung trägt den
+Unter Stufe 98: 5,5 + 0,45 = 5,95 gegen 7,0 + 1,0 = 8,0.
+
+Posten 1 (1,5 s) ist damit mehr als doppelt so schwer wie Posten 2 (0,55 auf Stufe 100): Die Streckung trägt den
 Nutzen, die Abstimmung mit fremder Mitigation ist ein Zusatz. Modell, keine Messung —
 Annahmen: gleichmäßiger Schaden, stehender Kampf, alle Werkzeuge verfügbar,
 Nachcasten im GCD-Takt.
@@ -2471,8 +2520,11 @@ Nachcasten im GCD-Takt.
 
 Naheliegend ist, der Einschub lohne mit steigender Gegnerzahl zunehmend. Das trifft
 für den absoluten Betrag zu, für die Entscheidung nicht: **Der Preis skaliert mit
-derselben Zahl.** Betäubungsgewinn und Sanctus-Verlust wachsen beide linear mit der
-Gegnerzahl, ihr Verhältnis bleibt konstant. Nicht mitskaliert nur der DoT-Anteil: Ein
+derselben Zahl.** Der Betäubungsgewinn wächst linear mit der Gegnerzahl n. Der Preis ist der Unterschied zwischen
+Sanctus und dem eingeschobenen Zauber, n × 150 − 350 Potenz mit Glare III (Blatt `Action` #25860 und #25859); er wächst
+ebenfalls mit n, ist bei wenigen Zielen aber klein (drei Ziele: 100). Ein fälliger DoT wird nur vorgezogen, sein GCD
+fiele ohnehin. Das Verhältnis von Gewinn zu Preis sinkt mit n gegen einen festen Wert und kippt nirgends; die
+Entscheidung hängt deshalb nicht an der Gegnerzahl. Nicht mitskaliert nur der DoT-Anteil: Ein
 Einzelziel-DoT bringt unabhängig von der Gegnerzahl denselben Betrag, während sein
 Preis mit ihr steigt.
 
@@ -2493,8 +2545,10 @@ keine Verrechnung**: erst Überleben sichern, dann Schaden maximieren.
 
 Daraus folgt eine Umkehrung der Beweislast. Die gestreckte Betäubung liefert mehr
 Deckung als das Nachcasten im GCD-Takt — 7 s gegen 5,5 s — und ist damit in einer
-Rangordnung mit Schadensvermeidung an erster Stelle **immer** die richtige Wahl,
-sobald sie anwendbar ist. Nicht die Streckung braucht eine Rechtfertigung, sondern
+Rangordnung mit Schadensvermeidung an erster Stelle die richtige Wahl, sobald sie anwendbar ist und das Rudel länger
+als rund 8 s nach Beginn des ersten Sanctus lebt. Bis dahin deckt die ungestreckte Folge bis zu 0,5 s mehr (Intervalle
+aus „Ein einziger Einschub genügt“: bis 6,0 s 4,5 gegen 4,0 s, bis 7,5 s 5,5 gegen 5,0 s, ab 8,0 s gleich, danach
+liegt die gestreckte vorn). Nicht die Streckung braucht eine Rechtfertigung, sondern
 ihr Unterlassen.
 
 Zwei Einschränkungen stehen dagegen und dürfen nicht aufgelöst werden:
@@ -2508,20 +2562,24 @@ Zwei Einschränkungen stehen dagegen und dürfen nicht aufgelöst werden:
   dieser Rückkopplungseffekt den Vorrang nicht umkehrt.
 
 **Warum die Architektur das nicht von selbst löst.** Der Dispatch prüft Heilung und
-Verteidigung vor dem Schadenszweig, setzt die Rangordnung also bereits um — aber nur
-**reaktiv**: Ein Heilflag entsteht, wenn HP fehlen. Eine Betäubung ist Prävention und
-wirkt, bevor Heilbedarf sichtbar wird. Für Prävention hat die Architektur keinen Ort,
-und deshalb liegt die Betäubung im Schadenszweig — nicht weil sie nachrangig wäre,
-sondern weil sie dort mangels Alternative gelandet ist. Das ist der eigentliche Befund
-hinter der gesamten Frage.
+Verteidigung vor dem Schadenszweig und setzt die Rangordnung damit um. Vorausschauend sind beide: Ein Heilflag
+entsteht aus der vorausberechneten Gesundheit („Der Verbraucher: vorausberechnete Gesundheit statt zweiter
+Mechanismus“), und die Abwehr mindert vor angekündigten Treffern. Eine Betäubung als Drosselung des Gegnerstroms hat
+dagegen keinen eigenen Zweig: Sie liegt im Schadenszweig — nicht weil sie nachrangig wäre, sondern weil sie dort
+mangels Alternative gelandet ist — und wird dort über die Aussetzbedingungen gesteuert.
 
 ### Grenzen der Begründung
 
-- **Der Einschub im mittleren Gegnerzahlbereich** kostet einen GCD Schaden je Pull. Die Streckung ist Schutz, und
+- **Der Einschub im mittleren Gegnerzahlbereich** kostet je Betäubungskette den Unterschied zwischen Sanctus und dem
+  eingeschobenen Zauber („Die Gegnerzahl gibt den Ausschlag nicht“). Die Streckung ist Schutz, und
   Sicherheit geht vor Schaden (seine Vorgabe und Spielweise); eine Bindung an eine Gegnerzahl gibt es deshalb nicht
   (A231).
 - **Die Übertragung auf weitere Aktionen** hat die Erhebung (`scan16.py`) auf Abtausch eingegrenzt; gebaut (A194).
 - **Nicht belegt ist, dass der Nutzen im Spiel eintritt.** Die Rechnung ist ein Modell.
+- **Tragende Annahme, sein Hinweis, am Spiel unbelegt:** Eine neue Betäubung ersetzt die laufende ab ihrer Landung mit
+  ihrer kürzeren Dauer (Vorgabe 4, „Der Einschub nach dem Sanctus“). Behielte der Server die längere oder addierte er die
+  Dauern, brächte die Streckung keine Deckung und kostete den eingeschobenen Sanctus je Kette. Messweg: die Restzeit der
+  Betäubung eines Gegners nach einer zweiten Anwendung während der ersten, in der Statusliste beobachtet.
 
 ## Die Lücke
 
@@ -2530,9 +2588,9 @@ Sanctus steht im Schadenszweig; dass es betäubt, ist im Entscheidungsmodell nic
 vorhanden. Assize steht im Angriffs-oGCD (`WHM_Reborn.AttackAbility`); dass es heilt,
 ebenfalls nicht. Umgekehrt kennt `GetCurrentMitigationPercent` die Wirkung von
 Reprisal, aber weder Betäubung noch Verlangsamung, obwohl beide wie
-Schadensreduktion wirken. Beide werden an der Stelle gelesen, an der sie eine
-Entscheidung ändern — der Barrierenregel des Dunkelritters —, in der
-Minderungsbilanz selbst nicht.
+Schadensreduktion wirken. Gelesen werden sie dort, wo sie eine Entscheidung ändern – in den Sanctus-Regeln des
+Weißmagiers (`SurveyHostileStatus`, `StunWatch`), in der Barrierenregel des Dunkelritters und für Abtausch im Pull –,
+in der Minderungsbilanz selbst nicht.
 
 Die Erhebung dazu ist geführt und liegt als `scan16.py` im Repository: Sie nimmt
 jede PvE-Aktion, deren Wirktext eine Kontroll- oder Minderungswirkung auf Gegner
@@ -2556,7 +2614,13 @@ gewollt ist, zeigt der DoT selbst: `ModifyDiaPvE` (`WhiteMageRotation.cs`)
 setzt `TargetStatusProvide` gegen Nachlegen und `IsRestrictedDOT` gegen ungeeignete
 Ziele, seit Upstream 3c6ce9ee2 dazu die Potenzen für den DoT-Planer — alle Vorkehrungen
 liefen bei AoE ins Leere, weil der Zweig nicht erreicht würde. Der GCD nach einem Sanctus fällt deshalb auf den
-fälligen DoT (A231, „Der Einschub nach dem Sanctus“).
+fälligen DoT (A231, „Der Einschub nach dem Sanctus“). Das löst den Fall nur einmal je Betäubungskette: Nach der Kette
+ist das Rudel immun, ein Boss meist von Beginn an, und Sanctus fällt jeden GCD; Dia läuft auf dem Boss nach 30 s aus und
+wird nicht erneuert. Je 30 s fehlen dann 935 Potenz Dia (85 plus zehn Ticks zu 85, Blatt `Action` #16532) gegen einen
+Sanctus mehr (450 bei drei Zielen); The Balance verlangt Dia auf dem Boss, solange er länger als 15 s lebt (White Mage
+Basic Guide, 17.12.2026) (*Offen, mit Preis*, TODO, „Weißmagier: Dia in der Fläche nach der Betäubungskette“:
+Konstruktion: der fällige DoT geht vor Sanctus, solange im Wirkradius keine Betäubung mehr landen kann; Preis: ab
+sieben Zielen bringt der Sanctus mehr als der DoT, 7 × 150 = 1050 gegen 935).
 
 ## Der Einschub nach dem Sanctus
 
@@ -2599,7 +2663,12 @@ GCD simuliert und einen Selbsttest trägt.
 **Nach dem Sanctus, nicht nach irgendeiner Betäubung.** Seine Vorgabe spricht von zwei Sanctus und
 einem Zauber dazwischen; die Regel fragt deshalb `IsLastGCD` nach Sanctus. Nach dem eingeschobenen
 Zauber geht der nächste Sanctus hinaus, gleich was läuft. Eine Betäubung durch den Tank (Low Blow
-auf einem Gegner) hält Sanctus damit nicht fest.
+auf einem Gegner) startet den Einschub damit nicht. Verlängern kann sie ihn: Direkt nach einem Sanctus misst die Regel
+die längste Betäubung im Wirkradius, gleich von wem; überdauert eine fremde die Landung, hält Sanctus einen GCD, obwohl
+die eigene Betäubung des Rudels vorher endet, und das Rudel steht bis zu einen GCD länger unbetäubt (*Offen, mit
+Preis*, TODO, „Einschub nach dem Sanctus: fremde Betäubung verlängert ihn“: Konstruktion: gemessen wird die längste
+Betäubung, die das zuletzt gelandete Sanctus gelegt hat; Preis: der nächste Sanctus fiele in die fremde Betäubung des
+einen Gegners und überschriebe sie, falls eine Betäubung jede andere überschreibt – unbelegt).
 
 **Gegen die Landung, nicht gegen null.** Die Restzeit der Betäubung wird mit der Zeit verglichen,
 bis ein jetzt begonnener Sanctus landet: Rest des GCD plus Wirkzeit (`GetCastTime`, angepasst, also
@@ -2679,18 +2748,21 @@ löst die ganze Kette aus.
 zugunsten von Schaden, also die Umkehrung des Vorrangs, der dieses Konzept trägt.
 Zusätzlich wäre die Verschiebung der teuerste Teil im Upstream-Merge. Der
 Sanctus-Block bleibt, wo er ist, und bekommt eine Aussetzbedingung; der vorhandene
-DoT-Block darunter fängt den freigewordenen GCD auf. Damit begrenzt sich der
+DoT-Block darunter fängt den freigewordenen GCD auf. Ausgeschlossen ist nur das unbedingte Vorziehen; ein DoT vor
+Sanctus, solange keine Betäubung mehr landen kann, verzögert keine (TODO, „Weißmagier: Dia in der Fläche nach der
+Betäubungskette“). Damit begrenzt sich der
 Merge-Aufwand auf eine Zeile.
 
 **Sanctus in den Verteidigungszweig verschieben.** Ausgeschlossen aus demselben
 Grund: durch die Aussetzbedingung überflüssig.
 
-**Ein HP- und ein BMR-Notfallvorbehalt an der Aussetzbedingung.** Ausgeschlossen,
-weil beide vor nichts schützen: Der Dispatcher ruft sämtliche Heil- und
-Verteidigungszweige **vor** `GeneralGCD` auf, ein kritischer Gruppenzustand erreicht
-diesen Code also gar nicht; und ein vorhergesagter Raidwide kommt vom Boss, nicht von
-den betäubbaren Trash-Gegnern. Ein Vorbehalt, der nachweislich nichts abfängt, ist
-toter Code.
+**Ein Vorbehalt an der Aussetzbedingung für einen kritischen Gesundheitsstand oder einen Raidwide aus
+BossModReborn.** Ausgeschlossen, weil beide vor nichts schützen: Der Dispatcher ruft sämtliche Heil- und
+Verteidigungszweige **vor** `GeneralGCD` auf, ein kritischer Gruppenzustand erreicht diesen Code also gar nicht; und
+ein vorhergesagter Raidwide kommt vom Boss, nicht von den betäubbaren Trash-Gegnern. Gebaut ist dagegen die Schranke am
+Gesundheitsverlauf (`AnyPartyMemberFallingWithinHealWindow`, „Wozu die Aussetzbedingungen da sind“): Ein Mitglied,
+dessen Verlauf fällt, ohne dass eine Heilung fällt – Vorausschau abgeschaltet, keine Heilung bereit –, erreicht
+`GeneralGCD`, und die Schranke gibt Sanctus beim verlangsamten Rudel dann frei.
 
 ## Prüfmittel
 
