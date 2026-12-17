@@ -33265,6 +33265,40 @@ Klasse; Kontrollverlust am Tank; Gruppen-HoT ausgeschaltet oder nicht bereit).
   131, 18318, 16537, 24288, 127, 7568; cactbot `docs/LogGuide.md`, „Line 24 (0x18): NetworkDoT“, wörtlich; Archiv A500,
   A544, A545, A565, A574; Konzept 08, Zeilen 85–96 und 1105–1137; Konzept 03, Zeilen 364–366.
 
+### A1102 · Alle Konzepte einzeln auf Fehler geprüft, Schritt 1: Konzept 08, erster Teil (17.12.2026)
+
+Abschnitt K08a, Konzept 08, Zeilen 1–529. Der Bericht nennt 18 Befunde (3 hoch, 4 mittel, 11 niedrig) zu 56 Themen.
+Jeden habe ich am Konzepttext und, wo er eine Spieltatsache, Archivstelle oder Rechnung trägt, an der Quelle geprüft;
+alle trugen und sind eingearbeitet (19 Ersetzungen). Vier verlangen eine andere Wirkung im Kampf und stehen im TODO: als
+Defekt „Burst-Rückhaltung der Tanks vor einem angekündigten Treffer“, als offene Arbeit „Streckung: Gelehrter und
+Weiser“, „Einzelabwehr: Mittel für andere bei einem Damage Dealer in Klasse 1“ und „Streckung: fremde
+Gruppenminderung anderer Familie“.
+
+- *Hoch:* Die Erläuterung zu Vorgabe 4 setzte „betäubt“ und „immun“ gleich; nach A90 lautet sie „Betäubungskette
+  abgearbeitet und alles immun“, und eine laufende Betäubung ist der Grund der Streckung. Seine Vorgabe selbst
+  („Ausgesetzt wird nur bei Stunbarkeit“) ist unverändert. Der gemessene Anteil wird seit A441 ungemindert gespeichert
+  und unter der stehenden Minderung gelesen; Konzept 08 beschrieb den Stand davor und eine Fehlerrichtung, die daraus
+  nicht folgt. Stufe 1 (Mittel nach Treffergröße) stand als „nichts gebaut“, ist aber für Tankbuster im Tankbuster-Plan
+  gebaut (Konzept 09, 13, 10); für Flächen bleibt sie ohne Gegenstand.
+- *Mittel:* Die Liste der Anteilsbarrieren nennt jetzt Paladin, Ninja, Schnitter, Schwarzmagier und Tänzer dazu
+  (3540, 2241, 24404, 157, 25789). Die Burst-Rückhaltung von Dunkelritter und Revolverklinge hält auch vor einem
+  angekündigten Raidwide, aus demselben Grund, aus dem die Einstellung von Barde, Pictomancer und Tänzer ab Werk aus
+  steht. „Ohne belegten Nutzen“ trennt Gelehrter und Weiser nicht von Weißmagier und Astrologe. Die Streckung nach
+  Glockenspiel und Macrocosmos trägt den nächsten Treffer nicht, die Heilung folgt ihm.
+- *Niedrig:* Kerachole und Taurochole sind eine Familie mit Stapelverbot im Wirktext (24298, 24303). Herz des Korunds
+  geht auch auf andere (25758). Der zweite Druck beendet die Streckung durch Glockenspiel, nicht die durch Linderung.
+  Abtausch statt „Rückstoß“. Der Vorteil der Streckung liegt bei Göttlicher Umarmung und Glockenspiel, nicht beim
+  Vollkommenen Ablass. Gegenbeispiel zur Flaggenschwelle mit fehlender Gesundheit. Confession kann bei einer
+  Ankündigung über 10 s vor dem Treffer enden. Der Zweck aus A90 gilt den Aussetzregeln des Sanctus, gemessen wird der
+  Strom, nicht die Zahl. Acht Sekunden Vorlauf mit ihrer Rate. Der Rest einer Barriere bleibt bis zu ihrem Ende stehen.
+  Zwei Heiler: Preis genannt.
+- *Für Schritt 3 vorgemerkt:* ob `generate_defensive_values.py` die Barrierenformeln „equivalent to“, „nullifies damage
+  totaling up to“, „nullify damage up to“ und die gestuften Werte des Tänzers liest; ob die Schranke unter der stehenden
+  Minderung liest (`AreaShareNow`).
+- *Quellen, am 17.12.2026 selbst gelesen:* xivapi v2, Action 3540, 24404, 2241, 157, 25789, 7388, 7393, 25799, 16471,
+  16472, 25874, 25862, 24298, 24303, 25758, 7433, 16536; Archiv A90, A441; Konzept 13, Zeilen 45–56, 1950–1958,
+  2155–2165; Konzept 09, Zeilen 70–78; `action_names_de.json`.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

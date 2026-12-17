@@ -82,6 +82,14 @@ hebt; es steht dann knapp darüber ohne das Polster der Heilung, gegen den Text 
 `CancelCastUpdater.ShouldStopHealing`. Nächster Schritt: Bedingung „ohne die fremde Heilung noch Bedarf“, Code in
 Schritt 3. Konzept 07, „Einen Heilzauber abbrechen, den andere überflüssig gemacht haben“.
 
+### Burst-Rückhaltung der Tanks vor einem angekündigten Treffer · N
+
+Dunkelritter und Revolverklinge halten Dunkler Bote, Wackeres Herz und Reflexion im Burstfenster auch vor einem
+angekündigten Raidwide, der niemanden in Klasse 1 bringt; die Gruppe nimmt rund 10 % mehr magischen Schaden für einen
+Gewinn im Promillebereich, gegen seine Spielweise. Ort: `HoldAreaDefense`, Burstfenster der beiden Tanks. Nächster
+Schritt: Halten nur ohne angekündigten Treffer, Option für Schaden ab Werk aus, Code in Schritt 3. Konzept 08, „Was
+die Sperren im Spiel bewirken“.
+
 ## Offene Arbeit
 
 ### Herkunfts-, Fassungs- und Datumsangaben in den Regeln
@@ -565,6 +573,25 @@ Schritt: Loop zur Konstruktion im Konzept, Code in Schritt 3. Konzept 07, „Rei
 Ist „Heal over time against an enemy's damage over time" aus oder Whispering Dawn bzw. Physis nicht bereit, bekommt ein
 DoT auf der Gruppe weder Reinigung noch gezielten HoT. Ort: `CustomRotation.HasGroupHealOverTime`. Nächster Schritt:
 Loop zur Konstruktion im Konzept, Code in Schritt 3. Konzept 07, „Reinigung oder Heilung“.
+
+### Streckung: Gelehrter und Weiser · N
+
+Gelehrter und Weiser strecken nicht; ihre Gruppenmittel fallen auf denselben Treffer, und der nächste Raidwide steht
+ohne sie. Der Grund im Konzept trennt sie nicht von Weißmagier und Astrologe. Ort: Streckungsbaustein
+(`AreaDefenseStretched`). Nächster Schritt: Loop zur Konstruktion im Konzept, Code in Schritt 3. Konzept 08, „Die
+Stufen“.
+
+### Einzelabwehr: Mittel für andere bei einem Damage Dealer in Klasse 1 · N
+
+Herz des Korunds, Wasserschleier, Göttlicher Segen und The Blackest Night können auf einen Damage Dealer gehen; die
+Schranke öffnet sie für ihn nicht, auch wenn er in Klasse 1 steht. Ort: `HoldSingleDefense`. Nächster Schritt: Loop zur
+Konstruktion im Konzept, Code in Schritt 3. Konzept 08, „Warum die Schranke so misst“.
+
+### Streckung: fremde Gruppenminderung anderer Familie · N
+
+Mit zwei Heilern fallen beide Heilerminderungen auf den ersten Raidwide, der zweite steht ohne sie. Ort:
+Streckungsbaustein. Nächster Schritt: Loop zur Konstruktion im Konzept, Code in Schritt 3. Konzept 08, „Was die
+Sperren im Spiel bewirken“.
 
 ### Begegnungsspezifische Sonderfälle von Upstream ungeprüft · N, U
 

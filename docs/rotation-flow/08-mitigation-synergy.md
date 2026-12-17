@@ -6,8 +6,11 @@ Das Dokument gibt den geltenden Stand; die Prüfhistorie steht in `AUDIT_LOG.md`
 
 ## Antwort
 
-**Zweck der ganzen Regelfamilie ist die Heilbarkeit des Tanks, und der Engpass ist die Gegnerzahl.**
-Bei drei Gegnern traegt ein HoT; bei neun laeuft der Strom jeder Faehigkeit davon. Der eingehende
+**Zweck der Aussetzregeln des Sanctus ist die Heilbarkeit des Tanks im Rudel, und der Engpass ist die Gegnerzahl**
+(seine Angabe, A90): Bei drei Gegnern traegt ein HoT; bei neun laeuft der Strom jeder Faehigkeit davon. Gemessen wird
+der Strom am Gesundheitsverlauf der Gruppe, nicht an der Zahl: Drei starke Gegner können den Tank töten, neun schwache
+nicht (Abschnitt „Wozu die Aussetzbedingungen da sind“); seine Eckwerte sind Gegnerleistungen (300 mit einem HoT
+tragbar, 900 aussichtslos). Der eingehende
 Schaden **einschliesslich Schadensreduktion und Mitigation** soll deshalb zu jedem Zeitpunkt
 bestimmte Grenzwerte nicht ueberschreiten — und entscheidend ist nicht, wie **stark** gedrosselt
 wird, sondern wie **lange**: Die Drosselung kauft die Zeit, in der der eigene Schaden die Gegnerzahl
@@ -21,8 +24,10 @@ senkt.
    die Heilung nicht reicht.
 3. **Die Barriere zaehlt im Zaehler, nicht im Nenner.** Sie drosselt nichts, bewertet aber, ob der
    Traeger ueberlebt und ob genug Zeit zum Heilen bleibt.
-4. **Ausgesetzt wird nur bei Stunbarkeit.** Ist im Wirkbereich alles betaeubt oder immun, gibt es
-   nichts zu strecken und nichts zu sparen; dann kostet das Aussetzen nur den Flaechenzauber.
+4. **Ausgesetzt wird nur bei Stunbarkeit.** Ist die Betäubungskette abgearbeitet und alles im Wirkbereich
+   immun, gibt es nichts zu strecken und nichts zu sparen; dann kostet das Aussetzen nur den Flaechenzauber
+   (A90). Eine laufende Betäubung ist dagegen der Grund der Streckung: Ein Sanctus, der in sie fällt,
+   überschreibt sie.
 5. **Das Mittel wird nach der Groesse des Treffers gewaehlt, nicht nach seiner Verfuegbarkeit.**
    Gesucht ist Deckung: Der Anteil des Mittels soll den Anteil des Treffers erreichen, nicht
    uebertreffen. Reicht die Gesundheit des schwaechsten Mitglieds nicht, geht Heilung vor; reicht
@@ -35,8 +40,8 @@ hinzu kommt eine Pruefung, die *zurueckhaelt*. Faellt sie aus, verhaelt sich RSR
 **Gemessen werden die Gegnerseite (Betäubung samt Abnahme und Immunität, Verlangsamung) und der Gesundheitsverlauf je
 Gruppenmitglied.** Die persoenlichen Minderungen des Tanks gehen in die Vorausschau nicht als Tabelle ein, sondern
 ueber diesen Verlauf: Er ist bereits netto und braucht keine Liste.
-Die Schaetzung daraus ist **praeventiv** — bei 90 % Gesundheit meldet sie den Tod acht Sekunden im
-Voraus — und sie **korrigiert sich selbst**, indem sie ihre eigene Vorhersage jede Sekunde gegen den
+Die Schaetzung daraus ist **praeventiv** — bei 90 % Gesundheit und einem Verlust von rund 11 % je
+Sekunde meldet sie den Tod acht Sekunden im Voraus — und sie **korrigiert sich selbst**, indem sie ihre eigene Vorhersage jede Sekunde gegen den
 tatsaechlichen Verlauf haelt. Ein externer Beobachter ist dafuer nicht noetig; die Regeln, die darauf aufsetzen,
 erben die Selbstkorrektur.
 
@@ -53,10 +58,10 @@ erben die Selbstkorrektur.
 | **Vorausschau** als Ersatzgroesse an allen Heilentscheidungen | umgesetzt (`GetForecastSurvivingShare` und die drei davon abgeleiteten Getter), hinter `HealAheadOfDamage`, Standard an |
 | Vorausschau auch in der **Flaechenheilung** | umgesetzt (A182): die Flaechenschwellen lesen eigene vorausberechnete Gruppenwerte (`DataCenter.ComputeForecastAreaStats`); `PartyMembersAverHP` und Geschwister bleiben unveraendert, weil sie viele Leser ausserhalb der Heilkette haben (Konzept 07). Die Heilschwellen der Standardrotationen auf den Gruppendurchschnitt (Horoscope, Lady of Crowns, Holos, Pneuma, Fey Blessing und Indomitability des Gelehrten, Recitation mit Indomitability) lesen `PartyMembersForecastAverHP`, die Füllheilung („When the lowest party HP is below") das vorausberechnete Minimum und die vorausberechnete Streuung (A358) |
 | Minderungen des Tanks **rechnerisch** erfassen (Vorausschau vor dem ersten Treffer) | nicht nötig (A340): Vor dem ersten Treffer gibt es keine Rate, die eine Minderung skalieren könnte; einen angekündigten, gemessenen Treffer sagt der gemessene Anteil voraus (Abschnitt „Was ein Baustein mehrfach trägt“) |
-| **Derselbe Satz je Aktion traegt zwei Zwecke**: die Vorausschau in der Zeile darueber **und** die Wahl des Mittels nach Treffergroesse (Vorgabe 5) | Saetze erzeugt (`generate_defensive_values.py`); die Wahl nach Treffergroesse ist zurueckgebaut, weil kein Job zwei Barrieren zur Wahl haelt (A118, „Eine Auswahlregel gibt es deshalb nicht“) |
+| **Derselbe Satz je Aktion traegt zwei Zwecke**: die Vorausschau in der Zeile darueber **und** die Wahl des Mittels nach Treffergroesse (Vorgabe 5) | Saetze erzeugt (`generate_defensive_values.py`); die Wahl nach Treffergroesse ist fuer Flaechen zurueckgebaut, weil kein Job zwei Barrieren zur Wahl haelt (A118, „Eine Auswahlregel für Flächen gibt es deshalb nicht“); fuer Tankbuster traegt sie der Tankbuster-Plan (Konzept 09) |
 | Restzeit der Barriere (`HasSurvivingShield` misst die kuerzeste statt der laengsten) | offen, `TODO.md`, „`HasSurvivingShield` misst die kürzeste Schildrestzeit“ |
-| Erhebung der uebrigen Doppelnutzen-Aktionen | umgesetzt als `scan16.py`; ein Fund im Tank-/Heilerprofil (Rueckstoss) |
-| Rueckstoss auch **als** Minderungswerkzeug wirken | umgesetzt (A194, A236): Abtausch im Pull fuer seine Verlangsamung, nicht vor einem angekuendigten Rueckstoss (A212, A219), nicht auf einen Boss |
+| Erhebung der uebrigen Doppelnutzen-Aktionen | umgesetzt als `scan16.py`; ein Fund im Tank-/Heilerprofil (Abtausch) |
+| Abtausch auch **als** Minderungswerkzeug wirken | umgesetzt (A194, A236): Abtausch im Pull fuer seine Verlangsamung, nicht vor einem angekuendigten Rueckstoss (A212, A219), nicht auf einen Boss |
 | Wirksamkeitsmessung im Spiel | ersetzt durch die Selbstkorrektur der Vorausschau (`ScoreTtkForecast`); keine Ablesung als Aufgabe an ihn |
 | **Sonde der Flächenbewertung**: `DataCenter.AreaMitigationSkipped` nennt je Aktions-Id, wo die Bewertung eine Minderung verworfen hat (Listenverwaltung) | in Betrieb |
 | **Ein gegnerisches Wirken stoppen** (seine Vorgaben 18.10.2026, 23.10.2026 und 27.10.2026): Heiler und Magier stoppen das Wirken eines Gegners, der kein Boss ist – beim Weißmagier mit Sanctga, sonst mit Schlaf –, und speichern, was sie dabei lernen | umgesetzt (A329, A334, A427), experimentell, ab Werk an; Abschnitt „Ein gegnerisches Wirken stoppen" |
@@ -113,22 +118,30 @@ sie **nicht** dasselbe bedeuten:
 |---|---|---|
 | Minderung am Traeger | „Reduces damage taken by 20%" (Rampart) | nimmt einen Anteil **des Treffers**, skaliert also mit ihm |
 | Minderung am Gegner | „physical damage dealt by 5% and magic damage dealt by 10%" (Addle) | dasselbe ueber den Angreifer, und **je Schadensart verschieden** |
-| Barriere | „absorbs damage totaling 20% of your maximum HP" (Schimmerschild) | absorbiert feste Punkte; gegen einen kleinen Treffer bleibt der Rest ungenutzt, gegen einen grossen ist sie aufgebraucht |
+| Barriere | „absorbs damage totaling 20% of your maximum HP" (Schimmerschild) | absorbiert feste Punkte; gegen einen kleinen Treffer bleibt der Rest für weitere Treffer in der Wirkdauer stehen und verfaellt erst mit ihr, gegen einen grossen ist sie aufgebraucht |
 
-**Von Stufe 1 der Vorgabe — die Deckung nach Treffergroesse waehlen — ist nichts gebaut, und der
-Grund ist ein Messergebnis, keine Kostenfrage.** Die Auswahl setzt voraus, dass ein Job mehrere
-Mittel derselben Art zur Wahl hat. Gemessen an der erzeugten Tabelle trifft das nirgends zu:
+**Stufe 1 der Vorgabe — die Deckung nach Treffergroesse waehlen — ist fuer Tankbuster gebaut, fuer
+Flaechen nicht.** Fuer einen gewirkten, gemessenen Tankbuster waehlt der Tankbuster-Plan das billigste
+Buendel eigener Minderungen, das den Treffer uebersteht, und haelt den Rest zurueck (Konzept 09, „Gemessener
+Tankbuster: das geringste Mittel“): Ein starkes Mittel auf einem kleinen Treffer fehlt mit seiner Abklingzeit
+dem grossen. Fuer Flaechen ist eine Auswahl ohne Gegenstand, und der Grund ist ein Messergebnis, keine
+Kostenfrage: Sie setzt voraus, dass ein Job mehrere Mittel derselben Art zur Wahl hat. Gemessen an den
+Wirktexten trifft das nirgends zu:
 
-- **Minderungen kennen kein „zu gross".** Sie nehmen einen Anteil des Treffers, es bleibt nichts
-  uebrig, und 30 % eines kleinen Treffers sind klein. Die Vorgabe „ein Schild, das 10 % blockiert"
-  ist eine Aussage ueber **Barrieren**.
-- **Barrieren mit ausgeschriebenem Anteil gibt es wenige**, und kein Job haelt zwei davon zur Wahl:
-  Krieger eine, Dunkelritter eine, Beschwoerer eine. Der Pictomancer haelt zwei, aber Tempera Grassa
-  **entfernt** Tempera Coat („Removes Tempera Coat to create a barrier…") — eine Umwandlung, keine
-  Alternative. Die uebrigen sind Bozja-Aktionen ausserhalb des Nutzungsprofils.
+- **Minderungen kennen je Treffer kein „zu gross".** Sie nehmen einen Anteil des Treffers, es bleibt nichts
+  uebrig, und 30 % eines kleinen Treffers sind klein. Zu gross sein kann nur ihre Abklingzeit; bei Flaechen
+  schuetzen sie die Streckung und „Skip mitigation for small area casts". Die Vorgabe „ein Schild, das 10 %
+  blockiert" ist eine Aussage ueber **Barrieren**.
+- **Barrieren mit ausgeschriebenem Anteil der Maximalgesundheit** haelt jeder Job hoechstens eine zur Wahl:
+  Paladin (Heiliger Quell, 10 %), Krieger (Abschütteln, 15 % plus 2 % je aufgeloestem Status), Dunkelritter
+  (The Blackest Night, 25 %), Ninja (Shade Shift, 20 %), Schnitter (Arcane Crest, 10 %), Schwarzmagier
+  (Manaward, 30 %), Beschwoerer (Schimmerschild, 20 %), Taenzer (Improvised Finish, 5 bis 10 % nach Stapeln;
+  xivapi v2, 17.12.2026). Der Pictomancer haelt zwei, aber Tempera Grassa **entfernt** Tempera Coat („Removes
+  Tempera Coat to create a barrier…") — eine Umwandlung, keine Alternative. Dazu kommen Bozja-Aktionen
+  ausserhalb des Nutzungsprofils.
 
-**Eine Auswahlregel gibt es deshalb nicht** (gebaut und zurueckgebaut, A118): Sie haette im ganzen Baum nie
-gegriffen.
+**Eine Auswahlregel für Flächen gibt es deshalb nicht** (gebaut und zurueckgebaut, A118): Sie haette im ganzen
+Baum nie gegriffen.
 
 **Was stattdessen wirkt, ist Stufe 2 — und sie schliesst eine Luecke, die dieses Konzept ohnehin
 fuehrt.** Siehe „Heilung vor dem angekündigten Treffer".
@@ -148,7 +161,7 @@ Rückhaltung ein Job überhaupt kennt, bleibt seine Sonderregel.** Gebaut in
 | alle | **Schranke:** Eine Rückhaltung weicht bei Gefährdungsklasse 1 (`ObjectHelper.IsInCriticalClass`: ungeschützt, vorausgerechnete effektive Gesundheit auf oder unter `HealthForDyingTanks`, Konzept 07). Flächenabwehr: irgendein lebendes Mitglied dort, oder der angekündigte, gemessene Flächentreffer brächte ein ungeschütztes dorthin. Einzelabwehr: der Spieler selbst oder ein Tank dort | Konzept 09 verlangt es für den Tank („jede Rückhaltung erst, wenn Stufe 1 gesichert ist"); der Grund gilt für jede Rolle |
 | alle | **Kein Heiler lebt** (`DataCenter.AnyLivingHealer`, A361): Die Einzelabwehr öffnet, sobald ein Gegner den Spieler angreift; eine Minderung auf ihn geht, sobald sie bis zum nächsten fälligen Tankbuster wieder bereit ist; Pull-Rückhaltung, Staffel und die Reserve des Tankbuster-Plans entfallen (Konzept 09, „Ohne Heiler: den eigenen Tod hinauszögern"). Option, ab Werk an | ohne Heilung bleibt jeder Treffer; was eine Rückhaltung spart, setzt eine Heilung voraus, die nicht kommt – das gilt für jeden, der angegriffen wird |
 | alle | **Streckungsbaustein:** Nach einer Auslöseraktion ruht die übrige eigene Abwehr, bis die Wirkung laut Wirktext ausläuft (die Dauer, die zur Minderung gehört), gezählt ab dem Einsatz laut Aktionsprotokoll. In der Flächenabwehr endet sie früher, sobald die Wirkung beim Spieler fehlt: ein positiver Status vom Namen der Aktion, einen GCD nach dem Druck (eine verbrauchte Barriere, Glockenspiel nach dem zweiten Druck; A340); Reflexion liegt auf dem Gegner und behält ihre Dauer. In der Einzelabwehr gilt sie je Ziel (A440): Gefragt wird, nachdem die Abwehr ihr Ziel gewählt hat, und sie hält nur, solange dieses Ziel die Wirkung trägt, ebenso am Status vom Namen der Aktion gelesen; einen GCD nach dem Druck, bevor der Status sichtbar sein kann, und für einen Auslöser ohne solchen Status hält sie für jedes Ziel, weil das Aktionsprotokoll kein Ziel führt. Hält der Auslöser noch eine Ladung (gelesen an seiner Wiederaufladegruppe, nicht am Knopf), streckt er nicht | ein Mechanismus für Weißmagier und Astrologe statt je Job mit festen Zahlen. Je Ziel, weil ohne Ziel gefragt nach Göttlichem Segen auf den einen Tank Wasserschleier auch für den anderen Tank desselben Tankbusters wartet („Bittere Ernte“, Zoraal Ja, A419): Die Zielwahl gibt bei zwei Zielen dem weniger geschützten den Vorrang (`LeastProtected`, der Segen zählt als Barriere), die Streckung hielte ihn zurück |
-| Heiler | **Keine Ladung an der Grenze** (`TryChargedBarrierAtCap`, A376): Eine Einzelbarriere mit Ladungen, die an ihrer letzten Ladung steht, geht auf das Mitglied, das ein Gegner angreift, wo keine ihrer Barrieren liegt – Göttlicher Segen (Weißmagier), Celestial Intersection (Astrologe). An der Grenze ruht die Wiederaufladung; die Treffer auf den Angegriffenen verbrauchen die Barriere. Die übrige Ladung gehört der Abwehr: Die Einzelabwehr fragt beide mit `usedUp`, die Einzelheilung des Weißmagiers nicht (A419) – sonst stünde der Segen nach jeder Ausgabe an der Grenze für einen Tankbuster gesperrt, bis er wieder voll ist. Keine Streckung auf dieser Stufe: nur Weißmagier und Astrologe strecken, Gelehrter und Weiser nicht | Die Ladungsregel gilt für jeden Heiler mit einer solchen Barriere, und Gelehrter und Weiser haben keine. Sie verträgt sich mit der Streckung, weil ein Auslöser mit einer Ladung zurück nicht streckt; eine Heilerregel zum Strecken änderte zwei Jobs ohne belegten Nutzen |
+| Heiler | **Keine Ladung an der Grenze** (`TryChargedBarrierAtCap`, A376): Eine Einzelbarriere mit Ladungen, die an ihrer letzten Ladung steht, geht auf das Mitglied, das ein Gegner angreift, wo keine ihrer Barrieren liegt – Göttlicher Segen (Weißmagier), Celestial Intersection (Astrologe). An der Grenze ruht die Wiederaufladung; die Treffer auf den Angegriffenen verbrauchen die Barriere. Die übrige Ladung gehört der Abwehr: Die Einzelabwehr fragt beide mit `usedUp`, die Einzelheilung des Weißmagiers nicht (A419) – sonst stünde der Segen nach jeder Ausgabe an der Grenze für einen Tankbuster gesperrt, bis er wieder voll ist. Keine Streckung auf dieser Stufe: nur Weißmagier und Astrologe strecken, Gelehrter und Weiser nicht | Die Ladungsregel gilt für jeden Heiler mit einer solchen Barriere, und Gelehrter und Weiser haben keine. Sie verträgt sich mit der Streckung, weil ein Auslöser mit einer Ladung zurück nicht streckt. Ob Gelehrter und Weiser strecken, ist nicht entschieden: „ohne belegten Nutzen“ gilt für die Streckung des Weißmagiers ebenso und trennt nicht. *Offen, mit Preis* (TODO, „Streckung: Gelehrter und Weiser“): Konstruktion: dieselbe Streckung mit ihren Auslösern und Wirkdauern; Preis: Ein Werkzeug mit 30 s Abklingzeit (Sacred Soil, Kerachole), das hinter einer Streckung wartet, verliert Einsätze, wenn die Treffer dichter kommen als die Streckung |
 | Tanks | **Reflexion und Gruppenwerkzeug im Wechsel** (`TankAreaDefenseStretched`, A340): die Streckung zwischen Reflexion und Heiliger Quell/Waffengang, Abschütteln, Dunkler Bote, Wackeres Herz; Option „Spread Reprisal and the party mitigation over a run of area attacks“, ab Werk an (Konzept 09, Regel 9). **Abtausch (Arm’s Length) im Pull für seine Verlangsamung** (`ArmsLengthSlowsPull`, A194): jeder Tank mit eigener Option „Use Arm's Length on a pull for its Slow", ab Werk an; ein Pull sind so viele Gegner in Reichweite wie die globale Zahl „Use tank mitigation when this many enemies target you" der Abwehr (Dunkelritter: seine Barrierenzahl, dazu die Barrierenrückhaltung), **Bosse nicht mitgezählt** (`SlowableHostilesInRange`, A236): Abtausch mindert den Treffer nicht, der ihn auslöst, also bringt er an einem Boss-Tankbuster nichts — sein Hinweis vom 01.10.2026, Boss allein in der Arena; die zentrale Rückfallstufe der Einzelabwehr wirkt Abtausch nur für Rotationen ohne eigene Pull-Regel (`HasOwnArmsLengthPullRule`) und nur unter derselben Bedingung; nicht, solange die Gruppe schon verlangsamt ist, und nicht, solange BossModReborn einen Rückstoß nach Wirkende und vor Ende der Abklingzeit ankündigt (A212, A219). Eine Rückhaltung gibt es auf dieser Stufe nicht: Burst-Rückhaltung nur bei Dunkelritter und Revolverklinge, bei beiden an ein eigenes Burstfenster gebunden | kostet nur die eigene Abklingzeit und wirkt bei jedem Tank gleich; eine Beobachtung im Spiel als Voraussetzung wäre eine Spielbestätigung als Aufgabe an ihn |
 | Damage Dealer | **Heilung für die Gruppe** (`HoldPartyHeal`, A283): eine strategische Rückhaltung einer Heilung für andere weicht, wenn kein Heiler lebt oder ein Mitglied in Gefährdungsklasse 1 steht; erster Leser der Rotmagier | seine Vorgabe vom 14.10.2026 gilt für jeden Schadensausteiler, der andere heilt. Abwehr: Barde, Pictomancer und Tänzer führen dieselbe Einstellung „Prevent the use of defense abilties during burst" (ab Werk aus, A283), Maschinist, Dragoon und Viper feste Rückhaltungen; siehe unten |
 | Job | die Auslöser und Rückhaltungen selbst | siehe nächste Tabelle |
@@ -225,13 +238,15 @@ gewählten Trank mit dem Zweig, der ihn freigab, und den HP.
   nacheinander −19 %), weil erst Temperance die Streckung auslöst. Danach warten Divine Caress und
   Liturgy auf den nächsten Treffer.
   - **Kein Stapelschutz im Sinn der Spielmechanik:** Verschiedene Status wirken zusammen. Nur
-    derselbe Status aus zwei Quellen (Reflexion zweier Tanks, Addle, Feint; Kerachole und Taurochole)
-    wirkt nicht doppelt, ebenso eine Familie, deren Wirktext es sagt („cannot be stacked with":
-    Troubadour, Tactician, Shield Samba; Galvanize und Eukrasian Diagnosis). Das regelt RSR getrennt davon
+    derselbe Status aus zwei Quellen (Reflexion zweier Tanks, Addle, Feint) wirkt nicht doppelt, ebenso
+    eine Familie, deren Wirktext es sagt („cannot be stacked with": Troubadour, Tactician, Shield Samba;
+    Galvanize und Eukrasian Diagnosis; Kerachole und Taurochole). Das regelt RSR getrennt davon
     (`StatusFromSelf = false`, die Familie als `StatusProvide`), für die proaktive Ebene in „Eine fremde
     Minderung derselben Familie zählt wie die eigene".
-  - **Vorteil:** Zwei Raidwides im Abstand von 20 bis 60 s bekommen beide etwas. Ohne Streckung ginge
-    alles auf den ersten, und Plenary käme erst nach 60 s zurück. Das ist sein Prinzip aus „Wozu die
+  - **Vorteil:** Zwei Raidwides im Abstand von 20 bis 60 s bekommen beide etwas. Ohne Streckung gingen
+    Göttliche Umarmung und Glockenspiel auf denselben Treffer wie Linderung und Vollkommener Ablass; mit
+    ihr bekommt ein zweiter Treffer bis 30 s nach Linderung Göttliche Umarmung und Glockenspiel, bis 60 s
+    nur Glockenspiel. Das ist sein Prinzip aus „Wozu die
     Aussetzbedingungen da sind": strecken statt verdoppeln, solange die Gruppe hält.
   - **Preis:** Divine Caress verfällt mit Divine Grace (30 s ab Temperance) und bleibt in den letzten
     10 s nutzbar. Kommt dort kein Treffer, ist es verloren. Ohne Streckung fiele es auf denselben
@@ -246,8 +261,8 @@ gewählten Trank mit dem Zweig, der ihn freigab, und den HP.
     die fünf Stapel des Statusblatts) und die Gruppe unter seinen Flächenschwellen steht. Damit kommen auf einen
     einzelnen großen Treffer 400 Potenz mit dem Treffer und die übrigen 800 gleich danach, statt nach 20 s auf eine meist
     schon geheilte Gruppe. Vor der ersten Auslösung drückt RSR nicht: Das tauschte 400 je Stapel gegen 200, vor dem
-    Treffer, für den die Glocke liegt. Mit dem zweiten Druck endet auch die Streckung von Linderung (Glockenspiel ist
-    fort). Beides folgt seinem Ablauf vom 24.10.2026 und seinem Vorschlag vom 23.10.2026 (lohnt nur, solange der Gruppe
+    Treffer, für den die Glocke liegt. Mit dem zweiten Druck endet auch die Streckung, die Glockenspiel ausgelöst hat
+    (sein Status ist fort); die Streckung nach Linderung läuft bis zu deren Ende. Beides folgt seinem Ablauf vom 24.10.2026 und seinem Vorschlag vom 23.10.2026 (lohnt nur, solange der Gruppe
     so viel fehlt – gemessen an seinen Flächenschwellen statt an einer neuen Zahl).
   - *Mit „Limit Liturgy Of The Bell to multihit party stacks"* (bei ihm an, belegt durch die Reihenfolge der
     Ablehnungen am 22.10.2026, A335) geht Glockenspiel auf einen Mehrfach-Sammelmarker, dann vor allen anderen; erkannt
@@ -373,26 +388,44 @@ gewählten Trank mit dem Zweig, der ihn freigab, und den HP.
   - Der Zweck ist Schaden in den 20 s der Gruppenbuffs. Größenordnung (Überschlag, nicht gemessen):
     rund 0,3 % des Dunkelritter-Schadens je zwei Minuten, falls ein Edge of Shadow dadurch aus den
     Buffs fällt.
+  - Gegen seine Spielweise gewogen: Diese Rückhaltung hält Dunkler Bote (5 % physisch, 10 % magisch, 15 s,
+    Abklingzeit 90 s), Wackeres Herz und Reflexion auch vor einem angekündigten Raidwide, solange er niemanden in
+    Klasse 1 brächte – die Gruppe nimmt dann rund 10 % mehr magischen Schaden für einen Gewinn im Promillebereich.
+    Aus demselben Grund steht die Burst-Einstellung von Barde, Pictomancer und Tänzer ab Werk aus („Barde,
+    Pictomancer, Tänzer“); die Begründung trennt die Fälle nicht. *Offen, mit Preis* (TODO, „Burst-Rückhaltung der
+    Tanks vor einem angekündigten Treffer“): Konstruktion: Dunkelritter und Revolverklinge halten ihre
+    Gruppenminderungen im Burstfenster nur ohne angekündigten oder gemessenen Flächentreffer, eine Option für Schaden
+    ab Werk aus; Preis: rund 0,3 % Schaden des Dunkelritters je zwei Minuten, wenn ein Raidwide ins Fenster fällt
+    [Schätzung: Überschlag oben, für die Revolverklinge ungerechnet].
 - **Zusammenspiel mit anderen Klassen:**
   - Keine Sonderregel liest eine andere Klasse.
   - Mit Dunkelritter und Revolverklinge, beide mit RSR, gibt im gemeinsamen Burst keiner der beiden
     Tanks Gruppenminderung, außer die Schranke greift.
   - Zwei Heiler mit RSR antworten auf dasselbe Signal im selben Moment. Die Streckung verteilt nur die
-    eigenen Mittel über die Zeit.
+    eigenen Mittel über die Zeit; eine fremde Gruppenminderung anderer Familie (Sacred Soil, Kerachole neben
+    Linderung) löst sie nicht aus, gleich ob ein Mensch oder RSR sie legte. Preis: In einer Gruppe mit zwei
+    Heilern fallen beide Heilerminderungen auf den ersten Raidwide, und der zweite steht ohne sie, gegen Vorgabe
+    1. *Offen, mit Preis* (TODO, „Streckung: fremde Gruppenminderung anderer Familie“): Konstruktion: Eine
+    gemessene fremde Gruppenminderung auf dem Spieler gilt für die eigene Streckung wie eine eigene; Preis: Liegt
+    die fremde nur kurz, kommt die eigene einen Treffer zu spät, den die Schranke nicht fängt.
 
 ### Warum die Schranke so misst
 
-- **Der gemessene Anteil wird nicht um die liegende Minderung gekürzt.** `Watcher.ActionFromEnemy`
-  speichert den höchsten je gelandeten Anteil, nach der damals liegenden Minderung, und hebt ihn nur
-  an. Die jetzt liegende Minderung abzuziehen zählte sie doppelt. Die Schätzung irrt also Richtung
-  „gefährlich" — die Rückhaltung weicht eher zu oft als zu spät.
+- **Der gemessene Anteil wird unter der Minderung gelesen, die beim Einschlag noch steht.** Gespeichert ist
+  der höchste je gelandete Anteil, zurückgerechnet um jede bezifferte Minderung und Erhöhung der
+  Maximalgesundheit, die damals lag, und nur angehoben (Konzept 13, „Erwarteter Anteil“, A441). Eine Minderung,
+  die kein Wirktext beziffert, wird beim Lernen nicht herausgerechnet; der gespeicherte Wert fällt dann zu klein
+  aus. Zur sicheren Richtung trägt der Höchstwert über alle Treffer.
 - **Klasse 1 schon jetzt zählt mit,** auch ohne gemessenen Treffer: Wer dort steht, stirbt am nächsten
   Treffer (Konzept 07). Damit weicht die Rückhaltung auch vor ungemessenen Zaubern und im
   Dauerstrom eines Gruppenpulls.
 - **Einzelabwehr nur für Spieler und Tanks:** Sie wird für einen Tankbuster oder die eigene Gefahr
-  geöffnet, und das meiste, was sie zurückhält, wirkt nur auf den Wirkenden (Camouflage, Rampart,
-  Heart of Corundum). Ein Damage Dealer in Gefahr am anderen Ende der Arena gewönne nichts; für ihn
-  antwortet die Heilkette.
+  geöffnet, und vieles, was sie zurückhält, wirkt nur auf den Wirkenden (Camouflage, Rampart); für einen Damage
+  Dealer in Gefahr antwortet die Heilkette. Was auch auf andere geht (Herz des Korunds, Wasserschleier,
+  Göttlicher Segen, The Blackest Night), öffnet die Schranke für ihn nicht. *Offen, mit Preis* (TODO,
+  „Einzelabwehr: Mittel für andere bei einem Damage Dealer in Klasse 1“): Konstruktion: Die Schranke der
+  Einzelabwehr öffnet solche Mittel auch für einen Damage Dealer in Klasse 1 in Reichweite; Preis: das Mittel fehlt
+  dem Tank für den nächsten Tankbuster.
 - **Ein angekündigter Tankbuster allein ist kein Grund.** Er ist genau das Signal, das die Einzelabwehr
   öffnet; wiche die Rückhaltung ihm, wäre sie in dem Moment aufgelöst, in dem sie gefragt ist — zwei
   Tankbuster in Folge verlören beide die Streckung. Für einen gewirkten, gemessenen Tankbuster gibt es
@@ -432,7 +465,7 @@ wahrscheinlich ist. Die Regeln dieses Konzepts messen das so:
 | Heilung vor dem angekündigten Treffer | ein angekündigter, gemessener Treffer brächte ein ungeschütztes Mitglied mit fehlender Gesundheit in Gefährdungsklasse 1 — dieselbe Linie wie die Schranke |
 | Schranke der Rückhaltungen | Gefährdungsklasse 1 jetzt, oder ein angekündigter, gemessener Treffer brächte ein ungeschütztes Mitglied dorthin |
 | Burst-Rückhaltungen („Die Sonderregeln je Job“) | keine eigene: Sie halten ohne Blick auf die Wahrscheinlichkeit und weichen nur der Schranke |
-| Streckung | eine eigene Minderung liegt noch – in der Einzelabwehr auf dem gewählten Ziel; der nächste Treffer wird von ihr getragen, bis sie ausläuft oder verbraucht ist |
+| Streckung | nach einer Minderung (Linderung, Vollkommener Ablass, Collective Unconscious): sie liegt noch – in der Einzelabwehr auf dem gewählten Ziel – und trägt den nächsten Treffer, bis sie ausläuft oder verbraucht ist. Nach einer reaktiven Heilung (Glockenspiel, Macrocosmos): der nächste Treffer trifft voll, die Heilung folgt (Glockenspiel mit dem Treffer, Macrocosmos beim Ablauf oder mit Microcosmos); zulässig nach Vorgabe 2, solange die Heilung reicht, gemessen an der Schranke. Preis: ein Treffer zwischen Schaden und Rückheilung ohne Minderung |
 | Kanalsperre (Paladin, Astrologe) | der angekündigte Treffer steht noch aus (`DataCenter.AreaHitPending`); danach löst sie (Konzept 14, „Wechselwirkungen und Zeit") |
 
 Die Regeln entscheiden selbst; ob eine zuletzt hielt oder warum sie wich, führt das Diagnosefenster unter
@@ -460,9 +493,9 @@ aufzufüllen. Ein Mitglied bei voller Gesundheit löst nichts aus; für es sind 
 Antwort, und die Schranke öffnet sie für denselben Treffer.
 
 **Ausgeschlossen: die Heilschwellen der Flaggen als Linie** (`HealthAreaAbility`, `HealthAreaSpell`; A292). Die
-Begründung, sie heile nur, wo der Baum ohnehin heilen würde, einen Cast früher, trägt nicht: Ein 45-%-Raidwide drückt eine volle Gruppe unter 65 %, also ging vor jedem solchen
-Treffer eine Flächenheilung auf volle Gesundheit — eine direkte ganz verschwendet, ein HoT um seinen
-Sofortanteil. Sein Hinweis (15.10.2026): „bei aoe-hots noch evtl. vertretbar, bei direkt aoe-heals jedoch
+Begründung, sie heile nur, wo der Baum ohnehin heilen würde, einen Cast früher, trägt nicht: Ein 45-%-Raidwide drückt eine Gruppe bei 95 % unter 65 %, also ginge vor jedem
+solchen Treffer eine Flächenheilung auf 5 % fehlende Gesundheit — eine direkte fast ganz verschwendet, ein HoT
+um seinen Sofortanteil. Sein Hinweis (15.10.2026): „bei aoe-hots noch evtl. vertretbar, bei direkt aoe-heals jedoch
 verschwendung". Dieselbe Heilung nach dem Einschlag landet auf fehlender Gesundheit.
 
 **Ausgeschlossen: HoTs vor einem ungefährlichen Treffer gesondert zulassen.** Vor dem Treffer gewirkt, verliert
@@ -504,9 +537,11 @@ Gesundheit; nach ihm heilt derselbe GCD, was der Raidwide nahm, und die Blutlili
 eine Lilie erst, wenn bei drei Lilien die nächste fällig ist; dann wird sofort verbraucht. Die übrigen Heiler
 brauchen die Regel nicht: Druochole des Weisen verbraucht erst im letzten GCD vor dem Verlust und auf ein Ziel, die
 dritte Ladung Essential Dignity des Astrologen fragt die Gesundheit. Afflatus Rapture zum Ablauf von Confession
-fällt nach einer Plenary Indulgence aus der Abwehrkette hinter den Treffer, weil diese höchstens das
-BossModReborn-Fenster vor ihm liegt (Voreinstellung 5 s, Confession 10 s); erst ein Fenster über 10 s ließe
-Confession vor dem Treffer enden. Schluss aus den Zeiten, im Spiel nicht beobachtet.
+fällt nach einer Plenary Indulgence aus der Abwehrkette hinter den Treffer, weil diese höchstens so weit
+vor ihm liegt wie die Ankündigung: das BossModReborn-Fenster (Voreinstellung 5 s) oder die Restwirkzeit des Casts
+(Confession 10 s). Erst eine Ankündigung über 10 s – ein langer Cast, ein Fenster über 10 s, der Befehl „Defense
+Area" von Hand – ließe Confession vor dem Treffer enden; dann fiele Afflatus laetitiae vor den Treffer, auf volle
+Gesundheit [Schätzung: selten, Flächenzauber über 10 s Wirkzeit sind selten]. Schluss aus den Zeiten, im Spiel nicht beobachtet.
 
 **`DefenseTrace.log` schreibt jede ausgelöste Vorausheilung einmal je Ankündigung**: Aktion, das gefährdete
 Mitglied, Trefferanteil (A292); Treffer und Abwehr allein zeigen die Heilungen davor nicht.
