@@ -716,7 +716,8 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
     jeden mit dem schwersten Schaden, den er dir je gemacht hat (*Last je Kampf*, unten), und nimmt den schwersten Weg.
     Liegen deine LP nach der Rast darüber, darf deine Rast kürzer ausfallen als allein; kennt RSR einen Kampf auf diesen
     Wegen noch nicht oder kennt es die Wege nicht, musst du voll herauskommen. Unter dieser Bedingung die Zahl, die den
-    Begleitern die meisten LP bringt (je Begleiter höchstens, was ihm fehlt), und dafür die stehenden, nicht vollen,
+    Begleitern zusammen die meisten LP-Anteile bringt (Summe der Anteile ihrer maximalen LP, je Begleiter höchstens,
+    was ihm fehlt), und dafür die stehenden, nicht vollen,
     deren Futter die Rast nicht kostet (unten), mit dem kleinsten LP-Anteil; bei Gleichstand weniger. Sonst ruhst du
     allein. Das Fenster nennt die Strecke und ihre Last.
     *Futter an der Rast (A669):* Ruht ein Gefütterter, endet sein Futter – außer er aß ein Lilien-Simulakrum („Preserves
@@ -753,7 +754,9 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
     Anteil × Teilnehmer, solange der Anteil unter 100 % liegt – darüber ist er gekappt und sagt nur „mindestens". Er
     gilt für dieses Lager sofort und wird je Brett gelernt, über alle Sitzungen der kleinste gelesene (gelernte Datei
     `CrucibleCampPools.json`, Reiter „Crucible campsites"): Zwei Lager eines Bretts können sich unterscheiden, und der
-    kleinere überschätzt nie. Ohne Lesung gilt 90 %, der kleinste bekannte. Jeder Teilnehmer bekommt den Gesamtanteil
+    kleinere überschätzt nie. Ohne Lesung gilt 90 %, der kleinste bekannte (Brett 1); ob ein anderes Brett weniger gibt,
+    ist unbelegt – gibt eines weniger, rechnet RSR dort bis zur ersten Lesung mit zu viel Rast, und ein Begleiter ruht
+    mit, den deine LP danach nicht tragen. Jeder Teilnehmer bekommt den Gesamtanteil
     geteilt durch die Teilnehmer, höchstens 100 %. Fall A667: Mit einer Lesung für jedes Brett und jedes Lager,
     ohne Kappung, hätte RSR nach dem Meisterbrett auf Brett 1 mit einem Begleiter 75 % statt 45 % erwartet – ein Begleiter
     mehr ruht, und du kommst mit 30 % deiner LP weniger heraus, als die Rechnung trägt. Grund der Regel: Eine zu kleine
@@ -769,7 +772,7 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
     *Beispiel:* Du bei 75 %, Fledermaus 20 %, Fliegenfalle 40 %, Schleim 90 %, Lager für zwei: Mit zweien bekommst du
     30 % (voll) und die beiden ersten je 30 %, zusammen 60 % für die Begleiter; mit einer nur 45 %. RSR wählt Fledermaus
     und Fliegenfalle. Du bei 40 %, Strecke bis zur nächsten Rast 55 %: Mit einem kommst du auf 85 %, mit zweien auf 70 %
-    – beides über 55 %; RSR nimmt zwei. Kennt RSR einen Kampf der Strecke noch nicht, ruhst du allein (85 % statt voll).
+    – beides über 55 %; RSR nimmt zwei. Kennt RSR einen Kampf der Strecke noch nicht, ruhst du allein und kommst voll heraus statt mit einem auf 85 %.
     *Im Kampf (seine Lage, 07.11.2026, Brett 1):* Lager für zwei, du bei 876 LP (rund 68 %), Goobbue 55 %, Spriggan
     116/491 (24 %). Mit einem kommst du voll heraus, mit zweien auf 98 %. Mit der Bedingung „voll herauskommen" ruhte nur der
     Goobbue, und er setzte den Spriggan von Hand dazu (Fall A661). Mit den Lasten seines Laufs vom 07.11.: Auf Zug 3 liegen
@@ -784,7 +787,7 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
     (A564): Du kommst nie schlechter heraus als allein, aber ein Begleiter auf 24 % bleibt
     draußen, wo dir 2 % fehlen, die keine Strecke braucht – seine Meldung. (e) Jeder Kampf so schwer wie der schwerste
     gemessene: unterschätzt den Endkampf wie (b). (f) Bis zum Endkampf statt bis zur
-    nächsten Rast: Die nächste Rast heilt dich allein um 90 %, bis dorthin musst du tragen; der Weg über den Schatz
+    nächsten Rast: Die nächste Rast heilt dich allein um ihren Anteil (Brett 1: 90 %), bis dorthin musst du tragen; der Weg über den Schatz
     zählt den Endkampf ohnehin mit.
     *Gegenthese 1:* Bei 54 % und einem Begleiter auf 5 % gewönnest du allein 1 %, er 45 %. Widerlegt (A661): Er ruht
     mit, sobald die Strecke weniger als 99 % kostet; nur auf einem Brett, dessen Kämpfe RSR noch nicht kennt, ruhst du
@@ -797,10 +800,24 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
     benannt: Ein Kampf, der dich einmal ganz geleert hat, kann es wieder; die Begleiter ruhen dort seltener mit. Der Reiter
     „Crucible fights" zeigt den Wert; die Datei löschst du von Hand, wenn du anders spielst. *Gegenthese A661-2:* Du nimmst den leichteren Weg. Dann war die Bedingung strenger als nötig; ein Begleiter ruht
     vielleicht nicht mit, wo er dürfte – Preis klein, Richtung sicher. *Gegenthese A661-3:* Die Begleiter heilen dich im
-    Kampf; der gelernte Schaden ist der ohne deren Heilung abgezogen, er überschätzt also. *Gegenthese 2:* Der am meisten verletzte ist nicht unbedingt der,
+    Kampf; der gelernte Schaden ist der ohne deren Heilung abgezogen, er überschätzt also. Nicht widerlegt: Der Weg
+    rechnet deshalb mit Nettoverlust und Senke, die die Heilung der Begleiter einschließen (Weg, *Felder*, A721); die
+    Rast rechnet weiter mit der rohen Last. *Offen, mit Preis* (TODO, „Crucible: Rast rechnet mit der rohen Last statt
+    mit Nettoverlust und Senke“): Auf Brett 1 lag die rohe Last des Endkampfs gelernt bei 60 % deiner LP ohne
+    Ausrüstung gegen höchstens 12 % gemessenen Verlust (11.11.2026, drei Läufe); an der letzten Rast ruht ein Begleiter
+    deshalb seltener mit, und ein Endkampf-Heiler geht mit weniger LP in den Endkampf. Konstruktion: die Strecke mit
+    Nettoverlust und Senke je Kampf wie der Weg, die rohe Last nur, wo beide ungemessen sind; Preis: Fällt die Heilung
+    der Begleiter aus, weil ein Heiler fällt, kommst du tiefer an als gerechnet. *Gegenthese 2:* Der am meisten verletzte ist nicht unbedingt der,
     den ein späterer Kampf braucht – das beantwortet erst K11 mit den Sondenzeilen. *Gegenthese 3:* Ein gefütterter
-    Begleiter mit wenig LP bleibt draußen, obwohl die Rast ihn retten könnte. Nicht widerlegt: Ob die LP das gekaufte
-    Futter wert sind, hängt am Futter; er entscheidet mit einem Klick.
+    Begleiter mit wenig LP bleibt draußen, obwohl die Rast ihn retten könnte. Nicht widerlegt: Den Lassi-Begleiter wiegt die
+    Regel nach seinen wirksamen LP und lässt außer Acht, was das Futter an Schaden gibt; derselbe Vergleich gilt für
+    jeden Gefütterten, mit seinem Anteil an der Rast statt voller LP. *Offen, mit Preis* (TODO, „Crucible: gefütterter
+    Begleiter ruht nur mit Lassi oder Lilie“): Konstruktion: Ein Gefütterter ohne Lilie ruht, wenn seine LP nach der
+    Rast ohne Futter (mit Lassi voll, sonst jetzt plus sein Anteil, höchstens voll) seine LP jetzt durch den
+    Schadensfaktor seines Futters übersteigen; Preis: der Schaden aus seinem Futter, wie beim Lassi-Begleiter. Bis dahin
+    geht ein Gefütterter mit wenig LP ungeheilt in den nächsten Kampf, wenn du ihn nicht von Hand dazunimmst. Beispiel:
+    G2 Primafodder (maximale LP +30 %), der Begleiter bei 5 % davon, ein Lager für zwei auf Brett 1 gibt ihm 30 %
+    seiner LP ohne Futter – danach 36,5 % statt jetzt 6,5 % seiner LP ohne Futter (meine Rechnung).
   - *Laden, gebaut (A569):* Das Ladenfenster `XBMContentsItemShop` führt deine Marken, je Angebot gezeigt,
     `XBMItem`-Zeile, Preis, ermäßigt und verkauft, dann deine Gegenstände und deine Ausrüstung (ECommons
     `ReaderXBMContentsItemShop`, Werkzeugquelle; Daedalus 74659a6 liest dieselben Stellen, Aufnahme 22.10.2026, und kauft
@@ -816,8 +833,8 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
     „1,421" im englischen Client. RSR liest die Ziffern der ersten Zahl, gleich welcher Trenner zwischen ihren
     Dreiergruppen steht (A657). Grund: ECommons' `FirstNumber` kennt nur das Komma und las „1.421" als 1; im deutschen
     Client sah RSR ab 1000 Marken eine einzige und meldete „Nothing here adds safety within your tokens and slots" (sein
-    Bild vom 07.11.2026: 1421 Marken im Spiel, „1 tokens" im Fenster). Alle übrigen Zahlen, die RSR aus Text liest,
-    stammen aus den englischen Blättern.
+    Bild vom 07.11.2026: 1421 Marken im Spiel, „1 tokens" im Fenster). Außer Marken, Preisen und dem Anteil der Rast in der
+    Bestätigung (*Anteil der Rast*) stammen alle Zahlen, die RSR aus Text liest, aus den englischen Blättern.
     *Woher RSR weiß, was du trägst (A808):* Vier Fenster des Bretts führen deine Ausrüstung im selben Aufbau, zehn Plätze
     zu je fünf Werten (getragen, –, Symbol, Zeile in `XBMItem`, Name): der Haupt-HUD (`XBMContentsMainHUD`, ab Wert 60,
     „Bestienausrüstung"), das Schatzfenster (`XBMContentsTreasure`, ab 75), die Beute nach einem Kampf
@@ -845,28 +862,21 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
     Ohne den Klick kauft RSR nichts (wie K7, Entscheidung C in A533: ein Schritt, den keiner zurücknimmt, nur auf deinen
     Wunsch). Das Fenster steht, solange der Laden offen ist, auch wenn die Liste leer ist, mit dem Grund; jede neue Liste
     geht ins `DefenseTrace.log`. Die Liste, Sicherheit zuerst, solange Marken und Plätze reichen – 1, 2 und 4 zuerst,
-    dann 3, 5 und 6 auf einer Skala (A659, unten):
+    danach vor der ersten Messung 3, 5 und 6 in dieser Reihenfolge, ab ihr auf einer Skala (A659, *Eine Skala, sobald
+    ein Kampf gemessen ist*):
     1. Ein zweites Leben, solange du keines hältst: Ring of Sacrifice oder ein Gegenstand mit Reraise.
     2. Gegen jeden Zustand der Kämpfe des Bretts, der mit dem Tod endet (Wirktext nennt KO oder den Tod: Verhängnis,
        Steinfluch – Status 5421, 437), eine Resistenz oder ein Serum, sofern nichts Gehaltenes ihn deckt. Grund: Gegen
        ihn helfen weder LP noch Minderung.
-    3. Schutz- und Heilausrüstung auf einer Skala: die LP, mit denen du aus einer Strecke von Kämpfen kommst, die mit
-       dem schwersten endet – L = 1 − (n − 1) × max(0, D − h − c) − max(0, Dmax − h), als Anteil deiner maximalen LP.
-       *D* und *Dmax* sind dein Schaden in einem Kampf, im Mittel und im schwersten, mit der Ausrüstung:
-       (1 − erlittener Schaden) × (P × (1 − physische Verwundbarkeit) × (1 − Ausweichen) + M × (1 − magische
-       Verwundbarkeit) + S) / (1 + maximale LP), über alle Stücke multipliziert. P, M und S sind dein gemessener
-       physischer, magischer und sonstiger Schaden je beendetem Kampf, nach der Angriffsart der treffenden Aktion
-       (`Action.AttackType`: Hieb bis Schuss physisch, Magie magisch, alles andere sonstig – dieselbe Zuordnung wie
-       Tankbuster und K8), zurückgerechnet auf die Zeit ohne deine gehaltene Ausrüstung, in diesem Gebiet, sonst im
-       Lauf. Ohne Messung kostet ein Kampf eine volle Leiste, geteilt nach Stärke und Intelligenz der Gegner des Bretts
-       im Blatt (meine Zuordnung: Stärke trifft physisch, Intelligenz magisch; ohne Brett alle Kämpfe des Crucible).
-       *h* ist deine eigene Heilung auf dich je Kampf (deine Aktionen und Gegenstände), gemessen wie D, mal 1 plus der
-       Mehrheilung der Ausrüstung, geteilt durch ihren LP-Faktor; ohne Messung 0, dann zählt Mehrheilung nichts. *c*
-       sind die LP am Kampfende (Ring of Curing). *n* sind die Kämpfe zwischen zwei Lagern, im Lauf gemessen (Kämpfe
-       vom Betreten des Bretts oder vom letzten Lagerfenster bis zum nächsten), bis zur ersten Messung 1 – dann zählt
-       nur der schwerste Kampf, und Schutz geht vor Heilung am Kampfende. RSR wählt die Auswahl mit dem größten L; bringt
-       kein Stück mehr L, zählen die wirksamen LP (1 + maximale LP) / ((1 − erlittener Schaden) × (P' × … + S')) mit
-       den Anteilen P', M', S' – Schutz gegen den Kampf, der schwerer wird als jeder gemessene, etwa den Endkampf.
+    3. Schutzausrüstung vor der ersten Messung, nach deinen wirksamen LP: (1 + maximale LP) / ((1 − erlittener
+       Schaden) × (P × (1 − physische Verwundbarkeit) × (1 − Ausweichen) + M × (1 − magische Verwundbarkeit) + S)),
+       über alle Stücke multipliziert. P, M und S teilen eine volle Leiste je Kampf nach Stärke und Intelligenz der
+       Gegner des Bretts im Blatt (meine Zuordnung: Stärke trifft physisch, Intelligenz magisch; ohne Brett alle Kämpfe
+       des Crucible). Heilung am Kampfende (Ring of Curing) und Mehrheilung zählen hier nicht: Ohne gemessenen Kampf
+       kennt RSR weder deine eigene Heilung noch die Kämpfe bis zum nächsten Lager und zählt nur den schwersten Kampf;
+       Heilung am Kampfende wirkt erst danach, Schutz geht vor. Ab der ersten Messung wiegt die Skala (*Eine Skala,
+       sobald ein Kampf gemessen ist*) Ausrüstung, Heil- und Schutzgegenstände zusammen, Heilung am Kampfende
+       eingeschlossen.
        Ausweichen zählt als Chance, einem physischen Treffer zu entgehen; gestapelte Stücke multiplizieren (meine
        Ableitung). Gemessen an deinen Mitschnitten, wirkt es auf Auto-Angriffe etwa im Maß des Werts und nicht auf Magie
        (A1016). Was die Skala nicht zählt und warum, steht unter „Wirkungen außerhalb der Skala“.
@@ -885,7 +895,10 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
     6. Schutzgegenstände: Minderung nach ihrem Anteil, Abwehr physischer, Reflexion magischer Angriffe.
     *Eine Skala, sobald ein Kampf gemessen ist (A659, A656):* Nach 1, 2 und 4 wählt RSR Ausrüstung,
     Heilgegenstände und Schutzgegenstände zusammen auf der Skala des Schatzes (K13, „Eine Skala für Ausrüstung und
-    Gegenstände"): der Anteil deiner LP, den jedes Angebot über die Kämpfe bis zum Endgegner bringt. Gewählt wird Stück
+    Gegenstände"): der Anteil deiner LP, den jedes Angebot über die Kämpfe bis zum Endgegner bringt. Den physischen, magischen und sonstigen Teil deines Schadens misst RSR nach der
+    Angriffsart der treffenden Aktion (`Action.AttackType`: Hieb bis Schuss physisch, Magie magisch, alles andere
+    sonstig – dieselbe Zuordnung wie Tankbuster und K8), zurückgerechnet auf die Zeit ohne deine gehaltene Ausrüstung,
+    in diesem Gebiet, sonst im Lauf. Gewählt wird Stück
     für Stück das mit dem größten Wert je Marke, neu gerechnet nach jedem Stück (Ausrüstung auf die gewählte, Tränke auf
     die gewählten), über jede Startwahl wie in 3; von allen Auswahlen gilt die mit dem größten Wert, bei Gleichstand die
     billigere. Das Bestien-Ausdauermittel zählt hier mit seinem Heilanteil, weil K8 es unter der Linie nimmt (A973, K8
@@ -915,13 +928,20 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
     Ein Kampf kostete dich 4 %, sieben lagen vor dir; RSR empfahl Bestien-Heiltrank II, Bestien-Pulver II und ein Grimoire,
     am Ende lagen drei Grimoires, zwei Tränke III und ein Trank IV ungenutzt. Mit der Regel empfiehlt der Laden dort nur
     Ausrüstung. *Gegenthese:* Ein Kampf schwerer als jeder gemessene bringt dich doch unter die Schwelle. Teilweise
-    widerlegt: Ein ungemessener Kampf zählt so schwer wie dein schwerster; der Rest steht als Preis – ein Kampf über allen
-    Messungen trifft dich ohne gekauften Trank, die gehaltenen Gegenstände und die Heilung unter der Schwelle bleiben.
+    widerlegt: Ein gemessener Kampf zählt mit seiner schwersten Last, ein ungemessener so schwer wie dein schwerster
+    gemessener; ein Kampf über allen Messungen trifft dich ohne gekauften Trank, die gehaltenen Gegenstände und die
+    Heilung unter der Schwelle bleiben. *Offen, mit Preis* (TODO, „Crucible: ungelernter Endkampf zählt so schwer wie
+    der schwerste gemessene“): Im ersten Lauf eines Bretts ist der Endkampf ungelernt; auf Brett 1 am 07.11.2026
+    kostete er dich 35 %, der schwerste Kampf davor 18 % (*Warum je Kampf*). Laden und Weg rechnen ihn dann mit rund der
+    Hälfte: Der Laden empfiehlt rund die Hälfte der Heilung, die er verlangt, und der Weg nennt einen Abzweig ohne Rast
+    sicher, der es nicht ist. Konstruktion: Elite und Endgegner zählen ungelernt mit einer vollen Leiste, wie Punkt 3
+    vor der ersten Messung und die Campsite („musst du voll herauskommen“); Preis: im ersten Lauf eines Bretts mehr
+    Marken in Heilung und öfter die Rast.
     *Warum je Kampf (A661):*
     Jeden Kampf, den Endkampf eingeschlossen, so schwer wie deinen schwersten gemessenen zu rechnen, mit der Begründung,
     im Endkampf von Brett 1 hätten dich seine Zauber mit 1 bis 9 % getroffen wie davor, stimmt je Treffer, nicht je
     Kampf: Der Endkampf dauerte doppelt so lange und kostete dich 35 %, der schwerste davor 18 % – die Obergrenze lag so
-    bei der Hälfte dessen, was du heilen musstest. Vor der ersten Messung gelten 3, 5 und 6 in dieser Reihenfolge.
+    bei der Hälfte dessen, was du heilen musstest.
     *Warum die Zustände vor der Skala (A659):* 4 deckt, was LP und Minderung nicht abfangen – Kontrolle, verhinderte
     Aktionen, Schaden über Zeit, der dich auch bei vollen LP weiter trifft; die Skala wiegt nur LP. Fall A659: Mit 3
     vor 4 ging eine Rüstung mit wenigen Prozent einem Paralyse-Serum vor, wenn die Marken nicht für beides reichten.
@@ -933,31 +953,29 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
     getrennt darunter, für die freien Futterplätze der Begleiter des Endkampfplans (K14, A631, A657, sein Vorschlag vom
     06.11.2026); Ausrüstung, die dir selbst einen Zustand zufügt (Thunder Axe:
     Betäubung, Demonic Helm: Verhängnis, Flame Knife: Chains of Condemnation, Wind Mask: Keen Edge, Schaden über Zeit auf
-    dir) – wie K8 nie einen Gegenstand nimmt, der dir einen Zustand zufügt. Ausrüstung, die nichts davon hebt, fällt
-    heraus (Empress Hairpin senkt die maximalen LP). Schaden empfiehlt die Liste nicht; was du dazu kaufst, nutzt K8.
+    dir) – wie K8 nie einen Gegenstand nimmt, der dir einen Zustand zufügt. Ausrüstung ohne Gewinn auf der Skala fällt
+    heraus; ein Stück mit Gewinn und Verlust zählt mit beidem (Empress Hairpin: Ausweichen +10 %, maximale LP −8 % – bei
+    deinem gemessenen physischen Anteil von 55,5 % ein Verlust, Schaden je LP mal 1,03 ohne ihre Rehabilitation; meine
+    Rechnung, Anteile unter „Wirkungen außerhalb der Skala“). Schaden empfiehlt die Liste nicht; was du dazu kaufst, nutzt K8.
     Einstellung „Recommend what to buy in a Crucible shop (Crucible only)", ab Werk an; sie zeigt das Fenster, kaufen
     tut der Knopf.
     *Belege der Skala:* Daedalus 74659a6 im Feld: „Every Crucible death so far was HP attrition (no healing, HP carried
     between battles)"; „Your HP does not refill between a board's battles and your death ends the board" (v0.1.104).
     Seine Messung vom 04.11.2026 (K11) zeigt dasselbe an den Begleitern.
-    *Beispiel (Preise angenommen):* 900 Marken, Ring of Curing (600, 25 % am Kampfende) und Mythril Armor (600, −15 %
-    erlittener Schaden, +15 % LP) im Laden, gemessen D = 30 %, Dmax = 50 % je Kampf, keine eigene Heilung, n = 3. Ohne
-    beides: L = 1 − 2 × 0,30 − 0,50 = −0,10, du fielst im dritten Kampf. Ring: 1 − 2 × 0,05 − 0,50 = 0,40. Rüstung:
-    D 0,22, Dmax 0,37: 1 − 2 × 0,22 − 0,37 = 0,19. RSR empfiehlt den Ring. Mit n = 1 (vor jedem Kampf ein Lager): Ring
-    0,50, Rüstung 0,63 – die Rüstung. Ein Brett, dessen Endkampf Verhängnis zufügt, und Soulreaper's Armor im Laden:
-    Sie kommt vor beidem (Schritt 2).
+    *Beispiel:* Ein Brett, dessen Endkampf Verhängnis zufügt, und Soulreaper's Armor (Doom Resistance +100 %) im
+    Laden: Sie kommt vor jeder Ausrüstung der Skala (Schritt 2).
     *Verworfen:* (a) ungefragt kaufen (Daedalus' Autopilot): Marken sind auch Punkte (Coin Clutcher, Rolling in Riches),
     und was du sparst, entscheidest du. (b) Nur anzeigen ohne Knopf: Jede Zeile wäre ein eigener Klick und eine Rückfrage
     mehr; der Knopf kostet nichts, solange er nur auf Wunsch kauft. (c) Schaden mitempfehlen: Sicherheit zuerst; Schaden
-    verkürzt die Kämpfe, aber um wie viel, hängt an deinem Anteil am Schaden der Begleiter – unbekannt. (d) Schutz vor
-    Heilung am Kampfende, nach wirksamen LP allein (A569): Bei mittlerem Schaden je Kampf rettet der
-    Ring mehr LP, wie das Beispiel zeigt; die wirksamen LP sehen nur den einzelnen Treffer. (e) Daedalus' feste
+    verkürzt die Kämpfe, aber um wie viel, hängt an deinem Anteil am Schaden der Begleiter – unbekannt. (d) Auch nach der
+    Messung nur nach wirksamen LP (A569): Sie sehen den einzelnen Treffer, nicht die Heilung am Kampfende und die
+    Heilgegenstände über die übrigen Kämpfe; die Skala zählt beides in LP-Anteilen. (e) Daedalus' feste
     Gewichte je Wert (Maximum HP 1,0, Damage Taken 1,5, Ring of Curing 1,2 je Prozent): Zahlen ohne Herleitung, blind
     für den gemessenen Schaden. (f) Nur Zustände, die Kontrolle nehmen oder töten: Paralyse und
     Gift fehlten, die Daedalus' Brettführer für drei Bretter verlangt.
     *Gegenthese 1:* Genji Armor (+30 % LP, −20 % erlittener Schaden) verlangsamt dich um 20 %; eine Fläche, der du
     sonst entkämst, trifft dich. Widerlegt bis auf einen Fall: Der Weg aus der Fläche dauert ein Viertel länger; das
-    ändert nur etwas, wenn du ihn mit weniger als einem Fünftel der Wegzeit Vorsprung geschafft hättest. Auch dann
+    ändert nur etwas, wenn du ihn mit weniger als einem Viertel deiner Wegzeit ohne die Rüstung Vorsprung geschafft hättest. Auch dann
     trifft dich der Treffer mit 80 % Schaden auf 130 % LP, also mit 62 % seines Anteils ohne die Rüstung, während sie
     jeden anderen Treffer ebenso mindert. Den Ausgang kehrt sie nur bei einer Fläche um, deren Schaden ohne die Rüstung
     mehr als das 1,6-Fache deiner LP beträgt (eine Fläche, die töten soll), und nur bei spätem Ausweichen (meine
@@ -968,17 +986,6 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
     Stück: Die Suche setzt jedes Angebot einmal an den Anfang. Es bleibt der Fall zweier teurer Stücke gegen mehrere
     billige mit höherem Gewinn je Marke; dort liegt die Auswahl wenig unter der besten (Beispiel in wirksamen LP: zwei
     Stücke zu 500 Marken mit je +30 % gegen eines davon und zwei zu 200 mit je +13 %: 1,66 statt 1,69; meine Rechnung).
-    *Gegenthese 3:* Gemessene Kämpfe sagen wenig über den Endkampf, der härter trifft. Teilweise widerlegt: Dmax ist der
-    schwerste gemessene Kampf, und bringt kein Stück mehr L, entscheiden die wirksamen LP – Schutz gegen den Kampf über
-    jedem gemessenen. Es bleibt: Liegt der Endkampf weit über Dmax, kann ein Ring of Curing vor einer Rüstung stehen,
-    die dort mehr gerettet hätte; Preis: die Minderung des Rüstungsstücks im Endkampf. Wahrscheinlichkeit: nur bei
-    knappen Marken und langen Strecken, wo der Ring auf den Strecken davor mehr LP rettet.
-    *Gegenthese 4:* n aus früheren Strecken passt nicht zum Rest des Bretts. Teilweise widerlegt: Jedes Brett führt zwei
-    oder drei Lager (`XBMContentCamp`: 2, 2, 2, 2, 3), die Strecken ähneln sich also; die Ausrüstung hält den ganzen
-    Lauf, und für ihn zählt die übliche Strecke, nicht die laufende. Bis zur ersten Messung zählt n = 1 und damit Schutz
-    vor Heilung am Kampfende. Es bleibt: Ist die nächste Strecke kürzer als die gemessenen, überschätzt RSR den Ring;
-    Preis: die Minderung im schwersten Kampf dieser Strecke. Den Weg, den du nimmst, kennt RSR nicht; es kennt das Brett
-    und den letzten Kampf (K14, A631).
   - *Weg:* Seine Vorgabe (06.11.2026): „und auf den brettern von crucible generell hinweise, welche wege man nehmen sollte,
     basierend auf gesundheit der begleiter, ausstattung, verbrauchsgegenständen, eigenen heilbedarf", „immer für den
     nächsten schritt", „die empfehlung soll sich am aktuellen stand des fortschritts ausrichten" und „den kann man halt
@@ -1095,13 +1102,14 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
       die Bestien-Rauchbombe ermöglicht sie („Use by selecting 'Flee' upon an enemy space"), das Feiglingsmesser bietet sie
       mit 35 % an und gibt danach Guerrilla Tactics. Fliehen kostet die Beute des Felds, keine LP. Hältst du Rauchbomben,
       rechnet die Vorausrechnung an jedem Gegnerfeld beide Fortsetzungen – kämpfen oder mit einer Bombe fliehen – und
-      nimmt die bessere; das Fenster nennt das Feld, vor dem du fliehst („flee from the fight at move 5 with a smoke
+      nimmt die Flucht nur, wo der Weg mit Kampf nicht sicher ist (A804): Ist er sicher, wird gekämpft, die Bombe bleibt
+      für einen Kampf, der sie braucht, und die Beute bleibt. Das Fenster nennt das Feld, vor dem du fliehst („flee from the fight at move 5 with a smoke
       bomb"), denn die Flucht wählst du im Spiel selbst. Das Feiglingsmesser zählt in der Vorausrechnung nicht: Ob es die
       Flucht anbietet, ist Zufall, und *sicher* rechnet ohne Glück; bietet es sie an, nimm sie (das Fenster sagt es, solange
       du es trägst) – sie spart den Schaden des Kampfs. Mit dem Diebesmesser bringt ein Schatzfeld zwei Gegenstände und
       zählt doppelt. *Gegenthese A671-1 (Beute):* Fliehen kostet Marken, die ein späterer Laden in Heilung tauschen
-      könnte. Nicht widerlegt; was ein Laden anbietet, steht nirgends, der gesparte Schaden ist sicher – Sicherheit vor
-      Beute. *Gegenthese A671-2 (Flucht nicht genommen):* Fliehst du nicht, stimmt die Rechnung nicht mehr. Widerlegt: Nach
+      könnte. Nicht widerlegt; geflohen wird nur, wo der Weg mit Kampf nicht sicher ist, und dort ist der gesparte Schaden
+      sicher, was ein Laden anbietet, steht nirgends – Sicherheit vor Beute. *Gegenthese A671-2 (Flucht nicht genommen):* Fliehst du nicht, stimmt die Rechnung nicht mehr. Widerlegt: Nach
       dem Feld rechnet RSR mit deinen LP neu (Vorausrechnung).
     - *Sicher* ist ein Abzweig, wenn du in jedem Kampf bis einschließlich des Endkampfs mit Vorrat lebst – dein
       tiefster Stand auf dem Weg, jeder Kampf mit seiner Senke auf dem Stand davor, die Rasten dazwischen (A721: Zählte
@@ -1125,13 +1133,14 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
       drei Gründen, je an ihrer Stelle: zwei Verluste je Einsatz für den Heiler (*Warum nicht zwei Verluste*), ein
       Laden auf jedem Weg (*Gegenstände je Feld*, unten) und die Rechnung, die vor der nächsten Rast endete
       (*Vorausrechnung*).
-    - *Vor der ersten Last:* Kennt RSR einen Kampf auf einem Weg weder aus der Last je Kampf noch aus einem gemessenen
-      Kampf dieser Sitzung, keine Rechnung: die Campsite, solange du oder ein Endkampf-Heiler nicht voll steht, sonst der
-      Abzweig mit Gegenständen. Das Fenster sagt es.
+    - *Vor der ersten Last:* Hat ein Kampf auf einem Weg keine gelernte Last je Kampf, und hat RSR in dieser Sitzung
+      noch keinen Kampf gemessen, aus dem sein Ersatzwert käme (*Felder*), keine Rechnung: die Campsite, solange du oder
+      ein Endkampf-Heiler nicht voll steht, sonst der Abzweig mit Gegenständen. Sobald ein Kampf gemessen ist, rechnet
+      der Weg einen ungelernten mit seinem Ersatzwert. Das Fenster sagt es.
     - *Im Kampf (seine Lage, 07.11.2026, gerechnet mit den Lasten seines Laufs):* Brett 1 nach Zug 1, du bei rund 93 %,
       Vorrat 36 %, Endkampf-Heiler voll. Links Gegner und Campsite, rechts Gegner und Schatz; zusammen laufen die Wege
       in Zug 4; danach Zug 4 (3 %), Schatz auf Zug 5, Elite (17 %), auf Zug 7 Schatz oder Campsite, Laden, Endkampf
-      (35 %). Den Gegner auf Zug 2 rechnet RSR auf beiden Seiten mit 18 %. Links: 75 %, Rast auf 100 %, nach Zug 4 und 6
+      (35 %). Den Gegner auf Zug 2 rechnet RSR auf beiden Seiten mit 18 % (angenommen, beide sind mit dieser Last gelernt). Links: 75 %, Rast auf 100 %, nach Zug 4 und 6
       80 %; auf Zug 7 ist der Schatz die bessere Fortsetzung (beide sicher, ein Gegenstand mehr), nach dem Endkampf 45 %,
       drei Felder mit Gegenständen. Rechts: 75 %, Schatz, nach Zug 4 und 6 55 %, Schatz auf Zug 7, nach dem Endkampf 20 %
       und 36 % Vorrat, vier Felder. Beide sicher; empfohlen: rechts, ein Gegenstand mehr – wie seine Einschätzung.
@@ -1150,7 +1159,8 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
       Fenster verglich zwei gleiche Gegner und nannte die Seite nicht.
     - *Gegenthese 1:* Die mittlere Last stammt aus anderen Kämpfen; der nächste ist schwerer. Jeder Kampf,
       den RSR einmal sah, trägt seine eigene schwerste Last (A661); die Mittelung bleibt nur für Kämpfe, die es auf keinem Lauf sah,
-      und Elite und Endgegner rechnen dann mit der schwersten. *Gegenthese A663-1 (Heiler im Kampf):* Verlangt eine
+      und Elite und Endgegner rechnen dann mit der schwersten – ein ungelernter Endkampf liegt oft darüber (TODO,
+      „Crucible: ungelernter Endkampf zählt so schwer wie der schwerste gemessene“). *Gegenthese A663-1 (Heiler im Kampf):* Verlangt eine
       Gefahr im Gebiet einen Heiler mehr (B5), kommt ein knapper Endkampf-Heiler doch auf ein Horn und verliert mehr, als
       die Rechnung annimmt. Preis benannt: selten, und das Hornfenster zeigt es. *Gegenthese A663-2 (Summe statt
       Strecke):* Bis zum Endkampf zu rechnen lässt eine spätere Rast mitzählen, die du vielleicht nicht nimmst. Nicht so
@@ -1191,8 +1201,14 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
   - *Gegenthese 1 – Streuung:* Kritische Treffer streuen. Die Summe über alle Treffer und Läufe mittelt sie; nach wenigen
     Treffern schwankt der Faktor noch. Preis: In den ersten Läufen kann ein Begleiter mit Glück vorn liegen; jeder
     weitere Treffer zieht den Wert zum Mittel.
-  - *Gegenthese 2 – Der Auto-Angriff fehlt:* Er hat keine Potenz im Blatt und zählt in der Schätzung der Hornwahl nicht;
-    gemessen und geschätzt decken dieselben Quellen.
+  - *Gegenthese 2 – Der Auto-Angriff fehlt:* Er hat keine Potenz im Blatt und wird nicht je Potenz gemessen; im Zuschlag
+    der Schätzung zählt er aber mit (*K1 über alle Schadensquellen*). Nicht widerlegt: Das Verhältnis teilt einen
+    Messwert ohne Auto-Angriff durch einen Zuschlag mit ihm. Ein Begleiter, dessen Schwächentreffer aus dem Auto-Angriff
+    kommt (Fliegenfalle gegen die Milben, Cu Sith gegen die Seelenlose), bekommt einen Faktor unter 1, auch wo die
+    Schätzung stimmt, und die Hornwahl setzt ihn seltener. *Offen, mit Preis* (TODO, „Crucible: Nachsteuerung der
+    Hornwahl rechnet den Schwächentreffer des Auto-Angriffs heraus“): Konstruktion: im Nenner nur der Zuschlag der
+    gemessenen Quellen (Dressur und Entfesseln), das Verhältnis nur auf deren Teil der Wertung, Auto-Angriff und
+    Scheidender Schlag mit der Schätzung aus K1; Preis: keiner im Kampf, nur ein zweiter Zuschlag in der Rechnung.
   - *Gegenthese 3 (ausgeliefert, und nichts ändert sich):* Ein Begleiter, den RSR nie setzt, wird nie gemessen. Er
     behält die Schätzung, und wo sie gleichauf liegt, entscheidet die Reihenfolge.
   - *Anzeige und Spur:* Reiter „Crucible familiars" unter den gelernten Werten (Kampf, Begleiter, Schaden je Potenz,

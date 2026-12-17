@@ -34081,6 +34081,71 @@ Treffsicherheit zählt gleichrangig als Schutz“, „Crucible: Elementarschutz 
   14622 (de), `Pet` (de); consolegameswiki, Seite Crucible of the Unbroken (wörtlich); seine ACT-Mitschnitte vom 02.,
   06., 13. und 14.12.2026; Archiv A550, A665, A724, A662, C176; Konzept 01, C2 und R1.
 
+### A1121 · Alle Konzepte einzeln auf Fehler geprüft, Schritt 1: Konzept 21, 2. Teil (17.12.2026)
+
+Konzept 21, K10 (Campsite, Laden, Weg, Rauchbombe), K16 und „Gelernte Werte und der Rang der Begleiter“, dazu die
+Stelle im Bestandstext `docs/fork-changes-in-play.md`, die dieselbe Ladenregel trägt. 14 Befunde: 1 hoch, 5 mittel,
+8 niedrig; alle bestätigt und eingearbeitet. Neu im TODO: Defekte „Crucible: ungelernter Endkampf zählt so schwer wie
+der schwerste gemessene“, „Crucible: Nachsteuerung der Hornwahl rechnet den Schwächentreffer des Auto-Angriffs
+heraus“; offene Arbeit „Crucible: gefütterter Begleiter ruht nur mit Lassi oder Lilie“, „Crucible: Rast rechnet mit
+der rohen Last statt mit Nettoverlust und Senke“.
+
+- *Hoch:*
+  - Laden, Punkt 3: Die Formel L mit gemessenem Schaden je Kampf, eigener Heilung, Heilung am Kampfende und der Zahl
+    der Kämpfe zwischen zwei Lagern stand als geltende Regel, obwohl ab der ersten Messung die Skala gilt (A659: „Nach
+    1, 2 und 4 … auf der Skala des Schatzes“; „Vor der ersten Messung gelten 3, 5 und 6“). Vor der ersten Messung
+    bleibt von L nur die Reihung nach wirksamen LP (volle Leiste je Kampf, keine eigene Heilung, ein Kampf bis zum
+    Lager, Heilung am Kampfende ohne Wert). Punkt 3 auf diesen Stand gefasst; die Aufteilung nach `Action.AttackType`
+    steht jetzt an der Skala, die sie nutzt. Das Beispiel Ring gegen Rüstung, die Gegenthesen 3 und 4 und der Grund
+    von Verworfen (d) argumentierten mit gemessenem D, Dmax und n und beschrieben den Stand vor A659 (Commit
+    ddd08d109, A570); entfernt, (d) auf die Skala begründet. Derselbe alte Stand im Bestandstext (Reihenfolge der
+    Liste dort ebenfalls vor A659: Zustände nach der Ausrüstung) berichtigt.
+- *Mittel:*
+  - Laden und Weg zählen einen ungelernten Kampf, auch Elite und Endgegner, so schwer wie den schwersten gemessenen;
+    „Warum je Kampf“ belegt mit seinem Lauf vom 07.11.2026, dass der Endkampf das Doppelte kostete (35 gegen 18 %).
+    Die Gegenthese nannte den Preis ohne seine Größe; offen mit Preis (Konstruktion: Elite und Endgegner ungelernt mit
+    einer vollen Leiste, wie Punkt 3 und die Campsite).
+  - „Vor der ersten Last“ hatte zwei Lesarten (ein ungelernter Kampf auf dem Weg gegen gar keine Messung). Nach dem
+    Wortlaut („noch aus einem gemessenen Kampf dieser Sitzung“) und dem Ersatzwert unter *Felder* gilt die zweite;
+    so gefasst.
+  - Flucht mit Rauchbombe: Der Weg nahm „die bessere“ Fortsetzung, unter sicheren Wegen also immer die Flucht (mehr LP
+    danach); der Laden zählt Bomben nur, „wo der Kampfweg unsicher ist“. Die Ladenstelle ist die neuere (Commit
+    41fdd13e1, A804: unter jedem Ziel nur auf unsicherem Weg, vorher so unter Level und Score); der Weg danach
+    berichtigt, Gegenthese A671-1 mit.
+  - K16, Gegenthese 2: „gemessen und geschätzt decken dieselben Quellen“ widerspricht K1 (Schwächenzuschlag über
+    Auto-Angriff, Dressur, Entfesseln, Scheidender Schlag); gemessen werden nur Dressur und Entfesseln (Commit
+    c68b208e7). Ein Begleiter, dessen Schwächentreffer aus dem Auto-Angriff kommt, bekommt einen Faktor unter 1;
+    Defekt, offen mit Preis.
+  - Futter an der Rast: Den Lassi-Begleiter wiegt die Regel nach wirksamen LP, jeden anderen Gefütterten ohne Lilie
+    nimmt sie nie mit; Gegenthese 3 begründete das mit „hängt am Futter“, was der Lassi-Fall widerlegt. Offen mit
+    Preis (G2 Primafodder bei 5 %: 36,5 statt 6,5 % seiner LP ohne Futter, meine Rechnung).
+- *Niedrig:*
+  - 90 % ohne Lesung ist der kleinste bekannte Anteil (Brett 1), keine Untergrenze; Preis genannt. „Die nächste Rast
+    heilt dich allein um 90 %“ auf den Anteil des Bretts gestellt.
+  - „Alle übrigen Zahlen … aus den englischen Blättern“ übersah den Anteil der Rast aus der Bestätigung; ergänzt.
+  - Empress Hairpin hebt das Ausweichen (`XBMItem` 73: „Evasion +10%“, „Maximum HP -8%“); als Beispiel für ein Stück,
+    das „nichts hebt“, falsch. Neu: ein Stück mit Gewinn und Verlust zählt mit beidem; mit dem physischen Anteil von
+    55,5 % aus „Wirkungen außerhalb der Skala“ Schaden je LP mal 1,03 (meine Rechnung, ohne Rehabilitation).
+  - Genji Armor (`XBMItem` 21, Bewegung −20 %): Der Weg dauert 1,25-mal so lange; getroffen wirst du bei weniger als
+    einem Viertel der Wegzeit ohne die Rüstung Vorsprung, nicht einem Fünftel.
+  - Campsite-Beispiel: „(85 % statt voll)“ verkehrt; allein kommst du voll heraus, mit einem auf 85 %.
+  - Weg-Beispiel: Den Gegner auf Zug 2 rechnet es mit 18 %; ob beide Seiten gelernt waren, sagt das Konzept nicht.
+    Als Annahme genannt; die Empfehlung ändert sich mit dem Ersatzwert nicht (rechts 82,5 statt 75 %).
+  - Gegenthese A661-3 (rohe Last überschätzt) stand ohne Urteil. Nicht widerlegt; der Weg rechnet seit A721 netto, die
+    Rast roh (Endkampf Brett 1 gelernt 60 % gegen höchstens 12 % gemessen); offen mit Preis.
+  - „die meisten LP“ für die Begleiter: Das Beispiel des Konzepts zählt Anteile ihrer maximalen LP; so gefasst.
+- *Für Schritt 3 vorgemerkt:* ob der Laden nach der ersten Messung noch L rechnet oder nur die Skala; wie ein
+  ungelernter Endkampf in Laden und Weg zählt; wann der Weg „keine Rechnung“ wählt; ob der Weg auf sicherem Weg
+  flieht; wie das Verhältnis der Hornwahl den Auto-Angriff im Zuschlag behandelt; wie die Campsite Gefütterte ohne
+  Lassi und Lilie behandelt und ob sie roh oder netto rechnet; ob die Lesung der Rast den deutschen Client liest; in
+  welcher Einheit die Campsite „die meisten LP“ zählt; ob Empress Hairpin als Ausnahme gebaut ist.
+- *Eigener Fehler:* Im Skript stand ein Suchtext mit „die Hälfte“ statt „bei der Hälfte“; die Prüfung auf genau einen
+  Treffer brach ab, bevor etwas geschrieben war.
+- *Quellen, am 17.12.2026 selbst gelesen:* xivapi v2 `XBMItem` 14, 21, 29, 31, 73, 97, 145 (en); Archiv A569, A659,
+  A671, A804, C173; `git log -S` zu den berichtigten Sätzen (ddd08d109, c5008b37f, c68b208e7, 0bea4c950,
+  41fdd13e1); Konzept 21, K1 über alle Schadensquellen, K13 „Eine Skala für Ausrüstung und Gegenstände“, „Wirkungen
+  außerhalb der Skala“.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

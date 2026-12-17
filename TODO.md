@@ -290,6 +290,23 @@ Ort: Heranholen des Beastmaster im Crucible (K9, Regeln 0 und 4).
 Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
 Konzept 21, „K9 – Feindseligkeit: wer die Treffer nimmt und wo gekämpft wird“.
 
+### Crucible: ungelernter Endkampf zählt so schwer wie der schwerste gemessene · N
+
+Im ersten Lauf eines Bretts rechnen Laden und Weg den Endkampf und die Elite so schwer wie deinen schwersten
+gemessenen Kampf; auf Brett 1 kostete der Endkampf das Doppelte. Der Laden empfiehlt dann rund die Hälfte der nötigen
+Heilung, und der Weg nennt einen Abzweig ohne Rast sicher, der es nicht ist.
+Ort: Obergrenze der Heilgegenstände im Laden, Rauchbombenbedarf, Vorausrechnung des Wegs (K10).
+Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Konzept 21, „K10 – Zwischen den Kämpfen (Campsite, Laden, Weg, Rauchbombe)“.
+
+### Crucible: Nachsteuerung der Hornwahl rechnet den Schwächentreffer des Auto-Angriffs heraus · N
+
+Ein Begleiter, der die Schwäche des Gegners mit seinem Auto-Angriff trifft, bekommt in der Nachsteuerung einen Faktor
+unter 1, auch wo die Schätzung stimmt; die Hornwahl setzt ihn seltener, obwohl er die Schwäche trifft.
+Ort: Nachsteuern der Hornwahl (K16) mit dem Zuschlag aus K1.
+Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Konzept 21, „K16 – Hornwahl lernt aus dem Kampf“.
+
 ## Offene Arbeit
 
 ### Herkunfts-, Fassungs- und Datumsangaben in den Regeln
@@ -1353,6 +1370,23 @@ das Aktionsblatt ihr Element; gegen Wasser-, Erd- oder Eiszauber bleibt dieser S
 Ort: Hornwahl des Beastmaster im Crucible (C2, K5).
 Nächster Schritt: Zuordnung von `Action.Aspect` belegen, Konstruktion im Konzept prüfen, Code in Schritt 3.
 Konzept 21, „K5 – Zustände“.
+
+### Crucible: gefütterter Begleiter ruht nur mit Lassi oder Lilie · N
+
+Ein gefütterter Begleiter mit wenig LP ruht nicht mit, wenn er weder Lassi noch Lilie aß, auch wo ihn die Rast weit
+über seine LP mit Futter hebt; er geht ungeheilt in den nächsten Kampf.
+Ort: Vorauswahl der Campsite (K10, „Futter an der Rast“).
+Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Konzept 21, „K10 – Zwischen den Kämpfen (Campsite, Laden, Weg, Rauchbombe)“.
+
+### Crucible: Rast rechnet mit der rohen Last statt mit Nettoverlust und Senke · N
+
+Die Vorauswahl der Campsite rechnet die Strecke mit dem Schaden ohne die Heilung der Begleiter; auf Brett 1 lag die
+Last des Endkampfs so beim Fünffachen des gemessenen Verlusts. Begleiter ruhen seltener mit, und ein Endkampf-Heiler
+geht mit weniger LP in den Endkampf.
+Ort: Vorauswahl der Campsite (K10, „Last je Kampf“).
+Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Konzept 21, „K10 – Zwischen den Kämpfen (Campsite, Laden, Weg, Rauchbombe)“.
 
 ### Begegnungsspezifische Sonderfälle von Upstream ungeprüft · N, U
 
