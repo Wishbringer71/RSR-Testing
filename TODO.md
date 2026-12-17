@@ -246,6 +246,43 @@ Ist ein Kegel enger oder weiter als 120°, zählt RSR falsch und wählt Fläche 
 Nächster Schritt: Winkel je Aktion an Blättern und Werkzeugquellen (BossMod) erheben. Konzept 03, C3, „Die Gestalt der
 Zählung im Zielsystem“.
 
+### Tinktur: laufende Extreme-Prüfung ohne High-End-Kennzeichen · N
+
+Mit „nur High-End“ (ab Werk) trinkt RSR in der laufenden Extreme-Prüfung keine Tinktur, obwohl sie angleicht und die
+Mindeststufe der laufenden Savage-Stufe verlangt. Nächster Schritt: Loop zu einem Kriterium aus Angleichung und
+Mindeststufe neben dem Kennzeichen. Konzept 03, „Arzneien“, *Wo*.
+
+### Tinktur: erwartete Kampflänge nach einem Wipe und bei streuenden Siegen · N
+
+Nach einem Wipe oder bei einem schnelleren Sieg trinken Schnitter, Viper, Barde, Dragoon und Tänzer einmal statt zweimal.
+Nächster Schritt: Loop zu Siegen als Grundlage und zur Streuung als Sicherheitsabstand. Konzept 03, „Opener oder
+später, alle Jobs“.
+
+### Phantom: Wirkdauer beim Halten, Raten über 100 %, gemeinsames Urteil der Angriffe · N
+
+Gehaltene Aims können auf den Fall des Ziels fallen und nichts wirken; über 100 % Rate kann das Warten weniger bringen
+als der sofortige Einsatz; ein bereiter kurzer Phantom-Angriff lässt einen langen neben den Burst gehen. Nächster
+Schritt: Loop zur Zählung mit Wirkdauer und zum Urteil je Angriff. Konzept 03, „Phantom Aim“ und „Die Uhr für die
+Phantom-Angriffe“.
+
+### Tränke warten auf die Tinktur: Halten, wo der Trank sie nicht kostet, und vor dem absehbaren Tod · N
+
+Mit der Option an hält RSR Heiltränke bis zu 120 s, wo sie die Tinktur nicht kosten, und vor einem absehbaren Tod ohne
+Heiler. Nächster Schritt: Loop zur Bedingung über Wiederverwendung gegen erwarteten Burst und zur Ausnahme vor dem Tod.
+Konzept 03, „Vorrang: Tränke warten auf die Tinktur“.
+
+### Einstellungen der Ersatzrotation unter dem leeren Schlüssel · N
+
+Wechselt die Ersatzrotation, liest eine andere Rotation die Werte unter dem leeren Schlüssel (etwa eine fremde
+Benediktion-Schwelle), ohne Spurzeile. Nächster Schritt: Loop zum Schreiben unter dem vollen Typnamen. Konzept 03,
+„Jede Rotation ihre eigenen Werte“.
+
+### Gefahr im Rudel: angekündigter Treffer, den der Fall des Wirkers nicht verhindert · N
+
+In den letzten Sekunden jedes gegnerischen Zaubers springen die Einzelzielangriffe des Beastmasters oder Blaumagiers
+allein auf den Wirker, auch wenn er vor dem Zauberende nicht fallen kann. Nächster Schritt: Loop zur Bedingung „Fall vor
+dem Zauberende möglich“. Konzept 03, „Gefahr je Sekunde eines Gegners“.
+
 ### Begegnungsspezifische Sonderfälle von Upstream ungeprüft · N, U
 
 Die Sonderfälle für M10S, M11S, Orbonne, Lakshmi und Lich in `DataCenter` sind gelesen, nicht gegen ihre Kämpfe

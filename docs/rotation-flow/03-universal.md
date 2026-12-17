@@ -779,20 +779,30 @@ und Präzisierung, 03.11.2026, A500, A501). *Wozu:* Eine Tinktur soll helfen, ei
 merklich schneller zu beenden; sie kostet Geld, und sie für einen gewöhnlichen Kampf zu verschwenden, ist nicht klug
 (seine Worte). Daraus folgen zwei Fragen mit getrennten Antworten:
 - *Wo:* „Tincture usage" je Job – nie, nur High-End (ab Werk), überall. High-End ist, was das Spiel so markiert
-  (`ContentFinderCondition.HighEndDuty`, xivapi 03.11.2026): 14 Inhalte – die Ultimates, der Chaotic-Raid, die vier
-  Savage-Kämpfe der laufenden Stufe, die laufende Extreme- und Unreal-Prüfung. Das trifft „schwierig": Ältere Savage- und
+  (`ContentFinderCondition.HighEndDuty`): die sieben Ultimates, der Chaotic-Raid, die vier Savage-Kämpfe der laufenden
+  Stufe und die laufende Unreal-Prüfung (gezählt an xivapi v2 am 16.12.2026: 13 Inhalte). Keine Extreme-Prüfung trägt
+  das Kennzeichen, auch die laufende nicht (the Unmaking, Hell on Rails); ebenso wenig der Gabelturm und The Final Verse
+  (Quantum). Für die älteren Kämpfe trifft das „schwierig": Ältere Savage- und
   Extreme-Kämpfe gleichen die Gegenstandsstufe nicht an (`ItemLevelSync` 0 bei allen Savage- und Extreme-Kämpfen von
   7.x außerhalb der laufenden Stufe; Mindeststufe etwa 690 bis 740), also kämpft man dort mit der heutigen Ausrüstung,
   und der Kampf ist leichter, als er gedacht war; Ultimates und Unreal gleichen an und bleiben schwer. Dungeons, Prüfungen
   und Raids der normalen Stufe, die offene Welt und die Trainingspuppe sind gewöhnliche Kämpfe: keine Tinktur. Upstreams
   Ausnahme für die Trainingspuppe unter „nur High-End" ist entfernt (A501) – auf ihr wird nichts überstanden und nichts
   beendet; wer einen Burst mit Tinktur an der Puppe üben will, stellt „überall" ein. *Grenze:* Die Savage-Dungeons
-  („Criterion") trägt das Spiel nicht als High-End; dort trinkt RSR ab Werk keine Tinktur.
+  („Criterion"), die laufende Extreme-Prüfung, den Gabelturm und The Final Verse (Quantum) trägt das Spiel nicht als
+  High-End; dort trinkt RSR ab Werk keine Tinktur, wer sie dort will, stellt „überall“ ein. *Offen* (TODO, „Tinktur:
+  laufende Extreme-Prüfung ohne High-End-Kennzeichen“): Die laufende Extreme-Prüfung gleicht die Gegenstandsstufe an
+  und verlangt die Mindeststufe der laufenden Savage-Stufe (the Unmaking 770 wie M3 und M4 Savage, xivapi v2,
+  16.12.2026); nach dem Grund oben ist sie schwierig, und das Kennzeichen verfehlt sie. Konstruktion: neben dem
+  Kennzeichen ein Kriterium aus denselben Blättern (Angleichung und Mindeststufe der laufenden Savage-Stufe).
 - *Wann:* in jeder Burstphase des Jobs, in der sie nutzbar und vorhanden ist. Im Kampf: In einem Savage-Kampf von
-  acht bis zehn Minuten sind das zwei Tinkturen (Pull und sechste Minute; Wiederverwendung 300 s).
+  acht bis zehn Minuten sind das zwei Tinkturen: Pull und sechste Minute, oder zweite und achte Minute, wo die Tinktur
+  auf den zweiten Burst wartet („Opener oder später“, „In der Lernphase“); Wiederverwendung 300 s.
 - *Opener oder später, alle Jobs* (seine Präzisierung vom 14.11.2026: „Generalisierung vor Spezialisierung solange keine
   Nachteile. Der trinkzeitpunkt richtet sich nach Schaden, da prozentuale Erhöhung“; A780, A781).
-  - *Wirkung:* Eine Tinktur hebt den Hauptwert für 30 s um 10 %, höchstens um 461 (`ItemAction.Data`, `ItemFood` 686).
+  - *Wirkung:* Eine Tinktur hebt den Hauptwert für 30 s um 10 % (HQ; NQ 8 %), gedeckelt je Grad: Grade 4 Gemdraught
+    (seit Patch 7.4) höchstens 541 (HQ), 432 (NQ) (Item 49234, `ItemFood` 709, xivapi v2; Eorzea-Datenbank, wörtlich,
+    16.12.2026). RSR liest Wert und Deckel aus dem Gegenstand samt Qualität (`ItemAction.Data`).
     Nach der Schadensformel der Community ist das bei Ausrüstung dieser Stufe höchstens etwa 11 % mehr eigener Schaden.
     *Werkzeugquelle, nicht aus dem Spiel.* Die Tinktur gehört also in die 30-s-Fenster mit dem meisten eigenen Schaden.
   - *Gemessen (FFLogs, 14.11.2026, `tincture_windows.py`):*
@@ -805,15 +815,27 @@ merklich schneller zu beenden; sie kostet Geld, und sie für einen gewöhnlichen
       2 min 0,82 bis 0,96, mit zwei Tränken (0 + 6) durch (2 + 8) 0,89 bis 1,00.
     - Bei Krieger, Mönch und Ninja ist der Opener stärker (1,02 bis 1,16).
     - Bei den übrigen 13 Jobs schließen die Grenzen beide Seiten ein; dort entscheidet nur die Zahl der Tränke.
-  - *Zahl der Tränke:* Wiederverwendung 300 s (`Item.Cooldowns`). Aus dem Opener folgen Tränke bei 0, 6, 12 min, aus
+  - *Zahl der Tränke:* Wiederverwendung 300 s (`Item.Cooldowns`, der Wert der NQ), HQ 270 s (Eorzea-Datenbank,
+    16.12.2026); die Pläne ändern sich mit HQ nicht, weil der nächste Burst erst bei der sechsten Minute kommt. Aus dem Opener folgen Tränke bei 0, 6, 12 min, aus
     dem 2-Minuten-Burst bei 2, 8, 14 min. Je nach Kampflänge bringt der Opener einen Trank mehr. Ein ganzer Trank wiegt
     mehr als jeder gemessene Unterschied zwischen zwei Fenstern.
   - *Regel* (`UseBurstMedicine`, für alle Jobs; nur die Liste der Jobs ist je Job):
     - Bei einem Job mit stärkerem 2-Minuten-Burst wartet die Tinktur des ersten Bursts, wenn beide Pläne bei der zu
       erwartenden Kampflänge gleich viele Tränke bringen.
-    - Die Kampflänge ist der letzte Zug im Gebiet (`LastPullTime`). Der Burst-Takt ist der je Gebiet gemessene zweite
-      Burst. Wiederverwendung und Wirkdauer kommen aus dem Gegenstand.
-    - Ohne diese Werte, im ersten Zug, trinkt der Job im Opener, denn der Opener bringt nie weniger Tränke.
+    - Die Kampflänge ist der letzte Zug im Gebiet (`LastPullTime`). Der Burst-Takt kommt aus der Burst-Uhr („Die Uhr“
+      unten: Median der Abstände zweier Burstbeginne im selben Kampf, je Job über die Sitzung, A885). Wiederverwendung
+      und Wirkdauer kommen aus dem Gegenstand.
+    - Ohne Kampflänge, im ersten Zug eines Gebiets, trinkt der Job im Opener, auch wenn die Uhr aus einem anderen Gebiet
+      schon einen Takt kennt, denn der Opener bringt nie weniger Tränke.
+    - *Offen, mit Preis* (TODO, „Tinktur: erwartete Kampflänge nach einem Wipe und bei streuenden Siegen“): Der letzte
+      Zug ist die Kampflänge nur, wenn er ein Sieg war und der nächste gleich lang wird. Nach einem Wipe bei 3:00 sagt die
+      Rechnung „je ein Trank“, und der Job wartet; dauert der Sieg danach 7:00, bringt der spätere Plan einen Trank (2),
+      der Opener zwei (0 und 6). Ebenso bei streuenden Siegen: letzter Sieg 8:40 (beide Pläne zwei), dieser 7:55 – der
+      Trank bei 8:00 kommt nie. Gleich viele Tränke bringen beide Pläne nur, wenn der Rest der Kampflänge über vollen
+      sechs Minuten mindestens 2:30 beträgt. Verloren ist dann ein Trank von zweien, gewonnen höchstens der gemessene
+      Unterschied der Fenster (0,89 bis 1,00). Konstruktion: nur Züge zählen, die mit dem Fall des Gegners endeten, und
+      warten nur, wenn beide Pläne auch bei einer um die gemessene Streuung der Siege kürzeren Länge gleich viele Tränke
+      bringen.
   - *Im Kampf:*
     - Schnitter, Kampf von 11 min: Tränke bei 2 und 8 statt 0 und 6 min, beide im stärkeren Fenster.
     - Schnitter, Kampf von 7 min: Trank im Opener. Er trinkt dann bei 0 und 6, statt nur einmal bei 2 min.
@@ -823,12 +845,12 @@ merklich schneller zu beenden; sie kostet Geld, und sie für einen gewöhnlichen
       Opener, bis eine Messung beide Fälle trennt.
 - *In der Lernphase* (A780, aus A779 verallgemeinert):
   - Jeder Wipe vor dem zweiten Burst kostet die Opener-Tinktur ohne Nutzen (seine Regel A501). Ein Zug, der den
-    zweiten Burst erreicht, verbraucht in beiden Fällen eine.
+    zweiten Burst erreicht, verbraucht bei beiden Plänen mindestens eine; der spätere Plan nie mehr als der Opener.
   - *Regel* (`UseBurstMedicine`, für alle Jobs): In einem Kampf, den der Spieler noch nicht geschafft hat
     (`InClearedDuty`, aus dem Spiel), wartet die Tinktur im ersten Burst des Zugs. Das ist der Countdown und die
     Kampfzeit, solange ein Opener-Trank noch wirken würde (seine Dauer aus `ItemAction.Data`).
-  - *Ausnahme:* Der letzte Zug im selben Gebiet (`LastPullTime`) reichte bis zur zweiten Gelegenheit. Diese misst RSR je
-    Gebiet selbst als den ersten Aufruf nach dieser Wartezeit. Dann kommen Wipes spät, die Tinktur kostet im Opener
+  - *Ausnahme:* Der letzte Zug im selben Gebiet (`LastPullTime`) reichte bis zur zweiten Gelegenheit. Ihren Zeitpunkt
+    liefert die Burst-Uhr („Die Uhr“), die die eigenen Zähler der Tinktur ersetzt hat (A885). Dann kommen Wipes spät, die Tinktur kostet im Opener
     nichts mehr, und der Schadenscheck zählt.
   - *Im Kampf:* Erster Zug eines neuen Savage: keine Tinktur im Opener, die erste im 2-Minuten-Burst. Hat ein Zug den
     2-Minuten-Burst erreicht, trinkt der nächste im Opener. Im geschafften Kampf trinkt jeder Zug im Opener.
@@ -849,7 +871,10 @@ merklich schneller zu beenden; sie kostet Geld, und sie für einen gewöhnlichen
 - *Im Kampf trinken* neben dem Countdown: Revolverklinge unter No Mercy, Dunkelritter im Zwei-Minuten-Fenster
   (`InTwoMIsBurst`), Barde unter seinen Buffs (`InBurstStatus`), Maschinist unter Wildfire; die Viper ab 5 s vor
   Serpent's Ire mit erlaubtem Burst („Burst automatically"). Die Tinktur im Countdown steht, wo die Rotation sie hat,
-  beim Maschinisten unter „Burst automatically“.
+  beim Maschinisten unter „Burst automatically“. Die Auslöser der übrigen 16 Rotationen, darunter Schnitter, Dragoon und
+  Tänzer, deren Tinktur auf den zweiten Burst warten soll, nennt dieser Abschnitt nicht; ob jede Rotation in jedem
+  eigenen Burst ruft oder nur im Opener, ist unbelegt. Ruft eine nur im Opener, verfehlt sie seine Vorgabe „in jeder
+  Burstphase“, die zweite Tinktur kommt nie, und die Burst-Uhr bekommt keinen Takt.
 - *Der Burst des Jobs als Uhr, und ein Verstärker, der ihm folgt: Phantom Aim* (A885; Anlass Daedalus dd3690d, v0.1.125,
   17.11.2026, „Phantom Aim waits for your burst“ – Werkzeugquelle, am Spiel geprüft):
   - *Mechanik* (Action 41599, xivapi v2, 18.11.2026): Phantom Aim des Phantom-Waldläufers hebt die kritische Trefferrate
@@ -861,8 +886,8 @@ merklich schneller zu beenden; sie kostet Geld, und sie für einen gewöhnlichen
     Aim aus dem vorigen Kampf noch im Recast – in Kreszentia folgen FATEs und Gefechte dicht aufeinander –, wird er mitten
     im Kampf bereit, der Burst zum Pull oder später. Dann liegen alle weiteren Aims ebenso weit neben dem Burst, bis der
     Kampf endet; ein Halten richtet sie einmal aus, und jeder folgende liegt wieder darauf.
-  - *Die Uhr* (`BurstClock`, alle Jobs): Jede Rotation ruft im eigenen Burst nach der Tinktur (`UseBurstMedicine`, in den
-    Rotationen aller 21 Jobs). Diese Rufe sind das jobunabhängige Signal, das die Tinktur schon liest (A780). Ein Burst
+  - *Die Uhr* (`BurstClock`, alle Jobs): Die Rotationen aller 21 Jobs rufen im eigenen Burst nach der Tinktur
+    (`UseBurstMedicine`; ob in jedem Burst, ist unbelegt, „Im Kampf trinken“). Diese Rufe sind das jobunabhängige Signal, das die Tinktur schon liest (A780). Ein Burst
     beginnt für einen Verstärker der Dauer d, wenn ein Ruf nach einer Lücke länger als d kommt: Was d lang wirkt, deckt
     die Rufe davor nicht mehr. Der Takt ist der Median der Abstände zwischen zwei Burstbeginnen im selben Kampf, je Job
     über die Sitzung. Die Tinktur liest dieselbe Uhr mit ihrer eigenen Dauer, statt die Rufe ein zweites Mal zu zählen.
@@ -870,22 +895,32 @@ merklich schneller zu beenden; sie kostet Geld, und sie für einen gewöhnlichen
     Burst (kein Ruf seit einem GCD), mit gemessenem Takt und einem Burstbeginn in diesem Kampf wartet Aim auf den
     erwarteten nächsten Burst w s später, wenn das im Kampf keinen Einsatz kostet: Bei R s verbleibender Kampfzeit (die
     Zeit bis zum Fall des Ziels, `GetCorrectedTTK`) und Wiederverwendung r bringt Drücken jetzt ⌊R/r⌋ + 1 Einsätze,
-    Warten ⌊(R − w)/r⌋ + 1. Sind beide gleich, liegt jeder Einsatz im Burst, und keiner geht verloren. Kostet es einen,
-    geht Aim jetzt.
+    Warten ⌊(R − w)/r⌋ + 1. Sind beide gleich, liegt jeder Einsatz im Burst, und es fallen nicht weniger. Kostet es
+    einen, geht Aim jetzt. *Offen, mit Preis* (TODO, „Phantom: Wirkdauer beim Halten, Raten über 100 %, gemeinsames
+    Urteil der Angriffe“): Die Zählung kennt die Wirkdauer d = 30 s nicht. Dem letzten gehaltenen Einsatz bleiben
+    R − w − ⌊(R − w)/r⌋ · r Sekunden, zwischen 0 und r. Bei 300 s Restzeit und w = 60 s fällt der dritte gehaltene Aim auf
+    den Fall des Ziels und wirkt nicht; ohne Halten wirken drei volle (0, 120, 240 s). Das Halten tauscht dann drei volle
+    Fenster neben dem Burst gegen zwei im Burst und lohnt nur, wenn ein Burstfenster mehr als das 1,5-Fache eines
+    gewöhnlichen bringt; das ist nicht belegt. Konstruktion: nur Einsätze zählen, die ihre Wirkdauer vor dem Fall
+    ausschöpfen – Drücken jetzt ⌊(R − d)/r⌋ + 1, Warten ⌊(R − w − d)/r⌋ + 1 (für R − w ≥ d, sonst 0); ohne Dauer d = 0.
   - *Grenze: Raten über 100 %* (Synergieprüfung A888; Wirktexte 16011, 3557, 7436, 118, xivapi v2, 18.11.2026). Im Burst
     der Gruppe heben Devilment (+20 % Krit und Direkttreffer, auch für den Tanzpartner), Battle Litany (+10 % Krit),
     Chain Stratagem (+10 % Krit am Ziel) und Battle Voice (+20 % Direkttreffer) die Raten. Mit Aims +50 % kommen sie
-    über 100 %, wenn du Tanzpartner bist und ein Barde oder Dragoon und Gelehrter mitspielt: bei 25 % Grund-Krit
-    25 + 20 + 10 + 10 + 50 = 115 %, bei 35 % Grund-Direkttreffer 35 + 20 + 20 + 50 = 125 %. Ob ein Überschuss bei
-    gewöhnlichen Treffern noch wirkt, nennt kein Wirktext (unbelegt); garantierte Treffer wie Inner Release setzen ihn in
-    Schaden um (Action 7389). Höchstens geht so ein Viertel des Aim-Zuschlags im Burst verloren, während die
+    über 100 %, wenn du Tänzer oder Tanzpartner bist und ein Barde oder Dragoon und Gelehrter mitspielt: bei 25 %
+    Grund-Krit 25 + 20 + 10 + 10 + 50 = 115 %, bei 30 % Grund-Direkttreffer 30 + 20 + 20 + 50 = 120 %. Ob ein Überschuss
+    bei gewöhnlichen Treffern noch wirkt, nennt kein Wirktext (unbelegt); garantierte Treffer wie Inner Release setzen
+    ihn in Schaden um (Action 7389). Gekappt bei 100 % hebt Aim den Schaden in dieser Lage um rund 22 % (1,6 × 1,25
+    gegen 1,39 × 1,175), außerhalb des Bursts um rund 41 % (1,45 × 1,2 gegen 1,15 × 1,075) und in einem Burst ohne
+    Kappung um rund 35 % *[Schätzung, Schadensformel der Community, Werte wie oben]*. Verloren geht also rund ein Drittel
+    des Zuschlags gegen einen Burst ohne Kappung und fast die Hälfte gegen ein Fenster außerhalb des Bursts. Die
     Schadensbuffs desselben Fensters (Divination 6 %, Radiant Finale bis 6 %, Embolden, Brotherhood, Searing Light je
-    5 %; Action 16552, 25785, 7520, 7396, 25801) jeden Treffer heben *[Schätzung]*. Warten bleibt deshalb die Regel; „nie schlechter“ gilt nur unterhalb dieser
-    Grenze. Kommt der Burst nicht
-    binnen eines GCD nach seiner Zeit, endet das Warten.
-  - *Im Kampf:* Gefecht von 5 min, Aim bereit 60 s vor dem nächsten Burst. Ohne Halten: Aim bei 0, 120, 240 s, jeweils
-    60 s neben dem Burst. Mit Halten: bei 60, 180, 300 s, jeder im Burst, ebenfalls drei Einsätze. Rudel, das in 20 s fällt: Ein
-    Warten von 60 s kostet den Einsatz, Aim geht sofort.
+    5 %; Action 16552, 25785, 7520, 7396, 25801) heben jeden Treffer. Das Warten lohnt in dieser Lage nur, wenn das
+    Burstfenster mehr als das 1,8-Fache eines gewöhnlichen bringt (0,22 × B > 0,41 × N); das ist nicht belegt (offen im
+    selben TODO). Außerhalb dieser Lage bleibt Warten die Regel. Kommt der Burst nicht binnen eines GCD nach seiner Zeit,
+    endet das Warten.
+  - *Im Kampf:* Gefecht mit 330 s Restzeit, Aim bereit 60 s vor dem nächsten Burst. Ohne Halten: Aim bei 0, 120, 240 s,
+    jeweils 60 s neben dem Burst. Mit Halten: bei 60, 180, 300 s, jeder im Burst, ebenfalls drei volle Fenster (das letzte
+    endet mit dem Fall bei 330 s). Rudel, das in 20 s fällt: Ein Warten von 60 s kostet den Einsatz, Aim geht sofort.
   - *Verworfen:* Daedalus' Liste von sechs Jobs mit je einer Burstaktion (Ikishoten, Inner Release, Kunai's Bane, Raging
     Strikes, Starry Muse, Searing Light) und ein Warten von höchstens 30 s. Die Liste gilt nur für sechs Jobs und muss
     je Patch gepflegt werden; die 30 s kappen gerade die Fälle, in denen ein längeres Warten keinen Einsatz kostet.
@@ -908,16 +943,20 @@ merklich schneller zu beenden; sie kostet Geld, und sie für einen gewöhnlichen
     `predictions/2026-11-18.json`.
 - *Die Uhr für die Phantom-Angriffe der Jobs ohne eigenes Burstfenster* (A890; TODO „Daedalus-Ideen für alle Jobs“,
   Fund aus A888). Upstreams Option „Save Phantom Attacks for class specific damage bonus?" (ab Werk an) hält die
-  schadenden Phantom-Fähigkeiten und -GCDs, solange die Rotation des Jobs nicht im Burst ist (`IsBursting`). Bei 13 von
-  21 Jobs gibt `IsBursting` immer wahr (die Grundfassung in `CustomRotation`), bei Krieger, Dunkelritter, Samurai und
-  Tänzer fast immer – dort hielt die Option nie, obwohl ihr Text es verspricht. *Regel:* Bei einem Job ohne eigenes
+  schadenden Phantom-Fähigkeiten und -GCDs, solange die Rotation des Jobs nicht im Burst ist (`IsBursting`). Bei jedem
+  Job ohne eigene Fassung gibt `IsBursting` immer wahr (die Grundfassung in `CustomRotation`; gezählt am 16.12.2026: 11
+  von 21, „Phantom Aim“, *Verworfen*), bei Krieger, Dunkelritter, Samurai und Tänzer fast immer – dort hielt die Option nie, obwohl ihr Text es verspricht. *Regel:* Bei einem Job ohne eigenes
   `IsBursting` warten die bereiten Phantom-Angriffe auf den Burst, den die Uhr erwartet (Lücke so lang wie eine Tinktur
   wirkt, wie für die Tinktur), wenn keiner von ihnen dabei einen Einsatz verliert – dieselbe Rechnung wie für Phantom
   Aim, je Angriff mit seiner eigenen Wiederverwendung. Ein GCD-Angriff verliert bei jedem Warten über einen GCD einen
   Einsatz und wartet deshalb nie. Jobs mit eigenem `IsBursting` behalten Upstreams Verhalten. *Im Kampf:* Beschwörer im
   Gefecht von 4 min, Searing Light in 40 s: Ein bereiter Phantom-Angriff mit 120 s Wiederverwendung wartet und trifft
   unter Searing Light (+5 %, Action 25801) und den Buffs der Gruppe; ist zugleich einer mit 30 s bereit, gehen beide
-  sofort, weil dieser sonst einen Einsatz verlöre. Gehalten werden die Fähigkeiten aus Upstreams Abschnitt „Burst
+  sofort, weil dieser sonst einen Einsatz verlöre. *Offen, mit Preis* (TODO, „Phantom: Wirkdauer beim Halten, Raten
+  über 100 %, gemeinsames Urteil der Angriffe“): Für das gemeinsame Urteil steht kein Grund; die Rechnung läuft je
+  Angriff. Der Angriff mit 120 s verlöre durch das Warten nichts und fällt trotzdem neben den Burst. Ein Angriff mit
+  kurzer Wiederverwendung ist fast immer bereit; dann hält die Regel bei diesem Job nie. Konstruktion: Jeder bereite
+  Angriff entscheidet für sich, er wartet, wenn er selbst keinen Einsatz verliert. Gehalten werden die Fähigkeiten aus Upstreams Abschnitt „Burst
   abilities" (Drain Touch, die Rollen, Fuma Shuriken, Lance, Mesmerize, Occult Counter, Occult Libra, Phantom Kick,
   Pilfer Weapon); die GCDs und die Orakelkarten behalten Upstreams Regel. *Gegenthese:* Upstream hat die Jobs ohne Fenster bewusst ausgelassen. Nicht belegt: Die
   Grundfassung gibt einfach wahr zurück, und der Text der Option nennt keine Ausnahme. *Ausgeliefert, und nichts ändert
@@ -927,9 +966,11 @@ merklich schneller zu beenden; sie kostet Geld, und sie für einen gewöhnlichen
   „Gemdraught" oder „Tincture"; „pot" im englischen Spielerjargon meint die Tinktur. Upstreams „Use potion" meinte die
   Tinktur und las sich wie ein Heiltrank – auch deshalb entfernt.
 - *Eine Wiederverwendung für alle Arzneien* (Spielblätter, xivapi 03.11.2026: `ItemAction.Action.CooldownGroup` 59 bei
-  Tinkturen, Super- und Hyper-Potion, Super-Ether, Elixier und Phönixfeder; `Item.Cooldowns` 300, 75, 300, 300, 360 s).
-  Die Arznei, die zuerst geht, sperrt die anderen für ihre eigene Zeit: eine Tinktur Heiltrank und Äther für 300 s, ein
-  Heiltrank die Tinktur für 75 s. Ab Werk trinkt RSR Heil- und Manatränke nie („Use HP potions", „Use MP potions", ab
+  Tinkturen, Super- und Hyper-Potion, Super-Ether, Elixier und Phönixfeder; `Item.Cooldowns` 300, 75, 300, 300, 360 s,
+  die Werte der NQ). HQ kehrt rund 10 % früher zurück: Tinktur und Äther nach 4 min 30 s (Eorzea-Datenbank, 16.12.2026),
+  Hyper- und Ultra-Potion nach 1 min 7 s (consolegameswiki, Gemeinschaftsquelle, 16.12.2026). Die Arznei, die zuerst
+  geht, sperrt die anderen für ihre eigene Zeit: eine Tinktur Heiltrank und Äther für 300 s (HQ 270 s), ein Heiltrank
+  die Tinktur für 75 s (HQ 67 s). Ab Werk trinkt RSR Heil- und Manatränke nie („Use HP potions", „Use MP potions", ab
   Werk aus; Schwelle darunter je 50 %) und Tinkturen nur in High-End-Inhalten. Die drei Einstellungstexte nennen die gemeinsame
   Wiederverwendung. Ein Tank, der in einem Dungeon mit „überall" eine Tinktur trinkt, hat bis zu fünf Minuten keinen
   Heiltrank.
@@ -937,7 +978,9 @@ merklich schneller zu beenden; sie kostet Geld, und sie für einen gewöhnlichen
   („Auto > Item Usage"). Upstream ergänzt eigene Bedingungen des Tranks. Er geht nur im Kampf, außer „Use HP potions
   out of combat" ist an; ab Werk aus: Außerhalb des Kampfs kehren die LP von selbst zurück. „Stop using HP potions when enemies will die within" ist ab Werk 0, also aus. „Only when no healer is present
   or alive" ist ab Werk aus: Die Sicherheit der Gruppe geht vor, und ein lebender Heiler heißt nicht, dass er rechtzeitig
-  heilt. Dazu kein Trank im PvP und keiner während des Sonderzaubers des Tyrannen; für Äther gilt „Use MP potions out
+  heilt. Dazu kein Trank im PvP und keiner, solange in AAC Heavyweight M3 (Savage) ein Gegner Charybdistopia wirkt
+  (Aktion 46117, 5 s, xivapi v2, 16.12.2026): Der Zauber setzt die LP der Gruppe auf 1 (BossModReborn e124067, Modul
+  M11S, „Drop to 1hp“, Werkzeugquelle), ein Trank davor wäre verloren; für Äther gilt „Use MP potions out
   of combat". Die Wahl selbst bleibt die des Forks:
   - die meiste Heilung, bei Gleichstand die niedrigere Stufe;
   - der Notfall vor einem Tankbuster;
@@ -983,7 +1026,7 @@ merklich schneller zu beenden; sie kostet Geld, und sie für einen gewöhnlichen
   - *Gegenthese 2 (seine Wahl je Job):* Wer einen Trank nur für einen Job aussparte, verliert das. Bleibt als Preis; der
     Grund zum Aussparen – Preis, Vorrat – hängt am Gegenstand, nicht am Job.
   - *Gegenthese 3 (ausgeliefert, und nichts ändert sich):* Am 06.11.2026 hätte C den Tod nicht verhindert: Er trank um
-    18:12:33 selbst einen Ultratrank (HQ, +696 LP bei 50 %), danach war 75 s keiner frei; gestorben ist er am
+    18:12:33 selbst einen Ultratrank (HQ, +696 LP bei 50 %), danach war rund 67 s keiner frei (HQ-Wiederverwendung); gestorben ist er am
     Schadensstrom ohne heilenden Begleiter (seither hält ihn B2, Konzept 01, A636). Am
     04.11.2026 hätte RSR unter seiner Schwelle getrunken (sie steht nicht im Upload; ab Werk 50 %, seine Spuren zeigen
     Tränke bei höchstens 40 %, A531); der Fehl-LP-Wächter hält dort nicht (bei 2.785 LP heilt der Ultratrank HQ 696,
@@ -1017,7 +1060,8 @@ merklich schneller zu beenden; sie kostet Geld, und sie für einen gewöhnlichen
     „nie"; Chance – eine Regel für Tränke und Tinkturen; Bedrohung – dieselbe Abzweigung an `BaseItem.IsEnabled` wie bei
     den Tränken. *Ergebnis:* C.
   - *Folgen zweiter Ordnung:* Jede Tinktur sperrt Heiltrank und Äther 300 s („Eine Wiederverwendung für alle
-    Arzneien“); in High-End-Inhalten auf jedem Job nach der Tinktur des Pulls bis zur fünften Minute. Das ist seine
+    Arzneien“); in High-End-Inhalten auf jedem Job fünf Minuten nach jeder Tinktur (HQ viereinhalb), nach einer
+  Tinktur des Pulls also bis zur fünften Minute, nach einer bei 2:00 bis zur siebten. Das ist seine
     Abwägung (A500, „Tincture usage" nennt die Sperre), die Gegenrichtung ist bewusst nicht gebaut („Vorrang: Tränke
     warten auf die Tinktur“). Liegt nur ein alter
     Grad im Inventar, geht dieser, mit kleinerem Zugewinn und derselben Sperre (die Spielblätter deckeln den Bonus je
@@ -1047,8 +1091,10 @@ merklich schneller zu beenden; sie kostet Geld, und sie für einen gewöhnlichen
     LP selbst darunter fielen – einen GCD später (getrunken wurde damals gar nicht, der Schalter war aus, „Schalter je
     Gegenstand“). Am
     04.11.2026 fiel er dort in 75 s von 93 auf 6 %, rund 1,2 % je Sekunde.
-    *Im Kampf:* Der Trank geht, sobald die LP beim nächsten Webfenster unter der Schwelle lägen – bei 1,2 % je Sekunde und
-    einem GCD Vorlauf rund 3 bis 6 % LP früher, bei einem Absturz wie dem des Wurms einen ganzen GCD früher.
+    Um 18:12:45 hätte auch diese Regel nicht getrunken: Er hatte 12 s zuvor selbst getrunken, und jede Arznei war
+    gesperrt. *Im Kampf:* Der Trank geht, sobald die LP beim nächsten Webfenster unter der Schwelle lägen – bei 1,2 % je
+    Sekunde und einem GCD Vorlauf (2,5 s) rund 3 % LP früher, bei einem Absturz wie dem des Wurms einen ganzen GCD
+    früher.
   - *Messgröße der Wahrscheinlichkeit:* der gemessene Verlauf deiner LP (Restzeit aus der Gesundheitshistorie, netto nach
     allem, was dich heilt). Ohne Heiler kehrt niemand den Verlauf um; mit Heiler bleibt es bei den LP jetzt – dessen nächste
     große Heilung steht in keinem Verlauf, und ein Trank zu früh sperrt Trank und Tinktur 75 s.
@@ -1060,9 +1106,12 @@ merklich schneller zu beenden; sie kostet Geld, und sie für einen gewöhnlichen
     deine Schwelle unter ihrer Linie, tränke RSR sonst über deiner Schwelle.
   - *Preis:* Ohne Heiler geht der Trank bis zu einen GCD früher, auch wenn der Verlauf danach abflacht; der Wächter
     verhindert, dass er überheilt.
-  - *Gegenthese 1 (kein Defekt):* Unter der Schwelle trank RSR schon; ein GCD später reicht. Widerlegt, wo der Fall
-    schnell ist: Am 04.11.2026 kostete jeder GCD rund 3 % LP, gegen den Wurm ein GCD rund 200 von 2.785 LP – genug, dass
-    ein Trank, der erst im nächsten Fenster geht, den Tod nicht mehr aufhält.
+  - *Gegenthese 1 (kein Defekt):* Unter der Schwelle trank RSR schon; ein GCD später reicht. Für gleichmäßigen Verlust
+    hält sie: Ein Trank heilt gleich viel, ob er einen GCD früher oder später geht, und der Tod verschiebt sich nur, wenn
+    der Spieler zwischen beiden Fenstern fiele. Bei rund 3 % je GCD (04.11.2026) oder rund 200 von 2.785 LP je GCD gegen
+    den Wurm (7 %) ist das für keine Schwelle über 7 % der Fall. Widerlegt ist sie für einen einzelnen Treffer, der mehr
+    nimmt als die LP über der Schwelle: Dort geht der Trank vor ihm statt nach ihm, und seine Wiederverwendung beginnt
+    einen GCD früher. Die Regel schadet nicht, weil der Wächter gegen Überheilung bleibt.
   - *Gegenthese 2 (ausgeliefert, und nichts ändert sich):* Mit „Heal ahead of incoming damage" aus ist die Vorhersage die LP
     jetzt; ohne gemessenen Fall ebenso. Dann gilt die Schwelle auf die LP jetzt.
   - *Universell:* Stufe „alle Jobs", die Bedingung ist kein lebender Heiler, kein Job.
@@ -1075,11 +1124,24 @@ merklich schneller zu beenden; sie kostet Geld, und sie für einen gewöhnlichen
     verlangt (`UseBurstMedicine` im Kampf gerufen), „Tincture usage" erlaubt sie hier (`CustomRotation.TinctureAllowedHere`),
     und eine Tinktur vom Typ des Jobs ist eingeschaltet und im Inventar. Ein Trank gegen einen Tankbuster auf den Spieler
     geht trotzdem: Ein Tod kostet mehr Schaden, als die Tinktur bringt, also spricht auch die Schadensabwägung für ihn.
+    *Offen, mit Preis* (TODO, „Tränke warten auf die Tinktur: Halten, wo der Trank sie nicht kostet, und vor dem
+    absehbaren Tod“): Derselbe Grund trifft jeden absehbaren Tod. Fällt der Spieler ohne lebenden Heiler nach der
+    Vorhersage vor dem nächsten Webfenster („Die Schwelle nach der Vorhersage, wo kein Heiler lebt“), hält die Option den
+    Trank trotzdem, er stirbt, und die Tinktur bringt nichts mehr. Konstruktion: nicht halten, wenn die vorhergesagten LP
+    ohne den Trank vor dem nächsten Webfenster null erreichen.
   - *Warum ohne Burstvorhersage:* Trank und Tinktur sind nur gemeinsam frei, wenn die letzte Tinktur 300 s zurückliegt.
     Im Zwei-Minuten-Zyklus kommt der nächste Burst dann spätestens 60 s später (Tinktur bei 0, frei ab 5:00, Burst 6:00).
     Ein Heiltrank sperrt 75 s, ein Äther 300 s; jeder Trank in diesem Fenster schiebt die Tinktur also aus ihrem Burst.
     Halten, solange die Tinktur bereit ist, ist deshalb genau die Lage, in der ein Trank sie kostet. Über das Ziel hinaus
-    hält die Regel nur, wo eine Pause den Burst über 75 s hinausschiebt.
+    hält die Regel, wo eine Pause den Burst über 75 s hinausschiebt. *Offen, im selben TODO:* Die Rechnung setzt die
+    Tinktur im Opener und NQ voraus. (1) Wartet die bereite Tinktur auf den Burst bei 2:00 („Opener oder später“, „In der
+    Lernphase“), hat die Rotation sie im Opener schon verlangt, und die Option hält Heil- und Manatränke vom ersten Ruf bis
+    zu 120 s; ein Heiltrank in den ersten 45 s kostet die Tinktur bei 2:00 nicht. Das trifft gerade den ungeschafften
+    Savage, in dem der Trank am ehesten gebraucht wird. (2) Vor der ersten Tinktur sind beide ebenfalls gemeinsam frei.
+    (3) Mit HQ kehrt die Tinktur nach 270 s zurück, ein Heiltrank nach 67 s: frei ab 4:30, Burst 6:00, also 90 s; ein
+    Trank zwischen 4:30 und 4:53 kostet sie nicht. Konstruktion: halten, solange die Wiederverwendung des Tranks (aus dem
+    Gegenstand samt Qualität) über den erwarteten Beginn des Bursts reicht, in dem die Tinktur kommt (`BurstClock`);
+    ohne Takt gilt der Trank als frei.
   - *Nicht gehalten:* Phönixfeder (Wiederbelebung, Konzept 11) und die Regenerationstränke aus Eureka und den Tiefen
     Gewölben („Regenerationstränke der Sonderinhalte“, eigene Abklinggruppe 60, Spielblätter 03.11. und 06.11.2026; sie sperren die Tinktur nicht).
   - *Die Gegenrichtung* – die Tinktur zurückhalten, weil ein Trank nötig werden könnte – ist nicht gebaut: Sie nähme eine
@@ -1095,7 +1157,9 @@ merklich schneller zu beenden; sie kostet Geld, und sie für einen gewöhnlichen
     Schwelle geht ein gewöhnlicher zuerst, der Regenerationstrank im nächsten Fenster. Gegen einen Tankbuster zählt er
     nicht: Eine Regeneration fängt keinen Treffer ab.
   - *Im Kampf:* Allein in der Himmelssäule bei 45 % LP trinkt RSR den Empyrean Potion. Im Pilgerpfad bei 45 % mit einer
-    Ultra-Potion im Inventar trinkt es erst die Ultra-Potion, dann den Pilgrim's Potion.
+    Ultra-Potion im Inventar trinkt es erst die Ultra-Potion; liegen die LP im nächsten Fenster weiter unter der
+    Schwelle, dann den Pilgrim's Potion. Meist liegen sie darüber: Die Ultra-Potion heilt 20 % (HQ 25 %, höchstens 31.600
+    und 39.500 LP, Item 47701, xivapi v2, 16.12.2026), aus 45 % also auf 65 bis 70 %.
   - *Begründung:* Der Vergleich nach geheilter Menge (`HpPotionItem.MaxHp`) liest Prozent und Obergrenze aus den
     ItemAction-Daten; bei diesen Tränken stehen dort andere Werte (Pilgrim's Potion 11854, 0), die Menge ergäbe 0, und
     jeder gewöhnliche Trank gewönne. Eine eigene Entscheidung braucht weder diesen Vergleich noch eine Liste der Gebiete:
@@ -1188,7 +1252,13 @@ merklich schneller zu beenden; sie kostet Geld, und sie für einen gewöhnlichen
     `MatchesRotationName` nicht mehr erkennt, beginnt mit ihren Voreinstellungen.
   - *Falsifikation:* (1) Kein Defekt: Seine Zeile zeigt den Wechsel mit fremden Werten. Hält nicht. (2) Option falsch:
     Die Werte eines Spielers, der nie gewählt hat, liegen unter dem leeren Schlüssel; (c) liest ihn für die
-    Ersatzrotation weiter. Hält nicht. (3) Ausgeliefert, und nichts ändert sich: wenn die gewählte gar nicht fehlte,
+    Ersatzrotation weiter. Hält nicht, solange die Ersatzrotation dieselbe bleibt. *Offen, mit Preis* (TODO,
+    „Einstellungen der Ersatzrotation unter dem leeren Schlüssel“): Die Ersatzrotation ist die erste ladbare ohne
+    `[ExtraRotation]`; dieselben Gründe, aus denen eine gewählte fehlt (Konstruktor scheitert, abgeschaltet, Typ nicht
+    zugelassen, entfernt), treffen auch sie, und Upstream kann die Reihenfolge ändern. Dann liest und schreibt eine andere
+    Rotation unter dem leeren Schlüssel, und für jeden, der nie gewählt hat, bleibt der Defekt, den (c) beseitigt: etwa
+    WHM_Reborn mit einer fremden Benediktion-Schwelle, ohne Spurzeile. Konstruktion: Die Ersatzrotation schreibt unter
+    ihrem vollen Typnamen und liest den leeren Schlüssel nur, solange darunter nichts steht. (3) Ausgeliefert, und nichts ändert sich: wenn die gewählte gar nicht fehlte,
     sondern er im Fenster wechselte. Dann wäre sie gewählt und nennte sich selbst; die Zeile käme nicht.
   - *Grenze (A1071):* (c) trennt, was künftig geschrieben wird; was vor A1057 unter einem Schlüssel landete, bleibt dort.
     Belegt am 15.12.2026: Im Build 1e910399c, der (c) enthält, kam dieselbe Zeile beim ersten Laden des Weißmagiers
@@ -1261,10 +1331,12 @@ größten Abdeckung nur zusätzlich geordnet.
 **Wer Kandidat ist, entscheidet die Statusprüfung** (`CheckStatus`, `CheckTimeToKill`): Gegner, denen der eigene DoT
 fehlt oder bald ausläuft, mit einer Zeit bis zum Tod über der Schwelle der Aktion, nicht unverwundbar, nicht auf der
 Liste eingeschränkter DoTs. „Bald" heißt bei einem DoT mit Potenzangaben (`ActionSetting.Dot`, Upstream 3c6ce9ee2 für
-Weißmagier, Astrologe, Gelehrter, Weiser, Schwarzmagier und Schnitter) und an „Time DoT refreshes from DoT ticks and
+Weißmagier, Astrologe, Gelehrter, Weiser, Schwarzmagier und Schnitter; beim Schnitter ist der Status Death's Design ohne
+Ticks, er erhöht nur dessen Schaden auf dem Ziel, Action 24378, xivapi v2, 16.12.2026) und an „Time DoT refreshes from DoT ticks and
 time to kill (Experimental)": auf dem letzten GCD, der keinen Tick des Ziels verliert, und gar nicht, wenn das Ziel
 stirbt, bevor der DoT mehr bringt als der Füller (`DotPlanner`, Tickuhr des Ziels aus `ActorControl` 0x605). Ab Werk
-an, anders als bei Upstream – seine Regel für Voreinstellungen (A341). Sonst und bei den übrigen DoTs: in `Number of
+an, anders als bei Upstream: Voreinstellung ist der Wert, der im Kampf sinnvoller ist, nicht das bisherige Verhalten,
+und neue Regeln werden getestet (seine Vorgabe vom 29.09.2026); einen Kampfgrund gegen „an“ gibt es nicht (A341). Sonst und bei den übrigen DoTs: in `Number of
 GCDs before the DOT/Status effect is reapplied` GCDs. Die Rangfolge davor bleibt ebenfalls: ein Befehl, die
 Stopmarker, die Gegner mit Vorrang (Angriffsmarker, Gegnerteile, Schatzkarten-Symbole). Erst unter dem, was danach
 übrig ist, ordnet die Regel.
@@ -1272,7 +1344,7 @@ Stopmarker, die Gegner mit Vorrang (Angriffsmarker, Gegnerteile, Schatzkarten-Sy
 **Wann sie nicht ordnet:**
 
 - Eine Rotation wirkt die Aktion ohne Statusprüfung — dann ist es keine Verteilung: Chaotic Spring und Chaos Thrust als
-  Kombo-Abschluss des Dragoons, Iron Jaws des Barden, Dia/Aero im Upkeep-Modus des Weißmagiers. Ebenso, wenn die
+  Kombo-Schritt des Dragoons (der dritte von fünf), Iron Jaws des Barden, Dia/Aero im Upkeep-Modus des Weißmagiers. Ebenso, wenn die
   Statusprüfung der Aktion abgeschaltet ist.
 - Eine Rotation oder ein Befehl gibt das Ziel vor (Zielüberschreibung, Befehlsziel). Die Zielüberschreibung eines
   Pfads gilt nur in ihrem Lauf: Der Fähigkeitenlauf setzt sie zu Beginn zurück (A305), sodass Befehl,
@@ -1291,14 +1363,15 @@ nicht lesbar, ordnet die Regel nicht, und die Zielart entscheidet.
 **Meine Ableitung, nicht sein Wortlaut:** Ein Gegner ohne DoT kommt vor einer fälligen Erneuerung, weil er als
 ausgelaufen zählt. Seine Worte stellen die höchsten HP an den Anfang und die Ablaufreihenfolge danach; beides fällt in
 dieser einen Ordnung zusammen. Folge: Ein neues Add ohne DoT erhält ihn vor der Erneuerung auf dem Boss. Liegt dessen
-Restzeit unter einem GCD, fehlt der DoT dort höchstens einen GCD lang; Kandidat für die Erneuerung ist er ohnehin
-erst, wenn er in höchstens zwei GCDs ausläuft (Voreinstellung).
+Restzeit unter einem GCD, fehlt der DoT dort je neuem Gegner ohne DoT höchstens einen GCD länger, bei zwei neuen
+Gegnern außerhalb einer Fläche zwei. Kandidat für die Erneuerung ist er bei einem DoT ohne Planer erst, wenn er in
+höchstens zwei GCDs ausläuft (Voreinstellung), mit Planer auf dem letzten GCD ohne Tickverlust.
 
 **Kein DoT auf Gegner, die bald sterben – gemessen** (seine Frage, 17.11.2026: „gerade bei mehreren gegnern ist doch die
 nutzung dot schneller, oder?“, und sein Einwand: „wenn alle denken, dass der gegner bald stirbt und ihre aktionen
 einstellen, wird er nie sterben“). `DotPlanner` setzt den DoT nur, wenn Direkttreffer und Ticks bis zum geschätzten Tod
-mehr bringen als der Füller im selben GCD; beim Weißmagier (Dia 85 und 85 je 3 s, Glare III 350) liegt die Grenze bei rund
-zehn Sekunden Restleben. Der Einwand trifft die Rotation nicht in der Form, in der er gestellt ist: Der GCD wird nicht
+mehr bringen als der Füller im selben GCD; beim Weißmagier (Dia 85 und 85 je 3 s, Glare III 350) liegt die Grenze beim
+vierten Tick (425 gegen 350; drei Ticks bringen 340), je nach Tickuhr des Ziels 9 bis 12 s nach dem Zauber. Der Einwand trifft die Rotation nicht in der Form, in der er gestellt ist: Der GCD wird nicht
 eingestellt, sondern geht in den Füller, der auf den sterbenden Gegner mehr bringt; der Gegner fällt damit nicht später.
 Er trifft aber die Schätzung: Sie rechnet den LP-Verlauf der letzten Sekunden fort, und der enthält den Burst der
 Gruppe. Endet der Burst, lebt der Gegner länger als geschätzt. *Gemessen* in seinen Läufen durch Pilgers Pfad (ACT,
@@ -1323,8 +1396,8 @@ Pulls ihre volle Gesundheit und nehmen denselben Flächenschaden; die Reihenfolg
 (Schluss). Die Zeit bis zum Tod fehlt zudem zu Beginn eines Pulls, weil sie erst aus dem Verlauf entsteht. Die Schwelle
 von The Balance (Astrologe, Leveling-Leitfaden: Combust vor Malefic, wenn der Gegner mindestens 15 s lebt) ist eine
 andere Frage: ob der DoT einen Füllzauber ersetzen soll. Beim Laufen ersetzt er keinen, weil der Füllzauber eine Wirkzeit
-hat. Im Stand rechnet sich Dia gegen Glare III ab dem vierten Tick, also nach etwa 12 s (Job-Guide: Dia 85 sofort und 85
-je 3 s, Glare III 350). Darunter liegt nur ein Gegner, der gleich stirbt; dafür gibt es die Schwelle „Time to kill" je
+hat. Im Stand rechnet sich Dia gegen Glare III ab dem vierten Tick, je nach Tickuhr des Ziels 9 bis 12 s nach dem Zauber
+(Job-Guide: Dia 85 sofort und 85 je 3 s, Glare III 350). Darunter liegt nur ein Gegner, der gleich stirbt; dafür gibt es die Schwelle „Time to kill" je
 Aktion, ab Werk 0. Für Einzelzielangriffe ohne DoT gilt die gewählte Zielart; „Low HP" verkleinert den Pulk von unten, und
 der DoT tickt am längsten auf dem, der am längsten lebt. Beides ergänzt sich.
 
@@ -1349,7 +1422,13 @@ Seine eingestellte Zielart gilt dann nicht, auch ohne Option.
   seinem Begleiter – in diesem Kampf zugefügt hat, geteilt durch die Zeit seit seinem ersten Treffer (mindestens ein
   GCD), Auto-Attacken eingeschlossen; dazu ein angekündigter Treffer, sofort: ein Zauber auf ihn oder einer, der ihn
   erreicht, mit seiner gelernten Größe (Tabelle gezielter Treffer, Flächentabelle), verteilt auf die Restzeit des
-  Zaubers; bei einem Gegner, der andere Gegner heilt, dazu der Schaden, den die Geheilten in der gewonnenen Zeit machen:
+  Zaubers (*offen, mit Preis*, TODO, „Gefahr im Rudel: angekündigter Treffer, den der Fall des Wirkers nicht
+  verhindert“: Größe durch Restzeit wächst gegen das Zauberende ohne Grenze, und ein Treffer, der landet, bevor der
+  Wirker fallen kann, wird durch den Wechsel nicht verhindert. Beispiel: Wirker mit 2.424 LP, eigener Schaden rund
+  91 LP/s, Zauber von 300 LP mit 3 s Rest – Vorrang 0,041 je s über der Wechselschwelle, Fall erst nach 27 s. Im Rudel
+  springen die Einzelzielangriffe in den letzten Sekunden jedes Zaubers auf den Wirker und zurück, und der Gegner mit
+  dem größten Vorrang fällt um diese GCDs später. Konstruktion: Der Treffer zählt nur, wenn der Wirker vor dem
+  Zauberende fallen kann); bei einem Gegner, der andere Gegner heilt, dazu der Schaden, den die Geheilten in der gewonnenen Zeit machen:
   geheilte LP je Sekunde mal ihrer Restzeit je LP (`GetCorrectedTTK`) mal ihrer Gefahr je Sekunde.
   - *Schaden über Zeit zählt mit* (A723): Das Spiel meldet die Ticks getrennt von den Treffern, je Träger als einen
     Wert für alle seine Schäden über Zeit. Trägt ein Mitglied genau einen gegnerischen Schaden über Zeit, gehört der
@@ -1411,15 +1490,17 @@ hatte einen grund. wenn der grund bei anderer entscheidung besser erfüllt wird,
 - *Die bessere Regel:* zuerst der Gegner mit dem größten Schaden je Sekunde im Verhältnis zur Zeit bis zu seinem Fall
   (Regel von Smith, Ablaufplanung: Sie macht die Summe aus Schaden je Sekunde mal Lebensdauer über alle Gegner am
   kleinsten). Bei gleichem Schaden aller Gegner ist sie „wenigste LP zuerst"; treffen sie verschieden hart, ist sie
-  besser, nie schlechter.
+  bei bekannter, gleichbleibender Gefahr besser, nie schlechter. Gemessen wird der Mittelwert der Vergangenheit; ein
+  Gegner mit einem einzelnen frühen großen Treffer oder ein geschätzter Wert kann die Reihenfolge schlechter machen als
+  „wenigste LP“. Die Wechselschwelle begrenzt das im Rahmen der Messunsicherheit, sie hebt es nicht auf.
 - *Im Kampf, sein Tod in Sägerschrei (04.11.2026, gemessen):* Myrmidonen-Wache etwa 23 bis 39 LP/s bei 606 LP, sechs
   Soldaten je 3 bis 7 LP/s bei 227 LP, Myrmidonen-Marschall 39 LP/s bei 2.424 LP, die Prinzessin 30 LP/s bei 25.452 LP.
   „Wenigste LP" schlägt erst die sechs Soldaten (je etwa 2,5 s), die Wache trifft so rund 15 s länger; die bessere Regel
   schlägt erst die Wache (etwa 7 s). Gerechnet, nicht gemessen: etwa 250 LP weniger Schaden, ein Zehntel seiner LP; er
   starb bei 135 LP.
 - *Gegenthese 1 – zu Beginn ist der Schaden je Gegner unbekannt:* Bis zur Messung gilt gleicher Schaden, also „wenigste
-  LP"; ein angekündigter Treffer (Vorhersage der gegnerischen Zauber) zählt sofort. Widerlegt: nie schlechter als
-  „wenigste LP“.
+  LP"; ein angekündigter Treffer (Vorhersage der gegnerischen Zauber) zählt sofort. Widerlegt für den Beginn: Ohne
+  Messung ordnet sie wie „wenigste LP“.
 - *Gegenthese 2 – Messrauschen lässt das Ziel springen:* Gewechselt wird nur, wenn der Unterschied über der
   Messunsicherheit liegt. Widerlegt.
 - *Gegenthese 3 – ein Gegner, der lädt und spät hart trifft, wirkt harmlos:* Teilweise: Seine Ankündigung zählt, sobald
@@ -1431,12 +1512,13 @@ hatte einen grund. wenn der grund bei anderer entscheidung besser erfüllt wird,
   das ist ein abwägen, was aktuell am sinnvollsten ist, was optimal den spieler schützt." Maß ist also der Schutz des
   Spielers, im Augenblick neu abgewogen. Die Regel rechnet deshalb als Gefahr eines Gegners: seinen eigenen Schaden je
   Sekunde, angekündigte Treffer sofort; bei einem Heiler dazu den Schaden, den die Geheilten durch die längere Lebenszeit
-  machen (geheilte LP durch deinen Schaden auf ihnen, mal ihr Schaden je Sekunde), gemessen an seinen Heilungen; bei
-  einem Wiederbeleber den Schaden des Zurückgeholten über dessen neue Lebenszeit. Schaden an deinen Begleitern zählt wie
+  machen (geheilte LP durch deinen Schaden auf ihnen, mal ihr Schaden je Sekunde), gemessen an seinen Heilungen. Ein
+  Wiederbeleber erhält keinen Zuschlag („Grenzen“). Schaden an deinen Begleitern zählt wie
   Schaden an dir (A582); ein Gewicht nach ihrem Bedarf über das Brett ist verworfen (Konzept 21, K3, A660).
 - *Gilt* nach seiner Bedingung für Beastmaster und Blaumagier ohne lebenden Tank und Heiler (A541).
-- *Grenzen:* Ein Wiederbeleber unter den Gegnern zählt nicht eigens; seine Wiederbelebung kommt nicht als Heilung an,
-  und messbar wird nur der Schaden des Zurückgeholten. Flächenangriffe wählen weiter das Ziel
+- *Grenzen:* Ein Wiederbeleber unter den Gegnern erhält keinen Zuschlag: Seine Wiederbelebung kommt nicht als Heilung
+  an; messbar wird erst der Schaden des Zurückgeholten, und der zählt bei diesem selbst. Preis: Der Wiederbeleber steht
+  in der Reihe seines eigenen Schadens, und ein Zurückgeholter schlägt eine zweite Lebenszeit lang zu. Flächenangriffe wählen weiter das Ziel
   mit den meisten Treffern, und bei Gleichstand ordnet dort weiter „wenigste LP".
 
 **Was im Kampf anders wird:** In einem Rudel aus fünf Gegnern fällt zuerst der, dessen Gefahr je Sekunde im Verhältnis

@@ -32780,6 +32780,54 @@ Befunde (1 hoch, 6 mittel, 17 niedrig). Jeden habe ich am Konzepttext und an der
   des Forks gelesen außer dem einen Kommentar, keine Laufzeitbeobachtung. Die Berichtigungen hat kein zweiter Leser
   gesehen.
 
+### A1091 · Alle Konzepte einzeln auf Fehler geprüft, Schritt 1: Konzept 03, Teil 2 (17.12.2026)
+
+Fortsetzung von A1090. Abschnitt K03b von Konzept 03 (Zeilen 660–1369 des Stands vor A1090: Arzneien, Phantom Aim und
+Phantom-Angriffe, Schalter je Gegenstand, Schwelle nach der Vorhersage, Tränke warten auf die Tinktur,
+Regenerationstränke, eigene Werte je Rotation, DoT-Verteilung, Gefahr im Rudel). Der Bericht nennt 21 Befunde (1 hoch,
+11 mittel, 9 niedrig). Jeden habe ich am Konzepttext und an der Primärquelle geprüft; alle trugen und sind
+eingearbeitet (36 Ersetzungen).
+
+- *Bauart:* wie A1089. Offen mit Preis und Konstruktion, je ein TODO-Punkt: „Tinktur: laufende Extreme-Prüfung ohne
+  High-End-Kennzeichen“, „Tinktur: erwartete Kampflänge nach einem Wipe und bei streuenden Siegen“, „Phantom: Wirkdauer
+  beim Halten, Raten über 100 %, gemeinsames Urteil der Angriffe“, „Tränke warten auf die Tinktur: Halten, wo der Trank
+  sie nicht kostet, und vor dem absehbaren Tod“, „Einstellungen der Ersatzrotation unter dem leeren Schlüssel“, „Gefahr
+  im Rudel: angekündigter Treffer, den der Fall des Wirkers nicht verhindert“.
+- *Hoch:* Der Wiederbeleber unter den Gegnern zählte in der Begründung zu seiner Präzisierung („den Schaden des
+  Zurückgeholten über dessen neue Lebenszeit“) und vier Zeilen später nicht („Grenzen“). Nach A541 erhält er keinen
+  Zuschlag; die Begründung sagt das jetzt, die Grenze nennt den Preis.
+- *Spieltatsachen berichtigt:* Das High-End-Kennzeichen tragen 13 Inhalte (sieben Ultimates, Chaotic, M1–M4 Savage,
+  Shinryu Unreal), keine Extreme-Prüfung, auch the Unmaking nicht (xivapi v2, 16.12.2026); das Konzept nannte 14 mit der
+  laufenden Extreme. Tinktur Grade 4 (seit 7.4): HQ 10 %/541, NQ 8 %/432, Wiederverwendung 300 s, HQ 270 s; Heiltrank HQ
+  67 s (Gemeinschaftsquelle). Der „Sonderzauber des Tyrannen“ steht jetzt mit Inhalt: Charybdistopia (46117) in M3
+  Savage setzt die LP auf 1.
+- *Rechnungen berichtigt:* Phantom Aim über 100 % Rate verliert rund ein Drittel bis fast die Hälfte seines Zuschlags,
+  nicht „höchstens ein Viertel“; Halten zählt Einsätze ohne Wirkdauer, das Beispiel mit 300 s ließ den dritten auf den
+  Fall des Ziels fallen (jetzt 330 s); Schwelle nach der Vorhersage: rund 3 % LP früher, nicht 3 bis 6 %, und der Nutzen
+  liegt beim einzelnen großen Treffer, nicht beim gleichmäßigen Verlust; Dia gegen Glare III an zwei Stellen einheitlich
+  ab dem vierten Tick, 9 bis 12 s.
+- *Widersprüche aufgelöst:* Burst-Takt der Tinktur je Gebiet gegen die Burst-Uhr je Job und Sitzung (nach A885 gilt die
+  Uhr); `IsBursting` immer wahr bei 13 gegen 11 Jobs (Zählung vom 16.12.2026 mit Datum); Zeitangaben, die die Tinktur im
+  Opener voraussetzen; „Kombo-Abschluss“ Chaotic Spring (Schritt drei von fünf); „höchstens einen GCD“ und „zwei GCDs“
+  bei der DoT-Verteilung; Regenerationstrank „danach“ nur, wenn die LP unter der Schwelle bleiben; „nie schlechter als
+  wenigste LP“ nur bei bekannter, gleichbleibender Gefahr.
+- *Inhalt statt Verweis:* seine Regel für Voreinstellungen (A341) ausgeschrieben.
+- *Unbelegt benannt:* ob jede Rotation in jedem eigenen Burst nach der Tinktur ruft (der Abschnitt nennt fünf Auslöser).
+- *Quellen, am 16. und 17.12.2026 selbst gelesen:* xivapi v2, `ContentFinderCondition` mit `HighEndDuty` (13 Zeilen),
+  Zeilen 833, 996, 1031, 1044, 1077, 1116; Item 49234 und 47701 (`Cooldowns`, `ItemAction.Data`, `DataHQ`); Action
+  46114, 46115, 46117. Eorzea-Datenbank, Grade 4 Gemdraught of Strength, wörtlich. BossModReborn e124067 (16.12.2026),
+  `M11STheTyrantEnums.cs`, Werkzeugquelle. Archiv A341, A541, A885, A890, A894. Die Gemeinschaftsquelle für die
+  HQ-Wiederverwendung des Heiltranks habe ich nicht selbst gelesen; sie steht mit ihrem Status im Konzept.
+- *Für Schritt 3 vorgemerkt:* Auslöser der Tinktur je Rotation (jeder Burst oder nur Opener); ob die Ausnahme der
+  Lernphase die zweite Gelegenheit aus der Burst-Uhr liest; ob der Beschwörer zu den Jobs ohne eigenes `IsBursting`
+  gehört (Beispiel der Phantom-Angriffe); was der DoT-Planer beim Schnitter rechnet (Status ohne Ticks); ob RSR Wert und
+  Wiederverwendung einer Arznei samt Qualität liest.
+- *Für Konzept 21 vorgemerkt (sein eigener Prüfabschnitt):* „Gefahr“ nennt dort die LP eines zurückgeholten Gegners
+  (Raise der Lamia) als Teil der Gefahr, gegen A541 und Konzept 03.
+- *Prüfgrad:* inhaltliche Prüfung am Text, Rechnungen nachgerechnet, Spieltatsachen an xivapi, Eorzea-Datenbank und
+  BossModReborn; kein Code des Forks gelesen außer der Definition des Tyrann-Indikators, um den Inhalt der Stelle zu
+  benennen; keine Laufzeitbeobachtung. Die Berichtigungen hat kein zweiter Leser gesehen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
