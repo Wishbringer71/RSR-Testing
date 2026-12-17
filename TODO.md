@@ -225,6 +225,29 @@ Ort: Aktionsspeicher und Reiter der gelernten Tabellen.
 Nächster Schritt: Name des Wirkenden und Gebiet je Eintrag ablegen und zeigen; Code in Schritt 3.
 Konzept 13, „Stufe 5: Anzeige (Regel 10, gebaut)“.
 
+### Krieger: Einzelheilung mit Abschütteln hebt Urinstinkt auf · N
+
+Stufensynchron auf Stufe 68 bis 81 kann die Einzelheilung Abschütteln drücken, während Urinstinkt liegt, und nimmt dem
+Krieger dessen Minderung und Heilung für 2 % Barriere.
+Ort: Einzelheilung des Kriegers, Abwägung der Aufhebung.
+Nächster Schritt: auch bei Urinstinkt warten; Code in Schritt 3.
+Konzept 09, „Abschütteln hebt Glieder auf (K1)“.
+
+### Blutbad ohne Gegner in Reichweite · N
+
+Fällt Blutbad ohne Gegner in Reichweite, heilt es nichts, fehlt danach 90 s und beendet beim Samurai Meditate.
+Ort: Abwehr und Heilung der Nahkämpfer ohne Gegner in Reichweite.
+Nächster Schritt: Blutbad nur, wo in seinen 20 s getroffen wird; Code in Schritt 3.
+Konzept 14, „Wo Angriff die Abwehr beendet: die Kanäle“.
+
+### Aktionsmatrix: gehaltene Kanäle ohne Sperre, Phantom Flurry fehlt · N
+
+Die erzeugte Matrix führt Flamethrower, Apokalypsis und Chelonian Gate ohne die Sperre, die sie hält, und Phantom Flurry
+nicht als Kanal; wer sie liest, erhält für vier Kanäle eine falsche Sperre.
+Ort: Generator der Aktionsmatrix.
+Nächster Schritt: allgemeine Kanalhaltung als Sperre führen, die Formel von Phantom Flurry erkennen; in Schritt 3.
+Konzept 14, „Was die Matrix enthält“.
+
 ## Offene Arbeit
 
 ### Herkunfts-, Fassungs- und Datumsangaben in den Regeln
@@ -1154,6 +1177,14 @@ danach wird sie nicht mehr gestoppt.
 Ort: Sichtungen der schädlichen Casts.
 Nächster Schritt: ein Mitglied mit dem gelernten Status nicht als erreicht zählen; Code in Schritt 3.
 Konzept 13, „Stufe 7: Gelernte Listen außerhalb der Schadenstabellen“.
+
+### Maschinist: volle Ladungen von Doppelschach und Schachmatt verfallen im Flammenwerfer · N
+
+Auf genau drei Gegnern mit vollen Ladungen kostet der Flammenwerfer rund 80 Potenz, statt zu gewinnen, weil in seinen
+10 s je Aktion ein Drittel einer Ladung verfällt.
+Ort: Einsatzregel des Flammenwerfers.
+Nächster Schritt: eine volle Ladung im Weave vor dem Kanal ausgeben; Code in Schritt 3.
+Konzept 14, „Maschinist“.
 
 ### Begegnungsspezifische Sonderfälle von Upstream ungeprüft · N, U
 

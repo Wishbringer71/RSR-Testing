@@ -12,7 +12,7 @@ genutzt werden. prüfe das konzept und die matrix danach kritisch auf fehler bei
 wechselwirkungen."
 
 **Die Matrix wird erzeugt, nicht von Hand geführt:** `.github/scripts/audit/generate_action_matrix.py`
-schreibt je Job `docs/action-matrix/<JOB>.md` (Aktionen, Stufe, Nutzung, Beziehungen) und
+schreibt je Job `docs/action-matrix/<JOB>.md` (Aktionen, Stufe im Baum „Universell zuerst“, Nutzung, Beziehungen) und
 `<JOB>.csv` (die Matrix selbst: Zeile = Aktion, Spalte = worauf sie sich bezieht, Zelle = Art der
 Beziehung). `docs/action-matrix/README.md` fasst die Nutzung je Job zusammen. Das Skript trägt einen
 Selbsttest gegen konstruierte Texte und konstruierten Code; `--check` meldet veraltete Dateien und
@@ -29,7 +29,7 @@ gelesen"), zerfällt in fünf Klassen (die erzeugten Dateien tragen ihr Datum; `
 | Behälter | Gemshine, Precious Brilliance, Astral Flow (SMN) · Play I–III, Minor Arcana (AST) · Serpent's Tail, Twinfang, Twinblood (VPR) · Riposte, Zwerchhau, Redoublement, Moulinet, Reprise (RDM) · Motive und Musen (PCT) · Iaijutsu, Tsubame-gaeshi (SAM) · Masterful Blitz (MNK) · Ninjutsu (NIN) · Continuation (GNB) | Der Knopf wird zu einer anderen Aktion; RSR ruft die Zielaktion, und das Spiel führt die angepasste Id aus (`BaseAction.Use`, `AdjustedID`). Wo eine Regel den Behälter in einer Bedingung liest, steht er als „nur gelesen" |
 | Begleiter und Automatik | Akh Morn, Revelation, Exodus, Wyrmwave, Scarlet Flame, Luxwave, Everlasting Flight (SMN) · Embrace, Seraphic Veil (SCH) · Arm Punch, Roller Dash, Pile Bunker, Crowned Collider, Rook Overload (MCH) · Hollow Nozuchi (NIN) | Wirktext: „cannot be assigned to a hotbar"; der Begleiter oder ein Auslöser führt sie aus |
 | Limit Breaks | je Job drei | ohne Wirktext im Datensatz; RSR wirkt den Limit Break der vollen Leiste nur ohne anderen Spieler in der Gruppe, über die Stufe, die das Spiel nennt, nicht über die Aktion je Job („Use the Limit Break when no other player is in the party", ab Werk an; Konzept 03, „Limit Break allein“, A628) |
-| Hilfsaktionen | Rescue, Leg Graze, Foot Graze, das Ablegen der Tankhaltung (Release …) | Sie wirken auf Mitspieler oder die Gruppenlage (Rescue zieht einen Spieler, das Ablegen der Haltung gibt die Feindseligkeit ab). Nicht automatisiert — Schluss aus der Wirkung, kein Beleg für eine Absicht. Sleep und Repose wirkt RSR, um ein gegnerisches Wirken zu stoppen (Konzept 08, „Ein gegnerisches Wirken stoppen“). Dissolve Union gehört nicht dazu: Der Gelehrte löst damit seine Verbindung über der Schwelle seiner Einstellung und vor Living Dead (A324) |
+| Hilfsaktionen | Rescue, Leg Graze, Foot Graze, das Ablegen der Tankhaltung (Release …) | Sie bringen ohne Sonderlage weder Schaden noch Heilung noch Schutz: Rescue zieht einen Spieler, das Ablegen der Haltung gibt die Feindseligkeit ab, Leg Graze verlangsamt und Foot Graze bindet einen Gegner (nützlich nur, um sich von ihm abzusetzen). Nicht automatisiert — Schluss aus der Wirkung, kein Beleg für eine Absicht. Sleep und Repose wirkt RSR, um ein gegnerisches Wirken zu stoppen (Konzept 08, „Ein gegnerisches Wirken stoppen“). Dissolve Union gehört nicht dazu: Der Gelehrte löst damit seine Verbindung über der Schwelle seiner Einstellung und von einem Tank unter Living Dead, solange RSR dessen Heilung für den Auslöser zurückhält: Die Feenverbindung heilt fortlaufend und unterliefe die Rückhaltung (A306, A324) |
 | **Knopfwechsel gesperrt** | Detonator (MCH) | `WildfirePvE` führt Wildfire als `StatusProvide` und schließt den gewechselten Knopf aus (`ModifyWildfirePvE`: `!DetonatorPvEReady`); Wildfire zündet mit allen Stapeln von selbst. Siehe „Wo eine Aktion einen Status aufhebt" |
 
 Improvised Finish (DNC) sperrt `ImprovisationPvE` ebenso: Es führt Improvisation als `StatusProvide` und verweigert
@@ -79,6 +79,13 @@ Baums, sondern quer dazu. Die Matrix zeigt es; eine Entscheidung verlangt es nic
 | RSR | Basisrotation (`Modify…`: `StatusNeed`, `StatusProvide`, `ComboIds`, `ActionCheck`) und Standardrotation | StatusNeed · ComboIds · ActionCheck liest · Regel prüft (Bedingung derselben oder einer umschließenden Abfrage) · Regel sperrt vorher (frühere Abfrage derselben Methode, die ohne Wirken zurückkehrt) |
 | Zeit und Wechselwirkung | Wirktexte; die Aktionssperren am Anfang der GCD- und Fähigkeitswahl und die Bewegungssperren (`Configs`) | Art (Abwehr, Heilung, Angriff, sonstige) · Kanal und die RSR-Sperre, die ihn hält · hebt Status auf · nicht nutzbar unter Status · Verlängerung mit Obergrenze · Stapel · Umschalten · Ressource erzeugt und verbraucht · Kreisläufe · leere Werte im Wirktext |
 
+*Abweichung der erzeugten Matrix:* Für die Kanäle, die RSR nach der allgemeinen Regel hält (Flamethrower, Apokalypsis,
+Chelonian Gate; Abschnitt „Wo Angriff die Abwehr beendet: die Kanäle“), schreibt die Matrix „keine Aktionssperre: RSRs
+nächste Aktion beendet ihn“; sie kennt nur die Sperren je Job (`PldlockCasting`, `AstlockCasting`). Phantom Flurry
+(Blaumagier) fehlt in ihrer Kanalliste: Sein Wirktext lautet „Effect ends upon using an action other than Phantom Flurry
+or moving“ und fällt nicht unter die Formel, an der die Matrix Kanäle erkennt. Wer die Matrix liest, erhält für vier
+Kanäle eine falsche Sperre (TODO, „Aktionsmatrix: gehaltene Kanäle ohne Sperre, Phantom Flurry fehlt“).
+
 **Nutzung je Aktion:**
 - *direkt*: gewirkt — `CanUse` mit echtem Ausgabeziel (`out act`, `out var act`) oder als die
   auszuführende Aktion zurückgegeben (`return X;`, `act = X`) — in der Standardrotation, in der
@@ -111,8 +118,8 @@ Wirktext steht (Divine Cataract, White Death), und `BlueMageRotation` verlangt i
 
 ## Grenzen, bewusst hingenommen
 
-- **Keine Stufenangaben im Datensatz.** Ob eine Aktion unter Stufensynchronisation fehlt, ist hier
-  nicht erkennbar. Die Ausbauketten zeigen nur, dass der Griff auf der Grundaktion liegt (Konzept 05).
+- **Keine Lernstufen im Datensatz** (die Charakterstufe, ab der eine Aktion verfügbar ist). Ob eine Aktion unter
+  Stufensynchronisation fehlt, ist hier nicht erkennbar. Die Ausbauketten zeigen nur, dass der Griff auf der Grundaktion liegt (Konzept 05).
 - **Ein Parameter wird nicht verfolgt.** Wirkt eine Hilfsmethode eine Aktion, die sie als Parameter bekommt
   (`action.CanUse(out act)`), zählt der Aufruf mit dieser Aktion nicht als Wirken; eine lokale Variable gilt je Methode.
 - **Bedingungen über Eigenschaften oder Hilfsmethoden werden nicht verfolgt.** `InTwoMIsBurst`,
@@ -148,14 +155,15 @@ markiert.
 
 ### Wo Angriff die Abwehr beendet: die Kanäle
 
-Drei Schutzaktionen sind Kanäle — „Effect ends upon using another action or moving". Jede weitere
-Aktion beendet sie, auch ein Angriff. RSR wirkt nach jeder Aktion sofort die nächste; ohne Sperre
+Vier Schutzaktionen sind Kanäle — „Effect ends upon using another action or moving". Jede weitere
+Aktion beendet sie, auch ein Angriff. Chelonian Gate (Blaumagier) hält RSR nach der allgemeinen Regel („Ein Kanal, den
+eine weitere Aktion beendet, hält RSR, solange er nützt“); die übrigen drei stehen in der Tabelle. RSR wirkt nach jeder Aktion sofort die nächste; ohne Sperre
 beendet es seinen eigenen Kanal also mit dem nächsten GCD oder der nächsten Fähigkeit.
 
 | Aktion | Was der Kanal trägt (Wirktext) | Was nach dem Abbruch bleibt | RSR-Sperre (Voreinstellung) |
 |---|---|---|---|
 | Passage of Arms (Paladin) | Blockrate 100 %, Gruppe im Kegel hinter ihm nimmt 85 % Schaden, 18 s | nichts | `PldlockCasting` (an): hält GCD und Fähigkeiten, solange der angekündigte Treffer aussteht (`DataCenter.AreaHitPending`). `PosPassageOfArms` (an) sperrt Bewegung, nur mit `PoslockCasting` (aus) |
-| Collective Unconscious (Astrologe) | Ring 18 s, darin Wheel of Fortune (Regen) fortlaufend | Minderung −10 % für 10 s, als Zusatzeffekt beim Wirken vergeben (Schluss aus dem Textaufbau, Status 849 ist eigener Status) | `AstlockCasting` (aus), gebaut wie beim Paladin; Bewegungssperre `PosCollectiveUnconscious` (an), nur mit `PoslockCasting` (aus) |
+| Collective Unconscious (Astrologe) | Ring 18 s, darin Wheel of Fortune (Regen) fortlaufend | Minderung −10 % für 10 s, als Zusatzeffekt beim Wirken vergeben; sie bleibt nach dem Abbruch (The Balance, Astrologian Skills Overview, gelesen 17.12.2026: „If you use CU and cancel it instantly, you’ll have ten seconds of mitigation“). Der Wirktext trennt es nicht, und die drei Status 847 bis 849 heißen gleich; 849 ist die Minderung („Damage taken is reduced“) | `AstlockCasting` (aus), gebaut wie beim Paladin; Bewegungssperre `PosCollectiveUnconscious` (an), nur mit `PoslockCasting` (aus) |
 | Improvisation (Tänzer) | Stapel Rising Rhythm alle 3 s bis 4; Regen 15 s | Regen (Schluss aus dem Textaufbau) | keine Aktionssperre; Bewegungssperre `PosImprovisation` (an), nur mit `PoslockCasting` (aus) |
 
 **Im Kampf:**
@@ -216,15 +224,18 @@ Ticks oder Sekunden Minderung.
 Bewegt sich der Spieler, endet der Kanal ohnehin; RSR sperrt seine Bewegung nur mit „Lock movement while casting" (ab
 Werk aus) und dem Haken beim jeweiligen Kanal (ab Werk an; wann sie nachgibt: Konzept 03, „Bewegungssperre beim Wirken und
 die KI von BossMod"). Meditate (Samurai) wirkt RSR nur in der Pause. Dort beendet ihn jede Abwehr oder Heilung, die
-ohne Gegner in Reichweite fällt: die eigene Heilung (Second Wind, Bloodbath), Tengentsu und Third Eye
-bei angekündigtem Treffer auf ihn oder eigener niedriger Gesundheit. Sicherheit vor Kenki — so gewollt.
+ohne Gegner in Reichweite fällt: die eigene Heilung (Second Wind), Tengentsu und Third Eye
+bei angekündigtem Treffer auf ihn oder eigener niedriger Gesundheit. Sicherheit vor Kenki — so gewollt. Bloodbath
+wandelt nur ausgeteilten körperlichen Schaden in LP („Converts a portion of physical damage dealt into HP“, 20 s) und
+bringt ohne Gegner in Reichweite nichts; fällt es dort, beendet es Meditate ohne Nutzen und fehlt danach 90 s. Das gilt
+für jeden Nahkämpfer: Bloodbath lohnt nur, wo in seinen 20 s getroffen wird (TODO, „Blutbad ohne Gegner in Reichweite“).
 Die Rückhaltung von Abwehr im Burst steht in Konzept 08, „Die Abwehrsperren".
 
 ### Wo eine Aktion einen Status aufhebt
 
 | Aktion | hebt auf | Wie RSR damit umgeht |
 |---|---|---|
-| Shake It Off (Krieger) | Thrill of Battle, Damnation, Bloodwhetting | Vollständig laut offiziellem Job-Guide (27.09.2026): „Dispels Thrill of Battle, Damnation, and Bloodwhetting, increasing damage absorbed by 2% for each effect removed"; der Wirktext im Repository blendet die stufenabhängigen Namen aus („Dispels Thrill of Battle and increasing…"). Auf niedrigerer Stufe Vengeance statt Damnation — so prüft es WrathCombo; Raw Intuition vor Bloodwhetting ist ein Schluss aus den Ausbauketten. RSR wägt die Aufhebung je Weg ab: Die Einzelheilung wartet, solange Damnation, Vengeance oder Bloodwhetting liegt; die Flächenabwehr wartet nur, solange Damnation (Vengeance) für einen Tankbuster auf ihn liegt, der vor ihrem Ende landet; beide warten, solange der Tankbuster-Plan einen dieser Status braucht. Thrill of Battle hält keinen Weg auf — die Barriere bemisst sich an der erhöhten Maximalgesundheit (The Balance). Regeln und Gründe: Konzept 09, „Krieger: die übrige Abwehr", Regel 6 |
+| Shake It Off (Krieger) | Thrill of Battle, Damnation, Bloodwhetting | Vollständig laut offiziellem Job-Guide (27.09.2026): „Dispels Thrill of Battle, Damnation, and Bloodwhetting, increasing damage absorbed by 2% for each effect removed"; der Wirktext im Repository blendet die stufenabhängigen Namen aus („Dispels Thrill of Battle and increasing…"). Auf niedrigerer Stufe Vengeance statt Damnation — so prüft es WrathCombo; Raw Intuition vor Bloodwhetting ist ein Schluss aus den Ausbauketten. RSR wägt die Aufhebung je Weg ab: Die Einzelheilung wartet, solange Damnation, Vengeance oder Bloodwhetting liegt – Raw Intuition fehlt darin, auf Stufe 68 bis 81 nimmt sie dem Krieger dessen Rest (Konzept 09, „Abschütteln hebt Glieder auf (K1)“, offen mit Preis); die Flächenabwehr wartet nur, solange Damnation (Vengeance) für einen Tankbuster auf ihn liegt, der vor ihrem Ende landet; beide warten, solange der Tankbuster-Plan einen dieser Status braucht. Thrill of Battle hält keinen Weg auf — die Barriere bemisst sich an der erhöhten Maximalgesundheit (The Balance). Regeln und Gründe: Konzept 09, „Krieger: die übrige Abwehr", Regel 6 |
 | Tempera Grassa (Pictomancer) | Tempera Coat | Zweck der Aktion; RSR wandelt nur bei angekündigtem Flächentreffer oder in den letzten zwei GCDs von Tempera Coat |
 | Meisui (Ninja) | Shadow Walker | Zweck der Aktion. RSR wirkt es nur, während Trick Attack (Kunai's Bane) abkühlt, und dann, wenn (a) Ten Chi Jin bereit ist — dessen Abfolge endet mit Suiton, das Shadow Walker neu gibt (Wirktext) —, (b) Shadow Walker in zwei GCDs endet oder (c) Trick Attack nicht in 19 s bereit ist und Ten Chi Jin abkühlt |
 | Detonator (Machinist) | Wildfire | RSR wirkt ihn nie; Wildfire zündet mit allen Stapeln von selbst. `ModifyWildfirePvE` schließt den gewechselten Knopf aus, weil `WildfirePvE` sonst in den letzten zwei GCDs von Wildfire (Sperrlücke von `StatusProvide`, siehe „Was die Matrix enthält") als Detonator hinausginge und die übrigen Stapel abschnitte. Nicht gebaut: Detonator vor dem Tod des Ziels — ob die Ladung dann verfällt, nennt keine Quelle (geprüft 02.10.2026: Job-Guide, consolegameswiki „Wildfire“, The Balance); WrathCombo wirkt Detonator ebenfalls nicht |
@@ -325,14 +336,15 @@ Burst freischaltet („… Ready upon executing …“), gegen die eigenen Burst
 und GCDs zwischen Beginn und Ende des eigenen Burst-Status (beim Debuff auf dem Gegner: des eigenen auf diesem Ziel),
 dazu die Regeln des xivanalysis-Katalogs (Stand deb2253, 08.11.2026), die ein Mitschnitt messen kann: DoT-Erneuerung
 vor der Zeit, Life Surge, Infuriate auf Nascent Chaos, Formless Fist.
-- *Umfang:* 21 von 23 Jobs mit Burstfenster gemessen (Weiser hat keinen Burst-Status; Blaumagier kommt nicht vor; der
+- *Umfang:* 20 von 23 Jobs mit Burstfenster gemessen (Weiser hat keinen Burst-Status; Blaumagier kommt nicht vor; der
   Beastmaster ist nicht ausgewertet); DoT-Erneuerung bei allen 13 DoTs in den Mitschnitten.
 - *Voll:* Fight or Flight (3 × 8 GCDs mit allen Pflichtaktionen), No Mercy (3 × 8), Delirium (5 × 3), Lance Charge,
   Technical Finish, Starry Muse, Reawakened, Divination, Chain Stratagem.
 - *Nur scheinbar unvollständig:* Primal Wrath fällt einen GCD nach dem Ende von Inner Release, Bloodfest eine
   Sekunde vor No Mercy (beide 60 s), Battle Voice und Radiant Finale zwei Sekunden vor Raging Strikes, wie The Balance
-  sie ordnet; Tenri Jindo, Zesho Meppo, Phantom Kamaitachi und Brotherhood folgen 120- und 90-s-Abklingzeiten und
-  fallen in jedes zweite 60-s-Fenster; Gluttony geht nach dem doppelten Enshroud, nicht im Enshroud.
+  sie ordnet; Tenri Jindo, Zesho Meppo und Brotherhood folgen 120-s-Abklingzeiten und fallen in jedes zweite
+  60-s-Fenster; Phantom Kamaitachi folgt Bunshin (90 s) und erreicht mit seinen 45 s Bereitschaft zwei von drei
+  Fenstern (Einsätze bei 0, 90, 180 s treffen die Fenster bei 0, 120 und 180 s, das bei 60 s nicht); Gluttony geht nach dem doppelten Enshroud, nicht im Enshroud.
 - *Rotmagier:* Manafication 43 bis 63 s vor Embolden an der Puppe – die Puppe fiel nach 24 bis 44 s, und
   `HoldCostsUse` gab sie frei, weil das Warten einen Einsatz gekostet hätte. Richtig nach The Balance („Align with
   Embolden only if you're sure you won't lose a use“).
@@ -367,7 +379,7 @@ Pictomancer Tempera Grassa).
 
 **Wo eine Grenze bleibt:** Einige Statusbedingungen sind keine Proc-Verbraucher, sondern „nur unter dem
 Buff". Retrace (Schwarzmagier) versetzt Ley Lines und lohnt nur, wenn der Kreis den nächsten GCD
-überdauert; diese Grenze steht in seinem `ActionCheck`. Upheaval (Krieger, braucht Surging Tempest)
+überdauert; diese Grenze steht in seinem `ActionCheck`. Upheaval (Krieger; die Basisrotation verlangt Surging Tempest, der Wirktext nicht)
 geht sofort los und trifft unter dem Buff, solange er liegt; keine Grenze nötig.
 
 **Betroffen:** alle Jobs (Endnutzer), jede abgeleitete Rotation mit `StatusNeed` (Paketnutzer),
@@ -469,7 +481,11 @@ Rückfall-Horizont die Wirkzeit deckt, prüft die Liste nicht; das steht je Fall
 
 **Bewusst so, mit Grund:** *Barde:* Soul Voice bleibt bis zu 25 s bei der Schwelle „Soul Voice Threshold
 for Apex Arrow" (ab Werk 100), wenn Battle Voice kommt — Apex Arrow im Burst ist mehr wert als der
-Überlauf (Schluss aus dem Regelaufbau).
+Überlauf. Rechnung: Soul Voice wächst je Repertoire um 5, Repertoire kommt zu 80 % [Schätzung: alle 3 s]; in 25 s
+verfallen so rund 33 Punkte, bei 7 Potenz je Punkt (Apex Arrow 140 bei 20 bis 700 bei 100) rund 230 Potenz. Dagegen
+treffen Apex Arrow (700) und Blast Arrow (700) unter Raging Strikes (+15 %), Radiant Finale (bis +6 %) und Battle Voice
+(+20 % direkter Treffer [Schätzung: rund +5 % Schaden]) – rund 28 % auf 1400, rund 390 Potenz. Halten gewinnt rund 160
+Potenz je Burst [Schätzung: die Ticks und der Wert des direkten Treffers sind nicht aus Wirktexten].
 
 **Dunkelritter, Blut für den Burst:** Bloodspiller und Quietus fallen unter Delirium, im
 Zwei-Minuten-Fenster (`InTwoMIsBurst`) oder über 70 Blut; sonst wird Blut aufgespart (`UseBlood`).
@@ -519,7 +535,7 @@ seltener — holt diese Jobs in die Bearbeitung (A162).
 
 **Das Ende der Gruppe (A591).** Was eine Aktion über ihre Laufzeit einbringt – eine Beschwörung, ein Buff, eine
 Unverwundbarkeit, ein Kanal –, lohnt nur, solange es etwas zu treffen gibt.
-- **Stufe „alle":** die *Restzeit der Gruppe* (`DataCenter.PackTimeToKill`): die LP aller Gegner im Kampf geteilt durch
+- **Stufe „alle":** die *Restzeit der Gruppe* (`DataCenter.PackTimeToKill`): die LP aller Gegner in der Gegnerliste (im Kampf, in Reichweite und Sicht wie für die Zielwahl) geteilt durch
   ihren gemeinsamen LP-Verlust je Sekunde (Anteil je Sekunde mal maximale LP aus der LP-Historie, `TimeToKillTracker`).
   Das ist die Zeit, bis der letzte fällt, wenn der eigene Schaden und der der Gruppe nach jedem Fall auf die übrigen geht.
   Unbekannt, solange kein Gegner einen gemessenen Verlust hat; dann lässt jeder Leser die Aktion ohne diese Prüfung durch.
@@ -587,8 +603,12 @@ die übrigen nennt der Abgleich mit Grund. Weniger Schaden aus einer Sicherheits
 gegenteil“; A950, abgeschlossen A967). Ein Unterschied in Potenz über den Kampf entsteht nur dort, wo eine Regel von
 RSR von der des Guides abweicht oder der Code anders spielt, als seine Regel sagt. Beides ist je Job geprüft:
 - *Regeln:* jede Regel jedes Kampfjobs gegen The Balance (Tabellen dieses Abschnitts). Wo sie abweicht, ist sie mit
-  einem Modell gerechnet und so gebaut, dass sie in keinem gerechneten Fall hinter The Balance liegt: Samurai (A962,
-  spielt wie The Balance), Monk (A963, gleichauf im Mittel, Solar-Folge nie darunter), Maschinist (A964, Wildfire ohne
+  einem Modell gerechnet und so gebaut, dass sie in keinem gerechneten Fall hinter The Balance liegt, mit einer Ausnahme beim Monk: Samurai (A962,
+  spielt wie The Balance), Monk (A963: die Solar-Folge von The
+  Balance ist übernommen und liegt in keinem der 156 gerechneten Fälle darunter, +0,02 bis +0,08 %; den späten Einschub von
+  Riddle of Fire und Perfect Balance vor Riddle of Fire übernimmt RSR nicht – im Mittel −0,003 %, in 12 Fällen bis 0,28 %
+  Abstand mit wechselndem Vorzeichen über die Kampflänge, nur bei GCD 1,97 s; dort liegt RSR in einzelnen Fällen hinter
+  The Balance), Maschinist (A964, Wildfire ohne
   Full Metal Field nie darunter), Rotmagier (A966, nie unter The Balance, +0,13 % im Mittel). Ohne Abweichung ist der
   Unterschied durch die Bauart null; ein Modell gleicher Regeln rechnete nichts Neues.
 - *Bewusst abweichend, seine Regeln:* Weiser, Phlegma (fremde Buffs kein tragender Grund); Gapcloser als Schaden nur
@@ -647,7 +667,9 @@ Sekundentakt") und löst die GCD-Abklingzeit aus; jede andere Aktion, Bewegung u
   Rest.
 - *Warum ab 2:* Modell (`machinist_balance_model.py`, Job-Guide 7.5): je GCD-Zeit 300 Potenz je Gegner. Auf einem
   Gegner verliert er gegen die Heated-Kombination (320), auf zwei bringt er 600 gegen 320 – mit dem Wert von Heat und
-  Batterie, die der Füller einbringt, 596: gleichauf. Ab drei liegt er auch dann vorn (900 gegen 848, gegen Scattergun).
+  Batterie, die der Füller einbringt, 596: gleichauf. Die Werte: Batterie 266 Potenz je 10 (The Balance); Heat das, was
+  Hypercharge daraus macht – 50 Heat kaufen fünf Blazing Shots (oder Auto Crossbow, wo er gewinnt) in der Zeit dreier
+  Füller-GCDs, also rund 25 Potenz je Punkt auf einem Gegner, 37 auf zwei, 46 auf drei, 51 auf vier. Ab drei liegt er auch dann vorn (900 gegen 848, gegen Scattergun).
   The Balance: „If gauge is not usable, beats filler on 2+". Beide Lesarten von „gauge is not usable" – die Leiste ist
   gerade nicht ausgebbar, oder was der Füller einbringt, wird nicht mehr ausgegeben – ergeben dieselbe Zahl. Mit der AoE-Zahl 6
   („Beats Air Anchor (incl. battery) on 6+") käme er bei RSR nie zum Zug (A380).
@@ -660,9 +682,14 @@ Sekundentakt") und löst die GCD-Abklingzeit aus; jede andere Aktion, Bewegung u
   er selbst wirft.
 - *Abweichung von The Balance:* Der Guide nennt 11 s als Fenster ohne Herleitung; RSR rechnet ab dem Druck mit der
   angegebenen Dauer (10 s). Wird eine der großen Abklingzeiten genau in dieser letzten Sekunde bereit, kommt sie bis zu
-  einer Sekunde später. Reassemble, Double Check und Checkmate wartet die Regel nicht ab: Der Guide nennt sie nicht, und
-  ein Drittel einer Ladung, das an der vollen Leiste verfällt (rund 60 Potenz je Aktion), wiegt weniger als der Kanal ab
-  drei Gegnern gewinnt. Auf zwei Gegnern mit nutzbarer Leiste wöge es mehr; dort liegen die Ladungen aber selten voll,
+  einer Sekunde später. Reassemble, Double Check und Checkmate wartet die Regel nicht ab; der Guide nennt sie nicht.
+  Liegen Double Check und Checkmate mit voller Ladung, verfällt in den 10 s je Aktion ein Drittel einer Ladung. Beide
+  treffen das Ziel mit 180 und jeden weiteren Gegner im Umkreis mit 30 % weniger: Auf drei Gegnern verfallen je Aktion
+  144 Potenz, zusammen 288 – mehr als die 208, die der Kanal dort in vier GCD-Zeiten gewinnt (900 gegen 848). Ab vier
+  Gegnern gewinnt der Kanal (1200 gegen 1026, 696 gegen 372). *Offen, mit Preis* (TODO, „Maschinist: volle Ladungen von
+  Doppelschach und Schachmatt verfallen im Flammenwerfer“): Konstruktion: Liegt eine der beiden mit voller Ladung, geht
+  sie im Weave vor dem Druck des Kanals; Preis: eine Ladung fällt früher, gegebenenfalls außerhalb eines Buffs, statt zu
+  verfallen. Auf zwei Gegnern mit nutzbarer Leiste wöge es mehr; dort liegen die Ladungen aber selten voll,
   weil `MCH_Reborn` beide bei eingeschaltetem Burst bis zur letzten Ladung verschießt. Während des Kanals wartet auch die Automatenkönigin; Batterie verfällt dabei nicht, weil der
   Kanal keine einbringt.
 - *Grenzen, bewusst hingenommen:* Der Halbwinkel des Kegels ist der, den die Zielwahl für alle Kegel nimmt (60°); das
@@ -675,7 +702,7 @@ Sekundentakt") und löst die GCD-Abklingzeit aus; jede andere Aktion, Bewegung u
 |---|---|---|---|
 | Opener | Reassemble vor dem Pull, Air Anchor zum Pull; Variante mit dem zweiten Drill nach dem Hypercharge-Fenster | Reassemble ab 4,75 s, Air Anchor bei 0,1 s, danach dieselbe Folge | deckt sich mit der Variante (Modell, A342) |
 | Trank im Opener | 2 s vor dem Pull; „much prefer a 2 minute pot if possible" (Patch 7.3, A780) | im Countdown ab 1 s, mit „Use AirAnchor at 1 second remaining on countdown" (ab Werk aus) ab 1,5 s, nur mit Burst an; im Kampf unter Wildfire; über `UseBurstMedicine` mit der Tinkturregel aller Jobs (Konzept 03, „Opener oder später“: beim Maschinisten trennt die Messung die Fenster nicht, also der Opener, der nie weniger Tränke bringt; in einem noch nicht geschafften Kampf wartet er, A780) | Ob 1 s Air Anchor verzögert, hängt an der Animationssperre des Tranks, die keine der Quellen nennt; nicht geändert. Den 2-Minuten-Trank stützt keine Messung (A781) |
-| Hypercharge vor einem Werkzeug | nicht, wenn Air Anchor, Drill oder Chain Saw in unter 8 s bereit wird (drei GCDs Überhitzung, 7,5 s) | `ToolChargeSoon`: dieselben 8 s; bei Drill erst, wenn beide Ladungen voll würden | deckt sich; Drill hat zwei Ladungen, verloren geht erst eine volle |
+| Hypercharge vor einem Werkzeug | nicht, wenn Air Anchor, Drill oder Chain Saw in unter 8 s bereit wird (fünf Überhitzungs-GCDs zu 1,5 s, 7,5 s) | `ToolChargeSoon`: dieselben 8 s; bei Drill erst, wenn beide Ladungen voll würden | deckt sich; Drill hat zwei Ladungen, verloren geht erst eine volle |
 | Scattergun | ab 3 Gegnern | AoE-Zahl 3 | deckt sich |
 | Scattergun mitten in der Heated-Kombination | – | Scattergun steht vor den Kombischritten und bricht die Kombination (Spielblatt: `PreservesCombo` falsch; Drill, Air Anchor, Chain Saw, Auto Crossbow und Blazing Shot halten sie). Steigt die Zahl mitten in der Kombination auf drei, fällt der Abschluss weg | Ob der Abschluss bei genau drei Gegnern mehr bringt (Heated Clean Shot 420 und 10 Batterie gegen 3 × 130 und 5 Heat mehr), hängt am Wert von Batterie und Heat, den kein Tooltip nennt – mit dem Batteriewert von The Balance gewinnt der Abschluss, ohne ihn und mit einem Wert für Heat Scattergun; dieselbe Lage wie bei Bioblaster. Nicht gebaut. Daedalus hält die Flächenreihe nach dem Erreichen 3 s fest (`DamageModule`, c4a788f, gegen Schwanken seiner Zählung im 12-Yalm-Kreis): Das hielte Scattergun auf zwei Gegnern (260) statt der Einzelzielreihe; RSR zählt je Aktion die Ziele in ihrer Gestalt. Nicht übernommen (A593) |
 | Gauss Round, Ricochet bei vollen Ladungen | – | Bei voller Ladung geht eine sofort, damit die Abklingzeit läuft | deckt sich; Daedalus übernahm die Regel von RSR („RSR AttackAbility", `ShouldKickstartCharge`) |

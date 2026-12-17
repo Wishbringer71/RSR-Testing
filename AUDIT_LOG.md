@@ -33846,6 +33846,49 @@ Crucible-Last ohne Herleitung“.
   Beschwörer Physick); `archive.py show A173`, `A475`, `A496`, `A1047` bis `A1050`; Konzept 01 („Dangerous areas“),
   Konzept 08 (Streckungsbaustein, „Gespeichertes Wissen“), Konzept 09 („Ein Marker ohne Wirken“).
 
+### A1116 · Alle Konzepte einzeln auf Fehler geprüft, Schritt 1: Konzept 14, 1. Teil (17.12.2026)
+
+Erster Teil von Konzept 14 (Auftrag bis AoE-Schwellen und Dragoon, Viper), ohne Code. 18 Befunde des Prüfberichts, an
+der Quelle nachgeprüft: 16 berichtigt, einer schon erledigt (die Regel für Voreinstellungen steht mit Inhalt da), bei
+einem die Herleitung widerlegt und nur die Lücke geschlossen; 0 hoch, 5 mittel, 13 niedrig. Neu im TODO unter Defekte:
+„Krieger: Einzelheilung mit Abschütteln hebt Urinstinkt auf“, „Blutbad ohne Gegner in Reichweite“, „Aktionsmatrix:
+gehaltene Kanäle ohne Sperre, Phantom Flurry fehlt“; unter offener Arbeit: „Maschinist: volle Ladungen von Doppelschach
+und Schachmatt verfallen im Flammenwerfer“.
+
+- *Mittel:*
+  - Flammenwerfer: Der Verfall von Doppelschach und Schachmatt war mit dem Einzelzielwert gerechnet (rund 60 Potenz je
+    Aktion). Beide treffen jeden Gegner im Umkreis; auf drei Gegnern verfallen 288 Potenz gegen 208, die der Kanal dort
+    gewinnt, ab vier gewinnt der Kanal (696 gegen 372). Offen mit Preis: eine volle Ladung im Weave vor dem Kanal.
+  - Flammenwerfer: Die Werte von Heat und Batterie hinter 596 und 848 standen nicht da. Der Prüfbericht leitete aus
+    ihnen einen Batteriewert von rund 141 je 10 ab, gegen 266 aus The Balance; die Ableitung hält nicht, weil das Modell
+    den Wert von Heat je Gegnerzahl rechnet (25, 37, 46, 51 Potenz je Punkt auf einem bis vier Gegnern) und die Batterie
+    mit 266 je 10. Die Werte stehen jetzt im Konzept.
+  - Monk: „in keinem gerechneten Fall hinter The Balance“ hält nicht; die nicht übernommenen Teile liegen in 12 Fällen
+    bis 0,28 % mit wechselndem Vorzeichen (A963). Berichtigt, als Ausnahme benannt.
+  - Abschütteln hebt auf Stufe 68 bis 81 Urinstinkt auf (Schluss aus den Ausbauketten), die Einzelheilung wartet aber
+    nur bei Verdammnis/Rachsucht oder Urimpuls; so auch in Konzept 09. Defekt, offen mit Preis.
+  - Die erzeugte Matrix führt Flammenwerfer, Apokalypsis und Chelonian Gate mit „keine Aktionssperre“ und Phantom Flurry
+    nicht als Kanal, gegen den Abschnitt zur allgemeinen Kanalhaltung. Defekt des Generators, Schritt 3.
+- *Niedrig:* Blutbad heilt nicht selbst und bringt in der Pause nichts (Defekt für alle Nahkämpfer); Leg Graze und Foot
+  Graze wirken auf einen Gegner; 20 statt 21 von 23 Jobs (Widerruf C262); Upheaval verlangt Surging Tempest nur in der
+  Basisrotation; vier statt drei Schutzkanäle (Chelonian Gate); fünf Überhitzungs-GCDs zu 1,5 s statt „drei GCDs“;
+  Phantom Kamaitachi folgt Bunshin (90 s) und erreicht zwei von drei Fenstern; Barde: die Haltezeit von Soul Voice mit
+  Rechnung (rund 390 gegen 230 Potenz, Schätzung für Ticks und direkten Treffer); die bleibende Minderung von Numinosum
+  mit The Balance belegt statt mit dem Textaufbau; der Grund für das Lösen der Feenverbindung unter Living Dead (A306);
+  „Stufe“ in der Matrix ist die Stufe im Baum, nicht die Lernstufe; die Restzeit der Gruppe zählt die Gegnerliste.
+- *Für Schritt 3 vorgemerkt:* ob Blutbad ohne Gegner in Reichweite fällt; ob die Einzelheilung des Kriegers bei
+  Urinstinkt wartet; Generator der Aktionsmatrix (Kanalhaltung, Phantom Flurry); ob die Restzeit der Gruppe nur die
+  Gegnerliste zählt; ob Upheaval Surging Tempest verlangt.
+- *Quellen, am 17.12.2026 selbst gelesen:* xivapi v2 (wörtlich): Leg Graze 7554, Foot Graze 7553, Bloodbath 7542,
+  Upheaval 7387, Phantom Flurry 23288, Chelonian Gate 23273, Hypercharge 17209, Bunshin 16493 (Recast 90 s, Phantom
+  Kamaitachi Ready 45 s), Collective Unconscious 3613 und Status 847 bis 849, Double Check 36979 und Checkmate 36980
+  (180, 30 % weniger, drei Ladungen, 30 s), Flamethrower 7418, Scattergun 25786, Shake It Off 7388, Bloodwhetting 25751,
+  Heated-Kombination 7411 bis 7413, Apex Arrow 16496, Blast Arrow 25784 (700), Mage's Ballad 114, the Wanderer's Minuet
+  3559, Radiant Finale 25785, Raging Strikes 101, Battle Voice 118, Trait 287 (Soul Voice +5 je Repertoire); The Balance,
+  Astrologian Skills Overview (wörtlich per Abruf); `machinist_balance_model.py` gelesen und seine Funktionen
+  ausgerechnet, nicht geändert; `archive.py show A306`, `A324`, `A933`, `A963`; erzeugte Matrix `MCH.md`, `BLU.md`,
+  `AST.md`, `PLD.md`.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
@@ -34262,3 +34305,4 @@ geben den Stand vom 14.10.2026 wieder.
 | C259 | A603 (06.11.2026): ein DoT vor seiner Zeit lege seine MP je MP mindestens so gut an wie der Füller im Stand, solange R ≤ D/2 („MP nie schlechter angelegt als im Stand“) | Widerrufen in A1090: Die Bilanz ließ die MP des Füllers aus, der im Stand an die Stelle der ersparten Erneuerung tritt; bei gleichen MP kostet der frühe DoT immer die vollen MP eines GCD und bringt (D − R)/D eines Füllers, je MP also stets weniger als der Füller im Stand | Konzept 03, C6, „Ein DoT vor seiner Zeit“ |
 | C260 | A688 (11.11.2026): mit dem Höchstwert fielen beide Tablitauren „in rund 3,5 s, gut innerhalb von 8,7 s“ | Widerrufen in A1092: Die Zahl folgt aus den genannten Werten nicht; der Rest beider (höchstens 698 + 526 LP) fällt bei 570 LP/s in gut 2 s, bei 155 LP/s in knapp 8 s – beides innerhalb von 8,7 s | Konzept 03, „Tötungsregeln: zuerst, gemeinsam, erst danach“ |
 | C261 | A243 (02.10.2026): The Balance empfehle je Tankbuster „one of Rampart or your 40 % cooldown, plus your short cooldown“ | Widerrufen in A1107: Das Zitat steht in keinem der Basic Guides der vier Tanks (gelesen 17.12.2026); der Warrior Basic Guide ordnet Verdammnis allein unter „The 40s“ und Verdammnis mit Schutzwall unter „The 60s“ | Konzept 09, „Die Regeln je Fähigkeit, mit Grund“ |
+| C262 | A933 (19.11.2026): „21 von 23 Jobs mit Burstfenster gemessen“ (Weiser ohne Burst-Status, Blaumagier ohne Mitschnitt, Beastmaster nicht ausgewertet) | Widerrufen in A1116: Ohne die drei genannten sind es 20 von 23 | Konzept 14, „Dritter Durchgang: Inhalt der Burstfenster und Regeln von xivanalysis“ |

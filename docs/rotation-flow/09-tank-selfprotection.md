@@ -351,6 +351,12 @@ bis das Glied gedrückt ist oder der Plan es nicht mehr braucht (`HelpTakesNeede
 **Abschütteln hebt Glieder auf (K1):** Es hebt Rachsucht, Verdammnis, Urinstinkt, Urimpuls und Kampfrausch auf und kommt
 aus Einzelheilung und Flächenabwehr, die beide vom Zurückhalten frei sind (`WAR_Reborn.ShakeItOffTakesNeeded`).
 - Ein gedrücktes Glied, dessen Status noch nicht liegt, zählt wie ein liegendes.
+- *Urinstinkt (Stufe 68 bis 81):* Unter Stufe 82 hebt Abschütteln Urinstinkt statt Urimpuls auf (Schluss aus den
+  Ausbauketten; der Wirktext auf diesen Stufen ist nicht gelesen). Die Einzelheilung wartet nach der Tabelle nur bei
+  Verdammnis/Rachsucht oder Urimpuls; stufensynchron nimmt sie dem Krieger den Rest von Urinstinkt (−10 %, Heilung je
+  Waffenfertigkeit) für 2 % Barriere. *Offen, mit Preis* (TODO, „Krieger: Einzelheilung mit Abschütteln hebt Urinstinkt
+  auf“): Konstruktion: Die Einzelheilung wartet auch, solange Urinstinkt liegt; Preis: Die Heilung für ein Mitglied
+  unter 70 % kommt bis 6 s später.
 - Ist ein solches Glied gebraucht, hält Abschütteln auch bei Gefahr für die Gruppe zurück, **außer** der gemessene
   Raidwide tötet nach den Zahlen einen Heiler oder mehr als ein Mitglied (D2): Dann kostet er die Gruppe mehr als ein
   toter Tank. Tötet er genau einen Schadensausteiler, bleibt das Glied – ein toter Tank kostet meist den Kampf (Konzept
