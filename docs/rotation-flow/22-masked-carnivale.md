@@ -9,8 +9,11 @@ dieses Konzept aufbaut, stehen in `01-jobs.md`, Abschnitt „BLU". Ordnung der K
 
 Seine Frage (03.11.2026): ob ein Set vor dem Betreten so aus bekannten Zaubern optimiert werden kann, dass es die
 besten Gewinnchancen hat. RSR stellt den Satz aus Daten zusammen, die der Client schon liefert, und schreibt ihn nur auf
-seinen Klick ins Set (Abschnitt „Satz je Stufe aus den Stufenführern"). Seine Entscheidung: Für eine Stufe wählt er
-sein Set selbst; nach einer eigenen Änderung schreibt der Verbesserer nicht hinein (A510).
+seinen Klick ins Set (Abschnitt „Satz je Stufe aus den Stufenführern"). Für eine Stufe wählt der Spieler sein Set;
+RSR schreibt den Satz nur auf seinen Klick, und nach einer eigenen Änderung des Spielers schreibt der Verbesserer in
+dieser Sitzung nicht hinein, im Masked Carnivale nie. Grund (meine Ableitung, A510): Ein für die Stufe nach dem Element
+gewählter Zauber, etwa Wasserkanone gegen einen feuerschwachen Gegner, wäre für den Verbesserer ein ersetzbarer
+Füllzauber, und Schallwelle träfe dort womöglich einen immunen Gegner.
 
 - *Die Stufe:* Die Einweisung (`AgentAozContentBriefing`, FFXIVClientStructs b69073a) führt die gewählte Stufe
   (`SelectedContentIndex`), ihre Gegner je Akt (`AozArrangementData`) und die Wochenaufgaben mit Bedingungen. Das
@@ -50,17 +53,36 @@ Blue Academy (mage.blue) nötig oder empfohlen nennt, und schreibt sie auf „Ap
   Blue Academy nennt keine Lizenz. Zwei CI-Schritte halten das Lesen mit einem Selbsttest und jede Nummer gegen das
   Blatt `AozActionTransient`.
 - *Die Zauber im Spiel:* Nummer → `AozActionTransient` (Spalte Number) → `AozAction.Action`; gelernt heißt, wie beim
-  Verbesserer, freigeschaltet (`IsQuestUnlocked`). Je Punkt gilt der erste gelernte der genannten Zauber; bei einem
-  Füllzauber-Beispiel, das nicht gelernt ist, ein gelernter Zauber desselben Elements (`Action.Aspect`) und derselben
-  Abklinggruppe mit höchstens dessen Abklingzeit. Was keiner deckt, zeigt das Fenster als fehlend mit den Namen.
+  Verbesserer, freigeschaltet (`IsQuestUnlocked`). Je Punkt gilt der erste gelernte der genannten Zauber. Ist ein
+  Beispiel
+  („such as") nicht gelernt, deckt ein gelernter Zauber mit den Eigenschaften, die der Punkt nennt: bei einem
+  Füllzauber dasselbe Element (`Action.Aspect`), dieselbe Angriffsart (physisch oder magisch, `AttackType`), dieselbe
+  Abklinggruppe und höchstens dieselbe Wirkzeit; bei einer Art („A Stun spell") dieselbe Wirkung. Grund: Element 7 (ohne
+  Element) tragen physische und magische Zauber; Stufe 32 verlangt „Filler physical spell, such as Goblin Punch“, weil
+  man beim Kreisen um Goldor nur Sofortzauber wirkt, und Blutsauger (Magie, 2,0 s Wirkzeit) gehört zur selben Gruppe 58
+  (xivapi v2, `Action` 11395 und 34563, 17.12.2026). Stufe 12 verlangt „A Stun spell, such as Faze“; ein anderer
+  gelernter Stun deckt ihn. Was keiner deckt, zeigt das Fenster als fehlend mit den Namen. *Offen, mit Preis* (TODO,
+  „Masked Carnivale: Ersatz für ein Beispiel nur nach Element und Abklinggruppe“): Konstruktion: Der Generator liest
+  „physical“, „magic“ und die Art des Punkts, die Deckung prüft
+  Angriffsart, Wirkzeit und Wirkung; Preis: ein Punkt, dessen Art der Generator nicht kennt, deckt nur der genannte
+  Zauber.
 - *Die Stufe:* der Eintrag, den die Einweisung gewählt hat (`AozContentData.SelectedContentIndex`, als Stufe Index + 1
   gelesen – ein Schluss), mit dem Namen der Stufe aus `ContentFinderCondition` (Inhaltstyp Masked Carnivale, nach
   Inhalt geordnet) in der Sprache des Clients, damit ein Fehlgriff neben dem Namen der Einweisung sichtbar ist; zwei
   Knöpfe wechseln die Stufe.
 - *Schreiben:* auf „Apply", außerhalb des Kampfes, nicht zwischen Gebieten, ein Platz je Bild über
   `AssignBlueMageActionToSlot` mit Rücklesen, wie der Verbesserer. Nötige Zauber zuerst, dann empfohlene; was schon im
-  Set steht, bleibt, wo es steht. Erst freie Plätze, dann Plätze, deren Zauber kein Punkt der Stufe nennt, vom
-  letzten Platz an rückwärts (die vorderen Plätze trägt meist sein eigenes Gerüst). Lehnt das Spiel einen Platz ab,
+  Set steht, bleibt, wo es steht. Erst freie Plätze, dann Plätze, deren Zauber weder ein Punkt der Stufe noch
+  das Grundset der Grundlagenseite nennt, vom letzten Platz an rückwärts. Das Grundset ist das Minimum jeder Stufe:
+  Äther-Mimikry (Heiler), ein Heilzauber, ein magischer und ein physischer Füllzauber, Spucksardine (Blue Academy,
+  „Basics“,
+  „At minimum you should have these on your bar“; „If a stage requires specific spells it will be mentioned on its
+  guide page“). Grund: Die Führer setzen das Grundset voraus und nennen es nicht; ersetzte „Apply“ etwa auf Stufe 30
+  bei vollem Set Vitakupo, fehlte gegen Siegfried die Heilung. Das Fenster nennt vor „Apply“ jeden Zauber, der ersetzt
+  würde. *Offen, mit Preis* (TODO, „Masked Carnivale: „Apply“ kann das Grundset ersetzen“): Konstruktion: wie
+  beschrieben, je Art des Grundsets bleibt der erste
+  Zauber im Set geschützt; Preis: bei einem vollen Set aus Grundset und Punkten bleibt ein Punkt ohne Platz, und das
+  Fenster sagt es. Lehnt das Spiel einen Platz ab,
   hält das Schreiben mit einer Meldung im Fenster an. Der Verbesserer sieht die Änderung als die des Spielers und
   schreibt in dieser Sitzung nichts mehr hinein (A510) – das Set für die Stufe bleibt stehen.
 - *Im Kampf:* Er öffnet die Einweisung für Stufe 26, das Fenster nennt Exuviation und Eerie Soundwave als nötig,
@@ -89,7 +111,16 @@ im Kampf bei der Wahl des Füllzaubers, vor dem Kampf im Satz der Stufe.
   Bedingung der gleichen Wirkzeit: Ein doppelter Treffer wiegt den kleineren Webraum auf (Wasserkanone 400 in 2,5 s
   gegen 210; der Preis ist eine Fähigkeit, die einen GCD später gewoben wird). Gegen Zipacna geht Wasserkanone, gegen
   den Marshmallow ein gelernter Eiszauber im Set. Die Immunitätssperre liest Element und Angriffsart; ihr Text
-  („immune to that aspect") meint den Zweck, keine Wirkung auf einen immunen Gegner zu verschwenden.
+  („immune to that aspect") meint den Zweck, keinen Schaden an einen immunen Gegner zu verschwenden. Eine Aktion, deren
+  Zweck eine Wirkung ohne Schaden ist – die Unterbrechung durch Spucksardine (Stich, xivapi v2 `Action` 11423) –, sperrt
+  sie nicht, solange der Gegner für diese Wirkung anfällig ist; das Fenster nennt bei einem Unterbrechungspunkt keine
+  Immunität gegen die Angriffsart. Grund: Die Schleime der Stufe 2 und Guimauve (Stufe 9) sind gegen Hieb, Stich und
+  Schlag immun und für Unterbrechung anfällig, und ihre Führer lassen Golden Tongue mit Spucksardine unterbrechen
+  (Führer 02 und 09, 0f5aaf1). Ob das Spiel einen stichimmunen Gegner unterbricht, ist unbelegt; die Führer setzen es
+  voraus (tragende Annahme; Messweg: Zähler der Unterbrechungen gegen ein Ziel, das gegen Stich immun ist). *Offen,
+  mit Preis* (TODO, „Masked Carnivale: Immunitätssperre sperrt Spucksardine gegen stichimmune Gegner“): Konstruktion:
+  wie beschrieben; Preis: wirkt die Unterbrechung gegen ein immunes Ziel
+  doch nicht, kostet jeder Wurf einen GCD.
 - *Grund, am Fall:* Ohne den Faktor vergleicht die Füllreihenfolge (D5) jeden Füllzauber mit Schallwelle nach Potenz
   je Zeit, ohne das Ziel. Stufe 3, Zipacna (schwach gegen Wasser, immun gegen Erde): Wasserkanone (200, Wasser) verliert
   gegen Schallwelle (210, Wind), und die Regel verlangt auf einem Ziel dazu gleiche Wirkzeit (2,0 gegen 1,0 s,
@@ -98,7 +129,7 @@ im Kampf bei der Wahl des Füllzaubers, vor dem Kampf im Satz der Stufe.
   Füllzauber verliert trotzdem den Vergleich gegen ihre 210, und als Rückfall käme Wasserkanone mit einfachem Schaden
   statt eines Eiszaubers mit doppeltem. Eine Immunitätssperre („Don't use aspected actions on enemies immune to that
   aspect", ab Werk an) nur nach Element ließe gegen die Schleime der Stufe 2 (immun gegen Hieb, Stich und Schlag) und
-  Guimauve (Stufe 9, ebenso) Kobold-Faust (Schlag) als letzten Rückfall zu.
+  Guimauve (Stufe 9, ebenso) Goblingruß (Goblin Punch, Schlag) als letzten Rückfall zu.
 - *Messung:* `OwnHitWatch` trennt im Masked Carnivale die Treffer auf ein Ziel, das gegen den Zauber schwach ist, vom
   Schaden je Potenz und führt sie gesondert; der Schwächefaktor ist ihr Schaden je Potenz geteilt durch den der übrigen,
   je Stufe und Gebiet wie dieser. Der Schaden je Potenz selbst bleibt so der einfache, den 1000 Nadeln und der
@@ -113,9 +144,10 @@ im Kampf bei der Wahl des Füllzaubers, vor dem Kampf im Satz der Stufe.
   Punkte bekommen Stufe 7 (Wind, Feuer, Blitz), 8 (Wind, Feuer), 11 (Wind), 12 (Feuer neben dem Wasser des Führers),
   17 (Blitz) und 21 (Feuer); Stufe 2, 3, 4, 6, 20, 26 und 29 nennen alle Schwächen ihrer Gegner schon. Wind ist
   Schallwelle und steht meist schon im Set.
-- *Gegenthese 1 (kein Defekt, Schallwelle ist der Füllzauber):* Bei gleichem Faktor bleibt sie es; gegen einen
-  schwachen Gegner nennen alle Führer den Zauber seiner Schwäche (Stufe 2: „use a spell that corresponds to each slime's
-  weakness"). Widerlegt.
+- *Gegenthese 1 (kein Defekt, Schallwelle ist der Füllzauber):* Bei gleichem Faktor bleibt sie es. Widerlegt: Gegen
+  einen schwachen Gegner trifft ein Zauber seiner Schwäche doppelt (Wasserkanone 400 gegen 210 je GCD gegen Zipacna);
+  die Führer, die Zauber nennen, nennen den seiner Schwäche (Stufe 2: „use a spell that corresponds to each slime's
+  weakness"). Die Führer der Stufen 7, 8, 11, 12, 17 und 21 lassen Schwächen aus; dafür setzt der Satz eigene Punkte.
 - *Gegenthese 2 (Option falsch, „Only use actions of an aspect the enemy is weak to" reicht):* Die Einstellung (ab Werk
   aus) sperrt gegen einen Gegner mit Widerständen jeden Zauber, der nicht seine Schwäche trifft – ohne Zauber dieser
   Schwäche im Set wirkt RSR dann gar nichts Elementares. Der Faktor wählt den besten vorhandenen und bleibt, wo nichts
@@ -131,12 +163,14 @@ Gebaut mit A762: Die zehn Felder `SlowVuln` bis `FlatOrDeathVuln` des Blatts
 (Werkzeugquelle, a1e24a0 vom 17.10.2026) und sagen das Gegenteil; Upstream (a09dc9257) und BlueMageSetBuilder
 (213d3d9) lesen sie wörtlich.
 
-- *Belege:* Die Stufenführer von Blue Academy (0f5aaf1) nennen 18 Gegner, deren Zauber Spucksardine unterbricht.
-  Bei 17 ist das Feld Unterbrechung leer, beim einzigen gesetzten Feld unter ihnen, the Forefather (Stufe 22), schreibt
-  der Führer „Burst cannot be interrupted“. Ausnahme ist Carmilla (Stufe 13): Feld gesetzt, der Führer unterbricht
-  Beguiling Mist. Auric's Guide (astralflamesblog, Community-Quelle) nennt für 19 Gegner, ob Todeszauber, Heavy oder
+- *Belege:* Die Stufenführer von Blue Academy (0f5aaf1) nennen 18 Gegner, deren Zauber Spucksardine unterbricht (die
+  Schleime der Stufe 2 als einer). Bei 17 ist das Feld Unterbrechung leer; bei Carmilla (Stufe 13) ist es gesetzt, und
+  der Führer unterbricht Beguiling Mist – die einzige Ausnahme. Beim Forefather (Stufe 22) ist das Feld gesetzt, und
+  der Führer schreibt „Burst cannot be interrupted with Flying Sardine“. Auric's Guide (astralflamesblog,
+  Community-Quelle) nennt für 19 Gegner, ob Todeszauber, Heavy oder
   Schlaf wirken; alle 19 passen zur Deutung als Immunität, keiner zur wörtlichen. Beispiele: Die Schildkröten der
-  Stufe 5 sind „invulnerable to everything … except Death spells“ (alle Kontrollfelder gesetzt, Tod leer). Die
+  Stufe 5 sind „invulnerable to everything … except Death spells“ (alle Kontrollfelder gesetzt außer Petrifikation und
+  Tod; ob Auric die leere Petrifikation meint, ist offen, die Aussage trägt für das Feld Tod). Die
   Zyklopen der Stufe 16 sind „immune to Death/Flat Damage“, aber nicht gegen Heavy oder Schlaf (Tod gesetzt, Heavy und
   Schlaf leer). Azulmagia, Typhon und Siegfried haben alle zehn Felder gesetzt; wörtlich gelesen wären sie gegen
   Schlaf, Stun und Tod verwundbar.
@@ -147,12 +181,17 @@ Gebaut mit A762: Die zehn Felder `SlowVuln` bis `FlatOrDeathVuln` des Blatts
 - *Grund, am Fall:* Wörtlich gelesen sperren die zehn Sperren „Don't use … actions on immune enemies“ (ab Werk aus),
   eingeschaltet, genau die anfälligen Gegner und lassen die immunen frei. Mit der Unterbrechungssperre unterbräche RSR
   Goldors Blizzard III (Stufe 32), Silence des Scribe (Stufe 24) und Fluid Swing des Shikigami (Stufe 29) nicht, die
-  die Führer nötig nennen, und würfe die Sardine gegen the Forefather. Gälte jedes Feld eines Gegners, den das Blatt
+  die Führer nötig nennen. Beim Forefather bewirkt die Sperre nur etwas, wenn das Spiel Burst nicht als unterbrechbar
+  meldet, und dann wirft eine Unterbrechung, die nur unterbrechbare Zauber angeht, die Sardine ohnehin nicht; meldet es
+  ihn als unterbrechbar, hebt der Vorrang des Spiels die Sperre auf. Was das Spiel für Burst meldet, ist unbelegt
+  (Messweg: der Unterbrechbarkeitswert des laufenden Zaubers je Ziel in der Spur). Gälte jedes Feld eines Gegners, den
+  das Blatt
   nicht führt, als gesetzt, sperrte jede Sperre auch ihn, etwa den Shabti der Stufe 15, den der Führer mit Schlaf
   ausschaltet.
 - *Gegenthese 1 (kein Defekt, die Namen stimmen):* Dann wären Typhon, Siegfried und Azulmagia gegen alles anfällig,
-  die Schildkröten nur gegen Tod nicht, und der Führer könnte the Forefather unterbrechen. Widerlegt an 36 von 37
-  Aussagen zweier unabhängiger Quellen.
+  die Schildkröten gegen alles außer Petrifikation und Tod, und der Führer könnte the Forefather unterbrechen.
+  Widerlegt an 37 von 38 Aussagen zweier unabhängiger Quellen (18 Unterbrechungen und die Verneinung beim Forefather aus
+  den Führern, 19 aus Auric's Guide; Ausnahme Carmilla).
 - *Gegenthese 2 (Option falsch, die Sperren entfernen):* Gegen einen immunen Gegner verschwendet ein Kontrollzauber
   einen GCD. Die Sperren tun, was ihr Text sagt; sie bleiben, ab Werk aus.
 - *Gegenthese 3 (ausgeliefert, und nichts ändert sich):* Mit allen Sperren aus wie ab Werk ändert sich im Kampf nichts;
@@ -170,8 +209,10 @@ Für die Stufen 1, 8, 10, 13, 15, 17, 18 und 21 haben die Führer keine Liste; w
   - Ein Satz, nach dem Gegner der Stufe „Vibe Checked“ werden können, ergibt die Punkte Stimme des Widders und
     Ultravibration. Die Grundlagenseite von Blue Academy nennt den Vibe Check als genau diese zwei Zauber. Stufe 6
     zählt mit („cannot be Vibe Checked, but the other enemies can“).
-  - Nicht gelesen werden Abschnitte zu Errungenschaften (Schlussstich, den er nicht nutzt; Konzept 01) und alle übrigen
-    Nennungen im Text. Diese sind Wahlmöglichkeiten („can be helpful“), Verneinungen („if you … have Mighty Guard on“)
+  - Nicht gelesen werden Abschnitte zu Errungenschaften (etwa Schlussstich, den RSR nicht wirkt; Konzept 01, „Bewusst
+    nicht“) und alle übrigen Nennungen im Text. Nennt eine Liste des Führers einen solchen Zauber (Stufe 20 empfiehlt
+    Schlussstich), bleibt der Punkt: Der Führer tötet Typhon mit einer Kombination, die der Spieler von Hand wirkt.
+    Diese sind Wahlmöglichkeiten („can be helpful“), Verneinungen („if you … have Mighty Guard on“)
     oder Aktionen außerhalb des Sets (Schlaf, Sprint). Erhoben am Stand 0f5aaf1: Die übrigen Nennungen der Stufen 16,
     29, 31 und 32 sind von dieser Art.
 - *Im Kampf:* Stufe 1, zwei Schleime und ein Dullahan, ohne Liste im Führer: Das Fenster schlägt Stimme des Widders
@@ -179,8 +220,9 @@ Für die Stufen 1, 8, 10, 13, 15, 17, 18 und 21 haben die Führer keine Liste; w
   zwei GCDs statt nach dem Abtragen dreier Gegner. Stufe 10, Crom Dubh: Spucksardine kommt ins Set. BLU_Reborn
   unterbricht damit King's Will (`TargetType.Interrupt`); unbrochen wird der Gegner größer, teilt mehr aus und nimmt
   weniger.
-- *Gegenthese 1 (kein Defekt, sein Set hat die Zauber ohnehin):* Das Grundset der Grundlagenseite enthält Widder und
-  Ultravibration, nicht aber Spucksardine. Ob sein Set sie hat, weiß RSR erst im Spiel; der Punkt zeigt es als „im
+- *Gegenthese 1 (kein Defekt, sein Set hat die Zauber ohnehin):* Die Grundlagenseite nennt Spucksardine im Minimum
+  jeder Stufe; Widder und Ultravibration nennt sie nur als Vibe Check, der einige Stufen ganz löst, nicht im Minimum.
+  Ob sein Set sie hat, weiß RSR erst im Spiel; der Punkt zeigt es als „im
   Set“, statt etwas zu schreiben.
 - *Gegenthese 2 (Option falsch, den ganzen Text lesen):* Die Erhebung unter *Gelesen werden* zeigt Verneinungen und Wahlmöglichkeiten,
   die als Punkt falsch wären. Zwei Satzarten mit klarer Bedeutung tragen; eine neue Satzart in einem neuen Führer
@@ -206,9 +248,18 @@ Schwäche.
 ## Kontrollketten im Satz – nicht gebaut
 
 Geprüft in A762: Ketten aus der Synergietabelle (Rösselsprünge gegen Bind und Slow,
-Rakete gegen Tod/fest) kommen nicht in den Satz. Nach der Deutung als Immunität ist kein Boss und kein Einzelgegner
-einer Stufe zugleich für Bind und Slow anfällig (der Kreislauf braucht beide), und keiner für Tod oder festen Schaden
-(Abschnitt „Übersicht der Stufen“). Anfällig sind nur Begleitgegner, die schneller fallen, als eine Kette sich lohnt. Wo ein Boss
+Rakete gegen Tod/fest) kommen nicht in den Satz. Nach der Deutung als Immunität ist kein Boss zugleich für Bind und
+Slow anfällig (der Kreislauf braucht beide), und keiner für Tod oder festen Schaden (Abschnitt „Übersicht der Stufen“).
+Anfällig sind Gruppen und Paare, die selbst Ziel eines Akts sind: für Bind und Slow die Schleime der Stufen 1 und 2,
+Katoblepas und Mandragoras der Stufe 6 und der Viking der Stufe 24; für Tod oder festen Schaden die Schleime und der
+Dullahan der Stufe 1, die Schildkröten der Stufe 5, die Roselets der Stufe 12, die Granaten der Stufe 22, Viking und
+Magus der Stufe 24. Die Führer lösen die meisten mit eigener Mechanik: Stufe 1 und 2 mit dem Vibe Check, Stufe 5 mit
+1000 Nadeln als nötigem Punkt („always does 1,000 damage regardless of mitigation“, Führer 05), Stufe 12 mit Eisstachel,
+deren Rückschaden die Roselets sofort tötet, Stufe 22 mit dem Angriff auf die schlafenden Granaten. Für Stufe 6 und 24
+ist die Bilanz einer Kette gegen den Füllzauber über die Lebensdauer der Gruppe nicht gerechnet. *Offen, mit Preis*
+(TODO, „Masked Carnivale: Kontrollketten gegen die anfälligen Hauptgegner der Stufen 6 und 24 nicht gewogen“):
+Konstruktion: je Stufe die Zeit bis zum Fall mit und ohne Kette aus Potenzen und LP der Gegner;
+eine Kette kommt als empfohlener Punkt in den Satz, wo sie die Akte kürzt; Preis: ein Platz im Set. Wo ein Boss
 für eine Wirkung anfällig ist (Kreios: Slow, Petrifikation), wählt die Rotation unter den Zaubern im Set nach Wert
 (Konzept 01, „Wert statt Reihenfolge“). Die Stufe gewinnt man mit der Mechanik, nicht mit 190 Potenz je GCD mehr.
 

@@ -416,6 +416,31 @@ Ort: Größe unter Level ohne Begleiter unter Rang 25.
 Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
 Konzept 21, „Leveln“.
 
+### Masked Carnivale: Immunitätssperre sperrt Spucksardine gegen stichimmune Gegner · N
+
+Mit der Immunitätssperre (ab Werk an) unterbricht RSR Golden Tongue der Schleime auf Stufe 2 und Guimauves auf Stufe 9
+nicht, weil Spucksardine ein Stichangriff ist und diese Gegner gegen Stich immun sind; ihr Schaden steigt, obwohl der
+Satz der Stufe Spucksardine ins Set schreibt.
+Ort: Immunitätssperre im Masked Carnivale.
+Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Konzept 22, „Schwäche und Immunität der Stufe“.
+
+### Masked Carnivale: Ersatz für ein Beispiel nur nach Element und Abklinggruppe · N
+
+Stufe 32: „Apply“ deckt den nötigen physischen Sofort-Füllzauber mit einem magischen oder einem mit Wirkzeit; beim
+Kreisen um Goldor fällt kein Schaden. Stufe 12: Ein gelernter Stun, der nicht Faze ist, gilt als fehlend.
+Ort: Deckung eines Punkts im Satz der Stufe.
+Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Konzept 22, „Satz je Stufe aus den Stufenführern“.
+
+### Masked Carnivale: „Apply“ kann das Grundset ersetzen · N
+
+Bei vollem Set ersetzt „Apply“ von hinten jeden Zauber, den die Stufe nicht nennt, auch Heilung, Äther-Mimikry oder
+Spucksardine; auf Stufe 30 fehlte dann gegen Siegfried die Heilung.
+Ort: Schreiben des Satzes.
+Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Konzept 22, „Satz je Stufe aus den Stufenführern“.
+
 ## Offene Arbeit
 
 ### Herkunfts-, Fassungs- und Datumsangaben in den Regeln
@@ -1594,6 +1619,14 @@ jeder Nachzügler ohnehin die Grenze von 255 je Lauf erreicht; Reserve und Erfah
 Ort: Gegenposition (b) unter „Zusammengeführt“.
 Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
 Konzept 21, „Leveln“.
+
+### Masked Carnivale: Kontrollketten gegen die anfälligen Hauptgegner der Stufen 6 und 24 nicht gewogen · N
+
+Auf Stufe 6 (Katoblepas, Mandragoras) und 24 (Viking, Magus) sind Hauptgegner für Bind und Slow oder Tod und festen
+Schaden anfällig; ob eine Kette die Akte kürzt, ist nicht gerechnet.
+Ort: Kontrollketten im Satz.
+Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Konzept 22, „Kontrollketten im Satz – nicht gebaut“.
 
 ### Begegnungsspezifische Sonderfälle von Upstream ungeprüft · N, U
 

@@ -34449,6 +34449,49 @@ von Score“, die offene Arbeit „Crucible: Füllen ab der Levelgrenze, wo jede
   xivapi v2 `XBMContent` Zeilen 1 bis 5, Spalten 34 bis 36 (10/3/5, 12/8/10, 14/13/15, 12/18/20, 15/23/25), und Zeile 3,
   Spalten 4 bis 6 (1.250, 2.500, 4.250).
 
+### A1127 · Alle Konzepte einzeln auf Fehler geprüft, Schritt 1: Konzept 22 (17.12.2026)
+
+Konzept 22, ganz (Stufe und Gegner, Satz je Stufe, Schwäche und Immunität, Kontrollfelder, Fließtext, Abdeckung,
+Kontrollketten, Übersicht der 32 Stufen). 12 Befunde: 5 mittel, 7 niedrig; elf eingearbeitet, einer zum Teil verworfen.
+Die Übersicht stimmt in allen 32 Zeilen mit den Blättern und den Listen der Führer überein. Neu im TODO: die Defekte
+„Masked Carnivale: Immunitätssperre sperrt Spucksardine gegen stichimmune Gegner“, „Masked Carnivale: Ersatz für ein
+Beispiel nur nach Element und Abklinggruppe“, „Masked Carnivale: „Apply“ kann das Grundset ersetzen“; die offene Arbeit
+„Masked Carnivale: Kontrollketten gegen die anfälligen Hauptgegner der Stufen 6 und 24 nicht gewogen“.
+
+- *Mittel:*
+  - Die Immunitätssperre nach Angriffsart sperrt Spucksardine (Stich) gegen die stichimmunen Schleime der Stufe 2 und
+    Guimauve, deren Führer gerade die Unterbrechung mit ihr verlangen; offen mit Preis, ob das Spiel dabei unterbricht,
+    als tragende Annahme.
+  - Kontrollketten: „Anfällig sind nur Begleitgegner“ widerspricht der eigenen Übersicht (Stufen 1, 2, 5, 6, 12, 22, 24);
+    berichtigt, die Lösungen der Führer genannt, die Bilanz für Stufe 6 und 24 offen mit Preis.
+  - Ersatz für ein nicht gelerntes Beispiel nur nach Element 7 und Abklinggruppe: physisch und magisch gemischt, die
+    Wirkzeit offen, eine Art („A Stun spell“) ohne Ersatz; offen mit Preis.
+  - „Apply“ ersetzte jeden nicht genannten Platz, auch das Grundset der Grundlagenseite; „die vorderen Plätze trägt
+    meist sein Gerüst“ war unbelegt. Offen mit Preis.
+  - „Seine Entscheidung“ (A510): A510 hält eine eigene Nachschärfung fest, keine Wahl von ihm; als meine Ableitung
+    gefasst (CLAUDE.md, „Getroffene Entscheidungen“).
+- *Niedrig:*
+  - Gegenthese 1 zur Schwäche: „alle Führer“ gegen die eigene Erhebung (sechs Stufen ohne Schwächennennung); über die
+    Rechnung begründet.
+  - Belege der Kontrollfelder: Das gesetzte Feld unter den 18 Unterbrochenen ist Carmillas, nicht das des Forefather;
+    37 von 38 statt 36 von 37.
+  - Schildkröten: Petrifikation ist leer wie Tod; berichtigt.
+  - Forefather-Beispiel der Unterbrechungssperre hing an einem unbelegten Spielwert; mit Messweg gefasst.
+  - Grundset: Spucksardine steht im Minimum der Grundlagenseite, Widder und Ultravibration nicht; umgekehrt berichtigt.
+  - „Kobold-Faust“ selbst gebildet; Spielname Goblingruß (`Action` 34563, de).
+  - Schlussstich: „den er nicht nutzt“ unbelegt; auf „den RSR nicht wirkt“ gefasst.
+- *Verworfen (zum Teil):* Befund 11 schlug vor, Punkte mit einem Zauber, den RSR nicht wirkt, nicht zu schreiben. Der
+  Führer der Stufe 20 empfiehlt Schlussstich für eine Kombination gegen Typhon, die der Spieler von Hand wirkt; der Punkt
+  bleibt. Den Platz gegen einen nutzbaren Zauber schützt die Regel zum Grundset.
+- *Für Schritt 3 vorgemerkt:* ob die Immunitätssperre Spucksardine nach Angriffsart sperrt und das Fenster den
+  Unterbrechungspunkt als immun meldet; welche Eigenschaften die Deckung eines Beispiels prüft; welche Plätze „Apply“
+  ersetzt; ob der Generator „physical“, „magic“ und Arten liest.
+- *Quellen, am 17.12.2026 selbst gelesen:* Konzept 22 ganz; xivapi v2 `Action` 11423, 34563, 11395, 11394, 11400, 18300,
+  23277 (Name en/de, Aspect, AttackType, Cast100ms, Recast100ms, CooldownGroup); RoarkGit/Blue-Academy 0f5aaf1
+  (03.11.2026, Stand des Remotes): `basics.md` (Minimum), Führer 02, 05, 06, 09, 12, 20, 22, 24, 32; `archive.py show`
+  A510, A762; xivapi-Suche der deutschen Namen (Eisstachel 11418, 1000 Nadeln 11397, Vitakupo 18303,
+  Äther-Mimikry 18322).
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
