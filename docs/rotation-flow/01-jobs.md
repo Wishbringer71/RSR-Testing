@@ -1387,7 +1387,9 @@ eingearbeitet werden, situationsbezogen"; A487, A488, A522):
       Gebiet die höchste Stufe, auf der dort eine Gefahr eintrat (gelernte Datei `DangerousAreas.json`, nur steigend).
       Offen: Auf Stufe 50, der Höchststufe des Beastmasters, und unter Stufensynchronisation gibt es kein Überstufen;
       eine Gefahr dort gilt in diesem Gebiet für immer, auch nach besserer Ausrüstung oder in einer Gruppe mit Heiler,
-      und kostet vor jedem Rudel einen Schadensbegleiter. Löschen kann sie nur der Spieler im Reiter „Dangerous areas“.
+      und kostet vor jedem Rudel einen Schadensbegleiter. Löschen kann sie nur der Spieler, indem er
+      `DangerousAreas.json` von Hand löscht; der Reiter „Dangerous areas“ zeigt sie nur (Konzept 13, Regel 10; seine
+      Vorgabe A173: kein Knopf dafür).
       TODO, „Beastmaster: offene Lagen beim Anfreunden und bei der Hornbelegung“.
       Betrittst du das Gebiet auf dieser Stufe oder darunter, gilt die Gefahr ab dem ersten Pull: vor jedem Rudel einer,
       vor jedem Boss drei, die heilen oder schützen – sonst erst nach der ersten Gefahr. Auf einer höheren Stufe

@@ -33791,6 +33791,61 @@ der Cast“.
   `archive.py show A395`, `A427`; Konzept 08 (Zeilen zu A340), Konzept 09 („Überlebt heißt: über der Linie“, „Living
   Dead hat drei Phasen“); `learned_revision_model.py` gelesen, nicht geändert.
 
+### A1115 · Alle Konzepte einzeln auf Fehler geprüft, Schritt 1: Konzept 13, 5. Teil (17.12.2026)
+
+Fünfter Teil von Konzept 13 (Revision ab Regel 2 bis Prüfgrad), ohne Code. 23 Befunde des Prüfberichts, alle an der
+Quelle nachgeprüft und berichtigt, 4 hoch, 6 mittel, 13 niedrig. Neu im TODO unter Defekte: „Markertreffer: Plan endet
+mit dem kürzesten Verzug“, „Anzeige der gelernten Tabellen: Wirkender und Gebiet fehlen“; unter offener Arbeit:
+„Markertreffer: mehrere Bosse eines Gebiets mit demselben Marker“, „Flächentabelle: Serien aus der alten Datei sinken
+nie“, „Schädliche Casts: Landung auf einem Mitglied, das den Status schon trägt“, „Toleranz für Markerverzug und
+Crucible-Last ohne Herleitung“.
+
+- *Hoch:*
+  - Markertreffer: Der Preis nannte den bleibenden kürzeren Verzug „die sichere Seite der Erkennung“. Er ist die
+    gefährliche: Plan und Erkennung enden vor einem später kommenden Treffer, nach einem Patch wie innerhalb einer
+    Version, und eine geplante Unverwundbarkeit kommt nicht. Berichtigt, offen mit Preis; Konzept 09, „Ein Marker ohne
+    Wirken“, verweist darauf.
+  - Anzeige: Regel 10 verlangt Wirkenden und Gebiet, Regel 2 das Namensfeld mit Stufe 5; die Aktionsspeicher führen beide
+    nicht (Abweichung beim Bau, A496), und der Abschnitt nannte das als Gegebenheit. Als Defekt geführt, offen mit Preis.
+  - Konzept 01 sagte, der Spieler lösche eine gefährliche Fläche im Reiter „Dangerous areas“; Regel 10 schließt
+    Bearbeiten aus (seine Vorgabe A173: kein Knopf im Spiel). Berichtigt in Konzept 01 und in Stufe 7 („bis du die Datei
+    löschst“ statt „für immer“).
+  - „Die letzte Serie“ ließ jede Serie erst mit dem Beginn einer neuen schließen; die Glockenserie schließt mit dem
+    Ablauf ihres Fensters (A1047), nur die Flächenserie mit erneuter Landung. Berichtigt.
+- *Mittel:*
+  - Regel 7 nannte den schützenden Zustand ohne Ausnahme; Stufe 4b lässt bei unlesbarer Spielversion die Schlafsperre
+    halten. Als Ausnahme mit Grund in Regel 7 eingetragen (seine Vorgabe, Schlaf nicht immer wieder zu versuchen;
+    unlesbar nur vor dem Login, A475).
+  - Stufe 3 verwarf die Serie als Einheit, weil das Spiel kein Serienende melde; Stufe 6 erkennt es. Der Preis der
+    Landung als Einheit stand in der sicheren Richtung, tatsächlich sinkt eine Flächenserie aus der alten Datei nie, gegen
+    seinen Auftrag „nicht dauerhaft unwidersprochen“. Offen mit Preis.
+  - Die Falsifikation der Markertreffer schloss mehrere Bosse eines Gebiets mit „verschiedenen Aktionen“ aus; bei
+    demselben Marker-Pfad ersetzt der Treffer des einen den Eintrag des anderen. Als Lage, die hält, offen mit Preis.
+  - Stufe 7, schädliche Casts: Ein Mitglied, das den Status schon trug, zählt als erreicht, anders als in 4c; zwei Casts
+    kurz nacheinander können so eine Aktion widerlegen. Offen mit Preis.
+  - Toleranz von Markerverzug und Crucible-Last ohne Herleitung: Sie stammt aus dem Schadenswurf, die Zahl drei aus dem
+    Flächenmodell; die Streuung beider Größen ist ungemessen. Offen mit Preis, Verweis aus dem Crucible-SWOT.
+  - Stufe 1 nannte die Spielversion beim Bau vor dem Laden lesbar; im Spiel belegt (A475) ist sie vor dem Login nicht
+    lesbar, jede Messung liest neu. Berichtigt.
+- *Niedrig:* Verwundbarkeit beim Eintreffen und Teilsummen wirken in beide Richtungen, nicht „nur hemmend“; Toleranz
+  für Zahlen „mehr als 2/21, rund 9,5 %“ statt „ein Zehntel“; 5b braucht bei einer einzigen alten Messung zwei Landungen
+  (vier Stellen); der Treffer nimmt 80 % der Maximalgesundheit, nicht „80 % von 75 %“; Heiler, Rotmagier und Beschwörer
+  heilen mit dem GCD, Schwarzmagier und Piktomant nicht; „sein Beispiel“ war meines; die Zahl bestätigter Einträge im
+  Upload vom 01.11.2026 ist nicht gezählt; die Zielwahl nach Gefahr ordnet, sie schützt nicht, mit Preis nach einem
+  abschwächenden Patch; Hit series zeigt auch `HitSeriesGapOnPlayer`; die übrigen Reiter genannt; Schichten auch für
+  `AimedHitPotential` (A540); der Inhalt von A427 und der Streckung statt der Nummern; Prüfgrad mit den Stufen 6 und 7
+  (A1047 bis A1050); eine zu kurze Seriendauer spart erst nach bestätigtem Flächenanteil; Crucible-Stufen „auf und unter
+  der des Kaders zusammen“, Werte ohne Version als Schichten aus der alten Datei.
+- Eigene Berichtigung im Zug: Eine Umschreibung seiner Schlafvorgabe und das Zitat „gegner“ aus seiner Prüffrage zur
+  Anzeige standen zuerst im Text; das Zitat ist im Archiv nicht belegbar und entfernt, die Vorgabe steht mit seinem
+  Wortlaut aus Konzept 08.
+- *Für Schritt 3 vorgemerkt:* ob der Reiter „Dangerous areas“ einen Löschknopf hat; ob `HitSeriesGapOnPlayer` und
+  `AimedHitPotential` Reiter und Schichten haben; wann der Plan nach einem Markertreffer endet; ob 5b bei einer einzigen
+  alten Messung zwei Landungen verlangt.
+- *Quellen, am 17.12.2026 selbst gelesen:* Aktionsmatrix (Schwarzmagier und Piktomant ohne Heilung, Rotmagier Vercure,
+  Beschwörer Physick); `archive.py show A173`, `A475`, `A496`, `A1047` bis `A1050`; Konzept 01 („Dangerous areas“),
+  Konzept 08 (Streckungsbaustein, „Gespeichertes Wissen“), Konzept 09 („Ein Marker ohne Wirken“).
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

@@ -630,7 +630,9 @@ Blitzga und Blitzbogen, die danach gemessen wurden.
   Zeit ab dem Erscheinen des Markers. Gerechnet wird ohne Debuffs am Gegner – der Treffer kann von einem Helfer kommen,
   den ein Debuff auf dem Boss nicht erreicht –; Reprisal und Ähnliches zählen nicht und werden nicht geplant. Der Plan
   wählt Bündel oder Unverwundbarkeit wie sonst, mit Summe und Dauer der Serie, die unter der gelernten Aktion liegt
-  (Konzept 13, A454). Ohne Ziel des Spielers oder nach Ablauf der gelernten Zeit kein Plan.
+  (Konzept 13, A454). Ohne Ziel des Spielers oder nach Ablauf der gelernten Zeit kein Plan. Die gelernte Zeit ist der
+  kürzeste Verzug; kommt der Treffer später, endet der Plan vor ihm (Konzept 13, „Stufe 6: Senken der nur schützend
+  gelesenen Speicher“, Markertreffer, offen mit Preis).
 - **Zurückgehalten wird nur unter der geplanten Unverwundbarkeit,** die jeden Treffer abhält. Ein Bündel hält die
   Staffelung nicht zurück: Kündigt der Marker diesmal einen anderen Treffer an, ließe ein Bündel für den gelernten den
   Tank mit weniger als der Abwehr des Markers. Damit gibt RSR hier mehr aus, als „Spend only the mitigation a measured

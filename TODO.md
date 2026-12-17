@@ -209,6 +209,22 @@ Nächster Schritt: ohne Messung nur ein Wirken zählen, dessen Blattdauer der Da
 Blick; Code in Schritt 3.
 Konzept 13, „Blickangriffe: nicht in einen Blick drehen“.
 
+### Markertreffer: Plan endet mit dem kürzesten Verzug · N
+
+Kommt der Treffer nach einem Marker ohne Wirken später als der kürzeste gelernte Verzug – innerhalb der Toleranz oder
+nach einem Patch –, enden Plan und Erkennung vor ihm; eine geplante Unverwundbarkeit kommt nicht.
+Ort: `TankbusterMarkerWatch.LearnedHitOn`, Eintrag der Markertreffer.
+Nächster Schritt: zwei Zeiten je Eintrag, der kürzeste für die Abwehr, der längste für das Ende; Code in Schritt 3.
+Konzept 13, „Stufe 6: Senken der nur schützend gelesenen Speicher“; Konzept 09, „Ein Marker ohne Wirken“.
+
+### Anzeige der gelernten Tabellen: Wirkender und Gebiet fehlen · N
+
+Die Reiter der Aktionsspeicher zeigen keinen Wirkenden und kein Gebiet, die Regel 10 und seine Prüffrage verlangen; er
+sieht nicht, welcher Gegner eine Aktion wirkt.
+Ort: Aktionsspeicher und Reiter der gelernten Tabellen.
+Nächster Schritt: Name des Wirkenden und Gebiet je Eintrag ablegen und zeigen; Code in Schritt 3.
+Konzept 13, „Stufe 5: Anzeige (Regel 10, gebaut)“.
+
 ## Offene Arbeit
 
 ### Herkunfts-, Fassungs- und Datumsangaben in den Regeln
@@ -1106,6 +1122,38 @@ Dimension Null), misst die Flächentabelle nicht; sie bleiben unbewertet und kos
 Ort: Messung der Flächentabelle, Zuordnung der Treffer.
 Nächster Schritt: Treffer über den Namen dem laufenden gelisteten Cast zuordnen, wie bei Tankbustern; Code in Schritt 3.
 Konzept 13, „Grenzen der Messung“.
+
+### Markertreffer: mehrere Bosse eines Gebiets mit demselben Marker · N
+
+Zeigen zwei Bosse eines Gebiets denselben Marker-Pfad, plant der Tank den nächsten mit Aktion, Verzug und Schaden des
+zuletzt gesehenen; der Plan endet zu früh oder die Unverwundbarkeit kommt zu spät.
+Ort: Schlüssel der Markertreffer (Gebiet und Pfad).
+Nächster Schritt: Schlüssel um den Wirkenden erweitern; Code in Schritt 3.
+Konzept 13, „Stufe 6: Senken der nur schützend gelesenen Speicher“.
+
+### Toleranz für Markerverzug und Crucible-Last ohne Herleitung · N
+
+Markerverzug und Crucible-Last werden mit der Toleranz eines Schadenswurfs und der Zahl drei aus der Flächentabelle
+widerlegt; Rauschen kann einen richtigen Wert ersetzen oder ein echter neuer Wert ihn nie.
+Ort: Widerlegung der Markertreffer und der Crucible-Werte je Rangstufe.
+Nächster Schritt: Toleranz und Mindestzahl je Größe aus der gemessenen Streuung herleiten; Code in Schritt 3.
+Konzept 13, „Stufe 6: Senken der nur schützend gelesenen Speicher“.
+
+### Flächentabelle: Serien aus der alten Datei sinken nie · N
+
+Eine Flächenserie, deren Wert aus der alten Datei stammt, behält nach einem abschwächenden Patch für immer ihren alten
+Anteil und kostet je Cast eine Gruppenminderung.
+Ort: Messung der Flächentabelle, saubere und unsaubere Messungen.
+Nächster Schritt: nur den Endstand einer Serie sauber führen, Teilsummen unsauber; Code in Schritt 3.
+Konzept 13, „Stufe 3: Senken nach Regel 5, 5b und gleichbleibendem Abfall“.
+
+### Schädliche Casts: Landung auf einem Mitglied, das den Status schon trägt · N
+
+Zwei Casts kurz nacheinander können eine Aktion widerlegen, die ihren Status legt, wenn er beim zweiten schon liegt;
+danach wird sie nicht mehr gestoppt.
+Ort: Sichtungen der schädlichen Casts.
+Nächster Schritt: ein Mitglied mit dem gelernten Status nicht als erreicht zählen; Code in Schritt 3.
+Konzept 13, „Stufe 7: Gelernte Listen außerhalb der Schadenstabellen“.
 
 ### Begegnungsspezifische Sonderfälle von Upstream ungeprüft · N, U
 

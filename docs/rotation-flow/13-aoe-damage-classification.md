@@ -2632,6 +2632,7 @@ einer Erhöhung schützt der erste Cast.
 | Fehler | Zustand danach |
 |---|---|
 | Spielversion nicht lesbar (Feld verschoben, Client nicht bereit) | Kein Eintrag gilt einsparend als bestätigt; keine laufende Schicht wird verschoben, Messungen gehen in die übernommene – sie schützen und bestätigen nichts; Zeile im Protokoll und im Speicherstand; Versuch bei jeder Messung |
+| Spielversion nicht lesbar, Schlafsperre (Stufe 4, 4b) | Die übernommene Sperre hält, kein Versuch – die eine Ausnahme vom schützenden Zustand: Der Versuch je Spielversion, mit dem seine Vorgabe „wo Schlaf nicht wirkt, soll er nicht immer wieder versucht werden" gewahrt bleibt (Stufe 4b), lässt sich ohne Version nicht zählen; ein Versuch bei jeder Messung wäre ein Versuch je Kampf. Unlesbar ist die Version nur vor dem Login (A475), wo kein Kampf und kein Schlaf fällt |
 | Inhalt ohne Synchronisationsstufe im Blatt (offene Welt) | gilt als synchron, wie vor A452; Stufe des Spielers und Blatt sind sonst immer lesbar |
 | Datei unlesbar | letzte rückgelesene Sicherung (`.bak`, geschrieben nach jedem bestätigten Speichern); erst wenn auch sie fehlt, leer – „nichts gelernt"; die unlesbare bleibt als `.corrupt`. Fehlt die Datei, gilt das: Er hat sie gelöscht, und die Sicherung bringt sie nicht zurück |
 | Erster Start mit dem neuen Format | neues Format in neuer Datei; die alte schreibt RSR auf dem bisherigen Weg weiter, als Höchstwert aller gültigen Messungen; das neue Format wird beim ersten Speichern zurückgelesen; misslingt es, bleibt die alte vollständig |
@@ -2684,8 +2685,9 @@ Grundlage von Stufe 2 –, und sie prüft den Speicherweg, bevor eine Abwehr von
 Sicherung: Eine unlesbare Datei startet heute leer, und jede Aktion gilt in dieser Sitzung als unbewertet – Minderung auf
 jede Fläche, kein Tankbuster gemessen, Schlafwissen weg; mit der Sicherung gilt der letzte gespeicherte Stand.
 
-**Umfang.** Schichten bekommen die beiden Speicher, deren Werte die Stufen 2 und 3 einsparend lesen: die Flächentabelle
-(`HostileCastingAreaPotential`) und die Tankbuster-Tabelle (`TankbusterPotential`). Die Sperrspeicher (Schlaf,
+**Umfang.** Schichten bekommen die Speicher, deren Werte die Stufen 2 und 3 einsparend lesen: die Flächentabelle
+(`HostileCastingAreaPotential`), die Tankbuster-Tabelle (`TankbusterPotential`) und die Tabelle der gezielten Treffer
+auf Nicht-Tanks (`AimedHitPotential`, A540). Die Sperrspeicher (Schlaf,
 Pyretisch, Marker ohne Treffer) bekommen statt Schichten mit Stufe 4 einen Nebenspeicher mit der Spielversion je Sperre,
 weil erst Regel 6 festlegt, was dort eine Beobachtung ist (Abschnitt „Stufe 4");
 die nur schützend gelesenen (Serie, Dauer der Flächenserie, DoT, Markertreffer) mit der Regel, die sie einmal senkt –
@@ -2724,12 +2726,16 @@ Ohne das bliebe nach einem Patch jede unveränderte Aktion übernommen, bis ein 
 - *Fläche:* jede Landung, die einen Anteil über 0 misst, und die Bewertung 0 einer Aktion ohne Wert (A366) – dieselben
   Bedingungen wie bisher, ohne „nur höher". Sauber: der Wirkende ohne Schadensplus und kein gemessenes Mitglied mit
   Verwundbarkeit; die Minderung, die `MitigationFactor` herausrechnet, kennt beide nicht. Eine Verwundbarkeit, die erst
-  der Treffer legt, macht die Messung unsauber, wo sie beim Eintreffen schon steht – das zählt eine saubere zu wenig und
-  hemmt Regel 5 nur. Die Bewertung 0 einer schadenlosen Aktion ist eine saubere Messung von 0 – anders als ein
+  der Treffer legt, macht die Messung unsauber, wo sie beim Eintreffen schon steht – das zählt eine saubere zu wenig: In
+  der laufenden Schicht hemmt das Regel 5, nach dem nächsten Versionssprung in der übernommenen lockert es sie (eine
+  Widerlegung braucht dann eine saubere Messung weniger); tritt es bei einer Aktion in jeder Version gleich auf, heben
+  sich beide auf. Die Bewertung 0 einer schadenlosen Aktion ist eine saubere Messung von 0 – anders als ein
   Tankbuster-Treffer, den eine Unverwundbarkeit aufhielt („Null zählt nicht") –, und sie kommt nur als erste: Folgt ihr
   doch Schaden, weitet sie die Streuung und hemmt die Senkung. Einheit ist die Landung, bei einer Serie (A349) also die
   laufende Summe: Teilsummen weiten `Low`
-  und erhöhen `Count`, beides hemmt die Senkung in Regel 5 und 5b nur. Stufe 3 behält die Landung als Einheit (A492,
+  und erhöhen `Count`: In der übernommenen Schicht hemmt das die Senkung (5b greift nie, Regel 5 verlangt mehr
+  Landungen); in der laufenden erfüllt es Zahl und Streuung von Regel 5 früher, und die Senkung hält dann nur noch deren
+  dritte Bedingung, der Höchstwert – die volle Summe – um mehr als einen Wurf unter dem alten. Stufe 3 behält die Landung als Einheit (A492,
   Abschnitt „Stufe 3", Lagen).
 - *Tankbuster:* jede abgelegte Serie (A454) mit ihrer Summe, ihrer Dauer und „nur als Wirken auf das Ziel". Sauber, wenn
   sie nicht unter einer Verwundbarkeit lag; eine unter Schadensplus wird gar nicht abgelegt. `Low` und `High` aus der
@@ -2868,7 +2874,7 @@ Nicht-Tanks seit A540):
 | Tankbuster-Plan: Bündel, Unverwundbarkeit, „alles" (`TankbusterTable.PredictedShare`) | schützt | gilt |
 | Tankwechsel (`TankSwapWatch`), bekannter Tankbuster (`IsLearned`), Seriendauern | schützt | gilt |
 | Abwehr gegen einen gezielten Treffer auf einen Nicht-Tank (`TankbusterHelp.AimedHitCallsForDefence`, A540) | spart, wo der Wert klein ist | lohnend: die Abwehr öffnet |
-| Gefahr eines Gegners für die Zielwahl allein (`DataCenter.LearnedAreaShare`, `EnemyDanger`, A541) | schützt: ein höherer Wert macht den Wirker nur dringender | gilt |
+| Gefahr eines Gegners für die Zielwahl allein (`DataCenter.LearnedAreaShare`, `EnemyDanger`, A541) | ordnet: ein höherer Wert stellt den Wirker vor andere Gegner | gilt; Preis nach einem abschwächenden Patch: ein gefährlicherer Gegner fällt später, bis die Revision den Wert senkt |
 | Anzeige im Listenfenster (`MainWindow_Learned`, Stufe 5) | zeigt nur | als übernommen benannt |
 
 Ein schützender Leser ist mit einem kleinen übernommenen Wert nie weniger schützend als ohne Wert: Er reagiert erst ab
@@ -2887,9 +2893,10 @@ der schon eine unsaubere Messung als Bestätigung nimmt, fällt im Selbsttest au
 
 **Lagen.**
 - *Erster Start mit Stufe 2:* Bestätigt ist, was seit Stufe 1 in der laufenden Version sauber gemessen wurde (im Upload vom
-  01.11.2026 zwölf Flächen- und vier Tankbuster-Einträge); alles aus der alten Datei ist übernommen, bis es wieder
+  01.11.2026 hatten zwölf Flächen- und vier Tankbuster-Einträge eine laufende Schicht, bestätigt davon die mit einer
+  sauberen Messung; wie viele, ist nicht gezählt); alles aus der alten Datei ist übernommen, bis es wieder
   landet. Das ist der Preis aus Stufe 1, „eine Bestätigung je Eintrag mehr".
-- *Patch oder Hotfix:* Jeder Eintrag ist übernommen, bis er wieder landet; sein Beispiel „Hotfix ohne Änderung" kostet je
+- *Patch oder Hotfix:* Jeder Eintrag ist übernommen, bis er wieder landet; das Beispiel „Hotfix ohne Änderung" kostet je
   kleinem Raidwide einmal eine Gruppenminderung.
 - *Ohne Stufensynchronisation* wird nichts abgelegt (Regel 8), also auch nichts bestätigt: In übersynchronisiertem Inhalt
   bleibt ein übernommener Wert unbestätigt und spart nicht.
@@ -2968,17 +2975,24 @@ Einträge.
 - *Kein Patch:* Ein unveränderter fester Treffer streut nur im Wurf und wird nie gesenkt. Ein unveränderter streuender
   (Stack) kann nach Regel 5 sinken. Gerechnet sind das 1,5 % falsch ausgelassener Schutz je Cast statt 2,2 % ohne die
   Revision (Tabelle unter Regel 5b); der nächste harte Treffer hebt ihn wieder.
-- *Patch schwächt:* fester Treffer nach einer Landung (5b) oder drei (alte Datei); streuender nach so vielen sauberen
+- *Patch schwächt:* fester Treffer nach einer Landung (5b; zwei, wenn die alte Schicht nur eine
+  saubere Messung hat) oder drei (alte Datei); streuender nach so vielen sauberen
   Messungen wie die alten (5); einer aus der alten Datei, der streut, nie in dieser Version („Preis“).
 - *Unlesbare Spielversion:* Keine Messung kommt in die laufende Schicht, also senkt nichts.
 - *Ohne Stufensynchronisation* wird nichts abgelegt (Regel 8), also senkt nichts.
 - *Flächenserien* (A349): Abgelegt wird jede Landung mit der laufenden Summe, die Teilsummen weiten die Streuung. Regel
   5b und der gleichbleibende Abfall senken eine Serie deshalb nie. Regel 5 senkt sie erst, wenn die laufende Version so
   viele Landungen sah wie die übernommene und ihre volle Summe um mehr als einen Wurf darunter liegt. Die Serie als
-  Einheit war für diese Stufe geplant und ist verworfen: Sie braucht ein Serienende, das das Spiel nicht meldet, und ein
-  neues Messverfahren. Dann wäre jede Flächenzahl bis zu ihrer nächsten Landung unbestätigt und spart nicht – je
-  kleinem Raidwide eine Gruppenminderung mehr. Der Preis der Landung als Einheit liegt in der sicheren Richtung: eine
-  abgeschwächte Serie bleibt länger beim alten Wert.
+  Einheit war für diese Stufe geplant und ist verworfen, weil ein neues Messverfahren jede Flächenzahl bis zu ihrer
+  nächsten Landung unbestätigt ließe – je kleinem Raidwide eine Gruppenminderung mehr. Ein Serienende gibt es: Stufe 6
+  erkennt es an derselben Aktion, die nach einer Wirkzeit wieder landet. Preis der Landung als Einheit: Eine
+  Flächenserie aus der alten Datei sinkt nie, auch nach einem Patch, der sie abschwächt – der gleichbleibende Abfall
+  braucht drei Messungen innerhalb eines Wurfs, die Teilsummen streuen weiter, und Regel 5 gilt für solche Schichten
+  nicht. Das widerspricht seinem Auftrag („nicht dauerhaft unwidersprochen“) und kostet je Cast eine Gruppenminderung,
+  die sie nicht mehr braucht. *Offen, mit Preis* (TODO, „Flächentabelle: Serien aus der alten Datei sinken nie“):
+  Konstruktion: nur den Endstand einer Serie (Serienende wie in Stufe 6) als saubere Messung führen, die Teilsummen als
+  unsaubere – sie heben weiter sofort –, ohne die Bedeutung des Werts und damit das Messverfahren zu ändern; Preis: Die
+  letzte Serie je Aktion und Sitzung zählt nicht sauber, die Widerlegung kommt eine Serie später.
 
 **Preis.** Ein streuender Treffer aus der alten Datei, den ein Patch abschwächte, behält in dieser Version seinen alten
 Wert: gerechnet in 91 bis 96 % der Casts Schutz, den er nicht mehr braucht. Der Stack, dessen alte Messungen zufällig
@@ -3026,8 +3040,9 @@ aus der Zeit vor Stufe 4 und gilt als übernommen.
   Sperre. Ebenso die Schlafgrenze (ein Schlaf über die gelernte Zahl hinaus) und eine Aktion, deren Wirken ein Schlaf
   nicht stoppte (ein Schlaf auf ihr Wirken).
 - *Nur auf einem GCD, den keine Heilung braucht:* Kein Heilzauber ist fällig (Einzel- oder Flächenheilung), und niemand
-  steht in Gefährdungsklasse 1 – für Heiler und Magier gleich, denn beide heilen mit dem GCD, und der Schlaf steht in der
-  GCD-Folge vor der Heilung. Sonst hält die übernommene Sperre, und das Protokoll nennt den Grund.
+  steht in Gefährdungsklasse 1. Für Heiler, Rotmagier (Vercure) und Beschwörer (Physick), weil sie mit dem GCD heilen
+  und der Schlaf in der GCD-Folge vor der Heilung steht; Schwarzmagier und Piktomant heilen nicht, für sie gilt dieselbe
+  Bedingung, und ihr Versuch kommt dann später, die sichere Richtung. Sonst hält die übernommene Sperre, und das Protokoll nennt den Grund.
 - *Seine Vorgabe* „wo Schlaf nicht wirkt, soll er nicht immer wieder versucht werden" (Konzept 08, „Gespeichertes
   Wissen") bleibt gewahrt: ein Versuch je Spielversion, nicht je Kampf oder Sitzung.
 - *Ein Versuch je Sperre und Version*, verbraucht mit dem Druck des Schlafs, denn dann ist der GCD ausgegeben: Ein
@@ -3048,7 +3063,7 @@ aus der Zeit vor Stufe 4 und gilt als übernommen.
   die Datei für eine widerlegte Art mehr Abweisungen als bei der Widerlegung – geschrieben von einem zweiten Client oder
   einer älteren RSR-Fassung –, gilt sie wieder als übernommen.
 - *Spielversion nicht lesbar:* Eine übernommene Sperre hält wie vor Stufe 4; „ein Versuch je Version" ließe sich nicht
-  halten. Im Kampf ist die Version gelesen (A475).
+  halten. Das ist die Ausnahme von Regel 7, dort mit Grund; im Kampf ist die Version gelesen (A475).
 - *Preis:* je Sperre und Version ein GCD auf einen Gegner, der wahrscheinlich noch abweist – Schaden, keine Heilung.
   Beim ersten Start mit 4b gilt das für alle bisherigen Sperren: in seinem Upload vom 02.11.2026 16 Arten, keine Grenze,
   keine Aktion. Eine Art, die nur in manchen Phasen abweist, wechselt zwischen widerlegt und bestätigt; jeder Wechsel
@@ -3086,7 +3101,8 @@ aus der Zeit vor Stufe 4 und gilt als übernommen.
   hebt eine Widerlegung auch dann auf.
 - *Restrisiko:* Legt ein Wirken den Status nur unter einer Bedingung, die seine Landung nicht zeigt (etwa nur, wer in
   etwas steht), sehen zwei Landungen ohne ihn wie eine Änderung aus, und die nächste mit ihm trifft einen laufenden
-  Zauber: der Treffer aus A427, der dann das Wirken sofort wieder lernt. Begrenzt dadurch, dass die laufende Version es
+  Zauber: Pyretisch bestraft ihn, wie am 26.10.2026, als Heißes Herz ihn so tötete (A427, Regel 6); die Landung lernt
+  das Wirken sofort wieder. Begrenzt dadurch, dass die laufende Version es
   nie mit dem Status sah, dass mehr Landungen ohne ihn nötig sind, als früher mit ihm gezählt wurden, und dass die
   Ankündigung von BossModReborn (Sondermodus Pyretic) unabhängig davon hält. Wie oft ein Status so gelegt wird, ist
   unbelegt; in seinen Uploads ist noch kein Wirken gelernt (Datei vom 02.11.2026 leer).
@@ -3122,15 +3138,18 @@ Abwehr aus ist – Schlaf, Pyretisch und DoT hängen nicht an ihr. Eine Reiterle
 Suchfeld (Name oder Id) und „Copy", das die Zeilen des offenen Reiters als Text mit Tabulatoren in die Zwischenablage
 legt, Kopfzeile zuerst.
 
-**Was je Reiter** – gezeigt wird, was der Speicher führt; Wirkender und Gebiet führen die Aktionsspeicher nicht, ihr
-Schlüssel ist die Aktion:
+**Was je Reiter** – gezeigt wird, was der Speicher führt. Regel 10 verlangt dazu je Aktion Wirkenden und Gebiet, Regel 2 das Namensfeld des Wirkenden mit dieser Stufe; die Aktionsspeicher führen beide nicht,
+ihr Schlüssel ist die Aktion (Abweichung beim Bau, A496). *Offen, mit Preis* (TODO, „Anzeige der gelernten Tabellen:
+Wirkender und Gebiet fehlen“): Konstruktion: Name des Wirkenden und Gebiet je Eintrag beim Messen ablegen, als zusätzliche
+Felder, die eine ältere Datei leer liest; Preis: zwei Felder je Eintrag, und eine Aktion mehrerer Wirkender zeigt den
+zuletzt gemessenen. Bis dahin:
 
 | Reiter | Speicher | Spalten |
 |---|---|---|
 | Area hits | `HostileCastingAreaPotential` mit Revision | Aktion (Client-Name, Id), Anteil, Zustand, Messungen dieser Version |
 | Tankbusters | `TankbusterPotential` mit Revision | Aktion, ungemindert, unter Verwundbarkeit, Seriendauer, „aimed only", Zustand, Messungen; „in the AoE list", wenn die Flächenliste ihn führt (A337) |
 | Area series | `AreaSeriesSpan` mit Revision | Aktion, Dauer der Serie (gezeigt der Wert nach Regel 4; den Zustand je Eintrag zeigt der Reiter nicht, die Zählung je Speicher die Kopfzeile des `DefenseTrace.log`) |
-| Hit series | `HitSeriesOnPlayer` mit Revision | Aktion, Treffer in Folge (wie „Area series“) |
+| Hit series | `HitSeriesOnPlayer` und `HitSeriesGapOnPlayer` mit Revision | Aktion, Treffer in Folge, längste Pause (wie „Area series“) |
 | Sleep outcomes | `SleepOutcomes` mit `SleepLocks` | Aktion, gestoppt (längste Zeit bis zum Abbruch), ausgegangen (größter Rest), Sperre „Schlaf stoppt es nicht" mit Zustand |
 | Sleep kinds | `SleepResistantKinds` mit `SleepLocks` | Gegnerart (Id, Name eines Gegners dieser Art im Umkreis, falls einer da ist), Abweisungen, Zustand |
 | Sleep limits | `SleepDiminishing` mit `SleepLocks` | Gegnerart, Grenze, Zustand |
@@ -3138,6 +3157,10 @@ Schlüssel ist die Aktion:
 | Penalty casts | `ActionPenaltyCasts` mit `ActionPenaltySightings` | Aktion, Status, Zustand, Landungen mit und ohne in dieser Version, mit vorher |
 | Harmful casts | `HarmfulEnemyCasts` mit `HarmfulCastSightings` (Stufe 7) | Aktion, schädlicher Status auf einem Mitglied, Gegner gestärkt oder geheilt, Zustand, Landungen mit und ohne in dieser Version, mit vorher |
 | Tankbuster markers | `TankbusterMarkerWithoutHit` mit Spielversion, `TankbusterMarkerHits` | Gebiet, Pfad, Sperre „kein Tankbuster" mit Zustand, Treffer nach dem Marker (Aktion, Verzug) |
+
+Weitere Reiter stehen in den Konzepten ihrer Speicher: „Aimed hits on non-tanks“ (`AimedHitPotential`, Abschnitt „Die
+Tankbuster-Tabelle“), „Dangerous areas“ (`DangerousAreas`, Konzept 01), „Crucible fights“, „Crucible campsites“ und
+„Crucible familiars“ (Konzept 21).
 
 **Zustand** heißt in den Reitern mit Revision: „confirmed in this game version" (eine saubere Messung der laufenden
 Version, Regel 4), „measured in this version, not cleanly yet", „taken over from game version …" oder „taken over from
@@ -3184,7 +3207,9 @@ gelesenen Speicher stiegen nur und fielen nie.
   Zeit; zu niedrig fehlt sie einer Serie oder gilt eine laufende Serie als vorbei.
 - `AreaSeriesSpan` (A460), gelesen von `DataCenter.AreaShareNow`: zu lang zählt eine Minderung, die bis zum Ende der echten
   Serie steht, nicht mit, und es wird mehr gemindert; zu kurz zählt eine, die vor dem letzten Treffer endet, und der
-  Anteil sinkt – über die Größenregel auch einsparend.
+  Anteil sinkt. Einsparend wirkt das über die Größenregel erst, wenn der Flächenanteil in der laufenden Version
+  bestätigt ist; die Serie, deren Landung ihn bestätigt, hebt eine zu kurze Dauer schon mit ihrem Anstieg (*Steigen
+  sofort*).
 - `TankbusterMarkerHits` (Treffer nach einem Marker, kürzester Verzug), gelesen vom Tankplan ohne Cast: zu kurz enden
   Plan und Erkennung vor dem Treffer, und eine geplante Unverwundbarkeit kommt nicht; zu lang kommt sie nach dem Treffer.
 - Die gelernten Listen außerhalb der Schadenstabellen (`HarmfulEnemyCasts`, `InterruptibleCasterKinds`, `DangerousAreas`,
@@ -3222,7 +3247,7 @@ gleichbleibender Abfall für die Markertreffer.
   Messung – sie zählt nicht zur Streuung und nicht für eine Widerlegung, hebt aber den Wert wie bisher.
 - *Toleranz:* das Verhältnis eines Schadenswurfs (1,05 / 0,95, rund 10,5 %) wie in Stufe 3. Für Zahlen der Treffer
   heißt das: Bis zu einem alten Wert von 10 liegt jede kleinere ganze Zahl darunter; darüber widerlegt erst ein Abfall um
-  mehr als ein Zehntel (12 auf 10, nicht 12 auf 11). Preis: Kürzt ein Patch eine Serie von 12 auf 11 Treffer, erwartet die
+  mehr als 2/21, rund 9,5 % des alten Werts (12 auf 10, nicht 12 auf 11; 31 auf 28 schon). Preis: Kürzt ein Patch eine Serie von 12 auf 11 Treffer, erwartet die
   Glocke einen Auslöser mehr – Abklingzeit wie heute, kein Schutz weniger. Für Dauern muss die Toleranz über dem Rauschen liegen: Wiederholte Serien mit
   gleicher Trefferzahl streuten in seinem Mitschnitt vom 09.12.2026 im Median um 2,8 % (69 Arten; grobe Trennung der
   Serien an Lücken über 5 s, [Schätzung: Netzverzögerung und Takt]); größere Unterschiede (90. Perzentil 40 %) sind
@@ -3246,16 +3271,35 @@ gleichbleibender Abfall für die Markertreffer.
   - *Nicht eine Messung allein* (wie (a)): Zu lang kostet Schutz (*Gefahr in beiden Richtungen*), und eine einzelne Messung kann zufällig spät
     sein [Schätzung: Netzverzögerung, die auf Seite des Clients gemessen wird]. Ohne lesbare Spielversion widerlegt
     nichts; ein Eintrag einer alten Datei ohne Version gilt als aus einer früheren.
-  - *Preis:* Legt ein Patch einen Treffer später, braucht die neue Version drei Kämpfe mit dem Marker; bis dahin wie
-    heute. Streut der neue Verzug über die Toleranz (rund 10,5 %, bei 6 s gut 0,6 s), bleibt der alte – die sichere
-    Seite der Erkennung, nicht des Plans.
+  - *Preis:* Legt ein Patch einen Treffer später, braucht die neue Version drei Kämpfe mit dem Marker; bis dahin endet
+    der Plan vor dem Treffer. Streut der neue Verzug über die Toleranz (rund 10,5 %, bei 6 s gut 0,6 s), bleibt der alte
+    für die ganze Version. Der kürzere Verzug ist dabei die gefährliche Seite der Erkennung: Er schließt Plan und
+    Erkennung vor einem später kommenden Treffer (*Gefahr in beiden Richtungen*). Dasselbe gilt innerhalb einer Version:
+    Ein Treffer, der bis zur Toleranz später kommt, bestätigt den kürzeren Verzug und fällt doch nach dem Ende des Plans.
+    *Offen, mit Preis* (TODO, „Markertreffer: Plan endet mit dem kürzesten Verzug“): Konstruktion: zwei Zeiten je
+    Eintrag – der kürzeste Verzug sagt, wann die Abwehr stehen muss, der längste gemessene derselben Aktion, wie lange Plan
+    und Erkennung offen bleiben; ein späterer Treffer hebt ihn sofort (Höchstwert). Preis: Kündigt der Marker diesmal
+    keinen Treffer an, bleibt der Plan um den Unterschied der beiden Zeiten länger offen, und eine geplante
+    Unverwundbarkeit hält die Staffelung so lange zurück [Schätzung: Sekundenbruchteile bis wenige Sekunden; eine
+    Unverwundbarkeit hält 10 s].
+  - *Toleranz ohne Herleitung:* Die Toleranz von rund 10,5 % ist das Verhältnis eines Schadenswurfs, die Zahl drei
+    stammt aus dem Modell der Flächentabelle. Für einen Verzug in Sekunden gibt es keinen Schadenswurf, und seine
+    Streuung ist nicht gemessen. Streut er stärker als die Toleranz, kann Rauschen allein drei späte Messungen bringen
+    und den Verzug ersetzen, und ein echter neuer Verzug, dessen Messungen untereinander über die Toleranz streuen,
+    ersetzt ihn nie; streut er viel schwächer, erkennt die Toleranz einen kleinen echten Unterschied nicht. Dasselbe gilt
+    für die Crucible-Last je Rangstufe (Stufe 7), die nach Kader, Gegnerwahl und Kampfdauer streut. *Offen, mit Preis*
+    (TODO, „Toleranz für Markerverzug und Crucible-Last ohne Herleitung“): Konstruktion: Toleranz und Mindestzahl je
+    Größe aus ihrer gemessenen Streuung herleiten – den Markerverzug aus den Verzügen derselben Aktion und desselben
+    Markers in seinen Spuren, die Crucible-Last aus den Läufen einer Rangstufe in einer Version –, wie für die
+    Seriendauern (Median 2,8 %); Preis: bis genug Messungen vorliegen, gilt die geschätzte Toleranz.
 - *Im Kampf:* Schwächt ein Patch eine Serie von sechs auf vier Treffer, erwartet die Glocke nach dem ersten sauberen
   Vergleich nicht mehr sechs; liefen in der alten Version zwölf Serien ein, braucht die neue zwölf (Regel 5), bei festem
-  alten Wert eine (5b), bei einem Wert aus der alten Datei drei feste. Bis dahin gilt der höhere – wie bisher.
-- *Die letzte Serie:* Eine Serie schließt erst, wenn danach eine neue beginnt (die Glocke: eine Serie irgendeiner Aktion;
-  die Fläche: dieselbe Aktion wieder, auch in einem späteren Kampf derselben Sitzung). Die letzte jeder Sitzung geht
-  deshalb nicht als saubere Messung ein; ihr Anstieg ist als unsaubere schon drin. Preis: eine saubere Messung je Aktion
-  und Sitzung – die Widerlegung kommt eine Serie später.
+  alten Wert eine (5b; zwei, wenn er auf einer einzigen Messung steht), bei einem Wert aus der alten Datei drei feste. Bis dahin gilt der höhere – wie bisher.
+- *Die letzte Serie:* Die Glockenserie schließt mit dem Ablauf ihres Fensters und geht dann als saubere Messung ein, auch
+  die letzte einer Sitzung, wenn ihr Fenster vor dem Ende der Sitzung abläuft. Die Flächenserie schließt erst, wenn
+  dieselbe Aktion nach einer Wirkzeit wieder landet, auch in einem späteren Kampf derselben Sitzung; ihre letzte je
+  Sitzung geht deshalb nicht als saubere Messung ein, ihr Anstieg ist als unsaubere schon drin. Preis: eine saubere
+  Messung je Aktion und Sitzung – die Widerlegung der Dauer kommt eine Serie später.
 
 **Falsifikation.** *Kein Defekt:* Ein zu hoher Wert kostet nur Abklingzeit – aber ohne Ende, über jede Version, und sein
 Auftrag schließt genau das aus. *Option falsch:* Eine Serie, die er in der neuen Version stets zum Teil ausweicht, senkt
@@ -3268,8 +3312,15 @@ steht. Jeder frühe bestätigt den alten Verzug und verwirft die gesammelten sp�
 ersetzen sie ihn, und der nächste frühe Treffer kommt gegen einen Plan auf die späte Zeit – eine Unverwundbarkeit
 womöglich zu spät, einmal: Er bestätigt sofort wieder den kürzeren Verzug. Nicht widerlegt, weil die Zeit vom Marker zum
 Treffer an derselben Stelle eines Kampfes fest ist [Schätzung: Marker und Wirken kommen aus demselben Ablauf des
-Kampfes]; verschiedene Bosse eines Gebiets teilen den Schlüssel, treffen aber [Schätzung: in der Regel] mit verschiedenen
-Aktionen, und eine andere Aktion ersetzt den Eintrag. Preis, falls doch: ein Treffer gegen den späten Plan je drei späte in Folge. Eine Widerlegung zeigt die Zeile
+Kampfes]. Preis, falls doch: ein Treffer gegen den späten Plan je drei späte in Folge. *Option falsch, zweite Lage:*
+Verschiedene Bosse eines Gebiets teilen den Schlüssel. Zeigen sie denselben Marker-Pfad, ersetzt der Treffer des einen den
+Eintrag des anderen, und der nächste Boss wird mit fremder Aktion und fremdem Verzug geplant: zu kurz endet der Plan vor
+dem Treffer, zu lang kommt eine Unverwundbarkeit zu spät, und das Bündel richtet sich nach dem fremden Schaden; drei
+Messungen derselben Aktion in Folge kommen dann selten zustande. Das hält; wie oft Bosse eines Gebiets einen Pfad teilen,
+ist unbelegt. *Offen, mit Preis* (TODO, „Markertreffer: mehrere Bosse eines Gebiets mit demselben Marker“): Konstruktion:
+den Schlüssel um den Wirkenden erweitern – den Gegner, dessen Ziel der Markierte beim Erscheinen des Markers ist –, sodass
+jeder Boss seinen Eintrag behält; Preis: Bringt ein Helfer den Treffer, muss der Leser ihn dem Boss zuordnen
+[Schätzung: über den Namen, wie bei der Tankbuster-Serie]. Eine Widerlegung zeigt die Zeile
 „tankbuster marker …: … refuted …“.
 
 **Prüfmittel.** Die Klasse `RevisedStore` prüft der Prüfrahmen (`revision_harness/run.sh`) unabhängig vom Speicher;
@@ -3312,7 +3363,13 @@ Tabelle; die festen Listen von Upstream mit eingebautem Inhalt und die Einstellu
     davon – für einen schädlichen Status ein Mitglied oder eines deiner Objekte, für Stärken oder Heilen eines Gegners
     irgendein Ziel, weil ein Status auf dem Wirkenden mit dem Eintrag jedes Ziels kommt. Eine Landung, die nur einen
     Gegner erreicht, widerlegt also keinen Status auf Mitgliedern; ein Wirken, das nur einen Gegner stärkt, lässt sich
-    widerlegen. Ein Mitglied gilt nur als erreicht, wo der Treffer Schaden machte: Hielt eine
+    widerlegen. Ein Mitglied, das den gelernten Status beim Eintreffen schon trug, zählt nach dieser Regel als erreicht,
+    anders als bei 4c („das Ziel trug den gelernten nicht schon“). Legt das Spiel einen liegenden Status nicht neu
+    (unbelegt), zählt die Landung als eine ohne Merkmal, und zwei Casts kurz nacheinander – etwa von zwei Gegnern eines
+    Rudels – widerlegen eine Aktion, die ihren Status legt; bis zur nächsten Landung mit ihm wird sie nicht mehr gestoppt.
+    *Offen, mit Preis* (TODO, „Schädliche Casts: Landung auf einem Mitglied, das den Status schon trägt“): Konstruktion:
+    ein solches Mitglied zählt nicht als erreicht, wie bei 4c; Preis: Eine Aktion, die nur Mitglieder mit dem Status
+    trifft, lässt sich in dieser Lage nicht widerlegen. Ein Mitglied gilt nur als erreicht, wo der Treffer Schaden machte: Hielt eine
     Unverwundbarkeit, ein Ausweichen oder ein Widerstand ihn ab, kann das auch den Status abgehalten haben. Preis: Eine
     Aktion ohne Schaden, die nur einen Status auf Mitglieder legt, lässt sich so nicht widerlegen. Ein gestopptes Wirken
     landet nicht und zählt nicht.
@@ -3352,9 +3409,11 @@ Tabelle; die festen Listen von Upstream mit eingebautem Inhalt und die Einstellu
     lassen aus.
   - *SWOT von (2):* Stärke: Ein Patch, der ein Brett entschärft, gibt nach Läufen je Stufe Punkte zurück; ein Patch, der
     es verschärft, hebt sofort (eine Messung, Regel 4). Schwäche: Der Rückfall über alle Läufe bleibt hoch; er gilt nur,
-    wo je Stufe weniger als zwei Läufe stehen. Chance: Die Stufen tragen die Werte ohnehin, sobald gemessen. Bedrohung:
-    Die Werte aus der Datei vor den Revisionen haben keine Spielversion und gelten nach Regel 7 als altes Verfahren – drei
-    gleichbleibend niedrigere Läufe derselben Stufe (Spanne höchstens Toleranz) senken einen davon schon in dieser
+    wo die Stufen auf und unter der des Kaders zusammen weniger als zwei Läufe zählen. Chance: Die Stufen tragen die Werte ohnehin, sobald gemessen. Bedrohung:
+    Die Werte aus der Datei vor den Revisionen haben keine Spielversion und gelten als Schichten aus der alten Datei (Absatz „Für die Einträge aus der alten Datei gilt nur
+    der gleichbleibende Abfall“) – drei
+    gleichbleibend niedrigere Läufe derselben Stufe (Spanne höchstens Toleranz, die hier ohne Herleitung ist: Stufe 6,
+    Markertreffer, *Toleranz ohne Herleitung*) senken einen davon schon in dieser
     Version. Das ist die Absicht der Rangstufen (ein schwerer Lauf eines schwächeren Kaders derselben Stufe, Konzept 21,
     Gegenthese 2) und der Preis: Ein seltener schwerer Lauf, der in drei ruhigen nicht vorkommt, fehlt dann der Planung
     bis zum nächsten seiner Art, der sofort hebt. Wie oft Crucible-Läufe so gleichmäßig sind, ist [Schätzung: selten,
@@ -3366,7 +3425,7 @@ Tabelle; die festen Listen von Upstream mit eingebautem Inhalt und die Einstellu
 - *Gefahrgebiete des Beastmasters:* ohne Widerlegung. Eine Widerlegung bräuchte ruhige Kämpfe im Gebiet, und die macht
   der zusätzliche Begleiter selbst – der Messwert hinge von dem ab, was die Regel steuert. Ihn wegzulassen, um zu messen,
   setzte dich der Gefahr aus, gegen die er steht. Preis: ein Begleiter mehr, der heilt oder schützt, in einem Gebiet, das
-  ein Patch entschärfte, bis du es überstufst; auf der Höchststufe für immer.
+  ein Patch entschärfte, bis du es überstufst; auf der Höchststufe, bis du `DangerousAreas.json` löschst.
 
 **Prüfmittel:** `check_learned_writes.py` (in der CI) hält die Verdrahtung der Sichtungen: Der Leser überspringt eine
 widerlegte Aktion, jede Landung mit Merkmal ist eine Sichtung mit, eine ohne zählt nur, wo sie den Ort jedes gelernten
@@ -3418,14 +3477,15 @@ darin, ob der alte Wert in dieser Zeit Schutz auslassen darf.
   zieht; ab dem zweiten geht sie. Die Frage entscheidet diesen Fall nicht.
 - *Beispiel 1 mit einem Treffer, den Minderung abfängt (15 % → 80 % ungemindert, der Tank bei 75 %):* Wörtlich liest der
   Plan die alten 15 %: überlebbar, kein Mittel, und „Spend only …" hält die Einzelabwehr zurück. Der Treffer nimmt 80 %
-  von 75 %; der Tank fällt, sofern ihn kein Heiler vorher hochgeheilt hat. Asymmetrisch gilt der alte Wert einsparend
+  der Maximalgesundheit, der Tank steht bei 75 %; er fällt, sofern ihn kein Heiler vorher hochgeheilt hat. Asymmetrisch gilt der alte Wert einsparend
   nicht, und die Einzelabwehr läuft wie bei jedem ungemessenen Tankbuster; ein Mittel von 20 % lässt ihn mit rund 11 %
   stehen, wenn eines bereitsteht. Die Landung misst 80 %; ab dann plant RSR mit ihnen, in beiden Wegen.
 - *Raidwide, ein Patch hebt ihn von 18 % auf 30 %:* Wörtlich lässt die Größenregel bei gesunder Gruppe die
   Gruppenminderung aus, alle nehmen 30 %. Asymmetrisch mindert RSR den ersten Cast; gerechnet sinkt das falsche
   Auslassen von 8,3 % je Cast auf 0 %.
 - *Sein Beispiel 2 (One-Shot → Fläche von 10 %):* In beiden Wegen gleich: Der alte Wert schützt, die erste
-  Unverwundbarkeit geht ohne Not, und die Landung beendet es (Aufnahme oder Regel 5b).
+  Unverwundbarkeit geht ohne Not, und die Landung beendet es mit der Aufnahme; ohne sie beendet es Regel 5b nach einer Landung (zwei bei einer
+  einzigen alten Messung), bei einem Eintrag aus der alten Datei der gleichbleibende Abfall nach drei.
 - *Hotfix ohne Änderung, ein Raidwide von 15 %:* Wörtlich spart RSR wie vorher. Asymmetrisch geht beim ersten Cast nach
   dem Hotfix einmal eine Gruppenminderung, danach spart RSR wieder.
 
@@ -3442,8 +3502,9 @@ tödlich, und dort, wo eine Minderung ihn abgefangen hätte.
 2. *„Mitigationspläne verteilen die starken Mittel auf die schweren Treffer zuerst: ‚Do not start at the top of the
    fight and spend chronologically; you will run out of good tools before the hard part.' (Guild Order, ‚writing a
    mit plan')."* Trifft den Preis: Eine Abklingzeit auf einem kleinen Treffer kann einem großen danach fehlen. Bleibt
-   begrenzt: nur beim ersten Auftreten je Version, nur für Treffer, die die Größenregel klein nennt; die Abstandsregeln
-   (A340) und die Reprisal-Rückhaltung für einen angekündigten Raidwide gelten weiter.
+   begrenzt: nur beim ersten Auftreten je Version, nur für Treffer, die die Größenregel klein nennt; die Streckung
+   (Konzept 08, „Streckungsbaustein“: Nach einer Auslöseraktion ruht die übrige eigene Abwehr, bis ihre Wirkung laut
+   Wirktext ausläuft) und die Reprisal-Rückhaltung für einen angekündigten Raidwide gelten weiter.
 3. *„Unbewertet heißt beim Tank die alte Abwehr – die kann Unverwundbarkeit oder Living Dead ziehen."* Widerlegt am
    Optionstext: Die Unverwundbarkeit gegen einen gemessenen Tankbuster gibt einer ungemessenen Aktion nichts („an action
    not yet measured … gets nothing"); die alte Abwehr nimmt Minderungen.
@@ -3486,12 +3547,14 @@ tödlich, und dort, wo eine Minderung ihn abgefangen hätte.
 - *„Regel 5b senkt einen Stack, der nur zufällig fest aussah."* Zutreffend; gerechnet 3,0 % statt 2,4 % falsch
   ausgelassener Schutz je Cast nach einer Abschwächung, unter den 5,5 %, die RSR heute jeder neuen Aktion zumutet.
 - *„Ein übernommener hoher Tankbusterwert zieht die Unverwundbarkeit ohne Not."* Beim ersten Cast, unvermeidbar (Beispiel
-  2); danach beenden es die Aufnahme oder Regel 5b nach einer Landung, die nicht unter Hallowed Ground oder Superbolide
-  liegt.
+  2); danach beenden es die Aufnahme oder, ohne sie, Regel 5b nach einer Landung, die nicht unter Hallowed Ground oder
+  Superbolide liegt (zwei bei einer einzigen alten Messung; bei einem Eintrag aus der alten Datei drei, gleichbleibender
+  Abfall).
 - *„Die Spielversion ist eine Werkzeugquelle; verschiebt ein Patch das Feld, liest RSR Unsinn."* Eine leere oder
   unveränderliche Zeichenkette ist kein Sprung (Regel 7, nicht lesbar: schützend); eine zufällig wechselnde wäre ein
-  Sprung je Start und hält alles im Zustand übernommen – schützend, und im Protokoll sichtbar. Belegt beim Bau: das
-  Feld vor dem Laden der Tabellen lesbar, sonst verzögert.
+  Sprung je Start und hält alles im Zustand übernommen – schützend, und im Protokoll sichtbar. Im Spiel belegt (A475):
+  Vor dem Login ist das Feld nicht lesbar, und die Tabellen laden ohne Version; jede Messung liest sie neu, nach dem
+  Login ist sie lesbar, und Messungen gibt es erst im Spiel.
 - *„Der Beleg zur Barriere sind vier Treffer aus einem Abend."* Zutreffend; sie sind eindeutig – die LP blieben
   unverändert, der gemeldete Betrag war nicht null –, und die teilweise aufgefangenen zeigen dasselbe. Irrt der
   Beleg, fiele eine Messung unter Barriere zu klein aus: Das ist der Fehler, den Regel 5 mit ihrer Zahl und Streuung
@@ -3546,9 +3609,10 @@ Aussage für Aussage, statisch (Selbstprüfung, kein unabhängiges Audit):
   „Im Spiel belegt“).
 
 Prüfgrad: statisch am Code und an den Quellen, Modell gerechnet, die Barriere an seinen ACT-Mitschnitten gemessen;
-Stufen (0) bis (5) gebaut und kompiliert (A452, A456, A481, A492, A493, A494, A496); der Code der Stufen 1 bis 4
-außerhalb des Spiels gegen die Läufe des Modells geprüft (`revision_harness/run.sh`); im Spiel beobachtet ist Stufe 1
-(A475); ob Senkung, Sperrversuche und Anzeige im Spiel gegriffen haben, hält kein Archiveintrag fest (unbelegt).
+Stufen (0) bis (7) gebaut und kompiliert (A452, A456, A481, A492, A493, A494, A496, A1047, A1048, A1049, A1050); der
+Code der Stufen 1 bis 4 außerhalb des Spiels gegen die Läufe des Modells geprüft, der Stufen 6 und 7 gegen ihre Orakel
+(`revision_harness/run.sh`: `Markers.cs`, Fälle „PENALTY“ und „passthrough“) und ihre Verdrahtung durch
+`check_learned_writes.py`; im Spiel beobachtet ist Stufe 1 (A475); ob Senkung, Sperrversuche und Anzeige im Spiel gegriffen haben, hält kein Archiveintrag fest (unbelegt).
 
 ## Betroffene
 
