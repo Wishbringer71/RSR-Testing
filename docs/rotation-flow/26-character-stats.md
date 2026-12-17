@@ -35,8 +35,8 @@ Je Quelle ihr Status; keine ist Spieldokumentation des Herstellers.
 ## Die Werte und ihre Formeln
 
 Stufe 100; ⌊x⌋ abrunden. `Sub` = 420, `Div` = 2780 (beide `ParamGrow`), `Main` = 440 (nur Werkzeugquellen und die
-Formeln von akhmorning; in keinem Blatt gefunden – unbelegt am Spiel, durch die Formel der Entschlossenheit gegenprüfbar,
-siehe „Prüfweg“). Auf anderen Stufen dieselben Formeln mit den Stufenwerten der jeweiligen Stufe – wichtig bei
+Formeln von akhmorning; in keinem Blatt gefunden – unbelegt am Spiel, über die MP je Tick der Frömmigkeit prüfbar, siehe
+„Prüfweg“). Auf anderen Stufen dieselben Formeln mit den Stufenwerten der jeweiligen Stufe – wichtig bei
 Stufensynchronisation.
 
 | Wert (BaseParam) | Wirkung | Formel | Punkte je Stufe |
@@ -47,13 +47,13 @@ Stufensynchronisation.
 | Entschlossenheit (44) | Schaden und Heilung | (1000 + ⌊140 · (W − Main) / Div⌋) / 1000 | Div/140 = 19,9 |
 | Unbeugsamkeit (19) | Schaden und Heilung (Tanks) | (1000 + ⌊112 · (W − Sub) / Div⌋) / 1000 | Div/112 = 24,8 |
 | Unbeugsamkeit (19) | erlittener Schaden (Tanks) | (1000 − ⌊200 · (W − Sub) / Div⌋) / 1000 | 13,9 |
-| Schnelligkeit (45), Zaubertempo (46) | GCD, Wirkzeit | ⌊GCD₀ · (1000 + ⌈130 · (Sub − W) / Div⌉) / 10000⌋ / 100 | 21,4 je Tempostufe |
+| Schnelligkeit (45), Zaubertempo (46) | GCD, Wirkzeit | ⌊GCD₀ · (1000 + ⌈130 · (Sub − W) / Div⌉) / 10000⌋ / 100; GCD₀ in Millisekunden (2,5 s = 2500), ohne Hast (akhmorning: „No Haste Buffs“) | 21,4 je Tempostufe |
 | Schnelligkeit, Zaubertempo | Stärke von DoT, HoT, Autoangriff | (1000 + ⌊130 · (W − Sub) / Div⌋) / 1000 | 21,4 |
-| Hast (47) | GCD, Wirkzeit | Wert in Prozent: 100 ohne Hast, 80 unter 20 % Hast (gemessen: GCD 1,90 statt 2,38 s, A877; Konzept 03, „Die eigene Geschwindigkeit: Ausrüstung, Materia, Essen“) | aus Buffs, nicht aus Materia |
-| Frömmigkeit (6) | MP je Tick (Heiler) | 200 + ⌊150 · (W − Main) / Div⌋ | Div/150 = 18,5 |
+| Hast (47) | GCD, Wirkzeit | Wert in Prozent: 100 ohne Hast, 80 unter 20 % Hast (gemessen: GCD 1,90 statt 2,38 s, A877; Konzept 03, „Die eigene Geschwindigkeit: Ausrüstung, Materia, Essen“). Wo und mit welcher Rundung die Hast in die Formel des GCD eingeht, nennt keine gelesene Quelle (akhmorning: ein eigener verborgener Wert neben dem Tempo, die Tabelle dazu steht aus); die Schwellen der GCD-Stufen gehasteter Jobs sind deshalb unbelegt – betroffen Mönch, Ninja, Viper und Samurai (GCD an der Puppe 1,96 bis 2,14 s, Konzept 03, „Wie stark das Tempo sich ändern müsste“) | aus Buffs und Merkmalen, nicht aus Materia |
+| Frömmigkeit (6) | MP je Tick (Heiler) | Grundwert + ⌊150 · (W − Main) / Div⌋; den Grundwert nennt keine gelesene Quelle (unbelegt, für die Stufen ohne Belang) | Div/150 = 18,5 |
 | Verteidigung (21), Magieabwehr (24) | erlittener Schaden | (100 − ⌊15 · W / Div⌋) / 100 | Div/15 = 185 |
-| Konstitution (3) | LP | Faktor je Stufe und Rolle (Werkzeugtabelle) | stetig |
-| Hauptwert (1, 2, 4, 5) | Schaden | (⌊Faktor · (W − Main) / Main⌋ + 100) / 100, Faktor je Stufe und Tank/Nicht-Tank | stetig, Faktor unbelegt am Spiel |
+| Konstitution (3) | LP | Faktor je Stufe und Rolle (Werkzeugtabelle) | unbelegt (Formel nicht gelesen) |
+| Hauptwert (1, 2, 4, 5) | Schaden | (⌊Faktor · (W − Main) / Main⌋ + 100) / 100, Faktor je Stufe und Tank/Nicht-Tank | Main/Faktor (bei einem Faktor um 200 rund 2 Punkte), Faktor unbelegt am Spiel; Materia bewegt ihn nicht |
 
 **Die Sprünge.** Jede Formel rundet ab; ein Wert zwischen zwei Stufen bringt nichts, bis er die nächste erreicht. Die
 nächste Stufe eines Werts W mit Faktor k und Bezug B (Sub oder Main) liegt bei ⌈(⌊k · (W − B) / Div⌋ + 1) · Div / k + B⌉;
@@ -61,24 +61,35 @@ Punkte darüber bis dahin sind ohne Wirkung. Der GCD springt gröber als seine T
 Länge um 0,01 s etwa alle vier Tempostufen (akhmorning). Kleine Stufen (Direkter Treffer, 5 Punkte) verschwenden fast nichts,
 große (Entschlossenheit 20, Unbeugsamkeit 25, Tempo 21 und GCD rund 86) viel.
 
-**Keine feste Reihenfolge der Schadenswerte** (seine Frage, 17.11.2026: „also ist bei schaden wahrscheinlich crit vor direkt
-vor entschlossenheit?“). Gerechnet mit den Formeln der Tabelle, Gewinn an Schaden durch +108 Punkte (zwei Materia XII) an drei
-Beispielen [Schätzung: die Werte sind gewählt, nicht seine]: Kritisch 2500, Direkt 1500, Entschlossenheit 2000 – Kritisch
-0,55 %, Direkt 0,52 %, Entschlossenheit 0,56 %; 3000/1800/2300 – 0,58 / 0,49 / 0,55 %; 3300/1200/2600 – 0,53 / 0,51 / 0,54 %.
-Die drei liegen auf wenige Hundertstel Prozent beieinander, und die Sprünge der Stufen entscheiden, welcher vorn liegt;
-Kritisch gewinnt mit eigener Höhe (Chance und Stärke wachsen zusammen), Entschlossenheit verliert mit eigener Höhe. Dazu
-kommen je Job sichere kritische oder direkte Treffer (Werkzeugquelle Gear Planner, `autoDhitBonusDmg`), die das Verhältnis
-verschieben. Eine feste Reihenfolge gibt es deshalb nicht; die Empfehlung rechnet jede Belegung mit den exakten Formeln.
+**Keine feste Reihenfolge der Schadenswerte** (seine Frage, 17.11.2026:
+„also ist bei schaden wahrscheinlich crit vor direkt vor entschlossenheit?“). Gerechnet mit den Formeln der Tabelle,
+Gewinn an Schaden durch +108 Punkte (zwei Materia XII) an drei Beispielen [Schätzung: die Werte sind gewählt, nicht
+seine]: Kritisch 2500, Direkt 1500, Entschlossenheit 2000 – Kritisch 0,55 %, Direkt 0,52 %, Entschlossenheit 0,56 %;
+3000/1800/2300 – 0,58 / 0,49 / 0,55 %; 3300/1200/2600 – 0,53 / 0,51 / 0,54 %. Die drei liegen auf wenige Hundertstel
+Prozent beieinander, und die Sprünge der Stufen entscheiden, welcher vorn liegt; Kritisch gewinnt mit eigener Höhe
+(Chance und Stärke wachsen zusammen), Entschlossenheit verliert mit eigener Höhe. Dazu kommen je Job sichere kritische
+oder direkte Treffer (Werkzeugquelle Gear Planner, `autoDhitBonusDmg`), die das Verhältnis verschieben, und Gruppenbuffs
+auf die Trefferchancen: Bei höherer Chance p wiegt die Stärke kritischer Treffer mehr, und der Gewinn je Punkt Direkt
+sinkt (relativer Grenznutzen 0,25 · dp / (1 + 0,25 · p)). Eine feste Reihenfolge gibt es deshalb nicht; die Empfehlung
+rechnet jede Belegung mit den exakten Formeln (*Bewertung* unter „Was eine Empfehlung braucht“).
 
 **Wo mehr nichts mehr bringt** (seine Frage, 17.11.2026: „gibt es im spiel caps, an denen ein mehr an statshöhe keinen
 vorteil mehr bringt?“):
 - *Grenze je Gegenstand und Wert:* Materia über die Grenze wirkt nicht (consolegameswiki, „Materia“; die Grenze liefert das
   Spiel, `GetParameterMaxValue`).
 - *Obergrenze des Essens:* Über Wert · Anteil ≥ Obergrenze bringt mehr Wert keinen weiteren Bonus vom Essen (`ItemFood`).
-- *Synchronisation der Gegenstandsstufe:* In einem Inhalt mit niedrigerer Stufe wirkt keine Materia des synchronisierten
-  Gegenstands, und jeder Wert wird auf die Grenze der Inhaltsstufe gekappt (Gear Planner, `Item-Level-Syncing.md`; die
-  Formel dort ist „derived from testing, so may not be the actual formula“). Eine Empfehlung gilt deshalb für den Inhalt auf
-  der Stufe des Sets; darunter ist sie wirkungslos.
+- *Synchronisation der Gegenstandsstufe:* In einem Inhalt mit niedrigerer Stufe verliert jeder Gegenstand über dessen
+  Stufe seine Materia, und seine Werte werden auf die Grenze der Inhaltsstufe gekappt; ein Gegenstand auf oder unter ihr
+  behält sie („any gear that exceeds the duty's maximum Item Level will deactivate all materia melded to it“,
+  consolegameswiki, „Materia“, gelesen 17.12.2026; die Formel der Kappe in Gear Planner, `Item-Level-Syncing.md`, ist
+  „derived from testing, so may not be the actual formula“). Die Empfehlung rechnet für die Stufe, auf der das Set
+  getragen wird: ab Werk die des Sets; für ein Set, das für einen synchronisierten Inhalt gebaut ist (alte
+  Ultimate-Raids), mit dessen Stufenwerten und Grenzen.
+- *Ohne Wirkung der Ausrüstung:* In Pilgers Pfad zählt die eigene Ausrüstung nicht
+  („Normal gear has no effect on your character's attributes inside Pilgrim's Traverse“), im Palast der Toten ebenso
+  (die Stärke dort ist „not tied to any class, weapon, or gear“), in PvP auch nicht („equipment has no effect on PvP“;
+  alle consolegameswiki, gelesen 17.12.2026). Dort bewirkt keine Empfehlung etwas; für die übrigen Tiefen Gewölbe
+  [Schätzung: dieselbe Bauart].
 - *Stufen:* zwischen zwei Stufen ohne Wirkung (*Die Sprünge*); kein Kappen, aber dieselbe Folge für die Punkte dazwischen.
 - *In den Formeln selbst* keine Obergrenze für Kritisch, Direkt, Entschlossenheit, Unbeugsamkeit, Frömmigkeit oder Tempo bis
   zu Werten, die Ausrüstung erreicht; Verteidigung und GCD sind nach unten bei 0 begrenzt (`Math.max(0, …)` in `xivmath.ts`).
@@ -117,44 +128,56 @@ dass man erst einmal sieht, was man überhaupt einsetzen könnte, und daraus hal
 - *Grade je Platz:* feste Plätze und der erste zusätzliche jeden Grad bis XII (+54), die weiteren zusätzlichen höchstens XI
   (+18) (consolegameswiki). Ein zusätzlicher Platz kann misslingen; die Chance hängt an Platz, Grad und Qualität (dort 17, 10,
   7, 5 % ab Grad V bei HQ) – für das Optimum ohne Belang, für den Preis nicht: Die Empfehlung nennt sie.
-- *Raum je Wert:* Grenze des Gegenstands für den Wert aus dem Spiel (`InventoryItem.GetParameterMaxValue(BaseParam, Item)`,
-  FFXIVClientStructs) minus sein Wert ohne Materia (`GetParameterValue(…, includeMateria: false, …)`). Die Formel aus Gear
-  Planner bleibt Gegenprobe. Im Beispiel (790): Unbeugsamkeit 269 als größter Wert an der Grenze, kein Raum;
-  Entschlossenheit 188, Raum 81 – eine Materia XII (+54) passt, eine zweite verlöre 27 Punkte; jeder Wert, den die Kappe nicht
-  trägt, Raum 269. Bei 780: 263 und 184, Raum 79. Die Grenze gleich dem größten Wert ist hier abgelesen, nicht vom Spiel
-  bestätigt; `GetParameterMaxValue` entscheidet.
-- *Belegung:* welche Materia schon in welchem Platz sitzt (`Materia`, `MateriaGrades`), damit die Empfehlung den Umbau nennt
-  (Herauslösen kann die Materia zerstören; Quelle des Satzes: consolegameswiki, nicht geprüft).
+- *Raum je Wert:* Grenze des Gegenstands für den Wert aus dem Spiel
+  (`InventoryItem.GetParameterMaxValue(BaseParam, Item)`, FFXIVClientStructs) minus sein Wert ohne Materia
+  (`GetParameterValue(…, includeMateria: false, …)`). Die Formel aus Gear Planner bleibt Gegenprobe. Im Beispiel (790):
+  Unbeugsamkeit 269 als größter Wert an der Grenze, kein Raum; Entschlossenheit 188, Raum 81 – eine Materia XII (+54)
+  passt, eine zweite verlöre 27 Punkte; jeder andere Kampfwert, den die Kappe nicht trägt, Raum 269, Frömmigkeit 188
+  (`MeldParam`[1] 70 statt 100: ⌊⌊3164 · 70 / 100⌋ · 85 / 100⌋ / 10). Bei 780: 263 und 184, Raum 79. Die Grenze gleich
+  dem größten Wert ist hier abgelesen, nicht vom Spiel bestätigt; `GetParameterMaxValue` entscheidet.
+- *Belegung:* welche Materia schon in welchem Platz sitzt (`Materia`, `MateriaGrades`), damit die Empfehlung den Umbau
+  nennt und was er kostet: Herauslösen gibt eine Materia nur mit einer Chance zurück, sonst ist sie verloren – älter als
+  die laufende Erweiterung 100 %, niedriger Grad der laufenden 80 %, hoher Grad 40 % (consolegameswiki, „Materia“,
+  „Removal and retrieval“, gelesen 17.12.2026). Die Empfehlung nennt je Umbau den Gewinn und die erwartete Zahl
+  verlorener Steine.
 - *Bestand an Materia:* wie viele Steine jeder Art und jedes Grades er im Inventar hat; die Empfehlung rechnet wahlweise
   nur mit vorhandenen oder nennt, was fehlt.
 
 Daraus die Menge der möglichen Belegungen je Gegenstand: für jeden Platz ein Wert (oder leer) mit dem höchsten erlaubten
-Grad, was über den Raum geht, verfällt. Ein niedrigerer Grad lohnt nur, wo er den Raum genauer füllt und ein anderer Platz
-den Rest trägt; die Aufzählung prüft auch ihn.
+Grad, was über den Raum geht, verfällt. Für die Summe ist der höchste erlaubte Grad nie schlechter: min(Raum, 54) ≥
+min(Raum, 36) für jeden Raum, und kein anderer Platz gewinnt dadurch Raum. Ein niedrigerer Grad zählt nur, wenn der
+höhere nicht im Bestand ist oder seine Chance im zusätzlichen Platz den Preis treibt (consolegameswiki: Grad I 90, 48,
+28, 16 %, ab Grad V 17, 10, 7, 5 % je zusätzlichem Platz bei HQ); nur dafür prüft die Aufzählung ihn.
 
 **Geteilte Gegenstände** (sein Hinweis, 17.11.2026: „bedenke, dass accessoires über mehrere jobs gleich sind. die werte eher
 allgemeiner für die möglichen jobs. spezialierung dann bei dem anderen equip auf den konkreten job“). Wer einen Gegenstand
 tragen kann, sagt `Item.ClassJobCategory`; Stand Stufe 780/790 (Blatt, 17.11.2026):
 - Schmuck je Rollengruppe: „of Slaying“ MNK DRG SAM RPR BST, „of Aiming“ BRD NIN MCH DNC VPR, „of Casting“ BLM SMN RDM BLU
   PCT, „of Healing“ alle Heiler, „of Fending“ alle Tanks.
-- Rüstung enger: „of Maiming“ DRG RPR, „of Striking“ MNK SAM BST, „of Scouting“ NIN VPR; bei Tanks, Heilern und Magiern auch
-  die Rüstung je ganzer Rolle („of Fending“, Kopf 790: alle sechs Tank-Klassen und -Jobs).
+- Rüstung enger: „of Maiming“ DRG RPR, „of Striking“ MNK SAM BST, „of Scouting“ NIN VPR, „of Aiming“ BRD MCH DNC (Zeilen
+  49618 bis 49622); bei Tanks, Heilern und Magiern die Rüstung je ganzer Rolle („of Fending“, Kopf 790: alle sechs
+  Tank-Klassen und -Jobs).
 - Die Waffe gehört einem Job.
 
 Das ist die Stufung aus CLAUDE.md, „Universell zuerst“, am Gegenstand: Je mehr Jobs ihn tragen, desto allgemeiner seine
-Materia; die Spezialisierung auf den Job trägt das enger geteilte. Die Sets kommen aus seinen Gearsets (`RaptureGearsetModule`:
-bis zu 100, je Job, je 14 Felder mit Materia und Graden; FFXIVClientStructs 80cb4a7). Werte tragen davon höchstens 12:
-Waffe, Schild (nur Paladin), Kopf, Körper, Hände, Beine, Füße, Ohrringe, Halskette, Armreif, zwei Ringe – sonst 11; das Feld
-Gürtel ist seit dem Wegfall der Gürtel leer, der Seelenkristall trägt keine Werte (seine Frage, 17.11.2026); ein Gegenstand, der in mehreren
-Sets steht (gleiche Zeile und Qualität, gleiche Materia), ist ein Stück und bekommt eine Belegung. Steht dieselbe Zeile mit
-verschiedener Materia in zwei Sets, sind es zwei Stücke.
+Materia; die Spezialisierung auf den Job trägt das enger geteilte. Die Sets kommen aus seinen Gearsets
+(`RaptureGearsetModule`: bis zu 100, je Job, je 14 Felder mit Materia und Graden; FFXIVClientStructs 80cb4a7). Werte
+tragen davon höchstens 12: Waffe, Schild (nur Paladin), Kopf, Körper, Hände, Beine, Füße, Ohrringe, Halskette, Armreif,
+zwei Ringe – sonst 11; das Feld Gürtel ist seit dem Wegfall der Gürtel leer, der Seelenkristall trägt keine Werte (seine
+Frage, 17.11.2026). Ein Stück ist ein Gegenstand im Bestand (angelegt, Inventar, Rüstungsschrank), nicht ein Eintrag im
+Gearset: Ein Gearset verweist auf ein Stück über Zeile, Qualität und Materia, und gleiche Gegenstände im Bestand sind so
+viele Stücke, wie dort liegen. Zwei gleiche Ringe, die das Blatt `Item` nicht als einzigartig führt (etwa Zeile 49322
+der Stufe 770; die Ringe der Stufe 790 sind einzigartig), sind zwei Stücke mit je eigener Belegung. Weicht die Materia
+eines Gearsets vom Stück ab, gilt die des Stücks, und die Empfehlung nennt das Set als veraltet.
 
-Bewertet wird gemeinsam: Für eine Belegung des geteilten Stücks wählt jeder Job, der es trägt, das Beste in seinen übrigen
-Gegenständen; zählt die Summe seiner Gewinne über diese Jobs. Weil jeder Job seine eigenen Gegenstände in Schritt 2 ohnehin
-über die erreichbaren Summen löst, ist das exakt und nicht „erst Schmuck, dann der Rest“ der Reihe nach – die Reihe nach würde
-den Schmuck für einen Job festlegen, dem ein anderer die bessere Verteilung abnähme. Gewicht je Job ab Werk gleich; wer einen
-Job häufiger spielt, kann ihn höher gewichten (seine Wahl, er spielt alle Kampfjobs, den Maschinisten öfter – CLAUDE.md,
-„Nutzungsprofil“). Tempostufe und Rolle (Unbeugsamkeit, Frömmigkeit) gelten je Job, nicht je Gegenstand.
+Bewertet wird gemeinsam: Für jede Kombination der Belegungen aller geteilten Stücke löst jeder Job, der eines davon
+trägt, seine übrigen Gegenstände (Schritt 2); gewählt wird die Kombination mit der größten gewichteten Summe, je Ziel
+der Rangfolge getrennt – erst das erste Ziel, unter Gleichstand das zweite. Nur gemeinsam aufgezählt ist das exakt und
+nicht „erst Schmuck, dann der Rest“ der Reihe nach – die Reihe nach würde den Schmuck für einen Job festlegen, dem ein
+anderer die bessere Verteilung abnähme; die Kombinationen kürzt dieselbe Schranke wie in Schritt 2. Gewicht je Job ab
+Werk gleich, mehrere Sets eines Jobs teilen sich sein Gewicht; wer einen Job häufiger spielt, kann ihn höher gewichten
+(seine Wahl, er spielt alle Kampfjobs, den Maschinisten öfter – CLAUDE.md, „Nutzungsprofil“). Tempostufe und Rolle
+(Unbeugsamkeit, Frömmigkeit) gelten je Job, nicht je Gegenstand.
 
 **Schritt 2 – das Optimum darin:** über alle Gegenstände die erreichbaren Summen je Wert, bewertet wie unter „Was eine Empfehlung braucht“, ohne Essen
 (siehe „Essen“); danach der Hinweis zum Essen für das gefundene Set. **Umgekehrt** dient das freie Optimum – die beste Verteilung derselben Zahl Punkte ohne Plätze und Grenzen –
@@ -176,21 +199,29 @@ Frömmigkeit „a Healer only function“):
 | Rolle | an erster Stelle | Materia dafür | an zweiter Stelle | Materia dafür |
 |---|---|---|---|---|
 | Tank | Durchhalten: Schaden einstecken und mindern | Unbeugsamkeit (erlittener Schaden, Koeffizient 200) | Schaden | Kritisch, Entschlossenheit, Direkt, Unbeugsamkeit (ausgeteilt, 112) |
-| Heiler | Heilvermögen: Heilung je Einsatz | Entschlossenheit, Kritisch, Zaubertempo (HoT-Stärke, Wirkzeit) | Schaden, an dritter Stelle MP | Direkt, dazu dieselben; Frömmigkeit (nur MP) zuletzt |
+| Heiler | Heilvermögen: Heilung je Einsatz | Entschlossenheit, Kritisch, Zaubertempo (nur HoT-Stärke) | Schaden, an dritter Stelle MP | Direkt, dazu dieselben; Frömmigkeit (nur MP) zuletzt |
 | alle anderen | Schaden | Kritisch, Entschlossenheit, Direkt, Tempo | Durchhalten, besser geheilt werden | keine nach akhmorning: kein Materia-Wert wirkt für sie auf erlittenen Schaden oder empfangene Heilung (der Text der Entschlossenheit lässt es offen, siehe „Offen“); Konstitution (LP) nur über Ausrüstung und Essen |
 
 **Bewertung als Rangfolge:** Zuerst das Optimum des ersten Ziels; unter den Belegungen, die es erreichen, das beste des
 zweiten. Wegen der Sprünge erreichen oft viele Belegungen dieselbe Stufe des ersten Ziels – dort entscheidet das zweite.
-- *Tank:* Faktor des erlittenen Schadens aus Unbeugsamkeit zuerst; LP und Verteidigung bewegt Materia nicht. Dann Schaden wie
-  bei allen.
-- *Heiler:* Heilfaktor f(Entschlossenheit) · (1 + Chance_krit · (Schaden_krit − 1)) zuerst, dann Schaden (Direkt), dann MP
-  je Tick aus Frömmigkeit. Seine Präzisierung (17.11.2026): Frömmigkeit ist nur MP-Regeneration (Blatt `BaseParam` 6: „Affects
-  MP regeneration … Only applicable when in battle and role is Healer“; akhmorning: „a Healer only function that linearly
-  increases the passive MP recovered“ – ein weiterer Vorteil steht in keiner der Quellen), und dass ein Heiler kaum noch MP
-  hat, ist selten, außer wenn viele zu beleben waren; „daher ist manaregeneration sogar drittrangig“. Seine Mitschnitte
-  stützen das (11. bis 16.11.2026, alle Heiler-Aktionen): 21 von 17 509 unter 20 % MP, alle in zwei Episoden mit drei
-  Wiederbelebungen kurz davor (Pilgers Pfad 15.11.2026, Welt der Dunkelheit 13.11.2026). Ob Frömmigkeit aus der Ausrüstung in den Tiefen
-  Gewölben wirkt, in denen eine der Episoden lag, ist unbelegt.
+- *Tank:* Faktor des erlittenen Schadens aus Unbeugsamkeit zuerst; LP und Verteidigung bewegt Materia nicht. Dann
+  Schaden wie bei allen. Die eigene Heilung des Tanks gehört nach seinem Wortlaut („schaden einstecken oder mitigieren“)
+  nicht zum ersten Ziel; sie wächst mit Unbeugsamkeit (112), Entschlossenheit und Kritisch, nicht mit Direkt
+  (akhmorning: Direkt „does not affect heals“). Bei gleichem Schaden zieht die Rangfolge deshalb den Wert vor, der auch
+  heilt.
+- *Heiler:* Heilung je Einsatz zuerst: f(Entschlossenheit) · (1 + Chance_krit · (Schaden_krit − 1)), für den Anteil der
+  HoT-Heilung zusätzlich · f(Tempo) (Tabelle, „Stärke von DoT, HoT, Autoangriff“); der Anteil je Job ist eine Eingabe,
+  ohne Quelle unbelegt, und ohne ihn zählt Tempo im ersten Ziel nicht. Die Wirkzeit gehört zur GCD-Stufe (*Tempo* unter
+  „Was eine Empfehlung braucht“), nicht zur Heilung je Einsatz. Dann Schaden (Direkt), dann MP je Tick aus Frömmigkeit.
+  Seine Präzisierung (17.11.2026): Frömmigkeit ist nur MP-Regeneration (Blatt `BaseParam` 6:
+  „Affects MP regeneration … Only applicable when in battle and role is Healer“; akhmorning:
+  „a Healer only function that linearly increases the passive MP recovered“ – ein weiterer Vorteil steht in keiner der
+  Quellen), und dass ein Heiler kaum noch MP hat, ist selten, außer wenn viele zu beleben waren;
+  „daher ist manaregeneration sogar drittrangig“. Seine Mitschnitte stützen das (11. bis 16.11.2026, alle
+  Heiler-Aktionen): 21 von 17 509 unter 20 % MP, alle in zwei Episoden mit drei Wiederbelebungen kurz davor (Pilgers
+  Pfad 15.11.2026, Welt der Dunkelheit 13.11.2026). In Pilgers Pfad wirkt die Ausrüstung nicht (*Ohne Wirkung der
+  Ausrüstung*): Die Episode dort zeigt MP-Mangel ohne Frömmigkeit aus der Ausrüstung und sagt über sie nichts; für die
+  Rangfolge der Materia steht die Episode in der Welt der Dunkelheit allein.
 - *Alle anderen:* Schaden; das zweite Ziel greift bei der Materia nicht, nur im Hinweis zum Essen (Konstitution bei gleichem
   Schaden).
 - *Geteilte Gegenstände:* Jeder Job bewertet nach seiner Rolle; ein Stück, das nur eine Rolle trägt, folgt ihr ganz.
@@ -204,20 +235,31 @@ zweiten. Wegen der Sprünge erreichen oft viele Belegungen dieselbe Stufe des er
 - *Bestand:* die Gearsets mit Schritt 1 (siehe „Geteilte Gegenstände“), die angelegte Ausrüstung
   (`InventoryType.EquippedItems`) als laufendes Set; die Werte des Charakters
   (`PlayerState.Attributes`, Konzept 03) als Gegenprobe der Summe; Job und Stufe (Stufenwerte, Rolle für Unbeugsamkeit).
-- *Bewertung:* je Rolle in der Rangfolge aus „Was zuerst zählt, je Rolle“; der Schadensfaktor aus den Werten, die Materia
-  bewegt: f(Entschlossenheit) · f(Unbeugsamkeit, nur Tanks) · (1 + Chance_krit · (Schaden_krit − 1)) · (1 + 0,25 ·
-  Chance_direkt), dazu das Tempo (*Tempo*). Hauptwert und
-  Waffenschaden bewegt Materia auf Stufe 100 nicht; sie sind für den Vergleich zweier Melds ein gemeinsamer Faktor und fallen
-  heraus – der unbelegte Faktor des Hauptwerts trägt die Empfehlung also nicht.
-- *Tempo:* Mehr Tempo bringt GCDs je Zeit und stärkere DoTs und Autoangriffe, aber ob eine Tempostufe einem Job nützt, hängt
-  an seiner Rotation (Buff-Fenster, die eine feste Zahl GCDs fassen; A873 für das Weben). Gear Planner beantwortet das mit
-  einer Simulation je Job. Ohne Simulation bleibt die GCD-Stufe eine Vorgabe des Spielers – die heutige oder eine gewählte –,
-  und jeder Tempopunkt über ihrer Schwelle zählt nur mit seiner DoT- und Autoangriffsstärke.
-- *Lösung (Schritt 2):* Melds hängen voneinander ab (Grenzen je Gegenstand, Sprünge über das ganze Set); einzeln die beste
-  Materia je Platz zu wählen verfehlt das Optimum, wo ein Punkt eine Stufe verfehlt. Die Belegungen aus Schritt 1 sind je
-  Gegenstand wenige, über 11 oder 12 Gegenstände viele: Über die Gegenstände hinweg werden die erreichbaren Summen fortgeschrieben,
-  dominierte verworfen, mit dem freien Optimum als Schranke; am Ende jede Summe ohne Essen exakt bewertet. Für das beste Set
-  dann jedes Essen einzeln: Wert mit Essen = Wert + min(Obergrenze, ⌊Wert · Anteil⌋), bewertet wie unter *Bewertung*.
+- *Bewertung:* je Rolle in der Rangfolge aus „Was zuerst zählt, je Rolle“; der Schadensfaktor aus den Werten, die
+  Materia bewegt: f(Entschlossenheit) · f(Unbeugsamkeit, nur Tanks) · [Anteil ohne sichere Treffer · (1 + Chance_krit ·
+  (Schaden_krit − 1)) · (1 + 0,25 · Chance_direkt) + Anteile sicherer kritischer oder direkter Treffer mit ihrem eigenen
+  Faktor], dazu das Tempo (*Tempo*). Die Anteile je Job sind Eingaben, ohne Quelle je Job unbelegt. Gerechnet wird ohne
+  Gruppenbuffs; mit ihnen wiegt Kritisch etwas mehr und Direkt etwas weniger (*Keine feste Reihenfolge der
+  Schadenswerte*). Hauptwert und Waffenschaden bewegt Materia auf Stufe 100 nicht; sie sind für den Vergleich zweier
+  Melds ein gemeinsamer Faktor und fallen heraus – der unbelegte Faktor des Hauptwerts trägt die Empfehlung also nicht.
+- *Tempo:* Mehr Tempo bringt GCDs je Zeit und stärkere DoTs, HoTs und Autoangriffe; ob eine schnellere GCD-Stufe einem
+  Job nützt, hängt an seiner Rotation (Buff-Fenster, die eine feste Zahl GCDs fassen). Das Weben hängt an der Stufe nur
+  beim Mönch: Ein dritter Weave bräuchte beim gemessenen Median des Webfensters (0,635 s) einen GCD ab 2,54 s, langsamer
+  als jede Tempostufe (2,50 s); der zweite geht unter 1,91 s verloren, und nur der Mönch liegt mit 1,96 s nahe dieser
+  Grenze (Konzept 03, „Wie stark das Tempo sich ändern müsste“). Gear Planner beantwortet den Wert einer Stufe mit einer
+  Simulation je Job. Ohne Simulation ist eine GCD-Stufe ein Intervall der Tempowerte – von ihrer Untergrenze bis vor die
+  nächste Schwelle –, das die Lösung nicht verlässt: Die Empfehlung rechnet die Lösung je erreichbarer Stufe und nennt
+  je Stufe den Schadensfaktor ohne Tempo und den Abstand zur heutigen; Voreinstellung ist die heutige. Innerhalb einer
+  Stufe zählt Tempo mit seiner DoT-, HoT- und Autoangriffsstärke, und überschüssiges Tempo legt die Empfehlung in andere
+  Werte um, solange die Untergrenze hält. Welche Stufe einem Job mehr bringt als ihr Verlust an Kritisch, Direkt und
+  Entschlossenheit, entscheidet ohne Simulation keine Formel; das steht bei jeder Stufe als unbelegt. Bei gehasteten
+  Jobs sind die Schwellen selbst unbelegt (Tabelle, Zeile Hast); dort gilt der gemessene GCD (siehe „Prüfweg“).
+- *Lösung (Schritt 2):* Melds hängen voneinander ab (Grenzen je Gegenstand, Sprünge über das ganze Set); einzeln die
+  beste Materia je Platz zu wählen verfehlt das Optimum, wo ein Punkt eine Stufe verfehlt. Die Belegungen aus Schritt 1
+  sind je Gegenstand wenige, über 11 oder 12 Gegenstände viele: Über die Gegenstände hinweg werden die erreichbaren
+  Summen fortgeschrieben, dominierte verworfen (für Tempo nur innerhalb der Stufe), mit dem freien Optimum als Schranke;
+  am Ende jede Summe ohne Essen exakt bewertet. Für das beste Set dann jedes Essen einzeln: Wert mit Essen = Wert +
+  min(Obergrenze, ⌊Wert · Anteil⌋), bewertet wie unter *Bewertung*.
 
 ## Wege zur Empfehlung
 
@@ -225,26 +267,35 @@ zweiten. Wegen der Sprünge erreichen oft viele Belegungen dieselbe Stufe des er
   jeden Job. Schwäche: zwei fremde Werkzeuge, xivgear außerhalb des Spiels, das angelegte Set muss er übertragen.
 - *1 – Stufen anzeigen:* je Wert der nächste und vorige Stufenwert und die Punkte ohne Wirkung, aus dem angelegten Set. Stärke:
   klein, exakt, ohne Annahme über Rotationen. Schwäche: keine Empfehlung; deckt sich mit Character Panel Refined.
-- *2 – Melds empfehlen ohne Simulation (empfohlen):* Bewertung wie unter „Was eine Empfehlung braucht“ bei fester GCD-Stufe, Lösung über die Summen.
-  Stärke: im Spiel, aus dem angelegten Set, unabhängig vom Essen, dazu der Hinweis auf das beste Essen, für jeden Job gleich (Ebene „alle“), Sprünge und Grenzen
-  exakt. Schwäche: Tempo nur als gewählte Stufe; Jobs, deren Wert stark an der Tempostufe hängt, brauchen die Wahl des
-  Spielers.
+- *2 – Melds empfehlen ohne Simulation (empfohlen):* Bewertung wie unter „Was eine Empfehlung braucht“ je erreichbarer
+  GCD-Stufe, Lösung über die Summen. Stärke: im Spiel, aus dem angelegten Set, unabhängig vom Essen, dazu der Hinweis
+  auf das beste Essen, für jeden Job dieselbe Formel (Ebene „alle“) mit seinen Anteilen sicherer Treffer, Sprünge und
+  Grenzen exakt. Schwäche: Den Wert einer GCD-Stufe selbst beantwortet sie nicht; sie zeigt jede erreichbare statt
+  einer.
 - *3 – Melds mit Simulation:* wie Gear Planner, je Job eine Rotationssimulation. Stärke: beantwortet auch das Tempo. Schwäche:
   eine Simulation je Job ist ein eigenes Werk und veraltet mit jedem Patch; RSR hat Rotationen, aber kein Zeitmodell, das
   Schaden über einen Kampf rechnet.
-- *Antithese gegen 2:* Ein Optimierer ohne Simulation empfiehlt bei Jobs mit Tempostufe falsch. Entkräftet nur, wenn die
-  GCD-Stufe fest bleibt: Die Empfehlung ändert dann nie das Tempo, sondern verteilt nur Kritisch, Direkt, Entschlossenheit
-  und Unbeugsamkeit. Hält für den Fall, dass der Spieler eine andere Stufe will – dann wählt er sie, und die Empfehlung
-  rechnet für diese.
+- *Antithese gegen 2:* Ein Optimierer ohne Simulation empfiehlt bei Jobs mit Tempostufe falsch. Entkräftet für die
+  Verteilung: Die Empfehlung verlässt keine GCD-Stufe und rechnet jede erreichbare; sie verteilt Kritisch, Direkt,
+  Entschlossenheit, Unbeugsamkeit und das Tempo innerhalb der Stufe. Hält für den Wert der Stufe selbst: Welche einem
+  Job mehr bringt, beantwortet nur eine Simulation (Weg 3); bis dahin nennt die Empfehlung je Stufe den Schadensfaktor
+  ohne Tempo. Preis: Ein Spieler, der eine Stufe ohne diesen Vergleich wählt, kann Schaden verschenken, den die
+  Empfehlung nicht beziffert.
 - *Antithese gegen „Schaden zuerst“:* durch seine Vorgabe entschieden – je Rolle ein erstes und ein zweites Ziel (siehe
   „Was zuerst zählt, je Rolle“).
 - *Antithese gegen 1 und 2:* Character Panel Refined zeigt die Stufen schon. Für 2 hält das nicht: Es empfiehlt keine Melds.
 
 ## Prüfweg
 
-- Die Formeln gegen das Spiel: Das Charakterfenster zeigt Chance und Schaden kritischer Treffer, Chance direkter Treffer und
-  den GCD; je Formel muss der Wert aus `PlayerState.Attributes` genau den angezeigten ergeben. Der Wert von `Main` lässt sich
-  so an der Entschlossenheit prüfen (sie nutzt ihn), bevor eine Empfehlung auf ihm steht.
+- Die Formeln gegen das Spiel: Das Charakterfenster des Spiels zeigt nur die Werte, nicht ihre Wirkung; Prozente und GCD
+  zeigt erst Character Panel Refined („adding useful stats like critical hit and direct hit percentages“, README,
+  gelesen 17.12.2026), und das rechnet dieselben Formeln – keine Gegenprobe. `Main` prüft die Frömmigkeit: Ein Heiler
+  mit zwei Frömmigkeitswerten beiderseits einer mit `Main` = 440 berechneten Stufe muss im Kampf je Tick genau 1 MP mehr
+  erhalten (ACT-Mitschnitt) [Schätzung: Der Tick hat keine Zufallskomponente; akhmorning nennt für Frömmigkeit keine].
+  Schaden eignet sich dafür nicht: Eine Stufe der Entschlossenheit hebt ihn um 0,1 %, die Streuung ist ±5 % (akhmorning,
+  „Damage & Healing“).
+- Der GCD unter dauernder Hast: an der Puppe an zwei Tempowerten beiderseits einer berechneten Schwelle gemessen, wie in
+  Konzept 03, „Wie stark das Tempo sich ändern müsste“.
 - Die Grenzen: `GetParameterMaxValue` des Spiels gegen die Formel aus Gear Planner je angelegtem Gegenstand; dazu die rote
   Färbung im Meld-Fenster (consolegameswiki).
 - Die Lösung gegen eine vollständige Aufzählung an einem kleinen Set (zwei, drei Gegenstände), wo das Durchprobieren aller
@@ -252,14 +303,14 @@ zweiten. Wegen der Sprünge erreichen oft viele Belegungen dieselbe Stufe des er
 
 ## Offen
 
-- `Main` auf Stufe 100 (440): in keinem Blatt gefunden; Werkzeugquellen und akhmorning stimmen überein. Bis zur Prüfung am
-  Charakterfenster unbelegt am Spiel.
+- `Main` auf Stufe 100 (440): in keinem Blatt gefunden; Werkzeugquellen und akhmorning stimmen überein. Bis zur Prüfung
+  über die Frömmigkeit (siehe „Prüfweg“) unbelegt am Spiel.
 - Der Faktor des Hauptwerts je Stufe (Werkzeugtabelle „after some testing“): für die Empfehlung ohne Belang (fällt heraus),
   für jede Aussage über absoluten Schaden unbelegt.
-- Ob Entschlossenheit (und Unbeugsamkeit) auch empfangene Heilung hebt (seine Frage, 17.11.2026). Der Text des Spiels lässt es
-  offen (`BaseParam` 44, deutsch: „desto höher … die Höhe der durch Magie geheilten LP“; englisch: „the amount of HP restored
-  by healing spells“; 19: „regenerierte LP“); akhmorning sagt für beide „It does not affect the heals you receive“ –
-  Community-Forschung, nicht von mir gemessen. Prüfweg: dieselbe Heilaktion desselben Heilers auf ihn, ohne kritische Treffer,
-  unter zwei seiner Sets mit verschiedener Entschlossenheit; die Streuung einer Heilung (±5 %, akhmorning) verlangt viele
-  Treffer je Set. Bis dahin gilt die Aussage der Quelle, und für die Rollen außer Tank und Heiler wirkt keine Materia auf ihr
-  zweites Ziel.
+- Ob Entschlossenheit (und Unbeugsamkeit) auch empfangene Heilung hebt (seine Frage, 17.11.2026). Der Text des Spiels
+  lässt es offen (`BaseParam` 44, deutsch: „desto höher … die Höhe der durch Magie geheilten LP“; englisch:
+  „the amount of HP restored by healing spells“; 19: „regenerierte LP“); akhmorning sagt für beide
+  „It does not affect the heals you receive“ – Community-Forschung, nicht von mir gemessen. Prüfweg: dieselbe Heilaktion
+  desselben Heilers auf ihn, ohne kritische Treffer, unter zwei seiner Sets mit verschiedener Entschlossenheit; die
+  Streuung einer Heilung (±3 %, akhmorning, „Damage & Healing“) verlangt viele Treffer je Set. Bis dahin gilt die
+  Aussage der Quelle, und für die Rollen außer Tank und Heiler wirkt keine Materia auf ihr zweites Ziel.

@@ -34679,6 +34679,43 @@ offene Arbeit „PvP: Chain Stratagem nur auf Guard, halbierter Guard ausgelasse
   Konzept 07, „Gefährdungsklassen statt einer Kette von Kurzschlüssen“; `archive.py show A757`, `A761`;
   `check_movement_types.py` (Lauf). Rechnung 99 % / 2 = 49,5 % Minderung, also 50,5 % genommen.
 
+### A1132 · Alle Konzepte einzeln auf Fehler geprüft, Schritt 1: Konzept 26 (17.12.2026)
+
+Konzept 26 ganz (Quellen, Formeln, Sprünge, Grenzen, Materia, Essen, Schritt 1 und 2, geteilte Gegenstände, Rangfolge je
+Rolle, Bewertung, Tempo, Wege, Prüfweg, Offen). 18 Befunde des Prüfberichts, alle an den Quellen selbst nachgeprüft
+(akhmorning „Skill & Spell Speed“, „Piety“, „Tenacity“, „Determination“, „Direct Hit“, „Critical Hit“, „Damage &
+Healing“; consolegameswiki „Materia“, „Pilgrim's Traverse“, „Palace of the Dead“, „PvP“, „PvP Gear“; README von Character
+Panel Refined; xivapi v2 `BaseParam` 6, 19, 44, `ItemLevel` 790, `Item` 49322, 49603, 49618 bis 49622, 49640, 49653,
+`ContentFinderCondition` 174 deutsch; alle abgerufen 17.12.2026); alle gehalten, dazu ein eigener Befund (Streuung einer
+Heilung ±3 %, nicht ±5 %). 2 hoch, 6 mittel, 11 niedrig. Ins TODO nichts: Das Konzept ist ein Nebenprojekt ohne Code
+(TODO, „Nebenprojekt: Charakterwerte, Stufen und Materia-Empfehlung“); alle Befunde sind im Konzept selbst berichtigt.
+
+- *Hoch:* (1) Der Heiler bewertete Zaubertempo in der Tabelle im ersten Ziel, in dessen Formel nicht, und „Wirkzeit“ passte
+  nicht zu „Heilung je Einsatz“; jetzt Tempo im ersten Ziel nur mit dem HoT-Anteil, die Wirkzeit bei der GCD-Stufe.
+  (2) „Die Empfehlung ändert nie das Tempo“ widersprach der Wertung jedes Tempopunkts über der Schwelle; jetzt ist eine
+  GCD-Stufe ein Intervall, das die Lösung nicht verlässt, Dominanz gilt für Tempo nur darin.
+- *Mittel:* (3) Die GCD-Stufe als Wahl des Spielers trotz haltender Antithese: jetzt Lösung je erreichbarer Stufe mit
+  Schadensfaktor ohne Tempo, Preis benannt. (4) Sichere kritische oder direkte Treffer und Gruppenbuffs fehlten in der
+  Bewertung. (5) GCD-Formel ohne Einheit und ohne Hast; Schwellen gehasteter Jobs unbelegt. (6) Prüfweg am
+  Charakterfenster zirkulär (die Prozente zeigt erst Character Panel Refined mit denselben Formeln); jetzt `Main` über die
+  MP je Tick der Frömmigkeit. (7) Synchronisation: nur Gegenstände über der Inhaltsstufe verlieren Materia; Pilgers Pfad,
+  Palast der Toten und PvP ohne Wirkung der Ausrüstung. (8) Stück über Gearsets bestimmt statt im Bestand.
+- *Niedrig:* (9) gemeinsame Aufzählung der geteilten Stücke; (10) niedrigerer Grad nie besser für die Summe;
+  (11) Rückgewinnung beim Herauslösen 100/80/40 %; (12) Raum der Frömmigkeit 188 statt 269; (13) Rüstung „of Aiming“
+  BRD MCH DNC; (14) Selbstheilung des Tanks als Abgrenzung; (15) Pilgers Pfad stützt die Rangfolge der Frömmigkeit
+  nicht; (16) Grundwert 200 der Frömmigkeit unbelegt; (17) Inhalt von A873 statt Verweis; (18) „stetig“ beim Hauptwert;
+  dazu die Streuung der Heilung.
+- *Verworfen:* keiner.
+- *Eigener Fehler:* Die Streuung ±5 % galt für Schaden; eine direkte Heilung streut ±3 % (akhmorning, „Damage & Healing“).
+  Den Prüfweg über das Charakterfenster hatte ich ohne Blick auf das Fenster des Spiels geschrieben.
+  In der Berichtigung stand die Spalte `IsUnique` des Blatts als Bezeichner; `check_concept_identifiers.py` schlug an, die
+  Stelle nennt die Eigenschaft jetzt in Worten.
+- *Für Schritt 3 vorgemerkt:* ob der Bestand (Inventar, Rüstungsschrank) Stücke so trennt, dass zwei gleiche Ringe zwei
+  Stücke sind; die Aussagen über `xivmath.ts`, `meldsolver.ts`, `autoDhitBonusDmg`, `InventoryItem`,
+  `RaptureGearsetModule` und `GetParameterMaxValue` an den Klonen prüfen, falls je gebaut wird.
+- *Quellen, am 17.12.2026 selbst gelesen:* wie oben; die Zählung „21 von 17 509“ aus seinen Mitschnitten nicht erneut
+  gezählt.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
