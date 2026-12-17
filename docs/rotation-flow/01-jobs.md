@@ -123,10 +123,10 @@ Einziger Heiler mit einem zweistufigen Cast-Modell (Eukrasia + Folgeaktion).
 Das erzwingt eine eigene Vorstufe (`_EukrasiaActionAim`), die kein anderer Job
 kennt — die acht Stufen sind größtenteils diesem Modell geschuldet. Einen eigenen Sustain-Zweig für Eukrasian
 Diagnosis auf dem Tank gibt es nicht. Die Barriere im Pull läuft über die gemeinsame Heilerregel `TryPullUpkeepOnTank`
-als Eukrasia-Ziel in Stufe 1 (`PullBarrierDue`, Option `UsePreEukrasianDiagnosis`, ab Werk an; Konzept 15, V1). Sie
+als Eukrasia-Ziel in Stufe 1 (`PullBarrierDue`, Option `UsePreEukrasianDiagnosis`, ab Werk an; Konzept 15, „V1: Vorbeugender HoT oder Schild auf den Tank im Pull“). Sie
 erneuert die Barriere bei Ablauf und bei Verbrauch durch Schaden, solange der Tank eine Gruppe anläuft oder bindet,
 und gibt nie das MP der eigenen Wiederbelebung aus; das ist seine Vorgabe (27.09. und 03.10.2026, A251), samt ihrem
-Preis: In einem großen Pull bricht die Barriere oft, und jede Erneuerung kostet Eukrasia, einen GCD statt Dosis und
+Preis: In einem großen Pull bricht die Barriere oft, und jede Erneuerung kostet Eukrasia und Eukrasian Diagnosis, zusammen 2,5 s statt Dosis, und
 800 MP (Konzept 15, „Was die Erneuerung im Kampf kostet“). Der frühere eigene Zweig (entfernt am 05.09.2026, A5)
 erneuerte ebenso bei Verbrauch, aber ohne diesen Auftrag, ohne MP-Reserve und vor Phlegma und jedem Schaden; die
 Erneuerung bei Verbrauch selbst ist kein Defekt.
@@ -201,7 +201,7 @@ Flächentreffern, auch wenn die Flagge der Flächenabwehr nicht steht. Grund: Mi
 Mehrfach-Sammelmarker (Option, ab Werk aus) bliebe Seraphism in Serien ohne Marker ungenutzt; zwei Unteroptionen, ab
 Werk an, lassen die Serie und den gefährlichen Einzeltreffer zu – dieselbe Regel wie für Macrocosmos des Astrologen,
 Panhaima des Weisen und die Glocke des Weißmagiers (Konzept 08, beschränkte Heilerwerkzeuge; A468). Als einziger Heiler ohne Pflege auf dem Tank im Pull: Er hat keinen Sofortschild (Adloquium
-hat Wirkzeit), und Stehenbleiben ist erst am Ende des Wall-to-Wall vorgesehen (Konzept 15, V1).
+hat Wirkzeit), und Stehenbleiben ist erst am Ende des Wall-to-Wall vorgesehen (Konzept 15, „V1: Vorbeugender HoT oder Schild auf den Tank im Pull“).
 
 **Deployment Tactics nur mit jemandem, der den Schild bekommt (A597).** Die Aktion verbreitet das Galvanize ihres
 Ziels auf die Gruppenmitglieder im Umkreis (Wirktext PvE: „Extends Galvanize effect cast on self or target party member

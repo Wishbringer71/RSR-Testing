@@ -34,11 +34,13 @@ sinn für rsr und bringt eine adaptierung was?" Ergebnis über die Commits bis 1
   die RSR mit eigener Signatur nicht trifft.
 
 **Übernommen, weil RSR dort auf etwas wartete, das nicht kommt (A169):**
-- **Maschinist:** Mit „Only use Wildfire on Boss targets" fällt Hypercharge auf einem Nicht-Boss wie ohne
+- **Maschinist:** Mit „Only use Wildfire on Boss targets" fällt Hypercharge über Heat auf einem Nicht-Boss wie ohne
   Wildfire-Ausrichtung, sobald die Werkzeuge es zulassen, und nur, wenn die Kombo die Überhitzung überdauert
   (Dauer aus dem Wirktext). WrathCombo macht es ebenso (WrathCombo: `ShouldUseHyperchargeST`). Grund: Ohne
   diese Regel hielte RSR Heat dort für ein Wildfire zurück, das nie fällt; Hypercharge käme erst bei 100 Heat,
-  gegen Trash gäbe es weniger Überhitzungen, und Heat liefe über.
+  gegen Trash gäbe es weniger Überhitzungen, und Heat liefe über. Hypercharged aus Barrel Stabilizer (eine Überhitzung
+  ohne Heat) wartet dagegen auch gegen Trash auf Wildfire und fällt erst in der letzten Gelegenheit; offen mit Preis
+  (Konzept 14, „Rückfälle vor Ablauf, je Job“, Maschinist).
 
 **Schon vorhanden in RSR (kein Handlungsbedarf):**
 - Tankbuster- und Sammeltreffer-Erkennung über Zielmarkierungen (VFX): RSR hat sie, laut Kommentar
@@ -57,12 +59,12 @@ Arms mit Kanal-Sperre, die bis zum Treffer hält, ab Werk an (A164, A250). Impro
 
 | # | Idee (WrathCombo) | Was sich im Kampf ändert | Woran die Wahrscheinlichkeit gemessen wird | Einordnung |
 |---|---|---|---|---|
-| V1 | Vorbeugendes Regen oder Schild auf den Tank **ohne Countdown**, sobald er außerhalb des Kampfs nahe an Gegner kommt (WrathCombo: `PreEmptiveHot`, `PreEmptiveShield`; Weißmagier Regen, Astrologe Aspected Benefic, Weiser Eukrasian Diagnosis, Gelehrter Adloquium) | Dungeon-Pulls: Der Tank hat Regen oder Schild, bevor der erste Treffer fällt; ohne die Regel geschähe das nur im Countdown | Tank außerhalb des Kampfs in Reichweite eines Gegners — der Pull ist nah | **Gebaut (A184)** auf Stufe „Heiler", je Heiler eine Option; Weiser ab Werk an (A251) |
+| V1 | Vorbeugendes Regen oder Schild auf den Tank **ohne Countdown**, sobald er außerhalb des Kampfs nahe an Gegner kommt (WrathCombo: `PreEmptiveHot`, `PreEmptiveShield`; Weißmagier Regen, Astrologe Aspected Benefic, Weiser Eukrasian Diagnosis, Gelehrter Adloquium) | Dungeon-Pulls: Der Tank hat Regen oder Schild, bevor der erste Treffer fällt; ohne die Regel geschähe das nur im Countdown | genug Gegner in 20 y um den Tank, vor und während des Pulls (dieselbe Zählvorgabe wie beim Weißmagier-Regen) — der Pull ist nah oder läuft | **Gebaut (A184)** auf Stufe „Heiler", je Heiler eine Option; Weiser ab Werk an (A251) |
 | V2 | Zielmarkierungen: allgemeiner Präfix `vfx/lockon/eff/tank` statt einzelner Tank-Marker, dazu die bei RSR fehlenden Einträge (`sharelaser2tank`, `share_1`, zwei Dungeon-Sammelmarker) | Mehr Tankbuster und Sammeltreffer werden erkannt, bevor sie fallen; Einzel- und Flächenabwehr öffnen öfter rechtzeitig | Marker über dem Ziel — der Treffer ist angekündigt | **Gebaut (A189)** mit der Negativliste aus seiner Vorgabe, siehe „V2: Tankbuster-Marker breiter erkennen" |
 | V3 | Kuratierte Raidwide-, Tankbuster- und Ignorier-Listen je Begegnung (WrathCombo: `BattleData`, etwa Blicke, die wie Raidwides aussehen) | Weniger Fehlalarme bei Blickmechaniken, Raidwides ohne Flächen-Wurftyp werden erkannt | angekündigter Cast mit bekannter Wirkung | **Geprüft (A190):** keine Übernahme, siehe „V3: Begegnungsdaten" |
 | V4 | Samurai Meditate erst nach kurzem Stillstand | Weniger abgebrochenes Meditate beim kurzen Anhalten zwischen zwei Bewegungen | — | **Geprüft (A188):** nicht gebaut, siehe „V4: Meditate erst nach Stillstand" |
 | V5 | Tanzpartner neu wählen, wenn der Partner tot ist | Standard Finish und Devilment gehen nicht auf einen Toten | — | **Gebaut (A186)**, siehe „V5: Tanzpartner neu wählen" |
-| V6 | Kerachole nicht über eine liegende Sacred Soil legen (`SGE_OverProtect`) | Gruppenminderung zweier Heiler verteilt sich auf zwei Treffer statt einen | — | **Geprüft (A187):** nicht gebaut, siehe „V6: Kerachole über Sacred Soil" |
+| V6 | Kerachole nicht über eine liegende Sacred Soil legen (`SGE_OverProtect`) | Gruppenminderung zweier Heiler verteilt sich auf zwei Treffer statt einen | gemessene fremde Gruppenminderung auf den Mitgliedern | **Offen:** nicht gebaut; Teil der offenen Streckung der Heiler (Konzept 08), siehe „V6: Kerachole über Sacred Soil" |
 
 ## Seine Angaben zu den Vorschlägen
 
@@ -70,7 +72,7 @@ Vom 27.09.2026, wo nicht anders angegeben.
 
 | # | Wortlaut | Einordnung |
 |---|---|---|
-| V1 | „hatten wir doch schon mit dem hot des whm als standard vorhanden. schild bei schildheilern ist ebenso sinnvoll mit regelmäßiger erneuerung bei ablauf/verfall solange walltowall läuft. gleiche bedingungen wie bei whm hot. gibt es denn geringere instaschilde, die ohne aufwand erneuerbar sind, und die nicht overschilden?" | Hinweis (Weißmagier-Regen, am Code zu prüfen) und Vorgabe (Schildheiler: Schild mit Erneuerung bei Ablauf oder Verbrauch während Wall-to-Wall, Bedingungen wie beim Weißmagier-Regen), dazu eine Frage |
+| V1 | „hatten wir doch schon mit dem hot des whm als standard vorhanden. schild bei schildheilern ist ebenso sinnvoll mit regelmäßiger erneuerung bei ablauf/verfall solange walltowall läuft. gleiche bedingungen wie bei whm hot. gibt es denn geringere instaschilde, die ohne aufwand erneuerbar sind, und die nicht overschilden?" | Hinweis (Weißmagier-Regen, am Code zu prüfen) und Vorgabe (Schildheiler: Schild mit Erneuerung bei Ablauf oder Verbrauch während Wall-to-Wall, Bedingungen wie beim Weißmagier-Regen), dazu eine Frage, beantwortet unter „Sofortaktionen der Heiler im Laufen“ |
 | V2 | „negativliste ingame aufbauen, wenn ein vfx nachträglich als tankbuster falsifiziert wurde. (sicher speichern, nicht das gleiche debakel wie mit schadenstabelle bei aoe)" | Vorgabe |
 | V3 | „schauen, ob die infos aus wrath auch ingame verfügbar wären (ohne wrath, nur aus den normal vorhandenen daten)" | Prüfauftrag |
 | V4 | „im vollen loop antithese aufstellen und versuchen zu widerlegen. ebenso den zeitraum bewerten (ab wann es sich überhaupt lohnt). dabei notwendige bewegungen für positionals mit berücksichtigen. aber auch true north, um eben die positionswechsel zu reduzieren. oder ist das ein anderes problem (meditate nur ausserhalb kampf?)" | Prüfauftrag mit Frage |
@@ -86,49 +88,68 @@ Vom 27.09.2026, wo nicht anders angegeben.
 
 ### Sofortaktionen der Heiler im Laufen
 
-Job-Guide, abgerufen 27.09.2026. Kriterium seiner Präzisierung ist das Wirken im Laufen, also „Instant".
+Job-Guide, abgerufen 27.09.2026 und 17.12.2026. Kriterium seiner Präzisierung ist das Wirken im Laufen, also „Instant".
 
 | Heiler | HoT oder Schild sofort | Schaden sofort | Betäubung |
 |---|---|---|---|
-| Weißmagier | Regen: sofort, 400 MP, 18 s | Dia (DoT), Afflatus Misery, Glare IV | Holy, Holy III: 1,5 s Wirkzeit, Betäubung 4 s |
-| Astrologe | Aspected Benefic: sofort, 400 MP, Regen 15 s; Schild nur unter Neutral Sect | Combust III (DoT, 400 MP); Macrocosmos (180 s); Gravity II hat 1,5 s Wirkzeit | keine |
+| Weißmagier | Regen: sofort, 400 MP, 18 s; Göttlicher Segen (oGCD, Barriere 500 Potenz, 15 s, zwei Ladungen, 30 s) | Dia (DoT), Afflatus Misery, Glare IV | Holy, Holy III: 1,5 s Wirkzeit, Betäubung 4 s |
+| Astrologe | Aspected Benefic: sofort, 400 MP, Regen 15 s; Schild nur unter Neutral Sect; Celestial Intersection (oGCD, Heilung 200, als Wirkung der Lehre Barriere 200 % davon, 30 s, zwei Ladungen, 30 s) | Combust III (DoT, 400 MP); Macrocosmos (180 s); Gravity II hat 1,5 s Wirkzeit | keine |
 | Weiser | Eukrasia (sofort, Wiederaufnahme 1 s), dann Eukrasian Diagnosis: sofort, 800 MP, Schild 180 % der Heilung, nicht stapelbar mit Eukrasian Prognosis und Galvanize; Haima (oGCD, 120 s) | DoT Eukrasian Dosis I–III und Eukrasian Dyskrasia (Fläche), sofort über Eukrasia, 400 MP; Toxikon II (Addersting), Phlegma III (Ladungen), Dyskrasia II (Fläche) | keine |
-| Gelehrter | kein Sofortschild ohne Seraphism: Adloquium hat 2 s Wirkzeit, Manifestation nur unter Seraphism; Excogitation (oGCD, 45 s, greift bei 50 % HP) | Ruin II; DoT Bio, Bio II, Biolysis (alle sofort, 300–400 MP); Art of War II (Fläche) | keine |
-| Fee/Seraph (Gelehrter) | Whispering Dawn (oGCD, Gruppen-HoT 21 s, 60 s); Aetherpact/Fey Union (oGCD, HoT auf ein Ziel gegen Feenanzeige, endet, wenn das Ziel mehr als 30 y von der Fee entfernt ist); Embrace automatisch, nur Heilung; Seraph: Seraphic Veil automatisch mit Schild | — | — |
+| Gelehrter | kein Sofortschild ohne Seraphism: Adloquium hat 2 s Wirkzeit; Manifestation (sofort, 900 MP, Heilung 360, Barriere 180 % davon) nur unter Seraphism, das nur im Kampf geht und 20 s wirkt (180 s Abklingzeit), vor dem ersten Treffer also nicht; Excogitation (oGCD, 45 s, greift bei 50 % HP) | Ruin II; DoT Bio, Bio II, Biolysis (alle sofort, 300–400 MP); Art of War II (Fläche) | keine |
+| Fee/Seraph (Gelehrter) | Whispering Dawn (oGCD, Gruppen-HoT 21 s, 60 s); Aetherpact/Fey Union (oGCD, HoT auf ein Ziel gegen Feenanzeige, endet, wenn das Ziel mehr als 30 y von der Fee entfernt ist); Embrace automatisch, nur Heilung; Seraph: Seraphic Veil automatisch mit Schild; Consolation (Seraph, oGCD, Gruppenheilung 250 und Barriere in gleicher Höhe, 30 s, zwei Ladungen, 30 s) | — | — |
 
 Die Rollenaktionen der Heiler (Repose, Esuna, Lucid Dreaming, Swiftcast, Surecast, Rescue) enthalten keine Betäubung; Repose ist Schlaf mit 2,5 s Wirkzeit. Swiftcast bleibt nach seiner Vorgabe für Wiederbelebungen.
+
+**Seine Frage nach geringeren Sofortschilden** („gibt es denn geringere instaschilde, die ohne aufwand erneuerbar sind,
+und die nicht overschilden?“): Ja. Göttlicher Segen (Weißmagier) und Celestial Intersection (Astrologe) sind oGCDs ohne
+MP mit zwei Ladungen und 30 s Wiederaufladung; sie kosten keinen GCD und erneuern sich über ihre Ladungen. Consolation
+ist eine Gruppenbarriere mit zwei Ladungen, nur solange Seraph steht; Haima steht in der Tabelle. In die Pull-Pflege
+kommen sie nicht als eigene Aktion: Eine Ladung an der Grenze geht ohnehin auf das Mitglied, das ein Gegner angreift
+und keine ihrer Barrieren trägt – im Pull der Tank (Konzept 08, „Die Stufen“, „Keine Ladung an der Grenze“). Die übrige
+Ladung gehört der Abwehr: Legte die Pflege auch sie, stünde der nächste Tankbuster ohne sie.
 
 ### Die Regel
 
 **Eine Regel für alle Heiler** („Universell zuerst", Stufe „Heiler"; A184): `TryPullUpkeepOnTank` in
 `CustomRotation_OtherInfo.Channels.cs`. Sie hält eine Sofort-Regen- oder Sofort-Barriereaktion auf dem Tank, solange
-er sich einer Gruppe nähert oder sie bindet (`TankApproachingMobGroup`: genug Gegner in 20 y um den Tank,
-nicht in Prüfungen und Raids), und erneuert sie,
+er sich einer Gruppe nähert oder sie bindet (`TankApproachingMobGroup`: genug Gegner in 20 y um den Tank – dieselbe Zählvorgabe wie beim Weißmagier-Regen,
+seine Vorgabe „gleiche bedingungen wie bei whm hot“ –, nicht in Prüfungen und Raids), und erneuert sie,
 sobald der Status fehlt oder innerhalb der Auffrischfrist endet. Eine verbrauchte Barriere nimmt das Spiel
 vom Ziel; dieselbe Prüfung erneuert deshalb bei Ablauf wie bei Verbrauch. Nur die Aktion ist je Job
 verschieden. Die Regel gibt nie das MP aus, das die eigene Wiederbelebung braucht (Wirkkosten beider Aktionen
-aus den Aktionsdaten) — meine Ableitung aus seiner Vorgabe, Swiftcast für Wiederbelebungen zu halten: Ein
-Heiler, der den Toten nicht aufheben kann, hat die Sicherheit der Gruppe für einen Tank ausgegeben, der nicht
-in Gefahr war.
+aus den Aktionsdaten) — meine Ableitung aus seiner Vorgabe, Swiftcast für Wiederbelebungen zu halten: Die
+Pflege ist vorbeugend; fällt sie aus, heilen die übrigen Pfade den Treffer, wenn er kommt. Ein Toter, den der Heiler
+mangels MP nicht aufheben kann, fehlt dagegen sicher für den Rest des Kampfes, mit seinem Schaden und seiner Heilung.
 
 | Heiler | Aktion | Stand |
 |---|---|---|
 | Weißmagier | Regen, auch im Countdown | „Keep Regen on the tank through a pull", über die gemeinsame Regel |
 | Astrologe | Aspected Benefic | „Keep Aspected Benefic on the tank through a pull", über die gemeinsame Regel |
 | Weiser | Eukrasia + Eukrasian Diagnosis, beide sofort | „Keep Eukrasian Diagnosis on the tank through a pull", ab Werk **an** (A251: Er hat die Erneuerung bei Ablauf und Verfall ausdrücklich verlangt, Wortlaut unter „Seine Angaben zu den Vorschlägen"). Rang in der Eukrasia-Wahl: nach Flächen- und Einzelabwehr, vor den DoTs. Nicht gelegt, solange der Tank Galvanize oder Eukrasian Prognosis trägt (laut Wirktext nicht stapelbar): Der Tank trägt dann schon eine Barriere, und die Pflege hält eine, nicht die größte. Die Einzelabwehr dagegen sperrt nur Eukrasian Diagnosis und Galvanize (Upstream) und legt über eine Eukrasian Prognosis hinweg — richtig, weil die neuere Barriere des Weisen die ältere ganz ersetzt (Wiki „Eukrasian Diagnosis", Community-Quelle, nicht offiziell) und die der Diagnose größer ist (Heilung 300 × 180 % gegen 100 × 320–360 %, Job-Guide); vor einem Tankbuster ist das Zugewinn, kein verschenkter GCD. Keine Gesundheitsuntergrenze: Anders als Regen ist Eukrasian Diagnosis selbst der beste Sofort-GCD im Notfall. Außerhalb des Kampfs erst, wenn ein Gegner in Reichweite des Weisen ist — sonst nimmt die bestehende Eukrasia-Bereinigung den Status wieder ab. |
-| Gelehrter | kein Sofortschild (Adloquium 2 s Wirkzeit) | nicht gebaut: Stehenbleiben erst am Ende des Wall-to-Wall (seine Präzisierung). Sein Vorschlag Aetherpact/Fey Union als Vorab-HoT ist geprüft und nicht gebaut (A283): Aetherpact ist ein sofortiger oGCD, beim ersten Schaden kostet er im Pull keinen GCD, anders als Regen und Aspected Benefic, deren Vorab-Wirkung genau den GCD spart; vorab gewirkt verbraucht Fey Union je Takt 10 Feenanzeige an einem vollen Tank (Job-Guide: „the Faerie Gauge drops by 10 periodically"), während die Fee ohnehin mit Embrace auf Schaden antwortet. Weitere Gegenargumente: Jede andere Feenaktion (Whispering Dawn, Fey Illumination, Fey Blessing) beendet die Verbindung; Nachschub an Feenanzeige gibt es nur über Aetherflow-Aktionen, je +10. Die 30-y-Grenze zählt nicht, der Heiler folgt dem Tank (sein Hinweis). Ob die Fee während Fey Union Embrace aussetzt, ist nicht belegt. Er kollidiert zudem mit zwei bestehenden Einstellungstexten („Remove Aetherpact if … above 90 %", „Do not start Aetherpact if … above 80 %"), deren Zweck genau dieser Verbrauch an einem gesunden Ziel ist. |
+| Gelehrter | kein Sofortschild (Adloquium 2 s Wirkzeit; Manifestation erst unter Seraphism, also erst im Kampf) | nicht gebaut: Stehenbleiben erst am Ende des Wall-to-Wall (seine Präzisierung). Sein Vorschlag Aetherpact/Fey Union als Vorab-HoT ist geprüft und nicht gebaut (A283): Aetherpact ist ein sofortiger oGCD, beim ersten Schaden kostet er im Pull keinen GCD, anders als Regen und Aspected Benefic, deren Vorab-Wirkung genau den GCD spart; vorab gewirkt verbraucht Fey Union je Takt 10 Feenanzeige an einem vollen Tank (Job-Guide: „Faerie Gauge is depleted by 10 periodically while HP is restored.“), während die Fee ohnehin mit Embrace auf Schaden antwortet. Weitere Gegenargumente: Jede andere Feenaktion (Whispering Dawn, Fey Illumination, Fey Blessing) beendet die Verbindung; Nachschub an Feenanzeige gibt es nur über Aetherflow-Aktionen, je +10. Die 30-y-Grenze zählt nicht, der Heiler folgt dem Tank (sein Hinweis). Ob die Fee während Fey Union Embrace aussetzt, ist nicht belegt. Er kollidiert zudem mit zwei bestehenden Einstellungstexten („Remove Aetherpact if … above 90 %", „Do not start Aetherpact if … above 80 %"), deren Zweck genau dieser Verbrauch an einem gesunden Ziel ist. |
 
 ### Was die Erneuerung im Kampf kostet
 
-*Schlussfolgerung, am Spiel nicht gemessen.* Bei Regen fällt die
-Erneuerung alle 18 s. Eine Barriere bricht in einem großen Pull, sobald der Tank ihren Wert an Schaden nimmt. Bricht
-sie jeden GCD, gehen die GCDs des Weisen an sie statt an Dosis — je Erneuerung Eukrasia (1 s) und ein GCD —, und
-800 MP je Erneuerung, nie unter die Wiederbelebungsreserve. **Das ist sein Wortlaut, nicht ein Nebeneffekt:**
-„erneuerung bei ablauf/verfall solange walltowall läuft" (27.09.2026) nennt beides, und „da während des laufens MP
-regenerieren, können es sogar vorzugsweise MP-verbrauchende schilde sein, solange sie insta sind" nimmt den MP-Preis
-an. Im Laufen hat der Weise ohnehin nur Sofortaktionen; Dosis mit Wirkzeit fällt erst beim Stehen. Die Entfernung vom
-05.09.2026 (Konzept 06 §2.1) traf eine Barriere ohne Auftrag; seine Vorgabe ist dieser Auftrag. Deshalb ab Werk an
-(A251).
+*Schlussfolgerung, am Spiel nicht gemessen.* Regen wird kurz vor dem Ende seiner 18 s erneuert, innerhalb der
+Auffrischfrist. Eine Barriere bricht in einem großen Pull, sobald der Tank ihren Wert an Schaden nimmt. Bricht sie jeden
+GCD, gehen die GCDs des Weisen an sie: je Erneuerung Eukrasia (1 s) und Eukrasian Diagnosis (1,5 s), zusammen 2,5 s,
+so lange wie ein GCD, und 800 MP, nie unter die Wiederbelebungsreserve. **Das ist sein Wortlaut, nicht ein
+Nebeneffekt:** „erneuerung bei ablauf/verfall solange walltowall läuft" (27.09.2026) nennt beides, und „da während des
+laufens MP regenerieren, können es sogar vorzugsweise MP-verbrauchende schilde sein, solange sie insta sind" nimmt den
+MP-Preis an.
+- **Im Laufen** hat der Weise ohnehin nur Sofortaktionen; Dosis III mit Wirkzeit fällt dort nicht, die Erneuerung
+  verdrängt eine Sofortaktion.
+- **Beim Binden am Ende** läuft die Regel weiter. Meine Lesart seines Wortlauts: Das Stehenbleiben liegt am Ende des
+  Wall-to-Wall („stehenbleiben ist erst am ende des wall-to-walls"), gehört also noch zu ihm. Dort schlagen alle Gegner,
+  die Barriere bricht am häufigsten, und jede Erneuerung verdrängt einen Schadens-GCD: Dyskrasia II (Fläche um den
+  Weisen, 170 Potenz je Gegner, dazu 170 Heilung auf das Kardion-Ziel, Wirktext) oder Dosis III. Der Tank bekommt eine
+  Barriere von 540 (300 × 180 %) und 300 Heilung statt 170 Heilung; die Gruppe verliert je Erneuerung einen
+  Flächenschaden, und der Pull dauert länger. Die Barriere bricht nur, wenn der Tank ihren Wert an Schaden genommen
+  hat: Die Erneuerung folgt gemessenem Schaden, nicht einer Annahme. Wie lange das geht, begrenzt die MP-Reserve für
+  die Wiederbelebung.
+
+Die Entfernung vom 05.09.2026 (Konzept 06, „2.1 SGE-Sustain stand vor jedem Schaden und ohne MP-Reserve“) traf eine
+Barriere ohne Auftrag; seine Vorgabe ist dieser Auftrag. Deshalb ab Werk an (A251).
 
 ## V5: Tanzpartner neu wählen
 
@@ -157,6 +178,14 @@ Position wählt über die bestehende Partnerwahl neu.
 - **Zeitpunkt:** Für einen Wechsel erst, wenn Closed Position bereit ist (30 s Abklingzeit, Job-Guide) — sonst
   hätte der Tänzer bis dahin keinen Partner. Nie während eines Tanzes, damit das Finish den Partner noch
   erreicht. Ending hat 1 s Abklingzeit.
+- **Was Ending dem alten Partner nimmt:** Ob Ending Standard Finish und Devilment auf dem alten Partner beendet, sagen
+  die Wirktexte nicht (Ending: „Ends dance with your partner.“; Closed Position: „Effect ends upon reuse.“; Job-Guide,
+  17.12.2026); unbelegt. Beendet es sie, kostet ein Wechsel direkt nach einem Standard Finish oder in Devilment den
+  alten Partner seinen Bonus, und der neue hat ihn bis zum nächsten Finish nicht; ein Wechsel kurz vor dem nächsten
+  Standard Step verlöre nichts. Für den Tod gilt das nicht, ein Toter trägt nichts. *Offen, mit Preis* (TODO, „Tänzer:
+  Partnerwechsel gegen Standard Finish und Devilment des alten Partners“): Konstruktion: Ein Wechsel ohne Tod fällt
+  kurz vor dem nächsten Standard Finish und nicht während Devilment; Preis: Bis dahin trägt ein geschwächter Partner die
+  Buffs weiter, und ein stärkeres Mitglied bekommt sie später.
 
 **Folge im Kampf:** Nach der Wiederbelebung des Partners gehen Standard Finish und Devilment an ein anderes
 Gruppenmitglied, bis die Schwäche endet; danach zurück an den ersten. Ein neuer Partner erhält Standard Finish
@@ -198,9 +227,18 @@ Pfade sind Spieldaten (Asset-Namen), kein übernommener Code.
   Tankbusters bekam keine Abwehr, die nur an ihm hing (Hitzesublimierung um 17:56:58 und 17:58:46 desselben Kampfes,
   dazwischen verworfen). Wo ein anderer Treffer den Markierten im Fenster der zweiten Beobachtung erreichte oder der
   Marker die Warteschlange vor dem Treffer verließ, blieb es aus. Spätere Treffer nach dem Ende der Beobachtung zählen nicht als die des Markers (A340).
-- **Selbstkorrektur statt Zählschwelle:** Die Beobachtung läuft für gelistete Pfade weiter; ein späterer Treffer
-  nach demselben Marker im selben Gebiet nimmt den Eintrag wieder heraus. Ein falscher Eintrag kostet eine ausgelassene Abwehr beim
-  nächsten Auftreten und korrigiert sich dann. Deshalb genügt eine Beobachtung, und es gibt keine feste Zahl. Ein Eintrag sperrt nur in der Spielversion, in der der Marker ohne
+- **Selbstkorrektur statt Zählschwelle:** Die Beobachtung läuft für gelistete Pfade weiter; bestätigt sie bei einem
+  späteren Auftreten desselben Markers im selben Gebiet einen Treffer, nimmt sie den Eintrag wieder heraus. Ein Eintrag
+  aus einem einmaligen Fehlschlag – Phasenwechsel, abgebrochener Zauber – kostet so eine ausgelassene Abwehr beim
+  nächsten Auftreten und korrigiert sich dann; deshalb genügt eine Beobachtung, und es gibt keine feste Zahl. Das gilt
+  nur, wo der nächste Treffer wieder ins Fenster fällt; einen Tankbuster, dessen Treffer stets danach kommt, behandelt
+  der Absatz „Grenze“ dieses Abschnitts. Ein einzelner Fehlschlag listet auch einen Marker, den Treffer im selben Gebiet
+  und derselben Spielversion schon bestätigt haben; beim nächsten Auftreten bekommt der Markierte keine Abwehr, die nur
+  am Marker hängt, in Savage oder Extreme ein ungeminderter Tankbuster. *Offen, mit Preis* (TODO, „Negativliste der
+  Tankbuster-Marker: ein Fehlschlag listet einen bestätigten Marker“): Konstruktion: Gelistet wird ein Pfad nur,
+  solange er in diesem Gebiet und dieser Spielversion nie bestätigt wurde; Preis: Hat fremder Schaden im Fenster einen
+  Marker einmal bestätigt, der keinen Tankbuster ankündigt, bleibt er dort Tankbuster, und jedes Auftreten kostet eine
+  überflüssige Abwehr. Ein Eintrag sperrt nur in der Spielversion, in der der Marker ohne
   Treffer blieb; aus einer früheren Version übernommen, gilt der Marker wieder als Tankbuster (`DataCenter.MarkerLockHolds`;
   Konzept 13, „Stufe 4").
 - **Wann eine Beobachtung endet:** wenn der Marker die VFX-Warteschlange verlassen hat — dieselbe Warteschlange,
@@ -226,8 +264,14 @@ liegt, nur bei einer gegnerischen Figur, die den Angriff selbst wirkt (`Service.
 markierten Mitglied, dessen Zauber sein eigener ist (A334): Sonst zählte ein Marker auf einem Heiler mit 1,5 s
 Restwirkzeit 1,5 s statt fünf, für die Abwehr und für diese Beobachtung. Ein Tankbuster, der später als fünf
 Sekunden plus ein GCD nach dem Marker fällt und dessen Zauber weder von einem Gegner noch von einem Helfer läuft,
-solange der Marker steht, würde fälschlich widerlegt — und beim nächsten Treffer nach demselben Marker korrigiert.
-Das kostet einmal eine ausgelassene Abwehr gegen einen Tankbuster.
+solange der Marker steht, würde fälschlich widerlegt und bliebe es: Sein Treffer fällt bei jedem Auftreten wieder nach
+dem Fenster, und ein Treffer nach dem Fenster nimmt den Eintrag nicht heraus. Er verliert in diesem Gebiet und dieser
+Spielversion bei jedem Auftreten die Abwehr, die nur am Marker hängt. Ob es solche Tankbuster gibt, ist nicht belegt.
+*Offen, mit Preis* (TODO, „Negativliste der Tankbuster-Marker: ein später Tankbuster bleibt gelistet“): Konstruktion:
+Für einen gelisteten Pfad hält die Beobachtung, bis ein Zauber eines Gegners oder Helfers den Markierten als einziges
+Ziel trifft, längstens bis zum Kampfende, und dieser Treffer nimmt den Eintrag heraus; Preis: Ein Einzelzielzauber
+anderer Herkunft auf den Markierten streicht einen zu Recht gelisteten Pfad, und das nächste Auftreten kostet eine
+überflüssige Abwehr, bis die Beobachtung ihn wieder listet.
 
 ## V3: Begegnungsdaten
 
@@ -238,7 +282,7 @@ Arten von Daten. Ergebnis je Art:
 | Art | Ableitbar im Spiel? | RSR | Folge |
 |---|---|---|---|
 | Raidwide-Ids | **ja**, aus dem Treffer: trifft eine Aktion jedes Gruppenmitglied, ist sie eine Gruppenaktion | die Flächenliste lernt so (unter „Record enemy AoE actions"), die Schadenstabelle misst die Größe (A177, A185); dazu liefert RSR die Casts mit, die cactbot als Raidwide ansagt (`CactbotCasts.HostileCastingArea`, A620) | keine Übernahme nötig. Beleg: zwei Ids aus WrathCombos Liste für The Clyteum (48896, 48920) stehen in RSRs Liste und in seiner Schadenstabelle |
-| Tankbuster-Ids | **teilweise**: ein Zauber mit Wirkzeit auf ein Gruppenmitglied, der nur dieses trifft | kuratierte Liste (`ActionLists.HostileCastingTank`), die Tankbuster-Ansagen von cactbot (`CactbotCasts.HostileCastingTank`, A620), dazu für Tanks die Regel „Zauber auf das aktuelle Ziel"; Marker (V2) | Lernen im Spiel wäre möglich, braucht aber eine Größenschwelle für „Tankbuster"; nicht gebaut |
+| Tankbuster-Ids | **teilweise**: ein Zauber mit Wirkzeit auf ein Gruppenmitglied, der nur dieses trifft | kuratierte Liste (`ActionLists.HostileCastingTank`), die Tankbuster-Ansagen von cactbot (`CactbotCasts.HostileCastingTank`, A620), dazu für Tanks die Regel „Zauber auf das aktuelle Ziel"; Marker (V2) | Mit Marker gelernt: Der Treffer nach einem Tankbustermarker wird je Gebiet gelernt (`TankbusterMarkerHits`, Konzept 09, „Ein Marker ohne Wirken“), der Marker sagt, dass es ein Tankbuster ist. Ohne Marker bräuchte das Lernen eine Größenschwelle für „Tankbuster"; nicht gebaut |
 | zu ignorierende Raidwides (Blicke) | **teilweise**: eine gelistete Flächenaktion, die landet und niemandem Schaden zufügt | bleibt unbewertet und gilt damit als „lohnt Minderung" | Ableitbar über „landet ohne Schadenseintrag". Gegenrisiko: Eine ausweichbare Fläche, der alle ausgewichen sind, sähe genauso aus. Ein Blick steht in keinem Feld der Aktion (Konzept 13, „Raidwide oder ausweichbare Fläche", A750); nicht gebaut |
 | Pausen (Blicke, Scanner) | **nein**: begegnungsspezifische Skripte (Blickrichtung, Position eines Helfers) | keine; BossModReborn deckt das im eigenen Modul | nicht übertragbar |
 | Unverwundbarkeit je Begegnung | **nein** allgemein: Plattform- oder Farbzuordnung je Kampf | Statusliste `InvincibleStatus` | nicht übertragbar |
@@ -252,15 +296,17 @@ Raidwide und ausweichbare Fläche trennt die Form im Moment des Drückens, nicht
 einigen Sekunden Stillstand, damit es beim kurzen Anhalten zwischen zwei Bewegungen nicht abbricht.
 
 Wirktext (Job-Guide, 28.09.2026): Meditate, 60 s Abklingzeit, „Gradually increases your Kenki Gauge", 15 s, im
-Kampf dazu bis zu 3 Stapel Meditation; endet bei jeder anderen Aktion und bei Bewegung, auch beim Drehen; löst
+Kampf dazu bis zu 3 Stapel Meditation; außerhalb des Kampfs füllt es kein Kenki („Kenki Gauge not affected when used
+outside battle“, Wirktext, xivapi Action 7497, 17.12.2026); endet bei jeder anderen Aktion und bei Bewegung, auch beim Drehen; löst
 die Abklingzeit der Waffenfertigkeiten aus und ist während ihr nicht nutzbar. Wie viel Kenki je Takt und wie oft,
 nennen Wirktext und Spieldaten (Status 1231 „Storing Kenki.") nicht; das consolegameswiki, „Meditate"
 (Gemeinschaftsquelle, 02.10.2026): „10 Kenki is generated every tick (3 seconds), for a total of 50 Kenki if
 Meditate lasts its entire duration".
 
 - **Wo RSR Meditate wirkt:** nur in der Pause (`InCombatPause`: im Kampf, kein Gegner in 25 y) und nicht in
-  Bewegung. Seine Frage „oder ist das ein anderes Problem (Meditate nur außerhalb Kampf?)" beantwortet das: Es
-  fällt nie, solange ein Gegner in Reichweite steht. **Positionals und True North berühren es deshalb nicht** —
+  Bewegung. Seine Frage „oder ist das ein anderes Problem (Meditate nur außerhalb Kampf?)" beantwortet das:
+  Außerhalb des Kampfs brächte Meditate kein Kenki; RSR wirkt es deshalb in der Pause im Kampf, und es fällt nie,
+  solange ein Gegner in Reichweite steht. **Positionals und True North berühren es deshalb nicht** —
   Stellungswechsel für Positionals gibt es nur mit einem Gegner in Nahkampfreichweite, und dann ist keine Pause.
 - **Ab wann es sich lohnt:** ab dem ersten Takt. In der Pause gibt es nichts zu schlagen; die GCD-Sperre, die
   Meditate auslöst, kostet dort nichts. Jeder Takt Kenki und jeder Stapel Meditation (für Shoha) ist Gewinn
@@ -268,14 +314,16 @@ Meditate lasts its entire duration".
   Pausen ganz aus — und wäre eine neue feste Zahl ohne Grundlage.
 - **Was ein Abbruch kostet:** die 60 s Abklingzeit, also Meditate in einer weiteren Pause innerhalb dieser Zeit;
   endet die Pause genau beim Einsatz, verschiebt die GCD-Sperre die erste Waffenfertigkeit um höchstens einen GCD.
-  Beides ist klein gegen den Takt-Gewinn in jeder Pause, in der er stehen bleibt; rechnen lässt es sich ohne die
-  Taktwerte nicht.
+  [Schätzung, mit den Taktwerten der Gemeinschaftsquelle:] Jeder gestandene Takt bringt 10 Kenki, ein ganz gestandenes
+  Meditate 50; ein Abbruch kostet höchstens die 50 Kenki einer weiteren Pause innerhalb der 60 s Abklingzeit. Eine
+  Wartezeit kostet dagegen in jeder Pause, die kürzer ist als Wartezeit plus 15 s, je 3 s Wartezeit einen Takt, und
+  Pausen unter der Wartezeit ganz.
 - **Läuft er im Kampf aus 25 y heraus,** ohne dass eine Pause ist, fällt Meditate beim ersten Stillstand und bricht
   beim Zurücklaufen (Konzept 14, „Folgen, bewusst hingenommen").
 
 ## V6: Kerachole über Sacred Soil
 
-**Nicht gebaut (A187):** Kerachole fällt, wenn die Abwehr- oder Heilregel es verlangt, auch über einer
+**Offen, nicht gebaut:** Kerachole fällt, wenn die Abwehr- oder Heilregel es verlangt, auch über einer
 liegenden Sacred Soil. **These (WrathCombo):** Der Weise legt Kerachole nicht, solange Sacred Soil eines
 Gelehrten liegt; die Gruppenminderung zweier Heiler verteilt sich so auf zwei Treffer.
 
@@ -284,20 +332,30 @@ Regen 100 Potenz und 7 % MP, kostet 1 Addersgall; nicht stapelbar nur mit Tauroc
 Fläche mit 15 y Radius, in der Gruppenmitglieder 90 % des Schadens erleiden, 15 s, dazu Regen. Addersgall: ein
 Stapel alle 20 s, höchstens 3. Beide sind verschiedene Status und stapeln: zusammen −19 %.
 
-Warum die These nicht trägt:
-- **Die Fläche deckt nicht dieselben Mitglieder.** Sacred Soil wirkt nur auf den, der darin steht; Kerachole auf
-  alle in 30 y um den Weisen. Eine liegende Fläche heißt nicht, dass die Gruppe gemindert ist.
-- **Das Zurückhalten kostet Belegtes.** Bis zu 15 s Warten lässt Addersgall bei vollem Vorrat überlaufen (ein Stapel
-  je 20 s) und verschiebt Regen und MP-Rückgabe von Kerachole.
-- **Der Nutzen hängt am Verhalten eines anderen Spielers.** Ob der nächste Treffer ohne Minderung käme, hängt davon
-  ab, wann der Gelehrte Sacred Soil wieder legt — beide haben 30 s Abklingzeit. Das ist eine Annahme, kein
-  tragender Grund.
-- **Die eigene Streckung des Weisen** ist auf Stufe „Heiler" als leer begründet (Konzept 08); die These würde sie
-  nur für einen fremden Auslöser einführen.
+**Die These ist ein Fall der Heilerregel, keine Sonderregel des Weisen** („Universell zuerst“, Stufe „Heiler“). Ob
+eine gemessene fremde Gruppenminderung anderer Familie – Sacred Soil des Gelehrten, Kerachole des Weisen, in beide
+Richtungen und für jeden Heiler – die eigene Streckung auslöst wie eine eigene, ist offen (Konzept 08, „Was die Sperren
+im Spiel bewirken“, Zusammenspiel mit anderen Klassen; TODO „Streckung: fremde Gruppenminderung anderer Familie“),
+ebenso, ob Gelehrter und Weiser überhaupt strecken (Konzept 08, „Die Stufen“; TODO „Streckung: Gelehrter und Weiser“).
+Ohne beides fallen in einer Gruppe mit zwei Heilern beide Minderungen auf den ersten Raidwide, gegen seine Vorgabe
+„Strecken statt stapeln“ (Konzept 08). Beispiel: zwei Raidwides mehr als 15 s und weniger als 30 s auseinander; der
+erste bekommt −19 %, der zweite von beiden Heilern nichts; gestreckt bekäme jeder −10 %. Ist der zweite der größere,
+steht er ungemindert.
 
-Was die These richtig sieht: Zwei volle Gruppenminderungen auf einen Treffer, der auch mit einer gehalten würde, sind
-ein verschenkter zweiter Treffer. Das beantwortet schon die Schranke der Minderung (Konzept 13): Ein als klein
-gemessener Treffer löst die Abwehr nicht aus; die Größe misst die Schadenstabelle (A185).
+Was eine Lösung beachten muss:
+- **Die Fläche deckt nicht dieselben Mitglieder.** Sacred Soil wirkt nur auf den, der darin steht; Kerachole auf
+  alle in 30 y um den Weisen. Gemessen wird deshalb die Minderung auf den Mitgliedern, nicht die liegende Fläche.
+- **Das Zurückhalten kostet wenig.** Es verschiebt Regen und MP-Rückgabe von Kerachole um bis zu 15 s. Addersgall läuft
+  dabei nicht über: Bei drei Stapeln fällt Druochole vor dem nächsten (Konzept 14, „Rückfälle vor Ablauf, je Job“,
+  Weiser, Addersgall).
+- **Es hängt nicht am Verhalten des Gelehrten.** Zurückgehaltenes Kerachole liegt sicher auf dem nächsten Treffer, gleich
+  was der Gelehrte tut; von ihm hängt nur ab, ob dieser Treffer zusätzlich Sacred Soil bekommt. Die Entscheidung liest
+  einen gemessenen Zustand.
+- **Der Preis der Streckung** (Konzept 08): Liegt die fremde Minderung nur kurz, kommt die eigene einen Treffer zu spät,
+  den die Schranke nicht fängt.
+
+Die Schranke der Minderung (Konzept 13) beantwortet nur einen Teil: Ein als klein gemessener Treffer löst die Abwehr
+nicht aus (die Größe misst die Schadenstabelle, A185); zwei große Treffer kurz hintereinander trennt sie nicht.
 
 ## Nicht übernommen, mit Grund
 
@@ -306,6 +364,9 @@ gemessener Treffer löst die Abwehr nicht aus; die Größe misst die Schadenstab
 - **Staffelung der Raidwide-Antworten nach mittlerer Gruppengesundheit** (1/2/3 Antworten ab 60/30 %):
   feste Schwellen; RSR entscheidet über Gefährdungsklasse und Streckung (Konzept 08).
 - **Burst-Erkennung über Zahl der Gruppenbuffs mit Ausnahme bei Schwäche** (WrathCombo: `InGoodBurstPhase`):
-  ohne belegten Nutzen gegenüber den eigenen Burstfenstern der Jobs.
+  Wartet der eigene Burst auf die Buffs der anderen, setzt er voraus, dass sie kommen; driften sie, fällt er
+  außerhalb seines Zwei-Minuten-Takts, und die eigenen Abklingzeiten laufen in der Wartezeit leer. RSR setzt den Burst
+  über die Burstfenster der Jobs selbst; das Verhalten anderer Spieler ist eine Annahme, kein tragender Grund
+  (CLAUDE.md, „Maßstab: das Spielgeschehen“).
 - **„Protection"-Einstellungen** (Doppeldruck-Schutz für Meikyo, Enshroud usw.): betreffen Knopfdruck
   von Hand; RSR verhindert das über `StatusProvide`.

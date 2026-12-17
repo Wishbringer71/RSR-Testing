@@ -53,8 +53,8 @@ meldete. `EukrasianDiagnosisPvE.Setting.TargetStatusProvide` ist `[EukrasianDiag
 stapelt laut Wirktext ebenfalls nicht mit der Barriere („Effect cannot be stacked with Eukrasian Prognosis or
 scholar's Galvanize“, xivapi Action 24291, gelesen 17.12.2026) und fehlte in der Liste. Ein Schild wird durch Schaden
 aufgebraucht: Im Wall-to-Wall, wofür die Funktion geschrieben war, platzt die Barriere in Sekunden, und jede
-Erneuerung kostet Eukrasia und Eukrasian Diagnosis, zwei GCDs (beide setzen die Wiederverwendung aller
-Waffenfertigkeiten und Zauber, xivapi Action 24290 und 24291), statt Phlegma oder Dosis. Der Fehler war die Stellung und der Preis des Zweigs: Er stand in
+Erneuerung kostet Eukrasia (1 s) und Eukrasian Diagnosis (1,5 s), zusammen 2,5 s, so lange wie ein GCD (beide setzen
+die Wiederverwendung aller Waffenfertigkeiten und Zauber; Job-Guide, 17.12.2026), statt Phlegma oder Dosis. Der Fehler war die Stellung und der Preis des Zweigs: Er stand in
 `GeneralGCD` **vor** Phlegma und allem Schaden, gab MP ohne Reserve für die eigene Wiederbelebung aus und lief ohne
 Auftrag. **Feature entfernt.**
 

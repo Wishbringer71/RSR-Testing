@@ -248,6 +248,15 @@ Ort: Generator der Aktionsmatrix.
 Nächster Schritt: allgemeine Kanalhaltung als Sperre führen, die Formel von Phantom Flurry erkennen; in Schritt 3.
 Konzept 14, „Was die Matrix enthält“.
 
+### Negativliste der Tankbuster-Marker: ein später Tankbuster bleibt gelistet · N
+
+Ein Tankbuster, dessen Treffer stets später als fünf Sekunden plus ein GCD nach dem Marker kommt und dessen Zauber nicht
+läuft, solange der Marker steht, wird widerlegt und bleibt es; der Markierte verliert bei jedem Auftreten im Gebiet die
+Abwehr, die nur am Marker hängt.
+Ort: `TankbusterMarkerWatch`.
+Nächster Schritt: Loop zur Konstruktion im Konzept, Code in Schritt 3.
+Konzept 15, „V2: Tankbuster-Marker breiter erkennen“.
+
 ## Offene Arbeit
 
 ### Herkunfts-, Fassungs- und Datumsangaben in den Regeln
@@ -1203,6 +1212,31 @@ Ort: Manaschwellen des Rotmagiers vor Embolden.
 Nächster Schritt: Schwellen aus Zeit bis Embolden, Manazuwachs und Kosten herleiten und am Modell prüfen; Code in
 Schritt 3.
 Konzept 14, „Rotmagier: Mana vor Embolden“.
+
+### Negativliste der Tankbuster-Marker: ein Fehlschlag listet einen bestätigten Marker · N
+
+Ein Fehlschlag nach einem Phasenwechsel oder abgebrochenen Zauber listet einen Marker, den Treffer im Gebiet schon
+bestätigt haben; beim nächsten Auftreten bekommt der Markierte keine markerbasierte Abwehr.
+Ort: `TankbusterMarkerWatch`.
+Nächster Schritt: Loop zur Konstruktion im Konzept, Code in Schritt 3.
+Konzept 15, „V2: Tankbuster-Marker breiter erkennen“.
+
+### Maschinist: Hypercharged wartet gegen Trash auf Wildfire · N
+
+Mit Wildfire nur auf Bossen wartet die freie Überhitzung aus Barrel Stabilizer gegen Trash bis zur letzten Gelegenheit;
+stirbt das Rudel vorher, gehen die fünf Schüsse an das nächste oder verfallen.
+Ort: Rückfall vor Ablauf des Maschinisten.
+Nächster Schritt: Loop zur Konstruktion im Konzept, Code in Schritt 3.
+Konzept 14, „Rückfälle vor Ablauf, je Job“.
+
+### Tänzer: Partnerwechsel gegen Standard Finish und Devilment des alten Partners · N
+
+Ob Ending dem alten Partner Standard Finish und Devilment nimmt, ist unbelegt; wenn ja, kostet ein Wechsel direkt nach
+einem Finish oder in Devilment den Bonus bis zum nächsten Finish.
+Ort: `DancerRotation.DancePartnerNeedsChange`.
+Nächster Schritt: Statuszeilen des alten Partners beim Ending in einem Mitschnitt mit Tänzer messen, dann Loop zur
+Konstruktion im Konzept, Code in Schritt 3.
+Konzept 15, „V5: Tanzpartner neu wählen“.
 
 ### Begegnungsspezifische Sonderfälle von Upstream ungeprüft · N, U
 

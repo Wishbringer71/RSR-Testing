@@ -33919,6 +33919,54 @@ Meikyo Shisui ohne Higanbana auf dem Ziel“, „Rotmagier: Manaleiter vor Embol
   Aeolian Edge), Aeolian Edge 2255; `samurai_balance_model.py` (Raster der Schleife, gelesen, nicht geändert);
   `archive.py show A379`, `A781`, `A962`, `A966`; Konzept 02 (Ninja-Stellung), Konzept 03 („Opener oder später“).
 
+### A1118 · Alle Konzepte einzeln auf Fehler geprüft, Schritt 1: Konzept 15 (17.12.2026)
+
+Konzept 15 ganz (Vergleich mit WrathCombo), ohne Code. 15 Befunde des Prüfberichts, alle an der Quelle nachgeprüft und
+berichtigt, 1 hoch, 7 mittel, 7 niedrig. Neu im TODO unter Defekte: „Negativliste der Tankbuster-Marker: ein später
+Tankbuster bleibt gelistet“; unter offener Arbeit: „Negativliste der Tankbuster-Marker: ein Fehlschlag listet einen
+bestätigten Marker“, „Maschinist: Hypercharged wartet gegen Trash auf Wildfire“, „Tänzer: Partnerwechsel gegen Standard
+Finish und Devilment des alten Partners“. Widerrufe C263, C264.
+
+- *Hoch:* V6 (Kerachole über Sacred Soil) stand als geprüft und erledigt, mit „der Nutzen hängt am Verhalten eines
+  anderen Spielers“ und „die Streckung des Weisen ist auf Stufe ‚Heiler‘ als leer begründet“. Konzept 08 führt dieselbe
+  Frage als offenen Verstoß gegen seine Vorgabe „Strecken statt stapeln“ und die Streckung von Gelehrter und Weiser als
+  nicht entschieden. Zurückgehaltenes Kerachole liegt sicher auf dem nächsten Treffer, gleich was der Gelehrte tut; die
+  Entscheidung liest einen gemessenen Zustand. V6 ist jetzt offen und als Fall der Heilerregel geführt, mit Verweis auf
+  die beiden offenen TODO-Punkte aus Konzept 08.
+- *Mittel:*
+  - Negativliste der Tankbuster-Marker: Die Selbstkorrektur greift nur, wenn der nächste Treffer wieder ins Fenster
+    fällt; ein Tankbuster, der stets danach kommt, bleibt gelistet (nicht „einmal“, sondern bei jedem Auftreten). Defekt,
+    offen mit Preis.
+  - Ein einzelner Fehlschlag listet auch einen im Gebiet schon bestätigten Marker; die Variante „nur listen, solange nie
+    bestätigt“ war nicht gewogen. Offen mit Preis.
+  - Seine Frage nach geringeren Sofortschilden (27.09.2026) stand unbeantwortet; Göttlicher Segen, Celestial
+    Intersection und Consolation fehlten in der Tabelle, Manifestation ohne die Grenze „nur im Kampf, 20 s“. Beantwortet:
+    ja, sie bestehen; die Ladung an der Grenze geht schon auf den Angegriffenen (Konzept 08), die übrige gehört der Abwehr.
+  - Preis der Weiser-Barriere nur für das Laufen begründet; beim Binden am Ende verdrängt jede Erneuerung einen
+    Schadens-GCD. Lesart seines Wortlauts festgelegt (das Stehenbleiben gehört zum Wall-to-Wall) und der Preis gerechnet.
+  - Hypercharge „wie ohne Wildfire-Ausrichtung“ galt nur für Heat; Hypercharged aus Barrel Stabilizer wartet nach
+    Konzept 14 gegen Trash bis zur letzten Gelegenheit. Beide Stellen gleich, offen mit Preis in Konzept 14.
+  - Addersgall-Überlauf als Preis des Zurückhaltens, obwohl der Addersgall-Schutz Druochole vor dem vierten Stapel wirkt.
+  - Partnerwechsel des Tänzers: Ob Ending dem alten Partner Standard Finish und Devilment nimmt, ist unbelegt; die Lage
+    fehlte. Offen mit Preis.
+- *Niedrig:* Eukrasia und Eukrasian Diagnosis kosten zusammen 2,5 s, nicht „Eukrasia und ein GCD“ (Konzept 15),
+  „zwei GCDs“ (Konzept 06) oder „einen GCD“ (Konzept 01); Regen wird vor Ablauf erneuert, nicht „alle 18 s“; V3 nannte
+  das Lernen von Tankbustern ungebaut, obwohl der Marker-Weg es tut; Meditate füllt außerhalb des Kampfs kein Kenki, und
+  die Rechnung zum Abbruch ist als Schätzung möglich; das Fey-Union-Zitat stand so nicht im Job-Guide; die Messgröße der
+  Pull-Pflege in der Tabelle wich von der Regel ab; die Begründung der MP-Reserve widersprach der Prämisse der Regel; die
+  Burst-Erkennung war ohne trennende Begründung verworfen. Zwei Verweise in Konzept 01 nennen jetzt den Titel.
+- *Für Schritt 3 vorgemerkt:* was `TankApproachingMobGroup` zählt (Zahl der Gegner, im Kampf beim Binden); ob die Pflege
+  des Weisen beim Binden Dyskrasia II verdrängt; ob `TankbusterMarkerWatch` einen gelisteten Pfad bei einem Treffer nach
+  dem Fenster je herausnimmt; ob Hypercharged gegen Trash bis zur letzten Gelegenheit wartet; was `DancePartnerNeedsChange`
+  beim Zeitpunkt des Wechsels prüft. Eukrasia: xivapi Action 24290 führt `Recast100ms` 25, der Job-Guide 1 s; maßgeblich
+  ist der Job-Guide.
+- *Quellen, am 17.12.2026 selbst gelesen:* Job-Guide (na., wörtlich): Eukrasia (1 s), Eukrasian Diagnosis (1,5 s,
+  800 MP), Celestial Intersection, Manifestation (2,5 s, 900 MP), Seraphism (180 s, 20 s, nur im Kampf), Consolation,
+  Ending (1 s), Closed Position (30 s, 30 y); xivapi v2 (wörtlich): 24285 Kardia, 24315 Dyskrasia II, 7432 Divine
+  Benison, 16556, 16546, 7437 Aetherpact, 7497 Meditate, 18073, 16006, 24291, 24290, 16003, 16011, 37014, 37015, 24296;
+  `archive.py show A184`, `A187`, `A189`, `A340`; Konzept 08 („Die Stufen“, „Was die Sperren im Spiel bewirken“),
+  Konzept 14 („Rückfälle vor Ablauf, je Job“), Konzept 06 („2.1“), Konzept 09 („Ein Marker ohne Wirken“).
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
@@ -34336,3 +34384,5 @@ geben den Stand vom 14.10.2026 wieder.
 | C260 | A688 (11.11.2026): mit dem Höchstwert fielen beide Tablitauren „in rund 3,5 s, gut innerhalb von 8,7 s“ | Widerrufen in A1092: Die Zahl folgt aus den genannten Werten nicht; der Rest beider (höchstens 698 + 526 LP) fällt bei 570 LP/s in gut 2 s, bei 155 LP/s in knapp 8 s – beides innerhalb von 8,7 s | Konzept 03, „Tötungsregeln: zuerst, gemeinsam, erst danach“ |
 | C261 | A243 (02.10.2026): The Balance empfehle je Tankbuster „one of Rampart or your 40 % cooldown, plus your short cooldown“ | Widerrufen in A1107: Das Zitat steht in keinem der Basic Guides der vier Tanks (gelesen 17.12.2026); der Warrior Basic Guide ordnet Verdammnis allein unter „The 40s“ und Verdammnis mit Schutzwall unter „The 60s“ | Konzept 09, „Die Regeln je Fähigkeit, mit Grund“ |
 | C262 | A933 (19.11.2026): „21 von 23 Jobs mit Burstfenster gemessen“ (Weiser ohne Burst-Status, Blaumagier ohne Mitschnitt, Beastmaster nicht ausgewertet) | Widerrufen in A1116: Ohne die drei genannten sind es 20 von 23 | Konzept 14, „Dritter Durchgang: Inhalt der Burstfenster und Regeln von xivanalysis“ |
+| C263 | A187 (28.09.2026): „das Warten kostet Addersgall-Überlauf, Regen und MP; der Nutzen hängt am Zeitpunkt des anderen Heilers“, Ergebnis Nullvariante | Widerrufen in A1118: Der Addersgall-Schutz wirkt Druochole vor dem Überlauf; zurückgehaltenes Kerachole liegt sicher auf dem nächsten Treffer, die Entscheidung liest einen gemessenen Zustand. V6 ist offen, als Teil der Streckung der Heiler | Konzept 15, „V6: Kerachole über Sacred Soil“ |
+| C264 | A189 (28.09.2026): „Was geschieht, wenn der Treffer nach dem Fenster fällt? Ein falscher Eintrag, beim nächsten Mal korrigiert“ | Widerrufen in A1118: Fällt der Treffer bei jedem Auftreten nach dem Fenster, korrigiert ihn keine Beobachtung; er bleibt gelistet | Konzept 15, „V2: Tankbuster-Marker breiter erkennen“ |

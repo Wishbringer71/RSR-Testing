@@ -401,7 +401,12 @@ unberührt.
   umgestellt, weil es sie nicht ändert.
 - **Maschinist:** Hypercharged (Barrel Stabilizer, eine Überhitzung ohne Heat) wartet in den übrigen
   Pfaden auf Wildfire. Wird Wildfire zurückgehalten — „Only use Wildfire on Boss targets" gegen Trash,
-  oder vor einer Pause —, fällt Hypercharge in der letzten Gelegenheit. Liegt Reassemble für ein Werkzeug
+  oder vor einer Pause —, fällt Hypercharge in der letzten Gelegenheit. Gegen Trash wartet er so auf ein Wildfire, das
+  dort nie fällt: Die fünf freien Überhitzungs-Schüsse kommen bis zu ihrem Ablauf später, und stirbt das Rudel vorher,
+  gehen sie an das nächste oder verfallen. *Offen, mit Preis* (TODO, „Maschinist: Hypercharged wartet gegen Trash auf
+  Wildfire“): Konstruktion: Hält „Only use Wildfire on Boss targets“ Wildfire gegen einen Nicht-Boss zurück, fällt
+  Hypercharged wie Hypercharge über Heat, ohne auf Wildfire zu warten; Preis: Folgt ein Boss innerhalb der Wirkdauer von
+  Hypercharged, fehlt die freie Überhitzung seinem ersten Wildfire-Fenster. Liegt Reassemble für ein Werkzeug
   bereit, wartet der Rückfall bis nach dessen GCD, sofern Hypercharged bis zum Einschub danach hält; sonst
   geht Hypercharge vor, und Reassemble landet auf einem Blazing Shot — fünf freie Überhitzungs-Schüsse
   wiegen mehr. Gesperrt bleibt er während einer laufenden Überhitzung (die Basisrotation lässt

@@ -227,7 +227,6 @@
  "swiftly execute weaponskills, spells, and auto-attacks": "Wirktext des Pomanders Haste, Blatt DeepDungeonItem (Konzept 23)",
  "tankbuster coming at you (by the marker on you)": "Spurzeile aus zwei Teilen, TankbusterForecast.cs („tankbuster coming at you“ + „ (by the marker on you)“)",
  "tankbuster coming at you (learned from the marker on you)": "Spurzeile aus zwei Teilen, TankbusterForecast.cs („tankbuster coming at you“ + „ (learned from the marker on you)“)",
- "the Faerie Gauge drops by 10 periodically": "Wirktext Fey Union, Job-Guide Gelehrter (Konzept 15)",
  "the big personal mitigations": "Doc-Kommentar in CustomRotation_OtherInfo.Channels.cs; D3 liest den Code ohne Kommentare (Konzept 09)",
  "the camp heals 90%": "Daedalus v0.1.124, Begründung im Code (Konzept 21)",
  "the damage buff snapshots": "Blue Academy zu Phantom Flurry (Konzept 01)",
