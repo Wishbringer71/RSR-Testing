@@ -33043,6 +33043,65 @@ trägt, an der Primärquelle geprüft; alle trugen und sind eingearbeitet (30 Er
 - *Prüfgrad:* inhaltliche Prüfung am Text, Rechnungen nachgerechnet, Spieltatsachen an xivapi; kein Code des Forks
   gelesen; keine Laufzeitbeobachtung. Die Berichtigungen hat kein zweiter Leser gesehen.
 
+### A1096 · Alle Konzepte einzeln auf Fehler geprüft, Schritt 1: Konzept 03, Teil 7 (17.12.2026)
+
+Fortsetzung von A1095. Abschnitt K03g von Konzept 03 (Zeilen 3953–4393 des Stands 5932be538: „F · Über den Augenblick
+hinaus: Wechselwirkungen, Fenster, Pausen“ bis zum Dateiende). Damit ist Konzept 03 in Schritt 1 ganz geprüft. Der
+Bericht nennt 22 Befunde (2 hoch, 10 mittel, 10 niedrig) zu 23 Themen. Jeden habe ich am Konzepttext und, wo er eine
+Spieltatsache, Rechnung oder Archivstelle trägt, an der Primärquelle geprüft; alle trugen und sind eingearbeitet
+(38 Ersetzungen, die Rechnung zum Maschinisten mit eigenen Zahlen).
+
+- *Bauart:* wie A1089. Offen mit Preis und Konstruktion: ein Defekt im TODO, „Maschinist: Rücklage von Doppelschach und
+  Schachmatt verfällt in der Überhitzung“, und unter „Offene Arbeit“ „Pausen: Abgrenzung allein, Schwelle nach
+  Raidbuffs und Restkampf, Echtzeit, Burst-Aktionen mit dem Verstärker“, „Kampfende: Rücklage an das Fenster ihrer
+  Rotation, Ladungen zwischen zwei Rudeln“, „Schwarzmagier: Transpose in einer kurzen Pause im Kampf“, „Holy: Schwelle
+  nach Stufe und K5 unter Stufe 72“, „K4: Messmittel für einen verbrauchten Sofortzauber vor der Bewegung“, „K3: Warten
+  auf die Gruppe nach Überlagerung nachmessen, Liste des Schnitters“.
+- *Hoch 1:* Drei Stellen ordneten Trust und Duty Support zugleich „allein“ und „Gruppe“ zu. Gebaut zählen sie als
+  Gruppe; nach dem Grund der Regel zählt, ob ein anderes Mitglied Raidbuffs setzt. Jetzt steht der gebaute Stand, die
+  Konstruktion „allein = kein beobachteter Raidbuff eines anderen“ (wie Konzept 12 und das berichtigte Raster, A1095)
+  und der Preis im Duty Support.
+- *Hoch 2:* Die Rücklage des Maschinisten seit A1078 hält Doppelschach und Schachmatt nahe der dritten Ladung; in der
+  Überhitzung verfällt dann die Erstattung von Blazing Shot. Eigene Rechnung (fünf Blazing Shots, je 15 s für beide,
+  abwechselnder Einsatz): bei 55 s gespeicherter Ladezeit nichts, bei 60 s rund 5 s, bei 87 s rund 50 s, im Mittel über
+  55 bis 87 s rund 21 s; der Bericht nannte 6 bis 52 s mit leicht anderer Reihenfolge. „So viele wie bisher“ und
+  „höchstens eine Ladezeit“ waren falsch. Das ist ein Defekt meiner eigenen Änderung A1078.
+- *Rechnungen berichtigt:* Die Gruppenschwelle „ein GCD“ ist der Sonderfall P = 0,25, N = 3 von f < (1 − N·P)/(1 + P);
+  die Tabelle über N und P steht im Konzept. `HoldCostsUse` muss über eine Pause in Echtzeit zählen; ein Beispiel zeigt
+  ein verlorenes Fenster bei Zählung mit R allein. Allein trägt „das ganze Fenster nach der Pause“ nicht, wenn die
+  gebundenen Burst-Aktionen nicht mitwarten oder ein zweiter eigener Verstärker schon ging (tragende Annahme mit Lauf
+  und Vorhersage). Die Vorhersage zu K6 verglich mit einem Nullfall, der schon 49 % erreichte; jetzt das Verhältnis aus
+  Anteil der Einsätze und Anteil der Zeit, dazu die Einsätze je Minute. Die Verwerfung des Wartens auf die Gruppe maß
+  ±5 s statt Überlagerung und ohne Gegenprobe; sie bleibt aus dem Grundsatz zum Verhalten anderer, die Nachmessung ist
+  offen.
+- *Spieltatsachen berichtigt:* Ruin II des Beschwörers (172) wirkt 1,5 s und wird ab Stufe 54 zu Ruin III; sofort ist
+  nur das des Gelehrten (17870); „Ruinator“ ist Primal Ruination des Kriegers (36925); Jolt III wirkt 2 s. Die Zählung
+  zu K4 belegt deshalb nichts; K4 ist offen, nicht widerlegt. Holy in White kostet White Paint (Leiste). Glare III
+  bringt auf zwei Gegner mehr als Holy III; unter Stufe 72 bringt Holy auf zwei mehr als der Steinzauber. Soulsow fehlte
+  unter den Vorbereitungen außerhalb des Kampfs (Wirktext „outside of battle“, nicht „combat“). Transpose im Kampf in
+  einer kurzen Pause widerspricht The Balance.
+- *Widersprüche und Lücken benannt:* die Bauart beschrieb einen Planer mit Vorhersage der Gruppe, gebaut sind drei
+  einzelne Prüfungen; die Tabelle der Leser widersprach K1, K2 und K6; der Grund „zwei Bedeutungen“ für den
+  Burst-Schalter trägt nicht mehr; K2 bindet an die Burst-Uhr, die Rotationen an ihren Verstärker; Gegenthese 7 zeigte
+  in die Gegenrichtung; die Reihenfolge nach Wirkung steht jetzt nach dem Stand; die Liste des Schnitters wäre durch
+  `DamageWindowOpen` ersetzbar; Karte des Astrologen, Gruppe aus zwei und „Burst automatically“ aus fehlten in K6; K6
+  bezeichnete die Größe aller Jobs und die Klasse je Job zugleich.
+- *Inhalt statt Verweis:* die Zahlen aus A917 (56 von 845) und A918 (je Job) und die Vorhersage aus A917 stehen im
+  Konzept.
+- *Quellen, am 17.12.2026 selbst gelesen:* xivapi v2, Action und ActionTransient 172, 17870, 36925, 37004, 34662, 24387,
+  36978, 36979, 36980, 3577, 149, 16506, 139, 25860, 25859, 16533, 7431, 3568, 127, 85, 3557; Status 3887, 3889. The
+  Balance, Black Mage Basic Guide (wörtlich). Archiv A917, A918, A1078; Konzept 14 (Soulsow). Die übrigen Angaben des
+  Berichts (BossMod-Quelltext, Zählungen aus Mitschnitten) habe ich nicht selbst nachgelesen.
+- *Für Schritt 3 vorgemerkt:* welche Rotationen die Pause und das Kampfende lesen (Tabelle gegen K2 und Konzept 14);
+  ob `TinctureClock` und `BurstClock` dieselbe Uhr sind; ob `GetCorrectedTTK` die Pause enthält und ob `HoldCostsUse`
+  die Wirkdauer zählt; wie `HeldForDowntime` „allein“ bestimmt; wie `CooldownCheck` und `MCH_Reborn` die Ladungen um
+  die Überhitzung führen; wann `TryDowntimeMaintenance` im Kampf Transpose wirkt; die Schwelle von Holy und die
+  Zielwahl des Einzelzaubers in K5; die Id-Liste des Schnitters (`burstStatusIds`).
+- *Für Konzept 14 vorgemerkt:* die feste Schwelle 3 von Holy gegen den Potenzvergleich unter Stufe 72.
+- *Prüfgrad:* inhaltliche Prüfung am Text, Rechnungen nachgerechnet (Überhitzung mit einem eigenen Lademodell),
+  Spieltatsachen an xivapi und The Balance; kein Code des Forks gelesen; keine Laufzeitbeobachtung. Die Berichtigungen
+  hat kein zweiter Leser gesehen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

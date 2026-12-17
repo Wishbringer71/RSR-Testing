@@ -4521,17 +4521,17 @@ Liste schaut nicht voraus; was sie über den nächsten GCD hinaus weiß, steckt 
   bald sterben („Wahl des DoT-Ziels“), freie Ladungen vor dem Tod des Bosses (K2, A916).
 - *Ketten über mehrere Kombos:* nur der Beastmaster (A886) – das Vorbild seines Auftrags.
 - *Pause aus der Zeitleiste von BossMod* (`BMRDowntimeWithin`): gelesen von den Kanälen, dem Blaumagier und dem
-  Maschinisten.
+  Maschinisten, beim Schnitter für Soulsow (Konzept 14); zentral hält sie einen eigenen Verstärker vor der Pause (K1).
 
 **Gemessen, welche Rotation welches Signal liest** (gezählt am 19.11.2026 in den Reborn-Rotationen; *Surrogat:* gezählt ist, ob ein
 Bezeichner im Code steht, nicht ob er wirkt), und was zentral für alle Jobs gilt:
 
 | Signal | in der Rotation | zentral, für alle Jobs |
 |---|---|---|
-| vorhergesagte Pause (BossMod) | MCH | Kanäle (Ende vor der Pause, Konzept 14); kein Burst, kein Zeitgeber, kein DoT |
-| Kampfende (TTK) | BLU, BST, GNB, MCH, RDM, SCH | kein DoT auf Gegner, die bald sterben; `HoldCostsUse` für Phantom Aim und Manafication |
+| vorhergesagte Pause (BossMod) | MCH (die Aufzählung darüber nennt auch BLU, Konzept 14 RPR; Zählung in Schritt 3 nachzuholen) | Kanäle (Ende vor der Pause, Konzept 14); eigene Verstärker warten vor der Pause (K1); kein Zeitgeber, kein DoT |
+| Kampfende (TTK) | BLU, BST, GNB, MCH, RDM, SCH (K2 nennt für denselben Tag zehn Jobs; Zählung in Schritt 3 nachzuholen) | kein DoT auf Gegner, die bald sterben; `HoldCostsUse` für Phantom Aim und Manafication; freie Ladungen vor dem Tod des Bosses (K2); Flächen zählen nur, wer den Treffer erlebt (K5) |
 | Burst-Uhr oder Burst-Schalter | alle außer BLU, BST, GNB, PLD, SAM, SGE, WHM | Tinktur, Phantom Aim (`BurstClock`) |
-| Buffs der anderen in der Gruppe | RPR (eigene Liste), SMN (`GroupBurstWatch.AnySeen`) | Beobachtung der Raidbuffs der Gruppe (`GroupBurstWatch`, K3) |
+| Buffs der anderen in der Gruppe | RPR (eigene Liste), SMN (`GroupBurstWatch.AnySeen`), MCH (`DamageWindowOpen`, K6) | Beobachtung der Raidbuffs der Gruppe (`GroupBurstWatch`, K3) |
 | vorhergesagte Bewegung | keine (PLD, SCH und SMN lesen die vergangene Bewegungszeit; SMN zählt Bewegung erst nach 0,3 s, Upstream 996f28183) | ja: Ein Zauber, der länger wirkt als BossMods erlaubte Wirkzeit (`Hints.MaxCastTime`), beginnt nicht, und der Zaubernde nimmt dann einen Sofortzauber (C6, `ExceedsBossModCastLimit`, `NoCastFitsNow`); die Bewegungssperre liest die nächste Gefahrenzone |
 | Raidwide (BossMod) | BRD, DNC, MCH, SMN | Minderung und Heilung (`StateUpdater`, Konzept 08) |
 
@@ -4542,10 +4542,11 @@ vorhergesagte bewegungen nicht von allen jobs gelesen? gründe?"; an der Version
   (`BmrDumpBeforeDowntime`); die übrigen Rotationen schreiben verschiedene Autoren je in ihrer eigenen Datei, und kein
   allgemeiner Mechanismus nahm sie auf. Im Fork folgte die Arbeit seinem Vorrang „Sicherheit vor Schaden" – Minderung,
   Heilung, Wiederbelebung –; die Planung des Schadens über eine Pause kam mit seinem Auftrag vom 19.11.2026. Der
-  Burst-Schalter taugt nicht als allgemeiner Hebel: Er trägt zwei Bedeutungen (K1). Allgemein gebaut ist das Halten
+  Burst-Schalter taugt nicht als allgemeiner Hebel: Er sperrt alle Burst-Aktionen zugleich und kennt keine Dauer (K1). Allgemein gebaut ist das Halten
   eines eigenen Verstärkers vor einer Pause (K1, A914).
 - *Raidbuffs:* Allein der Schnitter liest sie, mit einer Liste von Hand aus Beirutas Überarbeitung (d5fb87b69,
-  09.11.2026). Die allgemeine Erkennung über die Texte der Raidbuffs ist K3; sie liest nur der Beschwörer (A974).
+  09.11.2026). Die allgemeine Erkennung über die Texte der Raidbuffs ist K3; sie lesen der Beschwörer (ob in
+  diesem Kampf Raidbuffs kommen, A974) und über `DamageWindowOpen` der Maschinist (ob jetzt einer anliegt, A1078).
 - *Bewegung:* Die Vorhersage *liest* RSR für jeden Job zentral (Tabelle). Die Rotationen brauchen sie dafür nicht. Was
   fehlt, ist die umgekehrte Richtung: Sofortzauber für eine kommende Bewegung aufheben, solange man noch steht (K4). Das
   ist je Job verschieden, weil jeder andere Sofortzauber hat.
@@ -4559,9 +4560,16 @@ vorhergesagte bewegungen nicht von allen jobs gelesen? gründe?"; an der Version
   fragt dieselbe Prüfung je Aktion, ob eine zurückgehaltene Ladung vor dem Tod des Ziels überhaupt noch in ein
   eigenes Fenster käme. Wenn nicht, ist sie frei („Gebaut (A916)“). Kein Eingriff in die Rotationen.
 - *Wofür eine Ladung zurückgehalten wird:* für den eigenen Burst (Burst-Uhr). Frei ist sie, wenn der Boss stirbt, bevor
-  der nächste eigene Burst kommt (`BurstClock.SecondsToNext`, `GetCorrectedTTK`).
+  der nächste eigene Burst kommt (`BurstClock.SecondsToNext`, `GetCorrectedTTK`). Das ist eine Annahme: Die Rotationen
+  binden `usedUp` an ihren eigenen Verstärker oder an `DamageWindowOpen` („K6 – Ladungen für das Fenster der Gruppe und
+  den Trank“, *Andere Jobs*), nicht an die Burst-Uhr. Kommt der eigene Verstärker vor dem Tod, die Uhr aber danach, gibt
+  K2 eine Ladung frei, die im Verstärker gefallen wäre; Preis: höchstens der Aufschlag des Verstärkers auf einen Einsatz,
+  in einem schmalen Band vor dem Tod. *Offen, mit Preis* (TODO, „Kampfende: Rücklage an das Fenster ihrer Rotation, Ladungen zwischen zwei Rudeln“): Konstruktion – eine Ladung wartet auf das
+  Fenster, an das ihre Rotation sie bindet, und ist frei, wenn dieses Fenster vor dem Tod nicht mehr kommt.
 - *Gegenthese 7 – Dungeon:* Nach einem Rudel kommt das nächste, und die Ladung trägt hinüber. Darum nur am Ende eines
-  Bosses (`IsBossFromTTK`), nicht beim Rudel; dort lädt sie in der Pause zwischen zwei Rudeln ohnehin nach.
+  Bosses (`IsBossFromTTK`), nicht beim Rudel. Grund: Wie lang der Weg zum nächsten Rudel ist, ist
+  unbekannt; ist er kurz, fehlt die verbrauchte Ladung dort im Burst. Ist er lang, läuft eine zurückgehaltene auf dem Weg
+  über; das ist ungemessen (offen, „Kampfende: Rücklage an das Fenster ihrer Rotation, Ladungen zwischen zwei Rudeln“; Messweg: volle Ladungen bei Pullbeginn im Mitschnitt).
 - *Gegenthese 8 – Die Zeit bis zum Tod schätzt zu früh:* Stirbt der Boss später, als die Schätzung sagt, fehlt die
   verbrauchte Ladung im nächsten Burst. `GetCorrectedTTK` steuert ihren Fehler nach; was bleibt, ist eine Ladung,
   die eine Abklingzeit früher wiederkommt – der Preis ist klein, weil die Ladung bis zum Burst ohnehin nachlädt,
@@ -4574,7 +4582,8 @@ vorhergesagte bewegungen nicht von allen jobs gelesen? gründe?"; an der Version
 - *Gebaut (A916):* In `CooldownCheck`, an der Stelle „Cooldown:ChargesKept“: Eine Fähigkeit mit Ladungen, die nur aus
   Sparsamkeit wartet, geht, wenn das aktuelle Ziel ein Boss (`IsBossFromTTK`) und der letzte Gegner in Reichweite ist und
   laut `GetCorrectedTTK` stirbt, bevor ihre Ladungen voll wären und bevor der nächste eigene Burst fällig ist
-  (`TinctureClock.SecondsToNext`; unbekannt zählt nur der Überlauf). Nicht für freundliche Aktionen (Heilung, Schutz –
+  (`TinctureClock.SecondsToNext`; unbekannt zählt nur der Überlauf; ob das dieselbe Uhr ist wie `BurstClock`, ist in
+  Schritt 3 am Code zu klären). Nicht für freundliche Aktionen (Heilung, Schutz –
   deren letzte Ladung wartet auf Gefahr, Konzept 07) und nicht für Bewegung mit fester Strecke. Spurzeile je Aktion und
   Kampf „fight end: … charges released“, Vorhersage `fight-end-charges-line-form`. *Ausgeliefert, und nichts ändert
   sich:* Ohne gemessene Zeit bis zum Tod oder bei mehreren Gegnern bleibt die Ladung zurückgehalten.
@@ -4606,8 +4615,10 @@ Werkzeugquelle, gelesen am Quelltext, BSD-3-Lizenz; Ideen, kein übernommener Co
   - *Pause und Rückkehr:* Der Mönch drückt Brotherhood und Riddle of Fire nur, wenn die Pause später als in 20 s
     beginnt, und nutzt die Pause, um auf die Rückkehr vorzubereiten (Form, Perfect Balance bis zur Rückkehr, `UptimeIn`).
     *Antithese, an unserem Modell:* Ihre Haltebedingung ist die örtliche Regel aus K1. Sie stimmt, wenn die Gruppe
-    ebenso hält – in geplanten Gruppen üblich –, und kostet, wenn die Gruppe bei Abklingzeit drückt. Darum hängt sie in
-    RSR an der gemessenen Gruppe (K3). Das *Vorbereiten in der Pause auf die Rückkehr* ist neu für RSR und gehört zu K1.
+    ebenso hält – in geplanten Gruppen üblich –, und kostet, wenn die Gruppe bei Abklingzeit drückt. In RSR hält ein
+    Verstärker in der Gruppe deshalb nur im ersten GCD seines Fensters (K1), weil die gemessene Uhr der Gruppe nicht
+    trägt (K3). Das *Vorbereiten in der Pause auf die Rückkehr* (Form, Perfect Balance) ist neu für RSR, offen und
+    keiner Klasse zugeordnet; K1 hält nur Verstärker.
   - *Strategien je Aktion und Pläne je Kampf* (`Strategy`, `Plan`, `PlanDatabase`): Der Spieler kann je Kampf festlegen,
     wann ein Verstärker kommt; ohne Plan entscheidet „Automatic". Für ihn verworfen: Ein Plan je Kampf ist ein Fenster,
     das er erst einrichten muss (code.md, „Oberfläche"), und RSR rechnet dieselbe Frage aus der Zeitleiste selbst.
@@ -4624,15 +4635,23 @@ sinnvoll? gibt es ein besseres optimum? hybrid?"):
 - *Beides, und das ist die Empfehlung (Hybrid mit rollendem Horizont):* Die Vorrangliste bleibt der Ausführende – sie
   trägt das Wissen des Jobs und reagiert je Frame. Darüber beantwortet ein gemeinsamer Planer nur die wenigen Fragen,
   in denen die Liste kurzsichtig ist: halten oder jetzt drücken (Verstärker, Abklingzeiten, Ladungen, Leiste). Er rechnet
-  dafür den Rest des Kampfes mit gemessenen Größen – Kampfende aus `GetCorrectedTTK`, Pause aus BossMod, Fenster der
-  Gruppe aus K3 – und rechnet bei jeder Entscheidung neu, statt einem einmal gefassten Plan zu folgen. So arbeiten schon
-  Phantom Aim (`HoldCostsUse`) und das Modell zu K1.
+  dafür den Rest des Kampfes mit gemessenen Größen – Kampfende aus `GetCorrectedTTK`, Pause aus BossMod, ob ein Raidbuff
+  der Gruppe anliegt (K3) – und rechnet bei jeder Entscheidung neu, statt einem einmal gefassten Plan zu folgen.
+- *Gebaut ist davon kein Planer,* sondern drei einzelne Haltefragen an der allgemeinen Stelle ihrer Aktion: Verstärker
+  vor einer Pause (K1, `HeldForDowntime` in `BasicCheck`), Ladungen vor dem Tod des Bosses (K2, `CooldownCheck`),
+  Ladungen für ein offenes Fenster (K6, `DamageWindowOpen`). Jede entscheidet für sich; das Fenster der Gruppe geht nur
+  als Zustand ein, nicht als Vorhersage (K3). Phantom Aim (`HoldCostsUse`) zählt Einsätze bis zum Kampfende; das Modell
+  zu K1 ist ein Skript außerhalb des Spiels, das Schwellen herleitet.
 - *Wo ein Plan je Job dazukommt (K6):* nur wo der Job eine echte kombinatorische Wahl hat und ein Modell den Gewinn
   belegt, wie die Ketten des Beastmasters (A886). Wo die Standardrotation fest und schon optimal ist, kostet ein Plan nur.
 - *Gegenposition, nicht widerlegt:* Beantwortet der Planer eine Frage nach der anderen, können sich zwei Entscheidungen
   stören. Ein Beispiel: Halten des Verstärkers und Sparen der Leiste für dasselbe Fenster, jede für sich richtig,
-  zusammen zu spät. Darum ein Planer für alle offenen Haltefragen eines Frames, der sie gemeinsam rechnet. Ob das
-  reicht, zeigt erst das Modell, das zwei Fragen zugleich enthält; bis dahin gilt es als tragende Annahme.
+  zusammen zu spät. Die Antwort wäre ein Planer für alle offenen Haltefragen eines Frames, der sie gemeinsam
+  rechnet; er ist nicht gebaut. Die gebauten Fragen entscheiden einzeln: Der Verstärker hält vor der Pause, seine
+  Burst-Aktionen gehen („K1, erster Schritt – Grundlagen“); Doppelschach und Schachmatt sammeln für ein Fenster gegen die
+  nächste Überhitzung („K6 – Ladungen für das Fenster der Gruppe und den Trank“). *Tragende Annahme:* Einzeln entschieden
+  kosten sie zusammen nicht mehr, als ein gemeinsamer Planer gewönne; geprüft erst mit einem Modell, das zwei Fragen
+  zugleich enthält.
 - *Ein besseres Optimum als den Hybrid* gibt es nur mit einem vollständigen Modell je Job, also einem Löser, der jede
   Folge kennt. Sein Mehrgewinn über den Hybrid liegt in Entscheidungen, die der Planer nicht stellt
   *[Schätzung: klein, weil die Vorrangliste die Standardfolge schon optimal trägt, The Balance]*. Sein Preis ist die
@@ -4654,45 +4673,57 @@ sinnvoll? gibt es ein besseres optimum? hybrid?"):
    (Beastmaster A886). Je Job verschieden, deshalb nach K1 bis K5, die für alle gleich gelten (CLAUDE.md, „Universell
    zuerst").
 
-**Reihenfolge nach Wirkung im Kampf** [Schätzung, je Klasse zu belegen]: K1 vor K3 vor K2 vor K5 vor K4 vor K6. K1 trifft
-jede Zwischenphase in Prüfungen, Raids und Savage, und ein ganzer Burst in einer Pause kostet sein ganzes Fenster; K3
-trifft jeden Kampf mit Gruppe; K2 jedes Kampfende. *Stand:* K1 erster Schritt gebaut (A914), K1 mit der Uhr der Gruppe
-entfällt (A977); K2 gebaut (A916); K3 Beobachtung gebaut (A904), Warten verworfen (A977); K4 geprüft, nicht gebaut
-(A919); K5 erster Schritt gebaut (A917). *Gegenposition:* In Dungeons, seinem häufigsten
-Inhalt, gibt es kaum Pausen; dort wirken K2 und K5 öfter. Darum K1 zuerst als allgemeiner Mechanismus, aber K2 und K5 vor
-den jobweisen Abläufen.
+**Wirkung im Kampf, nach dem Stand** [Schätzung, je Klasse zu belegen]: K2 trifft jedes Bossende und K5 jedes Rudel, in
+jedem Inhalt; K1 nur mit BossMod-Modul und Zwischenphase, dort aber ein ganzes Fenster; K3 liefert den Zustand „Raidbuff
+liegt an“, kein Warten; K6 je Job. *Stand:* K1 erster Schritt gebaut (A914), K1 mit der Uhr der Gruppe entfällt (A977);
+K2 gebaut (A916); K3 Beobachtung gebaut (A904), Warten verworfen (A977); K4 geprüft, nicht gebaut (A919); K5 erster
+Schritt gebaut (A917); K6 beim Beastmaster (A886), beim Schwarzmagier (Umbral Soul, A983) und beim Maschinisten
+(Ladungen für das Fenster, A1078) gebaut.
 
 **K5 – Mehrere Ziele: wer noch lebt, wenn der Treffer ankommt** (erster Schritt gebaut, A917):
 - *Gemessen (alle 19 Mitschnitte seiner Uploads, 19.11.2026):* Holy und Holy III des Weißmagiers (Wirkzeit 1,5 s,
-  Schwelle 3) trafen in 56 Würfen weniger als drei Gegner; in 28 davon starb ein Gegner in den 3 s vor dem Treffer. Die
+  Schwelle 3) trafen in 56 von 845 Würfen weniger als drei Gegner; in 28 davon starb ein Gegner in den 3 s vor dem Treffer. Die
   Zielwahl zählt für die Schwelle jeden Gegner in der Fläche, dessen Zeit bis zum Tod über `TimeToKill` der Aktion liegt
   – ab Werk 0, also jeden, auch einen, der vor dem Eintreffen fällt.
 - *Gebaut:* Für einen Angriff zählt ein Gegner nicht zu den Getroffenen, wenn seine geschätzte Zeit bis zum Tod
   (`GetTTK`) kürzer ist als die Zeit bis zum Treffer – Wirkzeit plus, bei einem GCD, der Rest des laufenden GCD
   (`NeededStatusMargin`). Gilt für jede Fläche jedes Jobs an derselben Stelle wie `TimeToKill`; ohne Schätzung zählt
   er mit. Das Ziel eines Einzelangriffs bleibt unberührt.
-- *Wirkung im Kampf:* Ein Holy III auf drei Gegner, von denen einer in der Wirkzeit fällt, wird zur Einzelaktion
-  (Glare), die auf zwei Gegner kaum weniger und auf einen deutlich mehr bringt. *Größe:* klein – 28 Fälle in allen
+- *Wirkung im Kampf:* Ein Holy III auf drei Gegner, von denen einer in der Wirkzeit fällt, wird zur Einzelaktion. Ab
+  Stufe 82 bringt Glare III (350) auf zwei Gegner mehr als Holy III (2 × 150 = 300) und auf einen deutlich mehr;
+  zwischen Stufe 72 und 81 liegen Glare (290) und Holy (2 × 140 = 280) fast gleichauf; darunter bringt Holy auf zwei
+  Gegner mehr als der Steinzauber der Stufe (Stone II 190, Stone III 220, Stone IV 260) und betäubt die zwei
+  Überlebenden 4 s (Wirktexte 139, 25860, 25859, 16533, 7431, 3568, 127, xivapi, 17.12.2026). In stufensynchronen
+  Dungeons unter Stufe 72 kostet K5 deshalb je Fall 20 bis 90 Potenz und die Betäubung. Die Ursache ist die feste
+  Schwelle 3 von Holy (Konzept 14), die dort jede Lage mit zwei Gegnern trifft; ob der Einzelzauber einen Gegner meidet,
+  der in seiner Wirkzeit fällt, legt K5 nicht fest. *Offen, mit Preis* (TODO, „Holy: Schwelle nach Stufe und K5 unter Stufe 72“): Konstruktion – die Schwelle von
+  Holy folgt dem Potenzvergleich mit dem Füller der Stufe (zwei Gegner unter Stufe 72), K5 nimmt Holy unter Stufe 72
+  erst unter zwei Überlebenden zurück, und der Einzelzauber nimmt keinen Gegner, dessen Zeit bis zum Tod unter seiner
+  Wirkzeit liegt. *Größe:* klein – 28 Fälle in allen
   Mitschnitten *[Schätzung: unter einem Promille des Schadens]*; gebaut, weil der Eingriff eine Bedingung an der
   allgemeinen Stelle ist und jede Fläche jedes Jobs trifft.
-- *Falsifikation:* (1) *Kein Defekt:* Die übrigen 28 Fälle ohne Tod lagen an Gegnern, die aus der Fläche liefen, oder an
-  der Betäubungsstreckung des Weißmagiers (Holy für den Stun) – die Regel ändert dort nichts. (2) *Option falsch – die
+- *Falsifikation:* (1) *Kein Defekt:* Die übrigen 28 Fälle ohne Tod ändert die Regel nicht; ihre Ursache ist nicht
+  ausgezählt [Schätzung: Gegner, die aus der Fläche liefen, oder Holy für die Betäubung]. (2) *Option falsch – die
   Schätzung ist im Burst zu kurz:* Dann zählt ein Gegner nicht, der den Treffer erlebt hätte, und die Einzelaktion geht;
   auf drei Gegner verliert sie den Anteil der Fläche über dem Einzelangriff, im Fenster von höchstens einer Wirkzeit und
   einem GCD. *Preis:* derselbe kleine Betrag in die andere Richtung, wo die Schätzung irrt („Wahl des DoT-Ziels“: drei
   von 34 Verzichten beim DoT lagen falsch). (3) *Ausgeliefert, und nichts ändert sich:* Ohne Schätzung (Pullbeginn) zählt
-  jeder Gegner in der Fläche. Messweg: die Zählung je Wurf im Mitschnitt.
+  jeder Gegner in der Fläche. *Vorhersage:* Im nächsten Upload mit Weißmagier sinkt der Anteil der Holy-Würfe mit weniger
+  als drei Getroffenen, bei denen ein Gegner in den 3 s davor starb, unter 28 von 845 (dieselbe Zählung je Wurf am
+  Mitschnitt).
 - *Lange Aufbauten auf einem Rudel, das vor ihrem Abschluss fällt – auf der Stufe „alle" geprüft, keine Regel (A918):*
   Eine angefangene Flächenkombo hat am Ende eines Rudels keine Alternative, die mehr bringt: Ihr nächster Schritt ist
   die stärkste Fläche, und ob überhaupt eine Fläche geht, entscheidet die Zählung der Getroffenen (K5). Ob eine Leiste oder ein Aufbau
   mit dem Rudel verfällt, hängt am Job – manche Leisten bleiben zwischen zwei Kämpfen stehen, andere laufen ab –; seine
-  Mitschnitte belegen es nur für den Weißmagier (619 von 764 Übergängen unverändert, die übrigen an der Lilien-Uhr) und
-  für drei weitere Fälle. Das gehört deshalb zu K6, je Job mit dessen Wirktexten. Gebaut ist auf der Stufe „alle", was
+  Mitschnitte belegen es für den Weißmagier (619 von 764 Übergängen unverändert, die übrigen an der Lilien-Uhr),
+  Revolverklinge und Rotmagier (je 2 von 2 unverändert), Beschwörer (2 von 3), Dunkelritter (0 von 1) und Beastmaster (0
+  von 8, Brettwechsel); für Nahkampf-Leisten sind es zu wenige Fälle (A918). Das gehört deshalb zu K6, je Job mit dessen Wirktexten. Gebaut ist auf der Stufe „alle", was
   für jeden Job gleich gilt: die Zählung der Flächen (K5), kein DoT auf Gegner, die bald sterben („Wahl des DoT-Ziels“), freie Ladungen vor
   dem Tod des Bosses (K2).
 
 - *K6, Leisten zwischen zwei Rudeln, aus den Wirktexten aller Jobs (A978; xivapi v2, ActionTransient und TraitTransient,
-  Suche nach „combat“, 26.11.2026, 169 und 3 Treffer, jeder Satz gelesen):* Kein Text nennt eine Leiste, die beim
+  Suche nach „combat“, 26.11.2026, 169 und 3 Treffer, jeder Satz gelesen; die Suche nach „battle“ am 17.12.2026 fand
+  einen weiteren Text, Soulsow):* Kein Text nennt eine Leiste, die beim
   Verlassen des Kampfs verfällt; seit 7.2 laufen auch Astral Fire und Umbral Ice nicht mehr ab (The Balance, Black Mage
   Basic Guide, Patch 7.4, über das Abrufwerkzeug: „the removal of Astral Fire/Umbral Ice timers in Patch 7.2“; der
   Wirktext von Blizzard III und Fire III nennt keine Dauer). Was verfällt, sind Status mit Dauer – das gilt im Kampf wie
@@ -4706,6 +4737,8 @@ den jobweisen Abläufen.
   - Weise, Addersgall „Can be charged outside of combat“: läuft ohne Zutun.
   - Beastmaster, Hörner „Retreat outside of combat will not affect recast timer“: im Rückzug vor dem nächsten Kampf
     (B5, A681).
+  - Schnitter, Soulsow „Cast time is instant when used outside of battle“: genutzt außerhalb des Kampfs und in der Pause
+    (Konzept 14, Schnitter, A271).
   - *Schwarzmagier, Umbral Soul* „Grants Umbral Ice III and 3 Umbral Hearts, and also restores 10,000 MP when used while
     outside of combat. Can only be executed while under the effect of Umbral Ice.“ *Im Kampf ohne sie:* Endet ein Rudel
     in Astral Fire mit wenig MP, beginnt das nächste mit Blizzard III oder Transpose und einem Eisschritt, bevor Feuer
@@ -4719,7 +4752,17 @@ den jobweisen Abläufen.
     der Pull in ihn, kommt der erste Angriff höchstens einen GCD später, aber mit vollen MP und drei Herzen statt eines
     Eisschritts im Kampf. *Gegenthese 2 (Astral Fire halten):* Kurz vor dem nächsten Rudel wäre Feuer direkt stärker.
     Außerhalb des Kampfs ist der Abstand zum nächsten Rudel unbekannt; Astral Fire mit leeren MP trägt keinen
-    Feuerzauber, und von Umbral Ice III mit vollen MP ist Feuer einen Fire III entfernt – den die Rotation ohnehin wirkt.
+    Feuerzauber, und von Umbral Ice III mit vollen MP ist Feuer einen Fire III entfernt – den die Rotation ohnehin wirkt. Im Kampf
+    trägt das nicht: Verschwindet das Ziel für wenige Sekunden, während der Schwarzmagier mit MP in Astral Fire steht,
+    tauscht Transpose nach 2,5 s Astral Fire III und Astral Soul (Fire IV: „Effect ends when Astral Fire expires“) gegen
+    ein einzelnes Umbral Ice, und Umbral Soul gibt im Kampf je GCD nur eine Stufe und ein Herz; nach der Rückkehr folgen
+    Eisschritte statt Fire IV und Flare Star. The Balance (ebenda, wörtlich gelesen 17.12.2026) sagt für diese Lage das
+    Gegenteil: „for short downtime you will often just be able to resume your rotation where you left off, even in
+    Astral Fire“, Umbral Soul erst „For moderate length downtimes“. *Offen, mit Preis* (TODO, „Schwarzmagier: Transpose in einer kurzen Pause im Kampf“): Konstruktion –
+    im Kampf bleibt er in Astral Fire, solange die Pause kürzer ist als Transpose und die Umbral Souls bis Umbral Ice III
+    mit drei Herzen (mit Modul aus `BMRDowntimeEndIn`), ohne Modul, bis die MP für keinen Feuerzauber reichen; die
+    Schwelle aus den GCDs hergeleitet. Preis bis dahin: Eine Pause von wenigen Sekunden kostet die laufende
+    Feuerphase.
     *Gegenthese 3 (ausgeliefert, und nichts ändert sich):* Hält ihn der Countdown-Pfad schon vorher bereit, ändert sich
     zwischen Rudeln ohne Countdown trotzdem etwas – dort fragte niemand. *Gegenthese 4 (der Pull beginnt mit Feuer; A980):*
     „Außerhalb des Kampfs“ gilt auch im Augenblick nach dem ersten eigenen Treffer, bis das Kampfflag des Spiels kommt.
@@ -4742,26 +4785,35 @@ den jobweisen Abläufen.
   Zauber mehr, nimmt die Rotation einen Sofortzauber (C6, `NoCastFitsNow`). Was fehlt, ist die Gegenrichtung: einen
   begrenzten Sofortzauber (aus einem Proc, einer Leiste, Ladungen) im Stehen nicht verbrauchen, wenn gleich bewegt werden
   muss.
-- *Gemessen (alle 19 Mitschnitte):* Der Beschwörer wirkte 105 Ruin III, 26 Ruin IV, 4 Ruinator und kein Ruin II – das
-  schwache Sofort-Ruin, das fällt, wenn in der Bewegung kein besserer Sofortzauber bereitliegt. Ein Verlust aus
-  verbrauchten Sofortzaubern ist in seinen Daten nicht zu sehen.
+- *Gemessen ist nichts:* Die Zählung vom 19.11.2026 (alle 19 Mitschnitte) nannte für den Beschwörer 105 Ruin III, 26
+  Ruin IV, 4 „Ruinator“ und kein Ruin II und schloss daraus, ein Verlust sei nicht zu sehen. Das trägt nicht: Ruin II
+  des Beschwörers (172) hat 1,5 s Wirkzeit und wird ab Stufe 54 zu Ruin III; sofort ist nur das Ruin II des Gelehrten
+  (17870). „Ruinator“ ist der deutsche Name von Primal Ruination des Kriegers (36925), keine Aktion des Beschwörers.
+  Auch Jolt III wirkt 2 s (37004; xivapi, 17.12.2026). Ob ein Zaubernder seinen begrenzten Sofortzauber kurz vor einer
+  Bewegung im Stehen verbraucht und dann in der Bewegung einen GCD verliert, ist bei keinem Job gemessen.
 - *Erwogen, allgemein:* „Ein Sofortzauber-GCD, der einen von einer anderen Aktion gegebenen Status braucht, wartet,
   solange ein Zauber passt und eine Bewegung auf deinem Platz vor dem Ende des Status vorhergesagt ist.“ Er träfe Ruin
-  IV, Hammer Stamp und Holy in White, nicht Xenoglossy oder Toxikon (Leiste) – welche Sofortzauber Bewegungsmittel sind,
-  ist je Job verschieden, wie oft sie nachkommen auch. *Nicht gebaut:* kein gemessener Schaden, gegen den die Regel
-  schützt (CLAUDE.md, „Prüfgrad“: ein neuer Mechanismus nur gegen eine schriftliche Anforderung mit Schaden ohne ihn);
-  das Halten im Burst verlöre den Burst-Aufschlag des einen GCD. Die Frage geht je Job zu K6, mit dessen
-  Bewegungsmitteln, und wird gebaut, sobald ein Mitschnitt den Verlust zeigt (Ruin II, Jolt in der Bewegung, ein
-  ausgefallener GCD beim Gehen).
+  IV (Further Ruin) und Hammer Stamp (Hammer Time), nicht Holy in White (kostet White Paint, 34662), Xenoglossy oder
+  Toxikon (Leiste) – welche Sofortzauber Bewegungsmittel sind,
+  ist je Job verschieden, wie oft sie nachkommen auch. *Nicht gebaut, offen:* Der Schaden ohne die Regel
+  ist ein ausgefallener GCD in der Bewegung, wenn der begrenzte Sofortzauber kurz davor im Stehen fiel; er ist weder
+  gemessen noch widerlegt, und seine Mitschnitte begrenzen ihn nicht. Ein neuer Mechanismus entsteht nur gegen eine
+  schriftliche Anforderung mit Schaden ohne ihn (CLAUDE.md, „Prüfgrad“); das Halten im Burst verlöre den Burst-Aufschlag
+  des einen GCD. Die Regel selbst geht je Job zu K6, mit dessen Bewegungsmitteln. *Offen, mit Preis* (TODO, „K4: Messmittel für einen verbrauchten Sofortzauber vor der Bewegung“):
+  zuerst das Messmittel – eine Spurzeile, wenn in der Bewegung kein Sofortzauber bereitliegt und ein begrenzter
+  Sofortzauber fiel, solange sein Status noch gelaufen wäre –, dann die Regel gegen den gemessenen Schaden. Preis bis
+  dahin: ein ungemessener GCD je solcher Bewegung.
 
 **K1, erster Schritt – Grundlagen** (gebaut A914; K1 mit der Uhr der Gruppe entfällt, A977):
 - *Der Burst-Schalter ist kein Hebel.* `IsBurst` (`AutoStatus.Burst`, in `StateUpdater` gesetzt, solange „Burst
   automatically" an ist) steht in vielen Rotationen, aber in zwei Bedeutungen: als Freigabe des Burstbeginns (Technical Step,
   Devilment, Embolden, Divination, Brotherhood, Starry Muse, Arcane Circle, Serpent's Ire) und als „im Fenster
   verbrauchen" (`usedUp: IsBurst` beim Maschinisten für Checkmate und Double Check, beim Astrologen für Astral Draw).
-  Ihn vor einer Pause zu senken, hielte also auch Ladungen zurück, die laufen sollen. Die zweite Bedeutung liest der
-  Maschinist seit A1078 nicht mehr („K6 – Ladungen für das Fenster der Gruppe und den Trank“); beim Astrologen ist sie
-  ohne Wirkung, weil Astral Draw keine Ladungen hat.
+  Die zweite
+  Bedeutung liest der Maschinist seit A1078 nicht mehr („K6 – Ladungen für das Fenster der Gruppe und den Trank“); beim
+  Astrologen ist sie ohne Wirkung, weil Astral Draw keine Ladungen hat. Der tragende Grund ist heute ein anderer: Der
+  Schalter sperrt alle Burst-Aktionen zugleich und kennt keine Dauer; vor einer Pause soll nur warten, wessen Fenster in
+  sie hineinreicht (t < d je Aktion).
 - *Der allgemeine Ort:* Jede Aktion nennt die Status, die sie gibt (`ActionSetting.StatusProvide`), und
   `BasicCheck` prüft jede Aktion. Ein Verstärker ist erkennbar am englischen Wirktext seines Status („damage dealt is
   increased", kritische Treffer, Direkttreffer; wie der DoT an „Sustaining damage over time", „Wahl des DoT-Ziels“), seine Dauer am Wirktext
@@ -4780,13 +4832,28 @@ den jobweisen Abläufen.
     jetzigen Fensters nicht auf, dass jedes spätere Fenster neben dem der Gruppe liegt. Die örtliche Rechnung („Die
     Rechnung“, f · (1 + P) < 1) hielte bis s = 14 und läge dazwischen falsch;
   - *Gruppe hält ebenso:* Halten gewinnt bei jedem s unter 20.
-- *Folge:* Die Entscheidung braucht den Rest des Kampfes und das Verhalten der Gruppe, nicht nur das eine Fenster. Darum
-  rechnet K1 zur Zeit der Entscheidung den Rest des Kampfes durch (Kampfende aus `GetCorrectedTTK`, Pause aus BossMod,
-  Fenster der Gruppe aus K3). Die Messung in K3 sagt nicht verlässlich voraus, wann die Raidbuffs der anderen auf dir
-  liegen (A977); es gilt deshalb die sichere Annahme „die Gruppe drückt“, und gehalten wird nur, wo die Pause gleich
-  nach dem Beginn des Fensters kommt.
-- *Allein* (Solo, Trust, Duty Support ohne Raidbuffs) entfällt Gegenthese 4: Halten, wann immer die Pause ins Fenster
-  fällt und das Warten keinen Einsatz kostet.
+- *Die Schwelle hängt an P und am Rest des Kampfes* (Rechnung aus denselben Annahmen, 17.12.2026): Drückt die Gruppe bei
+  Abklingzeit, bringt Drücken jetzt f · (1 + P) + N · (1 + P), Halten 1 + N, mit N der Zahl der eigenen Fenster, die
+  nach diesem bis zum Fall des Ziels noch kommen. Halten gewinnt also, wenn f < (1 − N · P)/(1 + P). Für d = 20 s und
+  P = 0,25: N = 3 → s < 4 (das Ergebnis des Modells), N = 2 → s < 8, N = 1 → s < 12, N = 0 → s < 16, ab N = 4 nie. Für
+  P = 0,05 (ein einzelner Raidbuff von 5 %) und N = 3: s < 16; ohne Raidbuffs anderer (P = 0) gilt die Rechnung
+  „allein“. Die Grenze „ein GCD“ ist der Sonderfall P = 0,25, N = 3.
+- *Folge:* Die Entscheidung braucht den Rest des Kampfes und die Raidbuffs der Gruppe, nicht nur das eine Fenster. Die
+  Messung in K3 sagt nicht verlässlich voraus, wann die Raidbuffs der anderen auf dir liegen (A977); es gilt deshalb die
+  sichere Annahme „die Gruppe drückt“. Gebaut ist davon die feste Grenze „ein GCD“ in der Gruppe, nicht die Rechnung
+  über P und N. *Offen, mit Preis* (TODO, „Pausen: Abgrenzung allein, Schwelle nach Raidbuffs und Restkampf, Echtzeit, Burst-Aktionen mit dem Verstärker“): Konstruktion – in der Gruppe wartet ein Verstärker, wenn
+  f < (1 − N · P)/(1 + P); P ist die Summe der Raidbuffs, die andere Mitglieder in diesem Kampf gesetzt haben
+  (`GroupBurstWatch`, Prozentwert aus dem Wirktext, unbeobachtet 0), N die Zahl der eigenen Fenster bis zum Fall des
+  Ziels. Preis bis dahin: In Gruppen mit wenigen Raidbuffs und gegen Ende eines Kampfes fällt der Verstärker bis zu 15 s
+  vor einer Pause in sie, obwohl Halten gewinnt.
+- *Allein* entfällt Gegenthese 4 gegen die Gruppe: Halten, wann immer die Pause ins Fenster fällt und das Warten
+  keinen Einsatz kostet. Gebaut zählt als allein nur, wer keine weiteren Gruppenmitglieder hat; Trust und Duty Support
+  zählen als Gruppe (*Er wartet*, unten). Nach dem Grund der Regel – Gegenthese 4 beschreibt nur den Verlust der
+  Überlagerung mit fremden Raidbuffs – zählt aber, ob ein anderes Mitglied in diesem Kampf einen Raidbuff setzt; ob
+  Begleiter (Trust, Duty Support) Raidbuffs setzen, ist unbelegt. *Offen, mit Preis* (TODO, „Pausen: Abgrenzung allein, Schwelle nach Raidbuffs und Restkampf, Echtzeit, Burst-Aktionen mit dem Verstärker“): Konstruktion –
+  „allein“ heißt: Kein anderes Mitglied hat in diesem Kampf einen Raidbuff gesetzt (`GroupBurstWatch`), wie beim
+  Beschwörer (Konzept 12) und im Raster („Dynamische Rotation“); in der Rechnung ist das P = 0. Preis bis dahin: Im Duty
+  Support fällt ein Verstärker mehr als einen GCD vor einer Pause in sie und trifft nur t/d seines Fensters.
 - *Gebaut, erster Schritt (A914): was ohne die Messung der Gruppe schon trägt.* Zentral in `BasicCheck`
   (`HeldForDowntime`, „BasicCheck:HeldForDowntime"), für jeden Job, ohne eine Zeile in den Rotationen:
   - *Ein eigener Verstärker* ist eine Aktion, die einen Status gibt (`StatusProvide`), dessen englischer Text den Schaden,
@@ -4801,7 +4868,15 @@ den jobweisen Abläufen.
   - *Spur:* je Aktion und Pause eine Zeile „downtime hold: AKTION waits - pause in t s for p s, its window is d s, alone
     or in a group“.
   - *Nicht davon berührt:* Ohne BossMod-Modul (keine Pause vorhergesagt) oder ohne bekanntes Ende wartet nichts.
-    Gehalten wird nur ein Verstärker; Schaden, DoTs und Ladungen bleiben K2 und K5.
+    Gehalten wird nur ein Verstärker; Schaden, DoTs und Ladungen bleiben K2 und K5. Allein trägt das die Rechnung „das
+    ganze Fenster nach der Pause“ nur zum Teil: Die Burst-Aktionen, die die Rotation an den Verstärker bindet, warten
+    nicht mit und fallen in den t Sekunden vor der Pause unverstärkt; und ging im selben Burst ein zweiter eigener
+    Verstärker schon, bleiben beide für den Rest des Kampfes getrennt (Dragoon: Lance Charge, 20 s je 60 s, bei
+    t = 21 s gedrückt; Battle Litany, 20 s je 120 s, einen GCD später bei t = 18,5 s gehalten; xivapi, 17.12.2026).
+    *Tragende Annahme:* Allein gewinnt Halten bei jedem t < d. *Lauf:* ein Modell mit zwei eigenen Verstärkern und den
+    gebundenen Burst-Aktionen; *Vorhersage:* sein Saldo bleibt für jedes t < d positiv. Konstruktion, falls nicht (TODO,
+    „Pausen: Abgrenzung allein, Schwelle nach Raidbuffs und Restkampf, Echtzeit, Burst-Aktionen mit dem Verstärker“): Hält ein Verstärker, halten die an ihn gebundenen Burst-Aktionen mit; ging im selben Burst ein anderer
+    eigener Verstärker, wartet keiner mehr.
   - *Falsifikation:* (1) *Kein Defekt:* Ein Verstärker in eine Pause trifft kaum etwas. Allein trifft er nur t/d seines
     Fensters, gehalten das ganze; in der Gruppe innerhalb eines GCD höchstens einen GCD. (2) *Option falsch:* In der Gruppe
     trennt Halten den Burst von den Raidbuffs der anderen. Darum hält sie dort nur im ersten GCD, wo das Modell den
@@ -4810,12 +4885,19 @@ den jobweisen Abläufen.
     sagt BossMod keine Pause voraus, wartet nichts. Messweg: die Spurzeile, Vorhersage `downtime-hold-line-form`.
 - *Gegenthese 1 – Die Gruppe drückt ohnehin:* Halten trennt den eigenen Burst von den Raidbuffs der anderen. Liegt nur
   ein Teil des Fensters in der Pause, bringt das gemeinsame Fenster mehr als ein eigenes volles danach. Deshalb hält die
-  Regel in der Gruppe nur im ersten GCD des Fensters; allein (Duty Support, Trust, solo) zählt nur das eigene Fenster.
+  Regel in der Gruppe nur im ersten GCD des Fensters; allein zählt nur das eigene Fenster (wer allein ist: „K1, erster Schritt – Grundlagen“, *Allein*).
 - *Gegenthese 2 – Die Zeitleiste stimmt nicht:* Ohne Modul liefert BossMod nichts (`float.MaxValue`), dann wartet
   nichts. Mit Modul ist die Pause je Kampf aus BossMods Zeitleiste; eine falsche Vorhersage kostet ein verschobenes
   Fenster, nie Sicherheit.
 - *Gegenthese 3 – Halten kostet einen Einsatz:* Wie bei Phantom Aim zählt `HoldCostsUse` die Einsätze bis zum Kampfende;
-  kostet das Warten einen, wird nicht gehalten.
+  kostet das Warten einen, wird nicht gehalten. Über eine Pause muss die Zählung in Echtzeit laufen: Während der Pause
+  verliert das Ziel keine LP, die Abklingzeit läuft weiter. Rechnet die Zeit bis zum Tod R ohne die Pause p, fällt das
+  Ziel bei R + p; Drücken jetzt bringt ⌊(R + p − d)/r⌋ + 1 Einsätze, Halten ⌊(R − t − d)/r⌋ + 1, mit r der Abklingzeit
+  und einem Einsatz nur, wenn seine Wirkdauer vor dem Fall liegt. Beispiel r = 120 s, d = 20 s, t = 10 s, p = 30 s,
+  R = 230 s: Drücken bei 0, 120 und 240 s (Fall bei 260 s) sind drei Einsätze, Halten bei 40 und 160 s zwei; die
+  Zählung wie bei Phantom Aim (⌊R/r⌋ gegen ⌊(R − w)/r⌋ mit w = t + p, beide 1) sähe keinen Verlust und hielte. Ob
+  `GetCorrectedTTK` die Pause enthält und ob `HoldCostsUse` die Wirkdauer zählt, legt das Konzept nicht fest (offen,
+  „Pausen: Abgrenzung allein, Schwelle nach Raidbuffs und Restkampf, Echtzeit, Burst-Aktionen mit dem Verstärker“; Schritt 3 klärt es am Code).
 
 **K3 – Fenster der Gruppe am Spiel messen** (Beobachtung gebaut A904; Warten verworfen A977):
 - *Erkennbar für alle Jobs* (Status-Wirktexte, xivapi v2, 19.11.2026): Die Raidbuffs tragen allgemeine Texte – „Damage
@@ -4827,7 +4909,13 @@ den jobweisen Abläufen.
   Eine Liste der Ids braucht das nicht; der Schnitter führt eine eigene (`burstStatusIds`). Wie leicht eine
   Liste veraltet, zeigt Upstreams Merge d1e376bdd (19.11.2026): Er strich Radiant Finale (2722, der Status des Barden
   selbst) ohne Ersatz, und der Schnitter sah den Burst des Barden nicht mehr; der Fork führt dort den Status der Gruppe
-  (2964, A907); K3 ersetzt die Liste nicht, weil das Warten auf die Gruppe verworfen ist (A977).
+  (2964, A907); Der Grund, die Liste zu behalten, trug das
+  Warten auf die Gruppe, das verworfen ist (A977); die Liste wartet aber auf nichts, sie liest, ob jetzt ein
+  Burst-Status anliegt, und das liefert die allgemeine Größe `DamageWindowOpen` aus den Wirktexten ohne Id-Liste.
+  *Offen, mit Preis* (TODO, „K3: Warten auf die Gruppe nach Überlagerung nachmessen, Liste des Schnitters“): Konstruktion – der Schnitter liest das Fenster über `DamageWindowOpen`; Status der
+  Liste, die die Erkennung ausschließt (Status auf nur einem Mitglied, eigene Verstärker), bleiben eigene Bedingung.
+  Preis bis dahin: Ändert ein Patch einen Status, sieht der Schnitter den Burst der Gruppe nicht mehr, wie nach
+  d1e376bdd.
 - *Störquellen mit demselben Text* (xivapi v2, 19.11.2026): Standard Finish (1821, „Damage dealt is increased.") liegt
   auf dem Tanzpartner fast ständig, weil der Tänzer es alle 30 s erneuert; die Karten des Astrologen The Balance (3887)
   und The Spear (3889) tragen ihn je Minute einzeln. Eine Uhr, die jeden solchen Status zählt, sähe beim Tanzpartner
@@ -4866,20 +4954,29 @@ den jobweisen Abläufen.
   Buffs und 120 s Takt traf 23 von 44 Mal. Auch eine Uhr, die sich selbst prüft – halten nur, wenn die letzte Vorhersage
   im selben Kampf eintraf –, lag danach 14 von 17 Mal (±2,5 s) und 16 von 24 Mal (±5 s) daneben. In seinen Inhalten
   (Allianzraids, Prüfungen und Dungeons in Zufallsgruppen) setzen die Mitspieler ihre Buffs nicht im festen Takt.
-  *Folge:* Kein eigener Verstärker wartet auf die vorhergesagte Gruppe; ein Halten hätte öfter gegen den Burst gewartet
-  als mit ihm, und jeder Fehlgriff kostet Laufzeit des eigenen Buffs. Die Beobachtung bleibt: Sie sagt, *ob* Gruppen-Buffs
-  kommen; ihr einziger Leser ist der Beschwörer (`GroupBurstWatch.AnySeen`; Konzept 12, A974: Searing Light bei
-  Abklingzeit nur dann). *Gegenthese (feste Gruppe, Savage):* Dort hielte der
+  *Folge:* Kein eigener Verstärker wartet auf die vorhergesagte Gruppe. Die Messung trägt das nur zum Teil: Das Maß ±5 s
+  passt nicht zur Mechanik – zwei Fenster von 20 s überlagern sich bei 10 s Fehler noch zur Hälfte –; die Gegenprobe,
+  die Überlagerung in Sekunden mit Halten gegen ohne, fehlt; die Uhr aus Bursts mit mindestens zwei Buffs traf 23 von
+  44, mehr als die Hälfte; und ein Fehlgriff kostet keine Laufzeit, solange `HoldCostsUse` keinen Einsatz verliert, nur
+  Überlagerung. Unabhängig von der Messung bleibt ein Grund: Das Verhalten der anderen ist eine Annahme, kein tragender
+  Grund (CLAUDE.md, „Maßstab: das Spielgeschehen“), und in einem Zehntel der Fälle kam ihr Burst 49 s oder mehr vor der
+  Vorhersage. *Offen, mit Preis* (TODO, „K3: Warten auf die Gruppe nach Überlagerung nachmessen, Liste des Schnitters“): an derselben Spur nachmessen mit dem Maß Überlagerung in Sekunden;
+  verworfen bleibt das Warten, wenn Halten im Mittel nicht mehr Überlagerung bringt, als es an verschobenen eigenen
+  Fenstern kostet. Preis bis dahin: Wo die Uhr trägt, liegt ein Verstärker neben dem Burst der anderen. Die Beobachtung bleibt: Sie sagt, *ob* Gruppen-Buffs
+  kommen; ihre Leser sind der Beschwörer (`GroupBurstWatch.AnySeen`; Konzept 12, A974: Searing Light bei
+  Abklingzeit nur dann) und, über den Zustand „Raidbuff liegt an“ (`DamageWindowOpen`), der Maschinist („K6 – Ladungen
+  für das Fenster der Gruppe und den Trank“). *Gegenthese (feste Gruppe, Savage):* Dort hielte der
   Takt. Nicht widerlegt, aber nicht sein Profil; diese Messung ist das Werkzeug, mit dem ein späterer Upload aus einer
   festen Gruppe das zeigen würde (Skript im Archiv A977). K1 „mit der Uhr der Gruppe“ entfällt damit.
 
 *Verworfen (A977): auf die vorhergesagte Gruppe warten.* Ein eigener Verstärker (Abklingzeit ab 60 s) hätte bis zum
 nächsten Gruppenburst nach der Uhr der Gruppe gewartet, höchstens bis zu ihm plus einen GCD und nur, wenn das bis zum
-Kampfende keinen Einsatz kostet (`HoldCostsUse`), wie Phantom Aim auf den eigenen Burst. Die Vorhersage trägt nicht
-(„Gemessen: Warten auf die Uhr verworfen“), und ein Halten nach ihr hätte öfter gegen den Burst gewartet als mit ihm.
+Kampfende keinen Einsatz kostet (`HoldCostsUse`), wie Phantom Aim auf den eigenen Burst. Die Begründung und ihre offene
+Nachmessung stehen unter „Gemessen: Warten auf die Uhr verworfen“.
 
-**K6 – Ladungen für das Fenster der Gruppe und den Trank** (gebaut A1078; Ebene: alle Jobs, Leser heute der
-Maschinist):
+**K6 – Ladungen für das Fenster der Gruppe und den Trank** (gebaut A1078; die Größe `DamageWindowOpen` gehört zur Ebene
+alle Jobs und zu K3 – der Zustand „Raidbuff liegt an“ –, ihr Leser ist heute der Maschinist; K6 bleibt die Klasse der
+Abläufe je Job):
 - *Anforderung:* The Balance, Machinist Basic Guide (Stand Patch 7.3, wörtlich gelesen am 16.12.2026): „Weave Checkmate
   and Double Check as necessary to not overcap their charges. However, try to pool them for all burst windows and
   especially all pot windows.“ Im Kampf: Eine Ladung, die in einem Raidbuff der Gruppe oder im Trank fällt, trifft um
@@ -4904,8 +5001,12 @@ Maschinist):
   (c) Jeder Status, der den Schaden des Spielers erhöht (`RaisesDamageDealt`, jede Quelle). (d) Die Burst-Uhr
   (`BurstClock.InBurstNow`). (e) Der vorhergesagte Gruppenburst (`GroupBurstWatch.NextIn`).
 - *Abwägung.* (a) Stärke: liest, was jetzt auf dem Spieler liegt, keine Vorhersage; trägt jeden Raidbuff aller Jobs
-  aus ihrem Wirktext (K3), auch in Zufallsgruppen. Schwäche: Allein ohne Trank gibt es kein Fenster; dann gehen die
-  Ladungen kurz vor dem Überlaufen, so viele wie bisher. (b) Wildfeuer zählt nur Waffenfertigkeiten (Job-Guide), eine
+  aus ihrem Wirktext (K3), auch in Zufallsgruppen. Schwäche: Allein ohne Trank und in einer Gruppe ohne Raidbuffs gibt
+  es kein Fenster; dann gehen die Ladungen kurz vor dem Überlaufen, und die Rücklage verliert in jeder Überhitzung
+  Ladezeit (*Falsifikation*). Eine Karte des Astrologen auf dem Spieler (The Balance 3887, The Spear 3889, „Damage dealt
+  is increased.“) zählt nicht als Fenster, weil `GroupBurstWatch` ausschließt, was nur einen trifft; in einer Gruppe aus
+  zwei öffnet nur ein Debuff auf dem Gegner das Fenster; wie die Regel mit „Burst automatically“ aus wirkt, ist nicht
+  beschrieben (offen, „Maschinist: Rücklage von Doppelschach und Schachmatt verfällt in der Überhitzung“). (b) Wildfeuer zählt nur Waffenfertigkeiten (Job-Guide), eine
   Fähigkeit darin trifft nicht härter; was es mit dem Fenster der Gruppe teilt, liest (a) direkt. (c) Die Lieder und
   das Tanzpartner-Finale liegen fast ständig an: Das Fenster stünde fast immer offen, und nichts würde gesammelt.
   (d) Beim Maschinisten fragt die Rotation die Tinktur nur im Wildfeuer – derselbe Einwand wie (b). (e) Die Vorhersage
@@ -4928,12 +5029,30 @@ Maschinist):
 - *„Burst automatically“:* Ihr Text sagt, die Rotationen nutzten ihre Burst-Fähigkeiten, sobald sie bereit sind.
   Doppelschach und Schachmatt sind keine – sie geben keinen Verstärker –, die Option bleibt unberührt.
 - *Falsifikation.* Kein Defekt? 234 Einsätze außerhalb jedes Fensters bei freier Ladung, gegen The Balance. Option
-  falsch? Ein Fenster fällt, während beide Ladungen leer sind – dann ist es dasselbe wie bisher; eine Ladung läuft über,
-  weil beide Plätze belegt sind – der Preis von höchstens einer Ladezeit, gegen den `gcdCountForAbility: 1` steht.
-  Ausgeliefert, und nichts ändert sich – warum? Allein ohne Trank, oder kein Mitglied legt Raidbuffs; dann gehen die
-  Ladungen kurz vor dem Überlaufen, so oft wie bisher. *Vorhersage* (von Hand am nächsten Mitschnitt mit eigenem
-  Doppelschach in einer Gruppe, gezählt wie am 09.12.): mehr als 49 % der Einsätze unter einem Raidbuff oder dem Trank;
-  wirkt es nicht, bleibt der Anteil bei der Abdeckung der Fenster durch Zufall.
+  falsch? Außerhalb eines Fensters ja. Die Rücklage hält beide Aktionen nahe an ihrer dritten Ladung (gespeicherte
+  Ladezeit je Aktion etwa 55 bis 87 s von 90 s); vorher standen sie nach jedem Einsatz bei Bereitschaft nahe null. In der
+  Überhitzung nimmt jeder Blazing Shot beiden je 15 s („Reduces the recast time of both Double Check and Checkmate by
+  15s“, 36978; drei Ladungen zu 30 s, 36979 und 36980; xivapi, 17.12.2026), während ein Webe-Platz einen Einsatz von
+  30 s verbraucht und die Zeit weiterläuft. Auf fast volle Plätze verfällt die Erstattung: in fünf Blazing Shots, bei
+  abwechselndem Einsatz, bei 55 s gespeicherter Ladezeit nichts, bei 60 s rund 5 s, bei 87 s rund 50 s, im Mittel über
+  55 bis 87 s rund 21 s, also rund zwei Drittel eines Einsatzes von 180 Potenz je Überhitzung [Schätzung: Rechnung vom
+  17.12.2026 ohne weitere Webe-Aktionen in der Überhitzung; Wildfeuer und die Königin nehmen Plätze und erhöhen den
+  Verlust]. Gewinn dagegen: der Aufschlag des Fensters auf höchstens sechs gesammelte Einsätze. Allein ohne Trank und in
+  Gruppen ohne Raidbuffs kostet die Regel damit Schaden, wo sie keinen bringen kann; fällt ein Fenster mit Hypercharge
+  zusammen, reichen fünf Webe-Plätze nicht für gesammelte und erstattete Einsätze. The Balance zieht dieselbe Grenze
+  („Weave Checkmate and Double Check as necessary to not overcap their charges“). *Offen, mit Preis* (TODO, „Maschinist: Rücklage von Doppelschach und Schachmatt verfällt in der Überhitzung“):
+  Konstruktion – gesammelt wird nur, wenn in diesem Kampf ein Fenster kommen kann (ein anderes Mitglied hat einen
+  Raidbuff gesetzt, oder der Trank ist bereit); vor Hypercharge gehen Ladungen, bis die nächste Überhitzung die
+  Erstattung aufnimmt, die Grenze aus einem Lademodell mit Überhitzung hergeleitet. Preis bis dahin: rund zwei Drittel
+  eines Einsatzes je Überhitzung außerhalb eines Fensters. Ein Fenster, während beide Ladungen leer sind, ist dasselbe
+  wie bisher. Ausgeliefert, und nichts ändert sich – warum? Allein ohne Trank, oder kein Mitglied legt Raidbuffs: Dann
+  öffnet kein Fenster, und es bleibt der Verlust in der Überhitzung. *Vorhersage* (von Hand am nächsten Mitschnitt mit eigenem
+  Doppelschach in einer Gruppe, gezählt wie am 09.12.): Das Verhältnis aus dem Anteil der Einsätze im Fenster und dem
+  Anteil der Kampfzeit im Fenster, beide ohne die Lieder gezählt, steigt über den Ausgangswert vom 09.12.2026, und die
+  Einsätze je Minute sinken nicht. Widerlegt, wenn das Verhältnis gleich bleibt oder die Einsätze je Minute fallen. Der
+  Anteil allein unterscheidet nicht: Schon vorher lagen 49 % der Einsätze in Fenstern, die 22 bis 29 % der Zeit deckten,
+  weil die Überhitzung mit dem Burst zusammenfällt, und mehr Raidbuffs heben ihn ohne jede Regel. Ob die 49 % die Lieder
+  enthalten, ist am Mitschnitt nachzuzählen, bevor der Ausgangswert feststeht.
 - *Prüfmittel:* keines. Die Wirkung zeigt nur ein Mitschnitt (Vorhersage oben); ein Skript, das die Zeile im Code sucht,
   prüfte nur, dass sie steht, nicht dass sie wirkt.
 - *Kosten je Bild:* eine Schleife über die beobachteten Raidbuffs (je Kampf eine Handvoll) und die Status des Spielers

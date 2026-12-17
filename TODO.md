@@ -51,6 +51,15 @@ Ninja in einen magischen Rückwurf, und Ice Spikes 1307 und 1720 sowie Magitek F
 Nächster Schritt: Loop zu den drei Konstruktionen, dann Abgleich mit dem Code (Schritt 3). Konzept 03, „Gegner mit
 Stacheln“.
 
+### Maschinist: Rücklage von Doppelschach und Schachmatt verfällt in der Überhitzung · N
+
+`CooldownCheck` hält beide Aktionen außerhalb eines Fensters nahe an der dritten Ladung; in der folgenden
+Überhitzung verfällt die Erstattung von Blazing Shot, im Mittel rund zwei Drittel eines Einsatzes je Überhitzung
+[Schätzung]. Allein ohne Trank und in Gruppen ohne Raidbuffs kostet die Regel damit Schaden, die sie bringen sollte;
+dazu Karte des Astrologen, Gruppe aus zwei und „Burst automatically“ aus unbeschrieben. Ort: `MCH_Reborn`,
+`DamageWindowOpen`. Nächster Schritt: Lademodell mit Überhitzung, Loop zur Konstruktion, Code in Schritt 3.
+Konzept 03, „K6 – Ladungen für das Fenster der Gruppe und den Trank“.
+
 ## Offene Arbeit
 
 ### Herkunfts-, Fassungs- und Datumsangaben in den Regeln
@@ -447,6 +456,47 @@ Landepunkt, Bewegungstyp, Zielwahl“.
 `CombatElapsedLessGCD`, die Trankregel der Lernphase und fremde Rotationen, die `CombatTime` direkt vergleichen,
 behandeln einen Kampf mit unbekanntem Beginn wie einen frischen. Im Kampf: Opener oder Trank mitten im Kampf nach dem
 Laden des Plugins. Nächster Schritt: Loop, dann Code in Schritt 3. Konzept 03, „Ein Kampf, der vor dem Laden begann“.
+
+### Pausen: Abgrenzung allein, Schwelle nach Raidbuffs und Restkampf, Echtzeit, Burst-Aktionen mit dem Verstärker · N
+
+Wer „allein“ ist, steht dreimal verschieden (gebaut: Trust und Duty Support als Gruppe); in der Gruppe gilt die feste
+Grenze „ein GCD“ statt der Rechnung über Raidbuffs und Restkampf; `HoldCostsUse` zählt über eine Pause womöglich in
+Kampfzeit statt Echtzeit; allein warten die gebundenen Burst-Aktionen nicht mit. Im Kampf: ein Verstärker in der Pause,
+wo Halten gewinnt, oder gehalten, wo es ein Fenster kostet. Nächster Schritt: Loop zu den Konstruktionen, Modell mit
+zwei eigenen Verstärkern. Konzept 03, „K1, erster Schritt – Grundlagen“.
+
+### Kampfende: Rücklage an das Fenster ihrer Rotation, Ladungen zwischen zwei Rudeln · N
+
+K2 gibt eine Ladung nach der Burst-Uhr frei, die Rotationen binden sie an ihren eigenen Verstärker; ob Ladungen auf dem
+Weg zwischen zwei Rudeln überlaufen, ist ungemessen. Im Kampf: höchstens der Aufschlag eines Verstärkers auf einen
+Einsatz vor dem Tod des Bosses. Nächster Schritt: Loop zur Konstruktion, Messung am Mitschnitt. Konzept 03, „K2 –
+Kampfende: Grundlagen“.
+
+### Schwarzmagier: Transpose in einer kurzen Pause im Kampf · N
+
+Ohne Gegner im Kampf tauscht Transpose nach 2,5 s Astral Fire III und Astral Soul gegen ein einzelnes Umbral Ice, gegen
+The Balance („resume your rotation … even in Astral Fire“). Im Kampf: eine Pause von wenigen Sekunden kostet die
+laufende Feuerphase. Ort: `BLM_Reborn`, `TryDowntimeMaintenance`. Nächster Schritt: Schwelle aus den GCDs, Loop.
+Konzept 03, „F · Über den Augenblick hinaus: Wechselwirkungen, Fenster, Pausen“, K6.
+
+### Holy: Schwelle nach Stufe und K5 unter Stufe 72 · N
+
+Unter Stufe 72 bringt Holy auf zwei Gegner mehr als der Steinzauber der Stufe; die feste Schwelle 3 und K5 nehmen es
+dort zurück. Im Kampf: in stufensynchronen Dungeons 20 bis 90 Potenz je Fall und die Betäubung. Nächster Schritt: Loop
+zur Schwelle nach dem Potenzvergleich. Konzepte 03, K5, und 14, Holy.
+
+### K4: Messmittel für einen verbrauchten Sofortzauber vor der Bewegung · N
+
+Ob ein Zaubernder seinen begrenzten Sofortzauber kurz vor einer Bewegung im Stehen verbraucht und dann einen GCD
+verliert, ist bei keinem Job gemessen; die Zählung vom 19.11.2026 belegte nichts. Nächster Schritt: Spurzeile als
+Messmittel, dann je Job die Regel gegen den gemessenen Schaden. Konzept 03, K4.
+
+### K3: Warten auf die Gruppe nach Überlagerung nachmessen, Liste des Schnitters · N
+
+Die Verwerfung des Wartens auf die vorhergesagte Gruppe misst ±5 s statt Überlagerung und ohne Gegenprobe; der
+Schnitter liest eine Id-Liste statt `DamageWindowOpen`. Im Kampf: ein Verstärker neben dem Burst der anderen; nach einer
+Statusänderung sieht der Schnitter den Burst der Gruppe nicht. Nächster Schritt: Nachmessung an der Spur vom 21. bis
+25.11.2026, Loop zur Liste. Konzept 03, „K3 – Fenster der Gruppe am Spiel messen“.
 
 ### Begegnungsspezifische Sonderfälle von Upstream ungeprüft · N, U
 
