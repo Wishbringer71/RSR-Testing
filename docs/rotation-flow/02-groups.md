@@ -61,9 +61,8 @@ Zu den Zeilen:
 - *Kurzschluss:* Jeder Heiler hat nur den einen, Raise mit Swiftcast. Der Weißmagier hatte einen zweiten unter Thin
   Air; er wirkte Raise acht Sekunden lang hart, auch wo „Hard-cast raise" das Hartwirken abstellt (`NoHardCast`), und
   ist entfernt. Über das Hartwirken entscheidet allein der zentrale Pfad (Konzept 11; A401).
-- *Sustain-Zweig:* Der Weise hat keinen eigenen. Ein Zweig, der die Barriere selbst als Erneuerungsgrund prüfte, legte
-  Eukrasian Diagnosis im Pull alle paar Sekunden neu auf, weil Schaden sie verbraucht (A5); seine Barriere im Pull läuft
-  über die gemeinsame Regel `TryPullUpkeepOnTank`. Der Gelehrte hat weder Zweig noch Pflege im Pull: Er hat keinen
+- *Sustain-Zweig:* Der Weise hat keinen eigenen; seine Barriere im Pull läuft über die gemeinsame Regel
+  `TryPullUpkeepOnTank` und wird nach seiner Vorgabe bei Ablauf und bei Verbrauch erneuert (Konzept 01, „SGE“). Der Gelehrte hat weder Zweig noch Pflege im Pull: Er hat keinen
   Sofortschild (Adloquium hat 2 s Wirkzeit), und Stehenbleiben ist erst am Ende des Wall-to-Wall vorgesehen (seine
   Präzisierung, Konzept 15, V1).
 - *Untergrenze der Pflege:* Die Pflege fällt nur, solange der Tank über der Schwelle steht; darunter geht eine Heilung

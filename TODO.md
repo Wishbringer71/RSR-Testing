@@ -148,6 +148,65 @@ in der kritischen Klasse. Beim Astrologen wurde dieselbe Voreinstellung umgestel
 anderen Spielers war (A433); für den Weisen nennt kein Eintrag einen Grund. Nächster Schritt: Loop nach der Regel zu
 Voreinstellungen (Konzept 18), Herkunft der Voreinstellung messen. Konzept 02, Heiler, „Zu den Zeilen“.
 
+### Weiser: Kardion bei Aggro auf einem Nicht-Tank · N
+
+Kardion folgt der Aggro nur unter Tanks. Lebt ein Tank, und die Gegner zielen auf einen Heiler oder Schadensausteiler,
+heilt Kardion nach der Liste den Tank, der nichts nimmt; das Mitglied mit der Aggro lebt von den Heilschwellen allein.
+Nächster Schritt: Loop nach seiner Vorgabe zur Heilpriorität (Konzept 07), Rang zwischen Tank und Nicht-Tank, Preis
+eines Wechsels; dann Code. Konzept 01, „SGE“, „Kardia folgt der Aggro“.
+
+### Blaumagier: geteilte Abklingzeiten, Rückstoß und Schaden über Zeit im Fenster · N
+
+Konzept 01 nennt für den Blaumagier offene Lagen: Matra-Magie nimmt unter Tank- und Heiler-Mimikry Drachenkraft und
+Engelspeise die gemeinsame Abklingzeit; Zermalmender Geist stößt im Rudel 10 Yalm zurück; Perpetueller Strahl vor
+Blankem Messer ist ungemessen; Ewige Flammen und Zauberatem kennen keinen zweiten Blaumagier und keine Verstärker beim
+Legen; die Mondflöte nimmt das erste lohnende Fenster statt des besten; der Rang unter mehreren Zaubern, die die
+Schallwelle schlagen, ist nicht festgelegt; ein kritischer Direkttreffer lehrt „untot“. Im Kampf: der Tank ohne
+Drachenkraft vor dem Tankbuster, ein Gegner aus dem Rudel gestoßen, Schaden über Zeit ohne den Zuschlag des Fensters,
+Heiligenstrahl mit 100 statt 210. Nächster Schritt: je Lage Loop mit Rechnung aus den Wirktexten, in Schritt 3 gegen
+den Code. Konzept 01, Blaumagier.
+
+### Beastmaster: Quelling Wave ohne Buff · N
+
+Ohne Buff zum Auflösen ersetzt Quelling Wave in Nahkampfreichweite einen Kombo-GCD (im Mittel 420 Potenz, 9,3 TP)
+durch 350 Potenz und 10 TP, rund 70 Potenz Verlust je Einsatz. Nächster Schritt: Loop, ob der TP-Zugewinn einen Grund
+trägt; sonst ohne Buff nur außerhalb der Kombo-Reichweite. Konzept 01, Beastmaster, „Geprüft am 03.11.2026“.
+
+### Beastmaster: offene Lagen beim Anfreunden und bei der Hornbelegung · N
+
+Konzept 01 nennt offene Lagen: Der Einbruch des Gebiets zählt Kills fremder Spieler und macht A2 dann zu „sofort
+markieren“; sichere Markierung mit Nachmarkierung vor dem Fall ist nicht geprüft; ohne Pakt erneut markierte Arten
+kosten je Kill einen GCD; B5 zählt jede Fläche wie ein gesammeltes Rudel; der Rückzug unter Stufe 18 fehlt, obwohl er
+B5 das Horn freimacht; eine Gefahr auf Stufe 50 gilt im Gebiet für immer; Lingering Vantage (60 s) verfällt im langen
+Einsatz; die Aufzeichnung des Bestienbuchs wächst ohne Grenze. Im Kampf: Markierung bei vollen LP, weniger Pakte,
+Schadensbegleiter fehlen, 500 weniger je Scheidendem Schlag. Nächster Schritt: je Lage Loop mit Rechnung und Modell,
+in Schritt 3 gegen den Code. Konzept 01, Beastmaster.
+
+### Beastmaster: Heilung und Schutz hinter Schadens- und Rufregeln · N
+
+Ohne Heiler hält RSR die heilende Dressur hinter dem Abschluss und Rallying Cheer außerhalb einer Kette zurück, auch in
+der Gefahr; der Ruf ohne Begleiter geht vor Beastskin, Gezieferpanzer, Seelenschmerz und Läuternde Asche; Scaleskin
+„ohne Heiler“ ist mehrdeutig; bei gleichem Wert entscheidet zwischen heilendem und schützendem Begleiter die
+Reihenfolge; Albtraum aus der Dressur und ein einzelner starker Angreifer zählen nicht für das Aufhalten. Im Kampf:
+Heilung bis rund 40 s später, ein Rückstoß oder eine Wirkzeit des Gegners ein Fenster zu spät, eine Barriere ohne
+Treffer verbraucht. Nächster Schritt: je Lage Loop mit Rechnung, Albtraum an einer Quelle belegen; in Schritt 3 gegen
+den Code. Konzept 01, Beastmaster.
+
+### Beastmaster: Schaden in den Regeln der Hörner und des Abschlusses · N
+
+Schlussstich geht im Endkampf sofort, nicht spät mit Reserve (bis rund 66 s ohne Begleiter); W1 ist ohne Messung des
+Begleiterschadens entschieden; neun Dressuren (450 bis 1.500) verlieren beim Verteilen der TP; der Abschluss zählt die
+Gegner von jetzt, nicht die, die nach dem Warten leben; die Mischform der Hörner ist mit der gemessenen Sturzrate nicht
+neu bewertet. Im Kampf: bis rund 3.200 Potenz je Endkampf, Abschlüsse auf weniger Gegner als gerechnet. Nächster
+Schritt: je Lage Loop mit Rechnung, W1 an den Mitschnitten vom 11. und 14.11.2026 messen. Konzept 01, Beastmaster.
+
+### Beastmaster: Schildansturm mit Ladungen gegen die Vorgabe zu Anstürmen der Tanks · N
+
+Der Schildansturm geht ab Werk mit jeder Ladung als Schaden; seine Vorgabe vom 20.11.2026 lässt Anstürme mit Ladungen
+nur hinter einer Option zu, weil die Ladung für den Weg zum nächsten Rudel fehlt, seine Vorgabe vom 04.11.2026 verlangt
+den Schildansturm auf das Rudel. Im Kampf: nach einem Rudel keine Ladung für den Weg. Nächster Schritt: Vorlage an ihn
+nach dem Loop (Problem, Empfehlung, Begründung, Plateau), nach Abarbeitung des TODO. Konzept 01, Beastmaster, W5.
+
 ### Begegnungsspezifische Sonderfälle von Upstream ungeprüft · N, U
 
 Die Sonderfälle für M10S, M11S, Orbonne, Lakshmi und Lich in `DataCenter` sind gelesen, nicht gegen ihre Kämpfe

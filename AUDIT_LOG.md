@@ -32653,6 +32653,78 @@ Befund habe ich am Konzepttext, am Archiv und an der Primärquelle selbst geprü
   Balance, zwei Namen am BossMod-Quelltext; kein Code des Forks gelesen, keine Laufzeitbeobachtung. Die Berichtigungen
   hat kein zweiter Leser gesehen.
 
+### A1089 · Alle Konzepte einzeln auf Fehler geprüft, Schritt 1: Konzept 01 (17.12.2026)
+
+Fortsetzung von A1086 bis A1088 (sein Auftrag vom 16.12.2026, Schritt 1: je Konzept, ohne Code). Konzept 01
+(`01-jobs.md`) in drei Abschnitten, je ein Bericht eines Hilfsagenten: K01a (Zeilen 1–1052: Leitern, Blaumagier) 24
+Befunde (14 mittel, 10 niedrig), K01b (1053–1601: Beastmaster, Anfreunden, Fähigkeiten) 29 (11 mittel, 18 niedrig),
+K01c (1602–2377: Hörner, Ablöse, Weben, Kompass, Ketten, Abschluss) 29 (2 hoch, 12 mittel, 15 niedrig). Jeden Befund
+habe ich am Konzepttext, am Archiv und an der Primärquelle selbst geprüft, bevor ich ihn übernahm. Eingearbeitet sind
+K01c ganz (59 Stellen) und K01a und K01b mit 34 und 40 Stellen; dass dabei kein Befund aus K01a oder K01b fehlt, habe
+ich nach der Kontextkomprimierung nicht erneut Befund für Befund gegen das Konzept gehalten.
+
+- *Bauart:* Textfehler, falsche Spielwerte, überholte Messstände und Verweise ohne Inhalt habe ich im Konzept
+  berichtigt. Wo ein Befund eine andere Wirkung im Kampf verlangt, nennt das Konzept die Lage mit Preis und
+  Konstruktion als „offen“, und ein TODO-Punkt sammelt sie: „Weiser: Kardion bei Aggro auf einem Nicht-Tank“,
+  „Blaumagier: geteilte Abklingzeiten, Rückstoß und Schaden über Zeit im Fenster“, „Beastmaster: Quelling Wave ohne
+  Buff“, „Beastmaster: offene Lagen beim Anfreunden und bei der Hornbelegung“, „Beastmaster: Heilung und Schutz hinter
+  Schadens- und Rufregeln“, „Beastmaster: Schaden in den Regeln der Hörner und des Abschlusses“, „Beastmaster:
+  Schildansturm mit Ladungen gegen die Vorgabe zu Anstürmen der Tanks“.
+- *K01c, hoch:* (1) Schlussstich im Endkampf geht sofort, sobald die Gruppe vor dem nächsten Horn fällt, gleich wie
+  lange der Kampf noch dauert; der Begleiter fehlt dann bis zu rund 66 s, Schlussstich trifft mit dem unteren Wert.
+  Das widersprach dem eigenen Satz, die Empfehlung „halten bis zu niedrigen LP“ gelte im Endkampf. Offen mit Preis
+  (Rechnung rund 3.200 Potenz bei 48 s) und Konstruktion (abtreten bei Fallzeit unter gemessener Verzögerung plus
+  GCD). (2) Während des Wartens auf den Abschluss wartet auch eine heilende Dressur, auch in der Gefahr; offen mit
+  Preis (rund 40 s Heilung, Fledermaus 900 bis 1.900 LP) und Konstruktion; dieselbe Klasse bei Rallying Cheer außerhalb
+  einer Kette und beim Vorrang des Rufs vor Beastskin und Fähigkeiten mit dem Zeitpunkt des Gegners.
+- *K01c, Rechnungen und Werte berichtigt:* Riesen-Tunnelwurm (die Fallzeit 60 s widerspricht 60 % LP 42 s später;
+  „ein Trank deckt die Lücke“ ersetzt durch 56 s Tragzeit gegen 48 s bis zum Schleim, Rest ungerechnet); Rally und
+  Rallying Cheer ab Stufe 42 und 48 90 s statt 120 s an vier Stellen (Trait 756, 757); neun Dressuren 450 bis 1.500
+  statt linear wie die übrigen 41 (xivapi-Suche über alle 50), Sammeln ab drei bis vier Gegnern; K in Potenz rund 715
+  bis 920 statt 630 (630 war Schaden), Schwelle ab zwei Gegnern knapp; das Beispiel „nach 40 s ein Abschluss“ gilt ab
+  100 TP; die Kette mit drei Kombos braucht einen Stapel Natural Instinct; Morbols Horn lief seine Erholung (Brett rund
+  66 s), nicht 90 s; „drei Rufe je Erholung“ waren zwei; GCD-Verschiebung durch das Horn 0,4 bis 0,5 s statt „halbe“
+  und „Drittelsekunde“ nebeneinander; Wirkung der Ablöseregel 9 von 51 statt 35 %.
+- *K01c, Widersprüche aufgelöst:* W2 „näher als“ gegen W5 „einschließlich“; „Abschlüsse treffen nur ihr Ziel“ ohne
+  einen gemessenen Abschluss; „keine Mitschnitte“ beim Beastmaster, obwohl der Abschnitt Mitschnitte auswertet; „ob
+  der Server einen Ruf ohne Abtreten annimmt, unbelegt“ gegen die Spuren vom Dezember (`BasicCheck:GameStatus`, das
+  Spiel sperrt das Horn); „kein Begleiter fiel“ gegen 8 Stürze in 223 Kämpfen (Konzept 21); Grund der Gegenthese zu
+  A642 (One with Nature ginge verloren) gegen B2; „trifft ein Gegner, bleibt er“ gegen die Bedingung der Regel aus
+  A636; Hasty Spirit gehört zum Verkürzungsmittel; „einziger universeller Hook“ neben zwei weiteren; `OwnHitWatch`
+  „liest keine Beastmaster-Regel“ gegen die Regel zum Abschluss.
+- *K01c, Lagen offen benannt:* Borrow bei laufender Kinship (Lesart festgelegt: dann Entfesseln, wie der Absatz selbst
+  begründet); Albtraum aus der Dressur (LockActions trennt nicht, ob ein Treffer ihn beendet, unbelegt); ein einzelner
+  Angreifer (die Begründung trennt nicht); Abschluss zählt die Gegner von jetzt; W1 ohne Messung des
+  Begleiterschadens (Messweg genannt); Scaleskin „ohne Heiler“ mehrdeutig; Gleichstand heilend gegen schützend;
+  Schildansturm mit Ladungen gegen seine Vorgabe vom 20.11.2026, die für Tanks formuliert ist und deren Grund den
+  Beastmaster ebenso trifft – bis zu seiner Entscheidung gilt die Vorgabe vom 04.11.2026 für diese Aktion.
+- *K01a und K01b:* die Berichtigungen dieses Tages an Konzept 01 – Weiser (Erneuerung der Barriere bei Ablauf und
+  Verbrauch nach seiner Vorgabe, A251), Seraphism, Kardia, Schwarzmagier, Blaumagier (Zielart, Mondflöte nach Blue
+  Academy, Schwinge, Mimikry, Rückstoß, Abklinggruppe 16, Namen, Apokalypsis, Matschkuchen, Ewige Flammen, höhere
+  Stufe, Füllrang, Stumpfsinn, Untote), Beastmaster (Markierung, Einbruch des Gebiets, Ichor, zweite Markierung,
+  Lagen, Pakt, Weg ohne Kampf, nächster Gegner, Rückzug, Ruf, Dressur, Instinkte, Lingering Vantage, Beast Mode,
+  Shield Charge, Bad Breath, Soul Crush, Quelling Wave); Spieltatsachen an xivapi v2 (Action 44881, 44890, 44891,
+  44893, 44895, 44898, 44902, 44963, 45012; Trait 693, 694, 749, 752) und Blue Academy wörtlich.
+- *Eigener Fehler:* Am 17.12.2026 übernahm ich in Konzept 02 („Zu den Zeilen“, Sustain-Zweig) den Satz aus A5, der
+  eigene Zweig des Weisen habe die Barriere bei Verbrauch erneuert, ohne ihn zu prüfen; die Erneuerung bei Verbrauch
+  geht auf seine Vorgabe (A251) zurück und läuft über `TryPullUpkeepOnTank`. Berichtigt.
+- *Prüfmittel berichtigt:* D3 in `check_doc_currency.py` hielt den Verweis auf einen TODO-Titel („Beastmaster:
+  Quelling Wave ohne Buff“) für ein englisches Codezitat, weil der Titel die Kennung „ · N“ trägt und nur
+  Überschriften ohne sie als Abschnittstitel zählten. Jetzt zählt eine Überschrift ohne ihre Kennung; Regressionsfall
+  im Selbsttest (ein TODO-Titel aus Codewörtern besteht, ein längerer Text derselben Wörter schlägt weiter an), am
+  alten Stand rot. „One per group“ (Blue Academy) steht in `doc_quotes_foreign.json`.
+- *Quellen, am 16. und 17.12.2026 selbst gelesen:* xivapi v2 Action 44879, 44881, 44895–44897, 44900–44902, 44904,
+  44905, 44930, 44933, 44954, 44967, 44971, 45005, Suche über `ActionTransient` nach den Dressuren (41 mit 500 bis
+  1.250, 9 mit 450 bis 1.500), Trait 751, 752, 754, 756, 757, Status 3, 423, 4858; Blue Academy
+  (`/gameplay/dps/`, `/gameplay/moon-flute-opener/`), wörtlich; Archiv A251, A488, A528, A530, A542, A636.
+- *Für Schritt 3 vorgemerkt:* Swiftcast beim Blaumagier; Satz zur höheren Stufe im Wirktext; Urheber der Markierung in
+  A1; „nächster Gegner“ (kleinster Abstand oder Boss); Ablehnung des Rückzugs nur für den Augenblick; Füllrang des
+  Blaumagiers; Horn auf Borrow bei laufender Kinship; Bedingung „ohne Heiler“ bei Scaleskin; was Upstream 8f258dbc5 an
+  Ladungen des Schildansturms hält; Schlussstich im Endkampf; Dressur und Rallying Cheer während des Wartens.
+- *Prüfgrad:* inhaltliche Prüfung am Text, Rechnungen nachgerechnet, Spieltatsachen an xivapi und Blue Academy, ein
+  Prüfskript berichtigt mit Selbsttest und Regressionsfall; kein Code des Forks gelesen, keine Laufzeitbeobachtung.
+  Die Berichtigungen hat kein zweiter Leser gesehen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
