@@ -2909,10 +2909,7 @@ the fight where it does the most, all of them in the final fight (Crucible only)
      widerlegt; das Maß lernt mit jedem Treffer dazu, und der Schutz danach greift bei angekündigten Treffern.
   8. Gegen die Zustände des Kampfes, sobald er erkannt ist und das Blatt für einen seiner Gegner einen gefährlichen
      Status führt: zuerst das Serum, dessen Text diesen Status nennt (je Status einmal im Kampf), sonst die
-     Bestien-Heilmittelsammlung, solange kein Auto-remedy steht. Auto-remedy heilt nach seinem Wirktext den nächsten
-     Zustand, auch einen harmlosen; führt der Kampf daneben harmlose Zustände (Heavy, Blind, Gift), kann es vor dem
-     gefährlichen verbraucht sein, und die nächste Sammlung geht erst, wenn der Status fehlt. Preis: eine
-     Heilmittelsammlung je vorher geheiltem Zustand; ob Heavy oder Blind als Zustand in diesem Sinn zählen, ist unbelegt.
+     Bestien-Heilmittelsammlung, solange kein Auto-remedy steht.
   9. Gegen einen Treffer mit Element: Ist ein Treffer auf dich angekündigt (wie 6) oder erreicht dich ein Flächentreffer
      (`DataCenter.AreaHitReachesPlayer`), und trägt ein laufender Cast dabei ein Element (`CrucibleBoard.ElementsOf`,
      wie K1), das Resistenzmittel dieses Elements mit der höheren Chance, solange sein Status nicht steht. Es wirkt
@@ -3247,7 +3244,8 @@ the fight where it does the most, all of them in the final fight (Crucible only)
     (fünf Sitzungen, Builds 9e353a3c7, c0f197cfa, 46f6a67ea); ein Lauf endet am Endkampf oder Brettwechsel.
     - Je Beutefenster kamen im Mittel 1,78 Gegenstände (0 bis 3) und 0,89 Ausrüstungsteile.
     - Je Kampfschritt kamen netto 1,44 Gegenstände ohne Kauf (Beute und Schatz, abzüglich der sofort verbrauchten Augen
-      und Sanduhren).
+      und Sanduhren). Den Nenner nennt die Messung nicht: 76 / 1,44 ergibt rund 53 Schritte, weniger als die 66
+      Kampfübergänge; welche gezählt sind, ist unbelegt.
     - Von den 76 so zugeflossenen Gegenständen heilten 43: Bestien-Heiltrank I bis III, Bestien-Pulver I bis III und die
       Heiltranksammlung.
     - Voll waren die Gegenstände in zwei Läufen (30.11. und 02.12.), die Ausrüstung in zwei (30.11. vor dem Endkampf,
@@ -3275,8 +3273,9 @@ the fight where it does the most, all of them in the final fight (Crucible only)
       voraussichtlich keinen nutzen bringt, abgeben?“). Ja: Das Blatt `XBMItem` führt je Stück einen Verkaufspreis
       (`SellPrice`, xivapi v2 am 05.12.2026: Lichtmantel 190, Temporal Sand 315 Marken). Daedalus b32005d verkauft im
       Laden mit den Rückrufen [3, k] (Gegenstand auf Platz k) und [4, k] (Ausrüstung auf Platz k). Das Spiel fragt
-      dabei nach; Gegenstände bringen rund 45 %, Ausrüstung rund 20 % des Kaufpreises (Aufnahme vom 04.11.2026,
-      Werkzeugquelle). In seiner Spur kommt kein Verkauf vor.
+      dabei nach. Der Erlös steht je Stück im Blatt und ist kein fester Anteil des Kaufpreises: Bestien-Heiltrank III
+      113 von 250 Marken, Bestien-Heiltranksammlung 189 von 210 (`XBMItem` 78 und 140, `SellPrice`, xivapi v2 am
+      17.12.2026). In seiner Spur kommt kein Verkauf vor.
     - (6) *Verbund:* (1), (2) und (4) zusammen, dazu die Berichtigung der Ausrüstungsplätze.
     - *Rückbau:* Jeder Teil hängt an der Einstellung des Ladens oder des Schatzes, beide ab Werk an.
   - *Abwägung im Kampf:*
@@ -3290,7 +3289,10 @@ the fight where it does the most, all of them in the final fight (Crucible only)
       - *Chance:* Der Zufluss ist gemessen und groß. Mehr als die Hälfte heilt [Schätzung: im Mittel etwa ein Viertel
         deiner LP je Kampf, aus den Werten der Tränke], und ein Kampf kostete dich in diesen Läufen 17 bis 43 %.
       - *Schwäche:* Der Zufluss ist eine Erwartung. Bringt die Beute weniger Heilung, fehlt sie bis zum nächsten Laden.
-      - *Bedrohung:* Ein Brett ohne weiteren Laden. 38 % der Angebotslisten führten keinen Heilgegenstand.
+      - *Bedrohung:* Ein Brett ohne weiteren Laden. 38 % der verschiedenen Angebotslisten vom 29.11. bis 03.12.2026
+        führten keinen Heilgegenstand; je Laden über alle Spuren gezählt waren es 27 % (*Entschieden (A1012)*). Eine Liste
+        entsteht bei jedem Neuaufbau des Fensters, ein Laden einmal je Besuch; die Rast rechnet mit den Läden, weil je
+        Besuch eine Wahl fällt.
     - *(3) Verschieben:* Ein Laden ohne Heilgegenstand lässt dich ohne. Das ist schlechter als (2), verworfen.
     - *(4) K8 schafft Platz:*
       - *Stärke:* Ein Trank, der nicht überheilt, heilt früh, was er spät heilt (A664). Der Platz wird ohne Verlust frei,
@@ -3327,6 +3329,13 @@ the fight where it does the most, all of them in the final fight (Crucible only)
          auf dem kürzesten Weg ohne den Endkampf, `CrucibleRoute.FightsAhead`.
        - Vor dem ersten gezählten Fenster oder ohne gelesenen Weg gilt kein Zufluss, und es bleibt beim Verhalten vor
          A1009.
+       - *Offen, mit Preis* (TODO, „Crucible: Zufluss der Beute ohne Beuterate und ohne Mindestzahl an Fenstern“): Das
+         Mittel je Fenster trennt nicht, ob du Ausrüstung mit Beuterate trägst (Diebesgewand +80 %, Diebeshandschuhe
+         +70 %, Diebesstiefel +40 %; `XBMItem` 58 bis 60), und gilt schon nach einem gezählten Fenster. Am 05.12.2026
+         erwartete der Laden 7,5 Gegenstände nach zwei Fenstern, gekommen sind 3 (*Zufluss der Beute (A1009)*).
+         Konstruktion: der Zufluss getrennt nach der getragenen Beuterate gelernt und mit der laufenden angewandt; unter
+         einer Mindestzahl gezählter Fenster je Klasse kein Zufluss. Preis: Bis eine Klasse gezählt ist, kauft der Laden
+         wie vor A1009 Plätze voll, die die Beute füllen könnte; die Mindestzahl ist noch herzuleiten.
     2. *Laden:*
        - Heilung zählt nur den Bedarf, den die gehaltene, die gewählte und die erwartete Heilung nicht decken.
        - Gegenstände der Skala und der Schritte 3, 5 und 6 kauft er nur in die Plätze, die nach dem erwarteten Zufluss
@@ -3343,8 +3352,10 @@ the fight where it does the most, all of them in the final fight (Crucible only)
          Endkampf voll, und er warf ab.
     4. *Tausch:* Ist kein Platz der Art frei, misst RSR ein Angebot (Beute, Schatz, Laden) am gehaltenen Stück derselben
        Art, das auf der Skala des Schatzes am wenigsten bringt. Beide werden gegen das übrige Gehaltene gewertet.
-       - Nie zum Tausch steht ein zweites Leben, ein Schutz gegen einen Zustand der Kämpfe des Bretts oder ein Gegenstand
-         mit Reraise. Das sind die Schritte 1, 2 und 4.
+       - Nie zum Tausch steht ein zweites Leben, ein Gegenstand mit Reraise oder ein Schutz gegen einen Zustand, den ein
+         auf dem Weg noch erreichbarer Kampf setzt (Zufallsfelder eingeschlossen; ungelesener Weg: alle Kämpfe des
+         Bretts; *Was gilt (Behebung)*, 1). Das sind die Schritte 1, 2 und 4. Ein Schutz gegen einen Zustand, den kein
+         erreichbarer Kampf mehr setzt, wirkt nicht mehr und steht wie jedes Stück ohne Wert zum Tausch.
        - Bringt das Angebot mehr, heißt die Empfehlung „take X - drop Y when the game asks“. Im Laden steht der Kauf als
          letzter Posten der Liste.
        - Ein Angebot ohne Wert auf der Skala (Schaden, Stärkung) tauscht nicht.
@@ -3372,12 +3383,20 @@ the fight where it does the most, all of them in the final fight (Crucible only)
          steht; der Erlös solcher Stücke zählt dann auch nicht in die Marken der Wahl. „Buy“ hält an, bis die Verkäufe
          getan sind; danach wiegt der Laden neu.
          - *Optionen:* (0) belassen; (A) die Regel dieses Punkts; (B) Suche über alle Verkaufs- und Kaufkombinationen; (C) auch Stücke
-           mit Wert mitwägen. A gewählt, C ist der „Tausch mehrere gegen eins“ (A1015); B wächst kombinatorisch.
+           mit Wert mitwägen. A gewählt, C ist der „Tausch mehrere gegen eins“ (A1015). B ist verworfen, weil sie kombinatorisch wächst;
+           dass A im Kampf gleich gut wählt, ist nicht gezeigt. *Offen, mit Preis* (TODO, „Crucible: Verkaufsvorrat
+           gierig statt über die Kombinationen gewählt“): Aufwand entscheidet nur zwischen Lösungen, die im Kampf gleich
+           gut sind. Konstruktion: B als beschränkte Suche (Verzweigen und Begrenzen) über Vorrat und Angebote eines
+           Ladens – höchstens zehn Plätze je Art, wenige Angebote –, gerechnet nur bei geändertem Schlüssel der Liste;
+           oder der Nachweis an seinen Spuren, dass A in jedem Laden dieselbe Wahl trifft. Preis: Rechenzeit je
+           Neurechnung; bis dahin kann A einen Satz Käufe verfehlen, der mehr Sicherheit bringt.
        - *Tausch mehrere gegen eins (A1015; sein Auftrag vom 06.12.2026: „auch die bewusste grenze im vollen loop lösen.
          nur nicht ändern, wenn es weder bei sicherheit, bei geschwindigkeit oder punktestand keine weiteren
          verbesserungen mehr gibt“):* Die Grenze „keine gemeinsame Währung aus Schutz und Erlös“ (A1014) war falsch
          begründet: Angebot und gehaltenes Stück stehen auf derselben Skala (Anteil deiner LP über das restliche Brett,
-         samt Tempo, soweit es deine Last senkt, A830); Marken sind kein Wert, nur die Bedingung. Es gilt: Reichen die
+         samt Tempo, soweit es deine Last senkt, A830); Marken sind auf
+         dieser Skala kein Wert, nur die Bedingung; ausgegeben wird wie bei jedem Kauf nur der Überschuss über die
+         Reserve für Talerregen (K15, „Haushalt bis zum Endkampf“, Regel 2). Es gilt: Reichen die
          Marken für ein Angebot nicht, oder ist kein Platz seiner Art frei, verkauft der Tausch so viele gehaltene Stücke,
          wie Platz und Preis verlangen – bei vollem Platz das Stück der Art mit dem kleinsten Wert, dann für Marken die mit
          dem kleinsten Wert je Marke –, jedes gewogen gegen den Rest ohne die schon gewählten. Er kauft nur, wenn das
@@ -3394,8 +3413,9 @@ the fight where it does the most, all of them in the final fight (Crucible only)
          - *Gegenthese:* Einzeln gewogen, unterschätzt die Summe den gemeinsamen Wert zweier Stücke, die zusammen wirken.
            Widerlegt durch das Wiegen gegen den Rest ohne die schon gewählten: Das zweite trägt den Wert, den das erste
            nicht mehr deckt. Zweite Gegenthese: Die Last des Bretts hängt an der gehaltenen Ausrüstung und wäre nach dem
-           Verkauf eine andere. Widerlegt am Code: `LoadOf` rechnet die gemessenen Kämpfe auf dich ohne Ausrüstung zurück;
-           der Verkauf ändert die Last nicht, nur was sie trägt.
+           Verkauf eine andere. Teilweise widerlegt: Die absolute Last ändert der Verkauf nicht, sie ist auf dich ohne Ausrüstung
+           zurückgerechnet (`LoadOf`). Ihr Anteil an deinen LP steigt aber, wenn das verkaufte Teil maximale LP trägt
+           (Fall A1061, Rundschild); der Tausch wiegt deshalb mit den LP nach dem Verkauf.
          - *Mit dem Vorrat (A1014):* Die Stücke des Vorrats stehen beim Tausch schon außerhalb des Gehaltenen; ein Tausch
            kann deshalb in einen Platz kaufen, den erst ein Stück des Vorrats freigibt, und die Plätze, die Tausche belegen
            oder freigeben, zählen beim Verkauf aus dem Vorrat mit, damit kein Kauf ohne Platz bleibt.
@@ -3406,10 +3426,11 @@ the fight where it does the most, all of them in the final fight (Crucible only)
            sonst nicht bezahlen konnte. Bedrohung: ein Stück, dessen Nutzen die Skala nicht zählt (Tempo jenseits der
            Auto-Angriffe), geht. Gemildert: Die Empfehlung nennt jedes Stück mit Grund.
          - *Falsifikation, ausgeliefert und nichts ändert sich?* Wenn nichts im Vorrat ist (alles hat Wert) oder die Käufe
-           ohne ihn passen, verkauft er nichts – richtig so. Messweg: „crucible shop: sell … - pays for …“. Bei vollen Ausrüstungsplätzen tauscht die Punktephase (P6) ein Teil ohne
+           ohne ihn passen, verkauft er nichts – richtig so. Messweg: „crucible shop: sell … - pays for …“.
+       - *Punktephase bei vollen Ausrüstungsplätzen (A1013):* Die Punktephase (P6) tauscht ein Teil ohne
          Nutzen auf dem restlichen Weg (Skala 0, kein geschütztes Stück) gegen eines mit mehr maximaler LP, wenn die
-         Punkte der Differenz (gelernte Punkte je LP × deine maximalen LP × Unterschied der Anteile) über der Schwelle
-         liegen und die Marken samt Erlös reichen. Wettrüsten bleibt dabei erhalten, die Zahl der Teile ändert sich nicht.
+         Punkte der Differenz (gelernte Punkte je LP × deine maximalen LP × Unterschied der Anteile), solange Geizhals
+         steht, über dessen Punkten liegen (500; P6) und die Marken samt Erlös reichen. Wettrüsten bleibt dabei erhalten, die Zahl der Teile ändert sich nicht.
        - *Gegenthese:* Ein Teil ohne Wert auf der Skala kann im Endkampf doch nützen (Block, Blink, Tempo). Teilweise
          widerlegt: Die Skala wiegt das Tempo, soweit es deine Last senkt (A830); Block, Aufsaugen und Status nach
          einem Ereignis wiegt sie ebenfalls (A1017, „Wirkungen außerhalb der Skala“); was sie nicht wiegt, nennt die
@@ -3443,11 +3464,15 @@ the fight where it does the most, all of them in the final fight (Crucible only)
          - (C) B ohne Klick, sobald der Laden offen ist.
          - (D) nur das Horn.
        - *SWOT und Wahl:*
-         - (A) trägt den Befund, kostet aber je Stück einen Handgriff, und sein Fall vom 05.12. (Opferring) zeigt, dass
-           genau das liegen bleibt.
+         - (A) trägt den Befund, kostet aber je Stück einen Handgriff: Am 05.12. musste er den Opferring selbst
+           verkaufen, und das Horn blieb liegen.
          - (B) gewählt: Ein Klick verkauft und kauft. Die Rückfrage des Spiels bleibt bei dir. Schwäche: Der Platz k
            der Ausrüstung ist nur aus Daedalus belegt. Abgefangen: RSR liest die Rückfrage und hält an, wenn sie ein
-           anderes Stück nennt.
+           anderes Stück nennt. *Offen, mit Preis* (TODO, „Crucible: Verkaufsrückfrage im deutschen Client“): Der
+           Wortlaut der Rückfrage ist nur englisch belegt (Daedalus), er spielt mit deutschem Client. Konstruktion: RSR
+           sucht in der Rückfrage den Namen des Stücks aus `XBMItem` in der Sprache des Clients, als ganzen Namen
+           (Bestien-Heiltrank I nicht in Bestien-Heiltrank II), und die Spur schreibt beim ersten Verkauf je Sitzung den
+           gelesenen Text. Preis: Bis der deutsche Wortlaut belegt ist, prüft RSR nur den Namen, nicht den Satz.
          - (C) verkauft ohne deinen Wunsch und widerspricht dem Grundsatz des Ladens, nur auf Klick zu handeln (oben,
            „Verworfen“ (a) und (b)).
          - (D) verengt den Fall: Jedes Stück ohne Nutzen ist im letzten Laden gleich überflüssig (Universell zuerst).
@@ -3563,11 +3588,12 @@ the fight where it does the most, all of them in the final fight (Crucible only)
            nächsten Upload: je „crucible shop: sold X“ kein „bought row“ desselben Stücks im selben Laden davor.
   - *Im Kampf, nachgerechnet:*
     - *Brett 2, 30.11.2026:* Erster Laden, sieben Plätze frei. Bis zum Endkampf liegen drei Beutefenster (Kämpfe 8, 10
-      und 11), mal 1,78 sind 5,3 Gegenstände erwartet. Damit bleibt ein Platz für Käufe der Skala: ein Trank statt zwei
-      Tränken und Grimoire.
-      - Nach Kampf 10 hält er acht, und die Heiltranksammlung passt ohne Abwurf.
-      - Der Laden vor dem Endkampf erwartet keine Beute mehr. Er hat zwei Plätze und rund 1.300 Marken für
-        Bestien-Heiltrank III oder die Sammlung, die im Endkampf heilen, was dir dann fehlt.
+      und 11), mal 1,78 sind 5,3 Gegenstände erwartet (das Mittel brutto, mit Augen und Sand; nach *Was gilt (Behebung)*, 3,
+      zählen nur Gegenstände, die einen Platz halten, und die Beute dieses Laufs war von dieser Art). Damit bleibt ein
+      Platz für Käufe der Skala: ein Trank statt zwei Tränken und Grimoire.
+      - Nach Kampf 10 hält er acht, und die Heiltranksammlung nach Kampf 11 passt ohne Abwurf; danach hält er neun.
+      - Der Laden vor dem Endkampf erwartet keine Beute mehr. Er hat einen Platz für Bestien-Heiltrank III oder die
+        Sammlung, die im Endkampf heilen, was dir dann fehlt.
     - *Brett 3, 03.12.2026, 20:39:* Zehn Ausrüstungsteile gehalten. Der Schatz misst den Lichtmantel (~9 %) am
       schwächsten Stück ohne Zustandsschutz und ohne zweites Leben, etwa dem Bestienmesser (~0 %, das die Spur vorher mit
       0 bis 1 % wog). Er empfiehlt den Lichtmantel und nennt das Bestienmesser als Abwurf („drop Name when the game asks“).
@@ -3609,15 +3635,17 @@ the fight where it does the most, all of them in the final fight (Crucible only)
   tränke für den endboss von brett 3 benötigt? falls nicht, warum hatte ich sie dann bei dem kampf noch im inventar?“;
   sein Hinweis: „ich habe den opferring verkauft, weil du es anscheinend nicht konntest und weil du ein anderes item
   kaufen wolltest“.
-  - *Kämpfe:* nicht schlechter. Gleicher Weg (Kämpfe 14, 15, 16, 18, 19, Endkampf 21):
+  - *Kämpfe:* schneller und mit höheren tiefsten LP; in Lauf 2 fiel aber in Kampf 19 der Drakon (−250, *Lauf 2,
+    Boni*). Gleicher Weg (Kämpfe 14, 15, 16, 18, 19, Endkampf 21):
     - Gesamtdauer 531 s und 659 s am 05.12. gegen 655 s und 712 s am 03.12.
     - Tiefste eigene LP je Kampf (ACT) 43 bis 89 % am 05.12. gegen 39 bis 80 % am 03.12.
   - *Score:* Die Abrechnung (`XBMResult`) gibt 8.350 Grundpunkte für Brett 3 (5.000 Abschluss, 3 × 250, 2 × 800,
     1.000). Dazu kommen Punkte für die eigenen LP am Ende, absolut (Wert 11 sind die LP, Wert 12 die Punkte, 0,238 Punkte
     je LP über alle acht vollständigen Abrechnungen auf Brett 3 in seinen Spuren), und die Boni (Wert 13). Gesamt (Wert 68): 11.295 und 12.287 am
     05.12. gegen 13.241 und 13.379 am 03.12.
-    - *LP am Ende:* 6.073 und 6.039 gegen 8.996 und 8.525, also rund −590 Punkte.
-      - Lauf 1 endete voll bei 6.073 Höchst-LP: Keine Ausrüstung hob die LP (Schutzring +7 %).
+    - *LP am Ende:* 6.073 gegen 8.996 (Lauf 1, rund −700 Punkte) und 6.039 gegen 8.525 (Lauf 2, rund −590).
+      - Lauf 1 endete voll bei 6.073 Höchst-LP: Die Ausrüstung hob die LP nur um 9 % (gegen rund 5.570 ohne Ausrüstung;
+        Schutzring +7 %, der Rest aus einem weiteren Teil, unbelegt welchem), am 03.12. um 67 und 48 %.
       - Lauf 2 hatte 8.119 Höchst-LP, endete aber bei 78 %. Kein Heilgegenstand war für die Endfüllung (A695) übrig;
         unbenutzt blieben zwei Seren.
     - *Lauf 1, Boni:*
@@ -3643,12 +3671,17 @@ the fight where it does the most, all of them in the final fight (Crucible only)
     - Der letzte Laden empfahl den Kraftschild (411 Marken) als Tausch bei zehn Ausrüstungsteilen.
     - „Buy“ klickte die Zeile, das Spiel fragte nach einem Abwurf, und er verkaufte den Opferring (35 Marken). Welches
       Stück RSR zum Verkauf nannte, steht nicht in der Spur: Sie führte nur die Namen der Liste.
-    - Der Kraftschild senkt die magische Verwundbarkeit um 10 % wie der schon getragene Verhexte Hut, für einen Kampf.
+    - Der Kraftschild bringt Blockstärke +75 % und magische Verwundbarkeit −10 % wie der schon getragene Verhexte Hut
+      (`XBMItem` 17 und 5), für einen Kampf. Ob zwei gleiche Verwundbarkeiten stapeln, ist unbelegt (Messweg: ein
+      magischer Treffer desselben Gegners mit und ohne das zweite Teil); die Skala wertet ihn mit dem Block (A1017).
   - *Bestien-Pulver III (Lauf 1, 560 Marken):* Der letzte Laden kaufte Heilung bis zum ganzen Bedarf des Endkampfs,
     ohne die LP davor abzuziehen (A664: K8 trinkt im Endkampf jede Heilung, die nicht überheilt). Er endete voll, das
     Pulver blieb.
   - *Grimoire der Unantastbarkeit (Lauf 2):* RSR riet zum Verkauf („bringt nichts auf dem Weg“). Im Endkampf setzte K8
-    es gegen einen Angreifer ein. Die Bewertung ist für Schutzgegenstände zu niedrig; Ursache unbelegt.
+    es gegen einen Angreifer ein. Kein Defekt der Skala: Ein Schutz ist null wert, solange deine LP und die gehaltene
+    Heilung den schwersten Weg tragen, und im Endkampf ist jeder Gegenstand frei (*Entschieden (A1012)*,
+    „Schutzgegenstände beim Verkauf“). Im letzten Laden ohne Kauf ginge es heute nur noch für Talerregen, weil es im
+    Endkampf wirken kann (A1061).
   - *Zufluss der Beute (A1009):*
     - Erwartet 7,5 Gegenstände nach zwei gezählten Fenstern (Lauf 1) und 5,6 nach sieben (Lauf 2); gekommen sind 3 und 1.
     - Ursachen: Gegenstände, die RSR sofort verbraucht (Händler- und Diebesauge, Sand der Zeit, Reraiser), zählten als
@@ -3670,9 +3703,10 @@ the fight where it does the most, all of them in the final fight (Crucible only)
   - *Alle Brettläufe in seinen Mitschnitten (11.11. bis 05.12.2026, A1011):*
     - Umfang: 19 ACT-Mitschnitte, 46 Läufe (Brett 1: 15, Brett 2: 21, Brett 3: 10), 223 Kämpfe; Abrechnungen in den
       Spuren: 39 (darunter zwei verlorene Läufe: 21.11. 13:43 auf Brett 3, 28.11. 02:01 auf Brett 2).
-    - *Die LP am Ende zählen auf jedem Brett gleich viel:* Die Punkte steigen linear mit den absoluten LP des Spielers
-      (Brett 1: 1,04 je LP, Brett 2: 0,60, Brett 3: 0,238; je zwei Abrechnungen eines Bretts mit verschiedenen LP, auf
-      Brett 3 alle acht auf einer Geraden). Auf Brett 3 bringt jeder Prozentpunkt maximaler LP aus Ausrüstung am Ende bei
+    - *Die LP am Ende zählen je Brett auf einer Geraden:* Die Punkte steigen linear mit den absoluten LP des Spielers,
+      mit eigener Steigung je Brett (Brett 1: 1,04 je LP, Brett 2: 0,60, Brett 3: 0,238; je zwei Abrechnungen eines
+      Bretts mit verschiedenen LP, auf Brett 3 alle acht auf einer Geraden), unter einer Schwelle auf 0 gekappt (P7).
+      Die Gerade geht nicht durch null; für zusätzliche LP zählt die Steigung, nicht der Quotient einer Abrechnung. Auf Brett 3 bringt jeder Prozentpunkt maximaler LP aus Ausrüstung am Ende bei
       vollen LP rund 13 Punkte (0,238 × rund 5.570 LP ohne Ausrüstung am 05.12.): Genji-Rüstung (+30 %) rund 400,
       Meisterschild (+35 %) rund 465; am 05.12. trug Lauf 1 +9 %, die Läufe vom 03.12. +67 % und +48 %. Die Steigung nennt kein Blatt (`XBMContent` führt nur die
       Bonuspunkte); RSR lernt sie aus der Abrechnung (Werte 11 und 12, je Brett).
@@ -3694,7 +3728,10 @@ the fight where it does the most, all of them in the final fight (Crucible only)
   - *Plan (SMART: je Schritt was, woran im Kampf erkennbar, Messung; mit Gegenthese):*
     - P1 bis P4: die Behebung oben (Zustände der erreichbaren Kämpfe, Seren gegen `HarmsOf`, Zufluss nur mit Platz,
       „Buy“ vor dem Tausch). Gegenthese zu P2: Ein Serum gegen Paralyse kostet einen Gegenstand für einen Zustand, der nur
-      manchmal sperrt. Widerlegt: Der Laden kauft es genau dafür; liegt es ungenutzt, sind Kauf und Platz verloren.
+      manchmal sperrt. Nicht widerlegt: Dass der Laden es kauft, belegt nicht, dass es sich lohnt. P2 sorgt nur dafür,
+      dass Kauf und Einsatz derselben Liste folgen und ein gekauftes Serum nicht ungenutzt liegt; ob Schutz gegen einen
+      Zustand, der nur manchmal sperrt, einen Platz vor der Skala verdient (Schritt 4 des Ladens), ist nicht gewogen.
+      Preis: ein Platz und seine Marken je Serum gegen Paralyse, wo ein Heilgegenstand mehr gebracht hätte.
     - P5 *Endfüllung im Endkampf:* Heilgegenstände über der Heiltrank-Linie gehen im Endkampf erst im Fenster vor seinem
       Ende (A908), nicht mehr beim ersten fehlenden Prozent. Grund: Die LP am Ende zählen; ein Trank in der ersten
       Sekunde (Lauf 2, 19:54:11, 2 s nach Beginn) hebt die LP, die die Heilung der Begleiter danach überheilt, und fehlt am
@@ -3744,7 +3781,7 @@ the fight where it does the most, all of them in the final fight (Crucible only)
 - *Gegenthesen:*
   - Gegenstände sind ein Vorrat für das ganze Brett. Teilweise widerlegt: Heilung erst an deiner Heiltrank-Linie und die
     kleinste passende zuerst; Reraise und Sandstill sind Versicherung, die nur vor dem Fall zählt; Schutz nur gegen
-    angekündigte Treffer; im Endkampf ist der Vorrat wertlos.
+    angekündigte Treffer; im Endkampf ist der Vorrat wertlos, außer für die Gegenstandsboni (*Der Endkampf*).
   - Schutz gegen jeden Angriff statt nur gegen angekündigte: Solange der Begleiter die Feindseligkeit hält (K9, ab Werk
     an), trifft dich ein Tankbuster selten, und jeder Gegenstand wirkt einmal. Nicht widerlegt bleibt der Preis: Ein
     unangekündigter großer Treffer findet keinen Schutz.
@@ -3752,7 +3789,9 @@ the fight where it does the most, all of them in the final fight (Crucible only)
     ohnehin auf dich (K9), sein Fall wäre sicher, dein späterer Bedarf ist es nicht.
   - Blink kann von den Angriffen anderer Gegner verbraucht werden, bevor der angekündigte Treffer landet. Ein wirkender
     Gegner greift nicht automatisch an; mehrere Gegner auf dich können Stapel kosten. Preis benannt.
-  - Die Sammlung heilt den nächsten Zustand, auch einen harmlosen (Heavy). Nicht widerlegt; Preis: eine Sammlung. Das
+  - Die Sammlung heilt den nächsten Zustand, auch einen harmlosen (Heavy, Blind, Gift); ob Heavy und Blind in diesem
+    Sinn als Zustand zählen, ist unbelegt. Nicht widerlegt; Preis: eine Sammlung je vorher geheiltem Zustand, die
+    nächste geht erst, wenn der gefährliche Status fehlt. Das
     Serum ist für seinen Status sicher und geht deshalb vor.
   - Ausgeliefert, und nichts ändert sich: Hält er keine dieser Gegenstände, oder erkennt RSR den Kampf nicht (Zeile
     „crucible fight …" fehlt), ruhen 8, 9, 12 und 13 und der Endkampf; die Spur zeigt beides.
@@ -3793,8 +3832,9 @@ the fight where it does the most, all of them in the final fight (Crucible only)
   Ausrüstung (meine Ableitung). Der Plan des Endkampfs ist dieselbe Wahl (K14).
   Spurzeile „Crucible horn screen: horns set for battle …".
 - *Klicks:* Rückruf des Fensters mit `[1, Platz]`, einer, dann neu lesen. Ist die Auswahl kein Anfang der gewünschten
-  Reihenfolge, wird der zuletzt gewählte abgewählt, sonst der nächste gewünschte gewählt; höchstens doppelt so viele
-  Klicks wie dreimal die Plätze im Kader, dann eine Spurzeile und Schluss. Ändert er die Auswahl selbst, bleibt sie für dieses
+  Reihenfolge, wird der zuletzt gewählte abgewählt, sonst der nächste gewünschte gewählt; höchstens viermal so viele
+  Klicks wie Hörner, dann eine Spurzeile und Schluss: Der ungünstigste Fall braucht zweimal so viele (jedes Horn einmal
+  abgewählt und einmal gewählt), das Doppelte deckt Klicks, die das Fenster verschluckt (meine Ableitung). Ändert er die Auswahl selbst, bleibt sie für dieses
   Fenster. Den Kampf startet er.
 - *Bereit (A580):* RSR liest und klickt erst, wenn das Fenster bereit ist: der Feld-Agent hat seine Einträge gebaut
   (`AgentXBMStageDetailList.AddonInitState` 2), der anstehende Kampf ist lesbar, das Fenster sichtbar. Vorher zeigt das

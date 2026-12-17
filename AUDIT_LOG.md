@@ -34336,6 +34336,56 @@ kritischen und gestärkten Treffern gemessen“.
   (englisch und deutsch, nur japanische Namen); `archive.py show` A973, A1012; `git log -S` zu den berichtigten
   Stellen (088616802, e4dbac44b, 602be9740, 26ee16ae1, 1b69d0691, 5a3fde2bd).
 
+### A1125 · Alle Konzepte einzeln auf Fehler geprüft, Schritt 1: Konzept 21, 6. Teil (17.12.2026)
+
+Konzept 21, „Plätze über das Brett“ (A1009, A1013 bis A1015, A1027, A1061), die Läufe vom 05.12.2026 (A1011), „Alle
+Brettläufe in seinen Mitschnitten“, der Plan P1 bis P7, A1012 und K6 (Klicks). 20 Befunde: 5 mittel, 15 niedrig; alle
+an der Quelle geprüft und eingearbeitet. Neu im TODO (offene Arbeit): „Crucible: Verkaufsrückfrage im deutschen
+Client“, „Crucible: Zufluss der Beute ohne Beuterate und ohne Mindestzahl an Fenstern“, „Crucible: Verkaufsvorrat
+gierig statt über die Kombinationen gewählt“.
+
+- *Mittel:*
+  - Tausch: „nie ein Schutz gegen einen Zustand der Kämpfe des Bretts“ gegen die Behebung aus A1011 (Zustände der auf dem
+    Weg erreichbaren Kämpfe); nach der Behebung gefasst.
+  - Grimoire der Unantastbarkeit: „Bewertung für Schutzgegenstände zu niedrig; Ursache unbelegt“ gegen *Entschieden
+    (A1012)* „Kein Defekt“; nach der Entscheidung gefasst, mit der Folge aus A1061 für den letzten Laden.
+  - „Die LP am Ende zählen auf jedem Brett gleich viel“ gegen drei Steigungen; auf eine Gerade je Brett mit Kappung (P7)
+    gefasst. Die Rate 0,36 war schon in A1122 berichtigt (C270).
+  - Verkaufsrückfrage nur englisch belegt, er spielt mit deutschem Client; offen mit Preis.
+  - Zufluss der Beute ohne Beuterate der getragenen Ausrüstung (`XBMItem` 58 bis 60: +80, +70, +40 %) und ohne
+    Mindestzahl an Fenstern; offen mit Preis.
+- *Niedrig:*
+  - LP am Ende vom 05.12.: rund −700 (Lauf 1) und −590 (Lauf 2), nicht beide −590.
+  - „Keine Ausrüstung hob die LP (Schutzring +7 %)“ widersprach sich selbst und den +9 % desselben Laufs.
+  - Verkaufserlös „rund 45 %“ (Daedalus): `SellPrice` 113 von 250 und 189 von 210; auf das Blatt gestellt.
+  - Nachrechnung Brett 2: nach Kampf 11 neun gehalten, ein Platz im letzten Laden, nicht zwei; 1,78 als Bruttomittel
+    gekennzeichnet; die „rund 1.300 Marken“ ohne Beleg gestrichen.
+  - Nenner der 1,44 je Kampfschritt nicht genannt (76 / 1,44 ≈ 53 gegen 66 Übergänge); als unbelegt gekennzeichnet.
+  - 38 % der Angebotslisten gegen 27 % je Laden: Mengen benannt.
+  - Kraftschild auch Blockstärke +75 % (`XBMItem` 17); Stapeln gleicher Verwundbarkeit unbelegt, mit Messweg.
+  - Suche über alle Kombinationen allein wegen des Aufwands verworfen, ohne zu zeigen, dass die gierige Wahl im Kampf
+    gleich gut ist (CLAUDE.md, „Maßstab: das Spielgeschehen“); offen mit Preis.
+  - „Marken sind kein Wert“: auf der Skala; ausgegeben wird nur der Überschuss über die Reserve für Talerregen.
+  - „Widerlegt am Code: der Verkauf ändert die Last nicht“: die absolute nicht, ihr Anteil an den LP doch (Fall A1061).
+  - „über der Schwelle“ ohne Inhalt; nach feec3d584 ist es die Schwelle von Geizhals (P6). Der Absatz stand mitten im
+    Falsifikationspunkt von A1014; als eigener Punkt der Punktephase gesetzt.
+  - Gegenthese zu P2 „widerlegt: Der Laden kauft es genau dafür“ ist ein Zirkel; nicht widerlegt, Preis benannt.
+  - Opferring-Fall belegte nicht „bleibt liegen“ (er verkaufte ihn selbst); berichtigt.
+  - „Kämpfe: nicht schlechter“ ohne den gefallenen Drakon; ergänzt.
+  - Klickgrenze mehrdeutig („doppelt so viele wie dreimal die Plätze“); auf das Doppelte des ungünstigsten Falls je Horn
+    gefasst (meine Ableitung).
+- *Eigener Fehler (A1124):* In Regel 8 ergänzte ich den Preis eines harmlosen Zustands für Auto-remedy, obwohl die
+  *Gegenthesen* von K8 ihn schon führten; eine Tatsache stand zweimal. Die Ergänzung ist entfernt, die Gegenthese trägt
+  den Inhalt. Dazu die Klasse aus A1124, Befund 1: „im Endkampf ist der Vorrat wertlos“ stand auch in den *Gegenthesen*
+  von K8; nach *Der Endkampf* gefasst.
+- *Für Schritt 3 vorgemerkt:* welche Zustände der Tausch schützt; wie die Rückfrage im deutschen Client geprüft wird;
+  ob der Zufluss die Beuterate trennt und ab wie vielen Fenstern er gilt; ob der Tausch mit den LP nach dem Verkauf
+  wiegt; welche Schwelle die Punktephase nimmt; welche Klickgrenze das Hornfenster hat; ob der Laden Marken für einen
+  Tausch unter die Reserve für Talerregen ausgibt.
+- *Quellen, am 17.12.2026 selbst gelesen:* Konzept 21 (die genannten Abschnitte, K15 „Haushalt bis zum Endkampf“);
+  xivapi v2 `XBMItem` 5, 13, 17, 58, 59, 60, 75, 78, 140 (englisch, mit `SellPrice`); `git log -S` zu der Schwelle
+  (feec3d584) und der Klickgrenze (0ca58250f); `archive.py show` A1013.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

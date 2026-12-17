@@ -1546,6 +1546,30 @@ Ort: K1, Zuschlag gemessen, Gegenthese 3.
 Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
 Konzept 21, „Stufe 1, zweiter Teil: K1 und der Rest von K3“.
 
+### Crucible: Verkaufsrückfrage im deutschen Client · N
+
+„Sell and buy“ prüft die Rückfrage des Spiels an einem nur englisch belegten Wortlaut; im deutschen Client hält es
+bei jedem Verkauf an oder erkennt ein falsches Stück nicht.
+Ort: Verkauf im letzten Laden, Wahl (B) (A1027).
+Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Konzept 21, „Plätze über das Brett (A1009)“.
+
+### Crucible: Zufluss der Beute ohne Beuterate und ohne Mindestzahl an Fenstern · N
+
+Ohne Diebesausrüstung erwartet der Laden mehr Beute, als kommt, und kauft früh zu wenig Heilung; mit ihr kommt
+mehr, und das Inventar läuft voll. Schon ein gezähltes Fenster gilt als Mittel.
+Ort: Was gilt (Verbund), 1.
+Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Konzept 21, „Plätze über das Brett (A1009)“.
+
+### Crucible: Verkaufsvorrat gierig statt über die Kombinationen gewählt · N
+
+Der Laden wählt Verkäufe und Käufe Stück für Stück; ein Satz aus zwei Verkäufen und einem starken Teil samt Heilung,
+der mehr Sicherheit bringt, kann ihm entgehen.
+Ort: Verkaufbarer Vorrat, Optionen (A1014).
+Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Konzept 21, „Plätze über das Brett (A1009)“.
+
 ### Begegnungsspezifische Sonderfälle von Upstream ungeprüft · N, U
 
 Die Sonderfälle für M10S, M11S, Orbonne, Lakshmi und Lich in `DataCenter` sind gelesen, nicht gegen ihre Kämpfe
