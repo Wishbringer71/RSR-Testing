@@ -738,9 +738,18 @@ eines auf ihr nicht. Gegenprobe am Stand vor der Umstellung (15.12.2026): gemeld
 3.2.1.28 statt 3.2.1.30.
 *Grenze, technisch:* Das Plugin zielt auf `net10.0`, weil Dalamud .NET 10 ausführt; das SDK 11 baut dieses Ziel, und
 `cloud_build.sh` holt die Laufzeit 10 für die eigenen Werkzeuge daneben (`refscan`, `revision_harness`). Eine neue
-Fassung von ECommons, RebornMaterial oder Dalamud.NET.Sdk geht zusätzlich durch `refscan` („Referenzen fertig gebauter
-Bibliotheken gegen Dalamud“), weil sie gegen eine
-andere Dalamud-Fassung gebaut sein kann. *Preis:* Eine neue Fassung kann Verhalten ändern oder brechen; Build, Prüfungen
+Fassung von ECommons, RebornMaterial oder Dalamud.NET.Sdk geht zusätzlich durch `refscan`, weil sie gegen eine andere
+Dalamud-Fassung gebaut sein kann; wodurch es läuft, steht unter „Referenzen fertig gebauter Bibliotheken gegen Dalamud“.
+*Offen, mit Preis* (TODO, „Abhängigkeiten: keine begründete Ausnahme für eine nicht übernehmbare Fassung“): Eine neue
+Fassung, die nicht baut oder ein Dalamud verlangt, das beim Spieler noch nicht läuft, sperrt jeden Push, bis sie
+eingetragen ist, auch eine dringende Korrektur einer Kampfregel; eingetragen wäre sie eine Fassung, mit der RSR bei
+ihm nicht lädt [Schätzung: Ein neues Dalamud.NET.Sdk erscheint um den Patchtag, die Verteilung, gegen die gebaut wird,
+kann Tage später folgen]. Konstruktion: Eine solche Fassung steht in diesem Abschnitt mit technischem Grund und
+Auflösungsbedingung, und `check_package_updates.py` nennt sie als begründete Ausnahme, statt zu sperren; die Bedingung
+misst es selbst (etwa die Fassung der Dalamud-Verteilung), damit die Ausnahme nicht stehen bleibt, wenn sie entfällt.
+Eine Ausnahme ohne technischen Grund bleibt ausgeschlossen: Die Vorgabe will jede Verbesserung nutzen, und nur eine
+Fassung, die beim Spieler nicht läuft, ist keine. Preis: ein Eintrag je Ausnahme und eine Messung mehr im Prüfskript.
+*Preis:* Eine neue Fassung kann Verhalten ändern oder brechen; Build, Prüfungen
 und `refscan` fangen, was übersetzt oder verweist, nicht was erst im Spiel anders wirkt. Hebt Upstream eine Fassung
 anders, steht der Konflikt in der einen Zeile.
 
@@ -748,14 +757,24 @@ anders, steht der Konflikt in der einen Zeile.
 
 ECommons und RebornMaterial kommen fertig gebaut, gegen die Dalamud-Fassung ihres Builds. Fehlt einer ihrer Member im
 Dalamud, das beim Spieler läuft, baut RSR trotzdem, und erst der Pfad, der den Member ruft, fällt im Spiel aus
-(`MissingMethodException`): ein Fenster, eine Regel, im Kampf. *Anforderung:* Bei jedem Sync, der ECommons,
-RebornMaterial oder die Dalamud-Fassung ändert, prüft `.github/tools/refscan` jede Referenz dieser Bibliotheken und von
-RSR selbst auf eine andere Assembly gegen die Dalamud-Bibliotheken: Name und Signatur am Typ oder an einem Basistyp,
+(`MissingMethodException`): ein Fenster, eine Regel, im Kampf. *Anforderung:* Nach jeder Änderung, nach der sich eine
+Referenz anders auflösen kann, prüft `.github/tools/refscan` jede Referenz dieser Bibliotheken und von RSR selbst auf
+eine andere Assembly gegen die Dalamud-Bibliotheken. Solche Änderungen sind eine neue Fassung von ECommons,
+RebornMaterial oder Dalamud.NET.Sdk, über einen Upstream-Sync oder über „Abhängigkeiten auf dem neuesten Stand“, und
+eine neue Dalamud-Verteilung, die `cloud_build.sh` holt, ohne dass sich am Repository etwas ändert. Geprüft werden
+Name und Signatur am Typ oder an einem Basistyp,
 Weiterleitungen gefolgt. Ein Selbsttest baut zwei Fassungen einer Bibliothek, von denen die zweite eine gerufene Methode
 nicht mehr hat, und verlangt genau diesen einen Befund. Ungeprüft bleiben nur Referenzen innerhalb derselben Assembly
 und die Array-Zugriffe der Laufzeit; das Werkzeug zählt sie getrennt. Es ersetzt `RefCheck` aus Retainer-Repricer, das
-eine zweite Sitzung mit diesem Repository verlangte (A423), und ist eigener Code (A972). Nicht in der CI: Es kostet zwei
-Builds je Lauf und sagt nur nach einem solchen Sync etwas Neues („Kosten der CI“).
+eine zweite Sitzung mit diesem Repository verlangte (A423), und ist eigener Code (A972). Nicht in jedem CI-Lauf: Es
+kostet zwei Builds und sagt nur nach einer solchen Änderung etwas Neues („Kosten der CI“). Gestartet wird es nur von
+Hand im Upstream-Sync (Skill `upstream-sync`, Schritt 5); kein Workflow und nicht das Pre-Push-Gate rufen es (gemessen
+an `.github/` und `.githooks/`, 17.12.2026).
+*Offen, mit Preis* (TODO, „refscan: läuft nur beim Upstream-Sync“): Eine neue Fassung über das Prüfskript der
+Abhängigkeiten oder eine neue Dalamud-Verteilung erreicht ihn ohne `refscan`; ein fehlender Member wirft erst im
+Spiel, auf dem Pfad, der ihn ruft. Konstruktion: Das Pre-Push-Gate startet `refscan`, wenn die Fassung einer der drei
+Bibliotheken oder der Dalamud-Verteilung von der zuletzt geprüften abweicht, und hält den geprüften Stand fest. Preis:
+zwei Builds im Container bei einem solchen Push, keine CI-Minute.
 
 ### Zustand der Remote-Branches
 
@@ -780,6 +799,12 @@ Sein Selbsttest verlangt dreierlei:
 Zeilen, und die schnitten eine längere Liste ab.
 *Preis:* ein `git cherry` je Remote-Branch, beim Sitzungsbeginn und nach einer Komprimierung. Ob ich eine Aussage
 trotzdem ohne Messung mache, entscheidet kein Skript. Der Brief stellt der Aussage aber die Messung daneben.
+*Offen, mit Preis* (TODO, „Remote-Branches: Branch ohne eigenen Commit gilt als Löschfall“): Ein Branch ohne eigenen
+Commit gegenüber `origin/main` – nach einem Release frisch angelegt oder von einer anderen Sitzung gepusht – gilt
+danach als vollständig enthalten und wird ihm als Löschfall gemeldet, obwohl an ihm gearbeitet werden kann.
+Konstruktion: Ein solcher Branch steht gesondert als „ohne eigene Änderung“ da, nicht unter den Löschfällen; ob er
+noch gebraucht wird, sagt keine Messung. Preis: Ein verwaister leerer Branch erscheint nicht mehr als Löschfall, nur
+in der gesonderten Zeile.
 
 ### Zählung der Runden unabhängiger Prüfer
 
@@ -845,27 +870,30 @@ linux Aktionen sind 40% günstiger als die Windows Aktionen".
 
 *Gemessen am 18.11.2026 (Lauf 44317596603):* `build.yaml` startete auf jedem Push in einen PR zwei Jobs.
 `DispatchChain` lief auf Linux mit allen Prüfskripten 40 s; abgerechnet wird je Job auf volle Minuten aufgerundet,
-also 1 Minute. `Build` lief auf Windows 99 s, also 2 Minuten. Windows-Minuten zählen im Kontingent doppelt
-[Schätzung: Faktor 2 aus GitHubs Abrechnungsregeln für private Repositories; sein Hinweis nennt 40 % Preisunterschied],
-macht 4. Zusammen 5 Kontingentminuten je Push, davon 80 % für den Windows-Build. Die Prüfskripte selbst brauchen
-unter 30 s; sie aufzublähen ist nicht die Ursache.
+also 1 Minute. `Build` lief auf Windows 99 s, also 2 Minuten. Eine Windows-Minute kostet $0.010, eine Linux-Minute
+$0.006, und das Kontingent ist ein Geldbetrag (GitHub Docs, Seiten Actions runner pricing und GitHub Actions billing,
+gelesen 17.12.2026; dort auch das Aufrunden je Job). Zwei Windows-Minuten entsprechen damit 3,3 Linux-Minuten, zusammen
+rund 4,3 je Push, davon 77 % für den Windows-Build; sein Hinweis „40% günstiger“ stimmt damit überein. Die Prüfskripte
+selbst brauchen unter 30 s; sie aufzublähen ist nicht die Ursache.
 
 *Optionen:*
-- (0) *Nullvariante:* bleibt bei 5 Minuten je Push. Das Kontingent reicht dann noch rund 30 Pushes.
+- (0) *Nullvariante:* bleibt bei rund 4,3 Linux-Minuten je Push. Das Kontingent reicht dann noch rund 35 Pushes.
 - (1) *Build auf Linux:* Der Build läuft hier im Container seit A331 auf Linux. Gemessen am 19.11.2026 auf Linux:
   Plugin, `latest.zip` (genau die 5 Dateien), die Commit-Kennung in der Baugruppe und der Datengenerator.
-  Ersparnis: 2 von 5 Minuten.
+  Ersparnis: rund 2,3 von 4,3 Minuten (der Build-Teil braucht auf Linux 41 s, also 1 Minute statt 3,3; Messung
+  unter (7)).
 - (2) *Build nur, wenn der Push eine Build-Eingabe ändert:* Docs, Archiv, TODO, Prüfskripte, Regeln und Hooks
   übersetzt der Compiler nicht. Ein solcher Push braucht den Build nicht; er kostet dann nur die Prüfungen
-  (1 Minute).
+  (1 Minute statt 4,3).
 - (3) *Neuere Läufe brechen ältere ab:* Zwei Pushes kurz nacheinander bezahlen den ersten nicht ganz.
 - (4) *Ein Job statt zwei* (seine Vorgabe vom 19.11.2026: „ci minuten generell senken durch optimierungen und
   synergien"): ein Checkout statt zwei, einmal Aufrunden statt zweimal. Der Einwand, die Hälften verdeckten einander,
   entfällt: Jeder Schritt des Builds läuft auch nach einem fehlgeschlagenen Prüfschritt (`!cancelled()`). Die
   Prüfungen laufen zuerst, ihr Befund kommt also nicht später.
-- (5) *Selbsttests der Compilerschalter nur bei Änderung:* Die vier Proben prüfen, ob die Schalter wirken. Das kann
-  sich nur mit `build.yaml` oder `ci_switch_probe.sh` ändern; gemessen kosteten sie 16 s je Lauf. Sie laufen bei
-  Änderung und bei unbekanntem Vorstand, wie die Modelle (A323).
+- (5) *Selbsttests der Compilerschalter nur bei Änderung:* Die vier Proben prüfen, ob der Compiler die Schalter
+  befolgt; sie übergeben die Schalter selbst. Ändern kann sich das mit den Proben (`build.yaml`, `ci_switch_probe.sh`)
+  und mit dem Compiler (`RoslynVersion`, Kanal des SDK); gemessen kosteten sie 16 s je Lauf. Sie laufen bei Änderung
+  der Proben und bei unbekanntem Vorstand, wie die Modelle (A323).
 - (6) *Seltener pushen:* ein Push je abgeschlossenem Auftragspunkt statt je Commit. Das ist eine Arbeitsregel
   (CLAUDE.md, „Commits und Branches").
 - (7) *Prüfen in dieser Umgebung statt auf GitHub* (seine Frage vom 19.11.2026: „kann eigentlich auch was in der
@@ -910,7 +938,7 @@ unter 30 s; sie aufzublähen ist nicht die Ursache.
   dessen Rechnung sich mit einem importierten Modell änderte: `bst_assign_model` importiert `bst_horn_model`,
   `tank_pull_defense_model` importiert `party_ttk_model`.
   - *Anforderung:* Ein Modell läuft genau dann, wenn sich sein Code oder der Code eines lokalen Moduls, das es
-    importiert, gegenüber der Vergleichsbasis ändert. Die Vergleichsbasis ist bei jedem der drei Auslöser von
+    importiert, gegenüber der Vergleichsbasis ändert. Die Vergleichsbasis ist bei jedem der vier Auslöser von
     `build.yaml` die Merge-Basis mit `main`, weil keiner einen Vorstand liefert (`github.event.before` trägt nur ein
     Push in einen offenen PR, `synchronize`; Nutzlastschemata von octokit/webhooks, gelesen 16.12.2026,
     Werkzeugquelle). Code ist der Syntaxbaum von Python ohne Kommentare und ohne
@@ -919,29 +947,38 @@ unter 30 s; sie aufzublähen ist nicht die Ursache.
   - *Gebaut:* `model_code_changed.py` vergleicht die Syntaxbäume beider Stände, samt der lokal importierten Module,
     rekursiv. Ein Modell, das es an der Basis nicht gibt, läuft. Ist die Basis unbekannt, laufen weiter alle.
   - *Bedrohung:* Ein Modell, das seinen eigenen Text liest (`__doc__`, `inspect`), würde eine Docstring-Änderung
-    nicht bemerken. Gemessen am 13.12.2026: keines der 30 Modelle tut das; beide nutzen `__file__` nur für den
-    Suchpfad. Ein Modell, das eine Datei außerhalb seines Codes liest (C# im Modus „plugin“), läuft nur bei Änderung
+    nicht bemerken. Gemessen am 17.12.2026: keines der 30 Modelle tut das; `__file__` nutzen nur
+    `tank_pull_defense_model` und `bst_assign_model`, für den Suchpfad ihres importierten Moduls. Ein Modell, das eine
+    Datei außerhalb seines Codes liest (C# im Modus „plugin“), läuft nur bei Änderung
     seines Codes, wie vor der Auswahl nach Code bei Änderung seines Skripts (Technische Schuld in `TODO.md`).
   - *Aufwand gegen Nutzen:* ein Skript mit Selbsttest, eine Zeile im Workflow, gegen bis zu 7 Minuten je
     Kommentarlauf und die Lücke bei importierten Modellen.
 
 *Abwägung:*
 - (1) verliert die Gleichheit mit dem Release, das `publish.yaml` weiter auf Windows baut. *Bedrohung:* ein Fehler,
-  der nur unter Windows auftritt. Linux unterscheidet Groß- und Kleinschreibung in Pfaden; was dort baut, findet
-  seine Dateien auch unter Windows. Den Rest fängt der Release-Lauf, bevor etwas ausgeliefert wird.
+  der nur unter Windows auftritt. Drei Arten sind belegt. Pfade: Linux unterscheidet Groß- und Kleinschreibung; was
+  dort baut, findet seine Dateien auch unter Windows. Die Übersetzungsreihenfolge der Teildateien: Sie unterscheidet
+  sich zwischen den Systemen und bestimmt die Reihenfolge der statischen Startwerte; ihre Lücke steht unter
+  „Prüfungen der Struktur und Messung im Kampf“. Was nur sein Visual Studio betrifft, wie der nicht geladene Generator
+  („Ein Source Generator, der nicht läuft“). Der Release-Lauf fängt nur, was unter Windows nicht übersetzt; er lädt
+  das Plugin nicht, und gespielt hat er den Branch dann schon, weil er ihn vor dem Spielen selbst baut.
 - (2) verliert nichts: Ohne Änderung an einer Eingabe baut derselbe Code wie im letzten Lauf. Ist der vorige Stand
   unbekannt (neuer PR, Force-Push, Handstart), baut es immer.
 
 *Gewählt:* alle außer (0). Mit (7) startet ein Push keinen Lauf auf GitHub; `build.yaml` läuft beim Öffnen,
-Wiedereröffnen und Fertigmelden eines PR und auf Anforderung. Je Lauf ein Linux-Job, Prüfungen rund 40 s und Build rund
-60 s [Schätzung: Linux-Build wie der Windows-Build ohne dessen langsameres Einrichten], also 2 Minuten statt 5, dazu die
-Modelle mit geändertem Code (8). (2) und (5) greifen nur mit bekanntem Vorstand; diese drei Auslöser liefern keinen
-(Option 8, „Anforderung“), also baut jeder Lauf und prüft die Compilerschalter. Der Release-Lauf (`publish.yaml`,
-Windows) bleibt; er läuft nur bei einem Release.
+Wiedereröffnen und Fertigmelden eines PR und auf Anforderung. Je Lauf ein Linux-Job, Prüfungen 30 s und Build-Teil
+41 s (gemessen unter (7)), also 2 Minuten statt 4,3, dazu die Modelle mit geändertem Code (8). (2) und (5) greifen nur
+mit bekanntem Vorstand; keiner der vier Auslöser liefert einen (Option 8, „Anforderung“), also baut jeder Lauf und prüft
+die Compilerschalter. Der Release-Lauf (`publish.yaml`, Windows) bleibt; er läuft nur bei einem Release.
+*Offen, mit Preis* (TODO, „CI: Build und Schalterproben ohne Vergleichsbasis“): Ein PR nur mit Konzepten baut
+trotzdem, und eine neue Compilerfassung startet die Schalterproben nicht, sobald (5) greift. Konstruktion: (2) und (5)
+vergleichen ohne Vorstand gegen dieselbe Basis wie die Modelle, die Merge-Basis mit `main`; die Proben laufen
+zusätzlich bei Änderung von `RoslynVersion` oder des Kanals des SDK. Preis: Ordnet die Auswahl eine Build-Eingabe
+falsch ein, bleibt ein Lauf ohne Build grün; dagegen schützt nur die Liste der Build-Eingaben und ihr Selbsttest.
 *Falsifikation:*
 - *Kein Defekt:* Er hat ihn gemessen (1.850 von 2.000).
 - *Option falsch:* Ein Linux-Lauf kostet so viel wie ein Windows-Lauf. Widerlegt durch seinen Hinweis und die
-  Abrechnung je Minute und Job.
+  Preise je Minute unter „Gemessen am 18.11.2026“.
 - *Ausgeliefert, und nichts ändert sich:* Für (2) trifft das zu: Die Entscheidung über den Build fällt in jedem Lauf
   auf „bauen“, weil keiner einen Vorstand hat; die Zeile „build inputs changed: previous head unknown - build“ im Lauf
   zeigt es. Die Ersparnis trägt (7): Ein Push kostet keine Minute. Die Dauer des Jobs zeigt, ob ein Lauf unter zwei
@@ -974,10 +1011,25 @@ Windows) bleibt; er läuft nur bei einem Release.
   hatte) und die beiden Kanalfelder auf; beide hätten RSR beim Laden abgeworfen, und der Build lief mit Warnung durch.
   In der CI und nicht in den Projekten, wie die Sperren für veraltete Aufrufe: Eine Dalamud-Fassung mit geänderten
   Annotationen soll seinen eigenen Build nicht anhalten. Aufwand: eine Zeile und die Gegenprobe; eine künftige
-  Nullable-Warnung dieser Codes, auch aus Upstream, ist vor dem Push zu beheben. Grenze: Werttypen (sie lesen 0, ohne
-  Absturz, gemessen an der Gegenprobe) und ein Lesen über einen Methodenaufruf sieht der Compiler nicht; eine
-  Syntaxmessung über alle 1.959 statischen Mitglieder, aufgerufenen Methoden und Ausdruckseigenschaften folgend, fand am
-  18.11.2026 keine weitere Stelle (A878).
+  Nullable-Warnung dieser Codes, auch aus Upstream, ist vor dem Push zu beheben. Grenze: Zwei Fälle sieht der
+  Compiler nicht. Ein Werttyp liest vor seiner Belegung 0 (gemessen an der Gegenprobe): kein Absturz, aber ein falscher
+  Wert, und eine Schwelle oder Dauer, die daraus folgt, lässt eine Regel still immer oder nie greifen. Ein Lesen über
+  einen Methodenaufruf liest denselben unbelegten Wert, ohne Meldung. Eine Syntaxmessung über alle 1.959 statischen
+  Mitglieder, aufgerufenen Methoden und Ausdruckseigenschaften folgend, fand am 18.11.2026 keine weitere Stelle (A878);
+  sie ist eine einmalige Zählung, keine laufende Prüfung. Die Sperre prüft zudem nur die Reihenfolge des Systems, auf
+  dem sie läuft: Linux im Gate und in `build.yaml` (`ubuntu-latest`); der Release-Lauf (`publish.yaml`,
+  `windows-latest`) baut ohne sie, und sein Build in Visual Studio trägt sie nicht (gemessen an den Workflows,
+  17.12.2026). Die Reihenfolge der Teildateien unterscheidet sich zwischen den Systemen
+  („Fork-Code in eigenen Teildateien“).
+  *Offen, mit Preis* (TODO, „Startwerte über Teildateien: unter Windows ungeprüft“): Liest ein Startwert über eine
+  Teildatei hinweg und ist nur die Windows-Reihenfolge falsch, sind Gate und CI grün, und bei ihm fällt nach dem Laden
+  die Klasse aus, bei `DataCenter` oder `StatusHelper` RSR als Ganzes. Konstruktion: Die Syntaxmessung wird ein
+  Prüfskript im Gate, das die Grenze unter „Fork-Code in eigenen Teildateien“ ohne jede Reihenfolge sperrt (kein
+  Startwert liest ein statisches Mitglied einer anderen Teildatei oder eines, das in derselben Datei hinter ihm steht)
+  und Werttypen und Methodenaufrufe mit erfasst; das deckt beide Systeme und beide Lücken des Compilers. Verworfen ist
+  die Sperre zusätzlich in `publish.yaml`: Sie fände den Fehler erst beim Release, nach seinen Builds vor dem Spielen.
+  Preis: ein Prüfskript mit Syntaxbaum über alle statischen Mitglieder; ein Lesen über einen Delegaten, der im
+  Startwert aufgerufen wird, oder über Reflexion sieht auch es nicht.
 - Nach jedem Kampf die Kostenzeile mit Übersetzungszeit; nach dem Laden und jedem Rotationswechsel die Zeile
   „warm-up". Ein langsamster Durchlauf über einem Frame mit wenig Übersetzungszeit ist der nächste Befund.
 - Analyzer und Klonsuche wie unter „Stand der Codebasis“ (Befehle im Archiv, A739), bei jedem Audit neu.

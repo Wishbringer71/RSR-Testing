@@ -34569,6 +34569,56 @@ Neu im TODO, offene Arbeit: „Erster Aufbau der Rotationen: Frist von einem GCD
   `archive.py find GetStatuses` (A853, A854, A864, A1028); Rechnungen 1000/60/2, 1000/120, 1000/144, 2.873 + 164 + 974 +
   1.070 + 931, 639 − 50, 643 − 64. Die Protokolle vom 25.10. bis 12.11.2026 liegen in dieser Umgebung nicht vor.
 
+### A1130 · Alle Konzepte einzeln auf Fehler geprüft, Schritt 1: Konzept 24, 2. Teil (17.12.2026)
+
+Konzept 24 ab „Ein Source Generator, der nicht läuft“ bis zum Ende (Abhängigkeiten, Referenzen gegen Dalamud,
+Remote-Branches, Zählung der Prüferrunden, Kosten der CI, Prüfungen der Struktur). Acht Befunde des Prüfberichts, sieben
+gehalten, einer teilweise; 3 mittel, 5 niedrig. Ins TODO: Defekte
+„Startwerte über Teildateien: unter Windows ungeprüft“ und „refscan: läuft nur beim Upstream-Sync“; offene Arbeit
+„Abhängigkeiten: keine begründete Ausnahme für eine nicht übernehmbare Fassung“,
+„CI: Build und Schalterproben ohne Vergleichsbasis“ und
+„Remote-Branches: Branch ohne eigenen Commit gilt als Löschfall“.
+
+- *Mittel:*
+  - Die Abwägung zum Linux-Build sagte, den Rest der Windows-Fehler fange der Release-Lauf, bevor etwas ausgeliefert
+    wird. Dasselbe Konzept belegt die abweichende Übersetzungsreihenfolge der Teildateien unter Windows; die Sperre
+    CS8600 bis CS8604 läuft nur unter Linux (`build.yaml` auf `ubuntu-latest`, Gate im Container), `publish.yaml`
+    baut auf `windows-latest` ohne sie, und er baut den Branch vor dem Spielen selbst, lange vor einem Release.
+    Berichtigt; die Lücke steht offen mit Preis bei der Sperre, Konstruktion: die Syntaxmessung als Prüfskript ohne
+    Reihenfolge.
+  - `refscan` sollte nur bei einem Sync laufen, und „sagt nur nach einem solchen Sync etwas Neues“. Eine neue Fassung
+    über das Prüfskript der Abhängigkeiten und eine neue Dalamud-Verteilung ändern dieselben Referenzen. Gemessen:
+    Kein Workflow und nicht das Gate rufen `refscan`; nur Schritt 5 des Skills `upstream-sync`. Anforderung erweitert,
+    Begründung berichtigt, Auslöser offen mit Preis.
+  - Keine begründete Ausnahme für eine Fassung, die technisch nicht übernommen werden kann; `check_package_updates.py`
+    kennt keine (gemessen am Skript). CLAUDE.md erlaubt eine ältere Fassung aus technischer Notwendigkeit mit Grund im
+    Konzept. Offen mit Preis.
+- *Niedrig:*
+  - (2) und (5) gewählt, greifen aber bei keinem der vier Auslöser; die Merge-Basis, gegen die die Modelle vergleichen,
+    war für sie nicht erwogen. Offen mit Preis. Die Bedingung von (5) ließ die Compilerfassung aus.
+  - Kosten mit „Faktor 2 [Schätzung]“ gerechnet; die Abrechnung nennt $0.010 gegen $0.006, also 3,3 statt 4
+    Linux-Minuten für den Windows-Build, 4,3 statt 5 je Push, 77 statt 80 %, rund 35 statt 30 Pushes. „Build rund 60 s
+    [Schätzung]“ neben den gemessenen 41 s desselben Abschnitts; ersetzt. Ersparnis von (1) aus der Messung: 2,3 von
+    4,3.
+  - Ein Remote-Branch ohne eigenen Commit gilt als Löschfall (`git cherry` ohne „+“-Zeile). Offen mit Preis.
+  - Grenze der Sperre: Ein Werttyp liest 0 „ohne Absturz“, aber mit falschem Wert; die Syntaxmessung war einmalig.
+    Ergänzt.
+  - „drei Auslöser“ gegen vier (Öffnen, Wiedereröffnen, Fertigmelden, Handstart); „beide nutzen `__file__`“ ohne Bezug,
+    jetzt mit Namen.
+- *Verworfen:* Der Prüfer verlangte, die Schalterproben bei Änderung von `cloud_build.sh` laufen zu lassen. Die Proben
+  übergeben die Schalter selbst (`ci_switch_probe.sh` mit eigenem Schalterargument); was `cloud_build.sh` trägt, prüfen
+  sie nicht, also sagt ihr Lauf dazu nichts. Übernommen ist nur die Compilerfassung.
+- *Für Schritt 3 vorgemerkt:* Der Kommentar in `build.yaml`, was nur Windows ablehne, werde gefangen, bevor etwas
+  ausgeliefert wird, trägt dieselbe Prämisse wie die berichtigte Abwägung. Ob eine Prüfung festhält, dass
+  `cloud_build.sh` die Schalter der Proben trägt; fehlt einer, bemerkt es keine Probe.
+- *Quellen, am 17.12.2026 selbst gelesen:* Konzept 24 ab „Ein Source Generator, der nicht läuft“ und „Fork-Code in
+  eigenen Teildateien“, „Upstreams eigene Aufteilung“; `build.yaml` (Auslöser, Läufer, Schalterproben, Modellschritt),
+  `publish.yaml` (Läufer, Build-Befehl), `cloud_build.sh` (Schalter), `pre_push_gate.py` (Schritte),
+  `check_package_updates.py` (keine Ausnahme), `check_sync_state.py` (Löschfall), `check_fork_placement.py` (Startwerte
+  bleiben, keine Prüfung über Teildateien); die 30 Modelle des Modellschritts auf `__file__`, `__doc__`, `inspect`;
+  GitHub Docs, Actions runner pricing und GitHub Actions billing (per curl, wörtlich). Rechnungen 2 × 10/6, 1 + 3,33,
+  3,33/4,33, 150/4,33, 3,33 − 1.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

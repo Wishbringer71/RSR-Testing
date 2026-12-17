@@ -449,6 +449,22 @@ Ort: Rettung mit den Steinen des Gewölbes.
 Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
 Konzept 23, „Tiefe Gewölbe: Magicite, Demiklone und Weihrauch“.
 
+### Startwerte über Teildateien: unter Windows ungeprüft · N
+
+Liest ein statischer Startwert über eine Teildatei hinweg und ist nur die Reihenfolge unter Windows falsch, sind Gate
+und CI grün, und bei ihm fällt nach dem Laden die Klasse aus, bei `DataCenter` oder `StatusHelper` RSR als Ganzes.
+Ort: Sperre CS8600 bis CS8604 nur unter Linux; Syntaxmessung der Startwerte einmalig.
+Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3. Konzept 24,
+„Prüfungen der Struktur und Messung im Kampf“.
+
+### refscan: läuft nur beim Upstream-Sync · N
+
+Eine neue Fassung von ECommons, RebornMaterial oder Dalamud.NET.Sdk über das Prüfskript der Abhängigkeiten, oder eine
+neue Dalamud-Verteilung, erreicht ihn ohne `refscan`; ein fehlender Member wirft erst im Spiel, auf dem Pfad, der ihn
+ruft. Ort: `.github/tools/refscan`, Pre-Push-Gate, Skill `upstream-sync`.
+Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3. Konzept 24,
+„Referenzen fertig gebauter Bibliotheken gegen Dalamud“.
+
 ## Offene Arbeit
 
 ### Herkunfts-, Fassungs- und Datumsangaben in den Regeln
@@ -1666,6 +1682,26 @@ Wirft ein fremdes Plugin je Bild, erhebt RSRs Melder je Bild einen Stapel; diese
 Ort: `ExceptionTrace`, Kostenzeile.
 Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
 Konzept 24, „Fehlertoleranz: Code, den das Spiel aufruft“.
+
+### Abhängigkeiten: keine begründete Ausnahme für eine nicht übernehmbare Fassung · N
+
+Eine neue Fassung, die nicht baut oder ein Dalamud verlangt, das bei ihm noch nicht läuft, sperrt jeden Push, auch eine
+dringende Korrektur einer Kampfregel; eingetragen lüde RSR bei ihm nicht.
+Ort: `check_package_updates.py`. Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Konzept 24, „Abhängigkeiten auf dem neuesten Stand“.
+
+### CI: Build und Schalterproben ohne Vergleichsbasis · N
+
+Keine Wirkung im Kampf; ein PR nur mit Konzepten baut trotzdem, und eine neue Compilerfassung startet die
+Schalterproben nicht, sobald sie nur bei Änderung laufen. Ort: `build.yaml`, Schritte zu Build-Eingaben und
+Schalterproben. Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Konzept 24, „Kosten der CI“.
+
+### Remote-Branches: Branch ohne eigenen Commit gilt als Löschfall · N
+
+Keine Wirkung im Kampf; ein frisch angelegter Branch ohne eigenen Commit wird ihm als Löschfall gemeldet, obwohl an ihm
+gearbeitet werden kann. Ort: `check_sync_state.py`, Löschfälle der Remote-Branches.
+Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3. Konzept 24, „Zustand der Remote-Branches“.
 
 ### Begegnungsspezifische Sonderfälle von Upstream ungeprüft · N, U
 
