@@ -8,11 +8,13 @@ Gilt für jeden Job. Die Regenerationstränke dieser Inhalte stehen bei den Trä
 
 ## Tiefe Gewölbe: Verwandlung
 
-*Was gilt (A614):* Verwandelt ein Gegenstand des Gewölbes den Spieler, drückt RSR die Angriffe der Form, die das Spiel gerade
-zulässt – für jeden Job gleich, in allen 52 Gebieten der Tiefen Gewölbe (Blatt `TerritoryType`, Nutzungsart 31, xivapi
-06.11.2026; Pflichtrotation „Deep Dungeon", `DeepDungeonRotation`). Welche Form er hat, fragt RSR nicht ab: Es probiert
-die bekannten Formaktionen, und das Spiel lässt nur die der laufenden Form zu (`ActionManagerStatusValid`). Die
-Pomander stehen in „Tiefe Gewölbe: Pomander".
+*Was gilt (A614):* Ist der Spieler verwandelt – durch einen Pomander oder in Pilgers Pfad durch die Wirkung eines
+Votivleuchters („Votive candelabras are objects randomly found in the map“, ihre Wirkung trägt das folgende Stockwerk,
+etwa „Transforms each player into a mudball“; consolegameswiki, Pilgrim's Traverse, 17.12.2026) –, drückt RSR die
+Angriffe der Form, die das Spiel gerade zulässt – für jeden Job gleich, in allen 52 Gebieten der Tiefen Gewölbe (Blatt
+`TerritoryType`, Nutzungsart 31, xivapi 06.11.2026; Pflichtrotation „Deep Dungeon", `DeepDungeonRotation`). Welche
+Form er hat, fragt RSR nicht ab: Es probiert die bekannten Formaktionen, und das Spiel lässt nur die der laufenden
+Form zu (`ActionManagerStatusValid`). Die Pomander stehen in „Tiefe Gewölbe: Pomander".
 - Die Formen und ihre Aktionen: Manticore Pummel, Succubus Void Fire II, Kuribu Heavenly Judge (Blatt `Transformation`,
   Zeilen 42, 43, 49); Dreadnaught Wrecking Ball und Rotosmash, Bomb Big Burst (BossMod `DeepDungeon.cs`, Werkzeugquelle;
   das Blatt führt für diese Formen keine Aktion). Reichweite, Wirkzeit, Fläche und Bodenziel kommen aus dem Aktionsblatt
@@ -50,13 +52,14 @@ abwenden, für jeden Job gleich – Option „Use the deep dungeon's pomanders a
 Werk an.
 - **Gegen einen Boss** (ein Gegner mit Boss-Symbol, `ObjectHelper.IsBossFromIcon`; die Bosse von Pilgers Pfad tragen
   Rang 2, BNpcBase 17933, 18546, 18666): Steel („Decreases damage received by 40%"), Strength („Increases damage dealt
-  and HP recovered via healing magic by 30%") und Haste („swiftly execute weaponskills, spells, and auto-attacks"), jeder,
-  solange er im Bestand ist und nicht schon wirkt. Vor dem Pull, sobald der Boss in Sicht steht (in der Gegnerliste: bis
-  48 y, in Sicht), sonst im Kampf, solange er kämpft (`DataCenter.BossInCombat`, dieselbe Erkennung wie für die
-  Gegenstände im Crucible). Vor dem Pull, weil jeder Einsatz die Aktionen sperrt (BossMod setzt nach `UsePomander` 2,1 s,
-  Werkzeugquelle): drei Pomander im Kampf kosteten zu Beginn des Bosskampfs mehrere GCDs, vor dem Pull keinen. Steel und
-  Strength wirken 8 min (consolegameswiki, Pilgrim's Traverse, 06.11.2026) und decken einen Bosskampf samt Anlauf; mehr
-  als drei je Sorte hält niemand, ein vierter verfällt.
+  and HP recovered via healing magic by 30%") und, nur in Pilgers Pfad, Haste
+  („swiftly execute weaponskills, spells, and auto-attacks"), jeder, solange er im Bestand ist und nicht schon wirkt.
+  Vor dem Pull, sobald der Boss in Sicht steht (in der Gegnerliste: bis 48 y, in Sicht), sonst im Kampf, solange er
+  kämpft (`DataCenter.BossInCombat`, dieselbe Erkennung wie für die Gegenstände im Crucible). Vor dem Pull, weil jeder
+  Einsatz die Aktionen sperrt (BossMod setzt nach `UsePomander` 2,1 s, Werkzeugquelle): drei Pomander im Kampf
+  kosteten zu Beginn des Bosskampfs mehrere GCDs, vor dem Pull keinen. Steel und Strength wirken 8 min
+  (consolegameswiki, Pilgrim's Traverse, 06.11.2026) und decken einen Bosskampf samt Anlauf; mehr als drei je Sorte
+  hält niemand, ein vierter verfällt.
 - **Vor dem eigenen Tod** (im Kampf in der kritischen Klasse, `ObjectHelper.IsInCriticalClass`): Raising („Instantly
   raises the first party member to be KO'd"), solange er nicht schon wirkt – er greift erst beim K.O., und dann ist es zu
   spät, ihn zu setzen; das Wiki rät genau dazu („Useful if player is about to die during a solo run"). Danach Witching
@@ -67,10 +70,13 @@ Werk an.
   Sperre des ersten endet (A626).
 - **Erkannt am englischen Wirktext** des Blatts `DeepDungeonItem` (wie die Status), nicht an Zeilen: Pomander und
   Protomander derselben Wirkung zählen gleich. Welcher Gegenstand auf welchem der 16 Plätze liegt, sagt das Blatt
-  `DeepDungeon` (Spalte PomanderSlot, Zeile = Gewölbe des Direktors, `DeepDungeonId`), wie BossMod es liest; jedes der
-  vier Gewölbe führt jede der fünf Wirkungen auf genau einem Platz (Blätter, 06.11.2026), ein zweiter Einsatz derselben
-  Wirkung kann also nicht folgen. Anzahl und Bit „aktiv" liest RSR aus dem Gewölbe selbst (`InstanceContentDeepDungeon`,
-  `Items`), eingesetzt wird über `UsePomander`, einmal je Bild, solange RSR läuft, ohne Animationssperre und ohne Wirken.
+  `DeepDungeon` (Spalte PomanderSlot, Zeile = Gewölbe des Direktors, `DeepDungeonId`), wie BossMod es liest; jedes
+  Gewölbe führt jede dieser Wirkungen auf höchstens einem Platz – Steel, Strength, Raising und Witching in allen vier,
+  Haste (`DeepDungeonItem` 36) nur in Pilgers Pfad (Spalte PomanderSlot, xivapi v2, 17.12.2026) –, ein zweiter Einsatz
+  derselben Wirkung kann also nicht folgen; im Palast der Toten, in der Himmelssäule und in Eureka Orthos setzt RSR vor
+  dem Boss nur Steel und Strength. Anzahl und Bit „aktiv" liest RSR aus dem Gewölbe selbst
+  (`InstanceContentDeepDungeon`, `Items`), eingesetzt wird über `UsePomander`, einmal je Bild, solange RSR läuft, ohne
+  Animationssperre und ohne Wirken.
 - **Ein Einsatz gilt**, bis die Anzahl fällt oder der Pomander wirkt, höchstens einen GCD. Nimmt das Spiel ihn nicht,
   versucht RSR diesen Platz bis zum Ende des Kampfs oder bis zum nächsten Stockwerk nicht wieder; die Spurzeile dazu nennt
   das Bit „usable" des Spiels, dessen Bedeutung nur an seinem Namen in ClientStructs belegt ist und deshalb keinen Einsatz
@@ -91,6 +97,14 @@ also nichts doppelt; ruft RSR `UsePomander`, reiht BossMod es in seine eigene Wa
 - Weihrauch, Magicite und Demiklone: eigener Abschnitt („Tiefe Gewölbe: Magicite, Demiklone und Weihrauch").
 - Pomander, die das ganze Stockwerk treffen (Petrification, Storms, Lethargy, Frailty), Purity und Purification und die
   Karten- und Beutepomander: Entscheidungen über den Weg durch das Stockwerk, nicht über einen Moment im Kampf.
+- Die Verwandlungs-Pomander – Rage (Manticore), Lust (Succubus), Resolution (Kuribu) im Palast der Toten, der
+  Protomander of Dread (Dreadnaught) in Eureka Orthos: Sie sind Angriffsmittel, die für die Dauer der Form jede Aktion
+  des Jobs sperren („Removes the player's ability to do anything other than cast Void Fire II until the Pomander of Lust wears off“,
+  consolegameswiki, Palace of the Dead, 17.12.2026). Rage räumt ein Stockwerk („Useful for clearing a floor quickly“) –
+  eine Entscheidung über den Weg; Lust und Dread beschleunigen einen Bosskampf um den Preis jeder Heilung und Minderung
+  des Jobs bis zum Ende der Form – Schaden gegen Sicherheit, und die Sicherheit geht vor. Als Rettung in
+  der kritischen Klasse trifft die Form je Schlag einen Gegner, die übrigen schlagen weiter, und keine Heilung fällt;
+  dafür stehen Raising, Witching und die Magicite. Ist der Spieler verwandelt, greift „Tiefe Gewölbe: Verwandlung“.
 - Einen Steel für den letzten Boss eines Satzes aufheben: Wo der Satz endet, liest RSR nicht; gegen jeden Boss eingesetzt
   füllt die goldene Truhe nach, und über drei hinaus verfällt er ohnehin.
 - Raising schon vor dem Bosskampf statt in der Gefahr: Ob seine Wirkung über das Stockwerk hält, ist unbelegt, und ab
@@ -115,7 +129,16 @@ when alone", ab Werk an.
 - **Rettung vor dem eigenen Tod** (im Kampf in der kritischen Klasse): ein Stein, der alle Gegner des Stockwerks außer
   Bossen tötet und der Gruppe 10 s Unverwundbarkeit gibt – Inferno-, Crag- oder Vortex-Magicite (Himmelssäule; gegen
   einen Boss dazu schwerer Schaden), ohne Boss auch Poisonfruit-Weihrauch (Pilgers Pfad). Auf einem Bossstockwerk macht
-  Poisonfruit nur Schaden am Boss und rettet nicht; dort bleibt er liegen.
+  Poisonfruit nur Schaden am Boss und rettet nicht; dort bleibt er liegen. Das Spiel lässt immer nur einen Weihrauch
+  zugleich zu („Your beautiful branch is already by your side and granting you succor. Don't be greedy.“,
+  consolegameswiki, Pilgrim's Traverse, 17.12.2026): Hat der Spieler auf dem Stockwerk Mazeroot gebrannt, das für das
+  ganze Stockwerk wirkt, weist es Poisonfruit ab, der Platz gilt bis Kampfende als abgewiesen, und auf diesem Stockwerk
+  rettet nur noch ein Raising im Bestand – der Preis von Mazeroot, das der Spieler mit seinem Weg wählt. Elder-Magicite
+  hat dieselbe Wirkung und tötet dazu Bosse („Same effect as other magicite but will instantly kill bosses“,
+  consolegameswiki, Heaven-on-High, 17.12.2026); in der Rettung steht es nicht. *Offen, mit Preis*
+  (TODO, „Tiefe Gewölbe: Elder-Magicite fehlt in der Rettung“): Konstruktion: Liegt kein anderer Stein und kein
+  Poisonfruit, rettet Elder-Magicite – ein Tod beendet den Lauf allein, ein Boss ohne Elder ist nur schwerer; Preis:
+  Elder fehlt danach gegen den Boss des Satzes.
 - **Gegen einen Boss im Kampf:** Elder-Magicite (tötet den Boss; „may not work if the boss is not aggroed first", deshalb
   erst im Kampf), sonst ein Demiklon (Eureka Orthos): Unei zuerst (heilt, schildet 20 % der maximalen LP), dann Onion
   Knight (Schaden und Heilung), dann Doga (Schaden, Versteinerung in der Fläche).
@@ -157,7 +180,14 @@ Bosskampf. In Eureka Orthos kommt Unei zu Beginn des Bosskampfs und heilt mit.
 *Nicht gebaut, mit Grund:*
 - Poisonfruit oder ein Primal-Magicite gegen den Boss ohne Gefahr: Schaden am Boss gegen die Rettung auf einem späteren
   Stockwerk – die Sicherheit geht vor, ein Tod beendet den Lauf allein.
-- Ein Demiklon vor dem Pull: Wie lange er bleibt, ist unbelegt.
+- Ein Demiklon vor dem Pull: Er bliebe bis zum Ende des Stockwerks
+  („Demiclones will despawn if the player who summoned them dies, or once the party leaves the floor“,
+  consolegameswiki, Eureka Orthos, 17.12.2026); seine Dauer spricht also nicht dagegen. Unbelegt ist, ob er, der
+  „follow and fight alongside the player“, einen Boss angreift, der noch nicht
+  kämpft, und so den Pull vorwegnimmt. *Offen, mit Preis* (TODO, „Tiefe Gewölbe: Demiklon vor dem Pull“):
+  Konstruktion: Einsatz vor dem Pull wie Barkbalm, sobald der Boss in Sicht steht; Unei schildet und heilt dann vom
+  ersten Treffer an, und der Einsatz kostet im Kampf keinen Moment ohne Aktion; Preis: greift der Demiklon den Boss
+  von selbst an, beginnt der Kampf, bevor der Spieler steht.
 - Halten für den letzten Boss eines Satzes: Wo der Satz endet, liest RSR nicht.
 
 *Gegenthese 1 – Der Stein fehlt später:* Inferno gegen einen Notfall auf Stockwerk 12 fehlt gegen den Boss auf 20. Preis
@@ -188,7 +218,7 @@ und FATEs „gut, wenn alle Gegner in der Nähe schnell zusammen kommen".
 | # | Seine Angabe | Kriterium | Stelle | Messweg |
 |---|---|---|---|---|
 | G1 | „regulär weiter mit aoes gepullt werden kann und auch geheilt" | außerhalb der Tiefen Gewölbe ändert keine der neuen Optionen etwas; „Don't pull new enemies with AoE" bleibt dort der Schalter (ab Werk aus); in den Gewölben entscheiden deren Optionen (A837) | `DataCenter.PullsIfHit` | Spur: keine Zeile außerhalb der Gewölbe |
-| G2 | „einmal für heilung (mit dem damit verbundenen Schaden)" | in den Gewölben trifft eine Aktion, die die Gruppe heilt und dabei Gegner trifft (Assise, Makrokosmos, Pneuma, am gelegten Punkt der Erdstern, A1035), keinen Gegner, der noch nicht kämpft – außer ein Gruppenmitglied ist in der kritischen Klasse | Option „heals that also deal damage", `ActionTooltip.HealsToo` | Spur „deep dungeon: … waits" |
+| G2 | „einmal für heilung (mit dem damit verbundenen Schaden)" | in den Gewölben trifft eine Aktion, die die Gruppe heilt und dabei Gegner trifft (Assise, Makrokosmos, Pneuma, der Irdische Stern an seinem gelegten Punkt, A1035), keinen Gegner, der noch nicht kämpft – außer ein Gruppenmitglied ist in der kritischen Klasse | Option „heals that also deal damage", `ActionTooltip.HealsToo` | Spur „deep dungeon: … waits" |
 | G3 | „einmal für Schaden (z.b. beim pullen, aber auch bei laufenden Kämpfen um adds zu vermeiden)" | in den Gewölben zieht keine Fläche RSRs einen Gegner, der noch nicht kämpft – Schaden wie Schlaf; im Kampf kein neues Ziel, das noch nicht kämpft; das Ziel des Pulls selbst bleibt | Option „damage", `PullsIfHit`, `ObjectHelper.IsAttackable` | Spur „deep dungeon: … not a new target" |
 | G4 | „crowd Control von geaggroedent mobs durch sleep" (Vorschlag) | greifen in den Gewölben mehrere Gegner die Gruppe an (ihr Ziel ist ein Gruppenmitglied, allein der Spieler), legt ein Heiler oder Magier die schlafen, die nicht bekämpft werden – bekämpft ist das Ziel des Spielers und jedes Ziel eines Tanks der Gruppe (Präzisierung 16.11.2026); RSRs Flächen wecken sie nicht, und angegriffen werden sie erst, wenn kein wacher mehr steht | Option „sleep", `DeepDungeonCrowd` | Spur „deep dungeon: sleep …" |
 | G5 | „Man kann Schlaf auch verlängern, hält nur kürzer. Am besten bevor er ausläuft." (Hinweis) | ein Schläfer, dessen Schlaf vor dem nächsten möglichen Schlaf ausliefe, wird erneut schlafen gelegt, solange ein wacher Gegner bekämpft wird und die Art nicht abgenutzt ist; nicht früher, weil die Verlängerung kürzer hält | Option „sleep", `SleepFurtherAttacker` | Spur „deep dungeon: sleep renewed …" |
@@ -201,9 +231,10 @@ und FATEs „gut, wenn alle Gegner in der Nähe schnell zusammen kommen".
   auf Sicht, Geräusch und Nähe an (consolegameswiki, „Aggression") – das ist Laufen, nicht Rotation.
 - *Wer „noch nicht kämpft":* kein Ziel und nicht im Kampf (A833, `DataCenter.NotFightingYet`).
 - *Welche Aktionen heilen und treffen:* Wirktext, der Gegner trifft (A826, A832), eine Heilung nennt („Restores … HP")
-  und Gruppenmitglieder („party members"): Assise, Makrokosmos (Zeile 25874), Pneuma (24318, eine Linie), in Kreszentia
-  „Das Jüngste Gericht" (41637). Nicht dazu: Aktionen, deren Heilung nur den Spieler oder das Kardion-Ziel trifft –
-  Heiliger Kreis (Paladin), Dyskrasia, Eukrasische Dyskrasia, Abyssal Drain; sie sind Schaden mit einem Nebeneffekt und
+  und Gruppenmitglieder („party members"): Assise, Makrokosmos (Zeile 25874), Pneuma (24318, eine Linie), der Irdische
+  Stern (7439, Stellar Burst an seinem gelegten Punkt), in Kreszentia „Das Jüngste Gericht" (41637). Nicht dazu:
+  Aktionen, deren Heilung nur den Spieler oder das Kardion-Ziel trifft – Heiliger Kreis (Paladin), Dyskrasie,
+  Eukratische Dyskrasie, Abyssal Drain; sie sind Schaden mit einem Nebeneffekt und
   fallen unter die Schadensoption. Gelesen am englischen Blatt wie die Einstufung (Abgleich aller Aktionen mit Flächentext
   und Heiltext, 15.11.2026).
 - *Zieht ein Schlaf?* Ein Schlaf ist eine feindliche Aktion; ein ruhender Gegner, den er trifft, schläft, steht aber im
@@ -242,7 +273,7 @@ und FATEs „gut, wenn alle Gegner in der Nähe schnell zusammen kommen".
 - Rückbau: drei Optionen aus; nichts Gespeichertes hängt daran.
 
 *Abwägung im Kampf:*
-- (2)+(3) *Stärken:* Allein auf Stockwerk 140 der Himmelssäule kämpft er gegen einen Gegner, ein zweiter steht 15 y
+- (2)+(3) *Stärken:* Allein auf Stockwerk 40 der Himmelssäule kämpft er gegen einen Gegner, ein zweiter steht 15 y
   daneben und ruht im Raum (noch kein Kampf): Assise wartet, bis der erste fällt oder der zweite angreift; die Schadensflächen ebenso;
   fällt der erste, wählt RSR den zweiten nicht von selbst, er zieht ihn, wenn er will. *Schwächen:* Ein Heiler mit
   Assise im Kampf heilt einmal weniger, solange ein ruhender Gegner in 20 y steht; ein Tank verliert die Flächen, mit denen
@@ -289,9 +320,14 @@ und FATEs „gut, wenn alle Gegner in der Nähe schnell zusammen kommen".
   ändert das nur, welchen der beiden der Schlaf trifft; die Spur, an der die Regel gemessen wird, wäre unlesbar.
   *Schlaf mit Wirkbereich (G6):* Der Schlaf des Magiers legt das Ziel und jeden Gegner bis 5 y um es schlafen (Wirktext
   #25880, Blatt `Action`, Wirkbereich 5). Er geht deshalb auf den Gegner, dessen Kreis die meisten Angreifer einschläfert,
-  die danach schlafen bleiben – wach, nicht bekämpft, nicht sterbend, ohne Schaden über Zeit, ihre Art schlafbar; in einer
-  geschlossenen Gruppe ist das der in der Mitte. Ein schon schlafender Gegner im Kreis zählt dagegen, weil ein neuer Schlaf
-  kürzer hält (G5); erst danach entscheiden die LP und die Id. Die gehaltenen Schläfer liest die Wahl aus ihrer eigenen Liste (`DeepDungeonCrowd.Sleepers`), denn in der Liste der Ziele stehen sie nicht („Wie eine Aktion ihr Ziel findet“ in den Grundlagen); aus der Liste der Ziele nur einen Schläfer, der bekämpft wird. Gewählt wird nur ein Ziel, dessen Kreis die übrigen Sperren
+  die danach schlafen bleiben – wach, nicht bekämpft, in der letzten GCD-Länge von keinem Mitspieler getroffen
+  („Selbstkontrolle des Schlafs“, G7), nicht sterbend, ohne Schaden über Zeit, ihre Art schlafbar; in einer
+  geschlossenen Gruppe ist das der in der Mitte. Ein Gegner, den die Gruppe gerade trifft, wacht mit ihrem nächsten
+  Treffer auf und ist kein Gewinn des Schlafs. Bei gleicher Zahl geht der Kreis mit weniger schon schlafenden Gegnern
+  vor, weil ein neuer Schlaf deren Schlaf verkürzt (G5); erst danach entscheiden die LP und die Id. Die gehaltenen
+  Schläfer liest die Wahl aus ihrer eigenen Liste (`DeepDungeonCrowd.Sleepers`), denn in der Liste der Ziele stehen
+  sie nicht („Wie eine Aktion ihr Ziel findet“ in den Grundlagen); aus der Liste der Ziele nur einen Schläfer, der
+  bekämpft wird. Gewählt wird nur ein Ziel, dessen Kreis die übrigen Sperren
   erfüllt (ruhende und unberührbare Gegner, „Zielen auf den Schläfer“). *Verworfen:* der Gegner, der dem Schwerpunkt aller Angreifer am
   nächsten steht – zwischen zwei Gruppen trifft er keinen weiteren; die Zahl misst, wozu die Mitte dient. *Im Kampf:* Fünf
   Angreifer, drei dicht beieinander, zwei am Rand: nach den LP allein schliefe der mit den meisten LP, oft ein Randgegner,
@@ -344,11 +380,11 @@ und FATEs „gut, wenn alle Gegner in der Nähe schnell zusammen kommen".
   und wirkte ihn 16-mal; acht Schlafe landeten (ACT, Status 03 „Schlaf"). Sieben davon hielten 0 bis 3 s, einer 30 s.
   Die erste Aktion auf den Schläfer danach war Dezimieren des Kriegers nach 0,4 s (Fläche), Rubin-Verderben eines
   Beschwörers nach 0,4 s, sein eigener Auto-Angriff nach 1,0 s (A992) und Zwischenruf des Kriegers nach 0,3 s (eine
-  Unterbrechung; ob sie weckt, ist unbelegt); drei endeten ohne Aktion davor. Er wirkte in derselben Zeit Heilig III
-  18-mal. Jeder Schlummer kostete einen GCD mit 2,5 s Wirkzeit, ohne dass ein Gegner ferngehalten wurde.
-  *Ursache:* Schaden weckt. „Bekämpft" hieß in G4 nur das Ziel des Spielers und das eines Tanks; die Flächen des Tanks
-  treffen auch die Gegner neben seinem Ziel. Und die Regel sah nicht, ob ihr Schlaf hielt.
-  *Was gilt:*
+  Unterbrechung; ob sie weckt, ist unbelegt); drei endeten ohne Aktion davor. Er wirkte in derselben Zeit Sanctga
+  18-mal. Die 16 gewirkten Schlummer kosteten je einen GCD mit 2,5 s Wirkzeit, die 8 abgebrochenen
+  einen Teil davon; ferngehalten wurde nur ein Gegner, 30 s lang. *Ursache:* Schaden weckt. „Bekämpft" hieß in G4 nur
+  das Ziel des Spielers und das eines Tanks; die Flächen des Tanks treffen auch die Gegner neben seinem Ziel. Und die
+  Regel sah nicht, ob ihr Schlaf hielt. *Was gilt:*
   - *Vor dem Schlaf:* Hat ein Mitspieler den Gegner in der letzten GCD-Länge mit Schaden getroffen (jeder Aktionssatz
     aus jeder Quelle, `Watcher`; Schaden wie überall in RSR samt geblocktem und pariertem, `ActionEffectReading.IsDamage`), schläft er nicht: Die Gruppe bekämpft ihn, und ihr nächster Treffer weckte ihn. Eigene
     Treffer zählen nicht; RSRs Flächen sparen gehaltene Schläfer ohnehin aus. Ein Begleiter oder eine Beschwörung eines
@@ -415,8 +451,10 @@ einem Schlaf auf ein anderes Ziel falsch; das Lernen trägt die Schlafwache („
 - Ein Schlaf zieht einen ruhenden Gegner (Grundlagen, unbelegt).
 - *Vorhersage:* In seiner nächsten Spur aus den Gewölben stehen bei Kämpfen mit zwei oder mehr Angreifern die Zeilen
   „deep dungeon: sleep chosen for …", danach „deep dungeon: sleep landed on …" oder ein gelernter Widerstand der Schlafwache; neben einem
-  ruhenden Gegner „deep dungeon: … waits" vor Assise oder Makrokosmos. Widerlegt, wenn im Kampf mit zwei Angreifern keine
-  Schlafzeile steht, obwohl ein Heiler oder Magier spielte und kein Mitglied kritisch war.
+  ruhenden Gegner „deep dungeon: … waits" vor Assise oder Makrokosmos. Widerlegt, wenn im Kampf mit zwei wachen
+  Angreifern, von denen mindestens einer nicht bekämpft, in der letzten GCD-Länge von keinem Mitspieler getroffen und
+  seiner Art nach schlafbar ist, weder „sleep chosen“ noch „not slept“ steht, obwohl ein Heiler oder Magier ohne
+  laufendes Swiftcast spielte und kein Mitglied kritisch war.
 
 *Falsifikation:*
 - (1) *Kein Defekt – der allgemeine Schalter genügt:* widerlegt; er gilt überall, und er will in Dungeons und FATEs den

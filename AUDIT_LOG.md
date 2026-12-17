@@ -34492,6 +34492,41 @@ Beispiel nur nach Element und Abklinggruppe“, „Masked Carnivale: „Apply“
   A510, A762; xivapi-Suche der deutschen Namen (Eisstachel 11418, 1000 Nadeln 11397, Vitakupo 18303,
   Äther-Mimikry 18322).
 
+### A1128 · Alle Konzepte einzeln auf Fehler geprüft, Schritt 1: Konzept 23 (17.12.2026)
+
+Konzept 23, ganz (Verwandlung, Pomander, Magicite, Demiklone und Weihrauch, Gegnerkontrolle mit Anforderungen G1 bis
+G7, Grundlagen, Optionen, Schlafwahl, Selbstkontrolle, tragende Annahmen und Falsifikation). 13 Befunde: 4 mittel,
+9 niedrig; alle eingearbeitet. Neu im TODO: der Defekt „Tiefe Gewölbe: Elder-Magicite fehlt in der Rettung“; die offene Arbeit „Tiefe Gewölbe: Demiklon vor dem Pull“.
+
+- *Mittel:*
+  - Ein Demiklon vor dem Pull war mit „Dauer unbelegt“ verworfen; die Dauer ist belegt (bis zum Ende des Stockwerks oder
+    zum Tod des Erzeugers). Offen bleibt, ob er den Boss selbst angreift; offen mit Preis.
+  - Elder-Magicite fehlte in der Rettung, obwohl es dieselbe Wirkung hat und zusätzlich Bosse tötet; gegen die eigene
+    Gewichtung in Gegenthese 1. Offen mit Preis.
+  - Poisonfruit-Rettung: Das Spiel lässt nur einen Weihrauch zugleich zu; nach Mazeroot weist es Poisonfruit ab. Lage und
+    Preis eingetragen.
+  - Zählung des Magier-Schlafs: „nicht bekämpft“ deckte die Sperre aus G7 nicht; zwei Lesarten. Auf die von „die danach
+    schlafen bleiben“ verlangte gefasst: in der letzten GCD-Länge von keinem Mitspieler getroffen.
+- *Niedrig:*
+  - „Jedes Gewölbe führt jede der fünf Wirkungen“: Haste liegt nur in Pilgers Pfad (PomanderSlot).
+  - „Stockwerk 140 der Himmelssäule“: Sie hat 100 Stockwerke; auf 40 berichtigt.
+  - Grundlagenliste der Heilungen mit Schaden ohne den Irdischen Stern, den G2 nennt; ergänzt.
+  - Selbst gebildete Namen: „Heilig III“ → Sanctga (25860), „Erdstern“ → Irdischer Stern (7439), „Dyskrasia,
+    Eukrasische Dyskrasia“ → Dyskrasie (24297), Eukratische Dyskrasie (37032).
+  - „Ohne dass ein Gegner ferngehalten wurde“ gegen den Schlaf, der 30 s hielt; Bilanz der 16 gewirkten und 8
+    abgebrochenen Schlummer berichtigt.
+  - „Ein schon schlafender Gegner im Kreis zählt dagegen“ mehrdeutig; als Vorrang bei gleicher Zahl gefasst.
+  - Vorhersage nach G7 mehrdeutig („Schlafzeile“); die Bedingung des Widerlegens und die Zeilen genannt.
+  - Verwandlungs-Pomander (Rage, Lust, Resolution, Dread) ohne Einordnung; unter „Nicht gebaut“ mit Grund.
+  - Verwandlung kommt in Pilgers Pfad auch vom Votivleuchter, nicht nur von einem Gegenstand.
+- *Für Schritt 3 vorgemerkt:* ob die Zählung des Magier-Schlafs von Mitspielern gerade getroffene Gegner und schlafende
+  Gegner so behandelt wie gefasst; ob die Rettung Elder-Magicite nimmt; ob Poisonfruit nach Mazeroot abgewiesen und der
+  Platz gesperrt wird; ob die Formaktionen des Votivleuchters (Rocky Roll, Big Burst) unter die Verwandlungsregel fallen.
+- *Quellen, am 17.12.2026 selbst gelesen:* Konzept 23 ganz; xivapi v2 `DeepDungeon` (PomanderSlot), `DeepDungeonItem`
+  12, 13, 16, 22, 36, `Action` 7439, 25860, 24297, 37032 (Name en/de, Wirktext); consolegameswiki (Rohtext): Eureka
+  Orthos (Demiclones, Protomander of Dread), Heaven-on-High (Magicite, Stockwerke), Pilgrim's Traverse (Juniper
+  Incenses, Votive candelabras), Palace of the Dead (Rage, Lust, Resolution).
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

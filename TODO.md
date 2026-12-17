@@ -441,6 +441,14 @@ Ort: Schreiben des Satzes.
 Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
 Konzept 22, „Satz je Stufe aus den Stufenführern“.
 
+### Tiefe Gewölbe: Elder-Magicite fehlt in der Rettung · N
+
+Allein in der Himmelssäule ab Stockwerk 31, nur Elder-Magicite im Bestand: Fällt der Spieler gegen Normalgegner in die
+kritische Klasse, setzt RSR keinen Stein, und er stirbt, obwohl Elder ihn mit 10 s Unverwundbarkeit gerettet hätte.
+Ort: Rettung mit den Steinen des Gewölbes.
+Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Konzept 23, „Tiefe Gewölbe: Magicite, Demiklone und Weihrauch“.
+
 ## Offene Arbeit
 
 ### Herkunfts-, Fassungs- und Datumsangaben in den Regeln
@@ -1627,6 +1635,14 @@ Schaden anfällig; ob eine Kette die Akte kürzt, ist nicht gerechnet.
 Ort: Kontrollketten im Satz.
 Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
 Konzept 22, „Kontrollketten im Satz – nicht gebaut“.
+
+### Tiefe Gewölbe: Demiklon vor dem Pull · N
+
+In Eureka Orthos kommt Unei erst im Bosskampf; ihr Schild und ihre Heilung fehlen beim ersten Treffer, und der Einsatz
+kostet im Kampf einen Moment ohne Aktion. Ob ein Demiklon vor dem Pull den Boss selbst angreift, ist unbelegt.
+Ort: Einsatz der Demiklone gegen einen Boss.
+Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Konzept 23, „Tiefe Gewölbe: Magicite, Demiklone und Weihrauch“.
 
 ### Begegnungsspezifische Sonderfälle von Upstream ungeprüft · N, U
 
