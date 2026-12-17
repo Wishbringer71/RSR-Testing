@@ -374,6 +374,31 @@ Ort: Bewertung der Status bei Treffer und Block.
 Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
 Konzept 21, „Wirkungen außerhalb der Skala“.
 
+### Crucible: Wurf für den fallenden Begleiter unter Gegenstandsbonus anders gewogen als sein Trank · N
+
+Unter einem Gegenstandsbonus geht ein Trank für einen Begleiter, der vor dem nächsten Webfenster fiele, ein
+Schadensgegenstand, der ihn retten würde, nicht; der Begleiter fällt, und der Lauf verliert Keine Verluste und
+Unversehrte Bestien.
+Ort: Der Begleiter vor dem Wert, Grenzen (K8, Regel 13).
+Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Konzept 21, „Stufe 3: K8, Gegenstände des Bretts“.
+
+### Crucible: Trankmarke des Begleiters ohne zusammenfallende Treffer mehrerer Angreifer · N
+
+Halten ihn mehrere Gegner, deren Schlagabstand länger ist als der Vorlauf, und liegen seine LP zwischen Rate mal GCD
+und der Summe ihrer Einzeltreffer, bekommt er keinen Trank und fällt, wenn die Treffer zusammenfallen.
+Ort: K8, Regel 7, Warum der Verlust je Sekunde.
+Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Konzept 21, „Stufe 3: K8, Gegenstände des Bretts“.
+
+### Crucible: Endfenster für Heilung, Schaden und Stärkung zählt je Art getrennt · N
+
+Hält er im Endkampf Heil-, Schadens- und Stärkungsgegenstände, beginnen ihre Fenster je nach eigener Zahl und
+teilen dieselben GCDs; was in der Reihenfolge hinten steht, verfällt am Ende.
+Ort: Über das Brett, Heilung, die keiner mehr braucht (K8, Regeln 1 und 13).
+Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Konzept 21, „Stufe 3: K8, Gegenstände des Bretts“.
+
 ## Offene Arbeit
 
 ### Herkunfts-, Fassungs- und Datumsangaben in den Regeln
@@ -1512,6 +1537,14 @@ ihn; gegen die erwarteten Gegner fehlt er dann.
 Ort: Hornwahl nach Lage (K2, gebaut).
 Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
 Konzept 21, „Crucible of the Unbroken: Bretter, Kämpfe, Strategien“.
+
+### Crucible: Schwächezuschlag mit kritischen und gestärkten Treffern gemessen · N
+
+Kritische Treffer und zeitweise Schadensstärkungen gehen in das Verhältnis ein; treffen sie schwache und andere
+Gegner ungleich, verschiebt sich der Zuschlag und damit, welcher Begleiter den langen Einsatz bekommt.
+Ort: K1, Zuschlag gemessen, Gegenthese 3.
+Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Konzept 21, „Stufe 1, zweiter Teil: K1 und der Rest von K3“.
 
 ### Begegnungsspezifische Sonderfälle von Upstream ungeprüft · N, U
 

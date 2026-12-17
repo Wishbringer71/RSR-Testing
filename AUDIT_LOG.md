@@ -34274,6 +34274,68 @@ nur, solange ein anderes bereit ist“.
   44910 und 44914 deutsch); `git log -S` zu K2 (6d73d2750, 7bf0bc673), Stufe 2 (07ef18b9c) und dem Rückfall *b*, *k*
   (66f8c4843).
 
+### A1124 · Alle Konzepte einzeln auf Fehler geprüft, Schritt 1: Konzept 21, 5. Teil (17.12.2026)
+
+Konzept 21, Stufe 1 zweiter Teil (K1 und K3) und Stufe 3 (K8, Gegenstände des Bretts) samt „Über das Brett“ und den
+Wechselwirkungen. 19 Befunde: 2 hoch, 6 mittel, 11 niedrig; 18 an der Quelle bestätigt und eingearbeitet, einer
+verworfen. Neu im TODO: Defekte „Crucible: Wurf für den fallenden Begleiter unter Gegenstandsbonus anders gewogen als
+sein Trank“, „Crucible: Trankmarke des Begleiters ohne zusammenfallende Treffer mehrerer Angreifer“, „Crucible:
+Endfenster für Heilung, Schaden und Stärkung zählt je Art getrennt“; offene Arbeit „Crucible: Schwächezuschlag mit
+kritischen und gestärkten Treffern gemessen“.
+
+- *Hoch:*
+  - K8 sagte „Im Endkampf zählt der Vorrat nicht mehr“, „Was nach dem Endkampf übrig ist, ist wertlos“ und unter
+    *Punkte* „RSR richtet sich nach der Nutzung“ (07.11.2026, 088616802); K15 legt fest, dass Sparsamkeit und
+    Sammelleidenschaft jeden Gegenstand ohne Gefahr zurückhalten, solange du den Weg trägst (A695, A796, A799), nach
+    seiner Vorgabe vom 14.11.2026 (A806). Die neuere, auf seine Vorgabe gestützte Stelle gilt: *Der Endkampf*, der Kopf
+    der Reihenfolge, „Über das Brett“ und *Punkte* nach K15 berichtigt.
+  - *Der Begleiter vor dem Wert*: „unbekannt zählt als länger“ (e4dbac44b) gegen *Grenzen* „zählt als ein GCD“ aus der
+    Prüfrunde von A1012 (602be9740, M3); die Bedingung auf die Grenze gestellt.
+- *Mittel:*
+  - Regel 6 nahm ohne angekündigte Art das Verhärtungsmittel; K15 (A908, A910) nimmt im Endkampf das Grimoire der
+    Unantastbarkeit und hält es im geplanten Kampf für den angekündigten Treffer. Regel 6 nach K15 gefasst.
+  - Regel 7: Das Beispiel (vier Gegner, 400 LP) lag über beiden Maßen der Marke (333 und 100) und fiel doch; Beispiel
+    auf 300 LP, die Lücke offen mit Preis.
+  - Genji-Handschuhe: „Tempo ×1,08 auf 28 % Auto-Angriffe“ ist nicht ihr Wirktext (`XBMItem` 19: Schaden +12 %,
+    Lähmungsresistenz +100 %, TP nach einer Kombo); „das Zwanzigfache“ folgt aus den eigenen Zahlen nicht (Faktor rund
+    57 je Kampf). Wirkung berichtigt, Vergleich gestrichen; der Fall trägt die Regel, nicht das Verhältnis.
+  - Rechenbeispiel der verhinderten Last: „LP des Endkampfs nicht gemessen“ und „ein Fünfzigstel“ gegen die Werte im
+    selben Konzept (19.600 und drei Sukkubi je 1.700 bis 2.000); mit ihnen 1,7 bis 6,7 % gegen 7,2 % im Milbenkampf.
+  - *Bilanz* des Wurfs für den Begleiter zählte nur Keine Verluste (250), nicht Unversehrte Bestien (1.000); ein Trank
+    für ihn geht unter dem Bonus (K15), der Wurf nicht. Bilanz ergänzt, offen mit Preis.
+  - Endfenster: Heilung und Schaden zählen je ihre eigene Zahl GCDs bei gemeinsamem Ende, und das Fenster der Heilung
+    ließ den GCD für das Eintreffen aus (K15, *Vorlauf des Auffüllens*); Verweis berichtigt, das gemeinsame Fenster
+    offen mit Preis.
+- *Niedrig:*
+  - Deutsche Namen: Umbral-Armband → Schattenarmreif (`XBMItem` 34), Schwarze Kapuze → Dunkelkapuze (26),
+    Tonikum-Futter → Stimulanztrunk-Simulakrum (175), Magnum-Wasser → Weihwasser-Simulakrum (163).
+  - Weihwasser-Simulakrum gibt bei einer Tötung Rehabilitation, kein High Wire (`XBMItem` 163).
+  - K1 verglich Art 4 (`AttackType` 射) gegen die magische Abwehr, Regel 6 führt sie als physisch; auf physisch
+    gefasst, ob das Spiel sie so rechnet, als unbelegt.
+  - Tötungsstapel: 15 % von 18 % sind 2,7 %, nicht „rund 2 %“ (beide Stellen).
+  - K3, Zeit bis zum Fall: Die Formel ergab LP, keine Zeit; Schaden je Sekunde ohne Zuschlag ergänzt, damit der
+    Zuschlag einmal zählt.
+  - K1 im Strategieteil zählte nur Dressur und Entfesseln; auf alle Quellen gestellt („K1 über alle Schadensquellen“).
+  - K1, Gegenthese 2: „in jedem Brett, das einen hiebschwachen Gegner führt“ braucht einen zweiten Gegner derselben
+    Abwehrstufe; Störgrößen (Krit, Stärkungen) als Gegenthese 3, offen mit Preis.
+  - Regel 8: Auto-remedy heilt den nächsten Zustand, auch einen harmlosen; Preis ergänzt.
+  - Ungezähmte Mittel auf einen gefeiten Begleiter: nicht genommen, unbelegt ob der Zustand das Ziel trifft; Preis und
+    Messweg ergänzt.
+  - Regel 12: „jedes Mittel, das dir einen Status gibt“ schloss Schutz-, Heil- und Resistenzmittel ein; auf die Art
+    Stärkung aus *Welche* gefasst.
+- *Verworfen:* „mit ihm endet der Kampf“ (Zeitpunkt im Kampf) – die Stelle sagt heute, dass mit dem Hauptgegner nur
+  seine Gerufenen verschwinden und wer von Beginn an kämpft danach selbst fällt (K3, Gegenthese 3, gemessen am 02., 06.
+  und 14.12.2026); der Bericht zitierte einen älteren Stand.
+- *Für Schritt 3 vorgemerkt:* ob K8 unter einem Gegenstandsbonus im Endkampf Schaden, Stärkung und übrige Heilung
+  zurückhält; womit der Wurf für den Begleiter eine unbekannte Restzeit zählt; welches Mittel Regel 6 ohne angekündigte
+  Art nimmt; welche Marke Regel 7 rechnet; mit welcher Abwehr K1 Art 4 vergleicht; die Formel von K3; welche Mittel
+  Regel 12 nimmt; wie die Endfenster ihre GCDs zählen; ob K1 kritische Treffer ausnimmt.
+- *Quellen, am 17.12.2026 selbst gelesen:* Konzept 21 (die genannten Abschnitte, K15 „Kein Gegenstand“,
+  „Sammelleidenschaft“, „Was am Ende zählt“, *Vorlauf des Auffüllens*, *Unversehrte Bestien*, K3 Gegenthese 3); xivapi
+  v2 `XBMItem` 18, 19, 26, 33, 34, 72, 105, 109, 111, 141, 163, 175 (englisch, die Namen deutsch), `AttackType`
+  (englisch und deutsch, nur japanische Namen); `archive.py show` A973, A1012; `git log -S` zu den berichtigten
+  Stellen (088616802, e4dbac44b, 602be9740, 26ee16ae1, 1b69d0691, 5a3fde2bd).
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

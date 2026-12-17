@@ -125,8 +125,9 @@ Riesenwurm (E); Blitz Kobalos, Gespenst, Adaman-Taimai, Coeurl, Behemoth (D), Co
 Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
 
 *Strategien* (je mit Wirkung im Kampf, Abwägung, Gegenthese; Stand am Ende):
-- *K1 – Schwäche treffen.* Unter den bereiten Hörnern zählt ein Begleiter, dessen Dressur oder Entfesseln die Schwäche
-  der Gegner trifft, um den Zuschlag der Schwäche mehr (B3 rechnet heute Potenz mal Treffer). Den Zuschlag lernt RSR an
+- *K1 – Schwäche treffen.* Unter den bereiten Hörnern zählt ein Begleiter um den Zuschlag der Schwäche mehr, auf den Anteil
+  seines Schadens, dessen Quelle die Schwäche der Gegner trifft – Auto-Angriff, Dressur, Entfesseln (unten, „K1 über
+  alle Schadensquellen“). Den Zuschlag lernt RSR an
   den eigenen Treffern je Brett (unten, „K1, Zuschlag gemessen"); bis zur ersten Messung gilt der Wert aus seinen
   Mitschnitten, +27 % (A582). *Stärke:* der passende Begleiter steht länger draußen. *Schwäche:* ein Brett mit
   gleich verteilten Schwächen gewinnt wenig. *Gegenthese:* Der Zuschlag ist klein, und eine Fläche auf drei Gegner zählt
@@ -2678,7 +2679,9 @@ brauchte").
   - *Gezählt* werden Aktionen mit fester Potenz: einer einfachen im Wirktext (`ActionTooltip.TryPlainPotency`) oder
     Auto-Angriffe (Kategorie Auto-attack). Die Dressuren steigen mit dem TP des Begleiters und bleiben draußen.
   - *Verglichen* wird je Aktion der Schaden auf schwache Gegner mit dem auf andere derselben Abwehrstufe aus dem Blatt
-    (`PhysResistance` bei Hieb, Stich und Schlag, sonst `MagResistance`). So fallen Stärke und Rang des Begleiters und die
+    (`PhysResistance` bei Hieb, Stich, Schlag und Art 4, im Blatt `AttackType` 射, die K8 in Regel 6 wie diese als
+    physisch führt; sonst `MagResistance`. Ob das Spiel Art 4 gegen die physische Abwehr rechnet und ob ein Treffer im
+    Crucible sie trägt, ist unbelegt). So fallen Stärke und Rang des Begleiters und die
     Abwehr der Gegner heraus. Die Abwehr wiegt: Derselbe Auto-Angriff des Schleims traf die Terrormilbe (Stufe 2) mit 57,
     die Seelenlose (Stufe 5) mit 37.
   - Der Zuschlag ist das Mittel der Verhältnisse, gewichtet nach der kleineren Zahl der Treffer.
@@ -2697,7 +2700,9 @@ brauchte").
 - *K1 in der Hornwahl (B3):* Der Wert einer Dressur zählt jeden getroffenen Gegner mit dem Zuschlag auf den Anteil des
   Begleiterschadens, der seine Schwäche trifft („K1 über alle Schadensquellen"). Der passende Begleiter bleibt so
   länger draußen.
-- *K3, Zeit bis zum Fall:* Seine LP geteilt durch eins plus Zuschlag mal Anteil. Der Anteil ist der Teil deines Schadens
+- *K3, Zeit bis zum Fall:* Seine LP geteilt durch deinen Schaden je Sekunde mal (1 + Zuschlag × Anteil). Der Schaden
+  je Sekunde ist der ohne Schwächezuschlag und für alle Gegner derselbe; so zählt der Zuschlag einmal, und in der
+  Reihenfolge entscheiden die LP geteilt durch (1 + Zuschlag × Anteil). Der Anteil ist der Teil deines Schadens
   in diesem Kampf, den Aktionen mit seiner Schwäche brachten. Gemessen, ohne Annahme, wer mehr Schaden macht.
 - *K3 vor der ersten Messung:* Hat noch kein Gegner getroffen, reiht RSR im Crucible nach dem größeren Wert aus Stärke und
   Intelligenz des Blatts geteilt durch die LP. Bei Gleichstand und außerhalb des Crucible gilt: wenigste LP zuerst. Die
@@ -2707,8 +2712,16 @@ brauchte").
   physisch wie magisch.
 - *Gegenthese 2 (Rückfall):* Der Wert von Brett 1 (Stufe 30) gilt auf anderen Brettern nicht. Unbelegt; die Messung des
   Bretts ersetzt ihn, sobald eine Aktion einen schwachen und einen gleich gepanzerten anderen Gegner getroffen hat –
-  deine Äxte tun das in jedem Brett, das einen hiebschwachen Gegner führt. Bis dahin verschiebt ein falscher Wert nur,
+  deine Äxte tun das in jedem Brett, das neben einem hiebschwachen
+  Gegner einen anderen derselben Abwehrstufe führt. Bis dahin verschiebt ein falscher Wert nur,
   welcher Begleiter den langen Einsatz bekommt und welcher Gegner zuerst fällt; Schutz und Heilung wählt B2 vorher.
+- *Gegenthese 3 (Störgrößen):* Das Verhältnis gleicht Stärke, Rang und Abwehr aus, nicht was sich zwischen zwei Treffern
+  ändert: kritische Treffer und zeitweise Schadensstärkungen (Bestien-Stärkungsmittel +30 %, High Wire +10 bis 15 % je
+  Stapel, Guerrilla Tactics +18 %). Treffen sie schwache und andere Gegner ungleich oft, verschieben sie den Zuschlag.
+  Nicht widerlegt. *Offen, mit Preis* (TODO, „Crucible: Schwächezuschlag mit kritischen und gestärkten Treffern
+  gemessen“): Konstruktion: verglichen werden nur Treffer ohne kritischen Treffer und ohne zeitweise Schadensstärkung auf
+  dir oder dem Begleiter. Preis: weniger Paare je Brett, der Rückfall gilt länger; ein falscher Zuschlag verschiebt nur,
+  welcher Begleiter den langen Einsatz bekommt.
 - *Ausgeliefert, und nichts ändert sich?* Wählen die Hörner und das Ziel ohnehin den Schwächentreffer, ändert der Zuschlag
   nichts. Auf Brett 1 änderte er drei Rufe und eine Hornbelegung („Warum neu gefasst"). Fehlt auf einem Brett jedes gleich gepanzerte
   Paar, bleibt der Rückfall; die Zeile zum ersten Messwert fehlt dann.
@@ -2773,7 +2786,9 @@ the fight where it does the most, all of them in the final fight (Crucible only)
   6, 13, 21, 31, 45 mit Seelenlose, Losfrox Tintenklecks, Guttler, Borgny Giftschleuder, Lauda Spruchspalterin (xivapi,
   05.11.2026); die übrigen Unterzeilen sind die Kämpfe davor. Brett-Gegenstände gehen nach dem Lauf verloren, höchstens
   zehn passen ins Inventar (consolegameswiki, „Crucible of the Unbroken", Abschnitt „Ephemeral Items", 05.11.2026). Im
-  Endkampf zählt der Vorrat deshalb nicht mehr.
+  Endkampf zählt der Vorrat deshalb nur noch für die Gegenstandsboni: Sparsamkeit (kein Gegenstand benutzt, 750) und
+  Sammelleidenschaft (zehn gehalten am Ende, 1.000, nicht Brett 1; K15, „Was am Ende zählt“). Ohne Bonus auf dem Spiel
+  ist ein Gegenstand nach dem Endkampf wertlos.
 - *Die Zustände eines Kampfes:* `XBMBattleDetail` führt je Gegner zwei Aktionen (`Unknown2`, `Unknown3` →
   `XBMBattleDetailAction`: Aktion, Status, Zielart, Wirkart als `Unknown0` bis `Unknown3`; Spaltenfolge EXDSchema latest,
   05.11.2026). Über alle Bretter verursachen sie unter anderem Paralysis, Poison, Doom, Petrification, Blind, Confused,
@@ -2781,7 +2796,14 @@ the fight where it does the most, all of them in the final fight (Crucible only)
   (`StatusCategory` 2), der dir die Kontrolle nimmt (`LockActions` oder `LockControl`: Petrification, Hysteria, Nightmare,
   Confused, Devoured, Down for the Count, Stone Curse) oder dessen englischer Wirktext den Tod nennt (Doom, Stone Curse).
   Ob die Bestien-Heilmittelsammlung einen davon heilt, sagt keine Quelle („status ailment", unbelegt).
-- *Wann, einer zur Zeit, in dieser Reihenfolge* (erste Einstellung, außer 12 und 13):
+- *Wann, einer zur Zeit, in dieser Reihenfolge* (erste Einstellung, außer 12 und 13). Solange ein Gegenstandsbonus auf
+  dem Spiel steht und du den Weg bis einschließlich Endkampf trägst, gilt jede Regel nur, wo sie unmittelbare Gefahr
+  abwendet (K15, „Kein Gegenstand“): Heilung unter der Trankschwelle, Mittel gegen Gift und Blindheit, Schutz und
+  Elementschutz gegen einen angekündigten Treffer, der dich unter die Trankschwelle brächte, Heilung und Schutz des
+  Begleiters, der vor dem nächsten Webfenster fiele. Schaden, Stärkung und Heilung, die keiner mehr braucht, gehen dann
+  nicht, auch im Endkampf nicht; die Versicherungen ohne Gefahr (Sand der Zeit, Wiederaufstehen, Auto-Trank gegen einen
+  Endgegner) nur nach K15. Grund: Ein Gegenstand, der keine Gefahr abwendet, bringt weniger als der Bonus; seine Vorgabe
+  vom 14.11.2026 verlangt, immer sicher zu sein und die höchstmögliche Bonuszahl zu bekommen (A806).
   1. Im Kampf unter „Use HP potions below this HP": der Heilgegenstand, der dich mit dem kleinsten Wert wieder über die
      Linie hebt, sonst der größte; bei gleicher Heilung der Heiltrank vor dem Pulver. Dazu, auch über der Linie, die
      Heilung, die keiner mehr braucht (A664, „Über das Brett"); vor beidem gegen einen Boss das Bestien-Ausdauermittel,
@@ -2803,11 +2825,12 @@ the fight where it does the most, all of them in the final fight (Crucible only)
      der Begleiter für „Unversehrte Bestien"; die Heilung, die keiner mehr braucht, A664): Es hebt das Maximum, das die
      Heilung füllen soll (A717). Laden und Weg zählen seinen Anteil wie den eines Heilgegenstands, weil Regel 1 ihn nimmt.
      *Im Kampf (21.11.2026, Brett 3):* Nach Kampf 15 stand er bei 34 %; der Laden auf Zug 3 nannte „no way is safe", ein
-     Kampf kostete ihn im Mittel 51 %, und er empfahl für 1190 von 1500 Marken die Genji-Handschuhe (Tempo ×1,08 auf
-     28 % Auto-Angriffe, rund 2 % weniger Last je Kampf). Heilung bot der Laden nur als Bestien-Ausdauermittel (105) und
+     Kampf kostete ihn im Mittel 51 %, und er empfahl für 1190 von 1500 Marken die Genji-Handschuhe (Schaden +12 %,
+     Lähmungsresistenz +100 %, 10 % Chance auf TP nach einer Kombo; `XBMItem` 19). Heilung bot der Laden nur als Bestien-Ausdauermittel (105) und
      Bestien-Blutsaugerserum (840); RSR zählte keines als Heilung, weil das Ausdauermittel als „mehr maximale LP" mit dem
      Wert null geführt war und K8 es nur gegen einen Boss nahm. Im Elitekampf 16 fiel er von 34 % ohne Heilung auf null.
-     Mit der Regel zählt jedes Ausdauermittel 10 % für 105 Marken – je Marke rund das Zwanzigfache der Handschuhe.
+     Mit der Regel zählt jedes Ausdauermittel als Heilung von 10 % für 105 Marken, und der Laden wiegt es so gegen die
+     Handschuhe.
      *Gegenthese 1 (Reserve für den Boss):* Ein Ausdauermittel unter der Linie fehlt dem Endkampf. Widerlegt, soweit es
      reicht: Unter der Linie entscheidet das Überleben dieses Kampfs, und hebt ein reiner Heiltrank über die Linie, geht
      er vor. *Gegenthese 2 (es hätte ihn nicht gerettet):* 10 % sind 515 von 5.146 LP, bei 55 LP je Sekunde rund 9 s. Für
@@ -2834,8 +2857,12 @@ the fight where it does the most, all of them in the final fight (Crucible only)
      Treffer, der eine Abwehr verlangt (A540). Im Endkampf und in jedem nach Plan geschützten Kampf (K15, „Haushalt bis
      zum Endkampf", Regel 1; A829) auch, sobald ein Gegner dich angreift. Gegen einen
      physischen Treffer (`AttackType` 1 bis 4) das Grimoire der Unantastbarkeit, gegen einen magischen (5) das der
-     Reflexion, sonst oder wenn es fehlt das Bestien-Verhärtungsmittel; nicht, solange Tough Skin, Blink oder Reflect
-     auf dir steht.
+     Reflexion, gegen eine andere Art das Bestien-Verhärtungsmittel. Greift ein Gegner dich an, ohne dass eine Art
+     angekündigt ist, gilt der Angriff im Endkampf als physisch (Auto-Angriffe sind physisch; Fall A908: das Grimoire
+     lag in vier von acht Läufen bis zum Ende), also das Grimoire der Unantastbarkeit; in einem geplanten Kampf davor das
+     Bestien-Verhärtungsmittel, und das Grimoire wartet dort auf den angekündigten Treffer, weil sonst Auto-Angriffe
+     seine fünf Ladungen nehmen (K15, „Kein Gegenstand“). Fehlt das passende Mittel, das Bestien-Verhärtungsmittel.
+     Nicht, solange Tough Skin, Blink oder Reflect auf dir steht.
   7. Für deinen Begleiter zuerst Heilung (A577; seine Meldung vom 05.11.2026: im Kampf kein Gegenstand, der die Begleiter
      heilt – die Einstellung verspricht „keep you and your familiar alive"): Hält er nicht mehr LP als er bis zum nächsten
      Webfenster verlieren kann – der größte Treffer, den er in diesem Kampf nahm (dasselbe Maß wie K9), und, solange die
@@ -2846,9 +2873,13 @@ the fight where it does the most, all of them in the final fight (Crucible only)
      der Begleiter steht am Gegner. Nie der letzte Heilgegenstand: Er bleibt dir, denn deine LP sind der Lauf, seine ein
      Horn. Danach derselbe Schutz wie in 6 gegen einen angekündigten Treffer auf ihn, wenn er nicht mehr LP hält als
      er bis zum nächsten Webfenster verlieren kann; im Endkampf gegen jeden angekündigten Treffer auf ihn.
-     *Warum der Verlust je Sekunde* (A642): Halten ihn vier Gegner mit je 100 alle 3 s, verliert er rund 130 LP je
-     Sekunde; sein größter Treffer bleibt 100, und bei 400 LP fiele er im nächsten GCD, ohne dass der größte Treffer es
-     anzeigt. Herausfordern liest dieselbe Rate schon (K9); bleibt es aus, weil du das Fenster nicht hieltest, ist der
+     *Warum der Verlust je Sekunde* (A642): Halten ihn vier Gegner mit je 100 alle 3 s, verliert er rund 133 LP je
+     Sekunde, über einen GCD von 2,5 s rund 333; sein größter Treffer bleibt 100, und bei 300 LP fiele er im nächsten
+     GCD, ohne dass der größte Treffer es anzeigt. *Offen, mit Preis* (TODO, „Crucible: Trankmarke des Begleiters ohne
+     zusammenfallende Treffer mehrerer Angreifer“): Bei 400 LP liegt er über beiden Maßen; schlagen alle vier im selben
+     Vorlauf zu, fällt er doch, denn jeder trifft darin höchstens einmal (Abstand 3 s gegen 2,5 s), zusammen 400.
+     Konstruktion: Die Marke nimmt dazu die Summe der größten Einzeltreffer aller Angreifer, deren Schlagabstand länger
+     ist als der Vorlauf. Preis: Wo sich die Treffer verteilen, geht der Trank früher als nötig, ein Trank je Fall. Herausfordern liest dieselbe Rate schon (K9); bleibt es aus, weil du das Fenster nicht hieltest, ist der
      Trank der Rest. Eine Rechnung, nicht gemessen; auf Brett 1 fiel kein Begleiter.
      *Vor dem ersten Treffer im Kampf* (A658): die Marke ist der größte Einzeltreffer, den ein Begleiter auf diesem
      Brett nahm, solange er in diesem Kampf noch keinen nahm; erst ohne jede Messung auf dem Brett „Use HP potions below
@@ -2878,15 +2909,20 @@ the fight where it does the most, all of them in the final fight (Crucible only)
      widerlegt; das Maß lernt mit jedem Treffer dazu, und der Schutz danach greift bei angekündigten Treffern.
   8. Gegen die Zustände des Kampfes, sobald er erkannt ist und das Blatt für einen seiner Gegner einen gefährlichen
      Status führt: zuerst das Serum, dessen Text diesen Status nennt (je Status einmal im Kampf), sonst die
-     Bestien-Heilmittelsammlung, solange kein Auto-remedy steht.
+     Bestien-Heilmittelsammlung, solange kein Auto-remedy steht. Auto-remedy heilt nach seinem Wirktext den nächsten
+     Zustand, auch einen harmlosen; führt der Kampf daneben harmlose Zustände (Heavy, Blind, Gift), kann es vor dem
+     gefährlichen verbraucht sein, und die nächste Sammlung geht erst, wenn der Status fehlt. Preis: eine
+     Heilmittelsammlung je vorher geheiltem Zustand; ob Heavy oder Blind als Zustand in diesem Sinn zählen, ist unbelegt.
   9. Gegen einen Treffer mit Element: Ist ein Treffer auf dich angekündigt (wie 6) oder erreicht dich ein Flächentreffer
      (`DataCenter.AreaHitReachesPlayer`), und trägt ein laufender Cast dabei ein Element (`CrucibleBoard.ElementsOf`,
      wie K1), das Resistenzmittel dieses Elements mit der höheren Chance, solange sein Status nicht steht. Es wirkt
      15 s, der Cast landet innerhalb seiner Wirkzeit.
   10. Ist dein Begleiter versteinert (ein Status mit „Petrification" im englischen Namen), die Bestien-Goldnadel auf ihn.
   11. Gegen einen Gegner mit Boss-Symbol, solange kein Liquid Constitution steht, das Bestien-Ausdauermittel auf dich.
-  12. Stärkung (zweite Einstellung), nur im Endkampf: jedes Mittel, das dir einen Status gibt („Grants … to self"),
-      solange er nicht steht, auf dich. Eines, das den magischen Schaden steigert („Increases magic damage dealt",
+  12. Stärkung (zweite Einstellung), nur im Endkampf: jedes Mittel der Art Stärkung (*Welche*: Bestien-Stärkungs-, -Zauber-,
+      -Aufbraus-, -Wendigkeits-, -Verkürzungs- und -Flinkheitsmittel, Bestien-Feder, Bestien-Blutsaugerserum, dazu die
+      ungezähmten Mittel), solange sein Status nicht steht, auf dich. Schutz-, Heil- und Resistenzmittel geben dir
+      ebenfalls einen Status, folgen aber ihren eigenen Regeln (1, 5, 6, 8, 9). Eines, das den magischen Schaden steigert („Increases magic damage dealt",
       Bestien-Zaubermittel, 15 s), geht, solange du einen Schadensgegenstand hältst, erst unmittelbar vor ihm: wenn einer
       jetzt ginge (13), kommt zuerst das Mittel, im nächsten Zug der Gegenstand („Synergien", A665). Außerhalb des
       Endkampfs bleiben sie liegen: Ihr Wert für einen späteren Kampf ist nicht bekannt (K11), im Endkampf ist er null.
@@ -2916,10 +2952,12 @@ the fight where it does the most, all of them in the final fight (Crucible only)
      *Grund:* Sicherheit vor Schaden: Potenz auf einen harmlosen Gegner erspart keine LP, und deine LP tragen von Kampf zu
      Kampf bis zur Rast. Die Annahme dahinter: Ein Kampf kostet dich im Verhältnis zu den Gegner-LP, die du noch abtragen
      musst – nimmt der Gegenstand ein Drittel davon, endet der Kampf um ein Drittel früher. *Im Kampf (Rechenbeispiel; welche
-     Last zum Milbenkampf gehört und die LP des Endkampfs sind nicht gemessen):* Kostet der Milbenkampf 18 % und nimmt ein
+     Last zum Milbenkampf gehört, ist nicht gemessen):* Kostet der Milbenkampf 18 % und nimmt ein
      Reißzahn dort drei Schattenmilben (je 522 LP) und einen Teil der Terrormilbe – angenommen zwei Fünftel der Gegner-LP –,
-     erspart er rund 7 % deiner LP; nimmt er im Endkampf (35 %) ein Fünfzigstel der Gegner-LP, unter 1 %. Er geht im
-     Milbenkampf; nach Potenz wartete er auf den Endkampf. *Gegenthesen:* (1) Die gelernte Last ist die schwerste, nicht die übliche; ein
+     erspart er 7,2 % deiner LP. Im Endkampf von Brett 1 (35 %; Seelenlose 19.600 LP, drei Sukkubi je 1.700 bis 2.000,
+     zusammen rund 25.150) trifft er ohne Schwächezuschlag mit rund 1.200 (2.000 Potenz mal 0,57 bis 0,6): allein auf
+     die Seelenlose rund ein Zwanzigstel der Gegner-LP, 1,7 %; auf sie und die drei Sukkubi bis rund ein Fünftel, 6,7 %.
+     Er geht im Milbenkampf, im zweiten Fall knapp; nach Potenz wartete er auf den Endkampf. *Gegenthesen:* (1) Die gelernte Last ist die schwerste, nicht die übliche; ein
      anstehender Kampf wirkt so schwerer als jetzt. Gleich für alle Kämpfe; im eigenen Kampf zieht RSR das schon Erlittene
      ab. Preis: Ein Gegenstand wartet eher, als dass er zu früh geht – im Endkampf geht er ohnehin. (2) Die Last folgt nicht
      den Gegner-LP (ein harmloser Boss mit vielen LP, gefährliche kleine Zusatzgegner). Dann zählt ein Treffer auf die
@@ -2932,20 +2970,27 @@ the fight where it does the most, all of them in the final fight (Crucible only)
   sollte besser über alle kämpfe eines bretts hinweg genutzt werden, so dass möglichst das zum letzten kampf am besten
   passende dort genutzt wird, das andere vorher in den kämpfen, wo es am ehesten passt"; „synergieeffekte der items prüfen
   und optimieren"; „sich immer auf die summe der anstehenden kämpfe ausrichten". Was nach dem Endkampf übrig ist, ist
-  wertlos (oben). Es gilt:
+  wertlos, außer für die Gegenstandsboni (*Der Endkampf*). Es gilt:
   - *Heilung, die keiner mehr braucht (zu 1):* Liegt die Heilung, die du hältst, über dem, was die anstehenden Kämpfe dich
     kosten können – die Summe auf dem schwersten Weg bis einschließlich Endkampf, jeder Kampf mit seiner Last je Kampf
     (K10 Campsite), ein ungelernter so schwer wie dein schwerster gemessener, dazu was dir jetzt fehlt –, ist der Rest
     übrig. Davon geht im Kampf der größte Heilgegenstand, der dich nicht überheilt (dir fehlt mindestens, was er heilt),
     auch über deiner Trank-Linie. Grund: Ein Trank heilt früh, was er spät heilt, solange er nicht überheilt; früh hält er
     dich höher gegen den nächsten großen Treffer. Im Endkampf ist alles übrig, geht aber erst im Fenster vor seinem Ende
-    (ein GCD je gehaltenem Heilgegenstand, A908): Dort zählen die LP am Ende, und ein früh getrunkener Trank hebt die LP, die
+    (*Vorlauf des Auffüllens*, K15: ein GCD je gehaltenem Heilgegenstand und einer für das Eintreffen, A908): Dort zählen die LP am Ende, und ein früh getrunkener Trank hebt die LP, die
     die Heilung der Begleiter danach überheilt (A1011, P5; 05.12.2026, Lauf 2: 2 s nach Beginn getrunken, Ende bei 78 %).
     Das Warten gilt nur, solange deine LP minus der schwersten gemessenen Last dieses Kampfes (`LoadNow`, sonst der
     schwerste je gemessene Kampf) über deiner Trank-Linie liegen und kein Treffer auf dich angekündigt ist; sonst geht
     ohne Warten der größte Trank, der nicht überheilt (A1012: Regel 1 sieht nur die LP jetzt, keinen
     angekündigten Treffer, und der Wegtest rechnet die gehaltene Heilung als verfügbar). Unter der Trank-Linie heilt
-    Regel 1 auch im Endkampf sofort.
+    Regel 1 auch im Endkampf sofort. *Offen, mit Preis* (TODO, „Crucible: Endfenster für Heilung, Schaden und Stärkung
+    zählt je Art getrennt“): Das Fenster der Heilung und das der Schadens- und Stärkungsgegenstände (13) zählen je nur
+    ihre eigenen Gegenstände, enden aber am selben Kampfende und teilen dieselben GCDs [Schätzung: ein Gegenstand je
+    GCD, wie beide Fenster rechnen]. Hält er drei Heil- und drei Schadensgegenstände, beginnen beide rund vier GCDs vor
+    dem Ende; die Heilung kommt in der Reihenfolge zuerst, und Schadensgegenstände verfallen. Konstruktion: ein
+    gemeinsames Endfenster mit so vielen GCDs, wie Heil-, Schadens- und Stärkungsgegenstände zusammen gehalten werden,
+    plus einem für das Eintreffen; darin zuerst Stärkung und Schaden, die Heilung zuletzt, weil sie in den LP am Ende
+    zählt. Preis: Das Fenster beginnt früher; ein Treffer danach senkt LP, die schon aufgefüllt waren.
   - *Schaden dorthin, wo er am meisten bringt (zu 13):* Jeder Schadensgegenstand hat in jedem Kampf einen Wert –
     Potenz mal der Summe über die getroffenen Gegner aus eins plus Schwächezuschlag. Im laufenden Kampf zählt, wen er jetzt
     trifft; in einem anstehenden Kampf (`CrucibleRoute.BattlesAhead`, der Endkampf eingeschlossen) jede Gegnerart, die
@@ -2978,7 +3023,7 @@ the fight where it does the most, all of them in the final fight (Crucible only)
     der noch kommen kann, und ohne den Vergleich mit dem besten anstehenden Kampf –, wenn die Gegner in seiner Reichweite,
     die deinen Begleiter angreifen, ihn schneller töten, als sie selbst fallen – seine LP geteilt durch ihren gemessenen
     Schadensstrom (`EnemyDanger.Rate`, je Gegner) liegt unter der längsten Restzeit dieser Gegner (unbekannt zählt als
-    länger) –, und wenn der Wurf so viele von ihnen tötet (gemessener Schaden je Potenz gegen ihre LP), dass der
+    ein GCD, *Grenzen*) –, und wenn der Wurf so viele von ihnen tötet (gemessener Schaden je Potenz gegen ihre LP), dass der
     Begleiter die übrigen überlebt. Ein Gegenstand mit Rückstoß folgt weiter seiner eigenen Regel. Grund für die zweite
     Bedingung (A1012): Hält der Begleiter einen Boss, ist die erste fast immer wahr; ein Wurf auf den Boss
     allein rettet ihn nicht und kostet den Gegenstand.
@@ -2994,7 +3039,12 @@ the fight where it does the most, all of them in the final fight (Crucible only)
       Strom ist `EnemyDanger.Rate` (Schaden auf die Gruppe samt Heilgewinn); er überschätzt den Strom auf den Begleiter
       eher, Preis: ein Wurf zu früh. Solange ein Gegenstandsbonus steht und der Weg getragen ist, wirft K8 keinen
       Schadensgegenstand (`NonSafetyItemsGo`), auch nicht für den Begleiter: Sparsamkeit oder Sammelleidenschaft
-      (750 bis 1.000 Punkte) wiegen mehr als die 250 für Keine Verluste.
+      (750 bis 1.000 Punkte) wiegen mehr als die 250 für Keine Verluste. *Offen, mit Preis* (TODO, „Crucible: Wurf für
+      den fallenden Begleiter unter Gegenstandsbonus anders gewogen als sein Trank“): Ein Trank für denselben Begleiter
+      geht unter dem Bonus als unmittelbare Gefahr (K15, „Kein Gegenstand“), und der Fall kostet mehr als 250
+      (*Bilanz*). Konstruktion: Rettet der Wurf ihn (beide Bedingungen oben), gilt er wie seine Heilung als unmittelbare
+      Gefahr und geht auch unter dem Bonus. Preis: 750 oder 1.000 Punkte je Wurf, auch wo das Horn der Rückkehr ihn
+      später mit voller LP zurückbrächte.
     - *SWOT:*
       - (A) stärkt jeden Wurf früher, schwächt ihn um jeden Gegner, der noch käme. Fast immer greift jemand an, A hebt
         das Warten also fast überall auf (Bedrohung: der Wert gegen Rudel, A665).
@@ -3004,8 +3054,9 @@ the fight where it does the most, all of them in the final fight (Crucible only)
       - (C) rettet den Begleiter, nimmt dir aber den letzten Trank; deine LP sind der Lauf. Verworfen.
       - (D) kam am 05.12. zu spät: Die LP-Sprünge vor dem Eindreschen lagen unter 400 [Schätzung aus den LP-Sprüngen im
         Mitschnitt], das Eindreschen bei rund 570. Bleibt als Gegenstand von K9.
-    - *Bilanz:* Ein gefallener Begleiter kostet auf Brett 3 250 Punkte (Keine Verluste gegen Minimale Verluste III) und
-      fehlt für den Rest des Bretts; ein früher Wurf kostet höchstens den Unterschied zum besten späteren Ziel. B
+    - *Bilanz:* Ein gefallener Begleiter kostet auf Brett 3 250 Punkte (Keine Verluste gegen Minimale Verluste III),
+      dazu Unversehrte Bestien (1.000), solange er nicht mit voller LP zurückkehrt (ein gefallener zählt mit 0, K15),
+      und fehlt für den Rest des Bretts; ein früher Wurf kostet höchstens den Unterschied zum besten späteren Ziel. B
       überwiegt.
     - *Gegenthese:* Der Begleiter hält die Gegner auch ohne den Wurf, bis du sie tötest. Widerlegt am Mitschnitt: Der
       Strom der drei Ebenbilder lag bei rund 150 LP/s (je 41 bis 59 LP/s laut Spur, „targeting by danger“) gegen 1.787
@@ -3054,15 +3105,17 @@ the fight where it does the most, all of them in the final fight (Crucible only)
     - *Auslöser an Ausrüstung und Futter:* bei kritischem Treffer (Bestienmesser, Donnerrüstung, Bananen-, Zitronen-,
       Tarantel-Simulakrum u. a.), beim Ausweichen (Ninja-Gewand, Kopfsalat-Simulakrum), beim Blocken (Windschild,
       Schützender Schild), bei erlittenem Schaden (Engelsrobe, Trugweste, Rosenrüstung u. a.), bei einer Tötung (Dämonische
-      Rüstung; Stimulanztrunk- und Weihwasser-Simulakrum: High Wire bis vier Stapel, je +10 bis 15 % Schaden und −5 bis
-      8 % erlittener Schaden, 60 bis 180 s), bei einer Kombo mit Begleiterfertigkeit (Stimulanzöl-Simulakrum). Die
+      Rüstung und Stimulanztrunk-Simulakrum: High Wire bis vier Stapel, je +10 bis 15 % Schaden und −5 bis
+      8 % erlittener Schaden, 60 bis 180 s; Weihwasser-Simulakrum: Rehabilitation, 3 % der maximalen LP in Abständen,
+      6 s, bis acht Stapel), bei einer Kombo mit Begleiterfertigkeit (Stimulanzöl-Simulakrum). Die
       Stärkungen der kritischen Trefferquote und des Ausweichens tragen die ersten beiden; sie gehen im Endkampf zu
       Beginn und wirken so am längsten – keine Änderung. Tötungsstapel machen schwache Gegner wertvoll: Ein
       Flächengegenstand, der drei Schattenmilben tötet, gibt mit Dämonischer Rüstung drei Stapel High Wire (je −5 %
-      erlittener Schaden, +10 % Schaden, 180 s, bis vier; Tonikum-Futter für den Begleiter je −8 %, 60 s), Magnum-Wasser
-      dem Begleiter Regeneration. *Bewertet (A672):* Ein Stapel ist Schutz über die Zeit nach der Tötung; Wert (13) zählt
+      erlittener Schaden, +10 % Schaden, 180 s, bis vier; Stimulanztrunk-Simulakrum für den Begleiter je −8 %, 60 s),
+      Weihwasser-Simulakrum dem Begleiter Rehabilitation. *Bewertet (A672):* Ein Stapel ist Schutz über die Zeit nach der Tötung; Wert (13) zählt
       Potenz, Zielwahl (K3) Gefahr je Sekunde bis zum Fall – keine der beiden misst ihn. Auf Brett 1 brächten drei Milben
-      auf einmal −15 % für den Rest eines Kampfes, der 4 bis 18 % deiner LP kostete: höchstens rund 2 % je Kampf. *Was gilt
+      auf einmal −15 % für den Rest eines Kampfes, der 4 bis 18 % deiner LP kostete: höchstens 2,7 % je Kampf (15 % von 18 %), weniger, weil die Stapel
+      erst nach der Tötung wirken. *Was gilt
       (A677):* Trägst du Ausrüstung, die bei einer Tötung einen Stapel gibt, der erlittenen Schaden senkt („Grants one
       stack of … upon defeating an enemy", Wirkung „reduces damage taken by …%", „Maximum Stacks"), zählt ein
       Schadensgegenstand, der Gegner tötet, in ersparter Last (Schritt 13) dazu, was die Stapel dir im Rest des Kampfes
@@ -3073,10 +3126,10 @@ the fight where it does the most, all of them in the final fight (Crucible only)
       nicht. Verglichen wird mit den Stapeln im Bild, bevor der Gegner als gefallen gesehen wurde (A719): Kommt der
       Stapel im selben Bild wie der Fall – in welcher Reihenfolge das Spiel beides meldet, sagt keine Quelle –, stand er
       sonst schon im Vergleichswert, und die Messung schloss für die ganze Sitzung auf „zählt nicht". Bis zur ersten
-      Messung der Sitzung zählen sie nicht. Futter für den Begleiter (Tonikum) senkt seinen Schaden,
+      Messung der Sitzung zählen sie nicht. Futter für den Begleiter (Stimulanztrunk-Simulakrum) senkt seinen Schaden,
       nicht deine Last, und zählt hier nicht. *Gegenthese A677-1:* Eine andere Tötung im selben GCD – dein Schlag, dein
       Begleiter – hebt die Stapel, und die Messung schließt zu Unrecht auf „zählt". Preis: die Stapel eines Gegenstands zu
-      Unrecht gezählt, höchstens die Senkung mal der Restlast (oben: auf Brett 1 rund 2 % je Kampf). *Ausgeliefert, und
+      Unrecht gezählt, höchstens die Senkung mal der Restlast (oben: auf Brett 1 höchstens 2,7 % je Kampf). *Ausgeliefert, und
       nichts ändert sich?* Ohne diese Ausrüstung, ohne gelernte Last (dann gilt die Potenz) und bis zur ersten Messung.
     - *Rast und Futter:* Ein ruhender Begleiter verliert sein Futter, mit Lilien-Simulakrum nicht; mit
       Lassi-Simulakrum füllt ihn die Rast ganz. Die Campsite wählt danach (K10, „Futter an der Rast", A669). Arzneibeutel:
@@ -3108,16 +3161,23 @@ the fight where it does the most, all of them in the final fight (Crucible only)
       Zustand auf: Betäubung 15 s, Nightmare 30 s („Troubled sleep is preventing the execution of actions", Status 5383),
       Versteinerung 15 s, Blind 30 s, Pollen 180 s (Schaden über Zeit, Status 1507). RSR liest sie wie das gezähmte Mittel
       – Stärkung, bei Konstitution maximale LP – und nimmt sie nur, solange getragene Ausrüstung dich gegen genau diesen
-      Zustand feit („… Resistance +100%"): Umbral-Armband gegen Betäubung, Rote Schleife gegen Versteinerung und Blind,
-      Silberrandbinokel gegen Blind. Gegen Nightmare und Pollen feit keine Ausrüstung (Schwarze Kapuze schützt vor Schlaf;
+      Zustand feit („… Resistance +100%"): Schattenarmreif gegen Betäubung, Rote Schleife gegen Versteinerung und Blind,
+      Silberrandbinokel gegen Blind. Gegen Nightmare und Pollen feit keine Ausrüstung (Dunkelkapuze schützt vor Schlaf;
       ob das Nightmare deckt, ist unbelegt – RSR nimmt es nicht an); diese beiden nimmt RSR nie. Ein Serum zählt nicht als
       Schutz: Welchen Status es dir gibt und ob er steht, liest RSR nicht. Grund: K8 nimmt nie einen Gegenstand, der dir
       einen Zustand zufügt; mit der Resistenz kommt der Zustand nicht an, und das Mittel ist das stärkere ohne Preis.
+      Auf den Begleiter nimmt RSR sie nicht, auch wenn sein Futter ihn gegen den Zustand feit: Ob der Zustand das Ziel des
+      Mittels trifft oder immer dich, sagt der Wirktext nicht (unbelegt). Preis: Ein stärkeres Mittel bleibt liegen, wo
+      ein gefeiter Begleiter es ohne Zustand nähme. Messweg: ein Mittel auf einen gefeiten Begleiter und der Status
+      danach auf dir.
       *Gegenthese A673-1 (+100 % nicht immun):* Hält die Resistenz den Zustand nicht immer ab, trifft er dich doch.
       Teilweise widerlegt: Der Laden zählt dieselbe Resistenz als Schutz gegen tödliche Zustände (Schritt 2), das Spiel
       nennt sie „+100%"; Preis: ein Zustand, falls doch nicht – eine Betäubung von 15 s im Endkampf.
-    - *Punkte:* „Habitual Horder" (zehn Gegenstände am Ende, 1.000 Punkte) steht gegen „nichts verfällt"; seine Meldung
-      gilt der Nutzung, Punkte nannte er nicht – RSR richtet sich nach der Nutzung.
+    - *Punkte:* Sammelleidenschaft („Habitual Horder", zehn Gegenstände am Ende, 1.000, nicht Brett 1) und Sparsamkeit
+      (750) gehen der Nutzung vor, solange du den Weg trägst; erst ohne Bonus gilt, dass nichts verfallen soll (seine
+      Meldung vom 07.11.2026, A664). Grund: seine Vorgabe vom 14.11.2026, immer sicher zu sein und die höchstmögliche
+      Bonuszahl zu bekommen (A806); ein Gegenstand, der keine Gefahr abwendet, bringt weniger als der Bonus (K15, „Kein
+      Gegenstand“).
     - *Gegenthese A666-1 (Flinkheitsmittel früh):* Geht es mit dem Grimoire in einem frühen Kampf, fehlt es im Endkampf
       (Bewegung +20 %, Ausweichen +5 %, Giftresistenz). Nicht widerlegt; drei Blink oder ein Auto-potion, das bleibt,
       wiegen in dem Kampf, in dem sie gebraucht werden, mehr als Bewegung im Endkampf – Preis benannt. *Gegenthese
