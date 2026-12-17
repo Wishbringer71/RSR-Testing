@@ -49,7 +49,7 @@ wäre.
 
 **Das Maß für „unnötig" auf Stufe 3 ist die Größe des Treffers, nicht das Gefühl.** Vorgabe des
 Auftraggebers, ausgeschrieben in `08-mitigation-synergy.md` („Die Antwort auf einen eingehenden
-Treffer"): Gesucht ist Deckung in Höhe des Treffers, gemessen am schwächsten Mitglied. Ein Zehn-
+Treffer"): Gesucht ist Deckung in Höhe des Treffers, gemessen an dem, den er trifft: bei einem Flächentreffer am schwächsten Mitglied (Konzept 08), bei einem Tankbuster am Tank. Ein Zehn-
 Prozent-Tick rechtfertigt keine große Barriere, ein Treffer oberhalb der vollen Gesundheit dagegen
 Barriere **und** Minderung zusammen. Stufe 1 bleibt davon unberührt: Wo das Überleben in Frage steht,
 entscheidet nicht die Sparsamkeit.
@@ -93,7 +93,7 @@ helfen (Abschnitt „Hilfe für das Ziel eines Tankbusters", A373); Damage Deale
     Trash-Zauber auf den Tank, und der Rest der Abwehr ist für die Schläge der anderen. Das Protokoll schreibt „(known
     only as a cast at you, nothing else held)". Der Text von „Spend only the mitigation a measured tankbuster needs"
     nennt es.
-  - Dazu ein solcher Cast, der auf kein anderes Gruppenmitglied gerichtet ist – auf den Wirkenden selbst, auf den
+  - Dazu ein Cast eines gelisteten oder gemessenen Tankbusters, der auf kein anderes Gruppenmitglied gerichtet ist – auf den Wirkenden selbst, auf den
     Boden –, während ein Tankbuster-Marker auf ihm steht, der nicht als falsifiziert gelernt ist (A308). Viele Kämpfe
     markieren den Tank und lassen Boss oder Helfer ohne Ziel wirken. Einmal ihm zugerechnet, bleibt der Cast seiner,
     solange er läuft, auch wenn der Marker die Warteschlange verlassen hat; ein neuer Cast derselben Aktion (Wirkzeit
@@ -174,7 +174,11 @@ Wirken zurück, wenn die Deckung über jedes Wirken reicht.
    werden können – auch eines mit einem eben abgelehnten Glied.
 2. Steht eine Unverwundbarkeit über H_I oder ist sie für c gedrückt, geht für c keine Minderung mehr hinaus (Z1), auch
    nicht vom Plan selbst und auch ohne „Spend only …" (seine Präzisierung zu „alles"). Holmgang und Totenerweckung
-   eingeschlossen; wie viele LP nach ihrem Ende bleiben, rechnet der Plan nicht.
+   eingeschlossen; wie viele LP nach ihrem Ende bleiben, rechnet der Plan nicht. Für Totenerweckung steht das gegen
+   die Rangordnung („Rangordnung“, Living Dead): Hält der Plan unter ihr ein Bündel zurück, das den Treffer überstünde,
+   fällt der Tank auf 0 und lebt nur weiter, wenn er in 10 s Heilung in Höhe seiner vollen maximalen LP aufnimmt
+   (Wirktext 3638: „If this amount is not restored, you will be KO'd.“). Seine Präzisierung nennt den Fall einer
+   Totenerweckung, die aus anderem Grund schon steht, nicht (*Offen*, TODO, „Totenerweckung als Deckung: Bündel zurückgehalten, Walking Dead in Kauf genommen“).
 3. Das Zurückhalten trifft nie Heilung, Hilfe für andere, nach außen wirkende Flächenabwehr oder das Befohlene; ein
    Befehl gibt nur sich selbst frei.
 4. Ein Glied von S geht aus keinem Pfad vor seinem Fenster hinaus; fehlt im letzten GCD eines, endet das Zurückhalten.
@@ -187,8 +191,12 @@ Wirken zurück, wenn die Deckung über jedes Wirken reicht.
 1. **Was der Treffer nimmt (P):** die höchste je gemessene ungeminderte Summe dessen, was ein Tank aus einem Cast der
    Aktion nimmt – bei einem Tankbuster aus mehreren Treffern alle zusammen (Konzept 13, „Ein Tankbuster ist der Cast
    samt seiner Treffer", A454) –, als Anteil an deinen maximalen LP, mal jede Minderung, die über H_S steht – deine (gegen seine Schadensart, Dark Mind je Art), die
-   Reflexion des Co-Tanks, Zermürben oder Stumpfsinn auf dem Boss, eine Minderung eines Heilers auf dir – und geteilt
-   durch eine Erhöhung der maximalen LP, die dann steht (`TankbusterTable.PredictedShare`).
+   Reflexion des Co-Tanks, Zermürben oder Stumpfsinn auf dem Gegner, der den Tankbuster wirkt, eine Minderung eines
+   Heilers auf dir – und geteilt durch eine Erhöhung der maximalen LP, die dann steht (`TankbusterTable.PredictedShare`).
+   Wirkt ein Helfer, zählen Debuffs auf dem Boss nicht, und Reflexion ist kein Glied: Ob ein Debuff auf dem Boss den
+   Treffer eines Helfers erreicht, ist unbelegt, und gezählt bekäme der Treffer 10 % weniger, als er nimmt – wie beim
+   Marker ohne Wirken („Ein Marker ohne Wirken“) die sichere Richtung nach „ohne Risiko“ (*Offen*, TODO, „Tankbuster
+   eines Helfers: Debuffs auf dem Boss in der Rechnung“).
 2. **Was du hast (B):** LP jetzt plus die Barrieren, die über H_S stehen; läuft eine vorher ab, zählt keine (die früheste
    entscheidet). Ein großer Heilerschild, der hält, zählt voll – sein Hinweis.
 3. **Was du noch tun kannst:** jede eigene Abwehr, die erlernt, aktiviert und nach ihren eigenen Prüfungen nutzbar ist
@@ -282,11 +290,14 @@ Erhebung noch nicht gesehen hat, zählt als stehend, auch wenn der Status im lau
 
 ### Die Ausführung
 
-- **Zeitpunkt:** jede geplante Minderung, sobald der Einschlag nicht weiter entfernt ist als ihre Wirkdauer weniger
-  einem GCD (`DefensiveValues.DurationOf`), bis zur Frist vor dem Snapshot (Abschnitt „Spielerweite Sperre und Frist").
-  Früher liefe sie vor dem Einschlag ab. Die Unverwundbarkeit ebenso, aber bis zum Ende des Wirkens.
-- **Die Sperrgruppe des Spiels** (eine große Minderung zur Zeit, `RampartStatus`) wird für einen geplanten Druck
-  übergangen: Ob die Minderung beim Einschlag schon steht, hat der Plan selbst gefragt, und die Staffelung ist genau
+- **Zeitpunkt:** jede geplante Minderung ab ihrem Fenster – sobald der letzte Treffer der Serie (H_S) nicht weiter
+  entfernt ist als ihre Wirkdauer (`DefensiveValues.DurationOf`), also bei R ≤ Wirkdauer − GCD − Dauer der Serie; für
+  einen Einzeltreffer ist die Dauer der Serie 0 –, bis zur Frist vor dem Snapshot (Abschnitt „Spielerweite Sperre und
+  Frist"). Früher liefe sie vor dem letzten Treffer ab. Die Unverwundbarkeit ebenso, aber bis zum Ende des Wirkens
+  (H_I, Abschnitt „Die Rechnung").
+- **RSRs Staffelung der großen Minderungen** (eine zur Zeit, über die gemeinsame Statusliste `RampartStatus`) wird
+  für einen geplanten Druck übergangen; das Spiel erlaubt beide zugleich (Rampart in Abklinggruppe 47, Rachsucht,
+  Verdammnis, Nebula in 22, Schattenwall in 21; Blatt `Action`): Ob die Minderung beim Einschlag schon steht, hat der Plan selbst gefragt, und die Staffelung ist genau
   das, was er für einen gemessenen Treffer ersetzt (seine Präzisierung).
 - **Ziel:** jeder geplante Druck geht auf dich (`TargetType.Self`). Steht dieselbe Aktion mit einem Objektziel als
   Befehl in der Warteschlange (Upstream 7.5.6.22: DoActions oder abgefangenes Makro, etwa The Blackest Night auf
@@ -299,8 +310,8 @@ Abgelehnt wird jede eigene Aktion mit Wirktextwert (`DefensiveValues.For` unglei
 freigegeben ist – Minderung, auch je Schadensart (Dark Mind), Barriere, Erhöhung der maximalen LP (Kampfrausch),
 Block (Bulwark), Reflexion um dich –, aus jedem Pfad der Rotation: Einzelabwehr, Notfall, allgemeine Fähigkeiten.
 Freigegeben ist in Z2 ein Glied von S ab seinem Fenster.
-- **Frei bleiben** Hilfe für ein anderes Mitglied, die Heilpfade (Herz des Korunds heilt einen Tank, den Meteoritenfall
-  auf 1 LP setzte; erkannt an einem eigenen Schalter), in der Flächenabwehr, was über dich hinaus wirkt (Reflexion,
+- **Frei bleiben** Hilfe für ein anderes Mitglied, die Heilpfade (Herz des Korunds heilt einen Tank, dessen LP Meteoritenfall
+  gesenkt hat; erkannt an einem eigenen Schalter), in der Flächenabwehr, was über dich hinaus wirkt (Reflexion,
   Abschütteln für einen Raidwide), und was du befiehlst.
 - **Kein Heiler lebt:** Die Reserve entfällt; neben dem Plan geht der Rest mit auf den Tankbuster (Abschnitt „Ohne
   Heiler: den eigenen Tod hinauszögern"). Die Rückhaltung unter einer Unverwundbarkeit bleibt – unter ihr trifft der
@@ -328,7 +339,13 @@ bis das Glied gedrückt ist oder der Plan es nicht mehr braucht (`HelpTakesNeede
   solange deine Unverwundbarkeit vor dem letzten GCD übernehmen kann und du selbst nicht kritisch bist; dann geht die
   Hilfe, der Plan zieht für dich die Unverwundbarkeit, und beide überleben. Kann sie es nicht, behältst du das Glied
   (D3): Dein Glied wirkt gegen einen gemessenen Treffer zu bekanntem Zeitpunkt; den kritischen Stand des anderen
-  können die Heiler bis zu seinem nächsten Treffer noch ändern.
+  können die Heiler bis zu seinem nächsten Treffer noch ändern. Die Übernahme durch deine Unverwundbarkeit, die beim
+  anderen Tank beide überleben lässt, ist für einen kritischen Schadensausteiler nicht gebaut: Er stirbt an einem
+  Treffer, den du mit der Unverwundbarkeit auch überstündest. Die Unterscheidung ist meine Ableitung aus D2 und D3
+  (A267), nicht seine (*Offen, mit Preis*, TODO, „Triage: Übernahme durch die Unverwundbarkeit auch für einen
+  Schadensausteiler“: Konstruktion: kann deine Unverwundbarkeit vor dem letzten GCD übernehmen und bist du nicht
+  kritisch, gewinnt jedes kritische Mitglied; Totenerweckung zählt dabei nicht als Übernahme; Preis: die
+  Unverwundbarkeit, 240 bis 420 s Abklingzeit, fehlt einem späteren Tankbuster).
 - Für einen ungemessenen Tankbuster gilt die Triage des Kriegers (Abschnitt „Krieger: Urimpuls für sich oder Urflackern für andere").
 
 **Abschütteln hebt Glieder auf (K1):** Es hebt Rachsucht, Verdammnis, Urinstinkt, Urimpuls und Kampfrausch auf und kommt
@@ -337,7 +354,8 @@ aus Einzelheilung und Flächenabwehr, die beide vom Zurückhalten frei sind (`WA
 - Ist ein solches Glied gebraucht, hält Abschütteln auch bei Gefahr für die Gruppe zurück, **außer** der gemessene
   Raidwide tötet nach den Zahlen einen Heiler oder mehr als ein Mitglied (D2): Dann kostet er die Gruppe mehr als ein
   toter Tank. Tötet er genau einen Schadensausteiler, bleibt das Glied – ein toter Tank kostet meist den Kampf (Konzept
-  08). Gezählt wird mit dem gemessenen Anteil des Raidwides an den vorhergesagten effektiven LP jedes Mitglieds;
+  08); kann deine Unverwundbarkeit übernehmen, ist der Tank nicht die Alternative (TODO, „Triage: Übernahme durch die
+  Unverwundbarkeit auch für einen Schadensausteiler“). Gezählt wird mit dem gemessenen Anteil des Raidwides an den vorhergesagten effektiven LP jedes Mitglieds;
   Unverwundbare und Tote zählen nicht (`DataCenter.AnnouncedHitKills`).
 
 **Befohlenes Objektziel (K5):** siehe Ausführung, „Ziel".
@@ -402,15 +420,16 @@ Sperre in den letzten GCD reicht, und der Plan zöge die Unverwundbarkeit, wo na
 Ein Druck, der nach dem Snapshot ankäme, unterbleibt; er kostete eine Abklingzeit, ohne den Treffer zu ändern. Endet der Stun nach dem Ende des Wirkens, geht für diesen Treffer nichts hinaus.
 
 **Warum so, und was ausgeschlossen ist:**
-- Vorbeugend vor einem Stun zu drücken scheidet aus: Ein Stun ist nur über ein BossModReborn-Modul vorhersagbar, und
-  dafür gibt es keinen Weg ohne BossModReborn.
+- Vorbeugend vor einem Stun zu drücken geht ohne BossModReborn nicht: Ein Stun ist nur über ein Modul vorhersagbar.
+  Mit Modul wäre ein Druck vor dem Stun möglich; gebaut ist er nicht, und eine Abwägung dafür oder dagegen ist nicht
+  erhoben (*Offen*, TODO, „Tankbuster-Plan: Druck vor einem angesagten Stun“).
 - Die Sperre an `GetActionStatus` zu erkennen scheidet aus: Welche Rückgabe einen Stun meint, ist unbelegt; der Status
   ist belegt und nennt die Restzeit.
 - Ein falsch erkannter Status mit `LockActions`, unter dem Fähigkeiten doch gehen, kostet nichts: keine Ablehnung
   notiert, Neuversuch in jedem Durchlauf. Eine übersehene Sperre lässt das Verhalten ohne Erkennung stehen – sichere Richtung.
 - Die Frist kommt aus der gemessenen Laufzeit, nicht aus einer festen Marge; läge der Snapshot später als belegt,
   unterbliebe sonst ein Druck, der noch gewirkt hätte.
-- Die Abklinggruppe der großen Minderungen und die Frist für die Unverwundbarkeit bleiben unberührt.
+- RSRs Staffelung der großen Minderungen und die Frist für die Unverwundbarkeit bleiben unberührt.
 - Nur Druckplätze ohne die Frist, oder nur die Sperre ohne die Plätze, scheidet aus: Ohne Plätze bliebe nach einem
   späten Stun ein Bündel geplant, das nicht mehr ganz hinausgeht, und der Tank stürbe. Eine Sperre des Glieds für einen
   GCD verdeckte diesen Fall nur zufällig, weil sie die Glieder aus dem Plan nahm.
@@ -476,7 +495,7 @@ Abklingzeit und Gruppe aus den Spieldaten (xivapi, Blatt `Action`, 12.10.2026).
 | GNB | Heart of Stone / Herz des Korunds | −15 % | 7 / 8 | 30/0 | 25, 6 | Kandidat; auf andere Hilfe | ja |
 | GNB | Heart of Light | Gruppe | – | 0/30 | 90, 15 | Gruppenwerkzeug | nein |
 | GNB | Aurora | Regeneration | – | 30/0 | 60, 20 | Heilpfad | nein |
-| GNB | Meteoritenfall | unverwundbar, LP auf 1 | 10 | 0/0 | 360, 25 | Unverwundbarkeit | – |
+| GNB | Meteoritenfall | unverwundbar; LP sinken um 50 % der maximalen (deutscher Wirktext: auf 50 %), seit 7.2 | 10 | 0/0 | 360, 25 | Unverwundbarkeit | – |
 
 **Das Wertemodell** (`DefensiveValue`, öffentlich im Paket): eigene Minderung, Minderung des Gegners physisch und
 magisch, Barriere als Positionswerte; dazu als nicht-positionale Eigenschaften eigene Minderung je Schadensart
@@ -567,7 +586,7 @@ Risiko"; die Neurechnung gibt sie zurück, wenn die Heilung vor dem Ziehen kommt
   Tooltip (A316), sonst ist die Aktion kein Kandidat. Ob Dalamuds Auswertung der synchronisierten Stufe folgt, ist
   nicht belegt; folgt sie nicht, zeigt sie den Wert des Merkmals, und der wird verworfen. Dass gemessene Anteile auf
   der Stufe ihres Inhalts vergleichbar bleiben, ist ein Schluss, nicht gemessen.
-- *Mehrere Wirken auf dich:* geplant wird für das früheste gemessene; zurückgehalten wird dann nichts. Liegen zwei in
+- *Mehrere Wirken auf dich:* geplant wird für das früheste gemessene; zurückgehalten wird dann nichts, außer eine Unverwundbarkeit deckt jedes Wirken (Z1). Liegen zwei in
   einem GCD, deckt ein Minderungsplan nur das erste.
 - *Ein ungemessenes Wirken oder eine frühere BossModReborn-Vorhersage* neben einem gemessenen: Der Plan drückt, hält
   aber nichts zurück.
@@ -715,7 +734,12 @@ In den ersten 5 s eines großen Pulls ist die Zeit unter 30 % gleich (harter Auf
 kostet den Auftakt nichts, weil dort die kurzen Mittel fallen und der Verlauf nach 2,5 s steht. Die Linie, gerechnet im
 Grundfall: 15 % – 3 Tote, 248 s; 30 % – 5 Tote, 180 s; 45 % – 8, 274; 65 % – 13, 355. Je tiefer die Linie, desto mehr
 Abklingzeit bleibt für den Moment, in dem sie gebraucht wird; bei 15 % steht er schon länger tief und der Heiler heilt
-mehr.
+mehr. Die Voreinstellung 30 % ist damit nicht der Wert mit den wenigsten Toten: Gewählt war sie nach der kürzesten Zeit
+unter 30 % (A359, meine Ableitung), und dieses Maß bevorzugt eine Linie bei 30 %, weil eine tiefere den Tank per Bauart
+länger zwischen ihr und 30 % stehen lässt. Nach „Sicherheit der Gruppe geht vor Schaden“ entscheiden die Toten zuerst;
+ob 3 gegen 5 über der Streuung des Modells liegt und ob unter 15 % noch weniger folgen, ist nicht gerechnet (*Offen, mit
+Preis*, TODO, „Pull-Rückhaltung: Linie ab Werk nicht beim Minimum der Toten“: Konstruktion: Linie ab Werk auf dem Wert
+mit den wenigsten Toten, nach Streuung über die Läufe; Preis: der Tank steht länger tief, und der Heiler heilt mehr).
 
 **Bilanz im Kampf.** *Stärke:* Ein Rudel, durch das ihn sein Heiler trägt, kostet keine große Abklingzeit; der
 Wall-to-Wall-Pull danach hat sie. Fällt er schnell, kommt sie, sobald der Verlauf es zeigt, und die zweite ohne Wartezeit
@@ -759,22 +783,26 @@ Rolle:
    Heiler kommt ohne Minderung – meist ein Auto-Angriff; ein Tankbuster öffnet die Abwehr unabhängig davon.
 2. *Eine Minderung auf ihn geht, sobald sie bis zum nächsten fälligen Tankbuster wieder bereit ist*: eine Ladung bleibt
    übrig, oder die Abklingzeit einer Ladung ist vorbei, bevor ihr Fenster vor dem Treffer beginnt (Wirkdauer weniger ein
-   GCD). Sonst wartet sie (`BaseAction`, Ablehnung „KeptForTheNextTankbuster"). Fällig ist der nächste Tankbuster nach
+   GCD weniger der Dauer der Serie, Abschnitt „Die Rechnung“). Sonst wartet sie (`BaseAction`, Ablehnung „KeptForTheNextTankbuster"). Fällig ist der nächste Tankbuster nach
    der Vorhersage von BossModReborn, sonst nach dem Abstand in diesem Kampf: letzter Treffer plus kürzester Abstand, der
    vom Kampfbeginn bis zum ersten eingerechnet (`TankbusterForecast.NextOnPlayerIn`, gefüttert aus `Watcher`). Ohne
    Tankbuster in diesem Kampf ist keiner fällig, und nichts wartet; blieb er zwei Abstände lang aus, gilt der Kampf als
-   weitergegangen (Ausnahme im Register, A361). Öffnet ein Tankbuster selbst die Abwehr – ein bekannter auf ihn oder
+   weitergegangen (Ausnahme im Register, A361). Die Zahl 2 ist eine Setzung ohne Herleitung: zu klein, gibt RSR nach
+   einer Phase ohne Tankbuster die Reserve zu früh frei; zu groß, hält es Minderungen für einen Tankbuster zurück, der
+   nicht mehr kommt (*Offen*, TODO, „Ohne Heiler: Grenze ‚zwei Abstände‘ ohne Herleitung“). Öffnet ein Tankbuster selbst die Abwehr – ein bekannter auf ihn oder
    einen Tank (Marker, Liste, gemessene Tabelle), Vorhersage, sein Befehl (`DataCenter.TankbusterOpensDefence`) –, gilt
    diese Prüfung nicht: Was dann geht, ist für diesen Treffer.
 3. *Tank:* Die große Minderung und Schutzwall warten weder auf den Verlauf (Pull-Rückhaltung) noch auf die feste Staffel;
    sie schließen einander nur über ihren Status aus (`DefenceSpentWithoutHealer` in `StaggeredBigMitigation`).
 4. *Tank, gemessener Tankbuster:* Der Plan drückt sein billigstes Bündel wie sonst; den Rest hält er nicht mehr für den
    nächsten zurück (`HoldDefenceForTankbuster`), er geht über die Einzelabwehr mit auf diesen. Unter einer
-   Unverwundbarkeit über den Treffer bleibt alles zurückgehalten.
+   Unverwundbarkeit über den Treffer bleibt alles zurückgehalten; für Totenerweckung offen (TODO, „Totenerweckung als Deckung: Bündel zurückgehalten, Walking Dead in Kauf genommen“).
 
 Unabhängig davon geht *Holy Sheltron bei voller Eid-Leiste* (Paladin, `WhenToSheltron`, ab Werk 100) auch ohne
 Angriff: Die Leiste füllt sich mit jedem Auto-Angriff, auch an der Puppe, und über 100 verfällt jeder weitere Punkt. Der
-Druck kostet nur die 50 Punkte, die sonst verfielen; 50 bleiben für einen Tankbuster. Kein Defekt (A817).
+Druck kostet 50 Punkte, die ohne Verbrauch über die nächsten zehn Auto-Angriffe ohnehin verfielen (Oath Mastery: 5 je
+Auto-Angriff); 50 bleiben für einen Tankbuster. Preis: Zwei Eid-Aktionen zu je 50 – Intervention, Cover, Holy
+Sheltron – sind in dieser Zeit nicht mehr beide möglich. Kein Defekt (A817).
 
 Ein lebender Wiederbeleber ändert daran nichts. Die Prüfung gilt je Kampf: Ein Toter kann erst zum Startpunkt der
 Instanz zurück, wenn niemand mehr im Kampf ist (Return), also kehrt der Heiler zwischen zwei Kämpfen zurück – nach jedem
@@ -837,7 +865,7 @@ dauerhaft totem Heiler rechnen* und die Pull-Rückhaltung deshalb unverändert l
 für sich zu rechnen (A361). *Flächenabwehr:* unverändert – das Strecken verteilt Abdeckung auf mehrere Treffer, was ohne Heiler ebenso gilt,
 und „Skip mitigation for small area casts" misst den Treffer an der Gesundheit der Mitglieder (`HitDropsBelow`), mindert
 also wieder, sobald die Gruppe ohne Heilung tiefer steht.
-*Living Dead, Holmgang, Superbolide:* unverändert; Walking Dead trägt der Dunkelritter mit seinen eigenen Angriffen
+*Living Dead, Holmgang, Superbolide:* unverändert; ob der Dunkelritter Walking Dead ohne Heiler mit seinen eigenen Angriffen trägt – 1500 Potenz Heilung je Waffenfertigkeit oder Zauber gegen die volle maximale LP in 10 s, Wirktext 3638 –, ist unbelegt (TODO, „Totenerweckung als Deckung: Bündel zurückgehalten, Walking Dead in Kauf genommen“)
 (Abschnitt „Living Dead ist ein Zeitproblem").
 
 **Grenzen.** Das Modell trägt Annahmen ohne Quelle (Selbstheilung pauschal, Bosswerte, Zeitpunkt des Heilertods); ein
@@ -864,7 +892,7 @@ Notschwelle „Use invulnerability below this HP" bleiben, wie sie sind.
   Superbolide aus, weil diese den Treffer nach der Meldung nicht mehr abfingen (`xan/AI/Tank.cs` `AutoMit`, 27be422,
   Werkzeugquelle, vom Spiel unbelegt). RSR drückt alle vier: Der Auslöser ist ein Tod, gegen den nichts anderes mehr
   hilft. Fängt die Unverwundbarkeit ihn ab, lebt der Tank; tut sie es nicht, kostet sie nur ihre Abklingzeit für die
-  Zeit nach der Wiederbelebung. Superbolide setzt die LP auf 1, bei einem tödlichen Treffer ohne Belang.
+  Zeit nach der Wiederbelebung. Superbolide senkt die LP um die Hälfte der maximalen (deutscher Wirktext: auf die Hälfte), bei einem tödlichen Treffer ohne Belang.
 - *Wie lange ein Eintrag zählt:* von seinem ersten Sehen, bis das Spiel ihn bestätigt oder LP und Barriere seitdem um
   ihn gefallen sind – die zweite Prüfung trägt die Regel auch, wenn die Markierung des Clients (nur durch ClientStructs
   belegt) ausbliebe; ohne sie zählte jeder Treffer ein ganzes Fenster und addierte sich zum nächsten. Wird er nie
@@ -1850,7 +1878,7 @@ kommt.
 |---|---|---|---|
 | PLD | Hallowed Ground | unverändert | so niedrig wie beim Zünden |
 | WAR | Holmgang | fallen nicht unter 1 | möglicherweise 1 HP |
-| GNB | Superbolide | **sofort auf 1** | 1 HP, sofern nicht geheilt wurde |
+| GNB | Superbolide | **sofort um 50 % der maximalen** (deutscher Wirktext: auf 50 %; bis 7.1 auf 1) | so tief wie danach, sofern nicht geheilt wurde |
 | DRK | Undead Rebirth | fallen nicht unter 1 | Erfolgszustand |
 
 **Living Dead hat drei Phasen.** Die Aktionsbeschreibung im Repository
@@ -2044,7 +2072,7 @@ Vollständig über die Dimensionen Fähigkeitsklasse × Gesundheitsstand × Heil
 | 4a | DRK, Walking Dead aktiv, **Kurs reicht nicht** | **ja, in voller Höhe** | nein | Die Alternative ist der Tod am Phasenende |
 | 4b | DRK, **Undead Rebirth** aktiv | nein, nachrangig | nein | Bedingung erfüllt, reine Stufe 3 |
 | 5 | DRK, TBN aktiv | **nach normaler Regel** | **nach normaler Regel** | **Kein Sonderfall.** Heilung berührt den Auslöser nicht, und ein Heilerschild wird erst nach TBN aufgezehrt. Die Barriere zählt in der effektiven Gesundheit der Zielwahl (Konzept 07), nicht in der Heilschwelle (A85) |
-| 6 | GNB, Superbolide aktiv | **ja** | ja | HP stehen auf 1; das Fenster ist die einzige gefahrlose Gelegenheit |
+| 6 | GNB, Superbolide aktiv | **ja** | ja | Die HP sind um die Hälfte gesunken; das Fenster ist die einzige gefahrlose Gelegenheit |
 | 7 | WAR, Holmgang aktiv, HP heruntergedrückt | **ja** | ja | wie 6 |
 | 8 | PLD, Hallowed Ground aktiv, beim Zünden wenig HP | **ja** | ja | Die HP bleiben unverändert; nach Ablauf steht er, wo er stand |
 | 9 | PLD, Hallowed Ground aktiv, beim Zünden viel HP | nein, nachrangig | nein | Einziger Fall echter Entbehrlichkeit in Klasse B |

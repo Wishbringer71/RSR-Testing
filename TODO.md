@@ -126,6 +126,15 @@ Nächster Schritt: am Code messen, welche Minderung gegen den laufenden Strom oh
 die Vorausschau; Code in Schritt 3.
 Konzept 08, „Der Verbraucher: vorausberechnete Gesundheit statt zweiter Mechanismus“.
 
+### Tankbuster eines Helfers: Debuffs auf dem Boss in der Rechnung · N
+
+Wirkt ein unsichtbarer Helfer den Tankbuster, rechnet der Plan Reflexion, Zermürben und Stumpfsinn auf dem Boss ein und
+plant Reflexion als Glied; erreicht der Debuff den Helfer nicht, kommt der Treffer 10 % stärker an als gerechnet, und ein
+knappes Bündel reicht nicht.
+Ort: `TankbusterTable.PredictedShare`, Kandidaten des Plans.
+Nächster Schritt: am Code messen, auf welchem Gegner P die Debuffs liest; Debuffs nur am Wirkenden; Code in Schritt 3.
+Konzept 09, „Die Rechnung“.
+
 ## Offene Arbeit
 
 ### Herkunfts-, Fassungs- und Datumsangaben in den Regeln
@@ -728,6 +737,46 @@ eigene Betäubung des Rudels vorher endet; das Rudel steht bis zu einen GCD län
 Ort: `WHM_Reborn.LongestStunInRadius`, `ShouldStretchHolyStun`.
 Nächster Schritt: nur die Betäubung des zuletzt gelandeten Sanctus messen; Code in Schritt 3.
 Konzept 08, „Warum die Bedingung so lautet, wie sie lautet“.
+
+### Totenerweckung als Deckung: Bündel zurückgehalten, Walking Dead in Kauf genommen · N
+
+Steht Totenerweckung, hält der Plan jedes Bündel zurück; der Tank fällt auf 0 und stirbt, wenn er in 10 s keine Heilung
+in Höhe seiner vollen maximalen LP aufnimmt – ohne Heiler hängt das allein an der Selbstheilung, die unbelegt ist.
+Ort: Zustand Z1 und Invariante 2 des Tankbuster-Plans, Abwehr ohne Heiler.
+Nächster Schritt: Vorlage an ihn im Loop ausarbeiten (seine Präzisierung zu „alles“ gegen die Rangordnung); Code in
+Schritt 3.
+Konzept 09, „Die Zustände je Wirken“.
+
+### Triage: Übernahme durch die Unverwundbarkeit auch für einen Schadensausteiler · N
+
+Kann die eigene Unverwundbarkeit den Tankbuster übernehmen, behält der Tank trotzdem das Glied gegen einen kritischen
+Schadensausteiler; der stirbt an einem Treffer, den der Tank mit der Unverwundbarkeit auch überstünde.
+Ort: `HelpWinsTriage`, `WAR_Reborn.ShakeItOffTakesNeeded`.
+Nächster Schritt: Übernahme für jedes kritische Mitglied, Totenerweckung ausgenommen; Code in Schritt 3.
+Konzept 09, „Andere Pfade, die dem Plan ein Glied nehmen“.
+
+### Pull-Rückhaltung: Linie ab Werk nicht beim Minimum der Toten · N
+
+Die Linie steht ab Werk auf 30 %; im Modell sterben dort 5 Tanks, bei 15 % 3.
+Ort: Einstellung der Linie der Pull-Rückhaltung.
+Nächster Schritt: Modell mit Streuung und tieferen Linien rechnen, Voreinstellung auf das Minimum der Toten; Code in
+Schritt 3.
+Konzept 09, „Die Abwehr im Pull“.
+
+### Tankbuster-Plan: Druck vor einem angesagten Stun · N
+
+Sagt ein BossModReborn-Modul einen Stun vor einem Tankbuster an, wird kein Glied vor dem Stun gedrückt; ob das den Tank
+ohne Abwehr lässt, ist nicht abgewogen.
+Ort: Druckplätze und Frist des Plans.
+Nächster Schritt: Abwägung Fenster gegen Zeitpunkt des Stuns; Code in Schritt 3.
+Konzept 09, „Spielerweite Sperre und Frist“.
+
+### Ohne Heiler: Grenze „zwei Abstände“ ohne Herleitung · N
+
+Nach zwei ausgebliebenen Tankbuster-Abständen gilt der Kampf als weitergegangen; die Zahl ist nicht hergeleitet.
+Ort: `TankbusterForecast.NextOnPlayerIn`.
+Nächster Schritt: Grenze aus der Streuung der gemessenen Abstände ableiten; Code in Schritt 3.
+Konzept 09, „Ohne Heiler: den eigenen Tod hinauszögern“.
 
 ### Begegnungsspezifische Sonderfälle von Upstream ungeprüft · N, U
 

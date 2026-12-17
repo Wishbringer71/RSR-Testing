@@ -33422,6 +33422,46 @@ Herleitung, Obergrenze des Korrekturfaktors“ (B5), „Einschub nach dem Sanctu
   Solace), 139 (Holy), 25860 (Holy III); dazu aus A1103 und A1104 7535, 25859, Trait 640. Archiv A231, C216, A356;
   Konzept 10, „Die Gegenrichtung: der Weißmagier hält Sanctus zurück“ und Punkt 4 der Bausteine.
 
+### A1106 · Alle Konzepte einzeln auf Fehler geprüft, Schritt 1: Konzept 09, erster Teil (17.12.2026)
+
+Abschnitt K09a, Konzept 09, Zeilen 1–847. Der Bericht nennt 13 Befunde (1 hoch, 5 mittel, 7 niedrig) zu 33 Themen. Jeden
+habe ich am Konzepttext und, wo er eine Spieltatsache, Archivstelle oder Rechnung trägt, an der Quelle geprüft; alle
+trugen und sind eingearbeitet (22 Ersetzungen, zwei Verweise auf Abschnittstitel nachgezogen). Dieselbe Klasse wie B3
+stand außerhalb des Abschnitts an drei Stellen (Superbolide „auf 1“ in der Begründung der Notzündung, Klasse B der
+Unverwundbarkeiten, Zeile 6 der Lagentabelle); berichtigt. Sechs Befunde verlangen eine andere Wirkung im Kampf. Als
+Defekt im TODO: „Tankbuster eines Helfers: Debuffs auf dem Boss in der Rechnung“ (B5; die Rechnung zählt Debuffs auf dem
+Boss gegen einen Helfer, der Marker ohne Wirken schließt sie mit diesem Grund aus). Als offene Arbeit: „Totenerweckung
+als Deckung: Bündel zurückgehalten, Walking Dead in Kauf genommen“ (B1), „Triage: Übernahme durch die Unverwundbarkeit
+auch für einen Schadensausteiler“ (B4), „Pull-Rückhaltung: Linie ab Werk nicht beim Minimum der Toten“ (B6),
+„Tankbuster-Plan: Druck vor einem angesagten Stun“ (B10), „Ohne Heiler: Grenze ‚zwei Abstände‘ ohne Herleitung“ (B12).
+
+- *Hoch:* Z1 und Invariante 2 zählen eine stehende Totenerweckung wie Heiligen Boden und halten jedes Bündel zurück; der
+  Tank fällt dann auf 0 und lebt nur mit Heilung in Höhe der vollen maximalen LP in 10 s weiter (Wirktext 3638). Die
+  Rangordnung desselben Konzepts nennt genau diesen Tausch „sicheres gegen unsicheres Überleben“. Invariante 2 beruft
+  sich auf seine Präzisierung zu „alles“; den Fall einer aus anderem Grund stehenden Totenerweckung nennt sie nicht.
+  Weil seine Präzisierung berührt ist, ändere ich die Invariante nicht, sondern nenne den Widerspruch im Konzept; die
+  Vorlage an ihn ist meine offene Arbeit im TODO. „Walking Dead trägt der Dunkelritter mit seinen eigenen Angriffen“
+  steht jetzt als unbelegt.
+- *Mittel:* Die Ausführung legte das Fenster an den ersten Einschlag, „Die Rechnung“ an das Ende der Serie (H_S); jetzt
+  einheitlich R ≤ Wirkdauer − GCD − Dauer der Serie, auch ohne Heiler. Meteoritenfall senkt die LP seit 7.2 um 50 % der
+  maximalen (englisch) bzw. auf 50 % (deutsch), nicht auf 1. Die Triage nach D2 und D3 lässt die Übernahme durch die
+  eigene Unverwundbarkeit nur für den anderen Tank zu; die Beschränkung ist meine Ableitung (A267). Debuffs auf dem Boss
+  gegen den Treffer eines Helfers: zwei Stellen widersprachen sich, jetzt die sichere Richtung. Die Linie 30 % der
+  Pull-Rückhaltung war nach der Zeit unter 30 % gewählt (A359), nicht nach den Toten (Modell: 15 % 3 Tote, 30 % 5).
+- *Niedrig:* „Sperrgruppe des Spiels“ ist RSRs Staffelung; das Spiel erlaubt Rampart und große Minderung zugleich.
+  Mehrere Wirken: Ausnahme Z1 in der Lagenliste. Bezugsgröße der Deckung beim Tankbuster ist der Tank. Vorbeugen vor
+  einem Stun: die Begründung trennte die Lagen mit und ohne Modul nicht. Holy Sheltron bei voller Leiste: 5 Punkte je
+  Auto-Angriff verfallen, nicht 50 auf einmal; Preis genannt. „Zwei Abstände“ ist eine Setzung. „Ein solcher Cast“ beim
+  Marker heißt jetzt ausdrücklich gelisteter oder gemessener Tankbuster.
+- *Für Schritt 3 vorgemerkt:* welche Debuffs `TankbusterTable.PredictedShare` auf welchem Gegner liest; ob der
+  Druckzeitpunkt im Code die Dauer der Serie abzieht; ob Z1 Totenerweckung wie die übrigen Unverwundbarkeiten zählt;
+  ob die Erkennung beim Marker auch die nur als Wirken auf das eigene Ziel gekannten Casts nimmt; Herz des Korunds nach
+  Meteoritenfall (Schalter, der eine LP-Senkung auf 1 erwartet?); Modell `tank_pull_defense_model.py` mit Streuung und
+  Linien unter 15 %.
+- *Quellen, am 17.12.2026 selbst gelesen:* xivapi v2, ActionTransient 16152 (englisch, deutsch, Fassung 7.0), 3638;
+  Action 7531, 44, 36923, 3636, 36927, 16148, 36935, 7382, 3638 (Abklinggruppen); Trait 209 (Oath Mastery: „Increases
+  Oath Gauge by 5 each time an auto-attack lands.“). Archiv A267, A359.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
