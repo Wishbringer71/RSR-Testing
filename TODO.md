@@ -199,6 +199,16 @@ Ort: `IsHostileCastingAOEForMyDefense`, `DataCenter.AreaCastReachedPlayer`.
 Nächster Schritt: Option nur auf den Zweig „erreicht den Spieler“; Code in Schritt 3.
 Konzept 13, „Wen ein gelisteter Flächencast erreicht“.
 
+### Blickmarker ohne gemessene Verzögerung: jeder Wirkende gilt als Auge · N
+
+Kommt ein Blickmarker, bevor im Gebiet eine Verzögerung vom Balkenende bis zum Paket gemessen ist, gilt jeder wirkende
+Gegner als Auge, unter mehreren der mit dem größten Trefferkreis. Wirkt ein großer Gegner gerade etwas anderes, dreht RSR
+bei „Look“ vom echten Auge weg, in Verhängnis oder Versteinerung.
+Ort: Blickwache, Zuordnung des Auges eines Markers.
+Nächster Schritt: ohne Messung nur ein Wirken zählen, dessen Blattdauer der Dauer aus dem Markerpfad gleicht, sonst kein
+Blick; Code in Schritt 3.
+Konzept 13, „Blickangriffe: nicht in einen Blick drehen“.
+
 ## Offene Arbeit
 
 ### Herkunfts-, Fassungs- und Datumsangaben in den Regeln
@@ -993,6 +1003,33 @@ Verdammnis und Schutzwall, die danach beim eigenen Buster fehlen.
 Ort: `SingleHitReachesPlayer`, Tankzweig von `ShouldAddDefenseSingle`.
 Nächster Schritt: Treffer nur als Ziel des Wirkenden oder mit höchster Feindschaft; Code in Schritt 3.
 Konzept 13, „Wen ein gelisteter Flächencast erreicht“.
+
+### Blickwache: Ort des Auges bei Thordan und Break IV · N
+
+Für Thordans Blick (#5257 und Verwandte) und Break IV von Cloud of Darkness setzt RSR das Auge beim Wirkenden, weil keine dieser
+Aktionen ein Bodenziel hat; ob dort das Auge steht, ist unbelegt. Steht es woanders, dreht RSR den Spieler vom falschen
+Punkt weg, bis der Rückfall nach einem Treffer greift.
+Ort: Blickwache, Klassen unter *Unsicher*, `gaze_actions.py`.
+Nächster Schritt: je Klasse am Paketort belegen, dass der Wirkende am Auge steht, sonst die Ausnahme streichen; Code in
+Schritt 3.
+Konzept 13, „Blickangriffe: nicht in einen Blick drehen“.
+
+### Blickwache: Rand von 1° statt der gemessenen Unschärfe · N
+
+RSR hält 1° Abstand zur Grenze eines Blicks, gemessen ist eine Unschärfe von 0,4°. Jede sichere Lücke ist dadurch 1,2°
+schmaler als nötig; ein fester Wert ohne Herleitung.
+Ort: Blickwache, Wahl der Richtung.
+Nächster Schritt: den Rand aus der gemessenen Unschärfe ableiten; Code in Schritt 3.
+Konzept 13, „Blickangriffe: nicht in einen Blick drehen“.
+
+### Vorfilter: Zeitfenster an kurzen gelisteten Casts nachzählen · N
+
+Ein gelisteter Flächencast von höchstens einem GCD Gesamtzeit öffnet die Minderung nie. An den Protokollen vom Oktober
+war das dreimal der Engpass; 33 von 181 Treffern ohne Abwehr blieben unzugeordnet.
+Ort: `IsHostileCastingBase`, Zeitfenster.
+Nächster Schritt: die Auszählung an seinen jüngsten Protokollen wiederholen, jeden Treffer zugeordnet, und das Fenster mit
+dieser Bilanz entscheiden.
+Konzept 13, „Der Vorfilter davor: der unterbrechbare Cast“.
 
 ### Begegnungsspezifische Sonderfälle von Upstream ungeprüft · N, U
 

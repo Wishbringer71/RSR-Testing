@@ -33664,6 +33664,51 @@ Spieler öffnet Gruppenminderungen“, „Flächenform: Wind-up der Art 1 ohne R
   43131 (Claw and Tail: Art 12, 8 × 3, 3,0 s; Art 13, 10, ohne Wirkzeit), 43 (Holmgang: `CanTargetHostile` true,
   Reichweite 6; „When a target is selected, halts their movement with chains.“). Archiv A96, A205, A334, A335.
 
+### A1112 · Alle Konzepte einzeln auf Fehler geprüft, Schritt 1: Konzept 13, 2. Teil (17.12.2026)
+
+Bericht K13b (Zeilen 391 bis 1151 vor A1111, heute bis „Was die Bewertung im Kampf ändert“): 29 Befunde, 3 hoch,
+11 mittel, 15 niedrig, alle berichtigt. Neu im TODO unter Defekte: „Blickmarker ohne gemessene Verzögerung: jeder
+Wirkende gilt als Auge“; unter Offene Arbeit: „Blickwache: Ort des Auges bei Thordan und Break IV“, „Blickwache: Rand
+von 1° statt der gemessenen Unschärfe“, „Vorfilter: Zeitfenster an kurzen gelisteten Casts nachzählen“.
+
+- *Hoch:* Drei Stellen der Blickwache standen auf dem Stand vor A801 und A809 und widersprachen den neueren im selben
+  Abschnitt. Der Fehlschlag zählte dort Schaden mit; gilt seit A801 nur ein schädlicher Status, weil der Tödliche
+  Strahl auch Abgewandte mit 1 % traf und RSR sonst den Blick als widerlegt losgelassen hätte. Die reine Sperre galt
+  dort nicht als Eingriff; angemeldet wird nach A809 (M6) auch dann, sonst hält ein Blick mit falschem Sinn bei jedem
+  Wirken das Ziel zurück, das zum echten Auge dreht, ohne Grenze. Die Sperre auf den Wirkenden endete dort beim
+  Vorlauf; sie reicht nach A809 bis Vorlauf plus Sperre der Aktion, sonst geht eine Sofortaktion wie am 11.11.2026
+  0,19 s vor dem Balkenende ins Auge.
+- *Mittel:* Wegdrehen im Vorlauf an zwei Stellen als „breiteste“ bzw. „nächstgelegene Lücke“ statt zuerst im Kegel um
+  das Ziel; Zauber auf den Wirkenden nach A770 statt im 75°-Kegel; Ziele bei Blicken aus West und Ost und beim
+  umgekehrten Blick nach der genauen Zielrichtung statt nach dem Kegel (gesperrt bleibt nur ein Ziel auf 1° genau in
+  Richtung eines Auges); Auge eines Markers ohne Messung „jeder Wirkende“ gegen die eigene Gegenthese (offen, Defekt);
+  BossModReborn „sperrt Zauber und Angriffe“ gilt nur für seine eigenen Aktionen, RSRs lässt sein Hook durch (A809);
+  Destrudo (#44355) trägt das Kennzeichen 25, also kennt BossModReborns Automatik ihn auch ohne Modul; beim Auslösen
+  ohne sichere Richtung weist RSR ab, statt die Aktion mit Richtung aufs Auge laufen zu lassen; das Zurückhalten bis
+  zum Paket gilt nur nach einer zurückgenommenen Drehung; Ort des Auges bei Thordan und Break IV unbelegt (offen);
+  ein Unterbrechen kann im letzten GCD noch fallen, der Preis stand nicht da; A283 ordnete 33 der 181 Treffer nicht zu,
+  und drei kurze gelistete Casts sind gemessene Fälle (offen).
+- *Niedrig:* die Lücke bei Angra Mainyu im Präsens, obwohl BossModReborn #3499 seit 7.5.8.16 führt; „RSR bewegt nicht“
+  ohne die Führung zur Heilzone über BossMod (Konzept 03); 55 + 45 gegen 77 Namensvettern, neu gezählt (die 77 sind
+  die 55 mit anderer Marke und 22 ohne Marke mit Wirkzeit); Beatrice 8 s sind gut drei GCDs; „kein fester
+  Mindestabstand“ gegen den Rand von 1° (offen); „zwei Treffer je Build“ gilt je Laden; „ohne Doppel“ mit
+  BossModReborn; was die 15 neuen Listeneinträge ändern; 0,25 s statt der gemessenen 0,19 s; Flackern nur L statt bis
+  zum Paket; „etwa 0,6 s“ ohne Herleitung; Flamethrower 10 s statt 11 s; Notfallheilung nur des Weißmagiers statt
+  jedes Heilers; die A9-Einschränkung ohne Inhalt; Windurst „aufgelöst mit einem Wirken“ gegen „nur Bild“.
+- *Für Schritt 3 vorgemerkt:* Urteil der Blickwache am Code (nur schädlicher Status, Frist bei Marker, Status und
+  Mitglied ab der Frist); Anmeldung bei reiner Sperre; Zeitraum der Sperre auf den Wirkenden (Vorlauf plus Sperre der
+  Aktion); Reihenfolge des Wegdrehens im Vorlauf; 75°-Kegel für Zauber; Abweisen ohne sichere Richtung; Zurückhalten
+  nur nach „turn undone“; Zuordnung des Markerauges ohne Messung; Klassen unter *Unsicher* in `gaze_actions.py`;
+  Namen `DataCenter.LastResortDeficit` (Konzept 13) gegen `LastResortShortfall` (Konzept 07).
+- *Quellen, am 17.12.2026 selbst gelesen:* xivapi v2 Action 44355, 3281, 49434 (Mortal Gaze, `VFX` 25; 3,0, 3,0,
+  4,0 s), 3499, 48152, 48153 (`VFX` 0; 4,5, 4,5, 5,0 s), 29821 und 29828 (Death Foreseen, `VFX` 295 und 319; 5,0 und
+  8,0 s), 49121 (7,0 s), 5257, 4201, 21090, 25552, 35272 (the Dragon's Gaze, `VFX` 25, kein Bodenziel), 40527 bis
+  40530 (Break IV, `VFX` 24 oder 0, kein Bodenziel); ActionTransient 7418 (Flamethrower: „Duration: 10s“); Zählung über
+  das Aktionsblatt (Suche `VFX=25` und je Name): 230 Zeilen, 93 Namen, 100 Namensvettern ohne Kennzeichen, davon 55
+  mit anderer Marke (alle mit Wirkzeit) und 45 ohne (22 mit Wirkzeit). Archiv A9, C10, A283, A801, A809, A846; Konzept
+  03, „Tödlicher Zähler: BossMod führt dich zur Heilung“; Konzept 07, „Gilt für jeden Heiler, nicht nur den
+  Weißmagier“.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
