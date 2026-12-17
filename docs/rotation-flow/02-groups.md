@@ -48,20 +48,38 @@ flowchart TD
 
 | | WHM | AST | SGE | SCH |
 |---|---|---|---|---|
-| Kurzschlüsse | 1 (Swift, A401) | 1 | 1 | 1 |
-| Sustain-Zweig in `GeneralGCD` | Regen | Aspected Benefic | **keiner** (A5) | **keiner** |
+| Kurzschlüsse | 1 (Raise mit Swiftcast) | 1 | 1 | 1 |
+| Sustain-Zweig in `GeneralGCD` | Regen | Aspected Benefic | **keiner** | **keiner** |
 | Pflege auf dem Tank im Pull (`TryPullUpkeepOnTank`) | Regen | Aspected Benefic | Eukr. Diagnosis | **nicht gebaut** |
-| HP-Schwelle der Pflege | `RegenHeal` 0.3 | `AspectedBeneficHeal` 0.4 | keine (Konzept 15) | – |
-| `GCDHeal`-Default | **true** | **true** (A433) | false | **true** |
+| Untergrenze der Pflege (nur darüber) | `RegenHeal` 0.3 | `AspectedBeneficHeal` 0.4 | keine | – |
+| `GCDHeal`-Default | **true** | **true** | false | **true** |
 | Ressourcenlogik in GeneralGCD | Lily | **keine** | Phlegma | MP-Schwelle |
 | Zweistufiger Cast | nein | nein | **ja** (Eukrasia) | nein |
 | Pet-Verwaltung | nein | nein | nein | **ja** (Eos) |
 
+Zu den Zeilen:
+- *Kurzschluss:* Jeder Heiler hat nur den einen, Raise mit Swiftcast. Der Weißmagier hatte einen zweiten unter Thin
+  Air; er wirkte Raise acht Sekunden lang hart, auch wo „Hard-cast raise" das Hartwirken abstellt (`NoHardCast`), und
+  ist entfernt. Über das Hartwirken entscheidet allein der zentrale Pfad (Konzept 11; A401).
+- *Sustain-Zweig:* Der Weise hat keinen eigenen. Ein Zweig, der die Barriere selbst als Erneuerungsgrund prüfte, legte
+  Eukrasian Diagnosis im Pull alle paar Sekunden neu auf, weil Schaden sie verbraucht (A5); seine Barriere im Pull läuft
+  über die gemeinsame Regel `TryPullUpkeepOnTank`. Der Gelehrte hat weder Zweig noch Pflege im Pull: Er hat keinen
+  Sofortschild (Adloquium hat 2 s Wirkzeit), und Stehenbleiben ist erst am Ende des Wall-to-Wall vorgesehen (seine
+  Präzisierung, Konzept 15, V1).
+- *Untergrenze der Pflege:* Die Pflege fällt nur, solange der Tank über der Schwelle steht; darunter geht eine Heilung
+  vor. Weißmagier 30 %, Astrologe 40 %. Der Weise hat keine Untergrenze, weil Eukrasian Diagnosis selbst der beste
+  Sofort-GCD im Notfall ist (Konzept 15).
+- *`GCDHeal` ab Werk:* Beim Astrologen an, weil „Heal over time against an enemy's damage over time“ den Schalter
+  mitliest und neben einem zweiten Heiler sonst nie griffe (A433). Beim Weisen aus: Er hat keinen GCD-HoT, jene Regel
+  liest den Schalter bei ihm nicht. Mit dem Schalter aus heilt der Weise neben einem lebenden zweiten Heiler per GCD
+  nur ein Mitglied in der kritischen Klasse („Identisch in allen vier“, Punkt 4). Warum seine übrigen GCD-Heilungen
+  dort ab Werk aus bleiben, begründet kein Archiveintrag; offen (TODO, „Weiser: ‚Use GCDs to heal‘ ab Werk aus“).
+
 ### Wo die Gruppe wirklich auseinanderläuft
 
-Nur an drei Stellen: **Eukrasia-Vorstufe** (SGE), **Pet** (SCH) und
+Im Aufbau an drei Stellen: **Eukrasia-Vorstufe** (SGE), **Pet** (SCH) und
 **Kartenlogik** (AST, komplett außerhalb `GeneralGCD`). Alles andere ist
-dieselbe Leiter mit anderen Aktionsnamen.
+dieselbe Leiter mit anderen Aktionsnamen; die Unterschiede in Pflege und Voreinstellung stehen in der Tabelle.
 
 ---
 
@@ -90,12 +108,38 @@ flowchart TD
 2. **Ranged-Pull-Fallback am Ende von `GeneralGCD`**, direkt vor `base`, nur
    durch das eigene `CanUse` gegated: Tomahawk (WAR), Lightning Shot (GNB),
    Shield Lob (PLD), Unmend (DRK). Vier strukturgleiche Zeilen.
-3. **`AoeCount = 2`** für die AoE-Aggro-Aktion — bei allen vier explizit
-   überschrieben (globaler Default wäre 3).
+3. **Flächen-Combo ab zwei Gegnern**: `AoeCount = 2` für Overpower, Unleash, Total Eclipse und Demon Slice, bei
+   allen vier ausdrücklich gesetzt (allgemeine Voreinstellung 3); je Aktion einstellbar über „Targets needed to use
+   this action“. Die Zahl ist eine Sicherheitsregel mit Preis:
+   - *Nutzen:* Jeder Füll-GCD trifft beide Gegner, und die Flächen-Aktionen tragen laut Wirktext zusätzliche
+     Feindseligkeit (Job-Guide, Patch 7.5: Overpower, Mythril Tempest, Total Eclipse, Prominence, Unleash, Stalwart
+     Soul, Demon Slice und Demon Slaughter mit erhöhter Feindseligkeit als Zusatzeffekt; die Einzelziel-Combos ohne
+     ihn). Seit die Ausgaben unter ihrer Lohn-Schwelle auf dem Ziel bleiben („Ausgaben in der Fläche erst, wo sie
+     mindestens so viel bringen“), ist die Combo bei zwei und drei Gegnern die GCD-Quelle für Feindseligkeit am
+     zweiten Gegner.
+   - *Preis gegen genau zwei Gegner*, Potenz je Füll-GCD nach den Wirktexten, Leisten und Folgeaktionen ungerechnet:
+     Krieger 250 statt 360 (Overpower 110 und Mythril Tempest 140 je Gegner gegen Heavy Swing 240, Maim 340, Storm's
+     Path 500), Dunkelritter 280 statt 387 (Unleash 120, Stalwart Soul 160 gegen Hard Slash 300, Syphon Strike 380,
+     Souleater 480), Revolverklinge 260 statt 380 (Demon Slice 100, Demon Slaughter 160 gegen Keen Edge 300, Brutal
+     Shell 380, Solid Barrel 460), Paladin 340 gegen 337 (Total Eclipse 120, Prominence 220 gegen Fast Blade 220, Riot
+     Blade 330, Royal Authority 460; die Atonement-Kette, die nur aus Royal Authority entsteht, ungerechnet).
+   - *Abweichung von der Referenz:* The Balance setzt die Flächen-Combo erst ab drei Zielen an (Warrior Basic Guide,
+     Zusammenfassung der Zielzahlen: bei zwei oder weniger Zielen Storm's Eye und Storm's Path; Gunbreaker Basic Guide:
+     Demon-Slaughter-Combo ab drei; beide Stand Patch 7.4, wörtlich gelesen 17.12.2026). Die Referenz rechnet auf
+     Schaden.
+   - *Maß der Wahrscheinlichkeit:* zwei Gegner in 5 y um den Tank.
+   - Herkunft der Zahl und eine Bilanz gegen den Preis sind nicht dokumentiert; offen (TODO, „Tanks: Flächen-Combo ab
+     zwei Gegnern“).
 4. **Kein Raise; GCD-Heilung nur beim Paladin** (Clemency, `HealSingleGCD`).
-5. **Reflexion in Flächen- und Einzelabwehr** über `ShouldSustainMitigationDebuff` (00bc9c6f), am Tankbuster mit
-   `HoldReprisalForRaidwide` (A244).
-6. **`HasOwnArmsLengthPullRule`**: Abtausch im Pull nach der eigenen Regel, nie auf einen Boss (A236).
+5. **Reflexion in Flächen- und Einzelabwehr** nach der zentralen Regel für Gegner-Debuffs
+   (`ShouldSustainMitigationDebuff`); Paladin und Krieger haben sie in der Flächenabwehr wie Dunkelritter und
+   Revolverklinge (00bc9c6f). Am Tankbuster wartet sie (`HoldReprisalForRaidwide`), wenn die eigene große Minderung
+   oder Schutzwall läuft und ein Raidwide nach deren Ende und vor Reflexions Bereitschaft angesagt ist; sie weicht bei
+   Gefährdungsklasse 1 (Konzept 08, „Gegner-Debuffs am Tankbuster und am Raidwide“; A244).
+6. **Abtausch im Pull nach der eigenen Regel, nie auf einen Boss** (`HasOwnArmsLengthPullRule`): Abtausch mindert den
+   Treffer nicht, der ihn auslöst; sein Wert ist die Verlangsamung der folgenden Angriffe eines Rudels. Die Pull-Regel
+   zählt deshalb keine Bosse, und die zentrale Rückfallstufe wirkt ihn nur für Rotationen ohne eigene Pull-Regel
+   (A236).
 
 ### Wo die Gruppe auseinanderläuft
 
@@ -120,16 +164,26 @@ die Feindseligkeit („Identisch in allen vier").
 | Krieger: Decimate 180 gegen Fell Cleave 580 | 4 |
 | Krieger: Chaotic Cyclone 200 gegen Inner Chaos 700 (beide kritisch direkt) | 4 |
 | Krieger: Orogeny 150 gegen Upheaval 420 | 3 |
-| Krieger: Steel Cyclone 160 gegen Inner Beast 330 (unter Stufe 60) | 3 |
+| Krieger: Chaotic Cyclone 200 (kritisch direkt) gegen Fell Cleave 580 (Stufe 72–79, vor Inner Chaos) | nach Potenz 3 |
+| Krieger: Steel Cyclone 160 gegen Fell Cleave 580 (Stufe 54–59) | 4 |
+| Krieger: Steel Cyclone 160 gegen Inner Beast 330 (Stufe 45–53) | 3 |
 | Dunkelritter: Quietus 240 gegen Bloodspiller 600 | 3 |
 | Dunkelritter: Flood of Shadow 160 gegen Edge of Shadow 460 (darunter Flood/Edge of Darkness 100/300) | 3 |
 | Dunkelritter: Impalement 300 gegen Torcleaver 820 (der stärkste Schritt der Delirium-Combo) | 3 |
+
+Die Stufen der Krieger-Zeilen folgen dem Job-Guide: Inner Beast wird mit Stufe 54 zu Fell Cleave, Steel Cyclone
+mit 60 zu Decimate, Chaotic Cyclone kommt mit 72, Inner Chaos mit 80. Zwischen 72 und 79 steht ein sicher kritischer
+Direkttreffer gegen einen gewöhnlichen Treffer; der Vergleich aus den Wirktexten rechnet nur die Potenz. [Schätzung:
+Mit dem Faktor eines kritischen Direkttreffers, rund 1,75, läge der Gleichstand dort bei zwei Gegnern.]
 
 The Balance stimmt für den Krieger überein (Decimate und Chaotic Cyclone ab 4, Orogeny ab 3; Stand des Guides 7.4,
 27.12.2025, an 7.5 nicht angepasst – die Rechnung aus den Wirktexten von 7.5 kommt auf dieselben Zahlen). **Im Kampf:**
 Unter der Zahl der Tabelle bleiben Inner Release und die Blut-Ausgaben auf dem Ziel – bei zwei Gegnern Fell Cleave 580
 statt Decimate 360, Inner Chaos 700 statt Chaotic Cyclone 400. Die Feindseligkeit auf dem zweiten und dritten Gegner
-hält die Flächen-Combo. Ab der Zahl der Tabelle gehen die Ausgaben in die Fläche.
+hält die Flächen-Combo: Sie läuft zwischen den Ausgaben weiter, trifft jeden Gegner und trägt zusätzliche
+Feindseligkeit („Identisch in allen vier“, Punkt 3). *Preis:* Unter Inner Release gehen bis zu vier GCDs in Folge auf
+ein Ziel (drei Fell Cleave und Inner Chaos). [Schätzung: Die Haltung und die Flächen-Combo davor und danach halten die
+übrigen Gegner in dieser Zeit; gemessen ist es nicht.] Ab der Zahl der Tabelle gehen die Ausgaben in die Fläche.
 
 **Nicht geändert:** Paladin – Holy Circle und Holy Spirit sind unter Divine Might (250/500) und Requiescat (350/700),
 wo sie in der Rotation fallen, bei zwei Gegnern gleich stark; die Revolverklinge vergleicht so (A471; Fated Circle
@@ -141,22 +195,35 @@ wo sie in der Rotation fallen, bei zwei Gegnern gleich stark; die Revolverklinge
 (A471): Eine Patrone geht auf Fated Circle statt Burst Strike, sobald dessen Gegnerzahl erreicht ist (ab Werk 2);
 Gnashing Fang beginnt nicht, wenn Fated Circle drei oder mehr Gegner erreicht; Sonic Break fällt nicht bei sechs und
 mehr, bei vier und fünf nur, wenn das Ziel nach seiner gemessenen Restzeit die ganze Wirkdauer des DoT lebt, bei drei
-die halbe. So steht es in der Referenz (The Balance, Gunbreaker Basic Guide, abgerufen 31.10.2026: „Use Fated Circle
-on 2 targets or more", „Stop using Gnashing Fang on 3 or more targets", „Use Sonic Break on up to 5 targets", bei 4
-Zielen nur mit voller, bei 3 mit halber Wirkdauer).
+die halbe. Die Referenz (The Balance, Gunbreaker Basic Guide, Stand 17.12.2025 für Patch 7.4, wörtlich gelesen
+17.12.2026) nennt: Fated Circle ab zwei Zielen, „Stop using Gnashing Fang on 3 or more targets",
+„Use Sonic Break on up to 5 targets", bei vier Zielen nur mit voller, bei drei mit mindestens halber Wirkdauer. Die volle
+Wirkdauer auch bei fünf Zielen zu verlangen ist eine eigene Ableitung: Was bei vier die volle Dauer braucht, braucht
+sie bei fünf erst recht. *Nachrechnung an den Wirktexten von 7.5:* Die Gnashing-Fang-Kette bringt mit Continuation
+2280 Potenz auf einem Gegner (440, 500, 560 und 220, 260, 300) in drei GCDs und einer Patrone; dieselben drei GCDs und
+die Patrone bringen in der Fläche 680 je Gegner (Fated Circle 300, Fated Brand 120, Demon Slice 100, Demon Slaughter
+160) und eine neue Patrone aus Demon Slaughter. Ohne die neue Patrone liegt der Gleichstand zwischen drei und vier
+Gegnern (2040 und 2720 gegen 2280), mit ihr [Schätzung: Wert der Patrone ein Fated Circle mit Fated Brand abzüglich
+des ersetzten Füll-GCD] bei drei, der Zahl der Referenz. Die Zahlen zu Sonic Break sind aus den Wirktexten nicht
+hergeleitet; sie stehen als Zahlen der Referenz.
 
 **Der Hinweis.** Ein Bekannter, von ihm weitergegeben (31.10.2026): Unter RSR (Upstream) erzeuge die Revolverklinge
 bei Flächen und bei einzelnen Gegnern weniger Feindseligkeit als die anderen Tanks. Sein Zusatz, ebenfalls ein Hinweis
 (31.10.2026): „gerade bei wall to wall pulls, wenn die gunblade in die gegnergruppe rennt, dauert es gefühlt länger,
 dass sie bei allen gegnern aggro hat, als bei den anderen tankklassen. und beim weiterziehen zur nächsten gegnergruppe
 scheint sie schneller wieder die aggro zu verlieren, wenn die damagedealer beim laufen schaden auf die gegner machen."
+Der Teil „bei einzelnen Gegnern“ des Bekannten ist weder erklärt noch behoben: Am einzelnen Gegner folgt die
+Feindseligkeit dem Schaden und der Haltung, und Royal Guard trägt denselben Wirktext wie die Haltungen der drei
+anderen Tanks („Significantly increases enmity generation“, Job-Guide). Eine Ursache für diesen Teil ist nicht belegt;
+offen (TODO, „Revolverklinge: Feindseligkeit unter Stufe 72 und am einzelnen Gegner“).
 
 **Ursache am Code.** `GNB_Reborn.GeneralGCD` prüfte Burst Strike, die Gnashing-Fang-Kette (Gnashing Fang, Savage Claw,
 Wicked Talon) und Sonic Break vor Fated Circle und der Flächen-Combo, ohne die Gegner zu zählen. Unter No Mercy – im
 Pull fast immer gleich zu Beginn – gingen so [Schätzung: aus der Reihenfolge, nicht gemessen: fünf bis sechs von acht]
 GCDs auf einen einzigen Gegner; die übrigen bekamen Feindseligkeit nur aus Double Down, Bow Shock und den
 Rand-Treffern von Reign of Beasts. Eine Aktion auf ein Ziel erzeugt nur bei diesem Ziel Feindseligkeit. Die anderen
-Tanks prüfen ihre Flächenversion zuerst: Krieger Chaotic Cyclone und Decimate vor Inner Chaos und Fell Cleave,
+Tanks prüfen ihre Flächenversion zuerst und wirken sie ab ihrer Lohn-Schwelle („Ausgaben in der Fläche erst, wo sie
+mindestens so viel bringen“); darunter hält ihre Flächen-Combo die Gegner, die zwischen den Ausgaben weiterläuft: Krieger Chaotic Cyclone und Decimate vor Inner Chaos und Fell Cleave,
 Mythril Tempest vor Storm's Path; Paladin Holy Circle vor Holy Spirit, Prominence vor Royal Authority (seine
 Atonement-Kette entsteht nur aus Royal Authority, die er im Pull nicht wirkt); Dunkelritter Quietus vor Bloodspiller,
 Impalement vor Scarlet Delirium, Stalwart Soul vor Souleater. Die Revolverklinge war der Einzelfall der Gruppe, deshalb
@@ -172,7 +239,15 @@ Ende. Gezählt wird bei jeder Wahl des nächsten GCD über die Zielsuche von Dem
 der Aktionsliste abgeschaltet oder steht „AoE usage“ auf Off, zählt die Rotation keinen Gegner und wirkt wie vorher.
 Ist die Restzeit des Ziels unbekannt oder die Wirkdauer aus dem Wirktext nicht lesbar, fällt Sonic Break bei drei bis
 fünf Gegnern wie ohne Zählung (`SonicBreakWorthIn`). *Bedrohung:* Wer die Gegnerzahl von Fated Circle hochsetzt, bekommt Burst
-Strike länger, wie er es einstellt. Ohne Fated Circle (unter Stufe 72) gilt die alte Reihenfolge.
+Strike länger, wie er es einstellt.
+
+*Unter Stufe 72 (ohne Fated Circle)* zählt die Rotation die Gegner nicht, und es gilt die alte Reihenfolge: Burst
+Strike (ab Stufe 30), Sonic Break (ab 54) und die Gnashing-Fang-Kette (ab 60) stehen vor der Flächen-Combo. In
+stufensynchronen Dungeons bis Stufe 71 besteht das Fehlerbild des Hinweises damit fort. Der Schaden spricht dort
+länger für die Kette als ab Stufe 72: ohne Continuation (Stufe 60–69) 1500 Potenz auf einem Gegner in drei GCDs gegen
+130 je Gegner und GCD aus der Flächen-Combo, also 1170 bei drei und 1560 bei vier Gegnern; mit Continuation (Stufe
+70–71) 2280 gegen dieselben Werte. Die Abwägung der Feindseligkeit auf allen Gegnern gegen diesen Schaden ist für
+diese Stufen nicht getroffen; offen (TODO, „Revolverklinge: Feindseligkeit unter Stufe 72 und am einzelnen Gegner“).
 
 ---
 
@@ -211,7 +286,7 @@ flowchart TD
 | | DRG | MNK | NIN | RPR | SAM | VPR |
 |---|---|---|---|---|---|---|
 | `CountDownAction` | ✓ (Sprung zum Ziel) | ✓ (mit Sprung zum Ziel) | ✓ | ✓ | ✓ | ✓ (Sprung zum Ziel) |
-| `EmergencyAbility` | ✓ | ✓ | ✓ | **fehlt** | **fehlt** | ✓ |
+| `EmergencyAbility` | ✓ | ✓ | ✓ | – (keine job-eigene Notfallaktion) | – (keine job-eigene Notfallaktion) | ✓ |
 | `HealAreaAbility` | – | **✓** (Earth's Reply, Mantra) | – | – | – | – |
 | `HasOwnInterruptGate` | – | – | – | ✓ | – | ✓ |
 | Combo-Form | if-Kette | Automat | if-Kette | if-Kette | if-Kette | switch |
@@ -227,7 +302,9 @@ verfehlen würde oder der Spieler so knapp an der Grenze steht, dass das Spiel s
 und meldet die gebrauchte Seite nur, wo ein Schritt etwas bringt (B3a). Bewegen tut BossModReborn: mit seiner KI, sonst
 schaltet RSR sein Modul „Automatic movement“ für das Fenster der Seite ein („Bewegung in die Seite über BossMods
 Bewegungsmodul“). Seine Vorgabe dazu: minimale Bewegung in die richtige Stellung (sein Vorschlag vom 15.11., seit dem
-19.11.2026 Vorgabe, A926).
+19.11.2026 Vorgabe, A926). Sie ist die Ausnahme von „nichts, was ihn für Schaden aus einer sicheren Position holt“
+(seine Spielweise): Er hat die Bewegung selbst verlangt, als „Zittern“ an der Kante zwischen hinten und Flanke
+(43–47°), nicht als Lauf um das Ziel. Wo die gebaute Regel darüber hinausgeht, steht unter „Anforderungen“, P6.
 
 **Grundlagen**
 - *Geometrie:* Um die Mitte des Ziels liegen vier Sektoren zu 90°, bezogen auf seine Blickrichtung: vorn, zwei
@@ -235,7 +312,9 @@ Bewegungsmodul“). Seine Vorgabe dazu: minimale Bewegung in die richtige Stellu
   Mitte des Spielers. Belegt in vier Werkzeugen, übereinstimmend: RSR `FindEnemyPositional` (cos 45°), BossModReborn
   `AIHints.GoalSingleTarget` und `GoToPositional`, Avarice `Util` (90–135° Flanke, 135–180° hinten), Resonant. Dazu
   Gemeinschaftsquellen: Square-Enix-Forum („epicenter" des Zielkreises), akhmorning („Position = Mitte des Modells").
-  Kein Spielblatt nennt den Winkel. Das Spiel urteilt auf 0,1° genau wie RSR („Messung an der Puppe“).
+  Kein Spielblatt nennt den Winkel. An der Grenze hinten/Flanke der Trainingspuppe stimmt das Urteil des Spiels mit
+  RSRs 45°-Grenze überein, gemessen bei 0,2° in der Flanke und 0,1° hinten („Messung an der Puppe“); die Grenze des
+  Spiels liegt dort also höchstens 0,2° neben RSRs. Die anderen drei Grenzen und andere Ziele sind nicht gemessen.
 - *Wer Positionals hat (7.x):* alle sechs Nahkämpfer, jeder mit beiden Seiten
   (`ConfigurationHelper.ActionPositional`; consolegameswiki, Kategorie „Positional actions"; Avarice
   `PositionalPotencies`):
@@ -250,7 +329,11 @@ Bewegungsmodul“). Seine Vorgabe dazu: minimale Bewegung in die richtige Stellu
   | VPR | Hindsting Strike, Hindsbane Fang, Swiftskin's Coil | Flanksting Strike, Flanksbane Fang, Hunter's Coil |
 
   Die Regel sitzt auf der Ebene Nahkämpfer; keine Untergruppe weicht ab, Heiler, Tanks und Fernkämpfer haben keine.
-  Erfasst, nicht bearbeitet: Blaumagier (Goblin Punch, vorn) und Sonderinhalte (Lost Assassination).
+  Blaumagier, Goblin Punch (120 Potenz, 220 von vorn; unter Mighty Guard 220 und 320; xivapi v2, `ActionTransient`
+  34563, gelesen 17.12.2026): RSR meldet dafür keine Seite und bewegt nicht (meine Ableitung). Grund: Vorn stehen der
+  Tank und die Kegel des Gegners; ein Schritt dorthin holte ihn für den Bonus aus einer sicheren Stellung. Hält er den
+  Gegner selbst – allein oder unter Mighty Guard als Tank –, steht er ohnehin vorn, und der Bonus fällt von selbst.
+  True North hat der Blaumagier nicht. Erfasst, nicht bearbeitet: Sonderinhalte (Lost Assassination).
 - *Kein Positional:* Gegner mit `IsOmnidirectional` (BNpcBase) und Gegner unter Directional Disregard (Status 3808)
   werden von überall voll getroffen. So lesen es RSR (`HasPositional`), BossModReborn (`Actor.Omnidirectional`) und
   WrathCombo (`TargetNeedsPositionals`).
@@ -281,8 +364,21 @@ Bewegungsmodul“). Seine Vorgabe dazu: minimale Bewegung in die richtige Stellu
   - WrathCombo (a457838): „Dynamic True North" mit Ladungsrückhalt (`RPR_ST_TrueNorthDynamicHoldCharge`).
   - Splatoon zeichnet nur und ist kein Positionswerkzeug.
 - *Was RSR tut:*
-  - Wahl nach Stellung bei SAM, RPR, VPR und NIN: die Aktion, für die er gerade richtig steht, zuerst
-    (`CanHitPositional`). DRG und MNK folgen ihrer festen Folge.
+  - Wahl nach Stellung bei SAM, RPR, VPR und NIN: Unter Aktionen, die sonst gleich viel bringen, geht die zuerst,
+    für die er gerade richtig steht (`CanHitPositional`). DRG und MNK folgen ihrer festen Folge.
+    - *Rang gegenüber Verstärkungen* (Job-Guide, Patch 7.5): Eine Verstärkung der anderen Aktion geht der Stellung
+      vor, wo sie mindestens den Positionsbonus bringt. Schnitter: Gibbet und Gallows 500, von der Seite 560,
+      verstärkt 560, verstärkt von der Seite 620; jede gibt die Verstärkung der anderen. Steht er in der Flanke und
+      trägt Enhanced Gallows, bringen zwei GCDs nach Stellung zweimal Gibbet = 1120, nach Verstärkung Gallows 560 und
+      danach Gibbet 620 = 1180. Viper: Das Gift erhöht den Abschluss um 100, die Seite um 60 (340, von der Seite 400).
+      Welche Seite der Abschluss braucht, legt der zweite Schritt der Combo fest – Hunter's Sting führt zu den beiden
+      Abschlüssen von der Flanke, Swiftskin's Sting zu den beiden von hinten; der vergiftete Abschluss von der falschen
+      Seite bringt 440, ein unvergifteter von der richtigen 400. Ninja: Aeolian Edge nur mit Kazematoi, Armor Crush nur
+      unter vollen Stapeln (Konzept 14); die Stellung wählt nur dazwischen.
+    - Frei nach Stellung sind Gekko und Kasha sowie Hunter's Coil und Swiftskin's Coil: Beide fallen ohnehin, die
+      Reihenfolge kostet nichts.
+    - Ob die Rotationen von Schnitter und Viper diesen Rang halten, ist nicht dokumentiert; offen (TODO, „Nahkämpfer:
+      Wahl nach Stellung gegen Verstärkung der anderen Aktion“).
   - True North im letzten Webfenster, wenn der nächste GCD sein Positional verfehlen würde
     (`StateUpdater.ShouldAddPositional`, Option „Use True North“ unter „Use oGCD abilities“), dazu bei vollen Ladungen im
     Unsicherheitsband (B3c).
@@ -292,9 +388,11 @@ Bewegungsmodul“). Seine Vorgabe dazu: minimale Bewegung in die richtige Stellu
   - `PositionalMove` schaltet BossMods Bewegungsmodul für das Fenster der Seite ein („Bewegung in die Seite über
     BossMods Bewegungsmodul“).
 - *Wer sie liest:*
-  - BossModReborn bewegt den Spieler dorthin. Das tut ihre KI („Follow target", Schalter „Follow
-    RotationSolverReborn's desired positional", ab Werk an) oder ihr Modul „Misc AI: Goes to specified positional"
-    mit dem Kantenpuffer „Stand at positional edges", 0,5, 1,5 oder 3 y. Beide lesen RSRs Seite über
+  - BossModReborn bewegt den Spieler dorthin. Das tut ihre KI („Follow target", Schalter „Use Rotation Solver
+    Reborn's positional", Feld `FollowRSRDesiredPositional`, ab Werk an) oder ihr Modul
+    „Misc AI: Goes to specified positional" mit dem Kantenpuffer („Edge buffer“): an der Kante
+    („Stand at positional edges") oder 0,5, 1,5 oder 3 y nach innen (Namen und Werte an BossModReborn e124067,
+    16.12.2026). Beide lesen RSRs Seite über
     `RotationSolverReborn.ActionUpdater.DesiredPositionalChanged`; BossModReborn fragt `GetDesiredPositional` nur einmal
     beim eigenen Start (`BossMod/Framework/RSR.cs`, d73435e, 28.11.2026).
   - Das Ereignis kommt mit Upstream b515647b7 (28.11.2026) an (A985): Ein statischer Konstruktor von `ActionUpdater`
@@ -318,17 +416,24 @@ Bewegungsmodul“). Seine Vorgabe dazu: minimale Bewegung in die richtige Stellu
 **Bewegung in die Seite über BossMods Bewegungsmodul (A928)**
 
 *Was gilt (gebaut, A928, Ebene Nahkämpfer; `PositionalMove`, Option „Move into positionals through BossMod“ unter
-„Use oGCD abilities“, ab Werk an, seine Vorgabe; aus gilt N):*
+„Use oGCD abilities“, ab Werk an nach seiner Vorgabe zu Voreinstellungen – neue Regeln werden getestet; aus gilt N):*
 - *Fenster:* Der nächste GCD ist positional, True North deckt ihn nicht, sein Ziel hat ein Positional und dreht sich
   nicht mit ihm, und er steht nicht auf der gebrauchten Seite (`FindEnemyPositional`, Mitte zu Mitte; dieser Grund geht
   nicht in die Spur). Ein offenes Fenster bleibt, auch wenn er die Seite erreicht,
-  bis zum Druck dieses GCD oder bis eine Bedingung fällt. *Dreht sich mit* heißt gemessen, nicht angenommen (A948): Das
-  Ziel hält ihn als Ziel, und seine Blickrichtung hat sich in diesem Gebiet seit dem ersten Sehen geändert. Das Halten
-  als Ziel allein sperrt nicht: Die Trainingspuppe hält im Kampf ihren Angreifer als Ziel (A818), dreht sich aber nie,
-  und an ihr übt er Positionals. Dreht sich ein Gegner erst während des Fensters mit, zählt er ab dann als drehend: Das
-  laufende Fenster endet beim nächsten Blick auf die Bedingung, und es öffnet für ihn keines mehr – der Preis ist ein
-  Schritt, den ein mitdrehender Gegner einmal zunichtemacht. Ein positionaler oGCD, der vor diesem GCD ansteht (Trick
-  Attack), hält das Fenster zu, bis er gedrückt ist.
+  bis zum Druck dieses GCD oder bis eine Bedingung fällt. *Dreht sich mit* heißt gemessen, nicht angenommen (A948): Als
+  drehend gilt ein Gegner, solange er ihn als Ziel hält und seine Blickrichtung sich in diesem Gebiet seit dem ersten
+  Sehen geändert hat. Das Halten als Ziel allein sperrt nicht: Die Trainingspuppe hält im Kampf ihren Angreifer als
+  Ziel (A818), dreht sich aber nie, und an ihr übt er Positionals. Dreht sich ein Gegner erst während des Fensters mit,
+  zählt er ab dann als drehend: Das laufende Fenster endet beim nächsten Blick auf die Bedingung, und es öffnet keines,
+  solange er ihn als Ziel hält – der Preis ist ein Schritt, den ein mitdrehender Gegner einmal zunichtemacht. Hält der
+  Gegner ihn nicht mehr als Ziel, öffnen wieder Fenster: Ein gezielter Zauber auf ihn macht aus einem Boss keinen
+  Gegner, der sich dauerhaft mitdreht. Ein positionaler oGCD, der vor diesem GCD ansteht (Trick Attack), hält das
+  Fenster zu, bis er gedrückt ist.
+- *Kein Höchstweg:* Das Fenster öffnet aus jeder Stellung außerhalb der gebrauchten Seite, auch von vorn, und es
+  bleibt offen, wenn sich das Ziel im Fenster zu einem anderen Spieler dreht. Von der Mitte vorn bis zur Grenze hinten
+  sind es 135°, bei 5 y Abstand 11,8 y Weg, bei 6 y/s rund 2 s – ein Lauf um das Ziel, kein Zittern an der Kante. Seine
+  Vorgabe verlangt die minimale Bewegung; ein Höchstweg fehlt („Anforderungen“, P1 und P6; TODO, „Bewegung in die
+  Seite: Höchstweg, Kampf ohne BossMod-Modul, Fehlschläge ohne Bezug zum Schritt“).
 - *Voraussetzungen*, in dieser Reihenfolge geprüft, der erste fehlende Grund geht einmal in die Spur („not now –
   <Grund>“):
   - kein Fehlschlag an diesem Ziel und kein zweiter in diesem Gebiet (Selbstkontrolle);
@@ -356,6 +461,15 @@ Bewegungsmodul“). Seine Vorgabe dazu: minimale Bewegung in die richtige Stellu
     gegnerischer Treffer, der nicht die ganze Gruppe trifft (kein Raidwide), erreicht ihn im Fenster. Nicht: BossMod
     hielt ihn an (Gefahr), er ging selbst, das Ziel drehte sich.
   - Erster Fehlschlag: keine Fenster mehr für dieses Ziel. Zweiter im Gebiet: keine bis zum Gebietswechsel; dann gilt N.
+  - *Schwäche, der Treffer:* Er zählt auch, wenn er mit dem Schritt nichts zu tun hat – ein Verteil- oder
+    Sammelmarker, ein gezielter Zauber auf ihn, der Kegel eines Tankbusters. In einem Kampf mit häufigem gezieltem
+    Schaden stellt der erste solche Treffer die Bewegung für den Boss ab, der zweite für das Gebiet, und er verfehlt
+    wieder jedes Positional ohne Ladung.
+  - *Schwäche, das Verfehlen:* Der Server urteilt mit dem zuletzt gemeldeten Ort („Wann geurteilt wird“). Erreicht er
+    die Seite erst im letzten Meldetakt vor dem Druck, verfehlt das Spiel, und das zählt als Fehlschlag, obwohl der
+    Schritt richtig war. Eine Vorlaufzeit vor dem Druck verlangt das Fenster nicht.
+  - Beide Schwächen sind offen (TODO, „Bewegung in die Seite: Höchstweg, Kampf ohne BossMod-Modul, Fehlschläge ohne
+    Bezug zum Schritt“).
   - Spur: „positional move: BossMod walks you to the <Seite> for <Aktion>“, „positional move: <Aktion> pressed <x>°
     inside its side, true north yes/no - hit/miss/unknown“, „positional move: off for <Aktion> - <Grund>“, „positional
     move: not now - <Grund>“ (einmal je Grund), „positional move: stopped for this target - <Grund>“ und „positional
@@ -384,7 +498,8 @@ Bewegungsmodul“). Seine Vorgabe dazu: minimale Bewegung in die richtige Stellu
     ein Weg um die Kante, nicht um das Ziel. [Schätzung: BossMods Wegsuche nimmt das nächste Feld höchsten Werts, also
     den kürzesten Weg in die Seite.]
   - Schwächen: Nur mit BossMod; steht eine eigene Voreinstellung von ihm aktiv, fasst RSR sie nicht an (dann N). Im
-    Fenster weicht BossMods Wegsuche auch Flächen aus – eine Bewegung aus der Gefahr, nie in sie.
+    Fenster weicht BossMods Wegsuche auch Flächen aus – eine Bewegung aus der Gefahr, nie in sie, soweit BossMods
+    Karte die Gefahr kennt („Tragende Annahmen“, A3).
   - Bedrohung: BossMod ändert Namen von Modul, Spur oder Option; dann lehnt `Presets.Create` ab, die Spur schreibt es
     einmal, und es gilt N.
 
@@ -398,7 +513,8 @@ nur Anzeige. Rückbau von B3: nichts wird gespeichert; ohne die Teile gilt N.
   - Stärke: wirkt ohne BossMod.
   - Schwächen:
     - RSR hat keine Gefahrenkarte. Ein Schritt über die Grenze kann in eine Fläche führen oder unter Pyretic schaden.
-    - Der Schritt bricht Zauber und Kanäle: Iaijutsu, Harpe, Communio, Ten Chi Jin, Meditate.
+    - Der Schritt bricht Zauber und Kanäle: Iaijutsu, Harpe, Communio, Meditate. Ten Chi Jin endet laut Wirktext
+      nicht durch Bewegung (Job-Guide, Patch 7.5).
     - Er kämpft gegen BossMods KI und gegen seine eigene Bewegungstaste.
   - Bedrohung: seine Vorgabe, nichts zu empfehlen, was ihn für Schaden aus einer sicheren Position holt; Konzept 13,
     B6 („RSR dreht, bewegt aber nie").
@@ -471,7 +587,9 @@ nur Anzeige. Rückbau von B3: nichts wird gespeichert; ohne die Teile gilt N.
   bleibt fast jedes zweite Demolieren ohne Ladung.
 - Samurai: an derselben Stelle −0,1° vor der Flanke. Gekko bei +0,1° hinten stets 61 %; Kasha ohne True North dreimal
   56 % gegen 61 % mit – verfehlt, aber als „unknown“ gelesen.
-- *Geometrie bestätigt:* Das Spiel urteilt auf 0,1° genau wie RSR (45°-Grenze, Mitte zu Mitte). `ShouldAddPositional`
+- *Geometrie bestätigt:* Beide Urteile des Spiels stimmen mit RSRs Grenze überein (45°, Mitte zu Mitte): 0,2° in der
+  Flanke gilt als Flanke, 0,1° hinten als hinten. Die Grenze des Spiels liegt an dieser Stelle also höchstens 0,2°
+  neben RSRs; die drei anderen Grenzen und andere Ziele sind damit nicht gemessen. `ShouldAddPositional`
   (`FindEnemyPositional`, cos 45°) und `PositionalWatch` (`SideMargin`) messen dieselbe Grenze. True North fehlte
   allein an den Ladungen.
 - Die Lernregel (B3b) urteilt nur über Drücke „tief“ in einer Seite; an der Kante blieb das Band 0,0°.
@@ -480,7 +598,7 @@ nur Anzeige. Rückbau von B3: nichts wird gespeichert; ohne die Teile gilt N.
 
 | Befund | Antwort |
 |---|---|
-| B1 Weg unbegrenzt | BossMods Ziel ist die nächste Stelle der Seite; Weg und Ort prüft seine Wegsuche |
+| B1 Weg unbegrenzt | BossMods Ziel ist die nächste Stelle der Seite; Weg und Ort prüft seine Wegsuche. Nicht behoben: Ein Höchstweg fehlt („Was gilt“, „Kein Höchstweg“) |
 | B2 schädlicher Fehlschlag nicht erkannt | Treffer im Fenster zählt als Fehlschlag (Selbstkontrolle) |
 | B3 Stillstand, Fehlleitung fehlen | BossMods „Special“ und sein Hook decken sie |
 | B4 nur Endpunkt geprüft | BossMods Wegsuche plant über die Karte |
@@ -491,18 +609,21 @@ nur Anzeige. Rückbau von B3: nichts wird gespeichert; ohne die Teile gilt N.
 | B9 Abbruch als Fehlschlag | nur Verfehlen auf der Seite und Treffer im Fenster zählen |
 | B10 Anker nur positionaler Druck | Fenster hängt am nächsten GCD, nicht am vorigen Druck |
 | B11 Trick Attack | positionaler oGCD hält das Fenster zu |
-| B12 Abstand aus falschem Maß | Kantenpuffer 0,5 y wie BossMods Option; eine Drehung des Ziels deckt True North bei vollen Ladungen (B3c) |
+| B12 Abstand aus falschem Maß | Kantenpuffer 0,5 y wie BossMods Option (bei 5 y Abstand 5,7°). Eine Drehung des Ziels über den Puffer hinaus verfehlt beim ersten Mal; erst danach deckt True North bei vollen Ladungen, weil das Band auf diesen Abstand gewachsen ist (B3c) |
 | B13 Rückstoß im Schritt | BossMods „Special“ |
 | B14 Eingabeprüfung | BossMods Hook |
 
 **Falsifikation der Bewegung**
 - (1) *Kein Defekt:* widerlegt am Mitschnitt (viermal Demolieren mit 0 %, dreimal Kasha mit 56 %; „Messung an der
   Puppe“).
-- (2) *Option falsch:* BossMod bewegt ihn in eine Fläche, die es nicht kennt – derselbe Preis wie seine KI; die
-  Selbstkontrolle stellt nach einem Treffer im Fenster ab.
+- (2) *Option falsch:* nicht widerlegt, sondern begrenzt. BossMod bewegt ihn in eine Fläche, die es nicht kennt; die
+  Selbstkontrolle stellt erst nach dem Treffer ab. Restpreis: ein Treffer je Ziel, zwei je Gebiet, in einer Fläche,
+  die BossMods Karte nicht führt – in schweren Inhalten kann ein Treffer töten. Der Vergleich mit BossMods KI trägt
+  nicht: Die KI schaltet er selbst ein, diese Bewegung ist ab Werk an. Die Hypothese steht als tragende Annahme A3.
 - (3) *Ausgeliefert, nichts ändert sich – warum?* Eine der Voraussetzungen fehlt (BossMod fehlt oder lehnt die
-  Voreinstellung ab, seine KI geht, eine eigene Voreinstellung ist aktiv, das Ziel dreht sich mit ihm). Jeder Fall
-  schreibt seinen Grund einmal in die Spur.
+  Voreinstellung ab, seine KI geht, eine eigene Voreinstellung ist aktiv, das Ziel dreht sich mit ihm), oder die
+  Selbstkontrolle hat für das Ziel oder das Gebiet abgestellt – auch nach einem Treffer oder Verfehlen ohne Bezug zum
+  Schritt („Selbstkontrolle“, Schwächen). Jeder Fall schreibt seinen Grund einmal in die Spur.
 
 **Anforderungen (seine Vorgaben → Kriterium → Ort → Beleg heute → Messweg)**
 
@@ -513,6 +634,10 @@ nur Anzeige. Rückbau von B3: nichts wird gespeichert; ohne die Teile gilt N.
 | P3 | Kein Supergau, im Spiel lernen (14.11.) | nach einem Fehlschlag kein Fenster für das Ziel, nach dem zweiten im Gebiet keines | Selbstkontrolle | statisch | „positional move: stopped for this target/area - …“ |
 | P4 | Seine Taste geht vor (Spielweise) | Eingabe von ihm überstimmt BossMods Bewegung | BossMods Hook | BossMod-Quelltext | – |
 | P5 | Alle Nahkämpfer (Universell zuerst) | jeder GCD in `ActionPositional`; positionale oGCDs halten das Fenster | Fenster | Code | Zeilen bei MNK, SAM, DRG, RPR, VPR, NIN |
+| P6 | Nichts, was ihn für Schaden aus einer sicheren Position holt (Spielweise), mit P1 als seiner Ausnahme | Bewegung nur an der Kante, mit Höchstweg; nur wo die Sicherheit des Schritts belegt ist | Fenster, Voraussetzungen | nicht erfüllt: kein Höchstweg („Kein Höchstweg“), kein Modul des Kampfes verlangt (A3) | – (offen, TODO) |
+
+P1 ist nur zum Teil erfüllt: Das Ziel ist die nächste Stelle der Seite, der Weg dorthin ist nicht begrenzt; der
+Messweg zeigt die Ankunft, nicht das Stehenbleiben nach dem Fenster (A2). P4 hat keinen Messweg.
 
 **Tragende Annahmen**
 - A1: Modul-, Spur- und Optionsnamen gelten in seinem BossMod wie in 8d5ff8e21. Prüfung: `Presets.Create` antwortet
@@ -520,7 +645,16 @@ nur Anzeige. Rückbau von B3: nichts wird gespeichert; ohne die Teile gilt N.
 - A2: Deaktivieren hält die Bewegung im selben Frame an. Bis BossModReborn 7.5.8.15 [Schätzung: BossMods Modul läuft
   nur aus der aktiven Voreinstellung]; ab 7.5.8.16 am Quelltext: `Presets.ClearActive` schaltet die von der
   Voreinstellung eingeschaltete KI aus und leert ihr Ziel im selben Aufruf (`SwitchToIdle`, `Controller.Clear`).
-  Prüfung: unbelegt – keine Spurzeile misst die Stellung nach dem Fenster.
+  Prüfung: unbelegt – keine Spurzeile misst die Stellung nach dem Fenster, und deshalb gibt es keine Vorhersage.
+  Hält die Annahme nicht, bewegt BossMod ihn nach dem Fenster weiter („Absturz“ nennt die Folge für eine verbliebene
+  Voreinstellung).
+- A3: BossMods Karte führt die Gefahren am Weg. Sicher ist das nur mit dem Modul des Kampfes (Konzept 03, „Tödlicher
+  Zähler“: die Mechanik kennt nur das Modul); was die Karte ohne Modul enthält, ist unbelegt. Die Voraussetzungen
+  verlangen kein Modul. Hält die Annahme nicht – neuer Inhalt, Sonderinhalt, Kampf ohne Modul –, führt das Fenster ihn
+  für den Positionsbonus 0,5 y und mehr über die Kante, etwa in einen Rückenkegel; erst der Treffer stellt ab
+  („Falsifikation der Bewegung“, 2). Prüfung: Spurzeile „positional move: stopped for this target - …“ nach einem
+  Treffer im Fenster. Offen (TODO, „Bewegung in die Seite: Höchstweg, Kampf ohne BossMod-Modul, Fehlschläge ohne
+  Bezug zum Schritt“).
 
 **Wechselwirkungen**
 - *Bewegungssperre beim Wirken (Konzept 03):* BossMods Gehen für Positionals fällt zwischen die GCDs. Die
@@ -586,7 +720,9 @@ flowchart TD
 | `MoveForwardAbility` | – | – | ✓ (En Avant) |
 | `MoveBackAbility` | ✓ (Repelling Shot) | – | – |
 
-Die verbleibenden Unterschiede folgen den Aktionen, die nur ein Job hat (A7, 4b3c9412).
+Die verbleibenden Unterschiede folgen den Aktionen, die nur ein Job hat (Curing Waltz, Improvisation, Warden's
+Paean, En Avant, Repelling Shot). Was allen dreien zusteht, haben alle drei: Maschinist und Barde wirken Second Wind,
+der Tänzer hat die Einzelabwehr mit Shield Samba (4b3c9412, A7).
 
 ---
 
@@ -632,7 +768,7 @@ Ablauforganisation, nicht Job-Komplexität.
 
 | Gruppe | gemeinsame Makrostruktur | echte Abweichungen | unbegründete Abweichungen |
 |---|---|---|---|
-| Heiler | Kurzschluss → Sustain → Ressource → AoE → DoT → Filler | Eukrasia, Pet, Karten | Gelehrter ohne Pflege im Pull (kein Sofortschild, Konzept 15) |
+| Heiler | Kurzschluss → Sustain → Ressource → AoE → DoT → Filler | Eukrasia, Pet, Karten; Gelehrter ohne Pflege im Pull (kein Sofortschild, Stehenbleiben erst am Ende des Wall-to-Wall, Konzept 15) | – |
 | Tanks | Ressource → AoE/ST → Combo → Ranged-Fallback | – | Unverwundbarkeit an zwei Orten (Konzept 05) |
 | Melee | Burst → Combo → AoE → Ranged-Fallback | Mudra, Formen, Positionals | – (DRG, MNK und VPR haben den Sprung zum Ziel im Countdown, 060b8fc82, `04`, „Der Sprung zum Ziel am Ende des Countdowns“) |
 | Phys. Ranged | DoT/Ressource → Burst → AoE/ST | Tänze (DNC) | – |
