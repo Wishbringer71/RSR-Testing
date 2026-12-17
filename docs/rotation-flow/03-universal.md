@@ -196,6 +196,10 @@ Drei Regeln halten die Kosten eines Frames unabhängig davon, wie oft eine Frage
 
 Woher die Kosten kommen: Upstream prüft die Herkunft eines Status über die Objekttabelle; jede Regel des Forks mit
 Statusabfragen vervielfacht die Lesungen. Teuer ist, was bei jedem Lesen neu sucht, nicht die Zahl der Regeln (A325).
+Status liest jede Fork-Stelle über `StatusHelper.GetStatuses`, nicht über Dalamuds `StatusList`, die bei jedem Zugriff
+eine Liste und je Status ein Objekt anlegt – Speicherbereinigung im Spielthread, je Frame und Figur. Ausnahmen und
+Prüfmittel: Konzept 24, „Eine Suche, austauschbare Bedingungen“; was die Bereinigung kostet: Konzept 24, „Stand der
+Codebasis“.
 
 **Nicht umgestellt, mit Grund:**
 - *Die Erkennungsabfragen von `DataCenter` je Frame merken* (`IsHostileCastingAOE`, `AreaHitAnnounced` und
@@ -206,10 +210,6 @@ Statusabfragen vervielfacht die Lesungen. Teuer ist, was bei jedem Lesen neu suc
   Suche nicht als eigenen Posten ausweist (die Rotationsentscheidung kostet insgesamt 0,22 ms). Weist eine Messung sie
   als Posten aus, folgt das Merken je Bild. Ausgeschlossen bleibt nur eine zeitbasierte Merkhilfe: Sie griffe über die
   Frame-Grenze, wovor die dritte Invariante warnt.
-- *Dalamuds Statuslisten:* Jeder Zugriff legt eine Liste und je Status ein Objekt an. Kurzlebiger Müll, den die
-  Bereinigung der jüngsten Generation räumt, ohne ihn weiterzureichen (Schluss aus der Lebensdauer). Gemessen ist die
-  Folge: Kein langsamster Durchlauf fiel mit einer Bereinigung zusammen (Kostenzeilen, „Gemessen nach dem Umbau“ und
-  „Die Hotbar-Zeit war die Rotfärbung gesperrter Aktionen“).
 - *Die Zielsuche je `CanUse`* (Upstreams Aufbau): ein Umbau des Kerns ohne Messung, welcher Teil trägt.
 
 **Gemessen nach dem Umbau** (sein Protokoll vom 18.10.2026, Build 274ef44de, 84 Kämpfe in Vierer-Instanzen): im

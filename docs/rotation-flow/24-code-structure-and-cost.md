@@ -45,16 +45,20 @@ Gemessen am 13.11.2026.
 |---|---|
 | Mittel je Durchlauf, über alle Kämpfe gewichtet | 0,35 ms |
 | Anteil an der Framezeit, Median der Kämpfe | 3,8 % |
-| Mittel je Schritt | Rotation 0,25 ms · Ziele 0,13 · Zustand 0,07 · übrige je unter 0,04 |
+| Mittel je Schritt (Gewichtung unbelegt; zusammen mehr als das Mittel je Durchlauf, also keine Teile davon) | Rotation 0,25 ms · Ziele 0,13 · Zustand 0,07 · übrige je unter 0,04 |
 | Durchläufe über einem Frame (16,7 ms) | 10 verschiedene, 21 bis 64 ms |
 | davon im ersten Kampf der Sitzung | 8; die anderen zwei im ersten Kampf auf einem neuen Pfad (vierter Kampf im Turm von Babil, 41. Kampf im Crucible) |
 | davon mit Speicherbereinigung | keiner |
 | langsamste Durchläufe mit Speicherbereinigung | 451 von 759, Median 3,9 ms, höchstens 15,1 ms |
 
-Was das im Kampf heißt: Im Dauerbetrieb kostet RSR weniger als ein Zwanzigstel eines Frames, die
-Speicherbereinigung läuft oft mit und bleibt unter einem Frame. Spürbar ist nur der erste Pull einer Sitzung: Ein
-Durchlauf von bis zu 64 ms hält das Bild für bis zu vier Frames an (Thok ast Thok, 11.11.2026, 45 ms davon im Schritt
-der Rotation). Die Behebung steht unter „Der erste Pull“ (A739), im Spiel bestätigt am 13.11.2026 (A765).
+Was das im Kampf heißt: Im Dauerbetrieb kostet RSR weniger als ein Zwanzigstel eines Frames bei 60 Bildern je
+Sekunde. Die Speicherbereinigung läuft oft mit und bleibt bei 60 Bildern unter einem Frame (höchstens 15,1 ms); bei 120
+Bildern (8,3 ms je Bild) kostet der langsamste Durchlauf mit Bereinigung bis zu zwei Bilder, bei 144 (6,9 ms) bis zu
+drei. Spürbar sind zwei einmalige Ruckler: der erste Pull einer Sitzung – ein Durchlauf von bis zu 64 ms hält das Bild
+für bis zu vier Frames an (Thok ast Thok, 11.11.2026, 45 ms davon im Schritt der Rotation); Behebung unter „Der erste
+Pull“ (A739), im Spiel bestätigt am 13.11.2026 (A765) – und der erste Aufbau der Rotationen eines Jobs, rund 0,45 s
+nach dem Login, 1,1 s beim Laden im Kampf; Behebung unter „Der erste Aufbau der Rotationen eines Jobs“. Die Zahlen der
+Tabelle stammen aus den Kostenzeilen der Kämpfe; ein Aufbau außerhalb des Kampfes steht nicht darin.
 
 **Statisch**, am Quelltext (Stand b0ab17a15):
 
@@ -71,10 +75,11 @@ der Rotation). Die Behebung steht unter „Der erste Pull“ (A739), im Spiel be
   (Methode, Eigenschaft, Feld, die Upstream nicht kennt): 2.873, 164, 974, 1.070 und 931 Zeilen. Das ist der
   Ausgangsstand der Umzüge unter „Fork-Code in eigenen Teildateien“; `DataCenter.cs` hat seither 670 Zeilen (gezählt am
   16.12.2026).
-- *Speicher:* 40 statische Sammlungen mit einer Objekt-Id als Schlüssel; 36 räumen auf (Kampfende, Gebietswechsel oder
-  Verfall). Ohne Räumung: `LastStrikeByEnemy` (geräumt in `TargetUpdater`), `_parriedTraced` (räumt über `RemoveWhere`),
-  `_lastHp` (Upstream, je gesehenem Gruppenmitglied ein Eintrag) und `_tankbusterHelpHeld` (Fork, A373: je Gegner und
-  Aktion ein Eintrag); diesen räumt seit A739 jeder neue Eintrag (Abschnitt „Speicher“).
+- *Speicher:* 40 statische Sammlungen mit einer Objekt-Id als Schlüssel; 36 räumen an Kampfende, beim Gebietswechsel
+  oder über Verfall auf. Von den übrigen vier räumen drei auf anderem Weg: `LastStrikeByEnemy` in `TargetUpdater`,
+  `_parriedTraced` über `RemoveWhere`, `_tankbusterHelpHeld` (Fork, A373: je Gegner und Aktion ein Eintrag) mit jedem
+  neuen Eintrag (A739, Abschnitt „Speicher“). Ohne Räumung wächst nur `_lastHp` (Upstream, je gesehenem
+  Gruppenmitglied ein Eintrag).
 
 ## Die Regeln im Einzelnen
 
@@ -123,9 +128,9 @@ der Kampf vor dem Ende des Vorübersetzens beginnt oder der Ruckler in Bibliothe
 *Im Spiel bestätigt* (13.11.2026, A765): Auf seinem Rechner übersetzte das Vorübersetzen 10.561 und 10.584 Methoden des
 Kerns in 13 bis 15 s im Hintergrund, die Rotation in 0,05 bis 0,5 s, keine abgelehnt. Im ersten Kampf danach kostete
 der teuerste Frame 8,8 und 6,8 ms (25 ms Übersetzung über 800 und 3.000 Durchläufe verteilt). Am 12.11.2026, Build
-ohne Vorübersetzen, waren es 27,2 ms. Kein Frame des ersten Kampfes überschreitet mehr die Hälfte eines Bilds bei 60
-Bildern. Die 13 bis 15 s statt der 0,5 s im Container sind seine Maschine unter dem laufenden Spiel; der Kampf
-begann jeweils Minuten danach.
+ohne Vorübersetzen, waren es 27,2 ms. Kein Frame des ersten Kampfes erreicht mehr ein Bild bei 60 Bildern (16,7 ms);
+der teuerste lag mit 8,8 ms knapp über der Hälfte. Die 13 bis 15 s statt der 0,5 s im Container sind seine Maschine
+unter dem laufenden Spiel; der Kampf begann jeweils Minuten danach.
 
 ### Der erste Aufbau der Rotationen eines Jobs
 
@@ -146,15 +151,25 @@ ist unbelegt.
 *Im Kampf:* Ein stehendes Bild hält auch das Spiel des Spielers an. Er kann nicht ausweichen, während der Kampf auf dem
 Server weiterläuft. Außerhalb des Kampfes sieht er nur einen Ruckler beim Betreten des Gebiets.
 *Optionen:* (0) Nichts tun. (a) Nach dem Kern alle Rotationen aller Jobs vorübersetzen: gemessen 12.013 Methoden in 10 bis 11 s im
-Container, auf seinem Rechner nach dem Verhältnis beim Kern rund siebenmal so lang [Schätzung: über eine Minute
-Rechenzeit eines Kerns je Start], dazu der Speicher für Rotationen, die er in dieser Sitzung nie spielt. (b) Die Gruppe des Jobs
+Container, auf seinem Rechner nach dem Verhältnis beim Kern (13 bis 15 s gegen 0,5 s im Container) 26- bis 30-mal so
+lang [Schätzung: vier bis fünf Minuten Rechenzeit eines Kerns je Start], dazu der Speicher für Rotationen, die er in
+dieser Sitzung nie spielt. (b) Die Gruppe des Jobs
 vorübersetzen, sobald der Spielthread sie bauen will, und den Bau bis dahin aufschieben. Ohne Kampf wird nicht
 begrenzt. Im Kampf wartet der Bau höchstens einen GCD und läuft dann ohne Aufschub. (c) Die Rotationen im Hintergrund
 bauen: Ihre Konstruktoren lesen Blätter und den Zustand des Spiels, deshalb verworfen.
 *Gewählt:* (b). Im Kampf ändert sich gegenüber (0): Die Rotation setzt ihre erste Aktion nach der Übersetzung der Gruppe
 im Hintergrund statt nach einem stehenden Bild gleicher Größenordnung, und das Spiel läuft weiter. Die Grenze von einem
-GCD ist die Einheit, in der die Rotation handelt. Wartet sie länger, verliert sie mehr GCDs, als das stehende Bild
-kostet (gemessen 0,45 bis 1,1 s, ein GCD 2,35 bis 2,5 s). *Preis:* Nach dem Login und nach jedem ersten Wechsel auf
+GCD ist nicht hergeleitet: Solange das Warten nicht länger dauert als das stehende Bild von (0) (gemessen 0,45 bis
+1,1 s), verliert (b) nichts und gewinnt die Bewegung; zwischen dieser Dauer und einem GCD (2,35 bis 2,5 s) setzt die
+Rotation länger keine Aktion als unter (0), auch keine Heilung und keine Abwehr, dafür kann er ausweichen. Läuft die
+Frist ab, übersetzt der Spielthread den Rest der Gruppe selbst; schlechtester Fall: die Frist und danach ein Rest des
+stehenden Bilds. Begann der Bau außerhalb des Kampfes zu warten, sagt die Regel nicht, ab wann die Frist läuft, wenn
+der Kampf währenddessen beginnt. *Offen, mit Preis* (TODO,
+„Erster Aufbau der Rotationen: Frist von einem GCD nicht hergeleitet“): Konstruktion: Im Kampf wartet der Bau
+höchstens so lange, wie der letzte gemessene Bau im Spielthread dauerte (Zeile „rotations of … built on the game
+thread“), ohne Messung einen GCD; die Frist beginnt mit dem Kampfbeginn; Preis: Ist die Übersetzung langsamer als der
+letzte Bau – etwa während das Vorübersetzen des Kerns noch läuft –, steht danach doch ein Rest des Bilds. *Preis:*
+Nach dem Login und nach jedem ersten Wechsel auf
 einen Job handelt die Rotation erst nach der Übersetzung der Gruppe (bei ihm 0,3 bis 0,5 s für eine Rotation samt
 Basisklassen). Übersetzt werden dabei auch die nicht gewählten Rotationen der Gruppe; ihre Konstruktoren und Aktionen
 laufen beim Bau ohnehin. Das Fenster „Rotation wechseln“ baut die Gruppe beim Öffnen weiter sofort
@@ -182,8 +197,9 @@ Brett (A739). Die
 Antwort hängt am Brett, am Feld und daran, ob es erledigt ist – genau diese drei sind ihr Schlüssel, und sie gilt, bis
 sich einer ändert.
 *Nicht angewandt, mit Grund:* die Erkennungsabfragen von `DataCenter` und `HostileTarget` (Konzept 03, „Nicht
-umgestellt"): Ohne Messung, welcher Teil trägt, bleibt A310. Die Kostenzeile mit Übersetzungszeit trennt den
-einmaligen vom dauernden Anteil; ein dauernder Anteil über einem Frame wäre der Beleg.
+umgestellt"): Ohne Messung, welcher Teil trägt, bleibt A310. Die Kostenzeile weist sie nicht als eigenen Posten aus;
+Beleg wäre ein solcher Posten, der die Hälfte des Schritts trägt, in dem er läuft – derselbe Maßstab wie beim
+Rotationsschritt („Entscheiden erst, wenn gedrückt werden kann“).
 
 ### Entscheiden erst, wenn gedrückt werden kann
 
@@ -191,17 +207,18 @@ einmaligen vom dauernden Anteil; ein dauernder Anteil über einem Frame wäre de
 gehen, genügt es, kurz davor zu entscheiden – unter Beachtung der Rechen- und Entscheidungszeit; jeden Frame zu rechnen,
 was verworfen wird, weil noch nichts gedrückt werden kann, ist Arbeit ohne Ergebnis.
 *Am Code:* `ActionUpdater.UpdateNextAction` ruft jeden Frame die ganze Entscheidung (`TryInvoke`, Schritt „next action
-(rotation)", im Mittel 0,25 ms der 0,35 ms eines Durchlaufs). Erst danach prüft `CanDoAction`, ob gedrückt werden darf:
-nicht während eines Zaubers, der länger läuft als der Vorlauf (`CalculatedActionAhead`), und nicht in der
-Animationssperre. In diesen Frames wird die Entscheidung gerechnet und verworfen. Fähigkeiten gehen in beiden Lagen
-nicht, das Spiel lässt sie nicht zu – es geht also keine Aktion verloren, wenn dort nicht entschieden wird.
+(rotation)", im Mittel 0,25 ms je Durchlauf, in dem er lief; „Stand der Codebasis“). Erst danach prüft `CanDoAction`,
+ob gedrückt werden darf: nicht während eines Zaubers, der länger läuft als der Vorlauf (`CalculatedActionAhead`), und
+nicht in der Animationssperre. In diesen Frames wird die Entscheidung gerechnet und verworfen. Fähigkeiten gehen in
+beiden Lagen nicht, das Spiel lässt sie nicht zu – es geht also keine Aktion verloren, wenn dort nicht entschieden
+wird.
 *Was gegen das Überspringen spricht:* (1) Die Anzeige der nächsten Aktion (Leiste, Fenster) stünde in diesen Frames still –
 im Kampf ohne Wirkung. (2) Regeln, die beim Entscheiden Zustand schreiben (Protokollzeilen einer Wahl, der Grund eines
 verfallenen Schlafs, Phasenbücher), sähen weniger Frames; welche das sind, ist vor einem Umbau Member für Member zu
 erheben. (3) Der Gewinn ist der Anteil dieser Frames am Rotationsschritt: bei Zauberern mit 1,5 bis 2,5 s Wirkzeit je
 2,5 s GCD vermutlich mehr als die Hälfte, bei Nahkämpfern die Animationssperre von etwa 0,6 s je Aktion – geschätzt
-0,1 bis 0,15 ms je Frame, 1 bis 2 % der Framezeit (Schluss aus Wirkzeiten, nicht gemessen). Die Ruckler am ersten Pull
-(Übersetzung) berührt es nicht.
+0,1 bis 0,15 ms je Frame, unter 1 % der Framezeit bei 60 Bildern (Schluss aus Wirkzeiten, nicht gemessen). Die Ruckler
+am ersten Pull (Übersetzung) berührt es nicht.
 *Entscheidungszeit:* Der Klickverzug zählt ab dem letzten Klick, nicht ab der Entscheidung
 (`RSCommands.CanDoAnAction`), und der Rotationsschritt läuft im selben Durchlauf vor dem Schritt, der drückt. Wer erst
 im Frame entscheidet, in dem das Tor aufgeht, drückt also im selben Frame wie mit der Entscheidung in jedem Frame; einen
@@ -262,13 +279,16 @@ Schadensbonus, Tankbuster-Vorhersage, Blicke, Reinigungsfrist, Schlaf in den Tie
 Fähigkeiten –, die übrigen bei einem Ereignis, und keine braucht etwas, das nur Dalamuds Objekt liefert: Name und Flags
 des Status kommen aus dem Statusblatt (`TryGetStatusRow`, Clientsprache wie `GameData`), die Quelle aus
 `SourceObject.ObjectId`. Alle lesen deshalb `GetStatuses`; wo nur die Bedingung je Status abweicht, über die eine Schleife
-`StatusHelper.Carries` mit der Bedingung als Parameter. Nebenbei entfällt ein Absturzweg: Dalamuds Getter ist nie `null`, er
-legt die Liste um `GetStatusManager()` an und liest bei einer Figur ohne Statusverwaltung über einen Nullzeiger (goatcorp/
-Dalamud, `BattleChara.cs`, 17.11.2026) – die Prüfungen auf `null` an diesen Stellen schützten nie. `GetStatuses` liest das
+`StatusHelper.Carries` mit der Bedingung als Parameter. Nebenbei entfällt ein Fehlerweg: Dalamuds Getter ist nie
+`null`, er legt die Liste um `GetStatusManager()` an und liest bei einer Figur ohne Statusverwaltung über einen
+Nullzeiger (goatcorp/ Dalamud, `BattleChara.cs`, 17.11.2026) – die Prüfungen auf `null` an diesen Stellen schützten
+nie. Das wird eine `NullReferenceException`, und der Schritt fällt für den Frame aus, wie bei den Cast-Lesungen; das
+Spiel läuft weiter. `GetStatuses` liest das
 Feld der Figur selbst und ruft keine virtuelle Funktion; die Zielwahl lässt Figuren ohne Statusverwaltung ohnehin aus
 (`HasNativeState`). Dalamuds Weg bleibt nur in Upstreams
 Zeilen – der Phantomjob in Kreszentia (`DutyRotation`, gedrosselt) und das Diagnosefenster –, weil jede Fork-Zeile dort
-Merge-Logistik wäre und keine je Frame im Kampf läuft.
+Merge-Logistik wäre und keine je Frame im Kampf läuft. Ob sie Figuren ohne Statusverwaltung lesen, ist unbelegt; tun
+sie es, fällt dort ein Frame des Phantomjobs oder des Fensters aus.
 *Prüfmittel:* `check_status_list.py` weist jede Stelle mit `.StatusList` außerhalb dieser beiden Dateien und der fremden
 Rotationen (die der Fork nicht bearbeitet, `layout.is_third_party`) ab.
 Anforderung: Ein Upstream-Merge oder eine neue Regel bringt die Schleife sonst unbemerkt zurück – sie kompiliert, antwortet
@@ -322,14 +342,18 @@ zurück; er kompiliert und wählt dieselben Ziele. Aufwand ein Textvergleich je 
 
 ### Fork-Code in eigenen Teildateien
 
-*Befund.* Rund 5.850 Zeilen ganzer Fork-Member stehen in fünf Dateien von Upstream. Jede Änderung von Upstream neben
+*Befund.* Rund 6.000 Zeilen ganzer Fork-Member stehen in fünf Dateien von Upstream, 5.850 davon in vieren
+(`DataCenter`, `ObjectHelper`, `CustomRotation_OtherInfo`, `StatusHelper`; Zählung vom 13.11.2026,
+„Stand der Codebasis“). Jede Änderung von Upstream neben
 ihnen ist beim Sync ein möglicher Konflikt, und wer eine Regel des Forks sucht, sucht in 5.600 Zeilen.
 *Gewählt:* Die Klassen werden `partial`; ganze Fork-Member ziehen in Teildateien je Thema, benannt nach dem Konzept, das
 sie tragen (etwa `DataCenter.AreaHits.cs` für Konzept 13). Keine Signatur ändert sich, kein Aufrufer. In der Datei von
 Upstream bleibt ein Wort Fork-Änderung je Klasse (`partial`) neben den Änderungen in Upstreams eigenen Membern.
 *Grenze:* Ein statischer Startwert, der ein anderes statisches Mitglied derselben Klasse liest, steht in derselben Datei
 hinter ihm. Startwerte laufen in der Reihenfolge des Texts, über Teildateien in der Reihenfolge, in der der Compiler die
-Dateien liest – die C#-Spezifikation legt sie nicht fest („Static field initialization"), sie folgt dem Dateinamen. Ein
+Dateien liest – die C#-Spezifikation legt sie nicht fest („Static field initialization"). Sie folgt der Reihenfolge,
+in der der Build die Dateien aufzählt, und die unterscheidet sich zwischen Windows und Linux
+(`Configs.DutiesAndPvP.cs`, 18.11.2026, „Upstreams eigene Aufteilung“); kein Startwert darf an ihr hängen. Ein
 Startwert, der dabei `null` liest, wirft im Typinitialisierer, und die Klasse fällt beim ersten Zugriff ganz aus; bei
 `DataCenter` oder `StatusHelper` ist das RSR als Ganzes, gleich nach dem Laden. Ein Lambda oder eine übergebene
 Methodengruppe liest erst bei ihrem Aufruf und hängt an keiner Reihenfolge. „In ihrer Datei bleiben" genügte nicht:
@@ -347,8 +371,8 @@ Upstream: vorher 7.088, danach 1.431 – der Rest sind Änderungen in Upstreams 
 statischen Felder mit Startwert. Nachgewiesen: jede Codezeile steht danach genau einmal da (Vergleich der Zeilenmengen
 vor und nach), Compile ohne Warnung, alle Prüfungen. Prüfskripte, die eine Klasse lesen, lesen sie samt Teildateien
 (`check_learned_readers`, `check_emergency_heal_threat`); `check_invuln_polarity` und `fixed_values.json` nennen die
-Teildatei. `ActionTargetInfo` bleibt: Dort sind nur 164 Zeilen ganze Fork-Member, 956 Fork-Zeilen stehen in Upstreams
-eigenen Membern.
+Teildatei. `ActionTargetInfo` bleibt: Von seinen 1.142 Fork-Zeilen stehen nur 164 in ganzen Fork-Membern, der Rest in
+Upstreams eigenen Membern (Zählung vom 13.11.2026).
 *Zweite Runde (A746):* `Watcher`, `TargetUpdater`, `CustomRotation_GCD`, `CustomRotation_Ability`, `SummonerRotation`,
 `BlueMageRotation` und die Rotationen `WHM_Reborn`, `SMN_Reborn`, `DRK_Reborn`, `WAR_Reborn`, `SGE_Reborn`, `SAM_Reborn`,
 3.708 Zeilen in 30 Teildateien. Dazu zwei Grenzen mehr: Kein Startwert wandert, auch kein Instanzfeld (ihre Reihenfolge
@@ -381,8 +405,11 @@ Einstellungen im Fenster ist je Filtergruppe unverändert (316 von 316, gemessen
 `Configs.DutiesAndPvP.cs` steht unter Windows vor, unter Linux hinter `Configs.cs`, trägt aber keine geteilte Gruppe.
 
 *Was der Fork aus Upstreams Umbau mitnimmt (A882):* Fork-Felder mit Startwert standen in Upstreams Dateien, weil ihre
-Reihenfolge über Teildateien offen ist. Die Grenze ist schärfer gefasst (A878) und in der CI gesperrt: Ein Startwert,
-der kein anderes statisches Mitglied liest, ist an keine Datei gebunden. Gemessen standen 467 Zeilen solcher Fork-Felder in
+Reihenfolge über Teildateien offen ist. Die Grenze ist schärfer gefasst (A878) und in der CI gesperrt: Ein Startwert ist
+an keine Datei gebunden, wenn er kein anderes statisches Mitglied liest und kein anderer Startwert ihn liest; liest
+einer den anderen, stehen beide in derselben Datei, der Leser hinter dem Gelesenen. Grund: Zieht der Gelesene allein
+um, liest der Leser je nach Reihenfolge der Dateien vor dessen Belegung und wirft im Typinitialisierer. Gemessen
+standen 467 Zeilen solcher Fork-Felder in
 35 Dateien von Upstream, die meisten in `StatusHelper.Tables.cs` (172 Zeilen, 24 Listen) – die Datei, die Upstream am
 häufigsten ändert (viermal seit dem 18.08.2026, beim Sync 7.5.8.4 mit zwölf Konflikten, A853). 19 dieser Listen und 14
 Felder aus `DataCenter.cs`, `.BMR.cs` und `.Combat.cs` stehen in der Fork-Teildatei, die sie liest (Heilziel,
@@ -424,9 +451,14 @@ aus einem Hook (A793). Jede Behebung schloss die eine Stelle, nicht die Klasse.
    ab und schreibt ins Protokoll; das Spiel läuft weiter, RSRs Teil fällt für dieses Ereignis aus.
 
 *Gewählt für Klasse 1:* In jedem Detour läuft außerhalb eines try, dessen catch jede Ausnahme nimmt, nur der Aufruf der
-Originalfunktion; Locals, Parameter, Literale und Feldlesungen über einen Zeiger der Spielstruktur (`self->Feld`)
-dürfen stehen, weil sie keine .NET-Ausnahme werfen. Jeder Aufruf, jeder Konstruktor, jedes gelesene Member außer
-`.Original` steht in einem solchen try. Ein `finally` schützt nicht: Was es ausführt, bekommt sein eigenes try. Der
+Originalfunktion; Locals, Parameter und Literale dürfen stehen, weil sie keine .NET-Ausnahme werfen. Eine Feldlesung
+über einen Zeiger der Spielstruktur (`self->Feld`) wirft über einen Nullzeiger eine `NullReferenceException` – derselbe
+Mechanismus wie bei Dalamuds Cast-Gettern („Eine Suche, austauschbare Bedingungen“); verlässt sie den Detour, endet das
+Spiel. Über einen ungültigen Zeiger ungleich `null` hilft kein try (Klasse 2). *Offen, mit Preis* (TODO,
+„Fehlertoleranz: Feldlesung über einen Nullzeiger außerhalb des try“): Konstruktion: Eine Feldlesung über einen Zeiger
+der Spielstruktur steht im try oder hinter einer Prüfung auf `null` im selben Ausdruck, ausgenommen der Zeiger auf das
+eigene Objekt der Funktion, den das Spiel beim Aufruf übergibt; Preis: eine Prüfung je gelesenem Zeiger. Jeder Aufruf,
+jeder Konstruktor, jedes gelesene Member außer `.Original` steht in einem solchen try. Ein `finally` schützt nicht: Was es ausführt, bekommt sein eigenes try. Der
 Originalaufruf bleibt außerhalb: In einem try würde eine Ausnahme aus dem Detour eines anderen Plugins weiter unten in
 der Kette abgefangen und die Funktion des Spiels danach ein zweites Mal aufgerufen. Ein Fehler wird je Stelle einmal
 je Sitzung geschrieben, ins Dalamud-Protokoll mit Stapel und ins `DefenseTrace.log` als „hook fault: <Stelle> …"
@@ -472,8 +504,12 @@ Protokoll, 29.11.2026, in allen acht Sitzungen): Beim Start meldete Dalamud „C
 Befehle ungeprüft. Es entfernt sie nur, wenn `Enable` sie angelegt hat – in Upstreams Fassung (ab85a41d0,
 30.11.2026), die dasselbe tut wie die des Forks und keine Fork-Zeile mehr braucht (A998). *Optionen:* (0) Nullvariante – Ursachen bleiben unsichtbar. (1) Jede der 154 Fangstellen umbauen –
 Merge-Logistik in Upstreams Dateien, und eine neue Fangstelle fällt wieder heraus. (2) Gewählt: eine Stelle für alle,
-auch künftige. *Kosten:* ein Stapel je geworfener Ausnahme im Prozess (alle Plugins teilen ihn); Ausnahmen sind selten,
-eine je Bild wäre selbst ein Befund. *Sicherheit:* Der Melder fängt alles selbst ab und ruft sich nicht erneut auf (eine
+auch künftige. *Kosten:* ein Stapel je geworfener Ausnahme im Prozess (alle Plugins teilen ihn), auch einer fremden,
+die der Melder danach verwirft. Diese Kosten fallen außerhalb von RSRs Durchlauf an und stehen in keiner Kostenzeile;
+wie oft fremde Plugins werfen, ist nicht gemessen [Schätzung: selten]. Ein fremdes Plugin, das je Bild wirft, ließe
+RSR je Bild einen Stapel erheben. *Offen, mit Preis* (TODO, „ExceptionTrace: Kosten fremder Ausnahmen ungemessen“):
+Konstruktion: Zahl und Zeit der gemeldeten und der verworfenen Ausnahmen in die Kostenzeile; Preis: eine Zeitmessung
+je Ausnahme. *Sicherheit:* Der Melder fängt alles selbst ab und ruft sich nicht erneut auf (eine
 Ausnahme im Melder würde sonst wieder gemeldet). *Vorhersage* („exception-none", `predictions/2026-11-14.json`): In einer
 Sitzung mit Kampf steht keine Zeile „exception:"; steht eine, ist sie eine Ursache zum Beseitigen. Ausgenommen ist eine
 Ursache außerhalb von RSR, die RSR an derselben Stelle selbst behandelt und deren Ausgang die Spur nennt: das verweigerte
@@ -532,12 +568,14 @@ eigene Vorhersage („save-retry-ends“, A1034): Auf jeden Neuversuch folgt „
   mit dem Standardwert entfernt (CA1805). Im Kampf ohne messbare Wirkung, ohne Preis.
 - *Bleibt:* CA1802 in den `Configs`-Dateien – die Felder sind das Muster, aus dem der Source Generator die Einstellungen baut;
   CA1822 an `RunningSwiftGoesToRaise` – geschützte Eigenschaft, die abgeleitete Rotationen lesen;
-  CA1819 in `StatusHelper` – die Felder sind öffentliche Schnittstelle für abgeleitete Rotationen; die übrigen
-  CA1508 auf Fork-Zeilen sind falsch positiv (`Player.Object` ist beim Login `null`, obwohl die Signatur es nicht sagt).
-- *Nicht angefasst:* 579 Befunde auf Upstream-Zeilen und die Klone in Upstreams PvP-Rotationen – keine Wirkung im
-  Kampf, jede Zeile Merge-Logistik. PvP gehört seit dem 13.11.2026 zu seinem Profil (CLAUDE.md, „Nutzungsprofil“); ein
-  Klon ändert dort nichts am Kampf, Fehler darin behandelt Konzept 25. CA1851 in `ActionTargetInfo`: Die Folge ist an
-  diesen Stellen schon eine Liste, der zweite Lauf kostet keine neue Auswahl.
+  CA1819 in `StatusHelper` – die Felder sind öffentliche Schnittstelle für abgeleitete Rotationen;
+  CA1508 an `Player.Object` ist falsch positiv (`Player.Object` ist beim Login `null`, obwohl die Signatur es nicht
+  sagt); CA1508 an der Abwehr gegen einen ungenannten Wert von `HornOrder` ist eine gewollte Abwehr; CA1852 an zwei
+  öffentlichen Klassen, die abgeleitete Rotationen erweitern dürfen.
+- *Nicht angefasst:* 589 Befunde auf Upstream-Zeilen (15.11.2026) und die Klone in Upstreams PvP-Rotationen – keine
+  Wirkung im Kampf, jede Zeile Merge-Logistik. PvP gehört seit dem 13.11.2026 zu seinem Profil (CLAUDE.md,
+  „Nutzungsprofil“); ein Klon ändert dort nichts am Kampf, Fehler darin behandelt Konzept 25. CA1851 in
+  `ActionTargetInfo`: Die Folge ist an diesen Stellen schon eine Liste, der zweite Lauf kostet keine neue Auswahl.
 - *Keine Prüfung in der CI:* Ein zweiter Build mit allen Regeln kostete jeden Lauf rund 40 s für Befunde ohne Wirkung im
   Kampf; die Zahlen dieses Abschnitts sind datiert und werden beim nächsten Audit neu erhoben.
 
@@ -607,16 +645,19 @@ Frame (A325). Das ist Speicherbereinigung im Spielthread (`code.md`, „Struktur
 trägt, ist nicht gemessen (unbelegt; Upstream nennt „drastically improved performance … on larger pulls and weaker
 hardware“ ohne Zahl).
 *Antithese 2 – das Risiko ist angekündigt und abgedeckt:* ClientStructs entfernt einen Member erst nach einer Zeit als
-Warnung. Er baut den Branch vor dem Spielen; ein entfernter Member wird dann ein Fehler beim Bauen, nicht im Kampf. Der
-Abgleich mit Upstream prüft die Referenzen gegen die laufende Dalamud-Fassung (Skill `upstream-sync`, `refscan`).
+Warnung. Er baut den Branch vor dem Spielen; ein entfernter Member wird dann ein Fehler beim Bauen, nicht im Kampf –
+sofern Dalamud nicht erst danach aktualisiert wird [Schätzung: Der Launcher aktualisiert Dalamud beim Start des Spiels,
+nach seinem Bau]. Der Abgleich mit Upstream prüft die Referenzen gegen die laufende Dalamud-Fassung (Skill
+`upstream-sync`, `refscan`).
 *Antithese 3 – Logistik:* Zurück zu Dalamuds Weg hieße, Upstreams Kerndatei dauerhaft abweichend zu führen; jeder Sync
 brächte Konflikte an derselben Stelle.
 *Ergebnis:* Upstreams direkter Weg bleibt, eingeschränkt auf die zentrale Stelle: Status liest der Fork nur über
 `StatusHelper` (dort `GetStatuses`), nicht mit eigenen ClientStructs-Zugriffen in Regeln, damit eine Umbenennung an einer
 Stelle zu beheben ist. Seine These gilt, wo der allgemeine Weg nichts kostet: Für jeden neuen Zugriff auf Spieldaten nimmt
 der Fork zuerst Dalamud oder ECommons, ClientStructs nur, wo es dort keinen Weg gibt oder er je Frame anlegt.
-*Preis:* Für Nutzer eines fertigen Releases fällt die Statusprüfung aus, wenn Dalamud einen genutzten Member entfernt,
-bevor RSR neu erscheint; dasselbe gilt heute schon für jeden der übrigen ClientStructs-Zugriffe.
+*Preis:* Entfernt ein Dalamud-Update einen genutzten Member, fällt die Statusprüfung aus, bis RSR gegen die neue
+Fassung gebaut ist – für Nutzer eines fertigen Releases bis zum nächsten Release, bei einem eigenen Bau vor dem Update
+bis zum nächsten Bau; dasselbe gilt heute schon für jeden der übrigen ClientStructs-Zugriffe.
 
 ## Wie es gemessen bleibt
 

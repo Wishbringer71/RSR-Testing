@@ -1644,6 +1644,29 @@ Ort: Einsatz der Demiklone gegen einen Boss.
 Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
 Konzept 23, „Tiefe Gewölbe: Magicite, Demiklone und Weihrauch“.
 
+### Erster Aufbau der Rotationen: Frist von einem GCD nicht hergeleitet · N
+
+Lädt das Plugin im Kampf oder wechselt er im Kampf erstmals auf einen Job, setzt die Rotation bis zu einen GCD lang
+keine Aktion, auch keine Heilung, wo ein stehendes Bild 0,45 bis 1,1 s gekostet hätte.
+Ort: Aufschub des Baus der Rotationen eines Jobs.
+Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Konzept 24, „Der erste Aufbau der Rotationen eines Jobs“.
+
+### Fehlertoleranz: Feldlesung über einen Nullzeiger außerhalb des try · N
+
+Liest ein Detour außerhalb des try ein Feld über einen Zeiger der Spielstruktur, der in einer Lage `null` ist, endet das
+Spiel mitten im Kampf; die Regel erlaubte das.
+Ort: Detours, Prüfmittel der Hook-Fangstellen.
+Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Konzept 24, „Fehlertoleranz: Code, den das Spiel aufruft“.
+
+### ExceptionTrace: Kosten fremder Ausnahmen ungemessen · N
+
+Wirft ein fremdes Plugin je Bild, erhebt RSRs Melder je Bild einen Stapel; diese Framezeit sieht keine Kostenzeile.
+Ort: `ExceptionTrace`, Kostenzeile.
+Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Konzept 24, „Fehlertoleranz: Code, den das Spiel aufruft“.
+
 ### Begegnungsspezifische Sonderfälle von Upstream ungeprüft · N, U
 
 Die Sonderfälle für M10S, M11S, Orbonne, Lakshmi und Lich in `DataCenter` sind gelesen, nicht gegen ihre Kämpfe

@@ -34527,6 +34527,48 @@ G7, Grundlagen, Optionen, Schlafwahl, Selbstkontrolle, tragende Annahmen und Fal
   Orthos (Demiclones, Protomander of Dread), Heaven-on-High (Magicite, Stockwerke), Pilgrim's Traverse (Juniper
   Incenses, Votive candelabras), Palace of the Dead (Rage, Lust, Resolution).
 
+### A1129 · Alle Konzepte einzeln auf Fehler geprüft, Schritt 1: Konzept 24, 1. Teil (17.12.2026)
+
+Konzept 24 bis „Spieldaten lesen“ (Maßstab, Stand der Codebasis, erster Pull, erster Aufbau, Ergebnis bis zur
+Grundlage, Entscheiden erst beim Drücken, eine Suche, Teildateien, Speicher, Fehlertoleranz, Analyzer, Kommentare,
+Spieldaten); dazu Konzept 03, „Was ein Frame kostet“. 18 Befunde: 1 hoch, 3 mittel, 14 niedrig; alle eingearbeitet.
+Neu im TODO, offene Arbeit: „Erster Aufbau der Rotationen: Frist von einem GCD nicht hergeleitet“, „Fehlertoleranz: Feldlesung über einen Nullzeiger außerhalb des try“, „ExceptionTrace: Kosten fremder Ausnahmen ungemessen“.
+
+- *Hoch:* Konzept 03 führte Dalamuds Statuslisten unter „Nicht umgestellt“ mit der Messung, kein langsamster Durchlauf
+  falle mit einer Bereinigung zusammen; Konzept 24 stellt sie um, sperrt sie im Prüfmittel und misst 451 von 759
+  langsamsten Durchläufen mit Bereinigung. Der Punkt in 03 ist gestrichen, die Umstellung dort mit Verweis genannt.
+- *Mittel:*
+  - Ein Startwert galt als frei, wenn er nichts liest; gebunden ist er auch, wenn ein anderer ihn liest.
+  - Feldlesung über einen Zeiger der Spielstruktur „wirft keine .NET-Ausnahme“: Über einen Nullzeiger wirft sie eine
+    `NullReferenceException`, wie das Konzept bei den Cast-Gettern selbst festhält. Offen mit Preis.
+  - Die Frist von einem GCD beim ersten Aufbau war mit einem Satz begründet, der nur „nicht länger“ trägt; der
+    schlechteste Fall und der Beginn der Frist fehlten. Offen mit Preis.
+- *Niedrig:*
+  - 8,8 ms „unter der Hälfte eines Bilds“ (8,33 ms); berichtigt.
+  - „Rund siebenmal so lang“ folgt aus keiner Zahl; das Verhältnis beim Kern ist 26- bis 30-mal.
+  - Schrittmittel ergeben zusammen 0,45 ms, mehr als das Mittel je Durchlauf (0,35 ms); ihre Gewichtung ist ohne die
+    Protokolle vom 25.10. bis 12.11.2026 nicht nachzurechnen, als nicht additiv gekennzeichnet.
+  - „1 bis 2 % der Framezeit“ für 0,1 bis 0,15 ms; unter 1 %.
+  - Summe der Fork-Member 6.012 statt „rund 5.850 in fünf Dateien“; 1.142 − 164 statt 956 Zeilen in Upstreams Membern
+    von `ActionTargetInfo`.
+  - „Ohne Räumung“ nannte drei Sammlungen, die räumen; nur `_lastHp` wächst.
+  - „Spürbar ist nur der erste Pull“ gegen den ersten Aufbau der Rotationen; beide genannt.
+  - Frame-Grenze nur bei 60 Bildern; 120 und 144 Bilder ergänzt.
+  - Beleg „dauernder Anteil über einem Frame“ tritt bei 3,8 % je Durchlauf nie ein; Maßstab wie beim Rotationsschritt.
+  - Statusliste als „Absturzweg“ gegen die abgefangene Ausnahme der Cast-Lesungen; als Fehlerweg gefasst.
+  - Übersetzungsreihenfolge „folgt dem Dateinamen“ gegen die gemessene Abweichung zwischen Windows und Linux.
+  - Analyzer: CA1852 und die `HornOrder`-Abwehr fehlten unter *Bleibt*; 589 statt 579 Befunde auf Upstream-Zeilen am
+    Stand vom 15.11.2026.
+  - Kosten des Melders: „Ausnahmen sind selten“ hängt an fremden Plugins; unbelegt, offen mit Preis.
+  - Dalamud-Update nach dem eigenen Bau im Preis ergänzt.
+- *Für Schritt 3 vorgemerkt:* ob das Prüfmittel der Startwerte beide Richtungen sperrt; ob ein Detour außerhalb des try
+  ein Feld über einen anderen Zeiger als das eigene Objekt liest; wie lange der Bau im Kampf wartet und ab wann; ob
+  `DutyRotation` und das Diagnosefenster Figuren ohne Statusverwaltung lesen; welche Gewichtung die Schrittmittel der
+  Kostenzeile haben.
+- *Quellen, am 17.12.2026 selbst gelesen:* Konzept 24 bis „Spieldaten lesen“, Konzept 03 „Was ein Frame kostet“;
+  `archive.py find GetStatuses` (A853, A854, A864, A1028); Rechnungen 1000/60/2, 1000/120, 1000/144, 2.873 + 164 + 974 +
+  1.070 + 931, 639 − 50, 643 − 64. Die Protokolle vom 25.10. bis 12.11.2026 liegen in dieser Umgebung nicht vor.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
