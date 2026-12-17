@@ -33741,6 +33741,56 @@ erreicht“.
   Stellen der Gegenaussagen (Serienregel, „Ohne Stufensynchronisation: nicht abgelegt“, „Gemessen wird nur ein Treffer,
   den das Mitglied überleben kann“, „Null ohne Barriere ist kein Schaden“, „Die mitgelieferten Listen“).
 
+### A1114 · Alle Konzepte einzeln auf Fehler geprüft, Schritt 1: Konzept 13, 4. Teil (17.12.2026)
+
+Vierter Teil von Konzept 13 (Tankbuster-Tabelle ab dem Serienfenster, Grenzen der Messung, Was der Baustein eröffnet,
+Revision bis Regel 12), ohne Code. 15 Befunde des Prüfberichts, alle an der Quelle nachgeprüft und berichtigt, 0 hoch,
+7 mittel, 8 niedrig. Neu im TODO unter offener Arbeit: „Tankbuster-Serie: Fenster am GCD des Beobachters“, „Gezielte
+Treffer auf Nicht-Tanks: LP-Vorrat des Jobs“, „Kein Raidwide: gelieferte Einträge und ein Tank-Kegel auf alle vier“,
+„Tiefe Gewölbe: Messung mit starker Ausrüstung einsparend gelesen“, „Flächentabelle: Treffer unter einer anderen Id als
+der Cast“.
+
+- *Mittel:*
+  - Seine Beispiele der Revision rechneten mit einem One-Shot von 150 %, den „nur die Unverwundbarkeit übersteht“. Die
+    Unverwundbarkeit kommt nur, wenn kein Bündel den Tank über der Linie lässt (Konzept 09); Schutzwall, eine Minderung
+    von 40 % und Reflexion tragen bis rund 197 %. Die 150 % waren meine Zahl, nicht seine; er stellte den Treffer als
+    einen, „der nur mit invul gegegnet werden kann“. Jetzt gerechnet mit 1000 %, der Fall 150 % als Bündelfall benannt.
+  - Der ernsteste Einwand („unterschätzte Aktion, Savage-Wipe“) war mit einer nötigen Minderung von 90 % widerlegt; die
+    Schwelle der Größenregel ist der Anteil eines großen Schildes, 25 %, also genügen bei 40 % Anteil 37,5 %
+    unbezifferte Minderung, bei 30 % 16,7 %. Berichtigt, mit Folge.
+  - Serienfenster: Sein Grund „binnen eines GCD keine Heilung“ war falsch (Fähigkeiten ohne GCD, HoT-Ticks) und nicht
+    nötig; die Bindung an den GCD des Beobachters lässt Knallregen unter einem Mönch ab Stufe 76 (2,0 s) zerfallen.
+    Offen mit Preis.
+  - „Kein Raidwide“ setzte voraus, dass jeder Eintrag der Flächenliste schon alle getroffen hat; das gilt nicht für die
+    gelieferten Einträge und lässt den Tank-Kegel auf alle vier außer Acht. Offen mit Preis.
+  - Die Serien Tosende Hyperkanone, Pechschwarzer Pfad und Dimension Null hießen Sofortaktionen ohne Cast; zu jedem
+    Namen führt das Blatt Casts mit 5 s, die Zeilen ohne Wirkzeit sind ihre Treffer. Berichtigt, Zuordnung über den
+    Namen offen mit Preis.
+  - Nicht-Tank-Tabelle: Nur die Überschätzung über die LP-Vorräte war genannt, nicht die Unterschätzung für Magier,
+    Fernkämpfer und Heiler nach einer Messung am Nahkämpfer; die Falsifikation nannte deshalb die falsche stärkste
+    Gegenposition. Offen mit Preis.
+  - Tiefe Gewölbe: Nur die schwächere Ausrüstung war betrachtet; eine Messung mit starker liest einsparend zu klein.
+    Offen mit Preis; außerhalb der Gewölbe gilt dieselbe Richtung für Ausrüstung unter der Gegenstandsstufengrenze,
+    Größe unbelegt.
+- *Niedrig:* die Ausschlüsse einer Tankbuster-Serie je mit eigenem Grund (der gestärkte Angreifer setzt die Summe zu
+  hoch, nicht zu niedrig); Überschätzung mit ihrer Folge zweiter Ordnung; Konzept 08 verwirft die Hochrechnung aus
+  Statussätzen, der unangekündigte Auftakt bleibt blind; „Mäßigung“ ist kein Spielname, richtig „Linderung“; Regel 5
+  nannte für Einträge der alten Datei die verworfene Behandlung; der Inhalt von A395 und A427 statt der Nummer; Walking
+  Dead zählt auch die Selbstheilung des Dunkelritters; ein zu hoher Wert bleibt über den Versionswechsel, bis die
+  Revision ihn senkt.
+- *Für Schritt 3 vorgemerkt:* `learned_revision_model.py` setzt die Unverwundbarkeit ab dem ganzen Leben
+  (`LETHAL = 1.0`) und rechnet seine Beispiele mit 1,50; gegen Konzept 09 zu prüfen, wo ein Bündel reicht. Ob
+  `DataCenter.DefaultGCDTotal` den GCD des Spielers liefert.
+- *Quellen, am 17.12.2026 selbst gelesen:* xivapi v2 (wörtlich): Rampart 7531 „Reduces damage taken by 20%“, Damnation
+  36923 und Guardian 36920 „by 40%“, Reprisal 7535 „by 10%“, Tactician 16889 „by 15%“, Temperance 16536 „by 10%“,
+  deutsch Linderung (auch Status 1872), Plenary Indulgence 7433 deutsch Vollkommener Ablass, Living Dead 3638 (Cure
+  Potency 1500 je Waffenfertigkeit oder Zauber); Trait 367 Enhanced Greased Lightning III, Stufe 76, −20 %; ClassJob
+  ModifierHitPoints (Dragoon und Schnitter 115, Viper 111, Mönch 110, Samurai 109, Ninja 108, Fernkämpfer, Magier und
+  Heiler 105); Wicked Hypercannon 37553/37554 Cast100ms 50, 37555 0; Sable Thread 35566/35640 50, 35568/35641 0;
+  Dimension Zero 49969/50047 50, 49970/50048 0; Uplander Doom 5930 Cast100ms 20, deutsch Knallregen.
+  `archive.py show A395`, `A427`; Konzept 08 (Zeilen zu A340), Konzept 09 („Überlebt heißt: über der Linie“, „Living
+  Dead hat drei Phasen“); `learned_revision_model.py` gelesen, nicht geändert.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

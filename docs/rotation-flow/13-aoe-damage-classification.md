@@ -1930,11 +1930,16 @@ gesicherten Weg wie die Flächentabelle.
     oder auf kein Mitglied gezielt, von derselben Schadensart oder ohne eine –, sonst der offenen Serie eines solchen Casts: Die Kometen von Void Meteor treffen
     ab dem Balken, vor dem Meteor, und gehören so zu seiner Serie.
   - *Die Serie:* Ein Treffer setzt sie fort, solange er dem vorigen früher folgt – der erste dem Ende des Balkens – als
-    das Serienfenster: die Wirkzeit des Casts laut Blatt, mindestens ein GCD (`DataCenter.DefaultGCDTotal`). Die
-    Wirkzeit, weil ein neuer Cast derselben Aktion mindestens so lange braucht; einen neuen Balken trennt die Zuordnung
-    ohnehin. Der GCD für Treffer ohne Cast (Bahamut's Claw, UCoB: fünf Treffer in 3,2 s) und weil binnen eines GCD keine
-    Heilung zwischen zwei Treffer kommt. Alle erhobenen Abstände liegen im Fenster, Knallregen (2,14 s gegen 2,0 s
-    Wirkzeit) nur durch den GCD. Mit einem Tankwechsel zwischen den Treffern hat jeder Tank seine eigene Serie.
+    das Serienfenster: die Wirkzeit des Casts laut Blatt, mindestens ein GCD des Spielers (`DataCenter.DefaultGCDTotal`).
+    Die Wirkzeit, weil ein neuer Cast derselben Aktion mindestens so lange braucht; einen neuen Balken trennt die
+    Zuordnung ohnehin. Der GCD als Untergrenze für Treffer ohne Cast (Bahamut's Claw, UCoB: fünf Treffer in 3,2 s) und
+    für kurze Casts; Heilung zwischen den Treffern zählt ohnehin nicht (Absatz *Fehlerrichtung*). Alle erhobenen
+    Abstände liegen im Fenster, Knallregen (2,14 s gegen 2,0 s Wirkzeit) nur durch den GCD – und nur, solange der GCD
+    des Spielers nicht unter 2,14 s liegt: Der Abstand der Treffer hängt am Gegner, das Fenster am Job des Beobachters.
+    Ein Mönch ab Stufe 76 hat 2,0 s (Merkmal Enhanced Greased Lightning III, laut Wirktext −20 % auf Wirk- und
+    Wiederaufladezeit). *Offen, mit Preis* (TODO, „Tankbuster-Serie: Fenster am GCD des Beobachters“): Konstruktion:
+    Untergrenze 2,5 s, der Grund-GCD, unabhängig vom Job; Preis: Zwei Einsätze ohne Balken binnen 2,5 s verschmelzen
+    öfter als unter einem kürzeren GCD – mehr Abwehr, die sichere Richtung. Mit einem Tankwechsel zwischen den Treffern hat jeder Tank seine eigene Serie.
   - *Ohne Cast:* Treffer, die kein Cast erklärt – ein Marker ohne Wirken –, bilden die Serie unter der Id ihres ersten
     Treffers, derselben, die der Marker lernt (Konzept 09, „Ein Marker ohne Wirken"); ihr Fenster ist die Wirkzeit
     dieser Zeile, mindestens ein GCD.
@@ -1945,10 +1950,12 @@ gesicherten Weg wie die Flächentabelle.
     Minderung zurückgerechnet, die bei ihm stand – und die Dauer vom ersten bis zum letzten Treffer, beide als
     Höchstwert, die Dauer auch ohne höhere Summe. Ob unter Verwundbarkeit, entscheidet der erste Treffer: Eine
     Verwundbarkeit, die ein früherer Treffer derselben Serie legte (Crush Helm), gehört zum Tankbuster und kommt mit ihm
-    wieder. Nicht abgelegt wird eine Serie mit einem Treffer von einem Angreifer mit Schadensverstärkung, bei einem
-    Wirken auf das eigene Ziel mit einem Treffer, der mehr als ein Ziel erreicht, und mit einem Treffer ohne Schaden
-    (Unverwundbarkeit, Ausweichen): Ihre Summe wäre nur eine Untergrenze, und der Plan hielte für sie die übrige Abwehr
-    zurück. Vor A454 lag in diesem Fall der ungedeckte Rest als Einzeltreffer in der Tabelle. Ein Effektsatz zählt je
+    wieder. Nicht abgelegt wird eine Serie mit einem Treffer ohne Schaden (Unverwundbarkeit, Ausweichen) – ihre Summe wäre
+    nur eine Untergrenze, und der Plan hielte für sie die übrige Abwehr zurück; vor A454 lag in diesem Fall der
+    ungedeckte Rest als Einzeltreffer in der Tabelle –, eine mit einem Treffer eines Angreifers mit
+    Schadensverstärkung – ihre Summe wäre zu hoch und zöge eine Unverwundbarkeit ohne Not (Absatz „Nach oben
+    ausgeschlossen“) – und bei einem Wirken auf das eigene Ziel eine mit einem Treffer, der mehr als ein Ziel erreicht:
+    Das ist ein Cleave oder Raidwide, kein Tankbuster. Ein Effektsatz zählt je
     Tank einmal. Serien und verfolgte Casts verfallen mit ihrem Fenster und mit den Ziellisten außerhalb des Kampfes.
   - *Wer liest:* der Plan die Summe als P und die Dauer für den Horizont (Konzept 09, „Die Rechnung"); die Hilfe für das
     Ziel eines Tankbusters ebenso (`DataCenter.AimedTankbusterLeaves`); der Tankwechsel die Summe („eine Wiederholung
@@ -1958,7 +1965,8 @@ gesicherten Weg wie die Flächentabelle.
     ist 0.
   - *Fehlerrichtung:* Zu kurz – die Serie zerfällt in Einzeltreffer wie vor A454 – wird sie, wenn der Beobachter einen
     kürzeren GCD hat als der Abstand (Knallregen bei einem GCD unter 2,14 s); der Höchstwert behält die längere Serie
-    eines anderen Beobachters. Zu lang wird sie nur ohne neuen Cast: Zwei Einsätze ohne Balken binnen eines Fensters
+    eines anderen Beobachters, wenn es sie gibt. Sonst steht nur ein Einzeltreffer in der Tabelle, und der Plan rechnet
+    mit ihm statt mit der Summe (Knallregen: ein Treffer statt sechs, die zusammen 85 % nahmen). Zu lang wird sie nur ohne neuen Cast: Zwei Einsätze ohne Balken binnen eines Fensters
     verschmelzen, und ein gleichnamiger Treffer, der nicht zum Tankbuster gehört, erhöht die Summe – beides mehr Abwehr,
     die sichere Richtung (Stufe 3). Heilung zwischen den Treffern zählt nicht: Die Summe ist, was der Tank ohne Heilung
     nimmt, wie der Plan rechnet (Konzept 09, „Ohne Risiko"); bei langen Serien kleiner Treffer (Knallregen: sechs
@@ -1978,7 +1986,9 @@ gesicherten Weg wie die Flächentabelle.
   - *Wer ihn liest:* nur der Tankbuster-Plan, für einen Cast auf den Spieler, und er hält für ihn nichts weiter zurück
     (Konzept 09). Für die Leser, die die Abwehr öffnen oder Hilfe rufen (`IsLearned`: `IsKnownTankbusterCastAt`,
     `AimedTankbusterLeaves`, Helfererkennung), ist er kein bekannter Tankbuster: Im Pull ist er jeder Trash-Zauber auf
-    den Tank, und mit ihm kehrte die Staffel zurück, die A395 im Pull abgestellt hat. Der Tankwechsel bleibt bei Liste
+    den Tank, und mit ihm kehrte zurück, was A395 abgestellt hat: Im Pull hob jeder nicht unterbrechbare
+    Trash-Zauber über einen GCD auf den Tank die Pull-Rückhaltung auf, und die großen Minderungen fielen nach der
+    Staffel, ohne dass der Verlauf sie brauchte. Der Tankwechsel bleibt bei Liste
     und Marker. Eine Landung unter Liste oder Marker hebt das Kennzeichen für immer auf.
   - *Grenzen:* Einen Treffer, den ein unsichtbarer Helfer statt des Wirkers bringt, erkennt die Zuordnung nur unter dem
     Namen des Casts; bei ausgeschaltetem RSR ohne Auto-On aktualisiert RSR die Ziele nicht und verfolgt nichts.
@@ -2028,17 +2038,28 @@ gesicherten Weg wie die Flächentabelle.
     Abklingzeiten auf Trash-Blitze; nur innerhalb des Kampfes messen – derselbe Bau ohne Gedächtnis, und der erste Treffer
     jedes Abends bliebe ungemindert; die Werte in die Tankbuster-Tabelle legen – A312.
   - *Grenzen:* Beim ersten Mal ist die Größe unbekannt, und nichts öffnet; ab der ersten sauberen Landung gilt sie,
-    auch im selben Kampf. Die Tabelle hält je Aktion den höchsten Anteil über alle Nicht-Tanks; ein Wert vom Magier mit
-    kleinerem LP-Vorrat gilt auch für den Nahkämpfer – das überschätzt dort, in die sichere Richtung. Zwei Zauber auf
+    auch im selben Kampf. Die Tabelle hält je Aktion den höchsten Anteil über alle Nicht-Tanks. Die Jobs haben verschieden
+    große LP-Vorräte (Modifikator der Maximal-LP im Jobblatt: Dragoon und Schnitter 115, Viper 111, Mönch 110, Samurai
+    109, Ninja 108, alle Fernkämpfer, Magier und Heiler 105). Ein Wert vom Magier überschätzt den Treffer für den
+    Nahkämpfer, die sichere Richtung. Hat die Aktion bisher nur einen Nahkämpfer getroffen, unterschätzt sein Anteil
+    den Treffer für Fernkämpfer, Magier und Heiler um bis zu rund 10 % seines Werts (23 % am Dragoon sind rund 25,2 %
+    am Magier; Vitalität der Ausrüstung nicht gerechnet), die gefährliche Richtung: Ein Treffer knapp über dem Anteil
+    eines großen Schildes bleibt dort ungemindert, solange das Mitglied nach dem unterschätzten Wert über der
+    Einzelheilungslinie bleibt. *Offen, mit Preis* (TODO, „Gezielte Treffer auf Nicht-Tanks: LP-Vorrat des Jobs“):
+    Konstruktion: den Anteil mit dem Verhältnis der LP-Modifikatoren von gemessenem und gelesenem Job umrechnen; Preis:
+    Unterschiede der Vitalität aus der Ausrüstung bleiben ungerechnet. Zwei Zauber auf
     ihn zugleich (in M4 um 18:34:00, je zwei Ziele) werden nicht gelernt. Ein unterbrechbarer Zauber öffnet nichts, wie überall
     im Flag (`IsHostileCastingBase`); gelernt wird er trotzdem.
   - *Falsifikation:* Kein Defekt – widerlegt durch M4 (60 % gezielt, keine Minderung). Option falsch – die stärkste
-    Gegenposition ist die Überschätzung über alle Nicht-Tanks; sie kostet eine Abklingzeit bei einem Treffer knapp unter
-    dem Schild-Anteil, kein Leben, und hält deshalb nicht. Ausgeliefert, und nichts ändert sich – (1) beim ersten Treffer
+    Gegenposition ist die Unterschätzung für einen Job mit kleinerem LP-Vorrat (*Grenzen* dieses Absatzes). Sie hält in
+    diesem Umfang: Ein Treffer bis rund 10 % über dem gemessenen Anteil bleibt ungemindert, wo er knapp über dem
+    Schild-Anteil liegt, und die Einzelheilungslinie greift nur mit dem unterschätzten Wert; deshalb steht sie dort als
+    offen mit Preis. Die Gegenrichtung, die Überschätzung, kostet eine Abklingzeit bei einem Treffer knapp unter dem
+    Schild-Anteil, kein Leben. Ausgeliefert, und nichts ändert sich – (1) beim ersten Treffer
     eines Zaubers, der in keiner Datei steht; (2) bei einem Job ohne Einzelabwehr für sich (dann bleibt die Hilfe des
     Heilers); (3) wenn RSR aus ist – der Effekt-Handler misst trotzdem, nur die Zuordnung zum Cast fehlt dann, und der
     Treffer bleibt ungelernt (wie beim Tank).
-- **Kein Raidwide:** Eine Aktion der Flächenliste hat schon einmal jedes Mitglied getroffen; sie ist nicht der
+- **Kein Raidwide:** Eine Aktion der Flächenliste ist nicht der
   Tankbuster eines Markers, auch wenn sie das markierte Mitglied trifft, solange der Marker steht
   (`TankbusterTable.IsPartyWide`), nicht jede Aktion in diesem Fenster (A337): Sonst kamen in seinen Protokollen vom
   22. und 23.10.2026 Feldgeschrei (zwei Fassungen, bis 25 Ziele) und Wehklagen so in die Tabelle, zusammen mit dem
@@ -2047,6 +2068,17 @@ gesicherten Weg wie die Flächentabelle.
   weil ein Speichern mit ihr zusammenführt und nie entfernt; jeder Leser übergeht es (`IsLearned`, `PredictedShare`).
   Ein Raidwide, der noch nicht in der Liste steht, kommt beim ersten Mal noch hinein und wird übergangen, sobald die
   Liste ihn aufnimmt.
+  - *Was die Liste belegt:* Ein Eintrag, den RSR selbst aufgenommen hat, traf jedes Mitglied einer Gruppe ab vier. Die
+    gelieferten Einträge (Abschnitt „Die mitgelieferten Listen: Upstream und cactbot“) sind hier nicht gemessen; cactbot
+    sagt sie als Raidwide an, und dass einer davon zugleich ein Tankbuster ist, ist unbelegt [Schätzung: selten]. Ein
+    Tank-Kegel, in dem in einer Vierergruppe alle vier standen, kommt ebenso in die Liste („Record enemy AoE actions“ an),
+    und die Liste entfernt nie:
+    Ab dann übergeht jeder Tankbuster-Leser seinen Wert, und ein tödlicher Tankbuster verliert Plan, Tankwechsel und
+    Unverwundbarkeit; der Tank bekommt nur die Abwehr eines unbewerteten Tankbusters. *Offen, mit Preis* (TODO, „Kein
+    Raidwide: gelieferte Einträge und ein Tank-Kegel auf alle vier“): Konstruktion: Eine Id, die zugleich in der
+    Tankbuster-Liste steht, bleibt Tankbuster, und ein späterer Treffer auf nur einen Tank hebt die Einordnung als
+    Raidwide für diese Aktion wieder auf; Preis: Ein Raidwide, der einmal nur einen Tank erreicht – die übrigen tot oder
+    außer Reichweite –, käme wieder als Tankbuster in die Tabelle, der Fall, den dieser Absatz verhindert.
 - **Zurückgerechnet auf ungemindert:** Der gemessene Anteil wird durch die Minderung geteilt, die beim Einschlag
   stand.
   - Auf dem Getroffenen zählt sein eigener Anteil, auf dem Angreifer der Anteil nach Schadensart: physisch für
@@ -2099,7 +2131,14 @@ Deshalb legt keiner der drei Speicher, die eine Größe lernen, eine solche Mess
 Tiefen Gewölbe: Ihre `ContentFinderCondition` führt keine Synchronisationsstufe (`ClassJobLevelSync` 0 für Palast der
 Toten, Himmelssäule, Eureka Orthos und Pilgers Pfad, xivapi 06.11.2026), also lernt RSR dort – die Flächentabelle
 führt Valfodr aus dem Pilgerpfad („Die Tankbuster-Tabelle“, *Was gemessen wird*). Ob die Ausrüstungsstärke, die das Gewölbe selbst führt, die Treffer
-verschiebt, ist nicht gemessen; eine schwächere zeigt größere Treffer, die sichere Richtung. Dasselbe gilt
+verschiebt, ist nicht gemessen; wenn ja, in beide Richtungen. Wurde eine Aktion nur mit starker gemessen und trifft sie
+später einen Speicherstand mit schwächerer, zeigt RSR einen zu kleinen Wert, und weil er in der laufenden Version auch
+einsparend gilt, ist das die gefährliche Richtung (Abschnitt „Maßstab: wofür ein gelernter Wert gelesen wird“);
+umgekehrt eine Überschätzung, die sichere. Dieselbe Richtung hat außerhalb der Gewölbe eine Ausrüstung unter der
+Gegenstandsstufengrenze des Inhalts; wie groß der Unterschied dort ist, ist unbelegt. *Offen, mit Preis* (TODO, „Tiefe
+Gewölbe: Messung mit starker Ausrüstung einsparend gelesen“): Konstruktion: Messungen aus den Tiefen Gewölben nur
+schützend lesen, einsparend als unbewertet; Preis: Dort lässt weder die Größenregel noch der Tankbuster-Plan Schutz aus,
+jeder gelistete Cast kostet seine Minderung. Nicht abgelegt wird eine Messung
 in einer Gruppe ohne Beschränkung bei gleicher Stufe: Dort fehlt die Gegenstandsstufengrenze, und jeder Treffer fällt
 ebenso kleiner aus. Erkannt wird sie an der Inhaltssuche (`DataCenter.InUnrestrictedParty`, A466):
 `ContentsFinderQueueInfo.PoppedContentIsUnrestrictedParty` beschreibt den zuletzt aus der Warteschlange gekommenen
@@ -2183,7 +2222,7 @@ seine maximalen LP ohne Erhöhung umgerechnet und höchstens als ganze Maximalge
 Minderung, die beim Einschlag noch steht (`DataCenter.AreaShareNow`): auf dem Mitglied, das sie am wenigsten schützt,
 und auf dem Wirker; eine, die vor dem Ende des Casts ausläuft – bei einer Serie vor ihrem letzten Treffer –, zählt
 nicht. Beleg: Seelenüberfluss (#37707) traf ihn am
-26.10.2026 mit 25 % unter Vollkommener Ablass, Mäßigung und Taktiker; zurückgerechnet rund 34 % (Taktiker 10 %) oder
+26.10.2026 mit 25 % unter Vollkommener Ablass, Linderung und Taktiker; zurückgerechnet rund 34 % (Taktiker 10 %) oder
 36 % (ab Stufe 98 15 %), und Glockenspiel blieb mit dem kleinen Wert liegen (A419). Ohne Rückrechnung wäre der Messwert
 Schaden nach Minderung, und die Höchstwertregel federte das nur ab. Die Rückrechnung geht auf seinen Einwand zurück (A26:
 „wer den absoluten Wert hat, kann die Störfaktoren herausrechnen"); verworfen war sie, solange nur
@@ -2205,13 +2244,16 @@ everybody above …"), am Treffer, wie er landet.
 **Eine unterschätzte Aktion wird nicht gemindert, und in einem Savage-Kampf ist das ein Wipe.** Der
 ernsteste Einwand, und für synchronisierte Messungen trägt er kaum: Die bezifferte Minderung ist herausgerechnet
 (Abschnitt „Grenzen der Messung", erster Absatz), eine Barriere verfälscht nichts (A449); was bleibt, ist eine
-unbezifferte Minderung. Selbst ungerechnet läge ein Raidwide mit vierzig Prozent Potential unter zehn bis zwanzig
-Prozent Gruppenminderung bei zweiunddreißig bis sechsunddreißig — weit über jeder Bagatelle. Eine Verwechslung verlangte
-eine Minderung von neunzig Prozent, die es nicht gibt. Für eine Messung über der Stufe des Inhalts hielte der Einwand;
+unbezifferte Minderung. Unter die Schwelle der Größenregel – den Anteil eines großen Schildes, 25 % (The Blackest Night) –
+fiele ein Raidwide mit dem Anteil P erst, wenn die unbezifferte Minderung 1 − 25/P überstiege: bei 40 % mehr als 37,5 %,
+bei 30 % schon mehr als 16,7 %. Das verlangt mehrere unbezifferte Minderungen zugleich [Schätzung: selten]. Tritt es
+ein, landet der nächste Treffer ohne die eigene Gruppenminderung, sofern auch niemand unter die Heilschwelle fiele, und
+der erste Treffer unter weniger Minderung hebt den Wert. Für eine Messung über der Stufe des Inhalts hielte der Einwand;
 sie wird deshalb nicht abgelegt (A452), ebenso eine Messung in einer Gruppe ohne Beschränkung (A466).
 
 **Verwundbarkeitsstapel verfälschen nach oben.** Zutreffend, und die Fehlerrichtung ist die sichere:
-Überschätzung kostet eine Abklingzeit, Unterschätzung ein Gruppenmitglied.
+Überschätzung kostet eine Abklingzeit, die dem nächsten Treffer fehlen kann (Abschnitt „Maßstab: wofür ein gelernter
+Wert gelesen wird“), Unterschätzung trifft ein Mitglied ohne Schutz.
 
 **Die Rechnung misst am falschen Mittel.** Was `DefenseArea` auslöst, ist überwiegend prozentuale
 Minderung und nicht Absorption, während „Puffer minus Einschlag" Absorption beschreibt. Zutreffend und
@@ -2228,10 +2270,17 @@ einen Treffer, den ein gut Stehender nicht braucht. Fehlerrichtung sicher. Ein A
 erfundene Zahl bilden, und welcher Treffer der richtig stehende war, sagt das Spiel nicht.
 
 **Serien kleiner Einschläge:** Eine gelistete Aktion mit Wirkzeit wird als Serie gemessen („Eine Serie zählt als ein
-Angriff"). Die meisten Serien in seinen Kämpfen sind aber Sofortaktionen ohne Wirkzeit (Tosende Hyperkanone,
-Pechschwarzer Pfad, Dimension Null; Aktionsblatt, Cast100ms 0): Die misst die Tabelle gar nicht, sie kommen nicht in
-die Liste und bleiben unbewertet, also gemindert wie vor der Tabelle. Angekündigt werden sie nur über
-BossModReborn. Was die Glocke des Weißmagiers aus ihnen macht, zählt `HitSeries` getrennt (Konzept 08).
+Angriff"). Die meisten Serien in seinen Kämpfen landen unter Ids ohne Wirkzeit (Aktionsblatt, Cast100ms 0), während ein Cast
+gleichen Namens mit 5 s Wirkzeit unter anderer Id läuft: Tosende Hyperkanone (#37553 und #37554, Treffer #37555),
+Pechschwarzer Pfad (#35566 und #35640, Treffer etwa #35568 und #35641), Dimension Null (#49969 und #50047, Treffer
+#49970 und #50048) [Schätzung: Die Zeilen ohne Wirkzeit sind die Treffer der gleichnamigen Casts; das Blatt verknüpft
+sie nicht]. Die Flächentabelle misst nur eine Aktion mit Wirkzeit unter ihrer gelisteten Id (Abschnitt „Die Werte und
+ihr Schutz“, *Die Messung hat diese Tore*); diese Treffer misst sie nicht, und die Serien bleiben unbewertet, also
+gemindert wie vor der Tabelle. Angekündigt sind sie, wenn die Id des Casts in der Liste steht, sonst nur über
+BossModReborn. *Offen, mit Preis* (TODO, „Flächentabelle: Treffer unter einer anderen Id als der Cast“): Konstruktion:
+die Treffer über den Namen dem laufenden gelisteten Cast zuordnen, wie die Tankbuster-Tabelle es tut (Abschnitt „Die
+Tankbuster-Tabelle“, *Wann ein Treffer zählt*); Preis: Ein gleichnamiger Treffer, der nicht zur Serie gehört, erhöht die
+Summe, die sichere Richtung. Was die Glocke des Weißmagiers aus ihnen macht, zählt `HitSeries` getrennt (Konzept 08).
 
 **Der VFX-Zweig umgeht die Rechnung.** `IsHostileCastingAOE` erkennt auch Stack- und Spread-Marker
 über Effektpfade statt über Aktions-Ids; für die gibt es kein Potential, also greift die Rechnung dort
@@ -2243,11 +2292,11 @@ fällt nach dem Bauen sonst nicht mehr auf.
 
 ## Was der Baustein eröffnet
 
-**Er schließt die letzte benannte Lücke der Laufzeitbeobachtung.** Konzept 08 führt als verbliebene
-Grenze die Blindheit vor dem **ersten** Treffer eines Pulls und sieht dafür eine Hochrechnung aus
-Statussätzen vor — eine gepflegte Tabelle mit genau der Alterung, die dieses Projekt sonst vermeidet.
-Ein angekündigter Cast mit bekanntem Potential **ist** die Vorausschau auf den ersten Treffer, und sie
-kommt ohne Statussätze aus.
+**Er schließt die Lücke vor dem ersten Treffer, wo der Treffer angekündigt und gemessen ist.** Ein
+angekündigter Cast mit bekanntem Anteil **ist** die Vorausschau auf den ersten Treffer; eine Hochrechnung aus
+Statussätzen – eine gepflegte Tabelle mit genau der Alterung, die dieses Projekt sonst vermeidet – braucht es dafür
+nicht (Konzept 08 führt sie als nicht nötig, A340). Ein unangekündigter Trash-Auftakt bleibt blind (Konzept 08, Frage
+„Wie steht es vor dem ersten Treffer eines Pulls?“).
 
 **Er macht die Gefahrenfrage mitgliedsgenau** – gebaut in A1040 (Konzept 07, „Der letzte Ausweg“): Die
 Notfall-Vollheilung fragt je Mitglied, ob der Einschlag **dieses** Mitglied nach seinem gemessenen Anteil unter die
@@ -2265,7 +2314,9 @@ nicht anzeigen und auf eine Auswertung warten. Vorgabe des Auftraggebers: Eine S
 was sich selbst nachsteuert. Das Herausrechnen je Treffer innerhalb einer Version ist
 **nicht gebaut**, und der Nutzen ist nicht bloß Diagnose: Ein Anteil, den eine Barriere oder eine unbezifferte
 Minderung zu niedrig hielt, bleibt zu niedrig, bis ein Treffer unter weniger davon ihn anhebt; ein Anteil, den ein
-Fehlschlag oder ein gestärkter Wirker zu hoch setzte, bleibt bis zum nächsten Versionswechsel zu hoch. Die bezifferte
+Fehlschlag oder ein gestärkter Wirker zu hoch setzte, bleibt in dieser Version zu hoch und danach, bis die Revision
+ihn senkt (Regeln 5 und 5b, für Einträge der alten Datei der gleichbleibende Abfall): Die übernommene Schicht gilt
+schützend weiter (Regel 4). Die bezifferte
 Minderung rechnet die Messung heraus (A441).
 
 **Wer den Verbraucher baut, löst mehr als eine Frage.** Welche das sind und welcher Baustein wie viele
@@ -2332,7 +2383,9 @@ Sicherheit vor Schaden, gewichtet mit der Wahrscheinlichkeit – gewichtet die b
 - Ein **zu hoher** Wert kostet Abklingzeit und GCDs, also Schaden. Zweiter Ordnung kostet er Überleben: Eine
   Unverwundbarkeit oder ein großes Bündel ohne Not fehlt dem nächsten Treffer, der es braucht. Wählt der Plan wegen eines
   zu hohen Werts Living Dead statt eines Bündels, das gereicht hätte, und tötet der Treffer ungemindert noch, führt er
-  in Walking Dead, und die Heiler müssen die ganze Gesundheit binnen seiner Dauer herstellen (Optionstext „Use the
+  in Walking Dead, und binnen seiner Dauer muss Heilung in Höhe der ganzen Maximalgesundheit eingehen – die
+  Selbstheilung des Dunkelritters (1500 Potenz je Waffenfertigkeit oder Zauber) und die der Heiler zusammen (Konzept 09,
+  „Living Dead hat drei Phasen“) (Optionstext „Use the
   invulnerability before a tankbuster nothing less survives"). Ein Schlafversuch steht in der GCD-Folge vor der Heilung
   (`CustomRotation_GCD`, nach Notfall und Unterbrechung).
 - Ein **zu niedriger** Wert in einer einsparenden Entscheidung nimmt einem Treffer den Schutz, den er braucht – der
@@ -2360,7 +2413,7 @@ begründet.
 | `SleepOutcomes` | `SleepInterruptWatch` | „ein Schlaf hat es schon gestoppt" öffnet den Versuch | „Schlaf stoppt es nicht" (`IsUnstoppable`) | zu niedrig/als unstoppbar: Wirken landet |
 | `SleepResistantKinds` | `SleepInterruptWatch.LocksOn` | – | kein Versuch auf die Art | Wirken landet; je Version einmal geprüft (Stufe 4) |
 | `SleepDiminishing` | ebenda | – | Versuche über der Grenze unterbleiben | Wirken landet |
-| `ActionPenaltyCasts` (A439) | `ActionPenaltyWatch` | kein Zauber in die Landung | – | fehlender oder falsch widerlegter Eintrag: der Tod aus A427 |
+| `ActionPenaltyCasts` (A439) | `ActionPenaltyWatch` | kein Zauber in die Landung | – | fehlender oder falsch widerlegter Eintrag: Ein Zauber, den RSR kurz vor der Landung des Wirkens beginnt, endet unter Pyretisch – so starb er am 26.10.2026 (A427) |
 | `TankbusterMarkerWithoutHit` | Tankbuster-Erkennung | – | Marker gilt nicht | Tankbuster ohne Abwehr (prüft sich je Auftreten nach, A340) |
 | `TankbusterMarkerHits` (Spielversion je Eintrag, Stufe 6) | Tankbuster-Plan ohne Cast | frühester Zeitpunkt | – | zu spät: Abwehr nach dem Treffer; zu früh: Plan und Erkennung enden vor dem Treffer |
 
@@ -2394,7 +2447,13 @@ eine Vorhersage von BossModReborn. Ihren Schaden rechnet der Server; er steht in
 der Revision ordnet den ersten Treffer nach einem Patch richtig ein. Entscheiden kann es nur, ob ein alter Wert ihn
 ungeprüft einsparen darf (Regel 4), und wie schnell der Einschlag den alten Wert ersetzt (Regeln 5 und 5b).
 
-**Sein Beispiel 1: ein harmloser Schlag (15 %) wird ein One-Shot (150 %), den nur die Unverwundbarkeit übersteht.**
+**Sein Beispiel 1: ein harmloser Schlag (15 %) wird ein One-Shot, den nur die Unverwundbarkeit übersteht (gerechnet
+mit 1000 %).**
+- *Welcher Treffer nur die Unverwundbarkeit lässt:* Sie kommt nur, wenn kein Bündel den Tank über der Linie der
+  Unverwundbarkeit (ab Werk 15 %) lässt (Konzept 09, „Überlebt heißt: über der Linie“). Schutzwall (−20 %), eine
+  Minderung von 40 % (Verdammnis, Heilige Wacht und ihre Gegenstücke) und Reflexion (−10 %) tragen bei voller Gesundheit
+  einen Treffer bis rund 197 % der Maximalgesundheit (85 % ÷ (0,8 × 0,6 × 0,9)), mit weiteren Gliedern mehr. Ein Treffer
+  von 150 % ist also kein solcher Fall; für ihn wählt der Plan ein Bündel. Megatod traf mit 941 % (A298).
 - *Erster Cast:* Der alte Wert nennt den Treffer überlebbar, und gegen eine Aktion, die nicht als tödlich gemessen ist,
   gibt RSR keine Unverwundbarkeit („A BossModReborn prediction, an action not yet measured and a marker seen for the
   first time get nothing"). Der Tank stirbt – unter jeder Regel, auch unter dem Grundsatz: Er verbietet dem alten Wert
@@ -2405,7 +2464,7 @@ ungeprüft einsparen darf (Regel 4), und wie schnell der Einschlag den alten Wer
   der Tank an ihm stirbt – es prüft weder das eine noch das andere, und die Grenze aus A298 gilt nur der
   Flächentabelle; dass das Spiel den vollen Betrag eines tödlichen Treffers meldet, zeigt Megatod mit 941 % in seinem
   Protokoll (A298). Der Wert steigt sofort. Ab dem nächsten Cast nimmt die Vorhersage die Aktion als gelernt
-  (`TankbusterForecast`), kein Bündel reicht für 150 %, also geht die Unverwundbarkeit; mit zwei Tanks rechnet der
+  (`TankbusterForecast`), kein Bündel reicht für 1000 %, also geht die Unverwundbarkeit; mit zwei Tanks rechnet der
   Tankwechsel mit dem Wert („eine Wiederholung bringt dich um"), wo Liste oder Marker die Aktion nennen. Gerechnet
   danach kein Tod mehr. In der Revision
   steht der Wert in der laufenden Schicht und gilt in beide Richtungen.
@@ -2417,9 +2476,10 @@ ungeprüft einsparen darf (Regel 4), und wie schnell der Einschlag den alten Wer
 - *Quarantäne:* Sie gilt je Speicher nach dessen Grenze (Regel 7). Über der ganzen Gesundheit ist ein Tankbuster-Wert
   gültig; sonst bliebe Beispiel 1 auf Dauer tödlich.
 
-**Sein Beispiel 2: ein One-Shot (150 %) wird eine harmlose Fläche von 10 %.**
+**Sein Beispiel 2: ein One-Shot (1000 %) wird eine harmlose Fläche von 10 %.**
 - *Erster Cast:* Zielt er auf den Tank oder steht ein Tankbuster-Marker auf ihm, nimmt RSR ihn für den alten
-  Tankbuster – gelistet oder gelernt (`TankbusterForecast`) – und plant mit 150 %: Die Unverwundbarkeit geht ohne Not.
+  Tankbuster – gelistet oder gelernt (`TankbusterForecast`) – und plant mit 1000 %: Die Unverwundbarkeit geht ohne Not. War der alte Treffer einer, den ein Bündel übersteht (etwa
+  150 %), geht statt ihrer dieses Bündel ohne Not, und die Rechnungen dieses Beispiels gelten für das Bündel.
   Vermeidbar wäre das nur, wenn der alte Wert vor dem Einschlag nicht mehr schützen dürfte – dann stürbe jeder Tank,
   dessen One-Shot ein Patch nicht entschärft hat (Abschnitt „Verworfen"). Zielt der Cast nicht auf ihn und steht kein
   Marker, plant RSR nicht für ihn.
@@ -2491,8 +2551,10 @@ widerlegt, wenn die laufende
 Der Schadenswurf ist ±5 % auf jeden erlittenen Treffer, vor den Minderungen (Allagan Studies, „How to be a Math Wizard",
 Ausgabe Shadowbringers, Community-Quelle; für Dawntrail nicht eigens belegt). Was die Regel ausschließt: eine Senkung
 nur um den Wurf; eine Senkung durch neue Messungen, die die Varianten der alten noch nicht getroffen haben (ein Stack,
-den einmal nur vier teilten); eine Senkung auf eine einzelne Messung einer streuenden Aktion. Ein alter Eintrag ohne
-Streuungsangabe zählt als eine Messung ohne Streuung.
+den einmal nur vier teilten); eine Senkung auf eine einzelne Messung einer streuenden Aktion. Ein Eintrag der alten Datei steht
+als eine Messung ohne Streuung in der übernommenen Schicht (Absatz „Übernahme der alten Datei“), wird aber nicht nach
+dieser Regel gesenkt, sondern nach dem gleichbleibenden Abfall (Absatz „Für die Einträge aus der alten Datei gilt nur
+der gleichbleibende Abfall“).
 
 **Für die Einträge aus der alten Datei gilt nur der gleichbleibende Abfall** (A475, A482). Ihr Wert ist der Höchstwert
 aller Messungen vor Stufe 1, deren Zahl und Streuung unbekannt sind; als eine Messung ohne Streuung übernommen, senkten
@@ -2560,7 +2622,9 @@ einer Erhöhung schützt der erste Cast.
 - *Schlaf stoppt es nicht* (`IsUnstoppable`): übernommen gilt die Aktion als stoppbar, unter denselben Bedingungen.
 - *Pyretisch-Wirken:* hält weiter Zauber zurück. Widerlegt erst, wenn die laufende Revision das Wirken öfter auf einem
   getroffenen Mitglied ohne den Status landen sah, als die übernommene es mit ihm sah, mindestens zweimal, und nie mit
-  ihm. Ein falsch gelöschter Eintrag ist der Tod aus A427; eine Landung ohne Status kann auch heißen, dass das Wirken
+  ihm. Ein falsch gelöschter Eintrag kostet ein Leben: Am 26.10.2026 traf ihn Heißes Herz (#43322) und legte Pyretisch; RSR
+  hatte 0,8 s vor der Landung einen Zauber begonnen, und der Zauber unter Pyretisch tötete ihn mit rund 1,03 Mio. Schaden
+  (A427); eine Landung ohne Status kann auch heißen, dass das Wirken
   den Status nur seinem Ziel legt, deshalb zählt nur eine Landung auf dem Ziel des Wirkens.
 
 **7. Absicherung: jeder Fehler endet im schützenden Zustand.**
@@ -3349,7 +3413,7 @@ also schützend. Keiner der beiden Wege weiß vor dem Einschlag, was der Patch g
 darin, ob der alte Wert in dieser Zeit Schutz auslassen darf.
 
 **Kampfbeispiele, ohne Vorwissen.**
-- *Sein Beispiel 1, wie er es stellt (15 % → One-Shot von 150 %):* In beiden Wegen gleich. Der erste Cast tötet den Tank,
+- *Sein Beispiel 1, wie er es stellt (15 % → One-Shot, den nur die Unverwundbarkeit übersteht, gerechnet mit 1000 %):* In beiden Wegen gleich. Der erste Cast tötet den Tank,
   weil keine Abwehr außer der Unverwundbarkeit ihn abfängt und RSR sie gegen einen als harmlos bekannten Treffer nicht
   zieht; ab dem zweiten geht sie. Die Frage entscheidet diesen Fall nicht.
 - *Beispiel 1 mit einem Treffer, den Minderung abfängt (15 % → 80 % ungemindert, der Tank bei 75 %):* Wörtlich liest der
@@ -3395,7 +3459,7 @@ tödlich, und dort, wo eine Minderung ihn abgefangen hätte.
   bleiben; ein abgeschwächter Treffer spart dann nie wieder eine Abklingzeit.
 - *Gleitendes Maximum, Verfall nach Zeit:* feste Zahlen, und ein selten gespielter Inhalt verlöre seine Werte ohne
   Gegenbeobachtung.
-- *Nach einem Patch alles unbewertet, auch schützend:* In Beispiel 2 spräche das alte 150 % nicht mehr für die
+- *Nach einem Patch alles unbewertet, auch schützend:* In Beispiel 2 spräche das alte 1000 % nicht mehr für die
   Unverwundbarkeit – richtig für die entschärfte Aktion, tödlich für jede, die der Patch nicht änderte; kostet bei jedem
   Hotfix jede Minderung neu, und das „Anwenden der bisherigen Erkenntnisse" seines Auftrags fiele ganz weg.
 - *Unverwundbarkeit auf Verdacht für einen unbekannten oder geänderten Cast, damit Beispiel 1 keinen Tod kostet:* Sie

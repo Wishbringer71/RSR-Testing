@@ -1065,6 +1065,48 @@ Ort: `CastingEnemies`, `FirstDodgeableWithin`, `CertainDodgeableWithin`.
 Nächster Schritt: die Formprüfung „erreicht jedes lebende Mitglied“ auch für ungelistete Casts; Code in Schritt 3.
 Konzept 13, „Was nur ein Schritt vermeidet, liest jeden wirkenden Gegner, gelistet oder nicht“.
 
+### Tankbuster-Serie: Fenster am GCD des Beobachters · N
+
+Spielt er einen Job mit einem GCD unter dem Trefferabstand (Mönch ab Stufe 76 mit 2,0 s), zerfällt eine Serie wie
+Knallregen in Einzeltreffer; der Plan rechnet dann mit einem Treffer statt mit der Summe.
+Ort: Zuordnung der Tankbuster-Serie, Serienfenster.
+Nächster Schritt: Untergrenze 2,5 s unabhängig vom Job; Code in Schritt 3.
+Konzept 13, „Die Tankbuster-Tabelle“.
+
+### Gezielte Treffer auf Nicht-Tanks: LP-Vorrat des Jobs · N
+
+Hat ein gezielter Zauber bisher nur einen Nahkämpfer getroffen, unterschätzt sein Anteil den Treffer für Fernkämpfer,
+Magier und Heiler um bis zu rund 10 %; ein Treffer knapp über dem Anteil eines großen Schildes bleibt dort ungemindert.
+Ort: Tabelle der gezielten Treffer auf Nicht-Tanks, Leser `AimedHitLeaves`.
+Nächster Schritt: Anteil mit dem Verhältnis der LP-Modifikatoren der Jobs umrechnen; Code in Schritt 3.
+Konzept 13, „Die Tankbuster-Tabelle“.
+
+### Kein Raidwide: gelieferte Einträge und ein Tank-Kegel auf alle vier · N
+
+Steht ein Tankbuster in der gelieferten Flächenliste oder traf ein Tank-Kegel einmal alle vier einer Vierergruppe,
+übergeht jeder Tankbuster-Leser seinen Wert auf Dauer; ein tödlicher Tankbuster verliert Plan, Tankwechsel und
+Unverwundbarkeit.
+Ort: Einordnung als Raidwide in der Tankbuster-Tabelle.
+Nächster Schritt: Ids der Tankbuster-Liste ausnehmen und die Einordnung bei einem späteren Treffer auf nur einen Tank
+aufheben; Code in Schritt 3.
+Konzept 13, „Die Tankbuster-Tabelle“.
+
+### Tiefe Gewölbe: Messung mit starker Ausrüstung einsparend gelesen · N
+
+Mit starker Gewölbe-Ausrüstung gemessen, gilt ein Flächen- oder Tankbuster-Wert im nächsten Speicherstand mit schwacher
+Ausrüstung als zu klein; Größenregel und Tankbuster-Plan sparen Schutz, den der Treffer braucht.
+Ort: Lesen der gelernten Werte in den Tiefen Gewölben.
+Nächster Schritt: dort gemessene Werte nur schützend lesen; Code in Schritt 3.
+Konzept 13, „Die Tankbuster-Tabelle“.
+
+### Flächentabelle: Treffer unter einer anderen Id als der Cast · N
+
+Serien, deren Treffer unter einer anderen Id als der gelistete Cast landen (Tosende Hyperkanone, Pechschwarzer Pfad,
+Dimension Null), misst die Flächentabelle nicht; sie bleiben unbewertet und kosten bei jedem Cast Gruppenminderung.
+Ort: Messung der Flächentabelle, Zuordnung der Treffer.
+Nächster Schritt: Treffer über den Namen dem laufenden gelisteten Cast zuordnen, wie bei Tankbustern; Code in Schritt 3.
+Konzept 13, „Grenzen der Messung“.
+
 ### Begegnungsspezifische Sonderfälle von Upstream ungeprüft · N, U
 
 Die Sonderfälle für M10S, M11S, Orbonne, Lakshmi und Lich in `DataCenter` sind gelesen, nicht gegen ihre Kämpfe
