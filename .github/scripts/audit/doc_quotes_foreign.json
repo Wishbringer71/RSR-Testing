@@ -320,5 +320,7 @@
   "Satiety is reset and feed bonuses are lost if the familiar is restored at a campsite space, unless if they have been fed a Lily Simular": "consolegameswiki, Seite „Beast Feed“, Einleitung (Vorlage {{i|Lily Simular}} als Name gelesen), wörtlich gelesen 18.12.2026 (Konzept 21, K10)",
   "Every Crucible death so far was HP attrition (no healing, HP carried between battles)": "Daedalus 74659a6 (ofnature/Daedalus, 03.11.2026), Daedalus/Data/CrucibleAutoPilotRules.cs Zeile 574 f., Kommentar zu TreasureWeights, wörtlich gelesen 18.12.2026 (Konzept 21, K10, Laden)",
   "Killing MorphoPiece will cause confuse debuff as well, must be eaten by AbaddonPiece": "BossModReborn 7a157cc (13.12.2026), BossMod/Modules/Global/CrucibleOfTheUnbroken/05SecondMasterBoard/DrakePiece.cs Zeile 424, wörtlich gelesen 18.12.2026 (Konzept 21, K12, Morpho und Abaddon)",
-  "Moisture dampens the proliferation of spores!": "consolegameswiki, „Crucible of the Unbroken“, Quelltext Zeile 69 („System: …“), wörtlich gelesen 18.12.2026 (Konzept 21, K12, Myconiden)"
+  "Moisture dampens the proliferation of spores!": "consolegameswiki, „Crucible of the Unbroken“, Quelltext Zeile 69 („System: …“), wörtlich gelesen 18.12.2026 (Konzept 21, K12, Myconiden)",
+  "two intentional combos can't come back to back": "Daedalus CHANGELOG.md, Abschnitt v0.1.124 (17.11.2026), Zeile 302 im Klon 23acafaf (13.12.2026), wörtlich gelesen 18.12.2026 (Konzept 21, Abgleich mit Daedalus v0.1.124, Ketten)",
+  "Grants Liquid Constitution while also restoring 10% of HP to self or familiar": "xivapi v2, XBMItem 112 (Bestien-Ausdauermittel), Description, wörtlich gelesen 18.12.2026 (Konzept 21, K8, Regel 1)"
 }

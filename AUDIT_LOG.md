@@ -36450,6 +36450,85 @@ Unbroken“, Quelltext) geprüft; danach der geänderte Text gegengelesen.
   `check_fixed_values.py`, `check_code_comments.py`), Spielblätter, BossModReborn und Wiki wörtlich; Code nur in den
   drei Kommentarzeilen gelesen.
 
+### A1162 · Audit je Konzept, Schritt 2: Konzept 21, Teil 6 – K11, die Bauabschnitte K1 bis K3, K8 Regeln 1 bis 13 (18.12.2026)
+
+Schritt 2 seines Auftrags vom 16.12.2026 zu Konzept 21, sechster von neun Teilen (K11 „Begleiter über das Brett
+planen“ mit Reserve, Zähnefletschen und Unterbrecher, der Daedalus-Abgleich, die Falsifikation der Strategien, die
+Abschnitte zu K1 bis K3 zur Laufzeit und K8 bis zum Ende von Regel 13), am Stand 4edae95d9 (A1161), ohne Code.
+Lesender Durchgang: Bericht T48 (B1 bis B19, Zeilenangaben vor A1159; jeder Befund über sein Zitat gesucht), jeder
+Befund an Konzept 21 (K10 „Campsite, gebaut“, *Horn der Rückkehr*, *Ungezähmte Mittel*, „Gelernte Werte“), Konzept 01
+(„B2 – Gefahr zuerst“, „C1 – Aufhalten zählt als Schutz gegen ein Rudel“, „Ketten: Rally und Rallying Cheer tragen die
+Kette weiter“), am Archiv (A585, A590, A637, A643, A710, A714), an xivapi v2 (Action 44936, 44987, 45001, 45002;
+`XBMItem` 19, 105 bis 114; 18.12.2026) und am Daedalus-Klon (23acafaf, `CHANGELOG.md` v0.1.124) geprüft; danach der
+geänderte Text gegengelesen.
+- *Mechanischer Durchgang:* Der Umbruch legte zwei englische Zitate frei, die über einen Zeilenumbruch liefen: „two
+  intentional combos can't come back to back“ (Daedalus `CHANGELOG.md`, Abschnitt v0.1.124, Zeile 302) und „Grants
+  Liquid Constitution while also restoring 10% of HP to self or familiar“ (`XBMItem` 112); beide wörtlich an der Quelle,
+  jetzt in `doc_quotes_foreign.json`. `check_concept_refs.py` fand drei Kommentarverweise auf die umbenannten
+  Überschriften (unten).
+- *Hoch:* B1 – K11 „Was gilt (Plan)“ nannte eine Bedarfsliste je Kampf mit dem einzigen Schwächentreffer, einem Heiler
+  für gefährliche Kämpfe und einem Bestien-Heiltrank vor seinem Kampf als geltend; alle drei sind im selben Konzept
+  verworfen (A590, A643, K8 Regel 7 Verworfen (b)), und kein TODO-Eintrag führt eine Bedarfsliste. Jetzt steht *Was
+  gilt* vorn: geplant wird nur, wo ein Begleiter über das Überleben eines späteren Kampfs entscheidet (Endkampf-Heiler,
+  der einzige Unterbrecher), mit dem Maß je Kampf, dem Horn der Rückkehr für einen gefallenen und dem Verweis auf die
+  Gründe des Nicht-Geplanten; die Messung vom 04.11.2026 folgt als *Grund*, die Gegenthesen beziehen sich auf die
+  Reserve. „Bedarfsliste“ steht nirgends mehr.
+- *Mittel:* B2 – `SelectedPetIds` war als Kader und zwei Sätze später als gewählte Plätze erklärt; jetzt einmal,
+  `SelectedPets` der Kader. B3 – die Beispiele in Reserve und Zähnefletschen rechneten mit dem abgelösten Maß je Brett
+  (283); jetzt als Rechenbeispiel mit dem Maß je Kampf (Kampf 5 bis 522 LP, fünf Läufe vom 11.11.2026; Fledermaus 458
+  und Schleim 228 vom 05.11.2026 bleiben knapp). B4 – der Unterbrecher nannte im *Was gilt* die Begründung „den späteren
+  Kampf kennt das Hornfenster nicht“ und widerlegte sie im Beispiel; die Klammer ist gestrichen, der Defekt steht als
+  eigener Punkt *Offen, mit Preis*. B5 – *K2, gebaut* berief sich für seine Bedingung auf die Falsifikation, die eine
+  weitere verlangt; jetzt nennt K2, gebaut die Abweichung mit TODO-Titel und Preis, die Falsifikation verweist darauf
+  („an beiden Stellen“ entfällt). B6 – „K1 ohne gemessenen Zuschlag ist wirkungslos“ galt vor A582; jetzt der Rückfall
+  +27 %. B7 – „Stufe“ trug Bauabschnitte, Teile von K11, K5 und eine Abwehrstufe; die Überschriften heißen nach
+  Inhalt: „K1 bis K3 zur Laufzeit: Daten des Bretts und K2“, „K1 bis K3 zur Laufzeit: Zuschlag und Reihenfolge“, „K8:
+  Gegenstände des Bretts“, „K6: Hörner im Hornfenster“, „K7: Kader auf Wunsch“ (die beiden letzten liegen in Teil 8,
+  umbenannt in derselben Klasse), in K11 *Reserve für den Endkampf (A585)*, *Zähnefletschen und Campsite nach Bedarf
+  (A590)*, *Der einzige Unterbrecher für einen späteren Kampf (A643)*, in K9 *Vorrang der knappen Endkampf-Heiler*;
+  „Terrormilbe (Stufe 2)“ jetzt Abwehrstufe; Verweise in Konzept 21 und TODO nachgezogen. B8 – „*Stufen* (alle gebaut)“
+  mit Bauabfolge und „Offen sind die Regeln …“ ist jetzt *Wo die gebauten Regeln stehen* mit den Läufen je Brett und dem
+  TODO-Verweis. B9 – Anforderungen und Optionen für K11: im TODO-Eintrag „Konzept 21: Anforderungen und tragende
+  Annahmen; Loop-Ertrag für K1 bis K8, K10 bis K14, …“ ergänzt (Titel um K11 erweitert). B10 – „heilt 30 bis 90 %“ und
+  „K10, „Campsite““ jetzt mit dem Anteil des Lagers (K10, „Campsite, gebaut“, *Mechanik*), die 90/45/30 % als Werte von
+  Brett 1. B16 – der Daedalus-Abgleich hing als Teil von K11 an; jetzt eigener Absatz vor der Falsifikation, die
+  Kettenmessung nur in Konzept 01.
+- *Neu, mittel:* Regel 1 sagte zum Bestien-Ausdauermittel „die wilde Fassung ebenso“ und ließ offen, ob das Ungezähmte
+  als Heilgegenstand zählt; nach *Ungezähmte Mittel* (A673) nimmt RSR es nie, weil es dir Pollen auflegt. Jetzt so
+  gesagt; *Welche* führt die Ungezähmten Mittel (`XBMItem` 105, 107, 109, 111, 113), Regel 12 nennt sie mit der
+  Bedingung aus *Ungezähmte Mittel*.
+- *Niedrig, eingearbeitet:* B11 – „nach Gefahr (B1)“ jetzt Konzept 01, „B2 – Gefahr zuerst“, dazu C1 mit Titel. B12 –
+  „oben“, „wie eben“, „wie oben“ durch Titel ersetzt. B13 – „wie bisher“ in Regel 7 jetzt das Maß des Kampfs; der Fall
+  vom 11.11.2026 in Regel 3 als *Grund (Fall A714)*. B14 – die Verluste je Einsatz mit Datum (05.11.2026), „bisher
+  zwei Arten“ als Stand seiner Datei vom 06.11.2026. B17 – die zwei Regeln in (3) von Regel 13 standen dort und an ihrem
+  Ort („Zeitpunkt im Kampf“ (b); „Synergien“ (2)); in (3) gestrichen. B18 – „Stand der Umsetzung“ und die Erzählung der
+  Sonde sind jetzt *Datenquellen*, die Sonde als Beleg. B19 – die Falsifikation „Option falsch“ des Maßes je Kampf und
+  „Kein Defekt“ der Strategien tragen jetzt ihr Urteil. Dazu: *Abtreten ist kein Fall* beginnt mit der Regel, der Fall
+  folgt; der Daedalus-Punkt „Schritt 6“ heißt K8, Regel 6.
+- *Widerlegt:* keiner der 19 Befunde.
+- *Namen (B15):* „Herausfordern“ → Provozieren (Namensliste, Action 46750); „wilde Fassung“ → Ungezähmtes
+  Bestien-Ausdauermittel (`XBMItem` 113). Belegt über xivapi v2 `language=de` am 18.12.2026: Frostiger Atem (Action 44987
+  und 45001, Eis), Fauliger Atem (45002, Feuer), Gnadenloser Prankenhieb (44936) – ohne Bezeichner in `ActionId.resx`,
+  deshalb nicht in der Namensliste; Genji-Handschuhe (`XBMItem` 19) jetzt in der Namensliste. „Tome of the Impervious“
+  im Daedalus-Abgleich → Grimoire der Unantastbarkeit.
+- *Kommentarverweise (Ausnahme in Schritt 2):* „Stufe 3: K8, …“ in `BeastmasterCrucibleItems.cs`, „Stufe 4: K6, …“ in
+  `BST_Reborn.cs`, „Stufe 4, zweiter Teil: K7, …“ in `BeastmasterCrucibleTeam.cs` und „K11 stage 2/3“ an sieben Stellen
+  (`BST_Reborn.cs`, `BeastmasterCrucible.cs`, `BeastmasterCrucibleCamp.cs`, `CrucibleRoute.cs`) nennen jetzt die neuen
+  Titel; die Absätze sind neu umbrochen, ihr Inhalt unverändert.
+- *Für Schritt 3 vorgemerkt:* ob Laden und Weg das Ungezähmte Bestien-Ausdauermittel als Heilung zählen, obwohl Regel 1
+  es nie nimmt; der Kommentar „The later battle is not known by its row“ in `BST_Reborn.cs` trägt die widerlegte
+  Begründung des Unterbrechers (TODO, „Crucible: Reserve des Unterbrechers mit Brett-Maximum und erst nach dem ersten
+  Zauber“).
+- *Übergreifend, für den Schlussdurchgang von Konzept 21:* Bezüge auf Regeln von Konzept 01 ohne Konzept und Titel
+  („(B3)“, „B2 fragt“, „(B5)“), und Verweise „K10, „Campsite““ ohne den vollen Titel „Campsite, gebaut“.
+- *Eigene Fehler:* keiner, der eine Aussage betrifft; das Bearbeitungsskript lief zuerst an einem Anführungszeichen
+  auf, das im Text gerade statt typografisch steht, und schrieb nichts, bis es berichtigt war.
+- *Prüfgrad:* statisch und Prüfskripte (`check_doc_currency.py --strict` D2/D3/D5/D6 0, `check_concept_refs.py`,
+  `check_concept_links.py`, `check_action_names.py`, `check_concept_identifiers.py --strict`,
+  `check_concept_structure.py --strict`, `check_md_tables.py`, `check_doc_references.py`, `check_concept_defaults.py`,
+  `check_fixed_values.py`, `check_code_comments.py`), Spielblätter und Daedalus wörtlich; Code nur in den zehn
+  Kommentarzeilen gelesen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

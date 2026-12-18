@@ -236,50 +236,51 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
   die Zähnefletschen braucht, bis die Deckung steht (ein GCD), und deckt dich der Begleiter nicht, kommt Zähnefletschen
   (K9, „Was gilt“, 3), sofern K9 es nicht sperrt: nicht, wenn den Begleiter sein Verlust im Fenster fällen würde und du
   deins über der Untergrenze hältst (2); ab Werk nur, wenn kein anderes Horn bereit ist (1); nicht auf einen knappen
-  Endkampf-Heiler vor dem Endkampf („Vorrang von K11 Stufe 2“): Die Explosion und ihre Verwundbarkeit treffen dann ihn,
-  nicht dich. Ist der Ankunftsabstand der Art noch nicht gelernt, kommt Zähnefletschen, sobald der Gegner als laufend
-  erkannt ist: Wie nah er heran muss, weiß bis zur ersten Ankunft niemand, und die Deckung hält 45 s, länger als der
-  Marsch beider Wellen (Ankunft bis 25 s nach dem Erscheinen, die zweite Welle 16 s nach der ersten). Eine Art, deren
-  Ankunft keinen von euch traf, löst kein Zähnefletschen mehr aus – das Pheromon der Manticore etwa schwebt 14 s und
-  zerplatzt dann für sich (Sphärensplitterung, 15:22:26); trifft eine spätere Ankunft doch, gilt die Art wieder als
-  treffend und bleibt es. (3) Flächen: Die vorhandenen Regeln zählen die laufenden Gegner wie alle; aus vier Richtungen
-  liegen sie erst nahe der Mitte beisammen, und dorthin führt (1). *Nicht gebaut, mit Grund:* eine Fläche zurückhalten,
-  bis mehr Irrlichter in Reichweite kommen – wie viele noch kommen und wann, sagt die Annäherung je Gegner nur für die
-  schon sichtbaren, und eine gehaltene Fläche, die keinen weiteren trifft, kostet ihren Einsatz; die Flächenregeln
-  feuern ab zwei in Reichweite. *Gegenthese 1:* Der Nächste ist bald angekommen, und der Schlag ist verloren. Teilweise
-  widerlegt: Er kommt dir entgegen und ist in Reichweite, ein Irrlicht fällt in einem Schlag (171 LP); ein
-  Riesen-Irrlicht braucht mehrere, und kommt es vorher an, war jeder andere Weg länger. *Gegenthese 2:* Zähnefletschen
-  schickt den Begleiter in die Explosion. Gewollt: Seine LP sind ein Horn, deine der Lauf (K11), und K9 sperrt es, wenn
-  ihn sein Verlust im Fenster fällen würde und du deins über der Untergrenze hältst. *Gegenthese 3:* Das Blickziel fehlt
-  auch einem Angreifer einen Augenblick lang. Deshalb zählt ein Gegner erst nach einem GCD ohne Blickziel als laufend;
-  die Irrlichter marschieren 19 s. *Gegenthese 4:* Ein laufender Gegner, dessen Ankunft nur dem Hauptgegner nützt, löst
-  beim ersten Mal Zähnefletschen aus – die Käfer des Administrators auf Brett 4 stärken und heilen ihn (BossModReborn
-  2087153c2, `AdministratorPiece`: Aktion 48734 auf den Administrator, Damage Up und Rehabilitation). Preis: einmal je
-  Art und Besuch hält der Begleiter ein Fenster lang statt dir; danach nicht mehr. Ob die Käfer ein Ziel der
-  Feindseligkeit tragen, ist nicht gemessen (kein Mitschnitt von Brett 4); ohne eines erkennt RSR sie nicht als laufend,
-  und Zähnefletschen bleibt aus, was dort stimmt. *Ausgeliefert, und nichts ändert sich?* Wenn du selbst woanders stehst
-  (RSR bewegt dich nicht), kein Begleiter draußen ist, ab Werk ein anderes Horn bereit ist (K9, „Was gilt“, 1) oder der
-  Begleiter ein knapper Endkampf-Heiler vor dem Endkampf ist (K9, „Vorrang von K11 Stufe 2“). *Warum das Blickziel nötig
-  ist (11.11.2026):* In Kampf 4 (Schattenmilben), Kampf 8 (Ahrimane) und Kampf 10 (Zombie) kamen gewöhnliche Angreifer
-  dem Hauptgegner näher, weil du an ihm standst; ohne das Blickziel sähen sie aus wie Irrlichter, und Zähnefletschen
-  käme ohne Anlass (viermal an dem Tag). Ein Verschwinden ohne Tod ist keine Ankunft: Mit dem Fall des Hauptgegners
-  verschwinden die Gegner, die er gerufen hat, mit ihren LP (Gegenthese 3 zur Reihenfolge nach Smith). In den drei
-  Oger-Kämpfen des Tages stand die Deckung bei allen vier Explosionen schon durch K9 (A724; `approach_model.py` spielt
-  Irrlichter, Milben, Ahrimane und Zombie gegen die Erkennung). *Falsifikation:* Kein Unterschied zu „wenigste LP"? Im
-  Atomos-, Medusa- und Oger-Kampf doch. Option falsch? Eine verrauschte Messung ließe das Ziel springen – der Wechsel
-  verlangt einen Unterschied über ihrer Unsicherheit. Nichts ändert sich? Im Crucible tritt diese Reihenfolge an die
-  Stelle von „wenigste LP zuerst“ (Konzept 03, „Zielart ohne Tank und Heiler“; `EnemyDanger`); die Spur nennt jeden
-  Wechsel mit Grund. *Verhängnis des Taurus (A683; sein Lauf vom 08.11.2026):* Tödlicher Strahl (Mortal Ray, 48143)
-  trifft alle und legt Verhängnis (5421) für 25 s; das Blatt führt es (`XBMBattleDetailAction` Zeile 38 am
-  Taurus-Ebenbild, Kampfzeile 8). Belegt geheilt wird es nur durch Stehen auf einer der vier Kacheln um die Mitte, die
-  in vier Schritten zu je 2 s auflädt (BMR 27be422 `TaurusPiece.Doom`: „Cleanse Doom!", Zielzonen für die KI;
-  Werkzeugquelle). Am 08.11.2026 kam es dreimal: zweimal geheilt oder mit dem Kampf beendet, einmal abgelaufen – um
-  19:01:12 standest du 0,5 s vor Ablauf auf der Kachel, um 19:01:14 der Tod. Am 28.11.2026 lief es zweimal ab, beide
-  Male der Tod (A989). Zur Kachel führt dich BossMods Bewegungsmodul, solange das Verhängnis läuft (A990); wann das
-  greift und wann nicht, steht in Konzept 03, „Tödlicher Zähler: BossMod führt dich zur Heilung“. Seine Deckung ist
-  Soulreaper's Armor („Doom Resistance +100%", XBMItem 29) aus Laden oder Schatz (K10, Regel 2); der Laden davor empfahl
-  keine. Ob er sie anbot, zeigte die Spur an dem Tag nicht; die Ladenzeile nennt jedes Angebot (A683). Ob Beast Remedy
-  Kit („Automatically cures the next status ailment") Verhängnis heilt und ob Ultrasonics
+  Endkampf-Heiler vor dem Endkampf („Vorrang der knappen Endkampf-Heiler“): Die Explosion und ihre Verwundbarkeit
+  treffen dann ihn, nicht dich. Ist der Ankunftsabstand der Art noch nicht gelernt, kommt Zähnefletschen, sobald der
+  Gegner als laufend erkannt ist: Wie nah er heran muss, weiß bis zur ersten Ankunft niemand, und die Deckung hält 45 s,
+  länger als der Marsch beider Wellen (Ankunft bis 25 s nach dem Erscheinen, die zweite Welle 16 s nach der ersten).
+  Eine Art, deren Ankunft keinen von euch traf, löst kein Zähnefletschen mehr aus – das Pheromon der Manticore etwa
+  schwebt 14 s und zerplatzt dann für sich (Sphärensplitterung, 15:22:26); trifft eine spätere Ankunft doch, gilt die
+  Art wieder als treffend und bleibt es. (3) Flächen: Die vorhandenen Regeln zählen die laufenden Gegner wie alle; aus
+  vier Richtungen liegen sie erst nahe der Mitte beisammen, und dorthin führt (1). *Nicht gebaut, mit Grund:* eine
+  Fläche zurückhalten, bis mehr Irrlichter in Reichweite kommen – wie viele noch kommen und wann, sagt die Annäherung je
+  Gegner nur für die schon sichtbaren, und eine gehaltene Fläche, die keinen weiteren trifft, kostet ihren Einsatz; die
+  Flächenregeln feuern ab zwei in Reichweite. *Gegenthese 1:* Der Nächste ist bald angekommen, und der Schlag ist
+  verloren. Teilweise widerlegt: Er kommt dir entgegen und ist in Reichweite, ein Irrlicht fällt in einem Schlag (171
+  LP); ein Riesen-Irrlicht braucht mehrere, und kommt es vorher an, war jeder andere Weg länger. *Gegenthese 2:*
+  Zähnefletschen schickt den Begleiter in die Explosion. Gewollt: Seine LP sind ein Horn, deine der Lauf (K11), und K9
+  sperrt es, wenn ihn sein Verlust im Fenster fällen würde und du deins über der Untergrenze hältst. *Gegenthese 3:* Das
+  Blickziel fehlt auch einem Angreifer einen Augenblick lang. Deshalb zählt ein Gegner erst nach einem GCD ohne
+  Blickziel als laufend; die Irrlichter marschieren 19 s. *Gegenthese 4:* Ein laufender Gegner, dessen Ankunft nur dem
+  Hauptgegner nützt, löst beim ersten Mal Zähnefletschen aus – die Käfer des Administrators auf Brett 4 stärken und
+  heilen ihn (BossModReborn 2087153c2, `AdministratorPiece`: Aktion 48734 auf den Administrator, Damage Up und
+  Rehabilitation). Preis: einmal je Art und Besuch hält der Begleiter ein Fenster lang statt dir; danach nicht mehr. Ob
+  die Käfer ein Ziel der Feindseligkeit tragen, ist nicht gemessen (kein Mitschnitt von Brett 4); ohne eines erkennt RSR
+  sie nicht als laufend, und Zähnefletschen bleibt aus, was dort stimmt. *Ausgeliefert, und nichts ändert sich?* Wenn du
+  selbst woanders stehst (RSR bewegt dich nicht), kein Begleiter draußen ist, ab Werk ein anderes Horn bereit ist (K9,
+  „Was gilt“, 1) oder der Begleiter ein knapper Endkampf-Heiler vor dem Endkampf ist (K9,
+  „Vorrang der knappen Endkampf-Heiler“). *Warum das Blickziel nötig ist (11.11.2026):* In Kampf 4 (Schattenmilben),
+  Kampf 8 (Ahrimane) und Kampf 10 (Zombie) kamen gewöhnliche Angreifer dem Hauptgegner näher, weil du an ihm standst;
+  ohne das Blickziel sähen sie aus wie Irrlichter, und Zähnefletschen käme ohne Anlass (viermal an dem Tag). Ein
+  Verschwinden ohne Tod ist keine Ankunft: Mit dem Fall des Hauptgegners verschwinden die Gegner, die er gerufen hat,
+  mit ihren LP (Gegenthese 3 zur Reihenfolge nach Smith). In den drei Oger-Kämpfen des Tages stand die Deckung bei allen
+  vier Explosionen schon durch K9 (A724; `approach_model.py` spielt Irrlichter, Milben, Ahrimane und Zombie gegen die
+  Erkennung). *Falsifikation:* Kein Unterschied zu „wenigste LP"? Im Atomos-, Medusa- und Oger-Kampf doch. Option
+  falsch? Eine verrauschte Messung ließe das Ziel springen – der Wechsel verlangt einen Unterschied über ihrer
+  Unsicherheit. Nichts ändert sich? Im Crucible tritt diese Reihenfolge an die Stelle von „wenigste LP zuerst“ (Konzept
+  03, „Zielart ohne Tank und Heiler“; `EnemyDanger`); die Spur nennt jeden Wechsel mit Grund. *Verhängnis des Taurus
+  (A683; sein Lauf vom 08.11.2026):* Tödlicher Strahl (Mortal Ray, 48143) trifft alle und legt Verhängnis (5421) für
+  25 s; das Blatt führt es (`XBMBattleDetailAction` Zeile 38 am Taurus-Ebenbild, Kampfzeile 8). Belegt geheilt wird es
+  nur durch Stehen auf einer der vier Kacheln um die Mitte, die in vier Schritten zu je 2 s auflädt (BMR 27be422
+  `TaurusPiece.Doom`: „Cleanse Doom!", Zielzonen für die KI; Werkzeugquelle). Am 08.11.2026 kam es dreimal: zweimal
+  geheilt oder mit dem Kampf beendet, einmal abgelaufen – um 19:01:12 standest du 0,5 s vor Ablauf auf der Kachel, um
+  19:01:14 der Tod. Am 28.11.2026 lief es zweimal ab, beide Male der Tod (A989). Zur Kachel führt dich BossMods
+  Bewegungsmodul, solange das Verhängnis läuft (A990); wann das greift und wann nicht, steht in Konzept 03,
+  „Tödlicher Zähler: BossMod führt dich zur Heilung“. Seine Deckung ist Soulreaper's Armor („Doom Resistance +100%",
+  XBMItem 29) aus Laden oder Schatz (K10, Regel 2); der Laden davor empfahl keine. Ob er sie anbot, zeigte die Spur an
+  dem Tag nicht; die Ladenzeile nennt jedes Angebot (A683). Ob Beast Remedy Kit
+  („Automatically cures the next status ailment") Verhängnis heilt und ob Ultrasonics
   („Removes a single detrimental effect from all nearby party members“, 44972) es entfernt, ist unbelegt; beide zählen
   dafür nicht. *Gegner, die erst später schaden (A674; Quelle A667):* Auf Brett 2 setzt der Taurus mit Ray of Ignorance
   eine Aetheric Charge auf dich, die in Ringen von 6, 12 und 18 Yalm platzt, hohen Magieschaden macht und Damage Down
@@ -391,8 +392,8 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
   drei im Team (Daedalus 74659a6, 03.11.2026, `CrucibleHornSetter`, Werkzeugquelle aus dem Spielbetrieb; Wiki). Dort
   belegt RSR die Hörner für den anstehenden Kampf nach K1 und K2, mit einem Heiler, wenn die Gefahr im Brett das
   verlangt, ohne den Kampf zu starten; außerhalb des Crucible setzt B5 (Konzept 01) sie per Serverbefehl. Eingaben,
-  Wahl, Klicks und Spur: „Stufe 4: K6, Hörner im Hornfenster“; die Sonde (A556, A561) schreibt eine Zeile, sobald das
-  Hornfenster aufgeht.
+  Wahl, Klicks und Spur: „K6: Hörner im Hornfenster“; die Sonde (A556, A561) schreibt eine Zeile, sobald das Hornfenster
+  aufgeht.
 - *K7 – Kader vor dem Brett* (Loop vom 05.11.2026; seine Frage, ob RSR „auf wunsch begleiter auswählen" kann; seine
   Vorgabe: das Spielerlebnis vor der Schwierigkeit der Umsetzung). *Optionen:* A nichts; B die Empfehlung zeigen, sobald
   das Teamfenster offen ist; C dazu ein Knopf „übernehmen", der sie auf deinen Wunsch setzt; D ungefragt setzen.
@@ -499,17 +500,16 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
     Gattung. *Ausgeschlossen:* ein Team einer Gattung auch ohne volle Abdeckung – eine fehlende Schwäche verlängert
     einen Kampf sicher, die 750 Punkte wiegen das nur, wo der Lasttest es trägt, und den rechnet die Kaderwahl vor dem
     Brett nicht.
-- *K8 – Gegenstände* (gebaut: A551 bis A555; Einstellungen, Reihenfolge und Gründe:
-  „Stufe 3: K8, Gegenstände des Bretts“). RSR setzt sie über
-  `InstanceContentCrucibleOfTheUnbroken.UseItem(Platz, Bestie)` auf dein Ziel. Sicherheit zuerst (seine Regel): ein
-  Heilgegenstand, wenn deine LP im Kampf unter „Use HP potions below this HP" fallen; Bestien-Gegengift und
+- *K8 – Gegenstände* (gebaut: A551 bis A555; Einstellungen, Reihenfolge und Gründe: „K8: Gegenstände des Bretts“). RSR
+  setzt sie über `InstanceContentCrucibleOfTheUnbroken.UseItem(Platz, Bestie)` auf dein Ziel. Sicherheit zuerst (seine
+  Regel): ein Heilgegenstand, wenn deine LP im Kampf unter „Use HP potions below this HP" fallen; Bestien-Gegengift und
   Bestien-Augentropfen gegen Gift und Blindheit auf dir; die Bestien-Lebensfeder, solange kein Reraise steht, im Kampf
   und außerhalb; außerhalb des Kampfes der Sand der Zeit; gegen einen Boss die Bestien-Heiltranksammlung; vor einem
   angekündigten Treffer auf dich das Grimoire seiner Art (physisch: Unantastbarkeit, magisch: Reflexion), sonst das
   Bestien-Verhärtungsmittel; Heilung und Schutz für deinen Begleiter, bevor er fiele. Steht ein Gegenstandsbonus auf dem
   Spiel und trägst du den Weg, geht nur, was eine unmittelbare Gefahr abwendet (K15, „Kein Gegenstand“). Schaden: ein
   Schadensgegenstand in dem Kampf, in dem er am meisten trifft – Potenz mal den getroffenen Gegnern mit ihrem
-  Schwächezuschlag, gegen den besten anstehenden Kampf; im Endkampf jeder (Stufe 3: K8,
+  Schwächezuschlag, gegen den besten anstehenden Kampf; im Endkampf jeder (K8:
   „Schaden dorthin, wo er am meisten bringt“). Ein Reißzahn der passenden Schwäche geht so auf ein Rudel – so hat er es
   am 04.11.2026 um 19:04 selbst getan. *Gegenthese:* Gegenstände sind ein Vorrat für das ganze Brett. Teilweise:
   Sicherheitsgegenstände gehen nur in der Gefahr; Schadensgegenstände nur dort, wo sie mehr bringen als in jedem
@@ -624,9 +624,9 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
        Sticky Tongue zieht dein Ziel zum Begleiter wie ein Zähnefletschen (Mechanik 1), und keine dieser Regeln prüft
        es. Konstruktion: Es gilt für 6 wie Zähnefletschen – nur, wenn es dein Ziel nicht aus deiner Reichweite zieht;
        Preis: Das Entfesseln wartet, mit ihm seine 750 Potenz und die gesenkte Treffsicherheit.
-    - *Vorrang von K11 Stufe 2* (A590): Auf einen knappen Endkampf-Heiler kommt vor dem Endkampf kein Zähnefletschen
-      außer dem nach 1 – auch nicht nach 3, nach der Ankunftsregel oder nach 6. Du trägst dann bis zur Untergrenze; dort
-      deckt er dich wieder (Preis: K11, „Stufe 2, gebaut (A590): Zähnefletschen und Campsite nach Bedarf“).
+    - *Vorrang der knappen Endkampf-Heiler* (A590): Auf einen knappen Endkampf-Heiler kommt vor dem Endkampf kein
+      Zähnefletschen außer dem nach 1 – auch nicht nach 3, nach der Ankunftsregel oder nach 6. Du trägst dann bis zur
+      Untergrenze; dort deckt er dich wieder (Preis: K11, „Zähnefletschen und Campsite nach Bedarf“).
     - *Zyklus und Deckung* (A530): Solange der Begleiter draußen dich deckt, schickt ihn RSR nicht für den Zyklus weg –
       kein Scheidender Schlag, kein Entfesseln, nach dem er geht (Schlussstich der Vespula); die Deckung endet mit ihrer
       Dauer, mit Provozieren oder mit seinem Fall. Grund: Wer zähnefletschen ließ – du oder „Use Snarl and Challenge …“
@@ -1428,17 +1428,17 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
       Schutzgegenstände gehalten werden – gezählt je Weg, nicht über alle Abzweige zusammen (A830). In einem geplanten
       Kampf geht der Schutz gegen einen angekündigten Treffer auf dich und, sobald ein Gegner dich angreift, das
       mindernde Mittel; welches Mittel gegen welche Angriffsart geht, auch ohne angekündigte Art, regelt K8 Schritt 6
-      („Stufe 3: K8, Gegenstände des Bretts“). Ein ungemessener laufender Kampf ist nicht geplant. Neu gerechnet wird
-      mit jedem Kampf; sind die Wege noch nicht gelesen, höchstens einmal je GCD (A832: sonst legte jedes Bild im Kampf
-      eine Suche an). *Warum die Senke:* Sie misst, wo du ohne den Schutz am tiefsten fällst, mit der Heilung der
-      Begleiter. Der Laden wertet denselben Gegenstand dagegen nach dem, was er im besten Fenster seiner Dauer abfängt,
-      am rohen Schaden (K13, „Eine Skala für Ausrüstung und Gegenstände“). Auf Brett 1 (*Woran ein leichtes Brett
-      feststeht*, Modell) liegt die Senke in Kampf 3 und 5 bei 23 %, im Endkampf bei 12 %, roh 22, 21 und 60 %: Mit
-      einem Gegenstand ist Kampf 3 geplant, und der Schutz fängt dort weniger als die Hälfte dessen, was er im Endkampf
-      fangen könnte. Die Sicherheit berührt das nicht; alle drei Senken liegen weit über der Trankschwelle. *Offen, mit
-      Preis* (TODO, „Crucible: Schutz nach Plan wiegt die Senke statt des Fangwerts“): Konstruktion: nach der Senke
-      geplant nur, wo eine Senke mit der Trankschwelle deine LP übersteigt (Gefahr); sonst nach dem Fangwert wie im
-      Laden. Preis: zwei Maße in einer Regel; ein Kampf knapp unter der Grenze bekommt den Schutz nach dem Fangwert.
+      („K8: Gegenstände des Bretts“). Ein ungemessener laufender Kampf ist nicht geplant. Neu gerechnet wird mit jedem
+      Kampf; sind die Wege noch nicht gelesen, höchstens einmal je GCD (A832: sonst legte jedes Bild im Kampf eine Suche
+      an). *Warum die Senke:* Sie misst, wo du ohne den Schutz am tiefsten fällst, mit der Heilung der Begleiter. Der
+      Laden wertet denselben Gegenstand dagegen nach dem, was er im besten Fenster seiner Dauer abfängt, am rohen
+      Schaden (K13, „Eine Skala für Ausrüstung und Gegenstände“). Auf Brett 1 (*Woran ein leichtes Brett feststeht*,
+      Modell) liegt die Senke in Kampf 3 und 5 bei 23 %, im Endkampf bei 12 %, roh 22, 21 und 60 %: Mit einem Gegenstand
+      ist Kampf 3 geplant, und der Schutz fängt dort weniger als die Hälfte dessen, was er im Endkampf fangen könnte.
+      Die Sicherheit berührt das nicht; alle drei Senken liegen weit über der Trankschwelle. *Offen, mit Preis* (TODO,
+      „Crucible: Schutz nach Plan wiegt die Senke statt des Fangwerts“): Konstruktion: nach der Senke geplant nur, wo
+      eine Senke mit der Trankschwelle deine LP übersteigt (Gefahr); sonst nach dem Fangwert wie im Laden. Preis: zwei
+      Maße in einer Regel; ein Kampf knapp unter der Grenze bekommt den Schutz nach dem Fangwert.
     - *Regel 2 – Talerregen im Laden:* Vergibt das Brett Talerregen, hält der Laden so viele Marken, dass du ohne
       weiteren Kauf mit 2.000 endest – deine Marken jetzt plus, was die Kämpfe bis zum Endkampf auf dem kürzesten Weg
       bringen (je Kampf der kleinste Ertrag, der zwischen zwei Läden desselben Laufs gemessen wurde – Schatz und
@@ -1539,14 +1539,14 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
       Größe – gezielt: die Tabelle gezielter Treffer (`AimedHitLeaves`, A540), Fläche: der angekündigte Anteil
       (`AnnouncedAreaShare`) – ihn unter die Trankschwelle brächte, oder wenn seine Größe nicht gemessen ist (sichere
       Seite). Der Schutz im Endkampf, „während ein Gegner ihn angreift", ist dann Versicherung und bleibt liegen. Ohne
-      Gegenstandsbonus regelt K8 Schritt 6 („Stufe 3: K8, Gegenstände des Bretts“), welches Mittel gegen welche
-      Angriffsart geht. *Im Kampf (seine Läufe vom 11.11.2026):* Das Grimoire der Unantastbarkeit ging bei 78 % LP gegen
-      den Tankbuster der Terrormilbe, ein Bestien-Feuerresistenzmittel bei 63 % gegen einen Feuertreffer des Ogers; kein
-      Treffer nahm in diesen Läufen mehr als 17 % seiner LP. Sparsamkeit war in diesen Läufen schon vor dem ersten Kampf
-      mit dem Sand der Zeit verloren (*K15 – Punkte der Bewertung*); ohne diesen Verlust hätte jeder der beiden Einsätze
-      750 gekostet, ohne dass ein Treffer ihn unter 40 % gebracht hätte (78 − 17 = 61 %, 63 − 17 = 46 %). *Gegenthese 1
-      – Gift nach dem Treffer:* Der Tankbuster der Milben legt Gift; die Last des Gifts trägt das Gegenmittel gegen
-      Gift, nicht der Schutz. *Gegenthese 2 – Die gemessene Größe unterschätzt:* Die Tabelle hält je Treffer den größten
+      Gegenstandsbonus regelt K8 Schritt 6 („K8: Gegenstände des Bretts“), welches Mittel gegen welche Angriffsart geht.
+      *Im Kampf (seine Läufe vom 11.11.2026):* Das Grimoire der Unantastbarkeit ging bei 78 % LP gegen den Tankbuster
+      der Terrormilbe, ein Bestien-Feuerresistenzmittel bei 63 % gegen einen Feuertreffer des Ogers; kein Treffer nahm
+      in diesen Läufen mehr als 17 % seiner LP. Sparsamkeit war in diesen Läufen schon vor dem ersten Kampf mit dem Sand
+      der Zeit verloren (*K15 – Punkte der Bewertung*); ohne diesen Verlust hätte jeder der beiden Einsätze 750
+      gekostet, ohne dass ein Treffer ihn unter 40 % gebracht hätte (78 − 17 = 61 %, 63 − 17 = 46 %). *Gegenthese 1 –
+      Gift nach dem Treffer:* Der Tankbuster der Milben legt Gift; die Last des Gifts trägt das Gegenmittel gegen Gift,
+      nicht der Schutz. *Gegenthese 2 – Die gemessene Größe unterschätzt:* Die Tabelle hält je Treffer den größten
       gemessenen Anteil; ein größerer bringt ihn unter die Trankschwelle, dort greift die Heilung, und die Tabelle lernt
       den größeren Anteil. *Preis:* einmal Heilung unter der Schwelle statt Schutz davor. *Gegenthese 3 (ausgeliefert,
       und nichts ändert sich):* Die Größe ist auf einem Brett nie gemessen – dann geht der Schutz ohne diese Prüfung,
@@ -1844,14 +1844,14 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
     Plan mit den LP von jetzt erst, wenn keine Campsite mehr kommen kann: Davor zählen alle als überstehend, weil eine
     Rast ihre LP noch hebt und der Plan sagt, wen sie heben soll (K11: ein knapper Endkampf-Heiler ruht zuerst); danach
     sind die LP von jetzt die im Endkampf. Futter zählt in jeder Hornwahl auf dem Brett (K6): Ein Begleiter mit
-    „Damage Dealt +x %", Hast oder Kritrate bringt entsprechend mehr Schaden (Futterfaktor,
-    „Stufe 4: K6, Hörner im Hornfenster“; Tempo unter K13, *Tempo: Angriffswerte auf derselben Skala*, *Futter im
-    Tempo*), einer mit „Damage Taken −x %" übersteht einen Einsatz, wenn seine LP über dem größten Verlust je Einsatz
-    mal dem verbleibenden Anteil liegen. Damit hebt Futter nur den Wert dessen, der es frisst: Ein Plan, der ihn
-    enthielt, bleibt der beste oder wird von einem anderen mit ihm geschlagen – das Futter geht nicht an einen, den die
-    Hornwahl danach liegen lässt. *Grund (Fall A662):* Stammt der Plan vom Hornfenster vor dem Elitekampf – mit den LP
-    von damals, ohne „übersteht den Einsatz" und ohne Futter – und wählt RSR am Endkampf mit den LP danach, mit dieser
-    Prüfung und wieder ohne Futter neu, laufen zwei Rechnungen. In seinem Lauf stand im Laden
+    „Damage Dealt +x %", Hast oder Kritrate bringt entsprechend mehr Schaden (Futterfaktor, „K6: Hörner im Hornfenster“;
+    Tempo unter K13, *Tempo: Angriffswerte auf derselben Skala*, *Futter im Tempo*), einer mit „Damage Taken −x %"
+    übersteht einen Einsatz, wenn seine LP über dem größten Verlust je Einsatz mal dem verbleibenden Anteil liegen.
+    Damit hebt Futter nur den Wert dessen, der es frisst: Ein Plan, der ihn enthielt, bleibt der beste oder wird von
+    einem anderen mit ihm geschlagen – das Futter geht nicht an einen, den die Hornwahl danach liegen lässt. *Grund
+    (Fall A662):* Stammt der Plan vom Hornfenster vor dem Elitekampf – mit den LP von damals, ohne
+    „übersteht den Einsatz" und ohne Futter – und wählt RSR am Endkampf mit den LP danach, mit dieser Prüfung und wieder
+    ohne Futter neu, laufen zwei Rechnungen. In seinem Lauf stand im Laden
     „Meerengel → Goobbue, heals or protects in the final" und „Champignon → Kolibri"; gefüttert wurden der Goobbue, am
     Endkampf lagen Karpfenkröte, Morbol und Kobalos auf den Hörnern. Welche der Abweichungen dort den Ausschlag gab,
     zeigt keine Spur (keine Datei zu diesem Lauf); dass zwei Rechnungen mit verschiedenen Eingaben liefen, ist am Code
@@ -2539,59 +2539,59 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
     prüft den Status 5710 auf dir, von wem auch immer (`PlayerHasStatus`); die Spurzeile zeigt je Fessel, dass er griff,
     Vorhersage `crucible-siren-bound`.
 
-- *K11 – Begleiter über das Brett planen* (sein Hinweis und seine Vorgabe vom 05.11.2026: „da begleiter über die
-  spielfelder des brettes hinweg schaden ansammeln und hp sinkt, auch strategische planung, falls begleiter mehrfach
-  eingesetzt werden sollen, damit diese an den spielfeldern, wo sie unbedingt notwendig sind, auch bereitstehen").
-  *Gemessen (04.11.2026):* Im zweiten Lauf fiel die Fledermaus – einer der beiden Heiler – bis zum vierten Kampf auf 25
+- *K11 – Begleiter über das Brett planen* (sein Hinweis und seine Vorgabe vom 05.11.2026:
+  „da begleiter über die spielfelder des brettes hinweg schaden ansammeln und hp sinkt, auch strategische planung, falls begleiter mehrfach eingesetzt werden sollen, damit diese an den spielfeldern, wo sie unbedingt notwendig sind, auch bereitstehen").
+  *Was gilt:* RSR plant die Begleiter über das Brett nur dort, wo einer über das Überleben eines späteren Kampfs
+  entscheidet: die heilenden oder schützenden Begleiter des Endkampfs (*Reserve für den Endkampf*; *Zähnefletschen und
+  Campsite nach Bedarf*) und den einzigen Seelen-Begleiter, wenn ein noch erreichbarer Kampf eine unterbrechbar
+  zaubernde Gegnerart führt (*Der einzige Unterbrecher für einen späteren Kampf*). Maß ist, was einem Begleiter nach dem
+  gemessenen Verlust je Einsatz des anstehenden Kampfs bleibt, gegen den Verlust je Einsatz des Endkampfs (*Das Maß je
+  Kampf statt je Brett*). Die Reserve lesen das Hornfenster (K6), Zähnefletschen (K9) und die Campsite (K10); gerechnet
+  wird sie mit dem Plan des Endkampfs (K14, „Der Plan des Endkampfs“). Fällt ein Begleiter, setzt RSR außerhalb des
+  Kampfs ein gehaltenes Horn der Rückkehr auf ihn, zuerst auf einen aus dem Plan des Endkampfs (*Horn der Rückkehr*,
+  Regel 1). Nicht geplant werden der einzige Schwächentreffer eines späteren Kampfs und ein Heiler für einen späteren
+  gefährlichen Kampf (Gründe unter *Der einzige Unterbrecher für einen späteren Kampf*, *Nicht so*) und ein
+  Bestien-Heiltrank auf einen Begleiter, bevor sein Kampf kommt (K8, Regel 7, *Früher heilen?*, Verworfen (b)). *Grund
+  (gemessen 04.11.2026):* Im zweiten Lauf fiel die Fledermaus – einer der beiden Heiler – bis zum vierten Kampf auf 25
   von 550 LP, die Fliegenfalle bis zum Endgegner auf 236 von 608, der Schleim auf 265 von 462; im ersten Lauf Opo-Opo,
   Megalokrabbe und Pugil auf etwa 55 bis 60 %. Ohne Regeneration trägt jeder Einsatz seine LP in den nächsten Kampf.
-  *Was gilt (Plan):* RSR führt je Brett eine Bedarfsliste aus dem Blatt: je Kampf die Begleiter, die dort unersetzlich
-  sind – der einzige mit der Schwäche der gerufenen Gegner (K2), der einzige, der einen unterbrechbaren Zauber stoppt
-  (K4), ein Heiler für die gefährlichen Kämpfe –, und je Begleiter seine LP und den Schaden, den er je Einsatz bisher
-  nahm. Daraus: Ein Begleiter, der später unersetzlich ist, geht in früheren Kämpfen nur auf ein Horn, wenn seine LP
-  danach für seinen Kampf reichen (K6); er trägt keinen Schaden für dich über Zähnefletschen (K9); an der Campsite ruht er
-  zuerst, wenn seine LP nicht reichen (K10); ein Bestien-Heiltrank auf ihn, wenn keine Campsite mehr vor seinem Kampf
-  liegt (K8). Fällt er trotzdem, kommt das Horn der Rückkehr vor seinem Kampf. *Gegenthese 1:* Der Weg verzweigt, Felder
-  sind zufällig – welcher Kampf kommt, steht nicht fest. Teilweise widerlegt: Die Liste gilt für die Kämpfe, die auf dem
-  gewählten Weg noch erreichbar sind, und wird nach jeder Abzweigung neu gerechnet; Zufallsfelder ziehen aus den Kämpfen
-  des Bretts. *Gegenthese 2:* Wer zurückgehalten wird, fehlt in den frühen Kämpfen, wo er ebenfalls passt. Nicht
-  widerlegt: Gegen die Gefahr, ihn im wichtigen Kampf nicht zu haben, steht die Gefahr im frühen; RSR wägt mit dem
-  gemessenen Schaden je Einsatz und hält ihn nur zurück, solange ein anderer Begleiter den frühen Kampf trägt.
-  *Gegenthese 3:* RSR kennt das aktuelle Feld nicht. Widerlegt (A632, A656): Das Hornfenster nennt den Kampf, der auf
-  genau einem Feld liegt, und RSR merkt sich, ob dessen Kampf vorbei ist. *Ergebnis:* K11 ist die Planungsebene über K6, K7, K8, K9 und K10; sie alle lesen dieselbe
-  Bedarfsliste.
-  *Stand der Umsetzung (A550, A556):* Die Kämpfe je Brett liefert das Blatt (`XBMContentBattle`: Zeile je Brett 1 bis 5
-  mit 6, 7, 8, 10 und 14 Kämpfen, Unterzeile je Kampf mit Verweis auf `XBMBattleDetail`, Unterzeile 0 der Endkampf).
-  Kader und Feld führt FFXIVClientStructs seit 17.09.2026 (d44bc123, 3120c745; Stand aad0de66 vom 05.11.2026,
-  Werkzeugquelle), in Dalamuds Fassung vorhanden: `AgentXBMPetParty` mit `SelectedPetIds` (Kader, `XBMPet`-Zeilen),
+  *Gegenthese 1:* Der Weg verzweigt, Felder sind zufällig – welcher Kampf kommt, steht nicht fest. Widerlegt: Der
+  Endkampf kommt sicher; den Unterbrecher hält RSR für die Kämpfe, die auf den Wegen ab dem anstehenden Feld noch
+  erreichbar sind, Zufallsfelder eingeschlossen (*Noch erreichbar*). *Gegenthese 2:* Wer zurückgehalten wird, fehlt in
+  den frühen Kämpfen, wo er ebenfalls passt. Nicht widerlegt: Gegen die Gefahr, ihn im wichtigen Kampf nicht zu haben,
+  steht die Gefahr im frühen; RSR wägt mit dem gemessenen Verlust je Einsatz und hält ihn nur zurück, solange die Hörner
+  sich füllen und der frühe Kampf genug heilende oder schützende Begleiter behält. *Gegenthese 3:* RSR kennt das
+  aktuelle Feld nicht. Widerlegt (A632, A656): Das Hornfenster nennt den Kampf, der auf genau einem Feld liegt, und RSR
+  merkt sich, ob dessen Kampf vorbei ist. *Datenquellen (A550, A556, A561):* Die Kämpfe je Brett liefert das Blatt
+  (`XBMContentBattle`: Zeile je Brett 1 bis 5 mit 6, 7, 8, 10 und 14 Kämpfen, Unterzeile je Kampf mit Verweis auf
+  `XBMBattleDetail`, Unterzeile 0 der Endkampf). Kader und Feld führt FFXIVClientStructs seit 17.09.2026 (d44bc123,
+  3120c745; Stand aad0de66 vom 05.11.2026, Werkzeugquelle), in Dalamuds Fassung vorhanden: `AgentXBMPetParty` mit
+  `SelectedPets` (Kader in Fensterreihenfolge), `SelectedPetIds` (die gewählten Plätze, nicht Begleiter),
   `PetCurrentHealth` und `PetMaxHealth` (15 Plätze) und `Mode` (1 Vorschau des Kaders, 2 Vorschau aus dem Inhalt);
   `AgentXBMStageDetailList` mit `Mode` (1 laufendes Brett), Einträgen je Feld und Kampf (`EntryType` 3 mit
-  `BattleDetailId`, gebaut aus dem Director) und `EntrySelection`. Gefüllt sind sie
-  jedenfalls im Hornfenster vor jedem Kampf: Daedalus liest dort Kader, LP und den anstehenden Kampf (A561); der Kader
-  ist `SelectedPets` in Fensterreihenfolge, `SelectedPetIds` hält die gewählten Plätze, nicht Begleiter. Ob sie bei
-  geschlossenen Fenstern stehen bleiben, zeigt die Sonde (A556, A561): Sie schreibt sie beim Betreten des Bretts, beim
-  Öffnen des Hornfensters, beim Erkennen eines Kampfes und an seinem Ende („crucible agents …"), nur Felder, keine
-  Spielfunktion. Die Planungsregel setzt am Hornfenster an (K6).
-  *Was die Sonde zeigt (05.11.2026, Brett 1):* Kader und LP sind im Hornfenster, im Kampf und an der Campsite gefüllt;
-  der Feldagent nennt nur den anstehenden Kampf (eine Zeile), den weiteren Weg nicht. Sicher kommt nur der Endkampf.
-  *Die LP des Kaders hängen einen Kampf nach* (A585): Der Agent übernimmt die Verluste eines Kampfes erst mit der
-  Meldung des nächsten, nach einer Campsite sofort. Die Fledermaus stand im Hornfenster vor Kampf 4 (20:52:14) mit
-  608 LP, erschien in Kampf 4 aber mit 458 (ACT, 20:54:08); der Raptor ebenso (535 angezeigt, 395 beim Ruf). Im Kampf
-  sieht RSR die wahren LP am Begleiter selbst: Er erscheint mit dem Stand, mit dem er zuletzt ging. Die LP, mit denen
-  RSR wählt (K6, K11), sind deshalb je Begleiter die zuletzt im Kampf gesehenen, solange der Agent seither nicht
-  nachgezogen hat; zieht er nach (nächster Kampf, Campsite), gilt wieder er. Ein Begleiter, der fiel, zählt mit 0.
-  *Abtreten ist kein Fall* (A637): Nach dem Scheidenden Schlag oder einem Entfesseln, nach dem er abtritt, meldet das
-  Objekt des Begleiters bis zum Verschwinden „tot". RSR zählte das als Fall, der Einsatz ging mit 0 LP in die Messung, und
-  der größte Verlust je Einsatz stand nach dem ersten Abtreten bei den vollen LP des Begleiters. Am 06.11.2026 waren das
-  550 nach Kampf 1, obwohl kein Begleiter fiel: Gigantoad trat um 17:25:24 mit 550 von 550 ab, der Mitschnitt führt auf
-  dem ganzen Brett keinen Tod eines Begleiters. Auf diesem Wert ruhten die Reserve für den Endkampf (Stufe 1 unten), die
-  Rast (K10, K14) und der Weg (K10 „Weg": ein Heiler des Endkampfs galt erst ab dem Doppelten als versorgt, also nie).
-  Ein Fall zählt deshalb nur, solange der Begleiter nicht fortgeschickt ist (`FamiliarLeaving`); seine LP gehen mit dem
-  letzten gelesenen Wert über 0 in die Messung. Ein Begleiter, der nach dem Fortschicken noch fällt, bevor er
-  verschwindet, zählt mit diesem Wert – selten, und dann um höchstens einen Treffer zu niedrig.
-  Verluste je Einsatz auf Brett 1 (Ruf bis Rückzug): Raptor 140, Cu Sith 277 (unter Zähnefletschen), Fledermaus 150,
-  Schleim 283, Fliegenfalle 310, Pugil 209; vor dem Endkampf gewannen Raptor und Schleim an der Campsite je 153.
-  *Stufe 1, gebaut (A585): den Endkampf versorgen.*
+  `BattleDetailId`, gebaut aus dem Director) und `EntrySelection`. Kader und LP sind im Hornfenster, im Kampf und an der
+  Campsite gefüllt; der Feldagent nennt nur den anstehenden Kampf (eine Zeile), den weiteren Weg nicht – den liest RSR
+  aus dem Brett (`CrucibleRoute`, A631). Belegt hat das die Sonde am 05.11.2026 auf Brett 1: Sie schreibt die Felder
+  beim Betreten des Bretts, beim Öffnen des Hornfensters, beim Erkennen eines Kampfes und an seinem Ende
+  („crucible agents …"), ohne Spielfunktion; Daedalus liest Kader, LP und den anstehenden Kampf ebenso im Hornfenster.
+  Die Reserve setzt deshalb am Hornfenster an (K6). *Die LP des Kaders hängen einen Kampf nach* (A585): Der Agent
+  übernimmt die Verluste eines Kampfes erst mit der Meldung des nächsten, nach einer Campsite sofort. Die Fledermaus
+  stand im Hornfenster vor Kampf 4 (20:52:14) mit 608 LP, erschien in Kampf 4 aber mit 458 (ACT, 20:54:08); der Raptor
+  ebenso (535 angezeigt, 395 beim Ruf). Im Kampf sieht RSR die wahren LP am Begleiter selbst: Er erscheint mit dem
+  Stand, mit dem er zuletzt ging. Die LP, mit denen RSR wählt (K6, K11), sind deshalb je Begleiter die zuletzt im Kampf
+  gesehenen, solange der Agent seither nicht nachgezogen hat; zieht er nach (nächster Kampf, Campsite), gilt wieder er.
+  Ein Begleiter, der fiel, zählt mit 0. *Abtreten ist kein Fall* (A637): Ein Fall zählt nur, solange der Begleiter nicht
+  fortgeschickt ist (`FamiliarLeaving`); seine LP gehen mit dem letzten gelesenen Wert über 0 in die Messung. Ein
+  Begleiter, der nach dem Fortschicken noch fällt, bevor er verschwindet, zählt mit diesem Wert – selten, und dann um
+  höchstens einen Treffer zu niedrig. Grund (Fall A637): Nach dem Scheidenden Schlag oder einem Entfesseln, nach dem er
+  abtritt, meldet das Objekt des Begleiters bis zum Verschwinden „tot". RSR zählte das als Fall, der Einsatz ging mit 0
+  LP in die Messung, und der größte Verlust je Einsatz stand nach dem ersten Abtreten bei den vollen LP des Begleiters.
+  Am 06.11.2026 waren das 550 nach Kampf 1, obwohl kein Begleiter fiel: Gigantoad trat um 17:25:24 mit 550 von 550 ab,
+  der Mitschnitt führt auf dem ganzen Brett keinen Tod eines Begleiters. Auf diesem Wert ruhten die Reserve für den
+  Endkampf, die Rast (K10, K14) und der Weg (K10 „Weg": ein Heiler des Endkampfs galt erst ab dem Doppelten als
+  versorgt, also nie). Verluste je Einsatz auf Brett 1 am 05.11.2026 (Ruf bis Rückzug): Raptor 140, Cu Sith 277 (unter
+  Zähnefletschen), Fledermaus 150, Schleim 283, Fliegenfalle 310, Pugil 209; vor dem Endkampf gewannen Raptor und
+  Schleim an der Campsite je 153. *Reserve für den Endkampf (A585):*
   - *Reserve:* Vor jedem anderen Kampf bestimmt RSR im Hornfenster, wen es für den Endkampf des Bretts belegen würde –
     dieselbe Wahl wie dort (Boss, so viele, die heilen oder schützen, wie `BossSafeFamiliars` verlangt, nach einer Gefahr
     im Gebiet einer mehr), aus dem lebenden Kader mit seinen LP. Die heilenden oder schützenden davon sind die Reserve.
@@ -2602,16 +2602,17 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
     anstehenden Kampfs weniger als der Verlust des Endkampfs bliebe – solange ohne ihn so viele heilende oder schützende
     Begleiter bleiben, wie dieser Kampf verlangt, und jedes Horn belegt wird. Sonst wird der mit den meisten LP zuerst
     wieder zugelassen. Vor der ersten Messung keine Sperre. Eine Zeile je gesperrtem Begleiter.
-  - *Im Kampf (Brett 1, gerechnet mit dem Maß je Brett, vor A710):* Vor Kampf 5 lag das Maß bei 283 (Schleim in
-    Kampf 4). Fledermaus (458) und
-    Schleim (228; der Agent zeigte noch 511), die Heiler des Endkampfs, wären in Kampf 5 nicht auf ein Horn gekommen,
-    solange andere die Hörner füllen und dieser Kampf keinen Heiler verlangt; er setzte die Fledermaus dort von Hand,
-    sie verlor nichts. Der Fall
-    vom 04.11.2026 (Fledermaus bis zum vierten Kampf auf 25 von 550) kam aus einer Gefahr im Gebiet, nach der jeder Kampf
-    einen Heiler verlangt: Dann nimmt RSR zuerst einen heilenden oder schützenden Begleiter außerhalb der Reserve.
-  - *Gegenthese 1 (Campsite):* Eine Campsite zwischen jetzt und dem Endkampf heilt 30 bis 90 %; die Regel rechnet sie
-    nicht ein und hält die Reserve öfter zurück als nötig. Preis: ein Begleiter, dessen Dressur heilt, fehlt in einem
-    frühen Kampf ohne Gefahr – dort fragt B2 ihn nicht; mit Gefahr verlangt der Kampf ihn, und er kommt.
+  - *Im Kampf (Rechenbeispiel, Brett 1):* Vor Kampf 5 standen am 05.11.2026 Fledermaus (458 LP) und Schleim (228; der
+    Agent zeigte noch 511), die Heiler des Endkampfs, im Kader; ein Einsatz in Kampf 5 kostete in den fünf Läufen vom
+    11.11.2026 bis 522 LP (*Das Maß je Kampf statt je Brett*, *Gemessen*). Beiden bliebe danach nichts für den Endkampf:
+    Sie kommen in Kampf 5 nicht auf ein Horn, solange andere die Hörner füllen und dieser Kampf keinen Heiler verlangt.
+    Er setzte die Fledermaus dort am 05.11.2026 von Hand, sie verlor nichts. Der Fall vom 04.11.2026 (Fledermaus bis zum
+    vierten Kampf auf 25 von 550) kam aus einer Gefahr im Gebiet, nach der jeder Kampf einen Heiler verlangt: Dann nimmt
+    RSR zuerst einen heilenden oder schützenden Begleiter außerhalb der Reserve.
+  - *Gegenthese 1 (Campsite):* Eine Campsite zwischen jetzt und dem Endkampf heilt einen Anteil, den ihr Lager und die
+    Zahl der Mitruhenden festlegen (K10, „Campsite, gebaut“, *Mechanik*); die Regel rechnet sie nicht ein und hält die
+    Reserve öfter zurück als nötig. Preis: ein Begleiter, dessen Dressur heilt, fehlt in einem frühen Kampf ohne Gefahr
+    – dort fragt B2 ihn nicht; mit Gefahr verlangt der Kampf ihn, und er kommt.
   - *Gegenthese 2 (Maß):* Der größte Fall stammt oft aus einem Begleiter, der unter Zähnefletschen alles trug; ein
     Heiler auf einem anderen Horn verliert weniger. Nicht widerlegt; das Maß hält eher zu oft zurück, nie zu selten.
   - *Gegenthese 3 (früher Tod):* Wer die Reserve schont, kann im frühen Kampf fallen. Widerlegt, soweit RSR es sieht:
@@ -2629,38 +2630,42 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
     verlor 1.209. Brett 2: bis 728 LP je Einsatz bei rund 1.000 LP je Begleiter. Für mehrere Kämpfe taugt also, wer in
     vielen Kämpfen eine Schwäche trifft (K7 zählt das) und dort nicht der ist, der bleibt; wer bleibt, taugt für einen
     schweren Kampf oder zwei leichte.
-  - *Grund (Fall A710):* Die Reserve (Stufe 1 und 2) maß mit dem größten Verlust irgendeines Einsatzes auf dem Brett. Nach dem
-    ersten Lauf hieß es vor Kampf 1: „held for the final fight, a use costing up to 500 HP: Puk, Pugil" – Pugil mit 667
-    LP galt als knapp (667 unter zweimal 500), obwohl Kampf 1 höchstens 187 LP je Einsatz kostete; in 17 von 25
-    Hornfenstern hielt RSR Begleiter zurück. Die Heiler fehlten in frühen Kämpfen, die sie kaum etwas gekostet hätten.
-  - *Optionen:* (a) Nullvariante. (b) Verlust je Begleiter lernen – er folgt der Rolle, nicht dem Begleiter (oben).
-    (c) Verlust je Kampf: der größte eines Einsatzes in diesem Kampf, über die Sitzungen gelernt; für den anstehenden
-    Kampf sein Wert, für den Endkampf seiner, ohne Messung der größte eines Einsatzes auf dem Brett in dieser Sitzung. (d) Dazu je Rolle (wer
-    bleibt, wer kurz kommt) – die Rolle fällt erst im Kampf (B3), das Hornfenster kennt sie nicht.
+  - *Grund (Fall A710):* Die Reserve (*Reserve für den Endkampf*, *Zähnefletschen und Campsite nach Bedarf*) maß mit dem
+    größten Verlust irgendeines Einsatzes auf dem Brett. Nach dem ersten Lauf hieß es vor Kampf 1:
+    „held for the final fight, a use costing up to 500 HP: Puk, Pugil" – Pugil mit 667 LP galt als knapp (667 unter
+    zweimal 500), obwohl Kampf 1 höchstens 187 LP je Einsatz kostete; in 17 von 25 Hornfenstern hielt RSR Begleiter
+    zurück. Die Heiler fehlten in frühen Kämpfen, die sie kaum etwas gekostet hätten.
+  - *Optionen:* (a) Nullvariante. (b) Verlust je Begleiter lernen – er folgt der Rolle, nicht dem Begleiter
+    (*Gemessen*). (c) Verlust je Kampf: der größte eines Einsatzes in diesem Kampf, über die Sitzungen gelernt; für den
+    anstehenden Kampf sein Wert, für den Endkampf seiner, ohne Messung der größte eines Einsatzes auf dem Brett in
+    dieser Sitzung. (d) Dazu je Rolle (wer bleibt, wer kurz kommt) – die Rolle fällt erst im Kampf (B3), das Hornfenster
+    kennt sie nicht.
   - *Abwägung im Kampf:* (c) *Stärken:* Ein Heiler des Endkampfs kommt in einem leichten Kampf auf ein Horn, wenn ihm
     danach noch ein Einsatz im Endkampf bleibt: Pugil mit 667 LP vor Kampf 1 (187) und einem Endkampf, dessen Einsatz
-    gemessen ist. Die frühen Kämpfe haben einen heilenden Begleiter mehr zur Wahl. *Schwächen:* Der Wert eines Kampfs ist
-    der des Begleiters, der dort blieb; ein kurz gerufener verliert weniger – das Maß hält weiter eher zu oft zurück.
-    *Bedrohungen:* Ein Kampf wird schwerer als gemessen (anderer Begleiter bleibt); dann lernt er den höheren Wert, und
-    Stufe 2 nimmt dem knappen Heiler das Zähnefletschen. *Chancen:* Dieselbe Größe sagt der Teamgröße (K7), was ein
-    Einsatz je Kampf kostet.
+    gemessen ist. Die frühen Kämpfe haben einen heilenden Begleiter mehr zur Wahl. *Schwächen:* Der Wert eines Kampfs
+    ist der des Begleiters, der dort blieb; ein kurz gerufener verliert weniger – das Maß hält weiter eher zu oft
+    zurück. *Bedrohungen:* Ein Kampf wird schwerer als gemessen (anderer Begleiter bleibt); dann lernt er den höheren
+    Wert, und *Zähnefletschen und Campsite nach Bedarf* nimmt dem knappen Heiler das Zähnefletschen. *Chancen:* Dieselbe
+    Größe sagt der Teamgröße (K7), was ein Einsatz je Kampf kostet.
   - *Gewählt:* (c). Knapp ist ein Endkampf-Heiler, dem nach einem Einsatz im anstehenden Kampf weniger als ein Einsatz
     im Endkampf bliebe. Am Lager, wo kein Kampf ansteht, gilt der Endkampf-Wert für beides.
-  - *Falsifikation:* *Kein Defekt:* widerlegt an Pugil vor Kampf 1. *Option falsch:* Der Verlust im Endkampf ist nie
-    gemessen, weil der Begleiter erst nach dem Kampf abtritt – der Einsatz schließt beim Rückzug nach dem Kampf und
-    zählt für den zuletzt geführten Kampf. *Ausgeliefert, und nichts ändert sich:* Vor der ersten Messung eines Kampfs
-    gilt der größte Verlust eines Einsatzes auf dem Brett in dieser Sitzung.
-  *Stufe 2, gebaut (A590): Zähnefletschen und Campsite nach Bedarf.* Endkampf-Heiler heißen die Begleiter, die in der
-  Wahl für den Endkampf heilen oder schützen (Stufe 1; neu gerechnet, sobald sich LP, Futter oder Hörner ändern,
+  - *Falsifikation:* *Kein Defekt:* widerlegt an Pugil vor Kampf 1. *Option falsch:* Der Verlust im Endkampf wäre nie
+    gemessen, weil der Begleiter erst nach dem Kampf abtritt. Widerlegt: Der Einsatz schließt beim Rückzug nach dem
+    Kampf und zählt für den zuletzt geführten Kampf. *Ausgeliefert, und nichts ändert sich:* Vor der ersten Messung
+    eines Kampfs gilt der größte Verlust eines Einsatzes auf dem Brett in dieser Sitzung.
+  *Zähnefletschen und Campsite nach Bedarf (A590):* Endkampf-Heiler heißen die Begleiter, die in der
+  Wahl für den Endkampf heilen oder schützen (*Reserve für den Endkampf*; neu gerechnet, sobald sich LP, Futter oder
+  Hörner ändern,
   mit der Rechnung des Hornfensters, K14 „Der Plan des Endkampfs", A662); knapp ist einer, dem nach einem Einsatz im
   anstehenden Kampf – an der Campsite einem wie im Endkampf – weniger als ein Einsatz im Endkampf bliebe (A710) –
   dasselbe Maß wie die Reserve.
   - *Zähnefletschen:* In einem Kampf vor dem Endkampf geht es nicht auf einen knappen Endkampf-Heiler, außer deine LP
     stehen an der Untergrenze (`PlayerHpFloor`). Unter Zähnefletschen nimmt er alles, was dir galt (Brett 1: Cu Sith
-    verlor so 277 LP), und seine LP kommen nur über Gegenstände und die Campsite zurück;
-    deine heilen er und die anderen Heiler im Endkampf mit jeder Dressur wieder auf. *Im Kampf:* Vor Kampf 5 auf Brett 1
-    stand die Fledermaus mit 458 LP bei einem Maß von 283 (je Brett, vor A710) – knapp; deckte sie dich dort, fehlte sie im Endkampf. *Preis:*
-    Du trägst die Treffer dieses Kampfes selbst, bis zur Untergrenze; dort deckt sie dich wieder.
+    verlor so 277 LP), und seine LP kommen nur über Gegenstände und die Campsite zurück; deine heilen er und die anderen
+    Heiler im Endkampf mit jeder Dressur wieder auf. *Im Kampf:* Vor Kampf 5 auf Brett 1 stand die Fledermaus mit 458
+    LP, ein Einsatz dort kostete bis 522 (Rechenbeispiel wie unter *Reserve für den Endkampf*) – knapp; deckte sie dich
+    dort, fehlte sie im Endkampf. *Preis:* Du trägst die Treffer dieses Kampfes selbst, bis zur Untergrenze; dort deckt
+    sie dich wieder.
   - *Campsite:* Unter den Verwundeten ruhen zuerst die knappen Endkampf-Heiler, dann die am stärksten
     verwundeten (K10). *Im Kampf:* Ein Heiler bei 60 % ruht vor einem Schadensbegleiter bei 40 %, wenn die Campsite nur
     einen mitnimmt und der Heiler knapp ist; der Schadensbegleiter verliert die Heilung, nicht den Endkampf.
@@ -2668,97 +2673,103 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
     kein Überleben; früh geschont, verlängern sie die frühen Kämpfe um denselben Schaden. Die Bilanz ist offen, solange
     kein Endkampf am Schaden scheitert; der Endkampf wählt sie ohnehin (K6, Schwäche im Wert).
   - *Gegenthese 1:* Die Endkampf-Wahl stammt aus dem letzten Hornfenster; seither können LP und Kader sich geändert
-    haben. Widerlegt: Die Wahl wird neu gerechnet, sobald sich LP, Futter oder Hörner ändern
-    (Stufe 2, A662); die LP liest die Regel jetzt (Begleiter draußen, Campsite-Fenster). *Gegenthese 2:* Ohne Zähnefletschen fällst du schneller. Widerlegt bis zur Untergrenze, ab der es
-    wieder gilt. *Ausgeliefert, und nichts ändert sich?* Vor der ersten Verlustmessung, im Endkampf und wenn die
-    Endkampf-Heiler genug LP haben; die Spur nennt jedes verweigerte Zähnefletschen.
+    haben. Widerlegt: Die Wahl wird neu gerechnet, sobald sich LP, Futter oder Hörner ändern (K14,
+    „Der Plan des Endkampfs“, A662); die LP liest die Regel jetzt (Begleiter draußen, Campsite-Fenster). *Gegenthese 2:*
+    Ohne Zähnefletschen fällst du schneller. Widerlegt bis zur Untergrenze, ab der es wieder gilt. *Ausgeliefert, und
+    nichts ändert sich?* Vor der ersten Verlustmessung, im Endkampf und wenn die Endkampf-Heiler genug LP haben; die
+    Spur nennt jedes verweigerte Zähnefletschen.
   - *Campsite und Agent:* Die Campsite-Wahl (K10) liest Fenster und Agent und überlässt dir die Wahl, wenn ihre LP sich
     unterscheiden („the window's HP … is not the team's"). In seinem Lauf vom 07.11.2026 stimmten beide: RSR ließ Drakon
     und Golem ruhen und erwartete 30 % je Begleiter, das Spiel bot 30 % (Spur 16:04:49 bis 16:05:04).
-  *Stufe 3, gebaut (A643): der einzige Unterbrecher für einen späteren Kampf.* Steht im lebenden Kader genau ein
+  *Der einzige Unterbrecher für einen späteren Kampf (A643):* Steht im lebenden Kader genau ein
   Seelen-Begleiter (Soul Crush über Borrow, K4) und verbraucht ein Horn One with Nature für Borrow, dann gehört er zur
   Reserve, wenn ein noch erreichbarer Kampf des Bretts eine Gegnerart führt, die RSR unterbrechbar zaubern sah
   (`InterruptibleCasterKinds.json`, K4), der anstehende aber keine – mit denselben Grenzen wie die Endkampf-Heiler:
   knapp, wenn ihm nach einem Einsatz im anstehenden Kampf weniger bliebe als der größte Verlust eines Einsatzes auf dem
-  Brett in dieser Sitzung, mindestens der des anstehenden (den späteren Kampf kennt das Hornfenster nicht); zurückgehalten nur, solange die Hörner sich füllen und dieser Kampf genug heilende oder schützende behält.
+  Brett in dieser Sitzung, mindestens der des anstehenden; zurückgehalten nur, solange die Hörner sich füllen und dieser
+  Kampf genug heilende oder schützende behält.
   *Noch erreichbar:* die Kämpfe auf den Wegen ab dem anstehenden Feld (`CrucibleRoute.BattlesAhead`, auch was ein
   Zufallsfeld werden kann, der Endkampf eingeschlossen); sind die Wege nicht gelesen, alle Kämpfe des Bretts.
-  - *Im Kampf:* Auf Brett 4 zaubert der Administrator Confound („you will get confused for 12 seconds and most likely
-    die", BossModReborn, Werkzeugquelle); unterbrechen kann nur Soul Crush. Kam der einzige Seelen-Begleiter in den
-    Kämpfen davor auf ein Horn, nahm er dort Schaden und stand im Kampf des Administrators mit zu wenig LP – oder fiel.
-    *Nachher:* Er bleibt in den Kämpfen davor vom Horn, sobald ein weiterer Einsatz ihn unter das Maß brächte. Gelernt
-    sind bisher zwei Arten von Brett 1 (BNpcName 14531, 14542, seine Datei vom 06.11.2026); jede weitere lernt RSR beim
-    ersten Zauber. Im ersten Lauf eines Bretts greift die Stufe deshalb nicht (K4, „Welche Kämpfe, gebaut“: RSR
-    übernimmt BossModReborns Liste nicht): Auf Brett 4 kommt der einzige Seelen-Begleiter in den Kämpfen davor auf ein
-    Horn und fehlt im Kampf des Administrators. Das Maß nimmt den größten Verlust auf dem Brett, obwohl die Stufe die
-    erreichbaren Kämpfe kennt (*Noch erreichbar*) und Verluste je Kampf gelernt sind (*Das Maß je Kampf statt je
-    Brett*); die Begründung „den späteren Kampf kennt das Hornfenster nicht“ trägt nicht. *Offen, mit Preis* (TODO,
-    „Crucible: Reserve des Unterbrechers mit Brett-Maximum und erst nach dem ersten Zauber“): Konstruktion: Maß ist der
-    größte gelernte Verlust je Einsatz unter den erreichbaren Kämpfen mit einer Unterbrecher-Art, ohne Messung der
-    größte auf dem Brett; bis eine Art gelernt ist, gelten die Arten, deren unterbrechbaren Zauber BossModReborns Module
-    nennen (K4). Preis: Eine dort falsch geführte Art hält einen Seelen-Begleiter zurück, bis ihr Kampf sie widerlegt
-    (K4, Gegenthese 2).
-  - *Nicht so – der einzige Schwächentreffer eines späteren Kampfes:* aus demselben Grund wie für den Endkampf (Stufe 2,
-    verworfen): Er bringt dort Schaden, kein Überleben, und früh geschont verlängert er die frühen Kämpfe um denselben
-    Schaden. Ein Heiler für einen späteren gefährlichen Kampf: Die Gefahr eines Kampfes kennt RSR vorher nicht; nach einer
-    Gefahr im Gebiet verlangt jeder Kampf einen (B5), und die Reserve hält die des Endkampfs.
+  - *Im Kampf:* Auf Brett 4 zaubert der Administrator Confound
+    („you will get confused for 12 seconds and most likely die", BossModReborn, Werkzeugquelle); unterbrechen kann nur
+    Soul Crush. Kam der einzige Seelen-Begleiter in den Kämpfen davor auf ein Horn, nahm er dort Schaden und stand im
+    Kampf des Administrators mit zu wenig LP – oder fiel. *Nachher:* Er bleibt in den Kämpfen davor vom Horn, sobald ein
+    weiterer Einsatz ihn unter das Maß brächte. In seiner Datei vom 06.11.2026 standen zwei gelernte Arten, beide von
+    Brett 1 (BNpcName 14531, 14542); jede weitere lernt RSR beim ersten Zauber.
+  - *Offen, mit Preis* (TODO, „Crucible: Reserve des Unterbrechers mit Brett-Maximum und erst nach dem ersten Zauber“):
+    Im ersten Lauf eines Bretts greift die Regel nicht, weil RSR eine Art erst mit ihrem ersten Zauber lernt und
+    BossModReborns Liste nicht übernimmt (K4, „Welche Kämpfe, gebaut“): Auf Brett 4 kommt der einzige Seelen-Begleiter
+    in den Kämpfen davor auf ein Horn und fehlt im Kampf des Administrators. Und das Maß nimmt den größten Verlust auf
+    dem Brett, obwohl die erreichbaren Kämpfe bekannt (*Noch erreichbar*) und Verluste je Kampf gelernt sind (*Das Maß
+    je Kampf statt je Brett*). Konstruktion: Maß ist der größte gelernte Verlust je Einsatz unter den erreichbaren
+    Kämpfen mit einer Unterbrecher-Art, ohne Messung der größte auf dem Brett; bis eine Art gelernt ist, gelten die
+    Arten, deren unterbrechbaren Zauber BossModReborns Module nennen (K4). Preis: Eine dort falsch geführte Art hält
+    einen Seelen-Begleiter zurück, bis ihr Kampf sie widerlegt (K4, Gegenthese 2).
+  - *Nicht so – der einzige Schwächentreffer eines späteren Kampfes:* aus demselben Grund wie für den Endkampf
+    (*Zähnefletschen und Campsite nach Bedarf*, *Verworfen*): Er bringt dort Schaden, kein Überleben, und früh geschont
+    verlängert er die frühen Kämpfe um denselben Schaden. Ein Heiler für einen späteren gefährlichen Kampf: Die Gefahr
+    eines Kampfes kennt RSR vorher nicht; nach einer Gefahr im Gebiet verlangt jeder Kampf einen (B5), und die Reserve
+    hält die des Endkampfs.
   - *Gegenthese 1 (kein Gewinn):* Soul Crush geht nur, wenn sein Horn Borrow verbraucht und die Kinship läuft; ohne
     solches Horn hält die Regel nichts zurück. *Gegenthese 2 (Preis):* In den Kämpfen davor fehlt er – ein Schadens-
     oder Schutzbegleiter mehr auf dem Horn; mit Unterbrechern im anstehenden Kampf bleibt er. *Ausgeliefert, und nichts
     ändert sich?* Vor der ersten Verlustmessung, ohne gelernte Art auf dem weiteren Weg, mit zwei Seelen-Begleitern im
     Kader oder wenn er genug LP für zwei Verluste hat.
-  *Abgleich mit Daedalus v0.1.124* (3189316, 17.11.2026, „Crucible Third Degree“: Pläne für den dritten Grad, vor allem
-  auf dem ersten Brett; Werkzeugquelle, je Punkt an RSRs Code und am Spiel geprüft, 18.11.2026, A885):
-  - *Begleiter, die ein späterer Kampf braucht, tanken nicht; ein entbehrlicher nimmt die Tankbuster.* RSR führt das als
-    Reserve (Stufe 1 bis 3) für die Fälle, in denen ein Begleiter über das Überleben eines späteren Kampfs entscheidet
-    – Endkampf-Heiler und den einzigen Unterbrecher – und hat das Zurückhalten der Schwächentreffer mit Grund verworfen
-    (Stufe 2). Daedalus' Liste je Kampf ist ein fester Plan für einen Grad und ein Brett. *Keine Änderung.*
-  - *Ein Trank bleibt, wenn eine Campsite folgt; dort nur unter 20 % LP*, mit der Begründung „the camp heals 90%“. Das
-    gilt, wenn du allein ruhst (K10, „Campsite“: allein 90 %, mit einem Begleiter je 45 %, mit zweien je 30 %); RSRs
-    Rast (K10) rechnet damit. RSR heilt unter seiner Trankschwelle („Use HP potions below this HP“), unabhängig von einer
-    folgenden Campsite; die Reserve der Begleiter rechnet die Campsite nicht ein (Stufe 1, „Gegenthese 1 (Campsite)“). Eine feste Schwelle von 20 % stünde gegen seine
-    Regel, dass Sicherheit vor dem Vorrat geht. *Keine Änderung.*
-  - *Tome of the Impervious gegen einen physischen Tankbuster, ein Schutzmittel gegen magischen:* RSR wählt den Schutz
-    schon nach der Angriffsart (Schritt 6, `CrucibleItemKind.NullifyPhysical` und `ReflectMagic`). *Keine Änderung.*
-  - *Gift der Terrormilbe:* RSR nimmt das Bestien-Gegengift bei Gift sofort (unmittelbare Gefahr, K8), Daedalus erst
-    unter 60 % LP. Das Antigift-Serum trinkt Daedalus auch vergiftet; sein Wirktext erhöht nur die Resistenz
-    („Increases poison resistance by 100%“) und heilt bestehendes Gift nicht. *Keine Änderung.*
-  - *Der Kampf beginnt erst, wenn der erste Begleiter draußen ist und Borrow gegangen ist.* Daedalus läuft selbst zum
-    Gegner; RSR bewegt dich nicht, du eröffnest. *Nicht übertragbar.*
-  - *Essen vor jedem Lauf, Futter, Weg durch die Gabelungen nach einem Video:* Essen nimmst du selbst; Futter (K14) und
-    Weg (K10) rechnet RSR aus den Blättern und den eigenen Messungen, nicht aus einem festen Plan. *Keine Änderung.*
-  - *Ketten der Instinktfertigkeiten* („a chain is no longer dropped while one half waits for the other“; „two intentional
-    combos can't come back to back“): Die zweite Aussage steht nicht im Job-Guide (na, „Intentional Combos“, abgerufen
-    18.11.2026) – unbelegt. Gemessen in seinen Mitschnitten (11. und 14.11.2026, Aktionen 44910 bis 44916): Jede Kette
-    hielt genau eine Kombo, die nächste kam 26 bis 150 s später. Das ist eine Frage der Rotation: Konzept 01, „Ketten: Rally und Rallying Cheer tragen die Kette
-    weiter“ (A886).
 
-*Falsifikation:* Kein Defekt, weil das erste Brett zweimal ohne Tod fiel? Das gelang mit Gegenständen und Zähnefletschen
-von seiner Hand; die Meisterbretter haben Rang 20 und 25 und Gegner ohne Schwäche. Option falsch? K1 ohne gemessenen
-Zuschlag ist wirkungslos, aber nicht falsch; K2 kann ein Horn umsonst halten, wenn ein gerufener Gegner nie erscheint
-oder der Kampf vorher endet. Gehalten wird deshalb nur, solange ein anderer Begleiter draußen steht oder ein anderes Horn
-bereit ist; ist das gehaltene das einzige und keiner draußen, ruft RSR es: Ohne Begleiter fehlen Dressur, Kombo und
-Heilung sofort, der Zuschlag gegen die Adds später nur vielleicht. Die gebaute Regel (*K2, gebaut*) hält enger:
-nur, solange ein anderes, nicht gehaltenes Horn bereit ist; steht ein Begleiter draußen und ist kein anderes Horn
-bereit, kommt der gehaltene und ersetzt ihn. *Offen, mit Preis* (TODO, „Crucible: K2 hält ein Horn nur, solange ein
-anderes bereit ist“): Konstruktion: die Bedingung dieser Falsifikation an beiden Stellen. Preis: Tritt der Begleiter
-draußen ab, ruft RSR den gehaltenen erst dann. Ausgeliefert, und nichts ändert sich? Liest Lumina die XBM-Spalten
-anders als das Schema (wie bei `XBMPet`, Spalte `Unknown4`), fehlen Schwäche und Gegnerliste still; RSR schreibt deshalb
-beim Betreten, ob es die Daten des Bretts gelesen hat.
+*Abgleich mit Daedalus v0.1.124* (3189316, 17.11.2026, „Crucible Third Degree“: Pläne für den dritten Grad, vor allem
+auf dem ersten Brett; Werkzeugquelle, je Punkt an RSRs Code und am Spiel geprüft, 18.11.2026, A885):
+- *Begleiter, die ein späterer Kampf braucht, tanken nicht; ein entbehrlicher nimmt die Tankbuster.* RSR führt das als
+  Reserve (K11) für die Fälle, in denen ein Begleiter über das Überleben eines späteren Kampfs entscheidet –
+  Endkampf-Heiler und den einzigen Unterbrecher – und hat das Zurückhalten der Schwächentreffer mit Grund verworfen
+  (*Zähnefletschen und Campsite nach Bedarf*, *Verworfen*). Daedalus' Liste je Kampf ist ein fester Plan für einen Grad
+  und ein Brett. *Keine Änderung.*
+- *Ein Trank bleibt, wenn eine Campsite folgt; dort nur unter 20 % LP*, mit der Begründung „the camp heals 90%“. Das
+  gilt, wenn du allein ruhst (K10, „Campsite, gebaut“, *Mechanik*: auf Brett 1 allein 90 %, mit einem Begleiter je 45 %,
+  mit zweien je 30 %); RSRs Rast (K10) rechnet damit. RSR heilt unter seiner Trankschwelle
+  („Use HP potions below this HP“), unabhängig von einer folgenden Campsite; die Reserve der Begleiter rechnet die
+  Campsite nicht ein (K11, *Reserve für den Endkampf*, „Gegenthese 1 (Campsite)“). Eine feste Schwelle von 20 % stünde
+  gegen seine Regel, dass Sicherheit vor dem Vorrat geht. *Keine Änderung.*
+- *Grimoire der Unantastbarkeit gegen einen physischen Tankbuster, ein Schutzmittel gegen magischen:* RSR wählt den
+  Schutz schon nach der Angriffsart (K8, Regel 6, `CrucibleItemKind.NullifyPhysical` und `ReflectMagic`). *Keine
+  Änderung.*
+- *Gift der Terrormilbe:* RSR nimmt das Bestien-Gegengift bei Gift sofort (unmittelbare Gefahr, K8), Daedalus erst unter
+  60 % LP. Das Antigift-Serum trinkt Daedalus auch vergiftet; sein Wirktext erhöht nur die Resistenz
+  („Increases poison resistance by 100%“) und heilt bestehendes Gift nicht. *Keine Änderung.*
+- *Der Kampf beginnt erst, wenn der erste Begleiter draußen ist und Borrow gegangen ist.* Daedalus läuft selbst zum
+  Gegner; RSR bewegt dich nicht, du eröffnest. *Nicht übertragbar.*
+- *Essen vor jedem Lauf, Futter, Weg durch die Gabelungen nach einem Video:* Essen nimmst du selbst; Futter (K14) und
+  Weg (K10) rechnet RSR aus den Blättern und den eigenen Messungen, nicht aus einem festen Plan. *Keine Änderung.*
+- *Ketten der Instinktfertigkeiten* („a chain is no longer dropped while one half waits for the other“;
+  „two intentional combos can't come back to back“): Die zweite Aussage steht nicht im Job-Guide (na,
+  „Intentional Combos“, abgerufen 18.11.2026) – unbelegt. Messung und Regel sind eine Frage der Rotation: Konzept 01,
+  „Ketten: Rally und Rallying Cheer tragen die Kette weiter“ (A886).
 
-*Stufen* (alle gebaut): 1. Daten zur Laufzeit (Schwäche und Gegnerliste je Kampf, Schadensart je Begleiter) mit K1, K2
-und K3; 2. K11 (Bedarfsliste und LP je Begleiter) mit K9, Stufe 3 A643; 3. K8; 4. K6 und K7; danach K4, K5 (Stufe 2 A644),
-K10 (Campsite A564, Laden A569, Weghinweis A632). Brett 2 lief am 08.11.2026 (A683), Brett 3 ab dem 18.11.2026 (A892,
-A973). Offen sind die Regeln, die noch kein Lauf brauchte (TODO, „Beastmaster: Brettregeln, die noch kein Lauf
-brauchte").
+*Falsifikation:* *Kein Defekt*, weil das erste Brett zweimal ohne Tod fiel? Widerlegt: Das gelang mit Gegenständen und
+Zähnefletschen von seiner Hand; die Meisterbretter haben Rang 20 und 25 und Gegner ohne Schwäche. *Option falsch?* K1
+rechnet bis zur ersten Messung mit +27 % aus seinen Mitschnitten; ein falscher Wert verschiebt nur, welcher Begleiter
+den langen Einsatz bekommt („K1 bis K3 zur Laufzeit: Zuschlag und Reihenfolge“, *Gegenthese 2 (Rückfall)*). K2 kann ein
+Horn umsonst halten, wenn ein gerufener Gegner nie erscheint oder der Kampf vorher endet. Gehalten wird deshalb nur,
+solange ein anderer Begleiter draußen steht oder ein anderes Horn bereit ist; ist das gehaltene das einzige und keiner
+draußen, ruft RSR es: Ohne Begleiter fehlen Dressur, Kombo und Heilung sofort, der Zuschlag gegen die Adds später nur
+vielleicht. Die gebaute Regel hält enger (*K2, gebaut*, dort offen mit Preis). *Ausgeliefert, und nichts ändert sich?*
+Liest Lumina die XBM-Spalten anders als das Schema (wie bei `XBMPet`, Spalte `Unknown4`), fehlen Schwäche und
+Gegnerliste still; RSR schreibt deshalb beim Betreten, ob es die Daten des Bretts gelesen hat.
 
-**Stufe 1, erster Teil: Daten und K2** (A548, gebaut; K1 und der Rest von K3: „Stufe 1, zweiter Teil"):
+*Wo die gebauten Regeln stehen:* K1 bis K3 zur Laufzeit in „K1 bis K3 zur Laufzeit: Daten des Bretts und K2“ und
+„K1 bis K3 zur Laufzeit: Zuschlag und Reihenfolge“; K8 in „K8: Gegenstände des Bretts“; K6 und K7 in
+„K6: Hörner im Hornfenster“ und „K7: Kader auf Wunsch“; K4, K5, K9, K10 und K11 in ihren Punkten unter
+„Crucible of the Unbroken: Bretter, Kämpfe, Strategien“. Gelaufen sind Brett 1 (ab 04.11.2026), Brett 2 (ab 08.11.2026,
+A683) und Brett 3 (ab 18.11.2026, A892, A973); welche gebauten Regeln noch kein Lauf brauchte, führt das TODO
+(„Beastmaster: Brettregeln, die noch kein Lauf brauchte“).
+
+**K1 bis K3 zur Laufzeit: Daten des Bretts und K2** (A548, gebaut; Zuschlag und Reihenfolge:
+„K1 bis K3 zur Laufzeit: Zuschlag und Reihenfolge“):
 - *Kämpfe aus dem Blatt:* `XBMBattleDetail` hat eine Zeile je Kampf und eine Unterzeile je Gegner. Gelesen werden der
   Name (`BNpcName`) und die Schwäche (`XBMElement`). Die Reihenfolge der Spalten belegt EXDSchema, Zweig latest
   (abgerufen 05.11.2026, Werkzeugquelle): Name, Icon, Action1, Action2, Resist, Strength, Intelligence, PhysResistance,
   MagResistance, Constitution, Weakness. Die gebaute Lumina liest sie als `Unknown0` bis `Unknown10`; ihre benannte
-  Fassung (`Experimental`) ist als vorläufig gesperrt (PendingExcelSchema), wie bei `XBMPet`.
-  Probe: Der Knochen-Ritter (Zeile 1, Unterzeile 0) trägt 7 = Schlag, wie oben.
+  Fassung (`Experimental`) ist als vorläufig gesperrt (PendingExcelSchema), wie bei `XBMPet`. Probe: Der Knochen-Ritter
+  (Zeile 1, Unterzeile 0) trägt 7 = Schlag, wie unter *Die Bretter*, *Erstes Brett*.
 - *Der laufende Kampf:* Im Brett und im Kampf ist es die Zeile, die die meisten anwesenden Gegner nennt (nach `NameId`),
   bei Gleichstand die mit den wenigsten Gegnern. Nennt eine alle, ist es also sie; ein Anwesender, den kein Blatt
   führt (ein Helfer mit eigenem Namen), verdeckt den Kampf nicht. Wer beim Erkennen anwesend ist, gilt als „zu Beginn"; wer in der Zeile steht und
@@ -2771,11 +2782,15 @@ brauchte").
 - *Selbstprüfung beim Betreten:* Eine Zeile „crucible: … fights … read" nennt, wie viele Kämpfe und Gegner gelesen sind,
   und als Probe die Schwäche des ersten Gegners. Fehlt sie oder steht dort 0, ruhen die Regeln dieser Stufe, und die
   Zeile sagt es. Erkennt RSR einen Kampf, nennt eine Zeile die Anwesenden und die Kommenden mit ihrer Schwäche.
-- *K2, gebaut:* In der Hornwahl nach Lage (B3, unter „Choose the battlehorn by the situation") wird ein bereites Horn im Zyklus
-  übersprungen, dessen Begleiter die Schwäche eines kommenden Gegners trifft und keine der Anwesenden. Das gilt nur,
-  solange ein anderes, nicht gehaltenes Horn bereit ist; sonst kommt er (*Falsifikation*, „Crucible of the Unbroken: Bretter, Kämpfe, Strategien"). Erscheint ein
-  Kommender, dessen Schwäche ein bereiter Begleiter trifft, wird dieser zuerst gerufen – nach Gefahr (B1) und dem
-  Aufhalten eines Rudels (C1). Eine Zeile nennt das Halten einmal je Kampf und Horn und den Ruf.
+- *K2, gebaut:* In der Hornwahl nach Lage (B3, unter „Choose the battlehorn by the situation") wird ein bereites Horn im
+  Zyklus übersprungen, dessen Begleiter die Schwäche eines kommenden Gegners trifft und keine der Anwesenden. Das gilt
+  nur, solange ein anderes, nicht gehaltenes Horn bereit ist; sonst kommt er und ersetzt einen Begleiter draußen.
+  *Offen, mit Preis* (TODO, „Crucible: K2 hält ein Horn nur, solange ein anderes bereit ist“): Gelten soll die Bedingung
+  der *Falsifikation* unter K11 – gehalten, solange ein anderer Begleiter draußen steht oder ein anderes Horn bereit
+  ist. Preis: Tritt der Begleiter draußen ab, ruft RSR den gehaltenen erst dann. Erscheint ein Kommender, dessen
+  Schwäche ein bereiter Begleiter trifft, wird dieser zuerst gerufen – nach Gefahr (Konzept 01, „B2 – Gefahr zuerst“)
+  und dem Aufhalten eines Rudels (Konzept 01, „C1 – Aufhalten zählt als Schutz gegen ein Rudel“). Eine Zeile nennt das
+  Halten einmal je Kampf und Horn und den Ruf.
 - *Im Kampf:* Seelenlose (Stich), Raptor auf einem Horn (Entfesseln Feuer), Sukkubi (Feuer) nach 45 s. Der Raptor
   bleibt im Zyklus zurück, solange ein anderes Horn bereit ist, und kommt, sobald die Sukkubi erscheinen.
 - *Beim Anziehen (A581; sein Hinweis vom 05.11.2026: „raptor für feuer, wo noch keine adds waren, die gegen feuer
@@ -2785,7 +2800,7 @@ brauchte").
   genannt) ist bis zur Meldung kein Kampf bekannt, und K2 hält nichts zurück – so kam am 05.11.2026 der Raptor um
   21:05:38, der Kampf begann 21:05:42, die Sukkubi 21:06:34.
 
-**Stufe 1, zweiter Teil: K1 und der Rest von K3** (A549, gebaut; Daten in `CrucibleBoard`):
+**K1 bis K3 zur Laufzeit: Zuschlag und Reihenfolge** (A549, gebaut; Daten in `CrucibleBoard`):
 - *Elemente eines Begleiters* (A718): Welche Schwächen Trick, Release und Auto-Angriff eines Begleiters treffen, liest
   RSR aus dem Aktionsblatt und, sobald ein Treffer der Aktion gesehen wurde, aus dem Treffer (A582). K2 und die
   Teamempfehlung lesen das je Begleiter zusammengefasst und neu, sobald ein Treffer die Elemente einer Aktion anders
@@ -2807,9 +2822,9 @@ brauchte").
   - *Verglichen* wird je Aktion der Schaden auf schwache Gegner mit dem auf andere derselben Abwehrstufe aus dem Blatt
     (`PhysResistance` bei Hieb, Stich, Schlag und Art 4, im Blatt `AttackType` 射, die K8 in Regel 6 wie diese als
     physisch führt; sonst `MagResistance`. Ob das Spiel Art 4 gegen die physische Abwehr rechnet und ob ein Treffer im
-    Crucible sie trägt, ist unbelegt). So fallen Stärke und Rang des Begleiters und die
-    Abwehr der Gegner heraus. Die Abwehr wiegt: Derselbe Auto-Angriff des Schleims traf die Terrormilbe (Stufe 2) mit 57,
-    die Seelenlose (Stufe 5) mit 37.
+    Crucible sie trägt, ist unbelegt). So fallen Stärke und Rang des Begleiters und die Abwehr der Gegner heraus. Die
+    Abwehr wiegt: Derselbe Auto-Angriff des Schleims traf die Terrormilbe (Abwehrstufe 2) mit 57, die Seelenlose
+    (Abwehrstufe 5) mit 37.
   - Der Zuschlag ist das Mittel der Verhältnisse, gewichtet nach der kleineren Zahl der Treffer.
   - *Bis zur ersten Messung auf dem Brett* gilt +27 %: gemessen in seinen Mitschnitten vom 04. und 05.11.2026 an 18
     Paaren gleicher Abwehrstufe, gewichtet 1,271 (Hiebe auf das Pisco-Dämonen-Ebenbild gegen die Knochen +26 bis +30 %,
@@ -2872,9 +2887,9 @@ brauchte").
     gemessen wird über alle Begleiter, weil je Begleiter die Treffer eines Bretts nicht reichen. Der Fehler verschiebt
     nur, wie stark eine Schwäche zählt, nicht ob.
 
-**Stufe 3: K8, Gegenstände des Bretts** (A551 bis A555, gebaut). Zwei Einstellungen, beide ab Werk an: „Use the
-board's items that keep you and your familiar alive (Crucible only)" und „Use the board's damage items and buffs: each in
-the fight where it does the most, all of them in the final fight (Crucible only)".
+**K8: Gegenstände des Bretts** (A551 bis A555, gebaut). Zwei Einstellungen, beide ab Werk an:
+„Use the board's items that keep you and your familiar alive (Crucible only)" und
+„Use the board's damage items and buffs: each in the fight where it does the most, all of them in the final fight (Crucible only)".
 - *Welche* (`XBMItem`, xivapi Schema a1e24a0c, 05.11.2026; Name in Spalte 2, englischer Wirktext in Spalte 3, daraus Art
   und Größe; die deutschen Namen aus demselben Blatt mit `language=de`, Zeilen in `action_names_de.json`):
   - Heilung: Bestien-Heiltrank I bis IV („Restores 10/23/36/50% of HP to self or familiar") und Bestien-Pulver I bis III
@@ -2893,11 +2908,13 @@ the fight where it does the most, all of them in the final fight (Crucible only)
     maximum HP … Additionally grants Stoneskin", 50 % seiner LP, 60 s).
   - Mehr LP: Bestien-Ausdauermittel („Grants Liquid Constitution while also restoring 10% of HP to self or familiar …
     Increases maximum HP by 20% Effect ends upon combat completion").
-  - Stärkung: Bestien-Stärkungs-, -Zauber-, -Aufbraus-, -Wendigkeitsmittel („Grants Liquid Strength/Magic/Intensity/
-    Evasion to self or familiar": physischer oder magischer Schaden +30 %, kritische Trefferquote +30 %, Ausweichen
-    +25 %, 15 bis 30 s), Bestien-Verkürzungsmittel (Hasty Spirit, Wirk- und Abklingzeiten −15 %, 60 s),
-    Bestien-Flinkheitsmittel (Spirit of the Breathtaker bis Kampfende), Bestien-Feder (100 TP),
-    Bestien-Blutsaugerserum (Life Siphon, 10 % des Schadens als LP, 60 s). Die Reißzähne und Sternensturm sagen:
+  - Stärkung: Bestien-Stärkungs-, -Zauber-, -Aufbraus-, -Wendigkeitsmittel
+    („Grants Liquid Strength/Magic/Intensity/ Evasion to self or familiar": physischer oder magischer Schaden +30 %,
+    kritische Trefferquote +30 %, Ausweichen +25 %, 15 bis 30 s), Bestien-Verkürzungsmittel (Hasty Spirit, Wirk- und
+    Abklingzeiten −15 %, 60 s), Bestien-Flinkheitsmittel (Spirit of the Breathtaker bis Kampfende), Bestien-Feder (100
+    TP), Bestien-Blutsaugerserum (Life Siphon, 10 % des Schadens als LP, 60 s). Die Ungezähmten Bestien-Stärkungs-,
+    -Zauber-, -Aufbraus-, -Wendigkeits- und -Ausdauermittel (`XBMItem` 105, 107, 109, 111, 113) geben mehr und legen dir
+    einen Zustand auf (*Ungezähmte Mittel*). Die Reißzähne und Sternensturm sagen:
     „Damage is affected by magic damage increase effects of other beast gear, items, or abilities".
   - Zustände: Bestien-Heilmittelsammlung („Grants Auto-remedy to self … Automatically cures the next status ailment
     suffered", 240 s) und die Seren I und II (Bestien-Antigift-, -Antiparalyse-, -Antiblind-, -Antiversteinerung-,
@@ -2935,48 +2952,48 @@ the fight where it does the most, all of them in the final fight (Crucible only)
      Linie hebt, sonst der größte; bei gleicher Heilung der Heiltrank vor dem Pulver. Dazu, auch über der Linie, die
      Heilung, die keiner mehr braucht (A664, „Über das Brett"); vor beidem gegen einen Boss das Bestien-Ausdauermittel,
      solange es nicht steht (Synergie, ebenda) – nur vor Heilung für dich, und nicht mehr, wenn der Endkampf vor dem
-     nächsten GCD endet (A717): Es zahlt sich über den Rest des Kampfs aus, und am Ende hebt es das Maximum, zu dem
-     die Heilung gerade auffüllen soll. Grund (Fall A717): An der Stelle der Heilung für den Begleiter („Unversehrte
-     Bestien", K15) ging es auf ihn – sein Maximum stieg, er war nicht voll, der Gegenstandsbonus trotzdem weg.
-     Normale Heiltränke sperrt das Brett.
-     Die LP liest RSR wie beim Heiltrank: jetzt und, da im Brett kein Heiler lebt, beim nächsten Webfenster einen GCD
-     voraus (Konzept 03, „Die Schwelle nach der Vorhersage, wo kein Heiler lebt", A641).
-     *Das Bestien-Ausdauermittel heilt mit* (A973): Sein Wirktext stellt einen Anteil der LP wieder her („Grants Liquid
-     Constitution while also restoring 10% of HP to self or familiar"; die wilde Fassung ebenso, „… and restoring 10% of
-     HP"). Unter der Linie zählt es deshalb als Heilgegenstand mit diesem Anteil, auch gegen Gegner ohne Boss-Symbol.
-     Hebt auch ein Gegenstand, der nur heilt, über die Linie, geht dieser vor, auch wenn er mehr heilt; das
+     nächsten GCD endet (A717): Es zahlt sich über den Rest des Kampfs aus, und am Ende hebt es das Maximum, zu dem die
+     Heilung gerade auffüllen soll. Grund (Fall A717): An der Stelle der Heilung für den Begleiter
+     („Unversehrte Bestien", K15) ging es auf ihn – sein Maximum stieg, er war nicht voll, der Gegenstandsbonus trotzdem
+     weg. Normale Heiltränke sperrt das Brett. Die LP liest RSR wie beim Heiltrank: jetzt und, da im Brett kein Heiler
+     lebt, beim nächsten Webfenster einen GCD voraus (Konzept 03,
+     „Die Schwelle nach der Vorhersage, wo kein Heiler lebt", A641). *Das Bestien-Ausdauermittel heilt mit* (A973): Sein
+     Wirktext stellt einen Anteil der LP wieder her
+     („Grants Liquid Constitution while also restoring 10% of HP to self or familiar"; das Ungezähmte
+     Bestien-Ausdauermittel heilt ebenso, „… and restoring 10% of HP", legt dir aber Pollen auf und geht deshalb nie,
+     *Ungezähmte Mittel*). Unter der Linie zählt es deshalb als Heilgegenstand mit diesem Anteil, auch gegen Gegner ohne
+     Boss-Symbol. Hebt auch ein Gegenstand, der nur heilt, über die Linie, geht dieser vor, auch wenn er mehr heilt; das
      Ausdauermittel kommt erst, wo keiner das schafft, und unter mehreren, die es nicht schaffen, bei gleicher Heilung
-     nach dem reinen. So bleibt es für den Boss (11), wo es zusätzlich das Maximum hebt (A980: Nähme
-     K8 das kleinste Mittel, das hebt, käme das Ausdauermittel vor jedem größeren Heiltrank; der Preis der Regel ist
-     ein Heiltrank, der mehr heilt als nötig). Nicht in den Wegen, die auf volle LP füllen (das letzte Auffüllen im Endkampf, A695;
-     der Begleiter für „Unversehrte Bestien"; die Heilung, die keiner mehr braucht, A664): Es hebt das Maximum, das die
-     Heilung füllen soll (A717). Laden und Weg zählen seinen Anteil wie den eines Heilgegenstands, weil Regel 1 ihn nimmt.
-     *Im Kampf (21.11.2026, Brett 3):* Nach Kampf 15 stand er bei 34 %; der Laden auf Zug 3 nannte „no way is safe", ein
-     Kampf kostete ihn im Mittel 51 %, und er empfahl für 1190 von 1500 Marken die Genji-Handschuhe (Schaden +12 %,
-     Lähmungsresistenz +100 %, 10 % Chance auf TP nach einer Kombo; `XBMItem` 19). Heilung bot der Laden nur als Bestien-Ausdauermittel (105) und
-     Bestien-Blutsaugerserum (840); RSR zählte keines als Heilung, weil das Ausdauermittel als „mehr maximale LP" mit dem
-     Wert null geführt war und K8 es nur gegen einen Boss nahm. Im Elitekampf 16 fiel er von 34 % ohne Heilung auf null.
-     Mit der Regel zählt jedes Ausdauermittel als Heilung von 10 % für 105 Marken, und der Laden wiegt es so gegen die
-     Handschuhe.
-     *Gegenthese 1 (Reserve für den Boss):* Ein Ausdauermittel unter der Linie fehlt dem Endkampf. Widerlegt, soweit es
-     reicht: Unter der Linie entscheidet das Überleben dieses Kampfs, und hebt ein reiner Heiltrank über die Linie, geht
-     er vor. *Gegenthese 2 (es hätte ihn nicht gerettet):* 10 % sind 515 von 5.146 LP, bei 55 LP je Sekunde rund 9 s. Für
-     Kampf 16 allein stimmt das; der Laden hätte aber mehrere gekauft (sechs freie Gegenstandsplätze), und jeder zählt
-     im nächsten Kampf wieder. *Gegenthese 3 (ausgeliefert, und nichts ändert sich):* Es wirkt nur, wenn er Ausdauermittel
-     hält. Laden und Schatz zählen sie (eine Skala, K13); die Beute nimmt sie, solange Plätze frei
-     sind. *Preis:* Das Blutsaugerserum (10 % des
-     eigenen Schadens als LP, 60 s) bleibt ohne Heilwert: Wie viel es heilt, hängt an deinem Schaden in den 60 s, und
-     K8 setzt es nicht gezielt gegen eine Gefahr ein (unbelegt, welcher Anteil dabei herauskäme).
+     nach dem reinen. So bleibt es für den Boss (11), wo es zusätzlich das Maximum hebt (A980: Nähme K8 das kleinste
+     Mittel, das hebt, käme das Ausdauermittel vor jedem größeren Heiltrank; der Preis der Regel ist ein Heiltrank, der
+     mehr heilt als nötig). Nicht in den Wegen, die auf volle LP füllen (das letzte Auffüllen im Endkampf, A695; der
+     Begleiter für „Unversehrte Bestien"; die Heilung, die keiner mehr braucht, A664): Es hebt das Maximum, das die
+     Heilung füllen soll (A717). Laden und Weg zählen seinen Anteil wie den eines Heilgegenstands, weil Regel 1 ihn
+     nimmt. *Im Kampf (21.11.2026, Brett 3):* Nach Kampf 15 stand er bei 34 %; der Laden auf Zug 3 nannte
+     „no way is safe", ein Kampf kostete ihn im Mittel 51 %, und er empfahl für 1190 von 1500 Marken die
+     Genji-Handschuhe (Schaden +12 %, Lähmungsresistenz +100 %, 10 % Chance auf TP nach einer Kombo; `XBMItem` 19).
+     Heilung bot der Laden nur als Bestien-Ausdauermittel (105) und Bestien-Blutsaugerserum (840); RSR zählte keines als
+     Heilung, weil das Ausdauermittel als „mehr maximale LP" mit dem Wert null geführt war und K8 es nur gegen einen
+     Boss nahm. Im Elitekampf 16 fiel er von 34 % ohne Heilung auf null. Mit der Regel zählt jedes Ausdauermittel als
+     Heilung von 10 % für 105 Marken, und der Laden wiegt es so gegen die Handschuhe. *Gegenthese 1 (Reserve für den
+     Boss):* Ein Ausdauermittel unter der Linie fehlt dem Endkampf. Widerlegt, soweit es reicht: Unter der Linie
+     entscheidet das Überleben dieses Kampfs, und hebt ein reiner Heiltrank über die Linie, geht er vor. *Gegenthese 2
+     (es hätte ihn nicht gerettet):* 10 % sind 515 von 5.146 LP, bei 55 LP je Sekunde rund 9 s. Für Kampf 16 allein
+     stimmt das; der Laden hätte aber mehrere gekauft (sechs freie Gegenstandsplätze), und jeder zählt im nächsten Kampf
+     wieder. *Gegenthese 3 (ausgeliefert, und nichts ändert sich):* Es wirkt nur, wenn er Ausdauermittel hält. Laden und
+     Schatz zählen sie (eine Skala, K13); die Beute nimmt sie, solange Plätze frei sind. *Preis:* Das Blutsaugerserum
+     (10 % des eigenen Schadens als LP, 60 s) bleibt ohne Heilwert: Wie viel es heilt, hängt an deinem Schaden in den
+     60 s, und K8 setzt es nicht gezielt gegen eine Gefahr ein (unbelegt, welcher Anteil dabei herauskäme).
   2. Im Kampf gegen Gift oder Blindheit auf dir das passende Mittel.
   3. Steht kein Reraise, die stärkere Bestien-Lebensfeder, im Kampf und außerhalb. Ihr Wirktext nennt keine Dauer, also
      gilt sie bis zu einem Fall. Geht Reraise, ohne dass du fielst, schreibt die Spur das, und von da an kommt eine
-     Lebensfeder nur noch gegen einen Boss. Als gegangen zählt nur, was RSR im selben Lauf lückenlos gesehen hat
-     (A714): RSR folgt dem Status in jedem Bild, an oder aus – „Turn off when you die" schaltet RSR mit dem Fall ab, und
-     der Fall darf dabei nicht ungesehen bleiben –, und urteilt nicht über eine Unterbrechung hinweg: nicht beim
-     Verlassen des Bretts (dort nimmt das Spiel jeden Status), nicht in einem neuen Lauf, nicht nach einer Pause der
-     Beobachtung von mehr als einem GCD (Ladebild), nicht nach dem Endkampf. Am 11.11.2026 schrieb RSR „Reraise went
-     without a fall", als er nach Lauf 1 das Brett neu betrat, und hielt danach jede Lebensfeder bis zu einem Boss – auf
-     Brett 2 vom Aufheben bis zum Endkampf, durch beide Elitekämpfe.
+     Lebensfeder nur noch gegen einen Boss. Als gegangen zählt nur, was RSR im selben Lauf lückenlos gesehen hat (A714):
+     RSR folgt dem Status in jedem Bild, an oder aus – „Turn off when you die" schaltet RSR mit dem Fall ab, und der
+     Fall darf dabei nicht ungesehen bleiben –, und urteilt nicht über eine Unterbrechung hinweg: nicht beim Verlassen
+     des Bretts (dort nimmt das Spiel jeden Status), nicht in einem neuen Lauf, nicht nach einer Pause der Beobachtung
+     von mehr als einem GCD (Ladebild), nicht nach dem Endkampf. Grund (Fall A714): Am 11.11.2026 schrieb RSR
+     „Reraise went without a fall", als er nach Lauf 1 das Brett neu betrat, und hielt danach jede Lebensfeder bis zu
+     einem Boss – auf Brett 2 vom Aufheben bis zum Endkampf, durch beide Elitekämpfe.
   4. Außerhalb des Kampfes, solange kein Sandstill steht, der Sand der Zeit.
   5. Gegen einen Gegner mit Boss-Symbol, solange kein Auto-potion steht, die Bestien-Heiltranksammlung.
   6. Schutz für dich gegen einen angekündigten Treffer auf dich: ein bekannter Tankbuster (Liste, gelernte Tabelle,
@@ -2990,50 +3007,52 @@ the fight where it does the most, all of them in the final fight (Crucible only)
      Bestien-Verhärtungsmittel, und das Grimoire wartet dort auf den angekündigten Treffer, weil sonst Auto-Angriffe
      seine fünf Ladungen nehmen (K15, „Kein Gegenstand“). Fehlt das passende Mittel, das Bestien-Verhärtungsmittel.
      Nicht, solange Tough Skin, Blink oder Reflect auf dir steht.
-  7. Für deinen Begleiter zuerst Heilung (A577; seine Meldung vom 05.11.2026: im Kampf kein Gegenstand, der die Begleiter
-     heilt – die Einstellung verspricht „keep you and your familiar alive"): Hält er nicht mehr LP als er bis zum nächsten
-     Webfenster verlieren kann – der größte Treffer, den er in diesem Kampf nahm (dasselbe Maß wie K9), und, solange die
-     Gegner ihn angreifen, sein gemessener Verlust je Sekunde beim Halten (K9, A610) über einen GCD Vorlauf, das Größere
-     (A642) –, vor seinem ersten Treffer im Kampf der größte Einzeltreffer eines Begleiters auf diesem Brett (A658), vor
-     jeder Messung unter „Use HP potions below this HP" als Anteil seiner LP, der Bestien-Heiltrank („to self or familiar"), der ihn mit dem kleinsten Wert über
-     diese Marke hebt, sonst der größte. Das Bestien-Pulver nicht: Es heilt dich und die Verbündeten in deiner Nähe, und
-     der Begleiter steht am Gegner. Nie der letzte Heilgegenstand: Er bleibt dir, denn deine LP sind der Lauf, seine ein
-     Horn. Danach derselbe Schutz wie in 6 gegen einen angekündigten Treffer auf ihn, wenn er nicht mehr LP hält als
-     er bis zum nächsten Webfenster verlieren kann; im Endkampf gegen jeden angekündigten Treffer auf ihn.
-     *Warum der Verlust je Sekunde* (A642): Halten ihn vier Gegner mit je 100 alle 3 s, verliert er rund 133 LP je
-     Sekunde, über einen GCD von 2,5 s rund 333; sein größter Treffer bleibt 100, und bei 300 LP fiele er im nächsten
-     GCD, ohne dass der größte Treffer es anzeigt. *Offen, mit Preis* (TODO, „Crucible: Trankmarke des Begleiters ohne
-     zusammenfallende Treffer mehrerer Angreifer“): Bei 400 LP liegt er über beiden Maßen; schlagen alle vier im selben
-     Vorlauf zu, fällt er doch, denn jeder trifft darin höchstens einmal (Abstand 3 s gegen 2,5 s), zusammen 400.
-     Konstruktion: Die Marke nimmt dazu die Summe der größten Einzeltreffer aller Angreifer, deren Schlagabstand länger
-     ist als der Vorlauf. Preis: Wo sich die Treffer verteilen, geht der Trank früher als nötig, ein Trank je Fall. Herausfordern liest dieselbe Rate schon (K9); bleibt es aus, weil du das Fenster nicht hieltest, ist der
-     Trank der Rest. Eine Rechnung, nicht gemessen; auf Brett 1 fiel kein Begleiter.
-     *Vor dem ersten Treffer im Kampf* (A658): die Marke ist der größte Einzeltreffer, den ein Begleiter auf diesem
-     Brett nahm, solange er in diesem Kampf noch keinen nahm; erst ohne jede Messung auf dem Brett „Use HP potions below
-     this HP" als Anteil seiner LP. Grund: Ein Begleiter, der mit wenig LP auf ein Horn kommt, fällt sonst am ersten
-     Treffer, wenn seine LP über deiner Trankschwelle, aber unter dem Treffer liegen, den die Gegner dieses Bretts
-     austeilen; nach dem ersten Treffer im Kampf gilt dessen Maß wie bisher.
-     *Früher heilen?* (seine Frage vom 07.11.2026 zu Ziz 264/487 und Golem 439/550 auf den Hörnern: „warum werden die
-     nicht vorab geheilt im kampf?"; A658): Nein, außer vor dem ersten Treffer wie eben. Seine LP tragen sich über das
-     Brett, und ein Trank heilt früh dieselbe Menge wie spät – früh kostet er nur den Trank früher, und dreierlei
-     spricht für spät: Eine Campsite heilt ihn umsonst (in seinem Lauf ruhte Golem auf Zug 7), ein Begleiter, den kein
-     späterer Kampf braucht, braucht die LP nicht (Ziz und Golem standen nicht im Endkampfplan), und spät überheilt der
-     Trank nicht. Früh spricht nur dafür, dass er den Treffer nicht übersteht, bevor der Trank kommt – das deckt die
-     Marke. In seinem Kampf 4 bekam Golem bei 118 LP den Bestien-Heiltrank III (Spur 15:58:53); Ziz blieb darüber.
-     *Verworfen:* (a) früh heilen unter einem festen Anteil (Daedalus: unter 35 % „worn") – eine Zahl ohne Herleitung,
-     und vor einer Campsite verschenkt sie Tränke, die dir im Endkampf fehlen; (b) einen Heiler des Endkampfplans, dem
-     die LP dafür fehlen, nach der letzten Campsite früh heilen – K11 hält ihn dann ohnehin von den Hörnern, und kommt
-     er doch, heilt ihn die Marke in derselben Menge; (c) gesunde vor angeschlagenen auf die Hörner (A637, Variante b:
-     kostet Schaden ohne Risiko, solange er den Einsatz übersteht); (d) außerhalb des Kampfs heilen – ob ein Trank einen
-     nicht gerufenen Begleiter erreicht, ist unbelegt, und nötig ist es nach (b) nicht.
-     *Gegenthese 1 (Vorrat):* Jeder Trank für ihn fehlt dir später. Widerlegt bis auf den Rest: Der letzte bleibt dir,
-     und Schritt 1 kommt vor diesem; es bleibt, dass ein früher Trank für ihn einem späteren Kampf fehlt, in dem du ihn
-     selbst bräuchtest – Preis: ein Trank je Fall, Wahrscheinlichkeit nach der Zahl der Kämpfe bis zum nächsten Laden.
-     *Gegenthese 2 (Dauerfeuer):* Trifft ein Gegner ihn ohne Pause, ginge Trank um Trank in ihn. Teilweise widerlegt: Ein
-     Trank hebt ihn über seinen größten Treffer, der nächste kommt erst, wenn er wieder darunter fällt; der letzte bleibt
-     dir; Provozieren (K9) nimmt ihm die Treffer am selben Maß.
-     *Gegenthese 3 (er fällt trotzdem):* Ein Treffer größer als jeder bisherige fällt ihn auch nach dem Trank. Nicht
-     widerlegt; das Maß lernt mit jedem Treffer dazu, und der Schutz danach greift bei angekündigten Treffern.
+  7. Für deinen Begleiter zuerst Heilung (A577; seine Meldung vom 05.11.2026: im Kampf kein Gegenstand, der die
+     Begleiter heilt – die Einstellung verspricht „keep you and your familiar alive"): Hält er nicht mehr LP als er bis
+     zum nächsten Webfenster verlieren kann – der größte Treffer, den er in diesem Kampf nahm (dasselbe Maß wie K9),
+     und, solange die Gegner ihn angreifen, sein gemessener Verlust je Sekunde beim Halten (K9, A610) über einen GCD
+     Vorlauf, das Größere (A642) –, vor seinem ersten Treffer im Kampf der größte Einzeltreffer eines Begleiters auf
+     diesem Brett (A658), vor jeder Messung unter „Use HP potions below this HP" als Anteil seiner LP, der
+     Bestien-Heiltrank („to self or familiar"), der ihn mit dem kleinsten Wert über diese Marke hebt, sonst der größte.
+     Das Bestien-Pulver nicht: Es heilt dich und die Verbündeten in deiner Nähe, und der Begleiter steht am Gegner. Nie
+     der letzte Heilgegenstand: Er bleibt dir, denn deine LP sind der Lauf, seine ein Horn. Danach derselbe Schutz wie
+     in 6 gegen einen angekündigten Treffer auf ihn, wenn er nicht mehr LP hält als er bis zum nächsten Webfenster
+     verlieren kann; im Endkampf gegen jeden angekündigten Treffer auf ihn. *Warum der Verlust je Sekunde* (A642):
+     Halten ihn vier Gegner mit je 100 alle 3 s, verliert er rund 133 LP je Sekunde, über einen GCD von 2,5 s rund 333;
+     sein größter Treffer bleibt 100, und bei 300 LP fiele er im nächsten GCD, ohne dass der größte Treffer es anzeigt.
+     *Offen, mit Preis* (TODO, „Crucible: Trankmarke des Begleiters ohne zusammenfallende Treffer mehrerer Angreifer“):
+     Bei 400 LP liegt er über beiden Maßen; schlagen alle vier im selben Vorlauf zu, fällt er doch, denn jeder trifft
+     darin höchstens einmal (Abstand 3 s gegen 2,5 s), zusammen 400. Konstruktion: Die Marke nimmt dazu die Summe der
+     größten Einzeltreffer aller Angreifer, deren Schlagabstand länger ist als der Vorlauf. Preis: Wo sich die Treffer
+     verteilen, geht der Trank früher als nötig, ein Trank je Fall. Provozieren liest dieselbe Rate schon (K9); bleibt
+     es aus, weil du das Fenster nicht hieltest, ist der Trank der Rest. Eine Rechnung, nicht gemessen; auf Brett 1 fiel
+     kein Begleiter. *Vor dem ersten Treffer im Kampf* (A658): die Marke ist der größte Einzeltreffer, den ein Begleiter
+     auf diesem Brett nahm, solange er in diesem Kampf noch keinen nahm; erst ohne jede Messung auf dem Brett
+     „Use HP potions below this HP" als Anteil seiner LP. Grund: Ein Begleiter, der mit wenig LP auf ein Horn kommt,
+     fällt sonst am ersten Treffer, wenn seine LP über deiner Trankschwelle, aber unter dem Treffer liegen, den die
+     Gegner dieses Bretts austeilen; nach dem ersten Treffer im Kampf gilt das Maß dieses Kampfs (größter Treffer in
+     diesem Kampf, beim Halten der Verlust je Sekunde). *Früher heilen?* (seine Frage vom 07.11.2026 zu Ziz 264/487 und
+     Golem 439/550 auf den Hörnern: „warum werden die nicht vorab geheilt im kampf?"; A658): Nein, außer vor dem ersten
+     Treffer (*Vor dem ersten Treffer im Kampf*). Seine LP tragen sich über das Brett, und ein Trank heilt früh dieselbe
+     Menge wie spät – früh kostet er nur den Trank früher, und dreierlei spricht für spät: Eine Campsite heilt ihn
+     umsonst (in seinem Lauf ruhte Golem auf Zug 7), ein Begleiter, den kein späterer Kampf braucht, braucht die LP
+     nicht (Ziz und Golem standen nicht im Endkampfplan), und spät überheilt der Trank nicht. Früh spricht nur dafür,
+     dass er den Treffer nicht übersteht, bevor der Trank kommt – das deckt die Marke. In seinem Kampf 4 bekam Golem bei
+     118 LP den Bestien-Heiltrank III (Spur 15:58:53); Ziz blieb darüber. *Verworfen:* (a) früh heilen unter einem
+     festen Anteil (Daedalus: unter 35 % „worn") – eine Zahl ohne Herleitung, und vor einer Campsite verschenkt sie
+     Tränke, die dir im Endkampf fehlen; (b) einen Heiler des Endkampfplans, dem die LP dafür fehlen, nach der letzten
+     Campsite früh heilen – K11 hält ihn dann ohnehin von den Hörnern, und kommt er doch, heilt ihn die Marke in
+     derselben Menge; (c) gesunde vor angeschlagenen auf die Hörner (A637, Variante b: kostet Schaden ohne Risiko,
+     solange er den Einsatz übersteht); (d) außerhalb des Kampfs heilen – ob ein Trank einen nicht gerufenen Begleiter
+     erreicht, ist unbelegt, und nötig ist es nach (b) nicht. *Gegenthese 1 (Vorrat):* Jeder Trank für ihn fehlt dir
+     später. Widerlegt bis auf den Rest: Der letzte bleibt dir, und Schritt 1 kommt vor diesem; es bleibt, dass ein
+     früher Trank für ihn einem späteren Kampf fehlt, in dem du ihn selbst bräuchtest – Preis: ein Trank je Fall,
+     Wahrscheinlichkeit nach der Zahl der Kämpfe bis zum nächsten Laden. *Gegenthese 2 (Dauerfeuer):* Trifft ein Gegner
+     ihn ohne Pause, ginge Trank um Trank in ihn. Teilweise widerlegt: Ein Trank hebt ihn über seinen größten Treffer,
+     der nächste kommt erst, wenn er wieder darunter fällt; der letzte bleibt dir; Provozieren (K9) nimmt ihm die
+     Treffer am selben Maß. *Gegenthese 3 (er fällt trotzdem):* Ein Treffer größer als jeder bisherige fällt ihn auch
+     nach dem Trank. Nicht widerlegt; das Maß lernt mit jedem Treffer dazu, und der Schutz danach greift bei
+     angekündigten Treffern.
   8. Gegen die Zustände des Kampfes, sobald er erkannt ist und das Blatt für einen seiner Gegner einen gefährlichen
      Status führt: zuerst das Serum, dessen Text diesen Status nennt (je Status einmal im Kampf), sonst die
      Bestien-Heilmittelsammlung, solange kein Auto-remedy steht.
@@ -3043,13 +3062,15 @@ the fight where it does the most, all of them in the final fight (Crucible only)
      15 s, der Cast landet innerhalb seiner Wirkzeit.
   10. Ist dein Begleiter versteinert (ein Status mit „Petrification" im englischen Namen), die Bestien-Goldnadel auf ihn.
   11. Gegen einen Gegner mit Boss-Symbol, solange kein Liquid Constitution steht, das Bestien-Ausdauermittel auf dich.
-  12. Stärkung (zweite Einstellung), nur im Endkampf: jedes Mittel der Art Stärkung (*Welche*: Bestien-Stärkungs-, -Zauber-,
-      -Aufbraus-, -Wendigkeits-, -Verkürzungs- und -Flinkheitsmittel, Bestien-Feder, Bestien-Blutsaugerserum, dazu die
-      ungezähmten Mittel), solange sein Status nicht steht, auf dich. Schutz-, Heil- und Resistenzmittel geben dir
-      ebenfalls einen Status, folgen aber ihren eigenen Regeln (1, 5, 6, 8, 9). Eines, das den magischen Schaden steigert („Increases magic damage dealt",
-      Bestien-Zaubermittel, 15 s), geht, solange du einen Schadensgegenstand hältst, erst unmittelbar vor ihm: wenn einer
-      jetzt ginge (13), kommt zuerst das Mittel, im nächsten Zug der Gegenstand („Synergien", A665). Außerhalb des
-      Endkampfs bleiben sie liegen: Ihr Wert für einen späteren Kampf ist nicht bekannt (K11), im Endkampf ist er null.
+  12. Stärkung (zweite Einstellung), nur im Endkampf: jedes Mittel der Art Stärkung (*Welche*: Bestien-Stärkungs-,
+      -Zauber-, -Aufbraus-, -Wendigkeits-, -Verkürzungs- und -Flinkheitsmittel, Bestien-Feder, Bestien-Blutsaugerserum,
+      dazu die Ungezähmten Bestien-Stärkungs-, -Zauber-, -Aufbraus- und -Wendigkeitsmittel, soweit *Ungezähmte Mittel*
+      sie zulässt), solange sein Status nicht steht, auf dich. Schutz-, Heil- und Resistenzmittel geben dir ebenfalls
+      einen Status, folgen aber ihren eigenen Regeln (1, 5, 6, 8, 9). Eines, das den magischen Schaden steigert
+      („Increases magic damage dealt", Bestien-Zaubermittel, 15 s), geht, solange du einen Schadensgegenstand hältst,
+      erst unmittelbar vor ihm: wenn einer jetzt ginge (13), kommt zuerst das Mittel, im nächsten Zug der Gegenstand
+      („Synergien", A665). Außerhalb des Endkampfs bleiben sie liegen: Ihr Wert für einen späteren Kampf ist nicht
+      bekannt, im Endkampf ist er null.
   13. Schaden (zweite Einstellung) auf dein Gegnerziel, sobald kein weiterer Gegner mehr in seine Reichweite kommen kann
      („Zeitpunkt im Kampf", A665): im Endkampf jeder Schadensgegenstand, der wertvollste zuerst, spätestens wenn der
      Kampf enden könnte, bevor alle gehaltenen Gegenstände genommen sind; sonst der, der hier mindestens so viel bringt
@@ -3071,7 +3092,8 @@ the fight where it does the most, all of them in the final fight (Crucible only)
      je Gegner höchstens seine LP) an den LP der Gegner im Kampf samt der Arten, die noch kommen (die größten LP, die RSR an
      ihnen sah); in einem anstehenden Kampf seine gelernte Last mal dem Anteil an den LP seiner Arten. Der Gegenstand geht
      jetzt, wenn er hier mindestens so viel Last erspart wie im besten anstehenden Kampf; unter mehreren, die gehen, der
-     mit der größten. Fehlt eine Last, der Schaden je Potenz oder die LP einer Art, gilt der Vergleich in Potenz wie oben; ebenso, wenn
+     mit der größten. Fehlt eine Last, der Schaden je Potenz oder die LP einer Art, gilt der Wert in Potenz dieser
+     Regel; ebenso, wenn
      der Kampf dich schon mehr kostete als je zuvor – was er noch bringt, ist dann unbekannt.
      *Grund:* Sicherheit vor Schaden: Potenz auf einen harmlosen Gegner erspart keine LP, und deine LP tragen von Kampf zu
      Kampf bis zur Rast. Die Annahme dahinter: Ein Kampf kostet dich im Verhältnis zu den Gegner-LP, die du noch abtragen
@@ -3086,10 +3108,7 @@ the fight where it does the most, all of them in the final fight (Crucible only)
      ab. Preis: Ein Gegenstand wartet eher, als dass er zu früh geht – im Endkampf geht er ohnehin. (2) Die Last folgt nicht
      den Gegner-LP (ein harmloser Boss mit vielen LP, gefährliche kleine Zusatzgegner). Dann zählt ein Treffer auf die
      kleinen zu wenig; die Zielwahl (K3) bringt sie ohnehin zuerst. (3) Ausgeliefert, und nichts ändert sich: Ohne gelernte
-     Last eines Kampfes (vor seinem ersten Ende mit RSR) bleibt die Potenz. Legt ein Gegenstand, der jetzt ebenfalls ginge, den Status, den der gewählte
-     ausnutzt, auf das Ziel, geht er zuerst (Reißzahn des Eises vor dem des Feuers): Beide gehen nacheinander, und nur
-     diese Reihenfolge bringt die Zusatzpotenz. Ein Gegenstand,
-     dessen Element nur die Schwäche noch kommender Gegner trifft, wartet auf sie (wie K2).
+     Last eines Kampfes (vor seinem ersten Ende mit RSR) bleibt die Potenz.
 - *Über das Brett (A664; seine Vorgaben vom 07.11.2026):* „nach dem letzten fight ist zuviel ungenutzt und verfällt.
   sollte besser über alle kämpfe eines bretts hinweg genutzt werden, so dass möglichst das zum letzten kampf am besten
   passende dort genutzt wird, das andere vorher in den kämpfen, wo es am ehesten passt"; „synergieeffekte der items prüfen
@@ -3933,7 +3952,7 @@ the fight where it does the most, all of them in the final fight (Crucible only)
   Ende des Kampfs, nie nach einer Messung ohne Gewinn (K8, „Zauberbücher", A678). Die Bestien-Rauchbombe setzt RSR
   nicht ein: Die Flucht wählt der Spieler am Gegnerfeld, der Weg zählt die gehaltenen Bomben (K10, „Flucht", A671).
 
-**Stufe 4: K6, Hörner im Hornfenster** (A561, A562, gebaut):
+**K6: Hörner im Hornfenster** (A561, A562, gebaut):
 - *Wann:* Das Hornfenster ist offen (`AgentXBMPetParty` aktiv, `Mode` 2), außerhalb des Kampfes, die Einstellung „Set
   the battlehorns between fights for the next one" (B5) ist an; ihr Text nennt das Crucible. Ob RSR an ist, zählt
   nicht; K7, die Rast und der Laden laufen ebenso als Dienst außerhalb des Kampfes (Konzept 03, „Vierte Invariante").
@@ -3998,7 +4017,7 @@ the fight where it does the most, all of them in the final fight (Crucible only)
     überstand seinen Einsatz. Die Regel greift erst, wenn ein Begleiter so weit gefallen ist; dann fehlt ohne sie der
     Heiler, mit dem B2 rechnet. Den Bedarf späterer Kämpfe außer dem Endkampf (K11, Bedarfsliste) trägt sie nicht.
 
-**Stufe 4, zweiter Teil: K7, Kader auf Wunsch** (A563, gebaut; Entscheidung C, A533):
+**K7: Kader auf Wunsch** (A563, gebaut; Entscheidung C, A533):
 - *Wann:* Das Teamfenster des Crucible ist offen – `AgentXBMPetParty` aktiv, nicht im Hornfenster (`Mode` 2), mit
   einem Brett in `ContentId` (Daedalus 74659a6, `CrucibleRosterLoader`, aus dem Spielbetrieb), und nicht auf einem
   Brett. Dann zeigt RSR ein Fenster „RSR - Crucible team" mit der Empfehlung und einem Knopf „Apply"; ohne Klick ändert

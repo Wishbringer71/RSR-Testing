@@ -273,8 +273,9 @@ public partial class BeastmasterRotation
 			hurt.Add((i, share, ShortForFinal((BeastmasterPet)pets[i].PetId, current[i]), (BeastmasterPet)pets[i].PetId, fills, misses));
 		}
 
-		// K11 stage 2 (A590): a familiar the final fight needs to heal or protect, short of HP for it, rests first; then the
-		// most a rest brings it (A669: all it misses where the rest fills it), then the least HP.
+		// K11 (concept 21, "Zähnefletschen und Campsite nach Bedarf", A590): a familiar the final fight needs to heal
+		// or protect, short of HP for it, rests first; then the most a rest brings it (A669: all it misses where the
+		// rest fills it), then the least HP.
 		var one = RestShare(1);
 		hurt.Sort((a, b) => a.Short != b.Short ? b.Short.CompareTo(a.Short)
 			: Brings(b, one).CompareTo(Brings(a, one)) is var byGain && byGain != 0 ? byGain : a.Share.CompareTo(b.Share));

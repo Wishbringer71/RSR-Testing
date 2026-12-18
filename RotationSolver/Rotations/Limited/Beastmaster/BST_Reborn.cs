@@ -573,9 +573,10 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 			}
 		}
 
-		// K11 stage 2 (A590): before the final fight, not on a familiar the final fight needs to heal or protect while its HP
-		// would not keep a loss for it - under Snarl it takes all that was yours, and only items and the campsite give it
-		// back; your HP its Tricks heal again there. Unless your HP are at the floor.
+		// K11 (concept 21, "Zähnefletschen und Campsite nach Bedarf", A590): before the final fight, not on a familiar
+		// the final fight needs to heal or protect while its HP would not keep a loss for it - under Snarl it takes all
+		// that was yours, and only items and the campsite give it back; your HP its Tricks heal again there. Unless
+		// your HP are at the floor.
 		if (shouldSnarl && !playerCritical && IsInCrucible && CrucibleBoard.Fight != 0
 			&& !CrucibleBoard.IsFinalBattle(CrucibleBoard.Fight)
 			&& ShortForFinal(CurrentPet, familiar!.CurrentHp, LossPerUse(CrucibleBoard.Fight)))
@@ -2345,10 +2346,10 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 		return new HornOption(pet, safe, fitting, damage, trickHeals, Interrupts: interrupts);
 	}
 
-	// K6 (concept 21, "Stufe 4: K6, Hörner im Hornfenster", A562): on a Crucible board the horn screen before each battle
-	// (AgentXBMPetParty active in mode 2). The team in screen order with its HP (SelectedPets, PetCurrentHealth), the chosen
-	// positions in horn order (SelectedPetIds), the battle about to start (the stage list's battle entry); a click on a
-	// team member sends [1, position] to the screen and toggles it (Daedalus 74659a6, recorded 22.10.2026).
+	// K6 (concept 21, "K6: Hörner im Hornfenster", A562): on a Crucible board the horn screen before each battle
+	// (AgentXBMPetParty active in mode 2). The team in screen order with its HP (SelectedPets, PetCurrentHealth), the
+	// chosen positions in horn order (SelectedPetIds), the battle about to start (the stage list's battle entry); a
+	// click on a team member sends [1, position] to the screen and toggles it (Daedalus 74659a6, recorded 22.10.2026).
 	private bool _hornScreenHeldByHand;
 	private int _hornScreenClicks;
 	private DateTime _hornScreenClickAt;
@@ -2755,12 +2756,14 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 	// as large as the largest of the board would leave less than another such use for the final; as long as without them
 	// the horns fill and as many heal or protect as this fight requires. Else the one with the most HP comes back first.
 	// None before a use has been measured.
-	// K11 stage 3 (A643): the Soulkin familiars the reserve keeps for a later battle's interrupt, for the trace.
+	// K11 (concept 21, "Der einzige Unterbrecher für einen späteren Kampf", A643): the Soulkin familiars the reserve
+	// keeps for a later battle's interrupt, for the trace.
 	private static readonly HashSet<BeastmasterPet> InterrupterHeld = [];
 
-	// K11 stage 3 (A643): the only Soulkin familiar of the living team and its HP, when a horn spends One with Nature on
-	// Borrow, the battle about to start has no enemy kind seen casting interruptibly and a battle still reachable on the board
-	// has one (all the board's battles while its ways are unread); else null.
+	// K11 (concept 21, "Der einzige Unterbrecher für einen späteren Kampf", A643): the only Soulkin familiar of the
+	// living team and its HP, when a horn spends One with Nature on Borrow, the battle about to start has no enemy kind
+	// seen casting interruptibly and a battle still reachable on the board has one (all the board's battles while its
+	// ways are unread); else null.
 	private (BeastmasterPet Pet, uint Hp)? SoleInterrupterAhead(uint board,
 		List<(BeastmasterPet Pet, int Position, uint Hp, uint Full, int Rank)> candidates, CrucibleBoard.Enemy[] enemies)
 	{
@@ -2837,10 +2840,10 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 			}
 		}
 
-		// K11 stage 3 (concept 21, A643): the team's only Soulkin familiar - Soul Crush over Borrow, the board's only
-		// interrupt - when a battle still reachable has an enemy kind seen casting interruptibly and this one has none; by
-		// the same measure as the final fight's healers.
-		// The later battle is not known by its row: the largest loss of this session's uses stands for it.
+		// K11 (concept 21, "Der einzige Unterbrecher für einen späteren Kampf", A643): the team's only Soulkin familiar
+		// - Soul Crush over Borrow, the board's only interrupt - when a battle still reachable has an enemy kind seen
+		// casting interruptibly and this one has none; by the same measure as the final fight's healers. The later
+		// battle is not known by its row: the largest loss of this session's uses stands for it.
 		if (SoleInterrupterAhead(board, candidates, enemies) is { } soul
 			&& (soul.Hp < loss || soul.Hp - loss < Math.Max(loss, _largestLossPerUse))
 			&& !reserve.Exists(r => r.Pet == soul.Pet))

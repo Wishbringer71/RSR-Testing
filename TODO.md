@@ -384,26 +384,22 @@ Konzept 21, „Wirkungen außerhalb der Skala“.
 
 Unter einem Gegenstandsbonus geht ein Trank für einen Begleiter, der vor dem nächsten Webfenster fiele, ein
 Schadensgegenstand, der ihn retten würde, nicht; der Begleiter fällt, und der Lauf verliert Keine Verluste und
-Unversehrte Bestien.
-Ort: Der Begleiter vor dem Wert, Grenzen (K8, Regel 13).
-Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
-Konzept 21, „Stufe 3: K8, Gegenstände des Bretts“.
+Unversehrte Bestien. Ort: Der Begleiter vor dem Wert, Grenzen (K8, Regel 13). Nächster Schritt: Konstruktion im Konzept
+prüfen, Code in Schritt 3. Konzept 21, „K8: Gegenstände des Bretts“.
 
 ### Crucible: Trankmarke des Begleiters ohne zusammenfallende Treffer mehrerer Angreifer · N
 
-Halten ihn mehrere Gegner, deren Schlagabstand länger ist als der Vorlauf, und liegen seine LP zwischen Rate mal GCD
-und der Summe ihrer Einzeltreffer, bekommt er keinen Trank und fällt, wenn die Treffer zusammenfallen.
-Ort: K8, Regel 7, Warum der Verlust je Sekunde.
-Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
-Konzept 21, „Stufe 3: K8, Gegenstände des Bretts“.
+Halten ihn mehrere Gegner, deren Schlagabstand länger ist als der Vorlauf, und liegen seine LP zwischen Rate mal GCD und
+der Summe ihrer Einzeltreffer, bekommt er keinen Trank und fällt, wenn die Treffer zusammenfallen. Ort: K8, Regel 7,
+Warum der Verlust je Sekunde. Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3. Konzept 21,
+„K8: Gegenstände des Bretts“.
 
 ### Crucible: Endfenster für Heilung, Schaden und Stärkung zählt je Art getrennt · N
 
-Hält er im Endkampf Heil-, Schadens- und Stärkungsgegenstände, beginnen ihre Fenster je nach eigener Zahl und
-teilen dieselben GCDs; was in der Reihenfolge hinten steht, verfällt am Ende.
-Ort: Über das Brett, Heilung, die keiner mehr braucht (K8, Regeln 1 und 13).
-Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
-Konzept 21, „Stufe 3: K8, Gegenstände des Bretts“.
+Hält er im Endkampf Heil-, Schadens- und Stärkungsgegenstände, beginnen ihre Fenster je nach eigener Zahl und teilen
+dieselben GCDs; was in der Reihenfolge hinten steht, verfällt am Ende. Ort: Über das Brett, Heilung, die keiner mehr
+braucht (K8, Regeln 1 und 13). Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3. Konzept 21,
+„K8: Gegenstände des Bretts“.
 
 ### Crucible: Score angeboten nach der Chance statt nur gemessen ungefährdet · N
 
@@ -734,14 +730,15 @@ Nächster Schritt: je Regel Optionen, SWOT im Kampf und die drei Hypothesen nach
 unbelegt sind, festlegen. Konzept 01, „Anforderungen und tragende Annahmen“; Konzept 02, „Ansturm der Tanks im Kampf“
 und „Pflege auf dem Tank im Pull“.
 
-### Konzept 21: Anforderungen und tragende Annahmen; Loop-Ertrag für K1 bis K8, K10, K12 bis K14, K16, K17, Horn und Wirkungen außerhalb der Skala · N
+### Konzept 21: Anforderungen und tragende Annahmen; Loop-Ertrag für K1 bis K8, K10 bis K14, K16, K17, Horn und Wirkungen außerhalb der Skala · N
 
 Konzept 21 führt keinen Abschnitt „Anforderungen und tragende Annahmen“ (seine Vorgaben → Kriterium → Stelle → Beleg →
-Messweg); K9 hat seinen, K10, K13, K14, K16 und das Horn der Rückkehr nicht, obwohl Rast, Kaufliste, Weg, Hornwahl,
-Futter und das Zurückholen eines Begleiters in den Kampf eingreifen; die Bonusregeln von K15 führen ihre Kriterien nur
-im Text. Die Tabelle unter „Ziel des Laufs“ führt seine Vorgaben zu „Wirkungen außerhalb der Skala“ (06.12.2026), zum
-Horn (06.12.2026) und zu K17 (07. und 18.11.2026) nicht, und K12 nennt die tragende Annahme der Sanduhr – Death trifft
-als Kegel unter 180° nur deine Halbebene – nur im Text. Optionen mit Nullvariante fehlen für K1 bis K6, K8, die
+Messweg); K9 hat seinen, K10, K11, K13, K14, K16 und das Horn der Rückkehr nicht, obwohl Rast, Kaufliste, Weg, Hornwahl,
+Futter, die Reserve der Begleiter (sie hält Zähnefletschen von einem knappen Endkampf-Heiler zurück) und das Zurückholen
+eines Begleiters in den Kampf eingreifen; die Bonusregeln von K15 führen ihre Kriterien nur im Text. Die Tabelle unter
+„Ziel des Laufs“ führt seine Vorgaben zu „Wirkungen außerhalb der Skala“ (06.12.2026), zum Horn (06.12.2026) und zu K17
+(07. und 18.11.2026) nicht, und K12 nennt die tragende Annahme der Sanduhr – Death trifft als Kegel unter 180° nur deine
+Halbebene – nur im Text. Optionen mit Nullvariante fehlen für K1 bis K6, K8, die Reserve und den Unterbrecher (K11), die
 Campsite, den Laden und den Weg (K10) und K16, eine Falsifikation mit allen drei Hypothesen für K1, K4, K5, K6 und K8;
 die tragenden Annahmen von K10 stehen nur verstreut als unbelegt (Gesamtanteil der Rast auf den übrigen Brettern, Teilen
 eines ganz gefüllten Begleiters, der Höchstwert der Last unterschätzt den nächsten Lauf nicht). Im Kampf: Eine Regel,
@@ -1900,11 +1897,10 @@ Konzept 21, „Crucible of the Unbroken: Bretter, Kämpfe, Strategien“.
 
 ### Crucible: Schwächezuschlag mit kritischen und gestärkten Treffern gemessen · N
 
-Kritische Treffer und zeitweise Schadensstärkungen gehen in das Verhältnis ein; treffen sie schwache und andere
-Gegner ungleich, verschiebt sich der Zuschlag und damit, welcher Begleiter den langen Einsatz bekommt.
-Ort: K1, Zuschlag gemessen, Gegenthese 3.
-Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
-Konzept 21, „Stufe 1, zweiter Teil: K1 und der Rest von K3“.
+Kritische Treffer und zeitweise Schadensstärkungen gehen in das Verhältnis ein; treffen sie schwache und andere Gegner
+ungleich, verschiebt sich der Zuschlag und damit, welcher Begleiter den langen Einsatz bekommt. Ort: K1, Zuschlag
+gemessen, Gegenthese 3. Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3. Konzept 21,
+„K1 bis K3 zur Laufzeit: Zuschlag und Reihenfolge“.
 
 ### Crucible: Verkaufsrückfrage im deutschen Client · N
 

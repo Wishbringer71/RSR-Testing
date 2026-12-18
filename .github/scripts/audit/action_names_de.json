@@ -1845,6 +1845,14 @@
       "kind": "action",
       "source": "game data, xivapi v2 Action 16510 language=de, 2026-12-18",
       "note": "Summoner, area form of Energy Drain."
+    },
+    {
+      "de": "Genji-Handschuhe",
+      "en": "Genji Gloves",
+      "identifier": "19",
+      "kind": "crucible_item",
+      "source": "xivapi v2, XBMItem row 19, language=de, 2026-12-18",
+      "note": "Crucible of the Unbroken gear (XBMItem); the shop example in concept 21, K8, rule 1."
     }
   ]
 }
