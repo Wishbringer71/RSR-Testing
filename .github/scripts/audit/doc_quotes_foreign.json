@@ -314,5 +314,10 @@
   "Reduces targets' accuracy by 10%": "Wirktext Ultrasonics, xivapi v2 ActionTransient 44972, gelesen 18.12.2026 (Konzept 01, C4)",
   "Small chance to afflict targets with Doom": "Wirktexte Curse und Blighted Bouquet, xivapi v2 ActionTransient 45014 und 45032, gelesen 18.12.2026 (Konzept 21, K5)",
   "Small chance to reduce enemy HP to a single digit": "Wirktext Tail Screw, xivapi v2 ActionTransient 45030, gelesen 18.12.2026 (Konzept 21, K5)",
-  "duty actions that are only available in the Crucible of the Unbroken": "consolegameswiki, Seite Beastmaster, Abschnitt „Crucible duty actions“, wörtlich gelesen 18.12.2026 (Konzept 01, „Tanken“)"
+  "duty actions that are only available in the Crucible of the Unbroken": "consolegameswiki, Seite Beastmaster, Abschnitt „Crucible duty actions“, wörtlich gelesen 18.12.2026 (Konzept 01, „Tanken“)",
+  "First Master's Board": "consolegameswiki, Seitentitel „First Master's Board“, Abschnitt Campsite #2 (Anteile 75 % je Kopf zu zweit), wörtlich gelesen 18.12.2026 (Konzept 21, K10)",
+  "Familiars that rest will lose current effects of feed": "Addon 17657, xivapi v2, Text des Campsite-Fensters, gelesen 18.12.2026 (Konzept 21, K10)",
+  "Preserves the effects of feed when resting at a campsite": "Wirktext Lily Simular, xivapi v2 XBMItem 166, gelesen 18.12.2026 (Konzept 21, K10)",
+  "Satiety is reset and feed bonuses are lost if the familiar is restored at a campsite space, unless if they have been fed a Lily Simular": "consolegameswiki, Seite „Beast Feed“, Einleitung (Vorlage {{i|Lily Simular}} als Name gelesen), wörtlich gelesen 18.12.2026 (Konzept 21, K10)",
+  "Every Crucible death so far was HP attrition (no healing, HP carried between battles)": "Daedalus 74659a6 (ofnature/Daedalus, 03.11.2026), Daedalus/Data/CrucibleAutoPilotRules.cs Zeile 574 f., Kommentar zu TreasureWeights, wörtlich gelesen 18.12.2026 (Konzept 21, K10, Laden)"
 }

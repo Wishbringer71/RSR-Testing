@@ -752,169 +752,175 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
     *Mechanik:* Die Rast teilt einen Gesamtanteil auf dich und die mitruhenden Begleiter, je Teilnehmer ein Anteil der
     eigenen maximalen LP, höchstens 100 %. Der Gesamtanteil hängt am Brett: auf Brett 1 90 % (allein 90 %, mit einem
     Begleiter je 45 %, mit zweien je 30 %; Wiki; „Rest and recover 45%…" in Daedalus' Feldnotiz; 30 % mit zweien in
-    seinen drei Läufen vom 07.11.2026 aus der Bestätigung gelesen), auf dem Ersten Meisterbrett an der Campsite von Zug 6
-    150 % (allein 100 %, gekappt, mit einem je 75 %, zwei 50 %, drei 37 %, vier 30 %; consolegameswiki „First Master's
-    Board" und die Recherche von CrucibleSux, 07.11.2026). Für die übrigen Bretter und Lager nennt keine Quelle Zahlen,
-    und kein Blatt führt den Gesamtanteil (`XBMContentCamp` hat nur `FamiliarRecoverCount`, EXDSchema latest
-    a1e24a0c). Wie viele mitruhen dürfen, legt das Lager fest (`XBMContentCamp`, Zeile als
-    Brett gelesen, Unterzeile je Lager, 1 bis 4: erstes Brett 2, 2; zweites 2, 3; drittes 3, 3; Erstes Meisterbrett 2, 4;
-    Zweites 1, 2, 3). Ein ruhender Begleiter verliert sein Futter („Familiars that rest will lose current effects of
-    feed", Addon 17657; „G2 Primafodder" gibt +30 % maximale LP, „Honey Simular" −25 % physische Verwundbarkeit,
-    `XBMItem` Typ 3), ein gefallener wird nicht geheilt.
-    *Was gilt:* RSR wählt vor, ruhen (`[3]`) oder gehen drückt er. Begleiter ruhen mit, solange deine LP nach der Rast
-    die schwerste Strecke bis zur nächsten Rast tragen (A661; seine Meldung vom 07.11.2026, unten): Auf jedem Weg von
-    hier zählt RSR die Kämpfe bis zur nächsten Campsite – auf einem Weg ohne sie bis einschließlich des Endkampfs –,
-    jeden mit dem schwersten Schaden, den er dir je gemacht hat (*Last je Kampf*, unten), und nimmt den schwersten Weg.
-    Liegen deine LP nach der Rast darüber, darf deine Rast kürzer ausfallen als allein; kennt RSR einen Kampf auf diesen
-    Wegen noch nicht oder kennt es die Wege nicht, musst du voll herauskommen. Unter dieser Bedingung die Zahl, die den
-    Begleitern zusammen die meisten LP-Anteile bringt (Summe der Anteile ihrer maximalen LP, je Begleiter höchstens,
-    was ihm fehlt), und dafür die stehenden, nicht vollen,
-    deren Futter die Rast nicht kostet (unten), mit dem kleinsten LP-Anteil; bei Gleichstand weniger. Sonst ruhst du
-    allein. Das Fenster nennt die Strecke und ihre Last.
-    *Futter an der Rast (A669):* Ruht ein Gefütterter, endet sein Futter – außer er aß ein Lilien-Simulakrum („Preserves
-    the effects of feed when resting at a campsite"): Er ruht wie ein Ungefütterter und behält es. Aß er ein
-    Lassi-Simulakrum („Completely restores HP at campsites"; consolegameswiki „Beast Feed", 07.11.2026: „Satiety is reset
-    and feed bonuses are lost if the familiar is restored at a campsite space unless if they have been fed a Lily
-    Simular"), füllt ihn die Rast ganz statt des Anteils. Ohne Lilie ruht er nur, wenn er danach mehr wirksame LP hat als
-    jetzt – volle LP ohne sein Futter gegen seine LP jetzt durch den Schadensfaktor seines Futters (erlittener Schaden) –,
-    denn sein Futter endet mit der Rast. Jeder andere Gefütterte ohne Lilie ruht nicht. Ob ein Begleiter, den die Rast
-    ganz füllt, den Anteil der übrigen mitteilt, ist unbelegt: RSR rechnet deinen Anteil, als teile er mit (er zählt in
-    n), und liest das Angebot des Spiels, als teile er nicht (der kleinere Gesamtanteil) – beides gibt dir eher zu wenig
+    seinen drei Läufen vom 07.11.2026 aus der Bestätigung gelesen), auf dem Ersten Meisterbrett an der Campsite von Zug
+    6 150 % (allein 100 %, gekappt, mit einem je 75 %, zwei 50 %, drei 37 %, vier 30 %; consolegameswiki
+    „First Master's Board" und die Recherche von CrucibleSux, 07.11.2026). Für die übrigen Bretter und Lager nennt keine
+    Quelle Zahlen, und kein Blatt führt den Gesamtanteil (`XBMContentCamp` hat nur `FamiliarRecoverCount`, EXDSchema
+    latest a1e24a0c). Wie viele mitruhen dürfen, legt das Lager fest (`XBMContentCamp`, Zeile als Brett gelesen,
+    Unterzeile = Index des Lagers auf dem Brett, K14; 1 bis 4: erstes Brett 2, 2; zweites 2, 3; drittes 3, 3; Erstes
+    Meisterbrett 2, 4; Zweites 1, 2, 3); nimmt das Fenster einen Klick nicht an oder wählt es dafür einen anderen ab,
+    gilt für dieses Lager die kleinere Grenze. Ein ruhender Begleiter verliert sein Futter
+    („Familiars that rest will lose current effects of feed", Addon 17657; „G2 Primafodder" gibt +30 % maximale LP,
+    „Honey Simular" −25 % physische Verwundbarkeit, `XBMItem` Typ 3), ein gefallener wird nicht geheilt. *Was gilt:*
+    Solange der Lauf nicht gerastet hat und die Rast nicht nötig ist, rät das Fenster, ohne Rast weiterzugehen, und
+    wählt niemanden vor (K15, Bonus „Nicht gerastet“, *Lager*). Sonst wählt RSR vor, ruhen (`[3]`) oder gehen drückst
+    du. Begleiter ruhen mit, solange deine LP nach der Rast die schwerste Strecke bis zur nächsten Rast tragen (A661;
+    seine Meldung vom 07.11.2026, *Im Kampf*): Auf jedem Weg von hier zählt RSR die Kämpfe bis zur nächsten Campsite –
+    auf einem Weg ohne sie bis einschließlich des Endkampfs –, jeden mit dem schwersten Schaden, den er dir je gemacht
+    hat (*Last je Kampf*), und nimmt den schwersten Weg. Ein Zufallsfeld zählt mit seinem schwersten möglichen Kampf und
+    nie als Campsite. Liegen deine LP nach der Rast darüber, darf deine Rast kürzer ausfallen als allein; kennt RSR
+    einen Kampf auf diesen Wegen noch nicht oder kennt es die Wege nicht, musst du voll herauskommen. Unter dieser
+    Bedingung die Zahl, die den Begleitern zusammen die meisten LP-Anteile bringt (Summe der Anteile ihrer maximalen LP,
+    je Begleiter höchstens, was ihm fehlt), und dafür die stehenden, nicht vollen, die nach *Futter an der Rast* ruhen
+    dürfen, mit dem kleinsten LP-Anteil; bei Gleichstand weniger. Sonst ruhst du allein. Das Fenster nennt die Strecke
+    und ihre Last. *Futter an der Rast (A669):* Ruht ein Gefütterter, endet sein Futter – außer er aß ein
+    Lilien-Simulakrum („Preserves the effects of feed when resting at a campsite"): Er ruht wie ein Ungefütterter und
+    behält es. Aß er ein Lassi-Simulakrum („Completely restores HP at campsites"; consolegameswiki „Beast Feed",
+    07.11.2026:
+    „Satiety is reset and feed bonuses are lost if the familiar is restored at a campsite space, unless if they have been fed a Lily Simular"),
+    füllt ihn die Rast ganz statt des Anteils. Ohne Lilie ruht er nur, wenn er danach mehr wirksame LP hat als jetzt –
+    volle LP ohne sein Futter gegen seine LP jetzt durch den Schadensfaktor seines Futters (erlittener Schaden) –, denn
+    sein Futter endet mit der Rast. Jeder andere Gefütterte ohne Lilie ruht nicht. Ob ein Begleiter, den die Rast ganz
+    füllt, den Anteil der übrigen mitteilt, ist unbelegt: RSR rechnet deinen Anteil, als teile er mit (er zählt in n),
+    und liest das Angebot des Spiels, als teile er nicht (der kleinere Gesamtanteil) – beides gibt dir eher zu wenig
     Rast als zu viel. Grund (Fall A669): Ohne diese Regel ruhte kein Gefütterter, auch keiner mit Lilie, deren einziger
-    Zweck diese Rast ist
-    (K8 nannte das als gebaut; C178), und ein Lassi-Begleiter bekam an der Rast nur den Anteil. *Gegenthese A669-1 (Lassi
-    ohne Lilie):* Ruht er, verliert er für den Endkampf auch +30 % maximale LP und anderes Futter. Widerlegt in seinem
-    Maß: Er ruht nur, wenn seine wirksamen LP danach höher sind; was das Futter an Schaden gibt, wiegt die Regel nicht –
-    Preis: weniger Schaden, Sicherheit vor Schaden. *Gegenthese A669-2 (Teilen unbelegt):* oben, beide Annahmen zur
-    sicheren Seite. *Ausgeliefert, und nichts ändert sich?* Wenn vor einer Rast keiner gefüttert ist – K14 empfiehlt
-    Futter für den Endkampf, nach der letzten Rast –; dann trifft die Regel, was du selbst vorher fütterst. Ein Zufallsfeld zählt mit seinem schwersten möglichen Kampf und nie als Campsite.
+    Zweck diese Rast ist, und ein Lassi-Begleiter bekam an der Rast nur den Anteil. *Gegenthese A669-1 (Lassi ohne
+    Lilie):* Ruht er, verliert er für den Endkampf auch +30 % maximale LP und anderes Futter. Widerlegt in seinem Maß:
+    Er ruht nur, wenn seine wirksamen LP danach höher sind; was das Futter an Schaden gibt, wiegt die Regel nicht –
+    Preis: weniger Schaden, Sicherheit vor Schaden. *Gegenthese A669-2 (Teilen unbelegt):* Ob ein ganz gefüllter
+    Begleiter den Anteil der übrigen teilt, ist unbelegt; RSR rechnet deinen Anteil geteilt und das Angebot ungeteilt,
+    beides zur sicheren Seite. *Ausgeliefert, und nichts ändert sich?* Wenn vor einer Rast keiner gefüttert ist – K14
+    empfiehlt Futter für den Endkampf, nach der letzten Rast –; dann trifft die Regel, was du selbst vorher fütterst.
     *Last je Kampf (A661):* Am Ende jedes Kampfs merkt sich RSR je Kampf (`XBMBattleDetail`-Zeile) den Schaden, den du
     genommen hast, als Anteil deiner maximalen LP ohne Ausrüstung – zurückgerechnet mit den Stücken, die du da trugst
     (maximale LP, erlittener Schaden, physische und magische Verwundbarkeit, Ausweichen, wie K10 Laden) –, auf ganze
     Prozent aufgerundet, nur steigend, über alle Sitzungen (gelernte Datei `CrucibleFightLoads.json`, Reiter
-    „Crucible fights"). Gelesen wird er mit der Ausrüstung von jetzt: mal (1 − erlittener Schaden), geteilt durch
-    (1 + maximale LP). Die Verwundbarkeiten nach Art lässt die Lesung weg, weil die Datei die Art nicht trägt; sie
+    „Crucible fights"). Gelesen wird er mit der Ausrüstung von jetzt: mal (1 − erlittener Schaden), geteilt durch (1 +
+    maximale LP). Die Verwundbarkeiten nach Art lässt die Lesung weg, weil die Datei die Art nicht trägt; sie
     überschätzt dann, nie unter. Deine eigene Heilung zieht sie nicht ab. Zum Schaden zählen die Treffer und die Ticks
-    von Schaden über Zeit auf dir (A722; das Spiel meldet die Ticks getrennt von den Treffern, bis dahin fehlten sie:
-    im Elitekampf von Brett 1 am 11.11.2026, Lauf 1, 147 LP aus Treffern und 138 aus Gift, Lauf 3 57 und 145). Was ein
-    Schutz abfängt (K13) und was zu Kampfbeginn fällt, rechnet weiter nur über die Treffer. Grund: Die Kämpfe liegen fest auf ihren
-    Feldern (K14, „Der Weg aus den Blättern"), und der Endkampf ist schwerer als jeder davor – Brett 1 am 07.11.2026
-    (ACT-Mitschnitt, Schaden auf dich je Kampf durch deine maximalen LP): 4, 18, 3 und 17 % (Elite), der Endkampf 35 %.
-    Der schwerste bisherige Kampf hätte ihn halbiert, ein Mittel noch mehr.
-    *Anteil der Rast (A667):* Den Anteil liest RSR aus der Bestätigung, sobald sie offen ist: Gesamtanteil = gelesener
-    Anteil × Teilnehmer, solange der Anteil unter 100 % liegt – darüber ist er gekappt und sagt nur „mindestens". Er
-    gilt für dieses Lager sofort und wird je Brett gelernt, über alle Sitzungen der kleinste gelesene (gelernte Datei
-    `CrucibleCampPools.json`, Reiter „Crucible campsites"): Zwei Lager eines Bretts können sich unterscheiden, und der
-    kleinere überschätzt nie. Ohne Lesung gilt 90 %, der kleinste bekannte (Brett 1); ob ein anderes Brett weniger gibt,
-    ist unbelegt – gibt eines weniger, rechnet RSR dort bis zur ersten Lesung mit zu viel Rast, und ein Begleiter ruht
-    mit, den deine LP danach nicht tragen. Jeder Teilnehmer bekommt den Gesamtanteil
-    geteilt durch die Teilnehmer, höchstens 100 %. Fall A667: Mit einer Lesung für jedes Brett und jedes Lager,
-    ohne Kappung, hätte RSR nach dem Meisterbrett auf Brett 1 mit einem Begleiter 75 % statt 45 % erwartet – ein Begleiter
+    von Schaden über Zeit auf dir (A722; das Spiel meldet die Ticks getrennt von den Treffern, bis dahin fehlten sie: im
+    Elitekampf von Brett 1 am 11.11.2026, Lauf 1, 147 LP aus Treffern und 138 aus Gift, Lauf 3 57 und 145). Was ein
+    Schutz abfängt (K13) und was zu Kampfbeginn fällt, rechnet nur über die Treffer. Grund: Die Kämpfe liegen fest auf
+    ihren Feldern (K14, „Der Weg aus den Blättern"), und der Endkampf ist schwerer als jeder davor – Brett 1 am
+    07.11.2026 (ACT-Mitschnitt, Schaden auf dich je Kampf durch deine maximalen LP): 4, 18, 3 und 17 % (Elite), der
+    Endkampf 35 %. Der schwerste bisherige Kampf hätte ihn halbiert, ein Mittel noch mehr. Je Treffer gleicht der
+    Endkampf den Kämpfen davor – seine Zauber trafen dich mit 1 bis 9 % wie davor –, je Kampf nicht: Er dauerte doppelt
+    so lange. *Anteil der Rast (A667):* Den Anteil liest RSR aus der Bestätigung, sobald sie offen ist: Gesamtanteil =
+    gelesener Anteil × Teilnehmer, solange der Anteil unter 100 % liegt – darüber ist er gekappt und sagt nur
+    „mindestens". Er gilt für dieses Lager sofort und wird je Brett gelernt, über alle Sitzungen der kleinste gelesene
+    (gelernte Datei `CrucibleCampPools.json`, Reiter „Crucible campsites"): Zwei Lager eines Bretts können sich
+    unterscheiden, und der kleinere überschätzt nie. Ohne Lesung gilt 90 %, der kleinste bekannte (Brett 1); ob ein
+    anderes Brett weniger gibt, ist unbelegt – gibt eines weniger, rechnet RSR dort bis zur ersten Lesung mit zu viel
+    Rast, und ein Begleiter ruht mit, den deine LP danach nicht tragen. Jeder Teilnehmer bekommt den Gesamtanteil
+    geteilt durch die Teilnehmer, höchstens 100 %. Fall A667: Mit einer Lesung für jedes Brett und jedes Lager, ohne
+    Kappung, hätte RSR nach dem Meisterbrett auf Brett 1 mit einem Begleiter 75 % statt 45 % erwartet – ein Begleiter
     mehr ruht, und du kommst mit 30 % deiner LP weniger heraus, als die Rechnung trägt. Grund der Regel: Eine zu kleine
-    Rast lässt einen Begleiter weniger heilen, eine zu große lässt dich zu schwach in den nächsten Kampf.
-    Die Grenze des Lagers lernt RSR am Klick, den das Fenster nicht annimmt (oder mit dem es einen anderen abwählt). Futter liest es aus den Werten des
-    Fensters (`ReaderXBMPetParty.FedCurrent`, ECommons, Werkzeugquelle; Daedalus liest dieselbe Stelle); stimmen deren
-    LP nicht mit denen des Agenten überein, wählt RSR nichts. Beim Öffnen springt die Auswahl kurz auf den ganzen Kader
-    (Daedalus, im Spielbetrieb); RSR handelt erst, wenn sie einen GCD lang steht. Ändert er sie danach von Hand, bleibt
-    sie für dieses Lager. Einstellung „Pick who rests with you at a Crucible campsite (Crucible only)", ab Werk an.
-    Das Fenster „RSR - Crucible campsite" zeigt diese Vorauswahl mit Grund; an der letzten Campsite vor dem Endkampf
-    empfiehlt es dazu, wer für ihn mitruht (K14, A631, sein Vorschlag vom 06.11.2026). Die Grenze des Lagers steht im
-    Blatt (`XBMContentCamp`, Unterzeile = Index des Lagers auf dem Brett, K14), gelernt wird nur noch eine kleinere.
-    *Beispiel:* Du bei 75 %, Fledermaus 20 %, Fliegenfalle 40 %, Schleim 90 %, Lager für zwei: Mit zweien bekommst du
-    30 % (voll) und die beiden ersten je 30 %, zusammen 60 % für die Begleiter; mit einer nur 45 %. RSR wählt Fledermaus
-    und Fliegenfalle. Du bei 40 %, Strecke bis zur nächsten Rast 55 %: Mit einem kommst du auf 85 %, mit zweien auf 70 %
-    – beides über 55 %; RSR nimmt zwei. Kennt RSR einen Kampf der Strecke noch nicht, ruhst du allein und kommst voll heraus statt mit einem auf 85 %.
-    *Im Kampf (seine Lage, 07.11.2026, Brett 1):* Lager für zwei, du bei 876 LP (rund 68 %), Goobbue 55 %, Spriggan
-    116/491 (24 %). Mit einem kommst du voll heraus, mit zweien auf 98 %. Mit der Bedingung „voll herauskommen" ruhte nur der
-    Goobbue, und er setzte den Spriggan von Hand dazu (Fall A661). Mit den Lasten seines Laufs vom 07.11.: Auf Zug 3 liegen
-    rechts bis zur Campsite auf Zug 7 die Kämpfe auf Zug 4 und 6 (3 + 17 = 20 %), links über den Schatz bis
-    einschließlich des Endkampfs 55 % – 98 % liegen darüber, Goobbue und Spriggan ruhen, der Spriggan steht danach bei
-    54 %. Auf Zug 7 (nur noch der Endkampf, 35 %) ebenso.
-    *Verworfen:* (a) „Use HP potions below this HP" als Grenze: Bei 13 % brächte dich eine Rast zu
-    zweit auf 58 %, über jede übliche Linie – genau Daedalus' Feldfall vom 25.10.2026 (Rast mit dem Goobbue bei 13 %,
-    Tod im nächsten Kampf). (b) Linie plus größter bisheriger Verlust je Kampf: ein Kampf statt der Strecke, und der
-    größte bisherige unterschätzt den Endkampf (35 gegen 18 % auf Brett 1). (c) Daedalus' feste 50 %: eine Zahl ohne
+    Rast lässt einen Begleiter weniger heilen, eine zu große lässt dich zu schwach in den nächsten Kampf. Futter liest
+    RSR aus den Werten des Fensters (`ReaderXBMPetParty.FedCurrent`, ECommons, Werkzeugquelle; Daedalus liest dieselbe
+    Stelle); stimmen deren LP nicht mit denen des Agenten überein, wählt RSR nichts. Beim Öffnen springt die Auswahl
+    kurz auf den ganzen Kader (Daedalus, im Spielbetrieb); RSR handelt erst, wenn sie einen GCD lang steht. Ändert er
+    sie danach von Hand, bleibt sie für dieses Lager. Einstellung
+    „Pick who rests with you at a Crucible campsite (Crucible only)", ab Werk an. Das Fenster „RSR - Crucible campsite"
+    zeigt diese Vorauswahl mit Grund; an der letzten Campsite vor dem Endkampf empfiehlt es dazu, wer für ihn mitruht
+    (K14, A631, sein Vorschlag vom 06.11.2026). *Beispiel:* Du bei 75 %, Fledermaus 20 %, Fliegenfalle 40 %, Schleim 90
+    %, Lager für zwei: Mit zweien bekommst du 30 % (voll) und die beiden ersten je 30 %, zusammen 60 % für die
+    Begleiter; mit einer nur 45 %. RSR wählt Fledermaus und Fliegenfalle. Du bei 40 %, Strecke bis zur nächsten Rast 55
+    %: Mit einem kommst du auf 85 %, mit zweien auf 70 % – beides über 55 %; RSR nimmt zwei. Kennt RSR einen Kampf der
+    Strecke noch nicht, ruhst du allein und kommst voll heraus statt mit einem auf 85 %. *Im Kampf (seine Lage,
+    07.11.2026, Brett 1):* Lager für zwei, du bei 876 LP (rund 68 %), Goobbue 55 %, Spriggan 116/491 (24 %). Mit einem
+    kommst du voll heraus, mit zweien auf 98 %. Mit der Bedingung „voll herauskommen" ruhte nur der Goobbue, und er
+    setzte den Spriggan von Hand dazu (Fall A661). Mit den Lasten seines Laufs vom 07.11.: Auf Zug 3 liegen rechts bis
+    zur Campsite auf Zug 7 die Kämpfe auf Zug 4 und 6 (3 + 17 = 20 %), links über den Schatz bis einschließlich des
+    Endkampfs 55 % – 98 % liegen darüber, Goobbue und Spriggan ruhen, der Spriggan steht danach bei 54 %. Auf Zug 7 (nur
+    noch der Endkampf, 35 %) ebenso. *Verworfen:* (a) „Use HP potions below this HP" als Grenze: Bei 13 % brächte dich
+    eine Rast zu zweit auf 58 %, über jede übliche Linie – genau Daedalus' Feldfall vom 25.10.2026 (Rast mit dem Goobbue
+    bei 13 %, Tod im nächsten Kampf). (b) Linie plus größter bisheriger Verlust je Kampf: ein Kampf statt der Strecke,
+    und der größte bisherige unterschätzt den Endkampf (*Last je Kampf*). (c) Daedalus' feste 50 %: eine Zahl ohne
     Herleitung, nur ein Begleiter, und zwischen 50 und 55 % kämst du nicht voll heraus. (d) Voll herauskommen, immer
-    (A564): Du kommst nie schlechter heraus als allein, aber ein Begleiter auf 24 % bleibt
-    draußen, wo dir 2 % fehlen, die keine Strecke braucht – seine Meldung. (e) Jeder Kampf so schwer wie der schwerste
-    gemessene: unterschätzt den Endkampf wie (b). (f) Bis zum Endkampf statt bis zur
-    nächsten Rast: Die nächste Rast heilt dich allein um ihren Anteil (Brett 1: 90 %), bis dorthin musst du tragen; der Weg über den Schatz
-    zählt den Endkampf ohnehin mit.
-    *Gegenthese 1:* Bei 54 % und einem Begleiter auf 5 % gewönnest du allein 1 %, er 45 %. Widerlegt (A661): Er ruht
+    (A564): Du kommst nie schlechter heraus als allein, aber ein Begleiter auf 24 % bleibt draußen, wo dir 2 % fehlen,
+    die keine Strecke braucht – seine Meldung. (e) Jeder Kampf so schwer wie der schwerste gemessene: unterschätzt den
+    Endkampf (*Last je Kampf*). (f) Bis zum Endkampf statt bis zur nächsten Rast: Die nächste Rast heilt dich allein um
+    ihren Anteil (Brett 1: 90 %), bis dorthin musst du tragen; der Weg über den Schatz zählt den Endkampf ohnehin mit.
+    *Gegenthese 1:* Bei 54 % und einem Begleiter auf 5 % kämst du allein auf 100 %, mit ihm auf 99 %, und er gewönne 45
+    %. Widerlegt (A661): Er ruht
     mit, sobald die Strecke weniger als 99 % kostet; nur auf einem Brett, dessen Kämpfe RSR noch nicht kennt, ruhst du
-    allein (er geht mit 5 % in den nächsten Kampf; K8 und K9 bleiben,
-    und mit einem Klick nimmt er ihn dazu). *Gegenthese A661-1:* Ein Kampf trifft dich schwerer als je zuvor. Dann
-    kommst du tiefer an als in jedem früheren Lauf; die Heilgegenstände (K8) bleiben, und RSR merkt sich den neuen
-    Höchstwert. Die Strecke zählt jeden Kampf mit seinem schwersten Lauf, zusammen also schwerer als jeder einzelne Lauf.
-    *Gegenthese A661-4:* Ein Kampf, in dem du fielst, steht mit dem Schaden bis zu deinem Fall in der Datei, also mit
-    rund einer vollen Leiste; jede Strecke über ihn verlangt danach volle LP. Nicht widerlegt, Preis
-    benannt: Ein Kampf, der dich einmal ganz geleert hat, kann es wieder; die Begleiter ruhen dort seltener mit. Der Reiter
-    „Crucible fights" zeigt den Wert; die Datei löschst du von Hand, wenn du anders spielst. *Gegenthese A661-2:* Du nimmst den leichteren Weg. Dann war die Bedingung strenger als nötig; ein Begleiter ruht
-    vielleicht nicht mit, wo er dürfte – Preis klein, Richtung sicher. *Gegenthese A661-3:* Die Begleiter heilen dich im
-    Kampf; der gelernte Schaden ist der ohne deren Heilung abgezogen, er überschätzt also. Nicht widerlegt: Der Weg
-    rechnet deshalb mit Nettoverlust und Senke, die die Heilung der Begleiter einschließen (Weg, *Felder*, A721); die
-    Rast rechnet weiter mit der rohen Last. *Offen, mit Preis* (TODO, „Crucible: Rast rechnet mit der rohen Last statt
-    mit Nettoverlust und Senke“): Auf Brett 1 lag die rohe Last des Endkampfs gelernt bei 60 % deiner LP ohne
-    Ausrüstung gegen höchstens 12 % gemessenen Verlust (11.11.2026, drei Läufe); an der letzten Rast ruht ein Begleiter
+    allein (er geht mit 5 % in den nächsten Kampf; K8 und K9 bleiben, und mit einem Klick nimmt er ihn dazu).
+    *Gegenthese A661-1:* Ein Kampf trifft dich schwerer als je zuvor. Dann kommst du tiefer an als in jedem früheren
+    Lauf; die Heilgegenstände (K8) bleiben, und RSR merkt sich den neuen Höchstwert. Die Strecke zählt jeden Kampf mit
+    seinem schwersten Lauf, zusammen also schwerer als jeder einzelne Lauf. *Gegenthese A661-2:* Du nimmst den
+    leichteren Weg. Dann war die Bedingung strenger als nötig; ein Begleiter ruht dann nicht mit, wo es der leichtere
+    Weg erlaubt hätte – Preis klein, Richtung sicher. *Gegenthese A661-3:* Die Begleiter heilen dich im Kampf; der
+    gelernte Schaden ist ohne deren Heilung gerechnet und überschätzt also, was du verlierst. Nicht widerlegt: Der Weg
+    rechnet deshalb mit Nettoverlust und
+    Senke, die die Heilung der Begleiter einschließen (Weg, *Felder*, A721); die Rast rechnet mit der rohen Last.
+    *Offen, mit Preis* (TODO, „Crucible: Rast rechnet mit der rohen Last statt mit Nettoverlust und Senke“): Die rohe
+    Last des Endkampfs liegt weit über seinem gemessenen Verlust (Weg, *Felder*); an der letzten Rast ruht ein Begleiter
     deshalb seltener mit, und ein Endkampf-Heiler geht mit weniger LP in den Endkampf. Konstruktion: die Strecke mit
     Nettoverlust und Senke je Kampf wie der Weg, die rohe Last nur, wo beide ungemessen sind; Preis: Fällt die Heilung
-    der Begleiter aus, weil ein Heiler fällt, kommst du tiefer an als gerechnet. *Gegenthese 2:* Der am meisten verletzte ist nicht unbedingt der,
-    den ein späterer Kampf braucht – das beantwortet erst K11 mit den Sondenzeilen. *Gegenthese 3:* Ein gefütterter
-    Begleiter mit wenig LP bleibt draußen, obwohl die Rast ihn retten könnte. Nicht widerlegt: Den Lassi-Begleiter wiegt die
-    Regel nach seinen wirksamen LP und lässt außer Acht, was das Futter an Schaden gibt; derselbe Vergleich gilt für
-    jeden Gefütterten, mit seinem Anteil an der Rast statt voller LP. *Offen, mit Preis* (TODO, „Crucible: gefütterter
-    Begleiter ruht nur mit Lassi oder Lilie“): Konstruktion: Ein Gefütterter ohne Lilie ruht, wenn seine LP nach der
-    Rast ohne Futter (mit Lassi voll, sonst jetzt plus sein Anteil, höchstens voll) seine LP jetzt durch den
-    Schadensfaktor seines Futters übersteigen; Preis: der Schaden aus seinem Futter, wie beim Lassi-Begleiter. Bis dahin
-    geht ein Gefütterter mit wenig LP ungeheilt in den nächsten Kampf, wenn du ihn nicht von Hand dazunimmst. Beispiel:
-    G2 Primafodder (maximale LP +30 %), der Begleiter bei 5 % davon, ein Lager für zwei auf Brett 1 gibt ihm 30 %
-    seiner LP ohne Futter – danach 36,5 % statt jetzt 6,5 % seiner LP ohne Futter (meine Rechnung).
+    der Begleiter aus, weil ein Heiler fällt, kommst du tiefer an als gerechnet. *Gegenthese A661-4:* Ein Kampf, in dem
+    du fielst, steht mit dem Schaden bis zu deinem Fall in der Datei, also mit rund einer vollen Leiste; jede Strecke
+    über ihn verlangt danach volle LP. Nicht widerlegt, Preis benannt: Ein Kampf, der dich einmal ganz geleert hat, kann
+    es wieder; die Begleiter ruhen dort seltener mit. Der Reiter „Crucible fights" zeigt den Wert; die Datei löschst du
+    von Hand, wenn du anders spielst. *Gegenthese 2:* Der am meisten verletzte ist nicht unbedingt der, den ein späterer
+    Kampf braucht – das beantwortet erst K11 („Was die Sonde zeigt“). *Gegenthese 3:* Ein gefütterter Begleiter mit
+    wenig LP bleibt draußen, obwohl die Rast ihn retten könnte. Nicht widerlegt: Den Lassi-Begleiter wiegt die Regel
+    nach seinen wirksamen LP und lässt außer Acht, was das Futter an Schaden gibt; derselbe Vergleich trüge für jeden
+    Gefütterten, mit seinem Anteil an der Rast statt voller LP, ist für ihn aber nicht gebaut. *Offen, mit Preis* (TODO,
+    „Crucible: gefütterter Begleiter ruht nur mit Lassi oder Lilie“): Konstruktion: Ein Gefütterter ohne Lilie ruht,
+    wenn seine LP nach der Rast ohne Futter (mit Lassi voll, sonst jetzt plus sein Anteil, höchstens voll) seine LP
+    jetzt durch den Schadensfaktor seines Futters übersteigen; Preis: der Schaden aus seinem Futter, wie beim
+    Lassi-Begleiter. Bis dahin geht ein Gefütterter mit wenig LP ungeheilt in den nächsten Kampf, wenn du ihn nicht von
+    Hand dazunimmst. Beispiel: G2 Primafodder (maximale LP +30 %), der Begleiter bei 5 % davon, ein Lager für zwei auf
+    Brett 1 gibt ihm 30 % seiner LP ohne Futter – danach 36,5 % statt jetzt 6,5 % seiner LP ohne Futter (meine
+    Rechnung).
   - *Laden, gebaut (A569):* Das Ladenfenster `XBMContentsItemShop` führt deine Marken, je Angebot gezeigt,
     `XBMItem`-Zeile, Preis, ermäßigt und verkauft, dann deine Gegenstände und deine Ausrüstung (ECommons
-    `ReaderXBMContentsItemShop`, Werkzeugquelle; Daedalus 74659a6 liest dieselben Stellen, Aufnahme 22.10.2026, und kauft
-    Zeile r mit dem Rückruf `[2, r]`). Gegenstände hältst du höchstens zehn (`InstanceContentCrucibleOfTheUnbroken`,
-    zehn Plätze), Ausrüstung ebenso (zehn Plätze im Fenster; Daedalus: das Spiel lehnt ein elftes Stück ab).
-    Ausrüstung wirkt ohne Zutun bis zum Ende des Laufs, Gegenstände verbraucht K8. Die Art steht im Blatt
-    (`XBMItemType`: „Beast Gear", „Crucible Item", Futter).
-    *Noch leeres Fenster:* Öffnet sich der Laden, bevor das Spiel seine Werte gefüllt hat, wirft ECommons' Leser
-    `ArgumentOutOfRangeException`. RSR wartet dann einen Frame auf die gefüllten Werte, wie beim Futter. Grund (Fall
-    A764): Ohne das Warten brach die Ausnahme die Dienste des Beastmasters für den Frame ab, Schatz und Route
-    eingeschlossen (am 08.11.2026 fünfmal).
-    *Marken und Preise* stehen als Text im Fenster, mit dem Tausendertrenner der Client-Sprache: „1.421" im deutschen,
-    „1,421" im englischen Client. RSR liest die Ziffern der ersten Zahl, gleich welcher Trenner zwischen ihren
-    Dreiergruppen steht (A657). Grund: ECommons' `FirstNumber` kennt nur das Komma und las „1.421" als 1; im deutschen
-    Client sah RSR ab 1000 Marken eine einzige und meldete „Nothing here adds safety within your tokens and slots" (sein
-    Bild vom 07.11.2026: 1421 Marken im Spiel, „1 tokens" im Fenster). Außer Marken, Preisen und dem Anteil der Rast in der
-    Bestätigung (*Anteil der Rast*) stammen alle Zahlen, die RSR aus Text liest, aus den englischen Blättern.
-    *Woher RSR weiß, was du trägst (A808):* Vier Fenster des Bretts führen deine Ausrüstung im selben Aufbau, zehn Plätze
-    zu je fünf Werten (getragen, –, Symbol, Zeile in `XBMItem`, Name): der Haupt-HUD (`XBMContentsMainHUD`, ab Wert 60,
+    `ReaderXBMContentsItemShop`, Werkzeugquelle; Daedalus 74659a6 liest dieselben Stellen, Aufnahme 22.10.2026, und
+    kauft Zeile r mit dem Rückruf `[2, r]`). Gegenstände hältst du höchstens zehn
+    (`InstanceContentCrucibleOfTheUnbroken`, zehn Plätze), Ausrüstung ebenso (zehn Plätze im Fenster; Daedalus: das
+    Spiel lehnt ein elftes Stück ab). Ausrüstung wirkt ohne Zutun bis zum Ende des Laufs, Gegenstände verbraucht K8. Die
+    Art steht im Blatt (`XBMItemType`: „Beast Gear", „Crucible Item", Futter). *Noch leeres Fenster:* Öffnet sich der
+    Laden, bevor das Spiel seine Werte gefüllt hat, wirft ECommons' Leser `ArgumentOutOfRangeException`. RSR wartet dann
+    einen Frame auf die gefüllten Werte, wie beim Futter. Grund (Fall A764): Ohne das Warten brach die Ausnahme die
+    Dienste des Beastmasters für den Frame ab, Schatz und Route eingeschlossen (am 08.11.2026 fünfmal). *Marken und
+    Preise* stehen als Text im Fenster, mit dem Tausendertrenner der Client-Sprache: „1.421" im deutschen, „1,421" im
+    englischen Client. RSR liest die Ziffern der ersten Zahl, gleich welcher Trenner zwischen ihren Dreiergruppen steht
+    (A657). Grund: ECommons' `FirstNumber` kennt nur das Komma und las „1.421" als 1; im deutschen Client sah RSR ab
+    1000 Marken eine einzige und meldete „Nothing here adds safety within your tokens and slots" (sein Bild vom
+    07.11.2026: 1421 Marken im Spiel, „1 tokens" im Fenster). Außer Marken, Preisen und dem Anteil der Rast in der
+    Bestätigung (*Anteil der Rast*) stammen alle Zahlen, die RSR aus Text liest, aus den englischen Blättern. *Woher RSR
+    weiß, was du trägst (A808):* Vier Fenster des Bretts führen deine Ausrüstung im selben Aufbau, zehn Plätze zu je
+    fünf Werten (getragen, –, Symbol, Zeile in `XBMItem`, Name): der Haupt-HUD (`XBMContentsMainHUD`, ab Wert 60,
     „Bestienausrüstung"), das Schatzfenster (`XBMContentsTreasure`, ab 75), die Beute nach einem Kampf
     (`XBMContentsBooty`, ab 78) und der Laden (`XBMContentsItemShop`, ab 205) – gelesen in seinen Spuren vom 11. bis
     14.11.2026, je Fenster derselbe Opferring auf Platz 1. Mit jeder Auffrischung eines dieser Fenster gilt seine Liste;
     was RSR aus einem Schatz nimmt, zählt dazu, bis ein Fenster es listet (eine Auffrischung kann noch die Liste von
-    vorher zeigen). Jede Änderung geht in die Spur („crucible
-    gear held: …"). *Warum:* Ohne diese Fenster kennt RSR nur, was der letzte Laden zeigte und was es selbst aus
-    Schätzen nahm; Ausrüstung aus der Beute, aus einem von Hand genommenen Schatz oder von Hand gekauft nach dem letzten
-    Lesen fehlt. Am 14.11.2026 um 14:43 (Lauf seiner Meldung „es wurde ein equipment gegenstand vorgeschlagen, der bereits vorhanden
-    war") und um 17:33 empfahl der Schatz den Ring der Heilung, den das Schatzfenster schon als getragen führte, und
-    Schatz, Lager, Weg und Gegenstände rechneten ohne Lichtring und Mithril-Sollerets. Das Fenster zur Entscheidung ist
-    selbst eines der vier: Laden und Schatz entscheiden mit der Liste, die sie gerade zeigen.
-    *Was du trägst, steht nicht zur Wahl:* Ein Laden listet auch Ausrüstung, die du schon trägst, und das Spiel lehnt
-    ihren Kauf ab („Du besitzt die Mithril-Rüstung bereits und kannst den Gegenstand deshalb nicht erwerben", sein Bild
-    vom 07.11.2026). Ein Angebot, dessen `XBMItem`-Zeile unter deiner Ausrüstung steht, fällt deshalb aus Kaufliste und
+    vorher zeigen). Jede Änderung geht in die Spur („crucible gear held: …"). *Warum:* Ohne diese Fenster kennt RSR nur,
+    was der letzte Laden zeigte und was es selbst aus Schätzen nahm; Ausrüstung aus der Beute, aus einem von Hand
+    genommenen Schatz oder von Hand gekauft nach dem letzten Lesen fehlt. Am 14.11.2026 um 14:43 (Lauf seiner Meldung
+    „es wurde ein equipment gegenstand vorgeschlagen, der bereits vorhanden war") und um 17:33 empfahl der Schatz den
+    Ring der Heilung, den das Schatzfenster schon als getragen führte, und Schatz, Lager, Weg und Gegenstände rechneten
+    ohne Lichtring und Mithril-Sollerets. Das Fenster zur Entscheidung ist selbst eines der vier: Laden und Schatz
+    entscheiden mit der Liste, die sie gerade zeigen. *Was du trägst, steht nicht zur Wahl:* Ein Laden listet auch
+    Ausrüstung, die du schon trägst, und das Spiel lehnt ihren Kauf ab
+    („Du besitzt die Mithril-Rüstung bereits und kannst den Gegenstand deshalb nicht erwerben", sein Bild vom
+    07.11.2026). Ein Angebot, dessen `XBMItem`-Zeile unter deiner Ausrüstung steht, fällt deshalb aus Kaufliste und
     Schatz-Skala (A657). Grund (Fall A657): Ohne den Ausschluss rechnete die Liste es als zweites Stück auf das erste
-    (erlittener Schaden −15 %
-    zweimal) und empfahl die Mithril-Rüstung für 858 Marken, die du trugst; „Buy" endete an der abgelehnten Zeile.
-    *Was gilt:* Solange der Laden offen ist, zeigt das Fenster „RSR - Crucible shop" eine Kaufliste mit Preis und Grund
-    je Posten; „Buy" kauft sie Zeile für Zeile, geprüft am Verkauft-Merker, und jede erst, wenn die Liste sie mit dem
-    Bestand nach den vorigen Käufen noch empfiehlt (A1061, unten „Nichts verkaufen, was eben gekauft wurde, und nichts ohne Ertrag“). Fragt das Spiel nach, wartet RSR auf deine
-    Antwort: nach Ja die nächste Zeile, nach Nein endet der Kauf; ebenso, wenn das Spiel eine Zeile nicht annimmt (ob der
-    Kauf nachfragt, ist unbelegt – BeastHelper be40a1e beantwortet eine Kaufrückfrage, „noch nicht im Spiel bestätigt").
-    Ohne den Klick kauft RSR nichts (wie K7, Entscheidung C in A533: ein Schritt, den keiner zurücknimmt, nur auf deinen
-    Wunsch). Das Fenster steht, solange der Laden offen ist, auch wenn die Liste leer ist, mit dem Grund; jede neue Liste
-    geht ins `DefenseTrace.log`. Die Liste, Sicherheit zuerst, solange Marken und Plätze reichen – 1, 2 und 4 zuerst,
-    danach vor der ersten Messung 3, 5 und 6 in dieser Reihenfolge, ab ihr auf einer Skala (A659, *Eine Skala, sobald
-    ein Kampf gemessen ist*):
+    (erlittener Schaden −15 % zweimal) und empfahl die Mithril-Rüstung für 858 Marken, die du trugst; „Buy" endete an
+    der abgelehnten Zeile. *Was gilt:* Solange der Laden offen ist, zeigt das Fenster „RSR - Crucible shop" eine
+    Kaufliste mit Preis und Grund je Posten; „Buy" kauft sie Zeile für Zeile, geprüft am Verkauft-Merker, und jede erst,
+    wenn die Liste sie mit dem Bestand nach den vorigen Käufen noch empfiehlt (A1061,
+    „Nichts verkaufen, was eben gekauft wurde, und nichts ohne Ertrag“). Fragt das Spiel nach, wartet RSR auf deine
+    Antwort: nach Ja die nächste Zeile, nach Nein endet der Kauf; ebenso, wenn das Spiel eine Zeile nicht annimmt (ob
+    der Kauf nachfragt, ist unbelegt – BeastHelper be40a1e beantwortet eine Kaufrückfrage,
+    „noch nicht im Spiel bestätigt"). Ohne den Klick kauft RSR nichts (wie K7, Entscheidung C in A533: ein Schritt, den
+    keiner zurücknimmt, nur auf deinen Wunsch). Das Fenster steht, solange der Laden offen ist, auch wenn die Liste leer
+    ist, mit dem Grund; jede neue Liste geht ins `DefenseTrace.log`. Solange in diesem Lauf nichts gekauft ist und du
+    den Weg trägst, empfiehlt die Liste nur den Schutz gegen einen Zustand, der unabhängig von den LP tötet (K15, Boni
+    „Keine Marken ausgegeben“ und „Keine Ausrüstung“, *Laden*); vergibt das Brett Talerregen, kauft sie nur aus den
+    Marken über der Rücklage dafür (K15, „Haushalt bis zum Endkampf“, Regel 2). Sonst gilt die Liste, Sicherheit zuerst,
+    solange Marken und Plätze reichen – 1, 2 und 4 zuerst, danach vor der ersten Messung 3, 5 und 6 in dieser
+    Reihenfolge, ab ihr auf einer Skala (A659, *Eine Skala, sobald ein Kampf gemessen ist*):
     1. Ein zweites Leben, solange du keines hältst: Ring of Sacrifice oder ein Gegenstand mit Reraise.
     2. Gegen jeden Zustand der Kämpfe des Bretts, der mit dem Tod endet (Wirktext nennt KO oder den Tod: Verhängnis,
        Steinfluch – Status 5421, 437), eine Resistenz oder ein Serum, sofern nichts Gehaltenes ihn deckt. Grund: Gegen
@@ -944,172 +950,170 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
        „anti-paralysis mandatory"); die Blätter geben für jedes Brett mindestens diese.
     5. Heiltränke, der stärkste zuerst, bei Gleichstand der billigere.
     6. Schutzgegenstände: Minderung nach ihrem Anteil, Abwehr physischer, Reflexion magischer Angriffe.
-    *Eine Skala, sobald ein Kampf gemessen ist (A659, A656):* Nach 1, 2 und 4 wählt RSR Ausrüstung,
-    Heilgegenstände und Schutzgegenstände zusammen auf der Skala des Schatzes (K13, „Eine Skala für Ausrüstung und
-    Gegenstände"): der Anteil deiner LP, den jedes Angebot über die Kämpfe bis zum Endgegner bringt. Den physischen, magischen und sonstigen Teil deines Schadens misst RSR nach der
-    Angriffsart der treffenden Aktion (`Action.AttackType`: Hieb bis Schuss physisch, Magie magisch, alles andere
-    sonstig – dieselbe Zuordnung wie Tankbuster und K8), zurückgerechnet auf die Zeit ohne deine gehaltene Ausrüstung,
-    in diesem Gebiet, sonst im Lauf. Gewählt wird Stück
-    für Stück das mit dem größten Wert je Marke, neu gerechnet nach jedem Stück (Ausrüstung auf die gewählte, Tränke auf
-    die gewählten), über jede Startwahl wie in 3; von allen Auswahlen gilt die mit dem größten Wert, bei Gleichstand die
-    billigere. Das Bestien-Ausdauermittel zählt hier mit seinem Heilanteil, weil K8 es unter der Linie nimmt (A973, K8
-    Regel 1). Ein Heilgegenstand zählt höchstens, was du noch heilen kannst: die Kämpfe auf dem schwersten Weg bis
-    einschließlich des Endkampfs, jeder mit seiner Last je Kampf (K10, „Campsite", A661), ein noch ungelernter so schwer wie
-    dein schwerster gemessener, plus was dir jetzt fehlt, abzüglich der Heilung, die du schon hältst und die die Auswahl
+    *Eine Skala, sobald ein Kampf gemessen ist (A659, A656):* Nach 1, 2 und 4 wählt RSR Ausrüstung, Heilgegenstände und
+    Schutzgegenstände zusammen auf der Skala des Schatzes (K13, „Eine Skala für Ausrüstung und Gegenstände"): der Anteil
+    deiner LP, den jedes Angebot über die Kämpfe bis zum Endgegner bringt. Den physischen, magischen und sonstigen Teil
+    deines Schadens misst RSR nach der Angriffsart der treffenden Aktion (`Action.AttackType`: Hieb bis Schuss physisch,
+    Magie magisch, alles andere sonstig – dieselbe Zuordnung wie Tankbuster und K8), zurückgerechnet auf die Zeit ohne
+    deine gehaltene Ausrüstung, in diesem Gebiet, sonst im Lauf. Gewählt wird Stück für Stück das mit dem größten Wert
+    je Marke, neu gerechnet nach jedem Stück (Ausrüstung auf die gewählte, Tränke auf die gewählten), über jede
+    Startwahl wie in 3; von allen Auswahlen gilt die mit dem größten Wert, bei Gleichstand die billigere. Das
+    Bestien-Ausdauermittel zählt hier mit seinem Heilanteil, weil K8 es unter der Linie nimmt (A973, K8 Regel 1). Ein
+    Heilgegenstand zählt höchstens, was du noch heilen kannst: die Kämpfe auf dem schwersten Weg bis einschließlich des
+    Endkampfs, jeder mit seiner Last je Kampf (K10, „Campsite", A661), ein noch ungelernter so schwer wie dein
+    schwerster gemessener, plus was dir jetzt fehlt, abzüglich der Heilung, die du schon hältst und die die Auswahl
     schon nahm. Grund (Fall A659): Mit jeder Ausrüstung mit messbarem Gewinn vor jedem Trank empfahl RSR im Laden auf
     Zug 8 von Brett 1 (nur noch der Endgegner, 07.11.2026) die Mithril-Rüstung für 858 Marken mit „+4 %"; der
     Bestien-Heiltrank I für 35 Marken bringt 10 %, sofern du sie noch heilen kannst. Die Obergrenze verhindert das
-    Gegenteil, zehn Tränke für drei Kämpfe zu 18 %. *Nur was K8 benutzt (A796, seine Vorgabe vom 14.11.2026: „entweder
-    sinnvoll nutzen, oder nicht zum kauf vorschlagen"):* Ein Gegenstand zählt höchstens den Teil dieses Bedarfs, den K8
-    oder der Weg mit ihm wirklich deckt, und der Laden fragt dafür dieselben Prüfungen, nicht ein Modell von ihnen
-    (A804). Heil- und Schutzgegenstände: solange K8 sie für einen Bonus zurückhält
-    (`KeepsNoItemBonus` – ein Gegenstandsbonus steht auf dem Spiel, und der Weg ist ohne sie getragen), nur den Teil, der
-    dich unter deine Trankschwelle („Use HP potions below this HP") brächte – über ihr nimmt K8 sie dann nicht. Sonst –
-    Bonus verwirkt, Weg nicht getragen oder ungemessen – nimmt K8 Schutz gegen jeden angekündigten Treffer (er zählt voll)
-    und trinkt im Endkampf jede Heilung, die nicht überheilt, im Fenster vor seinem Ende (A664, A1011; sie zählt bis zum
-    ganzen Bedarf des Wegs).
+    Gegenteil, zehn Tränke für drei Kämpfe zu 18 %. *Nur was K8 benutzt (A796, seine Vorgabe vom 14.11.2026:
+    „entweder sinnvoll nutzen, oder nicht zum kauf vorschlagen"):* Ein Gegenstand zählt höchstens den Teil dieses
+    Bedarfs, den K8 oder der Weg mit ihm wirklich deckt, und der Laden fragt dafür dieselben Prüfungen, nicht ein Modell
+    von ihnen (A804). Heil- und Schutzgegenstände: solange K8 sie für einen Bonus zurückhält (`KeepsNoItemBonus` – ein
+    Gegenstandsbonus steht auf dem Spiel, und der Weg ist ohne sie getragen), nur den Teil, der dich unter deine
+    Trankschwelle („Use HP potions below this HP") brächte – über ihr nimmt K8 sie dann nicht. Sonst – Bonus verwirkt,
+    Weg nicht getragen oder ungemessen – nimmt K8 Schutz gegen jeden angekündigten Treffer (er zählt voll) und trinkt im
+    Endkampf jede Heilung, die nicht überheilt, im Fenster vor seinem Ende (A664, A1011; sie zählt bis zum ganzen Bedarf
+    des Wegs).
     Rauchbomben setzt der Weg ein, nur wo der Kampfweg unsicher ist – sie zählen den Teil des Netto-Bedarfs des Wegs
     (`CarriesToFinal`, A709), der über deine LP, die gehaltene und schon gewählte Heilung und die Kämpfe hinausgeht, die
     gehaltene Bomben schon ersparen; ist ein Kampf ungemessen, nach dem rohen Bedarf mit der schwersten Last (der Weg
-    setzt einen gewöhnlichen Kampf dann mit dem Mittel an – die Bombe zählt höchstens etwas zu viel; A805). *Preis:* Die Rast am Lager und die Wahl des besseren Wegs an einer Gabelung rechnet der
-    Wegtest des Ladens nicht ein (er nimmt den schwersten Weg ohne Rast), der Weg selbst schon – vor einem Lager oder
-    einer Gabelung zählt eine Bombe höchstens zu viel. Das gilt unter jedem Ziel des Laufs (A806). Was du über der Schwelle hast, zieht RSR vom Bedarf ab: max(0, Bedarf − (deine LP jetzt − Schwelle) − gehaltene
-    Heilung). Ausrüstung wirkt ohne Zutun und bleibt auf der Skala; damit geht bleibende Ausrüstung vor
-    Verbrauchsmitteln, wo der Weg dich nicht unter die Schwelle bringt. *Im Kampf (14.11.2026, Brett 2, erster Laden):*
-    Ein Kampf kostete dich 4 %, sieben lagen vor dir; RSR empfahl Bestien-Heiltrank II, Bestien-Pulver II und ein Grimoire,
-    am Ende lagen drei Grimoires, zwei Tränke III und ein Trank IV ungenutzt. Mit der Regel empfiehlt der Laden dort nur
-    Ausrüstung. *Gegenthese:* Ein Kampf schwerer als jeder gemessene bringt dich doch unter die Schwelle. Teilweise
-    widerlegt: Ein gemessener Kampf zählt mit seiner schwersten Last, ein ungemessener so schwer wie dein schwerster
-    gemessener; ein Kampf über allen Messungen trifft dich ohne gekauften Trank, die gehaltenen Gegenstände und die
-    Heilung unter der Schwelle bleiben. *Offen, mit Preis* (TODO, „Crucible: ungelernter Endkampf zählt so schwer wie
-    der schwerste gemessene“): Im ersten Lauf eines Bretts ist der Endkampf ungelernt; auf Brett 1 am 07.11.2026
-    kostete er dich 35 %, der schwerste Kampf davor 18 % (*Warum je Kampf*). Laden und Weg rechnen ihn dann mit rund der
-    Hälfte: Der Laden empfiehlt rund die Hälfte der Heilung, die er verlangt, und der Weg nennt einen Abzweig ohne Rast
-    sicher, der es nicht ist. Konstruktion: Elite und Endgegner zählen ungelernt mit einer vollen Leiste, wie Punkt 3
-    vor der ersten Messung und die Campsite („musst du voll herauskommen“); Preis: im ersten Lauf eines Bretts mehr
-    Marken in Heilung und öfter die Rast.
-    *Warum je Kampf (A661):*
-    Jeden Kampf, den Endkampf eingeschlossen, so schwer wie deinen schwersten gemessenen zu rechnen, mit der Begründung,
-    im Endkampf von Brett 1 hätten dich seine Zauber mit 1 bis 9 % getroffen wie davor, stimmt je Treffer, nicht je
-    Kampf: Der Endkampf dauerte doppelt so lange und kostete dich 35 %, der schwerste davor 18 % – die Obergrenze lag so
-    bei der Hälfte dessen, was du heilen musstest.
+    setzt einen gewöhnlichen Kampf dann mit dem Mittel an – die Bombe zählt höchstens etwas zu viel; A805). *Preis:* Die
+    Rast am Lager und die Wahl des besseren Wegs an einer Gabelung rechnet der Wegtest des Ladens nicht ein (er nimmt
+    den schwersten Weg ohne Rast), der Weg selbst schon – vor einem Lager oder einer Gabelung zählt eine Bombe höchstens
+    zu viel. Das gilt unter jedem Ziel des Laufs – Level, Safe win, Score (K7, „Ziel des Laufs“). Was du über der
+    Schwelle hast, zieht RSR vom Bedarf ab: max(0, Bedarf − (deine LP jetzt − Schwelle) − gehaltene Heilung). Ausrüstung
+    wirkt ohne Zutun und bleibt auf der Skala; damit geht bleibende Ausrüstung vor Verbrauchsmitteln, wo der Weg dich
+    nicht unter die Schwelle bringt. *Im Kampf (14.11.2026, Brett 2, erster Laden):* Ein Kampf kostete dich 4 %, sieben
+    lagen vor dir; RSR empfahl Bestien-Heiltrank II, Bestien-Pulver II und ein Grimoire, am Ende lagen drei Grimoires,
+    zwei Tränke III und ein Trank IV ungenutzt. Mit der Regel empfiehlt der Laden dort nur Ausrüstung. *Gegenthese:* Ein
+    Kampf schwerer als jeder gemessene bringt dich doch unter die Schwelle. Teilweise widerlegt: Ein gemessener Kampf
+    zählt mit seiner schwersten Last, ein ungemessener so schwer wie dein schwerster gemessener; ein Kampf über allen
+    Messungen trifft dich ohne gekauften Trank, die gehaltenen Gegenstände und die Heilung unter der Schwelle bleiben.
+    *Offen, mit Preis* (TODO, „Crucible: ungelernter Endkampf zählt so schwer wie der schwerste gemessene“): Im ersten
+    Lauf eines Bretts ist der Endkampf ungelernt; auf Brett 1 am 07.11.2026 kostete er dich 35 %, der schwerste Kampf
+    davor 18 % (K10, „Campsite“, *Last je Kampf*). Laden und Weg rechnen ihn dann mit rund der Hälfte: Der Laden
+    empfiehlt rund die Hälfte der Heilung, die er verlangt, und der Weg nennt einen Abzweig ohne Rast sicher, der es
+    nicht ist. Konstruktion: Elite und Endgegner zählen ungelernt mit einer vollen Leiste, wie Punkt 3 vor der ersten
+    Messung und die Campsite („musst du voll herauskommen“); Preis: im ersten Lauf eines Bretts mehr Marken in Heilung
+    und öfter die Rast.
     *Warum die Zustände vor der Skala (A659):* 4 deckt, was LP und Minderung nicht abfangen – Kontrolle, verhinderte
-    Aktionen, Schaden über Zeit, der dich auch bei vollen LP weiter trifft; die Skala wiegt nur LP. Fall A659: Mit 3
-    vor 4 ging eine Rüstung mit wenigen Prozent einem Paralyse-Serum vor, wenn die Marken nicht für beides reichten.
+    Aktionen, Schaden über Zeit, der dich auch bei vollen LP weiter trifft; die Skala wiegt nur LP. Fall A659: Mit 3 vor
+    4 ging eine Rüstung mit wenigen Prozent einem Paralyse-Serum vor, wenn die Marken nicht für beides reichten.
     *Gegenthese (Vorrat für spätere Läden):* Marken, die jetzt in Tränke gehen, fehlen einem besseren Angebot später.
     Teilweise beantwortet (A1009): Der Laden kauft Gegenstände der Skala nur in die Plätze, die der erwartete Zufluss
     der Beute frei lässt, und zieht dessen Heilung vom Bedarf ab („Plätze über das Brett“). Die Marken gehen damit öfter
-    an den letzten Laden vor dem Endkampf, der den Bestand kennt. Was ein späterer Laden anbietet, steht weiter nirgends.
-    Nie Futter in dieser Liste (die Rast beendet es, K10, „Campsite"); Futter für den Endkampf empfiehlt das Fenster
-    getrennt darunter, für die freien Futterplätze der Begleiter des Endkampfplans (K14, A631, A657, sein Vorschlag vom
-    06.11.2026); Ausrüstung, die dir selbst einen Zustand zufügt (Thunder Axe:
-    Betäubung, Demonic Helm: Verhängnis, Flame Knife: Chains of Condemnation, Wind Mask: Keen Edge, Schaden über Zeit auf
-    dir) – wie K8 nie einen Gegenstand nimmt, der dir einen Zustand zufügt. Ausrüstung ohne Gewinn auf der Skala fällt
-    heraus; ein Stück mit Gewinn und Verlust zählt mit beidem (Empress Hairpin: Ausweichen +10 %, maximale LP −8 % – bei
-    deinem gemessenen physischen Anteil von 55,5 % ein Verlust, Schaden je LP mal 1,03 ohne ihre Rehabilitation; meine
-    Rechnung, Anteile unter „Wirkungen außerhalb der Skala“). Schaden empfiehlt die Liste nicht; was du dazu kaufst, nutzt K8.
+    an den letzten Laden vor dem Endkampf, der den Bestand kennt. Was ein späterer Laden anbietet, steht nirgends.
+    Nie in dieser Liste: Futter (die Rast beendet es, K10, „Campsite") und Ausrüstung, die dir selbst einen Zustand
+    zufügt (Thunder Axe: Betäubung, Demonic Helm: Verhängnis, Flame Knife: Chains of Condemnation, Wind Mask: Keen Edge,
+    Schaden über Zeit auf dir), wie K8 nie einen Gegenstand nimmt, der dir einen Zustand zufügt. Futter für den Endkampf
+    empfiehlt das Fenster getrennt darunter, für die freien Futterplätze der Begleiter des Endkampfplans (K14, A631,
+    A657, sein Vorschlag vom 06.11.2026) – solange der Lauf nicht gefüttert hat und Futter nicht nötig ist, keines (K15,
+    Bonus „Nicht gefüttert“, *Futter*). Ausrüstung ohne Gewinn auf der Skala fällt heraus; ein Stück mit Gewinn und
+    Verlust zählt mit beidem (Empress Hairpin: Ausweichen +10 %, maximale LP −8 % – bei deinem gemessenen physischen
+    Anteil von 55,5 % ein Verlust, Schaden je LP mal 1,03 ohne ihre Rehabilitation; meine Rechnung, Anteile unter
+    „Wirkungen außerhalb der Skala“). Schaden empfiehlt die Liste nicht; was du dazu kaufst, nutzt K8.
     Einstellung „Recommend what to buy in a Crucible shop (Crucible only)", ab Werk an; sie zeigt das Fenster, kaufen
     tut der Knopf.
-    *Belege der Skala:* Daedalus 74659a6 im Feld: „Every Crucible death so far was HP attrition (no healing, HP carried
-    between battles)"; „Your HP does not refill between a board's battles and your death ends the board" (v0.1.104).
-    Seine Messung vom 04.11.2026 (K11) zeigt dasselbe an den Begleitern.
-    *Beispiel:* Ein Brett, dessen Endkampf Verhängnis zufügt, und Soulreaper's Armor (Doom Resistance +100 %) im
-    Laden: Sie kommt vor jeder Ausrüstung der Skala (Schritt 2).
+    *Belege der Skala:* Daedalus 74659a6 im Feld:
+    „Every Crucible death so far was HP attrition (no healing, HP carried between battles)";
+    „Your HP does not refill between a board's battles and your death ends the board" (v0.1.104). Seine Messung vom
+    04.11.2026 (K11) zeigt dasselbe an den Begleitern.
+    *Beispiel:* Ein Brett, dessen Endkampf Verhängnis zufügt, und Soulreaper's Armor (Doom Resistance +100 %) im Laden:
+    Sie kommt vor jeder Ausrüstung der Skala (Schritt 2).
     *Verworfen:* (a) ungefragt kaufen (Daedalus' Autopilot): Marken sind auch Punkte (Coin Clutcher, Rolling in Riches),
-    und was du sparst, entscheidest du. (b) Nur anzeigen ohne Knopf: Jede Zeile wäre ein eigener Klick und eine Rückfrage
-    mehr; der Knopf kostet nichts, solange er nur auf Wunsch kauft. (c) Schaden mitempfehlen: Sicherheit zuerst; Schaden
-    verkürzt die Kämpfe, aber um wie viel, hängt an deinem Anteil am Schaden der Begleiter – unbekannt. (d) Auch nach der
-    Messung nur nach wirksamen LP (A569): Sie sehen den einzelnen Treffer, nicht die Heilung am Kampfende und die
-    Heilgegenstände über die übrigen Kämpfe; die Skala zählt beides in LP-Anteilen. (e) Daedalus' feste
-    Gewichte je Wert (Maximum HP 1,0, Damage Taken 1,5, Ring of Curing 1,2 je Prozent): Zahlen ohne Herleitung, blind
-    für den gemessenen Schaden. (f) Nur Zustände, die Kontrolle nehmen oder töten: Paralyse und
-    Gift fehlten, die Daedalus' Brettführer für drei Bretter verlangt.
-    *Gegenthese 1:* Genji Armor (+30 % LP, −20 % erlittener Schaden) verlangsamt dich um 20 %; eine Fläche, der du
-    sonst entkämst, trifft dich. Widerlegt bis auf einen Fall: Der Weg aus der Fläche dauert ein Viertel länger; das
-    ändert nur etwas, wenn du ihn mit weniger als einem Viertel deiner Wegzeit ohne die Rüstung Vorsprung geschafft hättest. Auch dann
-    trifft dich der Treffer mit 80 % Schaden auf 130 % LP, also mit 62 % seines Anteils ohne die Rüstung, während sie
-    jeden anderen Treffer ebenso mindert. Den Ausgang kehrt sie nur bei einer Fläche um, deren Schaden ohne die Rüstung
-    mehr als das 1,6-Fache deiner LP beträgt (eine Fläche, die töten soll), und nur bei spätem Ausweichen (meine
-    Rechnung; wie viele solche Flächen ein Brett führt, ist unbelegt). Die Zeile nennt die Verlangsamung, Mystic Boots
-    heben sie auf. Ice Shield (Slow +10 %) ebenso: Deine Aktionen kommen um ein Zehntel langsamer (meine Lesart nach dem
-    Gegenstück Haste im selben Blatt: Wirk- und Abklingzeit, Auto-Angriff), dein Schadenseingang sinkt um drei Zehntel.
+    und was du sparst, entscheidest du. (b) Nur anzeigen ohne Knopf: Jede Zeile wäre ein eigener Klick und eine
+    Rückfrage mehr; der Knopf kostet nichts, solange er nur auf Wunsch kauft. (c) Schaden mitempfehlen: Sicherheit
+    zuerst; Schaden verkürzt die Kämpfe, aber um wie viel, hängt an deinem Anteil am Schaden der Begleiter – unbekannt.
+    (d) Auch nach der Messung nur nach wirksamen LP (A569): Sie sehen den einzelnen Treffer, nicht die Heilung am
+    Kampfende und die Heilgegenstände über die übrigen Kämpfe; die Skala zählt beides in LP-Anteilen. (e) Daedalus'
+    feste Gewichte je Wert (Maximum HP 1,0, Damage Taken 1,5, Ring of Curing 1,2 je Prozent): Zahlen ohne Herleitung,
+    blind für den gemessenen Schaden. (f) Nur Zustände, die Kontrolle nehmen oder töten: Paralyse und Gift fehlten, die
+    Daedalus' Brettführer für drei Bretter verlangt.
+    *Gegenthese 1:* Genji Armor (+30 % LP, −20 % erlittener Schaden) verlangsamt dich um 20 %; eine Fläche, der du sonst
+    entkämst, trifft dich. Widerlegt bis auf einen Fall: Der Weg aus der Fläche dauert ein Viertel länger; das ändert
+    nur etwas, wenn du ihn mit weniger als einem Viertel deiner Wegzeit ohne die Rüstung Vorsprung geschafft hättest.
+    Auch dann trifft dich der Treffer mit 80 % Schaden auf 130 % LP, also mit 62 % seines Anteils ohne die Rüstung,
+    während sie jeden anderen Treffer ebenso mindert. Den Ausgang kehrt sie nur bei einer Fläche um, deren Schaden ohne
+    die Rüstung mehr als das 1,6-Fache deiner LP beträgt (eine Fläche, die töten soll), und nur bei spätem Ausweichen
+    (meine Rechnung; wie viele solche Flächen ein Brett führt, ist unbelegt). Die Zeile nennt die Verlangsamung, Mystic
+    Boots heben sie auf. Ice Shield (Slow +10 %) ebenso: Deine Aktionen kommen um ein Zehntel langsamer (meine Lesart
+    nach dem Gegenstück Haste im selben Blatt: Wirk- und Abklingzeit, Auto-Angriff), dein erlittener Schaden sinkt um
+    drei Zehntel (Wirktext `XBMItem` 14, Eisschild: erlittener Schaden −30 %, Slow +10 %).
     *Gegenthese 2:* Der Gewinn je Marke bevorzugt billige Stücke vor einem teuren besseren. Widerlegt für ein teures
     Stück: Die Suche setzt jedes Angebot einmal an den Anfang. Es bleibt der Fall zweier teurer Stücke gegen mehrere
     billige mit höherem Gewinn je Marke; dort liegt die Auswahl wenig unter der besten (Beispiel in wirksamen LP: zwei
     Stücke zu 500 Marken mit je +30 % gegen eines davon und zwei zu 200 mit je +13 %: 1,66 statt 1,69; meine Rechnung).
-  - *Weg:* Seine Vorgabe (06.11.2026): „und auf den brettern von crucible generell hinweise, welche wege man nehmen sollte,
-    basierend auf gesundheit der begleiter, ausstattung, verbrauchsgegenständen, eigenen heilbedarf", „immer für den
-    nächsten schritt", „die empfehlung soll sich am aktuellen stand des fortschritts ausrichten" und „den kann man halt
-    nicht am anfang des brettes fürs ganze brett voraussehen, sondern für den oder die nächsten schritte. ähnlich der
-    vorausplanung beim schach" (Präzisierungen); dazu seine Präzisierung vom 15.11.2026: „wie bei go oder schach...
-    mehrere züge im vorraus planen, theoretisch schon am anfang bis zum bosskampf. dann die planung nur an das
-    tatsächliche ergebnis der kämpfe, des loots und des geschäfts anpassen" – „wieso soll sich planung für den nächsten
-    zug und planung für das gesamte brett mit korrektur durch ergebnisse widersprechen?" – „ein navi plant auch den
-    gesamten weg, und wenn dann ein unvorhergesehener unfall voraus dazukommt, plant es um". *Geltender Sachstand:*
-    Gerechnet wird ab dem Feld, auf dem du stehst, mit dem, was der Lauf bis dahin gebracht hat, über den ganzen
-    verbleibenden Weg bis einschließlich des Endkampfs; festgelegt und angezeigt wird nur die nächste Entscheidung
-    (Gabelung, Kauf, Gegenstand, Rast), und nach jedem Ergebnis – Kampf, Beute, Laden, Schatz, Rast – wird neu gerechnet.
-    Was nicht vorhersehbar ist (Zufallsfelder, Angebote, Beute), geht als schlechtester Ausgang oder gelernter Mittelwert
-    ein und wird durch das Ergebnis ersetzt, sobald es da ist. Die beiden Präzisierungen widersprechen sich nicht: „nicht
-    am anfang fürs ganze brett voraussehen" schließt einen festen Plan beim Betreten aus, nicht die Rechnung bis zum
-    Endkampf – Schach und Navi rechnen weit voraus und legen nur den nächsten Zug fest. Eine Grenze der Rechentiefe
-    folgt daraus nicht (C205); die Lasten sind je Kampf (A661) und je Rang (A729) gelernt. Wo der Lauf seine Mittel über den
-    ganzen Weg einteilt, steht unter K15, „Haushalt bis zum Endkampf". Gebaut wird der Hinweis für die nächste Gabelung, nicht das Laufen: Das Brett wird gelaufen, nicht
-    geklickt (Daedalus läuft es mit vnavmesh ab), und danach hat er nicht gefragt. Die Felder und Wege liest RSR
-    aus den Blättern (A631; K14, „Der Weg aus den Blättern").
-    *Wo du stehst (A632, A715):* Am Hornfenster das Feld des Kampfs (K14) – ein Feld mit diesem Kampf oder ein
-    Zufallsfeld, das er werden kann: Die Kämpfe der Zufallsfelder stehen in den Blättern nur als deren Möglichkeit
-    (Bretter 2 bis 5, neun Felder; ffxiv-datamining 52a72b3). Öffnet danach das Fenster einer Campsite, eines Ladens
-    oder eines Schatzes, ist es auf den Wegen voraus das erste Feld, das diese Art ist oder als Zufallsfeld werden
-    kann – über Felder hinweg, deren Fenster RSR nicht sah, aber nie über einen festen Kampf: den hätte das Hornfenster
-    genannt. Steht der Lauf schon auf einem Feld dieser Art, bewegt ihn nur ein Fenster, das neu aufgeht, und nur auf
-    das unmittelbar nächste Feld (Brett 3: Schatz, dann Zufallsfeld mit Schatz). Passen mehrere Felder – eine
-    Gabelung, deren Abzweige beide mit dieser Art beginnen (Brett 4 nach dem ersten Elitegegner: Schatz oder
-    Zufallsfeld mit Schatz; Brett 5 nach dem ersten und dem letzten Laden) –, sagt das Fenster nicht, welches: Der
-    Lauf bleibt auf der Gabelung stehen, bis der nächste Kampf ihn setzt; gerechnet wird solange über beide Abzweige,
-    die schwerere Seite zählt. Gibt es kein solches Feld voraus, bleibt das letzte bekannte. So folgt RSR dem Lauf
-    Feld für Feld, ohne Position.
-    Grund (Fall A715): Mit der Suche eines Kampfs nur unter den festen Kampffeldern und eines Fensters nur unter den
-    unmittelbar nächsten Feldern, das erste passende, ließ ein Zufallskampf den Lauf auf dem Feld davor stehen – er
-    zählte weiter als
-    bevorstehend, eine Rast als noch möglich –, und an den drei Gabelungen mit Schatz auf beiden Seiten stand der
-    Lauf je nach Abzweig auf dem falschen. Das Modell `crucible_route_model.py` geht jeden Weg jedes Bretts mit jedem
-    Ausgang jedes Zufallsfelds: Die alte Regel stand auf den Brettern 2 bis 5 in 271 Fällen hinter einem schon
-    geschlagenen Kampf und in 162 auf einem Feld, auf das der Lauf nie kam; die neue in keinem – sie steht auf den
-    Brettern 4 und 5 an den mehrdeutigen Gabelungen zurück (207 Fälle), nie hinter einem Kampf (gerechnet 12.11.2026).
-    *Wann das Fenster erscheint (A821):*
-    - *Seine Vorgaben (15.11.2026):* „route erst immer dann anzeigen, wenn bewegbar und nicht noch in schatzkiste oder
-      bei händler. da ja der kauf evtl. die route verändern kann" und „erst nach einem kampf und dessen erfolgter
-      lootauswahl des spielers [ist] klar, welche weitere route genommen wird. also warum fenster vor erfolgter
-      lootauswahl?"
-    - *Regel:* Der Weg erscheint erst, wenn kein Fenster des Bretts offen ist und er sich bewegen kann. Fenster des
+  - *Weg:* *Geltender Sachstand:* Gerechnet wird ab dem Feld, auf dem du stehst, mit dem, was der Lauf bis dahin
+    gebracht hat, über den ganzen verbleibenden Weg bis einschließlich des Endkampfs; festgelegt und angezeigt wird nur
+    die nächste Entscheidung (Gabelung, Kauf, Gegenstand, Rast), und nach jedem Ergebnis – Kampf, Beute, Laden, Schatz,
+    Rast – wird neu gerechnet. Was nicht vorhersehbar ist (Zufallsfelder, Angebote, Beute), geht als schlechtester
+    Ausgang oder gelernter Mittelwert ein und wird durch das Ergebnis ersetzt, sobald es da ist. Grund: Seine Vorgabe
+    (06.11.2026):
+    „und auf den brettern von crucible generell hinweise, welche wege man nehmen sollte, basierend auf gesundheit der begleiter, ausstattung, verbrauchsgegenständen, eigenen heilbedarf",
+    „immer für den nächsten schritt", „die empfehlung soll sich am aktuellen stand des fortschritts ausrichten" und
+    „den kann man halt nicht am anfang des brettes fürs ganze brett voraussehen, sondern für den oder die nächsten schritte. ähnlich der vorausplanung beim schach"
+    (Präzisierungen); dazu seine Präzisierung vom 15.11.2026:
+    „wie bei go oder schach... mehrere züge im vorraus planen, theoretisch schon am anfang bis zum bosskampf. dann die planung nur an das tatsächliche ergebnis der kämpfe, des loots und des geschäfts anpassen"
+    –
+    „wieso soll sich planung für den nächsten zug und planung für das gesamte brett mit korrektur durch ergebnisse widersprechen?"
+    – „ein navi plant auch den gesamten weg, und wenn dann ein unvorhergesehener unfall voraus dazukommt, plant es um".
+    Die beiden Präzisierungen widersprechen sich nicht: „nicht am anfang fürs ganze brett voraussehen" schließt einen
+    festen Plan beim Betreten aus, nicht die Rechnung bis zum Endkampf – Schach und Navi rechnen weit voraus und legen
+    nur den nächsten Zug fest. Eine Grenze der Rechentiefe folgt daraus nicht (C205); die Lasten sind je Kampf (A661)
+    und je Rang (A729) gelernt. Wo der Lauf seine Mittel über den ganzen Weg einteilt, steht unter K15,
+    „Haushalt bis zum Endkampf". Gebaut wird der Hinweis für die nächste Gabelung, nicht das Laufen: Das Brett wird
+    gelaufen, nicht geklickt (Daedalus läuft es mit vnavmesh ab), und danach hat er nicht gefragt. Die Felder und Wege
+    liest RSR aus den Blättern (A631; K14, „Der Weg aus den Blättern"). *Wo du stehst (A632, A715):* Am Hornfenster das
+    Feld des Kampfs (K14) – ein Feld mit diesem Kampf oder ein Zufallsfeld, das er werden kann: Die Kämpfe der
+    Zufallsfelder stehen in den Blättern nur als deren Möglichkeit (Bretter 2 bis 5, neun Felder; ffxiv-datamining
+    52a72b3). Öffnet danach das Fenster einer Campsite, eines Ladens oder eines Schatzes, ist es auf den Wegen voraus
+    das erste Feld, das diese Art ist oder als Zufallsfeld werden kann – über Felder hinweg, deren Fenster RSR nicht
+    sah, aber nie über einen festen Kampf: den hätte das Hornfenster genannt. Steht der Lauf schon auf einem Feld dieser
+    Art, bewegt ihn nur ein Fenster, das neu aufgeht, und nur auf das unmittelbar nächste Feld (Brett 3: Schatz, dann
+    Zufallsfeld mit Schatz). Passen mehrere Felder – eine Gabelung, deren Abzweige beide mit dieser Art beginnen (Brett
+    4 nach dem ersten Elitegegner: Schatz oder Zufallsfeld mit Schatz; Brett 5 nach dem ersten und dem letzten Laden) –,
+    sagt das Fenster nicht, welches: Der Lauf bleibt auf der Gabelung stehen, bis der nächste Kampf ihn setzt; gerechnet
+    wird solange über beide Abzweige, die schwerere Seite zählt. Gibt es kein solches Feld voraus, bleibt das letzte
+    bekannte. So folgt RSR dem Lauf Feld für Feld, ohne Position. Grund (Fall A715): Mit der Suche eines Kampfs nur
+    unter den festen Kampffeldern und eines Fensters nur unter den unmittelbar nächsten Feldern, das erste passende,
+    ließ ein Zufallskampf den Lauf auf dem Feld davor stehen – er zählte weiter als bevorstehend, eine Rast als noch
+    möglich –, und an den drei Gabelungen mit Schatz auf beiden Seiten stand der Lauf je nach Abzweig auf dem falschen.
+    Das Modell `crucible_route_model.py` geht jeden Weg jedes Bretts mit jedem Ausgang jedes Zufallsfelds: Die alte
+    Regel stand auf den Brettern 2 bis 5 in 271 Fällen hinter einem schon geschlagenen Kampf und in 162 auf einem Feld,
+    auf das der Lauf nie kam; die neue in keinem – sie steht auf den Brettern 4 und 5 an den mehrdeutigen Gabelungen
+    zurück (207 Fälle), nie hinter einem Kampf (gerechnet 12.11.2026). *Was gilt (A632, A656; seine Vorgaben vom
+    07.11.2026 zu seinem Screenshot von Brett 1: „da wäre eine empfehlung hilfreich. eher links oder rechts gehen" und
+    „solche empfehlungen gehören auch ingame rein"; seine Frage dazu:
+    „aktuell bei fast vollen hp und keinen toten begleiter also eher die truhe als das camp. oder ist das camp besser?"):*
+    Hat das aktuelle Feld mehr als einen Nachfolger, zeigt das Fenster „RSR - Crucible route" außerhalb des Kampfs je
+    Abzweig seine Richtung und seine Felder bis dorthin, wo die Wege wieder zusammenlaufen
+    („Left: fight, then campsite"), wo er dich an der nächsten Rast lässt, und empfiehlt einen – mit dem Grund gegen den
+    anderen im Fenster.
+    - *Wann* (A632, A821): erst, wenn das Feld, auf dem du stehst, erledigt ist – nach seinem Kampf oder auf einer
+      Campsite, einem Laden, einem Schatz –, kein Fenster des Bretts offen ist und du dich bewegen kannst. Fenster des
       Bretts sind Laden (`XBMContentsItemShop`), Schatz (`XBMContentsTreasure`), Lootauswahl nach dem Kampf
       (`XBMContentsBooty`), Campsite (`XBMPetParty` im Rastmodus) und Abrechnung (`XBMResult`). „Bewegen kann" heißt:
-      keine Bedingung des Spiels, die ihn festhält – Ereignis, Zwischensequenz, Gebietswechsel (ECommons
-      `GenericHelpers.IsOccupied`).
-    - *Warum:* Kauf, Schatz, Beute und Rast ändern, womit der Weg rechnet: LP, Heilgegenstände, Rauchbomben,
-      Ausrüstung mit Wirkung auf dem Weg. Ginge das Fenster vorher auf, zeigte es die Rechnung mit dem Stand davor.
-    - *Was bleibt:* Der Lauf folgt den Feldern weiter in jedem Frame (das Fenster, das aufgeht, setzt ihn); nur die
-      Anzeige wartet. Der Laden und der Schatz rechnen unabhängig davon mit dem Weg voraus.
-    - *Wirkung:* Er sieht den Weg einmal, mit dem Stand, mit dem er losgeht, und nicht vorher eine Empfehlung, die der
-      Kauf wieder umwirft.
-    - *Falsifikation:* (1) *Kein Defekt:* Die Anzeige zeigte während Laden und Beute den Stand vor dem Kauf (Code: die
-      Bedingung prüfte nur Kampf und erledigtes Feld). (2) *Option falsch – er braucht den Weg schon für die
-      Kaufentscheidung:* Der Laden empfiehlt selbst mit dem Weg voraus (K8, K10 Laden), die Wegzeile ist dafür nicht
-      nötig. (3) *Ausgeliefert, nichts ändert sich:* Wenn ein Fenster offen bleibt (etwa ein Detailfenster) und das
-      Spiel ihn dabei laufen lässt; die Liste nennt nur die Fenster des Bretts.
-    *Was gilt (A632, A656; seine Vorgaben vom 07.11.2026 zu seinem Screenshot von Brett 1: „da wäre eine empfehlung
-    hilfreich. eher links oder rechts gehen" und „solche empfehlungen gehören auch ingame rein"; seine Frage dazu: „aktuell
-    bei fast vollen hp und keinen toten begleiter also eher die truhe als das camp. oder ist das camp besser?"):* Hat das
-    aktuelle Feld mehr als einen Nachfolger, zeigt das Fenster „RSR - Crucible route" außerhalb des Kampfs je Abzweig
-    seine Richtung und seine Felder bis dorthin, wo die Wege wieder zusammenlaufen („Left: fight, then campsite"), wo er
-    dich an der nächsten Rast lässt, und empfiehlt einen – mit dem Grund gegen den anderen im Fenster.
-    - *Wann:* erst, wenn das Feld, auf dem du stehst, erledigt ist – nach seinem Kampf oder auf einer Campsite, einem
-      Laden, einem Schatz (seine Vorgabe, 07.11.2026, zu einem Screenshot am Hornfenster vor dem Elitegegner: „warum wird
-      die empfehlung vor dem kampf gegeben. der kampf kann doch noch den zustand von mir und meinen begleitern
-      beeinflussen, so dass ein anderer weg sinnvoller wäre"). Am Hornfenster steht das Feld des Kampfs schon fest
-      (K14), der Kampf aber aus; gewählt wird der Weg erst danach, mit den LP danach. RSR merkt sich je Feld, ob seit
-      dem Hornfenster ein Kampf lief und endete.
+      keine Bedingung des Spiels, die dich festhält – Ereignis, Zwischensequenz, Gebietswechsel (ECommons
+      `GenericHelpers.IsOccupied`). Grund für das erledigte Feld: seine Vorgabe, 07.11.2026, zu einem Screenshot am
+      Hornfenster vor dem Elitegegner:
+      „warum wird die empfehlung vor dem kampf gegeben. der kampf kann doch noch den zustand von mir und meinen begleitern beeinflussen, so dass ein anderer weg sinnvoller wäre").
+      Am Hornfenster steht das Feld des Kampfs schon fest (K14), der Kampf aber aus; gewählt wird der Weg erst danach,
+      mit den LP danach. RSR merkt sich je Feld, ob seit dem Hornfenster ein Kampf lief und endete. Grund für die
+      offenen Fenster: seine Vorgaben vom 15.11.2026,
+      „route erst immer dann anzeigen, wenn bewegbar und nicht noch in schatzkiste oder bei händler. da ja der kauf evtl. die route verändern kann"
+      und
+      „erst nach einem kampf und dessen erfolgter lootauswahl des spielers [ist] klar, welche weitere route genommen wird. also warum fenster vor erfolgter lootauswahl?"
+      – Kauf, Schatz, Beute und Rast ändern, womit der Weg rechnet: LP, Heilgegenstände, Rauchbomben, Ausrüstung mit
+      Wirkung auf dem Weg. Ginge das Fenster vorher auf, zeigte es die Rechnung mit dem Stand davor, und der Kauf würfe
+      die Empfehlung wieder um; so siehst du den Weg einmal, mit dem Stand, mit dem du losgehst. Der Lauf folgt den
+      Feldern dabei in jedem Frame (das Fenster, das aufgeht, setzt ihn); nur die Anzeige wartet, und Laden und Schatz
+      rechnen unabhängig davon mit dem Weg voraus. *Falsifikation:* (1) *Kein Defekt:* widerlegt, die Anzeige zeigte
+      während Laden und Beute den Stand vor dem Kauf, weil die Bedingung nur Kampf und erledigtes Feld prüfte (A821).
+      (2) *Option falsch – du brauchst den Weg schon für die Kaufentscheidung:* Der Laden empfiehlt selbst mit dem Weg
+      voraus (K8, K10 Laden), die Wegzeile ist dafür nicht nötig. (3) *Ausgeliefert, nichts ändert sich:* Ein Fenster
+      außerhalb der Liste bleibt offen (etwa ein Detailfenster), und das Spiel lässt dich dabei laufen – dann erscheint
+      die Wegzeile daneben. Widerlegt, soweit es um die Rechnung geht: Die Liste nennt die Fenster, die ändern, womit
+      der Weg rechnet (Kauf, Schatz, Beute, Rast); dass kein anderes Fenster des Bretts das tut, ist unbelegt.
     - *Richtung:* aus dem gezeichneten Brett (`XBMContentStageEventMap`, Spalte 0 die Gitterspalte nach Osten, Spalte 1
       die Gitterzeile nach Süden, Zeilen der Art 1 das Feld selbst; Daedalus 2644cbe, 06.11.2026, liest sie so).
       Links, geradeaus oder rechts, gesehen vom Start zum Endgegner: das Vorzeichen des Kreuzprodukts der Brettrichtung
@@ -1126,64 +1130,66 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
       seiner Möglichkeiten (Sicherheit vor Glück); ein Zufallsfeld zählt nicht als Rast. Danach rechnet RSR am nächsten
       Feld neu. Grund (Fall A663): Endete die Rechnung vor der nächsten Campsite nach dem Zusammenlauf, sah sie nicht, was
       danach kam – auf Brett 1 den Endkampf mit 35 %.
-    - *Zustand:* deine LP-Anteil jetzt; dein Vorrat an Heilgegenständen als Anteil deiner LP (K8, nur die für dich); der
+    - *Zustand:* dein LP-Anteil jetzt; dein Vorrat an Heilgegenständen als Anteil deiner LP (K8, nur die für dich); der
       niedrigste LP-Anteil der Heiler und Schützer aus dem Endkampfplan (K11, K14) und deren größter Verlust je Einsatz
-      (`FinalLossPerUse`). Die LP der Heiler sind die gemessenen (K11, „Die LP des Kaders hängen einen Kampf nach"):
-      Die Empfehlung fällt gleich nach einem Kampf, und das Teamfenster des Spiels zeigt dann noch die LP von davor
-      (Fall A716, als sie diese las: am 11.11.2026 zeigte das Teamfenster um 15:11:03, gleich nach Kampf 1, Morbol mit
-      667 und
+      (`FinalLossPerUse`). Die LP der Heiler sind die gemessenen (K11, „Die LP des Kaders hängen einen Kampf nach"): Die
+      Empfehlung fällt gleich nach einem Kampf, und das Teamfenster des Spiels zeigt dann noch die LP von davor (Fall
+      A716, als sie diese las: am 11.11.2026 zeigte das Teamfenster um 15:11:03, gleich nach Kampf 1, Morbol mit 667 und
       Raptor mit 589 LP, mit der Meldung des nächsten Kampfs um 15:11:34 dann mit 480 und 555). Dasselbe gilt für die
-      Futterempfehlung im Laden und „keine Rast nötig" (K15).
+      Futterempfehlung im Laden und die Bonusregel „Nicht gerastet“ (K15).
     - *Felder:* Campsite wie K10 – Begleiter ruhen mit, solange deine LP danach die Strecke bis zur nächsten Rast tragen
-      (A661), so viele, wie das Lager nimmt (`XBMContentCamp`); einen gefallenen Begleiter heilt sie nicht (Wiki, oben),
-      ein toter Begleiter spricht also nicht für die Campsite. Laden, Schatz: keine LP, aber Gegenstände (vermerkt, Marken
-      genannt). Ein Kampf mit dem, was er dich kostet (A721): sein gelernter Nettoverlust und seine tiefste Senke
-      ohne deine eigene Heilung, mit der Heilung der Begleiter (K15, „Woran ein leichtes Brett feststeht") – die Senke
-      für den tiefsten Stand im Kampf, der Nettoverlust für den Stand danach; wo beides noch nicht gemessen ist, seine
-      rohe Last je Kampf (K10 Campsite, A661); ein noch ungelernter Gegner mit der mittleren gemessenen Last eines Kampfs
-      abzüglich deiner Heilung (`CrucibleBoard.Loads`, wie K10 Laden), Elite und Endgegner mit der schwersten
-      gemessenen. Grund (Fall A721): Mit der rohen Last je Kampf, ohne die Heilung der Begleiter, zählte der
-      Endkampf von Brett 1 gelernte 60 % der LP ohne Ausrüstung gegen einen gemessenen Verlust von höchstens 12 %
-      (11.11.2026, drei
-      Läufe). Die Vorhersage stand entsprechend tief (Lauf 1, 14:58:07: „after the final fight: you ~-5 %"; ohne
-      seinen Heiltrank stand er nach dem Endkampf bei 43 %), und ein Abzweig mit mehr Kämpfen galt eher als unsicher: am 11.11.2026 um 15:56:00 der Elitekampf (800
-      Punkte) mit „~-40 %" gegen den Weg mit der Rast. Der Endkampf-Heiler verliert in einem Kampf vor dem Endkampf seinen größten Verlust
-      je Einsatz nur, solange er danach noch einen übrig hätte – sonst hält K11 ihn zurück, und er verliert nichts (A663).
-    - *Flucht (A671):* Ein Gegnerfeld lässt die Flucht zu, Elite und Endgegner nicht (CrucibleSux-Recherche 01, be66eda);
-      die Bestien-Rauchbombe ermöglicht sie („Use by selecting 'Flee' upon an enemy space"), das Feiglingsmesser bietet sie
-      mit 35 % an und gibt danach Guerrilla Tactics. Fliehen kostet die Beute des Felds, keine LP. Hältst du Rauchbomben,
-      rechnet die Vorausrechnung an jedem Gegnerfeld beide Fortsetzungen – kämpfen oder mit einer Bombe fliehen – und
-      nimmt die Flucht nur, wo der Weg mit Kampf nicht sicher ist (A804): Ist er sicher, wird gekämpft, die Bombe bleibt
-      für einen Kampf, der sie braucht, und die Beute bleibt. Das Fenster nennt das Feld, vor dem du fliehst („flee from the fight at move 5 with a smoke
-      bomb"), denn die Flucht wählst du im Spiel selbst. Das Feiglingsmesser zählt in der Vorausrechnung nicht: Ob es die
-      Flucht anbietet, ist Zufall, und *sicher* rechnet ohne Glück; bietet es sie an, nimm sie (das Fenster sagt es, solange
-      du es trägst) – sie spart den Schaden des Kampfs. Mit dem Diebesmesser bringt ein Schatzfeld zwei Gegenstände und
-      zählt doppelt. *Gegenthese A671-1 (Beute):* Fliehen kostet Marken, die ein späterer Laden in Heilung tauschen
-      könnte. Nicht widerlegt; geflohen wird nur, wo der Weg mit Kampf nicht sicher ist, und dort ist der gesparte Schaden
-      sicher, was ein Laden anbietet, steht nirgends – Sicherheit vor Beute. *Gegenthese A671-2 (Flucht nicht genommen):* Fliehst du nicht, stimmt die Rechnung nicht mehr. Widerlegt: Nach
-      dem Feld rechnet RSR mit deinen LP neu (Vorausrechnung).
-    - *Sicher* ist ein Abzweig, wenn du in jedem Kampf bis einschließlich des Endkampfs mit Vorrat lebst – dein
-      tiefster Stand auf dem Weg, jeder Kampf mit seiner Senke auf dem Stand davor, die Rasten dazwischen (A721: Zählte
-      nur der Stand nach dem Endkampf, glich eine Rast spät am Weg einen Stand unter null davor rechnerisch aus) –, und wenn der schwächste Endkampf-Heiler vor dem Endkampf einen Einsatz
-      übersteht (seine LP über seinem größten Verlust je Einsatz, wie „übersteht den Einsatz" am Hornfenster, K6) oder
-      voll ist: Mehr als volle LP bringt ihm kein Weg, an ihm liegt es dann nicht (A716). Kostet ein Einsatz mehr, als
-      der kleinste Heiler LP hat, war sonst jeder Weg unsicher – am 11.11.2026 in Lauf 3: ein Einsatz bis 522 LP, Puk hat
-      521, „no way is safe" bei 26 % eigenen LP nach dem Endkampf, empfohlen die Rast statt des Schatzes; derselbe
-      Ausfall wie im Fall A663, dort mit zwei Verlusten.
+      (A661), so viele, wie das Lager nimmt (`XBMContentCamp`); einen gefallenen Begleiter heilt sie nicht (Wiki; K10,
+      „Campsite“, *Mechanik*), ein toter Begleiter spricht also nicht für die Campsite. Laden, Schatz: keine LP, aber
+      Gegenstände (vermerkt, Marken genannt). Ein Kampf mit dem, was er dich kostet (A721): sein gelernter Nettoverlust
+      und seine tiefste Senke ohne deine eigene Heilung, mit der Heilung der Begleiter (K15,
+      „Woran ein leichtes Brett feststeht") – die Senke für den tiefsten Stand im Kampf, der Nettoverlust für den Stand
+      danach; wo beides noch nicht gemessen ist, seine rohe Last je Kampf (K10 Campsite, A661); ein noch ungelernter
+      Gegner mit der mittleren gemessenen Last eines Kampfs abzüglich deiner Heilung (`CrucibleBoard.Loads`), Elite und
+      Endgegner mit der schwersten gemessenen. Der Laden (K10, „Laden“) und der Bonustest (K15, *Grundsatz*) rechnen
+      einen ungelernten gewöhnlichen Kampf dagegen so schwer wie den schwersten gemessenen; die Empfehlung des Wegs kann
+      einen Abzweig also sicher nennen, den der Bonustest unsicher nennt. Grund (Fall A721): Mit der rohen Last je
+      Kampf, ohne die Heilung der Begleiter, zählte der Endkampf von Brett 1 gelernte 60 % der LP ohne Ausrüstung gegen
+      einen gemessenen Verlust von höchstens 12 % (11.11.2026, drei Läufe). Die Vorhersage stand entsprechend tief (Lauf
+      1, 14:58:07: „after the final fight: you ~-5 %"; ohne seinen Heiltrank stand er nach dem Endkampf bei 43 %), und
+      ein Abzweig mit mehr Kämpfen galt eher als unsicher: am 11.11.2026 um 15:56:00 der Elitekampf (800 Punkte) mit
+      „~-40 %" gegen den Weg mit der Rast. Der Endkampf-Heiler verliert in einem Kampf vor dem Endkampf seinen größten
+      Verlust je Einsatz nur, solange er danach noch einen übrig hätte – sonst hält K11 ihn zurück, und er verliert
+      nichts (A663).
+    - *Flucht (A671):* Ein Gegnerfeld lässt die Flucht zu, Elite und Endgegner nicht (CrucibleSux-Recherche 01,
+      be66eda); die Bestien-Rauchbombe ermöglicht sie („Use by selecting 'Flee' upon an enemy space"), das
+      Feiglingsmesser bietet sie mit 35 % an und gibt danach Guerrilla Tactics. Fliehen kostet die Beute des Felds,
+      keine LP. Hältst du Rauchbomben, rechnet die Vorausrechnung an jedem Gegnerfeld beide Fortsetzungen – kämpfen oder
+      mit einer Bombe fliehen – und nimmt die Flucht nur, wo der Weg mit Kampf nicht sicher ist (A804): Ist er sicher,
+      wird gekämpft, die Bombe bleibt für einen Kampf, der sie braucht, und die Beute bleibt. Das Fenster nennt das
+      Feld, vor dem du fliehst, mit seinem Zug und der Rauchbombe, denn die Flucht wählst du im Spiel selbst. Das
+      Feiglingsmesser zählt in der Vorausrechnung nicht: Ob es die Flucht anbietet, ist Zufall, und *sicher*
+      rechnet ohne Glück; bietet es sie an, nimm sie (das Fenster sagt es, solange du es trägst) – sie spart den Schaden
+      des Kampfs. Mit dem Diebesmesser bringt ein Schatzfeld zwei Gegenstände und zählt doppelt. *Gegenthese A671-1
+      (Beute):* Fliehen kostet Marken, die ein späterer Laden in Heilung tauschen könnte. Nicht widerlegt; geflohen wird
+      nur, wo der Weg mit Kampf nicht sicher ist, und dort ist der gesparte Schaden sicher, während nirgends steht, was
+      ein Laden anbietet – Sicherheit vor Beute. *Gegenthese A671-2 (Flucht nicht genommen):* Fliehst du nicht, stimmt
+      die Rechnung nicht mehr. Widerlegt: Nach dem Feld rechnet RSR mit deinen LP neu (Vorausrechnung).
+    - *Sicher* ist ein Abzweig, wenn du in jedem Kampf bis einschließlich des Endkampfs mit Vorrat lebst – dein tiefster
+      Stand auf dem Weg, jeder Kampf mit seiner Senke auf dem Stand davor, die Rasten dazwischen (A721: Zählte nur der
+      Stand nach dem Endkampf, glich eine Rast spät am Weg einen Stand unter null davor rechnerisch aus) –, und wenn der
+      schwächste Endkampf-Heiler vor dem Endkampf einen Einsatz übersteht (seine LP über seinem größten Verlust je
+      Einsatz, wie „übersteht den Einsatz" am Hornfenster, K6) oder voll ist: Mehr als volle LP bringt ihm kein Weg, an
+      ihm liegt es dann nicht (A716). Kostet ein Einsatz mehr, als der kleinste Heiler LP hat, war sonst jeder Weg
+      unsicher – am 11.11.2026 in Lauf 3: ein Einsatz bis 522 LP, Puk hat 521, „no way is safe" bei 26 % eigenen LP nach
+      dem Endkampf, empfohlen die Rast statt des Schatzes; derselbe Ausfall wie im Fall A663, dort mit zwei Verlusten.
       Empfohlen wird unter den sicheren der mit den meisten Feldern, die Gegenstände bringen (Schatz, Laden; ein
       Zufallsfeld nur, wenn schon seine schlechteste Möglichkeit einer ist), sonst der mit den meisten LP danach; ist
-      keiner sicher, der, nach dem du mit Vorrat am höchsten stehst, bei Gleichstand der mit den gesünderen
-      Heilern. *Warum nicht zwei Verluste (A663):* Auf Brett 1 kostete ein Einsatz bis zu 343 von 550 LP (62 %, A637):
-      Zwei sind mehr als ein voller Begleiter. Verlangte „sicher" am Ende zwei größte Verluste für den Heiler und zog
-      ihm in jedem Kampf einen ab, war jeder Weg unsicher, und unter unsicheren gewann der mit der Rast, weil sie deine LP
-      hebt (Fall A663) – seine Beobachtung „es wird immer nur camp vorgeschlagen". Zwei Verluste sind das Maß der Reserve
-      vor einem *anderen* Kampf (K11: dann bleibt einer für den Endkampf); im Endkampf braucht er einen.
+      keiner sicher, der, nach dem du mit Vorrat am höchsten stehst, bei Gleichstand der mit den gesünderen Heilern.
+      *Warum nicht zwei Verluste (A663):* Auf Brett 1 kostete ein Einsatz bis zu 343 von 550 LP (62 %, A637): Zwei sind
+      mehr als ein voller Begleiter. Verlangte „sicher" am Ende zwei größte Verluste für den Heiler und zog ihm in jedem
+      Kampf einen ab, war jeder Weg unsicher, und unter unsicheren gewann der mit der Rast, weil sie deine LP hebt (Fall
+      A663) – seine Beobachtung „es wird immer nur camp vorgeschlagen". Zwei Verluste sind das Maß der Reserve vor einem
+      *anderen* Kampf (K11: dann bleibt einer für den Endkampf); im Endkampf braucht er einen.
     - *Grund im Fenster:* Die Empfehlung nennt, was der andere Abzweig gebracht hätte – bei Campsite gegen Gegenstände
       die LP, die die Rast dir und den Endkampf-Heilern bis nach dem Endkampf mehr ließe, und ob beide Wege sicher sind.
     - *Seine Frage (07.11.2026):* „es wird immer nur camp vorgeschlagen. ist die auswahl so korrekt?" Nein (A663), aus
-      drei Gründen, je an ihrer Stelle: zwei Verluste je Einsatz für den Heiler (*Warum nicht zwei Verluste*), ein
-      Laden auf jedem Weg (*Gegenstände je Feld*, unten) und die Rechnung, die vor der nächsten Rast endete
-      (*Vorausrechnung*).
+      drei Gründen, je an ihrer Stelle: zwei Verluste je Einsatz für den Heiler (*Warum nicht zwei Verluste*), ein Laden
+      auf jedem Weg (*Gegenstände je Feld*) und die Rechnung, die vor der nächsten Rast endete (*Vorausrechnung*).
     - *Vor der ersten Last:* Hat ein Kampf auf einem Weg keine gelernte Last je Kampf, und hat RSR in dieser Sitzung
       noch keinen Kampf gemessen, aus dem sein Ersatzwert käme (*Felder*), keine Rechnung: die Campsite, solange du oder
       ein Endkampf-Heiler nicht voll steht, sonst der Abzweig mit Gegenständen. Sobald ein Kampf gemessen ist, rechnet
@@ -1208,24 +1214,24 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
       nannte Gesundheit, Ausrüstung, Vorrat und Heilbedarf; (c) die Rechnung bis zum ersten Kampf des Abzweigs (A632) –
       sie sah nicht, was die Abzweige unterscheidet: Auf Brett 1 liegen Campsite und Schatz hinter je einem Gegner, das
       Fenster verglich zwei gleiche Gegner und nannte die Seite nicht.
-    - *Gegenthese 1:* Die mittlere Last stammt aus anderen Kämpfen; der nächste ist schwerer. Jeder Kampf,
-      den RSR einmal sah, trägt seine eigene schwerste Last (A661); die Mittelung bleibt nur für Kämpfe, die es auf keinem Lauf sah,
-      und Elite und Endgegner rechnen dann mit der schwersten – ein ungelernter Endkampf liegt oft darüber (TODO,
-      „Crucible: ungelernter Endkampf zählt so schwer wie der schwerste gemessene“). *Gegenthese A663-1 (Heiler im Kampf):* Verlangt eine
-      Gefahr im Gebiet einen Heiler mehr (B5), kommt ein knapper Endkampf-Heiler doch auf ein Horn und verliert mehr, als
-      die Rechnung annimmt. Preis benannt: selten, und das Hornfenster zeigt es. *Gegenthese A663-2 (Summe statt
-      Strecke):* Bis zum Endkampf zu rechnen lässt eine spätere Rast mitzählen, die du vielleicht nicht nimmst. Nicht so
-      gebaut: An einer Gabelung zählt die bessere Fortsetzung, die du dort selbst wählst und die RSR dir dann wieder
-      empfiehlt. *Gegenthese 2:* RSR verliert die Spur (ein Fenster, das es
-      nicht liest). Dann rechnet es vom letzten bekannten Feld und zeigt Abzweige, die schon hinter dir liegen, bis das
-      nächste Fenster oder Hornfenster es wieder auf das nächste passende Feld voraus setzt („Wo du stehst"); das Fenster
-      nennt das Feld, von dem es rechnet. *Gegenthese 3:* Gegenstände
-      aus Schatz und Laden sind nicht bezifferbar, bevor man sie sieht. Nicht widerlegt: Sie zählen nur als Vorzug unter
-      sicheren Abzweigen. *Gegenthese 4 (Kamera):* Blickt er vom Endgegner zurück, sind links und rechts vertauscht.
-      Teilweise widerlegt: Das Feld steht neben der Richtung. *Ausgeliefert, und nichts ändert sich?* Ohne Hornfenster im
-      Lauf, ohne Brettplan im Blatt, auf Gabelungen ohne Unterschied bis zum Endkampf, oder wenn dir die Summe der Kämpfe
-      auf dem Weg ohne Rast den Tod brächte – dann bleibt es bei der Campsite, und das ist richtig.
-    Werkzeugquelle für die Vorlage: BeastMasterHelper (t3knical, Fork von anmili2022/Beastmaster) bevorzugt an einer
+    - *Gegenthese 1:* Die mittlere Last stammt aus anderen Kämpfen; der nächste ist schwerer. Jeder Kampf, den RSR
+      einmal sah, trägt seine eigene schwerste Last (A661); die Mittelung bleibt nur für Kämpfe, die es auf keinem Lauf
+      sah, und Elite und Endgegner rechnen dann mit der schwersten – ein ungelernter Endkampf liegt oft darüber (TODO,
+      „Crucible: ungelernter Endkampf zählt so schwer wie der schwerste gemessene“). *Gegenthese A663-1 (Heiler im
+      Kampf):* Verlangt eine Gefahr im Gebiet einen Heiler mehr (B5), kommt ein knapper Endkampf-Heiler doch auf ein
+      Horn und verliert mehr, als die Rechnung annimmt. Preis benannt: selten, und das Hornfenster zeigt es. *Gegenthese
+      A663-2 (Summe statt Strecke):* Bis zum Endkampf zu rechnen lässt eine spätere Rast mitzählen, die du vielleicht
+      nicht nimmst. Nicht so gebaut: An einer Gabelung zählt die bessere Fortsetzung, die du dort selbst wählst und die
+      RSR dir dann wieder empfiehlt. *Gegenthese 2:* RSR verliert die Spur (ein Fenster, das es nicht liest). Dann
+      rechnet es vom letzten bekannten Feld und zeigt Abzweige, die schon hinter dir liegen, bis das nächste Fenster
+      oder Hornfenster es wieder auf das nächste passende Feld voraus setzt („Wo du stehst"); das Fenster nennt das
+      Feld, von dem es rechnet. *Gegenthese 3:* Gegenstände aus Schatz und Laden sind nicht bezifferbar, bevor man sie
+      sieht. Nicht widerlegt: Sie zählen nur als Vorzug unter sicheren Abzweigen. *Gegenthese 4 (Kamera):* Blickt er vom
+      Endgegner zurück, sind links und rechts vertauscht. Teilweise widerlegt: Das Feld steht neben der Richtung.
+      *Ausgeliefert, und nichts ändert sich?* Ohne Hornfenster im Lauf, ohne Brettplan im Blatt, auf Gabelungen ohne
+      Unterschied bis zum Endkampf, oder wenn dir die Summe der Kämpfe auf dem Weg ohne Rast den Tod brächte – dann
+      bleibt es bei der Campsite, und das ist richtig.
+    Vorbild (Werkzeugquelle): BeastMasterHelper (t3knical, Fork von anmili2022/Beastmaster) bevorzugt an einer
     Abzweigung die Campsite, wenn der Spieler verletzt ist, und prüft die LP des Kaders (Anleitung, 06.11.2026, A623).
 - *K16 – Hornwahl lernt aus dem Kampf* (seine Meldung vom 11.11.2026: „beastmaster begleiter werden nicht optimal für die
   einzelnen kämpfe auf den brettern ausgewählt"; A692). *Im Kampf:* Derselbe Kampf auf Brett 1 lief in drei Läufen mit
@@ -1246,9 +1252,9 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
     Schätzung) und multipliziert die Schadenswertung eines Begleiters mit seinem Verhältnis über dem Mittel der
     Verhältnisse aller dort gemessenen. Trifft die Schätzung, ist der Faktor 1; trifft ein Begleiter eine Schwäche, die
     sie ihm nicht anrechnet, oder steht er unter dem Rang des Bretts, weicht er ab. Je Begleiter zählen die Treffer
-    seines jetzigen Rangs, sonst die des nächsten darunter (unten, „Gelernte Werte und der Rang der Begleiter"). Ungemessene behalten die Schätzung,
-    ebenso ein Kampf mit nur einem gemessenen Begleiter. Sicherheit (übersteht einen Einsatz, heilt, schützt,
-    unterbricht) bleibt unberührt und geht vor.
+    seines jetzigen Rangs, sonst die des nächsten darunter („Gelernte Werte und der Rang der Begleiter"). Ungemessene
+    behalten die Schätzung, ebenso ein Kampf mit nur einem gemessenen Begleiter. Sicherheit (übersteht einen Einsatz,
+    heilt, schützt, unterbricht) bleibt unberührt und geht vor.
   - *Gegenthese 1 – Streuung:* Kritische Treffer streuen. Die Summe über alle Treffer und Läufe mittelt sie; nach wenigen
     Treffern schwankt der Faktor noch. Preis: In den ersten Läufen kann ein Begleiter mit Glück vorn liegen; jeder
     weitere Treffer zieht den Wert zum Mittel.
@@ -1264,8 +1270,6 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
     behält die Schätzung, und wo sie gleichauf liegt, entscheidet die Reihenfolge.
   - *Anzeige und Spur:* Reiter „Crucible familiars" unter den gelernten Werten (Kampf, Begleiter, Schaden je Potenz,
     gemessene Potenz); je Kampfende eine Zeile „crucible fight …: familiar damage per potency".
-  - *Teamgröße und Gattung:* im Kader (K7, „Teamgröße nach Punkten" A698, „Team aus einer Gattung" A699); die Größe
-    misst den Verlust der Begleiter je Brett.
 - *Gelernte Werte und der Rang der Begleiter* (A729, A728). *Was gilt:* Jeder im Crucible
   gelernte Wert – deine rohe Last je Kampf (`CrucibleFightLoads`), Nettoverlust und Senke (`CrucibleFightNet`), der
   Verlust der Begleiter je Lauf, je Einsatz und je Kampf (`CrucibleFamiliarLoss`), der Schaden je Potenz der Begleiter
@@ -1280,10 +1284,10 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
     beim Betreten und mit jedem Hornfenster vor einem Kampf; die Spur nennt sie („crucible team rank …"). Vor dem Brett
     (Teamgröße, K7) gilt die Stufe der gewählten Begleiter. Für den Schaden je Potenz zählt der Rang des Begleiters
     selbst: Seine Werte stehen je Rang im Blatt.
-  - *Lesen:* RSR nimmt die gemessenen Stufen auf oder unter der des Kaders, die nächste zuerst, und hält den größten Wert
-    über sie, bis sie zusammen mindestens zwei Läufe zählen (die wenigsten, die eine Streuung zeigen; dieselbe Schwelle
-    wie für das Senken einer Schicht, Konzept 13, Regel 5). Zählen sie weniger, gilt der Höchstwert über alle Läufe wie
-    bisher. Der Schaden je Potenz liest die Summen der nächsten gemessenen Stufe auf oder unter dem Rang des Begleiters,
+  - *Lesen:* RSR nimmt die gemessenen Stufen auf oder unter der des Kaders, die nächste zuerst, und hält den größten
+    Wert über sie, bis sie zusammen mindestens zwei Läufe zählen (die wenigsten, die eine Streuung zeigen; dieselbe
+    Schwelle wie für das Senken einer Schicht, Konzept 13, Regel 5). Zählen sie weniger, gilt der Höchstwert über alle
+    Läufe. Der Schaden je Potenz liest die Summen der nächsten gemessenen Stufe auf oder unter dem Rang des Begleiters,
     sonst die über alle Ränge. Ist die Stufe nicht lesbar, gilt der Höchstwert über alle Läufe.
   - *Über Spielversionen* (A1050): Die Werte je Stufe (außer dem Schaden je Potenz, einer Summe) folgen der Revision der
     gelernten Tabellen (Konzept 13, „Die Regeln“, Regeln 4, 5 und 5b, und Absatz
@@ -1375,20 +1379,20 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
   (1.000). Gestorben ist er dabei nie; die schwerste Last war der Endkampf mit 60 % seiner LP ohne Ausrüstung.
   - *Grundsatz (für jeden Bonus, den eine Handlung RSRs oder eine Empfehlung verwirkt):* Ein noch erhaltener Bonus wiegt
     gegen den Sicherheitsgewinn der Handlung. Sie geht, wo der Lauf ohne sie nicht sicher ist, sonst nicht. Ist der
-    Bonus verwirkt, kostet jede weitere gleiche Handlung nichts mehr, und sie geht wie bisher. Gemessen wird die
+    Bonus verwirkt, kostet jede weitere gleiche Handlung nichts mehr, und sie geht wie ohne Bonus. Gemessen wird die
     Sicherheit mit dem Test des Wegs (A663): Der Spieler übersteht jeden Kampf bis einschließlich Endkampf mit dessen
-    schwerster gelernter Last, und der schwächste Endkampfheiler übersteht einen Einsatz. Die schwerste je gesehene
-    Last ist die pessimistische Schätzung; ein Lauf, der sie trägt, ist mit hoher Wahrscheinlichkeit sicher. Ein Kampf
-    vor dem Endkampf, der nie gemessen wurde, zählt so schwer wie der schwerste gemessene des Bretts; unbekannt ist die
-    Sicherheit nur, wenn der Endkampf auf diesem Brett nie gemessen wurde oder dort noch kein Kampf gemessen ist. Dann geht
-    die Handlung wie ohne Bonus (sichere Seite: Der Endkampf ist der schwerste, auf Brett 1 am 11.11.2026 roh 60 % gegen
-    höchstens 22 %). Preis: Ein Zwischenkampf, schwerer als jeder gemessene, trifft dich ohne Versicherung; die
-    unmittelbare Gefahr im Kampf bleibt gedeckt.
-    Das ist seine Spielweise auf die Punkte übertragen: Schutz, wo der Schaden wahrscheinlich ist, kein Schutz, der
-    ohne Gefahr Punkte kostet. Das gilt unter jedem Ziel des Laufs (seine Vorgabe vom 14.11.2026, A806: „alle anderen
-    regeln zum kauf, equipment, verbrauchsgegenständenutzung richten sich danach immer sicher zu sein und die
-    hochmöglichste bonuszahl zu bekommen"); was im letzten GCD des Endkampfs keine Sicherheit mehr bringen kann, wiegt
-    nur Punkte gegen Punkte.
+    schwerster gelernter Last, und der schwächste Endkampfheiler übersteht einen Einsatz. Die schwerste je gesehene Last
+    ist die pessimistische Schätzung; ein Lauf, der sie trägt, ist sicher, solange kein Kampf schwerer trifft als je
+    gesehen (wie oft das geschieht, ist unbelegt). Ein Kampf vor dem Endkampf, der nie gemessen wurde, zählt so schwer
+    wie der schwerste gemessene des Bretts, wie im Laden (A799; die Empfehlung des Wegs setzt ihn mit dem Mittel an,
+    K10, „Weg“, *Felder*); unbekannt ist die Sicherheit nur, wenn der Endkampf auf diesem Brett nie gemessen wurde oder
+    dort noch kein Kampf gemessen ist. Dann geht die Handlung wie ohne Bonus (sichere Seite: Der Endkampf ist der
+    schwerste, auf Brett 1 am 11.11.2026 roh 60 % gegen höchstens 22 %). Preis: Ein Zwischenkampf, schwerer als jeder
+    gemessene, trifft dich ohne Versicherung; die unmittelbare Gefahr im Kampf bleibt gedeckt. Das ist seine Spielweise
+    auf die Punkte übertragen: Schutz, wo der Schaden wahrscheinlich ist, kein Schutz, der ohne Gefahr Punkte kostet.
+    Das gilt unter jedem Ziel des Laufs (seine Vorgabe vom 14.11.2026, A806:
+    „alle anderen regeln zum kauf, equipment, verbrauchsgegenständenutzung richten sich danach immer sicher zu sein und die hochmöglichste bonuszahl zu bekommen");
+    was im letzten GCD des Endkampfs keine Sicherheit mehr bringen kann, wiegt nur Punkte gegen Punkte.
   - *Haushalt bis zum Endkampf (A829; seine Fragen vom 15.11.2026: „im crucible sind am ende nach dem bosskampf immer
     noch viele verbrauchsgegenstände ungenutzt … also unnützer kauf? oder kauf auf sicherheit?", „oder ist die nutzung
     nicht ausgeprägt genug … oder reduziert das den score?", und die Präzisierung zum Weg, K10):* Gegenstände, Marken und

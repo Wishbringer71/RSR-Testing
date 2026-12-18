@@ -36242,6 +36242,77 @@ zuerst“), am Archiv (A530, A550, A582, A1066), an xivapi v2 (Action 44885, 467
   `check_concept_structure.py --strict`, `check_md_tables.py`, `check_doc_references.py`, `check_concept_defaults.py`),
   Spielblätter über xivapi v2, Mitschnitt vom 13.12.2026; kein Code gelesen.
 
+### A1159 · Audit je Konzept, Schritt 2: Konzept 21, Teil 3 – K10, K16, Rangstufe (18.12.2026)
+
+Schritt 2 seines Auftrags vom 16.12.2026 zu Konzept 21, dritter von neun Teilen (K10 Campsite, Laden, Weg und Flucht,
+K16 Hornwahl, „Gelernte Werte und der Rang der Begleiter“), am Stand 204ea4b8c (A1158), ohne Code. Lesender
+Durchgang: Bericht T45 (B1 bis B12, erstellt vor A1157 und A1158; jeder Befund über sein Zitat an der heutigen Stelle
+gesucht), jeder Befund an Konzept 21 (K7 „Ziel des Laufs“, K11 „Was die Sonde zeigt“, K15 *Grundsatz*, die Boni „Nicht
+gerastet“, „Nicht gefüttert“, „Keine Marken ausgegeben“, „Keine Ausrüstung“, „Haushalt bis zum Endkampf“), am Archiv
+(A661, A669, A799, A805, A821), an xivapi v2 (`XBMItem` 3, 14, 36, 51, 53, 166, 203 englisch und deutsch, Status 437
+und 5421, Addon 17657; 18.12.2026), an consolegameswiki („Beast Feed“, „First Master's Board“, Quelltext wörtlich
+gelesen 18.12.2026) und an Daedalus 74659a6 (`CrucibleAutoPilotRules.cs` Zeile 574 f.) geprüft. Danach der Text von K10
+Satz für Satz gegengelesen.
+- *Mechanischer Durchgang:* 10 Hinweise des Berichts, 1 davon Befund („wie bisher“ im Lesen der Rangstufe), 9 nennen
+  mit „jetzt“ den Stand im Spiel. Der Umbruch der geänderten Absätze legte sechs englische Zitate frei, die vorher über
+  einen Zeilenumbruch liefen und die D3 deshalb nie las (TODO, „Dokumentprüfung: Zitate über einen Zeilenumbruch
+  ungeprüft“): „First Master's Board“ (Seitentitel), „Familiars that rest will lose current effects of feed“ (Addon
+  17657), „Preserves the effects of feed when resting at a campsite“ (Wirktext Lily Simular, `XBMItem` 166) und „Every
+  Crucible death so far was HP attrition …“ (Daedalus) stehen so an ihrer Quelle und jetzt in
+  `doc_quotes_foreign.json`. Das Wiki-Zitat zu „Beast Feed“ ließ das Komma vor „unless“ aus; berichtigt und
+  eingetragen. Die Fensterprobe „flee from the fight at move 5 with a smoke bomb“ ist Text von RSR, ohne Code nicht
+  prüfbar; sie steht jetzt als Beschreibung (das Fenster nennt Zug und Rauchbombe) und ist für Schritt 3 vorgemerkt.
+- *Hoch:* B1 – Campsite und Laden nannten die Bonusregeln aus K15 nicht: Campsite riet zur Rast, Laden kaufte nach
+  Liste, auch wo K15 den Bonus „Nicht gerastet“ oder „Keine Marken ausgegeben“/„Keine Ausrüstung“ hält. Jetzt beginnt
+  „Was gilt“ der Campsite mit der Regel (K15, Bonus „Nicht gerastet“, *Lager*), der Laden nennt vor der Liste die
+  Boni „Keine Marken ausgegeben“ und „Keine Ausrüstung“ (*Laden*) und die Rücklage für Talerregen (K15, „Haushalt bis
+  zum Endkampf“, Regel 2), Futter verweist auf den Bonus „Nicht gefüttert“, der Weg auf „Nicht gerastet“. B2 – ein
+  ungemessener gewöhnlicher Kampf zählt im Laden und im Bonustest so schwer wie der schwerste gemessene (A799), in der
+  Empfehlung des Wegs mit dem Mittel (A805). Das ist kein Widerspruch eines Tests, sondern zwei festgelegte Regeln; der
+  Unterschied stand an keiner der drei Stellen. Jetzt steht er unter Weg, *Felder*, mit Preis (der Weg kann einen
+  Abzweig sicher nennen, den der Bonustest unsicher nennt), K15 *Grundsatz* verweist darauf, die Rauchbombe nennt ihn.
+- *Mittel:* B4 – die Grenze des Lagers stand dreimal; jetzt nur in der Mechanik, mit der kleineren Grenze, wenn das
+  Fenster einen Klick nicht annimmt. B5 – „Was gilt“ ließ jeden stehenden Begleiter ruhen, *Futter an der Rast* nur
+  Ungefütterte, Lilie und Lassi; jetzt wählt „Was gilt“ nur unter denen, die nach *Futter an der Rast* ruhen dürfen.
+  B6 – die Begründung „je Kampf, 35 gegen 18 %“ stand unter *Last je Kampf* und im Block „Warum je Kampf“; jetzt nur
+  unter *Last je Kampf*, die Verworfenen (b) und (e) und der Laden verweisen darauf. B7 – zwei „Wann“ für das
+  Wegfenster (unter „Was gilt“ und im Block A821); jetzt ein *Wann* mit den Fenstern des Bretts, seinen Vorgaben vom
+  07. und 15.11.2026, Grund und Falsifikation. Die dritte Hypothese der Falsifikation nannte nur einen Fall; jetzt mit
+  Urteil (für die Rechnung widerlegt, dass kein weiteres Fenster des Bretts den Stand ändert, unbelegt). B3 – K10, K16
+  und die Rangstufe führen keinen Abschnitt „Anforderungen und tragende Annahmen“ und für Campsite, Laden, Weg und K16
+  keine Nullvariante: nicht hier übernommen, weil dafür Optionen, SWOT und Falsifikation zu rechnen sind, die über das
+  Audit der Form hinausgehen; im TODO, „Konzept 21: Anforderungen und tragende Annahmen; Loop-Ertrag für K1 bis K8, K10
+  und K16“, nach dem Audit aller Teile von Konzept 21.
+- *Niedrig, eingearbeitet:* B8 – Chronik („K8 nannte das als gebaut; C178“, „wie bisher“, „unten,“) durch den Sachstand
+  ersetzt, A669-2 mit Inhalt; die Zeile „*Teamgröße und Gattung*“ in K16 entfernt: Sie verwies nur auf K7, wo „Teamgröße
+  nach Punkten“ samt der Messung, ob eine Größe die Verluste des Bretts trägt, und „Team aus einer Gattung“ stehen. B9 – Gegenthese 2 der Campsite verweist auf K11, „Was die Sonde zeigt“, das Offen der Rast auf
+  Weg, *Felder*, das Ziel des Laufs auf K7, „Ziel des Laufs“; Verweise ohne Titel ersetzt. B11 – „ruhen (`[3]`) oder
+  gehen drückst du“, „dein LP-Anteil jetzt“, „Vorbild (Werkzeugquelle)“, Zeilen nur aus Leerzeichen. Beim Gegenlesen
+  dazu: Gegenthese 1 der Campsite („gewönnest du allein 1 %“ jetzt mit beiden Ständen, 100 gegen 99 %), A661-2 ohne
+  „vielleicht“, A661-3 („der gelernte Schaden ist der ohne deren Heilung abgezogen“, jetzt „ohne deren Heilung
+  gerechnet“), Gegenthese 3 stellte den Vergleich für jeden Gefütterten als geltend dar, gebaut ist er nur für den
+  Lassi-Begleiter (TODO „Crucible: gefütterter Begleiter ruht nur mit Lassi oder Lilie“); Gegenthese A671-1 der Flucht
+  hatte einen verunglückten Satz; K15 *Grundsatz* sagte „mit hoher Wahrscheinlichkeit sicher“ ohne Beleg, jetzt die
+  Bedingung (sicher, solange kein Kampf schwerer trifft als je gesehen; wie oft, unbelegt) und „wie ohne Bonus“ statt
+  „wie bisher“. Laden, Flucht und *Sicher* neu umbrochen (drei Zeilen über 150 Zeichen aus dem Stand vor diesem Teil).
+- *Nicht übernommen:* B10 – K16 steht vor K15, die Rangstufe ohne Nummer zwischen den Strategien: Umbau der Gliederung,
+  im TODO, „Konzept 21: Strategien als Abschnitte gliedern“. B12 – der Bericht hielt „erlittener Schaden sinkt um drei
+  Zehntel“ für Ice Shield für falsch; der Wirktext (`XBMItem` 14, deutsch „Eisschild“) lautet „Damage Taken -30%, Slow
+  +10%, 30% chance to absorb ice damage as HP“. Die Stelle stimmte; ergänzt ist nur der Beleg.
+- *Namen:* Lilien-Simulakrum (`XBMItem` 166), Lassi-Simulakrum (203), Ring der Heilung (3), Mithril-Sollerets (53),
+  Mithril-Rüstung (51), Lichtring (36), Eisschild (14), Steinfluch (Status 437), Verhängnis (5421), über xivapi v2
+  `language=de` am 18.12.2026 belegt.
+- *Für Schritt 3 vorgemerkt:* ob Weg, Laden und Bonustest einen ungemessenen gewöhnlichen Kampf mit Mittel oder
+  Höchstwert rechnen, wie Weg, *Felder*, und K15 *Grundsatz* sagen; ob Campsite und Laden die Bonusregeln aus K15 so
+  anwenden; ob „Was gilt“ der Campsite nur unter den Begleitern wählt, die nach *Futter an der Rast* ruhen dürfen; der
+  Fenstertext der Flucht.
+- *Eigene Fehler:* keiner, der eine Aussage betrifft; T45-B12 war die Behauptung des Berichts und ist am Wirktext
+  widerlegt.
+- *Prüfgrad:* statisch und Prüfskripte (`check_doc_currency.py --strict` D2/D3/D5/D6 0, `check_concept_refs.py`,
+  `check_concept_links.py`, `check_action_names.py`, `check_concept_identifiers.py --strict`,
+  `check_concept_structure.py --strict`, `check_md_tables.py`, `check_doc_references.py`, `check_concept_defaults.py`),
+  Spielblätter über xivapi v2, Wiki und Daedalus wörtlich; kein Code gelesen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
