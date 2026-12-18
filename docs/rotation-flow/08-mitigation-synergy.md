@@ -1181,7 +1181,7 @@ Tankbuster-Plan, wenn er gegen einen Raidwide abwägt (`AnnouncedHitKills`, Konz
 | Frage | Konzept | Stand |
 |---|---|---|
 | Wie steht es vor dem ersten Treffer eines Pulls? | hier | angekündigt und gemessen: vorhergesagt (Vorausheilung `AnnouncedHitCallsForHealFirst`, Minderung, Schranke, Tankbuster-Plan); unangekündigt (Trash-Auftakt): blind für den Verlauf, 2,5 s Anlauf, ohne Annahme nicht vorhersagbar (A340) |
-| Wie hart schlägt ein Rückstoß, ein Stopp-Cast? | `13-…`, Abschnitt „Was der Baustein eröffnet“ | keine Entscheidung liest es: beide Listen öffnen nur Rückstoßschutz und Innehalten (A340) |
+| Wie hart schlägt ein Rückstoß, ein Stopp-Cast? | `13-…`, Abschnitt „Rückstoß- und Stoppliste: kein Anteil nötig“ | keine Entscheidung liest es: beide Listen öffnen nur Rückstoßschutz und Innehalten (A340) |
 
 ## Schaden über Zeit: HoT gegen DoT
 

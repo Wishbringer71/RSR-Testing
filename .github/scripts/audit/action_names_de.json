@@ -82,6 +82,14 @@
       "note": "Level 92, upgrades Rachsucht: damage taken -40 %, 15 s."
     },
     {
+      "de": "Heilige Wacht",
+      "en": "Guardian",
+      "identifier": "GuardianPvE",
+      "kind": "action",
+      "source": "xivapi v2, language=de, Action 36920, 2026-12-18",
+      "note": "Paladin, upgrade of Sentinel (Action 36920, a player action). Other Action rows with this German name (37354, 40000 and more) are not player actions (Unwavering Guard)."
+    },
+    {
       "de": "Tiefschlag",
       "en": "Low Blow",
       "identifier": "LowBlowPvE",

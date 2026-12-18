@@ -1727,87 +1727,64 @@ nicht. Konsistent mit „unbewertet heißt mindern", aber benannt: Diese Auslös
 härtester Einschlag, Anteil je Eintrag und die Aktionen, deren Minderung unterblieb. Eine Rechnung, die nie feuert,
 fällt nach dem Bauen sonst nicht mehr auf.
 
-## Was der Baustein eröffnet
+## Was der gemessene Anteil im Kampf trägt
 
-**Er schließt die Lücke vor dem ersten Treffer, wo der Treffer angekündigt und gemessen ist.** Ein
-angekündigter Cast mit bekanntem Anteil **ist** die Vorausschau auf den ersten Treffer; eine Hochrechnung aus
-Statussätzen – eine gepflegte Tabelle mit genau der Alterung, die dieses Projekt sonst vermeidet – braucht es dafür
-nicht (Konzept 08 führt sie als nicht nötig, A340). Ein unangekündigter Trash-Auftakt bleibt blind (Konzept 08, Frage
-„Wie steht es vor dem ersten Treffer eines Pulls?“).
+**Er schließt die Lücke vor dem ersten Treffer, wo der Treffer angekündigt und gemessen ist.** Ein angekündigter Cast
+mit bekanntem Anteil **ist** die Vorausschau auf den ersten Treffer; eine Hochrechnung aus Statussätzen – eine gepflegte
+Tabelle mit genau der Alterung, die dieses Projekt sonst vermeidet – braucht es dafür nicht (Konzept 08 führt sie als
+nicht nötig, A340). Ein unangekündigter Trash-Auftakt bleibt blind (Konzept 08, Frage
+„Wie steht es vor dem ersten Treffer eines Pulls?“). Für Tankbuster trägt dasselbe die Tankbuster-Tabelle (Abschnitt
+„Die Tankbuster-Tabelle“).
 
 **Er macht die Gefahrenfrage mitgliedsgenau** – gebaut in A1040 (Konzept 07, „Der letzte Ausweg“): Die
 Notfall-Vollheilung fragt je Mitglied, ob der Einschlag **dieses** Mitglied nach seinem gemessenen Anteil unter die
 kritische Linie bringt, statt über `IsHostileCastingAOE` eine Antwort für die ganze Gruppe zu lesen.
 
-**Die Güte der eigenen Schätzung wird hier nicht gemessen — und die Bauform dafür steht schon.**
-Der abgelegte Anteil ist eine Vorhersage: „so hart schlägt diese Aktion beim nächsten Mal“. Ob sie
-zutrifft, prüft innerhalb einer Spielversion niemand; dort korrigiert die Höchstwert-Fortschreibung nur nach oben.
-Über Versionen senkt die Revision (Abschnitt „Gelernte Tabellen über Spielversionen: Revision, Absicherung, Anzeige"). `08-mitigation-synergy.md` löst dieselbe Frage für die Restzeitschätzung bereits:
-`ScoreTtkForecast` hält jede Vorhersage gegen den tatsächlichen Verlauf, `GetCorrectedTTK` teilt
-den Fehler heraus. Auf diese Messung übertragen heißt das: beim nächsten Einschlag derselben
-Aktion den gespeicherten Anteil gegen den beobachteten halten und den Fehler **selbst herausrechnen** —
-nicht anzeigen und auf eine Auswertung warten. Vorgabe des Auftraggebers: Eine Sonde, deren Auswertung
-über das Modell läuft, kostet je Messwert einen Kampf, einen Bericht und eine Runde; zulässig ist nur,
-was sich selbst nachsteuert. Das Herausrechnen je Treffer innerhalb einer Version ist
-**nicht gebaut**, und der Nutzen ist nicht bloß Diagnose: Ein Anteil, den eine Barriere oder eine unbezifferte
-Minderung zu niedrig hielt, bleibt zu niedrig, bis ein Treffer unter weniger davon ihn anhebt; ein Anteil, den ein
-Fehlschlag oder ein gestärkter Wirker zu hoch setzte, bleibt in dieser Version zu hoch und danach, bis die Revision
-ihn senkt (Regeln 5 und 5b, für Einträge der alten Datei der gleichbleibende Abfall): Die übernommene Schicht gilt
-schützend weiter (Regel 4). Die bezifferte
-Minderung rechnet die Messung heraus (A441).
+**Innerhalb einer Spielversion prüft niemand, ob der abgelegte Anteil zutrifft.** Der Anteil ist eine Vorhersage:
+„so hart schlägt diese Aktion beim nächsten Mal“. Die Höchstwert-Fortschreibung korrigiert sie nur nach oben; über
+Versionen senkt die Revision (Abschnitt „Gelernte Tabellen über Spielversionen: Revision, Absicherung, Anzeige“, Regeln
+5 und 5b, für Einträge der alten Datei der gleichbleibende Abfall). Eine bezifferte Minderung rechnet die Messung heraus
+(A441), eine Barriere oder eine unbezifferte Minderung nicht. Folge im Kampf: Ein Anteil, den eine Barriere oder eine
+unbezifferte Minderung zu niedrig hielt, bleibt zu niedrig, bis ein Treffer unter weniger davon ihn anhebt, und bis
+dahin lässt die Größenregel die Minderung aus, die der Treffer braucht; ein Anteil, den ein Fehlschlag oder ein
+gestärkter Wirkender zu hoch setzte, bleibt in dieser Version zu hoch und danach, bis die Revision ihn senkt, weil die
+übernommene Schicht schützend weiter gilt (Regel 4), und er zieht Minderung, die der Treffer nicht braucht. Konstruktion
+nach dem Vorbild der Restzeitschätzung in `08-mitigation-synergy.md` (`ScoreTtkForecast` hält jede Vorhersage gegen den
+tatsächlichen Verlauf, `GetCorrectedTTK` teilt den Fehler heraus): beim nächsten Einschlag derselben Aktion den
+gespeicherten Anteil gegen den beobachteten halten und den Fehler selbst herausrechnen, nicht anzeigen und auf eine
+Auswertung warten. Zulässig ist nur, was sich selbst nachsteuert (seine Vorgabe: Eine Sonde, deren Auswertung über das
+Modell läuft, kostet je Messwert einen Kampf, einen Bericht und eine Runde). *Offen, mit Preis* (TODO,
+„Flächentabelle: Güte des gelernten Anteils innerhalb einer Version ungeprüft“): Preis der Konstruktion: Ein
+Herausrechnen nach unten senkt einen Anteil innerhalb einer Version und braucht deshalb dieselben Schranken wie die
+Senkregeln der Revision (Regeln 5 und 5b), sonst senkt ein Stack, den einmal mehr Mitglieder teilten, den Wert, den
+seine harte Variante braucht.
 
-**Wer den Verbraucher baut, löst mehr als eine Frage.** Welche das sind und welcher Baustein wie viele
-offene Punkte zugleich schließt, steht in `08-mitigation-synergy.md`, Abschnitt „Was ein Baustein
-mehrfach trägt“.
+**Rückstoß- und Stoppliste: kein Anteil nötig.** `HostileCastingKnockback` und `HostileCastingStop` haben dieselbe
+Struktur wie die Flächenliste, aber keinen eigenen Speicher und keine Rechnung, und sie brauchen keine (A340): Die
+Rückstoßliste öffnet nur den Rückstoßschutz (`AutoStatus.AntiKnockback`), die Stoppliste nur das Innehalten
+(`AutoStatus.NoCasting`). Beide antworten auf die Mechanik – verschoben werden, während eines Blicks oder Stopps handeln
+–, nicht auf den Schaden; ein Rückstoß verschiebt, ob er viel oder wenig Schaden macht. Keine Schadensabwehr liest die
+beiden Listen. Macht ein Rückstoß auch Schaden an der Gruppe, steht er auf der Flächenliste und wird dort gemessen.
 
-**Für die Tankbuster ist dieselbe Frage beantwortet** (Abschnitt „Die Tankbuster-Tabelle").
-`HostileCastingKnockback` und `HostileCastingStop` haben dieselbe Struktur, aber keinen eigenen Speicher und keine
-Rechnung, und sie brauchen keine (A340): Die Rückstoßliste öffnet nur den Rückstoßschutz (`AutoStatus.AntiKnockback`),
-die Stoppliste nur das Innehalten (`AutoStatus.NoCasting`). Beide antworten auf die Mechanik – verschoben werden,
-während eines Blicks oder Stopps handeln –, nicht auf den Schaden; ein Rückstoß verschiebt, ob er viel oder wenig
-Schaden macht. Keine Schadensabwehr liest die beiden Listen. Macht ein Rückstoß auch Schaden an der Gruppe, steht er
-auf der Flächenliste und wird dort gemessen.
+**Die Messgröße trägt die Wahl des Mittels nach der Treffergröße.** Seine Vorgabe:
+„man könnte es auch so anpassen, dass die geeignete schadensverringerung bzw. das geeignete schild bei dem eintreffenden schaden gewählt wird."
+Abgelegt wird der **höchste** Anteil im Effektsatz, bei gleichem absolutem Schaden der des Spielers mit der geringsten
+Maximalgesundheit — die Bezugsgröße, die seine Vorgabe zur Deckung nennt. Für Flächen gibt es keine Auswahl nach Größe:
+Minderungen kennen kein „zu groß", sie skalieren mit dem Treffer, und kein Job hält zwei Anteilsbarrieren zur Wahl
+(A118). Welches Mittel in welcher Reihenfolge antwortet, steht in `08-mitigation-synergy.md`, Vorgabe 5 und Abschnitt
+„Die Antwort auf einen eingehenden Treffer"; es gilt für Flächen wie für Tankbuster, für die der Tankbuster-Plan das
+geringste Bündel wählt, das den gemessenen Treffer übersteht (Konzept 09,
+„Gemessener Tankbuster: das geringste Mittel“).
 
-**Die Wahl des Mittels nach der Treffergröße — Vorgabe des Auftraggebers:** „man könnte es auch so
-anpassen, dass die geeignete schadensverringerung bzw. das geeignete schild bei dem eintreffenden schaden
-gewählt wird." Für Flächen ist die Zuordnung „kleiner Treffer, billiges Mittel; großer Treffer, starkes"
-geprüft und widerlegt (A118): Minderungen kennen kein „zu groß", sie skalieren mit dem Treffer, und kein
-Job hält zwei Anteilsbarrieren zur Wahl. Gebaut ist die zweite Stufe, Heilung vor dem angekündigten
-Treffer; die dritte, Barriere und Minderung zusätzlich bei Treffern über der Maximalgesundheit, trägt seit A159 die
-Schranke: Sie lässt jede Rückhaltung weichen, sobald der gemessene Treffer ein ungeschütztes Mitglied in Klasse 1
-brächte, und ein Treffer über der Maximalgesundheit tut das immer (Konzept 08). Für Tankbuster wählt der Tankbuster-Plan das geringste Bündel, das den gemessenen Treffer
-übersteht (Konzept 09). Die Messgröße dieses Konzepts trägt beides: Abgelegt wird der **höchste** Anteil
-im Effektsatz, bei gleichem absolutem Schaden der des Spielers mit der geringsten Maximalgesundheit —
-die Bezugsgröße, die seine Vorgabe zur Deckung nennt.
+## Gelernte Tabellen über Spielversionen: Revision, Absicherung, Anzeige
 
-**Die Entscheidungsordnung selbst steht in `08-mitigation-synergy.md`**, Vorgabe 5 und der Abschnitt
-„Die Antwort auf einen eingehenden Treffer": Deckung in Höhe des Treffers, Heilung zuerst, sobald die
-aktuelle Gesundheit nicht reicht, und Barriere samt Minderung zusätzlich, wo auch die volle nicht
-reicht. Sie gilt nicht nur für Flächen — dieselbe Frage stellt sich beim Tankbuster —, deshalb steht
-sie dort und nicht hier.
+**Seine Aufträge vom 28.10.2026.** Revision:
+„sobald ein neuer patch von ffxiv rauskommt, könnte sich der wert der listen aber ändern, weil sich mechaniken im spiel ändern. […] nach patch werden die bestehenden listen als gegeben angesehen, aber noch nicht als verifiziert. also solange anwendung der bisherigen erkenntnisse, bis durch neue erkenntnisse (also eine neue revision der liste) diese bestätigt werden oder eben falsifiziert werden und in der neuen liste als ungültig markiert bzw. in der alten gelöscht werden. das neue revisionssystem muss sicher aufgebaut sein, dass nicht irrtümlich erkenntnisse gelöscht werden, bzw. alte daten dauerhaft unwidersprochen und ungeprüft nach einem versionssprung des spiels beibehalten werden." Anzeige: „prüfen, ob es sinnvoll ist, die durch den fork selbst erstellten lernlisten […] auch in den settings anzeigbar und editierbar zu machen mit den dazugehörigen werten wie name, gegner, schaden, effekt etc." Seine Anforderung vom 29.10.2026 (A443): Das Überleben zählt, die Revision ist abgesichert und gehärtet (failsafe, hardening). Seine Prüffälle vom selben Tag: „ein vorher harmloser schlag wird zum tödlichen onehit umgebaut, der nur mit invul gegegnet werden kann. erkenntnis erst nach tod, bzw. einschlag" und „ein tödlicher onehit, der bislang invul benötigt hat, ist nun ein harmloser 10% aoe. auch erst bekannt nach einschlag. da ändert sich sogar die art und ein grppenschild ist fast nicht nötig"; dazu sein Hinweis: „manchmal ist etwas nach einschlag klar erkennbar." Entschieden: asymmetrisch (seine Entscheidung vom 29.10.2026, „asymmetrisch, wie empfohlen", Abschnitt „Seine Entscheidung: asymmetrisch"); die drei Defekte aus seinen Prüffällen sind sein Auftrag vom selben Tag (Regel 12, Punkt 0).
 
-## Gelernte Tabellen über Spielversionen: Revision, Absicherung, Anzeige (entschieden, gebaut)
-
-**Seine Aufträge vom 28.10.2026.** Revision: „sobald ein neuer patch von ffxiv rauskommt, könnte sich der wert der
-listen aber ändern, weil sich mechaniken im spiel ändern. […] nach patch werden die bestehenden listen als gegeben
-angesehen, aber noch nicht als verifiziert. also solange anwendung der bisherigen erkenntnisse, bis durch neue
-erkenntnisse (also eine neue revision der liste) diese bestätigt werden oder eben falsifiziert werden und in der neuen
-liste als ungültig markiert bzw. in der alten gelöscht werden. das neue revisionssystem muss sicher aufgebaut sein, dass
-nicht irrtümlich erkenntnisse gelöscht werden, bzw. alte daten dauerhaft unwidersprochen und ungeprüft nach einem
-versionssprung des spiels beibehalten werden." Anzeige: „prüfen, ob es sinnvoll ist, die durch den fork selbst
-erstellten lernlisten […] auch in den settings anzeigbar und editierbar zu machen mit den dazugehörigen werten wie name,
-gegner, schaden, effekt etc." Seine Anforderung vom 29.10.2026 (A443): Das Überleben
-zählt, die Revision ist abgesichert und gehärtet (failsafe, hardening). Seine Prüffälle vom selben Tag: „ein vorher harmloser schlag wird
-zum tödlichen onehit umgebaut, der nur mit invul gegegnet werden kann. erkenntnis erst nach tod, bzw. einschlag" und „ein
-tödlicher onehit, der bislang invul benötigt hat, ist nun ein harmloser 10% aoe. auch erst bekannt nach einschlag. da
-ändert sich sogar die art und ein grppenschild ist fast nicht nötig"; dazu sein Hinweis: „manchmal ist etwas nach
-einschlag klar erkennbar." Gebaut nach seiner Freigabe; die eine offene Frage hat er am 29.10.2026
-entschieden („asymmetrisch, wie empfohlen", Abschnitt „Seine Entscheidung: asymmetrisch") und danach die drei Defekte
-aus seinen Prüffällen beauftragt.
-
-**Berührte Entscheidung:** seine Vorgabe A173 – Löschen der Datei von Hand, „dazu brauch ich keinen ingame-button.
-unnötige funktionen erzeugen auch unnötige fehlerursachen" (Abschnitt „Die Werte und ihr Schutz"). Die Revision braucht keinen Knopf; eine Bearbeitung in den Einstellungen wäre
-einer, und darüber entscheidet er.
+**Berührte Entscheidung:** seine Vorgabe A173 – Löschen der Datei von Hand,
+„dazu brauch ich keinen ingame-button. unnötige funktionen erzeugen auch unnötige fehlerursachen" (Abschnitt
+„Die Werte und ihr Schutz"). Die Revision braucht keinen Knopf; eine Bearbeitung in den Einstellungen gibt es nicht
+(Regel 10).
 
 ### Maßstab: wofür ein gelernter Wert gelesen wird
 
@@ -1818,30 +1795,48 @@ Hilfe für den anderen Tank, die resistente Gegnerart ohne Schlafversuch, der Ma
 Sicherheit vor Schaden, gewichtet mit der Wahrscheinlichkeit – gewichtet die beiden Fehler ungleich:
 
 - Ein **zu hoher** Wert kostet Abklingzeit und GCDs, also Schaden. Zweiter Ordnung kostet er Überleben: Eine
-  Unverwundbarkeit oder ein großes Bündel ohne Not fehlt dem nächsten Treffer, der es braucht. Wählt der Plan wegen eines
-  zu hohen Werts Living Dead statt eines Bündels, das gereicht hätte, und tötet der Treffer ungemindert noch, führt er
-  in Walking Dead, und binnen seiner Dauer muss Heilung in Höhe der ganzen Maximalgesundheit eingehen – die
+  Unverwundbarkeit oder ein großes Bündel ohne Not fehlt dem nächsten Treffer, der es braucht. Wählt der Plan wegen
+  eines zu hohen Werts Living Dead statt eines Bündels, das gereicht hätte, und tötet der Treffer ungemindert noch,
+  führt er in Walking Dead, und binnen seiner Dauer muss Heilung in Höhe der ganzen Maximalgesundheit eingehen – die
   Selbstheilung des Dunkelritters (1500 Potenz je Waffenfertigkeit oder Zauber) und die der Heiler zusammen (Konzept 09,
-  „Living Dead hat drei Phasen“) (Optionstext „Use the
-  invulnerability before a tankbuster nothing less survives"). Ein Schlafversuch steht in der GCD-Folge vor der Heilung
-  (`CustomRotation_GCD`, nach Notfall und Unterbrechung).
+  „Living Dead hat drei Phasen“; Option „Use the invulnerability before a tankbuster nothing less survives").
 - Ein **zu niedriger** Wert in einer einsparenden Entscheidung nimmt einem Treffer den Schutz, den er braucht – der
   gefährliche Fehler. Der Tankbuster-Plan mit zu kleinem Wert wählt ein zu kleines Bündel, und der Tank fällt.
 
 Daraus der tragende Grundsatz: **Ein Wert, den die laufende Spielversion und das laufende Messverfahren nicht bestätigt
 haben, darf Schutz auslösen, aber keinen einsparen.** Einsparend gelesen gilt er als unbewertet, und unbewertet heißt
-überall schon heute: schützen („unbewertet heißt mindern"; „Spend only the mitigation a measured tankbuster needs" gilt
-laut Text nur „against a tankbuster the table has measured"; die Hilfe für den anderen Tank geht). Schützend gelesen
-gilt er wie bisher – das ist „solange anwendung der bisherigen erkenntnisse" in der Richtung, in der ein Irrtum nur
-Schaden kostet. In der einsparenden Richtung weicht der Grundsatz vom Wortlaut seines Auftrags ab; so hat er es
-entschieden (Abschnitt „Seine Entscheidung: asymmetrisch"). Alles Übrige ist aus seinen Regeln entschieden und im Abschnitt „Die Regeln“
+überall: schützen („unbewertet heißt mindern"; „Spend only the mitigation a measured tankbuster needs" gilt laut Text
+nur „against a tankbuster the table has measured"; die Hilfe für den anderen Tank geht). Schützend gelesen gilt er
+weiter – das ist „solange anwendung der bisherigen erkenntnisse" in der Richtung, in der ein Irrtum nur Schaden kostet.
+In der einsparenden Richtung weicht der Grundsatz vom Wortlaut seines Auftrags ab; so hat er es entschieden (Abschnitt
+„Seine Entscheidung: asymmetrisch"). Alles Übrige ist aus seinen Regeln entschieden und im Abschnitt „Die Regeln“
 begründet.
+
+### Anforderungen und tragende Annahmen
+
+| # | Seine Vorgabe | Prüfbares Kriterium | Konzeptstelle | Beleg | Messweg |
+|---|---|---|---|---|---|
+| R1 | „nicht irrtümlich erkenntnisse gelöscht" (28.10.2026) | Kein Speichern verliert einen Eintrag, eine Schicht oder eine Messung; ein widerlegter Wert bleibt auf seinem Platz | Regeln 2 und 7; „Stufe 3: Senken nach Regel 5, 5b und gleichbleibendem Abfall“, „Wohin der widerlegte Wert geht“ | Invarianten bei jedem Speichern, „SAVE INVARIANT" | `learned_store_model.py`, `revision_harness/run.sh` |
+| R2 | „alte daten [nicht] dauerhaft unwidersprochen und ungeprüft nach einem versionssprung" (28.10.2026) | Nach einem Versionssprung spart kein Eintrag Schutz, bis die laufende Version ihn sauber gemessen hat; ein abgeschwächter fester Treffer wird widerlegt | Regeln 4, 5, 5b und der gleichbleibende Abfall; „Stufe 2: Regel 4 für Fläche und Tankbuster“, „Stufe 3: Senken nach Regel 5, 5b und gleichbleibendem Abfall“ | `check_learned_readers.py`; Spurzeilen „not confirmed in this game version" und je Widerlegung | `learned_revision_model.py`, `learned_oldfile_model.py`, `DefenseTrace.log` |
+| R3 | Das Überleben zählt; die Revision abgesichert und gehärtet (29.10.2026, A443) | Jeder Fehler endet im schützenden Zustand | Regel 7 | Tabelle in Regel 7 | `learned_store_model.py` mit eingebauten Fehlern |
+| R4 | seine Prüffälle (29.10.2026) | Ein härter gewordener Treffer ist ab dem zweiten Cast geschützt; ein fester, abgeschwächter nach der ersten sauberen Landung widerlegt | „Seine Prüffälle: was vor dem Einschlag erkennbar ist und was danach“ | Beispiele 1 und 2 | `learned_revision_model.py`, zweiter Teil |
+| R5 | Anzeige und Bearbeitung prüfen (28.10.2026) | Er sieht je Speicher Wert und Zustand; bearbeiten kann er nichts | Regel 10; „Stufe 5: Anzeige (Regel 10)“ | Reiter im Listenfenster; Abweichung: Wirkender und Gebiet fehlen den Aktionsspeichern | Ansicht im Spiel |
+
+| Annahme | Wert | Herkunft | Wenn sie nicht stimmt |
+|---|---|---|---|
+| Schadenswurf | ±5 % auf jeden erlittenen Treffer, vor den Minderungen | Allagan Studies, „How to be a Math Wizard", Ausgabe Shadowbringers, Community-Quelle; für Dawntrail nicht eigens belegt | Streut der Wurf weiter, kann Regel 5b einen unveränderten festen Treffer senken; der nächste harte Treffer hebt ihn wieder, dieser eine ohne die Minderung, die die Größenregel ihm sonst gäbe. Streut er enger, senkt 5b einen geänderten Treffer später |
+| Teilende eines Stacks | 8, 6 oder 4 | `learned_revision_model.py` | Die gerechneten Anteile unter Regel 5b gelten für diese Verteilung; für andere nicht gerechnet |
+| Abklingzeit der Unverwundbarkeit | zurück jeden vierten Cast | Beispiel 2 | Die Zahl „3 in 12 Casts“ gilt für diesen Takt; für andere nicht gerechnet |
+| Messung ohne Stufensynchronisation | bei der Hälfte der Landungen, ein Drittel kleiner | Regel 8 | Die 8,3 % falsch ausgelassener Schutz je Cast gelten für diese Lage; abgelegt wird eine solche Messung ohnehin nicht |
+| Schwelle der Größenregel | 25 % | `learned_revision_model.py` | Die gerechneten Anteile gelten für diese Schwelle; für andere nicht gerechnet |
+| Beobachtete Casts nach dem Versionssprung | 12 | `learned_revision_model.py` | ebenso |
 
 ### Bestand
 
 | Speicher (Datei) | Leser | schützend gelesen | einsparend gelesen | Fehler, der Leben kostet |
 |---|---|---|---|---|
 | `HostileCastingAreaPotential` (+ `AreaPotentialUnmitigated`, A446) | `DataCenter.AreaShareNow` | Minderung ab großer Barriere, Vorausheilung, Glocke, Weichen der Rückhaltungen | Größenregel, „angekündigter Treffer klein", BossModReborn-Raidwide gehalten | zu niedrig: Minderung ausgelassen |
+| `AimedHitPotential` (A540) | `TankbusterHelp.AimedHitCallsForDefence` | Abwehr gegen einen gezielten Treffer auf einen Nicht-Tank | Abwehr bleibt aus, wo der Wert klein ist | zu niedrig: Abwehr fehlt dem Nicht-Tank |
 | `TankbusterPotential` | `TankbusterTable.PredictedShare` | Bündel, Unverwundbarkeit, Tankwechsel | „nur so viel, wie nötig", Hilfe für den anderen Tank ausgelassen | zu niedrig: zu kleines Bündel; zu hoch: Unverwundbarkeit fehlt dem nächsten tödlichen Treffer |
 | `HitSeriesOnPlayer` (Revision, Stufe 6) | `HitSeries` | Glocke auf eine Serie | – | zu niedrig: Glocke fehlt einer Serie |
 | `HitSeriesGapOnPlayer` (A732, Revision, Stufe 6) | `HitSeries` | eine Serie gilt erst nach ihrer längsten Pause als vorbei | – | zu niedrig: eine laufende Serie gilt als vorbei, die Glocke fehlt ihrem Rest |
@@ -1850,14 +1845,19 @@ begründet.
 | `SleepOutcomes` | `SleepInterruptWatch` | „ein Schlaf hat es schon gestoppt" öffnet den Versuch | „Schlaf stoppt es nicht" (`IsUnstoppable`) | zu niedrig/als unstoppbar: Wirken landet |
 | `SleepResistantKinds` | `SleepInterruptWatch.LocksOn` | – | kein Versuch auf die Art | Wirken landet; je Version einmal geprüft (Stufe 4) |
 | `SleepDiminishing` | ebenda | – | Versuche über der Grenze unterbleiben | Wirken landet |
-| `ActionPenaltyCasts` (A439) | `ActionPenaltyWatch` | kein Zauber in die Landung | – | fehlender oder falsch widerlegter Eintrag: Ein Zauber, den RSR kurz vor der Landung des Wirkens beginnt, endet unter Pyretisch – so starb er am 26.10.2026 (A427) |
+| `ActionPenaltyCasts` (A439) | `ActionPenaltyWatch` | kein Zauber in die Landung | – | fehlender oder falsch widerlegter Eintrag: Ein Zauber, den RSR kurz vor der Landung des Wirkens beginnt, endet unter Pyretisch und kann töten (Regel 6, „Pyretisch-Wirken“) |
 | `TankbusterMarkerWithoutHit` | Tankbuster-Erkennung | – | Marker gilt nicht | Tankbuster ohne Abwehr (prüft sich je Auftreten nach, A340) |
 | `TankbusterMarkerHits` (Spielversion je Eintrag, Stufe 6) | Tankbuster-Plan ohne Cast | frühester Zeitpunkt | – | zu spät: Abwehr nach dem Treffer; zu früh: Plan und Erkennung enden vor dem Treffer |
 
+Die Spalte „Leser“ nennt den Zugriff; alle lesenden Stellen der Flächen-, Tankbuster- und Zieltreffertabelle stehen im
+Abschnitt „Stufe 2: Regel 4 für Fläche und Tankbuster“, die gelernten Listen außerhalb der Schadenstabellen im Abschnitt
+„Stufe 7: Gelernte Listen außerhalb der Schadenstabellen“.
+
 Zwei Speicher sind reine Sperren (resistente Art, Schlafgrenze): Sie verhindern die Beobachtung, die sie widerlegen
 könnte – der Fall „dauerhaft unwidersprochen und ungeprüft" seines Auftrags. Deshalb bekommt eine gesperrte Art wie der
-Mimik aus A427 in jeder neuen Spielversion einen Versuch (Abschnitt „Stufe 4", 4b); sonst bliebe sie nach einem Patch,
-der sie schlafbar macht, für immer gesperrt.
+Mimik (schlafimmun: sein Schlaf kam als „Status voll widerstanden“ zurück, Upload vom 27.10.2026, A427) in jeder neuen
+Spielversion einen Versuch (Abschnitt „Stufe 4: Sperren nach Regel 6“, 4b); sonst bliebe sie nach einem Patch, der sie
+schlafbar macht, für immer gesperrt.
 
 ### Was einen gelernten Wert entwertet
 
@@ -1890,7 +1890,7 @@ mit 1000 %).**
   Unverwundbarkeit (ab Werk 15 %) lässt (Konzept 09, „Überlebt heißt: über der Linie“). Schutzwall (−20 %), eine
   Minderung von 40 % (Verdammnis, Heilige Wacht und ihre Gegenstücke) und Reflexion (−10 %) tragen bei voller Gesundheit
   einen Treffer bis rund 197 % der Maximalgesundheit (85 % ÷ (0,8 × 0,6 × 0,9)), mit weiteren Gliedern mehr. Ein Treffer
-  von 150 % ist also kein solcher Fall; für ihn wählt der Plan ein Bündel. Megatod traf mit 941 % (A298).
+  von 150 % ist also kein solcher Fall; für ihn wählt der Plan ein Bündel.
 - *Erster Cast:* Der alte Wert nennt den Treffer überlebbar, und gegen eine Aktion, die nicht als tödlich gemessen ist,
   gibt RSR keine Unverwundbarkeit („A BossModReborn prediction, an action not yet measured and a marker seen for the
   first time get nothing"). Der Tank stirbt – unter jeder Regel, auch unter dem Grundsatz: Er verbietet dem alten Wert
@@ -1910,8 +1910,8 @@ mit 1000 %).**
   Kennzeichen „nur als Wirken auf das Ziel", und der Plan nimmt ihn ab dem zweiten Cast – mit der Unverwundbarkeit, aber
   ohne den Rest zurückzuhalten (Abschnitt „Die Tankbuster-Tabelle", „Auch ohne Liste und Marker"). Bringt ein
   unsichtbarer Helfer den Treffer, lernt sie ihn, wenn er den Namen des Casts trägt (A454).
-- *Quarantäne:* Sie gilt je Speicher nach dessen Grenze (Regel 7). Über der ganzen Gesundheit ist ein Tankbuster-Wert
-  gültig; sonst bliebe Beispiel 1 auf Dauer tödlich.
+- *Quarantäne:* Ein Tankbuster-Wert über der ganzen Gesundheit ist gültig (Regel 7, Zeile „Ungültiger Wert“); sonst
+  bliebe Beispiel 1 auf Dauer tödlich.
 
 **Sein Beispiel 2: ein One-Shot (1000 %) wird eine harmlose Fläche von 10 %.**
 - *Erster Cast:* Zielt er auf den Tank oder steht ein Tankbuster-Marker auf ihm, nimmt RSR ihn für den alten
@@ -1922,19 +1922,19 @@ mit 1000 %).**
   Marker, plant RSR nicht für ihn.
 - *Die neue Art ist am Einschlag klar erkennbar:* Der Treffer erreicht jedes Mitglied. Die Aktion kommt in die
   Flächenliste („Record enemy AoE actions", ab Werk an, ab vier Mitgliedern), und von da an übergeht jeder
-  Tankbuster-Leser ihren alten Wert (`TankbusterTable.IsPartyWide`) – unter jeder Regel, auch heute. Dieselbe Landung
-  misst die 10 % für die Flächentabelle; ab dem zweiten Cast lässt „Skip mitigation for small area casts" die
-  Gruppenminderung aus, bei gesunder Gruppe. Das ist sein „ein grppenschild ist fast nicht nötig". In der Revision
-  ist die Messung eine der laufenden Version und spart sofort (Regel 4).
+  Tankbuster-Leser ihren alten Wert (`TankbusterTable.IsPartyWide`) – unter jeder Regel, auch ohne Revision. Dieselbe
+  Landung misst die 10 % für die Flächentabelle; ab dem zweiten Cast lässt „Skip mitigation for small area casts" die
+  Gruppenminderung aus, bei gesunder Gruppe. Das ist sein „ein grppenschild ist fast nicht nötig". In der Revision ist
+  die Messung eine der laufenden Version und spart sofort (Regel 4).
 - *Unter Unverwundbarkeit:* Steht der Tank beim Einschlag unter Hallowed Ground oder Superbolide, trägt sein Eintrag
-  keinen Schaden, sondern die Effektart „unverwundbar". Seit A452 zählt er für die Aufnahme als erreicht, und die erste
-  Landung genügt auch dann; bis dahin plante RSR beim zweiten Cast noch einmal das größte Bündel. Unter Holmgang und
-  Living Dead nimmt der Tank Schaden.
-- *Ohne Aufnahme* – weniger als vier Mitglieder, die Option aus, oder der Treffer bleibt auf dem Tank – senkt den
-  alten Wert nur die Revision. Heute nie: Jede bereite Unverwundbarkeit geht auf einen Treffer von 10 %, gerechnet 3 in
-  12 Casts (Unverwundbarkeit jeden vierten Cast zurück, Annahme), dazwischen das größte Bündel. Mit der Zählregel
-  (Regel 5) erst, wenn die neue Version so viele saubere Messungen hat wie die alte: bei 3 alten Messungen 1, bei 10
-  alten weiter 3. Mit dem klaren Abfall (Regel 5b) nach einer Messung: 1 – die erste, unvermeidbare.
+  keinen Schaden, sondern die Effektart „unverwundbar". Er zählt für die Aufnahme als erreicht (A452), und die erste
+  Landung genügt auch dann; sonst plante RSR beim zweiten Cast noch einmal das größte Bündel. Unter Holmgang und Living
+  Dead nimmt der Tank Schaden.
+- *Ohne Aufnahme* – weniger als vier Mitglieder, die Option aus, oder der Treffer bleibt auf dem Tank – senkt den alten
+  Wert nur die Revision. Ohne sie ginge jede bereite Unverwundbarkeit auf einen Treffer von 10 %, gerechnet 3 in 12
+  Casts (Unverwundbarkeit jeden vierten Cast zurück, Annahme), dazwischen das größte Bündel. Mit der Zählregel (Regel 5)
+  allein erst, wenn die neue Version so viele saubere Messungen hat wie die alte: bei 3 alten Messungen 1, bei 10 alten
+  weiter 3. Mit dem klaren Abfall (Regel 5b), gebaut wie Regel 5, nach einer Messung: 1 – die erste, unvermeidbare.
 - *Die Falle der Unverwundbarkeit:* Unter Hallowed Ground und Superbolide liest RSR keinen Betrag; ein Wert, der die
   Unverwundbarkeit zieht, verhindert so seine eigene Widerlegung. Gebrochen wird die Falle von ihrer Abklingzeit: Der
   nächste Cast trifft gemindert und wird gemessen.
@@ -1943,7 +1943,7 @@ mit 1000 %).**
 
 | Am Einschlag erkennbar | woran | Folge | Regel |
 |---|---|---|---|
-| härter als bekannt | ein Treffer über dem Wert | sofort übernommen, auch über der ganzen Gesundheit | Höchstwert (heute und Regel 5) |
+| härter als bekannt | ein Treffer über dem Wert | sofort übernommen, auch über der ganzen Gesundheit | Höchstwert (mit und ohne Revision, Regel 5) |
 | eine neue Art: trifft alle | jedes Mitglied erreicht, auch unter Unverwundbarkeit | Flächenliste, der alte Tankbuster-Wert wird übergangen | Aufnahme (A452) |
 | viel schwächer als ein fester Wert | eine saubere Messung mehr als einen Schadenswurf unter alten, die selbst nicht mehr als einen Wurf streuen | alter Wert widerlegt | 5b |
 | schwächer als ein streuender Wert: *nicht* an einem Einschlag | ein Stack, den einmal nur vier teilten, sieht von acht geteilt klein aus | gesenkt erst nach so vielen sauberen Messungen wie die alten | 5 |
@@ -1959,16 +1959,16 @@ mit der nächsten sauberen Messung bestätigt. Die Erweiterungen gehören dazu, 
 bearbeiten kann: Eine Revision zu viel kostet je Eintrag eine Bestätigung, eine zu wenig ließe ab Stufe 2 einen alten
 Wert Schutz einsparen.
 
-**2. Eintrag.** Je Eintrag zwei Schichten, die laufende und die übernommene, je mit: Revision, höchster Messung, Zahl der
-Messungen, Zahl der sauberen Messungen, niedrigster und höchster sauberer Messung. *Sauber* heißt: ohne Schadensplus am
-Gegner und ohne Verwundbarkeit auf dem Gemessenen – beides verfälscht nach oben und weitet sonst die Streuung, an der
+**2. Eintrag.** Je Eintrag zwei Schichten, die laufende und die übernommene, je mit: Revision, höchster Messung, Zahl
+der Messungen, Zahl der sauberen Messungen, niedrigster und höchster sauberer Messung. *Sauber* heißt: ohne Schadensplus
+am Gegner und ohne Verwundbarkeit auf dem Gemessenen – beides verfälscht nach oben und weitet sonst die Streuung, an der
 Regel 5 die Varianten einer Aktion erkennt. Eine Barriere macht eine Messung nicht unsauber (A449); eine Messung ohne
 Stufensynchronisation wird gar nicht abgelegt (Regel 8). Dazu ein dritter Platz für einen widerlegten Wert (gelöscht
-wird er nicht, nur nicht mehr gelesen) und der Name des Wirkenden (Blattzeile, für die Anzeige). Mehr Schichten
-entstehen nicht: Ein zweiter Versionssprung ohne neue Messung lässt die übernommene Schicht, wie sie ist. Jeder Platz
-kommt mit der Stufe, die ihn liest (Regel 12): die beiden Schichten und die Quarantäne mit Stufe 1, der widerlegte Wert
-mit Stufe 3, der Name mit Stufe 5 – jeweils als zusätzliches Feld, das eine ältere Datei leer liest (Abschnitt „Stufe 1:
-Speicher, Übernahme, Sicherung").
+wird er nicht, nur nicht mehr gelesen) und der Name des Wirkenden (Blattzeile, für die Anzeige; den Aktionsspeichern,
+deren Schlüssel die Aktion ist, fehlt er, Abschnitt „Stufe 5: Anzeige (Regel 10)“). Mehr Schichten entstehen nicht: Ein
+zweiter Versionssprung ohne neue Messung lässt die übernommene Schicht, wie sie ist. Jeder Platz kommt mit der Stufe,
+die ihn liest (Regel 12): die beiden Schichten und die Quarantäne mit Stufe 1, der widerlegte Wert mit Stufe 3 – jeweils
+als zusätzliches Feld, das eine ältere Datei leer liest (Abschnitt „Stufe 1: Speicher, Übernahme, Sicherung").
 
 **3. Zustände.** *Übernommen:* Messungen nur aus einer früheren Revision. *Bestätigt:* mindestens eine saubere Messung in
 der laufenden Revision. *Gesenkt:* die übernommene Schicht widerlegt (Regeln 5 und 5b). *Quarantäne:* ein ungültiger
@@ -2054,8 +2054,9 @@ einer Erhöhung schützt der erste Cast.
 - *Marker ohne Treffer:* gilt bis zur nächsten Beobachtung in der laufenden Revision wieder als Tankbuster. Preis: eine
   Abwehr je Marker und Version.
 - *Resistente Gegnerart, Schlafgrenze:* ein Versuch je Art und Version, aber nur, wo kein Heilen fällig ist und niemand
-  in Gefährdungsklasse 1 steht – der Schlaf steht in der GCD-Folge vor der Heilung, und ein Versuch auf eine
-  wahrscheinlich noch immune Art darf keinen Heil-GCD kosten. Widerstand bestätigt, ein gelandeter Schlaf widerlegt.
+  in Gefährdungsklasse 1 steht – der Schlaf steht in der GCD-Folge vor der Heilung (`CustomRotation_GCD`, nach Notfall
+  und Unterbrechung), und ein Versuch auf eine wahrscheinlich noch immune Art darf keinen Heil-GCD kosten. Widerstand
+  bestätigt, ein gelandeter Schlaf widerlegt.
 - *Schlaf stoppt es nicht* (`IsUnstoppable`): übernommen gilt die Aktion als stoppbar, unter denselben Bedingungen.
 - *Pyretisch-Wirken:* hält weiter Zauber zurück. Widerlegt erst, wenn die laufende Revision das Wirken öfter auf einem
   getroffenen Mitglied ohne den Status landen sah, als die übernommene es mit ihm sah, mindestens zweimal, und nie mit
@@ -2070,7 +2071,7 @@ einer Erhöhung schützt der erste Cast.
 |---|---|
 | Spielversion nicht lesbar (Feld verschoben, Client nicht bereit) | Kein Eintrag gilt einsparend als bestätigt; keine laufende Schicht wird verschoben, Messungen gehen in die übernommene – sie schützen und bestätigen nichts; Zeile im Protokoll und im Speicherstand; Versuch bei jeder Messung |
 | Spielversion nicht lesbar, Schlafsperre (Stufe 4, 4b) | Die übernommene Sperre hält, kein Versuch – die eine Ausnahme vom schützenden Zustand: Der Versuch je Spielversion, mit dem seine Vorgabe „wo Schlaf nicht wirkt, soll er nicht immer wieder versucht werden" gewahrt bleibt (Stufe 4b), lässt sich ohne Version nicht zählen; ein Versuch bei jeder Messung wäre ein Versuch je Kampf. Unlesbar ist die Version nur vor dem Login (A475), wo kein Kampf und kein Schlaf fällt |
-| Inhalt ohne Synchronisationsstufe im Blatt (offene Welt) | gilt als synchron, wie vor A452; Stufe des Spielers und Blatt sind sonst immer lesbar |
+| Inhalt ohne Synchronisationsstufe im Blatt (offene Welt) | gilt als synchron, die Messung wird abgelegt; Stufe des Spielers und Blatt sind sonst immer lesbar |
 | Datei unlesbar | letzte rückgelesene Sicherung (`.bak`, geschrieben nach jedem bestätigten Speichern); erst wenn auch sie fehlt, leer – „nichts gelernt"; die unlesbare bleibt als `.corrupt`. Fehlt die Datei, gilt das: Er hat sie gelöscht, und die Sicherung bringt sie nicht zurück |
 | Erster Start mit dem neuen Format | neues Format in neuer Datei; die alte schreibt RSR auf dem bisherigen Weg weiter, als Höchstwert aller gültigen Messungen; das neue Format wird beim ersten Speichern zurückgelesen; misslingt es, bleibt die alte vollständig |
 | Ältere RSR-Fassung nach der neuen | liest die alte Datei mit allem Gelernten; was sie dazulernt, übernimmt die neue beim nächsten Start nur als übernommene Schicht, also nur schützend |
@@ -2085,69 +2086,78 @@ Synchronisation, ein Drittel kleiner (Annahme): 8,3 % falsch ausgelassener Schut
 neuen Aktion, ohne Ablage 0 %. Entschieden nach seiner Spielweise: Nicht abgelegt wird sie, nicht nur einsparend
 übergangen – ihr einziger Nutzen wäre ein Wert, den der erste synchronisierte Treffer ohnehin liefert, und eine
 Kennzeichnung je Messung kostete Format. Gebaut unabhängig von der Revision, in allen drei Speichern, die eine Größe
-lernen (Abschnitt „Die Tankbuster-Tabelle", „Ohne Stufensynchronisation"); ebenso eine Gruppe ohne Beschränkung bei
-gleicher Stufe, erkannt an der Inhaltssuche (A466).
+lernen (Abschnitte „Die Tankbuster-Tabelle" und „Ohne Stufensynchronisation: nicht abgelegt“); ebenso eine Gruppe ohne
+Beschränkung bei gleicher Stufe, erkannt an der Inhaltssuche (A466).
 
 **9. Messmittel im Code.** Jeder Übergang – übernommen, bestätigt, gesenkt, Quarantäne, Versuch auf eine Sperre – eine
 Zeile im `DefenseTrace.log`; die Kopfzeile zählt je Speicher die Zustände. Die Regel steuert sich selbst; sie wartet auf
 keine Ablesung.
 
 **10. Anzeige: ja; Bearbeiten: nein.** Im Listenfenster neben Upstreams Listen je Speicher eine Tabelle: Aktion im
-Client-Namen, Wirkender, Gebiet, Wert (Anteil der Maximalgesundheit, Treffer je Serie, Status, Schlafergebnis), Zustand
-mit Revision und Zahl der sauberen Messungen, bei einem Tankbuster-Eintrag, den die Flächenliste übergeht, „jetzt
-Fläche". Suche und Kopieren wie Upstreams Listen; gezeichnet nur die sichtbaren Zeilen (ImGui-Clipper), Blattnamen
-zwischengespeichert, kein Schreiben aus der Oberfläche. Ergebnis seiner Prüffrage, ob Anzeige und Bearbeitung sinnvoll
-sind: Die Anzeige ja – er testet, und ohne sie sieht er nicht, warum RSR eine Aktion mindert oder auslässt. Die
-Bearbeitung nein, seine Vorgabe A173 bleibt: Den Anlass, für den er die Datei von Hand löscht – ein Patch –, deckt die
-Revision selbst. Entfernen nähme bei Pyretisch, Serie und DoT Schutz weg, ein zu niedrig eingetippter Flächen- oder
-Tankbusterwert ebenso, ohne dass eine Beobachtung ihn widerlegt hätte; ein Knopf „erneut prüfen" fügte nur Schutz
-hinzu, hat aber keinen Fall, den die Revision nicht schon abdeckt, und wäre eine Funktion ohne Bedarf.
+Client-Namen, Wirkender, Gebiet (den Aktionsspeichern fehlen beide, Abschnitt „Stufe 5: Anzeige (Regel 10)“), Wert
+(Anteil der Maximalgesundheit, Treffer je Serie, Status, Schlafergebnis), Zustand mit Revision und Zahl der sauberen
+Messungen, bei einem Tankbuster-Eintrag, den die Flächenliste übergeht, „jetzt Fläche". Suche und Kopieren wie Upstreams
+Listen; gezeichnet nur die sichtbaren Zeilen (ImGui-Clipper), Blattnamen zwischengespeichert, kein Schreiben aus der
+Oberfläche. Ergebnis seiner Prüffrage, ob Anzeige und Bearbeitung sinnvoll sind: Die Anzeige ja – er testet, und ohne
+sie sieht er nicht, warum RSR eine Aktion mindert oder auslässt. Die Bearbeitung nein, seine Vorgabe A173 bleibt: Den
+Anlass, für den er die Datei von Hand löscht – ein Patch –, deckt die Revision selbst. Entfernen nähme bei Pyretisch,
+Serie und DoT Schutz weg, ein zu niedrig eingetippter Flächen- oder Tankbusterwert ebenso, ohne dass eine Beobachtung
+ihn widerlegt hätte; ein Knopf „erneut prüfen" fügte nur Schutz hinzu, hat aber keinen Fall, den die Revision nicht
+schon abdeckt, und wäre eine Funktion ohne Bedarf.
 
-**11. Prüfmittel.** Das Modell in der CI (läuft, wenn es sich ändert). Ein Prüfskript nach dem Muster von
-`check_emergency_heal_threat.py`: Jeder einsparende Leser geht über den Zugriff „bestätigt", jeder schützende über
-„angewandt"; ein direkter Zugriff auf den Speicher außerhalb davon ist ein Befund. Die Invarianten aus Regel 7 im Code,
-geprüft bei jedem Speichern.
+**11. Prüfmittel.** Die Modelle (`learned_revision_model.py`, `learned_store_model.py`, `learned_oldfile_model.py`)
+laufen in der CI, wenn sie sich ändern. Welche Stellen die Tabellen lesen und dass jeder sparende Leser „bestätigt"
+fragt, hält `check_learned_readers.py` (Abschnitt „Stufe 2: Regel 4 für Fläche und Tankbuster“, „Prüfmittel“). Die
+Invarianten aus Regel 7 prüft der Code bei jedem Speichern.
 
 **12. Bauabfolge, jede Stufe rückbaubar.** (0) Die drei Defekte aus seinen Prüffällen – ungelisteter Tankbuster,
-Aufnahme unter Unverwundbarkeit, Messung ohne Synchronisation –: unabhängig von der Revision, gebaut (A452). (1) Format, Übernahme der alten Dateien, Sicherung, Quarantäne, Invarianten – ohne
-Verhaltensänderung, die alte Datei bleibt (Abschnitt „Stufe 1: Speicher, Übernahme, Sicherung"). (2) Regel 4 für Fläche
-und Tankbuster – gebaut (A481, Abschnitt „Stufe 2"). (3) Regeln 5 und 5b – gebaut (A492, Abschnitt „Stufe 3"). (4) Sperren nach Regel 6 – gebaut (A493, A494, Abschnitt „Stufe 4"). (5) Anzeige – gebaut (A496, Abschnitt „Stufe 5"). (6) Senken der nur schützend gelesenen Speicher – gebaut (A1047, Abschnitt „Stufe 6"). (7) Gelernte Listen außerhalb der Schadenstabellen – gebaut (A1050, Abschnitt „Stufe 7"). Rückbau
-einer Stufe: ihr Messverfahren zurück; die Werte bleiben in beiden Dateien.
+Aufnahme unter Unverwundbarkeit, Messung ohne Synchronisation –: unabhängig von der Revision, gebaut (A452). (1) Format,
+Übernahme der alten Dateien, Sicherung, Quarantäne, Invarianten – ohne Verhaltensänderung, die alte Datei bleibt; gebaut
+(A456, Abschnitt „Stufe 1: Speicher, Übernahme, Sicherung“). (2) Regel 4 für Fläche und Tankbuster – gebaut (A481,
+Abschnitt „Stufe 2: Regel 4 für Fläche und Tankbuster“). (3) Regeln 5 und 5b – gebaut (A492, Abschnitt
+„Stufe 3: Senken nach Regel 5, 5b und gleichbleibendem Abfall“). (4) Sperren nach Regel 6 – gebaut (A493, A494,
+Abschnitt „Stufe 4: Sperren nach Regel 6“). (5) Anzeige – gebaut ohne Wirkenden und Gebiet je Aktion (A496, Abschnitt
+„Stufe 5: Anzeige (Regel 10)“). (6) Senken der nur schützend gelesenen Speicher – gebaut (A1047, Abschnitt
+„Stufe 6: Senken der nur schützend gelesenen Speicher“). (7) Gelernte Listen außerhalb der Schadenstabellen – gebaut
+(A1050, Abschnitt „Stufe 7: Gelernte Listen außerhalb der Schadenstabellen“). Rückbau einer Stufe: ihr Messverfahren
+zurück; die Werte bleiben in beiden Dateien.
 
-### Stufe 1: Speicher, Übernahme, Sicherung (gebaut)
+### Stufe 1: Speicher, Übernahme, Sicherung
 
-**Im Kampf ändert Stufe 1 nichts:** Jeder Leser bekommt denselben Wert wie vorher. Sie legt ab ihrem Einbau jede Messung
-unter ihrer Spielversion ab, sodass nach dem nächsten Patch feststeht, was die neue Version schon bestätigt hat – die
-Grundlage von Stufe 2 –, und sie prüft den Speicherweg, bevor eine Abwehr von ihm abhängt. Schon jetzt wirkt die
-Sicherung: Eine unlesbare Datei startet heute leer, und jede Aktion gilt in dieser Sitzung als unbewertet – Minderung auf
-jede Fläche, kein Tankbuster gemessen, Schlafwissen weg; mit der Sicherung gilt der letzte gespeicherte Stand.
+**Im Kampf ändert Stufe 1 an den gelesenen Werten nichts:** Jeder Leser bekommt den Höchstwert aller gültigen Messungen,
+wie ohne Schichten. Sie legt jede Messung unter ihrer Spielversion ab, sodass nach dem nächsten Patch feststeht, was die
+neue Version schon bestätigt hat – die Grundlage von Stufe 2 –, und sie prüft den Speicherweg, bevor eine Abwehr von ihm
+abhängt. Die Sicherung wirkt im Kampf: Ohne sie startete eine unlesbare Datei leer, und jede Aktion gälte in dieser
+Sitzung als unbewertet – Minderung auf jede Fläche, kein Tankbuster gemessen, Schlafwissen weg; mit ihr gilt der letzte
+gespeicherte Stand.
 
 **Umfang.** Schichten bekommen die Speicher, deren Werte die Stufen 2 und 3 einsparend lesen: die Flächentabelle
 (`HostileCastingAreaPotential`), die Tankbuster-Tabelle (`TankbusterPotential`) und die Tabelle der gezielten Treffer
 auf Nicht-Tanks (`AimedHitPotential`, A540). Die Sperrspeicher (Schlaf, Pyretisch, Marker ohne Treffer) bekommen statt
 Schichten mit Stufe 4 einen Nebenspeicher mit der Spielversion je Sperre, weil erst Regel 6 festlegt, was dort eine
-Beobachtung ist (Abschnitt „Stufe 4"); die nur schützend gelesenen (Serie, Dauer der Flächenserie, DoT, Markertreffer)
-mit der Regel, die sie einmal senkt – bis dahin gelten sie wie heute. Serie, Pause der Serie und Dauer der Flächenserie
-haben sie seit Stufe 6 (A1047), der Markertreffer den gleichbleibenden Abfall am Eintrag (A1048). Der DoT hat sie seit
-A1043: die erste Messung einer neuen Version beginnt seine laufenden Werte (Konzept 08, „Aufbau von H1 mit Lernen“,
-Punkt „Spielversion“), weil dort ein zu niedriger Wert nur den Vorlauf vor dem ersten Tick kostet. Das kostet nichts:
-Ein Speicher, der seine Schichten später bekommt, übernimmt seine Werte dann als übernommen, und übernommen ist der
-schützende Zustand; der Preis ist eine Bestätigung je Eintrag mehr. Die Sicherung bekommen alle gelernten Speicher mit
-dem Speicherweg `LearnedFile`; die Marker- und Sperrspeicher (`LocalFile`) mit Stufe 4. `AreaPotentialUnmitigated`
-bleibt ohne Schichten: Es sagt, wie ein Wert gemessen wurde, nicht, was das Spiel tut, und ein Patch ändert daran
-nichts.
+Beobachtung ist (Abschnitt „Stufe 4: Sperren nach Regel 6“); die nur schützend gelesenen mit der Regel, die sie senkt:
+Serie, Pause der Serie und Dauer der Flächenserie mit Stufe 6 (A1047), der Markertreffer den gleichbleibenden Abfall am
+Eintrag (A1048), der DoT eine neue laufende Messreihe mit der ersten Messung einer neuen Version (A1043; Konzept 08,
+„Aufbau von H1 mit Lernen“, Punkt „Spielversion“), weil dort ein zu niedriger Wert nur den Vorlauf vor dem ersten Tick
+kostet. Dass ein Speicher seine Schichten mit einer späteren Stufe bekommt, kostet kein Leben: Er übernimmt seine Werte
+dann als übernommen, und übernommen ist der schützende Zustand; der Preis ist eine Bestätigung je Eintrag mehr. Die
+Sicherung bekommen alle gelernten Speicher mit dem Speicherweg `LearnedFile`; die Marker- und Sperrspeicher
+(`LocalFile`) mit Stufe 4. `AreaPotentialUnmitigated` bleibt ohne Schichten: Es sagt, wie ein Wert gemessen wurde,
+nicht, was das Spiel tut, und ein Patch ändert daran nichts.
 
-**Dateien.** Je Speicher mit Schichten eine neue Datei `<Name>.rev.json`. Die alte `<Name>.json` schreibt RSR auf dem
-bisherigen Weg weiter: als Höchstwert aller gültigen Messungen, zusammengeführt mit ihrem Inhalt, zurückgelesen. Eine
+**Dateien.** Je Speicher mit Schichten eine neue Datei `<Name>.rev.json`. Die alte `<Name>.json` schreibt RSR auf ihrem
+eigenen Weg weiter: als Höchstwert aller gültigen Messungen, zusammengeführt mit ihrem Inhalt, zurückgelesen. Eine
 ältere RSR-Fassung findet darin alles Gelernte; fallen die neue Datei und ihre Sicherung aus, ist die alte der zweite
 Bestand. Ihr Schreibweg nimmt nur Höheres auf, ein Fehler im neuen Weg kann sie also heben, nicht senken. Zurücksetzen
 von Hand heißt deshalb: beide Dateien des Speichers löschen; eine allein stellt die andere wieder her.
 
-**Format.** `{"Format": 1, "Entries": {"<Id>": {"Current": …, "Inherited": …, "Quarantined": …}}}`, ein fehlender Platz
-ist leer. Jede Schicht: `Game` (Spielversion), `Method` (Messverfahren), `Value` (der Wert in der Form der alten
-Datei), `Count` (Messungen), `Clean` (saubere Messungen), `Low` und `High` (niedrigste und höchste saubere, bedeutsam
-erst ab einer sauberen). Die Plätze späterer Stufen kommen als zusätzliche Felder (Regel 2); `Format` steigt nur, wenn
-eine Datei mit dem neuen Feld von einer älteren Fassung falsch gelesen würde.
+**Format.** Je Eintrag unter seiner Id die Plätze laufende Schicht (`Current`), übernommene Schicht (`Inherited`),
+widerlegter Wert und Quarantäne (`Quarantined`); ein fehlender Platz ist leer. Die Datei trägt Format 2, das den
+widerlegten Platz einschließt (Abschnitt „Stufe 3: Senken nach Regel 5, 5b und gleichbleibendem Abfall“, Punkt *Format
+2*). Jede Schicht: `Game` (Spielversion), `Method` (Messverfahren), `Value` (der Wert in der Form der alten Datei),
+`Count` (Messungen), `Clean` (saubere Messungen), `Low` und `High` (niedrigste und höchste saubere, bedeutsam erst ab
+einer sauberen). Die Plätze späterer Stufen kommen als zusätzliche Felder (Regel 2); `Format` steigt nur, wenn eine
+Datei mit dem neuen Feld von einer älteren Fassung falsch gelesen würde.
 
 **Revision.** Spielversion: der Text aus `GameVersionString` und den Erweiterungen aus `ExVersions` (Heavensward bis
 Dawntrail und folgende), verbunden; lesbar nur, wenn der Hauptteil aus Ziffern und Punkten besteht. Das schließt ein
@@ -2161,19 +2171,19 @@ Verfahren 0).
 jede Messung, die er ablegen würde, mit ihrem Wert und ob sie sauber ist; Höchstwert und Zählung führt der Speicher.
 Ohne das bliebe nach einem Patch jede unveränderte Aktion übernommen, bis ein Treffer ihren alten Höchstwert überböte.
 - *Fläche:* jede Landung, die einen Anteil über 0 misst, und die Bewertung 0 einer Aktion ohne Wert (A366) – dieselben
-  Bedingungen wie bisher, ohne „nur höher". Sauber: der Wirkende ohne Schadensplus und kein gemessenes Mitglied mit
-  Verwundbarkeit; die Minderung, die `MitigationFactor` herausrechnet, kennt beide nicht. Eine Verwundbarkeit, die erst
-  der Treffer legt, macht die Messung unsauber, wo sie beim Eintreffen schon steht – das zählt eine saubere zu wenig: In
-  der laufenden Schicht hemmt das Regel 5, nach dem nächsten Versionssprung in der übernommenen lockert es sie (eine
-  Widerlegung braucht dann eine saubere Messung weniger); tritt es bei einer Aktion in jeder Version gleich auf, heben
-  sich beide auf. Die Bewertung 0 einer schadenlosen Aktion ist eine saubere Messung von 0 – anders als ein
-  Tankbuster-Treffer, den eine Unverwundbarkeit aufhielt („Null zählt nicht") –, und sie kommt nur als erste: Folgt ihr
-  doch Schaden, weitet sie die Streuung und hemmt die Senkung. Einheit ist die Landung, bei einer Serie (A349) also die
-  laufende Summe: Teilsummen weiten `Low`
-  und erhöhen `Count`: In der übernommenen Schicht hemmt das die Senkung (5b greift nie, Regel 5 verlangt mehr
-  Landungen); in der laufenden erfüllt es Zahl und Streuung von Regel 5 früher, und die Senkung hält dann nur noch deren
-  dritte Bedingung, der Höchstwert – die volle Summe – um mehr als einen Wurf unter dem alten. Stufe 3 behält die Landung als Einheit (A492,
-  Abschnitt „Stufe 3", Lagen).
+  Bedingungen wie für die alte Datei, ohne „nur höher". Sauber: der Wirkende ohne Schadensplus und kein gemessenes
+  Mitglied mit Verwundbarkeit; die Minderung, die `MitigationFactor` herausrechnet, kennt beide nicht. Eine
+  Verwundbarkeit, die erst der Treffer legt, macht die Messung unsauber, wo sie beim Eintreffen schon steht – das zählt
+  eine saubere zu wenig: In der laufenden Schicht hemmt das Regel 5, nach dem nächsten Versionssprung in der
+  übernommenen lockert es sie (eine Widerlegung braucht dann eine saubere Messung weniger); tritt es bei einer Aktion in
+  jeder Version gleich auf, heben sich beide auf. Die Bewertung 0 einer schadenlosen Aktion ist eine saubere Messung von
+  0 – anders als ein Tankbuster-Treffer, den eine Unverwundbarkeit aufhielt („Null zählt nicht") –, und sie kommt nur
+  als erste: Folgt ihr doch Schaden, weitet sie die Streuung und hemmt die Senkung. Einheit ist die Landung, bei einer
+  Serie (A349) also die laufende Summe: Teilsummen weiten `Low` und erhöhen `Count`: In der übernommenen Schicht hemmt
+  das die Senkung (5b greift nie, Regel 5 verlangt mehr Landungen); in der laufenden erfüllt es Zahl und Streuung von
+  Regel 5 früher, und die Senkung hält dann nur noch deren dritte Bedingung, der Höchstwert – die volle Summe – um mehr
+  als einen Wurf unter dem alten. Stufe 3 behält die Landung als Einheit (A492, Abschnitt
+  „Stufe 3: Senken nach Regel 5, 5b und gleichbleibendem Abfall“, Lagen).
 - *Tankbuster:* jede abgelegte Serie (A454) mit ihrer Summe, ihrer Dauer und „nur als Wirken auf das Ziel". Sauber, wenn
   sie nicht unter einer Verwundbarkeit lag; eine unter Schadensplus wird gar nicht abgelegt. `Low` und `High` aus der
   Summe.
@@ -2183,9 +2193,10 @@ Ohne das bliebe nach einem Patch jede unveränderte Aktion übernommen, bis ein 
 niedrigere, `High` das höhere; die übernommene trägt danach die jüngere Revision. Beim Laden für jeden Eintrag, sonst bei
 jeder Berührung und vor jedem Speichern. Ein Versionssprung ohne Messung dazwischen ändert die übernommene Schicht nicht.
 
-**Spielversion nicht lesbar.** Kein Übergang, und jede Messung geht in die übernommene Schicht: Sie schützt sofort,
-bestätigt nichts und schiebt keine laufende Schicht beiseite, die vielleicht doch zur laufenden Version gehört. Gelesen
-wird bei jeder Messung erneut; wird die Version lesbar, gilt von da an der Übergang.
+**Spielversion nicht lesbar.** Was dann gilt, legt Regel 7 fest (Zeile „Spielversion nicht lesbar"): kein Übergang, jede
+Messung in die übernommene Schicht, erneut gelesen bei jeder Messung; wird die Version lesbar, gilt von da an der
+Übergang. Die übernommene Schicht, weil sie sofort schützt, nichts bestätigt und keine laufende Schicht beiseiteschiebt,
+die vielleicht doch zur laufenden Version gehört.
 
 **Übernahme der alten Datei.** Beim Laden geht jeder Eintrag der alten Datei, der dem Bestand etwas hinzufügt – kein
 Platz kennt ihn, oder sein Wert hebt das Höhere aus allen Plätzen –, in die übernommene Schicht, als eine saubere
@@ -2193,32 +2204,30 @@ Messung ohne Streuung (`Low` = `High` = Wert, Regel 5). Beim ersten Start sind d
 Fassung dazwischen gelernt hat. Der eigene Schreibweg fügt der alten Datei nichts hinzu, was der Bestand nicht kennt –
 die Übernahme wiederholt sich also nicht und zählt nichts doppelt.
 
-**Quarantäne.** Ungültig ist: nicht endlich oder negativ; in der Flächentabelle zudem über der ganzen Gesundheit (A298,
-bisher beim Laden ausgelassen und aus der alten Datei entfernt). In der Tankbuster-Tabelle gilt das für jede Zahl des
-Werts. Ein ungültiger Wert – aus einer Datei oder einer Messung – geht auf den Platz `Quarantined` (letzter Wert,
-Zählung), wird nicht gelesen und in der Kopfzeile gezählt. Die alte Datei lässt ihn aus, wie bisher einen Flächenwert
-über der ganzen Gesundheit.
+**Quarantäne.** Was ungültig ist, legt Regel 7 fest (Zeile „Ungültiger Wert"); in der Tankbuster-Tabelle gilt die Grenze
+für jede Zahl des Werts. Ein ungültiger Wert – aus einer Datei oder einer Messung – geht auf den Platz `Quarantined`
+(letzter Wert, Zählung), wird nicht gelesen und in der Kopfzeile gezählt. Die alte Datei lässt ihn aus (A298).
 
-**Was die Leser sehen.** Die bisherigen Tabellen bleiben die einzige Leseschnittstelle; ihr Wert je Eintrag ist das
-Höhere aus laufender und übernommener Schicht, also der Höchstwert aller gültigen Messungen wie bisher. Kein Schreiber
-schreibt sie mehr selbst: Jeder meldet seine Messung dem Speicher, und der setzt den Wert. Zwei Quellen, die
-auseinanderlaufen können, gibt es damit nicht; ein Prüfskript hält in der CI fest, dass keine Stelle außerhalb des
-Speichers in die beiden Tabellen schreibt, und ein Tankbuster-Wert lässt sich nach seinem Anlegen nicht mehr ändern –
-die Schichten, ihre Sicherung und die Tabelle teilen ihn.
+**Was die Leser sehen.** Die Tabellen der Leser sind die einzige Leseschnittstelle; ihr Wert je Eintrag ist das Höhere
+aus laufender und übernommener Schicht, nach einer Senkung die laufende (Regel 4), also der Höchstwert aller gültigen,
+nicht widerlegten Messungen. Kein Schreiber schreibt sie selbst: Jeder meldet seine Messung dem Speicher, und der setzt
+den Wert. Zwei Quellen, die auseinanderlaufen können, gibt es damit nicht; ein Prüfskript hält in der CI fest, dass
+keine Stelle außerhalb des Speichers in die beiden Tabellen schreibt, und ein Tankbuster-Wert lässt sich nach seinem
+Anlegen nicht mehr ändern – die Schichten, ihre Sicherung und die Tabelle teilen ihn.
 
-**Speichern.** Wie bisher: nur nach vollendetem Laden, zusammengeführt mit der Datei, über eine temporäre Datei,
-zurückgelesen, einer zur Zeit. Zusammengeführt wird nach dem Übergang beider Seiten, je Platz: gleiche Revision – der
-höhere Wert, je Zählung die höhere, denn beide Seiten stammen aus derselben Geschichte, und eine Summe zählte doppelt;
-verschiedene Revision in der übernommenen Schicht – Werte nach der Höchstwertregel, Zählungen addiert, denn eine Zählung
-zu viel in der übernommenen hemmt Regel 5 nur, eine zu wenig lockerte sie. Danach die Invarianten gegen die Datei vor
-dem Schreiben: Kein Eintrag fehlt, kein belegter Platz ist leer, das Höhere aus allen Plätzen sinkt nicht, die Summe der
+**Speichern.** Nur nach vollendetem Laden, zusammengeführt mit der Datei, über eine temporäre Datei, zurückgelesen,
+einer zur Zeit. Zusammengeführt wird nach dem Übergang beider Seiten, je Platz: gleiche Revision – der höhere Wert, je
+Zählung die höhere, denn beide Seiten stammen aus derselben Geschichte, und eine Summe zählte doppelt; verschiedene
+Revision in der übernommenen Schicht – Werte nach der Höchstwertregel, Zählungen addiert, denn eine Zählung zu viel in
+der übernommenen hemmt Regel 5 nur, eine zu wenig lockerte sie. Danach die Invarianten gegen die Datei vor dem
+Schreiben: Kein Eintrag fehlt, kein belegter Platz ist leer, das Höhere aus allen Plätzen sinkt nicht, die Summe der
 Zählungen sinkt nicht. Verletzt eine davon, wird nicht geschrieben (Regel 7). Nach einem Schreiben, dessen Rücklesen
 dieselbe Zahl Einträge ergab, eine Kopie als `<Datei>.bak`.
 
-**Laden.** Lesbare Datei – sie. Vorhanden, aber unlesbar – zur Seite als `.corrupt`, dann die `.bak`, erst ohne sie
-leer. Fehlt die Datei, gilt das, die `.bak` bleibt ungelesen: Er hat sie gelöscht. Danach die Übernahme der alten Datei,
-der Übergang, die Quarantäne, zuletzt die Tabellen für die Leser. Für die alten Dateien aller `LearnedFile`-Speicher gilt
-dieselbe Regel für `.corrupt` und `.bak`.
+**Laden.** Welche Datei gilt – die lesbare, sonst nach `.corrupt` die Sicherung `.bak`, bei fehlender Datei keine –,
+legt Regel 7 fest (Zeile „Datei unlesbar"). Danach die Übernahme der alten Datei, der Übergang, die Quarantäne, zuletzt
+die Tabellen für die Leser. Für die alten Dateien aller `LearnedFile`-Speicher gilt dieselbe Regel für `.corrupt` und
+`.bak`.
 
 **Protokoll.** Die Kopfzeile des `DefenseTrace.log` nennt je Speicher mit Schichten die Spielversion, die Einträge mit
 laufender Schicht, die nur übernommenen, die in Quarantäne und den Ausgang des Ladens samt Übergängen. Eine Zeile je
@@ -2230,14 +2239,14 @@ Patch wären es Hunderte Zeilen.
 durchgehend geschrieben wurde.
 
 **Prüfmittel.** `learned_store_model.py` spielt zufällige Folgen von Messungen, Speichern, Laden, Versionssprüngen,
-unlesbaren Versionen und Dateien, gelöschten Dateien und Läufen einer älteren Fassung und hält: Der gelesene Wert ist der
-Höchstwert aller gültigen Messungen (keine Verhaltensänderung); keine Messung geht verloren oder zählt doppelt; die
+unlesbaren Versionen und Dateien, gelöschten Dateien und Läufen einer älteren Fassung und hält: Der gelesene Wert ist
+der Höchstwert aller gültigen Messungen (keine Verhaltensänderung); keine Messung geht verloren oder zählt doppelt; die
 laufende Schicht enthält genau die Messungen der laufenden Revision; ein gelöschter Speicher bleibt gelöscht; ein
-ungültiger Wert wird nie gelesen. Sein Selbsttest baut die Fehler ein, gegen die die Regeln gebaut sind, und jeder
-wird erkannt. Nicht gedeckt ist eine alte Datei, die zuletzt eine ältere Fassung schrieb: Sie legt keine Sicherung an,
-und was nur sie hielt, geht mit ihr verloren wie heute. Den Code selbst spielt `revision_harness/run.sh` außerhalb
-des Spiels durch dieselben Läufe, samt einem JSON-Rundlauf des Tankbuster-Formats und eingebauten Fehlern als
-Selbsttest; nicht in der CI, deren Prüfrechner weder .NET noch Dalamud hat.
+ungültiger Wert wird nie gelesen. Sein Selbsttest baut die Fehler ein, gegen die die Regeln gebaut sind, und jeder wird
+erkannt. Nicht gedeckt ist eine alte Datei, die zuletzt eine ältere Fassung schrieb: Sie legt keine Sicherung an, und
+was nur sie hielt, geht mit ihr verloren. Den Code selbst spielt `revision_harness/run.sh` außerhalb des Spiels durch
+dieselben Läufe, samt einem JSON-Rundlauf des Tankbuster-Formats und eingebauten Fehlern als Selbsttest; nicht in der
+CI, deren Prüfrechner weder .NET noch Dalamud hat.
 
 **Im Spiel belegt** (sein Upload vom 01.11.2026, Builds d8451be59 und 124fdcb17, A475): Die Spielversion ist lesbar,
 sobald er eingeloggt ist; in den Kopfzeilen von Sitzungen, die vor dem Login laden, steht „NOT READABLE", und Messungen
@@ -2297,7 +2306,7 @@ erneut, solange sie fehlt. Ein Eintrag ohne laufende Schicht – nur aus der alt
 ist übernommen.
 
 **Die Leser, je nach Richtung** (alle Stellen, die eine der Tabellen lesen, A481; die Tabelle gezielter Treffer auf
-Nicht-Tanks seit A540):
+Nicht-Tanks: A540):
 
 | Leser | Richtung | übernommen, unbestätigt |
 |---|---|---|
@@ -2329,12 +2338,11 @@ bestätigt, wenn diese Version eine saubere Messung von ihm hat, und eine sauber
 der schon eine unsaubere Messung als Bestätigung nimmt, fällt im Selbsttest auf.
 
 **Lagen.**
-- *Erster Start mit Stufe 2:* Bestätigt ist, was seit Stufe 1 in der laufenden Version sauber gemessen wurde (im Upload vom
-  01.11.2026 hatten zwölf Flächen- und vier Tankbuster-Einträge eine laufende Schicht, bestätigt davon die mit einer
-  sauberen Messung; wie viele, ist nicht gezählt); alles aus der alten Datei ist übernommen, bis es wieder
-  landet. Das ist der Preis aus Stufe 1, „eine Bestätigung je Eintrag mehr".
-- *Patch oder Hotfix:* Jeder Eintrag ist übernommen, bis er wieder landet; das Beispiel „Hotfix ohne Änderung" kostet je
-  kleinem Raidwide einmal eine Gruppenminderung.
+- *Nach dem Wechsel auf eine Fassung mit Stufe 2:* Bestätigt ist, was seit Stufe 1 in der laufenden Version sauber
+  gemessen wurde; alles aus der alten Datei ist übernommen, bis es wieder landet. Das ist der Preis aus Stufe 1,
+  „eine Bestätigung je Eintrag mehr".
+- *Patch oder Hotfix:* Jeder Eintrag ist übernommen, bis er wieder landet; das Beispiel „Hotfix ohne Änderung"
+  (Abschnitt „Seine Entscheidung: asymmetrisch“) kostet je kleinem Raidwide einmal eine Gruppenminderung.
 - *Ohne Stufensynchronisation* wird nichts abgelegt (Regel 8), also auch nichts bestätigt: In übersynchronisiertem Inhalt
   bleibt ein übernommener Wert unbestätigt und spart nicht.
 - *Unsaubere Landungen* (Schadensplus am Gegner, Verwundbarkeit) bestätigen nicht; ein Gegner, der stets mit Schadensplus
@@ -2403,10 +2411,10 @@ Einträge.
 - Der angezeigte Wert ist der Höchstwert der nicht widerlegten Messungen.
 - Keine Messung geht verloren, die widerlegten mitgezählt.
 - Ein widerlegter Wert kommt nie aus der alten Datei zurück.
-- Vier neue Mutanten muss der Selbsttest fangen: ein Laden, das den widerlegten Platz übersieht; eine Invariante, die ihn
-  übersieht; ein Zusammenlegen, das ihn zurückholt; eine alte Datei, die nur schreibt, was die Leser sehen.
-- Ein Eintrag wird in den Läufen von einem Patch abgeschwächt, damit Widerlegungen überhaupt vorkommen (300 Läufe, rund
-  250 Widerlegungen).
+- Vier Mutanten zum widerlegten Platz muss der Selbsttest fangen: ein Laden, das den widerlegten Platz übersieht; eine
+  Invariante, die ihn übersieht; ein Zusammenlegen, das ihn zurückholt; eine alte Datei, die nur schreibt, was die Leser
+  sehen.
+- Ein Eintrag wird in den Läufen von einem Patch abgeschwächt, damit Widerlegungen überhaupt vorkommen.
 
 **Lagen.**
 - *Kein Patch:* Ein unveränderter fester Treffer streut nur im Wurf und wird nie gesenkt. Ein unveränderter streuender
@@ -2419,28 +2427,27 @@ Einträge.
 - *Ohne Stufensynchronisation* wird nichts abgelegt (Regel 8), also senkt nichts.
 - *Flächenserien* (A349): Abgelegt wird jede Landung mit der laufenden Summe, die Teilsummen weiten die Streuung. Regel
   5b und der gleichbleibende Abfall senken eine Serie deshalb nie. Regel 5 senkt sie erst, wenn die laufende Version so
-  viele Landungen sah wie die übernommene und ihre volle Summe um mehr als einen Wurf darunter liegt. Die Serie als
-  Einheit war für diese Stufe geplant und ist verworfen, weil ein neues Messverfahren jede Flächenzahl bis zu ihrer
-  nächsten Landung unbestätigt ließe – je kleinem Raidwide eine Gruppenminderung mehr. Ein Serienende gibt es: Stufe 6
-  erkennt es an derselben Aktion, die nach einer Wirkzeit wieder landet. Preis der Landung als Einheit: Eine
-  Flächenserie aus der alten Datei sinkt nie, auch nach einem Patch, der sie abschwächt – der gleichbleibende Abfall
-  braucht drei Messungen innerhalb eines Wurfs, die Teilsummen streuen weiter, und Regel 5 gilt für solche Schichten
-  nicht. Das widerspricht seinem Auftrag („nicht dauerhaft unwidersprochen“) und kostet je Cast eine Gruppenminderung,
-  die sie nicht mehr braucht. *Offen, mit Preis* (TODO, „Flächentabelle: Serien aus der alten Datei sinken nie“):
-  Konstruktion: nur den Endstand einer Serie (Serienende wie in Stufe 6) als saubere Messung führen, die Teilsummen als
-  unsaubere – sie heben weiter sofort –, ohne die Bedeutung des Werts und damit das Messverfahren zu ändern; Preis: Die
-  letzte Serie je Aktion und Sitzung zählt nicht sauber, die Widerlegung kommt eine Serie später.
+  viele Landungen sah wie die übernommene und ihre volle Summe um mehr als einen Wurf darunter liegt. Verworfen ist die
+  Serie als Einheit der Messung: Ein neues Messverfahren ließe jede Flächenzahl bis zu ihrer nächsten Landung
+  unbestätigt – je kleinem Raidwide eine Gruppenminderung mehr. Ein Serienende gibt es: Stufe 6 erkennt es an derselben
+  Aktion, die nach einer Wirkzeit wieder landet. Preis der Landung als Einheit: Eine Flächenserie aus der alten Datei
+  sinkt nie, auch nach einem Patch, der sie abschwächt – der gleichbleibende Abfall braucht drei Messungen innerhalb
+  eines Wurfs, die Teilsummen streuen weiter, und Regel 5 gilt für solche Schichten nicht. Das widerspricht seinem
+  Auftrag („nicht dauerhaft unwidersprochen“) und kostet je Cast eine Gruppenminderung, die sie nicht mehr braucht.
+  *Offen, mit Preis* (TODO, „Flächentabelle: Serien aus der alten Datei sinken nie“): Konstruktion: nur den Endstand
+  einer Serie (Serienende wie in Stufe 6) als saubere Messung führen, die Teilsummen als unsaubere – sie heben weiter
+  sofort –, ohne die Bedeutung des Werts und damit das Messverfahren zu ändern; Preis: Die letzte Serie je Aktion und
+  Sitzung zählt nicht sauber, die Widerlegung kommt eine Serie später.
 
-**Preis.** Ein streuender Treffer aus der alten Datei, den ein Patch abschwächte, behält in dieser Version seinen alten
-Wert: gerechnet in 91 bis 96 % der Casts Schutz, den er nicht mehr braucht. Der Stack, dessen alte Messungen zufällig
-fest aussahen, sinkt nach einer Abschwächung vor seiner seltenen harten Variante: 3,0 % statt 2,4 % falsch ausgelassener
-Schutz je Cast. Beide Zahlen stehen unter Regel 5 und 5b.
+**Preis.** Der Preis der Senkregeln steht im Abschnitt „Die Regeln“: für Einträge der alten Datei unter
+„Für die Einträge aus der alten Datei gilt nur der gleichbleibende Abfall“, Punkt *Preis*; für den Stack, dessen alte
+Messungen zufällig fest aussahen, unter Regel 5b nach der Tabelle.
 
 **Gegenhypothesen.**
 - *Kein Defekt:* Ohne Stufe 3 bliebe ein abgeschwächter Treffer für immer beim alten Wert. Das schließt sein „alte daten
   [nicht] dauerhaft unwidersprochen" aus.
-- *Option falsch:* Ein falsch gesenkter Wert steigt mit dem ersten härteren Treffer wieder. Dieser eine Treffer kommt
-  ohne die Minderung, die die Größenregel ihm sonst gäbe.
+- *Option falsch:* Ein falsch gesenkter Wert steigt mit dem ersten härteren Treffer wieder (Preis:
+  „Für die Einträge aus der alten Datei gilt nur der gleichbleibende Abfall“, Punkt *Preis*).
 - *Ausgeliefert, und nichts ändert sich – warum?* Hat kein Patch einen Treffer abgeschwächt, gibt es nichts zu senken.
   Die streuenden Einträge der alten Datei senkt der gleichbleibende Abfall nie. Beides ist gewollt; die Kopfzeile zählt,
   was gesenkt wurde.
@@ -2564,7 +2571,7 @@ zählt, jede Schlafsperre ist übernommen, jedes Pyretisch-Wirken hält.
 - *Ausgeliefert, und nichts ändert sich – warum?* Ohne Patch und ohne Begegnung mit einer gesperrten Art oder einem
   gelernten Wirken ändert sich nichts. Die Kopfzeile zählt, was läuft, was übernommen und was widerlegt ist.
 
-### Stufe 5: Anzeige (Regel 10, gebaut)
+### Stufe 5: Anzeige (Regel 10)
 
 **Im Kampf** ändert die Anzeige nichts. Sie zeigt ihm, warum RSR eine Aktion mindert oder auslässt, einen Gegner nicht
 einschläfert, einen Marker übergeht oder einen Zauber vor einer Landung zurückhält: je Eintrag den Wert, den die Leser
@@ -2575,11 +2582,11 @@ Abwehr aus ist – Schlaf, Pyretisch und DoT hängen nicht an ihr. Eine Reiterle
 Suchfeld (Name oder Id) und „Copy", das die Zeilen des offenen Reiters als Text mit Tabulatoren in die Zwischenablage
 legt, Kopfzeile zuerst.
 
-**Was je Reiter** – gezeigt wird, was der Speicher führt. Regel 10 verlangt dazu je Aktion Wirkenden und Gebiet, Regel 2 das Namensfeld des Wirkenden mit dieser Stufe; die Aktionsspeicher führen beide nicht,
-ihr Schlüssel ist die Aktion (Abweichung beim Bau, A496). *Offen, mit Preis* (TODO, „Anzeige der gelernten Tabellen:
-Wirkender und Gebiet fehlen“): Konstruktion: Name des Wirkenden und Gebiet je Eintrag beim Messen ablegen, als zusätzliche
-Felder, die eine ältere Datei leer liest; Preis: zwei Felder je Eintrag, und eine Aktion mehrerer Wirkender zeigt den
-zuletzt gemessenen. Bis dahin:
+**Was je Reiter** – gezeigt wird, was der Speicher führt. Regel 10 verlangt dazu je Aktion Wirkenden und Gebiet, Regel 2
+das Namensfeld des Wirkenden; die Aktionsspeicher führen beide nicht, ihr Schlüssel ist die Aktion (Abweichung beim Bau,
+A496). *Defekt* (TODO, „Anzeige der gelernten Tabellen: Wirkender und Gebiet fehlen“): Konstruktion: Name des Wirkenden
+und Gebiet je Eintrag beim Messen ablegen, als zusätzliche Felder, die eine ältere Datei leer liest; Preis der
+Konstruktion: zwei Felder je Eintrag, und eine Aktion mehrerer Wirkender zeigt den zuletzt gemessenen. Bis dahin:
 
 | Reiter | Speicher | Spalten |
 |---|---|---|

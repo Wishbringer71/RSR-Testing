@@ -35592,6 +35592,86 @@ Stand 02d7fe1b8).
 - *Prüfgrad:* statisch; die sieben Konzeptprüfungen und die lokale CI (Ergebnis im Commit dieses Eintrags). Inhalt Aussage
   für Aussage am Text und an den genannten Konzepten und Archiveinträgen; kein Code gelesen.
 
+### A1147 · Audit je Konzept, Schritt 2: Konzept 13, Teil 5 (gemessener Anteil, Revision bis Stufe 3) (18.12.2026)
+
+Schritt 2 seines Auftrags vom 16.12.2026: Form, Aktualität und Zuständigkeit von `13-aoe-damage-classification.md` ohne
+Code, am Stand 791d9c8a6. Teil 5 umfasst „Was der Baustein eröffnet“ bis zum Ende von „Stufe 3: Senken nach Regel 5, 5b
+und gleichbleibendem Abfall“ (Zeilen 1730–2447 am Stand 791d9c8a6).
+- *Mechanischer Durchgang* (Bericht T36 am Stand 40315eeef, Chronikwörter, Zählungen ohne Datum, TODO-Verweise): 27
+  Hinweise, 9 Befunde; dazu der Vermerkabgleich nach der Berichtigung über die Zeilen 1700–2700: 4 Vermerke, jeder im
+  passenden TODO-Abschnitt. Der Hinweis „wie bisher“ im Maßstab war als Wiedergabe seiner Vorgabe kein Befund; er heißt
+  jetzt „gilt er weiter“, gleicher Inhalt ohne Bezug auf einen früheren Stand.
+- *Lesender Durchgang* (18.12.2026, ein Hilfsagent gegen G1 bis G12, Bericht T36 im Notizordner): 22 Befunde, 1 hoch,
+  11 mittel; jeder am Text, an 01, 08, 09, TODO und am Archiv (A427, A456) geprüft, alle zutreffend. „Heilige Wacht“
+  steht in den Spielblättern als Aktion 36920, Guardian, Spieleraktion (xivapi v2, `language=de`, 18.12.2026); die
+  übrigen Zeilen dieses Namens sind keine Spieleraktionen. Eingetragen in `action_names_de.json`. Die Gegneraktionen
+  des Teils, die der Bericht nicht geprüft hatte, stimmen mit ihren Zeilen (xivapi v2, 18.12.2026): Donnerfunke 45291,
+  Erdbeben 43327, Verstärkte Sprengung 28477, Goldene Klauen 45305, Heißes Herz 43322, Megatod (Name in mehreren Zeilen,
+  darunter 6090).
+- *Hoch:* Regel 2 („der Name mit Stufe 5“), Regel 10 („Wirkender, Gebiet“) und Regel 12 („(5) Anzeige – gebaut“)
+  sagten, das Feld des Wirkenden und die Anzeige seien gebaut; Stufe 5 und das TODO sagen, dass den Aktionsspeichern
+  Wirkender und Gebiet fehlen. Jetzt nennen alle drei Regeln die Abweichung und verweisen auf Stufe 5. Der Vermerk dort
+  ist ein *Defekt* mit „Preis der Konstruktion“, wie der TODO-Eintrag unter Defekte steht (vorher *Offen, mit Preis*).
+- *Nach Zuständigkeit:*
+  - Die Entscheidungsordnung (zweite und dritte Stufe der Antwort, Schranke) stand hier inhaltlich und daneben der Satz,
+    sie stehe in 08. Jetzt ein Absatz „Die Messgröße trägt die Wahl des Mittels nach der Treffergröße“: was die
+    Messgröße liefert und warum es für Flächen keine Wahl nach Größe gibt (A118); die Ordnung selbst nur als Verweis auf
+    08, „Die Antwort auf einen eingehenden Treffer“, und 09, „Gemessener Tankbuster: das geringste Mittel“.
+  - „Wer den Verbraucher baut, löst mehr als eine Frage“ bestand nur aus einem Verweis, dessen Ziel (08, „Was ein
+    Baustein mehrfach trägt“) den Wirkungswert je Aktion behandelt, nicht den Verbraucher; entfernt. Der Verweis auf 08
+    für die Vorausschau bleibt im ersten Absatz.
+  - Rückstoß- und Stoppliste als eigener Absatz „Rückstoß- und Stoppliste: kein Anteil nötig“; 08 verweist dorthin statt
+    auf die alte Überschrift. Überschrift jetzt „Was der gemessene Anteil im Kampf trägt“ („Baustein“ war im Abschnitt
+    nicht benannt).
+  - Quarantäne, Laden und unlesbare Spielversion standen in Regel 7 und in Stufe 1 je mit eigenem Wortlaut; jetzt legt
+    Regel 7 sie fest, Stufe 1 nennt die Bauform und verweist auf die Zeile. Ebenso Preis und Gegenhypothese von Stufe 3:
+    Verweis auf Regel 5 und 5b statt der Zahlen ein drittes Mal.
+  - Regel 11 beschrieb ein geplantes Prüfskript mit einem Zugriff „angewandt“; jetzt die Prüfmittel, die die Stufen nennen
+    (Modelle, `check_learned_readers.py`, Invarianten im Code).
+  - Bestand: Zeile `AimedHitPotential` ergänzt; die Spalte „Leser“ nennt den Zugriff, die vollständige Leserliste steht
+    in Stufe 2, die Listen außerhalb der Schadenstabellen in Stufe 7.
+- *Eingearbeitet* (Skript k13e im Notizordner):
+  - Neuer Unterabschnitt „Anforderungen und tragende Annahmen“ nach „Maßstab“: R1 bis R5 (seine Vorgaben vom 28. und
+    29.10.2026, A443, seine Prüffälle, Anzeige) je mit Kriterium, Stelle, Beleg und Messweg; die Annahmen der Modelle
+    (Schadenswurf ±5 %, Teilende 8/6/4, Unverwundbarkeit jeden vierten Cast, Messung ohne Synchronisation, Schwelle 25 %,
+    12 Casts) mit Herkunft und Folge, wenn sie nicht stimmen. Für die Modellparameter steht dort „für andere nicht
+    gerechnet“, nicht eine Folge, die kein Lauf zeigt.
+  - Die Güte des gelernten Anteils innerhalb einer Version: als Regelsatz mit Folge im Kampf und Konstruktion, *Offen,
+    mit Preis*, neuer TODO-Eintrag „Flächentabelle: Güte des gelernten Anteils innerhalb einer Version ungeprüft“
+    (Offene Arbeit). Preis der Konstruktion: dieselben Schranken wie Regel 5 und 5b, sonst senkt ein Stack den Wert, den
+    seine harte Variante braucht (meine Ableitung aus dem Grund von Regel 5).
+  - „darüber entscheidet er“ neben dem entschiedenen „Bearbeiten: nein“: jetzt „gibt es nicht (Regel 10)“.
+  - Prüffälle: „heute“ hieß „ohne Revision“ (dreimal ersetzt); „Seit A452 … bis dahin“ ohne Chronik.
+  - Stufe 1 gegen ihren eigenen Einbau („heute leer“, „schon jetzt“, „bisher“ sechsmal, „wie heute“ zweimal) auf den
+    geltenden Stand; der Nachtrag zu Stufe 6, A1047, A1048, A1043 als ein Satz; „Das kostet nichts“ mit nachfolgendem
+    Preis jetzt „kostet kein Leben“; das Format nennt die Plätze in Worten und Format 2 mit Verweis auf Stufe 3; der Name
+    des widerlegten Platzes in der Datei ist nicht genannt, weil er nur am Code zu prüfen ist.
+  - Chronik: „Gebaut nach seiner Freigabe … beauftragt“, „wie vor A452“, „Erster Start mit Stufe 2“ samt ungezählter
+    Upload-Zahl, „Vier neue Mutanten“, „war für diese Stufe geplant“; „(300 Läufe, rund 250 Widerlegungen)“ ohne Datum
+    entfällt.
+  - Status nur in Regel 12: „(entschieden, gebaut)“ und „(gebaut)“ aus den Überschriften, „Stufe 5: Anzeige (Regel 10)“;
+    Stufe 1 in Regel 12 mit A456. Verweise in 01 und TODO nachgezogen; die Code-Verweise nennen kürzere Präfixe und
+    bleiben gültig (`check_concept_refs.py` 482/0).
+  - Volle Abschnittstitel statt „Stufe 2“ bis „Stufe 7“, „Ohne Stufensynchronisation“, „Hotfix ohne Änderung“.
+  - Doppelungen: Megatod einmal, Schlaf vor der Heilung nur in Regel 6 (mit `CustomRotation_GCD`), Pyretisch-Tod im
+    Bestand als Verweis auf Regel 6, Living Dead als Verweis auf 09 in einer Klammer; der Satz zu A441 vor der Folge.
+  - Mimik erklärt (schlafimmun, „Status voll widerstanden“, A427).
+- *Zitate:* Der Absatz zur Wahl des Mittels trägt seine Vorgabe auf einer eigenen Zeile; das Umbruchskript hielt ein
+  Zitat, das mit geradem Anführungszeichen schließt, für offen und zog den Rest des Absatzes auf eine Zeile. Von Hand
+  umbrochen; Zitate und Code-Spannen bleiben ganz.
+- *Nicht geändert:* Regel 8 trägt „– gebaut (A452)“ in ihrem fetten Titel; die Titel der Regeln bleiben, weil Regel 12
+  sie benennt. Die Lage „Nach dem Wechsel auf eine Fassung mit Stufe 2“ bleibt als Lage für jede Installation, die von
+  einer älteren Fassung kommt.
+- *Vorhersage:* keine neue; Berichtigung des Konzepts ohne Codeänderung.
+- *Für Schritt 3 vorgemerkt:* Wie heißt der widerlegte Platz im Format 2 der Datei? Gibt es den in Regel 11 früher
+  genannten Zugriff „angewandt“, und lesen die schützenden Leser über einen gemeinsamen Zugriff? Stimmt die Leserliste
+  des Bestands für `AimedHitPotential` (`TankbusterHelp.AimedHitCallsForDefence`)?
+- *Eigene Fehler:* Der erste Umbruch erzeugte im Absatz zur Wahl des Mittels eine Zeile von 854 Zeichen (Zitat mit
+  geradem Schlusszeichen); von Hand berichtigt. Der Mimik-Satz nannte zuerst „am 27.10.2026“ als Tag des Schlafs; A427
+  belegt nur den Upload dieses Tages, berichtigt auf „Upload vom 27.10.2026“.
+- *Prüfgrad:* statisch; die sieben Konzeptprüfungen und die lokale CI (Ergebnis im Commit dieses Eintrags). Inhalt Aussage
+  für Aussage am Text und an den genannten Konzepten und Archiveinträgen; kein Code gelesen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

@@ -229,7 +229,7 @@ Die Reiter der Aktionsspeicher zeigen keinen Wirkenden und kein Gebiet, die Rege
 sieht nicht, welcher Gegner eine Aktion wirkt.
 Ort: Aktionsspeicher und Reiter der gelernten Tabellen.
 Nächster Schritt: Name des Wirkenden und Gebiet je Eintrag ablegen und zeigen; Code in Schritt 3.
-Konzept 13, „Stufe 5: Anzeige (Regel 10, gebaut)“.
+Konzept 13, „Stufe 5: Anzeige (Regel 10)“.
 
 ### Krieger: Einzelheilung mit Abschütteln hebt Urinstinkt auf · N
 
@@ -1618,6 +1618,15 @@ Anteil und kostet je Cast eine Gruppenminderung.
 Ort: Messung der Flächentabelle, saubere und unsaubere Messungen.
 Nächster Schritt: nur den Endstand einer Serie sauber führen, Teilsummen unsauber; Code in Schritt 3.
 Konzept 13, „Stufe 3: Senken nach Regel 5, 5b und gleichbleibendem Abfall“.
+
+### Flächentabelle: Güte des gelernten Anteils innerhalb einer Version ungeprüft · N
+
+Ein Anteil, den eine Barriere zu niedrig hielt, lässt Minderung aus, bis ein härterer Treffer ihn hebt; einer, den ein
+Fehlschlag zu hoch setzte, zieht Minderung, die der Treffer nicht braucht, bis die Revision ihn senkt.
+Ort: Messung der Flächentabelle beim nächsten Einschlag derselben Aktion.
+Nächster Schritt: gespeicherten Anteil gegen den beobachteten halten und den Fehler selbst herausrechnen, mit den
+Schranken der Senkregeln; Code in Schritt 3.
+Konzept 13, „Was der gemessene Anteil im Kampf trägt“.
 
 ### Schädliche Casts: Landung auf einem Mitglied, das den Status schon trägt · N
 

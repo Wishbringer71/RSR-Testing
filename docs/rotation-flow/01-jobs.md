@@ -1181,8 +1181,8 @@ ohne Regel fehlt in jedem längeren Kampf sein Schaden über Zeit.
   - Ebenso für Zustände: Meldet das Spiel für einen gesetzten Zustand Widerstand (Effektarten 52, 55, „status no
     effect"), widersteht die Art ihm. Eine Kette, die ihn braucht, beginnt gegen sie nicht mehr (Rösselsprünge).
   - Sitzung statt Datei: Die Tabellen auf Platte tragen Revision und Quarantäne (Konzept 13,
-    „Gelernte Tabellen über Spielversionen: Revision, Absicherung, Anzeige (entschieden, gebaut)“). Hier kostet ein
-    Irrtum einen Zauber je Art und Sitzung. Im Masked Carnivale gelten zuerst die Widerstände aus dem Blatt (Konzept 22,
+    „Gelernte Tabellen über Spielversionen: Revision, Absicherung, Anzeige“). Hier kostet ein Irrtum einen Zauber je Art
+    und Sitzung. Im Masked Carnivale gelten zuerst die Widerstände aus dem Blatt (Konzept 22,
     „Die Kontrollfelder bedeuten Immunität“).
 - *Füllreihenfolge (D5):* Schallwelle ist der Füllzauber. Ein anderer Zauber ohne eigene Abklingzeit geht vor ihr nur,
   - wenn er mindestens zwei Gegner trifft und über sie mehr Potenz je Zeit bringt (Potenz über die Ziele aus dem
