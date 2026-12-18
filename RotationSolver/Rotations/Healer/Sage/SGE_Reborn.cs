@@ -50,11 +50,11 @@ public sealed partial class SGE_Reborn : SageRotation
 			+ "Adds up the measured hits a heal spell can no longer answer; an attacking enemy counts unmeasured; after a raise, only after the protection.\nOff: the health threshold alone decides.")]
 	public bool TaurocholeNeedsThreat { get; set; } = true;
 
-	// Shield healers (concept 15, V1): the same pull upkeep as the white mage's
-	// Regen, with a barrier, renewed when it runs out or is used up, instant so it can be cast while
-	// running. On by default: renewed when it runs out or breaks while a wall-to-wall pull lasts, and an
-	// MP-costing shield is fine as long as it is instant. The renewal on every break is what 5755ad5b removed as a barrier kept up without a
-	// request; concept 15, V1, is that request (A251).
+	// Shield healers (concept 02, "Pflege auf dem Tank im Pull"): the same pull upkeep as the white mage's Regen, with
+	// a barrier, renewed when it runs out or is used up, instant so it can be cast while running. On by default:
+	// renewed when it runs out or breaks while a wall-to-wall pull lasts, and an MP-costing shield is fine as long as
+	// it is instant. The renewal on every break is what 5755ad5b removed as a barrier kept up without a request;
+	// concept 02, "Pflege auf dem Tank im Pull", is that request (A251).
 	[RotationConfig(CombatType.PvE, Name = "Keep Eukrasian Diagnosis on the tank through a pull",
 		Tooltip = "In a fight: in dungeons, Eukrasian Diagnosis goes on the tank as he closes in and is renewed "
 			+ "whenever its barrier breaks, at the cost of Dosis GCDs.\nIt stops while your MP would not cover "

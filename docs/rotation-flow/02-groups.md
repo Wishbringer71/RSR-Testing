@@ -61,15 +61,130 @@ Zu den Zeilen:
 - *Kurzschluss:* Jeder Heiler hat nur den einen, Raise mit Swiftcast; über das Hartwirken entscheidet allein der
   zentrale Pfad (Konzept 11, „`HardCastRaiseType`“).
 - *Sustain-Zweig:* Der Weise hat keinen eigenen; seine Barriere im Pull läuft über die gemeinsame Regel
-  `TryPullUpkeepOnTank` und wird nach seiner Vorgabe bei Ablauf und bei Verbrauch erneuert (Konzept 01, „SGE“). Der
-  Gelehrte hat weder Zweig noch Pflege im Pull; die Gründe und der verworfene Vorab-HoT über die Fee stehen in Konzept
-  15, „V1: Vorbeugender HoT oder Schild auf den Tank im Pull“, „Die Regel“.
+  `TryPullUpkeepOnTank` und wird nach seiner Vorgabe bei Ablauf und bei Verbrauch erneuert („Pflege auf dem Tank im
+  Pull“). Der Gelehrte hat weder Zweig noch Pflege im Pull; die Gründe und der verworfene Vorab-HoT über die Fee stehen
+  unter „Eine Regel für alle Heiler“, Zeile „Gelehrter“.
 - *Untergrenze der Pflege:* Die Pflege fällt nur, solange der Tank über der Schwelle steht; darunter geht eine Heilung
-  vor. Weißmagier 30 %, Astrologe 40 %. Der Weise hat keine Untergrenze (Grund: Konzept 15, „Die Regel“).
+  vor. Weißmagier 30 %, Astrologe 40 %. Der Weise hat keine Untergrenze (Grund: „Eine Regel für alle Heiler“, Zeile
+  „Weiser“).
 - *`GCDHeal` ab Werk:* Gründe je Heiler: Konzept 18, „Sachstand“ („Use GCDs to heal" weicht der Gefahr). Mit dem
   Schalter aus heilt der Weise neben einem lebenden zweiten Heiler per GCD nur ein Mitglied in der kritischen Klasse
   („Identisch in allen vier“, Punkt 4); warum er dort ab Werk aus steht, begründet kein Archiveintrag – offen (TODO,
   „Weiser: „Use GCDs to heal“ ab Werk aus“).
+
+### Pflege auf dem Tank im Pull
+
+**Jeder Heiler mit einer Sofortaktion dafür hält Regen oder eine Barriere auf dem Tank, solange dieser sich einer Gruppe
+nähert oder sie bindet, und erneuert sie bei Ablauf und bei Verbrauch** (A184, A251). Weißmagier, Astrologe und Weiser
+pflegen; der Gelehrte hat keine Sofortbarriere und pflegt nicht. Die Idee stammt aus WrathCombo (Konzept 15,
+„V1: Vorbeugender HoT oder Schild auf den Tank im Pull“); Umfang, Erneuerung und Kriterium sind seine Vorgaben.
+
+#### Seine Angaben zur Pflege
+
+| Datum | Wortlaut | Einordnung |
+|---|---|---|
+| 27.09.2026 | „hatten wir doch schon mit dem hot des whm als standard vorhanden. schild bei schildheilern ist ebenso sinnvoll mit regelmäßiger erneuerung bei ablauf/verfall solange walltowall läuft. gleiche bedingungen wie bei whm hot. gibt es denn geringere instaschilde, die ohne aufwand erneuerbar sind, und die nicht overschilden?" | Hinweis (Weißmagier-Regen, am Code zu prüfen) und Vorgabe (Schildheiler: Schild mit Erneuerung bei Ablauf oder Verbrauch während Wall-to-Wall, Bedingungen wie beim Weißmagier-Regen), dazu eine Frage, beantwortet unter „Sofortaktionen der Heiler im Laufen“ |
+| 27.09.2026 | „beim konzept zum preschild und prehot: der whm kann während des laufens den hot erneuern. das laufen ist also wichtig, ebenso die zeitverlustfreie erneuerung. weiterhin kann der whm während des laufens auch einen dot wirken. wenn man also das auf schildheiler und astro ausweiten will: ist der hot des astros instawirkbar? hat der astro einen insta-schadensspell? haben die schildheiler instaschilde? da während des laufens MP regenerieren, können es sogar vorzugsweise MP-verbrauchende schilde sein, solange sie insta sind. haben die schildheiler insta-schadensspells? stehenbleiben ist erst am ende des wall-to-walls, da wo der whm dann holy casted. wenn die anderen heiler ebenfalls stuns haben, diese so wie beim whm nutzen. das alles ebenfalls im vollständigen kritischen loop bearbeiten." | Hinweis (der Weißmagier erneuert Regen und wirkt einen DoT im Laufen, am Code zu prüfen); Präzisierung seiner V1-Vorgabe: Kriterium ist das Wirken **im Laufen** ohne Zeitverlust, also nur Sofortaktionen; MP-verbrauchende Sofortschilde ausdrücklich zulässig; Stehenbleiben erst am Ende des Wall-to-Wall (wo der Weißmagier Holy wirkt); Betäubungen der anderen Heiler wie beim Weißmagier nutzen; dazu vier Fragen nach Sofort-HoT und Sofort-Schadenszauber (Astrologe) sowie Sofortschild und Sofort-Schadenszauber (Schildheiler); voller kritischer Loop |
+| 27.09.2026 | „beim gelehrten könnte evtl. die fee helfen? deren fähigkeiten mit prüfen im konzept" | Prüfauftrag: die Feen- und Seraph-Fähigkeiten des Gelehrten in die Pflege im Pull aufnehmen |
+| 27.09.2026 | „also hat der gelehrte doch über die fee auch einen hot. der wie beim astro oder whm genutzt werden kann. da heiler dem tank folgen, sollten die 30y nicht so schlimm sein. was ist mit dots beim schildheiler? instacastbar? überhaupt vorhanden?" | Vorschlag: Aetherpact/Fey Union als Pre-HoT des Gelehrten wie Regen und Aspected Benefic; seine Einschätzung der 30-y-Grenze ist im Loop zu prüfen (die Fee folgt dem Gelehrten, der Tank läuft im Wall-to-Wall voraus); dazu eine Frage nach DoTs der Schildheiler — Antwort in der Tabelle unter „Sofortaktionen der Heiler im Laufen“ |
+| 28.09.2026 | „punkt 2 ist uninteressant, da der heiler dem tank folgt" | Hinweis zur Spielweise (zur 30-y-Grenze von Fey Union): Der Heiler folgt dem Tank, die 30-y-Grenze der Fee trägt kein Argument gegen Aetherpact im Pull |
+| 03.10.2026 | „ein schild kann auf zwei arten verschwinden: zeitablauf und durch aufbrauchen durch eingehenden schaden. also ist verfall das zweite, da ablauf parallel genannt wurde" | Präzisierung seiner V1-Vorgabe: Erneuert wird bei Ablauf **und** beim Aufbrauchen durch Schaden. Umgesetzt (A251) |
+
+#### Sofortaktionen der Heiler im Laufen
+
+Job-Guide, abgerufen 27.09.2026 und 17.12.2026. Kriterium seiner Präzisierung ist das Wirken im Laufen, also „Instant".
+
+| Heiler | HoT oder Schild sofort | Schaden sofort | Betäubung |
+|---|---|---|---|
+| Weißmagier | Regen: sofort, 400 MP, 18 s; Göttlicher Segen (oGCD, Barriere 500 Potenz, 15 s, zwei Ladungen, 30 s) | Dia (DoT), Afflatus Misery, Glare IV | Holy, Holy III: 1,5 s Wirkzeit, Betäubung 4 s |
+| Astrologe | Aspected Benefic: sofort, 400 MP, Regen 15 s; Schild nur unter Neutral Sect; Celestial Intersection (oGCD, Heilung 200, als Wirkung der Lehre Barriere 200 % davon, 30 s, zwei Ladungen, 30 s) | Combust III (DoT, 400 MP); Macrocosmos (180 s); Gravity II hat 1,5 s Wirkzeit | keine |
+| Weiser | Eukrasia (sofort, Wiederaufnahme 1 s), dann Eukrasian Diagnosis: sofort, 800 MP, Schild 180 % der Heilung, nicht stapelbar mit Eukrasian Prognosis und Galvanize; Haima (oGCD, 120 s) | DoT Eukrasian Dosis I–III und Eukrasian Dyskrasia (Fläche), sofort über Eukrasia, 400 MP; Toxikon II (Addersting), Phlegma III (Ladungen), Dyskrasia II (Fläche) | keine |
+| Gelehrter | kein Sofortschild ohne Seraphism: Adloquium hat 2 s Wirkzeit; Manifestation (sofort, 900 MP, Heilung 360, Barriere 180 % davon) nur unter Seraphism, das nur im Kampf geht und 20 s wirkt (180 s Abklingzeit), vor dem ersten Treffer also nicht; Excogitation (oGCD, 45 s, greift bei 50 % HP) | Ruin II; DoT Bio, Bio II, Biolysis (alle sofort, 300–400 MP); Art of War II (Fläche) | keine |
+| Fee/Seraph (Gelehrter) | Whispering Dawn (oGCD, Gruppen-HoT 21 s, 60 s); Aetherpact/Fey Union (oGCD, HoT auf ein Ziel gegen Feenanzeige, endet, wenn das Ziel mehr als 30 y von der Fee entfernt ist); Embrace automatisch, nur Heilung; Seraph: Seraphic Veil automatisch mit Schild; Consolation (Seraph, oGCD, Gruppenheilung 250 und Barriere in gleicher Höhe, 30 s, zwei Ladungen, 30 s) | — | — |
+
+Die Rollenaktionen der Heiler (Repose, Esuna, Lucid Dreaming, Swiftcast, Surecast, Rescue) enthalten keine Betäubung;
+Repose ist Schlaf mit 2,5 s Wirkzeit. Swiftcast bleibt nach seiner Vorgabe für Wiederbelebungen.
+
+**Seine Frage nach geringeren Sofortschilden** („gibt es denn geringere instaschilde, die ohne aufwand erneuerbar sind,
+und die nicht overschilden?“): Ja. Göttlicher Segen (Weißmagier) und Celestial Intersection (Astrologe) sind oGCDs ohne
+MP mit zwei Ladungen und 30 s Wiederaufladung; sie kosten keinen GCD und erneuern sich über ihre Ladungen. Consolation
+ist eine Gruppenbarriere mit zwei Ladungen, nur solange Seraph steht; Haima steht in der Tabelle. In die Pull-Pflege
+kommen sie nicht als eigene Aktion: Eine Ladung an der Grenze geht ohnehin auf das Mitglied, das ein Gegner angreift
+und keine ihrer Barrieren trägt – im Pull der Tank (Konzept 08, „Die Stufen“, „Keine Ladung an der Grenze“). Die übrige
+Ladung gehört der Abwehr: Legte die Pflege auch sie, stünde der nächste Tankbuster ohne sie.
+
+#### Eine Regel für alle Heiler
+
+Eine Regel auf der Stufe „Heiler“ („Universell zuerst“, CLAUDE.md; A184): `TryPullUpkeepOnTank` in
+`CustomRotation_OtherInfo.Channels.cs`. Sie hält eine Sofort-Regen- oder Sofort-Barriereaktion auf dem Tank, solange er
+sich einer Gruppe nähert oder sie bindet (`TankApproachingMobGroup`: genug Gegner in 20 y um den Tank – dieselbe
+Zählvorgabe wie beim Weißmagier-Regen, seine Vorgabe „gleiche bedingungen wie bei whm hot“ –, nicht in Prüfungen und
+Raids), und erneuert sie, sobald der Status fehlt oder innerhalb der Auffrischfrist endet. Eine verbrauchte Barriere
+nimmt das Spiel vom Ziel; dieselbe Prüfung erneuert deshalb bei Ablauf wie bei Verbrauch. Nur die Aktion ist je Job
+verschieden. Die Regel gibt nie das MP aus, das die eigene Wiederbelebung braucht (Wirkkosten beider Aktionen aus den
+Aktionsdaten) — meine Ableitung aus seiner Vorgabe, Swiftcast für Wiederbelebungen zu halten: Die Pflege ist vorbeugend;
+fällt sie aus, heilen die übrigen Pfade den Treffer, wenn er kommt. Ein Toter, den der Heiler mangels MP nicht aufheben
+kann, fehlt dagegen sicher für den Rest des Kampfes, mit seinem Schaden und seiner Heilung.
+
+| Heiler | Aktion | Stand |
+|---|---|---|
+| Weißmagier | Regen, auch im Countdown | „Keep Regen on the tank through a pull", über die gemeinsame Regel |
+| Astrologe | Aspected Benefic | „Keep Aspected Benefic on the tank through a pull", über die gemeinsame Regel |
+| Weiser | Eukrasia + Eukrasian Diagnosis, beide sofort | „Keep Eukrasian Diagnosis on the tank through a pull", ab Werk **an** (A251: Er hat die Erneuerung bei Ablauf und Verfall ausdrücklich verlangt, Wortlaut unter „Seine Angaben zur Pflege“). Rang in der Eukrasia-Wahl: nach Flächen- und Einzelabwehr, vor den DoTs. Nicht gelegt, solange der Tank Galvanize oder Eukrasian Prognosis trägt (laut Wirktext nicht stapelbar): Der Tank trägt dann schon eine Barriere, und die Pflege hält eine, nicht die größte. Die Einzelabwehr dagegen sperrt nur Eukrasian Diagnosis und Galvanize (Upstream) und legt über eine Eukrasian Prognosis hinweg — richtig, weil die neuere Barriere des Weisen die ältere ganz ersetzt (Wiki „Eukrasian Diagnosis", Community-Quelle, nicht offiziell) und die der Diagnose größer ist (Heilung 300 × 180 % gegen 100 × 320–360 %, Job-Guide); vor einem Tankbuster ist das Zugewinn, kein verschenkter GCD. Keine Gesundheitsuntergrenze: Anders als Regen ist Eukrasian Diagnosis selbst der beste Sofort-GCD im Notfall. Außerhalb des Kampfs erst, wenn ein Gegner in Reichweite des Weisen ist — sonst nimmt die bestehende Eukrasia-Bereinigung den Status wieder ab. |
+| Gelehrter | kein Sofortschild (Adloquium 2 s Wirkzeit; Manifestation erst unter Seraphism, also erst im Kampf) | nicht gebaut: Stehenbleiben erst am Ende des Wall-to-Wall (seine Präzisierung). Sein Vorschlag Aetherpact/Fey Union als Vorab-HoT ist geprüft und nicht gebaut (A283): Aetherpact ist ein sofortiger oGCD, beim ersten Schaden kostet er im Pull keinen GCD, anders als Regen und Aspected Benefic, deren Vorab-Wirkung genau den GCD spart; vorab gewirkt verbraucht Fey Union je Takt 10 Feenanzeige an einem vollen Tank (Job-Guide: „Faerie Gauge is depleted by 10 periodically while HP is restored.“), während die Fee ohnehin mit Embrace auf Schaden antwortet. Weitere Gegenargumente: Jede andere Feenaktion (Whispering Dawn, Fey Illumination, Fey Blessing) beendet die Verbindung; Nachschub an Feenanzeige gibt es nur über Aetherflow-Aktionen, je +10. Die 30-y-Grenze zählt nicht, der Heiler folgt dem Tank (sein Hinweis). Ob die Fee während Fey Union Embrace aussetzt, ist nicht belegt. Er kollidiert zudem mit zwei bestehenden Einstellungstexten („Remove Aetherpact if … above 90 %", „Do not start Aetherpact if … above 80 %"), deren Zweck genau dieser Verbrauch an einem gesunden Ziel ist. |
+
+#### Was die Erneuerung im Kampf kostet
+
+*Schlussfolgerung, am Spiel nicht gemessen.* Regen wird kurz vor dem Ende seiner 18 s erneuert, innerhalb der
+Auffrischfrist. Eine Barriere bricht in einem großen Pull, sobald der Tank ihren Wert an Schaden nimmt. Bricht sie jeden
+GCD, gehen die GCDs des Weisen an sie: je Erneuerung Eukrasia (1 s) und Eukrasian Diagnosis (1,5 s), zusammen 2,5 s,
+so lange wie ein GCD, und 800 MP, nie unter die Wiederbelebungsreserve. **Das ist sein Wortlaut, nicht ein
+Nebeneffekt:** „erneuerung bei ablauf/verfall solange walltowall läuft" (27.09.2026) nennt beides, und „da während des
+laufens MP regenerieren, können es sogar vorzugsweise MP-verbrauchende schilde sein, solange sie insta sind" nimmt den
+MP-Preis an.
+- **Im Laufen** hat der Weise ohnehin nur Sofortaktionen; Dosis III mit Wirkzeit fällt dort nicht, die Erneuerung
+  verdrängt eine Sofortaktion.
+- **Beim Binden am Ende** läuft die Regel weiter. Meine Lesart seines Wortlauts: Das Stehenbleiben liegt am Ende des
+  Wall-to-Wall („stehenbleiben ist erst am ende des wall-to-walls"), gehört also noch zu ihm. Dort schlagen alle Gegner,
+  die Barriere bricht am häufigsten, und jede Erneuerung verdrängt einen Schadens-GCD: Dyskrasia II (Fläche um den
+  Weisen, 170 Potenz je Gegner, dazu 170 Heilung auf das Kardion-Ziel, Wirktext) oder Dosis III. Der Tank bekommt eine
+  Barriere von 540 (300 × 180 %) und 300 Heilung statt 170 Heilung; die Gruppe verliert je Erneuerung einen
+  Flächenschaden, und der Pull dauert länger. Die Barriere bricht nur, wenn der Tank ihren Wert an Schaden genommen
+  hat: Die Erneuerung folgt gemessenem Schaden, nicht einer Annahme. Wie lange das geht, begrenzt die MP-Reserve für
+  die Wiederbelebung.
+
+Die Entfernung vom 05.09.2026 (Konzept 06, „2.1 SGE-Sustain stand vor jedem Schaden und ohne MP-Reserve“) traf eine
+Barriere ohne Auftrag; seine Vorgabe ist dieser Auftrag. Deshalb ab Werk an (A251).
+
+#### Anforderungen und tragende Annahmen
+
+| # | Vorgabe | prüfbares Kriterium | Ort | Beleg | Messweg |
+|---|---|---|---|---|---|
+| H1 | Schild bei Schildheilern mit Erneuerung bei Ablauf und Verbrauch, solange das Wall-to-Wall läuft, Bedingungen wie beim Weißmagier-Regen (seine Vorgabe, 27.09.2026; Präzisierung 03.10.2026) | solange genug Gegner in 20 y um den Tank stehen und der Inhalt weder Prüfung noch Raid ist, trägt der Tank Regen, Aspected Benefic oder Eukrasian Diagnosis des Heilers; fehlt der Status oder endet er in der Auffrischfrist, erneuert der nächste GCD ihn | „Eine Regel für alle Heiler“ | A184, A251 (statisch) | Mitschnitt: Zeile 26 der Aktion vom Heiler auf den Tank vor dem ersten Treffer eines Pulls und nach jeder Zeile 30 derselben Barriere, solange der Pull läuft |
+| H2 | Nur was im Laufen ohne Zeitverlust geht (seine Präzisierung, 27.09.2026) | jede Aktion der Pflege ist ohne Wirkzeit | „Sofortaktionen der Heiler im Laufen“ | Job-Guide | Mitschnitt: Zeile 21 der Pflegeaktion ohne Zeile 20 davor |
+| H3 | Swiftcast und MP bleiben für Wiederbelebungen (meine Ableitung aus seiner Vorgabe zu Swiftcast) | die Pflege fällt nie, wenn danach die Wirkkosten der eigenen Wiederbelebung nicht mehr gedeckt sind | „Eine Regel für alle Heiler“ | statisch | keiner |
+
+**Tragende Annahmen**, je mit dem Lauf, der sie prüft:
+- *Gegnerzahl als Zeichen des Pulls (H1):* Genug Gegner in 20 y um den Tank heißen, dass ein Pull bevorsteht oder läuft.
+  Stimmt sie nicht – der Tank läuft an einem Rudel vorbei, ohne es zu ziehen –, gibt der Heiler GCDs und MP für eine
+  Pflege ohne Treffer aus; die Reserve der Wiederbelebung begrenzt es. Lauf: Mitschnitt, Pflegeaktion auf den Tank, ohne
+  dass ihn innerhalb ihrer Dauer ein Gegner trifft.
+- *Verbrauch wie Ablauf (H1):* Eine verbrauchte Barriere nimmt das Spiel vom Ziel, sodass die Frage, ob der Status
+  fehlt, Verbrauch und Ablauf gleich erkennt. Stimmt sie nicht, erneuert der Weise nur bei Ablauf. Lauf: Zeile 30 der
+  Eukrasian Diagnosis vor dem Ende ihrer Dauer, gefolgt von einer neuen Zeile 26.
+- *Kosten beim Binden (H1):* Schlussfolgerung, nicht gemessen („Was die Erneuerung im Kampf kostet“). Lauf: Zahl der
+  Eukrasian Diagnosis je Pull gegen die Zahl der Dyskrasia II im selben Pull.
+
+**Falsifikation.** *Kein Defekt:* Ohne die Regel trüge der Tank im Pull ohne Countdown keine Pflege, bis eine Heilregel
+nach dem ersten Treffer greift; ob das je einen Tod kostete, ist nicht gemessen. Die Regel steht als seine Vorgabe,
+nicht als Behebung eines gemessenen Fehlers. *Option falsch:* Beim Weisen kostet die Erneuerung beim Binden
+Schadens-GCDs; seine Vorgabe nimmt diesen Preis an („Was die Erneuerung im Kampf kostet“). Beim Gelehrten wäre
+Aetherpact ein Vorab-HoT; geprüft und verworfen (Zeile „Gelehrter“ der Tabelle). *Ausgeliefert, und nichts ändert sich:*
+in Prüfungen und Raids, mit weniger Gegnern als der Zählvorgabe, beim Gelehrten und mit MP unter der Reserve greift die
+Regel nicht.
+
+*Loop-Ertrag, der fehlt:* Optionen mit Nullvariante und SWOT im Kampf sind für diese Regel nicht geführt; offen (TODO,
+„Konzept 01: Optionen und Falsifikation für eingreifende Regeln“).
 
 ### Wo die Gruppe wirklich auseinanderläuft
 
@@ -296,12 +411,12 @@ flowchart TD
 
 ### Bloodbath nur, wo getroffen wird
 
-Bloodbath wandelt nur ausgeteilten körperlichen Schaden in LP („Converts a portion of physical damage dealt into HP“, 20
-s) und bringt ohne Gegner in Reichweite nichts; fällt es dort, fehlt es danach 90 s, und beim Samurai beendet es
-Meditate (Konzept 01, SAM, „Meditate in der Pause“). Das gilt für jeden Nahkämpfer: Bloodbath lohnt nur, wo in seinen 20
-s getroffen wird. *Defekt* (TODO, „Blutbad ohne Gegner in Reichweite“): Heute fällt es auch ohne Gegner in Reichweite.
-Konstruktion: Bloodbath nur mit einem Gegner in Reichweite der eigenen Angriffe; Preis der Konstruktion: Kommt ein
-Gegner erst kurz danach heran, fällt Bloodbath einen Anlauf später.
+Bloodbath wandelt nur ausgeteilten körperlichen Schaden in LP („Converts a portion of physical damage dealt into HP“,
+20 s) und bringt ohne Gegner in Reichweite nichts; fällt es dort, fehlt es danach 90 s, und beim Samurai beendet es
+Meditate (Konzept 01, SAM, „Meditate in der Pause“). Das gilt für jeden Nahkämpfer: Bloodbath lohnt nur, wo in seinen
+20 s getroffen wird. *Defekt* (TODO, „Blutbad ohne Gegner in Reichweite“): Heute fällt es auch ohne Gegner in
+Reichweite. Konstruktion: Bloodbath nur mit einem Gegner in Reichweite der eigenen Angriffe; Preis der Konstruktion:
+Kommt ein Gegner erst kurz danach heran, fällt Bloodbath einen Anlauf später.
 
 ### Wo die Gruppe auseinanderläuft
 
@@ -332,12 +447,12 @@ Anzeige des Spiels.
   „does not deal damage so you can use it freely whenever you need to gapclose longer distances". Job-Guide 7.5:
   Thunderclap und Slither „Rush to a targeted enemy's or party member's location.", Winged Glide
   „Rush to a targeted enemy's location", 20 y (ActionTransient 25762, 34646, 36951, xivapi v2, 16.12.2026).
-- *Im Kampf* (`melee_gapcloser_model.py`; Laufgeschwindigkeit und Animationssperre nennt keine Quelle, gerechnet mit 5–7
-  y/s und 0,5–0,9 s): Steht er zum Pull 8 y entfernt, fällt die erste Waffenfertigkeit zu Fuß 0,8 s später, bei 12 y 1,5
-  s, bei 20 y 2,8 s; mit dem Sprung 0–0,4 s später. Knapp außerhalb der Reichweite, bis 4–6 y je nach Annahme, kostet
-  der Sprung bis 0,4 s mehr als die Schritte (Mitte der Annahmen 0,2 s); das Modell rechnet den Weg ab dem Pull, ohne
-  die Zeit, bis er losläuft. Upstreams Monk sprang auch in Reichweite – eine Ladung und bis 0,4 s Animationssperre für
-  nichts – und mit gesetztem Fokus auf einem Gruppenmitglied zu diesem; beides entfällt.
+- *Im Kampf* (`melee_gapcloser_model.py`; Laufgeschwindigkeit und Animationssperre nennt keine Quelle, gerechnet mit
+  5–7 y/s und 0,5–0,9 s): Steht er zum Pull 8 y entfernt, fällt die erste Waffenfertigkeit zu Fuß 0,8 s später, bei 12 y
+  1,5 s, bei 20 y 2,8 s; mit dem Sprung 0–0,4 s später. Knapp außerhalb der Reichweite, bis 4–6 y je nach Annahme,
+  kostet der Sprung bis 0,4 s mehr als die Schritte (Mitte der Annahmen 0,2 s); das Modell rechnet den Weg ab dem Pull,
+  ohne die Zeit, bis er losläuft. Upstreams Monk sprang auch in Reichweite – eine Ladung und bis 0,4 s Animationssperre
+  für nichts – und mit gesetztem Fokus auf einem Gruppenmitglied zu diesem; beides entfällt.
 - *Warum seine Regel zur Bewegung nicht dagegen steht:* Sie schließt aus, ihn für Schaden aus einer sicheren Position zu
   holen. Zum Pull hat der Gegner noch nichts gewirkt, und die Position eines Nahkämpfers ist dann am Ziel (sein
   Hinweis). Wer zum Pull bewusst Abstand hält – ein Gegner, der zum Kampfbeginn springt oder zurückstößt –, schaltet die
@@ -848,7 +963,7 @@ Ablauforganisation, nicht Job-Komplexität.
 
 | Gruppe | gemeinsame Makrostruktur | echte Abweichungen | unbegründete Abweichungen |
 |---|---|---|---|
-| Heiler | Kurzschluss → Sustain → Ressource → AoE → DoT → Filler | Eukrasia, Pet, Karten; Gelehrter ohne Pflege im Pull (Konzept 15, „V1: Vorbeugender HoT oder Schild auf den Tank im Pull“) | – |
+| Heiler | Kurzschluss → Sustain → Ressource → AoE → DoT → Filler | Eukrasia, Pet, Karten; Gelehrter ohne Pflege im Pull („Pflege auf dem Tank im Pull“) | – |
 | Tanks | Ressource → AoE/ST → Combo → Ranged-Fallback | – | Unverwundbarkeit an zwei Orten (Konzept 05, „Zwei Ebenen der Dispatch-Overrides“) |
 | Nahkämpfer | Burst → Combo → AoE → Ranged-Fallback | Mudra, Formen, Positionals | – (DRG, MNK und VPR haben den Sprung zum Ziel im Countdown, 060b8fc82, „Der Sprung zum Ziel am Ende des Countdowns“) |
 | Phys. Ranged | DoT/Ressource → Burst → AoE/ST | Tänze (DNC) | – |

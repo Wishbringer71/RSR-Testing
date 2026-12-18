@@ -59,9 +59,10 @@ die Wiederverwendung aller Waffenfertigkeiten und Zauber; Job-Guide, 17.12.2026)
 Auftrag. **Feature entfernt.**
 
 Die Erneuerung bei Verbrauch selbst ist kein Defekt. Die Pull-Barriere des Weisen kam auf seine Vorgabe zurück (A184,
-A251): Sie erneuert bei Ablauf wie bei Verbrauch, solange der Tank eine Gruppe anläuft oder bindet, und gibt nie das
-MP der eigenen Wiederbelebung aus; ihr geltender Stand steht in Konzept 01, „SGE“, und Konzept 15, „Die Regel“. WHMs Regen und
-ASTs Aspected Benefic sind HoTs und ticken ihre Dauer ab; sie lösen die Erneuerung nur bei Ablauf aus.
+A251): Sie erneuert bei Ablauf wie bei Verbrauch, solange der Tank eine Gruppe anläuft oder bindet, und gibt nie das MP
+der eigenen Wiederbelebung aus; ihr geltender Stand steht in Konzept 01, „SGE“, und Konzept 02,
+„Pflege auf dem Tank im Pull“. WHMs Regen und ASTs Aspected Benefic sind HoTs und ticken ihre Dauer ab; sie lösen die
+Erneuerung nur bei Ablauf aus.
 
 ### 2.2 Weakness-Schwellenfaktor heilte praktisch immer
 

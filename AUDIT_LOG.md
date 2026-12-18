@@ -35877,6 +35877,60 @@ Archiv dazu belegt. Ohne Code.
 - *Prüfgrad:* statisch, Text gegen Archiv; Dokumentprüfungen (Zitate, Tabellen, Bezeichner, Gliederung, Verweise,
   Zeilenangaben) grün. Die übernommenen Sätze sind Behauptungen der Archiveinträge; gegen den Code ist das Schritt 3.
 
+### A1151 · Audit je Konzept, Schritt 2: Konzept 15, gebaute Regeln auf ihre Ebene (18.12.2026)
+
+Schritt 2 seines Auftrags vom 16.12.2026 zu Konzept 15 am Stand b6b93d995 (A1150), ohne Code. Lesender Durchgang:
+Bericht T40 eines Hilfsagenten (B1 bis B11, Fehlerklassen G1 bis G12), jeder Befund an der Stelle geprüft.
+- *Mechanischer Durchgang:* Zeilen über 120 Zeichen in 15 (32, 38, 44, 69, 74, 121, 143) und in den verlegten Stellen
+  (01 DNC, 02, 03:2371, 06:63, 08:1302, 09 Negativliste, darunter „Speicherung“ mit 496 Zeichen) umbrochen. Übergreifende
+  Klasse Zahl und Einheit über einen Zeilenumbruch („120“ / „s“): 26 Fälle in 01, 02, 03, 07, 08, 09, 10, 12, 13, 25
+  verbunden oder neu umbrochen, zwei davon aus k14a (A1150), dazu ein Fall in `docs/fork-changes-in-play.md`
+  („2600“ / „MP“).
+- *Hoch:* keiner.
+- *Nach Zuständigkeit* (B1, mittel): Die Regeln, die RSR aus dem Vergleich gebaut hat, standen nur in 15. Verlegt auf
+  ihre Ebene, je mit Urteilssatz, Vorgabe, Anforderungen und tragenden Annahmen:
+  - Konzept 02, neuer Abschnitt „Pflege auf dem Tank im Pull“ (vorher V1): seine Angaben als Tabelle mit Einordnung,
+    Sofortaktionen der Heiler, die Regel auf der Stufe „Heiler“, ihr Preis, dazu H1 bis H3, drei tragende Annahmen
+    (Gegnerzahl, Verbrauch wie Ablauf, Kosten beim Binden) und die Falsifikation.
+  - Konzept 09, neuer Abschnitt „Tankbuster-Marker: Erkennung und Negativliste“ (vorher V2): Erkennung, Negativliste,
+    Grenze; Anforderungen N1, N2, zwei tragende Annahmen, Falsifikation „Negativliste der Marker“. Die Begründung „je
+    Gebiet“ aus A338 ist widerlegt (B9) und steht jetzt als tragende Annahme ohne belegten Fall.
+  - Konzept 01: DNC „Tanzpartner neu wählen“ (vorher V5) und MCH „Hypercharge über Heat gegen Trash ohne
+    Wildfire-Ausrichtung“ (A169); beide in der Tabelle „Schadensregeln“ der Anforderungen.
+  - Verweise nachgezogen: 01 (zwei), 02 (vier), 03:2371, 06:63, 13:1446, 14:186, TODO (drei Einträge).
+- *Eingearbeitet in 15* (Skript k15b): Urteil zuerst – übernommen, geprüft und nicht übernommen, offen (B11); der
+  Meta-Satz über das Dokument gestrichen (B10); „Bestätigt …“ als „Abgleich mit Entscheidungen aus den Konzepten 01 und
+  09“, mit Grund je Abweichung (B3); PvP als ausgewertet in Konzept 25 (B5); V6 ohne Wiederholung aus 08, mit
+  Verweis (B4) und mit fünf geprüften Gegenthesen (B2); Verweise mit Titel (B6, B7); „offen“ mit TODO-Titel (B8).
+- *Toter Verweis:* 10:601 „Die Fallarbeit für die Barriere steht in Konzept 15“ stand seit 0c6e3e923; Konzept 15 hatte
+  nie Inhalt dazu. Ersetzt durch das, was WrathCombo e34e8b8 (`DRK_ActionLogic.cs`, Klon vom 02.12.2026) mit The
+  Blackest Night tut: ohne Boss sobald bereit, nicht in den ersten 15 s in Bewegung, nicht bei liegender TBN außer
+  Living Shadow unter 30 s; im Bosskampf auf einen Tankbuster und unter einer Gesundheitsschwelle, wenn der Gegner den
+  Dunkelritter anvisiert (Einfachmodus 25 %).
+- *Namen:* Dungeons in 08 und 15 deutsch nach xivapi v2 (ContentFinderCondition 1011 Das Klyteum, 831 Der Außenposten,
+  111 Die Welt der Dunkelheit, 995 Zel Tajaal - Zoraal Ja).
+- *Zitate:* „only for coordinated use“ wieder auf einer Zeile (k15b hatte es umbrochen). Das Zitat aus
+  consolegameswiki, „Meditate“ („10 Kenki is generated every tick …“) stand bis b6b93d995 über zwei Zeilen und entging
+  so der Zitatprüfung; jetzt auf einer Zeile und mit Quelle in `doc_quotes_foreign.json`.
+- *Code-Kommentare* (Ausnahme in Schritt 2, nur Verweise): `DNC_Reborn.cs`, `DancerRotation.Universal.cs` → Konzept 01,
+  DNC; `SGE_Reborn.cs` (zwei) → Konzept 02; `OtherConfiguration.cs`, `Watcher.cs`, `DataCenter.Combat.cs`,
+  `TankbusterMarkerWatch.cs` → Konzept 09; Begründungen in `fixed_values.json` (zwölf) → Konzept 02. Wortlaut sonst
+  unverändert, nur umbrochen.
+- *Nicht geändert:* WrathCombo-Bezeichner in `doc_identifiers_foreign.json` bleiben, 15 und 01 nennen sie weiter.
+- *Vorhersage:* keine; nichts am Verhalten geändert.
+- *Für Schritt 3 vorgemerkt:* der Code gegen H1 bis H3 (Pflege im Pull), N1 und N2 (Negativliste), MCH-Hypercharge und
+  DNC-Partnerwechsel an den neuen Stellen; ob die Erkennung jede Lesestelle über die Negativliste führt
+  (`IsCastingTankVfx`, `IsTankbusterAimedAt` sehen sie laut Konzept nicht); die Messwege der neuen Anforderungen, die
+  als unbelegt stehen; Ending gegen Standard Finish und Devilment des alten Partners.
+- *Eigene Fehler:* k15a setzte den Anker mit falscher Einrückung und einen Punkt hinter Zitatzeilen; k15b umbrach ein
+  fremdes Zitat; viele verlegte Zeilen waren zu lang; die Prüfung in joinunit schlug an einer Leerzeile in 07 an und
+  wurde auf einen Zählvergleich umgestellt; die Verweise in `fixed_values.json` setzte ich zuerst mit ungeschützten
+  Anführungszeichen ein, sodass die Datei kein gültiges JSON war, bis die Prüfung es zeigte; im Entwurf dieses Eintrags
+  stand, `check_release_note.py` halte `docs/fork-changes-in-play.md` gegen das Release, ohne dass ich es gelesen hatte –
+  es prüft nur Kopf und Länge des Release-Texts; vor dem Commit berichtigt und der Fall dort umbrochen.
+- *Prüfgrad:* statisch, Text gegen Text und Archiv; Dokumentprüfungen (Zitate, Tabellen, Bezeichner, Gliederung,
+  Namen, Verweise, Zeilenangaben, Kommentare, feste Werte) grün. Gegen den Code ist das Schritt 3.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

@@ -2368,9 +2368,9 @@ Puppe einen Gegner angreift, pullt ohne Countdown – das ist der Normalfall (A9
   Lightning Shot, Unmend, Lückenschließer.
 - *Ausgenommen, mit Grund:* Fenster mit Untergrenze (Weißmagier Regen und Benison bei 3 bis 5 s, Gelehrter Adloquium bei
   6 bis 7 s und Deployment bei 3 bis 4 s) erreicht Restzeit 0 nicht; für den Tank vor dem Pull gibt es die vorbeugenden
-  Heilungen (V1, Konzept 15). Der Ninja: Sein Countdown-Pfad setzt beim Fragen sein Ninjutsu-Ziel (Suiton), das dann
-  außerhalb des Pfads Mudras auslöste; Suiton selbst ist ein Angriff und bliebe ausgesperrt – die Mudras liefen ins
-  Leere.
+  Heilungen (Konzept 02, „Pflege auf dem Tank im Pull“). Der Ninja: Sein Countdown-Pfad setzt beim Fragen sein
+  Ninjutsu-Ziel (Suiton), das dann außerhalb des Pfads Mudras auslöste; Suiton selbst ist ein Angriff und bliebe
+  ausgesperrt – die Mudras liefen ins Leere.
 - *Im Kampf:* Der Samurai eröffnet mit Meikyo und Gekko, Kasha, Yukikaze wie in der Eröffnung von The Balance; der
   Maschinist mit Reassemble vor Air Anchor; der Tänzer mit Standard Step. Der erste Treffer kommt um die Sperre je
   Vorbereitung später (eine Fähigkeit rund 0,6 s; Standard Step und zwei Schritte rund 3,5 s, die der Countdown ebenso
@@ -2926,12 +2926,12 @@ selbst nutzt („Allein“ unter „Für alle Rollen“), ginge die Füllung ein
 (1) alle Rollen sofort bei voller Leiste (verworfen, „Nicht gebaut, mit Grund“); (2) Damage Dealer sofort, Tank und
 Heiler auf die Rufe ihrer Abwehr- und Heilketten, gewählt; (3) Upstreams Sperre aufheben – holte den Fehler zurück, den
 Upstream abstellte („Begründung“); (4) in jeder Jobrotation einzeln – gegen „Universell zuerst“; (5) beim Heiler nur
-Stufe 3 – die gibt es in Leichtgruppen mit zwei Balken nie, also im Duty Support kaum.
-*Bilanz von (2) im Kampf:* Stärke – Schaden, Minderung oder Heilung aus einer Leiste, deren Füllung sonst verloren geht,
-beim Tank und Heiler genau dort, wo die Abwehr ohnehin fragt. Schwäche – das Fenster ohne Bewegung und Handeln (bis 12,9
-s beim Damage Dealer, beim Heiler bis 10 s). Chance – die Spurzeilen messen Sperre und Dauer je Limit Break. Bedrohung –
-eine Fläche ohne Cast im Fenster (Gegenthese 1) und ein NPC-Begleiter, der die Leiste selbst nutzt („Allein“). Es
-überwiegt der Nutzen, weil das Fenster nur ohne angekündigten Treffer beginnt.
+Stufe 3 – die gibt es in Leichtgruppen mit zwei Balken nie, also im Duty Support kaum. *Bilanz von (2) im Kampf:* Stärke
+– Schaden, Minderung oder Heilung aus einer Leiste, deren Füllung sonst verloren geht, beim Tank und Heiler genau dort,
+wo die Abwehr ohnehin fragt. Schwäche – das Fenster ohne Bewegung und Handeln (bis 12,9 s beim Damage Dealer, beim
+Heiler bis 10 s). Chance – die Spurzeilen messen Sperre und Dauer je Limit Break. Bedrohung – eine Fläche ohne Cast im
+Fenster (Gegenthese 1) und ein NPC-Begleiter, der die Leiste selbst nutzt („Allein“). Es überwiegt der Nutzen, weil das
+Fenster nur ohne angekündigten Treffer beginnt.
 
 *Nicht gebaut, mit Grund:*
 - Tank und Heiler sofort bei voller Leiste wie die Damage Dealer: Eine Minderung ohne Treffer und eine Heilung ohne
@@ -3396,9 +3396,10 @@ Effekt und Dauer. Hast steht in der Zeile, löst aber keine aus: Ein Tempo-Buff 
 während das Essen endet. Damit stehen Auswertungen seiner Mitschnitte auf festgestellten statt angesetzten Zeiten
 (C223). Im Spiel beobachtet (Upload vom 17.11.2026, Build 6a4af80c4, 41 Kampfbeginne, A877): jede Zeile mit Werten,
 Essen und Tabelle; „food eaten in combat“ 0 s nach dem Kampfbeginn, im ACT-Mitschnitt 0,4 s später; zweimal
-„food ended in combat“ zur selben Zeit wie das Statusende im Mitschnitt, mit Zaubertempo 1604 → 1501 und GCD 2,36 → 2,38
-s (die Formel gibt für 1501 2,375 s, abgeschnitten 2,37 s; [Schätzung: die Spur rundet, die Formel schneidet ab]), unter
-Stufensynchronisation 545 → 496 und 2,40 → 2,42 s; zweimal endete das Essen außerhalb des Kampfes, ohne Zeile.
+„food ended in combat“ zur selben Zeit wie das Statusende im Mitschnitt, mit Zaubertempo 1604 → 1501 und GCD
+2,36 → 2,38 s (die Formel gibt für 1501 2,375 s, abgeschnitten 2,37 s; [Schätzung: die Spur rundet, die Formel schneidet
+ab]), unter Stufensynchronisation 545 → 496 und 2,40 → 2,42 s; zweimal endete das Essen außerhalb des Kampfes, ohne
+Zeile.
 
 **Weben:** Die Webregel nimmt keine Sekunde an. Ihre Größen sind der Rest des laufenden GCD (Abklinggruppe 58 des
 Spiels), die Wirkzeit (`GetAdjustedCastTime`), die Sperre, die der Server gab, der gemessene Rest danach, und
@@ -4768,9 +4769,9 @@ Omen, keine Blicke (A773).
   - *Abstand zur Grenze* (A789): Gemessen an #3499 und #44355 (sechs Wirken, Pakete mit 24 Zielen): getroffen bis 44°
     Abweichung, verschont ab 45°. Die 45° stimmen also. Ausgenommen sind zwei Getroffene bei 85° und 179° im Wirken vom
     11.11.2026, 18:12:49, darunter er selbst; beide erklärt die „Richtung einer Aktion“.
-  - *Richtung einer Aktion* (A791; gemessen am 11.11.2026, 18:12:49, #3499): Eine eigene Sofortaktion zum Auge kam 0,19
-    s vor dem Balkenende an (Richtung im Paket −1,72 rad, Auge bei −1,77 rad). Danach lief er 3,3 Yalm in 0,45 s nach
-    Osten, stand beim Paket des Blicks 179° vom Auge weg und bekam trotzdem Verhängnis. Gegenprobe am 13.11.2026,
+  - *Richtung einer Aktion* (A791; gemessen am 11.11.2026, 18:12:49, #3499): Eine eigene Sofortaktion zum Auge kam
+    0,19 s vor dem Balkenende an (Richtung im Paket −1,72 rad, Auge bei −1,77 rad). Danach lief er 3,3 Yalm in 0,45 s
+    nach Osten, stand beim Paket des Blicks 179° vom Auge weg und bekam trotzdem Verhängnis. Gegenprobe am 13.11.2026,
     18:27:01: dieselbe Lage mit 0,24 s vor dem Balkenende, verschont. *Schluss aus zwei Fällen:* Der Server hält die
     Richtung einer Aktion noch eine Weile nach ihr, und eine spätere Drehung des Clients zählt dann nicht. Deshalb wählt
     RSR beim Auslösen die sichere Richtung schon für Blicke, die innerhalb von Vorlauf plus Sperre dieser Aktion landen.

@@ -261,7 +261,7 @@ läuft, solange der Marker steht, wird widerlegt und bleibt es; der Markierte ve
 Abwehr, die nur am Marker hängt.
 Ort: `TankbusterMarkerWatch`.
 Nächster Schritt: Loop zur Konstruktion im Konzept, Code in Schritt 3.
-Konzept 15, „V2: Tankbuster-Marker breiter erkennen“.
+Konzept 09, „Tankbuster-Marker: Erkennung und Negativliste“.
 
 ### Schildansturm: die Einengung der Sprungziele übergeht Entscheidung B · N
 
@@ -709,12 +709,14 @@ den Code. Konzept 01, Blaumagier.
 
 Für Kardia, Deployment Tactics, Mana-Brunnen, die Blaumagier-Regeln aus A940 bis A946 sowie W1 bis W4, C1 bis C3 und
 R1 des Beastmasters fehlen Optionen mit Nullvariante oder die Falsifikation; unter den Schadensregeln für Life Surge
-(DRG) und das Ende des Wartens beim Beschwörer beides, für Ifrit vor (SMN) und die Opener-Prioritäten (PCT) die
-Optionen; für den Ansturm der Tanks (Konzept 02) Optionen, Falsifikation und Messweg. Im Kampf: Eine Regel, deren
+(DRG), das Ende des Wartens beim Beschwörer, Hypercharge gegen Trash (MCH) und den Tanzpartner (DNC) beides, für Ifrit
+vor (SMN) und die Opener-Prioritäten (PCT) die Optionen; für den Ansturm der Tanks (Konzept 02) Optionen, Falsifikation
+und Messweg, für die Pflege auf dem Tank im Pull (Konzept 02) die Optionen. Im Kampf: Eine Regel, deren
 Alternativen nie gerechnet wurden, kann eine bessere übersehen, etwa wen Kardion heilt, wann ein Horn den GCD
 verschiebt oder ob Life Surge im Burst einen größeren Treffer findet.
 Nächster Schritt: je Regel Optionen, SWOT im Kampf und die drei Hypothesen nachtragen; Messwege der Anforderungen, die
-unbelegt sind, festlegen. Konzept 01, „Anforderungen und tragende Annahmen“; Konzept 02, „Ansturm der Tanks im Kampf“.
+unbelegt sind, festlegen. Konzept 01, „Anforderungen und tragende Annahmen“; Konzept 02, „Ansturm der Tanks im Kampf“
+und „Pflege auf dem Tank im Pull“.
 
 ### Beastmaster: Brechende Welle ohne Stärkung · N
 
@@ -1680,7 +1682,7 @@ Ein Fehlschlag nach einem Phasenwechsel oder abgebrochenen Zauber listet einen M
 bestätigt haben; beim nächsten Auftreten bekommt der Markierte keine markerbasierte Abwehr.
 Ort: `TankbusterMarkerWatch`.
 Nächster Schritt: Loop zur Konstruktion im Konzept, Code in Schritt 3.
-Konzept 15, „V2: Tankbuster-Marker breiter erkennen“.
+Konzept 09, „Tankbuster-Marker: Erkennung und Negativliste“.
 
 ### Maschinist: Hypercharged wartet gegen Trash auf Wildfire · N
 
@@ -1697,7 +1699,7 @@ einem Finish oder in Devilment den Bonus bis zum nächsten Finish.
 Ort: `DancerRotation.DancePartnerNeedsChange`.
 Nächster Schritt: Statuszeilen des alten Partners beim Ending in einem Mitschnitt mit Tänzer messen, dann Loop zur
 Konstruktion im Konzept, Code in Schritt 3.
-Konzept 15, „V5: Tanzpartner neu wählen“.
+Konzept 01, DNC, „Tanzpartner neu wählen“.
 
 ### Heilung: „Heilen, wo die Heilung ganz trifft“ als wählbare Haltung · N
 

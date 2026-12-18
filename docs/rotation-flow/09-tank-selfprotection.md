@@ -75,6 +75,13 @@ geprüft, nicht im Spiel beobachtet; „Modell“: gegen ein Modell der Regel, n
 | F1 | Sicherheit vor Schaden, gewichtet mit der Wahrscheinlichkeit | ein Marker oder ein bekannter Tankbuster auf einem anderen Mitglied lenkt die Hilfe jedes Tanks und die Einzelabwehr der Heiler auf es | „Hilfe für das Ziel eines Tankbusters“ | Protokoll vom 25.10.2026 | „single defence -> Intervention … on <Mitglied>“, je Aktion |
 | F2 | Unter einer Unverwundbarkeit keine Hilfe (sein Vorschlag, 04.10.2026); das geringste Mittel | unter „Spend only …“ keine Hilfe für ein Mitglied, das jeden gewirkten Tankbuster über den Einschlag hinaus unverwundbar nimmt, und keine für einen gemessenen Tankbuster, der weniger nimmt als ein großer Schild und die Schwelle der Einzelheilung lässt | „Hilfe für das Ziel eines Tankbusters“, „Zielwahl“ | statisch | „tankbuster help held: … takes …% of max HP and leaves …%“; Ablehnung „NoTankbusterHereNeedsIt“ |
 
+*Tankbuster-Marker* (Ort: „Tankbuster-Marker: Erkennung und Negativliste“):
+
+| # | Vorgabe | prüfbares Kriterium | Ort | Beleg | Messweg |
+|---|---|---|---|---|---|
+| N1 | Negativliste im Spiel aufbauen, wenn ein Marker nachträglich als Tankbuster widerlegt ist (seine Vorgabe, 27.09.2026) | ein Marker, auf dessen Markierten bis zum Ende der Beobachtung keine gegnerische Aktion trifft, steht danach für Gebiet und Spielversion auf der Liste, und die Erkennung überspringt ihn; ein späterer Treffer im Fenster nimmt ihn heraus | „Negativliste“, Punkte „Beobachtung“ bis „Wann eine Beobachtung endet“ | A189, A211, A334, A340; Protokoll vom 23.10.2026 | unbelegt: eine Zeile, die Listen und Herausnehmen zeigt, nennt das Konzept nicht |
+| N2 | Sicher speichern, „nicht das gleiche debakel wie mit schadenstabelle bei aoe“ (dieselbe Vorgabe) | nie geschrieben, wenn nicht geladen; atomar über eine Temporärdatei; eine unlesbare Datei beiseitegelegt; geschrieben nur eine im Spielthread gezogene Kopie | „Negativliste“, Punkt „Speicherung“ | A224 (statisch) | keiner |
+
 *Tankwechsel* (Ort: „Tankwechsel nach einem Tankbuster: Geteiltes Leid auf den anderen Tank“ und
 „Die andere Seite: den Gegner einem Co-Tank in Gefahr abnehmen“):
 
@@ -127,6 +134,18 @@ geprüft, nicht im Spiel beobachtet; „Modell“: gegen ein Modell der Regel, n
   sterben.
 - *Modelle (U1, O1):* Schaden je Gegner, Heiler nach Vorausschau, Pullmischung und Bosswerte sind ohne Quelle; die
   Richtung hielt in allen gerechneten Fällen („Grenzen“ der beiden Abschnitte).
+- *Marker ohne Treffer im Fenster (N1):* Ein Tankbustermarker, auf dessen Markierten bis zum Ende der Beobachtung keine
+  gegnerische Aktion trifft, kündigt in diesem Gebiet keinen Tankbuster an. Stimmt sie nicht – der Treffer kommt nach
+  dem Fenster („Grenze“ unter „Tankbuster-Marker: Erkennung und Negativliste“) oder der Fehlschlag war einmalig –, fehlt
+  dem Markierten bei den nächsten Auftreten die Abwehr, die nur am Marker hängt (TODO,
+  „Negativliste der Tankbuster-Marker: ein später Tankbuster bleibt gelistet“ und
+  „Negativliste der Tankbuster-Marker: ein Fehlschlag listet einen bestätigten Marker“). Lauf: keiner zählt es.
+- *Je Gebiet (N1):* Derselbe Markerpfad kann in einem Kampf einen Tankbuster ankündigen und in einem anderen keinen
+  Treffer auf dem Markierten; ein solcher Kampf ist nicht belegt. Die sechs Wechsel zwischen bestätigt und verworfen in
+  seinen Protokollen vom 23.10.2026, mit denen die Teilung eingeführt wurde (A338), hatten andere Ursachen: Treffer
+  unsichtbarer Helfer, die ungelesen blieben (A334), und die zweite Beobachtung desselben Markers nach seinem Treffer
+  (A340). Stimmt die Annahme nicht, kostet die Teilung nur, dass ein falscher Marker in jedem Gebiet einmal gelernt
+  wird: je Gebiet eine überflüssige Abwehr beim ersten Auftreten. Lauf: keiner zählt es.
 
 **Falsifikation je Regelgruppe.** Je drei Hypothesen: *Kein Defekt* (ohne die Regel ginge nichts schief), *Option
 falsch* (eine andere wäre besser), *ausgeliefert, und nichts ändert sich – warum?*
@@ -175,6 +194,11 @@ falsch* (eine andere wäre besser), *ausgeliefert, und nichts ändert sich – w
   selbst trägt (seine Vorgabe). Option falsch: der Kurs unterschätzt die Heilung; die Freigabe kommt eher zu früh, die
   sichere Richtung. Nichts ändert sich: Rotationen, die ihr Heilziel selbst wählen, sehen die Sperre nicht („Grenzen“
   unter „Phase 2: Walking Dead“).
+- *Negativliste der Marker.* Kein Defekt: offen – ob ein Marker ohne folgenden Tankbuster vorkommt, für den die Liste
+  eine Abwehr spart, zeigt kein Lauf; ohne Liste kostete jeder solche Marker bei jedem Auftreten eine Abwehr. Option
+  falsch: eine Beobachtung genügt zum Listen, ohne Zählschwelle; hält als Preis (TODO,
+  „Negativliste der Tankbuster-Marker: ein Fehlschlag listet einen bestätigten Marker“). Nichts ändert sich: Wo jeder
+  Marker einen Treffer ins Fenster bringt, bleibt die Liste leer; einen Tankbuster ohne Marker berührt sie nicht.
 
 ## Rangordnung
 
@@ -750,6 +774,96 @@ Sterbe-Schwelle, die ein Treffer von voller Gesundheit in einem Schritt überspr
 Protokoll vom 01.10.2026 (zwei große auf einen Tankbuster, nichts auf den nächsten) entsteht im Plan nur, wenn jeder
 Tankbuster zwei braucht, und dann ist der nächste mit der Unverwundbarkeit oder mit allem geplant.
 
+### Tankbuster-Marker: Erkennung und Negativliste
+
+**Ein Tankbustermarker auf einem Gruppenmitglied gilt als Tankbuster, außer er steht für dieses Gebiet und diese
+Spielversion auf der Liste der Marker ohne Treffer.** Die Erkennung ist breit; was sie zu Unrecht fängt, lernt die
+Negativliste im Spiel weg. Die breite Erkennung stammt aus WrathCombo (Konzept 15,
+„V2: Tankbuster-Marker breiter erkennen“); die Negativliste ist seine Vorgabe vom 27.09.2026:
+„negativliste ingame aufbauen, wenn ein vfx nachträglich als tankbuster falsifiziert wurde. (sicher speichern, nicht das gleiche debakel wie mit schadenstabelle bei aoe)"
+
+**Erkennung (A189):** Die Tankbuster-Pfade sind Präfixe: `vfx/lockon/eff/tank` (jeder Tank-Marker) und
+`vfx/lockon/eff/sharelaser2tank` (jeder geteilte Tank-Laser) statt der vier Einzelpfade; dazu stehen
+begegnungsspezifische Pfade aus Upstream in der Liste (`DataCenter.TankbusterPaths`). Bei den Sammeltreffern
+kommen `share_1` und der Sammelmarker aus San d'Oria: The Second Walk dazu. Die Pfade sind Spieldaten
+(Asset-Namen), kein übernommener Code.
+
+**Negativliste:** `TankbusterMarkerWatch`, nach seiner Vorgabe im Spiel aufgebaut und sicher gespeichert.
+- **Beobachtung:** Jeder erkannte Marker auf einem Gruppenmitglied öffnet eine Beobachtung. Erreicht eine gegnerische
+  Aktion das markierte Mitglied — Schaden jeder Höhe, auch geblockt, pariert oder von einer Barriere geschluckt, oder
+  ein Treffer, den Unverwundbarkeit oder Ausweichen abwies; Auto-Attacken ausgenommen, Quelle anvisierbar oder
+  unsichtbarer Helfer —, ist der Marker bestätigt. Endet die Beobachtung ohne solchen Treffer, ist der Pfad widerlegt
+  und kommt auf die Liste. Die Erkennung (`UpdateTankbusterTargets`, `IsTankbusterVfxOn`) überspringt Pfade auf der
+  Liste; was sie liest – `IsCastingTankVfx`, `IsTankbusterAimedAt` –, sieht sie nicht. Dieselbe Bestätigung sagt dem
+  Tankwechsel, ob ein Treffer ein Tankbuster war (`RecordHit` meldet einen Marker, der nicht auf der Liste steht;
+  „Tankwechsel nach einem Tankbuster: Geteiltes Leid auf den anderen Tank“), und sie lernt, welcher Treffer dem Marker
+  folgte (`TankbusterMarkerHits`, „Ein Marker ohne Wirken“). Es zählt nicht nur die Effektart „Damage": Sonst widerlegte
+  ein unter Sheltron geblockter oder unter Hallowed Ground abgewiesener Tankbuster seinen Marker (A211).
+- **Je Gebiet, nicht je Pfad:** Ein Eintrag ist Gebiet und Pfad (`DataCenter.TankbusterMarkerKey`). Derselbe Pfad dient
+  in vielen Kämpfen (`tank_lockon02k1` am 23.10.2026 vor Blitzbogen, Goldene Klauen, Deftige Dachtel, Magieschock β und
+  Energetische Ballung); kündigt er in einem Kampf keinen Treffer auf dem Markierten an, nimmt der Eintrag ihn nur
+  diesem Gebiet. Dass es solche Kämpfe gibt, ist eine tragende Annahme ohne belegten Fall
+  („Anforderungen und tragende Annahmen“, *Je Gebiet*). Einträge nur mit Pfad aus der Zeit vor dieser Teilung treffen
+  kein Gebiet und bleiben unbeachtet in der Datei; der Marker gilt dort wieder als Tankbuster, bis ein Kampf im Gebiet
+  anderes zeigt.
+- **Eine bestätigte Beobachtung bleibt, bis ihr Marker die Warteschlange verlassen hat** (A340). Die meisten Treffer
+  kommen vor dem Ende der fünf Sekunden, die die Warteschlange einen Marker hält (in seinem Protokoll vom 23.10.2026 3,1
+  bis 4,95 s nach der ersten Protokollzeile des Markers). Fall A340: Endete die Beobachtung mit dem Treffer, öffnete der
+  noch stehende Marker im nächsten Durchlauf eine zweite, die kein weiterer Treffer bestätigte, und der Pfad kam auf die
+  Liste. Beim nächsten Auftreten galt der Marker als verworfen, sein Treffer nahm ihn wieder herunter: Jeder zweite
+  Marker eines echten Tankbusters bekam keine Abwehr, die nur an ihm hing (Hitzesublimierung um 17:56:58 und 17:58:46
+  desselben Kampfes, dazwischen verworfen). Wo ein anderer Treffer den Markierten im Fenster der zweiten Beobachtung
+  erreichte oder der Marker die Warteschlange vor dem Treffer verließ, blieb es aus. Spätere Treffer nach dem Ende der
+  Beobachtung zählen nicht als die des Markers (A340).
+- **Selbstkorrektur statt Zählschwelle:** Die Beobachtung läuft für gelistete Pfade weiter; bestätigt sie bei einem
+  späteren Auftreten desselben Markers im selben Gebiet einen Treffer, nimmt sie den Eintrag wieder heraus. Ein Eintrag
+  aus einem einmaligen Fehlschlag – Phasenwechsel, abgebrochener Zauber – kostet so eine ausgelassene Abwehr beim
+  nächsten Auftreten und korrigiert sich dann; deshalb genügt eine Beobachtung, und es gibt keine feste Zahl. Das gilt
+  nur, wo der nächste Treffer wieder ins Fenster fällt; einen Tankbuster, dessen Treffer stets danach kommt, behandelt
+  der Absatz „Grenze“ dieses Abschnitts. Ein einzelner Fehlschlag listet auch einen Marker, den Treffer im selben Gebiet
+  und derselben Spielversion schon bestätigt haben; beim nächsten Auftreten bekommt der Markierte keine Abwehr, die nur
+  am Marker hängt, in Savage oder Extreme ein ungeminderter Tankbuster. *Offen, mit Preis* (TODO,
+  „Negativliste der Tankbuster-Marker: ein Fehlschlag listet einen bestätigten Marker“): Konstruktion: Gelistet wird ein
+  Pfad nur, solange er in diesem Gebiet und dieser Spielversion nie bestätigt wurde; Preis: Hat fremder Schaden im
+  Fenster einen Marker einmal bestätigt, der keinen Tankbuster ankündigt, bleibt er dort Tankbuster, und jedes Auftreten
+  kostet eine überflüssige Abwehr. Ein Eintrag sperrt nur in der Spielversion, in der der Marker ohne Treffer blieb; aus
+  einer früheren Version übernommen, gilt der Marker wieder als Tankbuster (`DataCenter.MarkerLockHolds`; Konzept 13,
+  „Stufe 4: Sperren nach Regel 6“).
+- **Wann eine Beobachtung endet:** wenn der Marker die VFX-Warteschlange verlassen hat — dieselbe Warteschlange, aus der
+  die Entscheidung liest — und jeder gegnerische Zauber, der lief, solange der Marker stand, geendet hat, plus ein GCD
+  für das Eintreffen. Gezählt werden die anvisierbaren Gegner und die unsichtbaren Helfer, was diese auch wirken
+  (`DataCenter.LongestHelperCastRemaining`), nicht nur die Gegnerliste: Sonst fiel ein Treffer, den ein Helfer nach dem
+  Marker wirkte, nach einem GCD hinter das Fenster (A334). Ein zu langes Fenster lässt anderen Schaden den Marker
+  bestätigen, er bleibt Tankbuster — der Fehler liegt auf der sicheren Seite. Es zählen nicht nur Zauber, die schon beim
+  Erscheinen liefen: Sonst lag ein Zauber, der erst nach dem Marker begann, außerhalb des Fensters (A211). Belegter Fall
+  (BossModReborn, Kam'lanaut, Princely Blow): Marker, 0,3 s später beginnt der sichtbare Cast des Bosses (8,0 s), der
+  Treffer des unsichtbaren Helfers kommt 8,3 s nach dem Marker. Ein Fenster aus fünf Sekunden Warteschlange plus ein GCD
+  schlösse die Beobachtung vorher, und ein echter Tankbuster würde widerlegt.
+- **Ohne Urteil verworfen:** Das markierte Mitglied ist beim Ende tot oder nicht mehr in der Gruppe; der Kampf
+  endet vorher.
+- **Speicherung:** `TankbusterMarkerWithoutHit.json` im Konfigurationsordner, kein Download. Die frühere Datei
+  `TankbusterMarkerFalsified.json` wird nicht gelesen: Ihre Einträge entstanden unter dem fehlerhaften Kriterium
+  (geblockt, pariert oder abgewiesen galt als kein Treffer, A211). Ein zu Unrecht gelisteter echter Tankbuster hätte
+  einmal keine Abwehr bekommen. Ein zu Unrecht gestrichener Eintrag kostet dagegen nur eine überflüssige Abwehr, bis er
+  neu gelernt ist. Es gelten die Schutzwege aller Listen: nie geschrieben, wenn nicht geladen; atomar über eine
+  Temporärdatei; eine unlesbare Datei wird beiseitegelegt statt überschrieben. Geändert wird die Liste nur im
+  Spielthread, geschrieben wird eine dort gezogene Kopie, auch im Gesamtspeichern (A224). Zurücksetzen: Datei löschen
+  (`.claude/rules/code.md`, „Keine Funktion ohne Bedarf“).
+
+**Grenze:** Die Warteschlange hält einen Marker auf einem Gruppenmitglied fünf Sekunden (bestehender Wert in
+`MajorUpdater` für eine unbekannte Dauer). Als Dauer übernimmt sie die Restwirkzeit der Figur, auf der der Effekt
+liegt, nur bei einer gegnerischen Figur, die den Angriff selbst wirkt (`Service.ActorVfxCreateDetour`), nicht beim
+markierten Mitglied, dessen Zauber sein eigener ist (A334): Sonst zählte ein Marker auf einem Heiler mit 1,5 s
+Restwirkzeit 1,5 s statt fünf, für die Abwehr und für diese Beobachtung. Ein Tankbuster, der später als fünf
+Sekunden plus ein GCD nach dem Marker fällt und dessen Zauber weder von einem Gegner noch von einem Helfer läuft,
+solange der Marker steht, würde fälschlich widerlegt und bliebe es: Sein Treffer fällt bei jedem Auftreten wieder nach
+dem Fenster, und ein Treffer nach dem Fenster nimmt den Eintrag nicht heraus. Er verliert in diesem Gebiet und dieser
+Spielversion bei jedem Auftreten die Abwehr, die nur am Marker hängt. Ob es solche Tankbuster gibt, ist nicht belegt.
+*Offen, mit Preis* (TODO, „Negativliste der Tankbuster-Marker: ein später Tankbuster bleibt gelistet“): Konstruktion:
+Für einen gelisteten Pfad hält die Beobachtung, bis ein Zauber eines Gegners oder Helfers den Markierten als einziges
+Ziel trifft, längstens bis zum Kampfende, und dieser Treffer nimmt den Eintrag heraus; Preis: Ein Einzelzielzauber
+anderer Herkunft auf den Markierten streicht einen zu Recht gelisteten Pfad, und das nächste Auftreten kostet eine
+überflüssige Abwehr, bis die Beobachtung ihn wieder listet.
 ### Ein Marker ohne Wirken
 
 **Ein Tankbustermarker auf dir, zu dem kein Wirken kommt, wird mit dem Treffer geplant, der demselben Marker im selben
@@ -1282,8 +1396,8 @@ Triage gegen ihn gewinnt; die Tabelle stuft nach Rolle und beim Tank nach dem Gr
 und eine Barriere – und oft nicht der Unterschied zwischen Leben und Tod; Nascent Flash auf einen kritischen
 Schadensausteiler ist es. Seine Ordnung stellt die Gefährdung vor die Rolle; die Rolle entscheidet nur bei gleicher
 (Konzept 07, „Die Rangfolge der Zielwahl“). Gegen einen gemessenen Bedarf entscheidet der Plan (Abschnitt
-„Andere Pfade, die dem Plan ein Glied nehmen“). *Preis:* Der Krieger nimmt den ungemessenen Tankbuster ohne −19 % in 4
-s, −10 % bis 8 s und 400 Potenz Barriere; tötet der Treffer genau um diesen Teil, fängt ihn nur die Unverwundbarkeit
+„Andere Pfade, die dem Plan ein Glied nehmen“). *Preis:* Der Krieger nimmt den ungemessenen Tankbuster ohne −19 % in
+4 s, −10 % bis 8 s und 400 Potenz Barriere; tötet der Treffer genau um diesen Teil, fängt ihn nur die Unverwundbarkeit
 über die Meldung (Abschnitt „Ein gemeldeter Treffer, der tötet“), und ein toter Tank kostet meist den Kampf. Der Code
 lässt den Schadensausteiler auch gegen (a) verlieren (Defekt, TODO,
 „Urflackern: kritischer Schadensausteiler verliert gegen einen ungemessenen Tankbuster“).

@@ -1407,8 +1407,8 @@ gesicherten Weg wie die Flächentabelle.
     Zwei Einsätze ohne Balken binnen eines Fensters verschmelzen, und ein gleichnamiger Treffer, der nicht zum
     Tankbuster gehört, erhöht die Summe – beides mehr Abwehr, die sichere Richtung (Stufe 3). Heilung zwischen den
     Treffern zählt nicht: Die Summe ist, was der Tank ohne Heilung nimmt, wie der Plan rechnet (Konzept 09,
-    „Ohne Risiko"); bei langen Serien kleiner Treffer (Knallregen: sechs Treffer zusammen 85 % der maximalen LP über 11
-    s, gemessen unter der Minderung, die stand) gibt der Plan damit mehr Abwehr aus, als die Heiler nötig machten.
+    „Ohne Risiko"); bei langen Serien kleiner Treffer (Knallregen: sechs Treffer zusammen 85 % der maximalen LP über
+    11 s, gemessen unter der Minderung, die stand) gibt der Plan damit mehr Abwehr aus, als die Heiler nötig machten.
   - *Grenzen:* Einen Treffer anderen Namens, den weder Liste noch Marker nennen, führt nichts mit seinem Cast zusammen.
     Wirkt ein Helfer eine ungelistete, ungemessene Aktion, liest RSR seinen Cast nicht; sein Treffer geht an den
     sichtbaren Cast gleichen Namens, wenn der Boss einen wirkt, sonst bleibt er unter seiner eigenen Id. Endet das
@@ -1443,7 +1443,7 @@ gesicherten Weg wie die Flächentabelle.
   (`TankbusterTable.IsPartyWide`), nicht jede Aktion in diesem Fenster (A337): Sonst kamen in seinen Protokollen vom
   22. und 23.10.2026 Feldgeschrei (zwei Fassungen, bis 25 Ziele) und Wehklagen so in die Tabelle, zusammen mit dem
       echten Tankbuster, der im selben Augenblick traf, und ebenso als Tankbuster zum Tankwechsel. Den Marker bestätigt
-      ein Raidwide weiter (Konzept 15, „V2: Tankbuster-Marker breiter erkennen“, Negativliste: der Fehler liegt auf der
+      ein Raidwide weiter (Konzept 09, „Tankbuster-Marker: Erkennung und Negativliste“: der Fehler liegt auf der
       sicheren Seite). Was die Datei davon schon hält, bleibt dort, weil ein Speichern mit ihr zusammenführt und nie
       entfernt; jeder Leser übergeht es (`IsLearned`, `PredictedShare`). Ein Raidwide, der noch nicht in der Liste
       steht, kommt beim ersten Mal noch hinein und wird übergangen, sobald die Liste ihn aufnimmt.

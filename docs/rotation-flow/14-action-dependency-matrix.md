@@ -184,7 +184,7 @@ Wie RSR die drei im Kampf behandelt, steht beim Job: Konzept 01, PLD,
 | Detonator (Machinist) | Wildfire | RSR wirkt ihn nie; Wildfire zündet mit allen Stapeln von selbst. `ModifyWildfirePvE` schließt den gewechselten Knopf aus, weil `WildfirePvE` sonst in den letzten zwei GCDs von Wildfire (Sperrlücke von `StatusProvide`, siehe „Was die Matrix enthält") als Detonator hinausginge und die übrigen Stapel abschnitte. *Ausgeschlossen:* Detonator vor dem Tod des Ziels, weil keine Quelle nennt, ob die Ladung dann verfällt (geprüft 02.10.2026: Job-Guide, consolegameswiki „Wildfire“, The Balance); WrathCombo wirkt Detonator ebenfalls nicht |
 
 Wie WrathCombo dieselben Aktionen behandelt: Konzept 15,
-„Bestätigt Entscheidungen aus den Konzepten 01, 09 und 14, umgesetzt“.
+„Abgleich mit Entscheidungen aus den Konzepten 01 und 09“.
 
 **Nicht nutzbar unter einem Status** (Hammer Motif unter Hammer Time, Fire in Red unter Subtractive
 Palette, Ten Chi Jin unter Kassatsu, Plentiful Harvest unter Bloodsown Circle u. a.) sind

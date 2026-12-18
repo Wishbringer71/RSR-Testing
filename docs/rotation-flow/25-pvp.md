@@ -57,8 +57,8 @@ Bestandsaufnahme umfasst Fork, Upstream und alles, was aus anderen Werkzeugen ü
      liegenden Status; die Wache gilt in PvP mit. Im Kampf ändert das nichts, solange kein Status ihrer Liste in PvP
      vorkommt (alle aus PvE-Bosskämpfen).
    - Gegner mit Stacheln (`03-universal.md`, „Gegner mit Stacheln"): Nebula des Revolverklingen-Kämpfers (3051) trifft
-     in PvP jeden Angreifer mit 4.000 Potenz je Angriff (Fated Circle, Aktionsblatt 41511: „Counter Potency: 4,000“, 8
-     s). RSR meidet ihn wie jeden Gegner mit Stacheln.
+     in PvP jeden Angreifer mit 4.000 Potenz je Angriff (Fated Circle, Aktionsblatt 41511: „Counter Potency: 4,000“,
+     8 s). RSR meidet ihn wie jeden Gegner mit Stacheln.
      *Offen, mit Preis* (TODO, „PvP: Nebula auch vor einem sicheren Kill gemieden“): Konzept 03 verwirft eine Abwägung,
      weil kein Blatt den Betrag je Schlag nennt; in PvP nennt ihn das Blatt, und 1 Potenz ist 1 LP. Steht der
      Revolverklingen-Kämpfer vor einer Hinrichtung (Seiton Tenchu unter 50 % LP, Zantetsuken mit Kuzushi, Marksman's
@@ -234,15 +234,15 @@ Fähigkeitspfad fragt in PvP den Limit Break des Jobs, sobald die Leiste voll is
 - *Kreis um dich:* Relentless Rush (6 y), Tenebrae Lemurum (10 y), Contradance (15 y), Celestial River (15 y), Seraphism
   (30 y), Sky High (über Sky Shatter, 10 y), Advent of Chocobastion (8 y; stößt Gegner in 15 y zurück, die Zone mindert
   den Schaden der Mitglieder darin um 25 % und stärkt ihre Heilung um 25 %): wenn ein Gegner im Radius des Blatts steht.
-- *Linie, Kegel oder Ort am Boden von dir aus:* Eventide (Linie 30 y; die LP fallen auf 1, Undead Redemption hält sie 10
-  s darüber), Summon Bahamut: mit der Gegnerzahl ihrer Einstellung („AoE Count", ab Werk 3), weil sie nur treffen, was
-  in der Richtung oder am Ort steht.
-  *Offen, mit Preis* (TODO, „PvP: Limit Breaks mit Schutz- oder Heilteil nur gegen Gegner“): Southern Cross und Advent
-  of Chocobastion haben einen Teil für die Gruppe (Heilung, Schutzzone), den keine Bedingung liest; sie gehen nur nach
-  Gegnern. Die Zuordnung von Chocobastion folgt dem Blatt (Kreis um dich, 8 y); seine Einstellung „AoE Count“ ab Werk 1
-  löst fast gleich aus wie „Gegner im Radius“. Konstruktion: Southern Cross geht auch unter ein Mitglied in der
-  kritischen Klasse mit weiteren Mitgliedern im Bereich, Chocobastion auch als Schutz wie Phalanx. Preis: Die Leiste (90
-  s, 105 s) geht dann an einen Schutz statt an Schaden.
+- *Linie, Kegel oder Ort am Boden von dir aus:* Eventide (Linie 30 y; die LP fallen auf 1, Undead Redemption hält sie
+  10 s darüber), Summon Bahamut: mit der Gegnerzahl ihrer Einstellung („AoE Count", ab Werk 3), weil sie nur treffen,
+  was in der Richtung oder am Ort steht. *Offen, mit Preis* (TODO,
+  „PvP: Limit Breaks mit Schutz- oder Heilteil nur gegen Gegner“): Southern Cross und Advent of Chocobastion haben einen
+  Teil für die Gruppe (Heilung, Schutzzone), den keine Bedingung liest; sie gehen nur nach Gegnern. Die Zuordnung von
+  Chocobastion folgt dem Blatt (Kreis um dich, 8 y); seine Einstellung „AoE Count“ ab Werk 1 löst fast gleich aus wie
+  „Gegner im Radius“. Konstruktion: Southern Cross geht auch unter ein Mitglied in der kritischen Klasse mit weiteren
+  Mitgliedern im Bereich, Chocobastion auch als Schutz wie Phalanx. Preis: Die Leiste (90 s, 105 s) geht dann an einen
+  Schutz statt an Schaden.
 - *Verstärkung nur für dich* (kein Radius im Blatt): Final Fantasia, Soul Resonance: im Kampf mit einem Gegner in
   Reichweite der Rotation.
 - *Schutz:* Phalanx, Mesotes, Sky High, Eventide: vor Guard, wo Guard fällig ist (Abschnitt „PvP: Gemeinsame Aktionen",

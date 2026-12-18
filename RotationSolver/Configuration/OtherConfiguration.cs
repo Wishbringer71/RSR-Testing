@@ -32,9 +32,9 @@ internal sealed partial class OtherConfiguration
 	public static HashSet<uint> HostileCastingKnockback = [];
 
 	/// <summary>
-	/// Tankbuster marker paths the fight has shown not to be followed by a hit on the marked member
-	/// (concept 15, V2). Learned in play, never downloaded; a later hit after the same marker takes the
-	/// path out again. Paths are kept in lower case.
+	/// Tankbuster marker paths the fight has shown not to be followed by a hit on the marked member (concept 09,
+	/// "Tankbuster-Marker: Erkennung und Negativliste"). Learned in play, never downloaded; a later hit after the same
+	/// marker takes the path out again. Paths are kept in lower case.
 	/// </summary>
 	public static HashSet<string> TankbusterMarkerWithoutHit = [];
 

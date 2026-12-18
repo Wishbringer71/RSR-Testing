@@ -89,7 +89,7 @@ Weg, auf dem ein Lauf sie bestätigt oder widerlegt. „Unbelegt“ heißt: Das 
 | „aufbau einer richtigen umfassenden schadensrotation so wie bei anderen jobs“ (18.11.2026) | Die Äxte warten auf einen Abschluss, wenn 1.200 · n + K > 1.000 + 2,5 · K und das Rudel lange genug lebt | „Die Rotation als Ganzes: Wann die TP in Äxte gehen und wann in den Abschluss“ | A889 | Spurzeile „bst finisher: axes held …“, Vorhersage `bst-finisher-hold-line-form` (ebenda) |
 | keine eigene | Eine bereite Aktion wartet nur aus den zugeordneten Teilgründen | „Bereit, aber nicht genutzt im Crucible“ | A869, A1024 | Vorhersagen `bst-horn-refused-by-condition`, `bst-axe-refused-by-condition` (`predictions/2026-12-06.json`) |
 
-**Schadensregeln**, aus dem Abgleich mit The Balance (Konzept 14)
+**Schadensregeln**, aus dem Abgleich mit The Balance (Konzept 14) und WrathCombo (Konzept 15)
 
 | Vorgabe | Kriterium | Konzeptstelle | Beleg | Messweg |
 |---|---|---|---|---|
@@ -106,6 +106,8 @@ Weg, auf dem ein Lauf sie bestätigt oder widerlegt. „Unbelegt“ heißt: Das 
 | keine eigene; sein Mitschnitt vom 19.11.2026 | Bei voller Kenki-Leiste und bereitem, unbrauchbarem Zanshin bleibt kein GCD aus | SAM, „Kenki-Verklemmung, wenn Zanshin bereit ist und nicht gehen kann“ | A925 | unbelegt |
 | keine eigene; Abgleich mit The Balance | Manafication wartet auf Embolden, außer das Warten kostet vor dem Tod des Ziels einen Einsatz | RDM, „Manafication wartet auf Embolden nur, wo das keinen Einsatz kostet“ | A464 | unbelegt |
 | sein Ziel vom 19.11.2026; seine Frage vom 20.11.2026 | Die Kombo beginnt unter Embolden und 40 bis 80 s davor an ihren Kosten, am Kampfende ohne Halten | RDM, „Mana vor Embolden“ | A957, A966; `redmage_balance_model.py` | nächster Rotmagier-Mitschnitt an einer Puppe oder einem Boss (A966, keine Spurzeile) |
+| keine eigene; Abgleich mit WrathCombo | Gegen einen Nicht-Boss mit „Only use Wildfire on Boss targets“ geht Hypercharge über Heat, sobald die Werkzeuge es zulassen und die Kombo die Überhitzung überdauert | MCH, „Hypercharge über Heat gegen Trash ohne Wildfire-Ausrichtung“ | A169 | unbelegt |
+| seine Vorgabe vom 27.09.2026 | Ist der Tanzpartner tot oder geschwächt und ein verfügbares Mitglied ohne Schwäche in 30 y, fällt Ending vor Closed Position, nie während eines Tanzes; nach der Schwäche wechselt die Partnerschaft zum Mitglied mit höherem Rang | DNC, „Tanzpartner neu wählen“ | A186, A211, A223 | Mitschnitt mit Tänzer: Zeile 26 des Partnerstatus auf einem anderen Mitglied nach Zeile 25 (Tod) des Partners |
 | keine eigene; Upstream 33cd2a99b | Unter Stufe 92 malt der Opener kein Motiv unter Starry Muse | PCT, „Die Opener-Prioritäten enden mit Starry Muse“ | A462 | unbelegt |
 
 **Tragende Annahmen**, je mit dem Lauf, der sie prüft:
@@ -139,7 +141,8 @@ Weg, auf dem ein Lauf sie bestätigt oder widerlegt. „Unbelegt“ heißt: Das 
 „Minderung“, „Angriffs- und Kontrollzauber“, „Mjam Mjam Matschkuchen und Großes Reinemachen“ und „Ewige Flammen“ sowie
 für W1 bis W4, C1 bis C3 und R1 nennt das Konzept keine Optionen mit Nullvariante oder keine Falsifikation. Unter den
 Schadensregeln fehlen Optionen und Falsifikation für Life Surge (DRG) und das Ende des Wartens beim Beschwörer (SMN,
-*Das Warten endet*), die Optionen mit Nullvariante für Ifrit vor (SMN) und die Opener-Prioritäten (PCT); die Messwege,
+*Das Warten endet*), Hypercharge gegen Trash (MCH) und den Tanzpartner (DNC), die Optionen mit Nullvariante für Ifrit
+vor (SMN) und die Opener-Prioritäten (PCT); die Messwege,
 die die Tabelle „unbelegt“ nennt, sind nicht festgelegt. TODO,
 „Konzept 01: Optionen und Falsifikation für eingreifende Regeln“.
 
@@ -242,8 +245,8 @@ Einziger Heiler mit einem zweistufigen Cast-Modell (Eukrasia + Folgeaktion). Das
 (`_EukrasiaActionAim`), die kein anderer Job kennt — die acht Stufen sind größtenteils diesem Modell geschuldet. Einen
 eigenen Sustain-Zweig für Eukrasian Diagnosis auf dem Tank gibt es nicht. Die Barriere im Pull läuft über die gemeinsame
 Heilerregel `TryPullUpkeepOnTank` als Eukrasia-Ziel in Stufe 1 (`PullBarrierDue`, Option `UsePreEukrasianDiagnosis`, ab
-Werk an). Regel, seine Vorgabe und ihr Preis: Konzept 15, „V1: Vorbeugender HoT oder Schild auf den Tank im Pull“ und
-„Was die Erneuerung im Kampf kostet“.
+Werk an). Regel, seine Vorgabe und ihr Preis: Konzept 02, „Pflege auf dem Tank im Pull“ und „Was die Erneuerung im
+Kampf kostet“.
 
 **Phlegma vor dem Flächenschaden, nach Pneuma, nicht unter Eukrasia (Upstream 6840fe963, A1054).** Upstream hat Phlegma
 hinter Eukrasian Dosis und Dyskrasia geschoben, damit der erste GCD nach dem Countdown die Eukrasian Dosis ist, auf die
@@ -327,7 +330,7 @@ Panhaima des Weisen und die Glocke des Weißmagiers, mit derselben Beschränkung
 08, „Reaktive Gruppenheilung in eine Trefferserie: Glockenspiel, Makrokosmos, Panhaima, Seraphenlehre“, Punkt
 „Dieselben zwei Unteroptionen bei den anderen Heilern“). Als einziger Heiler ohne Pflege auf dem Tank im Pull: Er hat
 keinen Sofortschild (Adloquium hat Wirkzeit), und Stehenbleiben ist erst am Ende des Wall-to-Wall vorgesehen (Konzept
-15, „V1: Vorbeugender HoT oder Schild auf den Tank im Pull“).
+02, „Eine Regel für alle Heiler“).
 
 **Deployment Tactics nur mit jemandem, der den Schild bekommt (A597).** Die Aktion verbreitet das Galvanize ihres
 Ziels auf die Gruppenmitglieder im Umkreis (Wirktext PvE: „Extends Galvanize effect cast on self or target party member
@@ -545,12 +548,12 @@ Thunderclap zum Ziel, nur von außerhalb der Nahkampfreichweite (`PullGapCloser`
 Balance nimmt der Monk die Flächen-GCDs, sobald zwei Gegner in 3 Yalm um ihn stehen, damit er in der Mitte des Rudels
 steht („position yourself in the centre of the mobs", Upstreams Kommentar); die Schwelle 2 ist Upstreams Zahl, nicht
 hergeleitet. *Offen, mit Preis* (TODO, „Monk: Flächen-GCDs unter Perfect Balance ab zwei Gegnern“): Nach den Wirktexten
-verliert die Fläche auf zwei Gegnern. Shadow of the Destroyer 120, Four-point Fury 140, Rockbreaker 150 je Gegner (5
-Yalm um den Spieler) stehen gegen Leaping Opo 260 (mit Fury 460), Rising Raptor 340 (540) und Pouncing Coeurl 310 (460)
-(Job-Guide Monk, 16.12.2026): auf zwei Gegnern 240, 280, 300; ohne Fury gewinnt die Fläche ab drei, mit Fury ab vier
-(480, 560, 600). Ab zwei Gegnern verliert der Monk dort je GCD rund 200 Potenz, drei GCDs je Perfect Balance.
-Konstruktion: die Schwelle über den Potenzvergleich wie beim Dunkelritter (`ActionTooltip.AreaOutdamagesSingle`); die 3
-Yalm für die Stellung in der Mitte bleiben davon getrennt.
+verliert die Fläche auf zwei Gegnern. Shadow of the Destroyer 120, Four-point Fury 140, Rockbreaker 150 je Gegner
+(5 Yalm um den Spieler) stehen gegen Leaping Opo 260 (mit Fury 460), Rising Raptor 340 (540) und Pouncing Coeurl 310
+(460) (Job-Guide Monk, 16.12.2026): auf zwei Gegnern 240, 280, 300; ohne Fury gewinnt die Fläche ab drei, mit Fury ab
+vier (480, 560, 600). Ab zwei Gegnern verliert der Monk dort je GCD rund 200 Potenz, drei GCDs je Perfect Balance.
+Konstruktion: die Schwelle über den Potenzvergleich wie beim Dunkelritter (`ActionTooltip.AreaOutdamagesSingle`); die
+3 Yalm für die Stellung in der Mitte bleiben davon getrennt.
 
 **Six-sided Star als letzte Waffenfertigkeit** auf dem Ziel (A413; Erkennung: Konzept 03,
 „Der letzte Schlag auf ein Ziel“; Option
@@ -823,8 +826,8 @@ Nahkampfreichweite); dann geht auch die Kombo nicht, die Lage ist eine andere.
 - *Kenki-Wege am Code:* Jeder Stand, in dem die Kombo sich sperrt (über 85, 90 oder 95 Kenki), hat einen Verbraucher
   (A925): Zanshin ab 50 (bereit), Shinten oder Kyuten ab 50, Senei oder Guren ab 25 bei laufendem Ikishoten. Keiner
   dieser Wege hängt an einer Sperre, die die Kombo zugleich hält.
-- *Pull ohne Countdown (A924):* Der Countdown-Pfad liefert Meikyo Shisui (bis 14 s vor dem Pull) und True North (bis 5
-  s); beide nennen keine Potenz und gehen vor dem ersten GCD. Ein Trank geht dort nicht: `UseBurstMedicine` lehnt
+- *Pull ohne Countdown (A924):* Der Countdown-Pfad liefert Meikyo Shisui (bis 14 s vor dem Pull) und True North (bis
+  5 s); beide nennen keine Potenz und gehen vor dem ersten GCD. Ein Trank geht dort nicht: `UseBurstMedicine` lehnt
   außerhalb des Kampfes ohne Countdown für jede Rotation ab (A433).
 - *Puppenreihe (A923):* Zanshin, Kyuten, Guren und die Flächen-Iaijutsu zählen die Nachbarpuppen als Ziele.
 - *Pull-Vorbereitung:* Sie läuft nach dem Zurücksetzen von Zielvorgabe, Sonderende und Heilprüfung, die die Wahl des GCD
@@ -942,6 +945,14 @@ vollständig eine Abfolge von Aufstiegsstufen. Reassemble und die Buffs: Konzept
 - *Prüfmittel:* keines. Die Wirkung zeigt nur ein Mitschnitt (die *Vorhersage* unter *Falsifikation*); ein Skript, das
   die Zeile im Code sucht, prüfte nur, dass sie steht, nicht dass sie wirkt.
 - *Kosten:* die der Größe (Konzept 03, K3, *`DamageWindowOpen` – Raidbuff liegt an*).
+
+**Hypercharge über Heat gegen Trash ohne Wildfire-Ausrichtung** (A169). Mit „Only use Wildfire on Boss targets" fällt
+Hypercharge über Heat auf einem Nicht-Boss wie ohne Wildfire-Ausrichtung, sobald die Werkzeuge es zulassen, und nur,
+wenn die Kombo die Überhitzung überdauert (Dauer aus dem Wirktext). WrathCombo macht es ebenso
+(`ShouldUseHyperchargeST`; Konzept 15, „Antwort“). Grund: Ohne diese Regel hielte RSR Heat dort für ein Wildfire zurück,
+das nie fällt; Hypercharge käme erst bei 100 Heat, gegen Trash gäbe es weniger Überhitzungen, und Heat liefe über.
+Für Hypercharged aus Barrel Stabilizer gilt das nicht („Hypercharged fällt in der letzten Gelegenheit, wenn Wildfire
+ausbleibt“).
 
 **Hypercharged fällt in der letzten Gelegenheit, wenn Wildfire ausbleibt** (Baustein: Konzept 03,
 „Rückfälle vor Ablauf“). Hypercharged (Barrel Stabilizer, eine Überhitzung ohne Heat) wartet in den übrigen Pfaden auf
@@ -1089,6 +1100,45 @@ Hook-Profil  CountDown · GeneralGCD · Emergency · Attack · DefenseArea · De
 „Physische Fernkämpfer (BRD · MCH · DNC)“, „Wo die Gruppe auseinanderläuft“.
 
 ---
+
+**Tanzpartner neu wählen** (A186). Stirbt der Partner, endet die Partnerschaft; trägt er nach einer Wiederbelebung die
+Schwäche, wählt der Tänzer ein anderes Mitglied; endet sie, wählt er erneut. Seine Vorgabe (27.09.2026):
+„tanzpartner wärend todes aufheben und während des rezzdebuffs neu bewerten, wer am meisten schaden verurschachen würde. wenn rezzdebuff dann nach ablauf weg ist, erneut neu bewerten."
+Die Idee, bei totem Partner neu zu wählen, stammt aus WrathCombo (Konzept 15, „V5: Tanzpartner neu wählen“). Gebaut als
+`DancerRotation.DancePartnerNeedsChange` (Stufe „Tänzer": nur er hat einen Partner; A186), gelesen von `DNC_Reborn` vor
+Closed Position: trifft sie zu, fällt Ending, und Closed Position wählt über die bestehende Partnerwahl neu.
+
+- **Tod:** Ist der Partner tot oder trägt niemand mehr den Partnerstatus des Tänzers, endet die Partnerschaft sofort —
+  außer während eines Tanzes, dann mit seinem Ende. Ob das Spiel den Partnerstatus beim Tod entfernt, sagt der Job-Guide
+  nicht; die Regel greift in beiden Fällen.
+- **Schwäche:** Trägt der Partner Weakness, Brink of Death oder Damage Down — dieselbe Menge, die die
+  Partnerwahl ausschließt —, wird gewechselt, sobald ein anderes Gruppenmitglied ohne sie verfügbar ist. Ohne
+  Alternative bleibt er Partner: geschwächt teilt er die Buffs noch.
+- **Nach der Schwäche:** Steht ein Mitglied mit höherem Rang in der Partnerpriorität verfügbar, wird gewechselt.
+  „Wer am meisten Schaden verursacht" ist diese Priorität, dieselbe Ordnung wie bei der ersten Wahl. Ein in den
+  Einstellungen namentlich gewählter Partner wird nur für Tod oder Schwäche ersetzt.
+- **Verfügbar** ist, wen auch die erste Wahl nähme: nicht ein zweiter Tänzer und nicht dessen Partner. Mit zwei Tänzern
+  in der Gruppe endete sonst die Partnerschaft alle 30 s zugunsten des Partners des anderen, und Closed Position wählte
+  denselben Partner wieder (A211). Und nur, wer in Reichweite von Closed Position steht (30 y, Spieldaten;
+  `TargetInfo.Range`). Dieselbe Grenze gilt für die Partnerwahl selbst (A223), weil nach ihr nichts mehr die Entfernung
+  prüft: Ein unerreichbarer Partner ginge ans Spiel, würde abgelehnt und im nächsten Frame erneut gewählt, an der Spitze
+  der oGCD-Reihenfolge des Tänzers (Schluss aus dem Code, nicht beobachtet). Ohne Mitglied in Reichweite bleibt der
+  Tänzer ohne Partner, bis eines hineinkommt.
+- **Zeitpunkt:** Für einen Wechsel erst, wenn Closed Position bereit ist (30 s Abklingzeit, Job-Guide) — sonst
+  hätte der Tänzer bis dahin keinen Partner. Nie während eines Tanzes, damit das Finish den Partner noch
+  erreicht. Ending hat 1 s Abklingzeit.
+- **Was Ending dem alten Partner nimmt:** Ob Ending Standard Finish und Devilment auf dem alten Partner beendet, sagen
+  die Wirktexte nicht (Ending: „Ends dance with your partner.“; Closed Position: „Effect ends upon reuse.“; Job-Guide,
+  17.12.2026); unbelegt. Beendet es sie, kostet ein Wechsel direkt nach einem Standard Finish oder in Devilment den
+  alten Partner seinen Bonus, und der neue hat ihn bis zum nächsten Finish nicht; ein Wechsel kurz vor dem nächsten
+  Standard Step verlöre nichts. Für den Tod gilt das nicht, ein Toter trägt nichts. *Offen, mit Preis* (TODO, „Tänzer:
+  Partnerwechsel gegen Standard Finish und Devilment des alten Partners“): Konstruktion: Ein Wechsel ohne Tod fällt
+  kurz vor dem nächsten Standard Finish und nicht während Devilment; Preis: Bis dahin trägt ein geschwächter Partner die
+  Buffs weiter, und ein stärkeres Mitglied bekommt sie später.
+
+**Folge im Kampf:** Nach der Wiederbelebung des Partners gehen Standard Finish und Devilment an ein anderes
+Gruppenmitglied, bis die Schwäche endet; danach zurück an den ersten. Ein neuer Partner erhält Standard Finish
+erst mit dem nächsten Standard Finish.
 
 **Improvisation schließt sofort ab** (`DNC_Reborn`). RSR beginnt Improvisation für die Heilung nach einem Treffer und
 schließt den Tanz sofort mit Improvised Finish ab: 5 % Barriere für 30 s für die Gruppe in 8 y (0 Stapel, Job-Guide);
@@ -2730,8 +2780,8 @@ Beastmaster noch, nicht alle Fähigkeiten stehen am Anfang zur Verfügung.
 - *Instinktäxte:* vier Äxte (Volant, Rampant, Durant, Eldritch), ab 100 TP, 400 bis 1.000 mit den TP, jede gibt das Herz
   ihrer Affinität (7 s; Avalanche Rampant, Mistral Durant, Spinning Eldritch, Gale Volant). Jede verbraucht alle TP und
   trifft mit 4 Potenz je TP (400 bei 100, 1.000 bei 250; 44884). Ab 250 TP (Stufe 50) die Abschlüsse Brutal Rage,
-  Hawkish Talons, Risen Fall, Calamity (1.200, Sunstrider oder Moonstalker): Sie treffen das Ziel und jeden Gegner in 6
-  Yalm um es, Calamity eine Linie von 10 Yalm vor dir (44930 bis 44933), also 4,8 je TP und Ziel; sie sind
+  Hawkish Talons, Risen Fall, Calamity (1.200, Sunstrider oder Moonstalker): Sie treffen das Ziel und jeden Gegner in
+  6 Yalm um es, Calamity eine Linie von 10 Yalm vor dir (44930 bis 44933), also 4,8 je TP und Ziel; sie sind
   Instinktfertigkeiten und schließen Kombos.
 - *Kombos* (Job-Guide na, „Instinctual Combos", 02.11.2026): Zwei Instinktfertigkeiten – deine oder die des Begleiters –
   innerhalb von 7 s geben Zusatzschaden. Jede gibt ihr Herz für 7 s, die nächste in dieser Zeit schließt eine Kombo und
@@ -2742,8 +2792,8 @@ Beastmaster noch, nicht alle Fähigkeiten stehen am Anfang zur Verfügung.
   die Kombo-Aktionen (44910–44916) haben keinen. Eine Kombo mit einer Fertigkeit des Begleiters gibt einen Stapel
   Natural Instinct (ab Stufe 40, Wild Heart IV), eine mit einer eigenen einen Stapel Mastered Instinct (ab Stufe 28,
   Wild Heart III; xivapi Trait 693, 694, 16.12.2026). Rally (Stufe 28) gibt 40 TP plus 70 je Mastered Instinct, Rallying
-  Cheer (Stufe 40) 30 Begleiter-TP plus 70 je Natural Instinct; je 120 s, ab Stufe 42 (Rally) und 48 (Rallying Cheer) 90
-  s (44905, 44904; Trait 756, 757).
+  Cheer (Stufe 40) 30 Begleiter-TP plus 70 je Natural Instinct; je 120 s, ab Stufe 42 (Rally) und 48 (Rallying Cheer)
+  90 s (44905, 44904; Trait 756, 757).
 - *Kampfhörner* (2 s außerhalb, im Kampf 90 s ab dem Rückzug des Begleiters): Ein Ruf gibt One with Nature (Stufe 18):
   einmal Entfesseln oder Borrow. Ab Stufe 30 setzt der Ruf die Abklingzeit von Entfesseln zurück, ab 34 die von Borrow.
 - *Dressur* (3 s): die Instinktfertigkeit des Begleiters, ab 100 Begleiter-TP, Attacke-Wert 500 bis 1.250 (bei neun
@@ -3411,12 +3461,12 @@ endet, bevor der GCD frei wird.
   Webfenster fällig wird, kommt nach dem nächsten GCD, der Begleiter bis zu einem GCD später. Ob der Begleiter in dieser
   Zeit mehr bringt als der verschobene GCD, ist unbelegt: Die Blätter nennen keinen Wert für seine automatischen
   Angriffe, und aus seinen Mitschnitten mit Beastmaster-Kämpfen (11. und 14.11.2026) ist der Schaden des Begleiters je
-  Sekunde nicht ausgewertet. Die Gegenrechnung: Bei den späten Schlägen im Stand (9 von 51, B6) fehlt der Begleiter 1,6
-  s länger (4,1 statt 2,5 s), um höchstens 0,5 s GCD zu sparen (rund 0,2 GCD, bei 420 Potenz je GCD rund 85 Potenz); mit
-  den Annahmen des Modells (Dressur 500 alle 7,5 s, rund 67 Potenz je Sekunde, ohne automatische Angriffe und Kombos)
-  sind 1,6 s Begleiter mindestens rund 107 Potenz *[Schätzung]*. Die Regel folgt der bestehenden Absicht, dass eine
-  Fähigkeit den GCD nicht verschiebt; sie ist eine tragende Annahme, Messweg: Schaden des Begleiters je Sekunde aus den
-  Mitschnitten gegen 0,5 s eigenen GCD. TODO, „Beastmaster: Schaden in den Regeln der Hörner und des Abschlusses“.
+  Sekunde nicht ausgewertet. Die Gegenrechnung: Bei den späten Schlägen im Stand (9 von 51, B6) fehlt der Begleiter
+  1,6 s länger (4,1 statt 2,5 s), um höchstens 0,5 s GCD zu sparen (rund 0,2 GCD, bei 420 Potenz je GCD rund 85 Potenz);
+  mit den Annahmen des Modells (Dressur 500 alle 7,5 s, rund 67 Potenz je Sekunde, ohne automatische Angriffe und
+  Kombos) sind 1,6 s Begleiter mindestens rund 107 Potenz *[Schätzung]*. Die Regel folgt der bestehenden Absicht, dass
+  eine Fähigkeit den GCD nicht verschiebt; sie ist eine tragende Annahme, Messweg: Schaden des Begleiters je Sekunde aus
+  den Mitschnitten gegen 0,5 s eigenen GCD. TODO, „Beastmaster: Schaden in den Regeln der Hörner und des Abschlusses“.
 - *W2 – Ansturm ohne Abstandsgrenze.* Shield Charge, Brutal Rage und Hawkish Talons gingen auf jeden Abstand bis 20 und
   25 y. Das widerspricht dem Text der Einstellung „Only use damaging gap closers within this distance" (Text der
   Einstellung, bindet). Im Kampf: Steht er für eine Mechanik 15 y vom Boss, trägt ihn Brutal Rage bei 250 TP zurück in

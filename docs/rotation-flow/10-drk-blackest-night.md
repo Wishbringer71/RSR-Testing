@@ -10,8 +10,8 @@
 (Reprisal) noch Abtausch (Arm's Length), beim Weißmagier keine Betäubung durch Sanctus. Das gilt
 ausschließlich für Gruppenpulls, Wall-to-Wall; in Bosskämpfen gilt die Aussage nicht.**
 
-Der Grund liegt im Spielgeschehen und nicht in der Symmetrie der Regeln: Die Barriere zahlt ihre 3000
-MP nur als Dark Arts zurück, wenn sie **vollständig** aufgezehrt wird, und aufgezehrt wird sie allein
+Der Grund liegt im Spielgeschehen und nicht in der Symmetrie der Regeln: Die Barriere zahlt ihre 3000 MP
+nur als Dark Arts zurück, wenn sie **vollständig** aufgezehrt wird, und aufgezehrt wird sie allein
 vom eingehenden Schaden. Jede Minderung, die währenddessen läuft, drosselt genau den Strom, der die
 Barriere brechen soll — Reflexion nimmt 10 % von jedem Gegner, Abtausch verlängert bei jedem physischen
 Angreifer den Abstand zwischen zwei Angriffen um 20 % für 15 Sekunden (es bleiben 83 % seiner Angriffe), eine
@@ -598,7 +598,13 @@ The Balance: Dark Knight Basic Guide, „Last Updated: 14 Aug, 2026“, „Patch
   offene Lagen“).
 - *The Balance zu Living Dead:* „an inexperienced healer may heal too much during Living Dead, preventing Walking
   Dead from activating" — dieselbe Lage, die die Living-Dead-Rückhaltung der Heiler regelt (Konzept 09).
-- *WrathCombo:* Die Fallarbeit für die Barriere steht in Konzept 15.
+- *WrathCombo* (Commit e34e8b8, 02.12.2026, gelesen 18.12.2026; Werkzeugquelle, `DRK_ActionLogic.cs`): Außerhalb eines
+  Bosskampfs legt es The Blackest Night als erste Abwehr, sobald sie bereit ist, ohne Mindestzahl an Gegnern, nicht in
+  den ersten 15 s des Kampfs in Bewegung und nicht, solange schon eine Barriere aus The Blackest Night auf dem
+  Dunkelritter liegt, außer Living Shadow ist in 30 s bereit. Im Bosskampf legt es sie auf einen eingehenden Tankbuster
+  und, wenn der Gegner den Dunkelritter anvisiert, unter einer Gesundheitsschwelle (im Einfachmodus 25 %). RSR verlangt
+  im Pull die Gegnerzahl als seine Vorgabe und hat für die Auto-Angriffe eines Bosses keinen Zweig (Punkt
+  „Wo die Quelle weiter geht als die Regel“).
 - *xivanalysis:* zählt die Nutzung der Abwehr, ohne Zeitpunktregel.
 
 ## Ausgeschlossen

@@ -228,8 +228,8 @@ bleiben Bahamut und Phoenix zu, und der Buff wartet je dritten Zyklus rund 95 s 
 Burstphase; Preis der Konstruktion: zündet der andere in dieselbe Lücke, hält die Sperre gegen das Überschreiben die
 eigene Ladung zurück, bis sein Buff ausläuft).
 *Gegenthese 1 (ein Buff vor Bahamut oder Phoenix ist schwächer als in Solar):* Trifft für die Phase zu; das Warten auf
-Solar kostet aber bis zu 95 s Buff, das Warten auf die nächste Demi höchstens den Abstand bis zu ihr (rund 57 s bei 2,35
-s GCD). Die Annahme, Buff und Solar fielen beim einzigen Beschwörer ohnehin zusammen, ist für GCDs unter 2,50 s
+Solar kostet aber bis zu 95 s Buff, das Warten auf die nächste Demi höchstens den Abstand bis zu ihr (rund 57 s bei
+2,35 s GCD). Die Annahme, Buff und Solar fielen beim einzigen Beschwörer ohnehin zusammen, ist für GCDs unter 2,50 s
 widerlegt. *Gegenthese 2 (Gruppe ohne beobachteten Buff):* Am Pull kennt die Uhr noch keinen Gruppen-Buff. Dort geht der
 Buff ohnehin mit Solar; danach zählen die beobachteten. Ein Mitglied, das seinen Buff in einem Rudel nicht setzt, zählt
 in diesem Rudel nicht – der Buff folgt dann der eigenen Burstphase. *Gegenthese 3 (ausgeliefert, und nichts ändert

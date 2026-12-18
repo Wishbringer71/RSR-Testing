@@ -490,8 +490,8 @@ nur die teuerste Antwort auf ihn.
 
 Ein laufender HoT senkt die Schwellen von `HealthSingleSpell` (65 %) zu `HealthSingleSpellHot` (55 %), linear nach
 seiner Restzeit über pauschal 15 s (`StateUpdater.GetHealingOfTimeRatio`), aus jeder Quelle – ohne zu wissen, wie stark
-er gegen den Strom ist. Die 15 s sind eine feste Zahl ohne Herleitung; HoTs laufen 15 s (Medica II, Aspected Helios), 18
-s (Regen), 21 s (Whispering Dawn) oder 24 s (Asylum) (*Offen*, TODO,
+er gegen den Strom ist. Die 15 s sind eine feste Zahl ohne Herleitung; HoTs laufen 15 s (Medica II, Aspected Helios),
+18 s (Regen), 21 s (Whispering Dawn) oder 24 s (Asylum) (*Offen*, TODO,
 „Laufender HoT: Schwellensenkung über pauschal 15 s“; Konstruktion: die Laufzeit des HoT aus seinem Wirktext,
 `DefensiveValues.DurationOf`, wie sie der Pfad gegen DoTs liest: Konzept 08, „Aufbau von H1 mit Lernen“). Als HoT gilt
 jeder Status, dessen eigener Wirktext „regenerating HP over time" sagt (`StatusHelper.IsAnyHealOverTime`, 84 Status im

@@ -2,8 +2,8 @@ using ECommons.DalamudServices;
 namespace RotationSolver.Engine.Helpers;
 
 /// <summary>
-/// Learns which tankbuster markers are not tankbusters (concept 15, V2): a negative list built in play once a marker
-/// is falsified as a tankbuster after the fact, stored safely.
+/// Learns which tankbuster markers are not tankbusters (concept 09, "Tankbuster-Marker: Erkennung und Negativliste"): a
+/// negative list built in play once a marker is falsified as a tankbuster after the fact, stored safely.
 /// </summary>
 /// <remarks>
 /// <para>Every marker that the tankbuster paths catch on a party member opens a watch, for the area it appears in:

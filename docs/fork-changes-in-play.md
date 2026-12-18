@@ -455,9 +455,9 @@ the low 16 bits only, and a raidwide that hit a tank harder than that could be r
   Rite's level are off by default. Whether a raise is swiftcast follows `Raise with Swiftcast or Dualcast`
   alone, kept per job; the Summoner's own option for Swiftcast on Resurrection is gone.
 - **A job that can raise keeps the MP for it.** In combat and in a party, healers, Summoner and Red Mage spend MP on
-  damage only while the raise's cost - or "Don't raise below this MP" where that is higher - is left. A healer at 2600
-  MP does not cast the damage spell that would take him below 2400 and leave a dead member waiting for MP; heals and
-  free casts go on. Setting "Keep the MP a raise needs", on by default.
+  damage only while the raise's cost - or "Don't raise below this MP" where that is higher - is left. A healer at
+  2600 MP does not cast the damage spell that would take him below 2400 and leave a dead member waiting for MP; heals
+  and free casts go on. Setting "Keep the MP a raise needs", on by default.
 - **Swiftcast stays ready for the raise.** While a job's raise is learned and "Raise with Swiftcast or Dualcast" is on,
   damage no longer takes Swiftcast unless you switch it on yourself: Red Mage used it for Verthunder and Veraero in
   every burst and for any hard-cast Verthunder III or Veraero III; it now does so only with the new option "Use

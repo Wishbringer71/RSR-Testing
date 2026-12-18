@@ -598,17 +598,17 @@ Abklingzeit 180 s.
   „Limit Panhaima …“, ab Werk aus. Eingeschaltet blieben ihre großen Werkzeuge in den Serien ohne Marker ungenutzt, die
   die Glocke kennt (A349). Alle drei gewinnen wie die Glocke mit jedem weiteren Treffer und vor einem schweren
   (Job-Guide, 31.10.2026): Macrocosmos sammelt 15 s lang die Hälfte des erlittenen Schadens und heilt ihn danach zurück,
-  dazu 200 Potenz; Panhaima legt eine Barriere von 200 Potenz, die nach jedem Bruch neu entsteht, bis zu fünfmal in 15
-  s, und heilt 100 je übrigem Stapel; Seraphism heilt 20 s lang alle im Umkreis und macht Adloquium und Concitation zu
-  Sofortheilungen. Gebaut wie beim Weißmagier, je Job zwei Unteroptionen unter der Beschränkung, ab Werk an: vor einem
-  angekündigten Flächentreffer, den die Schranke als gefährlich misst und der den Heiler erreicht (`AreaDefenseDanger`,
-  `AreaHitOnMe`), und in eine gelernte Serie (`HitSeries`, `CustomRotation.HitSeriesHitsLeft`) – auch außerhalb der
-  Abwehrflagge, im allgemeinen Platz (Macrocosmos ist ein GCD, die beiden anderen oGCDs). Die Serie ist so gezählt, wie
-  die Glocke zählt (20 s, ein Treffer je Sekunde, ihn und ein weiteres Mitglied); für die 15 s von Macrocosmos und
-  Panhaima reicht die Frage, ob noch Treffer ausstehen. *Im Kampf:* Mit der Beschränkung an fällt etwa Panhaima vor den
-  vier Türmen von Ersticken des Fleisches statt gar nicht; ohne sie ändert sich nichts. Haima (die Einzelfassung)
-  bleibt, wie sie ist: Die Serien auf einem Tank misst die Tankbuster-Tabelle (Konzept 13, „Die Tankbuster-Tabelle“),
-  und der Weise setzt Haima schon auf jede Einzelabwehr.
+  dazu 200 Potenz; Panhaima legt eine Barriere von 200 Potenz, die nach jedem Bruch neu entsteht, bis zu fünfmal in
+  15 s, und heilt 100 je übrigem Stapel; Seraphism heilt 20 s lang alle im Umkreis und macht Adloquium und Concitation
+  zu Sofortheilungen. Gebaut wie beim Weißmagier, je Job zwei Unteroptionen unter der Beschränkung, ab Werk an: vor
+  einem angekündigten Flächentreffer, den die Schranke als gefährlich misst und der den Heiler erreicht
+  (`AreaDefenseDanger`, `AreaHitOnMe`), und in eine gelernte Serie (`HitSeries`, `CustomRotation.HitSeriesHitsLeft`) –
+  auch außerhalb der Abwehrflagge, im allgemeinen Platz (Macrocosmos ist ein GCD, die beiden anderen oGCDs). Die Serie
+  ist so gezählt, wie die Glocke zählt (20 s, ein Treffer je Sekunde, ihn und ein weiteres Mitglied); für die 15 s von
+  Macrocosmos und Panhaima reicht die Frage, ob noch Treffer ausstehen. *Im Kampf:* Mit der Beschränkung an fällt etwa
+  Panhaima vor den vier Türmen von Ersticken des Fleisches statt gar nicht; ohne sie ändert sich nichts. Haima (die
+  Einzelfassung) bleibt, wie sie ist: Die Serien auf einem Tank misst die Tankbuster-Tabelle (Konzept 13,
+  „Die Tankbuster-Tabelle“), und der Weise setzt Haima schon auf jede Einzelabwehr.
 - *Die Gesundheit der Gruppe beim Setzen* zählt für die Platzierung nicht, für den zweiten Druck schon. Die 2000 Potenz
   sind kein einzelner Heilstoß, sondern fünf Auslösungen zu 400, jede erst nach einem Schaden am Weißmagier; die Glocke
   muss also vor den Treffern stehen, wenn die Gruppe meist noch voll ist, und jede Auslösung heilt frischen Schaden.
@@ -1291,23 +1291,24 @@ Seine Mitschnitte sind eine Stichprobe aus wenigen Instanzen; die Breite geben d
 ### Was seine Mitschnitte zeigen
 
 Seine ACT-Mitschnitte vom 25. und 26.10.2026 (A428, A430), ausgewertet mit `act_heal_need.py`: Pilgers Pfad als
-Beschwörer; als Weißmagier Alexandria, Vanguard, the Clyteum, die Allianz-Raid-Instanz World of Darkness
-(stufensynchron), Zoraal Ja (Everkeep) und Alexander, zusammen rund 100 Minuten Kampf.
+Beschwörer; als Weißmagier Alexandria, Der Außenposten, Das Klyteum, die Allianz-Raid-Instanz Die Welt der
+Dunkelheit (stufensynchron), Zoraal Ja (Zel Tajaal) und Alexander, zusammen rund 100 Minuten Kampf.
 
 - *Gegnerische DoTs auf Spielern:* Pilgers Pfad 71–90 225 Ticks, im Median 0,59 % der maximalen HP je Tick, 90 % unter
-  2,1 % – schwach gegen jeden HoT (Regen-Tick im Median 3,4 %), seine „heilung nach minuten". World of Darkness 35
+  2,1 % – schwach gegen jeden HoT (Regen-Tick im Median 3,4 %), seine „heilung nach minuten". Welt der Dunkelheit 35
   Ticks, im Median 7,4 %, höchstens 15 % (Blutung auf dem Tank 10–11 % je Tick über 20 s; Halbverschlungen 7–8 % auf
   drei Mitgliedern). Savage hatte keiner seiner Mitschnitte; die stärkeren DoTs dort sind sein Hinweis, ihre Größe
   unbelegt.
-- *Tode:* 24 Tode von Gruppenmitgliedern, 23 davon in World of Darkness, keiner mit nennenswertem DoT-Anteil in den
-  zehn Sekunden davor (höchstens 2 % der maximalen HP); getötet haben große Einzeltreffer.
+- *Tode:* 24 Tode von Gruppenmitgliedern, 23 davon in der Welt der Dunkelheit, keiner mit nennenswertem DoT-Anteil in
+  den zehn Sekunden davor (höchstens 2 % der maximalen HP); getötet haben große Einzeltreffer.
 - *GCD-HoTs ohne Bedarf* (das Ziel – bei einem Gruppen-HoT zwei Mitglieder – wäre ohne jede Heilung innerhalb der
   Laufzeit nicht unter 65 % gefallen, nach dem Schaden, der tatsächlich folgte): Regen 22 von 110 (Alexandria 4/24,
-  Vanguard 2/26, the Clyteum 9/16, World of Darkness 7/44), Resega 2 von 4, Medica II 2 von 7. Rund 26 GCDs in 100
+  Außenposten 2/26, Klyteum 9/16, Welt der Dunkelheit 7/44), Resega 2 von 4, Medica II 2 von 7. Rund 26 GCDs in 100
   Minuten, gut 1 % aller GCDs; ein Teil davon ist Regen auf dem Tank vor dem Pull, der den Schaden absichtlich
   vorwegnimmt (A184).
 - *Wo die HoT-Ticks landen,* nach den eigenen HoTs auf dem Mitglied: unter einem GCD-HoT (Regen, Resega, Medica II) in
-  den Dungeons Alexandria und Vanguard 38–45 % Überheilung, in the Clyteum, World of Darkness und Everkeep 62–77 %; unter
+  den Dungeons Alexandria und Der Außenposten 38–45 % Überheilung, im Klyteum, in der Welt der Dunkelheit und in Zel
+  Tajaal 62–77 %; unter
   einem freien HoT (Refugium, Göttliche Umarmung) 71–88 %. xivanalysis bewertet nur GCD-Heilungen und GCD-HoTs, mit dem
   Ziel höchstens 35 % Überheilung; Lilien, Refugium, Göttliche Umarmung, Glockenspiel und Assise lässt es außen vor
   (`jobs/whm/modules/Overheal.tsx`, Community-Quelle).
@@ -2044,8 +2045,8 @@ Wirkung einmal gesehen hat und die Zeit reicht. Messweg: die Zeile „learned: �
   im Dispatch immer vor, und Fähigkeiten ruhen in den letzten 0,5 s vor ihm (`CustomRotation.Ability`). Siebenmal an den
   Abenden des 28. und 29.10.2026 ging ein gewählter Schlaf nicht hinaus (A453, A457); in einem Fall webte RSR 0,9 s nach
   der Wahl eine Fähigkeit, obwohl der GCD nach höchstens 0,3 s bereit war – der Schlaf war da schon nicht mehr der
-  gewählte GCD. Am 11.11.2026 (A738) war es Bewegung: Schlummer gewählt bei 6,7 s Rest und 5,7 s Bedarf; als der GCD 1,4
-  s später frei wurde, lief er (8 y in 3 s laut ACT-Positionen), und das sofort wirkende Windra ging.
+  gewählte GCD. Am 11.11.2026 (A738) war es Bewegung: Schlummer gewählt bei 6,7 s Rest und 5,7 s Bedarf; als der GCD
+  1,4 s später frei wurde, lief er (8 y in 3 s laut ACT-Positionen), und das sofort wirkende Windra ging.
 - *Vierer-Instanz:* die Hauptlage. *Allianzraid:* gezählt wird die eigene Gruppe.
 - *Stufensynchron:* Schlaf ab Stufe 10, Schlummer ab 8, Sanctus ab 45, Sanctga ab 82 (`EnoughLevel`).
 - *Zwei Rechner:* `SleepResistantKinds`, `SleepDiminishing`, `SleepOutcomes` und `HarmfulEnemyCasts` werden beim
