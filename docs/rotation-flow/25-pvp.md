@@ -15,10 +15,7 @@ verwechseln.
 ## PvP: Anforderungen und tragende Annahmen
 
 Die Regeln dieses Konzepts mit ihrer Herkunft, ihrem prüfbaren Kriterium und dem Weg, auf dem eine Partie sie bestätigt
-oder widerlegt. „Unbelegt“ heißt: Das Konzept nennt keinen Messweg. Optionen mit Nullvariante und Falsifikation fehlen
-für die Grenze der Sprünge, die Zielregel unter Guard, die MP-Reserve von Recuperate, die Bedingung des Elixir und das
-Abfangen, die Falsifikation für die Bedingungen des Limit Breaks (TODO,
-„Konzept 25: Optionen und Falsifikation für eingreifende Regeln“).
+oder widerlegt. „Unbelegt“ heißt: Das Konzept nennt keinen Messweg.
 
 | Nr. | Vorgabe | prüfbares Kriterium | Konzeptstelle | Beleg | Messweg |
 |---|---|---|---|---|---|
@@ -160,6 +157,17 @@ The Warden's Paean) und eigener Purify-Zeile.
   seine Heilung fehlt; die Menge liest RSR aus dem Wirktext des Clients („Cure Potency"), nicht aus einer Zahl im Code.
   Es lässt das MP für ein Purify übrig (beide Kosten fragt RSR beim Spiel ab), außer du stehst in der kritischen Klasse.
   Ohne die Reserve ließe sich ein Stun danach nicht mehr lösen, und ein Spieler ohne Purify stirbt im Stun.
+  *Optionen, Reserve für Purify:* (0) Nullvariante: keine Reserve, Recuperate geht bei jedem MP – danach löst kein
+  Purify einen Stun. (A) Reserve für zwei Purify: Recuperate ginge erst, wenn danach MP für zwei bliebe, und fiele bei
+  jedem Stand darunter aus. (B) Gebaut: Reserve für ein Purify, außer in der kritischen Klasse. *Abwägung im Kampf:* (B)
+  stärkt: Nach einer Heilung bleibt ein Stun lösbar, und in der kritischen Klasse geht die Heilung trotzdem. Schwäche:
+  Zwischen den Kosten von Recuperate und denen samt Reserve fällt außerhalb der kritischen Klasse keine Heilung. Chance:
+  Beide Kosten fragt RSR beim Spiel ab; eine Änderung wirkt ohne Codeänderung. Bedrohung: Ein Purify gegen Bind
+  verbrauchte die Reserve (*Purify*, offen). (0) lässt dich im Stun sterben, (A) verschiebt die Heilung weiter, als ein
+  Stun es verlangt. Es überwiegt (B). *Falsifikation:* (1) *Kein Defekt ohne Reserve:* widerlegt – ein Spieler ohne
+  Purify stirbt im Stun. (2) *Option falsch:* Eine Reserve ohne Ausnahme ließe dich sterben, um ein Purify zu sparen;
+  darum die kritische Klasse. (3) *Ausgeliefert, und nichts ändert sich?* Wenn dir nie mindestens die Heilung fehlt,
+  oder in der kritischen Klasse, wo die Reserve nicht gilt.
 - *„Hold GCDs for heals below 50% HP (Experimental)"* hält die GCDs nur, solange Recuperate auch gehen kann. Mit der
   Reserve hielte RSR sonst bei 2000 bis 4000 MP jeden GCD, ohne dass eine Heilung kommt.
 - *Purify* löst Stun, Silence, Deep Freeze und Miracle of Nature ab Werk, Heavy und Bind nicht (Upstreams
@@ -175,6 +183,16 @@ The Warden's Paean) und eigener Purify-Zeile.
   Reichweite gilt, legt das Konzept nicht fest: die der eigenen Rotation, oder die, aus der ein Gegner dich in 4,5 s
   treffen kann (bis 25 Yalm, mit Sprüngen weiter) – offen unter
   „PvP: Zeitpunkte von Holy Sheltron, Smite, Swift und Elixir ohne Abwägung“.
+
+*Optionen, Elixir:* (0) Nullvariante: RSR setzt kein Elixir. (A) Unter einem Drittel, ohne Blick auf die Gegner: Schaden
+bricht es ab, und die 4,5 s sind verloren. (B) Gebaut: ohne Gegner in Reichweite, unter einem Drittel LP oder MP. (C)
+Die Reichweite, aus der ein Gegner dich in 4,5 s trifft: offen (*Elixir*). *Abwägung im Kampf:* (B) stärkt: LP und MP
+voll, ohne Abbruch, wo kein Gegner in Reichweite steht. Schwäche: Welche Reichweite gilt, ist nicht festgelegt. Chance:
+Zwischen zwei Gefechten füllt es beides. Bedrohung: Ein Gegner springt aus 25 y heran und bricht es ab. (0) lässt die
+volle Heilung liegen, (A) verliert sie im Gefecht. Es überwiegt (B), (C) bleibt offen. *Falsifikation:* (1) *Kein Defekt
+ohne Regel:* widerlegt durch V1, dasselbe Optimum wie in PvE: Ohne Regel füllt das Elixir LP und MP nur auf deinen
+Tastendruck. (2) *Option falsch:* die Reichweite, offen. (3) *Ausgeliefert, und nichts ändert sich?* Wenn stets ein
+Gegner in Reichweite steht oder LP und MP über einem Drittel bleiben.
 
 *Optionen, Guard:* (a) Nullvariante, aktuelle Gesundheit; (b) Zahl der Gegner, die dich anvisieren, wie BossModReborn
 („Auto": zwei Gegner unter 75 %, sonst 33 %); (c) Vorhersage. (b) zählt Absichten, keinen Schaden: Ein Heiler, der dich
@@ -210,6 +228,18 @@ Verhalten der Mitspieler. Konstruktion: Chain Stratagem geht auf das Ziel der Gr
 Guard, geht es auf ihn. Ein Ziel, dessen Guard halbiert ist (Chain Stratagem, Shield Smite), ist für jede Aktion ein
 Ziel. Preis: Ob die Halbierung am Ziel lesbar ist (eigener Status oder nur Wirkung), ist unbelegt; ohne sie bleibt nur
 die Erinnerung an den eigenen Treffer.
+
+*Optionen:* (0) Nullvariante: Ziele unter Guard wie alle anderen – 99 % des Schadens gehen verloren. (A) Nur das Flag
+`IgnoreGuard`: Seiton Tenchu, Zantetsuken, Meteodrive und Shield Smite ließen gerade die Ziele aus, gegen die sie am
+meisten bringen. (B) Gebaut: Wirktext und Flag. (C) Ein Ziel unter Guard nie: Aktionen, die Guard entfernen oder
+halbieren, verlören ihr bestes Ziel. *Abwägung im Kampf:* (B) stärkt: Jede Aktion trifft, wo sie wirkt, und Full Swing
+nimmt Guard. Schwäche: Ein Ziel mit halbiertem Guard bleibt für andere Aktionen ausgelassen (*Offen, mit Preis*).
+Chance: Der Text des Clients folgt dem Patch ohne Codeänderung. Bedrohung: Der englische Text des Clients trägt die
+Sätze zu Guard anders als der Job-Guide (dritte tragende Annahme unter „PvP: Anforderungen und tragende Annahmen“). (0)
+verschwendet den Schaden, (A) verfehlt vier Aktionen, (C) nimmt Guard-Brechern ihren Zweck. Es überwiegt (B).
+*Falsifikation:* (1) *Kein Defekt ohne Regel:* widerlegt – 99 % weniger Schaden für 4 s. (2) *Option falsch:* der Text
+des Clients und die Zeile 3673, beide unbelegt. (3) *Ausgeliefert, und nichts ändert sich?* Wenn kein Gegner Guard
+zieht.
 
 *Unbelegt:* wann das Spiel 3673 statt 3054 vergibt. *Preis, wenn 3673 schwächer schützt:* RSR hielte einen Angriff auf
 ein Ziel zurück, das ihn größtenteils nähme. Der Text beider Zeilen ist gleich; ohne Beleg für einen Unterschied gelten
@@ -265,6 +295,15 @@ für Meteodrive – bleibt am Leben, bis du herangehst oder die Grenze hebst. Ku
 aus 25 y unter Hissatsu: Chiten trifft; ihn erreicht Zantetsuken in dieser Zeit meist nicht. Er wählt die Grenze selbst.
 *Grund:* seine Spielweise (CLAUDE.md, „Spielweise“:
 „Nichts empfehlen, was ihn für Schaden aus einer sicheren Position holt“); sie gilt in PvP wie in PvE.
+*Optionen:* (0) Nullvariante: der Typ allein – der Weißmagier spränge mit Seraph Strike aus 20 y in die gegnerische
+Gruppe. (A) Sprünge mit Schaden nur auf Befehl: Auch aus 0 y fiele ihr Schaden aus. (B) Gebaut: die Grenze in der Basis
+jeder Aktion, ab Werk 3 y, Schalter einer Rotation ausgenommen. *Abwägung im Kampf:* (B) stärkt: Kein Sprung holt dich
+für Schaden aus der Stellung, und aus der Nähe geht er. Schwäche: der *Preis* – Schaden und Stun aus der Ferne,
+Hinrichtungen außerhalb der Grenze. Chance: Er wählt die Grenze selbst. Bedrohung: Kuzushi an einem Fernkämpfer in 25 y,
+den Zantetsuken in dieser Zeit meist nicht erreicht. (0) springt in die Gruppe, (A) verliert den Sprungschaden auch am
+Ziel. Es überwiegt (B). *Falsifikation:* (1) *Kein Defekt ohne Grenze:* widerlegt durch S3 und Seraph Strike aus 20 y.
+(2) *Option falsch:* der *Preis*, benannt. (3) *Ausgeliefert, und nichts ändert sich?* Mit hochgesetzter Grenze, dem
+Schalter für Hissatsu: Soten, auf „Move Forward“ oder auf deinen Tastendruck.
 
 ## PvP: Limit Break
 
@@ -319,6 +358,15 @@ als Flucht diente); beide lösen sich am Ende von selbst aus.
 (b) verschwendet die Hinrichtungen auf volle Ziele und die Flächen ins Leere. (a) ist für ihn, der PvP selten spielt,
 der Verlust des stärksten Knopfs. Gewählt: (c). Drückt er ihn selbst, fängt RSR ihn nicht ab
 („PvP: Abfangen eigener Tastendrücke“).
+*Abwägung im Kampf:* (c) stärkt: Eine Hinrichtung geht nur, wo sie tötet, eine Fläche nur, wo ein Gegner steht.
+Schwäche: Ein Ziel mit eigener Minderung über dem Mittel überlebt (*Schaden je Potenz (A759)*). Chance: Der gemessene
+Schaden je Potenz folgt den Minderungen und Verstärkungen des Gebiets. Bedrohung: Teile für die Gruppe liest keine
+Bedingung (Southern Cross, Chocobastion; offen). (a) verliert den stärksten Knopf, (b) verschwendet ihn. Es überwiegt
+(c). *Falsifikation:* (1) *Kein Defekt, weil er ihn selbst drückt:* widerlegt durch O1, dasselbe Optimum wie in PvE, und
+den Verlust des stärksten Knopfs (*Optionen*). (2) *Option falsch:* Eine Hinrichtung nach dem Mittel trifft ein Ziel
+unter Rampart, das überlebt (*Preis*); welche Potenz bei Meteodrive zählt, ist offen. (3) *Ausgeliefert, und nichts
+ändert sich?* Solange die Leiste nicht voll ist, der Knopf eine Folgeaktion trägt oder kein Ziel die Bedingung seiner
+Art erfüllt.
 
 *Schaden je Potenz (A759):* Die Potenz einer Hinrichtung wird mit dem Schaden je Potenz verrechnet, den deine eigenen
 schlichten Treffer im Gebiet gezeigt haben (`OwnHitWatch.DamagePerPotency`, für jeden Job gemessen, A507). Darin stecken
@@ -335,6 +383,17 @@ Purify, Recuperate, Elixir und Sprint, dazu jeder Limit Break (Upstreams Sperre 
 gehen, wie du sie drückst. In der Warteschlange warteten sie auf das nächste Webfenster, ein Guard gegen einen
 angekündigten Burst um bis zu einen GCD. Upstream nahm PvP als Ganzes aus (Zusatz „(PvE only)“ vom 11.08.2025, ohne
 Grund im Commit; A756).
+
+*Optionen:* (0) Nullvariante: Upstreams Ausschluss – in PvP wirkt die Einstellung nicht; einen Grund nennt der Commit
+nicht (A756). (A) Gebaut: Sie gilt, die gemeinsamen Aktionen und jeder Limit Break gehen, wie gedrückt. (B) Alles
+abfangen, auch Guard: Guard wartete gegen einen angekündigten Burst bis zu einen GCD. *Abwägung im Kampf:* (A) stärkt:
+Eine gedrückte Jobaktion geht an der nächsten passenden Stelle wie in PvE, ohne die Rotation zu brechen. Schwäche: Was
+das Abfangen in PvP bringt, zeigt keine Partie. Chance: dasselbe Verhalten in beiden Modi (O3). Bedrohung: Eine
+Jobaktion, die du gegen einen Burst drückst, wartet auf die nächste passende Stelle; nur die gemeinsamen Aktionen und
+der Limit Break gehen sofort. (0) schließt PvP ohne technischen Grund aus, (B) verspätet Guard. Es überwiegt (A).
+*Falsifikation:* (1) *Kein Defekt mit Upstreams Ausschluss:* widerlegt durch V1 – eine Einschränkung nur aus technischer
+Notwendigkeit, und Upstream nennt keine. (2) *Option falsch:* die Bedrohung, benannt. (3) *Ausgeliefert, und nichts
+ändert sich?* Mit „Intercept your action presses“ aus.
 
 ## PvP: Jobs
 

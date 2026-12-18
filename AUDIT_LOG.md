@@ -37288,6 +37288,23 @@ Nullvariante für Verwandlung, Pomander und Steine“ (Klasse G9; Loop, Stufen 2
   `check_doc_references`, `check_todo_open`) ohne Befund. Keine Prüfrunde eines Hilfsagenten: Die Anforderungen sind
   unverändert.
 
+### A1178 · Audit je Konzept, Schritt 2: Optionen und Falsifikation für eingreifende Regeln in Konzept 25 (18.12.2026)
+
+Schritt 2 seines Auftrags vom 16.12.2026 an Konzept 25, am Stand 3956035b7, ohne Code, von mir selbst: der TODO-Eintrag
+„Konzept 25: Optionen und Falsifikation für eingreifende Regeln“ (Klasse G9; Loop, Stufen 2, 3 und 6).
+- *Neu:* Optionen samt Nullvariante, *Abwägung im Kampf* und Falsifikation (1) bis (3) für die Reserve für Purify unter
+  *Recuperate* ((A) Reserve für zwei), das Elixir ((C) Reichweite aus 4,5 s, offen), die Ziele unter Guard ((A) nur das
+  Flag, (C) nie unter Guard), die Grenze der Sprünge ((A) nur auf Befehl) und das Abfangen ((B) auch Guard); für den
+  Limit Break Abwägung und Falsifikation zu den bestehenden Optionen (a) bis (c). Jede Aussage darin steht schon an
+  anderer Stelle derselben Regel (Preis, Offen mit Preis, tragende Annahme, Anforderung V1, S3, O1, O3).
+- In jeder Bilanz überwiegt die gebaute Option; beim Elixir bleibt die Reichweite offen (TODO „PvP: Zeitpunkte von Holy
+  Sheltron, Smite, Swift und Elixir ohne Abwägung“). Der Satz in „PvP: Anforderungen und tragende Annahmen“, der die
+  fehlenden Optionen nannte, und der TODO-Eintrag sind entfernt.
+- *Prüfgrad:* statisch, gegen den Text der Regel; Prüfskripte (`check_doc_currency`, `check_concept_structure`,
+  `check_concept_identifiers`, `check_concept_refs`, `check_md_tables`, `check_concept_links`,
+  `check_doc_references`, `check_todo_open`) ohne Befund. Keine Prüfrunde eines Hilfsagenten: Die Anforderungen sind
+  unverändert.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

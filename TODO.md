@@ -2058,16 +2058,6 @@ Ort: Heilschwellen in `<JOB>_Default.PVP.cs`, `check_heal_threshold_forecast.py`
 Nächster Schritt: in Schritt 3 die Schwellen am Code lesen; das Prüfskript auf die PvP-Rotationen ausdehnen.
 Konzept 25, „PvP: Prüfmittel“.
 
-### Konzept 25: Optionen und Falsifikation für eingreifende Regeln · N
-
-Für die Grenze der Sprünge, die Zielregel unter Guard, die MP-Reserve von Recuperate, die Bedingung des Elixir und das
-Abfangen fehlen Optionen mit Nullvariante und die Falsifikation, für die Bedingungen des Limit Breaks die
-Falsifikation.
-Im Kampf: Eine Regel, deren Alternativen nie gerechnet wurden, kann eine bessere übersehen, etwa eine Reserve, die zwei
-Purify statt einem trägt.
-Nächster Schritt: je Regel Optionen, SWOT im Kampf und die drei Hypothesen nachtragen.
-Konzept 25, „PvP: Anforderungen und tragende Annahmen“.
-
 ### WrathCombo: PvP-Regeln je Job nicht abgeglichen · N
 
 Konzept 25 führt WrathCombo als Quelle für PvP; ein Abgleich seiner PvP-Regeln mit den PvP-Rotationen je Job ist nicht
