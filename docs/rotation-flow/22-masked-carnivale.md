@@ -109,10 +109,31 @@ oder empfohlen nennt, und schreibt sie auf „Apply" ins aktive Set (A627).
   wird nur ein Platz, dessen Zauber weder ein Punkt der Stufe noch das Grundset nennt; je Art des Grundsets bleibt der
   erste Zauber im Set geschützt, und das Fenster nennt vor „Apply“ jeden Zauber, der ersetzt würde. Preis: Bei einem
   vollen Set aus Grundset und Punkten bleibt ein Punkt ohne Platz, und das Fenster sagt es.
+- *Optionen zum Schreiben:* (0) Nullvariante: Das Fenster zeigt nur, er setzt jeden Zauber von Hand. (A) Der Satz
+  ersetzt das Set ganz: Heilung und Grundset fielen heraus, wo die Führer sie voraussetzen. (B) Gebaut: Was im Set
+  steht, bleibt; erst freie Plätze, dann vom letzten an jeder Platz, dessen Zauber kein Punkt nennt. (C) Wie (B), dazu
+  das Grundset geschützt (*Behebung*). *Abwägung im Kampf:* (C) stärkt: Ein Klick setzt die Stufe, und Heilung und
+  Spucksardine bleiben. Schwäche: Bei vollem Set bleibt ein Punkt ohne Platz, und das Fenster sagt es. Chance: Das
+  Rücklesen fängt einen abgelehnten Platz. Bedrohung: Ein Zauber, den keine Art des Grundsets und kein Punkt nennt, den
+  er aber braucht, wird ersetzt; das Fenster nennt ihn vor „Apply“. (0) kostet ihn jeden Handgriff, (A) nimmt auf Stufe
+  30 die Heilung gegen Siegfried, (B) ebenso bei vollem Set (*Defekt*). Es überwiegt (C); gebaut ist (B) bis zur
+  Behebung.
 - *Im Kampf:* Er öffnet die Einweisung für Stufe 26, das Fenster nennt Exuviation und Eerie Soundwave als nötig,
   Plaincracker als empfohlen; zwei stehen im Set, Eerie Soundwave fehlt, „Apply" setzt ihn auf den letzten Platz mit
   einem Füllzauber, den die Stufe nicht nennt. Ohne ihn bleibt der Mirrorknight in Akt 1 unter Alternate Plumage
   „functionally invulnerable to damage" (Führer zu Stufe 26), und die Stufe ist nicht zu gewinnen.
+- *Optionen:* (0) Nullvariante: RSR schlägt nichts vor, er baut das Set nach dem Führer von Hand. (A) Nur aus den
+  Blättern wählen: Sie tragen Widerstände, keine Mechanik (*Grenze* unter „Masked Carnivale: die Stufe und ihre Gegner“)
+  – Eerie Soundwave gegen Alternate Plumage stünde nicht darin. (B) Gebaut: die Listen der Führer, ergänzt um Schwäche-,
+  Mechanik- und Abdeckungspunkte, geschrieben nur auf seinen Klick. (C) Ohne Klick schreiben: verworfen, sein Set bleibt
+  seins (M2).
+- *Abwägung im Kampf:* (B) stärkt: Jede Stufe beginnt mit den Zaubern, die der Führer nötig nennt, und das Fenster
+  nennt, was fehlt. Schwäche: zwei Abweichungen als Defekt (*Die Zauber im Spiel*, *Schreiben*). Chance: Ein neuer
+  Führer kommt mit dem nächsten Lauf des Generators. Bedrohung: Der Führer veraltet (*Gegenthese 1*). (0) hängt an
+  seinem Nachschlagen – übersieht er Eerie Soundwave, ist Stufe 26 nicht zu gewinnen (*Im Kampf*); (A) verfehlt die
+  Mechanik; (C) nimmt ihm sein Set. Es überwiegt (B).
+- *Falsifikation (1), kein Defekt:* widerlegt durch Stufe 26 (*Im Kampf*). Hypothese (2) tragen *Gegenthese 1* und
+  *Gegenthese 2*, Hypothese (3) *Gegenthese 3*.
 - *Gegenthese 1 – Der Führer veraltet:* Blue Academy datiert jeden Führer mit Patch; der Generator liest den Stand
   seines Laufs, und die CI prüft nur die Nummern. Preis benannt: Ein neuer Führer kommt mit dem nächsten Lauf.
 - *Gegenthese 2 – Die falsche Stufe:* Liest RSR den Index falsch, steht der Name der falschen Stufe im Fenster neben dem
@@ -172,6 +193,15 @@ dem Kampf im Satz der Stufe (A647).
   Durinn ist laut Blatt immun gegen Feuer). Erhebung am Blatt (07.11.2026): neue Punkte bekommen Stufe 7 (Wind, Feuer,
   Blitz), 8 (Wind, Feuer), 11 (Wind), 12 (Feuer neben dem Wasser des Führers), 17 (Blitz) und 21 (Feuer); Stufe 2, 3, 4,
   6, 20, 26 und 29 nennen alle Schwächen ihrer Gegner schon. Wind ist Schallwelle und steht meist schon im Set.
+- *Optionen:* (0) Nullvariante: kein Faktor, die Füllreihenfolge nach Potenz je Zeit ohne das Ziel (*Grund, am Fall*).
+  (A) „Only use actions of an aspect the enemy is weak to“ als einzige Regel (*Gegenthese 2*). (B) Der feste Faktor 2
+  aus Blue Academy, ohne Messung. (C) Gebaut: Faktor 2, bis `OwnHitWatch` ihn misst, Immunität 0.
+- *Abwägung im Kampf:* (C) stärkt: Gegen Zipacna trifft Wasserkanone 400 je GCD statt Schallwelle 210, gegen den
+  Marshmallow ein Eiszauber doppelt. Schwäche: Bis zur Messung gilt die Annahme 2 (*Tragende Annahmen*). Chance: Die
+  Messung je Stufe und Gebiet berichtigt einen falschen Faktor nach dem ersten schwachen Treffer. Bedrohung: Ohne die
+  Bedingung gleicher Wirkzeit wird eine Fähigkeit einen GCD später gewoben. (0) verliert gegen schwache Gegner die
+  Hälfte, (A) wirkt ohne Zauber der Schwäche im Set nichts Elementares, (B) bleibt falsch, wenn das Spiel anders
+  rechnet. Es überwiegt (C).
 - *Gegenthese 1 (kein Defekt, Schallwelle ist der Füllzauber):* Bei gleichem Faktor bleibt sie es. Widerlegt: Gegen
   einen schwachen Gegner trifft ein Zauber seiner Schwäche doppelt (*Grund, am Fall*, Zipacna); die Führer, die Zauber
   nennen, nennen den seiner Schwäche (Stufe 2: „use a spell that corresponds to each slime's weakness"). Die Führer der
@@ -213,6 +243,15 @@ Gegenteil; Upstream (a09dc9257) und BlueMageSetBuilder (213d3d9) lesen sie wört
   (Messweg: der Unterbrechbarkeitswert des laufenden Zaubers je Ziel in der Spur). Gälte jedes Feld eines Gegners, den
   das Blatt nicht führt, als gesetzt, sperrte jede Sperre auch ihn, etwa den Shabti der Stufe 15, den der Führer mit
   Schlaf ausschaltet.
+- *Optionen:* (0) Nullvariante: die Namen wörtlich lesen wie Upstream und BlueMageSetBuilder. (A) Die Sperren entfernen
+  (*Gegenthese 2*). (B) Gebaut: die Felder als Immunität, der Vorrang des Spiels bei einem als unterbrechbar gemeldeten
+  Zauber. (C) Ein Gegner, den das Blatt nicht führt, gilt in jedem Feld als immun: verworfen, jede Sperre träfe den
+  Shabti der Stufe 15, den der Führer mit Schlaf ausschaltet (*Grund, am Fall*).
+- *Abwägung im Kampf:* (B) stärkt: Eine eingeschaltete Sperre trifft nur immune Gegner; Goldors Blizzard III, Silence
+  des Scribe und Fluid Swing des Shikigami bleiben unterbrechbar. Schwäche: Carmilla widerspricht ihrem Feld; dort trägt
+  der Vorrang des Spiels. Chance: Das Spiel meldet die Unterbrechbarkeit je Zauber. Bedrohung: Die Deutung ist an keinem
+  Lauf gemessen (*Tragende Annahmen*), und was das Spiel für Burst meldet, ist unbelegt. (0) sperrt genau die
+  anfälligen, (A) verschwendet gegen immune Gegner je einen GCD, (C) sperrt unbekannte. Es überwiegt (B).
 - *Gegenthese 1 (kein Defekt, die Namen stimmen):* Dann wären Typhon, Siegfried und Azulmagia gegen alles anfällig, die
   Schildkröten gegen alles außer Petrifikation und Tod, und der Führer könnte the Forefather unterbrechen. Widerlegt an
   37 von 38 Aussagen zweier unabhängiger Quellen (18 Unterbrechungen und die Verneinung beim Forefather aus den Führern,
@@ -244,6 +283,13 @@ Neben den Listen „Required Spells“ und „Recommended Spells“ liest der Ge
   Ultravibration vor. BLU_Reborn wirkt Ultravibration nach dem Widder auf gefrorene Gegner, und der Akt endet nach zwei
   GCDs statt nach dem Abtragen dreier Gegner. Stufe 10, Crom Dubh: Spucksardine kommt ins Set. BLU_Reborn unterbricht
   damit King's Will (`TargetType.Interrupt`); unbrochen wird der Gegner größer, teilt mehr aus und nimmt weniger.
+- *Optionen:* (0) Nullvariante: nur die Listen – die Stufen 1, 8, 10, 13, 15, 17, 18 und 21 ohne Liste bekommen keinen
+  Punkt. (A) Den ganzen Text lesen (*Gegenthese 2*). (B) Gebaut: zwei Satzarten mit klarer Bedeutung.
+- *Abwägung im Kampf:* (B) stärkt: Auf Stufe 1 endet der Akt nach zwei GCDs, Crom Dubh wird unterbrochen (*Im Kampf*).
+  Schwäche: Eine neue Satzart bleibt ungelesen, bis der Generator sie kennt. Chance: Ein neuer Führer mit einer der zwei
+  Satzarten bekommt seine Punkte ohne Änderung. Bedrohung: Ein Vibe Check gegen einen Gegner, der nicht gefriert, kostet
+  zwei GCDs (*Gegenthese 3*). (0) lässt acht Stufen ohne Mechanikpunkt, (A) machte Verneinungen und Wahlmöglichkeiten zu
+  Punkten. Es überwiegt (B).
 - *Gegenthese 1 (kein Defekt, sein Set hat die Zauber ohnehin):* Die Grundlagenseite nennt Spucksardine im Minimum jeder
   Stufe; Widder und Ultravibration nennt sie nur als Vibe Check, der einige Stufen ganz löst, nicht im Minimum. Ob sein
   Set sie hat, weiß RSR erst im Spiel; der Punkt zeigt es als „im Set“, statt etwas zu schreiben.
@@ -264,6 +310,17 @@ Element oder Angriffsart, sonst der Schwächefaktor. Es ist dieselbe Regel wie d
   nennt keinen Füllzauber. Ein Set nur mit Magie kann den Magus nicht verwunden, und der Akt endet erst mit der
   Zeitgrenze, verloren. Das Fenster schlägt den besten gelernten physischen Zauber vor. Die Grundlagenseite empfiehlt
   dafür für jede Stufe einen magischen und einen physischen Füllzauber.
+- *Optionen:* (0) Nullvariante: keine Abdeckung – gegen den Magus wirkt ein Set nur mit Magie nichts, der Akt endet mit
+  der Zeitgrenze. (A) Auf jeder Stufe einen magischen und einen physischen Füllzauber vorschlagen, wie die
+  Grundlagenseite: ein Punkt auch dort, wo kein Gegner immun ist. (B) Gebaut: ein Punkt nur, wenn ein Gegner gegen jeden
+  schädigenden Zauber im Vorschlag und im Set immun ist.
+- *Abwägung im Kampf:* (B) stärkt: Stufe 24 bekommt den physischen Zauber gegen den Magus. Schwäche: Sie wiegt nur
+  Immunität, nicht die Zeit bis zum Fall. Chance: Dieselbe Regel wie die Schwächepunkte, ohne eigene Rechnung.
+  Bedrohung: Ein Gegner, den das Blatt nicht führt, bleibt ungedeckt. (0) verliert Stufe 24, (A) belegt Plätze ohne
+  Gegner, der sie braucht. Es überwiegt (B).
+- *Falsifikation:* (1) *Kein Defekt:* widerlegt durch Stufe 24. (2) *Option falsch:* die *Gegenthese*. (3)
+  *Ausgeliefert, und nichts ändert sich?* Ohne Klick auf „Apply“, und wenn kein gelernter Zauber ihn trifft – dann nennt
+  das Fenster den Punkt als fehlend.
 - *Gegenthese:* Trägt sein Set beides, wie die Grundlagenseite empfiehlt, zeigt das Fenster nichts Neues, und es kostet
   nichts.
 

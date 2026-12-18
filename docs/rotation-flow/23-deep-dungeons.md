@@ -73,6 +73,17 @@ und dem Spiel zu folgen, nutzt RSR schon für die Sonderaktionen in Orbonne.
 und das Spiel weiß ohnehin, welche gilt. (b) Rocky Roll selbsttätig auf das Ziel: Bewegung für Schaden (Punkt *Rocky
 Roll*).
 
+*Optionen:* (0) Nullvariante: RSR tut verwandelt nichts – bis zum Ende der Form fällt kein Schaden, der Manticore
+schlägt kein Pummel. (A) Die Form am Status ablesen und je Form eine Liste führen: verworfen (*Verworfen* (a)). (B)
+Gebaut: die bekannten Formaktionen probieren, das Spiel lässt nur die der laufenden Form zu. (C) Rocky Roll selbsttätig:
+verworfen (*Verworfen* (b)).
+*Abwägung im Kampf:* (B) stärkt: Jede Form greift an, auch die drei, für die das Blatt keine Aktion führt. Schwäche: Ob
+das Spiel die Formaktionen frei meldet, ist nicht beobachtet (*Gegenthese 2*). Chance: Eine neue Form mit bekannter
+Aktion braucht keine Liste der Formen. Bedrohung: Eine Formfläche zieht Gegner, die noch nicht kämpfen (*Gegenthese 1*).
+(0) verschenkt die Dauer der Form, (A) fehlt für drei Formen, (C) holt dich für Schaden aus der Stellung, womöglich auf
+eine Falle. Es überwiegt (B).
+*Falsifikation (1), kein Defekt:* widerlegt – als Pflichtaktionen geprüft ginge keine Formaktion, weil sie nie auf der
+Pflichtleiste stehen (*Begründung*). Hypothese (2) trägt *Gegenthese 1*, Hypothese (3) *Gegenthese 2*.
 *Gegenthese 1 – Eine Formfläche zieht Gegner, die noch nicht kämpfen:* wie jede Fläche; in den Gewölben entscheidet
 „Deep dungeons: damage doesn't pull new enemies" (ab Werk an,
 „Tiefe Gewölbe: Gegnerkontrolle – kein unnötiger Pull, Zusatzgegner schlafen“).
@@ -145,6 +156,20 @@ setzen also nichts doppelt; ruft RSR `UsePomander`, reiht BossMod es in seine ei
 - Raising schon vor dem Bosskampf statt in der Gefahr: Ob seine Wirkung über das Stockwerk hält, ist unbelegt, und ab
   Stockwerk 81 erscheint er nicht mehr – ein früh gesetzter, der mit dem Stockwerk verfällt, fehlt später.
 
+*Optionen:* (0) Nullvariante: RSR setzt keinen Pomander – Steel und Raising lagen im Bestand, während der Boss traf und
+der Spieler fiel (A625). (A) Steel nur gegen einen gemessen schweren Boss: Eine Messung, wie schwer ein Boss des
+Gewölbes trifft, führt dieses Konzept nicht, und im Kampf gesetzt kostet jeder Einsatz die Aktionssperre; über drei
+verfällt ein Steel ohnehin. (B) Gebaut: Steel, Strength und Haste vor dem Pull gegen jeden Boss, Raising und Witching in
+der kritischen Klasse, allein. (C) Witching vor Raising: Witching mindert nur Angreifer im Radius von 20 y auf höchstens
+60 %; ein Boss oder ein Gegner außerhalb trifft voll, und nur Raising wendet den Tod ab. (D) Auch in der Gruppe:
+verworfen, der Bestand ist geteilt (*Nie in der Gruppe*).
+*Abwägung im Kampf:* (B) stärkt: Der erste Treffer des Bosses kommt um 40 % gemindert, ohne GCD im Kampf; ein Tod allein
+wird zum K.O. mit Raising statt zum Ende des Laufs. Schwäche: Ein Steel gegen einen leichten Boss fehlt gegen einen
+schweren (*Gegenthese 1*). Chance: Die goldene Truhe füllt nach, über drei verfällt, was man aufhebt. Bedrohung: Die
+Aktionssperre des Einsatzes in der Gefahr (*Gegenthese 2*). (0) verliert den Lauf mit vollem Bestand, (A) verschiebt den
+Einsatz in den Kampf, (C) lässt den Treffer eines Bosses tödlich, (D) nimmt Mitspielern ihren Bestand. Es überwiegt (B).
+*Falsifikation (1), kein Defekt:* widerlegt durch A625. Hypothese (2) tragen *Gegenthese 1* und *Gegenthese 2*,
+Hypothese (3) *Gegenthese 3*.
 *Gegenthese 1 – Der Bestand fehlt später:* Steel gegen einen leichten Boss fehlt gegen einen schweren. Preis benannt;
 gegen das Aufheben spricht der Überlauf bei drei.
 *Gegenthese 2 – Die Sperre in der Gefahr:* Raising im Kampf sperrt die Aktionen für die Dauer seines Einsatzes, in der
@@ -225,6 +250,17 @@ in den Bosskampf. In Eureka Orthos kommt Unei zu Beginn des Bosskampfs und heilt
   Kampf, bevor der Spieler steht.
 - Halten für den letzten Boss eines Satzes: Wo der Satz endet, liest RSR nicht.
 
+*Optionen:* (0) Nullvariante: RSR setzt keinen Stein – auf Stockwerk 23 der Himmelssäule fällt der Spieler mit Inferno
+im Bestand (*Im Kampf*). (A) Steine gegen den Boss ohne Gefahr: verworfen (*Nicht gebaut, mit Grund*). (B) Gebaut:
+Rettung in der kritischen Klasse, Elder oder ein Demiklon gegen den Boss im Kampf, Barkbalm vor dem Pull, Mazeroot nie.
+(C) Ein Demiklon vor dem Pull: offen mit Preis (*Nicht gebaut, mit Grund*).
+*Abwägung im Kampf:* (B) stärkt: Eine Rettung tötet die Angreifer und gibt 10 s Unverwundbarkeit; Barkbalm verdoppelt
+die LP vor dem Bosskampf. Schwäche: Elder fehlt in der Rettung (*Offen, mit Preis*). Chance: Die Spur zeigt je Stockwerk
+die Sorte je Platz, und ein Upload prüft die Zuordnung. Bedrohung: Tod während der Beschwörung (*Gegenthese 2*) und ein
+Mazeroot, der Poisonfruit sperrt. (0) verliert den Lauf mit vollem Bestand, (A) verbraucht die Rettung für Schaden, (C)
+kann den Kampf beginnen, bevor der Spieler steht. Es überwiegt (B).
+*Falsifikation (1), kein Defekt:* widerlegt durch die Rettung auf Stockwerk 23 (*Im Kampf*): Ohne sie beendet der Tod
+den Lauf allein. Hypothese (2) tragen *Gegenthese 1* und *Gegenthese 2*, Hypothese (3) *Gegenthese 3*.
 *Gegenthese 1 – Der Stein fehlt später:* Inferno gegen einen Notfall auf Stockwerk 12 fehlt gegen den Boss auf 20. Preis
 benannt; der Notfall beendet sonst den Lauf, der Boss nur vielleicht.
 *Gegenthese 2 – Der Tod während der Beschwörung:*

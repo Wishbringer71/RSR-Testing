@@ -730,26 +730,6 @@ eine gesperrte Aktion in einem Kampf mit Paralyse. Nächster Schritt: den Anteil
 seinen Mitschnitten messen und gegen den Wert eines Heilgegenstands auf der Skala wiegen. Konzept 21, K8, *Wann, einer
 zur Zeit, in dieser Reihenfolge*, Regel 8.
 
-### Konzept 22: Optionen mit Nullvariante für die eingreifenden Regeln · N
-
-Konzept 22 führt je Abschnitt Gegenthesen, aber keine Optionen samt Nullvariante und SWOT im Kampf für den Satz je
-Stufe, das Schreiben, den Faktor der Schwäche, die Deutung der Kontrollfelder, die Mechanikpunkte aus dem Fließtext und
-die Abdeckung jedes Gegners. Im Kampf: Ohne die Abwägung bleibt offen, ob eine einfachere Bauart dieselben Stufen
-gewinnt oder eine andere mehr.
-Ort: Konzept 22.
-Nächster Schritt: je eingreifender Regel Optionen samt Nullvariante und SWOT im Loop nachtragen.
-Konzept 22, „Anforderungen und tragende Annahmen“.
-
-### Konzept 23: Optionen mit Nullvariante für Verwandlung, Pomander und Steine · N
-
-Konzept 23 führt für Verwandlung, Pomander und Magicite, Demiklone und Weihrauch Gegenthesen und Verworfenes, aber keine
-Optionen samt Nullvariante und SWOT im Kampf; die Gegnerkontrolle hat sie. Im Kampf: Ohne die Abwägung bleibt offen, ob
-eine andere Bauart – etwa Steel nur gegen einen gemessen schweren Boss oder Witching vor Raising – weniger Läufe
-verliert.
-Ort: Konzept 23.
-Nächster Schritt: je Abschnitt Optionen samt Nullvariante und SWOT im Loop nachtragen.
-Konzept 23, „Anforderungen und tragende Annahmen“.
-
 ### Tabellenprüfung: Text direkt nach einer Tabelle wird zur Tabellenzeile · N
 
 Eine Zeile, die ohne Leerzeile auf eine Tabelle folgt, setzt GitHubs Renderer (cmark-gfm) als weitere Zeile in die

@@ -37268,6 +37268,26 @@ Spielgeschehen).
   `check_concept_identifiers`, `check_concept_refs`, `check_md_tables`, `check_concept_links`,
   `check_doc_references`) ohne Befund. Keine Prüfrunde eines Hilfsagenten: Die Anforderungen sind unverändert.
 
+### A1177 · Audit je Konzept, Schritt 2: Optionen mit Nullvariante und Abwägung in Konzept 22 und 23 (18.12.2026)
+
+Schritt 2 seines Auftrags vom 16.12.2026 an Konzept 22 und 23, am Stand 5190244ce, ohne Code, von mir selbst: die
+TODO-Einträge „Konzept 22: Optionen mit Nullvariante für die eingreifenden Regeln“ und „Konzept 23: Optionen mit
+Nullvariante für Verwandlung, Pomander und Steine“ (Klasse G9; Loop, Stufen 2 und 3).
+- *Konzept 22, neu:* Optionen samt Nullvariante und *Abwägung im Kampf* für das Schreiben, den Satz je Stufe (dazu
+  Falsifikation (1)), den Faktor der Schwäche ((0) kein Faktor, (A) „Only use…“, (B) fester Faktor 2, (C) gebaut), die
+  Deutung der Kontrollfelder ((C), ein unbekannter Gegner gilt als immun, verworfen am Shabti), die Mechanikpunkte aus
+  dem Fließtext und die Abdeckung jedes Gegners (dazu Falsifikation (1) bis (3)). Die übrigen Falsifikationen stehen
+  dort als Gegenthesen.
+- *Konzept 23, neu:* Optionen samt Nullvariante, Abwägung und Falsifikation (1) für Verwandlung, Pomander ((A) Steel nur
+  gegen einen schweren Boss, (C) Witching vor Raising, (D) Gruppe) und Magicite, Demiklone und Weihrauch; die
+  Gegnerkontrolle trug sie schon.
+- In jeder Bilanz überwiegt die gebaute Option; was offen bleibt, steht dort mit Preis und TODO-Eintrag. Beide
+  TODO-Einträge sind entfernt.
+- *Prüfgrad:* statisch, gegen den Text der Regel; Prüfskripte (`check_doc_currency`, `check_concept_structure`,
+  `check_concept_identifiers`, `check_concept_refs`, `check_md_tables`, `check_concept_links`,
+  `check_doc_references`, `check_todo_open`) ohne Befund. Keine Prüfrunde eines Hilfsagenten: Die Anforderungen sind
+  unverändert.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
