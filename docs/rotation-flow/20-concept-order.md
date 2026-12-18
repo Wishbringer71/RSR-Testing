@@ -1,7 +1,7 @@
 # 20 · Ordnung der Konzepte
 
 **Leitfrage:** Wo steht eine Regel, damit jeder, der sie für seinen Job, seine Rolle oder seinen Inhalt sucht, sie
-findet – und sie nur einmal steht?
+findet – und sie nur einmal steht und mit dem Code übereinstimmt?
 
 Sein Auftrag (05.11.2026): „generelle prüfung aller konzepte, ob eine neuorganisation nicht sinnvoll wäre: allgemein für
 alle, dann nach gruppierungen heiler, tank, melee (drei sorten = monk+samurai, schnitter+dragoon, ninja+viper),
@@ -9,9 +9,9 @@ fernkämpfer, magier. dann weiter unterteilt auf jede einzelne klasse und auch d
 beastmaster. parallele konzepte für dungeons, endgegner, savage, occult crescent. immer da, wo bedarf besteht und mit
 querverweisen zu den anderen betroffenen konzepten." Dazu zwei Vorgaben, die die Ordnung schon festlegen:
 „Universell zuerst" (26.09.2026, für die Konzepte sein Hinweis vom 05.11.2026, CLAUDE.md) – eine Regel steht auf der
-höchsten Stufe, auf der sie für alle Mitglieder gleich gilt, eine leere Stufe wird begründet – und „ein Gegenstand gehört
-in das bestehende Konzept, das ihn trägt; ein neues Dokument nur, wenn keines ihn trägt; Länge ist kein Grund"
-(01.10.2026, `.claude/rules/konzepte.md`).
+höchsten Stufe, auf der sie für alle Mitglieder gleich gilt, eine leere Stufe wird begründet – und die Regel, dass ein
+Gegenstand in das bestehende Konzept gehört, das ihn trägt, ein neues Dokument nur entsteht, wenn keines ihn trägt,
+und Länge kein Grund ist (seine Vorgabe, 01.10.2026, `.claude/rules/konzepte.md`, „Konzepte“).
 
 ## Die Ordnung
 
@@ -26,9 +26,10 @@ Zwei Achsen, und jede Regel steht an genau einer Stelle:
   - *Rolle:* `02-groups.md` – Heiler, Tanks, Damage Dealer als Gesamtheit, darunter Nahkämpfer, physische Fernkämpfer,
     Magier.
   - *Nahkampf-Paare* (Mönch und Samurai, Dragoon und Schnitter, Ninja und Viper): Die Stufe bleibt leer. Keine Regel
-    gilt heute für genau eines dieser Paare; die Unterschiede in `02` laufen quer zu ihnen (den Sprung zum Ziel im Countdown
-    haben Mönch, Dragoon und Viper, `EmergencyAbility` fehlt Schnitter und Samurai, ein eigenes Unterbrechungstor haben
-    Schnitter und Viper; gemessen am Code, 16.11.2026). Entsteht eine solche Regel, bekommt `02` den Abschnitt des Paars.
+    gilt heute für genau eines dieser Paare; die Unterschiede in `02` laufen quer zu ihnen (den Sprung zum Ziel im
+    Countdown haben Mönch, Dragoon und Viper, `EmergencyAbility` fehlt Schnitter und Samurai, ein eigenes
+    Unterbrechungstor haben Schnitter und Viper; gemessen am Code, 16.11.2026). Entsteht eine solche Regel, bekommt `02`
+    den Abschnitt des Paars.
   - *Job:* `01-jobs.md`, je Job ein Abschnitt, die begrenzten Jobs eingeschlossen; Sonderjobs mit eigenem Regelwerk
     (Beastmaster, Blaumagier) bleiben dort. Was ein einzelner Job mit einer allgemeinen Regel tut, steht beim Job und
     verweist auf sie.
@@ -36,8 +37,9 @@ Zwei Achsen, und jede Regel steht an genau einer Stelle:
   Inhalts, wenn der Inhalt ein eigenes Regelwerk trägt; sonst an ihrer Ebene, und der Index führt sie unter dem Inhalt.
   - *Eigenes Konzept:* das Crucible (`21-crucible.md`, nur Beastmaster), das Masked Carnivale (`22-masked-carnivale.md`,
     nur Blaumagier), die Tiefen Gewölbe (`23-deep-dungeons.md`, alle Jobs), PvP (`25-pvp.md`, alle Jobs mit PvP: eigene
-    Aktionen je Job, eigene Zustände, Spieler als Gegner). Jedes trägt Bretter, Stufen oder Böden,
-    Gegenstände und Fenster, die es nur dort gibt, auf hunderten Zeilen.
+    Aktionen je Job, eigene Zustände, Spieler als Gegner). Jedes trägt, was es nur dort gibt: Bretter, Wege, Läden und
+    Endkampf (`21`), Stufen und Sets (`22`), Böden, Pomander und Verwandlung (`23`), eigene Aktionen, Zustände und
+    Spieler als Gegner (`25`).
   - *Nur im Index:* Dungeons, Savage und High-End, Unreal, Occult Crescent, Eureka und Bozja. Ihre Regeln
     sind Lagen einer allgemeinen Regel (etwa der Pull in `09`, die Tinktur in High-End-Inhalten in `03`); aus ihnen ein
     eigenes Konzept zu bauen, hieße die Regel zu teilen oder zu kopieren. Welche Abschnitte je Inhalt gelten, nennt
@@ -46,11 +48,13 @@ Zwei Achsen, und jede Regel steht an genau einer Stelle:
   Abgleich mit The Balance), `06` (Archiv), `10` (Barriere des Dunkelritters), `12` (Searing Light), `15` und `16`
   (fremde Werkzeuge), `17` (Maschinist), `18` (Einstellungen), `19` (Audit), `20` (diese Ordnung), `24` (Struktur und
   Kosten des Codes), `26` (Charakterwerte und Materia). `10`, `12` und `17` sind Einzelfragen je eines Jobs; nach der
-  Regel „steht beim Job“ gehörten sie in `01`. Sie stehen für sich, weil sie vor dieser Ordnung entstanden sind und jede
-  eine ganze Entscheidung mit Optionen, Modell und Ausgeschlossenem trägt; der Index führt sie in der Zeile „Job“. Aus
-  demselben Grund stehen die Aussetzregeln des Sanctus in `08` („Die Aussetzregeln des Sanctus (Weißmagier)“): An ihnen
-  entstanden die Vorgaben dieses Konzepts, und sie tragen eine ganze Entscheidung samt Modell; `01` verweist beim
-  Weißmagier darauf.
+  Regel „steht beim Job“ gehörten sie in `01`. Sie bleiben für sich, weil `01` beim Job auf sie verweist und der
+  Gegenstand so an einer Stelle steht; ein Umzug in `01` verschöbe nur die Verweise in Code, Konzepten und TODO, ohne
+  dass ein Leser sie leichter fände. Ein neues Konzept dieser Art entsteht nicht (`.claude/rules/konzepte.md`,
+  „Konzepte“). Der Index führt sie in der Zeile „Job, die begrenzten eingeschlossen“. Die Aussetzregeln des Sanctus
+  stehen in `08` („Die Aussetzregeln des Sanctus (Weißmagier)“), weil sie seine Betäubung als Schutz der Gruppe gegen
+  andere Minderungen abwägen (The Blackest Night, verlangsamtes Rudel) und damit zur Kette der Antwort auf einen Treffer
+  gehören; `01` verweist beim Weißmagier darauf.
 
 ## Wirkung im Kampf
 
@@ -58,8 +62,7 @@ Mittelbar. Eine Regel, die im Abschnitt eines Jobs steht, sucht niemand für den
 Fall dort auffällt. Beispiele, an denen die Regel zu spät oder doppelt stand: der Fernkampf-Rückfall beim Annähern
 (A605, für fünf Nahkämpfer, steht in `03` C4), die Tinktur außerhalb des Kampfes (A433, bei Upstream in drei Rotationen,
 zentral in `03`), die Zielart ohne Tank und Heiler (A541, für Beastmaster und Blaumagier, steht in `03`). Die Ordnung
-nach Ebenen bestand schon für die meisten Regeln; es fehlten die Inhalte als eigene Achse und ein Index, der beide
-Achsen zeigt (beides gebaut, A648).
+hat dafür zwei Achsen, Ebenen und Inhalte, und einen Index, der beide zeigt (`README.md`).
 
 ## Warum diese Ordnung
 
@@ -69,25 +72,27 @@ Achsen zeigt (beides gebaut, A648).
 - **A – volle Hierarchie in Verzeichnissen:** je Ebene ein Verzeichnis (alle, Rollen, Paare, Jobs, Inhalte), jede Regel
   aus `07` bis `13` an ihre Ebene verschoben, jeder Job eine Datei.
 - **B – Inhalte als eigene Konzepte, Index mit beiden Achsen:** Die Inhalte mit eigenem Regelwerk (bei der Entscheidung
-  drei: Crucible, Carnivale, Gewölbe) ziehen aus `01` und `03` in eigene Konzepte; der Index zeigt Ebenen und Inhalte; die Paar-Stufe bleibt begründet leer; Code-Verweise
-  auf die umgezogenen Abschnitte werden umgeschrieben, und eine Prüfung hält jeden Code-Verweis „concept NN, "Titel"" an
-  einer Überschrift der Datei NN.
+  drei: Crucible, Carnivale, Gewölbe) ziehen aus `01` und `03` in eigene Konzepte; der Index zeigt Ebenen und Inhalte;
+  die Paar-Stufe bleibt begründet leer; Code-Verweise auf die umgezogenen Abschnitte werden umgeschrieben, und eine
+  Prüfung hält jeden Code-Verweis „concept NN, "Titel"" an einer Überschrift der Datei NN.
 - **C – nur der Index:** wie B, ohne Umzug.
 
 **Im Kampf und in der Pflege gegeneinander gehalten:**
 
 - **0:** Stärke – kein Aufwand, kein Verweis veraltet. Schwäche – das Crucible bleibt als Drittel des Job-Konzepts unter
-  dem Beastmaster; wer eine Regel eines Inhalts sucht (Dungeon, Occult Crescent), öffnet bis zu zwölf Dateien.
+  dem Beastmaster; wer eine Regel eines Inhalts sucht (Dungeon, Occult Crescent), öffnet bis zu zwölf Dateien (gezählt
+  am 07.11.2026, A648).
 - **A:** Stärke – jede Ebene hat ihren Ort. Schwäche – die Ketten der Kampfantwort (`08` verbindet Heilung, Barriere,
   Minderung über alle Rollen) zerfielen in Rollendateien, dieselbe Kette an drei Stellen, gegen die Vorgabe vom
-  01.10.2026; die Prüfskripte lesen keine Unterverzeichnisse; 511 Code-Verweise (gezählt am 07.11.2026) und alle Abschnittstitel müssten
-  umziehen. Bedrohung – jeder Verweis, der beim Umzug übersehen wird, zeigt auf einen Abschnitt, den es dort nicht mehr
-  gibt, und nichts schlägt an.
+  01.10.2026; die Prüfskripte lesen keine Unterverzeichnisse; 511 Code-Verweise (gezählt am 07.11.2026) und alle
+  Abschnittstitel müssten umziehen. Bedrohung – jeder Verweis, der beim Umzug übersehen wird, zeigt auf einen Abschnitt,
+  den es dort nicht mehr gibt, und nichts schlägt an.
 - **B:** Stärke – die drei Inhalte, die ein eigenes Regelwerk tragen, stehen für sich und werden unter ihrem Namen
   gefunden; der Beastmaster-Abschnitt trägt nur noch den Job; Inhalte ohne eigenes Regelwerk stehen im Index statt in
-  einer Kopie. Schwäche – rund 30 Code-Verweise ziehen um; zwei Dateien (Job und Inhalt) statt einer für den
-  Beastmaster im Crucible. Chance – die neue Prüfung der Code-Verweise findet auch heute schon veraltete Titel.
-  Bedrohung – ein Umzug, der einen Abschnitt halb mitnimmt, lässt eine Regel an zwei Stellen.
+  einer Kopie. Schwäche – die Code-Verweise auf die umgezogenen Abschnitte ziehen um [Schätzung bei der Entscheidung am
+  07.11.2026: rund 30]; zwei Dateien (Job und Inhalt) statt einer für den Beastmaster im Crucible. Chance – die Prüfung
+  der Code-Verweise findet auch Titel, die ohne Umzug veralten. Bedrohung – ein Umzug, der einen Abschnitt halb
+  mitnimmt, lässt eine Regel an zwei Stellen.
 - **C:** Stärke – kein Umzug. Schwäche – das Crucible bleibt im Job-Konzept, gegen seinen Auftrag „parallele konzepte",
   und der Index allein trägt die Last.
 
@@ -117,8 +122,6 @@ Achsen zeigt (beides gebaut, A648).
   die dort nicht mehr standen; die Prüfung fand davon nur die zwei kleingeschriebenen im C#-Code.
 - Wohin eine neue Regel gehört, sagt `.claude/rules/konzepte.md` nach dieser Ordnung; ein neues Konzept steht im selben
   Zug im Index.
-- Die Inhaltskonzepte `21`, `22` und `23` entstanden durch Umzug aus `01` und `03`, `25` als eigenes Konzept; Erhebung
-  vor dem Umzug und seine Schritte: A648.
 
 ## Aktualität der Dokumente
 
@@ -156,9 +159,9 @@ nachgeprüft (Umfang je Datei und Prüfgrad: A1076). Die Defekte fallen in diese
 
 - *U1 – Abschrift ohne Bindung:* Ein Dokument schreibt eine Tatsache des Codes ab – Name, Pfad, Text, Voreinstellung,
   Zahl. Ändert sich der Code, schlägt nichts an: `check_concept_identifiers.py` meldete fehlende Bezeichner, ließ den
-  Lauf aber grün (seine Begründung: Prosa lasse sich nicht von einem Tippfehler trennen, ein scheiternder Lauf werde
-  abgeschaltet), `check_concept_defaults.py` liest eine Voreinstellung nur neben einem Bezeichner in Backticks, und
-  Pfade und zitierte Texte prüfte keine Prüfung.
+  Lauf aber grün (Begründung im ersten Docstring des Skripts: keine Wortliste trenne einen Vorschlagsnamen von einem
+  Tippfehler, und ein Lauf, der an Prosa scheitert, werde binnen einer Woche abgeschaltet), `check_concept_defaults.py`
+  liest eine Voreinstellung nur neben einem Bezeichner in Backticks, und Pfade und zitierte Texte prüfte keine Prüfung.
 - *U2 – Anhängen statt Einarbeiten:* Eine neue Erkenntnis kam an die Stelle, an der gearbeitet wurde, als Nachtrag;
   die übrigen Stellen derselben Tatsache blieben (Fokus auf die zuletzt bearbeitete Stelle). „Keine Chronik, keine
   Nachträge“ steht in `konzepte.md` als Textregel, `check_concept_structure.py` prüft nur Überschriften.
@@ -186,8 +189,8 @@ nachgeprüft (Umfang je Datei und Prüfgrad: A1076). Die Defekte fallen in diese
 
 **Warum so:**
 
-- *0 – nichts ändern:* Die Textregeln bestehen seit Oktober; allein die engen Muster der Fassungsgeschichte
-  treffen 200 Stellen. `regeldateien.md` verlangt nach dem zweiten Bruch eine Durchsetzung. Verworfen.
+- *0 – nichts ändern:* Die Textregeln bestanden seit Oktober; allein die engen Muster der Fassungsgeschichte
+  trafen am 16.12.2026 200 Stellen (K6). `regeldateien.md` verlangt nach dem zweiten Bruch eine Durchsetzung. Verworfen.
 - *A – nur Textregeln schärfen:* ändert U1 und U3 nicht, weil der Code sich ändert, ohne dass jemand das Dokument
   öffnet. Verworfen.
 - *B – Prüfungen mit Liste der fremden Namen und Texte:* Die Liste trennt, was die Prosa nicht trennen kann: Jeder
@@ -196,14 +199,13 @@ nachgeprüft (Umfang je Datei und Prüfgrad: A1076). Die Defekte fallen in diese
 - *C – Tatsachen aus dem Code erzeugen:* trägt für Tabellen, die schon erzeugt werden (Aktionsmatrix); für Prosa
   nicht. Für gezählte Zahlen gilt deshalb D7: nicht abschreiben.
 
-- *D10 – Paketoberfläche im Changelog:* Ein Autor einer abgeleiteten Rotation erfährt eine Änderung an der
-  Oberfläche nur aus `CHANGELOG.md`; zwei Releases gingen ohne ihre Einträge hinaus (A1063), weil die Pflege an keiner
-  Prüfung hing (U1). Gemessen wird am Diff der Deklarationszeilen zwischen dem letzten Fork-Release-Tag und dem Stand:
-  eine Zeile, die der Fork hinzufügte oder entfernte (nicht in `upstream/main` gleich vorhanden oder gleich entfernt),
-  mit `public` oder `protected` (nicht `private protected`, nicht `override`), in einem Typ, dessen umschließende Typen
-  alle öffentlich sind; eine Zeile, die nur die Datei wechselte, zählt nicht. Verworfen: der Vergleich der gebauten
-  Bibliotheken – er bräuchte einen Build des Release-Commits je Lauf und trennt Fork und Upstream nicht; die Textregel
-  allein – zweimal gebrochen.
+**Warum D10 so:** Ein Autor einer abgeleiteten Rotation erfährt eine Änderung an der Oberfläche nur aus `CHANGELOG.md`;
+zwei Releases gingen ohne ihre Einträge hinaus (A1063), weil die Pflege an keiner Prüfung hing (U1). Gemessen wird am
+Diff der Deklarationszeilen zwischen dem letzten Fork-Release-Tag und dem Stand: eine Zeile, die der Fork hinzufügte
+oder entfernte (nicht in `upstream/main` gleich vorhanden oder gleich entfernt), mit `public` oder `protected` (nicht
+`private protected`, nicht `override`), in einem Typ, dessen umschließende Typen alle öffentlich sind; eine Zeile, die
+nur die Datei wechselte, zählt nicht. Verworfen: der Vergleich der gebauten Bibliotheken – er bräuchte einen Build des
+Release-Commits je Lauf und trennt Fork und Upstream nicht; die Textregel allein – zweimal gebrochen.
 
 **Gegenthesen:**
 

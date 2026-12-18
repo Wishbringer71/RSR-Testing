@@ -27,7 +27,7 @@ stünde hier ein zweites Mal und würde altern.
 | [`17-machinist-reassemble-buffs.md`](17-machinist-reassemble-buffs.md) | Soll der Maschinist eine Reassemble-Ladung für die Gruppenbuffs halten, und welcher Buff zählt am meisten? |
 | [`18-settings-player-or-automatic.md`](18-settings-player-or-automatic.md) | Welche Einstellung ist eine Entscheidung des Spielers, und welche beantwortet das Spiel oder die Laufzeit besser? |
 | [`19-codebase-audit.md`](19-codebase-audit.md) | Wo weicht der Code – Upstream und Fork – von Absicht, Einstellungstext oder Konzept ab, und was ändert das im Kampf? |
-| [`20-concept-order.md`](20-concept-order.md) | Wo steht eine Regel, damit jeder, der sie für seinen Job, seine Rolle oder seinen Inhalt sucht, sie findet – und sie nur einmal steht? |
+| [`20-concept-order.md`](20-concept-order.md) | Wo steht eine Regel, damit jeder, der sie für seinen Job, seine Rolle oder seinen Inhalt sucht, sie findet – und sie nur einmal steht und mit dem Code übereinstimmt? |
 | [`21-crucible.md`](21-crucible.md) | Wie spielt der Beastmaster die Bretter des Crucible – Kader, Hörner, Wege, Läden, Schätze, Lager, Gegenstände und den Endkampf? |
 | [`22-masked-carnivale.md`](22-masked-carnivale.md) | Mit welchem Set und welcher Wahl der Zauber geht der Blaumagier eine Stufe des Masked Carnivale an? |
 | [`23-deep-dungeons.md`](23-deep-dungeons.md) | Was tut RSR in den Tiefen Gewölben, das es nur dort gibt – Verwandlung, Pomander, Magicite, Demiklone und Weihrauch? |

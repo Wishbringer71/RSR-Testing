@@ -36083,6 +36083,44 @@ A264, A286 bis A290, A400, A407, A844, Teil B2) und an den Commit-Nachrichten vo
 - *Eigene Fehler:* keine.
 - *Prüfgrad:* statisch, Text gegen Archiv und Commit-Nachrichten; Dokumentprüfungen grün.
 
+### A1156 · Audit je Konzept, Schritt 2: Konzept 20 (18.12.2026)
+
+Schritt 2 seines Auftrags vom 16.12.2026 zu Konzept 20 am Stand 92967e211 (A1155), ohne Code. Lesender Durchgang:
+Bericht T41, Teil zu 20 (B1 bis B10), jeder Befund an der Stelle, an `README.md`, `.claude/rules/konzepte.md`, A648,
+A1076 und am ersten Docstring von `check_concept_identifiers.py` geprüft. Die Aussagen über Prüfskripte, die der
+Bericht nicht lesen durfte, hier an den Skripten und an `build.yaml` geprüft: D1 scheitert mit `--strict`, so ruft es
+die CI; D2, D3, D5, D6 trägt `check_doc_currency.py`; D9 läuft über `run_ci_checks.py` im Pre-Push-Gate; der
+TODO-Titel zu D3 besteht. Ohne Befund.
+- *Mechanischer Durchgang:* acht Hinweise des Berichts, einer davon Befund (B6); fünf Zeilen über 120 Zeichen, davon
+  zwei unbearbeitete (Optionen A und B der Ordnung), mit umgebrochen.
+- *Mittel:* B1 – „Aktualität der Dokumente“ lag außerhalb der Leitfrage; sie heißt jetzt
+  „… und sie nur einmal steht und mit dem Code übereinstimmt?“, ebenso im Index. Gegenposition: ein eigenes Konzept für
+  die Dokumentpflege; ein Umzug verschöbe die Verweise aus `CLAUDE.md`, `konzepte.md`, `release-texte.md`, drei
+  Prüfskripten und dem TODO, und beide Fragen betreffen, wo und wie eine Regel im Dokument steht. B2 –
+  „weil sie vor dieser Ordnung entstanden sind“ war Geschichte der Dokumente, die `konzepte.md` als Grund ausschließt.
+  Jetzt: `01` verweist beim Job auf `10`, `12` und `17`, der Gegenstand steht an einer Stelle, ein Umzug verschöbe nur
+  Verweise; ein neues Konzept dieser Art entsteht nicht. Für die Aussetzregeln des Sanctus in `08` stand derselbe Grund
+  („an ihnen entstanden die Vorgaben“); jetzt der Inhalt: Sie wägen die Betäubung gegen andere Minderungen ab (The
+  Blackest Night, verlangsamtes Rudel). B3 – „seine Begründung“ schrieb ihm die Begründung des Skripts zu; jetzt
+  „Begründung im ersten Docstring des Skripts“, im Wortlaut des Docstrings berichtigt (Wortliste, Abschalten binnen
+  einer Woche).
+- *Niedrig, eingearbeitet:* B4 – Geschichte der Dokumente in „Wirkung im Kampf“, in Option B und der Punkt zu den
+  Inhaltskonzepten unter „Wie die Ordnung gehalten wird“ (A648 trägt ihn). B5 – „zwölf Dateien“ mit Zählung aus A648;
+  „rund 30 Code-Verweise“ steht in A648 nicht und ist jetzt als Schätzung bei der Entscheidung gekennzeichnet. B6 – die
+  200 Treffer als gemessen am 16.12.2026. B8 – das Zitat aus `konzepte.md` war nicht wörtlich; jetzt als Wiedergabe mit
+  Fundstelle. B9 – Zeilentitel des Index wörtlich. B10 – der Satz zu den Inhaltskonzepten nennt je Konzept, was es nur
+  dort gibt, auch für PvP; „auf hunderten Zeilen“ gestrichen, weil Länge kein Grund ist; die Begründung zu D10 steht
+  unter eigenem Titel statt als fünfte Option.
+- *Nicht übernommen:* B7 – den Satz zum Lesen durch Hilfsagenten und zu den Stichproben behalten: Er sagt, mit welcher
+  Sicherheit der Befund steht (Behauptung eines LLM, an Stichproben geprüft), und gehört zur Kalibrierung des Befunds.
+  B10, zweiter Teil – die Optionsbuchstaben 0, A, B, C stehen in zwei Abschnitten, die keiner mit Buchstaben über den
+  Abschnitt hinaus nennt; neue Buchstaben stießen mit D1 bis D12 zusammen.
+- *Vorhersage:* keine neue; nichts am Verhalten geändert.
+- *Für Schritt 3 vorgemerkt:* die Paar-Unterschiede „gemessen am Code, 16.11.2026“ (Sprung im Countdown,
+  `EmergencyAbility`, Unterbrechungstor) gegen den heutigen Code.
+- *Eigene Fehler:* keine.
+- *Prüfgrad:* statisch, Text gegen Text, Archiv und Prüfskripte; Dokumentprüfungen grün.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
