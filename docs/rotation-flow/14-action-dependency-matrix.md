@@ -310,7 +310,7 @@ eigene Aktion kam, in allen ACT-Mitschnitten vom 10. bis 19.11.2026.
 - *Beschwörer:* Refulgent Lux 11 von 39, Further Ruin 7 von 66, Ruby's Glimmer 4 von 37 verfallen. Am Mitschnitt fiel
   jeder Verfall von Further Ruin und Ruby's Glimmer in eine Strecke ohne angreifbares Ziel (12 bis 38 s ohne eigenen
   Treffer auf einen Gegner: Phasenwechsel im Final Coil, Shinryu); Refulgent Lux verfiel sonst, wenn im Radius niemand
-  verletzt war – nach seiner Regel (Konzept 08, „Wann Lux Solaris zündet“) richtig.
+  verletzt war – nach seiner Regel (Konzept 01, „Wann Lux Solaris zündet“) richtig.
 - *Weißmagier:* Sacred Sight 4 von 1074. *Astrologe:* Earthly Dominance geht von selbst in Giant Dominance über, kein
   Verlust. Ley Lines und Starry Muse sind Buffs, die gewollt auslaufen.
 - *Übrige Jobs:* höchstens ein Verfall, jeweils am Kampfende.
@@ -461,15 +461,15 @@ Rückfall-Horizont die Wirkzeit deckt, prüft die Liste nicht; das steht je Fall
   Reawakened, die Twinfang-/Twinblood-Folgen), Monk (Stufenprüfungen), Ninja (Mudra-Ausführung, Ninjutsu-
   Ziel), Rotmagier (Verfire/Verstone nach Manabalance, Grand Impact, Enchanted Riposte nach Mana), Pictomancer
   (Comet in Black, Star Prism, Subtractive Palette).
-- *Die Bedingung ist der Zweck:* Heilbedarf (Horoscope, Pepsis), Option (Retrace), Burst (Radiant
-  Encore, Reawaken, Starfall Dance, Technical Step, Flourish), Tanzschritte vor den Procs (Tänzer: Reverse
-  Cascade, Fountainfall, Rising Windmill, Bloodshower warten, solange ein Schritt bereit ist; die Procs
-  gelten 30 s laut Job-Guide, ein Tanz ist kürzer), Lux Solaris (Konzept 08, „Wann Lux Solaris zündet“), Ruin IV
-  (Konzept 16, „Beschwörer, Weißmagier, Krieger, Maschinist: Regel für Regel“), Slipstream (wartet, bis die Gegner um sein Ziel bleiben, und fällt spätestens, sobald die
-  Emerald Rites verbraucht sind; Garuda's Favor endet nicht mit der Zeit, nur mit bestimmten Beschwörer-Aktionen,
-  Job-Guide – Konzept 03, „Schadensflächen erst, wo die Gegner bleiben"). Searing Flash fällt
-  vor dem Ende von Ruby's Glimmer im Rückfall: Mit weiteren Beschwörern fällt Searing Light auch in
-  einen Titan- oder Ifrit-Block, und die nächste Demi kommt nach dem Ende des Status (Konzept 16).
+- *Die Bedingung ist der Zweck:* Heilbedarf (Horoscope, Pepsis), Option (Retrace), Burst (Radiant Encore, Reawaken,
+  Starfall Dance, Technical Step, Flourish), Tanzschritte vor den Procs (Tänzer: Reverse Cascade, Fountainfall, Rising
+  Windmill, Bloodshower warten, solange ein Schritt bereit ist; die Procs gelten 30 s laut Job-Guide, ein Tanz ist
+  kürzer), Lux Solaris (Konzept 01, „Wann Lux Solaris zündet“), Ruin IV (Konzept 16,
+  „Beschwörer, Weißmagier, Krieger, Maschinist: Regel für Regel“), Slipstream (wartet, bis die Gegner um sein Ziel
+  bleiben, und fällt spätestens, sobald die Emerald Rites verbraucht sind; Garuda's Favor endet nicht mit der Zeit, nur
+  mit bestimmten Beschwörer-Aktionen, Job-Guide – Konzept 03, „Schadensflächen erst, wo die Gegner bleiben"). Searing
+  Flash fällt vor dem Ende von Ruby's Glimmer im Rückfall: Mit weiteren Beschwörern fällt Searing Light auch in einen
+  Titan- oder Ifrit-Block, und die nächste Demi kommt nach dem Ende des Status (Konzept 16).
 - *Sicherheit:* Krieger Primal Rend auf Distanz nur mit den Sprung-Optionen — seine Vorgabe zu Bewegung.
 - *Niedrige Stufe:* Straight Shot, Trick Attack.
 

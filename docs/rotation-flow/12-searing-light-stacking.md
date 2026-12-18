@@ -398,13 +398,12 @@ attacked by you after summoning.“ Der Beschwörungs-GCD richtet also nichts au
 **eigenen** Angriffen. Der erste Schaden der Phase ist der erste GCD danach — Umbral Impulse (640) samt
 automatischem Luxwave, zusammen 800 Potenz.
 
-**Der Platz hinter der Beschwörung ist umkämpft, der davor nicht.** Der Wirktext der Beschwörung gewährt
-selbst Refulgent Lux („Additional Effect: Grants Refulgent Lux Duration: 30s“). Sobald sie aufgeht, wird Lux
-Solaris wirkbar, und `HealAreaAbility` fragt die Kette **vor** `AttackAbility` (in `CustomRotation.Ability`
-stehen die Heilzweige vor dem Angriffszweig); er kann den Platz dahinter nehmen, sobald die
-Flächenheilungsflagge steht und die Zündregel von Lux Solaris sie freigibt (`LuxSolarisDecision`, Konzept 08,
-„Wann Lux Solaris zündet“). Dazu kommen dort Addle und ein Trank. Schluss aus Wirktext und
-Zweigreihenfolge, keine Spielbeobachtung.
+**Der Platz hinter der Beschwörung ist umkämpft, der davor nicht.** Der Wirktext der Beschwörung gewährt selbst
+Refulgent Lux („Additional Effect: Grants Refulgent Lux Duration: 30s“). Sobald sie aufgeht, wird Lux Solaris wirkbar,
+und `HealAreaAbility` fragt die Kette **vor** `AttackAbility` (in `CustomRotation.Ability` stehen die Heilzweige vor dem
+Angriffszweig); er kann den Platz dahinter nehmen, sobald die Flächenheilungsflagge steht und die Zündregel von Lux
+Solaris sie freigibt (`LuxSolarisDecision`, Konzept 01, „Wann Lux Solaris zündet“). Dazu kommen dort Addle und ein
+Trank. Schluss aus Wirktext und Zweigreihenfolge, keine Spielbeobachtung.
 
 **Vor der Beschwörung kommen nur Schild und Addle in Betracht.** Die Zweigkette des Fähigkeitenpfads
 (Konzept 03) stellt Notfall, Unterbrechung, Reinigung, Rettungsrückgriff, Haltung, Rückstoßschutz,

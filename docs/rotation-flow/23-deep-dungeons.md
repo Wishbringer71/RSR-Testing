@@ -308,31 +308,32 @@ und FATEs „gut, wenn alle Gegner in der Nähe schnell zusammen kommen".
   solange er ruht – ein Angriff von Hand zieht ihn, danach kämpft er und ist Ziel. Ihn als Ziel zuzulassen, weil er sein
   Ziel ist, hilft nicht: Ein vor dem Kampf gewähltes Ziel, das ruht, während ein anderer Gegner angreift, würde dann
   gezogen – genau der Zusatzgegner, den die Option vermeiden soll.
-- Schlaf: Ein Heiler oder Magier im Kampf in den Gewölben, dessen Gruppe mindestens zwei wache Gegner angreifen (ihr Ziel
-  ist ein Gruppenmitglied, allein der Spieler; wie RSR die Gruppe zählt, `IsParty`), legt einen davon schlafen, der nicht bekämpft wird
-  (nicht das Ziel des Spielers, nicht das Ziel eines Tanks der Gruppe; als Ziel des Spielers zählt nicht, was RSR selbst für den Schlaf anvisierte, „Das Ziel des Schlafs“), nicht stirbt (`IsDying`), keinen Schaden über Zeit trägt (der
-  nächste Tick weckte ihn) und schlafen kann (`CanStillBeSlept`) – nicht, solange ein Gruppenmitglied in der kritischen
-  Klasse ist (Heiler), und nicht unter Swiftcast (seine Regel: für die Wiederbelebung). Von mehreren schläft der mit den
-  meisten LP zuerst – der Gegner, der am längsten gegen die Gruppe stünde; bei Gleichstand der mit der kleineren Id.
-  Grund für die zweite Stufe: Gegner einer Art erscheinen mit gleichen LP, und die Reihenfolge der Gegnerliste wechselt von Frame
-  zu Frame; ohne feste Reihenfolge spränge die Wahl je Frame zwischen ihnen (Upload vom 16.11.2026, Pilgers Pfad: zwei
-  frisch erschienene Gegner mit je 591 262 LP, bis zu 36 Spurzeilen „sleep chosen“ je Sekunde statt einer). Im Kampf
-  ändert das nur, welchen der beiden der Schlaf trifft; die Spur, an der die Regel gemessen wird, wäre unlesbar.
-  *Schlaf mit Wirkbereich (G6):* Der Schlaf des Magiers legt das Ziel und jeden Gegner bis 5 y um es schlafen (Wirktext
-  #25880, Blatt `Action`, Wirkbereich 5). Er geht deshalb auf den Gegner, dessen Kreis die meisten Angreifer einschläfert,
-  die danach schlafen bleiben – wach, nicht bekämpft, in der letzten GCD-Länge von keinem Mitspieler getroffen
-  („Selbstkontrolle des Schlafs“, G7), nicht sterbend, ohne Schaden über Zeit, ihre Art schlafbar; in einer
-  geschlossenen Gruppe ist das der in der Mitte. Ein Gegner, den die Gruppe gerade trifft, wacht mit ihrem nächsten
-  Treffer auf und ist kein Gewinn des Schlafs. Bei gleicher Zahl geht der Kreis mit weniger schon schlafenden Gegnern
-  vor, weil ein neuer Schlaf deren Schlaf verkürzt (G5); erst danach entscheiden die LP und die Id. Die gehaltenen
-  Schläfer liest die Wahl aus ihrer eigenen Liste (`DeepDungeonCrowd.Sleepers`), denn in der Liste der Ziele stehen
-  sie nicht („Wie eine Aktion ihr Ziel findet“ in den Grundlagen); aus der Liste der Ziele nur einen Schläfer, der
-  bekämpft wird. Gewählt wird nur ein Ziel, dessen Kreis die übrigen Sperren
-  erfüllt (ruhende und unberührbare Gegner, „Zielen auf den Schläfer“). *Verworfen:* der Gegner, der dem Schwerpunkt aller Angreifer am
-  nächsten steht – zwischen zwei Gruppen trifft er keinen weiteren; die Zahl misst, wozu die Mitte dient. *Im Kampf:* Fünf
-  Angreifer, drei dicht beieinander, zwei am Rand: nach den LP allein schliefe der mit den meisten LP, oft ein Randgegner,
-  allein; so schläft der mittlere der drei und mit ihm die beiden anderen. Für den Weißmagier ändert sich nichts, Schlummer trifft
-  nur sein Ziel.
+- Schlaf: Ein Heiler oder Magier im Kampf in den Gewölben, dessen Gruppe mindestens zwei wache Gegner angreifen (ihr
+  Ziel ist ein Gruppenmitglied, allein der Spieler; wie RSR die Gruppe zählt, `IsParty`), legt einen davon schlafen, der
+  nicht bekämpft wird (nicht das Ziel des Spielers, nicht das Ziel eines Tanks der Gruppe; als Ziel des Spielers zählt
+  nicht, was RSR selbst für den Schlaf anvisierte, Konzept 08, „Das Ziel des Schlafs“), nicht stirbt (`IsDying`), keinen
+  Schaden über Zeit trägt (der nächste Tick weckte ihn) und schlafen kann (`CanStillBeSlept`) – nicht, solange ein
+  Gruppenmitglied in der kritischen Klasse ist (Heiler), und nicht unter Swiftcast (seine Regel: für die
+  Wiederbelebung). Von mehreren schläft der mit den meisten LP zuerst – der Gegner, der am längsten gegen die Gruppe
+  stünde; bei Gleichstand der mit der kleineren Id. Grund für die zweite Stufe: Gegner einer Art erscheinen mit gleichen
+  LP, und die Reihenfolge der Gegnerliste wechselt von Frame zu Frame; ohne feste Reihenfolge spränge die Wahl je Frame
+  zwischen ihnen (Upload vom 16.11.2026, Pilgers Pfad: zwei frisch erschienene Gegner mit je 591 262 LP, bis zu 36
+  Spurzeilen „sleep chosen“ je Sekunde statt einer). Im Kampf ändert das nur, welchen der beiden der Schlaf trifft; die
+  Spur, an der die Regel gemessen wird, wäre unlesbar. *Schlaf mit Wirkbereich (G6):* Der Schlaf des Magiers legt das
+  Ziel und jeden Gegner bis 5 y um es schlafen (Wirktext #25880, Blatt `Action`, Wirkbereich 5). Er geht deshalb auf den
+  Gegner, dessen Kreis die meisten Angreifer einschläfert, die danach schlafen bleiben – wach, nicht bekämpft, in der
+  letzten GCD-Länge von keinem Mitspieler getroffen („Selbstkontrolle des Schlafs“, G7), nicht sterbend, ohne Schaden
+  über Zeit, ihre Art schlafbar; in einer geschlossenen Gruppe ist das der in der Mitte. Ein Gegner, den die Gruppe
+  gerade trifft, wacht mit ihrem nächsten Treffer auf und ist kein Gewinn des Schlafs. Bei gleicher Zahl geht der Kreis
+  mit weniger schon schlafenden Gegnern vor, weil ein neuer Schlaf deren Schlaf verkürzt (G5); erst danach entscheiden
+  die LP und die Id. Die gehaltenen Schläfer liest die Wahl aus ihrer eigenen Liste (`DeepDungeonCrowd.Sleepers`), denn
+  in der Liste der Ziele stehen sie nicht („Wie eine Aktion ihr Ziel findet“ in den Grundlagen); aus der Liste der Ziele
+  nur einen Schläfer, der bekämpft wird. Gewählt wird nur ein Ziel, dessen Kreis die übrigen Sperren erfüllt (ruhende
+  und unberührbare Gegner, „Zielen auf den Schläfer“). *Verworfen:* der Gegner, der dem Schwerpunkt aller Angreifer am
+  nächsten steht – zwischen zwei Gruppen trifft er keinen weiteren; die Zahl misst, wozu die Mitte dient. *Im Kampf:*
+  Fünf Angreifer, drei dicht beieinander, zwei am Rand: nach den LP allein schliefe der mit den meisten LP, oft ein
+  Randgegner, allein; so schläft der mittlere der drei und mit ihm die beiden anderen. Für den Weißmagier ändert sich
+  nichts, Schlummer trifft nur sein Ziel.
 - *Verlängern (G5):* Vor einem neuen Schläfer prüft die Regel die Schlafenden. Liefe ein Schlaf aus, bevor ein Schlaf
   im nächsten GCD noch landen könnte – Restdauer höchstens Wirkzeit, laufender GCD, gemessene Verzögerung bis zur Wirkung
   und ein GCD –, legt sie ihn erneut schlafen, den mit der kürzesten Restdauer zuerst, bei gleicher Restdauer – ein Schlaf des Magiers trifft mehrere zugleich – den mit der kleineren Id; vorher nicht, denn jede
@@ -363,18 +364,8 @@ und FATEs „gut, wenn alle Gegner in der Nähe schnell zusammen kommen".
   wurde – von ihr oder von ihm –, bis sein Status erscheinen konnte (Wirkzeit plus ein GCD), damit der nächste GCD ihn
   nicht ein zweites Mal wählt. Ab dem Drücken, nicht ab der Wahl: sonst wählte der nächste Frame vor dem Drücken einen
   anderen Gegner.
-- *Das Ziel des Schlafs (A992, A1008):* Ein Schlaf macht seinen Gegner nicht zum Ziel des Spielers. RSR visiert sonst vor
-  jedem Druck das Ziel der nächsten Aktion an (`SwitchTargetForAction`); für einen Schlaf (`SleepInterruptWatch.IsSleepAction`)
-  lässt es das Ziel, wo es ist. *Grund am Mitschnitt:* Am 30.11.2026 (Pilgers Pfad, Build c0f197cfa, Weißmagier) landeten
-  4 Schlummer; zwei weckte sein eigener Auto-Angriff 0,27 s nach der Landung (20:43:58 Geläuterte Zwietracht, 20:44:07
-  Wallfahrt-Amemet), weil der Schläfer durch das Anvisieren sein Ziel geworden war. Keiner der vier hielt länger als
-  1,7 s; 10 begonnene Schlummer kosteten 10 GCDs ohne Wirkung. Der Auto-Angriff geht auf das Ziel des Spielers, nicht auf
-  das der nächsten Aktion; Der Schutz aus A992 (`_ruleAim`) schützt die Wahl gegen das Anvisieren, nicht den Schläfer gegen
-  den Auto-Angriff. *Wirkung:* Der Schlaf geht mit seiner eigenen Ziel-Id ans Spiel; Auto-Angriff und nächste
-  Aktion bleiben beim wachen Ziel. Das gilt auch für den Schlaf, der ein gegnerisches Wirken stoppt (Konzept 08), weil
-  derselbe Auto-Angriff jeden Schläfer weckt. *Preis:* Das Ziel des Spielers zeigt nicht, wen RSR gerade einschläfert;
-  die Spur nennt es („sleep chosen for …“). Der Schutz aus A992 (`_ruleAim`) bleibt: Visiert er den Gewählten von Hand an,
-  zählt der dafür nicht als bekämpft.
+- *Das Ziel des Schlafs:* Ein Schlaf macht seinen Gegner nicht zum Ziel des Spielers, auch der Schlaf der Zusatzgegner;
+  Regel, Grund am Mitschnitt aus Pilgers Pfad und Preis: Konzept 08, „Das Ziel des Schlafs“.
 - *Selbstkontrolle des Schlafs (G7, A991, A994):* *Befund (seine Meldung und sein Lauf vom 29.11.2026, Pilgers Pfad,
   Stockwerke 71 bis 90, Weißmagier in einer Gruppe mit einem Krieger als Tank):* In 75 Minuten begann er Schlummer 24-mal
   und wirkte ihn 16-mal; acht Schlafe landeten (ACT, Status 03 „Schlaf"). Sieben davon hielten 0 bis 3 s, einer 30 s.

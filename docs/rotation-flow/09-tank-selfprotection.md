@@ -1362,17 +1362,20 @@ Minderung oder Schutzwall, dann die kurzen.
 
 **9. Reflexion und Gruppenwerkzeug wechseln sich über eine Folge von Raidwides ab** (alle vier Tanks,
 `TankAreaDefenseStretched`, A340). Nach Reflexion oder dem Gruppenwerkzeug des Jobs – Heiliger Quell und Waffengang,
-Abschütteln, Dunkler Bote, Wackeres Herz – wartet das andere, solange das erste wirkt: eine Minderung für die Dauer
-aus dem Wirktext, eine Barriere, bis sie verbraucht ist (fehlt ihr Status beim Tank einen GCD nach dem Druck). Beide
-gehen zusammen, wenn ein Mitglied in Gefährdungsklasse 1 steht oder der angekündigte Treffer, wie gemessen, ein
-ungeschütztes dorthin brächte – die Schranke der allgemeinen Streckung (Konzept 08, „Die Abwehrsperren"). Option „Spread
-Reprisal and the party mitigation over a run of area attacks", ab Werk an.
+Abschütteln, Dunkler Bote, Wackeres Herz – wartet das andere, solange das erste wirkt: eine Minderung für die Dauer aus
+dem Wirktext, eine Barriere, bis sie verbraucht ist (fehlt ihr Status beim Tank einen GCD nach dem Druck). Beide gehen
+zusammen, wenn ein Mitglied in Gefährdungsklasse 1 steht oder der angekündigte Treffer, wie gemessen, ein ungeschütztes
+dorthin brächte – die Schranke der allgemeinen Streckung (Konzept 08,
+„Die Abwehrsperren: allgemeine Schranke, Sonderregeln je Job“). Option
+„Spread Reprisal and the party mitigation over a run of area attacks", ab Werk an.
 - *Ohne die Regel* wirkt jede der vier Rotationen das Gruppenwerkzeug und im nächsten Einwebeplatz Reflexion, beide
   auf denselben Raidwide (sein Protokoll vom 01.10.2026, A340).
 - *Referenz:* The Balance stapelt beide für einen großen Treffer und verteilt sie über mehrere. Die Größe misst die
-  Flächentabelle; die Schranke liest sie, ohne die schon stehende Minderung abzuziehen, also bekommt ein großer Treffer
-  weiter beide. Sein Grundsatz (Konzept 08, „Wozu die Aussetzbedingungen da sind"): die Dauer der Drosselung zählt,
-  strecken statt verdoppeln, solange die Gruppe hält.
+  Flächentabelle, gelesen unter der Minderung, die beim Einschlag noch steht (Konzept 08,
+  „Warum die Schranke so misst“); ob ein großer Treffer nach dem ersten Werkzeug noch das zweite bekommt, entscheidet
+  damit, ob ihr Rest ein ungeschütztes Mitglied in Gefährdungsklasse 1 brächte. Sein Grundsatz (Konzept 08,
+  „Wozu die Aussetzbedingungen da sind"): die Dauer der Drosselung zählt, strecken statt verdoppeln, solange die Gruppe
+  hält.
 - *Im Kampf:* Zwei Raidwides kurz nacheinander bekommen je ein Werkzeug statt der erste beide und der zweite keines. Ein
   ungemessener Raidwide bekommt eines – beim ersten Auftreten weiß RSR nicht, dass er groß ist; danach misst ihn die
   Tabelle.

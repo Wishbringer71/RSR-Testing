@@ -486,6 +486,23 @@ rufen die Prüfung nicht. Der Halt des HoT („Ohne Gefahr trägt der HoT“) fr
 Heil-GCD mehr statt Schaden. Die Zielwahl der Heilung („Gefährdungsklassen statt einer Kette von Kurzschlüssen“) bleibt unberührt: Der Gefährdete wird nicht übergangen,
 nur die teuerste Antwort auf ihn.
 
+## Ein laufender HoT senkt die Heilschwellen
+
+Ein laufender HoT senkt die Schwellen von `HealthSingleSpell` (65 %) zu `HealthSingleSpellHot` (55 %), linear nach
+seiner Restzeit über pauschal 15 s (`StateUpdater.GetHealingOfTimeRatio`), aus jeder Quelle – ohne zu wissen, wie stark
+er gegen den Strom ist. Die 15 s sind eine feste Zahl ohne Herleitung; HoTs laufen 15 s (Medica II, Aspected Helios), 18
+s (Regen), 21 s (Whispering Dawn) oder 24 s (Asylum) (*Offen*, TODO,
+„Laufender HoT: Schwellensenkung über pauschal 15 s“; Konstruktion: die Laufzeit des HoT aus seinem Wirktext,
+`DefensiveValues.DurationOf`, wie sie der Pfad gegen DoTs liest: Konzept 08, „Aufbau von H1 mit Lernen“). Als HoT gilt
+jeder Status, dessen eigener Wirktext „regenerating HP over time" sagt (`StatusHelper.IsAnyHealOverTime`, 84 Status im
+Spielblatt vom 29.10.2026: Kerakeia aus Kerachole, Opposition aus Celestial Opposition, Aurora, Knight's Benediction,
+Equilibrium, Wheel of Fortune und die Heiler-HoTs), die Listen `StatusHelper.AreaHots` und `SingleHots` bleiben
+Rückfall; es zählt der am längsten laufende (A442). Die Einzelschwelle liest ihn auf dem Mitglied, die Flächenschwelle
+das Mittel über die lebenden Mitglieder (`PartyHealingOfTimeRatio`): Eine Bodenregeneration, die der andere Heiler
+abseits des Spielers legt, zählt, ein Regen auf dem Spieler allein nur für ihn (A442). Grund: Läse die Flächenschwelle
+nur einen Listen-HoT auf dem Spieler, die Einzelschwelle nur einen Einzel-HoT der Liste, heilte RSR unter Kerachole,
+Celestial Opposition oder Aurora, als liefe nichts. Der Spaltentext der Schwellen sagt „Targets with Heal-over-Time".
+
 ## Ohne Gefahr trägt der HoT
 
 *Sein Vorschlag (Gedankenspiel, 10.12.2026, im Wortlaut):*
@@ -493,7 +510,8 @@ nur die teuerste Antwort auf ihn.
 
 *Was gilt* (A1041; `HotCarry.CarriesOutOfDanger`, Option „Leave a member out of danger to his heal over time“, ab Werk
 an): Im Kampf außerhalb von PvP ist ein Mitglied dem HoT überlassen, solange alles zutrifft:
-- es trägt einen HoT, gleich aus welcher Quelle (`HealOverTimeLeft`, die Statusliste aus Konzept 08, A442);
+- es trägt einen HoT, gleich aus welcher Quelle (`HealOverTimeLeft`, die Statusliste aus
+  „Ein laufender HoT senkt die Heilschwellen“, A442);
 - kein Gegner hat es im Ziel (`TargetedPartyMembers`), und kein Gegner hat es im letzten Servertick (3 s,
   `DotTickTracker.TickMs`) getroffen (Effekt-Handler) – seine Worte „erst bei aggro“; der Treffer erfasst auch einen
   Gegner, den die Zielliste auslässt (außer Sicht, unverwundbar, weiter als 48 Yalm);
@@ -547,12 +565,13 @@ ohne eine zurückgehaltene Heilung.
 
 *Im Kampf:* Ein Dungeon-Rudel; der größte Schaden auf ein Mitglied ohne Aggro war bis dahin ein Flächenangriff von 12 %,
 die Untergrenze steht bei 27 %. Nach diesem Angriff stehen zwei Schadensausteiler bei 48 %, Medica II läuft, kein Gegner
-hat sie im Ziel, kein Zauber läuft. Ohne die Regel: Cure II auf beide (unter `HealthSingleSpellHot`, 55 %). Mit ihr: Der HoT füllt
-auf, die zwei GCDs gehen in Schaden. Beginnt ein Gegner einen gemessenen Flächenzauber, der sie unter 15 % brächte, heilt
-RSR vorher direkt; wendet sich ein Gegner einem zu oder trifft ihn, heilt RSR ihn an den Schwellen. Im Raid, wo ein Raidwide von
-45 % ein unangegriffenes Mitglied traf, steht die Untergrenze bei 60 %. Die Schwelle mit HoT steigt mit sinkender
-HoT-Restzeit von 55 % (volle Restzeit über 15 s) gegen 65 % (Konzept 08, „Laufender HoT“); die Regel ändert dort nur
-etwas für ein Mitglied zwischen 60 % und dieser Schwelle, also bei auslaufendem HoT.
+hat sie im Ziel, kein Zauber läuft. Ohne die Regel: Cure II auf beide (unter `HealthSingleSpellHot`, 55 %). Mit ihr: Der
+HoT füllt auf, die zwei GCDs gehen in Schaden. Beginnt ein Gegner einen gemessenen Flächenzauber, der sie unter 15 %
+brächte, heilt RSR vorher direkt; wendet sich ein Gegner einem zu oder trifft ihn, heilt RSR ihn an den Schwellen. Im
+Raid, wo ein Raidwide von 45 % ein unangegriffenes Mitglied traf, steht die Untergrenze bei 60 %. Die Schwelle mit HoT
+steigt mit sinkender HoT-Restzeit von 55 % (volle Restzeit über 15 s) gegen 65 %
+(„Ein laufender HoT senkt die Heilschwellen“); die Regel ändert dort nur etwas für ein Mitglied zwischen 60 % und dieser
+Schwelle, also bei auslaufendem HoT.
 
 *Gegenthesen und SWOT.* Stärken: Heil-GCDs, die der HoT ohnehin erledigt, werden Schaden [Schätzung: je Heilfenster ohne
 Gefahr ein bis drei GCDs, wo der Schaden ohne Aggro klein ist – Dungeons, Trash, kleine Flächen]. Schwächen:
@@ -663,9 +682,9 @@ der Heilschwelle verlangt. Über diesen Zweig fällt sie, sobald im Radius genug
 
 **Grenzen und Bedingungen:**
 - Gilt nur, wenn das Spiel für die Aktion Reichweite 0 meldet (`ActionManager.GetActionRange`). Meldet es etwas anderes,
-  greift der Zweig nicht, und es gilt der allgemeine Pfad. **Hinweis des Auftraggebers:** Lux Solaris ist eine
-  Point-Blank-Fläche vom Wirkenden aus, wie Holy beim Weißmagier — die Prämisse Reichweite 0 trägt. Lux Solaris selbst
-  läuft nicht durch diesen Zweig, sondern folgt ihrer eigenen Regel (Konzept 08, „Wann Lux Solaris zündet“).
+  greift der Zweig nicht, und es gilt der allgemeine Pfad. Lux Solaris ist eine Point-Blank-Fläche vom Wirkenden aus
+  (Hinweis des Auftraggebers), läuft aber nicht durch diesen Zweig, sondern folgt ihrer eigenen Regel (Konzept 01,
+  „Wann Lux Solaris zündet“).
 - Gilt nur für die Zielart Heilung und nicht, wenn ein Aufrufer den Wirkenden ausdrücklich als Ziel
   nennt (`TargetType.Self`); dort gibt der allgemeine Pfad den Wirkenden ohne Bedarfsprüfung zurück.
   Andere freundliche Aktionen mit Reichweite 0 bleiben auf dem allgemeinen Pfad.
@@ -910,20 +929,10 @@ ist vorausberechnet (A93). Jede der vier Entscheidungen dieser Methode — die K
 der kritischen Klasse, ihre Ordnung nach absoluten Punkten und der Selbstkurzschluss — liest
 `ObjectHelper.GetForecast*` statt der aktuellen Größe.
 
-**Warum so:** Ein zusätzliches Merkmal hätte eine zweite Rangregel erzeugt, die mit der
-ersten auseinanderläuft, sobald eine von beiden angefasst wird. Die Ersetzung ändert **eine** Größe,
-und alle vorhandenen Klassen, Schwellen und Kurzschlüsse erben die Vorausschau, ohne umgebaut zu
-werden. Sie wirkt zudem auf Klasse 1 mit — und gerade dort entscheidet sich, wer stirbt.
-
-**Was sie im Kampf ändert:** Ein Schwarzmagier bei 48 %, dessen Gesundheit in vier Sekunden aufgebraucht ist, steht
-prognostiziert bei 3 % und fällt damit in Klasse 1 — vor den Tank-Kurzschluss, der ihn bei 44 % des Tanks ohne
-Vorausschau überholte. Rechnung und Grenzfälle: Konzept 08,
+**Was sie im Kampf ändert:** Wer schnell fällt, steht in der Klassenordnung schon dort, wo er beim Landen der Heilung
+stünde, auch in Klasse 1, und damit vor den Rollen-Kurzschlüssen. Warum die Größe ersetzt statt ergänzt wird, Vorlauf,
+Voreinstellung (`HealAheadOfDamage`), Selbstkorrektur und die Rechnung mit Grenzfällen: Konzept 08,
 „Der Verbraucher: vorausberechnete Gesundheit statt zweiter Mechanismus“.
-
-Hinter `HealAheadOfDamage`, Standard an (seine Vorgabe vom 29.09.2026: Voreinstellung ist der im Spielgeschehen
-sinnvollere Wert; die Vorausschau heilt den, der fällt, bevor er fällt); ausgeschaltet liefern alle vier Getter die Werte ohne Vorausschau.
-Die Vorausschau steuert sich selbst nach: `ScoreTtkForecast` hält jede Vorhersage gegen den Verlauf und rechnet den
-Fehler heraus.
 
 Aufgezeichnet wird die Gruppe jede Sekunde, solange gekämpft wird oder Gegner in der Liste stehen – auch in einer Phase
 ohne anvisierbaren Gegner, etwa wenn der Boss für einen Übergang verschwindet und Schaden weiterläuft. Hinge die
@@ -931,7 +940,7 @@ Aufzeichnung an Gegnern in der Liste, risse sie in solchen Phasen ab, nach 3 s g
 die vorausschauende Heilung sähe niemanden fallen, bis wieder ein Gegner anvisierbar ist (A727).
 
 **Die schwächere Alternative ist verworfen:** `DataCenter.DPSTaken` misst die Gruppe als Ganzes und sagt nicht, wen der
-Strom trifft (Konzept 08, „Der Grenzwert gilt für den gesamten Schadenseingang“).
+Strom trifft (Konzept 08, „Der Verbraucher: vorausberechnete Gesundheit statt zweiter Mechanismus“).
 
 **Die Heilschwellen der Jobs, die Flächenschwellen und der Vorlauf je Heilart** lesen dieselbe Vorausschau. Welche
 Schwellen das sind, die der Inhaltsrotationen eingeschlossen, wie weit jede vorausblickt und welche Gruppenwerte die

@@ -76,12 +76,11 @@ Minderung* maßgeblich — gemindert wird, wo sonst geheilt werden müsste — u
 Formulierung wörtlich hervor: Zwei Prozent drücken nur den unter die Schwelle, der ohnehin fast dort
 steht.
 
-**Die Barriere zählt in dieser Rechnung mit, und das steht nicht im Widerspruch zu A85.** Dort wurde
-sie aus der **Heilschwelle** entfernt, weil sie keine Gesundheit herstellt — ein Tank bei 40 % steht
-bei 40 %, ob eine Barriere läuft oder nicht. Hier wird eine andere Frage gestellt: ob **dieser**
-angekündigte Treffer durchschlägt. Genau das verhindert eine laufende Barriere, also gehört sie in
-den Puffer. Dieselbe Größe, zwei Fragen, zwei Antworten — nachzulesen in
-`07-heal-target-priority.md`, Abschnitt „Abgrenzung zur Schildanrechnung".
+**Die Barriere zählt in dieser Rechnung mit.** Aus der **Heilschwelle** ist sie ausgenommen, weil sie keine Gesundheit
+herstellt — ein Tank bei 40 % steht bei 40 %, ob eine Barriere läuft oder nicht. Hier wird eine andere Frage gestellt:
+ob **dieser** angekündigte Treffer durchschlägt. Genau das verhindert eine laufende Barriere, also gehört sie in den
+Puffer. Dieselbe Größe, zwei Fragen, zwei Antworten — nachzulesen in `07-heal-target-priority.md`, Abschnitt
+„Abgrenzung zur Schildanrechnung".
 
 | Baustein | Stand |
 |---|---|
@@ -1197,10 +1196,8 @@ führt.** Beim Auftraggeber ist `UseBmrTimeline` eingeschaltet (seine Angabe); S
 damit dort proaktiv gedeckt, wo ein Modul diese Ereignisart liefert, und sonst nicht. Bei Trash gibt
 es ohnehin kein Modul.
 
-**Beide Ausfälle sind still:** Sie kommen als `float.MaxValue` an, und jede Prüfung gegen ein
-Zeitfenster liest das als „es kommt nichts". Die Diagnoseseite „BMR Data" nennt das aktive Modul und je
-Ereignisart, ob überhaupt eine Vorhersage vorliegt. Die vollständige Erhebung,
-welche Regeln des Baums so hängen, steht in `08-mitigation-synergy.md`.
+**Beide Ausfälle sind still;** was das im Baum bedeutet und was ohne Modul greift, steht in Konzept 08,
+„Die proaktive Schicht hängt fast vollständig an BossModReborn“.
 
 **Die Antwort ist ein zweiter, eigener Weg** (`DataCenter.IsHostileCastingLargeArea`, hinter
 `Mitigate a big area cast even when it is interruptible`, **Vorgabewert an**): Er fragt nicht nach
@@ -2274,13 +2271,15 @@ Angriff"). Die meisten Serien in seinen Kämpfen landen unter Ids ohne Wirkzeit 
 gleichen Namens mit 5 s Wirkzeit unter anderer Id läuft: Tosende Hyperkanone (#37553 und #37554, Treffer #37555),
 Pechschwarzer Pfad (#35566 und #35640, Treffer etwa #35568 und #35641), Dimension Null (#49969 und #50047, Treffer
 #49970 und #50048) [Schätzung: Die Zeilen ohne Wirkzeit sind die Treffer der gleichnamigen Casts; das Blatt verknüpft
-sie nicht]. Die Flächentabelle misst nur eine Aktion mit Wirkzeit unter ihrer gelisteten Id (Abschnitt „Die Werte und
-ihr Schutz“, *Die Messung hat diese Tore*); diese Treffer misst sie nicht, und die Serien bleiben unbewertet, also
-gemindert wie vor der Tabelle. Angekündigt sind sie, wenn die Id des Casts in der Liste steht, sonst nur über
-BossModReborn. *Offen, mit Preis* (TODO, „Flächentabelle: Treffer unter einer anderen Id als der Cast“): Konstruktion:
-die Treffer über den Namen dem laufenden gelisteten Cast zuordnen, wie die Tankbuster-Tabelle es tut (Abschnitt „Die
-Tankbuster-Tabelle“, *Wann ein Treffer zählt*); Preis: Ein gleichnamiger Treffer, der nicht zur Serie gehört, erhöht die
-Summe, die sichere Richtung. Was die Glocke des Weißmagiers aus ihnen macht, zählt `HitSeries` getrennt (Konzept 08).
+sie nicht]. Die Flächentabelle misst nur eine Aktion mit Wirkzeit unter ihrer gelisteten Id (Abschnitt
+„Die Werte und ihr Schutz“, *Die Messung hat diese Tore*); diese Treffer misst sie nicht, und die Serien bleiben
+unbewertet, also gemindert wie vor der Tabelle. Angekündigt sind sie, wenn die Id des Casts in der Liste steht, sonst
+nur über BossModReborn. *Offen, mit Preis* (TODO, „Flächentabelle: Treffer unter einer anderen Id als der Cast“):
+Konstruktion: die Treffer über den Namen dem laufenden gelisteten Cast zuordnen, wie die Tankbuster-Tabelle es tut
+(Abschnitt „Die Tankbuster-Tabelle“, *Wann ein Treffer zählt*); Preis: Ein gleichnamiger Treffer, der nicht zur Serie
+gehört, erhöht die Summe, die sichere Richtung. Was die Glocke des Weißmagiers aus ihnen macht, zählt `HitSeries`
+getrennt (Konzept 08,
+„Reaktive Gruppenheilung in eine Trefferserie: Glockenspiel, Makrokosmos, Panhaima, Seraphenlehre“).
 
 **Der VFX-Zweig umgeht die Rechnung.** `IsHostileCastingAOE` erkennt auch Stack- und Spread-Marker
 über Effektpfade statt über Aktions-Ids; für die gibt es kein Potential, also greift die Rechnung dort
@@ -2687,18 +2686,18 @@ jede Fläche, kein Tankbuster gemessen, Schlafwissen weg; mit der Sicherung gilt
 
 **Umfang.** Schichten bekommen die Speicher, deren Werte die Stufen 2 und 3 einsparend lesen: die Flächentabelle
 (`HostileCastingAreaPotential`), die Tankbuster-Tabelle (`TankbusterPotential`) und die Tabelle der gezielten Treffer
-auf Nicht-Tanks (`AimedHitPotential`, A540). Die Sperrspeicher (Schlaf,
-Pyretisch, Marker ohne Treffer) bekommen statt Schichten mit Stufe 4 einen Nebenspeicher mit der Spielversion je Sperre,
-weil erst Regel 6 festlegt, was dort eine Beobachtung ist (Abschnitt „Stufe 4");
-die nur schützend gelesenen (Serie, Dauer der Flächenserie, DoT, Markertreffer) mit der Regel, die sie einmal senkt –
-bis dahin gelten sie wie heute. Serie, Pause der Serie und Dauer der Flächenserie haben sie seit Stufe 6 (A1047), der
-Markertreffer den gleichbleibenden Abfall am Eintrag (A1048). Der DoT hat sie seit A1043: die erste Messung einer neuen Version beginnt seine
-laufenden Werte (Konzept 08, „Spielversion“ im Bauplan der DoT-Regel), weil dort ein zu niedriger Wert nur den Vorlauf
-vor dem ersten Tick kostet. Das kostet nichts: Ein Speicher, der seine Schichten später bekommt, übernimmt seine Werte dann als übernommen,
-und übernommen ist der schützende Zustand; der Preis ist eine Bestätigung je Eintrag mehr. Die Sicherung bekommen alle
-gelernten Speicher mit dem Speicherweg `LearnedFile`; die Marker- und Sperrspeicher (`LocalFile`) mit Stufe 4.
-`AreaPotentialUnmitigated` bleibt ohne Schichten: Es sagt, wie ein Wert gemessen wurde, nicht, was das Spiel tut, und
-ein Patch ändert daran nichts.
+auf Nicht-Tanks (`AimedHitPotential`, A540). Die Sperrspeicher (Schlaf, Pyretisch, Marker ohne Treffer) bekommen statt
+Schichten mit Stufe 4 einen Nebenspeicher mit der Spielversion je Sperre, weil erst Regel 6 festlegt, was dort eine
+Beobachtung ist (Abschnitt „Stufe 4"); die nur schützend gelesenen (Serie, Dauer der Flächenserie, DoT, Markertreffer)
+mit der Regel, die sie einmal senkt – bis dahin gelten sie wie heute. Serie, Pause der Serie und Dauer der Flächenserie
+haben sie seit Stufe 6 (A1047), der Markertreffer den gleichbleibenden Abfall am Eintrag (A1048). Der DoT hat sie seit
+A1043: die erste Messung einer neuen Version beginnt seine laufenden Werte (Konzept 08, „Aufbau von H1 mit Lernen“,
+Punkt „Spielversion“), weil dort ein zu niedriger Wert nur den Vorlauf vor dem ersten Tick kostet. Das kostet nichts:
+Ein Speicher, der seine Schichten später bekommt, übernimmt seine Werte dann als übernommen, und übernommen ist der
+schützende Zustand; der Preis ist eine Bestätigung je Eintrag mehr. Die Sicherung bekommen alle gelernten Speicher mit
+dem Speicherweg `LearnedFile`; die Marker- und Sperrspeicher (`LocalFile`) mit Stufe 4. `AreaPotentialUnmitigated`
+bleibt ohne Schichten: Es sagt, wie ein Wert gemessen wurde, nicht, was das Spiel tut, und ein Patch ändert daran
+nichts.
 
 **Dateien.** Je Speicher mit Schichten eine neue Datei `<Name>.rev.json`. Die alte `<Name>.json` schreibt RSR auf dem
 bisherigen Weg weiter: als Höchstwert aller gültigen Messungen, zusammengeführt mit ihrem Inhalt, zurückgelesen. Eine

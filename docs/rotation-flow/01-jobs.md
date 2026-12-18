@@ -63,6 +63,7 @@ Weg, auf dem ein Lauf sie bestätigt oder widerlegt. „Unbelegt“ heißt: Das 
 | „Hält der Tank die Aggro, hat er die Heilpriorität“ (Konzept 07, „Vorgabe des Auftraggebers“) | Kardion liegt auf dem lebenden Tank, auf den die gefährlichsten Gegner zielen; zielt dieses Gewicht einen GCD lang auf einen anderen Tank, wechselt es | SGE, „Kardia folgt der Aggro“ | A567 | unbelegt |
 | keine eigene; Upstream 6840fe963 | Im Rudel läuft keine Phlegma-Ladung über, und kein gesetztes Eukrasia verfällt | SGE, „Phlegma vor dem Flächenschaden, nach Pneuma, nicht unter Eukrasia“ | A1054; Wirktexte 24313, 24315 | unbelegt |
 | Sicherheit der Gruppe vor Schaden (CLAUDE.md, „Spielweise“) | Deployment Tactics geht nie ohne ein weiteres lebendes Mitglied im Wirkradius des Ziels | SCH, „Deployment Tactics nur mit jemandem, der den Schild bekommt“ | A597; Wirktext, Aktionsblatt | unbelegt |
+| Seine Vorgaben vom 26.09.2026: Verbote, Umkreis, Living Dead, Überheilung, Verfall (A151) | Lux Solaris fällt nie unter einem Verbot und nie auf einen gehaltenen Living-Dead-Träger im Radius, nur mit einem Verletzten im Radius, sonst ohne Überheilung, sofort bei Gefährdungsklasse 1 und vor dem Verfall bei jedem Verletzten | SMN, „Wann Lux Solaris zündet“ | A151 bis A156, A234 | unbelegt |
 | keine eigene; Defekt einer Upstream-Bedingung | Mana-Brunnen kommt in jeder Feuerphase, in der er bereit ist | BLM, „Mana-Brunnen (Manafont) kommt mit Thunderhead“ | A820 | Vorhersage `manafont-every-cycle` (`predictions/2026-11-15.json`) |
 
 **Blaumagier**
@@ -89,6 +90,9 @@ Weg, auf dem ein Lauf sie bestätigt oder widerlegt. „Unbelegt“ heißt: Das 
 | keine eigene | Eine bereite Aktion wartet nur aus den zugeordneten Teilgründen | „Bereit, aber nicht genutzt im Crucible“ | A869, A1024 | Vorhersagen `bst-horn-refused-by-condition`, `bst-axe-refused-by-condition` (`predictions/2026-12-06.json`) |
 
 **Tragende Annahmen**, je mit dem Lauf, der sie prüft:
+- Ein Einschiebefenster trägt zwei Plätze; darauf ruht das Verfallsfenster von Lux Solaris (SMN,
+  „Wann Lux Solaris zündet“). Prüft: unbelegt.
+
 - Die Chance auf einen Pakt fällt mit den LP beim Markieren (Wirktext „umgekehrt proportional"; Verlauf unbelegt).
   Prüft: die Zahl der Pakte je LP beim Markieren über viele Versuche, aus den Spurzeilen der Landezeit.
 - Der Sieg der Gruppe zählt für jeden Beastmaster, der selbst markiert hat (consolegameswiki, Gemeinschaftsquelle).
@@ -142,6 +146,10 @@ GeneralGCD
 
 Einen zweiten Kurzschluss über Thin Air + Raise → `RaiseGCD` gibt es nicht: Er umginge die Einstellung „Hard-cast raise"
 (A401, Konzept 11, „`HardCastRaiseType`“).
+
+**Sanctus wird ausgesetzt, um seine Betäubung zu strecken:** nach einem Sanctus, bei verlangsamtem Rudel und unter The
+Blackest Night (Konzept 08, „Die Aussetzregeln des Sanctus (Weißmagier)“). Gegen ein gegnerisches Wirken wirkt der
+Weißmagier Sanctga vor dem Schlaf (Konzept 08, „Ein gegnerisches Wirken stoppen“).
 
 **Eine Lilie statt einer frühen Dia im Laufen** (A933; allgemeine Regel: Konzept 03,
 „C6 · Zaubernde, wenn kein Zauber startbar ist“). Was gilt: Kann im Laufen kein Zauber starten, nimmt der Weißmagier
@@ -276,9 +284,10 @@ GeneralGCD
 Einziger Heiler mit `SpeedAbility`. `GeneralAbility` setzt Seraphism (180 s Abklingzeit) in eine gelernte Serie von
 Flächentreffern, auch wenn die Flagge der Flächenabwehr nicht steht – dieselbe Regel wie für Macrocosmos des Astrologen,
 Panhaima des Weisen und die Glocke des Weißmagiers, mit derselben Beschränkung und denselben zwei Unteroptionen (Konzept
-08, „Was die Sperren im Spiel bewirken“, „Dieselben zwei Unteroptionen bei den anderen Heilern“). Als einziger Heiler
-ohne Pflege auf dem Tank im Pull: Er hat keinen Sofortschild (Adloquium hat Wirkzeit), und Stehenbleiben ist erst am
-Ende des Wall-to-Wall vorgesehen (Konzept 15, „V1: Vorbeugender HoT oder Schild auf den Tank im Pull“).
+08, „Reaktive Gruppenheilung in eine Trefferserie: Glockenspiel, Makrokosmos, Panhaima, Seraphenlehre“, Punkt
+„Dieselben zwei Unteroptionen bei den anderen Heilern“). Als einziger Heiler ohne Pflege auf dem Tank im Pull: Er hat
+keinen Sofortschild (Adloquium hat Wirkzeit), und Stehenbleiben ist erst am Ende des Wall-to-Wall vorgesehen (Konzept
+15, „V1: Vorbeugender HoT oder Schild auf den Tank im Pull“).
 
 **Deployment Tactics nur mit jemandem, der den Schild bekommt (A597).** Die Aktion verbreitet das Galvanize ihres
 Ziels auf die Gruppenmitglieder im Umkreis (Wirktext PvE: „Extends Galvanize effect cast on self or target party member
@@ -628,7 +637,7 @@ Hook-Profil  CountDown · GeneralGCD · Emergency · Attack · DefenseArea · De
 ### SMN
 
 Die Zündregel von Searing Light samt ihrer Abhängigkeit von der Gruppenzusammensetzung steht in
-`12-searing-light-stacking.md` — hier nur die Ablaufstruktur.
+`12-searing-light-stacking.md`.
 
 ```
 ├ 1  Setup      Summon Carbuncle
@@ -653,6 +662,117 @@ xivapi, 17.12.2026). Die Jobleiste bleibt die Quelle der Phase, weil sie auch di
 gleichwertiger Zeuge. Der Vorlauf von drei GCDs ist Upstreams Zahl; das Register führt ihn als Ausnahme
 (`fixed_values.json`, A340: Upstreams Zahlen auf Zeilen, die der Fork aus anderem Grund berührt). Abgeleitet aus dem
 Spiel ist er nicht; fasst eine Änderung die Zeile an, braucht er seinen Loop (`code.md`, „Keine festen Werte“).
+
+#### Wann Lux Solaris zündet
+
+**Die Regel folgt seinen Vorgaben vom 26.09.2026** – Verbote, Umkreis, Living Dead, Überheilung, Verfall (A151) – und
+steht in `SMN_Reborn.LuxSolarisDecision`, gefragt von allen drei Wegen.
+
+**Was Lux Solaris ist.** Eine reaktive Flächenheilung um den Beschwörer (Wirktext 36997:
+„Restores own HP and the HP of all nearby party members", Heilpotenz 500), wirkbar nur unter Refulgent Lux, das Summon
+Solar Bahamut für 30 s gewährt (36992). **Hinweis des Auftraggebers:** Sie ist eine Point-Blank-Fläche vom Wirkenden
+aus, wie Holy beim Weißmagier (Holy trifft „all nearby enemies"). Ihr Ziel ist der Wirkende; wen sie erreicht, zählt die
+Zielwahl der Flächenheilungen um den Wirkenden (`GetCanAffects`, Punkt 2). Ausgelöst wird sie nicht über die Einstellung
+„Area heal around you", sondern über diese Regel; den Zweig für freundliche Flächen mit Reichweite 0 durchläuft sie
+nicht (Konzept 07, „Flächenheilungen um den Wirkenden messen den Bedarf an den Getroffenen“). Kein Schild, keine
+Minderung: Was sie vor einem Treffer tut, zählt nach dem Treffer nicht mehr. Sie kostet kein MP und keinen GCD, nur
+einen Einschiebeplatz, und sie ist eine Beigabe — ungenutzt verfällt sie mit Refulgent Lux.
+
+**Die Regel, in der Reihenfolge der Prüfung:**
+
+1. **Verbote zuerst** (Vorgabe Verbote:
+   „negativvorgaben wie nicht casten, weil sonst schaden eingeht, muessen beachtet werden"). Lux Solaris fällt auf
+   keinem Weg:
+   - unter **Shackled Healing** (Status 4564:
+     „Use of HP-restoring actions will inflict Shackles of Penitence on those nearby"), solange ein anderes
+     Gruppenmitglied in der Nähe steht — die Strafe träfe die Umstehenden;
+   - unter **Scalebound** (1495: „unable to heal wounds via any method save mega potions") — die Heilung wirkt nicht;
+   - solange ein Dunkelritter im **Living-Dead-Fenster** gehalten wird und im Radius steht (Vorgabe Living Dead:
+     „bei living death ist es aber im wahrsten sinne toedlich") — die Heilung nähme ihm den Auslöser. **Auch dann, wenn
+     ein anderes Mitglied in Gefährdungsklasse 1 steht, und auch vor dem Verfall** (seine Entscheidung vom 26.09.2026):
+     In Savage und Extreme ist Living Dead die Antwort auf einen Tankbuster, ein toter Tank ist meist der Wipe, und die
+     Mechanik hat Vorrang vor der Heilung eines anderen Mitglieds — zumal ein Tankbuster selten mit einem Flächenangriff
+     zusammenfällt und die Aggro beim Tank liegt. Lux Solaris wird aufgehoben, bis Walking Dead eintritt, und heilt dann
+     mehrere einschließlich des Tanks (Punkt 2). Verfällt Refulgent Lux während der Sperre, ist das der hingenommene
+     Preis. Für die Heilaktionen der Heiler bleibt Konzept 09, „Die Living-Dead-Rückhaltung“: Dort trifft eine
+     Flächenheilung den Träger als Nebenwirkung, weil die Gruppe vorgeht; Lux ist eine Beigabe. **Beide Stellungen des
+     Schalters:** Die Sperre folgt `IsHeldForDeathTrigger`, also `WithholdHealingForLivingDead`. Ist der Schalter aus,
+     will der Spieler den Tod als Auslöser nicht — RSR zündet Living Dead dann auch als letzte Rettung (Konzept 09,
+     „Lagen und richtige Handlung“) —, und Lux sperrt nicht.
+2. **Nur im Radius** (Vorgabe Umkreis: „eine umkreispruefung ist immer sinnvoll"). Jeder Bedarf wird an den lebenden,
+   heilbaren Mitgliedern **im Wirkradius um den Beschwörer** gemessen, nie an der ganzen Gruppe. Den Radius liefert das
+   Spiel (`EffectRange`). Ist im Radius niemand verletzt, fällt nichts. **Die eigene AoE-Anzahl der Aktion gilt für
+   jeden Wurf**, den Heilbefehl eingeschlossen: Ihr Einstellungstext „Targets needed to use this action" bindet, und ein
+   Ziel einer Heilung ist ein Verletzter — so zählt der allgemeine Flächenheil-Zweig (`GetCanAffects` lässt bei einer
+   Heilung die Vollen weg) und wendet die Zahl auf jede Verwendung an. Ab Werk 1: „jemand im Radius ist verletzt". Ein
+   Dunkelritter unter **Walking Dead** zählt dabei als Verletzter (Vorgabe Living Dead:
+   „lieber casten, bevor lux solaris ungenutzt verfaellt, vor allem, wenn auch noch andere gruppenmitglieder davon geheilt werden") — anders als bei den Heilaktionen der Heiler (Konzept 09, „Phase 2: Walking Dead“), weil Lux sonst verfällt.
+3. **Normalfall: ohne Überheilung** (Vorgabe Überheilung). Lux Solaris fällt,
+   - wenn **dem Beschwörer selbst** mindestens eine volle Heilung fehlt
+     („wenn ich schaden erleide und lux solaris mich damit nicht ueberheilt, ist lux solaris korrekt angewendet"), oder
+   - wenn **jedem anderen** Mitglied im Radius mindestens eine volle Heilung fehlt
+     („erst lux solaris anwenden, wenn es auch bei allen anderen gruppenmitgliedern im radius nicht ueberheilt"); steht
+     niemand anderes im Radius, gilt dieser Fall nicht. Die Heilmenge ist die gemessene, nicht die Potenz (Konzept 08,
+     „Die Heilmenge ist gemessen, nicht aus der Potenz gerechnet“).
+4. **Ausnahme: bedrohlich geringe Gesundheit** (Vorgabe Überheilung). Steht ein Mitglied im Radius in Gefährdungsklasse
+   1 (Konzept 07, „Gefährdungsklassen statt einer Kette von Kurzschlüssen“: effektive Gesundheit auf oder unter
+   `HealthForDyingTanks`), fällt Lux sofort, ohne Rücksicht auf Überheilung. Das Maß ist das vorhandene der Heilkette,
+   keine neue Zahl.
+5. **Ausnahme: kurz vor dem Verfall** (Vorgaben Verfall und Überheilung). Vor Ablauf von Refulgent Lux zählt nur, ob die
+   Heilung überhaupt etwas bewirkt: Ist im Radius irgendjemand verletzt, **auch wenig**, fällt sie. Dabei wird gewichtet
+   (Vorgabe Verfall: „minor heilung oder andere aktion"): Eine solche Kleinheilung nimmt keinen Platz, den eine Aktion
+   braucht, die durch Aufschub an Wert verliert. Fällt Lux dadurch ungenutzt weg, ist das der geringere Verlust.
+   **Erhoben (A152):** Das Verfallsfenster liegt 15 bis 30 s nach der Beschwörung, also hinter der Demi-Phase; die
+   Zweige der Demi (Energy Siphon, Enkindle, Sunflare, Deathflare) greifen dort nicht. Schutzaktionen, Heiltrank und
+   Heilflaggen stehen im Dispatch vor `AttackAbility`, sie verdrängt Lux nie. Es konkurrieren die Schadens-Fähigkeiten
+   der Primalphase:
+   - **Fester / Necrotize** (Aetherflow): verlieren durch einen Platz Aufschub nichts; ein Überlauf droht erst, wenn
+     Energy Drain wieder bereitsteht, und dessen Abklingzeit läuft seit der Solar-Phase.
+   - **Mountain Buster** (nur unter Titan's Favor): hängt an einem Status. Der nächste Topaz Rite überschreibt eine
+     unverbrauchte Gunst: The Balance, Summoner Basic Guide (02.10.2026):
+     „weave each proc immediately when you gain one, otherwise you will lose a use/'overwrite' it on the next cast of Topaz Rite"; der Job-Guide: „Effect of Titan's Favor ends upon execution of certain summoner actions". Zur Laufzeit ist es lesbar: Endet der Status vor dem nächsten Einschiebefenster, ist ein Gegner in Reichweite und ist Mountain Buster eingeschaltet und erlernt, verliert die Aktion durch Aufschub ihren Wert und geht vor. Ohne die letzte Bedingung nahme niemand den Platz, und Lux verfiele.
+   - **Searing Flash** (unter Ruby's Glimmer) konkurriert kaum: Außerhalb einer Demi wirkt die Rotation es auf einen
+     sterbenden Boss und im letzten Einschiebefenster vor dem Ende von Ruby's Glimmer (A234); ihm sonst vorzugehen
+     hielte Lux für eine Aktion, die nicht kommt (A155). Die Gewichtung lautet damit, ohne neue Zahl: Die Kleinheilung
+     am Verfall geht vor jede Schadens-Fähigkeit, deren Wert durch einen Platz Aufschub nicht verfällt, und hinter jede,
+     deren ermöglichender Status bis zum nächsten Fenster endet. In drei GCDs liegen rund sechs Plätze; dass Lux dabei
+     leer ausgeht, ist die Ausnahme (Schluss aus der Platzzahl, nicht gemessen).
+
+**Eine Entscheidung für alle Wege.** Heilflagge (`HealAreaAbility`), `AttackAbility` und `GeneralAbility` fragen
+dieselbe Entscheidung (`LuxSolarisDecision`); folgte jeder Weg einer eigenen Bedingung, entschieden sie gegeneinander
+(A150). Ausgenommen ist nur der **manuelle Heilbefehl**: Er ist sein ausdrücklicher Wunsch und prüft allein die Verbote
+aus Punkt 1 und die AoE-Anzahl aus Punkt 2.
+
+**Folgen der Regel, bewusst hingenommen:**
+- Vor der ersten bestätigten Landung seit dem Gebietswechsel ist die Heilmenge unbekannt; dann greifen nur die Punkte 4
+  und 5.
+- Die Vorausheilung vor einem angekündigten Treffer („Heal ahead of an announced area cast") bedient Lux nicht, außer
+  über Punkt 4 oder wenn dem Beschwörer oder jedem anderen im Radius eine volle Heilung fehlt — Lux ist reaktiv, die
+  Vorausheilung bleibt Sache der Heiler.
+- Ein Dunkelritter unter Walking Dead steht bei 1 HP in Gefährdungsklasse 1, solange `WithholdHealingForLivingDead` aus
+  ist (ab Werk): Er gilt dann als ungeschützt (Konzept 07, „Gefährdungsklassen statt einer Kette von Kurzschlüssen“),
+  und Lux fällt sofort. Ist der Schalter an, gilt er als geschützt und steht nicht in Klasse 1; Lux fällt dann über
+  Punkt 3 oder 5, und er zählt dabei als Verletzter (Punkt 2). In beiden Stellungen ist das gewollt (Punkt 1, seine
+  Entscheidung): die aufgehobene Heilung für mehrere, einschließlich des Tanks.
+- **Der Rand des Radius bleibt großzügig gezählt** (A340). Die Zielwahl rechnet Trefferfläche zu Trefferfläche
+  (`GetCanAffects` über `TargetHelper.GetTargetsByRange`, Leser: die Flächenheilungen um den Wirkenden samt Lux Solaris
+  und der Zielwahl daraus) und zählt ein Mitglied bis etwa einen Yalm jenseits des Radius mit. Für gegnerische Flächen
+  auf Spielern entscheidet der Mittelpunkt des Modells (Akhmorning, „Raiding fundamentals"); ob dasselbe für eine eigene
+  Heilung auf Mitglieder gilt oder ob deren Trefferfläche zählt, belegt keine Quelle (gesucht 24.10.2026). Ohne Beleg
+  ändert RSR die Zählung nicht – sie könnte sonst einen Erreichten auslassen. Selbst nachmessen lässt es sich nicht
+  verlässlich: Zwischen dem Moment, in dem der Server den Wirkbereich festlegt, und dem Effekt beim Client bewegen sich
+  Mitglieder um mehr als dieses eine Yalm (Laufgeschwindigkeit rund 6 y/s, unbelegt). Im Kampf: Ein Mitglied am
+  äußersten Rand kann mitgezählt werden, ohne geheilt zu werden.
+
+**Verworfen, mit Grund:** der größte Einzelfehlbetrag der ganzen Gruppe als Auslöser (A150: misst außerhalb des Radius,
+zündet bei einem Mitglied, übergeht den Living-Dead-Träger); die Vorhersage des Treffers (A149: für eine reaktive
+Heilung unnötig); der geglättete Mittelwert der Heilmenge (ein kritischer Treffer verschob ihn).
+
+**Verfallsfenster:** die letzten drei GCDs von Refulgent Lux, Upstreams Vorlauf, in `fixed_values.json` als Ausnahme
+geführt (A340). Hergeleitet (A154): Lux braucht einen Platz, vor ihr gehen nach Punkt 5 höchstens Mountain Buster und
+Searing Flash, also drei Plätze; bei zwei Plätzen je Fenster sind das zwei Fenster, dazu das laufende, dessen Plätze
+schon verbraucht sein können – drei GCDs. Die Prämisse „zwei Plätze je Fenster“ ist eine tragende Annahme, nicht aus dem
+Spiel abgeleitet: Trägt ein Fenster nur einen Platz und gehen beide Schadensfähigkeiten vor, kann Lux leer ausgehen.
 
 ### RDM
 
@@ -1122,7 +1242,7 @@ ohne Regel fehlt in jedem längeren Kampf sein Schaden über Zeit.
   - nicht unter Tank- oder Heiler-Mimikry: 15 s Waning ohne Abwehr und ohne Heilung;
   - kein Mitglied in der kritischen Klasse (Konzept 07, „Gefährdungsklassen statt einer Kette von Kurzschlüssen“) und
     keine angesagte Fläche, die eines hineinbrächte (`AreaDefenseDanger`, Konzept 08,
-    „Die Abwehrsperren (E1): allgemeine Schranke, Sonderregeln je Job“);
+    „Die Abwehrsperren: allgemeine Schranke, Sonderregeln je Job“);
   - die eigene Gesundheit, mit ihrem gemessenen Verlauf über Waxing und Waning fortgeschrieben, bleibt über der
     kritischen Klasse;
   - BossMod sagt in Fensterlänge keine Raidwide und keinen Tankbuster auf ihn voraus.

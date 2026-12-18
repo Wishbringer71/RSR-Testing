@@ -302,7 +302,7 @@ public sealed partial class SMN_Reborn : SummonerRotation
 	}
 
 	/// <summary>
-	/// Whether Lux Solaris should go out now - concept 08, "Wann Lux Solaris zündet", asked in
+	/// Whether Lux Solaris should go out now - concept 01, "Wann Lux Solaris zündet", asked in
 	/// its order: prohibitions, the radius, the heal landing in full, a member in
 	/// danger, and the expiry of Refulgent Lux.
 	/// </summary>

@@ -131,10 +131,17 @@ flowchart TD
    (`ShouldSustainMitigationDebuff`), bei allen vier. Am Tankbuster wartet sie (`HoldReprisalForRaidwide`), wenn die
    eigene große Minderung oder Schutzwall läuft und ein Raidwide nach deren Ende und vor Reflexions Bereitschaft
    angesagt ist; sie weicht bei Gefährdungsklasse 1 (Konzept 08, „Gegner-Debuffs am Tankbuster und am Raidwide“; A244).
-6. **Abtausch im Pull nach der eigenen Regel, nie auf einen Boss** (`HasOwnArmsLengthPullRule`): Abtausch mindert den
-   Treffer nicht, der ihn auslöst; sein Wert ist die Verlangsamung der folgenden Angriffe eines Rudels. Die Pull-Regel
-   zählt deshalb keine Bosse, und die zentrale Rückfallstufe wirkt ihn nur für Rotationen ohne eigene Pull-Regel
-   (A236).
+6. **Abtausch (Arm’s Length) im Pull für seine Verlangsamung, nie auf einen Boss** (`ArmsLengthSlowsPull`, A194, A236):
+   Option „Use Arm's Length on a pull for its Slow", je Tank, ab Werk an. Abtausch mindert den Treffer nicht, der ihn
+   auslöst; sein Wert ist die Verlangsamung der folgenden Angriffe eines Rudels, und an einem Boss-Tankbuster bringt er
+   nichts (sein Hinweis vom 01.10.2026, Boss allein in der Arena). Ein Pull sind so viele Gegner in Reichweite wie die
+   globale Zahl „Use tank mitigation when this many enemies target you" der Abwehr (Dunkelritter: seine Barrierenzahl,
+   dazu die Barrierenrückhaltung); Bosse zählen nicht (`SlowableHostilesInRange`). Nicht, solange die Gruppe schon
+   verlangsamt ist, und nicht, solange BossModReborn einen Rückstoß nach Wirkende und vor Ende der Abklingzeit ankündigt
+   (A212, A219). Die zentrale Rückfallstufe der Einzelabwehr wirkt ihn nur für Rotationen ohne eigene Pull-Regel
+   (`HasOwnArmsLengthPullRule`) und nur unter derselben Bedingung. Er kostet nur die eigene Abklingzeit und wirkt bei
+   jedem Tank gleich; eine Rückhaltung ist er nicht (Konzept 08,
+   „Die Abwehrsperren: allgemeine Schranke, Sonderregeln je Job“).
 
 ### Wo die Gruppe auseinanderläuft
 

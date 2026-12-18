@@ -1641,6 +1641,35 @@
       "identifier": "LuxSolarisPvE",
       "kind": "action",
       "source": "game data, xivapi v2 Action 36997 language=de, 2026-12-18"
+    },
+    {
+      "de": "Seraphenlehre",
+      "en": "Seraphism",
+      "identifier": "SeraphismPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 37014 language=de, 2026-12-18"
+    },
+    {
+      "de": "Panhaima",
+      "en": "Panhaima",
+      "identifier": "PanhaimaPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 24311 language=de, 2026-12-18"
+    },
+    {
+      "de": "Ultratrank",
+      "en": "Ultra-Potion",
+      "identifier": "47701",
+      "kind": "item",
+      "source": "game data, xivapi v2 Item 47701 language=de, 2026-12-18",
+      "note": "An item, not an action: the HP potion of the current expansion (Konzept 08, \"HP-Trank im Notfall\")."
+    },
+    {
+      "de": "Klartraum",
+      "en": "Lucid Dreaming",
+      "identifier": "LucidDreamingPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 7562 language=de, 2026-12-18"
     }
   ]
 }

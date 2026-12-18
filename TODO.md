@@ -1126,24 +1126,21 @@ Mit zwei Heilern fallen beide Heilerminderungen auf den ersten Raidwide, der zwe
 Streckungsbaustein. Nächster Schritt: Loop zur Konstruktion im Konzept, Code in Schritt 3. Konzept 08, „Was die
 Sperren im Spiel bewirken“.
 
-### Zurückhaltung bei kleinem Cast: Erfolgsmaß, Break-even und Sonde · N
+### Zurückhaltung bei kleinem Cast: Erfolgsmaß, Abbruch und Sonde · N
 
 Die proaktive Zurückhaltung wertet einen großen Treffer, der noch während des Haltens landet, als Erfolg, misst bei
-Tactician, Troubadour und Shield Samba an einer Barrierenhöhe und hat keine Mindestzahl; die Zurückhaltung der
-Flächenabwehr bewertet sich gar nicht. Eine falsche Zuordnung in einem Modul kostet die Minderung am großen Treffer bei
-jeder Wiederholung.
-Ort: Selbstbewertung von `HoldProactiveMitigationForSmallCast`; Zurückhaltung der Flächenabwehr bei kleinem Cast.
-Nächster Schritt: Erfolgsmaß, Break-even V/(G+V) und Mindestzahl herleiten, beide Zurückhaltungen bewerten; Code in
-Schritt 3.
-Konzept 08, „Die Regel bewertet sich selbst, statt eine Ablesung zu verlangen“.
+Tactician, Troubadour und Shield Samba an einer Barrierenhöhe und bricht nicht nach dem ersten Fehlschlag ab; die
+Zurückhaltung der Flächenabwehr bewertet sich gar nicht. Eine falsche Zuordnung in einem Modul kostet die Minderung am
+großen Treffer bei jeder Wiederholung. Ort: Selbstbewertung von `HoldProactiveMitigationForSmallCast`; Zurückhaltung der
+Flächenabwehr bei kleinem Cast. Nächster Schritt: Erfolgsmaß und Abbruch nach dem ersten Fehlschlag für beide
+Zurückhaltungen bauen; Code in Schritt 3. Konzept 08, „Die Zurückhaltung muss sich selbst bewerten“.
 
 ### Zurückhaltung bei kleinem Cast: proaktive Zuordnung über den Beginn · N
 
 Läuft ein kleiner Cast, während BossModReborn einen davon unabhängigen großen Raidwide vorhersagt, halten Barde,
-Maschinist, Tänzer und Beschwörer ihre Minderung bis zum Ende des kleinen Casts und kommen am großen zu spät.
-Ort: `BMRShouldRefreshBefore` mit `HoldProactiveMitigationForSmallCast`.
-Nächster Schritt: dieselbe Zuordnung über den Beginn wie die Flächenabwehr; Code in Schritt 3.
-Konzept 08, „BMR sagt wann, nicht wie hart — und daran wird die Abklingzeit verschenkt“.
+Maschinist, Tänzer und Beschwörer ihre Minderung bis zum Ende des kleinen Casts und kommen am großen zu spät. Ort:
+`BMRShouldRefreshBefore` mit `HoldProactiveMitigationForSmallCast`. Nächster Schritt: dieselbe Zuordnung über den Beginn
+wie die Flächenabwehr; Code in Schritt 3. Konzept 08, „Proaktive Minderung bei laufendem kleinem Cast“.
 
 ### Periodische Treffer ohne Wirkbalken: Erhebung über alle Inhalte · N
 
@@ -1156,18 +1153,15 @@ Konzept 08, „Die proaktive Schicht hängt fast vollständig an BossModReborn�
 ### HoT gegen DoT: angekündigter Treffer in Frage 1 nicht gerechnet · N
 
 Ein Mitglied unter einem DoT, das ein angekündigter Treffer zusammen mit dem DoT unter die Einzelschwelle, aber nicht in
-Gefährdungsklasse 1 drückt, bekommt vor dem Treffer weder einen HoT noch eine Vorausheilung.
-Ort: Pfad „HoT gegen DoT“ (Frage 1).
-Nächster Schritt: angekündigte Treffer mit gemessenem Anteil und Maske in Frage 1 rechnen; Code in Schritt 3.
-Konzept 08, „Bauplan nach dem Loop über H1 mit Lernen“.
+Gefährdungsklasse 1 drückt, bekommt vor dem Treffer weder einen HoT noch eine Vorausheilung. Ort: Pfad „HoT gegen DoT“
+(Frage 1). Nächster Schritt: angekündigte Treffer mit gemessenem Anteil und Maske in Frage 1 rechnen; Code in Schritt 3.
+Konzept 08, „Aufbau von H1 mit Lernen“.
 
 ### Laufender HoT: Schwellensenkung über pauschal 15 s · N
 
-Die Einzel- und Flächenschwelle sinken mit einem laufenden HoT linear über feste 15 s, gleich ob er 15, 18, 21 oder
-24 s läuft; ein langer HoT zählt anders, als er wirkt.
-Ort: `StateUpdater.GetHealingOfTimeRatio`.
-Nächster Schritt: Laufzeit aus dem Wirktext lesen; Code in Schritt 3.
-Konzept 08, „Was RSR ohne H1 tut (die Untergrenze, die H1 behält)“.
+Die Einzel- und Flächenschwelle sinken mit einem laufenden HoT linear über feste 15 s, gleich ob er 15, 18, 21 oder 24 s
+läuft; ein langer HoT zählt anders, als er wirkt. Ort: `StateUpdater.GetHealingOfTimeRatio`. Nächster Schritt: Laufzeit
+aus dem Wirktext lesen; Code in Schritt 3. Konzept 07, „Ein laufender HoT senkt die Heilschwellen“.
 
 ### Stolperfalle und Tiefschlag: unterbrechbares Wirken außerhalb der Grenzen der Unterbrechung · N
 
@@ -1193,13 +1187,19 @@ Ort: `SleepDiminishing`.
 Nächster Schritt: Regel für eine Art ohne Eintrag festlegen, das Ende der Immunität lernen; Code in Schritt 3.
 Konzept 08, „Erkennung“.
 
+### Sanctus-Streckung: Überschreibannahme der Betäubung am Mitschnitt prüfen · N
+
+Trägt die ganze Streckung des Weißmagiers: Behielte der Server bei einer zweiten Betäubung die längere oder addierte er
+die Dauern, kostete der Einschub je Kette einen Zauber ohne Deckung. Ort: Einschub nach dem Sanctus (`WHM_Reborn`,
+Schadenszweig). Nächster Schritt: die vorliegenden ACT-Mitschnitte mit Sanctus auf Zeilen 26 und 30 der Betäubung
+desselben Gegners auswerten, deren zweite Anwendung während der ersten landet. Konzept 08, „Grenzen der Begründung“.
+
 ### Weißmagier: Dia in der Fläche nach der Betäubungskette · N
 
-Nach der Betäubungskette fällt Sanctus jeden GCD; Dia läuft auf dem Boss aus und wird nicht erneuert, je 30 s rund
-935 Potenz gegen einen Sanctus mehr.
-Ort: Schadenszweig von `WHM_Reborn` (Sanctus-Block vor dem DoT-Block).
-Nächster Schritt: fälligen DoT vor Sanctus, solange keine Betäubung mehr landen kann; Code in Schritt 3.
-Konzept 08, „Die Lücke“.
+Nach der Betäubungskette fällt Sanctus jeden GCD; Dia läuft auf dem Boss aus und wird nicht erneuert, je 30 s rund 935
+Potenz gegen einen Sanctus mehr. Ort: Schadenszweig von `WHM_Reborn` (Sanctus-Block vor dem DoT-Block). Nächster
+Schritt: fälligen DoT vor Sanctus, solange keine Betäubung mehr landen kann; Code in Schritt 3. Konzept 08,
+„Aktionen mit doppelter Wirkung“.
 
 ### Vorausschau: Vorlauf der GCD-Heilung mit vollem GCD statt Wirkzeit · N
 

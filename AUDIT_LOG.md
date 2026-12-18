@@ -34954,6 +34954,68 @@ am Stand b5d3fcdc2.
 - *Prüfgrad:* statisch am Text; `check_doc_currency.py --strict`, `check_md_tables.py`, `check_concept_identifiers.py
   --strict`, `check_concept_refs.py`, `check_concept_links.py`, `check_action_names.py` und `run_ci_checks.py` grün.
 
+### A1138 · Audit je Konzept, Schritt 2: Konzept 08 (18.12.2026)
+
+Schritt 2 seines Auftrags vom 16.12.2026: Form, Aktualität und Zuständigkeit von `08-mitigation-synergy.md` ohne Code,
+am Stand 2a2ffb5e2.
+- *Mechanischer Durchgang* (17.12.2026, `mech.py` im Notizordner): 40 Hinweise (32 Chronikwörter, 3 Positionsangaben, 3
+  Arbeitsstände, ein toter Verweis, eine ungezählte Zahl), 4 davon Befunde (im lesenden Durchgang geführt).
+- *Lesender Durchgang* (17. und 18.12.2026, fünf Hilfsagenten gegen G1 bis G12 je Fünftel, Berichte T19 bis T23 im
+  Notizordner): 87 Befunde, 7 hoch, 35 mittel, 45 niedrig.
+- *Hoch:* (1) Die Schranke stand in 08 und 09 mit zwei Ständen, einmal unter der schon stehenden Minderung gelesen,
+  einmal ohne sie abzuziehen; beide nennen jetzt den Stand aus „Warum die Schranke so misst“ (C276). (2) Die
+  Selbstbewertung der Zurückhaltung bei kleinem Cast trug einen Break-even als geltend und zugleich als offen; (3) ihre
+  Mindestzahl vor dem ersten Urteil widersprach `code.md`, „Entscheidung zur Laufzeit“. Beides ersetzt: Nach dem ersten
+  Fehlschlag hält sie im Kampf nicht mehr zurück; der TODO-Eintrag heißt
+  „Zurückhaltung bei kleinem Cast: Erfolgsmaß, Abbruch und Sonde“. (4) Empfehlung und Bauplan von H1 legten verschiedene
+  Selbstnachsteuerung und Lerngröße fest; es gilt der Bauplan („Aufbau von H1 mit Lernen“). (5) „Zwei Rechner“ nannte
+  zwei der fünf gespeicherten Tabellen; vier werden zusammengeführt, `SleepLocks.json` überschrieben (die Folge davon
+  als Schätzung, am Code unbelegt). (6) Der Prüfgrad des Stopps sagte „im Spiel nicht beobachtet“ gegen die Protokolle
+  desselben Abschnitts; er nennt jetzt die Laufzeitbeobachtungen mit Datum und was nicht beobachtet ist. (7)
+  `HasSurvivingShield`: Konzept und TODO nannten verschiedene Behebungen; beide sagen jetzt, dass auch das Maximum
+  falsch wäre und die Antwort an der Aufteilung des Schildwerts je Status hängt.
+- *Modell:* `dot_hot_model.py` widerlegte eine Zelle der Modelltabelle (Raidwide 30 % mit DoT, H1 mit Lernen: Tiefpunkt
+  70 % statt 67 %); berichtigt, B mit Trend (70/67 %) und Halbverschlungen (78 %) ergänzt, die Zeile „Tödlicher DoT“
+  nachgerechnet und bestätigt.
+- *Eingearbeitet* (Skripte k08a bis k08g im Notizordner): ein Abschnitt „Anforderungen und tragende Annahmen“ mit V1 bis
+  V5, R1 bis R10, S1 und S2 und sechs tragenden Annahmen, Messwege nur, wo das Konzept sie nennt; neue Gliederung
+  „Die Vorausschau: Gesundheit beim Eintreffen der Heilung“ und „Die Aussetzregeln des Sanctus (Weißmagier)“, mit einem
+  Satz zur Zuständigkeit in Konzept 20 und einem Verweis in Konzept 01 (Weißmagier); „Die Lücke“ heißt
+  „Aktionen mit doppelter Wirkung“;
+  „Reaktive Gruppenheilung in eine Trefferserie: Glockenspiel, Makrokosmos, Panhaima, Seraphenlehre“ und
+  „HP-Trank im Notfall“ als eigene Abschnitte; Optionen, Nullvariante und SWOT für den Stopp eines Wirkens;
+  Fassungsgeschichte und Zählungen aus dem Code entfernt; jeder Verweis auf ein anderes Konzept mit Abschnittstitel; die
+  Umschrift ae/oe/ue/ss durch Umlaute und ß ersetzt, Zitate von ihm wörtlich belassen. Nach Zuständigkeit verschoben:
+  „Wann Lux Solaris zündet“ nach Konzept 01 (Beschwörer), die Senkung der Heilschwellen durch einen laufenden HoT nach
+  Konzept 07 („Ein laufender HoT senkt die Heilschwellen“), „Das Ziel des Schlafs“ aus Konzept 23 hierher. Querdateien:
+  01, 02, 07, 09, 12, 13, 14, 20, 23 und TODO (neuer Eintrag
+  „Sanctus-Streckung: Überschreibannahme der Betäubung am Mitschnitt prüfen“).
+- *Abweichend vom Bericht entschieden:* keine Abweichung in der Sache; Wortlaute der Vorschläge an den Stil angepasst.
+- *Kommentartitel nachgezogen* (Ausnahme des Schritts): `SMN_Reborn.cs` nennt jetzt Konzept 01,
+  „Wann Lux Solaris zündet“; `check_concept_refs.py` hatte darauf angeschlagen.
+- *Deutsche Namen:* Seraphenlehre (37014), Panhaima (24311), Ultratrank (Gegenstand 47701) und Klartraum
+  (`LucidDreamingPvE`) in `action_names_de.json` (xivapi v2, `language=de`, 18.12.2026). *Fremde Zitate:* das Zitat aus
+  consolegameswiki, „Stun“ (über die API wörtlich gelesen 18.12.2026), dazu zwei, die der Umbruch auf eine Zeile zog
+  (The Balance zu Topaz Rite, consolegameswiki zu Liturgy of the Bell; Quelle laut Konzept, in diesem Durchgang nicht
+  erneut gelesen); der Eintrag „halving its duration with each application“ entfernt, weil nur noch die längere Fassung
+  des Zitats steht.
+- *Vorhersage:* Die tragende Annahme des Einschubs (eine neue Betäubung ersetzt die laufende ab ihrer Landung mit ihrer
+  kürzeren Dauer) zeigt sich in einem ACT-Mitschnitt, in dem ein Sanctus auf einen Gegner landet, dessen Betäubung noch
+  läuft: Endet die Betäubung (Zeile 30) die Dauer der zweiten Anwendung nach deren Landung (Zeile 26), trifft sie zu;
+  endet sie mit dem Rest der ersten oder mit der Summe beider, ist sie widerlegt.
+- *Für Schritt 3 vorgemerkt:* Stilllegungsquote, Erfolgsmaß und Anzeige der gebauten Selbstbewertung
+  (`HoldProactiveMitigationForSmallCast`); der Zielweg von Lux Solaris am Code; die Heilung des Samurai; die Folgerung
+  in Konzept 09 zum zweiten Werkzeug nach der Schranke; das Überschreiben von `SleepLocks.json`; der Kommentar in
+  `RSCommands_Actions.cs`, der auf Konzept 23, „Das Ziel des Schlafs“, zeigt, soll auf Konzept 08 zeigen.
+- *Eigene Fehler:* Zwei neue Überschriften trugen Loop-Stufen („Optionen und Falsifikation der Schranke“,
+  „Optionen und Abwägung“); `check_concept_structure.py` schlug an, sie heißen jetzt
+  „Warum die Schranke für jede Rückhaltung gilt“ und „Die Wege zum Stopp und ihre Bilanz“. Den Lux-Block in 01 nahm k08g
+  zuerst bis „Limited Jobs“ an; berichtigt auf das Ende vor „RDM“, bevor das Skript schrieb. Vor k08d kopierte ich
+  Sicherungen versehentlich in den falschen Ordner; ohne Folge.
+- *Prüfgrad:* statisch am Text und am Modell; `check_doc_currency.py --strict`, `check_md_tables.py`,
+  `check_concept_identifiers.py --strict`, `check_concept_refs.py`, `check_concept_links.py`, `check_action_names.py`,
+  `check_concept_structure.py --strict` und `run_ci_checks.py` grün.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
@@ -35384,3 +35446,4 @@ geben den Stand vom 14.10.2026 wieder.
 | C273 | Konzept 05, „`AdjustedID`: der Griff und das Upgrade“: „Ausnahme sind Aktionen auf einen Bodenpunkt: Dort wirkt `Use()` die deklarierte `ID` und bricht ab, wenn das Spiel sie ersetzt hat“ | Widerrufen in A1136: Seit Upstream c79f584a5 übergibt `Use()` auch bei Bodenzielen `AdjustedID`, über `UseActionLocation` (A1076); 04 und 05 sagten Verschiedenes. Am Code nachzuprüfen in Schritt 3. | Konzept 05, „`AdjustedID`: der Griff und das Upgrade“ |
 | C274 | Konzept 11, „Angrenzende Einstellungen und Sperren“: „außer der Heilfähigkeit für ein Mitglied in Klasse 1, die beim freien GCD gedrückt wird und ihn um ihre Ausführungssperre schiebt (Konzept 07, A479). Ein Leser in `DoAction` bleibt ausgeschlossen“ | Widerrufen in A1137: Seit A1036 geht diese Heilfähigkeit an der letzten halben Sekunde in `CanDoAnAction` und `DoAction` und an einer eingereihten Aktion vorbei; ausgeschlossen bleibt nur ein allgemeiner Leser für jede Fähigkeit. Am Code nachzuprüfen in Schritt 3. | Konzept 07, „Die Notfallheilung zwischen zwei Zaubern“ |
 | C275 | Konzept 07 (Stand b5d3fcdc2): „eine GCD-Heilung [blickt voraus] um den Rest des GCD und ihren Wirkvorgang“ | Widerrufen in A1137: Der Vorlauf rechnet GCD-Rest und einen vollen GCD, nicht die Wirkzeit; das ist ein offener Defekt im TODO. | Konzept 08, „Der Verbraucher: vorausberechnete Gesundheit statt zweiter Mechanismus“ |
+| C276 | Konzept 09, „Die Regeln je Fähigkeit, mit Grund“ (Stand 2a2ffb5e2): „Die Größe misst die Flächentabelle; die Schranke liest sie, ohne die schon stehende Minderung abzuziehen, also bekommt ein großer Treffer weiter beide.“ | Widerrufen in A1138: Konzept 08, „Warum die Schranke so misst“, liest den Treffer unter der Minderung, die beim Einschlag noch steht; ob er das zweite Werkzeug bekommt, entscheidet, ob ihr Rest ein ungeschütztes Mitglied in Gefährdungsklasse 1 brächte. | `docs/rotation-flow/09-tank-selfprotection.md` |

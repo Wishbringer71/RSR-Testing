@@ -41,12 +41,15 @@ Zwei Achsen, und jede Regel steht an genau einer Stelle:
     sind Lagen einer allgemeinen Regel (etwa der Pull in `09`, die Tinktur in High-End-Inhalten in `03`); aus ihnen ein
     eigenes Konzept zu bauen, hieße die Regel zu teilen oder zu kopieren. Welche Abschnitte je Inhalt gelten, nennt
     allein der Index (`README.md`, „Inhalte").
-- **Übrige Konzepte** nach ihrer Frage, ohne Ebene: `04` (Umbau), `05` und `14` (Aktionsabdeckung, Abhängigkeiten),
-  `06` (Archiv), `10` (Barriere des Dunkelritters), `12` (Searing Light), `15` und `16` (fremde Werkzeuge), `17`
+- **Übrige Konzepte** nach ihrer Frage, ohne Ebene: `04` (Umbau), `05` und `14` (Aktionsabdeckung, Abhängigkeiten), `06`
+  (Archiv), `10` (Barriere des Dunkelritters), `12` (Searing Light), `15` und `16` (fremde Werkzeuge), `17`
   (Maschinist), `18` (Einstellungen), `19` (Audit), `20` (diese Ordnung), `24` (Struktur und Kosten des Codes), `26`
   (Charakterwerte und Materia). `10`, `12` und `17` sind Einzelfragen je eines Jobs; nach der Regel „steht beim Job“
   gehörten sie in `01`. Sie stehen für sich, weil sie vor dieser Ordnung entstanden sind und jede eine ganze
-  Entscheidung mit Optionen, Modell und Ausgeschlossenem trägt; der Index führt sie in der Zeile „Job“.
+  Entscheidung mit Optionen, Modell und Ausgeschlossenem trägt; der Index führt sie in der Zeile „Job“. Aus demselben
+  Grund stehen die Aussetzregeln des Sanctus in `08` („Die Aussetzregeln des Sanctus (Weißmagier)“): An ihnen entstanden
+  die Vorgaben dieses Konzepts, und sie tragen eine ganze Entscheidung samt Modell; `01` verweist beim Weißmagier
+  darauf.
 
 ## Wirkung im Kampf
 
