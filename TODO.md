@@ -724,11 +724,11 @@ und „Pflege auf dem Tank im Pull“.
 ### Crucible: Serum gegen Zustände, die nur manchmal sperren, vor der Skala nicht gewogen · N
 
 Der Laden kauft in Schritt 4 Seren gegen Zustände, die nur manchmal sperren (Paralyse), vor der Skala, und K8 setzt sie
-ein (P2). Ob dieser Schutz einen Platz und seine Marken vor einem Heilgegenstand verdient, ist nicht gewogen. Im Kampf:
-je Serum gegen Paralyse ein Platz und seine Marken, wo ein Heilgegenstand mehr gebracht hätte, oder ohne Serum eine
-gesperrte Aktion in einem Kampf mit Paralyse. Nächster Schritt: den Anteil gesperrter Aktionen unter Paralyse an seinen
-Mitschnitten messen und gegen den Wert eines Heilgegenstands auf der Skala wiegen. Konzept 21,
-„Zwei Läufe auf Brett 3 am 05.12.2026 abends“, *Was gilt (Behebung)*, P2.
+ein (K8, Regel 8). Ob dieser Schutz einen Platz und seine Marken vor einem Heilgegenstand verdient, ist nicht gewogen.
+Im Kampf: je Serum gegen Paralyse ein Platz und seine Marken, wo ein Heilgegenstand mehr gebracht hätte, oder ohne Serum
+eine gesperrte Aktion in einem Kampf mit Paralyse. Nächster Schritt: den Anteil gesperrter Aktionen unter Paralyse an
+seinen Mitschnitten messen und gegen den Wert eines Heilgegenstands auf der Skala wiegen. Konzept 21, K8, *Wann, einer
+zur Zeit, in dieser Reihenfolge*, Regel 8.
 
 ### Konzept 21: Anforderungen und tragende Annahmen; Loop-Ertrag für K1 bis K8, K10 bis K14, K16, K17, Horn und Wirkungen außerhalb der Skala · N
 
@@ -787,24 +787,6 @@ Stelle bliebe unbemerkt. Im Kampf: keine Wirkung; ein Leser findet die Regel in 
 Ort: `check_md_tables.py`.
 Nächster Schritt: Anforderung in Konzept 20, „Aktualität der Dokumente“, dann Fall und Selbsttest im Skript.
 Konzept 20, „Aktualität der Dokumente“.
-
-### Konzept 21: Strategien als Abschnitte gliedern · N
-
-Die Strategien K1 bis K17 stehen als Listenpunkte, K3 über rund 150 Zeilen; das Verhängnis des Taurus steht unter K3,
-obwohl es die Bewegung und den Laden betrifft, nicht die Zielwahl. K16 steht vor K15, K17 zwischen
-„Wirkungen außerhalb der Skala“ und K12; das Horn der Rückkehr steht zwischen K13 und „Wirkungen außerhalb der Skala“,
-das Messmittel der Heilung gegen den Bonus unter einer Heilregel; und „Gelernte Werte und der Rang der Begleiter“, den
-K7, K10, K15 und K16 lesen, steht ohne Nummer zwischen den Strategien. Der Fall vom 05.12.2026 unter K8
-(„Zwei Läufe auf Brett 3 am 05.12.2026 abends“) trägt Regeln anderer Strategien: P6 (Laden, K10), P7 und die Steigungen
-der LP-Punkte (K15), den Wegtest vor dem Endkampf (Campsite, K10) und die Auswertung aller Brettläufe (Kampfdauern,
-Synergien, gefallene Begleiter; K16). Die Größe unter Score steht unter „Ziel des Laufs“ in zwei Unterabschnitten
-nacheinander (*Score auf dem Weg zu Legendary, Safe win mit Nachzüglern* nach der Hüllkurve, *Score mit Risiko, Safe win
-nur auf gemessene Größen* nach der Chance), jeder mit eigener Rechnung für Brett 3; K7 steht zweimal, als Überblick *K7
-– Kader vor dem Brett* mit Größe nach Punkten und Team einer Gattung und als „K7: Kader auf Wunsch“. Im Kampf: keine
-Wirkung; wer eine Regel sucht, findet sie unter einem fremden Punkt nicht. Nächster Schritt: nach dem Audit aller Teile
-von Konzept 21 je Strategie eine Überschrift, „Plätze über das Brett“ (Kauf, Beute, Schatz, Verkauf und Einsatz, heute
-unter K8, Stufe 3) als eigener Abschnitt neben K8 bis K17, auf den K8, K10, K13 und K17 verweisen, Verweise nachziehen
-(`check_concept_refs.py`). Konzept 21.
 
 ### Beastmaster: Brechende Welle ohne Stärkung · N
 
@@ -1944,7 +1926,7 @@ Steht ein Begleiter draußen und ist kein anderes Horn bereit, kommt der für sp
 ihn; gegen die erwarteten Gegner fehlt er dann.
 Ort: Hornwahl nach Lage (K2, gebaut).
 Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
-Konzept 21, „Crucible of the Unbroken: Bretter, Kämpfe, Strategien“.
+Konzept 21, „Crucible of the Unbroken: Bretter und Kämpfe“.
 
 ### Crucible: Schwächezuschlag mit kritischen und gestärkten Treffern gemessen · N
 
@@ -1959,7 +1941,7 @@ gemessen, Gegenthese 3. Nächster Schritt: Konstruktion im Konzept prüfen, Code
 bei jedem Verkauf an oder erkennt ein falsches Stück nicht.
 Ort: Verkauf im letzten Laden, Wahl (B) (A1027).
 Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
-Konzept 21, „Plätze über das Brett (A1009)“.
+Konzept 21, „Plätze über das Brett“.
 
 ### Crucible: Zufluss der Beute ohne Beuterate und ohne Mindestzahl an Fenstern · N
 
@@ -1967,7 +1949,7 @@ Ohne Diebesausrüstung erwartet der Laden mehr Beute, als kommt, und kauft früh
 mehr, und das Inventar läuft voll. Schon ein gezähltes Fenster gilt als Mittel.
 Ort: Was gilt (Verbund), 1.
 Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
-Konzept 21, „Plätze über das Brett (A1009)“.
+Konzept 21, „Plätze über das Brett“.
 
 ### Crucible: Verkaufsvorrat gierig statt über die Kombinationen gewählt · N
 
@@ -1975,7 +1957,7 @@ Der Laden wählt Verkäufe und Käufe Stück für Stück; ein Satz aus zwei Verk
 der mehr Sicherheit bringt, kann ihm entgehen.
 Ort: Verkaufbarer Vorrat, Optionen (A1014).
 Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
-Konzept 21, „Plätze über das Brett (A1009)“.
+Konzept 21, „Plätze über das Brett“.
 
 ### Crucible: Füllen ab der Levelgrenze, wo jeder Nachzügler an der Grenze von 255 steht · N
 
@@ -2472,7 +2454,7 @@ die die eigenen Aktionen sperren“.
   Auflösung: `DefenseTrace.log` und ACT-Mitschnitt seines ersten Laufs auf einem dieser Bretter, mit den Zeilen
   „kill rule: … held/released" (auch „a break now could fire Death", „roulette needle"), „left alone", „crucible route"
   und den Toden; dann je Abweichung Loop. Dazu der Vergleich mit LazyCrucibles Gewicht nach Hornbedarf für Futter und
-  Rast (A679). Konzept 21 („Crucible of the Unbroken: Bretter, Kämpfe, Strategien", K3, K12).
+  Rast (A679). Konzept 21 („Crucible of the Unbroken: Bretter und Kämpfe“, K3, K12).
 
 - **Teraflare bricht auf Shinryu Unreal ab: welcher Abbrecher** (seine Meldung, 06.11.2026; A629). Im Kampf: In der
   letzten Phase startet sein LB3 und bricht wieder ab, mehrfach. RSR reicht Limit Breaks unverändert ans Spiel und

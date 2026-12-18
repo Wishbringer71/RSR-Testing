@@ -37117,6 +37117,62 @@ von mir selbst, ohne Hilfsagenten, über alle 72 Zeilen.
   `check_concept_refs.py`, `check_doc_currency.py --strict`, `check_md_tables.py`, `check_todo_open.py`,
   `check_code_comments.py`, `check_rule_files.py`); kein Code gelesen.
 
+### A1173 · Audit je Konzept, Schritt 2: Gliederung von Konzept 21 (18.12.2026)
+
+Schritt 2 seines Auftrags vom 16.12.2026, Schlussdurchgang an Konzept 21 (Crucible of the Unbroken), am Stand ff0bd5036,
+ohne Code: der TODO-Eintrag „Konzept 21: Strategien als Abschnitte gliedern“, von mir selbst, ohne Hilfsagenten. Grund
+(Konzept 20, „Die Ordnung“; `konzepte.md`, „Konzepte“): Eine Tatsache steht einmal, an der Stelle, die sie trägt; wer
+eine Regel sucht, fand sie unter einem fremden Punkt nicht.
+- *Gliederung:* Der Kopf „Crucible of the Unbroken: Bretter, Kämpfe, Strategien“ war ein fetter Absatz mit kursiven
+  Unterpunkten. Jetzt `## Crucible of the Unbroken: Bretter und Kämpfe` mit den Abschnitten „Quellen“, „Regeln des
+  Spiels, die eine Strategie tragen“, „Die Bretter“ und „Schadensarten der Begleiter“, dann `## Strategien` mit je
+  einer Überschrift K1 bis K17, dazu „Plätze über das Brett“ (Kauf, Beute, Schatz, Verkauf und Einsatz) als eigener
+  Abschnitt nach K8, „Horn der Rückkehr“ nach K14 und „Gelernte Werte und der Rang der Begleiter“ vor K16, den K7, K10,
+  K15 und K16 lesen; zuletzt `## Vergleich mit Daedalus`. 37 Überschriften. K16 und K17 stehen in ihrer Reihenfolge,
+  das Verhängnis des Taurus als Unterabschnitt von K10 statt unter K3, das Messmittel „Fenster des Crucible in der
+  Spur“ als eigener Punkt in K15 statt in einer Heilregel. Der Titel behält das Präfix „Crucible of the Unbroken“,
+  damit der Kommentarverweis in `BeastmasterCrucible.cs` (Zeile 4, „Crucible of the Unbroken“) gültig bleibt;
+  `check_concept_refs.py` hält ihn. Die Verweise in Konzept 01 (zweimal) und im TODO (dreimal „Plätze über das Brett
+  (A1009)“, zweimal der alte Titel) sind nachgezogen; Konzept 01 nennt jetzt K1 bis K17 statt K1 bis K14.
+- *Fall „Zwei Läufe auf Brett 3“ (vom 05.12.2026):* Er trug die Regeln P1 bis P7 und zwei Entscheidungen samt Text.
+  Jede steht jetzt an der Regel, die sie trägt, der Fall nennt sie mit Titel: P2 mit Gegenthese und offenem Punkt an
+  K8, Regel 8; P3 als *Nur was einen Platz hält* unter „Plätze über das Brett“, *Was gilt (Verbund)*, 1; P4 in
+  *Erlös und mehrere Tausche*; P5s Gegenthese mit dem Spurzitat an „Über das Brett“, *Heilung, die keiner mehr
+  braucht*; P6 als *Punktephase im letzten Laden* in K10 nach dem Laden; P7 mit der gemessenen Geraden der LP-Punkte
+  als *Gerade der LP-Punkte* in K15, *Am Ende des Endkampfs*; der Wegtest mit dem Laden vor dem Endkampf als *Laden vor
+  dem Endkampf* in K10, *Weg*; die Schutzgegenstände beim Verkauf unter „Plätze über das Brett“, 6; die Auswertung
+  aller Brettläufe (Umfang, Kampfdauern, Synergien, gefallene Begleiter) in K16. Jeder Verweis darauf in Konzept 21 und
+  im TODO zeigt auf die neue Stelle; der Wert eines gefallenen Begleiters verweist auf *Boni*, Grundlagen.
+- *Größe unter Score:* Zwei Unterabschnitte unter „Ziel des Laufs“ (*Score auf dem Weg zu Legendary, Safe win mit
+  Nachzüglern* nach der Hüllkurve, *Score mit Risiko, Safe win nur auf gemessene Größen* nach der Chance) hatten je
+  Geltenden Stand, Optionen, Falsifikation, tragende Annahmen und eine Rechnung für Brett 3. Jetzt ein Abschnitt
+  „Größe des Kaders unter Score und Safe win“: Geltender Stand für Score (*Score mit Risiko (Z29)* zuerst, darunter
+  Messung und Gewinnchance, dann *Ohne Chance, nach der Hüllkurve*), für Safe win (*Kader*, *Verkleinern nur auf
+  gemessen Getragenes (Z28)*, *Nachzügler (Z27)* mit den Bedingungen beider Teile), eine Spur, der Fall vom 13.12.
+  mit drei Ursachen, eine Rechnung für Brett 3 mit *Nach der Chance* als Unterpunkt, je eine Liste Optionen,
+  Gegenthesen, Falsifikation (Hüllkurve, Chance, Safe win) und tragende Annahmen (a) bis (c). Der Titel „Score mit
+  Risiko“ bleibt, weil sechs Kommentare im Code ihn nennen. Wortbestand vor und nach dem Umbau verglichen: Entfallen
+  sind nur doppelte Titel, Verweise und der doppelte Satz „Safe win wählt zuerst denselben Kader“.
+- *Form:* Sieben Zeilen begannen mit einem Prozentzeichen, die Zahl stand am Ende der Zeile davor; zusammengeführt.
+  Ein Absatz der Campsite war mitten im Satz umbrochen; neu umbrochen. Zeilen über 120 Zeichen: 106 statt 197 vor dem
+  Umbau (gezählt 18.12.2026, Tabellenzeilen ausgenommen).
+- *Prüfmittel:* „First Board of the Unbroken“ lief vorher über zwei Zeilen und war D3 unsichtbar; nach dem Umbruch
+  sichtbar, an consolegameswiki als Seitentitel geprüft (HTTP 200, 18.12.2026) und in `doc_quotes_foreign.json`
+  eingetragen. Kein neues Prüfmittel: Ob eine Regel unter dem Punkt steht, der sie trägt, hängt am Inhalt.
+- *Für Schritt 3 vorgemerkt:* keiner neu; die verschobenen Regeln behalten ihren Wortlaut.
+- *Eigene Fehler:* Der erste Lauf meines Umbauskripts lud die Umbruchfunktion ohne den Schutz der Zitate; neu
+  geschrieben. Die erste Umbenennung zu „## Bretter und Kämpfe“ brach drei Verweise (Konzept 01, TODO zweimal) und das
+  Präfix des Codeverweises; jetzt mit Präfix. Der erste Titel „Abgleich mit Daedalus“ verletzte S1 (Wort einer
+  Loop-Stufe); jetzt „Vergleich mit Daedalus“. Beim Verschieben von P5 fiel dessen Gegenthese samt Spurzitat zunächst
+  weg; der Wortabgleich fand es, sie steht jetzt an ihrer Regel. Mein Schutz von Zahl und Einheit griff vor „%)“ nicht
+  (`\b` nach einem Prozentzeichen); behoben mit `(?!\w)`. Meine Einleitung des Wegtests wiederholte „zeigt erst der
+  Laden“; gestrichen.
+- *Prüfgrad:* statisch, Prüfskripte (`check_doc_currency.py --strict` D2/D3/D5/D6 0, `check_concept_structure.py
+  --strict`, `check_concept_identifiers.py --strict`, `check_concept_refs.py` 1802 Verweise, 0 falsch,
+  `check_md_tables.py`, `check_concept_links.py`, `check_todo_open.py`, `check_doc_references.py`), Darstellung mit
+  cmark-gfm (3 Abschnitte zweiter, 25 dritter, 9 vierter Ebene, 3 Tabellen), Wortabgleich vor und nach jedem Umbau;
+  kein Code gelesen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

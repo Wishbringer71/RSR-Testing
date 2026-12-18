@@ -2785,7 +2785,7 @@ ofnature/Daedalus e3a16de vom 01.11.2026, GPL-3.0 und LGPL-3.0). Alle Werkzeugqu
 - *BeastmasterAssist* (Anzeige, keine Automatik): Empfehlungen zu den Aktionen der Kinships (Soul Crush, Scouring Ash,
   Vileskin, Scaleskin, Beastskin, Seedsower, Quelling Wave); RSR setzt alle schon ein. Neu wäre nur „TP für die
   Abschlüsse halten" (ab Stufe 50, 250 TP); gewertet unter „Die Rotation als Ganzes“: nicht immer bis 250 sparen.
-- *Crucible: Bretter, Schwächen, Gegenstände:* Konzept 21, „Crucible of the Unbroken: Bretter, Kämpfe, Strategien“
+- *Crucible: Bretter, Schwächen, Gegenstände:* Konzept 21, „Crucible of the Unbroken: Bretter und Kämpfe“
   (A532).
 - *BeastHelper, Masterbeast*: auf den Crucible ausgerichtet (Wege über das Brett, Teamwahl über `XBMPetParty`,
   Gegenstände); für die Rotation nichts Neues.
@@ -3767,7 +3767,7 @@ Jobs, xivapi v2, 18.11.2026).
   held …“ je Warten, mit Gegnern, K und Zeiten; die Vorhersage steht in `predictions/2026-11-18.json`.
 
 
-**Crucible of the Unbroken:** eigenes Konzept `21-crucible.md` – Bretter, Kämpfe, Strategien K1 bis K14 und ihre
+**Crucible of the Unbroken:** eigenes Konzept `21-crucible.md` – Bretter, Kämpfe, Strategien K1 bis K17 und ihre
 Stufen. Es baut auf den Regeln dieses Abschnitts auf (Hörner nach Lage B0 bis B5, R1, Zielart, Snarl und Challenge).
 
 ## Quantitative Auffälligkeiten
