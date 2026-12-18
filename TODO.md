@@ -2071,7 +2071,7 @@ Konzept 25, „PvP: Wechselwirkungen und Synergien“.
 
 ### PvP: Nebula auch vor einem sicheren Kill gemieden · N
 
-RSR verzichtet 8 s auf einen Revolverklingen-Kämpfer unter Nebula, auch wenn eine Hinrichtung ihn töten würde oder
+RSR verzichtet 8 s auf eine Revolverklinge unter Nebula, auch wenn eine Hinrichtung sie töten würde oder
 kein anderes Ziel in Reichweite ist.
 Ort: Gegner mit Stacheln in PvP.
 Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
@@ -2092,12 +2092,12 @@ Ort: Bravery in den Rotationen des physischen Fernkampfs.
 Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
 Konzept 25, „PvP: Wechselwirkungen und Synergien“.
 
-### PvP: Zeitpunkte von Holy Sheltron, Smite, Swift und Elixier ohne Abwägung · N
+### PvP: Zeitpunkte von Holy Sheltron, Smite, Swift und Elixir ohne Abwägung · N
 
 Smite wartet auf 25 % LP, auch gegen ein Ziel unter Guard, das nur Smite träfe; Swift verbraucht sich bei Bereitschaft
-und fehlt beim Stun; Holy Sheltron lässt Gegner bei 5 bis 6 y aus; das Elixier beginnt, während ein Gegner aus 25 y
+und fehlt beim Stun; Holy Sheltron lässt Gegner bei 5 bis 6 y aus; das Elixir beginnt, während ein Gegner aus 25 y
 trifft.
-Ort: Rotationen der Nahkämpfer, des Paladins, Elixier in `TryPvPEmergency`.
+Ort: Rotationen der Nahkämpfer, des Paladins, Elixir in `TryPvPEmergency`.
 Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
 Konzept 25, „PvP: Jobs“.
 
@@ -2107,6 +2107,49 @@ Southern Cross und Advent of Chocobastion gehen nur nach Gegnern, nie zur Rettun
 Ort: Limit-Break-Pfad in PvP.
 Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
 Konzept 25, „PvP: Limit Break“.
+
+### PvP: Bedingung von Sky High und Eventide zwischen Schaden und Schutz · N
+
+Sky High und Eventide stehen unter einer Schadensart und unter Schutz; ob beide Bedingungen gelten oder eine vorgeht,
+ist nicht festgelegt. Geht der Limit Break für Schaden, fehlt er als Schutz, wenn Guard fällig wird.
+Ort: Limit-Break-Pfad in PvP.
+Nächster Schritt: im Loop festlegen, welche Bedingung gilt; Code in Schritt 3.
+Konzept 25, „PvP: Limit Break“.
+
+### PvP: Trank, Heilung außerhalb des Kampfes und Wiedereinschalten nach dem Tod ohne belegten Grund · N
+
+In PvP drückt RSR keinen Trank, sperrt Heilungen außerhalb des Kampfes nicht und schaltet sich nach der eigenen
+Wiederbelebung nicht wieder ein; kein Konzept nennt den Grund. Ohne technischen Grund fehlt ein Trank, wo das Spiel ihn
+zuließe, und Heilungen ohne Gefahr kosten MP und Abklingzeiten.
+Ort: Arzneien, Sperre der Heilung außerhalb des Kampfes, Wiedereinschalten nach dem Tod.
+Nächster Schritt: je Ausnahme den Grund an Spiel und Code belegen; ohne technischen Grund aufheben.
+Konzept 25, „PvP: Einschränkungen“.
+
+### PvP: Heilschwellen der PvP-Rotationen ungeprüft · N
+
+`check_heal_threshold_forecast.py` nimmt die PvP-Rotationen aus. Liest eine ihrer Heilschwellen die aktuelle statt der
+vorhergesagten Gesundheit, heilt RSR in PvP später als in PvE.
+Ort: Heilschwellen in `<JOB>_Default.PVP.cs`, `check_heal_threshold_forecast.py`.
+Nächster Schritt: in Schritt 3 die Schwellen am Code lesen; das Prüfskript auf die PvP-Rotationen ausdehnen.
+Konzept 25, „PvP: Prüfmittel“.
+
+### Konzept 25: Optionen und Falsifikation für eingreifende Regeln · N
+
+Für die Grenze der Sprünge, die Zielregel unter Guard, die MP-Reserve von Recuperate, die Bedingung des Elixir und das
+Abfangen fehlen Optionen mit Nullvariante und die Falsifikation, für die Bedingungen des Limit Breaks die
+Falsifikation.
+Im Kampf: Eine Regel, deren Alternativen nie gerechnet wurden, kann eine bessere übersehen, etwa eine Reserve, die zwei
+Purify statt einem trägt.
+Nächster Schritt: je Regel Optionen, SWOT im Kampf und die drei Hypothesen nachtragen.
+Konzept 25, „PvP: Anforderungen und tragende Annahmen“.
+
+### WrathCombo: PvP-Regeln je Job nicht abgeglichen · N
+
+Konzept 25 führt WrathCombo als Quelle für PvP; ein Abgleich seiner PvP-Regeln mit den PvP-Rotationen je Job ist nicht
+dokumentiert. Eine Regel, die dort ein Optimum trägt, fehlt RSR dann unbemerkt.
+Ort: WrathCombo (Klon, PvP-Dateien je Job) gegen `<JOB>_Default.PVP.cs`.
+Nächster Schritt: je Job abgleichen wie in Konzept 15 für PvE; Ergebnis in Konzept 25, „PvP: Quellen“.
+Konzept 15, „Antwort“; Konzept 25, „PvP: Quellen“.
 
 ### Begegnungsspezifische Sonderfälle von Upstream ungeprüft · N, U
 
@@ -2236,6 +2279,14 @@ Auflösung: Werte aus Wirkdauer und Abklingzeit ableiten oder als Ausnahme mit L
 Konzept 09, „Ohne Vorhersage: die Zeitregel“.
 
 ## Warten auf Daten oder Fremde
+
+### PvP: Guard-Vorhersage an einer PvP-Partie prüfen · N
+
+Ob die Vorhersage der Gesundheit Guard in PvP nicht später auslöst als die aktuelle Gesundheit, ist nicht gemessen;
+löst sie später aus, kommt Guard gegen einen Einzelschlag zu spät.
+Ort: Guard in `TryPvPEmergency`.
+Auflösung: ein ACT-Mitschnitt einer PvP-Partie mit Guard; die Vorhersage steht im Konzept.
+Konzept 25, „PvP: Anforderungen und tragende Annahmen“.
 
 ### Generator unter Visual Studio 2026: Build mit RoslynVersion 5.13 unbelegt · N
 

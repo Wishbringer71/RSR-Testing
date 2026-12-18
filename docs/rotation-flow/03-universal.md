@@ -1688,7 +1688,7 @@ jeden Gegner. Die Liste unverwundbarer Zustände bleibt daneben bestehen und edi
 gleich (A755).
 
 *Rückgabe (A755):* „Inflicting a portion of sustained damage back to its source" trägt als Zustand eines Gegners nur
-Nebula in PvP (3051; Wirkung und Betrag: `25-pvp.md`, „Gegner mit Stacheln“). Dieselbe Formulierung führen
+Nebula in PvP (3051; Wirkung und Betrag: Konzept 25, „PvP: Einschränkungen“). Dieselbe Formulierung führen
 Spielerzustände in PvE (Vengeance 89, Damnation 3832), Wuk Lamats Rollenspiel-Zustände Br'aax Pulse (3784) und Blood of
 the Br'aax (4170, BossModReborn `TakingAStand.cs`) und Schiltron (3631, Herkunft unbelegt). Das Textmuster trifft sie
 (A755); ohne es schlüge RSR in PvP gegen Nebula weiter und nähme mit jedem Angriff den Rückwurf. Welche Angriffe sie
@@ -1728,8 +1728,8 @@ künftigen; einen Zustand mit anderer Formulierung erst, wenn das Muster ihn ken
 Bannen bliebe blockiert. (b) Den Gegner nur nach hinten reihen: Der einzige Gegner mit Stacheln würde weiter geschlagen
 – genau Daedalus' Feldfall. (c) In PvE den Rückwurf messen und gegen eine Schwelle wägen: eine Zahl ohne Herleitung, den
 Betrag je Schlag nennt dort kein Blatt. In PvP nennt ihn das Blatt (Nebula); die Abwägung dort ist offen (TODO,
-„PvP: Nebula auch vor einem sicheren Kill gemieden“; `25-pvp.md`, „Gegner mit Stacheln“). (d) Die Angriffsart je Aktion
-statt je Job (A588): Das Aktionsblatt führt sie nicht verlässlich – die Äxte und der Auto-Angriff des Beastmaster tragen
+„PvP: Nebula auch vor einem sicheren Kill gemieden“; Konzept 25, „PvP: Einschränkungen“). (d) Die Angriffsart je
+Aktion statt je Job (A588): Das Aktionsblatt führt sie nicht verlässlich – die Äxte und der Auto-Angriff des Beastmaster tragen
 `AttackType` 0 und treffen als Hieb (A586). Gilt die Disziplin des Jobs für jede seiner Aktionen, wählt eine magische
 Aktion eines Kriegers (etwa Quelling Wave) einen Gegner mit physischem Gegenangriff nur, wenn sie seinen Zustand
 entfernt, und trifft einen Gegner mit magischem Rückwurf; den zweiten Fall und seine Konstruktion nennt

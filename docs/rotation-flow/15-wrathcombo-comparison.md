@@ -34,7 +34,8 @@ sinn für rsr und bringt eine adaptierung was?" Ergebnis über die Commits bis 1
   zurück). Divine Caress vor Ablauf von Divine Grace: WrathCombo wirkt es, sobald es bereit ist, ohne
   Gesundheitsprüfung; `WHM_Reborn` wirkt es auf einen angekündigten Treffer hin und spätestens zwei GCDs vor Ablauf. Das
   bleibt, weil die Barriere so den Schaden trifft.
-- *PvP:* WrathCombos PvP-Regeln aller Jobs sind ausgewertet in Konzept 25, „PvP: Quellen“.
+- *PvP:* WrathCombo ist Quelle für Konzept 25 („PvP: Quellen“); eine Regel daraus ist nicht übernommen, ein Abgleich
+  seiner PvP-Regeln je Job ist nicht dokumentiert (TODO, „WrathCombo: PvP-Regeln je Job nicht abgeglichen“).
 - *Ohne Gegenstück, das davon gewinnen würde:* feste Opener (Samurai FRU, eine 7-s-Variante des Tänzers
   „only for coordinated use", der Trank im Opener); WrathCombos Hotbar-Ersetzung (Rückgabe der Basis-Id statt
   `OriginalHook`, Bereitschaftsprüfung beim Abfangen, Zielumlenkung der Gelehrten-DoTs); Bedienung (DTR-Klick,

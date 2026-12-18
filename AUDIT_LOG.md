@@ -36929,6 +36929,67 @@ der geänderte Text gegengelesen.
   `check_md_tables.py`, `check_doc_references.py`, `check_concept_defaults.py`, `check_todo_open.py`,
   `check_rule_files.py`), Darstellung mit cmark-gfm; kein Code gelesen.
 
+### A1169 · Audit je Konzept, Schritt 2: Konzept 25 (18.12.2026)
+
+Schritt 2 seines Auftrags vom 16.12.2026 zu Konzept 25 (PvP), ganz, am Stand 871c27677 (A1168), ohne Code. Lesender
+Durchgang: Bericht T56 (Zeilen 1 bis 402, B1 bis B20); jeder Befund an Konzept 25, an den Konzepten 03 („Status, unter
+denen nicht gehandelt werden soll", „Arzneien: Tinktur, Heiltrank, Äther", „Gegner mit Stacheln", „Dynamische Rotation:
+geht eine Aktion nicht, kommt eine Alternative", „Tödlicher Zähler: BossMod führt dich zur Heilung", „Weben,
+Animationssperre und Latenz"), 07 („Ohne Gefahr trägt der HoT", „Heilung außerhalb des Kampfes", „Die Notfallheilung
+zwischen zwei Zaubern"), 11 („Nach der eigenen Wiederbelebung") und 15 („Antwort"), an TODO.md, an `konzepte.md`, am
+Docstring von `check_heal_threshold_forecast.py`, am Archiv (A629, A753, A755 bis A757, A759 bis A761, A934, A1005,
+A1131) und an xivapi v2 (`language=de`) geprüft; die Darstellung mit cmark-gfm gemessen (zwei Tabellen, 8 und 11
+Zeilen, keine Folgezeile in einer Tabelle); danach der geänderte Text ganz gegengelesen.
+- *Mechanischer Durchgang:* drei Hinweise („jetzt beginnst“, „erst bei 15 %“, „ein Stun danach“), alle Ablauf im Kampf,
+  kein Befund. Nach dem Neuumbruch D3 0: die englischen Zitate zu Hallowed Ground und Undead Redemption stehen im Code.
+- *Hoch, eingearbeitet:* B1 – „PvP: Einschränkungen“ behauptete eine vollständige Bestandsaufnahme in drei Fällen,
+  während die Konzepte 03, 07 und 11 weitere PvP-Ausnahmen führen. Jetzt vier Fälle: technisch nötig (mit dem HoT aus
+  Konzept 07), ohne technischen Grund aufgehoben, ohne technischen Grund nicht aufgehoben (NoCastingStatus ohne Folge,
+  D2, tödlicher Zähler, Trank, Heilung außerhalb des Kampfes, Wiedereinschalten nach dem Tod, je mit TODO) und die
+  Botting-Grenze. Neuer TODO-Eintrag „PvP: Trank, Heilung außerhalb des Kampfes und Wiedereinschalten nach dem Tod
+  ohne belegten Grund“.
+- *Mittel, eingearbeitet:* B2 – `NoCastingStatus` stand unter „technisch nötig“ mit demselben Grund, der die Wache
+  unter „ohne technischen Grund“ führte; jetzt Fall 3, ohne Folge im Kampf. B3 – Konzept 03 verwies zweimal auf
+  „`25-pvp.md`, „Gegner mit Stacheln““, einen Abschnitt, den es nicht gibt; jetzt Konzept 25, „PvP: Einschränkungen“.
+  B4 – die Tabelle nannte drei der sieben Zustände ohne Guard als Liste; jetzt Verweis auf *Guard*. B5 und B18 – die
+  Regel für Ziele unter Guard stand in zwei Umfängen; jetzt eine, mit Übergehen, Entfernen und Halbieren, die Aktion
+  als Subjekt und „Das Flag fehlt bei …“. B6 – „AoE Count“ von Chocobastion „löst fast gleich aus“ stand im falschen
+  Absatz; jetzt am Kreis um dich: ob die Einstellung daneben gilt, ist unbelegt. B7 – Sky High und Eventide unter zwei
+  Arten ohne Verknüpfung; offen mit TODO „PvP: Bedingung von Sky High und Eventide zwischen Schaden und Schutz“. B8 –
+  die Zielwahl erzählte eine Ablehnung und ihre Widerlegung; jetzt geltende Regel und *Offen, mit Preis*. B9 – die
+  Guard-Vorhersage hatte weder Vorhersage noch TODO; jetzt tragende Annahme mit Vorhersage im neuen Abschnitt und
+  Warte-Eintrag „PvP: Guard-Vorhersage an einer PvP-Partie prüfen“. B10 – „offene Rotationsarbeit“ ohne Eintrag; jetzt
+  TODO „PvP: Heilschwellen der PvP-Rotationen ungeprüft“, mit dem Befund, dass das Prüfskript PvP ausnimmt, obwohl PvP
+  in seinem Profil liegt. B11 – neuer Abschnitt „PvP: Anforderungen und tragende Annahmen“ (V1, V2, S1 bis S3, O1 bis
+  O3, drei tragende Annahmen mit Lauf) und TODO „Konzept 25: Optionen und Falsifikation für eingreifende Regeln“. B12 –
+  Guard-Sperre, Prüfskript, Abfangen sowie Weißmagier und Barde je an einer Stelle, die übrigen verweisen mit Titel;
+  Smite lädt „nach Kill oder Assist“ neu.
+- *Niedrig, eingearbeitet:* B13 – das Abfangen nimmt auch jeden Limit Break aus (A629). B14 – „Gemessen statt
+  angenommen“ heißt „Schaden je Potenz“, der Bravery-Satz nennt den geltenden Grund. B15 – Unverwundbarkeit steht als
+  *Unverwundbare Ziele* im Abschnitt mit diesem Titel, die Tabelle verweist; der Absatz zum Limit-Break-Pfad steht nach
+  der Liste der Arten. B17 – „scan11, README des Prüfordners“ gestrichen. B19 – Konzept 15 nennt, dass kein Abgleich
+  dokumentiert ist, mit TODO „WrathCombo: PvP-Regeln je Job nicht abgeglichen“; „Ausgewertet“ war dort überzogen; der
+  Grund der Sprunggrenze nennt CLAUDE.md, „Spielweise“. B20 – „Im Kampf“ nennt Astrologe, Gelehrten und Tänzer.
+- *Namen (B16):* Standard-issue Elixir heißt deutsch „Frontenelixier“ (Aktion 29055), im Konzept „Elixir“; die Grand
+  Company heißt „Staatliche Gesellschaft“ (Addon 337 und 791); der Job „Revolverklinge“ (ClassJob 37), alle an xivapi v2
+  (`language=de`) am 18.12.2026 gelesen. „Elixier“ in Konzept 03 ist der Gegenstand (Item 4559, en Elixir) und bleibt.
+- *Prüfmittel:* `check_concept_refs.py` prüft nur Verweise der Form „Konzept NN, „Titel““; die Form
+  „`NN-name.md`, „Titel““ bleibt ungeprüft, deshalb fand es die beiden falschen Verweise in Konzept 03 nicht. Behebung
+  im nächsten Commit, mit Regressionsfall.
+- *Für Schritt 3 vorgemerkt:* ob „AoE Count“ von Chocobastion neben dem Radius gilt; welche Bedingung der
+  Limit-Break-Pfad für Sky High und Eventide liest; eine Textsuche nach PvP-Bedingungen im Code gegen die vier Fälle;
+  die Spurzeile, an der die Guard-Vorhersage messbar ist; die Heilschwellen der PvP-Rotationen; ob die Rotmagier-Kombo
+  3238 und 3239 so führt, wie „PvP: Jobs“ es sagt.
+- *Eigene Fehler:* Das Bearbeitungsskript enthielt zuerst einen toten Block und ein neues englisches Zitat ohne Quelle;
+  vor dem Lauf berichtigt. Den Titel von Konzept 15 hatte ich als „Ergebnisse“ geraten; er heißt „Antwort“. Ein
+  Suchtext nannte „Elixir“, wo der Text noch „Elixier“ trug; der Lauf brach ohne Schreiben ab und lief berichtigt
+  durch. Das Entfernen von scan11 ließ eine doppelte Leerzeile, ein TODO-Eintrag eine zweite; beide entfernt. Der
+  Umbruch trennte den Optionsnamen „Ignore invincibility in PvP“ über zwei Zeilen; von Hand auf eine gezogen.
+- *Prüfgrad:* statisch, Prüfskripte (`check_doc_currency.py --strict` D2/D3/D5/D6 0, `check_concept_refs.py`,
+  `check_concept_links.py`, `check_concept_identifiers.py --strict`, `check_concept_structure.py --strict`,
+  `check_md_tables.py`, `check_doc_references.py`, `check_concept_defaults.py`, `check_todo_open.py`,
+  `check_rule_files.py`, `check_action_names.py`), Darstellung mit cmark-gfm; kein Code gelesen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
