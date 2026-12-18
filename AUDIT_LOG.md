@@ -36313,6 +36313,75 @@ Satz für Satz gegengelesen.
   `check_concept_structure.py --strict`, `check_md_tables.py`, `check_doc_references.py`, `check_concept_defaults.py`),
   Spielblätter über xivapi v2, Wiki und Daedalus wörtlich; kein Code gelesen.
 
+### A1160 · Audit je Konzept, Schritt 2: Konzept 21, Teil 4 – K15, K14, K13, Horn der Rückkehr (18.12.2026)
+
+Schritt 2 seines Auftrags vom 16.12.2026 zu Konzept 21, vierter von neun Teilen (K15 Punkte der Bewertung mit den
+Bonusregeln, K14 Ende des Bretts, K13 Hornwahl im Hornfenster, „Horn der Rückkehr“), am Stand 0079d9e3d (A1159), ohne
+Code. Lesender Durchgang: Bericht T46 (B1 bis B18, Zeilenangaben vor A1159; jeder Befund über sein Zitat an der heutigen
+Stelle gesucht), jeder Befund an Konzept 21 (K8 Schritt 6, K10 „Laden, gebaut“ und *Futter an der Rast*, K11, „Alle
+Brettläufe in seinen Mitschnitten“, „Im letzten Laden und durch RSR selbst“), am Archiv (A689, A697, A704, A709, A796,
+A797, A799, A806, A908, A1019, A1061), an xivapi v2 (`XBMItem` 2, 80, 96, 98, 99, 115, 116, 117, 137, 138, 140 deutsch
+und englisch, `XBMScoreBonus` 15; 18.12.2026) und an EXDSchema (Fassungen a1e24a0c und e773c41a) geprüft. Danach der
+geänderte Text Satz für Satz gegengelesen.
+- *Mechanischer Durchgang:* Der Umbruch der geänderten Absätze legte ein englisches Zitat frei: „a fight on the way to
+  the final fight was never measured“ ist Spurtext von RSR, ohne Code nicht prüfbar; jetzt als Beschreibung (die Spur
+  nennt den ungemessenen Kampf) und für Schritt 3 vorgemerkt. Der Eintrag `Unknown32` in `doc_identifiers_foreign.json`
+  war nach B16 ungenutzt und ist entfernt.
+- *Hoch:* B1 – K13 *Wahl* und Horn Regel 2 legten Verschiedenes fest: K13 *Wahl* nannte das Horn nicht und setzte im
+  Schatz ein zweites Leben vor alles, Regel 2 nimmt bei gefallenem Begleiter das Horn vor jedem Angebot; wer K13 allein
+  las, erwartete das zweite Leben. Jetzt nennt K13 die Hornregel als gebaut und offen, Regel 2 sagt „Gewollt
+  ist im Schatz wie im Laden das Horn als erstes nach einem zweiten Leben“, mit Konstruktion und Preis im Offen (TODO,
+  „Crucible: Horn im Schatz vor einem zweiten Leben“); der doppelte Satz ist gestrichen.
+- *Mittel:* B2 – toter Verweis im Kopf von K15; jetzt „Regeln des Spiels, die eine Strategie tragen“, Punkt „Punkte“. B3
+  – die Steigungen der Rest-LP standen dreifach; jetzt nur beim Träger „Alle Brettläufe in seinen Mitschnitten“, *Was am
+  Ende zählt* und *Am Ende des Endkampfs* verweisen. B4 – das Schutzmittel ohne angekündigte Art stand dreifach, der
+  Fall A908 zweifach; jetzt regelt K8 Schritt 6 die Art, Regel 1 verweist darauf, der Absatz A908 in „Kein Gegenstand“
+  ist entfernt. B5 – der Test des Wegs stand in drei Fassungen; jetzt nur unter *Woran ein leichtes Brett feststeht*,
+  *Der Test*, mit dem Satz zu den größten Größen und zu A799 (Mittel im Weg, Höchstwert im Test, Weg *Felder*); der
+  *Grundsatz*, Weg *Felder* und die Versicherungen verweisen, Rast und Futter verlangen zusätzlich den Endkampfheiler,
+  Gegenthese 3 neu gefasst. Gestützt durch A709: `WorstAhead` ruht auf `WorstNeedAhead`, demselben Kern wie
+  `CarriesToFinal`. B6 – „EXDSchema ohne XBM-Schemas“ war falsch, aber anders als der Bericht meinte: EXDSchema führt
+  Dateien für die Wegblätter, mit Platzhaltern (`Unknown0` … bei `XBMContentStageEvent`, `XBMContentStageEventMap`,
+  `XBMRandomStageEvent`; nur der Link `RandomStageEvent` bei `XBMContentRandomStageEvent`), gemessen an a1e24a0c und
+  e773c41a am 18.12.2026; die Stelle sagt das jetzt. B9 – unklare Verweistitel: Futterfaktor und Tempo verweisen auf
+  „Stufe 4: K6, Hörner im Hornfenster“ und „Wirkungen außerhalb der Skala“, *Tempo …*, dazu K10, „Laden, gebaut“, Punkt
+  2. B8 – Anforderungen, Optionen und Falsifikation fehlen für K13, K14, das Horn und die Bonusregeln von K15: nicht hier
+  übernommen, weil Rechnung über das Audit der Form hinaus; der TODO-Eintrag „Konzept 21: Anforderungen und tragende
+  Annahmen; Loop-Ertrag für K1 bis K8, K10, K13, K14, K16 und das Horn“ trägt sie jetzt.
+- *Widerlegt:* B7 – der Bericht las zwei Sätze zu „Unversehrte Bestien“ als Widerspruch. Gemeint war: Der Bonus geht ein,
+  solange nur Sparsamkeit steht (1.000 gegen 750), nicht, wenn auch Sammelleidenschaft steht (1.750). Der Satz stammt
+  aus ba9e6cdc1 (A697) und ist jetzt so gefasst, dass er nicht anders zu lesen ist.
+- *Niedrig, eingearbeitet:* B10 – „oben“, „unten“ durch Titel ersetzt. B11 – Fassungsgeschichte: „jetzt wiegt“ → „nach
+  Regel 2“, „gilt weiter“ entfernt, der Satz zu 0,36 neu gefasst (C270), „Das widerlegt Gegenthese 3 von K11 …“
+  gestrichen, der Fall „heals or protects“ als Beschreibung. B12 – die Grundpunkte je Feld stehen nur noch als Verweis
+  auf ihren Träger. B13 – der Vorrat ausgeschrieben statt nur als Archivnummer. B14 – Namen siehe *Namen*. B16 –
+  `PendingExcelSchema`/`Unknown32` und die Absturzchronik gekürzt auf das, was die Regel trägt. B17 – „Kein Gegenstand“
+  gegliedert in *Unmittelbare Gefahr*, *Wann ein angekündigter Treffer Gefahr ist (A704)*, *Versicherungen ohne Gefahr*,
+  *Schaden, TP und Stärkung aus Gegenständen*, *Heilung, die kein Kampf mehr braucht*. B18 – K10s Vorgabe als Verweis
+  „K10, „Laden, gebaut“, *Nur was K8 benutzt*“, der Satz zum gefallenen Begleiter gekürzt. B15 teilweise: Der Satz zu
+  A1061 im Horn ist gestrichen (Träger „Im letzten Laden und durch RSR selbst“), „Die übrigen Kämpfe sind …“ steht bei
+  der Skala. K14: Gegenthese 2 steht jetzt unter *Letzte Campsite*, die Gegenthesen „maximale LP“ und „Futterplätze
+  nach der Rast“ unter *Futter für den Endkampf*. Beim Gegenlesen dazu: K14 sagte „RSR lässt keinen Gefütterten ruhen“,
+  K10 *Futter an der Rast* lässt ihn mit Lilie ruhen und mit Lassi, wenn er danach mehr wirksame LP hat; K14 sagt jetzt
+  dasselbe. K8 „Wann“ nannte die Versicherungen „Sand der Zeit, Wiederaufstehen, Auto-Trank“; jetzt mit den
+  Spielnamen wie in K15.
+- *Nicht übernommen:* B15 Rest – das Horn hinter „Wirkungen außerhalb der Skala“ und das Messmittel als eigenen Punkt
+  stellen ist Umbau der Gliederung; im TODO, „Konzept 21: Strategien als Abschnitte gliedern“, ergänzt.
+- *Namen:* „Lebensring“ und „Wiederaufstehen“ gibt es in `XBMItem` nicht; gemeint sind Opferring (2) und
+  Bestien-Lebensfeder I/II (98, 99). „Asche“ → Bestien-Pulver (80), „Feder“ → Bestien-Feder (115), Tome of the
+  Impervious → Grimoire der Unantastbarkeit (137), Sand der Zeit (138), Wildfire Weakener → Bestien-Feuerresistenzmittel
+  I/II (116, 117), der Auto-Trank → Bestien-Heiltranksammlung (140); über xivapi v2 `language=de` am 18.12.2026 belegt.
+  Englische Namen in K8 und im Schatz (Tome of the Impervious, Temporal Sand) bleiben für ihren Teil.
+- *Für Schritt 3 vorgemerkt:* ob Sparsamkeit und die übrigen Boni den Endkampfheiler prüfen, wie *Der Test* sagt; ob
+  die Versicherungen `CarriesToFinal` oder `WorstAhead` nutzen; ob die Skala für Ausrüstung je Kampf die gelernte Last
+  oder das Mittel nimmt; der Spurtext zum ungemessenen Kampf.
+- *Eigene Fehler:* Bestien-Feder trug ich doppelt in die Namensliste ein, weil meine Suche nur „lebensfeder“ prüfte;
+  vor dem Commit zurückgenommen. T46-B7 war die Behauptung des Berichts und ist am Text widerlegt.
+- *Prüfgrad:* statisch und Prüfskripte (`check_doc_currency.py --strict` D2/D3/D5/D6 0, `check_concept_refs.py`,
+  `check_concept_links.py`, `check_action_names.py`, `check_concept_identifiers.py --strict`,
+  `check_concept_structure.py --strict`, `check_md_tables.py`, `check_doc_references.py`, `check_concept_defaults.py`),
+  Spielblätter über xivapi v2 und EXDSchema wörtlich; kein Code gelesen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

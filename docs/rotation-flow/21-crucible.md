@@ -1145,7 +1145,7 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
       „Woran ein leichtes Brett feststeht") – die Senke für den tiefsten Stand im Kampf, der Nettoverlust für den Stand
       danach; wo beides noch nicht gemessen ist, seine rohe Last je Kampf (K10 Campsite, A661); ein noch ungelernter
       Gegner mit der mittleren gemessenen Last eines Kampfs abzüglich deiner Heilung (`CrucibleBoard.Loads`), Elite und
-      Endgegner mit der schwersten gemessenen. Der Laden (K10, „Laden“) und der Bonustest (K15, *Grundsatz*) rechnen
+      Endgegner mit der schwersten gemessenen. Der Laden (K10, „Laden“) und der Bonustest (K15, *Der Test*) rechnen
       einen ungelernten gewöhnlichen Kampf dagegen so schwer wie den schwersten gemessenen; die Empfehlung des Wegs kann
       einen Abzweig also sicher nennen, den der Bonustest unsicher nennt. Grund (Fall A721): Mit der rohen Last je
       Kampf, ohne die Heilung der Begleiter, zählte der Endkampf von Brett 1 gelernte 60 % der LP ohne Ausrüstung gegen
@@ -1373,24 +1373,21 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
   - *Ausgeschlossen:* (1) Den Höchstwert verfallen lassen oder nach jedem Rangaufstieg löschen. Das verwirft auch die
     schweren Läufe, die noch gelten, und jeder Aufstieg begänne mit einem Brett ohne Messung. (2) Die Last nach dem
     Verhältnis der Werte im Blatt umrechnen. Das braucht eine Schadensformel der Begleiter, und die nennt keine Quelle.
-- *K15 – Punkte der Bewertung* (seine Hinweise vom 11.11.2026, Grundlagen unter „Leitfrage"; A689). *Im Kampf und auf dem Weg:* Jeder
-  Lauf vom 11.11.2026 verschenkte „kein Gegenstand" (750) schon vor dem ersten Kampf mit Sand der Zeit als Versicherung,
+- *K15 – Punkte der Bewertung* (seine Hinweise vom 11.11.2026; Grundlagen unter
+  „Regeln des Spiels, die eine Strategie tragen“, Punkt „Punkte“; A689). *Im Kampf und auf dem Weg:* Jeder Lauf vom
+  11.11.2026 verschenkte „kein Gegenstand" (750) schon vor dem ersten Kampf mit Sand der Zeit als Versicherung,
   „keine Marken ausgegeben" (500) mit dem ersten Kauf und „keine Ausrüstung" (750) mit einem Schatz; Lauf 3 rastete
   (1.000). Gestorben ist er dabei nie; die schwerste Last war der Endkampf mit 60 % seiner LP ohne Ausrüstung.
   - *Grundsatz (für jeden Bonus, den eine Handlung RSRs oder eine Empfehlung verwirkt):* Ein noch erhaltener Bonus wiegt
     gegen den Sicherheitsgewinn der Handlung. Sie geht, wo der Lauf ohne sie nicht sicher ist, sonst nicht. Ist der
     Bonus verwirkt, kostet jede weitere gleiche Handlung nichts mehr, und sie geht wie ohne Bonus. Gemessen wird die
-    Sicherheit mit dem Test des Wegs (A663): Der Spieler übersteht jeden Kampf bis einschließlich Endkampf mit dessen
-    schwerster gelernter Last, und der schwächste Endkampfheiler übersteht einen Einsatz. Die schwerste je gesehene Last
-    ist die pessimistische Schätzung; ein Lauf, der sie trägt, ist sicher, solange kein Kampf schwerer trifft als je
-    gesehen (wie oft das geschieht, ist unbelegt). Ein Kampf vor dem Endkampf, der nie gemessen wurde, zählt so schwer
-    wie der schwerste gemessene des Bretts, wie im Laden (A799; die Empfehlung des Wegs setzt ihn mit dem Mittel an,
-    K10, „Weg“, *Felder*); unbekannt ist die Sicherheit nur, wenn der Endkampf auf diesem Brett nie gemessen wurde oder
-    dort noch kein Kampf gemessen ist. Dann geht die Handlung wie ohne Bonus (sichere Seite: Der Endkampf ist der
-    schwerste, auf Brett 1 am 11.11.2026 roh 60 % gegen höchstens 22 %). Preis: Ein Zwischenkampf, schwerer als jeder
-    gemessene, trifft dich ohne Versicherung; die unmittelbare Gefahr im Kampf bleibt gedeckt. Das ist seine Spielweise
-    auf die Punkte übertragen: Schutz, wo der Schaden wahrscheinlich ist, kein Schutz, der ohne Gefahr Punkte kostet.
-    Das gilt unter jedem Ziel des Laufs (seine Vorgabe vom 14.11.2026, A806:
+    Sicherheit mit dem Test des Wegs (*Woran ein leichtes Brett feststeht*, *Der Test*); Rast und Futter verlangen dazu,
+    dass der schwächste Endkampfheiler einen Einsatz übersteht (Boni „Nicht gerastet“ und „Nicht gefüttert“). Ist der
+    Test unbekannt, geht die Handlung wie ohne Bonus (sichere Seite: Der Endkampf ist der schwerste, auf Brett 1 am
+    11.11.2026 roh 60 % gegen höchstens 22 %). Preis: Ein Zwischenkampf, schwerer als jeder gemessene, trifft dich ohne
+    Versicherung; die unmittelbare Gefahr im Kampf bleibt gedeckt. Das ist seine Spielweise auf die Punkte übertragen:
+    Schutz, wo der Schaden wahrscheinlich ist, kein Schutz, der ohne Gefahr Punkte kostet. Das gilt unter jedem Ziel des
+    Laufs (seine Vorgabe vom 14.11.2026, A806:
     „alle anderen regeln zum kauf, equipment, verbrauchsgegenständenutzung richten sich danach immer sicher zu sein und die hochmöglichste bonuszahl zu bekommen");
     was im letzten GCD des Endkampfs keine Sicherheit mehr bringen kann, wiegt nur Punkte gegen Punkte.
   - *Haushalt bis zum Endkampf (A829; seine Fragen vom 15.11.2026: „im crucible sind am ende nach dem bosskampf immer
@@ -1398,63 +1395,62 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
     nicht ausgeprägt genug … oder reduziert das den score?", und die Präzisierung zum Weg, K10):* Gegenstände, Marken und
     Boni sind ein Budget des Laufs, eingeteilt über den ganzen verbleibenden Weg und nach jedem Ergebnis neu.
     - *Was am Ende zählt:* Ein Gegenstand ist nach dem Endkampf nichts mehr wert, außer als einer von zehn für
-      Sammelleidenschaft (nicht Brett 1). Marken zählen nur für Geizhals (keine ausgegeben, 500) und Talerregen (mindestens
-      2.000 am Ende, 500, nicht Brett 1; `XBMScoreBonus` 20 „Rolling in Riches", deutsch „Talerregen"). Verbleibende LP
-      zählen nach der gemessenen Steigung des Bretts (Brett 1: 1,04, Brett 2: 0,60, Brett 3: 0,238 Punkte je LP, unter
-      einer Schwelle 0; „Alle Brettläufe in seinen Mitschnitten“), volle LP 250 dazu.
+      Sammelleidenschaft (nicht Brett 1). Marken zählen nur für Geizhals (keine ausgegeben, 500) und Talerregen
+      (mindestens 2.000 am Ende, 500, nicht Brett 1; `XBMScoreBonus` 20 „Rolling in Riches", deutsch „Talerregen").
+      Verbleibende LP zählen nach der gemessenen Steigung des Bretts (je Brett eine Gerade, unter einer Schwelle 0;
+      „Alle Brettläufe in seinen Mitschnitten“), volle LP 250 dazu.
     - *Was der Upload vom 15.11.2026 zeigt (Brett 2, vier Abrechnungen):* Sparsamkeit fiel in jedem Lauf nach dem ersten
-      Kampf mit dem Sand der Zeit, weil die gelernten Lasten den Weg auf 115 % deiner LP schätzten (Schutz vor jedem
-      ungetragenen Weg, wie oben); danach kostete kein Gegenstand mehr Punkte, solange keine zehn gehalten wurden. Nach dem
-      Endkampf lagen in allen drei Läufen mit Kauf Grimoires der Unantastbarkeit, in einem dazu zwei Heiltränke, Asche und
-      ein Serum. Talerregen bekam nur der Lauf ohne Kauf (2.262 Marken vor dem Endkampf); im Lauf davor kaufte RSR am
-      ersten Laden für rund 800 Marken (Grimoire, Bestien-Heiltrank II, Händlerschuhe) und stand vor dem Endkampf bei
-      1.680 – ohne den Kauf rund 2.480 (meine Rechnung aus den Ladenzeilen), also 500 Punkte. Dafür brachte einer der
-      Tränke am Ende volle LP (250) und LP-Punkte.
+      Kampf mit dem Sand der Zeit, weil die gelernten Lasten den Weg auf 115 % deiner LP schätzten (*Grundsatz*: Schutz,
+      solange der Weg nicht getragen ist); danach kostete kein Gegenstand mehr Punkte, solange keine zehn gehalten
+      wurden. Nach dem Endkampf lagen in allen drei Läufen mit Kauf Grimoires der Unantastbarkeit, in einem dazu zwei
+      Heiltränke, Bestien-Pulver und ein Serum. Talerregen bekam nur der Lauf ohne Kauf (2.262 Marken vor dem Endkampf);
+      im Lauf davor kaufte RSR am ersten Laden für rund 800 Marken (Grimoire, Bestien-Heiltrank II, Händlerschuhe) und
+      stand vor dem Endkampf bei 1.680 – ohne den Kauf rund 2.480 (meine Rechnung aus den Ladenzeilen), also 500 Punkte.
+      Dafür brachte einer der Tränke am Ende volle LP (250) und LP-Punkte.
     - *Ursachen:* (1) Der Laden wertet einen Schutzgegenstand für das beste Fenster des schwersten Kampfs (K13,
-      `ProtectionValue`), K8 setzt ihn außerhalb des Endkampfs aber nur gegen einen angekündigten Treffer auf dich ein, im
-      Endkampf auch, sobald ein Gegner dich angreift. Dein Begleiter hält die Gegner; beides trat selten ein. Der Kauf war
-      für einen Einsatz bewertet, den die Einsatzregel nicht vorsah – unnütz, nicht zu vorsichtig. (2) Talerregen wog der
-      Laden nicht: Der Grundsatz oben verlangt jeden Bonus, den eine Empfehlung verwirkt; dieser fehlte (Defekt). (3) Die
-      Heiltränke am Ende waren Versicherung nach deiner Spielweise: Gekauft, weil der Weg ohne sie nicht getragen war;
-      dass er es im Nachhinein war, zeigt erst der Lauf. Ihr Preis sind Marken, also Talerregen, den der Laden jetzt wiegt.
+      `ProtectionValue`), K8 setzt ihn außerhalb des Endkampfs aber nur gegen einen angekündigten Treffer auf dich ein,
+      im Endkampf auch, sobald ein Gegner dich angreift. Dein Begleiter hält die Gegner; beides trat selten ein. Der
+      Kauf war für einen Einsatz bewertet, den die Einsatzregel nicht vorsah – unnütz, nicht zu vorsichtig. (2)
+      Talerregen wog der Laden nicht: Der *Grundsatz* verlangt jeden Bonus, den eine Empfehlung verwirkt; dieser fehlte
+      (Defekt). (3) Die Heiltränke am Ende waren Versicherung nach deiner Spielweise: Gekauft, weil der Weg ohne sie
+      nicht getragen war; dass er es im Nachhinein war, zeigt erst der Lauf. Ihr Preis sind Marken, also Talerregen, den
+      der Laden nach Regel 2 wiegt.
     - *Häufiger nutzen senkt die Punkte nicht, wo kein Gegenstandsbonus mehr steht:* Dann kostet ein Einsatz nichts, und ein
       Rest am Ende ist nichts wert. Mehr Einsatz ohne Wirkung bringt aber auch nichts: Ein Grimoire, solange dich nichts
       trifft, fängt nichts.
-    - *Regel 1 – Schutz nach Plan (K8 Schritt 6):* Steht kein Gegenstandsbonus auf dem Spiel (oder trägt er den Weg nicht),
-      gehört ein gehaltener Schutzgegenstand in die Kämpfe, in denen du am tiefsten fällst, mit mehreren in die schwersten
-      der verbleibenden; der Endkampf ist darunter, solange er der schwerste ist. Ein Kampf ist geplant, wenn auf dem Weg voraus mit den meisten schwereren Kämpfen
-      (gelernte tiefste Senke, A709; ungemessen gilt schwerer; ein Zufallsfeld zählt einmal, wenn einer seiner Kämpfe
-      schwerer ist) weniger solche Kämpfe liegen, als Schutzgegenstände gehalten werden – gezählt je Weg, nicht über alle
-      Abzweige zusammen (A830). In einem geplanten Kampf geht der Schutz gegen einen
-      angekündigten Treffer auf dich und, sobald ein Gegner dich angreift, das mindernde Mittel; das Mittel gegen physische
-      Angriffe (fünf Blink-Ladungen) wartet dort auf den angekündigten Treffer, weil sonst Auto-Angriffe seine Ladungen
-      nehmen (A910, *Kein Gegenstand*). Ohne angekündigte Art nimmt es nur der Endkampf. Ein ungemessener laufender Kampf
-      ist nicht geplant. Neu gerechnet wird mit jedem Kampf; sind
-      die Wege noch nicht gelesen, höchstens einmal je GCD (A832: sonst legte jedes Bild im Kampf eine Suche an).
-      *Warum die Senke:* Sie misst, wo du ohne den Schutz am tiefsten fällst, mit der Heilung der Begleiter. Der Laden
-      wertet denselben Gegenstand dagegen nach dem, was er im besten Fenster seiner Dauer abfängt, am rohen Schaden (K13,
-      „Eine Skala für Ausrüstung und Gegenstände“). Auf Brett 1 (*Woran ein leichtes Brett feststeht*, Modell) liegt die
-      Senke in Kampf 3 und 5 bei 23 %, im Endkampf bei 12 %, roh 22, 21 und 60 %: Mit einem Gegenstand ist Kampf 3
-      geplant, und der Schutz fängt dort weniger als die Hälfte dessen, was er im Endkampf fangen könnte. Die Sicherheit
-      berührt das nicht; alle drei Senken liegen weit über der Trankschwelle. *Offen, mit Preis* (TODO, „Crucible: Schutz
-      nach Plan wiegt die Senke statt des Fangwerts“): Konstruktion: nach der Senke geplant nur, wo eine Senke mit der
-      Trankschwelle deine LP übersteigt (Gefahr); sonst nach dem Fangwert wie im Laden. Preis: zwei Maße in einer Regel;
-      ein Kampf knapp unter der Grenze bekommt den Schutz nach dem Fangwert.
-    - *Regel 2 – Talerregen im Laden:* Vergibt das Brett Talerregen, hält der Laden so viele Marken, dass du ohne weiteren
-      Kauf mit 2.000 endest – deine Marken jetzt plus, was die Kämpfe bis zum Endkampf auf dem kürzesten Weg bringen (je
-      Kampf der kleinste Ertrag, der zwischen zwei Läden desselben Laufs gemessen wurde – Schatz und Zufallsfelder machen
-      ihn sonst zu groß; der Endkampf zählt nicht) –, solange du den Weg mit LP und
-      gehaltener Heilung trägst wie bei Geizhals. Kauft der Laden, dann nur aus dem Überschuss darüber; der Schutz gegen einen
-      Zustand, der unabhängig von den LP tötet, geht wie bei Geizhals aus allen Marken. Ein zweites Leben (Lebensring,
-      Wiederaufstehen) kauft er unter dem Rest nur aus dem Überschuss: Es ist eine Versicherung ohne Gefahr, solange du den
-      Weg trägst – der Grundsatz oben, wie bei Geizhals (A832: Der Rest gilt
-      nur, wenn der Weg nach den gemessenen Lasten getragen ist). Reichen die Marken mit dem Ertrag
-      nicht bis 2.000 oder ist der Ertrag ungemessen und die Marken jetzt unter 2.000, steht der Bonus nicht auf dem Spiel,
-      und der Laden kauft ohne diesen Vorbehalt. Gemessen wird in jeder Sitzung neu.
-      *Spur (A1031):* Die Zeile „crucible score: …Talerregen…“ steht im ersten Laden jedes Laufs und danach bei jeder Änderung;
-      bei ungetragenem Weg und auf einem Brett ohne den Bonus nennt sie den Grund. Grund (Fall A1030): Schrieb sie nur bei
-      geändertem Wert über alle Läufe hinweg und bei ungetragenem Weg gar nicht, stand am 07.12.2026 an keinem Laden
-      eine, und ob die Regel lief, war nicht prüfbar.
+    - *Regel 1 – Schutz nach Plan (K8 Schritt 6):* Steht kein Gegenstandsbonus auf dem Spiel (oder trägt er den Weg
+      nicht), gehört ein gehaltener Schutzgegenstand in die Kämpfe, in denen du am tiefsten fällst, mit mehreren in die
+      schwersten der verbleibenden; der Endkampf ist darunter, solange er der schwerste ist. Ein Kampf ist geplant, wenn
+      auf dem Weg voraus mit den meisten schwereren Kämpfen (gelernte tiefste Senke, A709; ungemessen gilt schwerer; ein
+      Zufallsfeld zählt einmal, wenn einer seiner Kämpfe schwerer ist) weniger solche Kämpfe liegen, als
+      Schutzgegenstände gehalten werden – gezählt je Weg, nicht über alle Abzweige zusammen (A830). In einem geplanten
+      Kampf geht der Schutz gegen einen angekündigten Treffer auf dich und, sobald ein Gegner dich angreift, das
+      mindernde Mittel; welches Mittel gegen welche Angriffsart geht, auch ohne angekündigte Art, regelt K8 Schritt 6
+      („Stufe 3: K8, Gegenstände des Bretts“). Ein ungemessener laufender Kampf ist nicht geplant. Neu gerechnet wird
+      mit jedem Kampf; sind die Wege noch nicht gelesen, höchstens einmal je GCD (A832: sonst legte jedes Bild im Kampf
+      eine Suche an). *Warum die Senke:* Sie misst, wo du ohne den Schutz am tiefsten fällst, mit der Heilung der
+      Begleiter. Der Laden wertet denselben Gegenstand dagegen nach dem, was er im besten Fenster seiner Dauer abfängt,
+      am rohen Schaden (K13, „Eine Skala für Ausrüstung und Gegenstände“). Auf Brett 1 (*Woran ein leichtes Brett
+      feststeht*, Modell) liegt die Senke in Kampf 3 und 5 bei 23 %, im Endkampf bei 12 %, roh 22, 21 und 60 %: Mit
+      einem Gegenstand ist Kampf 3 geplant, und der Schutz fängt dort weniger als die Hälfte dessen, was er im Endkampf
+      fangen könnte. Die Sicherheit berührt das nicht; alle drei Senken liegen weit über der Trankschwelle. *Offen, mit
+      Preis* (TODO, „Crucible: Schutz nach Plan wiegt die Senke statt des Fangwerts“): Konstruktion: nach der Senke
+      geplant nur, wo eine Senke mit der Trankschwelle deine LP übersteigt (Gefahr); sonst nach dem Fangwert wie im
+      Laden. Preis: zwei Maße in einer Regel; ein Kampf knapp unter der Grenze bekommt den Schutz nach dem Fangwert.
+    - *Regel 2 – Talerregen im Laden:* Vergibt das Brett Talerregen, hält der Laden so viele Marken, dass du ohne
+      weiteren Kauf mit 2.000 endest – deine Marken jetzt plus, was die Kämpfe bis zum Endkampf auf dem kürzesten Weg
+      bringen (je Kampf der kleinste Ertrag, der zwischen zwei Läden desselben Laufs gemessen wurde – Schatz und
+      Zufallsfelder machen ihn sonst zu groß; der Endkampf zählt nicht) –, solange du den Weg mit LP und gehaltener
+      Heilung trägst wie bei Geizhals. Kauft der Laden, dann nur aus dem Überschuss darüber; der Schutz gegen einen
+      Zustand, der unabhängig von den LP tötet, geht wie bei Geizhals aus allen Marken. Ein zweites Leben (Opferring,
+      Bestien-Lebensfeder) kauft er unter dem Rest nur aus dem Überschuss: Es ist eine Versicherung ohne Gefahr, solange
+      du den Weg trägst – der *Grundsatz*, wie bei Geizhals (A832: Der Rest gilt nur, wenn der Weg nach den gemessenen
+      Lasten getragen ist). Reichen die Marken mit dem Ertrag nicht bis 2.000 oder ist der Ertrag ungemessen und die
+      Marken jetzt unter 2.000, steht der Bonus nicht auf dem Spiel, und der Laden kauft ohne diesen Vorbehalt. Gemessen
+      wird in jeder Sitzung neu. *Spur (A1031):* Die Zeile „crucible score: …Talerregen…“ steht im ersten Laden jedes
+      Laufs und danach bei jeder Änderung; bei ungetragenem Weg und auf einem Brett ohne den Bonus nennt sie den Grund.
+      Grund (Fall A1030): Schrieb sie nur bei geändertem Wert über alle Läufe hinweg und bei ungetragenem Weg gar nicht,
+      stand am 07.12.2026 an keinem Laden eine, und ob die Regel lief, war nicht prüfbar.
     - *Optionen:* (0) Nullvariante: nichts ändern – Grimoires bleiben liegen, Talerregen fällt bei jedem Kauf. (1) Laden kauft
       keine Schutzgegenstände mehr – verwirft ihren Nutzen in Kämpfen, in denen dich Gegner angreifen (Entscheidung
       kappen). (2) Schutz bei jedem Treffer auf dich, sobald kein Bonus steht – verbraucht ihn im ersten leichten Kampf und
@@ -1487,18 +1483,21 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
       statt später die Heilung eines Begleiters als eigene abzuziehen und den Kampf schwerer zu schreiben, als er war.
       Ohne den Abzug mäße RSR, was mit den Gegenständen übrig blieb, und sparte dann genau diese Gegenstände ein (Fall
       A706).
-    - *Der Test:* Der Weg verlangt so viele LP, dass er in jedem Kampf über der Trankschwelle bleibt („Use HP potions
-      below this HP") – unter ihr ginge ohnehin ein Heilgegenstand, und Sparsamkeit wäre verloren. Der Bedarf eines Wegs
-      ist, von hinten gerechnet: die Senke des Kampfs, oder sein Nettoverlust plus der Bedarf des Wegs danach, je nachdem
-      was größer ist; über Abzweigungen der schwerste Weg, an einem Zufallsfeld der schwerste Kampf. Er trägt den Weg,
-      wenn seine LP (mit gehaltener Heilung, wo die Regel sie zählt) über Bedarf plus Trankschwelle liegen. Ein ungemessener
-      Kampf vor dem Endkampf zählt so schwer wie der schwerste gemessene des Bretts; ein ungemessener Endkampf oder ein
-      Brett ohne gemessenen Kampf macht den Test unbekannt (sichere Seite, *Grundsatz*). `CarriesToFinal` rechnet so; Sparsamkeit,
-      Sammelleidenschaft, Geizhals, Mit leeren Händen, Schlaflose Nächte und Heilfasten lesen es. Die Teamgröße liest
-      die Einsätze der Begleiter (K7). Die Wegempfehlung rechnet mit denselben beiden Größen (A721; K10, „Weg",
-      Felder). Die rohe Last (A661) bleibt für die Rast nach K10, den Laden und die Heilung, die kein Kampf mehr
-      braucht, wo sie Mittel dosiert: Sie rechnet ohne die Heilung der Begleiter und hält deshalb eher zu viel Heilung
-      vor als zu wenig – der Preis sind Marken und ungenutzte Heilgegenstände am Ende, nicht LP.
+    - *Der Test:* Der Weg verlangt so viele LP, dass er in jedem Kampf über der Trankschwelle bleibt
+      („Use HP potions below this HP") – unter ihr ginge ohnehin ein Heilgegenstand, und Sparsamkeit wäre verloren. Der
+      Bedarf eines Wegs ist, von hinten gerechnet: die Senke des Kampfs, oder sein Nettoverlust plus der Bedarf des Wegs
+      danach, je nachdem was größer ist; über Abzweigungen der schwerste Weg, an einem Zufallsfeld der schwerste Kampf.
+      Er trägt den Weg, wenn seine LP (mit gehaltener Heilung, wo die Regel sie zählt) über Bedarf plus Trankschwelle
+      liegen. Die gelernten Größen sind je die größte je gemessene: Ein Weg, den sie tragen, ist sicher, solange kein
+      Kampf schwerer trifft als je gesehen (wie oft das geschieht, ist unbelegt). Ein ungemessener Kampf vor dem
+      Endkampf zählt so schwer wie der schwerste gemessene des Bretts, wie im Laden (A799; die Empfehlung des Wegs setzt
+      ihn mit dem Mittel an, K10, „Weg“, *Felder*); ein ungemessener Endkampf oder ein Brett ohne gemessenen Kampf macht
+      den Test unbekannt (sichere Seite, *Grundsatz*). `CarriesToFinal` rechnet so; Sparsamkeit, Sammelleidenschaft,
+      Geizhals, Mit leeren Händen, Schlaflose Nächte und Heilfasten lesen es. Die Teamgröße liest die Einsätze der
+      Begleiter (K7). Die Wegempfehlung rechnet mit denselben beiden Größen (A721; K10, „Weg", Felder). Die rohe Last
+      (A661) bleibt für die Rast nach K10, den Laden und die Heilung, die kein Kampf mehr braucht, wo sie Mittel
+      dosiert: Sie rechnet ohne die Heilung der Begleiter und hält deshalb eher zu viel Heilung vor als zu wenig – der
+      Preis sind Marken und ungenutzte Heilgegenstände am Ende, nicht LP.
     - *Ausgeschlossen – die rohe Last als Test (A706):* Sie summiert je Kampf den rohen Schaden am Spieler (`LearnLoad`);
       die Heilung eines Begleiters fehlt darin. Gelernt waren am 11.11.2026 für Brett 1 7, 22, 22, 21 und 60 % seiner LP
       ohne Ausrüstung, zusammen 132 %, für Brett 2 zusammen 151 % (`CrucibleFightLoads.json` aus seinem Upload): Am
@@ -1523,54 +1522,54 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
       Preis: ein Bonus, der in diesem Lauf verloren geht. (3) *Ausgeliefert, und nichts ändert sich:* Bei seinen Werten
       trägt er beide Bretter erst vor dem Endkampf – dort entfallen Rast, Futter und Käufe; mehr ändert sich, sobald
       seine Begleiter den Rang des Bretts erreichen.
-  - *Kein Gegenstand (750; „Sparsamkeit", `XBMScoreBonus` 15, gebaut A689):* Unmittelbare Gefahr geht vor und bleibt ungeschmälert: Heilung unter der Trankschwelle,
-    Mittel gegen Gift und Blindheit, Schutz gegen einen angekündigten Treffer, der ihn unter die Trankschwelle brächte,
-    Heilung und Schutz des Begleiters, der vor dem nächsten Webfenster fiele. Blind (Status 5381, 5389: „Encroaching
-    darkness is lowering accuracy.“) senkt nur deine Trefferquote und gefährdet niemanden; der Laden führt es deshalb
-    nicht als Sicherheitszustand (K10, „Laden, gebaut“). *Offen, mit Preis* (TODO, „Crucible: Augentropfen gegen Blind
-    kosten Sparsamkeit ohne Sicherheitsgewinn“): Konstruktion: Augentropfen gegen Blind gehen bei erhaltenem Bonus nur wie
-    Schaden und Stärkung, wenn belegt ist, dass er den Weg nicht trägt; ihre Heilung von 25 % deckt die Heilung unter der
-    Trankschwelle. Preis: Unter Blind verfehlen deine Angriffe öfter, der Kampf dauert länger, und du nimmst länger
-    Treffer; wie viel, nennt keine Quelle. *Wann ein angekündigter Treffer Gefahr ist
-    (A704):* Solange ein Gegenstandsbonus auf dem Spiel steht und er den Weg trägt, gehen Schutz (Schritt 6) und
-    Elementschutz (Schritt 9) nur, wenn der Treffer nach seiner gemessenen Größe – gezielt: die Tabelle gezielter Treffer
-    (`AimedHitLeaves`, A540), Fläche: der angekündigte Anteil (`AnnouncedAreaShare`) – ihn unter die Trankschwelle
-    brächte, oder wenn seine Größe nicht gemessen ist (sichere Seite). Der Schutz im Endkampf, „während ein Gegner ihn
-    angreift", ist dann Versicherung und bleibt liegen. *Ohne Gegenstandsbonus im Endkampf (A908):* Greift ein Gegner ihn
-    an, ohne dass ein Treffer angekündigt ist, kennt RSR keine Angriffsart; mit nur einem Minderungsmittel blieb dann
-    Tome of the Impervious liegen – in vier seiner acht Läufe vom 18.11.2026 bis zum Ende (Fall A908). Auto-Angriffe sind
-    physisch; darum nimmt der Schutz im Endkampf ohne angekündigte Art das Mittel gegen physische Angriffe (fünf
-    Blink-Ladungen, 120 s), sonst das mindernde. In einem früheren Kampf, für den der Schutz geplant ist
-    (`ProtectionPlanned`), wartet das Mittel gegen physische Angriffe auf den angekündigten Treffer (A910): Sonst nähmen
-    Auto-Angriffe die fünf Ladungen, bevor der geplante Treffer kommt. *Im Kampf (seine Läufe vom 11.11.2026):* Tome of the Impervious
-    ging bei 78 % LP gegen den Tankbuster der Terrormilbe, Wildfire Weakener bei 63 % gegen einen Feuertreffer des Ogers;
-    kein Treffer nahm in diesen Läufen mehr als 17 % seiner LP. Sparsamkeit war in diesen Läufen schon vor dem ersten
-    Kampf mit dem Sand der Zeit verloren (*K15 – Punkte der Bewertung*); ohne diesen Verlust hätte jeder der beiden
-    Einsätze 750 gekostet, ohne dass ein Treffer ihn unter 40 % gebracht hätte (78 − 17 = 61 %, 63 − 17 = 46 %). *Gegenthese 1 – Gift nach dem Treffer:* Der Tankbuster der Milben legt Gift; die Last
-    des Gifts trägt das Gegenmittel gegen Gift, nicht der Schutz. *Gegenthese 2 – Die gemessene Größe unterschätzt:* Die
-    Tabelle hält je Treffer den größten gemessenen Anteil; ein größerer bringt ihn unter die Trankschwelle, dort greift
-    die Heilung, und die Tabelle lernt den größeren Anteil. *Preis:* einmal Heilung unter der Schwelle statt Schutz davor. *Gegenthese 3 (ausgeliefert, und nichts ändert sich):* Die Größe ist auf einem Brett nie
-    gemessen – dann geht der Schutz ohne diese Prüfung, und die Tabelle lernt aus dem Treffer. Die Versicherungen ohne Gefahr – Sand der Zeit, Wiederaufstehen, Auto-Trank gegen
-    einen Endgegner – gehen bei erhaltenem Bonus nur, wenn der Spieler die schwerste Last
-    bis einschließlich Endkampf nicht mit seinen LP trägt (`CrucibleRoute.WorstAhead` ohne Lager, mit der getragenen
-    Ausrüstung) oder der Endkampf auf diesem Brett nie gemessen wurde (sichere Seite: er ist schwerer als die übrigen,
-    A661). Ein anderer Kampf, der nie gemessen wurde, zählt so schwer wie der schwerste gemessene des Bretts – wie im
-    Laden (K10) und im *Grundsatz*. *Fall vor der Behebung (14.11.2026, Brett 2, A799):* Vor Kampf 8 nahm RSR den Sand der Zeit („a fight on the way to the final
-    fight was never measured"), bei 4 % Last je Kampf; das kostete Sparsamkeit (750). Mit der Regel zählt dieser
-    Kampf als schwerster gemessener, und der Sand bleibt liegen. Die Spur nennt den Kampf, der ungemessen ist. *Schaden, TP und Stärkung aus Gegenständen*
-    gehen bei erhaltenem Bonus nur, wenn belegt ist, dass er den Weg nicht trägt – eine unbekannte Last gibt sie nicht frei
-    (A796): Sie schützen nicht, und die unmittelbare Gefahr deckt die Heilung unter der Trankschwelle. *Fall vor der
-    Behebung (14.11.2026, Brett 2, A797, A799):* Zu Beginn des Endkampfs hielt er zehn Gegenstände (Sammelleidenschaft,
-    1.000); RSR nahm die Feder (100 TP), weil ein Kampf auf dem Weg nie gemessen war und eine unbekannte Last sie damals
-    freigab, danach Reißzahn und Asche I – der Endkampf kostete ihn
-    32 %, kein Gegenstand war nötig. Seine Vorgabe dazu: „entweder sinnvoll nutzen, oder nicht zum kauf vorschlagen". Heilung, die kein Kampf mehr braucht, bleibt im Endkampf bei erhaltenem Bonus liegen; was sie dort gegen den
-    Bonus bringt, steht unter *Am Ende des Endkampfs*, „Gegen einen erhaltenen Gegenstandsbonus“.
+  - *Kein Gegenstand (750; „Sparsamkeit", `XBMScoreBonus` 15, gebaut A689):*
+    - *Unmittelbare Gefahr* geht vor und bleibt ungeschmälert: Heilung unter der Trankschwelle, Mittel gegen Gift und
+      Blindheit, Schutz gegen einen angekündigten Treffer, der ihn unter die Trankschwelle brächte, Heilung und Schutz
+      des Begleiters, der vor dem nächsten Webfenster fiele. Blind (Status 5381, 5389:
+      „Encroaching darkness is lowering accuracy.“) senkt nur deine Trefferquote und gefährdet niemanden; der Laden
+      führt es deshalb nicht als Sicherheitszustand (K10, „Laden, gebaut“). *Offen, mit Preis* (TODO,
+      „Crucible: Augentropfen gegen Blind kosten Sparsamkeit ohne Sicherheitsgewinn“): Konstruktion: Augentropfen gegen
+      Blind gehen bei erhaltenem Bonus nur wie Schaden und Stärkung, wenn belegt ist, dass er den Weg nicht trägt; ihre
+      Heilung von 25 % deckt die Heilung unter der Trankschwelle. Preis: Unter Blind verfehlen deine Angriffe öfter, der
+      Kampf dauert länger, und du nimmst länger Treffer; wie viel, nennt keine Quelle.
+    - *Wann ein angekündigter Treffer Gefahr ist (A704):* Solange ein Gegenstandsbonus auf dem Spiel steht und er den
+      Weg trägt, gehen Schutz (Schritt 6) und Elementschutz (Schritt 9) nur, wenn der Treffer nach seiner gemessenen
+      Größe – gezielt: die Tabelle gezielter Treffer (`AimedHitLeaves`, A540), Fläche: der angekündigte Anteil
+      (`AnnouncedAreaShare`) – ihn unter die Trankschwelle brächte, oder wenn seine Größe nicht gemessen ist (sichere
+      Seite). Der Schutz im Endkampf, „während ein Gegner ihn angreift", ist dann Versicherung und bleibt liegen. Ohne
+      Gegenstandsbonus regelt K8 Schritt 6 („Stufe 3: K8, Gegenstände des Bretts“), welches Mittel gegen welche
+      Angriffsart geht. *Im Kampf (seine Läufe vom 11.11.2026):* Das Grimoire der Unantastbarkeit ging bei 78 % LP gegen
+      den Tankbuster der Terrormilbe, ein Bestien-Feuerresistenzmittel bei 63 % gegen einen Feuertreffer des Ogers; kein
+      Treffer nahm in diesen Läufen mehr als 17 % seiner LP. Sparsamkeit war in diesen Läufen schon vor dem ersten Kampf
+      mit dem Sand der Zeit verloren (*K15 – Punkte der Bewertung*); ohne diesen Verlust hätte jeder der beiden Einsätze
+      750 gekostet, ohne dass ein Treffer ihn unter 40 % gebracht hätte (78 − 17 = 61 %, 63 − 17 = 46 %). *Gegenthese 1
+      – Gift nach dem Treffer:* Der Tankbuster der Milben legt Gift; die Last des Gifts trägt das Gegenmittel gegen
+      Gift, nicht der Schutz. *Gegenthese 2 – Die gemessene Größe unterschätzt:* Die Tabelle hält je Treffer den größten
+      gemessenen Anteil; ein größerer bringt ihn unter die Trankschwelle, dort greift die Heilung, und die Tabelle lernt
+      den größeren Anteil. *Preis:* einmal Heilung unter der Schwelle statt Schutz davor. *Gegenthese 3 (ausgeliefert,
+      und nichts ändert sich):* Die Größe ist auf einem Brett nie gemessen – dann geht der Schutz ohne diese Prüfung,
+      und die Tabelle lernt aus dem Treffer.
+    - *Versicherungen ohne Gefahr* – Sand der Zeit, Bestien-Lebensfeder, Bestien-Heiltranksammlung gegen einen Endgegner
+      – gehen bei erhaltenem Bonus nur, wenn der Test des Wegs (*Woran ein leichtes Brett feststeht*, *Der Test*; ohne
+      Rast auf dem Weg, mit der getragenen Ausrüstung) nicht trägt oder unbekannt ist. *Fall vor der Behebung
+      (14.11.2026, Brett 2, A799):* Vor Kampf 8 nahm RSR den Sand der Zeit, weil ein Kampf auf dem Weg zum Endkampf nie
+      gemessen war, bei 4 % Last je Kampf; das kostete Sparsamkeit (750). Mit der Regel zählt dieser Kampf als
+      schwerster gemessener, und der Sand bleibt liegen. Die Spur nennt den Kampf, der ungemessen ist.
+    - *Schaden, TP und Stärkung aus Gegenständen* gehen bei erhaltenem Bonus nur, wenn belegt ist, dass er den Weg nicht
+      trägt – eine unbekannte Last gibt sie nicht frei (A796): Sie schützen nicht, und die unmittelbare Gefahr deckt die
+      Heilung unter der Trankschwelle. Seine Vorgabe dazu steht unter K10, „Laden, gebaut“, *Nur was K8 benutzt*. *Fall
+      vor der Behebung (14.11.2026, Brett 2, A797, A799):* Zu Beginn des Endkampfs hielt er zehn Gegenstände
+      (Sammelleidenschaft, 1.000); RSR nahm die Bestien-Feder (100 TP), weil ein Kampf auf dem Weg nie gemessen war und
+      eine unbekannte Last sie damals freigab, danach einen Reißzahn und Bestien-Pulver I – der Endkampf kostete ihn 32
+      %, kein Gegenstand war nötig.
+    - *Heilung, die kein Kampf mehr braucht,* bleibt im Endkampf bei erhaltenem Bonus liegen; was sie dort gegen den
+      Bonus bringt, steht unter *Am Ende des Endkampfs*, „Gegen einen erhaltenen Gegenstandsbonus“.
   - *Keine Marken ausgegeben (500; „Geizhals", 19), keine Ausrüstung (750; „Mit leeren Händen", 13; gebaut A690):*
     - *Laden:* Solange in diesem Lauf nichts gekauft wurde und der Spieler mit seinen LP und der gehaltenen Heilung die
       schwerste Last bis einschließlich Endkampf trägt, empfiehlt der Laden nur den Schutz gegen einen Zustand der
-      kommenden Kämpfe, der unabhängig von den LP tötet (Stufe 2, etwa Verhängnis auf Brett 2): Gegen ihn hilft keine
-      LP-Rechnung. Kein zweites Leben, keine Ausrüstung, keine Heilung. Gekauft gilt, sobald der Laden eine Zeile als
-      gekauft zeigt, von RSR oder von Hand.
+      kommenden Kämpfe, der unabhängig von den LP tötet (K10, „Laden, gebaut“, Punkt 2; etwa Verhängnis auf Brett 2):
+      Gegen ihn hilft keine LP-Rechnung. Kein zweites Leben, keine Ausrüstung, keine Heilung. Gekauft gilt, sobald der
+      Laden eine Zeile als gekauft zeigt, von RSR oder von Hand.
     - *Schatz:* Solange in diesem Lauf keine Ausrüstung erworben ist und der Spieler den Weg trägt, empfiehlt der Schatz
       das beste Angebot ohne Ausrüstung, wenn es eines gibt; sonst wählt er wie ohne den Bonus.
     - *Im Kampf:* Auf Brett 1 verliert er so weder 500 noch 750 für Käufe, die die gelernten Lasten nicht verlangen;
@@ -1579,7 +1578,7 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
       gemessen sind; die unmittelbare Gefahr im Kampf bleibt gedeckt. Preis: ein Tod, den ein gekauftes zweites Leben
       aufgefangen hätte, wenn ein Kampf alle LP über der Trankschwelle in einem Zug nimmt; in seinen fünf Läufen vom
       11.11.2026 nahm kein Treffer mehr als 17 % seiner LP.
-    - *Futter im Laden:* folgt der Futterregel (Heilfasten, unten, A691).
+    - *Futter im Laden:* folgt der Futterregel (Bonus „Nicht gefüttert“, *Futter*, A691).
     - *Spur:* „crucible score: shop kept …", „a purchase in this run …", „treasure without gear …".
   - *Nicht gerastet (1.000; „Schlaflose Nächte", 21), nicht gefüttert (750; „Heilfasten", 17; gebaut A691):* Rast und
     Futter dienen den Begleitern und dem Spieler. Nicht nötig sind sie, wenn der Spieler mit LP und gehaltener Heilung
@@ -1597,35 +1596,32 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
       ohne Rast; die Rast von Raptor und Fliegenfalle kostete 1.000 Punkte ohne Gegenwert.
     - *Gegenthese:* Begleiter, die nicht Endkampfheiler sind, kämpfen mit weniger LP und fallen eher. Teilweise
       widerlegt: Fällt einer, kostet das nicht den Sieg, aber 250 Punkte (Keine Verluste 1.000, mit einer gefallenen
-      Bestie 750; „Alle Brettläufe in seinen Mitschnitten“), und der Gefallene fehlt in jedem weiteren Kampf, bis ein
-      gehaltenes Horn ihn außerhalb eines Kampfs zurückbringt (*Horn der Rückkehr*). Die Endkampfheiler deckt die
-      Bedingung (mehr als ein Einsatz).
-  - *Weg (gebaut A689):* Unter sicheren Wegen der mit mehr Punkten – Gegnerfeld 250, Elitefeld 800 –, dann der, der bei erhaltenem
-    Bonus ohne Gegenstände sicher ist, dann mehr Felder mit Gegenständen, mehr LP – unter jedem Ziel (A806).
-    Ein Lager auf dem Weg
-    kostet nur, wenn gerastet wird.
+      Bestie 750; „Alle Brettläufe in seinen Mitschnitten“), und der Gefallene fehlt bis zum Horn der Rückkehr (*Horn
+      der Rückkehr*). Die Endkampfheiler deckt die Bedingung (mehr als ein Einsatz).
+  - *Weg (gebaut A689):* Unter sicheren Wegen der mit mehr Punkten (*Grundpunkte* unter
+    „Regeln des Spiels, die eine Strategie tragen“), dann der, der bei erhaltenem Bonus ohne Gegenstände sicher ist,
+    dann mehr Felder mit Gegenständen, mehr LP – unter jedem Ziel (A806). Ein Lager auf dem Weg kostet nur, wenn
+    gerastet wird.
   - *Woher RSR weiß, was erhalten ist:* je Lauf (`CrucibleBoard.Run`) aus dem, was es sieht – Gegenstände im
     Crucible-Inventar weniger geworden (benutzt, von RSR oder von Hand; auch weggeworfen, dann gibt RSR den Bonus auf,
     die sichere Seite), Marken weniger, Ausrüstung im Lauf getragen, gerastet, gefüttert. `XBMScoreBonus` führt Namen
     und Bedingungen, die Punkte je Bonus und Brett führt `XBMContent.BonusPoints`: 33 Einträge, einer je Zeile von
-    `XBMScoreBonus` (EXDSchema latest; in Lumina benannt im experimentellen Blatt, dessen Diagnose `PendingExcelSchema` RSR an der einen
-    Stelle unterdrückt, im regulären als `Unknown0` bis `Unknown32`;
-    Werte geprüft an ffxiv-datamining 52a72b3 vom 10.11.2026). RSR liest sie für das laufende Brett, das `XBMContent` über
-    die ContentFinderCondition nennt (1088 bis 1092; A695), im Kaderfenster für das Brett des Agenten (`ContentId`). Das
-    Gebietsblatt nennt für die Bretter keine ContentFinderCondition (Gebiete 1339 bis 1343: 0); es gilt die, die das
-    Gebiet nennt (Konzept 03, „Inhalt eines Gebiets", A807). Ohne sie läse RSR auf dem Brett kein Brett: jeder Bonus 0,
-    kein Teamrang, kein Verlust je Brett (Fall A807). Die Punkte je Feld (250, 800) führt kein Blatt; sie stehen
-    fest im Code, mit Quelle (A689). Spur: „crucible score: …", wenn die Gegenstände für den Bonus liegen bleiben oder
-    wieder gehen und wenn der Bonus fällt.
+    `XBMScoreBonus` (Werte geprüft an ffxiv-datamining 52a72b3 vom 10.11.2026). RSR liest sie für das laufende Brett,
+    das `XBMContent` über die ContentFinderCondition nennt (1088 bis 1092; A695), im Kaderfenster für das Brett des
+    Agenten (`ContentId`). Das Gebietsblatt nennt für die Bretter keine ContentFinderCondition (Gebiete 1339 bis 1343:
+    0); es gilt die, die das Gebiet nennt (Konzept 03, „Inhalt eines Gebiets", A807). Ohne sie läse RSR auf dem Brett
+    kein Brett: jeder Bonus 0, kein Teamrang, kein Verlust je Brett (Fall A807). Die Punkte je Feld führt kein Blatt;
+    sie stehen fest im Code, mit der Quelle consolegameswiki (*Grundpunkte*, A689). Spur: „crucible score: …", wenn die
+    Gegenstände für den Bonus liegen bleiben oder wieder gehen und wenn der Bonus fällt.
   - *Sammelleidenschaft (1.000, außer Brett 1; `XBMScoreBonus` 16; gebaut A695):* Zehn Gegenstände am Ende – alle zehn
     Plätze des Inventars belegt. Hält der Spieler zehn auf einem Brett, das den Bonus vergibt, kostet jeder Gegenstand
     ohne Gefahr den Bonus wie bei Sparsamkeit, und es gilt dieselbe Regel: Er bleibt liegen, solange der Spieler den Weg
     bis einschließlich Endkampf trägt. Unmittelbare Gefahr geht vor. Anders als Sparsamkeit kehrt der Bonus zurück,
     sobald wieder zehn Plätze belegt sind.
   - *Am Ende des Endkampfs (A695):* Die Rest-LP des Spielers zählen absolut, nicht als Anteil (consolegameswiki,
-    FullBoosts, MMOGah); die Punkte je LP nennt keine Quelle, gemessen steigen sie linear mit den LP (Brett 1: 1,04,
-    Brett 2: 0,60, Brett 3: 0,238 je LP, unter einer Schwelle 0; „Alle Brettläufe in seinen Mitschnitten“). Dazu Unversehrter Bändiger (7: Spieler bei 100 % LP)
-    250 und Unversehrte Bestien (8: alle Begleiter bei 100 % LP) 1.000 auf jedem Brett.
+    FullBoosts, MMOGah); die Punkte je LP nennt keine Quelle, gemessen steigen sie linear mit den LP, je Brett mit
+    eigener Steigung, unter einer Schwelle 0 („Alle Brettläufe in seinen Mitschnitten“). Dazu Unversehrter Bändiger (7:
+    Spieler bei 100 % LP) 250 und Unversehrte Bestien (8: alle Begleiter bei 100 % LP) 1.000 auf jedem Brett.
     - *Auffüllen (gebaut):* Steht kein Gegenstandsbonus mehr (Sparsamkeit verwirkt, Sammelleidenschaft nicht zu halten;
       unter jedem Ziel, A804), beginnt das Auffüllen mit dem Vorlauf (*Vorlauf des Auffüllens*): Bis zum letzten GCD
       nimmt die übrige Heilung den größten Gegenstand ohne Überheilung; fällt der letzte Gegner nach der
@@ -1636,73 +1632,73 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
       GCD gar keine übrige Heilung mehr, auch wenn der Weg vorher als nicht getragen galt (A712): Eine Heilung dort kommt
       oft zu spät (*Vorlauf des Auffüllens*) und kostete dann den Bonus ohne Gegenwert; ob sie davor mehr Punkte bringt
       als der Bonus, steht unter „Gegen einen erhaltenen Gegenstandsbonus“.
-    - *Vorlauf des Auffüllens (A908, seine Läufe vom 18.11.2026):* Drei Läufe auf Brett 1 endeten ohne „Unversehrter
-      Bändiger", obwohl Heilgegenstände übrig waren. In zweien nahm RSR den Trank 0,4 s und 0,9 s vor dem vorhergesagten
-      Ende; der Kampf endete 0,14 s nach der Entscheidung (19:47:36), die Heilung kam zu spät. Im dritten fiel der letzte
-      Gegner, bevor die Vorhersage unter einen GCD kam. Ohne Gegenstandsbonus ist ein Heilgegenstand nach dem Kampf wertlos,
-      und ein zu frühes Auffüllen kostet nur einen Gegenstand, wenn danach ein Treffer kommt – der nächste füllt wieder auf.
-      Darum beginnt das Auffüllen so viele GCDs vor dem Ende, wie Heilgegenstände da sind, plus einen für das Eintreffen
-      (`FinalFightEndsWithin`): mit einem Gegenstand zwei GCDs, mit drei vier. Steht ein Gegenstandsbonus, gilt weiter: nichts im
-      letzten GCD (A712). *Gegenthese:* Ein Treffer nach dem frühen Auffüllen senkt die LP wieder. Dann füllt der nächste
-      Gegenstand auf; ist keiner mehr da, fehlen die 250 wie ohne Vorlauf, die LP-Punkte bleiben höher. *Vorhersage:* nach seinem
-      nächsten Lauf mit übrigem Heilgegenstand und ohne Bonus „Unversehrter Bändiger" in der Abrechnung.
-      *Vorrang des Begleiters im Vorlauf (A910):* Der Vorlauf beginnt vor dem Fenster von „Unversehrte Bestien" (unten,
-      ein GCD). Solange der Begleiter im Feld lebt, alle übrigen bei voller LP stehen und dessen Bonus die
-      Gegenstandsboni übersteigt, hält das Auffüllen des Spielers den größten Heilgegenstand „to self or familiar" zurück;
-      im letzten GCD ist er frei, und der Begleiter hat dort Vorrang. Ohne diesen Halt nähme der frühe Vorlauf den einzigen
-      Trank, den der Begleiter erreicht, und 250 kosteten 1.000.
+    - *Vorlauf des Auffüllens (A908, seine Läufe vom 18.11.2026):* Drei Läufe auf Brett 1 endeten ohne
+      „Unversehrter Bändiger", obwohl Heilgegenstände übrig waren. In zweien nahm RSR den Trank 0,4 s und 0,9 s vor dem
+      vorhergesagten Ende; der Kampf endete 0,14 s nach der Entscheidung (19:47:36), die Heilung kam zu spät. Im dritten
+      fiel der letzte Gegner, bevor die Vorhersage unter einen GCD kam. Ohne Gegenstandsbonus ist ein Heilgegenstand
+      nach dem Kampf wertlos, und ein zu frühes Auffüllen kostet nur einen Gegenstand, wenn danach ein Treffer kommt –
+      der nächste füllt wieder auf. Darum beginnt das Auffüllen so viele GCDs vor dem Ende, wie Heilgegenstände da sind,
+      plus einen für das Eintreffen (`FinalFightEndsWithin`): mit einem Gegenstand zwei GCDs, mit drei vier. Steht ein
+      Gegenstandsbonus, geht im letzten GCD nichts (*Auffüllen*, A712). *Gegenthese:* Ein Treffer nach dem frühen
+      Auffüllen senkt die LP wieder. Dann füllt der nächste Gegenstand auf; ist keiner mehr da, fehlen die 250 wie ohne
+      Vorlauf, die LP-Punkte bleiben höher. *Vorhersage:* nach seinem nächsten Lauf mit übrigem Heilgegenstand und ohne
+      Bonus „Unversehrter Bändiger" in der Abrechnung. *Vorrang des Begleiters im Vorlauf (A910):* Der Vorlauf beginnt
+      vor dem Fenster von „Unversehrte Bestien" (*Unversehrte Bestien*, ein GCD). Solange der Begleiter im Feld lebt,
+      alle übrigen bei voller LP stehen und dessen Bonus die Gegenstandsboni übersteigt, hält das Auffüllen des Spielers
+      den größten Heilgegenstand „to self or familiar" zurück; im letzten GCD ist er frei, und der Begleiter hat dort
+      Vorrang. Ohne diesen Halt nähme der frühe Vorlauf den einzigen Trank, den der Begleiter erreicht, und 250 kosteten
+      1.000.
     - *Gegen einen erhaltenen Gegenstandsbonus:* Ein Heilgegenstand am Ende bringt die LP-Punkte seiner Heilung – die
       Steigung des Bretts mal die LP, die er bis zum Ende wirklich heilt – und 250, wenn er dich auf 100 % bringt, gegen
-      750 (Sparsamkeit) oder 1.000 (Sammelleidenschaft). Mit den gemessenen Steigungen übersteigt eine Heilung der halben
-      LP den Bonus: auf Brett 2 bei 2.577 LP 0,60 × 1.289 = 773 Punkte, mit den 250 rund 1.020; auf Brett 3 bei rund
-      5.570 LP ohne Ausrüstung 0,238 × 2.785 = 663, mit den 250 rund 913, mehr als Sparsamkeit, weniger als
-      Sammelleidenschaft (meine Rechnung). Die Rate 0,36 je LP aus seiner Abrechnung vom 14.11.2026 (Brett 2, 2.099
-      Rest-LP, 764 Punkte, A800) ist der Durchschnitt samt der Kappung unter der Schwelle, nicht die Steigung; mit ihr
-      schien der Bonus zu überwiegen (höchstens rund 720). Die Regel hält die Heilung bei erhaltenem Bonus zurück.
-      *Offen, mit Preis* (TODO, „Crucible: Heilung am Ende gegen einen erhaltenen Gegenstandsbonus nach der gelernten
-      Steigung“): Konstruktion: Im Vorlauf des Auffüllens geht die Heilung, wenn ihre Punkte nach der gelernten Steigung,
-      mal der Wahrscheinlichkeit, dass sie vor dem Ende ankommt, die Gegenstandsboni übersteigen, die ihr Gebrauch
-      kostet; ohne gelernte Steigung bleibt sie liegen. Preis: Kommt sie zu spät, sind 750 oder 1.000 ohne Gegenwert
-      verloren; im letzten GCD kamen am 18.11.2026 zwei von drei Heilungen zu spät (*Vorlauf des Auffüllens*).
-      *Messmittel (gebaut):* RSR schreibt jedes Fenster des Crucible (Name beginnt mit „XBM") beim ersten Öffnen je Lauf
-      mit seinen Werten in `DefenseTrace.log` („crucible window …"), also auch die Abrechnung am Ende samt LP-Punkten;
-      aus ihr lernt RSR die Steigung je Brett (Werte 11 und 12, „Alle Brettläufe in seinen Mitschnitten“, P7). Die Werte
-      liest RSR über Dalamuds `SafeMemory`: jeden Wert des Fensters einzeln, einen Text darunter Seite für Seite bis zum
-      Nullbyte. Ein unlesbarer Wert oder Text steht als „unreadable“ in der Zeile. Bei einem unlesbaren Wert oder einem
-      Typ, den das Spiel nicht kennt (`AtkValueType`), endet die Zeile dort; so erzeugt eine falsche Anzahl keine
-      endlose Zeile. Werte ohne Typ (`Undefined`) schreibt die Zeile nicht; jeder übrige trägt seine Nummer, und am Ende
-      steht, wie viele ohne Typ waren (A989). Grund: Die Brettwahl (`XBMStageDetailList`) hält 40.059 Werte, davon drei mit
-      Typ; ihre Zeilen machten 19,5 der 21,4 MB seiner Spur vom 28. und 29.11.2026 aus. Ungeprüft gelesen brachten
-      der Text (Fall A764) und das Feld der Werte (Fall A787) das Spiel zum Absturz, denn .NET kann eine
-      `AccessViolationException` nicht abfangen: am 13.11.2026 um 18:50 an einem Text, am
-      14.11.2026 um 11:21 beim Aufbau eines Crucible-Fensters nach „XBMPetParty“, auf Stand 57f3f5455 mit dem Fix aus
-      A764. Welcher Wert den zweiten Absturz auslöste, zeigt der Bericht nicht.
+      750 (Sparsamkeit) oder 1.000 (Sammelleidenschaft). Mit den gemessenen Steigungen übersteigt eine Heilung der
+      halben LP den Bonus: auf Brett 2 bei 2.577 LP 0,60 × 1.289 = 773 Punkte, mit den 250 rund 1.020; auf Brett 3 bei
+      rund 5.570 LP ohne Ausrüstung 0,238 × 2.785 = 663, mit den 250 rund 913, mehr als Sparsamkeit, weniger als
+      Sammelleidenschaft (meine Rechnung). Nicht die Rate 0,36 je LP aus seiner Abrechnung vom 14.11.2026 (Brett 2,
+      2.099 Rest-LP, 764 Punkte, A800) zählt: Sie ist der Durchschnitt samt der Kappung unter der Schwelle; für
+      zusätzliche LP zählt die Steigung (C270). Die Regel hält die Heilung bei erhaltenem Bonus zurück. *Offen, mit
+      Preis* (TODO, „Crucible: Heilung am Ende gegen einen erhaltenen Gegenstandsbonus nach der gelernten Steigung“):
+      Konstruktion: Im Vorlauf des Auffüllens geht die Heilung, wenn ihre Punkte nach der gelernten Steigung, mal der
+      Wahrscheinlichkeit, dass sie vor dem Ende ankommt, die Gegenstandsboni übersteigen, die ihr Gebrauch kostet; ohne
+      gelernte Steigung bleibt sie liegen. Preis: Kommt sie zu spät, sind 750 oder 1.000 ohne Gegenwert verloren; im
+      letzten GCD kamen am 18.11.2026 zwei von drei Heilungen zu spät (*Vorlauf des Auffüllens*). *Messmittel (gebaut):*
+      RSR schreibt jedes Fenster des Crucible (Name beginnt mit „XBM") beim ersten Öffnen je Lauf mit seinen Werten in
+      `DefenseTrace.log` („crucible window …"), also auch die Abrechnung am Ende samt LP-Punkten; aus ihr lernt RSR die
+      Steigung je Brett (Werte 11 und 12, „Alle Brettläufe in seinen Mitschnitten“, P7). Die Werte liest RSR über
+      Dalamuds `SafeMemory`: jeden Wert des Fensters einzeln, einen Text darunter Seite für Seite bis zum Nullbyte. Ein
+      unlesbarer Wert oder Text steht als „unreadable“ in der Zeile. Bei einem unlesbaren Wert oder einem Typ, den das
+      Spiel nicht kennt (`AtkValueType`), endet die Zeile dort; so erzeugt eine falsche Anzahl keine endlose Zeile.
+      Werte ohne Typ (`Undefined`) schreibt die Zeile nicht; jeder übrige trägt seine Nummer, und am Ende steht, wie
+      viele ohne Typ waren (A989). Grund: Die Brettwahl (`XBMStageDetailList`) hält 40.059 Werte, davon drei mit Typ;
+      ihre Zeilen machten 19,5 der 21,4 MB seiner Spur vom 28. und 29.11.2026 aus. Grund der Prüfung: Ungeprüft gelesen
+      brachten ein Text und das Feld der Werte das Spiel zum Absturz, denn .NET kann eine `AccessViolationException`
+      nicht abfangen (am 13.11.2026 an einem Text, A764; am 14.11.2026 beim Aufbau eines Crucible-Fensters, A787).
     - *Unversehrte Bestien (gebaut):* Fällt der letzte Gegner des Endkampfs vor dem nächsten GCD, stehen alle übrigen
-      Begleiter des Kaders bei voller LP und fehlt dem Begleiter im Feld LP, geht der kleinste Heilgegenstand „to self or
-      familiar", der ihn auf 100 % bringt, an ihn – vor dem Auffüllen des Spielers, 1.000 vor 250. Die LP der übrigen
-      liest RSR wie für die Wahl zwischen den Kämpfen (K11, A585): was ein Begleiter zuletzt mit aus dem Kampf nahm,
-      solange der Agent den Kampf nicht übernommen hat, sonst den Agenten; ein gefallener zählt mit 0. Er geht, wo die
-      Punkte des Bonus (`XBMContent`) die Gegenstandsboni übersteigen, die der Gebrauch kostet: Sparsamkeit, solange sie
-      steht, und Sammelleidenschaft, solange zehn gehalten werden. Auf jedem Brett also gegen Sparsamkeit allein (1.000
-      gegen 750), nicht gegen beide (1.000 gegen 1.750). Crucible Ash heilt „self and nearby allies" und erreicht den
-      Begleiter beim Gegner nicht (A577); es zählt hier nicht. *Wahrscheinlichkeit:* Ohne Rast trägt jeder Begleiter,
-      der kämpfte, seine Verluste bis ans Ende (K11, gemessen 04.11.2026: 25 bis 60 % bei mehreren); der Fall tritt ein,
-      wenn außer dem Begleiter im Feld keiner LP verlor oder alle wieder voll sind. Wo er nicht eintritt, kostet die
-      Regel nichts. Steht Sparsamkeit, kostet sie dagegen 750, wenn die Heilung nach dem Ende ankommt; sie lohnt nur, wenn
-      sie mit mehr als 75 % Wahrscheinlichkeit ankommt (1.000 × p > 750), und im selben Fenster kam die Heilung des
-      Spielers in zwei von drei Läufen zu spät (*Vorlauf des Auffüllens*). *Offen, mit Preis* (TODO, „Crucible:
-      Unversehrte Bestien setzt Sparsamkeit ohne Ankunftswahrscheinlichkeit ein“): Konstruktion: Steht ein
-      Gegenstandsbonus, geht der Gegenstand an den Begleiter nur, wenn die Punkte des Bonus mal der gemessenen Quote, mit
-      der eine solche Heilung vor dem Ende ankam (aus der Abrechnung: Bonus 8 erhalten oder nicht), die Gegenstandsboni
-      übersteigen, und zum Zeitpunkt des Vorlaufs; ungemessen bleibt er liegen. Preis: Bis die Quote gemessen ist, fehlt
-      Unversehrte Bestien in jedem Lauf mit stehender Sparsamkeit (1.000 gegen sichere 750).
-    - *Gegenthesen:* (1) Ein Treffer nach dem Auffüllen senkt die LP wieder. Innerhalb des Vorlaufs ist das
-      möglich; dann fehlen die 250, die LP-Punkte bleiben höher als ohne die Heilung. (2) Die Restzeit-Vorhersage irrt:
-      Der Gegenstand geht zu früh (wie (1)) oder gar nicht – ohne Bonus auf dem Spiel ist er nach dem Ende wertlos, ein
+      Begleiter des Kaders bei voller LP und fehlt dem Begleiter im Feld LP, geht der kleinste Heilgegenstand
+      „to self or familiar", der ihn auf 100 % bringt, an ihn – vor dem Auffüllen des Spielers, 1.000 vor 250. Die LP
+      der übrigen liest RSR wie für die Wahl zwischen den Kämpfen (K11, A585): was ein Begleiter zuletzt mit aus dem
+      Kampf nahm, solange der Agent den Kampf nicht übernommen hat, sonst den Agenten; ein gefallener zählt mit 0. Er
+      geht, wo die Punkte des Bonus (`XBMContent`) die Gegenstandsboni übersteigen, die der Gebrauch kostet:
+      Sparsamkeit, solange sie steht, und Sammelleidenschaft, solange zehn gehalten werden. Er geht also, solange nur
+      Sparsamkeit auf dem Spiel steht (1.000 gegen 750), nicht, wenn dazu Sammelleidenschaft steht (1.000 gegen 1.750;
+      nicht auf Brett 1, das sie nicht vergibt). Crucible Ash heilt „self and nearby allies" und erreicht den Begleiter
+      beim Gegner nicht (A577); es zählt hier nicht. *Wahrscheinlichkeit:* Ohne Rast trägt jeder Begleiter, der kämpfte,
+      seine Verluste bis ans Ende (K11, gemessen 04.11.2026: 25 bis 60 % bei mehreren); der Fall tritt ein, wenn außer
+      dem Begleiter im Feld keiner LP verlor oder alle wieder voll sind. Wo er nicht eintritt, kostet die Regel nichts.
+      Steht Sparsamkeit, kostet sie dagegen 750, wenn die Heilung nach dem Ende ankommt; sie lohnt nur, wenn sie mit
+      mehr als 75 % Wahrscheinlichkeit ankommt (1.000 × p > 750), und im selben Fenster kam die Heilung des Spielers in
+      zwei von drei Läufen zu spät (*Vorlauf des Auffüllens*). *Offen, mit Preis* (TODO,
+      „Crucible: Unversehrte Bestien setzt Sparsamkeit ohne Ankunftswahrscheinlichkeit ein“): Konstruktion: Steht ein
+      Gegenstandsbonus, geht der Gegenstand an den Begleiter nur, wenn die Punkte des Bonus mal der gemessenen Quote,
+      mit der eine solche Heilung vor dem Ende ankam (aus der Abrechnung: Bonus 8 erhalten oder nicht), die
+      Gegenstandsboni übersteigen, und zum Zeitpunkt des Vorlaufs; ungemessen bleibt er liegen. Preis: Bis die Quote
+      gemessen ist, fehlt Unversehrte Bestien in jedem Lauf mit stehender Sparsamkeit (1.000 gegen sichere 750).
+    - *Gegenthesen:* (1) Ein Treffer nach dem Auffüllen senkt die LP wieder. Innerhalb des Vorlaufs ist das möglich;
+      dann fehlen die 250, die LP-Punkte bleiben höher als ohne die Heilung. (2) Die Restzeit-Vorhersage irrt: Der
+      Gegenstand geht zu früh (wie (1)) oder gar nicht – ohne Bonus auf dem Spiel ist er nach dem Ende wertlos, ein
       Verlust entsteht nicht, nur kein Gewinn; mit stehender Sparsamkeit kostet eine verspätete Heilung an den Begleiter
-      750 (*Unversehrte Bestien*). (3) Ausgeliefert, und nichts ändert sich: Kein Heilgegenstand ist am Ende
-      übrig, weil die übrige Heilung ihn vorher ohne Überheilung nahm. Die LP-Punkte sind dieselben (oben); nur die 250
-      fehlen, wenn kein Gegenstand bis 100 % übrig bleibt.
+      750 (*Unversehrte Bestien*). (3) Ausgeliefert, und nichts ändert sich: Kein Heilgegenstand ist am Ende übrig, weil
+      die übrige Heilung ihn vorher ohne Überheilung nahm. Die LP-Punkte sind dieselben (*Auffüllen*: Anfangs-LP plus
+      jede Heilung minus jeder Schaden); nur die 250 fehlen, wenn kein Gegenstand bis 100 % übrig bleibt.
   - *Merchant's Eye und Thief's Eye (A908):* „Doubles the territory tokens earned for the next enemy space cleared" und
     „Triples the loot drop rate for the next enemy space cleared", je 30 min (XBMItem 101 und 100, xivapi v2, 19.11.2026).
     Grund (Fall A908): Ohne Regel für beide lagen sie in fünf seiner acht Läufe vom 18.11.2026 am Ende ungenutzt.
@@ -1734,29 +1730,34 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
     (Magischer Schlag des Pisco-Dämonen-Ebenbilds, `DefenseTrace.log`).
   - *Gegenthese 2 – Er will die Punkte nicht:* Er nannte die Ausbeute selbst als Ziel; Sicherheit bleibt durch den Test
     gewahrt.
-  - *Gegenthese 3 (ausgeliefert, und nichts ändert sich):* Ohne gemessene Lasten (erster Lauf auf einem Brett) gilt der
-    Lauf als unbekannt, und jeder Gegenstand geht wie ohne den Bonus. Ab dem zweiten Lauf greift die Regel.
+  - *Gegenthese 3 (ausgeliefert, und nichts ändert sich):* Ist der Test unbekannt – der Endkampf auf dem Brett nie
+    gemessen oder noch kein Kampf gemessen, so im ersten Lauf auf einem Brett –, geht jeder Gegenstand wie ohne den
+    Bonus.
 - *K14 – Endkampf vorbereiten: Lager und Futter* (A631; seine Vorschläge vom 06.11.2026: „beim letzten rasten vor dem
   endgegnern im brett wäre eine empfehlung hilfreich, welche beiden begleiter man zum heilen auswählen sollte" und „beim
   händler für essen im brett sollte nahrung für die begleiter gegen endgegner brett empfohlen werden, welche nahrung für
   welchen begleiter. also drei stück"). *Im Kampf:* Wer an der letzten Campsite mitruht, kommt mit einem Anteil von
   30 % (zu zweit) mehr LP in den Endkampf; Futter gibt einem Begleiter bis zu +50 % maximale LP, −5 bis −35 % erlittenen
   Schaden (`XBMItem` 177 Onion Simular −5 %, 169 Black Scorpion Simular −35 %) oder weniger Verwundbarkeit. Ohne beides trägst du die Treffer des Endgegners, wenn seine Heiler fallen.
-  - *Der Weg aus den Blättern* (Daedalus c4a788f, `CrucibleRoute.cs`, am Client gelesen 31.10.2026 und an zwei Brettplänen
-    des Wikis Feld für Feld geprüft; Werkzeugquelle): `XBMContentStageEvent` hat je Brett eine Unterzeile je Feld, roh
-    gelesen Spalte 0 der Zug, 1 die Art (1 Start, 2 Gegner, 3 Elite, 4 Endgegner, 5 Laden, 6 Campsite, 7 Schatz, 8
-    Zufall), 2 ein Index – bei einem Kampf die Unterzeile von `XBMContentBattle` (0 der Endgegner), bei einem Zufallsfeld
-    die von `XBMContentRandomStageEvent`, deren Zeile in `XBMRandomStageEvent` nennt, was es werden kann (Art, Index).
-    `XBMContentStageEventMap` zeichnet das Brett: Zeilen mit Art größer 1 sind Wege von Feld zu Feld. Die Blätter tragen
-    keine Spaltennamen (EXDSchema ohne XBM-Schemas, 09.09.2026); RSR liest sie roh wie Daedalus. Brett 1: Zug 1 Gegner,
-    2 Gegner|Gegner, 3 Campsite|Schatz, 4 Gegner, 5 Schatz, 6 Elite, 7 Schatz|Campsite, 8 Laden, 9 Endgegner.
+  - *Der Weg aus den Blättern* (Daedalus c4a788f, `CrucibleRoute.cs`, am Client gelesen 31.10.2026 und an zwei
+    Brettplänen des Wikis Feld für Feld geprüft; Werkzeugquelle): `XBMContentStageEvent` hat je Brett eine Unterzeile je
+    Feld, roh gelesen Spalte 0 der Zug, 1 die Art (1 Start, 2 Gegner, 3 Elite, 4 Endgegner, 5 Laden, 6 Campsite, 7
+    Schatz, 8 Zufall), 2 ein Index – bei einem Kampf die Unterzeile von `XBMContentBattle` (0 der Endgegner), bei einem
+    Zufallsfeld die von `XBMContentRandomStageEvent`, deren Zeile in `XBMRandomStageEvent` nennt, was es werden kann
+    (Art, Index). `XBMContentStageEventMap` zeichnet das Brett: Zeilen mit Art größer 1 sind Wege von Feld zu Feld. Die
+    Blätter tragen keine sprechenden Spaltennamen: EXDSchema führt für `XBMContentStageEvent`, `XBMContentStageEventMap`
+    und `XBMRandomStageEvent` nur Platzhalter (`Unknown0` …) und für `XBMContentRandomStageEvent` nur den Verweis auf
+    `XBMRandomStageEvent` (Fassungen a1e24a0c und e773c41a, gelesen 18.12.2026); RSR liest sie roh wie Daedalus. Brett
+    1: Zug 1 Gegner, 2 Gegner|Gegner, 3 Campsite|Schatz, 4 Gegner, 5 Schatz, 6 Elite, 7 Schatz|Campsite, 8 Laden, 9
+    Endgegner.
   - *Wo du stehst:* Das Spiel führt das Feld nirgends (ClientStructs 0adb2e5: weder Agent noch Direktor; Daedalus
     bestimmt es aus der Position auf dem Brettplan). RSR kennt den letzten Kampf: Das Hornfenster nennt ihn
-    (`XBMBattleDetail`-Zeile), und die ist auf genau einem Feld. Das widerlegt Gegenthese 3 von K11, soweit sie den
-    letzten Kampf betrifft.
-  - *Letzte Campsite:* Eine Campsite ist die letzte, wenn vom letzten Kampf aus keine weitere – auch kein Zufallsfeld, das
-    eine werden kann – erst nach einem weiteren Kampf erreichbar ist. Ohne lesbaren Plan (keine Wegzeilen) gilt keine als
-    die letzte. Brett 1: die auf Zug 7; die auf Zug 3 nicht, weil nach dem Kampf auf Zug 4 noch eine kommen kann.
+    (`XBMBattleDetail`-Zeile), und die ist auf genau einem Feld.
+  - *Letzte Campsite:* Eine Campsite ist die letzte, wenn vom letzten Kampf aus keine weitere – auch kein Zufallsfeld,
+    das eine werden kann – erst nach einem weiteren Kampf erreichbar ist. Ohne lesbaren Plan (keine Wegzeilen) gilt
+    keine als die letzte. Brett 1: die auf Zug 7; die auf Zug 3 nicht, weil nach dem Kampf auf Zug 4 noch eine kommen
+    kann. *Gegenthese:* Ein Zufallsfeld wird keine Campsite, und die als „nicht letzte" gezeigte war doch die letzte.
+    Preis: Die Empfehlung fürs Ende fehlt dort, die Vorauswahl bleibt.
   - *Empfehlung an der Campsite:* Das Fenster „RSR - Crucible campsite" zeigt, wen RSR vorwählt und warum (K10: so
     viele, wie deine LP danach die Strecke bis zur nächsten Rast tragen, A661). An der letzten Campsite empfiehlt es
     dazu, wer für den Endkampf mitruhen soll:
@@ -1774,45 +1775,52 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
     auf das Futter, das er schon trägt (Wirkungen multipliziert wie bei Ausrüstung, meine Ableitung, unbelegt). Bei
     Gleichstand mehr Schaden („Damage Dealt", auch physisch oder magisch), dann das billigere. Ein Futter, das weder
     wirksame LP noch gezählten Schaden bringt, empfiehlt RSR nicht (Bananen-Simulakrum: Ätherausbruch und Schaden nach
-    kritischem Treffer, beides ungezählt); eines, das nur Schaden bringt, nach allen, die LP bringen, und mit diesem Grund.
-    Nie Futter, das sich selbst einen Zustand zufügt (Blood, Mucus, Black Scorpion Simular), wie bei Ausrüstung.
+    kritischem Treffer, beides ungezählt); eines, das nur Schaden bringt, nach allen, die LP bringen, und mit diesem
+    Grund. Nie Futter, das sich selbst einen Zustand zufügt (Blood, Mucus, Black Scorpion Simular), wie bei Ausrüstung.
     *Futterplätze (sein Hinweis vom 07.11.2026: „mehr verfüttern als felder da sind, ist nicht möglich"):* Jeder
     Begleiter frisst höchstens so viel Futter, wie er Plätze hat – in seinem Fenster Adaman-Taimai, Drakon und Kaktor je
     zwei, Geist fünf. Das Begleiterfenster (`XBMPetParty`) führt je Begleiter, wie viele er trägt und tragen kann, und
     welche (ECommons `FedCurrent`, `FedMax`, `FedItems`, Werte 72, 73 und ab 7 einer Zeile, Werkzeugquelle; Daedalus
     2644cbe liest 72 an derselben Stelle). RSR merkt sich das je Begleiter, sooft das Fenster steht – am Hornfenster vor
     jedem Kampf, an der Campsite, beim Füttern –, für diesen Lauf (A662: Ein neuer Lauf auf demselben Brett ist dasselbe
-    Gebiet; je Gebiet gemerkt, erbte er die Plätze und die Ausrüstung des vorigen, bis das Fenster wieder stand). Ein Begleiter frisst dasselbe Futter nicht zweimal: Das Spiel lehnt
-    eine Wiederholung ab (LazyCrucible, dajoey/lalalazy cb5bf32, `DESIGN.md` §2: in ihren aufgezeichneten Futterfenstern
-    war jede Ablehnung eine Wiederholung; Werkzeugquelle) – RSR empfiehlt keinem Begleiter ein Futter, das er schon trägt
-    oder das ihm die Liste schon zuteilt (A679). Empfohlen wird nur für einen freien Platz, Stück für Stück (A662): das Paar aus Futter und Begleiter, das
-    einem Heiler oder Schützer des Plans am meisten bringt, dann das, das einem der übrigen am meisten bringt, so weit die
-    Marken nach der Kaufliste reichen; darüber hinaus mit Vermerk. Die Liste nennt die Reihenfolge, und beim Füttern
-    nennt RSR für das Futter in der Hand nach derselben Regel den Empfänger – wer der Liste folgt, bekommt dort dieselben
-    Namen. Den Begleiter nennt das Fenster mit seinen LP, wie das Begleiterfenster sie zeigt („Kolibri 374/487"), nicht
-    nur mit einem Anteil. Hat RSR das Fenster in diesem Lauf noch nicht gesehen, oder liest es keinen Höchstwert,
-    gilt je Begleiter ein Platz, und das Fenster sagt es. *Warum Stück für Stück (A662):* Verteilte die Liste
-    reihum (je Begleiter einer, Heiler zuerst, dann die zweiten Plätze) und nannte das Füttern den mit dem größten
-    Gewinn, waren es zwei Regeln (Fall A662). In seinem Laden auf Zug 8 (07.11.2026) stand in der Liste Meerengel für
-    den Goobbue und Champignon für
-    den Kolibri; nach dem Meerengel nannte das Füttern für den Champignon den Goobbue. Reihum hing zudem an der
-    Kaufreihenfolge: Wer erst den Meerengel fütterte, bekam für den Champignon wieder den ersten in der Runde. Stück für
-    Stück, Heiler zuerst, folgt dem Zweck des Futters (die Heiler des Endkampfs halten dich und die anderen) und gibt in
-    jeder Reihenfolge, die der Liste folgt, dieselben Empfänger. *Gegenthese:* Ein Schadensbegleiter auf wenig LP bekommt
-    nichts, solange einem Heiler ein Futter noch etwas bringt. Nicht widerlegt, Preis benannt: Schaden vor Sicherheit
-    tauscht seine Vorgabe nicht; sein Futter kommt, sobald die Heiler nichts mehr gewinnen oder keinen Platz haben. Grund
-    der Plätze: Ohne sie empfiehlt RSR jedem Begleiter eins, ohne seine
-    Plätze zu kennen, und nimmt das erste passende Angebot auch ohne Gewinn – so kam ein Bananen-Simulakrum für Drakon, der beide
-    Plätze belegt hatte, mit „effective HP rises 0 %"; „heals or protects" vor dem Grund war die Rolle des Begleiters
-    und las sich als Wirkung des Futters.
-    *Seine Lage (07.11.2026, Laden auf Zug 8 von Brett 1, danach der Endgegner):* Plan Adaman-Taimai, Drakon, Kaktor.
-    Toast für Adaman-Taimai, Porcinipilz für Drakon (dazu ein Eier-Simulakrum von vorher), Frischkäse für Kaktor (dazu
-    Beeren) – danach waren Drakon und Kaktor voll, Honig füllte Adaman-Taimais zweiten Platz. Richtig wäre danach:
-    kein Futter mehr, weil kein Platz frei ist.
-    Ob eine Campsite danach noch kommen kann, steht dabei: Ruht ein Gefütterter dort, verliert er das Futter („Familiars
-    that rest will lose current effects of feed"); Lily Simular hält es. Gekauft und gefüttert wird von Hand. Namen von
-    Futter und Begleitern zeigt das Fenster in der Sprache des Clients (Blatt `XBMItem`; der Begleiter, wie ihn das
-    Begleiterfenster nennt), sonst englisch.
+    Gebiet; je Gebiet gemerkt, erbte er die Plätze und die Ausrüstung des vorigen, bis das Fenster wieder stand). Ein
+    Begleiter frisst dasselbe Futter nicht zweimal: Das Spiel lehnt eine Wiederholung ab (LazyCrucible, dajoey/lalalazy
+    cb5bf32, `DESIGN.md` §2: in ihren aufgezeichneten Futterfenstern war jede Ablehnung eine Wiederholung;
+    Werkzeugquelle) – RSR empfiehlt keinem Begleiter ein Futter, das er schon trägt oder das ihm die Liste schon zuteilt
+    (A679). Empfohlen wird nur für einen freien Platz, Stück für Stück (A662): das Paar aus Futter und Begleiter, das
+    einem Heiler oder Schützer des Plans am meisten bringt, dann das, das einem der übrigen am meisten bringt, so weit
+    die Marken nach der Kaufliste reichen; darüber hinaus mit Vermerk. Die Liste nennt die Reihenfolge, und beim Füttern
+    nennt RSR für das Futter in der Hand nach derselben Regel den Empfänger – wer der Liste folgt, bekommt dort
+    dieselben Namen. Den Begleiter nennt das Fenster mit seinen LP, wie das Begleiterfenster sie zeigt
+    („Kolibri 374/487"), nicht nur mit einem Anteil. Hat RSR das Fenster in diesem Lauf noch nicht gesehen, oder liest
+    es keinen Höchstwert, gilt je Begleiter ein Platz, und das Fenster sagt es. *Warum Stück für Stück (A662):*
+    Verteilte die Liste reihum (je Begleiter einer, Heiler zuerst, dann die zweiten Plätze) und nannte das Füttern den
+    mit dem größten Gewinn, waren es zwei Regeln (Fall A662). In seinem Laden auf Zug 8 (07.11.2026) stand in der Liste
+    Meerengel für den Goobbue und Champignon für den Kolibri; nach dem Meerengel nannte das Füttern für den Champignon
+    den Goobbue. Reihum hing zudem an der Kaufreihenfolge: Wer erst den Meerengel fütterte, bekam für den Champignon
+    wieder den ersten in der Runde. Stück für Stück, Heiler zuerst, folgt dem Zweck des Futters (die Heiler des
+    Endkampfs halten dich und die anderen) und gibt in jeder Reihenfolge, die der Liste folgt, dieselben Empfänger.
+    *Gegenthese:* Ein Schadensbegleiter auf wenig LP bekommt nichts, solange einem Heiler ein Futter noch etwas bringt.
+    Nicht widerlegt, Preis benannt: Schaden vor Sicherheit tauscht seine Vorgabe nicht; sein Futter kommt, sobald die
+    Heiler nichts mehr gewinnen oder keinen Platz haben. Grund der Plätze: Ohne sie empfiehlt RSR jedem Begleiter eins,
+    ohne seine Plätze zu kennen, und nimmt das erste passende Angebot auch ohne Gewinn – so kam ein Bananen-Simulakrum
+    für Drakon, der beide Plätze belegt hatte, mit „effective HP rises 0 %"; dort stand „heals or protects" vor dem
+    Grund – die Rolle des Begleiters, die sich als Wirkung des Futters las. *Seine Lage (07.11.2026, Laden auf Zug 8 von
+    Brett 1, danach der Endgegner):* Plan Adaman-Taimai, Drakon, Kaktor. Toast für Adaman-Taimai, Porcinipilz für Drakon
+    (dazu ein Eier-Simulakrum von vorher), Frischkäse für Kaktor (dazu Beeren) – danach waren Drakon und Kaktor voll,
+    Honig füllte Adaman-Taimais zweiten Platz. Richtig wäre danach: kein Futter mehr, weil kein Platz frei ist. Ob eine
+    Campsite danach noch kommen kann, steht dabei: Ruht ein Gefütterter dort, verliert er das Futter
+    („Familiars that rest will lose current effects of feed"); Lily Simular hält es. Gekauft und gefüttert wird von
+    Hand. Namen von Futter und Begleitern zeigt das Fenster in der Sprache des Clients (Blatt `XBMItem`; der Begleiter,
+    wie ihn das Begleiterfenster nennt), sonst englisch. *Gegenthese (Futterplätze nach der Rast):* Ruht ein Gefütterter
+    an der Campsite und kommt der Laden ohne Kampf danach (Brett 1: Zug 7 Campsite, Zug 8 Laden), sieht RSR seine Plätze
+    noch belegt, bis das Fenster wieder steht. Nicht widerlegt, Preis benannt: Die Ladenliste empfiehlt ihm dann zu
+    wenig; beim Füttern liest RSR die Plätze neu und nennt ihn. RSR lässt einen Gefütterten nur mit Lilien- oder
+    Lassi-Simulakrum ruhen (K10, „Campsite“, *Futter an der Rast*); mit Lassi nur, wenn er danach mehr wirksame LP hat,
+    und dann endet sein Futter, und die Plätze sind frei. *Gegenthese (maximale LP):* „Maximum HP +X %" hebt die
+    aktuellen LP nicht mit; gerechnet wird ohne. Beleg: sein Mitschnitt vom 07.11.2026: Kaktor stand vor dem
+    Frischkäse-Simulakrum (+50 % maximale LP, 26 % beim Fressen) auf 550/550 und danach auf 763/823 – die LP bleiben,
+    die Heilung beim Fressen zählt auf das neue Maximum (550 + 26 % von 823 = 764).
   - *Beim Füttern:* Öffnet das Begleiterfenster zum Füttern (`AgentXBMPetParty` Modus 3 „buy feed", 4 „buy feed result",
     5 „feed detail", ClientStructs 0adb2e5; das Futter in `ReaderXBMPetParty.FeedItem`, ECommons 65be12d), nennt das
     Fenster, wem es zugedacht ist, nach den Plätzen, die das Fenster jetzt zeigt, mit der Regel der Liste: unter den
@@ -1824,115 +1832,112 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
   - *Verworfen:* (a) Am letzten Lager ohne Klick für die Begleiter rasten, auch wenn du nicht voll herauskommst – die
     Bilanz hängt an Endkampf-Lasten, die nur für dich gemessen sind; (b) Futter schon an jedem Laden – vor einer Campsite
     geht es verloren oder hält den Begleiter vom Rasten ab; (c) Futter nach Schaden zuerst – Sicherheit vor Schaden.
-  - *Der Plan des Endkampfs (A662; seine Meldung vom 07.11.2026: „ich sollte gobue füttern und dann wird sie nicht für
-    den kampf genommen. also war das futter verschwendet"):* Futter, Rast für den Endkampf und Reserve (K11) lesen einen
-    Plan; das Hornfenster des Endkampfs wählt die Hörner. Beides ist dieselbe Rechnung mit denselben Eingaben: LP
-    jetzt (K11, wie das Hornfenster sie liest), „übersteht den Einsatz", synchronisierter Rang, Futter. RSR rechnet den
-    Plan neu, sobald sich davon etwas ändert, außerhalb des Kampfes auf dem Brett, nicht nur am Hornfenster vor einem
-    anderen Kampf (nur mit „Set the battlehorns between fights", denn ohne sie wählt RSR die Hörner nicht).
-    „Übersteht den Einsatz" zählt im Plan mit den LP von jetzt erst, wenn keine Campsite mehr kommen kann: Davor zählen
-    alle als überstehend, weil eine Rast ihre LP noch hebt und der Plan sagt, wen sie heben soll (K11: ein knapper
-    Endkampf-Heiler ruht zuerst); danach sind die LP von jetzt die im Endkampf. Futter zählt in jeder Hornwahl auf dem Brett (K6): Ein Begleiter mit „Damage Dealt +x %", Hast oder
-    Kritrate bringt entsprechend mehr Schaden (Futterfaktor, K13 „Tempo"), einer mit „Damage Taken −x %" übersteht einen Einsatz, wenn seine LP über dem größten
-    Verlust je Einsatz mal dem verbleibenden Anteil liegen. Damit hebt Futter nur den Wert dessen, der es frisst: Ein
-    Plan, der ihn enthielt, bleibt der beste oder wird von einem anderen mit ihm geschlagen – das Futter geht nicht an
-    einen, den die Hornwahl danach liegen lässt. *Grund (Fall A662):* Stammt der Plan vom Hornfenster vor dem
-    Elitekampf – mit den LP von damals, ohne „übersteht den Einsatz" und ohne Futter – und wählt RSR am Endkampf mit den
-    LP danach, mit dieser Prüfung und wieder ohne Futter neu, laufen zwei Rechnungen. In seinem Lauf stand im Laden „Meerengel →
-    Goobbue, heals or protects in the final" und „Champignon → Kolibri"; gefüttert wurden der Goobbue, am Endkampf lagen
-    Karpfenkröte, Morbol und Kobalos auf den Hörnern. Welche der Abweichungen dort den Ausschlag gab, zeigt keine Spur
-    (keine Datei zu diesem Lauf); dass zwei Rechnungen mit verschiedenen Eingaben liefen, ist am Code belegt.
-    *Gegenthese (gleichauf):* Unter gleichem Schaden entscheidet am Hornfenster noch, wer schon auf einem Horn steht
-    („behalten", B5). Das ändert den Plan nur bei exakt gleichem Schaden, nach Heilern und „übersteht den Einsatz".
-    *Gegenthese (LP fallen nach dem Futter):* Auf Brett 1 liegt zwischen dem letzten Laden und dem Endkampf kein Kampf
-    (Zug 8 Laden, Zug 9 Endgegner); liegt auf einem Brett einer dazwischen, rechnet RSR den Plan danach neu, und das
-    Futter kann an einen gegangen sein, der dort fiel – derselbe Preis wie jede Vorbereitung vor einem Kampf. *Gegenthese Futterplätze:* Ruht ein
-    Gefütterter an der Campsite und kommt der Laden ohne Kampf danach (Brett 1: Zug 7 Campsite, Zug 8 Laden), sieht RSR
-    seine Plätze noch belegt, bis das Fenster wieder steht. Nicht widerlegt, Preis benannt: Die Ladenliste empfiehlt ihm
-    dann zu wenig; beim Füttern liest RSR die Plätze neu und nennt ihn. RSR selbst lässt keinen Gefütterten ruhen
-    (K10, „Campsite"). *Gegenthese 2:* Ein Zufallsfeld wird
-    keine Campsite, und die als „nicht letzte" gezeigte war doch die letzte. Preis: Die Empfehlung fürs Ende fehlt dort,
-    die Vorauswahl bleibt. *Gegenthese 3:* „Maximum HP +X %" hebt die aktuellen LP nicht mit; gerechnet wird ohne.
-    Beleg: sein Mitschnitt vom 07.11.2026: Kaktor stand vor dem Frischkäse-Simulakrum (+50 % maximale LP,
-    26 % beim Fressen) auf 550/550 und danach auf 763/823 – die LP bleiben, die Heilung beim Fressen zählt auf das neue
-    Maximum (550 + 26 % von 823 = 764). *Ausgeliefert, und nichts ändert sich?* Ohne Hornfenster in diesem Lauf (kein letzter
-    Kampf bekannt) oder ohne Futter im Angebot.
+  - *Der Plan des Endkampfs (A662; seine Meldung vom 07.11.2026:
+    „ich sollte gobue füttern und dann wird sie nicht für den kampf genommen. also war das futter verschwendet"):*
+    Futter, Rast für den Endkampf und Reserve (K11) lesen einen Plan; das Hornfenster des Endkampfs wählt die Hörner.
+    Beides ist dieselbe Rechnung mit denselben Eingaben: LP jetzt (K11, wie das Hornfenster sie liest),
+    „übersteht den Einsatz", synchronisierter Rang, Futter. RSR rechnet den Plan neu, sobald sich davon etwas ändert,
+    außerhalb des Kampfes auf dem Brett, nicht nur am Hornfenster vor einem anderen Kampf (nur mit
+    „Set the battlehorns between fights", denn ohne sie wählt RSR die Hörner nicht). „Übersteht den Einsatz" zählt im
+    Plan mit den LP von jetzt erst, wenn keine Campsite mehr kommen kann: Davor zählen alle als überstehend, weil eine
+    Rast ihre LP noch hebt und der Plan sagt, wen sie heben soll (K11: ein knapper Endkampf-Heiler ruht zuerst); danach
+    sind die LP von jetzt die im Endkampf. Futter zählt in jeder Hornwahl auf dem Brett (K6): Ein Begleiter mit
+    „Damage Dealt +x %", Hast oder Kritrate bringt entsprechend mehr Schaden (Futterfaktor,
+    „Stufe 4: K6, Hörner im Hornfenster“; Tempo unter „Wirkungen außerhalb der Skala“, *Tempo, auf deinen Anteil am
+    Schaden des Teams*), einer mit „Damage Taken −x %" übersteht einen Einsatz, wenn seine LP über dem größten Verlust
+    je Einsatz mal dem verbleibenden Anteil liegen. Damit hebt Futter nur den Wert dessen, der es frisst: Ein Plan, der
+    ihn enthielt, bleibt der beste oder wird von einem anderen mit ihm geschlagen – das Futter geht nicht an einen, den
+    die Hornwahl danach liegen lässt. *Grund (Fall A662):* Stammt der Plan vom Hornfenster vor dem Elitekampf – mit den
+    LP von damals, ohne „übersteht den Einsatz" und ohne Futter – und wählt RSR am Endkampf mit den LP danach, mit
+    dieser Prüfung und wieder ohne Futter neu, laufen zwei Rechnungen. In seinem Lauf stand im Laden
+    „Meerengel → Goobbue, heals or protects in the final" und „Champignon → Kolibri"; gefüttert wurden der Goobbue, am
+    Endkampf lagen Karpfenkröte, Morbol und Kobalos auf den Hörnern. Welche der Abweichungen dort den Ausschlag gab,
+    zeigt keine Spur (keine Datei zu diesem Lauf); dass zwei Rechnungen mit verschiedenen Eingaben liefen, ist am Code
+    belegt. *Gegenthese (gleichauf):* Unter gleichem Schaden entscheidet am Hornfenster noch, wer schon auf einem Horn
+    steht („behalten", B5). Das ändert den Plan nur bei exakt gleichem Schaden, nach Heilern und
+    „übersteht den Einsatz". *Gegenthese (LP fallen nach dem Futter):* Auf Brett 1 liegt zwischen dem letzten Laden und
+    dem Endkampf kein Kampf (Zug 8 Laden, Zug 9 Endgegner); liegt auf einem Brett einer dazwischen, rechnet RSR den Plan
+    danach neu, und das Futter kann an einen gegangen sein, der dort fiel – derselbe Preis wie jede Vorbereitung vor
+    einem Kampf.    *Ausgeliefert, und nichts ändert sich?* Ohne Hornfenster in diesem Lauf (kein letzter Kampf bekannt)
+    oder ohne Futter im Angebot.
 
 - *K13 – Schatz* (A578; seine Meldung vom 05.11.2026: „bei den schätzen gibt es keine empfehlung, was zu wählen ist").
   *Mechanik:* Ein Schatzfeld bietet einen Gegenstand aus einem halbzufälligen Vorrat zur Wahl, keinen doppelt; mit einem
   Diebesmesser zwei (consolegameswiki, „Crucible of the Unbroken", 05.11.2026). Das Fenster `XBMContentsTreasure` führt
   bis zu vier Angebote als `XBMItem`-Zeile an den Feldwerten 6 + 5·i, gewählt wird mit dem Rückruf `[2, i]`, geschlossen
   mit `[0]`; nach einer Wahl mit Diebesmesser bleibt es offen (Daedalus 74659a6, `CrucibleAutoPilot.TakeTreasure` und
-  `CrucibleAutoPilotRules`, Feldnotiz 25.10.2026; Werkzeugquelle aus dem Spielbetrieb).
-  *Wahl:* dieselbe Rangfolge wie im Laden (K10, „Laden, gebaut“), mit Preis null und einer Wahl je Klick: ein zweites Leben, solange
-  keins gehalten wird; Schutz gegen einen Zustand des Bretts, der im Tod endet; das Ausrüstungsstück, das nach der Skala
-  des Ladens am meisten LP nach der Strecke lässt, bei Gleichstand die meisten effektiven LP; Schutz gegen die übrigen
+  `CrucibleAutoPilotRules`, Feldnotiz 25.10.2026; Werkzeugquelle aus dem Spielbetrieb). *Wahl:* dieselbe Rangfolge wie
+  im Laden (K10, „Laden, gebaut“), mit Preis null und einer Wahl je Klick. Ist ein Begleiter des Teams gefallen und hält
+  der Lauf kein Horn, nimmt der Schatz das Horn der Rückkehr vor jedem anderen Angebot (*Horn der Rückkehr*, Regel 2;
+  offen, mit Preis, TODO, „Crucible: Horn im Schatz vor einem zweiten Leben“). Sonst: ein zweites Leben, solange keins
+  gehalten wird; Schutz gegen einen Zustand des Bretts, der im Tod endet; das Ausrüstungsstück, das nach der Skala des
+  Ladens am meisten LP nach der Strecke lässt, bei Gleichstand die meisten effektiven LP; Schutz gegen die übrigen
   Zustände des Bretts; Heilgegenstände; schützende Gegenstände. Bringt kein Angebot Sicherheit, ein Gegenstand für
   Schaden oder Stärkung (K8 setzt sie im Endkampf ein), sonst Ausrüstung, die dir nicht schadet. Ausrüstung, die dir
   einen Zustand zufügt, nie. *Was gehalten wird:* die Gegenstände aus dem Inventar des Bretts; die Ausrüstung, wie sie
-  das zuletzt aufgefrischte Fenster des Bretts zeigt, das sie führt (A808, unten „Was du trägst"). Ein freier
-  Ausrüstungsplatz wird nur angenommen, solange im Lauf kein solches Fenster gelesen ist; listet es zehn von zehn, kommt
-  Ausrüstung nur über den Tausch (A1009, „Plätze über das Brett“).
-  *Fenster:* „RSR - Crucible treasure" mit der Empfehlung, dem Grund und einem Knopf „Take", der genau sie nimmt; ohne
-  Klick nimmt RSR nichts (wie Laden und Kader, Entscheidung C, A533). Einstellung „Recommend what to take from a
-  Crucible treasure or spoils" (auch für die Beute, K17, A892), ab Werk an.
-  *Eine Skala für Ausrüstung und Gegenstände (A656; seine Fragen vom 07.11.2026 zu einem Schatz mit
-  Ninja-Augenklappe, Mystischen Schuhen, Bestien-Pulver III und Flammenschild, empfohlen war das Pulver: „warum ein
-  verbrauchsgegenstand, warum kein permanentes item für alle noch anstehenden kämpfe? ist die auswahl korrekt? und
-  warum wurde die auswahl getroffen"; seine Vorgabe: „der grund der auswahl sollte im tooltip drin stehen"):* Nach
-  zweitem Leben und Schutz gegen einen tödlichen Zustand (oben, unverändert) zählt jedes Angebot in derselben Einheit:
-  LP-Anteile, die es dir über den Rest des Bretts bringt. Ausrüstung: der Schaden, den sie in den übrigen Kämpfen
-  verhindert (mittlere Last je Kampf, schwerste für Elite und Endgegner, Ausweichen nur gegen den physischen Teil),
-  dazu ihre Mehrheilung auf die gehaltenen Heilgegenstände („Increases HP recovery …" mal Vorrat). Heilgegenstand: seine
-  Heilung, mit der Mehrheilung deiner Ausrüstung, höchstens was du noch heilen kannst (K10, A659). Schützender Gegenstand
-  (A668): was er im schwersten gemessenen Kampf abfängt, solange er steht – die Minderung ihren Anteil am Schaden im besten
-  Fenster ihrer Dauer, die Reflexion den magischen Schaden darin, Blink die physischen Treffer in Folge, so viele wie
-  Stapel, innerhalb seiner Dauer. Die Treffer misst RSR wie die Last (Zeit, Schaden, Angriffsart, in diesem Gebiet, sonst
-  über alle Bretter seit dem Laden); ohne gemessene Treffer zählt der ganze Kampf. Dauer und Stapel liest RSR aus dem
-  Wirktext („Duration: 60s", „Grants five stacks of Blink"). *Paare:* Ausrüstung, die die Dauer eines Gegenstands
-  verlängert („When carrying an ice shield, duration increases to 90s"), zählt den Zuwachs auf die gehaltenen; ein
-  angebotener Gegenstand zählt mit der Dauer, die deine Ausrüstung ihm gibt. Ein Mittel, dessen Status einem gehaltenen
-  Gegenstand mehr gibt (Spirit of the Breathtaker: drei Blink mehr), zählt diesen Zuwachs. Trägst du eine Rote Schleife
-  oder wählt die Skala sie, heilt jedes Serum 50 % seines Ziels („When carrying a crimson ribbon, restores 50% …"): Es
-  zählt als Heilgegenstand, und die Schleife zählt die Heilung der gehaltenen Seren, beides höchstens was du noch heilen
-  kannst. Der Arzneibeutel („Procures one random beast potion upon resting at campsites", A669) zählt je Campsite, die
-  auf jedem Weg zum Endgegner liegt, den kleinsten Bestien-Trank (G1 bis G4: 10, 23, 36, 50 %, also 10 %), mit der
-  Mehrheilung deiner Ausrüstung, höchstens was du noch heilen kannst: Welcher kommt, ist Zufall, und eine Campsite auf
-  nur einem Weg ist nicht sicher – die Skala unterschätzt ihn eher. Eine Rauchbombe (A671) zählt wie im Laden (K10,
+  das zuletzt aufgefrischte Fenster des Bretts zeigt, das sie führt (A808; K10, „Laden, gebaut“, *Woher RSR weiß, was du
+  trägst*). Ein freier Ausrüstungsplatz wird nur angenommen, solange im Lauf kein solches Fenster gelesen ist; listet es
+  zehn von zehn, kommt Ausrüstung nur über den Tausch (A1009, „Plätze über das Brett“). *Fenster:*
+  „RSR - Crucible treasure" mit der Empfehlung, dem Grund und einem Knopf „Take", der genau sie nimmt; ohne Klick nimmt
+  RSR nichts (wie Laden und Kader, Entscheidung C, A533). Einstellung
+  „Recommend what to take from a Crucible treasure or spoils" (auch für die Beute, K17, A892), ab Werk an. *Eine Skala
+  für Ausrüstung und Gegenstände (A656; seine Fragen vom 07.11.2026 zu einem Schatz mit Ninja-Augenklappe, Mystischen
+  Schuhen, Bestien-Pulver III und Flammenschild, empfohlen war das Pulver:
+  „warum ein verbrauchsgegenstand, warum kein permanentes item für alle noch anstehenden kämpfe? ist die auswahl korrekt? und warum wurde die auswahl getroffen";
+  seine Vorgabe: „der grund der auswahl sollte im tooltip drin stehen"):* Nach zweitem Leben und Schutz gegen einen
+  tödlichen Zustand (*Wahl*) zählt jedes Angebot in derselben Einheit: LP-Anteile, die es dir über den Rest des Bretts
+  bringt. Ausrüstung: der Schaden, den sie in den übrigen Kämpfen verhindert (mittlere Last je Kampf, schwerste für
+  Elite und Endgegner, Ausweichen nur gegen den physischen Teil), dazu ihre Mehrheilung auf die gehaltenen
+  Heilgegenstände („Increases HP recovery …" mal Vorrat). Die übrigen Kämpfe sind die auf dem kürzesten Weg zum
+  Endgegner, der Endgegner eingeschlossen. Heilgegenstand: seine Heilung, mit der Mehrheilung deiner Ausrüstung,
+  höchstens was du noch heilen kannst (K10, A659). Schützender Gegenstand (A668): was er im schwersten gemessenen Kampf
+  abfängt, solange er steht – die Minderung ihren Anteil am Schaden im besten Fenster ihrer Dauer, die Reflexion den
+  magischen Schaden darin, Blink die physischen Treffer in Folge, so viele wie Stapel, innerhalb seiner Dauer. Die
+  Treffer misst RSR wie die Last (Zeit, Schaden, Angriffsart, in diesem Gebiet, sonst über alle Bretter seit dem Laden);
+  ohne gemessene Treffer zählt der ganze Kampf. Dauer und Stapel liest RSR aus dem Wirktext („Duration: 60s",
+  „Grants five stacks of Blink"). *Paare:* Ausrüstung, die die Dauer eines Gegenstands verlängert
+  („When carrying an ice shield, duration increases to 90s"), zählt den Zuwachs auf die gehaltenen; ein angebotener
+  Gegenstand zählt mit der Dauer, die deine Ausrüstung ihm gibt. Ein Mittel, dessen Status einem gehaltenen Gegenstand
+  mehr gibt (Spirit of the Breathtaker: drei Blink mehr), zählt diesen Zuwachs. Trägst du eine Rote Schleife oder wählt
+  die Skala sie, heilt jedes Serum 50 % seines Ziels („When carrying a crimson ribbon, restores 50% …"): Es zählt als
+  Heilgegenstand, und die Schleife zählt die Heilung der gehaltenen Seren, beides höchstens was du noch heilen kannst.
+  Der Arzneibeutel („Procures one random beast potion upon resting at campsites", A669) zählt je Campsite, die auf jedem
+  Weg zum Endgegner liegt, den kleinsten Bestien-Trank (G1 bis G4: 10, 23, 36, 50 %, also 10 %), mit der Mehrheilung
+  deiner Ausrüstung, höchstens was du noch heilen kannst: Welcher kommt, ist Zufall, und eine Campsite auf nur einem Weg
+  ist nicht sicher – die Skala unterschätzt ihn eher. Eine Rauchbombe (A671) zählt wie im Laden (K10,
   „Nur was K8 benutzt“) nur den Teil des Netto-Bedarfs des schwersten Wegs (`CarriesToFinal`), der über deine LP, die
   gehaltene Heilung und die Kämpfe hinausgeht, die gehaltene Bomben schon ersparen; das Feiglingsmesser seine
   Fluchtchance mal diesen Teil. Grund: Das Wegfenster empfiehlt die Flucht nur, wo der Weg mit Kampf nicht sicher ist
-  (K10, „Flucht“); ein Wert darüber hinaus zählte eine Wirkung, die nie eintritt. *Grund (A668):* Zählte ein Schutzgegenstand den ganzen schwersten Kampf: Auf Brett 1 dauerte ein Kampf
-  61 bis 148 s (15 Kämpfe am 07.11.2026, ACT-Mitschnitt); das beste 30-s-Fenster hielt 51 bis 100 % seines Schadens, im
-  Endkampf 55 %, das beste 60-s-Fenster im Endkampf 83 %, das 90-s-Fenster 92 %; die fünf stärksten Treffer in Folge 48
-  bis 100 %, im Endkampf 48 % (27 Treffer, 23 davon Auto-Angriffe; alle Werte über alle Angriffsarten, den magischen
-  Anteil trennt der Mitschnitt nicht). Ein Gegenstand von 30 s zählte im Endkampf fast doppelt und konnte einen
-  Heilgegenstand verdrängen, der mehr bringt. Eine gleichmäßige Verteilung (Dauer durch
-  Kampflänge, dort 20 bis 49 %) unterschätzt: Der Schaden ballt sich. *Gegenthese A668-1 (bestes Fenster):* K8 setzt
-  Schutz gegen einen angekündigten Treffer oder im Endkampf, solange ein Gegner dich angreift – nicht genau am Anfang des
-  besten Fensters. Nicht widerlegt; das beste Fenster ist eine obere Grenze, die Skala überschätzt Schutz weniger als
-  über den ganzen Kampf, nicht gar nicht – Preis benannt. *Gegenthese A668-2 (Schleife ohne Seren):* Seren, die erst ein späterer Laden
-  bringt, zählen beim Kauf der Schleife nicht. Nicht widerlegt; was ein Laden anbietet, steht nirgends. *Gegenthese
-  A668-3 (Messung der Sitzung):* Die Treffer gelten seit dem Laden von RSR; nach einem Neustart zählt bis zum ersten
-  Kampf der ganze Kampf. Widerlegt für die Skala: Ohne gemessenen Kampf gilt sie ohnehin nicht (Reihenfolge oben).
-  *Heiltranksammlung (A670):* Auto-potion stellt 40 % her, sobald deine LP unter 50 % fallen, und verfällt beim Auslösen
-  mit 50 % (unter Spirit of the Breathtaker 10 %); K8 setzt sie zu Beginn eines Bosskampfs, sie steht 150 s (mit
-  Diebesgewand 240 s). Die Skala zählt, was davon unter die Linie fällt: von dem, was du noch heilen kannst, der Teil, der
-  dich unter 50 % brächte, davon der Anteil des schwersten Kampfes in den ersten 150 s ab seinem ersten Treffer, und
-  davon der Erwartungswert der Auslösungen – die erste sicher, jede weitere mit der Chance, dass die vorige nicht verfiel,
-  jede höchstens, was dann noch fehlt. Alle Werte liest RSR aus dem Text. Das Diebesgewand zählt den Zuwachs der Dauer,
-  das Flinkheitsmittel den der Chance. *Beispiel (ohne Mehrheilung, der schwerste Kampf ganz in 150 s):* Fehlen dir bis
-  einschließlich des Endkampfs nach deinen Tränken noch
-  90 %, brächte dich das 40 % unter die Linie: Die erste Auslösung zählt 40 %. Fehlen 120 %: 40 % und mit 50 % weitere
-  30 %, zusammen 55 %; mit dem Flinkheitsmittel 67 %. Fehlen nur 40 %, zählt sie nichts – deine Tränke tragen dich, und
-  K8 setzt die Sammlung ohnehin erst gegen einen Boss. *Gegenthese A670-1 (gehaltene Sammlung):* Eine gehaltene Sammlung
-  zählt nicht in der Heilung, die du schon hältst; die Skala kann für dieselbe Not einen Trank dazu wählen. Nicht
-  widerlegt; ihr Wert hängt an derselben Not, die er deckt – Preis: ein Trank zu viel, nie einer zu wenig.
-  *Gegenthese A670-2 (Bosskampf kürzer):* Dauert der Bosskampf kürzer als 150 s, bringt das Diebesgewand nichts; das
-  zählt die Skala so, weil der Anteil nach 150 s dann 0 ist. Die
-  übrigen Kämpfe sind die auf dem kürzesten Weg zum Endgegner, der Endgegner eingeschlossen. Wie die Skala Block,
-  Aufsaugen und Status nach Ereignissen wiegt und was sie noch nicht wiegt, steht unter „Wirkungen außerhalb der Skala“.
-  Vor der ersten gemessenen Last zählt die Reihenfolge oben.
+  (K10, „Flucht“); ein Wert darüber hinaus zählte eine Wirkung, die nie eintritt. *Grund (A668):* Zählte ein
+  Schutzgegenstand den ganzen schwersten Kampf: Auf Brett 1 dauerte ein Kampf 61 bis 148 s (15 Kämpfe am 07.11.2026,
+  ACT-Mitschnitt); das beste 30-s-Fenster hielt 51 bis 100 % seines Schadens, im Endkampf 55 %, das beste 60-s-Fenster
+  im Endkampf 83 %, das 90-s-Fenster 92 %; die fünf stärksten Treffer in Folge 48 bis 100 %, im Endkampf 48 % (27
+  Treffer, 23 davon Auto-Angriffe; alle Werte über alle Angriffsarten, den magischen Anteil trennt der Mitschnitt
+  nicht). Ein Gegenstand von 30 s zählte im Endkampf fast doppelt und konnte einen Heilgegenstand verdrängen, der mehr
+  bringt. Eine gleichmäßige Verteilung (Dauer durch Kampflänge, dort 20 bis 49 %) unterschätzt: Der Schaden ballt sich.
+  *Gegenthese A668-1 (bestes Fenster):* K8 setzt Schutz gegen einen angekündigten Treffer oder im Endkampf, solange ein
+  Gegner dich angreift – nicht genau am Anfang des besten Fensters. Nicht widerlegt; das beste Fenster ist eine obere
+  Grenze, die Skala überschätzt Schutz weniger als über den ganzen Kampf, nicht gar nicht – Preis benannt. *Gegenthese
+  A668-2 (Schleife ohne Seren):* Seren, die erst ein späterer Laden bringt, zählen beim Kauf der Schleife nicht. Nicht
+  widerlegt; was ein Laden anbietet, steht nirgends. *Gegenthese A668-3 (Messung der Sitzung):* Die Treffer gelten seit
+  dem Laden von RSR; nach einem Neustart zählt bis zum ersten Kampf der ganze Kampf. Widerlegt für die Skala: Ohne
+  gemessenen Kampf gilt sie ohnehin nicht (Rangfolge unter *Wahl*). *Heiltranksammlung (A670):* Auto-potion stellt 40 %
+  her, sobald deine LP unter 50 % fallen, und verfällt beim Auslösen mit 50 % (unter Spirit of the Breathtaker 10 %); K8
+  setzt sie zu Beginn eines Bosskampfs, sie steht 150 s (mit Diebesgewand 240 s). Die Skala zählt, was davon unter die
+  Linie fällt: von dem, was du noch heilen kannst, der Teil, der dich unter 50 % brächte, davon der Anteil des
+  schwersten Kampfes in den ersten 150 s ab seinem ersten Treffer, und davon der Erwartungswert der Auslösungen – die
+  erste sicher, jede weitere mit der Chance, dass die vorige nicht verfiel, jede höchstens, was dann noch fehlt. Alle
+  Werte liest RSR aus dem Text. Das Diebesgewand zählt den Zuwachs der Dauer, das Flinkheitsmittel den der Chance.
+  *Beispiel (ohne Mehrheilung, der schwerste Kampf ganz in 150 s):* Fehlen dir bis einschließlich des Endkampfs nach
+  deinen Tränken noch 90 %, brächte dich das 40 % unter die Linie: Die erste Auslösung zählt 40 %. Fehlen 120 %: 40 %
+  und mit 50 % weitere 30 %, zusammen 55 %; mit dem Flinkheitsmittel 67 %. Fehlen nur 40 %, zählt sie nichts – deine
+  Tränke tragen dich, und K8 setzt die Sammlung ohnehin erst gegen einen Boss. *Gegenthese A670-1 (gehaltene Sammlung):*
+  Eine gehaltene Sammlung zählt nicht in der Heilung, die du schon hältst; die Skala kann für dieselbe Not einen Trank
+  dazu wählen. Nicht widerlegt; ihr Wert hängt an derselben Not, die er deckt – Preis: ein Trank zu viel, nie einer zu
+  wenig. *Gegenthese A670-2 (Bosskampf kürzer):* Dauert der Bosskampf kürzer als 150 s, bringt das Diebesgewand nichts;
+  das zählt die Skala so, weil der Anteil nach 150 s dann 0 ist.  Wie die Skala Block, Aufsaugen und Status nach
+  Ereignissen wiegt und was sie noch nicht wiegt, steht unter „Wirkungen außerhalb der Skala“. Vor der ersten gemessenen
+  Last zählt die Rangfolge unter *Wahl*.
 - *Horn der Rückkehr* (A1019; seine Frage vom 06.12.2026, „warum hatte ich beim endboss immer noch zwei
   verbrauchsgegenstände ‚horn der rückkehr‘ im inventar?“, und sein Auftrag „Horn im vollen Loop umsetzen“):
   - *Beleg:*
@@ -1941,8 +1946,8 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
     - Der Direktor nimmt es mit der Nummer des Begleiters (`InstanceContentCrucibleOfTheUnbroken.UseItem(slot, beastId)`,
       FFXIVClientStructs 296b9cb, 05.12.2026: „Only applicable for the ‚Blessed Horn‘ item, which must be used on an
       incapacitated pet“).
-    - Ein gefallener Begleiter fehlt für den Rest des Bretts, auch im Endkampf; das Lager heilt ihn nicht (oben,
-      „Campsite“).
+    - Ein gefallener Begleiter fehlt für den Rest des Bretts, auch im Endkampf; das Lager heilt ihn nicht (K10,
+      „Campsite“, *Mechanik*).
     - Ob die Wiederbelebung den Bonus „Keine Verluste“ zurückgibt, ist unbelegt; Punkte zählt RSR dafür nicht.
   - *Messung:* Stürze je Kampf, gezählt beim Ende jedes Einsatzes, in dem der Begleiter fiel (`CloseFamiliarUse`).
     Bis zu zehn eigenen Kämpfen gilt der Rückfall aus seinen Mitschnitten: 8 Stürze in 223 Kämpfen (11.11.–05.12.2026,
@@ -1964,16 +1969,17 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
          dauern länger.
     2. *Kauf und Schatz:* Ist ein Begleiter des Teams gefallen und hält der Lauf kein Horn, nimmt der Laden das Horn als
        erstes nach einem zweiten Leben, nicht, solange Geizhals steht und du den Weg trägst (K15); der Schatz vor jedem
-       anderen Angebot, ohne diesen Vorbehalt, weil er keine Marken kostet. K13 (*Wahl*) setzt im Schatz dagegen ein
-       zweites Leben, solange keins gehalten wird, vor alles. *Offen, mit Preis* (TODO, „Crucible: Horn im Schatz vor
-       einem zweiten Leben“): Konstruktion: im Schatz wie im Laden, als erstes nach einem zweiten Leben. Preis: Bietet
-       ein Schatz beides und hält der Lauf kein zweites Leben, kommt der Begleiter erst mit dem nächsten Horn zurück. Ein gefallener Begleiter fehlt in jedem weiteren Kampf; das Horn gibt ihn sicher zurück.
+       anderen Angebot, ohne diesen Vorbehalt, weil er keine Marken kostet. Gewollt ist im Schatz wie im Laden das Horn
+       als erstes nach einem zweiten Leben. *Offen, mit Preis* (TODO,
+       „Crucible: Horn im Schatz vor einem zweiten Leben“): Konstruktion: im Schatz wie im Laden, als erstes nach einem
+       zweiten Leben. Preis: Bietet ein Schatz beides und hält der Lauf kein zweites Leben, kommt der Begleiter erst mit
+       dem nächsten Horn zurück.
     3. *Halten und Verkaufen:* Gehalten wird das Horn, solange ein Begleiter gefallen ist oder vor dem Endkampf noch ein
-       Kampf liegt, in dem einer fallen kann. Im letzten Laden ohne gefallenen Begleiter kann es nichts mehr bewirken: Es
-       hat dann den Wert 0 und geht mit dem Vorrat (A1014), wenn ein Kauf seine 135 Marken oder seinen Platz braucht,
-       und sonst auch ohne Kauf, weil es im Endkampf nicht wirken kann (A1027, „Im letzten Laden und durch RSR selbst“).
-       Es bleibt, solange Sammelleidenschaft auf dem Spiel steht oder Sparsamkeit steht. Ein Stück, das im Endkampf
-       wirken kann, geht ohne Kauf nur für Talerregen (A1061).
+       Kampf liegt, in dem einer fallen kann. Im letzten Laden ohne gefallenen Begleiter kann es nichts mehr bewirken:
+       Es hat dann den Wert 0 und geht mit dem verkaufbaren Vorrat – den Stücken ohne Nutzen auf dem restlichen Weg
+       („Plätze über das Brett“, A1014) –, wenn ein Kauf seine 135 Marken oder seinen Platz braucht, und sonst auch ohne
+       Kauf, weil es im Endkampf nicht wirken kann (A1027, „Im letzten Laden und durch RSR selbst“). Es bleibt, solange
+       Sammelleidenschaft auf dem Spiel steht oder Sparsamkeit steht.
     4. Die Zeile nennt die gemessene Sturzrate und die Kämpfe bis zum Endkampf, also die erwarteten Stürze, oder dass
        keiner mehr möglich ist.
   - *SWOT:* Stärke: Ein gefallener Begleiter kämpft wieder, auch im Endkampf. Schwäche: Ein Horn hält einen Platz, bis
@@ -2903,9 +2909,10 @@ the fight where it does the most, all of them in the final fight (Crucible only)
   abwendet (K15, „Kein Gegenstand“): Heilung unter der Trankschwelle, Mittel gegen Gift und Blindheit, Schutz und
   Elementschutz gegen einen angekündigten Treffer, der dich unter die Trankschwelle brächte, Heilung und Schutz des
   Begleiters, der vor dem nächsten Webfenster fiele. Schaden, Stärkung und Heilung, die keiner mehr braucht, gehen dann
-  nicht, auch im Endkampf nicht; die Versicherungen ohne Gefahr (Sand der Zeit, Wiederaufstehen, Auto-Trank gegen einen
-  Endgegner) nur nach K15. Grund: Ein Gegenstand, der keine Gefahr abwendet, bringt weniger als der Bonus; seine Vorgabe
-  vom 14.11.2026 verlangt, immer sicher zu sein und die höchstmögliche Bonuszahl zu bekommen (A806).
+  nicht, auch im Endkampf nicht; die Versicherungen ohne Gefahr (Sand der Zeit, Bestien-Lebensfeder,
+  Bestien-Heiltranksammlung gegen einen Endgegner) nur nach K15. Grund: Ein Gegenstand, der keine Gefahr abwendet,
+  bringt weniger als der Bonus; seine Vorgabe vom 14.11.2026 verlangt, immer sicher zu sein und die höchstmögliche
+  Bonuszahl zu bekommen (A806).
   1. Im Kampf unter „Use HP potions below this HP": der Heilgegenstand, der dich mit dem kleinsten Wert wieder über die
      Linie hebt, sonst der größte; bei gleicher Heilung der Heiltrank vor dem Pulver. Dazu, auch über der Linie, die
      Heilung, die keiner mehr braucht (A664, „Über das Brett"); vor beidem gegen einen Boss das Bestien-Ausdauermittel,

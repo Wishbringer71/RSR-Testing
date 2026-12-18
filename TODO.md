@@ -725,22 +725,24 @@ Nächster Schritt: je Regel Optionen, SWOT im Kampf und die drei Hypothesen nach
 unbelegt sind, festlegen. Konzept 01, „Anforderungen und tragende Annahmen“; Konzept 02, „Ansturm der Tanks im Kampf“
 und „Pflege auf dem Tank im Pull“.
 
-### Konzept 21: Anforderungen und tragende Annahmen; Loop-Ertrag für K1 bis K8, K10 und K16 · N
+### Konzept 21: Anforderungen und tragende Annahmen; Loop-Ertrag für K1 bis K8, K10, K13, K14, K16 und das Horn · N
 
 Konzept 21 führt keinen Abschnitt „Anforderungen und tragende Annahmen“ (seine Vorgaben → Kriterium → Stelle → Beleg →
-Messweg); K9 hat seinen, K10 und K16 nicht, obwohl Rast, Kaufliste, Weg und Hornwahl in den Kampf eingreifen. Optionen
-mit Nullvariante fehlen für K1 bis K6, K8, die Campsite, den Laden und den Weg (K10) und K16, eine Falsifikation mit
-allen drei Hypothesen für K1, K4, K5, K6 und K8; die tragenden Annahmen von K10 stehen nur verstreut als unbelegt
-(Gesamtanteil der Rast auf den übrigen Brettern, Teilen eines ganz gefüllten Begleiters, der Höchstwert der Last
-unterschätzt den nächsten Lauf nicht). Im Kampf: Eine Regel, deren Alternativen nie gerechnet wurden, kann eine bessere
-übersehen, etwa ob ein Horn für spätere Gegner wartet oder ob ein Grimoire vor einem ungemeldeten Treffer geht. Nächster
-Schritt: nach dem Audit aller Teile von Konzept 21 den Abschnitt schreiben und je Regel Optionen, SWOT im Kampf und die
-drei Hypothesen nachtragen. Konzept 21.
+Messweg); K9 hat seinen, K10, K13, K14, K16 und das Horn der Rückkehr nicht, obwohl Rast, Kaufliste, Weg, Hornwahl,
+Futter und das Zurückholen eines Begleiters in den Kampf eingreifen; die Bonusregeln von K15 führen ihre Kriterien nur
+im Text. Optionen mit Nullvariante fehlen für K1 bis K6, K8, die Campsite, den Laden und den Weg (K10) und K16, eine
+Falsifikation mit allen drei Hypothesen für K1, K4, K5, K6 und K8; die tragenden Annahmen von K10 stehen nur verstreut
+als unbelegt (Gesamtanteil der Rast auf den übrigen Brettern, Teilen eines ganz gefüllten Begleiters, der Höchstwert der
+Last unterschätzt den nächsten Lauf nicht). Im Kampf: Eine Regel, deren Alternativen nie gerechnet wurden, kann eine
+bessere übersehen, etwa ob ein Horn für spätere Gegner wartet oder ob ein Grimoire vor einem ungemeldeten Treffer geht.
+Nächster Schritt: nach dem Audit aller Teile von Konzept 21 den Abschnitt schreiben und je Regel Optionen, SWOT im Kampf
+und die drei Hypothesen nachtragen. Konzept 21.
 
 ### Konzept 21: Strategien als Abschnitte gliedern · N
 
 Die Strategien K1 bis K17 stehen als Listenpunkte, K3 über rund 150 Zeilen; das Verhängnis des Taurus steht unter K3,
-obwohl es die Bewegung und den Laden betrifft, nicht die Zielwahl. K16 steht vor K15, und
+obwohl es die Bewegung und den Laden betrifft, nicht die Zielwahl. K16 steht vor K15; das Horn der Rückkehr steht
+zwischen K13 und „Wirkungen außerhalb der Skala“, das Messmittel der Heilung gegen den Bonus unter einer Heilregel; und
 „Gelernte Werte und der Rang der Begleiter“, den K7, K10, K15 und K16 lesen, steht ohne Nummer zwischen den Strategien.
 Im Kampf: keine Wirkung; wer eine Regel sucht, findet sie unter einem fremden Punkt nicht. Nächster Schritt: nach dem
 Audit aller Teile von Konzept 21 je Strategie eine Überschrift, Verweise nachziehen (`check_concept_refs.py`). Konzept
