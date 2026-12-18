@@ -36845,6 +36845,90 @@ Tabellen, je acht Zeilen, keine Folgezeile in einer Tabelle); danach der geände
   `check_md_tables.py`, `check_doc_references.py`, `check_concept_defaults.py`, `check_todo_open.py`), Darstellung mit
   cmark-gfm; kein Code gelesen.
 
+### A1168 · Audit je Konzept, Schritt 2: Konzept 24 (18.12.2026)
+
+Schritt 2 seines Auftrags vom 16.12.2026 zu Konzept 24 (Struktur, Kosten und Fehlertoleranz des Codes, Kommentare,
+Prüfmittel), ganz, am Stand ce8b6ad17 (A1167), ohne Code. Lesender Durchgang in zwei Teilen: Bericht T54 (Zeilen 1 bis
+661, B1 bis B19) und T55 (Zeilen 662 bis 1035, B1 bis B17); jeder Befund an Konzept 24, an den Konzepten 03, 11, 13 und
+20, an TODO.md, an CLAUDE.md, an `code.md` und `pruefmittel.md`, an `build.yaml` (Auslöser, Modellliste), an den
+Docstrings der 30 Modelle, am Archiv (A310, A323, A331, A373, A739, A740, A746, A749, A765, A795, A825, A827, A878,
+A882, A891, A971, A986, A1028, A1034, A1056, A1071 bis A1076, A1082, C254, C255) und an xivapi v2 (`language=de`)
+geprüft; die Darstellung mit cmark-gfm gemessen (zwei Tabellen, 24 Zeilen, keine Folgezeile in einer Tabelle); danach
+der geänderte Text gegengelesen.
+- *Mechanischer Durchgang:* Von 25 Hinweisen der Berichte (19 in T54, 6 in T55) sind sieben Befunde (T54: B1, B4, B6,
+  B14, B15; T55: B13). Nach dem Neuumbruch fand D3 drei englische Zitate, die bisher über Zeilenumbrüche standen:
+  „Writing Large, Responsive .NET Framework Apps“ (Titel des Artikels auf Microsoft Learn, über dessen Suche gelesen)
+  und „can and will break on a regular basis“ (nuspec von Microsoft.Net.Compilers.Toolset 5.13.0 auf api.nuget.org),
+  beide wörtlich geprüft und in `doc_quotes_foreign.json` eingetragen; das Beispiel einer Zuschreibung stand als
+  „on by default: the owner's rule“, der frühere Kommentar lautete „On by default - the owner's rule“ (A1051,
+  Selbsttest von `check_code_comments.py`); berichtigt.
+- *Hoch, eingearbeitet:* T54-B1 – „Entscheiden erst, wenn gedrückt werden kann“ erzählte den Loop in seiner
+  Reihenfolge und ließ die widerlegte Prämisse „keine Aktion verloren“ als Tatsache stehen; jetzt Entscheidung, Grund
+  (vier Leser und Zeitstempel), Anlass, Optionen, Messmittel und Falsifikation. T54-B2 – die Grenze der Startwerte
+  stand in drei Fassungen („kein Startwert wandert“ gegen „ein Startwert, der nichts Statisches liest und nicht gelesen
+  wird, ist an keine Datei gebunden“); jetzt eine unter *Grenze der Startwerte*. T54-B3 – „Regel, ohne Ausnahme“ für
+  die Fangstellen widersprach Konzept 03, „Dritte Invariante“, die zwei Ausnahmen mit Absicherung führt; 24 verweist
+  jetzt auf 03 samt Ausnahmen. T55-B1 – `refscan` stand als laufend für jede neue Fassung über das Prüfskript der
+  Abhängigkeiten, ist dort aber offen (TODO „refscan: läuft nur beim Upstream-Sync“); berichtigt.
+- *Mittel, eingearbeitet:* T54-B4 – „Stand der Codebasis“ trug die Basislinie vom 13.11.2026 als Stand; jetzt
+  „Ausgangsstand der Codebasis“ mit Basislinien-Satz (fünf Verweise in Konzept 03 nachgezogen). T54-B5 – „Der erste
+  Pull“ nannte nach der Bestätigung im Spiel (A765) Ursache und Falsifikation offen; jetzt Bestätigung zuerst, der
+  Befund im Perfekt. T54-B6 – „Fork-Code in eigenen Teildateien“ erzählte Runden; jetzt Regel, was in Upstreams Datei
+  bleibt, Grenze, Grund, Optionen (0) bis (2) mit Preis und Falsifikation, Umfang, Prüfmittel, Verworfenes. T54-B7 und
+  B8 – `ForgetTimeToKill` betrifft das Gruppenmitglied, die Schwelle für das Merken folgt Konzept 03, „Nicht umgestellt,
+  mit Grund“, mit Inhalt statt „bleibt A310“. T54-B9 – das „Offen“ der Hook-Regel steht als eigener Absatz nach der
+  geschlossenen Regel. T54-B10 und T55-B5 – neue Leitfrage mit Fehlertoleranz, Kommentaren und Prüfmitteln, im Index
+  und in Konzept 20 nachgezogen. T54-B11 – neuer Abschnitt „Anforderungen und tragende Annahmen“ (K1 bis K15, fünf
+  tragende Annahmen mit Messweg). T55-B2 – der Build in Visual Studio steht als unbelegt mit TODO „Generator unter
+  Visual Studio 2026: Build mit RoslynVersion 5.13 unbelegt“. T55-B3 – die Schalterproben vergleichen anders als die
+  Modelle ohne Vorstand nicht gegen die Merge-Basis; so steht es jetzt. T55-B4 – die Bedrohung der Modelle nennt die
+  beiden TODO-Einträge mit Titel; gemessen ist, dass keines der 30 Modelle C# liest und fünf eine Regel des Plugins von
+  Hand nachbilden (`searing_light_coverage`, `machinist_balance_model`, `samurai_balance_model`, `monk_balance_model`,
+  `smn_phase_potency`, gezählt 18.12.2026); `smn_phase_potency` fehlte im TODO-Eintrag, der jetzt „Die Modelle von
+  Maschinist, Samurai, Monk und Beschwörer bilden ihre Rotation von Hand nach“ heißt.
+- *Niedrig, eingearbeitet:* T54-B12 und B17 – Status- und Cast-Lesung stehen unter „Fehlertoleranz“, *Ausnahmen beim
+  Lesen einer Figur*, „Eine Suche“ verweist dorthin. T54-B13 – Speicher und Analyzer-Ausnahmen je einmal, *Bleibt* nennt
+  `PvPGuardStatuses` und `GuardWastedStatuses`. T54-B14 – Fassungsgeschichte („schärfer gefasst“, „C204 widerruft A795“,
+  „Nachbefund … jetzt“, „keine Fork-Zeile mehr“) eingearbeitet. T54-B15 und T55-B14 – gezählte Zahlen datiert (zwölf
+  Schleifen 06.12.2026, A1028; 467 Zeilen 18.11.2026, A882) oder ersetzt („vier Aufrufstellen“ durch das, was das Modul
+  aufruft). T54-B16 und T55-B11 – Verweise mit vollem Titel (Konzept 13, „Die Werte und ihr Schutz“; CLAUDE.md,
+  „Definition of Ready: erst das vollständige Konzept, dann Code“); `FrameCacheMs` nennt Konzept 03 nicht, der Verweis
+  dorthin entfällt. T54-B18 – „goatcorp/Dalamud“, doppeltes A971, der ExceptionTrace-Absatz geteilt. T54-B19 – die
+  Ankündigung einer Neuerhebung der Analyzer ersetzt durch „gelten für den genannten Stand“. T55-B6 – die Anforderung an
+  das Gate (A986) ist ein eigener Abschnitt „Pre-Push-Gate: keine Prüfung schreibt in das pushende Repository“. T55-B7 –
+  CLAUDE.md, „Bevor ich committe und pushe“, nennt das Wiedereröffnen als Auslöser wie `build.yaml`. T55-B8 –
+  *Gewählt* der CI-Kosten nach Wirkung je Option. T55-B9 und B10 – Source Generator: *Gilt* zuerst, Optionen (0) und
+  (a) mit C254 und die dritte Falsifikation aus A1073 im Konzept. T55-B12 – der Grund, `refscan` nicht in jedem Lauf zu
+  starten, steht am Ort. T55-B13 – „seit dem 22.10.2026 (A331)“. T55-B15 – die Ausnahme `check_release_note` steht beim
+  Gate, nicht unter *Bedrohung*. T55-B16 – zwei belegte Arten von Windows-Fehlern, Pfade als keine. T55-B17 – der
+  Anlass der Remote-Branches sachlich statt als Ich-Bericht. Der Abschnitt „Wie es gemessen bleibt“ heißt „Prüfmittel:
+  was gemessen bleibt und was es kostet“.
+- *Regeldateien:* `pruefmittel.md`, erster Punkt: Ein Modell läuft, wenn sich sein Code oder ein lokal importiertes
+  Modul ändert, Kommentare und Docstrings ausgenommen (A1056); der Punkt nannte noch „wenn sich sein Skript ändert“.
+  CLAUDE.md, „Bevor ich committe und pushe“: „Wiedereröffnen“ ergänzt. Beide nach `regeldateien.md` gegen die übrigen
+  Regeldateien geprüft (keine zweite Stelle zu Modellauslösern oder Auslösern von `build.yaml`, `check_rule_files.py`
+  grün). `code.md`, „Struktur und Kosten“, bleibt unverändert: Es nennt, was in Upstreams Datei bleiben darf, und das
+  widerspricht der vereinheitlichten Grenze der Startwerte nicht.
+- *Bewusst doppelt:* Die Regel „Status nur über `StatusHelper`“ steht in Konzept 03 als Laufzeitregel des Frames und in
+  24 als Fehlerweg; 24 verweist für die Regel auf 03.
+- *Widerlegt:* Konzept 24 sagte, ein Modell lese im Modus „plugin“ C#; gemessen liest keines C#.
+- *Namen:* Thok ast Thok (PlaceName 2081), Turm von Babil (3923, 4118), Ahriman-Ebenbild und Königs-Ahriman-Ebenbild
+  (BNpcName 14548, 14688) an xivapi de bestätigt; Kreszentia ist seine Angabe.
+- *Kommentarverweise:* keine betroffen; `check_concept_refs.py` 0 falsch nach den Umbenennungen.
+- *Für Schritt 3 vorgemerkt:* die 33 gewanderten Startwerte und `DataCenter.FrameCacheMs` im Code; ob
+  `check_hook_guards` `self->Feld` zulässt; ob die Instanzfelder bleiben; „Behoben wie in den drei Suchen daneben“ gegen
+  eine Suche `Walk`.
+- *Eigene Fehler:* Das erste Bearbeitungsskript hätte Absätze ohne Leerzeile, einen Schnitt mit Leerzeichen am
+  Zeilenende und eine Ersetzung in Konzept 03 erzeugt, die an einem Zeilenumbruch nicht gegriffen hätte; vor dem Lauf
+  berichtigt. Die zeilenweise Neuumbrechung in Konzept 03 ließ Einzelwörter auf eigenen Zeilen; mit `wrapblock`
+  behoben. Der Umbruch setzte sechs lange Zitate auf eigene Zeilen über 120 Zeichen; mit trennbaren Zitaten neu
+  umbrochen, wortgleich. Ein Zeilenumbruch hatte „Temp-Verzeichnis“ als „Temp- Verzeichnis“ dargestellt (am
+  Ausgangsstand); berichtigt.
+- *Prüfgrad:* statisch, Prüfskripte (`check_doc_currency.py --strict` D2/D3/D5/D6 0, `check_concept_refs.py`,
+  `check_concept_links.py`, `check_concept_identifiers.py --strict`, `check_concept_structure.py --strict`,
+  `check_md_tables.py`, `check_doc_references.py`, `check_concept_defaults.py`, `check_todo_open.py`,
+  `check_rule_files.py`), Darstellung mit cmark-gfm; kein Code gelesen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

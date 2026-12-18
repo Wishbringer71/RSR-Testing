@@ -46,15 +46,15 @@ Zwei Achsen, und jede Regel steht an genau einer Stelle:
     allein der Index (`README.md`, „Inhalte").
 - **Übrige Konzepte** nach ihrer Frage, ohne Ebene: `04` (Umbau), `05` und `14` (Aktionsabdeckung, Abhängigkeiten,
   Abgleich mit The Balance), `06` (Archiv), `10` (Barriere des Dunkelritters), `12` (Searing Light), `15` und `16`
-  (fremde Werkzeuge), `17` (Maschinist), `18` (Einstellungen), `19` (Audit), `20` (diese Ordnung), `24` (Struktur und
-  Kosten des Codes), `26` (Charakterwerte und Materia). `10`, `12` und `17` sind Einzelfragen je eines Jobs; nach der
-  Regel „steht beim Job“ gehörten sie in `01`. Sie bleiben für sich, weil `01` beim Job auf sie verweist und der
-  Gegenstand so an einer Stelle steht; ein Umzug in `01` verschöbe nur die Verweise in Code, Konzepten und TODO, ohne
-  dass ein Leser sie leichter fände. Ein neues Konzept dieser Art entsteht nicht (`.claude/rules/konzepte.md`,
-  „Konzepte“). Der Index führt sie in der Zeile „Job, die begrenzten eingeschlossen“. Die Aussetzregeln des Sanctus
-  stehen in `08` („Die Aussetzregeln des Sanctus (Weißmagier)“), weil sie seine Betäubung als Schutz der Gruppe gegen
-  andere Minderungen abwägen (The Blackest Night, verlangsamtes Rudel) und damit zur Kette der Antwort auf einen Treffer
-  gehören; `01` verweist beim Weißmagier darauf.
+  (fremde Werkzeuge), `17` (Maschinist), `18` (Einstellungen), `19` (Audit), `20` (diese Ordnung), `24` (Struktur,
+  Kosten und Fehlertoleranz des Codes, Kommentare, Prüfmittel), `26` (Charakterwerte und Materia). `10`, `12` und `17`
+  sind Einzelfragen je eines Jobs; nach der Regel „steht beim Job“ gehörten sie in `01`. Sie bleiben für sich, weil `01`
+  beim Job auf sie verweist und der Gegenstand so an einer Stelle steht; ein Umzug in `01` verschöbe nur die Verweise in
+  Code, Konzepten und TODO, ohne dass ein Leser sie leichter fände. Ein neues Konzept dieser Art entsteht nicht
+  (`.claude/rules/konzepte.md`, „Konzepte“). Der Index führt sie in der Zeile „Job, die begrenzten eingeschlossen“. Die
+  Aussetzregeln des Sanctus stehen in `08` („Die Aussetzregeln des Sanctus (Weißmagier)“), weil sie seine Betäubung als
+  Schutz der Gruppe gegen andere Minderungen abwägen (The Blackest Night, verlangsamtes Rudel) und damit zur Kette der
+  Antwort auf einen Treffer gehören; `01` verweist beim Weißmagier darauf.
 
 ## Wirkung im Kampf
 

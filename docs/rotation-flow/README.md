@@ -31,7 +31,7 @@ stünde hier ein zweites Mal und würde altern.
 | [`21-crucible.md`](21-crucible.md) | Wie spielt der Beastmaster die Bretter des Crucible – Kader, Hörner, Wege, Läden, Schätze, Lager, Gegenstände und den Endkampf? |
 | [`22-masked-carnivale.md`](22-masked-carnivale.md) | Mit welchem Set und welcher Wahl der Zauber geht der Blaumagier eine Stufe des Masked Carnivale an? |
 | [`23-deep-dungeons.md`](23-deep-dungeons.md) | Was tut RSR in den Tiefen Gewölben, das es nur dort gibt – Verwandlung, Pomander, Magicite, Demiklone und Weihrauch, dazu die Gegnerkontrolle: kein Gegner gezogen, der noch nicht kämpft, und Zusatzgegner im Schlaf? |
-| [`24-code-structure-and-cost.md`](24-code-structure-and-cost.md) | Wo kann der Code modularer, allgemeiner und sparsamer an Rechenzeit und Speicher werden, ohne dass sich im Kampf etwas verschlechtert – und woran wird das gemessen? |
+| [`24-code-structure-and-cost.md`](24-code-structure-and-cost.md) | Wo kann der Code modularer, allgemeiner, sparsamer an Rechenzeit und Speicher und robuster gegen eigene Fehler werden, ohne dass sich im Kampf etwas verschlechtert – woran wird das gemessen, und was halten und kosten die Prüfmittel des Repositorys (Build, Abhängigkeiten, CI, Sitzungsbrief, Prüferrunden)? |
 | [`25-pvp.md`](25-pvp.md) | Was tut RSR in PvP, wo PvP eigene Aktionen, eigene Zustände und andere Gegner hat, und wo holt es dort dasselbe Optimum heraus wie in PvE? |
 | [`26-character-stats.md`](26-character-stats.md) | Welcher Charakterwert bringt wann welchen Bonus, ab welchem Wert tritt erst wieder eine Verbesserung ein, und welche Materia gehört für den meisten Schaden in ein angelegtes Set? |
 

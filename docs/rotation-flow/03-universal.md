@@ -174,9 +174,10 @@ Spiels, hängt deshalb nicht an ihm:
 Jeder Frame rechnet die ganze Entscheidung neu: Ziele, Flags, die GCD-Kette und im Einschiebefenster die
 Fähigkeitenkette, je `CanUse` die Zielsuche über alle Kandidaten. Was ein Durchlauf kostet und welcher Schritt davon
 trägt, misst die Kostenzeile je Schritt nach jedem Kampf (A310); Messstand und Maßstab stehen in Konzept 24,
-„Stand der Codebasis“. Die Kostenzeile nennt auch die Zeit, die die Übersetzung neuer Methoden (JIT) im Spielthread
-kostete; RSR übersetzt den Kern beim Laden und jede Rotation bei ihrem Wechsel vorab auf einem Hintergrundthread
-(Konzept 24, „Der erste Pull: Übersetzung beim ersten Aufruf“ und „Der erste Aufbau der Rotationen eines Jobs“).
+„Ausgangsstand der Codebasis“. Die Kostenzeile nennt auch die Zeit, die die Übersetzung neuer Methoden (JIT) im
+Spielthread kostete; RSR übersetzt den Kern beim Laden und jede Rotation bei ihrem Wechsel vorab auf einem
+Hintergrundthread (Konzept 24, „Der erste Pull: Übersetzung beim ersten Aufruf“ und
+„Der erste Aufbau der Rotationen eines Jobs“).
 
 Drei Regeln halten die Kosten eines Frames unabhängig davon, wie oft eine Frage gestellt wird (A325):
 - **Keine Suche in der Objekttabelle pro Eintrag oder pro Lesen.** `SearchById` und `Status.SourceObject` laufen
@@ -199,8 +200,8 @@ Woher die Kosten kommen: Upstream prüft die Herkunft eines Status über die Obj
 Statusabfragen vervielfacht die Lesungen. Teuer ist, was bei jedem Lesen neu sucht, nicht die Zahl der Regeln (A325).
 Status liest jede Fork-Stelle über `StatusHelper.GetStatuses`, nicht über Dalamuds `StatusList`, die bei jedem Zugriff
 eine Liste und je Status ein Objekt anlegt – Speicherbereinigung im Spielthread, je Frame und Figur. Ausnahmen und
-Prüfmittel: Konzept 24, „Eine Suche, austauschbare Bedingungen“; was die Bereinigung kostet: Konzept 24, „Stand der
-Codebasis“.
+Prüfmittel: Konzept 24, „Eine Suche, austauschbare Bedingungen“; was die Bereinigung kostet: Konzept 24,
+„Ausgangsstand der Codebasis“.
 
 **Nicht umgestellt, mit Grund:**
 - *Die Erkennungsabfragen von `DataCenter` je Frame merken* (`IsHostileCastingAOE`, `AreaHitAnnounced` und
@@ -209,20 +210,20 @@ Codebasis“.
 - *`HostileTarget` je Frame merken:* Jedes Lesen sucht bis zu den Gegnerplätzen. Ein Merken je Bild (Schlüssel: das
   Bild, wie bei `GetTTK`) griffe nicht über die Frame-Grenze und wäre baubar; nicht umgestellt, weil die Kostenzeile die
   Suche nicht als eigenen Posten ausweist (die Rotationsentscheidung kostet im Mittel 0,25 ms je Durchlauf, Konzept 24,
-  „Stand der Codebasis“). Weist eine Messung sie als Posten aus, folgt das Merken je Bild. Ausgeschlossen bleibt nur
-  eine zeitbasierte Merkhilfe: Sie griffe über die Frame-Grenze, wovor die dritte Invariante warnt.
+  „Ausgangsstand der Codebasis“). Weist eine Messung sie als Posten aus, folgt das Merken je Bild. Ausgeschlossen bleibt
+  nur eine zeitbasierte Merkhilfe: Sie griffe über die Frame-Grenze, wovor die dritte Invariante warnt.
 - *Die Zielsuche je `CanUse`* (Upstreams Aufbau): ein Umbau des Kerns ohne Messung, welcher Teil trägt.
 
 **Der größte Posten war die Rotfärbung gesperrter Aktionen auf der Hotbar** (A334): 0,78 ms je Durchlauf, weil sie in
 jedem Bild die Aktionsliste der Rotation neu baute (`CustomRotation.AllActions` legt bei jedem Lesen eine neue Liste
 an). Seit Upstream 7.5.7.5 liest sie die einmal gebaute Liste (`RotationUpdater.CurrentRotationActions`) und kostet 0,04
-ms; der größte Posten ist seitdem die Rotationsentscheidung mit allen Sonderregeln (Konzept 24, „Stand der Codebasis“).
-Im Critical Engagement lagen die Spitzen vor diesem Umbau bei bis zu 70 ms (Protokolle 16. und 17.10.2026, A286, A299);
-eine Messung dort danach liegt nicht vor.
+ms; der größte Posten ist seitdem die Rotationsentscheidung mit allen Sonderregeln (Konzept 24,
+„Ausgangsstand der Codebasis“). Im Critical Engagement lagen die Spitzen vor diesem Umbau bei bis zu 70 ms (Protokolle
+16. und 17.10.2026, A286, A299); eine Messung dort danach liegt nicht vor.
 
 **Prüfgrad:** statisch am Code und an Dalamuds Quelltext (master, 17.10.2026); Compile im CI-Lauf; Kosten aus den
-Kostenzeilen seiner Protokolle (Konzept 24, „Stand der Codebasis“). Die Annahme über die Zahl der Effekte im Critical
-Engagement ist ein Schluss, nicht gemessen.
+Kostenzeilen seiner Protokolle (Konzept 24, „Ausgangsstand der Codebasis“). Die Annahme über die Zahl der Effekte im
+Critical Engagement ist ein Schluss, nicht gemessen.
 
 ### „Vom Spieler" heißt auch: von einem Objekt, das ihm gehörte
 

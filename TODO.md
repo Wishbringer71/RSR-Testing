@@ -2192,10 +2192,13 @@ Ordinalvertrag. `AutodutyUpdateState` dupliziert `UpdateState` und löst sich mi
 Swiftskin's Sting fehlt der Vorspann. *Auflösung:* Adressat Upstream; bewusst nicht gelöscht, weil offen ist, welche
 der beiden Stellen die beabsichtigte ist (A11). *Konzept:* 19.
 
-### Die Modelle von Maschinist, Samurai und Monk bilden ihre Rotation von Hand nach · R
+### Die Modelle von Maschinist, Samurai, Monk und Beschwörer bilden ihre Rotation von Hand nach · R
 *Kosten:* Ändert sich der Ruf der Königin oder die GCD-Folge in `MCH_Reborn`, die GCD-Folge oder der Meikyo-Zweig in
-`SAM_Reborn`, Perfect Balance, die Buffs oder die GCD-Folge in `MNK_Reborn`, rechnen `machinist_balance_model.py`,
-`samurai_balance_model.py` und `monk_balance_model.py` weiter die alte Regel, und die Konzepte 01 (MCH, SAM, MNK) und 14 („Maschinist“) nennen ihre Ergebnisse. *Auflösung:* jede solche Änderung trägt im selben Commit die Anpassung des Modells. *Konzept:* 01, 14.
+`SAM_Reborn`, Perfect Balance, die Buffs oder die GCD-Folge in `MNK_Reborn`, die Folge der Beschwörungen in `GeneralGCD`
+und `AttackAbility` von `SMN_Reborn`, rechnen `machinist_balance_model.py`, `samurai_balance_model.py`,
+`monk_balance_model.py` und `smn_phase_potency.py` weiter die alte Regel, und die Konzepte 01 (MCH, SAM, MNK, SMN), 12
+und 14 („Maschinist“) nennen ihre Ergebnisse. *Auflösung:* jede solche Änderung trägt im selben Commit die Anpassung des
+Modells. *Konzept:* 01, 12, 14, 24.
 
 ### Fork-Member in Dateien von Upstream · U
 Die Member in `fork_placement.json`, vor allem statische Felder mit Startwert und Einstellungen, die stehen bleiben müssen, dazu Structs, Interfaces und kleinere Dateien. *Kosten:* Ein Sync, der neben ihnen ändert, kann einen
@@ -2233,6 +2236,15 @@ Auflösung: Werte aus Wirkdauer und Abklingzeit ableiten oder als Ausnahme mit L
 Konzept 09, „Ohne Vorhersage: die Zeitregel“.
 
 ## Warten auf Daten oder Fremde
+
+### Generator unter Visual Studio 2026: Build mit RoslynVersion 5.13 unbelegt · N
+
+Ob sein Build in Visual Studio 2026 mit dem Compilerpaket den Generator lädt, ist nicht gemessen; lädt er ihn nicht,
+baut RSR bei ihm nicht, und er spielt einen älteren Stand.
+Ort: `Directory.Build.props` (`RoslynVersion`), `RotationSolver.csproj` (Compilerpaket).
+Auflösung: ein Build bei ihm ohne CS9057 – etwa die Kopfzeile eines `DefenseTrace.log` mit einem Build-Commit ab
+c17aa9fe4 –, oder ein Protokoll mit CS9057.
+Konzept 24, „Ein Source Generator, der nicht läuft“.
 
 ### Crucible: kein im selben Laden gekauftes Stück verkauft – am nächsten Upload prüfen · N
 
