@@ -2294,7 +2294,7 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
       sie in der ganzen Objekttabelle nach ihrer Basis; findet es sie nicht, hält es nichts, und die Spur nennt es.
       *Verworfen:* GluttonyCombos Schwelle „75 % LP" und Kegelbreite 60°: Zahlen, wo das Spiel einen Zustand (LP verloren)
       und die Geometrie (Halbebene) liefert. Aus dem Kegel gehen: Roulette bindet dich.
-    - *Versteinerter Zyklop, Medusa-Kampf:* allgemein, Konzept 03, „Ein Treffer tötet ihn".
+    - *Versteinerter Zyklop, Medusa-Kampf:* allgemein, Konzept 03, „1 · Ein Treffer tötet ihn“.
     - *Barbmole, Drachen-Kampf:* allgemein, Konzept 03, „Gegner mit Stacheln" (Needles Out).
     - *Nicht gebaut, mit Grund:* Loosefrox und Chewchum (Brett 2): BossModReborn schont Chewchum, solange Loosefrox lebt,
       Daedalus nennt sie in einem Kommentar ein Paar, das zusammen fallen muss; kein Blatt und kein Feldbeleg sagt, was

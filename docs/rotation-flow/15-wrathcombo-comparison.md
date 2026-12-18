@@ -35,25 +35,37 @@ sinn für rsr und bringt eine adaptierung was?" Ergebnis über die Commits bis 1
 
 **Übernommen, weil RSR dort auf etwas wartete, das nicht kommt (A169):**
 - **Maschinist:** Mit „Only use Wildfire on Boss targets" fällt Hypercharge über Heat auf einem Nicht-Boss wie ohne
-  Wildfire-Ausrichtung, sobald die Werkzeuge es zulassen, und nur, wenn die Kombo die Überhitzung überdauert
-  (Dauer aus dem Wirktext). WrathCombo macht es ebenso (WrathCombo: `ShouldUseHyperchargeST`). Grund: Ohne
-  diese Regel hielte RSR Heat dort für ein Wildfire zurück, das nie fällt; Hypercharge käme erst bei 100 Heat,
-  gegen Trash gäbe es weniger Überhitzungen, und Heat liefe über. Hypercharged aus Barrel Stabilizer (eine Überhitzung
-  ohne Heat) wartet dagegen auch gegen Trash auf Wildfire und fällt erst in der letzten Gelegenheit; offen mit Preis
-  (Konzept 14, „Rückfälle vor Ablauf, je Job“, Maschinist).
+  Wildfire-Ausrichtung, sobald die Werkzeuge es zulassen, und nur, wenn die Kombo die Überhitzung überdauert (Dauer aus
+  dem Wirktext). WrathCombo macht es ebenso (WrathCombo: `ShouldUseHyperchargeST`). Grund: Ohne diese Regel hielte RSR
+  Heat dort für ein Wildfire zurück, das nie fällt; Hypercharge käme erst bei 100 Heat, gegen Trash gäbe es weniger
+  Überhitzungen, und Heat liefe über. Hypercharged aus Barrel Stabilizer (eine Überhitzung ohne Heat) wartet dagegen
+  auch gegen Trash auf Wildfire und fällt erst in der letzten Gelegenheit; offen mit Preis (Konzept 01, MCH,
+  „Hypercharged fällt in der letzten Gelegenheit, wenn Wildfire ausbleibt“).
 
 **Schon vorhanden in RSR (kein Handlungsbedarf):**
 - Tankbuster- und Sammeltreffer-Erkennung über Zielmarkierungen (VFX): RSR hat sie, laut Kommentar
   nach WrathCombo gebaut; die Pfadlisten unterscheiden sich in einzelnen Einträgen (siehe Vorschläge).
 - Wiederbelebungsreihenfolge und Heiler-Vorrang (Konzept 11), Oath-Überlauf des Paladins
   (`WhenToSheltron`), Überlauf-Schutz von Lilien, Polyglot, Beast Gauge, Munition.
-- Samurai Meditate in der Pause (Konzept 14): WrathCombo verlangt zusätzlich einige Sekunden Stillstand.
+- Samurai Meditate in der Pause (Konzept 01, SAM, „Meditate in der Pause“): WrathCombo verlangt zusätzlich einige
+  Sekunden Stillstand.
 
-**Bestätigt Entscheidungen aus den Konzepten 09 und 14, umgesetzt:** Addersgall-Schutz des Weisen
-(WrathCombo: Druochole ab 3 Stapeln; A203). Shake It Off im Selbstheilungspfad nur ohne Damnation, Vengeance
-oder Bloodwhetting (A245); Thrill of Battle hält ihn anders als bei WrathCombo nicht auf, weil die Barriere an
-der erhöhten Maximalgesundheit bemessen wird (The Balance; Konzept 09, „Krieger: die übrige Abwehr"). Passage of
-Arms mit Kanal-Sperre, die bis zum Treffer hält, ab Werk an (A164, A250). Improvisation: Konzept 14, Tänzer.
+**Bestätigt Entscheidungen aus den Konzepten 01, 09 und 14, umgesetzt** (WrathCombo, Stand 10.10.2026):
+- *Addersgall (Weiser):* „Addersgall Protect" wirkt Druochole auf das Mitglied mit der niedrigsten Gesundheit (sonst auf
+  sich), sobald die Stapel eine Schwelle erreichen (ab Werk 3). RSR wirkt Druochole vor der vierten Ladung (A203;
+  Konzept 01, SGE, „Druochole vor der vierten Ladung Addersgall“).
+- *Shake It Off (Krieger):* im Selbstheilungspfad nur, wenn weder Thrill of Battle noch Damnation, Vengeance oder
+  Bloodwhetting liegt (`safeToShakeItOff`); im Pfad für angekündigten Gruppenschaden ohne diese Prüfung. Bestätigt die
+  Aufhebung auch von Vengeance auf niedriger Stufe. RSR wartet ebenso nur ohne Damnation, Vengeance oder Bloodwhetting
+  (A245); Thrill of Battle hält ihn anders als bei WrathCombo nicht auf, weil die Barriere an der erhöhten
+  Maximalgesundheit bemessen wird und The Balance (Basic Guide, 01.10.2026) die Aufhebung als Gewinn wertet (Konzept 09,
+  „Krieger: die übrige Abwehr").
+- *Passage of Arms (Paladin):* Die Option „Block Combos for Passage of Arms" (`PLD_BlockForWings`) hält alle Kombos,
+  solange der Kanal liegt, ohne Frage nach dem Treffer; beenden muss der Spieler. RSR hält bis zum Treffer, ab Werk an
+  (A164, A250; Konzept 01, PLD, „Passage of Arms hält bis zum angekündigten Treffer“).
+- *Improvisation (Tänzer):* als Füller außerhalb von Technical Finish, wenn mehr als zwei Verbündete in 8 Yalm stehen;
+  Improvised Finish nutzt WrathCombo nirgends. Es behandelt Improvisation also als kurzes Regen. RSR schließt den Tanz
+  sofort ab (Konzept 01, DNC, „Improvisation schließt sofort ab“).
 
 ## Vorschläge und ihr Stand
 
@@ -292,8 +304,9 @@ Raidwide und ausweichbare Fläche trennt die Form im Moment des Drückens, nicht
 
 ## V4: Meditate erst nach Stillstand
 
-**Nicht gebaut (A188);** das Pausenverhalten aus Konzept 14 bleibt. **These (WrathCombo):** Meditate erst nach
-einigen Sekunden Stillstand, damit es beim kurzen Anhalten zwischen zwei Bewegungen nicht abbricht.
+**Nicht gebaut (A188);** das Pausenverhalten aus Konzept 01, SAM, „Meditate in der Pause“, bleibt. **These
+(WrathCombo):** Meditate erst nach einigen Sekunden Stillstand, damit es beim kurzen Anhalten zwischen zwei Bewegungen
+nicht abbricht.
 
 Wirktext (Job-Guide, 28.09.2026): Meditate, 60 s Abklingzeit, „Gradually increases your Kenki Gauge", 15 s, im
 Kampf dazu bis zu 3 Stapel Meditation; außerhalb des Kampfs füllt es kein Kenki („Kenki Gauge not affected when used
@@ -318,8 +331,8 @@ Meditate lasts its entire duration".
   Meditate 50; ein Abbruch kostet höchstens die 50 Kenki einer weiteren Pause innerhalb der 60 s Abklingzeit. Eine
   Wartezeit kostet dagegen in jeder Pause, die kürzer ist als Wartezeit plus 15 s, je 3 s Wartezeit einen Takt, und
   Pausen unter der Wartezeit ganz.
-- **Läuft er im Kampf aus 25 y heraus,** ohne dass eine Pause ist, fällt Meditate beim ersten Stillstand und bricht
-  beim Zurücklaufen (Konzept 14, „Folgen, bewusst hingenommen").
+- **Läuft er im Kampf aus 25 y heraus,** ohne dass eine Pause ist, fällt Meditate beim ersten Stillstand und bricht beim
+  Zurücklaufen (Konzept 01, SAM, „Meditate in der Pause“, *Preis*).
 
 ## V6: Kerachole über Sacred Soil
 
@@ -346,8 +359,8 @@ Was eine Lösung beachten muss:
 - **Die Fläche deckt nicht dieselben Mitglieder.** Sacred Soil wirkt nur auf den, der darin steht; Kerachole auf
   alle in 30 y um den Weisen. Gemessen wird deshalb die Minderung auf den Mitgliedern, nicht die liegende Fläche.
 - **Das Zurückhalten kostet wenig.** Es verschiebt Regen und MP-Rückgabe von Kerachole um bis zu 15 s. Addersgall läuft
-  dabei nicht über: Bei drei Stapeln fällt Druochole vor dem nächsten (Konzept 14, „Rückfälle vor Ablauf, je Job“,
-  Weiser, Addersgall).
+  dabei nicht über: Bei drei Stapeln fällt Druochole vor dem nächsten (Konzept 01, SGE,
+  „Druochole vor der vierten Ladung Addersgall“).
 - **Es hängt nicht am Verhalten des Gelehrten.** Zurückgehaltenes Kerachole liegt sicher auf dem nächsten Treffer, gleich
   was der Gelehrte tut; von ihm hängt nur ab, ob dieser Treffer zusätzlich Sacred Soil bekommt. Die Entscheidung liest
   einen gemessenen Zustand.

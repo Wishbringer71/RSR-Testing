@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""The Samurai against The Balance: Higanbana, Meikyo Shisui and Sen in SAM_Reborn's single-target loop (concept 14,
-"Vergleich mit The Balance", A381).
+"""The Samurai against The Balance: Higanbana, Meikyo Shisui and Sen in SAM_Reborn's single-target loop (concept 01,
+"Meikyo Shisui und Higanbana", A381).
 
 Not a code scanner - a model calculator. The question: The Balance (Samurai Basic Guide, "Patch Applicable: 7.4", read
 26.10.2026) uses Meikyo Shisui in every 60-s window to put Higanbana up "right on time" - Iaijutsu does not use up a

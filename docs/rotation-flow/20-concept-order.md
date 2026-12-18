@@ -42,15 +42,15 @@ Zwei Achsen, und jede Regel steht an genau einer Stelle:
     sind Lagen einer allgemeinen Regel (etwa der Pull in `09`, die Tinktur in High-End-Inhalten in `03`); aus ihnen ein
     eigenes Konzept zu bauen, hieße die Regel zu teilen oder zu kopieren. Welche Abschnitte je Inhalt gelten, nennt
     allein der Index (`README.md`, „Inhalte").
-- **Übrige Konzepte** nach ihrer Frage, ohne Ebene: `04` (Umbau), `05` und `14` (Aktionsabdeckung, Abhängigkeiten), `06`
-  (Archiv), `10` (Barriere des Dunkelritters), `12` (Searing Light), `15` und `16` (fremde Werkzeuge), `17`
-  (Maschinist), `18` (Einstellungen), `19` (Audit), `20` (diese Ordnung), `24` (Struktur und Kosten des Codes), `26`
-  (Charakterwerte und Materia). `10`, `12` und `17` sind Einzelfragen je eines Jobs; nach der Regel „steht beim Job“
-  gehörten sie in `01`. Sie stehen für sich, weil sie vor dieser Ordnung entstanden sind und jede eine ganze
-  Entscheidung mit Optionen, Modell und Ausgeschlossenem trägt; der Index führt sie in der Zeile „Job“. Aus demselben
-  Grund stehen die Aussetzregeln des Sanctus in `08` („Die Aussetzregeln des Sanctus (Weißmagier)“): An ihnen entstanden
-  die Vorgaben dieses Konzepts, und sie tragen eine ganze Entscheidung samt Modell; `01` verweist beim Weißmagier
-  darauf.
+- **Übrige Konzepte** nach ihrer Frage, ohne Ebene: `04` (Umbau), `05` und `14` (Aktionsabdeckung, Abhängigkeiten,
+  Abgleich mit The Balance), `06` (Archiv), `10` (Barriere des Dunkelritters), `12` (Searing Light), `15` und `16`
+  (fremde Werkzeuge), `17` (Maschinist), `18` (Einstellungen), `19` (Audit), `20` (diese Ordnung), `24` (Struktur und
+  Kosten des Codes), `26` (Charakterwerte und Materia). `10`, `12` und `17` sind Einzelfragen je eines Jobs; nach der
+  Regel „steht beim Job“ gehörten sie in `01`. Sie stehen für sich, weil sie vor dieser Ordnung entstanden sind und jede
+  eine ganze Entscheidung mit Optionen, Modell und Ausgeschlossenem trägt; der Index führt sie in der Zeile „Job“. Aus
+  demselben Grund stehen die Aussetzregeln des Sanctus in `08` („Die Aussetzregeln des Sanctus (Weißmagier)“): An ihnen
+  entstanden die Vorgaben dieses Konzepts, und sie tragen eine ganze Entscheidung samt Modell; `01` verweist beim
+  Weißmagier darauf.
 
 ## Wirkung im Kampf
 
@@ -110,8 +110,11 @@ Achsen zeigt (beides gebaut, A648).
 ## Wie die Ordnung gehalten wird
 
 - Der Index (`README.md`) zeigt beide Achsen: Ebenen und Inhalte, je Inhalt die Abschnitte.
-- `check_concept_refs.py` hält jeden Code-Kommentar „concept NN, "Titel"" an einer Überschrift oder einem fetten
-  Absatztitel der Datei NN; ein umbenannter oder umgezogener Abschnitt bricht den Lauf.
+- `check_concept_refs.py` hält jeden Code-Kommentar „concept NN, "Titel"" (C#, Prüfskripte) und jeden Verweis
+  „Konzept NN, „Titel““ in den Dokumenten unter `docs/` und in `TODO.md` an einem Titel der Datei NN: einer Überschrift,
+  einem fetten oder kursiven Absatztitel; ein umbenannter oder umgezogener Abschnitt bricht den Lauf. Grund: Beim Umzug
+  der Regeln aus Konzept 14 an ihre Ebene (A1149) zeigten Verweise in Konzepten, TODO, Code und Skripten auf Abschnitte,
+  die dort nicht mehr standen; die Prüfung fand davon nur die zwei kleingeschriebenen im C#-Code.
 - Wohin eine neue Regel gehört, sagt `.claude/rules/konzepte.md` nach dieser Ordnung; ein neues Konzept steht im selben
   Zug im Index.
 - Die Inhaltskonzepte `21`, `22` und `23` entstanden durch Umzug aus `01` und `03`, `25` als eigenes Konzept; Erhebung

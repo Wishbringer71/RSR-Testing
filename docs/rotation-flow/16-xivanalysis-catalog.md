@@ -45,21 +45,22 @@ gewollt. Eine Lücke fand der Abgleich, sie ist geschlossen:
 
 **Beschwörer.** Aetherflow nicht verlieren: Fester und Necrotize fallen spätestens, wenn Energy Drain in so vielen
 Einwebungen bereitsteht, wie Ladungen liegen (`WillHaveOneChargeGCD(AetherflowStacks)`), außer sie warten auf das
-Zwei-Minuten-Fenster, das spätestens mit Energy Drain kommt (Konzept 14, „Beschwörer", A375) — abgedeckt. Ruin IV nicht in der Demi — abgedeckt (`UseFillers`). Ruin IV vor dem nächsten
-Energy Drain: abgedeckt, gerechnet aus Spieldaten (xivapi, 01.10.2026). Energy Drain gewährt Further Ruin für
-60 s und hat 60 s Abklingzeit; RSR wirkt es in jeder Demi. Ein Minutenzyklus mit 2,5-s-GCD braucht: Demi 15 s,
-Ifrit 13,5 s (Beschwörung 2,5 + zwei Ruby Rite je 3,0 + Crimson Cyclone und Strike je 2,5), Titan 12,5 s
-(Beschwörung + vier Topaz Rite je 2,5), Garuda 12 s (Beschwörung 2,5 + vier Emerald Rite je 1,5 + Slipstream
-3,5) — zusammen 53 s, dazu die Beschwörung der Demi, die selbst ein GCD ist (Aktionsblatt, xivapi v2, 16.12.2026:
-Summon Bahamut liegt neben seiner eigenen Abklinggruppe in Gruppe 58, der des GCD), also 55,5 s. Es bleiben 4,5 s: ein
-Füllerplatz je Minute, ab einem GCD von etwa 2,47 s zwei; Ruin IV hat unter den Füllern den ersten Platz (`UseFillers`).
-Verloren geht es nur, wenn eine Wiederbelebung oder Heilung diesen Platz nimmt — gewollt. Höchstens zwei Ruin III je Minute: folgt aus der Reihenfolge
-(Beschwörungen und Riten vor Füllern), nicht gemessen. Enkindle und Deathflare je Demi, Rekindle je Phoenix,
-Mountain Buster nach jedem Topaz — abgedeckt. Sechs Demi-GCDs je Beschwörung — abgedeckt, außer wo eine
-Wiederbelebung oder Heilung einen Platz nimmt (gewollt). Searing Flash je Searing Light — behoben (Abschnitt „Antwort").
-Slipstream über die volle Dauer: hängt am Gegner, nicht steuerbar. Physick „in Gruppeninhalten nicht":
-**abweichend mit Grund** — RSR heilt als Nicht-Heiler nach seinen Einstellungen, Sicherheit vor Schaden.
-Swiftcast: siehe „Allgemeine Regeln (alle Jobs)".
+Zwei-Minuten-Fenster, das spätestens mit Energy Drain kommt (Konzept 01, SMN,
+„Die Necrotize der ungeraden Minute warten auf das Zwei-Minuten-Fenster“, A375) — abgedeckt. Ruin IV nicht in der Demi —
+abgedeckt (`UseFillers`). Ruin IV vor dem nächsten Energy Drain: abgedeckt, gerechnet aus Spieldaten (xivapi,
+01.10.2026). Energy Drain gewährt Further Ruin für 60 s und hat 60 s Abklingzeit; RSR wirkt es in jeder Demi. Ein
+Minutenzyklus mit 2,5-s-GCD braucht: Demi 15 s, Ifrit 13,5 s (Beschwörung 2,5 + zwei Ruby Rite je 3,0 + Crimson Cyclone
+und Strike je 2,5), Titan 12,5 s (Beschwörung + vier Topaz Rite je 2,5), Garuda 12 s (Beschwörung 2,5 + vier Emerald
+Rite je 1,5 + Slipstream 3,5) — zusammen 53 s, dazu die Beschwörung der Demi, die selbst ein GCD ist (Aktionsblatt,
+xivapi v2, 16.12.2026: Summon Bahamut liegt neben seiner eigenen Abklinggruppe in Gruppe 58, der des GCD), also 55,5 s.
+Es bleiben 4,5 s: ein Füllerplatz je Minute, ab einem GCD von etwa 2,47 s zwei; Ruin IV hat unter den Füllern den ersten
+Platz (`UseFillers`). Verloren geht es nur, wenn eine Wiederbelebung oder Heilung diesen Platz nimmt — gewollt.
+Höchstens zwei Ruin III je Minute: folgt aus der Reihenfolge (Beschwörungen und Riten vor Füllern), nicht gemessen.
+Enkindle und Deathflare je Demi, Rekindle je Phoenix, Mountain Buster nach jedem Topaz — abgedeckt. Sechs Demi-GCDs je
+Beschwörung — abgedeckt, außer wo eine Wiederbelebung oder Heilung einen Platz nimmt (gewollt). Searing Flash je Searing
+Light — behoben (Abschnitt „Antwort"). Slipstream über die volle Dauer: hängt am Gegner, nicht steuerbar. Physick
+„in Gruppeninhalten nicht": **abweichend mit Grund** — RSR heilt als Nicht-Heiler nach seinen Einstellungen, Sicherheit
+vor Schaden. Swiftcast: siehe „Allgemeine Regeln (alle Jobs)".
 
 **Weißmagier.** Glare IV alle drei Ladungen, Lilien nicht überlaufen lassen, Blood Lily nicht überlaufen,
 Afflatus Solace vor Cure II, Divine Caress nach Temperance — abgedeckt. Divine Benison und Aquaveil „so oft
@@ -101,13 +102,13 @@ unterlegen: Chain Saw und Excavator treffen mehrere Gegner mit dem garantierten 
 
 ## Übrige Kampfjobs
 
-**Die Klasse „Proc verfällt, Leiste läuft über, Status überschrieben" ist für alle Jobs schon geprüft**
-(Konzept 14, „Werden die Fenster genutzt", A165–A167): Die Aktionsmatrix listet jeden Verbraucher eines
-Fensters, dessen Aufrufe alle an eine eigene Bedingung gebunden sind und keinen Rückfall vor Ablauf tragen;
-jeder Kandidat ist dort von Hand bewertet. Die xivanalysis-Regeln dieser Klasse decken sich mit dieser Liste.
-Searing Flash führt die Matrix „mit Rückfall vor Ablauf" (Abschnitt „Antwort"). Die übrigen Kandidaten tragen eine Bedingung, die das Fenster selbst ist (Schnitter, Viper, Monk,
-Ninja-Mudras, Rotmagier, Pictomancer), deren Zweck sie ist (Heilbedarf, Burst, Tanzschritte) oder eine
-Sicherheitsregel (Primal Rend).
+**Die Klasse „Proc verfällt, Leiste läuft über, Status überschrieben" ist für alle Jobs schon geprüft** (Konzept 14,
+„Werden die Fenster genutzt?“, A165–A167): Die Aktionsmatrix listet jeden Verbraucher eines Fensters, dessen Aufrufe
+alle an eine eigene Bedingung gebunden sind und keinen Rückfall vor Ablauf tragen; jeder Kandidat ist dort von Hand
+bewertet. Die xivanalysis-Regeln dieser Klasse decken sich mit dieser Liste. Searing Flash führt die Matrix
+„mit Rückfall vor Ablauf" (Abschnitt „Antwort"). Die übrigen Kandidaten tragen eine Bedingung, die das Fenster selbst
+ist (Schnitter, Viper, Monk, Ninja-Mudras, Rotmagier, Pictomancer), deren Zweck sie ist (Heilbedarf, Burst,
+Tanzschritte) oder eine Sicherheitsregel (Primal Rend).
 
 Am Code nachgesehen, weil xivanalysis sie eigens nennt: Baneful Impaction, Fire's und Wind's Reply,
 Prefulgence, Tenri Jindo, Zanshin tragen eine Ablaufregel; Polyglot, Esprit, Federn, Munition, Blood, MP des

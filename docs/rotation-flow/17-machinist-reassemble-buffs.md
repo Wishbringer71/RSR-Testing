@@ -101,10 +101,10 @@ Gewinns allein verwirft keine Lösung, die im Kampf besser ist.
   gleicher Gesamtzahl; in einer vollen Gruppe sind das rund 185 Potenz-Gegenwert, knapp 0,1 %. Ein Preis ist nicht
   gerechnet: Gegen mehrere Ziele trägt Chain Saw oder Excavator den garantierten Treffer auf alle, Drill auf eines –
   eine Ladung, die auf Drill fiel, kann dort fehlen.
-- **Eine Ladung für das eigene Trankfenster:** Den Trank setzt RSR selbst (unter Wildfire, Konzept 14, Maschinist,
-  „Trank im Opener“). The Balance (Leitfaden, keine Spielquelle): „Reassemble charges can be held for a pot window at
-  two minutes". Nicht gerechnet: wie viele Reassembles ohne Halten schon im Trankfenster liegen und was eine gehaltene
-  Ladung dort mehr bringt.
+- **Eine Ladung für das eigene Trankfenster:** Den Trank setzt RSR selbst (unter Wildfire; Konzept 14, „Maschinist“,
+  Zeile „Trank im Opener“). The Balance (Leitfaden, keine Spielquelle):
+  „Reassemble charges can be held for a pot window at two minutes". Nicht gerechnet: wie viele Reassembles ohne Halten
+  schon im Trankfenster liegen und was eine gehaltene Ladung dort mehr bringt.
 
 ## Grenzen der Zahlen
 

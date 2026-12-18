@@ -416,7 +416,7 @@ Zündung hängt damit vom Zeitpunkt ab:
 | nach 19 s (Restzeit 1 s) | 19 s |
 | nach Ablauf | 20 s, volle Wirkung |
 
-`IsStatusProvided` (`ActionBasicInfo.cs:662`) sperrt die Zündung, solange der Status nicht innerhalb von
+`IsStatusProvided` (`ActionBasicInfo.cs:663`) sperrt die Zündung, solange der Status nicht innerhalb von
 `StatusRefreshGcdCount` GCDs endet (`ActionConfig.cs:71`, ab Werk 2), also etwa fünf Sekunden vor Ablauf.
 Entscheidend dafür ist `StatusFromSelf = false` in `ModifySearingLightPvE`: `PlayerHasStatus`
 (`StatusHelper.PlayerHasStatus`, Quellenfilter in `AnyStatusMatches`) filtert nur bei `isFromSelf` auf die
@@ -652,7 +652,8 @@ und schlechtester Reihenfolge liegen dann 560 Potenz, 28 Potenz Buffwert, 0,09 P
 Anlauf von Crimson Cyclone in eine Burstphase hinein ist ein Positionsrisiko, das 0,01 Prozent Schaden
 nicht rechtfertigen. Titan ist sicher, erlaubt Bewegung und kostet drei Potenz Schaden je Zyklus.
 
-**Die Reihenfolge der Primals stellen Einstellungen** (Konzept 14, „Beschwörer“, Punkte „Titan in Bewegung zuerst“,
+**Die Reihenfolge der Primals stellen Einstellungen** (Konzept 01, SMN,
+„Eine offene Gunst verfällt mit der nächsten Beschwörung“, Punkte „Titan in Bewegung zuerst“,
 „Ifrit vor, solange der Zyklon sofort folgen darf“ und „`AddCrimsonCyclone`“; die Grenze des Anlaufs Konzept 18,
 „Abstand für Sprungangriffe“). Für Searing Light zählt: Unter dem Buff greift die Ifrit-Regel nicht, weil Titans
 Sofortzauber die Webplätze frei lassen; Crimson Cyclone springt nur innerhalb der eingestellten Grenze heran.

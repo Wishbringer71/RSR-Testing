@@ -572,7 +572,7 @@ vergleicht die Potenzen aus den Tooltips. Für einen Angriff zählt dabei nur ei
 |---|---|---|
 | implizit über `AoeCount` in `CanUse` | alle | Zielsystem entscheidet |
 | Weiche über die AoE-Kombo | Samurai: AoE-Iaijutsu, wenn so viele Gegner im Radius von Fuko (darunter Fuga) stehen, wie dessen AoE-Zahl verlangt (`AoeComboReaches`); Ogi Namikiri im AoE-Zweig, wenn er selbst mehr als einen trifft | dieselbe Menge und Schwelle wie das Zielsystem der Kombo |
-| Potenzvergleich | Dunkelritter: Abyssal Drain statt Carve and Spit, wo er auf den Getroffenen mehr bringt (`ActionTooltip.AreaOutdamagesSingle`, ab Werk ab 3); dazu Auto Crossbow, Hellfrog, Foul (A342–A345) | Tooltips zur Laufzeit, AoE-Zahl als Untergrenze |
+| Potenzvergleich | Für alle Jobs an einer Stelle (`ActionTooltip.TryPotencyOn`, `AreaOutdamagesSingle`): Er liest die Tooltips zur Laufzeit und fällt auf die AoE-Zahl zurück, wo eine Zahl fehlt; `DefenseTrace.log` nennt einmal je Aktion und Stufe einen Tooltip ohne Potenz. Leser: Dunkelritter, Abyssal Drain statt Carve and Spit, wo er auf den Getroffenen mehr bringt (ab Werk ab 3); dazu Auto Crossbow, Hellfrog, Foul (A342–A345; Abgleich mit The Balance: Konzept 14, „AoE-Schwellen aller Jobs“) | Tooltips zur Laufzeit, AoE-Zahl als Untergrenze |
 | eigene Zählung | Monk: Perfect Balance für AoE ab zwei Gegnern in 3 Yalm | offen: die Schwelle 2 ist Upstreams Zahl, nicht hergeleitet |
 
 Wie Samurai, Dunkelritter und Monk zählen und wo die Zählung des Monk von der Regel abweicht, steht bei ihnen in Konzept
@@ -741,9 +741,17 @@ anderes nehmen – bei einer Linie das, dessen Linie die meisten trifft (C3, „
 bei Crimson Cyclone (Kreis von 5 Yalm um das Ziel) das mit den meisten Gegnern im Kreis; dann gilt der Abstand zum
 aktuellen Ziel, nicht zu dem der Aktion. Disesteem ist eine Linie von 10 Yalm (Job-Guide Dark Knight, 16.12.2026).
 
-**Pause im Kampf** (`CustomRotation.InCombatPause`): im Kampf, kein Gegner in 25 Yalm. Die allgemeine
-Hälfte der Pausenregel; was ein Job in der Pause wirkt, ist seine Regel (Konzept 14, „Pausen und
-Phasenenden"). Die vorhergesagte Pause liest `BMRDowntimeWithin`, nur mit Modul.
+**Pause im Kampf** (`CustomRotation.InCombatPause`, A162): im Kampf, kein Gegner in 25 Yalm; nichts zu schlagen. Ohne
+BossModReborn lesbar. Die vorhergesagte Pause liest `BMRDowntimeWithin`, nur mit Modul. Die Pause selbst ist eine Regel
+für alle, was darin fällt, eine Regel des Jobs (Konzept 01 beim Job: SAM „Meditate in der Pause“, RPR
+„Soulsow in der Pause“, MCH „Queen Overdrive vor einer Pause und vor dem Fall der Gruppe“, MNK
+„Six-sided Star als letzte Waffenfertigkeit“).
+- *Optionen:* (0) nichts tun; (a) eine Pausenregel je Job; (b) eine allgemeine Erkennung und die Aktion beim Job –
+  gebaut, weil die Erkennung für jeden Job dieselbe ist und nur die Aktion wechselt.
+- *Falsifikation:* Kein Nutzen? Widerlegt für Meditate (Kenki statt nichts) und Queen Overdrive (Abschluss statt
+  Leerlauf). Option falsch? Der Samurai, der weit hinausläuft, ohne dass eine Pause ist: Meditate fällt, sobald er
+  steht, und kostet einen GCD-Takt – der Preis steht beim Job. Ausgeliefert, und nichts ändert sich? Queen Overdrive und
+  die vorhergesagte Pause greifen nur mit Modul; ohne Modul wirkt nur die erkannte Pause.
 
 ### Anforderungen und tragende Annahmen (A bis D)
 
@@ -1905,8 +1913,8 @@ abgelehnt, Ogi Namikiri nach dem zweiten und dritten Ikishoten nie gewirkt, beid
 nach dem ersten Ikishoten, kurz nach dem Pull, gingen beide. Am 15.11. (Build 9036b6874, vor A884) gingen alle drei. Die
 Kegel reichen von der Flanke aus, längs der Reihe, bis zur Nachbarpuppe. *Im Kampf:* An einer Puppenreihe kommen
 Flächen- und Kegelangriffe wie an einer einzelnen Puppe. *Folge:* Ohne Zanshin stieg Kenki auf 100, und jeder
-Kombo-Schlag sperrte sich gegen den Überlauf – 28 s und 16 s ohne GCD (Konzept 14,
-„Samurai: Kenki-Verklemmung, wenn Zanshin bereit ist und nicht gehen kann“, A925).
+Kombo-Schlag sperrte sich gegen den Überlauf – 28 s und 16 s ohne GCD (Konzept 01, SAM,
+„Kenki-Verklemmung, wenn Zanshin bereit ist und nicht gehen kann“, A925).
 
 *Im Kampf:* Mit „AoE usage: Off" kommen Assise und Makrokosmos nicht; ein Weißmagier verliert ihre Heilung und das MP,
 ein Astrologe die gespeicherte Heilung von Makrokosmos – der Preis, den der Schalter nennt. Mit „Don't pull new enemies"
@@ -2250,7 +2258,8 @@ Radius. Einstellung „Lay damage areas only where the enemies stay", ab Werk an
   einer Leiste liegen kann (Aktionsblatt `IsPlayerAction` – ein Ninjutsu, ein Schritt von Ten Chi Jin), prüft `CanUse`
   nicht: Sie ist dort entschieden, wo ihre Folge beginnt. Flamethrower (Maschinist) liest dieselbe Prüfung
   (`DamageAreaSettled`) unabhängig von der Einstellung: Der Kanal bindet den Spieler an Ort und Blickrichtung und lohnt
-  nur auf einem stehenden Rudel (Konzept 14, „Maschinist“, A380).
+  nur auf einem stehenden Rudel (Konzept 01, MCH, „Flamethrower fällt anstelle des Füllers auf ein stehendes Rudel“,
+  A380).
 - *Nicht einbezogen:* Earthly Star (Astrologe) – vor allem eine Heilung; sie wartet nicht auf die Gegner, das hielte eine
   Heilung für Schaden zurück. Ley Lines (Schwarzmagier) ist keine Schadensfläche; ob sie fällt, hängt an der Bewegung des
   Spielers selbst. Ten Chi Jin: Die Folge steht mit ihrem ersten Schritt fest und dauert Sekunden; Doton darin bleibt,
@@ -5424,6 +5433,12 @@ spielgeschehen reagieren und sich im kampf anpassen“. *Einordnung:* Vorgabe (F
 | ebenso | Ein begrenzter Sofortzauber fällt nicht im Stehen kurz vor einer vorhergesagten Bewegung; nicht gebaut, zuerst das Messmittel | „K4 – Bewegung: Sofortzauber für eine vorhergesagte Bewegung aufheben“ | keiner | unbelegt (TODO, „K4: Messmittel für einen verbrauchten Sofortzauber vor der Bewegung“) |
 | ebenso | Eine Fläche zählt nur Gegner, die den Treffer erleben | „K5 – Mehrere Ziele: wer noch lebt, wenn der Treffer ankommt“ | 19 Mitschnitte vom 19.11.2026 | Holy-Würfe mit weniger als drei Getroffenen nach einem Tod in den 3 s davor (*Vorhersage* dort) |
 | ebenso | Was ein Job zwischen zwei Rudeln und für ein Fenster vorbereiten kann, nutzt seine Rotation | „K6 – Aufbauende Abläufe je Job“ | Wirktexte aller Jobs (A978) | je Job bei ihm in Konzept 01 |
+| ebenso (A380, A733) | Ein Kanal, den eine weitere Aktion beendet, endet nicht durch RSRs nächste Aktion, solange er nützt; ein Sicherheitsweg und seine Folgeaktion gehen durch | „Kanäle halten, solange sie nützen“ | Wirktexte der Kanäle | Spurzeile `DefenseTrace.log` am Ende des Kanals (Dauer, letzte Aktion, Bewegung) |
+| Einstellungstext „Number of GCDs before the DOT/Status effect is reapplied" (A166) | Ein Verbraucher mit Statusbedingung geht, solange sein Status bis zum Losgehen liegt | „Die Statusbedingung: Der Status muss bis zum Losgehen liegen“ | Review A166, A167 | unbelegt |
+| ebenso | Ein wartender Verbraucher fällt in der letzten Gelegenheit vor dem Ende seines Fensters | „Rückfälle vor Ablauf“ | Rechnung aus GCD-Restzeit, GCD-Länge und Wirkzeit | unbelegt |
+| ebenso (A413) | Die letzte Waffenfertigkeit auf einem Ziel ist erkannt, wenn die nächste erst nach seinem Tod oder dem Beginn einer vorhergesagten Pause beginnen könnte | „Der letzte Schlag auf ein Ziel“ | `GetCorrectedTTK`, Zeitleiste von BossModReborn | unbelegt |
+| ebenso (A591) | Eine Aktion mit Laufzeit fällt nur, solange die Gruppe sie überlebt | „Das Ende der Gruppe“ | Rechnung gegen den Mittelwert (Boss und vier Adds: 64 s statt 300 s) | unbelegt |
+| ebenso (A464, A604) | Eine Abklingzeit wartet auf einen Buff nur, solange das keinen Einsatz kostet und ihre Ladungen nicht voll stünden | „Eine Abklingzeit wartet auf einen Buff nur, wo das keinen Einsatz kostet“ | Modell A464 | unbelegt |
 
 *Tragende Annahmen:*
 - Die Raidbuffs der Gruppe heben das Fenster um P = 0,25 *[Annahme]*; daraus folgen die Grenze „ein GCD“ in K1 und die
@@ -5458,8 +5473,10 @@ Liste schaut nicht voraus; was sie über den nächsten GCD hinaus weiß, steckt 
   bald sterben („Wahl des DoT-Ziels“), freie Ladungen vor dem Tod des Bosses (K2, A916).
 - *Ketten über mehrere Kombos:* nur der Beastmaster – Rally und Rallying Cheer tragen eine Kombo in die nächste (Konzept
   01, „Ketten: Rally und Rallying Cheer tragen die Kette weiter“) –, das Vorbild seines Auftrags.
-- *Pause aus der Zeitleiste von BossMod* (`BMRDowntimeWithin`): gelesen von den Kanälen, dem Blaumagier und dem
-  Maschinisten, beim Schnitter für Soulsow (Konzept 14); zentral hält sie einen eigenen Verstärker vor der Pause (K1).
+- *Pause aus der Zeitleiste von BossMod* (`BMRDowntimeWithin`): gelesen von den Kanälen und dem Blaumagier (in keinem
+  Konzept beschrieben; TODO, „F: Leser von Pause und Kampfende neu zählen“), vom Maschinisten (Konzept 01, MCH,
+  „Queen Overdrive vor einer Pause und vor dem Fall der Gruppe“) und beim Schnitter für Soulsow (Konzept 01, RPR,
+  „Soulsow in der Pause“); zentral hält sie einen eigenen Verstärker vor der Pause (K1).
 
 **Grundlage jedes Burstfensters: das Raster der Gruppe** (alle Jobs; A958, A974). Setzt ein anderes Mitglied in diesem
 Kampf einen Raidbuff, ist die Grundlage jedes Burstfensters das Raster, das The Balance nennt: Buffs der Gruppe bei
@@ -5485,7 +5502,7 @@ was zentral für alle Jobs gilt:
 
 | Signal | in der Rotation | zentral, für alle Jobs |
 |---|---|---|
-| vorhergesagte Pause (BossMod) | „Grundlage: wie RSR entscheidet“, *Pause* (die Zählungen weichen ab: TODO, „F: Leser von Pause und Kampfende neu zählen“) | Kanäle (Ende vor der Pause, Konzept 14); eigene Verstärker warten vor der Pause (K1); kein Zeitgeber, kein DoT |
+| vorhergesagte Pause (BossMod) | „Grundlage: wie RSR entscheidet“, *Pause* (die Zählungen weichen ab: TODO, „F: Leser von Pause und Kampfende neu zählen“) | Kanäle (Ende vor der Pause; in keinem Konzept beschrieben); eigene Verstärker warten vor der Pause (K1); kein Zeitgeber, kein DoT |
 | Kampfende (TTK) | „K2 – Kampfende: Grundlagen“, *Gemessen* (ebenso) | kein DoT auf Gegner, die bald sterben; `HoldCostsUse` für Phantom Aim und Manafication; freie Ladungen vor dem Tod des Bosses (K2); Flächen zählen nur, wer den Treffer erlebt (K5) |
 | Burst-Uhr oder Burst-Schalter | alle außer BLU, BST, GNB, PLD, SAM, SGE, WHM | Tinktur, Phantom Aim (`BurstClock`) |
 | Buffs der anderen in der Gruppe | RPR (eigene Liste), SMN (`GroupBurstWatch.AnySeen`), MCH (`DamageWindowOpen`, K3) | Beobachtung der Raidbuffs der Gruppe (`GroupBurstWatch`, K3) |
@@ -5587,6 +5604,154 @@ sinnvoll? gibt es ein besseres optimum? hybrid?"):
 **Wirkung im Kampf, nach dem Stand** [Schätzung; Messweg je Klasse in „Anforderungen und tragende Annahmen (F)“]: K2
 trifft jedes Bossende und K5 jedes Rudel, in jedem Inhalt; K1 nur mit BossMod-Modul und Zwischenphase, dort aber ein
 ganzes Fenster; K3 liefert den Zustand „Raidbuff liegt an“, kein Warten; K6 je Job.
+
+### Kanäle halten, solange sie nützen
+
+Welche Aktionen Kanäle sind und was nach ihrem Abbruch bleibt, zeigt die Tabelle der Kanäle (Konzept 14,
+„Wo Angriff die Abwehr beendet: die Kanäle“).
+
+**Ein Kanal, den eine weitere Aktion beendet, hält RSR, solange er nützt** (A380, für alle Kanäle A733). Gilt für jeden
+Kanal, der mit einer weiteren Aktion endet und dessen Nutzen bis zu seinem Ende anhält, gleich wer ihn gedrückt hat:
+- *Flamethrower (Maschinist)* und *Apokalypsis (Blaumagier)*, Kanäle für Schaden: solange ihr Status liegt, der Spieler
+  steht und ein Gegner in ihrer Reichweite im Kegel vor ihm steht (`ActionTargetInfo.HostileInFacingCone`). Für
+  Apokalypsis, eine Linie, ist der Kegel weiter als der Strahl (Schluss: der Wirktext nennt keine Breite); ein Gegner
+  schräg neben dem Strahl hält dann länger als nötig, nie kürzer.
+- *Chelonian Gate (Blaumagier)*, ein Schutzkanal (−20 % erlittener Schaden, 10 s): solange sein Status liegt und der
+  Spieler steht. Seine Folgeaktion Divine Cataract (nach Auspicious Trance) geht durch: Sie ist der Ertrag des Tors.
+  Solange einer läuft (`DataCenter.KeptChannelRunning`), verweigert `BaseAction.CanUse` jede andere Aktion
+  („KeepsTheChannel"), einen Trank ebenso (`MedicineItem`). Durch geht, was ein Sicherheitsweg verlangt – Heilung,
+  Flächen- und Einzelabwehr, Unterbrechung, Reinigung, Wiederbelebung, Provokation, Schutz gegen Rückstoß –, die
+  Folgeaktion des Kanals und was der Spieler drückt. Sicherheit vor dem Kanal: Ein Treffer wiegt mehr als die restlichen
+  Ticks oder Sekunden Minderung.
+- *Im Kampf:* Drückt der Blaumagier Apokalypsis, trifft der Strahl die vollen 10 s, statt mit RSRs nächster Aktion nach
+  höchstens einem GCD zu enden. Drückt er Chelonian Gate, bleibt die Minderung 10 s und kann zu Auspicious Trance
+  werden. Ohne die Regel beendete RSRs nächste Aktion beide.
+- *Nicht hier:* Kanäle mit eigener Regel. Passage of Arms und Collective Unconscious hält RSR bis zum angekündigten
+  Treffer (`PldlockCasting`, `AstlockCasting`; Konzept 01, PLD und AST), Phantom Flurry mit „Don't break Phantom Flurry"
+  (`BlulockCasting`, ab Werk an) – wer sie ausschaltet, will, dass RSR weiter handelt. Improvisation schließt
+  `DNC_Reborn` sofort ab, und Meditate wirkt RSR nur in der Pause, wo die nächste Aktion ihn absichtlich beendet
+  (Konzept 01, DNC und SAM).
+- *Gegenthese 1 – Er wollte den Kanal abbrechen:* Er bricht ihn mit einer Bewegung oder einer eigenen Aktion ab; was er
+  drückt, geht durch.
+- *Gegenthese 2 – RSR steht 10 s still:* Für Chelonian Gate ohne Gegner im Strahl hält RSR nichts zurück, was die Gruppe
+  schützt; liegen bleiben nur Schaden und Unterstützung ohne Sicherheitsweg. Das wählte er mit dem Druck.
+- *Gegenthese 3 (ausgeliefert, und nichts ändert sich):* RSR wirkt beide nicht selbst; wer sie nie drückt, merkt nichts.
+- *Messung:* `DefenseTrace.log` schreibt bei jedem Ende eines solchen Kanals, wie lange er lief, die letzte Aktion und
+  ob der Spieler sich bewegte.
+
+Bewegt sich der Spieler, endet der Kanal ohnehin; RSR sperrt seine Bewegung nur mit „Lock movement while casting" (ab
+Werk aus) und dem Haken beim jeweiligen Kanal (ab Werk an; wann sie nachgibt:
+„Bewegungssperre beim Wirken und die KI von BossMod").
+
+### Die Statusbedingung: Der Status muss bis zum Losgehen liegen
+
+**Stufe „alle":** Eine Aktion mit Statusbedingung (`StatusNeed`, auf der Zielseite `TargetStatusNeed`) ist nutzbar,
+solange der benötigte Status liegt, bis die Aktion losgeht und ihr Wirken endet (`ActionBasicInfo.NeededStatusMargin`:
+Wirkzeit, bei einem GCD dazu die Restzeit des laufenden GCD). Ein GCD wird vor dem Ablauf des GCD gewählt
+(`CalculatedActionAhead`) und geht los, wenn er abläuft; deshalb zählt die Restzeit mit. Die Wirkzeit ist die angepasste
+des Spiels — unter Swiftcast oder Dualcast null (belegt an WrathCombo, das „Wiederbelebung nur mit Swiftcast" über
+`GetAdjustedCastTime == 0` prüft). Auf der Zielseite gilt die Bedingung, solange `ActionConfig.ShouldCheckTargetStatus`
+an ist: ab Werk an und ohne Schalter in der Oberfläche, eine abgeleitete Rotation kann sie je Aktion abschalten. Der
+Schalter gehört zur öffentlichen Schnittstelle des Pakets und steht wie bei Upstream (A434).
+
+**Warum so:** Eine solche Aktion ist nicht gesperrt, sobald ihr Status in `StatusRefreshGcdCount` GCDs (ab Werk 2, rund
+5 s) endet (A166). Die Einstellung heißt in der Oberfläche „Number of GCDs before the DOT/Status effect is reapplied"
+und erscheint nur bei Aktionen, die einen Status vergeben; ihr Text bindet, und er spricht vom Erneuern, nicht vom
+Verbrauchen. Eingeführt hatte die Verwendung auf der Bedarfsseite Upstream-Commit `dc067e0d3` (April 2025,
+„for better status determination"); vorher lag die Grenze bei 0. Im Kampf war damit jeder Proc-Verbraucher aller Jobs in
+den letzten ~5 s seines Fensters gesperrt, und jede Regel „vor Ablauf nutzen" mit kleinerem Horizont war wirkungslos
+(Rotmagier Prefulgence, Weißmagier Divine Caress, Gelehrter Baneful Impaction, Ninja Meisui, Pictomancer Tempera
+Grassa).
+
+**Wo eine Grenze bleibt:** Einige Statusbedingungen sind keine Proc-Verbraucher, sondern „nur unter dem Buff". Retrace
+(Schwarzmagier) versetzt Ley Lines und lohnt nur, wenn der Kreis den nächsten GCD überdauert; diese Grenze steht in
+seinem `ActionCheck`. Upheaval (Krieger; die Basisrotation verlangt Surging Tempest, der Wirktext nicht) geht sofort los
+und trifft unter dem Buff, solange er liegt; keine Grenze nötig.
+
+**Betroffen:** alle Jobs (Endnutzer), jede abgeleitete Rotation mit `StatusNeed` (Paketnutzer), Upstream-Pflege.
+
+### Rückfälle vor Ablauf
+
+Wartet ein Verbraucher auf eine Ausrichtung (Burst, Debuff), verfällt sein Fenster, wenn die Ausrichtung nicht kommt.
+Ein Rückfall wirkt ihn in der letzten Gelegenheit; vorher bleibt jede Ausrichtung unberührt.
+- **Stufe „alle":** `CustomRotation.IsLastChanceBeforeStatusEnds(action, status)` — wahr, wenn die nächste Gelegenheit
+  einen GCD nach dieser käme und das Fenster dann vor Losgehen und Wirken der Aktion endete (GCD-Restzeit + GCD-Länge +
+  Wirkzeit, alle aus dem Spiel). Worauf ein Verbraucher wartet, bleibt die Regel des Jobs. Leser, je bei seinem Job in
+  Konzept 01: Maschinist (Hypercharged), Samurai (Ogi Namikiri), Revolverklinge (Sonic Break, Reign of Beasts), Ninja
+  (Phantom Kamaitachi), Gelehrter (Recitation) und Beschwörer (Searing Flash, Konzept 16).
+- **Rückfälle mit eigenem Horizont** (Paladin Atonement-Kette, Rotmagier Prefulgence, Weißmagier Divine Caress,
+  Gelehrter Baneful Impaction, Ninja Meisui, Pictomancer Tempera Grassa, Monk Fire's/Wind's Reply): Fähigkeiten ohne
+  Wirkzeit oder mit großzügigem Horizont; sie greifen, weil die Statusbedingung das Ende des Fensters nicht sperrt
+  („Die Statusbedingung: Der Status muss bis zum Losgehen liegen"). Nicht auf den gemeinsamen Baustein umgestellt, weil
+  es sie nicht ändert.
+
+### Der letzte Schlag auf ein Ziel
+
+**Die letzte Waffenfertigkeit auf einem Ziel** (`CustomRotation.LastWeaponskillOnTarget`, A413) steht für alle Jobs
+bereit. Die gewählte Waffenfertigkeit ist die letzte, die trifft, wenn die nächste danach erst beginnen könnte, nachdem
+das Ziel tot ist – nach seiner korrigierten Zeit bis zum Tod (`GetCorrectedTTK`) und nur, solange es der letzte Gegner
+in Reichweite ist, weil sonst ein anderer den nächsten Schlag nimmt – oder nachdem die Pause begonnen hat, die die
+Zeitleiste von BossModReborn vorhersagt. Ohne Zeitleiste ist eine Pause erst bekannt, wenn sie begonnen hat; den Rückzug
+aus einer großen Fläche sagt nichts voraus. Leser: der Monk (Konzept 01, MNK,
+„Six-sided Star als letzte Waffenfertigkeit“).
+
+### Das Ende der Gruppe
+
+**Die Restzeit der Gruppe** (A591). Was eine Aktion über ihre Laufzeit einbringt – eine Beschwörung, ein Buff, eine
+Unverwundbarkeit, ein Kanal –, lohnt nur, solange es etwas zu treffen gibt.
+- **Stufe „alle":** die *Restzeit der Gruppe* (`DataCenter.PackTimeToKill`): die LP aller Gegner in der Gegnerliste (im
+  Kampf, in Reichweite und Sicht wie für die Zielwahl) geteilt durch ihren gemeinsamen LP-Verlust je Sekunde (Anteil je
+  Sekunde mal maximale LP aus der LP-Historie, `TimeToKillTracker`). Das ist die Zeit, bis der letzte fällt, wenn der
+  eigene Schaden und der der Gruppe nach jedem Fall auf die übrigen geht. Unbekannt, solange kein Gegner einen
+  gemessenen Verlust hat; dann lässt jeder Leser die Aktion ohne diese Prüfung durch.
+- **Leser:** die Restzeit-Sperre jeder Aktion („Time to kill needed to use this action", `BaseAction`), `IsLongerThan`
+  (Ninja, die Heilsperre am Kampfende), Doton, Flamethrower, die Bereitschaft der Unverwundbarkeit; beim Maschinisten
+  die Königin und Queen Overdrive (Konzept 01, MCH, „Die Königin auf einer fallenden Gruppe“ und
+  „Queen Overdrive vor einer Pause und vor dem Fall der Gruppe“). Sie lesen nicht den Mittelwert der Restzeiten aller
+  Gegner (`AverageTTK`, Upstream; A591). Der Mittelwert beantwortet „wann fällt der durchschnittliche Gegner", nicht
+  „wann fällt der letzte":
+  - Ein Gegner ohne gemessenen Verlust fehlt im Mittel. Schlägt der Maschinist einen Gegner aus einer Gruppe an, gilt
+    dessen Restzeit als die des Kampfes: Fällt er in 3 s, sperrt die Sperre (16 s) die Königin, obwohl drei weitere
+    stehen.
+  - Boss und Adds mitteln sich: 300 s Boss und vier Adds zu je 5 s ergeben 64 s. `AverageTTK` bleibt als öffentliche
+    Größe für abgeleitete Rotationen bestehen.
+- *Gegenthese 1:* Die Restzeit der Gruppe zählt Gegner, die noch niemand schlägt, und überschätzt so die Restzeit eines
+  Bosses, der allein fällt, während Adds stehen bleiben. Hingenommen: Solange Adds stehen, gibt es etwas zu treffen –
+  die Frage der Sperre. *Gegenthese 2:* Gegner im Kampf außer Reichweite zählen mit. Gezählt wird nur, wer in der
+  Gegnerliste steht (Reichweite und Sicht wie für die Zielwahl). *Gegenthese 3 (ausgeliefert, und nichts ändert sich):*
+  Ohne gemessenen Verlust wirkt jede Aktion wie ohne die Regel; bei einer Gruppe aus gleichen Gegnern unter einer Fläche
+  liegen Mittel und Restzeit der Gruppe beieinander.
+
+### Eine Abklingzeit wartet auf einen Buff nur, wo das keinen Einsatz kostet
+
+`CustomRotation.HoldCostsUse` (A464). The Balance stellt die Frage beim Rotmagier
+(„Align with Embolden only if you're sure you won't lose a use") und beim Beschwörer
+(„Will I lose a use of a demi-primal by delaying?"). Die Prüfung gilt für jeden Job: Passen nach dem Warten weniger
+Einsätze der Abklingzeit in die Zeit bis zum Tod des Ziels als ohne, kostet das Warten einen. Gelesen wird die
+korrigierte Zeit bis zum Tod (Konzept 08) und nur, solange das Ziel der letzte Gegner in Reichweite ist – sonst geht der
+Kampf nach ihm weiter. Ohne Messung – ein Boss vor dem ersten Schaden, eine Phase, in der er nicht fällt – wartet die
+Abklingzeit auf den Buff.
+- *Wo gehalten wird* (Reborn-Rotationen, erhoben am 30.10.2026): Fast alle Halteregeln warten nur, solange der Buff
+  bereit, aber noch nicht gedrückt ist (Empyreal Arrow vor Raging Strikes, Flourish vor Technical Step), oder ihre
+  Abklingzeit teilt die des Buffs (Lance Charge 60 s zu Battle Litany 120 s, Gnashing Fang 30 s zu No Mercy 60 s); dann
+  verschiebt das Warten nichts auf Dauer. Andere halten eine Ressource statt einer Abklingzeit (Ninki, Heat, Soul,
+  Shroud, Karten); für sie zählt das Überlaufen, nicht der Einsatz. Eine Abklingzeit, die bei jedem Warten weiter
+  wandert, hat nur der Rotmagier: Manafication mit 110 s auf Embolden mit 120 s.
+- *Ladungen, die voll stehen* (`CustomRotation.HoldCapsCharges`, A604): Wartet eine Aktion mit mehreren Ladungen, lädt
+  sie nicht weiter, sobald alle voll sind; jede Sekunde dort ist verlorene Abklingzeit und schiebt jeden späteren
+  Einsatz nach hinten. Sie wartet deshalb nur, solange ihre Ladungen bis zum Ende des Wartens nicht voll stünden; sonst
+  geht eine jetzt, und die nächste ist zum Buff wieder da. Lange hält so nur der Pictomancer: Striking Muse (zwei
+  Ladungen zu 60 s, Merkmal 540, Spielblätter über xivapi, 06.11.2026) bis zu 60 s auf Starry Muse (Scenic Muse 120 s).
+  In langen Kämpfen steht die zweite Ladung genau zu Starry Muse voll; kommt Starry Muse später – eine Phase ohne Ziel,
+  der Burst aus –, verlor sie bis dahin Abklingzeit. Mit dem Burst aus wirkt RSR Starry Muse nie; Scenic Muse steht dann
+  bereit, und das Warten auf sie gilt als endlos: Striking Muse geht, sobald die Ladungen voll stünden, statt unbegrenzt
+  zu warten. Der Preis der Regel: Ein Hammer-Kombo fällt dann außerhalb von Starry Muse (+5 % der Gruppe); eine Sekunde
+  mit voller Ladung kostet 1/60 eines Kombos, die Ausrichtung bringt 5 % davon – ab drei Sekunden überwiegt der Verlust
+  (Rechnung aus diesen Werten). Die übrigen Halteregeln mit Frist betreffen Aktionen mit einer Ladung (Lance Charge,
+  Swiftcast) oder eine Ressource (Bhavacakra, Lord of Crowns), erhoben am 06.11.2026. Nicht darin: Meikyo Shisui
+  (Samurai, zwei Ladungen zu 55 s), der seit A962 auf Higanbana auf dem Ziel wartet; seine Lage ohne Higanbana steht in
+  Konzept 01, SAM, „Meikyo Shisui und Higanbana“, offen.
+- *Leser beim Rotmagier:* Konzept 01, RDM, „Manafication wartet auf Embolden nur, wo das keinen Einsatz kostet“.
 
 ### K1, erster Schritt – Grundlagen
 
@@ -5889,8 +6054,8 @@ Nachmessung stehen unter „Gemessen: Warten auf die Uhr verworfen“.
   Gegner mehr als der Steinzauber der Stufe (Stone II 190, Stone III 220, Stone IV 260) und betäubt die zwei
   Überlebenden 4 s (Wirktexte 139, 25860, 25859, 16533, 7431, 3568, 127, xivapi, 17.12.2026). In stufensynchronen
   Dungeons unter Stufe 72 kostet K5 deshalb je Fall 20 bis 90 Potenz und die Betäubung. Die Ursache ist die feste
-  Schwelle 3 von Holy (Konzept 14), die dort jede Lage mit zwei Gegnern trifft; ob der Einzelzauber einen Gegner meidet,
-  der in seiner Wirkzeit fällt, legt K5 nicht fest. *Offen, mit Preis* (TODO,
+  Schwelle 3 von Holy (Konzept 14, „Weißmagier“), die dort jede Lage mit zwei Gegnern trifft; ob der Einzelzauber einen
+  Gegner meidet, der in seiner Wirkzeit fällt, legt K5 nicht fest. *Offen, mit Preis* (TODO,
   „Holy: Schwelle nach Stufe und K5 unter Stufe 72“): Konstruktion – die Schwelle von Holy folgt dem Potenzvergleich mit
   dem Füller der Stufe (zwei Gegner unter Stufe 72), K5 nimmt Holy unter Stufe 72 erst unter zwei Überlebenden zurück,
   und der Einzelzauber nimmt keinen Gegner, dessen Zeit bis zum Tod unter seiner Wirkzeit liegt. *Größe:* klein – 28
@@ -5941,7 +6106,7 @@ ist.
   - Beastmaster, Hörner „Retreat outside of combat will not affect recast timer“: im Rückzug vor dem nächsten Kampf (B5,
     A681).
   - Schnitter, Soulsow „Cast time is instant when used outside of battle“: genutzt außerhalb des Kampfs und in der Pause
-    (Konzept 14, Schnitter, A271).
+    (Konzept 01, RPR, „Soulsow in der Pause“, A271).
   - *Schwarzmagier, Umbral Soul*
     „Grants Umbral Ice III and 3 Umbral Hearts, and also restores 10,000 MP when used while outside of combat. Can only be executed while under the effect of Umbral Ice.“ Genutzt, ohne Gegner in Reichweite außerhalb des Kampfs und im Kampf (Konzept 01, „BLM“, „Pause zwischen zwei Rudeln (Stufe 6)“).
 - *Ladungen für das Fenster der Gruppe und den Trank:* Maschinist, Doppelschach und Schachmatt (Konzept 01, „MCH“,

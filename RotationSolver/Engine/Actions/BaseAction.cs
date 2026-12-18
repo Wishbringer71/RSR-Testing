@@ -374,7 +374,7 @@ public partial class BaseAction : IBaseAction
 
 	private bool IsTimeToKillValid()
 	{
-		// Concept 14, "Das Ende der Gruppe" (A591): until the last hostile in combat falls, not the average one.
+		// Concept 03, "Das Ende der Gruppe" (A591): until the last hostile in combat falls, not the average one.
 		return Config.TimeToKill <= 0 || !DataCenter.IsPackTimeToKillKnown || DataCenter.PackTimeToKill >= Config.TimeToKill;
 	}
 

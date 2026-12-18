@@ -128,11 +128,12 @@ public partial class CustomRotation
 	}
 
 	/// <summary>
-	/// Concept 23, "Gegnerkontrolle" (A834, A836): in a deep dungeon, a healer or caster whose party two or more awake enemies
-	/// attack puts one that is not fought (the player's target, a party tank's) to sleep - not one about to die, not one taking damage over time, not one a sleep
-	/// cannot reach - so the player fights one at a time. Not while a party member is about to die (a healer's GCD is
-	/// theirs) or Swiftcast stands (kept for raises). The sleeper is spared by RSR's areas and attacked last; whether its
-	/// kind sleeps is learned by SleepInterruptWatch from the game's answer.
+	/// Concept 23, "Tiefe Gewölbe: Gegnerkontrolle" (A834, A836): in a deep dungeon, a healer or caster whose party two
+	/// or more awake enemies attack puts one that is not fought (the player's target, a party tank's) to sleep - not
+	/// one about to die, not one taking damage over time, not one a sleep cannot reach - so the player fights one at a
+	/// time. Not while a party member is about to die (a healer's GCD is theirs) or Swiftcast stands (kept for raises).
+	/// The sleeper is spared by RSR's areas and attacked last; whether its kind sleeps is learned by
+	/// SleepInterruptWatch from the game's answer.
 	/// </summary>
 	private bool SleepFurtherAttacker(out IAction? act)
 	{

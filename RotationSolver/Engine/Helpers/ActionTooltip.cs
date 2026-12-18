@@ -357,7 +357,7 @@ internal static class ActionTooltip
 	/// The potency one hit of <paramref name="actionId"/> deals as its tooltip states it, with its positional met: the
 	/// highest of "a potency of 310" and "370 when executed from a target's flank"; with <paramref name="fury"/>, the
 	/// highest "Fury Potency" (Pouncing Coeurl's "Coeurl's Fury Potency: 460", "Flank Coeurl's Fury Potency: 520") where
-	/// the text states one. False when it states no potency. Concept 14, "Monk: Perfect Balance und das Burstfenster"
+	/// the text states one. False when it states no potency. Concept 01, "Perfect Balance und das Burstfenster"
 	/// (A963): the order of a Solar sequence.
 	/// </summary>
 	public static bool TryHitPotency(uint actionId, bool fury, out float potency)

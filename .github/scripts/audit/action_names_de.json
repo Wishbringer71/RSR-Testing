@@ -1741,6 +1741,46 @@
       "identifier": "BenedictionPvE",
       "kind": "action",
       "source": "game data, xivapi v2 Action 140 language=de, 2026-12-18"
+    },
+    {
+      "de": "Blutbad",
+      "en": "Bloodbath",
+      "identifier": "BloodbathPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 7542 language=de, 2026-12-18",
+      "note": "Melee role action, drain on own damage."
+    },
+    {
+      "de": "Schwäre",
+      "en": "Fester",
+      "identifier": "FesterPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 181 language=de, 2026-12-18",
+      "note": "Summoner, spends one Aetherflow stack."
+    },
+    {
+      "de": "Automaton DAME",
+      "en": "Automaton Queen",
+      "identifier": "AutomatonQueenPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 16501 language=de, 2026-12-18",
+      "note": "Machinist, summoned with battery."
+    },
+    {
+      "de": "Energieentzug",
+      "en": "Energy Drain",
+      "identifier": "EnergyDrainPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 16508 language=de, 2026-12-18",
+      "note": "Summoner, grants two Aetherflow stacks; shares its recast with Energy Siphon."
+    },
+    {
+      "de": "Energiesiphon",
+      "en": "Energy Siphon",
+      "identifier": "EnergySiphonPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 16510 language=de, 2026-12-18",
+      "note": "Summoner, area form of Energy Drain."
     }
   ]
 }

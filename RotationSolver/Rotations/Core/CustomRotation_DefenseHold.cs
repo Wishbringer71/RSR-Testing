@@ -2,13 +2,12 @@ namespace RotationSolver.Rotations;
 
 public partial class CustomRotation
 {
-	// The universal layer under every rule that holds back a defensive action (concept 08, "Die
-	// Abwehrsperren"). The holds themselves are special rules of single jobs - a white mage stretching
-	// its party mitigation, a dark knight keeping its burst window for damage, a machinist not weaving
-	// during Overheat - and each is right only while the party is safe. That condition is the same for
-	// all of them, so it is asked here once: the survival of the party comes before
-	// anything a hold saves (concept 09, "Jede Rückhaltung wird erst geprüft, wenn Stufe 1 gesichert
-	// ist"), and a rule that sits on one job would leave the same situation open on every other.
+	// The universal layer under every rule that holds back a defensive action (concept 08, "Die Abwehrsperren"). The
+	// holds themselves are special rules of single jobs - a white mage stretching its party mitigation, a dark knight
+	// keeping its burst window for damage, a machinist not weaving during Overheat - and each is right only while the
+	// party is safe. That condition is the same for all of them, so it is asked here once: the survival of the party
+	// comes before anything a hold saves (concept 09, "Rangordnung": no hold is checked before stage 1 is secured), and
+	// a rule that sits on one job would leave the same situation open on every other.
 	//
 	// Not every early return is a hold of this kind. A hold that protects another safety rule
 	// (Swiftcast kept for a raise, the Living Dead window, a heal ban) or one the game imposes

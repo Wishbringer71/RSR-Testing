@@ -86,9 +86,10 @@ public sealed class MCH_Reborn : MachinistRotation
 			return true;
 		}
 
-		// Concept 14, "Das Ende der Gruppe" (A591): the same finisher in the last GCD before the pack falls, when the queen
-		// would outlive it - her automatic one comes "immediately before shutting down" and then hits nothing. The action's
-		// time-to-kill lock (16 s) is skipped: it refused the finisher exactly when it was needed.
+		// Concept 01, "Queen Overdrive vor einer Pause und vor dem Fall der Gruppe" (A591): the same finisher in the
+		// last GCD before the pack falls, when the queen would outlive it - her automatic one comes "immediately before
+		// shutting down" and then hits nothing. The action's time-to-kill lock (16 s) is skipped: it refused the
+		// finisher exactly when it was needed.
 		if (InCombat && IsRobotActive && DataCenter.IsPackTimeToKillKnown && DataCenter.PackTimeToKill <= DataCenter.DefaultGCDTotal
 			&& DataCenter.PackTimeToKill < SummonTime && RookOverdrivePvE.CanUse(out act, skipTTKCheck: true))
 		{
@@ -321,10 +322,11 @@ public sealed class MCH_Reborn : MachinistRotation
 			{
 				if (Heat >= 50 || HasHypercharged)
 				{
-					// Concept 14, "Wildfire im Zwei-Minuten-Fenster" (A957): late in the weave before Full Metal Field, or - when
-					// Full Metal Field went while Wildfire was still in its last half second - in the weave right after it, ahead
-					// of Hypercharge (The Balance: "Excavator > Full Metal Field > (Hypercharge + Wildfire)"). Before, it then
-					// waited two minutes for the next Full Metal Field.
+					// Concept 14, "Maschinist", row "Wildfire im Zwei-Minuten-Fenster" (A957): late in the weave before
+					// Full Metal Field, or - when Full Metal Field went while Wildfire was still in its last half
+					// second - in the weave right after it, ahead of Hypercharge (The Balance: "Excavator > Full Metal
+					// Field > (Hypercharge + Wildfire)"). Before, it then waited two minutes for the next Full Metal
+					// Field.
 					if (WeaponRemain < (GCDTime(1) / 2) && nextGCD.IsTheSameTo(false, FullMetalFieldPvE))
 					{
 						if (WildfirePvE.CanUse(out act))
@@ -342,10 +344,10 @@ public sealed class MCH_Reborn : MachinistRotation
 						return true;
 					}
 
-					// Concept 14, "Wildfire im Zwei-Minuten-Fenster" (A964): with no Full Metal Field pending and Barrel Stabilizer
-					// not back within Wildfire's duration, Wildfire goes with the next Overheat, once Hypercharge may (The Balance:
-					// "Not drifting ... Wildfire"). It waited for the next Full Metal Field; a window without one carries the
-					// same six stacks.
+					// Concept 14, "Maschinist", row "Wildfire im Zwei-Minuten-Fenster" (A964): with no Full Metal Field
+					// pending and Barrel Stabilizer not back within Wildfire's duration, Wildfire goes with the next
+					// Overheat, once Hypercharge may (The Balance: "Not drifting ... Wildfire"). It waited for the next
+					// Full Metal Field; a window without one carries the same six stacks.
 					if (!IsOverheated && !HasFullMetalMachinist && CanLateWeave
 						&& !BarrelStabilizerPvE.Cooldown.WillHaveOneCharge(DefensiveValues.DurationOf(WildfirePvE.ID))
 						&& ToolChargeSoon(out _) && WildfirePvE.CanUse(out act)
@@ -721,9 +723,10 @@ public sealed class MCH_Reborn : MachinistRotation
 			return false;
 		}
 
-		// Concept 14, "Das Ende der Gruppe" (A591): once the Battery is seen to stay between fights, the queen keeps her
-		// action's time-to-kill lock against the time until the pack falls, and waits out a predicted pause within it -
-		// her Battery then pays in full in the next fight. While that is unknown, she comes as before: a part beats none.
+		// Concept 01, "Die Königin auf einer fallenden Gruppe" (A591): once the Battery is seen to stay between fights,
+		// the queen keeps her action's time-to-kill lock against the time until the pack falls, and waits out a
+		// predicted pause within it - her Battery then pays in full in the next fight. While that is unknown, she comes
+		// as before: a part beats none.
 		var holdable = BatteryKeptBetweenFights;
 		var deploy = AutomatonQueenPvE.EnoughLevel ? AutomatonQueenPvE : RookAutoturretPvE;
 		if (holdable && BMRDowntimeWithin(deploy.Config.TimeToKill))

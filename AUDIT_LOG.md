@@ -35743,6 +35743,101 @@ e4ee821c7). Damit ist Konzept 13 in sechs Teilen geprüft (A1143 bis A1148), bei
   Fehlschläge). Die verschobenen Sätze sind wortgleich übernommen, nur Verweise angepasst; ihr Inhalt gegen den Code ist
   Schritt 3.
 
+### A1149 · Audit je Konzept, Schritt 2: Konzept 14, Regeln an ihre Ebene verlegt (18.12.2026)
+
+Schritt 2 seines Auftrags vom 16.12.2026: Form, Aktualität und Zuständigkeit von `14-action-dependency-matrix.md` ohne
+Code, am Stand a5e94cc25, in zwei Teilen (Zeilen 1–718 und 719–1360), beide Durchgänge über jede Zeile.
+- *Mechanischer Durchgang* (Chronikwörter, Zählungen ohne Datum, TODO-Verweise, deutsche Namen): Teil 1 6 Hinweise, 4
+  Befunde; Teil 2 5 Hinweise, 1 Befund.
+- *Lesender Durchgang* (18.12.2026, je Teil ein Hilfsagent gegen G1 bis G12, Berichte T38 und T39 im Notizordner): Teil
+  1 17 Befunde (6 mittel, 11 niedrig), Teil 2 22 Befunde (2 hoch, 7 mittel, 13 niedrig); jeder am Text, an 01, 02, 03,
+  08, 09, 15, 18, TODO und Archiv geprüft. Der Hilfsagent hatte kein Netz; die deutschen Namen sind hier gegen xivapi v2
+  (`language=de`) geprüft.
+- *Hoch:*
+  - Schwarzmagier: Die Einleitung nannte Abweichungen von The Balance, die Tabelle darunter Deckung. Jetzt „Deckt sich,
+    seit Ley Lines (A386), das Laufen und Retrace (A602) angepasst sind“; die Wirkung der drei im Kampf steht in Konzept
+    01, BLM, „Laufen, Retrace und Ley Lines im Kampf“.
+  - Tanks: „Keine Änderung: Alle Kernregeln decken sich“ stand neben „weicht ab“. Jetzt: Die Kernregeln decken sich, ab
+    Werk weichen nur Intervene und Onslaught ab, nach seiner Vorgabe zum Ansturm (Konzept 02, „Ansturm der Tanks im
+    Kampf“).
+- *Nach Zuständigkeit* (B1 und B6 beider Berichte, G8; Skript k14a im Notizordner): Konzept 14 trug Regeln aller Ebenen.
+  Verlegt, wortgleich bis auf Verweise:
+  - nach 01 je Job: PLD, AST, SGE, SCH, DRK, GNB, DRG, MNK, NIN, RPR, SAM, BRD, MCH, DNC, SMN, RDM, PCT, BLM;
+  - nach 02: „Ansturm der Tanks im Kampf“, „Bloodbath nur, wo getroffen wird“;
+  - nach 03: „Pause im Kampf“, „Kanäle halten, solange sie nützen“, „Die Statusbedingung“, „Rückfälle vor Ablauf“, „Der
+    letzte Schlag auf ein Ziel“, „Das Ende der Gruppe“, „Eine Abklingzeit wartet auf einen Buff nur, wo das keinen
+    Einsatz kostet“, sechs Zeilen der F-Tabelle;
+  - nach 08: Zeile „Heiler“ unter „Die Stufen“ (Ladungsgrenze von Göttlicher Segen und Astrologe);
+  - nach 15: der Vergleich mit WrathCombo („Bestätigt Entscheidungen aus den Konzepten 01, 09 und 14, umgesetzt“), der
+    in 14 doppelt und mit anderem Stand stand;
+  - nach 18: der Abgleich der Churin- und Beiruta-Einstellungen samt Umfang (157 von 157, gezählt 20.11.2026). Die
+    Aufteilung je Datei ergab 105 statt 104 und stand mit diesem Vermerk im Konzept (T39 B9); sie ist entfernt, weil
+    keine Prüfung sie hält.
+  In 14 bleiben die Matrix, die Kanaltabelle, der Abgleich mit The Balance je Job, „Werden die Fenster genutzt?“ und
+  „Seine These vom 20.11.2026“. Gegenposition geprüft: alles zum Abgleich mit The Balance an einem Ort. Hält nicht, weil
+  die Regel gilt, ob The Balance sie nennt oder nicht, und der Leser des Jobs sie in 01 sucht; 14 hält den Abgleich und
+  verweist auf die Regel.
+- *Eingearbeitet* (sonst):
+  - Doppelungen: Shake It Off (Wartebedingungen stehen in 09), Detonator (eine Stelle unter „Wo eine Aktion einen
+    Status aufhebt“; Detonator vor dem Tod des Ziels als *Ausgeschlossen* mit Grund statt „Nicht gebaut“), Armor Crush
+    (dreimal, jetzt 01 NIN), Beschwörer-Zählungen und Modellergebnisse von Monk und Rotmagier (je einmal in 01).
+  - Ninja und Ressourcen: „keine Änderung“ neben später gebauten Regeln; jetzt „Deckt sich“ mit Verweis.
+  - Heiler „ohne ausdrückliche Zahl“ gegen Holy „ab drei Gegnern“: der Weißmagier ausgenommen.
+  - „die Burstfenster in A381 bis A386“ durch Abschnittstitel ersetzt; Verweise mit Titel statt Kurzform.
+  - Fassungsgeschichte, Meta über Prüfung und Bearbeitung, „Prüfhistorie steht …“ aus der Leitfrage entfernt; „Geprüft,
+    ohne Befund“ mit Datum und Commits (26.09.2026, A165).
+  - Leitfrage im Konzept, im Index und in 20: „…welche wirkt der Baum nie, werden ihre Fenster genutzt, und deckt sich
+    jede Rotation mit The Balance?“
+  - Deutsche Namen belegt und eingetragen (`action_names_de.json`, xivapi v2 `language=de`, 18.12.2026): Blutbad (7542),
+    Schwäre (181), Automaton DAME (16501), Energieentzug (16508), Energiesiphon (16510). „Automatenkönigin“ in der
+    Maschinisten-Tabelle war kein Spielname; dort steht jetzt der Bezeichner Automaton Queen.
+  - Neu im TODO: „Abgleich mit The Balance: ungeprüfte Punkte“ (No-Mercy-Einwebposition; Barde und Pictomancer nicht
+    vertieft) unter Offene Arbeit; „Beschwörer: Miasma-Nova und Schmerzensflare am nächsten Mitschnitt“ unter Warten
+    auf Daten mit der Vorhersage aus A952.
+- *Verweise nachgezogen* (Skripte k14refs und k14code im Notizordner): Jede Stelle, die einen verlegten Abschnitt unter
+  Konzept 14 nannte, zeigt auf seinen neuen Ort: in den Konzepten 01, 02, 03, 08, 10, 12, 15, 16, 17, 18, 19, 20, 21,
+  im Index und im TODO; in 32 C#-Dateien und 10 Prüfskripten nur Kommentartext (Diff ohne eine Zeile außerhalb eines
+  Kommentars), die gewachsenen Blöcke auf 120 Spalten umbrochen, und die dadurch verschobene Zeilenangabe in 12
+  (`ActionBasicInfo.cs:663`). Das ist die Ausnahme von Schritt 2, die die Verlegung verlangt: Ein Kommentar, der auf
+  einen leeren Ort zeigt, schickt den nächsten Leser ins Leere. Kein Kommentar ist inhaltlich gegen den Code geprüft;
+  das ist Schritt 3.
+- *Prüfmittel* (`check_concept_refs.py`, Befund am Prüfmittel): Es prüfte nur Kommentare unter `RotationSolver*/` mit
+  kleingeschriebenem „concept NN, "Titel"“ auf einer Zeile und fand vom Umzug zwei Stellen. Erweitert, je mit
+  Regressionsfall, der an der Fassung ohne die Erweiterung fehlschlägt: „Concept“ am Satzanfang; die Prüfskripte unter
+  `.github/scripts` (ohne das Skript selbst); Verweise und Titel über einen Zeilenumbruch, auch über zwei
+  Zeichenkettenteile eines Generators; kursive Absatztitel, fette Titel über mehrere Zeilen und Titel in einem
+  Zitatblock; Verweise „Konzept NN, „Titel““ (mit Jobkürzel) in `docs/` und `TODO.md`, Platzhalter ausgenommen. Die
+  erweiterte Fassung fand 43 falsche Verweise in Code und Skripten und 6 in Dokumenten, darunter ältere als der Umzug
+  (Tankübernahme auf „Provozieren“, Gegnerkontrolle der Tiefen Gewölbe unter 03 statt 23, Treffer auf den Spieler
+  unter 01 statt 22). Stand nach dem Nachziehen: 1671 Verweise, 0 falsch. Die Anforderung steht in Konzept 20, „Wie die
+  Ordnung gehalten wird“. Nicht erfasst: Verweise ohne Nummer (in derselben Datei), ohne Komma vor dem Titel, und nach
+  „Konzept NN,“ nur der erste Titel einer Aufzählung.
+- *Zitate:* Fünf englische Zitate aus The Balance lagen in 14 über einen Zeilenumbruch und entgingen der Zitatprüfung
+  (D3); nach der Verlegung auf einer Zeile meldete sie sie. Am 18.12.2026 wörtlich gelesen: Monk (26.12.2025, Patch
+  7.4), Ninja (11.08.2024, Patch 7.05), Summoner (31.07.2026, Patch 7.55), Machinist (05.08.2025, Patch 7.3), alle
+  wortgleich. Reaper (05.08.2026, Patch 7.5) schreibt „Ensure to get one Harvest Moon between each pull and downtime!“;
+  das Konzept zitierte „Make sure …“ mit dem Datum 12.10.2026, berichtigt. Alle fünf in `doc_quotes_foreign.json`. Dazu
+  „Try to not let this overcap on charges …“ (Weißmagier, Konzept 08).
+- *Nicht geändert:* Die Länge der zwei Zitatzeilen in 01 (Beschwörer) und 02 (Ansturm): Ein Zitat bleibt auf einer
+  Zeile, damit die Zitatprüfung es findet.
+- *Vorhersage:* keine; nichts am Verhalten geändert.
+- *Für Schritt 3 vorgemerkt:* die Pausenleser „Kanäle“ und „Blaumagier“ am Code zählen (TODO, „F: Leser von Pause und
+  Kampfende neu zählen“); jeder nachgezogene Kommentar gegen das, was der Code tut. Für Konzept 14 offen in Schritt 2:
+  Anforderungen, tragende Annahmen und Loop-Ertrag (Optionen, Nullvariante, Falsifikation) der verlegten eingreifenden
+  Regeln (T38 B2, T39 B8), als A1150.
+- *Eigene Fehler:* Ein Anker des Verlegeskripts war mit vier statt zwei Leerzeichen eingerückt, und in 02 musste der
+  Anker von Bloodbath vor dem Einfügen des Ansturms gesucht werden; beides schlug fehl, bevor etwas geschrieben war. Das
+  Skript für die Code-Kommentare ließ `TargetUpdater.cs` aus; einzeln nachgezogen, die erweiterte Prüfung bestätigt es.
+  Die erste Erweiterung der Verweisprüfung verlor Verweise, die nach „concept NN,“ umbrechen, und fraß das öffnende
+  Anführungszeichen eines Titels in der Folgezeile; beides mit Regressionsfall behoben. Erwartete Zeilen im Selbsttest
+  waren zweimal falsch gesetzt. Zeilenlängen erst in Bytes gemessen (Umlaute zählten doppelt), dann in Zeichen. Die
+  neuen Docstrings trugen deutsche Anführungszeichen, die `check_code_comments.py` als Zitat sperrt; umformuliert, die
+  Prüfung unverändert.
+- *Prüfgrad:* statisch, Text gegen Text, Archiv, Spielblätter und Leitfäden; Prüfskripte (Verweise mit Selbsttest und
+  Regressionsfällen, Zitate, Namen, Tabellen, Bezeichner, Gliederung, Kommentare) und CI (83 Schritte, 0
+  Fehlschläge). Umbruch nach `re.sub(r'\s+',' ')` gleich der Kopie davor. Ohne Compile; die Code-Dateien tragen nur
+  Kommentaränderungen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

@@ -154,6 +154,19 @@ flowchart TD
 | `HealSingleAbility` | – | ✓ | ✓ | ✓ |
 | `MyInterruptGCD` | ✓ | – | – | – |
 
+### Ansturm der Tanks im Kampf
+
+Ein Ansturm mit Ladungen geht bei jedem Tank im Kampf als Schaden nur hinter einer Option, ab Werk aus, und auch
+eingeschaltet nur gegen einen Boss (`IsBossFromIcon`, `IsBossFromTTK`); ohne sie bleibt er der Bewegung
+(`MoveForwardAbility`). Betroffen sind Intervene (Paladin, „Use Intervene for damage in combat“) und Onslaught (Krieger,
+„Use both stacks of Onslaught during burst while standing still“ und „… when its about to overcap …“); Trajectory
+(Revolverklinge) und Shadowstride (Dunkelritter) nutzen die Rotationen nur zur Bewegung.
+- *Grund* (seine Vorgabe, 20.11.2026, A954):
+  „warum werden bei tanks auch die anstürmeffekte im nahkampf als angriff genutzt? … gerade bei wall to wall pulls rennt doch der tank zur nächsten gruppe und nutzt dafür das heranspringen. das ist durch den verbrauch im kampf weg … wenn überhaupt, dann solche nutzungen im kampf als option, aber eben nicht per default an.“ Seine Präzisierung desselben Tages: „bei kämpfen direkt beim endboss mag das manchmal klappen, da keine großen wege, aber nicht bei dungeon instanzen, ally-raid“. Bis zum Tod eines Bosses folgt kein Rudel, für das die Ladung fehlen könnte.
+- *Im Kampf:* Im Burst fehlen dem Paladin bis zu zwei Intervene, dem Krieger bis zu drei Onslaught an Schaden (The
+  Balance gibt sie dort aus); dafür springt der Tank nach dem Rudel mit voller Ladung zum nächsten. Wer den Schaden am
+  Boss will, schaltet die Option ein (CLAUDE.md, „Spielweise“). Abgleich mit The Balance: Konzept 14, „Tanks“.
+
 ### Ausgaben in der Fläche erst, wo sie mindestens so viel bringen
 
 **Sachstand:** Die Ausgabe-Aktionen von Krieger und Dunkelritter gehen in die Fläche erst, wo sie auf den Gegnern in
@@ -273,6 +286,15 @@ flowchart TD
    `DefenseSingleAbility` bei jedem der sechs; beim Ninja in der versiegelten `NinjaRotation`.
 2. **`HealSingleAbility`** (Second Wind/Bloodbath) bei allen sechs; beim Mönch trägt `HealAreaAbility` dazu Earth's Reply (Flächenheilung, Potenz 300, nur unter Earth's
    Rumination) und Mantra (+10 % empfangene Heilung für 15 s, heilt selbst nicht; xivapi 36944 und 65, 17.12.2026).
+
+### Bloodbath nur, wo getroffen wird
+
+Bloodbath wandelt nur ausgeteilten körperlichen Schaden in LP („Converts a portion of physical damage dealt into HP“, 20
+s) und bringt ohne Gegner in Reichweite nichts; fällt es dort, fehlt es danach 90 s, und beim Samurai beendet es
+Meditate (Konzept 01, SAM, „Meditate in der Pause“). Das gilt für jeden Nahkämpfer: Bloodbath lohnt nur, wo in seinen 20
+s getroffen wird. *Defekt* (TODO, „Blutbad ohne Gegner in Reichweite“): Heute fällt es auch ohne Gegner in Reichweite.
+Konstruktion: Bloodbath nur mit einem Gegner in Reichweite der eigenen Angriffe; Preis der Konstruktion: Kommt ein
+Gegner erst kurz danach heran, fällt Bloodbath einen Anlauf später.
 
 ### Wo die Gruppe auseinanderläuft
 
@@ -412,15 +434,16 @@ Bewegungsmodul“). Seine Vorgabe dazu: minimale Bewegung in die richtige Stellu
 - *Was RSR tut:*
   - Wahl nach Stellung bei SAM, RPR, VPR und NIN: Unter Aktionen, die sonst gleich viel bringen, geht die zuerst,
     für die er gerade richtig steht (`CanHitPositional`). DRG und MNK folgen ihrer festen Folge.
-    - *Rang gegenüber Verstärkungen* (Job-Guide, Patch 7.5): Eine Verstärkung der anderen Aktion geht der Stellung
-      vor, wo sie mindestens den Positionsbonus bringt. Schnitter: Gibbet und Gallows 500, von der Seite 560,
-      verstärkt 560, verstärkt von der Seite 620; jede gibt die Verstärkung der anderen. Steht er in der Flanke und
-      trägt Enhanced Gallows, bringen zwei GCDs nach Stellung zweimal Gibbet = 1120, nach Verstärkung Gallows 560 und
-      danach Gibbet 620 = 1180. Viper: Das Gift erhöht den Abschluss um 100, die Seite um 60 (340, von der Seite 400).
-      Welche Seite der Abschluss braucht, legt der zweite Schritt der Combo fest – Hunter's Sting führt zu den beiden
-      Abschlüssen von der Flanke, Swiftskin's Sting zu den beiden von hinten; der vergiftete Abschluss von der falschen
-      Seite bringt 440, ein unvergifteter von der richtigen 400. Ninja: Aeolian Edge nur mit Kazematoi, Armor Crush nur
-      bei höchstens 3 Kazematoi (er gibt 2, die Leiste fasst 5; Konzept 14); die Stellung wählt nur dazwischen.
+    - *Rang gegenüber Verstärkungen* (Job-Guide, Patch 7.5): Eine Verstärkung der anderen Aktion geht der Stellung vor,
+      wo sie mindestens den Positionsbonus bringt. Schnitter: Gibbet und Gallows 500, von der Seite 560, verstärkt 560,
+      verstärkt von der Seite 620; jede gibt die Verstärkung der anderen. Steht er in der Flanke und trägt Enhanced
+      Gallows, bringen zwei GCDs nach Stellung zweimal Gibbet = 1120, nach Verstärkung Gallows 560 und danach Gibbet 620
+      = 1180. Viper: Das Gift erhöht den Abschluss um 100, die Seite um 60 (340, von der Seite 400). Welche Seite der
+      Abschluss braucht, legt der zweite Schritt der Combo fest – Hunter's Sting führt zu den beiden Abschlüssen von der
+      Flanke, Swiftskin's Sting zu den beiden von hinten; der vergiftete Abschluss von der falschen Seite bringt 440,
+      ein unvergifteter von der richtigen 400. Ninja: Aeolian Edge nur mit Kazematoi, Armor Crush nur bei höchstens 3
+      Kazematoi (er gibt 2, die Leiste fasst 5; Konzept 01, NIN, „Armor Crush nur bei höchstens 3 Kazematoi“); die
+      Stellung wählt nur dazwischen.
     - Frei nach Stellung sind Gekko und Kasha sowie Hunter's Coil und Swiftskin's Coil: Beide fallen ohnehin, die
       Reihenfolge kostet nichts.
     - Ob die Rotationen von Schnitter und Viper diesen Rang halten, ist nicht dokumentiert; offen (TODO, „Nahkämpfer:

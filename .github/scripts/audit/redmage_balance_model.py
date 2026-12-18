@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""The Red Mage against The Balance: when the melee combo starts, against Embolden (concept 14, "Rotmagier: Mana vor
-Embolden"; TODO "Rotmagier: Manaschwellen aus Kosten und Gewinn herleiten", A966).
+"""The Red Mage against The Balance: when the melee combo starts, against Embolden (concept 01, "Mana vor
+Embolden"; TODO "Rotmagier: Manaleiter vor Embolden ohne Herleitung", A966).
 
 Not a code scanner - a model calculator. The question: RedMageRotation.ManaNeededNoPooling starts the combo once both
 gauges reach 60 (Embolden back in more than 80 s), 50 (40 to 80 s), 70 (15 to 40 s), 90 (the last 15 s), 50 under

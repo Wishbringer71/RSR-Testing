@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The actions BossModReborn's fight modules treat as gazes, as RSR's list of gaze casts (concept 13, "Blicke ohne
+"""The actions BossModReborn's fight modules treat as gazes, as RSR's list of gaze casts (concept 03, "Blicke ohne
 Kennzeichen, aus BossModReborns Modulen", A772).
 
 The sheet marks a gaze only sometimes (Action.VFX 25); Beatrice's Death Foreseen (#29821, #29828) carries fight-specific

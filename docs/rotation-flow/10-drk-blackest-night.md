@@ -24,11 +24,11 @@ Stapeln mit anderen Verteidigungen ist korrekt. Im Wall-to-Wall interferiert sie
 dort allein stehen und erst ab mehr als drei Gegnern kommen.
 
 **Die Sperre setzt unter der Barriere die Rangregel „Heilung vor Minderung“ durch** (seine Vorgabe für alle Jobs,
-Konzept 08, „Die Vorgaben des Auftraggebers“, Vorgabe 2). Der Träger soll den Strom **abbekommen**, damit der Schild
-aufgezehrt wird, und ihn **überleben**; beides zugleich geht allein über die Heilung, weil jede Minderung genau den
-Strom wegnimmt, der den Schild brechen soll. Außerhalb der Barriere ist die Rangregel nicht gesichert: Die Heilung
-gewinnt im Dispatch nur denselben Platz, im nächsten fällt die Minderung trotzdem (*Defekt*, TODO,
-„Heilung vor Minderung: Minderung ohne Bedingung, dass die Heilung nicht reicht“).
+Konzept 08, „Fünf Vorgaben des Auftraggebers ordnen alles Weitere“, Vorgabe 2). Der Träger soll den Strom
+**abbekommen**, damit der Schild aufgezehrt wird, und ihn **überleben**; beides zugleich geht allein über die Heilung,
+weil jede Minderung genau den Strom wegnimmt, der den Schild brechen soll. Außerhalb der Barriere ist die Rangregel
+nicht gesichert: Die Heilung gewinnt im Dispatch nur denselben Platz, im nächsten fällt die Minderung trotzdem
+(*Defekt*, TODO, „Heilung vor Minderung: Minderung ohne Bedingung, dass die Heilung nicht reicht“).
 
 **Heilung ist davon ausdrücklich nicht betroffen.** Eine Barriere absorbiert Schaden, bevor er die HP erreicht; weder
 ein HoT noch eine direkte Heilung steht dem Aufzehren im Weg, und ein Träger, der vorher stirbt, bekommt gar kein Dark

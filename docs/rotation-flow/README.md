@@ -21,7 +21,7 @@ stünde hier ein zweites Mal und würde altern.
 | [`11-raise-dispatch.md`](11-raise-dispatch.md) | Wann und auf welchem Weg fällt die Wiederbelebung? |
 | [`12-searing-light-stacking.md`](12-searing-light-stacking.md) | Wann zündet der Beschwörer Searing Light, allein und mit weiteren Beschwörern in der Gruppe? |
 | [`13-aoe-damage-classification.md`](13-aoe-damage-classification.md) | Wie hart schlägt eine angekündigte Flächenaktion – oder ein Tankbuster –, wen erreicht sie, woher weiß der Baum das, wer zeigt sie dem Spieler, und wie bleiben gelernte Werte über Spielversionen gültig? |
-| [`14-action-dependency-matrix.md`](14-action-dependency-matrix.md) | Wie hängen die Aktionen eines Jobs voneinander ab, und welche wirkt der Baum nie? |
+| [`14-action-dependency-matrix.md`](14-action-dependency-matrix.md) | Wie hängen die Aktionen eines Jobs voneinander ab, welche wirkt der Baum nie, werden ihre Fenster genutzt, und deckt sich jede Rotation mit The Balance? |
 | [`15-wrathcombo-comparison.md`](15-wrathcombo-comparison.md) | Welche Ideen aus WrathCombo verbessern RSR, und welche nicht? |
 | [`16-xivanalysis-catalog.md`](16-xivanalysis-catalog.md) | Welche Regeln für gute Rotationen kennt xivanalysis, und wo weicht RSR ab — mit welchem Grund? |
 | [`17-machinist-reassemble-buffs.md`](17-machinist-reassemble-buffs.md) | Soll der Maschinist eine Reassemble-Ladung für die Gruppenbuffs halten, und welcher Buff zählt am meisten? |

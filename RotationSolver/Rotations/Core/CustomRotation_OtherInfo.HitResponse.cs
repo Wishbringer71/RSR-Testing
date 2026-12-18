@@ -211,9 +211,10 @@ public partial class CustomRotation
 	}
 
 	/// <summary>
-	/// Concept 14, "Ansturm der Tanks im Kampf" (A954): whether a tank's dash may go for damage - only at a boss, where no
-	/// pack follows before it dies; in a dungeon or an alliance raid the charge is kept for the way to the next pack. Asked
-	/// only behind the option that allows the damage use, off by default: the charge is kept for the way to a pack.
+	/// Concept 02, "Ansturm der Tanks im Kampf" (A954): whether a tank's dash may go for damage - only at a boss, where
+	/// no pack follows before it dies; in a dungeon or an alliance raid the charge is kept for the way to the next
+	/// pack. Asked only behind the option that allows the damage use, off by default: the charge is kept for the way to
+	/// a pack.
 	/// </summary>
 	protected static bool DashDamageTarget => HostileTarget is { } target && (target.IsBossFromIcon() || target.IsBossFromTTK());
 

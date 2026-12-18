@@ -73,7 +73,7 @@ public partial class RedMageRotation
 	/// </summary>
 	public int ManaNeededNoPooling()
 	{
-		// Concept 14, "Rotmagier: Mana vor Embolden" (A966): the combo's cost from the action sheet - Enchanted Riposte,
+		// Concept 01, "Mana vor Embolden" (A966): the combo's cost from the action sheet - Enchanted Riposte,
 		// Zwerchhau and Redoublement as far as the level has them (20, 35, 50).
 		var comboCost = (int)EnchantedRipostePvE.Action.PrimaryCostValue
 			+ (ZwerchhauPvE.EnoughLevel ? (int)EnchantedZwerchhauPvE.Action.PrimaryCostValue : 0)
@@ -91,7 +91,7 @@ public partial class RedMageRotation
 				return comboCost;
 			}
 
-			// Concept 14, "Rotmagier: Mana vor Embolden" (A957): the time until Embolden returns, as the pooling path reads it.
+			// Concept 01, "Mana vor Embolden" (A957): the time until Embolden returns, as the pooling path reads it.
 			// Read as the time since, the last 40 s before the window asked only 60 and "<= 15" never held.
 			switch (EmboldenPvE.Cooldown.RecastTimeRemain)
 			{

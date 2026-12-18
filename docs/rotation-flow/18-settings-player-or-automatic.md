@@ -10,19 +10,18 @@ sind, die durch routinen und ingame auswertungen besser geregelt werden können.
 ## Sachstand
 
 - **„Only use damaging gap closers within this distance" (ab Werk 3 Yalm) gilt für jeden Gapcloser mit Schaden.** Die
-  Vorstöße (Onslaught, Corps-a-corps, Gyoten) und die Sprungangriffe Intervene, Primal Rend, Crimson Cyclone,
-  Stardiver und Dragonfire Dive lesen die zentrale Grenze (`CustomRotation.GapCloserAllowed`), eine
-  Grenze der Rotation gilt zusätzlich; Forked Raiju geht nur mit seinem eigenen „Dangerous"-Schalter. Ein Sprungangriff
-  wählt sein Ziel innerhalb der Grenze, sobald dort eines steht („Abstand für Sprungangriffe", A961). Die Grenze gilt
-  einschließlich, wie „within" sagt: Steht sie auf 0 Yalm, geht ein Sprung auf ein Ziel, das er schon berührt – dann ist
-  er nur Schaden (seine Regel; A528). Die Anstürme der Tanks mit Ladungen (Intervene, Onslaught) fallen im Kampf als
-  Schaden nur mit ihrer Option, ab Werk aus, und dann nur gegen einen Boss; ohne sie bleiben sie der Bewegung, weil
-  die Ladung sonst für den Weg zum nächsten Rudel fehlt (seine Vorgabe, 20.11.2026; Konzept 14, „Tanks“, „Ansturm der Tanks im Kampf“). Trajectory
+  Vorstöße (Onslaught, Corps-a-corps, Gyoten) und die Sprungangriffe Intervene, Primal Rend, Crimson Cyclone, Stardiver
+  und Dragonfire Dive lesen die zentrale Grenze (`CustomRotation.GapCloserAllowed`), eine Grenze der Rotation gilt
+  zusätzlich; Forked Raiju geht nur mit seinem eigenen „Dangerous"-Schalter. Ein Sprungangriff wählt sein Ziel innerhalb
+  der Grenze, sobald dort eines steht („Abstand für Sprungangriffe", A961). Die Grenze gilt einschließlich, wie „within"
+  sagt: Steht sie auf 0 Yalm, geht ein Sprung auf ein Ziel, das er schon berührt – dann ist er nur Schaden (seine Regel;
+  A528). Die Anstürme der Tanks mit Ladungen (Intervene, Onslaught) fallen im Kampf als Schaden nur mit ihrer Option, ab
+  Werk aus, und dann nur gegen einen Boss; ohne sie bleiben sie der Bewegung, weil die Ladung sonst für den Weg zum
+  nächsten Rudel fehlt (seine Vorgabe, 20.11.2026; Konzept 02, „Ansturm der Tanks im Kampf“). Trajectory
   (Revolverklinge) und Shadowstride (Dunkelritter) greifen nicht an (Wirktexte: nur Ansturm und Feindseligkeit); sie
-  sind keine Gapcloser mit Schaden. Ausnahme nach seiner Entscheidung vom 04.11.2026: Der Schildansturm des
-  Beastmasters wählt nach eigener Grenze – unter den Gegnern bis zur Nahkampfreichweite den, dessen 6 y die meisten
-  Gegner erreichen –, unabhängig von dieser Grenze und von der Einengung der Sprungziele, und nie weiter (Konzept 01,
-  W5; A529).
+  sind keine Gapcloser mit Schaden. Ausnahme nach seiner Entscheidung vom 04.11.2026: Der Schildansturm des Beastmasters
+  wählt nach eigener Grenze – unter den Gegnern bis zur Nahkampfreichweite den, dessen 6 y die meisten Gegner erreichen
+  –, unabhängig von dieser Grenze und von der Einengung der Sprungziele, und nie weiter (Konzept 01, W5; A529).
 - **Jede Heilschwelle der Heiler-Rotationen liest die Vorausschau** von „Heal ahead of incoming damage", auch die auf den
   Gruppendurchschnitt und die Füllheilung („Heilung").
 - **„Use GCDs to heal" weicht der Gefahr.** Aus, überlässt die Einstellung GCD-Heilungen dem anderen Heiler (bei
@@ -173,14 +172,14 @@ Wen RSR angreift („Engage settings"), welche Markierungen gelten, FATE-, Jagd-
 Sichtkegel, Übungspuppen: Absichten, die das Spiel nicht kennt.
 
 - **„Engage settings" bleibt seine Entscheidung.** Ein Angriff auf einen ungebundenen Gegner zieht ihn. Ab Werk greift
-  RSR in der Gruppe nur gebundene Gegner an, also zählt auch die Flächenschwelle eines Tanks nur sie (Konzept 04,
-  „Bilanz im Kampf"). Ungebundene Gegner mitzuzählen hieße, mit der Fläche zu ziehen, was der Spieler nicht gezogen
-  hat – ein zweites Rudel, eine Patrouille. Den Preis eines solchen Fehlgriffs trägt die Gruppe, der Gewinn wäre eine
-  Fläche einen GCD früher; Sicherheit vor Schaden. *Gegenposition:* Upstream beschriftet „All targets that are in range
-  for any abilities (Tanks/Autoduty)" als Wahl für Tanks, und ein Tank im Wall-to-Wall will jedes Rudel auf dem Weg.
-  Nur weiß RSR nicht, welches Rudel er mitnehmen will – das Rudel vor der Bosstür, die Patrouille im Rücken –, also
-  bleibt die Wahl je Job bei ihm, die Voreinstellung bei der vorsichtigen. „Don't pull new enemies with AoE" (ab Werk
-  aus) ist dieselbe Entscheidung für die Flächen aller Jobs.
+  RSR in der Gruppe nur gebundene Gegner an, also zählt auch die Flächenschwelle eines Tanks nur sie (Konzept 03,
+  „Die Einstellung „Engage settings“ gilt auch für Flächen“). Ungebundene Gegner mitzuzählen hieße, mit der Fläche zu
+  ziehen, was der Spieler nicht gezogen hat – ein zweites Rudel, eine Patrouille. Den Preis eines solchen Fehlgriffs
+  trägt die Gruppe, der Gewinn wäre eine Fläche einen GCD früher; Sicherheit vor Schaden. *Gegenposition:* Upstream
+  beschriftet „All targets that are in range for any abilities (Tanks/Autoduty)" als Wahl für Tanks, und ein Tank im
+  Wall-to-Wall will jedes Rudel auf dem Weg. Nur weiß RSR nicht, welches Rudel er mitnehmen will – das Rudel vor der
+  Bosstür, die Patrouille im Rücken –, also bleibt die Wahl je Job bei ihm, die Voreinstellung bei der vorsichtigen.
+  „Don't pull new enemies with AoE" (ab Werk aus) ist dieselbe Entscheidung für die Flächen aller Jobs.
 - **„Boss time to kill" (90 s), „Dying time to kill" (10 s), „Dying HP" (2 %)** sind Stellvertreter. Ob ein Gegner ein
   Boss ist, sagt das Spiel selbst (`IsBossFromIcon`, Rang im Blatt `BNpcBase`); der Beschwörer liest beide Wege. Was
   „stirbt bald" heißt, hängt am Verbraucher – ob sich ein DoT, ein Ressourcenabbau, eine Positionierung noch lohnt –
@@ -203,7 +202,7 @@ gilt nach jedem Druck einige Sekunden lang, auch nach einer Heilung, und hätte 
 | Aktion | Typ | Grenze |
 |---|---|---|
 | Onslaught, Corps-a-corps, Hissatsu: Gyoten | Vorstoß mit Schaden | zentral; Onslaught als Schaden nur mit seiner Option, ab Werk aus |
-| Trajectory, Shadowstride | Vorstoß ohne Schaden (Wirktexte) | die Rotationen nutzen sie nur zur Bewegung (Konzept 14, „Tanks“, „Ansturm der Tanks im Kampf“) |
+| Trajectory, Shadowstride | Vorstoß ohne Schaden (Wirktexte) | die Rotationen nutzen sie nur zur Bewegung (Konzept 02, „Ansturm der Tanks im Kampf“) |
 | Intervene (Paladin) | Sprungangriff | zentral (`PaladinRotation`, gilt für jede Paladin-Rotation) |
 | Stardiver, Dragonfire Dive (Dragoon) | Sprungangriff | zentral und die Rotation (ab Werk 20 Yalm) |
 | Primal Rend (Krieger) | Sprungangriff | zentral und die Rotation (ab Werk 3,5 Yalm); „Dangerous"-Schalter |
@@ -435,6 +434,21 @@ im Code.
   keine Wiederbelebung). Der Rotmagier nimmt ihn nur mit „Use Swiftcast for damage", ab Werk aus (C150, A503). Die Rotations-Swiftcasts des Beschwörers sind ab Werk aus, die Heiler halten ihn mit „Swiftcast
   restriction" für die Wiederbelebung, der Weißmagier die letzte Ladung von Thin Air.
 
+**Churin- und Beiruta-Rotationen: Einstellungstexte gegen ihren Code.** Sein Auftrag vom 20.11.2026
+(„die 104 restlichen texte auch prüfen“), Stand 20.11.2026 (A936). Je Einstellung der 13 fremden Rotationen ihr Text
+gegen jede Stelle, die sie liest, auch über eine abgeleitete Eigenschaft.
+- *Umfang:* 157 von 157 Einstellungen, gezählt am 20.11.2026 – 53 mit Zahl im Text, 104 ohne; ChurinMNK, ChurinBRD,
+  ChurinDNC, ChurinMCH und ChurinDRK haben keine.
+- *Deckungsgleich:* jede. Beispiele, die genau hinzusehen verlangten: Die Bewegungs-Prognosis des Weisen geht nur, wenn
+  noch niemand einen Schild trägt (doppelte Verneinung in `CountMissing`); der Gelehrte wirft übrige Aetherflow-Stapel
+  vor dem nächsten Aetherflow ab (`FreshAetherflowSoon`); der Weißmagier heilt im Burst nicht nur fürs Laufen
+  (`CanUseMovementHeal`).
+- *Befund ohne Vorlage (Richtung des Autors):* Die Kampfvorgabe „AAC Cruiserweight M4 (Savage)“ des ChurinSMN schreibt
+  während des Kampfes die gespeicherten Einstellungen `AddCrimsonCyclone` und `SummonOrder` um und setzt sie danach
+  nicht zurück; nach dem Kampf gelten die Werte der Vorgabe weiter. Ob das gewollt ist, entscheidet sein Autor.
+- *Nach der Änderung des Forks:* „Uses Swiftcast or Acceleration“ (BeirutaRDM) gilt weiter – Acceleration immer,
+  Swiftcast ohne Rücklage für die Wiederbelebung (Konzept 11, A936).
+
 **Swiftcast: Wiederbelebung oder Schaden** (sein Vorschlag, dann seine Vorgabe, 03.11.2026: „schaden wird häufiger
 generiert als rezz, also muss verhindert werden, dass swiftcast für rezz nicht bereitsteht, außer spieler will explizit
 nicht mit swiftcast rezzen"; A503). Wirkung und Rechnung in Konzept 11, „Swiftcast bleibt für die Wiederbelebung bereit".
@@ -449,10 +463,10 @@ nicht mit swiftcast rezzen"; A503). Wirkung und Rechnung in Konzept 11, „Swift
   stufenabhängig; sie zu einem zusammenzulegen, hieße Upstreams meistgeänderte Datei umzubauen. Die Rücklage selbst ist
   zentral und gilt für jeden Job; nur die ausdrückliche Wahl sitzt bei der Rotation, die den Schaden kennt.
 - *Bewegung:* Jeder ausdrückliche Gefahrenschalter (Primal Rend, Crimson Cyclone, Forked Raiju, Displacement nach
-  Engagement, Corps-a-corps in Bewegung) ist ab Werk aus. Die Anstürme der Tanks mit Ladungen (Intervene, Onslaught) fallen
-  als Schaden nur mit ihrer Option, ab Werk aus, und dann nur gegen einen Boss (seine Vorgabe, 20.11.2026; Konzept 14, „Tanks“, „Ansturm der Tanks im Kampf“).
-  Die Vorstöße, die die Rotationen ab Werk als Schaden nutzen (Corps-a-corps), stehen unter der zentralen
-  Abstandsgrenze.
+  Engagement, Corps-a-corps in Bewegung) ist ab Werk aus. Die Anstürme der Tanks mit Ladungen (Intervene, Onslaught)
+  fallen als Schaden nur mit ihrer Option, ab Werk aus, und dann nur gegen einen Boss (seine Vorgabe, 20.11.2026;
+  Konzept 02, „Ansturm der Tanks im Kampf“). Die Vorstöße, die die Rotationen ab Werk als Schaden nutzen
+  (Corps-a-corps), stehen unter der zentralen Abstandsgrenze.
 - *Für den Abgleich mit The Balance vorgemerkt* (Spieltatsache oder Strategie, keine Spielerentscheidung):
   - Restzeiten von Swift und Hunt vor Reawaken (je 10 s) und der Bündelzeitpunkt vor Serpent's Ire (75 s), Viper –
     abgeglichen (A387): The Balance nennt für beide keine Zahl; der Reawaken-Ablauf dauert laut Spielblatt 13,2 s,
@@ -476,8 +490,8 @@ nicht mit swiftcast rezzen"; A503). Wirkung und Rechnung in Konzept 11, „Swift
     (`CustomRotation.IsTimeToKillMeasured`); danach entscheidet die Messung gegen die Zeit bis zum Tod der Aktion (A387).
     So hält sie Bio nicht auf einem Ziel zurück, dessen gemessene Zeit lang genug ist.
 
-**Beschwörer: Upstreams Optionen (444388102) nach dem Nachteil** (seine Frage nach A497; Wirkung im Einzelnen
-Konzept 14, „Beschwörer"):
+**Beschwörer: Upstreams Optionen (444388102) nach dem Nachteil** (seine Frage nach A497; Wirkung im Einzelnen Konzept
+01, SMN, „Eine offene Gunst verfällt mit der nächsten Beschwörung“, der Trank Konzept 14, „Beschwörer“):
 
 | Option, ab Werk | Was sie im Fork tut | Nachteil der Option | Nachteil einer Entscheidung im Spiel | Stand |
 |---|---|---|---|---|

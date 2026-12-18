@@ -5,8 +5,9 @@ namespace RotationSolver.Rotations.Ranged.Machinist;
 
 public partial class MachinistRotation
 {
-	// Concept 14, "Das Ende der Gruppe" (A591): whether the Battery stays from the end of one fight to the start of the next
-	// in the same area - stated by no text, measured here: null until the first such pair is seen.
+	// Concept 01, "Die Königin auf einer fallenden Gruppe" (A591): whether the Battery stays from the end of one fight
+	// to the start of the next in the same area - stated by no text, measured here: null until the first such pair is
+	// seen.
 	private static bool? _batteryKept;
 
 	private static bool _batteryWasInCombat;
@@ -16,7 +17,8 @@ public partial class MachinistRotation
 	private static uint _batteryArea;
 
 	/// <summary>
-	/// Whether the Battery has been seen to stay between two fights in the same area (concept 14, A591). Only then is
+	/// Whether the Battery has been seen to stay between two fights in the same area (concept 01, "Die Königin
+	/// auf einer fallenden Gruppe", A591). Only then is
 	/// holding the Automaton Queen back from a pack about to fall worth it; while it is unknown, or was seen lost, a part of
 	/// her damage beats none.
 	/// </summary>
@@ -89,11 +91,11 @@ public partial class MachinistRotation
 	/// Crossbow on 6+" while every target stands in their 5 y, on 4+ with one outside, on 2+ with two or more outside.
 	/// </summary>
 	/// <remarks>
-	/// The potencies, the falloff, the recast cut and the Overheated bonus are read from the tooltips at the synced level
-	/// (<see cref="ActionTooltip"/>), the recasts from the game, how many enemies the cut actions reach from their own
-	/// target selection - so the breakpoint follows the patch and where the enemies stand (concept 14, "Vergleich mit The
-	/// Balance"). A figure that cannot be read answers true: Auto Crossbow then goes by its AoE count, as before.
-	/// DefenseTrace.log notes once per level what was read.
+	/// The potencies, the falloff, the recast cut and the Overheated bonus are read from the tooltips at the synced
+	/// level (<see cref="ActionTooltip"/>), the recasts from the game, how many enemies the cut actions reach from
+	/// their own target selection - so the breakpoint follows the patch and where the enemies stand (concept 01, "Auto
+	/// Crossbow nur, wo es mehr bringt als Blazing Shot"). A figure that cannot be read answers true: Auto Crossbow
+	/// then goes by its AoE count, as before. DefenseTrace.log notes once per level what was read.
 	/// </remarks>
 	/// <param name="coneTargets">The enemies Auto Crossbow would hit.</param>
 	/// <returns>True when Auto Crossbow deals more, or the figures are not known.</returns>

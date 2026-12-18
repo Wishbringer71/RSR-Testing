@@ -1,7 +1,7 @@
 namespace RotationSolver.Rotations.Duties;
 
 /// <summary>
-/// Concept 03, "Der Burst des Jobs als Uhr, und ein Verstärker, der ihm folgt: Phantom Aim" (A885): Phantom Aim waits
+/// Concept 03, "Der Burst des Jobs als Uhr" (A885): Phantom Aim waits
 /// for the job's next burst when waiting costs no use over the rest of the fight.
 /// </summary>
 public sealed partial class PhantomDefault

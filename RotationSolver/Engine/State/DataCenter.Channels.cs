@@ -24,7 +24,7 @@ namespace RotationSolver.Engine.State;
 internal static partial class DataCenter
 {
 	/// <summary>
-	/// Concept 14, "Das Ende der Gruppe" (A591): the time until the last hostile in combat falls - their HP over their
+	/// Concept 03, "Das Ende der Gruppe" (A591): the time until the last hostile in combat falls - their HP over their
 	/// common fall per second from the health history, as if the damage went on to the others after each fall. It answers
 	/// "how long is there something to hit", where <see cref="AverageTTK"/> answers "when does the average hostile fall": a
 	/// hostile without a measured fall left the mean, and a boss beside a few adds averaged with them. PositiveInfinity
@@ -77,11 +77,11 @@ internal static partial class DataCenter
 	}
 
 	/// <summary>
-	/// Whether a channel of the player runs that another action would end and that is still of use (concept 14, "Ein Kanal,
-	/// den eine weitere Aktion beendet", A380, A733): Flamethrower and Apokalypsis while their status stands, he stands
-	/// still and a hostile is within the action's range in the cone before him; Chelonian Gate while its status stands and
-	/// he stands still. "Effect ends upon using another action or moving" (their effect texts), so whatever reads this keeps
-	/// other actions back.
+	/// Whether a channel of the player runs that another action would end and that is still of use (concept 03, "Ein
+	/// Kanal, den eine weitere Aktion beendet", A380, A733): Flamethrower and Apokalypsis while their status stands, he
+	/// stands still and a hostile is within the action's range in the cone before him; Chelonian Gate while its status
+	/// stands and he stands still. "Effect ends upon using another action or moving" (their effect texts), so whatever
+	/// reads this keeps other actions back.
 	/// </summary>
 	/// <remarks>
 	/// Recognition only. Read by every action's check, so computed once per frame. Writes one trace line when such a channel

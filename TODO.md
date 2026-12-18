@@ -244,7 +244,7 @@ Konzept 09, „Abschütteln hebt Glieder auf (K1)“.
 Fällt Blutbad ohne Gegner in Reichweite, heilt es nichts, fehlt danach 90 s und beendet beim Samurai Meditate.
 Ort: Abwehr und Heilung der Nahkämpfer ohne Gegner in Reichweite.
 Nächster Schritt: Blutbad nur, wo in seinen 20 s getroffen wird; Code in Schritt 3.
-Konzept 14, „Wo Angriff die Abwehr beendet: die Kanäle“.
+Konzept 02, „Bloodbath nur, wo getroffen wird“.
 
 ### Aktionsmatrix: gehaltene Kanäle ohne Sperre, Phantom Flurry fehlt · N
 
@@ -1642,7 +1642,7 @@ Auf genau drei Gegnern mit vollen Ladungen kostet der Flammenwerfer rund 80 Pote
 10 s je Aktion ein Drittel einer Ladung verfällt.
 Ort: Einsatzregel des Flammenwerfers.
 Nächster Schritt: eine volle Ladung im Weave vor dem Kanal ausgeben; Code in Schritt 3.
-Konzept 14, „Maschinist“.
+Konzept 01, MCH, „Flamethrower fällt anstelle des Füllers auf ein stehendes Rudel“.
 
 ### Samurai: Meikyo Shisui ohne Higanbana auf dem Ziel · N
 
@@ -1651,7 +1651,7 @@ voll, und im Rudel fehlen die Meikyo-Folgen.
 Ort: Meikyo-Regel des Samurai.
 Nächster Schritt: Higanbana nur verlangen, wo es gehen darf, sonst gehen, bevor die Ladungen voll stünden; Code in
 Schritt 3.
-Konzept 14, „Samurai: Meikyo Shisui und Higanbana“.
+Konzept 01, SAM, „Meikyo Shisui und Higanbana“.
 
 ### Rotmagier: Manaleiter vor Embolden ohne Herleitung · N
 
@@ -1660,7 +1660,16 @@ die Kombo zu lange oder zu kurz.
 Ort: Manaschwellen des Rotmagiers vor Embolden.
 Nächster Schritt: Schwellen aus Zeit bis Embolden, Manazuwachs und Kosten herleiten und am Modell prüfen; Code in
 Schritt 3.
-Konzept 14, „Rotmagier: Mana vor Embolden“.
+Konzept 01, RDM, „Mana vor Embolden“.
+
+### Abgleich mit The Balance: ungeprüfte Punkte · N
+
+Ob No Mercy (Revolverklinge) an der Einwebposition fällt, die The Balance je GCD-Geschwindigkeit nennt, und ob Barde
+(Bloodletter nicht bei drei Ladungen) und Pictomancer (Musen nicht überlaufen) über die Ladungsregeln hinaus mit The
+Balance übereinstimmen, ist ungeprüft; weicht eine ab, fehlt in jedem Fenster Schaden, ohne dass der Abgleich es zeigt.
+Ort: Abgleich der Revolverklinge, des Barden und des Pictomancers mit The Balance.
+Nächster Schritt: die Guides der drei Jobs lesen und gegen die Konzeptstellen halten; Code in Schritt 3.
+Konzept 14, „Tanks“ und „Schadensausteiler: Ressourcen und Buffs“.
 
 ### Negativliste der Tankbuster-Marker: ein Fehlschlag listet einen bestätigten Marker · N
 
@@ -1676,7 +1685,7 @@ Mit Wildfire nur auf Bossen wartet die freie Überhitzung aus Barrel Stabilizer 
 stirbt das Rudel vorher, gehen die fünf Schüsse an das nächste oder verfallen.
 Ort: Rückfall vor Ablauf des Maschinisten.
 Nächster Schritt: Loop zur Konstruktion im Konzept, Code in Schritt 3.
-Konzept 14, „Rückfälle vor Ablauf, je Job“.
+Konzept 01, MCH, „Hypercharged fällt in der letzten Gelegenheit, wenn Wildfire ausbleibt“.
 
 ### Tänzer: Partnerwechsel gegen Standard Finish und Devilment des alten Partners · N
 
@@ -2079,7 +2088,7 @@ der beiden Stellen die beabsichtigte ist (A11). *Konzept:* 19.
 ### Die Modelle von Maschinist, Samurai und Monk bilden ihre Rotation von Hand nach · R
 *Kosten:* Ändert sich der Ruf der Königin oder die GCD-Folge in `MCH_Reborn`, die GCD-Folge oder der Meikyo-Zweig in
 `SAM_Reborn`, Perfect Balance, die Buffs oder die GCD-Folge in `MNK_Reborn`, rechnen `machinist_balance_model.py`,
-`samurai_balance_model.py` und `monk_balance_model.py` weiter die alte Regel, und Konzept 14 nennt ihre Ergebnisse. *Auflösung:* jede solche Änderung trägt im selben Commit die Anpassung des Modells. *Konzept:* 14.
+`samurai_balance_model.py` und `monk_balance_model.py` weiter die alte Regel, und die Konzepte 01 (MCH, SAM, MNK) und 14 („Maschinist“) nennen ihre Ergebnisse. *Auflösung:* jede solche Änderung trägt im selben Commit die Anpassung des Modells. *Konzept:* 01, 14.
 
 ### Fork-Member in Dateien von Upstream · U
 Die Member in `fork_placement.json`, vor allem statische Felder mit Startwert und Einstellungen, die stehen bleiben müssen, dazu Structs, Interfaces und kleinere Dateien. *Kosten:* Ein Sync, der neben ihnen ändert, kann einen
@@ -2117,6 +2126,16 @@ Auflösung: Werte aus Wirkdauer und Abklingzeit ableiten oder als Ausnahme mit L
 Konzept 09, „Ohne Vorhersage: die Zeitregel“.
 
 ## Warten auf Daten oder Fremde
+
+### Beschwörer: Miasma-Nova und Schmerzensflare am nächsten Mitschnitt · N
+
+Ob das Ende des Wartens auf das Zwei-Minuten-Fenster seine Meldung behebt, der Beschwörer nutze Miasma-Nova und
+Schmerzensflare nicht, ist ohne Mitschnitt unbelegt. Trifft es nicht zu, stehen die Leiste und Energieentzug weiter
+still, und je Minute fehlen zwei Ausgaben.
+Ort: Aetherflow-Ausgaben des Beschwörers.
+Auflösung: der nächste Mitschnitt eines Beschwörers; zwischen zwei Energieentzug oder Energiesiphon liegen höchstens die
+Abklingzeit und ein GCD, widerlegt, wenn ein Abstand weit darüber liegt, während die Leiste voll ist (A952).
+Konzept 01, SMN, „Die Necrotize der ungeraden Minute warten auf das Zwei-Minuten-Fenster“.
 
 ### Flächengröße: Annahmen ohne Vorhersage · N
 

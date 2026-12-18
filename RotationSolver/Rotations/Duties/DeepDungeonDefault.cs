@@ -9,8 +9,8 @@ internal sealed class DeepDungeonDefault : DeepDungeonRotation
 	private static HashSet<uint>? _transfigurationIds;
 	private bool _wasTransformed;
 
-	// Concept 03, "Tiefe Gewölbe: Verwandlung" (A614): transformed, the job's actions are locked, so the attack of the form
-	// goes first. Which form the player has is not read: the game allows only the actions of the form he has.
+	// Concept 23, "Tiefe Gewölbe: Verwandlung" (A614): transformed, the job's actions are locked, so the attack of the
+	// form goes first. Which form the player has is not read: the game allows only the actions of the form he has.
 	public override bool EmergencyGCD(IAction? nextGCD, out IAction? act)
 	{
 		TraceTransformation();

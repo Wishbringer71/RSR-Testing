@@ -771,7 +771,7 @@ public partial class CustomRotation
 
 	/// <summary>
 	/// Whether an own action whose status has not shown yet stands at the hit (concept 09, "Wann eine eigene
-	/// Aktion als stehend zählt"): gone out inside its window for this cast - from the plan, another path or by
+	/// Abwehr als stehend zählt"): gone out inside its window for this cast - from the plan, another path or by
 	/// hand, as the forecast noted at the press -, or lasting over the horizon by its duration from the press. Not when the own copy that ran at the press already lasts over the horizon - a
 	/// renewal: that copy is in the forecast's figures already. <paramref name="windowCounts"/>: false when the
 	/// horizon reaches past the cast the press was planned for, which its window does not cover.
