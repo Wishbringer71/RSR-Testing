@@ -730,33 +730,17 @@ eine gesperrte Aktion in einem Kampf mit Paralyse. Nächster Schritt: den Anteil
 seinen Mitschnitten messen und gegen den Wert eines Heilgegenstands auf der Skala wiegen. Konzept 21, K8, *Wann, einer
 zur Zeit, in dieser Reihenfolge*, Regel 8.
 
-### Konzept 21: Anforderungen und tragende Annahmen; Loop-Ertrag für K1 bis K8, K10 bis K14, K16, K17, Horn und Wirkungen außerhalb der Skala · N
+### Konzept 21: Optionen mit Nullvariante und drei Hypothesen für K1 bis K6, K8, K10, K11, K16 und die Ziele · N
 
-Konzept 21 führt keinen Abschnitt „Anforderungen und tragende Annahmen“ (seine Vorgaben → Kriterium → Stelle → Beleg →
-Messweg); K9 hat seinen, K10, K11, K13, K14, K16 und das Horn der Rückkehr nicht, obwohl Rast, Kaufliste, Weg, Hornwahl,
-Futter, die Reserve der Begleiter (sie hält Zähnefletschen von einem knappen Endkampf-Heiler zurück) und das Zurückholen
-eines Begleiters in den Kampf eingreifen; die Bonusregeln von K15 führen ihre Kriterien nur im Text. Die Tabelle unter
-„Ziel des Laufs“ führt seine Vorgaben zu „Wirkungen außerhalb der Skala“ (06.12.2026), zum Horn (06.12.2026) und zu K17
-(07. und 18.11.2026) nicht, ebenso nicht seine Vorgaben vom 07.11.2026 zu „Über das Brett“ (nichts verfällt nach dem
-Endkampf, Synergien der Gegenstände, Ausrichtung auf die Summe der anstehenden Kämpfe), seinen Hinweis zum Rückstoß und
-die Erhebung der Wechselwirkungen zu Beginn; ihre Zeilen Z17 bis Z20, Z24 und Z30 zu „Plätze über das Brett“ nennen
-unter „Stelle“ Code statt der Konzeptstelle; und K12 nennt die tragende Annahme der Sanduhr – Death trifft als Kegel
-unter 180° nur deine Halbebene – nur im Text. Optionen mit Nullvariante fehlen für K1 bis K6, K8, die Reserve und den
-Unterbrecher (K11), die Campsite, den Laden und den Weg (K10), K16 und „Über das Brett“ (Heilung, die keiner mehr
-braucht; Schaden dorthin; Zeitpunkt im Kampf; Rückstoß), eine Falsifikation mit allen drei Hypothesen für K1, K4, K5, K6
-und K8; die tragenden Annahmen von K10 stehen nur verstreut als unbelegt (Gesamtanteil der Rast auf den übrigen
-Brettern, Teilen eines ganz gefüllten Begleiters, der Höchstwert der Last unterschätzt den nächsten Lauf nicht). K6 hat
-keine Zeile in der Tabelle unter „Ziel des Laufs“ und keine tragenden Annahmen (der Rückruf `[1, Platz]` trägt; der
-größte gemessene Verlust je Einsatz bildet das Risiko ab); die Behebung vom 05.12.2026 (P1 bis P7) führt Gegenthesen nur
-zu P2, P5 und P6, keine Optionen mit Nullvariante und keine drei Hypothesen. Die Tabelle unter „Ziel des Laufs“ hat
-keine Spalte „Beleg“ und keine Zeilen für seine Vorgaben vom 15.11.2026 zu den angebotenen Zielen
-(„leveln nicht mehr anbieten“, „bonus nur anzeigen, wenn absolut sicher“, der Mindestrang des nächsten Bretts) und zum
-Knopf „Start“; ihre Zeilen Z11 bis Z25 und Z30 betreffen K8, den Laden (K10) und das Tempo und gehören zu deren Trägern,
-die sie heute nicht nennen. „Angebotene Ziele (A821)“ und „Kader stimmt: Start statt Apply (A821)“ haben keine Optionen
-mit Nullvariante, der Start keine Hypothesen (1) und (2), obwohl ein Fehlgriff auf einen Knopf des Spiels den Lauf
-kostet. Im Kampf: Eine Regel, deren Alternativen nie gerechnet wurden, kann eine bessere übersehen, etwa ob ein Horn für
-spätere Gegner wartet oder ob ein Grimoire vor einem ungemeldeten Treffer geht. Nächster Schritt: nach dem Audit aller
-Teile von Konzept 21 den Abschnitt schreiben und je Regel Optionen, SWOT im Kampf und die drei Hypothesen nachtragen.
+Konzept 21 führt seine Anforderungen und tragenden Annahmen unter „Anforderungen und tragende Annahmen“; Optionen mit
+Nullvariante fehlen aber für K1 bis K6, K8, die Reserve und den Unterbrecher (K11), die Campsite, den Laden und den Weg
+(K10), K16, „Über das Brett“ (Heilung, die keiner mehr braucht; Schaden dorthin; Zeitpunkt im Kampf; Rückstoß),
+„Angebotene Ziele (A821)“ und „Kader stimmt: Start statt Apply (A821)“, und eine Falsifikation mit allen drei
+Hypothesen für K1, K4, K5, K6 und K8, für den Start die Hypothesen (1) und (2), obwohl ein Fehlgriff auf einen Knopf des
+Spiels den Lauf kostet. Die Behebung vom 05.12.2026 (P1 bis P7, „Zwei Läufe auf Brett 3“) führt Gegenthesen nur zu P2,
+P5 und P6 und keine Optionen und Hypothesen. Im Kampf: Eine Regel, deren Alternativen nie gerechnet wurden, kann eine
+bessere übersehen, etwa ob ein Horn für spätere Gegner wartet oder ob ein Grimoire vor einem ungemeldeten Treffer geht.
+Nächster Schritt: je Regel Optionen samt Nullvariante, SWOT im Kampf und die drei Hypothesen im Loop nachtragen.
 Konzept 21.
 
 ### Konzept 22: Optionen mit Nullvariante für die eingreifenden Regeln · N

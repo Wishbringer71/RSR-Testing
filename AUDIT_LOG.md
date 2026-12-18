@@ -37173,6 +37173,51 @@ eine Regel sucht, fand sie unter einem fremden Punkt nicht.
   cmark-gfm (3 Abschnitte zweiter, 25 dritter, 9 vierter Ebene, 3 Tabellen), Wortabgleich vor und nach jedem Umbau;
   kein Code gelesen.
 
+### A1174 · Audit je Konzept, Schritt 2: Anforderungen und tragende Annahmen in Konzept 21 (18.12.2026)
+
+Schritt 2 seines Auftrags vom 16.12.2026 an Konzept 21, am Stand 6e8ee9d42, ohne Code, von mir selbst: der erste Teil
+des TODO-Eintrags „Konzept 21: Anforderungen und tragende Annahmen; Loop-Ertrag für K1 bis K8, K10 bis K14, K16, K17,
+Horn und Wirkungen außerhalb der Skala“ (Klasse G9). Grund: `konzepte.md`, „Konzepte“, verlangt für ein Konzept, das
+ins Spielgeschehen eingreift, seine Anforderungen und tragenden Annahmen in einem Abschnitt.
+- *Neuer Abschnitt* `## Anforderungen und tragende Annahmen` vor `## Strategien`, mit `### Anforderungen je Träger`
+  (sieben Tabellen: Kader, Ziel des Laufs und Start; im Brett unter jedem Ziel; Hörner; Gegenstände über das Brett;
+  Plätze, Laden und Verkauf; Weg und Rast; Schatz, Beute und Skala; Endkampf) und `### Tragende Annahmen`.
+- *Tabelle aus K7 verlegt:* Z1 bis Z30 standen unter K7, *Ziel des Laufs*, obwohl Z7, Z10 bis Z15 und Z17 bis Z25
+  und Z30 K8, den Laden, den Weg, das Tempo und K15 betreffen. Jede Zeile steht jetzt bei ihrem Träger; die Nummern
+  bleiben, weil Konzept 21 und Kommentare im Code (`BeastmasterCrucibleTeam.cs` u. a.) sie nennen. Die Spalte „Stelle“
+  nennt die Konzeptstelle, dahinter den Bezeichner; neu ist die Spalte „Beleg“ mit dem Archiveintrag seiner Angabe. K7
+  verweist an der alten Stelle auf den Abschnitt, ebenso der eine Verweis „(K7, „Ziel des Laufs", Z26, A806)“.
+- *Neue Zeilen Z31 bis Z61* für seine Vorgaben, Präzisierungen, Vorschläge, Hinweise, Fragen und Meldungen, die die
+  Tabelle nicht führte: angebotene Ziele und Levelgrenze (15.11., A821, A822), Start (15.11., A821, A897), Kader auf
+  Wunsch (05.11., A533), leichtes Brett und Punkte (11.11., A706, A687, A689), K2 (sein Beispiel, A532, A581), K3
+  (05.11., A536), K6 (Optionstext und seine Meldung vom 05.11., A561, A576), K11 (05.11. und 11.11., A643, A710), K16
+  (11.11., A692, A711), „Über das Brett“ (07.11., A663 bis A666: nichts verfällt, Synergien, Summe der anstehenden
+  Kämpfe, Rückstoß), Laden nach K8 (14.11., A796, A797), Weg und Rast (05.11., 07.11., 15.11.; A632, A656, A821;
+  Campsite und Futter 06.11., A631; Futterplätze 07.11., A657), Schatz (05.11. und 07.11., A578, A656), Beute (18.11.,
+  A892), Wirkungen außerhalb der Skala (06.12., A1016, A1017, A1026), Horn der Rückkehr (06.12., A1018, A1019). Je
+  Zeile Kriterium und Messweg aus der Konzeptstelle, die sie trägt; eine Spurzeile nur, wo das Konzept sie nennt, sonst
+  das Fenster oder der Mitschnitt.
+- *Tragende Annahmen gebündelt:* K2 (das Blatt nennt alle Gegner; Preis nur Schaden), K6 (Rückruf `[1, Platz]`; der
+  größte gemessene Verlust je Einsatz bildet das Risiko ab), K10 (90 % Rast ohne Lesung; Teilen eines ganz gefüllten
+  Begleiters; der Höchstwert der Last unterschätzt den nächsten Lauf nicht; Laden vor dem Endkampf ohne Heilung), K12
+  (Death als Kegel unter 180°). Je Annahme: was geschieht, wenn sie nicht stimmt, und der Messweg. Die schon bei ihrer
+  Regel stehenden (K7 (a) bis (c), K9 (a) bis (d), Verkauf durch RSR, getragener Blink) nennt der Abschnitt mit Titel
+  und Inhalt in einem Halbsatz.
+- *Geprüft:* Jedes Zitat gegen die Konzeptstelle, die es führt; jede Archivnummer mit `archive.py show` (Titel und
+  Datum); jeder kursive Titel im neuen Abschnitt gegen den Text des Konzepts (Skript: kein fehlender außer den
+  eigenen Zwischentiteln). Zehn Zeilen des ersten Entwurfs berichtigt, bevor sie eingesetzt waren: Z37 gab als seine
+  Hinweise aus, was Messungen waren (seine Meldungen laut A689: Ausbeute nicht optimal, Boni recherchieren); Z35 nannte
+  A532 statt A533; Z39, Z43, Z45 hatten einen Messweg oder ein Kriterium, das das Konzept so nicht nennt; Z49 belegte
+  seine Vorgabe mit Bauentscheidungen statt mit CLAUDE.md; Z53, Z59 und Z61 gaben das Kriterium ungenau wieder.
+- *Offen, im TODO* („Konzept 21: Optionen mit Nullvariante und drei Hypothesen für K1 bis K6, K8, K10, K11, K16 und die
+  Ziele“): Optionen samt Nullvariante und SWOT, die drei Hypothesen und P1 bis P7. Die Bonusregeln von K15 folgen dem
+  *Grundsatz* (Z7, Z37); eine Zeile je Bonus wäre dieselbe Anforderung fünfzehnmal.
+- *Für Schritt 3 vorgemerkt:* Z32 – der Build bietet Score ohne Begleiter am Cap nach der Chance an (TODO „Crucible:
+  Score angeboten nach der Chance statt nur gemessen ungefährdet“); die Bezeichner der Spalte „Stelle“ gegen den Code.
+- *Prüfgrad:* statisch am Konzept und am Archiv; `check_doc_currency --strict` (D3/D5/D6 0), `check_concept_structure
+  --strict`, `check_concept_identifiers --strict`, `check_concept_refs`, `check_md_tables`, `check_concept_links`,
+  `check_doc_references` ohne Befund; volle CI vor dem Push. Keine Prüfrunde durch einen Hilfsagenten.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
