@@ -182,6 +182,13 @@ Ort: Text von `HardCastRaiseType`.
 Nächster Schritt: Text ergänzen; Code in Schritt 3.
 Konzept 11, „`HardCastRaiseType`“.
 
+### BeirutaWHM: Thin Air wirkt Raise hart, gleich was der Hartwirk-Modus erlaubt · N
+
+Am Stand vom 26.10.2026 gab `BeirutaWHM` mit Thin Air das Ergebnis seines Raise-Zweigs in `GeneralGCD` zurück: Raise
+acht Sekunden hart, auch unter `NoHardCast` und in den Nur-Heiler-Modi mit lebendem zweitem Heiler; im Laufen gar kein
+GCD. Ort: `BeirutaWHM`, `GeneralGCD`. Nächster Schritt: in Schritt 3 am Code bestätigen, dann den Zweig entfernen wie in
+`WHM_Reborn`. Konzept 11, „`HardCastRaiseType`“.
+
 ### Searing Light mit zweitem Beschwörer: Solar läuft dem Buff davon · N
 
 Bei GCD unter 2,50 s und einem zweiten Beschwörer, der nicht im eigenen Solar-Fenster zündet, wartet der Buff je

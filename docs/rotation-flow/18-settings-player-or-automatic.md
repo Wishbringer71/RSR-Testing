@@ -111,6 +111,18 @@ Listenfenster (Konzept 13, „Stufe 5", A496).
 schlichten und die je Job geführten Schalter (A407), etwa „Heal ahead of incoming damage" oder „Raise with Swiftcast
 or Dualcast" auf an.
 
+**`TargetColor` ist entfernt** (A339), zusammen mit `SwiftcastBuffer` (Konzept 11, „Ausgeschlossen“). Sie färbte einen
+Kreis um das Ziel der nächsten Aktion und verlor ihren Leser mit der Zeichenbibliothek XIVPainter (Upstream 72f43cbcf,
+2024, mit dem Verweis auf BossModReborn); RSR zeichnet seither nichts in die Welt. Eine Zeichnung neu zu bauen wäre eine
+Funktion ohne Bedarf: Ein Angriffsziel setzt RSR als Spielziel, das das Spiel selbst markiert; BossModReborn zeichnet
+die Mechaniken; wen RSR mit einer Abwehr bedient, schreibt `DefenseTrace.log`.
+
+**Gespeicherte Werte bei einem Versionswechsel** (`Configs.Migrate`, A389): Bei einem Versionswechsel behält jede
+Einstellung, die es noch gibt, ihren Wert, und die alte Datei bleibt als Kopie liegen. Gespeichert ist der Wert, nicht
+die Vorgabe: Eine Korrektur, die einen Vorgabewert ändert, erreicht gespeicherte Konfigurationen nur über einen eigenen
+Schritt der Fork-Zählung `ForkVersion` in `Configs.Migrate` (Beispiel: die Verzögerungen von Unterbrechung und
+Provokation, „Tarnung: Zufallsverzögerungen“).
+
 ### Tarnung: Zufallsverzögerungen
 
 Neun Einstellungen lassen RSR vor einer Aktion zufällig warten. Sieben davon, damit er weniger mechanisch aussieht; das

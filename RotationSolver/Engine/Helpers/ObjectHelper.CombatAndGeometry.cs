@@ -19,8 +19,9 @@ namespace RotationSolver.Engine.Helpers;
 
 public static partial class ObjectHelper
 {
-	// A788, A983 (concept 11, "Ein Toter in Bewegung, einmal je Bild"): the answer is kept for the sample, so every caller
-	// in a frame gets the same one; the sample is a fixed time, so the distance threshold does not depend on the frame rate.
+	// A788, A983 (concept 11, "Ein Toter in Bewegung: eine Antwort je 75 ms"): the answer is kept for the sample, so
+	// every caller in a frame gets the same one; the sample is a fixed time, so the distance threshold does not depend
+	// on the frame rate.
 	private const long MovingSampleIntervalMs = 75;
 	private static readonly Dictionary<ulong, (long Tick, Vector3 Pos, bool IsMoving)> LastPositions = [];
 

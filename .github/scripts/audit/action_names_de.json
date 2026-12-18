@@ -1705,6 +1705,34 @@
       "identifier": "ShieldBashPvE",
       "kind": "action",
       "source": "game data, xivapi v2 Action 16 language=de, 2026-12-18"
+    },
+    {
+      "de": "Steinga",
+      "en": "Stone III",
+      "identifier": "StoneIiiPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 3568 language=de, 2026-12-18"
+    },
+    {
+      "de": "Kurieren",
+      "en": "Succor",
+      "identifier": "SuccorPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 186 language=de, 2026-12-18"
+    },
+    {
+      "de": "Karfunkel-Beschwörung",
+      "en": "Summon Carbuncle",
+      "identifier": "SummonCarbunclePvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 25798 language=de, 2026-12-18"
+    },
+    {
+      "de": "Benediktion",
+      "en": "Benediction",
+      "identifier": "BenedictionPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 140 language=de, 2026-12-18"
     }
   ]
 }

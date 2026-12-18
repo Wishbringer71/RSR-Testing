@@ -35151,6 +35151,72 @@ am Stand 3998abbb0.
   `check_concept_identifiers.py --strict`, `check_concept_refs.py`, `check_concept_links.py`, `check_action_names.py`,
   `check_concept_structure.py --strict` und `run_ci_checks.py` grün.
 
+### A1141 · Audit je Konzept, Schritt 2: Konzept 11 (18.12.2026)
+
+Schritt 2 seines Auftrags vom 16.12.2026: Form, Aktualität und Zuständigkeit von `11-raise-dispatch.md` ohne Code,
+am Stand 22b2ae232.
+- *Mechanischer Durchgang* (17.12.2026, `mech.py` im Notizordner): 4 Chronikwörter, 3 Positionsangaben „wie oben“ und
+  60 Archivnummern. Befunde sind drei Chronikwörter, die eine frühere Fassung voraussetzten: „feuert jetzt im späten
+  Webfenster“, „für die `GetDeath` `IsEnemy` gar nicht mehr fragt“ und „trägt die Zeile jetzt den richtigen Grund“; sie
+  sagen jetzt, was gilt („feuert im späten Webfenster“, „nicht fragt“, die Zeile „raise: …“ nennt die Zeit je Toten).
+  Das vierte („der Achtergruppe jetzt aufsteht“) beschreibt das Spiel. Die drei Positionsangaben in der Tabelle von
+  `HardCastRaiseType` waren richtig; sie nennen jetzt die Zeile, auf die sie zeigen („weicht ab wie `HardCastNormal`“).
+- *Lesender Durchgang* (17.12.2026, zwei Hilfsagenten gegen G1 bis G12, Berichte T29 und T30 im Notizordner): T29
+  mit 22 Befunden (3 hoch, 10 mittel, 9 niedrig), T30 mit 17 (1 hoch, 4 mittel, 12 niedrig); T29 B4 und T30 B1 sind
+  derselbe Befund.
+- *Hoch:* (1) Der Sachstand nannte den alten Zeitpunkt von Swiftcast und erklärte den geführten Defekt „Wiederbelebung:
+  laufendes Swiftcast oder Dualcast geht bei Rotmagier und Beschwörer an die Heilung“ zur Bauart. Er nennt jetzt das
+  späte Webfenster, `SwiftRaisePending` und den Defekt als Defekt, dazu neu „Wer wann wiederbelebt“ mit allen Regeln.
+  (2) „Geprüft und ohne Befund“ stand in der Zielauswahl neben dem Defekt „Wiederbelebung: Tank zuerst nur bei zwei
+  toten Tanks, auch in der leichten Gruppe“; der Satz ist entfernt, die Staffel trägt den Vermerk *Defekt*. (3)
+  `IgnoreClipping` hieß „bleibt als eigener Punkt“ und zugleich „ausgeschlossen“; es steht jetzt einmal, unter „Die
+  Ausführungssperre und `IgnoreClipping`“ (die Sperre der Wahl), und „Ausgeschlossen“ verweist dorthin.
+- *Eingearbeitet* (Skripte k11a und k11b im Notizordner): ein Abschnitt „Anforderungen und tragende Annahmen“ mit W1
+  bis W10, sieben tragenden Annahmen (Stufe aus `ICharacter.Level`, 5 s reichen nach der eigenen Wiederbelebung, der
+  Zauber eines Gegners ist früh sichtbar, der fremde Cast kommt an, Leichen bewegen sich nicht, `GetActionStatus` 0,
+  der Status kommt bei jedem Spieler an) und der Falsifikation für Feder, Bezugsmenge und Manarücklage; Manarücklage
+  und Tote des Inhalts stehen als meine Ableitung aus W1 und W3. Die Leitfrage nennt den gerade Aufgehobenen. „Warum der
+  Swiftcast-Zweig nichts verdrängt“ steht vor den gewollten langen Spannen, mit der Lücke bei laufender Spontaneität und
+  dem Verweis auf Konzept 02, „Identisch in allen vier“, Punkt 1. „Ein totes Mitglied ist kein Gegner“ und „Ein Toter
+  in Bewegung: eine Antwort je 75 ms“ stehen unter „Zielauswahl und `RaiseType`“, davor „Die Filter in `GetDeath`“;
+  der Widerruf C195 ist eingearbeitet. Die Anwendungsfälle heißen „Sofort-Stufe“ und „Hartwirk-Stufe“ statt Stufe A und
+  C. In `HardCastRaiseType` heißt die Reservierung „Vorbehalt „kommt Spontaneität noch““; „geprüft (A84)“ entfiel.
+  BeirutaWHM trägt *Defekt*, mit neuem TODO-Eintrag „BeirutaWHM: Thin Air wirkt Raise hart, gleich was der
+  Hartwirk-Modus erlaubt“. „Mechanik, gemessen“ nach der eigenen Wiederbelebung: 208 Fenster, 79 und 129, der
+  Hinweis vom 10.12.2026 und der Fall vom 09.12.2026 am Ende, der Client zählt Status 418 0,66 bis 0,95 s vor dem
+  Server auf 0 (A1058); neu „Welches Heilmittel ein Wiederbelebter bekommt“. Feder: Heiltrank NQ 75 s, HQ 67 s,
+  Tinktur 300 s (HQ 270 s). „Grenzen des Nachweises“ ohne „Kein Vier-Augen-Prinzip“, A286 mit Datum, Schutz nach der
+  Wiederbelebung (A539). „Offene Punkte“ nennt sechs TODO-Titel; der Vermerkabgleich gegen die TODO-Abschnitte ergab
+  vier *Defekt* und zwei *Offen, mit Preis*, jeweils im passenden Abschnitt, und jeder TODO-Eintrag verweist auf eine
+  bestehende Überschrift von 11.
+- *Nach Zuständigkeit:* `Configs.Migrate` („Gespeicherte Werte bei einem Versionswechsel“) und `TargetColor` stehen in
+  Konzept 18, vor „Tarnung: Zufallsverzögerungen“; der Punkt zu `InterruptDelay` und `ProvokeDelay` entfiel, weil
+  Konzept 18 ihn unter „Unterbrechung und Provokation“ trägt. Die fremde Reinigung steht in Konzept 07 („Fremde
+  Reinigung zählt“), 11 verweist auf „Reinigung oder Heilung“; der Status-418-Satz in 07 verweist auf 11. Konzept 01,
+  `### RDM`, verweist für Swiftcast auf 11.
+- *Kommentartitel nach der Ausnahme des Schritts:* `check_concept_refs.py` meldete den Kommentar über
+  `MovingSampleIntervalMs` in `ObjectHelper.CombatAndGeometry.cs` mit dem alten Titel; nur der Titel ist nachgezogen
+  und die Zeile umbrochen, der Verweis bleibt auf einer Zeile (482, 0 falsch), der Code sonst nicht gelesen.
+- *Deutsche Namen:* Steinga (Action 3568), Kurieren (186), Karfunkel-Beschwörung (25798), Benediktion (140), xivapi
+  v2, `language=de`, 18.12.2026, eingetragen. *Fremdes Zitat:* „How early before next GCD should RSR use swiftcast for
+  raise“ ist der Text der entfernten Einstellung `SwiftcastBuffer` aus Upstream 4919e1ad5 (15.01.2025), am Commit
+  gelesen und eingetragen. Der Text von `HardCastOnlyHealer`, „and other healers are dead“, steht jetzt sinngemäß ohne
+  Anführung, weil D3 ihn im Code nicht fand; ob er dort so lautet, ist Schritt 3.
+- *Vorhersage* (neu, unter „Anforderungen und tragende Annahmen“): Im nächsten Fenster mit einer Zeile „raise
+  protection given up for …“ in `DefenseTrace.log` folgt binnen 5 s eine Heilung oder Abwehr auf den Wiederbelebten
+  (ACT-Zeile 21), und er stirbt nicht am angekündigten Treffer; stirbt er dort, ist die Annahme „5 s reichen“ für diesen
+  Treffer widerlegt. Offen. Keine maschinenlesbare Fassung: Das Urteil braucht den ACT-Mitschnitt, den
+  `evaluate_predictions.py` nicht liest.
+- *Für Schritt 3 vorgemerkt:* die Stufen von `RaiseSpell` (A, B, C aus A73) gegen „Sofort-Stufe“ und „Hartwirk-Stufe“;
+  welche Wege Swiftcast für Heiler legen; der Text von `HardCastOnlyHealer`; ob BeirutaWHM den Thin-Air-Zweig noch
+  trägt; `IgnoreClipping` an der Sperre der Wahl; `AnyLivingRaiser`.
+- *Eigene Fehler:* `rewrapblocks.py` ließ drei Absätze mit einem „…"-Zitat ungebrochen (338, 678 und 910 Zeichen),
+  weil es das ASCII-Schlusszeichen als offenes Zitat liest; von Hand nachgebrochen. Der Umbruch zog zwei englische
+  Zitate auf eine Zeile, die D3 dann meldete; beide sind oben behandelt.
+- *Prüfgrad:* statisch am Text; `check_doc_currency.py --strict`, `check_md_tables.py`,
+  `check_concept_identifiers.py --strict`, `check_concept_refs.py`, `check_concept_links.py`, `check_action_names.py`,
+  `check_concept_structure.py --strict` und `run_ci_checks.py` grün.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

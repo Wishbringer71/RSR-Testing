@@ -168,20 +168,20 @@ kein Heil-GCD mehr erreicht, Gesundheit fehlt.
   Dem Mitglied fehlt alles, die Vollheilung ist frei, wie ohne die Regel („Autoangriffe im letzten Ausweg“). Seine Worte nennen Aggro neben dem Schadensereignis als den Fall, in dem stärker geheilt werden muss. Der Verlauf
   ersetzt das nicht: Wiegen Regen und Medica II die Autoangriffe auf, liefert er keine Restzeit, und der nächste Schlag
   trifft einen Tank bei 10 % (A1046).
-- *Nach der Wiederbelebung:* Solange das Fenster der Temporären Unverwundbarkeit läuft – gemessen ab dem Status, und nach
-  einer frühen Aktion bis zu seinem ursprünglichen Ende –, zählt nur Schaden, der nach dem Fenster landet. Was davor
-  landet, deckt der Schutz; greift das Mitglied vorher an, ist der Verlust selbst verschuldet, und es bekommt die normalen
-  Heilungen. Das ist die Lesart seines Wortlauts „nicht für den selbst verschuldeten frühzeitigen angriff“: Selbst
-  verschuldet ist der frühe Angriff, und mit ihm der Treffer, den der Schutz ohne ihn gedeckt hätte. Die Gegenlesart –
-  mit dem Ende des Schutzes sei der Treffer ein Gegnertreffer nach der Wiederbelebung, und „der spieler soll überleben“
-  gebe die Vollheilung frei – trägt sein Wortlaut nicht, weil der zweite Satz sonst nichts zum ersten hinzufügte. Ihr
-  Preis: Ein Wiederbelebter, der früh handelt und im ursprünglichen Fenster einen tödlichen Treffer nimmt, stirbt, auch
-  wenn bis zum Treffer genug Zeit für eine Benediktion bliebe. Marker zählen dann erst, wenn das Fenster endet, bevor ein Heil-GCD landet; der fallende Verlauf zählt im
-  Fenster nicht. Das Fenster liest die rohe Restzeit des Status (`StatusHelper.TimedStatusLeft`), nicht `StatusTime`:
-  Der Client zählt Status 418 auf 0 herunter, bevor die Meldung des Servers über sein Ende eintrifft – in seinen
-  Mitschnitten vom 10. bis 13.12.2026 lag die Spur 0,66 bis 0,95 s vor dem Mitschnitt –, und `StatusTime` liest eine
-  Restzeit von 0 als dauerhaften Status (`float.MaxValue`). Die Addition auf die Uhr warf dort in jedem Frame bis zum
-  Ende des Status und brach den Zielupdater hinter dem letzten Ausweg ab: Fortgetragene HoTs, Tankbuster-Zauber,
+- *Nach der Wiederbelebung:* Solange das Fenster der Temporären Unverwundbarkeit läuft – gemessen ab dem Status, und
+  nach einer frühen Aktion bis zu seinem ursprünglichen Ende –, zählt nur Schaden, der nach dem Fenster landet. Was
+  davor landet, deckt der Schutz; greift das Mitglied vorher an, ist der Verlust selbst verschuldet, und es bekommt die
+  normalen Heilungen. Das ist die Lesart seines Wortlauts „nicht für den selbst verschuldeten frühzeitigen angriff“:
+  Selbst verschuldet ist der frühe Angriff, und mit ihm der Treffer, den der Schutz ohne ihn gedeckt hätte. Die
+  Gegenlesart – mit dem Ende des Schutzes sei der Treffer ein Gegnertreffer nach der Wiederbelebung, und
+  „der spieler soll überleben“ gebe die Vollheilung frei – trägt sein Wortlaut nicht, weil der zweite Satz sonst nichts
+  zum ersten hinzufügte. Ihr Preis: Ein Wiederbelebter, der früh handelt und im ursprünglichen Fenster einen tödlichen
+  Treffer nimmt, stirbt, auch wenn bis zum Treffer genug Zeit für eine Benediktion bliebe. Marker zählen dann erst, wenn
+  das Fenster endet, bevor ein Heil-GCD landet; der fallende Verlauf zählt im Fenster nicht. Das Fenster liest die rohe
+  Restzeit des Status (`StatusHelper.TimedStatusLeft`), nicht `StatusTime`: Der Client zählt Status 418 vor der Meldung
+  des Servers auf 0 herunter (Konzept 11, „Nach der eigenen Wiederbelebung“, „Mechanik, gemessen“), und `StatusTime`
+  liest eine Restzeit von 0 als dauerhaften Status (`float.MaxValue`). Die Addition auf die Uhr warf dort in jedem Frame
+  bis zum Ende des Status und brach den Zielupdater hinter dem letzten Ausweg ab: Fortgetragene HoTs, Tankbuster-Zauber,
   Provozieren- und Unterbrechungsziel blieben bis zu einer Sekunde nach jeder Wiederbelebung auf dem Stand davor
   (A1058). Eine Restzeit von 0 heißt hier: Das Fenster endet jetzt.
 - *Nicht das Mittel erster Wahl:* Der Weißmagier nimmt Tetragrammaton, wenn es jetzt auf dasselbe Ziel gehen kann und
@@ -1161,8 +1161,8 @@ geht, entscheiden weiter ihre eigenen Bedingungen, eine Benediktion geht also ni
   an jenem Abend waren die Lilien gerade ausgegeben (dreimal Afflatus solatii bis 17:27:13).
 - *Den laufenden Zauber abbrechen*, um die Fähigkeit einzuschieben: kostet die Wirkzeit, und der Zauber, der läuft, heilt
   in der Not meist das gefährdete Mitglied.
-- *Den Leser in `DoAction` öffnen:* hebelte die Sperre für jede Fähigkeit aus (Konzept 11,
-  „Angrenzende Einstellungen und Sperren“). Geöffnet wird sie nur für die eine gemeldete Notfallfähigkeit (A1036).
+- *Den Leser in `DoAction` öffnen:* hebelte die Sperre für jede Fähigkeit aus (Konzept 11, „Ausgeschlossen“). Geöffnet
+  wird sie nur für die eine gemeldete Notfallfähigkeit (A1036).
 - *Nichts ändern:* Ein Heiler, der in der Not Cure II kettet, kommt nie an Benediktion – genau die Lage, für die sie da ist.
 
 **Gegenhypothesen.** *Kein Defekt:* Der Tank überlebte mit 43 LP, durch den dritten Cure II und eine Minderung, die er
@@ -1886,6 +1886,10 @@ Nähe heilt (50 Potenz, 300 unter Aetheric Mimicry: Healer) und bei jedem einen 
 Action 18318, 17.12.2026). Ohne Aetheric Mimicry: Healer gelten für ihn die Gründe dieses Abschnitts wie für die Heiler,
 weil 50 Potenz keine Heilung ersetzen; mit ihr ist Exuviation eine Gruppenheilung, die nebenbei reinigt, und steht unter
 den Heilregeln.
+
+**Fremde Reinigung zählt.** RSR zählt die Esuna-Casts anderer Spieler je Mitglied (`TargetUpdater.UpdateCastsByOthers`,
+dieselbe Erhebung wie für fremde Wiederbelebungen, Konzept 11, „Zeitlicher Ablauf: Wirken, Landen, Annehmen“); die
+eigene Esuna nimmt nur, was nach ihnen an entfernbaren Effekten übrig bleibt.
 
 **Was gilt (A565):** Eine Reinigung geht nur dann vor jeder Heilung, wenn sie selbst ein Leben rettet. Alles andere
 reinigt RSR erst, wenn weder Heilung noch Abwehr ansteht; ein Zustand, der beim Ablauf in einen schlimmeren umschlägt,

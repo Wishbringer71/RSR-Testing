@@ -794,6 +794,10 @@ Spiel abgeleitet: Trägt ein Fenster nur einen Platz und gehen beide Schadensfä
 Der Mana-Balance-Zweig ist die einzige Stelle im Repo, die zwei Ressourcen
 gegeneinander abwägt statt eine gegen eine Schwelle.
 
+Swiftcast legt `RDM_Reborn` auf Verthunder oder Veraero III, wenn sonst Jolt III hartgewirkt würde, und hält ihn für
+Verraise zurück (Konzept 11, „Swiftcast bleibt für die Wiederbelebung bereit“); die Schadensrechnung steht dort,
+„Was Swiftcast dem Rotmagier an Schaden bringt, gegen die schnellere Wiederbelebung“.
+
 ### PCT
 
 ```
