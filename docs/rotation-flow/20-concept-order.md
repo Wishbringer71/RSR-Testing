@@ -18,10 +18,10 @@ in das bestehende Konzept, das ihn trägt; ein neues Dokument nur, wenn keines i
 Zwei Achsen, und jede Regel steht an genau einer Stelle:
 
 - **Ebene, für wen sie gilt** – die Stufen seiner Vorgabe:
-  - *alle Jobs:* `03-universal.md`, dazu die Querschnittskonzepte der Kampfantwort (`07` Heilziel, `08` Antwort auf
-    einen Treffer, `09` Schutz des Tanks, `11` Wiederbelebung, `13` Größe einer Fläche). Sie sind nach ihrer Frage
-    gebaut, nicht nach der Rolle, weil eine Antwort auf einen Treffer Heiler, Tank und Damage Dealer in einer Kette
-    verbindet; nach Rollen geteilt stünde dieselbe Kette in drei Dateien.
+  - *alle Jobs:* `03-universal.md`, dazu die Querschnittskonzepte der Kampfantwort (`07` Heilziel und Heilmittel, `08`
+    Antwort auf einen Treffer, `09` Schutz des Tanks, `11` Wiederbelebung, `13` Größe einer Fläche). Sie sind nach ihrer
+    Frage gebaut, nicht nach der Rolle, weil eine Antwort auf einen Treffer Heiler, Tank und Damage Dealer in einer
+    Kette verbindet; nach Rollen geteilt stünde dieselbe Kette in drei Dateien.
   - *Rolle:* `02-groups.md` – Heiler, Tanks, Damage Dealer als Gesamtheit, darunter Nahkämpfer, physische Fernkämpfer,
     Magier.
   - *Nahkampf-Paare* (Mönch und Samurai, Dragoon und Schnitter, Ninja und Viper): Die Stufe bleibt leer. Keine Regel

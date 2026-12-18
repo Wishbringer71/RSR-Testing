@@ -903,10 +903,11 @@ beendet, gibt es kein „erst am Ende des Fensters beginnen", das sie bis zuletz
 ## Angrenzende Einstellungen und Sperren
 
 - **`IBaseAction.IgnoreClipping` wird an der Ausführungssperre gelesen** (A388): Die letzte halbe Sekunde vor dem GCD
-  bleibt für Fähigkeiten gesperrt, außer wenn `Invoke` keinen GCD gefunden hat – dann gibt es nichts zu clippen, wie
-  es das Flag seit Upstream `4ec1a3a1c` (2023) meinte – und außer der Heilfähigkeit für ein Mitglied in Klasse 1, die
-  beim freien GCD gedrückt wird und ihn um ihre Ausführungssperre schiebt (Konzept 07, A479). Ein Leser in `DoAction` bleibt ausgeschlossen: Er hebelte die
-  Sperre überall aus, auch neben einem anstehenden GCD.
+  bleibt für Fähigkeiten gesperrt, außer wenn `Invoke` keinen GCD gefunden hat – dann gibt es nichts zu clippen, wie es
+  das Flag seit Upstream `4ec1a3a1c` (2023) meinte – und außer der Heilfähigkeit für ein Mitglied in Klasse 1 (Konzept
+  07, „Die Notfallheilung zwischen zwei Zaubern“): Sie geht an der letzten halben Sekunde in `CanDoAnAction` und
+  `DoAction` und an einer eingereihten Aktion vorbei. Ein allgemeiner Leser in `DoAction` bleibt ausgeschlossen: Er
+  hebelte die Sperre für jede Fähigkeit aus, auch neben einem anstehenden GCD.
 - **`Configs.Migrate` übernimmt die Werte nach Namen** (A389): Bei einem Versionswechsel behält jede Einstellung, die es
   noch gibt, ihren Wert, und die alte Datei bleibt als Kopie liegen. Gespeichert ist der Wert, nicht die Vorgabe: Eine
   Korrektur, die einen Vorgabewert ändert, erreicht gespeicherte Konfigurationen nur über einen eigenen Schritt der

@@ -1353,7 +1353,7 @@ public sealed partial class PhantomDefault : PhantomRotation
 				return true;
 			}
 
-			// A885 (concept 07, "Sternenfall vor einer laufenden Phantom-Verjüngung"): its heal follows within a GCD.
+			// A885 (concept 03, "Sternenregen vor einer laufenden Phantom-Genesung"): its heal follows within a GCD.
 			if (StarfallWaitsForRejuvenation())
 			{
 				return false;

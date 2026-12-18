@@ -1866,14 +1866,15 @@ zurückspringt.
 ## Schutzmechaniken mit Auslöser und die Heilung
 
 Mehrere Tank-Fähigkeiten warten auf ein **Ereignis**, das fremde Heilung abfangen kann. Tragend ist dabei nicht die
-Rückhaltung, sondern die richtige Heilzielwahl: `CanBeHealed()` (bis Upstream 7.5.7.1 `NoNeedHealingInvuln()`) liefert `true`, wenn *kein* Schutzstatus
-liegt. Mit dem entgegengesetzten Vorzeichen gelesen, wäre die generische Zielwahl blind für den am schwersten
-Verletzten; `check_invuln_polarity.py` hält das Vorzeichen in der CI (Abschnitt „Gebaut"). Die Rückhaltung selbst ist ein eng umgrenzter Sonderfall: Von den
-Lagen (Abschnitt „Lagen und richtige Handlung“) bleibt ein echter Rückhaltefall, Living Dead, umgesetzt als Uhrregel hinter einer
-Option (ab Werk aus, Grund unter „Die Living-Dead-Rückhaltung“).
-Für The Blackest Night ist keine eigene Rückhalteregel richtig: Heilung berührt den Auslöser nicht, und ein
-Heilerschild wird erst nach der TBN-Barriere aufgezehrt. Die Barriere verschiebt auch die Heilschwelle nicht (A85);
-in die Zielwahl geht sie über die effektive Gesundheit ein (Gefährdungsklasse 1, Konzept 07).
+Rückhaltung, sondern die richtige Heilzielwahl: `CanBeHealed()` (bis Upstream 7.5.7.1 `NoNeedHealingInvuln()`) liefert
+`true`, wenn *kein* Schutzstatus liegt. Mit dem entgegengesetzten Vorzeichen gelesen, wäre die generische Zielwahl blind
+für den am schwersten Verletzten; `check_invuln_polarity.py` hält das Vorzeichen in der CI (Abschnitt „Gebaut"). Die
+Rückhaltung selbst ist ein eng umgrenzter Sonderfall: Von den Lagen (Abschnitt „Lagen und richtige Handlung“) bleibt ein
+echter Rückhaltefall, Living Dead, umgesetzt als Uhrregel hinter einer Option (ab Werk aus, Grund unter
+„Die Living-Dead-Rückhaltung“). Für The Blackest Night ist keine eigene Rückhalteregel richtig: Heilung berührt den
+Auslöser nicht, und ein Heilerschild wird erst nach der TBN-Barriere aufgezehrt. Die Barriere verschiebt auch die
+Heilschwelle nicht (Konzept 07, „Abgrenzung zur Schildanrechnung“); in die Zielwahl geht sie über die effektive
+Gesundheit ein (Gefährdungsklasse 1, Konzept 07).
 
 *Abgrenzung:* Das gilt für Heilung und Schild. Für den **Schadensstrom** gilt das Gegenteil – der Weißmagier hält
 Sanctus zurück, solange ein Tank die Barriere trägt, weil die Betäubung den Schaden anhält, an dem sie aufgezehrt
@@ -1953,12 +1954,12 @@ bekommen. Radiant Aegis steht auf Rang 18, also hinter TBN (Rang 3): Sie verzög
 nicht. Was vor TBN steht, sind nur Crest of Time Borrowed und die Tempera-Schilde (Ränge 1 und 2) — eigene
 Schilde von Schnitter (Arcane Crest, ab Stufe 84) und Piktomant, die ein Heiler ebenso wenig steuert.
 
-**Damit bleibt kein Grund, den Schild zurückzustellen.** Was bleibt, ist die gewöhnliche
-Dringlichkeitsfrage: Ein Träger mit TBN ist bereits geschützt und deshalb weniger dringend
-zu versorgen als ein ungeschütztes Gruppenmitglied. Das beantwortet die Zielwahl: `StatusID.BlackestNight` steht in
-`StatusHelper.ShieldStatus`, die effektive Gesundheit (`GetEffectiveHp`) zählt die Barriere mit, und die
-Gefährdungsklasse 1 ordnet nach ihr (Konzept 07). Die Heilschwelle liest die Barriere nicht: Eine
-Anrechnung dort verschöbe, **ob** überhaupt geheilt wird, statt **wen** zuerst (A85).
+**Damit bleibt kein Grund, den Schild zurückzustellen.** Was bleibt, ist die gewöhnliche Dringlichkeitsfrage: Ein Träger
+mit TBN ist bereits geschützt und deshalb weniger dringend zu versorgen als ein ungeschütztes Gruppenmitglied. Das
+beantwortet die Zielwahl: `StatusID.BlackestNight` steht in `StatusHelper.ShieldStatus`, die effektive Gesundheit
+(`GetEffectiveHp`) zählt die Barriere mit, und die Gefährdungsklasse 1 ordnet nach ihr (Konzept 07). Die Heilschwelle
+liest die Barriere nicht: Eine Anrechnung dort verschöbe, **ob** überhaupt geheilt wird, statt **wen** zuerst (Konzept
+07, „Abgrenzung zur Schildanrechnung“).
 
 #### Klasse B — Unverwundbarkeit
 
@@ -2163,7 +2164,7 @@ Vollständig über die Dimensionen Fähigkeitsklasse × Gesundheitsstand × Heil
 | 4 | DRK, Walking Dead aktiv, **Kurs trägt** | leicht unterstützen | nein, wirkungslos bei 1 HP | Billige Beiträge zählen voll gegen die Summe |
 | 4a | DRK, Walking Dead aktiv, **Kurs reicht nicht** | **ja, in voller Höhe** | nein | Die Alternative ist der Tod am Phasenende |
 | 4b | DRK, **Undead Rebirth** aktiv | nein, nachrangig | nein | Bedingung erfüllt, reine Stufe 3 |
-| 5 | DRK, TBN aktiv | **nach normaler Regel** | **nach normaler Regel** | **Kein Sonderfall.** Heilung berührt den Auslöser nicht, und ein Heilerschild wird erst nach TBN aufgezehrt. Die Barriere zählt in der effektiven Gesundheit der Zielwahl (Konzept 07), nicht in der Heilschwelle (A85) |
+| 5 | DRK, TBN aktiv | **nach normaler Regel** | **nach normaler Regel** | **Kein Sonderfall.** Heilung berührt den Auslöser nicht, und ein Heilerschild wird erst nach TBN aufgezehrt. Die Barriere zählt in der effektiven Gesundheit der Zielwahl (Konzept 07), nicht in der Heilschwelle (Konzept 07, „Abgrenzung zur Schildanrechnung“) |
 | 6 | GNB, Superbolide aktiv | **ja** | ja | Die HP sind um die Hälfte gesunken; das Fenster ist die einzige gefahrlose Gelegenheit |
 | 7 | WAR, Holmgang aktiv, HP heruntergedrückt | **ja** | ja | wie 6 |
 | 8 | PLD, Hallowed Ground aktiv, beim Zünden wenig HP | **ja** | ja | Die HP bleiben unverändert; nach Ablauf steht er, wo er stand |

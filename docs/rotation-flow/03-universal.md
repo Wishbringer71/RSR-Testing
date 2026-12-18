@@ -1118,7 +1118,8 @@ und keine Abwägung im Kampf. TODO, „Konzept 03: Optionen und Falsifikation f�
 ## Der Burst des Jobs als Uhr
 
 Der Burst eines Jobs ist der Takt, dem Tinktur und Verstärker folgen. Dieser Abschnitt trägt die Uhr für alle Jobs und
-die Verstärker, die ihr folgen; die Tinktur liest sie unter „Arzneien: Tinktur, Heiltrank, Äther“.
+die Verstärker, die ihr folgen, und den Zeitpunkt der Phantom-Angriffe; die Tinktur liest sie unter
+„Arzneien: Tinktur, Heiltrank, Äther“.
 
 **Die Uhr** (`BurstClock`, alle Jobs; A885): Die Rotationen der Jobs rufen im eigenen Burst nach der Tinktur
 (`UseBurstMedicine`; ob in jedem Burst, ist unbelegt, „Im Kampf trinken“). Diese Rufe sind das jobunabhängige Signal,
@@ -1214,6 +1215,24 @@ behalten Upstreams Regel. *Gegenthese:* Upstream hat die Jobs ohne Fenster bewus
 Grundfassung gibt einfach wahr zurück, und der Text der Option nennt keine Ausnahme. *Ausgeliefert, und nichts ändert
 sich?* Ohne gemessenen Takt, ohne Zeit bis zum Fall oder wenn ein bereiter Angriff verlöre; die Spur schreibt
 „phantom attacks: held for the burst …".
+
+**Sternenregen vor einer laufenden Phantom-Genesung** (A885). *Mechanik* (Action 41640 und 41643, xivapi v2,
+18.11.2026): Sternenregen (Starfall) des Phantom-Sehers (Phantom Oracle) trifft den Wirkenden selbst mit bis zu 90 %
+seiner maximalen LP und die Gegner mit 1.000 Potenz; RSR setzt ihn nur über 90 % LP, unter Unverwundbarkeit oder nicht
+vor einer Fläche. Phantom-Genesung (Phantom Rejuvenation) heilt ihn und die Gruppe in 30 Yalm mit 90.000 Potenz, wenn
+sie nach 20 s abläuft; RSR setzt sie vor einer angekündigten Fläche (Abwehr der Gruppe). Die Prophezeiung hält 30 s,
+ihre Karten wechseln darin (Prophezeien, Action 41636; deutsche Namen xivapi v2, `language=de`, 17.12.2026). *Regel:*
+Läuft eine Genesung auf ihm, die später als in einem GCD abläuft, und hält die Sternenregen-Karte länger als sie, wartet
+Sternenregen bis zum letzten GCD vor ihrer Heilung. Ohne Unverwundbarkeit steht er nach Sternenregen bei höchstens einem
+Zehntel seiner LP, ab 90 % gewirkt bei bis zu 1 %; die Heilung kommt dann binnen eines GCD statt irgendwann. Unter
+Unverwundbarkeit, ohne Genesung oder wenn die Karte vorher endet, gilt das Verhalten ohne die Regel. *Verworfen:*
+Daedalus drückt die Genesung etwa 12 s vor Predict, damit ihre Heilung einige Sekunden in die Prophezeiung fällt. An
+welcher Stelle der 30 s Sternenregen kommt, sagt kein Wirktext; die Heilung träfe ihn nur, wenn er früh kommt, und RSR
+nähme der Genesung dafür ihren Platz vor der Fläche. *Gegenthese:* Das Warten kostet Sternenregen, wenn die Karte doch
+früher endet. Ausgeschlossen: Gewartet wird nur, solange die Karte die Heilung überdauert. *Ausgeliefert, und nichts
+ändert sich?* Wenn nie eine Genesung läuft, sobald die Sternenregen-Karte kommt – dann ändert sich nichts; die Spur
+schreibt „starfall: waits for phantom rejuvenation …“. *Herkunft:* Anlass Daedalus 3189316, v0.1.124,
+„Rejuvenation is timed for Starfall“ (Werkzeugquelle).
 
 ## Einstellungen je Job und je Rotation
 
@@ -2681,8 +2700,8 @@ Ortsgrund (593, 2651) in der Liste fehlte; deshalb wählte RSR den Trank auch au
 *Was der Server ablehnt (Upstream 7.5.8.11, 513ed3739, ausgewertet A971):* Eine Aktion, die der Client angenommen hat,
 kann der Server noch ablehnen; er meldet das mit ActorControl 0x2BC, der Aktions-Id und der Nummer der Meldung
 (`Watcher`, `DataCenter.AddActionRejected`). Upstream nutzt das für Bodenziele: Lehnte der Server eine Bodenheilung ab,
-geht sie 5 s lang auf den Wirker selbst (Konzept 07, „Sachstand (A398)“). Die Dynamische Rotation (D1,
-„Dynamische Rotation: geht eine Aktion nicht, kommt eine Alternative“) liest dagegen, was der Client beim Drücken
+geht sie 5 s lang auf den Wirker selbst (Konzept 07, „Bodenflächen dort, wo die Gruppe steht“). Die Dynamische Rotation
+(D1, „Dynamische Rotation: geht eine Aktion nicht, kommt eine Alternative“) liest dagegen, was der Client beim Drücken
 ablehnt, und lässt Bodenziele aus. Beides ergänzt sich ohne Doppelung. RSR schreibt jede Serverablehnung einmal je
 Aktion, Meldung und Gebiet ins `DefenseTrace.log` („the server rejected …“). Ob ein solcher Fall auch bei Aktionen auf
 ein Ziel vorkommt und eine Regel braucht, zeigt erst diese Zeile; ohne sie ist die Lage unbelegt.

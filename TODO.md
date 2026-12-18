@@ -861,7 +861,7 @@ Konstruktion „Instanz ohne Feldoperation“. Konzept 03, „Wen RSR angreift: 
 Mit „AoE usage: Off“ entfallen Assise und Makrokosmos auch im Bosskampf ohne ruhenden Gegner; Konzept 07 lässt
 Gruppenheilungen unter „Off“ zu, Konzept 03 sperrt diese. Nächster Schritt: Loop zur Konstruktion „geht weiter, wenn
 das Wirkgebiet keinen geschützten Gegner einschließt“, beide Konzepte angleichen. Konzept 03, „Flächen, die Gegner
-treffen, und Gegner, die noch nicht kämpfen“; Konzept 07.
+treffen, und Gegner, die noch nicht kämpfen“; Konzept 07, „Flächenheilungen um den Wirkenden messen den Bedarf an den Getroffenen“.
 
 ### Dragoon: Piercing Talon im Opener für ein Ziel, das vor dem Pull nicht erreichbar ist · N
 
@@ -1067,8 +1067,7 @@ Statusänderung sieht der Schnitter den Burst der Gruppe nicht. Nächster Schrit
 Zoe, Krasis, the Arrow, Soteria und Synastry tragen keines der Erkennungsworte der Sperre; fragt eine Rotation einen
 davon vor einer Heilung, die außerhalb des Kampfes wartet, geht seine Abklingzeit (Zoe 120 s) zwischen zwei Rudeln
 verloren. Ort: Erkennung der Heilung in `BasicCheck` („BasicCheck:OutOfCombatHeal“). Nächster Schritt: Loop zur
-Konstruktion (Erkennungsworte „healing magic potency“, „HP recovery“, „cure potency“), Code in Schritt 3. Konzept 07,
-„Keine Heilung, wo kein Gegner angreift“.
+Konstruktion (Erkennungsworte „healing magic potency“, „HP recovery“, „cure potency“), Code in Schritt 3. Konzept 07, „Heilung außerhalb des Kampfes“.
 
 ### Füllheilung: Abbruch, wenn das Ziel während des Wirkens hochgeheilt wird · N
 
@@ -2018,6 +2017,11 @@ Ketten mit fremdem Gate oder `Info.EnoughLevelAndQuest()` auf tote Zweige liest,
 Wächter gegen widersprüchliche Level-Prädikate“.
 
 ## Warten auf Daten oder Fremde
+
+### Letzter Ausweg: kleine ungelistete Würfe messen · N
+
+Ein kleiner ungelisteter Flächenwurf gibt die Vollheilung frei, wo das Mitglied unter ihrer Schwelle steht; ob das je die Benediktion (oder die teuerste Heilung eines anderen Heilers) für einen tödlichen Treffer kostete, ist unbelegt. Auflösung: ein Mitschnitt, in dem sie für einen tödlichen Treffer fehlte, weil ein kleiner ungelisteter Wurf sie verbrauchte; dann Option (b), eine eigene Tabelle. Konzept 07, „Ungelistete Flächenwürfe im letzten Ausweg“.
+
 
 ### Bereit, aber nicht genutzt: Schachmatt vor dem Ende der Gruppe des Vorjobs · N
 

@@ -266,14 +266,13 @@ Prüfung).
   Was keine Messung vorhersagt, ist der Treffer ohne Vorwarnung – eine Fläche ohne Wirkbalken, eine verpatzte Mechanik,
   ein Ausreißer der Autoangriffe. Gegen ihn hilft nur Gesundheit, die schon da ist, und wie viel davon, ist seine
   Haltung zum Risiko. Das ist, was die Startschwellen setzen.
-- **Gemessen an seinen Mitschnitten (Weißmagier, 25. und 26.10.2026):** Die natürliche Regeneration gibt im Kampf 1 %
-  der maximalen HP je 3-s-Tick (Zeile 39, Paare ohne andere Wirkung dazwischen; außerhalb des Kampfes 10 %). Sie wirkt
-  bei jeder Gesundheit unter voll gleich – „knapp darunter" nutzt sie nicht besser als „deutlich darunter"; voll geheilt
-  verfällt sie. Die Heilungen nach den Schwellen überheilen wenig: Afflatus solatii und Tetragrammaton je etwa 8 %,
-  Vitra 18 %, Resega bis 35 %, Resedra 48 % (eine Fläche über alle acht; ihre Flagge liest bei mehr als vier Mitgliedern
-  die vier niedrigsten). Die große Überheilung kommt von Aktionen, die unabhängig vom Bedarf fallen: Afflatus laetitiae
-  am Lilien-Überlauf (62–67 %, bezahlt von Afflatus miseriae) und Assise, eine Schadensfähigkeit auf ihrer Abklingzeit
-  (84–97 %).
+- **Die natürliche Regeneration** gibt je 3-s-Tick 1 % der maximalen HP im Kampf und 10 % außerhalb (Konzept 07,
+  „Heilung außerhalb des Kampfes“, *Die natürliche Regeneration*). Sie wirkt bei jeder Gesundheit unter voll gleich –
+  „knapp darunter" nutzt sie nicht besser als „deutlich darunter"; voll geheilt verfällt sie. Die Heilungen nach den
+  Schwellen überheilen wenig: Afflatus solatii und Tetragrammaton je etwa 8 %, Vitra 18 %, Resega bis 35 %, Resedra 48 %
+  (eine Fläche über alle acht; ihre Flagge liest bei mehr als vier Mitgliedern die vier niedrigsten). Die große
+  Überheilung kommt von Aktionen, die unabhängig vom Bedarf fallen: Afflatus laetitiae am Lilien-Überlauf (62–67 %,
+  bezahlt von Afflatus miseriae) und Assise, eine Schadensfähigkeit auf ihrer Abklingzeit (84–97 %).
 - **Im Modell** (`heal_policy_model.py`; ein Heiler in der Leichtgruppe, zwei in der Vollgruppe; Treffer je Lage
   zufällig; die Heilung vor dem angekündigten Treffer und die Hilfe vor dem Tankbuster wie im Plugin; natürliche
   Regeneration wie gemessen; 300 Kämpfe je Lage für die engen Vergleiche, 80 für die übrigen, Stand 31.10.2026) ist keine Messregel in jeder Lage mindestens so gut
@@ -297,15 +296,15 @@ Prüfung).
   Punkten Überheilung weniger. *Offen, mit Preis* (TODO, „Heilung: „Heilen, wo die Heilung ganz trifft“ als wählbare
   Haltung“): Konstruktion: eine Haltung neben den Schwellen, ab Werk aus; Preis: eine weitere Einstellung, und ihr
   Vorteil gegen höhere Schwellen ist nur im Modell gemessen.
-- **Je Einstellung:** Die vier Startschwellen bleiben (Haltung gegen Treffer ohne Vorwarnung). Die HoT-Spalte bleibt: Ab Werk senkt ein voller
-  HoT die Schwelle um 10 Punkte, etwa ein Tick von Regena auf einem Damage Dealer (250 Potenz je Tick; eine Heilung von
-  800 Potenz gab an seinem Abend vom 25.10. im Median 31 % der maximalen HP des Ziels). Eine gemessene Anrechnung des
-  Ticks gäbe für Regena dasselbe, für schwächere HoTs weniger, vor dem ersten Tick nichts; im Kampf verschiebt das die
-  Schwelle um wenige Punkte, nicht modelliert. „AoE heal HP spread" bleibt (eigener Punkt in diesem Abschnitt). Fähigkeit vor Zauber bleibt:
-  kostenlose Fähigkeiten schon über der Schwelle zu verbrauchen, ist nicht billiger als höhere Schwellen (*Im Modell*). Die
-  Rollenschwellen ordnen nur das Ziel (Konzept 07). „When the lowest party HP is below" setzt dieselbe Haltung für die
-  Füllheilung, wo kein Ziel angreifbar ist, und begrenzt sie auf die Mitglieder darunter (Konzept 07, „Die Füllheilung",
-  A477).
+- **Je Einstellung:** Die vier Startschwellen bleiben (Haltung gegen Treffer ohne Vorwarnung). Die HoT-Spalte bleibt: Ab
+  Werk senkt ein voller HoT die Schwelle um 10 Punkte, etwa ein Tick von Regena auf einem Damage Dealer (250 Potenz je
+  Tick; eine Heilung von 800 Potenz gab an seinem Abend vom 25.10. im Median 31 % der maximalen HP des Ziels). Eine
+  gemessene Anrechnung des Ticks gäbe für Regena dasselbe, für schwächere HoTs weniger, vor dem ersten Tick nichts; im
+  Kampf verschiebt das die Schwelle um wenige Punkte, nicht modelliert. „AoE heal HP spread" bleibt (eigener Punkt in
+  diesem Abschnitt). Fähigkeit vor Zauber bleibt: kostenlose Fähigkeiten schon über der Schwelle zu verbrauchen, ist
+  nicht billiger als höhere Schwellen (*Im Modell*). Die Rollenschwellen ordnen nur das Ziel (Konzept 07).
+  „When the lowest party HP is below" setzt dieselbe Haltung für die Füllheilung, wo kein Ziel angreifbar ist, und
+  begrenzt sie auf die Mitglieder darunter (Konzept 07, „Die Füllheilung: heilen, wenn nichts anderes zu tun ist“).
 - **Nicht gebaut, zu klein:** Die Lilie am Überlauf auf Afflatus solatii statt laetitiae, wo sie mehr heilt, hätte an
   seinen Abenden 0 und höchstens 4 % mehr wirksame Lilienheilung gebracht (nicht jede fiel am Überlauf). Eine
   Flächenheilung abzubrechen, wenn die Gruppe während des Wirkens anderweitig hochgeheilt wird, wie es „Stop

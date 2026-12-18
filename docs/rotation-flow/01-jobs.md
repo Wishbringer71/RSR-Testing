@@ -641,6 +641,19 @@ Die Zündregel von Searing Light samt ihrer Abhängigkeit von der Gruppenzusamme
 └ 8  Filler     Ruin III → Ruin II → Ruin  (Level-Kette)
 ```
 
+**Wann die Phönix-Phase für Rekindle endet** (A137). Rekindle fällt kurz vor Phasenende auf den Wirkenden zurück, wenn
+kein Ziel gefunden ist (Zielwahl: Konzept 07, „Welche Sortierung richtig ist“); das Phasenende misst die Jobleiste. Die
+Phase liest `SMN_Reborn` aus `InPhoenix` und der Beschwörungszeit (`SummonTimeEndAfterGCD`), nicht aus dem Status
+Firebird Trance (3229). Dieser Status macht nach seinem Wirktext Fountain of Fire und Brand of Purgatory wirkbar und
+wird in den Basisrotationen sonst nur von `ModifyBrandOfPurgatoryPvP` gelesen. Dass das Spiel ihn im PvE setzt, belegt
+Rekindles PvE-Wirktext: „Can only be executed while in Firebird Trance.“ Die Status-Tabelle des Spiels (xivapi,
+02.10.2026) kennt genau einen Status dieses Namens, 3229, Job SMN, mit dem Wirktext
+„Able to execute Fountain of Fire and Brand of Purgatory"; beide Aktionen gibt es in PvE und PvP (PvP: 29666, 41485,
+xivapi, 17.12.2026). Die Jobleiste bleibt die Quelle der Phase, weil sie auch die Restzeit liefert; der Status wäre ein
+gleichwertiger Zeuge. Der Vorlauf von drei GCDs ist Upstreams Zahl; das Register führt ihn als Ausnahme
+(`fixed_values.json`, A340: Upstreams Zahlen auf Zeilen, die der Fork aus anderem Grund berührt). Abgeleitet aus dem
+Spiel ist er nicht; fasst eine Änderung die Zeile an, braucht er seinen Loop (`code.md`, „Keine festen Werte“).
+
 ### RDM
 
 ```

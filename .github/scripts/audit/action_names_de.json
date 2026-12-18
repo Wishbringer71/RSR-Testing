@@ -1606,6 +1606,41 @@
       "kind": "action",
       "source": "game data, xivapi v2 Action 36980 language=de, 2026-12-18",
       "note": "Machinist, three charges."
+    },
+    {
+      "de": "Regena",
+      "en": "Regen",
+      "identifier": "RegenPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 137 language=de, 2026-12-18"
+    },
+    {
+      "de": "Vita",
+      "en": "Cure",
+      "identifier": "CurePvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 120 language=de, 2026-12-18"
+    },
+    {
+      "de": "Steinra",
+      "en": "Stone II",
+      "identifier": "StoneIiPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 127 language=de, 2026-12-18"
+    },
+    {
+      "de": "Vitaga",
+      "en": "Cure III",
+      "identifier": "CureIiiPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 131 language=de, 2026-12-18"
+    },
+    {
+      "de": "Lux Solaris",
+      "en": "Lux Solaris",
+      "identifier": "LuxSolarisPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 36997 language=de, 2026-12-18"
     }
   ]
 }

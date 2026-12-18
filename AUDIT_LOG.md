@@ -34905,6 +34905,55 @@ und `06-fork-audit.md` ohne Code, am Stand 15a82d255.
 - *Prüfgrad:* statisch am Text und an der Versionsgeschichte; `check_doc_currency.py --strict`, `check_md_tables.py`,
   `check_concept_identifiers.py --strict`, `check_concept_refs.py` und `run_ci_checks.py` (78 Schritte) grün.
 
+### A1137 · Audit je Konzept, Schritt 2: Konzept 07 (18.12.2026)
+
+Schritt 2 seines Auftrags vom 16.12.2026: Form, Aktualität und Zuständigkeit von `07-heal-target-priority.md` ohne Code,
+am Stand b5d3fcdc2.
+- *Mechanischer Durchgang* (17.12.2026, `mech.py` im Notizordner): 26 Hinweise, 3 davon Befunde (im lesenden Durchgang
+  als Teil seiner Befunde geführt).
+- *Lesender Durchgang* (17. und 18.12.2026, drei Hilfsagenten gegen G1 bis G12 je Drittel, Berichte T16, T17 und T18 im
+  Notizordner): 56 Befunde, 5 hoch, 26 mittel, 25 niedrig.
+- *Hoch:* (1) Der Vorlauf der GCD-Heilung stand in 07 als „Rest des GCD und ihr Wirkvorgang“, Konzept 08 rechnet einen
+  vollen GCD und führt die Wirkzeit als offenen Defekt; 07 verweist jetzt auf Konzept 08, „Der Verbraucher:
+  vorausberechnete Gesundheit statt zweiter Mechanismus“ (C275). (2) „AoE usage: Off“ ließ in 07 alle Gruppenheilungen
+  zu, ohne dass Konzept 03 Assise und Makrokosmos sperrt; 07 nennt beide Lesarten und den TODO-Eintrag. (3) Konzept 11
+  trug die Notfallheilung im Stand vor A1036 (Druck „beim freien GCD“, kein Leser in `DoAction`); 11 verweist jetzt auf
+  „Die Notfallheilung zwischen zwei Zaubern“ und nennt die Ausnahme an der letzten halben Sekunde (C274). (4) „Heilung
+  außerhalb des Kampfes“ trug zwei *Was gilt* mit verschiedenem Stand (A915 und A1010); es gibt eines. (5) Die Bilanz der
+  geschwächten Heilung versprach die Erkennung von „Heilung -“ (2852), die der offene Defekt dort ausschließt; sie nennt
+  den Vorbehalt.
+- *Eingearbeitet* (Skripte k07a und k07b im Notizordner): Titel „Heilziel und Heilmittel“ und Leitfrage mit dem Mittel
+  (B1, B10 aus T18); ein Abschnitt „Anforderungen und tragende Annahmen“ mit V1 bis V6, den Tabellen L und T und E1 bis
+  E10 für die eingreifenden Regeln, die Reinigung als Schätzung; die Vorgabe trägt nur noch seine Worte, der Sachstand
+  steht in den Abschnitten der Regeln; der Fall vom 09.12.2026 einmal, mit Zähldatum; „vor A180“, „Befund 2“ und
+  „Befund 3“ durch den Inhalt ersetzt; Fassungsgeschichte, Arbeitsweise und Notizen zur Dokumentation entfernt; jede
+  Regel mit Nullvariante; Verweise mit vollem Titel; „Offene Punkte“ beschreibt das TODO richtig. Nach Zuständigkeit
+  verschoben: die Heilschwellen- und Flächenschwellenliste mit Vorausschau nach Konzept 08 (Verbraucher-Abschnitt), der
+  Sternenregen des Phantom-Sehers nach Konzept 03 unter den Burst als Uhr („Sternenregen vor einer laufenden
+  Phantom-Genesung“), der Zeitpunkt der Phönix-Phase für Rekindle nach Konzept 01 („Wann die Phönix-Phase für Rekindle
+  endet“); die natürliche Regeneration steht einmal, in 07, und Konzept 18 verweist; die Barriere in der Heilschwelle
+  verweist in 08 und 09 auf „Abgrenzung zur Schildanrechnung“ statt auf A85; die Bedingungen des Überlassens und des
+  Heilabbruchs stehen nur in 07, 08 verweist. Querdateien: 20 (Titel), README (Leitfrage, Inhalte), TODO (zwei Titel
+  und der neue Eintrag „Letzter Ausweg: kleine ungelistete Würfe messen“), 18 und 08 (Verweistitel).
+- *Abweichend vom Bericht entschieden:* T17 B6 (der sofort wirkende Heil-GCD gehöre nach Konzept 02) nicht übernommen:
+  Seit dem neuen Titel trägt 07 das Mittel, und die Regel gilt allen Heilern, nicht der Rolle in der Gruppe.
+- *Kommentartitel nachgezogen* (Ausnahme des Schritts): `PhantomDefault.cs` und `PhantomDefault.Oracle.cs` nennen jetzt
+  Konzept 03, „Sternenregen vor einer laufenden Phantom-Genesung“, statt des entfallenen Abschnitts in 07;
+  `check_concept_refs.py` hatte darauf angeschlagen.
+- *Deutsche Namen:* Regena, Vita, Steinra, Vitaga und Lux Solaris in `action_names_de.json` (xivapi v2, `language=de`,
+  18.12.2026); Resedra stand schon. *Fremde Zitate:* „Rejuvenation is timed for Starfall“ (Daedalus), sichtbar geworden,
+  als der Umbruch es auf eine Zeile zog.
+- *Für Schritt 3 vorgemerkt:* die beiden Wortlaute von „Heal ahead of incoming damage“ in 07 und 08 gegen das
+  Optionslabel; die Spurzeilen und Optionstexte, die 07 nennt; die tragende Annahme zur Reinigung; ob die Notfallheilung
+  die halbe Sekunde in `DoAction` wirklich übergeht.
+- *Klasse für die folgenden Konzepte:* Verweise „(Konzept 07)“ ohne Abschnittstitel stehen in 01, 03, 08, 09, 11, 15, 16,
+  18 und 19 (gemessen 18.12.2026); sie werden im Audit des jeweiligen Konzepts berichtigt.
+- *Eigene Fehler:* k07a suchte zwei Stellen mit einem Ausdruck, der keinen Zeilenumbruch übersprang, und brach ab;
+  berichtigt durch Normalisieren der Leerräume. k07b nahm den Anfang des Sternenregen-Absatzes in einer falschen Zeile an;
+  die Prüfung im Skript brach ab, bevor es schrieb. Ein `cd` in der Shell verschob das Arbeitsverzeichnis erneut.
+- *Prüfgrad:* statisch am Text; `check_doc_currency.py --strict`, `check_md_tables.py`, `check_concept_identifiers.py
+  --strict`, `check_concept_refs.py`, `check_concept_links.py`, `check_action_names.py` und `run_ci_checks.py` grün.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
@@ -35333,3 +35382,5 @@ geben den Stand vom 14.10.2026 wieder.
 | C271 | A704 (11.11.2026): Schutz und Elementschutz „beide verwirkten Sparsamkeit“ in seinen Läufen vom 11.11.2026 | Widerrufen in A1122: Sparsamkeit war in jedem dieser Läufe schon vor dem ersten Kampf mit dem Sand der Zeit verloren (A689); die Läufe belegen den Fall ohne diesen Verlust. | Konzept 21, K15 |
 | C272 | A506 (03.11.2026) und A507: „Mondflöten-Fenster mit Burst +3035 Potenz“ | Widerrufen in A1133: Die Zahl steht ohne Herleitung; Konzept 01 führt die Angabe der Blue Academy, rund +5.000 Potenz je Fenster mit Burst gegen −840 ohne. | Konzept 01, „Synergien aus den Wirktexten“ |
 | C273 | Konzept 05, „`AdjustedID`: der Griff und das Upgrade“: „Ausnahme sind Aktionen auf einen Bodenpunkt: Dort wirkt `Use()` die deklarierte `ID` und bricht ab, wenn das Spiel sie ersetzt hat“ | Widerrufen in A1136: Seit Upstream c79f584a5 übergibt `Use()` auch bei Bodenzielen `AdjustedID`, über `UseActionLocation` (A1076); 04 und 05 sagten Verschiedenes. Am Code nachzuprüfen in Schritt 3. | Konzept 05, „`AdjustedID`: der Griff und das Upgrade“ |
+| C274 | Konzept 11, „Angrenzende Einstellungen und Sperren“: „außer der Heilfähigkeit für ein Mitglied in Klasse 1, die beim freien GCD gedrückt wird und ihn um ihre Ausführungssperre schiebt (Konzept 07, A479). Ein Leser in `DoAction` bleibt ausgeschlossen“ | Widerrufen in A1137: Seit A1036 geht diese Heilfähigkeit an der letzten halben Sekunde in `CanDoAnAction` und `DoAction` und an einer eingereihten Aktion vorbei; ausgeschlossen bleibt nur ein allgemeiner Leser für jede Fähigkeit. Am Code nachzuprüfen in Schritt 3. | Konzept 07, „Die Notfallheilung zwischen zwei Zaubern“ |
+| C275 | Konzept 07 (Stand b5d3fcdc2): „eine GCD-Heilung [blickt voraus] um den Rest des GCD und ihren Wirkvorgang“ | Widerrufen in A1137: Der Vorlauf rechnet GCD-Rest und einen vollen GCD, nicht die Wirkzeit; das ist ein offener Defekt im TODO. | Konzept 08, „Der Verbraucher: vorausberechnete Gesundheit statt zweiter Mechanismus“ |

@@ -14,7 +14,7 @@ stünde hier ein zweites Mal und würde altern.
 | [`04-concept.md`](04-concept.md) | Welcher strukturelle Umbau war beschlossen, was davon ist erledigt? |
 | [`05-action-coverage.md`](05-action-coverage.md) | Welche Aktionen hat ein Job, und welche davon benutzt der Baum? |
 | [`06-fork-audit.md`](06-fork-audit.md) | Worin wich der Fork im ersten Durchgang von Upstream ab? (abgeschlossen, Archiv) |
-| [`07-heal-target-priority.md`](07-heal-target-priority.md) | Wer wird zuerst geheilt, wenn nicht alle zugleich versorgt werden können? |
+| [`07-heal-target-priority.md`](07-heal-target-priority.md) | Wer wird zuerst geheilt, wenn nicht alle zugleich versorgt werden können, und mit welcher Heilung? |
 | [`08-mitigation-synergy.md`](08-mitigation-synergy.md) | Womit wird auf einen eingehenden Treffer geantwortet — Heilung, Barriere oder Minderung? |
 | [`09-tank-selfprotection.md`](09-tank-selfprotection.md) | Womit schützt sich ein Tank gegen einen Treffer, und was dürfen Heilung, Hilfe für andere und die übrigen Pfade der Rotation diesem Schutz nicht nehmen? |
 | [`10-drk-blackest-night.md`](10-drk-blackest-night.md) | Wann ist die Barriere des Dunkelritters das richtige Mittel, und was darf ihr nicht dazwischenkommen? |
@@ -57,7 +57,7 @@ einer allgemeinen Regel steht.
 | Dungeon, Pull | `09` („Die Abwehr im Pull"), `01` („Feindseligkeit im Pull: Patronen in der Fläche") |
 | Savage, High-End | `03` („Tinktur nur in schwierigen Kämpfen"), `13` (gelernte Flächen und Tankbuster) |
 | Unreal | `07` („Heilziele außerhalb der Gruppe: Figuren, die nur Einzelheilung besiegt"), `03` („Limit Break allein") |
-| Occult Crescent, Eureka, Bozja | `11` („Tote, die nur die Wiederbelebung des Inhalts aufhebt"), `07` (Heilungen der Inhaltsrotationen), `10` (Occult Falcon), `03` („Welche Aktion bewegt, sagen die Blätter", Phantomjobs; „Der Burst des Jobs als Uhr", „Ein Verstärker, der ihm folgt: Phantom Aim") |
+| Occult Crescent, Eureka, Bozja | `11` („Tote, die nur die Wiederbelebung des Inhalts aufhebt"), `07` („Die Füllheilung: heilen, wenn nichts anderes zu tun ist“), `08` („Der Verbraucher: vorausberechnete Gesundheit statt zweiter Mechanismus“, Heilschwellen der Inhaltsrotationen), `10` (Occult Falcon), `03` („Welche Aktion bewegt, sagen die Blätter", Phantomjobs; „Der Burst des Jobs als Uhr", „Ein Verstärker, der ihm folgt: Phantom Aim", „Sternenregen vor einer laufenden Phantom-Genesung“) |
 
 **Der Knoten der Kampffamilie ist `08`.** Heilung, Barriere und Minderung sind drei Antworten auf
 dieselbe Frage; die Ordnung zwischen ihnen steht dort, die Messung der Treffergröße in `13`, die

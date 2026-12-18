@@ -56,7 +56,7 @@ erben die Selbstkorrektur.
 | **Schadensrate je Gruppenmitglied**, netto nach allem | umgesetzt: die Gruppe steht in `RecordedHP`, `GetTTK` antwortet fuer sie |
 | **Selbstkorrektur** der Schaetzung gegen ihren eigenen Fehler | umgesetzt (`ScoreTtkForecast`, `GetCorrectedTTK`) |
 | **Vorausschau** als Ersatzgroesse an allen Heilentscheidungen | umgesetzt (`GetForecastSurvivingShare` und die drei davon abgeleiteten Getter), hinter `HealAheadOfDamage`, Standard an |
-| Vorausschau auch in der **Flaechenheilung** | umgesetzt (A182): die Flaechenschwellen lesen eigene vorausberechnete Gruppenwerte (`DataCenter.ComputeForecastAreaStats`); `PartyMembersAverHP` und Geschwister bleiben unveraendert, weil sie viele Leser ausserhalb der Heilkette haben (Konzept 07). Die Heilschwellen der Standardrotationen auf den Gruppendurchschnitt (Horoscope, Lady of Crowns, Holos, Pneuma, Fey Blessing und Indomitability des Gelehrten, Recitation mit Indomitability) lesen `PartyMembersForecastAverHP`, die Füllheilung („When the lowest party HP is below") das vorausberechnete Minimum und die vorausberechnete Streuung (A358) |
+| Vorausschau auch in der **Flaechenheilung** | umgesetzt (A182): die Flaechenschwellen lesen eigene vorausberechnete Gruppenwerte (`DataCenter.ComputeForecastAreaStats`); `PartyMembersAverHP` und Geschwister bleiben unveraendert, weil sie viele Leser ausserhalb der Heilkette haben („Der Verbraucher: vorausberechnete Gesundheit statt zweiter Mechanismus“). Die Heilschwellen der Standardrotationen auf den Gruppendurchschnitt (Horoscope, Lady of Crowns, Holos, Pneuma, Fey Blessing und Indomitability des Gelehrten, Recitation mit Indomitability) lesen `PartyMembersForecastAverHP`, die Füllheilung („When the lowest party HP is below") das vorausberechnete Minimum und die vorausberechnete Streuung (A358) |
 | Minderungen des Tanks **rechnerisch** erfassen (Vorausschau vor dem ersten Treffer) | nicht nötig (A340): Vor dem ersten Treffer gibt es keine Rate, die eine Minderung skalieren könnte; einen angekündigten, gemessenen Treffer sagt der gemessene Anteil voraus (Abschnitt „Was ein Baustein mehrfach trägt“) |
 | **Derselbe Satz je Aktion traegt zwei Zwecke**: die Vorausschau in der Zeile darueber **und** die Wahl des Mittels nach Treffergroesse (Vorgabe 5) | Saetze erzeugt (`generate_defensive_values.py`); die Wahl nach Treffergroesse ist fuer Flaechen zurueckgebaut, weil kein Job zwei Barrieren zur Wahl haelt (A118, „Eine Auswahlregel für Flächen gibt es deshalb nicht“); fuer Tankbuster traegt sie der Tankbuster-Plan (Konzept 09) |
 | Restzeit der Barriere (`HasSurvivingShield` misst die kuerzeste statt der laengsten) | offen, `TODO.md`, „`HasSurvivingShield` misst die kürzeste Schildrestzeit“ |
@@ -1332,15 +1332,13 @@ fällt – und das ist selten.
 
 ### Was RSR ohne H1 tut (die Untergrenze, die H1 behält)
 
-- *Ob geheilt wird:* Einzel- und Flächenschwellen auf die vorausberechnete Gesundheit (`HealAheadOfDamage`, A182,
-  A191). Die Vorausschau liest den Gesundheitsverlauf des Mitglieds (`RecordedHP`, `GetCorrectedTTK`), also den
-  Nettostrom aus DoT, anderem Schaden und laufenden HoTs, und blickt nur bis zu dem Augenblick, in dem die Heilung
-  landet (`GetForecastHealthRatio`); wann der DoT endet, liest sie nicht. Die Gruppenheilung öffnet ab drei Mitgliedern
-  unter der Einzelschwelle oder nach dem Schnitt der vier niedrigsten (`StateUpdater.ShouldHealArea`). Ein Mitglied,
-  das im Kampf einen HoT trägt, weder angegriffen noch im letzten Servertick getroffen wurde, nicht unter einen Stand
-  dieses Ticks gefallen ist, über einer gemessenen Untergrenze steht und keinem angekündigten Treffer entgegensieht, der
-  es unter die kritische Linie brächte, zählt für keine der beiden Fragen; es bleibt seinem HoT überlassen (Konzept 07,
-  „Ohne Gefahr trägt der HoT“, A1041). Ein DoT, den der HoT nicht ausgleicht, beendet das mit seinem ersten Tick.
+- *Ob geheilt wird:* Einzel- und Flächenschwellen auf die vorausberechnete Gesundheit (`HealAheadOfDamage`, A182, A191).
+  Die Vorausschau liest den Gesundheitsverlauf des Mitglieds (`RecordedHP`, `GetCorrectedTTK`), also den Nettostrom aus
+  DoT, anderem Schaden und laufenden HoTs, und blickt nur bis zu dem Augenblick, in dem die Heilung landet
+  (`GetForecastHealthRatio`); wann der DoT endet, liest sie nicht. Die Gruppenheilung öffnet ab drei Mitgliedern unter
+  der Einzelschwelle oder nach dem Schnitt der vier niedrigsten (`StateUpdater.ShouldHealArea`). Ein Mitglied, das
+  seinem HoT überlassen ist (Konzept 07, „Ohne Gefahr trägt der HoT“), zählt für keine der beiden Fragen. Ein DoT, den
+  der HoT nicht ausgleicht, beendet das mit seinem ersten Tick.
 - *Laufender HoT:* senkt die Schwellen von `HealthSingleSpell` (65 %) zu `HealthSingleSpellHot` (55 %), linear nach
   seiner Restzeit über pauschal 15 s (`StateUpdater.GetHealingOfTimeRatio`), aus jeder Quelle – ohne zu wissen, wie
   stark er gegen den Strom ist. Die 15 s sind eine feste Zahl ohne Herleitung; HoTs laufen 15 s (Medica II, Aspected
@@ -1372,7 +1370,8 @@ dann fehlenden Leben:
 - *d < h* (schwacher DoT): Landen kann nur *m + d·N* – was fehlt plus was der DoT im Fenster nimmt; der Rest fließt über.
 - *Laufzeiten:* Endet der DoT vor dem HoT, landen die späteren Ticks nur noch auf dem, was bis dahin fehlt.
 
-**Das Mittelmaß sind zwei Fragen, nicht eine Zahl** – wie in Konzept 07 „wer" und „womit" getrennt sind:
+**Das Mittelmaß sind zwei Fragen, nicht eine Zahl** – so wie Konzept 07 „wer" und „womit" trennt
+(„Das Mittel richtet sich nach der Gefahr, nicht nach dem Gesundheitsstand“):
 1. *Ob:* Die heutige Regel bleibt die Untergrenze – wer nach ihr Heilung braucht, bekommt sie. Darüber hinaus: Fiele
    das Mitglied innerhalb der Laufzeit des HoT unter die Einzelschwelle, durch den gemessenen DoT bis zu seinem Ende,
    abzüglich der laufenden HoT-Ticks? Dann der HoT jetzt, auch bei voller Gesundheit. Angekündigte Treffer rechnet sie
@@ -2325,6 +2324,24 @@ damage dealt into HP") heilt mit dem naechsten physischen Treffer; zaehlen Autoa
 (Schluss; das consolegameswiki, „Bloodbath“, 02.10.2026, nennt nur physischen gegen magischen Schaden, Autoangriffe nicht), liegt der kurze Vorlauf naeher als ein voller GCD, sonst um hoechstens den GCD-Rest
 daneben.
 
+**Die Heilschwellen der Jobs lesen die Vorausschau** (A191): Regen, Essential Dignity, Synastry, Aspected Benefic,
+Taurochole, Krasis, Soteria, Pneuma, Kardia, Benediction, Excogitation, Emergency Tactics, Aetherpact, Clemency,
+Bloodwhetting, Thrill of Battle, Equilibrium, Nascent Flash, Second Wind, Bloodbath und die Untergrenze der Pull-Pflege;
+ebenso die Heilungen der Inhaltsrotationen (A519): in Kreszentia Occult Potion, Occult Elixir, Occult Chakra, Occult
+Resuscitation, Blessing und Phantom Judgment, im Monster-Hunter-Kampf Mega Potion. Abwehrschwellen (sterbender Tank,
+Intervention, Cover, The Blackest Night) sind keine Heilschwellen und bleiben am Stand.
+`check_heal_threshold_forecast.py` hält das in der CI fest, die Inhaltsrotationen eingeschlossen (A519).
+
+**Die Flächenschwellen lesen die Vorausschau** (A182). Der Text von „Heal ahead of incoming damage" sagt:
+„heal thresholds read the HP a member will have when a heal started now lands“. Die Flächenschwellen
+(`HealthAreaAbility`, `HealthAreaSpell`) lesen eigene, vorausberechnete Gruppenwerte
+(`DataCenter.ComputeForecastAreaStats`: Mittel und Streuung, bei mehr als vier Mitgliedern über die vier niedrigsten).
+Die Gruppenwerte ohne Vorausschau (`PartyMembersAverHP` und Geschwister) bleiben unverändert, weil sie viele Leser
+außerhalb der Heilkette haben, fremde Rotationen darunter. Mit ausgeschalteter Einstellung ist die Vorausschau 1 und die
+Werte gleich diesen. Gezählt werden dieselben Mitglieder wie bei diesen Werten (gültig, mit Id, lebend; A210). Im Kampf:
+Fällt die Gruppe schnell, kommt eine Flächenheilung per GCD etwa einen GCD früher. Die oGCD-Schwelle blickt nur bis zum
+Ende der Ausführungssperre voraus (A213).
+
 **Verworfen: ein zweiter Ausloeser samt eigener Rangstufe.** Er waere der naheliegende Weg gewesen
 und ist der schlechtere: Zwei Mechanismen, die dieselbe Frage entscheiden, laufen auseinander, sobald
 einer von beiden angefasst wird. Ausserdem haette er zwei Haelften gebraucht, die einzeln wirkungslos
@@ -2362,15 +2379,13 @@ fällt, scheidet aus; Preis: keiner im Kampf).
   Fall „Schild vorhanden **und** Gesundheit faellt" tritt nur auf, wenn eine frische Barriere auf
   einen noch fallenden Trend trifft. Dann unterschaetzt die Rechnung den Puffer, also in die sichere
   Richtung.
-- *Kein Flatterschutz.* Greift die Heilung, steigt die Gesundheit, die Restzeit wird `NaN` und die
-  Vorausschau faellt weg. Ein begonnener Cast wird davon nicht abgebrochen, und „heilen, bis es
-  reicht" ist das gewollte Verhalten — eine Hysterese ist deshalb nicht gebaut, aber auch nicht
-  gemessen. Abbrechen kann ihn nur „Stop single-target GCD heals once the target is above the threshold" (ab Werk
-  aus), und nur so, wie ihr Text sagt: Das Ziel brauchte die Heilung beim Beginn, Heilung eines anderen ist seitdem auf
-  ihm gelandet, und es braucht sie nicht mehr (`CancelCastUpdater.ShouldStopHealing`, A332, A545; Konzept 07, „Einen
-  Heilzauber abbrechen, den andere überflüssig gemacht haben"). Flacht nur der Trend ab, ohne dass jemand heilt, laeuft
-  der Cast weiter; ebenso, wenn nur die natuerliche Regeneration oder eigene Heilung das Ziel hebt. Diese Einstellung wirkt seit Upstream 7.5.7.5. Sie fragt nicht, ob noch irgendwer eine
-  Heilung braucht: Das braeche eine Heilung fuer vorhergesagte Gefahr ab, sobald der Trend abflacht (A332).
+- *Kein Flatterschutz.* Greift die Heilung, steigt die Gesundheit, die Restzeit wird `NaN` und die Vorausschau faellt
+  weg. Ein begonnener Cast wird davon nicht abgebrochen, und „heilen, bis es reicht" ist das gewollte Verhalten — eine
+  Hysterese ist deshalb nicht gebaut, aber auch nicht gemessen. Abbrechen kann ihn nur
+  „Stop single-target GCD heals once the target is above the threshold" (ab Werk aus), unter den Bedingungen in Konzept
+  07, „Einen Heilzauber abbrechen, den andere überflüssig gemacht haben“. Diese Einstellung wirkt seit Upstream 7.5.7.5.
+  Sie fragt nicht, ob noch irgendwer eine Heilung braucht: Das braeche eine Heilung fuer vorhergesagte Gefahr ab, sobald
+  der Trend abflacht (A332).
 
 **Standard an** (seit 29.09.2026, seine Regel: Voreinstellung ist der im Kampf sinnvollere Wert). Belegt ist die
 Wirkung mit den hier verfuegbaren Mitteln nicht — statische Pruefung und Kompilierung sagen nichts darueber, ob
@@ -2395,10 +2410,10 @@ Rate nicht — also Zaehler, nicht Nenner. Genau daran haengt die Frage, die ein
 eigentlich stellt: Nicht „ist der Zufluss hoch", sondern „reicht die Zeit, die er mir laesst, fuer die
 Heilung, die ich brauche".
 
-Dieselbe Trennung traegt bereits zwei bestehende Entscheidungen, und sie ist dieselbe in beide
-Richtungen: In der **Heilschwelle** zaehlt die Barriere nicht, weil sie den Heilbedarf nicht senkt
-(A85) — in der **Ueberlebensfrage** zaehlt sie, weil sie Schaden abfaengt. `GetEffectiveHp` fuehrt
-sie deshalb, und die kritische Rangstufe der Heilzielwahl liest genau diese Groesse (Konzept 07).
+Dieselbe Trennung traegt bereits zwei bestehende Entscheidungen, und sie ist dieselbe in beide Richtungen: In der
+**Heilschwelle** zaehlt die Barriere nicht, weil sie den Heilbedarf nicht senkt (Konzept 07,
+„Abgrenzung zur Schildanrechnung“) — in der **Ueberlebensfrage** zaehlt sie, weil sie Schaden abfaengt. `GetEffectiveHp`
+fuehrt sie deshalb, und die kritische Rangstufe der Heilzielwahl liest genau diese Groesse (Konzept 07).
 
 **Zaehler und Nenner sind beide vorhanden.** Der Puffer einschliesslich Barriere wird gelesen
 (`GetEffectiveHp`), die Rate je Mitglied steht (`RecordedHP`, `GetCorrectedTTK`, A91), und die Vorausschau
