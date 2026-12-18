@@ -1464,6 +1464,30 @@
       "note": "Dragoon, leap onto the target (A960)."
     },
     {
+      "de": "Sternenkreuz",
+      "en": "Starcross",
+      "identifier": "StarcrossPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 36956 language=de, 2026-12-18",
+      "note": "Dragoon, follow-up after Stardiver (concept 03, A961)."
+    },
+    {
+      "de": "Hochsprung",
+      "en": "High Jump",
+      "identifier": "HighJumpPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 16478 language=de, 2026-12-18",
+      "note": "Dragoon, jump attack that returns to the starting position (concept 03, A961)."
+    },
+    {
+      "de": "Illusionssprung",
+      "en": "Mirage Dive",
+      "identifier": "MirageDivePvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 7399 language=de, 2026-12-18",
+      "note": "Dragoon, follow-up after High Jump (concept 03, A961)."
+    },
+    {
       "de": "Makrokosmos",
       "en": "Macrocosmos",
       "identifier": "MacrocosmosPvE",

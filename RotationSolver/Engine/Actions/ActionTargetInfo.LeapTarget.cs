@@ -4,7 +4,7 @@ public partial struct ActionTargetInfo
 {
 	/// <summary>
 	/// The candidates a leap onto the target picks from: those <see cref="CustomRotation.GapCloserAllowed"/> lets it reach,
-	/// whenever at least one of them stands there; otherwise all of them. Concept 18, "Welches Ziel ein Sprung nimmt"
+	/// whenever at least one of them stands there; otherwise all of them. Concept 03, "Abstand für Sprungangriffe"
 	/// (A961). The bound itself lifts for a move-forward command, the countdown and the player's own press of
 	/// <paramref name="pressed"/>, and then nothing narrows. A list only when it narrows.
 	/// </summary>

@@ -9,19 +9,9 @@ sind, die durch routinen und ingame auswertungen besser geregelt werden können.
 
 ## Sachstand
 
-- **„Only use damaging gap closers within this distance" (ab Werk 3 Yalm) gilt für jeden Gapcloser mit Schaden.** Die
-  Vorstöße (Onslaught, Corps-a-corps, Gyoten) und die Sprungangriffe Intervene, Primal Rend, Crimson Cyclone, Stardiver
-  und Dragonfire Dive lesen die zentrale Grenze (`CustomRotation.GapCloserAllowed`), eine Grenze der Rotation gilt
-  zusätzlich; Forked Raiju geht nur mit seinem eigenen „Dangerous"-Schalter. Ein Sprungangriff wählt sein Ziel innerhalb
-  der Grenze, sobald dort eines steht („Abstand für Sprungangriffe", A961). Die Grenze gilt einschließlich, wie „within"
-  sagt: Steht sie auf 0 Yalm, geht ein Sprung auf ein Ziel, das er schon berührt – dann ist er nur Schaden (seine Regel;
-  A528). Die Anstürme der Tanks mit Ladungen (Intervene, Onslaught) fallen im Kampf als Schaden nur mit ihrer Option, ab
-  Werk aus, und dann nur gegen einen Boss; ohne sie bleiben sie der Bewegung, weil die Ladung sonst für den Weg zum
-  nächsten Rudel fehlt (seine Vorgabe, 20.11.2026; Konzept 02, „Ansturm der Tanks im Kampf“). Trajectory
-  (Revolverklinge) und Shadowstride (Dunkelritter) greifen nicht an (Wirktexte: nur Ansturm und Feindseligkeit); sie
-  sind keine Gapcloser mit Schaden. Ausnahme nach seiner Entscheidung vom 04.11.2026: Der Schildansturm des Beastmasters
-  wählt nach eigener Grenze – unter den Gegnern bis zur Nahkampfreichweite den, dessen 6 y die meisten Gegner erreichen
-  –, unabhängig von dieser Grenze und von der Einengung der Sprungziele, und nie weiter (Konzept 01, W5; A529).
+- **„Only use damaging gap closers within this distance" (ab Werk 3 Yalm) ist seine Haltung zum Risiko** und bleibt
+  eine Einstellung („Ziele“). Sie gilt für jeden Gapcloser mit Schaden; wo sie greift und welches Ziel ein Sprung
+  innerhalb wählt: Konzept 03, „Abstand für Sprungangriffe“.
 - **Jede Heilschwelle der Heiler-Rotationen liest die Vorausschau** von „Heal ahead of incoming damage", auch die auf den
   Gruppendurchschnitt und die Füllheilung („Heilung").
 - **„Use GCDs to heal" weicht der Gefahr.** Aus, überlässt die Einstellung GCD-Heilungen dem anderen Heiler (bei
@@ -34,17 +24,21 @@ sind, die durch routinen und ingame auswertungen besser geregelt werden können.
   „Heilung"; A470). Was das Spiel messen lässt, urteilt schon zur Laufzeit; was bleibt, ist sein Puffer gegen
   Schaden ohne Vorwarnung. Jede gemessene Ersatzregel kostet in einer Lage Leben oder erzwingt eine höhere Sicherheit,
   als seine Schwellen setzen; eine davon bringt diese höhere Sicherheit etwas billiger als höhere Schwellen und ist als
-  wählbare Haltung offen („Heilung“).
+  wählbare Haltung offen (TODO, „Heilung: „Heilen, wo die Heilung ganz trifft“ als wählbare Haltung“; „Heilung“).
 - **Die Wiederbelebung wartet ab Werk nicht.** „Raise delay range" steht ab Werk auf 0 bis 0 s; die Wartezeit ist eine
   Tarnung ohne Nutzen im Kampf („Tarnung: Zufallsverzögerungen“; Konzept 11).
-- **Alles Übrige ist eingeordnet.** Die übrigen Zahlen, die eine Spieltatsache tragen, haben entweder
-  keinen messbaren Gewinn (Vorlaufzeiten der BossModReborn-Zeitleiste), oder ihre Ableitung gehört in den Abgleich mit
-  The Balance (Leisten- und Statusgrenzen der Rotationen). Offen sind die festen Zahlen, die eine Größe zur Laufzeit
-  tragen: Boss- und Sterbegrenzen, Lucid Dreaming, die zwei Entprellungen, der Countdown-Vorlauf.
+- **Eingeordnet ist der Bestand vom 25.10.2026 im damaligen Profil.** Die übrigen Zahlen, die eine Spieltatsache tragen,
+  haben entweder keinen messbaren Gewinn (Vorlaufzeiten der BossModReborn-Zeitleiste), oder ihre Ableitung gehört in den
+  Abgleich mit The Balance (Leisten- und Statusgrenzen der Rotationen). Offen sind die festen Zahlen, die eine Größe zur
+  Laufzeit tragen – Boss- und Sterbegrenzen, die Höhe der Lucid-Schwelle, die zwei Entprellungen, der Countdown-Vorlauf
+  (TODO, „Einstellungen mit fester Zahl für eine Größe zur Laufzeit“) –, und die Einstellungen von PvP, des Masked
+  Carnivale, des Blaumagiers und des Beastmasters (TODO,
+  „Einstellungen von PvP, Masked Carnivale, Blaumagier und Beastmaster einordnen“).
 - **Die Pull-Abwehr der Tanks liest den gemessenen Verlauf.** Die Gegnerzahl öffnet sie weiter, die große
   Minderung und Schutzwall warten aber, bis der Verlauf sie braucht (Konzept 09, „Die Abwehr im Pull").
-- **„Engage settings" bleibt seine Entscheidung** (der Fall, an dem der Auftrag entstand, Konzept 04): Wen RSR angreift,
-  entscheidet, welche Gruppe gezogen wird – im Dungeon die Frage, ob ein zweites Rudel mitkommt.
+- **„Engage settings" bleibt seine Entscheidung** (der erste belegte Fall des Auftrags: Konzept 03,
+  „Schadensflächen erst, wo die Gegner bleiben“, A357): Wen RSR angreift, entscheidet, welche Gruppe gezogen wird – im
+  Dungeon die Frage, ob ein zweites Rudel mitkommt.
 
 ## Maßstab
 
@@ -52,7 +46,7 @@ Eine Einstellung ist **seine Entscheidung**, wenn das Spiel die Frage nicht bean
 Haltung zum Risiko, ein Preis außerhalb des Kampfes (Tränke, Tinkturen), eine Steuerung (Auto, Manuell, Befehle), die
 Darstellung, eine Absprache mit der Gruppe. Sie ist **eine Automatik**, wenn ihr Wert eine Tatsache des Spiels trägt –
 Kosten, Dauer, Reichweite, Leistenhöchststand – oder eine Größe, die RSR misst – Schadensverlauf, Zeit bis zum Tod,
-Latenz. Dann gilt seine Vorgabe „Keine festen Werte" (CLAUDE.md, „Entwurfsregeln für den Code").
+Latenz. Dann gilt seine Vorgabe „Keine festen Werte" (`.claude/rules/code.md`, „Entwurfsregeln für den Code“).
 
 Dazwischen liegen zwei Formen, die beide richtig sind:
 
@@ -63,23 +57,48 @@ Dazwischen liegen zwei Formen, die beide richtig sind:
 
 Geprüft ist je Einstellung, was sie im Kampf bewirkt (der Leser im Code), nicht ihr Name.
 
-**Die Frage ist der Nachteil** (seine Präzisierung nach A497). Ob eine Option einer Entscheidung im Spiel weicht, hängt
-nicht daran, ob die Automatik einen Vorteil bringt, sondern ob sie oder die Option einen Nachteil hat: Hat die Automatik
-im Spiel keinen, weicht die Option; hat die Option einen – doppelt, wirkungslos, schädlich eingeschaltet –, steht sie zur
-Prüfung. Für die Heilschwellen ändert das das Ergebnis nicht: Im Modell hatte jede Messregel als Ersatz einen Nachteil in einer
-Lage – mehr Tote in der Leichtgruppe oder eine höhere Sicherheit, als er mit den Schwellen wählt, und mit ihr mehr Zauber
-und Überheilung (Abschnitt „Heilung").
+**Die Frage ist der Nachteil** (seine Präzisierung, 03.11.2026, A499). Ob eine Option einer Entscheidung im Spiel
+weicht, hängt nicht daran, ob die Automatik einen Vorteil bringt, sondern ob sie oder die Option einen Nachteil hat: Hat
+die Automatik im Spiel keinen, weicht die Option; hat die Option einen – doppelt, wirkungslos, schädlich eingeschaltet
+–, steht sie zur Prüfung. Die Heilschwellen bleiben auch danach: Im Modell hatte jede Messregel als Ersatz einen
+Nachteil in einer Lage – mehr Tote in der Leichtgruppe oder eine höhere Sicherheit, als er mit den Schwellen wählt, und
+mit ihr mehr Zauber und Überheilung (Abschnitt „Heilung").
+
+## Anforderungen und tragende Annahmen
+
+| Vorgabe | Kriterium | Konzeptstelle | Beleg | Messweg |
+|---|---|---|---|---|
+| Voreinstellung ist der Wert, der im Spielgeschehen sinnvoller ist (`.claude/rules/code.md`, „Option und Beobachtbarkeit“) | Eine Tarnung, deren Warten im Kampf etwas kostet, wartet ab Werk nicht | „Tarnung: Zufallsverzögerungen“ | A338, A358, A500 | unbelegt |
+| Eine Verzögerung ist wählbar nur unter der Schwelle, an der sie zu spät käme (seine Vorgabe, 03.11.2026) | Unterbrechung bei einem GCD Rest sofort; Provokation beim Gegner eines Mit-Tanks in Gefahr ohne Verzögerung, sonst höchstens bis zum ersten Treffer auf ein anderes Mitglied; Reinigung eines Zustands, der innerhalb eines GCD abläuft, sofort | „Tarnung: Zufallsverzögerungen“, „Unterbrechung und Provokation“ | A500 | unbelegt |
+| „es soll ja nicht großartig überheilt werden, die spieler sollen nie richtig in gefahr geraten“; Einstellungen belassen, wenn das neue Modell Probleme bereiten könnte (31.10.2026) | Keine Messregel ersetzt eine Heilschwelle, wenn sie in einer Lage Leben kostet oder eine höhere Sicherheit erzwingt, als er wählt | „Heilung“, *Im Modell* | A470 | `heal_policy_model.py` |
+| Der Text einer Einstellung bindet (`.claude/rules/code.md`, „Kausalität“) | Mit „Heal ahead of incoming damage“ an liest jede Heilschwelle der Heiler-Rotationen die Vorausschau | „Heilung“ | A182, A358 | `check_heal_threshold_forecast.py` in der CI |
+| Swiftcast bleibt für Wiederbelebungen bereit (CLAUDE.md, „Spielweise“; 03.11.2026) | Schaden nimmt Swiftcast nur auf ausdrückliche Wahl; jede solche Wahl ist ab Werk aus | „Swiftcast: Wiederbelebung oder Schaden“; Konzept 11 | A503 | Konzept 11, „Swiftcast bleibt für die Wiederbelebung bereit“ |
+| Sicherheit der Gruppe vor Schaden (CLAUDE.md, „Spielweise“) | „Engage settings“ bleibt seine Wahl, ab Werk die vorsichtige; keine Fläche zieht, was er nicht gezogen hat | „Ziele“ | A357, A358 | unbelegt |
+
+**Tragende Annahmen**
+- Treffer ohne Vorwarnung kommen so oft, wie das Modell sie zieht. Unbelegt; davon hängt ab, ob die festen Schwellen
+  oder um 10 bis 20 Punkte höhere die bessere Voreinstellung wären. Prüft: nichts; deshalb bleibt die Wahl seine
+  („Heilung“).
+- Das Spiel bricht einen Zauber auf ein Ziel, das während des Wirkens stirbt, nicht selbst ab. Unbelegt; davon hängt ab,
+  ob „Stop casting delay range“ etwas kostet. Prüft: seine Mitschnitte (TODO, „Zauber auf ein Ziel, das während des
+  Wirkens stirbt“).
+- Eine Lücke zwischen zwei Rudeln ist meist kürzer als die Spannen der Entprellungen. Unbelegt (TODO, „Einstellungen mit
+  fester Zahl für eine Größe zur Laufzeit“).
+
+Optionen und Falsifikation stehen bei ihrem Gegenstand: „Tarnung: Zufallsverzögerungen“, *Optionen und Falsifikation*;
+„Heilung“, *Im Modell*. Für die festen Zahlen unter „Ziele“, „Wiederbelebung, Verbrauchsgüter, MP“ und „Takt“ fehlen
+sie (TODO, „Einstellungen mit fester Zahl für eine Größe zur Laufzeit“).
 
 ## Bestand
 
 Erhoben am 25.10.2026 am Zweig: 298 Einstellungen mit eigener Beschriftung in `Configs` und acht Heilschwellen je Job
-ohne eigene Beschriftung (in der Tabelle unter „Automatic healing thresholds"); in den 22 Standardrotationen seiner
-Jobs (PvE, die mitgelieferten `<JOB>_Reborn`) 243 Rotationseinstellungen, davon 151 Schalter, 74 Zahlen, 18 Auswahlen und Texte. Erfasst, nicht
-bewertet: 19 PvP-Einstellungen, 13 der Maskerade, die Rotationen für PvP, Inhalte und begrenzte Jobs, die
-Zusatzrotationen. Seit der Erhebung liegen davon in seinem Profil: der Beastmaster (31.10.2026), der Blaumagier mit der
-Maskerade (03.11.2026), PvP (13.11.2026, mit demselben Optimum wie in PvE). *Offen* (TODO, „Einstellungen von PvP,
-Maskerade, Blaumagier und Beastmaster einordnen“); außerhalb seines Profils bleiben die Zusatzrotationen und die
-Rotationen anderer Inhalte.
+ohne eigene Beschriftung (in der Tabelle unter „Automatic healing thresholds"); in den 22 Standardrotationen seiner Jobs
+(PvE, die mitgelieferten `<JOB>_Reborn`) 243 Rotationseinstellungen, davon 151 Schalter, 74 Zahlen, 18 Auswahlen und
+Texte. Erfasst, nicht bewertet: 19 PvP-Einstellungen, 13 des Masked Carnivale, die Rotationen für PvP, Inhalte und
+begrenzte Jobs, die Zusatzrotationen. Seit der Erhebung liegen davon in seinem Profil: der Beastmaster (31.10.2026), der
+Blaumagier mit dem Masked Carnivale (03.11.2026), PvP (13.11.2026, mit demselben Optimum wie in PvE). *Offen* (TODO,
+„Einstellungen von PvP, Masked Carnivale, Blaumagier und Beastmaster einordnen“); außerhalb seines Profils bleiben die
+Zusatzrotationen und die Rotationen anderer Inhalte.
 
 | Gruppe | Zahl | Einordnung |
 |---|---|---|
@@ -91,7 +110,7 @@ Rotationen anderer Inhalte.
 | Ziele | 28 | seine Entscheidung; Ausnahmen in „Einordnung im Einzelnen" |
 | Abwehr | 20 | Regeln des Forks als Notausschalter; Zahlen in „Abwehr" |
 | Wiederbelebung | 9 | seine Entscheidung; Verzögerung in „Tarnung: Zufallsverzögerungen" |
-| Tarnung und Entprellung (Zufallsverzögerungen) | 9 | sieben Tarnung: seine Entscheidung, Voreinstellung nach dem Kampf; zwei Entprellungen: Laufzeitgröße |
+| Tarnung und Entprellung (Zufallsverzögerungen) | 9 | sieben Tarnung: seine Entscheidung, Voreinstellung nach der Wirkung im Kampf; zwei Entprellungen: Laufzeitgröße |
 | Sonderfunktionen (Bewegungssperren, Fallschaden, Sperrzeiten) | 7 | seine Entscheidung |
 | Takt (Countdown-Vorlauf, Vorlauf des GCD, Aktualisierung) | 6 | Laufzeitgröße, „Takt" |
 
@@ -102,9 +121,9 @@ Rotationen anderer Inhalte.
 Was ein Fenster zeigt, wann RSR an- und ausgeht, welche Tasten er selbst drückt, ob ein Haken ins Spiel eingreift (kein
 Fallschaden): Das Spiel kennt seine Wünsche nicht. Keine Automatik denkbar, keine Änderung.
 
-Die gelernten Tabellen des Forks im Listenfenster anzuzeigen, ist entschieden, bearbeiten nicht (Konzept 13, „Gelernte
-Tabellen über Spielversionen", Regel 10; seine Vorgabe A173 bleibt); gebaut als Abschnitt „Learned tables" im
-Listenfenster (Konzept 13, „Stufe 5", A496).
+Die gelernten Tabellen des Forks zeigt das Listenfenster im Abschnitt „Learned tables" (Konzept 13,
+„Stufe 5: Anzeige (Regel 10)“, A496). Bearbeiten oder verwerfen lassen sie sich dort nicht: Eine veraltete Tabelle
+löscht er als Datei, und eine Funktion ohne Bedarf ist eine Fehlerursache mehr (seine Vorgabe, 27.09.2026, A173).
 
 „Reset to Default Value." im Rechtsklickmenü einer Einstellung setzt jede Einstellung auf ihre Voreinstellung, auch die
 schlichten und die je Job geführten Schalter (A407), etwa „Heal ahead of incoming damage" oder „Raise with Swiftcast
@@ -124,17 +143,18 @@ Provokation, „Tarnung: Zufallsverzögerungen“).
 
 ### Tarnung: Zufallsverzögerungen
 
-Neun Einstellungen lassen RSR vor einer Aktion zufällig warten. Sieben davon, damit er weniger mechanisch aussieht; das
-ist seine Entscheidung – wie sichtbar er RSR nutzt, weiß nur er –, aber ihr Preis fällt im Kampf an. Nach seiner Vorgabe zur
-Voreinstellung (der Wert, der im Spielgeschehen sinnvoller ist) wartet RSR ab Werk dort nicht, wo Warten etwas kostet:
+Neun Einstellungen (gezählt am 25.10.2026) lassen RSR vor einer Aktion zufällig warten. Sieben davon, damit er weniger
+mechanisch aussieht; das ist seine Entscheidung – wie sichtbar er RSR nutzt, weiß nur er –, aber ihr Preis fällt im
+Kampf an. Nach seiner Vorgabe zur Voreinstellung (der Wert, der im Spielgeschehen sinnvoller ist) wartet RSR ab Werk
+dort nicht, wo Warten etwas kostet:
 
 | Einstellung | ab Werk | Begründung |
 |---|---|---|
 | „Interrupt delay range", „Provoke delay range" | 0 bis 0 s; Upstreams alte Vorgabe 0,5 bis 1 s wird beim Laden auf 0 gekürzt (A500) | eine wartende Unterbrechung verpasst ihr Wirken; eine wartende Provokation lässt den Gegner länger beim Falschen. Beide warten nie über die Schwelle, an der sie zu spät kämen (Absatz „Unterbrechung und Provokation“ unter der Tabelle) |
 | „Raise delay range" | 0 bis 0 s | der Gefallene liegt länger; er nimmt selbst an, wann er aufsteht (Konzept 11) |
 | „Dispel delay range", „Auto-target delay range" | 0 bis 0 s | schon so. Die Reinigung wartet nie über die Schwelle, an der sie zu spät käme: Ein gefährlicher Zustand, der innerhalb eines GCD abläuft (Verhängnis und ähnliche), wird sofort gereinigt (A500, Klasse zu seiner Vorgabe für Unterbrechung und Provokation). Esuna ist ein GCD; der nächste freie GCD kann einen GCD entfernt sein, und eine Reinigung, die erst bei einem GCD Rest zu warten aufhört, landet dann bei 0 s Rest oder danach. *Offen, mit Preis* (TODO, „Reinigung: Verzögerung endet erst einen GCD vor Ablauf“): Konstruktion: Die Verzögerung endet, sobald der Zustand innerhalb von zwei GCDs abläuft; Preis: Mit einer gewählten Verzögerung wartet die Reinigung bei solchen Zuständen einen GCD kürzer, als er gewählt hat |
-| „Downtime healing delay range" | 0,5 bis 1 s, bleibt | sie entprellt „nichts zu tun": Ein Augenblick ohne Ziel – ein Rudel stirbt, das nächste ist noch nicht gewählt – löste sonst eine Füllheilung statt des nächsten Angriffs aus (Upstream 5b16e58ed, „fix: add delay for heal when nothing to do") |
-| „Out of combat delay range" | 2 bis 3 s, bleibt | sie entprellt das Kampfende für Sprint und Peloton; zwischen zwei Rudeln fällt der Kampfzustand kurz ab |
+| „Downtime healing delay range" | 0,5 bis 1 s; Laufzeitgröße, offen (Absatz unter der Tabelle) | sie entprellt „nichts zu tun": Ein Augenblick ohne Ziel – ein Rudel stirbt, das nächste ist noch nicht gewählt – löste sonst eine Füllheilung statt des nächsten Angriffs aus (Upstream 5b16e58ed, „fix: add delay for heal when nothing to do") |
+| „Out of combat delay range" | 2 bis 3 s; Laufzeitgröße, offen (Absatz unter der Tabelle) | sie entprellt das Kampfende für Sprint und Peloton; zwischen zwei Rudeln fällt der Kampfzustand kurz ab |
 | „Stop casting delay range" | 0,5 bis 1 s, bleibt | nur mit „Stop casting when the target dies" (ab Werk aus); ob das Spiel einen Zauber auf ein totes Ziel ohnehin abbricht, ist nicht belegt – ohne Beleg kein Eingriff. Bricht es ab, ist die Einstellung ohne Wirkung; bricht es nicht ab, kostet die Verzögerung 0,5 bis 1 s je Fall. Messweg: seine Mitschnitte, ein Wirken, dessen Ziel vor dem Ende stirbt, und ob danach eine Effektzeile oder ein Abbruch folgt (TODO, „Zauber auf ein Ziel, das während des Wirkens stirbt“) |
 | „Delay between clicks" | 0,1 bis 0,2 s, bleibt | kürzer als die Animationssperre jeder Aktion (das Spiel sperrt nach einer Aktion länger, als die Spanne höchstens erlaubt, 0,25 s): kein Preis im Kampf |
 | Tastendrücke je Aktion | fest 2 bis 3 | simulierte Tastendrücke auf der Leiste, kein Einfluss auf die Aktion; die Einstellung „Presses per action" hat Upstream entfernt (f1ef35ea1) |
@@ -146,8 +166,18 @@ die Lücke länger als die Spanne, kommt die Füllheilung doch statt des nächst
 nächste Rudel schon gezogen, wartet Peloton oder Sprint unnötig. *Offen* (TODO, „Einstellungen mit fester Zahl für eine
 Größe zur Laufzeit“).
 
-Seine eigenen Werte sind von hier aus nicht messbar; die Verzögerung der Wiederbelebung hatte er auf 0 gesetzt (Archiv,
-C35).
+*Optionen und Falsifikation* für die Voreinstellungen der Tarnung (A338, A358, A500):
+- (0) Nullvariante, Upstreams Vorgaben (Unterbrechung und Provokation 0,5 bis 1 s, Wiederbelebung 3 s): Eine
+  Unterbrechung verpasst einen Zauber mit weniger Rest als die Verzögerung, ein Gefallener liegt bis zu 3 s länger.
+  Verworfen.
+- (a) Die Einstellungen entfernen: nähme ihm die Wahl, wie sichtbar er RSR nutzt. Verworfen.
+- (b) Ab Werk 0, wählbar nur unter der Schwelle, an der sie zu spät käme (Absatz „Unterbrechung und Provokation“).
+  Gewählt.
+- Falsifikation: (1) kein Defekt – widerlegt, weil jede Verzögerung über dem Rest des Zaubers die Unterbrechung
+  verpasst; (2) Option falsch – (b) nimmt ihm nur die Verzögerung über der Schwelle, an der sie zu spät käme;
+  darunter wählt er die Tarnung selbst; (3) ausgeliefert, und nichts
+  ändert sich – gespeicherte Konfigurationen behielten Upstreams alte Werte; deshalb setzt `Configs.Migrate` genau diese
+  beim Laden auf 0.
 
 **Unterbrechung und Provokation** (A338, A500). „Interrupt delay range" und „Provoke delay range" verzögern vom
 Erscheinen des Ziels bis zur Wahl. Upstream hatte sie beim Umbau der Zielsuche vom Leser getrennt (527414d60, 2024) und
@@ -178,8 +208,10 @@ Sichtkegel, Übungspuppen: Absichten, die das Spiel nicht kennt.
   trägt die Gruppe, der Gewinn wäre eine Fläche einen GCD früher; Sicherheit vor Schaden. *Gegenposition:* Upstream
   beschriftet „All targets that are in range for any abilities (Tanks/Autoduty)" als Wahl für Tanks, und ein Tank im
   Wall-to-Wall will jedes Rudel auf dem Weg. Nur weiß RSR nicht, welches Rudel er mitnehmen will – das Rudel vor der
-  Bosstür, die Patrouille im Rücken –, also bleibt die Wahl je Job bei ihm, die Voreinstellung bei der vorsichtigen.
-  „Don't pull new enemies with AoE" (ab Werk aus) ist dieselbe Entscheidung für die Flächen aller Jobs.
+  Bosstür, die Patrouille im Rücken –, also bleibt die Wahl je Job bei ihm, die Voreinstellung bei der vorsichtigen. Für
+  Flächen gilt dieselbe Grenze: Einen Gegner, den RSR nach „Engage settings“ nicht angriffe, trifft auch keine Fläche;
+  „Don't pull new enemies with AoE“ (ab Werk aus) entscheidet allein nur mit „All targets … (Tanks)“ (Konzept 03,
+  „Flächen, die Gegner treffen, und Gegner, die noch nicht kämpfen“).
 - **„Boss time to kill" (90 s), „Dying time to kill" (10 s), „Dying HP" (2 %)** sind Stellvertreter. Ob ein Gegner ein
   Boss ist, sagt das Spiel selbst (`IsBossFromIcon`, Rang im Blatt `BNpcBase`); der Beschwörer liest beide Wege. Was
   „stirbt bald" heißt, hängt am Verbraucher – ob sich ein DoT, ein Ressourcenabbau, eine Positionierung noch lohnt –
@@ -189,69 +221,8 @@ Sichtkegel, Übungspuppen: Absichten, die das Spiel nicht kennt.
   einen zähen Gegner als Boss; Regeln, die daran hängen, greifen am falschen Gegner. Wie oft, ist unbelegt. *Offen*
   (TODO, „Einstellungen mit fester Zahl für eine Größe zur Laufzeit“).
 - **„Only use damaging gap closers within this distance"** ist seine Haltung zum Risiko, in seinem Profil gesetzt
-  durch seine Spielweise (nichts, was ihn aus sicherer Position holt). Ihre Reichweite: „Abstand für Sprungangriffe".
-
-### Abstand für Sprungangriffe
-
-**Eine Grenze für alle, die Rotationen nur enger.** Die zentrale Grenze gilt für jeden Angriff, der den Spieler auf
-sein Ziel trägt. Nicht begrenzt sind: ein Vorwärts-Befehl, diese Aktion, wenn er sie selbst in die Warteschlange
-gelegt hat (abgefangener Druck oder `/rotation`-Befehl), der Countdown, und ein Schalter der Rotation, den er
-ausdrücklich für Sprünge ohne Rücksicht auf den Abstand einschaltet. Der Zustand „Abfangen" selbst öffnet nichts: Er
-gilt nach jedem Druck einige Sekunden lang, auch nach einer Heilung, und hätte in dieser Zeit jeden Sprung freigegeben.
-
-| Aktion | Typ | Grenze |
-|---|---|---|
-| Onslaught, Corps-a-corps, Hissatsu: Gyoten | Vorstoß mit Schaden | zentral; Onslaught als Schaden nur mit seiner Option, ab Werk aus |
-| Trajectory, Shadowstride | Vorstoß ohne Schaden (Wirktexte) | die Rotationen nutzen sie nur zur Bewegung (Konzept 02, „Ansturm der Tanks im Kampf“) |
-| Intervene (Paladin) | Sprungangriff | zentral (`PaladinRotation`, gilt für jede Paladin-Rotation) |
-| Stardiver, Dragonfire Dive (Dragoon) | Sprungangriff | zentral und die Rotation (ab Werk 20 Yalm) |
-| Primal Rend (Krieger) | Sprungangriff | zentral und die Rotation (ab Werk 3,5 Yalm); „Dangerous"-Schalter |
-| Crimson Cyclone (Beschwörer) | Sprungangriff | zentral und die Rotation (ab Werk 3 Yalm); „at any range"-Schalter |
-| Forked Raiju (Ninja) | Sprungangriff | nur mit „Use Forked Raiju … outside of range (Dangerous)" oder auf Befehl |
-
-*Wie es dazu kam.* Bis Mai 2026 war Intervene ein Vorstoß und las die Grenze über die Zielwahl der Vorstöße. Upstream
-gab den Sprungangriffen einen eigenen Typ (33e6acb1f, 07.05.2026), damit sie die gewöhnliche Zielwahl nehmen – ein
-Angriff braucht ein gültiges feindliches Ziel, die Zielwahl der Vorstöße nimmt das harte Ziel oder das fernste im
-Kegel. Die Grenze stand in der Zielwahl der Vorstöße und blieb dort. Primal Rend und Crimson Cyclone hatten vor dem
-Umbau keinen wirksamen Vorstoßtyp (die Zeile stand auskommentiert) und brachten eigene Grenzen mit; Stardiver,
-Dragonfire Dive und Forked Raiju bekamen den Typ im Fork (A174), für die Bewegungsprüfung mit BossModReborn;
-Upstream setzte ihn in 7.5.7.14 ebenso. Welche Aktion bewegt, sagen die Blätter, und die CI hält jede gegen einen
-Bewegungstyp (Konzept 03, A498).
-
-*Welches Ziel ein Sprung nimmt (A961).* Ein Sprungangriff wählt sein Ziel unter denen innerhalb der zentralen Grenze,
-sobald dort eines steht; erst wenn keines dort steht, bleiben alle in Reichweite, und es entscheiden die
-Grenze der Rotation, ihr „Dangerous"-Schalter oder die Bedingung nach `CanUse`. Die Einengung sitzt vor der Wahl nach
-Trefferzahl (`ActionTargetInfo`, vor `GetMostCanTargetObjects`), für jeden Sprung mit dem Typ `HostileMovingAttack`,
-in PvE und PvP, in jeder Rotation. Grund: Die gewöhnliche Zielwahl ordnet nach seiner Zielart und kennt die Grenze
-nicht; die Bedingung danach lehnte den Sprung auf dieses Ziel ab, und RSR fragte kein anderes. So brach der Code den
-Text der Einstellung („standing at the enemy (0 yalms), a gap closer is only damage and goes even with this set to
-0"), und der Text bindet. *Im Kampf, 20.11.2026, Puppen:* Der Dragoon stand in allen elf Fenstern des Lebens des
-Drachen in der Trefferfläche seiner Puppe (−1,09 y). Sternensturz wählte die Puppe mit den meisten HP, in neun Fenstern
-eine andere, 6,66 oder 14,77 y entfernt; Hochsprung und Illusionssprung, die nicht bewegen, gingen in denselben
-Fenstern auf genau diese Puppe. Seine Grenze lag darunter, Sternensturz blieb im Fenster aus und mit ihm
-Sternenkreuz. In den zwei Fenstern, in denen seine eigene Puppe die meisten HP hatte, kam er. *Vorhersage* (A961): Mit der Einengung
-springt er in jedem Fenster auf die Puppe, an der er steht; im Spiel noch nicht beobachtet.
-
-*Warum kein harter Filter wie bei den Vorstößen.* Er hätte die „Dangerous"-Schalter des Kriegers, des Beschwörers und
-des Ninja außer Kraft gesetzt, deren Text Sprünge auf jeden Abstand verspricht. Die Einengung mit Rückfall tut das
-nicht: Sie greift nur, wenn ein Ziel innerhalb steht, und auf dieses springt auch der Schalter. Ein Vorwärts-Befehl,
-der Countdown und sein eigener Druck heben sie auf wie die Grenze selbst (`GapCloserAllowed`). Intervene und die
-Sprünge des Blaumagiers, des Beastmasters und der Phantomjobs tragen die Grenze zusätzlich als Zielfilter; für sie
-ändert sich nichts. Der Schildansturm des Beastmasters fällt nicht unter die Einengung: Er wählt nach eigener Grenze
-unter den Gegnern bis zur Nahkampfreichweite die Mitte der Gruppe (seine Entscheidung B, 04.11.2026; Konzept 01, W5).
-Mit seiner Einstellung 0 y nähme ihm die Einengung diese Wahl und gäbe ihm das berührte Ziel, auch am Rand des Rudels –
-weniger Treffer zu je 300 Potenz. *Offen* (TODO, „Schildansturm: die Einengung der Sprungziele übergeht Entscheidung
-B“).
-
-*Preis:* (1) Mit einem Schalter für Sprünge auf jeden Abstand geht der Sprung auf das nahe Ziel, solange eines innerhalb
-steht, nicht auf ein fernes mit mehr HP; die Lücke zum nächsten Rudel schließt er dann erst, wenn das nahe Ziel fällt.
-(2) Bei einem Sprung mit Fläche zählt die Trefferzahl erst unter den nahen Zielen; ein ferner Sprung mit mehr Treffern
-geht nur, wenn keines innerhalb steht – das ist, was die Grenze verspricht. Eine künftige Sprungaktion ohne den Typ läse die Grenze weiter nicht; die CI hält jede
-bewegende Aktion gegen einen Bewegungstyp (Konzept 03, A498).
-
-*Ausgeschlossen:* die Grenzen der Rotationen entfernen – sie dürfen enger sein als die zentrale, und ihr Text („Max
-distance") verspricht nur eine Obergrenze, die weiter gilt; die Rückwärtssprünge mit Angriff (Displacement, Yaten)
-begrenzen – sie schließen keine Lücke, sie öffnen eine.
+  durch seine Spielweise (nichts, was ihn aus sicherer Position holt): Wie weit ihn ein Sprung aus seiner Position holen
+  darf, weiß das Spiel nicht. Wirkung, Zielwahl und Preis: Konzept 03, „Abstand für Sprungangriffe“.
 
 ### Heilung
 
@@ -261,7 +232,8 @@ erreicht, urteilt die Laufzeit: „Heal ahead of incoming damage" liest statt de
 einer jetzt begonnenen Heilung (Konzept 08), „Choose the heal target by danger" die Gefahr statt der Rolle (Konzept 07).
 Jede Heilschwelle der Standardrotationen der Heiler liest diese Vorausschau: die auf ein Mitglied über
 `GetForecastHealthRatio`, die auf den Gruppendurchschnitt über `PartyMembersForecastAverHP`, die Füllheilung („When
-the lowest party HP is below") über das vorausberechnete Minimum.
+the lowest party HP is below") über das vorausberechnete Minimum; welche Schwellen auf den Durchschnitt das sind und
+was es im Kampf ändert: „Die Schwellen auf den Gruppendurchschnitt“.
 
 **Durch Messung ersetzen: geprüft, keine Schwelle ersetzt.** Seine Frage (31.10.2026), ob Startschwellen, die
 Streuung für Flächenheilungen und die Trennung von Fähigkeit und Zauber Erkenntnissen aus dem Spiel weichen können,
@@ -297,9 +269,9 @@ Prüfung).
   - Eine aus den bisherigen Treffern je Mitglied gelernte Startschwelle ist im Raid sicherer (2,7 statt 5,7 Tote), in
     der Leichtgruppe gefährlicher (9,0 statt 2,7): Bis zum ersten großen Treffer setzt sie zu tief an. Nur bei Gefahr zu
     heilen kostet überall Tote (in der Leichtgruppe 94 je 100; gerechnet über 80 Kämpfe, weil der Abstand keinen engeren Vergleich braucht).
-  - Aufstocken nur mit kostenlosen Mitteln – Fähigkeiten und Lilien, wo sie ganz treffen – liegt zwischen heute und 10
-    Punkten höher und ist in der Leichtgruppe weniger sicher als diese für den ähnlichen Preis (1,7 statt 0 Tote je
-    100). Fähigkeiten nur bei vollen Ladungen zu verbrauchen, ändert nichts (im Rauschen).
+  - Aufstocken nur mit kostenlosen Mitteln – Fähigkeiten und Lilien, wo sie ganz treffen – liegt zwischen den festen
+    Schwellen und 10 Punkten höher und ist in der Leichtgruppe weniger sicher als diese für den ähnlichen Preis (1,7
+    statt 0 Tote je 100). Fähigkeiten nur bei vollen Ladungen zu verbrauchen, ändert nichts (im Rauschen).
   Als Ersatz der Schwellen ist keine davon gebaut: Die gelernte Startschwelle und das Heilen nur bei Gefahr kosten in
   einer Lage Leben; „Heilen, wo die Heilung ganz trifft“ zwänge jedem Spieler die höhere Sicherheit auf, die er sonst mit
   den Schwellen selbst wählt (seine Vorgabe, die Einstellungen zu belassen). Neben den Schwellen bringt sie dem, der die
@@ -317,19 +289,18 @@ Prüfung).
   „When the lowest party HP is below" setzt dieselbe Haltung für die Füllheilung, wo kein Ziel angreifbar ist, und
   begrenzt sie auf die Mitglieder darunter (Konzept 07, „Die Füllheilung: heilen, wenn nichts anderes zu tun ist“).
 - **Nicht gebaut, zu klein:** Die Lilie am Überlauf auf Afflatus solatii statt laetitiae, wo sie mehr heilt, hätte an
-  seinen Abenden 0 und höchstens 4 % mehr wirksame Lilienheilung gebracht (nicht jede fiel am Überlauf). Eine
-  Flächenheilung abzubrechen, wenn die Gruppe während des Wirkens anderweitig hochgeheilt wird, wie es „Stop
-  single-target GCD heals once the target is above the threshold" für Einzelheilungen tut (Konzept 07), hätte 2 von 15
-  Flächenheilungen betroffen.
+  seinen Abenden bis zum 31.10.2026 (A470) 0 und höchstens 4 % mehr wirksame Lilienheilung gebracht (nicht jede fiel am
+  Überlauf). Eine Flächenheilung abzubrechen, wenn die Gruppe während des Wirkens anderweitig hochgeheilt wird, wie es
+  „Stop single-target GCD heals once the target is above the threshold" für Einzelheilungen tut (Konzept 07), hätte 2
+  von 15 Flächenheilungen betroffen.
 - **Wenn er die Gruppe voller halten will:** Um 10 Punkte höhere Schwellen senken im Modell die Tote in der Leichtgruppe
   mit Treffern ohne Vorwarnung von 2,7 auf 0 je 100 Kämpfe und die Zeit unter 30 % auf ein Drittel, im Raid von 5,7 auf
   4,0 und auf die Hälfte – für 2 bis 3 Heilzauber mehr je Heiler und 180 s (rund 3 bis 4 % seiner GCDs), 3 bis 9 Punkte
   mehr Überheilung und 6 bis 12 Punkte weniger genutzte Regeneration. 20 Punkte höher ist sein Bild (*Im Modell*). Wie oft
   Treffer ohne Vorwarnung kommen, ist die Annahme des Modells; deshalb bleibt die Wahl seine.
 
-- **Die Schwellen auf den Gruppendurchschnitt lesen die Vorausschau.** Horoscope und Lady of Crowns (Astrologe),
-  Holos und Pneuma (Weiser), Fey Blessing und Indomitability unter der Notfallschwelle sowie Recitation mit
-  Indomitability (Gelehrter) vergleichen `PartyMembersForecastAverHP`, die Füllheilung das vorausberechnete Minimum –
+- **Die Schwellen auf den Gruppendurchschnitt.** Horoscope und Lady of Crowns (Astrologe), Holos und Pneuma (Weiser),
+  Fey Blessing und Indomitability unter der Notfallschwelle sowie Recitation mit Indomitability (Gelehrter) vergleichen
   die Gesundheit beim Eintreffen, nicht den Stand; der Text von „Heal ahead of incoming damage" nennt jede Heilschwelle
   (A182). Im Kampf: Pneuma als Gruppenheilung (ein GCD mit Wirkzeit) fällt um die Strecke früher, die die Gruppe bis
   zum Eintreffen verliert; bei den Fähigkeiten reicht die Vorausschau nur über die Animationssperre, dort ändert sich
@@ -354,9 +325,11 @@ Prüfung).
 
 ### Abwehr
 
-Die Regeln des Forks (Tankbuster-Plan, Übernahme vom Mit-Tank, Streckung der Gruppenwerkzeuge, „Spend only the
-mitigation a measured tankbuster needs", „Place them where they cover the most party members" für Bodenflächen,
-Konzept 07) urteilen selbst und sind ab Werk an; ihr Schalter ist Notausschalter.
+Die Regeln des Forks urteilen selbst und sind ab Werk an; ihr Schalter ist Notausschalter: Tankbuster-Plan und „Spend
+only the mitigation a measured tankbuster needs" (Konzept 09, „Gemessener Tankbuster: das geringste Mittel“), Übernahme
+vom Mit-Tank (Konzept 09, „Die andere Seite: den Gegner einem Co-Tank in Gefahr abnehmen“), Streckung der
+Gruppenwerkzeuge (Konzept 08, „Warum die Streckung richtig ist“), „Place them where they cover the most party members"
+für Bodenflächen (Konzept 07, „Bodenflächen dort, wo die Gruppe steht“).
 
 - **Pull-Abwehr: Gegnerzahl als Vorbote, der Verlauf für die großen Abklingzeiten.**
   „Use tank mitigation when this many enemies target you", „Health the big mitigation waits for" und
@@ -384,10 +357,10 @@ Konzept 07) urteilen selbst und sind ab Werk an; ihr Schalter ist Notausschalter
 
 ### Wiederbelebung, Verbrauchsgüter, MP
 
-- **Wen und womit wiederbelebt wird**, ob Swiftcast dafür bleibt: seine Entscheidung (Swiftcast bleibt für
-  Wiederbelebungen, CLAUDE.md, „Spielweise"). Andere stellen Schaden vor die Wiederbelebung (seine Präzisierung,
-  03.11.2026: „meine regel ist meine regel"). Swiftcast bleibt für die Wiederbelebung bereit, außer der Spieler wählt
-  es ausdrücklich ab (seine Vorgabe, 03.11.2026, A503; „Swiftcast: Wiederbelebung oder Schaden“).
+- **Wen und womit wiederbelebt wird**, ob Swiftcast dafür bleibt: seine Entscheidung. Für ihn bleibt Swiftcast für
+  die Wiederbelebung bereit; andere stellen Schaden davor und wählen das ausdrücklich ab (seine Vorgabe und seine
+  Präzisierung, 03.11.2026: „meine regel ist meine regel"; A503). Einordnung: „Swiftcast: Wiederbelebung oder Schaden“;
+  Regel: Konzept 11, „Swiftcast bleibt für die Wiederbelebung bereit“.
 - **„Don't raise below this MP"** (2400) ist ab Werk genau der Preis der Wiederbelebung; das Spiel prüft den Preis
   ohnehin, die Einstellung wirkt erst darüber, als Rücklage für Heilungen. Seine Haltung. Der Weißmagier wirkt unter Thin
   Air auch darunter (`WhiteMageRotation`).
@@ -405,17 +378,18 @@ Konzept 07) urteilen selbst und sind ab Werk an; ihr Schalter ist Notausschalter
 
 ### Takt
 
-„Countdown lead time" ist hier als seine Einstellung geführt, ohne Grund, während der Bestand den Takt als
-Laufzeitgröße einordnet. *Offen* (TODO, „Einstellungen mit fester Zahl für eine Größe zur Laufzeit“). Ob eine Fähigkeit noch vor den GCD passt, beantwortet die Laufzeit,
-nicht „Action ahead“ (A753): Seine Mitschnitte vom 11.11.2026 zeigen, dass ein spätes Weben unter der festen Grenze
-den nächsten GCD bis 0,46 s verzögerte. „Action ahead“ bleibt der Vorlauf, ab dem RSR den GCD meldet. Die Verkürzung der
-Sperre und der Ausgleich der Bildrate stehen nach seiner Vorgabe, die anderen Werkzeuge zu ersetzen, ab Werk an (Konzept
-03, „Weben, Animationssperre und Latenz“).
+„Countdown lead time" trägt eine Größe zur Laufzeit wie der übrige Takt; was sie im Kampf steuert und woraus sie sich
+ableiten ließe, ist unbelegt (TODO, „Einstellungen mit fester Zahl für eine Größe zur Laufzeit“). Welche Einstellung der
+Bestand vom 25.10.2026 unter „Aktualisierung“ zählt, nennt das Konzept nicht (unbelegt). Ob eine Fähigkeit noch vor
+den GCD passt, urteilt die Laufzeit über die Sperre und den gemessenen Rest, nicht „Action ahead“; die Regel, ihre
+Messung vom 11.11.2026 und die Voreinstellungen von Sperrverkürzung und Bildratenausgleich stehen in Konzept 03,
+„Weben, Animationssperre und Latenz“.
 
 ### Kampflogik je Inhalt
 
-36 Schalter, ab Werk an, je einer für die Sonderlogik eines Kampfes (Immunität ohne passenden Status, Zielreihenfolge).
-Das Urteil liest den Zustand des Kampfes; der Schalter nimmt sie heraus, wenn sie einmal falsch greift. Richtig so.
+36 Schalter (gezählt am 25.10.2026), ab Werk an, je einer für die Sonderlogik eines Kampfes (Immunität ohne passenden
+Status, Zielreihenfolge). Das Urteil liest den Zustand des Kampfes; der Schalter nimmt sie heraus, wenn sie einmal
+falsch greift. Richtig so.
 
 ### Rotationseinstellungen
 
@@ -429,11 +403,13 @@ Das Urteil liest den Zustand des Kampfes; der Schalter nimmt sie heraus, wenn si
 | Werte aus Leiste, Status und Abklingzeit | Sheltron bei 100 Oath, Paint-Grenze 5, Restzeiten für Reawaken, Death's Design bei 10 s, Lieddauern des Barden | Spieltatsachen; abzuleiten im Abgleich je Job mit The Balance (Konzept 14, „Vergleich mit The Balance“, für jeden Kampfjob abgeschlossen, A375 bis A414), weil dort ohnehin jede Regel des Jobs gegen den Guide steht |
 | Opener, Reihenfolgen | Opener des Weisen und Dunkelritters, Liedfolge, Beschwörungsreihenfolge | Strategie; der Abgleich mit The Balance setzt die Voreinstellung |
 
-**Einzeln geprüft** (zweiter Durchgang, sein Auftrag vom 25.10.2026 abends): jede der 243 Einstellungen an ihren Lesern
-im Code.
+**Einzeln geprüft** (sein Auftrag, 25.10.2026): jede der 243 Rotationseinstellungen an ihren Lesern im Code.
 - *Leser:* jede wird gelesen.
-- *Text gegen Code:* ein Widerspruch, „Use GCDs to heal" (behoben, A360; „Sachstand“). Was „Set to 0 to disable" verspricht, hält der
-  Code (Sheltron prüft `> 0`, Intervention und Cover mit einer Schwelle, die bei 0 nie greift).
+- *Text gegen Code:* kein Widerspruch. Was „Set to 0 to disable" verspricht, hält der Code (Sheltron prüft `> 0`,
+  Intervention und Cover mit einer Schwelle, die bei 0 nie greift).
+- *Gegen seine Regel:* „Use GCDs to heal" aus ließ GCD-Heilungen neben einem lebenden zweiten Heiler auch für ein
+  Mitglied weg, das gleich fällt – das Überleben hing am Verhalten eines anderen Spielers. Die Gefahrenausnahme heilt in
+  der kritischen Klasse trotzdem (A360; „Sachstand“).
 - *Swiftcast:* Ab Werk verbrauchen ihn für Schaden nur die beiden Schalter des Piktomanten (Rainbow Drip, Motiv; er hat
   keine Wiederbelebung). Der Rotmagier nimmt ihn nur mit „Use Swiftcast for damage", ab Werk aus (C150, A503). Die Rotations-Swiftcasts des Beschwörers sind ab Werk aus, die Heiler halten ihn mit „Swiftcast
   restriction" für die Wiederbelebung, der Weißmagier die letzte Ladung von Thin Air.
@@ -453,76 +429,64 @@ gegen jede Stelle, die sie liest, auch über eine abgeleitete Eigenschaft.
 - *Nach der Änderung des Forks:* „Uses Swiftcast or Acceleration“ (BeirutaRDM) gilt weiter – Acceleration immer,
   Swiftcast ohne Rücklage für die Wiederbelebung (Konzept 11, A936).
 
-**Swiftcast: Wiederbelebung oder Schaden** (sein Vorschlag, dann seine Vorgabe, 03.11.2026: „schaden wird häufiger
-generiert als rezz, also muss verhindert werden, dass swiftcast für rezz nicht bereitsteht, außer spieler will explizit
-nicht mit swiftcast rezzen"; A503). Wirkung und Rechnung in Konzept 11, „Swiftcast bleibt für die Wiederbelebung bereit".
-- *Gebaut:* Swiftcast ist für die Wiederbelebung zurückgelegt, solange sie gelernt ist und „Raise with Swiftcast or
-  Dualcast" (ab Werk an) an steht. Schaden nimmt ihn nur, wo der Spieler es ausdrücklich wählt: die Einstellung aus oder ein
-  Schadensschalter der Rotation (ab Werk aus), beim Rotmagier „Use Swiftcast for damage". Mit der Einstellung aus nimmt
-  die Wiederbelebung einen schon laufenden Swiftcast oder Dualcast nur, bevor er ungenutzt abliefe (seine Vorgabe, A504;
-  Konzept 11).
-- *Wählbare Lagen:* nur Wiederbelebung (Voreinstellung, seine Regel); Schaden mit Wiederbelebung, wenn Swiftcast gerade
-  bereit ist (Schadensschalter an); nur Schaden (Einstellung aus, Schadensschalter an); Swiftcast von Hand (beides aus).
-- *Antithese* „ein Schalter ist klarer als fünf": für den Beschwörer zutreffend, doch die fünf sind Upstreams und
-  stufenabhängig; sie zu einem zusammenzulegen, hieße Upstreams meistgeänderte Datei umzubauen. Die Rücklage selbst ist
-  zentral und gilt für jeden Job; nur die ausdrückliche Wahl sitzt bei der Rotation, die den Schaden kennt.
-- *Bewegung:* Jeder ausdrückliche Gefahrenschalter (Primal Rend, Crimson Cyclone, Forked Raiju, Displacement nach
-  Engagement, Corps-a-corps in Bewegung) ist ab Werk aus. Die Anstürme der Tanks mit Ladungen (Intervene, Onslaught)
-  fallen als Schaden nur mit ihrer Option, ab Werk aus, und dann nur gegen einen Boss (seine Vorgabe, 20.11.2026;
-  Konzept 02, „Ansturm der Tanks im Kampf“). Die Vorstöße, die die Rotationen ab Werk als Schaden nutzen
-  (Corps-a-corps), stehen unter der zentralen Abstandsgrenze.
-- *Für den Abgleich mit The Balance vorgemerkt* (Spieltatsache oder Strategie, keine Spielerentscheidung):
-  - Restzeiten von Swift und Hunt vor Reawaken (je 10 s) und der Bündelzeitpunkt vor Serpent's Ire (75 s), Viper –
-    abgeglichen (A387): The Balance nennt für beide keine Zahl; der Reawaken-Ablauf dauert laut Spielblatt 13,2 s,
-    unter Swiftscaled 11,22 s, sein letzter Schlag fällt nach rund 8,7 s – die 10 s decken ihn mit kleinem Polster. Die
-    75 s sind die Bündelstrategie, keine Spieltatsache
-  - Paint-Grenze 5, Piktomant – abgeglichen (A385): fünf Ladungen sind die Obergrenze des Spiels (The Balance); die
-    Einstellung erlaubt eine niedrigere Schwelle
-  - Lieddauern 43/43/34 s, Barde – abgeglichen (A382): The Balance nennt dieselben Zeiten; die Liedlänge selbst kommt
-    aus dem Spiel
-  - Death's Design bei 10 s, Schnitter – abgeglichen (A383): The Balance nennt keine Zahl; die Einstellung gilt nur mit
-    der eigenen Zeitwahl, ab Werk aus, sonst plant die zentrale DoT-Planung
-  - Meikyo Shisui bei 14 s im Countdown, Samurai – abgeglichen (A381): der Opener von The Balance setzt ihn bei −14 s
-  - Earthly Star bei 4 s im Countdown, Astrologe – abgeglichen (A387): The Balance setzt ihn bei −4 s („our bread and
-    butter")
-- *Aus dem Abgleich mit The Balance umgestellt:*
-  - „Use Ley Lines automatically" (Schwarzmagier) ist ab Werk an (A386): Aus setzte RSR Ley Lines nie; The Balance
-    setzt sie etwa auf Abklingzeit, und ein vertaner Kreis kostet Schaden, keine Sicherheit (Konzept 14, „Schwarzmagier:
-    Feuer und Eis, Ley Lines").
-  - Die Schätzung „8 % der eigenen Gesundheit als Gruppenschaden je Sekunde", mit der der Gelehrte Bio auf kurzlebige
-    Ziele vermeidet, gilt nur, solange für das Ziel keine Zeit bis zum Tod gemessen ist
-    (`CustomRotation.IsTimeToKillMeasured`); danach entscheidet die Messung gegen die Zeit bis zum Tod der Aktion (A387).
-    So hält sie Bio nicht auf einem Ziel zurück, dessen gemessene Zeit lang genug ist.
+**Swiftcast: Wiederbelebung oder Schaden** (sein Vorschlag, dann seine Vorgabe, 03.11.2026:
+„schaden wird häufiger generiert als rezz, also muss verhindert werden, dass swiftcast für rezz nicht bereitsteht, außer spieler will explizit nicht mit swiftcast rezzen";
+A503). Einordnung: Die Rücklage ist zentral und gilt für jeden Job mit Wiederbelebung; ob Swiftcast doch Schaden macht,
+ist die ausdrückliche Wahl des Spielers: Er schaltet „Raise with Swiftcast or Dualcast" (ab Werk an) ab oder einen
+Schadensschalter der Rotation (ab Werk aus) ein. Regel, wählbare Lagen und Rechnung: Konzept 11,
+„Swiftcast bleibt für die Wiederbelebung bereit“.
+- *Antithese* „ein Schalter ist klarer als mehrere": für den Beschwörer zutreffend – er hat „Swiftcast for movement
+  uptime" und die Swiftcast-Schalter auf Garuda und Ruby (Konzept 11) –, doch sie sind Upstreams und stufenabhängig; sie
+  zu einem zusammenzulegen, hieße Upstreams meistgeänderte Datei umzubauen. Die Rücklage selbst ist zentral; nur die
+  ausdrückliche Wahl sitzt bei der Rotation, die den Schaden kennt.
 
-**Beschwörer: Upstreams Optionen (444388102) nach dem Nachteil** (seine Frage nach A497; Wirkung im Einzelnen Konzept
-01, SMN, „Eine offene Gunst verfällt mit der nächsten Beschwörung“, der Trank Konzept 14, „Beschwörer“):
+**Gefahrenschalter der Bewegung.** Jeder ausdrückliche Gefahrenschalter (Primal Rend, Crimson Cyclone, Forked Raiju,
+Displacement nach Engagement, Corps-a-corps in Bewegung) ist ab Werk aus. Die Anstürme der Tanks mit Ladungen als
+Schaden sind eine Option, ab Werk aus (Konzept 02, „Ansturm der Tanks im Kampf“). Die Vorstöße, die die Rotationen ab
+Werk als Schaden nutzen (Corps-a-corps), stehen unter der zentralen Abstandsgrenze (Konzept 03, „Abstand für
+Sprungangriffe“).
+
+**Mit The Balance abgeglichen** (Spieltatsache oder Strategie, keine Spielerentscheidung):
+- Restzeiten von Swift und Hunt vor Reawaken (je 10 s) und der Bündelzeitpunkt vor Serpent's Ire (75 s), Viper (A387):
+  The Balance nennt für beide keine Zahl; der Reawaken-Ablauf dauert laut Spielblatt 13,2 s, unter Swiftscaled 11,22 s,
+  sein letzter Schlag fällt nach rund 8,7 s – die 10 s decken ihn mit kleinem Polster. Die 75 s sind die
+  Bündelstrategie, keine Spieltatsache
+- Paint-Grenze 5, Piktomant (A385): fünf Ladungen sind die Obergrenze des Spiels (The Balance); die
+  Einstellung erlaubt eine niedrigere Schwelle
+- Lieddauern 43/43/34 s, Barde (A382): The Balance nennt dieselben Zeiten; die Liedlänge selbst kommt
+  aus dem Spiel
+- Death's Design bei 10 s, Schnitter (A383): The Balance nennt keine Zahl; die Einstellung gilt nur mit
+  der eigenen Zeitwahl, ab Werk aus, sonst plant die zentrale DoT-Planung
+- Meikyo Shisui bei 14 s im Countdown, Samurai (A381): der Opener von The Balance setzt ihn bei −14 s
+- Earthly Star bei 4 s im Countdown, Astrologe (A387): The Balance setzt ihn bei −4 s („our bread and
+  butter")
+
+**Aus dem Abgleich mit The Balance umgestellt:**
+- „Use Ley Lines automatically" (Schwarzmagier) ist ab Werk an (A386): Aus setzte RSR Ley Lines nie; The Balance
+  setzt sie etwa auf Abklingzeit, und ein vertaner Kreis kostet Schaden, keine Sicherheit (Konzept 14, „Schwarzmagier:
+  Feuer und Eis, Ley Lines").
+- Die Schätzung „8 % der eigenen Gesundheit als Gruppenschaden je Sekunde", mit der der Gelehrte Bio auf kurzlebige
+  Ziele vermeidet, gilt nur, solange für das Ziel keine Zeit bis zum Tod gemessen ist
+  (`CustomRotation.IsTimeToKillMeasured`); danach entscheidet die Messung gegen die Zeit bis zum Tod der Aktion (A387).
+  So hält sie Bio nicht auf einem Ziel zurück, dessen gemessene Zeit lang genug ist.
+
+**Beschwörer: Upstreams Optionen (444388102) nach dem Nachteil** (seine Frage, 03.11.2026, A499; Wirkung im Einzelnen
+Konzept 01, SMN, „Eine offene Gunst verfällt mit der nächsten Beschwörung“, der Trank Konzept 14, „Beschwörer“):
 
 | Option, ab Werk | Was sie im Fork tut | Nachteil der Option | Nachteil einer Entscheidung im Spiel | Stand |
 |---|---|---|---|---|
-| „Use potion", an | sperrt die Arznei | doppelt: „Tincture usage" je Job kann schon „Nowhere"; aus überstimmt sie dort „Anywhere" | keine (die zentrale Einstellung bleibt, Kosten außerhalb des Kampfes sind seine Wahl) | entfernt (A500): seine Vorgabe, Tinktur in jeder Burstphase, nur der Inhalt ist ein Schalter (Konzept 03) |
+| „Use potion", an | sperrt die Arznei | doppelt: „Tincture usage" je Job kann schon „Nowhere"; aus überstimmt sie dort „Anywhere" | keine (die zentrale Einstellung bleibt, Kosten außerhalb des Kampfes sind seine Wahl) | entfernt (A500): seine Vorgabe, Tinktur in jeder Burstphase, nur der Inhalt ist ein Schalter (Konzept 03, „Arzneien: Tinktur, Heiltrank, Äther“) |
 | „Potion timing", erstes Searing Light | „ab dem zweiten" wartet auf ein Searing Light nach 30 s | „ab dem zweiten" bringt nie mehr Tinkturen ins Fenster (300 s Wiederverwendung: 0, 6, 12 Minuten gegen 2, 8, 14), weniger bei Kämpfen von unter 2, 6 bis 8, 12 bis 14 Minuten | immer das erste: nur wo das erste Fenster in einem bestimmten Kampf nichts trifft – Wissen über den Kampf | entfernt (A500): seine Vorgabe „wenn nutzbar und vorhanden" |
 | „Only use potion during a big summon", aus | Arznei erst mit der Demi | fast wirkungslos: Searing Light fällt im Fork unmittelbar vor der großen Beschwörung; sie schiebt die Arznei nur um einen GCD hinter die Beschwörung und trennt den Rest des Buffs nach der Demi ab | keine | entfernt (A500) |
-| „Do not summon … while attuned or holding Favor", aus | hält die nächste Primal bis zur Folgeaktion | eingeschaltet schädlich: bis 1560 Potenz je Runde (Frage 3); die Folgeaktionen gehen ohnehin vor | keine (die GCD-Folge leistet es schon) | entfernt (A500, nach seinem Maßstab) |
+| „Do not summon … while attuned or holding Favor", aus | hält die nächste Primal bis zur Folgeaktion | eingeschaltet schädlich: bis 1560 Potenz je Runde (gerechnet in `smn_phase_potency.py`, Konzept 14, „Beschwörer“); die Folgeaktionen gehen ohnehin vor | keine (die GCD-Folge leistet es schon) | entfernt (A500, nach seinem Maßstab) |
 | „Dynamic primal order", aus | Titan in Bewegung, Ifrit am Ziel, sonst Garuda | eigener Teil nur noch „sonst Garuda", 25 Potenz je zwei Minuten weniger | – | ersetzt durch die Fork-Regel „Ifrit vor, solange der Zyklon folgen darf" (A499, ab Werk an, Bilanz +686 Potenz je Runde, in der sie greift); entfernt (A500) |
 | „Swiftcast for movement uptime", aus | Swiftcast auf Ruby Rite und Slipstream | eine Wahl für Spieler, die Schaden vor Wiederbelebung stellen (seine Präzisierung: seine Regel gilt für ihn) | – | belassen, aus: die ausdrückliche Wahl des Spielers („Swiftcast: Wiederbelebung oder Schaden") |
 
-Entfernen kostet Pflege: `SMN_Reborn` ändert Upstream oft (33cd2a99b, 444388102, df7215872 in einer Woche), und jede
-entfernte Zeile ist eine Stelle, an der ein Merge kollidieren kann. Im Kampf ändert das Entfernen ab Werk nichts.
+Entfernen kostet Pflege: `SMN_Reborn` ändert Upstream oft (33cd2a99b, 444388102 und df7215872 zwischen dem 29.10. und
+dem 02.11.2026), und jede entfernte Zeile ist eine Stelle, an der ein Merge kollidieren kann. Im Kampf ändert das
+Entfernen ab Werk nichts.
 
 ## Bilanz im Kampf
-
-**Abstand für Sprungangriffe.** *Stärke:* Ein Paladin, der für eine Mechanik abseits steht, springt nicht mit
-Intervene zurück auf den Boss – in die Fläche, der er ausgewichen ist; ein Dragoon nicht mit Stardiver oder
-Dragonfire Dive aus 20 Yalm. Am Ziel (bis 3 Yalm) ist jeder Sprung nur Schaden. *Schwäche:* Steht er
-länger abseits, wartet der Sprung. Intervene geht als Schaden nur mit seiner Option (ab Werk aus); eingeschaltet hat es
-zwei Ladungen bei 30 s Abklingzeit, und eine Ladung geht nur verloren, wenn er lange genug fernbleibt, dass beide voll
-sind. Stardiver ist an Life of the Dragon gebunden (20 s); bleibt der
-Dragoon die ganze Zeit fern, entfällt er und mit ihm Starcross. Dragonfire Dive (120 s) verschiebt sich nur. Werte aus
-dem Job-Guide, abgerufen am 25.10.2026. *Chance:* Dieselbe Prüfung steht jeder Rotation offen (`GapCloserAllowed`,
-öffentlich im Paket). *Bedrohung:* Ein Spieler, der die Sprünge
-als Rückweg zum Boss nutzt, läuft selbst; sein Vorwärts-Befehl hebt die Grenze auf. *Überwiegt:* die Sicherheit.
-Der Fall, in dem der Sprung schadet – er steht abseits, weil dort eine Mechanik liegt –, ist der wahrscheinliche
-Grund, abseits zu stehen; der Verlust ist ein verschobener oder einzelner verlorener Angriff.
 
 **Heilschwellen auf den Gruppendurchschnitt.** *Stärke:* Pneuma als Gruppenheilung geht los, wenn die Gruppe beim
 Eintreffen unter der Schwelle stünde, nicht erst, wenn sie schon darunter steht – im Takt der übrigen Heilschwellen.
@@ -536,17 +500,11 @@ Schwellen den Stand. *Überwiegt:* der Nutzen, klein, und die Schwellen einer Ro
 **Verzögerung der Wiederbelebung.** *Stärke:* Ein Gefallener steht bis zu 3 s früher auf. *Schwäche:* keine im Kampf;
 zwei Wiederbeleber auf denselben Leichnam verhindert der Ausschluss, sobald einer wirkt (Konzept 11). *Bedrohung:*
 RSR wirkt sichtbar schneller als ein Mensch – das ist die Abwägung, die der Spieler mit der Einstellung trifft.
-*Überwiegt:* der Nutzen; seine eigene Einstellung stand ohnehin auf 0.
+*Überwiegt:* der Nutzen; seine eigene Einstellung stand ohnehin auf 0 (C35).
 
 ## Grenzen
 
-- Die Grenze für Sprungangriffe sitzt bei den Aktionen (`GapCloserAllowed`) und, für jede Aktion vom Typ
-  `HostileMovingAttack`, als Einengung in der Zielwahl (`ActionTargetInfo`, A961; „Abstand für Sprungangriffe“). Eine
-  neue Sprungaktion von Upstream ohne eigene Prüfung bekommt nur die Einengung mit Rückfall: Steht kein Ziel innerhalb,
-  springt sie auf ein fernes; beim Abgleich
-  eines Syncs ist jede neue Aktion vom Typ `HostileMovingAttack` darauf zu prüfen.
-- Die fremden Rotationen (in den Jobordnern ohne Jobkürzel vor dem Namen) sind nicht angepasst: Wer dort Intervene nutzt, bekommt die Grenze über
-  `PaladinRotation`; Forked Raiju in `BeirutaNIN` bleibt, wie diese Rotation es baut.
-- Seine Konfiguration ist nicht messbar. Eine Aussage über eine Voreinstellung sagt nichts über seinen Wert.
-- *Prüfgrad:* statisch am Code (jeder Leser der genannten Einstellungen), Versionsgeschichte für die Herkunft,
-  Compile; im Spiel beobachtet ist nur der Defekt vor der Einengung (20.11.2026), nicht ihre Wirkung. Die Wirkung ist ohne Laufzeitfrage: Der Sprung fällt oder nicht, je nach Abstand.
+- Seine Konfiguration ist nicht messbar; bekannt ist nur, dass er die Verzögerung der Wiederbelebung auf 0 gesetzt
+  hatte (C35). Eine Aussage über eine Voreinstellung sagt nichts über seinen Wert.
+- *Prüfgrad:* statisch am Code (jeder Leser der genannten Einstellungen, 25.10.2026), Versionsgeschichte für die
+  Herkunft, Compile; die Heilschwellen dazu im Modell `heal_policy_model.py` (31.10.2026).

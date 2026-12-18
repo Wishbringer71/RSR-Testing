@@ -35993,6 +35993,61 @@ Bericht T41, Teil 17 (B1 bis B6), jeder Befund an der Stelle, am TODO und am Arc
 - *Eigene Fehler:* keine Aussage betroffen.
 - *Prüfgrad:* statisch, Text gegen Text und Archiv; Dokumentprüfungen grün.
 
+### A1154 · Audit je Konzept, Schritt 2: Konzept 18 (18.12.2026)
+
+Schritt 2 seines Auftrags vom 16.12.2026 zu Konzept 18 am Stand 2da8ff777 (A1153), ohne Code außer zwei
+Kommentarverweisen. Lesender Durchgang: Bericht T42 (B1 bis B25), jeder Befund an der Stelle, am TODO, am Archiv (A173,
+A357, A358, A360, A470, A499, A500, A503, A961) und an xivapi geprüft.
+- *Mechanischer Durchgang:* Hinweise der Prüfskripte im Bereich: ein toter Verweis (Konzept 04, „Bilanz im Kampf“,
+  B4), drei Zeitwörter ohne Befund (Zeitpunkte im Kampf), ein Arbeitsstandwort ohne Befund. Bearbeitete Absätze auf 120
+  Zeichen umgebrochen. Beim Umbruch des verlegten Abschnitts kam ein Zitat auf eine Zeile, das in 18 über einen
+  Zeilenumbruch lief und so der Prüfung D3 entging („standing at the enemy (0 yalms) …“); D3 fand es im Code nicht.
+  Ersetzt durch die Aussage aus A961 ohne Zitat.
+- *Hoch:* B1 – 18 nannte den Schildansturm im Sachstand und im Abschnitt frei von der Einengung der Sprungziele;
+  derselbe Abschnitt, das TODO und Konzept 01 führen das Gegenteil als Defekt. Jetzt: Entscheidung B als Absicht, die
+  Einengung übergeht sie bei 0 y, Defekt mit TODO-Titel. B2 – Konzept 14 führte die Lucid-Schwelle in zwei Zeilen als
+  „seine Einstellung“; 18 trägt seit A1152 die Bindung an MP als seine Entscheidung und die Höhe als feste Zahl, offen;
+  14 gibt das wieder.
+- *Nach Zuständigkeit* (B13): „Abstand für Sprungangriffe“ beschreibt eine Regel für alle Jobs und steht jetzt in
+  Konzept 03 unter „Bewegungsaktionen: Landepunkt, Bewegungstyp, Zielwahl“, mit seiner Bilanz und seinen Grenzen. 18
+  behält die Einordnung unter „Ziele“ und im Sachstand. Verweise nachgezogen: Konzept 01 (vier Stellen), 03 („Bereit,
+  aber nicht genutzt“), 12, 24, TODO und die Kommentare in `ActionTargetInfo.LeapTarget.cs` und
+  `ActionTargetInfo.Result.cs`. Gegenposition: Die Verlegung kostet Verweise; nach `konzepte.md` entscheidet die Ebene.
+- *Eingearbeitet:* B14 – Abschnitt „Anforderungen und tragende Annahmen“ in 18 (sechs Anforderungen, drei Annahmen);
+  Optionen samt Nullvariante und Falsifikation in 03 für die Sprunggrenze (aus A358 und A961) und in 18 für die
+  Voreinstellungen der Tarnung; die Anforderungszeile in 03 nennt die Einengung, A961 und die Vorhersage A961 als
+  Messweg, dazu die Annahme, dass er meist wegen einer Mechanik abseits steht. B3 Sachstand „eingeordnet“ mit beiden
+  offenen TODO-Titeln; B4 Konzept 03, „Schadensflächen erst, wo die Gegner bleiben“ (A357); B5 Flächen nach „Engage
+  settings“; B6 `code.md`; B7 „Takt“ ohne Prüfnotiz, „Action ahead“ als Verweis, „Aktualisierung“ als unbelegt; B8
+  „Einzeln geprüft“: kein Widerspruch Text gegen Code, „Use GCDs to heal“ gegen seine Regel mit Inhalt; B9 A173 mit
+  Inhalt; B10 die Ansturm-Regel nur noch als Verweis; B11 die Vorausschau einmal; B12 die Swiftcast-Rücklage als
+  Einordnung mit Verweis auf Konzept 11, statt der „fünf“ Schalter des Beschwörers die drei, die 11 nennt; B15 „Warum
+  die Grenze an der Aktion sitzt“, die Aussage zur CI einmal; B16 TODO-Titel; B17 „Mit The Balance abgeglichen“; B18
+  A499 mit Datum, `smn_phase_potency.py`; B19 Verweise mit Titeln; B21 Zählungen mit Datum (25.10.2026; die Commits
+  vom 29.10. bis 02.11.2026; die Abende bis 31.10.2026); B22 „von hier aus nicht messbar“ gestrichen, „Grenzen“ trägt
+  es mit C35; B23 bis B25.
+- *Eigener Befund am Aufbau:* Unter „Swiftcast: Wiederbelebung oder Schaden“ standen als Unterpunkte die
+  Gefahrenschalter der Bewegung und der Abgleich mit The Balance; beide stehen jetzt unter eigenem Titel.
+- *Namen* (B20; xivapi v2, `language=de`, 18.12.2026): Sternenkreuz (Action 36956), Hochsprung (16478) und
+  Illusionssprung (7399) bestätigt und in `action_names_de.json` eingetragen. „Leben des Drachen“ war selbst gebildet:
+  Status 3177 (Life of the Dragon) heißt Drachengeist; berichtigt in 03 („Bereit, aber nicht genutzt“) und im verlegten
+  Abschnitt. Verhängnis bestätigt (Status 210 und 910). „Maskerade“ war verkürzt: ContentType 27 heißt „Große
+  Maskerade“; die Konzepte führen sonst Masked Carnivale, also so in 18 und im TODO-Titel. Statusnamen prüft
+  `check_action_names.py` nicht; TODO, „Namensliste: Statusnamen ohne Prüfung gegen die deutschen Spielblätter“.
+- *Nicht übernommen:* B10 „Konzept 14 trägt“ – die Regel steht in Konzept 02, „Ansturm der Tanks im Kampf“; B2 „18
+  unverändert, 14 als feste Zahl“ – seit A1152 trennt 18 Bindung und Höhe, und 14 folgt dem; B11 in der Richtung
+  umgekehrt – der allgemeine Satz bleibt, der zweite Punkt nennt nur die Schwellen und ihre Wirkung.
+- *Vorhersage:* keine neue; nichts am Verhalten geändert.
+- *Für Schritt 3 vorgemerkt:* der Text von „Only use damaging gap closers within this distance“ gegen die Aussage aus
+  A961 (Sprung auf ein berührtes Ziel auch bei 0 y); welche Einstellung der Bestand als „Aktualisierung“ zählt und was
+  „Countdown lead time“ steuert; ob der Schildansturm `HostileMovingAttack` trägt (A1119); die Zahl der
+  Swiftcast-Schalter des Beschwörers.
+- *Eigene Fehler:* `rewrapcomment.py` brach in den zwei Codekommentaren mehr um als die geänderte Zeile; zurückgesetzt,
+  nur der Verweis ersetzt. `wrapline.py` scheiterte an einem Punkt, dessen erste Zeile ganz ein fetter Titel ist; von
+  Hand umbrochen. Ein neuer Satz in 18 las sich als „„Raise with Swiftcast or Dualcast" ab Werk aus“;
+  `check_concept_defaults.py` schlug an, umformuliert vor dem Commit.
+- *Prüfgrad:* statisch, Text gegen Text, Archiv und xivapi; Dokumentprüfungen grün.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

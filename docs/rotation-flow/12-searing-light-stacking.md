@@ -654,7 +654,7 @@ nicht rechtfertigen. Titan ist sicher, erlaubt Bewegung und kostet drei Potenz S
 
 **Die Reihenfolge der Primals stellen Einstellungen** (Konzept 01, SMN,
 „Eine offene Gunst verfällt mit der nächsten Beschwörung“, Punkte „Titan in Bewegung zuerst“,
-„Ifrit vor, solange der Zyklon sofort folgen darf“ und „`AddCrimsonCyclone`“; die Grenze des Anlaufs Konzept 18,
+„Ifrit vor, solange der Zyklon sofort folgen darf“ und „`AddCrimsonCyclone`“; die Grenze des Anlaufs Konzept 03,
 „Abstand für Sprungangriffe“). Für Searing Light zählt: Unter dem Buff greift die Ifrit-Regel nicht, weil Titans
 Sofortzauber die Webplätze frei lassen; Crimson Cyclone springt nur innerhalb der eingestellten Grenze heran.
 

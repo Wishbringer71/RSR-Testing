@@ -269,7 +269,7 @@ Mit seiner Einstellung 0 y engt die Einengung der Sprungziele den Schildansturm 
 den Gegnern bis 3 y die Mitte der Gruppe zu wählen; am Rand des Rudels trifft er weniger Gegner.
 Ort: Einengung der Sprungziele (`ActionTargetInfo`), Schildansturm des Beastmasters.
 Nächster Schritt: Code in Schritt 3.
-Konzept 18, „Abstand für Sprungangriffe“; Konzept 01, W5.
+Konzept 03, „Abstand für Sprungangriffe“; Konzept 01, W5.
 
 ### Reinigung: Verzögerung endet erst einen GCD vor Ablauf · N
 
@@ -1716,13 +1716,11 @@ Ort: Heilschwellen der Heiler.
 Nächster Schritt: Loop zur Konstruktion im Konzept, Code in Schritt 3.
 Konzept 18, „Heilung“.
 
-### Einstellungen von PvP, Maskerade, Blaumagier und Beastmaster einordnen · N
+### Einstellungen von PvP, Masked Carnivale, Blaumagier und Beastmaster einordnen · N
 
-Die Erhebung vom 25.10.2026 hat PvP, die Maskerade und die Rotationseinstellungen von Blaumagier und Beastmaster nicht
-bewertet; eine feste Zahl, die das Spiel beantworten könnte, bleibt dort ungeprüft.
-Ort: Einstellungen von PvP, Maskerade, Blaumagier, Beastmaster.
-Nächster Schritt: Erhebung und Einordnung im Konzept.
-Konzept 18, „Bestand“.
+Die Erhebung vom 25.10.2026 hat PvP, den Masked Carnivale und die Rotationseinstellungen von Blaumagier und Beastmaster
+nicht bewertet; eine feste Zahl, die das Spiel beantworten könnte, bleibt dort ungeprüft. Ort: Einstellungen von PvP,
+Masked Carnivale, Blaumagier, Beastmaster. Nächster Schritt: Erhebung und Einordnung im Konzept. Konzept 18, „Bestand“.
 
 ### Einstellungen mit fester Zahl für eine Größe zur Laufzeit · N
 
@@ -2058,6 +2056,13 @@ Konzept 13, „`Record enemy AoE actions` und die Gruppengröße gelten nur der 
 ## Technische Schuld
 
 Ohne Wirkung im Kampf oder bewusst eingegangen; je Kosten und Auflösungsbedingung.
+
+### Namensliste: Statusnamen ohne Prüfung gegen die deutschen Spielblätter · N
+`check_action_names.py` kennt nur Aktionen, Gegenstände, Crucible-Gegenstände und Jobs; ein deutscher Statusname steht
+nur im Konzept, mit Zeilen-Id oder ohne. *Kosten:* Ein selbst gebildeter Name bleibt unbemerkt und führt seine Suche
+in die Irre: „Leben des Drachen“ stand für Drachengeist (Status 3177) in Konzept 03 und 18 (A1154). *Auflösung:* die
+Art `status` gegen das Blatt `Status` mit Selbsttest, dann Drachengeist und Verhängnis eintragen. *Konzept:* CLAUDE.md,
+„Namen“.
 
 ### Searing-Light-Abdeckungsmodell bildet die Phasenbuchung von Hand nach · R
 *Kosten:* Ändert sich die Buchung in `UpdateSearingPhaseBook`, `AllSearingPhasesHeld` oder `BurstPhaseHeldByAnother`,

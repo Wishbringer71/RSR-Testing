@@ -3700,15 +3700,16 @@ und mit welchem Grund `CanUse` ablehnte. Das Messmittel greift nicht ein; es zei
 lässt. Beobachtet werden auch die Sprungangriffe mit eigener Abklinggruppe (`HostileMovingAttack`: Sternensturz,
 Wyrmodem und andere), weil sie Schaden sind; Brachiale Gewalt (Primal Rend) und Zinnober-Zyklon (Crimson Cyclone) liegen
 in der Abklinggruppe der GCDs (58; xivapi, 18.12.2026) und fallen unter *GCD-Leerlauf*; ausgenommen bleiben reine
-Bewegung und Schutz (A960). Grund: Am 20.11.2026 kam Sternensturz in 2 von 11 Fenstern des Lebens des Drachen, und die
-Zeile nannte ihn nicht, weil sie Sprünge ausnahm. Die Ursache stand erst im Mitschnitt: Der Sprung wählte eine fernere
-Puppe, und die Grenze für Sprungangriffe lehnte ihn nach `CanUse` ab, ohne dass die Zeile einen Grund sah (Konzept 18,
-„Welches Ziel ein Sprung nimmt“, A961). Eine Ablehnung nach `CanUse` erscheint in der Zeile als „not asked“: `CanUse`
-sagte zu, die Rotation nahm die Aktion danach nicht. Damit steht „not asked“ für zwei Lagen – nie gefragt, und gefragt,
-zugesagt, danach verworfen –, und die zweite ist gerade eine Sperre durch eine Prüfung, die die Zeile zeigen soll.
-*Offen, mit Preis* (TODO, „Bereit, aber nicht genutzt: ‚not asked‘ trennt Nichtfragen und Ablehnung nach CanUse nicht“):
-Konstruktion – eine eigene Angabe für „zugesagt, nicht genommen“ mit der Zahl der Zusagen. Preis bis dahin: Ein
-fehlender Burst hinter einer Prüfung nach `CanUse` bleibt unerklärt, wie Sternensturz am 20.11.2026.
+Bewegung und Schutz (A960). Grund: Am 20.11.2026 kam Sternensturz in 2 von 11 Fenstern von Drachengeist (Life of the
+Dragon), und die Zeile nannte ihn nicht, weil sie Sprünge ausnahm. Die Ursache stand erst im Mitschnitt: Der Sprung
+wählte eine fernere Puppe, und die Grenze für Sprungangriffe lehnte ihn nach `CanUse` ab, ohne dass die Zeile einen
+Grund sah („Abstand für Sprungangriffe“, *Welches Ziel ein Sprung nimmt*, A961). Eine Ablehnung nach `CanUse` erscheint
+in der Zeile als „not asked“: `CanUse` sagte zu, die Rotation nahm die Aktion danach nicht. Damit steht „not asked“ für
+zwei Lagen – nie gefragt, und gefragt, zugesagt, danach verworfen –, und die zweite ist gerade eine Sperre durch eine
+Prüfung, die die Zeile zeigen soll. *Offen, mit Preis* (TODO,
+„Bereit, aber nicht genutzt: ‚not asked‘ trennt Nichtfragen und Ablehnung nach CanUse nicht“): Konstruktion – eine
+eigene Angabe für „zugesagt, nicht genommen“ mit der Zahl der Zusagen. Preis bis dahin: Ein fehlender Burst hinter einer
+Prüfung nach `CanUse` bleibt unerklärt, wie Sternensturz am 20.11.2026.
 
 - *Anlass:* In seiner Puppensitzung vom 15.11.2026 (Build 9036b6874) kam der erste Burst bei Tänzer, Maschinist und
   Rotmagier 44 bis 73 s nach Kampfbeginn, und die Spur nannte keinen Grund, weil sie nur Entscheidungen der Abwehr
@@ -4029,13 +4030,126 @@ Ablehnung zu buchen.
 Rechnung kannte die Regel „am Ziel ist ein Sprung nur Schaden" nicht und zeigte „Fail" für einen Gapcloser, den RSR im
 Kampf drückte (Fall A465).
 
+### Abstand für Sprungangriffe
+
+„Only use damaging gap closers within this distance" (ab Werk 3 Yalm) begrenzt jeden Angriff, der den Spieler auf sein
+Ziel trägt; dass die Grenze seine Entscheidung bleibt, steht in Konzept 18, „Ziele“. Sie gilt einschließlich, wie
+„within" sagt: Steht sie auf 0 Yalm, geht ein Sprung auf ein Ziel, das er schon berührt – dann ist er nur Schaden
+(seine Regel; A528).
+
+**Eine Grenze für alle, die Rotationen nur enger.** Die zentrale Grenze (`CustomRotation.GapCloserAllowed`) gilt für
+jeden Angriff, der den Spieler auf sein Ziel trägt; eine Grenze der Rotation gilt zusätzlich. Nicht begrenzt sind: ein
+Vorwärts-Befehl, diese Aktion, wenn er sie selbst in die Warteschlange gelegt hat (abgefangener Druck oder
+`/rotation`-Befehl), der Countdown, und ein Schalter der Rotation, den er ausdrücklich für Sprünge ohne Rücksicht auf
+den Abstand einschaltet. Der Zustand „Abfangen" selbst öffnet nichts: Er gilt nach jedem Druck einige Sekunden lang,
+auch nach einer Heilung, und hätte in dieser Zeit jeden Sprung freigegeben.
+
+| Aktion | Typ | Grenze |
+|---|---|---|
+| Onslaught, Corps-a-corps, Hissatsu: Gyoten | Vorstoß mit Schaden | zentral; Onslaught als Schaden nur mit seiner Option (Konzept 02, „Ansturm der Tanks im Kampf“) |
+| Trajectory, Shadowstride | Vorstoß ohne Schaden (Wirktexte: nur Ansturm und Feindseligkeit) | keine; die Rotationen nutzen sie nur zur Bewegung (Konzept 02, „Ansturm der Tanks im Kampf“) |
+| Intervene (Paladin) | Sprungangriff | zentral (`PaladinRotation`, gilt für jede Paladin-Rotation); als Schaden nur mit seiner Option (Konzept 02, „Ansturm der Tanks im Kampf“) |
+| Stardiver, Dragonfire Dive (Dragoon) | Sprungangriff | zentral und die Rotation (ab Werk 20 Yalm) |
+| Primal Rend (Krieger) | Sprungangriff | zentral und die Rotation (ab Werk 3,5 Yalm); „Dangerous"-Schalter |
+| Crimson Cyclone (Beschwörer) | Sprungangriff | zentral und die Rotation (ab Werk 3 Yalm); „at any range"-Schalter |
+| Forked Raiju (Ninja) | Sprungangriff | nur mit „Use Forked Raiju … outside of range (Dangerous)" oder auf Befehl |
+
+*Warum die Grenze an der Aktion sitzt.* Die Sprungangriffe haben seit Upstream 33e6acb1f (07.05.2026) einen eigenen
+Typ (`HostileMovingAttack`) und nehmen die gewöhnliche Zielwahl, weil ein Angriff ein gültiges feindliches Ziel
+braucht; die Zielwahl der Vorstöße nimmt das harte Ziel oder das fernste im Kegel. Die Grenze steht nur in der
+Zielwahl der Vorstöße, also prüft jede Sprungaktion sie selbst (`GapCloserAllowed`). Intervene war bis dahin ein
+Vorstoß und verlor die Grenze mit dem neuen Typ: Der Paladin sprang aus bis zu 20 Yalm auf sein Ziel, sobald er stand
+(A358). Primal Rend und Crimson Cyclone bringen eigene Grenzen mit; Stardiver, Dragonfire Dive und Forked Raiju tragen
+den Typ im Fork (A174) und seit 7.5.7.14 auch bei Upstream.
+
+*Welches Ziel ein Sprung nimmt (A961).* Ein Sprungangriff wählt sein Ziel unter denen innerhalb der zentralen Grenze,
+sobald dort eines steht; erst wenn keines dort steht, bleiben alle in Reichweite, und es entscheiden die Grenze der
+Rotation, ihr „Dangerous"-Schalter oder die Bedingung nach `CanUse`. Die Einengung sitzt vor der Wahl nach Trefferzahl
+(`ActionTargetInfo`, vor `GetMostCanTargetObjects`), für jeden Sprung mit dem Typ `HostileMovingAttack`, in PvE und PvP,
+in jeder Rotation. Grund: Die gewöhnliche Zielwahl ordnet nach seiner Zielart und kennt die Grenze nicht; die Bedingung
+danach lehnte den Sprung auf dieses Ziel ab, und RSR fragte kein anderes. So brach der Code den Text der Einstellung,
+der den Sprung auf ein Ziel, an dem er steht, auch bei 0 Yalm verspricht (A961), und der Text bindet. *Im Kampf,
+20.11.2026, Puppen:* Der Dragoon stand in allen elf Fenstern von Drachengeist (Life of the Dragon, Status 3177) in der
+Trefferfläche seiner Puppe (−1,09 y). Sternensturz wählte die Puppe mit den meisten HP, in neun Fenstern eine andere,
+6,66 oder 14,77 y entfernt; Hochsprung und Illusionssprung, die nicht bewegen, gingen in denselben Fenstern auf genau
+diese Puppe. Seine Grenze lag darunter, Sternensturz blieb im Fenster aus und mit ihm Sternenkreuz. In den zwei
+Fenstern, in denen seine eigene Puppe die meisten HP hatte, kam er. *Vorhersage* (A961): Mit der Einengung springt er in
+jedem Fenster auf die Puppe, an der er steht; im Spiel noch nicht beobachtet.
+
+*Warum kein harter Filter wie bei den Vorstößen.* Er hätte die „Dangerous"-Schalter des Kriegers, des Beschwörers und
+des Ninja außer Kraft gesetzt, deren Text Sprünge auf jeden Abstand verspricht. Die Einengung mit Rückfall tut das
+nicht: Sie greift nur, wenn ein Ziel innerhalb steht, und auf dieses springt auch der Schalter. Ein Vorwärts-Befehl, der
+Countdown und sein eigener Druck heben sie auf wie die Grenze selbst (`GapCloserAllowed`). Intervene und die Sprünge des
+Blaumagiers, des Beastmasters und der Phantomjobs tragen die Grenze zusätzlich als Zielfilter; für sie ändert sich
+nichts. Der Schildansturm des Beastmasters gehört nicht unter die Einengung: Nach seiner Entscheidung B (04.11.2026;
+Konzept 01, W5; A529) wählt er nach eigener Grenze unter den Gegnern bis zur Nahkampfreichweite den, dessen 6 y die
+meisten Gegner erreichen – die Mitte der Gruppe –, unabhängig von der zentralen Grenze, und nie weiter. Mit seiner
+Einstellung 0 y nimmt ihm die Einengung diese Wahl und gibt ihm das berührte Ziel, auch am Rand des Rudels – weniger
+Treffer zu je 300 Potenz. Defekt (TODO, „Schildansturm: die Einengung der Sprungziele übergeht Entscheidung B“).
+
+*Optionen* (A358, A961):
+- (0) Nullvariante: Die Grenze steht nur in der Zielwahl der Vorstöße. Intervene springt aus bis zu 20 Yalm auf sein
+  Ziel, sobald der Paladin steht – in die Fläche, der er ausgewichen ist –, und der Text der Einstellung bricht.
+  Verworfen.
+- (a) Die Grenze als harter Filter in der Zielwahl der Sprungangriffe: setzt die „Dangerous"-Schalter des Kriegers, des
+  Beschwörers und des Ninja außer Kraft. Verworfen.
+- (b) Nur Intervene an seiner Aufrufstelle: lässt den Dragoon (ab Werk 20 Yalm), den Krieger und den Beschwörer gegen
+  den zentralen Text. Verworfen.
+- (c) Eine Prüfung je Sprungaktion (`GapCloserAllowed`): zentrale Grenze und die der Rotation zugleich, mit den
+  Ausnahmen unter „Eine Grenze für alle“. Gewählt (A358).
+- (d) Zu (c) die Einengung der Ziele mit Rückfall vor der Wahl nach Trefferzahl: Ohne sie lehnte (c) den Sprung auf ein
+  fernes Ziel nach `CanUse` ab, und RSR fragte kein nahes (Sternensturz, A961). Gewählt. Verworfen in A961: das nächste
+  Ziel für jeden Sprung – übergeht seine Zielart auch innerhalb der Grenze; nur `DRG_Reborn` ändern – lässt Krieger
+  und Beschwörer in derselben Lage.
+- Rückbau: Ohne (d) kehrt der Fall A961 zurück, ohne (c) der Fall A358.
+
+*Falsifikation.* (1) Kein Defekt: widerlegt am Code für Intervene (A358) und am Mitschnitt vom 20.11.2026 für
+Sternensturz, der nur in den Fenstern kam, in denen die Puppe, an der er stand, die meisten HP trug (A961). (2) Option
+falsch: Die Einengung trägt den Sprung nur auf Ziele innerhalb seiner Grenze; was sie mit einem Schalter und bei
+Flächen kostet, steht unter *Preis*; (a) widerspricht dem Text der Schalter, (b) dem zentralen Text. (3) Ausgeliefert,
+und nichts ändert sich: wenn die Grenze der Rotation enger steht als der Abstand zum Ziel innerhalb der zentralen –
+sie ist nur Obergrenze, beim Dragoon ab Werk 20 Yalm –, oder wenn der Sprung nach der Wahl an einer anderen Bedingung
+scheitert. Nicht widerlegt, solange die Vorhersage A961 offen ist; deshalb tragende Annahme in „Anforderungen und
+tragende Annahmen (Bewegungsaktionen)“.
+
+*Preis:* (1) Mit einem Schalter für Sprünge auf jeden Abstand geht der Sprung auf das nahe Ziel, solange eines innerhalb
+steht, nicht auf ein fernes mit mehr HP; die Lücke zum nächsten Rudel schließt er dann erst, wenn das nahe Ziel fällt.
+(2) Bei einem Sprung mit Fläche zählt die Trefferzahl erst unter den nahen Zielen; ein ferner Sprung mit mehr Treffern
+geht nur, wenn keines innerhalb steht – das ist, was die Grenze verspricht.
+
+*Ausgeschlossen:* die Grenzen der Rotationen entfernen – sie dürfen enger sein als die zentrale, und ihr Text („Max
+distance") verspricht nur eine Obergrenze, die weiter gilt; die Rückwärtssprünge mit Angriff (Displacement, Yaten)
+begrenzen – sie schließen keine Lücke, sie öffnen eine.
+
+*Bilanz im Kampf.* *Stärke:* Ein Paladin, der für eine Mechanik abseits steht, springt nicht mit Intervene zurück auf
+den Boss – in die Fläche, der er ausgewichen ist; ein Dragoon nicht mit Stardiver oder Dragonfire Dive aus 20 Yalm. Am
+Ziel (bis 3 Yalm) ist jeder Sprung nur Schaden. *Schwäche:* Steht er länger abseits, wartet der Sprung. Intervene geht
+als Schaden nur mit seiner Option (Konzept 02, „Ansturm der Tanks im Kampf“); eingeschaltet hat es zwei Ladungen bei
+30 s Abklingzeit, und eine Ladung geht nur verloren, wenn er lange genug fernbleibt, dass beide voll sind. Stardiver ist
+an Life of the Dragon gebunden (20 s); bleibt der Dragoon die ganze Zeit fern, entfällt er und mit ihm Starcross.
+Dragonfire Dive (120 s) verschiebt sich nur. Werte aus dem Job-Guide, abgerufen am 25.10.2026. *Chance:* Dieselbe
+Prüfung steht jeder Rotation offen (`GapCloserAllowed`, öffentlich im Paket). *Bedrohung:* Ein Spieler, der die Sprünge
+als Rückweg zum Boss nutzt, läuft selbst; sein Vorwärts-Befehl hebt die Grenze auf. *Überwiegt:* die Sicherheit. Der
+Fall, in dem der Sprung schadet – er steht abseits, weil dort eine Mechanik liegt –, ist der wahrscheinliche Grund,
+abseits zu stehen; der Verlust ist ein verschobener oder einzelner verlorener Angriff.
+
+*Grenzen.*
+- Eine Sprungaktion ohne den Typ `HostileMovingAttack` liest die Grenze nicht; die CI hält jede bewegende Aktion gegen
+  einen Bewegungstyp („Welche Aktion bewegt, sagen die Blätter“, A498). Eine neue Sprungaktion von Upstream ohne eigene
+  Prüfung bekommt nur die Einengung mit Rückfall: Steht kein Ziel innerhalb, springt sie auf ein fernes.
+- Die fremden Rotationen (in den Jobordnern ohne Jobkürzel vor dem Namen) sind nicht angepasst: Wer dort Intervene
+  nutzt, bekommt die Grenze über `PaladinRotation`; Forked Raiju in `BeirutaNIN` bleibt, wie diese Rotation es baut.
+- *Prüfgrad:* statisch am Code, Versionsgeschichte für die Herkunft, Compile; im Spiel beobachtet ist nur der Defekt
+  vor der Einengung (20.11.2026), nicht ihre Wirkung (Vorhersage A961). Die Wirkung hat keine Laufzeitfrage: Der Sprung
+  fällt oder nicht, je nach Abstand.
+
 ### Anforderungen und tragende Annahmen (Bewegungsaktionen)
 
 | Vorgabe | Kriterium | Konzeptstelle | Beleg | Messweg |
 |---|---|---|---|---|
 | Sicherheit der Gruppe vor Schaden (CLAUDE.md, „Spielweise“) | Keine Bewegungsaktion von RSR endet in einer angekündigten Fläche oder über einer Kante, die BossModReborn oder vnavmesh kennt | „Sicherheit des Landepunkts“, „Arenagrenzen ohne BossMod-Modul“ | A313, A498, A934 | „movement check: … held - …“ |
 | dieselbe; Blaumagier und Inhaltsaktionen in seinem Profil (A519) | Jede Aktion mit `AffectsPosition` trägt einen Bewegungstyp | „Welche Aktion bewegt, sagen die Blätter“ | A174, A519 | `check_movement_types.py` in der CI |
-| Nichts empfehlen, was ihn für Schaden aus einer sicheren Position holt (CLAUDE.md, „Spielweise“) | Ein Sprungangriff geht ohne Bewegungsbefehl nur innerhalb der Grenze „Only use damaging gap closers within this distance“ | „Welche Aktion bewegt, sagen die Blätter“, *Es gilt* | A358, A519 | unbelegt |
+| Nichts empfehlen, was ihn für Schaden aus einer sicheren Position holt (CLAUDE.md, „Spielweise“); der Text einer Einstellung bindet (code.md, „Kausalität“) | Ein Sprungangriff geht ohne Vorwärts-Befehl, eigenen Druck, Countdown oder Gefahrenschalter nur innerhalb der Grenze „Only use damaging gap closers within this distance“; steht dort ein Ziel, springt er auf eines davon | „Welche Aktion bewegt, sagen die Blätter“, *Es gilt*; „Abstand für Sprungangriffe“ | A358, A519, A961 | Vorhersage A961: Sternensturz in jedem Fenster von Drachengeist auf die Puppe, an der er steht |
 | Der Text einer Einstellung bindet (code.md, „Kausalität“) | Auf den Bewegungsbefehl begrenzt nur die Reichweite der Aktion den Ort am Boden; drückt er die Aktion selbst, fängt RSR sie nicht ab | „Bewegung zu einem Ort am Boden“ | A520 | unbelegt |
 | keine eigene; Regel von Upstream | Nach einem Sprung auf das Ziel kein schwächerer Fernangriff im Nahkampf | „Nach einem Sprung zum Ziel kein Fernangriff“ | Upstream | unbelegt |
 | keine eigene | Das Aktionsfenster zeigt dieselbe Prüfung, die im Kampf entscheidet | „Eine Prüfung, zwei Leser“ | A465, A498 | Aktionsfenster gegen „movement check“ |
@@ -4047,6 +4161,8 @@ Kampf drückte (Fall A465).
 - `IsPointOnMesh` hat waagerecht keine Toleranz, und das Netz endet einen halben Yalm vor der Kante. Unbelegt; davon
   hängt ab, ob die Gegenprobe am eigenen Standort im letzten halben Yalm vor einer Kante versagt (O2).
 - vnavmesh hat das Netz einer Instanz fertig, bevor der erste Sprung fällt. Unbelegt; bis dahin gilt O1 allein.
+- Er steht abseits seines Ziels meist wegen einer Mechanik. Unbelegt; davon hängt die *Bilanz im Kampf* in „Abstand
+  für Sprungangriffe“ ab: Steht er ohne Gefahr abseits, kostet die Grenze einen verschobenen Angriff ohne Nutzen.
 - Eine Todeswand trifft mit einer namenlosen Ringaktion ohne Wirkzeit aus der Mitte (4 von 4 Ringen in seinen
   Mitschnitten trugen Namen und waren keine). Prüft: die Spurzeile „arena edge: …“.
 

@@ -82,7 +82,7 @@ Weg, auf dem ein Lauf sie bestätigt oder widerlegt. „Unbelegt“ heißt: Das 
 | Hörner „situationsbezogen“ (02.11.2026), Belegung vor dem nächsten Kampf (sein Vorschlag, 04.11.2026) | Vor einem Boss zwei Begleiter, die heilen oder schützen; nach einer Gefahr im Gebiet einer mehr, vor einem Rudel also einer, vor einem Boss drei | „Belegung der Hörner in der Rotation“, B5 | A487, A522, A638; `bst_assign_model.py` | Zeile „NOT TAKEN“, wenn der Server eine Zuweisung nicht annimmt; die Wahl selbst unbelegt |
 | wie B5 | Am Pull steht ein Begleiter mit One with Nature | „Rückzug vor dem nächsten Kampf“ | A681, A683 (30 Rückzüge, 08.11.2026) | Zeile „beastmaster: Away did not retreat …“ |
 | Sicherheit vor Schaden (CLAUDE.md, „Spielweise“) | In der Gefahr ruft RSR zuerst einen Begleiter, der heilt oder schützt, und hält ihn, solange du ohne ihn vor der Entlastung fällst | „Was gilt“, B2; A636, A639, A642 | A624, A636; `bst_horn_model.py` | unbelegt |
-| Text der Einstellung „Only use damaging gap closers within this distance" bindet | Kein Ansturm über die Einstellung hinaus, außer von Hand, Vorwärts-Befehl, Countdown | W2 | A486; Konzept 18, „Sachstand“ | unbelegt |
+| Text der Einstellung „Only use damaging gap closers within this distance" bindet | Kein Ansturm über die Einstellung hinaus, außer von Hand, Vorwärts-Befehl, Countdown | W2 | A486; Konzept 03, „Abstand für Sprungangriffe“ | unbelegt |
 | „ansturm unter 3y nutzen, auf den gegner in der mitte der gruppe“ (04.11.2026, Entscheidung B) | Schildansturm bis 3 y auf das Ziel, dessen 6 y die meisten Gegner erreichen | W5 | A524, A529 | Haltezeile |
 | keine eigene; sein Auftrag vom 02.11.2026 | Zweig 2 schließt nie weniger absichtliche Glieder als die feste Reihenfolge | „Kompass: Dressur und Axt im Uhrzeigersinn“ | A487; `bst_compass_model.py` | unbelegt |
 | keine eigene; TODO-Punkt „Beastmaster: Ketten aus mehr als einer Kombo“ (A885) | Rally und Rallying Cheer tragen eine Kette über mehr als eine Kombo | „Ketten: Rally und Rallying Cheer tragen die Kette weiter“ | A886 | Spurzeile „bst chain: …“, Vorhersage `bst-chain-carried` (`predictions/2026-11-18.json`) |
@@ -1407,7 +1407,7 @@ Primal- oder Demi-Beschwörung. Bei ihm (26.10.2026, Dungeons) verfiel Slipstrea
   `SMN_Reborn` – `AddCrimsonCyclone || GapCloserAllowed(Ziel, CrimsonCycloneDistance)` – die Distanzprüfung: Mit ihm
   springt RSR aus beliebiger Entfernung heran. Aus gilt die kleinere der beiden Grenzen `CrimsonCycloneDistance` (ab
   Werk 3 Yalm) und „Only use damaging gap closers within this distance" (`DistanceForMoving2`), außer bei gesetztem
-  Vorwärts-Befehl und im Countdown (`GapCloserAllowed`; Konzept 18, „Abstand für Sprungangriffe“).
+  Vorwärts-Befehl und im Countdown (`GapCloserAllowed`; Konzept 03, „Abstand für Sprungangriffe“).
 - *Ifrit vor, solange der Zyklon sofort folgen darf* (Fork-Regel „Summon Ifrit first while Crimson Cyclone can follow",
   ab Werk an, A499). Steht er still und ist das Ziel innerhalb seiner Zyklon-Reichweite, kommt Ifrit vor der
   eingestellten Reihenfolge, nach „Prefer Titan while moving". Grund: Die Gunst endet mit der nächsten Beschwörung, und
@@ -3498,11 +3498,11 @@ endet, bevor der GCD frei wird.
 - *W2 – Ansturm ohne Abstandsgrenze.* Shield Charge, Brutal Rage und Hawkish Talons gingen auf jeden Abstand bis 20 und
   25 y. Das widerspricht dem Text der Einstellung „Only use damaging gap closers within this distance" (Text der
   Einstellung, bindet). Im Kampf: Steht er für eine Mechanik 15 y vom Boss, trägt ihn Brutal Rage bei 250 TP zurück in
-  die Fläche. *Gilt:* in jeder Beastmaster-Rotation über `GapCloserAllowed` wie jeder Gapcloser mit Schaden (Konzept 18,
-  „Sachstand“: Abstand zum Ziel höchstens die Einstellung, einschließlich, ab Werk 3 y, bei 0,0 y nur am Ziel), oder er
-  hat die Aktion selbst gedrückt, Vorwärts-Befehl, Countdown. Dazu der Typ `HostileMovingAttack`, der den Landepunkt
-  gegen bekannte Gefahrenflächen prüft. Schildansturm nach eigener Grenze: bis zur Nahkampfreichweite des Jobs,
-  unabhängig von der Einstellung, nie weiter (W5).
+  die Fläche. *Gilt:* in jeder Beastmaster-Rotation über `GapCloserAllowed` wie jeder Gapcloser mit Schaden (Konzept 03,
+  „Abstand für Sprungangriffe“: Abstand zum Ziel höchstens die Einstellung, einschließlich, ab Werk 3 y, bei 0,0 y nur
+  am Ziel), oder er hat die Aktion selbst gedrückt, Vorwärts-Befehl, Countdown. Dazu der Typ `HostileMovingAttack`, der
+  den Landepunkt gegen bekannte Gefahrenflächen prüft. Schildansturm nach eigener Grenze: bis zur Nahkampfreichweite des
+  Jobs, unabhängig von der Einstellung, nie weiter (W5).
 - *W3 – Abschluss ohne Bewegung zuerst.* Risen Fall vor Brutal Rage: gleicher Wert, kein Schritt. Zwischen Calamity und
   Hawkish Talons der, der mehr Gegner trifft (`AffectedTargets` der Zielwahl), bei Gleichstand Calamity. Die Reihenfolge
   der Affinitäten bleibt (Sunstrider vor Moonstalker); die Universality-Kombo bleibt, wo sie war. Steht er weiter als
@@ -3534,7 +3534,7 @@ endet, bevor der GCD frei wird.
     3 y nimmt RSR den, dessen 6 y die meisten Gegner erreichen: die Mitte der Gruppe. Bei Gleichstand ordnet die Zielart
     (ohne Tank und Heiler: wenigste LP, Konzept 03). Der Landepunkt wird gegen bekannte Gefahrenflächen geprüft
     (BossModReborn), bei 0 y nicht.
-  - *Abweichung, offen:* Mit der Einstellung 0 y engt die Einengung der Sprungziele (Konzept 18,
+  - *Abweichung, offen:* Mit der Einstellung 0 y engt die Einengung der Sprungziele (Konzept 03,
     „Abstand für Sprungangriffe“) den Schildansturm auf das berührte Ziel ein, statt die Mitte der Gruppe zu wählen; am
     Rand des Rudels trifft er weniger Gegner. TODO,
     „Schildansturm: die Einengung der Sprungziele übergeht Entscheidung B“.
