@@ -1,5 +1,7 @@
 # 06 · Was dieser Fork gegenüber dem Original ändert — vollständig, mit Beleg
 
+**Leitfrage:** Worin wich der Fork im ersten Durchgang von Upstream ab?
+
 Dieses Dokument existiert, weil der Autor des Originals die Änderungen als
 „Trial & Error ohne Verständnis der Codebasis, über 4000 Zeilen die nichts
 richtig machen" bezeichnet hat. Es beantwortet das nachprüfbar: jede

@@ -1,5 +1,7 @@
 # 03 · Was bei allen Jobs identisch oder ähnlich ist
 
+**Leitfrage:** Was gibt die zentrale Maschinerie allen Jobs vor — und in welcher Reihenfolge?
+
 Diese Ebene beschreibt das, was *kein* Job selbst besitzt, sondern was ihm die
 zentrale Maschinerie vorgibt — plus die Muster, die zwar in jedem Job einzeln
 stehen, aber überall gleich aussehen.

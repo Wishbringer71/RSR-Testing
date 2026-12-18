@@ -114,7 +114,9 @@ hat dafür zwei Achsen, Ebenen und Inhalte, und einen Index, der beide zeigt (`R
 
 ## Wie die Ordnung gehalten wird
 
-- Der Index (`README.md`) zeigt beide Achsen: Ebenen und Inhalte, je Inhalt die Abschnitte.
+- Der Index (`README.md`) zeigt je Konzept seine Leitfrage, wörtlich wie im Konzept, und beide Achsen: Ebenen und
+  Inhalte, je Inhalt die Abschnitte. Eine abweichende Leitfrage und ein Konzept ohne Zeile im Index brechen den Lauf
+  (D13).
 - `check_concept_refs.py` hält jeden Code-Kommentar „concept NN, "Titel"" (C#, Prüfskripte) und jeden Verweis
   „Konzept NN, „Titel““ in den Dokumenten unter `docs/` und `.claude/`, in `TODO.md` und `CLAUDE.md` an einem Titel der
   Datei NN: einer Überschrift, einem fetten oder kursiven Absatztitel; ein umbenannter oder umgezogener Abschnitt bricht
@@ -165,9 +167,9 @@ nachgeprüft (Umfang je Datei und Prüfgrad: A1076). Die Defekte fallen in diese
   Lauf aber grün (Begründung im ersten Docstring des Skripts: keine Wortliste trenne einen Vorschlagsnamen von einem
   Tippfehler, und ein Lauf, der an Prosa scheitert, werde binnen einer Woche abgeschaltet), `check_concept_defaults.py`
   liest eine Voreinstellung nur neben einem Bezeichner in Backticks, und Pfade und zitierte Texte prüfte keine Prüfung.
-- *U2 – Anhängen statt Einarbeiten:* Eine neue Erkenntnis kam an die Stelle, an der gearbeitet wurde, als Nachtrag;
-  die übrigen Stellen derselben Tatsache blieben (Fokus auf die zuletzt bearbeitete Stelle). „Keine Chronik, keine
-  Nachträge“ steht in `konzepte.md` als Textregel, `check_concept_structure.py` prüft nur Überschriften.
+- *U2 – Anhängen statt Einarbeiten:* Eine neue Erkenntnis kam an die Stelle, an der gearbeitet wurde, als Nachtrag; die
+  übrigen Stellen derselben Tatsache blieben (Fokus auf die zuletzt bearbeitete Stelle). „Keine Chronik, keine
+  Nachträge“ steht in `konzepte.md` als Textregel, `check_concept_structure.py` prüft davon nur Überschriften.
 - *U3 – Upstream baut um:* Ein Sync prüft Code und Konflikte, nicht die Dokumente, die verlegte Dateien und
   umbenannte Texte nennen (Upstream a1013370d und c170c9cd5 verlegten `RotationSolver.Basic`, die Lokalisierung
   02d0ee4b2 zog Texte in `UiString`).
@@ -189,6 +191,7 @@ nachgeprüft (Umfang je Datei und Prüfgrad: A1076). Die Defekte fallen in diese
 | D10 | Jede Änderung des Forks an einer öffentlichen oder geschützten Deklaration eines öffentlichen Typs unter `RotationSolver/` seit dem letzten Fork-Release nennt ihren Namen in `CHANGELOG.md` oberhalb des Abschnitts dieses Releases (A1063, A1080) | `check_changelog_surface.py`, im Pre-Push-Gate; ein Release geht nur von einem gepushten Commit aus | eine Änderung, deren Deklaration über mehrere Zeilen läuft und deren erste Zeile gleich bleibt; geerbtes Verhalten ohne geänderte Deklaration; ob der Eintrag stimmt |
 | D11 | Schließt ein Loop einen Punkt, zieht derselbe Zug jede Konzeptstelle nach, die ihn offen oder in Arbeit nennt (K8) | Textregel (`archiv-todo.md`: Suche nach dem Titel des Punkts und nach „offen“); die Wendung „(in Arbeit, A…)“ hält D5 | – nicht maschinell entscheidbar: ein Arbeitsstand in anderen Worten („entschieden, nicht gebaut“, „künftig“) ist von einer geltenden Aussage nicht zu trennen |
 | D12 | Eine Regel, die in jeder Lage gilt, steht in `CLAUDE.md`, jede andere in der Regeldatei ihres Anlasses (K10, U4) | Textregel (`regeldateien.md`); `check_rule_files.py` hält, dass jede Regeldatei in der Lesetabelle steht und ihre Pfadregel Dateien trifft | ob eine Regel an ihrem Anlass steht: Das hängt an ihrem Inhalt |
+| D13 | Jedes Konzept nennt vor seinem ersten Abschnitt seine Leitfrage („**Leitfrage:** …?“), und der Index (`README.md`) gibt sie wörtlich wieder | `check_concept_structure.py` (S4), scheiternd | ob die Leitfrage zum Inhalt passt; was im Index nach dem Fragezeichen steht |
 
 **Warum so:**
 
@@ -209,6 +212,14 @@ oder entfernte (nicht in `upstream/main` gleich vorhanden oder gleich entfernt),
 `private protected`, nicht `override`), in einem Typ, dessen umschließende Typen alle öffentlich sind; eine Zeile, die
 nur die Datei wechselte, zählt nicht. Verworfen: der Vergleich der gebauten Bibliotheken – er bräuchte einen Build des
 Release-Commits je Lauf und trennt Fork und Upstream nicht; die Textregel allein – zweimal gebrochen.
+
+**Warum D13 so:** Der Index ist Navigation, und seine Leitfragen sind eine Abschrift (U1): Am 18.12.2026 gaben sieben
+von 26 Zeilen nur einen Teil der Frage ihres Konzepts oder eine ältere Fassung wieder, und die Konzepte 03 bis 06
+nannten keine Leitfrage (A1172). Wer im Index „Wann und auf welchem Weg fällt die Wiederbelebung?“ liest, sucht die
+Hilfe für den gerade Aufgehobenen nicht in Konzept 11, und wer bei Konzept 04 „was davon ist erledigt?“ liest, erwartet
+einen Arbeitsstand statt geltender und verworfener Umbauten. Verworfen: der Index ohne Leitfragen – er verlöre, was ihn
+zur Navigation macht; der Index aus den Konzepten erzeugt – ein weiterer Schritt, der vergessen werden kann, während die
+Prüfung im Pre-Push-Gate ohnehin läuft.
 
 **Gegenthesen:**
 

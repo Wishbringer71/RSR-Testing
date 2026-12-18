@@ -1,5 +1,7 @@
 # 05 · Aktions-Abdeckung — was die Jobs haben, was RSR davon benutzt
 
+**Leitfrage:** Welche Aktionen hat ein Job, und welche davon benutzt der Baum?
+
 ## Datenquelle
 
 Die vollständige Aktionsliste liegt maschinenlesbar im Repo:

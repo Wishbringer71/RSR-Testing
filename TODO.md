@@ -600,7 +600,7 @@ Gruppe davor, kleinstes ausreichendes Mittel), dann Konzept 07 und 08, dann Code
 Sein Auftrag vom 16.12.2026, „am ende“: Recherche, welches der bei ihm aktivierten Plugins (seine
 `dalamudConfig.json`, Plugin-Konfigurationen) einen Limit Break verhindern kann, am Fall des Beschwörers bei Shinryu
 (Unreal). Nächster Schritt: Liste der aktivierten Plugins aus dem Upload, je Plugin am Quelltext prüfen, ob es
-Aktionen abfängt, sperrt oder Ziele ändert.
+Aktionen abfängt, sperrt oder Ziele ändert. *Konzept:* 03, „Limit Break allein“.
 
 ### Beschwörer: Searing Flash außerhalb der Demi erst nach Searing Light · N
 
@@ -1163,7 +1163,8 @@ laufende Feuerphase. Ort: `BLM_Reborn`, `TryDowntimeMaintenance`. Nächster Schr
 
 Unter Stufe 72 bringt Holy auf zwei Gegner mehr als der Steinzauber der Stufe; die feste Schwelle 3 und K5 nehmen es
 dort zurück. Im Kampf: in stufensynchronen Dungeons 20 bis 90 Potenz je Fall und die Betäubung. Nächster Schritt: Loop
-zur Schwelle nach dem Potenzvergleich. Konzepte 03, K5, und 14, Holy.
+zur Schwelle nach dem Potenzvergleich. *Konzept:* 03, „K5 – Mehrere Ziele: wer noch lebt, wenn der Treffer ankommt“; 14,
+„Weißmagier“.
 
 ### K4: Messmittel für einen verbrauchten Sofortzauber vor der Bewegung · N
 

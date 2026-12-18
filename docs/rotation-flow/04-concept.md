@@ -1,6 +1,7 @@
 # 04 · Umbau der Rotationsstruktur
 
-Welche strukturellen Umbauten am Rotationscode gelten, welche sind verworfen und warum. Die Prüfhistorie steht in
+**Leitfrage:** Welche strukturellen Umbauten am Rotationscode gelten, welche sind verworfen, und warum? Die Prüfhistorie
+steht in
 `AUDIT_LOG.md` (A7).
 
 ## Stand

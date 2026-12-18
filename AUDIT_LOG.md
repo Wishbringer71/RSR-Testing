@@ -37072,6 +37072,51 @@ gemessen (neue Tabelle: Kopf und fünf Zeilen, sechs Spalten); danach der geänd
   `check_rule_files.py`, `check_action_names.py`, `check_code_comments.py`), Quellen per curl und Klon, Darstellung mit
   cmark-gfm; kein Code gelesen.
 
+### A1172 · Index der Konzepte: Schritt 1 und Schritt 2, Prüfung der Leitfragen (18.12.2026)
+
+Seine Aufträge vom 16.12.2026 betreffen alle Konzepte. Zur Ordnung der Konzepte gehört nach Konzept 20 („Die Ordnung“)
+der Index `docs/rotation-flow/README.md`; er war in Schritt 1 (A1086 bis A1132) und Schritt 2 (A1133 bis A1171) nicht
+geprüft. Die Methodendokumente unter `docs/method/` und `docs/fork-changes-in-play.md` sind keine Konzepte und
+bleiben außerhalb des Auftrags. Beide Schritte wurden getrennt und in ihrer Reihenfolge am Stand ad48166a3 ausgeführt,
+von mir selbst, ohne Hilfsagenten, über alle 72 Zeilen.
+- *Schritt 1, Fehler im Inhalt:* Jede Leitfrage im Index wurde gegen den Kopf ihres Konzepts gelesen. Sieben wichen ab:
+  01 ohne „oder die er an einer allgemeinen Regel abweichend anwendet“; 02 ohne die Regeln einer ganzen Rolle und mit
+  „Fernkämpfer“ statt „physische Fernkämpfer“; 04 fragte „was davon ist erledigt?“, das Konzept führt geltende und
+  verworfene Umbauten mit Grund; 07 ohne „im Kampf, ohne Kampf, bei geschwächter Heilung und gegen eine Reinigung“; 11
+  ohne die Hilfe für den gerade Aufgehobenen; 18 und 19 in älterer Fassung; 26 „Set“ statt „Ausrüstungsset“. Jetzt
+  wörtlich die Frage des Konzepts. Die Konzepte 03, 04, 05 und 06 nannten keine Leitfrage; sie tragen jetzt
+  „**Leitfrage:**“ mit der Frage des Index, 04 mit seinem eigenen Satz als Frage. In 06 ist das keine Berichtigung des
+  ersten Durchgangs, sondern seine Frage als Navigation. Die Behauptung, `TODO.md` kennzeichne jeden Eintrag mit
+  „**Konzept:**“, war falsch: Das TODO schreibt „*Konzept:* NN“, und drei Einträge hatten keine Kennzeichnung, die
+  `check_concept_links.py` liest. Der Eintrag „Holy: Schwelle nach Stufe und K5 unter Stufe 72“ trägt jetzt „*Konzept:*
+  03, „K5 – Mehrere Ziele: wer noch lebt, wenn der Treffer ankommt“; 14, „Weißmagier““, der Eintrag „Plugins, die einen
+  Limit Break verhindern können“ „*Konzept:* 03, „Limit Break allein““; der Eintrag „Herkunfts-, Fassungs- und
+  Datumsangaben in den Regeln“ betrifft die Regeldateien und kein Konzept. Der Index sagt jetzt „jeder Eintrag, der ein
+  Konzept betrifft, mit *Konzept:* und dessen Nummer“. Alle 13 Abschnittstitel der Tabelle „Inhalte“, dazu „Die Antwort
+  auf einen eingehenden Treffer“ (08) und „Die Ordnung“ (20), stehen in ihren Konzepten (Überschrift oder fetter
+  Absatztitel); die Zeile zu Konzept 08 „Heilschwellen der Inhaltsrotationen“ trägt 08 unter „Der Verbraucher:
+  vorausberechnete Gesundheit statt zweiter Mechanismus“; Occult Falcon steht in Konzept 10.
+- *Schritt 2, Form, Aktualität, Zuständigkeit:* zwölf gerade schließende Anführungszeichen typografisch; der Fließtext
+  auf 120 Zeichen neu umbrochen; keine gezählte Zahl, keine Fassungsgeschichte, kein Arbeitsstand. Die Aussage zu den
+  Einzelfragen 10, 12 und 17 deckt sich mit Konzept 20 („Übrige Konzepte“ ohne Ebene).
+- *Prüfmittel:* Die Abweichungen waren eine Klasse – eine Abschrift ohne Bindung (Konzept 20, U1) –, und keine Prüfung
+  verglich die Leitfragen. Neu: `check_concept_structure.py` S4, scheiternd mit `--strict`: Jedes Konzept, das Archiv
+  06 eingeschlossen, nennt vor seinem ersten Abschnitt „**Leitfrage:** …?“, und die Zeile des Index gibt die Frage bis
+  zum ersten Fragezeichen wörtlich wieder, fette Marken und Zeilenumbrüche ausgenommen. Schriftliche Anforderung:
+  Konzept 20, D13 mit „Warum D13 so“, und „Wie die Ordnung gehalten wird“. Selbsttest beider Seiten: eine abweichende
+  Frage, eine Leitfrage erst nach dem ersten Abschnitt und ein Konzept ohne Zeile im Index werden gemeldet; fette
+  Marken, ein Zeilenumbruch in der Frage und eine Anmerkung nach dem Fragezeichen gehen durch. Regressionsfall: Am
+  Stand ad48166a3 meldet S4 elf Befunde (die sieben Zeilen und die vier Konzepte ohne Leitfrage), am berichtigten
+  Stand keinen. Der Docstring nannte als Quelle der Regeln „CLAUDE.md, "Artefakte - Konzepte"“, einen Abschnitt, den
+  es nicht mehr gibt; jetzt `.claude/rules/konzepte.md`, „Konzepte“.
+- *Für Schritt 3 vorgemerkt:* keiner; der Index nennt keinen Code.
+- *Eigene Fehler:* Die Zusammenfassung meines Verlaufs nannte als nächsten Schritt „README und die method-Dokumente“;
+  die Methodendokumente sind keine Konzepte, und Schritt 1 hatte den Index nicht erfasst. Beides habe ich vor dem
+  Beginn an Konzept 20 und am Archiv geprüft, nicht übernommen.
+- *Prüfgrad:* statisch, Prüfskripte (`check_concept_structure.py --strict` mit S4, `check_concept_links.py`,
+  `check_concept_refs.py`, `check_doc_currency.py --strict`, `check_md_tables.py`, `check_todo_open.py`,
+  `check_code_comments.py`, `check_rule_files.py`); kein Code gelesen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
