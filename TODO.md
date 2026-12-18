@@ -725,6 +725,23 @@ Nächster Schritt: je Regel Optionen, SWOT im Kampf und die drei Hypothesen nach
 unbelegt sind, festlegen. Konzept 01, „Anforderungen und tragende Annahmen“; Konzept 02, „Ansturm der Tanks im Kampf“
 und „Pflege auf dem Tank im Pull“.
 
+### Konzept 21: Anforderungen und tragende Annahmen; Loop-Ertrag für K1 bis K8 · N
+
+Konzept 21 führt keinen Abschnitt „Anforderungen und tragende Annahmen“ (seine Vorgaben → Kriterium → Stelle → Beleg →
+Messweg). Optionen mit Nullvariante fehlen für K1 bis K6 und K8, eine Falsifikation mit allen drei Hypothesen für K1,
+K4, K5, K6 und K8. Im Kampf: Eine Regel, deren Alternativen nie gerechnet wurden, kann eine bessere übersehen, etwa ob
+ein Horn für spätere Gegner wartet oder ob ein Grimoire vor einem ungemeldeten Treffer geht.
+Nächster Schritt: nach dem Audit aller Teile von Konzept 21 den Abschnitt schreiben und je Regel Optionen, SWOT im Kampf
+und die drei Hypothesen nachtragen. Konzept 21.
+
+### Konzept 21: Strategien als Abschnitte gliedern · N
+
+Die Strategien K1 bis K17 stehen als Listenpunkte, K3 über rund 150 Zeilen; das Verhängnis des Taurus steht unter K3,
+obwohl es die Bewegung und den Laden betrifft, nicht die Zielwahl. Im Kampf: keine Wirkung; wer eine Regel sucht,
+findet sie unter einem fremden Punkt nicht.
+Nächster Schritt: nach dem Audit aller Teile von Konzept 21 je Strategie eine Überschrift, Verweise nachziehen
+(`check_concept_refs.py`). Konzept 21.
+
 ### Beastmaster: Brechende Welle ohne Stärkung · N
 
 Brechende Welle ohne Stärkung zum Entfernen ersetzt in Nahkampfreichweite einen Kombo-GCD und kostet dort rund 70
@@ -1773,13 +1790,13 @@ Ort: Kaderempfehlung im Crucible (K7, Gattungen aus BossModReborn).
 Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
 Konzept 21, „K7 – Kader vor dem Brett“.
 
-### Crucible: gesenkte Treffsicherheit zählt gleichrangig als Schutz · N
+### Beastmaster: gesenkte Treffsicherheit zählt gleichrangig als Schutz · N
 
 Ultrasonics und Sticky Tongue zählen in der Hornwahl wie ein Schutzentfesseln, obwohl unbelegt ist, wie viel Schaden
 10 % Treffsicherheit abhält; sie können einen Begleiter verdrängen, der jeden Treffer seiner Art mindert.
 Ort: Hornwahl des Beastmaster (B2, B5) und Hornfenster im Crucible (K5, Stufe 2).
 Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
-Konzept 21, „K5 – Zustände“.
+Konzept 01, „C4 – Gesenkte Treffsicherheit zählt als Schutz, wo sie beziffert ist“; Konzept 21, „K5 – Zustände“.
 
 ### Crucible: Elementarschutz nach den Aktionen des Blatts · N
 

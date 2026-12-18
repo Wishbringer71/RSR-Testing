@@ -3263,13 +3263,26 @@ situation" ordnet die bereiten Hörner nach Lage.
   - *C2 – Elementarschutz zählt nicht als Schutz* (eine Lesart des Katalogs B1, kein eigener Schalter). Strut (Dodo:
     Erdschaden −15 %) und Formic Pheromones (Treiberameise: Wasser-, Erd- und Eisschaden −15 %) zählen nicht als Schutz,
     obwohl ihr Text „damage taken" nennt: Gegen physischen oder nicht-elementaren Schaden halten sie nichts ab, und
-    welches Element ein Gegner nutzt, sagt außerhalb des Crucible kein Blatt im Voraus Im Crucible nennt das Blatt die
+    welches Element ein Gegner nutzt, sagt außerhalb des Crucible kein Blatt im Voraus. Im Crucible nennt das Blatt die
     Aktionen jedes Gegners; ob Strut und Formic Pheromones dort zählen, ist offen: Konzept 21, K5, TODO
     „Crucible: Elementarschutz nach den Aktionen des Blatts“. „damage taken" zählt nur, wenn der Satz kein Element
     nennt. Smoldering Scales (magische Verwundbarkeit −20 %) und Beastskin (physischer Schaden −25 %) bleiben Schutz.
   - *C3 – Kein Schaden für dich in der Gefahr.* Hypodermic Hustle (Kaktor) gibt der Gruppe +20 % Schaden, „but inflicts
     damage over time"; wie viel, nennt kein Text. Solange du in Gefahr bist, wartet dieses Entfesseln. Der Kaktor bleibt
     dann draußen, oder B2 schickt ihn für einen sicheren Begleiter weg. Preis: der Schadensbonus kommt später.
+  - *C4 – Gesenkte Treffsicherheit zählt als Schutz, wo sie beziffert ist* (A644). Zwei Entfesseln nennen eine Zahl:
+    Sticky Tongue (Karpfenkröte, „Reduces target's accuracy by 10%", 44996) und Ultrasonics (Fledermaus,
+    „Reduces targets' accuracy by 10%", 44972; ActionTransient, xivapi v2, 07.11.2026). Ein solches Entfesseln zählt in
+    B2 und B5 wie eines, das schützt: Die getroffenen Gegner treffen laut Wirktext um 10 % schlechter. Im Crucible nur
+    gegen Gegner, die Blind nicht abwehren (Konzept 21, „K5 – Zustände“, Stufe 2). Wie viel Schaden das abhält, nennt
+    keine Quelle: Gesenkte Treffsicherheit mindert nur Angriffe, die verfehlen können, und höchstens um ihren Anteil; ob
+    Flächen und Zauber der Gegner verfehlen können, ist unbelegt. Eine Schadensminderung wie Water Wall (magische
+    Verwundbarkeit −20 %) mindert jeden Treffer ihrer Art. *Im Kampf:* Steht in der Gefahr vor einem Rudel kein
+    Begleiter bereit, der heilt, schützt oder stoppt, nimmt die Wahl einen mit Ultrasonics oder Sticky Tongue als den
+    verlangten schützenden; ohne C4 zählte er nur mit seinem Schaden, und das Horn bliebe ohne Schutz. *Offen, mit
+    Preis* (TODO, „Beastmaster: gesenkte Treffsicherheit zählt gleichrangig als Schutz“): Konstruktion: Sie zählt in B2,
+    B5 und im Hornfenster des Crucible erst, wo kein Begleiter bereit ist, der heilt, schützt oder stoppt; Preis:
+    keiner, wo sie der einzige Schutz ist, sonst kommt ihr Begleiter nach dem schützenden.
   - *Unverändert, mit Grund:*
     - Gruppenstärkung (King's Will, Frozen Heart, Scamper) und Verwundbarkeit oder Resistenz am Gegner: zeitlich
       ausrichten bringt zwischen −1,8 und +1,3 % (B4, verworfen).

@@ -36121,6 +36121,79 @@ TODO-Titel zu D3 besteht. Ohne Befund.
 - *Eigene Fehler:* keine.
 - *Prüfgrad:* statisch, Text gegen Text, Archiv und Prüfskripte; Dokumentprüfungen grün.
 
+### A1157 · Audit je Konzept, Schritt 2: Konzept 21, Teil 1 – Kopf bis K8 (18.12.2026)
+
+Schritt 2 seines Auftrags vom 16.12.2026 zu Konzept 21, erster von neun Teilen (Kopf, Regeln des Spiels, Bretter,
+Schadensarten, K1 bis K8), am Stand ae56a230f (A1156), ohne Code. Lesender Durchgang: Bericht T43 (B1 bis B21, erstellt
+am 18.12.2026 vor c2c018649, a5e94cc25 und ee883f464; jeder Befund über sein Zitat an der heutigen Stelle gesucht),
+jeder Befund an Konzept 21 (K9 „Was gilt“, „Am Ende des Endkampfs“, „K1, Zuschlag gemessen“, „K2, gebaut“, „Stufe 3:
+K8, Gegenstände des Bretts“, „Stufe 4: K6, Hörner im Hornfenster“, „Gelernte Werte und der Rang der Begleiter“), an
+Konzept 01 (C1 bis C3, B2), Konzept 03 („Ungemessene Gegner“, „Tödlicher Zähler: BossMod führt dich zur Heilung“) und an
+xivapi v2 (`XBMScoreBonus` de und en, `XBMContent.BonusPoints` Zeilen 0, 1 und 5, Action 44886, 44895, 44902, 44885,
+2893/46871, 46934, Sphere Shatter, ActionTransient 44972, 45014, 45030, 45032; 18.12.2026) geprüft.
+- *Mechanischer Durchgang:* 21 Hinweise des Berichts; D3 meldete nach dem Umbruch zwei Zitate, die vorher über einen
+  Zeilenumbruch liefen und so ungeprüft blieben (die Klasse „Zitate über Zeilenumbrüche“): „Reduces targets' accuracy
+  by 10%“ stimmt mit dem Wirktext 44972 und steht jetzt in `doc_quotes_foreign.json`; „Occasionally reduces enemy HP to
+  a single digit“ und „may doom“ stehen in keinem Wirktext der Entfesseln (siehe *Mittel*).
+- *Hoch:* B1 – die Zusammenfassung von K8 nannte Sicherheitsgegenstände nach einer anderen Regel als „Stufe 3: K8“
+  (Lebensfeder und Sand der Zeit „außerhalb des Kampfes vor dem Endgegner“, das Verhärtungsmittel „vor einem
+  Tankbuster“, Heilung „wenn keine Heilung bereit ist“, der Gegenstandsbonus als „Option“). Jetzt nach Stufe 3:
+  Heilgegenstand unter der Trankschwelle, Gegengift und Augentropfen, Lebensfeder solange kein Reraise steht, Sand der
+  Zeit außerhalb des Kampfes, Heiltranksammlung gegen einen Boss, Grimoire nach der Art des Treffers, sonst
+  Verhärtungsmittel, Hilfe für den Begleiter; mit Bonus nur gegen unmittelbare Gefahr (K15, „Kein Gegenstand“). B2 – K1
+  nannte +27 % als Startwert, „Stufe 4: K6“ sagt „vor der ersten Messung null“; K1 verweist jetzt auf „K1, Zuschlag
+  gemessen“. Welcher Wert im Hornfenster gilt, entscheidet der Code (für Schritt 3 vorgemerkt); die Stelle in Stufe 4
+  prüft ihr Teil. B3 – K2 hielt ein Horn ohne Bedingung; jetzt die gebaute: nur solange ein anderes, nicht gehaltenes
+  Horn bereit ist, mit dem TODO-Titel des offenen Punkts.
+- *Mittel:* B4 – K2 sagte, „wenigste LP“ greife die Gerufenen an; im Crucible ordnet K3. B5 – der Kopf verortete die
+  Zielart ohne Tank und Heiler in Konzept 01; sie steht in Konzept 03. B6 – „die Rate der Rest-LP ist gemessen (A800)“
+  stützte sich auf den widerrufenen A800 (C270); jetzt K15, „Am Ende des Endkampfs“. B7 – die Ankunftsregel in K3 nannte
+  als Sperre nur den Fall des Begleiters und das letzte Horn; jetzt K9 Regel 2 mit der Untergrenze, Regel 1 und der
+  Vorrang von K11 Stufe 2, auch unter „Ausgeliefert, und nichts ändert sich?“. B8 – Kern und Team einer Gattung zählten
+  die Gattungsrollen nicht, obwohl „Gattungen, die eine Mechanik des Bretts verlangt“ jede Rolle zum Kern zählt; jetzt
+  beide. B9 – die Hülle der Einsätze wird je Brett und Rangstufe gelernt, nicht nur je Brett. B11 – die Gegenthesen zu
+  „Art vor Mittel“ standen wortreich neben Konzept 03, das sie trägt (dort geprüft: Messung bis zum Fall, nur Gegner der
+  Gegnerliste, eigene Messung vor der Art, Gebiet); jetzt Verweis mit Inhalt. Formic Pheromones und Strut verweisen auf
+  C2. B13 – die Regel, dass gesenkte Treffsicherheit in B2 und B5 als Schutz zählt, gilt auch außerhalb des Crucible und
+  stand nur in K5; sie steht jetzt als C4 in Konzept 01, in K5 nur der Crucible-Teil (Abwehr laut `BNpcResist`). Das
+  TODO dazu heißt „Beastmaster: gesenkte Treffsicherheit zählt gleichrangig als Schutz“ und nennt beide Konzepte. B20 –
+  „Bestienmodus“ ist kein Spielname; die Aktion 44886 heißt „Bestienkönnen“, Soul Crush „Seelenschmerz“, Borrow
+  „Borgen“. „Schildspalter“ steht nicht in `action_names_de.json`; jetzt Shieldsplitter (44885) wie in Konzept 01.
+  Verknöchern, Blutschwert und Sphärensplitterung sind deutsche Spielnamen (Ossify, Blood Sword, Sphere Shatter); die
+  Bonusnamen (In Unterzahl, Keine Verluste, Minimale Verluste, Völlerei, Universalgenie, Wettrüsten,
+  Sammelleidenschaft, Talerregen, Freund der Biestlinge bis Todlinge, Unversehrter Bändiger, Unversehrte Bestien,
+  Gewitzt, Sparsamkeit) stehen so in `XBMScoreBonus` de; „Universality“ heißt Universalgenie. Das Zitat zu Death in K5
+  („may doom“, „Occasionally reduces enemy HP to a single digit“) steht so in keinem Wirktext; die Wirktexte lauten
+  „Small chance to afflict targets with Doom“ (Curse 45014, Blighted Bouquet 45032) und „Small chance to reduce enemy HP
+  to a single digit“ (Tail Screw 45030), beide nicht gegen Gegner höherer Stufe; berichtigt.
+- *Niedrig, eingearbeitet:* B10 – K6 auf Spielverhalten und Verweis auf „Stufe 4: K6“ gekürzt (Eingaben, Klicks dort).
+  B12 – Größen und Punkte von In Unterzahl und Freund der … verweisen auf *Boni*; im Preis bleiben die Zahlen, weil sie
+  dort abgewogen werden. B15 – Chronikwörter („wie bisher“, „vorher … Jetzt“, „bis heute“, „seit A683“, „Seit A990“,
+  „Verbesserte Regel“, „bis dahin nie“) durch den Sachstand ersetzt. B16 – „Zielart aus A525“ heißt „wenigste LP zuerst“
+  (Konzept 03). B17 – der Halbsatz zu „oben“ und die Notiz zu den Signaturen aus FFXIVClientStructs 80cb4a7b7 (A685,
+  A686 tragen sie) entfernt. B18 – Strategien „je: was gilt, Wirkung im Kampf, Abwägung, Gegenthesen“; in K3 steht
+  „Was gilt“ jetzt zuerst, in K7 die Hüllenregel in der Regel statt hinter Gegenthese 2. B21 – Campsite
+  („bis zu einem bis vier“), die abweichenden Bonuswerte der Vorlagezeile 0 am Blatt zugeordnet (Völlerei 750,
+  Universalgenie 250/500/750), „Preis „Mittel““ ausgeschrieben. Dazu in Konzept 01, C2, der fehlende Satzpunkt
+  („im Voraus Im Crucible“).
+- *Nach Zuständigkeit:* B13 nach Konzept 01 (C4). Die Zielart steht in Konzept 03 (B5).
+- *Nicht übernommen, mit Grund:* B14 (Abschnitt „Anforderungen und tragende Annahmen“, Optionen und Falsifikation für
+  K1 bis K8) und B19 (Strategien als Überschriften, das Verhängnis des Taurus unter K3) betreffen das ganze Konzept;
+  beide stehen als offene Arbeit im TODO („Konzept 21: Anforderungen und tragende Annahmen; Loop-Ertrag für K1 bis K8“,
+  „Konzept 21: Strategien als Abschnitte gliedern“) und folgen nach dem Audit aller Teile. Die übrigen „oben“ des
+  Konzepts liegen in späteren Teilen und gehen mit ihnen. Die Zahlen im Preis von K7 (B12) bleiben.
+- *Für Schritt 3 vorgemerkt:* der Startwert des Schwächezuschlags im Hornfenster (null oder +27 %, B2); dass K2 nur
+  hält, solange ein anderes, nicht gehaltenes Horn bereit ist; die Reihenfolge der Sicherheitsgegenstände nach K8; die
+  Sperren der Ankunftsregel nach K9; Kern und Team einer Gattung mit den Gattungsrollen; die Hülle je Rangstufe; dass
+  C4 außerhalb des Crucible ohne Abwehrprüfung zählt.
+- *Eigene Fehler:* Mein Commit c2c018649 (A1135, Audit von Konzept 03) zog in Konzept 21 den Punkt K3 zu einer Zeile
+  mit rund 17.000 Zeichen zusammen; der Inhalt blieb vollständig (Wortvergleich vor und nach dem Umbruch gleich), die
+  Zeile war aber nicht lesbar und verbarg Zitate vor D3. Hier umgebrochen.
+- *Prüfgrad:* statisch und Prüfskripte (`check_doc_currency.py --strict` D2/D3/D5/D6 0, `check_concept_refs.py`,
+  `check_concept_links.py`, `check_action_names.py`, `check_concept_identifiers.py --strict`,
+  `check_concept_structure.py --strict`, `check_md_tables.py`, `check_doc_references.py`, `check_concept_defaults.py`),
+  Spielblätter über xivapi v2; kein Code gelesen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

@@ -3,9 +3,10 @@
 **Leitfrage:** Wie spielt der Beastmaster die Bretter des Crucible – Kader, Hörner, Wege, Läden, Schätze, Lager,
 Gegenstände und den Endkampf?
 
-Nur der Beastmaster kämpft im Crucible. Die Regeln des Jobs, auf denen dieses Konzept aufbaut – die Hörner nach Lage
-(B0 bis B5), Final Sting und das Halten der Hörner (R1), die Zielart ohne Tank und Heiler, Snarl und Challenge –
-stehen in `01-jobs.md`, Abschnitt „BST"; wo hier „oben" steht, meint es dieses Konzept. Ordnung der Konzepte: `20-concept-order.md`.
+Nur der Beastmaster kämpft im Crucible. Die Regeln des Jobs, auf denen dieses Konzept aufbaut – die Hörner nach Lage (B0
+bis B5), Final Sting und das Halten der Hörner (R1), Snarl und Challenge –, stehen in `01-jobs.md`, Abschnitt „BST"; die
+Zielart ohne Tank und Heiler steht in `03-universal.md`, „Zielart ohne Tank und Heiler“. Ordnung der Konzepte:
+`20-concept-order.md`.
 
 **Crucible of the Unbroken: Bretter, Kämpfe, Strategien** (A532). Sein Auftrag vom 05.11.2026: „alle bretter von
 crucible researchen, analysiere, strategien entwickeln. konzept bauen. im vollen kritischen loop"; dazu sein Beispiel
@@ -26,17 +27,16 @@ beide Werkzeugquellen; sein Mitschnitt vom 04.11.2026.
   Kampf und wird vor ihm gesetzt (Wiki; seit 7.57 automatisch nur bei höchstens drei im Team).
 - *Seit 7.58* (Patchnotes vom 10.11.2026, Lodestone):
   - Beim Verlassen des Crucible stellt das Spiel die Hornbelegung von davor wieder her. Draußen setzt B5 (Konzept 01)
-    wie bisher vor dem nächsten Kampf.
+    sie vor dem nächsten Kampf.
   - Die Empfehlung des Spiels im Teamfenster behält schon gewählte Begleiter und füllt nur freie Plätze.
   - Das Teamfenster zeigt den synchronisierten und den ursprünglichen Rang und sortiert nach dem ursprünglichen. RSR
-    liest den synchronisierten (`GetSyncedRank`, `IsPetOverSyncedRank`, K7); beide Funktionen haben neue Signaturen
-    (FFXIVClientStructs 80cb4a7b7), gleiche Namen und Parameter.
+    liest den synchronisierten (`GetSyncedRank`, `IsPetOverSyncedRank`, K7).
 - Keine natürliche LP-Regeneration, für dich und die Begleiter (Wiki); deine LP bleiben von Kampf zu Kampf stehen
   (gemessen 04.11.2026). Normale Heiltränke sind gesperrt, nur Brett-Gegenstände und Essen.
-- Campsite: Du ruhst mit bis zu einem bis vier Begleitern (`XBMContentCamp.FamiliarRecoverCount`, je Lager); die Heilung
-  teilt sich nach dem Wiki zum ersten Brett „allein 90 %, mit einem je 45 %, mit zweien je 30 %", die Hauptseite sagt,
-  du heilst immer selbst. Gemessen einmal (04.11.2026, 19:44–19:47): +30 % deiner LP. Ein gefallener Begleiter wird
-  dort nicht geheilt.
+- Campsite: Du ruhst mit so vielen Begleitern, wie das Lager nimmt, je Lager einem bis vier
+  (`XBMContentCamp.FamiliarRecoverCount`); die Heilung teilt sich nach dem Wiki zum ersten Brett
+  „allein 90 %, mit einem je 45 %, mit zweien je 30 %", die Hauptseite sagt, du heilst immer selbst. Gemessen einmal
+  (04.11.2026, 19:44–19:47): +30 % deiner LP. Ein gefallener Begleiter wird dort nicht geheilt.
 - Fällst du, ist der Lauf verloren, außer eine Bestien-Lebensfeder, ein Opferring oder Sand der Zeit greift. Fällt
   ein Begleiter, fehlt er bis zum Horn der Rückkehr.
 - Vermeidbare Flächen legen dem Getroffenen meist Verwundbarkeit oder Schadensminderung auf. Hält dein Begleiter die
@@ -56,7 +56,7 @@ beide Werkzeugquellen; sein Mitschnitt vom 04.11.2026.
     verhalten dort sammelt. die ausbeute ist nicht optimal." Dazu: „bei den brettern gibt es punktebonis wenn man
     gewisse dinge macht oder sein lässt. nicht campt, nicht isst, weniger begleiter mitnimmt etc. recherchiere dazu".
     Gebaut in K15 (A689 bis A691, A695, A697) und K7 (Teamgröße A698,
-    Gattung A699); die Rate der Rest-LP ist gemessen (A800, „Am Ende des Endkampfs").
+    Gattung A699); die Punkte je Rest-LP sind gemessen (K15, „Am Ende des Endkampfs“).
   - *Was die Wertung bringt* (consolegameswiki, eorzeantavern, abgerufen 11.11.2026): Reste (faded und bright Remnants
     of Resilience) und Begleiter-EP anteilig zur Punktzahl, dazu Beastmaster-EP; neun Ränge von Apprentice bis
     Legendary, Legendary ab 17.875 Punkten auf den drei Unbroken-Brettern, ab 18.766 auf den Meisterbrettern. Die
@@ -65,17 +65,18 @@ beide Werkzeugquellen; sein Mitschnitt vom 04.11.2026.
   - *Grundpunkte* (consolegameswiki): je Gegnerfeld 250, je Elitefeld 800 (seit 7.57, vorher 625), Endgegner 1.000,
     Abschluss bis 5.000 (voll außer bei einem verlorenen Lauf), dazu die verbleibenden HP des Spielers absolut, nicht
     als Anteil.
-  - *Boni* (beide Quellen gleich, wo nicht anders vermerkt; die Spieldaten `XBMContent.BonusPoints` bestätigen jeden Wert
-    und entscheiden die beiden Abweichungen: Völlerei 1.500, Universalgenie 150/300/450; Wettrüsten, Sammelleidenschaft,
-    Völlerei, Talerregen und Universalgenie vergibt Brett 1 nicht, A695): kein Begleiter gefallen 1.000 (sonst je nach Zahl der
-    Gefallenen 750, 500, 250); Team aus 6–7 Begleitern 1.250, aus 4–5 2.500, aus 1–3 4.250; Spieler am Ende bei voller
-    HP 250; alle Begleiter am Ende bei voller HP 1.000; keine Verwundbarkeit oder Schadensminderung erlitten 1.250;
-    keine Ausrüstung erworben 750, zehn Teile gehalten 500 (nicht Brett 1); kein Gegenstand benutzt 750, zehn
-    gehalten 1.000 (nicht Brett 1); nicht gefüttert 750, mindestens 20-mal gefüttert 1.500 (nur drittes Brett und zweites
-    Meisterbrett); keine Marken ausgegeben 500, mindestens 2.000
-    gehalten 500 (nicht Brett 1); nicht gerastet 1.000 (seit 7.57, vorher 375); Team nur aus einer Gattung 750; erster,
-    zweiter, dritter Grad 4.000, 6.250, 9.000; Universality 5-, 10-, 15-mal 150, 300, 450 (nur zweites Meisterbrett). Die
-    abweichenden 750 und 250/500/750 stehen im Blatt nur in der Vorlagezeile 0, keinem Brett.
+  - *Boni* (beide Quellen gleich, wo nicht anders vermerkt; die Spieldaten `XBMContent.BonusPoints` bestätigen jeden
+    Wert und entscheiden die beiden Abweichungen: Völlerei 1.500, Universalgenie 150/300/450; Wettrüsten,
+    Sammelleidenschaft, Völlerei, Talerregen und Universalgenie vergibt Brett 1 nicht, A695): kein Begleiter gefallen
+    1.000 (sonst je nach Zahl der Gefallenen 750, 500, 250); Team aus 6–7 Begleitern 1.250, aus 4–5 2.500, aus 1–3
+    4.250; Spieler am Ende bei voller HP 250; alle Begleiter am Ende bei voller HP 1.000; keine Verwundbarkeit oder
+    Schadensminderung erlitten 1.250; keine Ausrüstung erworben 750, zehn Teile gehalten 500 (nicht Brett 1); kein
+    Gegenstand benutzt 750, zehn gehalten 1.000 (nicht Brett 1); nicht gefüttert 750, mindestens 20-mal gefüttert 1.500
+    (nur drittes Brett und zweites Meisterbrett); keine Marken ausgegeben 500, mindestens 2.000 gehalten 500 (nicht
+    Brett 1); nicht gerastet 1.000 (seit 7.57, vorher 375); Team nur aus einer Gattung 750; erster, zweiter, dritter
+    Grad 4.000, 6.250, 9.000; Universalgenie 5-, 10-, 15-mal 150, 300, 450 (nur zweites Meisterbrett). Die abweichenden
+    Werte einer Quelle (Völlerei 750, Universalgenie 250/500/750) stehen im Blatt nur in der Vorlagezeile 0, die zu
+    keinem Brett gehört (xivapi v2, `XBMContent.BonusPoints`, 18.12.2026).
   - *Was RSR davon bewegt:* Rast (K10), Futter (K10), Kauf und Schatz (K13), Gegenstände (K8), Weg (Gegner- und
     Elitefelder bringen Punkte, Schatz und Lager keine), Teamvorschlag und Hornwahl (K7, K14: Teamgröße, Gattung),
     das Überleben und die HP der Begleiter und des Spielers am Ende. Nicht: die Grade (seine Wahl beim Betreten).
@@ -124,37 +125,186 @@ Kapgeier, Baumschrat, Montisaurus (E); Erde Dodo, Golem, Riesenwurm, Baumschrat,
 Riesenwurm (E); Blitz Kobalos, Gespenst, Adaman-Taimai, Coeurl, Behemoth (D), Coeurl (E). Unterbrechen setzen Kobalos,
 Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
 
-*Strategien* (je mit Wirkung im Kampf, Abwägung, Gegenthese; Stand am Ende):
-- *K1 – Schwäche treffen.* Unter den bereiten Hörnern zählt ein Begleiter um den Zuschlag der Schwäche mehr, auf den Anteil
-  seines Schadens, dessen Quelle die Schwäche der Gegner trifft – Auto-Angriff, Dressur, Entfesseln (unten, „K1 über
-  alle Schadensquellen“). Den Zuschlag lernt RSR an
-  den eigenen Treffern je Brett (unten, „K1, Zuschlag gemessen"); bis zur ersten Messung gilt der Wert aus seinen
-  Mitschnitten, +27 % (A582). *Stärke:* der passende Begleiter steht länger draußen. *Schwäche:* ein Brett mit
-  gleich verteilten Schwächen gewinnt wenig. *Gegenthese:* Der Zuschlag ist klein, und eine Fläche auf drei Gegner zählt
-  mehr. Nicht widerlegt, aber genau das rechnet das Produkt: Ein kleiner gemessener Zuschlag ändert die Reihenfolge
-  nicht.
+*Strategien* (je: was gilt, Wirkung im Kampf, Abwägung, Gegenthesen):
+- *K1 – Schwäche treffen.* Unter den bereiten Hörnern zählt ein Begleiter um den Zuschlag der Schwäche mehr, auf den
+  Anteil seines Schadens, dessen Quelle die Schwäche der Gegner trifft – Auto-Angriff, Dressur, Entfesseln (unten,
+  „K1 über alle Schadensquellen“). Den Zuschlag lernt RSR an den eigenen Treffern je Brett; bis zur ersten Messung gilt
+  ein Rückfallwert aus seinen Mitschnitten (beides unter „K1, Zuschlag gemessen“). *Stärke:* der passende Begleiter
+  steht länger draußen. *Schwäche:* ein Brett mit gleich verteilten Schwächen gewinnt wenig. *Gegenthese:* Der Zuschlag
+  ist klein, und eine Fläche auf drei Gegner zählt mehr. Nicht widerlegt, aber genau das rechnet das Produkt: Ein
+  kleiner gemessener Zuschlag ändert die Reihenfolge nicht.
 - *K2 – Horn für spätere Gegner aufheben* (sein Vorschlag, Beispiel Seelenlose). Das Blatt nennt je Kampf alle Gegner;
   wer zu Beginn fehlt, kommt später. Trifft ein bereiter Begleiter deren Schwäche und keinen der Anwesenden, ruft RSR
-  ihn nicht im Zyklus, sondern sobald sie erscheinen, und greift sie an, bis sie fallen (die Zielart „wenigste LP" tut
-  das schon, A525). *Beleg:* Am 04.11.2026 um 19:48 kam der Raptor (Entfesseln Feuer) 8 s nach Kampfbeginn und ging
-  6 s später; sein Feuer traf die Seelenlose (Stich). Die drei feuerschwachen Sukkubi erschienen 45 s nach Beginn, alle
-  Hörner klangen ab. *Stärke:* die Gegner, die den Boss stärken oder dich zusätzlich treffen, fallen früher. *Schwäche:*
-  das gehaltene Horn ruht bis zu ihrem Erscheinen, ein Einsatz weniger im Kampf. *Gegenthese:* Die Adds fallen auch so
-  schnell (1.700 bis 2.000 LP gegen 19.600 des Bosses). Teilweise: Der Gewinn hängt am Zuschlag (K1) und an der Dauer
-  bis zum Ruf; das Halten kostet nur, solange das Horn sonst einen Einsatz hätte. Der Ruf kommt laut Blatt, solange der Hauptgegner lebt; fällt er vorher, kommt keiner mehr
-  [Schätzung: ein gefallener Gegner ruft nicht], und das gehaltene Horn hat umsonst gewartet. Gilt
-  für alle Kämpfe mit Ruf: Seelenlose, Taurus, Sirene, Ymir, Kämpfer, Strix, Progenitrix, Drakon, Durga, Medusa,
-  Flauros.
+  ihn nicht im Zyklus, sondern sobald sie erscheinen. Gehalten wird nur, solange ein anderes, nicht gehaltenes Horn
+  bereit ist; steht ein Begleiter draußen und ist kein anderes Horn bereit, kommt der gehaltene und ersetzt ihn
+  („K2, gebaut“; enger als die Falsifikation es verlangt, TODO
+  „Crucible: K2 hält ein Horn nur, solange ein anderes bereit ist“). Wen RSR dann angreift, ordnet K3 („Was gilt“).
+  *Beleg:* Am 04.11.2026 um 19:48 kam der Raptor (Entfesseln Feuer) 8 s nach Kampfbeginn und ging 6 s später; sein Feuer
+  traf die Seelenlose (Stich). Die drei feuerschwachen Sukkubi erschienen 45 s nach Beginn, alle Hörner klangen ab.
+  *Stärke:* die Gegner, die den Boss stärken oder dich zusätzlich treffen, fallen früher. *Schwäche:* das gehaltene Horn
+  ruht bis zu ihrem Erscheinen, ein Einsatz weniger im Kampf. *Gegenthese:* Die Adds fallen auch so schnell (1.700 bis
+  2.000 LP gegen 19.600 des Bosses). Teilweise: Der Gewinn hängt am Zuschlag (K1) und an der Dauer bis zum Ruf; das
+  Halten kostet nur, solange das Horn sonst einen Einsatz hätte. Der Ruf kommt laut Blatt, solange der Hauptgegner lebt;
+  fällt er vorher, kommt keiner mehr [Schätzung: ein gefallener Gegner ruft nicht], und das gehaltene Horn hat umsonst
+  gewartet. Gilt für alle Kämpfe mit Ruf: Seelenlose, Taurus, Sirene, Ymir, Kämpfer, Strix, Progenitrix, Drakon, Durga,
+  Medusa, Flauros.
 - *K3 – Wen RSR angreift: größter Nutzen für den Kampf und das Brett* (seine Vorgabe vom 05.11.2026:
-  „entscheidung, wer angegriffen werden soll nach analyse des größten nutzens für das gesamte spielfeld und darüber hinaus für das gesammte brett"; im Crucible; außerhalb dieselbe Regel ohne den Bedarf des Bretts, Konzept 03, „Zielart ohne Tank und Heiler", A537). *Gebaut* (A541, A549, A582, `EnemyDanger`): Gefahr je Sekunde aus den Treffern auf die Gruppe und auf deinen Begleiter, angekündigte Treffer, Heilungen auf andere Gegner, geteilt durch die LP, Wechsel über der Messunsicherheit; vor jeder Messung die Werte des Blatts; ein Gegner ohne eigene Messung mit einer Gefahr, die aus den gemessenen geschätzt ist; der Zuschlag der Schwäche auf die Zeit bis zum Fall. *Offen* (TODO, „Zielart nach Gefahr: Wiederbeleber, Schwäche und Gleichstand der Flächen widersprüchlich beschrieben“): Konzept 03 („Zielart ohne Tank und Heiler“) teilt die Gefahr durch die LP und gibt einem Wiederbeleber keinen Zuschlag; *Gefahr* und *Zeit bis zum Fall* unten rechnen beides ein. Geprüft und verworfen (A660): Schaden an Begleitern nach ihrem Bedarf über das Brett gewichten – die Gefahr eines Gegners ist, was er austeilt, gleich wen es trifft; wer es nimmt, entscheidet K9 nach den LP und K11 nach dem Bedarf. Eine Umrechnung zwischen deinen LP und denen eines Begleiters gibt keine Quelle her, und unter Zähnefletschen trifft jeder Gegner denselben, die Reihenfolge änderte sich nicht. Stärkung anderer: Auf Brett 1 soll K4 die Fanaticism der Sukkubus-Magierin (Aktion 46928) unterbrechen, und A582 stellt sie nach dem Blatt vorn; die Größe einer Stärkung nennt kein Blatt. Eine Unterbrechung ist in keinem seiner Läufe belegt: In allen drei Fällen vom 07.11.2026 stoppte ihr Tod den Cast (16:13:12 nach 351 Schaden auf 37 LP; 18:11:50 und 18:46:09 ebenso, „Sonde" in K4, A665). *Was gilt:* Zuerst fällt der Gegner mit der größten Gefahr je Sekunde bis zu seinem Fall: seine Gefahr je Sekunde geteilt durch die Zeit, bis er fällt. Diese Reihenfolge macht die Summe des Schadens über den Kampf am kleinsten (Regel von Smith, Ablaufplanung); „wenigste LP zuerst" ist ihr Sonderfall bei gleicher Gefahr aller Gegner und gleichem Schaden von dir auf jedem (keine Schwäche). *Gefahr:* sein Schaden an dir und an deinen Begleitern in LP je Sekunde, gleich wen er trifft (`EnemyDanger`; die Gewichtung nach dem Bedarf über das Brett ist verworfen, A660); dazu, was er für andere tut: geheilte LP (Blütenkaktor, Biloko, Kupoheiler), die LP eines zurückgeholten Gegners (Raise der Lamia), der Mehrschaden der Gestärkten (Sukkubus-Magierin, Jüngerer Taurus, Melomog), die Wirkung beim Erreichen des Verbündeten (Irrlichter, die zum Oger laufen). *Zeit bis zum Fall:* seine LP durch deinen Schaden auf ihm, mit dem Zuschlag seiner Schwäche (K1). *Start und Nachsteuern:* vor der ersten Messung die Werte des Blatts (Stärke, Intelligenz, Konstitution, Aktionen), dann der gemessene Schaden je Gegner und Sekunde (`hit you` je Quelle, Treffer auf Begleiter) und die korrigierte Restzeit. *Gemessen (Endkampf von Brett 1, 05.11.2026):* Unter Zähnefletschen stand die Seelenlose nach 55 s mit einem gemessenen Treffer unter 1 LP je Sekunde, solange die Treffer auf den Begleiter nicht zählten. Ohne Schätzung für Ungemessene sprang das Ziel 3 s nach dem Erscheinen der Sukkubus-Magierin (2.020 LP; laut Blatt stärkt sie die anderen) zurück auf die Seelenlose (10.409 LP); mit dem Blatt (Seelenlose 5, Magierin 2) steht die Magierin mit 40 % der Gefahr der Seelenlose bei einem Fünftel ihrer LP vorn (Konzept 03, „Zielart ohne Tank und Heiler“, *Ungemessene Gegner*). *Im Kampf:* Atomos-Kampf mit acht Gegnern: Pudding, Creme und Fran (Fire III, Water III, Thunder III) vor den Gremlins, auch wenn ein Gremlin weniger LP hat; Medusa-Kampf: die Lamia, sobald sie Raise wirkt; Oger-Kampf: die Irrlichter, bevor sie den Oger erreichen. *Gegenthese 1:* Zu Kampfbeginn fehlen Messungen. Widerlegt: Das Blatt gibt Werte je Gegner, die Messung ersetzt sie nach den ersten Treffern. *Gegenthese 2:* Zielwechsel kosten Laufwege und Rhythmus. Teilweise: Gewechselt wird nur, wenn die neue Reihenfolge den Unterschied über die Messunsicherheit hinaus zeigt; die Ausweichbewegung bleibt bei BossModReborn. *Gegenthese 3:* Endet ein Kampf mit dem Fall des Hauptgegners, wäre er zuerst richtig. Gemessen an seinen Mitschnitten vom 02., 06. und 14.12.2026: Wer von Beginn an kämpft, kämpft nach dem Fall des Hauptgegners weiter, und der Kampf endet erst mit seinem eigenen Fall – das Ältere Taurus-Ebenbild fiel 3,6 s nach dem Jüngeren, Töffelchen 33 und 38 s nach Losfrox Tintenklecks (02.12.), das Sahagin-Ebenbild 35 und 5 s nach dem Ymir-Ebenbild (06. und 14.12.; am 14.12. wirkte es danach noch Aqua auf den Begleiter). Wen der Hauptgegner im Kampf ruft oder erweckt, der verschwindet dagegen mit ihm, mit seinen LP: drei Knochen-Bischöfe mit 1.553 von 1.553 LP 0,4 s nach dem letzten Treffer auf das Kavaliers-Ebenbild (06.12.), ein erweckter Zombie mit 877 von 1.344 LP mit dem Leerenmagus (02.12.), die Schattenmilben mit vollen LP am Kampfende (11.11.2026, A724). Für die von Beginn an Kämpfenden trägt die Regel von Smith also; für die Gerufenen nicht ganz, denn ihr Schaden endet mit dem früheren aus ihrem eigenen Fall und dem des Hauptgegners. *Offen, mit Preis* (TODO, „Crucible: Gerufene enden mit dem Hauptgegner“): Konstruktion: Der Hauptgegner zählt mit seiner Gefahr und der aller Gerufenen, die noch leben, weil sein Fall auch ihren Schaden beendet; die Gerufenen zählen wie bisher. Für einen Gerufenen ist das genau die Reihenfolge mit dem kleinsten Schaden bis zum Kampfende: Er fällt zuerst, wenn seine Gefahr mal der Zeit bis zum Fall des Hauptgegners größer ist als die Summe beider Gefahren mal seiner eigenen Zeit bis zum Fall; für mehrere Gerufene [Schätzung: eine Näherung]. Im Kampf: Hat die Seelenlose beim Ruf nur noch wenige Sekunden, fällt sie vor den Sukkubi und nimmt sie mit. Preis: Als gerufen gilt, wer erst im Kampf erscheint; ein von Beginn an Kämpfender, der spät ins Bild kommt, zählte fälschlich dazu [Schätzung: selten]. *Gegenthese 4 (sein Grund zu A525, „weniger gegner machen weniger schaden"):* trägt die Regel – sie rechnet genau diesen Schaden, statt ihn über die LP zu schätzen. *Gegner, die zu einem Verbündeten laufen* (A660; sein Hinweis vom 07.11.2026: „die irrlichter kommen von aussen aus vier richtungen und fliegen auf den mittigen oger zu. wenn sie ihn erreichen, entsteht schaden beim spieler. also muss der spieler zu den irrlichtern rennen. oder es muss ein aoe (falls vorhanden) gezündet werden, der alle irrlichter zusammen trifft, wenn sie gerade nah genug beieinander sind, aber noch weit genug weg vom oger"). *Im Kampf:* Der Oger von Brett 1 wird nach 52 bis 55 s unangreifbar (Burning Ward, 46918, Status 4175; BossModReborn 27be422, Daedalus 2644cbe, Werkzeugquellen); je Welle kommen sechs Irrlicht-Ebenbilder (171 LP) und zwei Riesen- Irrlicht-Ebenbilder (1575 LP) aus vier Richtungen zur Mitte und explodieren dort (Verbrannte Erde, 46919 und 49728, 60 y) – Schaden und Verwundbarkeit + bei dem, den sie treffen (Daedalus: in 17 Kämpfen bekam der Begleiter unter Deckung 14 von 15 Stapeln, ohne Deckung der Spieler 13 von 14; 14 Tode in 17 Kämpfen). Gemessen an seinen Läufen vom 05., 06. und 07.11.2026: Ankunft 9 bis 25 s nach dem Erscheinen; in fünf Oger-Kämpfen starb kein Irrlicht. Am 07.11. sprang RSRs Ziel 30 s lang zwischen ihnen (Spur 16:03:25 bis 16:03:55), jedes traf es einmal, und der Oger stand währenddessen unangreifbar bei 4532 LP. *Was gilt:* Ein Gegner läuft zu einem anderen Gegner, wenn er mit euch im Kampf steht (er hat ein Ziel seiner Feindseligkeit), keinen von euch ansieht und dem Hauptgegner näher kommt – um mehr als seine eigene Größe, und länger als einen GCD so beobachtet. Das Blickziel trennt ihn vom gewöhnlichen Angreifer, der auf dich zuläuft, während du am Hauptgegner stehst: Wer einen von euch angreift, sieht ihn an, sobald er losläuft; wer einem Skript folgt, sieht keinen von euch an. Gemessen an seinem Mitschnitt vom 11.11.2026: alle 24 Irrlichter aus drei Oger-Kämpfen ohne Blickziel, vom Erscheinen an mit dir oder dem deckenden Begleiter als Ziel der Feindseligkeit; alle 17 Gegnerarten, die an dem Tag im Crucible auf jemanden zuliefen und ihn angriffen, mit Blickziel spätestens eine Abfrage (unter 1 s) nach dem ersten Schritt, die Schattenmilben 5 s davor (`Character.LookAt`, FFXIVClientStructs 80cb4a7; im Mitschnitt das Feld PCTargetID, OverlayPlugin 43afdd5; Werkzeugquellen). Wer einmal einen von euch angesehen hat, gilt für den Rest des Kampfs als Angreifer. Der Hauptgegner ist der mit den meisten LP, der in diesem Kampf angreifbar war; er bleibt es, solange er lebt, auch unanvisierbar – der Oger steht unter Burning Ward unanvisierbar in der Mitte, und nur die Irrlichter sind anvisierbar. Wechselt der Hauptgegner, beginnt die Messung neu. Die Ankunft: verbleibender Weg geteilt durch die Annäherung der letzten ein bis zwei GCD – nicht seit dem Erscheinen, denn ein Irrlicht steht erst rund 2 s und läuft dann mit 1 y je Sekunde, und der Schnitt seit dem Erscheinen meldete die Ankunft rund 0,3 s zu spät. Wo der Weg endet und was dort geschieht, zeigt die erste Aktion eines Laufenden: ihr Abstand zum Hauptgegner gilt für seine Art (Irrlichter am 11.11.2026: viermal 3,83 bis 3,85 y von der Mitte, die Trefferkreise berührten sich erst bei 2,88 y), und sie zeigt, ob die Ankunft einen von euch trifft – dich, ein Gruppenmitglied oder deinen Begleiter unter Deckung. Gelernt je Gegnerart, solange du im Gebiet bleibst. Damit: (1) Unter gleich dringlichen Gegnern – gleiche Gefahr je LP, wie sechs gleiche Irrlichter – kommt der dir nächste zuerst, denn Laufweg ist verlorener Schaden; bei laufenden Gegnern holt so jeder Schlag einen, der dir entgegenkommt, statt dich zu einem zu schicken, der vorher ankommt. (2) Steht die erste Ankunft binnen der Zeit bevor, die Zähnefletschen braucht, bis die Deckung steht (ein GCD), und deckt dich der Begleiter nicht, kommt Zähnefletschen, sofern K9 es nicht verbietet (der Begleiter fiele; ab Werk nur, wenn kein anderes Horn bereit ist, K9, „Was gilt“, 1): Die Explosion und ihre Verwundbarkeit treffen dann ihn, nicht dich. Ist der Ankunftsabstand der Art noch nicht gelernt, kommt Zähnefletschen, sobald der Gegner als laufend erkannt ist: Wie nah er heran muss, weiß bis zur ersten Ankunft niemand, und die Deckung hält 45 s, länger als der Marsch beider Wellen (Ankunft bis 25 s nach dem Erscheinen, die zweite Welle 16 s nach der ersten). Eine Art, deren Ankunft keinen von euch traf, löst kein Zähnefletschen mehr aus – das Pheromon der Manticore etwa schwebt 14 s und zerplatzt dann für sich (Sphärensplitterung, 15:22:26); trifft eine spätere Ankunft doch, gilt die Art wieder als treffend und bleibt es. (3) Flächen: Die vorhandenen Regeln zählen die laufenden Gegner wie alle; aus vier Richtungen liegen sie erst nahe der Mitte beisammen, und dorthin führt (1). *Nicht gebaut, mit Grund:* eine Fläche zurückhalten, bis mehr Irrlichter in Reichweite kommen – wie viele noch kommen und wann, sagt die Annäherung je Gegner nur für die schon sichtbaren, und eine gehaltene Fläche, die keinen weiteren trifft, kostet ihren Einsatz; die Flächenregeln feuern ab zwei in Reichweite. *Gegenthese 1:* Der Nächste ist bald angekommen, und der Schlag ist verloren. Teilweise widerlegt: Er kommt dir entgegen und ist in Reichweite, ein Irrlicht fällt in einem Schlag (171 LP); ein Riesen-Irrlicht braucht mehrere, und kommt es vorher an, war jeder andere Weg länger. *Gegenthese 2:* Zähnefletschen schickt den Begleiter in die Explosion. Gewollt: Seine LP sind ein Horn, deine der Lauf (K11), und K9 verbietet es, wenn ihn der nächste Verlust fällen würde. *Gegenthese 3:* Das Blickziel fehlt auch einem Angreifer einen Augenblick lang. Deshalb zählt ein Gegner erst nach einem GCD ohne Blickziel als laufend; die Irrlichter marschieren 19 s. *Gegenthese 4:* Ein laufender Gegner, dessen Ankunft nur dem Hauptgegner nützt, löst beim ersten Mal Zähnefletschen aus – die Käfer des Administrators auf Brett 4 stärken und heilen ihn (BossModReborn 2087153c2, `AdministratorPiece`: Aktion 48734 auf den Administrator, Damage Up und Rehabilitation). Preis: einmal je Art und Besuch hält der Begleiter ein Fenster lang statt dir; danach nicht mehr. Ob die Käfer ein Ziel der Feindseligkeit tragen, ist nicht gemessen (kein Mitschnitt von Brett 4); ohne eines erkennt RSR sie nicht als laufend, und Zähnefletschen bleibt aus, was dort stimmt. *Ausgeliefert, und nichts ändert sich?* Wenn du selbst woanders stehst (RSR bewegt dich nicht), kein Begleiter draußen ist oder, ab Werk, ein anderes Horn bereit ist (K9, „Was gilt“, 1). *Warum das Blickziel nötig ist (11.11.2026):* In Kampf 4 (Schattenmilben), Kampf 8 (Ahrimane) und Kampf 10 (Zombie) kamen gewöhnliche Angreifer dem Hauptgegner näher, weil du an ihm standst; ohne das Blickziel sähen sie aus wie Irrlichter, und Zähnefletschen käme ohne Anlass (viermal an dem Tag). Ein Verschwinden ohne Tod ist keine Ankunft: Mit dem Fall des Hauptgegners verschwinden die Gegner, die er gerufen hat, mit ihren LP (Gegenthese 3 zur Reihenfolge nach Smith). In den drei Oger-Kämpfen des Tages stand die Deckung bei allen vier Explosionen schon durch K9 (A724; `approach_model.py` spielt Irrlichter, Milben, Ahrimane und Zombie gegen die Erkennung). *Falsifikation:* Kein Unterschied zu „wenigste LP"? Im Atomos-, Medusa- und Oger-Kampf doch. Option falsch? Eine verrauschte Messung ließe das Ziel springen – der Wechsel verlangt einen Unterschied über ihrer Unsicherheit. Nichts ändert sich? Im Crucible tritt diese Reihenfolge an die Stelle der Zielart aus A525 (`EnemyDanger`); die Spur nennt jeden Wechsel mit Grund. *Verhängnis des Taurus (A683; sein Lauf vom 08.11.2026):* Tödlicher Strahl (Mortal Ray, 48143) trifft alle und legt Verhängnis (5421) für 25 s; das Blatt führt es (`XBMBattleDetailAction` Zeile 38 am Taurus-Ebenbild, Kampfzeile 8). Belegt geheilt wird es nur durch Stehen auf einer der vier Kacheln um die Mitte, die in vier Schritten zu je 2 s auflädt (BMR 27be422 `TaurusPiece.Doom`: „Cleanse Doom!", Zielzonen für die KI; Werkzeugquelle). Am 08.11.2026 kam es dreimal: zweimal geheilt oder mit dem Kampf beendet, einmal abgelaufen – um 19:01:12 standest du 0,5 s vor Ablauf auf der Kachel, um 19:01:14 der Tod. Am 28.11.2026 lief es zweimal ab, beide Male der Tod (A989). Seit A990 führt BossMods Bewegungsmodul ihn zur Kachel, solange das Verhängnis läuft (Konzept 03, „Tödlicher Zähler“); ohne BossMod oder mit seiner KI wie bisher. Seine Deckung ist Soulreaper's Armor („Doom Resistance +100%", XBMItem 29) aus Laden oder Schatz (K10, Regel 2); der Laden davor empfahl keine. Ob er sie anbot, zeigte die Spur nicht; seit A683 nennt die Ladenzeile jedes Angebot. Ob Beast Remedy Kit („Automatically cures the next status ailment") Verhängnis heilt und ob Ultrasonics („Removes a single detrimental effect from all nearby party members“, 44972) es entfernt, ist unbelegt; beide zählen dafür nicht. *Gegner, die erst später schaden (A674; Quelle A667):* Auf Brett 2 setzt der Taurus mit Ray of Ignorance eine Aetheric Charge auf dich, die in Ringen von 6, 12 und 18 Yalm platzt, hohen Magieschaden macht und Damage Down legt (BMR 27be422 `TaurusPiece.AethericCharge`, CrucibleSux-Recherche 12; Tekz' Modul reiht sie hinter die Ahrimane, deren Blick Verhängnis legt und die sich selbst sprengen). Die Charge wirkt ihre Platzer selbst (48146–48148, je 1,5 s Wirkzeit; BMR 27be422), zwölf im Abstand von 3,07 s, je vier auf 6, 12 und 18 Yalm (Tekz `AethericChargeBursts`); sie ist angreifbar (Tekz-Vorrang 3). Ihre Treffer zählen damit bei ihr selbst. Bis zum ersten Platzen hat sie nicht getroffen und zählt in K3 wie jeder Ungemessene das Mittel der übrigen. *Was gilt:* Ein ungemessener Gegner zählt zuerst mit der gemessenen Gefahr seiner Art in diesem Gebiet (Konzept 03, „Ungemessene Gegner", A674) – die zweite Charge eines Kampfs, und jede in einem späteren Kampf desselben Bretts, steht damit von ihrem Erscheinen an mit der Gefahr der ersten. Die erste zählt bis dahin mit dem Mittel des Kampfs, nach dem Blatt gewichtet (A582), und mit ihrem Wirken, sobald sie es ankündigt. *Die Sanduhr des Todes beim Königs-Ahriman-Ebenbild* (Zweites Meisterbrett, Elite 4, Zug 13 rechts) schadet erst mit ihrem Fall; Regel und Quellen: K12, „Königs-Ahriman-Ebenbild". *Gegenthesen A674:* (1) Eine Art schadet je Kampf anders. Widerlegt: Gezählt wird ihre Gefahr je Sekunde bis zum Fall, über ihre ganze Lebenszeit – genau die Größe, nach der K3 reiht –, und die eigene Messung ersetzt sie mit dem ersten Treffer; ein anderes Brett ist ein anderes Gebiet. (2) Ein gefallener Gegner verdünnte seine Art über die Zeit nach seinem Tod. Beseitigt: Seine Zeit endet, wo er zuletzt in der Gegnerliste stand oder traf. (3) Unsichtbare Helfer mit dem Namen des Bosses machten die Art des Bosses zur Summe von Einzeltreffern über je einen GCD. Beseitigt: Es zählen nur Gegner, die in der Gegnerliste standen.
-- *K4 – Unterbrechen* (A583). Unterbrochen wird über Borrow: Bei einem Seelen-Begleiter wird Bestienmodus zu Soul Crush,
-  „Interrupts the use of a target's action", bei Erfolg 1.000 statt 300 Potenz und 100 TP (Wirktext 44902, xivapi v2).
-  Seelen-Begleiter sind die fünf, die `XBMPet.InflictsInterrupt` markiert: Kobalos, Dullahan, Golem, Spriggan, Eisgolem
-  (ffxiv-datamining `XBMPet.csv`, 05.11.2026); eorzeantavern (Dullahan) und icy-veins (Spriggan, Golem, Eisgolem) nennen
-  Soul Crush als den Unterbrecher des Bretts (05.11.2026, Gemeinschaftsquellen). Ihre Dressuren und Entfesseln
-  unterbrechen nicht; ihre Texte schweigen dazu (A557).
-  - *Gebaut:* Soul Crush geht zuerst auf einen Gegner, dessen Zauber das Spiel als unterbrechbar meldet, sonst wie bisher
-    (W4, A486).
+  „entscheidung, wer angegriffen werden soll nach analyse des größten nutzens für das gesamte spielfeld und darüber hinaus für das gesammte brett";
+  im Crucible; außerhalb dieselbe Regel ohne den Bedarf des Bretts, Konzept 03, „Zielart ohne Tank und Heiler", A537).
+  *Was gilt:* Zuerst fällt der Gegner mit der größten Gefahr je Sekunde bis zu seinem Fall: seine Gefahr je Sekunde
+  geteilt durch die Zeit, bis er fällt. Diese Reihenfolge macht die Summe des Schadens über den Kampf am kleinsten
+  (Regel von Smith, Ablaufplanung); „wenigste LP zuerst" ist ihr Sonderfall bei gleicher Gefahr aller Gegner und
+  gleichem Schaden von dir auf jedem (keine Schwäche). *Gefahr:* sein Schaden an dir und an deinen Begleitern in LP je
+  Sekunde, gleich wen er trifft (`EnemyDanger`; die Gewichtung nach dem Bedarf über das Brett ist verworfen, A660);
+  dazu, was er für andere tut: geheilte LP (Blütenkaktor, Biloko, Kupoheiler), die LP eines zurückgeholten Gegners
+  (Raise der Lamia), der Mehrschaden der Gestärkten (Sukkubus-Magierin, Jüngerer Taurus, Melomog), die Wirkung beim
+  Erreichen des Verbündeten (Irrlichter, die zum Oger laufen). *Zeit bis zum Fall:* seine LP durch deinen Schaden auf
+  ihm, mit dem Zuschlag seiner Schwäche (K1). *Start und Nachsteuern:* vor der ersten Messung die Werte des Blatts
+  (Stärke, Intelligenz, Konstitution, Aktionen), dann der gemessene Schaden je Gegner und Sekunde (`hit you` je Quelle,
+  Treffer auf Begleiter) und die korrigierte Restzeit. *Gebaut* (A541, A549, A582, `EnemyDanger`): Gefahr je Sekunde aus
+  den Treffern auf die Gruppe und auf deinen Begleiter, angekündigte Treffer, Heilungen auf andere Gegner, geteilt durch
+  die LP, Wechsel über der Messunsicherheit; vor jeder Messung die Werte des Blatts; ein Gegner ohne eigene Messung mit
+  einer Gefahr, die aus den gemessenen geschätzt ist; der Zuschlag der Schwäche auf die Zeit bis zum Fall. *Offen*
+  (TODO, „Zielart nach Gefahr: Wiederbeleber, Schwäche und Gleichstand der Flächen widersprüchlich beschrieben“):
+  Konzept 03 („Zielart ohne Tank und Heiler“) teilt die Gefahr durch die LP und gibt einem Wiederbeleber keinen
+  Zuschlag; *Gefahr* und *Zeit bis zum Fall* unten rechnen beides ein. Geprüft und verworfen (A660): Schaden an
+  Begleitern nach ihrem Bedarf über das Brett gewichten – die Gefahr eines Gegners ist, was er austeilt, gleich wen es
+  trifft; wer es nimmt, entscheidet K9 nach den LP und K11 nach dem Bedarf. Eine Umrechnung zwischen deinen LP und denen
+  eines Begleiters gibt keine Quelle her, und unter Zähnefletschen trifft jeder Gegner denselben, die Reihenfolge
+  änderte sich nicht. Stärkung anderer: Auf Brett 1 soll K4 die Fanaticism der Sukkubus-Magierin (Aktion 46928)
+  unterbrechen, und A582 stellt sie nach dem Blatt vorn; die Größe einer Stärkung nennt kein Blatt. Eine Unterbrechung
+  ist in keinem seiner Läufe belegt: In allen drei Fällen vom 07.11.2026 stoppte ihr Tod den Cast (16:13:12 nach 351
+  Schaden auf 37 LP; 18:11:50 und 18:46:09 ebenso, „Sonde" in K4, A665). *Gemessen (Endkampf von Brett 1, 05.11.2026):*
+  Unter Zähnefletschen stand die Seelenlose nach 55 s mit einem gemessenen Treffer unter 1 LP je Sekunde, solange die
+  Treffer auf den Begleiter nicht zählten. Ohne Schätzung für Ungemessene sprang das Ziel 3 s nach dem Erscheinen der
+  Sukkubus-Magierin (2.020 LP; laut Blatt stärkt sie die anderen) zurück auf die Seelenlose (10.409 LP); mit dem Blatt
+  (Seelenlose 5, Magierin 2) steht die Magierin mit 40 % der Gefahr der Seelenlose bei einem Fünftel ihrer LP vorn
+  (Konzept 03, „Zielart ohne Tank und Heiler“, *Ungemessene Gegner*). *Im Kampf:* Atomos-Kampf mit acht Gegnern:
+  Pudding, Creme und Fran (Fire III, Water III, Thunder III) vor den Gremlins, auch wenn ein Gremlin weniger LP hat;
+  Medusa-Kampf: die Lamia, sobald sie Raise wirkt; Oger-Kampf: die Irrlichter, bevor sie den Oger erreichen. *Gegenthese
+  1:* Zu Kampfbeginn fehlen Messungen. Widerlegt: Das Blatt gibt Werte je Gegner, die Messung ersetzt sie nach den
+  ersten Treffern. *Gegenthese 2:* Zielwechsel kosten Laufwege und Rhythmus. Teilweise: Gewechselt wird nur, wenn die
+  neue Reihenfolge den Unterschied über die Messunsicherheit hinaus zeigt; die Ausweichbewegung bleibt bei
+  BossModReborn. *Gegenthese 3:* Endet ein Kampf mit dem Fall des Hauptgegners, wäre er zuerst richtig. Gemessen an
+  seinen Mitschnitten vom 02., 06. und 14.12.2026: Wer von Beginn an kämpft, kämpft nach dem Fall des Hauptgegners
+  weiter, und der Kampf endet erst mit seinem eigenen Fall – das Ältere Taurus-Ebenbild fiel 3,6 s nach dem Jüngeren,
+  Töffelchen 33 und 38 s nach Losfrox Tintenklecks (02.12.), das Sahagin-Ebenbild 35 und 5 s nach dem Ymir-Ebenbild (06.
+  und 14.12.; am 14.12. wirkte es danach noch Aqua auf den Begleiter). Wen der Hauptgegner im Kampf ruft oder erweckt,
+  der verschwindet dagegen mit ihm, mit seinen LP: drei Knochen-Bischöfe mit 1.553 von 1.553 LP 0,4 s nach dem letzten
+  Treffer auf das Kavaliers-Ebenbild (06.12.), ein erweckter Zombie mit 877 von 1.344 LP mit dem Leerenmagus (02.12.),
+  die Schattenmilben mit vollen LP am Kampfende (11.11.2026, A724). Für die von Beginn an Kämpfenden trägt die Regel von
+  Smith also; für die Gerufenen nicht ganz, denn ihr Schaden endet mit dem früheren aus ihrem eigenen Fall und dem des
+  Hauptgegners. *Offen, mit Preis* (TODO, „Crucible: Gerufene enden mit dem Hauptgegner“): Konstruktion: Der Hauptgegner
+  zählt mit seiner Gefahr und der aller Gerufenen, die noch leben, weil sein Fall auch ihren Schaden beendet; die
+  Gerufenen zählen unverändert. Für einen Gerufenen ist das genau die Reihenfolge mit dem kleinsten Schaden bis zum
+  Kampfende: Er fällt zuerst, wenn seine Gefahr mal der Zeit bis zum Fall des Hauptgegners größer ist als die Summe
+  beider Gefahren mal seiner eigenen Zeit bis zum Fall; für mehrere Gerufene [Schätzung: eine Näherung]. Im Kampf: Hat
+  die Seelenlose beim Ruf nur noch wenige Sekunden, fällt sie vor den Sukkubi und nimmt sie mit. Preis: Als gerufen
+  gilt, wer erst im Kampf erscheint; ein von Beginn an Kämpfender, der spät ins Bild kommt, zählte fälschlich dazu
+  [Schätzung: selten]. *Gegenthese 4 (sein Grund zu A525, „weniger gegner machen weniger schaden"):* trägt die Regel –
+  sie rechnet genau diesen Schaden, statt ihn über die LP zu schätzen. *Gegner, die zu einem Verbündeten laufen* (A660;
+  sein Hinweis vom 07.11.2026:
+  „die irrlichter kommen von aussen aus vier richtungen und fliegen auf den mittigen oger zu. wenn sie ihn erreichen, entsteht schaden beim spieler. also muss der spieler zu den irrlichtern rennen. oder es muss ein aoe (falls vorhanden) gezündet werden, der alle irrlichter zusammen trifft, wenn sie gerade nah genug beieinander sind, aber noch weit genug weg vom oger").
+  *Im Kampf:* Der Oger von Brett 1 wird nach 52 bis 55 s unangreifbar (Burning Ward, 46918, Status 4175; BossModReborn
+  27be422, Daedalus 2644cbe, Werkzeugquellen); je Welle kommen sechs Irrlicht-Ebenbilder (171 LP) und zwei Riesen-
+  Irrlicht-Ebenbilder (1575 LP) aus vier Richtungen zur Mitte und explodieren dort (Verbrannte Erde, 46919 und 49728,
+  60 y) – Schaden und Verwundbarkeit + bei dem, den sie treffen (Daedalus: in 17 Kämpfen bekam der Begleiter unter
+  Deckung 14 von 15 Stapeln, ohne Deckung der Spieler 13 von 14; 14 Tode in 17 Kämpfen). Gemessen an seinen Läufen vom
+  05., 06. und 07.11.2026: Ankunft 9 bis 25 s nach dem Erscheinen; in fünf Oger-Kämpfen starb kein Irrlicht. Am 07.11.
+  sprang RSRs Ziel 30 s lang zwischen ihnen (Spur 16:03:25 bis 16:03:55), jedes traf es einmal, und der Oger stand
+  währenddessen unangreifbar bei 4532 LP. *Was gilt:* Ein Gegner läuft zu einem anderen Gegner, wenn er mit euch im
+  Kampf steht (er hat ein Ziel seiner Feindseligkeit), keinen von euch ansieht und dem Hauptgegner näher kommt – um mehr
+  als seine eigene Größe, und länger als einen GCD so beobachtet. Das Blickziel trennt ihn vom gewöhnlichen Angreifer,
+  der auf dich zuläuft, während du am Hauptgegner stehst: Wer einen von euch angreift, sieht ihn an, sobald er losläuft;
+  wer einem Skript folgt, sieht keinen von euch an. Gemessen an seinem Mitschnitt vom 11.11.2026: alle 24 Irrlichter aus
+  drei Oger-Kämpfen ohne Blickziel, vom Erscheinen an mit dir oder dem deckenden Begleiter als Ziel der Feindseligkeit;
+  alle 17 Gegnerarten, die an dem Tag im Crucible auf jemanden zuliefen und ihn angriffen, mit Blickziel spätestens eine
+  Abfrage (unter 1 s) nach dem ersten Schritt, die Schattenmilben 5 s davor (`Character.LookAt`, FFXIVClientStructs
+  80cb4a7; im Mitschnitt das Feld PCTargetID, OverlayPlugin 43afdd5; Werkzeugquellen). Wer einmal einen von euch
+  angesehen hat, gilt für den Rest des Kampfs als Angreifer. Der Hauptgegner ist der mit den meisten LP, der in diesem
+  Kampf angreifbar war; er bleibt es, solange er lebt, auch unanvisierbar – der Oger steht unter Burning Ward
+  unanvisierbar in der Mitte, und nur die Irrlichter sind anvisierbar. Wechselt der Hauptgegner, beginnt die Messung
+  neu. Die Ankunft: verbleibender Weg geteilt durch die Annäherung der letzten ein bis zwei GCD – nicht seit dem
+  Erscheinen, denn ein Irrlicht steht erst rund 2 s und läuft dann mit 1 y je Sekunde, und der Schnitt seit dem
+  Erscheinen meldete die Ankunft rund 0,3 s zu spät. Wo der Weg endet und was dort geschieht, zeigt die erste Aktion
+  eines Laufenden: ihr Abstand zum Hauptgegner gilt für seine Art (Irrlichter am 11.11.2026: viermal 3,83 bis 3,85 y von
+  der Mitte, die Trefferkreise berührten sich erst bei 2,88 y), und sie zeigt, ob die Ankunft einen von euch trifft –
+  dich, ein Gruppenmitglied oder deinen Begleiter unter Deckung. Gelernt je Gegnerart, solange du im Gebiet bleibst.
+  Damit: (1) Unter gleich dringlichen Gegnern – gleiche Gefahr je LP, wie sechs gleiche Irrlichter – kommt der dir
+  nächste zuerst, denn Laufweg ist verlorener Schaden; bei laufenden Gegnern holt so jeder Schlag einen, der dir
+  entgegenkommt, statt dich zu einem zu schicken, der vorher ankommt. (2) Steht die erste Ankunft binnen der Zeit bevor,
+  die Zähnefletschen braucht, bis die Deckung steht (ein GCD), und deckt dich der Begleiter nicht, kommt Zähnefletschen
+  (K9, „Was gilt“, 3), sofern K9 es nicht sperrt: nicht, wenn den Begleiter sein Verlust im Fenster fällen würde und du
+  deins über der Untergrenze hältst (2); ab Werk nur, wenn kein anderes Horn bereit ist (1); nicht auf einen knappen
+  Endkampf-Heiler vor dem Endkampf („Vorrang von K11 Stufe 2“): Die Explosion und ihre Verwundbarkeit treffen dann ihn,
+  nicht dich. Ist der Ankunftsabstand der Art noch nicht gelernt, kommt Zähnefletschen, sobald der Gegner als laufend
+  erkannt ist: Wie nah er heran muss, weiß bis zur ersten Ankunft niemand, und die Deckung hält 45 s, länger als der
+  Marsch beider Wellen (Ankunft bis 25 s nach dem Erscheinen, die zweite Welle 16 s nach der ersten). Eine Art, deren
+  Ankunft keinen von euch traf, löst kein Zähnefletschen mehr aus – das Pheromon der Manticore etwa schwebt 14 s und
+  zerplatzt dann für sich (Sphärensplitterung, 15:22:26); trifft eine spätere Ankunft doch, gilt die Art wieder als
+  treffend und bleibt es. (3) Flächen: Die vorhandenen Regeln zählen die laufenden Gegner wie alle; aus vier Richtungen
+  liegen sie erst nahe der Mitte beisammen, und dorthin führt (1). *Nicht gebaut, mit Grund:* eine Fläche zurückhalten,
+  bis mehr Irrlichter in Reichweite kommen – wie viele noch kommen und wann, sagt die Annäherung je Gegner nur für die
+  schon sichtbaren, und eine gehaltene Fläche, die keinen weiteren trifft, kostet ihren Einsatz; die Flächenregeln
+  feuern ab zwei in Reichweite. *Gegenthese 1:* Der Nächste ist bald angekommen, und der Schlag ist verloren. Teilweise
+  widerlegt: Er kommt dir entgegen und ist in Reichweite, ein Irrlicht fällt in einem Schlag (171 LP); ein
+  Riesen-Irrlicht braucht mehrere, und kommt es vorher an, war jeder andere Weg länger. *Gegenthese 2:* Zähnefletschen
+  schickt den Begleiter in die Explosion. Gewollt: Seine LP sind ein Horn, deine der Lauf (K11), und K9 sperrt es, wenn
+  ihn sein Verlust im Fenster fällen würde und du deins über der Untergrenze hältst. *Gegenthese 3:* Das Blickziel fehlt
+  auch einem Angreifer einen Augenblick lang. Deshalb zählt ein Gegner erst nach einem GCD ohne Blickziel als laufend;
+  die Irrlichter marschieren 19 s. *Gegenthese 4:* Ein laufender Gegner, dessen Ankunft nur dem Hauptgegner nützt, löst
+  beim ersten Mal Zähnefletschen aus – die Käfer des Administrators auf Brett 4 stärken und heilen ihn (BossModReborn
+  2087153c2, `AdministratorPiece`: Aktion 48734 auf den Administrator, Damage Up und Rehabilitation). Preis: einmal je
+  Art und Besuch hält der Begleiter ein Fenster lang statt dir; danach nicht mehr. Ob die Käfer ein Ziel der
+  Feindseligkeit tragen, ist nicht gemessen (kein Mitschnitt von Brett 4); ohne eines erkennt RSR sie nicht als laufend,
+  und Zähnefletschen bleibt aus, was dort stimmt. *Ausgeliefert, und nichts ändert sich?* Wenn du selbst woanders stehst
+  (RSR bewegt dich nicht), kein Begleiter draußen ist, ab Werk ein anderes Horn bereit ist (K9, „Was gilt“, 1) oder der
+  Begleiter ein knapper Endkampf-Heiler vor dem Endkampf ist (K9, „Vorrang von K11 Stufe 2“). *Warum das Blickziel nötig
+  ist (11.11.2026):* In Kampf 4 (Schattenmilben), Kampf 8 (Ahrimane) und Kampf 10 (Zombie) kamen gewöhnliche Angreifer
+  dem Hauptgegner näher, weil du an ihm standst; ohne das Blickziel sähen sie aus wie Irrlichter, und Zähnefletschen
+  käme ohne Anlass (viermal an dem Tag). Ein Verschwinden ohne Tod ist keine Ankunft: Mit dem Fall des Hauptgegners
+  verschwinden die Gegner, die er gerufen hat, mit ihren LP (Gegenthese 3 zur Reihenfolge nach Smith). In den drei
+  Oger-Kämpfen des Tages stand die Deckung bei allen vier Explosionen schon durch K9 (A724; `approach_model.py` spielt
+  Irrlichter, Milben, Ahrimane und Zombie gegen die Erkennung). *Falsifikation:* Kein Unterschied zu „wenigste LP"? Im
+  Atomos-, Medusa- und Oger-Kampf doch. Option falsch? Eine verrauschte Messung ließe das Ziel springen – der Wechsel
+  verlangt einen Unterschied über ihrer Unsicherheit. Nichts ändert sich? Im Crucible tritt diese Reihenfolge an die
+  Stelle von „wenigste LP zuerst“ (Konzept 03, „Zielart ohne Tank und Heiler“; `EnemyDanger`); die Spur nennt jeden
+  Wechsel mit Grund. *Verhängnis des Taurus (A683; sein Lauf vom 08.11.2026):* Tödlicher Strahl (Mortal Ray, 48143)
+  trifft alle und legt Verhängnis (5421) für 25 s; das Blatt führt es (`XBMBattleDetailAction` Zeile 38 am
+  Taurus-Ebenbild, Kampfzeile 8). Belegt geheilt wird es nur durch Stehen auf einer der vier Kacheln um die Mitte, die
+  in vier Schritten zu je 2 s auflädt (BMR 27be422 `TaurusPiece.Doom`: „Cleanse Doom!", Zielzonen für die KI;
+  Werkzeugquelle). Am 08.11.2026 kam es dreimal: zweimal geheilt oder mit dem Kampf beendet, einmal abgelaufen – um
+  19:01:12 standest du 0,5 s vor Ablauf auf der Kachel, um 19:01:14 der Tod. Am 28.11.2026 lief es zweimal ab, beide
+  Male der Tod (A989). Zur Kachel führt dich BossMods Bewegungsmodul, solange das Verhängnis läuft (A990); wann das
+  greift und wann nicht, steht in Konzept 03, „Tödlicher Zähler: BossMod führt dich zur Heilung“. Seine Deckung ist
+  Soulreaper's Armor („Doom Resistance +100%", XBMItem 29) aus Laden oder Schatz (K10, Regel 2); der Laden davor empfahl
+  keine. Ob er sie anbot, zeigte die Spur an dem Tag nicht; die Ladenzeile nennt jedes Angebot (A683). Ob Beast Remedy
+  Kit („Automatically cures the next status ailment") Verhängnis heilt und ob Ultrasonics
+  („Removes a single detrimental effect from all nearby party members“, 44972) es entfernt, ist unbelegt; beide zählen
+  dafür nicht. *Gegner, die erst später schaden (A674; Quelle A667):* Auf Brett 2 setzt der Taurus mit Ray of Ignorance
+  eine Aetheric Charge auf dich, die in Ringen von 6, 12 und 18 Yalm platzt, hohen Magieschaden macht und Damage Down
+  legt (BMR 27be422 `TaurusPiece.AethericCharge`, CrucibleSux-Recherche 12; Tekz' Modul reiht sie hinter die Ahrimane,
+  deren Blick Verhängnis legt und die sich selbst sprengen). Die Charge wirkt ihre Platzer selbst (48146–48148, je 1,5 s
+  Wirkzeit; BMR 27be422), zwölf im Abstand von 3,07 s, je vier auf 6, 12 und 18 Yalm (Tekz `AethericChargeBursts`); sie
+  ist angreifbar (Tekz-Vorrang 3). Ihre Treffer zählen damit bei ihr selbst. Bis zum ersten Platzen hat sie nicht
+  getroffen und zählt in K3 wie jeder Ungemessene das Mittel der übrigen. *Was gilt:* Ein ungemessener Gegner zählt
+  zuerst mit der gemessenen Gefahr seiner Art in diesem Gebiet (Konzept 03, „Ungemessene Gegner", A674) – die zweite
+  Charge eines Kampfs, und jede in einem späteren Kampf desselben Bretts, steht damit von ihrem Erscheinen an mit der
+  Gefahr der ersten. Die erste zählt bis dahin mit dem Mittel des Kampfs, nach dem Blatt gewichtet (A582), und mit ihrem
+  Wirken, sobald sie es ankündigt. *Die Sanduhr des Todes beim Königs-Ahriman-Ebenbild* (Zweites Meisterbrett, Elite 4,
+  Zug 13 rechts) schadet erst mit ihrem Fall; Regel und Quellen: K12, „Königs-Ahriman-Ebenbild". *Gegenthesen zu
+  „Art vor Mittel“ (A674)* – eine Art schade je Kampf anders, ein gefallener Gegner verdünne seine Art, unsichtbare
+  Helfer mit dem Namen des Bosses blähten sie auf – sind in Konzept 03, „Ungemessene Gegner“, widerlegt oder beseitigt:
+  Gemessen wird je Gegner bis zu seinem Fall, es zählen nur Gegner der Gegnerliste, die eigene Messung geht der Art vor,
+  und das Gebiet grenzt die Art ein; ein anderes Brett ist ein anderes Gebiet.
+- *K4 – Unterbrechen* (A583). Unterbrochen wird über Borrow (Borgen): Bei einem Seelen-Begleiter wird Bestienkönnen
+  (Beast Mode) zu Soul Crush (Seelenschmerz), „Interrupts the use of a target's action", bei Erfolg 1.000 statt 300
+  Potenz und 100 TP (Wirktext 44902, xivapi v2). Seelen-Begleiter sind die fünf, die `XBMPet.InflictsInterrupt`
+  markiert: Kobalos, Dullahan, Golem, Spriggan, Eisgolem (ffxiv-datamining `XBMPet.csv`, 05.11.2026); eorzeantavern
+  (Dullahan) und icy-veins (Spriggan, Golem, Eisgolem) nennen Soul Crush als den Unterbrecher des Bretts (05.11.2026,
+  Gemeinschaftsquellen). Ihre Dressuren und Entfesseln unterbrechen nicht; ihre Texte schweigen dazu (A557).
+  - *Gebaut:* Soul Crush geht zuerst auf einen Gegner, dessen Zauber das Spiel als unterbrechbar meldet, sonst auf das
+    Ziel nach W4 (Konzept 01, A486).
   - *Welche Kämpfe, gebaut (A587):* Kein Blatt sagt es; das Spiel meldet es mit dem Zauber (`IsCastInterruptible`). RSR
     merkt sich im Brett jede Gegnerart (BNpcName), die unterbrechbar zaubert, über alle Sitzungen
     (`InterruptibleCasterKinds.json`, wie die schlafresistenten Arten: Zählung, nur steigend; eine Zeile beim ersten Mal
@@ -165,8 +315,8 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
     doch kommt. Ein Fehlurteil kostet hier das Leben (Confound unten), das Behalten einen Platz im Kader; ein Patch, der
     eine Art nicht mehr unterbrechbar zaubern lässt, ist [Schätzung: selten]. Preis: ein Unterbrecher im Kader für eine
     Art, die ein Patch entschärfte. BossModReborn (27be42256, 05.11.2026, Werkzeugquelle) führt in seinen
-    Crucible-Modulen: Verknöchern des Knochen-Ritters und Blutschwert der Seelenlose („Heals caster on hit") auf Brett
-    1, Dreadwash (Ymir) auf Brett 3, Confound (Administrator:
+    Crucible-Modulen: Verknöchern (Ossify) des Knochen-Ritters und Blutschwert (Blood Sword) der Seelenlose
+    („Heals caster on hit") auf Brett 1, Dreadwash (Ymir) auf Brett 3, Confound (Administrator:
     „you will get confused for 12 seconds and most likely die") auf Brett 4, Raise der Lamia und die Zauber der Schleime
     (Gigantis) auf Brett 5. RSR übernimmt die Liste nicht, es lernt sie im ersten Lauf.
   - *Hornfenster (K6):* Nennt das Blatt des anstehenden Kampfes eine gelernte Art, zählt ein Seelen-Begleiter auf einem
@@ -184,14 +334,15 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
     Kobalos (A662).
   - *Sonde (A557):* Meldet der Server im Brett den Abbruch eines gegnerischen Casts (ActorControl 15), schreibt RSR die
     letzte eigene Aktion auf diesen Gegner mit den Effektarten ihrer Einträge und dem Abstand in die Spur. Am 05.11.2026
-    vier Abbrüche, keiner durch eine Unterbrechung: drei mit viertem Wert 0, einer (Pisco-Dämonen-Ebenbild, viertem Wert 1)
-    0,05 s vor dem Ende des Kampfes, also sein Tod; die Effektarten 3, 62 und 27 seines Schildspalters sind Schaden, ein
-    in ECommons unbenannter Typ und „StartActionCombo" (ECommons 74af164). Die Effektart „Interrupt" führt ECommons als
-    75, BossModReborn als 76; welche gilt, kann sein Spielprogramm (`ffxiv_dx11.exe`, Upload 05.11.2026) entscheiden,
-    sobald eine Regel sie liest. Am 07.11.2026 (18:08) 17 Abbrüche: zehn mit viertem Wert 0, nach denen die Wirkung kam
-    (Tödliche Durchbohrung traf 0,3 s danach; ACT „Cancelled"), und sieben mit 1 (ACT „Interrupted"), jeder mit dem
-    Tod des Wirkenden – sein letzter Treffer überstieg seine LP, die Todeszeile folgte 2 s später (A665). Der vierte Wert
-    1 ist der Tod, keine Unterbrechung; eine Unterbrechung durch einen Begleiter ist bis heute nicht beobachtet.
+    vier Abbrüche, keiner durch eine Unterbrechung: drei mit viertem Wert 0, einer (Pisco-Dämonen-Ebenbild, viertem Wert
+    1) 0,05 s vor dem Ende des Kampfes, also sein Tod; die Effektarten 3, 62 und 27 seines Shieldsplitter (44885) sind
+    Schaden, ein in ECommons unbenannter Typ und „StartActionCombo" (ECommons 74af164). Die Effektart „Interrupt" führt
+    ECommons als 75, BossModReborn als 76; welche gilt, kann sein Spielprogramm (`ffxiv_dx11.exe`, Upload 05.11.2026)
+    entscheiden, sobald eine Regel sie liest. Am 07.11.2026 (18:08) 17 Abbrüche: zehn mit viertem Wert 0, nach denen die
+    Wirkung kam (Tödliche Durchbohrung traf 0,3 s danach; ACT „Cancelled"), und sieben mit 1 (ACT „Interrupted"), jeder
+    mit dem Tod des Wirkenden – sein letzter Treffer überstieg seine LP, die Todeszeile folgte 2 s später (A665). Der
+    vierte Wert 1 ist der Tod, keine Unterbrechung; eine Unterbrechung durch einen Begleiter zeigt keiner der
+    ausgewerteten Mitschnitte (A557, A665).
 - *K5 – Zustände* (A589). *Daten:* Jeder Gegner eines Kampfes verweist auf eine Zeile von `BNpcResist`
   (`XBMBattleDetail.Resist`, Lumina `Unknown4`); sie sagt je Zustand, ob er ihn abwehrt – in der Reihenfolge von EXDSchema
   Slow, Petrify, Paralysis, Interrupt, Blind, Poison, Stun, Sleep, Bind, Heavy, Death (Lumina `Unknown0` bis `Unknown10`;
@@ -200,59 +351,48 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
   41, Stun 40, Blind 33, Bind 31, Petrify 23, Paralysis 22, Sleep 18, Interrupt 12; die Endgegner und die meisten
   Elitegegner wehren alles ab außer Poison, Blind oder Heavy.
   - *Gebaut, Stufe 1 – ein stoppendes Entfesseln zählt nur gegen Anfällige:* Ein Entfesseln, das stoppt (C1: Stun, oder
-    Petrification und Deep Freeze, beide als Petrify geführt – das Blatt markiert die Chimäre, deren Entfesseln „deeply
-    freezes", als `InflictsPetrify`), gilt im Crucible weder als Schutz vor einem Rudel noch als passend (K6), wenn ein
-    Gegner des Kampfes den Zustand laut Blatt abwehrt, und wird beim Ansturm nicht vorgezogen (C1), wenn einer der
-    Angreifer ihn abwehrt. *Im Kampf:* Auf Brett 1 sind nur Schattenmilben-Ebenbild und Sukkubus-Ritterin für Stun offen. Grund (Fall
-    A589): Ohne diese Prüfung zählte K6 den Büffel vor jedem Rudel als schützend und passend, und C1 zog ihn beim
-    Ansturm vor, bis `StunWatch` die
-    Immunität nach dem ersten Versuch gelernt hatte – gegen Knochen-Ritter und -Bischof, Irrlichter und Pisco-Dämon
-    verpufft sein War Cry (aus Code und Blatt abgeleitet; in seinen Mitschnitten kam der Büffel auf Brett 1 nicht vor).
-    Jetzt kommt an seiner Stelle ein Begleiter, der heilt oder schützt, oder der mit dem meisten Schaden.
-    *Gegenthese 1:* Ein Gegner fehlt im Blatt (Zufallsfeld). Dann gilt wie bisher die gelernte Immunität. *Gegenthese 2:*
-    Das Blatt irrt. Die gelernte Immunität bleibt daneben; ein Gegner, den das Blatt offen nennt und der doch abwehrt,
-    fällt nach dem ersten Versuch heraus wie bisher.
-  - *Gebaut, Stufe 2 (A644) – gesenkte Treffsicherheit zählt als Schutz, wo sie beziffert ist:* Zwei Entfesseln nennen
-    eine Zahl: Sticky Tongue („Reduces target's accuracy by 10%", 44996) und Ultrasonics („Reduces targets' accuracy by
-    10%", 44972; ActionTransient, xivapi v2, 07.11.2026); `XBMPet` führt beide Begleiter als `InflictsBlind`. Ein solches
-    Entfesseln zählt in B2, B5 und im Hornfenster (K6) wie eines, das schützt – die getroffenen Gegner treffen laut
-    Wirktext um 10 % schlechter –, im Crucible aber nur, wenn kein Gegner des Kampfes (vor ihm) bzw. keiner der
-    kämpfenden Gegner (in ihm) laut `BNpcResist` Blind abwehrt. Außerhalb des Crucible kennt RSR keine Abwehr und zählt
-    es. Wie viel Schaden das abhält, nennt keine Quelle: Gesenkte Treffsicherheit mindert nur Angriffe, die verfehlen
-    können, und höchstens um ihren Anteil; ob Flächen und Zauber der Gegner verfehlen können, ist unbelegt. Eine
-    Schadensminderung wie Water Wall (magische Verwundbarkeit −20 %) mindert jeden Treffer ihrer Art. *Offen, mit
-    Preis* (TODO, „Crucible: gesenkte Treffsicherheit zählt gleichrangig als Schutz“): Konstruktion: Sie zählt in B2,
-    B5 und im Hornfenster erst, wo kein Begleiter bereit ist, der heilt, schützt oder stoppt; Preis: keiner, wo sie der
-    einzige Schutz ist, sonst kommt ihr Begleiter nach dem schützenden.
-    - *Im Kampf:* Vor einem Rudel aus Gegnern, die Blind nicht abwehren, und einer Gefahr im Gebiet setzt das Hornfenster
-      einen Begleiter mit Ultrasonics als den verlangten schützenden, wenn keiner da ist, der heilt, schützt oder stoppt;
-      bisher zählte er nur mit seinem Schaden, und das Horn blieb ohne Schutz.
+    Petrification und Deep Freeze, beide als Petrify geführt – das Blatt markiert die Chimäre, deren Entfesseln
+    „deeply freezes", als `InflictsPetrify`), gilt im Crucible weder als Schutz vor einem Rudel noch als passend (K6),
+    wenn ein Gegner des Kampfes den Zustand laut Blatt abwehrt, und wird beim Ansturm nicht vorgezogen (C1), wenn einer
+    der Angreifer ihn abwehrt. *Im Kampf:* Auf Brett 1 sind nur Schattenmilben-Ebenbild und Sukkubus-Ritterin für Stun
+    offen. Grund (Fall A589): Ohne diese Prüfung zählte K6 den Büffel vor jedem Rudel als schützend und passend, und C1
+    zog ihn beim Ansturm vor, bis `StunWatch` die Immunität nach dem ersten Versuch gelernt hatte – gegen Knochen-Ritter
+    und -Bischof, Irrlichter und Pisco-Dämon verpufft sein War Cry (aus Code und Blatt abgeleitet; in seinen
+    Mitschnitten kam der Büffel auf Brett 1 nicht vor). Mit der Prüfung kommt an seiner Stelle ein Begleiter, der heilt
+    oder schützt, oder der mit dem meisten Schaden. *Gegenthese 1:* Ein Gegner fehlt im Blatt (Zufallsfeld). Dann gilt
+    die gelernte Immunität (`StunWatch`). *Gegenthese 2:* Das Blatt irrt. Die gelernte Immunität bleibt daneben; ein
+    Gegner, den das Blatt offen nennt und der doch abwehrt, fällt nach dem ersten Versuch heraus.
+  - *Gebaut, Stufe 2 (A644) – gesenkte Treffsicherheit nur gegen Anfällige:* Sticky Tongue und Ultrasonics zählen in B2,
+    B5 und im Hornfenster (K6) wie ein Entfesseln, das schützt (Konzept 01,
+    „C4 – Gesenkte Treffsicherheit zählt als Schutz, wo sie beziffert ist“; `XBMPet` führt beide Begleiter als
+    `InflictsBlind`). Im Crucible zählt es nur, wenn kein Gegner des Kampfes (vor ihm) bzw. keiner der kämpfenden Gegner
+    (in ihm) laut `BNpcResist` Blind abwehrt. *Im Kampf:* Vor einem Rudel aus Gegnern, die Blind nicht abwehren, und
+    einer Gefahr im Gebiet setzt das Hornfenster einen Begleiter mit Ultrasonics als den verlangten schützenden, wenn
+    keiner da ist, der heilt, schützt oder stoppt; gegen ein Rudel, das Blind abwehrt, zählt er nur mit seinem Schaden.
   - *Nicht gebaut, mit Grund:* Slow (Regurgitate, Bad Breath, Formic Pheromones), Paralysis (Pins and Nails, Charged
-    Whisker, Bad Breath) und Blind ohne Zahl beziffert kein Text („Afflicts targets with Slow"; die Statustexte 9, 15, 17
-    nennen keine Größe). Als Schutz gezählt, könnten sie einen Begleiter vom Horn drängen, der nachweislich heilt oder
-    schützt – im Kampf ein Verlust an Sicherheit, den kein Beleg aufwiegt; als Schaden zählen sie weiter. Formic Pheromones
-    mindert zwar Wasser, Erde und Eis um 15 %, zählt aber nach C2 (Konzept 01) nicht: Gegen physischen und
-    nicht-elementaren Schaden hält sie nichts ab, und welches Element ein Gegner nutzt, sagt außerhalb des Crucible kein
-    Blatt im Voraus. Im Crucible nennt das Blatt je Gegner seine zwei Aktionen (`XBMBattleDetail`), und das Aktionsblatt
-    führt je Aktion ein Element (`Action.Aspect`, xivapi v2, 17.12.2026). *Offen, mit Preis* (TODO, „Crucible:
-    Elementarschutz nach den Aktionen des Blatts“): Konstruktion: Formic Pheromones und Strut zählen im Crucible als
-    Schutz, wo eine Aktion eines Gegners des Kampfes das Element trägt, das sie mindern; Preis: Wie die Werte von
-    `Aspect` den Elementen zugeordnet sind und ob die zwei Aktionen des Blatts alles sind, was ein Gegner wirkt, ist
-    unbelegt. Sleep endet am nächsten
-    Schaden, den die Flächen des Beastmaster sofort setzen; Death („may doom", „Occasionally reduces enemy HP to a single
-    digit") ist ein zufälliger Fall des Gegners, also Schaden. Poison, Heavy und Bind schützen nicht: Gift ist Schaden,
-    Gewicht und Fessel halten nur die Bewegung.
+    Whisker, Bad Breath) und Blind ohne Zahl beziffert kein Text („Afflicts targets with Slow"; die Statustexte 9, 15,
+    17 nennen keine Größe). Als Schutz gezählt, könnten sie einen Begleiter vom Horn drängen, der nachweislich heilt
+    oder schützt – im Kampf ein Verlust an Sicherheit, den kein Beleg aufwiegt; als Schaden zählen sie weiter. Formic
+    Pheromones und Strut mindern Elementschaden und zählen außerhalb des Crucible nicht als Schutz (Konzept 01,
+    „C2 – Elementarschutz zählt nicht als Schutz“). Im Crucible nennt das Blatt je Gegner seine zwei Aktionen
+    (`XBMBattleDetail`), und das Aktionsblatt führt je Aktion ein Element (`Action.Aspect`, xivapi v2, 17.12.2026).
+    *Offen, mit Preis* (TODO, „Crucible: Elementarschutz nach den Aktionen des Blatts“): Konstruktion: Formic Pheromones
+    und Strut zählen im Crucible als Schutz, wo eine Aktion eines Gegners des Kampfes das Element trägt, das sie
+    mindern; Preis: Wie die Werte von `Aspect` den Elementen zugeordnet sind und ob die zwei Aktionen des Blatts alles
+    sind, was ein Gegner wirkt, ist unbelegt. Sleep endet am nächsten Schaden, den die Flächen des Beastmaster sofort
+    setzen; Death (Curse und Blighted Bouquet: „Small chance to afflict targets with Doom"; Tail Screw:
+    „Small chance to reduce enemy HP to a single digit"; Wirktexte 45014, 45032, 45030, xivapi v2, 18.12.2026; nicht
+    gegen Gegner höherer Stufe) ist ein zufälliger Fall des Gegners, also Schaden. Poison, Heavy und Bind schützen nicht: Gift ist Schaden, Gewicht und Fessel halten nur die Bewegung.
   - *Gegenthese (ausgeliefert, und nichts ändert sich):* Ohne einen der beiden Begleiter im Kader, auf einem Horn ohne
     Entfesseln oder gegen Gegner, die Blind abwehren – die Endgegner wehren fast alles ab außer Poison, Blind oder Heavy,
     dort zählt es also.
-- *K6 – Hörner vor dem Kampf belegen.* B5 setzt die Hörner zwischen den Kämpfen per Serverbefehl; im Crucible setzt RSR
-  sie im Hornfenster (Stufe 4: K6, Hörner im Hornfenster). Im Brett öffnet das Spiel vor jedem Kampf das Hornfenster (`XBMPetParty`, `AgentXBMPetParty.Mode` 2); es
-  behält die Hörner nicht zwischen den Kämpfen und füllt sie selbst nur bei höchstens drei im Team (Daedalus 74659a6,
-  03.11.2026, `CrucibleHornSetter`, Werkzeugquelle aus dem Spielbetrieb; Wiki). Dort sind der Kader mit LP je Platz
-  (`SelectedPets`, `PetCurrentHealth`), die gewählten Plätze (`SelectedPetIds`) und der anstehende Kampf
-  (`AgentXBMStageDetailList`, Eintrag der Art 3) lesbar; gesetzt wird mit dem Rückruf des Fensters, ein Klick je
-  Platz, nach jedem Klick neu gelesen, ohne den Kampf zu starten. Belegung nach K1 und K2 mit einem Heiler, wenn die
-  Gefahr im Brett das verlangt. Die Sonde (A556, A561) schreibt eine Zeile, sobald das Hornfenster aufgeht.
+- *K6 – Hörner vor dem Kampf belegen.* Im Brett öffnet das Spiel vor jedem Kampf das Hornfenster (`XBMPetParty`,
+  `AgentXBMPetParty.Mode` 2); es behält die Hörner nicht zwischen den Kämpfen und füllt sie selbst nur bei höchstens
+  drei im Team (Daedalus 74659a6, 03.11.2026, `CrucibleHornSetter`, Werkzeugquelle aus dem Spielbetrieb; Wiki). Dort
+  belegt RSR die Hörner für den anstehenden Kampf nach K1 und K2, mit einem Heiler, wenn die Gefahr im Brett das
+  verlangt, ohne den Kampf zu starten; außerhalb des Crucible setzt B5 (Konzept 01) sie per Serverbefehl. Eingaben,
+  Wahl, Klicks und Spur: „Stufe 4: K6, Hörner im Hornfenster“; die Sonde (A556, A561) schreibt eine Zeile, sobald das
+  Hornfenster aufgeht.
 - *K7 – Kader vor dem Brett* (Loop vom 05.11.2026; seine Frage, ob RSR „auf wunsch begleiter auswählen" kann; seine
   Vorgabe: das Spielerlebnis vor der Schwierigkeit der Umsetzung). *Optionen:* A nichts; B die Empfehlung zeigen, sobald
   das Teamfenster offen ist; C dazu ein Knopf „übernehmen", der sie auf deinen Wunsch setzt; D ungefragt setzen.
@@ -271,102 +411,109 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
   Abdeckung der Schwächen aller Kämpfe des Bretts, gewichtet nach Zahl der Gegner, dazu ein Heiler und, wo Gegner
   unterbrechbar wirken, einer, der unterbricht.
   - *Gattungen, die eine Mechanik des Bretts verlangt (A971):* BossModReborn (a4fd07db9, 25.11.2026, Werkzeugquelle)
-    nennt je Gegner des Crucible, welche Gattung eine seiner Mechaniken löst (`PreferredKinship`, 47 Angaben an 31 Modulen, über
-    `Crucible.PreferredKinships`; Upstream 7.5.8.11, 98ca4da98, zeigt die Liste nur an): Seelen-Begleiter unterbrechen
-    (Soul Crush: Fanaticism, Ossify, Rallying Cheer, Void Paralyze, Confound …), Wellen-Begleiter nehmen Buffs (Quelling
-    Wave: Damage Up nach Fanaticism oder Clear Mind, Blaze und Ice Spikes, Popoto Skin), Aschen-Begleiter reinigen
-    (Scouring Ash: Gift, Lähmung, Blindheit, Erfrierung, Windburn), Unholde ignorieren Rückstoß (Vileskin: Typhoon,
-    Shockwave, Tsunami, Landslip …). Die Rotation setzt jede dieser Fähigkeiten genau dafür ein (`InterruptAbility`,
-    `DispelAbility`, `AntiKnockbackAbility`, Quelling Wave über ihre Statusbedingung). *Regel:* Eine Gattung, die
-    BossModReborn für einen Gegner des Bretts nennt (Brett über `XBMContent` → `ContentFinderCondition`, wie
-    BossModReborns Gruppe), ist eine Rolle wie der Unterbrecher: nach den Heilern ein Begleiter je verlangter Gattung, in
-    der Reihenfolge, wie viele Gegner des Bretts sie nennen; der Seelen-Begleiter kommt wie bisher auch ohne
-    BossModReborn, sobald RSR ein unterbrechbares Wirken gesehen hat. Jede Rolle zählt zum Kern, eine Rolle wird nur mit
-    derselben Gattung getauscht, und ein Team einer Gattung entfällt, wo das gemischte eine Rolle anderer Gattung hält –
-    wie bisher beim Unterbrecher. Die Begründung im Teamfenster nennt beim Träger der Rolle die erste Mechanik aus
-    BossModReborn und wie viele Gegner die Gattung verlangen. *Im Kampf:* Brett 1
-    nennt Seele, Welle und Asche (Pas de Seul, Bone Bishop, Banemite, Piscodemon); vorher kam der Seelen-Begleiter erst
-    nach einer Sichtung und Welle oder Asche nur, wenn sie eine Schwäche trafen. Jetzt reinigt im ersten Lauf ein
+    nennt je Gegner des Crucible, welche Gattung eine seiner Mechaniken löst (`PreferredKinship`, 47 Angaben an 31
+    Modulen, über `Crucible.PreferredKinships`; Upstream 7.5.8.11, 98ca4da98, zeigt die Liste nur an): Seelen-Begleiter
+    unterbrechen (Soul Crush: Fanaticism, Ossify, Rallying Cheer, Void Paralyze, Confound …), Wellen-Begleiter nehmen
+    Buffs (Quelling Wave: Damage Up nach Fanaticism oder Clear Mind, Blaze und Ice Spikes, Popoto Skin),
+    Aschen-Begleiter reinigen (Scouring Ash: Gift, Lähmung, Blindheit, Erfrierung, Windburn), Unholde ignorieren
+    Rückstoß (Vileskin: Typhoon, Shockwave, Tsunami, Landslip …). Die Rotation setzt jede dieser Fähigkeiten genau dafür
+    ein (`InterruptAbility`, `DispelAbility`, `AntiKnockbackAbility`, Quelling Wave über ihre Statusbedingung). *Regel:*
+    Eine Gattung, die BossModReborn für einen Gegner des Bretts nennt (Brett über `XBMContent` →
+    `ContentFinderCondition`, wie BossModReborns Gruppe), ist eine Rolle wie der Unterbrecher: nach den Heilern ein
+    Begleiter je verlangter Gattung, in der Reihenfolge, wie viele Gegner des Bretts sie nennen; der Seelen-Begleiter
+    kommt auch ohne BossModReborn, sobald RSR ein unterbrechbares Wirken gesehen hat. Jede Rolle zählt zum Kern, eine
+    Rolle wird nur mit derselben Gattung getauscht, und ein Team einer Gattung entfällt, wo das gemischte eine Rolle
+    anderer Gattung hält – wie beim Unterbrecher (K4). Die Begründung im Teamfenster nennt beim Träger der Rolle die
+    erste Mechanik aus BossModReborn und wie viele Gegner die Gattung verlangen. *Im Kampf:* Brett 1 nennt Seele, Welle
+    und Asche (Pas de Seul, Bone Bishop, Banemite, Piscodemon); ohne die Rollen käme der Seelen-Begleiter erst nach
+    einer Sichtung und Welle oder Asche nur, wenn sie eine Schwäche träfen. Mit ihnen reinigt im ersten Lauf ein
     Aschen-Begleiter das Gift von Venom Web, und ein Wellen-Begleiter nimmt Damage Up, wenn Fanaticism durchgeht. Die
     übrigen vier Bretter nennen alle vier Gattungen. *Preis:* bis zu vier Plätze im Kern; unter „Score“ ist das kleinste
     sichere Team damit größer (weniger In-Unterzahl-Bonus), und ein Team einer Gattung kommt auf Brettern mit mehreren
     verlangten Gattungen nicht mehr in Frage (750 Punkte); unter „Level“ behält jede Rolle ihren Begleiter auch über der
-    Obergrenze des Bretts, bis zu vier Plätze weniger für Nachzügler, die leveln. Sicherheit vor Punkten, nach seiner Regel gewichtet mit der
-    Wahrscheinlichkeit: Die genannten Mechaniken stehen im Ablauf des Gegners, sie kommen in jedem Kampf; dass sie
-    schaden, ist für die Unterbrechungen, die Buffs und das Gift belegt, für die Rückstöße nicht (Gegenthese 1).
-    *Gegenthese 1 (kein Gewinn):* Ein Rückstoß ohne Wand oder Fläche dahinter kostet nichts. Hält teilweise: Ob jeder
-    der genannten Rückstöße schadet, ist unbelegt; BossModReborn nennt den Grund, nicht die Folge. Der Platz kostet
-    unter „Level“ und „Safe win“ höchstens eine Schwächenabdeckung, die der Rest des Teams meist mitträgt [Schätzung: bei
-    10 bis 15 Plätzen und neun Schwächenarten]; unter „Score“ dazu Punkte (Preis). *Offen, mit Preis* (TODO, „Crucible:
-    Rückstoßrolle im Kader ohne belegten Schaden“): Konstruktion: Die Rolle der Unholde zählt nur für eine Gegnerart,
-    deren Rückstoß dir in einem Lauf geschadet hat (nach dem Stoß ein Treffer oder eine Schwächung), gelernt wie die
-    unterbrechbaren Arten (K4); Preis: Im ersten Lauf gegen eine solche Art fehlt der Unhold, und ihr Rückstoß trifft
-    dich einmal. *Gegenthese 2:*
-    Ohne BossModReborn oder mit einer Fassung ohne die Schnittstelle bleibt alles wie vorher. *Gegenthese 3 (ausgeliefert,
-    und nichts ändert sich):* Fehlt ihm ein Begleiter der Gattung, gibt es die Rolle nicht; die Wahl übernimmt er selbst
-    (Option C). *Ausgeschlossen:* die Liste nur anzeigen (Upstreams Weg): Sie bliebe neben einer Empfehlung stehen, die
-    sie nicht kennt.
-  - *Teamgröße nach Punkten (A698):* Ein kleineres Team bringt In Unterzahl I bis III (`XBMScoreBonus` 4 bis 6: 6 oder
-    7, 4 oder 5, 1 bis 3 Begleiter; 1.250, 2.500, 4.250 auf jedem Brett). Die Größen liest RSR aus den Bedingungen des
-    Blatts („a team of 6 or 7 familiars"), die Punkte aus `XBMContent` (K15); `TeamSize` (10 bis 15) ist die Obergrenze,
-    keine Pflicht. *Im Kampf:* Weniger Begleiter heißt mehr Einsätze je Begleiter, und LP kehren ohne Rast nicht zurück
-    (K11). Fehlt am Ende ein Begleiter mit LP, trägt der Spieler die Feindseligkeit (K9), und seine Last steigt über die
-    gelernte; fehlt eine Schwäche, dauert ein Kampf länger. *Regel:* Die gierige Wahl dieses Abschnitts ordnet die Begleiter
-    nach ihrem Beitrag; ihre ersten n sind das beste Team der Größe n. Der *Kern* sind die Picks bis zum letzten, der
-    eine Schwäche neu abdeckt oder als Heiler oder Unterbrecher gebraucht wird; kleiner als der Kern wird kein Team. Ob
-    eine Größe die Verluste des Bretts trägt, misst die Hülle der Einsätze je Brett (Gegenthese 2, A703); ohne
-    gemessenen Lauf auf dem Brett bleibt die volle Größe (sichere Seite). Welche Größe gilt, wählt das Ziel des Laufs:
-    unter „Score" in der Bonusstufe mit den meisten Punkten, die nicht gefährdet ist, die größte Zahl der stärksten
-    Begleiter – in einer Stufe bringt ein Begleiter weniger keinen Punkt, nur weniger LP (K7, „Ziel des Laufs", Z26,
-    A806) –, nach der Chance je Lauf („Score mit Risiko", A1062); unter „Level" füllen Nachzügler die Plätze über den Kämpfern,
-    solange es sie gibt (K7, „Leveln", A796). Das Fenster nennt Größe, Bonus und den Vergleich; übernehmen bleibst du
-    (C).
-    *Gegenthese 1 – Der Verlust wächst mit weniger Begleitern:* Die Gegner teilen denselben Schaden aus, gleich wie viele
-    Begleiter ihn tragen; mehr Einsätze je Begleiter verteilen ihn nur anders. Ein Begleiter, der fällt, fehlt danach;
-    deshalb zählt der Vorrat einen weniger: Fällt einer, fassen die übrigen den schwersten gemessenen Verlust noch.
-    *Preis:* Fällt einer, verliert der Lauf Keine Verluste (1.000) und erhält Minimale Verluste (250 bis 750); gegen
-    1.250 bis 4.250 für die Größe. *Gegenthese 2 – Die Summe fasst nicht, was ein Einsatz kostet (hält; Prüfung vom 11.11.2026, A702):* Seine Läufe
-    vom 11.11.2026 – Brett 1 dreimal: Begleiterverlust 1.375 bis 1.836 LP je Lauf bei rund 600 LP je Begleiter; Brett 2
-    zweimal: 3.046 bis 3.145 LP bei rund 920 – zeigen Einsätze bis 500 LP (Fliegenfalle 667 auf 167, Gigantoad 438,
-    Morbol 400 im Endkampf). Ein Begleiter trägt oft nur einen schweren Einsatz; was nach ihm bleibt, reicht für den
-    nächsten nicht, und K11 hält ihn dann zurück. Die Summe der LP überschätzt das Team. *Verbesserte Regel (gebaut,
-    A703):* RSR lernt je Brett die Verluste der Einsätze einzeln, absteigend geordnet, und hält je Rang den größten über
-    alle Läufe (der größte Einsatz je gesehen, der zweitgrößte je gesehen …) – eine Hülle, die kein Lauf übersteigt.
-    Für eine Größe n legt es diese Einsätze absteigend je auf den der n weniger einen Begleiter mit den meisten
-    verbliebenen LP, der danach noch steht; die LP sind die der Begleiter, die die Wahl nimmt (im Teamfenster der
-    Agent, sonst das Mittel des Teams). Passen alle, trägt n jeden gemessenen Lauf mit einem in Reserve; die Summe
-    bleibt als Anzeige. Der Preis „Mittel" bleibt nur für Begleiter außerhalb des Teamfensters. Die Rechnung kennt keine
-    Heilung der Begleiter (Trick, Gegenstand, Rast) – sie liegt auf der sicheren Seite.
-    *Gegenthese 3 (ausgeliefert, und nichts ändert sich):* Er übernimmt die volle Empfehlung, weil
-    noch kein Lauf gemessen ist. Der erste Lauf mit voller Größe misst den Verlust; ab dem zweiten empfiehlt RSR kleiner.
-  - *Team aus einer Gattung (A699):* „Freund der Biestlinge" bis „Freund der …" (`XBMScoreBonus`, je Gattung eine Zeile,
-    Bedingung „a team of only beastkin"; 750 auf jedem Brett). RSR läuft dieselbe gierige Wahl je Gattung, nur über deren
-    Begleiter, mit derselben Größenregel. Ein solches Team gilt, wenn es jede Schwäche des Bretts trifft, die das gemischte
-    trifft, mindestens so viele Heiler und Schützer hält, wie das gemischte für den Boss braucht, und den Unterbrecher,
-    wo das Brett einen verlangt und das gemischte einen hält (nur Seelen-Begleiter unterbrechen, K4). Dann ist es so sicher wie das gemischte und
-    bringt 750 Punkte mehr, dazu die Punkte seiner Größe; unter mehreren das mit den meisten Punkten. Unter dem Ziel
-    „Level" gilt es erst, wenn kein Begleiter mehr zurückliegt; unter „Safe win" nur gemessen ungefährdet, unter
-    mehreren zulässigen das mit den meisten Punkten (Z28, A1060, A1062; bis dahin nie, A806); seine Größe wählt es wie
-    „Score": nur für Punkte, in der Stufe die größte, die nicht gefährdet ist (A1059), unter Score nach der Chance je
-    Lauf, wo sie gemessen ist (Z29, A1062). *Im Kampf:* Wo
-    eine Gattung die Schwächen nicht trägt, ändert sich nichts. *Gegenthese:* Gleiche Abdeckung heißt nicht gleicher
-    Schaden – ein Begleiter, der eine Schwäche nur schwach trifft, verlängert den Kampf. Die Hornwahl wägt im Kampf nach
-    gemessenem Schaden (K16); die Kaderwahl hat diese Messung je Begleiter erst nach einem Lauf. *Preis:* Ein Kampf
-    dauert länger, wenn der Begleiter der Gattung die Schwäche schwächer trifft als der gemischte. Ein längerer Kampf hebt
-    die gelernte Last dieses Laufs, und der Lasttest (K15) wägt den nächsten Lauf danach. *Gegenthese (ausgeliefert, und
-    nichts ändert sich):* Trägt keine Gattung alle Schwächen des Bretts, bleibt das gemischte Team; die Empfehlung nennt
-    dann keine Gattung. *Ausgeschlossen:* ein Team einer Gattung auch ohne volle Abdeckung – eine fehlende Schwäche
-    verlängert einen Kampf sicher, die 750 Punkte wiegen das nur, wo der Lasttest es trägt, und den rechnet die Kaderwahl
-    vor dem Brett nicht.
-- *K8 – Gegenstände* (gebaut: A551 bis A555, unten „Stufe 3: K8"). Über `InstanceContentCrucibleOfTheUnbroken.UseItem(Platz, Bestie)` auf dein Ziel. Sicherheit zuerst
-  (seine Regel): Bestien-Heiltrank oder -Pulver, wenn deine LP in die Gefahr fallen und keine Heilung bereit ist;
-  Bestien-Gegengift und Bestien-Augentropfen gegen den passenden Zustand; Bestien-Verhärtungsmittel vor einem angekündigten
-  Tankbuster; Bestien-Lebensfeder oder Sand der Zeit außerhalb des Kampfes vor dem Endgegner. Schaden: ein Schadensgegenstand in dem Kampf, in
-  dem er am meisten trifft – Potenz mal den getroffenen Gegnern mit ihrem Schwächezuschlag, gegen den besten
-  anstehenden Kampf; im Endkampf jeder (Stufe 3: K8, „Schaden dorthin, wo er am meisten bringt“). Ein Reißzahn der
-  passenden Schwäche geht so auf ein Rudel – so hat er es am 04.11.2026 um 19:04 selbst getan. *Gegenthese:*
-  Gegenstände sind ein Vorrat für das ganze Brett. Teilweise: Sicherheitsgegenstände gehen nur in der Gefahr;
-  Schadensgegenstände nur dort, wo sie mehr bringen als in jedem anstehenden Kampf. Der Punktezuschlag ohne Gegenstände steht dagegen: Option.
+    Obergrenze des Bretts, bis zu vier Plätze weniger für Nachzügler, die leveln. Sicherheit vor Punkten, nach seiner
+    Regel gewichtet mit der Wahrscheinlichkeit: Die genannten Mechaniken stehen im Ablauf des Gegners, sie kommen in
+    jedem Kampf; dass sie schaden, ist für die Unterbrechungen, die Buffs und das Gift belegt, für die Rückstöße nicht
+    (Gegenthese 1). *Gegenthese 1 (kein Gewinn):* Ein Rückstoß ohne Wand oder Fläche dahinter kostet nichts. Hält
+    teilweise: Ob jeder der genannten Rückstöße schadet, ist unbelegt; BossModReborn nennt den Grund, nicht die Folge.
+    Der Platz kostet unter „Level“ und „Safe win“ höchstens eine Schwächenabdeckung, die der Rest des Teams meist
+    mitträgt [Schätzung: bei 10 bis 15 Plätzen und neun Schwächenarten]; unter „Score“ dazu Punkte (Preis). *Offen, mit
+    Preis* (TODO, „Crucible: Rückstoßrolle im Kader ohne belegten Schaden“): Konstruktion: Die Rolle der Unholde zählt
+    nur für eine Gegnerart, deren Rückstoß dir in einem Lauf geschadet hat (nach dem Stoß ein Treffer oder eine
+    Schwächung), gelernt wie die unterbrechbaren Arten (K4); Preis: Im ersten Lauf gegen eine solche Art fehlt der
+    Unhold, und ihr Rückstoß trifft dich einmal. *Gegenthese 2:* Ohne BossModReborn oder mit einer Fassung ohne die
+    Schnittstelle wählt RSR ohne die Gattungsrollen. *Gegenthese 3 (ausgeliefert, und nichts ändert sich):* Fehlt ihm
+    ein Begleiter der Gattung, gibt es die Rolle nicht; die Wahl übernimmt er selbst (Option C). *Ausgeschlossen:* die
+    Liste nur anzeigen (Upstreams Weg): Sie bliebe neben einer Empfehlung stehen, die sie nicht kennt.
+  - *Teamgröße nach Punkten (A698):* Ein kleineres Team bringt In Unterzahl I bis III (`XBMScoreBonus` 4 bis 6; Größen
+    und Punkte unter *Boni*). Die Größen liest RSR aus den Bedingungen des Blatts („a team of 6 or 7 familiars"), die
+    Punkte aus `XBMContent` (K15); `TeamSize` (10 bis 15) ist die Obergrenze, keine Pflicht. *Im Kampf:* Weniger
+    Begleiter heißt mehr Einsätze je Begleiter, und LP kehren ohne Rast nicht zurück (K11). Fehlt am Ende ein Begleiter
+    mit LP, trägt der Spieler die Feindseligkeit (K9), und seine Last steigt über die gelernte; fehlt eine Schwäche,
+    dauert ein Kampf länger. *Regel:* Die gierige Wahl dieses Abschnitts ordnet die Begleiter nach ihrem Beitrag; ihre
+    ersten n sind das beste Team der Größe n. Der *Kern* sind die Picks bis zum letzten, der eine Schwäche neu abdeckt
+    oder als Heiler, Unterbrecher oder Träger einer Gattungsrolle gebraucht wird (*Gattungen, die eine Mechanik des
+    Bretts verlangt*); kleiner als der Kern wird kein Team. Ob eine Größe die Verluste des Bretts trägt, misst die
+    *Hülle der Einsätze* (A703; Grund: Gegenthese 2): RSR lernt je Brett und Rangstufe
+    („Gelernte Werte und der Rang der Begleiter“) die Verluste der Einsätze einzeln, absteigend geordnet, und hält je
+    Rang den größten über alle Läufe (der größte Einsatz je gesehen, der zweitgrößte je gesehen …) – eine Hülle, die
+    kein Lauf übersteigt. Für eine Größe n legt es diese Einsätze absteigend je auf den der n weniger einen Begleiter
+    mit den meisten verbliebenen LP, der danach noch steht. Die LP sind im Teamfenster die der Begleiter, die die Wahl
+    nimmt (Agent); außerhalb des Teamfensters rechnet RSR mit dem Mittel des Teams, gröber als je Begleiter. Passen
+    alle, trägt n jeden gemessenen Lauf mit einem in Reserve; die Summe der LP bleibt als Anzeige. Die Rechnung kennt
+    keine Heilung der Begleiter (Trick, Gegenstand, Rast) – sie liegt auf der sicheren Seite. Ohne gemessenen Lauf auf
+    dem Brett bleibt die volle Größe. Welche Größe gilt, wählt das Ziel des Laufs: unter „Score" in der Bonusstufe mit
+    den meisten Punkten, die nicht gefährdet ist, die größte Zahl der stärksten Begleiter – in einer Stufe bringt ein
+    Begleiter weniger keinen Punkt, nur weniger LP (K7, „Ziel des Laufs", Z26, A806) –, nach der Chance je Lauf
+    („Score mit Risiko", A1062); unter „Level" füllen Nachzügler die Plätze über den Kämpfern, solange es sie gibt (K7,
+    „Leveln", A796). Das Fenster nennt Größe, Bonus und den Vergleich; übernehmen bleibst du (C). *Gegenthese 1 – Der
+    Verlust wächst mit weniger Begleitern:* Die Gegner teilen denselben Schaden aus, gleich wie viele Begleiter ihn
+    tragen; mehr Einsätze je Begleiter verteilen ihn nur anders. Ein Begleiter, der fällt, fehlt danach; deshalb zählt
+    der Vorrat einen weniger: Fällt einer, fassen die übrigen den schwersten gemessenen Verlust noch. *Preis:* Fällt
+    einer, verliert der Lauf Keine Verluste (1.000) und erhält Minimale Verluste (250 bis 750); gegen 1.250 bis 4.250
+    für die Größe. *Gegenthese 2 – Die Summe fasst nicht, was ein Einsatz kostet (hält; Prüfung vom 11.11.2026, A702):*
+    Seine Läufe vom 11.11.2026 – Brett 1 dreimal: Begleiterverlust 1.375 bis 1.836 LP je Lauf bei rund 600 LP je
+    Begleiter; Brett 2 zweimal: 3.046 bis 3.145 LP bei rund 920 – zeigen Einsätze bis 500 LP (Fliegenfalle 667 auf 167,
+    Gigantoad 438, Morbol 400 im Endkampf). Ein Begleiter trägt oft nur einen schweren Einsatz; was nach ihm bleibt,
+    reicht für den nächsten nicht, und K11 hält ihn dann zurück. Die Summe der LP überschätzt das Team; deshalb rechnet
+    die Regel mit der Hülle der Einsätze. *Gegenthese 3 (ausgeliefert, und nichts ändert sich):* Er übernimmt die volle
+    Empfehlung, weil noch kein Lauf gemessen ist. Der erste Lauf mit voller Größe misst den Verlust; ab dem zweiten
+    empfiehlt RSR kleiner.
+  - *Team aus einer Gattung (A699):* „Freund der Biestlinge“ bis „Freund der Todlinge“ (`XBMScoreBonus` 22 bis 29, je
+    Gattung eine Zeile, Bedingung „a team of only beastkin"; Punkte unter *Boni*). RSR läuft dieselbe gierige Wahl je
+    Gattung, nur über deren Begleiter, mit derselben Größenregel. Ein solches Team gilt, wenn es jede Schwäche des
+    Bretts trifft, die das gemischte trifft, mindestens so viele Heiler und Schützer hält, wie das gemischte für den
+    Boss braucht, und jede Rolle, die das gemischte hält: den Unterbrecher (nur Seelen-Begleiter unterbrechen, K4) und
+    jede Gattungsrolle – ein Team einer Gattung trägt nur die seiner eigenen (*Gattungen, die eine Mechanik des Bretts
+    verlangt*). Dann ist es so sicher wie das gemischte und bringt 750 Punkte mehr, dazu die Punkte seiner Größe; unter
+    mehreren das mit den meisten Punkten. Unter dem Ziel „Level" gilt es erst, wenn kein Begleiter mehr zurückliegt;
+    unter „Safe win" nur gemessen ungefährdet, unter mehreren zulässigen das mit den meisten Punkten (Z28, A1060,
+    A1062); seine Größe wählt es wie „Score": nur für Punkte, in der Stufe die größte, die nicht gefährdet ist (A1059),
+    unter Score nach der Chance je Lauf, wo sie gemessen ist (Z29, A1062). *Im Kampf:* Wo eine Gattung die Schwächen
+    nicht trägt, ändert sich nichts. *Gegenthese:* Gleiche Abdeckung heißt nicht gleicher Schaden – ein Begleiter, der
+    eine Schwäche nur schwach trifft, verlängert den Kampf. Die Hornwahl wägt im Kampf nach gemessenem Schaden (K16);
+    die Kaderwahl hat diese Messung je Begleiter erst nach einem Lauf. *Preis:* Ein Kampf dauert länger, wenn der
+    Begleiter der Gattung die Schwäche schwächer trifft als der gemischte. Ein längerer Kampf hebt die gelernte Last
+    dieses Laufs, und der Lasttest (K15) wägt den nächsten Lauf danach. *Gegenthese (ausgeliefert, und nichts ändert
+    sich):* Trägt keine Gattung alle Schwächen des Bretts, bleibt das gemischte Team; die Empfehlung nennt dann keine
+    Gattung. *Ausgeschlossen:* ein Team einer Gattung auch ohne volle Abdeckung – eine fehlende Schwäche verlängert
+    einen Kampf sicher, die 750 Punkte wiegen das nur, wo der Lasttest es trägt, und den rechnet die Kaderwahl vor dem
+    Brett nicht.
+- *K8 – Gegenstände* (gebaut: A551 bis A555; Einstellungen, Reihenfolge und Gründe:
+  „Stufe 3: K8, Gegenstände des Bretts“). RSR setzt sie über
+  `InstanceContentCrucibleOfTheUnbroken.UseItem(Platz, Bestie)` auf dein Ziel. Sicherheit zuerst (seine Regel): ein
+  Heilgegenstand, wenn deine LP im Kampf unter „Use HP potions below this HP" fallen; Bestien-Gegengift und
+  Bestien-Augentropfen gegen Gift und Blindheit auf dir; die Bestien-Lebensfeder, solange kein Reraise steht, im Kampf
+  und außerhalb; außerhalb des Kampfes der Sand der Zeit; gegen einen Boss die Bestien-Heiltranksammlung; vor einem
+  angekündigten Treffer auf dich das Grimoire seiner Art (physisch: Unantastbarkeit, magisch: Reflexion), sonst das
+  Bestien-Verhärtungsmittel; Heilung und Schutz für deinen Begleiter, bevor er fiele. Steht ein Gegenstandsbonus auf dem
+  Spiel und trägst du den Weg, geht nur, was eine unmittelbare Gefahr abwendet (K15, „Kein Gegenstand“). Schaden: ein
+  Schadensgegenstand in dem Kampf, in dem er am meisten trifft – Potenz mal den getroffenen Gegnern mit ihrem
+  Schwächezuschlag, gegen den besten anstehenden Kampf; im Endkampf jeder (Stufe 3: K8,
+  „Schaden dorthin, wo er am meisten bringt“). Ein Reißzahn der passenden Schwäche geht so auf ein Rudel – so hat er es
+  am 04.11.2026 um 19:04 selbst getan. *Gegenthese:* Gegenstände sind ein Vorrat für das ganze Brett. Teilweise:
+  Sicherheitsgegenstände gehen nur in der Gefahr; Schadensgegenstände nur dort, wo sie mehr bringen als in jedem
+  anstehenden Kampf; gegen die Punkte ohne Gegenstände wägt K15.
 - *K9 – Feindseligkeit: wer die Treffer nimmt und wo gekämpft wird (Zähnefletschen, Provozieren).* Gebaut A550, A582,
   A610, A1021; als Ganzes neu gefasst in A1066 (14.12.2026), nach seiner Meldung, der Begleiter ziehe den Gegner aus
   deiner Reichweite, und seiner Rüge, das nicht wieder zu flicken. Nur der Beastmaster im Crucible hat diese Aktionen;
