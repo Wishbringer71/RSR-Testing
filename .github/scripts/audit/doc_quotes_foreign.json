@@ -148,7 +148,6 @@
   "The healing blossom will not heal if damage is entirely absorbed by barriers": "consolegameswiki, Liturgy of the Bell, gelesen 25.10.2026 (Konzept 08)",
   "The hourglass cleaves in the cursor's direction when it dies": "icy-veins, Crucible-Leitfaden (Konzept 21)",
   "Titan first after the demi-primal phase should generally be prioritized": "The Balance, Summoner Basic Guide (02.10.2026, Konzept 12)",
-  "Tome of the Impervious": "Name eines Crucible-Gegenstands, XBMItem 137 (Konzept 21)",
   "Trajectory can be used at -0.66s to replace Lightning Shot": "The Balance, Gunbreaker-Opener (Konzept 02)",
   "Transforms each player into a mudball": "consolegameswiki, Pilgrim's Traverse, gelesen 17.12.2026 (Konzept 23, A1128)",
   "Triples the loot drop rate for the next enemy space cleared": "Wirktext Thief's Eye, XBMItem 100, xivapi v2 (19.11.2026, Konzept 21)",
@@ -319,5 +318,7 @@
   "Familiars that rest will lose current effects of feed": "Addon 17657, xivapi v2, Text des Campsite-Fensters, gelesen 18.12.2026 (Konzept 21, K10)",
   "Preserves the effects of feed when resting at a campsite": "Wirktext Lily Simular, xivapi v2 XBMItem 166, gelesen 18.12.2026 (Konzept 21, K10)",
   "Satiety is reset and feed bonuses are lost if the familiar is restored at a campsite space, unless if they have been fed a Lily Simular": "consolegameswiki, Seite „Beast Feed“, Einleitung (Vorlage {{i|Lily Simular}} als Name gelesen), wörtlich gelesen 18.12.2026 (Konzept 21, K10)",
-  "Every Crucible death so far was HP attrition (no healing, HP carried between battles)": "Daedalus 74659a6 (ofnature/Daedalus, 03.11.2026), Daedalus/Data/CrucibleAutoPilotRules.cs Zeile 574 f., Kommentar zu TreasureWeights, wörtlich gelesen 18.12.2026 (Konzept 21, K10, Laden)"
+  "Every Crucible death so far was HP attrition (no healing, HP carried between battles)": "Daedalus 74659a6 (ofnature/Daedalus, 03.11.2026), Daedalus/Data/CrucibleAutoPilotRules.cs Zeile 574 f., Kommentar zu TreasureWeights, wörtlich gelesen 18.12.2026 (Konzept 21, K10, Laden)",
+  "Killing MorphoPiece will cause confuse debuff as well, must be eaten by AbaddonPiece": "BossModReborn 7a157cc (13.12.2026), BossMod/Modules/Global/CrucibleOfTheUnbroken/05SecondMasterBoard/DrakePiece.cs Zeile 424, wörtlich gelesen 18.12.2026 (Konzept 21, K12, Morpho und Abaddon)",
+  "Moisture dampens the proliferation of spores!": "consolegameswiki, „Crucible of the Unbroken“, Quelltext Zeile 69 („System: …“), wörtlich gelesen 18.12.2026 (Konzept 21, K12, Myconiden)"
 }

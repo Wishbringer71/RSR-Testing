@@ -760,6 +760,38 @@
       "note": "Third step of the axe combo; its range is the player's reach in the Crucible (concept 21, K9)."
     },
     {
+      "de": "Schmetteraxt",
+      "en": "Smash Axe",
+      "identifier": "SmashAxePvE",
+      "kind": "action",
+      "source": "xivapi v2 Action 44879, language=de, 2026-12-18",
+      "note": "First step of the axe combo (concept 21, K13 under the effects outside the scale)."
+    },
+    {
+      "de": "Klingenbiss",
+      "en": "Axeblade Bite",
+      "identifier": "AxebladeBitePvE",
+      "kind": "action",
+      "source": "xivapi v2 Action 44883, language=de, 2026-12-18",
+      "note": "Second step of the axe combo; grants 13 TP (concept 21, effects outside the scale)."
+    },
+    {
+      "de": "Hieblawine",
+      "en": "Avalanche Axe",
+      "identifier": "AvalancheAxePvE",
+      "kind": "action",
+      "source": "xivapi v2 Action 44884, language=de, 2026-12-18",
+      "note": "Spends the player's TP; its potency per TP prices TP gear (concept 21, effects outside the scale)."
+    },
+    {
+      "de": "Anspornen",
+      "en": "Rally",
+      "identifier": "RallyPvE",
+      "kind": "action",
+      "source": "xivapi v2 Action 44905, language=de, 2026-12-18",
+      "note": "Grants 40, 110 or 180 TP (concept 21, effects outside the scale)."
+    },
+    {
       "de": "Borgen",
       "en": "Borrow",
       "identifier": "BorrowPvE",

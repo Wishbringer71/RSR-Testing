@@ -36382,6 +36382,74 @@ geänderte Text Satz für Satz gegengelesen.
   `check_concept_structure.py --strict`, `check_md_tables.py`, `check_doc_references.py`, `check_concept_defaults.py`),
   Spielblätter über xivapi v2 und EXDSchema wörtlich; kein Code gelesen.
 
+### A1161 · Audit je Konzept, Schritt 2: Konzept 21, Teil 5 – Wirkungen außerhalb der Skala, Tempo, K17, K12 (18.12.2026)
+
+Schritt 2 seines Auftrags vom 16.12.2026 zu Konzept 21, fünfter von neun Teilen („Wirkungen außerhalb der Skala“, der
+Schluss von K13 mit *Tempo*, K17 Beute, K12 mit den Tötungsregeln der Bretter), am Stand 45fc41be4 (A1160), ohne Code.
+Lesender Durchgang: Bericht T47 (B1 bis B21, Zeilenangaben vor A1159; jeder Befund über sein Zitat gesucht), jeder
+Befund an Konzept 21 (K10 „Laden, gebaut“, „Leitfrage“ *Boni*), Konzept 03 („Tötungsregeln: zuerst, gemeinsam, erst
+danach“), Konzept 01 („Die Rotation als Ganzes …“), am Archiv (A572, A588, A683, A830, A892, A1009, A1016, A1017,
+A1019), an xivapi v2 (Action 44879 bis 44916, 48206, 48214, 48216, 48568; `XBMItem` 130 bis 143; Status 151, 13;
+BNpcName 793, 2583, 14691, 14692; 18.12.2026), an BossModReborn 7a157cc und an consolegameswiki („Crucible of the
+Unbroken“, Quelltext) geprüft; danach der geänderte Text gegengelesen.
+- *Mechanischer Durchgang:* Der Umbruch des umgestellten K12 legte zwei englische Zitate frei, die über einen
+  Zeilenumbruch liefen: „Killing MorphoPiece will cause confuse debuff as well, must be eaten by AbaddonPiece“
+  (BossModReborn `DrakePiece.cs` Zeile 424) und „Moisture dampens the proliferation of spores!“ (consolegameswiki,
+  Systemtext); beide wörtlich an der Quelle, jetzt in `doc_quotes_foreign.json`. Der Eintrag „Tome of the Impervious“
+  dort ist entfernt, weil kein Dokument ihn mehr zitiert.
+- *Mittel:* B1 – *Tempo*, *Grund im Fenster*, *Seine Lage*, *Der Laden* und die Gegenthesen 1 bis 3 des Schatzes hingen
+  ohne Listenmarke an „Wirkungen außerhalb der Skala“; Markdown setzte das Tempo als Text der Falsifikation und die
+  Schatz-Gegenthesen als Text der Tempo-Gegenthesen. Sie stehen jetzt als Unterpunkte von K13, hinter der Skala, vor dem
+  Horn; die Verweise sagen „K13, *Tempo: Angriffswerte auf derselben Skala*“. B2 – *Seine Lage* nannte das Bewegungstempo
+  „nicht gemessen“ und erzählte „damals … heute“; jetzt *Beispiel* im heutigen Stand: Mystische Schuhe rund 8 %
+  (Ausweichen 0,5 %, Mehrheilung 5,4 %, Bewegungstempo wie „Damage Taken −17,6 %“ auf 12 % Last 2,1 %), Flammenschild
+  0,35 % plus Aufsaugen, Pulver 40 %. B3 – K10 verwarf Schaden mit „Anteil unbekannt“, das Tempo misst ihn; jetzt
+  empfiehlt der Laden Schaden nicht um seiner selbst willen, Angriffswerte zählen über das Tempo als Schutz. B4 –
+  „Offen, mit Preis“ ohne TODO-Eintrag; A830 nennt sie hingenommene Schwächen, jetzt *Bleibende Schwächen, mit Preis*,
+  die Kritrate als Prozentpunkte unbelegt. B7 – Optionen mit Nullvariante aus A1016 (0, A, B, C) und A1019 (0, A, B)
+  stehen jetzt bei „Wirkungen außerhalb der Skala“ und beim Horn; *Seine Vorgabe* sagt, warum (0) und (A) sie nicht
+  erfüllen. B8 – die Anforderungen dieser Vorgaben und die tragende Annahme der Sanduhr: nicht hier übernommen (Rechnung
+  über das Audit der Form hinaus), im TODO-Eintrag „Konzept 21: Anforderungen und tragende Annahmen …“ ergänzt. B9 – die
+  Überschrift „K12 – Die Eier des Zu“ trug sieben Kämpfe; jetzt „K12 – Tötungsregeln der Bretter“ mit den Quellen und den
+  Einstellungen im Kopf, die Eier des Zu als erster Unterpunkt („erst danach“), der TODO-Verweis nachgezogen. B10 – der
+  Tablitauren-Lauf vom 08.11.2026 stand in 21 und 03 mit eigenen Zahlen; jetzt trägt K12 ihn mit allen Zahlen (48206,
+  5,7 s Wirkzeit, 2393 → 176 LP, 26 s), Konzept 03, Gegenthese 1, verweist darauf.
+- *Niedrig, eingearbeitet:* B5 – „Der Knopf kommt nach“ ohne TODO; jetzt als Bedingung ohne Ankündigung. B6 – K12 sagt
+  im Kopf, dass nur die Regel der Tablitauren im Spiel gesehen ist (TODO, „Beastmaster: Brettregeln, die noch kein Lauf
+  brauchte“). B11 – „Stufe 1“ bis „Stufe 4“ (Bauabschnitte, mehrdeutig mit den Stufen von K1 bis K8) heißen nach ihrem
+  Inhalt: *Ort im Code (A1017)*, *Auslöser außerhalb der Treffer (A1022)*, *Tempo und Ertrag der Ausrüstung (A1023)*,
+  *TP, Abklingzeit, Krit-Stärke und Bewegung (A1026)*; der Satz „Die Stufen 2 bis 4 sind umgesetzt“ ist gestrichen. B12
+  – „siehe oben“ → *Was davon dich schützt*. B13 – „die Schritte 1, 2 und 4“ mit „des Ladens (K10, „Laden, gebaut“)“,
+  die Titel in 03 und 01 voll. B16 – die Punkte der Boni in K17 stehen nur unter *Boni*; der Rückfall des Auto-Anteils
+  (57 %) nur unter *Ausweichen ist Schadensminderung*. B17 – die 2549 Treffer mit Grundlage (19 Mitschnitte,
+  11.11.–05.12.2026). Die Angabe „Quelling Wave entfernte sie in 15 Würfen nie“ stammt aus e7c16e2dc (A588); weder
+  A588 noch die vorhandenen Klone tragen eine Quelle dafür: entfernt, jetzt „ob Brechende Welle sie entfernt, ist
+  unbelegt“. B18 – die Gegenthese zum Tausch hieß „widerlegt“ für eine frühere Fassung; jetzt „Zutreffend; deshalb gilt
+  der Tausch“ mit Grund. B19 – *Tempo* beginnt mit der *Regel*, der Befund folgt als *Grund (Fall A830)*. B21 – „1/(1 +
+  Tempo)“ meinte das Bewegungstempo; an drei Stellen so benannt. B20 – K17 zwischen „Wirkungen außerhalb der Skala“ und
+  K12: Umbau der Gliederung, im TODO-Eintrag „Konzept 21: Strategien als Abschnitte gliedern“ ergänzt.
+- *Namen (B14, B15):* belegt über xivapi v2 `language=de` am 18.12.2026: Schmetteraxt (44879), Klingenbiss (44883),
+  Anspornen (44905), Intendierte Kombo: Sonnenhatz und Mondpirsch (44914, 44915), Instinktive Kombo (44910 bis 44913),
+  Endlos-Schwung (48206), Agonales Klammern (48568), Steinhaut (Status 151), Fessel (13), Hapalit (BNpcName 793).
+  Falsch waren „Lawinenaxt“ (im Spiel Hieblawine, Avalanche Axe, 44884), „Dirty Eye“ (Trübaugen-Ebenbild, 14692) und
+  „Zauberbuch“ für `XBMItem` 130 bis 132 (Reißzahn des Wassers, des Blitzes, der Erde); „Tome of the Impervious“ und
+  „Temporal Sand“ in K17 jetzt Grimoire der Unantastbarkeit und Sand der Zeit. Schmetteraxt, Klingenbiss, Hieblawine
+  und Anspornen stehen jetzt in der Namensliste (die Kombos und Endlos-Schwung haben keinen Bezeichner in
+  `ActionId.resx` und stehen mit Zeilen-Id im Konzept).
+- *Kommentarverweise (Ausnahme in Schritt 2):* „Concept 01, K12 (A572)“ in `Configs.DutiesAndPvP.cs` und
+  `ObjectHelper.Jobs.cs` (drei Stellen) und neunmal in den Begründungen von `fixed_values.json` nannten das Konzept vor
+  dem Umzug des Crucible (A648); jetzt „Concept 21, K12“. Gefunden hat es keine Prüfung: `check_concept_refs.py` liest
+  einen Verweis ohne Titel nicht (TODO, „Dokumentprüfung: Verweis „Konzept NN, Kn“ ohne Titel ungeprüft“).
+- *Für Schritt 3 vorgemerkt:* ob die Skala den Rückfall des Auto-Anteils 57 % oder 47 % nimmt; ob `RecordTaken`,
+  `EventCover` und `EffectBasis` unter *Ort im Code* so heißen und wirken.
+- *Eigene Fehler:* keiner, der eine Aussage betrifft; die Einrückung der neuen Horn-Optionen stand nach dem ersten Lauf
+  zwei Stellen zu tief und ist vor dem Commit berichtigt.
+- *Prüfgrad:* statisch und Prüfskripte (`check_doc_currency.py --strict` D2/D3/D5/D6 0, `check_concept_refs.py`,
+  `check_concept_links.py`, `check_action_names.py`, `check_concept_identifiers.py --strict`,
+  `check_concept_structure.py --strict`, `check_md_tables.py`, `check_doc_references.py`, `check_concept_defaults.py`,
+  `check_fixed_values.py`, `check_code_comments.py`), Spielblätter, BossModReborn und Wiki wörtlich; Code nur in den
+  drei Kommentarzeilen gelesen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

@@ -1011,7 +1011,8 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
     Bonus „Nicht gefüttert“, *Futter*). Ausrüstung ohne Gewinn auf der Skala fällt heraus; ein Stück mit Gewinn und
     Verlust zählt mit beidem (Empress Hairpin: Ausweichen +10 %, maximale LP −8 % – bei deinem gemessenen physischen
     Anteil von 55,5 % ein Verlust, Schaden je LP mal 1,03 ohne ihre Rehabilitation; meine Rechnung, Anteile unter
-    „Wirkungen außerhalb der Skala“). Schaden empfiehlt die Liste nicht; was du dazu kaufst, nutzt K8.
+    „Wirkungen außerhalb der Skala“). Schaden um seiner selbst willen empfiehlt die Liste nicht: Angriffswerte zählen
+    nur, soweit sie dich schützen (K13, *Tempo: Angriffswerte auf derselben Skala*); was du dazu kaufst, nutzt K8.
     Einstellung „Recommend what to buy in a Crucible shop (Crucible only)", ab Werk an; sie zeigt das Fenster, kaufen
     tut der Knopf.
     *Belege der Skala:* Daedalus 74659a6 im Feld:
@@ -1022,8 +1023,9 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
     Sie kommt vor jeder Ausrüstung der Skala (Schritt 2).
     *Verworfen:* (a) ungefragt kaufen (Daedalus' Autopilot): Marken sind auch Punkte (Coin Clutcher, Rolling in Riches),
     und was du sparst, entscheidest du. (b) Nur anzeigen ohne Knopf: Jede Zeile wäre ein eigener Klick und eine
-    Rückfrage mehr; der Knopf kostet nichts, solange er nur auf Wunsch kauft. (c) Schaden mitempfehlen: Sicherheit
-    zuerst; Schaden verkürzt die Kämpfe, aber um wie viel, hängt an deinem Anteil am Schaden der Begleiter – unbekannt.
+    Rückfrage mehr; der Knopf kostet nichts, solange er nur auf Wunsch kauft. (c) Schaden um seiner selbst willen
+    mitempfehlen: Sicherheit zuerst. Angriffswerte zählen nur als Schutz, über das Tempo auf dem Teil deiner Last aus
+    Auto-Angriffen (K13, *Tempo: Angriffswerte auf derselben Skala*).
     (d) Auch nach der Messung nur nach wirksamen LP (A569): Sie sehen den einzelnen Treffer, nicht die Heilung am
     Kampfende und die Heilgegenstände über die übrigen Kämpfe; die Skala zählt beides in LP-Anteilen. (e) Daedalus'
     feste Gewichte je Wert (Maximum HP 1,0, Damage Taken 1,5, Ring of Curing 1,2 je Prozent): Zahlen ohne Herleitung,
@@ -1843,13 +1845,13 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
     Rast ihre LP noch hebt und der Plan sagt, wen sie heben soll (K11: ein knapper Endkampf-Heiler ruht zuerst); danach
     sind die LP von jetzt die im Endkampf. Futter zählt in jeder Hornwahl auf dem Brett (K6): Ein Begleiter mit
     „Damage Dealt +x %", Hast oder Kritrate bringt entsprechend mehr Schaden (Futterfaktor,
-    „Stufe 4: K6, Hörner im Hornfenster“; Tempo unter „Wirkungen außerhalb der Skala“, *Tempo, auf deinen Anteil am
-    Schaden des Teams*), einer mit „Damage Taken −x %" übersteht einen Einsatz, wenn seine LP über dem größten Verlust
-    je Einsatz mal dem verbleibenden Anteil liegen. Damit hebt Futter nur den Wert dessen, der es frisst: Ein Plan, der
-    ihn enthielt, bleibt der beste oder wird von einem anderen mit ihm geschlagen – das Futter geht nicht an einen, den
-    die Hornwahl danach liegen lässt. *Grund (Fall A662):* Stammt der Plan vom Hornfenster vor dem Elitekampf – mit den
-    LP von damals, ohne „übersteht den Einsatz" und ohne Futter – und wählt RSR am Endkampf mit den LP danach, mit
-    dieser Prüfung und wieder ohne Futter neu, laufen zwei Rechnungen. In seinem Lauf stand im Laden
+    „Stufe 4: K6, Hörner im Hornfenster“; Tempo unter K13, *Tempo: Angriffswerte auf derselben Skala*, *Futter im
+    Tempo*), einer mit „Damage Taken −x %" übersteht einen Einsatz, wenn seine LP über dem größten Verlust je Einsatz
+    mal dem verbleibenden Anteil liegen. Damit hebt Futter nur den Wert dessen, der es frisst: Ein Plan, der ihn
+    enthielt, bleibt der beste oder wird von einem anderen mit ihm geschlagen – das Futter geht nicht an einen, den die
+    Hornwahl danach liegen lässt. *Grund (Fall A662):* Stammt der Plan vom Hornfenster vor dem Elitekampf – mit den LP
+    von damals, ohne „übersteht den Einsatz" und ohne Futter – und wählt RSR am Endkampf mit den LP danach, mit dieser
+    Prüfung und wieder ohne Futter neu, laufen zwei Rechnungen. In seinem Lauf stand im Laden
     „Meerengel → Goobbue, heals or protects in the final" und „Champignon → Kolibri"; gefüttert wurden der Goobbue, am
     Endkampf lagen Karpfenkröte, Morbol und Kobalos auf den Hörnern. Welche der Abweichungen dort den Ausschlag gab,
     zeigt keine Spur (keine Datei zu diesem Lauf); dass zwei Rechnungen mit verschiedenen Eingaben liefen, ist am Code
@@ -1938,6 +1940,98 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
   das zählt die Skala so, weil der Anteil nach 150 s dann 0 ist.  Wie die Skala Block, Aufsaugen und Status nach
   Ereignissen wiegt und was sie noch nicht wiegt, steht unter „Wirkungen außerhalb der Skala“. Vor der ersten gemessenen
   Last zählt die Rangfolge unter *Wahl*.
+  - *Grund im Fenster:* Jedes Angebot steht im Fenster mit seinem Namen in der Sprache des Clients, seinem Wert auf der
+    Skala und dem, was sie nicht misst; das empfohlene zuerst, mit dem Abstand zum nächstbesten.
+  - *Beispiel (sein Schatz vom 07.11.2026, Zahlen aus seinem Routenfenster kurz davor):* Ein Kampf kostete rund 4 %,
+    Vorrat 36 %, danach noch drei Kämpfe (Gegner, Elitegegner, Endgegner), zusammen 12 % Last, davon 55,5 % physisch.
+    Die Mystischen Schuhe: Ausweichen 8 % auf den physischen Teil, rund 0,5 %; +15 % Mehrheilung auf 36 % Vorrat, rund
+    5,4 %; Bewegungstempo +50 % wie „Damage Taken −17,6 %“ (*TP, Abklingzeit, Krit-Stärke und Bewegung* unter
+    „Wirkungen außerhalb der Skala“), auf 12 % Last rund 2,1 % – zusammen rund 8 % (meine Rechnung). Der Flammenschild:
+    Blockstärke +50 % rund 0,35 % (0,28 × 0,21 × 0,5 × 12 %), dazu sein Aufsaugen nach dem Feueranteil der Last; die
+    Ninja-Augenklappe: Hast über das Tempo auf dem Auto-Anteil (*Tempo: Angriffswerte auf derselben Skala*). Das
+    Bestien-Pulver III: 40 % für dich und die Verbündeten in der Nähe, einmal. Das Pulver geht vor, und das Fenster
+    nennt den Wert jedes Angebots.
+  - *Der Laden:* Er wählt mehrere Stücke mit Marken auf derselben Skala, Stück für Stück nach dem Wert je Marke (K10,
+    „Eine Skala, sobald ein Kampf gemessen ist", A659).
+  - *Gegenthese 1 (Ausrüstung unbekannt):* Vor dem ersten Laden kennt RSR deine Ausrüstung nicht, und was ein
+    Zufallsfeld gab, sieht es nicht. Nicht widerlegt: Die Empfehlung kann ein Stück vorziehen, dessen Wirkung du schon
+    trägst; Preis: eine schwächere Wahl. Ausrüstungsplätze vor dem ersten Laden: RSR nimmt einen freien an.
+  - *Gegenthese 2 (Daedalus' feste Gewichte):* Daedalus wertet mit festen Gewichten je Wert (LP +1,0, Schaden genommen
+    −1,5 …). RSR rechnet wie im Laden am gemessenen Schaden der Kämpfe (A570) – dieselbe Skala an beiden Stellen, keine
+    zweite.
+  - *Gegenthese 3 (Wahl von Hand mit Diebesmesser):* Nimmt er die erste Wahl selbst, weiß RSR nicht, welche Zeile
+    genommen ist, und kann sie erneut empfehlen. Nicht widerlegt; das Spiel gibt sie nicht zweimal, und die zweite Wahl
+    trifft er.
+  - *Tempo: Angriffswerte auf derselben Skala (A830; seine Hinweise vom 15.11.2026:
+    „ist ‚hast' bei den buffs nicht eine beschleunigung der Angriffe und somit der angriffsstärke? … ich habe das gefühl, dass gewisse fähigkeitsboni überhaupt nicht gewertet werden",
+    „je besser die begleiter im brett werden, desto geringer ist doch die gefahr. das müsste mit eingerechnet werden"
+    und
+    „das was nicht aufgrund externer recherche belegt werden kann, könnte doch durch einmaligen ingame kauf und nutzung belegt werden"):*
+    - *Regel:* Das *Tempo* der Ausrüstung ist der Faktor, um den das Team schneller Schaden macht: dein Anteil am
+      Teamschaden mal deinem Faktor plus der Anteil der Begleiter mal ihrem. Dein Faktor je Stück: (1 + Schaden
+      ausgeteilt) · (1 + physischer · dein physischer Anteil) · (1 + magischer · dein magischer Anteil) · (1 + Kritrate
+      · Krit-Mehrschaden) / (1 − Hast) / (1 + Verlangsamung); Stücke multiplizieren wie die Abwehr (meine Ableitung).
+      Der Begleiterfaktor zählt nur Stücke, die auch auf ihn wirken, mit seinem eigenen physischen Anteil. Auf der Skala
+      von Laden und Schatz senkt das Tempo nur den Teil deiner gemessenen Last, der aus Auto-Angriffen kommt (gemessen
+      je Sitzung; der Rückfall vor der ersten Messung steht unter „Wirkungen außerhalb der Skala“, *Ausweichen ist
+      Schadensminderung*): Last mal (1 − Anteil + Anteil / Tempo). Beispiel: Tempo 1,1 bei 57 % senkt die Last um 5 %,
+      so viel wie „Damage Taken −5 %". Das Fenster nennt bei jedem Angriffsstück sein Tempo.
+    - *Futter im Tempo:* Futter mit „Damage Dealt", physischem oder magischem Schaden, Kritrate oder Hast macht den
+      Begleiter, der es frisst, schneller – mit demselben Faktor wie ein Ausrüstungsstück, auf den physischen Anteil der
+      Begleiter. Der Begleiterfaktor im Tempo ist das Mittel über den Kader, je Begleiter sein Futter (gefressen zählt,
+      was das Begleiterfenster führt). Es gilt für jede Ausrüstung gleich, auch für keine: Das Tempo eines Stücks ist
+      das Verhältnis mit und ohne es, und das Futter darf nicht als Wirkung des ersten Stücks erscheinen (A832). Die
+      Hornwahl (K6, K7) zählt den Schaden eines Begleiters mit diesem Futterfaktor statt nur mit „Damage Dealt"; die
+      Futterempfehlung bricht einen Gleichstand der wirksamen LP mit ihm. Grund (Fall A830): RSR las
+      „Physical Damage Dealt +25 %" (Eier-Simulakrum) als „Damage Dealt" und zählte Hast und Kritrate im Futter gar
+      nicht.
+    - *Grund (Fall A830):* Die Skala zählte nur Werte, die Schaden abhalten (LP, Schaden, Verwundbarkeit, Ausweichen,
+      Heilung). Schaden ausgeteilt, physischer und magischer Schaden ausgeteilt, Kritrate, Hast und Verlangsamung nannte
+      das Fenster nur. Das betrifft in `XBMItem` 21 Stücke mit „Damage Dealt", 14 mit „Physical Damage Dealt", 13 mit
+      „Critical Hit Rate", 13 mit Hast, 5 mit „Magic Damage Dealt" (Ausrüstung und Futter, gezählt 15.11.2026). Hast ist
+      im Blatt selbst erklärt:
+      „Reduces weaponskill cast time and recast time, spell cast time and recast time, and auto-attack delay"
+      (Ninja-Gewand, Rahmkäse-Simulakrum) – deine Waffenkünste und Auto-Angriffe kommen um den Anteil schneller.
+    - *Wen es trifft:* Bestienausrüstung wirkt auf dich; nur ein Stück mit „※Effects also apply to summoned familiar"
+      (Krone der Wildheit, Stab der Weisheit) auch auf den Begleiter. Futter wirkt auf den Begleiter, der es frisst.
+    - *Wie viel Schaden du selbst machst (gemessen, ACT 15.11.2026, Crucible, zwei Mitschnitte):* Auf die Gegner kamen
+      von dir 369.979, von deinen Begleitern 177.261 Schaden, von anderen 12.952 – du machst rund zwei Drittel (68 %)
+      des Teamschadens, mit Schildspalter, Klingenbiss, Schmetteraxt, Schildansturm und 39.333 aus Auto-Angriffen.
+      Kritische Treffer machen das 1,42-Fache (Attacke 71 gegen 50, Klingenbiss 529 gegen 380, Schildspalter 650 gegen
+      455, Schmetteraxt 173 gegen 120, je Median), direkte Treffer das 1,24-Fache; Krit-Rate rund 10 %.
+    - *Was davon dich schützt (gemessen, ACT 15.11.2026, Brett 2, zwei Mitschnitte):* Auf dich kamen aus Gegnertreffern
+      5.631 Schaden, davon 3.239 (57 %) aus Auto-Angriffen; auf deine Begleiter 12.899, davon 8.215 (64 %). Die
+      Auto-Angriffe der Gegner tragen im Crucible eigene Aktionen (`Action` 50784, 49680, 50216: Kategorie
+      „Auto-attack", ohne Namen), nicht 7 und 8 – RSR liest die Kategorie aus dem Blatt. Belegt ist: Ein Gegner greift
+      automatisch in festem Takt an („auto-attack delay", das Hast verkürzt), ein Kampf, den das Team schneller beendet,
+      hat also im selben Verhältnis weniger Auto-Angriffe. Ob er auch weniger Fähigkeiten auf dich bringt, belegt keine
+      Quelle und kein Mitschnitt (Bosse wechseln an LP-Schwellen, und jede Mechanik kommt trotzdem).
+    - *Was RSR selbst misst (Z15):* deinen Anteil am Teamschaden, deinen und den physischen Anteil der Begleiter
+      (Angriffsart jedes Treffers), den Krit-Mehrschaden (je Aktion kritische gegen gewöhnliche Treffer, Kennzeichen im
+      Treffer) und den Anteil der Auto-Angriffe an deiner Last – laufend, über die Sitzung. Bis zur ersten Messung
+      gelten die Werte aus seinem Mitschnitt (68 %, 42 %; physisch: alle gemessenen Waffenkünste physisch; der
+      Auto-Anteil unter „Wirkungen außerhalb der Skala“, *Ausweichen ist Schadensminderung*).
+    - *Nicht im Test des Wegs, an der Campsite und in den gelernten Lasten:* Diese Rechnungen halten Schutz, Rast,
+      Futter und Käufe zurück (K15). Sie rechnen mit den gemessenen Lasten je Kampf und Rang (A729) – stärkere Begleiter
+      senken die Gefahr dort über die Messung, nicht über eine Annahme.
+    - *Verworfen (A830):* Das Tempo als Teiler jeder Last, auch im Test des Wegs und beim Lernen. Die Annahme
+      „Last wächst mit der Dauer" ist für die Senke nicht belegt, und die Tafeln halten den schwersten Wert: Ein
+      schneller Lauf hätte die Last dauerhaft verzerrt, ein noch schnellerer sie unterschätzt. Der Weg galt dann als
+      getragen, und Sparsamkeit, Geizhals, Rast und Futter hielten Schutz zurück, den er brauchen konnte (C206).
+    - *Nicht in den Verlusten der Begleiter (K11):* Sie halten einen Begleiter für den Endkampf zurück und lernen den
+      größten Verlust je Einsatz (Tafeln mit dem schwersten Wert) – dieselbe Lage wie der Test des Wegs; ein Einsatz
+      dauerte am 15.11.2026 14 bis 61 s (Quartile, 62 Einsätze), ein schnelleres Team kürzt ihn nur, wo die Gegner
+      vorher fallen. Stärkere Begleiter zählen dort über die Verluste je Rangstufe (A703, A729). *Preis:* Die Reserve
+      hält eher zu oft zurück als zu selten.
+    - *Bleibende Schwächen, mit Preis:* Der Anteil am Teamschaden ist mit der getragenen Ausrüstung gemessen (wenig zu
+      hoch, Wirkung nur auf der Skala). Der Krit-Mehrschaden ist früh in der Sitzung verrauscht (Mittel der
+      Verhältnisse, direkte Treffer und Schwächen darin). Hast wirkt laut Blatt nicht auf oGCDs; die Formel nimmt sie
+      für deinen ganzen Schaden (höchstens Hast mal Anteil der oGCDs). Kritrate als Prozentpunkte ist meine Lesart
+      (unbelegt).
+    - *Gegenthesen:* (1) *Angriffswerte schützen dich auch über die Fähigkeiten der Gegner:* unbelegt (*Was davon dich
+      schützt*); gezählt wird nur der Anteil der Auto-Angriffe. (2) *Ausgeliefert, und nichts ändert sich:* Ohne
+      Angriffsstück im Angebot bleibt die Wahl gleich; sonst steht es mit einem Wert und seinem Tempo im Fenster, und
+      die Spur „crucible pace: …" zeigt Anteil, Krit-Mehrschaden und Auto-Anteil.
 - *Horn der Rückkehr* (A1019; seine Frage vom 06.12.2026, „warum hatte ich beim endboss immer noch zwei
   verbrauchsgegenstände ‚horn der rückkehr‘ im inventar?“, und sein Auftrag „Horn im vollen Loop umsetzen“):
   - *Beleg:*
@@ -1952,6 +2046,10 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
   - *Messung:* Stürze je Kampf, gezählt beim Ende jedes Einsatzes, in dem der Begleiter fiel (`CloseFamiliarUse`).
     Bis zu zehn eigenen Kämpfen gilt der Rückfall aus seinen Mitschnitten: 8 Stürze in 223 Kämpfen (11.11.–05.12.2026,
     A1011).
+  - *Optionen (A1019):* (0) Nullvariante: Das Horn bleibt ungenutzt im Inventar, und ein gefallener Begleiter fehlt bis
+    zum Endkampf – sein Fall: zwei Hörner beim Endgegner. (A) Das Horn einlesen, auf dem Brett nutzen, im Laden und im
+    Schatz bei gefallenem Begleiter nehmen und nach Bedarf halten – gewählt. (B) Wie A, dazu Punkte für „Keine Verluste“
+    zählen – verworfen: Ob die Wiederbelebung den Bonus zurückgibt, ist unbelegt.
   - *Bewertung und Regeln:*
     1. *Nutzung:* Auf dem Brett, außerhalb eines Kampfs, setzt RSR ein gehaltenes Horn auf einen gefallenen Begleiter
        des Teams. Gefallen heißt: Er fiel in seinem letzten Einsatz dieses Laufs, oder der Teamagent zeigt ihn mit 0 LP.
@@ -1998,23 +2096,25 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
   nicht?“):
   - *Was die Skala zählt:* maximale LP, erlittenen Schaden, physische und magische Verwundbarkeit, Ausweichen (auf den
     physischen Teil deiner Last), Mehrheilung, LP am Kampfende, einen Gegenstand je Lager, die Flucht vor Feindfeldern
-    und das Tempo (Schaden, physischer und magischer Schaden, Kritrate, Hast, Verlangsamung) auf dem Teil deiner Last aus
-    Auto-Angriffen; dazu Block, Aufsaugen und Status nach einem Ereignis über die *Bewertung* dieses Abschnitts (A1017,
-    A1022). Zweites Leben und Resistenzen wiegt sie nicht, weil die Schritte 1, 2 und 4 sie vorher setzen.
+    und das Tempo (Schaden, physischer und magischer Schaden, Kritrate, Hast, Verlangsamung) auf dem Teil deiner Last
+    aus Auto-Angriffen; dazu Block, Aufsaugen und Status nach einem Ereignis über die *Bewertung* dieses Abschnitts
+    (A1017, A1022). Zweites Leben und Resistenzen wiegt sie nicht, weil die Schritte 1, 2 und 4 des Ladens (K10,
+    „Laden, gebaut“) sie vorher setzen.
   - *Ausweichen ist Schadensminderung und zählt.* Ein ausgewichener Treffer richtet nichts an; die Skala nimmt den Wert
     als Anteil der physischen Treffer, denen du entgehst. Gemessen an deinen 19 ACT-Mitschnitten des Crucible
     (11.11.–05.12.2026), Treffer von Gegnern auf dich, die Ausrüstung je Zeitpunkt aus „crucible gear held“ deiner
-    Spuren: Auto-Angriffe mit getragenem Ausweichen (im Mittel 10,1 %) zu 8,5 % ausgewichen (47 von 555), ohne zu
-    0,4 % (3 von 738); Magie mit getragenem Ausweichen 0 von 189. Benannte physische Aktionen trafen dich mit
-    Ausweichen nur fünfmal; ob es dort wirkt, ist unbelegt. Ihr Anteil an deinem Schaden ist klein: Auto-Angriffe
-    47,1 %, Magie 44,5 %, benannte physische Aktionen 8,4 %. Getragenes Ausweichen von im Mittel 10,1 % hob den Anteil
-    ausgewichener Auto-Angriffe um 8,1 Punkte (8,5 gegen 0,4 %), also um rund 0,8 des Nennwerts; die Skala nimmt den
-    Nennwert. Der Rückfall des Auto-Anteils im *Tempo* (57 %) stammt aus zwei Mitschnitten eines Bretts vom 15.11.2026;
-    über alle 19 sind es 47,1 %. *Offen, mit Preis* (TODO, „Crucible: Skala nimmt Nennwert und alten Rückfall statt der
-    eigenen Messung“): Konstruktion: Ausweichen mit dem gemessenen Faktor (ausgewichener Anteil mit gegen ohne, geteilt
-    durch das getragene Ausweichen), Rückfall 0,8; der Auto-Anteil vor der ersten Messung 47 % aus den 19 Mitschnitten.
-    Preis: Der Faktor steht auf 555 Auto-Angriffen mit Ausweichen; vor der ersten Messung wiegt ein Ausweichteil rund
-    ein Fünftel, ein Angriffsteil rund ein Sechstel weniger als heute.
+    Spuren: Auto-Angriffe mit getragenem Ausweichen (im Mittel 10,1 %) zu 8,5 % ausgewichen (47 von 555), ohne zu 0,4 %
+    (3 von 738); Magie mit getragenem Ausweichen 0 von 189. Benannte physische Aktionen trafen dich mit Ausweichen nur
+    fünfmal; ob es dort wirkt, ist unbelegt. Ihr Anteil an deinem Schaden ist klein: Auto-Angriffe 47,1 %, Magie 44,5 %,
+    benannte physische Aktionen 8,4 %. Getragenes Ausweichen von im Mittel 10,1 % hob den Anteil ausgewichener
+    Auto-Angriffe um 8,1 Punkte (8,5 gegen 0,4 %), also um rund 0,8 des Nennwerts; die Skala nimmt den Nennwert. Der
+    Rückfall des Auto-Anteils im Tempo (K13, *Tempo: Angriffswerte auf derselben Skala*; 57 %) stammt aus zwei
+    Mitschnitten eines Bretts vom 15.11.2026; über alle 19 sind es 47,1 %. *Offen, mit Preis* (TODO,
+    „Crucible: Skala nimmt Nennwert und alten Rückfall statt der eigenen Messung“): Konstruktion: Ausweichen mit dem
+    gemessenen Faktor (ausgewichener Anteil mit gegen ohne, geteilt durch das getragene Ausweichen), Rückfall 0,8; der
+    Auto-Anteil vor der ersten Messung 47 % aus den 19 Mitschnitten. Preis: Der Faktor steht auf 555 Auto-Angriffen mit
+    Ausweichen; vor der ersten Messung wiegt ein Ausweichteil rund ein Fünftel, ein Angriffsteil rund ein Sechstel
+    weniger als heute.
   - *Außerhalb der Faktoren* (gewogen über *Messung* und *Bewertung* dieses Abschnitts), über alle 75 Teile der Ausrüstung in `XBMItem` (xivapi v2, englisch und deutsch, gelesen
     06.12.2026); Umfang: 75 von 75 Wirktexten, je Text jede Zeile gegen die Leseregeln des Codes gehalten:
     - Schutz: Blockstärke (Wasserschild, Kraftschild, Genji-Schild, Meisterschild, Flammenschild, Rundschild);
@@ -2031,16 +2131,16 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
       Dämonischer Helm, Dämonische Rüstung); Stapel nach Bedingung (Ninja-Gewand, Bestienmesser).
     - Ertrag und Weg: Beuterate (Diebesgewand, -handschuhe, -stiefel), Marken (Händlerkappe, -gewand, -schuhe),
       Gegenstände auf Schatzfeldern (Diebesmesser, liest der Weg), Bewegungstempo (Mystische Schuhe, Genji-Rüstung,
-      Streitaxt; gewogen in Stufe 4).
-  - *Warum eine eigene Messung:* Die Skala rechnet Faktoren auf deine gemessene Last je Kampf (A570, A659). Eine
-    Wirkung nach einem Ereignis – beim Block, bei einem Treffer, bei Krit, bei einer Tötung, nach einer Kombo – braucht
-    eine Rate je Kampf, und das Aufsaugen den Anteil eines Elements an deiner Last; beides liefert die *Messung* dieses
-    Abschnitts. Wie oft du blockst, ist messbar: Von 2549 Treffern auf dich wurden 28,2 %
-    geblockt, Magie eingeschlossen, 3,5 % pariert. Ein geblockter Treffer brachte ohne Blockstärke im Median 0,79 des
-    ungeblockten derselben Aktion (41 Aktionen); mit Blockstärke weniger: +30 % 0,75 (10 Aktionen), +75 % 0,65 (2),
-    +100 % 0,68 (3), +205 % 0,46 (1) [Schätzung: Blockminderung etwa 21 % × (1 + Blockstärke); zu wenige Fälle für die
-    Form]. Damit bringt Blockstärke +125 % (Meisterschild) [Schätzung: etwa 0,28 × 0,21 × 1,25 ≈ 7 % deines Schadens],
-    so viel wie „Damage Taken −7 %“, das die Skala zählt.
+      Streitaxt; gewogen unter *TP, Abklingzeit, Krit-Stärke und Bewegung*).
+  - *Warum eine eigene Messung:* Die Skala rechnet Faktoren auf deine gemessene Last je Kampf (A570, A659). Eine Wirkung
+    nach einem Ereignis – beim Block, bei einem Treffer, bei Krit, bei einer Tötung, nach einer Kombo – braucht eine
+    Rate je Kampf, und das Aufsaugen den Anteil eines Elements an deiner Last; beides liefert die *Messung* dieses
+    Abschnitts. Wie oft du blockst, ist messbar: Von 2549 Treffern auf dich in seinen 19 Mitschnitten
+    (11.11.–05.12.2026) wurden 28,2 % geblockt, Magie eingeschlossen, 3,5 % pariert. Ein geblockter Treffer brachte ohne
+    Blockstärke im Median 0,79 des ungeblockten derselben Aktion (41 Aktionen); mit Blockstärke weniger: +30 % 0,75 (10
+    Aktionen), +75 % 0,65 (2), +100 % 0,68 (3), +205 % 0,46 (1) [Schätzung: Blockminderung etwa 21 % × (1 +
+    Blockstärke); zu wenige Fälle für die Form]. Damit bringt Blockstärke +125 % (Meisterschild) [Schätzung: etwa 0,28 ×
+    0,21 × 1,25 ≈ 7 % deines Schadens], so viel wie „Damage Taken −7 %“, das die Skala zählt.
   - *Warum gewogen statt nur genannt:* Die Skala verkauft Teile mit Skalenwert 0 als „ohne Nutzen“ (A1009 Verkauf für die
     Beute, A1013 und A1015 Tausch, A1014 Vorrat). Trugweste, Erdschild, Wasserschild, Windschild, Donnerrüstung und
     Schützender Schild tragen nur Schutzwirkungen nach einem Ereignis; ungewogen gingen sie für Marken weg, ein
@@ -2049,13 +2149,18 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
     und Blockminderung, den Anteil des Elements beim Aufsaugen, die Rate jedes Auslösers; was davon nicht gewogen ist,
     mit Grund (ein Status nach einer Flucht: der Text nennt keine Dauer; Krit-Stärke, bis zehn Krits mit ihr gemessen
     sind). Danach steht als „not weighed: …“ jeder Wert der Form „Name +N %“, den keine Leseregel kennt
-    (`UncountedEffects`); Resistenzen nennt sie nicht, weil die Schritte 2 und 4 sie wiegen.
-  - *Seine Vorgabe (06.12.2026):* „entweder hat ein gegenstand einen nutzen, oder er hat keinen, wenn er nutzen hat, ist
-    das zu belegen, zu messen und zu bewerten“; „und wenn er keinen nutzen hat, ist das ebenfalls zu belegen, zu messen
-    und zu bewerten“. Ein Schutz, der Ungezähltes nur behält (Option A), erfüllt sie nicht; er hat ihn verworfen. Es gilt
-    B: Jede Wirkung jedes Teils wird aus dem Wirktext belegt, zur Laufzeit gemessen und auf der Skala bewertet; steht
-    ein Teil danach bei 0, nennt die Zeile die gemessene Größe, an der es 0 ist, statt „not weighed“. Feste Raten (C)
-    nur als Rückfall bis zur ersten eigenen Messung, belegt an seinen Mitschnitten.
+    (`UncountedEffects`); Resistenzen nennt sie nicht, weil die Schritte 2 und 4 des Ladens sie wiegen.
+  - *Optionen (A1016):* (0) Nullvariante: Teile, deren Wirkungen die Skala nicht kennt, stehen bei 0 und gehen als
+    „ohne Nutzen“ für Marken oder im Tausch weg (*Warum gewogen statt nur genannt*). (A) Solche Teile vor Verkauf und
+    Tausch schützen, ohne sie zu wiegen. (B) Jede Wirkung aus dem Wirktext belegen, zur Laufzeit messen und auf der
+    Skala bewerten. (C) Feste Raten aus seinen Mitschnitten.
+  - *Seine Vorgabe (06.12.2026):*
+    „entweder hat ein gegenstand einen nutzen, oder er hat keinen, wenn er nutzen hat, ist das zu belegen, zu messen und zu bewerten“;
+    „und wenn er keinen nutzen hat, ist das ebenfalls zu belegen, zu messen und zu bewerten“. (0) verkauft ungewogene
+    Teile, ohne ihren Nutzen zu belegen, und erfüllt sie nicht; ein Schutz, der Ungezähltes nur behält (A), auch nicht,
+    er hat ihn verworfen. Es gilt B: Jede Wirkung jedes Teils wird aus dem Wirktext belegt, zur Laufzeit gemessen und
+    auf der Skala bewertet; steht ein Teil danach bei 0, nennt die Zeile die gemessene Größe, an der es 0 ist, statt
+    „not weighed“. Feste Raten (C) nur als Rückfall bis zur ersten eigenen Messung, belegt an seinen Mitschnitten.
   - *Messung (Effekt-Handler, jeder Treffer eines Gegners auf dich im Crucible):* sein Ausgang (Treffer, Block, Parade,
     ausgewichen), Angriffsart, Element (die obere Hälfte des zweiten Parameters, wie K1 sie liest), Betrag und Zeit im
     Kampf. Daraus, im Gebiet und über alle Bretter: der Blockanteil *b* unter den landenden Treffern; die Blockminderung
@@ -2085,7 +2190,7 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
       Stapel zum Treffer *i* sind die Auslösungen in ihrer Dauer davor, höchstens acht; Excellence zählt den Treffer als
       aufgehoben, als obere Grenze. Preis: Excellence wiegt eher zu viel, solange unbelegt ist, welche Angriffe es nicht
       aufhebt.
-    - Stufe 2, Auslöser außerhalb der Treffer (umgesetzt in A1022):
+    - *Auslöser außerhalb der Treffer (A1022):*
       - *Gemessen:* deine Krits je Sekunde im Kampf; deine Kombos je Sekunde (die Kombo-Aktionen 44910 bis 44916, eine
         Nutzung je Aktion, auch wenn sie mehrere Gegner trifft); die Kampfdauer vom Ansagen des Kampfs bis zu seinem Ende.
         Die Tötungen je Kampf liest RSR aus dem Blatt: die Gegner, die jeder Kampf des Bretts listet. Die von Beginn an
@@ -2098,24 +2203,26 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
         - Excellence nach jeder Kombo (Heldenkrone, „Nullifies most attacks“, 9 s): Ein Treffer fällt mit der
           Wahrscheinlichkeit Kombos je Sekunde × 9 s in ein solches Fenster, höchstens 1. Heldenkrone und die Teile mit
           TP-Erholung tragen denselben Auslöser („upon completing a combo with a beastmaster instinctual skill“); hier
-          zählen alle sieben Kombo-Aktionen, bei der TP-Erholung (Stufe 4) nur die Intendierten (44914, 44915), an denen
-          sie gemessen ist. Die Instinktiven Kombos (44910 bis 44913, englisch „Instinctual Combo“) tragen das Wort des
-          Wirktexts; welche Menge auslöst, ist unbelegt. *Offen, mit Preis* (TODO, „Crucible: Kombo-Auslöser zählen für
-          Excellence und TP-Erholung verschiedene Mengen“): Konstruktion: eine Menge für alle Teile mit diesem Auslöser,
-          gelernt je Kombo-Art aus den Auslösungen mit getragenem Teil; bis dahin die Menge, an der die TP-Erholung
-          gemessen ist. Preis: Bis zur Messung wiegt die Heldenkrone zu wenig, falls auch die übrigen Kombos auslösen.
+          zählen alle sieben Kombo-Aktionen, bei der TP-Erholung (*TP, Abklingzeit, Krit-Stärke und Bewegung*) nur die
+          Intendierten (44914, 44915), an denen sie gemessen ist. Die Instinktiven Kombos (44910 bis 44913, englisch
+          „Instinctual Combo“) tragen das Wort des Wirktexts; welche Menge auslöst, ist unbelegt. *Offen, mit Preis*
+          (TODO, „Crucible: Kombo-Auslöser zählen für Excellence und TP-Erholung verschiedene Mengen“): Konstruktion:
+          eine Menge für alle Teile mit diesem Auslöser, gelernt je Kombo-Art aus den Auslösungen mit getragenem Teil;
+          bis dahin die Menge, an der die TP-Erholung gemessen ist. Preis: Bis zur Messung wiegt die Heldenkrone zu
+          wenig, falls auch die übrigen Kombos auslösen.
         - Rehabilitation bei Krit (Kaiserinnenspange, 2 %): Krits je Sekunde × 2 % × Kampfdauer Auslösungen, je 3 % deiner
           maximalen LP je Takt.
       - *Nicht gewogen, mit Grund in der Ladenzeile:* Guerrilla Tactics nach einer Flucht (Feiglingsmesser, `XBMItem`
         31: „Increases damage dealt by 18% and evasion by 4%“), weil der Text keine Dauer nennt. Die Dauer eines Status
         auf dir ist beim Erhalt messbar, und seine Vorgabe verlangt jede Wirkung gemessen und bewertet (*Seine Vorgabe
         (06.12.2026)*). *Offen, mit Preis* (TODO, „Crucible: Guerrilla Tactics des Feiglingsmessers nicht gewogen“):
-        Konstruktion: die Dauer an der Restzeit des Status beim ersten Erhalt messen, bis dahin nur den Kampf direkt nach
-        der Flucht zählen (untere Grenze); den Schaden ins Tempo, das Ausweichen in den Schutz, wie oft du fliehst, aus
-        der Fluchtrate des Wegs. Preis: Bis zur ersten Flucht mit dem Messer wiegt es nur seine +1 % Schaden und kann
-        verkauft werden. Hast-Stapel beim Ausweichen und Schaden-hoch-Stapel bei Krit sind Tempo (Stufe 3).
-    - Stufe 3, Tempo und Ertrag (umgesetzt in A1023):
-      - *Tempo, auf deinen Anteil am Schaden des Teams (A830):*
+        Konstruktion: die Dauer an der Restzeit des Status beim ersten Erhalt messen, bis dahin nur den Kampf direkt
+        nach der Flucht zählen (untere Grenze); den Schaden ins Tempo, das Ausweichen in den Schutz, wie oft du fliehst,
+        aus der Fluchtrate des Wegs. Preis: Bis zur ersten Flucht mit dem Messer wiegt es nur seine +1 % Schaden und
+        kann verkauft werden. Hast-Stapel beim Ausweichen und Schaden-hoch-Stapel bei Krit wiegt *Tempo und Ertrag der
+        Ausrüstung*.
+    - *Tempo und Ertrag der Ausrüstung (A1023):*
+      - *Tempo, auf deinen Anteil am Schaden des Teams (K13, „Tempo: Angriffswerte auf derselben Skala“):*
         - Zusatzschaden nach jedem Auto-Angriff (Äxte, 240 Potenz; nur ein solches Teil wirkt): deine Auto-Angriffe je
           Sekunde × 240 × gemessener Schaden je Potenz, geteilt durch deinen Schaden je Sekunde.
         - Gegenschaden (Rosenrüstung, 360 Potenz je physischem Treffer auf dich): physische Treffer je Sekunde aus der
@@ -2127,8 +2234,9 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
       - *Ertrag:* Beuterate +X %: X × die Heilung, die die Beute bis zum Endkampf erwarten lässt (A1009). Marken +X %:
         X × deine gemessenen Marken je Kampf × die Kämpfe bis zum letzten Laden, bewertet mit dem Wert je Marke der
         letzten Ladenwahl.
-      - Krit-Stärke, TP-Erholung, TP-Aufbau, Schnelle Wiederkehr und Bewegungstempo wiegt Stufe 4.
-    - Stufe 4, TP, Abklingzeit, Krit-Stärke und Bewegung (umgesetzt in A1026):
+      - Krit-Stärke, TP-Erholung, TP-Aufbau, Schnelle Wiederkehr und Bewegungstempo stehen unter *TP, Abklingzeit,
+        Krit-Stärke und Bewegung*.
+    - *TP, Abklingzeit, Krit-Stärke und Bewegung (A1026):*
       - *Belegt an seinen 20 Crucible-Mitschnitten (ACT, 11.11.–06.12.2026; Ausrüstung je Zeitpunkt aus „crucible gear
         held“; die Leiste aus Zeile 31, Byte 2 deine TP, Byte 3 die TP des Begleiters):*
         - Die Aktionen zeigen, welches Byte wessen TP ist: Die Äxte kosten deine TP (Kostenart 111), Dressur die des
@@ -2155,15 +2263,16 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
           Streitaxt) trug er nur 6 Minuten, zu wenig für ein Urteil.
         - Krit-Stärke: Den Grünen Barett trug er in einem Lauf; eine Aktion hatte genug Krits. Die beiden Werte dazu
           (1,82 mit, 2,02 ohne) nennen weder ihre Größe noch die Aktion; als Verhältnis von Krit zu gewöhnlichem Treffer
-          lägen sie über dem gemessenen 1,42-Fachen (*Tempo*) und mit dem Barett unter dem Wert ohne. Eine Wirkung
-          belegen sie nicht (unbelegt).
+          lägen sie über dem gemessenen 1,42-Fachen (K13, *Tempo: Angriffswerte auf derselben Skala*) und mit dem Barett
+          unter dem Wert ohne. Eine Wirkung belegen sie nicht (unbelegt).
       - *Bewertung:*
-        - TP: Was ein TP bringt, ist die Potenz der Lawinenaxt je TP ihrer Kosten, wie in „Die Rotation als Ganzes“
-          (Konzept 01). RSR zählt im Kampf jeden TP-Gewinn, auf den Wert ohne getragenen TP-Aufbau zurückgerechnet. Die
-          TP je Sekunde eines Satzes sind die Gewinne mit seinem TP-Aufbau, abgerundet wie im Spiel, und die Erholungen:
-          Intendierte Kombos je Sekunde × Chance × gemessene Rate × 100 TP mit TP-Aufbau. Bis zu fünf erwarteten
-          Erholungen gilt die Rate 0,44 aus seinen Mitschnitten. Was der Satz mehr bringt als keine TP-Ausrüstung, geht
-          mit dem Schaden je Potenz und deinem Schaden je Sekunde ins Tempo.
+        - TP: Was ein TP bringt, ist die Potenz der Hieblawine je TP ihrer Kosten, wie in Konzept 01,
+          „Die Rotation als Ganzes: Wann die TP in Äxte gehen und wann in den Abschluss“. RSR zählt im Kampf jeden
+          TP-Gewinn, auf den Wert ohne getragenen TP-Aufbau zurückgerechnet. Die TP je Sekunde eines Satzes sind die
+          Gewinne mit seinem TP-Aufbau, abgerundet wie im Spiel, und die Erholungen: Intendierte Kombos je Sekunde ×
+          Chance × gemessene Rate × 100 TP mit TP-Aufbau. Bis zu fünf erwarteten Erholungen gilt die Rate 0,44 aus
+          seinen Mitschnitten. Was der Satz mehr bringt als keine TP-Ausrüstung, geht mit dem Schaden je Potenz und
+          deinem Schaden je Sekunde ins Tempo.
         - Schnelle Wiederkehr: Für jede eigene Fähigkeit mit Schaden und Abklingzeit zählt RSR die Nutzungen je Sekunde
           und rechnet, wie weit sie an ihrer Abklingzeit hängt (Nutzungen je Sekunde × Abklingzeit mit getragener
           Wiederkehr, höchstens 1). Um diesen Anteil kommt sie mit mehr Wiederkehr öfter, mal ihrer gemessenen Potenz.
@@ -2171,29 +2280,27 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
         - Krit-Stärke: RSR misst den Krit-Mehrschaden getrennt mit und ohne getragene Krit-Stärke. Ab zehn Krits mit ihr
           gilt der Unterschied je Punkt; damit wiegt sie im Tempo. Bis dahin nennt die Zeile, wie viele Krits mit ihr
           gemessen sind.
-        - Bewegung: Der Teil deiner Last aus benannten Aktionen (nicht aus Auto-Angriffen) zählt mit 1/(1 + Tempo).
-          Ein langsamerer Satz trägt damit mehr Last, ein schnellerer weniger.
+        - Bewegung: Der Teil deiner Last aus benannten Aktionen (nicht aus Auto-Angriffen) zählt mit 1/(1 +
+          Bewegungstempo). Ein langsamerer Satz trägt damit mehr Last, ein schnellerer weniger.
       - *SWOT:* Stärke: Jede Wirkung steht auf einer Messung aus seinen Läufen und im Kampf. Schwäche: Bewegung und
         Erholungsrate stehen auf wenigen Läufen. Chance: Die Messung im Kampf korrigiert die Erholungsrate (ab fünf
-        erwarteten Erholungen). Die Bewegung korrigiert keine Messung: Sie zählt fest mit 1/(1 + Tempo), auf einer
-        Schätzung aus zwei Brettern, und −20 % ist ungemessen. Mit 52,9 % deiner Last aus benannten Aktionen wiegen die
-        Mystischen Schuhe so viel wie „Damage Taken −17,6 %“, Genji-Rüstung und Streitaxt kosten 13 % Last (meine
-        Rechnung aus den Anteilen unter *Ausweichen ist Schadensminderung*). *Offen, mit Preis* (TODO, „Crucible:
-        Bewegungstempo ohne Messung im Kampf gewogen“): Konstruktion: benannte Treffer je Minute mit und ohne getragenes
-        Bewegungstempo je Brett über die Sitzung messen, mit dem Rückfall 1/(1 + Tempo) bis zu einer Mindestzahl Minuten.
-        Preis: bis zu dieser Mindestzahl wie heute. Bedrohung: Spielt er
-        später mit mehr Erfahrung, rechnet das Modell die Bewegung zu hoch; die Bewegung wiegt aber nur den Teil der
-        Last aus benannten Aktionen.
-      - *Gegenthese:* „Der Schaden je TP aus der Lawinenaxt unterschätzt die Instinktaktionen bei 250 TP.“ Zutreffend
+        erwarteten Erholungen). Die Bewegung korrigiert keine Messung: Sie zählt fest mit 1/(1 + Bewegungstempo), auf
+        einer Schätzung aus zwei Brettern, und −20 % ist ungemessen. Mit 52,9 % deiner Last aus benannten Aktionen
+        wiegen die Mystischen Schuhe so viel wie „Damage Taken −17,6 %“, Genji-Rüstung und Streitaxt kosten 13 % Last
+        (meine Rechnung aus den Anteilen unter *Ausweichen ist Schadensminderung*). *Offen, mit Preis* (TODO,
+        „Crucible: Bewegungstempo ohne Messung im Kampf gewogen“): Konstruktion: benannte Treffer je Minute mit und ohne
+        getragenes Bewegungstempo je Brett über die Sitzung messen, mit dem Rückfall 1/(1 + Bewegungstempo) bis zu einer
+        Mindestzahl Minuten. Preis: bis zu dieser Mindestzahl wie heute. Bedrohung: Spielt er später mit mehr Erfahrung,
+        rechnet das Modell die Bewegung zu hoch; die Bewegung wiegt aber nur den Teil der Last aus benannten Aktionen.
+      - *Gegenthese:* „Der Schaden je TP aus der Hieblawine unterschätzt die Instinktaktionen bei 250 TP.“ Zutreffend
         für Rudel, in denen die Äxte warten (A889). Der Wert ist eine Untergrenze; er überschätzt keinen Kauf.
       - *Falsifikation, ausgeliefert und nichts ändert sich?* Ohne Kampf seit dem Laden fehlen TP und Nutzungen; dann
         stehen TP-Wirkungen und Wiederkehr bei 0, und die Zeile nennt das.
-  - *Umgesetzt, Stufe 1:* Messung je Treffer (`CrucibleBoard.RecordTaken`: Block, Parade, Aspekt, Aktion; Spurzeile
+  - *Ort im Code (A1017):* Messung je Treffer (`CrucibleBoard.RecordTaken`: Block, Parade, Aspekt, Aktion; Spurzeile
     „crucible hits:“ am Kampfende) und die Bewertung von Blockstärke, Aufsaugen und den Status bei Block und Treffer
     (`BeastmasterCrucibleEffects.cs`: `BlockFactor` und `EventCover` im Faktor der Ausrüstung, `Fold` und
     `WornFactors`). Die Ladenzeile nennt je Teil, worauf die Bewertung steht (`EffectBasis`); nicht gewogen und so
-    genannt ist nur, was „Nicht gewogen, mit Grund in der Ladenzeile“ (Stufe 2) nennt. Die Stufen 2 bis 4 sind
-    umgesetzt (A1022, A1023, A1026).
+    genannt ist nur, was *Nicht gewogen, mit Grund in der Ladenzeile* nennt.
     - *Tragende Annahme:* Die Treffer des schwersten Kampfs sind mit der damals getragenen Ausrüstung gemessen; ein
       Treffer, den ein getragener Blink aufhob, fehlt in ihnen. Die Bewertung unterschätzt deshalb, was ein zweites
       Teil derselben Art bringt, und ebenso das getragene Teil selbst: Seine Wirkung wird auf eine Folge gerechnet, aus
@@ -2215,99 +2322,6 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
   - *Falsifikation, ausgeliefert und nichts ändert sich?* Hält ein Brett kein Wasser, bringt der Wasserschild für sein
     Aufsaugen 0; richtig so, und die Zeile sagt warum. Messweg: Die Ladenzeile nennt je Wirkung ihren Anteil
     („blocks: …“, „absorbs water: …“); die Spur „crucible hits:“ nennt Blockanteil, Blockminderung und Elementanteile.
-  *Tempo: Angriffswerte auf derselben Skala (A830; seine Hinweise vom 15.11.2026: „ist ‚hast' bei den buffs nicht eine
-  beschleunigung der Angriffe und somit der angriffsstärke? … ich habe das gefühl, dass gewisse fähigkeitsboni überhaupt
-  nicht gewertet werden", „je besser die begleiter im brett werden, desto geringer ist doch die gefahr. das müsste mit
-  eingerechnet werden" und „das was nicht aufgrund externer recherche belegt werden kann, könnte doch durch einmaligen
-  ingame kauf und nutzung belegt werden"):*
-  - *Befund (Fall A830):* Die Skala zählte nur Werte, die Schaden abhalten (LP, Schaden, Verwundbarkeit, Ausweichen,
-    Heilung). Schaden ausgeteilt, physischer und magischer Schaden ausgeteilt, Kritrate, Hast und Verlangsamung nannte
-    das Fenster nur. Das betrifft in `XBMItem` 21 Stücke mit „Damage Dealt", 14 mit „Physical Damage Dealt", 13 mit
-    „Critical Hit Rate", 13 mit Hast, 5 mit „Magic Damage Dealt" (Ausrüstung und Futter, gezählt 15.11.2026). Hast ist
-    im Blatt selbst erklärt: „Reduces weaponskill cast time and recast time, spell cast time and recast time, and
-    auto-attack delay" (Ninja-Gewand, Rahmkäse-Simulakrum) – deine Waffenkünste und Auto-Angriffe kommen um den Anteil
-    schneller.
-  - *Wen es trifft:* Bestienausrüstung wirkt auf dich; nur ein Stück mit „※Effects also apply to summoned familiar"
-    (Krone der Wildheit, Stab der Weisheit) auch auf den Begleiter. Futter wirkt auf den Begleiter, der es frisst.
-  - *Wie viel Schaden du selbst machst (gemessen, ACT 15.11.2026, Crucible, zwei Mitschnitte):* Auf die Gegner kamen von
-    dir 369.979, von deinen Begleitern 177.261 Schaden, von anderen 12.952 – du machst rund zwei Drittel (68 %) des
-    Teamschadens, mit Schildspalter, Klingenbiss, Schmetteraxt, Schildansturm und 39.333 aus Auto-Angriffen.
-    Kritische Treffer machen das 1,42-Fache (Attacke 71 gegen 50, Klingenbiss 529 gegen 380, Schildspalter 650 gegen 455,
-    Schmetteraxt 173 gegen 120, je Median), direkte Treffer das 1,24-Fache; Krit-Rate rund 10 %.
-  - *Was davon dich schützt (gemessen, ACT 15.11.2026, Brett 2, zwei Mitschnitte):* Auf dich kamen aus Gegnertreffern
-    5.631 Schaden, davon 3.239 (57 %) aus Auto-Angriffen; auf deine Begleiter 12.899, davon 8.215 (64 %). Die
-    Auto-Angriffe der Gegner tragen im Crucible eigene Aktionen (`Action` 50784, 49680, 50216: Kategorie „Auto-attack",
-    ohne Namen), nicht 7 und 8 – RSR liest die Kategorie aus dem Blatt. Belegt ist: Ein Gegner greift automatisch in
-    festem Takt an („auto-attack delay", das Hast verkürzt), ein Kampf, den das Team schneller beendet, hat also im
-    selben Verhältnis weniger Auto-Angriffe. Ob er auch weniger
-    Fähigkeiten auf dich bringt, belegt keine Quelle und kein Mitschnitt (Bosse wechseln an LP-Schwellen, und jede
-    Mechanik kommt trotzdem).
-  - *Regel:* Das *Tempo* der Ausrüstung ist der Faktor, um den das Team schneller Schaden macht: dein Anteil am
-    Teamschaden mal deinem Faktor plus der Anteil der Begleiter mal ihrem. Dein Faktor je Stück: (1 + Schaden
-    ausgeteilt) · (1 + physischer · dein physischer Anteil) · (1 + magischer · dein magischer Anteil) · (1 + Kritrate ·
-    Krit-Mehrschaden) / (1 − Hast) / (1 + Verlangsamung); Stücke multiplizieren wie die Abwehr (meine Ableitung). Der
-    Begleiterfaktor zählt nur Stücke, die auch auf ihn wirken, mit seinem eigenen physischen Anteil. Auf der Skala von
-    Laden und Schatz senkt das Tempo nur den Teil deiner gemessenen Last, der aus Auto-Angriffen kommt (gemessen je
-    Sitzung; vor der ersten Messung 57 % aus seinem Mitschnitt): Last mal (1 − Anteil + Anteil / Tempo). Beispiel:
-    Tempo 1,1 bei 57 % senkt die Last um 5 %, so viel wie „Damage Taken −5 %". Das Fenster nennt bei jedem
-    Angriffsstück sein Tempo.
-  - *Futter im Tempo:* Futter mit „Damage Dealt", physischem oder
-    magischem Schaden, Kritrate oder Hast macht den Begleiter, der es frisst, schneller – mit demselben Faktor wie ein
-    Ausrüstungsstück, auf den physischen Anteil der Begleiter. Der Begleiterfaktor im Tempo ist das Mittel über den
-    Kader, je Begleiter sein Futter (gefressen zählt, was das Begleiterfenster führt). Es gilt für jede Ausrüstung
-    gleich, auch für keine: Das Tempo eines Stücks ist das Verhältnis mit und ohne es, und das Futter darf nicht als
-    Wirkung des ersten Stücks erscheinen (A832). Die Hornwahl (K6, K7) zählt den
-    Schaden eines Begleiters mit diesem Futterfaktor statt nur mit „Damage Dealt"; die Futterempfehlung bricht einen
-    Gleichstand der wirksamen LP mit ihm. Grund (Fall A830): RSR las „Physical Damage Dealt +25 %" (Eier-Simulakrum)
-    als „Damage Dealt" und zählte Hast und Kritrate im Futter gar nicht.
-  - *Nicht im Test des Wegs, an der Campsite und in den gelernten Lasten:* Diese Rechnungen halten Schutz, Rast, Futter
-    und Käufe zurück (K15). Sie rechnen mit den gemessenen Lasten je Kampf und Rang (A729) – stärkere Begleiter senken die
-    Gefahr dort über die Messung, nicht über eine Annahme.
-  - *Was RSR selbst misst (Z15):* deinen Anteil am Teamschaden, deinen und den physischen Anteil der Begleiter (Angriffsart
-    jedes Treffers), den Krit-Mehrschaden (je Aktion kritische gegen gewöhnliche Treffer, Kennzeichen im Treffer) und den
-    Anteil der Auto-Angriffe an deiner Last – laufend, über die Sitzung. Bis zur ersten Messung gelten die Werte aus
-    seinem Mitschnitt (68 %, 42 %; physisch: alle gemessenen Waffenkünste physisch; Auto-Angriffe 57 %, über alle 19 Mitschnitte 47,1 %: offen mit
-    Preis unter *Ausweichen ist Schadensminderung*).
-  - *Verworfen (A830):* Das Tempo als Teiler jeder Last, auch im Test des Wegs und
-    beim Lernen.
-    Die Annahme „Last wächst mit der Dauer" ist für die Senke nicht belegt, und die Tafeln halten den schwersten Wert:
-    Ein schneller Lauf hätte die Last dauerhaft verzerrt, ein noch schnellerer sie unterschätzt. Der Weg galt dann als
-    getragen, und Sparsamkeit, Geizhals, Rast und Futter hielten Schutz zurück, den er brauchen konnte (C206).
-  - *Nicht in den Verlusten der Begleiter (K11):* Sie halten einen Begleiter für den Endkampf zurück und lernen den
-    größten Verlust je Einsatz (Tafeln mit dem schwersten Wert) – dieselbe Lage wie der Test des Wegs; ein Einsatz
-    dauerte am 15.11.2026 14 bis 61 s (Quartile, 62 Einsätze), ein schnelleres Team kürzt ihn nur, wo die Gegner vorher
-    fallen. Stärkere Begleiter zählen dort über die Verluste je Rangstufe (A703, A729). *Preis:* Die Reserve hält eher
-    zu oft zurück als zu selten.
-  - *Offen, mit Preis:* Der Anteil am Teamschaden ist mit
-    der getragenen Ausrüstung gemessen (wenig zu hoch, Wirkung nur auf der Skala). Der Krit-Mehrschaden ist früh in der
-    Sitzung verrauscht (Mittel der Verhältnisse, direkte Treffer und Schwächen darin). Hast wirkt laut Blatt nicht auf
-    oGCDs; die Formel nimmt sie für deinen ganzen Schaden (höchstens Hast mal Anteil der oGCDs). Kritrate als
-    Prozentpunkte ist meine Lesart.
-  - *Gegenthesen:* (1) *Angriffswerte schützen dich auch über die Fähigkeiten der Gegner:* unbelegt, siehe oben; gezählt
-    wird nur der Anteil der Auto-Angriffe. (2) *Ausgeliefert, und nichts ändert sich:* Ohne Angriffsstück im Angebot
-    bleibt die Wahl gleich; sonst steht es mit einem Wert und seinem Tempo im Fenster, und die Spur „crucible pace: …"
-    zeigt Anteil, Krit-Mehrschaden und Auto-Anteil.
-  *Grund im Fenster:* Jedes Angebot steht im Fenster mit seinem Namen in der Sprache des Clients, seinem Wert auf der
-  Skala und dem, was sie nicht misst; das empfohlene zuerst, mit dem Abstand zum nächstbesten.
-  *Seine Lage (07.11.2026, Zahlen aus seinem Routenfenster kurz davor):* Ein Kampf kostete rund 4 %, Vorrat 36 %,
-  danach noch drei Kämpfe (Gegner, Elitegegner, Endgegner). Die Mystischen Schuhe: Ausweichen 8 % auf den physischen
-  Teil von drei Kämpfen, rund 0,5 % (12 % Last, davon 55,5 % physisch), und +15 % auf 36 % Vorrat,
-  rund 5 % – zusammen rund 6 %, dazu 50 % schneller laufen (nicht gemessen). Das Bestien-Pulver III: 40 % für dich und
-  die Verbündeten in der Nähe, einmal. Ninja-Augenklappe und Flammenschild: damals keine Sicherheit auf der Skala (Hast,
-  kritische Treffer, Block, Schaden, Feuer absorbieren). Heute wiegt sie Block und Aufsaugen (*Wirkungen außerhalb der
-  Skala*) und das Tempo auf dem Auto-Anteil (*Tempo*); die Blockstärke des Flammenschilds (+50 %) brächte auf drei
-  Kämpfe zu 4 % rund 0,35 % (0,28 × 0,21 × 0,5 × 12 %, meine Rechnung), dazu sein Aufsaugen nach dem Feueranteil der
-  Last – weit unter den 40 % des Pulvers. Die Wahl stimmt also; ihr Grund im Fenster fehlte.
-  *Der Laden:* Er wählt mehrere Stücke mit Marken auf derselben Skala, Stück für Stück nach dem Wert je Marke (K10,
-  „Eine Skala, sobald ein Kampf gemessen ist", A659).
-  *Gegenthese 1 (Ausrüstung unbekannt):* Vor dem ersten Laden kennt RSR deine Ausrüstung nicht, und was ein Zufallsfeld
-  gab, sieht es nicht. Nicht widerlegt: Die Empfehlung kann ein Stück vorziehen, dessen Wirkung du schon trägst; Preis:
-  eine schwächere Wahl. Ausrüstungsplätze vor dem ersten Laden: RSR nimmt einen freien an.
-  *Gegenthese 2 (Daedalus' feste Gewichte):* Daedalus wertet mit festen Gewichten je Wert (LP +1,0, Schaden genommen
-  −1,5 …). RSR rechnet wie im Laden am gemessenen Schaden der Kämpfe (A570) – dieselbe Skala an beiden Stellen, keine
-  zweite.
-  *Gegenthese 3 (Wahl von Hand mit Diebesmesser):* Nimmt er die erste Wahl selbst, weiß RSR nicht, welche Zeile genommen
-  ist, und kann sie erneut empfehlen. Nicht widerlegt; das Spiel gibt sie nicht zweimal, und die zweite Wahl trifft er.
 
 - *K17 – Beute nach dem Kampf* (A892; seine Meldung vom 18.11.2026: „brett 3, kampf gegen vogel: es erscheint kein
   vorschlag, was als loot zu nehmen ist"). Nach jedem Kampf mit Beute empfiehlt RSR, was zu nehmen ist (Option 1,
@@ -2317,20 +2331,20 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
   *Mechanik:* Das Fenster `XBMContentsBooty` („Du hast Beute gefunden. Nimm sie gesammelt entgegen oder wähle einzelne
   Beutestücke aus.") bietet die Marken des Kampfs (Wert 4, genommen 5) und bis zu vier Stücke. Je Stück k steht an
   6 + 5·k, ob es da ist, an 9 + 5·k seine `XBMItem`-Zeile und an 129 + k, ob es genommen ist. Belegt durch:
-  - seine Spur vom 15.11.2026, fünf Fenster mit je drei Stücken und 1.200 Marken: ein Zauberbuch (Zeilen 130 bis 132,
-    2.000 Potenz auf 12 Yalm), „Tome of the Impervious" (137), „Temporal Sand" (138);
+  - seine Spur vom 15.11.2026, fünf Fenster mit je drei Stücken und 1.200 Marken: ein Reißzahn (Reißzahn des Wassers,
+    des Blitzes oder der Erde, `XBMItem` 130 bis 132, 2.000 Potenz auf 12 Yalm), Grimoire der Unantastbarkeit (137),
+    Sand der Zeit (138);
   - LazyCrucible cfc5ac5 (18.11.2026), `Screens.ReadBooty`;
   - ECommons 7d50941, `ReaderXBMContentsBooty`.
 
-  „Alle nehmen" ist der Knoten 46 (LazyCrucible, `ActuationGuard`, Werkzeugquelle). Den Rückruf für ein einzelnes
-  Stück belegt keine Quelle.
-  *Was das Nehmen im Kampf und in der Wertung ändert:*
+  „Alle nehmen" ist der Knoten 46 (LazyCrucible, `ActuationGuard`, Werkzeugquelle). Den Rückruf für ein einzelnes Stück
+  belegt keine Quelle. *Was das Nehmen im Kampf und in der Wertung ändert (Punkte unter *Boni*):*
   - Ein Gegenstand kostet nur einen der Plätze im Inventar des Bretts. Er bringt Sicherheit, Schaden oder nichts, und
-    gehalten zählt er für „Sammelleidenschaft" (zehn gehalten, 1.000). „Sparsamkeit" verwirkt erst das Benutzen, nicht
-    das Nehmen.
-  - Marken zählen für „Talerregen" (2.000 gehalten, 500).
-  - Ausrüstung kostet „Mit leeren Händen" (750), solange in diesem Lauf noch keine erworben ist. Sie zählt für „zehn
-    Teile gehalten" (500), und manches Stück schadet dir (`SelfHarm`).
+    gehalten zählt er für „Sammelleidenschaft" (zehn gehalten). „Sparsamkeit" verwirkt erst das Benutzen, nicht das
+    Nehmen.
+  - Marken zählen für „Talerregen" (2.000 gehalten).
+  - Ausrüstung kostet „Mit leeren Händen", solange in diesem Lauf noch keine erworben ist. Sie zählt für
+    „zehn Teile gehalten", und manches Stück schadet dir (`SelfHarm`).
   - Nehmen kostet also nie Sicherheit, außer bei schadender Ausrüstung. Einen Preis hat es nur über die Plätze und den
     einen Bonus.
   *Optionen:*
@@ -2342,12 +2356,12 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
   *Abwägung:* (3) widerspricht Entscheidung C (A533: ohne Klick nimmt RSR nichts). (2) spart einen Klick gegenüber
   dem Knopf im Spielfenster. Es braucht aber eine Bestätigung, deren Text RSR nur englisch prüfen könnte; beim deutschen
   Client sperrt LazyCrucible sie aus diesem Grund. Der Klick im Spiel ist gleich teuer. (1) bringt die Entscheidung
-  ohne neue Eingabe ins Spiel. *Gewählt:* (1). Der Knopf kommt nach, sobald der Rückruf eines einzelnen Stücks belegt
-  ist; dann lohnt er, weil RSR auch eine Teilmenge nehmen könnte.
+  ohne neue Eingabe ins Spiel. *Gewählt:* (1). Ein Knopf lohnt erst mit einem belegten Rückruf für ein einzelnes Stück,
+  weil er dann auch eine Teilmenge nehmen könnte; diesen Rückruf belegt keine Quelle.
   *Wahl:*
   1. Stücke, die schon gehalten oder getragen werden, scheiden aus, ebenso alles schon Genommene.
   2. Steht „Mit leeren Händen" noch (keine Ausrüstung in diesem Lauf) und trägt der Spieler den schwersten Weg bis zum
-     Endkampf ohne sie (`CarriesToFinal`, wie beim Schatz, A690), bleibt jede Ausrüstung liegen. Grund: 750 Punkte; der
+     Endkampf ohne sie (`CarriesToFinal`, wie beim Schatz, A690), bleibt jede Ausrüstung liegen. Grund: der Bonus; der
      Lasttest deckt die gemessenen Kämpfe. Preis: ein Tod, den ein zweites Leben aus der Beute aufgefangen hätte, wenn
      ein Kampf alle LP über der Trankschwelle in einem Zug nimmt (wie im Laden, K15, „Keine Marken ausgegeben“).
   3. Dann die Rangfolge des Ladens (`RankOffers`, Preis null, eine Skala): zweites Leben, Schutz gegen einen tödlichen
@@ -2361,9 +2375,9 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
   *Fenster und Einstellung:* „RSR - Crucible spoils" zeigt jedes Stück mit „take" oder „leave" und dem Grund. Die
   Einstellung des Schatzes gilt für beide: „Recommend what to take from a Crucible treasure or spoils", ab Werk an. Es
   ist dieselbe Entscheidung auf derselben Skala, und eine zweite Einstellung trüge keinen eigenen Grund.
-  *Im Kampf:* Nach dem Vogelkampf des dritten Bretts sieht er „Take all" mit Zauberbuch, Tome of the Impervious und
-  Temporal Sand. Ist nur ein Platz frei, sieht er das Zauberbuch (Schaden) hinter dem Tome (Schutz gegen
-  physische Treffer) und dass es liegen bleibt; bei vollem Inventar gilt der Tausch (*Gegenthese (Tausch gegen
+  *Im Kampf:* Nach dem Vogelkampf des dritten Bretts sieht er „Take all" mit Reißzahn, Grimoire der Unantastbarkeit und
+  Sand der Zeit. Ist nur ein Platz frei, sieht er den Reißzahn (Schaden) hinter dem Grimoire (Schutz gegen
+  physische Treffer) und dass er liegen bleibt; bei vollem Inventar gilt der Tausch (*Gegenthese (Tausch gegen
   Gehaltenes)*). Bei einer Ausrüstung in der Beute, ohne dass er im Lauf schon eine trägt und
   während er den Weg ohne sie trägt, sieht er sie mit „leave: keeps Mit leeren Händen (750)".
   *Falsifikation:*
@@ -2376,120 +2390,124 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
     Beutefenster öffnet erst nach dem Lauf der Regel. Messweg: die Spurzeile „crucible spoils: …" je geöffnetem Fenster,
     Vorhersage `crucible-spoils-line-form`.
   *Gegenthese (Tausch gegen Gehaltenes):* Bei vollem Inventar kann ein Stück der Beute mehr wert sein als ein
-  gehaltenes, und das Spiel fragt beim Nehmen, wovon du dich trennst. Es gilt der Tausch („Plätze über das Brett“,
-  A1009). Widerlegt (Fall A1009): eine Empfehlung, die dann nur den fehlenden freien Platz nennt, gestützt auf fünf
-  Fenster mit je einem gehaltenen Gegenstand; seine Spur vom 30.11. bis 03.12.2026 zeigt: Er hielt zweimal zehn
-  Gegenstände und zweimal zehn Ausrüstungsteile und warf fünfmal ab.
+  gehaltenes, und das Spiel fragt beim Nehmen, wovon du dich trennst. Zutreffend; deshalb gilt der Tausch
+  („Plätze über das Brett“, A1009). Grund: Ein volles Inventar kommt vor – seine Spur vom 30.11. bis 03.12.2026 zeigt
+  zweimal zehn Gegenstände, zweimal zehn Ausrüstungsteile und fünf Abwürfe –, und eine Empfehlung, die dann nur den
+  fehlenden freien Platz nennt, ließe das bessere Stück liegen.
 
-- *K12 – Die Eier des Zu* (A572, aus Daedalus 74659a6, v0.1.112: „Every egg broken before it hatches makes the Zu
-  stronger, and a run died there after three were broken: a weaponskill went straight into an egg, Shield Charge (it hits
-  everything within 6 yalms of its target) broke the two beside a hatched Cockerel, and Tempered Release went out at a
-  Pullet"). Der zu piece (Namensblatt 14572) ist ein Elitegegner des dritten Bretts; seine Eier sind „zu egg" (14575,
-  14576). *Was gilt:* Solange ein zu piece lebt, ist ein zu egg kein Ziel und trifft keine Fläche (Konzept 03, „Gegner,
-  die keine Fläche treffen darf") – Schildansturm, Parting Blow und jede andere Fläche suchen einen Mittelpunkt ohne Ei
-  oder warten. Einstellung „Crucible of the Unbroken - Zu logic", ab Werk an, neben Upstreams Ymir- und Siren-Regel.
-  *Verworfen:* Daedalus' Freigabe der Flächen, sobald der Zu unter 15 % fällt: eine Zahl ohne Herleitung; ob ein Ei dann
-  noch schadet, belegt nichts. *Gegenthese:* Ohne Flächen dauert der Kampf länger. Widerlegt im Sinne seiner Spielweise:
-  Ein stärkerer Zu kostet LP, die längere Dauer Schaden.
-  - *Die übrigen Tötungsregeln der Bretter* (A588; die Regeln selbst: Konzept 03, „Tötungsregeln"; Einstellung „Kill
-    rules of known fights", ab Werk an). Quelle der Kämpfe: BossModReborn 27be42256 (05.11.2026, Werkzeugquelle,
-    Module „Contributed" oder „WIP"), Daedalus 74659a6 (Feldnotizen), GluttonyCombo 1.0.4.305 (15.10.2026, Mitschnitte),
-    die Blätter (xivapi v2, 05.11.2026).
-    - *Tablitauren, Brett 2 – gemeinsam:* younger und elder tablitaur piece (14556, 14555). Fällt einer, beginnt der
-      andere Endless Slashes (48214, 9 s Wirkzeit laut Blatt), danach trifft eine Linie von 80 × 70 Yalm die Arena
-      (48216; BossModReborn: „Enrage – if one dies before the other too early"). Daedalus im Feld (25.10.2026): ein
-      Stier fiel, der andere stand auf 72 %, der Überlebende tobte. Fenster 9 s, Rücklage 4,5 s des Stroms.
-      *Gesehen (sein Lauf vom 08.11.2026, Kampf 11; A683):* Der Ältere wurde bei 414 LP gehalten (Rücklage 576 LP).
-      Danach war er für seinen Endlos-Schwung 26 s nicht anwählbar. Der Jüngere wurde bei 176 LP gehalten, bis der
-      Ältere zurück war. Beide fielen 2 s nacheinander, ohne Endless Slashes. Weil RSR den Älteren in diesen 26 s nicht
-      mitzählte, war der Jüngere frei und kam dem Fall auf etwa 3 s nahe; deshalb zählt jedes lebende Mitglied (Konzept
-      03, „Tötungsregeln", Gegenthese 1).
-    - *Lamien, Medusa-Kampf, Brett 5 – gemeinsam:* lamia piece (14661). Eine lebende Lamia wirkt Raise (49287, 10 s) auf
-      eine tote; unterbrechbar (K4). Fenster 10 s. Daedalus (02.11.2026): „should just balance anyway".
-    - *Morpho und Abaddon, Drachen-Kampf, Brett 5 – erst danach:* Ein morpho piece (14656) fällt nicht, solange ein
-      abaddon piece (14655) lebt – kein Ziel, keine Fläche: Sein Tod verwirrt dich (BossModReborn: „Killing MorphoPiece
-      will cause confuse debuff as well, must be eaten by AbaddonPiece"; sein Zauber Delusion Dust trifft jeden mit
-      „Confused", eorzeantavern). Ein abaddon piece ist kein Ziel, solange ein morpho piece lebt: Er frisst sie (BossModReborn:
-      „Don't kill until all MorphoPiece are dead"; GluttonyCombo: nie vor ihnen töten). Ihn treffende Flächen bleiben
-      erlaubt: Er hat viele LP, und erst sein Fall vor dem letzten Morpho schadet. Die Erlaubnis gilt aber auch, wenn
-      seine LP unter einen deiner Flächentreffer sinken; dann tötet eine Fläche ihn vor dem letzten Morpho, und der Tod
-      jedes weiteren Morpho verwirrt dich. *Offen, mit Preis* (TODO, „Crucible: Flächen auf Abaddon ohne Grenze seiner
-      LP“): Konstruktion: Flächen auf ihn bleiben erlaubt, solange seine LP über deinem größten Flächentreffer liegen.
-      Preis: Darunter warten deine Flächen auf die Gegner bei ihm, und der Kampf dauert länger. *Verworfen:* GluttonyCombos „bis 35 %
-      anschlagen und halten" – eine Zahl ohne Herleitung; die Zeit bis zum Fressen kürzt es nicht, und seine Regeneration
-      (Rehabilitation, eine Minute, mit jedem Morpho erneuert; Quelling Wave entfernte sie in 15 Würfen nie) hebt den
-      Halt wieder. Lebt kein Abaddon mehr, fallen Morphos wie jeder Gegner (Wit's End verwirrt nach 16 Stufen ohnehin).
-    - *Myconiden, Gedankenschinder-Kampf, Brett 5 – nur am Ort:* Ein myconid piece (14634) fällt nur in einer Pfütze von
-      Void Water III, solange der mindflayer piece (14633) lebt – außerhalb kein Ziel, keine Fläche. Außerhalb legt sein
-      Tod Spore Spill (49196, 6 Yalm, 1 s, Gift) und eine Pilzzone; in der Pfütze nicht (Spieltext im Kampf: „Moisture
-      dampens the proliferation of spores!", consolegameswiki; eorzeantavern; Forum). Die Pfütze ist das Bodenobjekt
-      2005400 (BossModReborn 0x1E9998), ihr Radius der Wirkradius von Void Water III (49200: 8 Yalm laut Blatt);
-      verbraucht ist sie im Ereigniszustand 7 (BossModReborn, `EventState`). BossModReborn prüft mit 6 Yalm – das ist der
-      Radius von Spore Spill, nicht der Pfütze. Hinein gehst du oder BossModReborn: Dessen Modul will dich in den Pfützen
-      (`PersistentInvertibleVoidzone`, ab Kampfbeginn umgekehrt), die Myconiden folgen dir.
-    - *Königs-Ahriman-Ebenbild (14688), Zweites Meisterbrett – nur zu einer Zeit, sonst zuerst (A675):* Roulette (49418)
-      bindet dich neben eine Sanduhr des Todes (final hourglass, 14689; deutsche Namen: xivapi v2, `language=de`) und setzt eine namenlose Nadel in die Mitte (BNpcBase 19738).
-      Dass die Sanduhr schwer anzuvisieren war, behebt 7.58 (Patchnotes); RSR liest sie aus der Liste anwählbarer
-      Gegner. Die Nadel zeigt nur
-      entlang der vier Achsen und rückt in festem Takt eine Vierteldrehung weiter; bricht die Sanduhr, feuert der nächste
-      Takt Death (49422, Kegel, 23 Yalm laut Blatt) entlang der Nadel, und Death legt Verhängnis (5421, „Certain death
-      when counter reaches zero", nicht entfernbar; xivapi v2, 07.11.2026). Ungebrochen trifft Death ebenso, wenn ihr
-      Wirken nach rund 25 s endet. Quellen: GluttonyCombo cb5bf32 (07.11.2026, BSD-3; `BST_CrucibleLogic`,
-      `BST_CrucibleData`: Aufzeichnungen ihrer Läufe – Death tötete sechsmal von sechs, Takt 1,5605 s aus 16 Death, Drehung
-      0,49 s nach dem Takt, Treffer bis Bruch 0,4 und 0,67 s, größter Treffer 67 % ihrer LP; ihre Halteregel laut
-      Versionshinweis im Spiel unbestätigt), Icy Veins („The hourglass cleaves in the cursor's direction when it dies"),
-      Tekz' Modul (Sanduhr Vorrang 6, Nadel −1). *Was gilt:*
-      - *Zuerst:* Die Sanduhr geht jedem Gegner vor (Konzept 03, Regel 3): Ihr Wirkende tötet wie ein Bruch zur falschen
-        Zeit. GluttonyCombo verlor einen Lauf, weil sie neben Hapalit und Dirty Eye nie angegriffen wurde.
-      - *Nicht zur falschen Zeit:* Hat sie LP verloren, ist sie kein Ziel und trifft keine Fläche, solange ein Bruch durch
-        einen Schlag jetzt Death auf dich lenken kann. Der Bruch landet frühestens nach der gemessenen Laufzeit eines
-        Tastendrucks bis zur Antwort des Servers (`RoundTrip`) und spätestens einen Takt danach (die gemessenen 0,4 und
-        0,67 s liegen darunter); Death feuert am ersten Takt danach – je Druck einer von zwei aufeinanderfolgenden Takten.
-        Ein Takt trifft dich, wenn die Nadel dann in deine Halbebene zeigt und du in Reichweite von Death stehst (samt
-        deines Trefferkreises): Die Breite des Kegels nennt kein Blatt, aber kein Kegel unter 180° erreicht dich von der
-        Seite oder von hinten.
-      - *Takt aus der Nadel:* Den Takt misst RSR am Abstand zweier Drehungen, den Drehsinn an der Drehung, den Versatz des
-        Takts vor der Drehung an einem beobachteten Death mit der Drehung danach; bis dahin gelten GluttonyCombos
-        Messungen (1,5605 s, 0,49 s).
-      - *Nicht halten:* bei vollen LP – der erste Schlag bricht sie nicht (größter gemessener Treffer 67 %); wenn getragene
-        Ausrüstung gegen Verhängnis feit („Doom Resistance +100%") – dann fällt sie, sobald es geht; solange die Nadel
-        nicht gelesen ist (keine Drehung gesehen); und wenn der nächste sichere Druck erst nach dem Ende ihres Wirkens
-        bräche – dann trifft Death ohnehin, und warten gewinnt nichts.
-      - *Wie lange:* In deine Halbebene zeigen zwei der vier Richtungen, sobald du nicht genau auf einer Achse stehst – ein
-        Viertel der Zeit ist frei, das Halten endet spätestens nach drei Takten (rund 4,7 s); ihr Wirken lässt rund 25 s.
-        Der Preis ist Zeit, nicht LP: Eine schmalere Annahme (GluttonyCombos 60°) gäbe die Hälfte frei, träfe dich aber, wenn
-        der Kegel breiter ist und du schräg stehst. Modell `roulette_needle_model.py` (07.11.2026): Bei Kegeln von 45°, 60°
-        und 89° halber Breite und einem Verzug von 0 bis einem Takt bricht kein freigegebener Druck die Sanduhr auf dich;
-        ohne Regel trifft Death in einem Viertel bis der Hälfte der Brüche, mit der Richtung zum Zeitpunkt des Drucks oder
-        ohne Laufzeit ebenfalls.
-      *Im Kampf:* Roulette bindet dich östlich der Mitte, etwas nördlich der Achse; die Nadel rückt jeden Takt weiter
-      (Norden, Westen, Süden, Osten). In deine Hälfte zeigen Osten und Norden. Dein erster Schlag nimmt der Sanduhr 60 %.
-      Als dein nächster GCD bereit ist, wären die möglichen Takte des Bruchs „Süden, Osten": RSR schlägt sie nicht, sondern
-      das Hapalit-Ebenbild, bis die möglichen Takte „Westen, Süden" sind – höchstens drei Takte –; dann bricht der Schlag sie, und
-      Death geht ins Leere. Ohne die Regel bräche der Schlag sie sofort, und Death träfe dich beim Takt nach Osten:
-      Verhängnis, nach 6 s tot, Lauf beendet.
-      *Gegenthesen:* (1) Dein Begleiter bricht sie zur falschen Zeit. Er folgt deinem Ziel (meist binnen 1,7 s, Konzept
-      03, „Gegner mit Stacheln") und trifft sie also auch, nachdem RSR sie freigab, und noch bis zu 1,7 s in einen
-      unsicheren Abschnitt hinein. Preis: Liegen ihre LP unter einem Schlag des Begleiters, bricht er sie mit der
-      Wahrscheinlichkeit des unsicheren Anteils (die Hälfte, schräg drei Viertel) – nicht abwendbar ohne Befehl an den
-      Begleiter, den der Beastmaster nicht hat; RSRs eigener Schlag, der größte, fällt nur noch in sichere Abschnitte.
-      (2) Ein erster Schlag bricht sie doch (eine Stärkung über 50 % auf 67 %). Dann gilt der Zufall des Takts wie ohne
-      Regel. (3) Ausgeliefert, und nichts ändert sich: Die Nadel ist kein Ziel und steht in keiner Gegnerliste. RSR sucht
-      sie in der ganzen Objekttabelle nach ihrer Basis; findet es sie nicht, hält es nichts, und die Spur nennt es.
-      *Verworfen:* GluttonyCombos Schwelle „75 % LP" und Kegelbreite 60°: Zahlen, wo das Spiel einen Zustand (LP verloren)
-      und die Geometrie (Halbebene) liefert. Aus dem Kegel gehen: Roulette bindet dich.
-    - *Versteinerter Zyklop, Medusa-Kampf:* allgemein, Konzept 03, „1 · Ein Treffer tötet ihn“.
-    - *Barbmole, Drachen-Kampf:* allgemein, Konzept 03, „Gegner mit Stacheln" (Needles Out).
-    - *Nicht gebaut, mit Grund:* Loosefrox und Chewchum (Brett 2): BossModReborn schont Chewchum, solange Loosefrox lebt,
-      Daedalus nennt sie in einem Kommentar ein Paar, das zusammen fallen muss; kein Blatt und kein Feldbeleg sagt, was
-      geschieht – die Gefahrenreihenfolge (K3) ordnet. Gigantis-Schleime (Brett 5): Welcher fallen soll, hängt daran, ob
-      der Spieler die Keule auf den anderen lenkt; RSR lenkt nicht, und ein geschonter Schleim wirkt Rupture auf die
-      ganze Arena (unterbrechbar, K4). Eisbomben des Progenitrix (Brett 4): Ihr Fall bei Feuerpfützen räumt diese;
-      Stellung ist Sache des Spielers, Ice Spikes meidet die Stachelregel. Reihenfolgen ohne Mechanik (Bavarois,
-      Boogyman, Zu-Küken, Fronten aus Zusatzgegnern vor dem Boss): K3 ordnet nach Gefahr; BossModReborn ordnet dort
-      „Zusatzgegner vor Boss" fest, K3 rechnet es. Golem-Herz (Brett 4, 20 s nach dem zweiten Golem): keine Wahl, nur
-      Schaden. Atomic Ray der Durga (49272, „pet cover will not take it", Daedalus nach icy-veins): RSR löst
-      Zähnefletschen nach LP aus, nicht nach angekündigten Flächen (K9), und rechnet nirgends mit der Deckung gegen sie.
+- *K12 – Tötungsregeln der Bretter* (A572, A588; die Regeln selbst: Konzept 03,
+  „Tötungsregeln: zuerst, gemeinsam, erst danach“; Einstellungen „Crucible of the Unbroken - Zu logic" und
+  „Kill rules of known fights", ab Werk an). Quelle der Kämpfe: BossModReborn 27be42256 (05.11.2026, Werkzeugquelle,
+  Module „Contributed" oder „WIP"), Daedalus 74659a6 (Feldnotizen), GluttonyCombo 1.0.4.305 (15.10.2026, Mitschnitte),
+  die Blätter (xivapi v2, 05.11.2026). Im Spiel gesehen ist nur die Regel der Tablitauren; die übrigen stehen auf
+  Blättern, Modulen und fremden Feldnotizen (TODO, „Beastmaster: Brettregeln, die noch kein Lauf brauchte“).
+  - *Die Eier des Zu, Brett 3 – erst danach* (A572, aus Daedalus 74659a6, v0.1.112:
+    „Every egg broken before it hatches makes the Zu stronger, and a run died there after three were broken: a weaponskill went straight into an egg, Shield Charge (it hits everything within 6 yalms of its target) broke the two beside a hatched Cockerel, and Tempered Release went out at a Pullet").
+    Der zu piece (Namensblatt 14572) ist ein Elitegegner des dritten Bretts; seine Eier sind „zu egg" (14575, 14576).
+    *Was gilt:* Solange ein zu piece lebt, ist ein zu egg kein Ziel und trifft keine Fläche (Konzept 03,
+    „Gegner, die keine Fläche treffen darf") – Schildansturm, Parting Blow und jede andere Fläche suchen einen
+    Mittelpunkt ohne Ei oder warten. Die Einstellung steht neben Upstreams Ymir- und Siren-Regel. *Verworfen:* Daedalus'
+    Freigabe der Flächen, sobald der Zu unter 15 % fällt: eine Zahl ohne Herleitung; ob ein Ei dann noch schadet, belegt
+    nichts. *Gegenthese:* Ohne Flächen dauert der Kampf länger. Widerlegt im Sinne seiner Spielweise: Ein stärkerer Zu
+    kostet LP, die längere Dauer Schaden.
+  - *Tablitauren, Brett 2 – gemeinsam:* younger und elder tablitaur piece (14556, 14555). Fällt einer, beginnt der
+    andere Endless Slashes (48214, 9 s Wirkzeit laut Blatt), danach trifft eine Linie von 80 × 70 Yalm die Arena (48216;
+    BossModReborn: „Enrage – if one dies before the other too early"). Daedalus im Feld (25.10.2026): ein Stier fiel,
+    der andere stand auf 72 %, der Überlebende tobte. Fenster 9 s, Rücklage 4,5 s des Stroms. *Gesehen (sein Lauf vom
+    08.11.2026, Kampf 11; A683):* Der Ältere wurde bei 414 LP gehalten (Rücklage 576 LP). Danach war er für seinen
+    Endlos-Schwung (48206; 5,7 s Wirkzeit im Mitschnitt, 6,0 s im Blatt, danach Treffer im Sekundentakt) 26 s nicht
+    anwählbar. Der Jüngere wurde von 2393 auf 176 LP geschlagen und dort gehalten, bis der Ältere zurück war. Beide
+    fielen 2 s nacheinander, ohne Endless Slashes. Weil RSR den Älteren in diesen 26 s nicht mitzählte, war der Jüngere
+    frei und kam dem Fall auf etwa 3 s nahe; deshalb zählt jedes lebende Mitglied (Konzept 03,
+    „Tötungsregeln: zuerst, gemeinsam, erst danach“, Gegenthese 1).
+  - *Lamien, Medusa-Kampf, Brett 5 – gemeinsam:* lamia piece (14661). Eine lebende Lamia wirkt Raise (49287, 10 s) auf
+    eine tote; unterbrechbar (K4). Fenster 10 s. Daedalus (02.11.2026): „should just balance anyway".
+  - *Morpho und Abaddon, Drachen-Kampf, Brett 5 – erst danach:* Ein morpho piece (14656) fällt nicht, solange ein
+    abaddon piece (14655) lebt – kein Ziel, keine Fläche: Sein Tod verwirrt dich (BossModReborn:
+    „Killing MorphoPiece will cause confuse debuff as well, must be eaten by AbaddonPiece"; sein Zauber Delusion Dust
+    trifft jeden mit „Confused", eorzeantavern). Ein abaddon piece ist kein Ziel, solange ein morpho piece lebt: Er
+    frisst sie (BossModReborn: „Don't kill until all MorphoPiece are dead"; GluttonyCombo: nie vor ihnen töten). Ihn
+    treffende Flächen bleiben erlaubt: Er hat viele LP, und erst sein Fall vor dem letzten Morpho schadet. Die Erlaubnis
+    gilt aber auch, wenn seine LP unter einen deiner Flächentreffer sinken; dann tötet eine Fläche ihn vor dem letzten
+    Morpho, und der Tod jedes weiteren Morpho verwirrt dich. *Offen, mit Preis* (TODO,
+    „Crucible: Flächen auf Abaddon ohne Grenze seiner LP“): Konstruktion: Flächen auf ihn bleiben erlaubt, solange seine
+    LP über deinem größten Flächentreffer liegen. Preis: Darunter warten deine Flächen auf die Gegner bei ihm, und der
+    Kampf dauert länger. *Verworfen:* GluttonyCombos „bis 35 % anschlagen und halten" – eine Zahl ohne Herleitung; die
+    Zeit bis zum Fressen kürzt es nicht, und seine Regeneration (Rehabilitation, eine Minute, mit jedem Morpho erneuert;
+    ob Brechende Welle sie entfernt, ist unbelegt) hebt den Halt wieder. Lebt kein Abaddon mehr, fallen Morphos wie
+    jeder Gegner (Wit's End verwirrt nach 16 Stufen ohnehin).
+  - *Myconiden, Gedankenschinder-Kampf, Brett 5 – nur am Ort:* Ein myconid piece (14634) fällt nur in einer Pfütze von
+    Void Water III, solange der mindflayer piece (14633) lebt – außerhalb kein Ziel, keine Fläche. Außerhalb legt sein
+    Tod Spore Spill (49196, 6 Yalm, 1 s, Gift) und eine Pilzzone; in der Pfütze nicht (Spieltext im Kampf:
+    „Moisture dampens the proliferation of spores!", consolegameswiki; eorzeantavern; Forum). Die Pfütze ist das
+    Bodenobjekt 2005400 (BossModReborn 0x1E9998), ihr Radius der Wirkradius von Void Water III (49200: 8 Yalm laut
+    Blatt); verbraucht ist sie im Ereigniszustand 7 (BossModReborn, `EventState`). BossModReborn prüft mit 6 Yalm – das
+    ist der Radius von Spore Spill, nicht der Pfütze. Hinein gehst du oder BossModReborn: Dessen Modul will dich in den
+    Pfützen (`PersistentInvertibleVoidzone`, ab Kampfbeginn umgekehrt), die Myconiden folgen dir.
+  - *Königs-Ahriman-Ebenbild (14688), Zweites Meisterbrett – nur zu einer Zeit, sonst zuerst (A675):* Roulette (49418)
+    bindet dich neben eine Sanduhr des Todes (final hourglass, 14689; deutsche Namen: xivapi v2, `language=de`) und
+    setzt eine namenlose Nadel in die Mitte (BNpcBase 19738). Dass die Sanduhr schwer anzuvisieren war, behebt 7.58
+    (Patchnotes); RSR liest sie aus der Liste anwählbarer Gegner. Die Nadel zeigt nur entlang der vier Achsen und rückt
+    in festem Takt eine Vierteldrehung weiter; bricht die Sanduhr, feuert der nächste Takt Death (49422, Kegel, 23 Yalm
+    laut Blatt) entlang der Nadel, und Death legt Verhängnis (5421, „Certain death when counter reaches zero", nicht
+    entfernbar; xivapi v2, 07.11.2026). Ungebrochen trifft Death ebenso, wenn ihr Wirken nach rund 25 s endet. Quellen:
+    GluttonyCombo cb5bf32 (07.11.2026, BSD-3; `BST_CrucibleLogic`, `BST_CrucibleData`: Aufzeichnungen ihrer Läufe –
+    Death tötete sechsmal von sechs, Takt 1,5605 s aus 16 Death, Drehung 0,49 s nach dem Takt, Treffer bis Bruch 0,4 und
+    0,67 s, größter Treffer 67 % ihrer LP; ihre Halteregel laut Versionshinweis im Spiel unbestätigt), Icy Veins
+    („The hourglass cleaves in the cursor's direction when it dies"), Tekz' Modul (Sanduhr Vorrang 6, Nadel −1). *Was
+    gilt:*
+    - *Zuerst:* Die Sanduhr geht jedem Gegner vor (Konzept 03, Regel 3): Ihr Wirkende tötet wie ein Bruch zur falschen
+      Zeit. GluttonyCombo verlor einen Lauf, weil sie neben dem Hapalit- und dem Trübaugen-Ebenbild (Namensblatt 14691,
+      14692) nie angegriffen wurde.
+    - *Nicht zur falschen Zeit:* Hat sie LP verloren, ist sie kein Ziel und trifft keine Fläche, solange ein Bruch durch
+      einen Schlag jetzt Death auf dich lenken kann. Der Bruch landet frühestens nach der gemessenen Laufzeit eines
+      Tastendrucks bis zur Antwort des Servers (`RoundTrip`) und spätestens einen Takt danach (die gemessenen 0,4 und
+      0,67 s liegen darunter); Death feuert am ersten Takt danach – je Druck einer von zwei aufeinanderfolgenden Takten.
+      Ein Takt trifft dich, wenn die Nadel dann in deine Halbebene zeigt und du in Reichweite von Death stehst (samt
+      deines Trefferkreises): Die Breite des Kegels nennt kein Blatt, aber kein Kegel unter 180° erreicht dich von der
+      Seite oder von hinten.
+    - *Takt aus der Nadel:* Den Takt misst RSR am Abstand zweier Drehungen, den Drehsinn an der Drehung, den Versatz des
+      Takts vor der Drehung an einem beobachteten Death mit der Drehung danach; bis dahin gelten GluttonyCombos
+      Messungen (1,5605 s, 0,49 s).
+    - *Nicht halten:* bei vollen LP – der erste Schlag bricht sie nicht (größter gemessener Treffer 67 %); wenn
+      getragene Ausrüstung gegen Verhängnis feit („Doom Resistance +100%") – dann fällt sie, sobald es geht; solange die
+      Nadel nicht gelesen ist (keine Drehung gesehen); und wenn der nächste sichere Druck erst nach dem Ende ihres
+      Wirkens bräche – dann trifft Death ohnehin, und warten gewinnt nichts.
+    - *Wie lange:* In deine Halbebene zeigen zwei der vier Richtungen, sobald du nicht genau auf einer Achse stehst –
+      ein Viertel der Zeit ist frei, das Halten endet spätestens nach drei Takten (rund 4,7 s); ihr Wirken lässt rund
+      25 s. Der Preis ist Zeit, nicht LP: Eine schmalere Annahme (GluttonyCombos 60°) gäbe die Hälfte frei, träfe dich
+      aber, wenn der Kegel breiter ist und du schräg stehst. Modell `roulette_needle_model.py` (07.11.2026): Bei Kegeln
+      von 45°, 60° und 89° halber Breite und einem Verzug von 0 bis einem Takt bricht kein freigegebener Druck die
+      Sanduhr auf dich; ohne Regel trifft Death in einem Viertel bis der Hälfte der Brüche, mit der Richtung zum
+      Zeitpunkt des Drucks oder ohne Laufzeit ebenfalls.
+    *Im Kampf:* Roulette bindet dich östlich der Mitte, etwas nördlich der Achse; die Nadel rückt jeden Takt weiter
+    (Norden, Westen, Süden, Osten). In deine Hälfte zeigen Osten und Norden. Dein erster Schlag nimmt der Sanduhr 60 %.
+    Als dein nächster GCD bereit ist, wären die möglichen Takte des Bruchs „Süden, Osten": RSR schlägt sie nicht, sondern
+    das Hapalit-Ebenbild, bis die möglichen Takte „Westen, Süden" sind – höchstens drei Takte –; dann bricht der Schlag sie, und
+    Death geht ins Leere. Ohne die Regel bräche der Schlag sie sofort, und Death träfe dich beim Takt nach Osten:
+    Verhängnis, nach 6 s tot, Lauf beendet.
+    *Gegenthesen:* (1) Dein Begleiter bricht sie zur falschen Zeit. Er folgt deinem Ziel (meist binnen 1,7 s, Konzept
+    03, „Gegner mit Stacheln") und trifft sie also auch, nachdem RSR sie freigab, und noch bis zu 1,7 s in einen
+    unsicheren Abschnitt hinein. Preis: Liegen ihre LP unter einem Schlag des Begleiters, bricht er sie mit der
+    Wahrscheinlichkeit des unsicheren Anteils (die Hälfte, schräg drei Viertel) – nicht abwendbar ohne Befehl an den
+    Begleiter, den der Beastmaster nicht hat; RSRs eigener Schlag, der größte, fällt nur noch in sichere Abschnitte.
+    (2) Ein erster Schlag bricht sie doch (eine Stärkung über 50 % auf 67 %). Dann gilt der Zufall des Takts wie ohne
+    Regel. (3) Ausgeliefert, und nichts ändert sich: Die Nadel ist kein Ziel und steht in keiner Gegnerliste. RSR sucht
+    sie in der ganzen Objekttabelle nach ihrer Basis; findet es sie nicht, hält es nichts, und die Spur nennt es.
+    *Verworfen:* GluttonyCombos Schwelle „75 % LP" und Kegelbreite 60°: Zahlen, wo das Spiel einen Zustand (LP verloren)
+    und die Geometrie (Halbebene) liefert. Aus dem Kegel gehen: Roulette bindet dich.
+  - *Versteinerter Zyklop, Medusa-Kampf:* allgemein, Konzept 03, „1 · Ein Treffer tötet ihn“.
+  - *Barbmole, Drachen-Kampf:* allgemein, Konzept 03, „Gegner mit Stacheln" (Needles Out).
+  - *Nicht gebaut, mit Grund:* Loosefrox und Chewchum (Brett 2): BossModReborn schont Chewchum, solange Loosefrox lebt,
+    Daedalus nennt sie in einem Kommentar ein Paar, das zusammen fallen muss; kein Blatt und kein Feldbeleg sagt, was
+    geschieht – die Gefahrenreihenfolge (K3) ordnet. Gigantis-Schleime (Brett 5): Welcher fallen soll, hängt daran, ob
+    der Spieler die Keule auf den anderen lenkt; RSR lenkt nicht, und ein geschonter Schleim wirkt Rupture auf die ganze
+    Arena (unterbrechbar, K4). Eisbomben des Progenitrix (Brett 4): Ihr Fall bei Feuerpfützen räumt diese; Stellung ist
+    Sache des Spielers, Ice Spikes meidet die Stachelregel. Reihenfolgen ohne Mechanik (Bavarois, Boogyman, Zu-Küken,
+    Fronten aus Zusatzgegnern vor dem Boss): K3 ordnet nach Gefahr; BossModReborn ordnet dort „Zusatzgegner vor Boss"
+    fest, K3 rechnet es. Golem-Herz (Brett 4, 20 s nach dem zweiten Golem): keine Wahl, nur Schaden. Atomic Ray der
+    Durga (49272, „pet cover will not take it", Daedalus nach icy-veins): RSR löst Zähnefletschen nach LP aus, nicht
+    nach angekündigten Flächen (K9), und rechnet nirgends mit der Deckung gegen sie.
 
 - *K12a – Das Crawling Piece der Sirene* (A913; Brett 3, Namensblatt 14586, deutsch „kriechendes Ebenbild“). *Was
   gilt:* Upstreams Einstellung „Crucible of the Unbroken - Siren logic“ (ab Werk an) setzt es an die Spitze der Ziele,

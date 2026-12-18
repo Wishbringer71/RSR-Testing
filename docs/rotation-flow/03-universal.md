@@ -2499,11 +2499,11 @@ ersten Zurückhalten fiele er auf den Verlust des anderen, das bis dahin nicht g
 und das zurückgehaltene fiele doch.
 
 *Gegenthese 1 – Ein Mitglied ist eine Weile nicht anwählbar:* Es zählt weiter („Wer lebt").
-- *Gemessen in seinem Lauf vom 08.11.2026 (Brett 2, A683):* Der Ältere Tablitaur ist für seinen Endlos-Schwung (48206,
-  5,7 s Wirkzeit im Mitschnitt, 6,0 s im Blatt, danach Treffer im Sekundentakt) 26 s nicht anwählbar.
-- *Was ohne das geschieht:* Zählt die Regel nur angreifbare Mitglieder, gibt sie in dieser Zeit den Jüngeren frei; im
-  Lauf vom 08.11.2026 schlug RSR ihn so von 2393 auf 176 LP. Beide fielen nur deshalb 2 s nacheinander, weil der Ältere
-  rechtzeitig zurückkam; bei RSRs Strom fehlten etwa 3 s.
+- *Gemessen (Konzept 21, „K12 – Tötungsregeln der Bretter“, *Tablitauren, Brett 2 – gemeinsam*):* Der Ältere Tablitaur
+  ist für seinen Endlos-Schwung 26 s nicht anwählbar.
+- *Was ohne das geschieht:* Zählt die Regel nur angreifbare Mitglieder, gibt sie in dieser Zeit den anderen frei; dort
+  kam der Jüngere dem Fall auf etwa 3 s nahe, und beide fielen nur deshalb 2 s nacheinander, weil der Ältere rechtzeitig
+  zurückkam.
 - *Was gedroht hätte:* Fällt einer, während der andere nicht anwählbar ist, läuft dessen Fenster ab, ohne dass jemand
   ihn treffen kann.
 - *Preis:* Bleibt ein Mitglied nach seiner ersten Anwählbarkeit für immer unangreifbar, wartet RSR mit dem anderen.

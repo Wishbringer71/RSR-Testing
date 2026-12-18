@@ -237,7 +237,7 @@ internal partial class Configs
 	Filter = DutySpecificCrucibleOfTheUnbroken)]
 	private static readonly bool _crucibleSiren = true;
 
-	// Concept 01, K12 (A572): Daedalus 74659a6 in the field - every egg broken before it hatches makes the Zu stronger, and a
+	// Concept 21, K12 (A572): Daedalus 74659a6 in the field - every egg broken before it hatches makes the Zu stronger, and a
 	// run died after three were broken.
 	[ConditionBool, UI("Crucible of the Unbroken - Zu logic",
 	Description = "In a fight: no zu egg is hit while a zu piece lives, since each egg broken before hatching "

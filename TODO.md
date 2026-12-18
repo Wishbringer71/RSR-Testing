@@ -362,7 +362,7 @@ Sinken die LP des abaddon piece unter einen deiner Flächentreffer, tötet eine 
 Tod jedes weiteren Morpho verwirrt dich.
 Ort: Zielwahl im Drachen-Kampf, Brett 5 (K12, Morpho und Abaddon).
 Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
-Konzept 21, „K12 – Die Eier des Zu“.
+Konzept 21, „K12 – Tötungsregeln der Bretter“.
 
 ### Crucible: Guerrilla Tactics des Feiglingsmessers nicht gewogen · N
 
@@ -462,6 +462,15 @@ und CI grün, und bei ihm fällt nach dem Laden die Klasse aus, bei `DataCenter`
 Ort: Sperre CS8600 bis CS8604 nur unter Linux; Syntaxmessung der Startwerte einmalig.
 Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3. Konzept 24,
 „Prüfungen der Struktur und Messung im Kampf“.
+
+### Dokumentprüfung: Verweis „Konzept NN, Kn“ ohne Titel ungeprüft · N
+
+`check_concept_refs.py` prüft nur Verweise mit Titel in Anführungszeichen; „concept 01, K12“ liest es nicht. So standen
+drei Codekommentare und neun Begründungen in `fixed_values.json` auf Konzept 01, obwohl K12 seit dem Umzug des Crucible
+in Konzept 21 steht (berichtigt am 18.12.2026, A1161). Wer der Angabe folgt, sucht die Tötungsregeln der Bretter in der
+falschen Datei. Ort: `check_concept_refs.py`. Nächster Schritt: ein Verweis „Konzept/concept NN, Kn“ zählt als
+gefunden, wenn Datei NN einen Titel „Kn –“ führt; Selbsttest mit dem Fall „concept 01, K12“. Konzept 20, „Wie die
+Ordnung gehalten wird“.
 
 ### Dokumentprüfung: Zitate über einen Zeilenumbruch ungeprüft · N
 
@@ -725,28 +734,30 @@ Nächster Schritt: je Regel Optionen, SWOT im Kampf und die drei Hypothesen nach
 unbelegt sind, festlegen. Konzept 01, „Anforderungen und tragende Annahmen“; Konzept 02, „Ansturm der Tanks im Kampf“
 und „Pflege auf dem Tank im Pull“.
 
-### Konzept 21: Anforderungen und tragende Annahmen; Loop-Ertrag für K1 bis K8, K10, K13, K14, K16 und das Horn · N
+### Konzept 21: Anforderungen und tragende Annahmen; Loop-Ertrag für K1 bis K8, K10, K12 bis K14, K16, K17, Horn und Wirkungen außerhalb der Skala · N
 
 Konzept 21 führt keinen Abschnitt „Anforderungen und tragende Annahmen“ (seine Vorgaben → Kriterium → Stelle → Beleg →
 Messweg); K9 hat seinen, K10, K13, K14, K16 und das Horn der Rückkehr nicht, obwohl Rast, Kaufliste, Weg, Hornwahl,
 Futter und das Zurückholen eines Begleiters in den Kampf eingreifen; die Bonusregeln von K15 führen ihre Kriterien nur
-im Text. Optionen mit Nullvariante fehlen für K1 bis K6, K8, die Campsite, den Laden und den Weg (K10) und K16, eine
-Falsifikation mit allen drei Hypothesen für K1, K4, K5, K6 und K8; die tragenden Annahmen von K10 stehen nur verstreut
-als unbelegt (Gesamtanteil der Rast auf den übrigen Brettern, Teilen eines ganz gefüllten Begleiters, der Höchstwert der
-Last unterschätzt den nächsten Lauf nicht). Im Kampf: Eine Regel, deren Alternativen nie gerechnet wurden, kann eine
-bessere übersehen, etwa ob ein Horn für spätere Gegner wartet oder ob ein Grimoire vor einem ungemeldeten Treffer geht.
-Nächster Schritt: nach dem Audit aller Teile von Konzept 21 den Abschnitt schreiben und je Regel Optionen, SWOT im Kampf
-und die drei Hypothesen nachtragen. Konzept 21.
+im Text. Die Tabelle unter „Ziel des Laufs“ führt seine Vorgaben zu „Wirkungen außerhalb der Skala“ (06.12.2026), zum
+Horn (06.12.2026) und zu K17 (07. und 18.11.2026) nicht, und K12 nennt die tragende Annahme der Sanduhr – Death trifft
+als Kegel unter 180° nur deine Halbebene – nur im Text. Optionen mit Nullvariante fehlen für K1 bis K6, K8, die
+Campsite, den Laden und den Weg (K10) und K16, eine Falsifikation mit allen drei Hypothesen für K1, K4, K5, K6 und K8;
+die tragenden Annahmen von K10 stehen nur verstreut als unbelegt (Gesamtanteil der Rast auf den übrigen Brettern, Teilen
+eines ganz gefüllten Begleiters, der Höchstwert der Last unterschätzt den nächsten Lauf nicht). Im Kampf: Eine Regel,
+deren Alternativen nie gerechnet wurden, kann eine bessere übersehen, etwa ob ein Horn für spätere Gegner wartet oder ob
+ein Grimoire vor einem ungemeldeten Treffer geht. Nächster Schritt: nach dem Audit aller Teile von Konzept 21 den
+Abschnitt schreiben und je Regel Optionen, SWOT im Kampf und die drei Hypothesen nachtragen. Konzept 21.
 
 ### Konzept 21: Strategien als Abschnitte gliedern · N
 
 Die Strategien K1 bis K17 stehen als Listenpunkte, K3 über rund 150 Zeilen; das Verhängnis des Taurus steht unter K3,
-obwohl es die Bewegung und den Laden betrifft, nicht die Zielwahl. K16 steht vor K15; das Horn der Rückkehr steht
-zwischen K13 und „Wirkungen außerhalb der Skala“, das Messmittel der Heilung gegen den Bonus unter einer Heilregel; und
-„Gelernte Werte und der Rang der Begleiter“, den K7, K10, K15 und K16 lesen, steht ohne Nummer zwischen den Strategien.
-Im Kampf: keine Wirkung; wer eine Regel sucht, findet sie unter einem fremden Punkt nicht. Nächster Schritt: nach dem
-Audit aller Teile von Konzept 21 je Strategie eine Überschrift, Verweise nachziehen (`check_concept_refs.py`). Konzept
-21.
+obwohl es die Bewegung und den Laden betrifft, nicht die Zielwahl. K16 steht vor K15, K17 zwischen
+„Wirkungen außerhalb der Skala“ und K12; das Horn der Rückkehr steht zwischen K13 und „Wirkungen außerhalb der Skala“,
+das Messmittel der Heilung gegen den Bonus unter einer Heilregel; und „Gelernte Werte und der Rang der Begleiter“, den
+K7, K10, K15 und K16 lesen, steht ohne Nummer zwischen den Strategien. Im Kampf: keine Wirkung; wer eine Regel sucht,
+findet sie unter einem fremden Punkt nicht. Nächster Schritt: nach dem Audit aller Teile von Konzept 21 je Strategie
+eine Überschrift, Verweise nachziehen (`check_concept_refs.py`). Konzept 21.
 
 ### Beastmaster: Brechende Welle ohne Stärkung · N
 

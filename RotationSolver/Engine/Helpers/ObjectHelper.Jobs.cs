@@ -20,11 +20,11 @@ namespace RotationSolver.Engine.Helpers;
 
 public static partial class ObjectHelper
 {
-	// Concept 01, K12 (A572): the zu piece and its eggs (BNpcName rows; Daedalus 74659a6, in the field).
+	// Concept 21, K12 (A572): the zu piece and its eggs (BNpcName rows; Daedalus 74659a6, in the field).
 	private const uint ZuPieceNameId = 14572;
 
 	/// <summary>
-	/// Concept 01, K12 (A572): a zu egg while a zu piece lives and "Crucible of the Unbroken - Zu logic" is on - no target,
+	/// Concept 21, K12 (A572): a zu egg while a zu piece lives and "Crucible of the Unbroken - Zu logic" is on - no target,
 	/// and no area attack may catch it.
 	/// </summary>
 	internal static bool IsGuardedZuEgg(this IBattleChara battleChara)
