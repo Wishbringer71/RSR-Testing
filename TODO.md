@@ -538,15 +538,6 @@ Ort: Zielwahl von Geteiltem Leid.
 Nächster Schritt: Bedingung 5 als Filter; Code in Schritt 3.
 Konzept 09, „Tankwechsel nach einem Tankbuster: Geteiltes Leid auf den anderen Tank“.
 
-### Verweisprüfung: ein auf zwei Kommentarzeilen umbrochener Konzeptverweis bleibt ungeprüft · N
-
-`check_concept_refs.py` liest „concept NN, "Titel"“ nur innerhalb einer Zeile. Gemessen am 18.12.2026: Derselbe
-Verweis in `DRK_Reborn.HealTarget.cs`, nach „concept 10,“ umbrochen, fiel aus der Zählung (482 → 481), ohne Meldung;
-ein Titel, der danach verrutscht, bliebe unentdeckt, und die Stelle zeigt den Leser auf einen Abschnitt, den es nicht
-mehr gibt. Nächster Schritt: Verweise über Zeilengrenzen eines Kommentarblocks lesen, Selbsttest mit umbrochenem
-Verweis (falscher Titel muss anschlagen), dann den Bestand nach solchen Stellen messen. Konzept 20, „Aktualität der
-Dokumente“.
-
 ## Offene Arbeit
 
 ### Living Dead: Vorbedingung 1b (Heilkapazität für Walking Dead) ohne Messung · N

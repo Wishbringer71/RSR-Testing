@@ -68,5 +68,5 @@ Treffer" führt die Zuständigkeiten als Tabelle.
 zuständige Dokument gekennzeichnet. `.github/scripts/audit/check_concept_links.py` listet sie je
 Konzept und meldet zugleich Verweise, die ins Leere zeigen;
 `.github/scripts/audit/check_concept_defaults.py` hält jede Angabe über eine Voreinstellung gegen den
-Code, `.github/scripts/audit/check_concept_refs.py` jeden Code-Verweis „concept NN, "Titel"" gegen die Abschnitte der
-Datei NN.
+Code, `.github/scripts/audit/check_concept_refs.py` jeden Verweis auf einen Abschnitt – „concept NN, "Titel"" im Code,
+„Konzept NN, „Titel““ und „`NN-name.md`, „Titel““ in den Dokumenten – gegen die Abschnitte der Datei.

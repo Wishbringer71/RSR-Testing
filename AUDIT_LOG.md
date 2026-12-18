@@ -36990,6 +36990,28 @@ Zeilen, keine Folgezeile in einer Tabelle); danach der geänderte Text ganz gege
   `check_md_tables.py`, `check_doc_references.py`, `check_concept_defaults.py`, `check_todo_open.py`,
   `check_rule_files.py`, `check_action_names.py`), Darstellung mit cmark-gfm; kein Code gelesen.
 
+### A1170 · Verweisprüfung: Verweise mit Dateinamen und die Regeldateien (18.12.2026)
+
+Befund am Prüfmittel aus A1169: `check_concept_refs.py` hielt nur Verweise der Form „Konzept NN, „Titel““ (Dokumente)
+und „concept NN, "Titel"“ (Code). Die Form mit Dateinamen („`25-pvp.md`, „Gegner mit Stacheln““) blieb ungeprüft;
+zwei solche Verweise in Konzept 03 zeigten auf einen Abschnitt, den Konzept 25 nie hatte, und die CI war am Stand
+871c27677 grün. CLAUDE.md und `.claude/` las die Prüfung gar nicht, obwohl sie die Arbeit auf Konzeptabschnitte lenken.
+- *Behebung:* Ein Verweis „`NN-name.md`, „Titel““ oder „`NN-name.md` („Titel“)“, auch über einen Zeilenumbruch, gilt
+  der Datei dieses Namens unter `docs/`; der Name, nicht die Nummer, wählt die Datei, weil
+  `docs/method/02-source-audit.md` dieselbe Nummer trägt wie Konzept 02. Gelesen werden zusätzlich `CLAUDE.md` und die Dateien unter `.claude/`.
+- *Selbsttest*, beide Seiten: gemeldet werden ein falscher Titel, ein Methodendokument, das als Konzept seiner Nummer
+  genommen ist, und ein unbekannter Dateiname; durch gehen ein richtiger Verweis nach Komma über einen Zeilenumbruch und
+  einer in Klammern auf das Methodendokument.
+- *Regressionsfall:* Die neue Fassung am Stand 871c27677 meldet genau `03-universal.md:1691` und `:1731`
+  („25-pvp.md, "Gegner mit Stacheln" – no section of 25-pvp.md starts with it; it is in 03-universal.md“); am Stand
+  nach A1169 0 von 1799 Verweisen.
+- *TODO:* Der Eintrag „Verweisprüfung: ein auf zwei Kommentarzeilen umbrochener Konzeptverweis bleibt ungeprüft“ war
+  seit A1149 erledigt (Selbsttest „broken after the number, concept 21,“), stand aber noch; entfernt.
+- *Konzepte:* Konzept 20, „Wie die Ordnung gehalten wird“, und der Index nennen den neuen Umfang.
+- *Eigene Fehler:* Im Selbsttest stand die erwartete Zeile eines neuen Falls auf 10 statt 11; am ersten Lauf erkannt
+  und berichtigt.
+- *Prüfgrad:* Prüfskript mit Selbsttest und Regressionsfall am alten Stand; volle CI.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
