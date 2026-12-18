@@ -1780,7 +1780,21 @@ eingearbeitet werden, situationsbezogen"; A487, A488, A522):
     - *Bis zum Gebietswechsel, nicht nur nach dem letzten Kampf:* Sonst verhinderte der sichere Begleiter die Gefahr,
       fiele beim nächsten Kampf weg und käme danach wieder; jeder zweite Kampf ohne ihn.
     - *Die Gefahr eines Gebiets über die Sitzung hinaus* (A638; sein Vorschlag vom 06.11.2026:
-      „für jedes noch anstehende dungeon oder raid, wo der beastmaster noch begleiter bekommen kann, vorab eine prüfung der möglichen kämpfe durchgeführt werden, damit nicht immer die falschen begleiter vorab ausgesucht werden"). RSR merkt sich je Gebiet die höchste Stufe, auf der dort eine Gefahr eintrat (gelernte Datei `DangerousAreas.json`, nur steigend). Betrittst du das Gebiet auf dieser Stufe oder darunter, gilt die Gefahr ab dem ersten Pull: vor jedem Rudel einer, vor jedem Boss drei, die heilen oder schützen – sonst erst nach der ersten Gefahr. Auf einer höheren Stufe weiß RSR es nicht und wartet auf die erste Gefahr. Ein Patch hebt die gemerkte Gefahr nicht auf: Konzept 13, „Stufe 7: Gelernte Listen außerhalb der Schadenstabellen“, „Gefahrgebiete des Beastmasters“ (Grund und Preis). Offen: Auf Stufe 50, der Höchststufe des Beastmasters, und unter Stufensynchronisation gibt es kein Überstufen; eine Gefahr dort gilt in diesem Gebiet für immer, auch nach besserer Ausrüstung oder in einer Gruppe mit Heiler, und kostet vor jedem Rudel einen Schadensbegleiter. Löschen kann sie nur der Spieler, indem er `DangerousAreas.json` von Hand löscht; der Reiter „Dangerous areas“ zeigt sie nur (Konzept 13, Regel 10; seine Vorgabe A173: kein Knopf dafür). TODO, „Beastmaster: offene Lagen beim Anfreunden und bei der Hornbelegung“.
+      „für jedes noch anstehende dungeon oder raid, wo der beastmaster noch begleiter bekommen kann, vorab eine prüfung der möglichen kämpfe durchgeführt werden, damit nicht immer die falschen begleiter vorab ausgesucht werden").
+      RSR merkt sich je Gebiet die höchste Stufe, auf der dort eine Gefahr eintrat (gelernte Datei
+      `DangerousAreas.json`, nur steigend). Betrittst du das Gebiet auf dieser Stufe oder darunter, gilt die Gefahr ab
+      dem ersten Pull: vor jedem Rudel einer, vor jedem Boss drei, die heilen oder schützen – sonst erst nach der ersten
+      Gefahr. Auf einer höheren Stufe weiß RSR es nicht und wartet auf die erste Gefahr. Ein Patch hebt die gemerkte
+      Gefahr nicht auf (Konzept 13, „Stufe 7: Gelernte Listen außerhalb der Schadenstabellen“,
+      „Gefahrgebiete des Beastmasters“): Eine Widerlegung bräuchte ruhige Kämpfe im Gebiet, und die macht der
+      zusätzliche Begleiter selbst – der Messwert hinge von dem ab, was die Regel steuert; ihn wegzulassen, um zu
+      messen, setzte dich der Gefahr aus, gegen die er steht. Preis: ein Begleiter mehr, der heilt oder schützt, in
+      einem Gebiet, das ein Patch entschärfte, bis du es überstufst. Offen: Auf Stufe 50, der Höchststufe des
+      Beastmasters, und unter Stufensynchronisation gibt es kein Überstufen; eine Gefahr dort gilt in diesem Gebiet für
+      immer, auch nach besserer Ausrüstung oder in einer Gruppe mit Heiler, und kostet vor jedem Rudel einen
+      Schadensbegleiter. Löschen kann sie nur der Spieler, indem er `DangerousAreas.json` von Hand löscht; der Reiter
+      „Dangerous areas“ zeigt sie nur (Konzept 13, Regel 10; seine Vorgabe A173: kein Knopf dafür). TODO,
+      „Beastmaster: offene Lagen beim Anfreunden und bei der Hornbelegung“.
       - *Im Kampf vorher:* Am 06.11.2026 betrat er Sägerschrei um 18:04; die ersten drei Kämpfe gingen ohne verlangten
         sicheren Begleiter (18:04:16: Worm, Raptor, Cu Sith), im dritten trat um 18:05:31 die Gefahr ein, ab da einer vor
         jedem Rudel und drei vor jedem Boss. Am 04.11.2026 war er schon einmal dort und starb gegen die

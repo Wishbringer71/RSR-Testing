@@ -157,12 +157,18 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
     (W4, A486).
   - *Welche Kämpfe, gebaut (A587):* Kein Blatt sagt es; das Spiel meldet es mit dem Zauber (`IsCastInterruptible`). RSR
     merkt sich im Brett jede Gegnerart (BNpcName), die unterbrechbar zaubert, über alle Sitzungen
-    (`InterruptibleCasterKinds.json`, wie die schlafresistenten Arten: Zählung, nur steigend; eine Zeile beim ersten Mal je
-    Kampf). Über Spielversionen ohne Widerlegung (Konzept 13, „Stufe 7"): Ob eine Art in einem Kampf
-    unterbrechbar zaubert, ist nicht sicher, und ein Fehlurteil ließe den Unterbrecher fehlen. BossModReborn (27be42256, 05.11.2026, Werkzeugquelle) führt in seinen Crucible-Modulen: Verknöchern des
-    Knochen-Ritters und Blutschwert der Seelenlose („Heals caster on hit") auf Brett 1, Dreadwash (Ymir) auf Brett 3,
-    Confound (Administrator: „you will get confused for 12 seconds and most likely die") auf Brett 4, Raise der Lamia und
-    die Zauber der Schleime (Gigantis) auf Brett 5. RSR übernimmt die Liste nicht, es lernt sie im ersten Lauf.
+    (`InterruptibleCasterKinds.json`, wie die schlafresistenten Arten: Zählung, nur steigend; eine Zeile beim ersten Mal
+    je Kampf). Über Spielversionen ohne Widerlegung: Ob eine Art in einem Kampf unterbrechbar zaubert, ist nicht sicher
+    – sie kann vorher fallen, und manche Zauber kommen nur in bestimmten Lagen [Schätzung: die Wiederbelebung der Lamia
+    erst nach einem Tod]. Die Sichtungsregel der gelernten Listen (Konzept 13, „Stufe 4: Sperren nach Regel 6“, 4c)
+    widerlegte eine einmal gesehene Art nach zwei ruhigen Kämpfen, und dann fehlte der Unterbrecher, wenn der Zauber
+    doch kommt. Ein Fehlurteil kostet hier das Leben (Confound unten), das Behalten einen Platz im Kader; ein Patch, der
+    eine Art nicht mehr unterbrechbar zaubern lässt, ist [Schätzung: selten]. Preis: ein Unterbrecher im Kader für eine
+    Art, die ein Patch entschärfte. BossModReborn (27be42256, 05.11.2026, Werkzeugquelle) führt in seinen
+    Crucible-Modulen: Verknöchern des Knochen-Ritters und Blutschwert der Seelenlose („Heals caster on hit") auf Brett
+    1, Dreadwash (Ymir) auf Brett 3, Confound (Administrator:
+    „you will get confused for 12 seconds and most likely die") auf Brett 4, Raise der Lamia und die Zauber der Schleime
+    (Gigantis) auf Brett 5. RSR übernimmt die Liste nicht, es lernt sie im ersten Lauf.
   - *Hornfenster (K6):* Nennt das Blatt des anstehenden Kampfes eine gelernte Art, zählt ein Seelen-Begleiter auf einem
     Horn, das One with Nature für Borrow verbraucht, als Unterbrecher: in der Wahl nach den verlangten heilenden oder
     schützenden und dem passenden Typ, vor dem Schaden. Grund: Ein gestoppter Confound erspart die Verwirrung, ein
@@ -1105,10 +1111,58 @@ Dullahan, Golem, Spriggan und Eisgolem (`XBMPet.InflictsInterrupt`).
     wie für das Senken einer Schicht, Konzept 13, Regel 5). Zählen sie weniger, gilt der Höchstwert über alle Läufe wie
     bisher. Der Schaden je Potenz liest die Summen der nächsten gemessenen Stufe auf oder unter dem Rang des Begleiters,
     sonst die über alle Ränge. Ist die Stufe nicht lesbar, gilt der Höchstwert über alle Läufe.
-  - *Über Spielversionen* (Konzept 13, „Stufe 7“, A1050): Die Werte je Stufe (außer dem Schaden je Potenz, einer Summe)
-    folgen der Revision der gelernten Tabellen: Nach einem Patch gilt der alte Wert, bis die Läufe der neuen Version auf
-    derselben Stufe ihn bestätigen oder widerlegen; ein schwererer Lauf hebt sofort. Der Höchstwert über alle Läufe bleibt
-    nur steigend, weil er der Rückfall für einen Kader ohne gemessene Stufe ist.
+  - *Über Spielversionen* (A1050): Die Werte je Stufe (außer dem Schaden je Potenz, einer Summe) folgen der Revision der
+    gelernten Tabellen (Konzept 13, „Die Regeln“, Regeln 4, 5 und 5b, und Absatz
+    „Für die Einträge aus der alten Datei gilt nur der gleichbleibende Abfall“): Nach einem Patch gilt der alte Wert,
+    bis die Läufe der neuen Version auf derselben Stufe ihn bestätigen oder widerlegen; ein schwererer Lauf hebt sofort
+    (eine Messung, Regel 4). Der Höchstwert über alle Läufe bleibt nur steigend.
+    - *Warum nur je Rangstufe:* Eine Messung widerlegt einen Wert nur unter gleichen Bedingungen. Die Last hängt am
+      Kader, und den wählt RSR selbst (Teamgröße, Hornwahl): Läufe mit starken Begleitern messen weniger. Der Höchstwert
+      über alle Läufe ist der Rückfall für einen Kader ohne gemessene Stufe – er hält den schwächsten Kader, mit dem das
+      Brett je lief. Senkten ihn die Läufe eines starken Kaders, läse ein schwacher (Nachzügler zum Leveln, K7) die Last
+      des starken, und Rast oder Begleiter fehlten. Je Rangstufe ist der Kader gleich stark; dort trennt eine neue
+      Spielversion die Messungen, nicht der Kader.
+    - *Was eine Messung ist:* je Kampfende eine saubere – Last, Nettoverlust und Senke. Die Werte je Lauf – Verlust der
+      Begleiter im Lauf, die Einsätze der Größe nach, der schwerste Einsatz je Kampf – stehen erst fest, wenn der letzte
+      Begleiter das Brett verließ, und das kann nach dem Endkampf sein. Sie gehen beim Einsatz als unsaubere ein (heben
+      sofort, zählen für keine Widerlegung) und als saubere, sobald der nächste Lauf seinen ersten Verlust meldet. Der
+      schwerste Einsatz je Kampf ist dabei *eine* Messung je Lauf und Kampf, nicht jeder Einsatz: Ein kurzer Einsatz –
+      ein Begleiter, der nur einen Teil des Kampfs draußen war – kostet wenig, und drei kurze widerlegten sonst den
+      schweren Einsatz, den K11 einplanen muss. Jede Messung geht in die Revision, auch die niedrigere, denn nur sie
+      kann widerlegen (A1050).
+    - *Die Zahl der Läufe* je Stufe steht im selben Wörterbuch wie der Wert; die Revision liest nur die Schlüssel der
+      Werte, die Zählung geht unverändert durch und zählt über Spielversionen weiter: Ob genug Läufe auf einer Stufe
+      stehen, sagt, ob ihr Wert eine Streuung zeigt, nicht ob er aus dieser Version stammt.
+    - *Optionen:* (0) Nullvariante, nur steigend: Nach einem Patch, der das Brett leichter macht, rastet und kauft RSR
+      weiter für die alte Last, und die Teamgröße bleibt groß – Punkte (Sparsamkeit, In Unterzahl; *Im Kampf*) und Zeit,
+      kein Schutz weniger. (1) Revision für alle sechs Speicher, die Zahl der Läufe in eigene Dateien: senkt auch den
+      Rückfall über alle Läufe – die Gefahr aus *Warum nur je Rangstufe*. (2) Gewählt: Revision je Rangstufe, der
+      Rückfall nur steigend. (3) Alle Werte bei neuer Version verwerfen: Jeder Lauf nach einem Patch begänne ohne
+      Messung, auf der sicheren Seite mit voller Größe und jeder Rast – das schließt *Ausgeschlossen* (1) aus.
+    - *SWOT von (2):* Stärke: Ein Patch, der ein Brett entschärft, gibt nach Läufen je Stufe Punkte zurück; ein Patch,
+      der es verschärft, hebt sofort (eine Messung, Regel 4). Schwäche: Der Rückfall über alle Läufe bleibt hoch; er
+      gilt nur, wo die Stufen auf und unter der des Kaders zusammen weniger als zwei Läufe zählen. Chance: Die Stufen
+      tragen die Werte ohnehin, sobald gemessen. Bedrohung: Die Werte aus der Datei vor den Revisionen haben keine
+      Spielversion und gelten als Schichten aus der alten Datei (Konzept 13, Absatz
+      „Für die Einträge aus der alten Datei gilt nur der gleichbleibende Abfall“) – drei gleichbleibend niedrigere Läufe
+      derselben Stufe (Spanne höchstens die Toleranz, die hier ohne Herleitung ist: Konzept 13,
+      „Stufe 6: Senken der nur schützend gelesenen Speicher“, *Toleranz ohne Herleitung*) senken einen davon schon in
+      dieser Version. Das ist die Absicht der Rangstufen (ein schwerer Lauf eines schwächeren Kaders derselben Stufe,
+      *Gegenthese 2*) und der Preis: Ein seltener schwerer Lauf, der in drei ruhigen nicht vorkommt, fehlt dann der
+      Planung bis zum nächsten seiner Art, der sofort hebt. Wie oft Crucible-Läufe so gleichmäßig sind, ist [Schätzung:
+      selten, weil Kader und Felder wechseln].
+    - *Falsifikation:* *Option falsch:* Ein stärkerer Kader auf derselben Stufe (Mittel abgerundet) misst weniger, ohne
+      dass ein Patch kam; er senkt nach Regel 5 nur, wenn die laufende Version mindestens so viele Läufe mit ähnlicher
+      Streuung zählt wie die alte, und nach dem gleichbleibenden Abfall nur nach drei Läufen in der Toleranz – wie in
+      Konzept 13, „Stufe 3: Senken nach Regel 5, 5b und gleichbleibendem Abfall“, mit deren Preis. *Ausgeliefert, und
+      nichts ändert sich:* Unbekannte Stufe, oder weniger als zwei Läufe auf und unter ihr: Es gilt der Rückfall über
+      alle Läufe, unverändert nur steigend. Der letzte Lauf einer Sitzung schließt seine Werte je Lauf nicht sauber
+      (kein nächster Lauf); er hebt, zählt aber für keine Widerlegung.
+    - *Prüfmittel:* `check_learned_writes.py` (in der CI) hält: jede Revision mit dem Schlüsselfilter, der die
+      Laufzähler durchreicht, und über sie geladen; jede Messung in die Revision, auch die niedrigere; Last,
+      Nettoverlust und Senke sauber am Kampfende, ein Einsatz unsauber, die Werte je Lauf sauber erst beim nächsten
+      Lauf. Das Testprogramm der Revisionen (`revision_harness/run.sh`) prüft das Durchreichen (Fall „passthrough“, mit
+      eingesetzten Defekten im Selbsttest).
   - *Warum:* Stärke kommt im Crucible aus dem Rang. `XBMPetParamGrow` führt die Werte je Begleiter und Rang (Zeile 2:
     Stärke 50 auf Rang 1, 130 auf Rang 5; xivapi/ffxiv-datamining 52a72b3), und das Spiel gleicht nur nach unten an:
     Wer über dem Synchronrang steht, kämpft mit dessen Werten, wer darunter steht, mit seinen eigenen. Stärkere Begleiter
@@ -4129,10 +4183,10 @@ the fight where it does the most, all of them in the final fight (Crucible only)
     - Modell über die Stärksten seines Kaders (3.318, achtmal 2.943, 2.796, dann 2.595): Erst 8 tragen die Einsätze mit
       einem in Reserve. Mit den Einsätzen des sauber gemessenen Laufs der laufenden Version (11.218 LP, 13 Einsätze) trügen
       es 5.
-    - Score bleibt auf Brett 3 also bei voller Größe, bis die Revision (Konzept 13, Stufe 7) die übernommenen Werte
-      senkt. Dann prüft dieselbe Regel die Stufe 4–5 (2.500). Ob sie trägt, hängt zusätzlich am Kern: Rollen und je
-      Schwäche ein Begleiter stehen vorn, auch wo sie weniger LP haben als die Stärksten des Modells (unbelegt für
-      Brett 3; das Modell ordnete nur nach LP).
+    - Score bleibt auf Brett 3 also bei voller Größe, bis die Revision („Gelernte Werte und der Rang der Begleiter“,
+      *Über Spielversionen*) die übernommenen Werte senkt. Dann prüft dieselbe Regel die Stufe 4–5 (2.500). Ob sie
+      trägt, hängt zusätzlich am Kern: Rollen und je Schwäche ein Begleiter stehen vorn, auch wo sie weniger LP haben
+      als die Stärksten des Modells (unbelegt für Brett 3; das Modell ordnete nur nach LP).
     - Legendary braucht auf Brett 3, Grad „Normal“, rund 8.900 bis 9.400 Bonuspunkte. Selbst die Größe 1–3 (4.250) und
       das Team einer Gattung (750) reichten mit den übrigen Boni dieser Läufe nicht. Drei Begleiter (höchstens 9.204 LP)
       tragen keinen gemessenen Lauf mit einem in Reserve.

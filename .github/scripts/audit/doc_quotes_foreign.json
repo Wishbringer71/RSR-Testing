@@ -240,7 +240,6 @@
   "maximal time we can spend casting before we need to move": "BossModReborn 27be422, AIHints.cs, Hints.MaxCastTime (Konzept 03)",
   "may not work if the boss is not aggroed first": "consolegameswiki, Pilgrim's Traverse, zur Elder-Magicite (Konzept 23)",
   "most attacks cannot reduce your HP to less than 1": "Wirktext von Undead Rebirth, xivapi Status 3255, gelesen 17.12.2026 (Konzept 09)",
-  "most likely die": "BossModReborn 7a157cc (13.12.2026), am Quelltext geprüft 15.12.2026: BossMod/Modules/Global/CrucibleOfTheUnbroken/04FirstMasterBoard/AdministratorPiece.cs",
   "most of the time": "The Balance, „Becoming a better tank“ (Konzept 08)",
   "much prefer a 2 minute pot if possible": "The Balance, Machinist Opener, Patch 7.3 (A780, Konzept 14)",
   "no incapacitated familiars": "Spielblatt XBMScoreBonus (Konzept 21, xivapi, gelesen 13.12.2026)",

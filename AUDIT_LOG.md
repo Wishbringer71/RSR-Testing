@@ -35672,6 +35672,77 @@ und gleichbleibendem Abfall“ (Zeilen 1730–2447 am Stand 791d9c8a6).
 - *Prüfgrad:* statisch; die sieben Konzeptprüfungen und die lokale CI (Ergebnis im Commit dieses Eintrags). Inhalt Aussage
   für Aussage am Text und an den genannten Konzepten und Archiveinträgen; kein Code gelesen.
 
+### A1148 · Audit je Konzept, Schritt 2: Konzept 13, Teil 6 (Sperren, Anzeige, Senken, gelernte Listen, Entscheidung) (18.12.2026)
+
+Schritt 2 seines Auftrags vom 16.12.2026: Form, Aktualität und Zuständigkeit von `13-aoe-damage-classification.md` ohne
+Code, am Stand e4ee821c7. Teil 6 umfasst „Stufe 4: Sperren nach Regel 6“ bis zum Dateiende (Zeilen 2455–3080 am Stand
+e4ee821c7). Damit ist Konzept 13 in sechs Teilen geprüft (A1143 bis A1148), beide Durchgänge über jede Zeile.
+- *Mechanischer Durchgang* (Bericht T37 am Stand 40315eeef, Chronikwörter, Zählungen ohne Datum, TODO-Verweise): 20
+  Hinweise, 4 Befunde; dazu der Vermerkabgleich nach der Berichtigung über die Zeilen 2455–3100: 4 Vermerke, jeder im
+  passenden TODO-Abschnitt. Der Vermerk „Toleranz für Markerverzug und Crucible-Last ohne Herleitung“ ist über einen
+  Zeilenumbruch gebrochen und entgeht dem Abgleich (Klasse unter „Für Schritt 3 vorgemerkt“); von Hand: Offene Arbeit,
+  passend zu *Offen, mit Preis*.
+- *Lesender Durchgang* (18.12.2026, ein Hilfsagent gegen G1 bis G12, Bericht T37 im Notizordner): 16 Befunde, 1 hoch,
+  6 mittel, 9 niedrig; jeder am Text, an 01, 08, 09, 20, 21, TODO und am Archiv (A427, A446, A452, A973) geprüft. B6
+  (Wirkender und Gebiet in Regel 2 und 10) war mit Teil 5 erledigt. Absolutes Feuga ist Aktion 20239, Absolute Fire III
+  (xivapi v2, `language=de`, 18.12.2026).
+- *Hoch:* Stufe 6 beschrieb unter „Im Kampf heute“ und „Ohne Senkung bleiben“ den Stand vor ihrem Bau als geltend: Wer
+  den Abschnitt allein las, hielt Serie, Pause, Dauer und Markertreffer für nur steigend. Jetzt steht der geltende Stand
+  zuerst („Gilt“, A1047, A1048: Revision mit Endstand als sauberer Messung, Anstieg sofort; Markertreffer nach dem
+  gleichbleibenden Abfall am Eintrag), die Lage ohne Senkung als Nullvariante im Konjunktiv; ebenso „Gilt“ vor der
+  Entscheidung je Bauart in Stufe 7. Kein Status in den Überschriften: Er steht in Regel 12 (anders als der Vorschlag
+  des Berichts, „(gebaut)“ in die Überschriften zu setzen; der Bericht zu Teil 5 hatte genau das als Befund gemeldet).
+- *Nach Zuständigkeit:*
+  - Die Crucible-Werte je Rangstufe über Spielversionen (Warum nur je Rangstufe, Messung, Zahl der Läufe, Optionen,
+    SWOT, Falsifikation, Prüfmittel) stehen jetzt in Konzept 21, „Gelernte Werte und der Rang der Begleiter“, Punkt
+    *Über Spielversionen*, statt einer Kurzfassung dort und der Herleitung hier; die unterbrechbaren Arten mit Grund und
+    Preis in 21, „K4 – Unterbrechen“, Punkt „Welche Kämpfe“; die Gefahrgebiete des Beastmasters in Konzept 01, „Die
+    Gefahr eines Gebiets über die Sitzung hinaus“. In 13 bleibt je Bauart ein Punkt mit Grund in einem Halbsatz und
+    Verweis; die Klassentabelle bleibt. Gegenposition geprüft: alles zur Revision an einem Ort. Hält nicht, weil 21 schon
+    eine zweite Fassung trug und der Leser des Crucible die Regel dort sucht. Die Leitfrage von 13 (auch im Index) und
+    die Rolle von `13` in Konzept 20 nennen jetzt die gelernten Tabellen über Spielversionen.
+  - Die Sichtungsregel stand in Regel 6, in 4c und in Stufe 7 je mit eigenem Wortlaut; jetzt nur in 4c. Regel 6 verweist
+    auf 4c und behält den Fall Heißes Herz (A427); Stufe 7 nennt, was als Beobachtung zählt, und warum die Regel dort
+    trägt (vorher unter den unterbrechbaren Arten, wo sie nichts erklärte). Der Grund „nur das Ziel des Wirkens zählt“
+    steht jetzt in 4c.
+  - „Betroffene“ beschrieb nur die ursprüngliche Flächenbewertung; jetzt Flächen, Tankbuster, gezielte Treffer,
+    Flächenanzeige, Revision, Schlafversuch, Pyretisch und Listenfenster. Blick und Zwangsmarsch nennt der Abschnitt
+    nicht: Sie stehen in Konzept 03 (der Bericht las einen älteren Stand). Der Satz zu `check_emergency_heal_threat.py`
+    ist entfernt; ob die Prüfung die Eingriffe abdeckt, gehört in Schritt 3.
+- *Eingearbeitet* (Skript k13f im Notizordner):
+  - 4c: „Datei vom 02.11.2026 leer“ war überholt – gelernt sind Heißes Herz (43322) und Absolutes Feuga (20239), beide
+    mit Pyretisch (960), Stand 25.11.2026 (A973); die Gegenhypothese entsprechend.
+  - Anforderungen: R6 (Schlaf nicht immer wieder versuchen, 4b); Annahmen: Markerverzug fest, seine Streuung unter der
+    Toleranz, ein liegender Status wird neu gelegt, Gegner legen selten einen Status nur mit Wahrscheinlichkeit, je mit
+    Herkunft und Folge. 4a und 4c je mit Nullvariante (Sperre für immer); 4c dazu das Löschen bei einem Versionssprung
+    als verworfen.
+  - Doppelung „Sperre ohne Eintrag … übernommen“ nur noch in der Einleitung von Stufe 4; Landungszahlen nach 5b und die
+    Toleranzzahl nur an ihrer tragenden Stelle, sonst Verweise.
+  - Gegenhypothese „Kein Defekt“ mit Inhalt: A446 (Seelenüberfluss 25 % als 22,5 % gelesen, Treffer mit rund 32 %) und
+    A452 (die drei Defekte); DoT mit Konzeptstelle in 08; Verweise auf Listenpunkte mit Abschnittstitel (09, „Ein Marker
+    ohne Wirken“; 08, „Die Stufen“).
+  - Chronik: „Konzept 08 sagte …“, „wie sie ihm vorlag“, „Hielt – deshalb war es seine Frage“, „seit A452“ (dreimal),
+    „nicht mehr … weiter“ samt Kommentarsatz, „heute“ für den Stand ohne Regel 4 oder ohne Revision, „wie bisher“ und
+    „wie vor Stufe 4“ in den Stufen 4 und 6; Status „(gebaut, …)“ aus den Fettzeilen der Teilstufen.
+  - Gezählte Zahlen ohne Datum entfernt („elf fehlende Teile“, „sechs feste Fälle“, „fünf“ und „zwei eingesetzte
+    Defekte“, „alle sechs“). „Offene Punkte“ auf einen Satz, der die Form der TODO-Zuordnung nennt (die Kennzeichnung
+    „**Konzept:**“ gibt es im TODO nicht).
+- *Zitate:* „most likely die“ stand nur in der verschobenen Crucible-Stelle; der Eintrag in `doc_quotes_foreign.json`
+  ist entfernt (D3 meldete ihn), Konzept 21 führt das Zitat weiter in voller Länge.
+- *Nicht geändert:* „Sparsamkeit“ und „In Unterzahl“ stehen nach der Verschiebung nur in 21; ihre Prüfung am Spielblatt
+  gehört zum Audit von 21. Die Kopfzeile „Entschieden am 29.10.2026“ bleibt als Beleg seiner Entscheidung.
+- *Vorhersage:* keine; nichts am Verhalten geändert.
+- *Für Schritt 3 vorgemerkt:* ob `check_emergency_heal_threat.py` die Eingriffe in Upstream-Code abdeckt, die
+  „Betroffene“ nennt; `check_learned_writes.py` und `revision_harness` gegen die Sätze in Stufe 6, 7 und 21; die
+  Klasse „Vermerk über einen Zeilenumbruch“ im Vermerkabgleich (Hilfsmittel im Notizordner, kein Prüfskript).
+- *Eigene Fehler:* Der Umbruch mit dem Absatzwerkzeug fasste eine nummerierte Liste in 13 und einen Listenpunkt in 01
+  zu Fließtext zusammen; vor dem Commit bemerkt, beide Dateien aus der Kopie wiederhergestellt und die zwei Punkte mit
+  einem Werkzeug für einzelne Listenpunkte umbrochen. Ein Ersatz setzte den verschobenen Punkt in 21 zwei Stellen zu
+  tief ein; berichtigt. Prüfung: Text nach `re.sub(r'\s+',' ')` gleich der Kopie vor dem Umbruch.
+- *Prüfgrad:* statisch, Text gegen Text, Archiv und Spielblätter; sieben Dokumentprüfungen und CI (78 Schritte, 0
+  Fehlschläge). Die verschobenen Sätze sind wortgleich übernommen, nur Verweise angepasst; ihr Inhalt gegen den Code ist
+  Schritt 3.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
