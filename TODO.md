@@ -456,6 +456,16 @@ Ort: Sperre CS8600 bis CS8604 nur unter Linux; Syntaxmessung der Startwerte einm
 Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3. Konzept 24,
 „Prüfungen der Struktur und Messung im Kampf“.
 
+### Dokumentprüfung: Zitate über einen Zeilenumbruch ungeprüft · N
+
+D3 liest jede Zeile für sich: Ein englisches Zitat, das über einen Zeilenumbruch läuft, prüft es nie. Ein umbenanntes
+Optionslabel oder eine geänderte Spurzeile bleibt so im Konzept stehen, und wer danach sucht, findet sie im Fenster
+nicht. Am 18.12.2026 liefen 111 Zitate über einen Umbruch, die keinem Text des Codes gleichen und nicht in der Liste
+der fremden Zitate stehen. Ort: `check_doc_currency.py`, D3. Nächster Schritt, zu Beginn von Schritt 3: D3 liest jeden
+Absatz verbunden (Zeilen eines Codezauns und zwei Listenpunkte getrennt, die Wörter eines solchen Zitats nicht als
+Prosa) mit Selbsttestfällen, die am heutigen Stand anschlagen; dann jedes der 111 Zitate mit Quelle in die Liste oder
+gegen den Code berichtigt. Konzept 20, „Aktualität der Dokumente“.
+
 ### refscan: läuft nur beim Upstream-Sync · N
 
 Eine neue Fassung von ECommons, RebornMaterial oder Dalamud.NET.Sdk über das Prüfskript der Abhängigkeiten, oder eine
@@ -1914,6 +1924,26 @@ Die Sonderfälle für M10S, M11S, Orbonne, Lakshmi und Lich in `DataCenter` sind
 geprüft (Konzept 19, Zeile „`DataCenter`, inhaltlich“). Nächster Schritt: je Sonderfall das BossMod-Modul und, wo
 vorhanden, einen FFLogs-Report des Kampfes dagegenhalten; was nicht stimmt, als Defekt erfassen.
 
+### A4a: die gelöschte Zeile je Datei gegen Bedingung 3 · N
+
+Die Zerlegung von `GeneralGCD` in benannte Stufen löschte je Datei eine Zeile (BLU, PhantomDefault, PCT, SAM, SMN).
+War sie eine Anweisung, wirken diese Rotationen anders als vor dem Umbau, obwohl das Konzept Verhaltensgleichheit sagt.
+Ort: Commits 4889395f, 157a9ad3, e6428c19, e07ceb4b, 672e92ee. Nächster Schritt: in Schritt 3 die gelöschte Zeile je
+Commit lesen und gegen die Abnahmebedingung 3 halten. Konzept 04, „A4a · Zweige oberster Ebene zu benannten Stufen“.
+
+### Second Wind: Webe-Platz nur unter der Heilschwelle? · N
+
+Belegt Second Wind der Fernkämpfer und Nahkämpfer einen Webe-Platz auch über der Heilschwelle, fehlt der Platz einer
+Schadensfähigkeit, und Second Wind fehlt, wenn der Spieler danach Schaden nimmt. Ort: `HealSingleAbility` der Jobs
+mit Second Wind. Nächster Schritt: Bedingung in Schritt 3 am Code. Konzept 04, „Prüfmittel und Prüfgrad“.
+
+### Bewegungsaktionen in PvP nicht erhoben · N
+
+Die Erhebung der Bewegungsaktionen gegen die Slots `MoveForwardAbility` und `MoveBackAbility` nennt nur PvE-Aktionen;
+PvP hat eigene, etwa Epicycle des Astrologen. Ist eine nicht verdrahtet, bleibt der Spieler in PvP stehen, wo RSR ihn
+bewegen soll. Nächster Schritt: alle PvP-Aktionen mit Ortsänderung aus den Blättern erheben, gegen den Code in
+Schritt 3. Konzept 05, „Bewegungsfähigkeiten“.
+
 ## Technische Schuld
 
 Ohne Wirkung im Kampf oder bewusst eingegangen; je Kosten und Auflösungsbedingung.
@@ -1980,6 +2010,12 @@ auszuschließen; im Aktionsblatt trennt kein Feld Gauge von Capture (A937). Die 
 gelernten Tabellen, ein eigener angezeigter Name nimmt BossModReborn die Verbindung (es erkennt RSR an „Rotation Solver
 Reborn"); beides kostet im Spiel, solange nicht beide Installationen gebraucht werden (A533). *Auflösung:* wenn er beide
 nebeneinander braucht: neuer interner Name mit Übernahme des Ordners, angezeigter Name bleibt. *Konzept:* 24.
+
+### Level-Ketten: tote Zweige mit `||` und fremdem Gate ungeprüft · N
+*Kosten:* Ein Zweig, der nie wahr werden kann, wirkt seine Aktion still nie, wie Impact beim Rotmagier; der Wächter A2′
+erfasst nur dieselbe Aktion in einer Bedingung ohne `||`. *Auflösung:* ein Prüfmittel, das Bedingungen mit `||` und
+Ketten mit fremdem Gate oder `Info.EnoughLevelAndQuest()` auf tote Zweige liest, mit Selbsttest. *Konzept:* 04, „A2′ ·
+Wächter gegen widersprüchliche Level-Prädikate“.
 
 ## Warten auf Daten oder Fremde
 

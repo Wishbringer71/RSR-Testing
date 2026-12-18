@@ -262,8 +262,8 @@ flowchart TD
 
 1. **Feint-Sustain** über `ShouldSustainMitigationDebuff(StatusID.Feint)` in `DefenseAreaAbility` **und**
    `DefenseSingleAbility` bei jedem der sechs; beim Ninja in der versiegelten `NinjaRotation`.
-2. **`HealSingleAbility`** (Second Wind/Bloodbath) bei allen sechs; beim Mönch trägt `HealAreaAbility` dazu seine
-   Gruppenheilungen.
+2. **`HealSingleAbility`** (Second Wind/Bloodbath) bei allen sechs; beim Mönch trägt `HealAreaAbility` dazu Earth's Reply (Flächenheilung, Potenz 300, nur unter Earth's
+   Rumination) und Mantra (+10 % empfangene Heilung für 15 s, heilt selbst nicht; xivapi 36944 und 65, 17.12.2026).
 
 ### Wo die Gruppe auseinanderläuft
 

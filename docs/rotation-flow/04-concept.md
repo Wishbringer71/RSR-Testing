@@ -1,13 +1,12 @@
-# 04 · Zielkonzept
+# 04 · Umbau der Rotationsstruktur
 
-Entwurfsdokument nach ADR-Struktur. Es stellt den geltenden Stand dar; die
-Prüfhistorie steht in `AUDIT_LOG.md` (A7, Register #66).
+Welche strukturellen Umbauten am Rotationscode gelten, welche sind verworfen und warum. Die Prüfhistorie steht in
+`AUDIT_LOG.md` (A7).
 
 ## Stand
 
-Der strukturelle Umbau ist abgeschlossen. Von den vier Verhaltensfragen, die danach offen standen, sind drei
-im Code gelöst (A7, 05.09.2026). Die vierte (C1) ist keine offene Frage mehr: Die Vereinfachung ist verworfen,
-und die geltende Form bleibt.
+Der strukturelle Umbau ist abgeschlossen. Umgesetzt sind A3, A2′, A4a, B1 und B3 bis B5; verworfen sind A1, A2, B2, die
+Rollenebene und die Vereinfachung C1, deren Gates bleiben. Die Gründe stehen je Punkt.
 
 | Punkt | Inhalt | Stand |
 |---|---|---|
@@ -18,7 +17,7 @@ und die geltende Form bleibt.
 | B1 | `SwiftRaisePending` | umgesetzt |
 | B3 · B4 · B5 | Reprisal-Platzierung, Slot-Lücken der Schadensausteiler, MNK-Heilslot | umgesetzt (A7: 00bc9c6f, 4b3c9412) |
 | C1 | DRG-Trait-Gates | Vereinfachung verworfen, Gates bleiben |
-| A1 · A2 · B2 · Rollenebene | — | verworfen, Begründung unten |
+| A1 · A2 · B2 · Rollenebene | — | verworfen, Gründe in „Was ausgeschlossen wurde und warum“ |
 
 **Reihenfolge nach Wirkbreite:** A wirkt auf alle Jobs, B auf eine Gruppe, C auf einen
 Job. Später kommende Stufen setzen frühere voraus, nie umgekehrt.
@@ -31,10 +30,10 @@ Schwächen, die jede Rotation gleich trifft, mit ihrem Stand.
 |---|---|---|---|
 | U1 | `GeneralGCD` ist Sammelbecken ohne Untergliederung | viele Zweige auf einer Ebene | behoben für BLU, PhantomDefault, PCT, SAM und SMN (A4a); MCH bewusst ausgelassen |
 | U2 | Proaktive Logik steht in drei Methoden | Heiler-Sustain | keine Schwäche: Die Bedingung liegt in genau einem Helfer je Job; dreifach steht nur die Position, und die ist je Dispatch-Slot eine eigene Prioritätsaussage („Was ausgeschlossen wurde und warum“, A1) |
-| U3 | Level-Ketten von Hand | 2 Schreibweisen, 1 realer Bug daraus | für die Form mit demselben `X` in einer Bedingung ohne `||` durch den Wächter A2′ geschlossen; offen bleiben tote Zweige in Bedingungen mit `||` und Ketten, deren Gate eine andere Aktion oder `Info.EnoughLevelAndQuest()` prüft (A2′); die Ketten selbst bleiben (Konzept 03, „C1 · Level-Kette“) |
+| U3 | Level-Ketten von Hand | 2 Schreibweisen, 1 realer Bug daraus | für die Form mit demselben `X` in einer Bedingung ohne `||` durch den Wächter A2′ geschlossen; ungeprüft bleiben tote Zweige in Bedingungen mit `||` und Ketten, deren Gate eine andere Aktion oder `Info.EnoughLevelAndQuest()` prüft (TODO „Level-Ketten: tote Zweige mit `||` und fremdem Gate ungeprüft“); die Ketten selbst bleiben (Konzept 03, „C1 · Level-Kette“) |
 | U4 | Hook-Belegung ohne Regel | Dragoon und Viper ohne `CountDownAction` | geschlossen: beide tragen den Sprung zum Ziel am Pull (060b8fc82; Konzept 02, „Der Sprung zum Ziel am Ende des Countdowns“); die Slot-Lücken der Fernkämpfer und der Heilslot des Mönchs sind geschlossen (B4, B5); ohne eigenen Notfall sind Schnitter und Samurai, und das ist keine Lücke (Konzept 03, „Countdown und Notfallslot“) |
 | U5 | Gleiche Rolle, verschiedene Orte | AoE-Schwelle an drei Orten (Konzept 03, C3) | erledigt (A391): die Schwelle steht an der AoE-Aktion; keine Laufzeitfrage (A325); die Platzierung der Reflexion ist vereinheitlicht (B3) |
-| U6 | Kein Job kann sagen „ich bin fertig“ | jede Ebene muss `base.X` aufrufen; Vergessen oder Vertauschen (neun Fälle, als die Prüfung A3 entstand; welche, steht weder hier noch im Archiv) | Fehlerklasse durch den Wächter A3 in der CI geschlossen; die Kette selbst bleibt |
+| U6 | Kein Job kann sagen „ich bin fertig“ | jede Ebene muss `base.X` aufrufen; Vergessen oder Vertauschen (im Original neun Fälle, etwa `DefenseSingleGCD` → `base.DefenseAreaGCD`; Konzept 06, „3 · Was Fehlerbehebungen **in** Upstream-Code sind“) | Fehlerklasse durch den Wächter A3 in der CI geschlossen; die Kette selbst bleibt |
 
 Bei U6 kompiliert ein falscher Methodenname im `base`-Aufruf (`return base.Methode(out act)`) und ist im Diff
 unsichtbar; deshalb schließt ihn die CI-Prüfung A3 und nicht Sorgfalt.
@@ -50,7 +49,7 @@ der falschen Stufe landen oder verloren gehen, und die Rotation wirkt dann die a
 für die fünf A4a-Dateien angenommen, weil benannte Stufen die Reihenfolge prüfbar machen (A4a).
 
 Merge-Kosten sind damit ein Argument, kein Ausschluss: Eine Ablehnung, die sich **nur** auf sie stützt, wäre gegen den
-Nutzen des Umbaus abzuwägen. Die unten aufgeführten Ablehnungen tragen aus anderen Gründen.
+Nutzen des Umbaus abzuwägen. Die Ablehnungen in „Was ausgeschlossen wurde und warum“ tragen aus anderen Gründen.
 
 ### Generierte Artefakte werden nicht von Hand geändert
 
@@ -74,22 +73,17 @@ CustomRotation                     handgeschrieben, gemeinsam
 > sie werden vom nächsten Generatorlauf überschrieben, und der Generator ist hier
 > nicht ausführbar.**
 
-Eine zweite Regel folgt aus der Führung dieses Dokuments selbst:
-
-> **Ablehnungsgründe sind zu protokollieren, nicht nur Ablehnungen.** Ohne den
-> vermerkten Grund ist bei einer Prämissenänderung nicht unterscheidbar, welche
-> Ablehnung neu zu entscheiden ist und welche weiter trägt.
-
 ## A · Global (alle Jobs)
 
 ### A3 · Base-Call-Prüfung in der CI
 
 `return base.FalscheMethode(out act);` kompiliert, ist im Diff unsichtbar und ruft die falsche Basismethode, sodass der
-Slot die Aktionen eines anderen Slots wirkt. Als diese Prüfung entstand (20.08.2026), nannte dieses Dokument neun Fälle;
-welche, steht weder hier noch im Archiv. Die Prüfung
-verlangt, dass jede `override bool X(...)` im `base.`-Aufruf nur `X` nennt; Ausnahmen
-stehen in einer Allowlist mit Begründung, deren gewünschter Zustand leer ist. Kein
-Laufzeitcode.
+Slot die Aktionen eines anderen Slots wirkt. Im Original standen neun solche Overrides, etwa `DefenseSingleGCD` →
+`base.DefenseAreaGCD` (Konzept 06, „3 · Was Fehlerbehebungen **in** Upstream-Code sind“). Die Prüfung verlangt, dass
+jede `override bool X(...)` im `base.`-Aufruf nur `X` nennt; Ausnahmen stehen in einer Allowlist mit Begründung, deren
+gewünschter Zustand leer ist. Dasselbe Skript meldet eine wirkungslose Guard-Schleife: `continue` in einer inneren
+Schleife statt in der äußeren, auch mit `foreach` und ohne Klammern – die Form des Fehlers in
+`ActionTargetInfo.GetCanTargets` (ebenda). Kein Laufzeitcode.
 
 ### A2′ · Wächter gegen widersprüchliche Level-Prädikate
 
@@ -103,22 +97,23 @@ das sämtlich Fehlalarme.
 
 Erfasst ist damit die Form mit demselben `X` in einer Bedingung ohne `||`. Nicht erfasst sind ein toter Zweig in einer
 Bedingung mit `||` und Ketten, deren Gate eine andere Aktion oder `Info.EnoughLevelAndQuest()` prüft; dort bleibt die
-Fehlerklasse offen, mit dem Preis, dass eine Aktion still nie fällt, wie Impact beim Rotmagier.
+Fehlerklasse ungeprüft, mit dem Preis, dass eine Aktion still nie fällt, wie Impact beim Rotmagier (TODO
+„Level-Ketten: tote Zweige mit `||` und fremdem Gate ungeprüft“).
 
 ### A4a · Zweige oberster Ebene zu benannten Stufen
 
-Gemessen am 05.09.2026 (A7) lagen über alle 31 PvE-Rotationsdateien **1239** Zweige auf oberster Ebene,
-im `GeneralGCD` Median 16 und Maximum 80 (BLU). Umgebaut sind die fünf Dateien mit dem
-größten Nutzen: BLU, PhantomDefault, PCT, SAM, SMN. `GeneralGCD` ist dort ein
-Dispatcher über benannte Stufen; eingefügt wurden nur Methodengrenzen (208 +, 5 −, 0
-verschoben; A7). Welche 5 Zeilen entfielen, nennt A7 nicht; Schritt 3 klärt es an den Commits.
+Gemessen am 05.09.2026 (A7) lagen über alle 31 PvE-Rotationsdateien **1239** Zweige auf oberster Ebene, im `GeneralGCD`
+Median 16 und Maximum 80 (BLU). Umgebaut sind die fünf Dateien mit dem größten Nutzen: BLU, PhantomDefault, PCT, SAM,
+SMN. `GeneralGCD` ist dort ein Dispatcher über benannte Stufen; eingefügt wurden nur Methodengrenzen (208 eingefügte, 5
+gelöschte, 0 verschobene Zeilen; je Datei eine gelöschte Zeile, Commits 4889395f, 157a9ad3, e6428c19, e07ceb4b,
+672e92ee; A7). Ob jede gelöschte Zeile Bedingung 3 hält, ist ungeprüft (TODO
+„A4a: die gelöschte Zeile je Datei gegen Bedingung 3“).
 
 **MCH ist bewusst ausgelassen:** Ein `return base` mitten in der Kette bricht die
 ganze Methode ab; in eine Stufe verschoben liefe die nächste weiter. Das ist keine
 verhaltensgleiche Extraktion.
 
-Die Abnahmebedingungen gelten **pro Datei**; die Auslassung von MCH fand Bedingung 2 erst in der Fassung unten, die
-jedes `return` nennt, nicht nur `return false`:
+Die Abnahmebedingungen gelten **pro Datei**; MCH scheitert an Bedingung 2:
 
 1. Keine Extraktion über eine Local hinweg, die vor und nach der Schnittgrenze gelesen
    wird — sonst zuerst die Local in die Stufe hineinziehen.
@@ -129,7 +124,8 @@ jedes `return` nennt, nicht nur `return false`:
 3. Reihenfolge der Zweige bleibt exakt erhalten; der Diff zeigt nur Methodengrenzen, keine geänderte Anweisung.
 4. CI-Build grün, die beiden Wächter laufen ohnehin mit.
 
-Unter etwa 15 Zweigen lohnt der Umbau nicht.
+Die übrigen Dateien bleiben ohne benannte Stufen: Ihr Nutzen ist kleiner als bei den fünf größten. Eine Grenze in
+Zweigen ist nicht hergeleitet; die Zahl 15 vom 05.09.2026 trug keine Rechnung.
 
 ### A4b · Die Stufenliste ist eine Reihenfolge, kein Namensschema
 
@@ -147,18 +143,17 @@ Unter etwa 15 Zweigen lohnt der Umbau nicht.
 
 Diese Liste ist eine Gliederung, keine Prioritätsaussage über alle Jobs. Welche Stufe vorgeht, legt jeder Job fest:
 Gegen drei und mehr Gegner geht beim Dragoon die Flächen-Combo vor der Pflege des Ziel-Debuffs (The Balance, Dragoon
-Basic Guide, wörtlich gelesen 17.12.2026: „Once you have three or more targets, you should cycle through your Coerthan
-Torment combo and eschew all others“), bei den Heilern die Fläche vor dem DoT, bei den Nahkämpfern die Combo vor der
-Fläche (Konzept 02, Gruppenvergleich). Gemeinsam ist nur Stufe 0 (verlässt vor jeder Logik) und Stufe 8 (kein Ziel).
+Basic Guide, wörtlich gelesen 17.12.2026:
+„Once you have three or more targets, you should cycle through your Coerthan Torment combo and eschew all others“), bei
+den Heilern die Fläche vor dem DoT, bei den Nahkämpfern die Combo vor der Fläche (Konzept 02,
+„Gruppenvergleich in einer Tabelle“). Gemeinsam ist nur Stufe 0 (verlässt vor jeder Logik) und Stufe 8 (kein Ziel).
 Ausgeschlossen ist eine feste Reihenfolge für alle, weil sie je Gegnerzahl und Rolle wechselt. **Der Name ist die
-Information des Jobs.** `BLM_Reborn` zeigt es: Seine Helfer heißen
-`TryEnterStanceFromNeutral`, `TryDowntimeMaintenance`, `TryMovementFallbackGCD`, `TryUsePolyglot` —
-`TryDowntimeMaintenance` sagt mehr als ein Name der Taxonomie wie IceRecovery, und eine erzwungene Taxonomie würde die Datei verschlechtern. Beides in
-einen Bezeichner zu zwingen wäre der Fehler; die Reihenfolge ist gemeinsam, der Name
-gehört dem Job.
+Information des Jobs.** `BLM_Reborn` zeigt es: Seine Helfer heißen `TryEnterStanceFromNeutral`,
+`TryDowntimeMaintenance`, `TryMovementFallbackGCD`, `TryUsePolyglot` — `TryDowntimeMaintenance` sagt mehr als ein Name
+der Taxonomie wie IceRecovery, und eine erzwungene Taxonomie würde die Datei verschlechtern. Beides in einen Bezeichner
+zu zwingen wäre der Fehler; die Reihenfolge ist gemeinsam, der Name gehört dem Job.
 
-Die Konvention galt schon zuvor für fork-eigenen Code und ist dort angewandt —
-`ShouldSustainMitigationDebuff`, `TrySustain…OnTank`, `UseAddle`,
+Fork-eigener Code folgt der Konvention — `ShouldSustainMitigationDebuff`, `TrySustain…OnTank`, `UseAddle`,
 `SwiftRaisePending` sind genau solche benannten Stufen mit Domänennamen.
 
 ## B · Gruppenebene
@@ -169,30 +164,27 @@ den Slots zu.
 ### B1 · Heiler — `SwiftRaisePending` · umgesetzt
 
 13 wortgleiche Kopien (gezählt am 20.08.2026) von
-`(HasSwift || IsLastAction(SwiftcastPvE)) && SwiftLogic && MergedStatus.HasFlag(AutoStatus.Raise)`
-in vier Dateien → eine private Eigenschaft `SwiftRaisePending` je Heilerdatei (ae51e6c3), 13 Verwendungen. Sie
-liegt nicht auf `CustomRotation`: Sie liest `SwiftLogic`, eine Option jeder
+`(HasSwift || IsLastAction(SwiftcastPvE)) && SwiftLogic && MergedStatus.HasFlag(AutoStatus.Raise)` in vier Dateien →
+eine private Eigenschaft `SwiftRaisePending` je Heilerdatei (ae51e6c3); wo sie gelesen wird, steht in Konzept 02,
+„Heiler (WHM · AST · SGE · SCH)“. Sie liegt nicht auf `CustomRotation`: Sie liest `SwiftLogic`, eine Option jeder
 Heilerrotation, und eine zentrale Fassung müsste diese Option mitziehen. Die Option ist als Name in der gespeicherten
 Konfiguration ein Vertrag.
 
 ### B3 · Tanks — Reprisal-Platzierung · umgesetzt
 
-Alle vier Tanks führen Reflexion in `DefenseAreaAbility` und in `DefenseSingleAbility` (00bc9c6f, A7).
-Am Tankbuster wartet sie auf einen angesagten Raidwide, wenn der Tank gedeckt ist (Konzept 08, A244).
+Alle vier Tanks führen Reflexion in `DefenseAreaAbility` und in `DefenseSingleAbility` (00bc9c6f, A7). Wann sie am
+Tankbuster zurückgehalten wird, regelt Konzept 08, „Gegner-Debuffs am Tankbuster und am Raidwide“.
 
 ### B4 · Physische Fernkämpfer — Slot-Mengen · umgesetzt
 
 Die Lücken sind geschlossen (4b3c9412): Maschinist und Barde haben Second Wind in `HealSingleAbility`, der Tänzer
-`DefenseSingleAbility` mit Shield Samba, einer Gruppenminderung derselben Familie wie Troubadour und Tactician (Konzept
-08, „Eine fremde Minderung derselben Familie zählt wie die eigene“). Die übrigen Unterschiede folgen den Aktionen, die nur ein Job hat: `DispelAbility` beim
-Barden (Warden's Paean), `HealAreaAbility` beim Tänzer (Curing Waltz, Improvisation), `MoveForwardAbility` beim Tänzer (En Avant),
-`MoveBackAbility` beim Barden (Repelling Shot).
+`DefenseSingleAbility` mit Shield Samba. Die übrige Belegung ihrer Slots führt Konzept 02,
+„Physische Fernkämpfer (BRD · MCH · DNC)“.
 
 ### B5 · Melee — MNK-Heilslot · umgesetzt
 
-Second Wind und Bloodbath stehen beim Mönch in `HealSingleAbility` (4b3c9412). `HealAreaAbility` trägt nur noch Earth's
-Reply (Flächenheilung, Potenz 300, nur unter Earth's Rumination) und Mantra (+10 % empfangene Heilung für 15 s, heilt
-selbst nicht; xivapi 36944 und 65, 17.12.2026).
+Second Wind und Bloodbath stehen beim Mönch in `HealSingleAbility` (4b3c9412), nicht mehr in `HealAreaAbility`. Die
+übrige Belegung seiner Slots führt Konzept 02, „Nahkämpfer (DRG · MNK · NIN · RPR · SAM · VPR)“.
 
 ## C · Jobebene
 
@@ -200,11 +192,11 @@ Nach der Zuordnung zu A4a bleibt von C ein einziger eigenständiger Punkt.
 
 | Job | Punkt | Zuordnung |
 |---|---|---|
-| BLU · PhantomDefault · PCT · SAM · SMN | 80 / 33 / 32 / 27 / 23 Zweige (gezählt bis 08.09.2026) | A4a, umgesetzt |
+| BLU · PhantomDefault · PCT · SAM · SMN | 80 / 33 / 32 / 27 / 23 Zweige (gezählt am 05.09.2026, A7) | A4a, umgesetzt |
 | MCH | 23 Zweige (ebenso) | A4a, bewusst ausgelassen |
 | DRG | `Trait.EnoughLevel`/`!Trait…`-Paare | Vereinfachung verworfen |
-| DRG · VPR | `CountDownAction` nur mit dem Sprung zum Ziel | geschlossen: Sprung außerhalb der Nahkampfreichweite wie beim Monk (Konzept 02, „Der Sprung zum Ziel am Ende des Countdowns", A347) |
-| RPR · SAM · WAR | kein `EmergencyAbility` in der Reborn-Datei | keine Lücke: WAR in der Basisschicht, RPR/SAM ohne eigene Notfallaktion |
+| DRG · VPR | `CountDownAction` nur mit dem Sprung zum Ziel | geschlossen (Konzept 02, „Der Sprung zum Ziel am Ende des Countdowns“) |
+| RPR · SAM · WAR | kein `EmergencyAbility` in der Reborn-Datei | keine Lücke (Konzept 03, „Countdown und Notfallslot“) |
 
 ### C1 · DRG-Trait-Paare — der Fund, der die Vereinfachung blockiert
 
@@ -224,9 +216,8 @@ Vorgängeraktion.
 **Entscheidung: Die Gates bleiben.** Grund ist die Einstellung je Aktion: Schaltet der Spieler Heavens' Thrust in der
 Aktionsliste ab, fiele ohne Gate `FullThrustPvE` ein und drückte über `AdjustedID` doch Heavens' Thrust; seine
 Einstellung wirkte nicht mehr (A7: „Gates redundant, schützen aber die Per-Aktion-Config“). Ausgeschlossen ist die
-Streichung, weil sie diese Einstellung umginge.
-`BaseAction.Use()` wirkt `AdjustedID`, bei Aktionen auf ein Ziel über `UseAction`, bei Bodenzielen (Zweig
-`TargetInfo.IsTargetArea`) über `UseActionLocation` (Upstream c79f584a5, 26.11.2026; C106).
+Streichung, weil sie diese Einstellung umginge. Wie `BaseAction.Use()` die Id auflöst, steht in Konzept 05,
+„`AdjustedID`: der Griff und das Upgrade“.
 
 ## Was ausgeschlossen wurde und warum
 
@@ -257,14 +248,14 @@ beiden stillschweigend — Informationsverlust, nicht Entdopplung. Konkret: Zieh
 Deshalb führt „Strukturschwächen der Codebasis“ (U2) die Wiederholung nicht als Schwäche: Sie ist der Preis dafür, dass
 ein Job seine Prioritäten pro Dispatch-Slot selbst setzen kann.
 
-**A2 — `FirstUsable` statt Level-Ketten.** Ausgeschlossen an der Messung. Von **65**
-echten Aufstiegsketten in 16 Dateien (gezählt bis 08.09.2026) sind nur **25** gleichförmig konvertierbar. Die
-übrigen 40 scheitern daran, dass die Gate-Aktion oft eine **andere** ist als die
-gecastete (`!SummonIfritPvE… && RubyRuinPvE.CanUse`) und dass der Prädikat-Typ
-innerhalb derselben Kette zwischen `EnoughLevel` und `Info.EnoughLevelAndQuest()`
-wechselt. Eine Konvertierung der 25 gleichförmigen Ketten (gut ein Drittel) ersetzt *ein* Idiom durch *zwei* —
-das Gegenteil des Ziels — und die Fehlerklasse bliebe an 40 Stellen bestehen. A2′ fängt sie ohne Produktivcode in der
-Form, die es erfasst; Ketten mit fremdem Gate und Bedingungen mit `||` bleiben offen (A2′).
+**A2 — `FirstUsable` statt Level-Ketten.** Ausgeschlossen an der Messung. Von **65** echten Aufstiegsketten in 16
+Dateien (gezählt am 20.08.2026) sind nur **25** gleichförmig konvertierbar. Die übrigen 40 scheitern daran, dass die
+Gate-Aktion oft eine **andere** ist als die gecastete (`!SummonIfritPvE… && RubyRuinPvE.CanUse`) und dass der
+Prädikat-Typ innerhalb derselben Kette zwischen `EnoughLevel` und `Info.EnoughLevelAndQuest()` wechselt. Eine
+Konvertierung der 25 gleichförmigen Ketten (gut ein Drittel) ersetzt *ein* Idiom durch *zwei* — das Gegenteil des Ziels
+— und die Fehlerklasse bliebe an 40 Stellen bestehen. A2′ fängt sie ohne Produktivcode in der Form, die es erfasst;
+Ketten mit fremdem Gate und Bedingungen mit `||` bleiben ungeprüft (TODO
+„Level-Ketten: tote Zweige mit `||` und fremdem Gate ungeprüft“).
 
 **B2 — `TryRangedPull(out act)` für Tanks.** Ausgeschlossen, weil es nichts zu teilen
 gibt: Die vier Endzweige stehen bereits in der minimalen Form, der einzige Unterschied
@@ -281,9 +272,10 @@ Lesen ein Sprung in die Basisklasse für eine Information, die vorher direkt das
 | Kompilierung | CI | — |
 | Laufzeit | — | — |
 
-Alle Zahlen sind aus dem Code gezählt, alle Wirkungen statisch hergeleitet. Für A3, A2′, A4a und B1 genügt das,
-weil sie verhaltensgleich sind. B3, B4 und B5 ändern das Verhalten im Kampf: Sie schließen je eine Lücke, in der vorher
-keine Aktion fiel. Statisch belegt ist nur, dass die Aktion im Slot steht. Wann sie fällt, regeln für Reflexion Konzept
-08 (am Tankbuster wartet sie auf einen angesagten Raidwide, A244) und für Shield Samba Konzept 08, „Eine fremde
-Minderung derselben Familie zählt wie die eigene“; ob Second Wind einen Webe-Platz nur unter der Heilschwelle belegt,
-klärt Schritt 3 am Code.
+Alle Zahlen sind aus dem Code gezählt, alle Wirkungen statisch hergeleitet. Für A3, A2′, A4a und B1 genügt das, weil sie
+verhaltensgleich sind. B3, B4 und B5 ändern das Verhalten im Kampf: Sie schließen je eine Lücke, in der vorher keine
+Aktion fiel. Statisch belegt ist nur, dass die Aktion im Slot steht. Anforderungen, Abwägung und Falsifikation, wann sie
+fällt, tragen die Konzepte der Regeln: für Reflexion Konzept 08, „Gegner-Debuffs am Tankbuster und am Raidwide“, für
+Shield Samba Konzept 08, „Eine fremde Minderung derselben Familie zählt wie die eigene“, für Second Wind und Bloodbath
+Konzept 02 in den Abschnitten der Rollen. Ob Second Wind einen Webe-Platz nur unter der Heilschwelle belegt, ist
+ungeprüft (TODO „Second Wind: Webe-Platz nur unter der Heilschwelle?“).

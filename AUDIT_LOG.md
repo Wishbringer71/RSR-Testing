@@ -34860,6 +34860,51 @@ ohne Code, am Stand 15a82d255.
   `check_concept_identifiers.py --strict`, `check_concept_refs.py`, `check_action_names.py` und `run_ci_checks.py` (78
   Schritte) grün.
 
+### A1136 · Audit je Konzept, Schritt 2: Konzepte 04, 05 und 06 (18.12.2026)
+
+Schritt 2 seines Auftrags vom 16.12.2026: Form, Aktualität und Zuständigkeit von `04-concept.md`, `05-action-coverage.md`
+und `06-fork-audit.md` ohne Code, am Stand 15a82d255.
+- *Mechanischer Durchgang* (17.12.2026, `mech.py` im Notizordner): 04 drei Hinweise (einer Befund, als Teil von B2), 05
+  keiner, 06 neun (keiner Befund: die Zahlen sind durch den Stand des ersten Durchgangs datiert).
+- *Lesender Durchgang* (17.12.2026, ein Hilfsagent gegen G1 bis G12, Bericht T15 im Notizordner): 26 Befunde, 2 hoch,
+  7 mittel, 17 niedrig (04: 13, 05: 8, 06: 5).
+- *Hoch:* 04 und 05 sagten Verschiedenes, welche Id `BaseAction.Use()` bei Bodenzielen wirkt. 05 trägt die Tatsache
+  jetzt nach dem jüngeren Stand (A1076: `AdjustedID` über `UseActionLocation`, Upstream c79f584a5), 04 verweist auf
+  „`AdjustedID`: der Griff und das Upgrade“; Widerruf C273.
+- *Eingearbeitet* (Skript k04a): 04 heißt „Umbau der Rotationsstruktur“ und nennt seine Leitfrage; Stand ohne
+  Fassungsgeschichte; die Arbeitsregel „Ablehnungsgründe sind zu protokollieren“ entfiel (sie steht in `konzepte.md`);
+  die neun Base-Call-Fälle mit Beispiel und Verweis auf Konzept 06 statt „welche, steht weder hier noch im Archiv“; A3
+  nennt die dritte Fehlerklasse seines Skripts (wirkungslose Guard-Schleife); „Schritt 3 klärt“ und „offen“ durch
+  TODO-Titel ersetzt; die Belegung der Slots je Rolle steht nur in Konzept 02, 04 behält die Umbauentscheidung und
+  verweist (Mantra heilt nicht: 02 berichtigt, wo es „Gruppenheilungen“ hieß); Reflexion am Tankbuster nur noch als
+  Verweis mit Titel auf Konzept 08; Zähldaten nach der Versionsgeschichte (Zweige 05.09.2026, Aufstiegsketten
+  20.08.2026); Anforderungen zu B3 bis B5 als Verweis auf die tragenden Konzepte; Positionsangaben durch Titel ersetzt.
+  05: Abschnitt „Zahlen“ in „Datenquelle“; die fünf Klassen nur noch als Verweis auf Konzept 14, „Antwort“; „offene
+  Kandidaten“ ohne „offen“ (Konzept 14 bewertet sie); Dokumentgeschichte („längst“, „die Messung ist gescheitert“)
+  entfernt; Gelehrter, Astrologe und Maschinist in der Bewegungstabelle mit Beleg. 06: Fork-Seite `f107eda9e` statt
+  „der damalige Kopf“ (gemessen 18.12.2026: `git diff f5c8432 f107eda9e` gibt genau 4474 eingefügte Zeilen, 1094 C#
+  in 43 Dateien, 106 entfernte C#-Zeilen; ba269301 enthält die A4a-Commits nicht, sie liegen nach ihm), Ende der
+  zweiten Tabelle `e6731011f`, Sichtfeld-Commit `d045e47f5`; §7 nennt den damaligen Abstand; die Liste der späteren
+  Stände vollständig; Archivverweise auf A5 und A7; der Abschnitt „Offene Punkte“ in §5 aufgegangen.
+- *Abweichend vom Bericht entschieden:* Die Schwelle „unter etwa 15 Zweigen“ trägt keine Rechnung (eingeführt
+  05.09.2026 in 24db73476 ohne Herleitung); 04 sagt das, statt einen Grund zu erfinden. Die Bewegungstabelle von 05
+  bekommt die Zeile AST · MCH · SCH erst nach Abfrage der Wirktexte (xivapi ActionTransient, 18.12.2026: Glittering
+  Ruby und Glittering Topaz bewegen nur Carbuncle; Epicycle 41506 ist PvP).
+- *Neue TODO-Einträge:* „A4a: die gelöschte Zeile je Datei gegen Bedingung 3“, „Second Wind: Webe-Platz nur unter der
+  Heilschwelle?“, „Bewegungsaktionen in PvP nicht erhoben“, „Level-Ketten: tote Zweige mit `||` und fremdem Gate
+  ungeprüft“ (technische Schuld), „Dokumentprüfung: Zitate über einen Zeilenumbruch ungeprüft“ (Defekt).
+- *D3 über einen Zeilenumbruch:* Die Berichtigung von `check_doc_currency.py` liegt fertig im Notizordner (D3 liest je
+  Absatz verbunden; Zeilen eines Codezauns, Listenpunkte und die Wörter eines solchen Zitats als Prosa getrennt;
+  Selbsttestfälle schlugen am alten Stand an, drei Mutationen ebenso). Sie meldet 111 Zitate (18.12.2026). Ob ein
+  Zitat, das ein Optionslabel oder eine Spurzeile von RSR nennt, dem Code gleicht, ist der Abgleich von Schritt 3; die
+  Berichtigung kommt deshalb mit ihm, als sein erster Punkt, und Konzept 20 nennt die Lücke bis dahin.
+- *Fremde Zitate:* ein Eintrag (The Balance, Dragoon Basic Guide), sichtbar geworden, als der Umbruch das Zitat auf eine
+  Zeile zog.
+- *Für Schritt 3 vorgemerkt:* ob `Use()` bei Bodenzielen `AdjustedID` übergibt und noch bei ersetzter Id abbricht; ob
+  `check_base_calls.py` die Guard-Schleife meldet; die gelöschte Zeile je A4a-Commit; die Bedingung von Second Wind.
+- *Prüfgrad:* statisch am Text und an der Versionsgeschichte; `check_doc_currency.py --strict`, `check_md_tables.py`,
+  `check_concept_identifiers.py --strict`, `check_concept_refs.py` und `run_ci_checks.py` (78 Schritte) grün.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
@@ -35287,3 +35332,4 @@ geben den Stand vom 14.10.2026 wieder.
 | C270 | A800 (14.11.2026): „rund 0,36 Punkte je LP … Die Regel, Gegenstände bei erhaltenem Bonus liegen zu lassen (A695, A712), ist damit belegt; keine Änderung“ | Widerrufen in A1122: 0,36 ist der Durchschnitt samt Kappung, nicht die Steigung (Brett 2 0,60 je LP, A1011); eine Heilung der halben LP brächte rund 1.020 gegen 750. | Konzept 21, K15 |
 | C271 | A704 (11.11.2026): Schutz und Elementschutz „beide verwirkten Sparsamkeit“ in seinen Läufen vom 11.11.2026 | Widerrufen in A1122: Sparsamkeit war in jedem dieser Läufe schon vor dem ersten Kampf mit dem Sand der Zeit verloren (A689); die Läufe belegen den Fall ohne diesen Verlust. | Konzept 21, K15 |
 | C272 | A506 (03.11.2026) und A507: „Mondflöten-Fenster mit Burst +3035 Potenz“ | Widerrufen in A1133: Die Zahl steht ohne Herleitung; Konzept 01 führt die Angabe der Blue Academy, rund +5.000 Potenz je Fenster mit Burst gegen −840 ohne. | Konzept 01, „Synergien aus den Wirktexten“ |
+| C273 | Konzept 05, „`AdjustedID`: der Griff und das Upgrade“: „Ausnahme sind Aktionen auf einen Bodenpunkt: Dort wirkt `Use()` die deklarierte `ID` und bricht ab, wenn das Spiel sie ersetzt hat“ | Widerrufen in A1136: Seit Upstream c79f584a5 übergibt `Use()` auch bei Bodenzielen `AdjustedID`, über `UseActionLocation` (A1076); 04 und 05 sagten Verschiedenes. Am Code nachzuprüfen in Schritt 3. | Konzept 05, „`AdjustedID`: der Griff und das Upgrade“ |

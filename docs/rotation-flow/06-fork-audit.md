@@ -6,18 +6,18 @@ richtig machen" bezeichnet hat. Es beantwortet das nachprüfbar: jede
 Abweichung, ihr Zweck, und wo sie sich als falsch erwiesen hat, was daraus
 geworden ist.
 
-Stand: Upstream `f5c8432`, Fork-Seite der damalige Kopf von `claude/rotation-flow-refactor` (Prüfung vom
-05.09.2026; die Commits beider Durchgänge nennt §6). Die Zahlen und Befunde gelten für diesen Abstand. `git diff
-upstream/main` zeigt heute einen anderen, späteren Abstand; nachprüfbar ist der damalige über `git diff f5c8432
-<Fork-Commit aus §6>`. Drei Stellen nennen ausdrücklich einen späteren Stand: die Pull-Barriere des Weisen (§2.1),
-die Dauer der Abwehr-Debuffs (§4) und die Prüfschritte der CI (§7).
+Stand: Upstream `f5c8432`, Fork-Seite `f107eda9e` (Prüfung vom 05.09.2026). Die Zahlen in §1 gelten für
+`git diff f5c8432 f107eda9e` (nachgemessen 18.12.2026: 4474 eingefügte Zeilen, davon 1094 C# in 43 Dateien, 106
+entfernte C#-Zeilen). Die danach am selben Tag abgearbeiteten Punkte der zweiten Tabelle in §6 reichen bis `e6731011f`.
+`git diff upstream/main` zeigt heute einen anderen, späteren Abstand. Spätere Stände tragen ein eigenes Datum: die
+Pull-Barriere des Weisen (§2.1), Wirktexte und Statusblätter (§2.1, §2.2, §6, gelesen 17.12.2026), die Abwehr der Damage
+Dealer und die Dauer der Abwehr-Debuffs (§4) und die Prüfschritte der CI (§7).
 
-**Dieses Dokument beschreibt den ersten Durchgang und wird nicht fortgeschrieben.** Seine
-Zahlen — 4474 Zeilen Diff, rund 500 Anweisungen über 43 Dateien — gelten für `f5c8432` und
-für keinen späteren Stand; der Gegenstand ist die damalige Prüfung, nicht der heutige
-Abstand. **Der aktuelle Abstand zum Original steht in `docs/fork-changes-in-play.md`,**
-gegliedert nach dem, was im Kampf geschieht. Was hier steht, bleibt gültig als Nachweis
-dessen, was damals geprüft und was daraufhin zurückgebaut wurde.
+**Dieses Dokument beschreibt den ersten Durchgang; berichtigt werden nur Tatsachen des Spiels, mit Datum.** Seine Zahlen
+— 4474 Zeilen Diff, rund 500 Anweisungen über 43 Dateien — gelten für `f5c8432` und für keinen späteren Stand; der
+Gegenstand ist die damalige Prüfung, nicht der heutige Abstand. **Der aktuelle Abstand zum Original steht in
+`docs/fork-changes-in-play.md`,** gegliedert nach dem, was im Kampf geschieht. Was hier steht, bleibt gültig als
+Nachweis dessen, was damals geprüft und was daraufhin zurückgebaut wurde.
 
 ---
 
@@ -155,7 +155,7 @@ einzuziehen: keine neue Vererbungsebene, keine neuen Dispatch-Slots, keine
 
 | Erweiterung | Umfang | Aufhängung |
 |---|---|---|
-| `BMRShouldRefreshBefore` — Status vor einem vorhergesagten Ereignis erneuern | 1 Helfer, 13 Aufrufstellen | Alle 13 Horizonte gegen die Wirkdauer aus den Spieldaten geprüft, kein einziger Abweichler (s. `AUDIT_LOG.md`) |
+| `BMRShouldRefreshBefore` — Status vor einem vorhergesagten Ereignis erneuern | 1 Helfer, 13 Aufrufstellen | Alle 13 Horizonte gegen die Wirkdauer aus den Spieldaten geprüft, kein einziger Abweichler (A5) |
 | `ShouldSustainMitigationDebuff` — Addle/Feint/Reprisal aufrechterhalten | 1 Helfer statt 25 Kopien der Bedingung | die Dauer je Debuff aus dem Spiel (`MitigationDebuffDurationOf` über `DefensiveValues.DurationOf`: Merkmal, darunter der Wirktext auf der synchronisierten Stufe; A338) |
 | `TankApproachingMobGroup` — Tank-Sustain im Wall-to-Wall | 1 Helfer, 2 Heiler | Im Spiel vom Nutzer verifiziert; Schwellen als Job-Config, nicht fest verdrahtet |
 | Schild auf Effective-HP anrechnen | 2 Properties in `StateUpdater` | Nur wenn ein Grund für erwarteten Schaden vorliegt, sonst zählt ein frischer Schild ewig |
@@ -169,24 +169,22 @@ einzuziehen: keine neue Vererbungsebene, keine neuen Dispatch-Slots, keine
 
 ## 5 · Was offen bleibt
 
-Für den hier geprüften Diff nichts: Die WHM-Ursache (`CanUseHealAction`, §3) ist
-über die gesamte Kette vom Heil-Flag bis zur Zielwahl im Code belegt
-(`AUDIT_LOG.md`, #54); ein Spieltest steht der Fork-Seite nicht zur Verfügung und
-ist nicht Bedingung. Versionierung: Release `7.5.5.41+wsh1` auf `ba269301`, Schema
-`<upstream>+wsh<n>`.
+Für den hier geprüften Diff nichts: Die WHM-Ursache (`CanUseHealAction`, §3) ist über die gesamte Kette vom Heil-Flag
+bis zur Zielwahl im Code belegt (A7, Registerzeile „#54 WHM heilt nicht“); ein Spieltest steht der Fork-Seite nicht zur
+Verfügung und ist nicht Bedingung. Versionierung: Release `7.5.5.41+wsh1` auf `ba269301`, Schema `<upstream>+wsh<n>`.
 
-Offene Arbeit aus **späteren** Durchgängen führt `TODO.md`, nicht dieses Dokument.
-Es beschreibt den Abstand zum Original, nicht den Arbeitsvorrat.
+Offene Arbeit aus **späteren** Durchgängen führt `TODO.md`, nicht dieses Dokument. Die 73 Commits ohne Merges und 5
+Merge-Commits vom 11. und 12.09.2026 liegen nach diesem Durchgang; nachgeprüft am 13.09. und 14.10.2026 in zehn
+Gegenstandsketten, ihre Befunde stehen in den Konzepten ihrer Gegenstände.
 
 ---
 
 ## 6 · Der gesamte Diff, Hunk für Hunk gegengelesen
 
-Über das Audit oben hinaus wurde der komplette Diff mit anderen Mustern geprüft:
-Mehrspieler-Interaktion (zwei Tanks, zwei Melees, zwei Caster in einer Gruppe),
-Randbedingungen (Null-Ziel, Unverwundbarkeit, Level-Sync), Duplikate, tote
-Symbole, Diff-Rauschen. Ergebnis: zwölf Commits — fünf Verhaltensfehler im
-Fork-Code, einer im Upstream-Code, toter Code je einmal in Fork und Upstream, der Rest Hygiene.
+Über die Abschnitte 2 bis 4 hinaus wurde der komplette Diff mit anderen Mustern geprüft: Mehrspieler-Interaktion (zwei
+Tanks, zwei Melees, zwei Caster in einer Gruppe), Randbedingungen (Null-Ziel, Unverwundbarkeit, Level-Sync), Duplikate,
+tote Symbole, Diff-Rauschen. Ergebnis: zwölf Commits — fünf Verhaltensfehler im Fork-Code, einer im Upstream-Code, toter
+Code je einmal in Fork und Upstream, der Rest Hygiene.
 
 | Commit | Fund | Art |
 |---|---|---|
@@ -220,11 +218,11 @@ abgearbeitet (Herleitungen in `AUDIT_LOG.md`):
 | `4b3c9412` | Buster auf einen DPS; Rollen-Lücken MCH/BRD/MNK/DNC | reaktive Zeile je Job, Second Wind, `HealSingleAbility`, `DefenseSingleAbility` |
 | `f90c7bf7` | SAM Yaten ungenutzt | `MoveBackAbility` |
 | — | WHM-Schwelle 0,3, AST-Schwelle 0,4 | kein Fehler: Regen geht reaktiv nur über der Schwelle (reiner HoT), Aspected Benefic nur darunter (Sofortheilung und HoT); die Sustain-Grenze liegt bei beiden lückenlos darüber |
-| — | DRG-Trait-Gates | kein Fehler: `CanUse` prüft über `AdjustedID`; die Gates sind redundant, schützen aber die Einstellung je Aktion |
+| — | DRG-Trait-Gates | kein Fehler: die Gates schützen die Einstellung je Aktion (heutiger Stand: Konzept 04, „C1 · DRG-Trait-Paare — der Fund, der die Vereinfachung blockiert“) |
 | — | PLD-Invuln-Ort | kein Fehler: durch Cover begründet |
-| — | „ungenutzte“ Aktionen | Shade Shift, Shukuchi, Horoscope waren falsch gelistet (Basisteile nicht durchsucht); Tsubame, Tridisaster, Play, Emergency Tactics (37037) sind über Umwandlung oder Zweit-Id genutzt; Meditate, Flamethrower, Six-sided Star, Overdrives, Liturgy, Dissolve Union sind Funktionen ohne Auslöser, kein Fehler |
-| fünf Commits | A4a — `GeneralGCD` von BLU · PhantomDefault · PCT · SAM · SMN in benannte Stufen | nur Methodengrenzen eingefügt (§4) |
-| ein Commit | Sichtfeld-Filter galt für Heilziele | `IsTargetFriendly \|\| TargetOnScreen` |
+| — | „ungenutzte“ Aktionen | Shade Shift, Shukuchi, Horoscope waren falsch gelistet (Basisteile nicht durchsucht); Tsubame, Tridisaster, Play, Emergency Tactics (37037) sind über Umwandlung oder Zweit-Id genutzt; Meditate, Flamethrower, Six-sided Star, Overdrives, Liturgy, Dissolve Union sind Funktionen ohne Auslöser, kein Fehler (heutiger Stand: Konzept 14, „Antwort“ und „Die übrigen Kandidaten, bewertet“) |
+| `4889395f`, `157a9ad3`, `e6428c19`, `e07ceb4b`, `672e92ee` | A4a — `GeneralGCD` von BLU · PhantomDefault · PCT · SAM · SMN in benannte Stufen | nur Methodengrenzen eingefügt (§4) |
+| `d045e47f5` | Sichtfeld-Filter galt für Heilziele | `IsTargetFriendly \|\| TargetOnScreen` |
 
 ---
 
@@ -233,19 +231,12 @@ abgearbeitet (Herleitungen in `AUDIT_LOG.md`):
 ```
 git remote add upstream https://github.com/FFXIV-CombatReborn/RotationSolverReborn.git
 git fetch upstream
-git diff upstream/main -- '*.cs'          # der gesamte Produktivcode-Unterschied
+git diff f5c8432 f107eda9e -- '*.cs'     # der damals geprüfte Produktivcode-Unterschied
 python3 .github/scripts/check_base_calls.py
 ```
 
-Der Build läuft in der CI dieses Forks gegen dieselbe Dalamud-Version wie im
-Original: die aktuelle Veröffentlichung aus `dalamud-distrib/latest.zip` (`.github/workflows/build.yaml`). Der
-Workflow hat seit diesem Durchgang weitere Prüfschritte bekommen; die Liste steht in der Datei selbst.
+Der Build läuft in der CI dieses Forks gegen dieselbe Dalamud-Version wie im Original: die aktuelle Veröffentlichung aus
+`dalamud-distrib/latest.zip` (`.github/workflows/build.yaml`). Der Workflow hat seit diesem Durchgang weitere
+Prüfschritte bekommen; die Liste steht in der Datei selbst. Den heutigen Abstand zum Original führt
+`docs/fork-changes-in-play.md`.
 
-## Offene Punkte zu diesem Konzept
-
-Sie stehen in `TODO.md` und sind dort unter der Überschrift des Eintrags mit **Konzept:** auf dieses
-Dokument gekennzeichnet; am 16.11.2026 steht dort keiner. Dass dieses Dokument nicht fortgeschrieben wird, gilt für
-seinen **Inhalt**: Der erste Durchgang ist abgeschlossen. Die 73 Commits ohne Merges und 5 Merge-Commits vom 11. und
-12. September 2026 entstanden nach diesem Durchgang; auf seinen Auftrag als zweifelhaft vorgemerkt, sind sie
-nachgeprüft (13.09. und 14.10.2026, in zehn Gegenstandsketten), und ihre Befunde stehen in den Konzepten ihrer
-Gegenstände, nicht hier.

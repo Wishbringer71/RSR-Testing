@@ -2853,7 +2853,7 @@ Stufen. Es baut auf den Regeln dieses Abschnitts auf (Hörner nach Lage B0 bis B
 | Reborn-Rotationen mit `GeneralGCD`-Override | 23 / 23 (16.12.2026) | in jeder Reborn-Rotation überschrieben |
 | Reborn-Rotationen mit `AttackAbility`-Override | 23 / 23 (16.12.2026) | in jeder Reborn-Rotation überschrieben |
 | Jobs ohne `CountDownAction` | 0 (16.12.2026) | DRG und VPR mit dem Sprung zum Ziel am Pull (Konzept 02, „Der Sprung zum Ziel am Ende des Countdowns“) |
-| Jobs ohne `EmergencyAbility` in der Reborn-Datei | 3: RPR, SAM, WAR (16.12.2026) | keine Lücke (Konzept 04, „C · Jobebene“) |
+| Jobs ohne `EmergencyAbility` in der Reborn-Datei | 3: RPR, SAM, WAR (16.12.2026) | keine Lücke (Konzept 03, „Countdown und Notfallslot“) |
 | Echte Aufstiegsketten | Zählung in Konzept 04, „A2 — `FirstUsable` statt Level-Ketten“ | Umbau verworfen (dort) |
 | Redundantes `X.EnoughLevel && X.CanUse` | 52, davon 39 in den Reborn-Rotationen und 13 in Churin und Beiruta (16.12.2026) | redundant (Konzept 03, „C1 · Level-Kette“) |
 | Swiftcast/Raise-Kurzschluss | 13 Verwendungen von `SwiftRaisePending`, vier gleichlautende private Definitionen (eine je Heiler, weil `SwiftLogic` eine Einstellung jeder Rotation ist; 16.12.2026) | Konzept 04, „B1 · Heiler — `SwiftRaisePending` · umgesetzt“ |
