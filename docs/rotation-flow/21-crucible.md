@@ -308,6 +308,11 @@ Mitschnitten): trifft, solange die Bretter gleich abwehren, und verschiebt sonst
 Brett bringt, und ein kleiner Wert ändert die Reihenfolge nicht. (C) Schwäche zuerst, Stärke danach – verworfen: Ein
 schwacher Begleiter mit Schwächentreffer verdrängte einen weit stärkeren ohne; das Produkt wiegt beides. Unter jeder
 Option geht vor dem Schaden, wer heilt, schützt oder unterbricht (K6, „K6: Hörner im Hornfenster“, *Wahl*).
+*Abwägung im Kampf:* (B) stärkt den Begleiter, der die Schwäche trifft, soweit sein Schaden es trägt; Chance: Auf einem
+Brett, das anders abwehrt, korrigiert sich der Wert mit den eigenen Treffern. Schwäche: Bis zur ersten Messung gilt (A).
+Bedrohung: Nach wenigen Treffern streut der Wert, gemildert, weil ein kleiner Wert die Reihenfolge nicht ändert. (0)
+verliert gegen jede Schwäche den Zuschlag, (A) verschiebt auf einem abweichenden Brett still die Wahl, (C) setzt einen
+schwachen Begleiter vor einen starken. Es überwiegt (B).
 
 ### K2 – Horn für spätere Gegner aufheben
 
@@ -475,6 +480,11 @@ Wechsel mit Grund. *Optionen:* (0) Nullvariante: „wenigste LP zuerst“ wie au
 erst, wenn ihre LP die wenigsten sind, auch nach ihrem Raise. (A) Gefahr je Sekunde geteilt durch die Zeit bis zum
 Fall (Smith) – gewählt: Sie macht die Summe des Schadens über den Kampf am kleinsten und enthält (0) als Sonderfall.
 (B) Wie (A), die Gefahr nach dem Bedarf über das Brett gewichtet – verworfen (A660; Grund unter *Was gilt*).
+*Abwägung im Kampf:* (A) stärkt: Wer viel schadet und schnell fällt, fällt zuerst, und die Summe des Schadens sinkt;
+unter (0) käme der Gremlin vor Pudding, Creme und Fran und die Lamia erst mit den wenigsten LP. Schwäche: Liegen Gefahr
+oder Zeit bis zum Fall daneben, greift RSR in anderer Reihenfolge an. Chance: Eine gemessene Gefahr ordnet jeden Kampf
+nach seinem eigenen Verlauf. Bedrohung: Gegner, die erst später schaden, unterschätzt die Gefahr je Sekunde – dafür gilt
+*Gegner, die erst später schaden*. (B) ist verworfen (A660). Es überwiegt (A), weil sie (0) als Sonderfall enthält.
 *Gegner, die erst später schaden (A674; Quelle A667):* Auf Brett 2 setzt der Taurus mit Ray of
 Ignorance eine Aetheric Charge auf dich, die in Ringen von 6, 12 und 18 Yalm platzt, hohen Magieschaden macht und Damage
 Down legt (BMR 27be422 `TaurusPiece.AethericCharge`, CrucibleSux-Recherche 12; Tekz' Modul reiht sie hinter die
@@ -661,6 +671,12 @@ Entfesseln unterbrechen nicht; ihre Texte schweigen dazu (A557).
   merkt. (B) Die Arten im Brett lernen, nur steigend – gebaut. (C) Lernen mit der Sichtungsregel der gelernten Listen
   (Konzept 13, „Stufe 4: Sperren nach Regel 6“, 4c) – verworfen: Ein Fehlurteil kostet hier das Leben, das Behalten
   einen Platz im Kader (*Welche Kämpfe, gebaut (A587)*).
+- *Abwägung im Kampf:* (B) stärkt: Sie deckt jedes Brett, auch ohne Modul, und altert nicht mit dem Patch, weil RSR jede
+  Art bei ihrem Zauber lernt. Schwäche: Im ersten Lauf eines Bretts kennt sie die Art erst mit ihrem ersten Zauber (K11,
+  *Der einzige Unterbrecher für einen späteren Kampf (A643)*, *Offen, mit Preis*). Chance: Jede Art bleibt gelernt, nur
+  steigend. Bedrohung: Ein Zauber, der nur manchmal unterbrechbar ist, hält einen Platz (Gegenthese 2). (0) kostet auf
+  Brett 4 die Verwirrung durch Confound, (A) altert unbemerkt, (C) riskiert ein Fehlurteil mit dem Leben. Es überwiegt
+  (B): Ihr Preis ist ein Platz im Kader, der von (0) und (C) ein Leben.
 - *Falsifikation:* (1) *Kein Defekt, weil der Tod des Wirkenden den Zauber ohnehin stoppt:* In allen ausgewerteten
   Abbrüchen war es so (*Sonde*), gemessen aber nur auf Brett 1 (05. und 07.11.2026); ob die Wirkenden von Confound und
   Raise auf Brett 4 und 5 vorher fallen, ist unbelegt, und dort kostet ein Fehlurteil das Leben. Nicht widerlegt; die
@@ -727,6 +743,11 @@ alles ab außer Poison, Blind oder Heavy.
   `StunWatch` nach dem ersten Versuch – der Büffel stünde auf Brett 1 vor jedem Rudel auf dem Horn (Fall A589). (A)
   Das Blatt `BNpcResist` vor dem Kampf, die gelernte Immunität daneben – gebaut, Stufe 1 und 2. (B) Jeder Zustand mit
   Wirkung zählt als Schutz, auch Slow, Paralysis und Blind ohne Zahl – verworfen (*Nicht gebaut, mit Grund*).
+- *Abwägung im Kampf:* (A) stärkt: Das Blatt kennt die Abwehr vor dem ersten Einsatz, und kein Horn verpufft auf einem
+  immunen Gegner. Schwäche: Irrt das Blatt oder fehlt es, trägt erst die gelernte Immunität (Gegenthesen 1 und 2 zu
+  Stufe 1). Chance: Gegen die Endgegner bleibt Poison, Blind oder Heavy als Schutz. Bedrohung: Ein Patch ändert
+  `BNpcResist`; die gelernte Immunität fängt es nach dem ersten Versuch. (0) verbraucht je Art einen Einsatz, (B) zählt
+  Zustände ohne gemessene Wirkung als Schutz. Es überwiegt (A).
 - *Falsifikation:* (1) *Kein Defekt, weil `StunWatch` die Immunität ohnehin lernt:* Widerlegt am Blatt – bis dahin
   verpufft je Art ein Einsatz auf einem Horn, das ein heilender oder schützender Begleiter hätte nehmen können (Fall
   A589, aus Code und Blatt abgeleitet, im Spiel nicht beobachtet). (2) *Option falsch, weil das Blatt irrt oder fehlt:*
@@ -814,6 +835,11 @@ Hornfenster aufgeht.
   Nachgebaute Fensterereignisse wie BeastHelper – verworfen: Dort ist ein Absturz dokumentiert (Gegenthese 1). (C)
   Wählen und den Kampf gleich starten – verworfen: Den Kampf startest du; eine Fehlwahl kostete sonst einen Kampf ohne
   deinen Blick.
+- *Abwägung im Kampf:* (A) stärkt: Jeder Kampf beginnt mit der Wahl nach K1, K2 und B5, ohne Klick von dir. Schwäche:
+  Ein Fenster, das nie bereit wird, bleibt leer; die Spur nennt es. Chance: Nach jedem Klick neu gelesen, fängt die
+  Prüfung eine Abweichung, bevor der Kampf beginnt. Bedrohung: ein Patch an den Werten des Fensters (Gegenthese 1). (0)
+  lässt die Hörner leer, wenn du nicht setzt; (B) trägt das bei BeastHelper dokumentierte Absturzrisiko; (C) nimmt dir
+  den Blick vor dem Start. Es überwiegt (A).
 - *Falsifikation:* (1) *Kein Defekt, weil du die Hörner ohnehin setzt:* Widerlegt – das Spiel leert sie nach jedem
   Kampf (*Bereit (A580)*), und vor der Behebung blieben sie liegen, weil die Wahl am Zustand von RSR hing (*Wann*, Fall
   A576). (2) *Option falsch:* Ein Patch ändert die Werte des Fensters, dann hält die Prüfung nach jedem Klick an
@@ -1613,6 +1639,11 @@ und je Gattung, die eine Mechanik des Bretts verlangt, ein Begleiter (*Gattungen
     auf dem sie trüge, böte sie nicht mehr von selbst an (*Gespeichert bleibt seine Wahl*). (B) Gebaut: nur tragende
     Ziele, eine nicht angebotene Wahl spielt Safe win, das Fenster sagt warum. (C) Score nach der Chance (Z29) anbieten:
     verworfen, seine Vorgabe verlangt ohne Begleiter am Cap „absolut sicher“ (*Score*).
+  - *Abwägung im Kampf:* (B) stärkt: Nur Ziele, die auf diesem Brett tragen, stehen zur Wahl, und eine fehlende Wahl
+    spielt sicher. Schwäche: Wo Score nach der Chance kleiner gespielt hätte, spielt RSR Safe win, mit weniger Punkten
+    für In Unterzahl (*Score*). Chance: Die gespeicherte Wahl kehrt zurück, wo sie trägt. Bedrohung: Ohne bekannten Rang
+    fehlt Level (Falsifikation (3)). (0) bietet Level an, wo keiner levelt, und Score ohne Sicherheit; (A) verliert die
+    Wahl für das nächste Brett; (C) widerspricht seiner Vorgabe. Es überwiegt (B).
   - *Falsifikation:* (1) *Kein Defekt:* Level ohne Begleiter unter dem Cap nahm einen kleinen Kader (Code `LevelTeam`:
     Nachzügler zählten bis Rang 25, gefüllt wurde nur unter dem Cap). (2) *Option falsch – Leveln über dem Cap lohnt
     doch:* Wenig – über dem Cap bekommt ein Begleiter die Hälfte und weniger (A899, „Zusammengeführt"). RSR spielt dann
@@ -1659,6 +1690,10 @@ und je Gattung, die eine Mechanik des Bretts verlangt, ein Begleiter (*Gattungen
     Text suchen)*). (B) Eine Agentenfunktion des Teamfensters aufrufen: verworfen, welches Ereignis das Brett startet,
     zeigt keine Quelle, und ein geratener Aufruf kann das Spiel beenden (*Grundlagen (A821, Binärcode vom
     13.11.2026)*). (C) Gebaut: das gemessene Ereignis der Brettwahl (*Grund, gemessen*).
+  - *Abwägung im Kampf:* (C) stärkt: ein Klick statt dreier, und nur am Knopf mit dem gemessenen Ereignis. Schwäche:
+    Nach einem Fehlschlag fehlt „Start“ für die Sitzung (*Selbstprüfung (A897)*). Chance: Die Fensterspur zeigt jeden
+    weiteren Klick. Bedrohung: Ein Patch ändert das Ereignis – dann findet RSR keinen Knopf. (0) kostet drei Klicks, (A)
+    riskiert den Knopf daneben und damit den Lauf, (B) einen Absturz. Es überwiegt (C).
   - *Falsifikation (1) und (2):* (1) *Kein Defekt:* widerlegt durch seine Vorgabe. (2) *Option falsch:* Gälte schon
     das Schließen der Brettwahl als Fehlschlag, fehlte „Start“ für die Sitzung (Fall A897); behoben unter
     *Selbstprüfung*. Trägt in einer späteren Spielfassung kein Knopf mehr genau das hinterlegte Ereignis, findet RSR
@@ -1874,7 +1909,12 @@ Einsatz über das ganze Brett: „Plätze über das Brett“.
      *Optionen (P2):* (0) Kauf und Einsatz nach zwei Listen – der Fall vom 05.12.2026: Das Antiparalyse-Serum lag gegen
      Guttler ungenutzt (K8, „Zwei Läufe auf Brett 3“, *Seren*). (A) Der Laden kauft nur nach der Liste des Einsatzes
      (Zustände, die sperren oder töten): Gegen Zustände, die nur Sicherheit kosten, kauft er kein Serum. (B) Gebaut:
-     der Einsatz folgt der Liste des Kaufs. *Falsifikation:* (1) *Kein Defekt:* widerlegt durch den Fall. (2) *Option
+     der Einsatz folgt der Liste des Kaufs.
+     *Abwägung im Kampf:* (B) stärkt: Ein gekauftes Serum liegt nicht ungenutzt. Schwäche: Gegen Paralyse kostet es
+     einen Gegenstand für einen Zustand, der nur manchmal sperrt (Gegenthese). Chance: Kauf und Einsatz folgen einer
+     Liste. Bedrohung: Diese Liste wiegt den Zustand nicht gegen die Skala (*Offen, mit Preis*). (0) lässt Seren liegen,
+     (A) kauft gegen Zustände, die nur Sicherheit kosten, keines. Es überwiegt (B).
+     *Falsifikation:* (1) *Kein Defekt:* widerlegt durch den Fall. (2) *Option
      falsch:* die Gegenthese dieser Regel, offen mit Preis. (3) *Ausgeliefert, und nichts ändert sich?* Ohne Serum im
      Fach oder ohne erkannten Kampf.
   9. Gegen einen Treffer mit Element: Ist ein Treffer auf dich angekündigt (wie 6) oder erreicht dich ein Flächentreffer
@@ -1974,6 +2014,12 @@ Einsatz über das ganze Brett: „Plätze über das Brett“.
     Vorbehalt von K15 – Sicherheit zuerst, Schaden in den Kampf, in dem er am meisten bringt.
   - (C) Schutz gegen jeden Angriff statt nur gegen angekündigte: verworfen (*Gegenthesen*, zweiter Punkt) – jeder
     Gegenstand wirkt einmal, und solange der Begleiter die Feindseligkeit hält, trifft dich ein Tankbuster selten.
+- *Abwägung im Kampf:* (B) stärkt: Sicherheit zuerst – Heilung unter der Linie, Mittel gegen Gift und Blindheit, Schutz
+  gegen angekündigte Treffer –, der Rest im Kampf, in dem er am meisten bringt. Schwäche: einer zur Zeit (Falsifikation
+  (2)). Chance: Ohne Gegenstandsbonus auf dem Spiel verfällt im Endkampf nichts. Bedrohung: Ein unangekündigter großer
+  Treffer findet keinen Schutz (*Gegenthesen*). (0) hängt jede Heilung an deinem Blick, (A) lässt Zustände ungeheilt und
+  die übrigen Gegenstände verfallen, (C) verbraucht Schutz an Angriffen, die der Begleiter ohnehin hält. Es überwiegt
+  (B).
 - *Falsifikation:*
   - (1) Kein Defekt ohne die Regeln, weil du selbst drückst: widerlegt – seine Frage verlangt den Einsatz durch RSR
     (A532), und ohne sie geht ein Trank unter der Linie erst, wenn du die LP siehst und drückst.
@@ -2023,7 +2069,13 @@ nach dem Endkampf übrig ist, ist wertlos, außer für die Gegenstandsboni (*Der
   Endkampf – seine Meldung vom 07.11.2026. (A) Jeder übrige Heilgegenstand sofort, ohne Grenze der Überheilung: Er
   heilt nur, was dir fehlt, der Rest verfällt. (B) Gebaut: der größte, der nicht überheilt, auch über der
   Trankschwelle; im Endkampf im Fenster vor seinem Ende. (C) Im Endkampf alles bei Beginn: Die Heilung der Begleiter
-  überheilt danach, was der Trank hob (05.12.2026, Lauf 2, Ende bei 74 %). *Falsifikation:* (1) *Kein Defekt:*
+  überheilt danach, was der Trank hob (05.12.2026, Lauf 2, Ende bei 74 %).
+  *Abwägung im Kampf:* (B) stärkt: Ein Trank heilt früh, was er spät heilt, und hält dich höher gegen den nächsten
+  großen Treffer; im Endkampf zählt er für die LP am Ende. Schwäche: Bleibt die Vorhersage der Restzeit aus, bleibt der
+  Trank liegen. Chance: Ohne Gegenstandsbonus füllt der Rest die LP am Ende. Bedrohung: Das Fenster der Heilung teilt
+  die GCDs mit dem der Schadensgegenstände (*Offen, mit Preis*). (0) lässt ihn verfallen, (A) überheilt, unter (C)
+  überheilen die Begleiter danach. Es überwiegt (B).
+  *Falsifikation:* (1) *Kein Defekt:*
   widerlegt durch seine Meldung. (2) *Option falsch:* die Gegenthese zur ausbleibenden Restzeit und das *Offen, mit
   Preis* zum gemeinsamen Endfenster. (3) *Ausgeliefert, und nichts ändert sich?* Wenn die gehaltene Heilung die Summe
   auf dem schwersten Weg nicht übersteigt – dann ist nichts übrig.
@@ -2039,7 +2091,13 @@ nach dem Endkampf übrig ist, ist wertlos, außer für die Gegenstandsboni (*Der
   *Optionen:* (0) Nullvariante: kein Vergleich über die Kämpfe, jeder Schadensgegenstand im Kampf, in dem er gerade
   geht; ein Reißzahn für ein Rudel geht dann auf einen einzelnen Gegner. (A) Alles für den Endkampf aufheben: Die
   Kämpfe davor dauern länger, und was dort keinen GCD mehr findet, verfällt (*Zeitpunkt im Kampf*). (B) Gebaut: jetzt,
-  wenn er hier mindestens so viel bringt wie im besten anstehenden Kampf. *Falsifikation:* (1) *Kein Defekt:* widerlegt
+  wenn er hier mindestens so viel bringt wie im besten anstehenden Kampf.
+  *Abwägung im Kampf:* (B) stärkt: Jeder Gegenstand trifft dort, wo er die meiste Last erspart, und für den Endkampf
+  bleibt, was dort am meisten bringt. Schwäche: Die Schätzung eines anstehenden Kampfs kennt je Art einen Gegner.
+  Chance: Mit gelernter Last wird der Wert genauer. Bedrohung: Der Endkampf endet, bevor jeder gehaltene Gegenstand
+  einen GCD bekommen hat (*Zeitpunkt im Kampf*). (0) verbraucht einen Reißzahn für ein Rudel an einem Gegner, (A)
+  verlängert die Kämpfe davor. Es überwiegt (B).
+  *Falsifikation:* (1) *Kein Defekt:* widerlegt
   durch seine Vorgaben vom 07.11.2026 (Kopf dieses Abschnitts). (2) *Option falsch:* Das Blatt führt je Art einen
   Gegner; die Schätzung eines anstehenden Kampfs liegt eher zu tief, Preis: der Gegenstand geht eher jetzt als später.
   (3) *Ausgeliefert, und nichts ändert sich?* Unter einem Gegenstandsbonus, solange du den Weg trägst (K15, „Kein
@@ -2068,7 +2126,13 @@ nach dem Endkampf übrig ist, ist wertlos, außer für die Gegenstandsboni (*Der
   *Optionen:* (0) Nullvariante: sobald der Gegenstand zwei Gegner trifft – der Stand des Falls A665: Der Reißzahn
   traf zwei der vier Milben. (A) Eine feste Zeit nach dem Erscheinen warten: Die Milben standen 4 bis 6 s und liefen
   dann in 2 bis 3 s heran; eine feste Zeit passt nur auf sie. (B) Gebaut: warten, solange ein Gegner noch kommen kann,
-  (a) und (b). *Falsifikation:* (1) *Kein Defekt:* widerlegt durch seinen Mitschnitt vom 07.11.2026 in allen drei
+  (a) und (b).
+  *Abwägung im Kampf:* (B) stärkt: Ein Gegner, der in die Reichweite läuft, ist ein Treffer mehr ohne Preis; außerhalb
+  des Endkampfs verliert Warten nichts. Schwäche: Im Endkampf ist die Grenze der Fall des Gegners mit den meisten LP,
+  nach seiner Restzeit geschätzt. Chance: Gerufene Gegner kommen in den Wurf (Brett 1: die drei Sukkubi). Bedrohung: Ein
+  Begleiter fällt unter dem Warten – dafür *Der Begleiter vor dem Wert*. (0) traf zwei von vier Milben, (A) passt nur
+  auf einen Kampf. Es überwiegt (B).
+  *Falsifikation:* (1) *Kein Defekt:* widerlegt durch seinen Mitschnitt vom 07.11.2026 in allen drei
   Läufen. (2) *Option falsch:* Im Endkampf kann Warten den Gegenstand verfallen lassen – darum geht er spätestens vor
   dem Fall des Gegners mit den meisten LP; ein Begleiter, der unter dem Warten fällt: *Der Begleiter vor dem Wert*.
   (3) *Ausgeliefert, und nichts ändert sich?* Wenn alle Gegner von Beginn an in der Reichweite stehen oder von außerhalb
@@ -2127,7 +2191,12 @@ nach dem Endkampf übrig ist, ist wertlos, außer für die Gegenstandsboni (*Der
   er dort (Fall A665).
   *Optionen:* (0) Nullvariante: Rückstoß wie jeder Schadensgegenstand – die getroffene Milbe flog bis an den Rand, die
   beiden anderen standen außerhalb der Reichweite (Fall A665). (A) Gegenstände mit Rückstoß nie: Ihr Schaden verfiele.
-  (B) Gebaut: nur, wenn er jeden kämpfenden Gegner trifft, im Endkampf spätestens vor dessen Ende. *Falsifikation:*
+  (B) Gebaut: nur, wenn er jeden kämpfenden Gegner trifft, im Endkampf spätestens vor dessen Ende.
+  *Abwägung im Kampf:* (B) stärkt: Kein Gegner fliegt aus dem Kreis, in dem Begleiter und Flächen die übrigen treffen.
+  Schwäche: Der Gegenstand wartet, solange ein Gegner fern steht. Chance: Trifft er alle, wirkt sein Schaden auf alle.
+  Bedrohung: Im Endkampf geht er auch mit einem fernen Gegner (Falsifikation (2)). (0) wirft Gegner hinaus, unter (A)
+  verfällt sein Schaden. Es überwiegt (B).
+  *Falsifikation:*
   (1) *Kein Defekt:* widerlegt durch seinen Hinweis und den Mitschnitt (*Zeitpunkt im Kampf*). (2) *Option falsch:*
   Im Endkampf geht er auch, wenn ein Gegner fern bleibt, und wirft die Getroffenen hinaus; Preis: Treffer der Begleiter
   und Flächen auf sie fehlen kurz vor dem Ende, wo der Gegenstand sonst verfiele. (3) *Ausgeliefert, und nichts ändert
@@ -3164,7 +3233,14 @@ RSR führt sie, auch wo andere Werkzeuge es tun (seine Vorgabe vom 05.11.2026: S
   Rechnung).
   *Nullvariante:* RSR wählt nichts vor (Einstellung aus), du wählst selbst; beim Öffnen steht dann der ganze Kader in
   der Auswahl (Daedalus, im Spielbetrieb). Sie war der Stand bis zu seiner Vorgabe vom 05.11.2026 (Spielerlebnis vor
-  der Umsetzung, A564) und bleibt als Stellung der Einstellung. *Falsifikation:* (1) *Kein Defekt ohne Vorauswahl:*
+  der Umsetzung, A564) und bleibt als Stellung der Einstellung.
+  *Abwägung im Kampf:* Die gebaute Wahl stärkt die Begleiter, die die Rast am meisten heilt, solange deine LP danach die
+  Strecke bis zur nächsten Rast tragen. Schwäche: Sie rechnet mit der rohen Last (*Offen, mit Preis*). Chance: Jede
+  Lesung des Anteils und jeder gemessene Kampf schärft die Strecke. Bedrohung: Ein Brett, das weniger Rast gibt als 90
+  %, bis zu seiner ersten Lesung (*Anteil der Rast*). (0) teilt die Rast auf den ganzen Kader, (a), (c) und (d) setzen
+  eine Grenze ohne die Strecke, (b) und (e) unterschätzen den Endkampf, (f) verlangt LP über die nächste Rast hinaus. Es
+  überwiegt die gebaute Wahl.
+  *Falsifikation:* (1) *Kein Defekt ohne Vorauswahl:*
   widerlegt – ruhen alle mit, teilt die Rast ihren Anteil auf alle (*Mechanik*), und du gehst mit weniger LP in den
   nächsten Kampf, gleich ob die Strecke sie verlangt; eine Wahl ohne die Strecke führte in Daedalus' Feldfall vom
   25.10.2026 in den Tod (*Verworfen* (a)). (2) *Option falsch:* die rohe Last statt Nettoverlust und Senke und ein
@@ -3346,6 +3422,12 @@ RSR führt sie, auch wo andere Werkzeuge es tun (seine Vorgabe vom 05.11.2026: S
   Stücke zu 500 Marken mit je +30 % gegen eines davon und zwei zu 200 mit je +13 %: 1,66 statt 1,69; meine Rechnung).
   *Nullvariante:* RSR empfiehlt nichts, du kaufst nach dem Fenster des Spiels (Einstellung aus). Sie war der Stand bis
   zu seiner Vorgabe vom 05.11.2026 (Spielerlebnis vor der Umsetzung, A569) und bleibt als Stellung der Einstellung.
+  *Abwägung im Kampf:* Die gebaute Empfehlung stärkt: Sie rechnet zweites Leben, Deckung gegen Zustände und die Skala
+  gegen deinen gemessenen Schaden und den Weg. Schwäche: Ein ungelernter Endkampf zählt zu leicht (*Offen, mit Preis*).
+  Chance: Mit jedem gemessenen Kampf wird der Bedarf genauer. Bedrohung: Was ein späterer Laden anbietet, steht nirgends
+  (*Gegenthese (Vorrat für spätere Läden)*). (0) lässt dich ohne diese Rechnung wählen; (a) kauft ungefragt Marken weg,
+  die auch Punkte sind; (b) kostet je Zeile einen Klick; (c) kauft Schaden um seiner selbst willen; (d), (e) und (f)
+  wiegen schmaler. Es überwiegt die gebaute Empfehlung.
   *Falsifikation:* (1) *Kein Defekt ohne Empfehlung:* widerlegt durch seine Vorgabe (Z49) – die Wahl braucht den
   gemessenen Schaden und den Weg bis zum Endkampf, die das Fenster des Spiels nicht zeigt. (2) *Option falsch:*
   *Gegenthese 1* und *Gegenthese 2* und der ungelernte Endkampf (*Offen, mit Preis*, TODO „Crucible: ungelernter
@@ -3367,6 +3449,10 @@ RSR führt sie, auch wo andere Werkzeuge es tun (seine Vorgabe vom 05.11.2026: S
   *Optionen (P6):* (0) Nullvariante: der letzte Laden wie jeder andere, nur nach Sicherheit und Skala – Lauf 1 vom
   05.12.2026: Bestien-Pulver III statt eines zehnten Teils, Wettrüsten verfehlt (−500). (A) Punkte vor der Sicherheit:
   verworfen, Sicherheit geht vor (CLAUDE.md, „Spielweise“). (B) Gebaut: Punkte nach den Schritten der Sicherheit.
+  *Abwägung im Kampf:* (B) stärkt: Punkte erst nach der Sicherheit, und ein zehntes Teil, wo der Weg ohne weitere
+  Heilung trägt. Schwäche: Ein Teil für Punkte fehlt als Heilung, wo der Wegtest knapp trägt (Gegenthese). Chance: Mit
+  gelernter Steigung zählt jedes Teil mit seinen LP-Punkten. Bedrohung: eine Gabelung über einen Gegnerplatz nach dem
+  „letzten Laden“ (Preis benannt). (0) verfehlt Wettrüsten, (A) kauft Punkte vor Sicherheit. Es überwiegt (B).
   *Falsifikation:* (1) *Kein Defekt:* widerlegt durch Lauf 1. (2) *Option falsch:* die Gegenthese und der kürzeste Weg
   als Maß für „letzter Laden“, beide mit Preis. (3) *Ausgeliefert, und nichts ändert sich?* Wenn nach den Schritten der
   Sicherheit keine Marke übrig bleibt, oder ohne gelernte Steigung für die LP-Punkte (dann nur Wettrüsten).
@@ -3568,7 +3654,13 @@ RSR führt sie, auch wo andere Werkzeuge es tun (seine Vorgabe vom 05.11.2026: S
     Unterschied bis zum Endkampf, oder wenn dir die Summe der Kämpfe auf dem Weg ohne Rast den Tod brächte – dann
     bleibt es bei der Campsite, und das ist richtig.
   - *Nullvariante:* RSR empfiehlt keinen Abzweig, du wählst nach dem, was das Brett zeigt. Verworfen durch seine
-    Vorgaben vom 07.11.2026 (Z50): An jeder Gabelung gehört eine Empfehlung ins Spiel. *Falsifikation (1), kein Defekt
+    Vorgaben vom 07.11.2026 (Z50): An jeder Gabelung gehört eine Empfehlung ins Spiel.
+    *Abwägung im Kampf:* Die gebaute Empfehlung stärkt: Sie rechnet ab dem Feld, auf dem du stehst, über den ganzen Weg
+    bis einschließlich Endkampf und nennt den Grund gegen den anderen Abzweig. Schwäche: Ein ungelernter Endkampf zählt
+    zu leicht (*Gegenthese 1*). Chance: Jedes Ergebnis ersetzt die Schätzung. Bedrohung: RSR verliert die Spur
+    (*Gegenthese 2*). (0) gibt keine Empfehlung, (a) plant beim Betreten, (b) zielt auf Punkte statt auf Gesundheit, (c)
+    sieht nur bis zum ersten Kampf. Es überwiegt die gebaute Empfehlung.
+    *Falsifikation (1), kein Defekt
     ohne Empfehlung:* widerlegt durch dieselben Vorgaben und seine Frage
     „es wird immer nur camp vorgeschlagen. ist die auswahl so korrekt?“ (A663):
     Die Rechnung bis zum ersten Kampf (*Verworfen* (c)) nannte die Seite nicht. Hypothese (2) tragen *Gegenthese 1* bis
@@ -3678,6 +3770,11 @@ Endkampf (A585):*
   kämen Fledermaus und Schleim in Kampf 5 auf ein Horn und hätten für den Endkampf nichts mehr. (A) Die Heiler des
   Endkampfs nie vor ihm: Ihr Schaden fehlt in jedem frühen Kampf, auch wo ihnen danach genug bliebe. (B) Gebaut: nur
   zurückhalten, wenn der Verlust des anstehenden Kampfs ihnen weniger ließe als der des Endkampfs (*Regel*).
+  *Abwägung im Kampf:* (B) stärkt: Die Heiler des Endkampfs kommen mit LP in ihn, und in frühen Kämpfen fehlt ihr
+  Schaden nur, wo sie knapp sind. Schwäche: Die Campsite rechnet die Regel nicht ein (*Gegenthese 1 (Campsite)*).
+  Chance: Mit gelerntem Verlust je Kampf hält sie seltener zurück (*Das Maß je Kampf statt je Brett*). Bedrohung: ein
+  Maß aus einem Einsatz unter Zähnefletschen (*Gegenthese 2 (Maß)*). (0) verbraucht sie vor dem Endkampf, (A) nimmt
+  ihren Schaden in jedem frühen Kampf. Es überwiegt (B).
   *Falsifikation:* (1) *Kein Defekt ohne Reserve:* widerlegt durch *Im Kampf (Rechenbeispiel, Brett 1)*. (2) und (3):
   *Gegenthese 1* bis *Gegenthese 3* und *Ausgeliefert, und nichts ändert sich?*.
 *Das Maß je Kampf statt je Brett (A710; sein Auftrag vom 11.11.2026: „analyse, welche begleiter am besten für mehrere
@@ -3753,7 +3850,12 @@ Zufallsfeld werden kann, der Endkampf eingeschlossen); sind die Wege nicht geles
 *Optionen (P1):* (0) Alle Kämpfe des Bretts – der Fall vom 05.12.2026: RSR schützte das Antiversteinerung-Serum vor
 Verkauf und Tausch, obwohl Kampf 17 auf keinem Weg lag (K8, „Zwei Läufe auf Brett 3“, *Seren*). (A) Nur der nächste
 Kampf: Ein Zustand des Endkampfs fände im Laden kein Serum. (B) Gebaut: alle Kämpfe auf den Wegen ab dem anstehenden
-Feld. *Falsifikation:* (1) *Kein Defekt:* widerlegt durch den Fall. (2) *Option falsch:* Ein Zufallsfeld zählt mit
+Feld.
+*Abwägung im Kampf:* (B) stärkt: Verkauf, Tausch und Laden halten Seren nur für Kämpfe, die noch kommen können.
+Schwäche: Ein Zufallsfeld zählt mit jedem möglichen Kampf. Chance: Mit gelesenen Wegen sinkt die Menge. Bedrohung:
+ungelesene Wege, dann wie (0). (0) hält Platz und Marken für Kämpfe, die nicht kommen; (A) verliert den Endkampf aus dem
+Blick. Es überwiegt (B).
+*Falsifikation:* (1) *Kein Defekt:* widerlegt durch den Fall. (2) *Option falsch:* Ein Zufallsfeld zählt mit
 jedem Kampf, der es werden kann; Preis: ein Serum oder ein Unterbrecher bleibt für einen Kampf, der nicht kommt.
 (3) *Ausgeliefert, und nichts ändert sich?* Sind die Wege nicht gelesen, gelten alle Kämpfe wie unter (0).
 - *Im Kampf:* Auf Brett 4 zaubert der Administrator Confound
@@ -3786,6 +3888,11 @@ jedem Kampf, der es werden kann; Preis: ein Serum oder ein Unterbrecher bleibt f
   (A) Den einzigen Seelen-Begleiter bis zum Kampf mit einer Unterbrecher-Art nie auf ein Horn: Er fehlt auch, wo ihm
   danach genug bliebe. (B) Gebaut: zurückhalten, wenn er knapp ist, mit denselben Grenzen wie die Endkampf-Heiler.
   (C) Die Arten aus BossModReborns Modulen vor der ersten Lesung: noch nicht gebaut, unter *Offen, mit Preis*.
+  *Abwägung im Kampf:* (B) stärkt: Der einzige Seelen-Begleiter kommt mit LP in den Kampf, dessen Zauber nur er
+  unterbricht. Schwäche: Im ersten Lauf eines Bretts greift die Regel nicht (*Offen, mit Preis*). Chance: Jede gelernte
+  Art gilt für alle späteren Läufe. Bedrohung: Ein Zauber, der nur manchmal unterbrechbar ist, hält ihn zurück (K4,
+  Gegenthese 2). (0) lässt ihn in den Kämpfen davor fallen, (A) nimmt seinen Schaden auch, wo er genug LP hat, (C) trüge
+  den ersten Lauf, mit dem Preis einer falsch geführten Art. Es überwiegt (B), (C) bleibt offene Konstruktion.
   *Falsifikation:* (1) *Kein Defekt ohne die Regel:* widerlegt durch Brett 4 (*Im Kampf*). (2) und (3):
   *Gegenthese 1*, *Gegenthese 2* und *Ausgeliefert, und nichts ändert sich?*.
 
@@ -4568,6 +4675,10 @@ ohne Ausrüstung.
     auf Brett 3 rund 465 Punkte und zählte nichts. (A) Der Quotient einer Abrechnung (0,36 je LP am 14.11.2026, A800):
     verworfen, er enthält die Kappung unter der Schwelle (C270). (B) Feste Steigungen aus seinen Mitschnitten: Kein
     Blatt nennt sie, und für die Bretter 4 und 5 fehlen sie. (C) Gebaut: je Brett gelernt, ab zwei verschiedenen LP.
+    *Abwägung im Kampf:* (C) stärkt: Jedes Teil mit maximalen LP zählt mit seinen Punkten, auf jedem Brett aus dessen
+    Abrechnungen. Schwäche: Bis zur zweiten Abrechnung mit anderen LP gilt nur Wettrüsten. Chance: Die Bretter 4 und 5
+    lernen ihre Steigung selbst. Bedrohung: Die Punkte sind dort keine Gerade (Falsifikation (2)). (0) wertet LP nicht,
+    (A) rechnet mit dem Durchschnitt samt Kappung, (B) fehlt für zwei Bretter. Es überwiegt (C).
     *Falsifikation:* (1) *Kein Defekt:* widerlegt durch (0). (2) *Option falsch – die Punkte sind keine Gerade:* Auf
     Brett 3 liegen alle acht Abrechnungen auf einer; auf Brett 1 und 2 je zwei, durch die jede Gerade geht, dort und
     auf Brett 4 und 5 ist die Form unbelegt. (3) *Ausgeliefert, und nichts ändert sich?* Bis ein Brett zwei Abrechnungen mit verschiedenen LP über der Schwelle hat.
@@ -4830,7 +4941,13 @@ an keinem Ausgang, und gleiche Werte entscheidet der Zufall der Reihenfolge.
   setzten gegen die Knochen keinen Begleiter mit Schlag. (A) Schaden je Zeit, bester Wert: ausgeschlossen unter
   *Messen*. (B) Gebaut: Schaden je Potenz je Treffer, als Verhältnis zur Schätzung (*Nachsteuern*). (C) Die Messung
   statt der Schätzung: Gemessene und ungemessene Begleiter stünden auf zwei Skalen; das Verhältnis über dem Mittel
-  hält beide auf der Skala der Schätzung. *Falsifikation:* (1) *Kein Defekt:* widerlegt durch die drei Läufe auf Brett 1
+  hält beide auf der Skala der Schätzung.
+  *Abwägung im Kampf:* (B) stärkt: Ein Begleiter, der eine Schwäche trifft, die die Schätzung nicht kennt, steigt mit
+  jedem Treffer. Schwäche: Der Auto-Angriff fehlt in der Messung (*Gegenthese 2*). Chance: Ein Begleiter unter dem Rang
+  des Bretts zeigt sich im Verhältnis. Bedrohung: Streuung nach wenigen Treffern (*Gegenthese 1*). (0) lässt bei
+  gleichen Werten die Reihenfolge entscheiden, (A) belohnt die Rolle statt des Schadens, (C) mischt zwei Skalen. Es
+  überwiegt (B).
+  *Falsifikation:* (1) *Kein Defekt:* widerlegt durch die drei Läufe auf Brett 1
   (*Im Kampf*). (2) *Option falsch:* *Gegenthese 1* (Preis in den ersten Läufen) und *Gegenthese 2* (nicht widerlegt,
   TODO). (3) *Gegenthese 3*.
 - *Anzeige und Spur:* Reiter „Crucible familiars" unter den gelernten Werten (Kampf, Begleiter, Schaden je Potenz,

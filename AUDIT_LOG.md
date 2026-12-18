@@ -37252,6 +37252,22 @@ Gegenthesen und Falsifikationen.
 - *Vormerkung für Schritt 3:* keine neue; die Bezeichner, die die neuen Optionen nennen (`CrucibleRoute.BattlesAhead`,
   `HarmsOf`), stehen schon im Konzept.
 
+### A1176 · Audit je Konzept, Schritt 2: Abwägung im Kampf für die Optionen in Konzept 21 (18.12.2026)
+
+Schritt 2 seines Auftrags vom 16.12.2026 an Konzept 21, am Stand ffc13b434, ohne Code, von mir selbst: der TODO-Eintrag
+„Konzept 21: SWOT im Kampf für die neuen Optionen“ aus A1175 (Klasse G9; Loop, Stufe 3: je Option als SWOT im
+Spielgeschehen).
+- *Neu:* je eine *Abwägung im Kampf* mit Stärke, Schwäche, Chance, Bedrohung der gewählten Option, dem Preis jeder
+  anderen im Kampf und der Bilanz an K1, K3, K4, K5, K6, „K8: Gegenstände des Bretts“, K10 Campsite, Laden und Weg, K11
+  Reserve und Unterbrecher, K16, den vier Teilen von „Über das Brett“, *Angebotene Ziele (A821)*, *Kader stimmt: Start
+  statt Apply (A821)* und P1, P2, P6, P7. K2 trug sie schon. Jede Stärke, Schwäche, Chance und Bedrohung steht schon
+  an anderer Stelle derselben Regel (Gegenthese, Offen mit Preis, Falsifikation, Fall); die Abwägung stellt sie neben
+  die Alternativen. In jeder Bilanz überwiegt die gebaute oder gewählte Option; beim Unterbrecher bleibt (C) offene
+  Konstruktion (TODO „Crucible: Reserve des Unterbrechers mit Brett-Maximum und erst nach dem ersten Zauber“).
+- *Prüfgrad:* statisch, gegen den Text der Regel; Prüfskripte (`check_doc_currency`, `check_concept_structure`,
+  `check_concept_identifiers`, `check_concept_refs`, `check_md_tables`, `check_concept_links`,
+  `check_doc_references`) ohne Befund. Keine Prüfrunde eines Hilfsagenten: Die Anforderungen sind unverändert.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

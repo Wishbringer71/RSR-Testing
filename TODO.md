@@ -730,16 +730,6 @@ eine gesperrte Aktion in einem Kampf mit Paralyse. Nächster Schritt: den Anteil
 seinen Mitschnitten messen und gegen den Wert eines Heilgegenstands auf der Skala wiegen. Konzept 21, K8, *Wann, einer
 zur Zeit, in dieser Reihenfolge*, Regel 8.
 
-### Konzept 21: SWOT im Kampf für die neuen Optionen · N
-
-Konzept 21 führt an jeder Regel Optionen samt Nullvariante und die drei Hypothesen; die Abwägung je Option
-als SWOT im Kampf (Stärke, Schwäche, Chance, Bedrohung, Bilanz) fehlt bei K1, K3 bis K6, K8, K10 Campsite, Laden und
-Weg, K11 Reserve und Unterbrecher, K16, den vier Teilen von „Über das Brett“, *Angebotene Ziele (A821)*, *Kader
-stimmt: Start statt Apply (A821)* und P1, P2, P6, P7. Im Kampf: Ohne sie steht die Wahl auf der einen Schwäche, die jede
-verworfene Option nennt, nicht auf der Bilanz – eine Option, die in einer anderen Lage mehr bringt, bleibt unbemerkt.
-Nächster Schritt: je Option SWOT im Kampf und Bilanz nachtragen.
-Konzept 21.
-
 ### Konzept 22: Optionen mit Nullvariante für die eingreifenden Regeln · N
 
 Konzept 22 führt je Abschnitt Gegenthesen, aber keine Optionen samt Nullvariante und SWOT im Kampf für den Satz je
