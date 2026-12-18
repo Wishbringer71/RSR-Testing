@@ -708,10 +708,13 @@ den Code. Konzept 01, Blaumagier.
 ### Konzept 01: Optionen und Falsifikation für eingreifende Regeln · N
 
 Für Kardia, Deployment Tactics, Mana-Brunnen, die Blaumagier-Regeln aus A940 bis A946 sowie W1 bis W4, C1 bis C3 und
-R1 des Beastmasters fehlen Optionen mit Nullvariante oder die Falsifikation. Im Kampf: Eine Regel, deren Alternativen
-nie gerechnet wurden, kann eine bessere übersehen, etwa wen Kardion heilt oder wann ein Horn den GCD verschiebt.
+R1 des Beastmasters fehlen Optionen mit Nullvariante oder die Falsifikation; unter den Schadensregeln für Life Surge
+(DRG) und das Ende des Wartens beim Beschwörer beides, für Ifrit vor (SMN) und die Opener-Prioritäten (PCT) die
+Optionen; für den Ansturm der Tanks (Konzept 02) Optionen, Falsifikation und Messweg. Im Kampf: Eine Regel, deren
+Alternativen nie gerechnet wurden, kann eine bessere übersehen, etwa wen Kardion heilt, wann ein Horn den GCD
+verschiebt oder ob Life Surge im Burst einen größeren Treffer findet.
 Nächster Schritt: je Regel Optionen, SWOT im Kampf und die drei Hypothesen nachtragen; Messwege der Anforderungen, die
-unbelegt sind, festlegen. Konzept 01, „Anforderungen und tragende Annahmen“.
+unbelegt sind, festlegen. Konzept 01, „Anforderungen und tragende Annahmen“; Konzept 02, „Ansturm der Tanks im Kampf“.
 
 ### Beastmaster: Brechende Welle ohne Stärkung · N
 

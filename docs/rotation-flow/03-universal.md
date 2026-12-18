@@ -5721,6 +5721,8 @@ Unverwundbarkeit, ein Kanal –, lohnt nur, solange es etwas zu treffen gibt.
   Gegnerliste steht (Reichweite und Sicht wie für die Zielwahl). *Gegenthese 3 (ausgeliefert, und nichts ändert sich):*
   Ohne gemessenen Verlust wirkt jede Aktion wie ohne die Regel; bei einer Gruppe aus gleichen Gegnern unter einer Fläche
   liegen Mittel und Restzeit der Gruppe beieinander.
+- *Verworfen* (A591): eine LP-Schwelle des stärksten Gegners (Daedalus), ein fester Wert; den Mittelwert behalten und
+  nur die Königin umstellen – sein Fehler träfe weiter jeden anderen Leser.
 
 ### Eine Abklingzeit wartet auf einen Buff nur, wo das keinen Einsatz kostet
 
@@ -5751,6 +5753,13 @@ Abklingzeit auf den Buff.
   Swiftcast) oder eine Ressource (Bhavacakra, Lord of Crowns), erhoben am 06.11.2026. Nicht darin: Meikyo Shisui
   (Samurai, zwei Ladungen zu 55 s), der seit A962 auf Higanbana auf dem Ziel wartet; seine Lage ohne Higanbana steht in
   Konzept 01, SAM, „Meikyo Shisui und Higanbana“, offen.
+- *Optionen zu den vollen Ladungen* (A604): die Nullvariante – warten, bis der Buff kommt; mit dem Burst aus fiel
+  Striking Muse so nie; Striking Muse auf Abklingzeit (Daedalus, ohne Gruppen-Burst) – verliert die +5 % auf jedes Kombo
+  auch dort, wo das Warten nichts kostet; halten, solange die Ladungen bis zum Ende des Wartens nicht voll stünden,
+  gewählt. *Gegenthesen:* *Kein Defekt* – mit dem Burst aus fiel Striking Muse nie; mit dem Burst an verliert der
+  Gleichtakt nichts, der Defekt liegt außerhalb. *Option falsch* – ohne die Ausrichtung auf Starry Muse verliert ein
+  Kombo 5 %; das trifft nur das eine, das sonst Abklingzeit verlöre. *Ausgeliefert, und nichts ändert sich* – im
+  Gleichtakt langer Kämpfe; gewollt.
 - *Leser beim Rotmagier:* Konzept 01, RDM, „Manafication wartet auf Embolden nur, wo das keinen Einsatz kostet“.
 
 ### K1, erster Schritt – Grundlagen

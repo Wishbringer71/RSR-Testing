@@ -162,10 +162,17 @@ eingeschaltet nur gegen einen Boss (`IsBossFromIcon`, `IsBossFromTTK`); ohne sie
 „Use both stacks of Onslaught during burst while standing still“ und „… when its about to overcap …“); Trajectory
 (Revolverklinge) und Shadowstride (Dunkelritter) nutzen die Rotationen nur zur Bewegung.
 - *Grund* (seine Vorgabe, 20.11.2026, A954):
-  „warum werden bei tanks auch die anstürmeffekte im nahkampf als angriff genutzt? … gerade bei wall to wall pulls rennt doch der tank zur nächsten gruppe und nutzt dafür das heranspringen. das ist durch den verbrauch im kampf weg … wenn überhaupt, dann solche nutzungen im kampf als option, aber eben nicht per default an.“ Seine Präzisierung desselben Tages: „bei kämpfen direkt beim endboss mag das manchmal klappen, da keine großen wege, aber nicht bei dungeon instanzen, ally-raid“. Bis zum Tod eines Bosses folgt kein Rudel, für das die Ladung fehlen könnte.
+  „warum werden bei tanks auch die anstürmeffekte im nahkampf als angriff genutzt? … gerade bei wall to wall pulls rennt doch der tank zur nächsten gruppe und nutzt dafür das heranspringen. das ist durch den verbrauch im kampf weg … wenn überhaupt, dann solche nutzungen im kampf als option, aber eben nicht per default an.“
+  Seine Präzisierung desselben Tages:
+  „bei kämpfen direkt beim endboss mag das manchmal klappen, da keine großen wege, aber nicht bei dungeon instanzen, ally-raid“.
+  Bis zum Tod eines Bosses folgt kein Rudel, für das die Ladung fehlen könnte.
 - *Im Kampf:* Im Burst fehlen dem Paladin bis zu zwei Intervene, dem Krieger bis zu drei Onslaught an Schaden (The
   Balance gibt sie dort aus); dafür springt der Tank nach dem Rudel mit voller Ladung zum nächsten. Wer den Schaden am
   Boss will, schaltet die Option ein (CLAUDE.md, „Spielweise“). Abgleich mit The Balance: Konzept 14, „Tanks“.
+
+*Loop-Ertrag, der fehlt:* Die Voreinstellung ist seine Vorgabe; Optionen mit Nullvariante (die Rotationen von Upstream,
+die den Ansturm als Schaden ausgaben), die Falsifikation und ein Messweg für den Sprung mit voller Ladung zum nächsten
+Rudel sind nicht geführt (TODO, „Konzept 01: Optionen und Falsifikation für eingreifende Regeln“).
 
 ### Ausgaben in der Fläche erst, wo sie mindestens so viel bringen
 

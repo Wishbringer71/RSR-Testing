@@ -89,6 +89,25 @@ Weg, auf dem ein Lauf sie bestätigt oder widerlegt. „Unbelegt“ heißt: Das 
 | „aufbau einer richtigen umfassenden schadensrotation so wie bei anderen jobs“ (18.11.2026) | Die Äxte warten auf einen Abschluss, wenn 1.200 · n + K > 1.000 + 2,5 · K und das Rudel lange genug lebt | „Die Rotation als Ganzes: Wann die TP in Äxte gehen und wann in den Abschluss“ | A889 | Spurzeile „bst finisher: axes held …“, Vorhersage `bst-finisher-hold-line-form` (ebenda) |
 | keine eigene | Eine bereite Aktion wartet nur aus den zugeordneten Teilgründen | „Bereit, aber nicht genutzt im Crucible“ | A869, A1024 | Vorhersagen `bst-horn-refused-by-condition`, `bst-axe-refused-by-condition` (`predictions/2026-12-06.json`) |
 
+**Schadensregeln**, aus dem Abgleich mit The Balance (Konzept 14)
+
+| Vorgabe | Kriterium | Konzeptstelle | Beleg | Messweg |
+|---|---|---|---|---|
+| keine eigene; Abgleich mit The Balance | Auto Crossbow fällt erst, wo es mehr bringt als Blazing Shot samt Double Check und Checkmate | MCH, „Auto Crossbow nur, wo es mehr bringt als Blazing Shot“ | A342; `machinist_balance_model.py` | unbelegt; die Spurzeile zeigt nur die gelesenen Zahlen |
+| keine eigene; Abgleich mit The Balance | Flamethrower fällt anstelle des Füllers auf ein stehendes Rudel, das ihn überlebt | MCH, „Flamethrower fällt anstelle des Füllers auf ein stehendes Rudel“ | A380 | `DefenseTrace.log`, Laufzeit jedes Kanals |
+| keine eigene | Queen Overdrive fällt vor einer vorhergesagten Pause und vor dem Fall der Gruppe, wenn die Königin sonst danach endet | MCH, „Queen Overdrive vor einer Pause und vor dem Fall der Gruppe“ | A162, A591 | unbelegt |
+| keine eigene | Die Königin geht auf eine fallende Gruppe nur, solange die Batterie nicht bis zum nächsten Kampf bleibt | MCH, „Die Königin auf einer fallenden Gruppe“ | A591 | Spurzeile beim ersten Befund zur Batterie |
+| keine eigene; Abgleich mit The Balance | Die Necrotize der ungeraden Minute fallen unter Searing Light; Energy Drain kommt höchstens einen GCD nach seiner Abklingzeit | SMN, „Die Necrotize der ungeraden Minute warten auf das Zwei-Minuten-Fenster“ | A375, A952 | nächster Beschwörer-Mitschnitt: Abstand zweier Energy Drain oder Energy Siphon (A952, keine Spurzeile) |
+| keine eigene; sein Mitschnitt vom 26.10.2026 | Ifrit kommt vor der eingestellten Folge, wenn er still steht, das Ziel in Zyklon-Reichweite liegt und kein Searing Light läuft | SMN, „Eine offene Gunst verfällt mit der nächsten Beschwörung“, *Ifrit vor* | A499; `smn_phase_potency.py` | unbelegt |
+| keine eigene; sein Mitschnitt vom 15.11.2026 | Life Surge trägt unter Battle Litany Heavens' Thrust oder Drakesbane, einen Nebenfinisher nur im letzten GCD von Battle Litany | DRG, „Life Surge nur auf die großen Finisher“ | A933 | nächster Dragoon-Mitschnitt (A933, keine Spurzeile) |
+| keine eigene; Abgleich mit The Balance | Das gerade Fenster bekommt beide Perfect Balance, keine Ladung läuft über | MNK, „Perfect Balance und das Burstfenster“ | A412; `monk_balance_model.py` | unbelegt |
+| sein Ziel vom 19.11.2026: nicht hinter The Balance | Eine Solar-Folge geht von der schwächsten zur stärksten Fertigkeit | MNK, „Perfect Balance und das Burstfenster“, *Die Solar-Folge* | A963; `monk_balance_model.py` | nächster Monk-Mitschnitt: Fertigkeiten mit Fury hinter denen ohne (A963, keine Spurzeile) |
+| sein Ziel vom 19.11.2026 | Higanbana geht auch unter Meikyo Shisui; Meikyo verlangt nur Higanbana auf dem Ziel | SAM, „Meikyo Shisui und Higanbana“ | A962; `samurai_balance_model.py` | nächster Samurai-Mitschnitt an einem Ziel: Higanbana unter Meikyo (A962, keine Spurzeile) |
+| keine eigene; sein Mitschnitt vom 19.11.2026 | Bei voller Kenki-Leiste und bereitem, unbrauchbarem Zanshin bleibt kein GCD aus | SAM, „Kenki-Verklemmung, wenn Zanshin bereit ist und nicht gehen kann“ | A925 | unbelegt |
+| keine eigene; Abgleich mit The Balance | Manafication wartet auf Embolden, außer das Warten kostet vor dem Tod des Ziels einen Einsatz | RDM, „Manafication wartet auf Embolden nur, wo das keinen Einsatz kostet“ | A464 | unbelegt |
+| sein Ziel vom 19.11.2026; seine Frage vom 20.11.2026 | Die Kombo beginnt unter Embolden und 40 bis 80 s davor an ihren Kosten, am Kampfende ohne Halten | RDM, „Mana vor Embolden“ | A957, A966; `redmage_balance_model.py` | nächster Rotmagier-Mitschnitt an einer Puppe oder einem Boss (A966, keine Spurzeile) |
+| keine eigene; Upstream 33cd2a99b | Unter Stufe 92 malt der Opener kein Motiv unter Starry Muse | PCT, „Die Opener-Prioritäten enden mit Starry Muse“ | A462 | unbelegt |
+
 **Tragende Annahmen**, je mit dem Lauf, der sie prüft:
 - Ein Einschiebefenster trägt zwei Plätze; darauf ruht das Verfallsfenster von Lux Solaris (SMN,
   „Wann Lux Solaris zündet“). Prüft: unbelegt.
@@ -118,7 +137,10 @@ Weg, auf dem ein Lauf sie bestätigt oder widerlegt. „Unbelegt“ heißt: Das 
 
 **Loop-Ertrag, der fehlt:** Für Kardia, Deployment Tactics, Mana-Brunnen, die Blaumagier-Regeln aus „Rachestoß“,
 „Minderung“, „Angriffs- und Kontrollzauber“, „Mjam Mjam Matschkuchen und Großes Reinemachen“ und „Ewige Flammen“ sowie
-für W1 bis W4, C1 bis C3 und R1 nennt das Konzept keine Optionen mit Nullvariante oder keine Falsifikation. TODO,
+für W1 bis W4, C1 bis C3 und R1 nennt das Konzept keine Optionen mit Nullvariante oder keine Falsifikation. Unter den
+Schadensregeln fehlen Optionen und Falsifikation für Life Surge (DRG) und das Ende des Wartens beim Beschwörer (SMN,
+*Das Warten endet*), die Optionen mit Nullvariante für Ifrit vor (SMN) und die Opener-Prioritäten (PCT); die Messwege,
+die die Tabelle „unbelegt“ nennt, sind nicht festgelegt. TODO,
 „Konzept 01: Optionen und Falsifikation für eingreifende Regeln“.
 
 ## Heiler
@@ -569,6 +591,15 @@ Unterhalb der Stufe von Riddle of Fire geht Perfect Balance nach jeder Opo-opo-W
   späten Einschub, Leaping Opo mit und ohne Faktor für seinen sicheren kritischen Treffer; Potenzen Job-Guide 7.5): Ohne
   die Regel lief in 44 von 156 Kombinationen mindestens eine halbe Ladung Perfect Balance über, mit ihr in keiner; ohne
   sie lag der Schaden in 100 Kombinationen darunter, bis −0,58 %, höchstens +0,03 % darüber.
+- *Optionen* (A412): nichts tun; die Bedingung um „Brotherhood schon gedrückt“ erweitern und das Fenster in Sekunden
+  behalten; die Fensterregel von The Balance über GCD-Positionen, gewählt. Die übrigen Teile von The Balance bewerten
+  *Die Solar-Folge* und *Nicht übernommen*.
+- *Gegenthesen:* *Kein Defekt* – widerlegt: Die Bedingung verfehlte das gerade Fenster, für das sie gebaut war, und eine
+  Ladung lief über. *Option falsch* – stärkster Einwand: in 16 von 156 Kombinationen bis −0,03 % unter der alten Regel,
+  weil ein Blitz aus Riddle of Fire rutscht, wo ein anderer unter Brotherhood kommt; hält nicht gegen 100 Kombinationen
+  darüber und keine übergelaufene Ladung. Kommt Riddle of Fire später als seine Abklingzeit (kein Ziel in Reichweite),
+  geht der Blitz vor ihm – derselbe Preis wie mit der alten Regel. *Ausgeliefert, und nichts ändert sich* – bei einer
+  GCD-Länge, deren Takt die Opo-opo-Waffenfertigkeit nie hinter Brotherhood legt (im Modell 1,94 s); gewollt.
 - *Die Solar-Folge von schwach nach stark (A963).* The Balance ordnet die drei Waffenfertigkeiten einer Solar-Folge
   „from weakest to strongest"; RSR fragt alle drei Formen und nimmt die mit der geringsten Potenz zuerst, statt fest
   Raptor, Coeurl, Opo-opo. Die Potenz liest RSR aus dem Wirktext der Fertigkeit, die die Form wählt
@@ -577,6 +608,11 @@ Unterhalb der Stufe von Riddle of Fire geht Perfect Balance nach jeder Opo-opo-W
   Modell* (156 Kombinationen): +0,034 % im Mittel, +0,015 % bis +0,083 %, in keinem Fall darunter; mit dem kritischen
   Faktor von Leaping Opo +0,036 %; nach der Grundpotenz allein ohne Fury −0,020 %, 78 darunter – die Fury trägt den
   Gewinn. Grund im Kampf: Die stärkste Fertigkeit fällt zuletzt, tiefer in Riddle of Fire und Brotherhood.
+- *Gegenthesen zur Solar-Folge* (A963): *Kein Defekt* – der Gewinn ist Promille, aber in keinem Fall darunter, und das
+  Ziel ist, nicht hinter The Balance zu liegen. *Option falsch* – drei Prüfungen statt einer je GCD unter Perfect
+  Balance, drei GCDs je Fenster; die Potenz kommt aus dem Zwischenspeicher je Stufe. *Ausgeliefert, und nichts ändert
+  sich* – unter mehreren Zielen wählen die Formen ihre Flächenfertigkeiten, deren Potenz ebenso im Wirktext steht; ohne
+  gelesenen Text bleibt die feste Folge Raptor, Coeurl, Opo-opo.
 - *Nicht übernommen, mit Grund* (dasselbe Modell, gegen `MNK_Reborn` mit der Solar-Folge): Riddle of Fire spät
   eingeschoben und Perfect Balance vor Riddle of Fire im ungeraden Solar-Fenster (Basic Guide; die Grafik der
   Openers-Seite nimmt im ungeraden Fenster „the first opo within RoF") liegen je und zusammen im Mittel bei −0,003 %, 12
@@ -752,6 +788,11 @@ fällt. Das Erneuerungsfenster bleibt seine Einstellung (ab Werk 6 GCDs).
   dem Fenster der ersten Minute, wo sie sonst verfiele.
 - *Grenzen des Modells:* Positionale stets getroffen, keine Kritischen, keine Bewegung und keine Pause, Kenki
   ausgelassen, ein Ziel.
+- *Gegenthesen* (A962): *Kein Defekt* – der Gewinn liegt im Promillebereich, unter der Unschärfe des Modells; trägt
+  nicht, weil das Ziel der Rückstand gegen The Balance ist und die Rotation jetzt gleich spielt. *Option falsch* – in 4
+  von 60 Fällen war die Warteregel besser, bis 0,59 %; keine Bauart behält das ohne den Rückstand in den übrigen (*Warum
+  keine Mischung*). *Ausgeliefert, und nichts ändert sich* – unter mehreren Zielen sperrt `HiganbanaTargets` Higanbana
+  weiter (*Lage ohne Higanbana*); im Einzelzielkampf greift die Regel jede Minute.
 - *Opener:* Konzept 14, „Samurai und Monk“.
 
 #### Kenki-Verklemmung, wenn Zanshin bereit ist und nicht gehen kann
@@ -936,6 +977,9 @@ nächsten im selben Gebiet, eine Spurzeile beim ersten Befund.
   „ramps ~5s"). Fällt die Gruppe vorher, verpufft die Batterie. Bleibt sie bis zum nächsten Kampf, ist Zurückhalten
   besser; verfällt sie, ist ein Teil des Schadens besser als keiner. Ob sie bleibt, nennt kein Text (Job-Guide,
   consolegameswiki, The Balance; Daedalus behauptet es: „Battery carries to the next pull").
+- *Verworfen* (A591): die Königin ohne Wissen über die Batterie zurückhalten – verfällt die Batterie, kostet der Halt
+  den ganzen Schaden. Den Mittelwert der Restzeiten verwirft Konzept 03, „Das Ende der Gruppe“. *Ausgeliefert, und
+  nichts ändert sich:* Bis zur ersten Messung der Batterie hält die Königin nie.
 
 #### Auto Crossbow nur, wo es mehr bringt als Blazing Shot
 
@@ -965,6 +1009,16 @@ Blast an die von Blazing Shot.
   sie nicht, rechnet die Regel mit den Potenzen der vollen Stufe. Der Vergleich nimmt an, dass Double Check und
   Checkmate ihre gewonnene Zeit auch nutzen – am Ende eines Rudels, wenn Ladungen verfallen oder Gegner sterben,
   überschätzt er Blazing Shot.
+- *Optionen* (A342): (0) die AoE-Zahl allein – Auto Crossbow fällt ab 3 Gegnern im Kegel und verliert im gesammelten
+  Rudel bis zu 22 % je Hypercharge-GCD; (a) die Vorgabe der AoE-Zahl auf 6 – trifft den gesammelten Fall, verfehlt den
+  verteilten (ab 4 mit einem Gegner außerhalb), und Upstreams Abgleich der Vorgaben setzt dabei die gespeicherte
+  Einstellung einmal zurück (`BaseAction.Config`); (b) der Vergleich zur Laufzeit, gewählt: Er trifft beide Fälle, folgt
+  dem Patch und lässt die Einstellung als Untergrenze stehen.
+- *Gegenthesen:* *Kein Defekt* – widerlegt durch die Rechnung, die beide Schwellen von The Balance bestätigt. *Option
+  falsch* – liest die Auswertung eine Zahl nicht, gilt die AoE-Zahl wie in (0), ohne Verlust gegen sie; folgt sie keiner
+  Stufensynchronisierung, verschiebt sich die Schwelle höchstens um einen Gegner; verfallende Ladungen lassen Blazing
+  Shot überschätzt (*Grenzen*). *Ausgeliefert, und nichts ändert sich* – wenn die Tooltips keine Zahl liefern, was die
+  Spurzeile zeigt, und mit „Cleave“ oder ausgeschalteter AoE, wo Auto Crossbow ohnehin nicht fällt.
 
 #### Flamethrower fällt anstelle des Füllers auf ein stehendes Rudel
 
@@ -1015,6 +1069,14 @@ hält RSR nach Konzept 03, „Kanäle halten, solange sie nützen“.
 - *Grenzen, bewusst hingenommen:* Der Halbwinkel des Kegels ist der, den die Zielwahl für alle Kegel nimmt (60°); das
   Spiel nennt ihn nicht. Auf zwei Gegnern mit nutzbarer Leiste ist der Gewinn null – die Regel tauscht dort Gleiches
   gegen Gleiches und gewinnt erst, wo die Leiste verfiele oder mehr Gegner stehen.
+- *Verworfen* (A380): die 11 s des Guides, weil er sie nicht herleitet und das Spiel die Dauer im Wirktext nennt; eine
+  Sperre für alle Kanäle aus derselben Erkennung, weil Meditate, Improvisation, Passage of Arms und Collective
+  Unconscious je eine andere Entscheidung verlangen (Konzept 03, „Kanäle halten, solange sie nützen“).
+- *Gegenthesen:* *Kein Defekt* – widerlegt: Ohne Ziel war die Aktion unerreichbar. *Option falsch* – auf zwei Gegnern
+  tauscht sie Gleiches gegen Gleiches (*Grenzen*); die Sperre hält nur RSRs eigene Aktionen, nicht die Bewegung (außer
+  mit „Lock movement while casting“), Sicherheitswege gehen durch. *Ausgeliefert, und nichts ändert sich* – wo stets ein
+  Gegner einen Flächenangriff wirkt, das Rudel nie zwei GCDs steht oder die Werkzeuge dicht liegen, fällt die Regel aus,
+  ohne zu schaden; `DefenseTrace.log` schreibt die Laufzeit jedes Kanals.
 
 ### DNC
 
@@ -1187,7 +1249,10 @@ Spiel abgeleitet: Trägt ein Fenster nur einen Platz und gehen beide Schadensfä
 #### Die Necrotize der ungeraden Minute warten auf das Zwei-Minuten-Fenster
 
 Die Necrotize der ungeraden Minute warten auf das Zwei-Minuten-Fenster (`SMN_Reborn.AttackAbility`, A375). The Balance:
-„Necrotize from your odd minute Energy Drain … should be saved for 2-minute buff windows as long as they are used before the next Energy Drain." Energy Drain kehrt zur selben Zeit zurück wie Solar Bahamut: in der ungeraden Minute gewirkt, nach 60 s wieder bereit, während der Demi-Takt 60 s beträgt. Gäbe RSR den Aetherflow allein nach dem Schutz gegen das Überlaufen aus (Konzept 16), fielen die beiden Necrotize jedes Mal wenige Sekunden vor Searing Light und dem Fenster der Gruppe.
+„Necrotize from your odd minute Energy Drain … should be saved for 2-minute buff windows as long as they are used before the next Energy Drain."
+Energy Drain kehrt zur selben Zeit zurück wie Solar Bahamut: in der ungeraden Minute gewirkt, nach 60 s wieder bereit,
+während der Demi-Takt 60 s beträgt. Gäbe RSR den Aetherflow allein nach dem Schutz gegen das Überlaufen aus (Konzept
+16), fielen die beiden Necrotize jedes Mal wenige Sekunden vor Searing Light und dem Fenster der Gruppe.
 - *Die Regel:* Sind die Burst-Beschwörung (Solar Bahamut, darunter Bahamut) und Searing Light spätestens mit Energy
   Drain wieder bereit und ist die nächste große Beschwörung die des Bursts, wartet der Aetherflow; im Fenster gibt ihn
   der bestehende Zweig aus, und Energy Drain, das einen leeren Aetherflow verlangt (`ActionCheck`), folgt nach den
@@ -1203,6 +1268,14 @@ Die Necrotize der ungeraden Minute warten auf das Zwei-Minuten-Fenster (`SMN_Reb
 - *Nicht gewartet* wird, wenn der Burst automatisch aus ist, die nächste große Beschwörung nicht die des Bursts ist (ein
   anderer Beschwörer hält sie, Konzept 12) oder eine der beiden später zurückkommt als Energy Drain. Stirbt das Ziel,
   gehen die Ladungen ohne Warten.
+- *Optionen* (A375): die Nullvariante – der Überlaufschutz allein, die Necrotize fallen vor dem Fenster; immer auf das
+  Fenster warten – verschiebt Energy Drain unbegrenzt, etwa über eine Pause; das bedingte Warten, gewählt. Der
+  Überlaufschutz rechnet dabei eine Einwebung je Ladung statt einer festen Zwei.
+- *Gegenthesen:* *Kein Defekt* – der Gewinn ist klein, aber der Text von The Balance eindeutig, und das Warten kostet
+  nichts: Energy Drain rückt einmal und hält dann den Takt. *Option falsch* – die Bedingung liest die Abklingzeit der
+  Beschwörung, nicht ihr Kommen; kommt sie verspätet, wartete Energy Drain bis in die Demi. Das begrenzt *Das Warten
+  endet* auf einen GCD. *Ausgeliefert, und nichts ändert sich* – mit dem Burst automatisch aus, wenn ein anderer
+  Beschwörer das Fenster hält, und unter der Stufe von Searing Light.
 - *Das Warten endet* (seine Meldung 20.11.2026: „beschwörer nutzt miasma-nova bzw. schmerzensflare nicht“, A952): Ist
   die Burst-Beschwörung seit einem GCD bereit und das Fenster trotzdem nicht offen, hält sie etwas anderes zurück
   (Bewegung, ein Gegner außer Reichweite, eine andere Regel), und die Ladungen gehen. Ohne dieses Ende wartete die
@@ -1278,6 +1351,10 @@ Primal- oder Demi-Beschwörung. Bei ihm (26.10.2026, Dungeons) verfiel Slipstrea
   - *Vorbehalt:* Bei einigen genutzten Zyklonen jenes Abends zeigte der Mitschnitt bis 10,9 Yalm Spielabstand; seine
     Einstellung ist also vermutlich größer als die Voreinstellung 3 (nicht messbar). Mit einer größeren Reichweite
     greift die Regel öfter.
+  - *Gegenthesen* (A499): *Kein Defekt* – widerlegt durch die Messung, Ifrit als letzte verlor den Zyklon meist an die
+    Demi. *Option falsch* – bleibt er nach der Beschwörung nicht stehen, fehlt der Zyklon wie ohne die Regel; in den 7
+    gezählten Runden ging er tatsächlich verloren. Garuda als letzte verliert Slipstream öfter, gerechnet unter
+    *Gerechnet*. *Ausgeliefert, und nichts ändert sich* – steht er immer weit, greift die Regel nie und kostet nichts.
 - *Upstreams „Dynamic primal order"* (444388102) *ist entfernt* (A500). Titan in Bewegung und Ifrit am Ziel leisten die
   beiden Fork-Regeln; ihr eigener Rest war „sonst Garuda" und kostete Titan im Rest von Searing Light 1300 gegen 800
   Potenz unter dem Buff (Frage 2).
@@ -1317,6 +1394,10 @@ bloßen Warten +310 Potenz je Kampf bei genauer Zeit bis zum Tod, +135 bis +176 
 Potenz in zehn Minuten 0,1 bis 0,2 %. Stets auf Abklingzeit wären −99: Ohne die Buffs der anderen, die nach seiner
 Spielweise kein tragender Grund sind, gewinnt die Ausrichtung knapp. Eine Fehlvorhersage kostet höchstens den
 Embolden-Anteil eines Einsatzes; die Sicherheit berührt die Regel nicht.
+- *Gegenthesen* (A464): *Kein Defekt* – je nach Kampfdauer ging der letzte Einsatz verloren (110 s Abklingzeit gegen
+  120 s von Embolden). *Option falsch* – die Zeit bis zum Tod ist am Kampfende ungenau; im Modell bleibt die Prüfung
+  auch bei 30 % Fehler vorn. *Ausgeliefert, und nichts ändert sich* – in Kämpfen unter zwei Minuten, gegen Gruppen und
+  bei einem Boss, der vor null LP unangreifbar wird, wartet Manafication wie ohne die Prüfung.
 
 #### Mana vor Embolden
 
@@ -1343,6 +1424,11 @@ Enchanted Riposte das Ziel erreicht (3 Yalm). Nah am Boss beginnt sie an der Sch
   Embolden, das erst nach dem Tod des Ziels zurückkam, und es fehlte eine Kombo (4, 8 und 14 min, bis 2,41 %). Mit der
   Regel zum Kampfende liegt sie nie unter der Leiter allein (+0,24 % im Mittel) und nie unter The Balance (+0,13 % im
   Mittel, bis +1,43 %).
+- *Gegenthesen* (A966): *Modell zu grob* – Procs als Erwartungswert, keine Strafe für ungleiche Leisten, oGCDs
+  ausgelassen; die Frage hängt an der Zahl der Kombos unter Embolden und am Kampfende, und beides bildet es ab. *Zeit
+  bis zum Tod falsch geschätzt* – zu kurz geschätzt beginnt die Kombo vor Embolden, wie in Upstreams Fassung; ohne
+  Messung gilt die Leiter. *Ausgeliefert, und nichts ändert sich* – unter mehreren Gegnern oder ohne Messung bleibt die
+  Leiter allein.
 - *Offen, mit Preis* (TODO, „Rotmagier: Manaleiter vor Embolden ohne Herleitung“): Konstruktion: die Schwellen aus der
   Zeit bis Embolden, dem Manazuwachs je GCD und den Kosten der Kombo herleiten – so viel Mana, dass bis Embolden keine
   Kombo verloren geht und darunter eine mehr fällt; Preis: keiner im Kampf, solange die Herleitung das Modellergebnis
@@ -1376,6 +1462,8 @@ Starry Muse kein Motiv malt (`DrawMotifs`). *Im Kampf:* in stufensynchronen Inha
 unter Starry Muse auf Rainbow Drip, Comet in Black, die Hämmer oder die Farbausgabe statt auf ein Motiv; ab Stufe 92
 ändert sich nichts. Upstream hat dieselbe Bedingung in `BeirutaPCT` gesetzt (33cd2a99b), wo die Variante „0 GCD" Starry
 Muse auf jeder Stufe in diese 5 s legt; im Fork gab es den Block nur in dieser einen Rotation.
+- *Gegenthesen* (A462): *Kein Defekt* – wo die Leinwand im Opener nie leer ist, ändert sich nichts, und die Bedingung
+  kostet dort nichts. *Ausgeliefert, und nichts ändert sich* – ab Stufe 92; gewollt.
 
 ### BLM
 

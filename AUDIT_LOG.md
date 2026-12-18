@@ -35838,6 +35838,45 @@ Code, am Stand a5e94cc25, in zwei Teilen (Zeilen 1–718 und 719–1360), beide 
   Fehlschläge). Umbruch nach `re.sub(r'\s+',' ')` gleich der Kopie davor. Ohne Compile; die Code-Dateien tragen nur
   Kommentaränderungen.
 
+### A1150 · Audit je Konzept, Schritt 2: Konzept 14, Loop-Ertrag der verlegten Schadensregeln (18.12.2026)
+
+Schritt 2 seines Auftrags vom 16.12.2026, zweiter Teil zu Konzept 14 (Befunde T38 B2 und T39 B8: kein
+Anforderungsabschnitt, Optionen und Falsifikation fehlen zu eingreifenden Regeln), am Stand ee883f464 (A1149). Mit der
+Verlegung stehen die Regeln in 01, 02 und 03; geprüft ist, ob dort ihr Loop-Ertrag steht, und übernommen, was das
+Archiv dazu belegt. Ohne Code.
+- *Umfang:* 17 Archiveinträge der verlegten Regeln (A162, A342, A375, A380, A412, A462, A464, A499, A591, A604, A925,
+  A933, A952, A954, A962, A963, A966) gelesen, je gegen ihre Konzeptstelle.
+- *Schon vollständig:* „Pause im Kampf“ (03, A162) und „Kenki-Verklemmung …“ (01 SAM, A925) führen Optionen und die
+  drei Hypothesen.
+- *Eingearbeitet* (Skript k14b im Notizordner), je mit Archivnummer, nur was der Eintrag belegt:
+  - Optionen und Gegenthesen: Auto Crossbow (A342), Necrotize der ungeraden Minute (A375), Perfect Balance im geraden
+    Fenster (A412).
+  - Verworfenes und Gegenthesen: Flamethrower (A380: die 11 s des Guides, eine Sperre für alle Kanäle); die Königin
+    (A591: Halten ohne Wissen über die Batterie); „Das Ende der Gruppe“ in 03 (A591: LP-Schwelle des stärksten Gegners,
+    Mittelwert behalten und nur die Königin umstellen); volle Ladungen in 03 (A604: Nullvariante, Striking Muse auf
+    Abklingzeit).
+  - Gegenthesen zu Regeln, deren Optionen schon dastanden: Solar-Folge (A963), Meikyo Shisui und Higanbana (A962),
+    Manafication (A464), Mana vor Embolden (A966), Ifrit vor (A499), Opener-Prioritäten des Pictomancer (A462).
+  - Konzept 01, „Anforderungen und tragende Annahmen“: neue Tabelle „Schadensregeln“ mit 14 Zeilen (Herkunft,
+    Kriterium, Konzeptstelle, Beleg, Messweg). Messweg ist für fünf Regeln ein Mitschnitt mit einer Vorhersage im Archiv
+    ohne Spurzeile (A933, A952, A962, A963, A966), für zwei eine Spurzeile, für sieben unbelegt.
+- *Was fehlt* (kein Archiveintrag belegt es; nicht nachträglich erfunden): Optionen und Falsifikation für Life Surge
+  (A933) und das Ende des Wartens beim Beschwörer (A952); Optionen mit Nullvariante für Ifrit vor (A499) und die
+  Opener-Prioritäten (A462); für den Ansturm der Tanks (A954, seine Vorgabe) Optionen, Falsifikation und Messweg. In
+  01 unter „Loop-Ertrag, der fehlt“, in 02 am Abschnitt, im TODO-Eintrag „Konzept 01: Optionen und Falsifikation für
+  eingreifende Regeln“.
+- *Umbruch:* Der Absatz „Die Necrotize der ungeraden Minute …“ (01) und der Punkt *Grund* am Ansturm (02) trugen nach
+  dem Zitat weiteren Text auf derselben Zeile (485 und 564 Zeichen); jetzt umbrochen, jedes Zitat auf einer Zeile.
+- *Vorhersage:* keine; nichts am Verhalten geändert.
+- *Für Schritt 3 vorgemerkt:* jede übernommene Gegenthese gegen den Code (etwa ob die Königin vor der ersten
+  Batteriemessung nie hält, ob Manafication ohne Messung wartet).
+- *Eigene Fehler:* In A1149 hielt ich die beiden langen Zeilen für reine Zitatzeilen und ließ sie stehen; die Messung
+  der Zeile zeigte Text nach dem Zitat. Der erste Lauf von k14b trennte Zahl und Einheit über einen Zeilenumbruch
+  („120“ / „s“); aus der Kopie wiederhergestellt und mit geschützten Einheiten erneut ausgeführt. Ein Umbruch im
+  TODO-Eintrag lief erst über 120 Zeichen, berichtigt.
+- *Prüfgrad:* statisch, Text gegen Archiv; Dokumentprüfungen (Zitate, Tabellen, Bezeichner, Gliederung, Verweise,
+  Zeilenangaben) grün. Die übernommenen Sätze sind Behauptungen der Archiveinträge; gegen den Code ist das Schritt 3.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
