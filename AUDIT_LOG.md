@@ -36194,6 +36194,54 @@ xivapi v2 (`XBMScoreBonus` de und en, `XBMContent.BonusPoints` Zeilen 0, 1 und 5
   `check_concept_structure.py --strict`, `check_md_tables.py`, `check_doc_references.py`, `check_concept_defaults.py`),
   Spielblätter über xivapi v2; kein Code gelesen.
 
+### A1158 · Audit je Konzept, Schritt 2: Konzept 21, Teil 2 – K9 (18.12.2026)
+
+Schritt 2 seines Auftrags vom 16.12.2026 zu Konzept 21, zweiter von neun Teilen (K9, Feindseligkeit), am Stand 0b60807b4
+(A1157), ohne Code. Lesender Durchgang: Bericht T44 (B1 bis B13, erstellt am 18.12.2026 vor ee883f464 und 0b60807b4;
+jeder Befund über sein Zitat an der heutigen Stelle gesucht), jeder Befund an Konzept 21 (Kopf, „Regeln des Spiels, die
+eine Strategie tragen“, K3 „Gegner, die zu einem Verbündeten laufen“, K11 Stufe 2), Konzept 01 („Tanken“, „B2 – Gefahr
+zuerst“), am Archiv (A530, A550, A582, A1066), an xivapi v2 (Action 44885, 46750 bis 46752 mit Wirktext de, Status
+2412, 2413, 3358, 5586; 18.12.2026), am ACT-Mitschnitt vom 13.12.2026 (Status 5586 „Erhöhte Feindseligkeit“, 30 s,
+0,6 s nach Provozieren um 17:03:38,5) und an consolegameswiki, Seite Beastmaster (wörtlich gelesen 18.12.2026) geprüft.
+- *Mechanischer Durchgang:* 9 Hinweise des Berichts, 3 davon Befunde („Wirken wie oben“, „neu in A1066 … jetzt“, „wie
+  bisher“), 6 beschreiben Laufzeitverhalten. Nach dem Umbruch meldete D3 in Konzept 01 das Wiki-Zitat „duty actions
+  that are only available in the Crucible of the Unbroken“, das vorher über einen Zeilenumbruch lief (Klasse „Zitate
+  über Zeilenumbrüche“); es steht so auf der Seite und jetzt in `doc_quotes_foreign.json`.
+- *Mittel:* B1 – Regel 6 und „Ab Werk an“ nannten die Einstellung nicht; jetzt „Use Snarl and Challenge …“ in Regel 6,
+  „Ab Werk an“ und „Zyklus und Deckung“. Die Schwellen und der Vergleich der LP in Regel 6 und der Wert der Untergrenze
+  (`PlayerHpFloor`) in Regel 1 stehen in keinem Konzept und keinem Archiveintrag; sie stehen jetzt als unbelegt da,
+  weil sie nur der Code trägt. B2 – die Wirktexte beider Aktionen standen in K9 und in Konzept 01 „Tanken“; K9
+  Mechanik 3 verweist jetzt dorthin, die Messung der getrennten Abklingzeiten steht nur noch in K9 Mechanik 2, Konzept
+  01 verweist darauf. B3 – „Ab Werk an“ wiederholte Regeln des Spiels samt Campsite-Teilung; jetzt Verweis auf „Regeln
+  des Spiels, die eine Strategie tragen“, der Preis ohne die Prozentwerte. B4 – „ab Werk Zähnefletschen nur auf dem
+  letzten Horn“ stand in K9 viermal; jetzt einmal in der Einleitung von „Was gilt“ (nach 1, 3, 6 und der Ankunftsregel),
+  Regel 1 verweist, der Satz in Regel 6 entfällt; Anforderung 1 und Regel 0 nennen nur ihren Fall. B5 – nur O4 hatte
+  eine SWOT, und „Zyklus und Deckung“ sowie „Kein Zähnefletschen auf einen Begleiter, der geht“ hatten weder Zeile in
+  den Anforderungen noch Falsifikation; jetzt je Option Stärke, Schwäche, Chance, Bedrohung und Urteil, zwei neue
+  Anforderungszeilen und je eine Falsifikation aus A530 und A582 (das Verschieben des Zähnefletschens ist verworfen,
+  weil ein Druck von Hand ungeschützt bliebe). B6 – der Kopf wies Snarl und Challenge Konzept 01 zu, Konzept 01 wies
+  sie K9 zu; jetzt: dort die Wirktexte, die Regeln in K9.
+- *Niedrig, eingearbeitet:* B7 – Chronik („als Ganzes neu gefasst“, „neu in A1066“, „jetzt“, „nach dieser Fassung“,
+  „wie bisher“) durch den Sachstand ersetzt. B8 – die Rüge zur Arbeitsweise als Anlass im Kopf von K9 entfernt; seine
+  Vorgaben stehen in den Anforderungen. B9 – „unten“ und „oben“ durch Titel ersetzt. B10 – „Wiki, „Regeln des Spiels““
+  heißt jetzt mit dem ganzen Titel, „Konzept 01, Beastmaster, B2“ jetzt „„BST“, „B2 – Gefahr zuerst““; die
+  Ankunftsregel ist in der Einleitung von „Was gilt“ mit K3, „Gegner, die zu einem Verbündeten laufen“, (2) bestimmt
+  und danach nur noch so genannt. B11 – „Gewitzt verwirkte „Schaden -““ mit richtigem Subjekt. B12 – der Vorrang von K11
+  Stufe 2 ist ein eigener Punkt neben „Zyklus und Deckung“; in Regel 4 steht die Zielwahl von Provozieren vor dem
+  Offen-Vermerk. B13 – „Schildspalter“ ist der deutsche Name von Action 44885 und steht jetzt in
+  `action_names_de.json`; deshalb heißt auch die Stelle in K4, die A1157 auf „Shieldsplitter“ gesetzt hatte,
+  „Schildspalter“. „Erhöhte Feindseligkeit“ ist der deutsche Name von Status 3358 und 5586; Provozieren setzt 5586
+  (Mitschnitt vom 13.12.2026), eingetragen in Konzept 01 „Tanken“ und in der Notiz von ChallengePvE.
+- *Für Schritt 3 vorgemerkt:* der Wert von `PlayerHpFloor` und die Schwellen und der Vergleich von Regel 6, ins Konzept
+  zu übernehmen; ob „Only use Snarl and Challenge on Last Horn“ auch das Zähnefletschen gegen Status 2552 begrenzt (die
+  Einleitung von „Was gilt“ nennt nur 1, 3, 6 und die Ankunftsregel); ob Provozieren nach 4 auf jedem Horn kommt; ob die
+  Spurzeile „… stays: it covers you after Snarl, Parting Blow waits“ einmal je Deckung steht; welcher Status als
+  „Erhöhte Feindseligkeit“ gelesen wird (5586).
+- *Prüfgrad:* statisch und Prüfskripte (`check_doc_currency.py --strict` D2/D3/D5/D6 0, `check_concept_refs.py`,
+  `check_concept_links.py`, `check_action_names.py`, `check_concept_identifiers.py --strict`,
+  `check_concept_structure.py --strict`, `check_md_tables.py`, `check_doc_references.py`, `check_concept_defaults.py`),
+  Spielblätter über xivapi v2, Mitschnitt vom 13.12.2026; kein Code gelesen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

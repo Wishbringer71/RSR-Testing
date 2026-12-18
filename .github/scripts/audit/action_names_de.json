@@ -679,7 +679,7 @@
       "identifier": "ChallengePvE",
       "kind": "action",
       "source": "xivapi v2 Action 46750, language=de, 2026-11-04",
-      "note": "Crucible only: you take the top of the enmity list for 30 s and the familiar's cover ends."
+      "note": "Crucible only: you take the top of the enmity list for 30 s (your status 'Erhöhte Feindseligkeit', Status 5586, measured in the ACT log of 2026-12-13) and the familiar's cover ends."
     },
     {
       "de": "Entfesseln",
@@ -750,6 +750,14 @@
       "kind": "action",
       "source": "xivapi v2 Action 44893, language=de, 2026-11-04",
       "note": "Rush onto the target, 300 around it within 6 y (A524). His own word on 04.11.2026."
+    },
+    {
+      "de": "Schildspalter",
+      "en": "Shieldsplitter",
+      "identifier": "ShieldsplitterPvE",
+      "kind": "action",
+      "source": "xivapi v2 Action 44885, language=de, 2026-12-18",
+      "note": "Third step of the axe combo; its range is the player's reach in the Crucible (concept 21, K9)."
     },
     {
       "de": "Borgen",

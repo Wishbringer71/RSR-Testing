@@ -2885,13 +2885,14 @@ Beastmaster noch, nicht alle Fähigkeiten stehen am Anfang zur Verfügung.
 - *Heilen:* ja, über die heilende Dressur (Schleim, Fledermaus) und Odium. Scouring Ash heilt 10 % nur, wenn es einen
   schädlichen Effekt entfernt. Schützen über Beastskin, Scaleskin und Seedsower (Borrow) sowie Vulcanize, Harden Shell,
   Water Wall, Smoldering Scales und Strut (Entfesseln); dazu Kontrolle.
-- *Tanken:* nur im Crucible (consolegameswiki, „Beastmaster“, 16.12.2026: „duty actions that are only available in the
-  Crucible of the Unbroken“, ab Stufe 30; die Wirktexte, xivapi v2 Action 46750–46752, nennen den Ort nicht). Zähnefletschen
-  (Snarl, 15 s Abklingzeit): Der Begleiter setzt Drohen (Threaten) – höchste Feindseligkeit für 15 s –, nimmt 45 s
-  sämtlichen Schaden, der dir galt (dein Status „Gedeckt", seiner „Deckung"), und nimmt dir „Erhöhte Feindseligkeit".
-  Provozieren (Challenge, 15 s): du stehst 30 s oben auf der Liste, die Deckung endet. Beide treffen einen Gegner bis
-  25 y; ihre Abklingzeiten laufen getrennt, obwohl das Blatt beiden die Gruppe 81 gibt (gemessen 14.12.2026, Konzept 21,
-  K9). Außerhalb des Crucible ist kein Weg belegt.
+- *Tanken:* nur im Crucible (consolegameswiki, „Beastmaster“, 16.12.2026:
+  „duty actions that are only available in the Crucible of the Unbroken“, ab Stufe 30; die Wirktexte, xivapi v2 Action
+  46750–46752, nennen den Ort nicht). Zähnefletschen (Snarl, 15 s Abklingzeit): Der Begleiter setzt Drohen (Threaten) –
+  höchste Feindseligkeit für 15 s –, nimmt 45 s sämtlichen Schaden, der dir galt (dein Status „Gedeckt", seiner
+  „Deckung"), und nimmt dir „Erhöhte Feindseligkeit". Provozieren (Challenge, 15 s): du stehst 30 s oben auf der Liste
+  (dein Status „Erhöhte Feindseligkeit", 5586, Mitschnitt vom 13.12.2026), die Deckung endet. Beide treffen einen Gegner
+  bis 25 y; ihre Abklingzeiten laufen getrennt (Konzept 21, K9, „Mechanik“, 2). Außerhalb des Crucible ist kein Weg
+  belegt.
   - *In RSR:* die Einstellung „Use Snarl and Challenge …" (Upstream, im Fork ab Werk an): wer die Treffer nimmt und wo
     gekämpft wird, entscheidet Konzept 21, K9 – Untergrenze deiner LP, Fall des Begleiters, Heranholen des Gegners,
     Schutz nach den Schwellen oder dem Vergleich der LP, ab Werk Zähnefletschen nur auf dem letzten Horn, kein
