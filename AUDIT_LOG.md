@@ -35500,6 +35500,98 @@ Code, am Stand 7fb87cdb5. Teil 3 umfasst „Wen die Unterdrückung erreicht“ b
   `check_doc_currency.py --strict`, `check_md_tables.py`, `check_concept_identifiers.py --strict`,
   `check_concept_refs.py`, `check_concept_links.py`, `check_action_names.py`, `check_concept_structure.py --strict` grün.
 
+### A1146 · Audit je Konzept, Schritt 2: Konzept 13, Teil 4 (Werte und ihr Schutz, Tankbuster-Tabelle, Grenzen der Messung) (18.12.2026)
+
+Schritt 2 seines Auftrags vom 16.12.2026: Form, Aktualität und Zuständigkeit von `13-aoe-damage-classification.md` ohne
+Code, am Stand 02d7fe1b8. Teil 4 umfasst „Die Werte und ihr Schutz“ bis „Grenzen der Messung“ (Zeilen 1021–1657 am
+Stand 02d7fe1b8).
+- *Mechanischer Durchgang* (Bericht T35 am Stand 40315eeef, Chronikwörter, Zählungen ohne Datum, TODO-Verweise): 18
+  Hinweise, 11 Befunde; dazu der Vermerkabgleich nach der Berichtigung über die Zeilen 218–1680: 17 Vermerke, jeder im
+  passenden TODO-Abschnitt.
+- *Lesender Durchgang* (18.12.2026, ein Hilfsagent gegen G1 bis G12, Bericht T35 im Notizordner): 21 Befunde, 1 hoch,
+  6 mittel; jeder am Text, an 03, 08, 09, 15, TODO und am Archiv (A121, A172, A224, A299, A312, A441, A446, A452, A454,
+  A540, A701, A750, A1034) geprüft, alle zutreffend. Die deutschen Namen sind gegen die Spielblätter gehalten (xivapi v2,
+  `language=de`, 18.12.2026): Taktiker, Benediktion, Vollkommener Ablass, Linderung, Seelenüberfluss, Bebende Walze,
+  Hitzesublimierung, Irdene Ewigkeit, Klingenwind, Knallregen, Quadrupel-Triade, Feldgeschrei, Wehklagen,
+  Zellexplosion, Tosende Hyperkanone, Pechschwarzer Pfad, Dimension Null, Zugstrahl, Flutwelle, Ätherknall, Impakt,
+  Meteoreinschlag (je als Aktionsname), Hammerschädel (BNpcName 12728), Sturmwall (Status 3012); alle stimmen.
+  Taktiker und Benediktion stehen schon in `action_names_de.json` (B19 erledigt sich).
+- *Hoch:* Drei Stellen beschrieben das Laden einer unlesbaren Datei ohne die Sicherung `.bak`: „Werte bleiben, die
+  Datei wird als `.corrupt` beiseitegelegt“, `{}` „nach einer unlesbaren Datei“ und dieselbe Zeile in der Tabelle der
+  Tankbuster-Tabelle. Nach Regel 7 und Stufe 1 („Laden.“) lädt RSR dann die letzte rückgelesene `.bak`, leer erst ohne
+  sie. Ein Leser hielt `{}` sonst für eine unlesbare Datei, wo eine Sicherung fehlte. Berichtigt in der Verlusttabelle
+  und im Absatz zu `{}`; die dritte Stelle entfällt mit B5.
+- *Nach Zuständigkeit:*
+  - „Die Werte und ihr Schutz“ trug zur Hälfte Erkennung und Reichweite. Die Absätze zu Helfern, zu Gegnern außerhalb
+    der Gegnerliste, zu Tankbustern und Rückstößen von Helfern, „Was nur ein Schritt vermeidet“ und zum gelisteten
+    Rückstoß stehen jetzt am Ende von „Wen ein gelisteter Flächencast erreicht“; die Tore der Messung, die Aufnahme
+    (`Record enemy AoE actions`, Gruppengröße), die Zählung je Grund, die Aktionsart als Byte, die Sofortaktionen und
+    die leere Flächenliste am Ende von „Was gemessen wird, und was nicht“; Addle und Radiant Aegis beim Beschwörer am
+    Ende von „Was die Bewertung im Kampf ändert“. Die fetten Titel sind unverändert, die Verweise aus dem Code bleiben
+    gültig (`check_concept_refs.py` 482/0). Gegenposition: „Was nur ein Schritt vermeidet“ gehört neben „Raidwide oder
+    ausweichbare Fläche“. Sie hält nicht: Der Absatz beantwortet, wessen Wirken RSR liest (`CastingEnemies` neben
+    `AreaCasters`), und das ist die Frage von „Wen ein gelisteter Flächencast erreicht“; „Raidwide oder ausweichbare
+    Fläche“ verweist auf ihn.
+  - Die Tabelle gezielter Treffer auf Nicht-Tanks stand als Punkt unter „Was gemessen wird“ der Tankbuster-Tabelle, die
+    Nicht-Tanks ausdrücklich ausschließt; sie hat einen eigenen Speicher, eigene Leser und eigene Falsifikation. Jetzt
+    eigener Abschnitt „Die Tabelle gezielter Treffer auf Nicht-Tanks“; der fette Titel „Auf einen Nicht-Tank gezielt:
+    eine eigene Tabelle“ bleibt, weil Code und 11 ihn nennen.
+  - „Ohne Stufensynchronisation: nicht abgelegt“ gilt für drei Speicher und stand in der Tankbuster-Tabelle. Jetzt
+    eigener Abschnitt; die Verweise in 13 nennen ihn mit vollem Titel.
+  - Der Speicherschutz stand zweimal (Verlusttabelle und Tabelle „Fehler der Flächentabelle | Hier“). Er steht jetzt
+    einmal in „Die Werte und ihr Schutz“, für jeden Speicher auf dem gemeinsamen Weg; die Tankbuster-Tabelle verweist
+    dorthin und nennt nur ihre Sperre (`TankbusterPotentialGate`) und ihre Meldungen. Die Zeile zum Neuversuch bei
+    `UnauthorizedAccessException` steht in der Verlusttabelle, ohne die Fassungsklammer zum 07.12.2026.
+- *Eingearbeitet* (Skript k13d im Notizordner):
+  - Verlusttabelle mit dem geltenden Stand zuerst („Werte bleiben — …“), der frühere Verlust als Grund; „behoben, s. u.“
+    entfällt.
+  - Valfodr: nicht „die Flächentabelle führt“, sondern die Tankbuster-Serie aus Pilgers Pfad.
+  - „vor A441 abgelegt“: ausgeschrieben, welcher Wert ohne Rückrechnung gelesen wird (ohne Eintrag in
+    `AreaPotentialUnmitigated`) und warum (A446).
+  - Anforderungen F9 (sein Auftrag vom 04.10.2026, Tankbuster-Tabelle ohne die Speicherfehler, A258, A259) und F10
+    (Zurücksetzen lässt die Werte, A99; verworfen von Hand, A173); meine Ableitungen aus F9 (Serie A454, Ausschluss der
+    Nicht-Tanks A312, Tabelle gezielter Treffer A540, Ausschluss ungesynchronisierter Messungen A452, A466).
+    Falsifikation mit Nullvariante für die Serie und für „Was nur ein Schritt vermeidet“.
+  - Leser der Tankbuster-Tabelle einmal unter „Wofür“, dort um die Hilfe für das Ziel ergänzt; die Serie verweist.
+  - Barriere einmal: „Gemessen wird nur ein Treffer, den das Mitglied überleben kann“, Punkt *Barriere*; die übrigen
+    Stellen verweisen, der Absatz „Eine Barriere verfälscht nichts“ entfällt.
+  - Satzbau: der Absatz zu Gegnern außerhalb der Gegnerliste in einer Reihenfolge; der Grund der Verwundbarkeitsregel
+    hinter der Regel; „Herausgerechnet werden dagegen …“ als Punkt unter „Zurückgerechnet auf ungemindert“; „In allen
+    diesen Fällen“ direkt hinter „Fehler nur nach unten“.
+  - Chronik entfernt: „seit A299“, „Jetzt kommt“, „Jetzt nimmt“, „mehr“, „Neu ist“, „seit A218“ (zweimal), „wie heute“,
+    „nicht mehr“, „(wie bisher)“ (zweimal), „vor A454“ (zweimal), „Sonst galt / Jetzt gilt“, „seit A441“, „Seit dem
+    Ladefix“, „Seit Upstream“, „mit dieser Fassung“, „solange die Tabelle leer war“, „seit dem Tankbuster-Plan nicht
+    mehr“, „verworfen war sie, solange“, „Seit A298“, „Neu:“, „tat … schon vorher“, „Sachstand vor A701“ (jetzt die
+    Nullvariante der Optionen).
+  - Verweise mit Titel: Konzept 15, „V2: Tankbuster-Marker breiter erkennen“ (Negativliste); „Gemessen unter
+    Minderung: zurückgerechnet, soweit die Wirktexte sie beziffern“ statt „erster Absatz“; Konzept 03 nennt bei
+    `CastingEnemies` „Was nur ein Schritt vermeidet“; die VFX-Grenze bei Addle verweist auf „Der VFX-Zweig umgeht die
+    Rechnung“.
+  - ECommons ohne gezählte Version: „ab 3.2.1.26“.
+  - Neue TODO-Einträge: „Occult Crescent: Aufnahme in die Flächenliste ungeprüft“ (Offene Arbeit), „Rückstoßschutz in
+    Windurst: Weg unbelegt“ (Warten auf Daten).
+- *Befund außerhalb des Berichts:* „und es für Shinryu Unreal kein BossModReborn-Modul gibt“ stand im Präsens. Am Klon
+  (7a157cc, 13.12.2026) führt BossModReborn `Un5Shinryu` mit Meteoreinschlag (#50283) als Kreis von 60 y mit Schaden
+  nach Abstand. Jetzt: Im Protokoll vom 13.10.2026 lief kein Modul; das Modul ist genannt.
+- *Zitate:* „often invisible, untargetable entities responsible“ (Akhmorning, „Raiding Fundamentals“) stand über zwei
+  Zeilen und blieb deshalb von `check_doc_currency.py` ungesehen; nach dem Umbruch steht es auf einer Zeile und in
+  `doc_quotes_foreign.json` mit Quelle. Dieselbe Lücke wie der TODO-Defekt der Verweisprüfung bei umbrochenen
+  Verweisen, hier für Zitate.
+- *Nicht geändert:* Die Absätze „Der schwerste Weg …“ und „Geschrieben wird über eine temporäre Datei“ bleiben in „Die
+  Werte und ihr Schutz“; sie tragen die Gründe der Verlusttabelle. B19 (Namen in `action_names_de.json`) entfällt, beide
+  stehen dort.
+- *Vorhersage:* keine neue; die Änderung ist eine Umordnung und Berichtigung des Konzepts ohne Codeänderung.
+- *Für Schritt 3 vorgemerkt:* Ziehen alle im Spiel beschriebenen Speicher ihre Kopie auf dem aufrufenden Thread, auch
+  die Tabelle gezielter Treffer? Meldet die Flächentabelle „NOT SAVED“ und „LOAD FAILED“ wie die Tankbuster-Tabelle?
+  Lädt jeder `LearnedFile`-Speicher nach einer unlesbaren Datei die `.bak`? Liest die Rückstoßflagge `AreaCastReaches`
+  wie beschrieben?
+- *Eigene Fehler:* Der erste Lauf von k13d scheiterte an einer Prüfung auf einen schon vorhandenen Eintrag `Un5Shinryu`
+  in `doc_identifiers_foreign.json`; der Baum blieb unverändert. Der zweite Lauf schrieb die JSON-Datei in anderer Form
+  neu; zurückgesetzt, weil der Eintrag schon stand. Eine Kette `grep -c … &&` brach vor dem Umbruch ab, weil `grep -c`
+  bei null Treffern 1 liefert; danach ohne Kette wiederholt.
+- *Prüfgrad:* statisch; die sieben Konzeptprüfungen und die lokale CI (Ergebnis im Commit dieses Eintrags). Inhalt Aussage
+  für Aussage am Text und an den genannten Konzepten und Archiveinträgen; kein Code gelesen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

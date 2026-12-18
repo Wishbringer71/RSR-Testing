@@ -2016,6 +2016,15 @@ PvP hat eigene, etwa Epicycle des Astrologen. Ist eine nicht verdrahtet, bleibt 
 bewegen soll. Nächster Schritt: alle PvP-Aktionen mit Ortsänderung aus den Blättern erheben, gegen den Code in
 Schritt 3. Konzept 05, „Bewegungsfähigkeiten“.
 
+### Occult Crescent: Aufnahme in die Flächenliste ungeprüft · N
+
+Bis zum 17.10.2026 stand aus Occult Crescent kein Cast in der Flächenliste. Bleibt ein Raidwide dort ungelistet, öffnet
+er keine Abwehr über die Liste, wird nicht gemessen und sperrt Limit Break und Kanal bei jedem Wirken.
+Ort: Aufnahme in die Flächenliste, Gruppengröße.
+Nächster Schritt: die vorhandenen Uploads aus Kreszentia auf die Zeile „party of …“ und auf Aufnahmen prüfen; fehlt ein
+solcher Kampf darin, unter „Warten auf Daten“.
+Konzept 13, „`Record enemy AoE actions` und die Gruppengröße gelten nur der Aufnahme in die Liste, nicht der Messung“.
+
 ## Technische Schuld
 
 Ohne Wirkung im Kampf oder bewusst eingegangen; je Kosten und Auflösungsbedingung.
@@ -2110,6 +2119,15 @@ Ort: Flächengröße, Weg für große unterbrechbare Casts und Serie.
 Auflösung: je Annahme eine Vorhersage in `predictions/` (Schritt 3), ausgewertet am nächsten ACT-Mitschnitt mit großen
 unterbrechbaren Casts und Rudeln.
 Konzept 13, „Anforderungen und tragende Annahmen“.
+
+### Rückstoßschutz in Windurst: Weg unbelegt · N
+
+Am 10. oder 11.11.2026 ging in Windurst Surecast auf einen Rückstoß ohne gelisteten Zauber; ob die Winde oder BossMods
+Zeitleiste ihn auslösten, sagt kein Protokoll. Löst ein Weg Rückstoßschutz aus, der ihn nicht erreicht, fehlt die
+Abklingzeit beim nächsten Rückstoß, der ihn trifft.
+Ort: Rückstoßerkennung.
+Auflösung: die Messzeile des Rückstoßwegs in `DefenseTrace.log` am nächsten Upload aus Windurst.
+Konzept 13, „Ein gelisteter Rückstoß zählt nur, wenn er den Spieler erreicht“.
 
 ### Blickwache: Annahmen T3, T5, T8 ohne Vorhersage · N
 
