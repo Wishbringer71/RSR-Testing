@@ -57,7 +57,7 @@ einer allgemeinen Regel steht.
 | Dungeon, Pull | `09` („Die Abwehr im Pull"), `01` („Feindseligkeit im Pull: Patronen in der Fläche") |
 | Savage, High-End | `03` („Tinktur nur in schwierigen Kämpfen"), `13` (gelernte Flächen und Tankbuster) |
 | Unreal | `07` („Heilziele außerhalb der Gruppe: Figuren, die nur Einzelheilung besiegt"), `03` („Limit Break allein") |
-| Occult Crescent, Eureka, Bozja | `11` („Tote, die nur die Wiederbelebung des Inhalts aufhebt"), `07` (Heilungen der Inhaltsrotationen), `10` (Occult Falcon), `03` („Welche Aktion bewegt, sagen die Blätter", Phantomjobs; „Der Burst des Jobs als Uhr", Phantom Aim) |
+| Occult Crescent, Eureka, Bozja | `11` („Tote, die nur die Wiederbelebung des Inhalts aufhebt"), `07` (Heilungen der Inhaltsrotationen), `10` (Occult Falcon), `03` („Welche Aktion bewegt, sagen die Blätter", Phantomjobs; „Der Burst des Jobs als Uhr", „Ein Verstärker, der ihm folgt: Phantom Aim") |
 
 **Der Knoten der Kampffamilie ist `08`.** Heilung, Barriere und Minderung sind drei Antworten auf
 dieselbe Frage; die Ordnung zwischen ihnen steht dort, die Messung der Treffergröße in `13`, die

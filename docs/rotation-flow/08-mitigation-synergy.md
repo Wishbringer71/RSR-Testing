@@ -1301,14 +1301,15 @@ Seine Mitschnitte sind eine Stichprobe aus wenigen Instanzen; die Breite geben d
 
 ### Was seine Mitschnitte zeigen
 
-Seine ACT-Mitschnitte vom 25. und 26.10.2026 (A428, A430), ausgewertet mit `act_heal_need.py`: Pilgerpfad als
-Beschwörer; als Weißmagier Alexandria, Vanguard, the Clyteum, die Allianz-Raid-Instanz World of Darkness (stufensynchron),
-Zoraal Ja (Everkeep) und Alexander, zusammen rund 100 Minuten Kampf.
+Seine ACT-Mitschnitte vom 25. und 26.10.2026 (A428, A430), ausgewertet mit `act_heal_need.py`: Pilgers Pfad als
+Beschwörer; als Weißmagier Alexandria, Vanguard, the Clyteum, die Allianz-Raid-Instanz World of Darkness
+(stufensynchron), Zoraal Ja (Everkeep) und Alexander, zusammen rund 100 Minuten Kampf.
 
-- *Gegnerische DoTs auf Spielern:* Pilgerpfad 71–90 225 Ticks, im Median 0,59 % der maximalen HP je Tick, 90 % unter
-  2,1 % – schwach gegen jeden HoT (Regen-Tick im Median 3,4 %), seine „heilung nach minuten". World of Darkness 35 Ticks,
-  im Median 7,4 %, höchstens 15 % (Blutung auf dem Tank 10–11 % je Tick über 20 s; Halbverschlungen 7–8 % auf drei
-  Mitgliedern). Savage hatte keiner seiner Mitschnitte; die stärkeren DoTs dort sind sein Hinweis, ihre Größe unbelegt.
+- *Gegnerische DoTs auf Spielern:* Pilgers Pfad 71–90 225 Ticks, im Median 0,59 % der maximalen HP je Tick, 90 % unter
+  2,1 % – schwach gegen jeden HoT (Regen-Tick im Median 3,4 %), seine „heilung nach minuten". World of Darkness 35
+  Ticks, im Median 7,4 %, höchstens 15 % (Blutung auf dem Tank 10–11 % je Tick über 20 s; Halbverschlungen 7–8 % auf
+  drei Mitgliedern). Savage hatte keiner seiner Mitschnitte; die stärkeren DoTs dort sind sein Hinweis, ihre Größe
+  unbelegt.
 - *Tode:* 24 Tode von Gruppenmitgliedern, 23 davon in World of Darkness, keiner mit nennenswertem DoT-Anteil in den
   zehn Sekunden davor (höchstens 2 % der maximalen HP); getötet haben große Einzeltreffer.
 - *GCD-HoTs ohne Bedarf* (das Ziel – bei einem Gruppen-HoT zwei Mitglieder – wäre ohne jede Heilung innerhalb der
@@ -1423,8 +1424,8 @@ Gruppenheilung ab drei Mitgliedern unter der Einzelschwelle nimmt (`StateUpdater
 - *Was die Schwelle über vier spart:* Überheilung. Die fällt bei einem Gruppen-HoT auf die Mitglieder ohne DoT (50 %,
   wenn vier von acht ihn tragen) – und kostet nichts, weil derselbe eine GCD sie mitbringt.
 - *Was sie kostet:* Wo zwei bis vier Mitglieder Heilung brauchen, treten Einzelheilungen an die Stelle des einen
-  Gruppen-HoT – bis fünf GCDs mehr, also fünf Schadenszauber weniger, mehr MP und ein Tiefpunkt bis 9 Punkte tiefer.
-  In der Vierergruppe (Dungeons, Pilgerpfad) fiele der Gruppen-HoT gegen DoTs ganz weg.
+  Gruppen-HoT – bis fünf GCDs mehr, also fünf Schadenszauber weniger, mehr MP und ein Tiefpunkt bis 9 Punkte tiefer. In
+  der Vierergruppe (Dungeons, Pilgers Pfad) fiele der Gruppen-HoT gegen DoTs ganz weg.
 - *Wo sie nichts ändert:* Nach einem Raidwide brauchen alle Heilung, jede Schwelle ist erreicht. Dort entsteht das
   gemessene Überheilen (Zoraal Ja): Refugium, gebraucht, dessen Ticks nach Afflatus laetitiae und den Heilungen des
   zweiten Heilers auf volle Gesundheit fallen. Keine Zahl verhindert das, und es kostet keinen GCD.
@@ -1441,7 +1442,7 @@ DoT kein Schaden, „mit Schwelle" ist also H1 (Abschnitt „Die Wege und was si
 
 | Lage | mit Schwelle | ohne Schwelle |
 |---|---|---|
-| Ein Mitglied, schwacher DoT 0,6 % je Tick 5 min (sein Pilgerpfad) | 2 GCDs, Tiefpunkt 68 % | 17 GCDs, 82 % Überheilung, Tiefpunkt 99 % |
+| Ein Mitglied, schwacher DoT 0,6 % je Tick 5 min (sein Lauf in Pilgers Pfad) | 2 GCDs, Tiefpunkt 68 % | 17 GCDs, 82 % Überheilung, Tiefpunkt 99 % |
 | Ein Mitglied voll, DoT in Stärke eines Regen-Ticks 18 s (sein Idealfall) | kein GCD, endet bei 80 % | 1 GCD, endet bei 100 % |
 | Dasselbe mit 20 % Rückstand | 1 GCD, 77 % | gleich |
 | Ein Mitglied, starker DoT 6 % je Tick 30 s | 2 GCDs, Tiefpunkt 71 % | 3 GCDs, Tiefpunkt 82 % |
@@ -1449,8 +1450,8 @@ DoT kein Schaden, „mit Schwelle" ist also H1 (Abschnitt „Die Wege und was si
 | Achtergruppe, starker DoT auf 2 | 5 GCDs, 67 % | 7 GCDs, 70 % |
 | Achtergruppe, schwacher DoT auf 4 über 5 min | 2 GCDs | 20 GCDs, 90 % Überheilung |
 
-- *Schlechter* überall, wo der DoT schwach oder mittel ist und nichts folgt: In seinem Pilgerpfad wären es 15 GCDs mehr
-  in fünf Minuten, also 15 Schadenszauber weniger, für Lebenspunkte, die niemand braucht.
+- *Schlechter* überall, wo der DoT schwach oder mittel ist und nichts folgt: In seinem Lauf in Pilgers Pfad wären es 15
+  GCDs mehr in fünf Minuten, also 15 Schadenszauber weniger, für Lebenspunkte, die niemand braucht.
 - *Besser* nur als Puffer gegen Schaden, der folgt: Wer bei einem starken DoT dauerhaft unter einem HoT steht, liegt
   rund zehn Punkte höher, wenn der nächste Treffer kommt; Preis ein GCD je HoT-Laufzeit.
 - *Gleich* nach einem Raidwide, weil dort der HoT mit Schwelle ohnehin fällt.
@@ -1532,15 +1533,14 @@ Gesundheitstrend, den RSR hat, überschätzt ihn nach jedem Treffer (Modelltabel
   solche DoTs der Regel ohne H1, bis es ihre Lebensdauer in diesem Gebiet gelernt hat. Eine gelernte Stärke kann
   falsch sein, wenn derselbe Status im selben Gebiet verschieden stark trifft; der erste Tick misst nach, Preis
   höchstens ein HoT.
-- *Ausgeliefert, nichts ändert sich – warum?* Widerlegt für das Spiel, nicht für seinen Hauptinhalt. Im Pilgerpfad
+- *Ausgeliefert, nichts ändert sich – warum?* Widerlegt für das Spiel, nicht für seinen Hauptinhalt. In Pilgers Pfad
   (0,59 % je Tick) greift H1 nur bei einem Mitglied nahe der Schwelle: Sechs Ticks nehmen 3,5 %, also ab rund 68,5 %;
-  dort kommt der HoT etwas früher als die Heilung an der Schwelle, ohne zusätzlichen GCD (Modell: Tiefpunkt 68 statt
-  65 %). Aber gegnerische DoTs auf Spielern gibt es in mindestens 128
-  Kämpfen, 29 davon Savage, Extreme, Ultimate oder Criterion, sechs mit einem DoT auf der ganzen Gruppe (Abschnitt „DoTs
-  über alle Inhalte"). Sichtbar wird H1 dort und bei mittleren DoTs: Tiefkühlung (20 s, rund 10 % je Tick auf zwei
-  Mitgliedern, 25.10.2026) drückt beide ohne Heilung binnen vier Ticks unter 65 %, H1 legt beim ersten Tick den
-  Gruppen-HoT; Pollen bei Zeromus mit Lernen ab dem zweiten Treffer beim Auflegen. Gemessen ist das in keinem
-  Mitschnitt aus diesen Inhalten.
+  dort kommt der HoT etwas früher als die Heilung an der Schwelle, ohne zusätzlichen GCD (Modell: Tiefpunkt 68 statt 65
+  %). Aber gegnerische DoTs auf Spielern gibt es in mindestens 128 Kämpfen, 29 davon Savage, Extreme, Ultimate oder
+  Criterion, sechs mit einem DoT auf der ganzen Gruppe (Abschnitt „DoTs über alle Inhalte"). Sichtbar wird H1 dort und
+  bei mittleren DoTs: Tiefkühlung (20 s, rund 10 % je Tick auf zwei Mitgliedern, 25.10.2026) drückt beide ohne Heilung
+  binnen vier Ticks unter 65 %, H1 legt beim ersten Tick den Gruppen-HoT; Pollen bei Zeromus mit Lernen ab dem zweiten
+  Treffer beim Auflegen. Gemessen ist das in keinem Mitschnitt aus diesen Inhalten.
 - *Gegenposition aus der Community:* The Balance empfiehlt, GCD-Heilungen zu meiden, wo oGCDs reichen, und nennt Regen
   die stärkste Einzel-GCD-Heilung, „if you do not need the full healing immediately", häufig bei anhaltendem
   Einzelschaden – dafür ist H1 gebaut. xivanalysis misst Überheilung von GCD-HoTs gegen höchstens 35 %; H1 legt einen
@@ -1742,7 +1742,7 @@ Seine Protokolle vom 19.–22.10.2026 (Weißmagier, A334):
 - *Was fehlte:* Ein Weißmagier schlief Gegner ein, die ein Sanctga mit betäubt hätte; das Gelernte begann jede Sitzung
   leer, sodass jede immune Art und jede nicht stoppbare Aktion wieder einen GCD kostete.
 
-Sein Mitschnitt vom 26.10.2026 abends (Beschwörer im Pilgerpfad, Ebenen 71–90, A427):
+Sein Mitschnitt vom 26.10.2026 abends (Beschwörer in Pilgers Pfad, Ebenen 71–90, A427):
 
 - *Der Mimik widersteht dem Schlaf.* Sein eigener Schlaf auf einen Mimik (Arten 18895, 18896) kam als „Status voll
   widerstanden" zurück (Effektart 55). 23 Minuten später begann er einen zweiten Schlaf auf einen Mimik und brach ihn

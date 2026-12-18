@@ -143,6 +143,23 @@ GeneralGCD
 Einen zweiten Kurzschluss über Thin Air + Raise → `RaiseGCD` gibt es nicht: Er umginge die Einstellung „Hard-cast raise"
 (A401, Konzept 11, „`HardCastRaiseType`“).
 
+**Eine Lilie statt einer frühen Dia im Laufen** (A933; allgemeine Regel: Konzept 03,
+„C6 · Zaubernde, wenn kein Zauber startbar ist“). Was gilt: Kann im Laufen kein Zauber starten, nimmt der Weißmagier
+eine Heilungslilie (Rapture vor Solace) statt einer Dia vor ihrer Zeit, solange mindestens zwei Lilien bereitliegen
+(eine bleibt), weniger als drei Blutlilien stehen (sonst geht Misery vor) und kein angekündigter Raidwide die Lilie für
+die Heilung danach hält (`HealForResourceWaitsForAreaHit`, A292). Option
+„Use a lily instead of an early Dia while moving", ab Werk an. Grund: Die Lilien wachsen unterhalb ihrer Grenze stetig
+nach; was im Laufen gezogen wird, fehlt nicht der Heilung, sondern wird später nicht an der Grenze abgeworfen. Im Kampf:
+Eine Lilie im Laufen ersetzt eine Dia-Erneuerung mit 25 s Rest. Diese bringt 85 Potenz direkt und spart 5/30 einer
+Erneuerung im Stand, die dann ein Glare III statt einer Dia wird (5/30 × (350 − 85) = 44), zusammen rund 130; die Ticks
+laufen mit und ohne frühe Erneuerung durchgehend (Konzept 03, „Ein DoT vor seiner Zeit“). Der Abwurf an der Grenze, der
+sonst im Stand einen Glare III (350) ersetzt hätte, entfällt; drei Lilien und Misery wiegen vier Glare III auf (1400
+gegen 4 × 350, The Balance, Skills Overview 7.4, gelesen 19.11.2026; Dia 85 direkt und 85 je Tick über 30 s, Glare III
+350, Job-Guide White Mage, 16.12.2026). Netto rund 220 Potenz je Bewegungs-GCD, und Afflatus Rapture heilt dabei die
+Gruppe. The Balance: Lilien „can cover the majority of movement requirements in any fight", die frühe Dia-Erneuerung ist
+„for when you are truly out of options" (Basic Guide 7.3). Preis: Nach dem Laufen liegt eine Lilie weniger bereit;
+braucht die Gruppe binnen 20 s mehr als die verbliebenen, heilt Cure II statt einer Lilie (1000 MP, im Stand).
+
 ### AST
 
 ```
@@ -152,10 +169,15 @@ Hook-Profil
   oGCD    Emergency · General · Attack · DefenseArea · DefenseSingle · HealArea · HealSingle
   Flags   CanHealSingleSpell · CanHealAreaSpell · DisplayRotationStatus
 
-GeneralGCD ├ 0  Kurzschluss    Swift + Raise → base ├ 1  Sustain        TrySustainAspectedBeneficOnTank ├ 2  AoE Gravity
-II → Gravity          (Level-Kette) ├ 3  DoT            Combust III → II → Combust    (Level-Kette) ├ 4  Filler Fall
-Malefic → IV → III → II → Malefic  (Level-Kette) └ 5  Bewegung       Combust vor seiner Zeit, wenn kein Zauber startbar
-ist (Konzept 03, „C6 · Zaubernde, wenn kein Zauber startbar ist“, A603) ```
+GeneralGCD
+  ├ 0  Kurzschluss    Swift + Raise → base
+  ├ 1  Sustain        TrySustainAspectedBeneficOnTank
+  ├ 2  AoE            Gravity II → Gravity          (Level-Kette)
+  ├ 3  DoT            Combust III → II → Combust    (Level-Kette)
+  ├ 4  Filler         Fall Malefic → IV → III → II → Malefic  (Level-Kette)
+  └ 5  Bewegung       Combust vor seiner Zeit, wenn kein Zauber startbar ist (Konzept 03,
+  „C6 · Zaubernde, wenn kein Zauber startbar ist“, A603)
+```
 
 Die flachste Heiler-Leiter: drei reine Level-Ketten hintereinander, keine
 Ressourcenlogik in `GeneralGCD` (Karten laufen komplett über oGCD-Slots).
@@ -311,6 +333,11 @@ Hook-Profil
 Einziger Job im Repo mit `CanHealSingleAbility`-Override (TBN-Logik). Wann The Blackest Night das richtige Mittel ist:
 Konzept 10.
 
+**Abyssal Drain statt Carve and Spit** (A342; allgemeine Regel: Konzept 03, „C3 · AoE-vs-ST-Verzweigung“). Der
+Dunkelritter nimmt Abyssal Drain, sobald es drei Gegner um sein Ziel trifft (3 × 240 gegen Carve and Spit 540; zwei
+genügen nicht, 2 × 240 = 480; Job-Guide Dark Knight, 16.12.2026; `ActionTooltip.AreaOutdamagesSingle`, ab Werk ab 3);
+eine zweite Zählung um ihn selbst gibt es nicht.
+
 ### GNB
 
 ```
@@ -396,7 +423,7 @@ nicht geführt; offen (TODO, „Tanks: Optionen, Falsifikation und Anforderungen
 
 Die Combo ist nach Trait-Stufen dupliziert statt datengetrieben (Trait-Duplikate: Konzept 02,
 „Nahkämpfer (DRG · MNK · NIN · RPR · SAM · VPR)“, „Wo die Gruppe auseinanderläuft“). `CountDownAction` springt mit
-Winged Glide zum Ziel, nur von außerhalb der Nahkampfreichweite (`PullGapCloser`; Konzept 03,
+Winged Glide zum Ziel, nur von außerhalb der Nahkampfreichweite (`PullGapCloser`; Konzept 02,
 „Der Sprung zum Ziel am Ende des Countdowns", A347).
 
 ### MNK
@@ -411,8 +438,19 @@ Winged Glide zum Ziel, nur von außerhalb der Nahkampfreichweite (`PullGapCloser
 
 Formen-Zustandsautomat statt linearer Combo. Die Heilslots: Konzept 02,
 „Nahkämpfer (DRG · MNK · NIN · RPR · SAM · VPR)“, „Wo die Gruppe auseinanderläuft“. `CountDownAction` springt mit
-Thunderclap zum Ziel, nur von außerhalb der Nahkampfreichweite (`PullGapCloser`; Konzept 03,
+Thunderclap zum Ziel, nur von außerhalb der Nahkampfreichweite (`PullGapCloser`; Konzept 02,
 „Der Sprung zum Ziel am Ende des Countdowns“, A347).
+
+**Perfect Balance in der Fläche** (allgemeine Regel: Konzept 03, „C3 · AoE-vs-ST-Verzweigung“). Was gilt: Unter Perfect
+Balance nimmt der Monk die Flächen-GCDs, sobald zwei Gegner in 3 Yalm um ihn stehen, damit er in der Mitte des Rudels
+steht („position yourself in the centre of the mobs", Upstreams Kommentar); die Schwelle 2 ist Upstreams Zahl, nicht
+hergeleitet. *Offen, mit Preis* (TODO, „Monk: Flächen-GCDs unter Perfect Balance ab zwei Gegnern“): Nach den Wirktexten
+verliert die Fläche auf zwei Gegnern. Shadow of the Destroyer 120, Four-point Fury 140, Rockbreaker 150 je Gegner (5
+Yalm um den Spieler) stehen gegen Leaping Opo 260 (mit Fury 460), Rising Raptor 340 (540) und Pouncing Coeurl 310 (460)
+(Job-Guide Monk, 16.12.2026): auf zwei Gegnern 240, 280, 300; ohne Fury gewinnt die Fläche ab drei, mit Fury ab vier
+(480, 560, 600). Ab zwei Gegnern verliert der Monk dort je GCD rund 200 Potenz, drei GCDs je Perfect Balance.
+Konstruktion: die Schwelle über den Potenzvergleich wie beim Dunkelritter (`ActionTooltip.AreaOutdamagesSingle`); die 3
+Yalm für die Stellung in der Mitte bleiben davon getrennt.
 
 ### NIN
 
@@ -457,6 +495,21 @@ Mit der Viper einer von zwei Jobs mit `HasOwnInterruptGate` (Konzept 02,
 Einziger Job mit expliziter, mehrstufiger Gegnerzahl-Staffelung (≥3 / ≥2)
 direkt in `GeneralGCD`.
 
+**Zählung in der Gestalt der Kombo** (allgemeine Regel: Konzept 03, „C3 · AoE-vs-ST-Verzweigung“). Der Samurai zählt
+nicht in Nahkampfreichweite (3 Yalm), sondern in der Gestalt seiner Flächenkombo: ab Stufe 86 Fuko, 5 Yalm um ihn;
+darunter Fuga, ein Kegel von 8 Yalm vor ihm (Job-Guide Samurai, 16.12.2026; `AoeComboReaches`).
+
+**Fernangriff** (allgemeine Regel: Konzept 03, „Beim Herankommen wartet der Nahkämpfer“). Enpi geht nicht in den ersten
+15 GCDs eines High-End-Kampfs (`CombatElapsedLessGCD(15)`). Die Formel der Warteregel rechnet seine Ressource nicht ein:
+Enpi bringt 10 Kenki, Gyofu 5; 25 Kenki sind ein Shinten zu 250 Potenz (Job-Guide Samurai, 16.12.2026). Mit Kenki steht
+Enpi bei 200 gegen 290, die Grenze bei 1 − 200/290 = 0,31 GCD statt 0,58; der Samurai wartet in Anläufen dazwischen (bei
+2,14 s GCD 0,66 bis 1,25 s) zu lang, höchstens rund 80 Potenz je Anlauf. *Offen, mit Preis* (TODO,
+„Samurai: Fernangriff beim Herankommen und in den ersten 15 GCDs“): Die 15 GCDs sind eine feste Zahl ohne Herkunft und
+Grund im Konzept. In den ersten rund 32 s eines High-End-Kampfs bleibt der GCD des Samurai außer Reichweite leer, auch
+wenn er steht oder wegläuft; je GCD fehlen 100 Potenz und 10 Kenki. Ob die Bedingung neben der Warteregel noch etwas
+schützt, ist zu erheben, bevor sie bleibt oder geht. Konstruktion: die Ressource in Potenz ihres Verbrauchers in die
+Formel einrechnen.
+
 ### VPR
 
 ```
@@ -467,9 +520,9 @@ direkt in `GeneralGCD`.
 └ 5  Ranged     Uncoiled Fury / Writhing Snap
 ```
 
-Einziger Job, der `switch` über Status-Tupel verwendet statt `if`-Ketten — die
-kompakteste Combo-Darstellung im Repo. `CountDownAction` springt mit Slither zum Ziel, nur von außerhalb der
-Nahkampfreichweite (`PullGapCloser`; Konzept 03, „Der Sprung zum Ziel am Ende des Countdowns", A347).
+Einziger Job, der `switch` über Status-Tupel verwendet statt `if`-Ketten — die kompakteste Combo-Darstellung im Repo.
+`CountDownAction` springt mit Slither zum Ziel, nur von außerhalb der Nahkampfreichweite (`PullGapCloser`; Konzept 02,
+„Der Sprung zum Ziel am Ende des Countdowns", A347).
 
 ---
 
@@ -497,6 +550,66 @@ Hook-Profil  CountDown · GeneralGCD · Emergency · Attack · DefenseArea · De
 
 **12 Level-Ketten-Glieder** (gezählt am 02.10.2026) — mit Abstand die meisten aller Jobs. MCHs `GeneralGCD` ist fast
 vollständig eine Abfolge von Aufstiegsstufen. Reassemble und die Buffs: Konzept 17.
+
+**Ladungen für das Fenster der Gruppe und den Trank** (gebaut A1078; die Größe `DamageWindowOpen`: Konzept 03,
+„K3 – Fenster der Gruppe am Spiel messen“):
+- *Anforderung:* The Balance, Machinist Basic Guide (Stand Patch 7.3, wörtlich gelesen am 16.12.2026):
+  „Weave Checkmate and Double Check as necessary to not overcap their charges. However, try to pool them for all burst windows and especially all pot windows.“ Im Kampf: Eine Ladung, die in einem Raidbuff der Gruppe oder im Trank fällt, trifft um dessen Aufschlag härter; eine, die überläuft, ist verloren.
+- *Sachstand vorher:* `MCH_Reborn` gab Doppelschach und Schachmatt (darunter Gauss Round und Ricochet) mit
+  `usedUp: IsBurst || IsOverheated` frei. `IsBurst` ist mit „Burst automatically“ (ab Werk an) immer wahr
+  (`StateUpdater.StatusFromCmdOrCondition`); jede Ladung ging, sobald sie bereit war, und keine wartete auf ein Fenster.
+  Mit der Option aus hielt `CooldownCheck` („Cooldown:ChargesKept“) sie bis kurz vor dem Überlaufen und ließ sie nur in
+  der Überhitzung frei, auch in keinem Fenster.
+- *Gemessen* (sein Mitschnitt vom 09.12.2026, ganz, der einzige mit eigenem Doppelschach; Zählung vom 16.12.2026): 512
+  Einsätze von Doppelschach und Schachmatt, davon 253 (49 %) unter einem Raidbuff der Gruppe auf ihm oder seinem Ziel
+  oder unter dem Trank. 234 der übrigen fielen, als nach einem Lademodell (drei Ladungen, 30 s, 15 s weniger je Blazing
+  Shot oder Heat Blast) noch keine dritte Ladung drohte [Schätzung: das Modell kennt die Ladungen zu Kampfbeginn nicht].
+  Die Fenster deckten 29 % seiner Kampfzeit (ohne die Lieder des Barden 22 %), der Trank 3 %.
+- *Optionen.* (0) wie bisher. (a) `DamageWindowOpen` – ein beobachteter Raidbuff eines anderen auf dem Spieler oder
+  seinem Ziel, oder der Trank (Konzept 03, „K3 – Fenster der Gruppe am Spiel messen“). Das eigene Wildfeuer, jeder
+  schadenserhöhende Status, die Burst-Uhr und der vorhergesagte Gruppenburst sind dort mit Grund verworfen.
+- *Abwägung (a):* liest, was jetzt auf dem Spieler liegt, keine Vorhersage. Schwäche: Allein ohne Trank und in einer
+  Gruppe ohne Raidbuffs gibt es kein Fenster; dann gehen die Ladungen kurz vor dem Überlaufen, und die Rücklage verliert
+  in jeder Überhitzung Ladezeit (*Falsifikation*). Wie die Regel mit „Burst automatically“ aus wirkt, ist nicht
+  beschrieben (offen, „Maschinist: Rücklage von Doppelschach und Schachmatt verfällt in der Überhitzung“).
+- *Entscheidung:* (a). Der Maschinist gibt seine Ladungen frei bei `IsOverheated` (Blazing Shot nimmt beiden je 15 s,
+  ohne Verbrauch liefen sie über) oder `DamageWindowOpen`, sonst hält `CooldownCheck` sie, bis alle Ladungen binnen des
+  laufenden und des nächsten GCD voll wären (`gcdCountForAbility: 1`): Doppelschach und Schachmatt laden gleichzeitig
+  nach und laufen zusammen über; ein GCD früher gibt ihnen zwei Webe-Plätze mehr neben Reassemble, Hypercharge,
+  Wildfeuer und der Königin.
+- *„Burst automatically“:* Ihr Text sagt, die Rotationen nutzten ihre Burst-Fähigkeiten, sobald sie bereit sind.
+  Doppelschach und Schachmatt sind keine – sie geben keinen Verstärker –, die Option bleibt unberührt.
+- *Falsifikation.* Kein Defekt? 234 Einsätze außerhalb jedes Fensters bei freier Ladung, gegen The Balance. Option
+  falsch? Außerhalb eines Fensters ja. Die Rücklage hält beide Aktionen nahe an ihrer dritten Ladung (gespeicherte
+  Ladezeit je Aktion etwa 55 bis 87 s von 90 s); vorher standen sie nach jedem Einsatz bei Bereitschaft nahe null. In
+  der Überhitzung nimmt jeder Blazing Shot beiden je 15 s
+  („Reduces the recast time of both Double Check and Checkmate by 15s“, 36978; drei Ladungen zu 30 s, 36979 und 36980;
+  xivapi, 17.12.2026), während ein Webe-Platz einen Einsatz von 30 s verbraucht und die Zeit weiterläuft. Auf fast volle
+  Plätze verfällt die Erstattung: in fünf Blazing Shots, bei abwechselndem Einsatz, bei 55 s gespeicherter Ladezeit
+  nichts, bei 60 s rund 5 s, bei 87 s rund 50 s, im Mittel über 55 bis 87 s rund 21 s, also rund zwei Drittel eines
+  Einsatzes von 180 Potenz je Überhitzung [Schätzung: Rechnung vom 17.12.2026 ohne weitere Webe-Aktionen in der
+  Überhitzung; Wildfeuer und die Königin nehmen Plätze und erhöhen den Verlust]. Gewinn dagegen: der Aufschlag des
+  Fensters auf höchstens sechs gesammelte Einsätze. Allein ohne Trank und in Gruppen ohne Raidbuffs kostet die Regel
+  damit Schaden, wo sie keinen bringen kann; fällt ein Fenster mit Hypercharge zusammen, reichen fünf Webe-Plätze nicht
+  für gesammelte und erstattete Einsätze. The Balance zieht dieselbe Grenze
+  („Weave Checkmate and Double Check as necessary to not overcap their charges“). *Offen, mit Preis* (TODO,
+  „Maschinist: Rücklage von Doppelschach und Schachmatt verfällt in der Überhitzung“): Konstruktion – gesammelt wird
+  nur, wenn in diesem Kampf ein Fenster kommen kann (ein anderes Mitglied hat einen Raidbuff gesetzt, oder der Trank ist
+  bereit); vor Hypercharge gehen Ladungen, bis die nächste Überhitzung die Erstattung aufnimmt, die Grenze aus einem
+  Lademodell mit Überhitzung hergeleitet. Preis bis dahin: rund zwei Drittel eines Einsatzes je Überhitzung außerhalb
+  eines Fensters. Ein Fenster, während beide Ladungen leer sind, ist dasselbe wie bisher. Ausgeliefert, und nichts
+  ändert sich – warum? Allein ohne Trank, oder kein Mitglied legt Raidbuffs: Dann öffnet kein Fenster, und es bleibt der
+  Verlust in der Überhitzung. *Vorhersage* (von Hand am nächsten Mitschnitt mit eigenem Doppelschach in einer Gruppe,
+  gezählt wie am 09.12.): Das Verhältnis aus dem Anteil der Einsätze im Fenster und dem Anteil der Kampfzeit im Fenster,
+  beide ohne die Lieder gezählt, steigt über den Ausgangswert vom 09.12.2026, und die Einsätze je Minute sinken nicht.
+  Widerlegt, wenn das Verhältnis gleich bleibt oder die Einsätze je Minute fallen. Der Anteil allein unterscheidet
+  nicht: Schon vorher lagen 49 % der Einsätze in Fenstern, die 22 bis 29 % der Zeit deckten, weil die Überhitzung mit
+  dem Burst zusammenfällt, und mehr Raidbuffs heben ihn ohne jede Regel. Der Ausgangswert ist offen, bis die 253
+  Einsätze ohne die Lieder gezählt sind (TODO,
+  „Maschinist: Rücklage von Doppelschach und Schachmatt verfällt in der Überhitzung“).
+- *Prüfmittel:* keines. Die Wirkung zeigt nur ein Mitschnitt (die *Vorhersage* unter *Falsifikation*); ein Skript, das
+  die Zeile im Code sucht, prüfte nur, dass sie steht, nicht dass sie wirkt.
+- *Kosten:* die der Größe (Konzept 03, K3, *`DamageWindowOpen` – Raidbuff liegt an*).
 
 ### DNC
 
@@ -560,13 +673,56 @@ Strängen — die breiteste Filler-Struktur im Repo.
 
 Leiter gemessen am 27.11.2026.
 
-``` ├ 1  Notfall   Manafont am Ende von Astral Fire (NeedManafont) ├ 2  Element   TryEnterStanceFromNeutral, TrySingleTargetGCD / TryAoeGCD ├ 3  Polyglot  TryUsePolyglot (Überlauf, Burst; Foul nur, wo es Xenoglossy übertrifft, A344) ├ 4  Bewegung  TryMovementFallbackGCD (im Laufen oder kein Zauber startbar; Firestarter in Astral Fire, A602, A983) ├ 5  Filler    Scathe (Einstellung, ab Werk aus) └ 6  Pause     TryDowntimeMaintenance (Transpose und Umbral Soul ohne Gegner) ```
+```
+├ 1  Notfall   Manafont am Ende von Astral Fire (NeedManafont)
+├ 2  Element   TryEnterStanceFromNeutral, TrySingleTargetGCD / TryAoeGCD
+├ 3  Polyglot  TryUsePolyglot (Überlauf, Burst; Foul nur, wo es Xenoglossy übertrifft, A344)
+├ 4  Bewegung  TryMovementFallbackGCD (im Laufen oder kein Zauber startbar; Firestarter in Astral Fire, A602, A983)
+├ 5  Filler    Scathe (Einstellung, ab Werk aus)
+└ 6  Pause     TryDowntimeMaintenance (Transpose und Umbral Soul ohne Gegner)
+```
 
 Die Logik liegt in privaten Hilfsmethoden von `BLM_Reborn` (Upstream); `GeneralGCD` ruft sie nur der Reihe nach auf –
 dieselbe Bauart wie die fünf nach A4a zerlegten Dateien (Konzept 04, „A4a · Zweige oberster Ebene zu benannten Stufen“).
-Die Pause zwischen zwei Rudeln (Stufe 6) und ihr offener Punkt: Konzept 03,
-„F · Über den Augenblick hinaus: Wechselwirkungen, Fenster, Pausen“, „K6, Leisten zwischen zwei Rudeln“; offen ist
-Transposition in einer kurzen Pause im Kampf (TODO, „Schwarzmagier: Transpose in einer kurzen Pause im Kampf“).
+**Pause zwischen zwei Rudeln (Stufe 6)** (A983; geprüft für alle Jobs in Konzept 03, „K6 – Aufbauende Abläufe je Job“,
+*Leisten zwischen zwei Rudeln*):
+- *Umbral Soul*
+  „Grants Umbral Ice III and 3 Umbral Hearts, and also restores 10,000 MP when used while outside of combat. Can only be executed while under the effect of Umbral Ice.“ *Im Kampf ohne sie:* Endet ein Rudel in Astral Fire mit wenig MP, beginnt das nächste mit Blizzard III oder Transpose und einem Eisschritt, bevor Feuer geht; in Umbral Ice mit fehlenden Herzen ebenso mit Blizzard IV. The Balance (ebenda): „you will often be able to use Umbral Soul to get back to full MP with three Umbral Hearts“; Transpose „in order to swap to Umbral Ice to allow use of Umbral Soul“.
+- *Regel (`BLM_Reborn`, `TryDowntimeMaintenance`, Upstream c79f584a5, 26.11.2026):* Ohne Gegner in Reichweite geht der
+  Schwarzmagier in Astral Fire mit Transpose nach Umbral Ice und wirkt dort Umbral Soul, solange Umbral Ice, Herzen oder
+  MP nicht voll sind – außerhalb des Kampfs 4 s (Transpose) und 1,5 s (Umbral Soul) nach seiner letzten eigenen Aktion,
+  im Kampf ohne Gegner nach 2,5 s; danach nichts mehr bis zum Kampf (A983; die Fassung des Forks in `BLM_Default`, A978
+  und A980, entfiel mit dieser Rotation).
+- *Gegenthese 1 (der Pull kommt gerade):* Umbral Soul ist ein GCD; fällt der Pull in ihn, kommt der erste Angriff
+  höchstens einen GCD später, aber mit vollen MP und drei Herzen statt eines Eisschritts im Kampf.
+- *Gegenthese 2 (Astral Fire halten):* Kurz vor dem nächsten Rudel wäre Feuer direkt stärker. Außerhalb des Kampfs ist
+  der Abstand zum nächsten Rudel unbekannt; Astral Fire mit leeren MP trägt keinen Feuerzauber, und von Umbral Ice III
+  mit vollen MP ist Feuer einen Fire III entfernt – den die Rotation ohnehin wirkt. Im Kampf trägt das nicht:
+  Verschwindet das Ziel für wenige Sekunden, während der Schwarzmagier mit MP in Astral Fire steht, tauscht Transpose
+  nach 2,5 s Astral Fire III und Astral Soul (Fire IV: „Effect ends when Astral Fire expires“) gegen ein einzelnes
+  Umbral Ice, und Umbral Soul gibt im Kampf je GCD nur eine Stufe und ein Herz; nach der Rückkehr folgen Eisschritte
+  statt Fire IV und Flare Star. The Balance (ebenda, wörtlich gelesen 17.12.2026) sagt für diese Lage das Gegenteil:
+  „for short downtime you will often just be able to resume your rotation where you left off, even in Astral Fire“,
+  Umbral Soul erst „For moderate length downtimes“. *Offen, mit Preis* (TODO,
+  „Schwarzmagier: Transpose in einer kurzen Pause im Kampf“): Konstruktion – im Kampf bleibt er in Astral Fire, solange
+  die Pause kürzer ist als Transpose und die Umbral Souls bis Umbral Ice III mit drei Herzen (mit Modul aus
+  `BMRDowntimeEndIn`), ohne Modul, bis die MP für keinen Feuerzauber reichen; die Schwelle aus den GCDs hergeleitet.
+  Preis bis dahin: Eine Pause von wenigen Sekunden kostet die laufende Feuerphase.
+- *Gegenthese 3 (ausgeliefert, und nichts ändert sich):* Hält ihn der Countdown-Pfad schon vorher bereit, ändert sich
+  zwischen Rudeln ohne Countdown trotzdem etwas – dort fragte niemand.
+- *Gegenthese 4 (der Pull beginnt mit Feuer; A980):* „Außerhalb des Kampfs“ gilt auch im Augenblick nach dem ersten
+  eigenen Treffer, bis das Kampfflag des Spiels kommt. Öffnet Fire III den Pull, stünde Astral Fire III in diesem
+  Fenster ohne Kampfflag; Transpose ginge nach Umbral Ice I, Fire IV fiele weg, und ein zweites Fire III kostete einen
+  GCD. *Widerlegt am Code und am Mitschnitt (A983):* Die Pflege läuft nur ohne Gegner in 25 Yalm
+  (`HasHostilesInMaxRange`, `GeneralGCD`); das Ziel des Pulls steht in Reichweite des Zaubers. Und der erste eigene
+  Treffer setzt die Zeit seit der letzten Aktion zurück, also warten Transpose danach 4 s und Umbral Soul 1,5 s. In
+  seinen ACT-Mitschnitten vom 20. bis 25.11.2026 kam das Kampfflag nach dem ersten direkt treffenden eigenen Zauber oder
+  Angriff in 269 von 269 Pulls binnen 1,5 s (höchstens 1,12 s, Median 0,63 s; Zeile 21/22 gegen Zeile 260; ein
+  Schwarzmagier ist darin nicht gespielt, der Verzug hängt am Kampfflag, nicht am Job; wie viel davon die Abfrage von
+  ACT beiträgt, ist unbelegt). Nicht gezählt sind 54 Pulls mit einer Beschwörung, deren Treffer erst die Begleiter
+  setzen, und 3 mit Kullerklumpen (Aktion AE54 in Pilgers Pfad), davon 2 über 1,5 s (1,59 s und 7,65 s); dort hält nur
+  die erste Sperre, solange das Ziel in Reichweite steht. Beginnt ein Pull ohne eigenen Treffer – der Tank zieht, der
+  Schwarzmagier wirkt noch –, steht er wie zwischen zwei Rudeln, und die Regel gilt dort zu Recht.
 
 **Mana-Brunnen (Manafont) kommt mit Thunderhead** (A820): Für jede Schwarzmagier-Rotation führt Mana-Brunnen Thunderhead
 (Status 3870, deutsch „Schwarze Funken“) nicht als `StatusProvide` (`BlackMageRotation.ModifyManafontPvE`); RSR lehnt
@@ -595,8 +751,8 @@ Belegt die meisten Dispatch-Slots im Repo (gezählt am 16.12.2026). `GeneralGCD`
 Stufen (`04-concept.md`, A4a).
 
 **Zielart:** Ohne lebenden Tank und Heiler neben ihm gilt für den Blaumagier wie für den Beastmaster die Zielart nach
-Gefahr je LP (Konzept 03, „Zielart ohne Tank und Heiler“; A526); ein Blaumagier neben ihm zählt in der Rolle seiner
-Mimikry.
+Gefahr (Konzept 03, „Zielart ohne Tank und Heiler“); ein Blaumagier neben ihm zählt in der Rolle seiner Mimikry (Konzept
+03, „Die Rolle eines Gruppenmitglieds: Blaumagier nach Mimikry“).
 
 **Blaumagier: Konzept für Rotation, Synergien und Set** (sein Auftrag vom 03.11.2026: „die blaumagier rotation scheint
 nicht zu funktionieren. es wird meist nur der kaktor spell genutzt, was bei highlevel sinnfrei ist … erstelle konzept im
@@ -2311,17 +2467,16 @@ situation" ordnet die bereiten Hörner nach Lage.
     „Beastmaster: Heilung und Schutz hinter Schadens- und Rufregeln“.
 - Jede Wahl und jeder Wechsel aus Gefahr schreibt eine Zeile ins `DefenseTrace.log`: Horn, Begleiter, Grund.
 - *Zustandszeile* (A489): Sobald sich ändert, was diese Regeln und das Anfreunden lesen, schreibt RSR eine Zeile
-  „beastmaster state": Begleiter der drei Hörner, wie RSR sie liest; das Horn draußen; die Optionen „Choose the
-  battlehorn by the situation" und „Capture familiars you do not have yet"; ob Anfreunden eingeschaltet ist; ob das
-  Spiel die Liste der Begleiter geladen hat; Stand des Katalogs; ob die Zielart „wenigste LP" gilt, weil neben ihm
-  kein Tank und kein Heiler lebt (Konzept 03, A525). Anlass: Am 02.11.2026 rief RSR in einer Stunde mit
-  allen Regeln (b83dc3ce9) 28 Hörner, ohne dass eine Regel eine Zeile schrieb oder den Katalog anlegte. Ob die Hörner
-  leer gelesen wurden, eine Option aus war oder Anfreunden gesperrt, sagen die Dateien nicht; die Zeile sagt es beim
-  nächsten Kampf.
+  „beastmaster state": Begleiter der drei Hörner, wie RSR sie liest; das Horn draußen; die Optionen
+  „Choose the battlehorn by the situation" und „Capture familiars you do not have yet"; ob Anfreunden eingeschaltet ist;
+  ob das Spiel die Liste der Begleiter geladen hat; Stand des Katalogs; ob die Zielart nach Gefahr gilt, weil neben ihm
+  kein Tank und kein Heiler lebt (Konzept 03, A525). Anlass: Am 02.11.2026 rief RSR in einer Stunde mit allen Regeln
+  (b83dc3ce9) 28 Hörner, ohne dass eine Regel eine Zeile schrieb oder den Katalog anlegte. Ob die Hörner leer gelesen
+  wurden, eine Option aus war oder Anfreunden gesperrt, sagen die Dateien nicht; die Zeile sagt es beim nächsten Kampf.
 - *Welche Rotation läuft* (A490, für jeden Job): Ebenso möglich ist, dass gar nicht BST_Reborn lief, sondern eine
-  Beastmaster-Rotation aus einer geladenen Bibliothek; sie drückte dieselben Hörner, ohne eine dieser Zeilen. Darum
-  schreibt RSR bei jedem Wechsel der Rotation eine Zeile „rotation": Name, Bibliothek, Job und PvE oder PvP. Fehlt
-  dann die Zustandszeile, obwohl BST_Reborn genannt ist, erreicht die Rotation `GeneralGCD` nicht.
+  Beastmaster-Rotation aus einer geladenen Bibliothek; sie drückte dieselben Hörner, ohne eine dieser Zeilen. Das zeigt
+  die Zeile „rotation“ (Konzept 03, „Einstellungen je Job und je Rotation“, *Welche Rotation läuft*). Fehlt dann die
+  Zustandszeile, obwohl BST_Reborn genannt ist, erreicht die Rotation `GeneralGCD` nicht.
 
 *Gerechnet* (`bst_horn_model.py`, Annahmen dort benannt: Dressur alle 7,5 s, kurzer Einsatz 5 s, eigener Schaden 200 je
 Sekunde, alle Gegner eines Rudels im Wirkradius):
@@ -2417,12 +2572,9 @@ endet, bevor der GCD frei wird.
 *Befunde und was gilt:*
 - *W1 – Kampfhorn verschiebt den GCD.* Die Webregel rechnet mit der Animationssperre einer Fähigkeit; die Wirkzeit eines
   Horns (1 s) liegt darüber. Ohne eigene Grenze verschöbe ein Horn, 0,6 s vor dem GCD gerufen, den GCD um 0,4 s, am Rand
-  des Fensters um 0,5 s – gegen den Zweck des Fensters („so an ability does not clip it"). *Gilt:* Eine Fähigkeit mit
-  Wirkzeit geht zwischen zwei GCDs nur, wenn ihre Wirkzeit vor dem freien Fenster endet; zentral für jede Aktion in PvE
-  und PvP, in PvE nur die Hörner (Abfrage über alle Aktionen, 02.11.2026). Eine Wirkzeit ab der Länge des GCD endet nie
-  vor dem Fenster; die Grenze hielte sie für immer zurück und gilt für sie nicht. Das betrifft nur das Elixier in PvP
-  (4,5 s, A755). Läuft kein GCD, oder fand RSR keinen (das Fenster gilt dann ohnehin nicht), gilt die Grenze nicht.
-  *Ausnahme:* Ruft B2 in der Gefahr ein Horn, das heilt oder schützt, darf es in den GCD laufen – Sicherheit vor
+  des Fensters um 0,5 s – gegen den Zweck des Fensters („so an ability does not clip it"). *Gilt:* die Grenze für
+  Fähigkeiten mit Wirkzeit (Konzept 03, „Weben, Animationssperre und Latenz“, *Webregel*); in PvE trifft sie nur die
+  Hörner. *Ausnahme:* Ruft B2 in der Gefahr ein Horn, das heilt oder schützt, darf es in den GCD laufen – Sicherheit vor
   Schaden: bis zu eine halbe Sekunde GCD gegen bis zu einen GCD früher Heilung. *Preis:* Ein Horn, das im zweiten
   Webfenster fällig wird, kommt nach dem nächsten GCD, der Begleiter bis zu einem GCD später. Ob der Begleiter in dieser
   Zeit mehr bringt als der verschobene GCD, ist unbelegt: Die Blätter nennen keinen Wert für seine automatischen
@@ -2700,7 +2852,7 @@ Stufen. Es baut auf den Regeln dieses Abschnitts auf (Hörner nach Lage B0 bis B
 |---|---|---|
 | Reborn-Rotationen mit `GeneralGCD`-Override | 23 / 23 (16.12.2026) | in jeder Reborn-Rotation überschrieben |
 | Reborn-Rotationen mit `AttackAbility`-Override | 23 / 23 (16.12.2026) | in jeder Reborn-Rotation überschrieben |
-| Jobs ohne `CountDownAction` | 0 (16.12.2026) | DRG und VPR mit dem Sprung zum Ziel am Pull (Konzept 03, „Der Sprung zum Ziel am Ende des Countdowns“) |
+| Jobs ohne `CountDownAction` | 0 (16.12.2026) | DRG und VPR mit dem Sprung zum Ziel am Pull (Konzept 02, „Der Sprung zum Ziel am Ende des Countdowns“) |
 | Jobs ohne `EmergencyAbility` in der Reborn-Datei | 3: RPR, SAM, WAR (16.12.2026) | keine Lücke (Konzept 04, „C · Jobebene“) |
 | Echte Aufstiegsketten | Zählung in Konzept 04, „A2 — `FirstUsable` statt Level-Ketten“ | Umbau verworfen (dort) |
 | Redundantes `X.EnoughLevel && X.CanUse` | 52, davon 39 in den Reborn-Rotationen und 13 in Churin und Beiruta (16.12.2026) | redundant (Konzept 03, „C1 · Level-Kette“) |

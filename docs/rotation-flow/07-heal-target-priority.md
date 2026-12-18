@@ -570,17 +570,15 @@ der Heilschwelle verlangt. Über diesen Zweig fällt sie, sobald im Radius genug
 - Gilt nur für die Zielart Heilung und nicht, wenn ein Aufrufer den Wirkenden ausdrücklich als Ziel
   nennt (`TargetType.Self`); dort gibt der allgemeine Pfad den Wirkenden ohne Bedarfsprüfung zurück.
   Andere freundliche Aktionen mit Reichweite 0 bleiben auf dem allgemeinen Pfad.
-- Am Anker entfallen die Prüfungen, die der allgemeine Pfad am Heilziel stellte: `CanTarget`,
-  `CanUseTo` (Abfrage beim Spiel), `MinHPFeature` der Aktion. Für keine freundliche Heilung mit
-  Reichweite 0 ist ein `CanTarget` gesetzt (erhoben A137). `NoNewHostiles`, das im allgemeinen Pfad
-  die Trefferzahl auch für freundliche Mitglieder ohne Ziel auf 0 setzte, wirkt hier nicht. **Hinweis
-  des Auftraggebers:** Heilungen erzeugen Feindschaft, wie Schaden auch — bestätigt im consolegameswiki,
-  „Enmity" (02.10.2026: „healing effects used on allies generate enmity"); den Umfang nennt keine der
-  geprüften Quellen (consolegameswiki, Akhmorning „Raiding Fundamentals").
-  Den Heilhass verteilt das Spiel auf die Gegner, die schon kämpfen; einen ruhenden Gegner zieht eine
-  Heilung nicht (Akhmorning, Feindschaft, Shadowbringers; Konzept 03, „Flächen, die Gegner treffen", A833).
-  `NoNewHostiles` bleibt deshalb eine Regel für Angriffe, auch für den Schadensteil einer Heilung, die
-  Gegner trifft (Assise, Makrokosmos, A826).
+- Am Anker entfallen die Prüfungen, die der allgemeine Pfad am Heilziel stellte: `CanTarget`, `CanUseTo` (Abfrage beim
+  Spiel), `MinHPFeature` der Aktion. Für keine freundliche Heilung mit Reichweite 0 ist ein `CanTarget` gesetzt (erhoben
+  A137). `NoNewHostiles`, das im allgemeinen Pfad die Trefferzahl auch für freundliche Mitglieder ohne Ziel auf 0
+  setzte, wirkt hier nicht. **Hinweis des Auftraggebers:** Heilungen erzeugen Feindschaft, wie Schaden auch — bestätigt
+  im consolegameswiki, „Enmity" (02.10.2026: „healing effects used on allies generate enmity"); den Umfang nennt keine
+  der geprüften Quellen (consolegameswiki, Akhmorning „Raiding Fundamentals"). Den Heilhass verteilt das Spiel auf die
+  Gegner, die schon kämpfen; einen ruhenden Gegner zieht eine Heilung nicht (Akhmorning, Feindschaft, Shadowbringers;
+  Konzept 03, „Flächen, die Gegner treffen, und Gegner, die noch nicht kämpfen“, A833). `NoNewHostiles` bleibt deshalb
+  eine Regel für Angriffe, auch für den Schadensteil einer Heilung, die Gegner trifft (Assise, Makrokosmos, A826).
 - Die AoE-Einstellung (Full/Cleave/Off) gilt nur Angriffen, seine Lesart (A147): Unter „Cleave" und
   „Off" gehen Gruppenheilungen und Gruppenminderungen wie unter „Full".
 - Ob überhaupt geheilt wird, entscheidet weiter die Flagge. Deren Streuungsbedingung hält die Flagge

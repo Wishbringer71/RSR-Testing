@@ -479,12 +479,12 @@ Letztes, wenn weder Spontaneität noch Hartwirken die Wiederbelebung bringt (Ups
 `nextAction is BaseAction` prüft und ein Gegenstand keiner ist.
 
 **Die Feder wirkt 8 s und teilt ihre Wiederverwendung mit allen Arzneien** (Spieldaten, xivapi, 26.10.2026: Item 4570
-`CastTimeSeconds` 8, `Cooldowns` 360, Aktion 43336 Abklinggruppe 59, Reichweite 15 Yalm; in Gruppe 59 liegen auch
-Ultratrank mit 75 s und die Gemdraught-Tinkturen mit 300 s, UI-Kategorie „Medicine"). Seit Patch 7.3 ist sie im Kampf in
-Inhalten für vier Spieler und in der offenen Welt erlaubt, reicht 15 statt 5 Yalm und belebt auch Spieler außerhalb der
-Gruppe (Fan-Wiki consolegameswiki, mein-mmo; kein offizieller Text gesichtet), nicht in Prüfungen und Raids für acht.
-Dass 7.3 die Wirkzeit einführte, ist nicht belegt; eine der Quellen nennt sie unverändert. Im Kampf zählt sie erst, seit
-die Feder dort erlaubt ist.
+`CastTimeSeconds` 8, `Cooldowns` 360, Aktion 43336 Abklinggruppe 59, Reichweite 15 Yalm, UI-Kategorie „Medicine"; die
+Abklinggruppe teilt sie mit allen Arzneien, Konzept 03, „Eine Wiederverwendung für alle Arzneien“). Seit Patch 7.3 ist
+sie im Kampf in Inhalten für vier Spieler und in der offenen Welt erlaubt, reicht 15 statt 5 Yalm und belebt auch
+Spieler außerhalb der Gruppe (Fan-Wiki consolegameswiki, mein-mmo; kein offizieller Text gesichtet), nicht in Prüfungen
+und Raids für acht. Dass 7.3 die Wirkzeit einführte, ist nicht belegt; eine der Quellen nennt sie unverändert. Im Kampf
+zählt sie erst, seit die Feder dort erlaubt ist.
 
 Daraus folgen vier Regeln (A372), alle in `PhoenixDownItem` und `UseHpPotion`, für jede Rolle gleich:
 - *Nicht in Bewegung.* Bewegung bricht eine Wirkzeit ab, und RSR fragte die Feder in jedem Bild erneut an; die Feder wartet, bis er steht (`DataCenter.IsMoving`).

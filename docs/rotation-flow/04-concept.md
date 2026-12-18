@@ -23,6 +23,22 @@ und die geltende Form bleibt.
 **Reihenfolge nach Wirkbreite:** A wirkt auf alle Jobs, B auf eine Gruppe, C auf einen
 Job. Später kommende Stufen setzen frühere voraus, nie umgekehrt.
 
+## Strukturschwächen der Codebasis
+
+Schwächen, die jede Rotation gleich trifft, mit ihrem Stand.
+
+| # | Schwäche | Beleg | Stand |
+|---|---|---|---|
+| U1 | `GeneralGCD` ist Sammelbecken ohne Untergliederung | viele Zweige auf einer Ebene | behoben für BLU, PhantomDefault, PCT, SAM und SMN (A4a); MCH bewusst ausgelassen |
+| U2 | Proaktive Logik steht in drei Methoden | Heiler-Sustain | keine Schwäche: Die Bedingung liegt in genau einem Helfer je Job; dreifach steht nur die Position, und die ist je Dispatch-Slot eine eigene Prioritätsaussage („Was ausgeschlossen wurde und warum“, A1) |
+| U3 | Level-Ketten von Hand | 2 Schreibweisen, 1 realer Bug daraus | für die Form mit demselben `X` in einer Bedingung ohne `||` durch den Wächter A2′ geschlossen; offen bleiben tote Zweige in Bedingungen mit `||` und Ketten, deren Gate eine andere Aktion oder `Info.EnoughLevelAndQuest()` prüft (A2′); die Ketten selbst bleiben (Konzept 03, „C1 · Level-Kette“) |
+| U4 | Hook-Belegung ohne Regel | Dragoon und Viper ohne `CountDownAction` | geschlossen: beide tragen den Sprung zum Ziel am Pull (060b8fc82; Konzept 02, „Der Sprung zum Ziel am Ende des Countdowns“); die Slot-Lücken der Fernkämpfer und der Heilslot des Mönchs sind geschlossen (B4, B5); ohne eigenen Notfall sind Schnitter und Samurai, und das ist keine Lücke (Konzept 03, „Countdown und Notfallslot“) |
+| U5 | Gleiche Rolle, verschiedene Orte | AoE-Schwelle an drei Orten (Konzept 03, C3) | erledigt (A391): die Schwelle steht an der AoE-Aktion; keine Laufzeitfrage (A325); die Platzierung der Reflexion ist vereinheitlicht (B3) |
+| U6 | Kein Job kann sagen „ich bin fertig“ | jede Ebene muss `base.X` aufrufen; Vergessen oder Vertauschen (neun Fälle, als die Prüfung A3 entstand; welche, steht weder hier noch im Archiv) | Fehlerklasse durch den Wächter A3 in der CI geschlossen; die Kette selbst bleibt |
+
+Bei U6 kompiliert ein falscher Methodenname im `base`-Aufruf (`return base.Methode(out act)`) und ist im Diff
+unsichtbar; deshalb schließt ihn die CI-Prüfung A3 und nicht Sorgfalt.
+
 ## Prämissen
 
 ### Merge-Kosten sind für diesen Branch kein Argument
@@ -187,7 +203,7 @@ Nach der Zuordnung zu A4a bleibt von C ein einziger eigenständiger Punkt.
 | BLU · PhantomDefault · PCT · SAM · SMN | 80 / 33 / 32 / 27 / 23 Zweige (gezählt bis 08.09.2026) | A4a, umgesetzt |
 | MCH | 23 Zweige (ebenso) | A4a, bewusst ausgelassen |
 | DRG | `Trait.EnoughLevel`/`!Trait…`-Paare | Vereinfachung verworfen |
-| DRG · VPR | `CountDownAction` nur mit dem Sprung zum Ziel | geschlossen: Sprung außerhalb der Nahkampfreichweite wie beim Monk (Konzept 03, „Der Sprung zum Ziel am Ende des Countdowns", A347) |
+| DRG · VPR | `CountDownAction` nur mit dem Sprung zum Ziel | geschlossen: Sprung außerhalb der Nahkampfreichweite wie beim Monk (Konzept 02, „Der Sprung zum Ziel am Ende des Countdowns", A347) |
 | RPR · SAM · WAR | kein `EmergencyAbility` in der Reborn-Datei | keine Lücke: WAR in der Basisschicht, RPR/SAM ohne eigene Notfallaktion |
 
 ### C1 · DRG-Trait-Paare — der Fund, der die Vereinfachung blockiert
@@ -235,12 +251,11 @@ verschieden:
 | `HealSingleGCD` | nach reaktivem HoT, vor der Direktheilung (beim Weißmagier Cure II) | Sustain schlägt Direktheilung, aber nicht den reaktiven HoT |
 | `HealAreaGCD` | zuletzt | Sustain verliert gegen jede AoE-Heilung |
 
-Drei Positionen sind drei Prioritätsaussagen. Ein zentraler Slot kann nur eine davon
-ausdrücken und löscht die anderen beiden stillschweigend — Informationsverlust, nicht
-Entdopplung. Konkret: Zieht man den Sustain-Aufruf bei WHM aus `HealSingleGCD` heraus,
-gewinnt Cure II diese GCD, und der Sustain verhungert wieder, sobald der Tank Schaden
-nimmt. Deshalb führt Konzept 03 („E · Universelle Strukturschwächen", U2) die Wiederholung nicht als Schwäche: Sie
-ist der Preis dafür, dass ein Job seine Prioritäten pro Dispatch-Slot selbst setzen kann.
+Drei Positionen sind drei Prioritätsaussagen. Ein zentraler Slot kann nur eine davon ausdrücken und löscht die anderen
+beiden stillschweigend — Informationsverlust, nicht Entdopplung. Konkret: Zieht man den Sustain-Aufruf bei WHM aus
+`HealSingleGCD` heraus, gewinnt Cure II diese GCD, und der Sustain verhungert wieder, sobald der Tank Schaden nimmt.
+Deshalb führt „Strukturschwächen der Codebasis“ (U2) die Wiederholung nicht als Schwäche: Sie ist der Preis dafür, dass
+ein Job seine Prioritäten pro Dispatch-Slot selbst setzen kann.
 
 **A2 — `FirstUsable` statt Level-Ketten.** Ausgeschlossen an der Messung. Von **65**
 echten Aufstiegsketten in 16 Dateien (gezählt bis 08.09.2026) sind nur **25** gleichförmig konvertierbar. Die

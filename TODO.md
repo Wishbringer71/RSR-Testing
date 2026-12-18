@@ -57,8 +57,7 @@ Stacheln“.
 Überhitzung verfällt die Erstattung von Blazing Shot, im Mittel rund zwei Drittel eines Einsatzes je Überhitzung
 [Schätzung]. Allein ohne Trank und in Gruppen ohne Raidbuffs kostet die Regel damit Schaden, die sie bringen sollte;
 dazu Karte des Astrologen, Gruppe aus zwei und „Burst automatically“ aus unbeschrieben. Ort: `MCH_Reborn`,
-`DamageWindowOpen`. Nächster Schritt: Lademodell mit Überhitzung, Loop zur Konstruktion, Code in Schritt 3.
-Konzept 03, „K6 – Ladungen für das Fenster der Gruppe und den Trank“.
+`DamageWindowOpen`. Nächster Schritt: die 253 Einsätze vom 09.12.2026 ohne die Lieder nachzählen (Ausgangswert der Vorhersage), Lademodell mit Überhitzung, Loop zur Konstruktion, Code in Schritt 3. Konzept 01, „MCH“, „Ladungen für das Fenster der Gruppe und den Trank“.
 
 ### Gelehrter: Revitalisierung statt Weise Voraussicht unter laufender Raffinesse · N
 
@@ -498,6 +497,18 @@ Ort: Tank-Rotationen in PvP, Full Swing.
 Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
 Konzept 25, „PvP: Wechselwirkungen und Synergien“.
 
+### Bewegungssperre: Gefahr, die weder BossMod noch RSR am eigenen Ort erkennt · N
+
+Bei Sammeln, Verteilen oder einem Stellungswechsel ohne Fläche unter ihm hält die Sperre ihn bis zum Gleitfenster,
+obwohl der bindende Optionstext sagt, sie halte nie in Gefahr. Nächster Schritt: Loop zur Erkennung solcher Mechaniken.
+Konzept 03, „Bewegungssperre beim Wirken und die KI von BossMod“.
+
+### Zauberbeginn vor dem eigenen Gehen: mit Bewegungssperre und Schwelle über dem Median · N
+
+Mit eingeschalteter Bewegungssperre greifen Vorlauf und Pause nicht, und ein Zauber bricht in Gefahr wie ohne Regel;
+der Median als Schwelle lässt rund die Hälfte der erreichbaren Brüche durch. Nächster Schritt: Loop zur Konstruktion im
+Konzept. Konzept 03, „Zauberbeginn vor dem eigenen Gehen: gelernter Vorlauf und Pause“.
+
 ## Offene Arbeit
 
 ### Herkunfts-, Fassungs- und Datumsangaben in den Regeln
@@ -704,13 +715,68 @@ Konzept 07 und 11. Konzept 03, C6, „Ein DoT vor seiner Zeit“.
 
 Nach den Wirktexten gewinnt die Fläche erst ab drei Gegnern (ohne Fury) oder vier (mit Fury); ab zwei verliert der Monk
 je GCD rund 200 Potenz, drei GCDs je Perfect Balance. Nächster Schritt: Loop zur Schwelle über den Potenzvergleich, die
-Stellung in 3 Yalm getrennt. Konzept 03, C3.
+Stellung in 3 Yalm getrennt. Konzept 01, „MNK“, „Perfect Balance in der Fläche“.
 
 ### Samurai: Fernangriff beim Herankommen und in den ersten 15 GCDs · N
 
 Die Warteregel rechnet Enpi ohne seine 10 Kenki und wartet zwischen 0,31 und 0,58 GCD zu lang (bis rund 80 Potenz je
 Anlauf); in den ersten 15 GCDs eines High-End-Kampfs bleibt der GCD außer Reichweite ohne erhobenen Grund leer.
-Nächster Schritt: Herkunft der 15 GCDs erheben, Loop zur Ressource in der Formel. Konzept 03, C4.
+Nächster Schritt: Herkunft der 15 GCDs erheben, Loop zur Ressource in der Formel. Konzept 01, „SAM“, „Fernangriff“.
+
+### Eigene Objekte bei ausgeschaltetem RSR · N
+
+Ob `StatusHelper.NoteOwnedObjects` bei ausgeschaltetem RSR erhebt, ist nicht erhoben. Erhebt es nicht, zählt RSR nach
+einem Begleiterwechsel bei ausgeschaltetem RSR den Status des alten Begleiters als fremd; der Beschwörer legt dann eine
+zweite Ladung Schimmerschild auf einen stehenden Schild. Nächster Schritt: am Code messen, ob die Erhebung ohne den
+Rahmen läuft; sonst Loop zum Ort der Erhebung. Konzept 03, „„Vom Spieler" heißt auch: von einem Objekt, das ihm gehörte“.
+
+### Zielart nach Gefahr: Wiederbeleber, Schwäche und Gleichstand der Flächen widersprüchlich beschrieben · N
+
+Konzept 03 teilt die Gefahr eines Gegners durch seine LP, gibt einem Wiederbeleber keinen Zuschlag und lässt bei
+Gleichstand der Flächen einmal die Zielart, einmal „wenigste LP“ ordnen; Konzept 21 (K3) teilt durch die Zeit bis zum
+Fall mit dem Zuschlag der Schwäche und zählt die LP eines Zurückgeholten zum Wiederbeleber. Im Kampf: Im Crucible fällt
+ein Gegner mit Schwäche je nach Fassung vor oder nach einem gleich gefährlichen ohne, und die Lamia vor oder nach ihrem
+Raise. Nächster Schritt: am Code (`EnemyDanger`, `DataCenter.DangerFirstAlone`) feststellen, was gebaut ist, und beide
+Konzepte auf eine Fassung bringen. Konzept 03, „Zielart ohne Tank und Heiler“; Konzept 21, K3.
+
+### Flächen um dich: Tanzabschlüsse und Tenka Goken außerhalb der Einstufung als Angriff · N
+
+Einfaches Finale, Komplexes Finale, Tillana und Finalschritt (Tänzer, 15 y) und Tenka Goken (Samurai, 8 y) treffen
+Gegner um dich, ihr Wirktext beginnt mit „Delivers an attack“. Fallen sie unter die Einstufung als freundlich, sperren
+„AoE usage: Off“, „Don't pull new enemies with AoE“, Stacheln, Stopp-Markierung und Tötungsregeln sie nicht. Im Kampf:
+Ein Einfaches Finale in der Pull-Vorbereitung erreicht jeden ruhenden Gegner in 15 y. Nächster Schritt: am Code
+klären, ob eine weitere Bedingung Waffenfertigkeiten ausnimmt; sonst das Muster der Einstufung um „Delivers an attack …
+to all nearby enemies“ erweitern. Konzept 03, „Flächen, die Gegner treffen, und Gegner, die noch nicht kämpfen“.
+
+### Irdischer Stern: Vorhersage ohne widerlegenden Fall, Spurzeile ohne Abstand und Bewegung · N
+
+Die Vorhersage `earthly-star-no-pull-after-rule` gilt als erfüllt, solange jede Gegenzeile als nicht abgedeckter Fall
+gelesen werden kann; die Zeile „earthly star went off with an enemy not fighting yet in reach“ trennt die nicht
+abgedeckten Fälle vom Versagen der Regel nur, wenn sie Abstand und Bewegung des Gegners nennt. Im Kampf: Ein Stern, der
+trotz der Regel ein Rudel auf den Heiler zieht, bliebe unbemerkt. Nächster Schritt: am Code prüfen, was die Zeile
+nennt; die Vorhersage so fassen, dass ein Stern mit einem Gegner, der sich vorher mindestens einen GCD lang auf den Rand
+zubewegt hat, sie widerlegt. Konzept 03, „Ein Gegner, der in den liegenden Stern läuft“.
+
+### Konzept 03: Optionen und Falsifikation für eingreifende Regeln · N
+
+Für die Warteregel beim Herankommen, die Regel „stärkster Sofort-GCD vor keinem“, „Vom Spieler“, die Burst-Arznei nur
+im Kampf, die Trankschwelle nach der Vorhersage und die Uhr der Phantom-Angriffe fehlen Optionen mit Nullvariante und
+die Falsifikation, für die Zielart ohne Tank und Heiler, die Gerichtete Parade und die Flächensperre Optionen mit Nullvariante und die Abwägung im Kampf, für die Bewegungssperre
+die Abwägung der gewählten Bauart und eine Vorhersage; für die Landepunktprüfung, den Ort am Boden und die Sperre des Fernangriffs nach einem Sprung fehlt der ganze
+Loop-Ertrag; mehrere Anforderungen haben keinen Messweg. Im Kampf: Eine Regel, deren Alternativen nie
+gerechnet wurden, kann eine bessere übersehen, etwa ob der Nahkämpfer beim Anlauf wartet oder wirft. Nächster Schritt:
+je Regel Optionen, SWOT im Kampf und die drei Hypothesen nachtragen. Konzept 03, „Anforderungen und tragende Annahmen
+(A bis D)“, „Anforderungen und tragende Annahmen (Arzneien)“, „Anforderungen und tragende Annahmen (Zielwahl
+und Flächen)“ und „Anforderungen und tragende Annahmen (Kampferöffnung, Tötungsregeln, Unterbrechen, Sichtlinie,
+Gebiet)“ und „Anforderungen und tragende Annahmen (Limit Break, Weben, Kampf vor dem Laden)“ und „Anforderungen und tragende Annahmen (Bewegungsaktionen)“ und „Anforderungen und tragende Annahmen
+(Bewegungssperre, Zauberbeginn)“.
+
+### Tinktur: Ruf der Rotationen in jeder Burstphase unbelegt · N
+
+Ruft eine Rotation `UseBurstMedicine` nur im Opener, kommt die zweite Tinktur eines High-End-Kampfs nie, und die
+Burst-Uhr bekommt keinen Takt; Phantom Aim und die Phantom-Angriffe gehen dann, sobald sie bereit sind. Nächster
+Schritt: je Rotation den Auslöser im Burst erheben. Konzept 03, „Arzneien: Tinktur, Heiltrank, Äther“, „Im Kampf
+trinken“.
 
 ### Dienste mit Gegnerliste ohne automatischen Start · N
 
@@ -740,7 +806,7 @@ später, alle Jobs“.
 
 Gehaltene Aims können auf den Fall des Ziels fallen und nichts wirken; über 100 % Rate kann das Warten weniger bringen
 als der sofortige Einsatz; ein bereiter kurzer Phantom-Angriff lässt einen langen neben den Burst gehen. Nächster
-Schritt: Loop zur Zählung mit Wirkdauer und zum Urteil je Angriff. Konzept 03, „Phantom Aim“ und „Die Uhr für die
+Schritt: Loop zur Zählung mit Wirkdauer und zum Urteil je Angriff. Konzept 03, „Ein Verstärker, der ihm folgt: Phantom Aim“ und „Die Uhr für die
 Phantom-Angriffe“.
 
 ### Tränke warten auf die Tinktur: Halten, wo der Trank sie nicht kostet, und vor dem absehbaren Tod · N
@@ -777,9 +843,8 @@ Gruppe), Loop. Konzept 03, „Gegner, die keine Fläche treffen darf“.
 ### Previously engaged: Feldoperationen als Instanz mit fremden Kämpfen · N
 
 Zählt eine Feldoperation als Instanz, greift RSR in Kreszentia, Eureka und Bozja Gegner an, die Fremde bekämpfen, und
-trifft sie mit Flächen. Nächster Schritt: am Code klären, ob `BoundByDuty` dort gilt (Schritt 3), dann Loop zur
-Konstruktion „Instanz ohne Feldoperation“. Konzept 03, „Flächen, die Gegner treffen, und Gegner, die noch nicht
-kämpfen“.
+trifft sie mit Flächen. Nächster Schritt: am Code klären, ob `BoundByDuty` dort gilt, dann Loop zur
+Konstruktion „Instanz ohne Feldoperation“. Konzept 03, „Wen RSR angreift: schon im Kampf, Trainingspuppen“.
 
 ### AoE usage: Off – Heilungen mit Schaden gegen Gruppenheilungen in Konzept 07 · N
 
@@ -788,11 +853,17 @@ Gruppenheilungen unter „Off“ zu, Konzept 03 sperrt diese. Nächster Schritt:
 das Wirkgebiet keinen geschützten Gegner einschließt“, beide Konzepte angleichen. Konzept 03, „Flächen, die Gegner
 treffen, und Gegner, die noch nicht kämpfen“; Konzept 07.
 
+### Dragoon: Piercing Talon im Opener für ein Ziel, das vor dem Pull nicht erreichbar ist · N
+
+Ein Ziel, das erst mit dem Pull anwählbar wird, trifft der Dragoon erst nach dem Weg zu Fuß; The Balance führt dafür
+einen Opener mit Piercing Talon. Nächster Schritt: Loop gegen die Lagen, in denen der Sprung am Ende des Countdowns
+das Ziel nicht erreicht. Konzept 03, „Countdown und Notfallslot“.
+
 ### Sprünge der Nahkämpfer: Landeseite am Pull, Wall-to-wall als Option · N
 
 Der Sprung am Ende des Countdowns landet vor dem Boss, und ohne Modul sieht die Landeprüfung keinen Frontalangriff;
 sein Vorschlag Wall-to-wall ist mit seiner Sicherheitsregel verworfen statt als Option ab Werk aus geprüft. Nächster
-Schritt: Loop mit Optionen (0), (a), (b) und dem Preis am Pull. Konzept 03, „Der Sprung zum Ziel am Ende des
+Schritt: Loop mit Optionen (0), (a), (b) und dem Preis am Pull. Konzept 02, „Der Sprung zum Ziel am Ende des
 Countdowns“.
 
 ### Tötungsregel 2: Rücklage kleiner als ein Treffer · N
@@ -803,15 +874,16 @@ mit Bilanz. Konzept 03, „Tötungsregeln: zuerst, gemeinsam, erst danach“.
 
 ### Provozieren in der eigenen FATE: ausgenommen oder für Fremde gesperrt · N
 
-Je nach Lesart provoziert RSR in der eigenen FATE gar nicht (ein Gegner bleibt auf dem Heiler) oder zieht Gegner von
-Fremden auf die Gruppe. Nächster Schritt: am Code klären, welche Lesart gilt (Schritt 3), dann Loop. Konzept 03,
-„Unterbrechen, Betäuben, Provozieren: welcher Gegner“.
+Das Konzept sperrt Gegner auf Fremden auch in der eigenen FATE; nimmt der Code die FATE aus, provoziert RSR dort gar
+nicht (ein Gegner bleibt auf dem Heiler) oder zieht Gegner von Fremden auf die Gruppe. Nächster Schritt: am Code
+prüfen, ob die eigene FATE ausgenommen ist. Konzept 03, „Unterbrechen, Betäuben, Provozieren: welcher Gegner“.
 
 ### Fernangriff des Tanks: ohne Haltung und mit zweitem Tank · N
 
 Ohne Haltung hebt der Fernangriff die Feindschaft kaum und wiederholt sich bis zu 12 GCDs ohne Wirkung, während der
 Heiler geschlagen wird; die Lage mit zwei Tanks ist nicht behandelt. Nächster Schritt: Loop zur Bedingung „eigene
-Haltung“ und zur Option für zwei Tanks. Konzept 03, „Ein Gegner auf einem Nicht-Tank, während Provozieren abklingt“.
+Haltung“ und zur Option für zwei Tanks. Konzept 02, „Ein Gegner auf einem Nicht-Tank, während Herausforderung
+abklingt“.
 
 ### Sichtlinie: Tote, die nur der Strahl verdeckt sieht · N
 
@@ -856,23 +928,11 @@ Gibt die Sperre den Tänzer in Gefahr frei, beendet der Schritt die Improvisatio
 von Improvised Finish (5 bis 10 % der maximalen LP). Nächster Schritt: Loop zur Konstruktion im Konzept. Konzept 03,
 „Bewegungssperre beim Wirken und die KI von BossMod“.
 
-### Bewegungssperre: Gefahr, die weder BossMod noch RSR am eigenen Ort erkennt · N
-
-Bei Sammeln, Verteilen oder einem Stellungswechsel ohne Fläche unter ihm hält die Sperre ihn bis zum Gleitfenster,
-obwohl der bindende Optionstext sagt, sie halte nie in Gefahr. Nächster Schritt: Loop zur Erkennung solcher Mechaniken.
-Konzept 03, „Bewegungssperre beim Wirken und die KI von BossMod“.
-
 ### BossMod-Schnittstellen: fehlende Funktion als ‚BossMod sagt nichts‘ · N
 
 Fehlt einem anderen oder künftigen BossMod eine gelesene Funktion, liefert sie „Grenze 0 s“ oder „kein Ort sicher“:
 Dann beginnt RSR keinen Zauber, oder kein Kanal aus der Liste beginnt. Nächster Schritt: Loop zur Konstruktion im
 Konzept. Konzept 03, „Bewegungssperre beim Wirken und die KI von BossMod“.
-
-### Zauberbeginn vor dem eigenen Gehen: mit Bewegungssperre und Schwelle über dem Median · N
-
-Mit eingeschalteter Bewegungssperre greifen Vorlauf und Pause nicht, und ein Zauber bricht in Gefahr wie ohne Regel;
-der Median als Schwelle lässt rund die Hälfte der erreichbaren Brüche durch. Nächster Schritt: Loop zur Konstruktion im
-Konzept. Konzept 03, „Zauberbeginn vor dem eigenen Gehen: gelernter Vorlauf und Pause“.
 
 ### Tödlicher Zähler: True Walking Dead, Blick nach dem ersten Fehlschlag, Zauber im Fenster, PvP · N
 
@@ -889,6 +949,15 @@ Self-destruct; ob ein vom Spieler abgeschalteter GCD als Ausweg gewählt wird, i
 Sperre, beim Beastmaster 18 s ohne Horn. Nächster Schritt: Loop zu den Konstruktionen im Konzept. Konzept 03,
 „Dynamische Rotation“.
 
+### Dynamische Rotation: Auslösungen des Auswegs und Perfect Balance auswerten · N
+
+Der Ausweg griff vom 21. bis 25.11.2026 16-mal, spätestens nach 5,4 s ohne GCD, über dem Kriterium von höchstens einem
+leeren GCD, sofern keine zentrale Prüfung hielt; welcher Job, welche Prüfung und ob die gewählten GCDs richtig waren,
+ist nicht ausgewertet. Ob Perfect Balance zu den Abläufen gehört, die ein fremder GCD verfälscht, ist ungeprüft. Im
+Kampf: ein leerer GCD mehr je Auslösung oder ein Burst-GCD außerhalb des Fensters; unter Perfect Balance ein Chakra
+nach der falschen Form. Nächster Schritt: jede Zeile „instead of none“ gegen Job, laufende Prüfung und Ablauf
+auswerten, an den Spuren dieser Tage, soweit sie vorliegen, und an jeder neuen. Konzept 03, „Dynamische Rotation“.
+
 ### Bereit, aber nicht genutzt: ‚not asked‘ trennt Nichtfragen und Ablehnung nach CanUse nicht · N
 
 Die Messzeile nennt „not asked“ auch, wenn `CanUse` zusagte und die Rotation die Aktion danach verwarf. Im Kampf: Ein
@@ -899,8 +968,8 @@ taken“ im Loop. Konzept 03, „Bereit, aber nicht genutzt“.
 
 Das Kriterium der Sprungprüfung (Landepunkt oder Weg) ist widersprüchlich; steht der Spieler in einer Fläche, bleibt
 der Sprung hinaus aus; im letzten halben Yalm vor einer Kante gilt jeder Landepunkt als sicher; ein Sprung auf ein Ziel
-ist ungeprüft; der Ort am Boden ohne Kandidaten ist unbestimmt; Rücksprung und fester Sprung fragen zwei verschiedene
-Endpunkte. Im Kampf: ein Treffer statt eines Sprungs, ein Rücksprung über die Kante. Nächster Schritt: Loop zu den
+ist ungeprüft; der Ort am Boden ohne Kandidaten ist unbestimmt; Rücksprung und fester Sprung fragen zwei
+verschiedene Endpunkte; ob vnavmesh das Netz einer Instanz vor dem ersten Sprung fertig hat, ist offen. Im Kampf: ein Treffer statt eines Sprungs, ein Rücksprung über die Kante. Nächster Schritt: Loop zu den
 Konstruktionen im Konzept. Konzept 03, „Bewegungsaktionen: Landepunkt, Bewegungstyp, Zielwahl“.
 
 ### Fernangriff nach einem Sprung: Unmend, Sprung nach vorn ohne Nahkampf, Hell's Ingress · N
@@ -919,14 +988,13 @@ Laden des Plugins. Nächster Schritt: Loop, dann Code in Schritt 3. Konzept 03, 
 ### Pausen: Abgrenzung allein, Schwelle nach Raidbuffs und Restkampf, Echtzeit, Burst-Aktionen mit dem Verstärker · N
 
 Wer „allein“ ist, steht dreimal verschieden (gebaut: Trust und Duty Support als Gruppe); in der Gruppe gilt die feste
-Grenze „ein GCD“ statt der Rechnung über Raidbuffs und Restkampf; `HoldCostsUse` zählt über eine Pause womöglich in
-Kampfzeit statt Echtzeit; allein warten die gebundenen Burst-Aktionen nicht mit. Im Kampf: ein Verstärker in der Pause,
+Grenze „ein GCD“ statt der Rechnung über Raidbuffs und Restkampf; `HoldCostsUse` zählt über eine Pause womöglich in Kampfzeit statt Echtzeit, und ob `GetCorrectedTTK` die Pause enthält, ist offen; allein warten die gebundenen Burst-Aktionen nicht mit. Im Kampf: ein Verstärker in der Pause,
 wo Halten gewinnt, oder gehalten, wo es ein Fenster kostet. Nächster Schritt: Loop zu den Konstruktionen, Modell mit
 zwei eigenen Verstärkern. Konzept 03, „K1, erster Schritt – Grundlagen“.
 
 ### Kampfende: Rücklage an das Fenster ihrer Rotation, Ladungen zwischen zwei Rudeln · N
 
-K2 gibt eine Ladung nach der Burst-Uhr frei, die Rotationen binden sie an ihren eigenen Verstärker; ob Ladungen auf dem
+K2 gibt eine Ladung nach der Uhr des eigenen Bursts frei (ob `TinctureClock` dieselbe ist wie `BurstClock`, ist offen), die Rotationen binden sie an ihren eigenen Verstärker; ob Ladungen auf dem
 Weg zwischen zwei Rudeln überlaufen, ist ungemessen. Im Kampf: höchstens der Aufschlag eines Verstärkers auf einen
 Einsatz vor dem Tod des Bosses. Nächster Schritt: Loop zur Konstruktion, Messung am Mitschnitt. Konzept 03, „K2 –
 Kampfende: Grundlagen“.
@@ -935,8 +1003,7 @@ Kampfende: Grundlagen“.
 
 Ohne Gegner im Kampf tauscht Transpose nach 2,5 s Astral Fire III und Astral Soul gegen ein einzelnes Umbral Ice, gegen
 The Balance („resume your rotation … even in Astral Fire“). Im Kampf: eine Pause von wenigen Sekunden kostet die
-laufende Feuerphase. Ort: `BLM_Reborn`, `TryDowntimeMaintenance`. Nächster Schritt: Schwelle aus den GCDs, Loop.
-Konzept 03, „F · Über den Augenblick hinaus: Wechselwirkungen, Fenster, Pausen“, K6.
+laufende Feuerphase. Ort: `BLM_Reborn`, `TryDowntimeMaintenance`. Nächster Schritt: Schwelle aus den GCDs, Loop. Konzept 01, „BLM“, „Pause zwischen zwei Rudeln (Stufe 6)“.
 
 ### Holy: Schwelle nach Stufe und K5 unter Stufe 72 · N
 
@@ -948,7 +1015,35 @@ zur Schwelle nach dem Potenzvergleich. Konzepte 03, K5, und 14, Holy.
 
 Ob ein Zaubernder seinen begrenzten Sofortzauber kurz vor einer Bewegung im Stehen verbraucht und dann einen GCD
 verliert, ist bei keinem Job gemessen; die Zählung vom 19.11.2026 belegte nichts. Nächster Schritt: Spurzeile als
-Messmittel, dann je Job die Regel gegen den gemessenen Schaden. Konzept 03, K4.
+Messmittel, dann je Job die Regel gegen den gemessenen Schaden. Konzept 03, „K4 – Bewegung: Sofortzauber für eine vorhergesagte Bewegung aufheben“.
+
+### F: Leser von Pause und Kampfende neu zählen · N
+
+Konzept 03 nennt für den 19.11.2026 zwei Zählungen: als Leser der vorhergesagten Pause die Kanäle, Blaumagier,
+Maschinist und Schnitter, in der Tabelle nur den Maschinisten; als Leser des Kampfendes in K2 zehn Jobs, in der Tabelle
+sechs. Im Kampf: Eine Rotation ohne Pausen- oder Kampfendregel bleibt unbemerkt, solange die Zählung sie als Leser
+führt. Nächster Schritt: Zählung am Code in Schritt 3, dann eine Stelle. Konzept 03, „Gemessen, welche Rotation welches
+Signal liest“.
+
+### F: gemeinsame Haltefragen eines Frames im Modell prüfen · N
+
+Die gebauten Haltefragen (Verstärker vor der Pause, Ladungen vor dem Tod, Ladungen für ein Fenster) entscheiden
+einzeln. Im Kampf: Halten des Verstärkers und Sparen der Leiste für dasselbe Fenster, jede für sich richtig, zusammen zu
+spät. Nächster Schritt: `burst_downtime_model.py` mit Verstärker und Leiste im selben Fenster, einzeln gegen gemeinsam.
+Konzept 03, „Bauart: Plan, Vorrangliste oder beides“.
+
+### K6: in der Pause auf die Rückkehr vorbereiten · N
+
+Keine Rotation nutzt eine vorhergesagte Pause, um auf die Rückkehr vorzubereiten (Vorbild BossMod: der Mönch mit Form
+und Perfect Balance). Im Kampf: Nach der Pause beginnt der Job mit dem Aufbau, statt mit dem Ergebnis. Nächster Schritt:
+je Job die Vorbereitungen erheben, die über eine Pause tragen, Loop. Konzept 03, „K6 – Aufbauende Abläufe je Job“.
+
+### K6: Ladungen im Fenster der Gruppe ohne eigenen Buff je Job · N
+
+Die Rotationen außer dem Maschinisten binden ihre Ladungen an den eigenen Verstärker; ob sie zusätzlich ein Fenster der
+Gruppe ohne eigenen Buff nutzen sollen, ist nicht geprüft. Im Kampf: eine Ladung, die neben einem Raidbuff der Gruppe
+fällt oder auf ihn wartet. Nächster Schritt: je Job Ladungen und Abklingzeiten gegen `DamageWindowOpen`, Loop. Konzept 03,
+„K3 – Fenster der Gruppe am Spiel messen“.
 
 ### K3: Warten auf die Gruppe nach Überlagerung nachmessen, Liste des Schnitters · N
 
@@ -1372,8 +1467,9 @@ Konzept 13, „Flächenanzeige: eine richtige Anzeige je Wirken (Spiel, BossMod,
 Ein Raidwide, der nie in die Flächenliste kommt (Option aus, Gruppe unter vier, Kreszentia allein), gilt bei jedem Wirken
 als ausweichbar; Limit Break, langer Kanal und Zauberbeginn warten jedes Mal bis nach dem Treffer.
 Ort: `CastingEnemies`, `FirstDodgeableWithin`, `CertainDodgeableWithin`.
-Nächster Schritt: die Formprüfung „erreicht jedes lebende Mitglied“ auch für ungelistete Casts; Code in Schritt 3.
-Konzept 13, „Was nur ein Schritt vermeidet, liest jeden wirkenden Gegner, gelistet oder nicht“.
+Nächster Schritt: die Formprüfung „erreicht jedes lebende Mitglied“ auch für ungelistete Casts.
+Konzept 13, „Was nur ein Schritt vermeidet, liest jeden wirkenden Gegner, gelistet oder nicht“; Konzept 03, „Limit
+Break allein“, „Ausweichen in der Sperre (Tank, Heiler)“.
 
 ### Tankbuster-Serie: Fenster am GCD des Beobachters · N
 
@@ -1887,6 +1983,21 @@ nebeneinander braucht: neuer interner Name mit Übernahme des Ordners, angezeigt
 
 ## Warten auf Daten oder Fremde
 
+### Bereit, aber nicht genutzt: Schachmatt vor dem Ende der Gruppe des Vorjobs · N
+
+Am 15.11.2026 kam Schachmatt an der Puppe nach dem Wechsel vom Dunkelritter 3,5 s, bevor seine Abklinggruppe 16
+(Salzige Erde) endete; die Ursache des späten ersten Bursts, die Gruppe des Vorjobs, erklärt das nicht. Im Kampf:
+keiner, solange es nur die Erklärung betrifft; stimmt sie für Schachmatt nicht, ist eine andere Sperre des Bursts
+unentdeckt. Auflösung: eine Puppensitzung mit Wechsel auf den Maschinisten nach einem Job, der Gruppe 16 nutzt, mit
+Messzeile. Konzept 03, „Bereit, aber nicht genutzt“.
+
+### Status mit `LockActions`: Träger von Fey Union, Aktionen unter Unlimited, Earthen Accord, Resonant · N
+
+Trüge der Gelehrte Fey Union (1222) selbst, stünde RSR, solange die Verbindung läuft, und der Heiler heilte nicht; unter
+Unlimited, Earthen Accord und Resonant ist unbelegt, ob das Spiel Aktionen annimmt, die RSR dann zurückhält. Auflösung:
+ein Mitschnitt mit Aetherpact (Zeile 26, Status 1222 und sein Ziel) und mit einem der drei Status. Konzept 03, „Status,
+die die eigenen Aktionen sperren“.
+
 - **Lumina: `ExtractText` veraltet** (A971). *Im Kampf:* nichts; der Build bricht an jeder Stelle, die `ExtractText` ruft, sobald Dalamud die
   Lumina-Fassung ab 88c106d (24.11.2026) liefert, und ohne Build kein Plugin. *Auflösung:* mit dieser Dalamud-Fassung
   auf `ToString()` umstellen, im selben Build gegen eine Stichprobe von Texten mit Makros geprüft. *Konzept:* 24.
@@ -1900,7 +2011,7 @@ nebeneinander braucht: neuer interner Name mit Übernahme des Ordners, angezeigt
   setzt ihr Ziel auf keines, der Kampf endet, RSR greift nicht wieder an, bis er selbst anschlägt. *Ort:* Zielwahl an
   Puppen (`ObjectHelper.IsAttackable`), nach seinem Ziel. *Auflösung:* sein nächster Puppen-Upload mit einem
   Build ab a45c8cc8e: Nach einem Fallenlassen kommt die nächste Aktion des Spielers auf die Puppe binnen eines GCD.
-  *Konzept:* 03 („Welche Puppe dein Kampf ist“).
+  *Konzept:* 03 („Wen RSR angreift: schon im Kampf, Trainingspuppen“, „Die Puppe lässt dich fallen“).
 
 - **Rotation jedes Jobs: Synergien und Kaskaden innerhalb des Jobs** (sein Auftrag vom 19.11.2026: „danach die
   rotationen jedes jobs auf verbesserungspotential prüfen. innerhalb des jobs durch auswertung der eigenschaften der

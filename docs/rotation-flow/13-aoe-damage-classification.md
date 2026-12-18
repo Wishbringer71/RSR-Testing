@@ -196,12 +196,12 @@ Tengentsu, Third Eye). Gemessen wird ein Flag an den Pfaden, die es öffnet (CLA
   Trefferkreis, bleibt unberührt (A731). Ein Ring mit Kegelwinkel im Omen zählt als Kegel ohne Innenkreis, ein Ring
   ohne Innenradius im Omen als Kreis.
 
-**Mehrteilige Angriffe: die gleichnamigen Treffer zählen mit** (A765). Manche Gegner wirken eine Aktion und treffen
-mit einer zweiten, gleichnamigen Aktion ohne Wirkzeit, die das Blatt direkt daneben führt. Ihre Form kann eine andere
-sein. Pilgerpfad, 12.11.2026, 20:13: Der Wallfahrt-Cama wirkt „Tritt und Schwanz“ (#43132, Art 12, Linie 8 × 3 Yalm
-nach vorn, Wirkzeit 3,0 s laut Blatt). Getroffen hat #43131, gleichnamig, Art 13, Kegel 10 Yalm, ohne Omen. Der Treffer machte 262 % der
-maximalen LP aus, und der Weißmagier starb. RSR las nur die Linie, schrieb „area hit reaches you False“ und ließ ihn
-weiterwirken; die Sperre zum Ausweichen griff nicht.
+**Mehrteilige Angriffe: die gleichnamigen Treffer zählen mit** (A765). Manche Gegner wirken eine Aktion und treffen mit
+einer zweiten, gleichnamigen Aktion ohne Wirkzeit, die das Blatt direkt daneben führt. Ihre Form kann eine andere sein.
+Pilgers Pfad, 12.11.2026, 20:13: Der Wallfahrt-Cama wirkt „Tritt und Schwanz“ (#43132, Art 12, Linie 8 × 3 Yalm nach
+vorn, Wirkzeit 3,0 s laut Blatt). Getroffen hat #43131, gleichnamig, Art 13, Kegel 10 Yalm, ohne Omen. Der Treffer
+machte 262 % der maximalen LP aus, und der Weißmagier starb. RSR las nur die Linie, schrieb „area hit reaches you False“
+und ließ ihn weiterwirken; die Sperre zum Ausweichen griff nicht.
 - *Jetzt:* Erreicht die Form der gewirkten Aktion ein Mitglied nicht, fragt `AreaCastReaches` die Formen der
   gleichnamigen Zeilen ohne Wirkzeit und mit Effektreichweite, die im Blatt lückenlos an sie anschließen. Ein Kegel
   ohne Winkel im Omen zählt dort wie überall als Kreis („Wen die Form erreicht, aus den Spieldaten“). Eine Zeile ohne Effektreichweite zählt nicht: Für sich
@@ -467,14 +467,15 @@ dem man nicht hinsehen darf).
     Voreinstellung dorthin (Konzept 03, „Tödlicher Zähler: BossMod führt dich zur Heilung“). Den Blick selbst verhindert
     nur das Nicht-Hinsehen.
 
-**Nicht in einen Blick drehen** (A770, alle Jobs; seine Vorgabe, 13.11.2026: „Die Rsr Funktion soll wirken, wenn bmr
-nicht aktiv ist oder selbst Fehlern bei der Beachtung hat“). Die Regel liest BossModReborn zur Laufzeit nicht. Sie
-wirkt mit ihm, ohne ihn und dort, wo er einen Blick nicht kennt; die Liste aus seinen Modulen ist nur eine Datenquelle
-neben Blatt und Name. Pilgerpfad, 12.11.2026: Für die gerufenen Gegner hat BossModReborn kein Modul. Der einzige Blick
-war „Tödlicher Blick“ des Gerufenen Destrudo (#44355, 9 Wirken, Kennzeichen 25). Er traf zweimal einen Spieler mit
-Verhängnis und blieb 14-mal ohne Wirkung. „Starren“ (#44354), „Honigsüße Front/Linke/Rechte“ (#44356 bis #44358, Kegel
-30 Yalm) und „Vielsagender Glanz“ (#44783, Kreis 6 Yalm) sind Flächen mit Omen, keine Blicke (A773). Solange ein Gegner einen Blick wirkt, der den Spieler erreicht, wählt
-eine Aktion, die zum Ziel dreht (`NeedToFaceTarget`, Reichweite nicht 0), kein Ziel, zu dem sich der Spieler in den Blick
+**Nicht in einen Blick drehen** (A770, alle Jobs; seine Vorgabe, 13.11.2026:
+„Die Rsr Funktion soll wirken, wenn bmr nicht aktiv ist oder selbst Fehlern bei der Beachtung hat“). Die Regel liest
+BossModReborn zur Laufzeit nicht. Sie wirkt mit ihm, ohne ihn und dort, wo er einen Blick nicht kennt; die Liste aus
+seinen Modulen ist nur eine Datenquelle neben Blatt und Name. Pilgers Pfad, 12.11.2026: Für die gerufenen Gegner hat
+BossModReborn kein Modul. Der einzige Blick war „Tödlicher Blick“ des Gerufenen Destrudo (#44355, 9 Wirken, Kennzeichen
+25). Er traf zweimal einen Spieler mit Verhängnis und blieb 14-mal ohne Wirkung. „Starren“ (#44354),
+„Honigsüße Front/Linke/Rechte“ (#44356 bis #44358, Kegel 30 Yalm) und „Vielsagender Glanz“ (#44783, Kreis 6 Yalm) sind
+Flächen mit Omen, keine Blicke (A773). Solange ein Gegner einen Blick wirkt, der den Spieler erreicht, wählt eine
+Aktion, die zum Ziel dreht (`NeedToFaceTarget`, Reichweite nicht 0), kein Ziel, zu dem sich der Spieler in den Blick
 drehen müsste. Nahkampfaktionen tragen im Blatt die Reichweite −1 (True Thrust, Heavy Swing, Fast Blade, Bootshine und
 weitere, xivapi 14.11.2026); 0 heißt „um sich selbst“. Grund (Fall A789): Mit „über 0“ fiel jede
 Nahkampf-Waffenfertigkeit aus der Regel: keine Sperre, kein Ersatz der Drehung beim Auslösen. Ein Nahkämpfer auf Angra
@@ -726,7 +727,7 @@ Mainyu wurde von jedem GCD zurück ins Auge gedreht. BossModReborn nimmt nur 0 a
     - *Bestätigt oder unbelegt* (sonst, auch ohne andere Getroffene): RSR dreht für diesen Blick nicht mehr und wählt
       keine Richtung, hält aber Aktionen über das ganze Wirken zurück, die genau ins Auge drehen würden, wie A770. Die
       Sperre dreht nicht selbst; sie nimmt nur Ziele aus der Wahl. Ohne andere Getroffene lässt RSR den Blick nicht ganz
-      los (A791): Allein oder zu viert im Pilgerpfad (Pakete mit 2 bis 3 Zielen, gemessen am 12.11.2026) hätte ein
+      los (A791): Allein oder zu viert in Pilgers Pfad (Pakete mit 2 bis 3 Zielen, gemessen am 12.11.2026) hätte ein
       einziger Treffer sonst jeden weiteren Angriff auf Destrudo ins Auge gedreht.
     - *Zweiter Treffer:* Trifft der Blick den Spieler, während nur noch die Sperre gilt, lässt RSR ihn ganz los. Das deckt
       einen in Wahrheit umgekehrten Blick, bei dem die Sperre gerade die Ziele zum Auge hin ausnimmt. Ein falsches Modell
@@ -892,11 +893,11 @@ Mainyu wurde von jedem GCD zurück ins Auge gedreht. BossModReborn nimmt nur 0 a
     diesen einen Kampf.
   - *Gegenthese 3 (ausgeliefert, und nichts ändert sich):* Kefkas Statuen, Distortion und Owain sieht RSR nicht. Dort
     tut RSR nichts, wie ohne die Regel, und der Spieler oder BossModReborn dreht.
-  - *Gegenthese 5 (das Kennzeichen sagt die Richtung nicht):* Von den 230 Zeilen mit `VFX` 25 stehen 60 in BossModReborns
-    Listen; darunter ist eine umgekehrt (#27369). Die übrigen 170 zählen als normaler Blick. Ist einer davon umgekehrt,
-    dreht RSR vom Auge weg, das man ansehen muss. So hält es BossModReborns Automatik ohne Modul auch. *Preis:* ein
-    Treffer je Blick und Laden, dann nur noch die Sperre. Nur zu sperren statt zu drehen, nähme den Schutz bei den Blicken, für
-    die es gebaut ist: Destrudo im Pilgerpfad (#44355) steht in keiner Liste.
+  - *Gegenthese 5 (das Kennzeichen sagt die Richtung nicht):* Von den 230 Zeilen mit `VFX` 25 stehen 60 in
+    BossModReborns Listen; darunter ist eine umgekehrt (#27369). Die übrigen 170 zählen als normaler Blick. Ist einer
+    davon umgekehrt, dreht RSR vom Auge weg, das man ansehen muss. So hält es BossModReborns Automatik ohne Modul auch.
+    *Preis:* ein Treffer je Blick und Laden, dann nur noch die Sperre. Nur zu sperren statt zu drehen, nähme den Schutz
+    bei den Blicken, für die es gebaut ist: Destrudo in Pilgers Pfad (#44355) steht in keiner Liste.
   - *Gegenthese 4 (falsche Zuordnung des Namens):* Ein Gegner mit dem Namen aus dem Statustext muss nicht das Auge
     sein, wenn mehrere so heißen. Gewählt wird der nächste. Bei Nymeia gibt es eine.
   - *Im Kampf:*
@@ -995,17 +996,16 @@ und an seinen Mitschnitten; im Spiel ist kein Teil der Blickwache beobachtet.
     ist – an der Stelle, die den Kampfbeginn und das Kampfende jedes Bild misst (`ActionUpdater`). Räumte nur die
     Blickwache selbst ab, wenn sie läuft, läse nach einem Wipe – RSR schaltet sich dann ab – beim nächsten Versuch der
     erste schädliche Status von Euphrosynes Althyk die offene Anmeldung von „Attraction Reversed“ als Fehlschlag. Was gelernt ist, bleibt bis zum nächsten Laden.
-  - *Grenze:* Damit kostet ein falsches Modell je Blick höchstens zwei Treffer je Laden von RSR, für jede Herkunft; mehr nur
-    unter *Bekannte Grenzen*. Ein Treffer
-    bei falschem Sinn (in Wahrheit umgekehrt) kostet in der Sperre höchstens den zweiten: Der Sinn
-    ist nur bei BossModReborns Liste belegt, beim Kennzeichen und beim Namen nicht; die Sperre bleibt trotzdem, weil ohne
-    sie allein im Pilgerpfad jeder Angriff ins Auge drehte (A791, H1). Gelernt wird je Blick, nicht je Gebiet: Der
-    Pilgerpfad wechselt alle zehn Ebenen das Gebiet und zahlte den Fehlschlag sonst in jedem neu. Und je Zeile des
-    Wirkens, nicht je Name: „Tödlicher Blick“ tragen Angra Mainyu (#3281, #3499), die Ahriman des
-    Crucible (#48152, #48153) und Destrudo (#44355). Zwei Wellen im Crucible hätten unter dem Namen auch Destrudo im
-    Pilgerpfad losgelassen, dessen Modell nie fehlschlug, und das Spiel hätte dort jeden Angriff ins Auge gedreht. Den
-    Zwilling eines Helfers (gleicher Name) beurteilt dasselbe Paket; jeder zugehörige angemeldete Blick lernt unter seiner
-    eigenen Zeile.
+  - *Grenze:* Damit kostet ein falsches Modell je Blick höchstens zwei Treffer je Laden von RSR, für jede Herkunft; mehr
+    nur unter *Bekannte Grenzen*. Ein Treffer bei falschem Sinn (in Wahrheit umgekehrt) kostet in der Sperre höchstens
+    den zweiten: Der Sinn ist nur bei BossModReborns Liste belegt, beim Kennzeichen und beim Namen nicht; die Sperre
+    bleibt trotzdem, weil ohne sie allein in Pilgers Pfad jeder Angriff ins Auge drehte (A791, H1). Gelernt wird je
+    Blick, nicht je Gebiet: Pilgers Pfad wechselt alle zehn Ebenen das Gebiet und zahlte den Fehlschlag sonst in jedem
+    neu. Und je Zeile des Wirkens, nicht je Name: „Tödlicher Blick“ tragen Angra Mainyu (#3281, #3499), die Ahriman des
+    Crucible (#48152, #48153) und Destrudo (#44355). Zwei Wellen im Crucible hätten unter dem Namen auch Destrudo in
+    Pilgers Pfad losgelassen, dessen Modell nie fehlschlug, und das Spiel hätte dort jeden Angriff ins Auge gedreht. Den
+    Zwilling eines Helfers (gleicher Name) beurteilt dasselbe Paket; jeder zugehörige angemeldete Blick lernt unter
+    seiner eigenen Zeile.
   - *Ein Blick, der nur noch sperrt,* bekommt keine eigene Drehung. Dreht RSR für einen anderen Blick, meidet die gewählte
     Richtung auch ihn: Stimmt sein Modell, schützt das; stimmt es nicht, kostet es den zweiten Treffer, nach dem RSR ihn
     ganz lässt.
@@ -1051,7 +1051,7 @@ und an seinen Mitschnitten; im Spiel ist kein Teil der Blickwache beobachtet.
 | T4 | Die Drehung über `AutoFaceTargetPosition` sieht der Server sofort | unbelegt | Angra Mainyu | `gaze-3499-avoided` |
 | T5 | Jede ausgeführte Aktion läuft durch `UseActionLocation` | Code, Schluss | jede Aktion aus der Warteschlange | – (offen) |
 | T6 | Das Auge liegt am Wirkenden, außer bei Bodenzielen | Paketort (Zeile 263) = Wirkender | jeder Blick | `gaze-3499-landed-model` |
-| T7 | Ein nicht gelisteter Blick mit `VFX` 25 ist normal | von 60 gelisteten: 57 normal, 1 umgekehrt, 2 unsicher (14.11.2026) | Pilgerpfad, Destrudo | `gaze-no-hit-after-turn` |
+| T7 | Ein nicht gelisteter Blick mit `VFX` 25 ist normal | von 60 gelisteten: 57 normal, 1 umgekehrt, 2 unsicher (14.11.2026) | Pilgers Pfad, Destrudo | `gaze-no-hit-after-turn` |
 | T8 | Das Auge eines Markers ist der Wirkende, dessen Wirken mit ihm endet | unbelegt, kein Mitschnitt | Windurst | – (offen) |
 | T9 | Der Fehlschlag steht im Paket des Blicks | gemessen an #3499 | jeder Blick | `gaze-no-hit-after-turn` |
 
@@ -2120,33 +2120,33 @@ Eine Barriere verfälscht nichts: Die Schadenszahl des Spiels enthält, was sie 
 nichts.
 
 **Ohne Stufensynchronisation: nicht abgelegt** (A452, A466; `DataCenter.OutOfContentSync`). Steht der Spieler über der
-Stufe, auf die der Inhalt synchronisiert (`DataCenter.AboveContentLevel`: `PlayerSyncedLevel` gegen `ClassJobLevelSync` der
-`ContentFinderCondition` des Gebiets, gelesen mit `TerritoryInfo` beim Gebietswechsel; nennt das Gebiet keine, die,
-die es nennt – Konzept 03, „Inhalt eines Gebiets"), zeigt jeder Treffer weniger als im synchronisierten
-Lauf – wie viel, hängt vom Abstand der Stufen ab und ist nicht gemessen. Abgelegt, bewertete er eine noch unbewertete
-Aktion zu klein, und im nächsten synchronisierten Lauf sparte die Größenregel die Minderung oder der Plan das Bündel.
-Deshalb legt keiner der drei Speicher, die eine Größe lernen, eine solche Messung ab: Tankbuster-Tabelle
-(„not stored, above the level the content syncs to"), Flächentabelle samt der Bewertung mit 0 (A366) und der DoT-Speicher
-(Konzept 08). Ein Inhalt ohne Synchronisationsstufe – die offene Welt – gilt als synchron, wie bisher. Ebenso die
-Tiefen Gewölbe: Ihre `ContentFinderCondition` führt keine Synchronisationsstufe (`ClassJobLevelSync` 0 für Palast der
-Toten, Himmelssäule, Eureka Orthos und Pilgers Pfad, xivapi 06.11.2026), also lernt RSR dort – die Flächentabelle
-führt Valfodr aus dem Pilgerpfad („Die Tankbuster-Tabelle“, *Was gemessen wird*). Ob die Ausrüstungsstärke, die das Gewölbe selbst führt, die Treffer
-verschiebt, ist nicht gemessen; wenn ja, in beide Richtungen. Wurde eine Aktion nur mit starker gemessen und trifft sie
-später einen Speicherstand mit schwächerer, zeigt RSR einen zu kleinen Wert, und weil er in der laufenden Version auch
-einsparend gilt, ist das die gefährliche Richtung (Abschnitt „Maßstab: wofür ein gelernter Wert gelesen wird“);
-umgekehrt eine Überschätzung, die sichere. Dieselbe Richtung hat außerhalb der Gewölbe eine Ausrüstung unter der
-Gegenstandsstufengrenze des Inhalts; wie groß der Unterschied dort ist, ist unbelegt. *Offen, mit Preis* (TODO, „Tiefe
-Gewölbe: Messung mit starker Ausrüstung einsparend gelesen“): Konstruktion: Messungen aus den Tiefen Gewölben nur
-schützend lesen, einsparend als unbewertet; Preis: Dort lässt weder die Größenregel noch der Tankbuster-Plan Schutz aus,
-jeder gelistete Cast kostet seine Minderung. Nicht abgelegt wird eine Messung
-in einer Gruppe ohne Beschränkung bei gleicher Stufe: Dort fehlt die Gegenstandsstufengrenze, und jeder Treffer fällt
-ebenso kleiner aus. Erkannt wird sie an der Inhaltssuche (`DataCenter.InUnrestrictedParty`, A466):
+Stufe, auf die der Inhalt synchronisiert (`DataCenter.AboveContentLevel`: `PlayerSyncedLevel` gegen `ClassJobLevelSync`
+der `ContentFinderCondition` des Gebiets, gelesen mit `TerritoryInfo` beim Gebietswechsel; nennt das Gebiet keine, die,
+die es nennt – Konzept 03, „Inhalt eines Gebiets"), zeigt jeder Treffer weniger als im synchronisierten Lauf – wie viel,
+hängt vom Abstand der Stufen ab und ist nicht gemessen. Abgelegt, bewertete er eine noch unbewertete Aktion zu klein,
+und im nächsten synchronisierten Lauf sparte die Größenregel die Minderung oder der Plan das Bündel. Deshalb legt keiner
+der drei Speicher, die eine Größe lernen, eine solche Messung ab: Tankbuster-Tabelle
+(„not stored, above the level the content syncs to"), Flächentabelle samt der Bewertung mit 0 (A366) und der
+DoT-Speicher (Konzept 08). Ein Inhalt ohne Synchronisationsstufe – die offene Welt – gilt als synchron, wie bisher.
+Ebenso die Tiefen Gewölbe: Ihre `ContentFinderCondition` führt keine Synchronisationsstufe (`ClassJobLevelSync` 0 für
+Palast der Toten, Himmelssäule, Eureka Orthos und Pilgers Pfad, xivapi 06.11.2026), also lernt RSR dort – die
+Flächentabelle führt Valfodr aus Pilgers Pfad („Die Tankbuster-Tabelle“, *Was gemessen wird*). Ob die Ausrüstungsstärke,
+die das Gewölbe selbst führt, die Treffer verschiebt, ist nicht gemessen; wenn ja, in beide Richtungen. Wurde eine
+Aktion nur mit starker gemessen und trifft sie später einen Speicherstand mit schwächerer, zeigt RSR einen zu kleinen
+Wert, und weil er in der laufenden Version auch einsparend gilt, ist das die gefährliche Richtung (Abschnitt
+„Maßstab: wofür ein gelernter Wert gelesen wird“); umgekehrt eine Überschätzung, die sichere. Dieselbe Richtung hat
+außerhalb der Gewölbe eine Ausrüstung unter der Gegenstandsstufengrenze des Inhalts; wie groß der Unterschied dort ist,
+ist unbelegt. *Offen, mit Preis* (TODO, „Tiefe Gewölbe: Messung mit starker Ausrüstung einsparend gelesen“):
+Konstruktion: Messungen aus den Tiefen Gewölben nur schützend lesen, einsparend als unbewertet; Preis: Dort lässt weder
+die Größenregel noch der Tankbuster-Plan Schutz aus, jeder gelistete Cast kostet seine Minderung. Nicht abgelegt wird
+eine Messung in einer Gruppe ohne Beschränkung bei gleicher Stufe: Dort fehlt die Gegenstandsstufengrenze, und jeder
+Treffer fällt ebenso kleiner aus. Erkannt wird sie an der Inhaltssuche (`DataCenter.InUnrestrictedParty`, A466):
 `ContentsFinderQueueInfo.PoppedContentIsUnrestrictedParty` beschreibt den zuletzt aus der Warteschlange gekommenen
-Inhalt, `PoppedQueueEntry` nennt ihn (`ContentsType.Regular` mit der Zeile der `ContentFinderCondition`); nur wenn
-das die `ContentFinderCondition` des laufenden Gebiets ist, gilt das Merkmal für ihn. Ein Gebiet ohne eigene Zeile –
-die offene Welt – oder ein anderer Inhalt als der zuletzt gekommene lassen das Lernen an. Die Felder sind durch
-Reverse Engineering gewonnen (FFXIVClientStructs, Werkzeugquelle); falsch gelesen, schaltete ein Merkmal das Lernen
-nur für diesen einen Inhalt ab, und jede nicht abgelegte Messung steht mit ihrem Grund im Protokoll.
+Inhalt, `PoppedQueueEntry` nennt ihn (`ContentsType.Regular` mit der Zeile der `ContentFinderCondition`); nur wenn das
+die `ContentFinderCondition` des laufenden Gebiets ist, gilt das Merkmal für ihn. Ein Gebiet ohne eigene Zeile – die
+offene Welt – oder ein anderer Inhalt als der zuletzt gekommene lassen das Lernen an. Die Felder sind durch Reverse
+Engineering gewonnen (FFXIVClientStructs, Werkzeugquelle); falsch gelesen, schaltete ein Merkmal das Lernen nur für
+diesen einen Inhalt ab, und jede nicht abgelegte Messung steht mit ihrem Grund im Protokoll.
 
 Herausgerechnet werden dagegen eine Minderung je Schadensart auf dem Getroffenen (Dark Mind: physisch 10 %, magisch
 20 %; `MitigationFactor` über `SelfAgainst`) und eine Erhöhung der maximalen LP, die beim Treffer steht (Kampfrausch,

@@ -1454,6 +1454,158 @@
       "kind": "action",
       "source": "game data, xivapi v2 Action 16480 language=de, 2026-11-21",
       "note": "Dragoon, leap onto the target (A960)."
+    },
+    {
+      "de": "Makrokosmos",
+      "en": "Macrocosmos",
+      "identifier": "MacrocosmosPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 25874 language=de, 2026-12-18",
+      "note": "Astrologian, damage to all nearby enemies and stored healing for the party (Konzept 03, \"Flächen, die Gegner treffen, und Gegner, die noch nicht kämpfen\")."
+    },
+    {
+      "de": "König der Kronen",
+      "en": "Lord of Crowns",
+      "identifier": "LordOfCrownsPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 7444 language=de, 2026-12-18",
+      "note": "Astrologian card, damage to all nearby enemies."
+    },
+    {
+      "de": "Stellare Detonation",
+      "en": "Stellar Detonation",
+      "identifier": "StellarDetonationPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 8324 language=de, 2026-12-18",
+      "note": "Astrologian, detonates the placed Earthly Star."
+    },
+    {
+      "de": "Irdischer Stern",
+      "en": "Earthly Star",
+      "identifier": "EarthlyStarPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 7439 language=de, 2026-12-18",
+      "note": "Astrologian, ground-placed star that heals the party and damages enemies when it explodes."
+    },
+    {
+      "de": "Kahlrodung",
+      "en": "Overpower",
+      "identifier": "OverpowerPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 41 language=de, 2026-12-18",
+      "note": "Warrior, area attack around you."
+    },
+    {
+      "de": "Eklipse",
+      "en": "Total Eclipse",
+      "identifier": "TotalEclipsePvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 7381 language=de, 2026-12-18",
+      "note": "Paladin, area attack around you."
+    },
+    {
+      "de": "Wildfeuer",
+      "en": "Wildfire",
+      "identifier": "WildfirePvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 2878 language=de, 2026-12-18",
+      "note": "Machinist, damage bomb on the target."
+    },
+    {
+      "de": "Geistesgegenwart",
+      "en": "Presence of Mind",
+      "identifier": "PresenceOfMindPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 136 language=de, 2026-12-18",
+      "note": "White Mage, 20 % haste."
+    },
+    {
+      "de": "Arkaner Kreis",
+      "en": "Arcane Circle",
+      "identifier": "ArcaneCirclePvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 24405 language=de, 2026-12-18",
+      "note": "Reaper, party damage buff."
+    },
+    {
+      "de": "Brandschuss",
+      "en": "Blazing Shot",
+      "identifier": "BlazingShotPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 36978 language=de, 2026-12-18",
+      "note": "Machinist, 1.5 s weaponskill under Hypercharge."
+    },
+    {
+      "de": "Bruderschaft",
+      "en": "Brotherhood",
+      "identifier": "BrotherhoodPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 7396 language=de, 2026-12-18",
+      "note": "Monk, party buff, 120 s."
+    },
+    {
+      "de": "Ikishoten",
+      "en": "Ikishoten",
+      "identifier": "IkishotenPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 16482 language=de, 2026-12-18",
+      "note": "Samurai, 120 s ability."
+    },
+    {
+      "de": "Sperrfeuer",
+      "en": "Barrage",
+      "identifier": "BarragePvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 107 language=de, 2026-12-18",
+      "note": "Bard, 120 s ability."
+    },
+    {
+      "de": "Ruinator",
+      "en": "Primal Ruination",
+      "identifier": "PrimalRuinationPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 36925 language=de, 2026-12-18",
+      "note": "Warrior, follow-up of Primal Rend."
+    },
+    {
+      "de": "Sol-Bahamut-Beschwörung",
+      "en": "Summon Solar Bahamut",
+      "identifier": "SummonSolarBahamutPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 36992 language=de, 2026-12-18",
+      "note": "Summoner, demi-summon at level 100."
+    },
+    {
+      "de": "Ley-Linien",
+      "en": "Ley Lines",
+      "identifier": "LeyLinesPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 3573 language=de, 2026-12-18",
+      "note": "Black Mage, two charges."
+    },
+    {
+      "de": "Komplexe Choreographie",
+      "en": "Technical Step",
+      "identifier": "TechnicalStepPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 15998 language=de, 2026-12-18",
+      "note": "Dancer, opens the technical dance."
+    },
+    {
+      "de": "Doppelschach",
+      "en": "Double Check",
+      "identifier": "DoubleCheckPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 36979 language=de, 2026-12-18",
+      "note": "Machinist, three charges."
+    },
+    {
+      "de": "Schachmatt",
+      "en": "Checkmate",
+      "identifier": "CheckmatePvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 36980 language=de, 2026-12-18",
+      "note": "Machinist, three charges."
     }
   ]
 }

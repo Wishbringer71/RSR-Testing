@@ -1803,7 +1803,8 @@ Leid sofort und festigt den Wechsel, wie es die Referenz vorsieht.
   an. Gezählt wird die eigene Gruppe, nicht die Allianzliste (seit Upstream 7.5.7.5, A332): Die Allianzliste enthält
   die eigene Gruppe nie; mit ihr legten in einer Gruppe mit zwei Tanks beide die Haltung an, und im Allianzraid hielte
   die Haltung eines Tanks aus einer anderen Gruppe deine zurück, sobald `RaiseType` die Allianz einschließt.
-- **Automatische Herausforderung** (`ObjectHelper.CanProvoke`): Gegner auf Nicht-Tanks nach „Provoke when there is another tank in the party" (bei zwei Tanks in der eigenen Gruppe nur mit ihr, ab Werk an), und – unter eigener Option
+- **Automatische Herausforderung** (`ObjectHelper.CanProvoke`), nur für die eigene Gruppe (Konzept 03, „Unterbrechen,
+Betäuben, Provozieren: welcher Gegner“, A1055): Gegner auf Nicht-Tanks nach „Provoke when there is another tank in the party" (bei zwei Tanks in der eigenen Gruppe nur mit ihr, ab Werk an), und – unter eigener Option
   „Take the enemy from a co-tank in danger", ab Werk an (A318, A321) – der Gegner eines Co-Tanks in Gefahr („Die
   andere Seite: den Gegner einem Co-Tank in Gefahr abnehmen"). Mit der ersten Option aus nimmt RSR in einer Gruppe mit zwei Tanks keinem Nicht-Tank den Gegner ab;
   das überlässt du dann dem anderen Tank, so sagt es ihr Text. Wirksam ist das seit Upstream 7.5.7.5 (A332): Mit der

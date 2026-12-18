@@ -46,9 +46,9 @@ Bestandsaufnahme umfasst Fork, Upstream und alles, was aus anderen Werkzeugen ü
      Figuren zum Heilen (`HealToDefeat`), Tötungsregeln (`KillOrder`), Sperrzustände (`PlayerHasLockActions`) und
      Upstreams Sperre für liegende Strafzustände (`NoCastingStatus`; alle Zustände der Liste stammen aus PvE-Bosskämpfen).
    - Guard: Jede Aktion beendet ihn (Wirktext). „Don't use actions while Guard is up" (`PvpGuardControl`) hält deshalb alle Aktionen, solange er steht.
-   - Das Elixier wirkt 4,5 s, länger als jeder GCD. Die Grenze für Fähigkeiten mit Wirkzeit (`01-jobs.md`, W1) hielte
-     es für immer zurück. Sie gilt deshalb nur für Wirkzeiten unter dem GCD, in PvE und PvP gleich, statt PvP
-     auszunehmen.
+   - Das Elixier wirkt 4,5 s, länger als jeder GCD. Die Grenze für Fähigkeiten mit Wirkzeit (Konzept 03,
+     „Weben, Animationssperre und Latenz“, *Webregel*) hielte es für immer zurück. Sie gilt deshalb nur für Wirkzeiten
+     unter dem GCD, in PvE und PvP gleich, statt PvP auszunehmen.
 2. *Ohne technischen Grund, aufgehoben:*
    - Verkürzung der Animationssperre und Ausgleich der Bildrate (`03-universal.md`, „Weben, Animationssperre und
      Latenz"): meine Ableitung aus Fairness (A753).

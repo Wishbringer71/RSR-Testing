@@ -190,6 +190,50 @@ nach derselben Rechnung (A391). Die Revolverklinge folgt derselben Rechnung mit 
 führt das Konzept keine Optionen mit Nullvariante, keine Falsifikation und keine Anforderungen mit Messweg; offen (TODO,
 „Tanks: Optionen, Falsifikation und Anforderungen der Flächenregeln“).
 
+### Ein Gegner auf einem Nicht-Tank, während Herausforderung abklingt
+
+*Was gilt (A1035):* Greift ein Gegner ein Mitglied an, das kein Tank ist, und steht er unter den Provozieren-Zielen
+(`DataCenter.ProvokeCandidates`, Konzept 03, „Unterbrechen, Betäuben, Provozieren: welcher Gegner“), während
+Herausforderung (Provoke) in diesem GCD nicht bereit wird, nimmt der Tank ihn mit seinem Fernangriff: Shield Lob
+(Paladin), Tomahawk (Krieger), Unmend (Dunkelritter), Lightning Shot (Revolverklinge). Ein Gegner, den RSR einem Co-Tank
+abnehmen soll (`TakesEnemyFromCoTank`), bleibt Herausforderung vorbehalten. Wie jeder Fernangriff nimmt er nur Ziele ab
+3 y (`MeleeRangedAttack`); ein Gegner neben dem Tank bleibt seinen Nahkampf-GCDs. Die Bedingung sitzt einmal für die
+Rolle (`CustomRotation.TankRangedPickUp`); jeder Tank nennt nur seinen Fernangriff (`ProvokeGCD`).
+*Spieldaten (xivapi v2, 09.12.2026, wörtlich gelesen):* alle vier Waffenfertigkeit oder Zauber mit 20 y Reichweite und
+`PreservesCombo` (die Kombo bricht nicht); Tomahawk:
+„Delivers a ranged attack with a potency of 150. Additional Effect: Increased enmity“.
+*Anlass:* Daedalus a6d3148 (08.12.2026, Werkzeugquelle, eine Notiz): ein Gegner auf einem Heiler bekam nicht den
+Fernangriff des Tanks. Am Code bestätigt: `ProvokeGCD` setzte außer dem Blaumagier keine Rotation um; der Fernangriff
+stand nur am Ende der GCD-Folge, ohne Ziel aus der Provozieren-Liste.
+*Optionen:* (0) Nullvariante: Bis Herausforderung zurück ist (bis 30 s), schlägt der Gegner den Heiler, außer er fällt.
+(a) Gewählt. (b) Auch bei bereiter Herausforderung: ein GCD Schaden weniger für eine Feindschaft, die Herausforderung
+allein schon an die Spitze setzt. (c) Den Gegner nur als Ziel der normalen GCD-Folge vorziehen: Nahkampf-GCDs erreichen
+ihn auf 20 y nicht, und der Tank müsste das Rudel verlassen.
+*Abwägung im Kampf:* Ein Rudel im Dungeon, einer der Gegner wendet sich dem Heiler zu, Herausforderung lief vor 10 s auf
+einen anderen. Mit (a) trifft ihn im nächsten GCD der Fernangriff mit erhöhter Feindschaft, und die Kombo läuft danach
+weiter. Der Fernangriff geht in jedem GCD erneut auf den Gegner, solange er einen Nicht-Tank angreift, unter den
+Provozieren-Zielen steht und Herausforderung in diesem GCD nicht bereit wird; die Spur schreibt je Gegner eine Zeile.
+Preis je GCD: ein GCD von 100 (Shield Lob) oder 150 Potenz (Tomahawk, Unmend, Lightning Shot; xivapi v2, 16.12.2026)
+statt des fälligen GCD – im Rudel statt eines Flächen-GCD auf alle Gegner, der auch deren Feindschaft hält; höchstens 12
+GCDs (30 s Abklingzeit von Herausforderung bei 2,5 s GCD). Nicht gewählt: nur ein Versuch je Gegner – hält der erste
+Treffer ihn nicht, bliebe er bis zu 30 s auf dem Heiler. Sicherheit vor Schaden: Der Heiler nimmt die Schläge eines
+Gegners bis 30 s lang, in der Wahrscheinlichkeit, dass er angegriffen wird – die misst die Liste selbst.
+*Gegenthesen:*
+- (1) „Ein Treffer holt den Gegner nicht zurück.“ Unbelegt in Zahlen; die Feindschaft eines Tanks in Haltung ist höher
+  als die der Heilung, und der Fernangriff kommt jeden GCD wieder, solange der Gegner auf dem Nicht-Tank steht. Die Spur
+  zeigt, ob er wechselt („tank ranged pick-up: …“, dann kein weiterer für ihn, bis er nicht mehr zu provozieren ist oder
+  die Frage einen GCD lang ruhte).
+- (2) „Der Tank verliert sein Rudel.“ Nein: Der Fernangriff bewegt ihn nicht, und die Kombo bleibt.
+- (3) Ausgeliefert, und nichts ändert sich: wenn „Provoke“ in den Statusflaggen aus ist (`AutoStatus.Provoke`); dann
+  gilt auch Herausforderung nicht.
+
+*Offen, mit Preis* (TODO, „Fernangriff des Tanks: ohne Haltung und mit zweitem Tank“): Die Widerlegung von Gegenthese
+(1) setzt die Haltung voraus; die Regel nennt sie nicht als Bedingung. Ohne Haltung – ein zweiter Tank, Haltung von Hand
+aus – hebt der Fernangriff die Feindschaft kaum, und er wiederholte sich bis zu 12 GCDs ohne Wirkung, während der Heiler
+weiter geschlagen wird. Die Lage „zwei Tanks in der Gruppe“ (Option „Provoke when there is another tank in the party“)
+behandelt der Abschnitt nicht. Konstruktion: den Fernangriff nur mit eigener Haltung; bei zwei Tanks dieselbe Option wie
+für Herausforderung.
+
 ---
 
 ## Nahkämpfer (DRG · MNK · NIN · RPR · SAM · VPR)
@@ -232,6 +276,62 @@ flowchart TD
 | Combo-Form | if-Kette | Automat | if-Kette | if-Kette | if-Kette | switch |
 | Trait-Duplikate (`if (X.EnoughLevel)` und `if (!X.EnoughLevel)`) | ✓ | – | – | – | – | – |
 | Ranged-Fallback am Ende (Piercing Talon, Writhing Snap, Harpe …) | ✓ | – | ✓ | ✓ | ✓ | ✓ |
+
+### Der Sprung zum Ziel am Ende des Countdowns
+
+**Monk, Viper und Dragoon springen in der letzten halben Sekunde des Countdowns ans Ziel, wenn es außerhalb der
+Nahkampfreichweite steht; in Reichweite nicht** (`CustomRotation.PullGapCloser`, A347). Monk mit Thunderclap, Viper mit
+Slither, Dragoon mit Winged Glide; alle drei treffen nicht und bewegen nur. Einstellung
+„Dash to the target at the end of the countdown when out of melee range", ab Werk an. Nahkampfreichweite ist die
+Reichweite der ersten Waffenfertigkeit des Jobs aus dem Spiel (3 y), gemessen von Trefferkreis zu Trefferkreis wie die
+Anzeige des Spiels.
+
+- *Seine Angaben (25.10.2026):*
+  „Ich spiele bislang keinen monk, also weiß ich es nicht. Monk ist nahkämpfer, daher sollte er im angriffsrange stehen." – Hinweis. „Gerade wenn man Gegner explizit bei Wall-to-wall so anspringt, dass man mittig für aoe Angriffe rauskommt, kann es Sinn machen." – Vorschlag, geprüft unter „Sein Vorschlag Wall-to-wall“.
+- *Quellen:* The Balance, Viper-Opener (Patch 7.55): Slither bei −0,5 s. Gunbreaker:
+  „Trajectory can be used at -0.66s to replace Lightning Shot". Monk Basic Guide:
+  „uptime should be your top priority … how physically close you are to an enemy". Dragoon Basic Guide: Winged Glide
+  „does not deal damage so you can use it freely whenever you need to gapclose longer distances". Job-Guide 7.5:
+  Thunderclap und Slither „Rush to a targeted enemy's or party member's location.", Winged Glide
+  „Rush to a targeted enemy's location", 20 y (ActionTransient 25762, 34646, 36951, xivapi v2, 16.12.2026).
+- *Im Kampf* (`melee_gapcloser_model.py`; Laufgeschwindigkeit und Animationssperre nennt keine Quelle, gerechnet mit 5–7
+  y/s und 0,5–0,9 s): Steht er zum Pull 8 y entfernt, fällt die erste Waffenfertigkeit zu Fuß 0,8 s später, bei 12 y 1,5
+  s, bei 20 y 2,8 s; mit dem Sprung 0–0,4 s später. Knapp außerhalb der Reichweite, bis 4–6 y je nach Annahme, kostet
+  der Sprung bis 0,4 s mehr als die Schritte (Mitte der Annahmen 0,2 s); das Modell rechnet den Weg ab dem Pull, ohne
+  die Zeit, bis er losläuft. Upstreams Monk sprang auch in Reichweite – eine Ladung und bis 0,4 s Animationssperre für
+  nichts – und mit gesetztem Fokus auf einem Gruppenmitglied zu diesem; beides entfällt.
+- *Warum seine Regel zur Bewegung nicht dagegen steht:* Sie schließt aus, ihn für Schaden aus einer sicheren Position zu
+  holen. Zum Pull hat der Gegner noch nichts gewirkt, und die Position eines Nahkämpfers ist dann am Ziel (sein
+  Hinweis). Wer zum Pull bewusst Abstand hält – ein Gegner, der zum Kampfbeginn springt oder zurückstößt –, schaltet die
+  Einstellung ab. Vor dem Sprung prüft „Check where movement actions land" (ab Werk an) den Landepunkt gegen die
+  Gefahrenzonen von BossModReborn und den Boden von vnavmesh (Konzept 03, „Sicherheit des Landepunkts“, A934). *Offen,
+  mit Preis* (TODO, „Sprünge der Nahkämpfer: Landeseite am Pull, Wall-to-wall als Option“): Der Sprung endet am
+  Trefferkreis des Ziels auf der Seite, von der er kommt; am Pull ist das die Seite der wartenden Gruppe, vor dem Boss,
+  bis der Tank ihn dreht. Ohne Modul kennt die Landeprüfung keinen Frontalangriff, und zum Pull hat ein Modul noch keine
+  Gefahrenzone gemeldet. Preis: Ein Frontalangriff als erste Aktion des Bosses trifft den Nahkämpfer, der vorn gelandet
+  ist; wie oft Bosse so eröffnen, ist unbelegt.
+- *Nicht gebaut:* eine Schwelle an der Stelle, ab der der Sprung schneller ist als die Schritte. Sie bräuchte die
+  Laufgeschwindigkeit und die Animationssperre des Sprungs, die keine Quelle nennt; messen ließen sich beide erst aus
+  früheren Sprüngen und Wegen. Der Unterschied ist höchstens 0,4 s einmal je Pull, der Gewinn darüber Sekunden.
+- *Nicht einbezogen:* Samurai (Gyoten kostet 10 Kenki, zum Pull keine), Reaper (Hell's Ingress springt 15 y in
+  Blickrichtung, nicht zum Ziel), Ninja (Shukuchi zielt auf einen Ort), Tanks (ihr Pull ist eine eigene Regel:
+  Fernangriff kurz vor dem Pull, beim Dark Knight The Blackest Night und Unmend, Konzept 03,
+  „Countdown und Notfallslot“).
+
+**Sein Vorschlag Wall-to-wall: offen; RSR springt im Kampf nur auf seinen Befehl.** Ein Sprung auf einen Gegner eines
+gesammelten Rudels bringt die Flächenangriffe (5 y um den Spieler) an fast alle: Modell, 5 Gegner im Umkreis 4 y, im
+Mittel 4,6 bis 4,8 erreicht, beim Halt am ersten erreichbaren Gegner 2,5; der Sprung zum mittigsten Gegner bringt
+gegenüber dem eigenen Ziel nur bei lockeren Rudeln mehr (6 y: 4,1 gegen 3,4). Auf seinen Befehl (Vorwärtsbewegung)
+springt RSR zum Ziel und holt damit den Großteil. Automatisch im Kampf landet der Sprung wie am Pull auf der Seite, von
+der er kommt, vor Gegnern, die zum Tank schauen („Warum seine Regel zur Bewegung nicht dagegen steht“); wie oft
+Trash-Gruppen frontal angreifen, ist unbelegt. *Offen, mit Preis* (TODO,
+„Sprünge der Nahkämpfer: Landeseite am Pull, Wall-to-wall als Option“): Seine Sicherheitsregel trägt die Voreinstellung,
+nicht das Verwerfen: Wo ein Spieler Schaden gegen Sicherheit anders gewichten kann, wird die Wahl eine Option mit seiner
+Regel als Voreinstellung (CLAUDE.md, „Spielweise“); für Anstürme mit Ladungen im Kampf gilt ebenso
+„als Option, ab Werk aus“. Optionen: (0) nur auf Befehl (Nullvariante); (a) eine Option, ab Werk aus, für den Sprung in
+ein gebundenes Rudel, mit der Landeprüfung und dem Preis ohne Modul im Text der Option; (b) Verwerfen mit einem Grund,
+der nicht seine Regel ist. Im Kampf: Wer im Rudelzug mittig herauskommen will, hat ohne Option nur den Befehl, und beim
+Halt am ersten Gegner erreichen die Flächen im Modell 2,5 statt 4,6 bis 4,8 von 5 Gegnern.
 
 ### Positionals: wo stehen, wer bewegt, wann True North
 
@@ -380,7 +480,7 @@ Bewegungsmodul“). Seine Vorgabe dazu: minimale Bewegung in die richtige Stellu
   - kein tödlicher Zähler läuft (dessen Bewegung hat Vorrang, Konzept 03,
     „Tödlicher Zähler: BossMod führt dich zur Heilung“);
   - BossMods KI ist in diesem Kampf nicht gegangen (A990: ab ihrem ersten Ziel bis Kampfende, Konzept 03,
-    „Tödlicher Zähler: BossMod führt dich zur Heilung“);
+    „Bewegung über BossMods Voreinstellungen“, „Die KI in diesem Kampf“);
   - kein Blick steht an (Konzept 13, „Blickwache: Anforderungen und tragende Annahmen“, B6: im Standardmodus dreht Gehen
     die Figur; ob BossMods Bewegung die Blickrichtung hält, ist unbelegt);
   - kein Zwangsmarsch steht an (Konzept 13, „Blickrichtung halten vor einem Zwangsmarsch“);
@@ -389,12 +489,12 @@ Bewegungsmodul“). Seine Vorgabe dazu: minimale Bewegung in die richtige Stellu
   „Goes to specified positional“: Kantenpuffer 0,5 y), setzt deren Seite als vorübergehende Strategie auf die des GCD
   und aktiviert sie; am Ende des Fensters deaktiviert RSR sie wieder. Er bleibt danach stehen, wo er ist. Ab
   BossModReborn 7.5.8.16 führt BossMods KI die Voreinstellung aus und schaltet sich dafür selbst ein, nur für das
-  Fenster; ihr Ziel zählt dann nicht als „die KI geht“ (Konzept 03, „BossModReborn ab 7.5.8.16“, A1054). Mit BossMods
-  „Use Rotation Solver Reborn's positional“ (`AIConfig.FollowRSRDesiredPositional`, ab Werk an; BossModReborn 7a157cc,
-  13.12.2026) nimmt das Modul statt der Strategie RSRs gemeldete Seite (`GoToPositional.Execute`); beide sind dieselbe,
-  denn das Fenster nimmt seine Seite aus `ActionUpdater.DesiredPositional`. Die Strategie trägt die Seite, wo er den
-  Schalter abstellt. Ohne das Ereignis („Wer sie liest“, A985) las das Modul die Seite von BossMods Start und blieb bei
-  „Any“ untätig.
+  Fenster; ihr Ziel zählt dann nicht als „die KI geht“ (Konzept 03, „Bewegung über BossMods Voreinstellungen“,
+  „BossModReborn ab 7.5.8.16“, A1054). Mit BossMods „Use Rotation Solver Reborn's positional“
+  (`AIConfig.FollowRSRDesiredPositional`, ab Werk an; BossModReborn 7a157cc, 13.12.2026) nimmt das Modul statt der
+  Strategie RSRs gemeldete Seite (`GoToPositional.Execute`); beide sind dieselbe, denn das Fenster nimmt seine Seite aus
+  `ActionUpdater.DesiredPositional`. Die Strategie trägt die Seite, wo er den Schalter abstellt. Ohne das Ereignis
+  („Wer sie liest“, A985) las das Modul die Seite von BossMods Start und blieb bei „Any“ untätig.
 - *Selbstkontrolle* (code.md, „Entscheidung zur Laufzeit“):
   - Fehlschlag ist: Er stand beim Druck ohne True North auf der Seite, und das Spiel verfehlt trotzdem; oder ein
     gegnerischer Treffer, der nicht die ganze Gruppe trifft (kein Raidwide), erreicht ihn im Fenster. Nicht: BossMod
@@ -711,6 +811,6 @@ Ablauforganisation, nicht Job-Komplexität.
 |---|---|---|---|
 | Heiler | Kurzschluss → Sustain → Ressource → AoE → DoT → Filler | Eukrasia, Pet, Karten; Gelehrter ohne Pflege im Pull (Konzept 15, „V1: Vorbeugender HoT oder Schild auf den Tank im Pull“) | – |
 | Tanks | Ressource → AoE/ST → Combo → Ranged-Fallback | – | Unverwundbarkeit an zwei Orten (Konzept 05, „Zwei Ebenen der Dispatch-Overrides“) |
-| Nahkämpfer | Burst → Combo → AoE → Ranged-Fallback | Mudra, Formen, Positionals | – (DRG, MNK und VPR haben den Sprung zum Ziel im Countdown, 060b8fc82, Konzept 03, „Der Sprung zum Ziel am Ende des Countdowns“) |
+| Nahkämpfer | Burst → Combo → AoE → Ranged-Fallback | Mudra, Formen, Positionals | – (DRG, MNK und VPR haben den Sprung zum Ziel im Countdown, 060b8fc82, „Der Sprung zum Ziel am Ende des Countdowns“) |
 | Phys. Ranged | DoT/Ressource → Burst → AoE/ST | Tänze (DNC) | – |
 | Mag. Ranged | Automat → Filler | Elementphasen | RDM führt den Automaten inline, die anderen drei in Stufen |

@@ -162,21 +162,21 @@ beendet es seinen eigenen Kanal also mit dem nächsten GCD oder der nächsten F�
 
 | Aktion | Was der Kanal trägt (Wirktext) | Was nach dem Abbruch bleibt | RSR-Sperre (Voreinstellung) |
 |---|---|---|---|
-| Passage of Arms (Paladin) | Blockrate 100 %, Gruppe im Kegel hinter ihm nimmt 85 % Schaden, 18 s | nichts | `PldlockCasting` (an): hält GCD und Fähigkeiten, solange der angekündigte Treffer aussteht (`DataCenter.AreaHitPending`). `PosPassageOfArms` (an) sperrt Bewegung, nur mit `PoslockCasting` (aus) |
+| Passage of Arms (Paladin) | Blockrate 100 %, Gruppe im Kegel hinter ihm nimmt 85 % Schaden, 18 s | Arms Up (Status 1176, −15 %) auf jedem Mitglied, das im Kegel stand, rund 5 s (The Balance, Paladin Basic Guide, wörtlich gelesen 17.12.2026; Wiki 3 bis 5 s; das Spielblatt nennt keine Dauer) | `PldlockCasting` (an): hält GCD und Fähigkeiten, solange der angekündigte Treffer aussteht (`DataCenter.AreaHitPending`). `PosPassageOfArms` (an) sperrt Bewegung, nur mit `PoslockCasting` (aus) |
 | Collective Unconscious (Astrologe) | Ring 18 s, darin Wheel of Fortune (Regen) fortlaufend | Minderung −10 % für 10 s, als Zusatzeffekt beim Wirken vergeben; sie bleibt nach dem Abbruch (The Balance, Astrologian Skills Overview, gelesen 17.12.2026: „If you use CU and cancel it instantly, you’ll have ten seconds of mitigation“). Der Wirktext trennt es nicht, und die drei Status 847 bis 849 heißen gleich; 849 ist die Minderung („Damage taken is reduced“) | `AstlockCasting` (aus), gebaut wie beim Paladin; Bewegungssperre `PosCollectiveUnconscious` (an), nur mit `PoslockCasting` (aus) |
 | Improvisation (Tänzer) | Stapel Rising Rhythm alle 3 s bis 4; Regen 15 s | Regen (Schluss aus dem Textaufbau) | keine Aktionssperre; Bewegungssperre `PosImprovisation` (an), nur mit `PoslockCasting` (aus) |
 
 **Im Kampf:**
-- **Paladin:** RSR wirkt Passage of Arms nur, wenn ein Flächentreffer angekündigt ist (Zauberleiste
-  oder BossMod-Raidwide im Fenster). Die Sperre hält GCD und Fähigkeiten, solange der Treffer aussteht
-  (`DataCenter.AreaHitPending`: das Flächensignal oder ein BossMod-Raidwide im Fenster, auch in den
-  letzten 0,6 s, in denen das Signal schon losgelassen hat); danach beendet die nächste Aktion den
-  Kanal. So verlangt es der Einstellungstext von „Don't break Passage of Arms" („is up for AoE mitigation"). Der Treffer ist angekündigt,
-  die Wahrscheinlichkeit also hoch; die Sperre kostet GCDs bis zum Treffer — das trägt seine
-  Präzisierung, und ab Werk an steht sie als der im Kampf sinnvollere Wert (seine Vorgabe, 29.09.2026; A250). Ohne Sperre
-  schützt die Aktion niemanden, wenn der Treffer nach RSRs nächster Aktion landet — spätestens nach
-  einem GCD —, und ihre Abklingzeit ist verbraucht. Ohne die Frage nach dem Treffer hielte der GCD-Pfad,
-  bis eine Fähigkeit den Kanal beendet — bis zu 18 s ohne GCD, der Fall seines Extrembeispiels (A164).
+- **Paladin:** RSR wirkt Passage of Arms nur, wenn ein Flächentreffer angekündigt ist (Zauberleiste oder
+  BossMod-Raidwide im Fenster). Die Sperre hält GCD und Fähigkeiten, solange der Treffer aussteht
+  (`DataCenter.AreaHitPending`: das Flächensignal oder ein BossMod-Raidwide im Fenster, auch in den letzten 0,6 s, in
+  denen das Signal schon losgelassen hat); danach beendet die nächste Aktion den Kanal. So verlangt es der
+  Einstellungstext von „Don't break Passage of Arms" („is up for AoE mitigation"). Der Treffer ist angekündigt, die
+  Wahrscheinlichkeit also hoch; die Sperre kostet GCDs bis zum Treffer — das trägt seine Präzisierung, und ab Werk an
+  steht sie als der im Kampf sinnvollere Wert (seine Vorgabe, 29.09.2026; A250). Ohne Sperre schützt die Aktion nur
+  einen Treffer, der in den rund 5 s Arms Up nach RSRs nächster Aktion landet — die kommt spätestens nach einem GCD —,
+  und ihre Abklingzeit ist verbraucht. Ohne die Frage nach dem Treffer hielte der GCD-Pfad, bis eine Fähigkeit den Kanal
+  beendet — bis zu 18 s ohne GCD, der Fall seines Extrembeispiels (A164).
 - **Astrologe:** Die Minderung bleibt nach dem Abbruch; der Kanal verlängert nur das Regen. Die Sperre
   hielte dafür bis zum Treffer auch die GCD-Heilungen des Astrologen zurück. Ohne Sperre verliert er
   wenig; deshalb steht sie ab Werk aus.
@@ -775,11 +775,11 @@ Hier der Vorlauf (A343); Ressourcen und Buffs stehen unter „Schadensausteiler:
   Battle Litany drei große Treffer. Ein Nebenfinisher bekommt Life Surge deshalb nur noch, wenn Battle Litany vor dem
   nächsten GCD endet; dann fiele der große Treffer heraus. Im Kampf: 120 Potenz je Fehlgriff, mal dem Aufschlag des
   kritischen Treffers, unter beiden Buffs.
-- *Viper* (Openers, Patch 7.55): Slither bei −0,5 s – RSR springt in der letzten halben Sekunde, wenn das Ziel
-  außerhalb der Nahkampfreichweite steht (Konzept 03, „Der Sprung zum Ziel am Ende des Countdowns", A347); der Trank
-  fällt nach dem dritten GCD. RSR nimmt die Tinktur im Kampf mit Burst an ab 5 s vor dem Ende der Abklingzeit von Serpent's Ire und, solange
-  Serpent's Ire bereit liegt, also auch im Opener (`WillHaveOneCharge`, A342); in welchen Inhalten, entscheidet „Tincture
-  usage" (A500).
+- *Viper* (Openers, Patch 7.55): Slither bei −0,5 s – RSR springt in der letzten halben Sekunde, wenn das Ziel außerhalb
+  der Nahkampfreichweite steht (Konzept 02, „Der Sprung zum Ziel am Ende des Countdowns", A347); der Trank fällt nach
+  dem dritten GCD. RSR nimmt die Tinktur im Kampf mit Burst an ab 5 s vor dem Ende der Abklingzeit von Serpent's Ire
+  und, solange Serpent's Ire bereit liegt, also auch im Opener (`WillHaveOneCharge`, A342); in welchen Inhalten,
+  entscheidet „Tincture usage" (A500).
 - *Viper, Restzeit der Buffs vor Reawaken* (je 10 s, Einstellungen „How long on the status time for Swift/Hunt needs to
   be to allow reawaken use"): Die Folge bis zum Druck auf Ouroboros dauert unter Swiftscaled 8,7 s – Reawaken 2,2 s und
   vier Generationen zu je 2,0 s Wiederholzeit, je um 15 % gekürzt (Job-Guide, abgerufen am 25.10.2026). 10 s decken sie
@@ -885,10 +885,10 @@ Primal- oder Demi-Beschwörung. Bei ihm (26.10.2026, Dungeons) verfiel Slipstrea
   Regel hält Swiftcast für Wiederbelebungen. Eingeschaltet setzt es die übrigen Swiftcast-Optionen der Rotation außer
   Kraft.
 - *Die Tinktur* steht im Fork in `GeneralAbility`, wie in jeder anderen Rotation, nach den Heil- und Abwehrdurchläufen
-  und nach Radiant Aegis vor einem Raidwide (A497), unter dem eigenen Searing Light, sobald sie nutzbar und vorhanden ist
-  (seine Vorgabe, A500, Konzept 03). Upstreams „Use potion", „Potion timing" und „Only use potion during a big summon"
-  (444388102) sind entfernt: In welchen Inhalten, entscheidet „Tincture usage"; „ab dem zweiten Searing Light" brachte nie
-  mehr Tinkturen ins Fenster, und die große Beschwörung folgt Searing Light im Fork ohnehin.
+  und nach Radiant Aegis vor einem Raidwide (A497), unter dem eigenen Searing Light, sobald sie nutzbar und vorhanden
+  ist (seine Vorgabe, A500, Konzept 03). Upstreams „Use potion", „Potion timing" und
+  „Only use potion during a big summon" (444388102) sind entfernt: In welchen Inhalten, entscheidet „Tincture usage";
+  warum die übrigen fielen, steht in Konzept 18, „Beschwörer: Upstreams Optionen (444388102) nach dem Nachteil“.
 
 **Weitere Punkte, gegen The Balance geprüft:**
 
@@ -964,7 +964,7 @@ Tankbuster danach nicht zurück. Dieselbe Regel gilt für Celestial Intersection
 | Trank im Opener | nach dem Pull | bei unter 3 s im Countdown, im Kampf, sobald Presence of Mind bereit ist, nach „Tincture usage" und der Tinkturregel aller Jobs (Konzept 03, A780, A781) | weicht um rund drei Sekunden ab: Der Trank endet so viel früher; der letzte Glare seines Fensters fällt ohne ihn, bei 2,5 s GCD in einem von fünf Fällen auch der vorletzte (3 s durch 2,5 s). Nicht geändert – die Trankwirkung auf einem, selten zwei GCDs je Trank, Promillebereich; das Fenster der Gruppe ist eine Annahme über sie |
 | Dia | dauerhaft, außer das Ziel stirbt in unter 15 s | DoT-Regel nach Zeit bis zum Tod gegen den Füller (`DotEffect`) | deckt sich, genauer: rechnet die Gewinnschwelle statt fester 15 s |
 | Glare IV | drei Einsätze unter Presence of Mind | sobald verfügbar | deckt sich |
-| Bewegung | Lilien decken „the majority of movement requirements“; Dia vor seiner Zeit nur „for when you are truly out of options“ (Basic Guide 7.3, gelesen 19.11.2026) | ab zwei Lilien eine Lilie vor Dia vor seiner Zeit, eine bleibt (Konzept 03, C6) | deckt sich (A933) |
+| Bewegung | Lilien decken „the majority of movement requirements“; Dia vor seiner Zeit nur „for when you are truly out of options“ (Basic Guide 7.3, gelesen 19.11.2026) | ab zwei Lilien eine Lilie vor Dia vor seiner Zeit, eine bleibt (Konzept 01, „WHM“, „Eine Lilie statt einer frühen Dia im Laufen“) | deckt sich (A933) |
 | Holy | in Dungeons stark (Betäubung), im Raid ab drei Gegnern | AoE-Zahl 3 (A344), dazu Streckung und Rückhaltungen der Betäubung | deckt sich |
 | Afflatus Misery | unter Buffs, wo es geht; keine Blutlilie überlaufen lassen | mit Opener-Option unter Buffs oder Presence of Mind; Lilien nur bei weniger als drei Blutlilien | deckt sich |
 | Angefangene Lilien-Sätze | vor Kampfende abschließen | keine eigene Regel | nicht gebaut: Schaden im Promillebereich, und am Kampfende ist eine Heilung ohne Bedarf keine Sicherheit |

@@ -34803,6 +34803,63 @@ Code, am Stand 15eb74c5e.
 - *Prüfgrad:* statisch am Text; `check_doc_currency.py --strict`, `check_md_tables.py`,
   `check_concept_identifiers.py --strict`, `check_concept_refs.py` und `run_ci_checks.py` grün.
 
+### A1135 · Audit je Konzept, Schritt 2: Konzept 03 (18.12.2026)
+
+Schritt 2 seines Auftrags vom 16.12.2026: Form, Aktualität und Zuständigkeit von `docs/rotation-flow/03-universal.md`
+ohne Code, am Stand 15a82d255.
+- *Mechanischer Durchgang* (17.12.2026, `mech.py` im Notizordner): 399 Archivverweise, 86 Hinweise (64 Chronikwort, 12
+  Arbeitsstand, 5 gezählte Zahl ohne Datum, 3 Positionsangabe, 1 toter Verweis, 1 TODO-Verweis), je Hinweis in den
+  Berichten als Befund oder nicht gewertet.
+- *Lesender Durchgang* (17. und 18.12.2026, acht Hilfsagenten über je einen Zeilenbereich gegen G1 bis G12, Berichte
+  T07 bis T14 im Notizordner): 151 Befunde, 11 hoch, 66 mittel, 74 niedrig (T07 16, T08 19, T09 20, T10 22, T11 20,
+  T12 17, T13 15, T14 22).
+- *Eingearbeitet* (Skripte k03a bis k03h): Einleitung und Job-Regeln nach Konzept 01; „Anforderungen und tragende
+  Annahmen“ für A bis D, für die Bewegungsaktionen, für Bewegungssperre und Zauberbeginn und für F, je mit Messweg oder
+  „unbelegt“; „Der Burst des Jobs als Uhr“; neue Abschnitte „Wen RSR angreift: schon im Kampf, Trainingspuppen“,
+  „Kampferöffnung, Tötungsregeln, Unterbrechen, Sichtlinie, Gebiet“, „Limit Break, Weben, Kampf vor dem Laden“ und
+  „Bewegung über BossMods Voreinstellungen“; Sprung zum Ziel und Fernangriff nach Konzept 02; Abschnitt E
+  („Strukturschwächen der Codebasis“, U1 bis U6) nach Konzept 04; die Kanäle (Arms Up rund 5 s, Waffengang) mit Inhalt
+  aus Konzept 14; Teil F in K1 bis K6 gegliedert, Gegenthesen je Klasse ab 1 gezählt, Stand in der Kopfzeile je Klasse;
+  K3 trägt `DamageWindowOpen` als allgemeine Größe mit den verworfenen Formen; die Klassenliste nennt K3 ohne Warten
+  und K5 gebaut; Chronik, Arbeitsstände („Schritt 3“) und Meta über Prüfmittel durch den Zustand oder einen TODO-Titel
+  ersetzt; gezählte Zahlen datiert; Verweise mit vollem Titel; C3 verweist auf K5.
+- *Verschoben nach Konzept 01* (nach „Die Ordnung“, Konzept 20: was ein Job tut, steht beim Job): „Pause zwischen zwei
+  Rudeln (Stufe 6)“ unter „BLM“ (Umbral Soul, Transpose, Gegenthesen 1 bis 4); „Ladungen für das Fenster der Gruppe
+  und den Trank“ unter „MCH“ (Anforderung, Messung, Entscheidung, Falsifikation, Vorhersage). Konzept 03 behält das
+  Ergebnis für alle Jobs (K6) und verweist; TODO-Einträge nachgezogen.
+- *Neue TODO-Einträge:* „F: Leser von Pause und Kampfende neu zählen“ (zwei Zählungen vom 19.11.2026 widersprechen
+  sich), „F: gemeinsame Haltefragen eines Frames im Modell prüfen“ (tragende Annahme mit Lauf und Vorhersage), „K6: in
+  der Pause auf die Rückkehr vorbereiten“, „K6: Ladungen im Fenster der Gruppe ohne eigenen Buff je Job“; dazu die in
+  k03a bis k03g angelegten. Ergänzt: „Pausen: …“ (ob `GetCorrectedTTK` die Pause enthält), „Kampfende: …“ (welche Uhr
+  die Freigabe liest), „Maschinist: Rücklage …“ (Ausgangswert der Vorhersage ohne die Lieder nachzählen).
+- *Namen:* 19 neue Einträge in `action_names_de.json` (xivapi v2, Deutsch, 18.12.2026), darunter Bruderschaft,
+  Ikishoten, Sperrfeuer, Ruinator, Sol-Bahamut-Beschwörung, Ley-Linien, Komplexe Choreographie, Doppelschach,
+  Schachmatt, Wildfeuer, Brandschuss. `check_action_names.py` fragte je Blatt höchstens 100 Zeilen ab und hielt die
+  übrigen für widersprochen; es fragt jetzt in Seiten zu 100, mit Regressionsfall im Selbsttest, der am alten Stand
+  anschlug.
+- *Fremde Zitate:* 16 Einträge in `doc_quotes_foreign.json` mit Quelle (Wirktexte, The Balance, Commit-Nachrichten von
+  Upstream, eine alte Spurzeile). Sie fielen erst auf, als der Umbruch die Zitate auf eine Zeile zog: D3 prüft je Zeile
+  und sieht ein Zitat über einen Zeilenumbruch nicht (106 solche Zitate in allen Dokumenten, gemessen am 18.12.2026).
+  Die Berichtigung von D3 ist der nächste eigene Schritt.
+- *Abweichend vom Bericht entschieden:* „Hilfsfenster“ bleibt (sein Wort); 07 und 09 verweisen nicht eigens auf die
+  Rollenregel; „Nur Fähigkeiten mit Ladungen“ bleibt in K2 (T14 B11 wollte es nach „Bereit, aber nicht genutzt“): Es
+  begrenzt die zentrale Rücklage, die K2 beschreibt, und ein Kommentar in `ActionCooldownInfo.cs` verweist darauf; die
+  Tatsache zum Jobwechsel verweist auf „Ursache des späten ersten Bursts an der Puppe“. Die Herkunft der Grenze ab zwei
+  Ladungen nennt 03 jetzt einmal, mit A957; „(Upstream, a1013370d)“ stand im Archiv nirgends und entfiel. Die
+  Begründung aus A934 für den Verzicht auf einen Prüfer trägt nicht, wenn der Spieler in einer Fläche steht; der Satz
+  entfiel.
+- *Eigener Fehler:* Das Umbruchskript im Notizordner behandelte Codeblöcke wie Absätze und zog in 15eb74c5e (A1133) die
+  Leitern von Astrologe und Schwarzmagier in Konzept 01 auf je eine Zeile. Behoben: Das Skript lässt Zeilen in und an
+  einem Zaun ``` unberührt; beide Leitern wortgleich wiederhergestellt; ein Vergleich aller Codeblöcke gegen den Stand
+  vor 15eb74c5e fand keinen weiteren.
+- *Für Schritt 3 vorgemerkt:* ob `BMRDowntimeWithin` und `BMRDowntimeIn` dieselbe Größe sind; welche Uhr die Freigabe in
+  K2 liest; Leser von Pause und Kampfende; Herkunft der Grenze ab zwei Ladungen (`git log -S`); der Kommentar in
+  `BossModMove.cs` auf „Bewegung über BossMods Voreinstellungen“; ob `DNC_Reborn` Improvised Finish sofort setzt;
+  Primal Rend und Crimson Cyclone als GCD in `BurstWatch`; dazu die Liste unter A1133 und A1134.
+- *Prüfgrad:* statisch am Text; `check_doc_currency.py --strict`, `check_md_tables.py`,
+  `check_concept_identifiers.py --strict`, `check_concept_refs.py`, `check_action_names.py` und `run_ci_checks.py` (78
+  Schritte) grün.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
