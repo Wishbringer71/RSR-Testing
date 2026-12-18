@@ -36796,6 +36796,55 @@ Folgezeile in einer Tabelle); danach der geänderte Text gegengelesen.
   `check_concept_structure.py --strict`, `check_md_tables.py`, `check_doc_references.py`, `check_concept_defaults.py`,
   `check_todo_open.py`), Darstellung mit cmark-gfm; kein Code gelesen.
 
+### A1167 · Audit je Konzept, Schritt 2: Konzept 23 (18.12.2026)
+
+Schritt 2 seines Auftrags vom 16.12.2026 zu Konzept 23 (Tiefe Gewölbe), ganz, am Stand ea5df0501 (A1166), ohne Code.
+Die Datei ist seit 6e382a3f8 (A1138) unverändert. Lesender Durchgang: Bericht T53 (B1 bis B13, Zeilenangaben vor A1138),
+jeder Befund an Konzept 23, an den Konzepten 03, 08 und 13, an TODO.md, am Archiv (A612, A614, A625, A626, A737,
+A834 bis A837, A846, A850, A991, A994, A1001, A1008, A1032, A1035), an xivapi v2 (`language=de` und `en`) und an
+consolegameswiki (Pilgrim's Traverse, Heaven-on-High, Rohtext) geprüft; die Darstellung mit cmark-gfm gemessen (zwei
+Tabellen, je acht Zeilen, keine Folgezeile in einer Tabelle); danach der geänderte Text gegengelesen.
+- *Mechanischer Durchgang:* Von den drei Hinweisen des Berichts ist einer ein Befund (B1). Nach dem Neuumbruch fand D3
+  vier englische Zitate, die bisher über Zeilenumbrüche standen: die Wirktexte von Strength und Raising (Blatt
+  `DeepDungeonItem` 3, 25 und 15, 35), „kept in a shared inventory“ (Wiki, Heaven-on-High) und „if the user dies during
+  Feo Ul's animation …“ (Wiki, Pilgrim's Traverse); alle wörtlich an der Quelle geprüft und in
+  `doc_quotes_foreign.json` eingetragen. „30s, 15s, 8s, then immune“ zitiert kein Dokument mehr (die Zahlen trägt
+  Konzept 08, *Abnutzung*); der Eintrag ist entfernt.
+- *Mittel, eingearbeitet:* B1 – unter „Nicht gebaut“ der Pomander stand „Weihrauch, Magicite und Demiklone: eigener
+  Abschnitt“, obwohl sie gebaut sind; jetzt ein Verweis im *Was gilt* der Pomander. B2 – G5 verlangte das Verlängern,
+  „solange ein wacher Gegner bekämpft wird“, die Regel „solange ein wacher Gegner die Gruppe angreift“; G5 folgt jetzt
+  der Regel. B3 – Verwandlung, Pomander und Steine hatten keine Anforderungen und tragenden Annahmen: neuer Abschnitt
+  „Anforderungen und tragende Annahmen“ (V1, V2, P1 bis P3, S1, S2, drei tragende Annahmen mit Lauf); die Tabelle G1
+  bis G7 hat eine Spalte Beleg und nennt Konzeptstellen statt Code, der Ort im Code steht darunter; Optionen mit
+  Nullvariante fehlen dort weiter: TODO „Konzept 23: Optionen mit Nullvariante für Verwandlung, Pomander und Steine“.
+  B5 – die Grundlagen *Was zieht*, *Wer „noch nicht kämpft“*, *Schlaf* und *Verlängern* wiederholten Tatsachen samt
+  Quellen, die Konzept 03 („Flächen, die Gegner treffen, und Gegner, die noch nicht kämpfen“) und Konzept 08 („Ein
+  gegnerisches Wirken stoppen“, *Abnutzung*; „Gespeichertes Wissen“) tragen; die Aussage bleibt, die Quelle steht
+  dort.
+- *Niedrig, eingearbeitet:* B6 Leitfrage (auch im Index) und Geltung nennen die Gegnerkontrolle und wer den Schlaf
+  setzt. B7 die Gegnerkontrolle hat ein *Was gilt* nach seiner Vorgabe; „Gebaut“ heißt *Die Regeln im Einzelnen*; in
+  „Selbstkontrolle des Schlafs“ und „Die Landung am Status selbst“ stehen die Regeln vor Befund und Ursache. B8 drei
+  Stellen ohne Fassungsgeschichte. B9 alle Verweise auf Konzept 08 und 13 mit Titel, der gekürzte Titel der
+  Gegnerkontrolle voll. B10 G2 verweist auf die Liste der Grundlagen statt einer zweiten. B11 „Votivleuchter“ war
+  selbst gebildet: Spielname „Leuchter“ (EObjName 2014759, de; en „votive candelabra“); „Stein 31/81“ heißt
+  „Stockwerk“, weil ein deutscher Spielname für die Stockwerke von Pilgers Pfad unbelegt ist (das Wiki nennt sie
+  „stone“). B12 „(code.md: neue Regeln werden getestet)“ als Grund für „ab Werk an“ ersetzt durch den Grund im Spiel
+  (A833); „(Code-Review A1001)“ → „(A1001)“.
+- *Entfallen:* B4 und B13 – die Stellen mit „Schutz aus A992“ sind mit A1138 nach Konzept 08 gewandert.
+- *Namen:* Heiliger Kreis (Action 16458) und Das Jüngste Gericht (41637) an xivapi de bestätigt; Schlummer und Schlaf
+  statt Repose und Sleep (`action_names_de.json`).
+- *Kommentarverweise:* keine betroffen; `check_concept_refs.py` 0 falsch.
+- *Für Schritt 3 vorgemerkt:* ob der Code beim Verlängern „ein wacher Gegner greift die Gruppe an“ prüft (G5); der Ort
+  im Code unter der Tabelle G1 bis G7.
+- *Eigene Fehler:* Drei Suchtexte des Bearbeitungsskripts trafen nicht oder doppelt (G1-Zeile, „in danger when
+  alone“ zweimal, ein Leerzeilenrest); vor dem Speichern berichtigt. Der Umbruch setzte seine langen Zitate der Vorgabe
+  vom 15.11.2026 auf eigene Zeilen über 120 Zeichen; der Absatz ist aus der Sicherung wiederhergestellt, wortgleich.
+  Ein Satz unter den tragenden Annahmen lief ohne Leerzeile in den Listenpunkt davor; getrennt.
+- *Prüfgrad:* statisch, Prüfskripte (`check_doc_currency.py --strict` D2/D3/D5/D6 0, `check_concept_refs.py`,
+  `check_concept_links.py`, `check_concept_identifiers.py --strict`, `check_concept_structure.py --strict`,
+  `check_md_tables.py`, `check_doc_references.py`, `check_concept_defaults.py`, `check_todo_open.py`), Darstellung mit
+  cmark-gfm; kein Code gelesen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

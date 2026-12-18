@@ -1,7 +1,6 @@
 {
   "1 not answered": "Spurzeile eines früheren Builds, Sitzung 09.12.2026 (Konzept 03, Bereitschaftsanfrage, A1036)",
   "1 targets, 0 party members reached": "Spurzeile mit eingesetzten Werten, zusammengesetzt in RotationSolver/Engine/Watcher.cs (Landung eines gelisteten Wirkens)",
-  "30s, 15s, 8s, then immune": "Square-Enix-Forum 2013 und 2016, Schlafwache (Gemeinschaftsquelle, Konzept 23)",
   "3336 LP in 15 s": "Spurzeile eines früheren Builds, Sahagin-Kampf 14.12.2026, 17:36:13 (Konzept 21)",
   "A Stun spell": "RoarkGit/Blue-Academy 0f5aaf1, Führer 12, „Required Spells“ (Art des Punkts), gelesen 17.12.2026 (Konzept 22, A1127)",
   "A Stun spell, such as Faze": "RoarkGit/Blue-Academy 0f5aaf1, Führer 12, „Required Spells“, gelesen 17.12.2026 (Konzept 22, A1127)",
@@ -326,5 +325,9 @@
   "two intentional combos can't come back to back": "Daedalus CHANGELOG.md, Abschnitt v0.1.124 (17.11.2026), Zeile 302 im Klon 23acafaf (13.12.2026), wörtlich gelesen 18.12.2026 (Konzept 21, Abgleich mit Daedalus v0.1.124, Ketten)",
   "Grants Liquid Constitution while also restoring 10% of HP to self or familiar": "xivapi v2, XBMItem 112 (Bestien-Ausdauermittel), Description, wörtlich gelesen 18.12.2026 (Konzept 21, K8, Regel 1)",
   "When carrying a crimson ribbon, restores 50% of target's total HP": "xivapi v2, XBMItem 86 (Bestien-Antigift-Serum I), Description, wörtlich gelesen 18.12.2026; derselbe Zusatz bei jedem Serum (Konzept 21, K8, „Über das Brett“, Wechselwirkungen)",
-  "crucible items after fight 21 (final)": "Spurzeile in seinen DefenseTrace.log (Uploads vom 05.12., 09.12. und 13.12.2026), wörtlich gelesen 18.12.2026 (Konzept 21, „Zwei Läufe auf Brett 3 am 05.12.2026 abends“, P5)"
+  "crucible items after fight 21 (final)": "Spurzeile in seinen DefenseTrace.log (Uploads vom 05.12., 09.12. und 13.12.2026), wörtlich gelesen 18.12.2026 (Konzept 21, „Zwei Läufe auf Brett 3 am 05.12.2026 abends“, P5)",
+  "Increases damage dealt and HP recovered via healing magic by 30%": "Wirktext Pomander of Strength, Blatt DeepDungeonItem 3 und 25, xivapi v2, gelesen 18.12.2026 (Konzept 23)",
+  "Instantly raises the first party member to be KO'd": "Wirktext Pomander of Raising, Blatt DeepDungeonItem 15 und 35, xivapi v2, gelesen 18.12.2026 (Konzept 23)",
+  "kept in a shared inventory": "consolegameswiki, Heaven-on-High, Magicite, gelesen 18.12.2026 (Konzept 23)",
+  "if the user dies during Feo Ul's animation, the attack will not go off, but the item will still be consumed": "consolegameswiki, Pilgrim's Traverse, Poisonfruit Incense, gelesen 18.12.2026 (Konzept 23)"
 }
