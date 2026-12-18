@@ -2,7 +2,7 @@
 
 **Leitfrage:** Wann ist die Barriere des Dunkelritters das richtige Mittel, und was darf ihr nicht dazwischenkommen?
 
-Das Dokument gibt den geltenden Stand; die Prüfhistorie steht in `AUDIT_LOG.md` (A44 bis A50).
+
 
 ## Vorgabe des Auftraggebers
 
@@ -23,29 +23,26 @@ Seine Klarstellung dazu (10.09.2026, A47): Beim Tankbuster ist alles richtig –
 Stapeln mit anderen Verteidigungen ist korrekt. Im Wall-to-Wall interferiert sie mit anderen Verteidigungen; sie soll
 dort allein stehen und erst ab mehr als drei Gegnern kommen.
 
-**Heilung vor Minderung, und das ist die allgemeine Rangregel.** Wo der eingehende Schaden zu groß
-wird, ist zuerst zu heilen und erst dann zu mindern — nicht umgekehrt. Für die Barriere ist das die
-Auflösung des scheinbaren Zielkonflikts: Der Träger soll den Strom **abbekommen**, damit der Schild
-aufgezehrt wird, und er soll ihn **überleben**; beides zugleich geht allein über die Heilung, denn
-jede Minderung nimmt genau den Strom weg, der den Schild brechen soll.
+**Die Sperre setzt unter der Barriere die Rangregel „Heilung vor Minderung“ durch** (seine Vorgabe für alle Jobs,
+Konzept 08, „Die Vorgaben des Auftraggebers“, Vorgabe 2). Der Träger soll den Strom **abbekommen**, damit der Schild
+aufgezehrt wird, und ihn **überleben**; beides zugleich geht allein über die Heilung, weil jede Minderung genau den
+Strom wegnimmt, der den Schild brechen soll. Außerhalb der Barriere ist die Rangregel nicht gesichert: Die Heilung
+gewinnt im Dispatch nur denselben Platz, im nächsten fällt die Minderung trotzdem (*Defekt*, TODO,
+„Heilung vor Minderung: Minderung ohne Bedingung, dass die Heilung nicht reicht“).
 
-Der Dispatch erfüllt das: In beiden Pfaden steht die Heilung vor der Verteidigung —
-im Fähigkeitenpfad `HealAreaAbility` und `HealSingleAbility` vor `DefenseAreaAbility` und
-`DefenseSingleAbility` (`CustomRotation_Ability.cs`), im GCD-Pfad ebenso. Sind beide Zustände zugleich gesetzt,
-gewinnt die Heilung ohne weiteres Zutun.
+**Heilung ist davon ausdrücklich nicht betroffen.** Eine Barriere absorbiert Schaden, bevor er die HP erreicht; weder
+ein HoT noch eine direkte Heilung steht dem Aufzehren im Weg, und ein Träger, der vorher stirbt, bekommt gar kein Dark
+Arts. Das ist ein Schluss aus dem Wirktext, nicht wörtlich belegt; Herleitung und Beleglage stehen in Konzept 09,
+„Klasse A+ — The Blackest Night: eine Frage der Werkzeugwahl, nicht der Rückhaltung“.
 
-**Heilung ist davon ausdrücklich nicht betroffen.** Eine Barriere absorbiert Schaden, bevor er die HP
-erreicht; der Gesundheitsstand des Trägers ändert nichts an ihrem Verbrauch. Weder ein HoT noch eine
-direkte Heilung steht dem Aufzehren im Weg — die einzige Kopplung läuft umgekehrt, denn ein Träger,
-der vorher stirbt, bekommt gar kein Dark Arts.
-
-**Umfang der Sperre.** „Keine Schadensminderung“ meint jede eigene Minderung, die den Strom auf den Träger drosselt
-und nicht dem Überleben dient; Reflexion und Abtausch sind seine Beispiele. Solange die Barriere im Gruppenpull auf dem
+**Umfang der Sperre.** „Keine Schadensminderung“ meint jede eigene Minderung, die den Strom auf den Träger drosselt und
+nicht dem Überleben dient; Reflexion und Abtausch sind seine Beispiele. Solange die Barriere im Gruppenpull auf dem
 Dunkelritter steht, fallen deshalb nicht: Reflexion, Abtausch für seinen Slow, Oblation auf sich, Dark Mind und Dark
-Missionary. Sie kommen nach dem Bruch oder Ablauf, höchstens 7 s später. Die große Minderung (Shadowed Vigil, Shadow
-Wall) und Schutzwall folgen der Regel des Überlebens: Sie fallen, wenn seine Gesundheit beim gemessenen Verlauf sonst
-unter ihre Schwelle fiele (Konzept 09, „Die Abwehr im Pull“) – Überleben geht vor Dark Arts. Living Dead mindert
-nichts und ist nicht betroffen.
+Missionary. Sie kommen nach dem Bruch oder Ablauf, höchstens 7 s später. Wie jede strategische Rückhaltung weicht die
+Sperre, sobald ein Mitglied in Gefährdungsklasse 1 steht (Konzept 08, „Die Stufen“, Schranke). Die große Minderung
+(Shadowed Vigil, Shadow Wall) und Schutzwall folgen der Regel des Überlebens: Sie fallen, wenn seine Gesundheit beim
+gemessenen Verlauf sonst unter ihre Schwelle fiele (Konzept 09, „Die Abwehr im Pull“) – Überleben geht vor Dark Arts.
+Living Dead mindert nichts und ist nicht betroffen.
 
 Gebaut ist davon die Sperre der beiden Reflexion-Zweige (Flächen- und Einzelabwehr) und des Abtausch-Zweigs auf dem
 Pull (`DRK_Reborn.HoldMitigationForBarrier()`), auf der Heilerseite `WHM_Reborn.ShouldHoldHolyForBarrier()`, Option
@@ -55,13 +52,71 @@ stehender Barriere und die Minderungen anderer Jobs auf dem Träger – die Stuf
 
 Den Gruppenpull erkennt jede Seite an der Gegnerzahl ihrer eigenen Regel, statt an einer zweiten Zahl daneben: der
 Dunkelritter an `BlackestNightMinHostiles` (ab Werk 4) Gegnern in seiner Reichweite, der Weißmagier an der Gegnerzahl
-seiner Sanctus-Regeln (Konzept 08). Unberührt bleiben die zentralen Abtausch-Zweige gegen Rückstoß: Von einer Plattform
-geworfen zu werden ist keine Schadensfrage. Deshalb fällt Abtausch auf dem Pull nicht, solange BossModReborn einen
-Rückstoß ankündigt, der nach dem Ende seiner Wirkung (6 s, Wirktext) und vor dem Ende seiner Abklingzeit landet
-(`ArmsLengthSlowsPull`, alle Tanks, A212, A219); einen Rückstoß innerhalb der Wirkung deckt der Einsatz mit ab. Die
-Regel greift auch bei einem Boss mit Adds — der Boss zählt dabei nicht mit (A236) —; für den Slow verbraucht, fehlte
-Abtausch dort dem Rückstoß. Ohne Modul gibt es keine Ankündigung: Abtausch fällt im Pull, und ein Rückstoß in den
-folgenden 120 s (Abklingzeit, Wirktext) trifft ohne ihn – der Preis der Option in Inhalten ohne Modul.
+seiner Sanctus-Regeln (Konzept 08). Unberührt von der Sperre bleibt Abtausch gegen Rückstoß: Von einer Plattform
+geworfen zu werden ist keine Schadensfrage. Abtausch für seinen Slow folgt der Regel aller Tanks (Konzept 02,
+„Tanks (PLD · WAR · DRK · GNB)“, „Identisch in allen vier“, Punkt 6): Er unterbleibt, solange BossModReborn einen
+Rückstoß ankündigt, den er abfangen soll; beim Dunkelritter ist der Pull dieser Regel seine Barrierenzahl
+`BlackestNightMinHostiles`.
+
+## Anforderungen und tragende Annahmen
+
+Jede Regel dieses Konzepts, die ins Spielgeschehen eingreift, mit ihrer Herkunft, dem prüfbaren Kriterium, dem Ort im
+Konzept, dem Beleg und dem Weg, auf dem eine Sitzung sie bestätigt oder widerlegt. Die Spurzeilen stehen in
+`DefenseTrace.log`.
+
+| # | Vorgabe | prüfbares Kriterium | Ort | Beleg | Messweg |
+|---|---|---|---|---|---|
+| V1 | Steht die Barriere im Gruppenpull, keine Schadensminderung (seine Vorgabe) | solange The Blackest Night im Gruppenpull auf dem Dunkelritter steht, fallen Reflexion und Abtausch für seinen Slow nicht; Oblation auf sich, Dark Mind und Dark Missionary ebenso nicht (offen, TODO, „The Blackest Night im Pull: Sperre für jede Minderung, offene Lagen“); große Minderung und Schutzwall nach der Regel des Überlebens; die Schranke bei Gefährdungsklasse 1 hebt die Sperre auf | „Umfang der Sperre“ | Wirktext 7393: Dark Arts nur bei vollständigem Verbrauch | „broke (Dark Arts)“ gegen ausgelaufene Barrieren, je Zeile mit Strom und Gegnerzahl |
+| V2 | Im Wall-to-Wall allein und erst ab mehr als drei Gegnern (seine Klarstellung, 10.09.2026) | der Pull-Zweig verlangt `BlackestNightMinHostiles` (ab Werk 4) Gegner und keine große Minderung | „Die sechs Bedingungen des Pull-Zweigs“ | A47 | Gegnerzahl in der Zeile je Barriere |
+| V3 | Beim Tankbuster ist alles richtig (dieselbe Klarstellung) | beim Tankbuster gilt keine der sechs Bedingungen; einen gemessenen entscheidet der Plan des geringsten Mittels | „Sachstand“ | Konzept 09, „Gemessener Tankbuster: das geringste Mittel“ | Plan-Zeilen nach Konzept 09 |
+| V4 | Beim Weißmagier keine Betäubung durch Sanctus, solange die Barriere steht (seine Vorgabe) | Sanctus wartet, solange ein Tank im Gruppenpull The Blackest Night trägt, die Barriere die Wirkzeit überdauert und ein Gegner im Wirkbereich weder betäubt noch immun ist | „Die Gegenrichtung: der Weißmagier hält Sanctus zurück“ | Wirktexte 139 und 25860 | keiner |
+| V5 | Heilung vor Minderung (seine Vorgabe für alle Jobs, Konzept 08) | unter der Barriere fällt keine Minderung, die den Strom drosselt; die Heilung bleibt frei | „Vorgabe des Auftraggebers“ | Wirktext 7393 | keiner |
+| V6 | Ein Einstellungstext bindet (A157) | der Party-Zweig greift nur mit `BlackLantern` | „Warum Party-Zweig und Selbstschutz eigene Bedingungen brauchen“ | Optionstext | keiner |
+| V7 | Sicherheit vor Schaden, gewichtet mit der Wahrscheinlichkeit (Spielweise) | ein Mitglied unter Temporärer Unverwundbarkeit zählt im Party-Zweig wie jedes andere | „Der Party-Zweig und der Wiederbelebte“ | Mitschnitt vom 09.12.2026: 49 Fenster, Median 21 % | ACT, Zeile 26 (Vorhersage dort) |
+| V8 | Der im Kampf sinnvollere Wert als Voreinstellung (seine Regel, 29.09.2026) | `BlackestNightUsage` ab Werk `TankbusterHeavyPullOrLowHealth`; `HoldHolyForBlackestNight` ab Werk an | „Sachstand“; „Die Gegenrichtung: der Weißmagier hält Sanctus zurück“ | – | Vergleich mit `WheneverDefensesOpen` über die Zeilen je Barriere (TODO, „The Blackest Night im Pull: Sperre für jede Minderung, offene Lagen“) |
+
+Die Rangfolge „Reflexion vor der Barriere“ im Pull ist meine Ableitung, keine seiner Vorgaben: Die kostenlose
+Gruppenminderung geht vor 3000 MP für einen Charakter („Reprisal zuerst“).
+
+**Tragende Annahmen.** Jede trägt eine Regel; was geschieht, wenn sie nicht stimmt, und welcher Lauf es zeigt:
+- *Der Strom der letzten 7 s hält 7 s weiter an* (V2, Bedingung 6). Ob der Strom die Verbrauchsrate erreicht, misst die
+  Regel selbst, statt es an der Gegnerzahl anzunehmen; ob die Barriere dann brach, schreibt `DefenseTrace.log` je
+  Barriere. Die Annahme versagt in zwei Lagen. Am Ende eines Pulls sterben die Gegner innerhalb der Wirkdauer: Die
+  Barriere fällt und bricht nicht mehr – 3000 MP ohne Dark Arts, kein Schaden an der Sicherheit. Nach dem Ende einer
+  Betäubung oder großen Minderung enthält die Messung gedrosselte Sekunden und liegt zu tief: Die Barriere kommt bis zu
+  7 s später. Lauf: der Anteil „broke (Dark Arts)" gegen ausgelaufene Barrieren, mit Strom und Gegnerzahl je Zeile
+  (TODO, „The Blackest Night im Pull: Sperre für jede Minderung, offene Lagen“).
+- *Vier Gegner erreichen die Verbrauchsrate* (V2). Stimmt sie nicht, wartet die Barriere auf die Messung, die den Fall
+  abfängt; nur mit „In a pull, use The Blackest Night only once the damage you take would break it" aus fällt sie dann
+  ohne Bruch.
+- *Heilung berührt den Auslöser nicht* (V5): Schluss aus dem Wirktext. Stimmt sie nicht, kostete Heilung unter der
+  Barriere Dark Arts; die Sperre änderte das nicht, sie betrifft nur Minderung.
+- *Ein Heilerschild wird nach der Barriere aufgezehrt* (Gemeinschaftsquelle). Stimmt sie nicht, verzögert ein
+  Heilerschild den Bruch, und die Barriere läuft eher aus – 3000 MP ohne Dark Arts.
+- *Ein Tankbuster bricht die Barriere* (V3): für Raids und Prüfungen hoher Stufe nach The Balance „almost impossible“
+  nicht zu brechen, für jeden gemessenen nach der Tankbuster-Tabelle; für einen ungemessenen in anderem Inhalt eine
+  Annahme. Stimmt sie nicht, kostet die Barriere 3000 MP ohne Dark Arts und schützt trotzdem.
+
+**Falsifikation je Regelgruppe.** Je drei Hypothesen: *Kein Defekt* (ohne die Regel ginge nichts schief), *Option
+falsch* (eine andere wäre besser), *ausgeliefert, und nichts ändert sich – warum?* Dazu die Nullvariante.
+- *Sperre unter der Barriere (V1, V5).* Kein Defekt: widerlegt – ohne sie fällt Reflexion oder Abtausch unter der
+  Barriere, der nötige Strom steigt um ein Neuntel oder ein Fünftel, und sie läuft eher aus. Option falsch: Minderung
+  zuerst wäre sicherer – die Regel des Überlebens und die Schranke bei Gefährdungsklasse 1 nehmen diese Lagen aus; der
+  Preis ist Reflexion bis zu 7 s später. Nichts ändert sich: unter `BlackestNightMinHostiles` Gegnern, im Bosskampf, und
+  bei Oblation auf sich, Dark Mind und Dark Missionary, die die Sperre noch nicht trägt (TODO). Nullvariante: Reflexion
+  und Abtausch fallen unter der Barriere wie sonst.
+- *Pull-Zweig (V2).* Kein Defekt: widerlegt – ohne die Bedingungen fällt die Barriere bei jedem Öffnen der Einzelabwehr,
+  auch bei zwei Gegnern, die 3,6 % je Sekunde nur mit je 1,8 % erreichen. Option falsch: Die Messung lässt die Barriere
+  am Pullbeginn 7 s warten; der Notfall unter der Gesundheitsschwelle wartet auf nichts. Nichts ändert sich: In Pulls,
+  die kürzer sind als Verlangsamung und Betäubungskette („Der Ablauf eines Pulls“, rund 30 bis 40 s mit Weißmagier und
+  Abtausch), kommt die Barriere über diesen Zweig nicht. Nullvariante: `WheneverDefensesOpen`, wählbar.
+- *Gegenrichtung (V4).* Kein Defekt: widerlegt – betäubt der Weißmagier das Rudel unter der Barriere, steht der Strom,
+  und sie läuft aus. Option falsch: Sanctus ist sein einziger Flächenzauber ohne Vorbedingung; der Preis ist
+  Einzelzielschaden für höchstens die 7 s der Barriere, begrenzt durch die zwei Grenzen der Regel. Nichts ändert sich:
+  ohne Weißmagier unter RSR, und wenn das ganze Rudel schon betäubt ist (*Defekt*, TODO,
+  „Spielraum der Betäubung: ein betäubter Gegner zählt als nicht mehr betäubbar“). Nullvariante:
+  `HoldHolyForBlackestNight` aus.
+- *Party-Zweig und Wiederbelebter (V6, V7):* „Der Party-Zweig und der Wiederbelebte“, Falsifikation dort.
 
 ## Sachstand
 
@@ -71,35 +126,35 @@ Bedingungen statt eines Platzes in der Prioritätsliste wie Rampart oder Reprisa
 
 1. **Der Party-Zweig fragt seine Option ab.** `BlackLantern` steuert, ob die Fähigkeit auf das
    Party-Mitglied mit den niedrigsten HP geht (A44 bis A50).
-2. **Der Selbstschutz-Zweig hat eine Zeitpunktwahl** (`BlackestNightUsage`) mit drei
-   Stufen. Voreinstellung ist die bedingte Stufe mit Notfall, `TankbusterHeavyPullOrLowHealth` (seine Regel für
-   Voreinstellungen, 29.09.2026: der im Kampf sinnvollere Wert).
+2. **Der Selbstschutz-Zweig hat eine Zeitpunktwahl** (`BlackestNightUsage`) mit drei Stufen. Voreinstellung ist die
+   bedingte Stufe mit Notfall, `TankbusterHeavyPullOrLowHealth` (seine Regel für Voreinstellungen, 29.09.2026: der im
+   Kampf sinnvollere Wert): Sie behält die 3000 MP für Treffer, die die Barriere füllen, und der Notfall unter der
+   Gesundheitsschwelle bleibt.
 3. **Zwei Prüfgrößen liegen zentral** in `CustomRotation_OtherInfo`: `TankbusterOnMe` und
    `HasMajorMitigation`; `SurveyStuns` hat eine Überladung mit der Trefferzahl.
 4. **Die Gegenrichtung steht beim Weißmagier** (`WHM_Reborn.ShouldHoldHolyForBarrier()`, Option
    `HoldHolyForBlackestNight`): Sanctus wartet, solange ein Tank die Barriere trägt. Ohne diese
    Seite behandelt die Betäubungsbedingung nur den Fall, dass der Heiler zuerst da war.
 
-**Ihre Größe ist zugleich der Maßstab für alle anderen.** The Blackest Night ist die größte Barriere,
-die ihre Deckung im Wirktext als Anteil der Maximalgesundheit nennt und auf ein anderes Mitglied gelegt werden kann —
-„absorbs damage totaling 25 % of target's maximum HP" (`ActionId.resx`, Aktion 7393). Manaward nennt 30 %, trägt aber
-nur die Schwarzmagierin selbst; Shake It Off nennt 15 % (Konzept 13). Dieser Wert ist seit A108 die Obergrenze der
-Flächenbewertung: Ein Treffer ab 25 % der Maximalgesundheit gilt als groß, unabhängig vom Zustand der
-Gruppe. Und er ist der erste belegte Eintrag für die Wahl des Mittels nach Treffergröße
-(`08-mitigation-synergy.md`, „Die Antwort auf einen eingehenden Treffer") — eine Barriere dieser
-Größe ist die passende Antwort auf einen Treffer dieser Größe, nicht auf jeden.
+**Ihre Größe ist zugleich der Maßstab für andere Regeln.** Ihre 25 % der Maximalgesundheit
+(„absorbs damage totaling 25 % of target's maximum HP", `ActionId.resx`, Aktion 7393) sind die Obergrenze der
+Flächenbewertung: Ein Treffer ab diesem Anteil gilt als groß, unabhängig vom Zustand der Gruppe (Konzept 13,
+„Der Maßstab: der gemessene Anteil, mit belegter Obergrenze“, dort mit dem Vergleich der übrigen Schilde). Und sie sind
+der erste belegte Eintrag für die Wahl des Mittels nach Treffergröße (Konzept 08,
+„Die Antwort auf einen eingehenden Treffer“): Eine Barriere dieser Größe ist die passende Antwort auf einen Treffer
+dieser Größe, nicht auf jeden.
 
 | Stufe | Bedingung |
 |---|---|
 | `WheneverDefensesOpen` | keine zusätzliche Bedingung — die Barriere fällt, sobald der Pfad sie erreicht |
 | `TankbusterOrHeavyPull` | `TankbusterOnMe` **oder** der gestaffelte Pull |
-| `TankbusterHeavyPullOrLowHealth` (Voreinstellung) | wie `TankbusterOrHeavyPull`, **oder** Gesundheit ≤ `BlackestNightHealthRatio` (Voreinstellung seines Reglers, 60 %; eine Zahl ohne Herleitung aus dem Spiel, als Ausnahme geführt, A340) |
+| `TankbusterHeavyPullOrLowHealth` (Voreinstellung) | wie `TankbusterOrHeavyPull`, **oder** Gesundheit ≤ `BlackestNightHealthRatio` (ab Werk 60 %; eine Zahl ohne Herleitung aus dem Spiel, als begründete Ausnahme der Prüfung fester Werte geführt, A340) |
 
 Der **gestaffelte Pull** verlangt sechs Dinge gleichzeitig:
 
 | Bedingung | Grund |
 |---|---|
-| `NumberOfHostilesInRange >= BlackestNightMinHostiles` (Vorgabe 4) | erst ab genug Gegnern kann der Schadensstrom die Verbrauchsrate erreichen |
+| `NumberOfHostilesInRange >= BlackestNightMinHostiles` (ab Werk 4: seine Vorgabe „erst ab mehr als drei Gegnern“) | erst ab genug Gegnern kann der Schadensstrom die Verbrauchsrate erreichen |
 | `!HasMajorMitigation` | die Barriere steht allein (seine Vorgabe); eine große Minderung hebt den nötigen Strom um ein Viertel bis zwei Drittel |
 | `!GroupStunRunning()` | eine Gruppenbetäubung hält den Strom ganz an |
 | `!PackSlowed()` | eine verlangsamte Gruppe verdünnt ihn für die Dauer des Debuffs auf 83 % |
@@ -107,14 +162,14 @@ Der **gestaffelte Pull** verlangt sechs Dinge gleichzeitig:
 | der Schaden der letzten 7 s erreicht 25 % der Maximalgesundheit (`StreamWouldBreakBarrier`, A340) | gemessen, was die Barriere hätte aufzehren müssen; Option „In a pull, use The Blackest Night only once the damage you take would break it", ab Werk an |
 
 **Die letzte Bedingung misst, was die Gegnerzahl nur annimmt** (A340). Ob vier Gegner 25 % in 7 s erreichen, hängt an
-ihrer Stärke, an Stufe und Synchronisation; niemand prüfte es. Gelesen wird die Schadensaufzeichnung des
-Effekt-Handlers (`DataCenter.DamageTakenWithin`, über `AddDamageRec`, Upstream seit 2023): der Anteil der
-Maximalgesundheit, den gegnerische Aktionen in der Wirkdauer der Barriere nahmen, nach der Minderung, die stand –
-genau das, was die Barriere getroffen hätte. Beide Zahlen kommen aus dem Wirktext. Der Preis: Am Pullbeginn wartet die Barriere, bis 7 s
-Strom gemessen sind; fiel Abtausch für seinen Slow, wartet sie bis zum Ende der Verlangsamung („Der Ablauf eines
-Pulls“). Der Notfall bei niedriger Gesundheit wartet auf nichts. Die Messung liest die vergangenen 7 s und schließt
-auf die nächsten; das ist eine tragende Annahme, keine Garantie („Was die Messung trägt“). `DefenseTrace.log` schreibt je eigener Barriere, ob sie brach
-(„broke (Dark Arts)") oder auslief, mit dem Strom davor und der Gegnerzahl.
+ihrer Stärke, an Stufe und Synchronisation; niemand prüfte es. Gelesen wird die Schadensaufzeichnung des Effekt-Handlers
+(`DataCenter.DamageTakenWithin`, über `AddDamageRec`, Upstream seit 2023): der Anteil der Maximalgesundheit, den
+gegnerische Aktionen in der Wirkdauer der Barriere nahmen, nach der Minderung, die stand – genau das, was die Barriere
+getroffen hätte. Beide Zahlen kommen aus dem Wirktext. Der Preis: Am Pullbeginn wartet die Barriere, bis 7 s Strom
+gemessen sind; fiel Abtausch für seinen Slow, wartet sie bis zum Ende der Verlangsamung („Der Ablauf eines Pulls“). Der
+Notfall bei niedriger Gesundheit wartet auf nichts. Die Messung liest die vergangenen 7 s und schließt auf die nächsten;
+das ist eine tragende Annahme, keine Garantie („Anforderungen und tragende Annahmen“). `DefenseTrace.log` schreibt je
+eigener Barriere, ob sie brach („broke (Dark Arts)") oder auslief, mit dem Strom davor und der Gegnerzahl.
 
 Beim Tankbuster gilt **keine** der sechs Bedingungen, und der Notfallzweig bei niedriger Gesundheit wartet ebenfalls
 auf nichts. Für einen **gemessenen** Tankbuster entscheidet der Tankbuster-Plan (Konzept 09, „Gemessener Tankbuster:
@@ -178,23 +233,22 @@ decken sie die doppelte Zeit. Für die Barriere kommt hinzu, dass eine parallele
 Strom unter die Verbrauchsrate drückt — aus 3,6 % pro Sekunde werden 5,1 % unter Shadow Wall und
 6,0 % unter Shadowed Vigil.
 
-**Heilerschilde** sind in beiden Lagen kein Hindernis: Die Verbrauchsreihenfolge des Spiels führt The Blackest Night
-auf Rang 3, Eukrasian Diagnosis auf 4 und Divine Benison auf 12 (A36, Spielerdokumentation); ein Heilerschild wird nach
-der eigenen Barriere aufgezehrt. Vor ihr stehen nur Crest of Time Borrowed (Schnitter) und die Tempera-Schilde
-(Piktomant), Ränge 1 und 2: Auf diesen Trägern – im Party-Zweig und bei der Hilfe für das Ziel eines Tankbusters –
-bricht sie erst nach deren Schild (Konzept 09, „Klasse A+ — The Blackest Night: eine Frage der Werkzeugwahl, nicht der
-Rückhaltung“).
+**Heilerschilde** sind in beiden Lagen kein Hindernis: Nach der Verbrauchsreihenfolge wird ein Heilerschild nach der
+eigenen Barriere aufgezehrt (Gemeinschaftsquelle; Ränge und Beleglage in Konzept 09,
+„Klasse A+ — The Blackest Night: eine Frage der Werkzeugwahl, nicht der Rückhaltung“). Vor ihr stehen in derselben
+Tabelle nur Crest of Time Borrowed (Schnitter) und die Tempera-Schilde (Piktomant), Ränge 1 und 2: Auf diesen Trägern –
+im Party-Zweig und bei der Hilfe für das Ziel eines Tankbusters – bricht sie erst nach deren Schild (Konzept 09,
+„Klasse A+ — The Blackest Night: eine Frage der Werkzeugwahl, nicht der Rückhaltung“).
 
 ### Die sechs Bedingungen des Pull-Zweigs
 
-**Genug Gegner.** Die Schwelle steht als eigene Rotationsoption, nicht als Ableitung der
-Mitigations-Sustain-Zahl: Dort geht es um die Aufrechterhaltung eines Debuffs, hier um eine
-Verbrauchsrate. Was die Zahl leisten kann, ist, die Fähigkeit aus Lagen herauszuhalten, in denen
-sicher zu wenig Schaden kommt — zwei Gegner erreichen 3,6 % pro Sekunde nur, wenn jeder 1,8 %
-beiträgt, was für gewöhnlichen Trash unplausibel ist. Was sie **nicht** leisten kann, ist eine
-Garantie: Dafür müsste der Schaden je Gegner bekannt sein, und der hängt an Inhalt, Stufe und
-Gegnertyp. Die Vorgabe 4 entspricht rund 0,9 % je Gegner und Sekunde und ist eine Annahme. Den Strom selbst
-misst die sechste Bedingung („Sachstand“, A340); die Zahl bleibt als seine Untergrenze.
+**Genug Gegner.** Die Schwelle steht als eigene Rotationsoption, nicht als Ableitung der Mitigations-Sustain-Zahl: Dort
+geht es um die Aufrechterhaltung eines Debuffs, hier um eine Verbrauchsrate. Was die Zahl leisten kann, ist, die
+Fähigkeit aus Lagen herauszuhalten, in denen sicher zu wenig Schaden kommt — zwei Gegner erreichen 3,6 % pro Sekunde
+nur, wenn jeder 1,8 % beiträgt, was für gewöhnlichen Trash unplausibel ist. Was sie **nicht** leisten kann, ist eine
+Garantie: Dafür müsste der Schaden je Gegner bekannt sein, und der hängt an Inhalt, Stufe und Gegnertyp. Die 4 ist seine
+Vorgabe; dass vier Gegner die Verbrauchsrate erreichen (rund 0,9 % je Gegner und Sekunde), ist eine Annahme. Den Strom
+selbst misst die sechste Bedingung („Sachstand“); die Zahl bleibt als seine Untergrenze.
 
 **Keine große Minderung.** Seine Vorgabe verlangt, dass die Barriere im Pull allein steht. In der harten Fassung —
 keine andere Verteidigung darf laufen — käme sie kaum: Im Pull fallen die kurzen Minderungen sofort und die großen
@@ -220,14 +274,15 @@ lief. Und sie hält die Barriere unter einer großen Minderung auch dann zurück
 das ist der Preis von „allein“, keine Aussage über den Bruch: Der Tank nimmt in dieser Zeit je ausgelassener Barriere
 bis zu 25 % seiner Maximalgesundheit mehr, gedeckt von der großen Minderung und dem Notfall unter der
 Gesundheitsschwelle.
+
 `StatusHelper.RampartStatus` führt genau die starken, und dieselbe Liste tragen Shadow Wall und
 Shadowed Vigil bereits als `StatusProvide` (`ModifyShadowWallPvE`, `ModifyShadowedVigilPvE` in `DarkKnightRotation`) — die Staffelung
 ist im Projekt etabliert, The Blackest Night stand nur außerhalb. Über `StatusProvide` kann sie
 diese Staffelung nicht ausdrücken, weil ihr eigener Status eine Barriere ist und kein
 Minderungsstatus; deshalb steht die Prüfung in der Rotation.
 
-Oblation bleibt zusätzlich aus einem zweiten Grund außen vor: Sie steht im selben Pfad **vor** der
-Barriere, die sonst hinter ihrer eigenen Vorgängerin hängen bliebe.
+Oblation zählt zusätzlich nicht als starke Minderung, weil sie im selben Pfad unmittelbar vor der Barriere fällt: Zählte
+sie, sperrte jede Oblation die gleich danach fällige Barriere.
 
 **Keine Gruppenbetäubung.** Eine Betäubung ist der Grenzfall der Minderung: Für ihre Dauer kommt
 nicht weniger Schaden, sondern gar keiner. Sanctus (Holy), ab Stufe 82 Sanctga (Holy III), hält alles im
@@ -242,7 +297,7 @@ Wer betäuben kann, entscheidet über die Reichweite der Regel:
 | Rolle | Aktion | Wirkung | Dauer |
 |---|---|---|---|
 | Heiler | Sanctus, Sanctga — **nur Weißmagier** | Fläche, 8 Yalm | 4 s |
-| Tank | Schildhieb — nur Paladin | Einzelziel | 6 s |
+| Tank | Schildschlag — nur Paladin | Einzelziel | 6 s |
 | Tank | **Tiefschlag — alle Tanks, auch der Dunkelritter** | Einzelziel | 5 s |
 | Nahkampf | Stolperfalle | Einzelziel | 3 s |
 | Occult Crescent | Occult Falcon (Fläche) · Mineuchi (Einzelziel) | Fläche / Einzelziel | 4 s · 6 s |
@@ -263,15 +318,15 @@ mindestens die Hälfte der Gegner in Reichweite. Gemessen wird über die Jobreic
 (`DataCenter.JobRange`, für Tanks drei Yalm) — dieselbe Menge, über die auch die Gegnerzahl zählt,
 denn beide Bedingungen beantworten dieselbe Frage.
 
-**Über die Lücke zwischen zwei Sanctus trägt der Halt, solange die nächste Betäubung sichtbar kommt**
-(A215), und nur solange die Gegner noch betäubbar sind. Zwei Fälle, beide aus dem Spielzustand gelesen:
+**Über die Lücke zwischen zwei Sanctus trägt der Halt, solange die nächste Betäubung sichtbar kommt** (A215), und nur
+solange im Wirkbereich ein Gegner weder betäubt noch immun ist (`headroom`). Zwei Fälle, beide aus dem Spielzustand
+gelesen:
 
 - **Ein Mitspieler wirkt gerade eine Flächenbetäubung um sich** (A560: eine Aktion mit Wirkzeit und Wirkradius, nicht
   auf einen Punkt gezielt, deren Wirktext „Stun Duration" nennt – heute Sanctus und Sanctga), und das Rudel steht in
   deren Radius um ihn (Radius aus den Aktionsdaten, dieselbe Anteilsregel wie bei der Betäubung selbst: mindestens zwei
-  und mindestens die Hälfte der Gegner in Reichweite). Dann landet die nächste Betäubung mit dem Ende des Wirkens. Sanctus und ab
-  Stufe 82 Sanctga (Holy III) wirken 1,5 s, Wiederaufnahme 2,5 s, Radius 8 y, Betäubung 4 s (deutscher und
-  englischer Job-Guide, abgerufen 29.09.2026).
+  und mindestens die Hälfte der Gegner in Reichweite). Dann landet die nächste Betäubung mit dem Ende des Wirkens
+  (Wirkzeit, Erholzeit, Radius und Betäubungsdauer: Konzept 08, „Ein einziger Einschub genügt“).
 - **Höchstens einen globalen Cooldown nach dem Ende der Betäubung** — die Zeit, die der Weißmagier braucht,
   um mit seinem nächsten GCD das nächste Sanctus zu beginnen. Beginnt er es, trägt der erste Fall weiter.
 
@@ -310,20 +365,20 @@ nicht; nach ihrem Ende gilt die GCD-Frist. Ein Heiler der Gefährtenunterstützu
 1,5 s, 8 y; 38085: 1,0 s, 8 y; ihre `ActionTransient`-Zeilen sind leer); ihr Kommen erkennt die Prüfung deshalb nicht,
 ihre Betäubung wie jede andere am Status. Ein NPC steht zudem nur mit „Heal and raise party NPCs" in der Gruppenliste.
 
-**Reprisal zuerst.** Der Pfad gibt je Gelegenheit **eine** Aktion zurück und arbeitet von oben nach
-unten (Einzelpfad, gelesen am 16.12.2026): große Minderung und Rampart für einen vorhergesagten Tankbuster (A241, A243) ·
-Oblation · Abtausch im Pull · The Blackest Night · Dark Mind · Shadowed Vigil/Shadow Wall · Rampart · Reprisal ·
-The Blackest Night auf das Ziel eines Tankbusters („Use The Blackest Night on another party member a tankbuster is
-aimed at", ab Werk an; Konzept 09, A373); Reprisal steht auch im Flächenpfad. Ohne eigene
-Bedingung fiele die Barriere vor Reflexion, sobald beide bereit sind, und Reflexion erst nach ihrem Bruch oder Ablauf
-(Sperre bei stehender Barriere). Für einen Pull ist das die verkehrte Rangfolge:
+**Reprisal zuerst.** Der Pfad gibt je Gelegenheit **eine** Aktion zurück und arbeitet von oben nach unten (Einzelpfad,
+gelesen am 16.12.2026): große Minderung und Rampart für einen vorhergesagten Tankbuster (A241, A243) · Oblation ·
+Abtausch im Pull · The Blackest Night · Dark Mind · Shadowed Vigil/Shadow Wall · Rampart · Reprisal · The Blackest Night
+auf das Ziel eines Tankbusters („Use The Blackest Night on another party member a tankbuster is aimed at", ab Werk an;
+Konzept 09, A373); Reprisal steht auch im Flächenpfad. Ohne eigene Bedingung fiele die Barriere vor Reflexion, sobald
+beide bereit sind, und Reflexion erst nach ihrem Bruch oder Ablauf („Umfang der Sperre“ unter
+„Vorgabe des Auftraggebers“). Für einen Pull ist das die verkehrte Rangfolge:
 
 | | Reprisal | The Blackest Night |
 |---|---|---|
 | Kosten | nur Abklingzeit | 3000 MP |
 | Wirkung | −10 % Schaden aller Gegner | Barriere über 25 % der maximalen Gesundheit |
 | Reichweite | ganze Gruppe | ein Charakter |
-| Dauer | 15 s | 7 s |
+| Dauer | 15 s (ab Stufe 98; darunter 10 s) | 7 s |
 
 Preis: Reflexion läuft noch, wenn die Barriere fällt, und hebt den nötigen Strom um ein Neuntel (aus 25 % werden
 27,8 %); die Messung enthält das, sobald Reflexion 7 s liegt. Hingenommen, weil Reflexion zu den schwachen Minderungen
@@ -385,14 +440,14 @@ zurück, solange ein Gruppenmitglied in Tankrolle The Blackest Night trägt
 Gegnern der Regel, und eine Barriere, die für einen Tankbuster auf dem Tank liegt, hält Sanctus nicht zurück – der
 Einzeltreffer bricht sie ohnehin.
 
-**Eine dritte Bedingung steht daneben und misst breiter.**
-`ShouldHoldHolyWhilePackSlowed` hält Sanctus zurück, solange mehr als die Hälfte der Gegner im Wirkradius
-verlangsamt ist und mindestens `HoldHolyMinSlowedHostiles` (Vorgabe 3) den Slow tragen — gleich durch wen, nicht nur
-durch die Barriere (Konzept 08, „Die Aussetzbedingung ist ein Anteil, mit Schranke“). Sie ist der dritte Zeitpunkt der Regel aus Konzept 08 und der Grund, warum die
-Verlangsamung hier in beide Richtungen wirkt: Sie hält die Barriere des Dunkelritters zurück
+**Eine dritte Bedingung steht daneben und misst breiter.** `ShouldHoldHolyWhilePackSlowed` hält Sanctus zurück, solange
+mehr als die Hälfte der Gegner im Wirkradius verlangsamt ist und mindestens `HoldHolyMinSlowedHostiles` (ab Werk 3) den
+Slow tragen — gleich durch wen, nicht nur durch die Barriere (Konzept 08,
+„Die Aussetzbedingung ist ein Anteil, mit Schranke“). Sie ist der dritte Zeitpunkt der Regel aus Konzept 08 und der
+Grund, warum die Verlangsamung hier in beide Richtungen wirkt: Sie hält die Barriere des Dunkelritters zurück
 (`PackSlowed`) **und** den Sanctus des Weißmagiers. Wie die beiden Nachbarbedingungen (`StretchHolyStun`,
-`HoldHolyForBlackestNight`) steht sie ab Werk an; bei ihr kommt hinzu, dass sie eine Anweisung des Auftraggebers mit
-einer Beobachtung aus dem Spiel dahinter ist (Stand 16.11.2026).
+`HoldHolyForBlackestNight`) steht sie ab Werk an; bei ihr kommt hinzu, dass Anteil und Mindestzahl seine Angabe sind und
+seine Beobachtung vom 27.09.2026 dahintersteht (Konzept 08, „Die Aussetzbedingung ist ein Anteil, mit Schranke“).
 
 **Das ist kein Warten aufeinander.** Bei Betäubung und Barriere wartet jede Seite nur, während der Zustand der
 anderen aktiv ist, und beide Zustände laufen von selbst ab — die Betäubung nach vier Sekunden, die Barriere nach
@@ -413,7 +468,7 @@ Wirktexte 37009 und 16535); ein zurückgehaltener GCD fällt sonst auf Einzelzie
 
 | Grenze | Wirkung |
 |---|---|
-| nur solange die Betäubung noch landen könnte (`headroom`) | mit der Betäubungsimmunität endet die Rückhaltung für den Rest des Pulls |
+| nur solange im Wirkbereich ein Gegner weder betäubt noch immun ist (`headroom`, Konzept 08, „Wozu die Aussetzbedingungen da sind“) | mit der Betäubungsimmunität endet die Rückhaltung für den Rest des Pulls. Steht das ganze Rudel in einer laufenden Betäubung, endet sie ebenfalls, und der nächste Sanctus überschreibt die Betäubung und nimmt der Barriere den Strom (*Defekt*, TODO, „Spielraum der Betäubung: ein betäubter Gegner zählt als nicht mehr betäubbar“) |
 | nur solange die Barriere die Wirkzeit überdauert (`WillStatusEnd` gegen `Info.CastTime`) | eine auslaufende Barriere ist kein Wartegrund |
 
 Die Regel steht hinter `HoldHolyForBlackestNight`, ab Werk an (der im Kampf sinnvollere Wert, seine Vorgabe vom 29.09.2026). `StatusHelper.FullAbsorbRewardStatus`
@@ -428,14 +483,13 @@ und Selbstschutz trugen ohne die Regeln dieses Konzepts keine eigene Bedingung:
 
 | Weg | Fundstelle | ohne eigene Bedingung |
 |---|---|---|
-| Opener | `CountDownAction` | `remainTime <= 3f` im Countdown, von Upstream übernommen; Dark Arts bringt sie nur, wenn sie bis 4 s nach Kampfbeginn bricht („Randbedingungen“) |
+| Opener | `CountDownAction` | `remainTime <= 3f` im Countdown, von Upstream übernommen; Dark Arts bringt sie nur, wenn sie bis 4 s nach Kampfbeginn bricht („Opener und gespeicherte Stufen“) |
 | Party-Schild | Einzelabwehr, Party-Zweig | Ziel unter `BlackLanternRatio`, **ohne** `BlackLantern` zu prüfen |
 | Selbstschutz | Einzelabwehr | **keine** eigene Bedingung, zweite Priorität nach Oblation |
 
-Beim Party-Zweig ist die Absicht dreifach belegt: Der Optionstext verspricht Schaltbarkeit, die
-Oblation-Nachbarzeile prüft ihr Gegenstück `OblationLantern`. Verschärfend blendet die Oberfläche den Schwellwert aus, solange der
-Schalter aus ist (`Parent = nameof(BlackLantern)`) — die einzige Stellschraube des laufenden
-Zweigs war unsichtbar.
+Beim Party-Zweig ist die Absicht zweifach belegt: Der Optionstext verspricht Schaltbarkeit, die Oblation-Nachbarzeile
+prüft ihr Gegenstück `OblationLantern`. Verschärfend blendet die Oberfläche den Schwellwert aus, solange der Schalter
+aus ist (`Parent = nameof(BlackLantern)`) — die einzige Stellschraube des laufenden Zweigs war unsichtbar.
 
 Der Selbstschutz-Zweig öffnet mit `AutoStatus.DefenseSingle`, und dessen Tank-Zweig
 (`StateUpdater.ShouldAddDefenseSingle`) genügt schon eine dieser Lagen: zwei Gegner in Nahreichweite, die den
@@ -452,25 +506,96 @@ Tankbuster kommt, die andere, ob er auf mich kommt; der Rückfall „wirkt auf s
 erste. Auf die zweite übertragen, ließ er Schimmerschild und Stumpfsinn fallen, sobald ein Gegner eines großen Rudels
 angriff (C10).
 
+### Der Party-Zweig und der Wiederbelebte
+
+Beide Zweige auf ein Gruppenmitglied – The Blackest Night über `BlackLantern`, Oblation über `OblationLantern` – nehmen
+ein Mitglied unter Temporärer Unverwundbarkeit (Status 418, 5 s) wie jedes andere (`DRK_Reborn.CanUseOnLowestBelow`).
+*Upstream:* Seit 352f77f8f (11.01.2026, ohne Grund im Commit) überspringen dort beide Zweige dieses Mitglied. Ein
+Wiederbelebter steht zu Beginn des Schutzes weit unter der Schwelle: in seinem Mitschnitt vom 09.12.2026 im Median bei
+21 % (49 Fenster, kleinster Wert 21 %; der größte ist nicht festgehalten), unter Schwäche. *Im Kampf:* Ein Raidwide
+landet 5,5 s nach der Wiederbelebung. Mit Upstreams Filter geht die Barriere bis zum Ende des Schutzes an den Tank mit
+Aggro oder an niemanden; danach erst wird der Wiederbelebte Ziel, und zwischen dem Ende und der nächsten freien
+Fähigkeitslücke trifft ihn der Raidwide ohne Barriere bei 21 %. *Grundlagen:* Der Schutz endet mit seiner ersten Aktion
+(Wirktext; sein Hinweis vom 10.12.2026; 129 von 208 Wiederbelebten handelten innerhalb der 5 s, Konzept 11,
+„Nach der eigenen Wiederbelebung“), wann, entscheidet ein anderer Spieler – eine Annahme, kein tragender Grund. Eine
+Barriere wirkt auf ihn: Im selben Mitschnitt nahmen Wiederbelebte im Fenster fremde Barrieren an (Taurochole, Barriere
+aus Göttliche Umarmung, Seraphenbelehrt), die Status kamen an. The Blackest Night hält 7 s, Oblation 10 s (Tabelle unter
+„Keine große Minderung“), beide also länger als der ganze Schutz von 5 s.
+- *Optionen.* (0) Filter behalten. (a) Filter streichen: Der Wiederbelebte zählt wie jedes Mitglied, wie bei den
+  Heilungen (Konzept 07, „Der Wiederbelebte gilt als ungeschützt“). (b) Ihn nur nehmen, wenn ein angekündigter Treffer
+  nach dem Fenster und vor dem Ende der Barriere landet. (c) Ihn überspringen, solange der Rest des Fensters die
+  Wirkdauer überdeckt – trifft nie zu (5 s gegen 7 s und 10 s), also gleich (a). (d) Ihn erst nehmen, wenn sein Schutz
+  endet oder weniger als eine Fähigkeitslücke von ihm übrig ist.
+- *Abwägung.* (0) Stärke: Die Barriere geht an den Tank, der sie unter Autoangriffen bricht und Dark Arts bringt.
+  Schwäche: Der Wiederbelebte bei 21 % unter Schwäche bleibt bis zum Ende des Schutzes und der nächsten Fähigkeitslücke
+  ohne Barriere; Bedrohung: ein Raidwide gleich nach dem Fenster tötet ihn, und ohne ihn fehlt sein Schaden für den Rest
+  des Kampfes. (a) Stärke: Die Barriere überdauert das Fenster stets um mindestens 2 s, Oblation um 5 s; handelt er
+  früh, schützt sie ganz. Schwäche: Handelt er nicht (79 von 208), liegen 5 der 7 s auf einem Unverwundbaren; sie deckt
+  dann nur 2 s nach dem Fenster, und bis zur neuen Bereitschaft (15 s Abklingzeit) steht er ohne sie. Trifft ihn in 7 s
+  nichts, bricht sie nicht – kein Dark Arts, 3000 MP und 15 s Abklingzeit ohne Wirkung, und der Tank unter der Schwelle
+  bekommt sie in der Zeit nicht. Derselbe Preis gilt für jedes schwächste Mitglied, das nicht getroffen wird; die Option
+  fragt für niemanden nach kommendem Schaden. (b) Fragt nur beim Wiederbelebten nach angekündigtem Schaden – eine
+  Sonderregel ohne Grund, und unangekündigter Schaden (Treffer ohne Zauberleiste, BossModReborn ohne Modul) fiele
+  heraus. (d) Stärke: deckt immer volle 7 s verwundbare Zeit und verschwendet keine Sekunde auf den Schutz. Schwäche:
+  Handelt er früh (129 von 208), bleibt wie bei (0) die Lücke bis zur nächsten Fähigkeitslücke – in dem Moment, in dem
+  er bei niedriger Gesundheit verwundbar wird.
+- *Entscheidung:* (a). Sicherheit vor Schaden, gewichtet mit der Wahrscheinlichkeit: Er steht unter der Schwelle mit
+  Schwäche, und das Ende des Schutzes liegt in der Hand eines anderen Spielers. Maßgeblich ist die gefährliche Lage: Er
+  handelt früh und ist ab dann bei niedriger Gesundheit verwundbar – dort liegt die Barriere unter (a) schon, unter (0)
+  und (d) eine Fähigkeitslücke später. Handelt er nicht, erreicht ihn die Heilung im Fenster (Konzept 07,
+  „Der Wiederbelebte gilt als ungeschützt“), und am Ende des Schutzes braucht er die Barriere seltener [Schätzung: nicht
+  gemessen]; dort kostet (a) 3000 MP ohne Dark Arts und die Abklingzeit. Der Optionstext
+  („Use … on lowest HP party member“) nennt keine Ausnahme, und ein Einstellungstext bindet (A157). Universell: Kein
+  anderer Tank und kein Heiler lässt einen Wiederbelebten beim Schild aus (Textsuche nach `Transcendent` über
+  `RotationSolver/`, 10.12.2026: nur dieser Filter), nach der Änderung gilt für alle dasselbe.
+- *Falsifikation.* Kein Defekt? Der Filter lässt genau den Wiederbelebten aus, und der steht nach der Messung im Median
+  bei 21 %, weit unter der Schwelle 50 % (ab Werk) – er ist das Mitglied, das ihn trifft. Option falsch? Ist der Tank
+  stärker gefährdet, entscheidet das Punktemaß der Option wie bei jedem Mitglied; der Tank mit Aggro hat seine eigene
+  Minderung und die Heilung der Gruppe, der Wiederbelebte bei 21 % nichts. Ausgeliefert, und nichts ändert sich? Beide
+  Optionen sind ab Werk aus: Wer sie nicht einschaltet, sieht keinen Unterschied. *Vorhersage:* Mit einer der beiden
+  Optionen an zeigt ein ACT-Mitschnitt den Status von The Blackest Night oder Oblation (Zeile 26) auf einem Mitglied
+  innerhalb von 5 s nach dessen Temporärer Unverwundbarkeit (Zeile 26, Status 418), sobald es unter der Schwelle das
+  schwächste ist; bleibt das in einem Kampf mit Wiederbelebten unter der Schwelle aus, ist die Änderung unwirksam.
+- *Prüfmittel:* keins eigenes. Upstream führt den Filter in seinen Zeilen weiter (`DRK_Reborn.cs`, Stand 10.12.2026,
+  beide Zweige in einer Bedingung mit der Schwelle); der Fork hat sie durch `CanUseOnLowestBelow` ersetzt (A283, A971),
+  jede Änderung Upstreams dort kommt im Merge als Konflikt an, dessen Auflösung dieses Konzept liest. Ein Prüfskript für
+  eine Zeile ohne weiteren Leser wöge seinen Pflegeaufwand nicht auf.
+
+### Opener und gespeicherte Stufen
+
+Der Opener liest die Stufe nicht: Im Countdown gibt es weder Tankbuster noch Pull. Die Barriere bei −3 s steht bis +4 s
+und bringt Dark Arts nur, wenn den Dunkelritter bis dahin 25 % seiner Maximalgesundheit treffen – als ziehender Tank
+gegen einen Boss mit starken Auto-Angriffen ja, als zweiter Tank oder gegen schwache Auto-Angriffe nein. Dann kostet sie
+3000 MP, ein Edge of Shadow im Eröffnungsfenster, und ist 15 s nicht verfügbar (The Balance, „Referenzen“). Das
+Verhalten ist von Upstream übernommen und unterscheidet die Fälle nicht; das Kriterium ist offen (TODO,
+„The Blackest Night im Pull: Sperre für jede Minderung, offene Lagen“). Rotationskonfigurationen speichern Enums als
+**Namen**, nicht als Ordinalzahlen (`RotationConfigBase`, `TryParseEnum`) — die Reihenfolge der Stufen ist frei, ihre
+Bezeichner sind Vertrag. Ein gespeicherter Name, den das Enum nicht mehr kennt, fällt auf die Voreinstellung der
+Eigenschaft zurück (Upstream 6840fe963, 7.5.8.22); eine umbenannte Stufe verliert also die Wahl des Spielers, nicht mehr
+als das. Den MP-Haushalt führt `CheckDarkSide`: Edge gibt MP oberhalb von 8500 frei (eine Setzung ohne Herleitung aus
+dem Spiel); im Burst und gegen das Auslaufen von Darkside nur, solange danach die Kosten von The Blackest Night übrig
+bleiben („Keep at least 3000 MP", beide Kosten aus dem Spiel, A406), mit Dark Arts immer. Den Fall
+„Dark Arts liegt an, während die Barriere noch läuft" behandelt es selbst.
+
 ### Referenzen
 
 The Balance: Dark Knight Basic Guide, „Last Updated: 14 Aug, 2026“, „Patch Applicable: 7.5“, wörtlich gelesen am
 16.12.2026.
 
 - *Was die Regel stützt:* The Blackest Night „can be used liberally (at least once per mob pack) once unlocked";
-  „in a large dungeon pull or facing down a tankbuster in a high-end raid or trial, it’s almost impossible for it not
-  to break". Das stützt den Pull-Zweig im Grundsatz. Die Gegnerzahl 4 (`BlackestNightMinHostiles`) bleibt
-  Mindestbedingung, als seine Einstellung; The Balance nennt keine Zahl, nur „mob pack" und „large dungeon pull".
+  „in a large dungeon pull or facing down a tankbuster in a high-end raid or trial, it’s almost impossible for it not to break".
+  Das stützt den Pull-Zweig im Grundsatz. Die Gegnerzahl 4 (`BlackestNightMinHostiles`) bleibt Mindestbedingung, als
+  seine Vorgabe; The Balance nennt keine Zahl, nur „mob pack" und „large dungeon pull".
 - *Wo die Quelle weiter geht als die Regel:* „At least once per mob pack" erfüllt der Pull-Zweig nur in Pulls, die
   länger dauern als die Folge aus Verlangsamung und Betäubung („Der Ablauf eines Pulls“); seine Vorgabe, dass die
   Barriere allein steht, geht dem vor. Im Bosskampf nennt die Quelle auch den Strom: Dark Arts vor dem Burstfenster
-  „can be on auto-attacks, tankbusters, a raidwide, or anything you can", und „On boss auto-attacks, it should be
-  immediately obvious as to whether or not those auto-attacks break TBN during progression (they almost always
-  will)". Für die Auto-Angriffe eines Bosses hat die Barriere hier keinen Zweig: Der Pull-Zweig verlangt die
-  Gegnerzahl, der Tankbuster-Zweig einen Tankbuster, der Notfall die Gesundheitsschwelle. Zum Opener: „In some fights,
-  the boss’ auto-attacks are too weak to break The Blackest Night (TBN) used at -3s in the opener. In many cases, you
-  can leave TBN out of the opener with no loss" („Randbedingungen“). Beides steht im TODO („The Blackest Night im Pull:
-  Sperre für jede Minderung, offene Lagen“).
+  „can be on auto-attacks, tankbusters, a raidwide, or anything you can", und
+  „On boss auto-attacks, it should be immediately obvious as to whether or not those auto-attacks break TBN during progression (they almost always will)".
+  Für die Auto-Angriffe eines Bosses hat die Barriere hier keinen Zweig: Der Pull-Zweig verlangt die Gegnerzahl, der
+  Tankbuster-Zweig einen Tankbuster, der Notfall die Gesundheitsschwelle. Zum Opener:
+  „In some fights, the boss’ auto-attacks are too weak to break The Blackest Night (TBN) used at -3s in the opener. In many cases, you can leave TBN out of the opener with no loss"
+  („Opener und gespeicherte Stufen“). Beides steht im TODO („The Blackest Night im Pull: Sperre für jede Minderung,
+  offene Lagen“).
 - *The Balance zu Living Dead:* „an inexperienced healer may heal too much during Living Dead, preventing Walking
   Dead from activating" — dieselbe Lage, die die Living-Dead-Rückhaltung der Heiler regelt (Konzept 09).
 - *WrathCombo:* Die Fallarbeit für die Barriere steht in Konzept 15.
@@ -482,11 +607,12 @@ The Balance: Dark Knight Basic Guide, „Last Updated: 14 Aug, 2026“, „Patch
 `IsHostileCastingTank` entfernen. Das öffnet und schließt die Verteidigungskette **aller** Tanks;
 wie weit eine an einer Stelle plausible Änderung an diesem Flag reicht, steht unter „Sachstand“ (C9).
 
-**Die Rate aus der Gesundheitshistorie** (`GetCorrectedTTK`). Sie ist netto, nach jeder Heilung; die Barriere
-trifft den Schaden vor der Heilung. Gelesen wird deshalb die Schadensaufzeichnung des Effekt-Handlers (Sachstand). Einen
-eigenen Ringpuffer braucht das Messen nicht, und der Einwand, der Strom der letzten Sekunden sage nichts über die
-nächsten sieben, verwirft die Messung nicht (C123, A340): Den Puffer führt Upstream ohnehin, und die Gegnerzahl schließt ebenso aus der Gegenwart auf
-die nächsten sieben Sekunden, nur gröber. Wo der Schluss versagt, steht unter „Was die Messung trägt“.
+**Die Rate aus der Gesundheitshistorie** (`GetCorrectedTTK`). Sie ist netto, nach jeder Heilung; die Barriere trifft den
+Schaden vor der Heilung. Gelesen wird deshalb die Schadensaufzeichnung des Effekt-Handlers (Sachstand). Einen eigenen
+Ringpuffer braucht das Messen nicht, und der Einwand, der Strom der letzten Sekunden sage nichts über die nächsten
+sieben, verwirft die Messung nicht (C123, A340): Den Puffer führt Upstream ohnehin, und die Gegnerzahl schließt ebenso
+aus der Gegenwart auf die nächsten sieben Sekunden, nur gröber. Wo der Schluss versagt, steht unter
+„Anforderungen und tragende Annahmen“.
 
 **Eine reine MP-Schwelle.** Begrenzt, wie oft die Fähigkeit ausfällt, nicht ob sie sich lohnt. Bei
 vollem Vorrat bliebe das beanstandete Verhalten unverändert.
@@ -494,8 +620,8 @@ vollem Vorrat bliebe das beanstandete Verhalten unverändert.
 **Eine Sperre, solange Dark Arts anliegt.** Der Auslöser stapelt nicht, die Barriere bleibt aber
 wertvoll — die Sperre griffe ausgerechnet dann, wenn der Tank Schutz braucht.
 
-**Eine Sperre gegen andere Barrieren.** Nicht nötig: The Blackest Night wird vor den Heilerschilden
-aufgezehrt (A36).
+**Eine Sperre gegen andere Barrieren.** Nicht nötig: The Blackest Night wird vor den Heilerschilden aufgezehrt
+(„Zwei Lagen: Einschlag gegen Strom“, Heilerschilde).
 
 **Die Staffelungsbedingung auf alle Lagen ausdehnen.** Auf den Tankbuster übertragen, würde sie die
 Fähigkeit unterdrücken, während Rampart (20 s) oder Shadow Wall (15 s) laufen, obwohl der Einschlag
@@ -508,8 +634,9 @@ also schon vor der Barriere. Gegen einen Tankbuster ist die Reihenfolge gleichg�
 Gesundheit soll die Barriere sofort stehen; nur die Stufe `WheneverDefensesOpen` behält die Rangfolge des Pfads, und
 die wählt, wer sie einstellt (A283).
 
-**Nullvariante.** Lässt eine im Spiel beobachtete Fehlausgabe stehen und die Option `BlackLantern`
-wirkungslos.
+**Nullvariante des Party-Zweigs** (die Fundstelle ohne `BlackLantern` lassen): Lässt eine im Spiel beobachtete
+Fehlausgabe stehen und die Option `BlackLantern` wirkungslos. Die Nullvarianten der übrigen Regeln stehen unter
+„Anforderungen und tragende Annahmen“.
 
 ## Betroffene
 
@@ -517,56 +644,6 @@ wirkungslos.
 Gruppenmitglieder legen will, schaltet die Option ein. Gewählt wird das Mitglied mit den wenigsten Punkten unter
 den Mitgliedern unter `BlackLanternRatio` (Oblation ebenso unter `OblationLanternRatio`), die Schwelle zuerst (A283).
 Der Selbstschutz folgt `BlackestNightUsage`.
-
-**Der Wiederbelebte** (A1044). Beide Zweige nehmen ein Mitglied unter Temporärer Unverwundbarkeit (Status 418, 5 s)
-wie jedes andere (`DRK_Reborn.CanUseOnLowestBelow`). *Upstream:* Seit 352f77f8f (11.01.2026, ohne Grund im Commit)
-überspringen dort beide Zweige dieses Mitglied. Ein Wiederbelebter steht zu Beginn des
-Schutzes weit unter der Schwelle: in seinem Mitschnitt vom 09.12.2026 im Median bei 21 % (49 Fenster, kleinster Wert
-21 %; der größte ist nicht festgehalten), unter Schwäche. *Im Kampf:* Ein Raidwide landet 5,5 s nach der Wiederbelebung.
-Mit Upstreams Filter geht die Barriere bis zum Ende des Schutzes an den Tank mit Aggro oder an niemanden; danach erst wird der
-Wiederbelebte Ziel, und zwischen dem Ende und der nächsten freien Fähigkeitslücke trifft ihn der Raidwide ohne
-Barriere bei 21 %. *Grundlagen:* Der Schutz endet mit seiner ersten Aktion (Wirktext; sein Hinweis vom 10.12.2026;
-129 von 208 Wiederbelebten handelten vorher, Konzept 11), wann, entscheidet ein anderer Spieler – eine Annahme, kein
-tragender Grund. Eine Barriere wirkt auf ihn: Im selben Mitschnitt nahmen Wiederbelebte im Fenster fremde Barrieren an
-(Taurochole, Barriere aus Göttliche Umarmung, Seraphenbelehrt), die Status kamen an. The Blackest Night hält 7 s,
-Oblation 10 s (Tabellen oben), beide also länger als der ganze Schutz von 5 s.
-- *Optionen.* (0) Filter behalten. (a) Filter streichen: Der Wiederbelebte zählt wie jedes Mitglied, wie bei den
-  Heilungen seit A1039 (Konzept 07, „Der Wiederbelebte gilt als ungeschützt“). (b) Ihn nur nehmen, wenn ein
-  angekündigter Treffer nach dem Fenster und vor dem Ende der Barriere landet. (c) Ihn überspringen, solange der Rest
-  des Fensters die Wirkdauer überdeckt – trifft nie zu (5 s gegen 7 s und 10 s), also gleich (a). (d) Ihn erst nehmen,
-  wenn sein Schutz endet oder weniger als eine Fähigkeitslücke von ihm übrig ist.
-- *Abwägung.* (0) Stärke: Die Barriere geht an den Tank, der sie unter Autoangriffen bricht und Dark Arts bringt.
-  Schwäche: Der Wiederbelebte bei 21 % unter Schwäche bleibt bis zum Ende des Schutzes und der nächsten Fähigkeitslücke
-  ohne Barriere; Bedrohung: ein Raidwide gleich nach dem Fenster tötet ihn, und ohne ihn fehlt sein Schaden für den
-  Rest des Kampfes. (a) Stärke: Die Barriere überdauert das Fenster stets um mindestens 2 s, Oblation um 5 s; handelt er
-  früh, schützt sie ganz. Schwäche: Handelt er nicht (79 von 208), liegen 5 der 7 s auf einem Unverwundbaren; sie deckt
-  dann nur 2 s nach dem Fenster, und bis zur neuen Bereitschaft (15 s Abklingzeit) steht er ohne sie. Trifft ihn in
-  7 s nichts, bricht sie nicht – kein Dark Arts, 3000 MP und 15 s
-  Abklingzeit ohne Wirkung, und der Tank unter der Schwelle bekommt sie in der Zeit nicht. Derselbe Preis gilt für jedes
-  schwächste Mitglied, das nicht getroffen wird; die Option fragt für niemanden nach kommendem Schaden. (b) Fragt nur
-  beim Wiederbelebten nach angekündigtem Schaden – eine Sonderregel ohne Grund, und unangekündigter Schaden (Treffer ohne
-  Zauberleiste, BossModReborn ohne Modul) fiele heraus. (d) Stärke: deckt immer volle 7 s verwundbare Zeit und
-  verschwendet keine Sekunde auf den Schutz. Schwäche: Handelt er früh (129 von 208), bleibt wie bei (0) die Lücke bis
-  zur nächsten Fähigkeitslücke – in dem Moment, in dem er bei niedriger Gesundheit verwundbar wird.
-- *Entscheidung:* (a). Sicherheit vor Schaden, gewichtet mit der Wahrscheinlichkeit: Er steht unter der Schwelle mit
-  Schwäche, und das Ende des Schutzes liegt in der Hand eines anderen Spielers. Maßgeblich ist die gefährliche Lage:
-  Er handelt früh und ist ab dann bei niedriger Gesundheit verwundbar – dort liegt die Barriere unter (a) schon, unter
-  (0) und (d) eine Fähigkeitslücke später. Handelt er nicht, erreicht ihn die Heilung im Fenster (Konzept 07, „Der
-  Wiederbelebte gilt als ungeschützt“), und am Ende des Schutzes braucht er die Barriere seltener [Schätzung: nicht
-  gemessen]; dort kostet (a) 3000 MP ohne Dark Arts und die Abklingzeit. Der Optionstext („Use … on lowest HP
-  party member“) nennt keine Ausnahme, und ein Einstellungstext bindet (A157). Universell: Kein anderer Tank und kein Heiler lässt einen Wiederbelebten
-  beim Schild aus (Textsuche nach `Transcendent` über `RotationSolver/`, nur dieser Filter), nach der Änderung gilt für
-  alle dasselbe.
-- *Falsifikation.* Kein Defekt? Der Filter lässt genau den Wiederbelebten aus, und der steht nach der Messung im Median bei
-  21 %, weit unter der Schwelle 50 % (ab Werk) – er ist das Mitglied, das ihn trifft. Option falsch? Ist der Tank stärker gefährdet,
-  entscheidet das Punktemaß der Option wie bei jedem Mitglied; der Tank mit Aggro hat seine eigene Minderung und die
-  Heilung der Gruppe, der Wiederbelebte bei 21 % nichts. Ausgeliefert, und nichts ändert sich? Beide Optionen sind ab
-  Werk aus: Wer sie nicht einschaltet, sieht keinen Unterschied. Mit ihnen geht die Barriere im Fenster an den
-  Wiederbelebten; die Abklingzeit und das Ziel zeigt das Spiel.
-- *Prüfmittel:* keins eigenes. Upstream führt den Filter in seinen Zeilen weiter (`DRK_Reborn.cs`, Stand
-  10.12.2026, beide Zweige in einer Bedingung mit der Schwelle); der Fork hat sie durch `CanUseOnLowestBelow` ersetzt
-  (A283, A971), jede Änderung Upstreams dort kommt im Merge als Konflikt an, dessen Auflösung dieses Konzept liest. Ein
-  Prüfskript für eine Zeile ohne weiteren Leser wöge seinen Pflegeaufwand nicht auf.
 
 **Autoren abgeleiteter Rotationen (R).** `TankbusterOnMe`, `HasMajorMitigation` und die
 `SurveyStuns`-Überladung sind additiv; die vorhandene Signatur bleibt bestehen und delegiert.
@@ -577,37 +654,8 @@ Oblation 10 s (Tabellen oben), beide also länger als der ganze Schutz von 5 s.
 Nimmt Upstream die Verdrahtung von `BlackLantern` selbst vor, entfällt unsere Zeile im Merge
 folgenlos.
 
-**Randbedingungen.** Der Opener liest die Stufe nicht: Im Countdown gibt es weder Tankbuster noch Pull. Die
-Barriere bei −3 s steht bis +4 s und bringt Dark Arts nur, wenn den Dunkelritter bis dahin 25 % seiner Maximalgesundheit
-treffen – als ziehender Tank gegen einen Boss mit starken Auto-Angriffen ja, als zweiter Tank oder gegen schwache
-Auto-Angriffe nein. Dann kostet sie 3000 MP, ein Edge of Shadow im Eröffnungsfenster, und ist 15 s nicht verfügbar
-(The Balance, „Referenzen“). Das Verhalten ist von Upstream übernommen und unterscheidet die Fälle nicht; das Kriterium
-ist offen (TODO, „The Blackest Night im Pull: Sperre für jede Minderung, offene Lagen“). Rotationskonfigurationen
-speichern Enums als **Namen**, nicht als Ordinalzahlen (`RotationConfigBase.cs:216`, `TryParseEnum`) — die
-Reihenfolge der Stufen ist frei, ihre Bezeichner sind Vertrag. Ein gespeicherter Name, den das Enum nicht mehr kennt,
-fällt auf die Voreinstellung der Eigenschaft zurück (Upstream 6840fe963, 7.5.8.22); eine umbenannte Stufe verliert
-also die Wahl des Spielers, nicht mehr als das. Den MP-Haushalt führt
-`CheckDarkSide`: Edge gibt MP oberhalb von 8500 frei (eine Zahl ohne Herleitung in diesem Konzept); im Burst und gegen das Auslaufen von Darkside nur, solange danach
-die Kosten von The Blackest Night übrig bleiben („Keep at least 3000 MP", beide Kosten aus dem Spiel, A406), mit Dark
-Arts immer. Den Fall „Dark Arts liegt an, während die Barriere noch läuft" behandelt es selbst.
-
-**Was die Messung trägt.** Ob der Strom die Verbrauchsrate erreicht, misst die Regel selbst (`StreamWouldBreakBarrier`,
-„Sachstand“, A340), statt es an der Gegnerzahl anzunehmen; ob die Barriere dann brach, schreibt `DefenseTrace.log` je
-Barriere. Voreinstellung ist die bedingte Stufe mit Notfall (der im Kampf sinnvollere Wert, seine Vorgabe vom
-29.09.2026): Sie behält die 3000 MP für Treffer, die die Barriere füllen, und der Notfall
-unter der Gesundheitsschwelle bleibt. Ob sie im Ergebnis besser abschneidet als `WheneverDefensesOpen`, ist unbelegt;
-den Vergleich liefern die Spurzeilen über mehrere Pulls.
-
-**Tragende Annahme:** Der Strom der letzten 7 s hält 7 s weiter an. Sie versagt in zwei Lagen. Am Ende eines Pulls
-sterben die Gegner innerhalb der Wirkdauer: Die Barriere fällt und bricht nicht mehr – 3000 MP ohne Dark Arts, kein
-Schaden an der Sicherheit. Nach dem Ende einer Betäubung oder großen Minderung enthält die Messung gedrosselte Sekunden
-und liegt zu tief: Die Barriere kommt bis zu 7 s später. Messweg: der Anteil „broke (Dark Arts)" gegen ausgelaufene
-Barrieren in `DefenseTrace.log`, mit Strom und Gegnerzahl je Zeile (TODO, „The Blackest Night im Pull: Sperre für jede
-Minderung, offene Lagen“).
-
 ## Offene Punkte
 
-Sie stehen in `TODO.md` und sind dort unter der Überschrift des Eintrags mit **Konzept:** auf dieses
-Dokument gekennzeichnet — an **einer** Stelle statt in zweien, damit keine Kopie altert.
-`.github/scripts/audit/check_concept_links.py` listet sie je Konzept und nennt zugleich, wie viele
-Einträge überhaupt keinem Konzept zugeordnet sind.
+In `TODO.md`: „The Blackest Night im Pull: Sperre für jede Minderung, offene Lagen“;
+„Spielraum der Betäubung: ein betäubter Gegner zählt als nicht mehr betäubbar“;
+„Heilung vor Minderung: Minderung ohne Bedingung, dass die Heilung nicht reicht“.

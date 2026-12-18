@@ -137,10 +137,12 @@ flowchart TD
    nichts (sein Hinweis vom 01.10.2026, Boss allein in der Arena). Ein Pull sind so viele Gegner in Reichweite wie die
    globale Zahl „Use tank mitigation when this many enemies target you" der Abwehr (Dunkelritter: seine Barrierenzahl,
    dazu die Barrierenrückhaltung); Bosse zählen nicht (`SlowableHostilesInRange`). Nicht, solange die Gruppe schon
-   verlangsamt ist, und nicht, solange BossModReborn einen Rückstoß nach Wirkende und vor Ende der Abklingzeit ankündigt
-   (A212, A219). Die zentrale Rückfallstufe der Einzelabwehr wirkt ihn nur für Rotationen ohne eigene Pull-Regel
-   (`HasOwnArmsLengthPullRule`) und nur unter derselben Bedingung. Er kostet nur die eigene Abklingzeit und wirkt bei
-   jedem Tank gleich; eine Rückhaltung ist er nicht (Konzept 08,
+   verlangsamt ist, und nicht, solange BossModReborn einen Rückstoß nach Wirkende (6 s, Wirktext) und vor Ende der
+   Abklingzeit ankündigt (A212, A219); einen Rückstoß innerhalb der Wirkung deckt der Einsatz mit ab. Ohne Modul gibt es
+   keine Ankündigung: Abtausch fällt im Pull, und ein Rückstoß in den folgenden 120 s (Abklingzeit, Wirktext) trifft
+   ohne ihn – der Preis der Option in Inhalten ohne Modul. Die zentrale Rückfallstufe der Einzelabwehr wirkt ihn nur für
+   Rotationen ohne eigene Pull-Regel (`HasOwnArmsLengthPullRule`) und nur unter derselben Bedingung. Er kostet nur die
+   eigene Abklingzeit und wirkt bei jedem Tank gleich; eine Rückhaltung ist er nicht (Konzept 08,
    „Die Abwehrsperren: allgemeine Schranke, Sonderregeln je Job“).
 
 ### Wo die Gruppe auseinanderläuft

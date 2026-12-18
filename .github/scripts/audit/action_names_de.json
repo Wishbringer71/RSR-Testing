@@ -1698,6 +1698,13 @@
       "identifier": "TacticianPvE",
       "kind": "action",
       "source": "game data, xivapi v2 Action 16889 language=de, 2026-12-18"
+    },
+    {
+      "de": "Schildschlag",
+      "en": "Shield Bash",
+      "identifier": "ShieldBashPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 16 language=de, 2026-12-18"
     }
   ]
 }

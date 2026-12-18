@@ -1195,7 +1195,7 @@ RSR.
 Er griff um 10,076 an und verlor den Schutz 0,27 s vor dem Treffer. Das Mittel wählt die Regel „Der letzte Ausweg“: Die
 Vollheilung zählt für ihn nur Schaden nach dem Ende des Fensters; im Fall vom 09.12. lag der Treffer darin, Benediktion
 geht dort nicht (A1040). Schild und Minderung des Dunkelritters auf das schwächste Mitglied nehmen ihn ebenso (Konzept
-10, „Der Wiederbelebte“, A1044).
+10, „Der Party-Zweig und der Wiederbelebte“, A1044).
 
 *Wie oft:* In jeder Kette harter Zauber gibt RSR den GCD ab dem Vorlauf ins Spiel, das ihn bis zum freien GCD hält. Rückt
 ein Mitglied erst danach in Klasse 1 – also in den letzten rund 0,5 s vor dem GCD –, träfe jede Notfallfähigkeit ohne diese Regel

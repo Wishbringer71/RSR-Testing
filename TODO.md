@@ -526,6 +526,15 @@ Ort: Zielwahl von Geteiltem Leid.
 Nächster Schritt: Bedingung 5 als Filter; Code in Schritt 3.
 Konzept 09, „Tankwechsel nach einem Tankbuster: Geteiltes Leid auf den anderen Tank“.
 
+### Verweisprüfung: ein auf zwei Kommentarzeilen umbrochener Konzeptverweis bleibt ungeprüft · N
+
+`check_concept_refs.py` liest „concept NN, "Titel"“ nur innerhalb einer Zeile. Gemessen am 18.12.2026: Derselbe
+Verweis in `DRK_Reborn.HealTarget.cs`, nach „concept 10,“ umbrochen, fiel aus der Zählung (482 → 481), ohne Meldung;
+ein Titel, der danach verrutscht, bliebe unentdeckt, und die Stelle zeigt den Leser auf einen Abschnitt, den es nicht
+mehr gibt. Nächster Schritt: Verweise über Zeilengrenzen eines Kommentarblocks lesen, Selbsttest mit umbrochenem
+Verweis (falscher Titel muss anschlagen), dann den Bestand nach solchen Stellen messen. Konzept 20, „Aktualität der
+Dokumente“.
+
 ## Offene Arbeit
 
 ### Living Dead: Vorbedingung 1b (Heilkapazität für Walking Dead) ohne Messung · N
@@ -608,10 +617,11 @@ Dark Arts. Nächste Schritte, in dieser Folge: (1) in Schritt 3 am Code messen, 
 Sperre auf Oblation auf sich, Dark Mind und Dark Missionary ausdehnen; (2) die Regel für die Minderungen anderer Jobs
 auf dem Träger im Loop prüfen (Stufen „alle“ und „Rolle“); (3) die Spurzeilen „broke (Dark Arts)“ gegen ausgelaufene
 Barrieren in seinen Uploads auswerten – sie beantworten die tragende Annahme der Messung (Pullende, Ende einer
-Betäubung) und die Dauer seiner Pulls; (4) offene Lagen im Loop: die Barriere auf die Auto-Angriffe eines Bosses, die
-Barriere im Countdown als zweiter Tank oder gegen schwache Auto-Angriffe, die Barriere bei einem gemessenen Tankbuster
-außerhalb des billigsten Bündels (sie kostet beim Bruch keine MP), die Barriere unter einer großen Minderung, wenn der
-gemessene Strom sie trotzdem bräche (berührt seine Vorgabe „allein“ – nur als Vorlage). Konzept 10.
+Betäubung), die Dauer seiner Pulls und ob die Voreinstellung besser abschneidet als `WheneverDefensesOpen`; (4) offene
+Lagen im Loop: die Barriere auf die Auto-Angriffe eines Bosses, die Barriere im Countdown als zweiter Tank oder gegen
+schwache Auto-Angriffe, die Barriere bei einem gemessenen Tankbuster außerhalb des billigsten Bündels (sie kostet beim
+Bruch keine MP), die Barriere unter einer großen Minderung, wenn der gemessene Strom sie trotzdem bräche (berührt seine
+Vorgabe „allein“ – nur als Vorlage). Konzept 10.
 
 ### Bewegung in die Seite: Höchstweg, Kampf ohne BossMod-Modul, Fehlschläge ohne Bezug zum Schritt · N
 

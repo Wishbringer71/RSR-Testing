@@ -35090,6 +35090,67 @@ am Stand 6e382a3f8.
   `check_concept_identifiers.py --strict`, `check_concept_refs.py`, `check_concept_links.py`, `check_action_names.py`,
   `check_concept_structure.py --strict` und `run_ci_checks.py` grün.
 
+### A1140 · Audit je Konzept, Schritt 2: Konzept 10 (18.12.2026)
+
+Schritt 2 seines Auftrags vom 16.12.2026: Form, Aktualität und Zuständigkeit von `10-drk-blackest-night.md` ohne Code,
+am Stand 3998abbb0.
+- *Mechanischer Durchgang* (17.12.2026, `mech.py` im Notizordner): 7 Chronikwörter und 37 Archivnummern. Befunde sind
+  zwei: „seit A108“ an der Obergrenze der Flächenbewertung und „seit A1039“ beim Wiederbelebten; beide stehen jetzt
+  mit ihrem Inhalt, ohne Datum der Einführung. Die übrigen fünf („nicht mehr“, „Vergangenheit“) beschreiben das Spiel,
+  keine Fassung des Dokuments.
+- *Lesender Durchgang* (17.12.2026, ein Hilfsagent gegen G1 bis G12, Bericht T28 im Notizordner; dazu T27 B5 aus dem
+  Audit von 09): 18 Befunde, 1 hoch, 7 mittel, 10 niedrig.
+- *Hoch:* „Der Dispatch erfüllt das“ erklärte die Rangregel „Heilung vor Minderung“ für erfüllt, während das TODO den
+  Defekt „Heilung vor Minderung: Minderung ohne Bedingung, dass die Heilung nicht reicht“ führt. Der Absatz ist
+  entfernt; die Sperre heißt jetzt Durchsetzung dieser Rangregel unter der Barriere (Konzept 08, „Die Vorgaben des
+  Auftraggebers“, Vorgabe 2), mit dem Vermerk *Defekt*.
+- *Eingearbeitet* (Skript k10a im Notizordner): ein Abschnitt „Anforderungen und tragende Annahmen“ mit V1 bis V8,
+  fünf tragenden Annahmen (Strom über 7 s, vier Gegner, Heilung berührt den Auslöser nicht, Verbrauchsreihenfolge der
+  Schilde, ein Tankbuster bricht die Barriere) und der Falsifikation je Regelgruppe mit Nullvariante; „Reflexion vor
+  Barriere“ steht dort als meine Ableitung. Die Schranke aller strategischen Rückhaltungen (Gefährdungsklasse 1) steht
+  jetzt unter „Umfang der Sperre“. Der Spielraum der Betäubung heißt in Fließtext und Tabelle „im Wirkbereich ein Gegner
+  weder betäubt noch immun“, mit dem Vermerk *Defekt* („Spielraum der Betäubung: ein betäubter Gegner zählt als nicht
+  mehr betäubbar“). Die Gegnerzahl 4 ist seine Vorgabe („erst ab mehr als drei Gegnern“), die Wirkung im Kampf eine
+  Annahme; `HoldHolyMinSlowedHostiles` mit Voreinstellung 3; die 60 % stehen als seine Angabe mit seiner Beobachtung vom
+  27.09.2026, ohne „Stand 16.11.2026“. Neu gegliedert: „Der Party-Zweig und der Wiederbelebte“ als eigener Abschnitt
+  unter „Warum“ (beide Zweige auf ein Mitglied, Messung 129 von 208 innerhalb der 5 s, Textsuche nach `Transcendent`
+  mit Datum 10.12.2026, Nullvariante unter „Ausgeschlossen“), „Opener und gespeicherte Stufen“ ohne Zeilennummer,
+  8500 als Setzung ohne Herleitung aus dem Spiel; „Betroffene“ führt nur noch die Betroffenen. Reprisal 15 s ab Stufe
+  98, darunter 10 s; die Sanctus-Daten verweisen auf Konzept 08, „Ein einziger Einschub genügt“; die zweite Begründung
+  der Voreinstellung entfiel, ihr Grund steht im Sachstand. Form: Leerzeile vor `StatusHelper.RampartStatus`, der
+  Oblation-Satz neu, „zweifach belegt“; die Meta-Zeile über das Dokument entfiel; „Offene Punkte“ nennt die drei
+  TODO-Titel. Der Vermerkabgleich gegen die TODO-Abschnitte ergab keine Abweichung.
+- *Nach Zuständigkeit:* Die Regel zur Heilung unter der Barriere und die Heilerschilde stehen in Konzept 09 („Klasse A+
+  — The Blackest Night: eine Frage der Werkzeugwahl, nicht der Rückhaltung“); 10 nennt die Regel kurz und verweist
+  (T27 B5). Abtausch gegen Rückstoß gilt allen Tanks und steht in Konzept 02, „Identisch in allen vier“, Punkt 6, jetzt
+  mit Wirkende 6 s, dem Rückstoß innerhalb der Wirkung und dem Preis ohne Modul (120 s). Die Obergrenze der
+  Flächenbewertung verweist auf Konzept 13, „Der Maßstab: der gemessene Anteil, mit belegter Obergrenze“. Querdateien:
+  02, 07 (Verweis auf den neuen Titel) und TODO (Schritt 3 des Eintrags „The Blackest Night im Pull: Sperre für jede
+  Minderung, offene Lagen“ nennt den Vergleich mit `WheneverDefensesOpen`; neuer Defekt „Verweisprüfung: ein auf zwei
+  Kommentarzeilen umbrochener Konzeptverweis bleibt ungeprüft“).
+- *Kommentartitel nach der Ausnahme des Schritts:* `check_concept_refs.py` meldete den Kommentar über
+  `CanUseOnLowestBelow` in `DRK_Reborn.HealTarget.cs` mit dem alten Titel „Der Wiederbelebte“; nur der Titel ist auf
+  „Der Party-Zweig und der Wiederbelebte“ nachgezogen und die Zeile umbrochen, der Code sonst nicht gelesen. Der erste
+  Umbruch nach „concept 10,“ senkte die Zählung der Prüfung von 482 auf 481 ohne Meldung; der Verweis steht jetzt auf
+  einer Zeile (482, 0 falsch), der Defekt der Prüfung im TODO.
+- *Deutsche Namen:* „Schildhieb“ war nicht belegt; die Aktion heißt Schildschlag (xivapi v2, Action 16,
+  `language=de`, 18.12.2026), eingetragen in `action_names_de.json`. *Fremde Zitate:* drei Sätze aus The Balance, Dark
+  Knight Basic Guide („Last Updated: 14 Aug, 2026“), die der Umbruch auf je eine Zeile zog, wörtlich gelesen am
+  18.12.2026 und eingetragen.
+- *Vorhersage* (neu, im Abschnitt „Der Party-Zweig und der Wiederbelebte“): Mit einer der beiden Optionen an zeigt
+  ein ACT-Mitschnitt den Status von The Blackest Night oder Oblation (Zeile 26) auf einem Mitglied innerhalb von 5 s
+  nach dessen Temporärer Unverwundbarkeit (Zeile 26, Status 418), sobald es unter der Schwelle das schwächste ist;
+  bleibt das in einem Kampf mit Wiederbelebten unter der Schwelle aus, ist die Änderung unwirksam. Offen.
+- *Für Schritt 3 vorgemerkt:* `IsHostileCastingTank` unter „Ausgeschlossen“ gegen `IsHostileCastingToTank` im
+  Sachstand (welcher Name gilt); die Herkunft der 8500 in `CheckDarkSide`; ob der Filter für den Wiederbelebten in
+  `CanUseOnLowestBelow` noch fehlt, wie der Abschnitt sagt.
+- *Eigene Fehler:* k10a brach zweimal an seinen Prüfungen ab, weil es veraltete Verweise („Was die Messung trägt“)
+  suchte; nichts wurde geschrieben, bevor es lief. Der erste Umbruch des Kommentars entzog den Verweis der Prüfung;
+  erkannt an der Zählung, berichtigt.
+- *Prüfgrad:* statisch am Text; `check_doc_currency.py --strict`, `check_md_tables.py`,
+  `check_concept_identifiers.py --strict`, `check_concept_refs.py`, `check_concept_links.py`, `check_action_names.py`,
+  `check_concept_structure.py --strict` und `run_ci_checks.py` grün.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
