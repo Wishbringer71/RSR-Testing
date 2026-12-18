@@ -490,8 +490,24 @@ also 1170 bei drei und 1560 bei vier Gegnern; mit Continuation (Stufe 70–71) 2
 der Feindseligkeit auf allen Gegnern gegen diesen Schaden ist für diese Stufen nicht getroffen; offen (TODO,
 „Revolverklinge: Feindseligkeit unter Stufe 72 und am einzelnen Gegner“).
 
-*Loop-Ertrag, der fehlt:* Optionen mit Nullvariante, Falsifikation und Anforderungen mit Messweg sind für diese Regel
-nicht geführt; offen (TODO, „Tanks: Optionen, Falsifikation und Anforderungen der Flächenregeln“).
+*Optionen:* (0) Nullvariante: Upstreams Reihenfolge ohne Zählung (*Ursache am Code*) – im Pull gehen die meisten GCDs
+unter No Mercy auf einen Gegner. (A) Gebaut: die Zahlen der Referenz (Fated Circle ab zwei, Gnashing Fang nicht ab drei,
+Sonic Break bis fünf mit Restzeit). (B) Gnashing Fang erst ab vier anhalten, wo die Kette ohne den Wert der neuen
+Patrone gleichzieht: Gegen drei Gegner gingen drei GCDs mit 2280 Potenz auf einen statt 2040 auf drei, und zwei Gegner
+blieben ohne Feindseligkeit aus diesen GCDs. (C) Die Zählung in der Tankschicht für alle vier Tanks: Die anderen drei
+prüfen ihre Flächenversion schon zuerst; eine gemeinsame Stelle hätte nur einen Nutzer.
+*Abwägung im Kampf:* (A) stärkt: Im Wall-to-wall-Pull trägt jede Patrone Feindseligkeit auf alle Gegner im Umkreis, beim
+Hineinlaufen wie beim Weiterziehen, ohne Schaden gegen die Referenz zu verlieren. Schwäche: Ein heranlaufendes Rudel
+zählt erst, wenn es in Fated Circles Reichweite steht (*Schwäche*). Chance: Die Gegnerzahl von Fated Circle ist
+einstellbar. Bedrohung: Die Zahlen zu Sonic Break sind nicht aus den Wirktexten hergeleitet; ändert ein Patch sie, folgt
+die Regel nicht. (0) verliert die Feindseligkeit auf allen außer dem Ziel, (B) tauscht gegen drei Gegner die
+Feindseligkeit auf zweien gegen 240 Potenz, (C) baut eine allgemeine Stelle für einen Job. Es überwiegt (A).
+*Anforderung und Messweg:* Konzept 02, „Ausgaben in der Fläche erst, wo sie mindestens so viel bringen“, F3.
+*Falsifikation:* (1) *Kein Defekt:* widerlegt durch die Ursache am Code – Burst Strike, die Gnashing-Fang-Kette und
+Sonic Break standen ohne Zählung vor der Fläche, und eine Aktion auf ein Ziel erzeugt nur dort Feindseligkeit. (2)
+*Option falsch:* Der Gleichstand bei drei Gegnern hängt am Wert der neuen Patrone, der eine *Schätzung* ist; ohne ihn
+läge er zwischen drei und vier. (3) *Ausgeliefert, und nichts ändert sich?* Unter Stufe 72 (ohne Fated Circle), gegen
+einen Gegner, mit Demon Slice abgeschaltet oder „AoE usage“ auf Off, und gegen ein Rudel, das noch heranläuft.
 
 
 ---

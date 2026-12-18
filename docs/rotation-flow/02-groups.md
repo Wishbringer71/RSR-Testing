@@ -239,8 +239,9 @@ flowchart TD
      Demon-Slaughter-Combo ab drei; beide Stand Patch 7.4, wörtlich gelesen 17.12.2026). Die Referenz rechnet auf
      Schaden.
    - *Maß der Wahrscheinlichkeit:* zwei Gegner in 5 y um den Tank.
-   - Herkunft der Zahl und eine Bilanz gegen den Preis sind nicht dokumentiert; offen (TODO, „Tanks: Flächen-Combo ab
-     zwei Gegnern“).
+   - Die Bilanz gegen den Preis steht unter „Ausgaben in der Fläche erst, wo sie mindestens so viel bringen“,
+     *Optionen, Flächen-Combo ab zwei Gegnern*. Die Herkunft der Zahl ist nicht dokumentiert, die günstigere Bauart (C)
+     nicht gemessen; offen (TODO, „Tanks: Flächen-Combo ab zwei Gegnern“).
 4. **Kein Raise.** Die GCD-Heilung des Paladins steht unter „Wo die Gruppe auseinanderläuft“.
 5. **Reflexion in Flächen- und Einzelabwehr** nach der zentralen Regel für Gegner-Debuffs
    (`ShouldSustainMitigationDebuff`), bei allen vier. Am Tankbuster wartet sie (`HoldReprisalForRaidwide`), wenn die
@@ -330,9 +331,52 @@ ein Ziel (drei Fell Cleave und Inner Chaos). [Schätzung: Die Haltung und die Fl
 nach derselben Rechnung (A391). Die Revolverklinge folgt derselben Rechnung mit eigener Zählung im Pull (Fated Circle
 300 gegen Burst Strike 420, ab 2; Konzept 01, „GNB“, „Feindseligkeit im Pull: Patronen in der Fläche“).
 
-*Loop-Ertrag, der fehlt:* Für diese Regel und für die Flächen-Combo ab zwei Gegnern („Identisch in allen vier“, Punkt 3)
-führt das Konzept keine Optionen mit Nullvariante, keine Falsifikation und keine Anforderungen mit Messweg; offen (TODO,
-„Tanks: Optionen, Falsifikation und Anforderungen der Flächenregeln“).
+*Optionen, Lohn-Schwelle der Ausgaben:* (0) Nullvariante: Die Ausgaben bleiben immer auf dem Ziel – gegen fünf Gegner
+Fell Cleave 580 statt Decimate 900 und keine Feindseligkeit aus den Ausgaben auf den übrigen. (A) Eine feste Gegnerzahl
+je Aktion ohne Wirktext (allgemeine Voreinstellung 3): Decimate ginge bei drei Gegnern mit 540 statt Fell Cleave 580 und
+bliebe nach einem Patch, der die Potenzen verschiebt, auf der alten Zahl. (B) Gebaut: die Fläche ab der Gegnerzahl, bei
+der sie nach den Wirktexten mindestens die Einzelversion bringt, bei Gleichstand die Fläche. (C) Die Ausgaben in die
+Fläche ab zwei Gegnern, für die Feindseligkeit: bei zwei Gegnern 220 Potenz je Fell Cleave und 300 je Inner Chaos
+weniger. *Abwägung im Kampf:* (B) stärkt: Jede Ausgabe bringt den größeren Schaden, und ab der Schwelle trägt sie
+Feindseligkeit auf alle. Schwäche: Unter Inner Release gehen bis zu vier GCDs in Folge auf ein Ziel (*Preis*). Chance:
+Die Schwelle folgt den Wirktexten des laufenden Patches. Bedrohung: Zwischen Stufe 72 und 79 vergleicht sie einen sicher
+kritischen Direkttreffer nur nach Potenz und geht erst bei drei Gegnern in die Fläche, wo der Gleichstand bei zwei liegt
+(*Schätzung* in diesem Abschnitt). (0) verliert Schaden und Feindseligkeit ab der Schwelle, (A) verliert Schaden unter
+ihr und veraltet mit dem Patch, (C) zahlt Schaden für Feindseligkeit, die die Flächen-Combo schon trägt. Es überwiegt
+(B).
+
+*Optionen, Flächen-Combo ab zwei Gegnern* („Identisch in allen vier“, Punkt 3): (0) Nullvariante: die allgemeine
+Voreinstellung 3 – gegen zwei Gegner trägt beim Krieger und beim Dunkelritter kein GCD Feindseligkeit auf den zweiten,
+weil auch jede Ausgabe dort auf dem Ziel bleibt (Tabelle). (A) Gebaut: ab zwei bei allen vier. (B) Je Tank nach Potenz:
+der Paladin ab zwei (340 gegen 337), die übrigen ab drei wie die Referenz. (C) Ab zwei nur, solange ein Gegner in
+Reichweite der Combo nicht dich anvisiert, sonst ab drei: Die Zahl der Gegner, die dich anvisieren, liest RSR schon für
+die Abwehr (Punkt 6). *Abwägung im Kampf:* (A) stärkt: Jeder Füll-GCD trägt Feindseligkeit auf beide Gegner, bevor ein
+Damage Dealer sie zieht. Schwäche: der *Preis gegen genau zwei Gegner* (110, 107 und 120 Potenz je Füll-GCD). Chance:
+Die Gegnerzahl ist je Aktion einstellbar. Bedrohung: Zwei Gegner, die beide schon den Tank angreifen, kosten denselben
+Preis ohne Nutzen. (0) und (B) lassen den zweiten Gegner beim Krieger und beim Dunkelritter ohne Feindseligkeit aus
+GCDs. (C) zahlt den Preis nur, wo ein Gegner nicht auf dem Tank steht; ihr Preis: Wendet sich der zweite Gegner einem
+Damage Dealer zu, trifft er ihn, bis der nächste GCD des Tanks die Flächen-Combo wirkt. Es überwiegt (A), bis (C)
+gemessen ist: offen (TODO, „Tanks: Flächen-Combo ab zwei Gegnern“).
+
+**Anforderungen und tragende Annahmen der Flächenregeln:**
+
+| # | Vorgabe | prüfbares Kriterium | Ort | Beleg | Messweg |
+|---|---|---|---|---|---|
+| F1 | Sicherheit vor Schaden (CLAUDE.md, „Spielweise“); die Regel ist meine Ableitung | Gegen zwei und mehr Gegner in Reichweite der Flächen-Combo wirken alle vier Tanks sie als Füll-GCD | „Identisch in allen vier“, Punkt 3 | Wirktexte (Feindseligkeit als Zusatzeffekt) | Mitschnitt eines Pulls: Zeile 22 der Flächen-Combo mit zwei Zielen, keine Zeile 21 der Einzelziel-Combo, solange zwei Gegner stehen |
+| F2 | Schaden, wo die Sicherheit es zulässt; die Regel ist meine Ableitung (A473) | Eine Ausgabe geht in die Fläche ab der Gegnerzahl der Tabelle, darunter auf das Ziel | dieser Abschnitt | Wirktexte des laufenden Patches | Mitschnitt: Zeile 22 der Flächenversion mit mindestens der Zahl der Tabelle als Ziele, Zeile 21 der Einzelversion bei weniger |
+| F3 | Sein Hinweis vom 31.10.2026 (Feindseligkeit der Revolverklinge im Pull) | Ab Stufe 72 geht eine Patrone gegen zwei Gegner auf Fated Circle, Gnashing Fang beginnt gegen drei nicht | Konzept 01, „GNB“, „Feindseligkeit im Pull: Patronen in der Fläche“ | The Balance, Wirktexte | Mitschnitt eines Pulls der Revolverklinge: Zeile 22 von Fated Circle, keine Zeile 21 von Gnashing Fang bei drei und mehr Gegnern |
+
+**Tragende Annahme (F1, F2):** *Die Flächen-Combo zwischen den Ausgaben hält die übrigen Gegner, während unter Inner
+Release bis zu vier GCDs auf ein Ziel gehen* (*Schätzung* unter *Preis*). Stimmt sie nicht, wendet sich ein Nebengegner
+in diesen GCDs einem Damage Dealer oder Heiler zu. Lauf: ein Mitschnitt eines Krieger-Pulls mit Inner Release.
+*Vorhersage:* bestätigt, wenn zwischen dem ersten und dem letzten Ziel-GCD unter Inner Release kein Nebengegner ein
+Mitglied außer dem Tank trifft (Zeile 21 oder 22, Quelle der Gegner, Ziel kein Tank); widerlegt, wenn einer es tut.
+
+*Falsifikation:* (1) *Kein Defekt ohne die Regeln:* widerlegt an den Zahlen – ohne Lohn-Schwelle Decimate 360 gegen Fell
+Cleave 580 bei zwei Gegnern; ohne Flächen-Combo ab zwei keine Feindseligkeit aus GCDs auf dem zweiten Gegner. (2)
+*Option falsch:* (C) der Flächen-Combo kann denselben Schutz billiger tragen; offen mit Messung. Die Lohn-Schwelle
+zwischen Stufe 72 und 79 rechnet nur Potenz (Schätzung). (3) *Ausgeliefert, und nichts ändert sich?* Gegen einen Gegner,
+mit „AoE usage“ auf Off oder wenn die Gegnerzahl einer Aktion über ihrer Lohn-Schwelle eingestellt ist.
 
 ### Ein Gegner auf einem Nicht-Tank, während Herausforderung abklingt
 

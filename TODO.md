@@ -655,23 +655,16 @@ Gegner zählen und ab drei die Kette nicht beginnen, gegen den Preis (Stufe 60�
 Gegnern; 70–71: 2280); (2) in Schritt 3 am Code prüfen, ob Royal Guard in jeder Lage gehalten wird (nach Tod, nach
 Stufensynchronisation, neben einem zweiten Tank). Konzept 01, „GNB“, „Feindseligkeit im Pull: Patronen in der Fläche“.
 
-### Tanks: Optionen, Falsifikation und Anforderungen der Flächenregeln · N
-
-Die Lohn-Schwellen der Ausgaben in der Fläche (Krieger, Dunkelritter), die Flächen-Combo ab zwei Gegnern und die
-Patronen der Revolverklinge im Pull greifen ins Spielgeschehen ein (welcher GCD welchen Gegner trifft, wer
-Feindseligkeit hält), ohne Optionen mit Nullvariante, Falsifikation und Anforderungen mit Messweg. Im Kampf: Ob die
-Feindseligkeit auf dem zweiten und dritten Gegner unter Inner Release hält, ist ungemessen. Nächster Schritt: je Regel
-Optionen, SWOT und die drei Hypothesen nachtragen, Messweg festlegen (Anteil der GCDs auf Nebenzielen im Pull aus
-seinen Mitschnitten). Konzept 02, „Ausgaben in der Fläche erst, wo sie mindestens so viel bringen“; Konzept 01, „GNB“.
-
 ### Tanks: Flächen-Combo ab zwei Gegnern · N
 
 Alle vier Tanks wirken ihre Flächen-Combo ab zwei Gegnern, die Referenz ab drei. Im Kampf: Gegen genau zwei Gegner
-kostet das je Füll-GCD 110 (Krieger), 107 (Dunkelritter) und 120 (Revolverklinge) Potenz, beim Paladin nichts, und
-hält dafür den zweiten Gegner. Nächster Schritt: Herkunft der Zahl messen (Upstream oder Fork, Datum) und die Bilanz
-im Loop ziehen – auch für den Krieger zwischen Stufe 72 und 79, wo Chaotic Cyclone als sicher kritischer Direkttreffer
-gegen Fell Cleave nur nach Potenz verglichen wird. Konzept 02, „Identisch in allen vier“ (Tanks), Punkt 3, und
-„Ausgaben in der Fläche erst, wo sie mindestens so viel bringen“.
+kostet das je Füll-GCD 110 (Krieger), 107 (Dunkelritter) und 120 (Revolverklinge) Potenz, beim Paladin nichts, und hält
+dafür den zweiten Gegner; der Preis fällt auch, wo beide schon den Tank angreifen. Nächster Schritt: Herkunft der Zahl
+messen (Upstream oder Fork, Datum); Bauart (C) – ab zwei nur, solange ein Gegner nicht den Tank anvisiert – am
+Mitschnitt gegen ihren Preis messen (Treffer eines Nebengegners auf einen Damage Dealer nach seiner Abwendung); für den
+Krieger zwischen Stufe 72 und 79 den sicher kritischen Direkttreffer von Chaotic Cyclone in die Lohn-Schwelle rechnen.
+Konzept 02, „Identisch in allen vier“ (Tanks), Punkt 3, und „Ausgaben in der Fläche erst, wo sie mindestens so viel
+bringen“.
 
 ### Nahkämpfer: Wahl nach Stellung gegen Verstärkung der anderen Aktion · N
 

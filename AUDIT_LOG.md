@@ -37324,6 +37324,27 @@ Text direkt nach einer Tabelle wird zur Tabellenzeile“.
   einer Messung am Renderer.
 - *Prüfgrad:* Prüfskript mit Selbsttest; volle CI.
 
+### A1180 · Audit je Konzept, Schritt 2: Optionen, Anforderungen und Falsifikation der Flächenregeln (18.12.2026)
+
+Schritt 2 seines Auftrags vom 16.12.2026, am Stand 6e80f6d55, ohne Code, von mir selbst: der TODO-Eintrag „Tanks:
+Optionen, Falsifikation und Anforderungen der Flächenregeln“ (Klasse G9; Loop, Stufen 2, 3 und 6).
+- *Konzept 02, „Ausgaben in der Fläche erst, wo sie mindestens so viel bringen“, neu:* Optionen samt Nullvariante und
+  Abwägung für die Lohn-Schwelle ((A) feste Zahl ohne Wirktext, (C) Ausgaben ab zwei) und für die Flächen-Combo ab zwei
+  Gegnern ((B) je Tank nach Potenz, (C) ab zwei nur, solange ein Gegner nicht den Tank anvisiert); Anforderungen F1 bis
+  F3 mit Messweg am Mitschnitt; eine tragende Annahme (Inner Release) mit Lauf und Vorhersage; Falsifikation (1) bis
+  (3). Der Satz unter „Identisch in allen vier“, Punkt 3, verweist auf die Bilanz.
+- *Konzept 01, „GNB“, Patronen im Pull, neu:* Optionen ((B) Gnashing Fang erst ab vier, (C) Zählung in der Tankschicht),
+  Abwägung, Verweis auf F3, Falsifikation (1) bis (3).
+- *Befund:* Bauart (C) der Flächen-Combo zahlt den Preis gegen zwei Gegner nur, wo ein Gegner nicht auf dem Tank steht;
+  ihr Preis ist ein Treffer auf einen Damage Dealer bis zum nächsten GCD des Tanks. Bis zur Messung bleibt (A); der
+  TODO-Eintrag „Tanks: Flächen-Combo ab zwei Gegnern“ nennt die Messung. Der Eintrag „Tanks: Optionen, Falsifikation
+  und Anforderungen der Flächenregeln“ ist entfernt.
+- *Vorhersage:* Mitschnitt eines Krieger-Pulls mit Inner Release: bestätigt, wenn zwischen dem ersten und dem letzten
+  Ziel-GCD unter Inner Release kein Nebengegner ein Mitglied außer dem Tank trifft (Zeile 21 oder 22, Quelle ein
+  Gegner, Ziel kein Tank); widerlegt, wenn einer es tut. Offen.
+- *Prüfgrad:* statisch, gegen die Wirktexte, die das Konzept nennt; Prüfskripte ohne Befund. Keine Prüfrunde eines
+  Hilfsagenten: Die Anforderungen sind neu geschrieben, nicht geändert; die Regeln greifen nicht über Leben und Tod ein.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
