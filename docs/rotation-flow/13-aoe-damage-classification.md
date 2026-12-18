@@ -1,9 +1,7 @@
 # 13 · Schadenspotential der Flächenaktionen
 
-**Leitfrage:** Wie hart schlägt eine angekündigte Flächenaktion – oder ein Tankbuster –, und woher weiß der Baum das?
-
-Das Dokument gibt den geltenden Stand; die Prüfhistorie und die zurückgenommenen Aussagen stehen in `AUDIT_LOG.md`
-(A96, A98–A102, A260 und folgende).
+**Leitfrage:** Wie hart schlägt eine angekündigte Flächenaktion – oder ein Tankbuster –, wen erreicht sie, und woher
+weiß der Baum das?
 
 ## Antwort
 
@@ -16,21 +14,19 @@ jeden boss werte, sondern nur für unterstützte module. und da ist der abdeckun
 unterschiedlich. sich auf bossmod zu 100% zu verlassen ist fahrlässig. […] daher die eigene liste mit
 dem aoe-schadensausmaß.“
 
-**Die eigene Messung ist damit kein Zusatz zu BossModReborn, sondern die Grundlage**, auf die
-zurückzufallen ist, wo das fremde Plugin nichts weiß — und sie beantwortet eine Frage, die BMR
-überhaupt nicht stellt: **wie hart** der nächste Treffer ist. BMR nennt Zeitpunkt, Art und Getroffene, nicht die
-Größe des Treffers. Was daraus
-für die proaktive Ebene folgt, steht in `08-mitigation-synergy.md`.
+**Die eigene Messung ist damit kein Zusatz zu BossModReborn, sondern die Grundlage**, auf die zurückzufallen ist, wo das
+fremde Plugin nichts weiß — und sie beantwortet eine Frage, die BMR überhaupt nicht stellt: **wie hart** der nächste
+Treffer ist. BMR nennt Zeitpunkt, Art und Getroffene, nicht die Größe des Treffers. Was daraus für die proaktive Ebene
+folgt, steht in Konzept 08, „Die proaktive Schicht hängt fast vollständig an BossModReborn“.
 
 **Vorgabe des Auftraggebers:** Das Schadenspotential jeder eingehenden Flächenaktion ist zu prüfen und
-**mitzuspeichern**. Was unterhalb eines geringen Schildes liegt, ist keine große Fläche, sondern eine
-geringe, die nur bei Gruppenmitgliedern mit wenig Gesundheit etwas auslöst; was oberhalb eines großen
-Schildes liegt, ist eine große. Weil der beobachtete Wert durch Minderung und Schild schwankt, wird
-über weitere Durchläufe neu bewertet. Bestehende Einträge ohne Potential sollen nachträglich bewertet
-werden können, **ohne** dabei als gering zu gelten, weil sie mehr Schaden verursachen können (sein Nachtrag).
-Gemessen: Der ausgelieferte Bestand führte bei der Einführung **850 Einträge** (A96); als gering behandelt, bekäme
-eine gesunde Gruppe vor keinem davon mehr eine Gruppenminderung, nur noch Mitglieder, die der Treffer unter die
-Heilschwelle drückt (zweite Stufe).
+**mitzuspeichern**. Was unterhalb eines geringen Schildes liegt, ist keine große Fläche, sondern eine geringe, die nur
+bei Gruppenmitgliedern mit wenig Gesundheit etwas auslöst; was oberhalb eines großen Schildes liegt, ist eine große.
+Weil der beobachtete Wert durch Minderung und Schild schwankt, wird über weitere Durchläufe neu bewertet. Bestehende
+Einträge ohne Potential sollen nachträglich bewertet werden können, **ohne** dabei als gering zu gelten, weil sie mehr
+Schaden verursachen können (sein Nachtrag). Gemessen am 17.09.2026: Der ausgelieferte Bestand führte **850 Einträge**
+(A96); als gering behandelt, bekäme eine gesunde Gruppe vor keinem davon mehr eine Gruppenminderung, nur noch
+Mitglieder, die der Treffer unter die Heilschwelle drückt (zweite Stufe).
 
 **Drei Entscheidungen tragen die Umsetzung.**
 
@@ -56,10 +52,11 @@ Heilschwelle drückt (zweite Stufe).
 >
 > **Erste Stufe:** Liegt der erwartete Anteil bei **0,25 oder darüber**, ist die Fläche groß, und
 > es wird gemindert — ohne Blick auf die Gesundheit der Gruppe. Der Wert ist die Deckung von The
-> Blackest Night aus ihrem eigenen Wirktext, also ein großer Schild.
+> Blackest Night aus ihrem eigenen Wirktext, also ein großer Schild (Herleitung: „Der Maßstab: der gemessene Anteil,
+> mit belegter Obergrenze“).
 >
-> Eine stehende Barriere rechnet die erste Stufe nicht ein, die zweite schon. Einen Grund dafür nennt das Konzept
-> nicht: Vor einem Raidwide mit 30 % erwartetem Anteil, vor dem Galvanize, Kerachole und Divine Veil auf allen
+> Eine stehende Barriere rechnet die erste Stufe nicht ein, die zweite schon; ein Grund für den Unterschied ist nicht
+> belegt. Vor einem Raidwide mit 30 % erwartetem Anteil, vor dem Galvanize, Kerachole und Divine Veil auf allen
 > stehen, fällt trotzdem jede weitere Gruppenminderung, und ihre Abklingzeit fehlt beim nächsten Treffer.
 > *Offen, mit Preis* (TODO, „Erste Stufe der Flächengröße: stehende Barriere nicht gerechnet“: Konstruktion: die
 > Barriere des am wenigsten geschützten Mitglieds, die beim Einschlag noch steht, vom erwarteten Anteil abziehen;
@@ -69,12 +66,11 @@ Heilschwelle drückt (zweite Stufe).
 > **minus** dem erwarteten Anteil seiner Maximalgesundheit. Bleibt das über der Schwelle, ab der
 > der Baum von sich aus heilen würde, ist nichts zu tun; unterschreitet es sie, wird gemindert.
 
-**Beide Stufen zusammen sind nötig** (A108, C67): Allein mit der zweiten fragte die Regel nur, ob **Heilbedarf** entstünde, und bei gesunder Gruppe lautet die
-Antwort für fast jeden Raidwide nein. Gemindert werden soll aber, **bevor** Heilbedarf entsteht. Die
-zweite Stufe bleibt gleichwohl richtig für alles darunter: Dort ist die Rangregel *Heilung vor
-Minderung* maßgeblich — gemindert wird, wo sonst geheilt werden müsste — und sie bringt seine
-Formulierung wörtlich hervor: Zwei Prozent drücken nur den unter die Schwelle, der ohnehin fast dort
-steht.
+**Beide Stufen zusammen sind nötig** (A108, C67): Die zweite allein knüpfte die Minderung an entstehenden Heilbedarf,
+und bei gesunder Gruppe entsteht vor fast keinem Raidwide welcher; gemindert werden soll aber, **bevor** er entsteht
+(„Warum die Obergrenze nicht entbehrlich ist“ in „Der Maßstab: der gemessene Anteil, mit belegter Obergrenze“).
+Unterhalb der ersten Stufe gilt die Rangregel *Heilung vor Minderung*: Gemindert wird, wo sonst geheilt werden müsste,
+und zwei Prozent drücken nur den unter die Schwelle, der ohnehin fast dort steht.
 
 **Die Barriere zählt in dieser Rechnung mit.** Aus der **Heilschwelle** ist sie ausgenommen, weil sie keine Gesundheit
 herstellt — ein Tank bei 40 % steht bei 40 %, ob eine Barriere läuft oder nicht. Hier wird eine andere Frage gestellt:
@@ -120,6 +116,53 @@ Cast gilt er –, die Zeile macht das Auslassen lesbar.
 jede bewertete Aktion, die gewirkt wurde, ihre Minderung wert, oder es wurde keine gewirkt. Ohne diese Unterscheidung hätte die Sonde
 einen abgeschalteten Baustein als unwirksamen gemeldet.
 
+## Anforderungen und tragende Annahmen
+
+| Nr. | Vorgabe | prüfbares Kriterium | Konzeptstelle | Beleg | Messweg |
+|---|---|---|---|---|---|
+| F1 | Das Schadenspotential jeder eingehenden Flächenaktion prüfen und mitspeichern; gering und groß am Schild bemessen (seine Vorgabe, A96) | Je gelisteter Aktion liegt der höchste gemessene ungeminderte Anteil ab; ab einem erwarteten Anteil von 0,25 wird gemindert, darunter nur, wo der Puffer eines Mitglieds unter die Heilschwelle fiele | „Antwort“; „Der Maßstab: der gemessene Anteil, mit belegter Obergrenze“ | A96, A108; Wirktext von The Blackest Night | `HostileCastingAreaPotential.json`; `DefenseTrace.log` „area defence skipped: …“ |
+| F2 | Einträge ohne Potential nicht als gering behandeln (sein Nachtrag, A96) | Eine gelistete Aktion ohne Messung öffnet die Abwehr wie ohne Größenregel | „Antwort“, Entscheidung 1 | A96 | `DefenseTrace.log`: Flächenabwehr bei einem gelisteten Cast ohne Eintrag in der Tabelle |
+| F3 | Sich nicht zu 100 % auf BossModReborn verlassen (seine Begründung der eigenen Liste) | Ein gelisteter Cast öffnet die Abwehr auch ohne Modul; die cactbot-Casts stehen ab Werk in der Liste | „Antwort“; „Die mitgelieferten Listen: Upstream und cactbot“ | A620 | `DefenseTrace.log`: Flächenabwehr mit gelistetem Cast ohne BossModReborn-Quelle |
+| F4 | Sicherheit der Gruppe vor Schaden, gewichtet mit der Wahrscheinlichkeit (Spielweise) | Gruppenminderung nur, wenn der Cast ihn oder mindestens zwei lebende Mitglieder erreicht | „Wen ein gelisteter Flächencast erreicht“, Punkt „Die Flagge fragt nach der Gruppe“ | A218 | `DefenseTrace.log`: Form, Abstände und „reaches you“ in der Quellenzeile |
+| F5 | Seine Meldung: Radiant Aegis bei Tankbustern auf den Tank (28. und 29.09.2026) | Eine Aktion, die nur ihn schützt, fällt im Abwehrpfad nur, wenn der öffnende Treffer ihn erreicht | „Selbstschutz in jedem Abwehrpfad, zentral“ | A233 | `DefenseTrace.log` „area hit reaches you“ und „single hit reaches you“ mit der Wahl dazu |
+
+Meine Ableitungen aus F4 und F5: die Form aus den Spieldaten mit dem Fehler auf der Seite des Schutzes (A731), die
+Wirkrichtung und der Ort aus dem Client (A766), die gleichnamigen Treffer mehrteiliger Angriffe (A765) und die eigene
+Messung, ob ein Cast ihn erreichte (A205, A272). Sie bestimmen, wen ein Treffer erreicht.
+
+**Tragende Annahmen**, je mit dem, was geschieht, wenn sie nicht stimmt, und dem Lauf, der sie prüft:
+- *Das Omen zeigt die Form des Treffers* (Abgleich mit BossModReborn: Winkel und Reichweite bei 945 von 953 Kegeln,
+  A731). Stimmt es nicht, fehlt am Rand der Schutz, wo der Server weiter trifft; die Flächentabelle lernt die Größe,
+  nicht die Form. *Vorhersage:* In `DefenseTrace.log` folgt auf eine Quellenzeile mit „area hit reaches you False“ keine
+  Landung desselben Casts mit „reached you“; folgt eine, ist die Annahme für diese Aktion widerlegt.
+- *Ein Cast, der ihn zuletzt verfehlte, verfehlt ihn wieder* (Option „Skip area defence for casts that missed you“).
+  Stimmt es nicht, fehlt beim nächsten Wirken seine Flächenabwehr, bis er getroffen ist. *Vorhersage:* Eine Landung mit
+  „reached you“ nach einem Wirken, für das die Abwehr wegen der verfehlten letzten Landung ausblieb, widerlegt sie für
+  diese Aktion.
+- *Die Maske von BossModReborn nennt die Getroffenen* (A220, A273). Stimmt es nicht, fehlt bei „hits you False“ der
+  Selbstschutz für einen Treffer, der ihn doch erreicht. *Vorhersage:* Auf eine Abwehrzeile mit „hits you False“ folgt
+  kein gegnerischer Treffer auf ihn zum vorhergesagten Zeitpunkt; folgt einer, ist sie für dieses Modul widerlegt.
+
+**Falsifikation je Regelgruppe:**
+- *Die Flagge fragt nach der Gruppe.* Nullvariante: Die Flagge fragt nur nach ihm. Kein Defekt? Widerlegt (A218):
+  Radiant Aegis fiel für einen Tankbuster-Kreis auf dem Tank, und ein Heiler abseits eines Rundumschlags auf Tank und
+  Nahkämpfer blieb ohne Gruppenminderung. Option falsch? „Die Hälfte der Gruppe“ ließe den Rundumschlag auf drei von
+  acht ohne Minderung; zwei Nahkämpfer in einem kleinen Kreis öffnen sie dagegen, das dämpft die Größenregel, nicht
+  diese. Ausgeliefert, und nichts ändert sich? Ein Raidwide erreicht ohnehin alle; die Regel wirkt bei Teilflächen,
+  Tankbustern und Markern.
+- *Selbstschutz zentral* (Optionen aus A233). (0) nichts: Verdammnis und Schutzwall fallen für Tankbuster auf andere
+  (Punkt „Anlass“ in „Selbstschutz in jedem Abwehrpfad, zentral“). (1) Die Flagge des Tanks an „trifft mich“ binden:
+  verworfen, seine Einzelabwehr trägt auch Intervention und Herz des Korunds auf das Ziel des Busters. (2) Jede
+  Tankrotation fragt je Aktion selbst: verworfen, jede Selbstschutz-Aktion einzeln, und fremde Rotationen blieben offen.
+  (3) Zentral in `BaseAction.CanUse`: gewählt, für alle Jobs. Option falsch? Hält für einen geteilten Tankbuster, den
+  die Maske nicht nennt: Dann fehlt sein Selbstschutz; beim Tank zählt die unbekannte Maske deshalb als Treffer.
+  Ausgeliefert, und nichts ändert sich? Eine Rotation, die Selbstschutz außerhalb der Abwehrpfade wirkt, und ein Befehl
+  des Spielers bleiben ungeprüft, gewollt.
+- *Die Größenregel.* Nullvariante „drin oder nicht drin“: eine Reflexion auf eine Bagatelle, die beim nächsten großen
+  Treffer fehlt („Antwort“). Option falsch? Eine gespeicherte Kategorie veraltete und trennte den angeschlagenen Magier
+  nicht vom vollen Tank (Entscheidung 2). Ausgeliefert, und nichts ändert sich? Unbewertete Casts verhalten sich wie
+  ohne Regel; sie wirkt ab der ersten Messung je Aktion.
+
 ## Die mitgelieferten Listen: Upstream und cactbot
 
 **Die eingebaute Flächen- und Tankbuster-Liste enthält neben Upstreams Einträgen (`ActionLists`) die Casts, die cactbot
@@ -148,30 +191,32 @@ erreichen neue Einträge auch bestehende Konfigurationen.
   Gruppenminderung; danach lässt die Größenregel ihn aus. Wer „Record enemy AoE actions" ausschaltet, um die gelieferte
   Liste zu behalten, bekommt die cactbot-Einträge als Teil dieser Lieferung.
 - *Grenzen:* Neue Inhalte erst, wenn cactbot sie führt und die Datei neu erzeugt wird; Casts, deren Schaden von einer
-  anderen Id kommt, misst RSR wie bisher an ihrer Landung.
+  anderen Id kommt, misst RSR an ihrer Landung.
 
 ## Wen ein gelisteter Flächencast erreicht
 
-**Zwei Fragen, zwei Leser (A218).** Die Flächenabwehr-Flagge öffnet Gruppenminderungen — Reflexion,
-Divine Veil, Sacred Soil, Addle, Feint, Troubadour, Tactician, Shield Samba — und bei Schadensausteilern
-zusätzlich die ganze Einzelabwehr sowie wenige Selbstschilde im Flächenpfad (Radiant Aegis, Tempera Coat,
-Tengentsu, Third Eye). Gemessen wird ein Flag an den Pfaden, die es öffnet (CLAUDE.md, Kausalität):
+**Zwei Fragen, zwei Leser (A218).** Die Flächenabwehr-Flagge öffnet Gruppenminderungen — Reflexion, Divine Veil, Sacred
+Soil, Addle, Feint, Troubadour, Tactician, Shield Samba — und bei Schadensausteilern zusätzlich die ganze Einzelabwehr
+sowie wenige Selbstschilde im Flächenpfad (Radiant Aegis, Tempera Coat, Tengentsu, Third Eye). Wonach gefragt wird,
+folgt aus dem, was geöffnet wird:
 
-- **Die Flagge fragt nach der Gruppe:** Sie steht, wenn der gelistete Cast den Spieler erreicht oder
-  mindestens zwei lebende Gruppenmitglieder — mehr als ein Einzelziel. Ein Stack auf einem Mitglied trifft
-  alle, ein Rundumschlag am Boss Tank und Nahkämpfer. Ein Tankbuster-Kreis auf dem Tank trifft nur einen und
-  öffnet sie für die übrigen Mitglieder nicht; beim Tank selbst öffnet sie der Zweig „erreicht den Spieler“, und mit
+- **Die Flagge fragt nach der Gruppe:** Sie steht, wenn der gelistete Cast den Spieler erreicht oder mindestens zwei
+  lebende Gruppenmitglieder — mehr als ein Einzelziel. Ein Stack auf einem Mitglied trifft alle, ein Rundumschlag am
+  Boss Tank und Nahkämpfer. „Die Hälfte der Gruppe" ist verworfen: Im Achterteam träfe ein Rundumschlag auf Tank und
+  zwei Nahkämpfer drei von acht und bekäme keine Gruppenminderung. Ein Tankbuster-Kreis auf dem Tank trifft nur einen
+  und öffnet sie für die übrigen Mitglieder nicht; beim Tank selbst öffnet sie der Zweig „erreicht den Spieler“, und mit
   ihr gehen Gruppenminderungen wie Divine Veil auf einen Einzeltreffer, die beim nächsten Raidwide fehlen. Der Zweig
   trägt den Selbstschutz und die Einzelabwehr der Schadensausteiler im Flächenpfad; einen Grund, warum er auch die
-  Gruppenminderungen öffnet, nennt das Konzept nicht. *Offen, mit Preis* (TODO, „Flächenabwehr: Einzeltreffer auf den
-  Spieler öffnet Gruppenminderungen“: Konstruktion: Gruppenminderungen nur ab zwei erreichten Mitgliedern,
-  Selbstschutz und Einzelabwehr über „erreicht den Spieler“; Preis: ein Spread, bei dem jede Instanz einen trifft,
-  braucht dann die Zählung über alle gleichzeitigen Instanzen, sonst fehlt dort die Gruppenminderung). „Die Hälfte der Gruppe" ist verworfen: Im Achterteam träfe ein Rundumschlag auf Tank und
-  zwei Nahkämpfer drei von acht und bekäme keine Gruppenminderung.
-- **Selbstschutz fragt nach dem Spieler** (`DataCenter.AreaHitReachesPlayer`): Radiant Aegis, Tempera Coat,
-  Tengentsu und Third Eye im Flächenpfad fallen nur, wenn der Treffer ihn erreicht — gefragt zentral für jede
-  Aktion, die nur ihn schützt („Selbstschutz in jedem Abwehrpfad, zentral“, A233) —, ebenso der Aufruf der Einzelabwehr eines Schadensausteilers unter
-  der Flächenflagge (Dispatch). Das ist die Antwort auf seine Meldung zu Radiant Aegis.
+  Gruppenminderungen öffnet, ist nicht belegt. *Offen, mit Preis* (TODO,
+  „Flächenabwehr: Einzeltreffer auf den Spieler öffnet Gruppenminderungen“: Konstruktion: Gruppenminderungen nur ab zwei
+  erreichten Mitgliedern, Selbstschutz und Einzelabwehr über „erreicht den Spieler“; Preis: ein Spread, bei dem jede
+  Instanz einen trifft, braucht dann die Zählung über alle gleichzeitigen Instanzen, sonst fehlt dort die
+  Gruppenminderung).
+- **Selbstschutz fragt nach dem Spieler** (`DataCenter.AreaHitReachesPlayer`): Radiant Aegis, Tempera Coat, Tengentsu
+  und Third Eye im Flächenpfad fallen nur, wenn der Treffer ihn erreicht — gefragt zentral für jede Aktion, die nur ihn
+  schützt („Selbstschutz in jedem Abwehrpfad, zentral“, A233) —, ebenso der Aufruf der Einzelabwehr eines
+  Schadensausteilers unter der Flächenflagge (Dispatch). Seine Meldung zu Radiant Aegis betrifft diese Prüfung; ob sein
+  Fall von hier kam, ist offen (Absatz „Anlass, seine Beobachtung zu Radiant Aegis“).
 
 **Wen die Form erreicht, aus den Spieldaten** (`DataCenter.AreaCastReaches`, je Mitglied):
 
@@ -189,11 +234,20 @@ Tengentsu, Third Eye). Gemessen wird ein Flag an den Pfaden, die es öffnet (CLA
   rect", halbe Breite 4). Art 4 reicht um den Trefferkreis des Wirkenden weiter, Art 12 nicht („Warum die Form so gemessen wird“, A731).
 - Kreis um den Wirkenden: Art 2 vom **Mittelpunkt** des Wirkenden, Art 5 um seinen Trefferkreis weiter (A731).
 - Kegel (Art 3 und 13): Winkel aus dem Omen der Aktion, Reichweite wie beim Kreis – Art 3 um den Trefferkreis des
-  Wirkenden weiter, Art 13 nicht –, in Wirkrichtung (`Character.CastRotation`, A766; bis dahin zum Ziel des Zaubers).
-  Ohne Winkel im Omen zählt der Kegel wie ein Kreis.
+  Wirkenden weiter, Art 13 nicht –, in Wirkrichtung (`Character.CastRotation`, A766). Ohne Winkel im Omen zählt der
+  Kegel wie ein Kreis.
 - Ring (Art 10): Außenradius die Effektreichweite, Innenradius aus dem Omen; wer ganz im Innenkreis steht, mit seinem
   Trefferkreis, bleibt unberührt (A731). Ein Ring mit Kegelwinkel im Omen zählt als Kegel ohne Innenkreis, ein Ring
   ohne Innenradius im Omen als Kreis.
+- Bodenkreise (`TargetArea`): um den Ort, den das Spiel für das Wirken führt (`CastInfo.TargetLocation`, A766). Fehlt
+  er, gilt der Abstand zum Wirkenden mit beiden Trefferkreisen. Das ist nahe am Wirkenden zu weit und für einen Kreis,
+  der weit vom Wirkenden fällt, zu eng: Wer dort im Kreis steht, gilt als nicht getroffen und bekommt weder Selbstschutz
+  noch die Sperre beim Wirken. Wie oft das Spiel keinen Ort liefert, ist unbelegt.
+- Ein Kegel oder eine Linie gilt nicht schon deshalb als treffend, weil das Mitglied das genannte Ziel ist. Es zählt
+  allein die Form in Wirkrichtung (A766). Ein Kreis oder Ring auf ein Ziel trifft sein Ziel.
+- Ansturm (`CastType` 8, Effektreichweite 0): erreicht jeden.
+
+Der Trefferkreis des Mitglieds zählt überall zugunsten des Treffers.
 
 **Mehrteilige Angriffe: die gleichnamigen Treffer zählen mit** (A765). Manche Gegner wirken eine Aktion und treffen mit
 einer zweiten, gleichnamigen Aktion ohne Wirkzeit, die das Blatt direkt daneben führt. Ihre Form kann eine andere sein.
@@ -201,10 +255,11 @@ Pilgers Pfad, 12.11.2026, 20:13: Der Wallfahrt-Cama wirkt „Tritt und Schwanz�
 vorn, Wirkzeit 3,0 s laut Blatt). Getroffen hat #43131, gleichnamig, Art 13, Kegel 10 Yalm, ohne Omen. Der Treffer
 machte 262 % der maximalen LP aus, und der Weißmagier starb. RSR las nur die Linie, schrieb „area hit reaches you False“
 und ließ ihn weiterwirken; die Sperre zum Ausweichen griff nicht.
-- *Jetzt:* Erreicht die Form der gewirkten Aktion ein Mitglied nicht, fragt `AreaCastReaches` die Formen der
-  gleichnamigen Zeilen ohne Wirkzeit und mit Effektreichweite, die im Blatt lückenlos an sie anschließen. Ein Kegel
-  ohne Winkel im Omen zählt dort wie überall als Kreis („Wen die Form erreicht, aus den Spieldaten“). Eine Zeile ohne Effektreichweite zählt nicht: Für sich
-  gelesen hieße sie „erreicht jeden“, und jedes Wirken mit einer solchen Anzeige-Zeile gälte für die ganze Gruppe.
+- *Regel:* Erreicht die Form der gewirkten Aktion ein Mitglied nicht, fragt `AreaCastReaches` die Formen der
+  gleichnamigen Zeilen ohne Wirkzeit und mit Effektreichweite, die im Blatt lückenlos an sie anschließen. Ein Kegel ohne
+  Winkel im Omen zählt dort wie überall als Kreis („Wen die Form erreicht, aus den Spieldaten“). Eine Zeile ohne
+  Effektreichweite zählt nicht: Für sich gelesen hieße sie „erreicht jeden“, und jedes Wirken mit einer solchen
+  Anzeige-Zeile gälte für die ganze Gruppe.
 - *Im Kampf:* Wer im Bereich eines solchen zweiten Treffers steht, gilt als getroffen. Die Sperre beim Wirken hält
   einen Zauberbeginn zurück, damit er hinausgehen kann. Selbstschutz und Flächenabwehr gehen wie bei jedem Treffer, der
   ihn erreicht.
@@ -215,9 +270,9 @@ und ließ ihn weiterwirken; die Sperre zum Ausweichen griff nicht.
   den Schritt freihalten. Mit „reaches you False“ hielt sie nichts frei.
 - *Gegenthese 2 (falsche Option, alle Aktionen eines Gegners zusammenfassen):* Ein Gegner hat viele Aktionen mit
   verschiedenen Wirkungen. Gleicher Name in lückenloser Folge trennt den Teil eines Angriffs von einem anderen Angriff.
-- *Gegenthese 3 (ausgeliefert, und nichts ändert sich):* Ohne gleichnamige Nachbarzeile bleibt alles wie bisher.
-  Ein Treffer ganz ohne Wirken, etwa „Tail Drive“ des Dahak am selben Abend (418 %), kündigt sich nicht an; dagegen
-  hilft nur der Stand.
+- *Gegenthese 3 (ausgeliefert, und nichts ändert sich):* Ohne gleichnamige Nachbarzeile gilt allein die Form der
+  gewirkten Aktion. Ein Treffer ganz ohne Wirken, etwa „Tail Drive“ des Dahak am selben Abend (418 %), kündigt sich
+  nicht an; dagegen hilft nur der Stand.
 
 **Warum die Form so gemessen wird (A731).** Welche Form um den Trefferkreis des Wirkenden weiter reicht, sagt die Art:
 BossModReborns Analysewerkzeug beschreibt Art 3, 4 und 5 als „range X+R", Art 2, 12 und 13 als „range X"
@@ -232,30 +287,22 @@ stimmen 221 Ringe; wo nicht, passt 32-mal der Innenradius im Verhältnis (Zahl m
 10-mal die Zahl selbst, auch beim selben Omen (`gl_sircle_1005bf`: #32841 innen 6, #46903 innen 5). RSR nimmt den
 kleineren der beiden: Er zählt mehr Mitglieder als getroffen, der Fehler liegt auf der Seite des Schutzes. Ebenso
 zählt der größere Winkel bei `er_gl_fan…`.
-- *Im Kampf:* Wer hinter einem Frontalkegel oder im Innenkreis eines Rings steht, gilt nicht mehr als getroffen. Der
-  Selbstschutz (Radiant Aegis, Tengentsu, Third Eye), Surecast und Abtausch (A701) und die Heilung vor dem Treffer
-  gehen dort seinetwegen nicht mehr, die Flächenabwehr nur noch, wenn die Form mindestens zwei andere Mitglieder
-  erreicht; ein Zauber- oder Kanalbeginn wird für einen solchen Zauber gesperrt, wenn er
-  den Spieler sicher erreicht und ein Schritt hinausführt (`CastCertainlyDodgeable`). Wer vor einem Kegel der Art 3, an
-  einer Linie der Art 4 oder in einem Kreis der Art 5 steht, gilt jetzt auch im Saum des Trefferkreises als getroffen;
-  dort fehlte bisher der Schutz.
+- *Im Kampf:* Wer hinter einem Frontalkegel oder im Innenkreis eines Rings steht, gilt als nicht getroffen. Der
+  Selbstschutz (Radiant Aegis, Tengentsu, Third Eye), Surecast und Abtausch (A701) und die Heilung vor dem Treffer gehen
+  dort seinetwegen nicht, die Flächenabwehr nur, wenn die Form mindestens zwei andere Mitglieder erreicht; ein Zauber-
+  oder Kanalbeginn wird für einen solchen Zauber gesperrt, wenn er den Spieler sicher erreicht und ein Schritt
+  hinausführt (`CastCertainlyDodgeable`). Wer vor einem Kegel der Art 3, an einer Linie der Art 4 oder in einem Kreis
+  der Art 5 steht, gilt auch im Saum des Trefferkreises als getroffen und bekommt dort den Schutz.
 - *Gegenthese 1 – Das Omen zeigt nicht die Trefferform:* Die Anzeige und der Treffer des Servers können abweichen.
   Teilweise widerlegt: Der Abgleich mit BossModReborn, dessen Module aus Mitschnitten gebaut sind, stimmt bei fast allen
   Kegeln; beim Ring nimmt RSR den kleineren Innenradius. *Preis:* Wo der Server weiter trifft als das Omen, fehlt der
   Schutz für den Rand; dort bleibt der gelernte Treffer (`HitSeries`, die Flächentabelle) unberührt.
 - *Gegenthese 2 – Der Kegel dreht sich mit dem Wirkenden:* Ein Gegner kann sich während des Wirkens drehen. Gefragt wird
   jedes Bild mit der Richtung dieses Bildes, wie bei der Linie.
-- *Gegenthese 3 (ausgeliefert, und nichts ändert sich):* Viele Kegel tragen kein Omen (904 der Art 3, 1.242 der Art
-  13); sie zählen weiter als Kreis. Ein Ring ohne Zahlen im Omen ebenso.
-- Bodenkreise (`TargetArea`): um den Ort, den das Spiel für das Wirken führt (`CastInfo.TargetLocation`, A766).
-  Fehlt er, gilt der Abstand zum Wirkenden mit beiden Trefferkreisen. Das ist nahe am Wirkenden zu weit und für
-  einen Kreis, der weit vom Wirkenden fällt, zu eng: Wer dort im Kreis steht, gilt als nicht getroffen und bekommt
-  weder Selbstschutz noch die Sperre beim Wirken. Wie oft das Spiel keinen Ort liefert, ist unbelegt.
-- Ein Kegel oder eine Linie gilt nicht schon deshalb als treffend, weil das Mitglied das genannte Ziel ist. Es zählt
-  allein die Form in Wirkrichtung (A766). Ein Kreis oder Ring auf ein Ziel trifft sein Ziel wie bisher.
+- *Gegenthese 3 (ausgeliefert, und nichts ändert sich):* Viele Kegel tragen kein Omen (904 der Art 3, 1.242 der Art 13;
+  gezählt am 12.11.2026, A731); sie zählen als Kreis. Ein Ring ohne Zahlen im Omen ebenso.
 
-**Wirkrichtung und Ort aus dem Spiel** (A766; TODO-Punkt „Kegel und Linien nach der Wirkrichtung des Spiels
-ausrichten“, Anlass BossMod 93b0afd30).
+**Wirkrichtung und Ort aus dem Spiel** (A766; Anlass BossMod 93b0afd30).
 - *Befund:* RSR richtete Kegel und Linien zum Ziel des Zaubers aus und rechnete jedes Bild neu. Ein Ziel, das während
   des Wirkens aus dem Kegel läuft, zog den Kegel mit. Das Omen und der Treffer folgen ihm nicht. Wer das Ziel war,
   galt außerdem immer als getroffen. „Wooly Inspiration“ (#12218, Kegel 60 Yalm) nennt den Spieler als Ziel, trifft aber
@@ -272,23 +319,22 @@ ausrichten“, Anlass BossMod 93b0afd30).
   ist. Wer im wahren Kegel steht und nicht Ziel ist, kann als sicher gelten, etwa hinter dem Ziel aus Sicht des
   Wirkenden, wenn das Ziel seitlich ausweicht. (1) hilft nur bei dieser einen Aktion und veraltet mit jedem Patch. (2)
   misst, was das Spiel zeichnet, für jede Aktion. Ein Bodenkreis trifft dann, wer in ihm steht, nicht jeder nahe am
-  Wirkenden: Weniger Abwehr geht ins Leere, und wer im Kreis steht, aber weit vom Wirkenden, gilt jetzt als getroffen.
+  Wirkenden: Weniger Abwehr geht ins Leere, und wer im Kreis steht, aber weit vom Wirkenden, gilt als getroffen.
   *Gewählt:* (2).
 - *Gegenthese 1 (kein Defekt, ein Kegel auf ein Ziel dreht sich mit):* Die Richtung des Wirkens folgt nicht dem Ziel;
   wo sich der Wirkende dreht, liest RSR sie je Bild neu („Gegenthese 2 – Der Kegel dreht sich mit dem Wirkenden“). BossMods automatische Formen, gebaut aus Mitschnitten, rechnen genau so, und
   Module, die einem Ziel folgen, führen das eigens. Wo eine Aktion am Ende doch zum Ziel schnappt, lernt die
   Flächentabelle den Treffer weiter.
 - *Gegenthese 2 (falsche Option, ein Ziel im Kegel ist immer getroffen):* Läuft das Ziel hinaus, trifft der Kegel es
-  nicht mehr; so war es gemeint, als das Ziel auswich. Steht es darin, liefert die Form dasselbe Urteil wie vorher.
+  nicht mehr; so war es gemeint, als das Ziel auswich. Steht es darin, liefert die Form dasselbe Urteil wie die Richtung
+  zum Ziel.
 - *Gegenthese 3 (ausgeliefert, und nichts ändert sich):* Ohne Bewegung des Ziels und ohne Bodenkreis zeigen Richtung zum
-  Ziel und Wirkrichtung dasselbe. Liefert das Spiel keinen Ort (0), bleibt der Bodenkreis beim alten Maß.
+  Ziel und Wirkrichtung dasselbe. Liefert das Spiel keinen Ort (0), gilt für den Bodenkreis der Abstand zum Wirkenden
+  (Punkt „Bodenkreise“ in „Wen die Form erreicht“).
 - *Preis:* Eine Aktion, deren Treffer am Ende doch zum Ziel schnappt, erreicht ein ausgewichenes Ziel nach der Form
   nicht; es verliert Selbstschutz, Sperre beim Wirken und die Flächenabwehr seinetwegen. Gelernt wird dabei nur die
   Größe, nicht ob er erreicht wird. Wie häufig solche Aktionen sind, ist unbelegt. Beim Lesen kosten Richtung und Ort
   einen Zugriff auf die Figur je Prüfung.
-- Ansturm (`CastType` 8, Effektreichweite 0): erreicht jeden.
-
-Der Trefferkreis des Mitglieds zählt überall zugunsten des Treffers.
 
 **Durchgerechnet an der ausgelieferten Liste** (850 Einträge, Spieldaten über xivapi, 29.09.2026): 550 Kreise
 um den Wirkenden, davon 509 größer als 30 y — die erreichen im Kampf ohnehin jeden, der Trefferkreis ändert
@@ -296,54 +342,52 @@ dort nichts; 41 bis 30 y, bei denen er entschied. Kreise mit Reichweite: 70 auf 
 54 Bodenkreise, 26 um den Wirkenden, zusammen 150 (die Zählung nannte 152; welche Zahl stimmt, ist ohne
 Neuzählung unbelegt); 5 Linien auf ein Ziel. Die übrigen gut 140 Einträge sind hier nicht aufgeschlüsselt.
 
-**Anlass, seine Beobachtung (28.09.2026, erneut 29.09.2026):** Radiant Aegis fällt bei Tankbustern auf den Tank,
-auch wenn er weit weg steht. Ob die Form oder eine andere Quelle sein Fall war, zeigt der Code nicht. Möglich
-sind außerdem Marker (Stack- und Spread-Marker ohne Abstand) und BossModReborn (ein Modul, das einen
-Tankbuster als Raidwide meldet). Welche Quelle in seinen Kämpfen die Abwehr öffnet, schreibt
-`DefenseTrace.log` („Protokoll der Abwehrentscheidungen“); die Zeilen nennen auch, ob der Treffer ihn erreicht.
-
 **Marker:** Es zählen nur Marker auf ihm oder einem Mitglied seiner eigenen Gruppe, Duty-Support-Begleiter
-eingeschlossen, gleich wie „Heal and raise party NPCs" steht (A220). Das gilt für die Flagge
-(`IsCastingAreaVfx`, eine Upstream-Erkennung, die bis dahin jeden Marker in Reichweite las) und für den
-Selbstschutz. Ein Stack auf einem Mitglied einer anderen Allianzgruppe traf keinen von ihnen und öffnete doch
-ihre Gruppenminderungen und seinen Selbstschutz. Für den Selbstschutz zählt ein Stack-Marker in der eigenen
-Gruppe als „erreicht ihn" (wer stackt, wird getroffen); ein Spread-Marker zählt nur auf ihm selbst. Deshalb gehört
-jeder Markerpfad genau einer Art an – Tankbuster, Stack oder Spread –, sonst gilt er als die zuerst gefragte:
-Upstream führte im M9 den Spread von Aetherletting (`x6r9_loc01_t0a1`, Lockon 655) auch als Stack, und ein Spread
-auf einem anderen Mitglied öffnete seinen Selbstschutz (A394). Die Arten sind am Lockon-Blatt und an den Icon-Namen
-in BossMod belegt; `check_marker_lists.py` hält sie in der CI getrennt.
+eingeschlossen, gleich wie „Heal and raise party NPCs" steht (A220). Das gilt für die Flagge (`IsCastingAreaVfx`, eine
+Upstream-Erkennung, die ohne diese Grenze jeden Marker in Reichweite liest) und für den Selbstschutz. Grund: Ein Stack
+auf einem Mitglied einer anderen Allianzgruppe trifft keinen von ihnen; ohne die Grenze öffnete er ihre
+Gruppenminderungen und seinen Selbstschutz. Für den Selbstschutz zählt ein Stack-Marker in der eigenen Gruppe als
+„erreicht ihn" (wer stackt, wird getroffen); ein Spread-Marker zählt nur auf ihm selbst. Deshalb gehört jeder Markerpfad
+genau einer Art an – Tankbuster, Stack oder Spread –, sonst gilt er als die zuerst gefragte: Upstream führte im M9 den
+Spread von Aetherletting (`x6r9_loc01_t0a1`, Lockon 655) auch als Stack, und ein Spread auf einem anderen Mitglied
+öffnete seinen Selbstschutz (A394). Die Arten sind am Lockon-Blatt und an den Icon-Namen in BossMod belegt;
+`check_marker_lists.py` hält sie in der CI getrennt.
 
-**BossModReborn-Raidwide (A273):** Was BossModReborn „Raidwide" nennt, trifft nicht jeden — derselbe Typ steht für
-Spreads, Türme, Köder und Sturmangriffe auf einzelne Spieler (Konzept 08, „Wann eine BossModReborn-Vorhersage ihn
-betrifft").
-Ist der nächste vorhergesagte Treffer dieser Raidwide, nennt seine Maske die Getroffenen: Erreicht er weder ihn
-noch mehr als ein Gruppenmitglied, öffnet er nichts; erreicht er die Gruppe, aber nicht ihn, öffnet er die
-Gruppenminderung, nicht den Selbstschutz. Gehört die Maske zu einem anderen Ereignis oder kommt die Vorhersage aus
-der Zeitleiste, gilt er wie bisher als Treffer auf jeden.
+**BossModReborn-Raidwide (A273):** Eine Raidwide-Vorhersage öffnet Flagge und Selbstschutz nach derselben
+Unterscheidung, gelesen an ihrer Maske der Getroffenen; die Regel, ihre Grenzen und der Fall der unbekannten Maske
+stehen in Konzept 08, „Wann eine BossModReborn-Vorhersage ihn betrifft“.
 
-**Tankbuster und die Einzelabwehr der Schadensausteiler (A220):** Ein angekündigter BossModReborn-Tankbuster
-öffnet sie, wenn er ihn trifft. Ist der nächste vorhergesagte Treffer dieser Tankbuster, sagt BossModReborn das
-selbst: Die Maske des Eintrags nennt die Getroffenen, Bit 0 ist immer der Spieler (`PartyState.PlayerSlot = 0`,
-IPC `Hints.PredictedDamagePlayers`; die Liste ist nach Zeitpunkt sortiert, BossModReborn-Quelle 29.09.2026).
-Gehört die Maske zu einem anderen Ereignis, gilt die bisherige Näherung: kein lebender Tank in der Gruppe. Allein
-diese Näherung öffnete Radiant Aegis für einen Tankbuster auf einem Tank, den RSR nicht als Gruppenmitglied
-zählte — ein Duty-Support-Tank bei ausgeschaltetem „Heal and raise party NPCs". Ob RSR Duty-Support-Tanks über
-ihren `ClassJob` überhaupt als Tank erkennt, ist nicht belegt. WrathCombo liest den Job solcher NPCs aus
-`InfoProxyPartyMember` (FFXIVClientStructs) statt aus `ClassJob`; das ist ein Hinweis, keine Spielquelle. Mit der Maske hängt die
-Entscheidung daran nicht mehr.
+**Tankbuster und die Einzelabwehr der Schadensausteiler (A220):** Ein angekündigter BossModReborn-Tankbuster öffnet sie,
+wenn er ihn trifft. Ist der nächste vorhergesagte Treffer dieser Tankbuster, sagt BossModReborn das selbst: Die Maske
+des Eintrags nennt die Getroffenen, Bit 0 ist immer der Spieler (`PartyState.PlayerSlot = 0`, IPC
+`Hints.PredictedDamagePlayers`; die Liste ist nach Zeitpunkt sortiert, BossModReborn-Quelle 29.09.2026). Gehört die
+Maske zu einem anderen Ereignis, gilt eine Näherung: Getroffen ist er, wenn in der Gruppe kein lebender Tank ist. Allein
+diese Näherung öffnete Radiant Aegis für einen Tankbuster auf einem Tank, den RSR nicht als Gruppenmitglied zählte — ein
+Duty-Support-Tank bei ausgeschaltetem „Heal and raise party NPCs". Ob RSR Duty-Support-Tanks über ihren `ClassJob`
+überhaupt als Tank erkennt, ist unbelegt (TODO,
+„Einzelabwehr der Schadensausteiler: Duty-Support-Tank als Tank erkannt?“); WrathCombo liest den Job solcher NPCs aus
+`InfoProxyPartyMember` (FFXIVClientStructs) statt aus `ClassJob`, ein Hinweis, keine Spielquelle. Mit lesbarer Maske
+hängt die Entscheidung nicht daran, ohne sie schon.
 
-**Selbstschutz in jedem Abwehrpfad, zentral (A233):** Eine Aktion, die nur den Spieler schützt, fällt in der
-Flächen- und in der Einzelabwehr nur, wenn der Treffer, der den Pfad geöffnet hat, ihn erreicht. „Nur den Spieler"
-liest `BaseAction.CanUse` aus Spieldaten und Zielwahl: Das aufgelöste Ziel ist er selbst, und die Aktion hat keinen
-Wirkradius. Holmgang gehört dazu, auch auf einen Gegner gewirkt
-(sein Ziel wird dann gefesselt, geschützt ist nur er); fällt es bei aufgelöstem Gegnerziel aus dieser Lesart heraus,
-fiele es auch ohne Treffer auf ihn. Darunter fallen Schutzwall, Verdammnis/Rachsucht
-(Damnation/Vengeance), Urimpuls/Urinstinkt (Bloodwhetting/Raw Intuition) auf sich, Abtausch,
-Sentinel/Guardian, Bulwark, Shadow Wall, Nebula, Camouflage, Holmgang und The Blackest Night oder Heart of
-Corundum mit Ziel „Self". Frei bleiben, was andere oder den Gegner trifft: Reflexion (Wirkradius 5), Abschütteln,
-Divine Veil, Passage of Arms, Dark Missionary, Heart of Light, Intervention, Heart of Corundum auf das
-Tankbuster-Ziel, Nascent Flash. Ein Befehl des Spielers (Makro „Defense") wird nicht geprüft.
+**Selbstschutz in jedem Abwehrpfad, zentral (A233):** Eine Aktion, die nur den Spieler schützt, fällt in der Flächen-
+und in der Einzelabwehr nur, wenn der Treffer, der den Pfad geöffnet hat, ihn erreicht. „Nur den Spieler" liest
+`BaseAction.CanUse` aus Spieldaten und Zielwahl: Das aufgelöste Ziel ist er selbst, und die Aktion hat keinen
+Wirkradius. Darunter fallen Schutzwall, Verdammnis/Rachsucht (Damnation/Vengeance), Urimpuls/Urinstinkt
+(Bloodwhetting/Raw Intuition) auf sich, Abtausch, Sentinel/Guardian, Bulwark, Shadow Wall, Nebula, Camouflage, Holmgang
+auf sich und The Blackest Night oder Heart of Corundum mit Ziel „Self". Holmgang auf einen Gegner schützt ebenfalls nur
+ihn, der Gegner wird gefesselt; ob die Lesart es dann erfasst, hängt daran, ob das aufgelöste Ziel der Gegner ist – dann
+fiele es auch ohne Treffer auf ihn. Das ist unbelegt. Frei bleiben, was andere oder den Gegner trifft: Reflexion
+(Wirkradius 5), Abschütteln, Divine Veil, Passage of Arms, Dark Missionary, Heart of Light, Intervention, Heart of
+Corundum auf das Tankbuster-Ziel, Nascent Flash. Ein Befehl des Spielers (Makro „Defense") wird nicht geprüft.
 
+- *Anlass* (sein Protokoll vom 30.09.2026, Krieger, Build ad73a6a5c): Bei angekündigten Tankbustern auf zwei andere
+  Spieler, die BossModReborn mit „hits you False" meldete, fielen Verdammnis und Schutzwall (19:47:08) sowie Schutzwall
+  und Abtausch (19:45:03); Verdammnis und Schutzwall auch bei „hits you unknown" vier Sekunden vor dem Buster auf den
+  ersten der beiden (19:43:11). Für den Buster auf ihn selbst waren Verdammnis (120 s) und Schutzwall (90 s) damit
+  verbraucht. Ursache: Der Tankzweig von `ShouldAddDefenseSingle` öffnet die Einzelabwehr für jeden angekündigten
+  Tankbuster und für jeden Cast eines Gegners auf sein eigenes Ziel, gleich wen er trifft. Der Pfad bleibt so offen
+  (Punkt „Warum nicht die Flagge sperren“); gesperrt wird die Selbstschutz-Aktion: bei „hits you False" über die Maske,
+  bei „hits you unknown" nicht, weil eine unbekannte Maske beim Tank als Treffer zählt (Punkt „Einzelpfad“).
 - *Flächenpfad:* „erreicht ihn" ist `AreaHitReachesPlayer`. Die Rotationen fragen es nicht ein zweites Mal: Eine
   eigene Abfrage in `SAM_Reborn` und `SMN_Reborn` galt auch unter seinem Befehl und ließ Tengentsu, Third Eye und
   Radiant Aegis dort aus (entfernt, A271). Außerhalb des Abwehrpfads fragt `SMN_Reborn.RadiantAegisDueBeforeDemi`
@@ -352,54 +396,54 @@ Tankbuster-Ziel, Nascent Flash. Ein Befehl des Spielers (Makro „Defense") wird
   Tankbuster auf ihn; beim Tank zusätzlich ein Cast, den ein Gegner auf den Spieler als sein Ziel wirkt, und die
   Pull-Regel (mindestens `AutoDefenseNumber` Gegner bis 3 y auf ihm, die ihn angreifen, Gesundheit unter
   `HealthForAutoDefense`); ein angekündigter BossModReborn-Tankbuster, wenn seine Maske ihn trifft. Ist die Maske
-  unbekannt, zählt sie beim Tank als Treffer, bei allen anderen nur ohne lebenden Tank (wie A220). Woran die Regel
-  beim Tank die Wahrscheinlichkeit misst, nennt sie nicht; der Anlass unten (19:43:11, Buster auf den anderen Tank,
-  Maske unbekannt) ist genau dieser Fall, und Verdammnis und Schutzwall fehlen danach beim eigenen Buster.
+  unbekannt, zählt sie beim Tank als Treffer, bei allen anderen nur ohne lebenden Tank (wie A220). Woran die Regel beim
+  Tank die Wahrscheinlichkeit misst, nennt sie nicht; der Anlass vom 30.09.2026 um 19:43:11 (Punkt „Anlass“, Buster auf
+  den anderen Tank, Maske unbekannt) ist genau dieser Fall, und Verdammnis und Schutzwall fehlen danach beim eigenen
+  Buster.
   *Offen, mit Preis* (TODO, „Einzelabwehr des Tanks: unbekannte Maske zählt als Treffer“: Konstruktion: Treffer nur,
-  wenn er das Ziel des Wirkenden ist oder die höchste Feindschaft hält; Preis: ein Buster, der nicht das Ziel des
-  Bosses trifft, bleibt ohne Einzelabwehr).
-  Beim Nicht-Tank zusätzlich ein gemessener Zauber, den ein Gegner gezielt auf ihn wirkt und der Minderung lohnt
-  (A540, Absatz „Auf einen Nicht-Tank gezielt").
-- *Warum nicht die Flagge sperren:* Die Einzelabwehr eines Tanks trägt auch die Hilfe am anderen Tank —
-  Intervention, Urflackern, The Blackest Night und Herz des Korunds auf das Ziel eines Tankbusters (Konzept 09,
-  „Hilfe für das Ziel eines Tankbusters", A328), Reflexion auf den Gegner. Ein Flag wird an den Pfaden gemessen, die
-  es öffnet; gesperrt wird deshalb die Selbstschutz-Aktion, nicht der Pfad.
+  wenn er das Ziel des Wirkenden ist oder die höchste Feindschaft hält; Preis: ein Buster, der nicht das Ziel des Bosses
+  trifft, bleibt ohne Einzelabwehr). Beim Nicht-Tank zusätzlich ein gemessener Zauber, den ein Gegner gezielt auf ihn
+  wirkt und der Minderung lohnt (A540, Absatz „Auf einen Nicht-Tank gezielt").
+- *Warum nicht die Flagge sperren:* Die Einzelabwehr eines Tanks trägt auch die Hilfe am anderen Tank — Intervention,
+  Urflackern, The Blackest Night und Herz des Korunds auf das Ziel eines Tankbusters (Konzept 09,
+  „Hilfe für das Ziel eines Tankbusters", A328), Reflexion auf den Gegner. Eine Sperre der Flagge nähme diese Hilfe mit;
+  gesperrt wird deshalb die Selbstschutz-Aktion, nicht der Pfad.
 
-**Anlass, sein Protokoll vom 30.09.2026 (Krieger, Build ad73a6a5c):** Bei angekündigten Tankbustern auf zwei andere
-Spieler, die BossModReborn mit „hits you False" meldete, fielen Verdammnis und Schutzwall (19:47:08)
-sowie Schutzwall und Abtausch (19:45:03); Verdammnis und Schutzwall auch bei „hits you unknown" vier Sekunden vor
-dem Buster auf den ersten der beiden (19:43:11). Im Kampf: Verdammnis (120 s) und Schutzwall (90 s) waren für den Buster auf
-ihn selbst verbraucht. Ursache: Der Tankzweig von `ShouldAddDefenseSingle` öffnet die Einzelabwehr für jeden
-angekündigten Tankbuster und für jeden Cast eines Gegners auf sein eigenes Ziel, gleich wen er trifft; der Zweig
-der Schadensausteiler fragt seit A220 die Maske.
+**Anlass, seine Beobachtung zu Radiant Aegis (28.09.2026, erneut 29.09.2026):** Radiant Aegis fällt bei Tankbustern auf
+den Tank, auch wenn er weit weg steht. Welche Quelle in seinem Fall die Abwehr öffnete – die Form, ein Marker (Stack-
+und Spread-Marker ohne Abstand) oder BossModReborn (ein Modul, das einen Tankbuster als Raidwide meldet) –, ist offen
+(TODO, „Radiant Aegis bei Tankbustern auf den Tank: Quelle der Abwehr“). Jede der drei Quellen prüft der Selbstschutz
+zentral; welche öffnete, schreibt `DefenseTrace.log` („Protokoll der Abwehrentscheidungen“) samt der Angabe, ob der
+Treffer ihn erreicht.
 
-**Selbst gemessen, ob ein gelisteter Cast den Spieler erreicht (A205, Option „Skip area defence for casts that
-missed you", ab Werk an):** Der Effekt-Handler hält je gelisteter Aktion fest, ob ihre letzte Landung dem
-lebenden Spieler einen Treffer brachte: Schaden jeder Höhe, auch geblockt, pariert oder von einer Barriere
-geschluckt, oder einen Treffer, den Unverwundbarkeit, Ausweichen oder Widerstand abwies (Effektarten 1–3, 5–7 und
-teilweise Unverwundbarkeit, nicht nur Art 3; A211). Mit der Option zählt ein
-Cast, der ihn zuletzt verfehlte, nicht für seine Flächenabwehr — ausgewichen oder auf jemand anderen zentriert —,
-bis er ihn wieder trifft; ein auf ihn gewirkter Cast zählt immer. Nur die Abwehrflagge liest es
-(`IsHostileCastingAOEForMyDefense`); Vorab-Heilung und Gefährdungsprüfung behalten die Sicht der Gruppe. Damit nimmt
-die Option den Cast aus der ganzen Flagge, auch aus ihrer Gruppenfrage („Die Flagge fragt nach der Gruppe“): Ein
-Frontalkegel auf Tank und zwei Nahkämpfer, der den Gelehrten dahinter nie trifft, bekommt von ihm nie Sacred Soil oder
-Expedient – genau die Lage, mit der „die Hälfte der Gruppe“ verworfen ist. *Offen, mit Preis* (TODO, „Flächenabwehr:
-„Skip area defence for casts that missed you“ nimmt Casts aus der Gruppenfrage“: Konstruktion: die Option wirkt nur
-auf den Zweig „erreicht den Spieler“, die Gruppenfrage bleibt; Preis: keiner gegenüber der Absicht, nur weniger
-gesparte Abwehr bei Casts, die mindestens zwei andere treffen). Der
-Messwert gilt je Sitzung.
+**Selbst gemessen, ob ein gelisteter Cast den Spieler erreicht (A205, Option
+„Skip area defence for casts that missed you", ab Werk an):** Der Effekt-Handler hält je gelisteter Aktion fest, ob ihre
+letzte Landung dem lebenden Spieler einen Treffer brachte: Schaden jeder Höhe, auch geblockt, pariert oder von einer
+Barriere geschluckt, oder einen Treffer, den Unverwundbarkeit, Ausweichen oder Widerstand abwies (Effektarten 1–3, 5–7
+und teilweise Unverwundbarkeit, nicht nur Art 3; A211). Mit der Option zählt ein Cast, der ihn zuletzt verfehlte, nicht
+für seine Flächenabwehr — ausgewichen oder auf jemand anderen zentriert —, bis er ihn wieder trifft; ein auf ihn
+gewirkter Cast zählt immer. Nur die Abwehrflagge liest es (`IsHostileCastingAOEForMyDefense`); Vorab-Heilung und
+Gefährdungsprüfung behalten die Sicht der Gruppe. Damit nimmt die Option den Cast aus der ganzen Flagge, auch aus ihrer
+Gruppenfrage („Die Flagge fragt nach der Gruppe“): Ein Frontalkegel auf Tank und zwei Nahkämpfer, der den Gelehrten
+dahinter nie trifft, bekommt von ihm nie Sacred Soil oder Expedient – genau die Lage, mit der „die Hälfte der Gruppe“
+verworfen ist. *Defekt* (TODO, „Flächenabwehr: „Skip area defence for casts that missed you“ nimmt Casts aus der
+Gruppenfrage“: Konstruktion: die Option wirkt nur auf den Zweig „erreicht den Spieler“, die Gruppenfrage bleibt; Preis
+der Konstruktion: keiner gegenüber der Absicht, nur weniger gesparte Abwehr bei Casts, die mindestens zwei andere
+treffen). Der Messwert gilt je Sitzung.
 
-**Eine Landung, die niemanden aus der Gruppe traf, trägt keinen Treffer** (A272). Zehn gelistete Aktionen landen
-auf dem Wirkenden selbst (`CastType` 1, `EffectRange` 0; „1 targets, 0 party members reached"; gezählt wird jeder erreichte, nicht nur jeder beschädigte, A366). Bei Head-splitting
-Roar (43578) trifft eine halbe Sekunde später die gleichnamige 43579 die Gruppe mit 1–22 %; bei den übrigen neun
-trifft niemanden etwas. Eine solche Landung steht deshalb zunächst als „verfehlt"; folgt vor der nächsten Landung
-derselben Aktion und vor Kampfende eine gleichnamige Aktion mit Treffer auf die Gruppe, gilt sie als ihre Landung:
-Erreicht sie ihn, steht „erreicht", und ihr Anteil misst die gelistete Aktion (`Watcher.RecordFollowUpOfEmptyLanding`,
-Protokollzeile „follow-up of"). Im Kampf: Der Folgetreffer bekommt wieder die Flächenabwehr, und der Cast wird
-bewertet; der Folgetreffer ist selbst ein Wirken mit Wirkzeit (43579: 5,5 s gegen 5,0 s des Wind-ups), die Regel für
-mehrteilige Angriffe, die nur gleichnamige Zeilen ohne Wirkzeit zählt, greift deshalb nicht; ein Wind-up ohne Folgetreffer bleibt ausgelassen, wie bisher. Verknüpft wird über den Namen, nicht über
-den Wirkenden, weil der Folgetreffer von einer anderen Figur kommt; eine Frist gibt es nicht, die nächste Landung
-und das Kampfende begrenzen die Zuordnung. Grenze: Ein Folgetreffer unter anderem Namen bleibt unverknüpft.
+**Eine Landung, die niemanden aus der Gruppe traf, trägt keinen Treffer** (A272). Zehn gelistete Aktionen landen in
+seinen Protokollen vom 04.–10.10.2026 auf dem Wirkenden selbst (`CastType` 1, `EffectRange` 0;
+„1 targets, 0 party members reached"; gezählt wird jeder erreichte, nicht nur jeder beschädigte, A366). Bei
+Head-splitting Roar (43578) trifft eine halbe Sekunde später die gleichnamige 43579 die Gruppe mit 1–22 %; bei den
+übrigen neun trifft niemanden etwas. Eine solche Landung steht deshalb zunächst als „verfehlt"; folgt vor der nächsten
+Landung derselben Aktion und vor Kampfende eine gleichnamige Aktion mit Treffer auf die Gruppe, gilt sie als ihre
+Landung: Erreicht sie ihn, steht „erreicht", und ihr Anteil misst die gelistete Aktion
+(`Watcher.RecordFollowUpOfEmptyLanding`, Protokollzeile „follow-up of"). Im Kampf: Der Folgetreffer bekommt wieder die
+Flächenabwehr, und der Cast wird bewertet; der Folgetreffer ist selbst ein Wirken mit Wirkzeit (43579: 5,5 s gegen 5,0 s
+des Wind-ups), die Regel für mehrteilige Angriffe, die nur gleichnamige Zeilen ohne Wirkzeit zählt, greift deshalb
+nicht; ein Wind-up ohne Folgetreffer bleibt ausgelassen. Verknüpft wird über den Namen, nicht über den Wirkenden, weil
+der Folgetreffer von einer anderen Figur kommt; eine Frist gibt es nicht, die nächste Landung und das Kampfende
+begrenzen die Zuordnung. Grenze: Ein Folgetreffer unter anderem Namen bleibt unverknüpft.
 
 **Als „trifft niemanden" gespeichert wird eine leere Landung nicht** (A275; sein Hinweis vom 13.10.2026, die
 Tabelle decke solche Flächen ab). Die Tabelle führt nur Anteile über null, weil ein Treffer ohne Schaden sagt, dass
@@ -408,28 +452,22 @@ casts that missed you" seine Flächenabwehr ab der zweiten Landung je Sitzung oh
 eine Abwehr je Sitzung und Aktion; es kostete dauerhaft die Abwehr dort, wo der Folgetreffer unter anderem Namen
 kommt und unverknüpft bleibt.
 
-**Protokoll der Abwehrentscheidungen (`DefenseTrace.log` im Konfigurationsordner, über Sitzungen und Builds fortgeschrieben, jede Sitzung mit Datum, Uhrzeit und Commit des Builds, A208, A232):** Jede
-Wahl der Abwehrkette — Flächen- und Einzelabwehr im Dispatch für alle Jobs, beim Beschwörer auch Radiant Aegis vor
-einem BossModReborn-Raidwide — mit allen Quellen, die in diesem Moment stehen: Marker mit Pfad, Träger und Abstand,
-gelistete Casts mit Form, Abständen, „reaches you" und dem Ergebnis ihrer letzten Landung, beim Tank auch
-ungelistete Casts eines Gegners auf sein Ziel, die Pull-Regel, BossModReborn-Raidwide und -Tankbuster samt erkanntem
-Tank, und je Pfad, ob der Treffer ihn erreicht („area hit reaches you", „single hit reaches you", A233). Kam ein offener
-Pfad leer heraus – jede gefragte Aktion abgelehnt oder keine da –, steht „area defence open, nothing chosen" bzw.
-„single defence open, nothing chosen" mit denselben Quellen, höchstens einmal je GCD (A265): Sonst sähen ein Pfad,
-der nie öffnete, und einer, der offen nichts fand, in der Datei gleich aus. Daneben
-jeder gegnerische Treffer auf ihn (ohne Auto-Attacken) und jede Landung eines gelisteten Flächencasts mit
-„reached you" — ohne diese Zeile blieb offen, warum „Ätherschub" am 30.09. sechsmal die Flächenabwehr öffnete,
-obwohl er ihn nie traf: Eine Landung, aus der „Skip area defence for casts that missed you" lernt, kam nicht an. So steht in der Datei, ob der Treffer, für den die
-Abwehr fiel, ankam. Seit A255 bis A257 kommen die Zeilen des Tankwechsels dazu: jeder erkannte Tankbuster auf ihn
-(„tankbuster on you", mit der Verwundbarkeit, die er legte) und nach einem Wechsel auf den Halter, warum ein
-Wechsel oder das Zurückholen wartet, die Wahl, ihr Ausgang und ein Geteiltes Leid eines Gruppenmitglieds auf ihn
-(Konzept 09). Das Protokoll bleibt: Es ist das Messmittel der Abwehr-, Größen- und Tankwechselregeln. Die Zeilen zur Quelle der
-Einzelabwehr (Anlass Radiant Aegis) entfallen, sobald eine Datei seiner Kämpfe die Quelle zeigt und sie behoben ist.
-Jeder Gebietswechsel, Kampfbeginn und jedes Kampfende stehen darin, unabhängig von den übrigen Pfaden (A417). Ein
-gescheiterter Schreibversuch öffnet die Datei neu, nennt Fehlerart und Meldung in ihr („trace reopened: a write failed
-…") und schreibt die Zeile nach; ein Zeichen, das sich nicht kodieren lässt, steht als „�". Scheitert auch das
-Neuöffnen, bleibt die Datei bis zum nächsten Gebietswechsel zu; ein einziger gescheiterter Schreibversuch macht sie so
-nicht für die ganze Sitzung stumm (A418).
+**Protokoll der Abwehrentscheidungen** (A208, A232; die Datei selbst: Konzept 03,
+„Die Protokolldatei `DefenseTrace.log`“): Jede Wahl der Abwehrkette — Flächen- und Einzelabwehr im Dispatch für alle
+Jobs, beim Beschwörer auch Radiant Aegis vor einem BossModReborn-Raidwide — steht darin mit allen Quellen, die in diesem
+Moment stehen: Marker mit Pfad, Träger und Abstand, gelistete Casts mit Form, Abständen, „reaches you" und dem Ergebnis
+ihrer letzten Landung, beim Tank auch ungelistete Casts eines Gegners auf sein Ziel, die Pull-Regel,
+BossModReborn-Raidwide und -Tankbuster samt erkanntem Tank, und je Pfad, ob der Treffer ihn erreicht
+(„area hit reaches you", „single hit reaches you", A233). Kam ein offener Pfad leer heraus – jede gefragte Aktion
+abgelehnt oder keine da –, steht „area defence open, nothing chosen" bzw. „single defence open, nothing chosen" mit
+denselben Quellen, höchstens einmal je GCD (A265): Sonst sähen ein Pfad, der nie öffnete, und einer, der offen nichts
+fand, in der Datei gleich aus. Daneben jeder gegnerische Treffer auf ihn (ohne Auto-Attacken) und jede Landung eines
+gelisteten Flächencasts mit „reached you": Ohne diese Zeile blieb offen, warum „Ätherschub" am 30.09.2026 sechsmal die
+Flächenabwehr öffnete, obwohl er ihn nie traf – eine Landung, aus der „Skip area defence for casts that missed you"
+lernt, kam nicht an. So steht in der Datei, ob der Treffer, für den die Abwehr fiel, ankam. Die Zeilen des Tankwechsels
+nennt Konzept 09, „Messmittel und Nachsteuerung“. Die Zeilen zur Quelle der Einzelabwehr entfallen, sobald eine Datei
+seiner Kämpfe die Quelle zu Radiant Aegis zeigt und sie behoben ist (Absatz
+„Anlass, seine Beobachtung zu Radiant Aegis“).
 
 ## Blickangriffe: nicht in einen Blick drehen
 

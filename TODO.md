@@ -1454,6 +1454,15 @@ Ort: `DataCenter.AreaCastReaches`.
 Nächster Schritt: Verhalten am Code lesen, Form festlegen; Code in Schritt 3.
 Konzept 13, „Wen ein gelisteter Flächencast erreicht“.
 
+### Einzelabwehr der Schadensausteiler: Duty-Support-Tank als Tank erkannt? · N
+
+Ob RSR einen Duty-Support-Tank über `ClassJob` als Tank erkennt, ist unbelegt. Wird er nicht erkannt und gehört die
+Maske von BossModReborn zu einem anderen Ereignis, gilt die Gruppe als ohne Tank, und jeder angekündigte Tankbuster
+öffnet die Einzelabwehr der Schadensausteiler, etwa Radiant Aegis, die beim nächsten Raidwide fehlt. Ort:
+Rollenerkennung der Gruppenmitglieder; Näherung „kein lebender Tank“ in `SingleHitReachesPlayer`. Nächster Schritt: am
+Code und an FFXIVClientStructs (`InfoProxyPartyMember`) prüfen. Konzept 13,
+„Tankbuster und die Einzelabwehr der Schadensausteiler“.
+
 ### Einzelabwehr des Tanks: unbekannte Maske zählt als Treffer · N
 
 Ein angekündigter Tankbuster auf den anderen Tank, dessen Maske BossModReborn nicht nennt, verbraucht beim Tank
@@ -2070,6 +2079,15 @@ Auflösung: Werte aus Wirkdauer und Abklingzeit ableiten oder als Ausnahme mit L
 Konzept 09, „Ohne Vorhersage: die Zeitregel“.
 
 ## Warten auf Daten oder Fremde
+
+### Radiant Aegis bei Tankbustern auf den Tank: Quelle der Abwehr · N
+
+Radiant Aegis fiel bei Tankbustern auf den Tank, auch weit weg (seine Meldung, 28. und 29.09.2026); welche Quelle die
+Abwehr öffnete – Form, Marker oder eine BossModReborn-Vorhersage –, ist offen. Im Kampf fehlt die Ladung dann beim
+nächsten Raidwide. Ort: Abwehrpfade im Dispatch; `AreaHitReachesPlayer`, `SingleHitReachesPlayer`. Auflösung: seine
+`DefenseTrace.log` seit dem 30.09.2026 und jede neue auf Radiant Aegis bei einem Tankbuster auf einen anderen
+durchsehen; die Quellenzeile nennt den Pfad. Danach entfallen die Zeilen zur Quelle der Einzelabwehr. Konzept 13,
+„Anlass, seine Beobachtung zu Radiant Aegis“.
 
 ### Tankwechsel: Geste des Co-Tanks als Effektsatz · N
 

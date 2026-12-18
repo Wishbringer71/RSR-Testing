@@ -35279,6 +35279,70 @@ Code, am Stand 7f89e4f90.
   `check_concept_identifiers.py --strict`, `check_concept_refs.py`, `check_concept_links.py`, `check_action_names.py`,
   `check_concept_structure.py --strict` und `run_ci_checks.py` grün.
 
+### A1143 · Audit je Konzept, Schritt 2: Konzept 13, Teil 1 (Zeilen 1–434) (18.12.2026)
+
+Schritt 2 seines Auftrags vom 16.12.2026: Form, Aktualität und Zuständigkeit von `13-aoe-damage-classification.md` ohne
+Code, am Stand 40315eeef. Das Konzept hat 3635 Zeilen; es geht in sechs Teilen nach den Berichten T32 bis T37, je Teil
+ein Commit und ein Eintrag. Teil 1 reicht von der Leitfrage bis zum Ende von „Wen ein gelisteter Flächencast erreicht“.
+- *Mechanischer Durchgang* (Zeilen 1–434, 18.12.2026, Suche nach Chronikwörtern, Positionswörtern, Zählungen und
+  TODO-Verweisen): 17 Zeilen mit Chronikwörtern. Fünf beschreiben Spiel, Laufzeit oder seine wörtliche Angabe („neu
+  bewertet“, „wie bisher“ in seinem Zitat, „neu erzeugt“, „je Bild neu“, „nicht mehr“ für das ausgewichene Ziel); die
+  übrigen zwölf erzählten die Fassungen des Codes („wie bisher“, „jetzt“, „bis dahin“, „nicht mehr“, „beim alten Maß“,
+  „bisherige Näherung“, „seit A220“, „Seit A255 bis A257“) und sind umformuliert. Ein Verweis auf einen geschlossenen
+  TODO-Punkt („Kegel und Linien nach der Wirkrichtung des Spiels ausrichten“) ist durch seine Archivnummer ersetzt, ein
+  Positionswort („der Anlass unten“) durch den Titel. Drei Zählungen ohne Datum tragen es jetzt (850 Einträge am
+  17.09.2026; Kegel ohne Omen am 12.11.2026; zehn leere Landungen in den Protokollen vom 04.–10.10.2026).
+- *Lesender Durchgang* (18.12.2026, ein Hilfsagent gegen G1 bis G12, Bericht T32 im Notizordner): 16 Befunde, 1 hoch,
+  8 mittel, 7 niedrig; jeder am Text und an den Gegenstellen (TODO, Konzept 08, 09, 03, A218, A233) geprüft, alle
+  zutreffend. Dazu ein eigener Befund im Vermerkabgleich: „Flächenabwehr: „Skip area defence for casts that missed you“
+  nimmt Casts aus der Gruppenfrage“ steht im TODO unter Defekte, im Konzept stand *Offen, mit Preis*; jetzt *Defekt* mit
+  „Preis der Konstruktion“.
+- *Hoch:* Der Punkt „Selbstschutz fragt nach dem Spieler“ erklärte sich zur Antwort auf seine Meldung zu Radiant Aegis,
+  der Absatz zum Anlass nannte die Quelle seines Falls offen, ohne TODO. Jetzt: Die Prüfung betrifft die Meldung, ob
+  sein Fall von dort kam, ist offen; der Anlass steht als Absatz „Anlass, seine Beobachtung zu Radiant Aegis“ hinter dem
+  Selbstschutz, mit dem neuen TODO-Eintrag „Radiant Aegis bei Tankbustern auf den Tank: Quelle der Abwehr“ (Warten auf
+  Daten; Auflösung: seine Spuren seit dem 30.09.2026 durchsehen).
+- *Eingearbeitet* (Skript k13a im Notizordner): ein Abschnitt „Anforderungen und tragende Annahmen“ mit F1 bis F5
+  (Potential messen und speichern, unbewertet nicht gering, eigene Liste neben BossModReborn, Gruppenminderung nur ab
+  zwei erreichten Mitgliedern, Selbstschutz nur bei Treffer auf ihn), den Ableitungen (Form, Wirkrichtung, mehrteilige
+  Angriffe, eigene Landung), drei tragenden Annahmen mit *Vorhersage* (Omen zeigt die Trefferform, ein verfehlender
+  Cast verfehlt wieder, die Maske von BossModReborn nennt die Getroffenen) und der Falsifikation für Flagge,
+  Selbstschutz (Optionen 0 bis 3 aus A233) und Größenregel; die Teile 2 bis 6 ergänzen Zeilen für ihre Abschnitte. Die
+  Leitfrage nennt „wen erreicht sie“. Die Liste „Wen die Form erreicht“ steht beisammen (Bodenkreise, Kegel und Linie
+  nicht über das genannte Ziel, Ansturm, Trefferkreis des Mitglieds standen hinter den Begründungen). Der Anlass vom
+  30.09.2026 steht als Punkt „Anlass“ im Selbstschutz, mit dem, was heute bei „hits you False“ und „hits you unknown“
+  gilt; „die Hälfte der Gruppe“ steht neben der Regel, die es verwirft. Holmgang auf einen Gegner war in sich
+  widersprüchlich („gehört dazu“, „fiele es heraus“); jetzt: auf sich gehört es dazu, auf einen Gegner ist unbelegt, ob
+  die Lesart es erfasst. „Mit der Maske hängt die Entscheidung daran nicht mehr“ überzog: Ohne lesbare Maske hängt sie an
+  der Tankerkennung; dafür der TODO-Eintrag „Einzelabwehr der Schadensausteiler: Duty-Support-Tank als Tank erkannt?“
+  (Offene Arbeit). „Beide Stufen zusammen sind nötig“ verweist für die Begründung auf „Der Maßstab: der gemessene
+  Anteil, mit belegter Obergrenze“, statt sie zu wiederholen; die erste Stufe nennt ihre Herleitung. Zwei Arbeitsregeln
+  mit falscher Datei („CLAUDE.md, Kausalität“; „Ein Flag wird an den Pfaden gemessen“) sind durch den Inhalt ersetzt.
+  „Einen Grund nennt das Konzept nicht“ heißt „ist nicht belegt“. Die Meta-Zeile zur Prüfhistorie ist entfallen.
+- *Nach Zuständigkeit:* Die Protokolldatei selbst – Ort, Sitzungskopf, Gebietswechsel und Kampfgrenzen, Schreibfehler
+  (A208, A232, A417, A418) – steht jetzt in Konzept 03, „Die Protokolldatei `DefenseTrace.log`“, weil jede Regel mit
+  Spur sie nutzt; 13 behält im Absatz „Protokoll der Abwehrentscheidungen“, was die Abwehr schreibt. Die Zeilen des
+  Tankwechsels verweisen auf Konzept 09, „Messmittel und Nachsteuerung“. Die Maske einer Raidwide-Vorhersage von
+  BossModReborn steht einmal, in Konzept 08, „Wann eine BossModReborn-Vorhersage ihn betrifft“; 13 verweist. Der Befund,
+  Einzelpfad und Selbstschutz nach Konzept 08 zu verschieben, ist anders umgesetzt: Beide lesen die Formprüfung dieses
+  Konzepts („erreicht ihn“), eine Verschiebung teilte die Frage „wen erreicht ein Treffer“ auf zwei Konzepte; deshalb
+  nennt die Leitfrage sie.
+- *Nicht geändert:* „zusammen 150 (die Zählung nannte 152 …)“ in „Durchgerechnet an der ausgelieferten Liste“ bleibt,
+  weil die Abweichung ohne Neuzählung der Liste vom 29.09.2026 nicht zu klären ist und der Satz sie offen nennt.
+- *Vorhersage* (neu, unter „Anforderungen und tragende Annahmen“): drei Erwartungen an `DefenseTrace.log`, je mit der
+  Zeile, die sie widerlegt. Offen. Eine maschinenlesbare Fassung folgt in Schritt 3, weil das Format der Zeilen am Code
+  zu prüfen ist.
+- *Für Schritt 3 vorgemerkt:* Holmgang auf einen Gegner im Selbstschutz; die Voreinstellung von „Skip area defence for
+  casts that missed you“ (Konzept: ab Werk an; A218 nannte sie am 29.09.2026 aus); die Tankerkennung der
+  Duty-Support-Begleiter; das Format der drei vorhergesagten Zeilen.
+- *Eigene Fehler:* `rewrapblocks.py` verschmolz den Zitatblock „> **Erwarteter Anteil** …“ mit den beiden Stufen zu
+  einem Fließabsatz; beim Gegenlesen gefunden, aus der Sicherung wiederhergestellt und die zwei Änderungen darin von
+  Hand gesetzt. Ein Anker des Skripts traf den Zeilenumbruch nicht; vor dem Lauf beim Gegenlesen berichtigt.
+- *Prüfgrad:* statisch am Text; `check_doc_currency.py --strict` (D2, D3, D5, D6 = 0), `check_md_tables.py`,
+  `check_concept_identifiers.py --strict`, `check_concept_refs.py` (482, 0 falsch), `check_concept_links.py`,
+  `check_action_names.py`, `check_concept_structure.py --strict`; Vermerkabgleich ohne Abweichung in Teil 1;
+  `run_ci_checks.py` vor dem Commit.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

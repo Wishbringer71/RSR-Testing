@@ -3070,6 +3070,20 @@ Absatzes. ImGui setzt Zeilen im Abstand der Schrifthöhe, wie die Voreinstellung
 Schriftgröße von WCAG 1.4.8 (AAA) misst am Geviert, das ImGui für Axis nicht ausweist; AA und der Windows UX Guide
 verlangen keinen Mindestabstand.
 
+## Die Protokolldatei `DefenseTrace.log`
+
+**`DefenseTrace.log` liegt im Konfigurationsordner von RSR und wird über Sitzungen und Builds fortgeschrieben; jede
+Sitzung beginnt mit Datum, Uhrzeit und dem Commit des Builds** (A208, A232). Sie ist das Messmittel der Regeln, deren
+Antwort erst im Kampf fällt: Abwehr, Größe der Flächen und Tankbuster, Tankwechsel und jede weitere Regel, die eine
+Zeile schreibt. Welche Zeilen eine Regel schreibt, steht in ihrem Konzept (die Abwehr: Konzept 13,
+„Protokoll der Abwehrentscheidungen“; der Tankwechsel: Konzept 09, „Messmittel und Nachsteuerung“).
+- *Rahmen:* Jeder Gebietswechsel, Kampfbeginn und jedes Kampfende steht darin, unabhängig von den übrigen Zeilen (A417).
+  Grund: Ohne sie ist eine Zeile keinem Kampf zuzuordnen.
+- *Schreibfehler:* Ein gescheiterter Schreibversuch öffnet die Datei neu, nennt Fehlerart und Meldung in ihr
+  („trace reopened: a write failed …") und schreibt die Zeile nach; ein Zeichen, das sich nicht kodieren lässt, steht
+  als „�". Scheitert auch das Neuöffnen, bleibt die Datei bis zum nächsten Gebietswechsel zu (A418). Grund: Ein einziger
+  gescheiterter Schreibversuch macht sie so nicht für die ganze Sitzung stumm.
+
 ## Weben, Animationssperre und Latenz
 
 **Seine Vorgaben (13.11.2026):**
