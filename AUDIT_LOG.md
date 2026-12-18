@@ -37363,6 +37363,30 @@ TODO-Eintrags „Konzept 01: Optionen und Falsifikation für eingreifende Regeln
 - *Prüfgrad:* statisch, gegen den Text der Regeln; Prüfskripte ohne Befund. Keine Prüfrunde eines Hilfsagenten: Die
   Anforderungen sind unverändert.
 
+### A1182 · Audit je Konzept, Schritt 2: Optionen und Falsifikation für Regeln der Jobs, Teil 2 (18.12.2026)
+
+Schritt 2 seines Auftrags vom 16.12.2026, am Stand 028ed4958, ohne Code, von mir selbst: der zweite Teil des
+TODO-Eintrags „Konzept 01: Optionen und Falsifikation für eingreifende Regeln“ (Klasse G9).
+- *Blaumagier, neu:* Optionen samt Nullvariante, Abwägung im Kampf und Falsifikation für Rachestoß, die Minderung, die
+  geteilte Abklingzeit der Barriere, Mjam Mjam Matschkuchen und Großes Reinemachen und Ewige Flammen. In jeder Bilanz
+  überwiegt die gebaute Option; Ewige Flammen unter Verstärkern bleibt offen.
+- *Beastmaster, neu:* dasselbe für R1 (mit Messweg), C1 bis C3 und W1 bis W4.
+- *Befund W1:* Die tragende Annahme stand verkehrt herum („Der Begleiter bringt in 1,6 s mehr als 0,5 s eigener GCD“);
+  W1 ruht auf dem Gegenteil. Berichtigt. Die eigene Schätzung des Konzepts spricht gegen W1 (höchstens rund 85 Potenz
+  GCD gegen mindestens rund 107 Potenz Begleiter je spätem Schlag); die Absicht „so an ability does not clip it“ steht
+  nur in einem Kommentar des Codes und bindet nicht wie der Text einer Einstellung. W1 gilt bis zur Messung im
+  TODO-Eintrag „Beastmaster: Schaden in den Regeln der Hörner und des Abschlusses“, weil beide Zahlen auf ungemessenen
+  Werten ruhen; das steht jetzt in der Abwägung.
+- *Messwege:* jede Zeile der Anforderungstabelle, die „unbelegt“ nannte, hat einen Weg über den ACT-Mitschnitt, ebenso
+  die tragenden Annahmen zu Lux Solaris, den Begleiter-Flächen, C1 und Kardia. Ohne Weg bleiben das Blaumagier-Set und
+  Deployment Tactics: Der Mitschnitt zeigt weder das Set noch die Stärke eines Schilds. Neuer TODO-Eintrag
+  „Konzept 01: kein Messweg für das Blaumagier-Set und Deployment Tactics“; der alte ist entfernt, der Lückenabsatz im
+  Konzept nennt nur noch diese beiden.
+- *Prüfgrad:* statisch, gegen den Text der Regeln; Prüfskripte ohne Befund. Die Felder der Messwege stehen im LogGuide
+  von cactbot (OverlayPlugin/cactbot 36b206c78, per curl am 18.12.2026 wörtlich gelesen): Zeile 21 mit Positionsfeldern
+  von Quelle und Ziel, Zeile 31 mit den Rohdaten der Leiste, Zeile 03 mit Name und Besitzer. An einem Mitschnitt
+  angewandt ist noch keiner der neuen Messwege. Keine Prüfrunde eines Hilfsagenten: Die Anforderungen sind unverändert.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

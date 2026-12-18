@@ -700,13 +700,14 @@ Heiligenstrahl mit 100 statt 210; Quasar (gleiche Abklingzeit wie Gewissenstritt
 ungenutzt; das Fenster der Mondflöte zählt Pitsche, patsche unter Regen mit 500 statt 1000. Nächster Schritt: je Lage Loop mit Rechnung aus den Wirktexten, in Schritt 3 gegen
 den Code. Konzept 01, Blaumagier.
 
-### Konzept 01: Optionen und Falsifikation für eingreifende Regeln · N
+### Konzept 01: kein Messweg für das Blaumagier-Set und Deployment Tactics · N
 
-Für die Blaumagier-Regeln aus A940 bis A946 sowie W1 bis W4, C1 bis C3 und R1 des Beastmasters fehlen Optionen mit
-Nullvariante oder die Falsifikation; für die übrigen Zeilen der Anforderungstabelle, die „unbelegt“ als Messweg nennen,
-fehlt der Messweg. Im Kampf: Eine Regel, deren Alternativen nie gerechnet wurden, kann eine bessere übersehen, etwa wann
-ein Horn den GCD verschiebt. Nächster Schritt: je Regel Optionen, SWOT im Kampf und die drei Hypothesen nachtragen;
-Messwege festlegen. Konzept 01, „Anforderungen und tragende Annahmen“.
+Für die Wahl des Blaumagier-Sets nach dem Wert in der Lage und für die Annahme, dass Deployment Tactics einen kleineren
+Galvanize eines Mitglieds nicht ersetzt, zeigt der ACT-Mitschnitt nicht, ob sie zutreffen (er zeigt weder das Set noch
+die Stärke eines Schilds), und RSR schreibt keine Zeile dazu. Im Kampf: Eine falsche Setwahl oder ein verlorener
+größerer Schild bliebe in jedem Lauf unbemerkt. Nächster Schritt: beim Abgleich mit dem Code prüfen, ob die Regel sich
+selbst nachsteuern kann oder eine Zeile im `DefenseTrace.log` braucht. Konzept 01, „Anforderungen und tragende
+Annahmen“.
 
 ### Crucible: Serum gegen Zustände, die nur manchmal sperren, vor der Skala nicht gewogen · N
 

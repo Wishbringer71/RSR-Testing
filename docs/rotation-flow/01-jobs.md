@@ -54,37 +54,38 @@ Wiederkehrende Rollen (in allen Jobs dieselbe Bedeutung):
 ## Anforderungen und tragende Annahmen
 
 Die Regeln dieses Konzepts, die ins Spielgeschehen eingreifen, mit ihrer Herkunft, ihrem prüfbaren Kriterium und dem
-Weg, auf dem ein Lauf sie bestätigt oder widerlegt. „Unbelegt“ heißt: Das Konzept nennt keinen Messweg.
+Weg, auf dem ein Lauf sie bestätigt oder widerlegt. „Kein Messweg ohne Spurzeile“ heißt: Der Mitschnitt zeigt die Regel
+nicht, und RSR schreibt keine Zeile dazu.
 
 **Heiler und Magier**
 
 | Vorgabe | Kriterium | Konzeptstelle | Beleg | Messweg |
 |---|---|---|---|---|
 | „Hält der Tank die Aggro, hat er die Heilpriorität“ (Konzept 07, „Vorgabe des Auftraggebers“) | Kardion liegt auf dem lebenden Tank, auf den die gefährlichsten Gegner zielen; zielt dieses Gewicht einen GCD lang auf einen anderen Tank, wechselt es | SGE, „Kardia folgt der Aggro“ | A567 | Mitschnitt mit Weisem und zwei Tanks: Zeile 26 von Kardion auf dem Tank, den die Auto-Angriffe des Bosses (Zeile 21) seit einem GCD treffen |
-| keine eigene; Upstream 6840fe963 | Im Rudel läuft keine Phlegma-Ladung über, und kein gesetztes Eukrasia verfällt | SGE, „Phlegma vor dem Flächenschaden, nach Pneuma, nicht unter Eukrasia“ | A1054; Wirktexte 24313, 24315 | unbelegt |
+| keine eigene; Upstream 6840fe963 | Im Rudel läuft keine Phlegma-Ladung über, und kein gesetztes Eukrasia verfällt | SGE, „Phlegma vor dem Flächenschaden, nach Pneuma, nicht unter Eukrasia“ | A1054; Wirktexte 24313, 24315 | Mitschnitt mit Weisem im Rudel: Zeilen 21 von Phlegma gegen die Ladungen, die in der Kampfdauer anfallen (zwei zu Beginn, eine je Abklingzeit aus dem Blatt); zwischen Zeile 26 und Zeile 30 von Eukrasia eine Zeile 21 einer eukratischen Aktion |
 | Sicherheit der Gruppe vor Schaden (CLAUDE.md, „Spielweise“) | Deployment Tactics geht nie ohne ein weiteres lebendes Mitglied im Wirkradius des Ziels | SCH, „Deployment Tactics nur mit jemandem, der den Schild bekommt“ | A597; Wirktext, Aktionsblatt | Mitschnitt mit Gelehrtem: nach jeder Zeile 21 von Deployment Tactics mindestens eine Zeile 26 von Galvanize auf einem anderen Mitglied |
-| Seine Vorgaben vom 26.09.2026: Verbote, Umkreis, Living Dead, Überheilung, Verfall (A151) | Lux Solaris fällt nie unter einem Verbot und nie auf einen gehaltenen Living-Dead-Träger im Radius, nur mit einem Verletzten im Radius, sonst ohne Überheilung, sofort bei Gefährdungsklasse 1 und vor dem Verfall bei jedem Verletzten | SMN, „Wann Lux Solaris zündet“ | A151 bis A156, A234 | unbelegt |
+| Seine Vorgaben vom 26.09.2026: Verbote, Umkreis, Living Dead, Überheilung, Verfall (A151) | Lux Solaris fällt nie unter einem Verbot und nie auf einen gehaltenen Living-Dead-Träger im Radius, nur mit einem Verletzten im Radius, sonst ohne Überheilung, sofort bei Gefährdungsklasse 1 und vor dem Verfall bei jedem Verletzten | SMN, „Wann Lux Solaris zündet“ | A151 bis A156, A234 | Mitschnitt mit Beschwörer: jede Zeile 22 von Lux Solaris trifft ein Mitglied unter vollen LP (LP des Ziels davor) und keinen Träger von Living Dead ohne dessen Zeile 30; keine Zeile 30 des Status, der Lux Solaris freigibt, ohne Zeile 21 von Lux Solaris davor, solange ein Mitglied verletzt war; die Verbote zeigt der Mitschnitt nicht |
 | keine eigene; Defekt einer Upstream-Bedingung | Mana-Brunnen kommt in jeder Feuerphase, in der er bereit ist | BLM, „Mana-Brunnen (Manafont) kommt mit Thunderhead“ | A820 | Vorhersage `manafont-every-cycle` (`predictions/2026-11-15.json`) |
 
 **Blaumagier**
 
 | Vorgabe | Kriterium | Konzeptstelle | Beleg | Messweg |
 |---|---|---|---|---|
-| „nutze alle gelernten spells optimal aus, suche synergieeffekte“ (03.11.2026) | Jeder gelernte Zauber mit Wert in der Lage steht im Set und wird nach seinem Wert gewählt, nicht nach einer Reihenfolge | BLU, „Alle gelernten Zauber nutzen: das Set“, „Wert statt Reihenfolge“ | A506, A509 | unbelegt |
-| Sicherheit vor Schaden, seine Regel als Voreinstellung der Option „Moon Flute only when it is safe" | Die Mondflöte geht nur, wenn jede Bedingung unter *Sicherheit* zutrifft | BLU, „Mondflöte“, *Sicherheit* | A507 | unbelegt |
-| Swiftcast bleibt für Wiederbelebungen bereit (CLAUDE.md, „Spielweise“) | Im Fenster der Mondflöte bleibt Swiftcast für Engelsflüstern frei | BLU, „Ziel-Rotation nach Rolle“, Swiftcast im Fenster | – | unbelegt |
+| „nutze alle gelernten spells optimal aus, suche synergieeffekte“ (03.11.2026) | Jeder gelernte Zauber mit Wert in der Lage steht im Set und wird nach seinem Wert gewählt, nicht nach einer Reihenfolge | BLU, „Alle gelernten Zauber nutzen: das Set“, „Wert statt Reihenfolge“ | A506, A509 | kein Messweg ohne Spurzeile: ACT zeigt weder das Set noch die gelernten Zauber, nur die gewirkten (Zeilen 21 und 22 gegen die Zahl der Gegner); eine Spurzeile fehlt |
+| Sicherheit vor Schaden, seine Regel als Voreinstellung der Option „Moon Flute only when it is safe" | Die Mondflöte geht nur, wenn jede Bedingung unter *Sicherheit* zutrifft | BLU, „Mondflöte“, *Sicherheit* | A507 | Mitschnitt mit Blaumagier: zwischen Zeile 21 der Mondflöte und dem Ende von Waning keine Zeile 21 oder 22 einer Raidwide oder eines Tankbusters auf ihn, deren Zeile 20 vor der Mondflöte lag, und kein Tod eines Mitglieds (Zeile 25); Haltgrund im `DefenseTrace.log` je Wechsel |
+| Swiftcast bleibt für Wiederbelebungen bereit (CLAUDE.md, „Spielweise“) | Im Fenster der Mondflöte bleibt Swiftcast für Engelsflüstern frei | BLU, „Ziel-Rotation nach Rolle“, Swiftcast im Fenster | – | Mitschnitt mit Blaumagier: keine Zeile 21 von Swiftcast zwischen Zeile 21 der Mondflöte und dem Ende von Waning, außer unmittelbar vor Engelsflüstern |
 
 **Beastmaster**
 
 | Vorgabe | Kriterium | Konzeptstelle | Beleg | Messweg |
 |---|---|---|---|---|
 | Anfreunden so sicher, „dass immer genug zeit bleibt“ (04.11.2026) | Die Markierung landet vor dem Fall des Gegners | „Was gilt beim Anfreunden“, A2 | A525, A527; `bst_capture_model.py` (in Stößen 99 % ab dem zweiten Kill im Gebiet) | Spurzeilen der Wahl und der Landezeit, „unmarked, without Capture“ |
-| Hörner „situationsbezogen“ (02.11.2026), Belegung vor dem nächsten Kampf (sein Vorschlag, 04.11.2026) | Vor einem Boss zwei Begleiter, die heilen oder schützen; nach einer Gefahr im Gebiet einer mehr, vor einem Rudel also einer, vor einem Boss drei | „Belegung der Hörner in der Rotation“, B5 | A487, A522, A638; `bst_assign_model.py` | Zeile „NOT TAKEN“, wenn der Server eine Zuweisung nicht annimmt; die Wahl selbst unbelegt |
+| Hörner „situationsbezogen“ (02.11.2026), Belegung vor dem nächsten Kampf (sein Vorschlag, 04.11.2026) | Vor einem Boss zwei Begleiter, die heilen oder schützen; nach einer Gefahr im Gebiet einer mehr, vor einem Rudel also einer, vor einem Boss drei | „Belegung der Hörner in der Rotation“, B5 | A487, A522, A638; `bst_assign_model.py` | Zeile „NOT TAKEN“, wenn der Server eine Zuweisung nicht annimmt; die Wahl selbst: die Begleiter, die nach der Belegung gerufen werden (Zeile 03), vor einem Boss und nach einer Gefahr |
 | wie B5 | Am Pull steht ein Begleiter mit One with Nature | „Rückzug vor dem nächsten Kampf“ | A681, A683 (30 Rückzüge, 08.11.2026) | Zeile „beastmaster: Away did not retreat …“ |
-| Sicherheit vor Schaden (CLAUDE.md, „Spielweise“) | In der Gefahr ruft RSR zuerst einen Begleiter, der heilt oder schützt, und hält ihn, solange du ohne ihn vor der Entlastung fällst | „Was gilt“, B2; A636, A639, A642 | A624, A636; `bst_horn_model.py` | unbelegt |
-| Text der Einstellung „Only use damaging gap closers within this distance" bindet | Kein Ansturm über die Einstellung hinaus, außer von Hand, Vorwärts-Befehl, Countdown | W2 | A486; Konzept 03, „Abstand für Sprungangriffe“ | unbelegt |
+| Sicherheit vor Schaden (CLAUDE.md, „Spielweise“) | In der Gefahr ruft RSR zuerst einen Begleiter, der heilt oder schützt, und hält ihn, solange du ohne ihn vor der Entlastung fällst | „Was gilt“, B2; A636, A639, A642 | A624, A636; `bst_horn_model.py` | Mitschnitt mit Beastmaster: nach einem LP-Verlauf in der Gefahr (LP des Ziels in den Zeilen 21 und 22 auf ihn) ist der nächste Ruf eines Horns der eines Begleiters, der heilt oder schützt (Name des Begleiters in Zeile 03) |
+| Text der Einstellung „Only use damaging gap closers within this distance" bindet | Kein Ansturm über die Einstellung hinaus, außer von Hand, Vorwärts-Befehl, Countdown | W2 | A486; Konzept 03, „Abstand für Sprungangriffe“ | Abstand zwischen Spieler und Ziel aus den Positionsfeldern jeder Zeile 21 eines Ansturms gegen die Einstellung; von Hand gedrückt trennt der Mitschnitt nicht |
 | „ansturm unter 3y nutzen, auf den gegner in der mitte der gruppe“ (04.11.2026, Entscheidung B) | Schildansturm bis 3 y auf das Ziel, dessen 6 y die meisten Gegner erreichen | W5 | A524, A529 | Haltezeile |
-| keine eigene; sein Auftrag vom 02.11.2026 | Zweig 2 schließt nie weniger absichtliche Glieder als die feste Reihenfolge | „Kompass: Dressur und Axt im Uhrzeigersinn“ | A487; `bst_compass_model.py` | unbelegt |
+| keine eigene; sein Auftrag vom 02.11.2026 | Zweig 2 schließt nie weniger absichtliche Glieder als die feste Reihenfolge | „Kompass: Dressur und Axt im Uhrzeigersinn“ | A487; `bst_compass_model.py` | Mitschnitt mit Beastmaster: die Folge der Zeilen 21 von Dressur und Axt mit den Herzen (Zeilen 26 und 30) je Kompass; Zahl der absichtlichen Glieder gegen die feste Reihenfolge in `bst_compass_model.py` |
 | keine eigene; TODO-Punkt „Beastmaster: Ketten aus mehr als einer Kombo“ (A885) | Rally und Rallying Cheer tragen eine Kette über mehr als eine Kombo | „Ketten: Rally und Rallying Cheer tragen die Kette weiter“ | A886 | Spurzeile „bst chain: …“, Vorhersage `bst-chain-carried` (`predictions/2026-11-18.json`) |
 | „aufbau einer richtigen umfassenden schadensrotation so wie bei anderen jobs“ (18.11.2026) | Die Äxte warten auf einen Abschluss, wenn 1.200 · n + K > 1.000 + 2,5 · K und das Rudel lange genug lebt | „Die Rotation als Ganzes: Wann die TP in Äxte gehen und wann in den Abschluss“ | A889 | Spurzeile „bst finisher: axes held …“, Vorhersage `bst-finisher-hold-line-form` (ebenda) |
 | keine eigene | Eine bereite Aktion wartet nur aus den zugeordneten Teilgründen | „Bereit, aber nicht genutzt im Crucible“ | A869, A1024 | Vorhersagen `bst-horn-refused-by-condition`, `bst-axe-refused-by-condition` (`predictions/2026-12-06.json`) |
@@ -93,18 +94,18 @@ Weg, auf dem ein Lauf sie bestätigt oder widerlegt. „Unbelegt“ heißt: Das 
 
 | Vorgabe | Kriterium | Konzeptstelle | Beleg | Messweg |
 |---|---|---|---|---|
-| keine eigene; Abgleich mit The Balance | Auto Crossbow fällt erst, wo es mehr bringt als Blazing Shot samt Double Check und Checkmate | MCH, „Auto Crossbow nur, wo es mehr bringt als Blazing Shot“ | A342; `machinist_balance_model.py` | unbelegt; die Spurzeile zeigt nur die gelesenen Zahlen |
+| keine eigene; Abgleich mit The Balance | Auto Crossbow fällt erst, wo es mehr bringt als Blazing Shot samt Double Check und Checkmate | MCH, „Auto Crossbow nur, wo es mehr bringt als Blazing Shot“ | A342; `machinist_balance_model.py` | Mitschnitt mit Maschinist: je Zeile 22 von Auto Crossbow die Zahl der Ziele; bei dieser Zahl mit `machinist_balance_model.py` der Wert gegen Blazing Shot samt Double Check und Checkmate; die Spurzeile zeigt nur die gelesenen Zahlen |
 | keine eigene; Abgleich mit The Balance | Flamethrower fällt anstelle des Füllers auf ein stehendes Rudel, das ihn überlebt | MCH, „Flamethrower fällt anstelle des Füllers auf ein stehendes Rudel“ | A380 | `DefenseTrace.log`, Laufzeit jedes Kanals |
-| keine eigene | Queen Overdrive fällt vor einer vorhergesagten Pause und vor dem Fall der Gruppe, wenn die Königin sonst danach endet | MCH, „Queen Overdrive vor einer Pause und vor dem Fall der Gruppe“ | A162, A591 | unbelegt |
+| keine eigene | Queen Overdrive fällt vor einer vorhergesagten Pause und vor dem Fall der Gruppe, wenn die Königin sonst danach endet | MCH, „Queen Overdrive vor einer Pause und vor dem Fall der Gruppe“ | A162, A591 | Mitschnitt mit Maschinist: Fällt der letzte Gegner (Zeile 25), während die Königin steht, steht davor eine Zeile 21 von Queen Overdrive, außer die Batterie reichte bis zum nächsten Kampf |
 | keine eigene | Die Königin geht auf eine fallende Gruppe nur, solange die Batterie nicht bis zum nächsten Kampf bleibt | MCH, „Die Königin auf einer fallenden Gruppe“ | A591 | Spurzeile beim ersten Befund zur Batterie |
 | keine eigene; Abgleich mit The Balance | Die Necrotize der ungeraden Minute fallen unter Searing Light; Energy Drain kommt höchstens einen GCD nach seiner Abklingzeit | SMN, „Die Necrotize der ungeraden Minute warten auf das Zwei-Minuten-Fenster“ | A375, A952 | nächster Beschwörer-Mitschnitt: Abstand zweier Energy Drain oder Energy Siphon (A952, keine Spurzeile) |
 | keine eigene; sein Mitschnitt vom 26.10.2026 | Ifrit kommt vor der eingestellten Folge, wenn er still steht, das Ziel in Zyklon-Reichweite liegt und kein Searing Light läuft | SMN, „Eine offene Gunst verfällt mit der nächsten Beschwörung“, *Ifrit vor* | A499; `smn_phase_potency.py` | Beschwörer-Mitschnitt: in jeder Runde, in der Ifrit vor Garuda kommt, eine Zeile 21 von Crimson Cyclone vor der nächsten Beschwörung (Zeile 21 einer Primal- oder Demi-Beschwörung) |
 | keine eigene; sein Mitschnitt vom 15.11.2026 | Life Surge trägt unter Battle Litany Heavens' Thrust oder Drakesbane, einen Nebenfinisher nur im letzten GCD von Battle Litany | DRG, „Life Surge nur auf die großen Finisher“ | A933 | Dragoon-Mitschnitt: unter Battle Litany folgt auf jede Zeile 21 von Life Surge eine Zeile 21 von Heavens' Thrust oder Drakesbane, ein Nebenfinisher nur, wenn Battle Litany binnen eines GCD endet (Zeile 30) |
-| keine eigene; Abgleich mit The Balance | Das gerade Fenster bekommt beide Perfect Balance, keine Ladung läuft über | MNK, „Perfect Balance und das Burstfenster“ | A412; `monk_balance_model.py` | unbelegt |
+| keine eigene; Abgleich mit The Balance | Das gerade Fenster bekommt beide Perfect Balance, keine Ladung läuft über | MNK, „Perfect Balance und das Burstfenster“ | A412; `monk_balance_model.py` | Mitschnitt mit Monk: zwei Zeilen 21 von Perfect Balance unter jedem geraden Brotherhood (Zeilen 26 und 30); Abstand zweier Perfect Balance nie über der Ladezeit beider Ladungen |
 | sein Ziel vom 19.11.2026: nicht hinter The Balance | Eine Solar-Folge geht von der schwächsten zur stärksten Fertigkeit | MNK, „Perfect Balance und das Burstfenster“, *Die Solar-Folge* | A963; `monk_balance_model.py` | nächster Monk-Mitschnitt: Fertigkeiten mit Fury hinter denen ohne (A963, keine Spurzeile) |
 | sein Ziel vom 19.11.2026 | Higanbana geht auch unter Meikyo Shisui; Meikyo verlangt nur Higanbana auf dem Ziel | SAM, „Meikyo Shisui und Higanbana“ | A962; `samurai_balance_model.py` | nächster Samurai-Mitschnitt an einem Ziel: Higanbana unter Meikyo (A962, keine Spurzeile) |
-| keine eigene; sein Mitschnitt vom 19.11.2026 | Bei voller Kenki-Leiste und bereitem, unbrauchbarem Zanshin bleibt kein GCD aus | SAM, „Kenki-Verklemmung, wenn Zanshin bereit ist und nicht gehen kann“ | A925 | unbelegt |
-| keine eigene; Abgleich mit The Balance | Manafication wartet auf Embolden, außer das Warten kostet vor dem Tod des Ziels einen Einsatz | RDM, „Manafication wartet auf Embolden nur, wo das keinen Einsatz kostet“ | A464 | unbelegt |
+| keine eigene; sein Mitschnitt vom 19.11.2026 | Bei voller Kenki-Leiste und bereitem, unbrauchbarem Zanshin bleibt kein GCD aus | SAM, „Kenki-Verklemmung, wenn Zanshin bereit ist und nicht gehen kann“ | A925 | Mitschnitt mit Samurai: bei voller Leiste (Zeile 31) kein Abstand zwischen zwei GCD-Zeilen 21 über der GCD-Länge, solange Zanshin bereit ist |
+| keine eigene; Abgleich mit The Balance | Manafication wartet auf Embolden, außer das Warten kostet vor dem Tod des Ziels einen Einsatz | RDM, „Manafication wartet auf Embolden nur, wo das keinen Einsatz kostet“ | A464 | Mitschnitt mit Rotmagier: jede Zeile 21 von Manafication unter Embolden (Zeilen 26 und 30), außer das Ziel fällt (Zeile 25), bevor Embolden bereit wäre |
 | sein Ziel vom 19.11.2026; seine Frage vom 20.11.2026 | Die Kombo beginnt unter Embolden und 40 bis 80 s davor an ihren Kosten, am Kampfende ohne Halten | RDM, „Mana vor Embolden“ | A957, A966; `redmage_balance_model.py` | nächster Rotmagier-Mitschnitt an einer Puppe oder einem Boss (A966, keine Spurzeile) |
 | keine eigene; Abgleich mit WrathCombo | Gegen einen Nicht-Boss mit „Only use Wildfire on Boss targets“ geht Hypercharge über Heat, sobald die Werkzeuge es zulassen und die Kombo die Überhitzung überdauert | MCH, „Hypercharge über Heat gegen Trash ohne Wildfire-Ausrichtung“ | A169 | Maschinist-Mitschnitt in einem Dungeon mit der Einstellung an: Zeilen 21 von Hypercharge in Rudelkämpfen ohne Zeile 21 von Wildfire |
 | seine Vorgabe vom 27.09.2026 | Ist der Tanzpartner tot oder geschwächt und ein verfügbares Mitglied ohne Schwäche in 30 y, fällt Ending vor Closed Position, nie während eines Tanzes; nach der Schwäche wechselt die Partnerschaft zum Mitglied mit höherem Rang | DNC, „Tanzpartner neu wählen“ | A186, A211, A223 | Mitschnitt mit Tänzer: Zeile 26 des Partnerstatus auf einem anderen Mitglied nach Zeile 25 (Tod) des Partners |
@@ -112,7 +113,8 @@ Weg, auf dem ein Lauf sie bestätigt oder widerlegt. „Unbelegt“ heißt: Das 
 
 **Tragende Annahmen**, je mit dem Lauf, der sie prüft:
 - Ein Einschiebefenster trägt zwei Plätze; darauf ruht das Verfallsfenster von Lux Solaris (SMN,
-  „Wann Lux Solaris zündet“). Prüft: unbelegt.
+  „Wann Lux Solaris zündet“). Prüft: Mitschnitt mit Beschwörer, zwei Zeilen 21 von Fähigkeiten zwischen zwei
+  GCD-Zeilen ohne längeren Abstand der GCD-Zeilen als die GCD-Länge.
 
 - Die Chance auf einen Pakt fällt mit den LP beim Markieren (Wirktext „umgekehrt proportional"; Verlauf unbelegt).
   Prüft: die Zahl der Pakte je LP beim Markieren über viele Versuche, aus den Spurzeilen der Landezeit.
@@ -120,7 +122,8 @@ Weg, auf dem ein Lauf sie bestätigt oder widerlegt. „Unbelegt“ heißt: Das 
   Prüft: Pakte nach Kills in der Gruppe, aus denselben Spurzeilen.
 - Der Wert 5 in Spalte 10 von `BNpcBase` heißt anfreundbar (WrathCombo, Bedeutung unbelegt). Prüft: gehäuftes „no pact“
   derselben Art.
-- Jede Fläche eines Begleiters trifft das ganze Rudel (B5, *Flächen, tragende Annahme*). Prüft: unbelegt; TODO,
+- Jede Fläche eines Begleiters trifft das ganze Rudel (B5, *Flächen, tragende Annahme*). Prüft: je Zeile 22 einer
+  Begleiter-Fläche die Zahl der Ziele gegen die Gegner im Kampf; TODO,
   „Beastmaster: offene Lagen beim Anfreunden und bei der Hornbelegung“.
 - Der Begleiterbefehl „Lauf" schickt den Begleiter fort (Werkzeugquellen). Prüft: die Selbstmessung
   „Away did not retreat“.
@@ -130,17 +133,19 @@ Weg, auf dem ein Lauf sie bestätigt oder widerlegt. „Unbelegt“ heißt: Das 
   seinen ACT-Mitschnitten; gemessen ist nur der Wert bei rund 100 TP.
 - Die Kombo eines Abschlusses trifft nur das Ziel (unbelegt). Prüft: die ACT-Zeile des ersten Abschlusses; in seinen
   Läufen gab es keinen.
-- W1: Der Begleiter bringt in 1,6 s mehr als 0,5 s eigener GCD. Prüft: Schaden des Begleiters je Sekunde aus den
-  Mitschnitten; nicht ausgewertet.
-- C1: Ein Treffer beendet Betäubung, Versteinerung und Tiefkühlung nicht (unbelegt).
+- W1: 0,5 s eigener GCD bringt mehr als 1,6 s Begleiter; die Schätzung unter W1 spricht dagegen. Prüft: Schaden des
+  Begleiters je Sekunde aus den Mitschnitten; nicht ausgewertet.
+- C1: Ein Treffer beendet Betäubung, Versteinerung und Tiefkühlung nicht (unbelegt). Prüft: nach Zeile 26 eines dieser
+  Status keine Zeile 30 vor ihrer Dauer, obwohl Zeilen 21 auf den Gegner fallen.
 - Kardia: Die gemessene Gefahr je Sekunde (`EnemyDanger.Rate`) trennt die Gegner, vor dem ersten Treffer ihre maximalen
-  LP. Prüft: unbelegt.
-- Deployment Tactics ersetzt einen kleineren Galvanize eines Mitglieds nicht (keine Quelle). Prüft: unbelegt.
+  LP. Prüft: Mitschnitt mit Weisem und zwei Tanks, Kardion auf dem Tank, dessen Angreifer in den Zeilen 21 und 22
+  mehr Schaden je Sekunde machen.
+- Deployment Tactics ersetzt einen kleineren Galvanize eines Mitglieds nicht (keine Quelle). Prüft: kein Messweg
+  ohne Spurzeile, der Mitschnitt zeigt die Stärke eines Schilds nicht, eine Spurzeile fehlt.
 
-**Loop-Ertrag, der fehlt:** Für die Blaumagier-Regeln aus „Rachestoß“, „Minderung“, „Angriffs- und Kontrollzauber“,
-„Mjam Mjam Matschkuchen und Großes Reinemachen“ und „Ewige Flammen“ sowie für W1 bis W4, C1 bis C3 und R1 des
-Beastmasters nennt das Konzept keine Optionen mit Nullvariante oder keine Falsifikation; die Messwege, die die Tabelle
-sonst „unbelegt“ nennt, sind nicht festgelegt. TODO, „Konzept 01: Optionen und Falsifikation für eingreifende Regeln“.
+**Messweg, der fehlt:** Für das Blaumagier-Set und für Deployment Tactics zeigt der Mitschnitt nicht, ob die Regel
+trifft, und RSR schreibt keine Zeile dazu. TODO, „Konzept 01: kein Messweg für das Blaumagier-Set und Deployment
+Tactics“.
 
 ## Heiler
 
@@ -1901,6 +1906,14 @@ zu seinem Profil. Namen: deutsch nach den Spielblättern (xivapi, `language=de`,
   des Ziels eingerechnet). Ohne Zahl im Text fällt er nicht.
 - Synergie: Bestialischer Zorn aus 51 bis 69 % LP führt unter die Schwelle; das bleibt Sache der Option, die nur prüft,
   dass die LP über seinen Kosten liegen.
+- *Optionen:* (0) Nullvariante: Upstreams Bedingungen – höchstens 20 % und zugleich über 20 %, er fällt nie. (A) Gebaut:
+  unter dem Anteil aus seinem Text, wo die Potenz je Zeit den Füller schlägt. (B) Ohne Vergleich mit dem Füller: gegen
+  ein Ziel, das gegen Rachestoß weniger nimmt als gegen den Füller (Carnivale-Faktor), verlöre er. *Abwägung im Kampf:*
+  (A) stärkt: 500 statt des Füllers in einem GCD, den die Heilregel dem Schaden überlassen hat. Schwäche: Er greift nur
+  unter 20 % LP. Chance: Die Schwelle steht im Wirktext. Bedrohung: keine für die Sicherheit, er hält niemanden unten.
+  (0) verschenkt ihn, (B) verliert gegen einen ungünstigen Faktor. Es überwiegt (A). *Falsifikation:* (1) *Kein Defekt:*
+  widerlegt – er fiel nie. (2) *Option falsch:* Er nähme der Heilung einen GCD; widerlegt, der Heilzweig läuft vorher.
+  (3) *Ausgeliefert, und nichts ändert sich?* Über 20 % LP.
 
 **Minderung: Stumpfsinn, Kraftfeld, Absichern** (Befund 20.11.2026, A943)
 - *Stumpfsinn (Addle, 7560):* „Lowers target's physical damage dealt by 5% and magic damage dealt by 10%“. Der
@@ -1916,6 +1929,17 @@ zu seinem Profil. Namen: deutsch nach den Spielblättern (xivapi, `language=de`,
 - *Absichern (18306):* lenkt den Schaden, der dem Spieler gilt, 12 s auf ein Mitglied in 10 Yalm, „Does not activate with
   certain attacks“ ohne Liste. Bewusst nicht: Es verschiebt Schaden auf einen anderen, dessen Überleben RSR nicht
   vorhersagt, und welche Angriffe es nicht deckt, sagt keine Quelle (CLAUDE.md, „Spielweise“: Sicherheit der Gruppe).
+- *Optionen:* (0) Nullvariante: Kraftfeld nie – ein Tankbuster auf den Spieler trifft ohne die Möglichkeit von 50 %
+  weniger. (A) Gebaut: Stumpfsinn über die Regel aller Magier, Kraftfeld im Einzelabwehrzweig nach Drachenkraft,
+  Absichern nie. (B) Kraftfeld als sichere Minderung: Zieht es die falsche Art, verließe sich die Abwehr auf eine
+  Minderung, die nichts mindert. (C) Absichern unter Tank-Mimikry: Der Schaden ginge auf ein Mitglied, dessen Überleben
+  RSR nicht vorhersagt. *Abwägung im Kampf:* (A) stärkt: Stumpfsinn wie bei jedem Magier, Kraftfeld als Zugabe am
+  Tankbuster. Schwäche: Welche Art Kraftfeld zieht, ist unbelegt. Chance: Derselbe Zweig öffnet für jeden Tankbuster auf
+  den Spieler. Bedrohung: Absichern bleibt ungenutzt, auch wo es einen Tod verhindern könnte. (0) lässt die Zugabe
+  liegen, (B) überschätzt den Schutz, (C) verschiebt das Risiko. Es überwiegt (A). *Falsifikation:* (1) *Kein Defekt
+  ohne Kraftfeld:* widerlegt – ohne Eintrag im Zweig fiele es nie. (2) *Option falsch:* die zufällige Art; deshalb zählt
+  es nicht als sicher. (3) *Ausgeliefert, und nichts ändert sich?* Ohne Kraftfeld im Set und ohne Tankbuster auf den
+  Spieler.
 
 **Angriffs- und Kontrollzauber** (Befund 20.11.2026, A944). Wirktexte aus `ActionId.resx`, Wirk- und
 Abklingzeiten aus dem Blatt (xivapi v2, 20.11.2026).
@@ -1953,6 +1977,15 @@ Abklingzeiten aus dem Blatt (xivapi v2, 20.11.2026).
   je Sekunde, eine Werkzeugquelle, am Spiel unbelegt, A1005); RSR drückt ihn nicht, hält ihn aber, wenn der Spieler ihn
   drückt (Konzept 03, „Kanäle halten, solange sie nützen“). Warten auf einen Mitschnitt: TODO,
   „Blaumagier: Apokalypsis“.
+- *Optionen der geteilten Abklingzeit:* (0) Nullvariante: Zermalmender Geist und Rubin-Dynamo nehmen die 30 s ohne
+  Bedingung – vor einem angekündigten Tankbuster bliebe dem Tank keine Barriere. (A) Gebaut: nur ohne angekündigten
+  Tankbuster auf den Spieler innerhalb der Abklingzeit. (B) Unter Tank-Mimikry mit der Barriere im Set nie: Im Trash
+  läge die Abklingzeit ungenutzt. *Abwägung im Kampf:* (A) stärkt: Die Barriere steht für jeden angekündigten Tankbuster
+  bereit, sonst fällt der Schaden. Schwäche: Ein Tankbuster, den nichts ankündigt, trifft ohne Barriere. Chance:
+  BossMod-Modul und gemessener Wirkbeginn kündigen an. Bedrohung: ein Kampf ohne Modul. (0) kostet die Barriere am
+  Tankbuster, (B) den Schaden im Trash. Es überwiegt (A). *Falsifikation:* (1) *Kein Defekt:* widerlegt – ohne Bedingung
+  liegt die Barriere am angekündigten Tankbuster auf Abklingzeit. (2) *Option falsch:* die Schwäche, benannt. (3)
+  *Ausgeliefert, und nichts ändert sich?* Ohne Tank-Mimikry, ohne die Barriere im Set und ohne Ankündigung.
 
 **Mjam Mjam Matschkuchen und Großes Reinemachen: Erhaltung des Tanks aus dem Rudel** (Befund 20.11.2026, A942)
 - Wirktexte: Mjam Mjam Matschkuchen (34569) 100 Potenz auf Ziel und Umgebung, jeder weitere 50 % weniger, dazu Begrimed
@@ -1974,6 +2007,16 @@ Abklingzeiten aus dem Blatt (xivapi v2, 20.11.2026).
 - *Nicht als DPS:* Ohne Tank-Mimikry trägt das Regen keinen Druck, und zwei GCDs mit 100er-Einstieg schlagen die
   Flächenzauber nicht; Großes Reinemachen geht dort nur, wenn Begrimed schon liegt.
 - *Unbelegt:* wie die Heilwirkung mit den Stapeln wächst (der Text nennt nur 50 bis 300); die Regel hängt nicht daran.
+- *Optionen:* (0) Nullvariante: Upstream mit fester Höchstzahl 6 und ohne Bedingungen für Mjam Mjam Matschkuchen. (A)
+  Gebaut: unter Tank-Mimikry, beide im Set, mehr als ein Gegner, Stapelgrenze aus dem Statusblatt. (B) Auch als
+  Schadensausteiler: zwei GCDs mit 100er-Einstieg ohne Druck, den das Regen tragen müsste. (C) Auch gegen einen Gegner:
+  Zwei Füller brächten mehr, und das Regen hätte einen Stapel. *Abwägung im Kampf:* (A) stärkt: Regen mit bis zu drei
+  Stapeln für 15 s auf dem Tank im Rudel. Schwäche: 210 bis 240 Potenz weniger je Paar. Chance: Die Höchstzahl folgt dem
+  Blatt. Bedrohung: Trifft Begrimed nur das Ziel, gibt es einen Stapel. (0) hält eine Zahl ohne Quelle, (B) und (C)
+  zahlen Schaden ohne Erhaltung. Es überwiegt (A). *Falsifikation:* (1) *Kein Defekt ohne Regel:* nicht gemessen, ob
+  ohne das Regen ein Tank fiel; die Regel steht als Erhaltung des Tanks, ihr Preis ist benannt. (2) *Option falsch:* die
+  Bedrohung, unbelegt. (3) *Ausgeliefert, und nichts ändert sich?* Gegen einen Boss allein, ohne Tank-Mimikry und mit
+  nur einem der beiden im Set.
 
 **Ewige Flammen: eine Wirkung, die bis zum Tod brennt** (Befund 20.11.2026, A940). Die Ziel-Rotation nennt Ewige Flammen;
 ohne Regel fehlt in jedem längeren Kampf sein Schaden über Zeit.
@@ -2016,6 +2059,16 @@ ohne Regel fehlt in jedem längeren Kampf sein Schaden über Zeit.
   Gegnerart. „Zauberatem trägt dieselbe Einschränkung und verschiebt sich ebenso" – Zauberatem dauert 60 s und erneuert
   sich über `TargetStatusProvide` am Ziel; ein Umzug kostet dort einen GCD, gewinnt aber eine volle Dauer am neuen
   Ziel; nicht geändert, ohne Messung kein Befund.
+- *Optionen:* (0) Nullvariante: keine Regel – in jedem längeren Kampf fehlt der Schaden über Zeit. (A) Gebaut: auf das
+  Ziel, wenn die Ticks bis zum Tod den Füller in der belegten Zeit schlagen, Umzug nur bei mehr Ticks. (B) Immer am
+  zweiten GCD, gleich wie lange das Ziel lebt: Ein Gegner, der vor sechs Ticks stirbt, kostet einen GCD. (C) Unter
+  Borstigkeit oder im Fenster der Mondflöte legen: offen (*Verstärker auf dem Schaden über Zeit*). *Abwägung im Kampf:*
+  (A) stärkt: gegen einen Boss 8.000 Potenz über zehn Minuten für einen GCD. Schwäche: Mehrere Blaumagier kennt sie
+  nicht. Chance: Die geschätzte Lebenszeit trennt kurze Ziele. Bedrohung: Eine unbekannte Lebenszeit zählt als lang. (0)
+  verliert den Schaden, (B) GCDs an kurzen Zielen. Es überwiegt (A); (C) bleibt offen im TODO. *Falsifikation:* (1)
+  *Kein Defekt:* widerlegt – die Ziel-Rotation nennt Ewige Flammen, ohne Regel fiel sie nie. (2) *Option falsch:* (C),
+  offen. (3) *Ausgeliefert, und nichts ändert sich?* Ohne Ewige Flammen gelernt und gegen Ziele, die vor sechs Ticks
+  sterben.
 
 **Wert statt Reihenfolge** (die Behebung von D1, D3 bis D5 und D8 bis D10 als Klasse,
 „Ursachen am alten Code: Befund vor Stufe 1“; Stufe 1, gebaut mit A507):
@@ -3092,6 +3145,27 @@ situation" ordnet die bereiten Hörner nach Lage.
       (außerhalb des Kampfes beginnt keine Abklingzeit). Die Zeit bis zum Fall zählt jeden Gegner im Kampf, nicht nur
       das Ziel (A591); Gegner, die erst noch kommen, kennt sie nicht. Unter Stufe 10, mit einem Horn, kein
       Scheidender Schlag.
+    - *Optionen:* (0) Nullvariante: abtreten ohne Ersatz, wie unter *Ohne R1* – meldet das Spiel das Horn des Begleiters
+      draußen als bereit, stündest du bis zu 90 s ohne Begleiter, ohne Heilung aus ihm. (A) Gebaut: abtreten nur mit
+      bereitem anderen Horn, im Endkampf eines Bretts Schlussstich sofort. (B) Halten bis zu niedrigen LP, solange
+      Ersatz bereit ist (*Nicht gebaut*): 10 s Halten bringen etwa 170 Potenz und kosten den nächsten Begleiter 10 s,
+      rund 830 in 90 s. (C) Schlussstich im letzten GCD vor dem Fall: jeder zwölfte ginge verloren. (D) Im Endkampf
+      abtreten, sobald die gemessene Fallzeit unter die längste gemessene Zeit vom Entfesseln bis zur Aktion des
+      Begleiters plus einen GCD sinkt (unter *Gilt im Endkampf eines Bretts*, offen). *Abwägung im Kampf:* (A) stärkt:
+      Der Begleiter kämpft weiter, bis ein Ersatz bereit ist, und sein Horn bleibt für den nächsten Kampf frei, weil
+      außerhalb des Kampfes keine Abklingzeit beginnt. Schwäche: Am Ende eines Kampfes bleibt der Scheidende Schlag ohne
+      Ersatz aus; von 21 Vespula-Einsätzen endeten 4 ohne Schlussstich. Chance: Die Restzeit der Hörner kommt aus dem
+      Spiel, nicht aus einer Zahl. Bedrohung: Gegner, die erst noch kommen, kennt die Fallzeit nicht; das „sofort“ im
+      Endkampf kostet bis rund 3.200 Potenz *[Schätzung]*. (0) riskiert die Strecke ohne Begleiter und damit Heilung und
+      Deckung, (B) verliert netto rund 660 Potenz je 90 s, (C) jeden zwölften Schlussstich. Es überwiegt (A); (D)
+      ersetzt das „sofort“, sobald es gebaut ist. *Falsifikation:* (1) *Kein Defekt ohne R1:* für Schlussstich widerlegt
+      – er lässt den Begleiter laut Wirktext abtreten, und die Abklingzeit des Horns beginnt erst mit dem Rückzug; für
+      den Scheidenden Schlag unbelegt, ob das Spiel das Horn draußen als bereit meldet, und R1 kostet dort nur den Preis
+      unter *Preis*. (2) *Option falsch:* Halten außerhalb des Endkampfs kostet; widerlegt an den gemessenen Pausen
+      (Median 7 s) und dem Horn, das danach fehlte. (3) *Ausgeliefert, und nichts ändert sich?* Unter Stufe 10 mit einem
+      Horn, und wo bei jedem Abtreten ohnehin ein anderes Horn bereit ist. *Messweg:* ACT-Mitschnitt mit Beastmaster: je
+      Ruf der Vespula eine Zeile 21 von Schlussstich vor dem Ende des Kampfes oder dem nächsten Ruf; nach jedem Abtreten
+      (Zeile 21 von Scheidendem Schlag oder Schlussstich) der nächste Ruf eines Horns binnen des Rückzugs und eines GCD.
 - *B1 – Katalog aus den Spieldaten.* Je Begleiter auf einem Horn: Dressur und Entfesseln aus `Pet.Abilities` (erste und
   zweite Aktion). Zum Begleiter führt `XBMPet`; die Spalte mit seiner Pet-Zeile hat in Lumina keinen Namen. Gelesen wird die
   der drei Id-Spalten (Lumina `Unknown4` bis `Unknown6`, im EXDSchema in dieser Reihenfolge Pet, Action, Location), deren
@@ -3410,6 +3484,32 @@ situation" ordnet die bereiten Hörner nach Lage.
       Tiefkühlung bleibt das offen. Der Preis ist ein Ruf, danach kommt der nächste sichere.
     - Ausgeliefert, und nichts ändert sich: wenn er keinen Begleiter mit Kontrolle hat (Büffel ab Stufe 8 einfangbar,
       Ziz ab 16, Chimäre ab 38), Entfesseln nicht hat (vor Stufe 18) oder die Hörner auf Borrow stehen.
+  - *Optionen und Abwägung im Kampf:*
+    - *C1:* (0) Nullvariante: Aufhalten zählt nicht; die Wahl folgt dem Schaden und der Reihenfolge – so im Südwald am
+      04.11.2026: Der Raptor verbrauchte Entfesseln, War Cry lag in der gemeinsamen Abklingzeit, er starb. (A) Gebaut:
+      Aufhalten zählt als Schutz gegen ein Rudel von mindestens zwei Angreifern, am Pull zuerst. (B) Auch gegen einen
+      Angreifer allein (*Ein Angreifer allein zählt nicht*, offen). (C) Schlaf und Albtraum mitzählen: Der nächste
+      Treffer weckt aus dem Schlaf, für den Albtraum ist es unbelegt. Stärke von (A): 15 s Betäubung des Rudels, bevor
+      es Schaden macht; gerechnet mehr verhinderter Schaden als −20 % Verwundbarkeit über 48 s in jeder Gefahr von 10
+      bis 60 s. Schwäche: Der Schaden aus dem Entfesseln des anderen Begleiters kommt später. Chance: `StunWatch` zeigt
+      eine Immunität nach dem ersten Fehlschlag. Bedrohung: Eine verdeckt immune Elitegruppe kostet einen Ruf. Es
+      überwiegt (A); (C) zählte einen Schutz, den der nächste eigene Treffer aufhebt.
+    - *C2:* (0) Nullvariante: „damage taken“ zählt immer – Dodo und Treiberameise gälten als Schutz gegen physischen und
+      nicht-elementaren Schaden, und das Horn stünde in der Gefahr ohne Schutz. (A) Gebaut: Es zählt nur, wo der Satz
+      kein Element nennt. (B) Im Crucible nach den Aktionen des Blatts (Konzept 21, K5, offen). Stärke von (A): keine
+      Scheinsicherheit. Schwäche: Gegen Erd-, Wasser- oder Eisschaden zählt ein wirksamer Schutz nicht. Chance: Im
+      Crucible nennt das Blatt die Aktionen. Bedrohung: ein Gegner, der nur mit diesem Element trifft. Es überwiegt (A).
+      *Falsifikation:* (2) *Option falsch:* der Fall der Bedrohung; außerhalb des Crucible sagt kein Blatt das Element
+      voraus. (3) *Ausgeliefert, und nichts ändert sich?* Ohne Dodo und Treiberameise auf einem Horn.
+    - *C3:* (0) Nullvariante: Hypodermic Hustle auch in der Gefahr – +20 % Schaden der Gruppe, dazu Schaden über Zeit
+      auf dich, dessen Höhe kein Text nennt, während du ohnehin fällst. (A) Gebaut: Es wartet, solange du in Gefahr
+      bist. (B) Nach der Höhe des Schadens über Zeit: Keine Quelle nennt sie. Stärke von (A): kein zusätzlicher Schaden
+      in der Gefahr. Schwäche: Der Schadensbonus kommt später. Chance: B2 kann den Kaktor für einen sicheren Begleiter
+      wegschicken. Bedrohung: keine für die Sicherheit. Es überwiegt (A) nach „Spielweise“ (CLAUDE.md): Der
+      Zusatzschaden trifft sicher, der Bonus wartet nur. *Falsifikation:* (1) *Kein Defekt ohne C3:* unbelegt, solange
+      die Höhe fehlt; tragende Annahme mit Messweg: die Ticks des Status aus Hypodermic Hustle auf dir im
+      ACT-Mitschnitt. (2) *Option falsch:* bei einem kleinen Schaden über Zeit verschenkte (A) den Bonus; dieselbe
+      Messung entscheidet. (3) *Ausgeliefert, und nichts ändert sich?* Ohne Kaktor auf einem Horn oder ohne Gefahr.
 - *B6 – Die Ablöse: Der Begleiter geht erst, wenn der Nachfolger folgen kann* (A708; sein Auftrag vom 11.11.2026:
   „innerhalb der kämpfe, wie da die beste ablöse erfolgt zwischen den hörnern").
   - *Mechanik:* Nach dem Scheidenden Schlag braucht der Begleiter rund 2,25 s, bis er fort ist (gemessen 11.11.2026 an drei
@@ -3730,6 +3830,42 @@ Werkzeugquelle, nur gelesen):
 Beginn des Fensters verschiebt nichts und bleibt erlaubt. W2 falsch, weil der Ansturm Schaden bringt? Den Wert hat Risen
 Fall ohne Ansturm; nur Hawkish Talons über 10 y wartet. Ausgeliefert, und nichts ändert sich? Steht er im Nahkampf, ändert
 W2 nichts; die Wahl von W3 schreibt keine Zeile, sie ist ohne Bewegung gleichwertig.
+
+*Optionen und Abwägung im Kampf je Befund:*
+- *W1:* (0) Nullvariante: Die Webregel rechnet nur mit der Animationssperre; ein Horn 0,6 s vor dem GCD verschiebt ihn
+  um 0,4 s, am Rand des Fensters um 0,5 s. (A) Gebaut: die Grenze für Fähigkeiten mit Wirkzeit, mit der Ausnahme für B2
+  in der Gefahr. (B) Das Horn darf immer in den GCD laufen: Der Begleiter kommt bis zu einen GCD früher. Stärke von (A):
+  kein verschobener GCD. Schwäche: Bei den späten Schlägen im Stand fehlt der Begleiter 1,6 s länger. Chance: Die
+  Messung des Begleiterschadens entscheidet. Bedrohung: Nach der Schätzung unter W1 verliert (A): höchstens rund 85
+  Potenz gesparter GCD gegen mindestens rund 107 Potenz Begleiter je spätem Schlag *[Schätzung, mit den Annahmen des
+  Modells]*. Die Absicht „so an ability does not clip it“ steht in einem Kommentar des Codes, nicht im Text einer
+  Einstellung, und bindet deshalb nicht. Die Bilanz spricht nach der Schätzung für (B); (A) gilt, bis die Messung im
+  TODO „Beastmaster: Schaden in den Regeln der Hörner und des Abschlusses“ vorliegt, weil beide Zahlen auf ungemessenen
+  Werten ruhen (Dressur 500 alle 7,5 s, Schaden des Begleiters). Für die Sicherheit sind beide gleich: Die Ausnahme für
+  B2 gilt in beiden. *Falsifikation:* (1) *Kein Defekt:* unter „Gegenhypothesen“. (2) *Option falsch:* die Bedrohung,
+  offen. (3) *Ausgeliefert, und nichts ändert sich?* Wo jedes Horn am Beginn des Fensters fällig wird.
+- *W2:* (0) Nullvariante: Ansturm auf jeden Abstand bis 20 und 25 y – er widerspricht dem Text der Einstellung, der
+  bindet; keine Wahl. (A) Gebaut. Stärke: kein Ansturm aus einer Stelle, an die er ausgewichen ist. Schwäche: Hawkish
+  Talons wartet über 10 y. Chance: Risen Fall bringt denselben Wert ohne Ansturm. Bedrohung: Der Landepunkt wird nur
+  gegen bekannte Gefahrenflächen geprüft. Es überwiegt (A). *Falsifikation:* (1) *Kein Defekt:* widerlegt am Text der
+  Einstellung. (2) und (3) unter „Gegenhypothesen“. *Messweg:* Abstand zwischen Spieler und Ziel aus den
+  Positionsfeldern jeder Zeile 21 eines Ansturms gegen die Einstellung; ob er ihn selbst gedrückt hat, trennt der
+  Mitschnitt nicht.
+- *W3:* (0) Nullvariante: der Abschluss mit Ansturm gleichrangig – er bewegt ihn ohne Mehrwert. (A) Gebaut. (B) Nur nach
+  der Zahl der Ziele, ohne Vorrang ohne Bewegung: bei Gleichstand der Ansturm möglich. Stärke von (A): gleicher Wert,
+  kein Schritt. Schwäche: keine; Calamity trifft eine Linie vor dir statt eines Kreises um das Ziel und wird nach
+  getroffenen Gegnern gewählt. Bedrohung: keine. Es überwiegt (A). *Falsifikation:* (1) *Kein Defekt:* widerlegt –
+  Brutal Rage und Hawkish Talons tragen „Rushes forward“. (2) *Option falsch:* widerlegt, der Wert ist gleich. (3) unter
+  „Gegenhypothesen“.
+- *W4:* (0) Nullvariante: Soul Crush nur als Schaden auf das Ziel – 300 statt 1.000, kein Unterbrechen. (A) Gebaut:
+  zuerst auf einen unterbrechbaren Wirker, sonst als Schaden. (B) Für eine Unterbrechung zurückhalten: Jede verpasste
+  Abklingzeit kostet 300, und wie oft in 30 s eine kommt, hängt am Inhalt. Stärke von (A): 1.000 und 100 TP mit
+  Unterbrechen, wo ein Wirker ist. Schwäche: Ein Wirken kurz nach dem Einsatz findet ihn auf Abklingzeit. Chance:
+  Inhalte mit vielen unterbrechbaren Wirkern. Bedrohung: ein unterbrechbares Wirken mit Gefahr, das dann ungestoppt
+  kommt. Es überwiegt (A). *Falsifikation:* (1) *Kein Defekt:* widerlegt – der Wirktext nennt 1.000 beim Unterbrechen.
+  (2) *Option falsch:* die Bedrohung; ob (B) in einem Inhalt mehr bringt, ist unbelegt und hängt an der Zahl
+  unterbrechbarer Wirken. (3) *Ausgeliefert, und nichts ändert sich?* Vor der Stufe von Soul Crush und ohne
+  unterbrechbare Wirker.
 
 **Kompass: Dressur und Axt im Uhrzeigersinn** (A487).
 
