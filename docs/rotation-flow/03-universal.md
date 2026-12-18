@@ -812,7 +812,7 @@ dem ein Lauf sie bestätigt oder widerlegt. „Unbelegt“ heißt: Das Konzept n
 | Sicherheit der Gruppe vor Schaden | Kein eigener Zauber läuft über die Landung eines gelernten Strafwirkens | „Vor der Landung“ | A427 (Tod am 26.10.2026) | `DefenseTrace.log` „learned: …“; ACT: kein Wirkbeginn des Spielers (Zeile 20), dessen Ende hinter der Landung liegt |
 | keine eigene; Upstream (`StatusHelper.LocksActions`) | Unter einem Status, der die eigenen Aktionen sperrt, wählt RSR nichts | „Status, die die eigenen Aktionen sperren“ | A971 | `DefenseTrace.log` „actions held by a status without an end: …“ |
 | seine Meldung vom 03.11.2026 (zweiter Schimmerschild) | Kein Schild des Spielers wird auf einen eigenen stehenden gelegt | „„Vom Spieler" heißt auch: von einem Objekt, das ihm gehörte“ | A514 | ACT: Zeile 26 Schimmerschild vom Spieler auf ein Ziel, das ihn von ihm schon trägt |
-| Swiftcast bleibt für Wiederbelebungen (03.11.2026) | Swiftcast zählt nicht als Sofort-GCD, wo der Job damit wiederbelebt | „C6 · Zaubernde, wenn kein Zauber startbar ist“ | Konzept 11 | ACT: Swiftcast des Spielers nur vor einer Wiederbelebung, außer mit „Swiftcast for movement uptime“ |
+| Swiftcast bleibt für Wiederbelebungen (03.11.2026) | Swiftcast zählt nicht als Sofort-GCD, wo der Job damit wiederbelebt | „C6 · Zaubernde, wenn kein Zauber startbar ist“ | Konzept 11, „Swiftcast bleibt für die Wiederbelebung bereit“ | ACT: Swiftcast des Spielers nur vor einer Wiederbelebung, außer mit „Swiftcast for movement uptime“ |
 | keine eigene; meine Ableitung | Im Laufen bleibt kein GCD leer, solange ein Sofort-GCD ohne anderen Zweck bereitsteht | „C6 · Zaubernde, wenn kein Zauber startbar ist“ | A602, A603 | Mitschnitt mit Zauberndem: im Laufen (wechselnde Positionsfelder der Zeilen 21) kein Abstand zweier GCD-Zeilen 21 über der GCD-Länge, solange ein Sofort-GCD ohne anderen Zweck nach seinen früheren Zeilen 21 bereit war |
 | keine eigene; Anlass Daedalus' Feldnotiz vom 24.09.2026 | Läuft der Nahkämpfer auf sein Ziel zu, geht der Fernangriff nur, wenn das Warten länger dauerte als die Grenze der Formel | „Beim Herankommen wartet der Nahkämpfer“ | A605 | Mitschnitt mit Nahkämpfer: je Zeile 21 des Fernangriffs im Anlauf die Zeit bis zur nächsten Nahkampf-Zeile 21 gegen die Grenze der Formel; ein Wurf, nach dem der Nahkampf früher als die Grenze traf, ist ein Befund |
 
@@ -4871,8 +4871,7 @@ dort: auf einer der vier Kacheln um die Mitte, die in vier Schritten zu je 2 s a
   Dead: „Effect dissipates upon being healed by an amount that totals your maximum HP“, xivapi, 17.12.2026). Den
   erkennt RSRs Heilung nicht, und er zählt hier mit, obwohl ihn Heilung beendet – gegen D3 und gegen den Grund, aus dem
   bannbare Zähler ausgenommen sind (die Bewegung brächte dort nur ihren Preis). *Offen, mit Preis* (TODO, „Tödlicher Zähler: True Walking Dead, Blick nach dem ersten Fehlschlag, Zauber im Fenster, PvP“):
-  Konstruktion – 2303 ausnehmen und seinen Träger heilen, bis der Status endet, auch über volle LP hinaus, nach „Was
-  keine Reinigung nimmt, nimmt volle Heilung“ (Konzept 07). Preis bis dahin: Trägt er 2303, führt BossMod ihn zu einer
+  Konstruktion – 2303 ausnehmen und seinen Träger heilen, bis der Status endet, auch über volle LP hinaus, nach Konzept 07, „Reinigung oder Heilung“ (*Was keine Reinigung nimmt, nimmt volle Heilung*). Preis bis dahin: Trägt er 2303, führt BossMod ihn zu einer
   Zielzone des Moduls, und der Zähler endet nur durch Heilung, die RSR nicht ansteuert. Von den übrigen 19 lassen sich sechs bannen (`CanDispel`),
   dreizehn nicht: Diese heilt nur eine Mechanik des Kampfes, oder nichts.
 - *Wer die Mechanik kennt:* nur das Modul des Kampfes. BossModReborn beschreibt sie seinen Modulen je eigen: beim Taurus
@@ -4993,7 +4992,7 @@ Strecke und die Ladezeit (beim Taurus rund 8 s abseits) und nur, solange der Zä
     diesen Status in diesem Gebiet ist sie für ihn bis zum Gebietswechsel aus; dann gilt N. Bei falscher Annahme kostet
     sie aber mehr als Schaden: Sie dreht die Figur in einen anstehenden Blick („Blicke“), und nach dem ersten Fehlschlag
     gibt eine Regel jeden Eingriff auf, der bei falscher Annahme schaden kann (code.md, „Entscheidung zur Laufzeit“).
-    *Offen, mit Preis* (TODO, „Tödlicher Zähler: True Walking Dead, Blick nach dem ersten Fehlschlag, Zauber im Fenster, PvP“): Konstruktion – steht ein Blick an (Blickliste, Konzept 13), gilt nach dem ersten
+    *Offen, mit Preis* (TODO, „Tödlicher Zähler: True Walking Dead, Blick nach dem ersten Fehlschlag, Zauber im Fenster, PvP“): Konstruktion – steht ein Blick an (Blickliste, „Blickangriffe: nicht in einen Blick drehen“), gilt nach dem ersten
     Fehlschlag für diesen Status im Gebiet N; ohne anstehenden Blick bleibt die Bewegung bis zum zweiten. Preis bis
     dahin: Nach einem ersten Ablauf führt RSR ihn beim nächsten Zähler wieder los, auch in einen Blick.
   - Spur: „death counter move: <Status> runs, <s> left – BossMod walks you“, „… ended after <s> s, <s> left (cleansed)“,
@@ -6120,7 +6119,7 @@ Unverwundbarkeit, ein Kanal –, lohnt nur, solange es etwas zu treffen gibt.
 („Align with Embolden only if you're sure you won't lose a use") und beim Beschwörer
 („Will I lose a use of a demi-primal by delaying?"). Die Prüfung gilt für jeden Job: Passen nach dem Warten weniger
 Einsätze der Abklingzeit in die Zeit bis zum Tod des Ziels als ohne, kostet das Warten einen. Gelesen wird die
-korrigierte Zeit bis zum Tod (Konzept 08) und nur, solange das Ziel der letzte Gegner in Reichweite ist – sonst geht der
+korrigierte Zeit bis zum Tod (Konzept 08, „Der Grenzwert gilt für den gesamten Schadenseingang“) und nur, solange das Ziel der letzte Gegner in Reichweite ist – sonst geht der
 Kampf nach ihm weiter. Ohne Messung – ein Boss vor dem ersten Schaden, eine Phase, in der er nicht fällt – wartet die
 Abklingzeit auf den Buff.
 - *Wo gehalten wird* (Reborn-Rotationen, erhoben am 30.10.2026): Fast alle Halteregeln warten nur, solange der Buff
@@ -6202,7 +6201,7 @@ Abklingzeit auf den Buff.
   setzt; ob Begleiter (Trust, Duty Support) Raidbuffs setzen, ist unbelegt. *Offen, mit Preis* (TODO,
   „Pausen: Abgrenzung allein, Schwelle nach Raidbuffs und Restkampf, Echtzeit, Burst-Aktionen mit dem Verstärker“):
   Konstruktion – „allein“ heißt: Kein anderes Mitglied hat in diesem Kampf einen Raidbuff gesetzt (`GroupBurstWatch`),
-  wie beim Beschwörer (Konzept 12) und im Raster („Grundlage jedes Burstfensters: das Raster der Gruppe“); in der
+  wie beim Beschwörer (Konzept 12, „Ein Beschwörer: Zündung vor der Burst-Beschwörung“) und im Raster („Grundlage jedes Burstfensters: das Raster der Gruppe“); in der
   Rechnung ist das P = 0. Preis bis dahin: Im Duty Support fällt ein Verstärker mehr als einen GCD vor einer Pause in
   sie und trifft nur t/d seines Fensters.
 - *Gebaut, erster Schritt (A914): was ohne die Messung der Gruppe schon trägt.* Zentral in `BasicCheck`
@@ -6291,7 +6290,7 @@ Abklingzeit auf den Buff.
   (`TinctureClock.SecondsToNext`; unbekannt zählt nur der Überlauf; ob sie dieselbe Uhr ist wie `BurstClock`, die
   Burst-Uhr aus „Grundlage: wie RSR entscheidet“, ist offen: TODO,
   „Kampfende: Rücklage an das Fenster ihrer Rotation, Ladungen zwischen zwei Rudeln“). Nicht für freundliche Aktionen
-  (Heilung, Schutz – deren letzte Ladung wartet auf Gefahr, Konzept 07) und nicht für Bewegung mit fester Strecke.
+  (Heilung, Schutz – deren letzte Ladung wartet auf Gefahr, Konzept 07, „Gilt für jeden Heiler, nicht nur den Weißmagier“) und nicht für Bewegung mit fester Strecke.
   Spurzeile je Aktion und Kampf „fight end: … charges released“, Vorhersage `fight-end-charges-line-form`.
   *Ausgeliefert, und nichts ändert sich:* Ohne gemessene Zeit bis zum Tod oder bei mehreren Gegnern bleibt die Ladung
   zurückgehalten.
@@ -6302,7 +6301,7 @@ Abklingzeit auf den Buff.
   Aktion selbst mehr als eine Ladung hat (`MaxCharges` des Spiels für Stufe und Aktion). Grund: Ohne diese Grenze las
   die Ladungsprüfung die Gruppe samt der Gesamtdauer der Aktion, die sie zuletzt gefüllt hatte: Nach Ley-Linien (zwei
   Ladungen, 240 s Gesamtdauer) hielt sie Gleißender Schein – eine Ladung – noch 120 s, nachdem das Spiel ihn freigab,
-  und die Sol-Bahamut-Beschwörung wartete 29 s auf ihn (die Beschwörung wartet auf einen bereiten Buff, Konzept 12). *Im
+  und die Sol-Bahamut-Beschwörung wartete 29 s auf ihn (die Beschwörung wartet auf einen bereiten Buff, Konzept 12, „Die Beschwörung wartet nur, wo sie den Burst nicht verschiebt“). *Im
   Kampf:* Nach einem Jobwechsel kommt jede Abklingzeit mit einer Ladung, sobald das Spiel sie freigibt. *Gegenthese:*
   „Eine Aktion mit einer Ladung, die frei ist, steht nie in der Prüfung.“ Ohne fremde Füllung der Gruppe trifft das zu
   (die Restzeit ist dann 0); die Grenze ist dort ohne Wirkung und nur nach dem Wechsel wirksam.
@@ -6377,7 +6376,7 @@ Abklingzeit auf den Buff.
   Maß Überlagerung in Sekunden; verworfen bleibt das Warten, wenn Halten im Mittel nicht mehr Überlagerung bringt, als
   es an verschobenen eigenen Fenstern kostet. Preis bis dahin: Wo die Uhr trägt, liegt ein Verstärker neben dem Burst
   der anderen. Die Beobachtung bleibt: Sie sagt, *ob* Gruppen-Buffs kommen; ihre Leser sind der Beschwörer
-  (`GroupBurstWatch.AnySeen`; Konzept 12, A974: Searing Light bei Abklingzeit nur dann) und, über den Zustand
+  (`GroupBurstWatch.AnySeen`; Konzept 12, „Ein Beschwörer: Zündung vor der Burst-Beschwörung“, A974: Searing Light bei Abklingzeit nur dann) und, über den Zustand
   „Raidbuff liegt an“, der Maschinist (*`DamageWindowOpen` – Raidbuff liegt an*). *Gegenthese (feste Gruppe, Savage):*
   Dort hielte der Takt. Nicht widerlegt, aber nicht sein Profil; diese Messung ist das Werkzeug, mit dem ein späterer
   Upload aus einer festen Gruppe das zeigen würde (Skript im Archiv A977).

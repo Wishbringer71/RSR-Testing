@@ -26,7 +26,7 @@ sind, die durch routinen und ingame auswertungen besser geregelt werden können.
   als seine Schwellen setzen; eine davon bringt diese höhere Sicherheit etwas billiger als höhere Schwellen und ist als
   wählbare Haltung offen (TODO, „Heilung: „Heilen, wo die Heilung ganz trifft“ als wählbare Haltung“; „Heilung“).
 - **Die Wiederbelebung wartet ab Werk nicht.** „Raise delay range" steht ab Werk auf 0 bis 0 s; die Wartezeit ist eine
-  Tarnung ohne Nutzen im Kampf („Tarnung: Zufallsverzögerungen“; Konzept 11).
+  Tarnung ohne Nutzen im Kampf („Tarnung: Zufallsverzögerungen“; Konzept 11, „Zeitlicher Ablauf: Wirken, Landen, Annehmen“).
 - **Eingeordnet ist der Bestand vom 25.10.2026 im damaligen Profil.** Die übrigen Zahlen, die eine Spieltatsache tragen,
   haben entweder keinen messbaren Gewinn (Vorlaufzeiten der BossModReborn-Zeitleiste), oder ihre Ableitung gehört in den
   Abgleich mit The Balance (Leisten- und Statusgrenzen der Rotationen). Offen sind die festen Zahlen, die eine Größe zur
@@ -151,7 +151,7 @@ dort nicht, wo Warten etwas kostet:
 | Einstellung | ab Werk | Begründung |
 |---|---|---|
 | „Interrupt delay range", „Provoke delay range" | 0 bis 0 s; Upstreams alte Vorgabe 0,5 bis 1 s wird beim Laden auf 0 gekürzt (A500) | eine wartende Unterbrechung verpasst ihr Wirken; eine wartende Provokation lässt den Gegner länger beim Falschen. Beide warten nie über die Schwelle, an der sie zu spät kämen (Absatz „Unterbrechung und Provokation“ unter der Tabelle) |
-| „Raise delay range" | 0 bis 0 s | der Gefallene liegt länger; er nimmt selbst an, wann er aufsteht (Konzept 11) |
+| „Raise delay range" | 0 bis 0 s | der Gefallene liegt länger; er nimmt selbst an, wann er aufsteht (Konzept 11, „Zeitlicher Ablauf: Wirken, Landen, Annehmen“) |
 | „Dispel delay range", „Auto-target delay range" | 0 bis 0 s | schon so. Die Reinigung wartet nie über die Schwelle, an der sie zu spät käme: Ein gefährlicher Zustand, der innerhalb eines GCD abläuft (Verhängnis und ähnliche), wird sofort gereinigt (A500, Klasse zu seiner Vorgabe für Unterbrechung und Provokation). Esuna ist ein GCD; der nächste freie GCD kann einen GCD entfernt sein, und eine Reinigung, die erst bei einem GCD Rest zu warten aufhört, landet dann bei 0 s Rest oder danach. *Offen, mit Preis* (TODO, „Reinigung: Verzögerung endet erst einen GCD vor Ablauf“): Konstruktion: Die Verzögerung endet, sobald der Zustand innerhalb von zwei GCDs abläuft; Preis: Mit einer gewählten Verzögerung wartet die Reinigung bei solchen Zuständen einen GCD kürzer, als er gewählt hat |
 | „Downtime healing delay range" | 0,5 bis 1 s; Laufzeitgröße, offen (Absatz unter der Tabelle) | sie entprellt „nichts zu tun": Ein Augenblick ohne Ziel – ein Rudel stirbt, das nächste ist noch nicht gewählt – löste sonst eine Füllheilung statt des nächsten Angriffs aus (Upstream 5b16e58ed, „fix: add delay for heal when nothing to do") |
 | „Out of combat delay range" | 2 bis 3 s; Laufzeitgröße, offen (Absatz unter der Tabelle) | sie entprellt das Kampfende für Sprint und Peloton; zwischen zwei Rudeln fällt der Kampfzustand kurz ab |
@@ -229,7 +229,7 @@ Sichtkegel, Übungspuppen: Absichten, die das Spiel nicht kennt.
 **Haltung mit Laufzeiturteil, so gebaut.** Die acht Heilschwellen je Job, die Rollenschwellen („Heal tanks first",
 „… healers first", „… yourself first") und die Schwelle für Füllheilungen sind seine Grenzen. Wann eine Lage sie
 erreicht, urteilt die Laufzeit: „Heal ahead of incoming damage" liest statt der Gesundheit jetzt die beim Eintreffen
-einer jetzt begonnenen Heilung (Konzept 08), „Choose the heal target by danger" die Gefahr statt der Rolle (Konzept 07).
+einer jetzt begonnenen Heilung (Konzept 08, „Die Vorausschau: Gesundheit beim Eintreffen der Heilung“), „Choose the heal target by danger" die Gefahr statt der Rolle (Konzept 07, „Gefährdungsklassen statt einer Kette von Kurzschlüssen“).
 Jede Heilschwelle der Standardrotationen der Heiler liest diese Vorausschau: die auf ein Mitglied über
 `GetForecastHealthRatio`, die auf den Gruppendurchschnitt über `PartyMembersForecastAverHP`, die Füllheilung („When
 the lowest party HP is below") über das vorausberechnete Minimum; welche Schwellen auf den Durchschnitt das sind und
@@ -244,8 +244,7 @@ Hinweis), „hier lieber die einstellungen belassen, wenn das neue modell proble
 Prüfung).
 
 - **Was RSR schon misst, urteilt schon.** Den Verlauf jedes Mitglieds netto aller Heilungen, Barrieren und HoT-Ticks
-  (die Vorausschau, Konzept 08), den angekündigten Treffer und wen er gefährdet (die Heilung davor), die Gefahr für die
-  Zielwahl (Konzept 07), die laufenden HoTs für die HoT-Spalte, die Heilmenge je Aktion (für Lux Solaris, Konzept 08).
+  (die Vorausschau, Konzept 08, „Die Vorausschau: Gesundheit beim Eintreffen der Heilung“), den angekündigten Treffer und wen er gefährdet (die Heilung davor), die Gefahr für die Zielwahl (Konzept 07, „Gefährdungsklassen statt einer Kette von Kurzschlüssen“), die laufenden HoTs für die HoT-Spalte, die Heilmenge je Aktion (für Lux Solaris, Konzept 08, „Was ein Baustein mehrfach trägt“).
   Was keine Messung vorhersagt, ist der Treffer ohne Vorwarnung – eine Fläche ohne Wirkbalken, eine verpatzte Mechanik,
   ein Ausreißer der Autoangriffe. Gegen ihn hilft nur Gesundheit, die schon da ist, und wie viel davon, ist seine
   Haltung zum Risiko. Das ist, was die Startschwellen setzen.
@@ -285,13 +284,13 @@ Prüfung).
   gemessene Anrechnung des Ticks gäbe für Regena dasselbe, für schwächere HoTs weniger, vor dem ersten Tick nichts; im
   Kampf verschiebt das die Schwelle um wenige Punkte, nicht modelliert. „AoE heal HP spread" bleibt (eigener Punkt in
   diesem Abschnitt). Fähigkeit vor Zauber bleibt: kostenlose Fähigkeiten schon über der Schwelle zu verbrauchen, ist
-  nicht billiger als höhere Schwellen (*Im Modell*). Die Rollenschwellen ordnen nur das Ziel (Konzept 07).
+  nicht billiger als höhere Schwellen (*Im Modell*). Die Rollenschwellen ordnen nur das Ziel (Konzept 07, „Die Rangfolge der Zielwahl“).
   „When the lowest party HP is below" setzt dieselbe Haltung für die Füllheilung, wo kein Ziel angreifbar ist, und
   begrenzt sie auf die Mitglieder darunter (Konzept 07, „Die Füllheilung: heilen, wenn nichts anderes zu tun ist“).
 - **Nicht gebaut, zu klein:** Die Lilie am Überlauf auf Afflatus solatii statt laetitiae, wo sie mehr heilt, hätte an
   seinen Abenden bis zum 31.10.2026 (A470) 0 und höchstens 4 % mehr wirksame Lilienheilung gebracht (nicht jede fiel am
   Überlauf). Eine Flächenheilung abzubrechen, wenn die Gruppe während des Wirkens anderweitig hochgeheilt wird, wie es
-  „Stop single-target GCD heals once the target is above the threshold" für Einzelheilungen tut (Konzept 07), hätte 2
+  „Stop single-target GCD heals once the target is above the threshold" für Einzelheilungen tut (Konzept 07, „Einen Heilzauber abbrechen, den andere überflüssig gemacht haben“), hätte 2
   von 15 Flächenheilungen betroffen.
 - **Wenn er die Gruppe voller halten will:** Um 10 Punkte höhere Schwellen senken im Modell die Tote in der Leichtgruppe
   mit Treffern ohne Vorwarnung von 2,7 auf 0 je 100 Kämpfe und die Zeit unter 30 % auf ein Drittel, im Raid von 5,7 auf
@@ -321,7 +320,7 @@ Prüfung).
   Gefahrenausnahme wie bei „Use GCDs to heal“ – steht der Spieler in der kritischen Klasse, heilt er trotzdem; Preis:
   am Ende eines Rudels eine Heilung, die der Tod der Gegner überflüssig gemacht hätte.
 - **„Heal a target under an invulnerability only below this HP"** ist eine Haltung (wie tief ein Tank unter
-  Unverwundbarkeit fallen darf); Living Dead folgt eigenen Regeln (Konzept 09).
+  Unverwundbarkeit fallen darf); Living Dead folgt eigenen Regeln (Konzept 09, „Living Dead ist ein Zeitproblem, kein Zustandsproblem“).
 
 ### Abwehr
 
@@ -343,7 +342,7 @@ für Bodenflächen (Konzept 07, „Bodenflächen dort, wo die Gruppe steht“).
   Heiler lebt, wann der nächste Tankbuster fällig ist und wie lange eine Abklingzeit läuft, liefert das Spiel. Der
   Schalter ist Notausschalter.
 - **„Use invulnerability below this HP"** ist die letzte Stufe unter dem Tankbuster-Plan; die Stufe darüber urteilt
-  am gemessenen Treffer (Konzept 09). Haltung, nicht geändert.
+  am gemessenen Treffer (Konzept 09, „Gemessener Tankbuster: das geringste Mittel“). Haltung, nicht geändert.
 - **Vorlaufzeiten der BossModReborn-Zeitleiste** (Fläche 5 s, Tankbuster 3 s, Rückstoß 3 s; nur mit „Use BossModReborn's
   timeline for proactive mitigation", ab Werk aus). Der Wert trägt eine Spieltatsache: Eine Minderung als Fähigkeit
   braucht bis zum Treffer die verbleibende Ausführungssperre oder die Restwirkzeit eines laufenden Zaubers (Konzept 08,
@@ -427,7 +426,7 @@ gegen jede Stelle, die sie liest, auch über eine abgeleitete Eigenschaft.
   während des Kampfes die gespeicherten Einstellungen `AddCrimsonCyclone` und `SummonOrder` um und setzt sie danach
   nicht zurück; nach dem Kampf gelten die Werte der Vorgabe weiter. Ob das gewollt ist, entscheidet sein Autor.
 - *Nach der Änderung des Forks:* „Uses Swiftcast or Acceleration“ (BeirutaRDM) gilt weiter – Acceleration immer,
-  Swiftcast ohne Rücklage für die Wiederbelebung (Konzept 11, A936).
+  Swiftcast ohne Rücklage für die Wiederbelebung (Konzept 11, „Zustand von Spontaneität“, A936).
 
 **Swiftcast: Wiederbelebung oder Schaden** (sein Vorschlag, dann seine Vorgabe, 03.11.2026:
 „schaden wird häufiger generiert als rezz, also muss verhindert werden, dass swiftcast für rezz nicht bereitsteht, außer spieler will explizit nicht mit swiftcast rezzen";
@@ -436,7 +435,7 @@ ist die ausdrückliche Wahl des Spielers: Er schaltet „Raise with Swiftcast or
 Schadensschalter der Rotation (ab Werk aus) ein. Regel, wählbare Lagen und Rechnung: Konzept 11,
 „Swiftcast bleibt für die Wiederbelebung bereit“.
 - *Antithese* „ein Schalter ist klarer als mehrere": für den Beschwörer zutreffend – er hat „Swiftcast for movement
-  uptime" und die Swiftcast-Schalter auf Garuda und Ruby (Konzept 11) –, doch sie sind Upstreams und stufenabhängig; sie
+  uptime" und die Swiftcast-Schalter auf Garuda und Ruby (Konzept 11, „Zustand von Spontaneität“) –, doch sie sind Upstreams und stufenabhängig; sie
   zu einem zusammenzulegen, hieße Upstreams meistgeänderte Datei umzubauen. Die Rücklage selbst ist zentral; nur die
   ausdrückliche Wahl sitzt bei der Rotation, die den Schaden kennt.
 
@@ -491,14 +490,14 @@ Entfernen ab Werk nichts.
 **Heilschwellen auf den Gruppendurchschnitt.** *Stärke:* Pneuma als Gruppenheilung geht los, wenn die Gruppe beim
 Eintreffen unter der Schwelle stünde, nicht erst, wenn sie schon darunter steht – im Takt der übrigen Heilschwellen.
 *Schwäche:* Wie jede Vorausschau schlägt sie nach einer kleinen Delle etwas früher an. Für das einzelne Mitglied kostete
-das im Regelkreis keine zusätzliche Heilung (Konzept 08, A356); für den Durchschnitt ist das nicht eigens modelliert,
+das im Regelkreis keine zusätzliche Heilung (Konzept 08, „Der Grenzwert gilt für den gesamten Schadenseingang“, A356); für den Durchschnitt ist das nicht eigens modelliert,
 sondern daraus geschlossen, weil er aus denselben Einzelwerten gebildet wird. Bei den Fähigkeiten reicht die
 Vorausschau nur über die Animationssperre. *Chance:*
 `PartyMembersForecastAverHP` steht jeder Rotation offen. *Bedrohung:* keine neue – mit der Vorausschau aus lesen die
 Schwellen den Stand. *Überwiegt:* der Nutzen, klein, und die Schwellen einer Rotation meinen denselben Zeitpunkt.
 
 **Verzögerung der Wiederbelebung.** *Stärke:* Ein Gefallener steht bis zu 3 s früher auf. *Schwäche:* keine im Kampf;
-zwei Wiederbeleber auf denselben Leichnam verhindert der Ausschluss, sobald einer wirkt (Konzept 11). *Bedrohung:*
+zwei Wiederbeleber auf denselben Leichnam verhindert der Ausschluss, sobald einer wirkt (Konzept 11, „Zeitlicher Ablauf: Wirken, Landen, Annehmen“). *Bedrohung:*
 RSR wirkt sichtbar schneller als ein Mensch – das ist die Abwägung, die der Spieler mit der Einstellung trifft.
 *Überwiegt:* der Nutzen; seine eigene Einstellung stand ohnehin auf 0 (C35).
 

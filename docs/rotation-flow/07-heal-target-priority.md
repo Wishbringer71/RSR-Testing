@@ -698,7 +698,7 @@ der Heilschwelle verlangt. Über diesen Zweig fällt sie, sobald im Radius genug
   Konzept 03, „Flächen, die Gegner treffen, und Gegner, die noch nicht kämpfen“, A833). `NoNewHostiles` bleibt deshalb
   eine Regel für Angriffe, auch für den Schadensteil einer Heilung, die Gegner trifft (Assise, Makrokosmos, A826).
 - Die AoE-Einstellung (Full/Cleave/Off) gilt nur Angriffen, seine Lesart (A147): Unter „Cleave" und „Off" gehen
-  Gruppenheilungen und Gruppenminderungen wie unter „Full". Konzept 03 sperrt dagegen Assise und Makrokosmos unter
+  Gruppenheilungen und Gruppenminderungen wie unter „Full". Konzept 03, „Flächen, die Gegner treffen, und Gegner, die noch nicht kämpfen“, sperrt dagegen Assise und Makrokosmos unter
   „Off“, weil sie Gegner treffen; den Abgleich beider Lesarten führt das TODO
   („AoE usage: Off – Heilungen mit Schaden gegen Gruppenheilungen in Konzept 07“).
 - Ob überhaupt geheilt wird, entscheidet weiter die Flagge. Deren Streuungsbedingung hält die Flagge
@@ -1341,7 +1341,7 @@ den Tank (im allgemeinen GCD-Zweig). Eine Vorhersage von BossModReborn liest sie
 eigenen Linie. Am Prätorium (Stufe 50, sein Upload vom 01.11.2026, A476): Gaius wurde unanvisierbar, der Tank stand bei
 75 % und trug Regen, und die Füllheilung ging als Regen auf den Schwarzmagier bei 95 %. Das widerspricht der
 „Die Rangfolge der Zielwahl“ („`FindHealTarget` bekommt bereits ein durch `healRatio` gefiltertes Feld") und seiner
-Vorgabe für die Heilung („es soll ja nicht großartig überheilt werden", Konzept 18). Ohne ihn öffnete auch ihre
+Vorgabe für die Heilung („es soll ja nicht großartig überheilt werden", Konzept 18, „Heilung“). Ohne ihn öffnete auch ihre
 Flächenheilung zu leicht, zweifach: Drei Mitglieder bei 95 % zählten als „nicht voll" und öffneten sie, und gewirkt
 wurde sie, sobald jemand in Reichweite stand – auch wenn der eine unter der Linie außer Reichweite stand.
 
@@ -1383,7 +1383,7 @@ wurde sie, sobald jemand in Reichweite stand – auch wenn der eine unter der Li
   Rangfolge ordnet anders, wo eine Klasse entscheidet: Ein beschossener Heiler bei 38 % steht in Klasse 2 vor einem
   Schadensausteiler bei 35 % ohne Beschuss in Klasse 3; ein Tank bei 10 % und ein Schadensausteiler bei 13 % mit
   weniger LP stehen beide in Klasse 1, und dort gehen die wenigeren Punkte zuerst.
-- *Die HoT-Spalte auf die Linie anwenden* (ein voller HoT senkt die Schwelle, Konzept 18): Die Füllheilung hat keine
+- *Die HoT-Spalte auf die Linie anwenden* (ein voller HoT senkt die Schwelle, Konzept 18, „Heilung“): Die Füllheilung hat keine
   HoT-Einstellung, ihr Text nennt eine Linie; die Senkung wäre eine Regel ohne Einstellung. Ihr Preis, die Überheilung
   des Tanks mit HoT, fällt in eine Pause ohne Schadensverlust und kostet MP.
 - *Die Schwellen der regulären Einzelheilung statt der Linie:* Dann heilte sie nur, wo die reguläre ohnehin heilt, und

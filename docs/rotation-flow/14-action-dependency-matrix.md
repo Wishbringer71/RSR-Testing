@@ -319,7 +319,7 @@ Wirkzeit deckt, prüft die Liste nicht; das steht je Fall bei seinem Job in Konz
   bleiben, und fällt spätestens, sobald die Emerald Rites verbraucht sind; Garuda's Favor endet nicht mit der Zeit, nur
   mit bestimmten Beschwörer-Aktionen, Job-Guide – Konzept 03, „Schadensflächen erst, wo die Gegner bleiben"). Searing
   Flash fällt vor dem Ende von Ruby's Glimmer im Rückfall: Mit weiteren Beschwörern fällt Searing Light auch in einen
-  Titan- oder Ifrit-Block, und die nächste Demi kommt nach dem Ende des Status (Konzept 16).
+  Titan- oder Ifrit-Block, und die nächste Demi kommt nach dem Ende des Status (Konzept 16, „Beschwörer, Weißmagier, Krieger, Maschinist: Regel für Regel“).
 - *Sicherheit:* Krieger Primal Rend auf Distanz nur mit den Sprung-Optionen — seine Vorgabe zu Bewegung.
 - *Niedrige Stufe:* Straight Shot, Trick Attack.
 
@@ -455,7 +455,7 @@ Die Regeln zur Rücklage des Aetherflow und zur Gunst stehen in Konzept 01, SMN,
 | Ruin III | so selten wie möglich, Demis nicht verzögern | nur als letzter Füller | deckt sich |
 | Ifrit | in Nahkampfreichweite, Crimson Cyclone schließt auf | Crimson Cyclone nur bis 3 Yalm (Einstellung), Ifrit im Rückfallblock nur am Ziel, vor der Reihenfolge, solange der Zyklon sofort folgen darf (A499) | weicht ab: Aus einer sicheren Position holt ihn RSR nicht für Schaden (seine Regel) |
 | Swiftcast | Wiederbelebung zuerst, Slipstream nur situativ | Wiederbelebung (Einstellung an), alle Rotationsoptionen dafür ab Werk aus, auch Upstreams „Swiftcast for movement uptime" (444388102) | deckt sich mit seiner Regel |
-| Lux Solaris | für einen Raidwide halten, vor Ablauf nutzen | eigene Entscheidung (Konzept 08) | deckt sich |
+| Lux Solaris | für einen Raidwide halten, vor Ablauf nutzen | eigene Entscheidung (Konzept 01, „Wann Lux Solaris zündet“) | deckt sich |
 | Rekindle | immer nutzen | niedrigster Anteil, sonst er selbst; spätestens drei GCDs vor Phasenende | deckt sich |
 | Trank | Opener spät eingewebt, danach im Sechs-Minuten-Fenster | unter dem eigenen Searing Light, sobald nutzbar und vorhanden, nach „Tincture usage" (ab Werk nur in High-End-Inhalten); nach 300 s Wiederverwendung (Item 44165) ist das nächste eigene Fenster das der sechsten Minute; die Stelle bleibt `GeneralAbility` (A497) | deckt sich |
 | Lucid Dreaming | bei rund 70 % MP | Schwelle in MP, ab Werk 6000 von 10000 | weicht ab: die Bindung an MP ist seine Entscheidung, die Höhe eine feste Zahl, offen (Konzept 18, „Wiederbelebung, Verbrauchsgüter, MP“) |
@@ -586,7 +586,7 @@ Die Regel zum Opener steht in Konzept 01, PCT, „Die Opener-Prioritäten enden 
 | Subtractive Palette | ab 50 Palette, Starry Muse gibt einen freien Einsatz | sobald nutzbar und nicht schon aktiv | deckt sich |
 | Farbe | höchstens fünf Ladungen White Paint; Holy in White fürs Laufen, Comet in Black stärker | Überlaufschutz bei der eingestellten Grenze (ab Werk 5, die Obergrenze des Spiels) außerhalb von Starry Muse, Comet vor Holy; Holy/Comet im Laufen als Einstellung | deckt sich |
 | Living Muses, Mog, Madeen | 1000 Potenz je Muse, drei Ladungen zu 40 s; keine Haltevorgabe | Fanged Muse und Madeen in Starry Muse, sonst auf Ladung | deckt sich |
-| Rainbow Drip | mit Swiftcast vor Phasenwechsel oder Tod des Bosses | hart nur vor dem Pull, sonst mit Rainbow Bright aus Starry Muse; Swiftcast darauf als Einstellung – der Pictomancer hat keine Wiederbelebung (Konzept 18) | deckt sich im Zweck |
+| Rainbow Drip | mit Swiftcast vor Phasenwechsel oder Tod des Bosses | hart nur vor dem Pull, sonst mit Rainbow Bright aus Starry Muse; Swiftcast darauf als Einstellung – der Pictomancer hat keine Wiederbelebung (Konzept 18, „Rotationseinstellungen“) | deckt sich im Zweck |
 
 ### Schwarzmagier: Feuer und Eis, Ley Lines
 
@@ -639,10 +639,10 @@ festen Opener führt keine.
 |---|---|---|---|
 | Schnitter | Soulsow vor dem Pull, Harpe zum Pull | Soulsow (außerhalb des Kampfs sofort), Harpe um seine Wirkzeit vor dem Pull | deckt sich |
 | Ninja | Suiton: Mudras ab −6,0 s, gewirkt bei etwa −0,9 s (Openers-Seite) | Mudras ab 5 s, Suiton im letzten Vorlauf vor dem Pull, Hide, wenn Ten abkühlt | deckt sich; eine Sekunde später begonnen, die Mudras brauchen weniger |
-| Tänzer | Standard Step bei −15 s, Schritte, Peloton, Trank bei −1 s, Standard Finish zum Pull (Opener-Bild) | Standard Step ab 15 s, danach die Schritte; der Trank nach der Regel aller Jobs „Opener oder später“ (Konzept 03): Der Tänzer hat den stärkeren Zwei-Minuten-Burst, die Tinktur wartet auf ihn, wo beide Pläne bei der erwarteten Kampflänge gleich viele Tränke bringen | deckt sich bis auf den Trank: weicht ab, wo die Regel ihn warten lässt (gemessene Schadensverteilung, A781) |
+| Tänzer | Standard Step bei −15 s, Schritte, Peloton, Trank bei −1 s, Standard Finish zum Pull (Opener-Bild) | Standard Step ab 15 s, danach die Schritte; der Trank nach der Regel aller Jobs „Opener oder später“ (Konzept 03, „Arzneien: Tinktur, Heiltrank, Äther“): Der Tänzer hat den stärkeren Zwei-Minuten-Burst, die Tinktur wartet auf ihn, wo beide Pläne bei der erwarteten Kampflänge gleich viele Tränke bringen | deckt sich bis auf den Trank: weicht ab, wo die Regel ihn warten lässt (gemessene Schadensverteilung, A781) |
 | Rotmagier, Schwarzmagier | ein Zauber vorgewirkt: Veraero III bei −5 s (Opener-Bild), Fire III | derselbe Zauber um seine Wirkzeit vor dem Pull | deckt sich |
 | Pictomancer | Motive vor dem Kampf, Rainbow Drip vorgewirkt, Striking Muse | Motive außerhalb des Kampfs, Striking Muse und Rainbow Drip um ihre Wirkzeit vor dem Pull | deckt sich |
-| Barde | Heartbreak Shot und Stormbite zum Pull, der Trank nach dem zweiten GCD (Opener-Bild „Adjusted Standard Opener") | Trank bei −0,7 s, wenn die Burst-Medizin im Countdown erlaubt ist, außer die Regel aller Jobs „Opener oder später“ (Konzept 03) lässt ihn auf den Zwei-Minuten-Burst warten: Der Barde hat den stärkeren, gewartet wird, wo beide Pläne bei der erwarteten Kampflänge gleich viele Tränke bringen; danach die Prioritäten | Trank rund 5 s früher. Beide Trankfenster (30 s) decken Raging Strikes, Battle Voice und Radiant Finale aus dem Opener ganz; verschoben ist nur, welche fünf Sekunden am Rand darunter liegen. Nicht geändert |
+| Barde | Heartbreak Shot und Stormbite zum Pull, der Trank nach dem zweiten GCD (Opener-Bild „Adjusted Standard Opener") | Trank bei −0,7 s, wenn die Burst-Medizin im Countdown erlaubt ist, außer die Regel aller Jobs „Opener oder später“ (Konzept 03, „Arzneien: Tinktur, Heiltrank, Äther“) lässt ihn auf den Zwei-Minuten-Burst warten: Der Barde hat den stärkeren, gewartet wird, wo beide Pläne bei der erwarteten Kampflänge gleich viele Tränke bringen; danach die Prioritäten | Trank rund 5 s früher. Beide Trankfenster (30 s) decken Raging Strikes, Battle Voice und Radiant Finale aus dem Opener ganz; verschoben ist nur, welche fünf Sekunden am Rand darunter liegen. Nicht geändert |
 
 Samurai und Monk: Ihr Vorlauf steht unter „Samurai und Monk“; der Sprung zum Ziel am Ende des Countdowns in Konzept 02,
 „Der Sprung zum Ziel am Ende des Countdowns“ (A347).

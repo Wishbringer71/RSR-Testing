@@ -232,8 +232,7 @@ die hier fehlenden Spieldateien liest. Unabhängig davon leistet eine Rolleneben
 nichts, was ein rollenbenannter Helfer auf `CustomRotation` nicht auch leistet.
 
 **A1 — ein `SustainGCD`-Slot im Dispatch.** Weißmagier und Astrologe halten ihre Heilung über Zeit auf dem Tank
-aufrecht (Regen, Aspected Benefic), jeder aus drei Methoden; Weiser und Gelehrter haben keinen solchen Zweig (Konzept
-02). Ausgeschlossen, weil die drei Aufrufstellen **keine Duplikate** sind. Die *Bedingung* liegt seit `6b40600` in genau
+aufrecht (Regen, Aspected Benefic), jeder aus drei Methoden; Weiser und Gelehrter haben keinen solchen Zweig (Konzept 02, „Ähnlich, aber abweichend“). Ausgeschlossen, weil die drei Aufrufstellen **keine Duplikate** sind. Die *Bedingung* liegt seit `6b40600` in genau
 einem Helfer je Job; was dreifach dasteht, ist die **Position**, und die ist bewusst
 verschieden:
 
@@ -277,6 +276,5 @@ Alle Zahlen sind aus dem Code gezählt, alle Wirkungen statisch hergeleitet. Fü
 verhaltensgleich sind. B3, B4 und B5 ändern das Verhalten im Kampf: Sie schließen je eine Lücke, in der vorher keine
 Aktion fiel. Statisch belegt ist nur, dass die Aktion im Slot steht. Anforderungen, Abwägung und Falsifikation, wann sie
 fällt, tragen die Konzepte der Regeln: für Reflexion Konzept 08, „Gegner-Debuffs am Tankbuster und am Raidwide“, für
-Shield Samba Konzept 08, „Eine fremde Minderung derselben Familie zählt wie die eigene“, für Second Wind und Bloodbath
-Konzept 02 in den Abschnitten der Rollen. Ob Second Wind einen Webe-Platz nur unter der Heilschwelle belegt, ist
+Shield Samba Konzept 08, „Eine fremde Minderung derselben Familie zählt wie die eigene“, für Second Wind und Bloodbath Konzept 02, „Identisch in allen sechs“ (Nahkämpfer) und „Identisch in allen drei“ (Physische Fernkämpfer). Ob Second Wind einen Webe-Platz nur unter der Heilschwelle belegt, ist
 ungeprüft (TODO „Second Wind: Webe-Platz nur unter der Heilschwelle?“).

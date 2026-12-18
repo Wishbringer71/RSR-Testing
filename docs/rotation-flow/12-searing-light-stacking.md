@@ -170,7 +170,7 @@ unter S2: Die Lage bestimmt die Wahl, und mit Gruppen-Buffs ist ihr Zwei-Minuten
    dauert acht Sekunden: Ein jetzt gezündeter Buff liefe, während die Beschwörung wartet, und die letzten
    GCDs der Solar-Phase fielen aus seinen 20 s. Die Wiederbelebung behält ihren Vorrang (seine
    Sicherheitsregel), und der Buff bleibt bei Solar. Die Regel fragt, was der nächste GCD **nicht** ist,
-   und gerät darum nicht in das Henne-Ei-Problem der Ankündigung (Konzept 11).
+   und gerät darum nicht in das Henne-Ei-Problem der Ankündigung (Konzept 11, „Der Abbruch eines laufenden Zaubers trifft keine Wiederbelebung“).
 
 **Im Kampf:** Searing Light steht vor dem ersten Umbral Impulse jeder Solar-Phase. Kann es vor der
 Beschwörung nicht fallen — etwa weil davor Ruby Rite gewirkt wird —, kommt Solar einen GCD später, und
@@ -178,7 +178,7 @@ Searing Light geht in den Platz dieses GCDs. Solar und der Buff verschieben sich
 Burst bleibt geschlossen, weil der einzige Beschwörer ihn selbst setzt.
 
 **Gelesen wird die Bereitschaft der Beschwörung, nicht der nächste GCD.** Andernfalls entstünde dasselbe
-Henne-Ei-Problem wie bei der Wiederbelebung (Konzept 11): Der Buff wartete darauf, angekündigt zu
+Henne-Ei-Problem wie bei der Wiederbelebung (Konzept 11, „Der Abbruch eines laufenden Zaubers trifft keine Wiederbelebung“): Der Buff wartete darauf, angekündigt zu
 werden, und die Ankündigung auf den Buff.
 
 **„Bereit bis zum nächsten GCD", nicht „bereit".** Fragte die Regel nach abgelaufener Abklingzeit, wäre der Platz davor
@@ -280,7 +280,7 @@ BurstPhaseHeldByAnother`, auch den vor Bahamut und Phoenix.
   die Stufe von Searing Light hat (`SearingLightPvE.Level`, aus den Aktionsdaten). Tote zählen nicht, denn
   sie zünden nichts; ein Beschwörer unter der Stufe hat keinen Buff zu geben, und ihn mitzuzählen hielte
   diesen hier für einen Buff zurück, der nicht kommen kann — aus demselben Grund zählt `AnyLivingRaiser` nur
-  Mitglieder mit der Stufe ihrer Wiederbelebung (Konzept 11). Die Allianz wird nicht gefragt: Searing Light erreicht „nearby party members",
+  Mitglieder mit der Stufe ihrer Wiederbelebung (Konzept 11, „Die Bezugsmenge: wer gilt als lebender Rezzer“). Die Allianz wird nicht gefragt: Searing Light erreicht „nearby party members",
   ein Beschwörer in einer anderen Allianzgruppe verstärkt diesen Spieler nie.
 - **Bahamut und Phoenix öffnen erst, wenn ein anderer bei Solar zuvorgekommen ist**
   (`SummonerRotation.BurstPhaseHeldByAnother`, Punkte 2 bis 4 seiner Vorgabe): Stand im letzten eigenen
@@ -454,8 +454,7 @@ Angriffszweig); er kann den Platz dahinter nehmen, sobald die Flächenheilungsfl
 Solaris sie freigibt (`LuxSolarisDecision`, Konzept 01, „Wann Lux Solaris zündet“). Dazu kommen dort Addle und ein
 Trank. Schluss aus Wirktext und Zweigreihenfolge, keine Spielbeobachtung.
 
-**Vor der Beschwörung kommen nur Schild und Addle in Betracht.** Die Zweigkette des Fähigkeitenpfads
-(Konzept 03) stellt Notfall, Unterbrechung, Reinigung, Rettungsrückgriff, Haltung, Rückstoßschutz,
+**Vor der Beschwörung kommen nur Schild und Addle in Betracht.** Die Zweigkette des Fähigkeitenpfads (Konzept 03, „B · Die Slot-Kette (identisch für jeden Job)“) stellt Notfall, Unterbrechung, Reinigung, Rettungsrückgriff, Haltung, Rückstoßschutz,
 Positionierung, Flächen- und Einzelheilung, Tempo, Spott, Flächen- und Einzelverteidigung, Bewegung,
 Trank und Phönixfeder vor den Angriffszweig, in dem Searing Light an erster Stelle steht. „Heilung oder
 Verteidigung“ heißt beim Beschwörer Schimmerschild und Addle; seine einzige nennenswerte Heilung ist die

@@ -37422,6 +37422,36 @@ ist entfernt, kein Lückenabsatz „Loop-Ertrag, der fehlt“ bleibt im Konzept.
   einem Mitschnitt angewandt ist keiner der neuen Messwege. Keine Prüfrunde eines Hilfsagenten: Die Anforderungen sind
   unverändert.
 
+### A1184 · Audit je Konzept, Schritt 2: Verweise auf ein Konzept ohne Abschnittstitel (18.12.2026)
+
+Schritt 2 seines Auftrags vom 16.12.2026, am Stand 22944ebd9, ohne Code, von mir selbst: die übergreifende Klasse G6
+(Verweis mit Titel statt bloßer Nummer). Ein Verweis „Konzept NN“ auf eine einzelne Aussage ließ den Leser das ganze
+Konzept absuchen, und ob die Aussage dort steht, prüfte keine Prüfung: `check_concept_refs.py` prüft nur Verweise mit
+Titel.
+- *Nachgezogen:* 102 Verweise in 15 Dokumenten tragen jetzt den Titel ihres Abschnitts: Konzept 01 (10), 03 (8), 04 (2),
+  07 (3), 09 (10), 10 (10), 12 (4), 13 (15), 14 (5), 18 (15), 19 (13), 21 (3), 24 (2), 25 (1) und die Methode 02 (1).
+  A-Nummern neben einem Verweis bleiben stehen.
+- *Befund, drei falsche Ziele:* In Konzept 03 stand die Blickliste unter „Konzept 13“; sie steht in Konzept 03,
+  „Blickangriffe: nicht in einen Blick drehen“. In Konzept 14 stand die eigene Entscheidung zu Lux Solaris unter
+  „Konzept 08“; sie steht in Konzept 01, „Wann Lux Solaris zündet“. In Konzept 09 stand „ein toter Tank kostet meist den
+  Kampf“ unter „Konzept 08“; Konzept 08 sagt das nirgends, es steht in Konzept 09 selbst, „Die Triage: wer verzichtet,
+  wenn beide es brauchen“. Wer dem alten Verweis folgte, fand die Regel nicht und konnte sie für unbegründet halten.
+- *Bleibt ohne Titel, mit Grund:* Verweise auf ein ganzes Konzept (etwa „Wann The Blackest Night das richtige Mittel
+  ist: Konzept 10“, Crucible, Masked Carnivale, Tiefe Gewölbe), Verweise mit Kennung (B5, K3, K6, B1), „bei ihm in
+  Konzept 01“ für die Regel je Job, Konzeptnummern in TODO-Titeln, Meta-Text in Konzept 20 und 24 über frühere Prüfungen
+  und der erzeugte Satz „Bewertung im Konzept 14.“ in den 23 Dateien der Aktionsmatrix.
+- *Umfang:* erfasst alle Markdown-Dateien unter `docs/` und die README, je Fundstelle über Zeilenumbrüche hinweg; nach
+  dem Durchgang 102 Fundstellen ohne Titel, davon 23 erzeugte Matrixsätze und 79 einzeln gelesen und einer der Gründe
+  zugeordnet. Nicht erfasst: Verweise in Code-Kommentaren und Prüfskripten (Schritt 2 liest keinen Code; der
+  TODO-Eintrag „Verweis „Konzept NN, Kn“ ohne Titel ungeprüft“ gehört zu Schritt 3).
+- *Eigene Fehler im Durchgang:* Beim Einsetzen strich ich A-Nummern neben den Verweisen (13: A661, A711, A1009, Z29,
+  A1062, A638, A995, A340; 03: A974); wiederhergestellt. Zwei Titel waren geraten und wurden vor dem Einsetzen am
+  Dokument berichtigt (09: „Heilziele außerhalb der Gruppe: Figuren, die nur Einzelheilung besiegt“; 10: „Die
+  Aussetzregeln des Sanctus (Weißmagier)“). Eingesetzte Titel über einen Zeilenumbruch verlängern einzelne Zeilen über
+  120 Zeichen.
+- *Prüfgrad:* statisch; `check_concept_refs.py` meldet 1897 Verweise mit Titel, 0 falsch; die übrigen Dokumentprüfungen
+  ohne Befund.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

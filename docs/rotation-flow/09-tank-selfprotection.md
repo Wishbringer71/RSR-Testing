@@ -232,7 +232,7 @@ trifft, ordnet die Zielwahl nach Gefährdung (Konzept 07, „Die Rangfolge der Z
 
 ## Gemessener Tankbuster: das geringste Mittel
 
-**Sachstand:** Für einen gewirkten Tankbuster, dessen Höhe die Tankbuster-Tabelle kennt (Konzept 13), plant RSR je
+**Sachstand:** Für einen gewirkten Tankbuster, dessen Höhe die Tankbuster-Tabelle kennt (Konzept 13, „Die Tankbuster-Tabelle“), plant RSR je
 Durchlauf das billigste Bündel eigener Minderungen, mit dem der Tank den Treffer übersteht. Die Unverwundbarkeit
 kommt nur, wenn kein Bündel reicht. „Alles" geht nur hinaus, wenn auch sie nicht verfügbar ist. Was der Plan nicht
 braucht, hält RSR auf allen Pfaden zurück. Ein Marker ohne Wirken wird mit dem dort zuletzt gemessenen Treffer
@@ -383,7 +383,7 @@ Druck als verloren und drückte bei Ladungen doppelt), und die Ablehnung für MP
 nicht nennt.
 
 **H_S, der Horizont der Serie** (A454): H plus die gemessene Dauer der Serie vom ersten bis zum letzten Treffer
-(`TankbusterReading.Span`, Konzept 13); für einen Tankbuster aus einem Treffer ist H_S = H. Was den Treffer mindert oder
+(`TankbusterReading.Span`, Konzept 13, „Was gemessen wird“); für einen Tankbuster aus einem Treffer ist H_S = H. Was den Treffer mindert oder
 auffängt – die Minderungen in P, die Barrieren in B, jedes Glied und sein Fenster –, muss bis H_S stehen: Die Summe P
 gilt nur, wenn die Minderung bei jedem ihrer Treffer steht.
 - *Warum:* Der GCD deckt mehrfache und nachlaufende Treffer nicht: Crush Helm trifft groß 6,1 s, Void Meteor 4,1 s nach
@@ -525,8 +525,7 @@ aus Einzelheilung und Flächenabwehr, die beide vom Zurückhalten frei sind (`WA
   Mitglied unter 70 % kommt bis 6 s später.
 - Ist ein solches Glied gebraucht, hält Abschütteln auch bei Gefahr für die Gruppe zurück, **außer** der gemessene
   Raidwide tötet nach den Zahlen einen Heiler oder mehr als ein Mitglied (D2): Dann kostet er die Gruppe mehr als ein
-  toter Tank. Tötet er genau einen Schadensausteiler, bleibt das Glied – ein toter Tank kostet meist den Kampf (Konzept
-  08); kann deine Unverwundbarkeit übernehmen, ist der Tank nicht die Alternative (TODO, „Triage: Übernahme durch die
+  toter Tank. Tötet er genau einen Schadensausteiler, bleibt das Glied – ein toter Tank kostet meist den Kampf (Abschnitt „Die Triage: wer verzichtet, wenn beide es brauchen“); kann deine Unverwundbarkeit übernehmen, ist der Tank nicht die Alternative (TODO, „Triage: Übernahme durch die
   Unverwundbarkeit auch für einen Schadensausteiler“). Gezählt wird mit dem gemessenen Anteil des Raidwides an den vorhergesagten effektiven LP jedes Mitglieds;
   Unverwundbare und Tote zählen nicht (`DataCenter.AnnouncedHitKills`).
 
@@ -725,7 +724,7 @@ magisch, Barriere als Positionswerte; dazu als nicht-positionale Eigenschaften e
 Einschlag nicht zählt, Zusatzwirkungen fehlen, H die Sicherheitsmarge eines GCD trägt und ein Wert unter Verwundbarkeit mit mehr
 Stapeln gemessen wurde als jetzt liegen (nur in der Wechsellage). Das kostet Abklingzeit, nicht Leben – im
 schlimmsten Fall eine Unverwundbarkeit (240 bis 420 s) für einen Treffer, den Minderung getragen hätte; sie fehlt dann
-beim nächsten wirklich tödlichen. Umgekehrt irrt die Messung fast nur nach unten (Konzept 13): Ein Urteil „tödlich
+beim nächsten wirklich tödlichen. Umgekehrt irrt die Messung fast nur nach unten (Konzept 13, „Was gemessen wird“): Ein Urteil „tödlich
 auch mit allem" aus einem zu kleinen Wert ist erst recht richtig.
 
 **Zu wenig Mittel** (der Tank fällt mit Plan):
@@ -733,7 +732,7 @@ auch mit allem" aus einem zu kleinen Wert ist erst recht richtig.
   wird nicht gespeichert, aber auch nicht hochgerechnet: Die Wirktexte nennen keine Stärke. Stärkungen unter anderem
   Namen bleiben unerkannt.
 - Ein Wert unter Verwundbarkeit aus weniger Stapeln als jetzt.
-- Ein zu niedrig gespeicherter Höchstwert (Konzept 13: eine unbezifferte Minderung beim Treffer). Mit „Spend only …"
+- Ein zu niedrig gespeicherter Höchstwert (Konzept 13, „Grenzen der Messung“: eine unbezifferte Minderung beim Treffer). Mit „Spend only …"
   ist das schlimmer als ohne Tabelle: Der Plan wählt zu wenig und hält den Rest zurück.
 - Über der Linie der Unverwundbarkeit, aber knapp: Nach dem Einschlag zählt die Rechnung nicht weiter, die Abwehr ist
   wieder frei, und die Linie ist seine Einstellung, nicht der gemessene Schadenseingang bis zur nächsten Heilung.
@@ -875,7 +874,7 @@ ohne Wirken in der Entscheidungszeile, darunter vor Blitzga und Blitzbogen, die 
 - **Gelernt** (`TankbusterMarkerWatch`, `TankbusterMarkerHits.json`, kein Download): Bestätigt ein Treffer einen Marker
   auf einem Gruppenmitglied, gleich welchem, merkt RSR für Gebiet und Pfad die Aktion des ersten Treffers und die Zeit
   vom Erscheinen des Markers bis zu ihm – als Aktion die Id, unter der die Tabelle seine Serie ablegt, die des Casts,
-  wenn einer ihn erklärt (Konzept 13, A454). Eine Aktion, die schon die ganze Gruppe traf, bestätigt den Marker, wird
+  wenn einer ihn erklärt (Konzept 13, „Was gemessen wird“, A454). Eine Aktion, die schon die ganze Gruppe traf, bestätigt den Marker, wird
   aber nicht gelernt (Raidwide-Regel, A337). Folgt beim nächsten Mal eine andere Aktion, ersetzt sie den Eintrag;
   dieselbe Aktion behält die kürzere Zeit, damit eine danach getaktete Abwehr eher früh als spät kommt. Über
   Spielversionen widerlegt nach Konzept 13, „Stufe 6: Senken der nur schützend gelesenen Speicher“ (Markertreffer);
@@ -936,7 +935,7 @@ ohne Wirken in der Entscheidungszeile, darunter vor Blitzga und Blitzbogen, die 
   - Nicht abgedeckt, dort trägt nur die Herleitung: ein zweites Wirken und BossModReborn-Vorhersagen, Befehle, die
     Unverwundbarkeit nach einem Bündel bei fallenden LP, Minderung je Schadensart, die Kopplung über Oath, die anderen
     drei Tanks (gleiche Rechnung, andere Zahlen). Das Modell übernimmt H = R + GCD und H_S = H + Dauer der Serie
-    (Abschnitt „Die Rechnung", A315, A454) und die gemessene Serie als gegeben; wie sie gemessen wird (Konzept 13),
+    (Abschnitt „Die Rechnung", A315, A454) und die gemessene Serie als gegeben; wie sie gemessen wird (Konzept 13, „Was gemessen wird“),
     bildet es nicht ab.
 - `DefenseTrace.log` schreibt je Wirken auf dich „tankbuster coming at you: … takes …% … you have …%", je Änderung des
   Plans „tankbuster plan for … : Rampart + Damnation, leaving …% against …%" (oder „survivable as it stands, nothing
@@ -1299,7 +1298,7 @@ braucht, trägt deshalb keinen Grund, Nascent Flash zurückzuhalten.
 
 ### Bewertung nach seinen Kriterien
 
-**Ist der Tankbuster tödlich?** Für einen gewirkten Tankbuster, den die Tankbuster-Tabelle kennt (Konzept 13), rechnet
+**Ist der Tankbuster tödlich?** Für einen gewirkten Tankbuster, den die Tankbuster-Tabelle kennt (Konzept 13, „Die Tankbuster-Tabelle“), rechnet
 es der Plan (Abschnitt „Gemessener Tankbuster: das geringste Mittel"): Der Krieger braucht Urimpuls genau dann, wenn der
 Plan ihn als gebrauchtes Glied führt (`NeedsBloodwhettingHimself` liest dann `TankbusterPlanNeeds`). Ohne Messung – ein
 Marker, eine BossModReborn-Vorhersage, eine noch nie gemessene Aktion – kennt RSR keine Höhe: BossModReborn meldet Art,
@@ -1355,7 +1354,7 @@ Einstellung: „By danger" — die Heilzielwahl.** Die drei bestehenden behalten
   Vorausschau liest ihn (mit „Heal ahead of incoming damage" an).
 - *Ein Nascent Glint eines anderen Kriegers* sperrt das Ziel (`TargetStatusProvide`).
 - *Unverwundbare* sind ausgeschlossen (Filter), *Heilung wirkungslos* (`HealingIneffectiveStatus`: Mounted, Fluch des
-  Drachen, Chaoserde; Konzept 07, A516) ebenfalls — in allen vier Zielwahlen. Ausgeschlossen sind damit auch Minderung
+  Drachen, Chaoserde; Konzept 07, „Heilziele außerhalb der Gruppe: Figuren, die nur Einzelheilung besiegt“, A516) ebenfalls — in allen vier Zielwahlen. Ausgeschlossen sind damit auch Minderung
   und Barriere; ob sie unter Fluch des Drachen und Chaoserde wirken, ist unbelegt. Wirken sie, verliert das Ziel sie
   umsonst, anders als unter `HpRecoveryDown` (*Offen, mit Preis*, TODO,
   „Urflackern: Ziele unter wirkungsloser Heilung ausgeschlossen“: Konstruktion: unter Fluch des Drachen und Chaoserde
@@ -1370,7 +1369,7 @@ Einstellung: „By danger" — die Heilzielwahl.** Die drei bestehenden behalten
   Heilung; Minderung und Barriere wirken voll, das Ziel bleibt Kandidat. Eine Verwundbarkeit erhöht den Eingang;
   der Verlauf zeigt ihn.
 - *Beim Krieger:* Eine Verwundbarkeit macht den nächsten Tankbuster härter. Mit Messung führt die Tankbuster-Tabelle
-  den Wert unter Verwundbarkeit eigens (Konzept 13); ohne Höhe ändert sie an der Regel nichts, die bereits vorsichtig
+  den Wert unter Verwundbarkeit eigens (Konzept 13, „Was gemessen wird“); ohne Höhe ändert sie an der Regel nichts, die bereits vorsichtig
   ist. Heilstrafen (Scalebound, Shackled Healing) sperren den ganzen Heilpfad
   schon (`PlayerHealingPunished`).
 

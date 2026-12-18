@@ -1279,7 +1279,7 @@ und je Gattung, die eine Mechanik des Bretts verlangt, ein Begleiter (*Gattungen
       Score die volle Größe wie unter *Volle Größe* (Kampfrang, Schwäche, Tausch gegen gemessene Gefahr). Ohne Chance –
       zu wenige Läufe – die Hüllkurve mit einem in Reserve (A1059). Level ohne Begleiter unter Rang 25 wählt nicht nach
       der Chance (*Nach dem Höchstrang*).
-      - *Messung je Lauf* (`CrucibleFamiliarRuns`, Konzept 13): Je Brett hält RSR die letzten fünf Läufe einzeln:
+      - *Messung je Lauf* (`CrucibleFamiliarRuns`, Konzept 13, „Stufe 7: Gelernte Listen außerhalb der Schadenstabellen“): Je Brett hält RSR die letzten fünf Läufe einzeln:
         Rangstufe des Kaders (wie `TeamRank`), Kadergröße, gefallene Begleiter, Ausgang und in der Reihenfolge des Laufs
         jeden Einsatz mit seinem Verlust. Der älteste Lauf weicht dem neuen. Ausgang:
         - *gewonnen:* Der Endkampf endet im Brett, der Spieler lebt. Einsätze danach werden nachgetragen.
@@ -3959,7 +3959,7 @@ Tablitauren; die übrigen stehen auf Blättern, Modulen und fremden Feldnotizen 
   0,67 s, größter Treffer 67 % ihrer LP; ihre Halteregel laut Versionshinweis im Spiel unbestätigt), Icy Veins
   („The hourglass cleaves in the cursor's direction when it dies"), Tekz' Modul (Sanduhr Vorrang 6, Nadel −1). *Was
   gilt:*
-  - *Zuerst:* Die Sanduhr geht jedem Gegner vor (Konzept 03, Regel 3): Ihr Wirkende tötet wie ein Bruch zur falschen
+  - *Zuerst:* Die Sanduhr geht jedem Gegner vor (Konzept 03, „Tötungsregeln: zuerst, gemeinsam, erst danach“, Regel 3): Ihr Wirkende tötet wie ein Bruch zur falschen
     Zeit. GluttonyCombo verlor einen Lauf, weil sie neben dem Hapalit- und dem Trübaugen-Ebenbild (Namensblatt 14691,
     14692) nie angegriffen wurde.
   - *Nicht zur falschen Zeit:* Hat sie LP verloren, ist sie kein Ziel und trifft keine Fläche, solange ein Bruch durch
@@ -4016,7 +4016,7 @@ Tablitauren; die übrigen stehen auf Blättern, Modulen und fremden Feldnotizen 
 
 (A913; Brett 3, Namensblatt 14586, deutsch „kriechendes Ebenbild“). *Was gilt:* Upstreams Einstellung
 „Crucible of the Unbroken - Siren logic“ (ab Werk an) setzt es an die Spitze der Ziele, solange es dich gebunden hat
-(Status Fessel 5710 auf dir); sonst wählt die allgemeine Zielwahl nach Gefahr (Konzept 03), wie bei jedem Gegner. Die
+(Status Fessel 5710 auf dir); sonst wählt die allgemeine Zielwahl nach Gefahr (Konzept 03, „Zielart ohne Tank und Heiler“), wie bei jedem Gegner. Die
 Spur schreibt je Fessel einmal „crucible siren: bound - …“.
 - *Mechanik (sein Lauf vom 18.11.2026, zwei Stücke; Spielblätter, xivapi v2, 19.11.2026):* Es erscheint bei der
   Beschwörung der Sirene, hat dich als Ziel (BossModReborn: Haltestrick 17 vom Stück zu dir) und kriecht auf dich zu.

@@ -482,8 +482,7 @@ kommt und unverknüpft bleibt.
 **Casts unsichtbarer Helfer zählen wie die sichtbarer Gegner** (A277). Viele Raidwides löst ein nicht anvisierbarer
 Helfer aus, oft mit einer anderen Id als der sichtbare Cast des Bosses (Akhmorning, „Raiding Fundamentals“, 02.10.2026:
 bei Zaubern, deren Wirkung später eintritt oder weiterläuft, sind „often invisible, untargetable entities responsible“;
-ein Debuff auf dem Boss wie Reflexion mindert deren Schaden „usually“ nicht — Folge für die Gegner-Debuffs in Konzept
-08). Ebenso wirkt ein Boss außerhalb des Felds seine Raidwides nicht anvisierbar. Die Flächenerkennung liest deshalb
+ein Debuff auf dem Boss wie Reflexion mindert deren Schaden „usually“ nicht — Folge für die Gegner-Debuffs in Konzept 08, „Gegner-Debuffs am Tankbuster und am Raidwide“). Ebenso wirkt ein Boss außerhalb des Felds seine Raidwides nicht anvisierbar. Die Flächenerkennung liest deshalb
 neben der Gegnerliste jede nicht anvisierbare Figur der Gegnerseite – Kämpfer (`BattleNpcSubKind.Combatant`), Teil eines
 Gegners (`BNpcPart`), Helfer (Unterart 11, in FFXIVClientStructs ohne Namen, bei BossModReborn `Helper`) oder ohne
 Unterart, und kein Gruppenmitglied (`ObjectHelper.IsEnemySideFigure`, A327, A334) –, solange sie eine Aktion der
@@ -665,8 +664,8 @@ Erhoben am Code (16.12.2026): `AreaCastIsWorthMitigating` sitzt in `IsHostileCas
 | `StateUpdater` → `AutoStatus.DefenseArea` (hinter `UseAoeDefense`, über `IsHostileCastingAOEForMyDefense`) | das Urteil | die gemeinte: keine Gruppenminderung auf eine Bagatelle |
 | Ley Lines, jede Schwarzmagier-Rotation (`ModifyLeyLinesPvE`, A386) | `AreaHitAnnounced` | keine: Der Kreis wartet auf jeden angekündigten Flächenangriff, weil der Spieler für ihn den Kreis verlassen kann, gleich wie hart er trifft |
 | Flamethrower, Maschinist (`FlamethrowerFits`, A380) | `AreaHitAnnounced` | keine: Der Kanal von 10 s beginnt nicht, solange ein Flächenangriff angekündigt ist, gleich wie hart er trifft |
-| Heilung vor dem angekündigten Treffer (Konzept 08) | `IsHostileCastingAreaUnrated` oder `IsHostileCastingLargeArea` | keine: Sie urteilt an ihrer eigenen Linie |
-| Heilzielwahl, Gefährdungsklasse 3 (Konzept 07) | `AreaHitAnnounced` | keine: Sie ordnet nach Punkten, gleich wie groß der Treffer ist |
+| Heilung vor dem angekündigten Treffer (Konzept 08, „Heilung vor dem angekündigten Treffer“) | `IsHostileCastingAreaUnrated` oder `IsHostileCastingLargeArea` | keine: Sie urteilt an ihrer eigenen Linie |
+| Heilzielwahl, Gefährdungsklasse 3 (Konzept 07, „Gefährdungsklassen statt einer Kette von Kurzschlüssen“) | `AreaHitAnnounced` | keine: Sie ordnet nach Punkten, gleich wie groß der Treffer ist |
 | die teuerste Einzelheilung jedes Heilers im letzten Ausweg (Benediction, Excogitation, Taurochole, letzte Ladung Essential Dignity) | ihre eigene, mitgliedsgenaue Messung (`DataCenter.LastResortDeficit`, A1040; Konzept 07, „Der letzte Ausweg“) | keine |
 | Diagnosezeile der Gruppe, Feld `IsHostileCastingAOE` | das Urteil | keine, Anzeige |
 | Listenverwaltung, Spalte je Aktion | das Urteil | keine, Anzeige |
@@ -1425,7 +1424,7 @@ gesicherten Weg wie die Flächentabelle.
   `TankbusterReading.AimedOnly`, solange kein Treffer der Serie unter Liste oder Marker kam. Ein Treffer, der mehr als
   ein Ziel erreicht – auch in einer anderen Allianzgruppe –, ist ein Cleave oder Raidwide und wird so nicht gelernt.
   - *Wer ihn liest:* nur der Tankbuster-Plan, für einen Cast auf den Spieler, und er hält für ihn nichts weiter zurück
-    (Konzept 09). Für die Leser, die die Abwehr öffnen oder Hilfe rufen (`IsLearned`: `IsKnownTankbusterCastAt`,
+    (Konzept 09, „Gemessener Tankbuster: das geringste Mittel“). Für die Leser, die die Abwehr öffnen oder Hilfe rufen (`IsLearned`: `IsKnownTankbusterCastAt`,
     `AimedTankbusterLeaves`, Helfererkennung), ist er kein bekannter Tankbuster: Im Pull ist er jeder Trash-Zauber auf
     den Tank: Mit ihm höbe jeder nicht unterbrechbare Trash-Zauber über einen GCD auf den Tank die Pull-Rückhaltung auf
     (A395), und die großen Minderungen fielen nach der Staffel, ohne dass der Verlauf sie brauchte. Der Tankwechsel
@@ -1508,7 +1507,7 @@ Heilern und anderen Tanks aus, wo der Wert unter einem großen Schild liegt und 
 **Nach oben ausgeschlossen:** ein Treffer eines gestärkten Angreifers. Trägt er `DamageUp`, `PhysicalDamageUp` oder
 `MagicDamageUp` (Bezeichner aus dem Statusblatt, `StatusHelper.IsDamageUp`), wird nichts gespeichert, und das
 Protokoll schreibt „not stored, the attacker carried a damage-up status". Ein solcher Wert stufte die Aktion zu hoch
-ein, und auf ihm zöge die Regel aus Konzept 09 eine Unverwundbarkeit. Stärkungen unter anderem Namen bleiben
+ein, und auf ihm zöge die Regel aus Konzept 09, „Gemessener Tankbuster: das geringste Mittel“, eine Unverwundbarkeit. Stärkungen unter anderem Namen bleiben
 unerkannt.
 
 **Ebenso nach oben ausgeschlossen:** ein Tankbuster auf einen Nicht-Tank (A312, Punkt *Welche Treffer* unter
@@ -1518,7 +1517,7 @@ nicht als solcher erkennbar und bleibt; in seinen Protokollen vom 13. bis 17.10.
 
 ### Wofür
 
-- **Tankwechsel (Konzept 09):** „eine Wiederholung bringt dich um" rechnet mit dem Höheren aus dem härtesten
+- **Tankwechsel** (Konzept 09, „Tankwechsel nach einem Tankbuster: Geteiltes Leid auf den anderen Tank“)**:** „eine Wiederholung bringt dich um" rechnet mit dem Höheren aus dem härtesten
   Treffer dieses Kampfes auf dich und der Vorhersage der Tabelle: ungeminderter Wert mal der Minderung, die jetzt
   auf dir und auf dem Boss liegt. Gleiches gilt für die Prüfung, ob der Empfänger selbst in Gefahr ist. Damit
   greift der Tankwechsel schon beim ersten Tankbuster eines späteren Abends und mit Messungen vom Co-Tank.
@@ -1623,7 +1622,7 @@ synchronisierten Lauf – wie viel, hängt vom Abstand der Stufen ab und ist nic
 noch unbewertete Aktion zu klein, und im nächsten synchronisierten Lauf sparte die Größenregel die Minderung oder der
 Plan das Bündel. Deshalb legt keiner der drei Speicher, die eine Größe lernen, eine solche Messung ab (A452, A466;
 `DataCenter.OutOfContentSync`): Tankbuster-Tabelle („not stored, above the level the content syncs to"), Flächentabelle
-samt der Bewertung mit 0 (A366) und der DoT-Speicher (Konzept 08). Ein Inhalt ohne Synchronisationsstufe – die offene
+samt der Bewertung mit 0 (A366) und der DoT-Speicher (Konzept 08, „Schaden über Zeit: HoT gegen DoT“). Ein Inhalt ohne Synchronisationsstufe – die offene
 Welt – gilt als synchron. Ebenso die Tiefen Gewölbe: Ihre `ContentFinderCondition` führt keine Synchronisationsstufe
 (`ClassJobLevelSync` 0 für Palast der Toten, Himmelssäule, Eureka Orthos und Pilgers Pfad, xivapi 06.11.2026), also
 lernt RSR dort, etwa die Tankbuster-Serie von Valfodr aus Pilgers Pfad (Absatz
@@ -1731,8 +1730,7 @@ fällt nach dem Bauen sonst nicht mehr auf.
 
 **Er schließt die Lücke vor dem ersten Treffer, wo der Treffer angekündigt und gemessen ist.** Ein angekündigter Cast
 mit bekanntem Anteil **ist** die Vorausschau auf den ersten Treffer; eine Hochrechnung aus Statussätzen – eine gepflegte
-Tabelle mit genau der Alterung, die dieses Projekt sonst vermeidet – braucht es dafür nicht (Konzept 08 führt sie als
-nicht nötig, A340). Ein unangekündigter Trash-Auftakt bleibt blind (Konzept 08, Frage
+Tabelle mit genau der Alterung, die dieses Projekt sonst vermeidet – braucht es dafür nicht (Konzept 08, „Antwort“, führt sie als nicht nötig, A340). Ein unangekündigter Trash-Auftakt bleibt blind (Konzept 08, „Was ein Baustein mehrfach trägt“, Frage
 „Wie steht es vor dem ersten Treffer eines Pulls?“). Für Tankbuster trägt dasselbe die Tankbuster-Tabelle (Abschnitt
 „Die Tankbuster-Tabelle“).
 
@@ -2616,7 +2614,7 @@ Konstruktion: zwei Felder je Eintrag, und eine Aktion mehrerer Wirkender zeigt d
 | Tankbuster markers | `TankbusterMarkerWithoutHit` mit Spielversion, `TankbusterMarkerHits` | Gebiet, Pfad, Sperre „kein Tankbuster" mit Zustand, Treffer nach dem Marker (Aktion, Verzug) |
 
 Weitere Reiter stehen in den Konzepten ihrer Speicher: „Aimed hits on non-tanks“ (`AimedHitPotential`, Abschnitt „Die
-Tankbuster-Tabelle“), „Dangerous areas“ (`DangerousAreas`, Konzept 01), „Crucible fights“, „Crucible campsites“ und
+Tankbuster-Tabelle“), „Dangerous areas“ (`DangerousAreas`, Konzept 01, „BST“), „Crucible fights“, „Crucible campsites“ und
 „Crucible familiars“ (Konzept 21).
 
 **Zustand** heißt in den Reitern mit Revision: „confirmed in this game version" (eine saubere Messung der laufenden
@@ -2811,14 +2809,14 @@ Tabelle; die festen Listen von Upstream mit eingebautem Inhalt und die Einstellu
 
 | Speicher | Leser, Richtung | Bauart | Ein veralteter Wert im Kampf |
 |---|---|---|---|
-| `HarmfulEnemyCasts` (Konzept 08, A995) | Stoppen eines Wirkens, schützend | Merkmale je Aktion, nur steigend | Ein Wirken, dessen Status ein Patch entfernte, wird bei jedem Cast gestoppt (Schlaf, Unterbrechen); gelingt das, sperrt `SleepOutcomes` nichts – der Preis kehrt bei jedem Cast wieder. |
+| `HarmfulEnemyCasts` (Konzept 08, „Andere schädliche Wirkungen“; A995) | Stoppen eines Wirkens, schützend | Merkmale je Aktion, nur steigend | Ein Wirken, dessen Status ein Patch entfernte, wird bei jedem Cast gestoppt (Schlaf, Unterbrechen); gelingt das, sperrt `SleepOutcomes` nichts – der Preis kehrt bei jedem Cast wieder. |
 | `InterruptibleCasterKinds` (Konzept 21, K4) | Kader, Hörner und Unterbrechen im Crucible, schützend | Zählung je Gegnerart, gelesen als „vorhanden“ | Ein Unterbrecher auf einem Platz des Kaders, den sonst ein anderer Begleiter hätte. Ohne Widerlegung (Konzept 21, „K4 – Unterbrechen“). |
-| `CrucibleFightLoads`, `CrucibleFightNet`, `CrucibleFamiliarLoss` und je `…ByRank` (Konzept 21, A661, A706, A710, A729) | Laden, Laden im Lager, Kadergröße, schützend | Höchstwert je Kampf; die Rangdateien halten Höchstwert und Zahl der Läufe im selben Wörterbuch | Mehr Heilung und mehr Begleiter als nötig – Zeit und Taler, kein Schutz weniger. |
-| `CrucibleFamiliarHits`, `…ByRank`, `CrucibleSpoilsYield` (Konzept 21, A711, A1009) | Kaderwahl, Plätze über das Brett | Summen und Häufigkeiten über alle Läufe | Nach einem Patch verwässert: Die neue Version gewinnt mit jeder Messung Gewicht. |
+| `CrucibleFightLoads`, `CrucibleFightNet`, `CrucibleFamiliarLoss` und je `…ByRank` (Konzept 21, „K10 – Zwischen den Kämpfen (Campsite, Laden, Weg, Rauchbombe)“; A661, A706, A710, A729) | Laden, Laden im Lager, Kadergröße, schützend | Höchstwert je Kampf; die Rangdateien halten Höchstwert und Zahl der Läufe im selben Wörterbuch | Mehr Heilung und mehr Begleiter als nötig – Zeit und Taler, kein Schutz weniger. |
+| `CrucibleFamiliarHits`, `…ByRank`, `CrucibleSpoilsYield` (Konzept 21, „Gelernte Werte und der Rang der Begleiter“, „Plätze über das Brett“; A711, A1009) | Kaderwahl, Plätze über das Brett | Summen und Häufigkeiten über alle Läufe | Nach einem Patch verwässert: Die neue Version gewinnt mit jeder Messung Gewicht. |
 | `CrucibleHpPoints`, `CrucibleCampPools` | Punkte, Lager | letzte Messung überschreibt | Die erste Messung der neuen Version ersetzt den Wert. |
-| `CrucibleFamiliarRuns` (Konzept 21, Z29, A1062) | Kadergröße unter Score (Chance je Lauf) und Safe win (gemessene Größe); Score nimmt Risiko, Safe win schützend | Ring der letzten fünf Läufe je Brett, der neue ersetzt den ältesten; die Datei behält beim Zusammenführen den Stand im Speicher | Nach einem Patch zählen Läufe der alten Version mit, bis fünf neue sie verdrängt haben; ein verlorener Lauf in kleiner Größe schaltet die Wiedergaben dieser Größe sofort ab, ein Sturz senkt ihre Punkte. Keine Schicht nötig: Der Ring altert selbst. |
+| `CrucibleFamiliarRuns` (Konzept 21, „K7 – Kader vor dem Brett“; Z29, A1062) | Kadergröße unter Score (Chance je Lauf) und Safe win (gemessene Größe); Score nimmt Risiko, Safe win schützend | Ring der letzten fünf Läufe je Brett, der neue ersetzt den ältesten; die Datei behält beim Zusammenführen den Stand im Speicher | Nach einem Patch zählen Läufe der alten Version mit, bis fünf neue sie verdrängt haben; ein verlorener Lauf in kleiner Größe schaltet die Wiedergaben dieser Größe sofort ab, ein Sturz senkt ihre Punkte. Keine Schicht nötig: Der Ring altert selbst. |
 | `CrucibleFamiliarRank` | Rangstufe des Laufs | Fortschritt seiner Begleiter | Keine Spieldaten: Ränge ändert kein Patch. |
-| `DangerousAreas` (Konzept 01, A638) | ein heilender Begleiter mehr ab dem ersten Pull, schützend | höchste Stufe der Gefahr je Gebiet | Ein Begleiter, der heilt oder schützt, wo keiner nötig wäre, bis du das Gebiet überstufst. |
+| `DangerousAreas` (Konzept 01, „BST“; A638) | ein heilender Begleiter mehr ab dem ersten Pull, schützend | höchste Stufe der Gefahr je Gebiet | Ein Begleiter, der heilt oder schützt, wo keiner nötig wäre, bis du das Gebiet überstufst. |
 | `NorthHornWeaknessRecords`, `SouthHornWeaknessRecords`, `RotationSolverRecord` | nur Diagnosefenster und Zähler | – | Kein Leser im Kampf. |
 
 **Gilt** (A1049, A1050): je Bauart wie unter „Entscheidung je Bauart“; gelöscht wird nichts.

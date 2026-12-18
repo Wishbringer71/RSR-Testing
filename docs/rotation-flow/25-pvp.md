@@ -91,7 +91,7 @@ jede, die ein Konzept nennt. Die Bestandsaufnahme umfasst Fork, Upstream und all
    - Gegner mit Stacheln (Konzept 03, „Gegner mit Stacheln“): Nebula der Revolverklinge (3051) trifft in PvP jeden
      Angreifer mit 4.000 Potenz je Angriff (Fated Circle, Aktionsblatt 41511: „Counter Potency: 4,000“, 8 s). RSR meidet
      sie wie jeden Gegner mit Stacheln.
-     *Offen, mit Preis* (TODO, „PvP: Nebula auch vor einem sicheren Kill gemieden“): Konzept 03 verwirft eine Abwägung,
+     *Offen, mit Preis* (TODO, „PvP: Nebula auch vor einem sicheren Kill gemieden“): Konzept 03, „Gegner mit Stacheln“, verwirft eine Abwägung,
      weil kein Blatt den Betrag je Schlag nennt; in PvP nennt ihn das Blatt, und 1 Potenz ist 1 LP. Steht die
      Revolverklinge vor einer Hinrichtung (Seiton Tenchu unter 50 % LP, Zantetsuken mit Kuzushi, Marksman's Spite) oder
      ist sie der einzige Gegner in Reichweite, verzichtet RSR 8 s auf sie. Konstruktion: Gemieden wird sie, außer eine

@@ -52,7 +52,7 @@ stehender Barriere und die Minderungen anderer Jobs auf dem Träger – die Stuf
 
 Den Gruppenpull erkennt jede Seite an der Gegnerzahl ihrer eigenen Regel, statt an einer zweiten Zahl daneben: der
 Dunkelritter an `BlackestNightMinHostiles` (ab Werk 4) Gegnern in seiner Reichweite, der Weißmagier an der Gegnerzahl
-seiner Sanctus-Regeln (Konzept 08). Unberührt von der Sperre bleibt Abtausch gegen Rückstoß: Von einer Plattform
+seiner Sanctus-Regeln (Konzept 08, „Die Aussetzregeln des Sanctus (Weißmagier)“). Unberührt von der Sperre bleibt Abtausch gegen Rückstoß: Von einer Plattform
 geworfen zu werden ist keine Schadensfrage. Abtausch für seinen Slow folgt der Regel aller Tanks (Konzept 02,
 „Tanks (PLD · WAR · DRK · GNB)“, „Identisch in allen vier“, Punkt 6): Er unterbleibt, solange BossModReborn einen
 Rückstoß ankündigt, den er abfangen soll; beim Dunkelritter ist der Pull dieser Regel seine Barrierenzahl
@@ -68,9 +68,9 @@ Konzept, dem Beleg und dem Weg, auf dem eine Sitzung sie bestätigt oder widerle
 |---|---|---|---|---|---|
 | V1 | Steht die Barriere im Gruppenpull, keine Schadensminderung (seine Vorgabe) | solange The Blackest Night im Gruppenpull auf dem Dunkelritter steht, fallen Reflexion und Abtausch für seinen Slow nicht; Oblation auf sich, Dark Mind und Dark Missionary ebenso nicht (offen, TODO, „The Blackest Night im Pull: Sperre für jede Minderung, offene Lagen“); große Minderung und Schutzwall nach der Regel des Überlebens; die Schranke bei Gefährdungsklasse 1 hebt die Sperre auf | „Umfang der Sperre“ | Wirktext 7393: Dark Arts nur bei vollständigem Verbrauch | „broke (Dark Arts)“ gegen ausgelaufene Barrieren, je Zeile mit Strom und Gegnerzahl |
 | V2 | Im Wall-to-Wall allein und erst ab mehr als drei Gegnern (seine Klarstellung, 10.09.2026) | der Pull-Zweig verlangt `BlackestNightMinHostiles` (ab Werk 4) Gegner und keine große Minderung | „Die sechs Bedingungen des Pull-Zweigs“ | A47 | Gegnerzahl in der Zeile je Barriere |
-| V3 | Beim Tankbuster ist alles richtig (dieselbe Klarstellung) | beim Tankbuster gilt keine der sechs Bedingungen; einen gemessenen entscheidet der Plan des geringsten Mittels | „Sachstand“ | Konzept 09, „Gemessener Tankbuster: das geringste Mittel“ | Plan-Zeilen nach Konzept 09 |
+| V3 | Beim Tankbuster ist alles richtig (dieselbe Klarstellung) | beim Tankbuster gilt keine der sechs Bedingungen; einen gemessenen entscheidet der Plan des geringsten Mittels | „Sachstand“ | Konzept 09, „Gemessener Tankbuster: das geringste Mittel“ | Plan-Zeilen nach Konzept 09, „Gemessener Tankbuster: das geringste Mittel“ |
 | V4 | Beim Weißmagier keine Betäubung durch Sanctus, solange die Barriere steht (seine Vorgabe) | Sanctus wartet, solange ein Tank im Gruppenpull The Blackest Night trägt, die Barriere die Wirkzeit überdauert und ein Gegner im Wirkbereich weder betäubt noch immun ist | „Die Gegenrichtung: der Weißmagier hält Sanctus zurück“ | Wirktexte 139 und 25860 | keiner |
-| V5 | Heilung vor Minderung (seine Vorgabe für alle Jobs, Konzept 08) | unter der Barriere fällt keine Minderung, die den Strom drosselt; die Heilung bleibt frei | „Vorgabe des Auftraggebers“ | Wirktext 7393 | keiner |
+| V5 | Heilung vor Minderung (seine Vorgabe für alle Jobs, Konzept 08, „Antwort“) | unter der Barriere fällt keine Minderung, die den Strom drosselt; die Heilung bleibt frei | „Vorgabe des Auftraggebers“ | Wirktext 7393 | keiner |
 | V6 | Ein Einstellungstext bindet (A157) | der Party-Zweig greift nur mit `BlackLantern` | „Warum Party-Zweig und Selbstschutz eigene Bedingungen brauchen“ | Optionstext | keiner |
 | V7 | Sicherheit vor Schaden, gewichtet mit der Wahrscheinlichkeit (Spielweise) | ein Mitglied unter Temporärer Unverwundbarkeit zählt im Party-Zweig wie jedes andere | „Der Party-Zweig und der Wiederbelebte“ | Mitschnitt vom 09.12.2026: 49 Fenster, Median 21 % | ACT, Zeile 26 (Vorhersage dort) |
 | V8 | Der im Kampf sinnvollere Wert als Voreinstellung (seine Regel, 29.09.2026) | `BlackestNightUsage` ab Werk `TankbusterHeavyPullOrLowHealth`; `HoldHolyForBlackestNight` ab Werk an | „Sachstand“; „Die Gegenrichtung: der Weißmagier hält Sanctus zurück“ | – | Vergleich mit `WheneverDefensesOpen` über die Zeilen je Barriere (TODO, „The Blackest Night im Pull: Sperre für jede Minderung, offene Lagen“) |
@@ -221,7 +221,7 @@ der maximalen Gesundheit — die Bedingung `b · (1 − m) ≥ 25 %` erfüllt:
 | Shadow Wall + Rampart | 44 % | 44,6 % |
 
 Ob ein Tankbuster darüber liegt, sagt für jeden gemessenen die Tankbuster-Tabelle mit seinem Anteil an der
-Maximalgesundheit (Konzept 13); für Raids und Prüfungen hoher Stufe nennt The Balance den Bruch „almost impossible“
+Maximalgesundheit (Konzept 13, „Die Tankbuster-Tabelle“); für Raids und Prüfungen hoher Stufe nennt The Balance den Bruch „almost impossible“
 („Referenzen“). Für einen ungemessenen Treffer in anderem Inhalt bleibt es eine Annahme. Belegt ist die Struktur: Ein
 einzelnes Paket nimmt die angehobene Schwelle mit. Minderung zu meiden, um den Bruch zu sichern, hieße, Überleben gegen
 ein Edge of Shadow zu tauschen (460 Potenz, Wirktext 16470, xivapi, 16.12.2026). Welche Minderung neben der Barriere
@@ -288,7 +288,7 @@ sie, sperrte jede Oblation die gleich danach fällige Barriere.
 nicht weniger Schaden, sondern gar keiner. Sanctus (Holy), ab Stufe 82 Sanctga (Holy III), hält alles im
 Umkreis von acht Yalm 4 Sekunden lang an (`ActionId.resx` 139, 25860). Der Weißmagier kann das im
 Trash absichtlich aufrechterhalten: `WHM_Reborn.ShouldStretchHolyStun` streckt die Betäubung, solange sie
-den nächsten Sanctus überdauert — **hinter einer Option, ab Werk an** (Konzept 08). Erst wenn
+den nächsten Sanctus überdauert — **hinter einer Option, ab Werk an** (Konzept 08, „Die Aussetzregeln des Sanctus (Weißmagier)“). Erst wenn
 die Gegner immun sind, läuft der Strom wieder; das zeigt das Spiel nicht als Status, `StunWatch` liest es aus
 dem Kampf (A272).
 
@@ -336,7 +336,7 @@ keinen eigenen Zähler. Immun heißt, was der Kampf zeigt (`StunWatch`, A272): D
 nach jeder Anwendung nicht als Status.
 
 **Durchgerechnet** (GCD 2,5 s; die abnehmende Betäubungsdauer 4 s, 2 s, 1 s, dann Immunität: Die Halbierung
-bestätigt The Balance, die 45 s Immunität nennt es nicht, Konzept 08):
+bestätigt The Balance, die 45 s Immunität nennt es nicht, Konzept 08, „Die Aussetzregeln des Sanctus (Weißmagier)“):
 
 | Lage | Lücke zwischen zwei Betäubungen | Getragen durch |
 |---|---|---|
@@ -369,7 +369,7 @@ ihre Betäubung wie jede andere am Status. Ein NPC steht zudem nur mit „Heal a
 gelesen am 16.12.2026): große Minderung und Rampart für einen vorhergesagten Tankbuster (A241, A243) · Oblation ·
 Abtausch im Pull · The Blackest Night · Dark Mind · Shadowed Vigil/Shadow Wall · Rampart · Reprisal · The Blackest Night
 auf das Ziel eines Tankbusters („Use The Blackest Night on another party member a tankbuster is aimed at", ab Werk an;
-Konzept 09, A373); Reprisal steht auch im Flächenpfad. Ohne eigene Bedingung fiele die Barriere vor Reflexion, sobald
+Konzept 09, „Hilfe für das Ziel eines Tankbusters“, A373); Reprisal steht auch im Flächenpfad. Ohne eigene Bedingung fiele die Barriere vor Reflexion, sobald
 beide bereit sind, und Reflexion erst nach ihrem Bruch oder Ablauf („Umfang der Sperre“ unter
 „Vorgabe des Auftraggebers“). Für einen Pull ist das die verkehrte Rangfolge:
 
@@ -420,7 +420,7 @@ nebeneinander:
 |---|---|---|
 | Das Rudel steht | Reflexion und kurze Minderung fallen sofort, Abtausch für den Slow (Konzept 09, „Die Abwehr im Pull“) | wartet auf Messung und Verlangsamung |
 | 15 s Verlangsamung je Gegner, ab seinem Treffer in den 6 s von Abtausch – auf dem Rudel also bis zu 21 s | der Weißmagier hält Sanctus zurück („Die Gegenrichtung: der Weißmagier hält Sanctus zurück“) | wartet |
-| danach rund 10 s | Sanctus-Kette bis zur Immunität (Betäubung 4, 2, 1 s; Konzept 08) | wartet |
+| danach rund 10 s | Sanctus-Kette bis zur Immunität (Betäubung 4, 2, 1 s; Konzept 08, „Die Aussetzregeln des Sanctus (Weißmagier)“) | wartet |
 | danach | der Strom läuft ungedrosselt | fällt, sobald 7 s Strom 25 % erreichen |
 
 Ohne Weißmagier entfällt die dritte Zeile, ohne Abtausch die zweite; ohne beide fällt die Barriere, sobald die
@@ -443,7 +443,7 @@ Einzeltreffer bricht sie ohnehin.
 **Eine dritte Bedingung steht daneben und misst breiter.** `ShouldHoldHolyWhilePackSlowed` hält Sanctus zurück, solange
 mehr als die Hälfte der Gegner im Wirkradius verlangsamt ist und mindestens `HoldHolyMinSlowedHostiles` (ab Werk 3) den
 Slow tragen — gleich durch wen, nicht nur durch die Barriere (Konzept 08,
-„Die Aussetzbedingung ist ein Anteil, mit Schranke“). Sie ist der dritte Zeitpunkt der Regel aus Konzept 08 und der
+„Die Aussetzbedingung ist ein Anteil, mit Schranke“). Sie ist der dritte Zeitpunkt der Regel aus Konzept 08, „Die Aussetzregeln des Sanctus (Weißmagier)“, und der
 Grund, warum die Verlangsamung hier in beide Richtungen wirkt: Sie hält die Barriere des Dunkelritters zurück
 (`PackSlowed`) **und** den Sanctus des Weißmagiers. Wie die beiden Nachbarbedingungen (`StretchHolyStun`,
 `HoldHolyForBlackestNight`) steht sie ab Werk an; bei ihr kommt hinzu, dass Anteil und Mindestzahl seine Angabe sind und
@@ -597,7 +597,7 @@ The Balance: Dark Knight Basic Guide, „Last Updated: 14 Aug, 2026“, „Patch
   („Opener und gespeicherte Stufen“). Beides steht im TODO („The Blackest Night im Pull: Sperre für jede Minderung,
   offene Lagen“).
 - *The Balance zu Living Dead:* „an inexperienced healer may heal too much during Living Dead, preventing Walking
-  Dead from activating" — dieselbe Lage, die die Living-Dead-Rückhaltung der Heiler regelt (Konzept 09).
+  Dead from activating" — dieselbe Lage, die die Living-Dead-Rückhaltung der Heiler regelt (Konzept 09, „Die Living-Dead-Rückhaltung“).
 - *WrathCombo* (Commit e34e8b8, 02.12.2026, gelesen 18.12.2026; Werkzeugquelle, `DRK_ActionLogic.cs`): Außerhalb eines
   Bosskampfs legt es The Blackest Night als erste Abwehr, sobald sie bereit ist, ohne Mindestzahl an Gegnern, nicht in
   den ersten 15 s des Kampfs in Bewegung und nicht, solange schon eine Barriere aus The Blackest Night auf dem

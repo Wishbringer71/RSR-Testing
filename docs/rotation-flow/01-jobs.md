@@ -284,13 +284,13 @@ Hält der Tank die Aggro, hat er die Heilpriorität.
   gerade wiederbelebt, ohne Haltung, oder ein Mitglied ist im Wall-to-Wall vorausgelaufen). Dann gilt die Liste, und
   Kardion (170 Potenz je Schadenszauber des Weisen) heilt den Tank, der nichts nimmt, während das Mitglied mit der Aggro
   von den Heilschwellen allein lebt. Seine Vorgabe trifft diese Lage ebenso („Hält der Heiler die Aggro, muss der Heiler
-  überleben“, Konzept 07). Eine Regel dafür ist neue Mechanik: TODO, „Weiser: Kardion bei Aggro auf einem Nicht-Tank“.
+  überleben“, Konzept 07, „Vorgabe des Auftraggebers“). Eine Regel dafür ist neue Mechanik: TODO, „Weiser: Kardion bei Aggro auf einem Nicht-Tank“.
 - *Im Kampf:* Zwei Tanks, der Paladin hält den Boss, der Krieger übernimmt nach dem ersten Tankbuster: Kardion wechselt
   einen GCD nach der Übernahme auf den Krieger. Nach der Liste allein heilte es weiter den Paladin, der nun nichts mehr
   nimmt, und der Krieger lebte von den Heilschwellen allein.
 - *Gegenthese 1:* Ein Tankbuster auf den Nebentank zieht Kardion nicht mit – der Boss zielt dabei weiter auf den, der
   die Aggro hält. Nicht widerlegt, Preis benannt: Kardions Heilung fehlt dem Nebentank für diesen einen Treffer; die
-  Abwehr des Tankbusters (Konzept 09) und die Heilschwellen tragen ihn.
+  Abwehr des Tankbusters (Konzept 09, „Gemessener Tankbuster: das geringste Mittel“) und die Heilschwellen tragen ihn.
 - *Gegenthese 2:* Ein Wechsel hin und her bei jedem kurzen Zielwechsel des Bosses. Widerlegt: Der neue Tank muss die
   Aggro einen GCD lang halten, und Kardia hat 5 s Wiederverwendung; ein Wechsel kostet nur einen Weave-Platz.
 - *Gegenthese 3:* Ein Mitspieler-Weiser legt sein Kardion auf denselben Tank. Unverändert: Ein Tank mit fremdem
@@ -1377,7 +1377,7 @@ Upstream, d566eda86).
   Ruby's Glimmer, kostet keinen GCD und trifft mit Potenz 700 das Ziel und Gegner um es (Wirktexte, xivapi v2
   ActionTransient 25801 und 36991, 18.12.2026). Als einziger Beschwörer liegt Searing Light vor Solar Bahamut, Searing
   Flash fällt in der Demi, und die Regel greift nicht. Mit weiteren Beschwörern fällt Searing Light auch in einen
-  Titan- oder Ifrit-Block (Konzept 12); die nächste Demi liegt dann weiter weg, als Ruby's Glimmer hält, und ohne die
+  Titan- oder Ifrit-Block (Konzept 12, „Mehrere Beschwörer: das Zündfenster“); die nächste Demi liegt dann weiter weg, als Ruby's Glimmer hält, und ohne die
   Regel verfiele die Aktion.
 - *Im Kampf:* Im letzten Fenster vor Ablauf verdrängt Searing Flash nichts, was später noch ginge. Trifft es mit dem
   Verfallsfenster von Lux Solaris zusammen, geht es vor, weil sein Status bis zum nächsten Fenster endet und Lux noch
@@ -1408,8 +1408,7 @@ Upstream, d566eda86).
 Die Necrotize der ungeraden Minute warten auf das Zwei-Minuten-Fenster (`SMN_Reborn.AttackAbility`, A375). The Balance:
 „Necrotize from your odd minute Energy Drain … should be saved for 2-minute buff windows as long as they are used before the next Energy Drain."
 Energy Drain kehrt zur selben Zeit zurück wie Solar Bahamut: in der ungeraden Minute gewirkt, nach 60 s wieder bereit,
-während der Demi-Takt 60 s beträgt. Gäbe RSR den Aetherflow allein nach dem Schutz gegen das Überlaufen aus (Konzept
-16), fielen die beiden Necrotize jedes Mal wenige Sekunden vor Searing Light und dem Fenster der Gruppe.
+während der Demi-Takt 60 s beträgt. Gäbe RSR den Aetherflow allein nach dem Schutz gegen das Überlaufen aus (Konzept 16, „Beschwörer, Weißmagier, Krieger, Maschinist: Regel für Regel“), fielen die beiden Necrotize jedes Mal wenige Sekunden vor Searing Light und dem Fenster der Gruppe.
 - *Die Regel:* Sind die Burst-Beschwörung (Solar Bahamut, darunter Bahamut) und Searing Light spätestens mit Energy
   Drain wieder bereit und ist die nächste große Beschwörung die des Bursts, wartet der Aetherflow; im Fenster gibt ihn
   der bestehende Zweig aus, und Energy Drain, das einen leeren Aetherflow verlangt (`ActionCheck`), folgt nach den
@@ -1423,7 +1422,7 @@ während der Demi-Takt 60 s beträgt. Gäbe RSR den Aetherflow allein nach dem S
   ist eine Annahme über sie, kein tragender Grund. Gebaut, weil es aus Spieldaten folgt. Preis: die einmalige
   Verschiebung von Energy Drain und höchstens ein GCD Warten, wo das Fenster ausbleibt (*Das Warten endet*).
 - *Nicht gewartet* wird, wenn der Burst automatisch aus ist, die nächste große Beschwörung nicht die des Bursts ist (ein
-  anderer Beschwörer hält sie, Konzept 12) oder eine der beiden später zurückkommt als Energy Drain. Stirbt das Ziel,
+  anderer Beschwörer hält sie, Konzept 12, „Mehrere Beschwörer: das Zündfenster“) oder eine der beiden später zurückkommt als Energy Drain. Stirbt das Ziel,
   gehen die Ladungen ohne Warten.
 - *Optionen* (A375): die Nullvariante – der Überlaufschutz allein, die Necrotize fallen vor dem Fenster; immer auf das
   Fenster warten – verschiebt Energy Drain unbegrenzt, etwa über eine Pause; das bedingte Warten, gewählt. Der
@@ -1484,7 +1483,7 @@ Primal- oder Demi-Beschwörung. Bei ihm (26.10.2026, Dungeons) verfiel Slipstrea
   sobald er steht: Das Attunement endet mit dem letzten Ritus (geschlossen aus seinem Mitschnitt – Ruin IV fiel 8 s nach
   der Ifrit-Beschwörung, also lange vor dem Ende der 30 s, die der Wirktext nennt).
 - *Upstreams Schalter „Do not summon a new primal while attuned or holding Ifrit's/Garuda's Favor"* (444388102) *ist im
-  Fork entfernt* (A500, nach seinem Maßstab, Konzept 18: die Entscheidung im Spiel ohne ihn hat keinen Nachteil). Die
+  Fork entfernt* (A500, nach seinem Maßstab, Konzept 18, „Maßstab“: die Entscheidung im Spiel ohne ihn hat keinen Nachteil). Die
   Folgeaktionen stehen in der GCD-Folge vor der nächsten Beschwörung (`UsePrimalFollowUps` vor `SummonPrimals`); der
   Schalter wirkte nur, wo Bewegung oder die Reichweite eine Folgeaktion zurückhält, und ließ den Beschwörer dann warten.
   Gerechnet in `smn_phase_potency.py` (Frage 3): mit Ifrits Gunst und dem Ziel jenseits der Zyklon-Reichweite 1560
@@ -1540,7 +1539,7 @@ Primal- oder Demi-Beschwörung. Bei ihm (26.10.2026, Dungeons) verfiel Slipstrea
   Kraft.
 - *Die Tinktur* steht im Fork in `GeneralAbility`, wie in jeder anderen Rotation, nach den Heil- und Abwehrdurchläufen
   und nach Radiant Aegis vor einem Raidwide (A497), unter dem eigenen Searing Light, sobald sie nutzbar und vorhanden
-  ist (seine Vorgabe, A500, Konzept 03). Upstreams „Use potion", „Potion timing" und
+  ist (seine Vorgabe, A500, Konzept 03, „Arzneien: Tinktur, Heiltrank, Äther“). Upstreams „Use potion", „Potion timing" und
   „Only use potion during a big summon" (444388102) sind entfernt: In welchen Inhalten, entscheidet „Tincture usage";
   warum die übrigen fielen, steht in Konzept 18, „Beschwörer: Upstreams Optionen (444388102) nach dem Nachteil“.
 
@@ -3035,7 +3034,7 @@ Beastmaster noch, nicht alle Fähigkeiten stehen am Anfang zur Verfügung.
 - *Borrow nach Familie:* Beastkin – Beastskin (−25 % physischer Schaden, +5 % kritisch, 30 s); Vilekin – Vileskin (Block
   100 %, kein Rückstoß); Cloudkin – Cloud Skim (Bewegung in die Richtung, die der Spieler wählt, +5 % Ausweichen 60 s; RSR
   drückt ihn nie, weil er ihn aus seiner Stellung holt – CLAUDE.md, „Spielweise“ –, und 5 % Ausweichen tragen keinen
-  Druck; drückt er ihn selbst, prüft Konzept 03 den Landeort; A940); Seedkin – Seedsower (Gegner −10 % Schaden, Gift); Wavekin –
+  Druck; drückt er ihn selbst, prüft Konzept 03, „Bewegungsaktionen: Landepunkt, Bewegungstyp, Zielwahl“, den Landeort; A940); Seedkin – Seedsower (Gegner −10 % Schaden, Gift); Wavekin –
   Quelling Wave (350, TP); Scalekin – Scaleskin (Barriere 8 % gegen Magie); Soulkin – Soul Crush (300; beim Unterbrechen 1.000 und 100 TP);
   Ashkin – Scouring Ash (reinigt, heilt 10 %).
 
@@ -3605,7 +3604,7 @@ situation" ordnet die bereiten Hörner nach Lage.
   „beastmaster state": Begleiter der drei Hörner, wie RSR sie liest; das Horn draußen; die Optionen
   „Choose the battlehorn by the situation" und „Capture familiars you do not have yet"; ob Anfreunden eingeschaltet ist;
   ob das Spiel die Liste der Begleiter geladen hat; Stand des Katalogs; ob die Zielart nach Gefahr gilt, weil neben ihm
-  kein Tank und kein Heiler lebt (Konzept 03, A525). Anlass: Am 02.11.2026 rief RSR in einer Stunde mit allen Regeln
+  kein Tank und kein Heiler lebt (Konzept 03, „Zielart ohne Tank und Heiler“, A525). Anlass: Am 02.11.2026 rief RSR in einer Stunde mit allen Regeln
   (b83dc3ce9) 28 Hörner, ohne dass eine Regel eine Zeile schrieb oder den Katalog anlegte. Ob die Hörner leer gelesen
   wurden, eine Option aus war oder Anfreunden gesperrt, sagen die Dateien nicht; die Zeile sagt es beim nächsten Kampf.
 - *Welche Rotation läuft* (A490, für jeden Job): Ebenso möglich ist, dass gar nicht BST_Reborn lief, sondern eine
@@ -3757,7 +3756,7 @@ endet, bevor der GCD frei wird.
     springt der Schildansturm dennoch bis 3 y; steht sie höher, nie weiter als 3 y. Alle anderen Anstürme halten die
     Einstellung. Drückt er ihn selbst, per Vorwärts-Befehl oder im Countdown, gilt keine Grenze. Unter den Gegnern bis
     3 y nimmt RSR den, dessen 6 y die meisten Gegner erreichen: die Mitte der Gruppe. Bei Gleichstand ordnet die Zielart
-    (ohne Tank und Heiler: wenigste LP, Konzept 03). Der Landepunkt wird gegen bekannte Gefahrenflächen geprüft
+    (ohne Tank und Heiler: wenigste LP, Konzept 03, „Zielart ohne Tank und Heiler“). Der Landepunkt wird gegen bekannte Gefahrenflächen geprüft
     (BossModReborn), bei 0 y nicht.
   - *Abweichung, offen:* Mit der Einstellung 0 y engt die Einengung der Sprungziele (Konzept 03,
     „Abstand für Sprungangriffe“) den Schildansturm auf das berührte Ziel ein, statt die Mitte der Gruppe zu wählen; am
