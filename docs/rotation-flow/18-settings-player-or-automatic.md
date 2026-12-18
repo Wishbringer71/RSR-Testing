@@ -29,7 +29,8 @@ sind, die durch routinen und ingame auswertungen besser geregelt werden können.
   Paladin, Rotmagier und Beschwörer den Heilern), außer ein Mitglied steht in der kritischen Klasse
   („Rotationseinstellungen"; A360). Ab Werk aus hat sie unter den Heilern nur der Weise; beim Astrologen ist sie ab Werk
   an, weil „Heal over time against an enemy's damage over time" sie mitliest und sonst neben einem zweiten Heiler nie
-  griffe (seine Präzisierung, 28.10.2026; A433).
+  griffe (seine Präzisierung, 28.10.2026; A433). Der Weise hat keinen GCD-HoT; jene Regel liest den Schalter bei ihm
+  nicht.
 - **Die Heilschwellen bleiben Einstellungen – gegen Messregeln geprüft, keine ersetzt** (seine Frage vom 31.10.2026;
   „Heilung"; A470). Was das Spiel messen lässt, urteilt schon zur Laufzeit; was bleibt, ist sein Puffer gegen
   Schaden ohne Vorwarnung. Jede gemessene Ersatzregel kostet in einer Lage Leben oder erzwingt eine höhere Sicherheit,

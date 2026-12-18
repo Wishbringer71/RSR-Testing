@@ -34765,6 +34765,44 @@ Schritt 2 seines Auftrags vom 16.12.2026 („dann audit pro konzept“): Form, A
 - *Prüfgrad:* statisch am Text; `check_doc_currency.py --strict`, `check_md_tables.py`,
   `check_concept_identifiers.py --strict` und `run_ci_checks.py` grün.
 
+### A1134 · Audit je Konzept, Schritt 2: Konzept 02 (18.12.2026)
+
+Schritt 2 seines Auftrags vom 16.12.2026: Form, Aktualität und Zuständigkeit von `docs/rotation-flow/02-groups.md` ohne
+Code, am Stand 15eb74c5e.
+- *Mechanischer Durchgang* (17.12.2026, 6361f1415, `mech.py` im Notizordner): 30 Archivverweise, 4 Zeilen mit
+  Chronikwort, 2 mit Arbeitsstand, 1 TODO-Verweis. Befund davon 5 („nur noch“, „jetzt“, „bleibt; … entfällt“, zweimal
+  „nicht gebaut“ für eine Entscheidung); „nicht mehr als Ziel“ ist eine Bedingung im Kampf, der TODO-Verweis trifft
+  seinen Eintrag.
+- *Lesender Durchgang* (17.12.2026, ein Hilfsagent über das ganze Konzept gegen G1 bis G12, Bericht T06 im
+  Notizordner): 26 Befunde, 0 hoch, 12 mittel, 14 niedrig; jede Klasse mit mindestens einem Befund.
+- *Eingearbeitet, alle 26:* Kopf mit Leitfrage samt Rollenebene; Verweis der Gefahrenausnahme auf Konzept 18,
+  „Sachstand“ statt 08; die Voreinstellung von „Use GCDs to heal“ und ihr Grund nur in Konzept 18 (dorthin der Satz zum
+  Weisen), das TODO „Weiser: „Use GCDs to heal“ ab Werk aus“ verweist dorthin; Gründe der Pflege im Pull nur in Konzept
+  15; Thin Air nur in Konzept 11; „nicht gebaut“ für Verworfenes durch „verworfen“; Chronik („seit“, „schon“, „nicht
+  geändert“, „nur noch“, „jetzt“, „wie vorher“, „alte Reihenfolge“) durch den Zustand; „Identisch in allen …“ ohne
+  Nicht-Identisches (GCD-Heilung des Paladins, Ranged-Fallback in die Tabellen); gezählte Zahlen ohne Datum entfernt
+  oder datiert (A985, 28.11.2026); die Messung an der Puppe einmal; eine Optionsliste für die Bewegung in die Seite
+  (N, B1, B2a, B2b, B3, B4), B1 einmal bewertet; Überschrift „Seine Vorgabe“ statt „Sein Vorschlag“; B2 mit dem
+  gebauten Puffer von 0,5 y; Lernregel mit Inhalt statt „Erweiterung entfällt“; Gegenthesen der Bauart als E1 bis E14
+  in ganzen Sätzen, ohne Meta über die Prüfrunde; tragende Annahmen T1 bis T3 statt A1 bis A3, T1 am Stand e124067;
+  offene Lücken (P4, T2, Krieger Stufe 72–79) mit TODO-Titel, das TODO „Bewegung in die Seite: …“ um den Messweg für
+  P4 erweitert; Verweise mit vollem Titel; „Demolieren“ (Action 66) und „Tigerpeitschenhieb“ (36947) mit Id (xivapi v2,
+  Deutsch, 18.12.2026); Sprung zum Ziel im Countdown auf Konzept 03; „A4a“ als Abschnitt von Konzept 04; Lückenreste
+  unter „Wo die Gruppe auseinanderläuft“ entfernt; zerrissene Sätze; Überschrift „Nahkämpfer“ statt „Melee“ (auch in
+  Konzept 01).
+- *Verschoben:* „Feindseligkeit im Pull“ gilt nur für die Revolverklinge und steht nach „Die Ordnung“ (Konzept 20)
+  beim Job: Konzept 01, „GNB“, „Feindseligkeit im Pull: Patronen in der Fläche“; 02 verweist unter „Ausgaben in der
+  Fläche erst, wo sie mindestens so viel bringen“. README, TODO und der Kommentar in `GNB_Reborn.cs` (nur der
+  Konzeptverweis, `check_concept_refs.py`) nachgezogen.
+- *Offen (G9):* Optionen, Falsifikation und Anforderungen der Flächenregeln der Tanks fehlen; TODO „Tanks: Optionen,
+  Falsifikation und Anforderungen der Flächenregeln“.
+- *Geprüft, nicht übernommen:* Der Bericht nannte für 01 einen Satz „Keiner hat Raise. GCD-Heilung hat nur der Paladin“;
+  er steht dort nicht (Suche am 18.12.2026).
+- *Für Schritt 3 vorgemerkt:* ob die Spurtexte von „positional move“ wörtlich so im Code stehen (Bindestrich gegen
+  Gedankenstrich).
+- *Prüfgrad:* statisch am Text; `check_doc_currency.py --strict`, `check_md_tables.py`,
+  `check_concept_identifiers.py --strict`, `check_concept_refs.py` und `run_ci_checks.py` grün.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

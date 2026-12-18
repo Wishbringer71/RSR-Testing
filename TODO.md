@@ -568,7 +568,8 @@ ihm stellt die Bewegung für den ganzen Boss ab. Nächste Schritte: (1) in Schri
 begrenzt und was als „dreht sich mit“ gilt; (2) im Loop: Höchstweg aus Kantenpuffer und Abstand, Voraussetzung „Modul
 des Kampfes aktiv“ (am BossMod-Quelltext belegen, was die Karte ohne Modul führt), Fehlschlag nur bei Treffern, die
 die alte Stellung nicht genommen hätte, Vorlaufzeit von einem Meldetakt, Spurzeile für die Stellung nach dem Fenster
-(tragende Annahme A2). Konzept 02, „Anforderungen“ P1 und P6, „Tragende Annahmen“.
+(tragende Annahme T2); ein Messweg für P4 (seine Eingabe überstimmt BossMods Bewegung). Konzept 02, „Anforderungen“
+P1, P4 und P6, „Tragende Annahmen“.
 
 ### Revolverklinge: Feindseligkeit unter Stufe 72 und am einzelnen Gegner · N
 
@@ -578,7 +579,16 @@ Gegner, die übrigen laufen zu Heiler und Schadensausteilern – sein Hinweis vo
 „bei einzelnen Gegnern“ des Hinweises hat keine belegte Ursache. Nächste Schritte: (1) Loop für Stufe 30 bis 71:
 Gegner zählen und ab drei die Kette nicht beginnen, gegen den Preis (Stufe 60–69: 1500 gegen 1170 Potenz bei drei
 Gegnern; 70–71: 2280); (2) in Schritt 3 am Code prüfen, ob Royal Guard in jeder Lage gehalten wird (nach Tod, nach
-Stufensynchronisation, neben einem zweiten Tank). Konzept 02, „Feindseligkeit im Pull“.
+Stufensynchronisation, neben einem zweiten Tank). Konzept 01, „GNB“, „Feindseligkeit im Pull: Patronen in der Fläche“.
+
+### Tanks: Optionen, Falsifikation und Anforderungen der Flächenregeln · N
+
+Die Lohn-Schwellen der Ausgaben in der Fläche (Krieger, Dunkelritter), die Flächen-Combo ab zwei Gegnern und die
+Patronen der Revolverklinge im Pull greifen ins Spielgeschehen ein (welcher GCD welchen Gegner trifft, wer
+Feindseligkeit hält), ohne Optionen mit Nullvariante, Falsifikation und Anforderungen mit Messweg. Im Kampf: Ob die
+Feindseligkeit auf dem zweiten und dritten Gegner unter Inner Release hält, ist ungemessen. Nächster Schritt: je Regel
+Optionen, SWOT und die drei Hypothesen nachtragen, Messweg festlegen (Anteil der GCDs auf Nebenzielen im Pull aus
+seinen Mitschnitten). Konzept 02, „Ausgaben in der Fläche erst, wo sie mindestens so viel bringen“; Konzept 01, „GNB“.
 
 ### Tanks: Flächen-Combo ab zwei Gegnern · N
 
@@ -602,7 +612,7 @@ prüfen, bei Abweichung beheben. Konzept 02, „Positionals: wo stehen, wer bewe
 Beim Weisen steht der Schalter ab Werk aus; neben einem lebenden zweiten Heiler heilt er per GCD dann nur ein Mitglied
 in der kritischen Klasse. Beim Astrologen wurde dieselbe Voreinstellung umgestellt, weil ihr Grund das Verhalten eines
 anderen Spielers war (A433); für den Weisen nennt kein Eintrag einen Grund. Nächster Schritt: Loop nach der Regel zu
-Voreinstellungen (Konzept 18), Herkunft der Voreinstellung messen. Konzept 02, Heiler, „Zu den Zeilen“.
+Voreinstellungen (Konzept 18), Herkunft der Voreinstellung messen. Konzept 18, „Sachstand“.
 
 ### Weiser: Kardion bei Aggro auf einem Nicht-Tank · N
 

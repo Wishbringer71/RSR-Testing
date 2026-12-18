@@ -323,9 +323,68 @@ Hook-Profil
 Die wenigsten Optionen aller Jobs (3, gezählt am 16.12.2026). Höchste Kartuschen-/Combo-Dichte in
 `GeneralGCD`, aber fast keine Nutzer-Stellschrauben.
 
+**Feindseligkeit im Pull: Patronen in der Fläche** (A471).
+
+*Was gilt:* Im Pull wirkt die Revolverklinge ihre Einzelzielaktionen nur, wo die Fläche weniger bringt: Eine Patrone
+geht auf Fated Circle statt Burst Strike, sobald dessen Gegnerzahl erreicht ist (ab Werk 2); Gnashing Fang beginnt
+nicht, wenn Fated Circle drei oder mehr Gegner erreicht; Sonic Break fällt nicht bei sechs und mehr, bei vier und fünf
+nur, wenn das Ziel nach seiner gemessenen Restzeit die ganze Wirkdauer des DoT lebt, bei drei die halbe. Die Referenz
+(The Balance, Gunbreaker Basic Guide, Stand 17.12.2025 für Patch 7.4, wörtlich gelesen 17.12.2026) nennt: Fated Circle
+ab zwei Zielen, „Stop using Gnashing Fang on 3 or more targets", „Use Sonic Break on up to 5 targets", bei vier Zielen
+nur mit voller, bei drei mit mindestens halber Wirkdauer. Die volle Wirkdauer auch bei fünf Zielen zu verlangen ist eine
+eigene Ableitung: Was bei vier die volle Dauer braucht, braucht sie bei fünf erst recht. *Nachrechnung an den Wirktexten
+von 7.5:* Die Gnashing-Fang-Kette bringt mit Continuation 2280 Potenz auf einem Gegner (440, 500, 560 und 220, 260, 300)
+in drei GCDs und einer Patrone; dieselben drei GCDs und die Patrone bringen in der Fläche 680 je Gegner (Fated Circle
+300, Fated Brand 120, Demon Slice 100, Demon Slaughter 160) und eine neue Patrone aus Demon Slaughter. Ohne die neue
+Patrone liegt der Gleichstand zwischen drei und vier Gegnern (2040 und 2720 gegen 2280), mit ihr [Schätzung: Wert der
+Patrone ein Fated Circle mit Fated Brand abzüglich des ersetzten Füll-GCD] bei drei, der Zahl der Referenz. Die Zahlen
+zu Sonic Break sind aus den Wirktexten nicht hergeleitet; sie stehen als Zahlen der Referenz.
+
+**Der Hinweis.** Ein Bekannter, von ihm weitergegeben (31.10.2026): Unter RSR (Upstream) erzeuge die Revolverklinge bei
+Flächen und bei einzelnen Gegnern weniger Feindseligkeit als die anderen Tanks. Sein Zusatz, ebenfalls ein Hinweis
+(31.10.2026):
+„gerade bei wall to wall pulls, wenn die gunblade in die gegnergruppe rennt, dauert es gefühlt länger, dass sie bei allen gegnern aggro hat, als bei den anderen tankklassen. und beim weiterziehen zur nächsten gegnergruppe scheint sie schneller wieder die aggro zu verlieren, wenn die damagedealer beim laufen schaden auf die gegner machen." Der Teil „bei einzelnen Gegnern“ des Bekannten ist weder erklärt noch behoben: Am einzelnen Gegner folgt die Feindseligkeit dem Schaden und der Haltung, und Royal Guard trägt denselben Wirktext wie die Haltungen der drei anderen Tanks („Significantly increases enmity generation“, Job-Guide). Eine Ursache für diesen Teil ist nicht belegt; offen (TODO, „Revolverklinge: Feindseligkeit unter Stufe 72 und am einzelnen Gegner“).
+
+**Ursache am Code.** `GNB_Reborn.GeneralGCD` prüfte Burst Strike, die Gnashing-Fang-Kette (Gnashing Fang, Savage Claw,
+Wicked Talon) und Sonic Break vor Fated Circle und der Flächen-Combo, ohne die Gegner zu zählen. Unter No Mercy – im
+Pull fast immer gleich zu Beginn – gingen so [Schätzung: aus der Reihenfolge, nicht gemessen: fünf bis sechs von acht]
+GCDs auf einen einzigen Gegner; die übrigen bekamen Feindseligkeit nur aus Double Down, Bow Shock und den Rand-Treffern
+von Reign of Beasts. Eine Aktion auf ein Ziel erzeugt nur bei diesem Ziel Feindseligkeit. Die anderen Tanks prüfen ihre
+Flächenversion zuerst und wirken sie ab ihrer Lohn-Schwelle (Konzept 02,
+„Ausgaben in der Fläche erst, wo sie mindestens so viel bringen“); darunter hält ihre Flächen-Combo, die zwischen den
+Ausgaben weiterläuft, die Gegner: Krieger Chaotic Cyclone und Decimate vor Inner Chaos und Fell Cleave, Mythril Tempest
+vor Storm's Path; Paladin Holy Circle vor Holy Spirit, Prominence vor Royal Authority (seine Atonement-Kette entsteht
+nur aus Royal Authority, die er im Pull nicht wirkt); Dunkelritter Quietus vor Bloodspiller, Impalement vor Scarlet
+Delirium, Stalwart Soul vor Souleater. Die Revolverklinge war der Einzelfall der Gruppe, deshalb sitzt die Korrektur in
+ihrer Rotation, nicht in der Tankschicht.
+
+**Im Kampf.** Im Wall-to-wall-Pull trifft jede Patrone alle Gegner im Umkreis (Fated Circle und sein Folgeangriff Fated
+Brand), und ohne Gnashing-Fang-Kette bleiben die GCDs auf der Flächen-Combo: Die Gegner, an denen die Damage Dealer
+ziehen, bekommen von der Revolverklinge laufend Feindseligkeit, beim Hineinlaufen wie beim Weiterziehen. Gegen zwei
+Gegner bleibt Gnashing Fang; gegen einen ändert sich nichts. Schaden: nach der Referenz die bessere Wahl, also kein
+Preis. *Schwäche:* Die Gegner werden über Fated Circles Reichweite um die Revolverklinge gezählt; ein Rudel, das noch
+heranläuft, zählt erst, wenn es dort steht – dann beginnt Gnashing Fang womöglich auf dem ersten Gegner und läuft zu
+Ende. Gezählt wird bei jeder Wahl des nächsten GCD über die Zielsuche von Demon Slice (`EnemiesAroundMe`); ist es in der
+Aktionsliste abgeschaltet oder steht „AoE usage“ auf Off, zählt die Rotation keinen Gegner: Burst Strike, Sonic Break
+und die Gnashing-Fang-Kette stehen dann vor der Flächen-Combo. Ist die Restzeit des Ziels unbekannt oder die Wirkdauer
+aus dem Wirktext nicht lesbar, fällt Sonic Break bei drei bis fünf Gegnern wie ohne Zählung (`SonicBreakWorthIn`).
+*Bedrohung:* Wer die Gegnerzahl von Fated Circle hochsetzt, bekommt Burst Strike länger, wie er es einstellt.
+
+*Unter Stufe 72 (ohne Fated Circle)* zählt die Rotation die Gegner nicht: Burst Strike (ab Stufe 30), Sonic Break (ab
+54) und die Gnashing-Fang-Kette (ab 60) stehen vor der Flächen-Combo. In stufensynchronen Dungeons bis Stufe 71 besteht
+das Fehlerbild des Hinweises damit fort. Der Schaden spricht dort länger für die Kette als ab Stufe 72: ohne
+Continuation (Stufe 60–69) 1500 Potenz auf einem Gegner in drei GCDs gegen 130 je Gegner und GCD aus der Flächen-Combo,
+also 1170 bei drei und 1560 bei vier Gegnern; mit Continuation (Stufe 70–71) 2280 gegen dieselben Werte. Die Abwägung
+der Feindseligkeit auf allen Gegnern gegen diesen Schaden ist für diese Stufen nicht getroffen; offen (TODO,
+„Revolverklinge: Feindseligkeit unter Stufe 72 und am einzelnen Gegner“).
+
+*Loop-Ertrag, der fehlt:* Optionen mit Nullvariante, Falsifikation und Anforderungen mit Messweg sind für diese Regel
+nicht geführt; offen (TODO, „Tanks: Optionen, Falsifikation und Anforderungen der Flächenregeln“).
+
+
 ---
 
-## Melee
+## Nahkämpfer
 
 ### DRG
 
@@ -336,8 +395,8 @@ Die wenigsten Optionen aller Jobs (3, gezählt am 16.12.2026). Höchste Kartusch
 ```
 
 Die Combo ist nach Trait-Stufen dupliziert statt datengetrieben (Trait-Duplikate: Konzept 02,
-„Melee (DRG · MNK · NIN · RPR · SAM · VPR)“, „Wo die Gruppe auseinanderläuft“). `CountDownAction` springt mit Winged
-Glide zum Ziel, nur von außerhalb der Nahkampfreichweite (`PullGapCloser`; Konzept 03,
+„Nahkämpfer (DRG · MNK · NIN · RPR · SAM · VPR)“, „Wo die Gruppe auseinanderläuft“). `CountDownAction` springt mit
+Winged Glide zum Ziel, nur von außerhalb der Nahkampfreichweite (`PullGapCloser`; Konzept 03,
 „Der Sprung zum Ziel am Ende des Countdowns", A347).
 
 ### MNK
@@ -350,9 +409,10 @@ Glide zum Ziel, nur von außerhalb der Nahkampfreichweite (`PullGapCloser`; Konz
 └ 5  Leerlauf    kein Ziel in Reichweite
 ```
 
-Formen-Zustandsautomat statt linearer Combo. Die Heilslots: Konzept 02, „Melee (DRG · MNK · NIN · RPR · SAM · VPR)“,
-„Wo die Gruppe auseinanderläuft“. `CountDownAction` springt mit Thunderclap zum Ziel, nur von außerhalb der
-Nahkampfreichweite (`PullGapCloser`; Konzept 03, „Der Sprung zum Ziel am Ende des Countdowns“, A347).
+Formen-Zustandsautomat statt linearer Combo. Die Heilslots: Konzept 02,
+„Nahkämpfer (DRG · MNK · NIN · RPR · SAM · VPR)“, „Wo die Gruppe auseinanderläuft“. `CountDownAction` springt mit
+Thunderclap zum Ziel, nur von außerhalb der Nahkampfreichweite (`PullGapCloser`; Konzept 03,
+„Der Sprung zum Ziel am Ende des Countdowns“, A347).
 
 ### NIN
 
@@ -379,8 +439,9 @@ Der Mudra-Zustandsautomat ist die einzige Stelle im Repo, an der ein GCD über m
 └ 8  Ranged         Harvest Moon / Harpe
 ```
 
-Mit der Viper einer von zwei Jobs mit `HasOwnInterruptGate` (Konzept 02, „Melee (DRG · MNK · NIN · RPR · SAM · VPR)“,
-„Wo die Gruppe auseinanderläuft“), dazu ein eigener `AntiKnockbackAbility`-Override — beides wegen Combo-Sicherheit.
+Mit der Viper einer von zwei Jobs mit `HasOwnInterruptGate` (Konzept 02,
+„Nahkämpfer (DRG · MNK · NIN · RPR · SAM · VPR)“, „Wo die Gruppe auseinanderläuft“), dazu ein eigener
+`AntiKnockbackAbility`-Override — beides wegen Combo-Sicherheit.
 
 ### SAM
 
