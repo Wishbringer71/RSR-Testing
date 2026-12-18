@@ -768,6 +768,16 @@ spätere Gegner wartet oder ob ein Grimoire vor einem ungemeldeten Treffer geht.
 Teile von Konzept 21 den Abschnitt schreiben und je Regel Optionen, SWOT im Kampf und die drei Hypothesen nachtragen.
 Konzept 21.
 
+### Konzept 22: Optionen mit Nullvariante für die eingreifenden Regeln · N
+
+Konzept 22 führt je Abschnitt Gegenthesen, aber keine Optionen samt Nullvariante und SWOT im Kampf für den Satz je
+Stufe, das Schreiben, den Faktor der Schwäche, die Deutung der Kontrollfelder, die Mechanikpunkte aus dem Fließtext und
+die Abdeckung jedes Gegners. Im Kampf: Ohne die Abwägung bleibt offen, ob eine einfachere Bauart dieselben Stufen
+gewinnt oder eine andere mehr.
+Ort: Konzept 22.
+Nächster Schritt: je eingreifender Regel Optionen samt Nullvariante und SWOT im Loop nachtragen.
+Konzept 22, „Anforderungen und tragende Annahmen“.
+
 ### Tabellenprüfung: Text direkt nach einer Tabelle wird zur Tabellenzeile · N
 
 Eine Zeile, die ohne Leerzeile auf eine Tabelle folgt, setzt GitHubs Renderer (cmark-gfm) als weitere Zeile in die
@@ -1975,11 +1985,12 @@ Konzept 21, „Leveln“.
 
 ### Masked Carnivale: Kontrollketten gegen die anfälligen Hauptgegner der Stufen 6 und 24 nicht gewogen · N
 
-Auf Stufe 6 (Katoblepas, Mandragoras) und 24 (Viking, Magus) sind Hauptgegner für Bind und Slow oder Tod und festen
-Schaden anfällig; ob eine Kette die Akte kürzt, ist nicht gerechnet.
+Auf Stufe 6 sind die Katoblepas für Bind und Slow anfällig und nicht mit dem Vibe Check zu lösen, auf Stufe 24 der
+Viking für Bind und Slow, Viking und Magus für Tod und festen Schaden; kein Führer löst sie mit eigener Mechanik, und ob
+eine Kette die Akte kürzt, ist nicht gerechnet.
 Ort: Kontrollketten im Satz.
 Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
-Konzept 22, „Kontrollketten im Satz – nicht gebaut“.
+Konzept 22, „Kontrollketten im Satz“.
 
 ### Tiefe Gewölbe: Demiklon vor dem Pull · N
 

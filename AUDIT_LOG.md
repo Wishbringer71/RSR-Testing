@@ -36736,6 +36736,66 @@ GitHub zeigt dieselbe Tabellenregel) gemessen; danach der geänderte Text gegeng
   `check_concept_structure.py --strict`, `check_md_tables.py`, `check_doc_references.py`, `check_concept_defaults.py`,
   `check_fixed_values.py`, `check_code_comments.py`), Darstellung mit cmark-gfm; kein Code gelesen.
 
+### A1166 · Audit je Konzept, Schritt 2: Konzept 22 (18.12.2026)
+
+Schritt 2 seines Auftrags vom 16.12.2026 zu Konzept 22 (Masked Carnivale), ganz, am Stand 0bba19b72 (A1165), ohne Code.
+Die Datei ist seit c2c018649 unverändert. Lesender Durchgang: Bericht T52 (B1 bis B15, Zeilenangaben nach c2c018649),
+jeder Befund an Konzept 22, an TODO.md, an der Fassung vor A1127 (07125ee72^, geschrieben mit dem Bau A627, A647, A762)
+und an RoarkGit/Blue-Academy 0f5aaf1 (Stand des Remotes am 18.12.2026 unverändert, Führer 02, 04, 06, 07, 08, 13, 17,
+24 und `basics.md` selbst gelesen) geprüft; die Darstellung mit cmark-gfm gemessen (zwei Tabellen, 38 Zeilen, keine
+Folgezeile in einer Tabelle); danach der geänderte Text gegengelesen.
+- *Mechanischer Durchgang:* Die zwei Hinweise des Berichts (Überschrift und Verweis „– nicht gebaut“) sind Befunde (B4).
+  Nach dem Neuumbruch fand D3 zwei englische Zitate, die bisher über Zeilenumbrüche standen und so der Prüfung entgingen
+  („If a stage requires specific spells …“, Grundlagenseite Zeile 67; „use a spell that corresponds to each slime's
+  weakness“, Führer 02); beide wörtlich an der Quelle geprüft und mit Quelle in `doc_quotes_foreign.json` eingetragen.
+- *Hoch:* B1, B2, B3 – drei Abschnitte, die sich „Gebaut“ nannten, beschrieben im Präsens die Konstruktion der drei
+  Defekte (Deckung eines Beispiels nach Angriffsart, Wirkzeit und Art; Schutz des Grundsets beim Schreiben; keine
+  Immunitätssperre für Spucksardine), während die Defekte im TODO das Gegenteil festhalten. Jetzt steht zuerst der Stand
+  des Baus, so wie ihn die Fassung vor A1127 aus dem Bau beschrieb (Deckung nur nach Element und Abklinggruppe mit
+  höchstens dessen Abklingzeit, eine Art nur durch den genannten Zauber; Ersetzen von hinten jedes Platzes, den kein
+  Punkt nennt; die Sperre nach Element und Angriffsart ohne Ausnahme), mit dem Vermerk, dass Schritt 3 ihn am Code
+  prüft, dann *Defekt* mit dem Fall und *Behebung* mit Preis. Die Vorschau „Das Fenster nennt vor „Apply“ jeden Zauber,
+  der ersetzt würde“ stand in der Fassung vor A1127 nicht; sie gehört zur Behebung.
+- *Mittel:* B4 – Überschrift „Kontrollketten im Satz“ ohne „– nicht gebaut“; der Verweis unter *Die Wahl* und der
+  TODO-Eintrag nachgezogen; „Geprüft in A762“ entfällt, der Ausschluss gilt nur gegen die Bosse; „Offen, mit Preis“ wird
+  „Offen“. B5 – die Liste der anfälligen Gegner an der Übersicht nachgezählt: für Bind und Slow die Stufen 1, 2, 4, 6,
+  7, 8, 13, 17 und 24, für Tod oder festen Schaden die Stufen 1, 2, 4, 5, 6, 7, 8, 12, 13, 17, 21, 22 und 24. Die Lösung
+  der Führer je Stufe gelesen: der Vibe Check auf 1, 2, 4, 5, 6 (nicht gegen die Katoblepas), 13 (Akt 1), 17 und 21 (die
+  Imps), die Explosion des lava slime auf 7 und die Kette der Bomben auf 8 neben 1000 Nadeln (5), Eisstachel (12) und
+  den schlafenden Granaten (22). Ohne Lösung bleiben die Katoblepas der Stufe 6 sowie Viking und Magus der Stufe 24; der
+  TODO-Eintrag nannte bisher auch die Mandragoras der Stufe 6, die der Führer mit dem Vibe Check löst, und ist
+  berichtigt. Der Vorschlag des Berichts, Stufe 7 in den Eintrag aufzunehmen, ist damit widerlegt. B6 – Abschnitt
+  „Anforderungen und tragende Annahmen“ geschrieben (M1 bis M4, fünf tragende Annahmen mit Folge und Lauf); die Optionen
+  mit Nullvariante und SWOT je eingreifender Regel sind Loop-Arbeit: TODO-Eintrag
+  „Konzept 22: Optionen mit Nullvariante für die eingreifenden Regeln“. B7 zum Teil – der doppelte Satz
+  „nur auf seinen Klick“ und die doppelte Sitzungsregel entfallen; die Regel des Verbesserers verweist auf Konzept 01,
+  BLU, „Alle gelernten Zauber nutzen: das Set“. Die zwei Mechanismen (im Masked Carnivale nie; nach einer Änderung des
+  Spielers in dieser Sitzung nicht mehr) laufen nicht auseinander, sondern decken verschiedene Lagen: „Apply“ schreibt
+  vor dem Betreten, außerhalb der Stufe, wo nur die Sitzungsregel greift (A510 baute beide).
+- *Neu beim Lesen:* Das Beispiel „Wasserkanone gegen einen feuerschwachen Gegner“ ließ offen, wogegen der Gegner schwach
+  ist; jetzt Zipacna (Stufe 3, schwach gegen Wasser) aus der Übersicht. „Die Einweisung im Spiel zeigt dieselben Daten“
+  stand zweimal; jetzt nur unter *Die Gegner*.
+- *Niedrig, eingearbeitet:* B8 die Felder des Blatts einmal: Element und Angriffsart unter *Die Tatsache*, die zehn
+  Kontrollfelder unter „Die Kontrollfelder bedeuten Immunität“. B9 die Rechnung zu Zipacna steht nur unter *Grund, am
+  Fall*. B10 die Einleitungen „Gebaut mit A…“ und „Geprüft in A…“ entfallen, die Nummer steht am Satzende. B11 die
+  Verweise nennen Konzept 01, BLU und den Titel („Wert statt Reihenfolge“, *Füllreihenfolge (D5)*; „Ziel-Rotation nach
+  Rolle“, *Bewusst nicht*). B12 die CI-Schritte ohne Zahl, Auric's Guide mit „ausgewertet mit A762 am 13.11.2026“, die
+  Stufen ohne Liste „am Stand 0f5aaf1“. B13 „Diese“ bezieht sich wieder auf die übrigen Nennungen. B14 alle Absätze neu
+  umbrochen. B15 „ist offen“ wird „ist unbelegt“.
+- *Widerlegt:* B5 zum Teil (Stufe 7 löst der Führer), B7 zum Teil (die zwei Mechanismen).
+- *Namen:* xivapi v2 `Action`, `language=de`, 18.12.2026: Wasserkanone 11385, Rakete 11405, Raketenwerfer 18313,
+  Schlussstich 11407, Spitze Zunge 11412 (neu im Konzept), 1000 Nadeln 11397.
+- *Kommentarverweise:* keine betroffen; `check_concept_refs.py` 1753 Verweise, 0 falsch.
+- *Für Schritt 3 vorgemerkt:* der Stand des Baus zu den drei Defekten (Deckung eines Beispiels, Ersetzen beim Schreiben,
+  Immunitätssperre und Anzeige der Immunität bei einem Unterbrechungspunkt); ob „Apply“ dem Verbesserer als Änderung des
+  Spielers gilt.
+- *Eigene Fehler:* Das Bearbeitungsskript entfernte das Präfix „Gebaut mit A762:“ nach der Ersetzung des Satzes dahinter
+  und fand es nicht mehr; vor dem Speichern umgeordnet, nichts geschrieben.
+- *Prüfgrad:* statisch, Prüfskripte (`check_doc_currency.py --strict` D2/D3/D5/D6 0, `check_concept_refs.py`,
+  `check_concept_links.py`, `check_action_names.py`, `check_concept_identifiers.py --strict`,
+  `check_concept_structure.py --strict`, `check_md_tables.py`, `check_doc_references.py`, `check_concept_defaults.py`,
+  `check_todo_open.py`), Darstellung mit cmark-gfm; kein Code gelesen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
