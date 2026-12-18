@@ -615,12 +615,11 @@ der frühen Lage, dann Konzept 01, dann Code. Konzept 01, SMN, „Searing Flash 
 
 ### Maschinist: Reassemble unter liegendem Buff und im eigenen Trankfenster · N
 
-Konzept 17 verwirft „im liegenden Gruppenbuff Reassemble auch auf Drill“ (O5) nur mit der Größe des Gewinns, ohne
-einen Preis im Kampf zu nennen, und betrachtet das eigene Trankfenster nicht (The Balance: „Reassemble charges can be
-held for a pot window at two minutes“) – beides hängt nicht am Verhalten anderer Spieler. Im Kampf: höchstens ein
-Reassemble mehr im Buff je zehn Minuten (O5, Modell); für den Trank nicht gerechnet. Nächster Schritt: voller Loop am
-Modell (`reassemble_buff_model.py`, um das Trankfenster erweitert; mehrere Ziele, weil Chain Saw und Excavator den
-garantierten Treffer auf mehrere legen), dann Konzept 17, dann Code.
+Zwei Fälle ohne fremdes Verhalten sind in Konzept 17 offen: unter einem liegenden Gruppenbuff Reassemble auch auf Drill
+(O5) und eine Ladung für den eigenen Trank unter Wildfire. Im Kampf: höchstens ein Reassemble mehr im Buff je zehn
+Minuten (O5, Modell), der Preis gegen mehrere Ziele nicht gerechnet; für den Trank nichts gerechnet. Nächster Schritt:
+voller Loop am Modell (`reassemble_buff_model.py`, um das Trankfenster erweitert; mehrere Ziele, weil Chain Saw und
+Excavator den garantierten Treffer auf mehrere legen), dann Konzept 17, dann Code.
 
 ### The Blackest Night im Pull: Sperre für jede Minderung, offene Lagen · N
 

@@ -35970,6 +35970,29 @@ Stelle und an der genannten Gegenstelle geprüft.
   in A1151 stand der Umbruch als mechanischer Durchgang, ohne dass eine Regel ihn verlangt.
 - *Prüfgrad:* statisch, Text gegen Text, Archiv und Spieldaten; Dokumentprüfungen grün.
 
+### A1153 · Audit je Konzept, Schritt 2: Konzept 17 (18.12.2026)
+
+Schritt 2 seines Auftrags vom 16.12.2026 zu Konzept 17 am Stand 889b4538e (A1152), ohne Code. Lesender Durchgang:
+Bericht T41, Teil 17 (B1 bis B6), jeder Befund an der Stelle, am TODO und am Archiv (A235, A246, C105) geprüft.
+- *Mechanischer Durchgang:* eine Zeile über 120 Zeichen („Der Gewinn liegt im Promillebereich …“), umbrochen.
+- *Hoch* (B1): Der TODO-Eintrag „Maschinist: Reassemble unter liegendem Buff und im eigenen Trankfenster“ sagte, Konzept
+  17 verwerfe O5 nur mit der Größe des Gewinns und betrachte das Trankfenster nicht; 17 führt beide als offen und sagt,
+  dass die Größe des Gewinns nichts verwirft. Der Eintrag gibt jetzt den Stand von 17 wieder.
+- *Eingearbeitet:* neuer Abschnitt „Anforderungen und tragende Annahmen“ (B2) mit R1 (fremdes Verhalten ist kein
+  tragender Grund) und R2 (sein Auftrag vom 01.10.2026), drei tragenden Annahmen und der Falsifikation aus A235 und
+  A246; die Meta-Zeile zur Prüfhistorie und zur zurückgenommenen Empfehlung gestrichen, die Herkunft der Frage mit Titel
+  in Konzept 16 (B3); „Nicht gebaut (A246)“ als Entscheidung für die Nullvariante O0 (B4); der Trank im Countdown und
+  unter Wildfire wie in Konzept 14, die offene Frage gilt dem Trank unter Wildfire (B5); die Optionsnummern als die des
+  Modells benannt (B6: eine O4 gab es in keiner Fassung von 17, gemessen mit `git log -S`); „Königin“ ohne belegten
+  deutschen Namen als Automaton Queen.
+- *Nicht übernommen:* die Neunummerierung aus B6; `reassemble_buff_model.py` führt O0, O5, O1 als Schlüssel, und eine
+  Änderung dort wäre eine Änderung an einem Prüfmittel ohne Gewinn im Kampf.
+- *Vorhersage:* keine; nichts am Verhalten geändert.
+- *Für Schritt 3 vorgemerkt:* ob `MCH_Reborn` Reassemble ohne Blick auf Buffs auf das nächste geeignete Werkzeug legt
+  und Drill erst unterhalb von Chain Saw nimmt (Konzept 16, Maschinist).
+- *Eigene Fehler:* keine Aussage betroffen.
+- *Prüfgrad:* statisch, Text gegen Text und Archiv; Dokumentprüfungen grün.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

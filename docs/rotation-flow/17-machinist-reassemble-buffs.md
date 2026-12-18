@@ -3,12 +3,11 @@
 **Leitfrage:** Soll der Maschinist eine Reassemble-Ladung für die Gruppenbuffs halten, und welcher Buff zählt am
 meisten?
 
-Das Dokument gibt den geltenden Stand; die Prüfhistorie steht in `AUDIT_LOG.md` (A235, A246), die zurückgenommene
-frühere Empfehlung in C105. Vorgeschichte: Konzept 16, Maschinist.
-
 ## Entscheidung
 
-**Nein. Reassemble fällt auf das nächste Werkzeug; RSR hält keine Ladung für fremde Buffs.** Nicht gebaut (A246).
+**Nein. Reassemble fällt auf das nächste Werkzeug; RSR hält keine Ladung für fremde Buffs** (Nullvariante O0,
+entschieden am 02.10.2026, A246). Die Frage kommt aus dem Abgleich mit xivanalysis (Konzept 16, „Beschwörer,
+Weißmagier, Krieger, Maschinist: Regel für Regel“).
 
 **Offen** sind die zwei Fälle, die nicht am Verhalten anderer Spieler hängen: unter einem liegenden Buff Reassemble
 auch auf Drill (O5) und eine Ladung für das eigene Trankfenster. Beide sind nicht gebaut und nicht zu Ende geprüft
@@ -24,8 +23,8 @@ effekt hat … wie optimaler schaden erzielt werden kann vs. den nachteilen eine
   in `CLAUDE.md`: „Das Verhalten anderer Spieler ist eine Annahme, nie ein tragender Grund." Auch ein gemessener Takt –
   derselbe Buff zweimal im Abstand seiner Abklingzeit gesehen – sagt fremdes Verhalten voraus, statt es zu sehen. Ohne
   fremde Buffs gibt es keinen Gewinn; die Abhängigkeit ist das Wesen der Regel.
-- **Der Gewinn liegt im Promillebereich und kann negativ sein:** je zehn Minuten höchstens rund 0,55 % in vollen Gruppen und
-  rund 0,2 % in seinen leichten Gruppen mit null bis zwei Buff-Jobs; endet der Kampf, während die Ladung gehalten
+- **Der Gewinn liegt im Promillebereich und kann negativ sein:** je zehn Minuten höchstens rund 0,55 % in vollen Gruppen
+  und rund 0,2 % in seinen leichten Gruppen mit null bis zwei Buff-Jobs; endet der Kampf, während die Ladung gehalten
   wird, fehlt ein ganzer Reassemble, und im Gleichtakt der Buffs ist das mehr, als das Halten in zehn Minuten einbringt
   (Abschnitt „Grenzen der Zahlen", angenommene Spielerwerte). Diese Zahlen tragen die Entscheidung nicht; sie fällt am
   ersten Grund.
@@ -101,18 +100,43 @@ Gewinns allein verwirft keine Lösung, die im Kampf besser ist.
   gleicher Gesamtzahl; in einer vollen Gruppe sind das rund 185 Potenz-Gegenwert, knapp 0,1 %. Ein Preis ist nicht
   gerechnet: Gegen mehrere Ziele trägt Chain Saw oder Excavator den garantierten Treffer auf alle, Drill auf eines –
   eine Ladung, die auf Drill fiel, kann dort fehlen.
-- **Eine Ladung für das eigene Trankfenster:** Den Trank setzt RSR selbst (unter Wildfire; Konzept 14, „Maschinist“,
-  Zeile „Trank im Opener“). The Balance (Leitfaden, keine Spielquelle):
+- **Eine Ladung für das eigene Trankfenster:** Den Trank setzt RSR selbst, im Countdown vor dem Pull und danach im
+  Kampf unter Wildfire (Konzept 14, „Maschinist“, Zeile „Trank im Opener“). Im Opener liegen beide Ladungen ohnehin
+  bereit; die Frage stellt sich für den Trank unter Wildfire. The Balance (Leitfaden, keine Spielquelle):
   „Reassemble charges can be held for a pot window at two minutes". Nicht gerechnet: wie viele Reassembles ohne Halten
   schon im Trankfenster liegen und was eine gehaltene Ladung dort mehr bringt.
+
+## Anforderungen und tragende Annahmen
+
+| # | Vorgabe | prüfbares Kriterium | Ort | Beleg | Messweg |
+|---|---|---|---|---|---|
+| R1 | Das Verhalten anderer Spieler ist nie ein tragender Grund (CLAUDE.md, „Maßstab: das Spielgeschehen“) | keine Reassemble-Ladung wird für einen vorhergesagten fremden Buff gehalten | „Entscheidung“ | „Begründung“, erster Punkt | Mitschnitt oder FFLogs-Report: keine Reassemble wartet, während ein geeignetes Werkzeug bereit ist und beide Ladungen liegen; kein Lauf, unbelegt |
+| R2 | Optimaler Schaden gegen die Nachteile eines Zurückhaltens (sein Auftrag, 01.10.2026) | Gewinn und Preis jeder Option beziffert | „Größenordnung“, „Grenzen der Zahlen“ | `reassemble_buff_model.py` mit Selbsttest | Modell; im Spiel unbelegt |
+
+**Tragende Annahmen**, je mit dem, was folgt, wenn sie nicht stimmt:
+- *Spielerwerte* (Krit-Multiplikator 1,6, Krit-Rate 25 %, Direkttreffer-Rate 40 %): Die Prozentwerte hängen an ihnen,
+  die Rangfolge der Buffs nicht (stabil über 1,5–1,7, 20–30 % und 30–50 %, Selbsttest). Die Entscheidung hängt an
+  keiner Zahl.
+- *Krit-Rate addiert sich unter garantiertem Krit zum Multiplikator* (Gemeinschaftsquellen): Stimmt es nicht, ändern
+  sich die Werte der Krit-Buffs in der Tabelle; die Entscheidung bleibt.
+- *Simulation ohne Überhitzung:* Sie begünstigt die Nullvariante. Im Spiel liegen mehr Reassembles zufällig außerhalb
+  der Fenster; O5 brächte dann mehr, als die Tabelle zeigt.
+
+**Falsifikation.** *Kein Defekt:* Das Halten (O1) brächte in voller Gruppe netto −0,15 bis +0,55 % je zehn
+Minuten; sein einziger Grund ist fremdes Verhalten, die Nullvariante ist nach R1 kein Defekt. *Option falsch:*
+O1 wäre richtig, wenn RSR ein fremdes Fenster sähe, statt es vorherzusagen; fremde Abklingzeiten sind nicht lesbar
+(„Was RSR zur Laufzeit weiß“). Nicht widerlegt sind O5 und das Trankfenster („Offen“). *Ausgeliefert, und nichts
+ändert sich:* Die Entscheidung ändert den Code nicht; unter Stufe 84 (eine Ladung) und ohne Buff-Jobs in der Gruppe
+gäbe es auch mit O1 nichts zu halten.
 
 ## Grenzen der Zahlen
 
 - Die Simulation (`simulate`, `timeline_report`: zehn Minuten, GCD 2,5 s, Werkzeuge sobald bereit, zwei Ladungen,
   Countdown-Einsatz) blendet Überhitzung und andere Verzögerungen der Werkzeuge aus. Das begünstigt die Nullvariante,
-  weil die Werkzeuge im Spiel gegen das Raster wandern. Reassembles gesamt / im Fenster:
+  weil die Werkzeuge im Spiel gegen das Raster wandern. Die Optionsnummern sind die des Modells (O0, O5, O1).
+  Reassembles gesamt / im Fenster:
 
-  | Lage der Buff-Fenster | Nullvariante (Stand des Codes) | nur Drill im Fenster (O5) | halten (O1) |
+  | Lage der Buff-Fenster | Nullvariante O0 (Stand des Codes) | nur Drill im Fenster (O5) | halten (O1) |
   |---|---|---|---|
   | im Zwei-Minuten-Takt ab Pull | 11 / 4 | 11 / 4 | 10 / 5 |
   | 30 s versetzt | 11 / 4 | 11 / 4 | 10 / 9 |
@@ -127,6 +151,6 @@ Gewinns allein verwirft keine Lösung, die im Kampf besser ist.
   Gleichtakt rund −300, 30 s versetzt rund +440, 70 s versetzt +1110; in der leichten Gruppe ist das Halten außer bei
   70 s Versatz ein Verlust. Der Verlust fällt einmal je Kampf an, der Gewinn je zehn Minuten.
 - In Prozent: Bezugsgröße sind 240 GCDs in zehn Minuten, jeder wie ein Werkzeug ohne Reassemble gerechnet (835), also
-  rund 200.000. [Schätzung: Die Füll-GCDs sind schwächer als ein Werkzeug, Fähigkeiten und die Königin fehlen; die
+  rund 200.000. [Schätzung: Die Füll-GCDs sind schwächer als ein Werkzeug, Fähigkeiten und die Automaton Queen fehlen; die
   Größenordnung trägt, die zweite Stelle nicht.] Daraus: volle Gruppe −0,15 bis +0,55 %, leichte Gruppe bis +0,23 %.
 - Ob die Reassembles im Spiel im Fenster lagen, zeigt ein FFLogs-Report.
