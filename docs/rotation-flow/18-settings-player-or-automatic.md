@@ -392,7 +392,11 @@ Konzept 07) urteilen selbst und sind ab Werk an; ihr Schalter ist Notausschalter
   ohnehin, die Einstellung wirkt erst darüber, als Rücklage für Heilungen. Seine Haltung. Der Weißmagier wirkt unter Thin
   Air auch darunter (`WhiteMageRotation`).
 - **Tränke, Tinkturen, Phönixfeder:** Sie kosten außerhalb des Kampfes; seine Entscheidung.
-- **„Use Lucid Dreaming below this MP"** (6000) trägt eine Spieltatsache: Lucid Dreaming gibt über 21 s MP (Potenz 55,
+- **„Use Lucid Dreaming below this MP"** (6000): Lucid Dreaming fällt unter einer MP-Schwelle, nicht auf
+  Abklingzeit – seine Entscheidung (01.10.2026):
+  „lucid dreaming ist absichtlich an mp gebunden, da ansonsten evtl. cast, wenn full mp und das fehlt später, wenn dann wirklicher bedarf an mp herrscht. auch das ist sicherheit!"
+  Bei vollem MP verfiele die Wirkung, und die Abklingzeit fehlte, wenn MP wirklich gebraucht wird. Offen ist nur die
+  Höhe der Schwelle. Sie trägt eine Spieltatsache: Lucid Dreaming gibt über 21 s MP (Potenz 55,
   Wirktext), und sie laufen nicht über, solange MP jetzt plus Lucid plus natürliche Regeneration minus Verbrauch in
   diesen 21 s unter dem Höchststand bleiben. Der Verbrauch ist aus dem eigenen MP-Verlauf messbar. Bei Heilern tragen MP
   Heilungen und Wiederbelebung, also die Sicherheit: Ein Heiler mit geringem Verbrauch verschenkt MP, einer mit hohem

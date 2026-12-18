@@ -606,6 +606,13 @@ Sein Auftrag vom 16.12.2026, „am ende“: Recherche, welches der bei ihm aktiv
 (Unreal). Nächster Schritt: Liste der aktivierten Plugins aus dem Upload, je Plugin am Quelltext prüfen, ob es
 Aktionen abfängt, sperrt oder Ziele ändert.
 
+### Beschwörer: Searing Flash außerhalb der Demi erst nach Searing Light · N
+
+Fällt Searing Light außerhalb einer Demi und kommt keine Demi vor dem Ende von Ruby's Glimmer, wirkt RSR Searing Flash
+erst im letzten Fenster, rund 10 s nach dem Ende von Searing Light: je Auftreten 35 Potenz aus dem eigenen Buff
+weniger, dazu der Teil fremder Buffs. Nur mit weiteren Beschwörern. Nächster Schritt: Optionen mit Nullvariante, Preis
+der frühen Lage, dann Konzept 01, dann Code. Konzept 01, SMN, „Searing Flash vor dem Ende von Ruby's Glimmer“.
+
 ### Maschinist: Reassemble unter liegendem Buff und im eigenen Trankfenster · N
 
 Konzept 17 verwirft „im liegenden Gruppenbuff Reassemble auch auf Drill“ (O5) nur mit der Größe des Gewinns, ohne
@@ -711,7 +718,8 @@ Für Kardia, Deployment Tactics, Mana-Brunnen, die Blaumagier-Regeln aus A940 bi
 R1 des Beastmasters fehlen Optionen mit Nullvariante oder die Falsifikation; unter den Schadensregeln für Life Surge
 (DRG), das Ende des Wartens beim Beschwörer, Hypercharge gegen Trash (MCH) und den Tanzpartner (DNC) beides, für Ifrit
 vor (SMN) und die Opener-Prioritäten (PCT) die Optionen; für den Ansturm der Tanks (Konzept 02) Optionen, Falsifikation
-und Messweg, für die Pflege auf dem Tank im Pull (Konzept 02) die Optionen. Im Kampf: Eine Regel, deren
+und Messweg, für die Pflege auf dem Tank im Pull (Konzept 02) die Optionen, für Searing Flash vor dem Ende von
+Ruby's Glimmer (SMN) beides. Im Kampf: Eine Regel, deren
 Alternativen nie gerechnet wurden, kann eine bessere übersehen, etwa wen Kardion heilt, wann ein Horn den GCD
 verschiebt oder ob Life Surge im Burst einen größeren Treffer findet.
 Nächster Schritt: je Regel Optionen, SWOT im Kampf und die drei Hypothesen nachtragen; Messwege der Anforderungen, die

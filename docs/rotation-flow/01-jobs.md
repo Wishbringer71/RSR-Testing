@@ -1254,7 +1254,8 @@ einen Einschiebeplatz, und sie ist eine Beigabe — ungenutzt verfällt sie mit 
      unverbrauchte Gunst: The Balance, Summoner Basic Guide (02.10.2026):
      „weave each proc immediately when you gain one, otherwise you will lose a use/'overwrite' it on the next cast of Topaz Rite"; der Job-Guide: „Effect of Titan's Favor ends upon execution of certain summoner actions". Zur Laufzeit ist es lesbar: Endet der Status vor dem nächsten Einschiebefenster, ist ein Gegner in Reichweite und ist Mountain Buster eingeschaltet und erlernt, verliert die Aktion durch Aufschub ihren Wert und geht vor. Ohne die letzte Bedingung nahme niemand den Platz, und Lux verfiele.
    - **Searing Flash** (unter Ruby's Glimmer) konkurriert kaum: Außerhalb einer Demi wirkt die Rotation es auf einen
-     sterbenden Boss und im letzten Einschiebefenster vor dem Ende von Ruby's Glimmer (A234); ihm sonst vorzugehen
+     sterbenden Boss und im letzten Einschiebefenster vor dem Ende von Ruby's Glimmer
+     („Searing Flash vor dem Ende von Ruby's Glimmer“); ihm sonst vorzugehen
      hielte Lux für eine Aktion, die nicht kommt (A155). Die Gewichtung lautet damit, ohne neue Zahl: Die Kleinheilung
      am Verfall geht vor jede Schadens-Fähigkeit, deren Wert durch einen Platz Aufschub nicht verfällt, und hinter jede,
      deren ermöglichender Status bis zum nächsten Fenster endet. In drei GCDs liegen rund sechs Plätze; dass Lux dabei
@@ -1295,6 +1296,33 @@ geführt (A340). Hergeleitet (A154): Lux braucht einen Platz, vor ihr gehen nach
 Searing Flash, also drei Plätze; bei zwei Plätzen je Fenster sind das zwei Fenster, dazu das laufende, dessen Plätze
 schon verbraucht sein können – drei GCDs. Die Prämisse „zwei Plätze je Fenster“ ist eine tragende Annahme, nicht aus dem
 Spiel abgeleitet: Trägt ein Fenster nur einen Platz und gehen beide Schadensfähigkeiten vor, kann Lux leer ausgehen.
+
+#### Searing Flash vor dem Ende von Ruby's Glimmer
+
+**Searing Flash fällt außerhalb einer Demi auch im letzten Einschiebefenster vor dem Ende von Ruby's Glimmer**
+(`IsLastChanceBeforeStatusEnds(SearingFlashPvE, StatusID.RubysGlimmer)`, A234; Baustein: Konzept 03,
+„Rückfälle vor Ablauf“). Sonst wirkt die Rotation es in der Demi und außerhalb nur auf einen sterbenden Boss (Code von
+Upstream, d566eda86).
+- *Lage:* Searing Light gewährt Ruby's Glimmer für 30 s, Searing Light selbst wirkt 20 s; Searing Flash geht nur unter
+  Ruby's Glimmer, kostet keinen GCD und trifft mit Potenz 700 das Ziel und Gegner um es (Wirktexte, xivapi v2
+  ActionTransient 25801 und 36991, 18.12.2026). Als einziger Beschwörer liegt Searing Light vor Solar Bahamut, Searing
+  Flash fällt in der Demi, und die Regel greift nicht. Mit weiteren Beschwörern fällt Searing Light auch in einen
+  Titan- oder Ifrit-Block (Konzept 12); die nächste Demi liegt dann weiter weg, als Ruby's Glimmer hält, und ohne die
+  Regel verfiele die Aktion.
+- *Im Kampf:* Im letzten Fenster vor Ablauf verdrängt Searing Flash nichts, was später noch ginge. Trifft es mit dem
+  Verfallsfenster von Lux Solaris zusammen, geht es vor, weil sein Status bis zum nächsten Fenster endet und Lux noch
+  Plätze hat (Punkt „Searing Flash“ der Lux-Regel, „Die Regel, in der Reihenfolge der Prüfung:“).
+- *Gegenthese, offen:* Im letzten Fenster vor dem Ende von Ruby's Glimmer, rund 30 s nach Searing Light, ist Searing
+  Light seit etwa 10 s abgelaufen; Searing Flash trifft ohne die eigenen 5 % und ohne die Buffs der Gruppe, die mit ihm
+  lagen. Außerhalb einer Demi gleich nach Searing Light, wenn keine Demi vor dem Ende von Ruby's Glimmer kommt, läge
+  es darunter: je Auftreten 5 % von 700 Potenz, 35 Potenz, aus dem eigenen Buff; der Teil aus fremden Buffs ist eine
+  Annahme über die anderen. Einen Preis im Kampf hat die frühe Lage nicht gezeigt: Außerhalb der Demi gibt es mehr
+  Einschiebeplätze als Fähigkeiten [Schätzung: aus der Zahl der Fähigkeiten außerhalb der Demi, nicht gezählt]. TODO,
+  „Beschwörer: Searing Flash außerhalb der Demi erst nach Searing Light“.
+- *Optionen und Falsifikation* fehlen im Archiv (A234 nennt nur die gewählte Regel); offen im TODO, „Konzept 01:
+  Optionen und Falsifikation für eingreifende Regeln“.
+- *Grenze:* Ein Fenster, das an anderer Stelle verfällt, etwa weil ein höherer Zweig den Platz nimmt, findet die
+  Aktionsmatrix nicht; das zeigt erst ein Report.
 
 #### Die Necrotize der ungeraden Minute warten auf das Zwei-Minuten-Fenster
 

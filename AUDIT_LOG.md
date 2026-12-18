@@ -35931,6 +35931,45 @@ Bericht T40 eines Hilfsagenten (B1 bis B11, Fehlerklassen G1 bis G12), jeder Bef
 - *Prüfgrad:* statisch, Text gegen Text und Archiv; Dokumentprüfungen (Zitate, Tabellen, Bezeichner, Gliederung,
   Namen, Verweise, Zeilenangaben, Kommentare, feste Werte) grün. Gegen den Code ist das Schritt 3.
 
+### A1152 · Audit je Konzept, Schritt 2: Konzept 16 (18.12.2026)
+
+Schritt 2 seines Auftrags vom 16.12.2026 zu Konzept 16 am Stand 5a349f6b7 (A1151), ohne Code außer einem
+Kommentarverweis. Lesender Durchgang: Bericht T41, Teil 16 (B1 bis B9, Fehlerklassen G1 bis G12), jeder Befund an der
+Stelle und an der genannten Gegenstelle geprüft.
+- *Mechanischer Durchgang:* Zeilen über 120 Zeichen außerhalb von Tabellen: zwei (Krieger, 296 Zeichen mit drei
+  Optionsnamen; die neue Zeile zum Beschwörer), umbrochen, jeder Optionsname auf einer Zeile. Die Zeilenlänge ist meine
+  Satzform, keine Regel; über alle Dokumente stehen am 18.12.2026 1884 längere Zeilen, die ich nicht anfasse, weil keine
+  Regel sie verlangt und die Zitatprüfung nur Zitate auf einer Zeile braucht.
+- *Hoch:* keiner.
+- *Nach Zuständigkeit:*
+  - Searing Flash (B3, B4, B5): Die Regel stand im Katalogabgleich, ein zweites Mal im Abschnitt „Begründung und
+    Grenzen“ und ein drittes Mal kurz in 01 bei Lux Solaris. Sie steht jetzt in Konzept 01, SMN, „Searing Flash vor dem
+    Ende von Ruby's Glimmer“: Regel, Lage mit den Wirktexten (Searing Light 20 s, Ruby's Glimmer 30 s, Searing Flash
+    Potenz 700; xivapi v2 ActionTransient 25801 und 36991, 18.12.2026), Wirkung im Kampf, Grenze. 16, 03:5682 und der
+    Kommentar in `SMN_Reborn.cs` verweisen dorthin.
+  - Widerspruch dabei: 16 sagte, Lux Solaris habe bei ihrem Ablauf Vorrang; 01 („Die Regel, in der Reihenfolge der
+    Prüfung:“, Punkt „Searing Flash“) ordnet eine Fähigkeit, deren Status bis zum nächsten Fenster endet, vor Lux.
+    01 trägt die Lux-Regel; der neue Abschnitt folgt ihr.
+  - Neue Gegenthese an der Stelle, offen: Im letzten Fenster vor dem Ende von Ruby's Glimmer ist Searing Light seit
+    etwa 10 s vorbei; gleich nach Searing Light läge Searing Flash unter den eigenen 5 % (35 Potenz je Auftreten).
+    TODO, „Beschwörer: Searing Flash außerhalb der Demi erst nach Searing Light“. Optionen und Falsifikation belegt
+    A234 nicht; in den TODO-Eintrag „Konzept 01: Optionen und Falsifikation für eingreifende Regeln“ aufgenommen.
+  - Lucid Dreaming (B6): seine Entscheidung vom 01.10.2026 stand nur in der Tabelle von 16; jetzt mit Zitat in Konzept
+    18 bei „Use Lucid Dreaming below this MP“, wo die Höhe der Schwelle als offen steht. 16 nennt Grund und Verweis.
+- *Eingearbeitet:* Urteil vor Auftrag und Quelle in „Antwort“; Meta-Zeile zur Prüfhistorie gestrichen; „Lücke …
+  geschlossen“ und „behoben“ als Stand gefasst (B7); die Zahl „21 von 23“ (14 trägt „20 von 23“, der Weise fehlte) durch
+  den Verweis auf Konzept 14 ersetzt (B1); die Reassemble-Abwägung, die Konzept 17 trägt, durch einen Satz mit Verweis
+  ersetzt (B2); „Königin“ ohne belegten deutschen Namen als Automaton Queen (B9).
+- *Nicht übernommen:* aus B2 der Wegfall von „Reassemble lädt alle 55 s, höchstens zwei Ladungen“: Die Aussage, dass
+  keine Ladung überläuft, ist die Antwort auf die Regel von xivanalysis und braucht die Ladezeit. B8 (Titel ohne
+  Fragezeichen) war schon berichtigt.
+- *Vorhersage:* keine; nichts am Verhalten geändert.
+- *Für Schritt 3 vorgemerkt:* ob `SMN_Reborn` Searing Flash außerhalb der Demi nur im letzten Fenster und auf einen
+  sterbenden Boss wirkt; ob die Lux-Regel es im Verfallsfenster vorlässt.
+- *Eigene Fehler:* keine Aussage betroffen. Die Zahl der langen Zeilen über alle Dokumente habe ich erst hier gemessen;
+  in A1151 stand der Umbruch als mechanischer Durchgang, ohne dass eine Regel ihn verlangt.
+- *Prüfgrad:* statisch, Text gegen Text, Archiv und Spieldaten; Dokumentprüfungen grün.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

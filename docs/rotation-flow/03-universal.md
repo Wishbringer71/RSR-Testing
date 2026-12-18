@@ -5679,7 +5679,7 @@ Ein Rückfall wirkt ihn in der letzten Gelegenheit; vorher bleibt jede Ausrichtu
   einen GCD nach dieser käme und das Fenster dann vor Losgehen und Wirken der Aktion endete (GCD-Restzeit + GCD-Länge +
   Wirkzeit, alle aus dem Spiel). Worauf ein Verbraucher wartet, bleibt die Regel des Jobs. Leser, je bei seinem Job in
   Konzept 01: Maschinist (Hypercharged), Samurai (Ogi Namikiri), Revolverklinge (Sonic Break, Reign of Beasts), Ninja
-  (Phantom Kamaitachi), Gelehrter (Recitation) und Beschwörer (Searing Flash, Konzept 16).
+  (Phantom Kamaitachi), Gelehrter (Recitation) und Beschwörer („Searing Flash vor dem Ende von Ruby's Glimmer“).
 - **Rückfälle mit eigenem Horizont** (Paladin Atonement-Kette, Rotmagier Prefulgence, Weißmagier Divine Caress,
   Gelehrter Baneful Impaction, Ninja Meisui, Pictomancer Tempera Grassa, Monk Fire's/Wind's Reply): Fähigkeiten ohne
   Wirkzeit oder mit großzügigem Horizont; sie greifen, weil die Statusbedingung das Ende des Fensters nicht sperrt
