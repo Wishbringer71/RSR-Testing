@@ -36529,6 +36529,77 @@ geänderte Text gegengelesen.
   `check_fixed_values.py`, `check_code_comments.py`), Spielblätter und Daedalus wörtlich; Code nur in den zehn
   Kommentarzeilen gelesen.
 
+### A1163 · Audit je Konzept, Schritt 2: Konzept 21, Teil 7 – Über das Brett und Plätze über das Brett (18.12.2026)
+
+Schritt 2 seines Auftrags vom 16.12.2026 zu Konzept 21, siebter von neun Teilen (K8, „Über das Brett“ mit Heilung,
+Schaden, Zeitpunkt, Begleiter vor dem Wert, Rückstoß, Wechselwirkungen, Zauberbüchern, Ungezähmten Mitteln und Punkten,
+und „Plätze über das Brett“ mit Verbund, Verkauf, Vorrat, Tausch mehrere gegen eins, letztem Laden und A1061), am
+Stand d46e9856b (A1162), ohne Code. Lesender Durchgang: Bericht T49 (B1 bis B25, Zeilenangaben nach 22a49586e; jeder
+Befund über sein Zitat gesucht), jeder Befund an Konzept 21 (K15 „Sammelleidenschaft“, Schritt 13 „Überschuss“ und
+„Wert in verhinderter Last“, „Zufluss der Beute (A1009)“, „Was gilt (Behebung)“, „Entschieden (A1012)“, K10 „Laden,
+gebaut (A569)“, P5 und P6, K9), am Archiv (A1012) und an xivapi v2 (`XBMItem` alle 205 Zeilen, deutsch und englisch;
+`XBMItem` 86 bis 95, Description; 18.12.2026) geprüft; danach der geänderte Text gegengelesen.
+- *Mechanischer Durchgang:* Der Umbruch legte das Zitat „When carrying a crimson ribbon, restores 50% of target's total
+  HP“ frei; wörtlich in der Description jedes Serums (`XBMItem` 86 bis 95), jetzt in `doc_quotes_foreign.json`. Der
+  erste Kopf von „Plätze über das Brett“ trug die Vorgaben im Titel; `check_concept_refs.py` fand drei TODO-Verweise
+  ohne Abschnitt, der Titel steht wieder allein.
+- *Hoch:* B1 – „Punkte“ und K15 „Sammelleidenschaft“ hielten jeden Gegenstand für den Bonus fest, während „Was gilt
+  (Verbund)“, 3, (A1009, die jüngere Entscheidung) bei vollen Plätzen vor der Beute den kleinsten Heilgegenstand gehen
+  lässt. K15 trägt jetzt die Ausnahme außerhalb des Endkampfs, „Punkte“ verweist darauf. B2 – „Schaden dorthin“ gab den
+  Wert in Potenz als geltend aus; geltend ist der Wert aus Schritt 13 (ersparte Last, sonst Potenz, je Gegner höchstens
+  seine LP), so steht es jetzt da.
+- *Mittel:* B3 – die Gegenthese A665-1 zählte für die Frist im Endkampf jeden Gegenstand; sie verweist jetzt auf die
+  Frist aus „Zeitpunkt im Kampf“ (Schadens- und Stärkungsgegenstände). B4 – die Ausschlüsse vom Verkauf standen in fünf
+  Fassungen, keine vollständig; jetzt einmal als *Nie verkauft* unter Regel 6, mit der Sperre aus A1061, die anderen
+  Stellen verweisen darauf. Dabei die Sparsamkeitssperre (bisher nur im letzten Laden) auf jeden Verkauf nur für Marken
+  ausgedehnt, weil ihr Grund – ob ein Verkauf als Benutzung zählt, ist unbelegt – nicht zwischen den Läden
+  unterscheidet; für einen Verkauf um einen Platz gilt sie nicht, weil das Stück sonst beim Abwurf ginge und dort
+  dieselbe Frage offen ist. B5 – „Bewertet (A672)“ („Wert (13) zählt Potenz … keine misst ihn“) stand vor der geltenden
+  Regel A677 und widersprach ihr; die Größe 2,7 % je Kampf steht jetzt als *Größe* nach der Regel, die Aussage zu K3
+  entfiel. B6 – „Verhalten vor A1009“ durch den Inhalt ersetzt (Kauf in alle freien Plätze, Heilbedarf abzüglich
+  gehaltener und gewählter Heilung). B7 – „war falsch begründet“ gestrichen. B8 – Option (D)
+  „Bleibt als Gegenstand von K9“ hatte kein Gegenstück in K9 oder TODO; als verworfen gefasst, weil kein LP-Sprung davor
+  den Fall ankündigte. B9 – das Beispiel 7,5 gegen 3 nennt jetzt den behobenen Anteil (sofort verbrauchte Gegenstände).
+  B10 – die Vorgaben vom 07.11.2026 zu „Über das Brett“, sein Hinweis zum Rückstoß, die Erhebung der Wechselwirkungen
+  und die Spalte „Stelle“ von Z17 bis Z20, Z24 und Z30 stehen im TODO-Eintrag
+  „Konzept 21: Anforderungen und tragende Annahmen; …“, die fehlenden Optionen für „Über das Brett“ ebenso. B11 –
+  „Plätze über das Brett“ beginnt jetzt mit *Was gilt (Verbund)*, danach Mechanik, Ausrüstung ohne Vorbehalt,
+  Fehlerbild, Weg zum vollen Inventar, Messung, Ursachen, Optionen, Abwägung, Rechnung, Falsifikation und Gegenthesen;
+  A1027 und A1061 beginnen mit der Regel.
+- *Neu beim Lesen:* Im Tausch mehrere gegen eins standen die SWOT und die Falsifikation des Vorrats (A1014, Messweg
+  „sell … - pays for …“); sie stehen jetzt beim Vorrat. Die allgemeine Gegenthese und SWOT des Verkaufs standen zwischen
+  Punktephase und Beute; sie stehen als „Gegenthese zum Verkauf“ und „SWOT des Verkaufs“ am Ende von Regel 6.
+- *Niedrig, eingearbeitet:* B12 acht Positionsangaben durch Titel ersetzt; B13 P5 und P6 mit Titel; B14 A665 und A533
+  mit Inhalt; B15 „wie bisher“ durch „sofort (Schritt 1)“; B16 die Handprüfung als TODO-Eintrag „Crucible: kein im
+  selben Laden gekauftes Stück verkauft – am nächsten Upload prüfen“ (Warten auf Daten); B17 „Angebotslisten“ statt
+  „Läden“, Zählung „bis zum 06.12.2026“ datiert, der Anteil 27 % ohne zweite Herkunft; B20 „Trank-Linie“ und „unter der
+  Linie“ durch „Trankschwelle“; B21 „Verkauf für die Beute“ und A1027 als eigene Listenpunkte; B22 Optionen (6) Verkauf,
+  (7) Verbund; B23 „[Schätzung: aus den Positionen]“, die Aufträge an den Bearbeiter gestrichen; B25 das Beispiel
+  rechnet mit 1,78 als oberer Grenze, das Mittel der Gegenstände, die einen Platz halten, ist nicht gemessen. B24 – die
+  Ladenregeln als eigener Abschnitt – steht im TODO-Eintrag „Konzept 21: Strategien als Abschnitte gliedern“.
+- *Widerlegt:* keiner.
+- *Namen:* Alle Namen der Ausrüstung und des Futters im Bereich an `XBMItem` (deutsch) belegt; 41 neu in
+  `action_names_de.json` (crucible_item), mit der CI gegen das Blatt gehalten. „Karmesinband“ war kein Spielname (Rote
+  Schleife, `XBMItem` 18). Kurzformen ersetzt: Feuerzahn → Reißzahn des Feuers, Temporal Sand → Sand der Zeit, Feder →
+  Bestien-Feder, die Seren und Resistenzmittel mit „Bestien-“, im Bereich 17 Kurzformen der Mittel, der
+  Heiltranksammlung und der Heiltränke.
+- *Kommentarverweise:* keine betroffen; `check_concept_refs.py` 1746 Verweise, 0 falsch.
+- *Für Schritt 3 vorgemerkt:* ob der Code einen Gegenstand nur für Marken verkauft, solange Sparsamkeit steht (Vorrat,
+  Tausch mehrere gegen eins); ob K8 unter Sammelleidenschaft vor der Beute einen Heilgegenstand gehen lässt; ob die
+  Endkampf-Frist von Schadensgegenständen nur Schadens- und Stärkungsgegenstände zählt.
+- *Übergreifend, für den Schlussdurchgang von Konzept 21:* „Linie“, „Trank-Linie“ und „Heiltrank-Linie“ außerhalb des
+  Bereichs (14 Zeilen am 18.12.2026, ohne die Fläche „Linie von 80 × 70 Yalm“); „Händler- und Diebesauge“ (Spielnamen
+  Auge des Händlers, Auge des Diebs); „Soulreaper's Armor“ englisch in K10 (Todesrüstung); Kurzformen der Mittel
+  außerhalb des Bereichs.
+- *Eigene Fehler:* keiner, der eine Aussage betrifft. Das Bearbeitungsskript lief an einem Schnitttext mit einem
+  Sternchen auf, das im Text nicht steht, und schrieb nichts, bis es berichtigt war; der Schnitt ließ eine Leerzeile mit
+  Leerzeichen zurück, entfernt; die Namensliste wurde zuerst mit falscher Einrückung geschrieben und vor jeder Prüfung
+  in ihrer Form neu geschrieben.
+- *Prüfgrad:* statisch und Prüfskripte (`check_doc_currency.py --strict` D2/D3/D5/D6 0, `check_concept_refs.py`,
+  `check_concept_links.py`, `check_action_names.py`, `check_concept_identifiers.py --strict`,
+  `check_concept_structure.py --strict`, `check_md_tables.py`, `check_doc_references.py`, `check_concept_defaults.py`,
+  `check_fixed_values.py`, `check_code_comments.py`), Spielblätter wörtlich; kein Code gelesen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

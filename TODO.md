@@ -737,14 +737,18 @@ Messweg); K9 hat seinen, K10, K11, K13, K14, K16 und das Horn der Rückkehr nich
 Futter, die Reserve der Begleiter (sie hält Zähnefletschen von einem knappen Endkampf-Heiler zurück) und das Zurückholen
 eines Begleiters in den Kampf eingreifen; die Bonusregeln von K15 führen ihre Kriterien nur im Text. Die Tabelle unter
 „Ziel des Laufs“ führt seine Vorgaben zu „Wirkungen außerhalb der Skala“ (06.12.2026), zum Horn (06.12.2026) und zu K17
-(07. und 18.11.2026) nicht, und K12 nennt die tragende Annahme der Sanduhr – Death trifft als Kegel unter 180° nur deine
-Halbebene – nur im Text. Optionen mit Nullvariante fehlen für K1 bis K6, K8, die Reserve und den Unterbrecher (K11), die
-Campsite, den Laden und den Weg (K10) und K16, eine Falsifikation mit allen drei Hypothesen für K1, K4, K5, K6 und K8;
-die tragenden Annahmen von K10 stehen nur verstreut als unbelegt (Gesamtanteil der Rast auf den übrigen Brettern, Teilen
-eines ganz gefüllten Begleiters, der Höchstwert der Last unterschätzt den nächsten Lauf nicht). Im Kampf: Eine Regel,
-deren Alternativen nie gerechnet wurden, kann eine bessere übersehen, etwa ob ein Horn für spätere Gegner wartet oder ob
-ein Grimoire vor einem ungemeldeten Treffer geht. Nächster Schritt: nach dem Audit aller Teile von Konzept 21 den
-Abschnitt schreiben und je Regel Optionen, SWOT im Kampf und die drei Hypothesen nachtragen. Konzept 21.
+(07. und 18.11.2026) nicht, ebenso nicht seine Vorgaben vom 07.11.2026 zu „Über das Brett“ (nichts verfällt nach dem
+Endkampf, Synergien der Gegenstände, Ausrichtung auf die Summe der anstehenden Kämpfe), seinen Hinweis zum Rückstoß und
+die Erhebung der Wechselwirkungen zu Beginn; ihre Zeilen Z17 bis Z20, Z24 und Z30 zu „Plätze über das Brett“ nennen
+unter „Stelle“ Code statt der Konzeptstelle; und K12 nennt die tragende Annahme der Sanduhr – Death trifft als Kegel
+unter 180° nur deine Halbebene – nur im Text. Optionen mit Nullvariante fehlen für K1 bis K6, K8, die Reserve und den
+Unterbrecher (K11), die Campsite, den Laden und den Weg (K10), K16 und „Über das Brett“ (Heilung, die keiner mehr
+braucht; Schaden dorthin; Zeitpunkt im Kampf; Rückstoß), eine Falsifikation mit allen drei Hypothesen für K1, K4, K5, K6
+und K8; die tragenden Annahmen von K10 stehen nur verstreut als unbelegt (Gesamtanteil der Rast auf den übrigen
+Brettern, Teilen eines ganz gefüllten Begleiters, der Höchstwert der Last unterschätzt den nächsten Lauf nicht). Im
+Kampf: Eine Regel, deren Alternativen nie gerechnet wurden, kann eine bessere übersehen, etwa ob ein Horn für spätere
+Gegner wartet oder ob ein Grimoire vor einem ungemeldeten Treffer geht. Nächster Schritt: nach dem Audit aller Teile von
+Konzept 21 den Abschnitt schreiben und je Regel Optionen, SWOT im Kampf und die drei Hypothesen nachtragen. Konzept 21.
 
 ### Konzept 21: Strategien als Abschnitte gliedern · N
 
@@ -754,7 +758,9 @@ obwohl es die Bewegung und den Laden betrifft, nicht die Zielwahl. K16 steht vor
 das Messmittel der Heilung gegen den Bonus unter einer Heilregel; und „Gelernte Werte und der Rang der Begleiter“, den
 K7, K10, K15 und K16 lesen, steht ohne Nummer zwischen den Strategien. Im Kampf: keine Wirkung; wer eine Regel sucht,
 findet sie unter einem fremden Punkt nicht. Nächster Schritt: nach dem Audit aller Teile von Konzept 21 je Strategie
-eine Überschrift, Verweise nachziehen (`check_concept_refs.py`). Konzept 21.
+eine Überschrift, „Plätze über das Brett“ (Kauf, Beute, Schatz, Verkauf und Einsatz, heute unter K8, Stufe 3) als
+eigener Abschnitt neben K8 bis K17, auf den K8, K10, K13 und K17 verweisen, Verweise nachziehen
+(`check_concept_refs.py`). Konzept 21.
 
 ### Beastmaster: Brechende Welle ohne Stärkung · N
 
@@ -2173,6 +2179,16 @@ Auflösung: Werte aus Wirkdauer und Abklingzeit ableiten oder als Ausnahme mit L
 Konzept 09, „Ohne Vorhersage: die Zeitregel“.
 
 ## Warten auf Daten oder Fremde
+
+### Crucible: kein im selben Laden gekauftes Stück verkauft – am nächsten Upload prüfen · N
+
+Ob „Sell and buy“ ein im selben Laden gekauftes Stück nie wieder verkauft, prüft keine Vorhersage; die Zeilenform zeigt
+es nicht. Trifft es nicht zu, zahlt er Marken für ein Stück und bekommt nur den Verkaufspreis zurück, mit zwei
+Rückfragen mehr.
+Ort: Verkaufswege des Ladens (Vorrat, Tausch, Verkauf für die Beute, letzter Laden).
+Auflösung: die Spur des nächsten Uploads mit einem Laden; je „crucible shop: sold X“ kein „bought row“ desselben
+Stücks im selben Laden davor.
+Konzept 21, K8, „Nichts verkaufen, was eben gekauft wurde, und nichts ohne Ertrag“.
 
 ### Beschwörer: Miasma-Nova und Schmerzensflare am nächsten Mitschnitt · N
 

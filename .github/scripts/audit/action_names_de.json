@@ -1853,6 +1853,334 @@
       "kind": "crucible_item",
       "source": "xivapi v2, XBMItem row 19, language=de, 2026-12-18",
       "note": "Crucible of the Unbroken gear (XBMItem); the shop example in concept 21, K8, rule 1."
+    },
+    {
+      "de": "Arzneibeutel",
+      "en": "Chemist's Satchel",
+      "identifier": "4",
+      "kind": "crucible_item",
+      "source": "xivapi v2, XBMItem row 4, language=de, 2026-12-18",
+      "note": "Crucible of the Unbroken gear (XBMItem); named in concept 21, K8, \"Über das Brett\" and \"Plätze über das Brett\"."
+    },
+    {
+      "de": "Verhexter Hut",
+      "en": "Hexed Hat",
+      "identifier": "5",
+      "kind": "crucible_item",
+      "source": "xivapi v2, XBMItem row 5, language=de, 2026-12-18",
+      "note": "Crucible of the Unbroken gear (XBMItem); named in concept 21, K8, \"Über das Brett\" and \"Plätze über das Brett\"."
+    },
+    {
+      "de": "Stahlrüstung",
+      "en": "Steel Armor",
+      "identifier": "6",
+      "kind": "crucible_item",
+      "source": "xivapi v2, XBMItem row 6, language=de, 2026-12-18",
+      "note": "Crucible of the Unbroken gear (XBMItem); named in concept 21, K8, \"Über das Brett\" and \"Plätze über das Brett\"."
+    },
+    {
+      "de": "Verdrehtes Stirnband",
+      "en": "Twisted Headband",
+      "identifier": "10",
+      "kind": "crucible_item",
+      "source": "xivapi v2, XBMItem row 10, language=de, 2026-12-18",
+      "note": "Crucible of the Unbroken gear (XBMItem); named in concept 21, K8, \"Über das Brett\" and \"Plätze über das Brett\"."
+    },
+    {
+      "de": "Eisschild",
+      "en": "Ice Shield",
+      "identifier": "14",
+      "kind": "crucible_item",
+      "source": "xivapi v2, XBMItem row 14, language=de, 2026-12-18",
+      "note": "Crucible of the Unbroken gear (XBMItem); named in concept 21, K8, \"Über das Brett\" and \"Plätze über das Brett\"."
+    },
+    {
+      "de": "Rote Schleife",
+      "en": "Crimson Ribbon",
+      "identifier": "18",
+      "kind": "crucible_item",
+      "source": "xivapi v2, XBMItem row 18, language=de, 2026-12-18",
+      "note": "Crucible of the Unbroken gear (XBMItem); named in concept 21, K8, \"Über das Brett\" and \"Plätze über das Brett\"."
+    },
+    {
+      "de": "Genji-Schild",
+      "en": "Genji Greatshield",
+      "identifier": "20",
+      "kind": "crucible_item",
+      "source": "xivapi v2, XBMItem row 20, language=de, 2026-12-18",
+      "note": "Crucible of the Unbroken gear (XBMItem); named in concept 21, K8, \"Über das Brett\" and \"Plätze über das Brett\"."
+    },
+    {
+      "de": "Genji-Rüstung",
+      "en": "Genji Armor",
+      "identifier": "21",
+      "kind": "crucible_item",
+      "source": "xivapi v2, XBMItem row 21, language=de, 2026-12-18",
+      "note": "Crucible of the Unbroken gear (XBMItem); named in concept 21, K8, \"Über das Brett\" and \"Plätze über das Brett\"."
+    },
+    {
+      "de": "Silberrandbinokel",
+      "en": "Silver Specs",
+      "identifier": "22",
+      "kind": "crucible_item",
+      "source": "xivapi v2, XBMItem row 22, language=de, 2026-12-18",
+      "note": "Crucible of the Unbroken gear (XBMItem); named in concept 21, K8, \"Über das Brett\" and \"Plätze über das Brett\"."
+    },
+    {
+      "de": "Engelsrobe",
+      "en": "Angel Robe",
+      "identifier": "23",
+      "kind": "crucible_item",
+      "source": "xivapi v2, XBMItem row 23, language=de, 2026-12-18",
+      "note": "Crucible of the Unbroken gear (XBMItem); named in concept 21, K8, \"Über das Brett\" and \"Plätze über das Brett\"."
+    },
+    {
+      "de": "Meisterschild",
+      "en": "Master Shield",
+      "identifier": "24",
+      "kind": "crucible_item",
+      "source": "xivapi v2, XBMItem row 24, language=de, 2026-12-18",
+      "note": "Crucible of the Unbroken gear (XBMItem); named in concept 21, K8, \"Über das Brett\" and \"Plätze über das Brett\"."
+    },
+    {
+      "de": "Dunkelkapuze",
+      "en": "Black Cowl",
+      "identifier": "26",
+      "kind": "crucible_item",
+      "source": "xivapi v2, XBMItem row 26, language=de, 2026-12-18",
+      "note": "Crucible of the Unbroken gear (XBMItem); named in concept 21, K8, \"Über das Brett\" and \"Plätze über das Brett\"."
+    },
+    {
+      "de": "Trugweste",
+      "en": "Mirage Vest",
+      "identifier": "28",
+      "kind": "crucible_item",
+      "source": "xivapi v2, XBMItem row 28, language=de, 2026-12-18",
+      "note": "Crucible of the Unbroken gear (XBMItem); named in concept 21, K8, \"Über das Brett\" and \"Plätze über das Brett\"."
+    },
+    {
+      "de": "Todesrüstung",
+      "en": "Soulreaper's Armor",
+      "identifier": "29",
+      "kind": "crucible_item",
+      "source": "xivapi v2, XBMItem row 29, language=de, 2026-12-18",
+      "note": "Crucible of the Unbroken gear (XBMItem); named in concept 21, K8, \"Über das Brett\" and \"Plätze über das Brett\"."
+    },
+    {
+      "de": "Rosenrüstung",
+      "en": "Briar Armor",
+      "identifier": "30",
+      "kind": "crucible_item",
+      "source": "xivapi v2, XBMItem row 30, language=de, 2026-12-18",
+      "note": "Crucible of the Unbroken gear (XBMItem); named in concept 21, K8, \"Über das Brett\" and \"Plätze über das Brett\"."
+    },
+    {
+      "de": "Feiglingsmesser",
+      "en": "Coward's Knife",
+      "identifier": "31",
+      "kind": "crucible_item",
+      "source": "xivapi v2, XBMItem row 31, language=de, 2026-12-18",
+      "note": "Crucible of the Unbroken gear (XBMItem); named in concept 21, K8, \"Über das Brett\" and \"Plätze über das Brett\"."
+    },
+    {
+      "de": "Schattenarmreif",
+      "en": "Umbral Wristlet",
+      "identifier": "34",
+      "kind": "crucible_item",
+      "source": "xivapi v2, XBMItem row 34, language=de, 2026-12-18",
+      "note": "Crucible of the Unbroken gear (XBMItem); named in concept 21, K8, \"Über das Brett\" and \"Plätze über das Brett\"."
+    },
+    {
+      "de": "Lichtmantel",
+      "en": "Astral Mantle",
+      "identifier": "35",
+      "kind": "crucible_item",
+      "source": "xivapi v2, XBMItem row 35, language=de, 2026-12-18",
+      "note": "Crucible of the Unbroken gear (XBMItem); named in concept 21, K8, \"Über das Brett\" and \"Plätze über das Brett\"."
+    },
+    {
+      "de": "Flammende Axt",
+      "en": "Flame-wreathed Axe",
+      "identifier": "38",
+      "kind": "crucible_item",
+      "source": "xivapi v2, XBMItem row 38, language=de, 2026-12-18",
+      "note": "Crucible of the Unbroken gear (XBMItem); named in concept 21, K8, \"Über das Brett\" and \"Plätze über das Brett\"."
+    },
+    {
+      "de": "Frostige Axt",
+      "en": "Icebitten Axe",
+      "identifier": "39",
+      "kind": "crucible_item",
+      "source": "xivapi v2, XBMItem row 39, language=de, 2026-12-18",
+      "note": "Crucible of the Unbroken gear (XBMItem); named in concept 21, K8, \"Über das Brett\" and \"Plätze über das Brett\"."
+    },
+    {
+      "de": "Ninja-Gewand",
+      "en": "Ninja Suit",
+      "identifier": "44",
+      "kind": "crucible_item",
+      "source": "xivapi v2, XBMItem row 44, language=de, 2026-12-18",
+      "note": "Crucible of the Unbroken gear (XBMItem); named in concept 21, K8, \"Über das Brett\" and \"Plätze über das Brett\"."
+    },
+    {
+      "de": "Windschild",
+      "en": "Wind Shield",
+      "identifier": "47",
+      "kind": "crucible_item",
+      "source": "xivapi v2, XBMItem row 47, language=de, 2026-12-18",
+      "note": "Crucible of the Unbroken gear (XBMItem); named in concept 21, K8, \"Über das Brett\" and \"Plätze über das Brett\"."
+    },
+    {
+      "de": "Bestienmesser",
+      "en": "Beastly Knife",
+      "identifier": "55",
+      "kind": "crucible_item",
+      "source": "xivapi v2, XBMItem row 55, language=de, 2026-12-18",
+      "note": "Crucible of the Unbroken gear (XBMItem); named in concept 21, K8, \"Über das Brett\" and \"Plätze über das Brett\"."
+    },
+    {
+      "de": "Diebesmesser",
+      "en": "Thief's Knife",
+      "identifier": "57",
+      "kind": "crucible_item",
+      "source": "xivapi v2, XBMItem row 57, language=de, 2026-12-18",
+      "note": "Crucible of the Unbroken gear (XBMItem); named in concept 21, K8, \"Über das Brett\" and \"Plätze über das Brett\"."
+    },
+    {
+      "de": "Diebesgewand",
+      "en": "Thief's Garb",
+      "identifier": "58",
+      "kind": "crucible_item",
+      "source": "xivapi v2, XBMItem row 58, language=de, 2026-12-18",
+      "note": "Crucible of the Unbroken gear (XBMItem); named in concept 21, K8, \"Über das Brett\" and \"Plätze über das Brett\"."
+    },
+    {
+      "de": "Diebeshandschuhe",
+      "en": "Thief's Gloves",
+      "identifier": "59",
+      "kind": "crucible_item",
+      "source": "xivapi v2, XBMItem row 59, language=de, 2026-12-18",
+      "note": "Crucible of the Unbroken gear (XBMItem); named in concept 21, K8, \"Über das Brett\" and \"Plätze über das Brett\"."
+    },
+    {
+      "de": "Diebesstiefel",
+      "en": "Thief's Boots",
+      "identifier": "60",
+      "kind": "crucible_item",
+      "source": "xivapi v2, XBMItem row 60, language=de, 2026-12-18",
+      "note": "Crucible of the Unbroken gear (XBMItem); named in concept 21, K8, \"Über das Brett\" and \"Plätze über das Brett\"."
+    },
+    {
+      "de": "Donnerrüstung",
+      "en": "Thunder Armor",
+      "identifier": "62",
+      "kind": "crucible_item",
+      "source": "xivapi v2, XBMItem row 62, language=de, 2026-12-18",
+      "note": "Crucible of the Unbroken gear (XBMItem); named in concept 21, K8, \"Über das Brett\" and \"Plätze über das Brett\"."
+    },
+    {
+      "de": "Schützender Schild",
+      "en": "Warded Shield",
+      "identifier": "63",
+      "kind": "crucible_item",
+      "source": "xivapi v2, XBMItem row 63, language=de, 2026-12-18",
+      "note": "Crucible of the Unbroken gear (XBMItem); named in concept 21, K8, \"Über das Brett\" and \"Plätze über das Brett\"."
+    },
+    {
+      "de": "Ring der Euphorie",
+      "en": "Spirited Ring",
+      "identifier": "70",
+      "kind": "crucible_item",
+      "source": "xivapi v2, XBMItem row 70, language=de, 2026-12-18",
+      "note": "Crucible of the Unbroken gear (XBMItem); named in concept 21, K8, \"Über das Brett\" and \"Plätze über das Brett\"."
+    },
+    {
+      "de": "Dämonische Rüstung",
+      "en": "Demonic Armor",
+      "identifier": "72",
+      "kind": "crucible_item",
+      "source": "xivapi v2, XBMItem row 72, language=de, 2026-12-18",
+      "note": "Crucible of the Unbroken gear (XBMItem); named in concept 21, K8, \"Über das Brett\" and \"Plätze über das Brett\"."
+    },
+    {
+      "de": "Rundschild",
+      "en": "Warrior's Buckler",
+      "identifier": "75",
+      "kind": "crucible_item",
+      "source": "xivapi v2, XBMItem row 75, language=de, 2026-12-18",
+      "note": "Crucible of the Unbroken gear (XBMItem); named in concept 21, K8, \"Über das Brett\" and \"Plätze über das Brett\"."
+    },
+    {
+      "de": "Bananen-Simulakrum",
+      "en": "Banana Simular",
+      "identifier": "150",
+      "kind": "crucible_item",
+      "source": "xivapi v2, XBMItem row 150, language=de, 2026-12-18",
+      "note": "Crucible of the Unbroken feed (XBMItem); named in concept 21, K8, \"Über das Brett\" and \"Plätze über das Brett\"."
+    },
+    {
+      "de": "Weihwasser-Simulakrum",
+      "en": "Magnum Water",
+      "identifier": "163",
+      "kind": "crucible_item",
+      "source": "xivapi v2, XBMItem row 163, language=de, 2026-12-18",
+      "note": "Crucible of the Unbroken feed (XBMItem); named in concept 21, K8, \"Über das Brett\" and \"Plätze über das Brett\"."
+    },
+    {
+      "de": "Lilien-Simulakrum",
+      "en": "Lily Simular",
+      "identifier": "166",
+      "kind": "crucible_item",
+      "source": "xivapi v2, XBMItem row 166, language=de, 2026-12-18",
+      "note": "Crucible of the Unbroken feed (XBMItem); named in concept 21, K8, \"Über das Brett\" and \"Plätze über das Brett\"."
+    },
+    {
+      "de": "Stimulanztrunk-Simulakrum",
+      "en": "Crucible Tonic",
+      "identifier": "175",
+      "kind": "crucible_item",
+      "source": "xivapi v2, XBMItem row 175, language=de, 2026-12-18",
+      "note": "Crucible of the Unbroken feed (XBMItem); named in concept 21, K8, \"Über das Brett\" and \"Plätze über das Brett\"."
+    },
+    {
+      "de": "Kopfsalat-Simulakrum",
+      "en": "Lettuce Simular",
+      "identifier": "178",
+      "kind": "crucible_item",
+      "source": "xivapi v2, XBMItem row 178, language=de, 2026-12-18",
+      "note": "Crucible of the Unbroken feed (XBMItem); named in concept 21, K8, \"Über das Brett\" and \"Plätze über das Brett\"."
+    },
+    {
+      "de": "Zitronen-Simulakrum",
+      "en": "Lemon Simular",
+      "identifier": "179",
+      "kind": "crucible_item",
+      "source": "xivapi v2, XBMItem row 179, language=de, 2026-12-18",
+      "note": "Crucible of the Unbroken feed (XBMItem); named in concept 21, K8, \"Über das Brett\" and \"Plätze über das Brett\"."
+    },
+    {
+      "de": "Stimulanzöl-Simulakrum",
+      "en": "Untaming Oil",
+      "identifier": "180",
+      "kind": "crucible_item",
+      "source": "xivapi v2, XBMItem row 180, language=de, 2026-12-18",
+      "note": "Crucible of the Unbroken feed (XBMItem); named in concept 21, K8, \"Über das Brett\" and \"Plätze über das Brett\"."
+    },
+    {
+      "de": "Tarantel-Simulakrum",
+      "en": "Tarantula Simular",
+      "identifier": "190",
+      "kind": "crucible_item",
+      "source": "xivapi v2, XBMItem row 190, language=de, 2026-12-18",
+      "note": "Crucible of the Unbroken feed (XBMItem); named in concept 21, K8, \"Über das Brett\" and \"Plätze über das Brett\"."
+    },
+    {
+      "de": "Lassi-Simulakrum",
+      "en": "Lassi Simular",
+      "identifier": "203",
+      "kind": "crucible_item",
+      "source": "xivapi v2, XBMItem row 203, language=de, 2026-12-18",
+      "note": "Crucible of the Unbroken feed (XBMItem); named in concept 21, K8, \"Über das Brett\" and \"Plätze über das Brett\"."
     }
   ]
 }
