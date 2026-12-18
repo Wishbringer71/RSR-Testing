@@ -2092,10 +2092,19 @@ ohne Regel fehlt in jedem längeren Kampf sein Schaden über Zeit.
   festen Schaden, trägt den Satz aber nicht (Wirktext 11397) und geht nach Wert, auch gegen einen höherstufigen Gegner –
   beim Aufleveln der einzige Fall, in dem er lohnt.
 - *Gelernte Immunität:*
-  - Landet ein solcher Zauber auf einer Gegnerart ohne Schaden und ohne Fehlschlag (Miss), ist die Art dagegen immun.
-    RSR sperrt die Klasse für diese Art bis zum Ende der Sitzung. Ein Fehlschlag ist die geringe Chance und sperrt nicht.
-  - Ebenso für Zustände: Meldet das Spiel für einen gesetzten Zustand Widerstand (Effektarten 52, 55, „status no
-    effect"), widersteht die Art ihm. Eine Kette, die ihn braucht, beginnt gegen sie nicht mehr (Rösselsprünge).
+  - Landet ein solcher Zauber auf einer Gegnerart ohne Schaden, ohne Zustand und ohne Fehlschlag (Miss), ist die Art
+    dagegen immun. RSR sperrt die Klasse für diese Art bis zum Ende der Sitzung. Ein Fehlschlag ist die geringe Chance
+    und sperrt nicht. Die Meldung „Unverwundbar“ ist so die Antwort auf die Immunität der Art; sie sperrt nur dann
+    nicht, wenn das Ziel einen Zustand der Unverwundbarkeit trägt, also eine Phase des Kampfes durchläuft.
+  - Ebenso für Zustände, auf zwei Wegen. Meldet das Spiel für einen gesetzten Zustand vollen Widerstand (Effektarten 52
+    und 55), widersteht die Art ihm. Trifft ein Zauber mit Schaden, ohne dass der Zustand landet, den sein Wirktext ohne
+    Chance verspricht, und ohne Widerstandsmeldung und Unverwundbarkeit, gilt die Art ebenso als widerstehend. Eine
+    Kette, die den Zustand braucht, beginnt gegen sie nicht mehr (Rösselsprünge).
+  - Ausgenommen ist ein Zustand, dessen Wirktext sagt, dass er bei wiederholter Anwendung nachlässt, bis das Ziel eine
+    Weile immun ist (Lightheaded aus Replikator): Sein Widerstand sagt nichts über die Art.
+  - Effektart 20, die Meldung, dass ein Zustand ohne Wirkung blieb, zählt nicht als Widerstand. Ob sie Widerstand oder
+    einen schon liegenden stärkeren Zustand meldet, ist unbelegt. Als Widerstand gelesen, sperrte ein Irrtum die Kette
+    für die ganze Sitzung; ungelesen kostet er einen Zauber.
   - Sitzung statt Datei: Die Tabellen auf Platte tragen Revision und Quarantäne (Konzept 13,
     „Gelernte Tabellen über Spielversionen: Revision, Absicherung, Anzeige“). Hier kostet ein Irrtum einen Zauber je Art
     und Sitzung. Im Masked Carnivale gelten zuerst die Widerstände aus dem Blatt (Konzept 22,

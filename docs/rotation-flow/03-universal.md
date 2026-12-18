@@ -1381,8 +1381,7 @@ schreibt „starfall: waits for phantom rejuvenation …“. *Herkunft:* Anlass 
     `BenedictionHeal`, die LP-Schwelle für Benediktion – ab Werk bei BeirutaWHM 15 %, bei WHM_Reborn 30 %. WHM_Reborn
     heilte dann mit BeirutaWHMs Schwelle. Erhebung am 13.12.2026: 27 von 494 Optionsnamen teilen sich zwei Rotationen desselben Jobs (Beschwörer 8,
     Astrologe 7, Rotmagier 6, Weißmagier 3, Weiser 2, Piktomant 1), alle mit gleichem Typnamen. Warum BeirutaWHM
-    fehlte, zeigt die eine Zeile nicht [Schätzung: ein gescheiterter Konstruktor beim Laden; dann steht „Failed to
-    create the rotation: BeirutaWHM“ im Protokoll].
+    fehlte, zeigt die eine Zeile nicht [Schätzung: ein gescheiterter Konstruktor beim Laden; dann steht „Failed to create the rotation: Name“ mit Name BeirutaWHM im Protokoll].
   - *Optionen:* (0) Nullvariante. (a) Die Ersatzrotation liest Voreinstellungen, solange sie nicht gewählt ist; was er
     in der Zeit an ihr ändert, ginge weiter unter den Schlüssel der gewählten. (b) Die Wahl auf die Ersatzrotation
     umschreiben: Die gewählte, die nur kurz fehlt, wäre danach verloren. (c) die geltende Regel dieses Punkts.
@@ -2154,7 +2153,7 @@ Dieser Abschnitt trägt, welcher Gegner für die Einzelzielwahl als angreifbar g
 („Die Einstellung „Engage settings“ gilt auch für Flächen“).
 
 *„Previously engaged" heißt: schon im Kampf mit dir oder der Gruppe (A976).* Der Text der Einstellung bindet: „Previously
-engaged targets (Non-Tanks)“ und in der Gruppe ebenso „All targets when solo …, or previously engaged“. RSR las ihn als „hat
+engaged targets (non-tanks)“ und in der Gruppe ebenso „All targets when solo …, or previously engaged“. RSR las ihn als „hat
 gerade ein Ziel“ (`TargetObject`). Ein Gegner, der auf sich selbst wirkt, hat keines, auch wenn die Gruppe ihn längst
 angreift. *Anlass (24.11.2026, Singularitäts-Reaktor, Rotmagier):* Zephirin wirkte „Heiliges Kreuz“ (20 s; BossModReborn:
 Raidwide, Schaden nach seinen Rest-LP). RSR griff ihn bis 18:22:24 an und dann 17 s nicht mehr, nur die Auto-Angriffe trafen
@@ -3009,8 +3008,7 @@ Stufe 2 40 %, Stufe 3 80 %; Action-Blatt), ohne Wirkzeit. Es geht, wenn die Abwe
 - Kein Treffer, dem du ausweichen musst, in der Sperre („Ausweichen in der Sperre (Tank, Heiler)“).
 
 **Heiler** (A630): Das Limit Break heilt dich und alle Mitglieder in 50 Yalm um 25 / 60 / 100 % der maximalen LP nach 2 s
-Wirkzeit (Action-Blatt); Stufe 3 belebt dazu alle Toten mit vollen LP und MP und ohne Schwäche (Wiki; im Spiel: „Raise at
-level 3"). Es geht,
+Wirkzeit (Action-Blatt); Stufe 3 belebt dazu alle Toten mit vollen LP und MP und ohne Schwäche (Wiki; Wirktext von Pulse of Life, Aktion 208, xivapi v2, gelesen 18.12.2026: „Restores 100% of own HP and the HP of all nearby party members, including ones KO'd.“). Es geht,
 - wenn mehr als ein Mitglied in Reichweite in der kritischen Klasse steht – die volle Leiste kostet nichts außer der
   Sperre, und ihre Füllung ginge sonst verloren; ob eine bereite sofortige Flächenheilung vorgeht, die ebenfalls alle
   heilt, ist offen (TODO,
@@ -4966,8 +4964,7 @@ Strecke und die Ladezeit (beim Taurus rund 8 s abseits) und nur, solange der Zä
   auf „Full“, ist das von RSRs Wert nicht zu unterscheiden und wird zurückgestellt; gespeichert bleibt deine Wahl.
   Endet RSR mitten im Zähler unsauber (Absturz), bleibt „Full“ bis zum nächsten Laden von BossMod; gespeichert wird es
   nicht. Kennt BossMod das Feld nicht (ältere Fassung), antwortet es mit einer Fehlermeldung, und RSR ändert nichts.
-  Spur: „death counter move: … runs, … s left - BossMod's AI walks you in movement mode Full“, „death counter move:
-  movement mode PositionalOnly given back“.
+  Spur: „death counter move: … runs, … s left - BossMod's AI walks you in movement mode Full“, „death counter move: movement mode X given back“ (X: der Modus davor, etwa PositionalOnly).
 - *Im Fenster:* RSR legt einmal je Sitzung die Voreinstellung „RSR Death Counter“ an („Automatic movement“: Ziel Pathfind)
   und aktiviert sie; das Positional-Fenster schließt solange („a death counter runs“). Endet der Zähler oder eine
   Bedingung, deaktiviert RSR sie wieder; du bleibst stehen, wo du bist.
@@ -6215,8 +6212,9 @@ Abklingzeit auf den Buff.
     (Gegenthese 1, allein); *in der Gruppe* (auch Trust und Duty Support) nur, wenn t kürzer als ein GCD ist – die
     sichere Annahme „die Gruppe drückt“: Im Modell gewinnt Halten dann nur, wenn die Pause in den ersten 2 s des
     Fensters beginnt, also bevor ein zweiter GCD darin landet.
-  - *Spur:* je Aktion und Pause eine Zeile „downtime hold: AKTION waits - pause in t s for p s, its window is d s, alone
-    or in a group“.
+  - *Spur:* je Aktion und Pause eine Zeile der Form „downtime hold: Name waits - pause in X s for Y s, its window is
+    N s, …“ und am Ende „alone“ oder „in a group“; X ist die Zeit bis zur Pause, Y ihre Länge, N das Fenster des
+    Verstärkers.
   - *Nicht davon berührt:* Ohne BossMod-Modul (keine Pause vorhergesagt) oder ohne bekanntes Ende wartet nichts.
     Gehalten wird nur ein Verstärker; Schaden, DoTs und Ladungen bleiben K2 und K5. Allein trägt das die Rechnung „das
     ganze Fenster nach der Pause“ nur zum Teil: Die Burst-Aktionen, die die Rotation an den Verstärker bindet, warten

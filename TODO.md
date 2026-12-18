@@ -468,16 +468,6 @@ falschen Datei. Ort: `check_concept_refs.py`. Nächster Schritt: ein Verweis „
 gefunden, wenn Datei NN einen Titel „Kn –“ führt; Selbsttest mit dem Fall „concept 01, K12“. Konzept 20, „Wie die
 Ordnung gehalten wird“.
 
-### Dokumentprüfung: Zitate über einen Zeilenumbruch ungeprüft · N
-
-D3 liest jede Zeile für sich: Ein englisches Zitat, das über einen Zeilenumbruch läuft, prüft es nie. Ein umbenanntes
-Optionslabel oder eine geänderte Spurzeile bleibt so im Konzept stehen, und wer danach sucht, findet sie im Fenster
-nicht. Am 18.12.2026 liefen 111 Zitate über einen Umbruch, die keinem Text des Codes gleichen und nicht in der Liste
-der fremden Zitate stehen. Ort: `check_doc_currency.py`, D3. Nächster Schritt, zu Beginn von Schritt 3: D3 liest jeden
-Absatz verbunden (Zeilen eines Codezauns und zwei Listenpunkte getrennt, die Wörter eines solchen Zitats nicht als
-Prosa) mit Selbsttestfällen, die am heutigen Stand anschlagen; dann jedes der 111 Zitate mit Quelle in die Liste oder
-gegen den Code berichtigt. Konzept 20, „Aktualität der Dokumente“.
-
 ### refscan: läuft nur beim Upstream-Sync · N
 
 Eine neue Fassung von ECommons, RebornMaterial oder Dalamud.NET.Sdk über das Prüfskript der Abhängigkeiten, oder eine

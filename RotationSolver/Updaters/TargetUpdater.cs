@@ -587,7 +587,7 @@ internal static partial class TargetUpdater
 			}
 		}
 
-		// H2 as its option text states it: "Raise non-Healers from bottom of party list to the top".
+		// H2 as its option text states it: "Raise non-healers from the bottom of the party list up".
 		// Healers keep the list order; the tank, off-healer and remaining lists turn.
 		if (Service.Config.H2)
 		{

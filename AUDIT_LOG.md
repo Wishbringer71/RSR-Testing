@@ -37480,6 +37480,49 @@ nach den Durchgängen je Konzept offen standen.
   über Konzept 21 vollständig und die übrigen Konzepte für „Linie“ und Soulreaper's Armor.
 - *Prüfgrad:* statisch; Dokumentprüfungen ohne Befund.
 
+### A1186 · Schritt 3: D3 liest Absätze, Lücken und verbundene Literale; Zitate gegen den Code (18.12.2026)
+
+Schritt 3 seines Auftrags vom 16.12.2026 (Code gegen die berichtigten Konzepte), erster Punkt, am Stand 3c8cbf877: die
+Dokumentprüfung D3 (`check_doc_currency.py`) prüfte englische Zitate nicht, die über einen Zeilenumbruch laufen (TODO
+„Dokumentprüfung: Zitate über einen Zeilenumbruch ungeprüft“, 111 Zitate). Ein umbenanntes Optionslabel oder eine
+geänderte Spurzeile blieb so im Konzept, und wer danach sucht, findet sie im Fenster nicht.
+- *Prüfmittel, berichtigt (es maß das Falsche):* D3 liest jedes Zitat mit seinem Absatz (Zeilen eines Codezauns und zwei
+  Listenpunkte getrennt) und nennt die erste Zeile. Drei weitere Defekte derselben Klasse, „Text des Codes nicht als
+  Text gelesen“: (1) Ein Literal in einer Interpolationslücke (`$"…{(x ? " (known only …)" : "")}"`) galt nicht als
+  Text; vier Spurtexte dieser Form standen als „not in the code“. (2) Ein Wirktext aus zwei `<para>`-Absätzen einer
+  Ressource galt als zwei Texte. (3) Literale, die der Code mit einem bloßen „+“ verbindet, galten als getrennte Texte;
+  der Tooltip „Use the invulnerability before a tankbuster nothing less survives“ läuft so über zwei Zeilen. Dazu
+  markiert „als“ jetzt Deutsch. Selbsttest: Regressionsfälle für jeden Punkt, mit dem Zwilling, der weiter anschlagen
+  muss (ein Literal in der Lücke, an den Text davor geklebt; ein geänderter Wirktextsatz; zwei Literale mit einem Wert
+  dazwischen). Mutanten ohne Lückenlesung, ohne Absatzverbindung der Ressource, ohne „als“, ohne Plus-Verbindung und mit
+  Verbindung über jeden Ausdruck scheitern je am Selbsttest.
+- *Befunde Konzept gegen Code, berichtigt:* (a) Konzept 01, Blaumagier, „Gelernte Immunität“: nannte als
+  Widerstandsmeldung die Effektarten 52, 55 und „status no effect“. Der Code (`Watcher.AreaDamage.cs`,
+  `OwnHitWatch.Outcome`) liest nur 52 und 55 (ECommons `FullResistStatus`, `FullResistStatus2`; `StatusNoEffect` ist 20)
+  und lernt seit dc810682d auf einem zweiten Weg: ein Treffer mit Schaden ohne den Zustand, den der Wirktext ohne Chance
+  verspricht. Ein nachlassender Zustand (Lightheaded aus Replikator) ist ausgenommen; Unverwundbarkeit sperrt nur ohne
+  Zustand der Unverwundbarkeit. Das Konzept trägt jetzt alle drei, dazu Effektart 20 als ausgeschlossen mit Grund: Ob
+  sie Widerstand meldet, ist unbelegt, und als Widerstand gelesen sperrte ein Irrtum die Kette für die Sitzung. (b)
+  Konzept 03, Limit Break der Heiler: „im Spiel: Raise at level 3“ ist kein Spieltext; der Wirktext von Pulse of Life
+  (Aktion 208, xivapi v2) lautet „Restores 100% of own HP and the HP of all nearby party members, including ones KO'd.“
+  und steht jetzt dort. (c) Konzept 11, `H2`: zitierte den Optionstext vor Upstream 64413ccef und 33ba1debd; jetzt der
+  heutige samt Beschreibung. Das Verhalten (Listen der Tanks, Nebenheiler und übrigen umgedreht, die der Heiler nicht)
+  passt zu ihm; der Kommentar in `TargetUpdater.cs` zitiert jetzt ebenfalls den heutigen Text. (d) Konzept 13: zitierte
+  den Tooltip der Unverwundbarkeit vor f2643919e; jetzt der heutige, und dass eine Vorhersage von BossModReborn allein
+  nichts bekommt, steht als Aussage des Konzepts (die Regel liest nur gemessene Tankbuster). (e) Konzept 03: „Previously
+  engaged targets (non-tanks)“ in der Schreibung des Fensters. (f) Release-Text `fork-changes-in-play.md`: der Verweis
+  nennt den ganzen Titel. (g) Spurzeilen mit eingesetztem Wert (Konzept 02 zweimal, 03 dreimal) stehen mit Platzhalter,
+  damit D3 sie weiter am Code prüft.
+- *Fremde Texte:* 38 Zitate stehen mit ihrer Herkunft aus dem Dokument in `doc_quotes_foreign.json`; Herkunft, die das
+  Dokument nicht nennt, habe ich am Klon (BossModReborn 078172423 vom 12.12.2026) oder an xivapi v2 nachgewiesen
+  (Hypodermic Hustle 44978, the Dragon's Voice 3344, Heavy Blast Cannon 37345) oder nicht genauer gefasst als dort.
+- *Verlauf von D3 am Baum:* 51 Befunde mit Absatzlesung; 48 nach Lücken, Wirktextabsätzen und „als“; 42 nach (a), (c)
+  bis (f) und der Plus-Verbindung; 38 nach den Platzhaltern; 0 nach (b) und den Fremdzitaten.
+- *Konzept 20, D3:* Kriterium und Lücken nachgezogen; der TODO-Eintrag ist entfernt.
+- *Umfang:* jedes Zitat, das D3 an diesem Stand liest, in allen Markdown-Dateien des Baums; Zitate unter drei Wörtern
+  und deutsche liest D3 nicht.
+- *Prüfgrad:* Prüfskript mit Selbsttest und Mutanten; die Konzeptstellen statisch am Code.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
@@ -37911,3 +37954,5 @@ geben den Stand vom 14.10.2026 wieder.
 | C274 | Konzept 11, „Angrenzende Einstellungen und Sperren“: „außer der Heilfähigkeit für ein Mitglied in Klasse 1, die beim freien GCD gedrückt wird und ihn um ihre Ausführungssperre schiebt (Konzept 07, A479). Ein Leser in `DoAction` bleibt ausgeschlossen“ | Widerrufen in A1137: Seit A1036 geht diese Heilfähigkeit an der letzten halben Sekunde in `CanDoAnAction` und `DoAction` und an einer eingereihten Aktion vorbei; ausgeschlossen bleibt nur ein allgemeiner Leser für jede Fähigkeit. Am Code nachzuprüfen in Schritt 3. | Konzept 07, „Die Notfallheilung zwischen zwei Zaubern“ |
 | C275 | Konzept 07 (Stand b5d3fcdc2): „eine GCD-Heilung [blickt voraus] um den Rest des GCD und ihren Wirkvorgang“ | Widerrufen in A1137: Der Vorlauf rechnet GCD-Rest und einen vollen GCD, nicht die Wirkzeit; das ist ein offener Defekt im TODO. | Konzept 08, „Der Verbraucher: vorausberechnete Gesundheit statt zweiter Mechanismus“ |
 | C276 | Konzept 09, „Die Regeln je Fähigkeit, mit Grund“ (Stand 2a2ffb5e2): „Die Größe misst die Flächentabelle; die Schranke liest sie, ohne die schon stehende Minderung abzuziehen, also bekommt ein großer Treffer weiter beide.“ | Widerrufen in A1138: Konzept 08, „Warum die Schranke so misst“, liest den Treffer unter der Minderung, die beim Einschlag noch steht; ob er das zweite Werkzeug bekommt, entscheidet, ob ihr Rest ein ungeschütztes Mitglied in Gefährdungsklasse 1 brächte. | `docs/rotation-flow/09-tank-selfprotection.md` |
+| C277 | Konzept 01, Blaumagier, „Gelernte Immunität“ (Stand 3c8cbf877): „Meldet das Spiel für einen gesetzten Zustand Widerstand (Effektarten 52, 55, „status no effect"), widersteht die Art ihm.“ | Widerrufen in A1186: Der Code liest nur 52 und 55; Effektart 20 zählt nicht, und ein zweiter Lernweg fehlte im Konzept. | Konzept 01, „Gelernte Immunität“ |
+| C278 | Konzept 03, Limit Break der Heiler (Stand 3c8cbf877): „im Spiel: „Raise at level 3"“ | Widerrufen in A1186: kein Spieltext; der Wirktext von Pulse of Life (208) sagt „including ones KO'd“. | Konzept 03, „Heiler“ im Limit Break |

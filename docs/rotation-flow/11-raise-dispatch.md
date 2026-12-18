@@ -708,8 +708,8 @@ jede Bedingung einmal aus und begründet mit demselben Wert.
   die Wiederbelebung höchstens um diese Zeit; die Zeile trägt den richtigen Grund, und eine längere Bewegung wird
   erkennbar.
 
-**`H2` folgt seinem Optionstext (A145).** „Raise non-Healers from bottom of party list to the top
-(Light Party 2 Healer Behavior)": Bei `H2` werden die Listen der toten Tanks, der Nebenheiler und der
+**`H2` folgt seinem Optionstext (A145).** „Raise non-healers from the bottom of the party list up“, Beschreibung
+„For the second healer in a light party.“: Bei `H2` werden die Listen der toten Tanks, der Nebenheiler und der
 übrigen umgedreht, die der Heiler nicht (A145); der Sonderfall für `PartyAndAllianceHealers` folgt dem Text ebenso.
 Vorgabe des
 Auftraggebers: Die Regeln der Einstellungstexte sind einzuhalten.

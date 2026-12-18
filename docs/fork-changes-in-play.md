@@ -706,7 +706,7 @@ the low 16 bits only, and a raidwide that hit a tank harder than that could be r
   opened for every tankbuster BossModReborn announced and for every cast an enemy aimed at its own
   target, so Damnation and Rampart went out for a buster BossModReborn had marked as not hitting you.
   It now spends a defence that protects only you only when the hit reaches you (see "Area defence asks
-  whether the party is hit"); an announced tankbuster whose targets BossModReborn does not name still
+  whether the party is hit; your own cooldowns ask whether you are."); an announced tankbuster whose targets BossModReborn does not name still
   counts as hitting a tank.
 -  **A measured tankbuster gets the mitigation it needs** —
   `Spend only the mitigation a measured tankbuster needs`, **on by default**. When a tankbuster the

@@ -23,6 +23,7 @@ Usage: check_doc_currency.py [--strict] [--self-test] [--show FILE]
 Exit code 1 with --strict when a check finds something; the report names file and line.
 """
 
+import bisect
 import os
 import json
 import re
@@ -57,7 +58,7 @@ GERMAN_SHARE = 0.5
 # "was", "die", "in", "an", "also", "will", "den" and "mit" are left out, so an English text never holds one of these.
 GERMAN_WORDS = frozenset("""ich du er wir ihr und oder nicht ist sind der dem des das ein eine einem einen einer eines
     zu zum zur auf dass wenn auch noch nur tu tue mach kein keine keinen sich bei nach aus wie wird werden kann muss
-    soll aber schon mal jetzt hier dort dann denn doch oft immer diese dieser dieses von durch statt""".split())
+    soll aber schon mal jetzt hier dort dann denn doch oft immer diese dieser dieses von durch statt als""".split())
 # Code, not text: an expression, a call, a comparison.
 CODE_LIKE = re.compile(r"&&|\|\||->|==|[<>]=?\s*\d|\w\(|\b[A-Za-z]+\.[A-Za-z]+\b|\w\s*[+*/]\s*\w")
 # A placeholder of a trace or window text written out in the document: "sold X", "take X - drop Y", "Name +N %", and a
@@ -69,6 +70,12 @@ CHRONICLE = re.compile(r"\b[Bb]is A\d+\b|\berste[nr]? Fassung\b|Prüfrunde|Ergä
                        r"\bstand hier\b|\bhieß hier\b|\b[Vv]orher (?:stand|galt|hieß|las|nahm|zählte|prüfte|rechnete)\b")
 RANGE_BEFORE = re.compile(r"[AC]\d+\s*$")
 QUOTED_SPAN = re.compile(r"„[^„“\"\n]*[“\"]|`[^`\n]*`")
+
+# D3 reads a quote with its paragraph: the documents break their lines at 120 characters, and a quote read line by
+# line was never checked when it ran over a break (106 such quotes stood unread on 18.12.2026). A line break inside a
+# block joins; a blank line, a heading, a table row, a list item, a block quote and a code fence start a new block, and
+# the lines of a fenced block stay apart.
+BLOCK_START = re.compile(r"\s*(?:$|#|\||[-*+] |\d+\. |>|```)")
 
 # D6
 HEADING = re.compile(r"^### A(\d+) · (.+)$")
@@ -85,14 +92,37 @@ def documents(files):
     return [f for f in files if f.endswith(".md") and not f.startswith(EXEMPT) and f not in EXEMPT]
 
 
+def wrapped(text):
+    """The document with each line break inside a block made a space, and the offset at which each line starts."""
+    lines = text.split("\n")
+    out, starts, pos, fence = [], [], 0, False
+    for i, line in enumerate(lines):
+        opens = line.lstrip().startswith("```")
+        if i:
+            before = lines[i - 1]
+            join = not fence and not opens and before.strip() and not BLOCK_START.match(line) \
+                and not before.lstrip().startswith(("#", "|", "```"))
+            out.append(" " if join else "\n")
+            pos += 1
+        if opens:
+            fence = not fence
+        starts.append(pos)
+        out.append(line)
+        pos += len(line)
+    return "".join(out), starts
+
+
 def norm(text):
     return re.sub(r"\s+", " ", text).strip()
 
 
 def string_literals(text):
     """The string literals of C# source, comments skipped: a comment quoting a concept's German heading is no text of
-    the code, and reading it as one made German words look like the code's own (measured 15.12.2026)."""
+    the code, and reading it as one made German words look like the code's own (measured 15.12.2026). Literals joined
+    by a bare "+" are one text of the program and are read as one: a tooltip split over two source lines stood as "not
+    in the code" when quoted across the join (18.12.2026). A "+" with anything else between keeps them apart."""
     out, i, n = [], 0, len(text)
+    last, last_end = -1, -1
     while i < n:
         c = text[i]
         if text.startswith("//", i):
@@ -107,26 +137,59 @@ def string_literals(text):
                 j += 2 if text[j] == "\\" else 1
             i = j + 1
         elif c == '"' or (c in "@$" and text[i + 1:i + 3] in ('"', '@"', '$"') or text[i + 1:i + 2] == '"'):
-            start = text.index('"', i)
-            verbatim = "@" in text[i:start]
-            j, buf = start + 1, []
-            while j < n:
-                if verbatim and text.startswith('""', j):
-                    buf.append('"')
-                    j += 2
-                elif not verbatim and text[j] == "\\":
-                    buf.append(text[j:j + 2])
-                    j += 2
-                elif text[j] == '"' or (not verbatim and text[j] == "\n"):
-                    break
-                else:
-                    buf.append(text[j])
-                    j += 1
-            out.append("".join(buf))
-            i = j + 1
+            joined = last >= 0 and re.fullmatch(r"\s*\+\s*", text[last_end:i]) is not None
+            i = literal(text, i, out)
+            if joined:
+                out[last] += out.pop()
+            else:
+                last = len(out) - 1
+            last_end = i
         else:
             i += 1
     return out
+
+
+def literal(text, i, out):
+    """Reads the literal that opens at i into out and returns the index after it. An interpolation hole is kept as
+    "{}" and the literals inside it are read as literals of their own: a trace text chosen in a hole
+    (`$"at you{(x ? " (known only as a cast)" : "")}"`) is text of the code, and the operators between such literals
+    are not (18.12.2026: four trace texts of this form stood as "not in the code")."""
+    n = len(text)
+    start = text.index('"', i)
+    verbatim = "@" in text[i:start]
+    interpolated = "$" in text[i:start]
+    j, buf = start + 1, []
+    while j < n:
+        if verbatim and text.startswith('""', j):
+            buf.append('"')
+            j += 2
+        elif not verbatim and text[j] == "\\":
+            buf.append(text[j:j + 2])
+            j += 2
+        elif interpolated and text[j:j + 2] in ("{{", "}}"):
+            buf.append(text[j])
+            j += 2
+        elif interpolated and text[j] == "{":
+            depth, j = 1, j + 1
+            while j < n and depth:
+                if text[j] == '"' or text[j:j + 2] in ('@"', '$"') or text[j:j + 3] in ('$@"', '@$"'):
+                    j = literal(text, j, out)
+                elif text[j] == "'":
+                    k = j + 1
+                    while k < n and text[k] != "'":
+                        k += 2 if text[k] == "\\" else 1
+                    j = k + 1
+                else:
+                    depth += {"{": 1, "}": -1}.get(text[j], 0)
+                    j += 1
+            buf.append("{}")
+        elif text[j] == '"' or (not verbatim and text[j] == "\n"):
+            break
+        else:
+            buf.append(text[j])
+            j += 1
+    out.append("".join(buf))
+    return j + 1
 
 
 def code_text(root, files):
@@ -143,7 +206,11 @@ def code_text(root, files):
             pieces += (root / f).read_text(encoding="utf-8", errors="replace").split("\n")
         elif f.endswith(".resx"):
             text = (root / f).read_text(encoding="utf-8", errors="replace")
-            pieces += re.findall(r"<value>(.*?)</value>", text, re.S)
+            # A value of the generated tables holds the effect text as XML doc lines ("/// &lt;para&gt;…&lt;/para&gt;");
+            # its sentences are read as one text, so a quote of two of them stands as the game writes it.
+            for value in re.findall(r"<value>(.*?)</value>", text, re.S):
+                value = re.sub(r"&lt;/?para&gt;|^\s*///", " ", value, flags=re.M)
+                pieces.append(value.replace("&lt;", "<").replace("&gt;", ">").replace("&amp;", "&"))
     return "\n".join(norm(p) for p in pieces)
 
 
@@ -161,15 +228,16 @@ def words(text):
     return re.findall(r"[a-z]+", text.lower())
 
 
-def english_quotes(line, german):
-    for m in QUOTE.finditer(line):
+def english_quotes(text, german):
+    """Each English quote of the text with the offset it starts at."""
+    for m in QUOTE.finditer(text):
         q = norm(m.group(1) or m.group(2) or m.group(3))
         if len(q.split()) < 3 or not ENGLISH.fullmatch(q) or CODE_LIKE.search(q):
             continue
         ws = words(q)
         if not ws or sum(w in german for w in ws) >= GERMAN_SHARE * len(ws) or GERMAN_WORDS.intersection(ws):
             continue
-        yield q
+        yield m.start(), q
 
 
 def quote_found(quote, blob):
@@ -195,7 +263,9 @@ def check(root):
     texts = {doc: (root / doc).read_text(encoding="utf-8") for doc in docs}
     prose = set()
     for text in texts.values():
-        prose |= set(re.findall(r"[a-zäöüß]+", re.sub(r"„[^„“\"\n]*[“\"]|`[^`\n]*`|\"[^\"\n]*\"", " ", text).lower()))
+        # The quotes are cut from the joined paragraphs, so the words of a quote over a line break stay out of the prose.
+        prose |= set(re.findall(r"[a-zäöüß]+", re.sub(r"„[^„“\"\n]*[“\"]|`[^`\n]*`|\"[^\"\n]*\"", " ",
+                                                      wrapped(text)[0]).lower()))
     german = prose - english
     # A quote that is a heading or a bold paragraph title of a document refers to that section ("Score mit Risiko");
     # it is no text of the code.
@@ -214,18 +284,19 @@ def check(root):
     found = {"D2": [], "D3": [], "D5": [], "D6": []}
     quoted_foreign = set()
     for doc in docs:
+        joined, starts = wrapped(texts[doc])
+        for start, q in english_quotes(joined, german):
+            if q in titles or q.rstrip(".:") in titles:
+                continue
+            if q in foreign:
+                quoted_foreign.add(q)
+            elif not quote_found(q, blob):
+                found["D3"].append(f"{doc}:{bisect.bisect_right(starts, start)}: quote not in the code: {q}")
         concept = doc.startswith(CONCEPTS) and doc not in CONCEPT_EXEMPT
         for number, line in enumerate(texts[doc].split("\n"), 1):
             for m in PATH.finditer(line):
                 if not path_exists(root, m.group(1), files):
                     found["D2"].append(f"{doc}:{number}: path `{m.group(1)}` does not exist")
-            for q in english_quotes(line, german):
-                if q in titles or q.rstrip(".:") in titles:
-                    continue
-                if q in foreign:
-                    quoted_foreign.add(q)
-                elif not quote_found(q, blob):
-                    found["D3"].append(f"{doc}:{number}: quote not in the code: {q}")
             if concept:
                 bare = QUOTED_SPAN.sub("", line)
                 for m in CHRONICLE.finditer(bare):
@@ -267,7 +338,10 @@ def self_test():
         (root / "RotationSolver" / "Engine").mkdir(parents=True)
         (root / "RotationSolver" / "Engine" / "Opt.cs").write_text(
             '// concept 01, "Was gilt beim Anfreunden"\n'
-            'class C { string a = "Check where movement actions land"; string b = $"not now - {x} turns with you"; string c = $"take {i} - drop {j} when asked"; }\n',
+            'class C { string a = "Check where movement actions land"; string b = $"not now - {x} turns with you"; string c = $"take {i} - drop {j} when asked"; }\n'
+            'class D { string d = $"tankbuster coming at you{(x ? " (known only as a cast at you, nothing else held)" : string.Empty)}:"; }\n'
+            'class E { string e = "Before a measured hit your shield goes. A first " +\n  "seen marker gets nothing at all."; '
+            'string f = "The left half of a text " + x + "and its right half after a value"; }\n',
             encoding="utf-8")
         (root / "docs" / "rotation-flow").mkdir(parents=True)
         (root / "docs" / "rotation-flow" / "01-x.md").write_text(
@@ -291,13 +365,27 @@ def self_test():
             "Die Notiz „Augenblickswert statt Verlauf“ und „diese Phase aufgeben“ sind deutsch.\n"         # 19 clean
             "Die Option „Stop the station timer by distance“ fehlt im Code.\n"                            # 20 D3
             "Offen: TODO, „Take movement actions when asked“.\n"                                                  # 21 clean: TODO title
-            "Die Spur „Take movement actions when not asked“ fehlt.\n",                               # 22 D3
+            "Die Spur „Take movement actions when not asked“ fehlt.\n"                               # 22 D3
+            "Die Option „Use the old\npull timer“ steht über einem Umbruch.\n"                            # 23 D3, 24
+            "Die Option „Check where movement\n  actions land“ steht im Code.\n"                           # 25 clean, 26
+            "```\nx = „Alpha beta gamma\ndelta epsilon“\n```\n"                                          # 27-30 clean: fence
+            "- Punkt „Kappa lambda omicron\n- sigma upsilon“\n"                                          # 31-32 clean: items
+            "\nDie Spur „(known only as a cast at you, nothing else held)“ steht in einer Lücke.\n"        # 34 clean: hole
+            "Die Spur „tankbuster coming at you (known only as a cast at you, nothing else held)“ klebt.\n"  # 35 D3
+            "Der Wirktext „Enters the trance and summons the wyrm. The wyrm will strike on its own“ hält.\n"  # 36 clean
+            "Der Wirktext „Enters the trance and summons a wyrm“ steht so nicht da.\n"                     # 37 D3
+            "Seine Vorgabe „als experimentelles feature einbauen“ ist deutsch.\n"              # 38 clean
+            "Der Tooltip „A first seen marker gets nothing at all“ läuft über ein Plus.\n"          # 39 clean: joined
+            "Die Spur „The left half of a text and its right half“ hat einen Wert dazwischen.\n",   # 40 D3
             encoding="utf-8")
         (root / "docs" / "rotation-flow" / "06-fork-audit.md").write_text("Bis A12 galt.\n`docs/gone/x.md`\n",
                                                                          encoding="utf-8")
         (root / "foreign.json").write_text(json.dumps({"Remove extra animation lock delay": "BossModReborn",
                                                        "An entry nobody quotes any more": "BossModReborn"}),
                                            encoding="utf-8")
+        (root / "RotationSolver" / "Engine" / "Ids.resx").write_text(
+            "<root><data name=\"A\"><value>/// &lt;para&gt;Enters the trance and summons the wyrm.&lt;/para&gt;\n"
+            "/// &lt;para&gt;The wyrm will strike on its own.&lt;/para&gt;</value></data></root>\n", encoding="utf-8")
         (root / "TODO.md").write_text("# TODO\n\n### Take movement actions when asked · N, U\n", encoding="utf-8")
         (root / "AUDIT_LOG.md").write_text("### A1 · Erster (01.01.2026)\n### A3 · Dritter\n| C1 | x |\n| C3 | y |\n",
                                            encoding="utf-8")
@@ -310,8 +398,12 @@ def self_test():
             "foreign text, German quotes (also word for word, with a function word), a section title, a code expression and a "
             "placeholder text pass; an English text with the homograph 'was' is still found; a German opening quote closed "
             "by a straight one is read like the typographic pair; 'statt' and 'diese' mark German, an English word "
-            "that contains them does not; a TODO title without its marker passes, a longer text is still found":
-                lines["D3"] == [5, 13, 16, 17, 20, 22],
+            "that contains them does not; a TODO title without its marker passes, a longer text is still found; a quote over a "
+            "line break is read with its paragraph and named at its first line, the lines of a code fence and two list "
+            "items are not joined; a literal inside an interpolation hole passes, glued to the text around the hole it is "
+            "found; two paragraphs of an effect text read as one, a changed one is found; 'als' marks German; literals joined by a "
+            "bare '+' read as one text, a value between two literals keeps them apart":
+                lines["D3"] == [5, 13, 16, 17, 20, 22, 23, 35, 37, 40],
             "an entry no document quotes any more is found":
                 any("An entry nobody quotes" in x for x in found["D3"]),
             "'Bis A592' and 'erste Fassung' are found; a range 'A85 bis A104' and a quoted example are not":

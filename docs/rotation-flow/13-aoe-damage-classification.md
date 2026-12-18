@@ -1895,8 +1895,8 @@ mit 1000 %).**
   einen Treffer bis rund 197 % der Maximalgesundheit (85 % ÷ (0,8 × 0,6 × 0,9)), mit weiteren Gliedern mehr. Ein Treffer
   von 150 % ist also kein solcher Fall; für ihn wählt der Plan ein Bündel.
 - *Erster Cast:* Der alte Wert nennt den Treffer überlebbar, und gegen eine Aktion, die nicht als tödlich gemessen ist,
-  gibt RSR keine Unverwundbarkeit („A BossModReborn prediction, an action not yet measured and a marker seen for the
-  first time get nothing"). Der Tank stirbt – unter jeder Regel, auch unter dem Grundsatz: Er verbietet dem alten Wert
+  gibt RSR keine Unverwundbarkeit („An unmeasured cast or a first-seen marker gets nothing.“). Eine Vorhersage von
+  BossModReborn allein bekommt ebenso keine: Die Regel liest nur gemessene Tankbuster. Der Tank stirbt – unter jeder Regel, auch unter dem Grundsatz: Er verbietet dem alten Wert
   das Einsparen, und die Abwehr ohne ihn sind Minderungen, die einen One-Shot nicht abfangen. Gerechnet ein Tod je
   Regel (`learned_revision_model.py`, zweiter Teil). Verhindern ließe ihn nur eine Unverwundbarkeit auf Verdacht
   (Abschnitt „Verworfen").
