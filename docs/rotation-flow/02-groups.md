@@ -183,8 +183,17 @@ Aetherpact ein Vorab-HoT; geprüft und verworfen (Zeile „Gelehrter“ der Tabe
 in Prüfungen und Raids, mit weniger Gegnern als der Zählvorgabe, beim Gelehrten und mit MP unter der Reserve greift die
 Regel nicht.
 
-*Loop-Ertrag, der fehlt:* Optionen mit Nullvariante und SWOT im Kampf sind für diese Regel nicht geführt; offen (TODO,
-„Konzept 01: Optionen und Falsifikation für eingreifende Regeln“).
+**Optionen.** (0) Nullvariante: keine Pflege – im Pull ohne Countdown trägt der Tank nichts, bis eine Heilregel nach dem
+ersten Treffer greift. (A) Gebaut: eine Sofortaktion je Heiler, erneuert bei Ablauf und bei Verbrauch, nie unter die
+Reserve der Wiederbelebung. (B) Erneuerung nur bei Ablauf: Nach dem ersten großen Treffer bliebe der Tank des Weisen bis
+zum Ablauf ohne Barriere; seine Präzisierung vom 03.10.2026 verlangt beides. (C) Aetherpact als Vorab-HoT des Gelehrten:
+geprüft und verworfen (Zeile „Gelehrter“ der Tabelle). (D) Erneuerung nur im Laufen, nicht beim Binden: spart die
+Schadens-GCDs des Weisen am Ende, gegen seinen Wortlaut, nach dem das Stehenbleiben zum Wall-to-Wall gehört. *Abwägung
+im Kampf:* (A) stärkt: Der Tank kommt mit Regen oder Barriere am Rudel an, und die Erneuerung folgt gemessenem Schaden.
+Schwäche: Beim Binden verdrängt jede Erneuerung des Weisen einen Schadens-GCD („Was die Erneuerung im Kampf kostet“).
+Chance: Im Laufen regeneriert MP. Bedrohung: Läuft der Tank an einem Rudel vorbei, ohne es zu ziehen, pflegt der Heiler
+ohne Treffer (tragende Annahme *Gegnerzahl als Zeichen des Pulls*). (0) lässt den ersten Treffer ungedeckt, (B) und (D)
+widersprechen seinen Angaben, (C) verbraucht Feenanzeige an einem vollen Tank. Es überwiegt (A).
 
 ### Wo die Gruppe wirklich auseinanderläuft
 
@@ -286,9 +295,21 @@ eingeschaltet nur gegen einen Boss (`IsBossFromIcon`, `IsBossFromTTK`); ohne sie
   Balance gibt sie dort aus); dafür springt der Tank nach dem Rudel mit voller Ladung zum nächsten. Wer den Schaden am
   Boss will, schaltet die Option ein (CLAUDE.md, „Spielweise“). Abgleich mit The Balance: Konzept 14, „Tanks“.
 
-*Loop-Ertrag, der fehlt:* Die Voreinstellung ist seine Vorgabe; Optionen mit Nullvariante (die Rotationen von Upstream,
-die den Ansturm als Schaden ausgaben), die Falsifikation und ein Messweg für den Sprung mit voller Ladung zum nächsten
-Rudel sind nicht geführt (TODO, „Konzept 01: Optionen und Falsifikation für eingreifende Regeln“).
+*Optionen:* (0) Nullvariante: die Rotationen von Upstream, die den Ansturm im Kampf als Schaden ausgaben – im
+Wall-to-Wall fehlt die Ladung für den Weg zum nächsten Rudel. (A) Gebaut: Schaden nur hinter einer Option, ab Werk aus,
+eingeschaltet nur gegen einen Boss. (B) Die Option ohne Bossbedingung: eingeschaltet fehlte die Ladung im Dungeon wie in
+(0). (C) Ab Werk an gegen einen Boss: widerspricht seiner Vorgabe „nicht per default an“. *Abwägung im Kampf:* (A)
+stärkt: Der Tank springt nach jedem Rudel mit voller Ladung zum nächsten. Schwäche: Am Boss fehlen ab Werk bis zu zwei
+Intervene und drei Onslaught an Schaden. Chance: Wer den Schaden am Boss will, schaltet ihn ein. Bedrohung: [Schätzung:
+Ein Gegner, den die Lebensdauer allein als Boss führt (`IsBossFromTTK`), kann mitten in einem Rudel stehen;
+eingeschaltet ginge dort die Ladung.] (0) und (B) nehmen den Weg, (C) seine Voreinstellung. Es überwiegt (A).
+*Falsifikation:* (1) *Kein Defekt mit Upstreams Ansturm:* widerlegt durch seine Vorgabe und den Wall-to-Wall-Pull, für
+den die Ladung fehlt. (2) *Option falsch:* die Bedrohung, nicht gemessen. (3) *Ausgeliefert, und nichts ändert sich?*
+Bei der Revolverklinge und dem Dunkelritter, deren Rotationen den Ansturm schon nur zur Bewegung nutzen, und mit
+eingeschalteter Option gegen einen Boss.
+*Messweg:* Mitschnitt eines Dungeons mit Paladin oder Krieger: zwischen zwei Rudeln eine Zeile 21 von Intervene oder
+Onslaught auf einen Gegner des nächsten Rudels; mit der Option aus keine Zeile 21 davon auf ein Ziel, das schon in
+Nahkampfreichweite steht (Abstand aus Zeile 261).
 
 ### Ausgaben in der Fläche erst, wo sie mindestens so viel bringen
 

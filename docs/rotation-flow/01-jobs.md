@@ -60,9 +60,9 @@ Weg, auf dem ein Lauf sie bestätigt oder widerlegt. „Unbelegt“ heißt: Das 
 
 | Vorgabe | Kriterium | Konzeptstelle | Beleg | Messweg |
 |---|---|---|---|---|
-| „Hält der Tank die Aggro, hat er die Heilpriorität“ (Konzept 07, „Vorgabe des Auftraggebers“) | Kardion liegt auf dem lebenden Tank, auf den die gefährlichsten Gegner zielen; zielt dieses Gewicht einen GCD lang auf einen anderen Tank, wechselt es | SGE, „Kardia folgt der Aggro“ | A567 | unbelegt |
+| „Hält der Tank die Aggro, hat er die Heilpriorität“ (Konzept 07, „Vorgabe des Auftraggebers“) | Kardion liegt auf dem lebenden Tank, auf den die gefährlichsten Gegner zielen; zielt dieses Gewicht einen GCD lang auf einen anderen Tank, wechselt es | SGE, „Kardia folgt der Aggro“ | A567 | Mitschnitt mit Weisem und zwei Tanks: Zeile 26 von Kardion auf dem Tank, den die Auto-Angriffe des Bosses (Zeile 21) seit einem GCD treffen |
 | keine eigene; Upstream 6840fe963 | Im Rudel läuft keine Phlegma-Ladung über, und kein gesetztes Eukrasia verfällt | SGE, „Phlegma vor dem Flächenschaden, nach Pneuma, nicht unter Eukrasia“ | A1054; Wirktexte 24313, 24315 | unbelegt |
-| Sicherheit der Gruppe vor Schaden (CLAUDE.md, „Spielweise“) | Deployment Tactics geht nie ohne ein weiteres lebendes Mitglied im Wirkradius des Ziels | SCH, „Deployment Tactics nur mit jemandem, der den Schild bekommt“ | A597; Wirktext, Aktionsblatt | unbelegt |
+| Sicherheit der Gruppe vor Schaden (CLAUDE.md, „Spielweise“) | Deployment Tactics geht nie ohne ein weiteres lebendes Mitglied im Wirkradius des Ziels | SCH, „Deployment Tactics nur mit jemandem, der den Schild bekommt“ | A597; Wirktext, Aktionsblatt | Mitschnitt mit Gelehrtem: nach jeder Zeile 21 von Deployment Tactics mindestens eine Zeile 26 von Galvanize auf einem anderen Mitglied |
 | Seine Vorgaben vom 26.09.2026: Verbote, Umkreis, Living Dead, Überheilung, Verfall (A151) | Lux Solaris fällt nie unter einem Verbot und nie auf einen gehaltenen Living-Dead-Träger im Radius, nur mit einem Verletzten im Radius, sonst ohne Überheilung, sofort bei Gefährdungsklasse 1 und vor dem Verfall bei jedem Verletzten | SMN, „Wann Lux Solaris zündet“ | A151 bis A156, A234 | unbelegt |
 | keine eigene; Defekt einer Upstream-Bedingung | Mana-Brunnen kommt in jeder Feuerphase, in der er bereit ist | BLM, „Mana-Brunnen (Manafont) kommt mit Thunderhead“ | A820 | Vorhersage `manafont-every-cycle` (`predictions/2026-11-15.json`) |
 
@@ -98,17 +98,17 @@ Weg, auf dem ein Lauf sie bestätigt oder widerlegt. „Unbelegt“ heißt: Das 
 | keine eigene | Queen Overdrive fällt vor einer vorhergesagten Pause und vor dem Fall der Gruppe, wenn die Königin sonst danach endet | MCH, „Queen Overdrive vor einer Pause und vor dem Fall der Gruppe“ | A162, A591 | unbelegt |
 | keine eigene | Die Königin geht auf eine fallende Gruppe nur, solange die Batterie nicht bis zum nächsten Kampf bleibt | MCH, „Die Königin auf einer fallenden Gruppe“ | A591 | Spurzeile beim ersten Befund zur Batterie |
 | keine eigene; Abgleich mit The Balance | Die Necrotize der ungeraden Minute fallen unter Searing Light; Energy Drain kommt höchstens einen GCD nach seiner Abklingzeit | SMN, „Die Necrotize der ungeraden Minute warten auf das Zwei-Minuten-Fenster“ | A375, A952 | nächster Beschwörer-Mitschnitt: Abstand zweier Energy Drain oder Energy Siphon (A952, keine Spurzeile) |
-| keine eigene; sein Mitschnitt vom 26.10.2026 | Ifrit kommt vor der eingestellten Folge, wenn er still steht, das Ziel in Zyklon-Reichweite liegt und kein Searing Light läuft | SMN, „Eine offene Gunst verfällt mit der nächsten Beschwörung“, *Ifrit vor* | A499; `smn_phase_potency.py` | unbelegt |
-| keine eigene; sein Mitschnitt vom 15.11.2026 | Life Surge trägt unter Battle Litany Heavens' Thrust oder Drakesbane, einen Nebenfinisher nur im letzten GCD von Battle Litany | DRG, „Life Surge nur auf die großen Finisher“ | A933 | nächster Dragoon-Mitschnitt (A933, keine Spurzeile) |
+| keine eigene; sein Mitschnitt vom 26.10.2026 | Ifrit kommt vor der eingestellten Folge, wenn er still steht, das Ziel in Zyklon-Reichweite liegt und kein Searing Light läuft | SMN, „Eine offene Gunst verfällt mit der nächsten Beschwörung“, *Ifrit vor* | A499; `smn_phase_potency.py` | Beschwörer-Mitschnitt: in jeder Runde, in der Ifrit vor Garuda kommt, eine Zeile 21 von Crimson Cyclone vor der nächsten Beschwörung (Zeile 21 einer Primal- oder Demi-Beschwörung) |
+| keine eigene; sein Mitschnitt vom 15.11.2026 | Life Surge trägt unter Battle Litany Heavens' Thrust oder Drakesbane, einen Nebenfinisher nur im letzten GCD von Battle Litany | DRG, „Life Surge nur auf die großen Finisher“ | A933 | Dragoon-Mitschnitt: unter Battle Litany folgt auf jede Zeile 21 von Life Surge eine Zeile 21 von Heavens' Thrust oder Drakesbane, ein Nebenfinisher nur, wenn Battle Litany binnen eines GCD endet (Zeile 30) |
 | keine eigene; Abgleich mit The Balance | Das gerade Fenster bekommt beide Perfect Balance, keine Ladung läuft über | MNK, „Perfect Balance und das Burstfenster“ | A412; `monk_balance_model.py` | unbelegt |
 | sein Ziel vom 19.11.2026: nicht hinter The Balance | Eine Solar-Folge geht von der schwächsten zur stärksten Fertigkeit | MNK, „Perfect Balance und das Burstfenster“, *Die Solar-Folge* | A963; `monk_balance_model.py` | nächster Monk-Mitschnitt: Fertigkeiten mit Fury hinter denen ohne (A963, keine Spurzeile) |
 | sein Ziel vom 19.11.2026 | Higanbana geht auch unter Meikyo Shisui; Meikyo verlangt nur Higanbana auf dem Ziel | SAM, „Meikyo Shisui und Higanbana“ | A962; `samurai_balance_model.py` | nächster Samurai-Mitschnitt an einem Ziel: Higanbana unter Meikyo (A962, keine Spurzeile) |
 | keine eigene; sein Mitschnitt vom 19.11.2026 | Bei voller Kenki-Leiste und bereitem, unbrauchbarem Zanshin bleibt kein GCD aus | SAM, „Kenki-Verklemmung, wenn Zanshin bereit ist und nicht gehen kann“ | A925 | unbelegt |
 | keine eigene; Abgleich mit The Balance | Manafication wartet auf Embolden, außer das Warten kostet vor dem Tod des Ziels einen Einsatz | RDM, „Manafication wartet auf Embolden nur, wo das keinen Einsatz kostet“ | A464 | unbelegt |
 | sein Ziel vom 19.11.2026; seine Frage vom 20.11.2026 | Die Kombo beginnt unter Embolden und 40 bis 80 s davor an ihren Kosten, am Kampfende ohne Halten | RDM, „Mana vor Embolden“ | A957, A966; `redmage_balance_model.py` | nächster Rotmagier-Mitschnitt an einer Puppe oder einem Boss (A966, keine Spurzeile) |
-| keine eigene; Abgleich mit WrathCombo | Gegen einen Nicht-Boss mit „Only use Wildfire on Boss targets“ geht Hypercharge über Heat, sobald die Werkzeuge es zulassen und die Kombo die Überhitzung überdauert | MCH, „Hypercharge über Heat gegen Trash ohne Wildfire-Ausrichtung“ | A169 | unbelegt |
+| keine eigene; Abgleich mit WrathCombo | Gegen einen Nicht-Boss mit „Only use Wildfire on Boss targets“ geht Hypercharge über Heat, sobald die Werkzeuge es zulassen und die Kombo die Überhitzung überdauert | MCH, „Hypercharge über Heat gegen Trash ohne Wildfire-Ausrichtung“ | A169 | Maschinist-Mitschnitt in einem Dungeon mit der Einstellung an: Zeilen 21 von Hypercharge in Rudelkämpfen ohne Zeile 21 von Wildfire |
 | seine Vorgabe vom 27.09.2026 | Ist der Tanzpartner tot oder geschwächt und ein verfügbares Mitglied ohne Schwäche in 30 y, fällt Ending vor Closed Position, nie während eines Tanzes; nach der Schwäche wechselt die Partnerschaft zum Mitglied mit höherem Rang | DNC, „Tanzpartner neu wählen“ | A186, A211, A223 | Mitschnitt mit Tänzer: Zeile 26 des Partnerstatus auf einem anderen Mitglied nach Zeile 25 (Tod) des Partners |
-| keine eigene; Upstream 33cd2a99b | Unter Stufe 92 malt der Opener kein Motiv unter Starry Muse | PCT, „Die Opener-Prioritäten enden mit Starry Muse“ | A462 | unbelegt |
+| keine eigene; Upstream 33cd2a99b | Unter Stufe 92 malt der Opener kein Motiv unter Starry Muse | PCT, „Die Opener-Prioritäten enden mit Starry Muse“ | A462 | Pictomancer-Mitschnitt unter Stufe 92: keine Zeile 21 eines Motivs in den ersten 5 s des Kampfes nach einer Zeile 21 von Starry Muse |
 
 **Tragende Annahmen**, je mit dem Lauf, der sie prüft:
 - Ein Einschiebefenster trägt zwei Plätze; darauf ruht das Verfallsfenster von Lux Solaris (SMN,
@@ -137,14 +137,10 @@ Weg, auf dem ein Lauf sie bestätigt oder widerlegt. „Unbelegt“ heißt: Das 
   LP. Prüft: unbelegt.
 - Deployment Tactics ersetzt einen kleineren Galvanize eines Mitglieds nicht (keine Quelle). Prüft: unbelegt.
 
-**Loop-Ertrag, der fehlt:** Für Kardia, Deployment Tactics, Mana-Brunnen, die Blaumagier-Regeln aus „Rachestoß“,
-„Minderung“, „Angriffs- und Kontrollzauber“, „Mjam Mjam Matschkuchen und Großes Reinemachen“ und „Ewige Flammen“ sowie
-für W1 bis W4, C1 bis C3 und R1 nennt das Konzept keine Optionen mit Nullvariante oder keine Falsifikation. Unter den
-Schadensregeln fehlen Optionen und Falsifikation für Life Surge (DRG) und das Ende des Wartens beim Beschwörer (SMN,
-*Das Warten endet*), Hypercharge gegen Trash (MCH) und den Tanzpartner (DNC), die Optionen mit Nullvariante für Ifrit
-vor (SMN) und die Opener-Prioritäten (PCT); die Messwege,
-die die Tabelle „unbelegt“ nennt, sind nicht festgelegt. TODO,
-„Konzept 01: Optionen und Falsifikation für eingreifende Regeln“.
+**Loop-Ertrag, der fehlt:** Für die Blaumagier-Regeln aus „Rachestoß“, „Minderung“, „Angriffs- und Kontrollzauber“,
+„Mjam Mjam Matschkuchen und Großes Reinemachen“ und „Ewige Flammen“ sowie für W1 bis W4, C1 bis C3 und R1 des
+Beastmasters nennt das Konzept keine Optionen mit Nullvariante oder keine Falsifikation; die Messwege, die die Tabelle
+sonst „unbelegt“ nennt, sind nicht festgelegt. TODO, „Konzept 01: Optionen und Falsifikation für eingreifende Regeln“.
 
 ## Heiler
 
@@ -295,6 +291,17 @@ Hält der Tank die Aggro, hat er die Heilpriorität.
 - *Gegenthese 3:* Ein Mitspieler-Weiser legt sein Kardion auf denselben Tank. Unverändert: Ein Tank mit fremdem
   Kardion wird nur genommen, wenn der andere die Aggro nicht hält; mit ihr hat die Aggro Vorrang – zwei Kardion auf dem
   Tank, der Schaden nimmt, heilen beide.
+  - *Optionen:* (0) Nullvariante: die Liste allein (Upstream) – Kardion bleibt nach dem Tankwechsel auf dem Tank, der
+  nichts mehr nimmt. (A) Gebaut: der lebende Tank, auf den die gefährlichsten Gegner zielen, mit einem GCD Bestätigung.
+  (B) Das Mitglied, das gerade den meisten Schaden nimmt, gleich welcher Rolle: Kardion folgte jedem Raidwide-Ausreißer
+  und jedem Tankbuster auf den Nebentank, und Kardia (5 s) wechselte öfter, als die Heilung je Treffer (170) einbringt.
+  (C) Nur das Ziel des Bosses: Im Rudel ohne Boss gälte die Liste, auch wo der andere Tank die meisten Gegner hält.
+  *Abwägung im Kampf:* (A) stärkt: Kardion heilt den Tank, der den Schaden nimmt, einen GCD nach der Übernahme.
+  Schwäche: Aggro auf einem Nicht-Tank bleibt unbehandelt (*Nicht behandelt, offen*). Chance: Die Gefahr je Sekunde ist
+  in jedem Kampf gemessen. Bedrohung: der Tankbuster auf den Nebentank (*Gegenthese 1*). (0) heilt nach dem Wechsel den
+  Falschen, (B) zerstreut Kardion über Ausreißer, (C) verfehlt das Rudel. Es überwiegt (A). *Falsifikation:* (1) *Kein
+  Defekt mit der Liste:* widerlegt im *Im Kampf*-Beispiel. (2) *Option falsch:* *Gegenthese 1*, Preis benannt. (3)
+  *Ausgeliefert, und nichts ändert sich?* Mit einem oder keinem Tank, allein oder wenn kein Gegner auf einen Tank zielt.
 
 **Druochole vor der vierten Ladung Addersgall** (A203). Bei drei Stapeln und dem nächsten innerhalb eines GCD fällt
 Druochole (7 % MP und eine Heilung, Wirktext) — kein Zielkonflikt, weil der Stapel sonst verloren ginge und nach dem
@@ -341,6 +348,17 @@ Galvanize-Schild, aber nur, wenn mindestens ein anderes lebendes Mitglied im Wir
 am Boss, während die Gruppe weiter als 30 y entfernt ist, wartet Deployment Tactics, statt für niemanden hinauszugehen
 und beim nächsten Raidwide zu fehlen. Ob es einen kleineren Galvanize eines Mitglieds ersetzt, nennt keine Quelle;
 Mitglieder mit Galvanize zählen deshalb mit (Daedalus zählt nur die ohne).
+*Optionen:* (0) Nullvariante: Upstreams Fassung ohne Zählung – Deployment Tactics geht für niemanden hinaus und fehlt 90
+bis 120 s. (A) Gebaut: mindestens ein anderes lebendes Mitglied im Wirkradius. (B) Nur Mitglieder ohne Galvanize zählen
+(Daedalus): Steht jeder schon unter einem kleineren Schild, wartete Deployment Tactics, obwohl es ihn vergrößern könnte,
+falls es ersetzt. (C) Nur vor einem angekündigten Raidwide: ohne BossMod-Modul nie. *Abwägung im Kampf:* (A) stärkt:
+Kein Einsatz ohne Empfänger, und jeder Raidwide in der Abklingzeit findet sie bereit. Schwäche: Ein einziger Empfänger
+genügt. Chance: Radius und Abklingzeit stehen im Aktionsblatt. Bedrohung: Ersetzt Deployment Tactics einen größeren
+Galvanize eines Mitglieds durch einen kleineren, sinkt dessen Schild (tragende Annahme unter „Anforderungen und tragende
+Annahmen“). (0) verschwendet die Abklingzeit, (B) wartet zu oft, wenn das Ersetzen stimmt, (C) fehlt ohne Modul. Es
+überwiegt (A). *Falsifikation:* (1) *Kein Defekt ohne Zählung:* widerlegt am Tank allein am Boss. (2) *Option falsch:*
+die Bedrohung, unbelegt. (3) *Ausgeliefert, und nichts ändert sich?* Wenn kein Mitglied einen Galvanize trägt oder
+keines in 30 y um das Ziel steht.
 
 ---
 
@@ -544,6 +562,17 @@ zweimal Drakesbane fielen ohne sie ins selbe Fenster. Der große Finisher steht 
 GCDs später (Lance Barrage → Heavens' Thrust, Wheeling Thrust und Fang and Claw → Drakesbane, Chaotic Spring → Wheeling
 Thrust → Drakesbane), und zwei Ladungen finden in 20 s Battle Litany drei große Treffer. Im Kampf: 120 Potenz je
 Fehlgriff, mal dem Aufschlag des kritischen Treffers, unter beiden Buffs.
+*Optionen:* (0) Nullvariante: Upstreams Bedingung – unter Battle Litany und Life of the Dragon jeder Nebenfinisher; im
+Mitschnitt gingen beide Ladungen auf Wheeling Thrust und Lance Barrage. (A) Gebaut: die großen Finisher, ein
+Nebenfinisher nur im letzten GCD von Battle Litany. (B) Nur die großen Finisher, auch am Ende von Battle Litany: Eine
+Ladung, die bis dahin keinen findet, fiele danach ohne den Buff. *Abwägung im Kampf:* (A) stärkt: 120 Potenz mal dem
+kritischen Aufschlag je vermiedenem Fehlgriff, unter beiden Buffs. Schwäche: Im letzten GCD trägt Life Surge nur einen
+Nebenfinisher (340). Chance: Die Potenzen stehen im Job-Guide und folgen dem Patch. Bedrohung: [Schätzung: Verliert der
+Dragoon in Battle Litany GCDs durch Bewegung, finden zwei Ladungen weniger als drei große Treffer; dann trägt die
+Klausel des letzten GCD.] (0) verschenkt 120 je Fehlgriff, (B) den Buff auf der übrigen Ladung. Es überwiegt (A).
+*Falsifikation:* (1) *Kein Defekt:* widerlegt am Mitschnitt vom 15.11.2026. (2) *Option falsch:* Die drei großen Treffer
+in 20 s setzen die Kombofolge ohne Verlust voraus; die Bedrohung. (3) *Ausgeliefert, und nichts ändert sich?* Außerhalb
+von Battle Litany und mit dem Burst aus.
 
 ### MNK
 
@@ -969,6 +998,16 @@ wenn die Kombo die Überhitzung überdauert (Dauer aus dem Wirktext). WrathCombo
 das nie fällt; Hypercharge käme erst bei 100 Heat, gegen Trash gäbe es weniger Überhitzungen, und Heat liefe über.
 Für Hypercharged aus Barrel Stabilizer gilt das nicht („Hypercharged fällt in der letzten Gelegenheit, wenn Wildfire
 ausbleibt“).
+*Optionen:* (0) Nullvariante: Heat wartet auch gegen Trash auf Wildfire – Hypercharge erst bei 100 Heat, weniger
+Überhitzungen, Heat läuft über. (A) Gebaut: gegen einen Nicht-Boss mit „Only use Wildfire on Boss targets“ wie ohne
+Wildfire-Ausrichtung. (B) Nie auf Wildfire warten, auch am Boss: Die Überhitzungen fielen dort neben Wildfire. *Abwägung
+im Kampf:* (A) stärkt: Gegen Trash fällt jede Überhitzung, sobald Heat und Werkzeuge es zulassen, ohne Überlauf.
+Schwäche: [Schätzung: Erscheint ein Boss kurz nach einer Überhitzung gegen Trash, fehlt deren Heat seinem ersten
+Wildfire.] Chance: WrathCombo macht es ebenso. Bedrohung: Hypercharged aus Barrel Stabilizer wartet weiter auf Wildfire
+(offen, „Hypercharged fällt in der letzten Gelegenheit, wenn Wildfire ausbleibt“). (0) verliert Überhitzungen, (B) die
+Ausrichtung am Boss. Es überwiegt (A). *Falsifikation:* (1) *Kein Defekt:* widerlegt – ohne die Regel wartet Heat auf
+ein Wildfire, das gegen Trash nie fällt. (2) *Option falsch:* die Schwäche. (3) *Ausgeliefert, und nichts ändert sich?*
+Ohne „Only use Wildfire on Boss targets“ und gegen einen Boss.
 
 **Hypercharged fällt in der letzten Gelegenheit, wenn Wildfire ausbleibt** (Baustein: Konzept 03,
 „Rückfälle vor Ablauf“). Hypercharged (Barrel Stabilizer, eine Überhitzung ohne Heat) wartet in den übrigen Pfaden auf
@@ -1151,6 +1190,16 @@ Closed Position: trifft sie zu, fällt Ending, und Closed Position wählt über 
   Partnerwechsel gegen Standard Finish und Devilment des alten Partners“): Konstruktion: Ein Wechsel ohne Tod fällt
   kurz vor dem nächsten Standard Finish und nicht während Devilment; Preis: Bis dahin trägt ein geschwächter Partner die
   Buffs weiter, und ein stärkeres Mitglied bekommt sie später.
+- *Optionen:* (0) Nullvariante: kein Neuwählen – ein toter oder geschwächter Partner bleibt Partner, und Standard Finish
+  und Devilment gehen an ihn. (A) Gebaut: seine Vorgabe, mit Wechsel bei Tod, Schwäche und nach der Schwäche. (B) Nur
+  beim Tod: widerspricht seiner Vorgabe, während der Schwäche neu zu bewerten. (C) Ein Wechsel ohne Tod erst kurz vor
+  dem nächsten Standard Finish: offen (*Was Ending dem alten Partner nimmt*). *Abwägung im Kampf:* (A) stärkt: Die Buffs
+  liegen auf dem stärksten verfügbaren Mitglied. Schwäche: Ob Ending dem alten Partner Standard Finish und Devilment
+  nimmt, ist unbelegt. Chance: Die Grenze von 30 y verhindert Wahlen, die das Spiel ablehnt. Bedrohung: ein zweiter
+  Tänzer (ausgeschlossen unter *Verfügbar*). (0) gibt die Buffs einem Toten oder Geschwächten, (B) dem Geschwächten. Es
+  überwiegt (A); (C) bleibt offen im TODO. *Falsifikation:* (1) *Kein Defekt:* widerlegt durch seine Vorgabe. (2)
+  *Option falsch:* die Schwäche, offen. (3) *Ausgeliefert, und nichts ändert sich?* Solange der Partner lebt und keine
+  Schwäche trägt, mit einem namentlich gewählten Partner außer bei Tod oder Schwäche und ohne Mitglied in 30 y.
 
 **Folge im Kampf:** Nach der Wiederbelebung des Partners gehen Standard Finish und Devilment an ein anderes
 Gruppenmitglied, bis die Schwäche endet; danach zurück an den ersten. Ein neuer Partner erhält Standard Finish
@@ -1335,8 +1384,17 @@ Upstream, d566eda86).
   Annahme über die anderen. Einen Preis im Kampf hat die frühe Lage nicht gezeigt: Außerhalb der Demi gibt es mehr
   Einschiebeplätze als Fähigkeiten [Schätzung: aus der Zahl der Fähigkeiten außerhalb der Demi, nicht gezählt]. TODO,
   „Beschwörer: Searing Flash außerhalb der Demi erst nach Searing Light“.
-- *Optionen und Falsifikation* fehlen im Archiv (A234 nennt nur die gewählte Regel); offen im TODO, „Konzept 01:
-  Optionen und Falsifikation für eingreifende Regeln“.
+- *Optionen:* (0) Nullvariante: Upstreams Regel allein, in der Demi und auf einen sterbenden Boss – mit weiteren
+  Beschwörern verfällt Searing Flash, 700 Potenz je Auftreten. (A) Gebaut: dazu das letzte Fenster vor dem Ende von
+  Ruby's Glimmer. (B) Außerhalb einer Demi gleich nach Searing Light, wenn keine Demi vor dem Ende von Ruby's Glimmer
+  kommt (*Gegenthese, offen*). *Abwägung im Kampf:* (A) stärkt: Searing Flash verfällt nie, und im letzten Fenster
+  verdrängt es nichts, was später noch ginge. Schwäche: Es fällt rund 10 s nach dem Ende von Searing Light, ohne die
+  eigenen 5 % (35 Potenz). Chance: Der Baustein der Rückfälle vor Ablauf gilt für jeden Status mit Ende. Bedrohung:
+  Nimmt ein höherer Zweig das letzte Fenster, verfällt es doch (*Grenze*). (0) verliert 700 Potenz je Auftreten, (B)
+  gewinnt 35 und muss wissen, ob vor dem Ende eine Demi kommt. Es überwiegt (A); (B) bleibt offen im TODO.
+  *Falsifikation:* (1) *Kein Defekt:* widerlegt – mit weiteren Beschwörern liegt die nächste Demi weiter weg, als Ruby's
+  Glimmer hält. (2) *Option falsch:* (B), offen. (3) *Ausgeliefert, und nichts ändert sich?* Als einziger Beschwörer:
+  Searing Flash fällt dann in der Demi, und die Regel greift nicht.
 - *Grenze:* Ein Fenster, das an anderer Stelle verfällt, etwa weil ein höherer Zweig den Platz nimmt, findet die
   Aktionsmatrix nicht; das zeigt erst ein Report.
 
@@ -1376,6 +1434,17 @@ während der Demi-Takt 60 s beträgt. Gäbe RSR den Aetherflow allein nach dem S
   Leiste unbegrenzt: Energy Drain verlangt sie leer, also stünden Miasma-Nova (Necrotize), Schwäre (Fester) und Energy
   Drain zugleich still. *Im Kampf:* höchstens ein GCD Warten über die Bereitschaft der Beschwörung hinaus, danach zwei
   Miasma-Nova und Energy Drain wie ohne Rücklage.
+  *Optionen:* (0) Nullvariante: kein Ende – die Leiste wartet, bis das Fenster kommt, und Miasma-Nova, Schwäre und
+  Energy Drain stehen still. (A) Gebaut: ein GCD nach der Bereitschaft der Burst-Beschwörung. (B) Ein Ende erst mit der
+  Bereitschaft von Energy Drain: Bis dahin stünden dieselben drei Aktionen still, und Energy Drain fiele um so viel
+  später. *Abwägung im Kampf:* (A) stärkt: höchstens ein GCD Warten über die Bereitschaft hinaus. Schwäche: Kommt die
+  Beschwörung nach zwei GCDs doch, fallen die Necrotize knapp vor dem Fenster, 50 Potenz je zwei Minuten (*Im Kampf* der
+  Regel). Chance: Das Ende liest nur die Bereitschaft, gleich was die Beschwörung zurückhält. Bedrohung: Ob die Klemme
+  seine Meldung erklärt, ist unbelegt. (0) legt drei Aktionen still, (B) verschiebt Energy Drain. Es überwiegt (A).
+  *Falsifikation:* (1) *Kein Defekt:* widerlegt – ohne Ende wartet die Leiste unbegrenzt, weil Energy Drain sie leer
+  verlangt. (2) *Option falsch:* die Schwäche, 50 Potenz. (3) *Ausgeliefert, und nichts ändert sich?* Wenn das Fenster
+  rechtzeitig kommt oder seine Beobachtung eine andere Ursache hat (TODO, „Beschwörer: Miasma-Nova und Schmerzensflare
+  am nächsten Mitschnitt“).
 - *Schmerzensflare (Painflare)*, die Flächenausgabe derselben Leiste, geht auf denselben drei Wegen wie Miasma-Nova:
   Fenster, sterbendes Ziel, vor der Rückkehr von Energy Drain/Energy Siphon (gemeinsame Abklingzeit), ohne Rücklage für
   das Fenster. Mit Fenster und sterbendem Boss allein bliebe die Leiste vor einem Rudel ohne Fenster voll, Energy Siphon
@@ -1445,6 +1514,15 @@ Primal- oder Demi-Beschwörung. Bei ihm (26.10.2026, Dungeons) verfiel Slipstrea
   - *Vorbehalt:* Bei einigen genutzten Zyklonen jenes Abends zeigte der Mitschnitt bis 10,9 Yalm Spielabstand; seine
     Einstellung ist also vermutlich größer als die Voreinstellung 3 (nicht messbar). Mit einer größeren Reichweite
     greift die Regel öfter.
+  - *Optionen:* (0) Nullvariante: die eingestellte Reihenfolge – Ifrit als letzte verlor den Zyklon in 21 von 22 Fällen
+    an die Demi. (A) Gebaut: Ifrit vor, wenn er steht und das Ziel in Zyklon-Reichweite liegt, nicht unter Searing
+    Light. (B) Ifrit immer zuerst: Garuda käme auch dort zuletzt und verlöre Slipstream an die Demi, wo Ifrit den Zyklon
+    nicht sofort wirken könnte. (C) Keine Beschwörung, solange eine Gunst offen ist (Upstreams Schalter, entfernt): 1560
+    Potenz weniger je Runde, wenn das Ziel jenseits der Zyklon-Reichweite steht. *Abwägung im Kampf:* (A) stärkt: +686
+    Potenz je Runde, in der sie greift. Schwäche: Bewegt er sich nach der Beschwörung, fehlt der Zyklon wie ohne Regel.
+    Chance: Mit seiner größeren Zyklon-Reichweite greift sie öfter (*Vorbehalt*). Bedrohung: Slipstream verliert 49 je
+    Runde, weil Garuda dann zuletzt kommt. (0) verliert den Zyklon, (B) Slipstream ohne Gegenwert, (C) ganze Runden. Es
+    überwiegt (A).
   - *Gegenthesen* (A499): *Kein Defekt* – widerlegt durch die Messung, Ifrit als letzte verlor den Zyklon meist an die
     Demi. *Option falsch* – bleibt er nach der Beschwörung nicht stehen, fehlt der Zyklon wie ohne die Regel; in den 7
     gezählten Runden ging er tatsächlich verloren. Garuda als letzte verliert Slipstream öfter, gerechnet unter
@@ -1556,8 +1634,16 @@ Starry Muse kein Motiv malt (`DrawMotifs`). *Im Kampf:* in stufensynchronen Inha
 unter Starry Muse auf Rainbow Drip, Comet in Black, die Hämmer oder die Farbausgabe statt auf ein Motiv; ab Stufe 92
 ändert sich nichts. Upstream hat dieselbe Bedingung in `BeirutaPCT` gesetzt (33cd2a99b), wo die Variante „0 GCD" Starry
 Muse auf jeder Stufe in diese 5 s legt; im Fork gab es den Block nur in dieser einen Rotation.
+- *Optionen:* (0) Nullvariante: die Opener-Prioritäten ohne Bedingung (Upstream) – unter Stufe 92 malt RSR unter Starry
+  Muse ein Motiv, einen GCD ohne Schaden im Burst. (A) Gebaut: die Prioritäten nur ohne Starry Muse. (B) Keine
+  Opener-Prioritäten: Die ersten 5 s folgten der übrigen Rotation; was das dort ändert, ist nicht hergeleitet. *Abwägung
+  im Kampf:* (A) stärkt: Unter Starry Muse fällt der erste GCD auf Schaden. Schwäche: keine benannt. Chance: dieselbe
+  Bedingung wie Upstream in `BeirutaPCT`. Bedrohung: keine für die Sicherheit. (0) verliert einen GCD im Burst, (B) ist
+  nicht gerechnet. Es überwiegt (A).
 - *Gegenthesen* (A462): *Kein Defekt* – wo die Leinwand im Opener nie leer ist, ändert sich nichts, und die Bedingung
   kostet dort nichts. *Ausgeliefert, und nichts ändert sich* – ab Stufe 92; gewollt.
+  *Option falsch:* [Schätzung: Das zurückgehaltene Motiv fällt nach Starry Muse, wo die Rotation es ohnehin malt; ein
+  Verlust entsteht nicht, gemessen ist es nicht.]
 
 ### BLM
 
@@ -1630,6 +1716,15 @@ Verzweiflung (16505) mit 0 MP.
 - *Klasse geprüft* (15.11.2026): alle `StatusProvide` der Basisrotationen. Sonst sperrt dort ein Proc derselben Aktion,
   damit er zuerst verbraucht wird (Feuer und Firestarter, Jolt und Dualcast, Kaskade und Silken Symmetry) – das ist
   gewollt. Nur bei Mana-Brunnen sperrte ein häufiger, unabhängig entstehender Status die Hauptwirkung.
+  - *Optionen:* (0) Nullvariante: Upstreams Sperre – Mana-Brunnen kam an der Puppe 2-mal statt bis zu 4-mal. (A) Gebaut:
+  Thunderhead sperrt Mana-Brunnen nicht. (B) Thunderhead zuerst verbrauchen: Mana-Brunnen käme erst nach einem
+  Blitz-Zauber, also einen GCD später in jeder Feuerphase. *Abwägung im Kampf:* (A) stärkt: jede Feuerphase, in der
+  Mana-Brunnen bereit ist, mit Paradox, sechs Feuka, Flare-Stern und Verzweiflung. Schwäche: Höchstens ein Blitz-Zauber
+  geht verloren (*Wirkung im Kampf*). Chance: gilt für jede Schwarzmagier-Rotation. Bedrohung: keine für die Sicherheit.
+  (0) verliert ganze Feuerphasen, (B) einen GCD je Phase. Es überwiegt (A). *Falsifikation:* (1) *Kein Defekt:*
+  widerlegt am Mitschnitt vom 15.11.2026. (2) *Option falsch:* der verlorene Blitz-Zauber, benannt. (3) *Ausgeliefert,
+  und nichts ändert sich?* Wenn Mana-Brunnen am Ende einer Feuerphase nicht bereit ist; das prüft die Vorhersage
+  `manafont-every-cycle`.
 
 ---
 

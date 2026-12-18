@@ -37345,6 +37345,24 @@ Optionen, Falsifikation und Anforderungen der Flächenregeln“ (Klasse G9; Loop
 - *Prüfgrad:* statisch, gegen die Wirktexte, die das Konzept nennt; Prüfskripte ohne Befund. Keine Prüfrunde eines
   Hilfsagenten: Die Anforderungen sind neu geschrieben, nicht geändert; die Regeln greifen nicht über Leben und Tod ein.
 
+### A1181 · Audit je Konzept, Schritt 2: Optionen und Falsifikation für Regeln der Jobs, Teil 1 (18.12.2026)
+
+Schritt 2 seines Auftrags vom 16.12.2026, am Stand 08dba5462, ohne Code, von mir selbst: der erste Teil des
+TODO-Eintrags „Konzept 01: Optionen und Falsifikation für eingreifende Regeln“ (Klasse G9).
+- *Konzept 01, neu:* Optionen samt Nullvariante, Abwägung im Kampf und Falsifikation (1) bis (3) für „Kardia folgt der
+  Aggro“, Deployment Tactics, Mana-Brunnen, Searing Flash vor dem Ende von Ruby's Glimmer, *Das Warten endet*, Life
+  Surge, Hypercharge gegen Trash und den Tanzpartner; Optionen und Abwägung für *Ifrit vor* und die Opener-Prioritäten
+  des Pictomancers (dort dazu die Gegenthese *Option falsch* als Schätzung). Messwege in der Anforderungstabelle für
+  Kardia, Deployment Tactics, Ifrit vor, Life Surge, Hypercharge und die Opener-Prioritäten.
+- *Konzept 02, neu:* Optionen und Abwägung für die Pflege auf dem Tank im Pull; Optionen, Abwägung, Falsifikation und
+  Messweg für den Ansturm der Tanks im Kampf.
+- In jeder Bilanz überwiegt die gebaute Option; offen bleiben mit TODO-Eintrag Searing Flash gleich nach Searing Light
+  und der Partnerwechsel vor dem nächsten Standard Finish. Neue Schätzungen sind als solche markiert (Dragoon unter
+  Bewegung, Boss nach einer Überhitzung, Motiv nach Starry Muse, Boss nach der Lebensdauer im Rudel).
+- *Offen im TODO-Eintrag:* die Blaumagier-Regeln, W1 bis W4, C1 bis C3 und R1 des Beastmasters und die übrigen Messwege.
+- *Prüfgrad:* statisch, gegen den Text der Regeln; Prüfskripte ohne Befund. Keine Prüfrunde eines Hilfsagenten: Die
+  Anforderungen sind unverändert.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
