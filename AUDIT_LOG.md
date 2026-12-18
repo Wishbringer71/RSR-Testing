@@ -37305,6 +37305,25 @@ Schritt 2 seines Auftrags vom 16.12.2026 an Konzept 25, am Stand 3956035b7, ohne
   `check_doc_references`, `check_todo_open`) ohne Befund. Keine Prüfrunde eines Hilfsagenten: Die Anforderungen sind
   unverändert.
 
+### A1179 · Tabellenprüfung: Text direkt nach einer Tabelle (18.12.2026)
+
+Schritt 2 seines Auftrags vom 16.12.2026, am Stand dce444b80, ohne Code des Plugins: der TODO-Eintrag „Tabellenprüfung:
+Text direkt nach einer Tabelle wird zur Tabellenzeile“.
+- *Anforderung:* Konzept 20, „Aktualität der Dokumente“, D14 und *Warum D14 so*. Quelle: GFM 0.29-gfm (2019-04-06),
+  Abschnitt „Tables (extension)“, wörtlich gelesen am 18.12.2026 über curl: „The table is broken at the first empty
+  line, or beginning of another block-level structure“, Beispiel 202 setzt eine Textzeile als weitere Tabellenzeile.
+  Das Zitat steht mit dieser Herkunft in `doc_quotes_foreign.json` (D3).
+- *Umsetzung:* `check_md_tables.py` meldet jede nicht leere Zeile direkt nach einer Tabelle, die keine Überschrift,
+  kein Listenpunkt, kein Zitat, kein Codeblock und keine Trennlinie ist; eine HTML-Zeile und eine um vier Leerzeichen
+  eingerückte gelten als Text. Selbsttest: vier Fälle für den Defekt (Text, kursiver und fetter Titel, eingerückte
+  Zeile) und zwei für die richtige Form (jeder Block, der eine Tabelle beendet; ein eingerückter Listenpunkt nach einer
+  Tabelle in einer Liste). Die Fassung vor der Änderung fand keinen der vier Defektfälle (je 0 Befunde, gemessen am
+  18.12.2026). Am Stand meldet die Prüfung über 71 md-Dateien keinen Befund.
+- *Nicht genommen:* Den Renderer cmark-gfm selbst gegen Folgezeilen zu messen, verweigerte die Rechteprüfung dieser
+  Sitzung (Ausführen eines heruntergeladenen Rads); die Grenzen stehen deshalb nach der Spezifikation, nicht nach
+  einer Messung am Renderer.
+- *Prüfgrad:* Prüfskript mit Selbsttest; volle CI.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

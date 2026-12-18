@@ -192,6 +192,7 @@ nachgeprüft (Umfang je Datei und Prüfgrad: A1076). Die Defekte fallen in diese
 | D11 | Schließt ein Loop einen Punkt, zieht derselbe Zug jede Konzeptstelle nach, die ihn offen oder in Arbeit nennt (K8) | Textregel (`archiv-todo.md`: Suche nach dem Titel des Punkts und nach „offen“); die Wendung „(in Arbeit, A…)“ hält D5 | – nicht maschinell entscheidbar: ein Arbeitsstand in anderen Worten („entschieden, nicht gebaut“, „künftig“) ist von einer geltenden Aussage nicht zu trennen |
 | D12 | Eine Regel, die in jeder Lage gilt, steht in `CLAUDE.md`, jede andere in der Regeldatei ihres Anlasses (K10, U4) | Textregel (`regeldateien.md`); `check_rule_files.py` hält, dass jede Regeldatei in der Lesetabelle steht und ihre Pfadregel Dateien trifft | ob eine Regel an ihrem Anlass steht: Das hängt an ihrem Inhalt |
 | D13 | Jedes Konzept nennt vor seinem ersten Abschnitt seine Leitfrage („**Leitfrage:** …?“), und der Index (`README.md`) gibt sie wörtlich wieder | `check_concept_structure.py` (S4), scheiternd | ob die Leitfrage zum Inhalt passt; was im Index nach dem Fragezeichen steht |
+| D14 | Auf eine Tabelle folgt eine Leerzeile oder der Beginn eines anderen Blocks (Überschrift, Liste, Zitat, Codeblock, Trennlinie); eine Textzeile direkt danach setzt GitHub als weitere Tabellenzeile | `check_md_tables.py`, scheiternd | eine Zeile, die mit HTML oder vier Leerzeichen beginnt, gilt als Textzeile, auch wo GitHub sie als eigenen Block setzt |
 
 **Warum so:**
 
@@ -220,6 +221,15 @@ Hilfe für den gerade Aufgehobenen nicht in Konzept 11, und wer bei Konzept 04 �
 einen Arbeitsstand statt geltender und verworfener Umbauten. Verworfen: der Index ohne Leitfragen – er verlöre, was ihn
 zur Navigation macht; der Index aus den Konzepten erzeugt – ein weiterer Schritt, der vergessen werden kann, während die
 Prüfung im Pre-Push-Gate ohnehin läuft.
+
+**Warum D14 so:** Die GitHub-Spezifikation von Markdown (GFM 0.29, Abschnitt „Tables (extension)“, wörtlich gelesen am
+18.12.2026) sagt: „The table is broken at the first empty line, or beginning of another block-level structure“; ihr
+Beispiel 202 setzt die Textzeile „bar“ direkt nach der letzten Zeile als weitere Tabellenzeile. Eine Regel, ein Befund
+oder ein *Preis*, der so auf eine Tabelle folgt, steht dann zerrissen in der ersten Spalte, und wer die Tabelle liest,
+hält ihn für eine Zeile mit leeren Feldern. Gemessen wird ohne Renderer: Die Prüfung kennt die Anfänge der Blöcke, die
+einen Absatz unterbrechen, und meldet jede andere nicht leere Zeile direkt nach einer Tabelle. Verworfen: der Renderer
+selbst (cmark-gfm) als Abhängigkeit der CI – er brächte ein Paket in jeden Lauf für eine Frage, die die Spezifikation
+in einem Satz beantwortet; die Textregel allein – eine neue Stelle bliebe unbemerkt (U1).
 
 **Gegenthesen:**
 

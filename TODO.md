@@ -730,15 +730,6 @@ eine gesperrte Aktion in einem Kampf mit Paralyse. Nächster Schritt: den Anteil
 seinen Mitschnitten messen und gegen den Wert eines Heilgegenstands auf der Skala wiegen. Konzept 21, K8, *Wann, einer
 zur Zeit, in dieser Reihenfolge*, Regel 8.
 
-### Tabellenprüfung: Text direkt nach einer Tabelle wird zur Tabellenzeile · N
-
-Eine Zeile, die ohne Leerzeile auf eine Tabelle folgt, setzt GitHubs Renderer (cmark-gfm) als weitere Zeile in die
-Tabelle (gemessen mit cmarkgfm 2025.10.22, 18.12.2026); `check_md_tables.py` prüft diese Klasse nicht, und eine neue
-Stelle bliebe unbemerkt. Im Kampf: keine Wirkung; ein Leser findet die Regel in einer Tabellenspalte zerrissen.
-Ort: `check_md_tables.py`.
-Nächster Schritt: Anforderung in Konzept 20, „Aktualität der Dokumente“, dann Fall und Selbsttest im Skript.
-Konzept 20, „Aktualität der Dokumente“.
-
 ### Beastmaster: Brechende Welle ohne Stärkung · N
 
 Brechende Welle ohne Stärkung zum Entfernen ersetzt in Nahkampfreichweite einen Kombo-GCD und kostet dort rund 70
@@ -746,6 +737,7 @@ Potenz je Einsatz; sie gehört nur dorthin, wo kein Glied der Axtkombo das Ziel 
 Axtkombo (Upstream 2fe925f41) nur dort greift, ist unbelegt. Nächster Schritt: in Schritt 3 am Code klären; greift sie
 auch in Reichweite, nur außerhalb der Kombo-Reichweite zulassen. Konzept 01, Beastmaster, „Bestienkönnen nach Borgen“,
 *Brechende Welle*.
+
 ### Beastmaster: offene Lagen beim Anfreunden und bei der Hornbelegung · N
 
 Konzept 01 nennt offene Lagen: Der Einbruch des Gebiets zählt Kills fremder Spieler und macht A2 dann zu „sofort

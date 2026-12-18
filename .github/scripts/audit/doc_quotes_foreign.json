@@ -337,5 +337,6 @@
   "Palace of the Dead": "consolegameswiki, Seitentitel (Konzept 26)",
   "This maximum is handled separately for each substat": "consolegameswiki, Materia (Konzept 26)",
   "a Tank only linear multiplier that affects all of your outgoing and incoming damage, as well as outgoing healing. It does not affect the heals you receive. It does nothing for non-tanks": "akhmorning, Allagan Studies, Tenacity (Konzept 26)",
-  "Skill & Spell Speed": "akhmorning, Allagan Studies, Seitentitel (Konzept 26)"
+  "Skill & Spell Speed": "akhmorning, Allagan Studies, Seitentitel (Konzept 26)",
+  "The table is broken at the first empty line, or beginning of another block-level structure": "GitHub-Spezifikation von Markdown 0.29-gfm (github.github.com/gfm), „Tables (extension)“, gelesen 18.12.2026 (Konzept 20, D14, A1179)"
 }
