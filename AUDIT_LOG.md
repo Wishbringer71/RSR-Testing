@@ -36048,6 +36048,41 @@ A357, A358, A360, A470, A499, A500, A503, A961) und an xivapi geprüft.
   `check_concept_defaults.py` schlug an, umformuliert vor dem Commit.
 - *Prüfgrad:* statisch, Text gegen Text, Archiv und xivapi; Dokumentprüfungen grün.
 
+### A1155 · Audit je Konzept, Schritt 2: Konzept 19 (18.12.2026)
+
+Schritt 2 seines Auftrags vom 16.12.2026 zu Konzept 19 am Stand 7cf2313f4 (A1154), ohne Code. Lesender Durchgang:
+Bericht T41, Teil zu 19 (B1 bis B4), jeder Befund an der Stelle und am Archiv geprüft (A8, A10, A11, A14, A82, A174,
+A264, A286 bis A290, A400, A407, A844, Teil B2) und an den Commit-Nachrichten von 232d472e und 8d8176695.
+- *Mechanischer Durchgang:* drei Zeitwörter im Sachstand und in den Zeilen „`DataCenter`“, ohne Befund (sie datieren den
+  gelesenen Stand). Zeile „Alle Bäume, mechanisch“ nannte `run_ci_checks.py` ohne Pfad; jetzt
+  `.github/workflows/build.yaml` als Liste der Schritte und `.github/scripts/audit/run_ci_checks.py` als Lauf hier.
+- *Mittel:* B1 – die Zeilen zu A8, A10 und A286 bis A290 führten unter „Behoben“ einen Strich und in „Gelesen“ nur die
+  Archivnummer, obwohl die Einträge Behebungen mit Wirkung im Kampf tragen. Jetzt je Zeile Datum und Umfang des Lesens,
+  je Behebung, was falsch war und was gilt (Meikyo-Shisui-Regler, Blaumagier-Schalter, neun Optionen ohne Leser;
+  BossMod-Verfügbarkeit, Prozentskala, „Status prüfen“, Alt-Flare-Opener; Minderungsmuster des Generators,
+  Merkmalswerte auf Stufe 98, Status ohne eigene Minderung), die Behebungen ohne Wirkung im Kampf als solche benannt.
+  B2 – „Reset to Default Value.“ stand ohne Inhalt; jetzt mit Fehler, Wirkung und Behebung aus A407.
+- *Niedrig:* B3 – die Ninja-Sperre vor Ten Chi Jin (A400) stand als „nicht geändert“ ohne Abschluss. Im Loop
+  entschieden: kein TODO-Eintrag. Nullvariante (nichts ändern) gegen Behebung im Fork: Der Gewinn liegt im
+  Promillebereich (eine verfallende Mudra-Aufladung), die Behebung wäre eine Fork-Zeile in Upstreams Rotation, die jeder
+  Abgleich trägt. Gegenposition: `code.md` nennt „Kommentar widerspricht Code“ als Kennzeichen einer Änderung ohne
+  Verständnis, und der Fork pflegt `NIN_Reborn`. Sie trägt nicht, solange die Wirkung im Promillebereich bleibt; das
+  prüft Schritt 3. Die Zeile nennt den Grund jetzt. B4 – die Meta-Zeile zur Abarbeitung gestrichen; die Reihenfolge
+  steht unter „Methode“.
+- *Nebenbefund am Archiv:* A8 nennt „Elf ungelesene `RotationConfig`“, listet aber neun, und der Commit 232d472e
+  entfernt neun („Nine [RotationConfig] properties“); 19 führt neun. A82 zählt elf Defekte unter den Treffern von
+  `scan.py`, nennt sie aber nicht und führt keine Behebung; 19 führt das als unbelegt. Die von A10 als offen im TODO
+  genannte Asymmetrie des Flächenheilpfads ist seit A14 behoben (Bozja-Flächenheilung, 30ec4690).
+- *Nicht übernommen:* keiner der vier Befunde verworfen.
+- *Vorhersage:* keine neue; nichts am Verhalten geändert.
+- *Für Schritt 3 vorgemerkt:* ob die „jetzt“-Aussagen der Zeilen zu A8, A10 und A286 bis A290 am heutigen Code gelten
+  (Regler von `MeikyoShisuiCountdown` bis 15 s, die Blaumagier-Schalter, die BossMod-Verfügbarkeit im 5-s-Takt, die
+  Prozentskala der Phantomjobs, beide Statusprüfungen am Schalter, die Minderungsmuster, die Merkmalswerte, der Wert nur
+  an Status mit eigener Minderung); ob die Ninja-Sperre vor Ten Chi Jin weiter nie greift und ihre Wirkung im
+  Promillebereich bleibt.
+- *Eigene Fehler:* keine.
+- *Prüfgrad:* statisch, Text gegen Archiv und Commit-Nachrichten; Dokumentprüfungen grün.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
