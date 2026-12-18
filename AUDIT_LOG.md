@@ -37452,6 +37452,34 @@ Titel.
 - *Prüfgrad:* statisch; `check_concept_refs.py` meldet 1897 Verweise mit Titel, 0 falsch; die übrigen Dokumentprüfungen
   ohne Befund.
 
+### A1185 · Audit je Konzept, Schritt 2: übergreifende Klassen G10 und G11, Kennungen, Namensvarianten (18.12.2026)
+
+Schritt 2 seines Auftrags vom 16.12.2026, am Stand 7e69e1357, ohne Code, von mir selbst: die übergreifenden Klassen, die
+nach den Durchgängen je Konzept offen standen.
+- *G10, aufgabenfremde Hinweise:* Gesucht über alle Konzepte, die Methode und die README nach Ich-Form, Notizordner,
+  Hilfsagent, Prüfrunde, Durchgang und Prüfhistorie. Befund: Die Leitfrage von Konzept 04 schloss mit „Die Prüfhistorie
+  steht in `AUDIT_LOG.md` (A7)“, einem Hinweis auf das Archiv ohne Inhalt für die Leitfrage; entfernt. Ohne Befund:
+  „meine Ableitung“, „meine Rechnung“ und „meine Lesart“ kennzeichnen die Herkunft einer Regel, wie die Regeln es
+  verlangen; „weiß ich nicht“ benennt eine Lücke; die Ich-Form in Zitaten ist sein Wortlaut; Konzept 20 und 24 haben das
+  Vorgehen selbst zum Gegenstand.
+- *Kennungen B und C ohne Konzeptnummer:* ohne Befund. Konzept 02 führt eigene Optionen B1 bis B4; Konzept 21 nennt im
+  Kopf, dass B0 bis B5 und R1 aus Konzept 01, „BST“, stammen, und C1 steht bei der ersten Nennung mit Titel (Konzept 01,
+  „C1 – Aufhalten zählt als Schutz gegen ein Rudel“).
+- *Namensvarianten in Konzept 21:* Die Trankschwelle („Use HP potions below this HP“) hieß an 13 Stellen noch „Linie“
+  oder „Trank-Linie“; jetzt „Trankschwelle“. Zwei weitere „Linie“ in der Skala der Heiltranksammlung meinten nicht die
+  Trankschwelle, sondern ihre Auslösung bei 50 %; jetzt „Auslöseschwelle von 50 %“. Wer beide als dieselbe Schwelle las,
+  rechnete die Sammlung gegen den falschen Wert. Soulreaper's Armor heißt in 21 (zwei Stellen) und 03 (eine) jetzt
+  Todesrüstung, wie im Wörterbuch der Namen; Merchant's Eye und Thief's Eye tragen im Absatz ihrer Regel die deutschen
+  Namen, die an anderer Stelle allein stehen.
+- *G11, Namen:* Ein englischer Name, wo ein deutscher belegt ist, ist nach der Klasse zulässig; in Konzept 21 stehen 21
+  solche Namen neben ihrer deutschen Form (Zählung 18.12.2026 gegen `action_names_de.json`), die verbreiteten (Borrow,
+  Soul Crush, Beast Mode) bei der ersten Nennung mit ihr verbunden. Ein selbst gebildeter deutscher Name fand sich
+  nicht. Die englischen Namen der Dungeons bleiben, solange kein deutscher belegt ist. „Linie“ in den Konzepten 07, 08,
+  09 und 13 ist dort je Abschnitt als Schwelle bestimmt (etwa „Überlebt heißt: über der Linie“) und bleibt.
+- *Umfang:* G10 und die Kennungen erfasst über alle Markdown-Dateien unter `docs/` und die README; die Namensvarianten
+  über Konzept 21 vollständig und die übrigen Konzepte für „Linie“ und Soulreaper's Armor.
+- *Prüfgrad:* statisch; Dokumentprüfungen ohne Befund.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

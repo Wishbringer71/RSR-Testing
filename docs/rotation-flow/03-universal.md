@@ -4911,7 +4911,7 @@ dort: auf einer der vier Kacheln um die Mitte, die in vier Schritten zu je 2 s a
   beschreibt. Bedrohungen: Andere Zielzonen desselben Moduls ziehen mit (beim Taurus die Ecken für Ray of Ignorance,
   Gewicht 1 gegen 10 und 50). BossMod ändert Namen von Modul oder Option: Dann lehnt es die Voreinstellung ab, die Spur
   schreibt es einmal, und es gilt N.
-- *Laden:* Soulreaper's Armor („Doom Resistance +100%“) nimmt RSR schon im Laden, wo er sie anbietet (Konzept 21, K10);
+- *Laden:* Die Todesrüstung („Doom Resistance +100%“) nimmt RSR schon im Laden, wo er sie anbietet (Konzept 21, K10);
   das bleibt. Es deckt nur das Crucible und nur, wenn sie angeboten wird; am 28.11. wurde sie es nicht.
 
 *Abwägung:* Verhängnis ohne Heilung tötet sicher (Wahrscheinlichkeit 1, wenn er nicht geht). B kostet Schaden für die

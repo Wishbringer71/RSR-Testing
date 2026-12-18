@@ -200,7 +200,7 @@ Zeilen bekommen die nächste freie.
 | Z46 | „sich immer auf die summe der anstehenden kämpfe ausrichten" (Vorgabe, 07.11.) | jeder Einsatz, Kauf und Weg rechnet über alle anstehenden Kämpfe bis einschließlich des Endkampfs | „Über das Brett“; K10, *Vorausrechnung* | A663, A664 | Spurzeilen je Entscheidung |
 | Z47 | „bei rückstoßeffekt wird einer der gegner ins aus geschleudert, die anderen sind vom effekt zu weit entfernt. somit war der effekt wahrscheinlich zu früh." (Hinweis, 07.11.) | ein Gegenstand mit Rückstoß geht nur, wenn er jeden Gegner trifft, der gerade kämpft; im Endkampf spätestens vor dessen Ende | „Über das Brett“, *Rückstoß*; *Zeitpunkt im Kampf* | A664, A665 | Mitschnitt: getroffene Gegner je Wurf |
 | Z18 | „in die planung vorrat, nutzung über das gesamte brett ist auch das inventarlimit an verbrauchsgegenständen und an equipement zu berücksichtigen“ (Vorgabe, 05.12.) | K8 macht unter Platzdruck mit dem kleinsten Heilgegenstand ohne Überheilen Platz; ein freier Ausrüstungsplatz gilt nur, solange kein Fenster zehn listet | „Plätze über das Brett“, *Was gilt (Verbund)*; `SpareHeal`, `ReadHoldings` | A1009 | Spur „crucible item: … makes room …“ |
-| Z22 | wie Z21 | überzählige Heilung geht im Endkampf erst im Fenster vor seinem Ende; unter der Trank-Linie heilt Regel 1 sofort | „Über das Brett“, *Heilung, die keiner mehr braucht*; `SpareHeal` | A1011 | Spur „crucible item: … the final fight ends in …“ |
+| Z22 | wie Z21 | überzählige Heilung geht im Endkampf erst im Fenster vor seinem Ende; unter der Trankschwelle heilt Regel 1 sofort | „Über das Brett“, *Heilung, die keiner mehr braucht*; `SpareHeal` | A1011 | Spur „crucible item: … the final fight ends in …“ |
 | Z23 | „wofür waren die immunitätstränke am ende gedacht?“ (Frage, 05.12.) | K8 setzt ein Serum gegen jeden Zustand des laufenden Kampfes, gegen den der Laden es kauft; Laden, Tausch und Verkauf lesen die Kämpfe auf dem Weg | K8, *Wann, einer zur Zeit, in dieser Reihenfolge*, Regel 8; `AgainstAilments`, `BoardLoad` | A1011 | Spur „crucible item: … against … in this fight“ |
 | Z25 | „ebenso jeden kampf … analysieren …, dabei auch die adds des gegners beachten“ (05.12.) | ein Schadensgegenstand geht sofort, wenn die Gegner in seiner Reichweite deinen Begleiter schneller töten, als sie fallen, und der Wurf so viele tötet, dass er die übrigen überlebt | „Über das Brett“, *Schaden dorthin, wo er am meisten bringt*; `DamageItem` | A1011 | Spur „crucible item: … saves …“ |
 
@@ -274,7 +274,7 @@ außerhalb der Skala“, *Tragende Annahme* (die Treffer des schwersten Kampfs m
   einem Lassi-Begleiter gegen den gelesenen Anteil.
 - *K10: Der höchste gemessene Verlust eines Kampfs unterschätzt den nächsten Lauf nicht* (die Last je Kampf steigt nur).
   Ist ein Lauf schwerer als jeder gemessene, rechnen Rast, Weg und Bonuswahl zu günstig; die Gefahr im Kampf deckt K8,
-  Regel 1, die unter der Trank-Linie sofort heilt. Messweg: „crucible fight …: net loss …“ über dem gelernten Wert.
+  Regel 1, die unter der Trankschwelle sofort heilt. Messweg: „crucible fight …: net loss …“ über dem gelernten Wert.
 - *K10: Der Laden vor dem Endkampf führt keine Heilung.* Gezählt führten 74 % der Läden vor dem Endkampf Heilung; die
   Wahrscheinlichkeit, ohne sie zu fallen, ist unbelegt, und die Rast bleibt (K10, *Weg*, *Laden vor dem Endkampf*).
   Preis: 1.000 Punkte in etwa drei von vier solchen Läufen. Messweg: Läden vor dem Endkampf mit Heilung in den Spuren.
@@ -1791,8 +1791,7 @@ Einsatz über das ganze Brett: „Plätze über das Brett“.
   Bestien-Heiltranksammlung gegen einen Endgegner) nur nach K15. Grund: Ein Gegenstand, der keine Gefahr abwendet,
   bringt weniger als der Bonus; seine Vorgabe vom 14.11.2026 verlangt, immer sicher zu sein und die höchstmögliche
   Bonuszahl zu bekommen (A806).
-  1. Im Kampf unter „Use HP potions below this HP": der Heilgegenstand, der dich mit dem kleinsten Wert wieder über die
-     Linie hebt, sonst der größte; bei gleicher Heilung der Heiltrank vor dem Pulver. Dazu, auch über der Linie, die
+  1. Im Kampf unter „Use HP potions below this HP": der Heilgegenstand, der dich mit dem kleinsten Wert wieder über die Trankschwelle hebt, sonst der größte; bei gleicher Heilung der Heiltrank vor dem Pulver. Dazu, auch über der Trankschwelle, die
      Heilung, die keiner mehr braucht (A664, „Über das Brett"); vor beidem gegen einen Boss das Bestien-Ausdauermittel,
      solange es nicht steht (Synergie, ebenda) – nur vor Heilung für dich, und nicht mehr, wenn der Endkampf vor dem
      nächsten GCD endet (A717): Es zahlt sich über den Rest des Kampfs aus, und am Ende hebt es das Maximum, zu dem die
@@ -1804,8 +1803,8 @@ Einsatz über das ganze Brett: „Plätze über das Brett“.
      Wirktext stellt einen Anteil der LP wieder her
      („Grants Liquid Constitution while also restoring 10% of HP to self or familiar"; das Ungezähmte
      Bestien-Ausdauermittel heilt ebenso, „… and restoring 10% of HP", legt dir aber Pollen auf und geht deshalb nie,
-     *Ungezähmte Mittel*). Unter der Linie zählt es deshalb als Heilgegenstand mit diesem Anteil, auch gegen Gegner ohne
-     Boss-Symbol. Hebt auch ein Gegenstand, der nur heilt, über die Linie, geht dieser vor, auch wenn er mehr heilt; das
+     *Ungezähmte Mittel*). Unter der Trankschwelle zählt es deshalb als Heilgegenstand mit diesem Anteil, auch gegen Gegner ohne
+     Boss-Symbol. Hebt auch ein Gegenstand, der nur heilt, über die Trankschwelle, geht dieser vor, auch wenn er mehr heilt; das
      Ausdauermittel kommt erst, wo keiner das schafft, und unter mehreren, die es nicht schaffen, bei gleicher Heilung
      nach dem reinen. So bleibt es für den Boss (11), wo es zusätzlich das Maximum hebt (A980: Nähme K8 das kleinste
      Mittel, das hebt, käme das Ausdauermittel vor jedem größeren Heiltrank; der Preis der Regel ist ein Heiltrank, der
@@ -1819,8 +1818,7 @@ Einsatz über das ganze Brett: „Plätze über das Brett“.
      Heilung, weil das Ausdauermittel als „mehr maximale LP" mit dem Wert null geführt war und K8 es nur gegen einen
      Boss nahm. Im Elitekampf 16 fiel er von 34 % ohne Heilung auf null. Mit der Regel zählt jedes Ausdauermittel als
      Heilung von 10 % für 105 Marken, und der Laden wiegt es so gegen die Handschuhe. *Gegenthese 1 (Reserve für den
-     Boss):* Ein Ausdauermittel unter der Linie fehlt dem Endkampf. Widerlegt, soweit es reicht: Unter der Linie
-     entscheidet das Überleben dieses Kampfs, und hebt ein reiner Heiltrank über die Linie, geht er vor. *Gegenthese 2
+     Boss):* Ein Ausdauermittel unter der Trankschwelle fehlt dem Endkampf. Widerlegt, soweit es reicht: Unter der Trankschwelle entscheidet das Überleben dieses Kampfs, und hebt ein reiner Heiltrank über die Trankschwelle, geht er vor. *Gegenthese 2
      (es hätte ihn nicht gerettet):* 10 % sind 515 von 5.146 LP, bei 55 LP je Sekunde rund 9 s. Für Kampf 16 allein
      stimmt das; der Laden hätte aber mehrere gekauft (sechs freie Gegenstandsplätze), und jeder zählt im nächsten Kampf
      wieder. *Gegenthese 3 (ausgeliefert, und nichts ändert sich):* Es wirkt nur, wenn er Ausdauermittel hält. Laden und
@@ -2014,7 +2012,7 @@ Einsatz über das ganze Brett: „Plätze über das Brett“.
     Vorbehalt von K15 – Sicherheit zuerst, Schaden in den Kampf, in dem er am meisten bringt.
   - (C) Schutz gegen jeden Angriff statt nur gegen angekündigte: verworfen (*Gegenthesen*, zweiter Punkt) – jeder
     Gegenstand wirkt einmal, und solange der Begleiter die Feindseligkeit hält, trifft dich ein Tankbuster selten.
-- *Abwägung im Kampf:* (B) stärkt: Sicherheit zuerst – Heilung unter der Linie, Mittel gegen Gift und Blindheit, Schutz
+- *Abwägung im Kampf:* (B) stärkt: Sicherheit zuerst – Heilung unter der Trankschwelle, Mittel gegen Gift und Blindheit, Schutz
   gegen angekündigte Treffer –, der Rest im Kampf, in dem er am meisten bringt. Schwäche: einer zur Zeit (Falsifikation
   (2)). Chance: Ohne Gegenstandsbonus auf dem Spiel verfällt im Endkampf nichts. Bedrohung: Ein unangekündigter großer
   Treffer findet keinen Schutz (*Gegenthesen*). (0) hängt jede Heilung an deinem Blick, (A) lässt Zustände ungeheilt und
@@ -2022,9 +2020,9 @@ Einsatz über das ganze Brett: „Plätze über das Brett“.
   (B).
 - *Falsifikation:*
   - (1) Kein Defekt ohne die Regeln, weil du selbst drückst: widerlegt – seine Frage verlangt den Einsatz durch RSR
-    (A532), und ohne sie geht ein Trank unter der Linie erst, wenn du die LP siehst und drückst.
+    (A532), und ohne sie geht ein Trank unter der Trankschwelle erst, wenn du die LP siehst und drückst.
   - (2) Option falsch, weil „einer zur Zeit“ einen zweiten Gegenstand aufhält: Nach jedem Einsatz wartet RSR bis zu
-    einem GCD auf den Nachweis (*Nachweis zur Laufzeit*). Stehst du unter der Linie und ist ein Tankbuster auf dich
+    einem GCD auf den Nachweis (*Nachweis zur Laufzeit*). Stehst du unter der Trankschwelle und ist ein Tankbuster auf dich
     angekündigt, geht die Heilung (Regel 1) vor dem Schutz (Regel 6), der Schutz bis zu einem GCD später. Nicht
     widerlegt; Preis: Landet der Treffer in diesem GCD, trifft er dich geheilt, aber ohne Schutz.
   - (3) Ausgeliefert, und nichts ändert sich: die Fälle unter *Gegenthesen*, „Ausgeliefert, und nichts ändert sich“ –
@@ -3191,8 +3189,8 @@ RSR führt sie, auch wo andere Werkzeuge es tun (seine Vorgabe vom 05.11.2026: S
   zur Campsite auf Zug 7 die Kämpfe auf Zug 4 und 6 (3 + 17 = 20 %), links über den Schatz bis einschließlich des
   Endkampfs 55 % – 98 % liegen darüber, Goobbue und Spriggan ruhen, der Spriggan steht danach bei 54 %. Auf Zug 7 (nur
   noch der Endkampf, 35 %) ebenso. *Verworfen:* (a) „Use HP potions below this HP" als Grenze: Bei 13 % brächte dich
-  eine Rast zu zweit auf 58 %, über jede übliche Linie – genau Daedalus' Feldfall vom 25.10.2026 (Rast mit dem Goobbue
-  bei 13 %, Tod im nächsten Kampf). (b) Linie plus größter bisheriger Verlust je Kampf: ein Kampf statt der Strecke,
+  eine Rast zu zweit auf 58 %, über jede übliche Trankschwelle – genau Daedalus' Feldfall vom 25.10.2026 (Rast mit dem Goobbue
+  bei 13 %, Tod im nächsten Kampf). (b) Trankschwelle plus größter bisheriger Verlust je Kampf: ein Kampf statt der Strecke,
   und der größte bisherige unterschätzt den Endkampf (*Last je Kampf*). (c) Daedalus' feste 50 %: eine Zahl ohne
   Herleitung, nur ein Begleiter, und zwischen 50 und 55 % kämst du nicht voll heraus. (d) Voll herauskommen, immer
   (A564): Du kommst nie schlechter heraus als allein, aber ein Begleiter auf 24 % bleibt draußen, wo dir 2 % fehlen,
@@ -3333,7 +3331,7 @@ RSR führt sie, auch wo andere Werkzeuge es tun (seine Vorgabe vom 05.11.2026: S
   deine gehaltene Ausrüstung, in diesem Gebiet, sonst im Lauf. Gewählt wird Stück für Stück das mit dem größten Wert
   je Marke, neu gerechnet nach jedem Stück (Ausrüstung auf die gewählte, Tränke auf die gewählten), über jede
   Startwahl wie in 3; von allen Auswahlen gilt die mit dem größten Wert, bei Gleichstand die billigere. Das
-  Bestien-Ausdauermittel zählt hier mit seinem Heilanteil, weil K8 es unter der Linie nimmt (A973, K8 Regel 1). Ein
+  Bestien-Ausdauermittel zählt hier mit seinem Heilanteil, weil K8 es unter der Trankschwelle nimmt (A973, K8 Regel 1). Ein
   Heilgegenstand zählt höchstens, was du noch heilen kannst: die Kämpfe auf dem schwersten Weg bis einschließlich des
   Endkampfs, jeder mit seiner Last je Kampf (K10, „Campsite", A661), ein noch ungelernter so schwer wie dein
   schwerster gemessener, plus was dir jetzt fehlt, abzüglich der Heilung, die du schon hältst und die die Auswahl
@@ -3394,7 +3392,7 @@ RSR führt sie, auch wo andere Werkzeuge es tun (seine Vorgabe vom 05.11.2026: S
   „Every Crucible death so far was HP attrition (no healing, HP carried between battles)";
   „Your HP does not refill between a board's battles and your death ends the board" (v0.1.104). Seine Messung vom
   04.11.2026 (K11) zeigt dasselbe an den Begleitern.
-  *Beispiel:* Ein Brett, dessen Endkampf Verhängnis zufügt, und Soulreaper's Armor (Doom Resistance +100 %) im Laden:
+  *Beispiel:* Ein Brett, dessen Endkampf Verhängnis zufügt, und die Todesrüstung (Doom Resistance +100 %) im Laden:
   Sie kommt vor jeder Ausrüstung der Skala (Schritt 2).
   *Verworfen:* (a) ungefragt kaufen (Daedalus' Autopilot): Marken sind auch Punkte (Coin Clutcher, Rolling in Riches),
   und was du sparst, entscheidest du. (b) Nur anzeigen ohne Knopf: Jede Zeile wäre ein eigener Klick und eine
@@ -3677,7 +3675,7 @@ durch Stehen auf einer der vier Kacheln um die Mitte, die in vier Schritten zu j
 geheilt oder mit dem Kampf beendet, einmal abgelaufen – um 19:01:12 standest du 0,5 s vor Ablauf auf der Kachel, um
 19:01:14 der Tod. Am 28.11.2026 lief es zweimal ab, beide Male der Tod (A989). Zur Kachel führt dich BossMods
 Bewegungsmodul, solange das Verhängnis läuft (A990); wann das greift und wann nicht, steht in Konzept 03,
-„Tödlicher Zähler: BossMod führt dich zur Heilung“. Seine Deckung ist Soulreaper's Armor („Doom Resistance +100%",
+„Tödlicher Zähler: BossMod führt dich zur Heilung“. Seine Deckung ist die Todesrüstung („Doom Resistance +100%",
 XBMItem 29) aus Laden oder Schatz (K10, Regel 2); der Laden davor empfahl keine. Ob er sie anbot, zeigte die Spur an dem
 Tag nicht; die Ladenzeile nennt jedes Angebot (A683). Ob Beast Remedy Kit
 („Automatically cures the next status ailment") Verhängnis heilt und ob Ultrasonics
@@ -4107,12 +4105,12 @@ späterer Laden bringt, zählen beim Kauf der Schleife nicht. Nicht widerlegt; w
 ersten Kampf der ganze Kampf. Widerlegt für die Skala: Ohne gemessenen Kampf gilt sie ohnehin nicht (Rangfolge unter
 *Wahl*). *Heiltranksammlung (A670):* Auto-potion stellt 40 % her, sobald deine LP unter 50 % fallen, und verfällt beim
 Auslösen mit 50 % (unter Spirit of the Breathtaker 10 %); K8 setzt sie zu Beginn eines Bosskampfs, sie steht 150 s (mit
-Diebesgewand 240 s). Die Skala zählt, was davon unter die Linie fällt: von dem, was du noch heilen kannst, der Teil, der
+Diebesgewand 240 s). Die Skala zählt, was davon unter die Auslöseschwelle von 50 % fällt: von dem, was du noch heilen kannst, der Teil, der
 dich unter 50 % brächte, davon der Anteil des schwersten Kampfes in den ersten 150 s ab seinem ersten Treffer, und davon
 der Erwartungswert der Auslösungen – die erste sicher, jede weitere mit der Chance, dass die vorige nicht verfiel, jede
 höchstens, was dann noch fehlt. Alle Werte liest RSR aus dem Text. Das Diebesgewand zählt den Zuwachs der Dauer, das
 Flinkheitsmittel den der Chance. *Beispiel (ohne Mehrheilung, der schwerste Kampf ganz in 150 s):* Fehlen dir bis
-einschließlich des Endkampfs nach deinen Tränken noch 90 %, brächte dich das 40 % unter die Linie: Die erste Auslösung
+einschließlich des Endkampfs nach deinen Tränken noch 90 %, brächte dich das 40 % unter die Auslöseschwelle: Die erste Auslösung
 zählt 40 %. Fehlen 120 %: 40 % und mit 50 % weitere 30 %, zusammen 55 %; mit dem Flinkheitsmittel 67 %. Fehlen nur 40 %,
 zählt sie nichts – deine Tränke tragen dich, und K8 setzt die Sammlung ohnehin erst gegen einen Boss. *Gegenthese A670-1
 (gehaltene Sammlung):* Eine gehaltene Sammlung zählt nicht in der Heilung, die du schon hältst; die Skala kann für
@@ -4760,7 +4758,7 @@ ohne Ausrüstung.
     750 (*Unversehrte Bestien*). (3) Ausgeliefert, und nichts ändert sich: Kein Heilgegenstand ist am Ende übrig, weil
     die übrige Heilung ihn vorher ohne Überheilung nahm. Die LP-Punkte sind dieselben (*Auffüllen*: Anfangs-LP plus
     jede Heilung minus jeder Schaden); nur die 250 fehlen, wenn kein Gegenstand bis 100 % übrig bleibt.
-- *Merchant's Eye und Thief's Eye (A908):* „Doubles the territory tokens earned for the next enemy space cleared" und
+- *Merchant's Eye und Thief's Eye (A908):* Auge des Händlers und Auge des Diebs – „Doubles the territory tokens earned for the next enemy space cleared" und
   „Triples the loot drop rate for the next enemy space cleared", je 30 min (XBMItem 101 und 100, xivapi v2, 19.11.2026).
   Grund (Fall A908): Ohne Regel für beide lagen sie in fünf seiner acht Läufe vom 18.11.2026 am Ende ungenutzt.
   - *Regel:* Vor dem nächsten Kampf – außerhalb des Kampfes, solange die Brettwahl den nächsten Kampf nennt
