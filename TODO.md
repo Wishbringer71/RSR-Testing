@@ -730,17 +730,14 @@ eine gesperrte Aktion in einem Kampf mit Paralyse. Nächster Schritt: den Anteil
 seinen Mitschnitten messen und gegen den Wert eines Heilgegenstands auf der Skala wiegen. Konzept 21, K8, *Wann, einer
 zur Zeit, in dieser Reihenfolge*, Regel 8.
 
-### Konzept 21: Optionen mit Nullvariante und drei Hypothesen für K1 bis K6, K8, K10, K11, K16 und die Ziele · N
+### Konzept 21: SWOT im Kampf für die neuen Optionen · N
 
-Konzept 21 führt seine Anforderungen und tragenden Annahmen unter „Anforderungen und tragende Annahmen“; Optionen mit
-Nullvariante fehlen aber für K1 bis K6, K8, die Reserve und den Unterbrecher (K11), die Campsite, den Laden und den Weg
-(K10), K16, „Über das Brett“ (Heilung, die keiner mehr braucht; Schaden dorthin; Zeitpunkt im Kampf; Rückstoß),
-„Angebotene Ziele (A821)“ und „Kader stimmt: Start statt Apply (A821)“, und eine Falsifikation mit allen drei
-Hypothesen für K1, K4, K5, K6 und K8, für den Start die Hypothesen (1) und (2), obwohl ein Fehlgriff auf einen Knopf des
-Spiels den Lauf kostet. Die Behebung vom 05.12.2026 (P1 bis P7, „Zwei Läufe auf Brett 3“) führt Gegenthesen nur zu P2,
-P5 und P6 und keine Optionen und Hypothesen. Im Kampf: Eine Regel, deren Alternativen nie gerechnet wurden, kann eine
-bessere übersehen, etwa ob ein Horn für spätere Gegner wartet oder ob ein Grimoire vor einem ungemeldeten Treffer geht.
-Nächster Schritt: je Regel Optionen samt Nullvariante, SWOT im Kampf und die drei Hypothesen im Loop nachtragen.
+Konzept 21 führt an jeder Regel Optionen samt Nullvariante und die drei Hypothesen; die Abwägung je Option
+als SWOT im Kampf (Stärke, Schwäche, Chance, Bedrohung, Bilanz) fehlt bei K1, K3 bis K6, K8, K10 Campsite, Laden und
+Weg, K11 Reserve und Unterbrecher, K16, den vier Teilen von „Über das Brett“, *Angebotene Ziele (A821)*, *Kader
+stimmt: Start statt Apply (A821)* und P1, P2, P6, P7. Im Kampf: Ohne sie steht die Wahl auf der einen Schwäche, die jede
+verworfene Option nennt, nicht auf der Bilanz – eine Option, die in einer anderen Lage mehr bringt, bleibt unbemerkt.
+Nächster Schritt: je Option SWOT im Kampf und Bilanz nachtragen.
 Konzept 21.
 
 ### Konzept 22: Optionen mit Nullvariante für die eingreifenden Regeln · N

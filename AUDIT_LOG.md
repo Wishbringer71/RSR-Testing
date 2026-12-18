@@ -37218,6 +37218,40 @@ ins Spielgeschehen eingreift, seine Anforderungen und tragenden Annahmen in eine
   --strict`, `check_concept_identifiers --strict`, `check_concept_refs`, `check_md_tables`, `check_concept_links`,
   `check_doc_references` ohne Befund; volle CI vor dem Push. Keine Prüfrunde durch einen Hilfsagenten.
 
+### A1175 · Audit je Konzept, Schritt 2: Optionen mit Nullvariante und drei Hypothesen in Konzept 21 (18.12.2026)
+
+Schritt 2 seines Auftrags vom 16.12.2026 an Konzept 21, am Stand 5f7d8e641, ohne Code, von mir selbst: der TODO-Eintrag
+„Konzept 21: Optionen mit Nullvariante und drei Hypothesen für K1 bis K6, K8, K10, K11, K16 und die Ziele“ (Klasse G9).
+Grund: `konzepte.md`, „Konzepte“, verlangt den Ertrag der Loop-Stufen im Konzept – Optionen samt Nullvariante,
+Gegenthesen und Falsifikationen.
+- *Optionen mit Nullvariante* neu an: K1, K2 (mit Abwägung im Kampf), K3, K4, K5, K6; K8, „K8: Gegenstände des
+  Bretts“; K10 Campsite, Laden, Weg; K11 Reserve und Unterbrecher; K16; „Über das Brett“: *Heilung, die keiner mehr
+  braucht*, *Schaden dorthin, wo er am meisten bringt*, *Zeitpunkt im Kampf*, *Rückstoß*; K7 *Angebotene Ziele
+  (A821)* und *Kader stimmt: Start statt Apply (A821)*; die Behebungen P1 (K11, *Noch erreichbar*), P2 (K8, Regel 8),
+  P6 (K10, *Punktephase im letzten Laden*), P7 (K15, *Gerade der LP-Punkte*). P3 und P4 tragen die Optionen von
+  „Plätze über das Brett“ ((2) Zufluss im Plan, (6) Verkauf im Laden, (7) Verbund), P5 die von *Heilung, die keiner
+  mehr braucht*.
+- *Falsifikation mit drei Hypothesen* neu an: K4, K5, K6, K8, Campsite, Laden, K11 Reserve und Unterbrecher, K16, den
+  vier Teilen von „Über das Brett“, P1, P2, P6, P7; am Weg Hypothese (1), (2) und (3) mit Verweis auf die stehenden
+  Gegenthesen; am Start (1) und (2). K1 und K2 führten sie schon unter „Falsifikation von K1 und K2“; der Eintrag
+  nannte K1 zu Unrecht.
+- *Inhalt nur aus dem Konzept und dem Archiv:* Jede Nullvariante nennt ihren Preis im Kampf an einem Fall, der dort
+  schon steht (etwa Fledermaus und Schleim vor Kampf 5, der einzige Seelen-Begleiter auf Brett 4, Lauf 1 vom
+  05.12.2026 ohne zehntes Teil, das Antiversteinerung-Serum für Kampf 17); Belege gelesen mit `archive.py show`
+  (A532, A551 bis A555, A564, A569). Eine Option, die ich selbst bilde, steht ohne Archivnummer.
+- *Offen, im TODO* („Konzept 21: SWOT im Kampf für die neuen Optionen“): Die Abwägung je Option als SWOT im Kampf
+  fehlt bei den neuen Optionen außer K2; jede nennt bisher ihre tragende Schwäche.
+- *Berichtigt im Entwurf, vor dem Einsetzen:* (D) „alles im Endkampf“ als verworfene Option von K8 – die zweite
+  Einstellung setzt im Endkampf alle Schadensgegenstände ein, ohne Gegenstandsbonus auf dem Spiel; „du drückst
+  ruhen“ an der Campsite – wer die Bestätigung drückt, nennt das Konzept nicht; „auf Brett 1 und 2 je zwei
+  Abrechnungen auf einer Geraden“ – zwei Punkte liegen immer auf einer, die Form ist dort unbelegt.
+- *Prüfgrad:* statisch, Aussage für Aussage gegen Konzept 21 und die genannten Archiveinträge; Prüfskripte
+  (`check_doc_currency`, `check_concept_structure`, `check_concept_identifiers`, `check_concept_refs`,
+  `check_md_tables`, `check_concept_links`, `check_doc_references`) ohne Befund. Keine Prüfrunde eines Hilfsagenten:
+  Die Anforderungen des Konzepts sind unverändert (CLAUDE.md, „Prüfgrad“).
+- *Vormerkung für Schritt 3:* keine neue; die Bezeichner, die die neuen Optionen nennen (`CrucibleRoute.BattlesAhead`,
+  `HarmsOf`), stehen schon im Konzept.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

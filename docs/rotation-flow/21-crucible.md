@@ -300,6 +300,15 @@ ein Brett mit gleich verteilten Schwächen gewinnt wenig. *Gegenthese:* Der Zusc
 Gegner zählt mehr. Nicht widerlegt, aber genau das rechnet das Produkt: Ein kleiner gemessener Zuschlag ändert die
 Reihenfolge nicht.
 
+*Optionen:* (0) Nullvariante: Die Hornwahl wertet Potenz, Reichweite und Natur des Horns ohne Schwäche; der Begleiter,
+der die Schwäche trifft, steht nur draußen, wenn er ohnehin vorn liegt, und gegen Gegner mit Schwäche dauert jeder
+Kampf um den entgangenen Zuschlag länger. (A) Ein fester Zuschlag für alle Bretter (der Rückfallwert aus seinen
+Mitschnitten): trifft, solange die Bretter gleich abwehren, und verschiebt sonst still, wer den langen Einsatz bekommt.
+(B) Der Zuschlag je Brett aus den eigenen Treffern, bis dahin (A) – gewählt: Er misst, was die Schwäche auf diesem
+Brett bringt, und ein kleiner Wert ändert die Reihenfolge nicht. (C) Schwäche zuerst, Stärke danach – verworfen: Ein
+schwacher Begleiter mit Schwächentreffer verdrängte einen weit stärkeren ohne; das Produkt wiegt beides. Unter jeder
+Option geht vor dem Schaden, wer heilt, schützt oder unterbricht (K6, „K6: Hörner im Hornfenster“, *Wahl*).
+
 ### K2 – Horn für spätere Gegner aufheben
 
 (sein Vorschlag, Beispiel Seelenlose). Das Blatt nennt je Kampf alle Gegner; wer zu Beginn fehlt, kommt später. Trifft
@@ -316,6 +325,18 @@ das Halten kostet nur, solange das Horn sonst einen Einsatz hätte. Der Ruf komm
 lebt; fällt er vorher, kommt keiner mehr [Schätzung: ein gefallener Gegner ruft nicht], und das gehaltene Horn hat
 umsonst gewartet. Gilt für alle Kämpfe mit Ruf: Seelenlose, Taurus, Sirene, Ymir, Kämpfer, Strix, Progenitrix, Drakon,
 Durga, Medusa, Flauros.
+
+*Optionen für K2:* (0) Nullvariante: Der Zyklus ruft jeden bereiten Begleiter; der Feuer-Begleiter geht gegen
+Anwesende ohne Schwäche und ist abgeklungen, wenn die Sukkubi erscheinen (*Beleg*, 04.11.2026). (A) Halten, solange ein
+anderes, nicht gehaltenes Horn bereit ist – gebaut. (B) Halten, solange ein anderer Begleiter draußen steht oder ein
+anderes Horn bereit ist – verlangt die Falsifikation (TODO „Crucible: K2 hält ein Horn nur, solange ein anderes bereit
+ist“). (C) Halten bis zum Erscheinen, gleich was sonst bereit ist – verworfen: Ohne Begleiter draußen fehlen Dressur,
+Kombo und Heilung sofort, der Zuschlag gegen die Adds später nur vielleicht. *Abwägung im Kampf:* (0) bringt jeden
+Einsatz sofort und verliert den Zuschlag gegen die gerufenen Gegner, die den Boss stärken oder dich zusätzlich treffen;
+(A) ersetzt einen Begleiter draußen durch den gehaltenen, sobald kein anderes Horn bereit ist, und verliert den
+Zuschlag dann wie (0); (B) hält auch dann, solange einer draußen steht, und verliert höchstens dessen Ablöse; (C) kann
+dich ohne Begleiter lassen. Es überwiegt (B): Unter (A) und (B) hält ein Begleiter draußen die Sicherheit, und (B)
+behält den Zuschlag öfter.
 
 *Falsifikation von K1 und K2:* *Kein Defekt*, weil das erste Brett zweimal ohne Tod fiel? Widerlegt: Das gelang mit Gegenständen und
 Zähnefletschen von seiner Hand; die Meisterbretter haben Rang 20 und 25 und Gegner ohne Schwäche. *Option falsch?* K1
@@ -449,7 +470,12 @@ spielt Irrlichter, Milben, Ahrimane und Zombie gegen die Erkennung). *Falsifikat
 Im Atomos-, Medusa- und Oger-Kampf doch. Option falsch? Eine verrauschte Messung ließe das Ziel springen – der Wechsel
 verlangt einen Unterschied über ihrer Unsicherheit. Nichts ändert sich? Im Crucible tritt diese Reihenfolge an die
 Stelle von „wenigste LP zuerst“ (Konzept 03, „Zielart ohne Tank und Heiler“; `EnemyDanger`); die Spur nennt jeden
-Wechsel mit Grund. *Gegner, die erst später schaden (A674; Quelle A667):* Auf Brett 2 setzt der Taurus mit Ray of
+Wechsel mit Grund. *Optionen:* (0) Nullvariante: „wenigste LP zuerst“ wie außerhalb des Crucible (Konzept 03,
+„Zielart ohne Tank und Heiler“) – im Atomos-Kampf ein Gremlin vor Pudding, Creme und Fran, im Medusa-Kampf die Lamia
+erst, wenn ihre LP die wenigsten sind, auch nach ihrem Raise. (A) Gefahr je Sekunde geteilt durch die Zeit bis zum
+Fall (Smith) – gewählt: Sie macht die Summe des Schadens über den Kampf am kleinsten und enthält (0) als Sonderfall.
+(B) Wie (A), die Gefahr nach dem Bedarf über das Brett gewichtet – verworfen (A660; Grund unter *Was gilt*).
+*Gegner, die erst später schaden (A674; Quelle A667):* Auf Brett 2 setzt der Taurus mit Ray of
 Ignorance eine Aetheric Charge auf dich, die in Ringen von 6, 12 und 18 Yalm platzt, hohen Magieschaden macht und Damage
 Down legt (BMR 27be422 `TaurusPiece.AethericCharge`, CrucibleSux-Recherche 12; Tekz' Modul reiht sie hinter die
 Ahrimane, deren Blick Verhängnis legt und die sich selbst sprengen). Die Charge wirkt ihre Platzer selbst (48146–48148,
@@ -629,9 +655,20 @@ Entfesseln unterbrechen nicht; ihre Texte schweigen dazu (A557).
   Kämpfe mit gelernten Arten, und nur einer; das Horn mit Borrow ist ohnehin eingestellt (ab Werk das dritte).
 - *Gegenthese 2:* Ein Zauber, der nur manchmal unterbrechbar ist, macht die Art dauerhaft zum Grund. Nicht widerlegt;
   der Preis ist ein Seelen-Begleiter statt eines stärkeren Schadensbegleiters in diesen Kämpfen.
-- *Ausgeliefert, und nichts ändert sich?* Vor dem ersten Kampf gegen eine Art kennt RSR sie nicht; ohne
-  Seelen-Begleiter im Bestiarium bleibt die Wahl, wie sie war. Sein Bestiarium führt spätestens seit 07.11.2026 einen
-  Kobalos (A662).
+- *Optionen:* (0) Nullvariante: kein Unterbrecher in Kader und Hornfenster; Soul Crush nur, wenn ein Seelen-Begleiter
+  zufällig auf dem Horn mit Borrow steht – ein Confound auf Brett 4 verwirrt dich dann 12 s. (A) Die Liste aus
+  BossModReborn übernehmen – verworfen: Sie deckt nur Bretter mit Modul und altert mit jedem Patch, ohne dass RSR es
+  merkt. (B) Die Arten im Brett lernen, nur steigend – gebaut. (C) Lernen mit der Sichtungsregel der gelernten Listen
+  (Konzept 13, „Stufe 4: Sperren nach Regel 6“, 4c) – verworfen: Ein Fehlurteil kostet hier das Leben, das Behalten
+  einen Platz im Kader (*Welche Kämpfe, gebaut (A587)*).
+- *Falsifikation:* (1) *Kein Defekt, weil der Tod des Wirkenden den Zauber ohnehin stoppt:* In allen ausgewerteten
+  Abbrüchen war es so (*Sonde*), gemessen aber nur auf Brett 1 (05. und 07.11.2026); ob die Wirkenden von Confound und
+  Raise auf Brett 4 und 5 vorher fallen, ist unbelegt, und dort kostet ein Fehlurteil das Leben. Nicht widerlegt; die
+  Regel bleibt, ihr Preis ist ein Platz im Kader. (2) *Option falsch:* Ein Zauber, der nur manchmal unterbrechbar ist,
+  macht die Art dauerhaft zum Grund (Gegenthese 2); dass Soul Crush im Spiel unterbricht, sagt der Wirktext (44902),
+  keiner der ausgewerteten Mitschnitte zeigt es. (3) *Ausgeliefert, und nichts ändert sich?* Vor dem ersten Kampf gegen
+  eine Art kennt RSR sie nicht; ohne Seelen-Begleiter im Bestiarium bleibt die Wahl, wie sie war. Sein Bestiarium führt
+  spätestens seit 07.11.2026 einen Kobalos (A662).
 - *Sonde (A557):* Meldet der Server im Brett den Abbruch eines gegnerischen Casts (ActorControl 15), schreibt RSR die
   letzte eigene Aktion auf diesen Gegner mit den Effektarten ihrer Einträge und dem Abstand in die Spur. Am 05.11.2026
   vier Abbrüche, keiner durch eine Unterbrechung: drei mit viertem Wert 0, einer (Pisco-Dämonen-Ebenbild, viertem Wert
@@ -686,9 +723,16 @@ alles ab außer Poison, Blind oder Heavy.
   setzen; Death (Curse und Blighted Bouquet: „Small chance to afflict targets with Doom"; Tail Screw:
   „Small chance to reduce enemy HP to a single digit"; Wirktexte 45014, 45032, 45030, xivapi v2, 18.12.2026; nicht
   gegen Gegner höherer Stufe) ist ein zufälliger Fall des Gegners, also Schaden. Poison, Heavy und Bind schützen nicht: Gift ist Schaden, Gewicht und Fessel halten nur die Bewegung.
-- *Gegenthese (ausgeliefert, und nichts ändert sich):* Ohne einen der beiden Begleiter im Kader, auf einem Horn ohne
-  Entfesseln oder gegen Gegner, die Blind abwehren – die Endgegner wehren fast alles ab außer Poison, Blind oder Heavy,
-  dort zählt es also.
+- *Optionen:* (0) Nullvariante: Ein stoppendes Entfesseln zählt gegen jeden Gegner, die Immunität lernt erst
+  `StunWatch` nach dem ersten Versuch – der Büffel stünde auf Brett 1 vor jedem Rudel auf dem Horn (Fall A589). (A)
+  Das Blatt `BNpcResist` vor dem Kampf, die gelernte Immunität daneben – gebaut, Stufe 1 und 2. (B) Jeder Zustand mit
+  Wirkung zählt als Schutz, auch Slow, Paralysis und Blind ohne Zahl – verworfen (*Nicht gebaut, mit Grund*).
+- *Falsifikation:* (1) *Kein Defekt, weil `StunWatch` die Immunität ohnehin lernt:* Widerlegt am Blatt – bis dahin
+  verpufft je Art ein Einsatz auf einem Horn, das ein heilender oder schützender Begleiter hätte nehmen können (Fall
+  A589, aus Code und Blatt abgeleitet, im Spiel nicht beobachtet). (2) *Option falsch, weil das Blatt irrt oder fehlt:*
+  Die gelernte Immunität bleibt daneben (Gegenthesen 1 und 2 zu Stufe 1). (3) *Ausgeliefert, und nichts ändert sich?*
+  Ohne einen der Begleiter im Kader, auf einem Horn ohne Entfesseln oder gegen Gegner, die Blind abwehren – die
+  Endgegner wehren fast alles ab außer Poison, Blind oder Heavy, dort zählt Blind also.
 
 ### K6 – Hörner vor dem Kampf belegen
 
@@ -764,6 +808,19 @@ Hornfenster aufgeht.
   - *Gegenthese (ausgeliefert, und nichts ändert sich):* Auf Brett 1 vom 06.11.2026 ändert sich nichts – jeder Gewählte
     überstand seinen Einsatz. Die Regel greift erst, wenn ein Begleiter so weit gefallen ist; dann fehlt ohne sie der
     Heiler, mit dem B2 rechnet. Den Bedarf späterer Kämpfe außer dem Endkampf (K11, Bedarfsliste) trägt sie nicht.
+- *Optionen:* (0) Nullvariante: Die Hörner bleiben, wie das Spiel sie lässt – es leert sie nach jedem Kampf und füllt
+  sie selbst nur bei höchstens drei im Team; du setzt sie vor jedem Kampf von Hand, sonst ziehst du ohne die Wahl nach
+  K1, K2 und B5 in den Kampf. (A) Belegen per Rückruf des Fensters, nach jedem Klick neu gelesen – gebaut. (B)
+  Nachgebaute Fensterereignisse wie BeastHelper – verworfen: Dort ist ein Absturz dokumentiert (Gegenthese 1). (C)
+  Wählen und den Kampf gleich starten – verworfen: Den Kampf startest du; eine Fehlwahl kostete sonst einen Kampf ohne
+  deinen Blick.
+- *Falsifikation:* (1) *Kein Defekt, weil du die Hörner ohnehin setzt:* Widerlegt – das Spiel leert sie nach jedem
+  Kampf (*Bereit (A580)*), und vor der Behebung blieben sie liegen, weil die Wahl am Zustand von RSR hing (*Wann*, Fall
+  A576). (2) *Option falsch:* Ein Patch ändert die Werte des Fensters, dann hält die Prüfung nach jedem Klick an
+  (Gegenthese 1); der größte gemessene Verlust je Einsatz unterschätzt einen Kampf, dann fällt ein Begleiter, der als
+  überstehend galt („Anforderungen und tragende Annahmen“, *Tragende Annahmen*). (3) *Ausgeliefert, und nichts ändert
+  sich?* Bei ausgeschalteter Einstellung, bei einer Handänderung im bereiten Fenster und wenn das Fenster nie bereit
+  wird – das schreibt RSR beim Schließen in die Spur.
 
 ### K7 – Kader vor dem Brett
 
@@ -1550,6 +1607,12 @@ und je Gattung, die eine Mechanik des Bretts verlangt, ein Begleiter (*Gattungen
   - *Safe win* wird immer angeboten.
   - *Gespeichert bleibt seine Wahl:* Das nächste Brett bietet sie wieder an, wo sie trägt. Das Fenster hebt das
     gespielte Ziel hervor und sagt, warum seine Wahl hier fehlt.
+  - *Optionen:* (0) Nullvariante: jedes Ziel immer angeboten – Level ohne einen Begleiter unter der Grenze nähme einen
+    kleinen Kader, ohne dass einer levelt, und Score ohne Begleiter am Cap stünde zur Wahl, auch wo er nicht sicher ist;
+    beides widerspricht seinen Vorgaben. (A) Eine nicht angebotene Wahl verwerfen statt speichern: Das nächste Brett,
+    auf dem sie trüge, böte sie nicht mehr von selbst an (*Gespeichert bleibt seine Wahl*). (B) Gebaut: nur tragende
+    Ziele, eine nicht angebotene Wahl spielt Safe win, das Fenster sagt warum. (C) Score nach der Chance (Z29) anbieten:
+    verworfen, seine Vorgabe verlangt ohne Begleiter am Cap „absolut sicher“ (*Score*).
   - *Falsifikation:* (1) *Kein Defekt:* Level ohne Begleiter unter dem Cap nahm einen kleinen Kader (Code `LevelTeam`:
     Nachzügler zählten bis Rang 25, gefüllt wurde nur unter dem Cap). (2) *Option falsch – Leveln über dem Cap lohnt
     doch:* Wenig – über dem Cap bekommt ein Begleiter die Hälfte und weniger (A899, „Zusammengeführt"). RSR spielt dann
@@ -1591,6 +1654,15 @@ und je Gattung, die eine Mechanik des Bretts verlangt, ein Begleiter (*Gattungen
     `ConfirmSelection` (ClientStructs) behandelt das Ereignis mit Wert 1 und arbeitet an der Begleiterliste. Welches
     Ereignis das Brett startet, zeigt weder der gelesene Teil noch eine Quelle. Ein geratener Aufruf einer Spielfunktion
     kann das Spiel beenden (A793, A794) oder etwas anderes auslösen.
+  - *Optionen:* (0) Nullvariante: „Apply“ bleibt, du startest in der Brettwahl und drückst „Beginnen“ selbst – drei
+    Klicks (*Im Kampf*). (A) Den Knopf über seinen Text suchen: verworfen (*Gegenthese (gleich bauen, Knopf über seinen
+    Text suchen)*). (B) Eine Agentenfunktion des Teamfensters aufrufen: verworfen, welches Ereignis das Brett startet,
+    zeigt keine Quelle, und ein geratener Aufruf kann das Spiel beenden (*Grundlagen (A821, Binärcode vom
+    13.11.2026)*). (C) Gebaut: das gemessene Ereignis der Brettwahl (*Grund, gemessen*).
+  - *Falsifikation (1) und (2):* (1) *Kein Defekt:* widerlegt durch seine Vorgabe. (2) *Option falsch:* Gälte schon
+    das Schließen der Brettwahl als Fehlschlag, fehlte „Start“ für die Sitzung (Fall A897); behoben unter
+    *Selbstprüfung*. Trägt in einer späteren Spielfassung kein Knopf mehr genau das hinterlegte Ereignis, findet RSR
+    keinen, und „Team ready“ bleibt mit dem Grund stehen; ein anderer Knopf wird nie ausgelöst.
   - *Gegenthese (gleich bauen, Knopf über seinen Text suchen):* Der Text des Startknopfs steht in keinem gelesenen
     Blatt, und der Knopf daneben kann das Brett verlassen. Ein Fehlgriff kostet den Lauf; das Warten kostet einen
     Klick im Spiel bis zur nächsten Sitzung.
@@ -1799,6 +1871,12 @@ Einsatz über das ganze Brett: „Plätze über das Brett“.
      und ein gekauftes Serum nicht ungenutzt liegt. *Offen, mit Preis* (TODO,
      „Crucible: Serum gegen Zustände, die nur manchmal sperren, vor der Skala nicht gewogen“): ein Platz und seine
      Marken je Serum gegen Paralyse, wo ein Heilgegenstand mehr gebracht hätte.
+     *Optionen (P2):* (0) Kauf und Einsatz nach zwei Listen – der Fall vom 05.12.2026: Das Antiparalyse-Serum lag gegen
+     Guttler ungenutzt (K8, „Zwei Läufe auf Brett 3“, *Seren*). (A) Der Laden kauft nur nach der Liste des Einsatzes
+     (Zustände, die sperren oder töten): Gegen Zustände, die nur Sicherheit kosten, kauft er kein Serum. (B) Gebaut:
+     der Einsatz folgt der Liste des Kaufs. *Falsifikation:* (1) *Kein Defekt:* widerlegt durch den Fall. (2) *Option
+     falsch:* die Gegenthese dieser Regel, offen mit Preis. (3) *Ausgeliefert, und nichts ändert sich?* Ohne Serum im
+     Fach oder ohne erkannten Kampf.
   9. Gegen einen Treffer mit Element: Ist ein Treffer auf dich angekündigt (wie 6) oder erreicht dich ein Flächentreffer
      (`DataCenter.AreaHitReachesPlayer`), und trägt ein laufender Cast dabei ein Element (`CrucibleBoard.ElementsOf`,
      wie K1), das Resistenzmittel dieses Elements mit der höheren Chance, solange sein Status nicht steht. Es wirkt
@@ -1886,6 +1964,27 @@ Einsatz über das ganze Brett: „Plätze über das Brett“.
     der Endkampf; die Spur zeigt beides.
   - Das Resistenzmittel hilft nur, wenn der Cast das Element trägt, das er anzeigt; ein Treffer, den nur BossModReborn
     ankündigt, nennt keines, dann wartet es. Preis benannt.
+- *Optionen (seine Fragen vom 05.11.2026, ob RSR im Brett Gegenstände einsetzen kann, A532):*
+  - (0) Nullvariante: RSR setzt keinen Gegenstand ein, du drückst selbst (beide Einstellungen aus). Jede Heilung hängt
+    dann an deinem Blick auf die LP, und was du nicht nimmst, verfällt nach dem Lauf (*Der Endkampf*). Sie bleibt als
+    Stellung der Einstellungen.
+  - (A) Nur Heilung unter der Trankschwelle (erster Teil, A551): Mittel gegen Zustände, Wiederbeleber, Schutz und
+    Schaden bleiben liegen und verfallen. Abgelöst durch (B).
+  - (B) Gebaut (A551 bis A555): die Regeln 1 bis 13 unter *Wann, einer zur Zeit, in dieser Reihenfolge*, unter dem
+    Vorbehalt von K15 – Sicherheit zuerst, Schaden in den Kampf, in dem er am meisten bringt.
+  - (C) Schutz gegen jeden Angriff statt nur gegen angekündigte: verworfen (*Gegenthesen*, zweiter Punkt) – jeder
+    Gegenstand wirkt einmal, und solange der Begleiter die Feindseligkeit hält, trifft dich ein Tankbuster selten.
+- *Falsifikation:*
+  - (1) Kein Defekt ohne die Regeln, weil du selbst drückst: widerlegt – seine Frage verlangt den Einsatz durch RSR
+    (A532), und ohne sie geht ein Trank unter der Linie erst, wenn du die LP siehst und drückst.
+  - (2) Option falsch, weil „einer zur Zeit“ einen zweiten Gegenstand aufhält: Nach jedem Einsatz wartet RSR bis zu
+    einem GCD auf den Nachweis (*Nachweis zur Laufzeit*). Stehst du unter der Linie und ist ein Tankbuster auf dich
+    angekündigt, geht die Heilung (Regel 1) vor dem Schutz (Regel 6), der Schutz bis zu einem GCD später. Nicht
+    widerlegt; Preis: Landet der Treffer in diesem GCD, trifft er dich geheilt, aber ohne Schutz.
+  - (3) Ausgeliefert, und nichts ändert sich: die Fälle unter *Gegenthesen*, „Ausgeliefert, und nichts ändert sich“ –
+    keiner dieser Gegenstände im Fach, oder ohne erkannten Kampf die Regeln 8, 9, 12 und 13 und der Endkampf; dazu,
+    solange ein Gegenstandsbonus auf dem Spiel steht, jede Regel, die keine unmittelbare Gefahr abwendet (K15, „Kein
+    Gegenstand“).
 - *Andernorts geregelt:* die Ungezähmten Mittel (K8, „Ungezähmte Mittel", A673), das Horn der Rückkehr
   („Horn der Rückkehr", A1019), Merchant's Eye und Thief's Eye (K15, „Merchant's Eye und Thief's Eye", A908), die
   Grimoires der Zauberschmiede und des Stahlstachels (K8, „Zauberbücher", A678), die Bestien-Rauchbombe (K10, „Flucht",
@@ -1920,6 +2019,14 @@ nach dem Endkampf übrig ist, ist wertlos, außer für die Gegenstandsboni (*Der
   Stärkungsgegenstände zusammen gehalten werden, plus einem für das Eintreffen; darin zuerst Stärkung und Schaden, die
   Heilung zuletzt, weil sie in den LP am Ende zählt. Preis: Das Fenster beginnt früher; ein Treffer danach senkt LP, die
   schon aufgefüllt waren.
+  *Optionen:* (0) Nullvariante: Heilung nur unter der Trankschwelle (Regel 1); was übrig ist, verfällt nach dem
+  Endkampf – seine Meldung vom 07.11.2026. (A) Jeder übrige Heilgegenstand sofort, ohne Grenze der Überheilung: Er
+  heilt nur, was dir fehlt, der Rest verfällt. (B) Gebaut: der größte, der nicht überheilt, auch über der
+  Trankschwelle; im Endkampf im Fenster vor seinem Ende. (C) Im Endkampf alles bei Beginn: Die Heilung der Begleiter
+  überheilt danach, was der Trank hob (05.12.2026, Lauf 2, Ende bei 74 %). *Falsifikation:* (1) *Kein Defekt:*
+  widerlegt durch seine Meldung. (2) *Option falsch:* die Gegenthese zur ausbleibenden Restzeit und das *Offen, mit
+  Preis* zum gemeinsamen Endfenster. (3) *Ausgeliefert, und nichts ändert sich?* Wenn die gehaltene Heilung die Summe
+  auf dem schwersten Weg nicht übersteigt – dann ist nichts übrig.
 - *Schaden dorthin, wo er am meisten bringt (zu 13):* Jeder Schadensgegenstand hat in jedem Kampf den Wert aus Schritt
   13: die Last, die er dir erspart, wo RSR die Last kennt, sonst Potenz mal der Summe über die getroffenen Gegner aus
   eins plus Schwächezuschlag; je Gegner zählt höchstens seine LP (13, *Wert in verhinderter Last*, *Überschuss*). Im
@@ -1929,6 +2036,14 @@ nach dem Endkampf übrig ist, ist wertlos, außer für die Gegenstandsboni (*Der
   mindestens so viel bringt wie im besten anstehenden Kampf; im Endkampf jeder (A664; die Kämpfe davor kennt K14). So
   bleibt für den Endkampf, was dort am meisten bringt (ein Element, das die Schwäche des Endgegners trifft), und ein
   Reißzahn für Rudel geht im Rudel.
+  *Optionen:* (0) Nullvariante: kein Vergleich über die Kämpfe, jeder Schadensgegenstand im Kampf, in dem er gerade
+  geht; ein Reißzahn für ein Rudel geht dann auf einen einzelnen Gegner. (A) Alles für den Endkampf aufheben: Die
+  Kämpfe davor dauern länger, und was dort keinen GCD mehr findet, verfällt (*Zeitpunkt im Kampf*). (B) Gebaut: jetzt,
+  wenn er hier mindestens so viel bringt wie im besten anstehenden Kampf. *Falsifikation:* (1) *Kein Defekt:* widerlegt
+  durch seine Vorgaben vom 07.11.2026 (Kopf dieses Abschnitts). (2) *Option falsch:* Das Blatt führt je Art einen
+  Gegner; die Schätzung eines anstehenden Kampfs liegt eher zu tief, Preis: der Gegenstand geht eher jetzt als später.
+  (3) *Ausgeliefert, und nichts ändert sich?* Unter einem Gegenstandsbonus, solange du den Weg trägst (K15, „Kein
+  Gegenstand“), und ohne erkannten Kampf (K8, *Gegenthesen*) geht kein Schadensgegenstand.
 - *Zeitpunkt im Kampf (zu 13; A665; sein Hinweis vom 07.11.2026):*
   „bei rückstoßeffekt wird einer der gegner ins aus geschleudert, die anderen sind vom effekt zu weit entfernt. somit war der effekt wahrscheinlich zu früh."
   Sein Mitschnitt vom 07.11.2026 (Build vor A664) bestätigt ihn in allen drei Läufen: Der Reißzahn ging 0,06, 0,7 und
@@ -1950,6 +2065,14 @@ nach dem Endkampf übrig ist, ist wertlos, außer für die Gegenstandsboni (*Der
   Gegner, der in die Reichweite läuft, ist ein Treffer mehr ohne Preis; ein Gegenstand, der nach dem Endkampf übrig
   ist, ist verloren. Die unzielbaren Helfer des Endgegners (Brett 1: elf Kopien der Seelenlosen mit 44 LP) stehen in
   keiner Gegnerliste und halten nichts auf.
+  *Optionen:* (0) Nullvariante: sobald der Gegenstand zwei Gegner trifft – der Stand des Falls A665: Der Reißzahn
+  traf zwei der vier Milben. (A) Eine feste Zeit nach dem Erscheinen warten: Die Milben standen 4 bis 6 s und liefen
+  dann in 2 bis 3 s heran; eine feste Zeit passt nur auf sie. (B) Gebaut: warten, solange ein Gegner noch kommen kann,
+  (a) und (b). *Falsifikation:* (1) *Kein Defekt:* widerlegt durch seinen Mitschnitt vom 07.11.2026 in allen drei
+  Läufen. (2) *Option falsch:* Im Endkampf kann Warten den Gegenstand verfallen lassen – darum geht er spätestens vor
+  dem Fall des Gegners mit den meisten LP; ein Begleiter, der unter dem Warten fällt: *Der Begleiter vor dem Wert*.
+  (3) *Ausgeliefert, und nichts ändert sich?* Wenn alle Gegner von Beginn an in der Reichweite stehen oder von außerhalb
+  wirken – dann geht er wie ohne die Regel.
 - *Der Begleiter vor dem Wert (zu 13; A1012):* Ein Schadensgegenstand geht sofort – ohne auf einen Gegner zu warten,
   der noch kommen kann, und ohne den Vergleich mit dem besten anstehenden Kampf –, wenn die Gegner in seiner Reichweite,
   die deinen Begleiter angreifen, ihn schneller töten, als sie selbst fallen – seine LP geteilt durch ihren gemessenen
@@ -2002,6 +2125,13 @@ nach dem Endkampf übrig ist, ist wertlos, außer für die Gegenstandsboni (*Der
   gerade kämpft – sonst wirft er die Überlebenden aus dem Kreis, in dem Begleiter und Flächen die übrigen treffen. Im
   Endkampf geht er spätestens vor dessen Ende (*Zeitpunkt im Kampf*), auch wenn ein Gegner fern bleibt; sonst verfiel
   er dort (Fall A665).
+  *Optionen:* (0) Nullvariante: Rückstoß wie jeder Schadensgegenstand – die getroffene Milbe flog bis an den Rand, die
+  beiden anderen standen außerhalb der Reichweite (Fall A665). (A) Gegenstände mit Rückstoß nie: Ihr Schaden verfiele.
+  (B) Gebaut: nur, wenn er jeden kämpfenden Gegner trifft, im Endkampf spätestens vor dessen Ende. *Falsifikation:*
+  (1) *Kein Defekt:* widerlegt durch seinen Hinweis und den Mitschnitt (*Zeitpunkt im Kampf*). (2) *Option falsch:*
+  Im Endkampf geht er auch, wenn ein Gegner fern bleibt, und wirft die Getroffenen hinaus; Preis: Treffer der Begleiter
+  und Flächen auf sie fehlen kurz vor dem Ende, wo der Gegenstand sonst verfiele. (3) *Ausgeliefert, und nichts ändert
+  sich?* Wenn du keinen Gegenstand mit Rückstoß hältst.
 - *Wechselwirkungen (A666; alle 203 Wirktexte von `XBMItem` – Ausrüstung, Gegenstände, Futter –, xivapi 07.11.2026;
   consolegameswiki „Crucible Items" und „Crucible of the Unbroken", 07.11.2026, nennen dieselben Paare, keine weiteren;
   seine Vorgabe vom 07.11.2026, sie zu Beginn zu erheben):* Jeder Querverweis eines Textes auf einen anderen Gegenstand,
@@ -3032,6 +3162,16 @@ RSR führt sie, auch wo andere Werkzeuge es tun (seine Vorgabe vom 05.11.2026: S
   Hand dazunimmst. Beispiel: G2 Primafodder (maximale LP +30 %), der Begleiter bei 5 % davon, ein Lager für zwei auf
   Brett 1 gibt ihm 30 % seiner LP ohne Futter – danach 36,5 % statt jetzt 6,5 % seiner LP ohne Futter (meine
   Rechnung).
+  *Nullvariante:* RSR wählt nichts vor (Einstellung aus), du wählst selbst; beim Öffnen steht dann der ganze Kader in
+  der Auswahl (Daedalus, im Spielbetrieb). Sie war der Stand bis zu seiner Vorgabe vom 05.11.2026 (Spielerlebnis vor
+  der Umsetzung, A564) und bleibt als Stellung der Einstellung. *Falsifikation:* (1) *Kein Defekt ohne Vorauswahl:*
+  widerlegt – ruhen alle mit, teilt die Rast ihren Anteil auf alle (*Mechanik*), und du gehst mit weniger LP in den
+  nächsten Kampf, gleich ob die Strecke sie verlangt; eine Wahl ohne die Strecke führte in Daedalus' Feldfall vom
+  25.10.2026 in den Tod (*Verworfen* (a)). (2) *Option falsch:* die rohe Last statt Nettoverlust und Senke und ein
+  Kampf, in dem du fielst – nicht widerlegt, mit Preis unter *Gegenthese A661-3* und *Gegenthese A661-4*.
+  (3) *Ausgeliefert, und nichts ändert sich?* Wenn die LP im Fenster nicht mit denen des Agenten übereinstimmen (RSR
+  wählt nichts), wenn du die Auswahl danach von Hand änderst, oder auf einem Brett, dessen Kämpfe RSR noch nicht
+  kennt – dann ruhst du allein und kommst voll heraus.
 - *Laden, gebaut (A569):* Das Ladenfenster `XBMContentsItemShop` führt deine Marken, je Angebot gezeigt,
   `XBMItem`-Zeile, Preis, ermäßigt und verkauft, dann deine Gegenstände und deine Ausrüstung (ECommons
   `ReaderXBMContentsItemShop`, Werkzeugquelle; Daedalus 74659a6 liest dieselben Stellen, Aufnahme 22.10.2026, und
@@ -3204,6 +3344,13 @@ RSR führt sie, auch wo andere Werkzeuge es tun (seine Vorgabe vom 05.11.2026: S
   Stück: Die Suche setzt jedes Angebot einmal an den Anfang. Es bleibt der Fall zweier teurer Stücke gegen mehrere
   billige mit höherem Gewinn je Marke; dort liegt die Auswahl wenig unter der besten (Beispiel in wirksamen LP: zwei
   Stücke zu 500 Marken mit je +30 % gegen eines davon und zwei zu 200 mit je +13 %: 1,66 statt 1,69; meine Rechnung).
+  *Nullvariante:* RSR empfiehlt nichts, du kaufst nach dem Fenster des Spiels (Einstellung aus). Sie war der Stand bis
+  zu seiner Vorgabe vom 05.11.2026 (Spielerlebnis vor der Umsetzung, A569) und bleibt als Stellung der Einstellung.
+  *Falsifikation:* (1) *Kein Defekt ohne Empfehlung:* widerlegt durch seine Vorgabe (Z49) – die Wahl braucht den
+  gemessenen Schaden und den Weg bis zum Endkampf, die das Fenster des Spiels nicht zeigt. (2) *Option falsch:*
+  *Gegenthese 1* und *Gegenthese 2* und der ungelernte Endkampf (*Offen, mit Preis*, TODO „Crucible: ungelernter
+  Endkampf zählt so schwer wie der schwerste gemessene“). (3) *Ausgeliefert, und nichts ändert sich?* Wenn du nicht
+  über „Buy“ kaufst oder die Marken für keine Zeile reichen; „Buy“ kauft nur auf deinen Klick (*Verworfen* (a)).
 - *Punktephase im letzten Laden (A1011, A1013):* Liegt zwischen Laden und Endkampf kein Kampf mehr, wählt der Laden nach
   den Schritten der Sicherheit Ausrüstung nach Punkten: Wettrüsten, wenn die gehaltenen und gekauften Teile alle Plätze
   füllen, und je Teil die Punkte seiner maximalen LP (gelernte Steigung, K15, *Gerade der LP-Punkte*, × deine maximalen
@@ -3217,6 +3364,12 @@ RSR führt sie, auch wo andere Werkzeuge es tun (seine Vorgabe vom 05.11.2026: S
   benannt). Erkennbar: Lauf 1 vom 05.12.2026 (K8, „Zwei Läufe auf Brett 3“) hätte den Rundschild (322) statt
   Bestien-Pulver III (560) genommen, zehn Teile, +500. Gegenthese: Ein Teil für Punkte fehlt als Heilung im Endkampf.
   Widerlegt, wo der Wegtest ohne ihn trägt; sonst kommen die Punkte erst nach der Sicherheit.
+  *Optionen (P6):* (0) Nullvariante: der letzte Laden wie jeder andere, nur nach Sicherheit und Skala – Lauf 1 vom
+  05.12.2026: Bestien-Pulver III statt eines zehnten Teils, Wettrüsten verfehlt (−500). (A) Punkte vor der Sicherheit:
+  verworfen, Sicherheit geht vor (CLAUDE.md, „Spielweise“). (B) Gebaut: Punkte nach den Schritten der Sicherheit.
+  *Falsifikation:* (1) *Kein Defekt:* widerlegt durch Lauf 1. (2) *Option falsch:* die Gegenthese und der kürzeste Weg
+  als Maß für „letzter Laden“, beide mit Preis. (3) *Ausgeliefert, und nichts ändert sich?* Wenn nach den Schritten der
+  Sicherheit keine Marke übrig bleibt, oder ohne gelernte Steigung für die LP-Punkte (dann nur Wettrüsten).
 - *Weg:* *Geltender Sachstand:* Gerechnet wird ab dem Feld, auf dem du stehst, mit dem, was der Lauf bis dahin
   gebracht hat, über den ganzen verbleibenden Weg bis einschließlich des Endkampfs; festgelegt und angezeigt wird nur
   die nächste Entscheidung (Gabelung, Kauf, Gegenstand, Rast), und nach jedem Ergebnis – Kampf, Beute, Laden, Schatz,
@@ -3414,6 +3567,12 @@ RSR führt sie, auch wo andere Werkzeuge es tun (seine Vorgabe vom 05.11.2026: S
     *Ausgeliefert, und nichts ändert sich?* Ohne Hornfenster im Lauf, ohne Brettplan im Blatt, auf Gabelungen ohne
     Unterschied bis zum Endkampf, oder wenn dir die Summe der Kämpfe auf dem Weg ohne Rast den Tod brächte – dann
     bleibt es bei der Campsite, und das ist richtig.
+  - *Nullvariante:* RSR empfiehlt keinen Abzweig, du wählst nach dem, was das Brett zeigt. Verworfen durch seine
+    Vorgaben vom 07.11.2026 (Z50): An jeder Gabelung gehört eine Empfehlung ins Spiel. *Falsifikation (1), kein Defekt
+    ohne Empfehlung:* widerlegt durch dieselben Vorgaben und seine Frage
+    „es wird immer nur camp vorgeschlagen. ist die auswahl so korrekt?“ (A663):
+    Die Rechnung bis zum ersten Kampf (*Verworfen* (c)) nannte die Seite nicht. Hypothese (2) tragen *Gegenthese 1* bis
+    *Gegenthese 4*, Hypothese (3) *Ausgeliefert, und nichts ändert sich?*.
   Vorbild (Werkzeugquelle): BeastMasterHelper (t3knical, Fork von anmili2022/Beastmaster) bevorzugt an einer
   Abzweigung die Campsite, wenn der Spieler verletzt ist, und prüft die LP des Kaders (Anleitung, 06.11.2026, A623).
 
@@ -3515,6 +3674,12 @@ Endkampf (A585):*
 - *Ausgeliefert, und nichts ändert sich?* Wenn der Reserve nach dem Verlust des anstehenden Kampfs noch der des
   Endkampfs bleibt, oder vor der ersten Messung,
   oder wenn er die Hörner von Hand setzt.
+- *Optionen:* (0) Nullvariante: keine Reserve, K6 belegt jedes Horn nur nach dem anstehenden Kampf. Im Rechenbeispiel
+  kämen Fledermaus und Schleim in Kampf 5 auf ein Horn und hätten für den Endkampf nichts mehr. (A) Die Heiler des
+  Endkampfs nie vor ihm: Ihr Schaden fehlt in jedem frühen Kampf, auch wo ihnen danach genug bliebe. (B) Gebaut: nur
+  zurückhalten, wenn der Verlust des anstehenden Kampfs ihnen weniger ließe als der des Endkampfs (*Regel*).
+  *Falsifikation:* (1) *Kein Defekt ohne Reserve:* widerlegt durch *Im Kampf (Rechenbeispiel, Brett 1)*. (2) und (3):
+  *Gegenthese 1* bis *Gegenthese 3* und *Ausgeliefert, und nichts ändert sich?*.
 *Das Maß je Kampf statt je Brett (A710; sein Auftrag vom 11.11.2026: „analyse, welche begleiter am besten für mehrere
 Kämpfe auf dem brett geeignet sind").*
 - *Gemessen (fünf Läufe vom 11.11.2026, Hornfenster und Kader-LP im Protokoll; der Agent hängt einen Kampf nach, der
@@ -3585,6 +3750,12 @@ Brett in dieser Sitzung, mindestens der des anstehenden; zurückgehalten nur, so
 Kampf genug heilende oder schützende behält.
 *Noch erreichbar:* die Kämpfe auf den Wegen ab dem anstehenden Feld (`CrucibleRoute.BattlesAhead`, auch was ein
 Zufallsfeld werden kann, der Endkampf eingeschlossen); sind die Wege nicht gelesen, alle Kämpfe des Bretts.
+*Optionen (P1):* (0) Alle Kämpfe des Bretts – der Fall vom 05.12.2026: RSR schützte das Antiversteinerung-Serum vor
+Verkauf und Tausch, obwohl Kampf 17 auf keinem Weg lag (K8, „Zwei Läufe auf Brett 3“, *Seren*). (A) Nur der nächste
+Kampf: Ein Zustand des Endkampfs fände im Laden kein Serum. (B) Gebaut: alle Kämpfe auf den Wegen ab dem anstehenden
+Feld. *Falsifikation:* (1) *Kein Defekt:* widerlegt durch den Fall. (2) *Option falsch:* Ein Zufallsfeld zählt mit
+jedem Kampf, der es werden kann; Preis: ein Serum oder ein Unterbrecher bleibt für einen Kampf, der nicht kommt.
+(3) *Ausgeliefert, und nichts ändert sich?* Sind die Wege nicht gelesen, gelten alle Kämpfe wie unter (0).
 - *Im Kampf:* Auf Brett 4 zaubert der Administrator Confound
   („you will get confused for 12 seconds and most likely die", BossModReborn, Werkzeugquelle); unterbrechen kann nur
   Soul Crush. Kam der einzige Seelen-Begleiter in den Kämpfen davor auf ein Horn, nahm er dort Schaden und stand im
@@ -3610,6 +3781,13 @@ Zufallsfeld werden kann, der Endkampf eingeschlossen); sind die Wege nicht geles
   oder Schutzbegleiter mehr auf dem Horn; mit Unterbrechern im anstehenden Kampf bleibt er. *Ausgeliefert, und nichts
   ändert sich?* Vor der ersten Verlustmessung, ohne gelernte Art auf dem weiteren Weg, mit zwei Seelen-Begleitern im
   Kader oder wenn er genug LP für zwei Verluste hat.
+- *Optionen:* (0) Nullvariante: kein Unterbrecher in der Reserve. Auf Brett 4 steht der einzige Seelen-Begleiter dann
+  im Kampf des Administrators mit zu wenig LP oder ist gefallen, und Confound bleibt ununterbrochen (*Im Kampf*).
+  (A) Den einzigen Seelen-Begleiter bis zum Kampf mit einer Unterbrecher-Art nie auf ein Horn: Er fehlt auch, wo ihm
+  danach genug bliebe. (B) Gebaut: zurückhalten, wenn er knapp ist, mit denselben Grenzen wie die Endkampf-Heiler.
+  (C) Die Arten aus BossModReborns Modulen vor der ersten Lesung: noch nicht gebaut, unter *Offen, mit Preis*.
+  *Falsifikation:* (1) *Kein Defekt ohne die Regel:* widerlegt durch Brett 4 (*Im Kampf*). (2) und (3):
+  *Gegenthese 1*, *Gegenthese 2* und *Ausgeliefert, und nichts ändert sich?*.
 
 ### K12 – Tötungsregeln der Bretter
 
@@ -4386,6 +4564,13 @@ ohne Ausrüstung.
     *Fenster des Crucible in der Spur*) je Brett die LP und ihre Punkte; die Steigung gilt erst ab zwei verschiedenen
     LP. Ohne sie bewertet die Punktephase im letzten Laden (K10) nur Wettrüsten. Eine Abrechnung mit 0 Punkten zählt
     nicht: Sie liegt unter der Schwelle und nicht auf der Geraden.
+    *Optionen (P7):* (0) Nullvariante: keine LP-Punkte im Laden, nur Wettrüsten. Ein Teil mit +35 % maximaler LP brächte
+    auf Brett 3 rund 465 Punkte und zählte nichts. (A) Der Quotient einer Abrechnung (0,36 je LP am 14.11.2026, A800):
+    verworfen, er enthält die Kappung unter der Schwelle (C270). (B) Feste Steigungen aus seinen Mitschnitten: Kein
+    Blatt nennt sie, und für die Bretter 4 und 5 fehlen sie. (C) Gebaut: je Brett gelernt, ab zwei verschiedenen LP.
+    *Falsifikation:* (1) *Kein Defekt:* widerlegt durch (0). (2) *Option falsch – die Punkte sind keine Gerade:* Auf
+    Brett 3 liegen alle acht Abrechnungen auf einer; auf Brett 1 und 2 je zwei, durch die jede Gerade geht, dort und
+    auf Brett 4 und 5 ist die Form unbelegt. (3) *Ausgeliefert, und nichts ändert sich?* Bis ein Brett zwei Abrechnungen mit verschiedenen LP über der Schwelle hat.
   - *Auffüllen (gebaut):* Steht kein Gegenstandsbonus mehr (Sparsamkeit verwirkt, Sammelleidenschaft nicht zu halten;
     unter jedem Ziel, A804), beginnt das Auffüllen mit dem Vorlauf (*Vorlauf des Auffüllens*): Bis zum letzten GCD
     nimmt die übrige Heilung den größten Gegenstand ohne Überheilung; fällt der letzte Gegner nach der
@@ -4641,6 +4826,13 @@ an keinem Ausgang, und gleiche Werte entscheidet der Zufall der Reihenfolge.
   Scheidender Schlag mit der Schätzung aus K1; Preis: keiner im Kampf, nur ein zweiter Zuschlag in der Rechnung.
 - *Gegenthese 3 (ausgeliefert, und nichts ändert sich):* Ein Begleiter, den RSR nie setzt, wird nie gemessen. Er
   behält die Schätzung, und wo sie gleichauf liegt, entscheidet die Reihenfolge.
+- *Optionen:* (0) Nullvariante: die Schätzung allein, ohne Messung – das Fehlerbild seiner Meldung: Die Läufe 2 und 3
+  setzten gegen die Knochen keinen Begleiter mit Schlag. (A) Schaden je Zeit, bester Wert: ausgeschlossen unter
+  *Messen*. (B) Gebaut: Schaden je Potenz je Treffer, als Verhältnis zur Schätzung (*Nachsteuern*). (C) Die Messung
+  statt der Schätzung: Gemessene und ungemessene Begleiter stünden auf zwei Skalen; das Verhältnis über dem Mittel
+  hält beide auf der Skala der Schätzung. *Falsifikation:* (1) *Kein Defekt:* widerlegt durch die drei Läufe auf Brett 1
+  (*Im Kampf*). (2) *Option falsch:* *Gegenthese 1* (Preis in den ersten Läufen) und *Gegenthese 2* (nicht widerlegt,
+  TODO). (3) *Gegenthese 3*.
 - *Anzeige und Spur:* Reiter „Crucible familiars" unter den gelernten Werten (Kampf, Begleiter, Schaden je Potenz,
   gemessene Potenz); je Kampfende eine Zeile „crucible fight …: familiar damage per potency".
 - *Alle Brettläufe in seinen Mitschnitten (11.11. bis 05.12.2026, A1011):*
