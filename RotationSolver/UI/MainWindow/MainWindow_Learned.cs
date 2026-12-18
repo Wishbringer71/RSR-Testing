@@ -659,8 +659,8 @@ public partial class MainWindow
 		return new LearnedTab("Crucible spoils", ["Spoils counted", "Items a fight", "Gear a fight", "Healing a fight"], rows);
 	}
 
-	// A1011 of the Crucible (concept 21, P7): what a board's result gave for the HP at the end, and the points one more HP brings
-	// there - the last shop weighs gear that raises maximum HP by it.
+	// A1011 of the Crucible (concept 21, "Gerade der LP-Punkte"): what a board's result gave for the HP at the end, and
+	// the points one more HP brings there - the last shop weighs gear that raises maximum HP by it.
 	private static LearnedTab CrucibleHpPointsTab()
 	{
 		var counts = new Dictionary<uint, int>();

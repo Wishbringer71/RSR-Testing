@@ -340,8 +340,8 @@ internal sealed partial class OtherConfiguration
 	internal static readonly object CrucibleSpoilsYieldGate = new();
 
 	/// <summary>
-	/// A1011 of the Crucible (concept 21, P7): what a board's result gave for the player's HP at the end - under key
-	/// (board &lt;&lt; 16) | HP the points they brought. Under <see cref="CrucibleHpPointsGate"/>.
+	/// A1011 of the Crucible (concept 21, "Gerade der LP-Punkte"): what a board's result gave for the player's HP at
+	/// the end - under key (board &lt;&lt; 16) | HP the points they brought. Under <see cref="CrucibleHpPointsGate"/>.
 	/// </summary>
 	internal static Dictionary<uint, int> CrucibleHpPoints = [];
 

@@ -113,11 +113,12 @@ public partial class BeastmasterRotation
 	}
 
 	/// <summary>
-	/// A1011 (concept 21, P6): in the last shop before the final fight - no spoils to come before it - the gear that brings the
-	/// most points for <paramref name="tokens"/>: "Wettrüsten" once the pieces held and chosen fill every gear slot, and per
-	/// piece the points of its maximum HP at the end (the learned points a HP, P7, times your maximum HP times its share). A
-	/// choice is taken only above <paramref name="above"/> points - the no-spending bonus it would end. A1012 (review N1, N4):
-	/// no piece that slows you; every choice that fits the free slots is weighed, at a tie the cheaper.
+	/// A1011 (concept 21, "Punktephase im letzten Laden"): in the last shop before the final fight - no spoils to come
+	/// before it - the gear that brings the most points for <paramref name="tokens"/>: "Wettrüsten" once the pieces
+	/// held and chosen fill every gear slot, and per piece the points of its maximum HP at the end (the learned points
+	/// a HP times your maximum HP times its share). A choice is taken only above <paramref name="above"/> points - the
+	/// no-spending bonus it would end. A1012 (review N1, N4): no piece that slows you; every choice that fits the free
+	/// slots is weighed, at a tie the cheaper.
 	/// <paramref name="owned"/> grows with each pick.
 	/// </summary>
 	private static List<CrucibleShopPick> PointPicks(List<(int Row, ushort Item, int Price)> offers, int tokens,

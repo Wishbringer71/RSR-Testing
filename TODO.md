@@ -459,15 +459,6 @@ Ort: Sperre CS8600 bis CS8604 nur unter Linux; Syntaxmessung der Startwerte einm
 Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3. Konzept 24,
 „Prüfungen der Struktur und Messung im Kampf“.
 
-### Dokumentprüfung: Verweis „Konzept NN, Kn“ ohne Titel ungeprüft · N
-
-`check_concept_refs.py` prüft nur Verweise mit Titel in Anführungszeichen; „concept 01, K12“ liest es nicht. So standen
-drei Codekommentare und neun Begründungen in `fixed_values.json` auf Konzept 01, obwohl K12 seit dem Umzug des Crucible
-in Konzept 21 steht (berichtigt am 18.12.2026, A1161). Wer der Angabe folgt, sucht die Tötungsregeln der Bretter in der
-falschen Datei. Ort: `check_concept_refs.py`. Nächster Schritt: ein Verweis „Konzept/concept NN, Kn“ zählt als
-gefunden, wenn Datei NN einen Titel „Kn –“ führt; Selbsttest mit dem Fall „concept 01, K12“. Konzept 20, „Wie die
-Ordnung gehalten wird“.
-
 ### refscan: läuft nur beim Upstream-Sync · N
 
 Eine neue Fassung von ECommons, RebornMaterial oder Dalamud.NET.Sdk über das Prüfskript der Abhängigkeiten, oder eine

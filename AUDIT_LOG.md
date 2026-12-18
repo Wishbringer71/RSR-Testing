@@ -37523,6 +37523,34 @@ geänderte Spurzeile blieb so im Konzept, und wer danach sucht, findet sie im Fe
   und deutsche liest D3 nicht.
 - *Prüfgrad:* Prüfskript mit Selbsttest und Mutanten; die Konzeptstellen statisch am Code.
 
+### A1187 · Schritt 3: Verweise mit Kennung eines Abschnitts geprüft, JSON-Listen gelesen (18.12.2026)
+
+Schritt 3 seines Auftrags vom 16.12.2026, am Stand c89ed1a71: TODO „Dokumentprüfung: Verweis „Konzept NN, Kn“ ohne Titel
+ungeprüft“. `check_concept_refs.py` prüfte nur Verweise mit Titel in Anführungszeichen; „concept 21, K12“ las es nicht,
+ebenso keine JSON-Liste der Prüfskripte. So standen drei Code-Kommentare und neun Begründungen in `fixed_values.json`
+auf Konzept 01, nachdem K12 mit dem Crucible in Konzept 21 gezogen war (A1161).
+- *Prüfmittel, erweitert:* Ein Verweis mit Kennung („concept NN, K12“, „Konzept 09, D3“, auch „B2b“) gilt, wenn Datei NN
+  die Kennung definiert: am Anfang einer Überschrift („### C3 · …“), eines fetten oder kursiven Titels, auch nach einem
+  Wort („*Entscheidung D3 (…)*“), einer Tabellenzeile („| D10 |“), eines Listenpunkts („- P6, …“) oder in einer Zeile,
+  die die Kennungen eines Abschnitts aufzählt (Konzept 09). Eine Nennung mit Doppelpunkt im Titel („*K10: …*“ in einer
+  Annahme) oder im Satz definiert nichts; eine Archivnummer ist kein Abschnitt. Die JSON-Dateien unter `.github/scripts`
+  werden gelesen, mit aufgelösten maskierten Anführungszeichen. Selbsttest: die bisherigen zwölf Fälle als feste Liste
+  (Datei, Zeile, Grund), dazu ein umgezogener und ein nur genannter Abschnitt, eine Kennung nur im Satz, je eine
+  richtige Definition jeder Form, Archivnummer und Bereich ohne Befund, und eine JSON-Datei mit falschem Kennungs- und
+  Titelverweis und richtigem Titelverweis. Der Selbsttest fand dabei selbst einen Fehler meines ersten Musters: Ein
+  Verweis vor einem Satzpunkt („… Konzept 21, K14.“) wurde nicht gelesen; behoben, danach 18 weitere Verweise am Baum
+  gelesen. Mutanten ohne Kennungsverweise, mit jeder Nennung als Definition, ohne JSON, ohne Kennungszeile, mit
+  Doppelpunkt als Definition und ohne Auflösung der Maskierung scheitern je am Selbsttest.
+- *Baum:* 2099 Verweise statt 1896, ohne Befund außer dem TODO-Eintrag selbst, der entfällt. Die sieben Code-Kommentare
+  auf „concept 21, P6“ und „P7“ zeigten auf eine Aufzählung der Behebungen in „Zwei Läufe auf Brett 3“, die nur nennt,
+  wo die Regel heute steht; sie nennen jetzt die Regel („Punktephase im letzten Laden“, „Gerade der LP-Punkte“). Ein
+  bloßes „P7“ in `BeastmasterCrucibleScore.cs` entfällt.
+- *Konzept 20, „Wie die Ordnung gehalten wird“:* um die Kennungsform ergänzt. Die README beschrieb die Verweisformen ein
+  zweites Mal; sie verweist jetzt auf Konzept 20.
+- *Umfang:* jeder Verweis in Code, Prüfskripten, JSON-Listen, `docs/`, `.claude/`, `TODO.md` und `CLAUDE.md`;
+  `AUDIT_LOG.md` nicht, weil es den Stand seiner Zeit belegt.
+- *Prüfgrad:* Prüfskript mit Selbsttest und Mutanten; Code-Kommentare statisch.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

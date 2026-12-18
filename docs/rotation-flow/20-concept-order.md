@@ -120,11 +120,11 @@ hat dafür zwei Achsen, Ebenen und Inhalte, und einen Index, der beide zeigt (`R
 - `check_concept_refs.py` hält jeden Code-Kommentar „concept NN, "Titel"" (C#, Prüfskripte) und jeden Verweis
   „Konzept NN, „Titel““ in den Dokumenten unter `docs/` und `.claude/`, in `TODO.md` und `CLAUDE.md` an einem Titel der
   Datei NN: einer Überschrift, einem fetten oder kursiven Absatztitel; ein umbenannter oder umgezogener Abschnitt bricht
-  den Lauf. Ein Verweis mit dem Dateinamen („`NN-name.md`, „Titel““ oder „`NN-name.md` („Titel“)“) gilt der Datei
+  den Lauf. Ein Verweis mit der Kennung eines Abschnitts („concept 21, K12“, „Konzept 09, D3“, auch in den JSON-Listen der Prüfskripte) gilt, wenn Datei NN die Kennung definiert: am Anfang einer Überschrift, eines Absatztitels, einer Tabellenzeile oder eines Listenpunkts oder in einer Zeile, die die Kennungen eines Abschnitts aufzählt; eine bloße Nennung („*K10: …*“ in einer Annahme) definiert nichts, eine Archivnummer ist kein Abschnitt. Ein Verweis mit dem Dateinamen („`NN-name.md`, „Titel““ oder „`NN-name.md` („Titel“)“) gilt der Datei
   dieses Namens unter `docs/`, auch einem Methodendokument mit derselben Nummer wie ein Konzept. Grund: Beim Umzug der
   Regeln aus Konzept 14 an ihre Ebene (A1149) zeigten Verweise in Konzepten, TODO, Code und Skripten auf Abschnitte,
   die dort nicht mehr standen; die Prüfung fand davon nur die zwei kleingeschriebenen im C#-Code. In Konzept 03 zeigten
-  zwei Verweise mit Dateinamen auf einen Abschnitt von Konzept 25, den es nie gab (A1169).
+  zwei Verweise mit Dateinamen auf einen Abschnitt von Konzept 25, den es nie gab (A1169). Drei Code-Kommentare und neun Begründungen in `fixed_values.json` nannten K12 als Abschnitt von Konzept 01, nachdem er mit dem Crucible in Konzept 21 gezogen war (A1161).
 - Wohin eine neue Regel gehört, sagt `.claude/rules/konzepte.md` nach dieser Ordnung; ein neues Konzept steht im selben
   Zug im Index.
 

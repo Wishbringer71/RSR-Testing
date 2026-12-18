@@ -1973,9 +1973,9 @@ internal static partial class CrucibleBoard
 	}
 
 	/// <summary>
-	/// A1011 (concept 21, P7): keeps what a board's result window gave for the player's HP at the end - the HP and the points
-	/// they brought, one entry per board and HP - and writes it to the trace. The points rise in a line with the HP; the sheet
-	/// names no factor.
+	/// A1011 (concept 21, "Gerade der LP-Punkte"): keeps what a board's result window gave for the player's HP at the
+	/// end - the HP and the points they brought, one entry per board and HP - and writes it to the trace. The points
+	/// rise in a line with the HP; the sheet names no factor.
 	/// </summary>
 	internal static void RecordHpPoints(uint board, uint hp, uint points)
 	{
@@ -2006,8 +2006,9 @@ internal static partial class CrucibleBoard
 	private static (uint Board, int Count, float? Slope) _hpPointsSlope = (0, -1, null);
 
 	/// <summary>
-	/// A1011 (concept 21, P7): the points one more HP at the end brings on <paramref name="board"/> - the slope of the line
-	/// through the results kept for it (least squares); null before two results with different HP.
+	/// A1011 (concept 21, "Gerade der LP-Punkte"): the points one more HP at the end brings on <paramref name="board"/>
+	/// - the slope of the line through the results kept for it (least squares); null before two results with different
+	/// HP.
 	/// </summary>
 	internal static float? HpPointsPerHp(uint board)
 	{

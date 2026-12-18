@@ -66,6 +66,4 @@ in `09`. Der Abschnitt „Die Antwort auf einen eingehenden Treffer“ führt di
 **Offene Punkte stehen nicht hier, sondern in `TODO.md`** — dort jeder Eintrag, der ein Konzept betrifft, mit *Konzept:*
 und dessen Nummer gekennzeichnet. `.github/scripts/audit/check_concept_links.py` listet sie je Konzept und meldet
 zugleich Verweise, die ins Leere zeigen; `.github/scripts/audit/check_concept_defaults.py` hält jede Angabe über eine
-Voreinstellung gegen den Code, `.github/scripts/audit/check_concept_refs.py` jeden Verweis auf einen Abschnitt –
-„concept NN, "Titel"" im Code, „Konzept NN, „Titel““ und „`NN-name.md`, „Titel““ in den Dokumenten – gegen die
-Abschnitte der Datei.
+Voreinstellung gegen den Code, `.github/scripts/audit/check_concept_refs.py` jeden Verweis auf einen Abschnitt gegen die Abschnitte der Datei (Konzept 20, „Wie die Ordnung gehalten wird“).
