@@ -3274,13 +3274,13 @@ gleichbleibender Abfall für die Markertreffer.
     der Plan vor dem Treffer. Streut der neue Verzug über die Toleranz (rund 10,5 %, bei 6 s gut 0,6 s), bleibt der alte
     für die ganze Version. Der kürzere Verzug ist dabei die gefährliche Seite der Erkennung: Er schließt Plan und
     Erkennung vor einem später kommenden Treffer (*Gefahr in beiden Richtungen*). Dasselbe gilt innerhalb einer Version:
-    Ein Treffer, der bis zur Toleranz später kommt, bestätigt den kürzeren Verzug und fällt doch nach dem Ende des Plans.
-    *Offen, mit Preis* (TODO, „Markertreffer: Plan endet mit dem kürzesten Verzug“): Konstruktion: zwei Zeiten je
-    Eintrag – der kürzeste Verzug sagt, wann die Abwehr stehen muss, der längste gemessene derselben Aktion, wie lange Plan
-    und Erkennung offen bleiben; ein späterer Treffer hebt ihn sofort (Höchstwert). Preis: Kündigt der Marker diesmal
-    keinen Treffer an, bleibt der Plan um den Unterschied der beiden Zeiten länger offen, und eine geplante
-    Unverwundbarkeit hält die Staffelung so lange zurück [Schätzung: Sekundenbruchteile bis wenige Sekunden; eine
-    Unverwundbarkeit hält 10 s].
+    Ein Treffer, der bis zur Toleranz später kommt, bestätigt den kürzeren Verzug und fällt doch nach dem Ende des
+    Plans. *Defekt* (TODO, „Markertreffer: Plan endet mit dem kürzesten Verzug“): Konstruktion: zwei Zeiten je Eintrag –
+    der kürzeste Verzug sagt, wann die Abwehr stehen muss, der längste gemessene derselben Aktion, wie lange Plan und
+    Erkennung offen bleiben; ein späterer Treffer hebt ihn sofort (Höchstwert). Preis der Konstruktion: Kündigt der
+    Marker diesmal keinen Treffer an, bleibt der Plan um den Unterschied der beiden Zeiten länger offen, und eine
+    geplante Unverwundbarkeit hält die Staffelung so lange zurück [Schätzung: Sekundenbruchteile bis wenige Sekunden;
+    eine Unverwundbarkeit hält 10 s].
   - *Toleranz ohne Herleitung:* Die Toleranz von rund 10,5 % ist das Verhältnis eines Schadenswurfs, die Zahl drei
     stammt aus dem Modell der Flächentabelle. Für einen Verzug in Sekunden gibt es keinen Schadenswurf, und seine
     Streuung ist nicht gemessen. Streut er stärker als die Toleranz, kann Rauschen allein drei späte Messungen bringen

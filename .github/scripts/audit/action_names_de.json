@@ -1670,6 +1670,34 @@
       "identifier": "LucidDreamingPvE",
       "kind": "action",
       "source": "game data, xivapi v2 Action 7562 language=de, 2026-12-18"
+    },
+    {
+      "de": "Schattenwand",
+      "en": "Shadow Wall",
+      "identifier": "ShadowWallPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 3636 language=de, 2026-12-18"
+    },
+    {
+      "de": "Schwärzeste Nacht",
+      "en": "The Blackest Night",
+      "identifier": "TheBlackestNightPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 7393 language=de, 2026-12-18"
+    },
+    {
+      "de": "Schiltron",
+      "en": "Sheltron",
+      "identifier": "SheltronPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 3542 language=de, 2026-12-18"
+    },
+    {
+      "de": "Taktiker",
+      "en": "Tactician",
+      "identifier": "TacticianPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 16889 language=de, 2026-12-18"
     }
   ]
 }

@@ -35016,6 +35016,80 @@ am Stand 2a2ffb5e2.
   `check_concept_identifiers.py --strict`, `check_concept_refs.py`, `check_concept_links.py`, `check_action_names.py`,
   `check_concept_structure.py --strict` und `run_ci_checks.py` grün.
 
+### A1139 · Audit je Konzept, Schritt 2: Konzept 09 (18.12.2026)
+
+Schritt 2 seines Auftrags vom 16.12.2026: Form, Aktualität und Zuständigkeit von `09-tank-selfprotection.md` ohne Code,
+am Stand 6e382a3f8.
+- *Mechanischer Durchgang* (17.12.2026, `mech.py` im Notizordner): 47 Hinweise (32 Chronikwörter, 13 Arbeitsstände,
+  ein toter Verweis auf Konzept 08, „bewältigbar wird gemessen, nicht gesetzt“, ein TODO-Verweis mit verändertem
+  Titel), dazu 147 Archivnummern. Der tote Verweis entfiel mit der Verschiebung von „Ohne Heiler“ nach Konzept 08; der
+  TODO-Verweis steht jetzt dort mit dem Titel des Eintrags. Die Arbeitsstände „geplant“ und „nicht gebaut“ sind
+  Sachstand des Plans, keine Arbeitsnotiz; „Uhrregel“ heißt überall „Todesfenster“.
+- *Lesender Durchgang* (17. und 18.12.2026, vier Hilfsagenten gegen G1 bis G12 je Viertel, Berichte T24 bis T27 im
+  Notizordner): 73 Befunde, 4 hoch, 28 mittel, 41 niedrig.
+- *Hoch:* (1) Ein Sperrstatus ohne genanntes Ende galt in 09 als „endet jetzt“, in Konzept 03 als „endlos“; beide
+  Stellen nennen jetzt, dass Plan und Rotation ihn verschieden lesen (TODO, „Sperrstatus ohne Ende: Plan und Rotation
+  lesen ihn verschieden“). (2) Die Triage-Tabelle des Kriegers führte beim kritischen Schadensausteiler „nein“ als Regel,
+  während Konzept und TODO das als Defekt führten; die Zeile trägt jetzt die Regel: gegen Bedarf (a) vor einem
+  ungemessenen Tankbuster gewinnt er, solange der Krieger nicht kritisch ist, gegen (b) nicht. (3) „Ein Pull auf ihn ist
+  kein Bedarf“ gegen das TODO „Bedarf (c) bauen“: ohne Änderung, weil Konzept („Offen, mit Preis“ samt Konstruktion)
+  und TODO-Abschnitt (Offene Arbeit) nach A1089 übereinstimmen; das Bauen ist Schritt 3. (4) Die Maske der
+  BossModReborn-Vorhersage hieß „nur Bit 0 belegt“ gegen Konzept 08 und 13; die Stellen nennen jetzt, dass RSR nur
+  das Bit des Spielers liest, und der neue TODO-Eintrag „Hilfe für das Ziel eines Tankbusters: Maske der Vorhersage nur
+  für dich gelesen“ führt die Folge.
+- *Eingearbeitet* (Skripte k09a bis k09e im Notizordner): ein Abschnitt „Anforderungen und tragende Annahmen“ mit P1
+  bis P9, U1, E1, E2, O1, M1, W1 bis W3, F1, F2, T1 bis T5 und L1 bis L4, elf tragenden Annahmen und der Falsifikation
+  je Regelgruppe (drei Hypothesen, Antwort aus dem Konzept); Messwege nur, wo das Konzept eine Spurzeile nennt. Neu
+  gegliedert: „Einzelabwehr und Gruppenwerkzeug aller Tanks ohne Messung“ (vier Unterabschnitte), „Ohne Heiler: der
+  Tank“, der Tankwechsel mit Sachstand zuerst und „Woher die Regel kommt“ vor „Die andere Seite“; die Living-Dead-Regel
+  mit dem Grund der Grenze `HealthForDyingTanks` an einer Stelle („Living Dead ist ein Zeitproblem, kein
+  Zustandsproblem“), den Genauigkeitsgrenzen der Kursprognose unter „Phase 2: Walking Dead“ und dem Absatz, dass
+  Fall 1b im Sachstand nicht abgebildet ist (TODO, „Living Dead: Vorbedingung 1b (Heilkapazität für Walking Dead) ohne
+  Messung“). Superbolide trägt die Tabelle „Die Abwehr der vier Tanks“: Die LP sinken um 50 % der maximalen
+  (englischer Wirktext), der deutsche sagt „auf 50 %“ (xivapi v2, ActionTransient 16152, 18.12.2026), was darunter
+  geschieht, ist unbelegt; Klasse B und „Ein gemeldeter Treffer, der tötet“ verweisen darauf. „Limitbruch“ heißt
+  „Limit Break“; jeder Verweis auf ein anderes Konzept trägt den Abschnittstitel; „Offene Punkte“ verweist auf
+  `TODO.md`. Vermerke gegen TODO-Abschnitt abgeglichen: „Tankbuster eines Helfers: Debuffs auf dem Boss in der
+  Rechnung“, „Doppelter Tankbuster: Hilfe nach der Zahl der Wirkungen statt nach dem Schutz“, „Geteiltes Leid:
+  Bedingung 5 nicht je Kandidat“, „Markertreffer: Plan endet mit dem kürzesten Verzug“ (auch in Konzept 13) und
+  „Krieger: Einzelheilung mit Abschütteln hebt Urinstinkt auf“ heißen jetzt *Defekt*, mit „Preis der Konstruktion“, wo
+  die Behebung etwas kostet; der Eintrag „Geteiltes Leid: Bedingung 5 nicht je Kandidat“ steht jetzt unter Defekte.
+- *Nach Zuständigkeit verschoben:* nach Konzept 08 die Frist vor dem Snapshot und „Ohne Heiler: den eigenen Tod
+  hinauszögern“ (alle Rollen); nach Konzept 01 der Paladin-Absatz (`### PLD`); nach Konzept 07 die Zielwahl
+  („Geschützte zuletzt: das Vorzeichen der Schutzprüfung“) und die Barriere-Regel samt den Schilden der Heiler
+  („Abgrenzung zur Schildanrechnung“, „Schilde der Heiler: Divine Benison und Intersection“). Querdateien: 01, 03, 07,
+  08, 13, 18 und TODO (neue Einträge „Sperrstatus ohne Ende: Plan und Rotation lesen ihn verschieden“, „Hilfe für das
+  Ziel eines Tankbusters: Maske der Vorhersage nur für dich gelesen“, „Living Dead: Vorbedingung 1b (Heilkapazität für
+  Walking Dead) ohne Messung“, „Tanks: Zeitregel der großen Minderungen mit 30 und 60 s ohne Herleitung“ und, unter
+  Warten, „Tankwechsel: Geste des Co-Tanks als Effektsatz“).
+- *Abweichend vom Bericht entschieden:* T25 B2 ohne Änderung (oben, Punkt 3); aus T25 B22 nicht übernommen, „In allen drei Fällen“ zu ändern: Die Liste trägt drei Fälle (Zauber, Marker, Vorhersage), der erste Punkt zwei davon; T27 B5 (dieselbe Tatsache zu The Blackest Night in Konzept 10) und
+  T27 B17 (Prüfwerkzeug unter „Offene Punkte“ in neun Konzepten) für die jeweiligen Konzepte vorgemerkt.
+- *Deutsche Namen:* Schattenwand, Schwärzeste Nacht, Schiltron und Taktiker in `action_names_de.json` (xivapi v2, `language=de`, 18.12.2026). *Fremde Zitate:* zwei Kommentare aus BossModReborn, die der Umbruch auf eine Zeile zog
+  („we won't get confirmation“, `BossMod/World/ActorState.cs`; der Kopfkommentar von
+  `BossMod/Encounters/Components/TankSwap.cs`), wörtlich gelesen am Stand 100f4d5 (18.12.2026); der Eintrag „Nascent
+  Flash goes on a friend. Most often on the co-tank of your eight-person party.“ entfernt, weil die lange Fassung nicht
+  mehr steht. Zwei RSR-Texte, die der Umbruch sichtbar machte und die `check_doc_currency.py` nicht im Code findet:
+  „Heal and raise Party NPCs“ in Konzept 08 heißt wie in Konzept 10 und 13 „Heal and raise party NPCs“; der
+  Einstellungstext von `WithholdHealingForLivingDead` steht in 09 jetzt sinngemäß statt als Zitat. Beide stehen in
+  der D3-Liste für Schritt 3.
+- *Für Schritt 3 vorgemerkt:* die Zeitbedingung bei `TankbusterTargetsAllImpervious`; 30 und 60 s in
+  `StaggeredBigMitigation` und `check_fixed_values`; „das Größere aus beiden“ in `ReportedDamage`; welche Bits der
+  Maske RSR liest; Code-Kommentare, die auf die verschobenen Abschnitte zeigen; Fall 1b im Todesfenster; die Ordnung
+  innerhalb der Geschützten in `GeneralHealTarget`; auf welchem Gegner P die Debuffs bei einem Helfer liest; der
+  Wortlaut des Einstellungstexts von `WithholdHealingForLivingDead`. In Konzept 13 tragen „Blickmarker ohne gemessene
+  Verzögerung: jeder Wirkende gilt als Auge“ und „Anzeige der gelernten Tabellen: Wirkender und Gebiet fehlen“ noch
+  „Offen, mit Preis“ bei einem Defekt-Eintrag; vorgemerkt für das Audit von 13. Der Abgleich Vermerk gegen
+  TODO-Abschnitt läuft in jedem weiteren Konzept.
+- *Eigene Fehler:* In der Zusammenfassung meines Verlaufs standen fünf Befunde hoher Schwere; gezählt sind vier. Den
+  Anforderungsabschnitt schrieb ich zuerst mit einem Zitat in eigener Schreibweise („mit Kanonen auf Spatzen
+  schießen“), einer Spurzeile ohne den Bündelteil, einem Verweis auf „Ohne Heiler: den eigenen Tod hinauszögern“ als
+  Abschnitt von 09 und einem Messweg „Plan-Zeile ohne Heiler“, den das Konzept nicht nennt; alles am Konzepttext
+  berichtigt, bevor geprüft wurde. Die Vermerke gegen TODO-Abschnitt fand ich erst beim Schreiben der Anforderungen,
+  nicht im mechanischen Durchgang.
+- *Prüfgrad:* statisch am Text; `check_doc_currency.py --strict`, `check_md_tables.py`,
+  `check_concept_identifiers.py --strict`, `check_concept_refs.py`, `check_concept_links.py`, `check_action_names.py`,
+  `check_concept_structure.py --strict` und `run_ci_checks.py` grün.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

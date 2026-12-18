@@ -858,12 +858,13 @@ das Maß, das für diese Lage das richtige ist; bei Gleichstand die Rolle.**
 gestellt, nicht ausgeschlossen. Ohne diesen äußersten Schlüssel kehrt sich Klasse 1 gegen sich selbst — ein Krieger
 unter Holmgang kann auf 1 LP stehen (Wirktext 43: „preventing most attacks from reducing your HP to less than 1“),
 ebenso ein Dunkelritter unter Walking Dead; beide hätten die wenigsten absoluten Punkte von allen und stünden vor jedem
-echten Notfall. Meteoritenfall (Superbolide) der Revolverklinge senkt die LP auf die Hälfte (Wirktext 16152). Die
-Klassenordnung wirkt innerhalb der Ungeschützten. Living Dead zählt dabei nicht als Unverwundbarkeit, solange die
-Einstellung `WithholdHealingForLivingDead` aus ist (ab Werk aus, weil RSR Living Dead auch als Notrettung zündet;
-`ObjectHelper.IsUnprotectedForHealing`, Konzept 09, „Die Living-Dead-Rückhaltung“): Unter Walking Dead stirbt der
-Dunkelritter, wenn ihm nicht sein volles LP-Maximum zurückgeheilt wird (Wirktext 3638); sein Fall auf 0 ist kein
-verschonter Treffer. Ist die Einstellung an, gilt er als geschützt und steht zuletzt.
+echten Notfall. Meteoritenfall (Superbolide) der Revolverklinge senkt die LP um die Hälfte der maximalen (englischer
+Wirktext 16152; der deutsche sagt „auf 50 %“). Die Klassenordnung wirkt innerhalb der Ungeschützten. Living Dead zählt
+dabei nicht als Unverwundbarkeit, solange die Einstellung `WithholdHealingForLivingDead` aus ist (ab Werk aus, weil RSR
+Living Dead auch als Notrettung zündet; `ObjectHelper.IsUnprotectedForHealing`, Konzept 09,
+„Die Living-Dead-Rückhaltung“): Unter Walking Dead stirbt der Dunkelritter, wenn ihm nicht sein volles LP-Maximum
+zurückgeheilt wird (Wirktext 3638); sein Fall auf 0 ist kein verschonter Treffer. Ist die Einstellung an, gilt er als
+geschützt und steht zuletzt.
 
 **Die Gesundheitsschranke in Klasse 2 ist nicht schmückendes Beiwerk, sondern trägt die Klasse.**
 Ohne sie stünde der Tank, der die Aggro hält, dauerhaft in Klasse 2, denn er ist fast immer unter Beschuss — und ein
@@ -921,6 +922,44 @@ aber über die vorausberechnete Gesundheit ein, und ein schnell fallender Tank s
 („Die Rangfolge der Zielwahl“, Zielwahl- und Heilschwellen); eine Zielüberschreibung umgeht sie ganz
 („Die Zielüberschreibung hebt die ganze Rangfolge auf“). *Tragende Annahme:* Die Vorausschau korrigiert sich selbst
 (`ScoreTtkForecast`); die Zielwahl schreibt keine Spurzeile, ihr Prüfgrad ist statisch („Grenzen des Nachweises“).
+
+### Geschützte zuletzt: das Vorzeichen der Schutzprüfung
+
+`CanBeHealed()` (bis Upstream 7.5.7.1 `NoNeedHealingInvuln()`) liefert `true`, wenn *kein* schützender Status liegt, der
+länger als zwei GCDs anhält: Es ruft `WillStatusEndGCD(2, 0, false, …)`, und die Kette `WillStatusEnd` → `StatusTime`
+(beide in `StatusHelper.cs`) liefert bei fehlendem Status die Zeit `0f`, sodass `(0 >= 0 || !HasStatus) && 0 <= time`
+`true` ergibt. Der Rückgabewert heißt also: Heilung ist zuzulassen. Der frühere Name sagte das Gegenteil, und aus ihm
+entstand eine Defektklasse.
+
+`GeneralHealTarget` ordnet die Kandidaten nach `IsUnprotectedForHealing()`: Ungeschützte vor Geschützten. Geschützte
+sind **nachrangig, nicht ausgeschlossen**; `HallowedGround`, `HallowedGround_1302` und `UndeadRebirth` stehen in der
+Schutzliste und ändern nur die *Reihenfolge*, nicht das *Ob*. Reihenfolge statt Ausschluss und das Vorzeichen gehören
+zusammen:
+- Mit der negierten Lesart sammelte die Zielwahl genau die Mitglieder mit aktivem Schutz, blieb im Regelfall leer und
+  fiel auf den Träger der Tank-Haltung zurück: Sie wählte regelmäßig den Tank statt des am schwersten Verletzten
+  (Defekt, behoben A27, `f1e8844a`).
+- Mit dem richtigen Vorzeichen, aber als Ausschluss, fielen die Geschützten heraus; nur der geschützte Tank bräuchte
+  Heilung, und niemand heilte ihn.
+- Die Excogitation-Zielwahl von `SCH_Reborn` liest `CanBeHealed()` ebenso ohne Negation; negiert ginge Excogitation nur
+  auf gerade Unverwundbare.
+
+Living Dead zählt dabei nur mit `WithholdHealingForLivingDead` an als Schutz (Absatz
+„Über allen Klassen steht die Unterscheidung geschützt/ungeschützt“ oben; Konzept 09, „Die Living-Dead-Rückhaltung“).
+
+**Die Heilschwelle unter einem Schutz.** Im `StateUpdater` senkt ein Schutzstatus die Heilschwelle auf
+`HealthProtectedRatio`; er unterdrückt das Heilflag nicht, weil der Dispatcher ohne Flag `HealSingleGCD` gar nicht
+aufruft und die Herabstufung dann nie wirkte. `HpRecoveryDown` und `Mounted` stehen nicht in dieser Senkung: `Mounted`
+nullifiziert Heilung und gehört in einen Ausschluss, nicht in eine Herabstufung; `HpRecoveryDown` mindert Heilung nur
+und ist damit ein Grund, **härter** zu heilen.
+
+**Kein Schalter:** Die Richtigstellung ist eine belegte Defektbehebung; ein Schalter konservierte den fehlerhaften
+Zustand. **Prüfmittel:** `.github/scripts/audit/scan8.py` meldet Prädikate mit negierendem Namen, die im Baum mit beiden
+Polaritäten gelesen werden, `check_invuln_polarity.py` jede negierte Lesart von `CanBeHealed` (und dem alten Namen) ohne
+Grund.
+
+**Folgen für Dritte:** `NoNeedHealingStatus` behält seine Signatur, ändert aber seinen Inhalt — eine Verhaltensänderung
+ohne Compilerfehler für jede abgeleitete Rotation, die die Liste liest; im `CHANGELOG` vermerkt. Der Eingriff liegt in
+`ActionTargetInfo`, `StatusHelper` und `StateUpdater`, alle mit regelmäßiger Upstream-Aktivität.
 
 ### Die Rate geht über die vorausberechnete Gesundheit ein
 
@@ -1950,11 +1989,25 @@ am Odin-Kampf 22 Esuna für 8.800 MP, drei davon, während ein Mitglied bei 0 % 
 
 ## Abgrenzung zur Schildanrechnung
 
-Eine Barriere zählt in der **Heilschwelle** nicht: Auf sie gerechnet, verzögerte sie die Heilung überhaupt (A85, dort
-entfernt). Gesundheit und Barriere addieren sich aber — ein vollgeheilter Tank mit Barriere ist besser geschützt als ein
-geschildeter mit wenig Gesundheit. Für die **Reihenfolge zwischen Zielen** ist die Barriere dagegen eine zulässige
-Größe: Dort wird nicht gefragt, ob geheilt wird, sondern wer zuerst; Klasse 1 ordnet nach effektiver Gesundheit,
-Barriere eingerechnet.
+**Ein Schild verhindert Schaden, er stellt keine Gesundheit her.** Gesundheit und Barriere addieren sich, sie ersetzen
+einander nicht: Ein vollgeheilter Tank mit Barriere ist besser geschützt als ein geschildeter mit wenig Gesundheit. Eine
+laufende Barriere ist die Gelegenheit, das Polster zu vergrößern, nicht der Grund, es kleiner zu lassen. Läuft sie
+ungenutzt ab, steht der Träger unverändert tief; fängt sie den Treffer, ist sie verbraucht, und er steht ebenso tief —
+verändert hat sich nur die verbleibende Zeit.
+
+Deshalb zählt eine Barriere in der **Heilschwelle** nicht, wie bei Upstream (seine Entscheidung, A85): Angerechnet
+verzögerte sie die Einzelziel-Heilung um ihre Größe — bei The Blackest Night um 25 Prozentpunkte —, und beim Weißmagier
+hob Divine Benison, der erste oGCD seiner Einzelziel-Heilkette, die eigene Quote über die Schwelle, sodass
+Tetragrammaton liegen blieb. Für die **Reihenfolge zwischen Zielen** ist die Barriere dagegen eine zulässige Größe: Dort
+wird nicht gefragt, ob geheilt wird, sondern wer zuerst; Klasse 1 ordnet nach effektiver Gesundheit, Barriere
+eingerechnet.
+
+### Schilde der Heiler: Divine Benison und Intersection
+
+| Stelle | Stand | Wirkung ohne ihn |
+|---|---|---|
+| `ModifyDivineBenisonPvE` | setzt `TargetStatusProvide`, beide Ids auf der Zielseite (A37), wie die drei Geschwister `AdloquiumPvE`, `EukrasianDiagnosisPvE`, `CelestialIntersectionPvE` | Divine Benison geht auf **fremde** Ziele; mit `StatusProvide` prüfte die Doppelbelegungssperre den Spieler statt das Ziel und griff nie, und sie sperrte die Aktion ganz, sobald der Weißmagier den Schild selbst trägt |
+| `StatusHelper.ShieldStatus` | führt `StatusID.Intersection` (1889) und `Intersection_4040` (A43); beide sind als „A magicked barrier is nullifying damage" ausgewiesen | der Schild eines Astrologen zählte nicht zur effektiven Gesundheit; sein Ziel erschiene verletzter, als es ist |
 
 ## Abgrenzung zur Wiederbelebung
 

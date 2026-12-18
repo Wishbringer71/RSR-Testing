@@ -347,20 +347,15 @@ Die Regeln des Forks (Tankbuster-Plan, Übernahme vom Mit-Tank, Streckung der Gr
 mitigation a measured tankbuster needs", „Place them where they cover the most party members" für Bodenflächen,
 Konzept 07) urteilen selbst und sind ab Werk an; ihr Schalter ist Notausschalter.
 
-- **Pull-Abwehr: Gegnerzahl als Vorbote, der Verlauf für die großen Abklingzeiten.** „Use tank mitigation when this
-  many enemies target you" (ab Werk 2) öffnet die Einzelabwehr; kurze Minderung, Abtausch und Reflexion fallen sofort.
-  Die große Minderung und Schutzwall warten, bis seine Gesundheit beim gemessenen Verlauf innerhalb ihrer Wirkdauer
-  unter „Health the big mitigation waits for" (ab Werk 30 %) fiele – eine Haltung mit Laufzeiturteil wie die
-  Heilschwellen. Im Regelkreis-Modell in jedem gerechneten Fall weniger Tote und weniger Zeit unter 30 % als die reine
-  Zählung (Konzept 09, „Die Abwehr im Pull"). Die Gegnerzahl bleibt, weil vor dem ersten gemessenen Verlauf nichts
-  anderes vorhersagt; sie öffnet die Abwehr ab dem ersten Treffer eines Gegners in diesem Kampf, damit Gegner, die ihn
-  nur anvisieren und nie treffen (Trainingspuppen), sie nicht auslösen (Konzept 09, „Die Abwehr im Pull“); „Use tank mitigation below this HP" (ab Werk 100 %, also immer) bleibt als Pegel über der Pull-Regel –
-  nur dort liest ihn der Code; eine Minderung vor einem Tankbuster geht bei jeder Gesundheit, weil sie vor dem Treffer
-  liegen muss.
+- **Pull-Abwehr: Gegnerzahl als Vorbote, der Verlauf für die großen Abklingzeiten.**
+  „Use tank mitigation when this many enemies target you", „Health the big mitigation waits for" und
+  „Use tank mitigation below this HP" sind eine Haltung mit Laufzeiturteil wie die Heilschwellen: Die Einstellung sagt,
+  wie nah am Rand er die großen Abklingzeiten zurückhält, der gemessene Verlauf urteilt, ob die Lage sie erreicht.
+  Regel, Voreinstellungen und Modell: Konzept 09, „Die Abwehr im Pull“.
 - **Ohne Heiler.** „Without a living healer, spend your defence to stay alive longer" (ab Werk an) ist eine Regel, die
   selbst urteilt: Lebt kein Heiler, öffnet die Einzelabwehr bei jedem Angriff auf ihn, und eine Minderung geht, sobald
   sie bis zum nächsten fälligen Tankbuster wieder bereit ist – fällig nach BossModReborn oder nach dem Abstand der
-  Tankbuster in diesem Kampf (Konzept 09, „Ohne Heiler: den eigenen Tod hinauszögern"). Keine Zahl für ihn: Ob ein
+  Tankbuster in diesem Kampf (Konzept 08, „Ohne Heiler: den eigenen Tod hinauszögern“). Keine Zahl für ihn: Ob ein
   Heiler lebt, wann der nächste Tankbuster fällig ist und wie lange eine Abklingzeit läuft, liefert das Spiel. Der
   Schalter ist Notausschalter.
 - **„Use invulnerability below this HP"** ist die letzte Stufe unter dem Tankbuster-Plan; die Stufe darüber urteilt

@@ -139,7 +139,7 @@ Konzept 09, „Die Rechnung“.
 Der Krieger hält Urflackern für einen nur möglichen Tod am ungemessenen Tankbuster zurück, und ein Schadensausteiler,
 der am nächsten Treffer sicher stirbt, bekommt es nicht; seine Ordnung stellt die Gefährdung vor die Rolle.
 Ort: `WAR_Reborn.WinsTriageOverWarrior`.
-Nächster Schritt: Triage nach Konzept 09 („Die Triage: wer verzichtet, wenn beide es brauchen“); Code in Schritt 3.
+Nächster Schritt: Code in Schritt 3 nach der Zeile „Schadensausteiler“ der Triage.
 Konzept 09, „Die Triage: wer verzichtet, wenn beide es brauchen“.
 
 ### Doppelter Tankbuster: Hilfe nach der Zahl der Wirkungen statt nach dem Schutz · N
@@ -519,7 +519,41 @@ Mit eingeschalteter Bewegungssperre greifen Vorlauf und Pause nicht, und ein Zau
 der Median als Schwelle lässt rund die Hälfte der erreichbaren Brüche durch. Nächster Schritt: Loop zur Konstruktion im
 Konzept. Konzept 03, „Zauberbeginn vor dem eigenen Gehen: gelernter Vorlauf und Pause“.
 
+### Geteiltes Leid: Bedingung 5 nicht je Kandidat · N
+
+Bei drei und mehr Tanks in der Gruppe kann ein Tank mit zu wenig LP Empfänger von Geteiltem Leid werden.
+Ort: Zielwahl von Geteiltem Leid.
+Nächster Schritt: Bedingung 5 als Filter; Code in Schritt 3.
+Konzept 09, „Tankwechsel nach einem Tankbuster: Geteiltes Leid auf den anderen Tank“.
+
 ## Offene Arbeit
+
+### Living Dead: Vorbedingung 1b (Heilkapazität für Walking Dead) ohne Messung · N
+
+Mit `WithholdHealingForLivingDead` an hält RSR die Heilung des Dunkelritters unter Living Dead zurück; kann die Gruppe
+die Heilmenge für Walking Dead nicht aufbringen, stirbt er am Ende von Walking Dead, statt in Living Dead geheilt zu
+werden, sofern die Vorbedingung 1b nirgends gelesen wird.
+Ort: Living-Dead-Rückhaltung (`StatusHelper.InDeathTriggerWindow`, `ObjectHelper.IsHeldForDeathTrigger`).
+Nächster Schritt: In Schritt 3 am Code bestimmen, ob Fall 1b gelesen wird; fehlt er, Konstruktion und Preis im Konzept.
+Konzept 09, „Die Living-Dead-Rückhaltung“.
+
+### Sperrstatus ohne Ende: Plan und Rotation lesen ihn verschieden · N
+
+Ein Status, der jede Aktion sperrt und keine Restzeit nennt, gilt im Tankbuster-Plan als jetzt endend, in der Sperre
+der Rotation als endlos; trifft die erste Lesart zu, versucht der Plan unter einer dauerhaften Sperre in jedem Durchlauf
+neu, trifft sie nicht zu, fällt er unter „Sperre über das Ende des Wirkens hinaus“ und hält nichts zurück.
+Ort: `StatusHelper.PlayerAbilitiesLocked`, Tankbuster-Plan.
+Nächster Schritt: am Code klären, welche Restzeit der Plan liest, und beide Konzepte auf den geltenden Stand bringen.
+Konzept 09, „Spielerweite Sperre und Frist“; Konzept 03, „Status, die die eigenen Aktionen sperren“.
+
+### Hilfe für das Ziel eines Tankbusters: Maske der Vorhersage nur für dich gelesen · N
+
+Sagt nur BossModReborn einen Tankbuster auf den anderen Tank voraus, bekommt er keine Hilfe der Tanks und keine
+Einzelabwehr der Heiler: Die Erkennung liest aus der Maske nur deinen Platz.
+Ort: `DataCenter.IsTankbusterAimedAt`, Maske des ersten Eintrags.
+Nächster Schritt: am Code und an BossModReborns `PartyState` klären, ob die Plätze 1 bis 7 den Mitgliedern zuzuordnen
+sind; dann die Hilfe auf das genannte Mitglied.
+Konzept 09, „Hilfe für das Ziel eines Tankbusters“.
 
 ### Herkunfts-, Fassungs- und Datumsangaben in den Regeln
 
@@ -1264,7 +1298,7 @@ Konzept 09, „Spielerweite Sperre und Frist“.
 Nach zwei ausgebliebenen Tankbuster-Abständen gilt der Kampf als weitergegangen; die Zahl ist nicht hergeleitet.
 Ort: `TankbusterForecast.NextOnPlayerIn`.
 Nächster Schritt: Grenze aus der Streuung der gemessenen Abstände ableiten; Code in Schritt 3.
-Konzept 09, „Ohne Heiler: den eigenen Tod hinauszögern“.
+Konzept 08, „Ohne Heiler: den eigenen Tod hinauszögern“.
 
 ### Gemeldeter Treffer: Unverwundbarkeit auch bei kleinem Überschuss · N
 
@@ -1315,13 +1349,6 @@ Ort: Tankwechsel nach einem Tankbuster (`TankSwapWatch`).
 Nächster Schritt: Status mit Schadenserhöhung je Art erheben; Code in Schritt 3.
 Konzept 09, „Tankwechsel nach einem Tankbuster: Geteiltes Leid auf den anderen Tank“.
 
-### Geteiltes Leid: Bedingung 5 nicht je Kandidat · N
-
-Bei drei und mehr Tanks in der Gruppe kann ein Tank mit zu wenig LP Empfänger von Geteiltem Leid werden.
-Ort: Zielwahl von Geteiltem Leid.
-Nächster Schritt: Bedingung 5 als Filter; Code in Schritt 3.
-Konzept 09, „Tankwechsel nach einem Tankbuster: Geteiltes Leid auf den anderen Tank“.
-
 ### Co-Tank in Gefahr: Rechnung gegen den zuletzt gesehenen Tankbuster · N
 
 Vor dem ersten Tankbuster eines Gegners oder vor einem härteren als dem letzten nimmt RSR dem Co-Tank mit niedrigen
@@ -1344,7 +1371,7 @@ Reißt der Schaden unter `HealthForDyingTanks` vor dem Ablauf von Living Dead ab
 zu zwei GCDs sterblich und ungeheilt.
 Ort: Living-Dead-Rückhaltung, Vorlauf.
 Nächster Schritt: Freigabe ohne angreifenden Gegner; Code in Schritt 3.
-Konzept 09, „Die Living-Dead-Rückhaltung“.
+Konzept 09, „Grenzen der Living-Dead-Regel“.
 
 ### Spontaneität für die Wiederbelebung, während ein Mitglied kritisch ist · N
 
@@ -2016,7 +2043,24 @@ erfasst nur dieselbe Aktion in einer Bedingung ohne `||`. *Auflösung:* ein Prü
 Ketten mit fremdem Gate oder `Info.EnoughLevelAndQuest()` auf tote Zweige liest, mit Selbsttest. *Konzept:* 04, „A2′ ·
 Wächter gegen widersprüchliche Level-Prädikate“.
 
+### Tanks: Zeitregel der großen Minderungen mit 30 und 60 s ohne Herleitung · N
+
+Ohne Vorhersage fällt Schutzwall 30 s nach der großen Minderung und die große 60 s nach Schutzwall; die Zahlen sind
+feste Werte von Upstream ohne Herleitung. Das Modell zeigt keinen Unterschied der Reihenfolge im Kampf.
+Ort: `StaggeredBigMitigation`.
+Auflösung: Werte aus Wirkdauer und Abklingzeit ableiten oder als Ausnahme mit Loop und Beleg im Archiv führen
+(`code.md`, „Keine festen Werte“).
+Konzept 09, „Ohne Vorhersage: die Zeitregel“.
+
 ## Warten auf Daten oder Fremde
+
+### Tankwechsel: Geste des Co-Tanks als Effektsatz · N
+
+Ob Geteiltes Leid des Co-Tanks auf dich als eigener Effektsatz bei dir ankommt, ist nicht beobachtet; kommt er nicht
+an, nimmt RSR dem Co-Tank den Gegner nach seiner Geste nicht ab (Auslöser D), nur nach B oder der Rettung.
+Ort: `TankSwapWatch`.
+Auflösung: erster Mitschnitt mit Geteiltem Leid eines Co-Tanks auf ihn; Zeile „… shirked to you“ in `DefenseTrace.log`.
+Konzept 09, „Tankwechsel nach einem Tankbuster: Geteiltes Leid auf den anderen Tank“.
 
 ### Letzter Ausweg: kleine ungelistete Würfe messen · N
 

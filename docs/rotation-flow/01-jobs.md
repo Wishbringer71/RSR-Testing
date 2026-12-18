@@ -317,6 +317,12 @@ Hook-Profil
 
 Nutzt als einziger Tank eine Magie-/Physik-Phasenteilung (Requiescat-Fenster).
 
+**Holy Sheltron bei voller Oath-Leiste** (`WhenToSheltron`, ab Werk 100) fällt auch ohne Angriff: Die Leiste füllt sich
+mit jedem Auto-Angriff, auch an der Puppe, und über 100 verfällt jeder weitere Punkt. Der Druck kostet 50 Punkte, die
+ohne Verbrauch über die nächsten zehn Auto-Angriffe ohnehin verfielen (Oath Mastery: 5 je Auto-Angriff); 50 bleiben für
+einen Tankbuster. Preis: Zwei Oath-Aktionen zu je 50 – Intervention, Cover, Holy Sheltron – sind in dieser Zeit nicht
+mehr beide möglich. Gegen eine Trainingspuppe drückt der Paladin Holy Sheltron deshalb auch ohne Treffer (A817).
+
 ### WAR
 
 ```

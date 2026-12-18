@@ -207,10 +207,10 @@ Rückhaltung ein Job überhaupt kennt, bleibt seine Sonderregel.** Gebaut in
 | Stufe | Regel | Warum hier |
 |---|---|---|
 | alle | **Schranke:** Eine Rückhaltung weicht bei Gefährdungsklasse 1 (`ObjectHelper.IsInCriticalClass`: ungeschützt, vorausgerechnete effektive Gesundheit auf oder unter `HealthForDyingTanks`, Konzept 07, „Gefährdungsklassen statt einer Kette von Kurzschlüssen“). Flächenabwehr: irgendein lebendes Mitglied dort, oder der angekündigte, gemessene Flächentreffer brächte ein ungeschütztes dorthin. Einzelabwehr: der Spieler selbst oder ein Tank dort | Konzept 09 verlangt es für den Tank („Rangordnung“: „Jede Rückhaltung wird erst geprüft, wenn Stufe 1 gesichert ist.“); der Grund gilt für jede Rolle |
-| alle | **Kein Heiler lebt** (`DataCenter.AnyLivingHealer`, A361): Die Einzelabwehr öffnet, sobald ein Gegner den Spieler angreift; eine Minderung auf ihn geht, sobald sie bis zum nächsten fälligen Tankbuster wieder bereit ist; Pull-Rückhaltung, Staffel und die Reserve des Tankbuster-Plans entfallen (Konzept 09, „Ohne Heiler: den eigenen Tod hinauszögern"). Option „Without a living healer, spend your defence to stay alive longer“, ab Werk an | ohne Heilung bleibt jeder Treffer; was eine Rückhaltung spart, setzt eine Heilung voraus, die nicht kommt – das gilt für jeden, der angegriffen wird |
+| alle | **Kein Heiler lebt** (`DataCenter.AnyLivingHealer`, A361): Die Einzelabwehr öffnet, sobald ein Gegner den Spieler angreift; eine Minderung auf ihn geht, sobald sie bis zum nächsten fälligen Tankbuster wieder bereit ist; Pull-Rückhaltung, Staffel und die Reserve des Tankbuster-Plans entfallen (Abschnitt „Ohne Heiler: den eigenen Tod hinauszögern“; für den Tank Konzept 09, „Ohne Heiler: der Tank“). Option „Without a living healer, spend your defence to stay alive longer“, ab Werk an | ohne Heilung bleibt jeder Treffer; was eine Rückhaltung spart, setzt eine Heilung voraus, die nicht kommt – das gilt für jeden, der angegriffen wird |
 | alle | **Streckungsbaustein:** Nach einer Auslöseraktion ruht die übrige eigene Abwehr, bis die Wirkung laut Wirktext ausläuft (die Dauer, die zur Minderung gehört), gezählt ab dem Einsatz laut Aktionsprotokoll. In der Flächenabwehr endet sie früher, sobald die Wirkung beim Spieler fehlt: ein positiver Status vom Namen der Aktion, einen GCD nach dem Druck (eine verbrauchte Barriere, Glockenspiel nach dem zweiten Druck; A340); Reflexion liegt auf dem Gegner und behält ihre Dauer. In der Einzelabwehr gilt sie je Ziel (A440): Gefragt wird, nachdem die Abwehr ihr Ziel gewählt hat, und sie hält nur, solange dieses Ziel die Wirkung trägt, ebenso am Status vom Namen der Aktion gelesen; einen GCD nach dem Druck, bevor der Status sichtbar sein kann, und für einen Auslöser ohne solchen Status hält sie für jedes Ziel, weil das Aktionsprotokoll kein Ziel führt. Hält der Auslöser noch eine Ladung (gelesen an seiner Wiederaufladegruppe, nicht am Knopf), streckt er nicht | ein Mechanismus für Weißmagier und Astrologe statt je Job mit festen Zahlen. Je Ziel, weil ohne Ziel gefragt nach Göttlichem Segen auf den einen Tank Wasserschleier auch für den anderen Tank desselben Tankbusters wartet („Bittere Ernte“, Zoraal Ja, A419): Die Zielwahl gibt bei zwei Zielen dem weniger geschützten den Vorrang (`LeastProtected`, der Segen zählt als Barriere), die Streckung hielte ihn zurück |
 | Heiler | **Keine Ladung an der Grenze** (`TryChargedBarrierAtCap`, A376): Eine Einzelbarriere mit Ladungen, die an ihrer letzten Ladung steht, geht auf das Mitglied, das ein Gegner angreift, wo keine ihrer Barrieren liegt – Göttlicher Segen (Weißmagier), Celestial Intersection (Astrologe). An der Grenze ruht die Wiederaufladung; die Treffer auf den Angegriffenen verbrauchen die Barriere. Die übrige Ladung gehört der Abwehr: Die Einzelabwehr fragt beide mit `usedUp`, die Einzelheilung des Weißmagiers nicht (A419) – sonst stünde der Segen nach jeder Ausgabe an der Grenze für einen Tankbuster gesperrt, bis er wieder voll ist. Keine Streckung auf dieser Stufe: nur Weißmagier und Astrologe strecken, Gelehrter und Weiser nicht | Die Ladungsregel gilt für jeden Heiler mit einer solchen Barriere, und Gelehrter und Weiser haben keine. Sie verträgt sich mit der Streckung, weil ein Auslöser mit einer Ladung zurück nicht streckt. Ob Gelehrter und Weiser strecken, ist nicht entschieden: „ohne belegten Nutzen“ gilt für die Streckung des Weißmagiers ebenso und trennt nicht. *Offen, mit Preis* (TODO, „Streckung: Gelehrter und Weiser“): Konstruktion: dieselbe Streckung mit ihren Auslösern und Wirkdauern; Preis: Ein Werkzeug mit 30 s Abklingzeit (Sacred Soil, Kerachole), das hinter einer Streckung wartet, verliert Einsätze, wenn die Treffer dichter kommen als die Streckung |
-| Tanks | **Reflexion und Gruppenwerkzeug im Wechsel** (`TankAreaDefenseStretched`, A340): die Streckung zwischen Reflexion und Heiliger Quell/Waffengang, Abschütteln, Dunkler Bote, Wackeres Herz; Option „Spread Reprisal and the party mitigation over a run of area attacks“, ab Werk an (Konzept 09, „Die Regeln je Fähigkeit, mit Grund“, Punkt 9). Abtausch im Pull ist keine Rückhaltung, sondern eine Einsatzregel der Tanks (Konzept 02, „Identisch in allen vier“, Punkt 6). Eine Burst-Rückhaltung haben nur Dunkelritter und Revolverklinge, beide an ein eigenes Burstfenster gebunden | jeder der vier Tanks hält Reflexion und ein Gruppenwerkzeug für dieselben Raidwides |
+| Tanks | **Reflexion und Gruppenwerkzeug im Wechsel** (`TankAreaDefenseStretched`, A340): die Streckung zwischen Reflexion und Heiliger Quell/Waffengang, Abschütteln, Dunkler Bote, Wackeres Herz; Option „Spread Reprisal and the party mitigation over a run of area attacks“, ab Werk an (Konzept 09, „Reflexion und Gruppenwerkzeug wechseln sich über eine Folge von Raidwides ab“). Abtausch im Pull ist keine Rückhaltung, sondern eine Einsatzregel der Tanks (Konzept 02, „Identisch in allen vier“, Punkt 6). Eine Burst-Rückhaltung haben nur Dunkelritter und Revolverklinge, beide an ein eigenes Burstfenster gebunden | jeder der vier Tanks hält Reflexion und ein Gruppenwerkzeug für dieselben Raidwides |
 | Damage Dealer | **Heilung für die Gruppe** (`HoldPartyHeal`, A283): eine strategische Rückhaltung einer Heilung für andere weicht, wenn kein Heiler lebt oder ein Mitglied in Gefährdungsklasse 1 steht; erster Leser der Rotmagier | seine Vorgabe vom 14.10.2026 gilt für jeden Schadensausteiler, der andere heilt. Abwehr: Barde, Pictomancer und Tänzer über ihre Burst-Einstellung (Absatz „Barde, Pictomancer, Tänzer“), Maschinist, Dragoon, Viper, Schnitter und Samurai feste Rückhaltungen (Tabelle „Die Sonderregeln je Job“) |
 | Job | die Auslöser und Rückhaltungen selbst | Tabelle „Die Sonderregeln je Job“ |
 
@@ -397,6 +397,79 @@ wahrscheinlich ist. Die Regeln dieses Konzepts messen das so:
 
 Die Regeln entscheiden selbst; ob eine zuletzt hielt oder warum sie wich, führt das Diagnosefenster unter
 „Defense hold", und keine Regel liest es.
+
+## Ohne Heiler: den eigenen Tod hinauszögern
+
+**Sachstand.** Lebt in der Gruppe kein Heiler (`DataCenter.AnyLivingHealer`; der Spieler zählt, wenn er selbst Heiler
+ist), gilt mit der Option „Without a living healer, spend your defence to stay alive longer" (ab Werk an), für jede
+Rolle:
+
+1. *Die Einzelabwehr öffnet*, sobald ein Gegner den Spieler als Ziel hat und ihn in diesem Kampf ein Gegner getroffen
+   hat (`StateUpdater.ShouldAddDefenseSingle`, `DataCenter.UnhealedUnderAttack`, `DataCenter.EnemyHitPlayerThisFight`,
+   A818) – nicht erst bei einem Tankbuster oder ab der Pull-Zahl. Die übrigen Quellen bleiben, wie sie sind. Das Ziel
+   allein genügt nicht (A818): Eine Trainingspuppe hält den Spieler als Ziel und trifft nie; allein daran öffnete die
+   Abwehr für jede Rolle, und RSR drückte Schimmerschild, Taktiker (Tactician) und jede andere Selbstabwehr ins Leere.
+   Getroffen heißt: ein Effekt-Paket eines Gegners mit Schaden auf ihm, Auto-Angriffe eingeschlossen
+   (`Watcher.ActionFromEnemy`); es gilt bis zum Kampfende. *Preis:* Der erste Treffer eines Kampfs ohne Heiler kommt
+   ohne Minderung – meist ein Auto-Angriff; ein Tankbuster öffnet die Abwehr unabhängig davon.
+2. *Eine Minderung auf ihn geht, sobald sie bis zum nächsten fälligen Tankbuster wieder bereit ist*: eine Ladung bleibt
+   übrig, oder die Abklingzeit einer Ladung ist vorbei, bevor ihr Fenster vor dem Treffer beginnt (Wirkdauer weniger ein
+   GCD weniger der Dauer der Serie, Konzept 09, „Die Rechnung“). Sonst wartet sie (`BaseAction`, Ablehnung
+   „KeptForTheNextTankbuster"). Fällig ist der nächste Tankbuster nach der Vorhersage von BossModReborn, sonst nach dem
+   Abstand in diesem Kampf: letzter Treffer plus kürzester Abstand, der vom Kampfbeginn bis zum ersten eingerechnet
+   (`TankbusterForecast.NextOnPlayerIn`, gefüttert aus `Watcher`). Ohne Tankbuster in diesem Kampf ist keiner fällig,
+   und nichts wartet; blieb er zwei Abstände lang aus, gilt der Kampf als weitergegangen. Die Zahl 2 ist eine Setzung
+   ohne Herleitung, als Ausnahme von „Keine festen Werte“ eingetragen (A361): zu klein, gibt RSR nach einer Phase ohne
+   Tankbuster die Reserve zu früh frei; zu groß, hält es Minderungen für einen Tankbuster zurück, der nicht mehr kommt
+   (*Offen*, TODO, „Ohne Heiler: Grenze „zwei Abstände“ ohne Herleitung“). Öffnet ein Tankbuster selbst die Abwehr – ein
+   bekannter auf ihn oder einen Tank (Marker, Liste, gemessene Tabelle), Vorhersage, sein Befehl
+   (`DataCenter.TankbusterOpensDefence`) –, gilt diese Prüfung nicht: Was dann geht, ist für diesen Treffer.
+
+Für den Tank kommen die große Minderung, Schutzwall und die Reserve des Tankbuster-Plans dazu (Konzept 09,
+„Ohne Heiler: der Tank“).
+
+Ein lebender Wiederbeleber ändert daran nichts. Die Prüfung gilt je Kampf: Ein Toter kann erst zum Startpunkt der
+Instanz zurück, wenn niemand mehr im Kampf ist (Return), also kehrt der Heiler zwischen zwei Kämpfen zurück – nach jedem
+Trash-Pull ebenso wie nach einem Boss, auch im Allianz-Raid. In Prüfungen und Normal-Raids ist der Bosskampf ein
+durchgehender Kampf, Trash ist dort selten.
+
+**Seine Angaben** (25.10.2026). *Hinweis:*
+„ist berücksichtigt, dass der tank mehr minderungen nehmen muss, wenn heiler tot ist und kein rezzer für heiler bereitsteht?" – ohne Heilung bleibt jeder Schaden. *Hinweis:* „vielleicht hat ja ein anderer spieler eine phoenixfeder oder man selbst. dann muss man das eigene sterben lange genug hinauszögern, bis sich die möglichkeit bietet, zu rezzen." – das Maß ist die Zeit, die er nach dem Heiler noch lebt. *Hinweis:* „es geht um EINEN kampf. zwischen den kämpfen kann der heiler zurück zum ausgang bei instanzen gehen. auch bei ally-raids. also muss nicht zwischen trashmob-pulls und boss unterschieden werden. nur bei prüfungen und normal-raids ist es ein durchgehender kampf, da sind dann aber seltener trashmobs."
+
+**Mechanik** (Status je Quelle). *Return:* in PvE nicht nutzbar, solange man selbst oder ein Gruppenmitglied im Kampf
+ist; in einer Instanz zum Startpunkt (Fan-Wiki consolegameswiki, „Return"; deckt sich mit seiner Angabe). *Phönixfeder*
+seit Patch 7.3 (05.08.2025): im Kampf nutzbar in 4er-Dungeons, 4er-Prüfungen, Feldoperationen und weiteren Inhalten,
+nicht in 8er-Prüfungen und Raids; 8 s Wirkzeit, 15 Yalm, 360 s Wiederverwendung, geteilt mit den Arzneien (Fan-Wiki
+consolegameswiki, „Phoenix Down", Patch-Historie dort; kein offizieller Text gesichtet). Ob ein anderer Spieler eine
+Feder trägt, sieht der Client nicht.
+
+**Warum.** Mit Heiler füllt sich, was er verliert, wieder auf; eine Minderung lohnt dort, wo der Heiler nicht
+hinterherkommt – das messen beim Tank Pull-Rückhaltung und Plan. Ohne Heiler ist jeder Treffer endgültig, und wie lange
+er lebt, hängt an der Summe dessen, was seine Minderungen über den Kampf abfangen. Eine Minderung, die bereit liegt,
+ohne dass sie gebraucht wird, verschenkt Laufzeit – außer, ein Tankbuster kommt in ihrer Abklingzeit: Er nimmt mehr als
+die Autoattacken im selben Fenster, und was ihn abdeckt, deckt die Autoattacken danach mit. Daher die Prüfung auf den
+nächsten fälligen Tankbuster statt einer Rückhaltung nach Gesundheit.
+
+**Bilanz im Kampf.** Gerechnet ist der Tank (Konzept 09, „Ohne Heiler: der Tank“, Modell und Bilanz): Er lebt nach dem
+Tod des Heilers länger, gegen einen Boss mit Tankbustern gut ein Viertel, gegen einen ohne gut ein Drittel. Für Heiler
+und Schadensausteiler ist die Regel nicht gerechnet; es trägt die Herleitung unter *Warum*. *Bedrohung:* Mit
+„Heal and raise party NPCs" aus zählt der Heiler einer Begleitgruppe nicht als Mitglied – dann gilt die Regel trotz
+lebendem Heiler; das kostet bereitliegende Abklingzeiten, keinen Schaden. Allein unterwegs gilt sie ebenso, mit
+denselben Kosten.
+
+**Ausgeschlossen.** *Nur ohne lebenden Wiederbeleber:* ob und wann er wiederbelebt, ist das Verhalten eines anderen
+Spielers, nach seiner Regel nie ein tragender Grund; eine Feder in fremder Tasche ist unsichtbar; und bis ein
+Wiederbelebter heilt, vergehen Wirken, Annehmen und Schwäche. *Trash und Boss getrennt behandeln:* seine Angabe, eine
+Regel je Kampf; im Pull ist kein Tankbuster fällig, also greift dort nichts zurück. *Die Abwehr öffnen ohne Prüfung auf
+den nächsten Tankbuster:* beim Tank mit Tankbustern schlechter als nur die Reserve aufzuheben (72,5 statt 79,4 s im
+Modell, Konzept 09, „Ohne Heiler: der Tank“). *Die Pulls eines Dungeons als eine Kette mit dauerhaft totem Heiler
+rechnen* und die Pull-Rückhaltung deshalb unverändert lassen: Auf seinen Hinweis ist jeder Pull für sich zu rechnen
+(A361). *Flächenabwehr:* unverändert – das Strecken verteilt Abdeckung auf mehrere Treffer, was ohne Heiler ebenso gilt,
+und „Skip mitigation for small area casts" misst den Treffer an der Gesundheit der Mitglieder (`HitDropsBelow`), mindert
+also wieder, sobald die Gruppe ohne Heilung tiefer steht.
+
+**Grenzen.** *Prüfgrad:* für den Tank Modell mit Selbsttest, für jede Rolle statisch und Compile; im Spiel nicht
+beobachtet. Die Abwehr schreibt in `DefenseTrace.log`, warum sie offen steht und wann der nächste Tankbuster fällig ist.
 
 ## Heilung vor dem angekündigten Treffer
 
@@ -929,11 +1002,27 @@ gelistete Casts mit 1 bis 23 %.
   den er verlassen hat —, sieht die Arena deshalb gerade beim FATE nicht.
 
 **Grenzen:**
-- Ein Raidwide hinter einem Einzelmechanismus auf einen anderen, der zur selben Zeit oder kurz davor fällt, ist bis
-  zu dessen Auflösung unsichtbar. Löst der Einzelmechanismus so kurz vor dem Raidwide auf, dass ein Druck den
-  Snapshot nicht mehr erreicht (der Mindestvorlauf der Leser, `DataCenter.PressReachesBeforeSnapshot`, A319), kommt
-  der Raidwide über BossModReborn gar nicht mehr; der Cast-Weg bleibt.
+- Ein Raidwide hinter einem Einzelmechanismus auf einen anderen, der zur selben Zeit oder kurz davor fällt, ist bis zu
+  dessen Auflösung unsichtbar. Löst der Einzelmechanismus so kurz vor dem Raidwide auf, dass ein Druck den Snapshot
+  nicht mehr erreicht („Frist vor dem Snapshot“), kommt der Raidwide über BossModReborn gar nicht mehr; der Cast-Weg
+  bleibt.
 - Ohne Modul fehlt die Vorhersage ganz, und es bleibt der reaktive Weg.
+
+### Frist vor dem Snapshot
+
+**Jeder Pfad, der auf eine Ansage von BossModReborn hin drückt, gilt nur, solange ein Druck noch vor dem angesagten
+Zeitpunkt beim Server ankommt** (A319, Stufe „alle", `DataCenter.PressReachesBeforeSnapshot`): die Fenster für
+Tankbuster, Flächentreffer und Rückstoß, die Auffrischung vor einer Ansage (`BMRShouldRefreshBefore`), über sie die
+Einzelabwehr der Heiler und die Tränke. Die Restzeit bis zur Ansage muss die Zeit übersteigen, bis ein Druck hinausgehen
+kann (Animationssperre, eigener Zauber, Sperre jeder Fähigkeit), plus die gemessene Laufzeit (Konzept 09,
+„Spielerweite Sperre und Frist“, Punkt 3). Der Zeitpunkt von BossModReborn ist der Snapshot: das Ende des Wirkens
+(`CastFinishAt`) oder die Auslösung der Aktion in seinen Bausteinen, der Übergang des markierten Zustands in seinem
+Zeitplan (Code `be8ff77`, 17.10.2026; bei Markern ohne Wirken eine Schätzung des Modulautors), keine feste Grenze von
+0,6 s ohne Herleitung.
+*Im Kampf:* Ein Druck, der nach dem Snapshot ankäme, unterbleibt und die Abklingzeit bleibt für den nächsten Treffer;
+einer, der noch rechtzeitig ankommt, geht auch unter 0,6 s. *Grenze:* Für Barrieren, Heilungen und den Schutz vor
+Rückstoß zählt vermutlich das Zufügen, das nach dem Snapshot liegt (unbelegt); dort ist die Frist um diesen Abstand zu
+früh – dieselbe Richtung wie eine feste Grenze von 0,6 s, nur kürzer.
 
 ### Gegner-Debuffs am Tankbuster und am Raidwide
 

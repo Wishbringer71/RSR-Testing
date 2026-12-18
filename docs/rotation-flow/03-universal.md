@@ -503,14 +503,15 @@ Erkennung über den Text ist die allgemeine Regel, die Upstreams Liste einschlie
 Status mit demselben Text. *Gegenthese:* Unter einer Verwandlung handelt der Spieler mit ihren eigenen Aktionen (Tiefe
 Gewölbe, Daedalus v0.1.130, 21.11.2026). Widerlegt für diese: Transfiguration (565, 4708) sagt
 „inhibiting use of actions“ oder nur „Corporeal form has been altered“ und trägt das Flag nicht (xivapi v2, 26.11.2026);
-sie sperrt nicht, und die Verwandlungsaktionen der Gewölbe (Konzept 23) gehen weiter. Dieselbe Erkennung liest die
-Sperre der eigenen Abwehr (Konzept 09, „Spielerweite Sperre und Frist“, `PlayerAbilitiesLocked`). Ein Status ohne
-Restzeit zählt als endlos und sperrt damit (Upstream 7.5.8.11). Das Statusblatt führt 23 dauerhafte nützliche Status mit
-`LockActions` (xivapi v2, 26.11.2026), darunter Mounted, Passenger, In Event, Preoccupied, Affixed, Restricted Access –
-unter ihnen nimmt das Spiel ohnehin keine Aktion an. *Gegenthese:* Ein solcher Status, unter dem das Spiel doch Aktionen
-annimmt, hielte RSR an. Für „Unlimited“ (2781), „Earthen Accord“ (778) und „Resonant“ (1438) ist unbelegt, ob das Spiel
-darunter eigene oder Inhaltsaktionen annimmt. Unter den 23 steht auch Fey Union (1222,
-„Allowing regeneration of HP over time.“) aus dem Aetherpact des Gelehrten
+sie sperrt nicht, und die Verwandlungsaktionen der Gewölbe (Konzept 23) gehen weiter. Ein Status ohne Restzeit zählt als
+endlos und sperrt damit (Upstream 7.5.8.11). Dieselbe Erkennung liest die Sperre der eigenen Abwehr im Tankbuster-Plan
+(Konzept 09, „Spielerweite Sperre und Frist“, `PlayerAbilitiesLocked`); dort gilt ein Status ohne Restzeit als jetzt
+endend (*Offen*, TODO, „Sperrstatus ohne Ende: Plan und Rotation lesen ihn verschieden“). Das Statusblatt führt 23
+dauerhafte nützliche Status mit `LockActions` (xivapi v2, 26.11.2026), darunter Mounted, Passenger, In Event,
+Preoccupied, Affixed, Restricted Access – unter ihnen nimmt das Spiel ohnehin keine Aktion an. *Gegenthese:* Ein solcher
+Status, unter dem das Spiel doch Aktionen annimmt, hielte RSR an. Für „Unlimited“ (2781), „Earthen Accord“ (778) und
+„Resonant“ (1438) ist unbelegt, ob das Spiel darunter eigene oder Inhaltsaktionen annimmt. Unter den 23 steht auch Fey
+Union (1222, „Allowing regeneration of HP over time.“) aus dem Aetherpact des Gelehrten
 („Orders faerie to execute Fey Union with target party member“, Job-Guide Scholar, 16.12.2026). Wer ihn trägt, ist
 unbelegt: Trüge ihn der Gelehrte selbst, stünde RSR, solange die Verbindung läuft, und der Heiler heilte nicht
 [Schätzung: Der Status liegt auf der Fee, dann ohne Folge] (TODO,
@@ -4064,14 +4065,14 @@ party member in danger before an announced hit and no other party mitigation is 
   - *Waffengang hält in Gefahr*, solange sein Arms Up ein anderes Mitglied in der kritischen Klasse deckt, ein
     Gruppentreffer aussteht (`DataCenter.AreaHitPending`), du selbst nicht in ihr stehst und weder Heiliger Quell noch
     Reflexion bereit ist; mit einer von beiden geht der Paladin, und RSRs Flächenabwehr setzt sie für den Treffer
-    (Konzept 09, „Die Regeln je Fähigkeit, mit Grund“, Regel 9
-    „Reflexion und Gruppenwerkzeug wechseln sich über eine Folge von Raidwides ab“). Arms Up (Status 1176, 15 % weniger
-    Schaden) liegt nach dem Ende des Kanals rund 5 s weiter auf jedem Mitglied, das im Kegel stand (Konzept 14,
-    „Wo Angriff die Abwehr beendet: die Kanäle“). Landet der Gruppentreffer in dieser Zeit nach dem Schritt, verliert
-    die Gruppe durch das Gehen nichts, und die Regel hält den Paladin ohne Ertrag in der Fläche. Die Ersatzminderungen
-    sind nicht gleichwertig: Heiliger Quell ist eine Barriere von 10 % der maximalen LP des Paladins auf jedem Mitglied
-    in 30 Yalm, dazu eine Heilung von 400 Potenz; Reflexion mindert den Schaden der Gegner im Umkreis von 5 Yalm um den
-    Paladin um 10 % und trägt nur, wenn der wirkende Gegner dort steht (Wirktexte 3540 und 7535, xivapi, 17.12.2026).
+    (Konzept 09, „Reflexion und Gruppenwerkzeug wechseln sich über eine Folge von Raidwides ab“). Arms Up (Status 1176,
+    15 % weniger Schaden) liegt nach dem Ende des Kanals rund 5 s weiter auf jedem Mitglied, das im Kegel stand (Konzept
+    14, „Wo Angriff die Abwehr beendet: die Kanäle“). Landet der Gruppentreffer in dieser Zeit nach dem Schritt,
+    verliert die Gruppe durch das Gehen nichts, und die Regel hält den Paladin ohne Ertrag in der Fläche. Die
+    Ersatzminderungen sind nicht gleichwertig: Heiliger Quell ist eine Barriere von 10 % der maximalen LP des Paladins
+    auf jedem Mitglied in 30 Yalm, dazu eine Heilung von 400 Potenz; Reflexion mindert den Schaden der Gegner im Umkreis
+    von 5 Yalm um den Paladin um 10 % und trägt nur, wenn der wirkende Gegner dort steht (Wirktexte 3540 und 7535,
+    xivapi, 17.12.2026).
     *Offen, mit Preis* (TODO, „Waffengang in Gefahr: Arms Up nach dem Abbruch, Band der 15 %, Reflexion als Ersatz“):
     Konstruktion – in Gefahr freigeben, sobald der Gruppentreffer vor dem Ablauf des liegenden Arms Up landet (Restdauer
     am Status des Mitglieds gelesen); landet er danach, halten nur, wenn der gemessene Anteil des angekündigten Treffers
