@@ -37387,6 +37387,41 @@ TODO-Eintrags „Konzept 01: Optionen und Falsifikation für eingreifende Regeln
   von Quelle und Ziel, Zeile 31 mit den Rohdaten der Leiste, Zeile 03 mit Name und Besitzer. An einem Mitschnitt
   angewandt ist noch keiner der neuen Messwege. Keine Prüfrunde eines Hilfsagenten: Die Anforderungen sind unverändert.
 
+### A1183 · Audit je Konzept, Schritt 2: Optionen und Falsifikation für die universellen Regeln (18.12.2026)
+
+Schritt 2 seines Auftrags vom 16.12.2026, am Stand 0c10f3ff8, ohne Code, von mir selbst: der TODO-Eintrag
+„Konzept 03: Optionen und Falsifikation für eingreifende Regeln“ (Klasse G9) in Konzept 03 abgearbeitet; der Eintrag
+ist entfernt, kein Lückenabsatz „Loop-Ertrag, der fehlt“ bleibt im Konzept.
+- *Neu je Regel:* Optionen samt Nullvariante, Abwägung im Kampf und Falsifikation für „Vom Spieler“, die Warteregel
+  beim Herankommen, C6, die Burst-Arznei, die Trankschwelle, die Uhr der Phantom-Angriffe, die Zielart, die Gerichtete
+  Parade, die Flächensperre, die Schadensflächen, den Pull ohne Countdown, die Tötungsregeln, das Unterbrechen, die
+  Sichtlinie, das Ablehnen, den Inhalt eines Gebiets, den Landepunkt (Landepunkt oder Weg), den Ort am Boden und den
+  Fernangriff nach einem Sprung; für die Bewegungssperre die Abwägung der gebauten Bauart und eine Vorhersage.
+- *Befund, Kampf vor dem Laden:* Die tragende Annahme „Der Kampfstatus beim Laden zeigt einen laufenden Kampf“ ist für
+  den Status beim Betreten (Vanaspati, 3 s) nicht belegt. Fällt ein Zug in den Rest eines solchen Status, fehlen
+  Opener und Trank in diesem Zug [Schätzung: das Spiel hält den Status durchgehend]. Neue Option (D): unbekannt ist der
+  Beginn nur mit einem Gegner, der beim Laden schon mit der Gruppe kämpft. Annahme berichtigt, TODO-Eintrag
+  „Kampf vor dem Laden: GCD-Fassung, Trankregel, fremde Rotationen mit direktem Vergleich“ ergänzt.
+- *Befund, Ort am Boden:* Steht der entfernteste Kandidat in einer Fläche, lehnt die Prüfung des Wegs ab, und der
+  Bewegungsbefehl bleibt aus, obwohl ein näherer Kandidat sicher wäre. Konstruktion (C) im Konzept; TODO-Eintrag
+  „Bewegungsaktionen: Landepunkt oder Weg, Spieler in der Fläche, Rand des Netzes, Sprung auf ein Ziel, Ort ohne Kandidaten“
+  ergänzt.
+- *Fernangriff nach einem Sprung:* neue Option (C), die Entfernung nach der Landung; ob sie trägt, hängt daran, wann der
+  Client die Position nach dem Sprung führt (neue tragende Annahme, unbelegt). TODO-Eintrag
+  „Fernangriff nach einem Sprung: Unmend, Sprung nach vorn ohne Nahkampf, Hell's Ingress“ nennt die Messung zuerst.
+- *Messwege:* Jede Zeile der Anforderungstabellen in Konzept 03, die „unbelegt“ nannte, hat einen Weg über den
+  ACT-Mitschnitt oder die Spur; ZT2 und ZT3 haben eine Vorhersage. Offen bleibt K4 (Messmittel fehlt, eigener
+  TODO-Eintrag) und die Blickwache T3, T5, T8 (eigener TODO-Eintrag).
+- *Eigene Fehler im Durchgang:* Ein Umbruch verschluckte die Überschrift „C5 · Kurzschluss ganz oben“
+  (wiederhergestellt); Lageverweise „oben“ und „unten“ standen in Einsätzen (durch Titel ersetzt); die Gegenlage zum
+  Kampf vor dem Laden behauptete zuerst, in Vanaspati habe kein Gegner gekämpft – das zeigt die Spur nicht; berichtigt
+  als Schätzung.
+- *Prüfgrad:* statisch, gegen den Text der Regeln; Prüfskripte ohne Befund, Überschriften gegen den Ausgangsstand
+  gleich. Die Felder der Messwege (Zeile 21 mit Position und Blickrichtung von Quelle und Ziel, Zeilen 20, 25, 26, 30,
+  260) stehen im LogGuide von cactbot (OverlayPlugin/cactbot 36b206c78, per curl am 18.12.2026 wörtlich gelesen); an
+  einem Mitschnitt angewandt ist keiner der neuen Messwege. Keine Prüfrunde eines Hilfsagenten: Die Anforderungen sind
+  unverändert.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

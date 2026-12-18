@@ -824,20 +824,6 @@ trotz der Regel ein Rudel auf den Heiler zieht, bliebe unbemerkt. Nächster Schr
 nennt; die Vorhersage so fassen, dass ein Stern mit einem Gegner, der sich vorher mindestens einen GCD lang auf den Rand
 zubewegt hat, sie widerlegt. Konzept 03, „Ein Gegner, der in den liegenden Stern läuft“.
 
-### Konzept 03: Optionen und Falsifikation für eingreifende Regeln · N
-
-Für die Warteregel beim Herankommen, die Regel „stärkster Sofort-GCD vor keinem“, „Vom Spieler“, die Burst-Arznei nur
-im Kampf, die Trankschwelle nach der Vorhersage und die Uhr der Phantom-Angriffe fehlen Optionen mit Nullvariante und
-die Falsifikation, für die Zielart ohne Tank und Heiler, die Gerichtete Parade und die Flächensperre Optionen mit Nullvariante und die Abwägung im Kampf, für die Bewegungssperre
-die Abwägung der gewählten Bauart und eine Vorhersage; für die Landepunktprüfung, den Ort am Boden und die Sperre des Fernangriffs nach einem Sprung fehlt der ganze
-Loop-Ertrag; mehrere Anforderungen haben keinen Messweg. Im Kampf: Eine Regel, deren Alternativen nie
-gerechnet wurden, kann eine bessere übersehen, etwa ob der Nahkämpfer beim Anlauf wartet oder wirft. Nächster Schritt:
-je Regel Optionen, SWOT im Kampf und die drei Hypothesen nachtragen. Konzept 03, „Anforderungen und tragende Annahmen
-(A bis D)“, „Anforderungen und tragende Annahmen (Arzneien)“, „Anforderungen und tragende Annahmen (Zielwahl
-und Flächen)“ und „Anforderungen und tragende Annahmen (Kampferöffnung, Tötungsregeln, Unterbrechen, Sichtlinie,
-Gebiet)“ und „Anforderungen und tragende Annahmen (Limit Break, Weben, Kampf vor dem Laden)“ und „Anforderungen und tragende Annahmen (Bewegungsaktionen)“ und „Anforderungen und tragende Annahmen
-(Bewegungssperre, Zauberbeginn)“.
-
 ### Tinktur: Ruf der Rotationen in jeder Burstphase unbelegt · N
 
 Ruft eine Rotation `UseBurstMedicine` nur im Opener, kommt die zweite Tinktur eines High-End-Kampfs nie, und die
@@ -1033,24 +1019,29 @@ taken“ im Loop. Konzept 03, „Bereit, aber nicht genutzt“.
 
 ### Bewegungsaktionen: Landepunkt oder Weg, Spieler in der Fläche, Rand des Netzes, Sprung auf ein Ziel, Ort ohne Kandidaten · N
 
-Das Kriterium der Sprungprüfung (Landepunkt oder Weg) ist widersprüchlich; steht der Spieler in einer Fläche, bleibt
-der Sprung hinaus aus; im letzten halben Yalm vor einer Kante gilt jeder Landepunkt als sicher; ein Sprung auf ein Ziel
-ist ungeprüft; der Ort am Boden ohne Kandidaten ist unbestimmt; Rücksprung und fester Sprung fragen zwei
-verschiedene Endpunkte; ob vnavmesh das Netz einer Instanz vor dem ersten Sprung fertig hat, ist offen. Im Kampf: ein Treffer statt eines Sprungs, ein Rücksprung über die Kante. Nächster Schritt: Loop zu den
-Konstruktionen im Konzept. Konzept 03, „Bewegungsaktionen: Landepunkt, Bewegungstyp, Zielwahl“.
+Das Kriterium der Sprungprüfung (Landepunkt oder Weg) ist widersprüchlich; steht der Spieler in einer Fläche, bleibt der
+Sprung hinaus aus; im letzten halben Yalm vor einer Kante gilt jeder Landepunkt als sicher; ein Sprung auf ein Ziel ist
+ungeprüft; der Ort am Boden ohne Kandidaten ist unbestimmt, und steht der entfernteste Kandidat in einer Fläche, bleibt
+der Befehl aus, obwohl ein näherer sicher wäre; Rücksprung und fester Sprung fragen zwei verschiedene Endpunkte; ob
+vnavmesh das Netz einer Instanz vor dem ersten Sprung fertig hat, ist offen. Im Kampf: ein Treffer statt eines Sprungs,
+ein Rücksprung über die Kante. Nächster Schritt: Code gegen die Konstruktionen (C) des Konzepts (Landepunkt oder Weg;
+Ort am Boden) und die übrigen offenen Stellen. Konzept 03, „Bewegungsaktionen: Landepunkt, Bewegungstyp, Zielwahl“.
 
 ### Fernangriff nach einem Sprung: Unmend, Sprung nach vorn ohne Nahkampf, Hell's Ingress · N
 
-Unmend ist ohne Grund nicht gesperrt, ein Sprung nach vorn sperrt den Fernangriff auch außerhalb des Nahkampfs, und
-nach Hell's Ingress bleibt der freigeschaltete Harpe aus. Im Kampf: Dunkelritter mit Unmend statt Nahkampf-GCD,
-Schnitter ohne sofortigen Harpe (300). Nächster Schritt: Loop zur Konstruktion im Konzept. Konzept 03, „Bewegungsaktionen:
-Landepunkt, Bewegungstyp, Zielwahl“.
+Unmend ist ohne Grund nicht gesperrt, ein Sprung nach vorn sperrt den Fernangriff auch außerhalb des Nahkampfs, und nach
+Hell's Ingress bleibt der freigeschaltete Harpe aus. Im Kampf: Dunkelritter mit Unmend statt Nahkampf-GCD, Schnitter
+ohne sofortigen Harpe (300). Nächster Schritt: im Mitschnitt messen, ob die Position nach dem Sprung zur nächsten
+GCD-Wahl steht (Option C), dann Code gegen Option (B) oder (C) des Konzepts. Konzept 03, „Bewegungsaktionen: Landepunkt,
+Bewegungstyp, Zielwahl“.
 
 ### Kampf vor dem Laden: GCD-Fassung, Trankregel, fremde Rotationen mit direktem Vergleich · N
 
 `CombatElapsedLessGCD`, die Trankregel der Lernphase und fremde Rotationen, die `CombatTime` direkt vergleichen,
 behandeln einen Kampf mit unbekanntem Beginn wie einen frischen. Im Kampf: Opener oder Trank mitten im Kampf nach dem
-Laden des Plugins. Nächster Schritt: Loop, dann Code in Schritt 3. Konzept 03, „Ein Kampf, der vor dem Laden begann“.
+Laden des Plugins. Dazu Option (D): unbekannt nur mit einem Gegner, der beim Laden schon kämpft; sonst fehlen
+Opener und Trank in einem Zug, der in den Rest eines Kampfstatus fällt. Nächster Schritt: Code gegen das Konzept.
+Konzept 03, „Ein Kampf, der vor dem Laden begann“.
 
 ### Pausen: Abgrenzung allein, Schwelle nach Raidbuffs und Restkampf, Echtzeit, Burst-Aktionen mit dem Verstärker · N
 
