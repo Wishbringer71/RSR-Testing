@@ -4707,7 +4707,8 @@ Wiederbelebung, die Trankregel der Lernphase), fällt nicht darunter: Weniger Sc
   gegen The Balance gerechnet, hielt Searing Light am 20.11.2026 in einem Kampf, in dem andere Mitglieder Raidbuffs
   setzten, den Buff zurück, sobald die Zeitgeber auseinanderliefen. Bei Abklingzeit ohne Raidbuff eines anderen fiel er
   am 23.11.2026 in Pilgers Pfad fünfmal 17 bis 32 s vor Sol-Bahamut, und ein Buff von 20 s deckte die Phase von 15 s
-  höchstens 3 s oder gar nicht (Konzept 12, „„Bei Abklingzeit" nur, wo Gruppen-Buffs kommen“).
+  höchstens 3 s oder gar nicht (Konzept 12, „Ein Beschwörer: Zündung vor der Burst-Beschwörung“, Absatz
+  „Läuft Solar dem Buff davon“).
 - *Abgleich je Job gegen das Raster:* Konzept 14, „Seine These vom 20.11.2026“ (A967).
 - *Gegenthese („ausgeliefert, und nichts ändert sich“):* Ohne Abgleich je Job bliebe jede weitere Bindung ungeprüft;
   deshalb gilt die Regel für jede neue und jede angefasste Bindung, nicht nur für Searing Light.

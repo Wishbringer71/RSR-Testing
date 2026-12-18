@@ -30,7 +30,7 @@ public sealed partial class SMN_Reborn
 	}
 
 	/// <summary>
-	/// Concept 12, "Sol-Bahamut läuft dem Buff davon" (A957): the demi summons' recast shortens with spell speed, so below a
+	/// Concept 12, "Läuft Solar dem Buff davon" (A957): the demi summons' recast shortens with spell speed, so below a
 	/// 2.50 s GCD Solar Bahamut comes before Searing Light and the buff turns ready outside the phase. A lone Summoner with
 	/// burst on then fires it on cooldown (The Balance: "Searing Light should be used on cooldown") instead of holding it up
 	/// to a whole cycle for the next Solar. Not while the burst summon comes by the next GCD - that wait is the burst rule's

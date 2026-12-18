@@ -35217,6 +35217,68 @@ am Stand 22b2ae232.
   `check_concept_identifiers.py --strict`, `check_concept_refs.py`, `check_concept_links.py`, `check_action_names.py`,
   `check_concept_structure.py --strict` und `run_ci_checks.py` grün.
 
+### A1142 · Audit je Konzept, Schritt 2: Konzept 12 (18.12.2026)
+
+Schritt 2 seines Auftrags vom 16.12.2026: Form, Aktualität und Zuständigkeit von `12-searing-light-stacking.md` ohne
+Code, am Stand 7f89e4f90.
+- *Mechanischer Durchgang* (17.12.2026, `mech.py` im Notizordner): 5 Chronikwörter, ein toter Verweis, eine
+  Arbeitsstandsmarke und 31 Archivnummern. Befund ist ein Chronikwort: „nach einer früheren Fassung des Modells; das
+  heutige Skript gibt diese Variante nicht mehr aus“ erzählte das Werkzeug; der Satz nennt jetzt den Grund des
+  Ausschlusses und dass das Modell den Verlust nicht beziffert. Die übrigen vier („nicht mehr“, „jetzt“) beschreiben
+  Laufzeit oder Spiel. Der tote Verweis war der Titel in Konzept 03 ohne seine innere Anführung („„Vom Spieler" heißt
+  auch: von einem Objekt, das ihm gehörte“); berichtigt. Die Arbeitsstandsmarke („Nicht gebaut“) steht unter
+  „Ausgeschlossen“ mit Grund und ist keine.
+- *Lesender Durchgang* (17.12.2026, ein Hilfsagent gegen G1 bis G12, Bericht T31 im Notizordner): 15 Befunde, 0 hoch,
+  7 mittel, 8 niedrig; jeder am Text geprüft und zutreffend. Dazu ein eigener Befund im Vermerkabgleich: „Searing Light
+  mit zweitem Beschwörer: Solar läuft dem Buff davon“ steht im TODO unter Defekte, im Konzept stand *Offen, mit Preis*.
+- *Eingearbeitet* (Skript k12a im Notizordner): ein Abschnitt „Anforderungen und tragende Annahmen“ mit S1 bis S8
+  (Buff vor dem ersten Burstschaden, Anpassung an die Lage, Ausweichen nach Punkt 6, kein Verzögern aller Demis,
+  Schild vor der Demi, Sicherheit, Burstphase ohne Gruppen-Buffs, reguläre Gruppen), die Zündung bei Abklingzeit als
+  meine Ableitung, vier tragende Annahmen (Überschreiben statt Stapeln mit *Vorhersage*, die Demi in Anzeige und Taste,
+  Wert einer Demi-Sekunde als Schätzung, Burst-Anteil) und die Falsifikation für Zündung und Warten, Zündfenster,
+  Phasenbuch und Schild. Die Regel für den einzigen Beschwörer, dem Solar davonläuft, stand in zwei Absätzen in der
+  Reihenfolge ihrer Entstehung (A957, dann A974) und an drei weiteren Stellen; sie steht jetzt einmal als Absatz „Läuft
+  Solar dem Buff davon“ unter „Ein Beschwörer: Zündung vor der Burst-Beschwörung“, Regel zuerst, dann Grund, Gemessen,
+  Im Kampf mit dem Vermerk *Defekt* samt „Preis der Konstruktion“, vier Gegenthesen; Zündfenster, The Balance,
+  Nullvariante, Upstreams Schalter und Konzept 03 verweisen dorthin. Seine Rechnung steht mit ihrem Inhalt (15 s und
+  120 s ergäben 135 s, durch acht knapp 17 s; A70), die Kürzel V2, V4 und V7 beim ersten Auftreten erklärt.
+  „V8 (Plugin)“ heißt Nachbildung von Hand, unter „Grenzen“ mit dem Vermerk *Technische Schuld* („Searing-Light-
+  Abdeckungsmodell bildet die Phasenbuchung von Hand nach“). Das Modell der Beschwörerphasen trägt *Offen, mit Preis*.
+  Laufbedingung des Modells: Konzept 24, „Kosten der CI“, statt „in der CI, sobald sich das Skript ändert“. Die 60 s
+  der großen Beschwörungen mit dem Zusatz „bei 2,50 s GCD“. Wiederholungen entfernt (Beobachtung des ganzen Fensters,
+  Swiftcast auf Slipstream, V5 bei sieben und acht). Entfallen: die Meta-Zeile zur Prüfhistorie und der Verweis auf
+  Konzept 08, das die Frage selbst trägt; „eingearbeitet unter“ und „Geprüft und so umgesetzt“. „Offene Punkte“ nennt
+  die fünf TODO-Titel; der Vermerkabgleich danach ohne Abweichung.
+- *Modell nachgerechnet* (`searing_light_coverage.py`, ohne und mit `--all`, dazu `--csv` für V4, 18.12.2026, Stand
+  7f89e4f90): Alle Tabellen und Zahlen in 12 stimmen mit der Ausgabe überein; sie tragen jetzt das Datum des Laufs.
+  Nicht in der Ausgabe stehen drei Zerlegungswerte („bis zu zehn Punkte“ für die Beobachtung nur beim Betreten, 2,7
+  und 2,1 Punkte in der Tabelle zum Abstand zwischen Plugin und Modellbuch); sie stehen jetzt als Wert eines früheren
+  Laufs, am heutigen Stand unbelegt.
+- *Nach Zuständigkeit:* Die Einstellungen der Primal-Reihenfolge stehen in Konzept 14, „Beschwörer“: neu die Punkte
+  „Titan in Bewegung zuerst“ (`PreferTitanWhileMoving`, seine Vorgabe vom 29.09.2026) und „`AddCrimsonCyclone`“ neben
+  „Ifrit vor, solange der Zyklon sofort folgen darf“; 12 behält, was für Searing Light zählt. Die Schildprüfung verweist
+  auf Konzept 13, „Wen ein gelisteter Flächencast erreicht“, Punkt „Selbstschutz fragt nach dem Spieler“, statt einen
+  Bezeichner zu nennen, der dort anders heißt.
+- *Namen:* „Sol-Bahamut“, „Phönix“ und „Litanei des Dragoons“ waren nicht belegt; jetzt Solar Bahamut, Phoenix, Battle
+  Litany. *Fremde Zitate:* drei Sätze aus The Balance, Summoner Basic Guide („Last Updated: 31 Jul, 2026“, Patch 7.55),
+  die der neue Absatz auf je eine Zeile stellt, wörtlich gelesen am 18.12.2026 und eingetragen.
+- *Kommentartitel nach der Ausnahme des Schritts:* Der Kommentar in `SMN_Reborn.Aetherflow.cs` nannte den alten
+  Absatztitel „Sol-Bahamut läuft dem Buff davon“; nur der Titel ist nachgezogen, der Code sonst nicht gelesen
+  (`check_concept_refs.py`: 482, 0 falsch).
+- *Vorhersage* (neu, unter „Anforderungen und tragende Annahmen“): In einem ACT-Mitschnitt mit zwei Beschwörern zeigt
+  eine Zeile 26 für Searing Light auf einem Spieler, dessen erster Buff noch läuft, die Dauer 20 s und keine zweite
+  gleichzeitige Instanz; zwei gleichzeitige Instanzen widerlegen die Annahme „Überschreiben statt Stapeln“. Offen.
+  Keine maschinenlesbare Fassung, weil das Urteil den ACT-Mitschnitt braucht.
+- *Für Schritt 3 vorgemerkt:* welcher Bezeichner die Schildprüfung „erreicht ihn“ trägt (`AreaHitOnMe` in Konzept 08,
+  `AreaHitReachesPlayer` in Konzept 13); die Zeilenangaben `ActionBasicInfo.cs:662` und `ActionConfig.cs:71`; ob
+  `AddCrimsonCyclone` die Option „Use Crimson Cyclone at any range" ist; ob der Modus „plugin" des Modells die Buchung
+  im Code noch trifft.
+- *Eigene Fehler:* `rewrapblocks.py` ließ wieder drei Absätze mit einem „…"-Zitat ungebrochen (373, 298 und 655
+  Zeichen); von Hand nachgebrochen.
+- *Prüfgrad:* statisch am Text; Modell nachgerechnet; `check_doc_currency.py --strict`, `check_md_tables.py`,
+  `check_concept_identifiers.py --strict`, `check_concept_refs.py`, `check_concept_links.py`, `check_action_names.py`,
+  `check_concept_structure.py --strict` und `run_ci_checks.py` grün.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

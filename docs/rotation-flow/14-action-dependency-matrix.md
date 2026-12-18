@@ -857,6 +857,14 @@ Primal- oder Demi-Beschwörung. Bei ihm (26.10.2026, Dungeons) verfiel Slipstrea
   Gerechnet in `smn_phase_potency.py` (Frage 3): mit Ifrits Gunst und dem Ziel jenseits der Zyklon-Reichweite 1560 Potenz
   weniger je Runde, mit Garudas Gunst in Bewegung 280 bis 1080 weniger, mit Ifrits Einstimmung in Bewegung nur bei genau
   einem GCD 40 mehr.
+- *Titan in Bewegung zuerst* (`PreferTitanWhileMoving`, ab Werk an: der im Kampf sinnvollere Wert, seine Vorgabe vom
+  29.09.2026). `SummonPrimals` zieht Titan bei Bewegung vor, unabhängig von der eingestellten Reihenfolge: Seine Riten
+  sind sofort wirksam, Ruby Rite (2,8 s) und Slipstream (3,0 s Gießzeit) brächen in Bewegung ab.
+- *`AddCrimsonCyclone`* (ab Werk aus) überspringt laut seinem Optionstext und der Bedingung vor Crimson Cyclone in
+  `SMN_Reborn` – `AddCrimsonCyclone || GapCloserAllowed(Ziel, CrimsonCycloneDistance)` – die Distanzprüfung: Mit ihm
+  springt RSR aus beliebiger Entfernung heran. Aus gilt die kleinere der beiden Grenzen `CrimsonCycloneDistance` (ab
+  Werk 3 Yalm) und „Only use damaging gap closers within this distance" (`DistanceForMoving2`), außer bei gesetztem
+  Vorwärts-Befehl und im Countdown (`GapCloserAllowed`; Konzept 18, „Abstand für Sprungangriffe“).
 - *Ifrit vor, solange der Zyklon sofort folgen darf* (Fork-Regel „Summon Ifrit first while Crimson Cyclone can
   follow", ab Werk an, A499). Steht er still und ist das Ziel innerhalb seiner Zyklon-Reichweite, kommt Ifrit vor der
   eingestellten Reihenfolge, nach „Prefer Titan while moving". Grund: Die Gunst endet mit der nächsten Beschwörung,
