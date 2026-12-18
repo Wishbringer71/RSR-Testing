@@ -121,7 +121,7 @@ public sealed unsafe partial class ActionManagerEx : IDisposable
 	{
 		var prevSequence = self->LastUsedActionSequence;
 
-		// A786 (concept 13, "Richtig stehen und weiter treffen"): every action the game runs passes here - RSR's press, the
+		// A786 (concept 03, "Richtig stehen und weiter treffen"): every action the game runs passes here - RSR's press, the
 		// game's queue and the player's own press - so a gaze due gets a safe facing instead of the game's turn at the target.
 		uint? facing = null;
 		var refused = false;
@@ -139,7 +139,7 @@ public sealed unsafe partial class ActionManagerEx : IDisposable
 			HookFault.Report("ActionManagerEx.UseActionLocation: gaze facing", ex);
 		}
 
-		// A809 (concept 13, "Abweisen ohne sichere Richtung"): no safe facing within the action's cone for a gaze it would
+		// A809 (concept 03, "Abweisen ohne sichere Richtung"): no safe facing within the action's cone for a gaze it would
 		// still face when it lands - the action does not go (BossModReborn passes this hook and holds through its AI).
 		if (refused)
 		{

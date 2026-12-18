@@ -3,7 +3,7 @@ using ECommons.GameHelpers;
 namespace RotationSolver.Engine.Helpers;
 
 /// <summary>
-/// Concept 13, "Blickrichtung halten vor einem Zwangsmarsch" (A1007): a march order (Forward March, About Face, Left Face,
+/// Concept 03, "Blickrichtung halten vor einem Zwangsmarsch" (A1007): a march order (Forward March, About Face, Left Face,
 /// Right Face) moves the player relative to the facing when it runs out, Lauda's Unseen Force throws along it, and during
 /// Forced March the facing is the march. An action that turns to its target or moves to it sets that facing at the press,
 /// so close before the expiry, and during the march, such an action takes no target. RSR does not turn: the facing stays

@@ -57,7 +57,7 @@ public sealed unsafe partial class AnimationLockTweak
 
 	/// <summary>
 	/// The longest delay to the server's answer measured in this zone, in seconds; 0 before the first. The lead with which
-	/// RSR turns away from a gaze (concept 13, "Zeitraum und Wegdrehen", A774).
+	/// RSR turns away from a gaze (concept 03, "Zeitraum und Wegdrehen", A774).
 	/// </summary>
 	internal float DelayMost => _delayCount > 0 ? _delayMost : 0f;
 

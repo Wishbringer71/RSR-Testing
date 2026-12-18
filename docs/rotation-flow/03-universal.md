@@ -410,12 +410,15 @@ zwei Arten, und RSR behandelt sie getrennt (A338):
   Buyer's Remorse): kein Druck und Abbruch erst, wenn der Status in weniger als 3 s endet
   (`NoCastingStatusHelper.ResolveWindow`, Upstream); ein Status ohne Restzeit zählt als endlos und sperrt so nie. Die
   Wirktexte (xivapi v2, 16.12.2026) teilen die Art in drei Fälle, die die Sperre verschieden schützt: (a) Strafe für
-  Handeln oder Bewegen beim Ablauf – Acceleration Bomb („Any movement when effect wears off will result in
-  detonation“) und Extreme Caution (1132, 1269: „A penalty will be assessed for any action, auto-attack, or movement
-  taken after status ends“, also nach dem Ende, nicht davor); (b) Wirkung in Blickrichtung beim Ablauf – Glossomorph
-  (3314), Flesh Forward und Back (4747, 4748, Rückstoß) und Directed Grotesquerie (4751, „will spray in the indicated
-  direction“): Hier schützt die Sperre, weil eine Aktion die Figur zu ihrem Ziel dreht; (c) Buyer's Remorse (4342):
-  Der Wirktext nennt keine Wirkung, sie ist unbelegt.
+  Handeln oder Bewegen beim Ablauf – Acceleration Bomb („Any movement when effect wears off will result in detonation“)
+  und Extreme Caution (1132, 1269:
+  „A penalty will be assessed for any action, auto-attack, or movement taken after status ends“, also nach dem Ende,
+  nicht davor); (b) Wirkung in Blickrichtung beim Ablauf – Glossomorph (3314), Flesh Forward und Back (4747, 4748,
+  Rückstoß) und Directed Grotesquerie (4751, „will spray in the indicated direction“): Hier schützt die Sperre, weil
+  eine Aktion die Figur zu ihrem Ziel dreht; Marschbefehle, die ebenso beim Ablauf in Blickrichtung wirken, hält
+  „Blickrichtung halten vor einem Zwangsmarsch“ anders (TODO,
+  „Blickrichtung beim Ablauf: No-Casting-Fall (b) und Zwangsmarsch-Halten abgleichen“); (c) Buyer's Remorse (4342): Der
+  Wirktext nennt keine Wirkung, sie ist unbelegt.
 - Auto-Angriffe ruhen, solange irgendein gelisteter Status liegt. Daneben sperren eigene Wege den Druck für die ganze
   Dauer: Motion Tracker und BossModReborns Sondermodus Pyretic.
 
@@ -4571,7 +4574,7 @@ Strecke und die Ladezeit (beim Taurus rund 8 s abseits) und nur, solange der Zä
   Bedingung, deaktiviert RSR sie wieder; du bleibst stehen, wo du bist.
 - *Zauber:* Bewegt BossMod dich, beginnt RSR keinen Zauber (`Movement.IsMoving`, `CastStartBlockedNow`). Ein laufender
   Zauber hält BossMods Weg zur Zielzone an, bis er endet (Zielzonen liest die Wegsuche nicht während eines Zaubers).
-- *Blicke:* Die Bewegung wartet nicht auf einen anstehenden Blick. Gehen dreht die Figur (Konzept 13, B6), und ein Blick,
+- *Blicke:* Die Bewegung wartet nicht auf einen anstehenden Blick. Gehen dreht die Figur („Anforderungen und tragende Annahmen (Blickwache)“, B6), und ein Blick,
   auf den du zuläufst, trifft dich. Von Hand fällt derselbe Preis in dasselbe Fenster, nur wählt er dort den Augenblick
   des Schritts selbst. Beim Taurus legt der Blick des Ahriman ein weiteres Verhängnis; ob es den laufenden Zähler
   verkürzt und wie lange es läuft, ist unbelegt. Die Positional-Bewegung
@@ -4648,6 +4651,754 @@ Werkzeugquelle, der Weg am Quelltext geprüft (A990); Laufzeit unbelegt, auch f�
 zeigt sie gehen) – geprüft durch „cleansed“ in der nächsten Spur mit Verhängnis. Die Kacheln brauchen vier Schritte zu
 je 2 s Stehen (Kommentar im Modul) – unbelegt am Spiel.
 *Vorhersage:* `predictions/2026-11-29.json`, „death-counter-move-line-form“ und „death-counter-move-outcome“.
+
+## Blickangriffe: nicht in einen Blick drehen
+
+**Nicht in einen Blick drehen** (A770, alle Jobs; seine Vorgabe, 13.11.2026: „Die Rsr Funktion soll wirken, wenn bmr
+nicht aktiv ist oder selbst Fehlern bei der Beachtung hat“). Solange ein Gegner einen Blick wirkt, der den Spieler
+erreicht, wählt eine Aktion, die zum Ziel dreht (`NeedToFaceTarget`, Reichweite nicht 0), kein Ziel, zu dem sich der
+Spieler in den Blick drehen müsste. Nahkampfaktionen tragen im Blatt die Reichweite −1 (True Thrust, Heavy Swing, Fast
+Blade, Bootshine und weitere, xivapi 14.11.2026); 0 heißt „um sich selbst“. Grund (Fall A789): Mit „über 0“ fiel jede
+Nahkampf-Waffenfertigkeit aus der Regel: keine Sperre, kein Ersatz der Drehung beim Auslösen. Ein Nahkämpfer auf Angra
+Mainyu wurde von jedem GCD zurück ins Auge gedreht. BossModReborn nimmt nur 0 aus (`GetSpellOrientation`). Die Regel
+liest BossModReborn zur Laufzeit nicht. Sie wirkt mit ihm, ohne ihn und dort, wo er einen Blick nicht kennt; die Liste
+aus seinen Modulen ist nur eine Datenquelle neben Blatt und Name. Pilgers Pfad, 12.11.2026: Für die gerufenen Gegner hat
+BossModReborn kein Modul. Der einzige Blick war „Tödlicher Blick“ des Gerufenen Destrudo (#44355, 9 Wirken, Kennzeichen
+25). Er traf zweimal einen Spieler mit Verhängnis und blieb 14-mal ohne Wirkung. „Starren“ (#44354), „Honigsüße
+Front/Linke/Rechte“ (#44356 bis #44358, Kegel 30 Yalm) und „Vielsagender Glanz“ (#44783, Kreis 6 Yalm) sind Flächen mit
+Omen, keine Blicke (A773).
+- *Was ein Blick ist:* eine Aktion mit dem Blick-Kennzeichen des Blatts (`VFX` 25, wie BossMod), eine Aktion, die
+  BossModReborns Kampfmodule als Blick führen (A772, „Blicke ohne Kennzeichen, aus BossModReborns Modulen“), oder eine
+  gegnerische Aktion ohne eigene Wirkmarke (`VFX` 0) mit demselben Namen wie eine dieser beiden. Eine gleichnamige
+  Aktion mit einer anderen eigenen Wirkmarke ist kein Blick (A846): Am Blatt gezählt (xivapi v2, 17.12.2026): 230
+  Aktionen tragen das Kennzeichen, keine davon eine Spieleraktion, unter 93 Namen. 100 gegnerische Aktionen heißen wie
+  eine davon und tragen es nicht: 55 mit einer anderen eigenen Marke, alle mit Wirkzeit, und 45 ohne Marke, 22 davon mit
+  Wirkzeit. Die 55 sind keine Blicke; BossModReborns Liste führt 3 von ihnen als Blick. Beide BossMod-Fassungen führen
+  die geprüften als Fläche oder Raidwide: Tödlicher Strahl des Taurus (#48143, `RaidwideCast` „Raidwide + Doom“ in
+  BossModReborn 8d5ff8e21 und BossMod 9c9e68b3), Mortal Ray in Qarn (#42229, Kreis mit 50 y; BossModReborn 7a157cc führt
+  danach jeden Getroffenen mit Verhängnis zur leuchtenden Plattform, `MortalRay`, und als Unterbrechungshinweis), Hex
+  Eye bei Cerberus (#1914, Kreis), Shifting Light (#9818, Raidwide). Über den Namen hielt RSR beim Taurus Aktionen
+  zurück und drehte ihn weg; der Strahl traf ihn trotzdem mit Verhängnis, wie jeden (sein Upload vom 16.11.2026, Brett
+  2). Die 45 ohne Marke bleiben Blicke, darunter die Helferfassungen von „Mortal Gaze“, „Hex Eye“, „Petrifaction“ und
+  „Evil Eye“. Die Namen liest RSR einmal im Hintergrund, am englischen Blatt; bis dahin zählt das Kennzeichen. Scheitert
+  das Lesen, versucht RSR es nach dem nächsten Gebietswechsel erneut, statt die Sitzung ohne Namen zu bleiben. Was
+  BossModReborn nur in selbst gebauten Blicken führt, zählt nicht; Status, Kopfmarker und umgekehrte Namen ergänzen die
+  Quellen (A776, „Umkehrung und Auge zur Laufzeit“).
+- *In den Blick drehen:* Mit „Auto face target“ dreht das Spiel die Figur beim Auslösen genau aufs Ziel. Liegt das Auge
+  dann innerhalb von 45°, blickt die Figur es an. Mit „Turn away from gaze attacks“ ersetzt RSR dieses Drehen im Vorlauf
+  durch eine sichere Richtung im Kegel der Aktion („Richtig stehen und weiter treffen“, A778). Das Auge eines Wirkens
+  liegt bei einem Bodenziel an dessen Ort, sonst beim Wirkenden (A776, A786). Die 45° sind BossMods halbe Breite einer
+  verbotenen Richtung (`AIHintsBuilder`, `ForbiddenDirections`; Werkzeugquelle). Das Spiel nennt keinen Winkel.
+- *Zeitraum und Wegdrehen* (A774, seine Frage vom 13.11.2026 nach anderen Plugins, die wegdrehen): RSR dreht die Figur
+  selbst weg und hält Aktionen nur im letzten Stück zurück.
+  - *Vorlauf L:* die größte Verzögerung bis zur Antwort des Servers im Gebiet plus ein Bild (gemessen von der
+    Animationssperre, A753). Bis L vor dem Blick handelt RSR wie sonst, auch auf den Wirkenden. Ab L vor dem Blick nimmt
+    eine Aktion, die dreht, kein Ziel mehr in Richtung des Blicks (eine Aktion zählt mit ihrer Sperre, A809). Zeigt die
+    Figur hinein, dreht RSR sie wie unter „Wegdrehen im Vorlauf“: zuerst innerhalb des Kegels um das Ziel, erst wenn
+    dort nichts sicher ist, in die Mitte der breitesten sicheren Lücke.
+  - *Zauber mit Wirkzeit:* Während des Wirkens schaut die Figur zum Ziel. Ein Zauber beginnt nur, wenn innerhalb von 75°
+    um sein Ziel bis zu seinem Ende plus Vorlauf eine sichere Richtung bleibt („Sperre“ unter
+    „Richtig stehen und weiter treffen“); in diese dreht RSR ihn im Vorlauf.
+  - *Ohne Messung:* Solange im Gebiet keine Antwort gemessen ist, gilt das ganze Wirken als Zeitraum. Ebenso, wenn er
+    „Turn away from gaze attacks“ abschaltet. Dann dreht RSR weder im Vorlauf noch beim Auslösen, und eine frühe Aktion
+    ließe ihn am Ende noch hinsehen.
+  - *Ende des Blicks:* Der Server löst ein Wirken etwa 0,3 s nach dem Ende des Balkens auf. Gemessen an seinen
+    Mitschnitten vom 11. bis 13.11.2026, 6863 gegnerische Wirken: Das Effekt-Paket kam in 99 % der Fälle 0,26 bis 0,30 s
+    nach dem Balkenende, in Ausreißern bis 1,6 s (A786; BossModReborn führt dafür `NPCFinishDelay = 0.3f`). Ein Blick
+    bleibt deshalb über den Balken hinaus fällig (A786); mit dem Balken verschwunden, gäbe er in diesen 0,3 s eine
+    Aktion auf das Auge wieder frei. Er bleibt fällig, bis sein Effekt-Paket kommt: vom selben Wirkenden mit derselben
+    Aktion. Kommt keines, endet er mit der größten im Gebiet gemessenen Verzögerung vom Balkenende bis zum Effekt plus
+    Vorlauf. Ein abgebrochenes Wirken endet sofort. Das erkennt RSR am Rest des Balkens bei der letzten Berechnung: mehr
+    als der Vorlauf plus der gemessene Abstand zwischen zwei Berechnungen.
+  - *Drehen:* über die Spielfunktion, die eine Aktion zum Ziel dreht (`ActionManager.AutoFaceTargetPosition`), mit der
+    Spieloption „Auto face target“ für diesen Aufruf eingeschaltet und danach zurückgesetzt, wie BossModReborn
+    (`ActionManagerEx.FaceDirection`). BossModReborn setzt dazu `DesiredRotation` einer laufenden Drehung, sonst drehe
+    das Spiel die Figur im nächsten Bild zurück. Das Feld führt FFXIVClientStructs nicht, BossModReborn schreibt es über
+    eigene Offsets. RSR schreibt dort nicht: Verschiebt ein Patch das Feld, überschriebe RSR fremden Speicher. RSR misst
+    stattdessen im nächsten Bild, ob die Richtung noch steht, und schreibt sonst „gaze: turn undone …“. Es dreht in
+    jedem Bild neu, solange der Blick fällig ist. Wird eine Drehung im nächsten Bild zurückgenommen, ohne dass RSR
+    selbst gedreht hat, hält es für diesen Blick bis zu seinem Paket jede Aktion mit Richtung zurück (Gegenthese 2 unter
+    „Zeitraum und Wegdrehen“). Ein Wirken im Gang bricht dabei womöglich ab. Gewogen gegen Versteinerung oder Verhängnis
+    ist das der kleinere Preis. Gedreht wird nur im Kampf mit eingeschaltetem RSR. Die Position ändert sich nicht; das
+    ist keine Bewegung im Sinn seiner Vorgabe.
+  - *Erhebung fremder Werkzeuge (13.11.2026):*
+    - BossModReborn 8ad17f97f (`SmartRotationTweak`) und BossMod (Original) 6a8f5f304: wie unter *Was BossModReborn tut*
+      („Richtig stehen und weiter treffen“), mit festen 0,5 s Vorlauf.
+    - „Don't Look Back“ (Atomoxide 1.1.0.0, nur gebaut, kein Quelltext; gelesen aus den Metadaten): Es dreht die Figur
+      nach jeder eigenen Aktion auf die Kamerarichtung zurück (`GameObject.SetRotation`, Kamera-Matrix) und kennt keine
+      Blicke. Man schaltet es von Hand ein. Verworfen als Vorbild: Es dreht auch ohne Blick und richtet sich nach der
+      Kamera, nicht nach den Wirkenden.
+  - *Optionen:* (0) Das ganze Wirken zurückhalten: RSR hält Aktionen auf den Wirkenden das ganze Wirken zurück, bei
+    Beatrice bis 8 s, also gut drei GCDs. (1) Wie BossModReborn mit festen 0,5 s. (2) Vorlauf aus der Messung, Drehen
+    wie unter „Wegdrehen im Vorlauf“. *Gewählt:* (2). Es spart gegen (0) fast den ganzen Ausfall, braucht keinen festen
+    Wert und dreht bei einer Verbindung mit großer Verzögerung früher.
+  - *Gegenthese 1 (Option falsch, der Server sieht die Drehung zu spät):* L ist die größte gemessene Verzögerung bis zur
+    Antwort, also Hin- und Rückweg. Die Drehung braucht nur den Hinweg. Der Client sieht das Balkenende aber selbst erst
+    nach einem Rückweg. Den Rest deckt, dass der Blick bis zu seinem Effekt-Paket fällig bleibt („Ende des Blicks“). Mit
+    Schwankungen größer als alles Gemessene bleibt ein Rest. Den hält die Zeile „gaze: …“ fest, und ein Treffer zeigt
+    sich im Effekt-Paket („Im Spiel auswerten und lernen“).
+  - *Gegenthese 2 (Doppel mit BossModReborn):* Beide drehen nur, solange die Richtung unsicher ist. Das hält nur, wo
+    beide dieselben Augen kennen. BossModReborns Automatik setzt das Auge ans Ziel des Wirkens, seine Module an den Ort;
+    RSR lässt dessen selbst gebaute Blicke aus. Hält jeder die Richtung des anderen für unsicher, drehen beide
+    abwechselnd. Das misst RSR: Steht die Richtung im nächsten Bild nicht mehr, ohne dass RSR selbst gedreht hat,
+    schreibt es „gaze: turn undone …“ und hält für diesen Blick bis zu seinem Paket jede Aktion mit Richtung zurück,
+    damit keine weitere Drehung beginnt (A789); bei Marker, Status und Mitglied, die kein eigenes Paket haben, bis der
+    Blick verschwindet, nicht bis zum Kampfende: Sonst hielt ein wiederkehrender Status danach jede Aktion mit Richtung
+    zurück, auch eine sichere (B2).
+  - *Gegenthese 3 (ausgeliefert, und nichts ändert sich):* mit abgeschalteter Option oder ohne Messung; dann gilt *Ohne
+    Messung*.
+  - *Lauf im Vorlauf:* Läuft er im Vorlauf, dreht das Spiel die Figur in die Laufrichtung, Bild für Bild. Läuft er vom
+    Wirkenden weg, ist die Richtung sicher, und RSR tut nichts – es sei denn, kurz zuvor ging eine Aktion zum Auge (
+    „Richtung einer Aktion“). Läuft er auf ihn zu, dreht RSR ihn jedes Bild weg, und das Spiel dreht ihn mit dem
+    nächsten Schritt zurück. RSR greift nicht in die Bewegung ein; BossModReborn tut es (`PlayerMove`). Das wäre
+    Bewegung im Sinn seiner Vorgabe. Der Preis ist ein Flackern der Figur für den Vorlauf L und die Zeit bis zum Paket
+    des Blicks (meist 0,3 s, „Ende des Blicks“). Ein Blick, auf den er zuläuft, trifft ihn, wie ohne RSR.
+  - *Lücke ohne Breite:* Berühren sich zwei gesperrte Bögen, liegt die Mitte der Lücke auf einer Grenze und sieht noch
+    hinein. RSR prüft jede Mitte gegen alle Blicke, bevor es dreht; gibt es keine, dreht es nicht.
+  - *Abstand zur Grenze* (A789): Gemessen an #3499 und #44355 (sechs Wirken, Pakete mit 24 Zielen): getroffen bis 44°
+    Abweichung, verschont ab 45°. Die 45° stimmen also. Ausgenommen sind zwei Getroffene bei 85° und 179° im Wirken vom
+    11.11.2026, 18:12:49, darunter er selbst; beide erklärt die „Richtung einer Aktion“.
+  - *Richtung einer Aktion* (A791; gemessen am 11.11.2026, 18:12:49, #3499): Eine eigene Sofortaktion zum Auge kam 0,19
+    s vor dem Balkenende an (Richtung im Paket −1,72 rad, Auge bei −1,77 rad). Danach lief er 3,3 Yalm in 0,45 s nach
+    Osten, stand beim Paket des Blicks 179° vom Auge weg und bekam trotzdem Verhängnis. Gegenprobe am 13.11.2026,
+    18:27:01: dieselbe Lage mit 0,24 s vor dem Balkenende, verschont. *Schluss aus zwei Fällen:* Der Server hält die
+    Richtung einer Aktion noch eine Weile nach ihr, und eine spätere Drehung des Clients zählt dann nicht. Deshalb wählt
+    RSR beim Auslösen die sichere Richtung schon für Blicke, die innerhalb von Vorlauf plus Sperre dieser Aktion landen.
+    Das kostet nichts, solange das Ziel im Kegel bleibt. Ebenso weit reicht die Sperre
+    („Ein Zeitraum für Sperre, Richtung und Lernen: Vorlauf plus Sperre der Aktion“). Die Zeile „gaze: landed …“ nennt,
+    wie lange vor dem Paket RSR zuletzt eine Aktion mit Richtung auslöste; daran entscheidet seine nächste Aufnahme.
+    Jeder gesperrte Bogen wird um den Winkel verbreitert, den die Bewegung von Spieler und Auge bis zur Auflösung
+    erzeugt: Geschwindigkeit beider aus den letzten Bildern, mal Vorlauf plus gemessener Verzögerung bis zum Paket, im
+    Verhältnis zum Abstand. Im Stand ist das 0. Grund (Fall A789): Ohne diesen Zuschlag lag die gewählte Richtung im
+    Nahkampf womöglich 2,5° vor der Grenze, und 0,2 Yalm Bewegung des Bosses verschoben das um mehrere Grad.
+  - *Welche Lücke:* Ohne Ziel im Kegel dreht RSR in die Mitte der breitesten Lücke, wie BossModReborn, nicht der
+    nächsten. Grund: Die Mitte der breitesten hält den größten Abstand zu jedem Blick, wenn der Kegel des Servers
+    breiter ist als 45° oder ein Auge sich bewegt. Die nächste Lücke, um wenig zu drehen, bringt ohne Ziel nichts
+    (A786).
+- *Richtig stehen und weiter treffen* (A777, A778; seine Vorgabe vom 14.11.2026:
+  „wenn man bereits richtig rum steht, den Gegner trifft, braucht nicht gedreht werden und der Kampf angehalten“; sein
+  Hinweis dazu:
+  „Spieler selbst kennen ja die Kämpfe auch und können sich selbst ja so positionieren, dass sie bedenkenlos weiter
+  kämpfen können“). Einordnung: Vorgabe und Hinweis.
+  - *Spielmechanik (BossModReborn `ActionManagerEx`, empirisch, Werkzeugquelle):*
+    - Eine Aktion mit Richtung geht nur, wenn ihr Ziel innerhalb von 45° vor der Figur liegt.
+    - Ein Zauber bricht erst ab, wenn sein Ziel zu Beginn des Slidecast-Fensters mehr als 75° seitlich liegt.
+      BossModReborn prüft dafür `CurrentCastTime + 0.5 < TotalCastTime`. RSR nimmt die Antwort des Spiels
+      (`CastInfo.ResponseSourceSequence`, wie `MovementLock`), ab der die Richtung nicht mehr zähle. *Unbelegt:* was das
+      Feld genau bedeutet. Irrt RSR hier, dreht es einen Zauber außerhalb der 75° und bricht ihn ab. Das kostet Schaden,
+      kein Leben.
+    - Mit der Spieloption „Auto face target“ dreht das Spiel die Figur beim Auslösen genau aufs Ziel.
+  - *Was BossModReborn tut* (`SmartRotationTweak` mit „Smart character orientation“ und „Automatically avoid gazes“, ab
+    Werk an; 8ad17f97f und 35a908ad7, Werkzeugquelle): Es erkennt einen Blick am Kennzeichen des Blatts (`VFX` 25, auch
+    ohne Modul, `AIHintsBuilder`) und an seinen Kampfmodulen. Ab 0,5 s vor dem Blick dreht es die Figur in die breiteste
+    sichere Lücke nahe der Zielrichtung. Beim Auslösen einer Aktion aus seiner eigenen Warteschlange schaltet es
+    „Auto face target“ ab und dreht nur, wenn das Ziel nicht im Kegel vor der Figur liegt oder die Richtung in einen
+    Blick sieht; dann in das breiteste sichere Stück innerhalb des Kegels um das Ziel, 45° beim Auslösen, 75° während
+    eines Zaubers. Gibt es dort keines, hält es die Aktion zurück. Eine Aktion aus der Warteschlange des Spiels – jede
+    von RSR und jede von Hand – lässt sein Hook durch: Sie läuft in `_updateHook.Original` mit „Auto face target“, wie
+    der Spieler die Option gesetzt hat, und dreht genau aufs Ziel (`UpdateDetour`). RSR sperrt es dann nur Zauber
+    („BossModReborns Halt“).
+  - *Befunde an RSR:*
+    - A770–A776: RSR ließ das Spiel genau aufs Ziel drehen. Deshalb sperrte es jedes Ziel, in dessen genauer Richtung
+      ein Auge lag, auch wenn eine Richtung innerhalb von 45° um das Ziel sicher war. Wer sich so stellte, dass das Ziel
+      vorn und das Auge seitlich liegt, wurde trotzdem angehalten oder vom Spiel ins Auge gedreht. Ein Beispiel sind die
+      Ahriman-Ebenbilder am Rand des zweiten Crucible-Bretts.
+    - A774: Im Vorlauf drehte RSR in die Mitte der nächsten Lücke, bis zu 180°, also oft weg vom Ziel.
+  - *Regel (A777, A778):*
+    - *Beim Auslösen* einer Aktion mit Richtung, während ein Blick im Vorlauf liegt (`GazeWatch.PrepareFacing`):
+      - Liegt das Ziel im 45°-Kegel vor der Figur und sieht sie in keinen Blick, bleibt die Richtung.
+      - Sonst dreht RSR in die Mitte des breitesten sicheren Stücks innerhalb von 45° um das Ziel.
+      - Gibt es dort keines und landet ein Blick innerhalb von Vorlauf plus Sperre der Aktion, weist RSR sie ab
+        („Abweisen ohne sichere Richtung“). Sonst dreht RSR nicht; liegt das Ziel außerhalb des Kegels, lehnt das Spiel
+        die Aktion ab.
+      - In allen Fällen ist „Auto face target“ für diesen Aufruf aus und danach wieder wie zuvor.
+    - *Wo das wirkt:* im Aufruf, mit dem das Spiel eine Aktion ausführt (`UseActionLocation`, RSRs `ActionManagerEx`).
+      Dort kommt jede Aktion durch: die RSR drückt, die das Spiel aus seiner Warteschlange nachholt, und die der Spieler
+      selbst drückt, solange RSR an ist und gekämpft wird, nicht nur RSRs eigener Druck (`BaseAction.Use`; A786): RSR
+      drückt einen GCD, solange der Recast noch läuft. Das Spiel legt ihn dann in seine Warteschlange und führt ihn bis
+      zu einer Animationssperre später aus, mit „Auto face target“, wie der Spieler die Option gesetzt hat. Dann dreht
+      es genau aufs Ziel; liegt ein Auge 30° daneben, sieht die Figur hinein.
+    - *Sperre:* Eine Aktion wartet nur, wenn es innerhalb von 45° um ihr Ziel keine sichere Richtung gibt. Für einen
+      Zauber gilt zusätzlich: innerhalb von 75° bis zu seinem Ende plus Vorlauf. Das trifft vor allem den Wirkenden
+      selbst, wenn sein Auge bei ihm liegt: Dort trennt keine Richtung Treffen und Blick. Gezählt wird ab dem Zeitpunkt,
+      an dem das Spiel die Aktion ausführt: jetzt plus der Rest der Animationssperre, bei einem GCD auch der Rest des
+      GCD. Bei einer Aktion, die den Spieler zu einem Gegner bewegt (`AffectsPosition`: Sprung, Ansturm), zählt die
+      genaue Richtung zum Ziel, ohne Kegel, vom Druck bis zur Landung (ihre gemessene Sperre) plus Vorlauf: Bis zur
+      Landung kann RSR die Figur nicht drehen (BossModReborn:
+      „movement abilities … can take multiple frames until they allow changing facing“). Das gilt auch ohne
+      `NeedToFaceTarget` (Thunderclap #25762, Slither #34646). *Schluss, unbelegt:* Während des Ansturms blickt die
+      Figur in Laufrichtung, also zum Ziel; der 75°-Kegel eines Zaubers, als könne RSR während der Aktion wegdrehen,
+      gilt hier nicht (A789).
+    - *Wegdrehen im Vorlauf:*
+      - Läuft ein eigener Zauber, den das Spiel noch nicht hat, dreht RSR innerhalb von 75° um dessen Ziel.
+      - Sonst dreht es innerhalb von 45° um das aktuelle Ziel des Spielers, damit der Kampf weiterläuft.
+      - Erst wenn dort nichts sicher ist, dreht es in die breiteste Lücke. Sicherheit geht vor dem Treffer.
+    - Ohne „Turn away from gaze attacks“ oder ohne Messung gilt *Ohne Messung* unter „Zeitraum und Wegdrehen“.
+  - *Optionen:*
+    - (0) Nichts ändern: Das Spiel dreht beim Auslösen genau aufs Ziel, und RSR sperrt jedes Ziel, in dessen genauer
+      Richtung ein Auge liegt (*Befunde an RSR*). Im Kampf: Wer richtig steht, wird angehalten oder ins Auge gedreht.
+    - (1) Wie BossModReborn, mit festen 0,5 s Vorlauf: Bei einer Verbindung, deren Antwort länger braucht, sieht der
+      Server die Drehung zu spät; der Wert stünde ohne Beleg.
+    - (2) Die Regel dieses Punkts mit dem gemessenen Vorlauf: Wer richtig steht, kämpft weiter; der Preis steht unter
+      *Preis*.
+    - *Gewählt:* (2). Nur sie erfüllt seine Vorgabe, ohne festen Wert.
+  - *Im Kampf:*
+    - *Crucible, zweites Brett:* Die Ebenbilder blicken von West und Ost, der Taurus steht nördlich. RSR greift den
+      Taurus ohne Pause an, denn er liegt im Kegel und kein Auge davor. Das Spiel allein dreht bei jedem Druck genau zum
+      Taurus; gesperrt würde nur, wenn ein Ebenbild in dieser genauen Richtung stünde.
+    - *Ein Auge 30° neben dem Ziel:* Statt jede Sofortaktion auf das Ziel warten zu lassen, dreht RSR 30° zur anderen
+      Seite: Das Ziel liegt im Kegel, das Auge 60° seitlich.
+    - *Angra Mainyu, Zauber von 2,5 s, Blick nach 1,5 s:* Der Zauber beginnt; kurz vor dem Blick dreht RSR 60° weg. Er
+      trifft, der Blick nicht.
+    - *Sofortaktion auf den Wirkenden selbst, Auge bei ihm:* Sie wartet ab Vorlauf plus ihrer Sperre vor dem Blick bis
+      zu dessen Paket.
+  - *Gegenthese 1 (kein Defekt, er stellt sich selbst):* Gerade dann drehte das Spiel ihn beim nächsten Druck genau aufs
+    Ziel. Nur RSR kann das beim Auslösen verhindern, und BossModReborn tut es nur für Aktionen aus seiner eigenen
+    Warteschlange.
+  - *Gegenthese 2 (die 45° oder 75° gelten nicht):* Beide Werte sind empirisch. Ist der Aktionskegel enger, lehnt das
+    Spiel den Druck ab, und RSR versucht es im nächsten Bild; die Richtung ist sicher. Ist der Blickkegel des Servers
+    breiter als 45°, liegt die gewählte Richtung womöglich darin, am ehesten bei einem schmalen Stück: Auge 5° neben dem
+    Ziel, Richtung 42,5° auf der anderen Seite, Abstand zur Grenze 2,5°. Gemessen ist die Grenze bei 45°
+    („Abstand zur Grenze“); den Abstand für Bewegung rechnet RSR selbst. RSR hält 1° Abstand zur Grenze
+    („Rand der Messung“); einen größeren festen Abstand wie BossModReborns 5° (`_minWindow`) setzt es nicht: Er stünde
+    ohne Beleg.
+  - *Gegenthese 3 (ausgeliefert, und nichts ändert sich):* Ist RSR aus oder außerhalb des Kampfes, dreht das Spiel ihn
+    beim eigenen Druck wie immer. Im Kampf mit RSR an fängt RSR auch seine eigenen Drücke ab (A786).
+  - *Preis:* Während eines Vorlaufs schaut die Figur bis zu 45° neben das Ziel. Bei Angriffen von hinten oder der Seite
+    zählt der Standort, nicht die Blickrichtung; Positionals ändern sich nicht.
+- *Im Spiel auswerten und lernen* (A783; seine Vorgabe vom 14.11.2026:
+  „bei testumsetzung darf bloß nicht der supergau entstehen, dass durch die neue regel sofort und immer bis zum fix
+  gestorben wird … ingame auswertung und ingame daraus lernen“; dazu: „ziel ist es doch erst einmal ein tragfähiges
+  theoretisches konzept zu haben. dass wird dann entweder durch interne tests untermauert, oder durch externe logs
+  widerlegt oder auch untermauert“). Einordnung: Vorgabe.
+  - *Was zählt als Eingriff:* jede Handlung RSRs wegen des Blicks: im Vorlauf gedreht (`TurnAway`, `PrepareFacing`),
+    beim Auslösen eine Richtung gewählt, behalten oder die Aktion abgewiesen, oder ein Ziel aus der Wahl genommen
+    („Anmelden“ unter „Lernen und gestufter Rückfall“). Auch die reine Sperre zählt: Ohne sie bliebe ein Blick mit
+    falschem Sinn ungelernt, und RSR hielte bei jedem Wirken das Ziel zurück, das zum echten Auge dreht.
+  - *Woran RSR es erkennt* (A786, an seinem Mitschnitt vom 13.11.2026, Angra Mainyu): Der Server schickt zu jedem Wirken
+    ein Effekt-Paket an alle Ziele in Reichweite. Bei #3499 standen alle 24 Spieler darin. Wer getroffen wurde, trug den
+    Effekt „Status setzen“ (0x0E) mit Verhängnis (210), die übrigen „verfehlt“ (1). Das Paket entscheidet:
+    - *Wirken:* Das Paket kommt vom Wirkenden des Blicks mit dessen Aktion. Legt es dem Spieler einen schädlichen Status
+      auf (`StatusCategory` schädlich), ist es ein Fehlschlag; Schaden allein zählt nicht („Was als Fehlschlag zählt“).
+      Sonst ist der Blick vermieden, auch wenn der Spieler nicht im Paket steht.
+    - *Helferfassung:* Ein Paket mit dem Namen des Blicks, das dem Spieler einen schädlichen Status auflegt, gilt als
+      Fehlschlag desselben Blicks (#3499 zu #3281, die Strafaktion in Windurst).
+    - *Marker:* Als Auge gilt ein wirkender Gegner, dessen Wirken mit dem Marker endet: Der Rest des Balkens liegt
+      höchstens die gemessene Verzögerung bis zum Paket plus ein Bild (mit Messung: plus Vorlauf) unter dem Rest des
+      Markers. Ohne gemessene Verzögerung gilt jeder Wirkende. *Defekt* (TODO,
+      „Blickmarker ohne gemessene Verzögerung: jeder Wirkende gilt als Auge“): Dort trifft Gegenthese 2 unter
+      „Umkehrung und Auge zur Laufzeit“ zu – wirkt ein größerer Gegner etwas anderes, dreht RSR bei „Look“ vom echten
+      Auge weg. Konstruktion: ohne Messung zählt nur ein Wirken, dessen Blattdauer der Dauer aus dem Markerpfad gleicht
+      (#49121: 7,0 s zu „7s“), sonst gilt der Marker nicht als Blick; Preis der Konstruktion: Ein Marker mit anders
+      langem Wirken bleibt bis zur ersten Messung im Gebiet ohne Schutz, wie ohne die Regel. Einmal zugeordnete Augen
+      bleiben (A791): Im letzten Stück wirkt das echte Auge nicht mehr, und dann passte jeder Gegner, dessen Wirken
+      gerade endet, etwa ein Helfer mit einer Fläche. Neu zugeordnet wird nur, solange keines der bisherigen Augen wirkt
+      und der Marker noch nicht in diesem Stück ist. Die Zeile „gaze: marker …“ nennt die Augen. Grund (A789): Der
+      Balken eines Gegners ist 0,3 s kürzer als das Blatt (#3281 2,7 statt 3,0 s, #3499 4,2 statt 4,5 s); der Marker
+      sagt „7s“, das Wirken #49121 hat 7,0 s im Blatt, also 6,7 s Balken. Mit dem Vorlauf allein fand RSR bei guter
+      Verbindung kein Auge. Unter mehreren gilt der mit dem größten Trefferkreis. Der Marker bleibt fällig bis zu seiner
+      Dauer plus dieser Verzögerung; BossModReborn löst ihn bei 7,1 s auf (`A35ShinryuParadox`). Gibt es kein solches
+      Wirken, gilt der Marker nicht als Blick, und RSR tut nichts; der größte Wirkende, gleich was er wirkt, gilt nicht
+      (A786).
+    - *Marker, Status auf dem Spieler, Mitglied als Auge* (A791): Jedes Paket eines Gegners, das dem Spieler einen
+      schädlichen Status auflegt, ab der Frist des Blicks (ein Bild früher) bis zur größten gemessenen Verzögerung plus
+      Vorlauf danach, ist ein Fehlschlag („Urteil“ unter „Lernen und gestufter Rückfall“). Aufgelöst werden diese Blicke
+      von Helfern ohne Wirken: Nymeia über #31316 und #31317, Lapis Manalis über #31385 (BossModReborns Enums,
+      „Helper->self, no cast“); die Wirken in Windurst (#49121, #49161) sind laut BossModReborn nur Bild. Zählte nur das
+      Paket des Auges, gäbe es nie einen Fehlschlag, und RSR schriebe „avoided“ ohne Beleg (A791). Ohne schädlichen
+      Status schreibt es „avoided“ und vermerkt, dass kein Schaden zu sehen war. *Preis:* Eine gleichzeitige Fläche mit
+      schädlichem Status zählt als
+      Fehlschlag, und RSR dreht für diesen Blick nicht mehr.
+    - Automatische Angriffe (`ActionCategory` 1) zählen nie (A786): Sie gehören zu keinem Blick, und ein Tank steht im
+      Zeitraum eines Markers fast immer unter ihnen.
+    - *Frist ohne Paket:* Ein gewirkter Blick wartet auf sein Paket, bis der Kampf endet; erst dann schreibt RSR
+      „gaze: unknown …". Ein Blick aus Status, Marker oder Mitglied hat kein eigenes Paket: Er schließt nach der größten
+      im Gebiet gemessenen Verzögerung vom Balkenende bis zum Effekt-Paket plus Vorlauf. *Gemessen (14.11.2026, Brett 2,
+      A801):* Mit dieser Frist auch für gewirkte Blicke schrieb RSR beim Tödlichen Strahl des Taurus (#48143)
+      „unknown – its packet unseen" 0,15 s, bevor das Paket kam: Früh im Gebiet war die gemessene Verzögerung kürzer als
+      diese. Nach Vorlauf plus Antwortzeit als vermieden zu schließen, fiele vor das Paket („Ende des Blicks“).
+    - *Was als Fehlschlag zählt* (A801): ein schädlicher Status, den das Paket des Blicks auf dich legt. Ein Blick wirkt
+      durch seinen Status (Verhängnis, Versteinerung, Lähmung); Schaden trifft oft auch, wer wegsieht. *Gemessen
+      (14.11.2026):* Beide Tödlichen Strahlen trafen ihn abgewandt mit 1 % seiner LP und legten keinen Status. Zählte
+      jeder Schaden (A801), hätte RSR das Paket gesehen, hätte es einen Fehlschlag gelernt, und da auch die Abgewandten
+      Schaden nahmen, den Blick als widerlegt – RSR hätte dich bei ihm nicht mehr gedreht. *Preis:* Ein Blick, der nur
+      Schaden macht, wer hinsieht, lernt keinen Fehlschlag; RSR dreht für ihn weiter. Gilt ebenso für die Gegenprobe an
+      den anderen Getroffenen und für Blicke aus Status, Marker und Mitglied.
+  - *Folge eines Fehlschlags* (A789, A791): Das Paket, das ihn zeigt, sagt auch, ob RSRs Annahme über Auge und Richtung
+    stimmt. Gezählt werden die anderen Getroffenen: wie viele nach der Annahme ins Auge sahen, wie viele weg.
+    - *Widerlegt* (Getroffene sahen weg, keiner hin; A813): RSR greift bei diesem Blick gar nicht mehr ein, also das
+      Verhalten ohne die Regel. Grund: Ist das Auge oder die Richtung falsch, verhinderte die Sperre gerade die Aktion,
+      die den Spieler zum echten Auge dreht.
+    - *Bestätigt oder unbelegt* (sonst, auch ohne andere Getroffene): RSR dreht für diesen Blick nicht mehr und wählt
+      keine Richtung, hält aber Aktionen über das ganze Wirken zurück, die genau ins Auge drehen würden, wie A770. Die
+      Sperre dreht nicht selbst; sie nimmt nur Ziele aus der Wahl. Ohne andere Getroffene lässt RSR den Blick nicht ganz
+      los (A791): Allein oder zu viert in Pilgers Pfad (Pakete mit 2 bis 3 Zielen, gemessen am 12.11.2026) hätte ein
+      einziger Treffer sonst jeden weiteren Angriff auf Destrudo ins Auge gedreht.
+    - *Zweiter Treffer:* Trifft der Blick den Spieler, während nur noch die Sperre gilt, lässt RSR ihn ganz los. Das
+      deckt einen in Wahrheit umgekehrten Blick, bei dem die Sperre gerade die Ziele zum Auge hin ausnimmt. Was ein
+      falsches Modell so höchstens kostet, steht unter „Lernen und gestufter Rückfall“, *Grenze*.
+  - *Dauer:* bis RSR neu geladen wird, bei jedem Spielstart und mit jedem neuen Build; bei ihm je Build, weil er vor
+    jedem Spielen kompiliert. Der Schlüssel ist der Blick selbst: beim Wirken seine Zeile, bei Markern die Marker-Art,
+    bei Status die Status-Id (A809, „Lernen und gestufter Rückfall“), nicht je Gebietsbesuch (A789): Setzte jeder
+    Gebietswechsel das zurück, kostete ein falsches Modell mit jeder neuen Runde desselben Dungeons erneut einen Tod.
+    Die Zeile „gaze: hit despite …“ steht im `DefenseTrace.log` und nennt die Folge.
+  - *Messmittel für Richtung und Auge:* Zu jedem Paket eines Blicks schreibt RSR einmal, wie viele Spieler im Paket
+    getroffen wurden und wie viele davon nach RSRs Annahme zum Auge sahen, ebenso für die Verschonten
+    („gaze: landed …“). Widerspricht das der Annahme, etwa „getroffen, sah weg“, ist die Richtung oder der Ort des Auges
+    falsch. Das belegt seine nächste Aufnahme, ohne dass er stirbt. *Vorhersage* (A786): Bei Angra Mainyu, #3499, zeigt
+    die Zeile getroffene Spieler, die zum Auge sahen, und keine getroffenen, die wegsahen. Getroffene, die wegsahen,
+    widerlegen den Ort.
+  - *Gegenthese 1 (falscher Fehlschlag):* Eine gleichzeitige andere Wirkung mit demselben Namen, oder bei Marker, Status
+    und Mitglied ein anderer Treffer, kann als Fehlschlag zählen. *Preis:* RSR dreht bei diesem Blick bis zum nächsten
+    Laden nicht mehr und sperrt nur noch, das kostet Schaden. Ganz los lässt es ihn nur, wenn das Paket die Annahme
+    widerlegt oder der Blick ein zweites Mal trifft.
+  - *Gegenthese 2 (Fehlschlag, während RSR nur sperrte):* Dann sah der Spieler selbst hin, und RSR lernt einen
+    Fehlschlag, den es nicht verursacht hat. *Preis:* Sperre statt Drehung für diesen Blick, nach einem weiteren Treffer
+    nichts. Ohne dieses Lernen gäbe es für einen Blick mit falschem Sinn keine Grenze (Gegenthese unter
+    „Lernen und gestufter Rückfall“).
+  - *Gegenthese 3 (ausgeliefert, und nichts ändert sich):* Ein Status, den der Server ohne das Paket des Blicks setzt,
+    etwa über eine andersnamige Aktion, erkennt RSR nicht. Bei Angra Mainyu steht Verhängnis im Paket
+    („Lücke ohne BossModReborn ab 7.5.8.16“). Für andere Kämpfe entscheidet die Zeile „gaze: landed …“.
+- *Im Kampf:* Während der 4,5 s von #3499 kämpft RSR weiter, auch auf Angra Mainyu, bis Vorlauf plus Sperre einer Aktion
+  vor dem Blick. Ab dann bis zu seinem Paket drückt es nichts mehr auf ihn und nichts auf ein Ziel, für das im Kegel
+  keine sichere Richtung bleibt, und es dreht die Figur weg. Der Ausfall schrumpft so von zwei GCDs auf Vorlauf plus
+  Sperre einer Aktion und die Zeit bis zum Paket. Der Heiler heilt weiter, denn Heilungen drehen nicht. Ein Ziel in
+  einer anderen Richtung bleibt wählbar. Ohne Messung im Gebiet hält RSR das ganze Wirken zurück; dann setzen Nahkämpfer
+  ein bis zwei GCDs aus, wie es die Mechanik von Spielern verlangt.
+- *Mehrere Blicke zugleich* (sein Hinweis, 13.11.2026: auf dem zweiten Crucible-Brett
+  „von den Seiten Ringe … mehrere Punkte, von denen man sich wegdrehen muss“). Am Mitschnitt vom 11.11.2026 (15:42 und
+  15:58):
+  - Der Taurus ruft zwei Ahriman-Ebenbilder an die Ränder, bei x 502 und 538 (der Mittelpunkt liegt bei 520), also West
+    und Ost.
+  - Jedes wirkt „Tödlicher Blick“ selbst (#48152, ohne Fläche) und über einen Helfer an derselben Stelle (#48153, Kreis
+    50 Yalm), je 4,5 bis 5 s. Zwei solche Wellen folgen 4 s nacheinander.
+  - Keine der beiden Aktionen trägt das Blick-Kennzeichen; beide heißen wie #3281 und zählen deshalb als Blick.
+  - Jeder Wirkende sperrt ±45° um seine Richtung. Ein Ziel bleibt wählbar, solange innerhalb von 45° um es eine Richtung
+    außerhalb beider Bögen liegt („Richtig stehen und weiter treffen“); gesperrt ist nur ein Ziel, das auf 1° genau in
+    Richtung eines Ebenbilds liegt („Rand der Messung“). Steht der Spieler westlich der Mitte auf der Linie der
+    Ebenbilder, liegt der Taurus genau vor dem östlichen und bleibt gesperrt, bis beide Wellen gelandet sind. Einen Yalm
+    neben der Linie liegen Taurus und Auge 3,7° auseinander, und der Taurus ist frei. Sperren die Blicke jede Richtung,
+    drückt RSR keine Aktion, die dreht.
+  - BossModReborn führt #48153 im Modul (`TaurusPiece`, `CastGaze`, höchstens zwei).
+- *Blicke ohne Kennzeichen, aus BossModReborns Modulen* (A772; sein Hinweis, 13.11.2026:
+  „Einen ähnlichen Effekt hatte beatrice aus Troja“).
+  - Beatrice (Fell Court of Troia) wirkt „Tödliche Vorsehung“ über Helfer: #29821 (5 s, ein Blick) und #29828 (8 s, zwei
+    zugleich). Danach folgt Verhängnis #3364; Esuna wirkt hier (`CanDispel` true).
+  - Beide tragen nicht das Kennzeichen 25, sondern die Wirk-Effekte 295 und 319 (`z5d1_magannoganko`, nur dieser Kampf).
+    Das Blatt markiert Blicke also nicht einheitlich. Das Kennzeichen und der Name hätten beide übersehen.
+  - BossModReborn führt Blicke je Kampf in seinen Modulen (`Components.CastGaze`, `CastGazes`; BSD-3, Werkzeugquelle).
+    `gaze_actions.py` liest daraus nur die Ids und ob der Blick umgekehrt ist (`inverted`). Es schreibt sie nach
+    `GazeActions.g.cs` und prüft sie in der CI gegen das Aktionsblatt. Eigene Blickformen eines Moduls (`GenericGaze`)
+    bleiben außen vor; ihre Ids stehen nicht im Aufruf. Ausgenommen sind die Klassen unter *Unsicher*
+    („Umkehrung und Auge zur Laufzeit“).
+  - *Umgekehrter Blick:* Dort trifft, wer wegsieht. Für diese Ids gilt die Regel umgekehrt. Eine Aktion, die dreht,
+    nimmt ein Ziel nur, wenn innerhalb von 45° um das Ziel eine Richtung liegt, die das Auge innerhalb von 45° ansieht,
+    also ein Ziel bis knapp 90° neben der Richtung des Wirkenden. Die gleichnamige Erweiterung gilt nicht für umgekehrte
+    Blicke, weil ein Name dort zwei Bedeutungen haben kann.
+  - *Stand der Liste* (A1054): BossModReborn 078172423 (12.12.2026), 98 Blicke, 3 umgekehrte, 50 unsichere. Der
+    Generator läuft mit jeder Erfassung von BossModReborn in `source_versions.json`; `gaze_actions.py --check` weist in
+    der CI eine Liste aus einem anderen Stand ab. Grund: Die Liste blieb vom 13.11. bis 12.12. beim Stand 35a908ad7,
+    obwohl am 05.12. 30dea8fa2 als ausgewertet erfasst wurde. Dessen Module hätten netto 13 Blicke mehr geliefert.
+    Gegenüber 35a908ad7 führt 078172423 15 Blicke mehr, darunter #3499 (Angra Mainyu), `A22Forgall`, `Ex4RubyWeapon` und
+    #49434 (`KingAhrimanPiece`, Crucible). Einer fiel heraus: #7197 (`A36DiabolosHollow`), dessen Auge das Modul seitdem
+    selbst setzt (`GenericGaze`, unsicher). Im Kampf dreht RSR vor diesen 15 weg. Neu erkannt sind nur die, die weder
+    das Kennzeichen noch den Namen eines Blicks tragen; #3499 (Name) und #49434 (Kennzeichen 25, xivapi v2, 17.12.2026)
+    deckten beide schon.
+  - *Gegenthese (veraltet):* Ein neuer Kampf kommt erst mit dem nächsten Lauf des Generators. Bis dahin gelten das
+    Kennzeichen und der Name.
+- *Was ohne die Regel schützt:* BossModReborn, wie unter *Was BossModReborn tut* („Richtig stehen und weiter treffen“):
+  Es dreht vor einem Blick, den es kennt, lässt aber Aktionen von RSR und von Hand durch, und eine solche Aktion dreht
+  genau aufs Ziel. Upstreams Liste „Gaze/Stop“ führt fünf Aktionen (#3715, #3719 bis #3722) hinter
+  „Stop acting while an enemy casts a Gaze/Stop action (Experimental)“ (ab Werk aus) und sperrt nur Zauber
+  (`AutoStatus.NoCasting`); sie besteht neben der Regel fort.
+- *Lücke ohne BossModReborn ab 7.5.8.16* (sein Hinweis, 13.11.2026:
+  „In Welt der Dunkelheit besteht das Risiko Doom zu bekommen … bmr hat da anscheinend auch keinen Schutz“): Wer ohne
+  BossModReborn oder mit einer Fassung bis 7.5.8.15 spielt, ist ohne die Regel vor einem Blick ohne Kennzeichen nicht
+  geschützt. Belegt an seinem Mitschnitt vom 13.11.2026, 18:26 bis 18:28: Angra Mainyu wirkt „Tödlicher Blick“ zweimal
+  zugleich.
+  - #3281 dauert 3 s und trägt das Blick-Kennzeichen (`VFX` 25). Ein Helfer wirkt #3499, 4,5 s, ohne Kennzeichen.
+  - Verhängnis (#210, 10 s) kam beide Male 0,6 s nach #3499, zuerst auf 2, dann auf 9 Spieler.
+  - BossModReborns Modul `A31AngraMainyu` führt #3499 seit 7.5.8.16 (6489ec632) als `MortalGaze2` (`CastGaze`). Bis
+    7.5.8.15 kannte es nur #3281, seine Automatik erkannte #3499 nicht, und nach #3281 drehte BossModReborn nicht mehr
+    weg; eine Aktion auf den Boss drehte die Figur in den zweiten Blick.
+  - Verhängnis lässt sich hier nur auf einer leuchtenden Glyphe aufheben (consolegameswiki, „Doom (Status Effect)“),
+    also durch Bewegung, und Esuna wirkt nicht (`CanDispel` false). RSR bewegt selbst nicht; liefert BossMods Modul eine
+    Heilzone für Verhängnis, führt BossMod ihn über RSRs Voreinstellung dorthin
+    („Tödlicher Zähler: BossMod führt dich zur Heilung“). Den Blick selbst verhindert nur das Nicht-Hinsehen.
+- *Optionen:* (0) nichts. (1) Upstreams Liste „Gaze/Stop“ füllen: eine Id je Kampf, und sie sperrt nur Zauber. (2)
+  BossModReborn fragen: Seine verbotenen Richtungen gibt es nicht heraus (A575), und #3499 kannte es bis 7.5.8.15 nicht.
+  (3) Die Regel „Nicht in einen Blick drehen“. *Gewählt:* (3). Sie deckt jeden Kampf aus dem Blatt, auch ohne
+  BossModReborn, und mit ihm wirkt sie in dieselbe Richtung. Wo beide verschiedene Augen kennen, drehen sie
+  gegeneinander; das misst RSR („gaze: turn undone …“) und hält dann zurück (Gegenthese 2 unter
+  „Zeitraum und Wegdrehen“).
+- *Gegenthese 1 (kein Defekt, er dreht sich selbst weg):* Das tut er, und RSR drehte ihn mit der nächsten Aktion zurück.
+  Am Mitschnitt: Das Verhängnis traf 9 von 24, alle nach #3499.
+- *Gegenthese 2 (Option falsch, gleicher Name ist kein Blick):* Einige der 45 Namensvettern ohne Marke könnten
+  Begleitaktionen ohne Blick sein. *Preis:* Für ein Wirken hält RSR Aktionen in einer Richtung zurück, ein bis zwei
+  GCDs. Gewogen gegen Versteinerung oder Verhängnis wiegt das wenig. Für Namensvettern mit eigener anderer Wirkmarke
+  hält die Gegenthese (Tödlicher Strahl des Taurus, A846); sie zählen deshalb nicht als Blick („Was ein Blick ist“). Für
+  die ohne Marke bleibt der Preis.
+- *Gegenthese 3 (ausgeliefert, und nichts ändert sich):* Ohne „Turn away from gaze attacks“ oder ohne gemessenen Vorlauf
+  dreht RSR ihn nicht weg, wenn er schon mit Blick zum Wirkenden steht; das kann dann nur er oder BossModReborn. Mit der
+  Option dreht RSR im Vorlauf weg, und das Auslösen wählt die Richtung auch für Bodenzauber, zum Ort hin (A774, A786).
+
+- *Umkehrung und Auge zur Laufzeit* (A776; seine Hinweise vom 13. und 14.11.2026:
+  „Bei kefka … wird ein Fragezeichen beigepackt. Hinsehen ist da dann wegsehen und umgekehrt. Solche Sonderfälle gibt es
+  auch woanders“; „beim endboss des letzten ally raids windurst scheint bmr einige Dinge falsch zu interpretieren“).
+  Einordnung: Hinweise.
+  - *Erhebung* (BossModReborn 8ad17f97f, gezählt am 14.11.2026): alle 24 Klassen, die einen Blick selbst bauen
+    (`GenericGaze`), dazu die Blätter `Lockon` (726 Zeilen) und `Status` (5.851 Zeilen, englisch). Auslöser und Ort des
+    Auges:
+    - *Eigene Aktion für die Täuschung:* Kefka in O8S wirkt „Indolent Will“ (#10468, lila Auge, wegsehen) oder
+      „Ave Maria“ (#10467, gelbes Auge mit Fragezeichen, hinsehen; consolegameswiki, O8S). Das Fragezeichen ist eine
+      eigene Aktion. „Ave Maria“ tragen nur umgekehrte Blicke, auch O8Ns #10539; RSR führt #10467 deshalb als umgekehrt
+      (*Regel*, Wirken).
+    - *Kopfmarker:* Der Windurst-Endboss (BossModReborn `A35ShinryuParadox`) setzt je Spieler „Look“ (`Lockon` 681,
+      `z6r3_b4_lock_lk_7s_c0k2`) oder „No Look“ (680, `…_no_lk_7s…`). Zeitgleich endet ein Wirken von 7 s: in Phase 1
+      von Shinryu (#49121), in Phase 2 vom Hollow King (#49161); laut BossModReborn ist es nur Bild, und welches Paket
+      den Blick auflöst, ist ohne Mitschnitt aus Windurst unbelegt. BossModReborn setzt das Auge in beiden Phasen auf
+      Shinryu (`PrimaryActor`). In Phase 2 wirkt aber der Hollow King. *Unbelegt, Schluss:* Das ist der Fehler, den er
+      sieht. Im ganzen Blatt tragen nur diese zwei Marker „lk“ im Namen.
+    - *Status auf dem Spieler:* „Arcane Attraction“ (3385) und „Attraction Reversed“ (3386) bei Althyk und Nymeia
+      (Euphrosyne). Der Text sagt es selbst: „Seduced if gazing at Nymeia“ und
+      „… if looking away from Nymeia when this effect expires“. Sonst trägt kein Status diese Form.
+    - *Ein Mitglied wird zum Auge:* „Glassy-eyed“ (3511, Lapis Manalis:
+      „unleash a petrifying attack in all directions“). Wer den Status trägt, wird beim Ablauf zum Auge für alle
+      anderen. „Spell-in-Waiting: Shadoweye“ (1812, 2456) sagt nur „Designated target of Shadoweye“; Shadoweye trägt
+      weder das Kennzeichen noch den Namen eines Blicks, und die Id im Ultimate führt BossModReborn nur im selbst
+      gebauten Blick.
+    - *Auge woanders als beim Wirkenden:* BossModReborns `CastGaze` setzt das Auge an den Ort des Wirkens
+      (`spell.LocXZ`). Den liest es aus dem Paket des Zauberbeginns (`ProcessPacketActorCastDetour`), mit dem Kommentar
+      „unfortunately, game only saves cast location for area-targeted spells“. RSR nahm den Wirkenden. Bei Thordan
+      (#5257, `VFX` 25) liegt das Auge am Ort; bei Merciful Moon (#23212, `VFX` 25) an einer erzeugten Kugel; in P8S
+      (#31019, gleichnamig) bei den Gorgonen.
+    - *Umkehrung, die RSR nicht lesen kann:* Kefkas Statuen im Ultimate (Animation einer Figur), Nier „Distortion“
+      (Animation), Owain (Verbindung), „Cursed Shriek“ im Ultimate (echt oder falsch nach einem Status des Bosses mit
+      Zusatzwert), Bozja CE34 (das Wirken des Bosses kehrt die Augen um). Ebenso Lala (Ausrichtung aus mehreren Status)
+      und das Erosive Eye (Reihenfolge der Wirken). Shadoweye (*Ein Mitglied wird zum Auge*) und
+      „petrifying light upon those nearby“ („Crown of the Gorgon“, „Authority's Gaze“): Der Text sagt Nähe, nicht Blick,
+      und trennt beides nicht.
+  - *Regel:* RSR führt jeden Blick als Auge mit Ort, Richtung (normal oder umgekehrt) und Restzeit. Geprüft an allen
+    Zeilen (14.11.2026): Die Statusregel trifft genau 3385 und 3386, die Markerregel genau 680 und 681, die Regel für
+    ein Mitglied genau 3511. Die Quellen:
+    - Wirken: Kennzeichen und Name wie unter „Nicht in einen Blick drehen“; dazu gilt ein Name, den nur umgekehrte
+      Blicke tragen, als umgekehrt (#10467). Ein Name, den beide Arten tragen, zählt nicht. Das Kennzeichen `VFX` 25
+      zählt nicht für eine Aktion, deren Name ein umgekehrter Blick trägt: Es sagt nicht, in welche Richtung der Blick
+      wirkt. #27363 und #27369 heißen „Avert Your Eyes“, tragen beide das Kennzeichen, und #27369 ist umgekehrt (xivapi,
+      14.11.2026). Namen vergleicht RSR am englischen Blatt, wie die Zählung der Namensvettern; im deutschen Client
+      trennen die Namen anders.
+    - *Ort des Auges:* Bei einer Aktion mit Bodenziel (`TargetArea`) der Ort des Wirkens, sonst der Wirkende. Der Client
+      hält den Ort nur bei Bodenzielen (BossModReborns Kommentar unter *Auge woanders als beim Wirkenden*); bei anderen
+      Aktionen kann dort ein alter Ort stehen. RSR liest den Ort deshalb nicht bei jeder Aktion (A786). Am Mitschnitt
+      vom 13.11.2026: Der Ort im Paket (ACT-Zeile 263) ist bei #3499, #3281, den Crucible-Blicken und Destrudo die
+      Position des Wirkenden (höchstens 0,24 Yalm Abstand). Den Helfer von #3499 setzt das Spiel 45 ms vor dem
+      Zauberbeginn auf Angra Mainyus Position (Zeile 271); die 4,7 Yalm Abstand, die A786 las, stammten aus dem
+      veralteten Feld der Zeile 20.
+    - Status auf dem Spieler nach seinem Text: „if gazing at / looking at <Name> when this effect expires“ ist ein
+      Blick, „if looking away from <Name> …“ ein umgekehrter. Das Auge ist der nächste Gegner mit diesem englischen
+      Namen, die Restzeit die des Status.
+    - Kopfmarker auf dem Spieler, deren Effektpfad „_no_lk_“ (wegsehen) oder „_lk_“ (hinsehen) trägt, mit der Dauer aus
+      dem Pfad („7s“). Augen sind unter den Gegnern, deren Wirken mit dem Marker endet („Marker“ unter
+      „Im Spiel auswerten und lernen“), die mit dem größten Trefferkreis: in Phase 1 Shinryu und sein Teil
+      „ShinryuGroin“ (beide 25 y, beide wirken #49121/#49122), in Phase 2 der Hollow King (25 y). Liegen zwei Augen in
+      verschiedenen Richtungen, gilt jedes; bei „Look“ bleibt nur eine Richtung, die beide ansieht. *Schluss, unbelegt
+      am Mitschnitt:* Die Zeile „gaze: marker …“ nennt die gewählten Augen (A791).
+    - Mitglied als Auge nach dem Statustext („petrifying attack in all directions“), ein normaler Blick vom Träger aus,
+      solange der Träger nicht der Spieler ist und lebt.
+    - *Unsicher:* Ids, die BossModReborn nur in selbst gebauten Blicken führt, zählen nicht als Blick, auch mit
+      Kennzeichen oder Namen. Ausgenommen sind Klassen ohne Umkehrung, die das Auge beim Wirken an dessen Ort setzen,
+      ohne Einstellung des Moduls (Thordan, Cloud of Darkness „Break IV“). Diese Ids führt `gaze_actions.py` als Blick.
+      *Offen, mit Preis* (TODO, „Blickwache: Ort des Auges bei Thordan und Break IV“): Keine dieser Aktionen hat ein
+      Bodenziel (xivapi v2, 17.12.2026: #5257, #4201, #21090, #25552, #35272, #40527 bis #40530), RSR setzt das Auge
+      also beim Wirkenden; dass es dort steht, ist unbelegt, und BossModReborn setzt es an den Ort des Wirkens.
+      Konstruktion: je Klasse am Paketort (ACT-Zeile 263) belegen, dass der Wirkende am Auge steht, sonst die Ausnahme
+      streichen; Preis bis dahin: RSR dreht dort womöglich vom falschen Punkt weg, bis der Rückfall nach einem Treffer
+      greift.
+  - *Optionen:* (0) nichts: RSR dreht bei Ave Maria in O8S und bei „Look“ in Windurst in den Tod, wo es angreift, und
+    bei Merciful Moon und P8S vom falschen Punkt weg. (1) Nur die unsicheren Ids herausnehmen: Das beseitigt die falsche
+    Richtung, schützt aber bei Kefka, Nymeia und Windurst nicht. (2) Die *Regel* dieses Punkts. *Gewählt:* (2).
+  - *Gegenthese 1 (kein Defekt, BossModReborn regelt es):* Er will Schutz ohne BossModReborn (A773). Und in Windurst,
+    Phase 2, irrt BossModReborn nach seinem Modul.
+  - *Gegenthese 2 (Option falsch, der größte Wirkende ist nicht das Auge):* Wirkt beim Marker ein größerer Gegner etwas
+    anderes, dreht RSR vom falschen Punkt. Bei „Look“ heißt das: weg vom echten Auge, also in den Tod. Deshalb zählt nur
+    ein Wirkender (A786), dessen Wirken mit dem Marker endet („Im Spiel auswerten und lernen“). In Windurst haben neben
+    Shinryu, seinem Teil und dem Hollow King nur Helfer (0,5 y), Sphären (1 y), Gulool Ja Ja (5 y) und eine unbenannte
+    Figur (2 y) einen Kreis. *Preis:* in einem anderen Kampf mit Marker eine falsche Richtung für höchstens die
+    Markerdauer. Bisher gibt es nur diesen einen Kampf.
+  - *Gegenthese 3 (ausgeliefert, und nichts ändert sich):* Kefkas Statuen, Distortion und Owain sieht RSR nicht. Dort
+    tut RSR nichts, wie ohne die Regel, und der Spieler oder BossModReborn dreht.
+  - *Gegenthese 4 (falsche Zuordnung des Namens):* Ein Gegner mit dem Namen aus dem Statustext muss nicht das Auge sein,
+    wenn mehrere so heißen. Gewählt wird der nächste. Bei Nymeia gibt es eine.
+  - *Gegenthese 5 (das Kennzeichen sagt die Richtung nicht):* Von den Aktionen mit `VFX` 25 führten BossModReborns
+    Listen am 14.11.2026 (8ad17f97f) 60, darunter eine umgekehrte (#27369); jede andere zählt als normaler Blick. Ist
+    einer davon umgekehrt, dreht RSR vom Auge weg, das man ansehen muss. So hält es BossModReborns Automatik ohne Modul
+    auch. *Preis:* ein Treffer je Blick und Laden, dann nur noch die Sperre. Nur zu sperren statt zu drehen, nähme den
+    Schutz bei den Blicken, für die es gebaut ist: Destrudo in Pilgers Pfad (#44355) steht in keiner Liste.
+  - *Im Kampf:*
+    - O8S, Ave Maria: RSR dreht im Vorlauf zur Statue hin und nimmt kein Ziel mehr, das ihn wegdreht.
+    - Windurst mit „Look“: Er schaut den Boss an. RSR greift weiter an, denn der Angriff dreht zum Boss.
+    - Windurst mit „No Look“: RSR dreht ihn im Vorlauf weg.
+    - Euphrosyne: Mit „Attraction Reversed“ hält RSR Ziele, die von Nymeia wegdrehen, und dreht zu ihr.
+
+### Anforderungen und tragende Annahmen (Blickwache)
+
+Wofür jede Mechanik der Blickwache da ist, was sie kostet und welche Annahme sie trägt (A792). Prüfgrad: statisch, an
+seinen Mitschnitten und im Spiel zum Teil. Beobachtet ist am Tödlichen Strahl des Taurus (#48143, Crucible, Brett 2,
+14. bis 16.11.2026), den RSR über den Namen als Blick nahm: das Wegdrehen, die Frist ohne Paket (A801) und der gestufte
+    Rückfall – nach dem ersten Treffer nur noch Sperre, nach dem zweiten dem Spieler überlassen (A828). Der Strahl ist
+    kein Blick (A846, „Was ein Blick ist“). Am 17.11.2026 folgte auf jede Drehung kein Treffer (Vorhersage
+    `gaze-no-hit-after-turn`, A877). Nicht beobachtet sind ein echter Blick mit seinem Paket und Urteil (#3499) und die
+    Augen aus Marker, Status und Mitglied.
+
+| Nr. | Vorgabe | prüfbares Kriterium | Konzeptstelle | Beleg | Messweg |
+|---|---|---|---|---|---|
+| B1 | Wirken ohne BossModReborn und wo er irrt (13.11.) | jeder Blick aus Blatt, Liste, Name, Status, Marker zählt, ohne BossModReborn zu lesen | „Nicht in einen Blick drehen“, „Umkehrung und Auge zur Laufzeit“ | statisch, Blätter, Mitschnitte | Zeilen „gaze: …“ ohne BossModReborn |
+| B2 | Richtig stehen, weiter treffen, nicht anhalten (14.11.) | keine Sperre und keine Drehung, wenn die Richtung sicher ist und das Ziel im Kegel liegt | „Richtig stehen und weiter treffen“ | statisch, Modell | keine „holding“-Zeile bei sicherer Richtung |
+| B3 | Kein Supergau, im Spiel lernen (14.11.) | ein falsches Modell kostet je Blick höchstens zwei Treffer je Laden von RSR | „Im Spiel auswerten und lernen“ | statisch; im Spiel am Taurus, Crucible, 15.11.2026 (A828) | „hit despite“, „hit again“ |
+| B4 | Sicherheit vor Schaden, nach Wahrscheinlichkeit | gesperrt wird nur, wo keine sichere Richtung trifft | „Sperre“ | statisch | Zahl der „holding“-Zeilen |
+| B5 | Alle Jobs (Universell zuerst) | jede Aktion mit Richtung, Nahkampf eingeschlossen | „Was ein Blick ist“ | Blatt (Reichweite −1) | Waffenfertigkeit in „turned … for an action“ |
+| B6 | Keine Bewegung (Spielweise) | Die Blickwache dreht, bewegt aber nie; die Bewegung in die Seite (Konzept 02, „Positionals: wo stehen, wer bewegt, wann True North“) schaltet RSR nicht ein, solange ein Blick ansteht – Gehen dreht die Figur | „Drehen“ | Code | – |
+
+*Mechanik, je mit Anforderung und Preis:*
+- *Sperre* (B1, B4): nimmt Ziele aus der Wahl. Preis: Schaden, wo kein sicheres Stück trifft.
+- *Drehen im Vorlauf* (B2): statt das ganze Wirken zu sperren. Preis: ein Zauber außerhalb von 75° bricht ab.
+- *Auslösen ohne „Auto face target“* (B2, B1): Ohne ihn dreht jede Aktion, auch aus der Warteschlange des Spiels, genau
+  aufs Ziel. Preis: die Figur sieht bis zu 45° neben das Ziel.
+- *Ein Zeitraum für Sperre, Richtung und Lernen: Vorlauf plus Sperre der Aktion* (B4, B3; A809): Die Richtung einer
+  Aktion hält der Server eine Weile (T1). Jeder Blick, der in diesem Zeitraum landet, zählt dreifach gleich: Die Wahl
+  der Ziele sperrt ein Ziel, für das keine sichere Richtung im Kegel bleibt; das Auslösen wählt die Richtung gegen ihn;
+  und er wird zum Lernen angemeldet, sobald RSR seinetwegen handelt („Lernen und gestufter Rückfall“). Grund: Zählten
+  die Sperre nur den Vorlauf und die Anmeldung nur Blicke im Vorlauf, ging eine Sofortaktion auf den Wirkenden 0,19 s
+  vor dem Balkenende ins Auge (gemessen 11.11.2026, „Richtung einer Aktion“), und eine früh gewählte Richtung blieb
+  ungelernt. Preis: Auf den Wirkenden wartet eine Aktion ab Vorlauf plus ihrer Animationssperre vor dem Blick statt erst
+  ab dem Vorlauf.
+- *Abweisen ohne sichere Richtung* (B4, B1; A809): Findet das Auslösen für einen Blick in diesem Zeitraum keine sichere
+  Richtung im Kegel der Aktion, geht sie nicht – auch aus der Warteschlange des Spiels und von Hand gedrückt.
+  BossModReborn lässt im selben Hook alles durch und hält über seine KI und über „NoCasting“ („BossModReborns Halt“);
+  RSR hält hier, weil es Blicke kennt, die BossModReborn nicht kennt (#3499 über den Namen, bis BossModReborn 7.5.8.15).
+  Ginge die Aktion, liefe sie mit der Richtung auf das Auge. Preis: Ein eigener Druck auf den Wirkenden geht in diesem
+  Zeitraum nicht; die Spur sagt es einmal je Blick („gaze: refused …“, mit dem Blick, der die Richtung nimmt, auch
+  einem, der nur noch sperrt). Legt das Spiel RSRs Druck in die Warteschlange und weist RSR ihn bei der Ausführung ab,
+  zählt RSR ihn trotzdem als gedrückt (T5; TODO, „Blickwache: Annahmen T3, T5, T8 ohne Vorhersage“); da die Sperre der
+  Ziele dieselben Blicke zählt, geschieht das nur, wenn sich die Lage zwischen Druck und Ausführung ändert. Mit
+  „Turn away from gaze attacks“ aus und ohne gemessenen Vorlauf weist RSR nichts ab.
+- *Rand der Messung* (B4; A809): RSR wählt seine Richtung mit 1° Abstand zur Grenze von 45°. Gemessen: der letzte
+  Getroffene 44,2°, der erste Verschonte 45,1° vom Auge (#3499, #44355, #48153, 117 Ziele, 33 getroffen), ACT führt die
+  Richtung auf 0,57° genau; die Grenze liegt also bis zu 45,4°. Die Auswertung, wer getroffen wurde, rechnet ohne ihn.
+  Preis: jede sichere Lücke 2° schmaler. *Offen, mit Preis* (TODO,
+  „Blickwache: Rand von 1° statt der gemessenen Unschärfe“): 1° ist mehr als die gemessene Unschärfe von 0,4° und ohne
+  Herleitung. Konstruktion: der Rand aus der gemessenen Unschärfe; Preis: keiner im Kampf, jede Lücke würde 1,2°
+  breiter.
+- *Nachlauf bis zum Paket* (B4): wie unter „Ende des Blicks“. Preis: Sperre bis 0,3 s länger. Das Lernen wartet bei
+  einem gewirkten Blick bis zum Paket, nicht bis zu einer Frist (B3, A801). Gemessen wird nur an einem Balken, den RSR
+  bis in sein letztes Stück gesehen hat: Ein abgebrochenes Wirken, das derselbe Gegner Minuten später wiederholt, maß
+  sonst Minuten, und jeder Zeitraum des Gebiets – „dieselbe Mechanik“, Abschluss, Markerzuordnung, Abstand aus Bewegung
+  – wäre so weit geworden. Ebenso zählt der Abstand zwischen zwei Aktualisierungen, der den Vorlauf verlängert, nur,
+  solange RSR läuft; nach einer Pause im Kampf hätte er sonst einen Vorlauf von der Länge der Pause ergeben.
+- *Lernen und gestufter Rückfall* (B3; A809): eine Regel an einer Stelle. Preis: nach einem falschen Fehlschlag Schaden
+  durch Sperre.
+  - *Anmelden:* Ein Blick wird zum Lernen angemeldet, sobald RSR seinetwegen handelt: dreht, beim Auslösen eine Richtung
+    wählt, behält oder die Aktion abweist, oder ein Ziel aus der Wahl nimmt – dann jeder Blick, der dieses Ziel hält,
+    nicht nur der erste. Sonst blieb ein zweiter Blick mit falschem Sinn, für den RSR jedes Ziel zurückhielt, ungelernt,
+    weil eine zurückgehaltene Aktion nie gedrückt wird. Das gilt für jede Herkunft (Wirken, Marker, Status, Mitglied),
+    für einen vertrauten wie für einen, der nur noch sperrt, und auch ohne gemessenen Vorlauf oder mit
+    „Turn away from gaze attacks“ aus, denn auch dann nimmt die Sperre Ziele aus der Wahl. Jeder Blick ist einmal
+    angemeldet, auch wenn er im selben Kampf wiederkommt (der Status von Euphrosyne): Das Doppel erkennt RSR an der
+    Anmeldung, nicht an einer Liste für den Kampf.
+  - *Urteil:* Ein Paket eines Gegners schadet dem Spieler (ein schädlicher Status) und gehört zu einem angemeldeten
+    Blick: sein eigenes Wirken, ein Wirken gleichen Namens (ein Helfer, der es auflöst), oder bei Marker, Status und
+    Mitglied jedes Paket ab der Frist des Blicks, ein Bild früher, bis zur größten gemessenen Verzögerung plus Vorlauf
+    danach. Vor der Frist zählt dort kein Paket – sonst hätte ein fremder Flächenangriff mit „Vulnerability Up“ den
+    Blick als Fehlschlag gelesen –, und danach auch nicht, selbst wenn die Anmeldung offen blieb, weil RSR im Kampf aus
+    war.
+  - *Gelernt wird je Blick in drei Stufen:* noch nichts gelernt → nach dem Fehlschlag sperrt RSR nur noch, oder lässt
+    den Blick ganz, wenn das Paket Modell und Sinn widerlegt. Sperrt RSR nur noch, lässt es ihn nach einem zweiten
+    Treffer ganz. Ein gelassener Blick bleibt gelassen. Dieselbe Mechanik zählt nicht doppelt: Pakete innerhalb der
+    größten gemessenen Verzögerung plus Vorlauf nach dem ersten Fehlschlag (#3281 und #3499 bei Angra Mainyu; zwei Augen
+    eines Markers) gehören zu ihm. Die Stufe liest RSR aus dem Gelernten, nicht aus der Anmeldung und nicht aus dem
+    Blick, wie das Spiel ihn beim Balkenende weitergab; so überschreibt ein zweiter Blick, der noch als vertraut
+    angemeldet war, nichts Gelerntes (sonst drei Treffer statt zwei).
+  - *Widerlegt* ist das Modell eines gewirkten Blicks, wenn unter den anderen Getroffenen des Pakets welche sicher
+    standen und keiner ins Auge sah, so wie RSR das Auge setzt (A813); „mehr sicher als hin“ genügt nicht: Eine einzige
+    vom Server gehaltene Richtung (85° und 179° getroffen, A809 N3) ließ in einer kleinen Gruppe einen richtigen Blick
+    beim ersten Treffer los, und danach drehte das Spiel bei jedem Angriff ins Auge. Bei falschem Sinn sieht kein
+    Getroffener nach RSRs Auge hin; steht dort doch einer, sperrt RSR erst und lässt beim zweiten Treffer los, innerhalb
+    von B3. Gemessen wird gegen den Blick, dessen Paket es ist, einmal je Paket; nicht gegen jeden angemeldeten Blick
+    gleichen Namens. Sonst las ein zweites Auge gleichen Namens auf der anderen Seite die Getroffenen als „weggesehen“
+    und ließ einen richtigen Blick fallen. Marker, Status und Mitglied widerlegt kein Paket: Es ist nicht ihres, und wer
+    darin getroffen wurde, sagt nichts über ihr Auge. Ein Flächenangriff kurz nach einem „No Look“-Marker traf sonst
+    Mitglieder, die eben vom Auge wegsahen, galt als Widerlegung und ließ den Marker bis zum nächsten Laden los. Ihr
+    erster Fehlschlag führt immer zur Sperre. Preis: Trifft ein fremder schädlicher Status im Zeitraum nach der Frist,
+    sperrt RSR für diesen Blick nur noch, statt zu drehen.
+  - *Abschluss ohne Treffer:* Ein gewirkter Blick wartet auf sein eigenes Paket bis zum Kampfende (A801). Marker, Status
+    und Mitglied gelten als überstanden, wenn der Blick verschwunden ist und danach die größte gemessene Verzögerung
+    plus Vorlauf ohne Schaden vergangen ist; bis dahin rückt die Frist mit dem Blick nach. Ein Marker, dessen Auge erst
+    nach der Markerdauer auflöst, schloss sonst vor seinem Paket. Ist im Gebiet noch keine Verzögerung gemessen, gilt
+    der Vorlauf allein, ohne Vorlauf ein Bild; sonst bliebe die Anmeldung bis zum Kampfende offen, und jeder spätere
+    Flächenangriff mit „Vulnerability Up“ zählte als Fehlschlag. Preis: Kommt das Paket früh im Gebiet später als dieser
+    Zeitraum, bleibt dieser eine Treffer ungelernt.
+  - *Kampfende:* Was ein Kampf angemeldet hat, endet mit ihm, auch nach einer Wiederholung des Kampfes und wenn RSR aus
+    ist – an der Stelle, die den Kampfbeginn und das Kampfende jedes Bild misst (`ActionUpdater`). Räumte nur die
+    Blickwache selbst ab, wenn sie läuft, läse nach einem Wipe – RSR schaltet sich dann ab – beim nächsten Versuch der
+    erste schädliche Status von Euphrosynes Althyk die offene Anmeldung von „Attraction Reversed“ als Fehlschlag. Was
+    gelernt ist, bleibt bis zum nächsten Laden.
+  - *Grenze:* Damit kostet ein falsches Modell je Blick höchstens zwei Treffer je Laden von RSR, für jede Herkunft; mehr
+    nur unter *Bekannte Grenzen*. Ein Treffer bei falschem Sinn (in Wahrheit umgekehrt) kostet in der Sperre höchstens
+    den zweiten: Der Sinn ist nur bei BossModReborns Liste belegt, beim Kennzeichen und beim Namen nicht; die Sperre
+    bleibt trotzdem, weil ohne sie allein in Pilgers Pfad jeder Angriff ins Auge drehte (A791, H1). Gelernt wird je
+    Blick, nicht je Gebiet: Pilgers Pfad wechselt alle zehn Ebenen das Gebiet und zahlte den Fehlschlag sonst in jedem
+    neu. Und je Zeile des Wirkens, nicht je Name: „Tödlicher Blick“ tragen Angra Mainyu (#3281, #3499), die Ahriman des
+    Crucible (#48152, #48153) und Destrudo (#44355). Zwei Wellen im Crucible hätten unter dem Namen auch Destrudo in
+    Pilgers Pfad losgelassen, dessen Modell nie fehlschlug, und das Spiel hätte dort jeden Angriff ins Auge gedreht. Den
+    Zwilling eines Helfers (gleicher Name) beurteilt dasselbe Paket; jeder zugehörige angemeldete Blick lernt unter
+    seiner eigenen Zeile.
+  - *Ein Blick, der nur noch sperrt,* bekommt keine eigene Drehung. Dreht RSR für einen anderen Blick, meidet die
+    gewählte Richtung auch ihn: Stimmt sein Modell, schützt das; stimmt es nicht, kostet es den zweiten Treffer, nach
+    dem RSR ihn ganz lässt.
+  - *Bekannte Grenzen:* Der Zeitraum „dieselbe Mechanik“ ist die größte Verzögerung im Gebiet; löst eine Aktion spät
+    auf, wird er weit, und ein echter zweiter Treffer darin zählt nicht (Preis: ein weiterer Treffer über die Grenze von
+    zwei). Ein Treffer bei Verfolgung des Modells – der Spieler sieht selbst ins Auge, während RSR nur sperrt – lässt
+    den Blick los, wie die Regel es für jeden zweiten Fehlschlag vorsieht (`code.md`, „Entscheidung zur Laufzeit“). Ein
+    über einen Helfer gleichen Namens aufgelöstes Wirken schließt mit dessen Paket ohne Schaden, sobald es selbst nicht
+    mehr zu sehen ist. Wie viele Getroffene als „weggesehen“ zählen, liest RSR an der Richtung im Client; eine vom
+    Server gehaltene Richtung kann dort anders stehen (A809, N3). Gibt ein Blick mit seinem Paket jedem Ziel einen
+    schädlichen Status, gleich wohin es sieht, zählt jeder Erfolg als Fehlschlag; T9 ist nur an #3499 gemessen (unbelegt
+    an weiteren Blicken). Jede davon wäre eine neue Mechanik ohne Anforderung.
+  - *Gegenthese (die Anmeldung beim Zurückhalten lernt aus Fehlern des Spielers):* Steht er selbst falsch, während RSR
+    nur ein Ziel zurückhält, lernt RSR einen Fehlschlag, den es nicht verursacht hat. Preis: Sperre statt Drehung für
+    diesen Blick, nach einem weiteren Treffer gar nichts. Ohne die Anmeldung beim Zurückhalten hielte ein Blick mit
+    falschem Sinn bei jedem Wirken das Ziel zurück, das ihn zum echten Auge dreht – ohne Grenze. Die Grenze von zwei
+    Treffern wiegt schwerer.
+- *BossModReborns Halt* (Wechselwirkung, A809): BossModReborn setzt bei RSR jedes Bild „NoCasting“, solange eine
+  verbotene Richtung weniger als 0,75 s voraus liegt, für den Rest der Mechanik oder 1 s (`AIHintsBuilder`, 35a908ad7,
+  Zeilen 100–122). Bei jedem Blick, den BossModReborn kennt, beginnt RSR so etwa 2 s keinen Zauber, auch wenn er richtig
+  steht (B2); Sofortaktionen laufen weiter. RSR behält das: Über die Schnittstelle kommt nur der Zustand, nicht welche
+  Mechanik ihn setzt, und eine verbotene Richtung, die RSR nicht kennt, schützte sonst niemand. Für Destrudo (#44355,
+  Kennzeichen 25) kommt der Halt über BossModReborns Automatik auch ohne Modul, für #3499 erst ab BossModReborn
+  7.5.8.16; wo er fehlt, schützt RSR selbst.
+- *Marker ohne Auge* (T8, A809): Findet ein Marker kein Wirken, das mit ihm endet, schreibt RSR das einmal
+  („gaze: marker … no eye found“); dann dreht das Spiel wie ohne die Regel. Wie das Fenster der Zuordnung liegen muss,
+  entscheidet erst ein Mitschnitt aus Windurst (TODO, „Blickwache: Annahmen T3, T5, T8 ohne Vorhersage“).
+- *Marker, Status, Mitglied als Auge* (B1; seine Hinweise zu Kefka und Windurst): Preis: Ein falsch zugeordnetes Auge
+  dreht falsch, bis der Rückfall greift.
+- *Abstand aus Bewegung* und *Rückdrehung* (B4): Im Stand ohne Wirkung; ob sie im Spiel je greifen, ist unbelegt.
+  Anforderung: Beide schützen nur in Bewegung oder bei einem zweiten Werkzeug, und ihr Preis ist Sperre in genau diesen
+  Lagen. Sie bleiben, weil sie im Stand nichts kosten; zeigt die nächste Aufnahme keine „turn undone“-Zeile und keine
+  Treffer in Bewegung, sind sie Kandidaten zum Rückbau (TODO,
+  „Blickwache: Abstand aus Bewegung und Rückdrehung ohne Beobachtung“).
+
+*Tragende Annahmen, je mit dem Lauf, der sie prüft* (ohne Vorhersage: TODO,
+„Blickwache: Annahmen T3, T5, T8 ohne Vorhersage“):
+
+| Nr. | Annahme | Beleg | Lauf | Vorhersage |
+|---|---|---|---|---|
+| T1 | Der Server liest die Richtung bei der Auflösung, eine Aktion hält ihre Richtung eine Weile | zwei Fälle, 11. und 13.11. | Angra Mainyu | `gaze-3499-landed-model` |
+| T2 | Der Blickkegel ist 45° | gemessen an #3499, #44355 | jeder Blick | dieselbe |
+| T3 | Aktionskegel 45°, Zauber 75° | BossModReborn, empirisch | jede Drehung beim Auslösen | – |
+| T4 | Die Drehung über `AutoFaceTargetPosition` sieht der Server sofort | unbelegt | Angra Mainyu | `gaze-3499-avoided` |
+| T5 | Jede ausgeführte Aktion läuft durch `UseActionLocation` | Code, Schluss | jede Aktion aus der Warteschlange | – |
+| T6 | Das Auge liegt am Wirkenden, außer bei Bodenzielen | Paketort (Zeile 263) = Wirkender | jeder Blick | `gaze-3499-landed-model` |
+| T7 | Ein nicht gelisteter Blick mit `VFX` 25 ist normal | von 60 gelisteten (Liste 8ad17f97f, 14.11.2026): 57 normal, 1 umgekehrt, 2 unsicher | Pilgers Pfad, Destrudo | `gaze-no-hit-after-turn` |
+| T8 | Das Auge eines Markers ist der Wirkende, dessen Wirken mit ihm endet | unbelegt, kein Mitschnitt | Windurst | – |
+| T9 | Der Fehlschlag steht im Paket des Blicks | gemessen an #3499 | jeder Blick | `gaze-no-hit-after-turn` |
+
+## Blickrichtung halten vor einem Zwangsmarsch
+
+Alle Jobs (A1007).
+- *Spielmechanik (Statusblatt, xivapi v2, 05.12.2026):*
+  - Forward March, About Face, Left Face, Right Face:
+    „Have received the order to advance / retreat / move left / move right. Order will be executed when status fades“
+    (oder „expires“). Es gibt 34 Zeilen, je Inhalt eigene Ids: 1293 bis 1296, 1958 bis 1961, 2161 bis 2164, 2381 bis
+    2384, 3538 bis 3541, 3698 bis 3701, 3715 bis 3718, 5142 und 5143, 5192 bis 5195.
+  - Beim Ablauf marschiert die Figur einige Sekunden in diese Richtung, relativ zu ihrer Blickrichtung in diesem
+    Augenblick: Forced March, „Advancing in the ordered direction“, 1257, 3629, 3719, 3737, 5174.
+  - BossModReborn rechnet so: `Components/ForcedMarch.cs`, Richtung = Blickrichtung plus 0°, 90°, 180° oder 270°;
+    während des Marschs gilt die Blickrichtung als Marschrichtung (30dea8fa2, Werkzeugquelle).
+  - Laudas Unseen Force (5341, zweites Meisterbrett): Beim Ablauf wirft eine Schockwelle die Figur 40 Yalm.
+    BossModReborn führt das als Rückstoß nach vorn, relativ zur Blickrichtung der Figur (`LaudaTheSpellcleaver.cs`,
+    `UnseenForce`, `Kind.DirForward`, `actor.Rotation + offset`). Der Statustext nennt die Richtung nicht, deshalb steht
+    5341 mit dieser Herkunft in einer eigenen Liste.
+  - *Verwandt:* Glossomorph, Flesh Forward und Back und Directed Grotesquerie wirken ebenfalls beim Ablauf in
+    Blickrichtung. Sie sperrt die Liste der No-Casting-Status in ihren letzten 3 s für jeden Druck
+    („Status, unter denen nicht gehandelt werden soll“, Fall (b)). *Offen* (TODO,
+    „Blickrichtung beim Ablauf: No-Casting-Fall (b) und Zwangsmarsch-Halten abgleichen“).
+- *Wo das vorkommt:* BossModReborn führt `StatusDrivenForcedMarch` oder `ActionDrivenForcedMarch` in 29 Modulen
+  (BossModReborn 30dea8fa2, gezählt am 05.12.2026). Darunter sind aus seinem Profil Brett 2 (Voidmancer, Mindjack) und
+  Brett 3 (Siren) des Crucible, Masked Carnivale Stufe 28, Varianten- und Kriteriumsdungeons, Schatzgewölbe, Jagden und
+  FATEs in Kreszentia (InconstantGardener).
+- *Der Defekt:* Eine Aktion, die zum Ziel dreht (`NeedToFaceTarget`, Reichweite nicht 0) oder zum Ziel springt, dreht
+  die Figur beim Auslösen genau aufs Ziel. Steht der Ablauf kurz bevor, bestimmt RSRs Aktion die Marschrichtung, nicht
+  der Spieler und nicht BossMod. BossMods Module legen die sichere Richtung teils als verbotene Richtung an (Voidmancer:
+  `ForbiddenDirections` nach außen und zu den Kugeln). BossMods „Smart character orientation“ dreht danach, aber eine
+  Aktion aus der Warteschlange des Spiels dreht wieder aufs Ziel („Richtig stehen und weiter treffen“, *Was
+  BossModReborn tut*). Laudas Wurf plant BossModReborns KI aus der Blickrichtung, die beim Ablauf steht. Im Kampf: Die
+  Figur marschiert oder fliegt aus der Arena oder in eine Fläche. Laut den Notizen von displeased-crucible
+  (earth-displeased, 20153dd, 16.11.2026: ein RSR-Fork mit Crucible-Hilfen; die Notizen schrieb ein LLM) flog dessen
+  Spieler am 13.11.2026 bei Lauda von der Plattform und starb; das ist eine Behauptung aus einer Wiederholung, nicht von
+  RSR gemessen.
+- *Optionen:*
+  - (0) Nichts tun: RSRs Aktionen bestimmen im letzten Augenblick die Richtung.
+  - (1) Halten: Kurz vor dem Ablauf und während des Marschs wählt keine Aktion, die dreht oder springt, ein Ziel. Die
+    Richtung bleibt, wie der Spieler, BossMod oder seine KI sie gesetzt haben.
+  - (2) Halten und selbst in eine sichere Richtung drehen, wie bei Blicken. Dafür bräuchte RSR das Ziel des Marschs:
+    Arenagrenze und Flächen. Beides kennt nur BossMods Modul; ohne Modul kennt RSR keine sichere Richtung, und eine
+    eigene Drehung ohne Kenntnis der Lage kann genau in die Gefahr drehen.
+  - (3) Wie (1), aber nur mit BossMod-Modul.
+- *Abwägung im Kampf:*
+  - (1) kostet nur Schaden: Aktionen, die drehen, warten im Fenster. Das ist ein Teil eines GCD vor dem Ablauf plus die
+    Dauer des Marschs, nach den Modulen 2 bis 3 s. Aktionen ohne Drehung laufen weiter, also Fähigkeiten auf sich selbst
+    und Flächen um sich. Es nützt mit und ohne BossMod, mit KI und mit Hand. Eine Bedrohung ist es nur, wenn der Spieler
+    sich selbst noch drehen will: Das kann er, denn RSR dreht nicht.
+  - (2) hat den Nutzen nur, wo ein Modul die Richtung kennt. Dort dreht BossMods eigene Ausrichtung schon. Halten
+    genügt, damit RSR sie nicht zurückdreht. (2) ist deshalb eine Doppelung mit dem Risiko des Gegeneinanderdrehens;
+    verworfen.
+  - (3) lässt die Lage ohne Modul offen, in der der Spieler selbst zielt und RSR ihn ebenso verdreht. Verworfen.
+- *Gewählt:* (1). Die Regel gilt für alle Jobs und Lagen.
+- *Fenster:* Ein Marschbefehl hält, wenn sein Rest höchstens so lang ist wie der Weg einer jetzt gedrückten Aktion bis
+  zu ihrer Wirkung (Restsperre oder Rest-GCD, `GazeWatch.StartsIn`) plus ihre Wirkzeit plus ihre Sperre (der Server hält
+  die Richtung einer Aktion so lange, A809) plus der gemessene Vorlauf (größte Verzögerung bis zur Antwort im Gebiet
+  plus ein Bild, wie bei Blicken). Ist noch kein Vorlauf gemessen, hält der ganze Befehl, wie bei Blicken ohne Messung.
+  Während Forced March hält jede solche Aktion bis zu dessen Ende, weil unbelegt ist, ob eine Drehung im Marsch ihn
+  umlenkt. Laudas Unseen Force hält wie ein Marschbefehl.
+- *Wechselwirkungen:*
+  - Die Positional-Bewegung über BossMods Voreinstellung (Konzept 02,
+    „Positionals: wo stehen, wer bewegt, wann True North“) läuft und dreht die Figur dabei. Sie gibt im Fenster nach
+    („a forced march is due“).
+  - Die Bewegung zur Heilung des Todeszählers geht vor: Der Zähler tötet sicher, der Marsch nur vielleicht.
+  - RSRs eigene Drehung weg von einem Blick geht ebenfalls vor: Ein Blick trifft sicher, wer hinsieht. Fallen beide
+    zusammen, trägt die Spur beide Zeilen.
+- *Selbstkontrolle:* Die Regel greift nicht ein, sie hält nur zurück; ein Irrtum kostet Schaden, nicht Leben. RSR
+  schreibt die Blickrichtung beim Beginn des Haltens und beim Ablauf ins `DefenseTrace.log`:
+  - „facing hold: Forward March (2161) 2.4 s left - holding actions that turn you“
+  - „facing hold: Forward March (2161) ran out, facing moved 0° since the hold began“
+  - Eine Abweichung über einem Grad heißt: Gedreht hat jemand anderes, der Spieler oder BossMod.
+- *Einstellung:* „Keep your facing before a forced march“, ab Werk an. Aus: Aktionen drehen wie ohne die Regel.
+- *Falsifikation:*
+  - (a) Kein Defekt, wenn Aktionen während eines Befehls nicht drehen. Am Spiel unbelegt; nach BossMods Hook dreht jede
+    Aktion aus der Warteschlange des Spiels genau aufs Ziel („Richtig stehen und weiter treffen“, *Was BossModReborn
+    tut*), und displeased-crucible hält RSR aus demselben Grund 1,5 s vor Laudas Wurf von jeder Aktion ab.
+  - (b) Option falsch, wenn der Server die Richtung früher liest als beim Ablauf: Dann hält das Fenster zu kurz. Der
+    Vorlauf enthält Hin- und Rückweg und die Sperre der Aktion. Ein Rest bleibt; die Zeile „ran out“ zeigt die Richtung.
+  - (c) Ausgeliefert, und nichts ändert sich: Hat der Spieler vorher selbst falsch gestanden, marschiert er falsch, wie
+    ohne RSR. Das ist keine Aufgabe einer Rotation; RSR bewegt nicht.
+- *Vorhersage* (`predictions/2026-12-05.json`): Nach „facing hold: … left - holding actions that turn you“ steht
+  „facing hold: … ran out, facing moved 0° since the hold began“, wenn der Spieler sich nicht selbst dreht.
+
+### Anforderungen und tragende Annahmen (Zwangsmarsch)
+
+| Nr. | Vorgabe | prüfbares Kriterium | Konzeptstelle | Beleg | Messweg |
+|---|---|---|---|---|---|
+| Z1 | Sicherheit vor Schaden (Spielweise) | im Fenster vor dem Ablauf und während des Marschs wählt keine Aktion, die dreht oder springt, ein Ziel | *Fenster* | statisch | „facing hold: … ran out, facing moved 0°“ |
+| Z2 | Keine Bewegung (Spielweise) | RSR dreht und bewegt die Figur nicht, es hält nur zurück | *Gewählt*, *Selbstkontrolle* | statisch | „facing moved“ zeigt nur eine Drehung durch den Spieler oder BossMod |
+| Z3 | Alle Jobs (Universell zuerst) | jede Aktion, die zum Ziel dreht (`NeedToFaceTarget`, Reichweite nicht 0) oder zum Ziel springt, bei jedem Job | *Der Defekt* | statisch | „facing hold“ bei jedem Job |
+
+*Tragende Annahmen, je mit dem Lauf, der sie prüft:*
+
+| Nr. | Annahme | Beleg | Lauf | Vorhersage |
+|---|---|---|---|---|
+| ZT1 | Der Marsch geht in die Blickrichtung beim Ablauf | Statustext („Order will be executed when status fades“), BossModReborn `ForcedMarch` (Werkzeugquelle) | jeder Marschbefehl | `facing-hold-line-form`, `facing-hold-kept` |
+| ZT2 | Eine Drehung während des Marschs lenkt ihn um | unbelegt; deshalb hält RSR bis zum Marschende | ein Marsch mit Drehung | – |
+| ZT3 | Laudas Unseen Force wirft relativ zur Blickrichtung | BossModReborn 30dea8fa2, `UnseenForce`, `Kind.DirForward` (Werkzeugquelle) | Lauda, Crucible | – |
 
 ## E · Strukturschwächen der Codebasis
 

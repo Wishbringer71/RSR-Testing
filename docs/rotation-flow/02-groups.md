@@ -490,9 +490,9 @@ Bewegungsmodul“). Seine Vorgabe dazu: minimale Bewegung in die richtige Stellu
     „Tödlicher Zähler: BossMod führt dich zur Heilung“);
   - BossMods KI ist in diesem Kampf nicht gegangen (A990: ab ihrem ersten Ziel bis Kampfende, Konzept 03,
     „Bewegung über BossMods Voreinstellungen“, „Die KI in diesem Kampf“);
-  - kein Blick steht an (Konzept 13, „Blickwache: Anforderungen und tragende Annahmen“, B6: im Standardmodus dreht Gehen
-    die Figur; ob BossMods Bewegung die Blickrichtung hält, ist unbelegt);
-  - kein Zwangsmarsch steht an (Konzept 13, „Blickrichtung halten vor einem Zwangsmarsch“);
+  - kein Blick steht an (Konzept 03, „Anforderungen und tragende Annahmen (Blickwache)“, B6: im Standardmodus dreht
+    Gehen die Figur; ob BossMods Bewegung die Blickrichtung hält, ist unbelegt);
+  - kein Zwangsmarsch steht an (Konzept 03, „Blickrichtung halten vor einem Zwangsmarsch“);
   - keine andere Voreinstellung von ihm ist aktiv.
 - *Im Fenster:* RSR legt einmal je Sitzung die Voreinstellung „RSR Positionals“ an („Automatic movement“: Ziel Pathfind;
   „Goes to specified positional“: Kantenpuffer 0,5 y), setzt deren Seite als vorübergehende Strategie auf die des GCD
@@ -542,8 +542,8 @@ Bewegungsmodul“). Seine Vorgabe dazu: minimale Bewegung in die richtige Stellu
     Communio, Meditate; Ten Chi Jin endet laut Wirktext nicht durch Bewegung, Job-Guide, Patch 7.5). Er kämpft gegen
     BossMods KI und gegen seine eigene Bewegungstaste. Dazu eine Signatur, die nach einem Patch eine falsche Funktion
     treffen kann, eine Verkettung mit BossMods eigenem Hook und eine Nachbildung seiner Eingabeprüfung.
-  - Bedrohung: seine Vorgabe, nichts zu empfehlen, was ihn für Schaden aus einer sicheren Position holt; Konzept 13,
-    „Blickwache: Anforderungen und tragende Annahmen“, B6 („Die Blickwache dreht, bewegt aber nie“).
+  - Bedrohung: seine Vorgabe, nichts zu empfehlen, was ihn für Schaden aus einer sicheren Position holt; Konzept 03,
+    „Anforderungen und tragende Annahmen (Blickwache)“, B6 („Die Blickwache dreht, bewegt aber nie“).
   - Bilanz: verworfen. Jede dieser Lücken ist in BossMods `MovementOverride` und `NormalMovement` gelöst; B1 baute nach,
     was in seinem Spiel schon läuft, mit eigenem Absturzrisiko.
 - *B2a, BossMods KI:* bewegt, wenn er sie einschaltet; dann folgt sie RSRs Seite (`FollowRSRDesiredPositional`,
@@ -709,7 +709,7 @@ zeigt die Ankunft, nicht das Stehenbleiben nach dem Fenster (T2). P4 hat keinen 
 - *Bewegungssperre beim Wirken (Konzept 03, „Bewegungssperre beim Wirken und die KI von BossMod“):* BossMods Gehen für
   Positionals fällt zwischen die GCDs. Die Nahkämpfer wirken kaum (Iaijutsu, Harpe); dort hält BossMod über
   `MaxCastTime`.
-- *Blickwache (Konzept 13, „Blickwache: Anforderungen und tragende Annahmen“):* Sie dreht und bewegt nicht. True North
+- *Blickwache (Konzept 03, „Anforderungen und tragende Annahmen (Blickwache)“):* Sie dreht und bewegt nicht. True North
   dreht nichts.
 - *Avarice:* liest dasselbe Signal und zeigt unter True North keine Seite.
 

@@ -213,7 +213,7 @@ bei „Look“ vom echten Auge weg, in Verhängnis oder Versteinerung.
 Ort: Blickwache, Zuordnung des Auges eines Markers.
 Nächster Schritt: ohne Messung nur ein Wirken zählen, dessen Blattdauer der Dauer aus dem Markerpfad gleicht, sonst kein
 Blick; Code in Schritt 3.
-Konzept 13, „Blickangriffe: nicht in einen Blick drehen“.
+Konzept 03, „Blickangriffe: nicht in einen Blick drehen“.
 
 ### Markertreffer: Plan endet mit dem kürzesten Verzug · N
 
@@ -1471,6 +1471,17 @@ Ort: `SingleHitReachesPlayer`, Tankzweig von `ShouldAddDefenseSingle`.
 Nächster Schritt: Treffer nur als Ziel des Wirkenden oder mit höchster Feindschaft; Code in Schritt 3.
 Konzept 13, „Wen ein gelisteter Flächencast erreicht“.
 
+### Blickrichtung beim Ablauf: No-Casting-Fall (b) und Zwangsmarsch-Halten abgleichen · N
+
+Unter Glossomorph, Flesh Forward und Back und Directed Grotesquerie geht die Wirkung beim Ablauf in die Blickrichtung
+wie beim Marschbefehl. RSR sperrt dort in den letzten 3 s jeden Druck, auch Aktionen, die nicht drehen, und davor
+keinen; beim Marschbefehl hält es nur Aktionen, die drehen oder springen, über ein gemessenes Fenster. Dieselbe Lage
+kostet so entweder unnötig Schaden oder lässt eine Drehung vor den letzten 3 s zu.
+Ort: `NoCastingStatusHelper.ResolveWindow`, `FacingHold`.
+Nächster Schritt: am Code die beiden Wege vergleichen und eine Regel für Wirkungen in Blickrichtung beim Ablauf
+ableiten; Code in Schritt 3.
+Konzept 03, „Blickrichtung halten vor einem Zwangsmarsch“.
+
 ### Blickwache: Ort des Auges bei Thordan und Break IV · N
 
 Für Thordans Blick (#5257 und Verwandte) und Break IV von Cloud of Darkness setzt RSR das Auge beim Wirkenden, weil keine dieser
@@ -1479,7 +1490,7 @@ Punkt weg, bis der Rückfall nach einem Treffer greift.
 Ort: Blickwache, Klassen unter *Unsicher*, `gaze_actions.py`.
 Nächster Schritt: je Klasse am Paketort belegen, dass der Wirkende am Auge steht, sonst die Ausnahme streichen; Code in
 Schritt 3.
-Konzept 13, „Blickangriffe: nicht in einen Blick drehen“.
+Konzept 03, „Blickangriffe: nicht in einen Blick drehen“.
 
 ### Blickwache: Rand von 1° statt der gemessenen Unschärfe · N
 
@@ -1487,7 +1498,7 @@ RSR hält 1° Abstand zur Grenze eines Blicks, gemessen ist eine Unschärfe von 
 schmaler als nötig; ein fester Wert ohne Herleitung.
 Ort: Blickwache, Wahl der Richtung.
 Nächster Schritt: den Rand aus der gemessenen Unschärfe ableiten; Code in Schritt 3.
-Konzept 13, „Blickangriffe: nicht in einen Blick drehen“.
+Konzept 03, „Blickangriffe: nicht in einen Blick drehen“.
 
 ### Vorfilter: Zeitfenster an kurzen gelisteten Casts nachzählen · N
 
@@ -2079,6 +2090,27 @@ Auflösung: Werte aus Wirkdauer und Abklingzeit ableiten oder als Ausnahme mit L
 Konzept 09, „Ohne Vorhersage: die Zeitregel“.
 
 ## Warten auf Daten oder Fremde
+
+### Blickwache: Annahmen T3, T5, T8 ohne Vorhersage · N
+
+Drei tragende Annahmen der Blickwache haben keine Vorhersage: der Aktionskegel von 45° und von 75° beim Zauber (T3),
+dass jede ausgeführte Aktion durch `UseActionLocation` läuft (T5), und dass das Auge eines Markers der Wirkende ist,
+dessen Wirken mit dem Marker endet (T8). Stimmt eine nicht, dreht RSR in einen Blick oder vom echten Auge weg, bis der
+Rückfall nach einem Treffer greift.
+Ort: Blickwache.
+Auflösung: je Annahme eine Vorhersage in `predictions/` (Schritt 3); T8 entscheidet erst ein Upload aus Windurst
+(Shinryu, Hollow King).
+Konzept 03, „Anforderungen und tragende Annahmen (Blickwache)“.
+
+### Blickwache: Abstand aus Bewegung und Rückdrehung ohne Beobachtung · N
+
+Zwei Mechaniken der Blickwache greifen nur in Bewegung oder neben einem zweiten Werkzeug, das dreht: der Zuschlag auf
+jeden gesperrten Bogen aus der Bewegung von Spieler und Auge, und die Sperre nach einer zurückgenommenen Drehung. Ihr
+Preis ist Sperre in genau diesen Lagen; ob sie im Spiel je greifen, ist unbelegt.
+Ort: Blickwache, gesperrte Bögen und „gaze: turn undone …“.
+Auflösung: Zeigt ein Upload mit Blicken weder eine Zeile „gaze: turn undone …“ noch einen Treffer in Bewegung, wird ihr
+Rückbau mit Bilanz geprüft.
+Konzept 03, „Anforderungen und tragende Annahmen (Blickwache)“.
 
 ### Radiant Aegis bei Tankbustern auf den Tank: Quelle der Abwehr · N
 

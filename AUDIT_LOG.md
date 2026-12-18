@@ -35343,6 +35343,85 @@ ein Commit und ein Eintrag. Teil 1 reicht von der Leitfrage bis zum Ende von „
   `check_action_names.py`, `check_concept_structure.py --strict`; Vermerkabgleich ohne Abweichung in Teil 1;
   `run_ci_checks.py` vor dem Commit.
 
+### A1144 · Audit je Konzept, Schritt 2: Konzept 13, Teil 2 (Blickwache und Zwangsmarsch) (18.12.2026)
+
+Schritt 2 seines Auftrags vom 16.12.2026: Form, Aktualität und Zuständigkeit von `13-aoe-damage-classification.md` ohne
+Code, am Stand b7349f734. Teil 2 umfasst „Blickangriffe: nicht in einen Blick drehen“ und „Blickrichtung halten vor einem
+Zwangsmarsch“ (Zeilen 472–1166 am Stand b7349f734).
+- *Mechanischer Durchgang* (18.12.2026, Chronikwörter, Zählungen ohne Datum, TODO-Verweise): 20 Hinweise, 7 davon
+  Befunde. Chronik: „sie zählen nicht mehr“ (A846-Nachtrag) und „Aktionen drehen wie bisher“; beide umformuliert. Zählungen
+  ohne Datum oder am alten Stand: 80 Stellen und 24 Stellen in BossModReborn 8ad17f97f (gestrichen, sie trugen nichts),
+  24 Klassen und die Zeilenzahlen der Blätter (jetzt „gezählt am 14.11.2026“), 230/60/170 aus zwei Ständen (jetzt nur
+  die 60 gelisteten mit Stand 8ad17f97f, 14.11.2026). Die übrigen 13 Chronikwörter beschreiben Spiel oder Regelverhalten.
+- *Lesender Durchgang* (18.12.2026, ein Hilfsagent gegen G1 bis G12, Bericht T33 im Notizordner): 17 Befunde, 1 hoch;
+  jeder am Text, an 02, 03, TODO und am Archiv (A801, A828, A846, A877, A1005, A1007) geprüft, alle zutreffend. Die
+  deutschen Namen, die der Prüfer ohne Netz nicht prüfen konnte, sind gegen die Spielblätter gehalten (xivapi v2,
+  `language=de`, 18.12.2026): Tödlicher Blick (#3281, #3499, #44355, #48152, #48153), Starren, Honigsüße
+  Front/Linke/Rechte, Vielsagender Glanz, Tödliche Vorsehung (#29821, #29828), Tödlicher Strahl (#48143), Verhängnis
+  (Status 210), „gerufen[a] Destrudo“ (BNpcName 14221); alle stimmen.
+- *Hoch:* Der Prüfgrad sagte „im Spiel ist kein Teil der Blickwache beobachtet“. Beobachtet sind am Tödlichen Strahl
+  des Taurus (Crucible, 14. bis 16.11.2026) das Wegdrehen, die Frist ohne Paket (A801) und der gestufte Rückfall (A828),
+  und am 17.11.2026 die bestandene Vorhersage `gaze-no-hit-after-turn` (A877). Der Prüfgrad nennt jetzt, was beobachtet
+  ist und was nicht (ein echter Blick mit Paket und Urteil, Marker, Status, Mitglied); die Spalte „Beleg heute“ heißt
+  „Beleg“, B3 trägt die Beobachtung vom 15.11.2026.
+- *Nach Zuständigkeit:* Blickwache und Zwangsmarsch gelten für alle Jobs und beantworten nicht die Größe einer Fläche
+  (Konzept 20, „Die Ordnung“); sie stehen jetzt in Konzept 03 vor „E · Strukturschwächen der Codebasis“, die
+  Anforderungen als „Anforderungen und tragende Annahmen (Blickwache)“ und „… (Zwangsmarsch)“. In 13 bleibt „Blickangriffe
+  und die Form“: Die Formprüfung kollidiert mit keinem Blick, mit Verweis auf 03. Gegenposition: Blickwache und
+  Flächenmessung teilen Messweg und Paketverzögerung; das ist ein gemeinsames Werkzeug, keine gemeinsame Frage, und
+  Konzept 03 führt den verwandten Fall (b) der No-Casting-Status schon. Nachgezogen: vier Verweise in 02, drei im TODO,
+  einer in 03 („B6“), die Leitfrage von 13 im Index, und nach der Ausnahme dieses Schritts die Konzeptnummer in 15
+  Kommentarzeilen (`ActionTargetInfo.cs`, `ActionManagerEx.cs`, `GazeWatch.cs`, `FacingHold.cs`,
+  `StatusHelper.FacingHold.cs`, `AnimationLockTweak.Timing.cs`, `ActionUpdater.cs`, `MajorUpdater.cs`,
+  `GazeActions.g.cs` und sein Generator `gaze_actions.py`); der Code sonst nicht gelesen (`check_concept_refs.py`: 482,
+  0 falsch; `gaze_actions.py --check` grün).
+- *Eingearbeitet* (Skript k13b im Notizordner):
+  - BossModReborns Blickschutz stand viermal, abweichend; Träger ist *Was BossModReborn tut* unter „Richtig stehen und
+    weiter treffen“ mit der Einschränkung auf seine eigene Warteschlange (`UpdateDetour`, 35a908ad7), die übrigen
+    Stellen verweisen. „Lücke, auch mit BossModReborn“ heißt „Lücke ohne BossModReborn ab 7.5.8.16“ und sagt zuerst, für
+    wen sie gilt; sie steht mit „Was ohne die Regel schützt“ vor den Optionen der Regel, die Regel selbst vorn.
+  - Doppelte Tatsachen auf je einen Träger: „Ohne Messung“ (das ganze Wirken), „Ende des Blicks“ (0,26 bis 0,30 s),
+    *Grenze* unter „Lernen und gestufter Rückfall“ (höchstens zwei Treffer).
+  - Chronik und Prüfvermerke entfernt („wie vor A774“, der Satz über den Widerspruch zu A786, „Befund der Prüfung,
+    niedrig“, „seine Rüge: …“, „niedrige Schwere“); „Gegen den heutigen Stand kamen 15 hinzu“ heißt „Gegenüber
+    35a908ad7 führt 078172423 15 Blicke mehr“.
+  - Optionen nach Inhalt statt „A770 lassen“, „A776 lassen“; die Optionen unter „Richtig stehen“ mit Wirkung und Preis.
+    Gegenthesen der Umkehrung in der Reihenfolge 3, 4, 5. Verweise mit Titel („Gegenthese 2 unter „Zeitraum und
+    Wegdrehen““, Konzept 02 „Positionals: wo stehen, wer bewegt, wann True North“). Die Zahl „291 Blick-Zeilen, 10
+    Bodenziel“ ohne Grundlage gestrichen; „29 Module“ mit Stand 30dea8fa2 und Datum 05.12.2026.
+  - displeased-crucible erklärt (earth-displeased, 20153dd, 16.11.2026; die Notizen schrieb ein LLM, A1005); was es bei
+    Lauda tut, steht in der Falsifikation (a).
+  - Neu: „Anforderungen und tragende Annahmen (Zwangsmarsch)“ mit Z1 bis Z3 (Sicherheit, keine Bewegung, alle Jobs)
+    und ZT1 bis ZT3 (Richtung beim Ablauf mit den Vorhersagen aus `predictions/2026-12-05.json`, Drehung im Marsch
+    unbelegt, Unseen Force relativ zur Blickrichtung).
+  - Der Vermerk zu „Blickmarker ohne gemessene Verzögerung: jeder Wirkende gilt als Auge“ ist *Defekt* mit „Preis der
+    Konstruktion“, wie der Eintrag unter Defekte.
+  - Neue TODO-Einträge: „Blickrichtung beim Ablauf: No-Casting-Fall (b) und Zwangsmarsch-Halten abgleichen“ (Offene
+    Arbeit; 03 Fall (b) und der Zwangsmarsch verweisen aufeinander), „Blickwache: Annahmen T3, T5, T8 ohne Vorhersage“
+    und „Blickwache: Abstand aus Bewegung und Rückdrehung ohne Beobachtung“ (Warten auf Daten); die Vermerke stehen an
+    T3, T5, T8, am Markerfenster und an den Kandidaten zum Rückbau.
+- *Zitate:* Der Umbruch stellte zwei Spurzitate auf je eine Zeile, die die Zitatprüfung (D3) erst dann sah; beide stehen
+  in der D3-Liste für Schritt 3 (`d3-findings-18-12.txt`). „unknown – its packet unseen“ ist eine Spurzeile eines
+  früheren Builds (14.11.2026, A801) und steht mit dieser Quelle in `doc_quotes_foreign.json`. „avoided, no harm seen“
+  steht sinngemäß ohne Anführung; ob die Spur so lautet, ist Schritt 3.
+- *Nicht geändert:* Die übrigen Wiederholungen von „Vorlauf plus Sperre“ verweisen auf ihren Träger; „Im Spiel
+  auswerten und lernen“ und „Lernen und gestufter Rückfall“ beschreiben dasselbe Lernen aus zwei Richtungen (Erkennung
+  und Stufen) und bleiben getrennt, weil die erste die Spielmechanik des Pakets trägt und die zweite die Regel.
+- *Vorhersage:* keine neue; die Annahmen ohne Vorhersage stehen im TODO.
+- *Für die Prüfung von 15 vorgemerkt:* 15, Vergleichstabelle, Zeile „Pausen (Blicke, Scanner)“: „keine; BossModReborn
+  deckt das im eigenen Modul“ übergeht RSRs Blickwache.
+- *Für Schritt 3 vorgemerkt:* ob die Spur „avoided“ mit dem Zusatz ohne Schaden so schreibt; ob die Zeile „gaze: unknown
+  …“ noch besteht; die Wege `NoCastingStatusHelper.ResolveWindow` und `FacingHold` für Wirkungen in Blickrichtung beim
+  Ablauf; je Annahme T3, T5, T8 eine maschinenlesbare Vorhersage.
+- *Eigene Fehler:* `rewrapblocks.py` lief auch über `TODO.md` und zog dort „Ort:“, „Nächster Schritt:“ und „Konzept“
+  in den Fließtext; aus dem Stand davor wiederhergestellt und die neuen Einträge je Zeile umbrochen. Die Sicherung vor
+  dem Skript im Notizordner (`pre-k13b`) wurde danach mit dem Stand nach dem Skript überschrieben; der Ausgangsstand
+  liegt unverändert in b7349f734. Der Umbruch ließ vier Zeilen mit einem „…“-Zitat ungebrochen (148 bis 398 Zeichen);
+  von Hand gebrochen.
+- *Prüfgrad:* statisch am Text; Namen an den Spielblättern; `check_doc_currency.py --strict`, `check_md_tables.py`,
+  `check_concept_identifiers.py --strict`, `check_concept_refs.py`, `check_concept_links.py`, `check_action_names.py`,
+  `check_concept_structure.py --strict`, `gaze_actions.py --check` und `run_ci_checks.py` grün.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

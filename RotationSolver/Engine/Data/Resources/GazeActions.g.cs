@@ -4,7 +4,7 @@
 namespace RotationSolver.Engine.Data.Resources;
 
 /// <summary>
-/// The actions BossModReborn's fight modules treat as gazes (concept 13, "Blicke ohne Kennzeichen, aus BossModReborns
+/// The actions BossModReborn's fight modules treat as gazes (concept 03, "Blicke ohne Kennzeichen, aus BossModReborns
 /// Modulen", A772, A776): ids only, from its CastGaze and CastGazes components and its own gaze classes.
 /// </summary>
 internal static class GazeActions

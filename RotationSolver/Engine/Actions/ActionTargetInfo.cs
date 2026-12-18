@@ -175,7 +175,7 @@ public partial struct ActionTargetInfo(IBaseAction action)
 		}
 
 		// A770: an action that turns the player to its target takes no target that would turn him into a gaze reaching him
-		// (concept 13, "Nicht in einen Blick drehen").
+		// (concept 03, "Nicht in einen Blick drehen").
 		// A789: melee actions carry range -1 in the sheet, 0 is around oneself; an action that moves the player to its target
 		// faces it until it lands, with or without NeedToFaceTarget (Thunderclap, Slither).
 		var moves = action.Action.AffectsPosition;
@@ -190,7 +190,7 @@ public partial struct ActionTargetInfo(IBaseAction action)
 			// A809: and the while the server keeps the facing after it goes off - its lock (a move's is in its cast time).
 			var keeps = moves ? 0f : ActionManagerEx.CurrentLockTweak?.AbilityWindow(action.ID) ?? 0f;
 
-			// A1007 (concept 13, "Blickrichtung halten vor einem Zwangsmarsch"): close before a march order or throw runs out,
+			// A1007 (concept 03, "Blickrichtung halten vor einem Zwangsmarsch"): close before a march order or throw runs out,
 			// and while the player marches, no target - the facing then is the direction of the march.
 			if (FacingHold.Holds(castTime, startsIn, keeps))
 			{
