@@ -1509,6 +1509,15 @@ Nächster Schritt: die Auszählung an seinen jüngsten Protokollen wiederholen, 
 dieser Bilanz entscheiden.
 Konzept 13, „Der Vorfilter davor: der unterbrechbare Cast“.
 
+### Kegelform: Winkel aus dem Omen am Modulcode gegenprüfen · N
+
+Zeigt das Omen eines Kegels nicht den Winkel des Treffers, zählt RSR Mitglieder am Rand als nicht getroffen;
+Selbstschutz, Flächenabwehr und die Sperre des Zauberbeginns fehlen dort.
+Ort: Formprüfung der Kegel, Winkel aus dem Omen.
+Nächster Schritt: je Kegelaktion mit „fan“ im Omen den Winkel im Modulcode von BossModReborn (`AOEShapeCone`) mit dem
+Omen vergleichen, wie bei den Ringen (A922).
+Konzept 13, „Wen ein gelisteter Flächencast erreicht“.
+
 ### Flächenanzeige: Abstimmung mit BossMods Anzeige in der Welt · N
 
 In einem Kampf mit BossMod-Modul und dessen Anzeige in der Welt zeichnet RSR womöglich auch die Flächen nicht, die das
@@ -1532,7 +1541,7 @@ Konzept 13, „Flächenanzeige: eine richtige Anzeige je Wirken (Spiel, BossMod,
 Gilt die Bedingung „man kann dem Kreis entkommen“ in jedem Bild, verschwindet die Markierung kurz vor dem Treffer, während
 er noch darin steht.
 Ort: Flächenanzeige, Kreise mit festem Mittelpunkt.
-Nächster Schritt: am Code prüfen; ein einmal gezeichneter Kreis bleibt bis zum Treffer; Code in Schritt 3.
+Nächster Schritt: am Code prüfen, ob ein einmal gezeichneter Kreis bis zum Treffer bleibt; Code in Schritt 3.
 Konzept 13, „Flächenanzeige: eine richtige Anzeige je Wirken (Spiel, BossMod, Splatoon, RSR)“.
 
 ### Sperren vor Limit Break und Kanal: ungelisteter Cast, der alle erreicht · N
@@ -2090,6 +2099,17 @@ Auflösung: Werte aus Wirkdauer und Abklingzeit ableiten oder als Ausnahme mit L
 Konzept 09, „Ohne Vorhersage: die Zeitregel“.
 
 ## Warten auf Daten oder Fremde
+
+### Flächengröße: Annahmen ohne Vorhersage · N
+
+Zwei tragende Annahmen der Flächengröße haben keine Vorhersage: dass ein großer unterbrechbarer Cast nicht zuverlässig
+unterbrochen wird, und dass die Treffer eines Rudels landen, bevor eine Heilung dazwischen landet. Stimmt die erste
+nicht, geht je unterbrochenem großem Cast eine Minderung umsonst aus; stimmt die zweite nicht, mindert RSR vor einem
+Rudel öfter als nötig.
+Ort: Flächengröße, Weg für große unterbrechbare Casts und Serie.
+Auflösung: je Annahme eine Vorhersage in `predictions/` (Schritt 3), ausgewertet am nächsten ACT-Mitschnitt mit großen
+unterbrechbaren Casts und Rudeln.
+Konzept 13, „Anforderungen und tragende Annahmen“.
 
 ### Blickwache: Annahmen T3, T5, T8 ohne Vorhersage · N
 

@@ -35422,6 +35422,84 @@ Zwangsmarsch“ (Zeilen 472–1166 am Stand b7349f734).
   `check_concept_identifiers.py --strict`, `check_concept_refs.py`, `check_concept_links.py`, `check_action_names.py`,
   `check_concept_structure.py --strict`, `gaze_actions.py --check` und `run_ci_checks.py` grün.
 
+### A1145 · Audit je Konzept, Schritt 2: Konzept 13, Teil 3 (Unterdrückung, Vorfilter, Anzeige, Messung, Maßstab) (18.12.2026)
+
+Schritt 2 seines Auftrags vom 16.12.2026: Form, Aktualität und Zuständigkeit von `13-aoe-damage-classification.md` ohne
+Code, am Stand 7fb87cdb5. Teil 3 umfasst „Wen die Unterdrückung erreicht“ bis „Warum der Anteil und nicht die Potenz“
+(Zeilen 485–1009 am Stand 7fb87cdb5).
+- *Mechanischer Durchgang* (Bericht T34 am Stand 40315eeef, Chronikwörter, Zählungen ohne Datum, TODO-Verweise): 10
+  Hinweise, 4 Befunde; dazu der Vermerkabgleich am Stand 7fb87cdb5: vier Vermerke, jeder im passenden TODO-Abschnitt.
+- *Lesender Durchgang* (18.12.2026, ein Hilfsagent gegen G1 bis G12, Bericht T34 im Notizordner): 15 Befunde, 2 hoch;
+  jeder am Text, an 07, 08, 20, TODO und am Archiv (A120, A480, A921, A922, A96, A99, C70, C142) geprüft, alle
+  zutreffend. Die deutschen Namen sind gegen die Spielblätter gehalten (xivapi v2, `language=de`, 18.12.2026): Megatod
+  (#6090), Nekrotische Gefahr (#40646), Impakt (#36794), Bestialisches Brüllen (#40610), Voller Schwinger (#7378),
+  Ersticken des Fleisches (#48882), Chemiebombe, Explosion, Verfluchter Blick, Großer Meteorit, Dunkler Regen,
+  Kritzelei, Schockwelle, Augen auf mich, Schlangenpeitsche, Meteoreinschlag (je als Aktionsname vorhanden),
+  „verflucht[a] Augäpfel“ (BNpcName 14727); alle stimmen.
+- *Hoch:*
+  - Die Vorausheilung stand in 13 an der Schwelle `HealthAreaAbility` (0,75) mit `StateUpdater.AreaDamage`. Konzept 08,
+    „Heilung vor dem angekündigten Treffer“, trägt sie an der Linie der Gefährdungsklasse 1 und schließt die
+    Heilschwellen der Flaggen ausdrücklich aus (A292). 13 verweist jetzt auf 08 und nennt nur, warum sie die
+    unbewertete Erkennung liest: eigene Linie, eigener Schalter. Ob `StateUpdater.AreaDamage` daneben eine
+    Flächenheilflagge an `HealthAreaAbility` setzt, ist Schritt 3.
+  - Die Fluchtbedingung fester Kreise stand als geltend („bleibt bis zum Treffer“) und zugleich offen mit „Preis:
+    keiner“. Jetzt: Regel wie bisher, Vermerk *Offen*: gebaut ist die Bedingung je Bild (A921), ob ein gezeichneter
+    Kreis bleibt, ist nicht geprüft; der TODO-Eintrag fragt das.
+- *Nach Zuständigkeit:* Die Flächenanzeige beantwortete die Leitfrage von 13 nicht. Leitfrage (13 und Index) erweitert
+  um „wer zeigt sie dem Spieler“, Konzept 20, „Die Ordnung“, führt `13` als „Größe, Reichweite und Anzeige einer
+  Fläche“. Gegenposition: Die Anzeige ist ein Overlay für alle Jobs und gehörte nach 03 neben die Hilfsfenster. Sie
+  hält nicht: Die Anzeige hängt an derselben Formkenntnis (Ring, Kegel, Omen) wie die Formprüfung in 13, und eine
+  Verlegung trennte die Belege der Ringe (A922) von ihrem zweiten Verbraucher.
+- *Eingearbeitet* (Skript k13c im Notizordner):
+  - Leser-Tabelle um die Vorausheilung und die Heilzielwahl (Klasse 3) ergänzt; der Absatz zur Heilzielwahl auf den
+    Grund gekürzt, die Klasse trägt 07, „Gefährdungsklassen statt einer Kette von Kurzschlüssen“.
+  - Der Weg über BossModReborn auf einen Absatz gekürzt mit Verweis auf 08; „UseBmrTimeline eingeschaltet“ mit Datum
+    und C70.
+  - Seine Beobachtung „Schimmerschild und Addle mal, mal nicht“ hat zwei Ursachen (Unterbrechbarkeitsfilter, noch nicht
+    bewertete Aktion); beide Stellen nennen jetzt die andere.
+  - Der Tankbuster-Satz aus A9 steht beim Absatz zu A9, nicht beim Zeitfenster des Vorfilters.
+  - „Was gilt (A921)“ heißt „Die Regel (A921)“; der BossMod-Punkt sagt die Regel je Aktion und im Vermerk, was gebaut
+    ist (Weichen im ganzen Modulkampf, keine Sperre gegen die Doppelung, A921).
+  - Innenradius der Ringe: Der Beleg am Modulcode (A922) steht jetzt in „Warum die Form so gemessen wird“, der Absatz
+    „RSRs Innenradius, am Modulcode bestätigt“ ist gestrichen, der Splatoon-Punkt verweist für den Innenradius
+    dorthin.
+  - Verfluchter Blick 38 % eingeführt; C142 als Beleg der richtigen Verkettung.
+  - Zählungen datiert (Splatoon- und BossMod-Zählungen 19.11.2026, A921, A922; „sechs Mitschnitte, 25.10. bis
+    01.11.2026“; „Sein Upload vom 01.11.2026“, A480; „850 Einträge des ausgelieferten Bestands“ mit Verweis auf
+    „Antwort“).
+  - Chronik entfernt: „liest nur noch“, „Bis dahin lasen beide“, „seitdem“, „so wie heute schon“, „seit A441“,
+    „(gewählt, Stufe 1)“.
+  - Verweise mit Titel: „Ausweichen in der Sperre (Tank, Heiler)“, „Das untere Ende braucht keine eigene Konstante“,
+    „seiner Vorgabe („Antwort“, „Vorgabe des Auftraggebers“)“; „Raidwides reichen 30 bis 100 Yalm“ auf die gemessene
+    Menge eingegrenzt.
+  - Anforderungen: F6 (seine Meldung vom 20.09.2026, großer unterbrechbarer Cast, A120), F7 (Wiederholung im Training,
+    A99), F8 (sein Auftrag vom 19.11.2026, Flächenanzeige, mit den Vorhersagen aus `predictions/2026-11-19.json`);
+    meine Ableitungen aus F1 (Serie, Grenze der ganzen Gesundheit, null ohne Barriere, Erkennung ohne Entscheidung).
+    Neue tragende Annahmen: großer unterbrechbarer Cast wird nicht zuverlässig unterbrochen; Rudeltreffer landen vor
+    einer Heilung.
+  - Neue TODO-Einträge: „Kegelform: Winkel aus dem Omen am Modulcode gegenprüfen“ (Offene Arbeit), „Flächengröße:
+    Annahmen ohne Vorhersage“ (Warten auf Daten); „Flächenanzeige: Fluchtbedingung fester Kreise“ fragt jetzt, ob der
+    Kreis bleibt.
+- *Befund in Teil 1, beim Audit von Teil 1 (A1143) übersehen:* „Warum die Form so gemessen wird“ belegte Kegel und Ringe
+  mit einem Abgleich an BossModReborns Kommentarzeilen (945 von 953 Kegeln). Diese schreibt sein Analysewerkzeug aus
+  demselben Blatt, den Kegelwinkel aus demselben Omen (`AbilityInfo.DescribeShape`, `DetermineConeAngle`, BossModReborn
+  7a157cc, gelesen 18.12.2026); der Abgleich ist zirkulär. Für Ringe trägt der Modulcode (A922), für Kegel ist der
+  Winkel aus dem Omen nicht unabhängig belegt. Tragende Annahme, Gegenthese 1 und der Abschnitt sagen das; der Abgleich
+  am Modulcode steht im TODO.
+- *Nicht geändert:* Die Antwort nennt die Obergrenze 0,25 mit einem Satz und verweist für die Herleitung auf „Der
+  Maßstab“; das ist Zusammenfassung, keine zweite Herleitung.
+- *Vorhersage:* keine neue; die Annahmen ohne Vorhersage stehen im TODO.
+- *Für Schritt 3 vorgemerkt:* ob `StateUpdater.AreaDamage` eine Flächenheilflagge an `HealthAreaAbility` setzt und wie
+  sie zur Vorausheilung in 08 steht; ob die Flächenanzeige einen gezeichneten festen Kreis bis zum Treffer hält; ob
+  `DefenseTrace.log` den Weg für große unterbrechbare Casts nennt (Messweg F6); je neue Annahme eine Vorhersage.
+- *Eigene Fehler:* Der Befund zur Zirkularität des Kegelabgleichs lag in Teil 1 und blieb dort ungesehen (A1143). Der
+  erste Lauf von k13c scheiterte an einem geraden Anführungszeichen im Text (`„nicht bewertet"`); da das Skript erst
+  am Ende schreibt, blieb der Baum unverändert. Die Fremdbezeichner `AbilityInfo.DetermineConeAngle` und `AOEShapeCone`
+  meldete erst die Prüfung; eingetragen mit Quelle.
+- *Prüfgrad:* statisch am Text; Namen an den Spielblättern; BossModReborn-Quelltext 7a157cc gelesen;
+  `check_doc_currency.py --strict`, `check_md_tables.py`, `check_concept_identifiers.py --strict`,
+  `check_concept_refs.py`, `check_concept_links.py`, `check_action_names.py`, `check_concept_structure.py --strict` grün.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

@@ -1,7 +1,7 @@
 # 13 · Schadenspotential der Flächenaktionen
 
-**Leitfrage:** Wie hart schlägt eine angekündigte Flächenaktion – oder ein Tankbuster –, wen erreicht sie, und woher
-weiß der Baum das?
+**Leitfrage:** Wie hart schlägt eine angekündigte Flächenaktion – oder ein Tankbuster –, wen erreicht sie, woher weiß
+der Baum das, und wer zeigt sie dem Spieler?
 
 ## Antwort
 
@@ -125,20 +125,35 @@ einen abgeschalteten Baustein als unwirksamen gemeldet.
 | F3 | Sich nicht zu 100 % auf BossModReborn verlassen (seine Begründung der eigenen Liste) | Ein gelisteter Cast öffnet die Abwehr auch ohne Modul; die cactbot-Casts stehen ab Werk in der Liste | „Antwort“; „Die mitgelieferten Listen: Upstream und cactbot“ | A620 | `DefenseTrace.log`: Flächenabwehr mit gelistetem Cast ohne BossModReborn-Quelle |
 | F4 | Sicherheit der Gruppe vor Schaden, gewichtet mit der Wahrscheinlichkeit (Spielweise) | Gruppenminderung nur, wenn der Cast ihn oder mindestens zwei lebende Mitglieder erreicht | „Wen ein gelisteter Flächencast erreicht“, Punkt „Die Flagge fragt nach der Gruppe“ | A218 | `DefenseTrace.log`: Form, Abstände und „reaches you“ in der Quellenzeile |
 | F5 | Seine Meldung: Radiant Aegis bei Tankbustern auf den Tank (28. und 29.09.2026) | Eine Aktion, die nur ihn schützt, fällt im Abwehrpfad nur, wenn der öffnende Treffer ihn erreicht | „Selbstschutz in jedem Abwehrpfad, zentral“ | A233 | `DefenseTrace.log` „area hit reaches you“ und „single hit reaches you“ mit der Wahl dazu |
+| F6 | Seine Meldung: Schimmerschild und Addle fallen mal, mal nicht (20.09.2026) | Ein großer gemessener Flächencast (erwarteter Anteil ab 0,25) öffnet die Minderung im letzten GCD vor dem Treffer, auch wenn er unterbrechbar ist; ein gemessener großer Treffer wird ohne Blick auf die Gesundheit gemindert | „Der Vorfilter davor: der unterbrechbare Cast“; „Der Maßstab: der gemessene Anteil, mit belegter Obergrenze“ | A108, A120 | ACT-Mitschnitt: Minderung vor der Landung eines unterbrechbaren großen Casts; ob `DefenseTrace.log` diesen Weg nennt, prüft Schritt 3 |
+| F7 | Der Gewinn zeigt sich bei Wiederholung, etwa im Training von Extreme und Savage (seine Vorgabe, A99) | Jeder Anstieg des Werts wirkt beim nächsten Cast; innerhalb einer Spielversion sinkt er nicht | „Was die Bewertung im Kampf ändert“; „Fortgeschrieben wird als Höchstwert über alle Durchläufe einer Spielversion“ | A99 | `HostileCastingAreaPotential.json` nach zwei Versuchen desselben Kampfs |
+| F8 | Sein Auftrag vom 19.11.2026: Splatoons nachweislich falsche Anzeigen unterbinden, Wechselwirkung mit BossMods Anzeige klären | Für jedes Flächenwirken zeigt genau die Quelle, die seine Form kennt; ein Ring mit Omen, den Splatoon nachweislich falsch zeichnet, steht in Splatoons Sperrliste | „Flächenanzeige: eine richtige Anzeige je Wirken (Spiel, BossMod, Splatoon, RSR)“ | A921, A922 | `DefenseTrace.log` „area display:“ (Vorhersagen `area-display-blocked-ring-line-form`, `area-display-settings-readable`) |
+
+Meine Ableitungen aus F1: die Serie als ein Angriff (A349, A480), die Grenze bei der ganzen Gesundheit samt Barriere
+(A298), null ohne Barriere als Wert 0 (A366) und die Erkennung ohne Entscheidung (C72). Sie bestimmen, was als Anteil
+abgelegt wird und wer ihn liest.
 
 Meine Ableitungen aus F4 und F5: die Form aus den Spieldaten mit dem Fehler auf der Seite des Schutzes (A731), die
 Wirkrichtung und der Ort aus dem Client (A766), die gleichnamigen Treffer mehrteiliger Angriffe (A765) und die eigene
 Messung, ob ein Cast ihn erreichte (A205, A272). Sie bestimmen, wen ein Treffer erreicht.
 
 **Tragende Annahmen**, je mit dem, was geschieht, wenn sie nicht stimmt, und dem Lauf, der sie prüft:
-- *Das Omen zeigt die Form des Treffers* (Abgleich mit BossModReborn: Winkel und Reichweite bei 945 von 953 Kegeln,
-  A731). Stimmt es nicht, fehlt am Rand der Schutz, wo der Server weiter trifft; die Flächentabelle lernt die Größe,
-  nicht die Form. *Vorhersage:* In `DefenseTrace.log` folgt auf eine Quellenzeile mit „area hit reaches you False“ keine
-  Landung desselben Casts mit „reached you“; folgt eine, ist die Annahme für diese Aktion widerlegt.
+- *Das Omen zeigt die Form des Treffers* (Ringe am Modulcode von BossModReborn belegt, A922; Kegel nur an dessen
+  Kommentarzeilen, die aus demselben Omen geschrieben sind, also nicht unabhängig, „Warum die Form so gemessen wird“).
+  Stimmt es nicht, fehlt am Rand der Schutz, wo der Server weiter trifft; die Flächentabelle lernt die Größe, nicht die
+  Form. *Vorhersage:* In `DefenseTrace.log` folgt auf eine Quellenzeile mit „area hit reaches you False“ keine Landung
+  desselben Casts mit „reached you“; folgt eine, ist die Annahme für diese Aktion widerlegt.
 - *Ein Cast, der ihn zuletzt verfehlte, verfehlt ihn wieder* (Option „Skip area defence for casts that missed you“).
   Stimmt es nicht, fehlt beim nächsten Wirken seine Flächenabwehr, bis er getroffen ist. *Vorhersage:* Eine Landung mit
   „reached you“ nach einem Wirken, für das die Abwehr wegen der verfehlten letzten Landung ausblieb, widerlegt sie für
   diese Aktion.
+- *Ein großer unterbrechbarer Cast wird nicht zuverlässig unterbrochen* (A120: der Beschwörer hat keinen Interrupt, und
+  ein Tank setzt Interject nicht immer ein). Stimmt es nicht, geht je unterbrochenem großem Cast eine Minderung umsonst
+  aus, ihre Abklingzeit fehlt am nächsten Treffer. *Vorhersage:* offen (TODO, „Flächengröße: Annahmen ohne Vorhersage“);
+  prüfbar im ACT-Mitschnitt an der Zahl unterbrochener gegen gelandeter großer Casts.
+- *Die Treffer eines Rudels landen, bevor eine Heilung dazwischen landet* (Serie angreifbarer Gegner, A480: höchstens
+  drei Landungen in 2,9 s). Stimmt es nicht, bewertet die Summe das Rudel zu hoch, und die Minderung fällt öfter als
+  nötig; die Fehlerrichtung ist sicher. *Vorhersage:* offen (TODO, „Flächengröße: Annahmen ohne Vorhersage“).
 - *Die Maske von BossModReborn nennt die Getroffenen* (A220, A273). Stimmt es nicht, fehlt bei „hits you False“ der
   Selbstschutz für einen Treffer, der ihn doch erreicht. *Vorhersage:* Auf eine Abwehrzeile mit „hits you False“ folgt
   kein gegnerischer Treffer auf ihn zum vorhergesagten Zeitpunkt; folgt einer, ist sie für dieses Modul widerlegt.
@@ -276,27 +291,32 @@ und ließ ihn weiterwirken; die Sperre zum Ausweichen griff nicht.
 
 **Warum die Form so gemessen wird (A731).** Welche Form um den Trefferkreis des Wirkenden weiter reicht, sagt die Art:
 BossModReborns Analysewerkzeug beschreibt Art 3, 4 und 5 als „range X+R", Art 2, 12 und 13 als „range X"
-(`Replay/Analysis/AbilityInfo.DescribeShape`, 2087153c2, Werkzeugquelle), und seine Module bauen die Formen danach:
-Wing Cutter (#331, Art 3, Reichweite 6, Trefferkreis 0,9) als Kegel von 6,9 y und 60° (`D260NorthernBateleur`).
-Kegelwinkel und Innenradius stehen im Pfad des Omens (Blatt `Omen`): `gl_fan060_1bf` ist ein Kegel von 60°,
-`gl_sircle_2010bf` ein Ring mit den Zahlen 20 und 10. Abgeglichen an allen Aktionen, deren Form BossModReborn im
-Kommentar nennt (ffxiv-datamining 52a72b3, 12.11.2026): Bei 945 von 953 Kegeln stimmen Winkel und Reichweite; die acht
-übrigen nennen eine Reichweite mit eingerechnetem Trefferkreis oder einen halben Winkel bei einem Omen `er_gl_fan…`.
-Beim Ring ist nicht einheitlich, wie die Zahlen gelten: Wo der Pfad dieselbe Außenreichweite nennt wie das Blatt,
-stimmen 221 Ringe; wo nicht, passt 32-mal der Innenradius im Verhältnis (Zahl mal Reichweite durch Pfadreichweite) und
-10-mal die Zahl selbst, auch beim selben Omen (`gl_sircle_1005bf`: #32841 innen 6, #46903 innen 5). RSR nimmt den
-kleineren der beiden: Er zählt mehr Mitglieder als getroffen, der Fehler liegt auf der Seite des Schutzes. Ebenso
-zählt der größere Winkel bei `er_gl_fan…`.
+(`Replay/Analysis/AbilityInfo.DescribeShape`, 2087153c2, Werkzeugquelle), und seine Module bauen die Formen danach: Wing
+Cutter (#331, Art 3, Reichweite 6, Trefferkreis 0,9) als Kegel von 6,9 y und 60° (`D260NorthernBateleur`). Kegelwinkel
+und Innenradius stehen im Pfad des Omens (Blatt `Omen`): `gl_fan060_1bf` ist ein Kegel von 60°, `gl_sircle_2010bf` ein
+Ring mit den Zahlen 20 und 10. Abgeglichen an allen Aktionen, deren Form BossModReborn im Kommentar nennt
+(ffxiv-datamining 52a72b3, 12.11.2026): Bei 945 von 953 Kegeln stimmen Winkel und Reichweite; die acht übrigen nennen
+eine Reichweite mit eingerechnetem Trefferkreis oder einen halben Winkel bei einem Omen `er_gl_fan…`. Unabhängig ist
+dieser Abgleich nicht: Die Kommentare schreibt BossModReborns Analysewerkzeug aus demselben Blatt, den Winkel aus
+demselben Omen (`AbilityInfo.DetermineConeAngle`, 7a157cc, 13.12.2026, Werkzeugquelle). Er zeigt, dass RSR das Blatt
+liest wie dieses Werkzeug, nicht dass das Omen den Winkel des Treffers zeigt; das belegt erst der Modulcode.
+*Offen* (TODO, „Kegelform: Winkel aus dem Omen am Modulcode gegenprüfen“). Beim Ring belegt der Modulcode, wie die
+Zahlen gelten (BossModReborn 8d5ff8e21, 19.11.2026, A922): Von 120 Ringen mit Ziffern im Omen nennen 105 im Omen die
+Reichweite selbst, dann sind beide Lesarten gleich. In den zehn übrigen liegt der Außenrand auf der Reichweite, der
+Innenradius achtmal als Anteil (Zahl mal Reichweite durch Pfadreichweite), zweimal als die Zahl selbst (Blazing Ring:
+Omen 4008, im Modul 8–25). Keine Lesart gilt allgemein. RSR nimmt den kleineren der beiden: Er zählt mehr Mitglieder als
+getroffen, der Fehler liegt auf der Seite des Schutzes. Ebenso zählt der größere Winkel bei `er_gl_fan…`.
 - *Im Kampf:* Wer hinter einem Frontalkegel oder im Innenkreis eines Rings steht, gilt als nicht getroffen. Der
   Selbstschutz (Radiant Aegis, Tengentsu, Third Eye), Surecast und Abtausch (A701) und die Heilung vor dem Treffer gehen
   dort seinetwegen nicht, die Flächenabwehr nur, wenn die Form mindestens zwei andere Mitglieder erreicht; ein Zauber-
   oder Kanalbeginn wird für einen solchen Zauber gesperrt, wenn er den Spieler sicher erreicht und ein Schritt
   hinausführt (`CastCertainlyDodgeable`). Wer vor einem Kegel der Art 3, an einer Linie der Art 4 oder in einem Kreis
   der Art 5 steht, gilt auch im Saum des Trefferkreises als getroffen und bekommt dort den Schutz.
-- *Gegenthese 1 – Das Omen zeigt nicht die Trefferform:* Die Anzeige und der Treffer des Servers können abweichen.
-  Teilweise widerlegt: Der Abgleich mit BossModReborn, dessen Module aus Mitschnitten gebaut sind, stimmt bei fast allen
-  Kegeln; beim Ring nimmt RSR den kleineren Innenradius. *Preis:* Wo der Server weiter trifft als das Omen, fehlt der
-  Schutz für den Rand; dort bleibt der gelernte Treffer (`HitSeries`, die Flächentabelle) unberührt.
+- *Gegenthese 1 – Das Omen zeigt nicht die Trefferform:* Die Anzeige und der Treffer des Servers können abweichen. Für
+  Ringe widerlegt am Modulcode von BossModReborn, dessen Module aus Mitschnitten gebaut sind (A922); RSR nimmt den
+  kleineren Innenradius. Für Kegel offen: Ihr Abgleich lief an Kommentarzeilen aus demselben Omen. *Preis:* Wo der
+  Server weiter trifft als das Omen, fehlt der Schutz für den Rand; dort bleibt der gelernte Treffer (`HitSeries`, die
+  Flächentabelle) unberührt.
 - *Gegenthese 2 – Der Kegel dreht sich mit dem Wirkenden:* Ein Gegner kann sich während des Wirkens drehen. Gefragt wird
   jedes Bild mit der Richtung dieses Bildes, wie bei der Linie.
 - *Gegenthese 3 (ausgeliefert, und nichts ändert sich):* Viele Kegel tragen kein Omen (904 der Art 3, 1.242 der Art 13;
@@ -485,45 +505,46 @@ dreht, wenn die Aktion das verlangt (`NeedToFaceTarget`). Davor schützt die Reg
 ## Wen die Unterdrückung erreicht
 
 Erhoben am Code (16.12.2026): `AreaCastIsWorthMitigating` sitzt in `IsHostileCastingArea`, und über
-`IsHostileCastingAOE` liest nur noch die Minderung das Urteil. Jeder andere Leser fragt die Erkennung ohne Urteil
-(`AreaHitAnnounced` oder `IsHostileCastingAreaUnrated`), weil eine Erkennung keine Entscheidung enthalten darf („Daraus
-die allgemeine Form: eine Erkennung darf keine Entscheidung enthalten“).
+`IsHostileCastingAOE` liest nur die Minderung das Urteil. Jeder andere Leser fragt die Erkennung ohne Urteil
+(`AreaHitAnnounced` oder `IsHostileCastingAreaUnrated`), weil eine Erkennung keine Entscheidung enthalten darf
+(„Daraus die allgemeine Form: eine Erkennung darf keine Entscheidung enthalten“).
 
 | Leser | Was er liest | Wirkung der Unterdrückung |
 |---|---|---|
 | `StateUpdater` → `AutoStatus.DefenseArea` (hinter `UseAoeDefense`, über `IsHostileCastingAOEForMyDefense`) | das Urteil | die gemeinte: keine Gruppenminderung auf eine Bagatelle |
 | Ley Lines, jede Schwarzmagier-Rotation (`ModifyLeyLinesPvE`, A386) | `AreaHitAnnounced` | keine: Der Kreis wartet auf jeden angekündigten Flächenangriff, weil der Spieler für ihn den Kreis verlassen kann, gleich wie hart er trifft |
 | Flamethrower, Maschinist (`FlamethrowerFits`, A380) | `AreaHitAnnounced` | keine: Der Kanal von 10 s beginnt nicht, solange ein Flächenangriff angekündigt ist, gleich wie hart er trifft |
+| Heilung vor dem angekündigten Treffer (Konzept 08) | `IsHostileCastingAreaUnrated` oder `IsHostileCastingLargeArea` | keine: Sie urteilt an ihrer eigenen Linie |
+| Heilzielwahl, Gefährdungsklasse 3 (Konzept 07) | `AreaHitAnnounced` | keine: Sie ordnet nach Punkten, gleich wie groß der Treffer ist |
 | die teuerste Einzelheilung jedes Heilers im letzten Ausweg (Benediction, Excogitation, Taurochole, letzte Ladung Essential Dignity) | ihre eigene, mitgliedsgenaue Messung (`DataCenter.LastResortDeficit`, A1040; Konzept 07, „Der letzte Ausweg“) | keine |
 | Diagnosezeile der Gruppe, Feld `IsHostileCastingAOE` | das Urteil | keine, Anzeige |
 | Listenverwaltung, Spalte je Aktion | das Urteil | keine, Anzeige |
 
-*Warum Ley Lines und Flamethrower die Erkennung lesen (A1074):* Bis dahin lasen beide `IsHostileCastingAOE` und
-erbten mit ihm das Minderungsurteil hinter „Skip mitigation for small area casts“ (ab Werk an). Eine Fläche, die alle
-über der Schwelle der Gruppenheilung lässt, gab den Kreis und den Kanal frei, obwohl ihre Regel nach der Bewegung fragt,
-nicht nach der Höhe des Treffers. *Im Kampf:* Der Schwarzmagier legt Ley Lines nicht mehr unter einen kleinen Raidwide,
-nach dem er laufen muss, und verliert den Kreis nicht; der Maschinist beginnt Flamethrower nicht in einen solchen hinein.
+*Warum Ley Lines und Flamethrower die Erkennung lesen (A1074):* Über `IsHostileCastingAOE` erbten beide das
+Minderungsurteil hinter „Skip mitigation for small area casts“ (ab Werk an): Eine Fläche, die alle über der Schwelle der
+Gruppenheilung lässt, gäbe den Kreis und den Kanal frei, obwohl ihre Regel nach der Bewegung fragt, nicht nach der Höhe
+des Treffers. *Im Kampf:* Der Schwarzmagier legt Ley Lines nicht unter einen kleinen Raidwide, nach dem er laufen muss,
+und verliert den Kreis nicht; der Maschinist beginnt Flamethrower nicht in einen solchen hinein.
 *Preis:* Vor einem kleinen Flächenangriff kommen beide bis zu seiner Landung später; mit der Zeitleiste von BossMod auch
 in dem Fenster davor („Area mitigation lead time“, ab Werk 5 s). *Gegenthese:* „Ein kleiner Raidwide verlangt keine
 Bewegung.“ Das sagt die Höhe des Treffers nicht: Sie misst Schaden, nicht den Ort danach, und A386 begründet die Sperre
 mit dem Ort. Hält die Gegenthese für einen Inhalt, kostet die Sperre dort nur die Verzögerung aus dem *Preis*.
 
-**Die Vorausheilung liest die unbewertete Erkennung, nicht das Urteil** (`IsHostileCastingAreaUnrated` oder
-`IsHostileCastingLargeArea`, `StateUpdater.AreaDamage`). Sie arbeitet an ihrer **eigenen**, höheren Schwelle —
-`HealthAreaAbility` (0,75 im Code) gegen `HealthAreaSpell` (0,65), mit dem die Unterdrückung urteilt. Ein Treffer, der
-die Gruppe auf 70 % bringt, gilt als „zu klein zum Mindern"; die Heilflagge löst bei genau diesem Stand aber aus. Über
-das Urteil erbte die Heilung eine Entscheidung, die nicht ihre ist.
+**Die Vorausheilung liest die unbewertete Erkennung, nicht das Urteil** (Konzept 08,
+„Heilung vor dem angekündigten Treffer“). Sie urteilt an ihrer eigenen Linie, der Gefährdungsklasse 1, hinter ihrem
+eigenen Schalter („Heal ahead of an announced area cast“). Über das Urteil erbte sie Linie und Schalter der Minderung
+(„Skip mitigation for small area casts“), also eine Entscheidung, die nicht ihre ist.
 
 **Daraus die allgemeine Form: eine Erkennung darf keine Entscheidung enthalten.** `IsHostileCastingAOE`
 trägt das Minderungsurteil in sich und ist deshalb nur für die Minderung die richtige Frage. Wer
 etwas anderes entscheidet, fragt die unbewertete Erkennung und legt seine eigene Schwelle an.
 
-**Die Heilzielwahl fragt deshalb die unbewertete Erkennung.** Gefährdungsklasse 3 ordnet nach absoluten
-effektiven Punkten, solange `DataCenter.AreaHitAnnounced` steht: Flächenmarker auf der Gruppe, ein gelisteter
-Cast, ein großer gemessener auch unterbrechbar, ein BossModReborn-Raidwide im Minderungsfenster (Konzept 07,
-A271). Mit `IsHostileCastingAOE` sah sie weder den unterbrechbaren großen Cast noch den nur von BossModReborn
-angekündigten Raidwide; vor einem großen Rundumschlag, den niemand unterbricht, heilte der Heiler zuerst den
-Tank mit dem niedrigsten Prozentwert statt des Schadensausteilers mit den wenigsten Punkten.
+**Die Heilzielwahl fragt deshalb die unbewertete Erkennung.** Gefährdungsklasse 3 ordnet nach absoluten effektiven
+Punkten, solange `DataCenter.AreaHitAnnounced` steht (Konzept 07,
+„Gefährdungsklassen statt einer Kette von Kurzschlüssen“, A271). Über `IsHostileCastingAOE` sähe sie weder den
+unterbrechbaren großen Cast noch den nur von BossModReborn angekündigten Raidwide; vor einem großen Rundumschlag, den
+niemand unterbricht, heilte der Heiler dann zuerst den Tank mit dem niedrigsten Prozentwert statt des Schadensausteilers
+mit den wenigsten Punkten.
 
 **Der letzte Ausweg fragt mitgliedsgenau, nicht über diese Flagge** (A1040; Abschnitt „Was der Baustein
 eröffnet“, „Er macht die Gefahrenfrage mitgliedsgenau“): Über die Flagge hielte ein gelernter Flächencast, der zwei
@@ -537,22 +558,17 @@ Engpass.** `IsHostileCastingBase` verlangt kumulativ: ein Gegner wirkt, der Cast
 unterbrechbar**, seine Gesamtzeit übersteigt einen GCD, und seine Restzeit liegt zwischen einem und
 zwei GCDs. Erst danach kommt die Id-Prüfung und die Größenbewertung.
 
-**Der Unterbrechbarkeitsfilter ist richtig gedacht und trägt nur unter einer Bedingung.** Ein
-unterbrechbarer Cast soll unterbrochen werden; ihn zu mindern gäbe eine Abklingzeit für etwas aus,
-das gar nicht einschlägt. Das gilt, **solange jemand unterbricht**. Der Beschwörer hat keinen
-Interrupt; in einer Viererinstanz mit einem Tank, der Interject nicht einsetzt, schlägt der Cast ein,
-und nichts hat geantwortet. Das ist die Spielbeobachtung des Auftraggebers — „mal wird Schimmerschild
-und Addle gecastet, mal nicht" —, und sie ist damit am Code erklärt.
+**Der Unterbrechbarkeitsfilter ist richtig gedacht und trägt nur unter einer Bedingung.** Ein unterbrechbarer Cast soll
+unterbrochen werden; ihn zu mindern gäbe eine Abklingzeit für etwas aus, das gar nicht einschlägt. Das gilt, **solange
+jemand unterbricht**. Der Beschwörer hat keinen Interrupt; in einer Viererinstanz mit einem Tank, der Interject nicht
+einsetzt, schlägt der Cast ein, und nichts hat geantwortet. Das ist eine der beiden Ursachen seiner Beobachtung
+„mal wird Schimmerschild und Addle gecastet, mal nicht“ (A120); die andere steht in
+„Warum die Obergrenze nicht entbehrlich ist“.
 
-**Der BMR-Weg deckt einen Teil der Bosse ab, und nur einen Teil.** `BMRShouldRefreshBefore` verlangt
-`BMRActive` = `BMRHasActiveModule`. BossModReborn führt Module für die Kämpfe, für die jemand eines
-geschrieben hat, und deren Tiefe ist verschieden — **ein aktives Modul sagt nicht, dass es Raidwides
-führt.** Beim Auftraggeber ist `UseBmrTimeline` eingeschaltet (seine Angabe); Schimmerschild ist
-damit dort proaktiv gedeckt, wo ein Modul diese Ereignisart liefert, und sonst nicht. Bei Trash gibt
-es ohnehin kein Modul.
-
-**Beide Ausfälle sind still;** was das im Baum bedeutet und was ohne Modul greift, steht in Konzept 08,
-„Die proaktive Schicht hängt fast vollständig an BossModReborn“.
+**Der Weg über BossModReborn deckt nur, was ein Modul vorhersagt.** Schimmerschild und Addle fallen proaktiv nur, wo ein
+laufendes Modul Raidwides vorhersagt; ein aktives Modul sagt nicht, dass es sie führt, und bei Trash gibt es keines. Bei
+ihm ist `UseBmrTimeline` eingeschaltet (seine Angabe, 20.09.2026, C70). Beide Ausfälle sind still; was ohne Modul
+greift, steht in Konzept 08, „Die proaktive Schicht hängt fast vollständig an BossModReborn“.
 
 **Die Antwort ist ein zweiter, eigener Weg** (`DataCenter.IsHostileCastingLargeArea`, hinter
 `Mitigate a big area cast even when it is interruptible`, **Vorgabewert an**): Er fragt nicht nach
@@ -563,35 +579,36 @@ fallen, solange der Balken läuft; dann ist die Minderung umsonst ausgegeben. *P
 unterbrochenem großem Cast. Er wiegt weniger als der ungeminderte große Treffer, wenn niemand unterbricht; auf einen
 bereiten Unterbrecher in der Gruppe zu warten, hielte die Minderung für einen Druck zurück, den keiner zusagt.
 
-**Warum das kein Rückbau der Entscheidung aus A9 ist.** A9 hat auf seine Meldung hin einen Rückfall
-entfernt, der die Verteidigung aus der **Gegnerzahl** heraus hob: kein Gefahrenbeleg, und er stand
-dauernd an. Dieser Weg verlangt das Gegenteil — eine Zahl, die aus einem tatsächlichen Einschlag
-stammt. Eine Aktion, von der noch niemand getroffen wurde, trägt keine Zahl und öffnet nichts.
+**Warum das kein Rückbau der Entscheidung aus A9 ist.** A9 hat auf seine Meldung hin einen Rückfall entfernt, der die
+Verteidigung aus der **Gegnerzahl** heraus hob: kein Gefahrenbeleg, und er stand dauernd an. Dieser Weg verlangt das
+Gegenteil — eine Zahl, die aus einem tatsächlichen Einschlag stammt. Eine Aktion, von der noch niemand getroffen wurde,
+trägt keine Zahl und öffnet nichts. Aus A9 bleibt ebenso (seine Meldung: Radiant Aegis und Addle kamen ohne Gefahr):
+Einen Tankbuster auf sich sieht ein Nicht-Tank nur bei einer gelisteten Tankbuster-Aktion oder einem Tankbuster-Marker
+auf ihm. Dass ein Gegner ihn anvisiert und wirkt, genügt nicht; das öffnete bei jedem Trash-Gegner, der ihn angriff, die
+Einzelabwehr.
 
 **Er setzt den Anteil je Aktion voraus,** den es beim Entfernen des Rückfalls nicht gab; deshalb ist dieselbe Frage mit
 der Messung anders zu beantworten als ohne sie.
 
-**Das Zeitfenster des Vorfilters war an seinen Protokollen selten der Engpass (A283).** Ein gelisteter
-Cast von höchstens einem GCD Gesamtzeit öffnet über diesen Weg nie. Ausgezählt wurden die Flächentreffer auf ihn
-ab 5 % mit mindestens zwei Zielen und ob in den zehn Sekunden davor eine Flächenabwehr-Entscheidung stand: im
-Protokoll 04.–10.10.2026 285 Treffer, 181 ohne Entscheidung — 3 davon gelistet mit kurzer Wirkzeit, 42 ohne
-Wirkzeit (keinem Cast vorhersehbar, nur BossModReborn oder ein Marker kündigt sie an), 41 nicht auf der
-ausgelieferten Liste, 62 gelistet mit langer Wirkzeit, aus älteren Builds, deren Ursachen A272 und A277 behoben
-haben (leere Landungen, Helfer); im Protokoll vom 13.10.2026 30 Treffer, 14 ohne Entscheidung, davon 10
-Meteoreinschlag von Helfern (A277), kein kurzer Cast. 33 der 181 ordnete die Auszählung keiner dieser Gruppen zu.
-Das Fenster war damit in drei gemessenen Fällen der Engpass; ob unter den 33 weitere liegen, ist unbelegt. *Offen, mit
-Preis* (TODO, „Vorfilter: Zeitfenster an kurzen gelisteten Casts nachzählen“): Konstruktion: die Auszählung an seinen
-jüngsten Protokollen wiederholen, jeden Treffer zugeordnet, und das Fenster mit dieser Bilanz entscheiden; Preis bis
-dahin: Vor einem kurzen gelisteten Cast kommt keine Minderung. Ebenso bleibt aus A9 (seine Meldung, Radiant Aegis und
-Addle kämen ohne Gefahr): Einen Tankbuster auf sich sieht ein Nicht-Tank nur bei einer gelisteten Tankbuster-Aktion
-oder einem Tankbuster-Marker auf ihm. Dass ein Gegner ihn anvisiert und wirkt, genügt nicht; das öffnete bei jedem
-Trash-Gegner, der ihn angriff, die Einzelabwehr.
+**Das Zeitfenster des Vorfilters war an seinen Protokollen selten der Engpass (A283).** Ein gelisteter Cast von
+höchstens einem GCD Gesamtzeit öffnet über diesen Weg nie. Ausgezählt wurden die Flächentreffer auf ihn ab 5 % mit
+mindestens zwei Zielen und ob in den zehn Sekunden davor eine Flächenabwehr-Entscheidung stand: im Protokoll
+04.–10.10.2026 285 Treffer, 181 ohne Entscheidung — 3 davon gelistet mit kurzer Wirkzeit, 42 ohne Wirkzeit (keinem Cast
+vorhersehbar, nur BossModReborn oder ein Marker kündigt sie an), 41 nicht auf der ausgelieferten Liste, 62 gelistet mit
+langer Wirkzeit, aus älteren Builds, deren Ursachen A272 und A277 behoben haben (leere Landungen, Helfer); im Protokoll
+vom 13.10.2026 30 Treffer, 14 ohne Entscheidung, davon 10 Meteoreinschlag von Helfern (A277), kein kurzer Cast. 33 der
+181 ordnete die Auszählung keiner dieser Gruppen zu. Das Fenster war damit in drei gemessenen Fällen der Engpass; ob
+unter den 33 weitere liegen, ist unbelegt. *Offen, mit Preis* (TODO,
+„Vorfilter: Zeitfenster an kurzen gelisteten Casts nachzählen“): Konstruktion: die Auszählung an seinen jüngsten
+Protokollen wiederholen, jeden Treffer zugeordnet, und das Fenster mit dieser Bilanz entscheiden; Preis bis dahin: Vor
+einem kurzen gelisteten Cast kommt keine Minderung.
 
-**Getrennt gehalten statt gelockert, und das ist Absicht:** Den Vorfilter `IsHostileCastingBase` teilen die
-Flächen-, die Tankbuster- und die Rückstoß-Erkennung samt aller ihrer Leser; ein Lockern verschöbe sie alle. `IsHostileCastingLargeArea` ist eine eigene Erkennung mit drei Lesern: Die Minderung liest sie hinter
-„Mitigate a big area cast even when it is interruptible“ (`StateUpdater`), die Vorausheilung
-(`StateUpdater.AreaDamage`) und `AreaHitAnnounced` (`DataCenter.AreaDamage`) ohne diese Option – sie ist eine
-Entscheidung über das Mindern und schaltet die Heilung nicht ab.
+**Getrennt gehalten statt gelockert, und das ist Absicht:** Den Vorfilter `IsHostileCastingBase` teilen die Flächen-,
+die Tankbuster- und die Rückstoß-Erkennung samt aller ihrer Leser; ein Lockern verschöbe sie alle.
+`IsHostileCastingLargeArea` ist eine eigene Erkennung mit drei Lesern: Die Minderung liest sie hinter
+„Mitigate a big area cast even when it is interruptible“ (`StateUpdater`), die Vorausheilung (Konzept 08,
+„Heilung vor dem angekündigten Treffer“) und `AreaHitAnnounced` (`DataCenter.AreaDamage`) ohne diese Option – sie ist
+eine Entscheidung über das Mindern und schaltet die Heilung nicht ab.
 
 ## Was die Bewertung im Kampf ändert
 
@@ -623,7 +640,7 @@ rsr die nachweislich falschen anzeigen von splatoon unterbinden und nur die rich
 splatoon ausschalten, wenn rsr die korrekte anzeige vorgeben kann? was ist mit den 3d anzeigen von bmr? interferieren
 die mit den eigenen?“ *Einordnung:* Vorschlag und Auftrag; Prüfaufgabe im Loop.
 
-**Was gilt (A921):** Für jedes gegnerische Flächenwirken zeigt genau die Quelle, die seine Form kennt, und keine zweite
+**Die Regel (A921):** Für jedes gegnerische Flächenwirken zeigt genau die Quelle, die seine Form kennt, und keine zweite
 widerspricht ihr. In dieser Reihenfolge:
 1. *Wirken mit Omen:* Das Spiel zeichnet es selbst, richtig. RSR zeichnet nichts. Hat Splatoons Projection für dieses
    Wirken eine Form, die dem Omen nachweislich widerspricht – einen Ring, dessen Außenradius aus dem Omen-Namen nicht
@@ -631,17 +648,15 @@ widerspricht ihr. In dieser Reihenfolge:
    gewirkt wird, mit Gebiet, Gegner-Id, Namens-Id und Modell wie Splatoons eigener Knopf. Das geschieht nur für Wirken
    mit Omen; die Sperre nimmt deshalb nie die einzige Anzeige weg, die Markierung des Spiels bleibt.
 2. *Kreis oder Linie ohne Omen:* Es zeichnet die erste Quelle, die es zeichnet:
-   - *BossMod*, wenn ein Modul läuft und „Enable projecting radar into the 3D world“ an ist (gelesen über BossMods
-     Schnittstelle `Configuration`, neu nur, wenn `Configuration.LastModified` sich ändert). Das Modul kennt die Form
-     aus Mitschnitten, auch wo das Wirken anders trifft, als sein Blatt sagt; RSR zeichnet dann nichts. Nach dem
-     Grundsatz gilt das nur für ein Wirken, das das laufende Modul zeichnet; ein Wirken, das es nicht kennt, zeigt sonst
-     niemand. Sind BossMods Anzeige und Splatoons Projection beide an, zeichnen beide ein solches Wirken, bei einem
-     abweichenden Modul in zwei Formen; RSR kann Splatoon nur über die Sperrliste stillen, und die nimmt die Anzeige auch
-     dort weg, wo BossMod später nicht zeichnet. *Offen, mit Preis* (TODO, „Flächenanzeige: Abstimmung mit BossMods
-     Anzeige in der Welt“): Konstruktion: RSR weicht BossMod je Aktion, die das laufende Modul zeichnet, und zeichnet die
-     übrigen selbst; für die Doppelung mit Splatoon eine Sperre nur, solange das Modul läuft. Preis bis dahin: in einem
-     Modulkampf womöglich keine Anzeige für Wirken, die das Modul nicht kennt, und zwei Formen, wo es vom Blatt
-     abweicht.
+   - *BossMod*, wenn ein Modul läuft, „Enable projecting radar into the 3D world“ an ist (gelesen über BossMods
+     Schnittstelle `Configuration`, neu nur, wenn `Configuration.LastModified` sich ändert) und das Modul dieses Wirken
+     zeichnet. Das Modul kennt die Form aus Mitschnitten, auch wo das Wirken anders trifft, als sein Blatt sagt; RSR
+     zeichnet es dann nicht. Ein Wirken, das das Modul nicht kennt, zeichnet die nächste Quelle. Zeichnet auch Splatoons
+     Projection ein Wirken des Moduls, sperrt RSR es dort, solange das Modul läuft; RSR kann Splatoon nur über die
+     Sperrliste stillen. *Offen, mit Preis* (TODO, „Flächenanzeige: Abstimmung mit BossMods Anzeige in der Welt“):
+     Gebaut ist das Weichen für den ganzen Modulkampf, nicht je Aktion, und keine Sperre gegen die Doppelung (A921).
+     Preis bis dahin: in einem Modulkampf keine Anzeige von RSR für Wirken, die das Modul nicht kennt, und bei
+     eingeschalteter Projection zwei Formen, wo das Modul vom Blatt abweicht.
    - *Splatoons Projection*, wenn sie an ist und das Gebiet nicht gesperrt hat: Sie zeichnet Kreise und Linien wie RSR,
      bis auf Kreise auf einem Ziel: dort ohne dessen Trefferkreis, rund 0,5 Yalm kleiner („Splatoons Projection am
      Quelltext“); welches Maß das Spiel trifft, ist unbelegt. RSR zeichnet dann nur die Kreise, die Splatoon wegen ihrer Größe auslässt (Reichweite ab
@@ -652,10 +667,10 @@ widerspricht ihr. In dieser Reihenfolge:
      Platz des Spielers, Reichweite minus Abstand zum Mittelpunkt, ist kleiner als die Laufgeschwindigkeit
      (`AI.PlayerSpeed` aus BossMod) mal die Restwirkzeit. Ohne Geschwindigkeit zeichnet er jeden. Ist ein Kreis einmal
      gezeichnet, bleibt er bis zum Treffer: Sonst verschwände er, sobald die Restzeit zu kurz wird, während der Spieler
-     noch darin steht. *Preis:* Einem Kreis, dem er nur mit Sprint oder einem Sprung entkäme, zeigt RSR nicht. *Offen, mit
-     Preis* (TODO, „Flächenanzeige: Fluchtbedingung fester Kreise“): Gilt die Bedingung in jedem Bild, verschwindet die
-     Markierung kurz vor dem Treffer; Konstruktion: wie hier, einmal gezeichnet bis zum Treffer; Preis: keiner. Ein Kreis, der dem
-     Ziel folgt, entkommt man nicht; er zeigt den anderen, wo sie nicht stehen sollen, und wird immer gezeichnet.
+     noch darin steht. *Offen* (TODO, „Flächenanzeige: Fluchtbedingung fester Kreise“): Gebaut ist die Bedingung je Bild
+     (A921); ob ein gezeichneter Kreis bis zum Treffer bleibt, ist nicht geprüft. *Preis:* Einen Kreis, dem er nur mit
+     Sprint oder einem Sprung entkäme, zeigt RSR nicht. Einem Kreis, der dem Ziel folgt, entkommt man nicht; er zeigt
+     den anderen, wo sie nicht stehen sollen, und wird immer gezeichnet.
 3. *Kegel und Ringe ohne Omen:* Ihren Winkel oder Innenkreis nennt das Blatt nicht; ein Modul kennt ihn, wo es die
    Aktion verwendet, und BossMods Anzeige in der Welt zeichnet ihn dann. Sonst kennt keine Quelle die Form. RSR zeichnet
    sie nie; Splatoon zeichnet
@@ -665,26 +680,26 @@ Ohne Splatoon zeichnet RSR nichts; was RSR nicht lesen kann (Splatoon oder BossM
 „aus“ und nennt es einmal in der Spur. Die Einstellung „Draw enemy areas without a ground marker through Splatoon“ ist ab
 Werk an.
 
-**Splatoons Projection am Quelltext** (PunishXIV/Splatoon f396ef6, 13.11.2026, Fassung 3.9.2.32; `Services/Projection.cs`
-unverändert seit b85045e, 01.08.2026; Werkzeugquelle):
+**Splatoons Projection am Quelltext** (PunishXIV/Splatoon f396ef6, 13.11.2026, Fassung 3.9.2.32;
+`Services/Projection.cs` unverändert seit b85045e, 01.08.2026; Werkzeugquelle). Die Zählungen in Blatt und Mitschnitten
+stammen vom 19.11.2026 (A921, A922), an allen 19 Mitschnitten seiner Uploads bis dahin:
 - *Richtung:* Kegel und Linien drehen sich nach dem Wirkpaket (`LogHooks.ActorCastDetour` hält
   `PacketActorCast.Rotation` je Wirkendem, `RotationOverride` übernimmt es). Den Text `faceplayer` setzt die Projection
   zwar, ausgewertet wird er aber nur bei `FaceMe`, und das bleibt aus. Sie zeichnet also in der Richtung des Spiels, wie
   RSR (`Character.CastRotation`, A766). Fehlt das Paket (Wirken begann vor dem Laden), nimmt sie die Blickrichtung.
 - *Kreise:* auf dem genannten Ziel mitwandernd, ohne Ziel an `CastInfo.TargetLocation`, sonst um den Wirkenden – wie
-  RSR. *Gemessen (alle 19 Mitschnitte):* 1.904 Bodenkreise ohne Ziel, 2.347 um den Wirkenden, 736 auf ein anderes Ziel;
-  kein Bodenkreis (`TargetArea`) nannte ein Ziel, der einzige Fall, in dem beide auseinandergingen. Unterschied:
-  Splatoon misst einen Kreis auf einem Ziel ohne dessen Trefferkreis, RSR mit (bei Spielern rund ein halber Yalm).
-- *Ringe – nachweislich falsch:* Splatoon liest „sircle_XXYY“ als Innen- und Außenradius in Yalm. Der Außenrand ist
-  aber die Reichweite der Aktion: Von 120 Ringen, deren Form BossModReborns Modulcode festlegt (8d5ff8e21), nennen 105
-  im Omen die Reichweite selbst; in allen zehn übrigen legt das Modul den Außenrand auf die Reichweite, nicht auf die
-  Zahl im Omen (fünf weitere sind nicht vergleichbar). Den Innenradius nehmen die Module dort achtmal als Anteil der
-  Reichweite, zweimal als Zahl. Beispiele: Bedrock Uplift (Crucible, Brett 1) 6–12, 12–18, 18–24, bei Splatoon 5–10,
-  20–30, 36–48; Flood 8–16 und 16–24, bei Splatoon 10–20 und 20–30; Aetherblight 16–60, bei Splatoon 8–30; Blazing Ring
-  8–25, bei Splatoon 8–40.
-  Wer zwischen 30 und 60 Yalm vor Aetherblight steht oder bei 12 bis 18 vor der zweiten Welle von Bedrock Uplift, sieht
-  sich bei Splatoon in Sicherheit und wird getroffen. Die Kommentarzeilen der Module („range 20-18 donut“) taugen nicht
-  als Gegenprobe: BossMods Analysewerkzeug schreibt sie aus demselben Blatt. *Umfang:* im Blatt 51 Ringaktionen mit
+  RSR. *Gemessen:* 1.904 Bodenkreise ohne Ziel, 2.347 um den Wirkenden, 736 auf ein anderes Ziel; kein Bodenkreis
+  (`TargetArea`) nannte ein Ziel, der einzige Fall, in dem beide auseinandergingen. Unterschied: Splatoon misst einen
+  Kreis auf einem Ziel ohne dessen Trefferkreis, RSR mit (bei Spielern rund ein halber Yalm).
+- *Ringe – nachweislich falsch:* Splatoon liest „sircle_XXYY“ als Innen- und Außenradius in Yalm. Der Außenrand ist aber
+  die Reichweite der Aktion: Von 120 Ringen, deren Form BossModReborns Modulcode festlegt (8d5ff8e21), nennen 105 im
+  Omen die Reichweite selbst; in allen zehn übrigen legt das Modul den Außenrand auf die Reichweite, nicht auf die Zahl
+  im Omen (fünf weitere sind nicht vergleichbar; den Innenradius trägt „Warum die Form so gemessen wird“). Beispiele:
+  Bedrock Uplift (Crucible, Brett 1) 6–12, 12–18, 18–24, bei Splatoon 5–10, 20–30, 36–48; Flood 8–16 und 16–24, bei
+  Splatoon 10–20 und 20–30; Aetherblight 16–60, bei Splatoon 8–30; Blazing Ring 8–25, bei Splatoon 8–40. Wer zwischen 30
+  und 60 Yalm vor Aetherblight steht oder bei 12 bis 18 vor der zweiten Welle von Bedrock Uplift, sieht sich bei
+  Splatoon in Sicherheit und wird getroffen. Die Kommentarzeilen der Module („range 20-18 donut“) taugen nicht als
+  Gegenprobe: BossMods Analysewerkzeug schreibt sie aus demselben Blatt. *Umfang:* im Blatt 51 Ringaktionen mit
   Wirkzeit, deren Omen-Außenradius nicht die Reichweite ist (23 zu klein, 28 zu groß), 329 stimmen, 294 zeichnet
   Splatoon nicht (kein „sircle_“); in seinen Mitschnitten 46 von 380 Ringwirken.
 - *Kegel:* Winkel aus „fan“ und drei Ziffern wie bei RSR (2.675 Aktionen im Blatt); ohne diese Ziffern 180° – bei 874
@@ -704,15 +719,15 @@ unverändert seit b85045e, 01.08.2026; Werkzeugquelle):
 
 **BossModReborns Anzeige in der Welt** (8d5ff8e21, 15.11.2026): „Enable projecting radar into the 3D world“
 (`BossModuleConfig.ProjectRadarInto3DWorld`, ab Werk aus) projiziert das Radar eines laufenden Moduls in die Welt – nur
-mit Modul. *Gemessen (alle 19 Mitschnitte):* Von 2.240 Kreisen und Linien ohne Omen gehören 1.748 zu einer Aktion, die
-ein Modul in einer Komponente verwendet, 175 listet ein Modul ohne Komponente (fast alle Raidwides von 30 bis 100 Yalm),
-317 kennt kein Modul. Ohne Abstimmung zeichneten BossMod und RSR die 1.748 doppelt, bei einem Wirken, das anders trifft,
-als sein Blatt sagt, zwei verschiedene Formen.
+mit Modul. *Gemessen (alle 19 Mitschnitte seiner Uploads bis 19.11.2026, A921):* Von 2.240 Kreisen und Linien ohne Omen
+gehören 1.748 zu einer Aktion, die ein Modul in einer Komponente verwendet, 175 listet ein Modul ohne Komponente (fast
+alle Raidwides von 30 bis 100 Yalm), 317 kennt kein Modul. Ohne Abstimmung zeichneten BossMod und RSR die 1.748 doppelt,
+bei einem Wirken, das anders trifft, als sein Blatt sagt, zwei verschiedene Formen.
 
 **Optionen:**
 - (0) Nichts: Er schaltet Splatoons Projection aus oder sperrt die falschen Ringe von Hand – er erkennt sie nur am
   Vergleich mit dem Omen, im Kampf.
-- (A) RSR trägt die nachweislich falschen in Splatoons Sperrliste ein (gewählt, Stufe 1).
+- (A) RSR trägt die nachweislich falschen in Splatoons Sperrliste ein (gewählt).
 - (B) RSR schaltet die Projection ab und zeichnet alles selbst, auch Wirken mit Omen. Verdoppelt die Markierung des
   Spiels, übernimmt Farben und Bewegung von Splatoon und nimmt ihm eine Einstellung, die er gewählt hat. Verworfen: Was
   Splatoon richtig zeichnet, braucht keinen Ersatz.
@@ -746,11 +761,6 @@ nicht sehen will.
 Wirkformen 6, 7, 8, 14; eine eigene Zeichnung neben Splatoon (Projektion, Clipping, Kosten je Bild für eine Aufgabe, die
 Splatoon kann).
 
-*RSRs Innenradius, am Modulcode bestätigt (A922):* RSR nimmt die kleinere der beiden Lesarten (A731). A731 stützte das
-auf die Kommentarzeilen der Module, die keine unabhängige Quelle sind; der Modulcode trägt es: Wo beide auseinandergehen,
-nehmen die Module achtmal den Anteil, zweimal die Zahl. Keine Lesart gilt allgemein; die kleinere zählt einen Spieler im
-Innenkreis eher als getroffen, die sichere Seite.
-
 ## Was gemessen wird, und was nicht
 
 **Der höchste Anteil im Effektsatz, nicht der mittlere.** Ein Effektsatz trifft acht Mitglieder mit
@@ -778,9 +788,10 @@ beim zweiten und dritten Wirken jeweils einen Treffer. Zwei Arten kommen in sein
   (zwei in 2,0 s). Die Treffer kommen, bevor eine Heilung dazwischen landet. Wirkt ein Gegner allein, bewertet die Summe
   ihn zu hoch – Fehlerrichtung sicher.
 
-Die 38 % von Verfluchter Blick sind zwei Blicke zu je 18 bis 19 % auf ein Mitglied, das sich nicht abwandte; die übrigen
-66 von 78 Zielen traf er nicht. Das ist der verfehlte, aber überlebte Treffer („Ein verfehlter, aber überlebbarer Treffer
-bewertet den Cast zu hoch"), keine falsche Verkettung (C142).
+Verfluchter Blick steht mit 38 % in der Tabelle: zwei Blicke zu je 18 bis 19 % auf ein Mitglied, das sich nicht
+abwandte; die übrigen 66 von 78 Zielen traf er nicht. Die Verkettung der acht Augäpfel ist richtig, sie sind eine
+Mechanik (C142). Hoch ist der Wert, weil ein Mitglied die Mechanik verfehlte und überlebte
+(„Ein verfehlter, aber überlebbarer Treffer bewertet den Cast zu hoch“); die Fehlerrichtung ist sicher.
 
 **Ein neues Wirken desselben angreifbaren Gegners beginnt eine neue Serie** (A480). Landet ein anvisierbarer Gegner, der
 in der laufenden Serie schon traf, wieder, und liegt seine eigene vorige Landung darin mindestens eine Wirkzeit zurück, hat
@@ -797,14 +808,14 @@ weiterer Treffer desselben Wirkens und bleibt in der Serie.
 - *Mechanikobjekte bleiben ausgenommen:* Ein Helfer, der in derselben Mechanik zweimal wirkt, teilte sie sonst, und nur ein
   Teil der Türme wäre bewertet – die unsichere Richtung. Gemessen wird `IsTargetable` des Wirkenden bei der Landung; ein
   Boss, der vor ihr unanvisierbar wird, zählt als Mechanikobjekt, und die Serie läuft wie bisher.
-- *In seinen Mitschnitten* (sechs Abende, 160 Serien) landet kein Gegner zweimal in derselben Serie; die Regel ändert dort
-  nichts. Was sie teilt, schreibt eine Zeile ins `DefenseTrace.log`.
+- *In seinen Mitschnitten* (sechs Mitschnitte, 25.10. bis 01.11.2026, 160 Serien, A480) landet kein Gegner zweimal in
+  derselben Serie; die Regel ändert dort nichts. Was sie teilt, schreibt eine Zeile ins `DefenseTrace.log`.
 - *Fehlerrichtung zu kurz:* Ein anvisierbarer Gegner, dessen eines Wirken dieselbe Aktions-Id in größerem Abstand als
   seiner Wirkzeit treffen lässt, während dazwischen andere landen, würde geteilt; kommt in seinen Mitschnitten nicht vor.
-- *Bestand:* Die Serie wird nicht gespeichert, nur ihre Summe; ein schon aufgelaufener Wert lässt sich nicht nachträglich
-  zerlegen. Sein letzter Upload zeigt keinen: Die gelernten Serienspannen (sechs, seit A460 geführt) liegen außer bei
-  Verfluchter Blick bei höchstens 1 s, und die längste Serie angreifbarer Gegner in seinen Mitschnitten sind drei Landungen
-  in 2,9 s. Einen älteren, unerkannten senkt erst die Revision über einen Spielpatch.
+- *Bestand:* Die Serie wird nicht gespeichert, nur ihre Summe; ein schon aufgelaufener Wert lässt sich nicht
+  nachträglich zerlegen. Sein Upload vom 01.11.2026 zeigte keinen (A480): Die gelernten Serienspannen (sechs Einträge)
+  lagen außer bei Verfluchter Blick bei höchstens 1 s, und die längste Serie angreifbarer Gegner in seinen Mitschnitten
+  sind drei Landungen in 2,9 s. Einen älteren, unerkannten senkt erst die Revision über einen Spielpatch.
 - *Verworfen:*
   - Je Wirkendem trennen und nur gleichzeitige Landungen zusammennehmen: zerlegte Ersticken des Fleisches, Chemiebombe
     und Verfluchter Blick in Einzeltreffer, und die Minderung fehlte gegen die ganze Mechanik.
@@ -892,21 +903,21 @@ eine Barriere (`GetObjectShield`), hat nichts den Treffer geschluckt: Die Aktion
 noch unbewertete Aktion bekommt dann den Wert 0 – ab zwei erreichten Mitgliedern, damit ein Einzelner nicht für die
 Gruppe spricht. Ungeschützt geschluckt wird nichts; Unverwundbarkeit, Ausweichen und Widerstand kommen als eigene
 Effektarten, nicht als Schadenseintrag. Auch eine Barriere macht aus einem Treffer keine Null (A449); die Bedingung
-„keine Barriere" lässt eine solche Aktion nur unbewertet, also gemindert, wo eine stand – die sichere Richtung. Anlass: Impakt (#36794, Eliminator in Alexandria) traf am 25.10.2026 alle vier
-mit null und blieb unbewertet; „unbewertet heißt mindern" gab bei jedem Cast Linderung aus. Mit 0 ist es ein kleiner
-Cast, den „Skip mitigation for small area casts" auslässt; trifft er später mit Schaden, hebt die Höchstwertregel den
-Wert wie jeden anderen. Die Leser unterscheiden seitdem „nicht bewertet" (kein Eintrag) von 0.
+„keine Barriere" lässt eine solche Aktion nur unbewertet, also gemindert, wo eine stand – die sichere Richtung. Anlass:
+Impakt (#36794, Eliminator in Alexandria) traf am 25.10.2026 alle vier mit null und blieb unbewertet;
+„unbewertet heißt mindern" gab bei jedem Cast Linderung aus. Mit 0 ist es ein kleiner Cast, den
+„Skip mitigation for small area casts" auslässt; trifft er später mit Schaden, hebt die Höchstwertregel den Wert wie
+jeden anderen. Die Leser unterscheiden „nicht bewertet“ (kein Eintrag) von 0.
 
-**Aufnahme und Fortschreibung haben verschiedene Bedingungen.** Aufgenommen wird nur, wenn **jedes**
-Gruppenmitglied im selben Effektsatz getroffen wurde — richtig, denn „alle getroffen“ belegt einen Gruppentreffer; ob
-er im laufenden Kampf ausweichbar ist, entscheidet die Anwendung („Raidwide oder ausweichbare Fläche: Die Aufnahme
-trennt nicht, die Anwendung trennt (A750)“). Für die **Fortschreibung** einer bereits
-anerkannten Id ist dieselbe Bedingung falsch: Ein Raidwide, bei dem ein Mitglied tot, unverwundbar
-oder außer Reichweite war, träfe sie nicht und würde die Messung verwerfen — ausgerechnet in den
-harten Kämpfen. Dort genügt ein beobachteter Treffer auf ein Gruppenmitglied. Ebenso greift die
-Fortschreibung bei **bekannten** Ids: `HashSet.Add` fasst eine vorhandene Id nicht mehr an, und ohne
-diesen Zusatz bekäme kein Alteintrag je ein Potential — die ganze hybride Form wäre für die 850
-vorhandenen Einträge wirkungslos.
+**Aufnahme und Fortschreibung haben verschiedene Bedingungen.** Aufgenommen wird nur, wenn **jedes** Gruppenmitglied im
+selben Effektsatz getroffen wurde — richtig, denn „alle getroffen“ belegt einen Gruppentreffer; ob er im laufenden Kampf
+ausweichbar ist, entscheidet die Anwendung
+(„Raidwide oder ausweichbare Fläche: Die Aufnahme trennt nicht, die Anwendung trennt (A750)“). Für die
+**Fortschreibung** einer bereits anerkannten Id ist dieselbe Bedingung falsch: Ein Raidwide, bei dem ein Mitglied tot,
+unverwundbar oder außer Reichweite war, träfe sie nicht und würde die Messung verwerfen — ausgerechnet in den harten
+Kämpfen. Dort genügt ein beobachteter Treffer auf ein Gruppenmitglied. Ebenso greift die Fortschreibung bei
+**bekannten** Ids: `HashSet.Add` fasst eine vorhandene Id nicht mehr an, und ohne diesen Zusatz bekäme kein Alteintrag
+je ein Potential — die ganze hybride Form wäre für die 850 Einträge des ausgelieferten Bestands („Antwort“) wirkungslos.
 
 **Raidwide oder ausweichbare Fläche: Die Aufnahme trennt nicht, die Anwendung trennt (A750).** Aufgenommen wird, was
 die ganze Gruppe getroffen hat. Dazu gehören neben Raidwides auch Stack, Turm, Streuung, Rückstoß über die ganze Fläche
@@ -916,9 +927,9 @@ jeder Leser erst im Moment des Drückens, an der Form und den Positionen:
 - Die Flächenflagge und der Selbstschutz prüfen die Reichweite erst im letzten GCD vor dem Treffer (`IsHostileCastingBase`,
   `AreaCastReachesParty`, `AreaCastCanReachPlayer`). Wer bis dahin hinausgegangen ist, bekommt keine Minderung mehr.
 - Die Sperre vor einem Zauberbeginn (`CertainDodgeableWithin`) und die Sperre vor Limit Break, langem Kanal und KI-Weg
-  (`FirstDodgeableWithin`, Konzept 03, „Ausweichen in der Sperre") lassen eine gelistete Fläche als ausweichbar gelten,
-  wenn ihre gemessene Form den Spieler erreicht und ein lebendes Mitglied draußen lässt (`CastCertainlyDodgeable`). Ein
-  Raidwide erreicht alle und bleibt unausweichlich.
+  (`FirstDodgeableWithin`, Konzept 03, „Ausweichen in der Sperre (Tank, Heiler)“) lassen eine gelistete Fläche als
+  ausweichbar gelten, wenn ihre gemessene Form den Spieler erreicht und ein lebendes Mitglied draußen lässt
+  (`CastCertainlyDodgeable`). Ein Raidwide erreicht alle und bleibt unausweichlich.
 
 *Gemessen an seinen 63 aufgenommenen Ids (Upload vom 13.11.2026):* BossModReborn (7550528, 13.11.2026) führt 58 davon
 in einem Modul (Werkzeugquelle, aus Mitschnitten gebaut); die Einordnung steht in dessen Kommentaren und Komponenten. Danach sind es Raidwides, Schaden mit Abfall,
@@ -939,25 +950,25 @@ Raidwides. Was ein Blick ist, steht in keinem Feld der Aktion; BossModReborn erk
   jemand hinsieht, weiß RSR nicht.
 - *Preis:* Ein Raidwide, dessen Form ein lebendes Mitglied nicht erreicht, etwa einen Fernkämpfer jenseits von
   Reichweite 30, gilt in den Sperren als ausweichbar. Limit Break und langer Kanal warten dann bis nach dem Treffer, so
-  wie heute schon bei jedem ungelisteten Cast, der den Spieler erreicht. Raidwides reichen 30 bis 100 Yalm (Blatt, „BossModReborns
-  Anzeige in der Welt“); einen Fernkämpfer verfehlen sie nur, wenn der Wirkende weit von ihm am Rand steht. Wie oft das
-  vorkommt, ist unbelegt.
+  wie bei jedem ungelisteten Cast, der den Spieler erreicht. Die Raidwides, die ein Modul ohne Komponente listet,
+  reichen fast alle 30 bis 100 Yalm („BossModReborns Anzeige in der Welt“); einen Fernkämpfer verfehlen sie nur, wenn
+  der Wirkende weit von ihm am Rand steht. Wie oft das vorkommt, ist unbelegt.
 
 ## Der Maßstab: der gemessene Anteil, mit belegter Obergrenze
 
-**Ab einem Anteil von 0,25 der Maximalgesundheit ist die Fläche groß, unabhängig vom Zustand der
-Gruppe.** Darunter entscheidet der Vergleich mit dem Puffer. Damit ist die Zwei-Schwellen-Form der
-Vorgabe umgesetzt, und zwar ohne eine einzige gesetzte Zahl: Die Obergrenze ist der größte Schild,
-der seine Größe im eigenen Wirktext als Anteil nennt **und auf ein anderes Gruppenmitglied gelegt werden
-kann** — laut Wirktext „barrier around self or target party member" oder „… all nearby party members".
-Seine Vorgabe fragt, ob ein Treffer über dem liegt, was ein großer Schild auf dem Getroffenen auffinge;
-ein Schild, den nur sein Wirkender trägt, beantwortet das für niemanden sonst (A140).
+**Ab einem Anteil von 0,25 der Maximalgesundheit ist die Fläche groß, unabhängig vom Zustand der Gruppe.** Darunter
+entscheidet der Vergleich mit dem Puffer. Damit ist die Zwei-Schwellen-Form seiner Vorgabe umgesetzt („Antwort“,
+„Vorgabe des Auftraggebers“), und zwar ohne eine einzige gesetzte Zahl: Die Obergrenze ist der größte Schild, der seine
+Größe im eigenen Wirktext als Anteil nennt **und auf ein anderes Gruppenmitglied gelegt werden kann** — laut Wirktext
+„barrier around self or target party member" oder „… all nearby party members". Seine Vorgabe fragt, ob ein Treffer über
+dem liegt, was ein großer Schild auf dem Getroffenen auffinge; ein Schild, den nur sein Wirkender trägt, beantwortet das
+für niemanden sonst (A140).
 
 | Barriere | Angabe im Wirktext | verwendbar? |
 |---|---|---|
 | The Blackest Night (`ActionId.resx` 1234) | „absorbs damage totaling **25 % of target's maximum HP**" | **ja** — der Maßstab für „großer Schild" |
 | Manaward (157) | „nullifies damage totaling **up to 30 % of maximum HP**" | im Generator erfasst, **nicht** für die Obergrenze — nur die Schwarzmagierin selbst trägt ihn |
-| Shake It Off (`ActionId.resx` 1209), drei Duty-Aktionen (`DutyAction.resx` 1908, 4484, 6715) | 15 %, 10 %, 15 %, 10 % der Maximalgesundheit | **ja** — das untere Ende, siehe unten |
+| Shake It Off (`ActionId.resx` 1209), drei Duty-Aktionen (`DutyAction.resx` 1908, 4484, 6715) | 15 %, 10 %, 15 %, 10 % der Maximalgesundheit | **ja** — das untere Ende („Das untere Ende braucht keine eigene Konstante“) |
 | Divine Benison (1404) | „absorbs damage equivalent to a heal of **500 potency**" | nein — Potenz, ohne Heilattribut nicht umrechenbar |
 | Adloquium, Succor, Eukrasian Diagnosis/Prognosis | „nullifies damage equaling **% of the amount of HP restored**" | nein — der Prozentsatz fehlt im Text, der geheilte Betrag hängt am Heilattribut |
 
@@ -966,14 +977,14 @@ löst nur bei Gruppenmitgliedern mit wenig Gesundheit etwas aus" — das ist wö
 Puffer-Vergleich stellt, und er stellt sie mitgliedsgenau statt an einem Trennwert. Eine zweite
 Konstante träfe deshalb keine Entscheidung, die nicht ohnehin fiele.
 
-**Warum die Obergrenze nicht entbehrlich ist — der Beleg stammt aus dem Spiel.** Ohne sie fragt die
-Regel allein, ob durch den Treffer **Heilbedarf** entstünde. Das ist eine andere Frage als die nach
-der Größe des Treffers, und bei gesunder Gruppe lautet ihre Antwort fast immer nein: Bei einem Puffer
-von 1,0 gegen die Flächenheilschwelle von 0,65 wird erst oberhalb eines Anteils von 0,35 gemindert,
-den ein gewöhnlicher Raidwide nicht erreicht. Der Auftraggeber hat die Folge gemeldet — beim
-Beschwörer fielen Addle und Schimmerschild mal, mal nicht, abhängig davon, ob die Aktion schon
-bewertet war. Minderung soll den Schadensstrom drosseln, **bevor** Heilbedarf entsteht; sie an das
-Entstehen von Heilbedarf zu knüpfen, kehrt ihren Zweck um.
+**Warum die Obergrenze nicht entbehrlich ist — der Beleg stammt aus dem Spiel.** Ohne sie fragt die Regel allein, ob
+durch den Treffer **Heilbedarf** entstünde. Das ist eine andere Frage als die nach der Größe des Treffers, und bei
+gesunder Gruppe lautet ihre Antwort fast immer nein: Bei einem Puffer von 1,0 gegen die Flächenheilschwelle von 0,65
+wird erst oberhalb eines Anteils von 0,35 gemindert, den ein gewöhnlicher Raidwide nicht erreicht. Der Auftraggeber hat
+die Folge gemeldet — beim Beschwörer fielen Addle und Schimmerschild mal, mal nicht, abhängig davon, ob die Aktion schon
+bewertet war; die andere Ursache derselben Beobachtung steht in „Der Vorfilter davor: der unterbrechbare Cast“.
+Minderung soll den Schadensstrom drosseln, **bevor** Heilbedarf entsteht; sie an das Entstehen von Heilbedarf zu
+knüpfen, kehrt ihren Zweck um.
 
 ## Warum der Anteil und nicht die Potenz
 
@@ -982,11 +993,11 @@ Ziel dahinter ist richtig: eine Größe, die nicht mit Stufe und Gegenstandsstuf
 es auch vom Anteil an der Maximalgesundheit, und der ist der gewählte Maßstab (Erhebung in
 `AUDIT_LOG.md` A24).
 
-**Was für die Potenz spricht, und nicht kleinzureden ist: sie wäre minderungsfrei.** Der beobachtete
-Schaden trägt die gerade wirkende Minderung mit; zurückgerechnet wird seit A441, was die Wirktexte beziffern. Eine
-Barriere verfälscht nichts, der Betrag enthält, was sie auffing („Grenzen der Messung“); es bleibt die unbezifferte
-Minderung. Die Potenz wäre davon ganz frei. Findet sich eine
-auswertbare Potenz für Gegneraktionen, gehört sie **neben** den Anteil, nicht an seine Stelle.
+**Was für die Potenz spricht, und nicht kleinzureden ist: sie wäre minderungsfrei.** Der beobachtete Schaden trägt die
+gerade wirkende Minderung mit; zurückgerechnet wird, was die Wirktexte beziffern (A441). Eine Barriere verfälscht
+nichts, der Betrag enthält, was sie auffing („Grenzen der Messung“); es bleibt die unbezifferte Minderung. Die Potenz
+wäre davon ganz frei. Findet sich eine auswertbare Potenz für Gegneraktionen, gehört sie **neben** den Anteil, nicht an
+seine Stelle.
 
 **Was dagegen spricht, in der Reihenfolge des Gewichts:**
 
