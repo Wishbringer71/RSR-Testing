@@ -270,6 +270,18 @@
    "commit": "beef6940fc689cb8a83c867f09461c1a31cab3c1",
    "date": "2026-12-13",
    "use": "Jobsimulatoren aller Jobs samt Blaumagier: Potenzen, Ticks, Zeiten (Konzept 14, A1005)"
+  },
+  {
+   "repo": "xiv-gear-planner/gear-planner",
+   "commit": "23ad511336d61c5111037ce3f903987bfbe31016",
+   "date": "2026-12-18",
+   "use": "Formeln der Charakterwerte, Grenze je Gegenstand, Kappe bei Synchronisation, Materia-Löser (Konzept 26, A1171)"
+  },
+  {
+   "repo": "Kouzukii/ffxiv-characterstatus-refined",
+   "commit": "0e4b68c689ca8b66f1146bc5e39746597b43855d",
+   "date": "2026-12-18",
+   "use": "Stufenwerte und Stufen je Charakterwert im Charakterfenster (Konzept 26, A1171)"
   }
  ]
 }

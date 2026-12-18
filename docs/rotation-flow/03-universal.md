@@ -3449,7 +3449,7 @@ GCD-Tabelle der Spur macht ihn messbar.
     Spanne des Spiels, nichts angelegt).
   - *2, Antithese gegen 1, verworfen:* korrigierte unter 0,1 s einmal je Mahlzeit und bräuchte an jeder Vorlaufstelle eine
     zweite GCD-Rechnung.
-  - *3, Antithese gegen 1, verworfen:* Die Formel (Stufenwerte aus `ParamGrow`: 420 und 2780 auf Stufe 100) gibt nur den
+  - *3, Antithese gegen 1, verworfen:* Die Formel (Konzept 26, „Die Werte und ihre Formeln“) gibt nur den
     GCD ohne Hast; die Zeiten des Spiels tragen Hast, Merkmale und Buffs dazu. Die Formel bleibt Gegenprobe der Spur.
   - *Antithese gegen „ohne Prüfung je Bild“:* Isst er im Kampf, ändert sich der Bestand ohne Zutun von RSR. Abgefangen
     über das erneute Lesen zum gemerkten Ende.

@@ -37012,6 +37012,66 @@ zwei solche Verweise in Konzept 03 zeigten auf einen Abschnitt, den Konzept 25 n
   und berichtigt.
 - *Prüfgrad:* Prüfskript mit Selbsttest und Regressionsfall am alten Stand; volle CI.
 
+### A1171 · Audit je Konzept, Schritt 2: Konzept 26 (18.12.2026)
+
+Schritt 2 seines Auftrags vom 16.12.2026 zu Konzept 26 (Charakterwerte, Stufen und Materia), ganz, am Stand 3d07d78c1
+(A1170), ohne Code. Lesender Durchgang: Bericht T57 (Zeilen 1 bis 316, B1 bis B13); jeder Befund an Konzept 26, an
+Konzept 03 („Die eigene Geschwindigkeit: Ausrüstung, Materia, Essen“, „Wie stark das Tempo sich ändern müsste“), an
+TODO.md („Nebenprojekt: Charakterwerte, Stufen und Materia-Empfehlung“), an A1132 und an den Quellen geprüft:
+consolegameswiki „Materia“ roh am 18.12.2026, akhmorning „Stats“, „Tenacity“, „Skill & Spell Speed“ am 18.12.2026,
+Gear Planner am Klon 23ad511 (13.12.2026), xivapi v2 `BaseParam` mit `language=de`. Die Darstellung mit cmark-gfm
+gemessen (neue Tabelle: Kopf und fünf Zeilen, sechs Spalten); danach der geänderte Text ganz gegengelesen.
+- *Mechanischer Durchgang:* drei Hinweise (Zeile 52 „steht aus“, Stand der Quelle; 164 „bis zu 100“ und „14 Felder“,
+  Grenzen der Spielstruktur; 185 „nicht mehr erreicht“, Kürzen der Suche), kein Befund. Nach dem Neuumbruch D3 0.
+- *Mittel, eingearbeitet:* B1 – das Weben stand mit den Messwerten aus Konzept 03 und dem abweichenden Schluss „hängt an
+  der Stufe nur beim Mönch“; jetzt der Schluss von 03 („Für das Weben zählt das Webfenster, nicht das Tempo“, beim Mönch
+  erst rund 600 Punkte Schnelligkeit über seinem heutigen Wert, als Schätzung) mit Verweis. B2 – die Platzregel stand
+  dreifach, „die Grade darunter“ und „höchstens XI“ ließen X (+36) in den weiteren zusätzlichen Plätzen offen; an
+  consolegameswiki geprüft („usually grades V, VII, IX, and XI“): jetzt eine Regel unter „Materia“, nur I bis V, VII,
+  IX und XI, höchstens +18; die Chancen einmal unter *Grade je Platz*. B3 – Baustand und „Offen“ ohne TODO; jetzt
+  „gebaut wird erst auf seinen neuen Auftrag“ mit seiner Angabe vom 17.11.2026 und dem TODO-Titel, „Offen“ mit
+  Einleitungssatz. B4 – kein Abschnitt „Anforderungen und tragende Annahmen“, keine Falsifikation: neu A1 bis A5 (sein
+  Auftrag, seine Präzisierung „erst einsetzbar“, die Rangfolge je Rolle, Essen nur als Hinweis, geteilte Gegenstände)
+  je mit Kriterium, Stelle, Beleg und Messweg; vier tragende Annahmen (`Main` = 440, Grenze = größter Wert, Anteile
+  sicherer Treffer und HoT, keine Materia hebt empfangene Heilung) je mit Folge und Lauf; die Falsifikation von Weg 2
+  mit den drei Hypothesen; die Gewichtung mit Nullvariante und offenem Maß, dazu ein Punkt unter „Offen“.
+- *Niedrig, eingearbeitet:* B5 – die Formel des Essens dreifach; jetzt unter „Essen“, sonst Verweis. B6 – die
+  Hast-Messung wiederholt; jetzt Verweis auf Konzept 03, „Feststellen statt annehmen“. B7 – Konzept 03 nannte die
+  Stufenwerte 420 und 2780 erneut; jetzt Verweis auf Konzept 26, „Die Werte und ihre Formeln“. B8 – Verweise ohne
+  vollen Titel (Konzept 03 dreimal, CLAUDE.md ohne Abschnitt); berichtigt. B9 – „bis dahin“ kündigte die nicht gewählte
+  Simulation an; jetzt „Weg 3, nicht gewählt; ohne sie“. B10 – „Universell zuerst“ als Begründung gestrichen; sie ist
+  sein Hinweis und `ClassJobCategory`. B11 – die Quellenliste führte nur den Stand 17.11.2026; jetzt alle Seiten mit
+  Lesedaten, Character Panel Refined mit README-Lesung und Stand 0e4b68c, Gear Planner mit `Item-Level-Syncing.md`
+  und dem Abgleich gegen 23ad511. B12 – die Kappe der Synchronisation stand nur als Verweis; jetzt im Konzept: dieselbe
+  Formel wie die Grenze je Gegenstand, mit `ItemLevel` der Inhaltsstufe, auf jeden Wert samt Hauptwert, Verteidigung
+  und Waffenschaden, Werkzeugquelle „derived from testing“ (im Klon `docs/xiv-docs/Item-Level-Syncing.md`, zuletzt
+  geändert c711f92, 01.10.2026). B13 – zwei Zeilen über 150 Zeichen; das ganze Konzept neu umbrochen, Wortlaut
+  unverändert; übrig eine Zeile mit 188 Zeichen, das englische Zitat von akhmorning zu Unbeugsamkeit, auf einer Zeile,
+  damit D3 es sieht.
+- *Namen:* die 15 deutschen Namen der Charakterwerte (Stärke, Geschick, Konstitution, Intelligenz, Willenskraft,
+  Frömmigkeit, Unbeugsamkeit, Verteidigung, Direkter Treffer, Magieabwehr, Kritischer Treffer, Entschlossenheit,
+  Schnelligkeit, Zaubertempo, Hast) an xivapi v2 `BaseParam` (`language=de`, Zeilen 1 bis 6, 19, 21, 22, 24, 27, 44
+  bis 47) bestätigt; T57 hatte sie mangels Netz als nicht prüfbar geführt.
+- *Prüfmittel:* Fünf englische Zitate wurden erst nach dem Neuumbruch für D3 sichtbar, weil sie vorher über zwei
+  Zeilen liefen; jedes an der Quelle wörtlich geprüft und in `doc_quotes_foreign.json` eingetragen („notorious for
+  being the most difficult stat to resolve accurately“, „Palace of the Dead“, „This maximum is handled separately for
+  each substat“, das Zitat zu Unbeugsamkeit, „Skill & Spell Speed“). In `source_versions.json` fehlten Gear Planner
+  und Character Panel Refined, obwohl Konzept 26 beide auswertet; nachgetragen mit 23ad511 und 0e4b68c. Kein neues
+  Prüfmittel: Ob eine Quelle eines Konzepts im Register steht, hängt an ihrer Nennung im Text, die kein festes Muster
+  hat.
+- *Für Schritt 3 vorgemerkt:* keiner; Konzept 26 hat keinen Code.
+- *Eigene Fehler:* Eine Suche im Codeordner in Schritt 2 wies der Hook ab; sie entfiel, weil Schritt 2 keinen Code
+  liest. Der erste Neuumbruch setzte lange deutsche Zitate auf eigene Zeilen über 120; mit dem Umbruch, der deutsche
+  Zitate teilt, behoben. Drei schließende Anführungszeichen der neuen Falsifikation waren gerade statt typografisch;
+  beim Gegenlesen berichtigt. Den Ort von `Item-Level-Syncing.md` suchte ich zuerst im Wiki (404); er liegt im
+  Repository unter `docs/xiv-docs/`. Ein Vergleich mit der alten Fassung der Verweisprüfung aus dem Notizordner zählte
+  falsch, weil sie sich dort nicht selbst ausschließt; er ist nicht gewertet.
+- *Prüfgrad:* statisch, Prüfskripte (`check_doc_currency.py --strict` D2/D3/D5/D6 0, `check_concept_refs.py`,
+  `check_concept_links.py`, `check_concept_identifiers.py --strict`, `check_concept_structure.py --strict`,
+  `check_md_tables.py`, `check_doc_references.py`, `check_concept_defaults.py`, `check_todo_open.py`,
+  `check_rule_files.py`, `check_action_names.py`, `check_code_comments.py`), Quellen per curl und Klon, Darstellung mit
+  cmark-gfm; kein Code gelesen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
