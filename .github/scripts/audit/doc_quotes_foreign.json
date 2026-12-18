@@ -323,5 +323,6 @@
   "Moisture dampens the proliferation of spores!": "consolegameswiki, „Crucible of the Unbroken“, Quelltext Zeile 69 („System: …“), wörtlich gelesen 18.12.2026 (Konzept 21, K12, Myconiden)",
   "two intentional combos can't come back to back": "Daedalus CHANGELOG.md, Abschnitt v0.1.124 (17.11.2026), Zeile 302 im Klon 23acafaf (13.12.2026), wörtlich gelesen 18.12.2026 (Konzept 21, Abgleich mit Daedalus v0.1.124, Ketten)",
   "Grants Liquid Constitution while also restoring 10% of HP to self or familiar": "xivapi v2, XBMItem 112 (Bestien-Ausdauermittel), Description, wörtlich gelesen 18.12.2026 (Konzept 21, K8, Regel 1)",
-  "When carrying a crimson ribbon, restores 50% of target's total HP": "xivapi v2, XBMItem 86 (Bestien-Antigift-Serum I), Description, wörtlich gelesen 18.12.2026; derselbe Zusatz bei jedem Serum (Konzept 21, K8, „Über das Brett“, Wechselwirkungen)"
+  "When carrying a crimson ribbon, restores 50% of target's total HP": "xivapi v2, XBMItem 86 (Bestien-Antigift-Serum I), Description, wörtlich gelesen 18.12.2026; derselbe Zusatz bei jedem Serum (Konzept 21, K8, „Über das Brett“, Wechselwirkungen)",
+  "crucible items after fight 21 (final)": "Spurzeile in seinen DefenseTrace.log (Uploads vom 05.12., 09.12. und 13.12.2026), wörtlich gelesen 18.12.2026 (Konzept 21, „Zwei Läufe auf Brett 3 am 05.12.2026 abends“, P5)"
 }

@@ -730,6 +730,15 @@ Nächster Schritt: je Regel Optionen, SWOT im Kampf und die drei Hypothesen nach
 unbelegt sind, festlegen. Konzept 01, „Anforderungen und tragende Annahmen“; Konzept 02, „Ansturm der Tanks im Kampf“
 und „Pflege auf dem Tank im Pull“.
 
+### Crucible: Serum gegen Zustände, die nur manchmal sperren, vor der Skala nicht gewogen · N
+
+Der Laden kauft in Schritt 4 Seren gegen Zustände, die nur manchmal sperren (Paralyse), vor der Skala, und K8 setzt sie
+ein (P2). Ob dieser Schutz einen Platz und seine Marken vor einem Heilgegenstand verdient, ist nicht gewogen. Im Kampf:
+je Serum gegen Paralyse ein Platz und seine Marken, wo ein Heilgegenstand mehr gebracht hätte, oder ohne Serum eine
+gesperrte Aktion in einem Kampf mit Paralyse. Nächster Schritt: den Anteil gesperrter Aktionen unter Paralyse an seinen
+Mitschnitten messen und gegen den Wert eines Heilgegenstands auf der Skala wiegen. Konzept 21,
+„Zwei Läufe auf Brett 3 am 05.12.2026 abends“, *Was gilt (Behebung)*, P2.
+
 ### Konzept 21: Anforderungen und tragende Annahmen; Loop-Ertrag für K1 bis K8, K10 bis K14, K16, K17, Horn und Wirkungen außerhalb der Skala · N
 
 Konzept 21 führt keinen Abschnitt „Anforderungen und tragende Annahmen“ (seine Vorgaben → Kriterium → Stelle → Beleg →
@@ -745,10 +754,13 @@ unter 180° nur deine Halbebene – nur im Text. Optionen mit Nullvariante fehle
 Unterbrecher (K11), die Campsite, den Laden und den Weg (K10), K16 und „Über das Brett“ (Heilung, die keiner mehr
 braucht; Schaden dorthin; Zeitpunkt im Kampf; Rückstoß), eine Falsifikation mit allen drei Hypothesen für K1, K4, K5, K6
 und K8; die tragenden Annahmen von K10 stehen nur verstreut als unbelegt (Gesamtanteil der Rast auf den übrigen
-Brettern, Teilen eines ganz gefüllten Begleiters, der Höchstwert der Last unterschätzt den nächsten Lauf nicht). Im
-Kampf: Eine Regel, deren Alternativen nie gerechnet wurden, kann eine bessere übersehen, etwa ob ein Horn für spätere
-Gegner wartet oder ob ein Grimoire vor einem ungemeldeten Treffer geht. Nächster Schritt: nach dem Audit aller Teile von
-Konzept 21 den Abschnitt schreiben und je Regel Optionen, SWOT im Kampf und die drei Hypothesen nachtragen. Konzept 21.
+Brettern, Teilen eines ganz gefüllten Begleiters, der Höchstwert der Last unterschätzt den nächsten Lauf nicht). K6 hat
+keine Zeile in der Tabelle unter „Ziel des Laufs“ und keine tragenden Annahmen (der Rückruf `[1, Platz]` trägt; der
+größte gemessene Verlust je Einsatz bildet das Risiko ab); die Behebung vom 05.12.2026 (P1 bis P7) führt Gegenthesen nur
+zu P2, P5 und P6, keine Optionen mit Nullvariante und keine drei Hypothesen. Im Kampf: Eine Regel, deren Alternativen
+nie gerechnet wurden, kann eine bessere übersehen, etwa ob ein Horn für spätere Gegner wartet oder ob ein Grimoire vor
+einem ungemeldeten Treffer geht. Nächster Schritt: nach dem Audit aller Teile von Konzept 21 den Abschnitt schreiben und
+je Regel Optionen, SWOT im Kampf und die drei Hypothesen nachtragen. Konzept 21.
 
 ### Konzept 21: Strategien als Abschnitte gliedern · N
 
@@ -756,11 +768,13 @@ Die Strategien K1 bis K17 stehen als Listenpunkte, K3 über rund 150 Zeilen; das
 obwohl es die Bewegung und den Laden betrifft, nicht die Zielwahl. K16 steht vor K15, K17 zwischen
 „Wirkungen außerhalb der Skala“ und K12; das Horn der Rückkehr steht zwischen K13 und „Wirkungen außerhalb der Skala“,
 das Messmittel der Heilung gegen den Bonus unter einer Heilregel; und „Gelernte Werte und der Rang der Begleiter“, den
-K7, K10, K15 und K16 lesen, steht ohne Nummer zwischen den Strategien. Im Kampf: keine Wirkung; wer eine Regel sucht,
-findet sie unter einem fremden Punkt nicht. Nächster Schritt: nach dem Audit aller Teile von Konzept 21 je Strategie
-eine Überschrift, „Plätze über das Brett“ (Kauf, Beute, Schatz, Verkauf und Einsatz, heute unter K8, Stufe 3) als
-eigener Abschnitt neben K8 bis K17, auf den K8, K10, K13 und K17 verweisen, Verweise nachziehen
-(`check_concept_refs.py`). Konzept 21.
+K7, K10, K15 und K16 lesen, steht ohne Nummer zwischen den Strategien. Der Fall vom 05.12.2026 unter K8
+(„Zwei Läufe auf Brett 3 am 05.12.2026 abends“) trägt Regeln anderer Strategien: P6 (Laden, K10), P7 und die Steigungen
+der LP-Punkte (K15), den Wegtest vor dem Endkampf (Campsite, K10) und die Auswertung aller Brettläufe (Kampfdauern,
+Synergien, gefallene Begleiter; K16). Im Kampf: keine Wirkung; wer eine Regel sucht, findet sie unter einem fremden
+Punkt nicht. Nächster Schritt: nach dem Audit aller Teile von Konzept 21 je Strategie eine Überschrift,
+„Plätze über das Brett“ (Kauf, Beute, Schatz, Verkauf und Einsatz, heute unter K8, Stufe 3) als eigener Abschnitt neben
+K8 bis K17, auf den K8, K10, K13 und K17 verweisen, Verweise nachziehen (`check_concept_refs.py`). Konzept 21.
 
 ### Beastmaster: Brechende Welle ohne Stärkung · N
 

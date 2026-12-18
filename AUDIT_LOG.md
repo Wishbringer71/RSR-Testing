@@ -36600,6 +36600,78 @@ gebaut (A569)“, P5 und P6, K9), am Archiv (A1012) und an xivapi v2 (`XBMItem` 
   `check_concept_structure.py --strict`, `check_md_tables.py`, `check_doc_references.py`, `check_concept_defaults.py`,
   `check_fixed_values.py`, `check_code_comments.py`), Spielblätter wörtlich; kein Code gelesen.
 
+### A1164 · Audit je Konzept, Schritt 2: Konzept 21, Teil 8 – Läufe vom 05.12., K6, K7 und Leveln (18.12.2026)
+
+Schritt 2 seines Auftrags vom 16.12.2026 zu Konzept 21, achter von neun Teilen („Zwei Läufe auf Brett 3 am 05.12.2026
+abends“ mit *Was gilt (Behebung)*, „Alle Brettläufe in seinen Mitschnitten“ und *Entschieden (A1012)*, der Rest von
+„Stufe 3: K8“, K6 „Hörner im Hornfenster“, K7 „Kader auf Wunsch“ und „Leveln“), am Stand b10917161 (A1163), ohne
+Code. Lesender Durchgang: Bericht T50 (B1 bis B29, Zeilenangaben nach 22a49586e; jeder Befund über sein Zitat
+gesucht), jeder Befund an Konzept 21, am Archiv (A1011, A1012), an seinen Uploads vom 05.12.2026 (ACT-Mitschnitt
+`Network_30307_20261205`, `DefenseTrace.log`) und an xivapi v2 (`BNpcName`, `Action`, `XBMItem`; 18.12.2026)
+geprüft; danach der geänderte Text gegengelesen.
+- *Mechanischer Durchgang:* Der Umbruch in P5 legte die Spurzeile „crucible items after fight 21 (final)“ frei; sie
+  steht wörtlich in seinen `DefenseTrace.log` vom 05.12., 09.12. und 13.12.2026 und jetzt in `doc_quotes_foreign.json`.
+  Die sieben Hinweise des Berichts: zwei Befunde (B24), fünf beschreiben den Gegenstand („nicht mehr übersteht“,
+  „im Folgenden“ als Begriffsgrenze, „15 Stellen“ mit Datum der Disassemblierung).
+- *Hoch:* B1 – Ladenschritte 2 und 4 lasen die Zustände „aller Kämpfe des Bretts“, die Behebung „der noch
+  erreichbaren“; beide und der Tausch sagen jetzt „der noch erreichbaren Kämpfe (K11, *Noch erreichbar*)“. B2 – Regel 8
+  von K8 und die Behebung legten das Serum verschieden fest; Regel 8 trägt jetzt die Serum-Regel (gegen die Zustände
+  nach `HarmsOf`, unter der Roten Schleife nur gegen gefährliche Zustände, sonst die Sammlung), P2 verweist darauf. B3 –
+  „Augen, Sand der Zeit und Reraiser verbraucht K8 beim Nehmen“ widersprach K15 und den Regeln 3 und 4; P3 sagt jetzt nur,
+  dass der Zufluss sie nie als Platz zählt, und hält K8 sie für einen Gegenstandsbonus, kostet das einen Platz. B4 – P5
+  nannte die Endfüllung ohne die Bedingung des Wartens; P5 verweist auf „Über das Brett“, *Heilung, die keiner mehr
+  braucht*, mit Gegenthese. B5 und B6 – die Kurzfassung von K7, die Empfehlung und *Unter der Levelgrenze zuerst* nennen
+  jetzt zuerst die Rollen, auch nach Gattung (A971), dann den Rang. B7 – „im Endkampf ist jeder Gegenstand frei“
+  übersah die Sperre unter einem Gegenstandsbonus; jetzt: ohne Gegenstandsbonus auf dem Spiel geht im Endkampf jeder
+  wirkende Gegenstand, nach dem Endkampf ist der Vorrat wertlos.
+- *Mittel:* B8 – die Größe nach dem Höchstrang verweist auf *Nach dem Höchstrang*. B9 – die Kurzfassung K6 ohne
+  Eingaben, Klickweg und „mit einem Heiler“, mit Verweis. B10 – *Übersteht den Einsatz* trägt die Schwelle mit „Damage
+  Taken“ des Futters, Futter und K14 verweisen darauf. B11 – Steigungen und Boni stehen nur an ihrem Träger
+  („Alle Brettläufe in seinen Mitschnitten“, *Boni* in den Grundlagen). B12 – die Kurzfassung K8 gekürzt. B13 –
+  *Andernorts geregelt* nur noch mit Verweisen; seine Zusammenfassung der Augen wich vom Träger ab (vor dem nächsten
+  Kampf, Merchant's Eye vor dem Endkampf nur bei Talerregen, Thief's Eye nie vor dem Endkampf). B14 – Synchronrang,
+  empfohlener Rang und Levelgrenze verweisen auf *Angebotene Ziele (A821)*. B15 – „Leveln“ neu gegliedert: *Regel*
+  zuerst, dann seine Vorgaben, Mechanik der Erfahrung, *Der echte Rang (A803, A799, A1018)* an einer Stelle,
+  *Zusammengeführt* ohne die zweite „Geltende Regel“, *Nach dem Höchstrang*, Gegenthesen, Falsifikation, Fälle; kein
+  Fließtext nach einer Unterliste. B16 – der Fall vom 05.12. beginnt mit *Was gilt (Behebung)* (P1 bis P7), der Fall
+  steht im Präteritum, dann *Alle Brettläufe …* und *Entschieden (A1012)*. B19 – „Plan (SMART …)“ entfernt, sein Inhalt
+  steht in P1 bis P7. B20 – neuer TODO-Eintrag „Crucible: Serum gegen Zustände, die nur manchmal sperren, vor der Skala
+  nicht gewogen“, P2 nennt ihn als *Offen, mit Preis*. B21 – „eine Lücke bleibt“ durch den Verweis auf *Übersteht den
+  Einsatz* ersetzt. B22 – „Gezählt am 06.12.2026 über alle Spuren bis zum 05.12.2026“. B17 (Punkte, Steigung,
+  Punktephase und Rast in ihre Träger K15 und K10) und B23 (K6 ohne Anforderungen, Annahmen und Optionen; P1 bis P7 ohne
+  Optionen und Falsifikation) stehen in den TODO-Einträgen „Konzept 21: Strategien als Abschnitte gliedern“ und
+  „Konzept 21: Anforderungen und tragende Annahmen; …“.
+- *Niedrig, eingearbeitet:* B24 die Wörter der Fassungsgeschichte durch den Sachstand ersetzt; B25 Positionsangaben
+  durch Titel, Ladenschritte mit „der Liste unter K10, *Laden, gebaut (A569)*“, „die Regeln 8, 9, 12 und 13 unter *Wann,
+  einer zur Zeit, …*“; B26 die Antwort an ihn als Sachstand; B27 die Namen (unten); B28 „Bei Gleichstand zuerst die
+  Summe der LP-Anteile …, danach …“. B18 (Überschriften nach Bauabschnitten) war mit A1162 schon erledigt.
+- *Widerlegt:* B25 in einem Teil – „Tempo“ steht doch unter K13 (*Tempo: Angriffswerte auf derselben Skala*); ergänzt
+  ist nur der Titel. B29 gemessen statt geschätzt: Lauf 2 endete bei 6.039 von 8.119 LP, also 74 %, nicht 78 %; die
+  Höchst-LP fielen von 9.044 auf 8.119, als „Gut gesättigt“ (Status 0x30) im Endkampf ablief (ACT-Mitschnitt, 19:54:25;
+  `XBMResult` Wert 11 = 6039 in der Spur, 19:56:59). Die 78 % aus A1011 standen an drei Stellen, jetzt 74 %.
+- *Namen:* aus seinem deutschen Mitschnitt die Gegner (Guttler der Ausweider, Kavaliers-, Lakhamu-, Sirenen-,
+  Manticore-, Montisaurus-, Hahn-, Hennen-Ebenbild, Montisaurus-Ei, Schlurfendes und Kriechendes Ebenbild), die
+  Gegneraktionen Donnerkeil und Sternensturm und die Begleiter seines Bildes; über xivapi Catblepus-Ebenbild
+  (`BNpcName` 14577), Pisco-Dämonen-Ebenbild (14535), Dämonisches Kunstauge (`Action` 20962); aus `XBMItem`
+  Kraftschild, Schutzring, Opferring, Genji-Rüstung, Meisterschild, Bestien-Antiparalyse-Serum II,
+  Bestien-Antiversteinerung-Serum II, Auge des Händlers, Auge des Diebs. Gigantoad, Lamb und Treant bleiben als
+  englische Spurnamen.
+- *Kommentarverweise:* keine betroffen; `check_concept_refs.py` 1747 Verweise, 0 falsch.
+- *Für Schritt 3 vorgemerkt:* ob K8 das Serum nach Regel 8 wählt (`HarmsOf`, unter der Roten Schleife nur gegen
+  gefährliche Zustände); ob *Übersteht den Einsatz* „Damage Taken“ des Futters einrechnet; ob Empfehlung und Level die
+  Rollen nach Gattung vor den Rang setzen; ob Level nach dem Höchstrang die Chance von Score übernimmt (TODO „Crucible:
+  Level nach dem Höchstrang übernimmt die Chance von Score“).
+- *Übergreifend, für den Schlussdurchgang von Konzept 21:* Kurznamen der Gegner in den Grundlagen (Kavalier, Sirene,
+  Manticore, Guttler); die Doppelung *Grundlage (belegt)* unter „Ziel des Laufs“ gegen *Angebotene Ziele* (Teil 9).
+- *Eigene Fehler:* Die 78 % aus A1011 hatte ich ohne Rechnung in drei Konzeptstellen übernommen; berichtigt auf 74 %
+  mit der Messung. Im Bericht zu Teil 7 (A1163) steht die Zählung als „bis zum 06.12.2026“; gezählt wurde am 06.12.2026
+  über die Spuren bis zum 05.12.2026, im Konzept jetzt so. Das Bearbeitungsskript suchte im TODO einen Anker, der dreimal
+  steht, und brach nach dem Speichern des Konzepts ab; der TODO-Teil lief danach mit eindeutigem Anker.
+- *Prüfgrad:* statisch, Prüfskripte (`check_doc_currency.py --strict` D2/D3/D5/D6 0, `check_concept_refs.py`,
+  `check_concept_links.py`, `check_action_names.py`, `check_concept_identifiers.py --strict`,
+  `check_concept_structure.py --strict`, `check_md_tables.py`, `check_doc_references.py`, `check_concept_defaults.py`,
+  `check_fixed_values.py`, `check_code_comments.py`), Spielblätter und seine Mitschnitte wörtlich; kein Code gelesen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
