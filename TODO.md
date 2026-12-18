@@ -407,15 +407,15 @@ Steht auf einem Brett kein Begleiter am Cap, bietet RSR Score schon an, wenn ein
 Hälfte der gezählten Läufe getragen hätte; bis knapp die Hälfte der Läufe in dieser Größe endet mit Sturz oder
 Niederlage, obwohl seine Vorgabe dafür „absolut sicher“ verlangt.
 Ort: Angebot von Score.
-Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
-Konzept 21, „Score mit Risiko, Safe win nur auf gemessene Größen“.
+Nächster Schritt: Code in Schritt 3.
+Konzept 21, „Angebotene Ziele (A821)“.
 
 ### Crucible: Level nach dem Höchstrang übernimmt die Chance von Score · N
 
 Stehen alle Begleiter auf 25 und bleibt das Ziel auf „Level“, spielt RSR einen Kader mit bis knapp 50 % Sturz- oder
 Verlustrisiko; seine Vorgabe nach dem Höchstrang schließt große Gefahr durch gefallene Begleiter aus.
 Ort: Größe unter Level ohne Begleiter unter Rang 25.
-Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Nächster Schritt: Code in Schritt 3.
 Konzept 21, „Leveln“.
 
 ### Masked Carnivale: Immunitätssperre sperrt Spucksardine gegen stichimmune Gegner · N
@@ -757,10 +757,25 @@ und K8; die tragenden Annahmen von K10 stehen nur verstreut als unbelegt (Gesamt
 Brettern, Teilen eines ganz gefüllten Begleiters, der Höchstwert der Last unterschätzt den nächsten Lauf nicht). K6 hat
 keine Zeile in der Tabelle unter „Ziel des Laufs“ und keine tragenden Annahmen (der Rückruf `[1, Platz]` trägt; der
 größte gemessene Verlust je Einsatz bildet das Risiko ab); die Behebung vom 05.12.2026 (P1 bis P7) führt Gegenthesen nur
-zu P2, P5 und P6, keine Optionen mit Nullvariante und keine drei Hypothesen. Im Kampf: Eine Regel, deren Alternativen
-nie gerechnet wurden, kann eine bessere übersehen, etwa ob ein Horn für spätere Gegner wartet oder ob ein Grimoire vor
-einem ungemeldeten Treffer geht. Nächster Schritt: nach dem Audit aller Teile von Konzept 21 den Abschnitt schreiben und
-je Regel Optionen, SWOT im Kampf und die drei Hypothesen nachtragen. Konzept 21.
+zu P2, P5 und P6, keine Optionen mit Nullvariante und keine drei Hypothesen. Die Tabelle unter „Ziel des Laufs“ hat
+keine Spalte „Beleg“ und keine Zeilen für seine Vorgaben vom 15.11.2026 zu den angebotenen Zielen
+(„leveln nicht mehr anbieten“, „bonus nur anzeigen, wenn absolut sicher“, der Mindestrang des nächsten Bretts) und zum
+Knopf „Start“; ihre Zeilen Z11 bis Z25 und Z30 betreffen K8, den Laden (K10) und das Tempo und gehören zu deren Trägern,
+die sie heute nicht nennen. „Angebotene Ziele (A821)“ und „Kader stimmt: Start statt Apply (A821)“ haben keine Optionen
+mit Nullvariante, der Start keine Hypothesen (1) und (2), obwohl ein Fehlgriff auf einen Knopf des Spiels den Lauf
+kostet. Im Kampf: Eine Regel, deren Alternativen nie gerechnet wurden, kann eine bessere übersehen, etwa ob ein Horn für
+spätere Gegner wartet oder ob ein Grimoire vor einem ungemeldeten Treffer geht. Nächster Schritt: nach dem Audit aller
+Teile von Konzept 21 den Abschnitt schreiben und je Regel Optionen, SWOT im Kampf und die drei Hypothesen nachtragen.
+Konzept 21.
+
+### Tabellenprüfung: Text direkt nach einer Tabelle wird zur Tabellenzeile · N
+
+Eine Zeile, die ohne Leerzeile auf eine Tabelle folgt, setzt GitHubs Renderer (cmark-gfm) als weitere Zeile in die
+Tabelle (gemessen mit cmarkgfm 2025.10.22, 18.12.2026); `check_md_tables.py` prüft diese Klasse nicht, und eine neue
+Stelle bliebe unbemerkt. Im Kampf: keine Wirkung; ein Leser findet die Regel in einer Tabellenspalte zerrissen.
+Ort: `check_md_tables.py`.
+Nächster Schritt: Anforderung in Konzept 20, „Aktualität der Dokumente“, dann Fall und Selbsttest im Skript.
+Konzept 20, „Aktualität der Dokumente“.
 
 ### Konzept 21: Strategien als Abschnitte gliedern · N
 
@@ -771,10 +786,14 @@ das Messmittel der Heilung gegen den Bonus unter einer Heilregel; und „Gelernt
 K7, K10, K15 und K16 lesen, steht ohne Nummer zwischen den Strategien. Der Fall vom 05.12.2026 unter K8
 („Zwei Läufe auf Brett 3 am 05.12.2026 abends“) trägt Regeln anderer Strategien: P6 (Laden, K10), P7 und die Steigungen
 der LP-Punkte (K15), den Wegtest vor dem Endkampf (Campsite, K10) und die Auswertung aller Brettläufe (Kampfdauern,
-Synergien, gefallene Begleiter; K16). Im Kampf: keine Wirkung; wer eine Regel sucht, findet sie unter einem fremden
-Punkt nicht. Nächster Schritt: nach dem Audit aller Teile von Konzept 21 je Strategie eine Überschrift,
-„Plätze über das Brett“ (Kauf, Beute, Schatz, Verkauf und Einsatz, heute unter K8, Stufe 3) als eigener Abschnitt neben
-K8 bis K17, auf den K8, K10, K13 und K17 verweisen, Verweise nachziehen (`check_concept_refs.py`). Konzept 21.
+Synergien, gefallene Begleiter; K16). Die Größe unter Score steht unter „Ziel des Laufs“ in zwei Unterabschnitten
+nacheinander (*Score auf dem Weg zu Legendary, Safe win mit Nachzüglern* nach der Hüllkurve, *Score mit Risiko, Safe win
+nur auf gemessene Größen* nach der Chance), jeder mit eigener Rechnung für Brett 3; K7 steht zweimal, als Überblick *K7
+– Kader vor dem Brett* mit Größe nach Punkten und Team einer Gattung und als „K7: Kader auf Wunsch“. Im Kampf: keine
+Wirkung; wer eine Regel sucht, findet sie unter einem fremden Punkt nicht. Nächster Schritt: nach dem Audit aller Teile
+von Konzept 21 je Strategie eine Überschrift, „Plätze über das Brett“ (Kauf, Beute, Schatz, Verkauf und Einsatz, heute
+unter K8, Stufe 3) als eigener Abschnitt neben K8 bis K17, auf den K8, K10, K13 und K17 verweisen, Verweise nachziehen
+(`check_concept_refs.py`). Konzept 21.
 
 ### Beastmaster: Brechende Welle ohne Stärkung · N
 

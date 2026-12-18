@@ -4238,10 +4238,10 @@ A683) und Brett 3 (ab 18.11.2026, A892, A973); welche gebauten Regeln noch kein 
     einem in Reserve (*Verkleinern* unter Score), ohne Rast, Gegenstand und Futter (die Rechnung kennt keine Heilung,
     A703). Grund: Z29 („Score soll durchaus ein gewisses Risiko haben“) hat er für Score gegeben; eine Mehrheit
     getragener Läufe lässt bis knapp die Hälfte mit Sturz oder Niederlage zu, und das ist die „große gefahr“, die diese
-    Vorgabe ausschließt. Wer das Risiko will, wählt Score. *Offen, mit Preis* (TODO,
-    „Crucible: Level nach dem Höchstrang übernimmt die Chance von Score“): Konstruktion: Level ohne Begleiter unter Rang
-    25 nimmt die Größe nach der Hüllkurve mit einem in Reserve, nie nach der Chance; Preis: wo Score nach der Chance
-    verkleinert (Brett 3 nachgebildet 5 statt 14), bringt Level weniger Punkte für In Unterzahl.
+    Vorgabe ausschließt. Wer das Risiko will, wählt Score. Preis: Wo Score nach der Chance verkleinert (Brett 3
+    nachgebildet 5 statt 14), bringt Level weniger Punkte für In Unterzahl. *Offen* (TODO,
+    „Crucible: Level nach dem Höchstrang übernimmt die Chance von Score“): Der Build übernimmt dort die Chance von
+    Score.
   - *Gegenthese 1 (schwächer im Kampf):* Ein Nachzügler hat weniger Werte als der Begleiter, den die gierige Wahl auf
     seinem Platz hätte. Hält teilweise: Level füllt mit den rangniedrigsten ohne Untergrenze, auf Brett 2 (empfohlen 6)
     also auch mit Rang 1 bis 5; die kämpfen nach K6 nur, wenn weniger andere leben als Hörner da sind, und eine Schwäche
@@ -4271,11 +4271,12 @@ A683) und Brett 3 (ab 18.11.2026, A892, A973); welche gebauten Regeln noch kein 
     - *Seine Spur vom 14.11.2026 (Brett 2):* Im Teamfenster (sein Bild, Build vor A796) zwölf Begleiter, keiner mit
       „levels"; um 15:37 (Build 13e4a15d0, mit A796) lief die Regel, las aber jeden Rang als 0
       („crucible team: requested Chimera 0, Treant 0+, …") und fand keinen Nachzügler.
-- *Ziel des Laufs (A804, neu gefasst A806):* Das Kaderfenster trägt drei Knöpfe, „Level", „Safe win" und „Score"; der
-  gewählte ist hervorgehoben und bleibt gespeichert (Einstellung „Goal of a Crucible run (also the three buttons of the
-  team window)", ab Werk „Level", eine alte „Prefer familiars that lag behind" aus wird „Score"). Die Ziele unterscheiden
-  sich **nur im Kader**; im Brett gilt unter jedem dieselbe Regel.
-  *Anforderungen (seine Worte vom 14. und 15.11.2026 → prüfbares Kriterium → Stelle → Messweg):*
+- *Ziel des Laufs (A804, A806):* Das Kaderfenster trägt drei Knöpfe, „Level", „Safe win" und „Score"; der gewählte ist
+  hervorgehoben und bleibt gespeichert (Einstellung
+  „Goal of a Crucible run (also the three buttons of the team window)", ab Werk „Level", eine alte
+  „Prefer familiars that lag behind" aus wird „Score"). Die Ziele unterscheiden sich **nur im Kader**; im Brett gilt
+  unter jedem dieselbe Regel.
+  *Anforderungen (seine Worte → prüfbares Kriterium → Stelle → Messweg):*
   | # | Seine Angabe | Kriterium | Stelle | Messweg |
   |---|---|---|---|---|
   | Z1 | „einen von drei buttons auswählen, und begleiterauswahl basiert darauf" (Vorschlag) | drei Ziele im Kaderfenster | `CrucibleTeamWindow`, `CrucibleGoal` | Spur „crucible team: goal …": das gespielte Ziel; ist das gewählte hier nicht angeboten, nennt die Zeile es am Ende (A1031) |
@@ -4308,25 +4309,25 @@ A683) und Brett 3 (ab 18.11.2026, A892, A973); welche gebauten Regeln noch kein 
   | Z28 | „Safewin soll einen sicheren Sieg gewährleisten bei dabei bestmöglichen Score“ (Präzisierung von Z5 und Z27, 13.12.) | Safe win in dieser Ordnung: gemessen sicher (ungemessen zählt als gefährdet), dann die meisten Punkte, dann Nachzügler. Den Kader für die Punkte wählt Safe win wie Score (Größe nach Punkten, Team einer Gattung), aber nur, wo er gemessen nicht gefährdet ist; Begleiter unter der Levelgrenze nehmen danach nur Plätze außerhalb des Kerns und der kleinsten tragenden Zahl ein, je einer nur, solange der Kader gemessen nicht gefährdet bleibt | `RecommendCrucibleTeam` (Safe win), `ScoreTeam`, `AddLaggers` | Spur „crucible team: size - Safe win: …“ |
   | Z29 | „Score soll durchaus ein gewisses Risiko haben, aber eine Gewinnchance über 50%, Ziel: dabei höchstmöglichen Score, Ziel legendary“ (Präzisierung von Z26, 13.12.) | Score wählt unter den Größen, die mehr als die Hälfte der gezählten Läufe des Bretts gewonnen hätten (gemessen mit Ausgang, sonst Wiedergabe ohne Sturz und ohne Rast; nach einem verlorenen Lauf in dieser Größe nur gemessene), die mit den meisten Punkten bei gewonnenem Lauf; ohne zwei gezählte Läufe die Hüllkurve mit Reserve (A1062, „Score mit Risiko“) | `RiskSize`, `RunChance`, `CrucibleBoard.FamiliarRunsOf` | Spur „crucible team: size - Score: … of … runs counted …“, „crucible board N: run recorded - …“ |
   | Z30 | „Und du hast im Laden Dinge gekauft, die du danach wieder verkauft hast. Das ist blödsinn“ (Rüge, 13.12.) | kein Kauf, den die Liste nach den vorigen Käufen nicht mehr empfiehlt; kein Verkauf eines im selben Laden gekauften Stücks; im letzten Laden ohne Kauf kein Verkauf eines im Endkampf wirksamen Stücks außer für Talerregen (A1061, „Nichts verkaufen, was eben gekauft wurde“) | `BuyNext`, `SalePool`, `LastShopSales`, `MaySellHere` | Spur „crucible shop: row N left out - …“; Verkaufsgrund im letzten Laden |
-  *Grundlagen (belegt):* Der Levelcap ist der Synchronrang des Bretts (`XBMContent`, Spalte 36: 5, 10, 15, 20, 25); wer
-  darüber steht, kämpft mit ihm, wer darunter steht, mit dem eigenen. Jeder Begleiter im Kader bekommt Erfahrung, mit
-  oder ohne Horn (sein Hinweis), höchstens 255 je Lauf, nach Rang gegenüber dem Brett
-  und Größe des Kaders (K7, „Leveln", „Zusammengeführt"). Die Hornwahl (K6)
-  setzt einen Begleiter unter dem empfohlenen Rang nur ein, wenn weniger andere leben als Hörner da sind. Vor dem Boss
-  verlangt B5 zwei, die heilen oder schützen; wo Gegner unterbrechbar zaubern, verlangt K4 einen Seelen-Begleiter. Der
-  echte Rang kommt aus dem Spiel (A803) und der Abrechnung (A799). Die Verluste der Begleiter lernt der Endkampf je Brett
-  und Rangstufe (A703, A729), die des Spielers jeder Kampf je Kampf und Rangstufe (A706, A729); je Brett (A807; Fall: RSR
-  las auf dem Brett das Brett 0, und keiner seiner Läufe bis 14.11.2026 lehrte einen Verlust je Brett). Auf Rang 1
-  bis 10 sind die LP eines Begleiters ⌊VIT × 6,7⌋ – 57 Paare aus sechs Uploads (11. bis 14.11.2026), keine Abweichung
-  (A807). Auf Rang 15 (Brett 3) ergibt keine ganzzahlige VIT die gezeigten LP so: 3.318 liegt zwischen ⌊495 × 6,7⌋ =
-  3.316 und ⌊496 × 6,7⌋ = 3.323, ebenso 2.943, 2.796 und 2.595 je 2 bis 3 über dem nächsttieferen Wert [Ursache
-  unbelegt]. Deshalb liest RSR das Verhältnis aus dem Fenster, statt 6,7 zu setzen. Die VIT steht je Begleiter und
-  Rang in `XBMPetParamGrow`: Zeile `XBMPet.ParamGrow` (Lumina
-  `Unknown8`, Byte 0x19, das die Spielfunktion liest), Unterzeile Rang − 1, Spalte Constitution (`Unknown4`); das
-  Teamfenster zeigt genau sie (Puk Rang 10: STR 164, P.RES 118, VIT 137, INT 164, M.RES 101 – Blatt und Fenster gleich),
-  auf dem Rang, mit dem der Begleiter auf dem Brett kämpft. Das Spiel liest sie mit der Funktion, die ClientStructs
-  `GetPetHealth` nennt (0x140AA6DA0, Spalte 5 = VIT; sie gibt einen Wert, keine LP, und liest ungefüllten Speicher,
-  solange das Blatt im Agenten nicht geladen ist) – RSR liest das Blatt.
+
+
+  *Grundlagen (belegt):* Der Levelcap ist der Synchronrang des Bretts (*Angebotene Ziele (A821)*, *Grundlage (belegt)*);
+  wer darüber steht, kämpft mit ihm, wer darunter steht, mit dem eigenen. Jeder Begleiter im Kader bekommt Erfahrung,
+  mit oder ohne Horn (sein Hinweis), höchstens 255 je Lauf, nach Rang gegenüber dem Brett und Größe des Kaders (K7,
+  „Leveln", „Zusammengeführt"). Vor dem Boss verlangt B5 zwei, die heilen oder schützen; wo Gegner unterbrechbar
+  zaubern, verlangt K4 einen Seelen-Begleiter. Der echte Rang kommt aus dem Spiel (A803) und der Abrechnung (A799). Die
+  Verluste der Begleiter lernt der Endkampf je Brett und Rangstufe (A703, A729), die des Spielers jeder Kampf je Kampf
+  und Rangstufe (A706, A729). Beide lernt RSR je Brett, auf dem der Spieler steht (A807; Fall: RSR las auf dem Brett das
+  Brett 0, und keiner seiner Läufe bis 14.11.2026 lehrte einen Verlust je Brett). Auf Rang 1 bis 10 sind die LP eines
+  Begleiters ⌊VIT × 6,7⌋ – 57 Paare aus sechs Uploads (11. bis 14.11.2026), keine Abweichung (A807). Auf Rang 15 (Brett
+  3) ergibt keine ganzzahlige VIT die gezeigten LP so: 3.318 liegt zwischen ⌊495 × 6,7⌋ = 3.316 und ⌊496 × 6,7⌋ = 3.323,
+  ebenso 2.943, 2.796 und 2.595 je 2 bis 3 über dem nächsttieferen Wert [Ursache unbelegt]. Deshalb liest RSR das
+  Verhältnis aus dem Fenster, statt 6,7 zu setzen. Die VIT steht je Begleiter und Rang in `XBMPetParamGrow`: Zeile
+  `XBMPet.ParamGrow` (Lumina `Unknown8`, Byte 0x19, das die Spielfunktion liest), Unterzeile Rang − 1, Spalte
+  Constitution (`Unknown4`); das Teamfenster zeigt genau sie (Puk Rang 10: STR 164, P.RES 118, VIT 137, INT 164, M.RES
+  101 – Blatt und Fenster gleich), auf dem Rang, mit dem der Begleiter auf dem Brett kämpft. Das Spiel liest sie mit der
+  Funktion, die ClientStructs `GetPetHealth` nennt (0x140AA6DA0, Spalte 5 = VIT; sie gibt einen Wert, keine LP, und
+  liest ungefüllten Speicher, solange das Blatt im Agenten nicht geladen ist) – RSR liest das Blatt.
   *Bauart – eine Gefährdungsprüfung, je Ziel eine Reihenfolge und ein Auffüllen:* *Gefährdet* ist ein Kader, wenn die
   Begleiter, die die Hornwahl einsetzt (über dem Cap oder mindestens auf dem empfohlenen Rang), die gemessenen Verluste
   dieses Bretts auf ihrer Rangstufe mit einem in Reserve nicht tragen (`CarriesLosses`, A703); ohne Messung ist die
@@ -4337,45 +4338,46 @@ A683) und Brett 3 (ab 18.11.2026, A892, A973); welche gebauten Regeln noch kein 
   unterbrechbare Gegner ist ein gewöhnlicher Platz. Wer eine Rolle hält, zählt eine Stelle für Reihenfolge, Leveln und
   Tausch (`RoleHolders`): die ersten zwei, die heilen oder schützen, und der erste Seelen-Begleiter, wo Gegner
   unterbrechbar zaubern; ein Seelen-Begleiter, der heilt, hält beide.
-  *Tausch gegen Gefährdung (Z4, „die niedrigsten Vorrang"):* immer der rangniedrigste, der den Kader stärker macht, einer
-  nach dem anderen, bis er nicht mehr gefährdet ist – nicht der stärkste. *Stärker* heißt mehr LP auf dem Rang, mit dem
-  er kämpft (die Größe, an der die Gefährdung hängt); wer unter dem empfohlenen Rang steht, zählt 0. Der Rang allein
-  taugt nicht: Auf Rang 10 reicht die VIT von 130 (Baumhörnchen, Mandragora, Uragnit) bis 197 (Eisgolem, Kobra), und ein
-  Büffel auf Rang 7 hat mehr LP als ein Baumhörnchen auf Rang 8 (A807). Ohne gezeigtes
-  Verhältnis LP/VIT zählt der Kampfrang. Er ersetzt den schwächsten Platz (die wenigsten LP; bei gleichen der spätere in
-  der Reihenfolge, also der, den die Reihenfolge zuletzt wollte), für den einer außerhalb mehr LP hat und dieselbe Rolle
-  trägt, wo der Platz eine hält – so auch der Text der Einstellung „Goal of a Crucible run …“ (A807: Wäre jeder Rollenträger
-  ausgenommen, bliebe ein Heiler auf Rang 7 auch, wenn ein Heiler auf Rang 10 zu Hause steht). *Eine Rolle muss kämpfen:* Die Hornwahl
-  setzt einen Begleiter unter dem empfohlenen Rang nur ein, wenn weniger andere leben als Hörner da sind (K6); ein
-  Heiler dort fehlte vor dem Boss (A806). Darum nimmt jede Rolle zuerst einen Begleiter ab dem
-  empfohlenen Rang – unter Level und Safe win davon den rangniedrigsten, unter Score den stärksten –, einen darunter nur,
-  wo keiner ab ihm die Rolle trägt. *LP eines Begleiters (A807):* die gezeigten, wo das Teamfenster ihn im Kader zeigt;
-  sonst seine VIT auf dem Rang, mit dem er auf diesem Brett kämpft, mal dem Verhältnis von LP zu VIT der gezeigten
-  Begleiter, abgerundet. Das Verhältnis kommt aus dem Spiel, nicht als Zahl in den Code: das kleinste, das das Fenster
-  gerade zeigt (6,7 in allen 57 Paaren; das kleinste, weil ein veralteter zu niedriger Rang das Verhältnis eines Paars
-  hebt und dann jedem anderen zu viele LP gäbe); zeigt das Fenster keinen Begleiter mit bekanntem Rang, ist die
-  Gefährdung unbekannt. Damit macht ein Tausch den Kader messbar stärker, wenn der neue mehr LP hat (*Tausch gegen Gefährdung*). Mit
-  den kleinsten gezeigten LP für jeden nicht gezeigten brächte ein stärkerer keine LP, und Level und Safe win tauschten
-  bei gemessener Gefährdung jeden Platz ohne Rolle (A806).
+  *Tausch gegen Gefährdung (Z4, „die niedrigsten Vorrang"):* immer der rangniedrigste, der den Kader stärker macht,
+  einer nach dem anderen, bis er nicht mehr gefährdet ist – nicht der stärkste. *Stärker* heißt mehr LP auf dem Rang,
+  mit dem er kämpft (die Größe, an der die Gefährdung hängt); wer unter dem empfohlenen Rang steht, zählt 0. Der Rang
+  allein taugt nicht: Auf Rang 10 reicht die VIT von 130 (Baumhörnchen, Mandragora, Uragnit) bis 197 (Eisgolem, Kobra),
+  und ein Büffel auf Rang 7 hat mehr LP als ein Baumhörnchen auf Rang 8 (A807). Ohne gezeigtes Verhältnis LP/VIT zählt
+  der Kampfrang. Er ersetzt den schwächsten Platz (die wenigsten LP; bei gleichen der spätere in der Reihenfolge, also
+  der, den die Reihenfolge zuletzt wollte), für den einer außerhalb mehr LP hat und dieselbe Rolle trägt, wo der Platz
+  eine hält – so auch der Text der Einstellung „Goal of a Crucible run …“ (A807: Wäre jeder Rollenträger ausgenommen,
+  bliebe ein Heiler auf Rang 7 auch, wenn ein Heiler auf Rang 10 zu Hause steht). *Eine Rolle muss kämpfen:* Einen
+  Begleiter unter dem empfohlenen Rang setzt die Hornwahl nur als Ersatz ein (K6); ein Heiler dort fehlte vor dem Boss
+  (A806). Darum nimmt jede Rolle zuerst einen Begleiter ab dem empfohlenen Rang – unter Level und Safe win davon den
+  rangniedrigsten, unter Score den stärksten –, einen darunter nur, wo keiner ab ihm die Rolle trägt. *LP eines
+  Begleiters (A807):* die gezeigten, wo das Teamfenster ihn im Kader zeigt; sonst seine VIT auf dem Rang, mit dem er auf
+  diesem Brett kämpft, mal dem Verhältnis von LP zu VIT der gezeigten Begleiter, abgerundet. Das Verhältnis kommt aus
+  dem Spiel, nicht als Zahl in den Code: das kleinste, das das Fenster gerade zeigt (zu den gemessenen Paaren
+  *Grundlagen (belegt)*; das kleinste, weil ein veralteter zu niedriger Rang das Verhältnis eines Paars hebt und dann
+  jedem anderen zu viele LP gäbe); zeigt das Fenster keinen Begleiter mit bekanntem Rang, ist die Gefährdung unbekannt.
+  Damit macht ein Tausch den Kader messbar stärker, wenn der neue mehr LP hat (*Tausch gegen Gefährdung*). Mit den
+  kleinsten gezeigten LP für jeden nicht gezeigten brächte ein stärkerer keine LP, und Level und Safe win tauschten bei
+  gemessener Gefährdung jeden Platz ohne Rolle (A806).
   | Ziel | Reihenfolge nach den Rollen | Auffüllen | Unbekannte Gefährdung |
   |---|---|---|---|
   | Level | unter der Levelgrenze zuerst, dann der niedrigste Rang; bei gleichem Rang wer eine Schwäche neu abdeckt, dann der Schwächenwert, dann wer im letzten Lauf fehlte | jeder Platz unter der Levelgrenze; fehlen welche, die niedrigsten ab ihr, bis nicht gefährdet; ist auch ein voller Kader unter der Levelgrenze gefährdet, tritt an die Stelle des schwächsten Platzes der rangniedrigste außerhalb, der mehr LP hat (eine Rolle nur gegen dieselbe) – zuerst unter der Levelgrenze, dann ab ihr –, bis nicht gefährdet | als gefährdet beim Auffüllen (volle Größe); kein Tausch eines Kaders unter der Levelgrenze (Z2) |
-  | Safe win | wie Score nach der Hüllkurve (Z28, A1060), verkleinert nur auf eine Größe, die auf diesem Brett gemessen getragen hat (A1062); danach auf den Plätzen hinter dem Kern und der kleinsten tragenden Zahl, vom letzten an, je ein Begleiter unter der Levelgrenze, der niedrigste zuerst, nie der letzte Treffer einer Schwäche, solange der Kader gemessen nicht gefährdet bleibt | wie Score, das Team einer Gattung nur gemessen ungefährdet, unter den zulässigen das mit den meisten Punkten; ist der Kader danach nicht gemessen ungefährdet, tritt an die Stelle des schwächsten Platzes der erste Stärkere außerhalb (eine Rolle nur gegen dieselbe) | als gefährdet: getauscht, bis keiner stärker kämpft; kein Nachzügler |
+  | Safe win | wie Score nach der Hüllkurve (Z28, A1060), verkleinert für Punkte nur auf eine gemessen getragene Größe, gegen Gefahr nach *Safe win (Z28)* unter *Score mit Risiko, Safe win nur auf gemessene Größen* (A1062); danach auf den Plätzen hinter dem Kern und der kleinsten tragenden Zahl, vom letzten an, je ein Begleiter unter der Levelgrenze, der niedrigste zuerst, nie der letzte Treffer einer Schwäche, solange der Kader gemessen nicht gefährdet bleibt | wie Score, das Team einer Gattung nur gemessen ungefährdet, unter den zulässigen das mit den meisten Punkten; ist der Kader danach nicht gemessen ungefährdet, tritt an die Stelle des schwächsten Platzes der erste Stärkere außerhalb (eine Rolle nur gegen dieselbe) | als gefährdet: getauscht, bis keiner stärker kämpft; kein Nachzügler |
   | Score | zum Verkleinern nach Rollen, dann je Schwäche der stärkste, der sie neu trifft, dann der stärkste nach den LP auf dem Rang, mit dem er kämpft (A807, „Stärker“; ohne gezeigtes Verhältnis LP/VIT der Kampfrang), einer unter dem empfohlenen Rang zählt 0; in voller Größe der höchste Kampfrang, gegen gemessene Gefahr der Tausch nach LP wie bei Safe win (A1059); bei gleichem wer eine Schwäche neu abdeckt, dann der Schwächenwert, dann wer im letzten Lauf fehlte (Z9: reihum auch nach dem Höchstrang) | mit zwei gezählten Läufen je Rangstufe unter den Größen, deren Chance über der Hälfte liegt, die mit den meisten Punkten bei gewonnenem Lauf (Z29, A1062); sonst ab der kleinsten Zahl ab dem Kern (Rollen und jede Schwäche, höchstens die Größe des Bretts), die nicht gefährdet ist, die Größe mit den meisten Punkten für In Unterzahl und darin die größte; bringt keine kleinere Punkte, die volle Größe, außer sie ist nach dem Tausch gemessen gefährdet und eine kleinere trägt: dann die größte tragende kleinere (A1059); dann ein Team einer Gattung, wo es mehr Punkte bringt, dieselben Schwächen und Rollen hält (Rollen nur mit Begleitern, die kämpfen) und selbst nicht gefährdet ist – kleiner als die Größe des Bretts nur, wenn gemessen ungefährdet | volle Größe; ein Team einer Gattung nur in voller Größe |
+
   Ohne Begleiter unter Rang 25 wählt Level die Größe wie Score nach der Hüllkurve, ohne die Chance von Z29 (*Nach dem
   Höchstrang*).
   *Score auf dem Weg zu Legendary, Safe win mit Nachzüglern (sein Auftrag vom 13.12.2026, Z26 und Z27, A1059):*
   - *Geltender Stand:*
-    - *Verkleinern:* Mit zwei gezählten Läufen je Rangstufe wählt Score nach der Chance je Lauf (Z29, A1062, unten,
-      „Score mit Risiko“); die folgende Regel gilt bis dahin. Score verkleinert den Kader nur auf eine Größe, die Punkte für In Unterzahl bringt (6–7 1.250,
-      4–5 2.500, 1–3 4.250, `XBMContent.BonusPoints`), und nimmt in dieser Stufe die größte, die die gemessenen Verluste
-      mit einem in Reserve trägt; die volle Zahl zählt mit, wo sie in derselben Stufe liegt (Team einer Gattung mit
-      höchstens 7). Gesucht wird in dieser Reihenfolge: die Rollen (Heiler, Unterbrecher, B5), dann je Schwäche des
-      Bretts der Begleiter mit den meisten LP auf dem Kampfrang, der sie neu trifft, dann die übrigen nach LP (A807).
-      Grund der Reihenfolge: Der Kern (Rollen und jede Schwäche, A698) ist die kleinste Zahl, die Score prüft. Ordnet man
-      nur nach LP, rückt ein Begleiter, der als einziger eine Schwäche trifft, nach hinten, der Kern reicht bis zu ihm,
-      und keine Punktstufe wird je geprüft (A1059). Je Schwäche der stärkste hält den
-      Kern so klein wie die Schwächen und so stark wie möglich.
+    - *Verkleinern:* Mit zwei gezählten Läufen je Rangstufe wählt Score nach der Chance je Lauf (Z29, A1062, *Score mit
+      Risiko, Safe win nur auf gemessene Größen*); die folgende Regel gilt bis dahin. Score verkleinert den Kader nur
+      auf eine Größe, die Punkte für In Unterzahl bringt (Stufen und Punkte unter *Boni*, Grundlagen), und nimmt in
+      dieser Stufe die größte, die die gemessenen Verluste mit einem in Reserve trägt; die volle Zahl zählt mit, wo sie
+      in derselben Stufe liegt (Team einer Gattung mit höchstens 7). Gesucht wird in dieser Reihenfolge: die Rollen
+      (Heiler, Unterbrecher, B5), dann je Schwäche des Bretts der Begleiter mit den meisten LP auf dem Kampfrang, der
+      sie neu trifft, dann die übrigen nach LP (A807). Grund der Reihenfolge: Der Kern (Rollen und jede Schwäche, A698)
+      ist die kleinste Zahl, die Score prüft. Ordnet man nur nach LP, rückt ein Begleiter, der als einziger eine
+      Schwäche trifft, nach hinten, der Kern reicht bis zu ihm, und keine Punktstufe wird je geprüft (A1059). Je
+      Schwäche der stärkste hält den Kern so klein wie die Schwächen und so stark wie möglich.
     - *Volle Größe:* Bringt keine tragende Größe Punkte, wählt Score die volle Größe nach Kampfrang und
       Schwäche (mehr Treffer auf Schwächen, kürzere Kämpfe), und nur solange dieser Kader gemessen gefährdet ist, tritt an
       den Platz mit den wenigsten LP der erste Stärkere von außen (`Strengthen`, wie bei Safe win). Sein Kader umfasst
@@ -4389,9 +4391,8 @@ A683) und Brett 3 (ab 18.11.2026, A892, A973); welche gebauten Regeln noch kein 
     - *Stärke beim Ordnen und Tauschen:* die LP auf dem Kampfrang, gerechnet in Punkten Vitalität (LP geteilt durch das
       gezeigte Verhältnis LP/VIT, gerundet). Begleiter im Kader zeigen ihre LP genau, die übrigen sind daraus geschätzt
       und lagen auf Rang 1 bis 10 bis zu zwei LP darunter (A807). In LP gerechnet gewann bei gleicher Vitalität stets
-      der, der schon im
-      Kader steht, gegen das Reihum (Z9) und die Schwäche; in Vitalität sind beide gleich. Die Tragfähigkeit selbst rechnet
-      weiter in LP.
+      der, der schon im Kader steht, gegen das Reihum (Z9) und die Schwäche; in Vitalität sind beide gleich. Die
+      Tragfähigkeit selbst rechnet weiter in LP.
     - Safe win wählt zuerst denselben Kader (A1060, Z28). Jede Kaderwahl schreibt ihre Begründung als Zeile „crucible team: size - …“
       in die Spur, einmal je Fenster und bei jeder Änderung; die Score-Zeile nennt die gewogenen Verluste, auch beim Team
       einer Gattung.
@@ -4423,20 +4424,21 @@ A683) und Brett 3 (ab 18.11.2026, A892, A973); welche gebauten Regeln noch kein 
     - Modell über die Stärksten seines Kaders (3.318, achtmal 2.943, 2.796, dann 2.595): Erst 8 tragen die Einsätze mit
       einem in Reserve. Mit den Einsätzen des sauber gemessenen Laufs der laufenden Version (11.218 LP, 13 Einsätze) trügen
       es 5.
-    - Score bleibt auf Brett 3 also bei voller Größe, bis die Revision („Gelernte Werte und der Rang der Begleiter“,
-      *Über Spielversionen*) die übernommenen Werte senkt. Dann prüft dieselbe Regel die Stufe 4–5 (2.500). Ob sie
-      trägt, hängt zusätzlich am Kern: Rollen und je Schwäche ein Begleiter stehen vorn, auch wo sie weniger LP haben
-      als die Stärksten des Modells (unbelegt für Brett 3; das Modell ordnete nur nach LP).
+    - Nach der Hüllkurve bleibt Score auf Brett 3 also bei voller Größe, bis die Revision
+      („Gelernte Werte und der Rang der Begleiter“, *Über Spielversionen*) die übernommenen Werte senkt; dann prüft
+      dieselbe Regel die Stufe 4–5 (2.500). Mit zwei gezählten Läufen je Rangstufe wählt Score nach der Chance (*Was
+      Score auf Brett 3 damit erreichen kann*: nachgebildet 5). Ob sie trägt, hängt zusätzlich am Kern: Rollen und je
+      Schwäche ein Begleiter stehen vorn, auch wo sie weniger LP haben als die Stärksten des Modells (unbelegt für Brett
+      3; das Modell ordnete nur nach LP).
     - Legendary braucht auf Brett 3, Grad „Normal“, rund 8.900 bis 9.400 Bonuspunkte. Selbst die Größe 1–3 (4.250) und
       das Team einer Gattung (750) reichten mit den übrigen Boni dieser Läufe nicht. Drei Begleiter (höchstens 9.204 LP)
       tragen keinen gemessenen Lauf mit einem in Reserve.
     - Über die Kaderwahl allein ist Legendary auf Brett 3 mit diesen Messungen nicht erreichbar, auch mit dem Risiko,
-      das Z29 erlaubt [Schätzung, unten, „Score mit Risiko“]. Offen ist der Weg über die übrigen Boni, die nicht an
-      der Größe hängen
-      und in diesen Läufen fehlten (etwa ohne Rast 1.000, alle Begleiter mit vollen LP 1.000, Fütterung, gehaltene
-      Gegenstände; consolegameswiki, gelesen 11.11.2026), und über den Grad des Laufs (4.000, 6.250, 9.000), den der
-      Spieler vor dem Lauf wählt. [Schätzung: Zusammen liegen sie in der Größenordnung des Fehlbetrags.] Welche davon der
-      Weg ohne Gefahr hergibt, entscheidet K15 je Lauf; belegt ist das für Brett 3 nicht.
+      das Z29 erlaubt [Schätzung: *Was Score auf Brett 3 damit erreichen kann*]. Ob die übrigen Boni, die nicht an der
+      Größe hängen und in diesen Läufen fehlten (etwa ohne Rast 1.000, alle Begleiter mit vollen LP 1.000, Fütterung,
+      gehaltene Gegenstände; *Boni*, Grundlagen), und der Grad des Laufs (4.000, 6.250, 9.000), den der Spieler vor dem
+      Lauf wählt, den Fehlbetrag schließen, ist für Brett 3 unbelegt [Schätzung: Zusammen liegen sie in der
+      Größenordnung des Fehlbetrags.]. Welche davon der Weg ohne Gefahr hergibt, entscheidet K15 je Lauf.
     - Score arbeitet darauf hin: Es nimmt jede Punktstufe, sobald die Messung sie trägt, und der Laden und die
       Gegenstände halten unter jedem Ziel die Boni, die der Weg ohne Gefahr hergibt (K15).
   - *Safe win (Z27, Z28, A1060):* Grund (Fall A1060): Volle Größe mit den Rangniedrigsten erfüllte Z27 (ein
@@ -4444,11 +4446,12 @@ A683) und Brett 3 (ab 18.11.2026, A892, A973); welche gebauten Regeln noch kein 
     Ein Kader aus den Niedrigsten bekommt nie die Punkte für In Unterzahl und wählt nicht nach Schwächen, auch wo alle
     über dem Cap mit demselben Rang kämpfen (Brett 3: Rang 16 vor 17, beide kämpfen mit 15).
     - *Geltender Stand:* Safe win wählt zuerst den Kader von Score nach der Hüllkurve (Größe nach Punkten, Team einer
-      Gattung, volle Größe nach Kampfrang und Schwäche), kleiner als die volle Größe aber nur auf eine Größe, die auf
-      diesem Brett gemessen getragen hat (A1062, unten); nie nach der Chance von Z29. Ist er nicht gemessen ungefährdet – gefährdet oder ungemessen –, tritt an die Stelle
-      des schwächsten Platzes der erste Stärkere außerhalb, bis keiner stärker kämpft (`Strengthen`, ungemessen zählt
-      als gefährdet). Das Team einer Gattung nimmt Safe win nur gemessen ungefährdet; Score nimmt es in voller Größe auch
-      ungemessen.
+      Gattung, volle Größe nach Kampfrang und Schwäche), kleiner als die volle Größe für Punkte nur auf eine Größe, die
+      auf diesem Brett gemessen getragen hat, gegen Gefahr nach der Ausnahme unter *Score mit Risiko, Safe win nur auf
+      gemessene Größen*, *Safe win (Z28)*; nie nach der Chance von Z29. Ist er nicht gemessen ungefährdet – gefährdet
+      oder ungemessen –, tritt an die Stelle des schwächsten Platzes der erste Stärkere außerhalb, bis keiner stärker
+      kämpft (`Strengthen`, ungemessen zählt als gefährdet). Das Team einer Gattung nimmt Safe win nur gemessen
+      ungefährdet; Score nimmt es in voller Größe auch ungemessen.
     - *Nachzügler (Z27):* Ist der Kader gemessen ungefährdet, nimmt ein Begleiter unter der Levelgrenze (`LevelLimit`,
       bekannter Rang) einen Platz hinter dem Kern (Rollen und je Schwäche ein Treffer, A698) und hinter der kleinsten
       tragenden Zahl ein, vom letzten Platz an, der niedrigste zuerst. Jeder Tausch bleibt nur, wenn der Kader danach
@@ -4461,23 +4464,25 @@ A683) und Brett 3 (ab 18.11.2026, A892, A973); welche gebauten Regeln noch kein 
       einsetzt; unbelegt, kein Lauf mit Safe win und Nachzüglern ist gemessen.]
     - *Spur:* Die Zeile „crucible team: size - Safe win: …“ nennt Größe, Tausche (die des Score-Kaders gegen gemessene
       Gefahr und die von Safe win gegen Gefahr oder fehlende Messung zusammen), Nachzügler und die gewogenen Verluste.
-    - *Unterschied zu Score:* Score nimmt keinen Nachzügler, nimmt das Team einer Gattung in voller Größe auch ungemessen
-      und tauscht ungemessen nicht. *Unterschied zu Level:* Level füllt jeden Platz mit Begleitern unter der
-      Levelgrenze (Z2, Z16) und verkleinert nie für Punkte.
-    - *Wenn Level gewählt und nicht angeboten ist,* steht keiner unter der Levelgrenze; Safe win nimmt dann keinen
-      Nachzügler und kann für Punkte verkleinern. Preis: Auf einem Brett, auf dem keiner mehr levelt, bekommen dann
-      weniger Begleiter die halbe oder geringere Erfahrung über dem Cap (A899). Das Fenster nennt das nächste Brett mit
-      Nachzüglern (A899).
+    - *Unterschied zu Score:* Score nimmt keinen Nachzügler, nimmt das Team einer Gattung in voller Größe auch
+      ungemessen und tauscht ungemessen nicht. *Unterschied zu Level:* Level füllt jeden Platz mit Begleitern unter der
+      Levelgrenze (Z2, Z16) und verkleinert dann nicht für Punkte; nur ohne Begleiter unter Rang 25 wählt es die Größe
+      nach *Nach dem Höchstrang*.
+    - *Wenn Level gewählt und nicht angeboten ist* (*Angebotene Ziele (A821)*, „Level“), steht keiner unter der
+      Levelgrenze; unter Safe win nimmt der Kader dann keinen Nachzügler. Preis: Auf einem Brett, auf dem keiner mehr
+      levelt, bekommen dann weniger Begleiter die halbe oder geringere Erfahrung über dem Cap (A899). Das Fenster nennt
+      das nächste Brett mit Nachzüglern (A899).
     - Rest: Hält ein Begleiter einen Rollenplatz und steht kein stärkerer derselben Rolle außen, bleibt er, obwohl der
       Kader gefährdet ist (Rollen gehen vor, K7). Die Zeile sagt dann, dass der Kader weiter als gefährdet gemessen ist.
     - *Falsifikation:* (1) *Kein Defekt:* widerlegt – am 13.12. wählte Safe win 14 Begleiter auf Rang 16 und 17, ohne
       jeden Bonus aus dem Kader, wie Score. (2) *Option falsch, Nachzügler kosten Punkte:* auf Reserveplätzen nur über
-      die Kampfdauer (Schätzung oben); Größe, Gattung und Kern bleiben. Wo die Prüfung einen Nachzügler zurückweist,
-      bleibt der Stärkere. (3) *Ausgeliefert, und nichts ändert sich, warum?* Auf Brett 3 trägt heute erst eine Größe
-      ohne Punkte (oben), und keiner steht unter der Levelgrenze: Bis zwei Läufe je Brett und Rangstufe gezählt sind,
-      wählt Safe win dann denselben Kader wie Score, nur ungemessen mit Tausch; danach wählt Score nach der Chance (auf
-      Brett 3 nachgebildet 5), und Safe win bleibt bei 14, bis eine kleinere Größe gemessen getragen hat. Sichtbar an
-      der Zeile „crucible team: size - Safe win: …“.
+      die Kampfdauer (Schätzung unter *Warum nur dort*); Größe, Gattung und Kern bleiben. Wo die Prüfung einen
+      Nachzügler zurückweist, bleibt der Stärkere. (3) *Ausgeliefert, und nichts ändert sich, warum?* Auf Brett 3 trägt
+      nach der Hüllkurve erst eine Größe ohne Punkte (*Was Score auf Brett 3 erreichen kann*: erst 8), und keiner steht
+      unter der Levelgrenze: Bis zwei Läufe je Brett und Rangstufe gezählt sind, wählt Safe win dann denselben Kader wie
+      Score, nur ungemessen mit Tausch; danach wählt Score nach der Chance (auf Brett 3 nachgebildet 5), und Safe win
+      bleibt bei 14, bis eine kleinere Größe gemessen getragen hat oder der volle Kader nach der Hüllkurve gefährdet
+      ist. Sichtbar an der Zeile „crucible team: size - Safe win: …“.
   - *Optionen:*
     - (0) *Nullvariante.* Score bleibt auf Brett 3 bei 14, und die Spur sagt nicht warum.
     - (a) *LP-Reihenfolge und Größe nach Punkten* (gewählt). Stärken: Die Gefährdungsprüfung bekommt die Begleiter, die
@@ -4489,10 +4494,9 @@ A683) und Brett 3 (ab 18.11.2026, A892, A973); welche gebauten Regeln noch kein 
       bleibt dieselbe.
     - (b) *Rast in die Tragfähigkeit einrechnen.* Auf Brett 3 liegt kein Rastplatz auf jedem Weg: Die Felder 7 und 14
       sind Rastplätze, ein Weg über Elite 4 und Schatz 6 und über das Zufallsfeld 13 umgeht beide
-      (`XBMContentStageEvent`, `XBMContentStageEventMap`, xivapi 13.12.2026). Eine eingeplante
-      Rast bindet also den Weg (K10). Gewinn auf Brett 3 höchstens 6–7 mit zwei Rasten: +1.250 Punkte, dafür −1.000 für
-      „nicht gerastet“. Verworfen: Der Gewinn ist kleiner als der Preis eines Wegs, den K10 nicht nimmt; dann fiele ein
-      Begleiter.
+      (`XBMContentStageEvent`, `XBMContentStageEventMap`, xivapi 13.12.2026). Eine eingeplante Rast bindet also den Weg
+      (K10). Gewinn auf Brett 3 höchstens 6–7 mit zwei Rasten: +1.250 Punkte, dafür −1.000 für „nicht gerastet“.
+      Verworfen: Der Gewinn ist kleiner als der Preis eines Wegs, den K10 nicht nimmt; dann fiele ein Begleiter.
     - (c) *Nur die Werte der laufenden Version lesen.* Dann trügen es auf Brett 3 fünf. Verworfen: Die übernommenen Werte
       gelten schützend bis zu ihrer Widerlegung; das ist seine Entscheidung „asymmetrisch“ (Konzept 13, Stufe 6).
     - (d) *Score nimmt mehr Gefahr für Legendary.* Gebaut mit der Schranke „Gewinnchance über 50 %“ (Z29, seine
@@ -4501,22 +4505,22 @@ A683) und Brett 3 (ab 18.11.2026, A892, A973); welche gebauten Regeln noch kein 
     - (1) *Kein Defekt:* Widerlegt am 13.12.: Score kam mit 14, ohne Grund in der Spur. Die Ordnung nach Kampfrang
       widersprach A807.
     - (2) *Option falsch, die LP-Reihenfolge schwächt den Kader im Kampf:* Bei voller Größe widerlegt, dort gilt sie
-      nicht (oben). Im verkleinerten Kader teilweise: Ein Begleiter mit vielen LP ohne Schwäche des Bretts verlängert
-      einen Kampf. Widerlegt für die erste Abdeckung: Rollen und je Schwäche ein Treffer gehen vor. Preis: Über den Kern
-      hinaus zählt die zweite Abdeckung einer Schwäche weniger als die LP.
+      nicht (*Volle Größe*). Im verkleinerten Kader teilweise: Ein Begleiter mit vielen LP ohne Schwäche des Bretts
+      verlängert einen Kampf. Widerlegt für die erste Abdeckung: Rollen und je Schwäche ein Treffer gehen vor. Preis:
+      Über den Kern hinaus zählt die zweite Abdeckung einer Schwäche weniger als die LP.
     - (3) *Ausgeliefert, und nichts ändert sich, warum?* Auf Brett 3 bleibt Score nach der Hüllkurve bei 14, weil erst 8
       tragen; das gilt, bis zwei Läufe je Brett und Rangstufe gezählt sind (danach *Score mit Risiko*).
       Sichtbar wird das an der Zeile „crucible team: size - Score: …“ mit der Zahl, die trägt. Eine Änderung zeigt sich,
       sobald die Revision die übernommenen Werte senkt, oder auf einem Brett mit kleineren Verlusten.
-  - *Tragende Annahme:* Ein kleinerer Kader verliert im Lauf nicht mehr LP als der volle. Die Hornwahl setzt je Kampf bis
-    zu drei ein, gleich welche Größe; die Zahl der Einsätze hängt an den Kämpfen, nicht an der Kadergröße. Unbelegt für
-    kleine Kader, weil jeder gemessene Lauf 14 trug. Zwei Abweichungen vom Modell: Die Hornwahl (K6) wählt nach Schaden
-    mit eigener LP-Prüfung und verteilt die Einsätze nicht so günstig wie `CarriesLosses`; fehlt im kleinen Kader eine
-    Schwäche, dauern Kämpfe länger. Puffer ist der eine Begleiter in Reserve. *Wenn sie nicht stimmt:* Fällt ein
-    Begleiter, lernt `RecordFamiliarLoss` den Einsatz mit allen LP, die er hatte; dieser Einsatz ist danach nur getragen,
-    wenn ein Begleiter mit mehr LP im Kader steht, und Score wählt im nächsten Lauf auf diesem Brett und dieser Rangstufe
-    größer oder stärker. Preis: ein gefallener Begleiter je Brett und Rangstufe, im Lauf, in dem es geschieht (dort
-    fallen „keine Verluste“ und „alle mit vollen LP“ weg). Messweg: die Zeile
+  - *Tragende Annahme:* Ein kleinerer Kader verliert im Lauf nicht mehr LP als der volle. Die Hornwahl setzt je Kampf
+    bis zu drei ein, gleich welche Größe; die Zahl der Einsätze hängt an den Kämpfen, nicht an der Kadergröße. Unbelegt
+    für kleine Kader, weil jeder gemessene Lauf 14 trug. Zwei Abweichungen vom Modell: Die Hornwahl (K6) wählt nach
+    Schaden mit eigener LP-Prüfung und verteilt die Einsätze nicht so günstig wie `CarriesLosses`; fehlt im kleinen
+    Kader eine Schwäche, dauern Kämpfe länger. Puffer ist der eine Begleiter in Reserve. *Wenn sie nicht stimmt:* Fällt
+    ein Begleiter, lernt `RecordFamiliarLoss` den Einsatz mit allen LP, die er hatte; dieser Einsatz ist danach nur
+    getragen, wenn ein Begleiter mit mehr LP im Kader steht, und Score wählt im nächsten Lauf auf diesem Brett und
+    dieser Rangstufe größer oder stärker. Preis: ein gefallener Begleiter je Brett und Rangstufe, im Lauf, in dem es
+    geschieht (dort fallen „keine Verluste“ und „alle mit vollen LP“ weg). Messweg: die Zeile
     „crucible board N: the familiars lost …“ eines Laufs mit kleinerem Kader gegen die Zahl, mit der er gewählt wurde.
     Vorhersagen `predictions/2026-12-13.json`, „crucible-team-size-line-form“ und „crucible-team-safe-win-line-form“.
   - *Score mit Risiko, Safe win nur auf gemessene Größen* (sein Auftrag vom 13.12.2026, Z29; Z28; A1062):
@@ -4536,46 +4540,39 @@ A683) und Brett 3 (ab 18.11.2026, A892, A973); welche gebauten Regeln noch kein 
         - wenn er gewonnen wurde und sein Kader bekannt höchstens so groß war (gemessen, mit seinen Stürzen), oder
         - wenn er gewonnen wurde, keiner fiel und die Kämpfer des Kaders seine Einsätze tragen: alle Einsätze des Laufs,
           der größte zuerst, je auf den Begleiter mit den meisten verbleibenden LP, der mehr hat als der Einsatz; LP
-          bleiben von Kampf zu Kampf, keine Rast (Wiedergabe).
-        Ein gewonnener Lauf ohne Sturz, dessen Einsätze nicht alle erfasst sind und dessen Kader größer oder unbekannt
-        war, zählt nicht: Er sagt über diesen Kader nichts. Jeder andere Lauf zählt als nicht gewonnen – verloren, oder
-        gewonnen mit einem größeren oder unbekannten Kader, aus dem einer fiel (der Einsatz, in dem einer fällt, ist nur bis
-        zum Sturz erfasst; mit weniger Begleitern wäre er nicht leichter). Hat ein Kader dieser Größe oder kleiner auf dem Brett einen Lauf
-        verloren, zählen für diese Größe nur noch die gemessenen Läufe, keine Wiedergaben (Selbstkorrektur nach dem ersten
-        Fehlschlag, `code.md`, „Entscheidung zur Laufzeit“); der verlorene Lauf hält das, bis er aus dem Ring fällt. Mit
-        weniger als zwei gezählten Läufen (`SpreadRuns`) gibt es keine Chance.
-      - *Score (Z29):* Prüft jede Größe von voller Zahl bis zum Kern in der Reihenfolge von Score. Zulässig ist eine Größe,
-        deren gezählte Läufe mehrheitlich gewonnen sind. Gewählt wird die zulässige mit den meisten Punkten bei
+          bleiben von Kampf zu Kampf, keine Rast (Wiedergabe). Ein gewonnener Lauf ohne Sturz, dessen Einsätze nicht
+          alle erfasst sind und dessen Kader größer oder unbekannt war, zählt nicht: Er sagt über diesen Kader nichts.
+          Jeder andere Lauf zählt als nicht gewonnen – verloren, oder gewonnen mit einem größeren oder unbekannten
+          Kader, aus dem einer fiel (der Einsatz, in dem einer fällt, ist nur bis zum Sturz erfasst; mit weniger
+          Begleitern wäre er nicht leichter). Hat ein Kader dieser Größe oder kleiner auf dem Brett einen Lauf verloren,
+          zählen für diese Größe nur noch die gemessenen Läufe, keine Wiedergaben (Selbstkorrektur nach dem ersten
+          Fehlschlag, `code.md`, „Entscheidung zur Laufzeit“); der verlorene Lauf hält das, bis er aus dem Ring fällt.
+          Mit weniger als zwei gezählten Läufen (`SpreadRuns`) gibt es keine Chance.
+      - *Score (Z29):* Prüft jede Größe von voller Zahl bis zum Kern in der Reihenfolge von Score. Zulässig ist eine
+        Größe, deren gezählte Läufe mehrheitlich gewonnen sind. Gewählt wird die zulässige mit den meisten Punkten bei
         gewonnenem Lauf: In Unterzahl (`XBMContent.BonusPoints`) und, gemittelt über ihre gewonnenen Läufe, die Punkte
-        nach Stürzen (Keine Verluste bei keinem, Minimale Verluste III, II, I bei einem, zwei, drei; Zeilen 3 bis 0). Bei
-        Gleichstand die größere. Ist das die volle Stufe (keine Punkte für In Unterzahl gegenüber der vollen Größe),
-        wählt Score die volle Größe wie unter *Volle Größe* (Kampfrang, Schwäche, Tausch gegen gemessene Gefahr). Ohne Chance – zu
-        wenige Läufe – die Hüllkurve mit einem in Reserve (A1059). Level ohne Begleiter unter Rang 25 wählt nicht nach
-        der
-        Chance (*Nach dem Höchstrang*).
+        nach Stürzen (Keine Verluste bei keinem, Minimale Verluste III, II, I bei einem, zwei, drei; Zeilen 3 bis 0).
+        Bei Gleichstand die größere. Ist das die volle Stufe (keine Punkte für In Unterzahl gegenüber der vollen Größe),
+        wählt Score die volle Größe wie unter *Volle Größe* (Kampfrang, Schwäche, Tausch gegen gemessene Gefahr). Ohne
+        Chance – zu wenige Läufe – die Hüllkurve mit einem in Reserve (A1059). Level ohne Begleiter unter Rang 25 wählt
+        nicht nach der Chance (*Nach dem Höchstrang*).
       - *Angebot:* wie unter *Angebotene Ziele (A821)*, „Score“; die Chance über der Hälfte bietet Score nicht an.
-        Grund: Steht kein Begleiter am Cap, verlangt seine Vorgabe vom 15.11.2026 „absolut sicher“; Z29 regelt die Wahl
-        der Größe unter Score, nicht das Angebot. *Offen, mit Preis* (TODO, „Crucible: Score angeboten nach der Chance
-        statt nur gemessen ungefährdet“): Konstruktion: Score wird ohne
-        Begleiter am Cap nur angeboten, wenn der Kader, den Score spielen würde, gemessen ungefährdet ist; Preis: auf
-        einem solchen Brett spielt RSR Safe win, wo Score nach der Chance verkleinert hätte, mit weniger Punkten für In
-        Unterzahl.
-      - *Safe win (Z28):* Verkleinert für Punkte nur auf eine Größe, die auf diesem Brett gemessen
-        getragen hat: ein gewonnener Lauf ohne gefallenen Begleiter mit höchstens dieser Größe und derselben oder einer
-        schwächeren Rangstufe. Die Hüllkurve mit einem in Reserve gilt zusätzlich. Ohne solchen Lauf bleibt die volle
-        Größe; für Punkte extrapoliert Safe win nicht. Gegen Gefahr gilt eine Ausnahme: Ist der volle Kader nach der
-        Hüllkurve gefährdet, nimmt Safe win die größte kleinere Größe, die gemessen getragen hat und die Hüllkurve trägt;
-        gibt es keine, die größte, die die Hüllkurve trägt (A1062: Dasselbe Modell, das den vollen Kader
-        gefährdet nennt, nennt die kleinere sicher; den gefährdeten zu spielen wäre nach ihm das größere Risiko). Die
-        kleinste tragende Zahl für die festen Plätze (unten) ist die der Hüllkurve, unabhängig davon, ob sie gemessen ist:
-        Sie sagt, wie viele Kämpfer die Verluste brauchen, nicht ob verkleinert wird.
+      - *Safe win (Z28):* Verkleinert für Punkte nur auf eine Größe, die auf diesem Brett gemessen getragen hat: ein
+        gewonnener Lauf ohne gefallenen Begleiter mit höchstens dieser Größe und derselben oder einer schwächeren
+        Rangstufe. Die Hüllkurve mit einem in Reserve gilt zusätzlich. Ohne solchen Lauf bleibt die volle Größe; für
+        Punkte extrapoliert Safe win nicht. Gegen Gefahr gilt eine Ausnahme: Ist der volle Kader nach der Hüllkurve
+        gefährdet, nimmt Safe win die größte kleinere Größe, die gemessen getragen hat und die Hüllkurve trägt; gibt es
+        keine, die größte, die die Hüllkurve trägt (A1062: Dasselbe Modell, das den vollen Kader gefährdet nennt, nennt
+        die kleinere sicher; den gefährdeten zu spielen wäre nach ihm das größere Risiko). Die kleinste tragende Zahl
+        für die festen Plätze (*Nachzügler unter Safe win*) ist die der Hüllkurve, unabhängig davon, ob sie gemessen
+        ist: Sie sagt, wie viele Kämpfer die Verluste brauchen, nicht ob verkleinert wird.
       - *Team einer Gattung:* Unter Score zählt dieselbe Chance, wo sie vorliegt; ohne sie die Hüllkurve mit einem in Reserve. Unter Safe win nur
         ein Team, das gemessen nicht gefährdet ist, jeder Größe; unter den zulässigen das mit den meisten Punkten
         (A1062: Prüft Safe win nur das beste, fällt es ohne Rückfall auf den gemischten Kader zurück, und
         ein gefährdetes Team voller Größe geht durch).
-      - *Nachzügler unter Safe win:* nur hinter dem Kern und hinter der kleinsten tragenden Zahl (`Fixed`;
-        hinter dem Kern allein reicht nicht); nie auf den Platz des letzten Treffers einer Schwäche des Bretts
-        ; jeder Nachzügler steht im Fenster als „levels“.
+      - *Nachzügler unter Safe win:* nur hinter dem Kern und hinter der kleinsten tragenden Zahl (`Fixed`; hinter dem
+        Kern allein reicht nicht); nie auf den Platz des letzten Treffers einer Schwäche des Bretts; jeder Nachzügler
+        steht im Fenster als „levels“.
       - *Spur:* Die Zeile „crucible team: size - Score: …“ nennt bei einer Wahl nach Chance Größe, gewonnene von
         gezählten Läufen, ob nur gemessene zählen, und die Punkte. Jeder geschriebene Lauf steht als Zeile „crucible
         board N: run recorded - …“ mit seinem Ausgang.
@@ -4588,32 +4585,26 @@ A683) und Brett 3 (ab 18.11.2026, A892, A973); welche gebauten Regeln noch kein 
       - Gezählt Läufe 2 und 3. 3 Begleiter tragen 1 von 2 (keine Mehrheit), 4 und 5 je 2 von 2, 2 keinen.
       - Score wählte damit 5 (In Unterzahl 4–5, 2.500; bei Gleichstand mit 4 die größere). Ein Rückgang zwischen zwei
         Zeilen fasst mehrere Einsätze zusammen; die Packung wird dadurch strenger, nicht günstiger.
-      - Mit den übrigen Boni dieser Läufe (Grundpunkte 8.460 bis 8.985, Boni 3.000 bis 3.500) ergäbe das rund 14.000
-        bis 15.000 Punkte, mit dem Team einer Gattung (750) bis rund 15.700; mit 3 Begleitern (4.250) rund 15.700 bis
-        16.700, mit dem Team einer Gattung dazu rund 17.500. [Schätzung: Legendary (17.875) liegt auf Brett 3 über
-        dem, was die Größe allein bringt; der
-        Rest liegt am Grad des Laufs und an Boni, die nicht an der Größe hängen („Was Score auf Brett 3 erreichen
-        kann“).]
+      - Mit den übrigen Boni dieser Läufe (Grundpunkte 8.460 bis 8.985, Boni 3.000 bis 3.500) ergäbe das rund 14.000 bis
+        15.000 Punkte, mit dem Team einer Gattung (750) bis rund 15.700; mit 3 Begleitern (4.250) rund 15.700 bis
+        16.700, mit dem Team einer Gattung dazu rund 17.500. [Schätzung: Legendary (17.875) liegt auf Brett 3 über dem,
+        was die Größe allein bringt; der Rest liegt am Grad des Laufs und an Boni, die nicht an der Größe hängen
+        („Was Score auf Brett 3 erreichen kann“).]
     - *Grundlagen:*
       - Der Lauf ist verloren, wenn der Spieler fällt; ein gefallener Begleiter kostet Punkte, nicht den Lauf
         (`XBMScoreBonus` 0 bis 3: „Clear the board with 3 incapacitated familiars“ bis „no incapacitated familiars“,
         xivapi, gelesen 13.12.2026). Ein Brett mit gefallenen Begleitern wird also abgeschlossen.
-      - Punkte: Keine Verluste 1.000, Minimale Verluste III (einer gefallen) 750, In Unterzahl 1.250, 2.500 und 4.250
-        (Brett 3, `XBMContent.BonusPoints`; „Boni“). Ein gefallener Begleiter kostet also 250, ein Stufensprung
-        der Größe 1.250 bis 1.750.
+      - Punkte nach *Boni* (Grundlagen): Ein gefallener Begleiter kostet 250 (Keine Verluste gegen Minimale Verluste
+        III), ein Stufensprung der Größe 1.250 bis 1.750 (In Unterzahl).
     - *Gewinnchance, was sie misst:* Ein gemessener Lauf zählt mit seinem Ausgang. Eine Wiedergabe zählt nur, wo kein
       Begleiter fiele. Diese Bedingung ist strenger als der Sieg, die Wiedergabe selbst aber günstiger als der Kampf:
-      Die
-      Packung verteilt die Einsätze günstiger als die Hornwahl (K6), und dass ein kleinerer Kader nicht mehr verliert,
-      ist
-      unbelegt (*Tragende Annahme*). Eine untere Schranke des Siegs ist sie nur, wenn beide Annahmen stimmen und der
-      Spieler nicht fällt, während seine Begleiter stehen [Schätzung: Der Spieler ist durch K8, K15 und den Wegtest
-      geschützt, die mit seinen eigenen Lasten rechnen;
-      dass ein kleiner Kader den Spieler stärker belastet, misst keine Quelle getrennt, es zeigt sich als Last je
-      Rangstufe (A729)]. „Über 50 %“ ist für gemessene Läufe nachgewiesen, für Wiedergaben nur unter diesen Annahmen;
-      Abfang: Ein verlorener Lauf sperrt die Wiedergaben seiner und jeder größeren Größe. Ein weiterer Preis ist eine
-      Größe, die
-      gewänne, aber nicht ohne Sturz, und deshalb nicht gewählt wird, bis ein Lauf in ihr gemessen ist.
+      Die Packung verteilt die Einsätze günstiger als die Hornwahl (K6), und dass ein kleinerer Kader nicht mehr
+      verliert, ist unbelegt (*Tragende Annahme*). Eine untere Schranke des Siegs ist sie nur, wenn beide Annahmen
+      stimmen und der Spieler nicht fällt, während seine Begleiter stehen [Schätzung: Der Spieler ist geschützt, wie die
+      Falsifikation (2) unter „Ziel des Laufs“ zeigt (*Falsifikation*, „Bauart falsch“)]. „Über 50 %“ ist für gemessene
+      Läufe nachgewiesen, für Wiedergaben nur unter diesen Annahmen; Abfang: Ein verlorener Lauf sperrt die Wiedergaben
+      seiner und jeder größeren Größe. Ein weiterer Preis ist eine Größe, die gewänne, aber nicht ohne Sturz, und
+      deshalb nicht gewählt wird, bis ein Lauf in ihr gemessen ist.
     - *Was „höchstmöglicher Score“ heißt:* Sein Wortlaut setzt die Grenze („Gewinnchance über 50%“) und das Ziel
       („dabei höchstmöglichen Score“). Gewählt wird deshalb das Maximum der Punkte bei gewonnenem Lauf unter den
       zulässigen Größen, nicht der Erwartungswert über Sieg und Niederlage. Gegenposition: Der Erwartungswert wöge eine
@@ -4621,7 +4612,8 @@ A683) und Brett 3 (ab 18.11.2026, A892, A973); welche gebauten Regeln noch kein 
       (Grundpunkte 8.460 bis 8.985 in den Läufen vom 13.12., je nach Weg und LP am Ende), und er setzte die Grenze, die er
       gezogen hat, durch eine eigene. Seine Grenze gilt.
     - *Optionen:*
-      - (0) *Wie bisher (Hüllkurve mit Reserve).* Score verkleinert auf Brett 3 nicht; Z29 bleibt unerfüllt.
+      - (0) *Nullvariante: nur die Hüllkurve mit einem in Reserve.* Score verkleinert auf Brett 3 nicht; Z29 bleibt
+        unerfüllt.
       - (A) *Hüllkurve ohne Reserve.* Die Hüllkurve ist der schwerste Einsatz je Stelle über alle Läufe, schwerer als jeder
         einzelne Lauf; ohne Reserve misst sie trotzdem den schlechtesten Fall, keine Chance. Erfüllt „über 50 %“ nicht
         prüfbar.
@@ -4648,30 +4640,32 @@ A683) und Brett 3 (ab 18.11.2026, A892, A973); welche gebauten Regeln noch kein 
         Kampfs können auf einen Begleiter fallen. Im Spiel teilen sich weniger Begleiter einen Kampf ebenso. Ein Einsatz,
         in dem ein Begleiter fiel, zählt nur seine LP bis zum Sturz; deshalb geht ein Lauf mit Sturz nie als Wiedergabe
         ein, nur als gemessener Lauf seiner eigenen oder einer größeren Größe.
-      - *Fünf Läufe sind zu wenig für 50 %:* Bei drei von fünf liegt die wahre Chance mit erheblicher Unsicherheit um 60 %
-        [Schätzung: mit gleichverteiltem Vorwissen P(Chance > 50 %) ≈ 0,88 bei 2 von 2, 0,69 bei 2 von 3, 0,66 bei 3 von
-        5]. Z29 verlangt eine Schwelle, keine Konfidenz; die Mehrheit der gezählten Läufe ist die strengste Lesart, die
-        mit fünf Läufen prüfbar ist. Mehr Läufe hielten einen Patch länger fest (Bedrohung oben).
-      - *Safe win wird wieder 14* (Preis von Z28): Solange Score keine kleinere Größe gemessen hat, verkleinert
-        Safe win nicht mehr. Das ist die Ordnung von Z28: sicher vor Punkten.
+      - *Fünf Läufe sind zu wenig für 50 %:* Bei drei von fünf liegt die wahre Chance mit erheblicher Unsicherheit um 60
+        % [Schätzung: mit gleichverteiltem Vorwissen P(Chance > 50 %) ≈ 0,88 bei 2 von 2, 0,69 bei 2 von 3, 0,66 bei 3
+        von 5]. Z29 verlangt eine Schwelle, keine Konfidenz; die Mehrheit der gezählten Läufe ist die strengste Lesart,
+        die mit fünf Läufen prüfbar ist. Mehr Läufe hielten einen Patch länger fest (Bedrohung unter Option (C)).
+      - *Safe win verkleinert für Punkte erst nach einem Lauf* (Preis von Z28): Ohne gewonnenen Lauf ohne Sturz in einer
+        kleineren Größe bleibt Safe win in voller Größe, außer der volle Kader ist nach der Hüllkurve gefährdet. Das ist
+        die Ordnung von Z28: sicher vor Punkten.
     - *Falsifikation:*
       - (1) *Kein Defekt:* Widerlegt: Score blieb am 13.12. bei 14 (A1059), Z29 verlangt Risiko bis 50 %.
       - (2) *Option falsch:* Die Wiedergabe trägt, wo der Kampf es nicht tut (Gegenthese 1). Nicht widerlegbar ohne Lauf
-        in kleiner Größe; deshalb die Selbstkorrektur über verlorene Läufe und die Vorhersage unten.
+        in kleiner Größe; deshalb die Selbstkorrektur über verlorene Läufe und die Vorhersagen unter *Tragende
+        Annahmen*.
       - (3) *Ausgeliefert, und nichts ändert sich, warum?* Die Läufe vor diesem Build sind nicht einzeln gespeichert: Die
         ersten zwei Läufe je Brett und Rangstufe wählt Score nach der Hüllkurve (auf Brett 3 also 14). Erst danach greift
         die Chance. Sichtbar an „crucible board N: run recorded - …“ und an der Score-Zeile mit „of … runs counted“.
-    - *Tragende Annahmen:* (a) Die Verluste der Einsätze hängen nicht an der Kadergröße (oben); Messweg: der Lauf in
-      kleiner Größe, seine Zeile „run recorded“ mit Stürzen und Ausgang. (b) Der Spieler fällt nicht häufiger, solange
-      seine Begleiter stehen; Messweg: ein verlorener Lauf in kleiner Größe. (c) Ein Endkampf, an dessen Ende der
-      Spieler lebt und im Brett ist, ist gewonnen; Messweg: die Abrechnung (`XBMResult`) nach jedem Lauf, der als
-      gewonnen geschrieben ist. Vorhersagen `predictions/2026-12-13.json`, „crucible-run-recorded-line-form“ und
-      „crucible-team-score-chance-line-form“.
-  *Was aufging (Z8):* Im Brett hatte A804 für Safe win eine eigene Regel („jede Entscheidung, als gäbe es keinen Bonus");
-  sie entfällt, denn Z7 verlangt unter jedem Ziel „sicher, dann Bonus", und K15 hält einen Bonus nur, solange der Weg
-  ohne die Handlung sicher ist. Was die Prüfungen zu ihr fanden, gilt für alle Ziele: der Laden fragt die
-  Prüfungen von K8 und Weg statt eines Modells (K10, „Nur was K8 benutzt"), was der letzte GCD des Endkampfs kauft, wiegt
-  nur Punkte gegen Punkte (A712, A695, K8 Schaden). Im Kader gingen die drei Ziele in eine Bauart auf: Level füllt
+    - *Tragende Annahmen:* (a) Die Verluste der Einsätze hängen nicht an der Kadergröße (*Tragende Annahme* unter *Score
+      auf dem Weg zu Legendary, Safe win mit Nachzüglern*); Messweg: der Lauf in kleiner Größe, seine Zeile
+      „run recorded“ mit Stürzen und Ausgang. (b) Der Spieler fällt nicht häufiger, solange seine Begleiter stehen;
+      Messweg: ein verlorener Lauf in kleiner Größe. (c) Ein Endkampf, an dessen Ende der Spieler lebt und im Brett ist,
+      ist gewonnen; Messweg: die Abrechnung (`XBMResult`) nach jedem Lauf, der als gewonnen geschrieben ist. Vorhersagen
+      `predictions/2026-12-13.json`, „crucible-run-recorded-line-form“ und „crucible-team-score-chance-line-form“.
+  *Was aufging (Z8):* Im Brett hatte A804 für Safe win eine eigene Regel
+  („jede Entscheidung, als gäbe es keinen Bonus"); sie entfällt, denn Z7 verlangt unter jedem Ziel „sicher, dann Bonus",
+  und K15 hält einen Bonus nur, solange der Weg ohne die Handlung sicher ist. Für alle Ziele gilt: Der Laden fragt die
+  Prüfungen von K8 und Weg statt eines Modells (K10, „Nur was K8 benutzt"), und was der letzte GCD des Endkampfs kauft,
+  wiegt nur Punkte gegen Punkte (A712, A695, K8 Schaden). Im Kader gingen die drei Ziele in eine Bauart auf: Level füllt
   unter der Levelgrenze ohne Nachweis und ab ihr nur gegen Gefährdung; Safe win nimmt den Kader von Score, verlangt den
   Nachweis der Sicherheit und setzt Nachzügler nur auf Reserveplätze (Z28, A1060). Ein eigenes Ziel bleibt es, weil es
   den Preis „weniger Erfahrung für mehr Reserve" anders wählt (Wahl des Spielers, seine Präzisierung vom 03.11.2026).
@@ -4686,38 +4680,39 @@ A683) und Brett 3 (ab 18.11.2026, A892, A973); welche gebauten Regeln noch kein 
   Gattung je einen Punkt.
   *Falsifikation:* (1) *Kein Defekt:* widerlegt – am 14.11.2026 (Builds 13e4a15d0 und fcd5c89c3) blieben die Begleiter
   unter dem Cap bis auf zwei zu Hause, er wählte selbst. (2) *Bauart falsch – die Gefährdung misst nur die Verluste der
-  Begleiter, nicht den Spieler:* Der Spieler ist im Brett durch K8, K15 und den Wegtest geschützt, die mit seinen eigenen
-  Lasten rechnen; der Kader verschiebt diese Lasten nur über die Kampfdauer (Preis oben). Eine Gefährdung des Spielers
-  durch einen schwachen Kader misst keine Quelle getrennt – sie zeigt sich als höhere Last je Rangstufe (A729), und die
-  lernt RSR. (3) *Ausgeliefert, und nichts ändert sich:* Er übernimmt nicht („Apply"); das Ziel steht nach der Übernahme
-  der alten Einstellung auf Score (das Fenster zeigt es); die Ränge lesen 0 (Spur „0 unknown", A803); keine Verluste sind
-  gemessen – dann füllt Level jeden Platz, Safe win tauscht bis zu den stärksten, Score bleibt in voller Größe. Genau
-  das trat in jedem Lauf ein, solange RSR auf dem Brett das Brett 0 las und kein Endkampf den Verlust je Brett lehrte
-  (Fall A807; seine Läufe vom 14.11.2026: Verluste je Kampf gelernt, je Brett keiner, Teamrang nie gelesen, alle
-  Tabellen „by rank" leer). Der erste Endkampf je Brett lehrt ihn (A807); bis dahin gilt der Kader als ungemessen
-  (Preis: je Brett und Rangstufe ein Lauf ohne Größe nach Punkten unter Score, unter Safe win der stärkste Kader, bis
-  der erste Endkampf die Verluste lehrt; die Chance von Z29 erst nach zwei gezählten Läufen).
+  Begleiter, nicht den Spieler:* Der Spieler ist im Brett durch K8, K15 und den Wegtest geschützt, die mit seinen
+  eigenen Lasten rechnen; der Kader verschiebt diese Lasten nur über die Kampfdauer (Preis unter *Wechselwirkungen*).
+  Eine Gefährdung des Spielers durch einen schwachen Kader misst keine Quelle getrennt – sie zeigt sich als höhere Last
+  je Rangstufe (A729), und die lernt RSR. (3) *Ausgeliefert, und nichts ändert sich:* Er übernimmt nicht („Apply"); das
+  Ziel steht nach der Übernahme der alten Einstellung auf Score (das Fenster zeigt es); die Ränge lesen 0 (Spur
+  „0 unknown", A803); keine Verluste sind gemessen – dann füllt Level jeden Platz, Safe win tauscht bis zu den
+  stärksten, Score bleibt in voller Größe. Genau das trat in jedem Lauf ein, solange RSR auf dem Brett das Brett 0 las
+  und kein Endkampf den Verlust je Brett lehrte (Fall A807; seine Läufe vom 14.11.2026: Verluste je Kampf gelernt, je
+  Brett keiner, Teamrang nie gelesen, alle Tabellen „by rank" leer). Der erste Endkampf je Brett lehrt ihn (A807); bis
+  dahin gilt der Kader als ungemessen (Preis: je Brett und Rangstufe ein Lauf ohne Größe nach Punkten unter Score, unter
+  Safe win der stärkste Kader, bis der erste Endkampf die Verluste lehrt; die Chance von Z29 erst nach zwei gezählten
+  Läufen).
   *Vorhersage:* Die Wahl der niedrigsten unter der Grenze beurteilt die Auswertung eines Uploads von Hand (A1024), am
-  06.12.2026 auf Brett 3 bestätigt: angefordert Rang 14 und 15, liegen blieben die auf Rang 16. „board-familiar-loss" (A807, neu gefasst A1036): Die Zeile
-  „crucible board N: the familiars lost …" steht nur, wenn der Lauf einen neuen Höchstwert speichert; die Vorhersage prüft
-  deshalb ihre Form, nicht ihr Erscheinen nach jeder Abrechnung; „team-rank-step-runs" (A803) ist damit beurteilbar: „crucible team rank …" auf jedem Brett.
+  06.12.2026 auf Brett 3 bestätigt: angefordert Rang 14 und 15, liegen blieben die auf Rang 16. „board-familiar-loss"
+  (A807, A1036): Die Zeile „crucible board N: the familiars lost …" steht nur, wenn der Lauf einen neuen Höchstwert
+  speichert; die Vorhersage prüft deshalb ihre Form, nicht ihr Erscheinen nach jeder Abrechnung; „team-rank-step-runs"
+  (A803) prüft die Zeile „crucible team rank …" auf jedem Brett.
 - *Angebotene Ziele (A821):* Das Kaderfenster bietet nur Ziele an, die auf diesem Brett tragen.
   - *Seine Vorgaben (15.11.2026):* „wenn im brett alle begleiter über der maximalstufe des brettes sind, dann leveln nicht
     mehr anbieten" und „umgekehrt, wenn im brett kein begleiter auf maximalstufe ist, dann bonus nur anzeigen, wenn
     absolut sicher, dass dieser auch sicher erreicht werden kann".
   - *Grundlage (belegt):* Die Maximalstufe des Bretts ist sein Levelcap, `XBMContent` Spalte 36 (5, 10, 15, 20, 25);
     Spalte 35 trägt 3, 8, 13, 18, 23; der empfohlene Rang, den das Spiel am Brett zeigt, ist dieser Wert minus 2 (1, 6,
-    11, 16, 21). Eine eigene Grenze für Erfahrung führt das Blatt nicht
-    (xivapi v2, 15.11.2026). Begleiter über dem Cap steigen weiter im echten Rang: Auf Brett 2 (Cap 10) stiegen am
-    14.11.2026 Begleiter von 11 auf 12 (A799).
+    11, 16, 21). Eine eigene Grenze für Erfahrung führt das Blatt nicht (xivapi v2, 15.11.2026). Begleiter über dem Cap
+    steigen weiter im echten Rang: Auf Brett 2 (Cap 10) stiegen am 14.11.2026 Begleiter von 11 auf 12 (A799).
   - *Level* wird angeboten, solange ein Begleiter mit bekanntem Rang unter der *Levelgrenze* steht. Die Levelgrenze ist
     der Cap des Bretts, und gibt es ein nächstes Brett, dessen Mindestrang, wenn der höher liegt.
     - *Sein Nachtrag (15.11.2026):* „level auch noch, wenn begleiter unterhalb des mindestlevels des darauffolgenden
       brettes, ausser es gibt keine bretter mehr".
-    - *Mindestrang* ist der empfohlene Rang, den das Spiel am Brett zeigt: `XBMContent` Spalte 35 minus 2 (Brett 2
-      zeigt 6, Brett 3 zeigt 11; `CrucibleBoard.RecommendedRank`, A579). Darunter setzt die Hornwahl einen Begleiter
-      nur ein, wenn zu wenige andere leben (K6). Wer unter dem Mindestrang des nächsten Bretts steht, sitzt dort also auf
-      der Bank; hier gelevelt, kämpft er dort mit.
+    - *Mindestrang* ist der empfohlene Rang, den das Spiel am Brett zeigt: `XBMContent` Spalte 35 minus 2 (Brett 2 zeigt
+      6, Brett 3 zeigt 11; `CrucibleBoard.RecommendedRank`, A579). Darunter setzt die Hornwahl einen Begleiter nur als
+      Ersatz ein (K6). Wer unter dem Mindestrang des nächsten Bretts steht, sitzt dort also auf der Bank; hier gelevelt,
+      kämpft er dort mit.
     - *Beispiel:* Brett 2 (Cap 10), Brett 3 zeigt Mindestrang 11. Ein Begleiter auf Rang 10 kämpft auf Brett 2 voll,
       wäre auf Brett 3 aber nur Ersatz. Level nimmt ihn mit, und die Levelgrenze auf Brett 2 ist 11. Auf Brett 5 gibt es
       kein nächstes Brett; die Grenze bleibt der Cap 25.
@@ -4725,11 +4720,15 @@ A683) und Brett 3 (ab 18.11.2026, A892, A973); welche gebauten Regeln noch kein 
       Wer zwischen Cap und Grenze steht, kämpft mit dem Cap, also voll; der Kader wird dadurch nicht schwächer.
     - Steht keiner unter der Grenze, hat Level nach Z2 keinen Platz zu füllen: Es nähme nur die Rollen und füllte gegen
       Gefährdung auf, ohne dass einer levelt. Ist Level gewählt und nicht angeboten, spielt RSR auf diesem Brett Safe
-      win (sicher, dann Punkte, Z28, A1060); stehen alle auf
-      Rang 25, Score (seine Vorgabe nach dem Höchstrang, oben).
+      win (sicher, dann Punkte, Z28, A1060). Stehen alle auf Rang 25, gilt *Nach dem Höchstrang* (Größe nach der
+      Hüllkurve mit einem in Reserve, nie nach der Chance von Z29).
   - *Score* wird angeboten, wenn ein Begleiter den Cap erreicht. Steht keiner darauf, nur wenn der Score-Kader gemessen
     ungefährdet ist (`TeamEndangered` false). „Ungemessen" oder „gefährdet" ist nicht „absolut sicher". Ist Score
-    gewählt und nicht angeboten, spielt RSR Safe win.
+    gewählt und nicht angeboten, spielt RSR Safe win. Die Chance über der Hälfte (Z29) bietet Score nicht an: Sie regelt
+    die Größe unter Score, nicht das Angebot, und seine Vorgabe verlangt ohne Begleiter am Cap „absolut sicher“. Preis:
+    Auf einem solchen Brett spielt RSR Safe win, wo Score nach der Chance verkleinert hätte, mit weniger Punkten für In
+    Unterzahl. *Offen* (TODO, „Crucible: Score angeboten nach der Chance statt nur gemessen ungefährdet“): Der Build
+    bietet Score dort schon nach der Chance an.
   - *Safe win* wird immer angeboten.
   - *Gespeichert bleibt seine Wahl:* Das nächste Brett bietet sie wieder an, wo sie trägt. Das Fenster hebt das
     gespielte Ziel hervor und sagt, warum seine Wahl hier fehlt.
@@ -4737,46 +4736,43 @@ A683) und Brett 3 (ab 18.11.2026, A892, A973); welche gebauten Regeln noch kein 
     Nachzügler zählten bis Rang 25, gefüllt wurde nur unter dem Cap). (2) *Option falsch – Leveln über dem Cap lohnt
     doch:* Wenig – über dem Cap bekommt ein Begleiter die Hälfte und weniger (A899, „Zusammengeführt"). RSR spielt dann
     Safe win (sicher, dann Punkte, A1060; Nachzügler gibt es hier keine) und nennt das nächste Brett, auf dem sie bis
-    zum Cap stehen. (3) *Ausgeliefert, nichts ändert sich:* Wenn kein Rang bekannt ist. Dann zählt niemand als unter
-    der
+    zum Cap stehen. (3) *Ausgeliefert, nichts ändert sich:* Wenn kein Rang bekannt ist. Dann zählt niemand als unter der
     Levelgrenze, Level fehlt, und Safe win spielt; Fenster und Spur sagen, dass Level nicht angeboten ist und Safe win
     gespielt wird, und nennen das nächste Brett mit Nachzüglern, wo eines bekannt ist.
 - *Kader stimmt: Start statt Apply (A821):*
   - *Seine Vorgabe (15.11.2026):* „wenn am anfang des brettes die auswahl der begleiter mit den vorgeschlagenen
     übereinstimmt, dann nicht apply anzeigen, sondern start/spielen und bei pressen des buttons dann das brett starten."
-  - *Grundlagen (A821, Binärcode vom 13.11.2026):* `AgentXBMPetParty` verteilt die Ereignisse seines Fensters über
-    eine Sprungtabelle. Zwei Fälle mit Meldung sind Speichern und Laden eines gespeicherten Kaders (LogMessage 11486
+  - *Geltender Stand:* Stimmt der Kader mit der Empfehlung überein (gleiche Begleiter), läuft keine Übernahme und steht
+    die Brettwahl offen, heißt der Knopf in RSRs Teamfenster „Start“; steht die Brettwahl nicht offen, steht statt
+    „Apply“ die Zeile „Team ready“ (A821, A846). Er sucht in der Brettwahl den Knopf, an dem das Spiel genau das
+    gemessene Ereignis hinterlegt hat (ButtonClick, Parameter 9), und löst es aus wie ein Mausklick: dasselbe Ereignis
+    an dasselbe Fenster (`ReceiveEvent`, wie ECommons' `ClickAddonButton`), nur wenn der Knopf sichtbar und aktiv ist.
+    Erscheint danach die Inhaltsbestätigung, drückt RSR dort „Beginnen“ (`AddonMaster.ContentsFinderConfirm.Commence`,
+    ECommons), sobald der Knopf aktiv ist – einmal, nur nach dem eigenen Start und solange es auf ihn wartet. Findet RSR
+    den Knopf nicht, bleibt „Team ready“ mit dem Grund stehen; kein anderer Knopf, kein Aufruf einer Agentenfunktion.
+    - *Selbstprüfung (A897):* Die Brettwahl schließt mit dem Druck, die Bestätigung kommt vom Server später. Gemessen in
+      seiner Spur vom 18.11.2026: 1,7 s danach, zweimal. Ein Fehlschlag ist deshalb erst eines von beiden: Die Brettwahl
+      steht wieder offen, ohne dass eine Bestätigung kam, oder der Gebietswechsel führt nicht ins Brett. Dann schreibt
+      die Spur es, und RSR bietet „Start“ in dieser Sitzung nicht mehr an; den Klick macht er selbst. Dazwischen wartet
+      RSR, ohne feste Frist, weil das Spiel jeden Ausgang selbst anzeigt. Grund (Fall A897): Gälte schon das Schließen
+      der Brettwahl ohne Bestätigung als Fehlschlag, urteilte RSR 7 ms nach dem Druck – so in beiden Läufen vom
+      18.11.2026: „Beginnen“ drückte er selbst, und „Start“ fehlte für den Rest der Sitzung. Schließt die Bestätigung,
+      ohne dass er das Gebiet wechselt, und steht die Brettwahl noch – zurückgezogen –, gilt das nicht als Fehlschlag;
+      „Start“ steht wieder bereit.
+    - *Im Kampf:* ein Klick in RSRs Fenster statt dreier (Teamfenster prüfen, Herausfordern, Beginnen).
+    - *Spur:* „crucible start: …“ beim Druck, bei „Beginnen“ und bei jedem Abbruch.
+    - *Messmittel:* Die Fensterspur schreibt jedes Ereignis des Teamfensters (`XBMPetParty`, Dalamud `PreReceiveEvent`):
+      Ereignisart, Parameter, Knoten. Ein Klick auf seinen Startknopf steht so in der nächsten Spur.
+  - *Grund, gemessen (A846, sein Upload vom 16.11.2026, Brett 2, zweimal):* Kein Klick im Teamfenster. Teamfenster und
+    Brettwahl (`XBMStageDetailList`) stehen zugleich offen; gestartet hat er in der Brettwahl (ButtonClick, Parameter
+    9), angenommen in der Inhaltsbestätigung (`ContentsFinderConfirm`, ButtonClick, Parameter 8), zwei Sekunden später
+    stand er im Brett. Das Ereignis, das der Knopf auslösen muss, gehört also der Brettwahl, nicht dem Teamfenster.
+  - *Grundlagen (A821, Binärcode vom 13.11.2026):* `AgentXBMPetParty` verteilt die Ereignisse seines Fensters über eine
+    Sprungtabelle. Zwei Fälle mit Meldung sind Speichern und Laden eines gespeicherten Kaders (LogMessage 11486
     „No saved team composition exists for this board.", 11490 „Unable to save. A team has not been formed.").
     `ConfirmSelection` (ClientStructs) behandelt das Ereignis mit Wert 1 und arbeitet an der Begleiterliste. Welches
     Ereignis das Brett startet, zeigt weder der gelesene Teil noch eine Quelle. Ein geratener Aufruf einer Spielfunktion
     kann das Spiel beenden (A793, A794) oder etwas anderes auslösen.
-  - *Gebaut (A821):*
-    - Stimmt der Kader mit der Empfehlung überein (gleiche Begleiter) und läuft keine Übernahme, steht statt „Apply"
-      die Zeile „Team ready".
-    - Messmittel: Die Fensterspur schreibt jedes Ereignis des Teamfensters (`XBMPetParty`, Dalamud
-      `PreReceiveEvent`): Ereignisart, Parameter, Knoten. Ein Klick auf seinen Startknopf steht so in der nächsten Spur.
-  - *Gemessen (A846, sein Upload vom 16.11.2026, Brett 2, zweimal):* Kein Klick im Teamfenster. Teamfenster und
-    Brettwahl (`XBMStageDetailList`) stehen zugleich offen; gestartet hat er in der Brettwahl (ButtonClick, Parameter 9),
-    angenommen in der Inhaltsbestätigung (`ContentsFinderConfirm`, ButtonClick, Parameter 8), zwei Sekunden später
-    stand er im Brett. Das Ereignis, das der Knopf auslösen muss, gehört also der Brettwahl, nicht dem Teamfenster.
-  - *Gebaut (A846):* Stimmt der Kader und steht die Brettwahl offen, heißt der Knopf in RSRs Teamfenster „Start“. Er
-    sucht in der Brettwahl den Knopf, an dem das Spiel genau das gemessene Ereignis hinterlegt hat (ButtonClick,
-    Parameter 9), und löst es aus wie ein Mausklick: dasselbe Ereignis an dasselbe Fenster (`ReceiveEvent`, wie ECommons'
-    `ClickAddonButton`), nur wenn der Knopf sichtbar und aktiv ist. Erscheint danach die Inhaltsbestätigung, drückt RSR
-    dort „Beginnen“ (`AddonMaster.ContentsFinderConfirm.Commence`, ECommons) – einmal, nur nach dem eigenen Start und
-    solange es auf ihn wartet. Findet RSR den Knopf nicht, bleibt „Team ready“ mit dem Grund stehen; kein anderer Knopf,
-    kein Aufruf einer Agentenfunktion.
-    - *Selbstprüfung (A897):* Die Brettwahl schließt mit dem Druck, die Bestätigung kommt vom Server später. Gemessen
-      in seiner Spur vom 18.11.2026: 1,7 s danach, zweimal. Ein Fehlschlag ist deshalb erst eines von beiden: Die
-      Brettwahl steht wieder offen, ohne dass eine Bestätigung kam, oder der Gebietswechsel führt nicht ins Brett. Dann
-      schreibt die Spur es, und RSR bietet „Start“ in dieser Sitzung nicht mehr an; den Klick macht er selbst.
-      Dazwischen wartet RSR, ohne feste Frist, weil das Spiel jeden Ausgang selbst anzeigt. Grund (Fall A897): Gälte
-      schon das Schließen der Brettwahl ohne Bestätigung als Fehlschlag, urteilte RSR 7 ms nach dem Druck – so in beiden
-      Läufen vom 18.11.2026: „Beginnen“ drückte er selbst, und „Start“ fehlte für den Rest der Sitzung. „Beginnen“ drückt RSR erst, wenn der Knopf aktiv ist. Schließt die Bestätigung, ohne
-      dass er das Gebiet wechselt, und steht die Brettwahl noch – zurückgezogen –, gilt das nicht als Fehlschlag; „Start“
-      steht wieder bereit.
-    - *Im Kampf:* ein Klick in RSRs Fenster statt dreier (Teamfenster prüfen, Herausfordern, Beginnen).
-    - *Spur:* „crucible start: …“ beim Druck, bei „Beginnen“ und bei jedem Abbruch.
   - *Gegenthese (gleich bauen, Knopf über seinen Text suchen):* Der Text des Startknopfs steht in keinem gelesenen
     Blatt, und der Knopf daneben kann das Brett verlassen. Ein Fehlgriff kostet den Lauf; das Warten kostet einen
     Klick im Spiel bis zur nächsten Sitzung.
@@ -4784,20 +4780,18 @@ A683) und Brett 3 (ab 18.11.2026, A892, A973); welche gebauten Regeln noch kein 
     Dann zeigt das Ereignis die Taste, nicht den Knopf; auch das wird mitgeschrieben.
   - *Falsifikation (A824): Der Start liegt gar nicht im Teamfenster.* LazyCrucible (lalalazy cdd5085, 14.11.2026,
     `ActuationGuard`) zählt die Eingaben auf, die es nie sendet, darunter „board select, challenge = [8]" im Fenster
-    `XBMStageDetailList` und „commence" in `ContentsFinderConfirm`. Bestätigt (A846, *Gemessen*): Gestartet wird in
-    der Brettwahl. Die Spur schreibt deshalb die Klicks und Eingaben des Teamfensters, der Brettwahl
-    (`XBMStageList`, `XBMStageDetailList`, `XBMStageMap`) und von `ContentsFinderConfirm`, dieses nur, solange eines
-    der Crucible-Fenster seit dem letzten Gebietswechsel ein Ereignis hatte – sonst stünde jede Inhaltsbestätigung im
-    Spiel in der Spur. Kosten: Dalamud ruft die Spur nur für diese fünf Fenster; Mausbewegungen bleiben draußen.
+    `XBMStageDetailList` und „commence" in `ContentsFinderConfirm`. Bestätigt (A846, *Grund, gemessen*): Gestartet wird
+    in der Brettwahl. Die Spur schreibt deshalb die Klicks und Eingaben des Teamfensters, der Brettwahl (`XBMStageList`,
+    `XBMStageDetailList`, `XBMStageMap`) und von `ContentsFinderConfirm`, dieses nur, solange eines der Crucible-Fenster
+    seit dem letzten Gebietswechsel ein Ereignis hatte – sonst stünde jede Inhaltsbestätigung im Spiel in der Spur.
+    Kosten: Dalamud ruft die Spur nur für diese fünf Fenster; Mausbewegungen bleiben draußen.
 - *Umsetzen:* erst die Abgänge, dann die Zugänge, je ein `TogglePet`; danach wartet RSR, bis der Kader sich ändert,
   höchstens einen GCD. Nimmt das Spiel einen Zugang nicht, fällt er für diese Sitzung aus der Empfehlung, und es geht
   weiter; geht ein Abgang nicht, hört RSR auf. Jede Stufe steht in der Spur („crucible team: …"); bestätigen und
   schließen tut er das Fenster selbst.
-- *Gegenthese 1 (die Wahl übersieht Stärke):* Unter Level entscheidet der Rang, unter Score und Safe win entscheiden
+- *Gegenthese (die Wahl übersieht Stärke):* Unter Level entscheidet der Rang, unter Score und Safe win entscheiden
   Rollen, je Schwäche der stärkste und dann die LP auf dem Kampfrang (*Bauart – eine Gefährdungsprüfung, je Ziel eine
   Reihenfolge und ein Auffüllen*); im Kampf wählen B3 und K6 je Kampf nach Schaden. Nicht widerlegt bleibt, dass unter
   Level ein schwacher Begleiter einen starken verdrängt; darum prüft Level die Gefährdung und ändert nur auf Klick.
-- *Gegenthese 2 (Absturz durch Spielfunktionen):* `TogglePet` ist die Funktion des Fensters selbst, Daedalus ruft sie im
+- *Gegenthese (Absturz durch Spielfunktionen):* `TogglePet` ist die Funktion des Fensters selbst, Daedalus ruft sie im
   Spielbetrieb; RSR ruft sie nur auf Knopfdruck und nur bei offenem Teamfenster.
-
----

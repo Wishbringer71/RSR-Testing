@@ -36672,6 +36672,70 @@ geprüft; danach der geänderte Text gegengelesen.
   `check_concept_structure.py --strict`, `check_md_tables.py`, `check_doc_references.py`, `check_concept_defaults.py`,
   `check_fixed_values.py`, `check_code_comments.py`), Spielblätter und seine Mitschnitte wörtlich; kein Code gelesen.
 
+### A1165 · Audit je Konzept, Schritt 2: Konzept 21, Teil 9 – Ziel des Laufs, angebotene Ziele, Start (18.12.2026)
+
+Schritt 2 seines Auftrags vom 16.12.2026 zu Konzept 21, neunter und letzter Teil („Ziel des Laufs“ mit Anforderungen,
+Grundlagen, Bauart, *Score auf dem Weg zu Legendary, Safe win mit Nachzüglern* und *Score mit Risiko, Safe win nur auf
+gemessene Größen*, *Angebotene Ziele (A821)*, „Kader stimmt: Start statt Apply (A821)“, Umsetzen und die beiden
+Gegenthesen am Ende), am Stand cf1b6c8c9 (A1164), ohne Code. Lesender Durchgang: Bericht T51 (B1 bis B14,
+Zeilenangaben nach 15a82d255; jeder Befund über sein Zitat gesucht), jeder Befund an Konzept 21 und an TODO.md geprüft;
+die Darstellung mit cmark-gfm (`cmarkgfm` 2025.10.22, der Renderer von GitHub; die gerenderte Seite von Konzept 25 auf
+GitHub zeigt dieselbe Tabellenregel) gemessen; danach der geänderte Text gegengelesen.
+- *Mechanischer Durchgang:* Die acht Hinweise des Berichts: zwei Befunde (B2, B12), sechs beschreiben den Gegenstand
+  („wieder verkauft“ in seinem Zitat, „nicht mehr gefährdet“, „nicht mehr LP“, „nachgetragen“, „nicht mehr verliert“,
+  „in dieser Sitzung nicht mehr an“). Zwei Titelverweise in „…“ legten D3 frei („Safe win (Z28)“); sie stehen jetzt als
+  Kursivtitel.
+- *Hoch:* B1 – unter *Angebotene Ziele (A821)* spielte „Level gewählt, alle auf Rang 25“ Score, während *Nach dem
+  Höchstrang* und zwei weitere Stellen die Größe nach der Hüllkurve ohne die Chance von Z29 festlegen; jetzt verweist die
+  Stelle auf *Nach dem Höchstrang*, und *Wenn Level gewählt und nicht angeboten ist* verweist auf den Träger. B2 – vier
+  Stellen ließen Safe win „nur“ auf gemessene Größen verkleinern und unterschlugen die Ausnahme gegen Gefahr (ist der
+  volle Kader nach der Hüllkurve gefährdet, die größte gemessene kleinere, sonst die größte tragende); die Tabelle, der
+  geltende Stand von Safe win, die Falsifikation (3) und der Preis von Z28 („Safe win verkleinert für Punkte erst nach
+  einem Lauf“, ohne Bindung an Score) nennen sie jetzt.
+- *Mittel:* B3 – „verkleinert nie für Punkte“ für Level nennt den Fall ohne Begleiter unter Rang 25. B4 – „Score bleibt
+  auf Brett 3 bei voller Größe“ gilt nach der Hüllkurve; der Satz nennt die Chance ab zwei gezählten Läufen (nachgebildet
+  5). B5 – das Angebot von Score stand unter *Score mit Risiko* mit einer „Konstruktion“, die wörtlich die geltende Regel
+  war; Grund, Preis und die Abweichung des Builds stehen jetzt unter *Angebotene Ziele (A821)*, „Score“, der TODO-Eintrag
+  „Crucible: Score angeboten nach der Chance statt nur gemessen ungefährdet“ verweist dorthin. B6 – „Offen ist der Weg
+  über die übrigen Boni …“ ohne TODO-Eintrag war eine unbelegte Aussage, keine geplante Arbeit; jetzt als unbelegt
+  gefasst. B9 – Levelcap und Spalten von `XBMContent`, die Hornregel unter dem empfohlenen Rang, die Punkte von In
+  Unterzahl, das Verhältnis LP/VIT und der Schutz des Spielers verweisen auf ihren Träger. B10 – „Start statt Apply“
+  beginnt mit dem geltenden Stand (Start bei offener Brettwahl, sonst „Team ready“; „Beginnen“, sobald der Knopf aktiv
+  ist; Selbstprüfung, Spur, Messmittel), danach Grund, Grundlagen, Gegenthese und Falsifikation. B7 (Tabelle ohne Spalte
+  „Beleg“, ohne Zeilen für seine Vorgaben vom 15.11.2026 zu den angebotenen Zielen und zum Knopf „Start“; keine Optionen,
+  beim Start keine Hypothesen (1) und (2)) und B8 (Z11 bis Z25 und Z30 gehören zu K8, dem Laden und dem Tempo) stehen im
+  TODO-Eintrag „Konzept 21: Anforderungen und tragende Annahmen; …“; die beiden Unterabschnitte zur Größe unter Score
+  (B4) und K7 an zwei Stellen (B9) im TODO-Eintrag „Konzept 21: Strategien als Abschnitte gliedern“.
+- *Neu beim Lesen:* (1) Die Zeilen direkt nach den beiden Tabellen unter „Ziel des Laufs“ (*Grundlagen (belegt)*,
+  *Bauart*, *Tausch gegen Gefährdung*; „Ohne Begleiter unter Rang 25 …“) setzt cmark-gfm als Tabellenzeilen; nach jeder
+  Tabelle steht jetzt eine Leerzeile. `check_md_tables.py` prüft diese Klasse nicht: TODO-Eintrag „Tabellenprüfung: Text
+  direkt nach einer Tabelle wird zur Tabellenzeile“. Über alle Markdown-Dateien gab es nur diese zwei Stellen. (2) Unter
+  *Nach dem Höchstrang* stand derselbe Fehler wie B5: „Offen, mit Preis … Konstruktion“ war die geltende Regel; jetzt
+  Preis der Regel und „Offen“ für die Abweichung des Builds (TODO „Crucible: Level nach dem Höchstrang übernimmt die
+  Chance von Score“). Beide TODO-Einträge nennen als nächsten Schritt nur noch den Code in Schritt 3.
+- *Niedrig, eingearbeitet:* B11 zwölf Positionsangaben durch Titel ersetzt; B12 „neu gefasst“ aus zwei Titeln, die
+  Nullvariante benannt, die Überschrift der Anforderungen ohne Datum; B13 „Was die Prüfungen zu ihr fanden“ als Sachstand;
+  B14 das Semikolon am Zeilenanfang, der Satzrest ohne Prädikat, „damit beurteilbar“, die Einzelwortzeilen, die
+  doppelte Zählung „Gegenthese 1/2“ (die beiden am Ende tragen nur ihren Titel) und das „---“ am Dateiende.
+- *Widerlegt:* keiner.
+- *Namen:* keine neuen; „Elitär“, „Beginnen“, „Herausfordern“ und die Bonusnamen nennt der Bericht als nicht prüfbar,
+  sie stehen außerhalb dieses Teils schon belegt (K15, *Boni*) oder als Knöpfe des Spiels, deren Text kein gelesenes
+  Blatt führt.
+- *Kommentarverweise:* keine betroffen; `check_concept_refs.py` 1749 Verweise, 0 falsch.
+- *Für Schritt 3 vorgemerkt:* ob Safe win gegen Gefahr ohne gemessene Größe verkleinert; ob Level mit allen auf Rang 25
+  nach der Hüllkurve wählt; ob Score ohne Begleiter am Cap nur gemessen ungefährdet angeboten wird; ob „Beginnen“ erst
+  bei aktivem Knopf geht.
+- *Übergreifend, für den Schlussdurchgang von Konzept 21:* die beiden TODO-Einträge zu Konzept 21 (Anforderungen,
+  Gliederung) und die Klassen aus A1157 bis A1164.
+- *Eigene Fehler:* Mein Umbruchwerkzeug zog in drei TODO-Einträgen „Ort“, „Nächster Schritt“ und „Konzept“ in den
+  Beschreibungsabsatz; vor jeder Prüfung aus der Sicherung neu geschrieben und nur die zwei Absätze in Fließform
+  umbrochen. Der erste Umbau von „Start statt Apply“ hängte das Messmittel unter die Grundlagen; vor jeder Prüfung als
+  Punkt des geltenden Stands neu geordnet.
+- *Prüfgrad:* statisch, Prüfskripte (`check_doc_currency.py --strict` D2/D3/D5/D6 0, `check_concept_refs.py`,
+  `check_concept_links.py`, `check_action_names.py`, `check_concept_identifiers.py --strict`,
+  `check_concept_structure.py --strict`, `check_md_tables.py`, `check_doc_references.py`, `check_concept_defaults.py`,
+  `check_fixed_values.py`, `check_code_comments.py`), Darstellung mit cmark-gfm; kein Code gelesen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
