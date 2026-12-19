@@ -458,10 +458,10 @@ Wiederbelebungs-Flag in `GeneralGCD` das Ergebnis seines `RaiseGCD` zurück: Er 
 auch unter `NoHardCast` und unter den beiden Heiler-Modi mit lebendem zweitem Heiler, und konnte er es nicht wirken,
 weil er lief, wählte er gar keinen GCD – kein Dia, keine Lilie in der Bewegung. Thin Air macht die Wiederbelebung frei
 von MP, nicht frei von Wirkzeit; ob hart gewirkt wird, beantwortet allein dieser Pfad, und er läuft vor `GeneralGCD`.
-Der Zweig ist entfernt. `BeirutaWHM` (fremde Rotation) trug denselben Zweig (Stand 26.10.2026, A401; *Defekt*, TODO,
-„BeirutaWHM: Thin Air wirkt Raise hart, gleich was der Hartwirk-Modus erlaubt“: Konstruktion: denselben Zweig entfernen,
-mit dem Fork verträglich (A936) und ohne Richtungsentscheidung, weil der Einstellungstext bindet; Preis der
-Konstruktion: keiner im Kampf).
+Der Zweig ist entfernt. `BeirutaWHM` (fremde Rotation) trug denselben Zweig (am Code bestätigt 19.12.2026); er ist
+ebenso entfernt (A1199). Das ist mit dem Fork verträglich (A936) und keine Richtungsentscheidung, weil der
+Einstellungstext bindet; im Kampf wirkt der Weißmagier dieser Rotation Raise mit Thin Air nur noch hart, wo der
+Hartwirk-Modus es erlaubt, und im Laufen wählt er seinen nächsten GCD.
 
 **Der zweite Halbsatz der Optionstexte, der von toten Heilern spricht, zählt Heiler, nicht Rezzer — Vorgabe des
 Auftraggebers.** Die weitere Menge hätte das Hartwirken zurückgehalten, weil ein Beschwörer lebt, also aufgrund einer
@@ -1009,7 +1009,6 @@ die ab Werk aus oder anders stehen; eine Spielbeobachtung ist keine offene Aufga
 In `TODO.md`: „Wiederbelebung: Tank zuerst nur bei zwei toten Tanks, auch in der leichten Gruppe“;
 „Wiederbelebung: laufendes Swiftcast oder Dualcast geht bei Rotmagier und Beschwörer an die Heilung“;
 „Hartwirk-Modi: Text sagt „while Swiftcast is on cooldown"“;
-„BeirutaWHM: Thin Air wirkt Raise hart, gleich was der Hartwirk-Modus erlaubt“;
 „Spontaneität für die Wiederbelebung, während ein Mitglied kritisch ist“;
 „Wiederbelebung anderer unter der eigenen Temporären Unverwundbarkeit“. Jeder Eintrag endet mit dem Abschnitt dieses
 Konzepts, den er betrifft.

@@ -98,7 +98,7 @@ geprüft, nicht im Spiel beobachtet; „Modell“: gegen ein Modell der Regel, n
 | # | Vorgabe | prüfbares Kriterium | Ort | Beleg | Messweg |
 |---|---|---|---|---|---|
 | L1 | Stufe 1 vor Stufe 2 (Rangordnung) | mit `WithholdHealingForLivingDead` an keine Heilung des Trägers im Todesfenster; es endet zwei GCDs vor Ablauf, außer der Träger steht auf oder unter `HealthForDyingTanks` | „Living Dead ist ein Zeitproblem, kein Zustandsproblem“; „Die Living-Dead-Rückhaltung“ | Fallmatrix, statisch | keiner |
-| L2 | Wer die Heilmenge für Phase 2 nicht aufbringen kann, darf den Weg über den Tod nicht einschlagen (Rangordnung) | Fall 1b: ohne gesicherte Heilkapazität keine Rückhaltung | „Lagen und richtige Handlung“, Fall 1b | offen (TODO, „Living Dead: Vorbedingung 1b (Heilkapazität für Walking Dead) ohne Messung“) | keiner |
+| L2 | Wer die Heilmenge für Phase 2 nicht aufbringen kann, darf den Weg über den Tod nicht einschlagen (Rangordnung) | Fall 1b: ohne gesicherte Heilkapazität keine Rückhaltung | „Lagen und richtige Handlung“, Fall 1b; Konstruktion in „Die Living-Dead-Rückhaltung“ | am Code nicht gelesen, Defekt (TODO, „Living Dead: Rückhaltung ohne Vorbedingung 1b (Heilkapazität für Walking Dead)“) | keiner |
 | L3 | Walking Dead: am Anfang nur leicht mit einem HoT unterstützen, voll erst, wenn der Timer ausläuft oder er es nicht schafft (seine Vorgabe, 25.09.2026) | solange `WalkingDeadCarriedBySelfHeal` gilt, nimmt ihn keine Heilaktion ohne HoT als Ziel; volle Unterstützung bei einem der fünf Auslöser | „Phase 2: Walking Dead“ | Wirktext 3638; statisch | keiner |
 | L4 | Mit der Option aus wird der Träger geheilt wie ein Ungeschützter (A306) | `IsUnprotectedForHealing` zählt Living Dead mit der Option aus nicht als Schutz | „Die Living-Dead-Rückhaltung“, „Der Hebel ist die Option, nicht der Grenzwert“ | statisch | keiner |
 
@@ -2029,10 +2029,14 @@ Leid sofort und festigt den Wechsel, wie es die Referenz vorsieht.
   (`StateUpdater.AnyOtherPartyTankWithStance`). Ein RSR-Co-Tank liegt daher meist weit unter der Hälfte, und die Regel
   hält. Das ist richtig: Ohne Haltung behielte er den Gegner nicht. Vor einer Herausforderung schaltet RSR deine Haltung
   ein, wenn sie aus ist; zwei Haltungen stehen dann, bis der Co-Tank seine ablegt. Behält er sie und holt den Gegner mit
-  seinem Schaden zurück, steht „take-over undone" im Protokoll. Stirbt der Haupttank, legt RSR die Haltung an. Gezählt
-  wird die eigene Gruppe, nicht die Allianzliste (A332): Die Allianzliste enthält die eigene Gruppe nie; mit ihr legten
-  in einer Gruppe mit zwei Tanks beide die Haltung an, und im Allianzraid hielte die Haltung eines Tanks aus einer
-  anderen Gruppe deine zurück, sobald `RaiseType` die Allianz einschließt.
+  seinem Schaden zurück, steht „take-over undone" im Protokoll. Stirbt der Haupttank, legt RSR die Haltung an. Fehlt dir
+  die Haltung – nach deinem Tod, nach einer Stufensynchronisation –, nimmt RSR sie am nächsten Webe-Platz wieder,
+  solange „Use tank stance“ an ist (ab Werk an) und kein anderer lebender Tank der Gruppe eine trägt; ab Stufe 10, der
+  Stufe der Haltungsaktionen. Ablegen lässt RSR sie nie (am Code bestimmt 19.12.2026:
+  `StateUpdater.ShouldAddTankStance`, gelesen in `CustomRotation_Ability`). Gezählt wird die eigene Gruppe, nicht die
+  Allianzliste (A332): Die Allianzliste enthält die eigene Gruppe nie; mit ihr legten in einer Gruppe mit zwei Tanks
+  beide die Haltung an, und im Allianzraid hielte die Haltung eines Tanks aus einer anderen Gruppe deine zurück, sobald
+  `RaiseType` die Allianz einschließt.
 - **Automatische Herausforderung** (`ObjectHelper.CanProvoke`), nur für die eigene Gruppe (Konzept 03,
   „Unterbrechen, Betäuben, Provozieren: welcher Gegner“, A1055): Gegner auf Nicht-Tanks nach
   „Provoke when there is another tank in the party" (bei zwei Tanks in der eigenen Gruppe nur mit ihr, ab Werk an), und
@@ -2486,9 +2490,31 @@ er den Tod als Auslöser gewählt haben kann und eine Übernahme den nächsten T
 der Option aus nimmst du einem Dunkelritter, der den Weg über Walking Dead gewählt hat, den nächsten Treffer).
 
 **Fall 1b ist im Sachstand nicht abgebildet.** Die Tabelle „Lagen und richtige Handlung“ verlangt die Heilkapazität für
-Walking Dead als Vorbedingung der Rückhaltung; der Sachstand oben nennt dafür keine Bedingung, nur die Option, die Uhr
-und `HealthForDyingTanks`. Ob RSR sie misst oder ob die Option sie für gesichert erklärt, ist unbelegt (*Offen*, TODO,
-„Living Dead: Vorbedingung 1b (Heilkapazität für Walking Dead) ohne Messung“).
+Walking Dead als Vorbedingung der Rückhaltung; die Rückhaltung liest sie nicht. `IsHeldForDeathTrigger` fragt nur die
+Option und das Todesfenster, `InDeathTriggerWindow` nur Living Dead am Träger, `HealthForDyingTanks` und die Uhr (am
+Code bestimmt 19.12.2026). Im Kampf: Ist der andere Heiler tot, außer Reichweite oder handlungsunfähig, hält RSR die
+Heilung trotzdem zurück; der Dunkelritter fällt auf 0, und reicht seine eigene Heilung durch Angriffe nicht für seine
+maximalen LP binnen der Dauer von Walking Dead, stirbt er an ihrem Ende, wo eine Heilung in Living Dead ihn gehalten
+hätte. Die Option erklärt die Kapazität nicht für gesichert: Ihr Text nennt die Pflicht („Then healing worth his maximum
+HP must land within ten seconds.“), nicht, dass RSR sie prüft. Das Verhalten weicht deshalb von der Anforderung L2 ab
+(*Defekt*, TODO, „Living Dead: Rückhaltung ohne Vorbedingung 1b (Heilkapazität für Walking Dead)“).
+
+*Konstruktion für Fall 1b:* Die Rückhaltung gilt nur, solange beides zutrifft. (a) Ein Heiler außer dem Träger lebt,
+steht in Reichweite einer Einzelheilung zum Träger (Reichweite aus dem Spiel, nicht als Zahl) und trägt keinen Zustand,
+der ihn handlungsunfähig macht oder seine Heilung bestraft (dieselben Lesungen wie `UnableToExecuteActions` und
+`PlayerHealingPunished`); der Spieler selbst zählt, wenn er Heiler ist. (b) Die im laufenden Kampf gemessene größte
+Heilmenge, die in einem Zeitraum von der Dauer von Walking Dead auf ein einzelnes Gruppenmitglied ging – eigene
+Heilungen und fremde (`HealFromOthers`) zusammen –, erreicht die maximalen LP des Trägers. Ohne Messung, etwa vor der
+ersten großen Heilung des Kampfes, gilt (b) als nicht erfüllt, und RSR heilt nach normaler Regel. Die Heilung durch die
+Angriffe des Dunkelritters zählt nicht mit, weil sie erst in Walking Dead entsteht und vom Gegner in Reichweite abhängt;
+das verschiebt die Fehler in die sichere Richtung.
+
+*Preis:* Die Rückhaltung greift seltener. Wo die Gruppe die Heilmenge aufbrächte, sie im Kampf aber noch nie auf ein
+Ziel gebracht hat, heilt RSR den Träger aus Living Dead; der Dunkelritter verliert dann den Nutzen seiner
+Unverwundbarkeit und wartet ihre ganze Abklingzeit, überlebt aber. Ein lebender Heiler in Reichweite ohne MP oder ohne
+Aufmerksamkeit erfüllt (a), ohne zu heilen; (b) misst dagegen nur, was die Gruppe schon geleistet hat. Ohne die
+Konstruktion tauscht die Rückhaltung in genau diesen Lagen sicheres gegen unsicheres Überleben, was die Rangordnung
+verbietet; der Preis liegt auf Stufe 2, der Gewinn auf Stufe 1, und die Option bleibt ab Werk aus.
 
 **Welche Abwehr des Dunkelritters die Heilentscheidung berührt** (erhoben A141):
 

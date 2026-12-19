@@ -38165,6 +38165,64 @@ Einstellung ab). Konzept vor Code, je Fund in getrennten Aufrufen.
   `IsInvincibleStatus` um und machte so Upstreams Zahl 15024 zur Fork-Zeile; `check_fixed_values.py` schlug an, die
   Bedingung steht jetzt in `IsListedInvincible`.
 
+### A1199 · Schritt 3: Messaufträge des TODO am Code, BeirutaWHM (19.12.2026)
+
+Schritt 3 seines Auftrags vom 16.12.2026, am Stand 95f77a713: die TODO-Einträge, deren nächster Schritt eine Messung
+oder Prüfung am Code verlangte, je Eintrag Konzept zuerst; dazu sein Upload der aktuellen Spiel-exe vom 19.12.2026
+(„danach: und das ist die aktuelle spiele exe“), eingetragen als Material des Eintrags „Limit Break bei Shinryu (Unreal)
+wird nicht ausgeführt“, außerhalb des Repositorys.
+- *Umfang:* 11 Einträge mit Messauftrag, 11 bearbeitet: BeirutaWHM (C), Living Dead 1b, Bewegung in die Seite Teil 1,
+  Revolverklinge Teil 2, Wahl nach Stellung, Brechende Welle, Schildansturm, PvP-Heilschwellen, A4a, Second Wind,
+  Bewegungsaktionen in PvP. Die übrigen Einträge mit Verweis auf diesen Schritt (157 Stellen) verlangten Bauen nach
+  einer Konstruktion, keinen Abgleich; ihr Verweis ist durch eine zeitlose Form ersetzt (dann Code).
+- *C, BeirutaWHM:* Mit Thin Air und anstehender Wiederbelebung gab `GeneralGCD` das Ergebnis von `RaiseGCD` zurück:
+  Raise acht Sekunden hart, auch unter `NoHardCast` und neben einem lebenden zweiten Heiler (am Code bestätigt). Der
+  Zweig ist entfernt wie zuvor in `WHM_Reborn` (A401); der zentrale Wiederbelebungspfad entscheidet. Keine
+  Richtungsentscheidung: Der Text von „Hard-cast raise“ bindet. Konzept 11 und Release-Text nachgezogen.
+- *Defekt, Living Dead 1b:* `IsHeldForDeathTrigger` liest nur Option und Todesfenster, `InDeathTriggerWindow` nur Living
+  Dead, `HealthForDyingTanks` und die Uhr; die Heilkapazität für Walking Dead liest nichts. Konzept 09 trägt jetzt
+  Konstruktion (lebender Heiler in Reichweite ohne Sperrzustand; gemessene Heilmenge je Dauer von Walking Dead gegen die
+  maximalen LP) und Preis; der Eintrag steht als Defekt im TODO.
+- *K, Bewegung in die Seite (1):* Fenster und Voraussetzungen wie im Konzept. Ungenau waren zwei Stellen: die
+  Grundbedingungen (im Kampf, kein PvP, Rolle Nahkämpfer) fehlten, und „dreht sich mit“ misst gegen die Blickrichtung
+  beim ersten Sehen als Ziel eines positionalen GCD in diesem Gebiet, nicht beim ersten Sehen überhaupt. Konzept 02
+  berichtigt; Teil (2) bleibt offen.
+- *K, Revolverklinge (2):* `ShouldAddTankStance` setzt die Haltung, solange „Use tank stance“ an ist, sie fehlt und kein
+  anderer lebender Tank der Gruppe eine trägt; RSR legt sie nie ab. Nach Tod und Stufensynchronisation kommt sie wieder;
+  im Dungeon mit einem Tank gibt es keine Lage ohne sie. Die Haltung erklärt den Hinweis nicht. Konzept 01 und 09
+  nachgezogen.
+- *K, Wahl nach Stellung:* `RPR_Reborn` wirkt mit einer Verstärkung die verstärkte Aktion, gleich wo der Spieler steht,
+  und wählt nach Stellung nur mit beiden oder keiner; `VPR_Reborn` wählt Abschluss und zweiten Schritt nach dem Gift.
+  Der Rang aus Konzept 02 hält; TODO-Eintrag entfernt.
+- *K, Beastmaster:* Die Zeile von Quelling Wave hinter der Axtkombo erreicht RSR nur, wenn kein Glied der Kombo einen
+  Gegner in Nahkampfreichweite findet (Smash Axe ohne Vorbedingung); TODO-Eintrag entfernt. Upstreams Halten des
+  Schildansturms (8f258dbc5): ohne Begleiter auf einen Gegner `CanUse` ohne `usedUp`, also nur die Ladung, die sonst
+  verfiele, und am Kampfende; Grund nennt der Commit nicht. Konzept 01 und TODO nachgezogen, die Vorlage an ihn bleibt
+  offen.
+- *Defekt, PvP-Heilschwellen:* Lady of Crowns und Microcosmos (unter 60 %), Earth's Reply, Meisui (unter 50 %) und
+  Xenoglossy lesen die angezeigte Gesundheit, gegen den Text von „Heal ahead of incoming damage“. Smite, Perfectio,
+  Guardian, Riddle of Earth, Tempera Coat, Bloodbath und der Burst des Pictomancers sind keine Heilschwellen. Konzept 25
+  und TODO (Defekt) nachgezogen.
+- *K, A4a:* Die gelöschte Zeile ist in allen fünf Commits `return base.GeneralGCD(out act);`, ersetzt durch `||
+  base.GeneralGCD(out act);` als letztes Glied; Bedingung 3 hält. Konzept 04 nachgezogen, TODO-Eintrag entfernt.
+- *K, Second Wind:* `ModifySecondWindPvE` verlangt im Kampf die vorhergesagte Gesundheit unter `HealthSingleAbility`
+  oder einen Zustand aus `DoomHealStatus`; kein Aufruf umgeht die Prüfung. Konzept 04 nachgezogen, TODO-Eintrag
+  entfernt.
+- *Defekt, PvP-Bewegung:* xivapi (`AffectsPosition`, 19.12.2026) nennt 26 PvP-Aktionen, dazu Elusive Jump ohne das
+  Merkmal. In den Bewegungsslots liegen nur Crimson Cyclone, High Jump, Elusive Jump und Hissatsu: Soten; die Viper ruft
+  dort nur die Basis; vierzehn Aktionen wirkt RSR nie. Auf einen Bewegungsbefehl in PvP bewegen nur Beschwörer, Dragoon
+  und Samurai. Konzept 05 und TODO (Defekt) nachgezogen.
+- *Prüfgrad:* statisch am Code und an xivapi; Build 0 Fehler (1 Warnung RS005, bestand vorher), `run_ci_checks.py` siehe
+  Commit. Laufzeitbeobachtung keine.
+- *Vorhersage:* BeirutaWHM, ACT, Weißmagier mit BeirutaWHM, „Hard-cast raise“ auf keinem harten Wirken: Liegt Thin Air
+  7430 auf dem Spieler und ist ein Mitglied tot, beginnt kein Wirken von Raise 125 (Zeile 20), solange Swiftcast nicht
+  bereit ist; ein solches Wirken widerlegt es. Nicht maschinenlesbar: Es verknüpft Status- und Wirkzeilen des
+  Mitschnitts.
+- *Eigene Fehler:* Ein Python-Lauf an Konzept 04 fand den Absatzschluss nicht (Absatz am Dateiende) und schrieb nichts;
+  ein Umbruch zerriss eine Codespanne über zwei Zeilen, vor dem Commit bemerkt und mit geschützten Spannen neu
+  umbrochen; ein Listenpunkt in Konzept 01 verlor beim ersten Umbruch seine Einrückung, ebenso berichtigt. Zwei Zitate
+  (Commit-Nachricht, ein zusammengesetzter Optionsname) hätten D3 verletzt und sind durch Bezeichner ersetzt.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

@@ -482,7 +482,7 @@ zu Sonic Break sind aus den Wirktexten nicht hergeleitet; sie stehen als Zahlen 
 **Der Hinweis.** Ein Bekannter, von ihm weitergegeben (31.10.2026): Unter RSR (Upstream) erzeuge die Revolverklinge bei
 Flächen und bei einzelnen Gegnern weniger Feindseligkeit als die anderen Tanks. Sein Zusatz, ebenfalls ein Hinweis
 (31.10.2026):
-„gerade bei wall to wall pulls, wenn die gunblade in die gegnergruppe rennt, dauert es gefühlt länger, dass sie bei allen gegnern aggro hat, als bei den anderen tankklassen. und beim weiterziehen zur nächsten gegnergruppe scheint sie schneller wieder die aggro zu verlieren, wenn die damagedealer beim laufen schaden auf die gegner machen." Der Teil „bei einzelnen Gegnern“ des Bekannten ist weder erklärt noch behoben: Am einzelnen Gegner folgt die Feindseligkeit dem Schaden und der Haltung, und Royal Guard trägt denselben Wirktext wie die Haltungen der drei anderen Tanks („Significantly increases enmity generation“, Job-Guide). Eine Ursache für diesen Teil ist nicht belegt; offen (TODO, „Revolverklinge: Feindseligkeit unter Stufe 72 und am einzelnen Gegner“).
+„gerade bei wall to wall pulls, wenn die gunblade in die gegnergruppe rennt, dauert es gefühlt länger, dass sie bei allen gegnern aggro hat, als bei den anderen tankklassen. und beim weiterziehen zur nächsten gegnergruppe scheint sie schneller wieder die aggro zu verlieren, wenn die damagedealer beim laufen schaden auf die gegner machen." Der Teil „bei einzelnen Gegnern“ des Bekannten ist weder erklärt noch behoben: Am einzelnen Gegner folgt die Feindseligkeit dem Schaden und der Haltung, und Royal Guard trägt denselben Wirktext wie die Haltungen der drei anderen Tanks („Significantly increases enmity generation“, Job-Guide). RSR hält Royal Guard wie die Haltungen der anderen Tanks, auch nach dem eigenen Tod und nach einer Stufensynchronisation; aus bleibt sie nur, solange ein anderer lebender Tank der Gruppe eine Haltung trägt, was es in einem Dungeon mit einem Tank nicht gibt (Konzept 09, „Tankwechsel nach einem Tankbuster: Geteiltes Leid auf den anderen Tank“, „Wechselwirkungen und Lagen“; am Code bestimmt 19.12.2026). Die Haltung erklärt den Teil also nicht. Eine Ursache für diesen Teil ist nicht belegt; offen (TODO, „Revolverklinge: Feindseligkeit unter Stufe 72 und am einzelnen Gegner“).
 
 **Ursache am Code.** `GNB_Reborn.GeneralGCD` prüfte Burst Strike, die Gnashing-Fang-Kette (Gnashing Fang, Savage Claw,
 Wicked Talon) und Sonic Break vor Fated Circle und der Flächen-Combo, ohne die Gegner zu zählen. Unter No Mercy – im
@@ -3730,9 +3730,13 @@ endet, bevor der GCD frei wird.
   A524, A525). Schildansturm (Action 44893, ab Stufe 24, 60 s, ab Stufe 36 drei Ladungen) trifft das Ziel und jeden
   Gegner bis 6 y darum mit 300. *Gilt:*
   - Trifft er mehr als einen Gegner, kommt er nach dem Abschluss und vor Dressur und Äxten, mit jeder Ladung; auf einen
-    Gegner bleibt er zuletzt, und ohne Begleiter draußen hält er dort Ladungen zurück (Upstream 8f258dbc5). Wie viele
-    und wofür, ist unbelegt; es gehört zur Frage unter „Offen: seine Vorgabe zu Anstürmen mit Ladungen“ und in deren
-    TODO-Punkt.
+    Gegner bleibt er zuletzt, und ohne Begleiter draußen hält er dort Ladungen zurück (Upstream 8f258dbc5). Gemessen am
+    Code (19.12.2026): Ohne Begleiter draußen gibt er auf einen Gegner nur die Ladung aus, die sonst verfiele – er geht
+    erst, wenn alle Ladungen bis zum Ende des laufenden GCD wieder voll wären, oder wenn der Kampf endet, bevor die
+    gehaltenen Ladungen gingen (`CanUse` ohne `usedUp`); mit Begleiter draußen geht jede Ladung auch auf einen Gegner.
+    Wofür Upstream die Ladungen hält, sagt seine Commit-Nachricht nicht; [Schätzung: für den Weg zum nächsten Rudel,
+    solange kein Begleiter kämpft]. Das gehört zur Frage unter „Offen: seine Vorgabe zu Anstürmen mit Ladungen“ und in
+    deren TODO-Punkt.
   - *Offen: seine Vorgabe zu Anstürmen mit Ladungen.* Seine Vorgabe vom 20.11.2026 (Konzept 02,
     „Ansturm der Tanks im Kampf“) lässt einen Ansturm mit Ladungen im Kampf als Schaden nur hinter einer Option zu, ab
     Werk aus, weil die Ladung für den Weg zum nächsten Rudel fehlt. Der Schildansturm hat ab Stufe 36 drei Ladungen und
@@ -3788,12 +3792,14 @@ endet, bevor der GCD frei wird.
     44879, 44883, 44885, 44900, 05.11.2026). Eine eingeschobene Welle verschiebt die Kombo um einen GCD, am Kampfende
     fehlt einer; im Nahkampf kostet sie deshalb etwa 70 Potenz. Ohne Stärkung zum Entfernen gehört sie deshalb nur
     dorthin, wo kein Glied der Axtkombo das Ziel erreicht – er steht außerhalb der Nahkampfreichweite; dafür steht eine
-    zweite Zeile hinter der Axtkombo (Upstream 2fe925f41). Ob sie nur dort greift, ist unbelegt: TODO,
-    „Beastmaster: Brechende Welle ohne Stärkung“. Im Brett kommt sie zusätzlich vor der Axtkombo, wenn das Ziel
-    wasserschwach ist und ihre Potenz mal eins plus dem gemessenen Schwächezuschlag (Konzept 21, K1) den Kombo-Schnitt
-    übertrifft, dieser mit dem Zuschlag gerechnet, wo ein Glied der Axtkombo die Schwäche trifft; alle Zahlen aus den
-    Wirktexten. Eine Zeile je Kampf nennt beide Werte. *Gegenthese:* Die TP-Gewinne unterscheiden sich (10 gegen etwa 9
-    je GCD) und bleiben außer Betracht; vor der ersten Messung des Zuschlags gilt die Regel nicht.
+    zweite Zeile hinter der Axtkombo (Upstream 2fe925f41). Sie greift nur dort (am Code bestimmt 19.12.2026): Smash Axe
+    beginnt die Kombo ohne Vorbedingung, die Zeile hinter der Axtkombo erreicht RSR also nur, wenn kein Glied der
+    Axtkombo einen Gegner in Nahkampfreichweite findet oder er die Axtkombo abgeschaltet hat. Im Brett kommt sie
+    zusätzlich vor der Axtkombo, wenn das Ziel wasserschwach ist und ihre Potenz mal eins plus dem gemessenen
+    Schwächezuschlag (Konzept 21, K1) den Kombo-Schnitt übertrifft, dieser mit dem Zuschlag gerechnet, wo ein Glied der
+    Axtkombo die Schwäche trifft; alle Zahlen aus den Wirktexten. Eine Zeile je Kampf nennt beide Werte. *Gegenthese:*
+    Die TP-Gewinne unterscheiden sich (10 gegen etwa 9 je GCD) und bleiben außer Betracht; vor der ersten Messung des
+    Zuschlags gilt die Regel nicht.
   - Borgen kommt höchstens einmal je Ruf seines Horns, und das Horn mit Borgen ist ab Werk das dritte. In kurzen
     Kämpfen kommt es oft gar nicht an die Reihe; sein Bestienkönnen dann auch nicht.
 - *Kampfzeile* (A524): Am Ende jedes Kampfes schreibt RSR, wie oft Schildansturm, Borgen und jedes Bestienkönnen kamen –

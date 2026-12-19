@@ -98,8 +98,7 @@ Vollständige Erhebung aller PvE-Aktionen, deren Spielbeschreibung eine Ortsänd
 `MoveForwardAbility` und `MoveBackAbility`. Beide Slots laufen nur bei gesetztem `AutoStatus.MoveForward` oder
 `MoveBack` (Flaggenprüfung vor beiden Aufrufen in `CustomRotation.Ability`) und können die Schadensrotation deshalb
 nicht stören; die drei direkten Aufrufer in `NIN_Reborn`, `WAR_Reborn` und `BeirutaNIN` prüfen dieselbe Flagge (geprüft
-29.09.2026). Ob die Erhebung PvP-Aktionen einschloss, nennt sie nicht; PvP hat eigene, etwa Epicycle des Astrologen
-(Wirktext: rückt 15 Yalm vor, xivapi Action 41506, 18.12.2026; TODO „Bewegungsaktionen in PvP nicht erhoben“).
+29.09.2026). Die Erhebung umfasst nur PvE-Aktionen; PvP steht unter „In PvP“.
 
 | Job | Aktion | Richtung | Verdrahtet in |
 |---|---|---|---|
@@ -112,6 +111,16 @@ nicht stören; die drei direkten Aufrufer in `NIN_Reborn`, `WAR_Reborn` und `Bei
 | BLU · BST · Phantomjobs | Sprünge auf das Ziel, feste Sprünge, Bewegung zu einem Ort | vor | Basisrotation und Inhaltsrotation (`PhantomDefault`), Konzept 03, „Welche Aktion bewegt, sagen die Blätter" und „Bewegung zu einem Ort am Boden" |
 
 Jede Aktion, deren Spielbeschreibung eine Ortsänderung nennt, ist damit verdrahtet.
+
+**In PvP** (am Code und an xivapi bestimmt 19.12.2026: alle Aktionen mit `AffectsPosition`, dazu Elusive Jump, dem das
+Merkmal fehlt; Konzept 25, „PvP: Prüfmittel“): Im Bewegungsslot liegen nur Crimson Cyclone des Beschwörers (vor), High
+Jump (vor) und Elusive Jump (zurück) des Dragoon und Hissatsu: Soten des Samurai (vor); die Viper überschreibt
+`MoveForwardAbility`, ruft darin aber nur die Basis. Als Schaden oder Schutz, nicht auf einen Bewegungsbefehl, gehen
+Onslaught und Primal Rend, Plunge, Rough Divide, Repelling Shot, Seraph Strike, Forked Raiju und Fleeting Raiju sowie
+Guardian. Nie gewirkt werden Aetherial Manipulation, Corps-a-corps, Displacement, En Avant, Epicycle, Hell's Ingress,
+Icarus, Intervene, Regress, Retrograde, Shukuchi, Slither, Smudge und Thunderclap. Im Kampf: Auf einen Vorwärts- oder
+Rückzugsbefehl in PvP bewegt RSR nur Beschwörer, Dragoon und Samurai; jeder andere Job bleibt stehen, wo der Befehl ihn
+bewegen soll (*Defekt*, TODO, „Bewegungsbefehle in PvP: nur Beschwörer, Dragoon und Samurai bewegen“).
 
 SAM `HissatsuYatenPvE` liegt in `SAM_Reborn.MoveBackAbility` (f90c7bf7, A7). Es ist keine reine
 Bewegungsfähigkeit, sondern eine Schadensaktion mit Rücksprung, die zusätzlich Enhanced Enpi gewährt. Im

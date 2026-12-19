@@ -27,6 +27,10 @@ What this release changes in the fight. For the whole distance from upstream, se
   nothing else to do`; it now steps back for that heal, as the early damage over time of every other healer already
   did.
 
+- **BeirutaWHM no longer hard-casts Raise just because Thin Air is up.** Its own raise branch cast Raise for eight
+  seconds under Thin Air whatever `Hard-cast raise` allowed, also with no hard cast at all and while a second healer
+  was alive; the central raise path now decides for it as for every other rotation.
+
 ## Tanks and melee
 
 - **Low Blow and Leg Sweep stop the casts your interrupt cannot take.** An interruptible cast under 2 seconds, a cone,

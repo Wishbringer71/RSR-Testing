@@ -107,8 +107,10 @@ Gemessen am 05.09.2026 (A7) lagen über alle 31 PvE-Rotationsdateien **1239** Zw
 Median 16 und Maximum 80 (BLU). Umgebaut sind die fünf Dateien mit dem größten Nutzen: BLU, PhantomDefault, PCT, SAM,
 SMN. `GeneralGCD` ist dort ein Dispatcher über benannte Stufen; eingefügt wurden nur Methodengrenzen (208 eingefügte, 5
 gelöschte, 0 verschobene Zeilen; je Datei eine gelöschte Zeile, Commits 4889395f, 157a9ad3, e6428c19, e07ceb4b,
-672e92ee; A7). Ob jede gelöschte Zeile Bedingung 3 hält, ist ungeprüft (TODO
-„A4a: die gelöschte Zeile je Datei gegen Bedingung 3“).
+672e92ee; A7). Die gelöschte Zeile ist in allen fünf `return base.GeneralGCD(out act);`; an ihrer Stelle steht
+`|| base.GeneralGCD(out act);` als letztes Glied der Kette über die Stufen. Der Basisaufruf läuft damit wie vorher als
+letzter und nur, wenn keine Stufe greift; es ist die einzige geänderte Anweisung, und sie wirkt gleich, Bedingung 3 hält
+(am Code bestimmt 19.12.2026).
 
 **MCH ist bewusst ausgelassen:** Ein `return base` mitten in der Kette bricht die
 ganze Methode ab; in eine Stufe verschoben liefe die nächste weiter. Das ist keine
@@ -276,5 +278,9 @@ Alle Zahlen sind aus dem Code gezählt, alle Wirkungen statisch hergeleitet. Fü
 verhaltensgleich sind. B3, B4 und B5 ändern das Verhalten im Kampf: Sie schließen je eine Lücke, in der vorher keine
 Aktion fiel. Statisch belegt ist nur, dass die Aktion im Slot steht. Anforderungen, Abwägung und Falsifikation, wann sie
 fällt, tragen die Konzepte der Regeln: für Reflexion Konzept 08, „Gegner-Debuffs am Tankbuster und am Raidwide“, für
-Shield Samba Konzept 08, „Eine fremde Minderung derselben Familie zählt wie die eigene“, für Second Wind und Bloodbath Konzept 02, „Identisch in allen sechs“ (Nahkämpfer) und „Identisch in allen drei“ (Physische Fernkämpfer). Ob Second Wind einen Webe-Platz nur unter der Heilschwelle belegt, ist
-ungeprüft (TODO „Second Wind: Webe-Platz nur unter der Heilschwelle?“).
+Shield Samba Konzept 08, „Eine fremde Minderung derselben Familie zählt wie die eigene“, für Second Wind und Bloodbath
+Konzept 02, „Identisch in allen sechs“ (Nahkämpfer) und „Identisch in allen drei“ (Physische Fernkämpfer). Second Wind
+belegt einen Webe-Platz nur unter der Heilschwelle: Seine Aktionsprüfung verlangt im Kampf die vorhergesagte Gesundheit
+unter `HealthSingleAbility` oder einen Zustand, der erst mit voller Gesundheit endet (`DoomHealStatus`;
+`ModifySecondWindPvE` in `CustomRotation_Actions.cs`), und kein Aufruf in den Rotationen umgeht sie (am Code bestimmt
+19.12.2026).

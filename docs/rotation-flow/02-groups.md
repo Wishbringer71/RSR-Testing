@@ -646,8 +646,10 @@ Bewegungsmodul“). Seine Vorgabe dazu: minimale Bewegung in die richtige Stellu
       Stellung wählt nur dazwischen.
     - Frei nach Stellung sind Gekko und Kasha sowie Hunter's Coil und Swiftskin's Coil: Beide fallen ohnehin, die
       Reihenfolge kostet nichts.
-    - Ob die Rotationen von Schnitter und Viper diesen Rang halten, ist nicht dokumentiert; offen (TODO, „Nahkämpfer:
-      Wahl nach Stellung gegen Verstärkung der anderen Aktion“).
+    - Die Rotationen halten diesen Rang (am Code bestimmt 19.12.2026). Der Schnitter wirkt mit einer der beiden
+      Verstärkungen die verstärkte Aktion, gleich wo er steht, und wählt nach Stellung nur mit beiden oder keiner
+      (`RPR_Reborn`, Gibbet und Gallows wie ihre Executioner-Fassungen). Die Viper wählt den Abschluss nach dem Gift und
+      den zweiten Schritt nach dem Gift des kommenden Abschlusses, ohne die Stellung zu lesen (`VPR_Reborn`).
   - True North im letzten Webfenster, wenn der nächste GCD sein Positional verfehlen würde
     (`StateUpdater.ShouldAddPositional`, Option „Use True North“ unter „Use oGCD abilities“), dazu bei vollen Ladungen im
     Unsicherheitsband (B3c).
@@ -687,18 +689,20 @@ Bewegungsmodul“). Seine Vorgabe dazu: minimale Bewegung in die richtige Stellu
 
 *Was gilt (gebaut, A928, Ebene Nahkämpfer; `PositionalMove`, Option „Move into positionals through BossMod“ unter
 „Use oGCD abilities“, ab Werk an nach seiner Vorgabe zu Voreinstellungen – neue Regeln werden getestet; aus gilt N):*
-- *Fenster:* Der nächste GCD ist positional, True North deckt ihn nicht, sein Ziel hat ein Positional und dreht sich
-  nicht mit ihm, und er steht nicht auf der gebrauchten Seite (`FindEnemyPositional`, Mitte zu Mitte; dieser Grund geht
-  nicht in die Spur). Ein offenes Fenster bleibt, auch wenn er die Seite erreicht,
-  bis zum Druck dieses GCD oder bis eine Bedingung fällt. *Dreht sich mit* heißt gemessen, nicht angenommen (A948): Als
-  drehend gilt ein Gegner, solange er ihn als Ziel hält und seine Blickrichtung sich in diesem Gebiet seit dem ersten
-  Sehen geändert hat. Das Halten als Ziel allein sperrt nicht: Die Trainingspuppe hält im Kampf ihren Angreifer als
-  Ziel (A818), dreht sich aber nie, und an ihr übt er Positionals. Dreht sich ein Gegner erst während des Fensters mit,
-  zählt er ab dann als drehend: Das laufende Fenster endet beim nächsten Blick auf die Bedingung, und es öffnet keines,
-  solange er ihn als Ziel hält – der Preis ist ein Schritt, den ein mitdrehender Gegner einmal zunichtemacht. Hält der
-  Gegner ihn nicht mehr als Ziel, öffnen wieder Fenster: Ein gezielter Zauber auf ihn macht aus einem Boss keinen
-  Gegner, der sich dauerhaft mitdreht. Ein positionaler oGCD, der vor diesem GCD ansteht (Trick Attack), hält das
-  Fenster zu, bis er gedrückt ist.
+- *Fenster:* Im Kampf, außerhalb von PvP und mit der Rolle Nahkämpfer: Der nächste GCD ist positional, True North deckt
+  ihn nicht, sein Ziel hat ein Positional und dreht sich nicht mit ihm, und er steht nicht auf der gebrauchten Seite
+  (`FindEnemyPositional`, Mitte zu Mitte; dieser Grund geht nicht in die Spur). Ein offenes Fenster bleibt, auch wenn er
+  die Seite erreicht, bis zum Druck dieses GCD oder bis eine Bedingung fällt. *Dreht sich mit* heißt gemessen, nicht
+  angenommen (A948): Als drehend gilt ein Gegner, solange er ihn als Ziel hält und seine Blickrichtung sich geändert
+  hat, seit RSR ihn in diesem Gebiet zum ersten Mal als Ziel eines positionalen GCD sah (genauer Vergleich der
+  Blickrichtung; am Code bestimmt 19.12.2026). Hatte er sich bis dahin schon zu ihm gedreht und steht er still, zählt er
+  erst mit der nächsten Drehung als drehend. Das Halten als Ziel allein sperrt nicht: Die Trainingspuppe hält im Kampf
+  ihren Angreifer als Ziel (A818), dreht sich aber nie, und an ihr übt er Positionals. Dreht sich ein Gegner erst
+  während des Fensters mit, zählt er ab dann als drehend: Das laufende Fenster endet beim nächsten Blick auf die
+  Bedingung, und es öffnet keines, solange er ihn als Ziel hält – der Preis ist ein Schritt, den ein mitdrehender Gegner
+  einmal zunichtemacht. Hält der Gegner ihn nicht mehr als Ziel, öffnen wieder Fenster: Ein gezielter Zauber auf ihn
+  macht aus einem Boss keinen Gegner, der sich dauerhaft mitdreht. Ein positionaler oGCD, der vor diesem GCD ansteht
+  (Trick Attack), hält das Fenster zu, bis er gedrückt ist.
 - *Kein Höchstweg:* Das Fenster öffnet aus jeder Stellung außerhalb der gebrauchten Seite, auch von vorn, und es
   bleibt offen, wenn sich das Ziel im Fenster zu einem anderen Spieler dreht. Von der Mitte vorn bis zur Grenze hinten
   sind es 135°, bei 5 y Abstand 11,8 y Weg, bei 6 y/s rund 2 s – ein Lauf um das Ziel, kein Zittern an der Kante. Seine

@@ -502,8 +502,17 @@ Was die Prüfskripte in PvP erfassen (A756):
   `check_heal_threshold_forecast.py`, `generate_action_matrix.py`) bleiben bei PvE: Kanäle gibt es in PvP nicht (alle
   PvP-Wirkzeiten liegen bei höchstens 2,5 s – Comet und 3000-tonze Missile der Maschine je 2,5 s – oder sind das Elixir
   mit 4,5 s; Aktionsblatt, 17.12.2026), die Heilschwellen der PvP-Rotationen nimmt `check_heal_threshold_forecast.py`
-  aus, obwohl PvP in seinem Profil liegt (offen, TODO „PvP: Heilschwellen der PvP-Rotationen ungeprüft“), und die Matrix
-  vergleicht PvE-Rotationen mit The Balance.
+  aus, obwohl PvP in seinem Profil liegt, und die Matrix vergleicht PvE-Rotationen mit The Balance.
+
+*Heilschwellen der PvP-Rotationen* (am Code gelesen 19.12.2026): Fünf Selbstheilungen vergleichen die Gesundheit, die
+jetzt angezeigt wird, nicht die vorhergesagte – Lady of Crowns und Microcosmos des Astrologen unter 60 %, Earth's Reply
+des Mönchs unter seiner Einstellung `EarthsReplyPercent`, Meisui des Ninja unter 50 % und Xenoglossy des Schwarzmagiers
+unter seiner unteren Schwelle (`AST_Default.PVP.cs`, `MNK_Default.PVP.cs`, `NIN_Default.PVP.cs`, `BLM_Default.PVP.cs`).
+Der Text von „Heal ahead of incoming damage“ bindet jede Heilschwelle an die Gesundheit beim Eintreffen der Heilung; in
+PvP heilen diese Rotationen deshalb bei fallender Gesundheit einen GCD später als versprochen (*Defekt*, TODO, „PvP:
+Selbstheilungen lesen die angezeigte statt der vorhergesagten Gesundheit“). Keine Heilschwellen sind die übrigen
+Vergleiche: Smite, Perfectio und der Burst des Pictomancers lesen das Ziel, Guardian, Riddle of Earth und Tempera Coat
+sind Minderung oder Schild, Bloodbath zählt wie in PvE nicht als Heilung.
 
 ## PvP: Quellen
 

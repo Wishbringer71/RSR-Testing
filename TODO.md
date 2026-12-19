@@ -35,6 +35,31 @@ Heilungen, zuletzt die Plugins, die einen Limit Break verhindern können.
 
 ## Defekte
 
+### Bewegungsbefehle in PvP: nur Beschwörer, Dragoon und Samurai bewegen · N
+
+Auf einen Vorwärts- oder Rückzugsbefehl in PvP bleibt jeder Job außer Beschwörer, Dragoon und Samurai stehen: Ihre
+Bewegungsaktionen liegen nicht in `MoveForwardAbility` oder `MoveBackAbility` der PvP-Rotationen, vierzehn davon wirkt
+RSR nie. Ort: `<JOB>_Default.PVP.cs`. Nächster Schritt: je Job die Bewegungsaktion im Loop verdrahten, mit den Grenzen
+aus Konzept 25 für Anstürme. Konzept 05, „Bewegungsfähigkeiten“, „In PvP“.
+
+### PvP: Selbstheilungen lesen die angezeigte statt der vorhergesagten Gesundheit · N
+
+Lady of Crowns und Microcosmos (Astrologe), Earth's Reply (Mönch), Meisui (Ninja) und Xenoglossy (Schwarzmagier)
+vergleichen in PvP die angezeigte Gesundheit; bei fallender Gesundheit heilen sie einen GCD später, als der Text von
+„Heal ahead of incoming damage“ verspricht. Ort: `AST_Default.PVP.cs`, `MNK_Default.PVP.cs`, `NIN_Default.PVP.cs`,
+`BLM_Default.PVP.cs`, `check_heal_threshold_forecast.py`. Nächster Schritt: die fünf Stellen auf
+`GetForecastHealthRatio(true)` umstellen (die festen Schwellen 60 % und 50 % dabei nach `fixed_values.json` oder aus dem
+Spiel), das Prüfskript auf die PvP-Rotationen ausdehnen, mit Regressionsfall. Konzept 25, „PvP: Prüfmittel“.
+
+### Living Dead: Rückhaltung ohne Vorbedingung 1b (Heilkapazität für Walking Dead) · N
+
+Mit `WithholdHealingForLivingDead` an hält RSR die Heilung des Dunkelritters unter Living Dead auch zurück, wenn kein
+Heiler lebt, in Reichweite steht oder handeln kann; reicht seine eigene Heilung in Walking Dead nicht, stirbt er an
+dessen Ende, wo eine Heilung in Living Dead ihn gehalten hätte. Ort: `ObjectHelper.IsHeldForDeathTrigger`,
+`StatusHelper.InDeathTriggerWindow`. Nächster Schritt: die Konstruktion aus Konzept 09 bauen (lebender Heiler in
+Reichweite, gemessene Heilmenge je Dauer von Walking Dead gegen die maximalen LP), mit Vorhersage. Konzept 09, „Die
+Living-Dead-Rückhaltung“.
+
 ### Pictomancer: Farbgrenze unter Hyperphantasia · N
 
 „Paint overcap protection limit … (Setting is ignored when you have Hyperphantasia)“: Der Code setzt die Grenze nur
@@ -56,14 +81,14 @@ den drei Konstruktionen, dann Code. Konzept 03, „Gegner mit Stacheln“.
 Überhitzung verfällt die Erstattung von Blazing Shot, im Mittel rund zwei Drittel eines Einsatzes je Überhitzung
 [Schätzung]. Allein ohne Trank und in Gruppen ohne Raidbuffs kostet die Regel damit Schaden, die sie bringen sollte;
 dazu Karte des Astrologen, Gruppe aus zwei und „Burst automatically“ aus unbeschrieben. Ort: `MCH_Reborn`,
-`DamageWindowOpen`. Nächster Schritt: die 253 Einsätze vom 09.12.2026 ohne die Lieder nachzählen (Ausgangswert der Vorhersage), Lademodell mit Überhitzung, Loop zur Konstruktion, Code in Schritt 3. Konzept 01, „MCH“, „Ladungen für das Fenster der Gruppe und den Trank“.
+`DamageWindowOpen`. Nächster Schritt: die 253 Einsätze vom 09.12.2026 ohne die Lieder nachzählen (Ausgangswert der Vorhersage), Lademodell mit Überhitzung, Loop zur Konstruktion, dann Code. Konzept 01, „MCH“, „Ladungen für das Fenster der Gruppe und den Trank“.
 
 ### Gelehrter: Revitalisierung statt Weise Voraussicht unter laufender Raffinesse · N
 
 Steht Raffinesse schon, wählt die Regel der günstigeren Sofortheilung Revitalisierung: Sie kostet einen Ätherfluss, den
 die freie, sicher kritische Weise Voraussicht nicht gekostet hätte, und Raffinesse kann ungenutzt verfallen (90 s
 Abklingzeit). Ort: `ChooseLastResort` mit `CheaperHealCover`, Gelehrter. Nächster Schritt: Loop zur Konstruktion
-(Weise Voraussicht als die günstigere, wenn Raffinesse sonst verfiele), Code in Schritt 3. Konzept 07, „Die günstigere
+(Weise Voraussicht als die günstigere, wenn Raffinesse sonst verfiele), dann Code. Konzept 07, „Die günstigere
 Sofortheilung je Heiler“.
 
 ### Geschwächte Heilung: „Heilung -“ (2852) nicht erkannt · N
@@ -71,21 +96,20 @@ Sofortheilung je Heiler“.
 Die Erkennungsmuster („HP recovery … reduced", „reducing HP recovery", „nullified") treffen den Wirktext von 2852
 („Healing effects received are reduced.") nicht; die Flächenheilung zählt die Träger in Windurst weiter mit ihrem
 ganzen Defizit, die Behebung greift im Fall ihres eigenen Befunds nicht. Ort: Erkennung in `HealReduction`. Nächster
-Schritt: Muster nach dem Konzept, Code in Schritt 3. Konzept 07, „Heilung, die nur geschwächt ankommt“.
+Schritt: Muster nach dem Konzept, dann Code. Konzept 07, „Heilung, die nur geschwächt ankommt“.
 
 ### Heilabbruch: fremde Heilung, die den Übertritt nicht bewirkt · N
 
 Mit einem fremden HoT auf dem Ziel bricht ein Einzelheilzauber auch ab, wenn die Regeneration das Ziel über die Schwelle
 hebt; es steht dann knapp darüber ohne das Polster der Heilung, gegen den Text der Option. Ort:
-`CancelCastUpdater.ShouldStopHealing`. Nächster Schritt: Bedingung „ohne die fremde Heilung noch Bedarf“, Code in
-Schritt 3. Konzept 07, „Einen Heilzauber abbrechen, den andere überflüssig gemacht haben“.
+`CancelCastUpdater.ShouldStopHealing`. Nächster Schritt: Bedingung „ohne die fremde Heilung noch Bedarf“, dann Code. Konzept 07, „Einen Heilzauber abbrechen, den andere überflüssig gemacht haben“.
 
 ### Burst-Rückhaltung der Tanks vor einem angekündigten Treffer · N
 
 Dunkelritter und Revolverklinge halten Dunkler Bote, Wackeres Herz und Reflexion im Burstfenster auch vor einem
 angekündigten Raidwide, der niemanden in Klasse 1 bringt; die Gruppe nimmt rund 10 % mehr magischen Schaden für einen
 Gewinn im Promillebereich, gegen seine Spielweise. Ort: `HoldAreaDefense`, Burstfenster der beiden Tanks. Nächster
-Schritt: Halten nur ohne angekündigten Treffer, Option für Schaden ab Werk aus, Code in Schritt 3. Konzept 08, „Was
+Schritt: Halten nur ohne angekündigten Treffer, Option für Schaden ab Werk aus, dann Code. Konzept 08, „Was
 die Sperren im Spiel bewirken“.
 
 ### Rückhaltung der Gegner-Debuffs: Deckung des anderen Tanks und der Schadensausteiler nicht gelesen · N
@@ -94,7 +118,7 @@ Trägt der andere Tank beim Tankbuster seine große Minderung, Schutzwall oder e
 Schadensausteiler seine eigene Deckung (Riddle of Earth, persönliche Barriere), geht Reflexion, Zermürben oder Stumpfsinn
 trotzdem an den Tankbuster, und der folgende Raidwide trifft jedes Mitglied ohne die 10 %.
 Ort: Rückhaltung der Gegner-Debuffs (`HoldReprisalForRaidwide`), Bedingung „gedeckt“.
-Nächster Schritt: Bedingung „gedeckt“ am Getroffenen lesen, auf der Ebene aller Rollen; Code in Schritt 3.
+Nächster Schritt: Bedingung „gedeckt“ am Getroffenen lesen, auf der Ebene aller Rollen; dann Code.
 Konzept 08, „Gegner-Debuffs am Tankbuster und am Raidwide“.
 
 ### Spielraum der Betäubung: ein betäubter Gegner zählt als nicht mehr betäubbar · N
@@ -103,7 +127,7 @@ Steht ein verlangsamtes Rudel oder ein Rudel unter The Blackest Night ganz in ei
 von Sanctus; der nächste Sanctus fällt in die laufende Betäubung, überschreibt sie und nimmt der Barriere den Strom.
 Ort: `SurveyStuns` (`headroom`), `ShouldHoldHolyWhilePackSlowed`, `ShouldHoldHolyForBarrier`, Barrierenregel des
 Dunkelritters.
-Nächster Schritt: Spielraum als „mindestens ein Gegner im Wirkbereich nicht immun“ messen; Code in Schritt 3.
+Nächster Schritt: Spielraum als „mindestens ein Gegner im Wirkbereich nicht immun“ messen; dann Code.
 Konzept 08, „Wozu die Aussetzbedingungen da sind“; Konzept 10, „Die Gegenrichtung: der Weißmagier hält Sanctus zurück“.
 
 ### Heilzielwahl: Anteil 0 schneidet die Restzeit ab · N
@@ -111,8 +135,7 @@ Konzept 08, „Wozu die Aussetzbedingungen da sind“; Konzept 10, „Die Gegenr
 Stehen zwei Mitglieder unter der Vorlaufzeit, entscheidet die Rolle statt der Restzeit: Ein Schadensausteiler mit
 0,3 s verliert gegen einen Tank mit 3,7 s und stirbt, obwohl der Tank Zeit für eine zweite Heilung hätte.
 Ort: Vorausschau in der Heilzielwahl (`GetForecastEffectiveHp`, `FindHealTarget`).
-Nächster Schritt: unter der Vorlaufzeit nach korrigierter Restzeit ordnen, wer vor jeder Landung fällt, ausnehmen; Code
-in Schritt 3.
+Nächster Schritt: unter der Vorlaufzeit nach korrigierter Restzeit ordnen, wer vor jeder Landung fällt, ausnehmen; dann Code.
 Konzept 08, „Der Verbraucher: vorausberechnete Gesundheit statt zweiter Mechanismus“.
 
 ### Heilung vor Minderung: Minderung ohne Bedingung, dass die Heilung nicht reicht · N
@@ -121,7 +144,7 @@ Minderungen fallen auch, wo die Heilung den Fall aufgehalten hätte, und fehlen 
 „Heilung vor Minderung“ ist nur unter The Blackest Night gesichert.
 Ort: Abwehrzweige (`DefenseSingleAbility`, `DefenseAreaAbility`) und die Minderungsregeln der Tanks.
 Nächster Schritt: am Code messen, welche Minderung gegen den laufenden Strom ohne diese Bedingung fällt; Bedingung über
-die Vorausschau; Code in Schritt 3.
+die Vorausschau; dann Code.
 Konzept 08, „Der Verbraucher: vorausberechnete Gesundheit statt zweiter Mechanismus“.
 
 ### Tankbuster eines Helfers: Debuffs auf dem Boss in der Rechnung · N
@@ -130,7 +153,7 @@ Wirkt ein unsichtbarer Helfer den Tankbuster, rechnet der Plan Reflexion, Zermü
 plant Reflexion als Glied; erreicht der Debuff den Helfer nicht, kommt der Treffer 10 % stärker an als gerechnet, und ein
 knappes Bündel reicht nicht.
 Ort: `TankbusterTable.PredictedShare`, Kandidaten des Plans.
-Nächster Schritt: am Code messen, auf welchem Gegner P die Debuffs liest; Debuffs nur am Wirkenden; Code in Schritt 3.
+Nächster Schritt: am Code messen, auf welchem Gegner P die Debuffs liest; Debuffs nur am Wirkenden; dann Code.
 Konzept 09, „Die Rechnung“.
 
 ### Doppelter Tankbuster: Hilfe nach der Zahl der Wirkungen statt nach dem Schutz · N
@@ -138,7 +161,7 @@ Konzept 09, „Die Rechnung“.
 Bei einem Tankbuster auf beide Tanks geht die Hilfe an den Tank mit einer großen Minderung statt an den mit zwei
 kleinen, die zusammen weniger schützen.
 Ort: `LeastProtected`.
-Nächster Schritt: Schutz rechnen wie im Plan; Code in Schritt 3.
+Nächster Schritt: Schutz rechnen wie im Plan; dann Code.
 Konzept 09, „Hilfe für das Ziel eines Tankbusters“.
 
 ### Urflackern: Unverwundbarkeit, die vor dem Zufügen endet, gilt als Deckung · N
@@ -146,7 +169,7 @@ Konzept 09, „Hilfe für das Ziel eines Tankbusters“.
 Läuft Holmgang zwischen Wirkbeginn und Zufügen des Tankbusters ab, gibt der Krieger Urflackern ab und steht ohne
 Urimpuls und ohne Untergrenze am Treffer.
 Ort: Zurückhaltung von Urflackern (`NeedsBloodwhettingHimself`).
-Nächster Schritt: Restzeit gegen Ende des Wirkens samt Wartezeit; Code in Schritt 3.
+Nächster Schritt: Restzeit gegen Ende des Wirkens samt Wartezeit; dann Code.
 Konzept 09, „Krieger: Urimpuls für sich oder Urflackern für andere“.
 
 ### Wiederbelebung: Tank zuerst nur bei zwei toten Tanks, auch in der leichten Gruppe · N
@@ -154,7 +177,7 @@ Konzept 09, „Krieger: Urimpuls für sich oder Urflackern für andere“.
 Im 4er-Dungeon und in der 4er-Prüfung wird nach dem Tod des einzigen Tanks zuerst der Heiler aufgehoben, während niemand
 den Gegner hält.
 Ort: `GetPriorityDeathTarget` (`deathTanks.Count > 1`).
-Nächster Schritt: Staffel nach lebendem Tank in der Gruppe des Toten; Code in Schritt 3.
+Nächster Schritt: Staffel nach lebendem Tank in der Gruppe des Toten; dann Code.
 Konzept 11, „Zielauswahl und `RaiseType`“.
 
 ### Wiederbelebung: laufendes Swiftcast oder Dualcast geht bei Rotmagier und Beschwörer an die Heilung · N
@@ -162,7 +185,7 @@ Konzept 11, „Zielauswahl und `RaiseType`“.
 Ist der Heiler tot, nimmt Vercure oder Physick den Swiftcast oder das Dualcast, das für die Wiederbelebung lief, und
 der Tote steht einen GCD bis eine Abklingzeit später.
 Ort: GCD-Heilung von `RDM_Reborn` und `SMN_Reborn`, `SwiftRaisePending`.
-Nächster Schritt: Sperre auf allen Wiederbelebern; Code in Schritt 3.
+Nächster Schritt: Sperre auf allen Wiederbelebern; dann Code.
 Konzept 11, „Zustand von Spontaneität“.
 
 ### Hartwirk-Modi: Text sagt „while Swiftcast is on cooldown" · N
@@ -170,22 +193,15 @@ Konzept 11, „Zustand von Spontaneität“.
 Mit „Raise with Swiftcast or Dualcast" aus wird bei bereitem Swiftcast hart gewirkt; der Text der vier Hartwirk-Modi
 sagt das nicht.
 Ort: Text von `HardCastRaiseType`.
-Nächster Schritt: Text ergänzen; Code in Schritt 3.
+Nächster Schritt: Text ergänzen; dann Code.
 Konzept 11, „`HardCastRaiseType`“.
-
-### BeirutaWHM: Thin Air wirkt Raise hart, gleich was der Hartwirk-Modus erlaubt · N
-
-Am Stand vom 26.10.2026 gab `BeirutaWHM` mit Thin Air das Ergebnis seines Raise-Zweigs in `GeneralGCD` zurück: Raise
-acht Sekunden hart, auch unter `NoHardCast` und in den Nur-Heiler-Modi mit lebendem zweitem Heiler; im Laufen gar kein
-GCD. Ort: `BeirutaWHM`, `GeneralGCD`. Nächster Schritt: in Schritt 3 am Code bestätigen, dann den Zweig entfernen wie in
-`WHM_Reborn`. Konzept 11, „`HardCastRaiseType`“.
 
 ### Searing Light mit zweitem Beschwörer: Solar läuft dem Buff davon · N
 
 Bei GCD unter 2,50 s und einem zweiten Beschwörer, der nicht im eigenen Solar-Fenster zündet, wartet der Buff je
 dritten Zyklus rund 95 s auf Solar; die Gruppe verliert ihn in dieser Zeit.
 Ort: Zündausdruck in `SMN_Reborn.AttackAbility`, `SearingLightOnCooldownAlone`, `SearingLightInAnyDemiAlone`.
-Nächster Schritt: Bedingung für jeden Beschwörer, Phasenbuch nur für die Wahl der Burstphase; Code in Schritt 3.
+Nächster Schritt: Bedingung für jeden Beschwörer, Phasenbuch nur für die Wahl der Burstphase; dann Code.
 Konzept 12, „Ein Beschwörer: Zündung vor der Burst-Beschwörung“.
 
 ### Flächenabwehr: „Skip area defence for casts that missed you“ nimmt Casts aus der Gruppenfrage · N
@@ -193,7 +209,7 @@ Konzept 12, „Ein Beschwörer: Zündung vor der Burst-Beschwörung“.
 Ein Cast, der ihn zuletzt verfehlte, öffnet seine Flächenabwehr nicht mehr, auch wenn er mindestens zwei andere
 Mitglieder trifft; ein Heiler hinter einem Frontalkegel legt für Tank und Nahkämpfer keine Gruppenminderung.
 Ort: `IsHostileCastingAOEForMyDefense`, `DataCenter.AreaCastReachedPlayer`.
-Nächster Schritt: Option nur auf den Zweig „erreicht den Spieler“; Code in Schritt 3.
+Nächster Schritt: Option nur auf den Zweig „erreicht den Spieler“; dann Code.
 Konzept 13, „Wen ein gelisteter Flächencast erreicht“.
 
 ### Blickmarker ohne gemessene Verzögerung: jeder Wirkende gilt als Auge · N
@@ -203,7 +219,7 @@ Gegner als Auge, unter mehreren der mit dem größten Trefferkreis. Wirkt ein gr
 bei „Look“ vom echten Auge weg, in Verhängnis oder Versteinerung.
 Ort: Blickwache, Zuordnung des Auges eines Markers.
 Nächster Schritt: ohne Messung nur ein Wirken zählen, dessen Blattdauer der Dauer aus dem Markerpfad gleicht, sonst kein
-Blick; Code in Schritt 3.
+Blick; dann Code.
 Konzept 03, „Blickangriffe: nicht in einen Blick drehen“.
 
 ### Markertreffer: Plan endet mit dem kürzesten Verzug · N
@@ -211,7 +227,7 @@ Konzept 03, „Blickangriffe: nicht in einen Blick drehen“.
 Kommt der Treffer nach einem Marker ohne Wirken später als der kürzeste gelernte Verzug – innerhalb der Toleranz oder
 nach einem Patch –, enden Plan und Erkennung vor ihm; eine geplante Unverwundbarkeit kommt nicht.
 Ort: `TankbusterMarkerWatch.LearnedHitOn`, Eintrag der Markertreffer.
-Nächster Schritt: zwei Zeiten je Eintrag, der kürzeste für die Abwehr, der längste für das Ende; Code in Schritt 3.
+Nächster Schritt: zwei Zeiten je Eintrag, der kürzeste für die Abwehr, der längste für das Ende; dann Code.
 Konzept 13, „Stufe 6: Senken der nur schützend gelesenen Speicher“; Konzept 09, „Ein Marker ohne Wirken“.
 
 ### Anzeige der gelernten Tabellen: Wirkender und Gebiet fehlen · N
@@ -219,7 +235,7 @@ Konzept 13, „Stufe 6: Senken der nur schützend gelesenen Speicher“; Konzept
 Die Reiter der Aktionsspeicher zeigen keinen Wirkenden und kein Gebiet, die Regel 10 und seine Prüffrage verlangen; er
 sieht nicht, welcher Gegner eine Aktion wirkt.
 Ort: Aktionsspeicher und Reiter der gelernten Tabellen.
-Nächster Schritt: Name des Wirkenden und Gebiet je Eintrag ablegen und zeigen; Code in Schritt 3.
+Nächster Schritt: Name des Wirkenden und Gebiet je Eintrag ablegen und zeigen; dann Code.
 Konzept 13, „Stufe 5: Anzeige (Regel 10)“.
 
 ### Krieger: Einzelheilung mit Abschütteln hebt Urinstinkt auf · N
@@ -227,14 +243,14 @@ Konzept 13, „Stufe 5: Anzeige (Regel 10)“.
 Stufensynchron auf Stufe 68 bis 81 kann die Einzelheilung Abschütteln drücken, während Urinstinkt liegt, und nimmt dem
 Krieger dessen Minderung und Heilung für 2 % Barriere.
 Ort: Einzelheilung des Kriegers, Abwägung der Aufhebung.
-Nächster Schritt: auch bei Urinstinkt warten; Code in Schritt 3.
+Nächster Schritt: auch bei Urinstinkt warten; dann Code.
 Konzept 09, „Abschütteln hebt Glieder auf (K1)“.
 
 ### Blutbad ohne Gegner in Reichweite · N
 
 Fällt Blutbad ohne Gegner in Reichweite, heilt es nichts, fehlt danach 90 s und beendet beim Samurai Meditate.
 Ort: Abwehr und Heilung der Nahkämpfer ohne Gegner in Reichweite.
-Nächster Schritt: Blutbad nur, wo in seinen 20 s getroffen wird; Code in Schritt 3.
+Nächster Schritt: Blutbad nur, wo in seinen 20 s getroffen wird; dann Code.
 Konzept 02, „Bloodbath nur, wo getroffen wird“.
 
 ### Aktionsmatrix: gehaltene Kanäle ohne Sperre, Phantom Flurry fehlt · N
@@ -242,7 +258,7 @@ Konzept 02, „Bloodbath nur, wo getroffen wird“.
 Die erzeugte Matrix führt Flamethrower, Apokalypsis und Chelonian Gate ohne die Sperre, die sie hält, und Phantom Flurry
 nicht als Kanal; wer sie liest, erhält für vier Kanäle eine falsche Sperre.
 Ort: Generator der Aktionsmatrix.
-Nächster Schritt: allgemeine Kanalhaltung als Sperre führen, die Formel von Phantom Flurry erkennen; in Schritt 3.
+Nächster Schritt: allgemeine Kanalhaltung als Sperre führen, die Formel von Phantom Flurry erkennen.
 Konzept 14, „Was die Matrix enthält“.
 
 ### Negativliste der Tankbuster-Marker: ein später Tankbuster bleibt gelistet · N
@@ -251,7 +267,7 @@ Ein Tankbuster, dessen Treffer stets später als fünf Sekunden plus ein GCD nac
 läuft, solange der Marker steht, wird widerlegt und bleibt es; der Markierte verliert bei jedem Auftreten im Gebiet die
 Abwehr, die nur am Marker hängt.
 Ort: `TankbusterMarkerWatch`.
-Nächster Schritt: Loop zur Konstruktion im Konzept, Code in Schritt 3.
+Nächster Schritt: Loop zur Konstruktion im Konzept, dann Code.
 Konzept 09, „Tankbuster-Marker: Erkennung und Negativliste“.
 
 ### Schildansturm: die Einengung der Sprungziele übergeht Entscheidung B · N
@@ -259,7 +275,7 @@ Konzept 09, „Tankbuster-Marker: Erkennung und Negativliste“.
 Mit seiner Einstellung 0 y engt die Einengung der Sprungziele den Schildansturm auf das berührte Ziel ein, statt unter
 den Gegnern bis 3 y die Mitte der Gruppe zu wählen; am Rand des Rudels trifft er weniger Gegner.
 Ort: Einengung der Sprungziele (`ActionTargetInfo`), Schildansturm des Beastmasters.
-Nächster Schritt: Code in Schritt 3.
+Nächster Schritt: Code.
 Konzept 03, „Abstand für Sprungangriffe“; Konzept 01, W5.
 
 ### Reinigung: Verzögerung endet erst einen GCD vor Ablauf · N
@@ -267,7 +283,7 @@ Konzept 03, „Abstand für Sprungangriffe“; Konzept 01, W5.
 Mit „Dispel delay range“ über 0 hört die Reinigung eines gefährlichen Zustands erst bei einem GCD Rest zu warten auf;
 liegt der nächste freie GCD so weit weg, landet Esuna zu spät, und Verhängnis tötet.
 Ort: Verzögerung der Reinigung.
-Nächster Schritt: Loop zur Konstruktion im Konzept, Code in Schritt 3.
+Nächster Schritt: Loop zur Konstruktion im Konzept, dann Code.
 Konzept 18, „Tarnung: Zufallsverzögerungen“.
 
 ### Crucible: Sticky Tongue zieht das Ziel aus deiner Reichweite · N
@@ -275,7 +291,7 @@ Konzept 18, „Tarnung: Zufallsverzögerungen“.
 Das Entfesseln der Karpfenkröte zieht sein Ziel zum Begleiter; steht der fern, verlierst du dein Ziel aus der
 Reichweite, und das Heranholen kostet danach Provozieren und die Deckung.
 Ort: Schutz nach Lage des Beastmaster im Crucible (K9, Regel 6) und die Wahl des Entfesselns.
-Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
 Konzept 21, „K9 – Feindseligkeit: wer die Treffer nimmt und wo gekämpft wird“.
 
 ### Crucible: Ankunftsschätzung kürzt das Fenster des Heranholens · N
@@ -284,7 +300,7 @@ Die Ankunft des herangeholten Gegners wird mit deiner Laufgeschwindigkeit gesch�
 du danach hältst, wird zu kurz bemessen, und RSR holt heran, obwohl deine LP den Verlust mit weiteren Angreifern nicht
 tragen.
 Ort: Heranholen des Beastmaster im Crucible (K9, Regeln 0 und 4).
-Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
 Konzept 21, „K9 – Feindseligkeit: wer die Treffer nimmt und wo gekämpft wird“.
 
 ### Crucible: ungelernter Endkampf zählt so schwer wie der schwerste gemessene · N
@@ -293,7 +309,7 @@ Im ersten Lauf eines Bretts rechnen Laden und Weg den Endkampf und die Elite so 
 gemessenen Kampf; auf Brett 1 kostete der Endkampf das Doppelte. Der Laden empfiehlt dann rund die Hälfte der nötigen
 Heilung, und der Weg nennt einen Abzweig ohne Rast sicher, der es nicht ist.
 Ort: Obergrenze der Heilgegenstände im Laden, Rauchbombenbedarf, Vorausrechnung des Wegs (K10).
-Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
 Konzept 21, „K10 – Zwischen den Kämpfen (Campsite, Laden, Weg, Rauchbombe)“.
 
 ### Crucible: Nachsteuerung der Hornwahl rechnet den Schwächentreffer des Auto-Angriffs heraus · N
@@ -301,7 +317,7 @@ Konzept 21, „K10 – Zwischen den Kämpfen (Campsite, Laden, Weg, Rauchbombe)�
 Ein Begleiter, der die Schwäche des Gegners mit seinem Auto-Angriff trifft, bekommt in der Nachsteuerung einen Faktor
 unter 1, auch wo die Schätzung stimmt; die Hornwahl setzt ihn seltener, obwohl er die Schwäche trifft.
 Ort: Nachsteuern der Hornwahl (K16) mit dem Zuschlag aus K1.
-Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
 Konzept 21, „K16 – Hornwahl lernt aus dem Kampf“.
 
 ### Crucible: Heilung am Ende gegen einen erhaltenen Gegenstandsbonus nach der gelernten Steigung · N
@@ -310,7 +326,7 @@ Bei erhaltenem Gegenstandsbonus bleibt ein Heiltrank am Ende des Endkampfs liege
 gemessenen Steigung den Bonus übersteigen (Brett 2: eine Heilung der halben LP rund 1.020 gegen 750); je Lauf
 mehrere hundert Punkte verschenkt, die Sicherheit ist nicht berührt.
 Ort: Heilung, die kein Kampf mehr braucht, und Auffüllen im Endkampf (K15, „Gegen einen erhaltenen Gegenstandsbonus“).
-Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
 Konzept 21, „K15 – Punkte der Bewertung“.
 
 ### Crucible: Unversehrte Bestien setzt Sparsamkeit ohne Ankunftswahrscheinlichkeit ein · N
@@ -319,7 +335,7 @@ Bei stehender Sparsamkeit geht im letzten GCD ein Trank an den Begleiter; kommt 
 Punkte verloren und Unversehrte Bestien nicht erreicht. Im selben Fenster kam die Heilung des Spielers in zwei von
 drei Läufen zu spät.
 Ort: Heilung des Begleiters am Ende des Endkampfs (K15, „Unversehrte Bestien“).
-Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
 Konzept 21, „K15 – Punkte der Bewertung“.
 
 ### Crucible: Augentropfen gegen Blind kosten Sparsamkeit ohne Sicherheitsgewinn · N
@@ -327,7 +343,7 @@ Konzept 21, „K15 – Punkte der Bewertung“.
 Ein Blind auf dem Spieler lässt die Augentropfen als unmittelbare Gefahr gehen und kostet Sparsamkeit (750), bei
 zehn gehaltenen Gegenständen auch Sammelleidenschaft, obwohl Blind nur die Trefferquote senkt.
 Ort: Gegenstandsschritt, unmittelbare Gefahr (K15, „Kein Gegenstand“).
-Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
 Konzept 21, „K15 – Punkte der Bewertung“.
 
 ### Crucible: Horn der Rückkehr verwirkt Sparsamkeit ohne Abwägung · N
@@ -335,7 +351,7 @@ Konzept 21, „K15 – Punkte der Bewertung“.
 Fällt ein Schadensbegleiter, während Sparsamkeit steht und der Weg getragen ist, belebt RSR ihn mit dem Horn und
 verliert 750 Punkte, ohne dass die Sicherheit steigt.
 Ort: Nutzung des Horns außerhalb eines Kampfs (Horn der Rückkehr, Regel 1).
-Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
 Konzept 21, „Horn der Rückkehr“.
 
 ### Crucible: Reserve des Unterbrechers mit Brett-Maximum und erst nach dem ersten Zauber · N
@@ -344,7 +360,7 @@ Im ersten Lauf eines Bretts hält RSR den einzigen Seelen-Begleiter nicht zurüc
 Administrators, und Confound verwirrt dich 12 s. Danach hält das Maß des ganzen Bretts ihn auch in leichten Kämpfen
 vom Horn.
 Ort: Reserve, Stufe 3 (K11).
-Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
 Konzept 21, „K11 – Begleiter über das Brett planen“.
 
 ### Crucible: Flächen auf Abaddon ohne Grenze seiner LP · N
@@ -352,7 +368,7 @@ Konzept 21, „K11 – Begleiter über das Brett planen“.
 Sinken die LP des abaddon piece unter einen deiner Flächentreffer, tötet eine Fläche ihn vor dem letzten Morpho; der
 Tod jedes weiteren Morpho verwirrt dich.
 Ort: Zielwahl im Drachen-Kampf, Brett 5 (K12, Morpho und Abaddon).
-Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
 Konzept 21, „K12 – Tötungsregeln der Bretter“.
 
 ### Crucible: Guerrilla Tactics des Feiglingsmessers nicht gewogen · N
@@ -360,7 +376,7 @@ Konzept 21, „K12 – Tötungsregeln der Bretter“.
 Nach einer Flucht gibt das Feiglingsmesser +18 % Schaden und +4 % Ausweichen; die Skala wiegt beides mit 0 und kann
 das Messer verkaufen oder tauschen.
 Ort: Skala für Ausrüstung, Stufe 2.
-Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
 Konzept 21, „Wirkungen außerhalb der Skala“.
 
 ### Crucible: getragener Blink unterschätzt sein eigenes Teil · N
@@ -368,7 +384,7 @@ Konzept 21, „Wirkungen außerhalb der Skala“.
 Treffer, die ein getragener Blink aufhob, fehlen in der Trefferfolge; Verkauf und Tausch wiegen Trugweste und
 Windschild zu niedrig, und nach einem Tausch landen die zuvor aufgehobenen Treffer.
 Ort: Bewertung der Status bei Treffer und Block.
-Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
 Konzept 21, „Wirkungen außerhalb der Skala“.
 
 ### Crucible: Wurf für den fallenden Begleiter unter Gegenstandsbonus anders gewogen als sein Trank · N
@@ -376,20 +392,20 @@ Konzept 21, „Wirkungen außerhalb der Skala“.
 Unter einem Gegenstandsbonus geht ein Trank für einen Begleiter, der vor dem nächsten Webfenster fiele, ein
 Schadensgegenstand, der ihn retten würde, nicht; der Begleiter fällt, und der Lauf verliert Keine Verluste und
 Unversehrte Bestien. Ort: Der Begleiter vor dem Wert, Grenzen (K8, Regel 13). Nächster Schritt: Konstruktion im Konzept
-prüfen, Code in Schritt 3. Konzept 21, „K8: Gegenstände des Bretts“.
+prüfen, dann Code. Konzept 21, „K8: Gegenstände des Bretts“.
 
 ### Crucible: Trankmarke des Begleiters ohne zusammenfallende Treffer mehrerer Angreifer · N
 
 Halten ihn mehrere Gegner, deren Schlagabstand länger ist als der Vorlauf, und liegen seine LP zwischen Rate mal GCD und
 der Summe ihrer Einzeltreffer, bekommt er keinen Trank und fällt, wenn die Treffer zusammenfallen. Ort: K8, Regel 7,
-Warum der Verlust je Sekunde. Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3. Konzept 21,
+Warum der Verlust je Sekunde. Nächster Schritt: Konstruktion im Konzept prüfen, dann Code. Konzept 21,
 „K8: Gegenstände des Bretts“.
 
 ### Crucible: Endfenster für Heilung, Schaden und Stärkung zählt je Art getrennt · N
 
 Hält er im Endkampf Heil-, Schadens- und Stärkungsgegenstände, beginnen ihre Fenster je nach eigener Zahl und teilen
 dieselben GCDs; was in der Reihenfolge hinten steht, verfällt am Ende. Ort: Über das Brett, Heilung, die keiner mehr
-braucht (K8, Regeln 1 und 13). Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3. Konzept 21,
+braucht (K8, Regeln 1 und 13). Nächster Schritt: Konstruktion im Konzept prüfen, dann Code. Konzept 21,
 „K8: Gegenstände des Bretts“.
 
 ### Crucible: Score angeboten nach der Chance statt nur gemessen ungefährdet · N
@@ -398,7 +414,7 @@ Steht auf einem Brett kein Begleiter am Cap, bietet RSR Score schon an, wenn ein
 Hälfte der gezählten Läufe getragen hätte; bis knapp die Hälfte der Läufe in dieser Größe endet mit Sturz oder
 Niederlage, obwohl seine Vorgabe dafür „absolut sicher“ verlangt.
 Ort: Angebot von Score.
-Nächster Schritt: Code in Schritt 3.
+Nächster Schritt: Code.
 Konzept 21, „Angebotene Ziele (A821)“.
 
 ### Crucible: Level nach dem Höchstrang übernimmt die Chance von Score · N
@@ -406,7 +422,7 @@ Konzept 21, „Angebotene Ziele (A821)“.
 Stehen alle Begleiter auf 25 und bleibt das Ziel auf „Level“, spielt RSR einen Kader mit bis knapp 50 % Sturz- oder
 Verlustrisiko; seine Vorgabe nach dem Höchstrang schließt große Gefahr durch gefallene Begleiter aus.
 Ort: Größe unter Level ohne Begleiter unter Rang 25.
-Nächster Schritt: Code in Schritt 3.
+Nächster Schritt: Code.
 Konzept 21, „Leveln“.
 
 ### Masked Carnivale: Immunitätssperre sperrt Spucksardine gegen stichimmune Gegner · N
@@ -415,7 +431,7 @@ Mit der Immunitätssperre (ab Werk an) unterbricht RSR Golden Tongue der Schleim
 nicht, weil Spucksardine ein Stichangriff ist und diese Gegner gegen Stich immun sind; ihr Schaden steigt, obwohl der
 Satz der Stufe Spucksardine ins Set schreibt.
 Ort: Immunitätssperre im Masked Carnivale.
-Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
 Konzept 22, „Schwäche und Immunität der Stufe“.
 
 ### Masked Carnivale: Ersatz für ein Beispiel nur nach Element und Abklinggruppe · N
@@ -423,7 +439,7 @@ Konzept 22, „Schwäche und Immunität der Stufe“.
 Stufe 32: „Apply“ deckt den nötigen physischen Sofort-Füllzauber mit einem magischen oder einem mit Wirkzeit; beim
 Kreisen um Goldor fällt kein Schaden. Stufe 12: Ein gelernter Stun, der nicht Faze ist, gilt als fehlend.
 Ort: Deckung eines Punkts im Satz der Stufe.
-Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
 Konzept 22, „Satz je Stufe aus den Stufenführern“.
 
 ### Masked Carnivale: „Apply“ kann das Grundset ersetzen · N
@@ -431,7 +447,7 @@ Konzept 22, „Satz je Stufe aus den Stufenführern“.
 Bei vollem Set ersetzt „Apply“ von hinten jeden Zauber, den die Stufe nicht nennt, auch Heilung, Äther-Mimikry oder
 Spucksardine; auf Stufe 30 fehlte dann gegen Siegfried die Heilung.
 Ort: Schreiben des Satzes.
-Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
 Konzept 22, „Satz je Stufe aus den Stufenführern“.
 
 ### Tiefe Gewölbe: Elder-Magicite fehlt in der Rettung · N
@@ -439,7 +455,7 @@ Konzept 22, „Satz je Stufe aus den Stufenführern“.
 Allein in der Himmelssäule ab Stockwerk 31, nur Elder-Magicite im Bestand: Fällt der Spieler gegen Normalgegner in die
 kritische Klasse, setzt RSR keinen Stein, und er stirbt, obwohl Elder ihn mit 10 s Unverwundbarkeit gerettet hätte.
 Ort: Rettung mit den Steinen des Gewölbes.
-Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
 Konzept 23, „Tiefe Gewölbe: Magicite, Demiklone und Weihrauch“.
 
 ### Startwerte über Teildateien: unter Windows ungeprüft · N
@@ -447,7 +463,7 @@ Konzept 23, „Tiefe Gewölbe: Magicite, Demiklone und Weihrauch“.
 Liest ein statischer Startwert über eine Teildatei hinweg und ist nur die Reihenfolge unter Windows falsch, sind Gate
 und CI grün, und bei ihm fällt nach dem Laden die Klasse aus, bei `DataCenter` oder `StatusHelper` RSR als Ganzes.
 Ort: Sperre CS8600 bis CS8604 nur unter Linux; Syntaxmessung der Startwerte einmalig.
-Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3. Konzept 24,
+Nächster Schritt: Konstruktion im Konzept prüfen, dann Code. Konzept 24,
 „Prüfungen der Struktur und Messung im Kampf“.
 
 ### refscan: läuft nur beim Upstream-Sync · N
@@ -455,7 +471,7 @@ Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3. Konzept 2
 Eine neue Fassung von ECommons, RebornMaterial oder Dalamud.NET.Sdk über das Prüfskript der Abhängigkeiten, oder eine
 neue Dalamud-Verteilung, erreicht ihn ohne `refscan`; ein fehlender Member wirft erst im Spiel, auf dem Pfad, der ihn
 ruft. Ort: `.github/tools/refscan`, Pre-Push-Gate, Skill `upstream-sync`.
-Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3. Konzept 24,
+Nächster Schritt: Konstruktion im Konzept prüfen, dann Code. Konzept 24,
 „Referenzen fertig gebauter Bibliotheken gegen Dalamud“.
 
 ### PvP: Guard unter Hardened Scales und Schutz-Limit-Break an der Guard-Schwelle · N
@@ -464,7 +480,7 @@ Eine Viper unter Hardened Scales nimmt an der Guard-Schwelle 50 % statt 1 % des 
 wird; ein Schutz-Limit-Break geht schon an der Guard-Schwelle, nicht erst bei drohendem Tod, und verbraucht die Leiste
 für einen Treffer, den Guard abfinge.
 Ort: `GuardWastedStatuses`, Limit-Break-Pfad in PvP.
-Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
 Konzept 25, „PvP: Gemeinsame Aktionen“.
 
 ### PvP: Undead Redemption gilt als Unverwundbarkeit · N
@@ -472,7 +488,7 @@ Konzept 25, „PvP: Gemeinsame Aktionen“.
 RSR lässt einen gegnerischen Dunkelritter unter Undead Redemption 10 s lang aus, während er sich mit jeder
 Waffenfertigkeit heilt; der sichere Kill nach Ablauf geht verloren.
 Ort: Zielwahl in PvP, „Ignore invincibility in PvP“.
-Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
 Konzept 25, „PvP: Wechselwirkungen und Synergien“.
 
 ### PvP: Purify löst Bind nicht, obwohl Bind jede Bewegungsaktion sperrt · N
@@ -480,7 +496,7 @@ Konzept 25, „PvP: Wechselwirkungen und Synergien“.
 Ein gebundener Spieler in einer gegnerischen Fläche kommt weder zu Fuß noch mit seiner Fluchtaktion heraus, und RSR
 löst Bind nicht, obwohl das MP reicht.
 Ort: Purify in `TryPvPEmergency`.
-Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
 Konzept 25, „PvP: Gemeinsame Aktionen“.
 
 ### PvP: Full Swing stößt das Ziel 30 Yalm weg · N
@@ -488,7 +504,7 @@ Konzept 25, „PvP: Gemeinsame Aktionen“.
 Der Tank entfernt Guard und stößt das Ziel im selben Zug aus der Reichweite seiner Nahkämpfer; die 4 s ohne Guard nutzt
 kaum jemand.
 Ort: Tank-Rotationen in PvP, Full Swing.
-Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
 Konzept 25, „PvP: Wechselwirkungen und Synergien“.
 
 ### Bewegungssperre: Gefahr, die weder BossMod noch RSR am eigenen Ort erkennt · N
@@ -515,22 +531,12 @@ Buff nur, wo das keinen Einsatz kostet“.
 
 ### Release-Text seit 7.5.8.25+wsh1 nicht fortgeschrieben · N
 
-`docs/fork-changes-since-last-release.md` nennt nur die Änderungen aus Schritt 3 zu den Konzepten 08, 10, 18 und
-23 (A1196, A1197); die Verhaltensänderungen der übrigen Gruppen von Schritt 3 (A1186 bis A1195) und der Arbeit davor
-fehlen. Im Kampf ändert
-das nichts, aber das nächste Release beschriebe sein Verhalten unvollständig.
+`docs/fork-changes-since-last-release.md` nennt aus dem Abgleich von Code und Konzepten nur die Änderungen zu den
+Konzepten 08, 10, 18 und 23 (A1196, A1197) und die aus A1198 und A1199; die Verhaltensänderungen aus A1186 bis A1195 und
+der Arbeit davor fehlen. Im Kampf ändert das nichts, aber das nächste Release beschriebe sein Verhalten unvollständig.
 Ort: `docs/fork-changes-since-last-release.md`.
 Nächster Schritt: je Commit seit 31edb33e4 die Wirkung im Kampf erheben und eintragen; vor dem nächsten Release.
 Konzept 20, „Aktualität der Dokumente“.
-
-### Living Dead: Vorbedingung 1b (Heilkapazität für Walking Dead) ohne Messung · N
-
-Mit `WithholdHealingForLivingDead` an hält RSR die Heilung des Dunkelritters unter Living Dead zurück; kann die Gruppe
-die Heilmenge für Walking Dead nicht aufbringen, stirbt er am Ende von Walking Dead, statt in Living Dead geheilt zu
-werden, sofern die Vorbedingung 1b nirgends gelesen wird.
-Ort: Living-Dead-Rückhaltung (`StatusHelper.InDeathTriggerWindow`, `ObjectHelper.IsHeldForDeathTrigger`).
-Nächster Schritt: In Schritt 3 am Code bestimmen, ob Fall 1b gelesen wird; fehlt er, Konstruktion und Preis im Konzept.
-Konzept 09, „Die Living-Dead-Rückhaltung“.
 
 ### Sperrstatus ohne Ende: Plan und Rotation lesen ihn verschieden · N
 
@@ -562,11 +568,12 @@ eine Entscheidung beim Arbeiten ändert, welche nicht); danach, was er dazu auft
 ### Limit Break bei Shinryu (Unreal) wird nicht ausgeführt · N
 
 Sein Auftrag vom 16.12.2026, mit „danach“: „herausfinden, warum der limitbreak bei unreal shinryu immer noch nicht
-funktioniert. was ihn daran hindert, ausgeführt zu werden.“ Lage (seine Angabe): Beschwörer auf dem Rücken von
-Shinryu, der Limit Break soll auf Shinryu in der Mitte gehen und ihn samt beiden Flügeln treffen. Im Kampf: Der
-Limit Break fällt nicht, die Phase dauert länger oder scheitert. Material: seine Uploads vom 16.12.2026
-(ACT-Mitschnitte, `DefenseTrace.log`, Plugin-Konfigurationen). Nächster Schritt: Ursache am Mitschnitt und an der Spur
-belegen, erst dann Konzept 03 („Limit Break allein“), dann Code.
+funktioniert. was ihn daran hindert, ausgeführt zu werden.“ Lage (seine Angabe): Beschwörer auf dem Rücken von Shinryu,
+der Limit Break soll auf Shinryu in der Mitte gehen und ihn samt beiden Flügeln treffen. Im Kampf: Der Limit Break fällt
+nicht, die Phase dauert länger oder scheitert. Material: seine Uploads vom 16.12.2026 (ACT-Mitschnitte,
+`DefenseTrace.log`, Plugin-Konfigurationen), dazu die aktuelle Spiel-exe (Upload vom 19.12.2026, nur zur
+Disassemblierung von Spielfunktionen, außerhalb des Repositorys). Nächster Schritt: Ursache am Mitschnitt und an der
+Spur belegen, erst dann Konzept 03 („Limit Break allein“), dann Code.
 
 ### Überflüssige Heilungen: Schwelle, Umfang, Mana und oGCD-Vorrat · N
 
@@ -616,26 +623,25 @@ Konzept 10.
 
 ### Bewegung in die Seite: Höchstweg, Kampf ohne BossMod-Modul, Fehlschläge ohne Bezug zum Schritt · N
 
-Seine Vorgabe ist die minimale Bewegung an der Kante („zittern“). Nach Konzept 02 öffnet das Fenster aus jeder
-Stellung, auch von vorn (bei 5 y Abstand bis 11,8 y Weg um das Ziel), verlangt kein BossMod-Modul des Kampfes, und die
-Selbstkontrolle zählt auch Treffer und Verfehlen, die der Schritt nicht verursacht. Im Kampf: Er läuft für 60 Potenz
-um den halben Gegner; ohne Modul kann der Schritt in eine Fläche führen, erst der Treffer stellt ab; ein Marker auf
-ihm stellt die Bewegung für den ganzen Boss ab. Nächste Schritte: (1) in Schritt 3 am Code messen, was das Fenster
-begrenzt und was als „dreht sich mit“ gilt; (2) im Loop: Höchstweg aus Kantenpuffer und Abstand, Voraussetzung „Modul
-des Kampfes aktiv“ (am BossMod-Quelltext belegen, was die Karte ohne Modul führt), Fehlschlag nur bei Treffern, die
-die alte Stellung nicht genommen hätte, Vorlaufzeit von einem Meldetakt, Spurzeile für die Stellung nach dem Fenster
-(tragende Annahme T2); ein Messweg für P4 (seine Eingabe überstimmt BossMods Bewegung). Konzept 02, „Anforderungen“
-P1, P4 und P6, „Tragende Annahmen“.
+Seine Vorgabe ist die minimale Bewegung an der Kante („zittern“). Nach Konzept 02 öffnet das Fenster aus jeder Stellung,
+auch von vorn (bei 5 y Abstand bis 11,8 y Weg um das Ziel), verlangt kein BossMod-Modul des Kampfes, und die
+Selbstkontrolle zählt auch Treffer und Verfehlen, die der Schritt nicht verursacht. Im Kampf: Er läuft für 60 Potenz um
+den halben Gegner; ohne Modul kann der Schritt in eine Fläche führen, erst der Treffer stellt ab; ein Marker auf ihm
+stellt die Bewegung für den ganzen Boss ab. Nächster Schritt im Loop: Höchstweg aus Kantenpuffer und Abstand,
+Voraussetzung „Modul des Kampfes aktiv“ (am BossMod-Quelltext belegen, was die Karte ohne Modul führt), Fehlschlag nur
+bei Treffern, die die alte Stellung nicht genommen hätte, Vorlaufzeit von einem Meldetakt, Spurzeile für die Stellung
+nach dem Fenster (tragende Annahme T2); ein Messweg für P4 (seine Eingabe überstimmt BossMods Bewegung). Konzept 02,
+„Anforderungen“ P1, P4 und P6, „Tragende Annahmen“.
 
 ### Revolverklinge: Feindseligkeit unter Stufe 72 und am einzelnen Gegner · N
 
-Unter Stufe 72 zählt die Rotation die Gegner nicht: Burst Strike, Sonic Break und die Gnashing-Fang-Kette stehen vor
-der Flächen-Combo. Im Kampf: In stufensynchronen Dungeons bis Stufe 71 gehen unter No Mercy die meisten GCDs auf einen
+Unter Stufe 72 zählt die Rotation die Gegner nicht: Burst Strike, Sonic Break und die Gnashing-Fang-Kette stehen vor der
+Flächen-Combo. Im Kampf: In stufensynchronen Dungeons bis Stufe 71 gehen unter No Mercy die meisten GCDs auf einen
 Gegner, die übrigen laufen zu Heiler und Schadensausteilern – sein Hinweis vom 31.10.2026 besteht dort fort. Der Teil
-„bei einzelnen Gegnern“ des Hinweises hat keine belegte Ursache. Nächste Schritte: (1) Loop für Stufe 30 bis 71:
-Gegner zählen und ab drei die Kette nicht beginnen, gegen den Preis (Stufe 60–69: 1500 gegen 1170 Potenz bei drei
-Gegnern; 70–71: 2280); (2) in Schritt 3 am Code prüfen, ob Royal Guard in jeder Lage gehalten wird (nach Tod, nach
-Stufensynchronisation, neben einem zweiten Tank). Konzept 01, „GNB“, „Feindseligkeit im Pull: Patronen in der Fläche“.
+„bei einzelnen Gegnern“ des Hinweises hat keine belegte Ursache. Royal Guard hält RSR in jeder Lage eines Dungeons; sie
+erklärt den Teil nicht. Nächster Schritt: Loop für Stufe 30 bis 71: Gegner zählen und ab drei die Kette nicht beginnen,
+gegen den Preis (Stufe 60–69: 1500 gegen 1170 Potenz bei drei Gegnern; 70–71: 2280). Konzept 01, „GNB“, „Feindseligkeit
+im Pull: Patronen in der Fläche“.
 
 ### Tanks: Flächen-Combo ab zwei Gegnern · N
 
@@ -647,14 +653,6 @@ Mitschnitt gegen ihren Preis messen (Treffer eines Nebengegners auf einen Damage
 Krieger zwischen Stufe 72 und 79 den sicher kritischen Direkttreffer von Chaotic Cyclone in die Lohn-Schwelle rechnen.
 Konzept 02, „Identisch in allen vier“ (Tanks), Punkt 3, und „Ausgaben in der Fläche erst, wo sie mindestens so viel
 bringen“.
-
-### Nahkämpfer: Wahl nach Stellung gegen Verstärkung der anderen Aktion · N
-
-Konzept 02 legt fest, dass eine Verstärkung der anderen Aktion der Stellung vorgeht, wo sie mindestens den
-Positionsbonus bringt (Schnitter Enhanced Gibbet/Gallows, Viper-Gift). Ob die Rotationen das halten, ist nicht
-dokumentiert. Im Kampf: Ein Schnitter, der an einer Seite stehen bleibt, wirkte sonst immer dieselbe unverstärkte
-Aktion, 560 statt im Mittel 590 je Reaver-GCD; bei der Viper 400 statt 440. Nächster Schritt: in Schritt 3 am Code
-prüfen, bei Abweichung beheben. Konzept 02, „Positionals: wo stehen, wer bewegt, wann True North“, Grundlagen.
 
 ### Weiser: „Use GCDs to heal“ ab Werk aus · N
 
@@ -679,7 +677,7 @@ Legen; die Mondflöte nimmt das erste lohnende Fenster statt des besten; der Ran
 Schallwelle schlagen, ist nicht festgelegt; ein kritischer Direkttreffer lehrt „untot“. Im Kampf: der Tank ohne
 Drachenkraft vor dem Tankbuster, ein Gegner aus dem Rudel gestoßen, Schaden über Zeit ohne den Zuschlag des Fensters,
 Heiligenstrahl mit 100 statt 210; Quasar (gleiche Abklingzeit wie Gewissenstritt, 300, ohne Bewegung) bleibt
-ungenutzt; das Fenster der Mondflöte zählt Pitsche, patsche unter Regen mit 500 statt 1000. Nächster Schritt: je Lage Loop mit Rechnung aus den Wirktexten, in Schritt 3 gegen
+ungenutzt; das Fenster der Mondflöte zählt Pitsche, patsche unter Regen mit 500 statt 1000. Nächster Schritt: je Lage Loop mit Rechnung aus den Wirktexten, gegen
 den Code. Konzept 01, Blaumagier.
 
 ### Konzept 01: kein Messweg für das Blaumagier-Set und Deployment Tactics · N
@@ -700,14 +698,6 @@ eine gesperrte Aktion in einem Kampf mit Paralyse. Nächster Schritt: den Anteil
 seinen Mitschnitten messen und gegen den Wert eines Heilgegenstands auf der Skala wiegen. Konzept 21, K8, *Wann, einer
 zur Zeit, in dieser Reihenfolge*, Regel 8.
 
-### Beastmaster: Brechende Welle ohne Stärkung · N
-
-Brechende Welle ohne Stärkung zum Entfernen ersetzt in Nahkampfreichweite einen Kombo-GCD und kostet dort rund 70
-Potenz je Einsatz; sie gehört nur dorthin, wo kein Glied der Axtkombo das Ziel erreicht. Ob die zweite Zeile hinter der
-Axtkombo (Upstream 2fe925f41) nur dort greift, ist unbelegt. Nächster Schritt: in Schritt 3 am Code klären; greift sie
-auch in Reichweite, nur außerhalb der Kombo-Reichweite zulassen. Konzept 01, Beastmaster, „Bestienkönnen nach Borgen“,
-*Brechende Welle*.
-
 ### Beastmaster: offene Lagen beim Anfreunden und bei der Hornbelegung · N
 
 Konzept 01 nennt offene Lagen: Der Einbruch des Gebiets zählt Kills fremder Spieler und macht A2 dann zu „sofort
@@ -716,7 +706,7 @@ kosten je Kill einen GCD; B5 zählt jede Fläche wie ein gesammeltes Rudel; der 
 B5 das Horn freimacht; eine Gefahr auf Stufe 50 gilt im Gebiet für immer; Lingering Vantage (60 s) verfällt im langen
 Einsatz; die Aufzeichnung des Bestienbuchs wächst ohne Grenze. Im Kampf: Markierung bei vollen LP, weniger Pakte,
 Schadensbegleiter fehlen, 500 weniger je Scheidendem Schlag. Nächster Schritt: je Lage Loop mit Rechnung und Modell,
-in Schritt 3 gegen den Code. Konzept 01, Beastmaster.
+gegen den Code. Konzept 01, Beastmaster.
 
 ### Beastmaster: Heilung und Schutz hinter Schadens- und Rufregeln · N
 
@@ -725,7 +715,7 @@ der Gefahr; der Ruf ohne Begleiter geht vor Beastskin, Gezieferpanzer, Seelensch
 „ohne Heiler“ ist mehrdeutig; bei gleichem Wert entscheidet zwischen heilendem und schützendem Begleiter die
 Reihenfolge; Albtraum aus der Dressur und ein einzelner starker Angreifer zählen nicht für das Aufhalten. Im Kampf:
 Heilung bis rund 40 s später, ein Rückstoß oder eine Wirkzeit des Gegners ein Fenster zu spät, eine Barriere ohne
-Treffer verbraucht. Nächster Schritt: je Lage Loop mit Rechnung, Albtraum an einer Quelle belegen; in Schritt 3 gegen
+Treffer verbraucht. Nächster Schritt: je Lage Loop mit Rechnung, Albtraum an einer Quelle belegen; gegen
 den Code. Konzept 01, Beastmaster.
 
 ### Beastmaster: Schaden in den Regeln der Hörner und des Abschlusses · N
@@ -740,10 +730,10 @@ Schritt: je Lage Loop mit Rechnung, W1 an den Mitschnitten vom 11. und 14.11.202
 
 Der Schildansturm geht ab Werk mit jeder Ladung als Schaden; seine Vorgabe vom 20.11.2026 lässt Anstürme mit Ladungen
 nur hinter einer Option zu, weil die Ladung für den Weg zum nächsten Rudel fehlt, seine Vorgabe vom 04.11.2026 verlangt
-den Schildansturm auf das Rudel. Upstream (8f258dbc5) hält ohne Begleiter draußen auf einen Gegner Ladungen zurück; wie
-viele und wofür, ist unbelegt und gehört in dieselbe Frage. Im Kampf: nach einem Rudel keine Ladung für den Weg.
-Nächster Schritt: Upstreams Halten in Schritt 3 am Code erheben, dann Vorlage an ihn
-nach dem Loop (Problem, Empfehlung, Begründung, Plateau), nach Abarbeitung des TODO. Konzept 01, Beastmaster, W5.
+den Schildansturm auf das Rudel. Upstream (8f258dbc5) gibt ohne Begleiter draußen auf einen Gegner nur die Ladung aus,
+die sonst verfiele; das gehört in dieselbe Frage. Im Kampf: nach einem Rudel keine Ladung für den Weg. Nächster Schritt:
+Vorlage an ihn nach dem Loop (Problem, Empfehlung, Begründung, Plateau), nach Abarbeitung des TODO. Konzept 01,
+Beastmaster, W5.
 
 ### No-casting debuffs: nur gelistete Status, Wirkung beim Ablauf, 3 s und Auto-Angriffe · N
 
@@ -1088,63 +1078,62 @@ Statusänderung sieht der Schnitter den Burst der Gruppe nicht. Nächster Schrit
 Zoe, Krasis, the Arrow, Soteria und Synastry tragen keines der Erkennungsworte der Sperre; fragt eine Rotation einen
 davon vor einer Heilung, die außerhalb des Kampfes wartet, geht seine Abklingzeit (Zoe 120 s) zwischen zwei Rudeln
 verloren. Ort: Erkennung der Heilung in `BasicCheck` („BasicCheck:OutOfCombatHeal“). Nächster Schritt: Loop zur
-Konstruktion (Erkennungsworte „healing magic potency“, „HP recovery“, „cure potency“), Code in Schritt 3. Konzept 07, „Heilung außerhalb des Kampfes“.
+Konstruktion (Erkennungsworte „healing magic potency“, „HP recovery“, „cure potency“), dann Code. Konzept 07, „Heilung außerhalb des Kampfes“.
 
 ### Füllheilung: Abbruch, wenn das Ziel während des Wirkens hochgeheilt wird · N
 
 Eine Füllheilung bricht nicht ab, wenn ein anderer ihr Ziel während des Wirkens füllt; sie überheilt und kostet MP,
 einen Grund dafür nennt weder Konzept noch Archiv. Ort: `CancelCastUpdater`, `HealingWhileDoingNothing`. Nächster
-Schritt: Loop (Abbruch wie jede Heilung gegen die abgelaufene Wirkzeit), Code in Schritt 3. Konzept 07, „Die
+Schritt: Loop (Abbruch wie jede Heilung gegen die abgelaufene Wirkzeit), dann Code. Konzept 07, „Die
 Füllheilung: heilen, wenn nichts anderes zu tun ist“.
 
 ### Geschwächte Heilung: Einzelheilung auf ein Mitglied, bei dem nichts ankommt · N
 
 Unter „Unheilbar" (1488, 2398) oder „Heilung -" 2978 bleibt ein Mitglied das tiefste und Ziel jeder Einzel- und
 Notfallheilung, die verpufft, während ein anderes ohne Heilung bleibt. Ort: Zielwahl der Einzelheilung,
-`HealingIneffectiveStatus`, `TryHealSingleThreshold`. Nächster Schritt: Loop zur Konstruktion im Konzept, Code in
-Schritt 3. Konzept 07, „Heilung, die nur geschwächt ankommt“.
+`HealingIneffectiveStatus`, `TryHealSingleThreshold`. Nächster Schritt: Loop zur Konstruktion im Konzept, dann Code. Konzept 07, „Heilung, die nur geschwächt ankommt“.
 
 ### Geschwächte Heilung: Messung, die den Durchlass unterschätzt · N
 
 Mit nur einem Bezugsmitglied, das kritisch trifft, oder einer gekappten Heilung beim Träger erscheint der Durchlass zu
 klein; die Flächenheilung kommt für Träger einer schwachen Senkung später als ohne die Regel. Ort: Messung in
-`HealReduction`. Nächster Schritt: Loop zur Konstruktion im Konzept, Code in Schritt 3. Konzept 07, „Heilung, die nur geschwächt ankommt“.
+`HealReduction`. Nächster Schritt: Loop zur Konstruktion im Konzept, dann Code. Konzept 07, „Heilung, die nur geschwächt ankommt“.
 
 ### Reinigung: Tödliches vor einem Mitglied der kritischen Klasse · N
 
 Die Reinigung eines Zustands, der erst in mehreren GCDs tötet, geht vor die Heilung eines Mitglieds der kritischen
 Klasse; trifft im selben GCD der nächste Schlag, stirbt dieses. Ort: `HealerDispelTarget`, Slot der Reinigung. Nächster
-Schritt: Loop zur Konstruktion im Konzept, Code in Schritt 3. Konzept 07, „Reinigung oder Heilung“.
+Schritt: Loop zur Konstruktion im Konzept, dann Code. Konzept 07, „Reinigung oder Heilung“.
 
 ### Reinigung: Kontrollverlust am Tank hinter jeder Heilung · N
 
 Eine Betäubung oder Paralyse am Tank bleibt ungereinigt, solange irgendwer unter der Heilschwelle steht, im großen Pull
 oft bis zu ihrem Ende; dem Tank fehlen so lange Aktionen, auch Minderungen. Ort: `HealerDispelTarget`. Nächster
-Schritt: Loop zur Konstruktion im Konzept, Code in Schritt 3. Konzept 07, „Reinigung oder Heilung“.
+Schritt: Loop zur Konstruktion im Konzept, dann Code. Konzept 07, „Reinigung oder Heilung“.
 
 ### Reinigung: Gruppen-HoT ausgeschaltet oder nicht bereit · N
 
 Ist „Heal over time against an enemy's damage over time" aus oder Whispering Dawn bzw. Physis nicht bereit, bekommt ein
 DoT auf der Gruppe weder Reinigung noch gezielten HoT. Ort: `CustomRotation.HasGroupHealOverTime`. Nächster Schritt:
-Loop zur Konstruktion im Konzept, Code in Schritt 3. Konzept 07, „Reinigung oder Heilung“.
+Loop zur Konstruktion im Konzept, dann Code. Konzept 07, „Reinigung oder Heilung“.
 
 ### Streckung: Gelehrter und Weiser · N
 
 Gelehrter und Weiser strecken nicht; ihre Gruppenmittel fallen auf denselben Treffer, und der nächste Raidwide steht
 ohne sie. Der Grund im Konzept trennt sie nicht von Weißmagier und Astrologe. Ort: Streckungsbaustein
-(`AreaDefenseStretched`). Nächster Schritt: Loop zur Konstruktion im Konzept, Code in Schritt 3. Konzept 08, „Die
+(`AreaDefenseStretched`). Nächster Schritt: Loop zur Konstruktion im Konzept, dann Code. Konzept 08, „Die
 Stufen“.
 
 ### Einzelabwehr: Mittel für andere bei einem Damage Dealer in Klasse 1 · N
 
 Herz des Korunds, Wasserschleier, Göttlicher Segen und The Blackest Night können auf einen Damage Dealer gehen; die
 Schranke öffnet sie für ihn nicht, auch wenn er in Klasse 1 steht. Ort: `HoldSingleDefense`. Nächster Schritt: Loop zur
-Konstruktion im Konzept, Code in Schritt 3. Konzept 08, „Warum die Schranke so misst“.
+Konstruktion im Konzept, dann Code. Konzept 08, „Warum die Schranke so misst“.
 
 ### Streckung: fremde Gruppenminderung anderer Familie · N
 
 Mit zwei Heilern fallen beide Heilerminderungen auf den ersten Raidwide, der zweite steht ohne sie. Ort:
-Streckungsbaustein. Nächster Schritt: Loop zur Konstruktion im Konzept, Code in Schritt 3. Konzept 08, „Was die
+Streckungsbaustein. Nächster Schritt: Loop zur Konstruktion im Konzept, dann Code. Konzept 08, „Was die
 Sperren im Spiel bewirken“.
 
 ### Zurückhaltung bei kleinem Cast: Erfolgsmaß, Abbruch und Sonde · N
@@ -1154,14 +1143,14 @@ Tactician, Troubadour und Shield Samba an einer Barrierenhöhe und bricht nicht 
 Zurückhaltung der Flächenabwehr bewertet sich gar nicht. Eine falsche Zuordnung in einem Modul kostet die Minderung am
 großen Treffer bei jeder Wiederholung. Ort: Selbstbewertung von `HoldProactiveMitigationForSmallCast`; Zurückhaltung der
 Flächenabwehr bei kleinem Cast. Nächster Schritt: Erfolgsmaß und Abbruch nach dem ersten Fehlschlag für beide
-Zurückhaltungen bauen; Code in Schritt 3. Konzept 08, „Die Zurückhaltung muss sich selbst bewerten“.
+Zurückhaltungen bauen; dann Code. Konzept 08, „Die Zurückhaltung muss sich selbst bewerten“.
 
 ### Zurückhaltung bei kleinem Cast: proaktive Zuordnung über den Beginn · N
 
 Läuft ein kleiner Cast, während BossModReborn einen davon unabhängigen großen Raidwide vorhersagt, halten Barde,
 Maschinist, Tänzer und Beschwörer ihre Minderung bis zum Ende des kleinen Casts und kommen am großen zu spät. Ort:
 `BMRShouldRefreshBefore` mit `HoldProactiveMitigationForSmallCast`. Nächster Schritt: dieselbe Zuordnung über den Beginn
-wie die Flächenabwehr; Code in Schritt 3. Konzept 08, „Proaktive Minderung bei laufendem kleinem Cast“.
+wie die Flächenabwehr; dann Code. Konzept 08, „Proaktive Minderung bei laufendem kleinem Cast“.
 
 ### Periodische Treffer ohne Wirkbalken: Erhebung über alle Inhalte · N
 
@@ -1175,21 +1164,21 @@ Konzept 08, „Die proaktive Schicht hängt fast vollständig an BossModReborn�
 
 Ein Mitglied unter einem DoT, das ein angekündigter Treffer zusammen mit dem DoT unter die Einzelschwelle, aber nicht in
 Gefährdungsklasse 1 drückt, bekommt vor dem Treffer weder einen HoT noch eine Vorausheilung. Ort: Pfad „HoT gegen DoT“
-(Frage 1). Nächster Schritt: angekündigte Treffer mit gemessenem Anteil und Maske in Frage 1 rechnen; Code in Schritt 3.
+(Frage 1). Nächster Schritt: angekündigte Treffer mit gemessenem Anteil und Maske in Frage 1 rechnen; dann Code.
 Konzept 08, „Aufbau von H1 mit Lernen“.
 
 ### Laufender HoT: Schwellensenkung über pauschal 15 s · N
 
 Die Einzel- und Flächenschwelle sinken mit einem laufenden HoT linear über feste 15 s, gleich ob er 15, 18, 21 oder 24 s
 läuft; ein langer HoT zählt anders, als er wirkt. Ort: `StateUpdater.GetHealingOfTimeRatio`. Nächster Schritt: Laufzeit
-aus dem Wirktext lesen; Code in Schritt 3. Konzept 07, „Ein laufender HoT senkt die Heilschwellen“.
+aus dem Wirktext lesen; dann Code. Konzept 07, „Ein laufender HoT senkt die Heilschwellen“.
 
 ### Stopp schädlicher Wirkungen: Wahrscheinlichkeit des Schadens nicht gemessen · N
 
 Ein Gegner, der mit jedem Wirken eine kurze Verwundbarkeit legt, kostet ab dem zweiten Wirken jedes Mal einen GCD ohne
 Schaden, auch wenn der Status folgenlos bleibt.
 Ort: `HarmfulEnemyCasts`, `IsCastWorthStopping`.
-Nächster Schritt: nur Status stoppen, die über den Treffer hinaus schaden; Code in Schritt 3.
+Nächster Schritt: nur Status stoppen, die über den Treffer hinaus schaden; dann Code.
 Konzept 08, „Andere schädliche Wirkungen“.
 
 ### Schlaf: Abnutzung bei einer Art ohne eigenen Eintrag und nach dem Ende der Immunität · N
@@ -1197,7 +1186,7 @@ Konzept 08, „Andere schädliche Wirkungen“.
 Für eine Art ohne eigenen Eintrag ist offen, nach wie vielen Schlafen sie ruht; nach dem Ende der Immunität bleibt ein
 Gegner bis zum Kampfende gesperrt und verliert die Schlafe, die er wieder vertrüge.
 Ort: `SleepDiminishing`.
-Nächster Schritt: Regel für eine Art ohne Eintrag festlegen, das Ende der Immunität lernen; Code in Schritt 3.
+Nächster Schritt: Regel für eine Art ohne Eintrag festlegen, das Ende der Immunität lernen; dann Code.
 Konzept 08, „Erkennung“.
 
 ### Sanctus-Streckung: Überschreibannahme der Betäubung am Mitschnitt prüfen · N
@@ -1211,7 +1200,7 @@ desselben Gegners auswerten, deren zweite Anwendung während der ersten landet. 
 
 Nach der Betäubungskette fällt Sanctus jeden GCD; Dia läuft auf dem Boss aus und wird nicht erneuert, je 30 s rund 935
 Potenz gegen einen Sanctus mehr. Ort: Schadenszweig von `WHM_Reborn` (Sanctus-Block vor dem DoT-Block). Nächster
-Schritt: fälligen DoT vor Sanctus, solange keine Betäubung mehr landen kann; Code in Schritt 3. Konzept 08,
+Schritt: fälligen DoT vor Sanctus, solange keine Betäubung mehr landen kann; dann Code. Konzept 08,
 „Aktionen mit doppelter Wirkung“.
 
 ### Vorausschau: Vorlauf der GCD-Heilung mit vollem GCD statt Wirkzeit · N
@@ -1219,7 +1208,7 @@ Schritt: fälligen DoT vor Sanctus, solange keine Betäubung mehr landen kann; C
 Sofortheilungen wie Afflatus Solace fallen bis zu einen GCD früher, als der Verlauf verlangt, und fehlen danach einem
 echten Notfall.
 Ort: Vorlaufzeit der Vorausschau (GCD-Heilung).
-Nächster Schritt: Vorlauf aus GCD-Rest und angepasster Wirkzeit der gewählten Heilung; Code in Schritt 3.
+Nächster Schritt: Vorlauf aus GCD-Rest und angepasster Wirkzeit der gewählten Heilung; dann Code.
 Konzept 08, „Der Verbraucher: vorausberechnete Gesundheit statt zweiter Mechanismus“.
 
 ### Vorausschau: Konstanten der Schätzung ohne Herleitung, Obergrenze des Korrekturfaktors · N
@@ -1227,8 +1216,7 @@ Konzept 08, „Der Verbraucher: vorausberechnete Gesundheit statt zweiter Mechan
 Fällt ein Mitglied mehr als viermal so schnell wie vorhergesagt, bleibt die korrigierte Restzeit zu lang, und die
 Heilung fällt zu spät; die übrigen Konstanten der Schätzung sind nicht hergeleitet.
 Ort: `GetTTK`, `ScoreTtkForecast`, `GetCorrectedTTK`, `RecordedHP`.
-Nächster Schritt: Herkunft und Herleitung je Konstante, Obergrenze aus dem steilsten beobachteten Einbruch; Code in
-Schritt 3.
+Nächster Schritt: Herkunft und Herleitung je Konstante, Obergrenze aus dem steilsten beobachteten Einbruch; dann Code.
 Konzept 08, „Der Grenzwert gilt für den gesamten Schadenseingang“.
 
 ### Einschub nach dem Sanctus: fremde Betäubung verlängert ihn · N
@@ -1236,7 +1224,7 @@ Konzept 08, „Der Grenzwert gilt für den gesamten Schadenseingang“.
 Überdauert eine fremde Betäubung auf einem Gegner die Landung des nächsten Sanctus, hält Sanctus einen GCD, obwohl die
 eigene Betäubung des Rudels vorher endet; das Rudel steht bis zu einen GCD länger unbetäubt.
 Ort: `WHM_Reborn.LongestStunInRadius`, `ShouldStretchHolyStun`.
-Nächster Schritt: nur die Betäubung des zuletzt gelandeten Sanctus messen; Code in Schritt 3.
+Nächster Schritt: nur die Betäubung des zuletzt gelandeten Sanctus messen; dann Code.
 Konzept 08, „Warum die Bedingung so lautet, wie sie lautet“.
 
 ### Totenerweckung als Deckung: Bündel zurückgehalten, Walking Dead in Kauf genommen · N
@@ -1244,8 +1232,7 @@ Konzept 08, „Warum die Bedingung so lautet, wie sie lautet“.
 Steht Totenerweckung, hält der Plan jedes Bündel zurück; der Tank fällt auf 0 und stirbt, wenn er in 10 s keine Heilung
 in Höhe seiner vollen maximalen LP aufnimmt – ohne Heiler hängt das allein an der Selbstheilung, die unbelegt ist.
 Ort: Zustand Z1 und Invariante 2 des Tankbuster-Plans, Abwehr ohne Heiler.
-Nächster Schritt: Vorlage an ihn im Loop ausarbeiten (seine Präzisierung zu „alles“ gegen die Rangordnung); Code in
-Schritt 3.
+Nächster Schritt: Vorlage an ihn im Loop ausarbeiten (seine Präzisierung zu „alles“ gegen die Rangordnung); dann Code.
 Konzept 09, „Die Zustände je Wirken“.
 
 ### Triage: Übernahme durch die Unverwundbarkeit auch für einen Schadensausteiler · N
@@ -1253,15 +1240,14 @@ Konzept 09, „Die Zustände je Wirken“.
 Kann die eigene Unverwundbarkeit den Tankbuster übernehmen, behält der Tank trotzdem das Glied gegen einen kritischen
 Schadensausteiler; der stirbt an einem Treffer, den der Tank mit der Unverwundbarkeit auch überstünde.
 Ort: `HelpWinsTriage`, `WAR_Reborn.ShakeItOffTakesNeeded`.
-Nächster Schritt: Übernahme für jedes kritische Mitglied, Totenerweckung ausgenommen; Code in Schritt 3.
+Nächster Schritt: Übernahme für jedes kritische Mitglied, Totenerweckung ausgenommen; dann Code.
 Konzept 09, „Andere Pfade, die dem Plan ein Glied nehmen“.
 
 ### Pull-Rückhaltung: Linie ab Werk nicht beim Minimum der Toten · N
 
 Die Linie steht ab Werk auf 30 %; im Modell sterben dort 5 Tanks, bei 15 % 3.
 Ort: Einstellung der Linie der Pull-Rückhaltung.
-Nächster Schritt: Modell mit Streuung und tieferen Linien rechnen, Voreinstellung auf das Minimum der Toten; Code in
-Schritt 3.
+Nächster Schritt: Modell mit Streuung und tieferen Linien rechnen, Voreinstellung auf das Minimum der Toten; dann Code.
 Konzept 09, „Die Abwehr im Pull“.
 
 ### Tankbuster-Plan: Druck vor einem angesagten Stun · N
@@ -1269,14 +1255,14 @@ Konzept 09, „Die Abwehr im Pull“.
 Sagt ein BossModReborn-Modul einen Stun vor einem Tankbuster an, wird kein Glied vor dem Stun gedrückt; ob das den Tank
 ohne Abwehr lässt, ist nicht abgewogen.
 Ort: Druckplätze und Frist des Plans.
-Nächster Schritt: Abwägung Fenster gegen Zeitpunkt des Stuns; Code in Schritt 3.
+Nächster Schritt: Abwägung Fenster gegen Zeitpunkt des Stuns; dann Code.
 Konzept 09, „Spielerweite Sperre und Frist“.
 
 ### Ohne Heiler: Grenze „zwei Abstände“ ohne Herleitung · N
 
 Nach zwei ausgebliebenen Tankbuster-Abständen gilt der Kampf als weitergegangen; die Zahl ist nicht hergeleitet.
 Ort: `TankbusterForecast.NextOnPlayerIn`.
-Nächster Schritt: Grenze aus der Streuung der gemessenen Abstände ableiten; Code in Schritt 3.
+Nächster Schritt: Grenze aus der Streuung der gemessenen Abstände ableiten; dann Code.
 Konzept 08, „Ohne Heiler: den eigenen Tod hinauszögern“.
 
 ### Gemeldeter Treffer: Unverwundbarkeit auch bei kleinem Überschuss · N
@@ -1284,8 +1270,7 @@ Konzept 08, „Ohne Heiler: den eigenen Tod hinauszögern“.
 Übersteigt ein gemeldeter Treffer LP und Barriere nur knapp, verbraucht der Tank seine Unverwundbarkeit (240 bis
 420 s), wo ein kürzeres eigenes Mittel ihn vielleicht getragen hätte.
 Ort: `CustomRotation.InvulnerabilityAgainstReportedDeath`.
-Nächster Schritt: am Mitschnitt messen, ob ein nach der Meldung gedrücktes Mittel vor dem Zufügen landet; Code in
-Schritt 3.
+Nächster Schritt: am Mitschnitt messen, ob ein nach der Meldung gedrücktes Mittel vor dem Zufügen landet; dann Code.
 Konzept 09, „Ein gemeldeter Treffer, der tötet“.
 
 ### Gemeldeter Treffer: Ende eines nie bestätigten Eintrags · N
@@ -1293,7 +1278,7 @@ Konzept 09, „Ein gemeldeter Treffer, der tötet“.
 Ob ein nie zugefügter gemeldeter Treffer nach dem Größeren aus GCD und gemessenem Maximum endet oder ab der ersten
 Messung nach dem Maximum allein, entscheidet, ob ein früher Eintrag vor seinem Zufügen verfällt.
 Ort: `ReportedDamage`.
-Nächster Schritt: Code in Schritt 3 gegen das Größere aus beiden.
+Nächster Schritt: Code gegen das Größere aus beiden.
 Konzept 09, „Ein gemeldeter Treffer, der tötet“.
 
 ### Urflackern im Pull: Urimpuls fehlt dem Krieger · N
@@ -1301,7 +1286,7 @@ Konzept 09, „Ein gemeldeter Treffer, der tötet“.
 Im Pull geht Urflackern an ein nicht kritisches Mitglied unter der Heilschwelle, und Urimpuls fehlt dem Krieger 25 s
 am Pull.
 Ort: `NeedsBloodwhettingHimself`, `TankPullOnPlayer`.
-Nächster Schritt: Bedarf (c) bauen; Code in Schritt 3.
+Nächster Schritt: Bedarf (c) bauen; dann Code.
 Konzept 09, „Die Triage: wer verzichtet, wenn beide es brauchen“.
 
 ### Urflackern: Ziele unter wirkungsloser Heilung ausgeschlossen · N
@@ -1309,7 +1294,7 @@ Konzept 09, „Die Triage: wer verzichtet, wenn beide es brauchen“.
 Unter Fluch des Drachen und Chaoserde bekommt ein Mitglied kein Urflackern, obwohl Minderung und Barriere dort wirken
 könnten.
 Ort: Zielfilter von Urflackern, `HealingIneffectiveStatus`.
-Nächster Schritt: am Spiel belegen, ob die Barriere dort entsteht; Code in Schritt 3.
+Nächster Schritt: am Spiel belegen, ob die Barriere dort entsteht; dann Code.
 Konzept 09, „Krieger: Urimpuls für sich oder Urflackern für andere“.
 
 ### Krieger: unter Holmgang und unter 30 % keine Einzelabwehr · N
@@ -1317,7 +1302,7 @@ Konzept 09, „Krieger: Urimpuls für sich oder Urflackern für andere“.
 Endet Holmgang bei 1 LP, trifft das Rudel den Krieger ohne Verdammnis und Schutzwall, weil sie unter Holmgang nicht
 fielen; die 30 % sind ohne Herleitung.
 Ort: `WAR_Reborn.DefenseSingleAbility`.
-Nächster Schritt: Minderung, deren Wirkdauer Holmgangs Ende überdauert, nach dem Verlauf zulassen; Code in Schritt 3.
+Nächster Schritt: Minderung, deren Wirkdauer Holmgangs Ende überdauert, nach dem Verlauf zulassen; dann Code.
 Konzept 09, „Wie RSR sie nutzt, und was davon richtig ist“.
 
 ### Geteiltes Leid: Resistenzsenkung zählt nicht als Verwundbarkeit · N
@@ -1325,7 +1310,7 @@ Konzept 09, „Wie RSR sie nutzt, und was davon richtig ist“.
 Legt ein Tankbuster eine Resistenzsenkung statt einer Verwundbarkeit, bleibt Geteiltes Leid aus, und der zweite,
 verstärkte Treffer trifft den Tank; ein Co-Tank mit Resistenzsenkung gilt als sicherer Empfänger.
 Ort: Tankwechsel nach einem Tankbuster (`TankSwapWatch`).
-Nächster Schritt: Status mit Schadenserhöhung je Art erheben; Code in Schritt 3.
+Nächster Schritt: Status mit Schadenserhöhung je Art erheben; dann Code.
 Konzept 09, „Tankwechsel nach einem Tankbuster: Geteiltes Leid auf den anderen Tank“.
 
 ### Co-Tank in Gefahr: Rechnung gegen den zuletzt gesehenen Tankbuster · N
@@ -1333,7 +1318,7 @@ Konzept 09, „Tankwechsel nach einem Tankbuster: Geteiltes Leid auf den anderen
 Vor dem ersten Tankbuster eines Gegners oder vor einem härteren als dem letzten nimmt RSR dem Co-Tank mit niedrigen
 LP den Gegner nicht ab; er nimmt den Treffer.
 Ort: `ObjectHelper.CanProvoke`, Fall B.
-Nächster Schritt: Aktion des angekündigten Treffers oder höchster gemessener des Gegners; Code in Schritt 3.
+Nächster Schritt: Aktion des angekündigten Treffers oder höchster gemessener des Gegners; dann Code.
 Konzept 09, „Die andere Seite: den Gegner einem Co-Tank in Gefahr abnehmen“.
 
 ### Rettung des Co-Tanks unter Living Dead · N
@@ -1341,7 +1326,7 @@ Konzept 09, „Die andere Seite: den Gegner einem Co-Tank in Gefahr abnehmen“.
 Ein Dunkelritter, dessen Living Dead die Notrettung war, wird weiter geschlagen und muss Walking Dead überstehen, auch
 wenn die Heilung Living Dead mit der Option aus nicht als Schutz wertet.
 Ort: `ObjectHelper.CanProvoke`, `CanBeHealed`.
-Nächster Schritt: Rettung an `WithholdHealingForLivingDead` binden; Code in Schritt 3.
+Nächster Schritt: Rettung an `WithholdHealingForLivingDead` binden; dann Code.
 Konzept 09, „Die Living-Dead-Rückhaltung“.
 
 ### Living Dead unter der Sterbe-Schwelle: Freigabe, wenn der Schadensstrom abreißt · N
@@ -1349,7 +1334,7 @@ Konzept 09, „Die Living-Dead-Rückhaltung“.
 Reißt der Schaden unter `HealthForDyingTanks` vor dem Ablauf von Living Dead ab, steht der Träger nach dem Ablauf bis
 zu zwei GCDs sterblich und ungeheilt.
 Ort: Living-Dead-Rückhaltung, Vorlauf.
-Nächster Schritt: Freigabe ohne angreifenden Gegner; Code in Schritt 3.
+Nächster Schritt: Freigabe ohne angreifenden Gegner; dann Code.
 Konzept 09, „Grenzen der Living-Dead-Regel“.
 
 ### Spontaneität für die Wiederbelebung, während ein Mitglied kritisch ist · N
@@ -1357,7 +1342,7 @@ Konzept 09, „Grenzen der Living-Dead-Regel“.
 Fällt Spontaneität für die Wiederbelebung, halten die Heiler ihre Heil-GCDs zurück, auch wenn ein Mitglied in der
 kritischen Klasse steht; welcher Weg sie im Fall Cuff of the Son zurückhielt, ist unbelegt.
 Ort: Einschub in `EmergencyAbility`, `SwiftRaisePending`.
-Nächster Schritt: Bedingung „kein Mitglied kritisch“ festlegen und am Code prüfen; Code in Schritt 3.
+Nächster Schritt: Bedingung „kein Mitglied kritisch“ festlegen und am Code prüfen; dann Code.
 Konzept 11, „Die Regel“.
 
 ### Wiederbelebung anderer unter der eigenen Temporären Unverwundbarkeit · N
@@ -1365,7 +1350,7 @@ Konzept 11, „Die Regel“.
 Ein frisch aufgehobener Heiler wartet bis zu 5 s mit der nächsten Wiederbelebung, auch wenn kein angekündigter Treffer
 in seinem Schutz landet.
 Ort: Schutz nach der eigenen Wiederbelebung.
-Nächster Schritt: Wiederbelebung ohne angekündigten Treffer zulassen; Code in Schritt 3.
+Nächster Schritt: Wiederbelebung ohne angekündigten Treffer zulassen; dann Code.
 Konzept 11, „Nach der eigenen Wiederbelebung“.
 
 ### Searing Light: Ausweichen in den Ifrit-Block ohne Anlauf · N
@@ -1373,7 +1358,7 @@ Konzept 11, „Nach der eigenen Wiederbelebung“.
 Sind alle Burstphasen von anderen belegt und steht der Beschwörer nicht am Ziel, wartet die Ladung auf den
 Titan-Block, obwohl der Ifrit-Block auch ohne Anlauf über 20 s mehr in den Buff bringt (4840 gegen 4400 Potenz).
 Ort: Ausweichglied im Zündausdruck von `SMN_Reborn.AttackAbility`.
-Nächster Schritt: Ausweichen auch im Ifrit-Block ohne Anlauf, Reihenfolge der Primals danach rechnen; Code in Schritt 3.
+Nächster Schritt: Ausweichen auch im Ifrit-Block ohne Anlauf, Reihenfolge der Primals danach rechnen; dann Code.
 Konzept 12, „Mehrere Beschwörer: das Zündfenster“.
 
 ### Garuda nach einer Demi: Emerald Rite vor Slipstream unter Searing Light · N
@@ -1381,7 +1366,7 @@ Konzept 12, „Mehrere Beschwörer: das Zündfenster“.
 Mit Slipstream auf dem zweiten Platz fällt nach einer Demi nur Aerial Blast (800) in den Rest des Buffs; mit Emerald
 Rite zuerst wären es 1360 Potenz.
 Ort: Reihenfolge des Garuda-Blocks in `SMN_Reborn`.
-Nächster Schritt: Reihenfolge am Code lesen, Preis der späteren Slipstream rechnen; Code in Schritt 3.
+Nächster Schritt: Reihenfolge am Code lesen, Preis der späteren Slipstream rechnen; dann Code.
 Konzept 12, „Was in die Restzeit von Searing Light noch hineingeht“.
 
 ### Modell der Beschwörerphasen: ein Mountain Buster je Titan-Block · N
@@ -1389,7 +1374,7 @@ Konzept 12, „Was in die Restzeit von Searing Light noch hineingeht“.
 Kein Kampfverhalten; die Zahlen, mit denen Konzept 12 die Primals und den Ausweichblock abwägt, liegen im Modell zu
 tief (Titan-Block 2320 statt 2800 Potenz, Zyklus 28 990 statt 29 950).
 Ort: `.github/scripts/audit/smn_phase_potency.py` (`PRIMAL_BLOCKS`, Webplätze ohne Titan's Favor, Zuschlag in Solar).
-Nächster Schritt: Modell gegen das Konzept berichtigen, mit Selbsttest; Code in Schritt 3.
+Nächster Schritt: Modell gegen das Konzept berichtigen, mit Selbsttest; dann Code.
 Konzept 12, „Was eine Phase wert ist“.
 
 ### Erste Stufe der Flächengröße: stehende Barriere nicht gerechnet · N
@@ -1397,7 +1382,7 @@ Konzept 12, „Was eine Phase wert ist“.
 Vor einem großen Raidwide, den stehende Schilde schon auffangen, fällt jede weitere Gruppenminderung, und ihre
 Abklingzeit fehlt beim nächsten Treffer.
 Ort: `DataCenter.AreaShareNow`, `DataCenter.AreaCastIsWorthMitigating`.
-Nächster Schritt: Barriere des am wenigsten geschützten Mitglieds abziehen, Bilanz rechnen; Code in Schritt 3.
+Nächster Schritt: Barriere des am wenigsten geschützten Mitglieds abziehen, Bilanz rechnen; dann Code.
 Konzept 13, „Antwort“.
 
 ### Flächenabwehr: Einzeltreffer auf den Spieler öffnet Gruppenminderungen · N
@@ -1405,7 +1390,7 @@ Konzept 13, „Antwort“.
 Ein gelisteter Kreis, der nur ihn trifft, öffnet mit der Flagge auch Divine Veil, Sacred Soil oder Troubadour; die
 Abklingzeit fehlt beim nächsten Raidwide.
 Ort: Flächenabwehr-Flagge (`IsHostileCastingAOEForMyDefense`, Leser im Dispatch).
-Nächster Schritt: Gruppenminderungen ab zwei erreichten Mitgliedern, Spreads über alle Instanzen zählen; Code in Schritt 3.
+Nächster Schritt: Gruppenminderungen ab zwei erreichten Mitgliedern, Spreads über alle Instanzen zählen; dann Code.
 Konzept 13, „Wen ein gelisteter Flächencast erreicht“.
 
 ### Einzelabwehr der Schadensausteiler: Duty-Support-Tank als Tank erkannt? · N
@@ -1422,7 +1407,7 @@ Code und an FFXIVClientStructs (`InfoProxyPartyMember`) prüfen. Konzept 13,
 Ein angekündigter Tankbuster auf den anderen Tank, dessen Maske BossModReborn nicht nennt, verbraucht beim Tank
 Verdammnis und Schutzwall, die danach beim eigenen Buster fehlen.
 Ort: `SingleHitReachesPlayer`, Tankzweig von `ShouldAddDefenseSingle`.
-Nächster Schritt: Treffer nur als Ziel des Wirkenden oder mit höchster Feindschaft; Code in Schritt 3.
+Nächster Schritt: Treffer nur als Ziel des Wirkenden oder mit höchster Feindschaft; dann Code.
 Konzept 13, „Wen ein gelisteter Flächencast erreicht“.
 
 ### Blickrichtung beim Ablauf: No-Casting-Fall (b) und Zwangsmarsch-Halten abgleichen · N
@@ -1433,7 +1418,7 @@ keinen; beim Marschbefehl hält es nur Aktionen, die drehen oder springen, über
 kostet so entweder unnötig Schaden oder lässt eine Drehung vor den letzten 3 s zu.
 Ort: `NoCastingStatusHelper.ResolveWindow`, `FacingHold`.
 Nächster Schritt: am Code die beiden Wege vergleichen und eine Regel für Wirkungen in Blickrichtung beim Ablauf
-ableiten; Code in Schritt 3.
+ableiten; dann Code.
 Konzept 03, „Blickrichtung halten vor einem Zwangsmarsch“.
 
 ### Blickwache: Ort des Auges bei Thordan und Break IV · N
@@ -1442,8 +1427,7 @@ Für Thordans Blick (#5257 und Verwandte) und Break IV von Cloud of Darkness set
 Aktionen ein Bodenziel hat; ob dort das Auge steht, ist unbelegt. Steht es woanders, dreht RSR den Spieler vom falschen
 Punkt weg, bis der Rückfall nach einem Treffer greift.
 Ort: Blickwache, Klassen unter *Unsicher*, `gaze_actions.py`.
-Nächster Schritt: je Klasse am Paketort belegen, dass der Wirkende am Auge steht, sonst die Ausnahme streichen; Code in
-Schritt 3.
+Nächster Schritt: je Klasse am Paketort belegen, dass der Wirkende am Auge steht, sonst die Ausnahme streichen; dann Code.
 Konzept 03, „Blickangriffe: nicht in einen Blick drehen“.
 
 ### Blickwache: Rand von 1° statt der gemessenen Unschärfe · N
@@ -1451,7 +1435,7 @@ Konzept 03, „Blickangriffe: nicht in einen Blick drehen“.
 RSR hält 1° Abstand zur Grenze eines Blicks, gemessen ist eine Unschärfe von 0,4°. Jede sichere Lücke ist dadurch 1,2°
 schmaler als nötig; ein fester Wert ohne Herleitung.
 Ort: Blickwache, Wahl der Richtung.
-Nächster Schritt: den Rand aus der gemessenen Unschärfe ableiten; Code in Schritt 3.
+Nächster Schritt: den Rand aus der gemessenen Unschärfe ableiten; dann Code.
 Konzept 03, „Blickangriffe: nicht in einen Blick drehen“.
 
 ### Vorfilter: Zeitfenster an kurzen gelisteten Casts nachzählen · N
@@ -1479,7 +1463,7 @@ Modul nicht kennt; sind dazu Splatoons Projection an, zeigen BossMod und Splatoo
 Modul in zwei Formen.
 Ort: Flächenanzeige, Wahl der Quelle.
 Nächster Schritt: RSR weicht BossMod je Aktion, die das Modul zeichnet; Doppelung mit Splatoon nur für die Dauer des
-Moduls sperren; Code in Schritt 3.
+Moduls sperren; dann Code.
 Konzept 13, „Flächenanzeige: eine richtige Anzeige je Wirken (Spiel, BossMod, Splatoon, RSR)“.
 
 ### Flächenanzeige: Splatoons Kegel über einem Omen · N
@@ -1487,7 +1471,7 @@ Konzept 13, „Flächenanzeige: eine richtige Anzeige je Wirken (Spiel, BossMod,
 Für 181 Kegel mit Omen ohne Winkelziffern zeichnet Splatoon eine 180°-Hälfte über die Markierung des Spiels; er sieht
 zwei Formen für eine Fläche.
 Ort: Flächenanzeige, Sperrliste der Projection.
-Nächster Schritt: diese Kegel wie die falschen Ringe in Splatoons Sperrliste eintragen; Code in Schritt 3.
+Nächster Schritt: diese Kegel wie die falschen Ringe in Splatoons Sperrliste eintragen; dann Code.
 Konzept 13, „Flächenanzeige: eine richtige Anzeige je Wirken (Spiel, BossMod, Splatoon, RSR)“.
 
 ### Sperren vor Limit Break und Kanal: ungelisteter Cast, der alle erreicht · N
@@ -1504,7 +1488,7 @@ Break allein“, „Ausweichen in der Sperre (Tank, Heiler)“.
 Spielt er einen Job mit einem GCD unter dem Trefferabstand (Mönch ab Stufe 76 mit 2,0 s), zerfällt eine Serie wie
 Knallregen in Einzeltreffer; der Plan rechnet dann mit einem Treffer statt mit der Summe.
 Ort: Zuordnung der Tankbuster-Serie, Serienfenster.
-Nächster Schritt: Untergrenze 2,5 s unabhängig vom Job; Code in Schritt 3.
+Nächster Schritt: Untergrenze 2,5 s unabhängig vom Job; dann Code.
 Konzept 13, „Die Tankbuster-Tabelle“.
 
 ### Gezielte Treffer auf Nicht-Tanks: LP-Vorrat des Jobs · N
@@ -1512,7 +1496,7 @@ Konzept 13, „Die Tankbuster-Tabelle“.
 Hat ein gezielter Zauber bisher nur einen Nahkämpfer getroffen, unterschätzt sein Anteil den Treffer für Fernkämpfer,
 Magier und Heiler um bis zu rund 10 %; ein Treffer knapp über dem Anteil eines großen Schildes bleibt dort ungemindert.
 Ort: Tabelle der gezielten Treffer auf Nicht-Tanks, Leser `AimedHitLeaves`.
-Nächster Schritt: Anteil mit dem Verhältnis der LP-Modifikatoren der Jobs umrechnen; Code in Schritt 3.
+Nächster Schritt: Anteil mit dem Verhältnis der LP-Modifikatoren der Jobs umrechnen; dann Code.
 Konzept 13, „Die Tankbuster-Tabelle“.
 
 ### Kein Raidwide: gelieferte Einträge und ein Tank-Kegel auf alle vier · N
@@ -1522,7 +1506,7 @@ Steht ein Tankbuster in der gelieferten Flächenliste oder traf ein Tank-Kegel e
 Unverwundbarkeit.
 Ort: Einordnung als Raidwide in der Tankbuster-Tabelle.
 Nächster Schritt: Ids der Tankbuster-Liste ausnehmen und die Einordnung bei einem späteren Treffer auf nur einen Tank
-aufheben; Code in Schritt 3.
+aufheben; dann Code.
 Konzept 13, „Die Tankbuster-Tabelle“.
 
 ### Tiefe Gewölbe: Messung mit starker Ausrüstung einsparend gelesen · N
@@ -1530,7 +1514,7 @@ Konzept 13, „Die Tankbuster-Tabelle“.
 Mit starker Gewölbe-Ausrüstung gemessen, gilt ein Flächen- oder Tankbuster-Wert im nächsten Speicherstand mit schwacher
 Ausrüstung als zu klein; Größenregel und Tankbuster-Plan sparen Schutz, den der Treffer braucht.
 Ort: Lesen der gelernten Werte in den Tiefen Gewölben.
-Nächster Schritt: dort gemessene Werte nur schützend lesen; Code in Schritt 3.
+Nächster Schritt: dort gemessene Werte nur schützend lesen; dann Code.
 Konzept 13, „Die Tankbuster-Tabelle“.
 
 ### Flächentabelle: Treffer unter einer anderen Id als der Cast · N
@@ -1538,7 +1522,7 @@ Konzept 13, „Die Tankbuster-Tabelle“.
 Serien, deren Treffer unter einer anderen Id als der gelistete Cast landen (Tosende Hyperkanone, Pechschwarzer Pfad,
 Dimension Null), misst die Flächentabelle nicht; sie bleiben unbewertet und kosten bei jedem Cast Gruppenminderung.
 Ort: Messung der Flächentabelle, Zuordnung der Treffer.
-Nächster Schritt: Treffer über den Namen dem laufenden gelisteten Cast zuordnen, wie bei Tankbustern; Code in Schritt 3.
+Nächster Schritt: Treffer über den Namen dem laufenden gelisteten Cast zuordnen, wie bei Tankbustern; dann Code.
 Konzept 13, „Grenzen der Messung“.
 
 ### Markertreffer: mehrere Bosse eines Gebiets mit demselben Marker · N
@@ -1546,7 +1530,7 @@ Konzept 13, „Grenzen der Messung“.
 Zeigen zwei Bosse eines Gebiets denselben Marker-Pfad, plant der Tank den nächsten mit Aktion, Verzug und Schaden des
 zuletzt gesehenen; der Plan endet zu früh oder die Unverwundbarkeit kommt zu spät.
 Ort: Schlüssel der Markertreffer (Gebiet und Pfad).
-Nächster Schritt: Schlüssel um den Wirkenden erweitern; Code in Schritt 3.
+Nächster Schritt: Schlüssel um den Wirkenden erweitern; dann Code.
 Konzept 13, „Stufe 6: Senken der nur schützend gelesenen Speicher“.
 
 ### Toleranz für Markerverzug und Crucible-Last ohne Herleitung · N
@@ -1554,7 +1538,7 @@ Konzept 13, „Stufe 6: Senken der nur schützend gelesenen Speicher“.
 Markerverzug und Crucible-Last werden mit der Toleranz eines Schadenswurfs und der Zahl drei aus der Flächentabelle
 widerlegt; Rauschen kann einen richtigen Wert ersetzen oder ein echter neuer Wert ihn nie.
 Ort: Widerlegung der Markertreffer und der Crucible-Werte je Rangstufe.
-Nächster Schritt: Toleranz und Mindestzahl je Größe aus der gemessenen Streuung herleiten; Code in Schritt 3.
+Nächster Schritt: Toleranz und Mindestzahl je Größe aus der gemessenen Streuung herleiten; dann Code.
 Konzept 13, „Stufe 6: Senken der nur schützend gelesenen Speicher“.
 
 ### Flächentabelle: Serien aus der alten Datei sinken nie · N
@@ -1562,7 +1546,7 @@ Konzept 13, „Stufe 6: Senken der nur schützend gelesenen Speicher“.
 Eine Flächenserie, deren Wert aus der alten Datei stammt, behält nach einem abschwächenden Patch für immer ihren alten
 Anteil und kostet je Cast eine Gruppenminderung.
 Ort: Messung der Flächentabelle, saubere und unsaubere Messungen.
-Nächster Schritt: nur den Endstand einer Serie sauber führen, Teilsummen unsauber; Code in Schritt 3.
+Nächster Schritt: nur den Endstand einer Serie sauber führen, Teilsummen unsauber; dann Code.
 Konzept 13, „Stufe 3: Senken nach Regel 5, 5b und gleichbleibendem Abfall“.
 
 ### Flächentabelle: Güte des gelernten Anteils innerhalb einer Version ungeprüft · N
@@ -1571,7 +1555,7 @@ Ein Anteil, den eine Barriere zu niedrig hielt, lässt Minderung aus, bis ein h�
 Fehlschlag zu hoch setzte, zieht Minderung, die der Treffer nicht braucht, bis die Revision ihn senkt.
 Ort: Messung der Flächentabelle beim nächsten Einschlag derselben Aktion.
 Nächster Schritt: gespeicherten Anteil gegen den beobachteten halten und den Fehler selbst herausrechnen, mit den
-Schranken der Senkregeln; Code in Schritt 3.
+Schranken der Senkregeln; dann Code.
 Konzept 13, „Was der gemessene Anteil im Kampf trägt“.
 
 ### Schädliche Casts: Landung auf einem Mitglied, das den Status schon trägt · N
@@ -1579,7 +1563,7 @@ Konzept 13, „Was der gemessene Anteil im Kampf trägt“.
 Zwei Casts kurz nacheinander können eine Aktion widerlegen, die ihren Status legt, wenn er beim zweiten schon liegt;
 danach wird sie nicht mehr gestoppt.
 Ort: Sichtungen der schädlichen Casts.
-Nächster Schritt: ein Mitglied mit dem gelernten Status nicht als erreicht zählen; Code in Schritt 3.
+Nächster Schritt: ein Mitglied mit dem gelernten Status nicht als erreicht zählen; dann Code.
 Konzept 13, „Stufe 7: Gelernte Listen außerhalb der Schadenstabellen“.
 
 ### Maschinist: volle Ladungen von Doppelschach und Schachmatt verfallen im Flammenwerfer · N
@@ -1587,7 +1571,7 @@ Konzept 13, „Stufe 7: Gelernte Listen außerhalb der Schadenstabellen“.
 Auf genau drei Gegnern mit vollen Ladungen kostet der Flammenwerfer rund 80 Potenz, statt zu gewinnen, weil in seinen
 10 s je Aktion ein Drittel einer Ladung verfällt.
 Ort: Einsatzregel des Flammenwerfers.
-Nächster Schritt: eine volle Ladung im Weave vor dem Kanal ausgeben; Code in Schritt 3.
+Nächster Schritt: eine volle Ladung im Weave vor dem Kanal ausgeben; dann Code.
 Konzept 01, MCH, „Flamethrower fällt anstelle des Füllers auf ein stehendes Rudel“.
 
 ### Samurai: Meikyo Shisui ohne Higanbana auf dem Ziel · N
@@ -1595,8 +1579,7 @@ Konzept 01, MCH, „Flamethrower fällt anstelle des Füllers auf ein stehendes 
 Unter mehreren Zielen und auf einem neuen Ziel liegt kein Higanbana; wartet Meikyo dann darauf, stehen beide Ladungen
 voll, und im Rudel fehlen die Meikyo-Folgen.
 Ort: Meikyo-Regel des Samurai.
-Nächster Schritt: Higanbana nur verlangen, wo es gehen darf, sonst gehen, bevor die Ladungen voll stünden; Code in
-Schritt 3.
+Nächster Schritt: Higanbana nur verlangen, wo es gehen darf, sonst gehen, bevor die Ladungen voll stünden; dann Code.
 Konzept 01, SAM, „Meikyo Shisui und Higanbana“.
 
 ### Rotmagier: Manaleiter vor Embolden ohne Herleitung · N
@@ -1604,8 +1587,7 @@ Konzept 01, SAM, „Meikyo Shisui und Higanbana“.
 Die Schwellen 60, 70, 90 und ihre Grenzen 80, 40, 15 s sind feste Werte; ändern sich GCD, Embolden oder Kosten, wartet
 die Kombo zu lange oder zu kurz.
 Ort: Manaschwellen des Rotmagiers vor Embolden.
-Nächster Schritt: Schwellen aus Zeit bis Embolden, Manazuwachs und Kosten herleiten und am Modell prüfen; Code in
-Schritt 3.
+Nächster Schritt: Schwellen aus Zeit bis Embolden, Manazuwachs und Kosten herleiten und am Modell prüfen; dann Code.
 Konzept 01, RDM, „Mana vor Embolden“.
 
 ### Abgleich mit The Balance: ungeprüfte Punkte · N
@@ -1614,7 +1596,7 @@ Ob No Mercy (Revolverklinge) an der Einwebposition fällt, die The Balance je GC
 (Bloodletter nicht bei drei Ladungen) und Pictomancer (Musen nicht überlaufen) über die Ladungsregeln hinaus mit The
 Balance übereinstimmen, ist ungeprüft; weicht eine ab, fehlt in jedem Fenster Schaden, ohne dass der Abgleich es zeigt.
 Ort: Abgleich der Revolverklinge, des Barden und des Pictomancers mit The Balance.
-Nächster Schritt: die Guides der drei Jobs lesen und gegen die Konzeptstellen halten; Code in Schritt 3.
+Nächster Schritt: die Guides der drei Jobs lesen und gegen die Konzeptstellen halten; dann Code.
 Konzept 14, „Tanks“ und „Schadensausteiler: Ressourcen und Buffs“.
 
 ### Negativliste der Tankbuster-Marker: ein Fehlschlag listet einen bestätigten Marker · N
@@ -1622,7 +1604,7 @@ Konzept 14, „Tanks“ und „Schadensausteiler: Ressourcen und Buffs“.
 Ein Fehlschlag nach einem Phasenwechsel oder abgebrochenen Zauber listet einen Marker, den Treffer im Gebiet schon
 bestätigt haben; beim nächsten Auftreten bekommt der Markierte keine markerbasierte Abwehr.
 Ort: `TankbusterMarkerWatch`.
-Nächster Schritt: Loop zur Konstruktion im Konzept, Code in Schritt 3.
+Nächster Schritt: Loop zur Konstruktion im Konzept, dann Code.
 Konzept 09, „Tankbuster-Marker: Erkennung und Negativliste“.
 
 ### Tänzer: Partnerwechsel gegen Standard Finish und Devilment des alten Partners · N
@@ -1631,7 +1613,7 @@ Ob Ending dem alten Partner Standard Finish und Devilment nimmt, ist unbelegt; w
 einem Finish oder in Devilment den Bonus bis zum nächsten Finish.
 Ort: `DancerRotation.DancePartnerNeedsChange`.
 Nächster Schritt: Statuszeilen des alten Partners beim Ending in einem Mitschnitt mit Tänzer messen, dann Loop zur
-Konstruktion im Konzept, Code in Schritt 3.
+Konstruktion im Konzept, dann Code.
 Konzept 01, DNC, „Tanzpartner neu wählen“.
 
 ### Heilung: „Heilen, wo die Heilung ganz trifft“ als wählbare Haltung · N
@@ -1639,7 +1621,7 @@ Konzept 01, DNC, „Tanzpartner neu wählen“.
 Wer die Gruppe voller halten will, bekommt mit um 20 Punkte höheren Schwellen dieselbe Sicherheit wie mit der Messregel,
 aber mit knapp einem Heilzauber und bis zu 7 Punkten Überheilung mehr.
 Ort: Heilschwellen der Heiler.
-Nächster Schritt: Loop zur Konstruktion im Konzept, Code in Schritt 3.
+Nächster Schritt: Loop zur Konstruktion im Konzept, dann Code.
 Konzept 18, „Heilung“.
 
 ### Einstellungen von PvP, Masked Carnivale, Blaumagier und Beastmaster einordnen · N
@@ -1655,8 +1637,7 @@ range“, „Out of combat delay range“ und „Countdown lead time“ tragen e
 Zahl; eine falsche Bossgrenze greift am falschen Gegner, eine falsche Lucid-Grenze verschenkt MP oder unterschreitet die
 Rücklage.
 Ort: die genannten Einstellungen und ihre Leser.
-Nächster Schritt: je Einstellung den Nachteil der Automatik bestimmen, Loop zur Konstruktion im Konzept, Code in
-Schritt 3.
+Nächster Schritt: je Einstellung den Nachteil der Automatik bestimmen, Loop zur Konstruktion im Konzept, dann Code.
 Konzept 18, „Ziele“, „Tarnung: Zufallsverzögerungen“, „Wiederbelebung, Verbrauchsgüter, MP“, „Takt“.
 
 ### Zauber auf ein Ziel, das während des Wirkens stirbt · N
@@ -1672,7 +1653,7 @@ Konzept 18, „Tarnung: Zufallsverzögerungen“.
 Fällt der Hauptgegner, verschwinden die Gegner, die er im Kampf gerufen hat; die Zielreihenfolge rechnet ihren Schaden
 bis zu ihrem eigenen Fall und schlägt sie zuerst, auch wenn der Hauptgegner gleich fiele und sie mitnähme.
 Ort: Zielreihenfolge des Beastmaster im Crucible (K3).
-Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
 Konzept 21, „K3 – Wen RSR angreift: größter Nutzen für den Kampf und das Brett“.
 
 ### Crucible: Untergrenze und Ankunftsregel nur ohne bereites Horn · N
@@ -1680,7 +1661,7 @@ Konzept 21, „K3 – Wen RSR angreift: größter Nutzen für den Kampf und das 
 Ab Werk kommt Zähnefletschen nur, wenn kein anderes Horn bereit ist; steht eines bereit, deckt dich der Begleiter an
 deiner Untergrenze und vor einer Irrlicht-Explosion nicht, und ein weiterer Treffer kann den Lauf beenden.
 Ort: Zähnefletschen des Beastmaster im Crucible (K9, Regeln 1 und 3; K3, Ankunftsregel).
-Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
 Konzept 21, „K9 – Feindseligkeit: wer die Treffer nimmt und wo gekämpft wird“.
 
 ### Crucible: Rückstoßrolle im Kader ohne belegten Schaden · N
@@ -1688,7 +1669,7 @@ Konzept 21, „K9 – Feindseligkeit: wer die Treffer nimmt und wo gekämpft wir
 Die Kaderwahl hält einen Unhold für jeden Rückstoß, den BossModReborn nennt, auch wo der Stoß folgenlos bleibt; unter
 „Score“ kostet der Platz eine Bonusstufe der Teamgröße oder den Bonus des Teams einer Gattung.
 Ort: Kaderempfehlung im Crucible (K7, Gattungen aus BossModReborn).
-Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
 Konzept 21, „K7 – Kader vor dem Brett“.
 
 ### Beastmaster: gesenkte Treffsicherheit zählt gleichrangig als Schutz · N
@@ -1696,7 +1677,7 @@ Konzept 21, „K7 – Kader vor dem Brett“.
 Ultrasonics und Sticky Tongue zählen in der Hornwahl wie ein Schutzentfesseln, obwohl unbelegt ist, wie viel Schaden
 10 % Treffsicherheit abhält; sie können einen Begleiter verdrängen, der jeden Treffer seiner Art mindert.
 Ort: Hornwahl des Beastmaster (B2, B5) und Hornfenster im Crucible (K5, Stufe 2).
-Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
 Konzept 01, „C4 – Gesenkte Treffsicherheit zählt als Schutz, wo sie beziffert ist“; Konzept 21, „K5 – Zustände“.
 
 ### Crucible: Elementarschutz nach den Aktionen des Blatts · N
@@ -1704,7 +1685,7 @@ Konzept 01, „C4 – Gesenkte Treffsicherheit zählt als Schutz, wo sie beziffe
 Formic Pheromones und Strut zählen im Crucible nie als Schutz, obwohl das Blatt die Aktionen jedes Gegners nennt und
 das Aktionsblatt ihr Element; gegen Wasser-, Erd- oder Eiszauber bleibt dieser Schutz ungezählt.
 Ort: Hornwahl des Beastmaster im Crucible (C2, K5).
-Nächster Schritt: Zuordnung von `Action.Aspect` belegen, Konstruktion im Konzept prüfen, Code in Schritt 3.
+Nächster Schritt: Zuordnung von `Action.Aspect` belegen, Konstruktion im Konzept prüfen, dann Code.
 Konzept 21, „K5 – Zustände“.
 
 ### Crucible: gefütterter Begleiter ruht nur mit Lassi oder Lilie · N
@@ -1712,7 +1693,7 @@ Konzept 21, „K5 – Zustände“.
 Ein gefütterter Begleiter mit wenig LP ruht nicht mit, wenn er weder Lassi noch Lilie aß, auch wo ihn die Rast weit
 über seine LP mit Futter hebt; er geht ungeheilt in den nächsten Kampf.
 Ort: Vorauswahl der Campsite (K10, „Futter an der Rast“).
-Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
 Konzept 21, „K10 – Zwischen den Kämpfen (Campsite, Laden, Weg, Rauchbombe)“.
 
 ### Crucible: Rast rechnet mit der rohen Last statt mit Nettoverlust und Senke · N
@@ -1721,7 +1702,7 @@ Die Vorauswahl der Campsite rechnet die Strecke mit dem Schaden ohne die Heilung
 Last des Endkampfs so beim Fünffachen des gemessenen Verlusts. Begleiter ruhen seltener mit, und ein Endkampf-Heiler
 geht mit weniger LP in den Endkampf.
 Ort: Vorauswahl der Campsite (K10, „Last je Kampf“).
-Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
 Konzept 21, „K10 – Zwischen den Kämpfen (Campsite, Laden, Weg, Rauchbombe)“.
 
 ### Crucible: Schutz nach Plan wiegt die Senke statt des Fangwerts · N
@@ -1730,7 +1711,7 @@ Ohne Gegenstandsbonus geht ein gehaltener Schutzgegenstand in den Kampf mit der 
 Kampf 3 (roh 22 %) statt im Endkampf (roh 60 %), wo er mehr als doppelt so viel abfinge. Die Sicherheit ist nicht
 berührt.
 Ort: Schutz nach Plan im Gegenstandsschritt (K15, „Regel 1 – Schutz nach Plan“).
-Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
 Konzept 21, „K15 – Punkte der Bewertung“.
 
 ### Crucible: Kombo-Auslöser zählen für Excellence und TP-Erholung verschiedene Mengen · N
@@ -1738,7 +1719,7 @@ Konzept 21, „K15 – Punkte der Bewertung“.
 Heldenkrone und die Teile mit TP-Erholung haben denselben Auslöser, die Skala zählt ihn verschieden; eines der
 beiden Teile wiegt falsch, und welche Kombos auslösen, ist unbelegt.
 Ort: Skala für Ausrüstung, Stufen 2 und 4.
-Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
 Konzept 21, „Wirkungen außerhalb der Skala“.
 
 ### Crucible: Bewertung zählt keine Stapel und keine Teilwirkung von Excellence · N
@@ -1746,7 +1727,7 @@ Konzept 21, „Wirkungen außerhalb der Skala“.
 Wie viele Stapel des Schützenden Schilds zum Treffer stehen und ob Excellence jeden Angriff aufhebt, legt die
 Bewertung nicht fest; der Schild wiegt je nach Lesart 5 oder bis 40 % auf die magischen Treffer.
 Ort: Bewertung der Status bei Treffer und Block.
-Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
 Konzept 21, „Wirkungen außerhalb der Skala“.
 
 ### Crucible: Bewegungstempo ohne Messung im Kampf gewogen · N
@@ -1754,7 +1735,7 @@ Konzept 21, „Wirkungen außerhalb der Skala“.
 Die Mystischen Schuhe wiegen so viel wie −17,6 % erlittener Schaden, Genji-Rüstung und Streitaxt kosten 13 % Last,
 beides auf einer Schätzung aus zwei Brettern, die keine Messung im Kampf korrigiert.
 Ort: Skala für Ausrüstung, Stufe 4.
-Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
 Konzept 21, „Wirkungen außerhalb der Skala“.
 
 ### Crucible: Skala nimmt Nennwert und alten Rückfall statt der eigenen Messung · N
@@ -1763,7 +1744,7 @@ Ausweichen zählt mit dem Nennwert, gemessen wirkte es zu rund 0,8; der Auto-Ant
 statt der über 19 Mitschnitte gemessenen 47,1 %. Ausweich- und Angriffsteile wiegen um ein Fünftel bis ein Sechstel
 zu hoch.
 Ort: Skala für Ausrüstung, Ausweichen und Tempo.
-Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
 Konzept 21, „Wirkungen außerhalb der Skala“.
 
 ### Crucible: K2 hält ein Horn nur, solange ein anderes bereit ist · N
@@ -1771,14 +1752,14 @@ Konzept 21, „Wirkungen außerhalb der Skala“.
 Steht ein Begleiter draußen und ist kein anderes Horn bereit, kommt der für spätere Gegner gehaltene und ersetzt
 ihn; gegen die erwarteten Gegner fehlt er dann.
 Ort: Hornwahl nach Lage (K2, gebaut).
-Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
 Konzept 21, „Crucible of the Unbroken: Bretter und Kämpfe“.
 
 ### Crucible: Schwächezuschlag mit kritischen und gestärkten Treffern gemessen · N
 
 Kritische Treffer und zeitweise Schadensstärkungen gehen in das Verhältnis ein; treffen sie schwache und andere Gegner
 ungleich, verschiebt sich der Zuschlag und damit, welcher Begleiter den langen Einsatz bekommt. Ort: K1, Zuschlag
-gemessen, Gegenthese 3. Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3. Konzept 21,
+gemessen, Gegenthese 3. Nächster Schritt: Konstruktion im Konzept prüfen, dann Code. Konzept 21,
 „K1 bis K3 zur Laufzeit: Zuschlag und Reihenfolge“.
 
 ### Crucible: Verkaufsrückfrage im deutschen Client · N
@@ -1786,7 +1767,7 @@ gemessen, Gegenthese 3. Nächster Schritt: Konstruktion im Konzept prüfen, Code
 „Sell and buy“ prüft die Rückfrage des Spiels an einem nur englisch belegten Wortlaut; im deutschen Client hält es
 bei jedem Verkauf an oder erkennt ein falsches Stück nicht.
 Ort: Verkauf im letzten Laden, Wahl (B) (A1027).
-Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
 Konzept 21, „Plätze über das Brett“.
 
 ### Crucible: Zufluss der Beute ohne Beuterate und ohne Mindestzahl an Fenstern · N
@@ -1794,7 +1775,7 @@ Konzept 21, „Plätze über das Brett“.
 Ohne Diebesausrüstung erwartet der Laden mehr Beute, als kommt, und kauft früh zu wenig Heilung; mit ihr kommt
 mehr, und das Inventar läuft voll. Schon ein gezähltes Fenster gilt als Mittel.
 Ort: Was gilt (Verbund), 1.
-Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
 Konzept 21, „Plätze über das Brett“.
 
 ### Crucible: Verkaufsvorrat gierig statt über die Kombinationen gewählt · N
@@ -1802,7 +1783,7 @@ Konzept 21, „Plätze über das Brett“.
 Der Laden wählt Verkäufe und Käufe Stück für Stück; ein Satz aus zwei Verkäufen und einem starken Teil samt Heilung,
 der mehr Sicherheit bringt, kann ihm entgehen.
 Ort: Verkaufbarer Vorrat, Optionen (A1014).
-Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
 Konzept 21, „Plätze über das Brett“.
 
 ### Crucible: Füllen ab der Levelgrenze, wo jeder Nachzügler an der Grenze von 255 steht · N
@@ -1810,7 +1791,7 @@ Konzept 21, „Plätze über das Brett“.
 Unter Level bleiben Plätze leer, die Begleiter ab der Levelgrenze ohne Kosten für die Nachzügler füllen könnten, wo
 jeder Nachzügler ohnehin die Grenze von 255 je Lauf erreicht; Reserve und Erfahrung der Gefüllten fallen weg.
 Ort: Gegenposition (b) unter „Zusammengeführt“.
-Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
 Konzept 21, „Leveln“.
 
 ### Masked Carnivale: Kontrollketten gegen die anfälligen Hauptgegner der Stufen 6 und 24 nicht gewogen · N
@@ -1819,7 +1800,7 @@ Auf Stufe 6 sind die Katoblepas für Bind und Slow anfällig und nicht mit dem V
 Viking für Bind und Slow, Viking und Magus für Tod und festen Schaden; kein Führer löst sie mit eigener Mechanik, und ob
 eine Kette die Akte kürzt, ist nicht gerechnet.
 Ort: Kontrollketten im Satz.
-Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
 Konzept 22, „Kontrollketten im Satz“.
 
 ### Tiefe Gewölbe: Demiklon vor dem Pull · N
@@ -1827,7 +1808,7 @@ Konzept 22, „Kontrollketten im Satz“.
 In Eureka Orthos kommt Unei erst im Bosskampf; ihr Schild und ihre Heilung fehlen beim ersten Treffer, und der Einsatz
 kostet im Kampf einen Moment ohne Aktion. Ob ein Demiklon vor dem Pull den Boss selbst angreift, ist unbelegt.
 Ort: Einsatz der Demiklone gegen einen Boss.
-Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
 Konzept 23, „Tiefe Gewölbe: Magicite, Demiklone und Weihrauch“.
 
 ### Erster Aufbau der Rotationen: Frist von einem GCD nicht hergeleitet · N
@@ -1835,7 +1816,7 @@ Konzept 23, „Tiefe Gewölbe: Magicite, Demiklone und Weihrauch“.
 Lädt das Plugin im Kampf oder wechselt er im Kampf erstmals auf einen Job, setzt die Rotation bis zu einen GCD lang
 keine Aktion, auch keine Heilung, wo ein stehendes Bild 0,45 bis 1,1 s gekostet hätte.
 Ort: Aufschub des Baus der Rotationen eines Jobs.
-Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
 Konzept 24, „Der erste Aufbau der Rotationen eines Jobs“.
 
 ### Fehlertoleranz: Feldlesung über einen Nullzeiger außerhalb des try · N
@@ -1843,42 +1824,42 @@ Konzept 24, „Der erste Aufbau der Rotationen eines Jobs“.
 Liest ein Detour außerhalb des try ein Feld über einen Zeiger der Spielstruktur, der in einer Lage `null` ist, endet das
 Spiel mitten im Kampf; die Regel erlaubte das.
 Ort: Detours, Prüfmittel der Hook-Fangstellen.
-Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
 Konzept 24, „Fehlertoleranz: Code, den das Spiel aufruft“.
 
 ### ExceptionTrace: Kosten fremder Ausnahmen ungemessen · N
 
 Wirft ein fremdes Plugin je Bild, erhebt RSRs Melder je Bild einen Stapel; diese Framezeit sieht keine Kostenzeile.
 Ort: `ExceptionTrace`, Kostenzeile.
-Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
 Konzept 24, „Fehlertoleranz: Code, den das Spiel aufruft“.
 
 ### Abhängigkeiten: keine begründete Ausnahme für eine nicht übernehmbare Fassung · N
 
 Eine neue Fassung, die nicht baut oder ein Dalamud verlangt, das bei ihm noch nicht läuft, sperrt jeden Push, auch eine
 dringende Korrektur einer Kampfregel; eingetragen lüde RSR bei ihm nicht.
-Ort: `check_package_updates.py`. Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Ort: `check_package_updates.py`. Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
 Konzept 24, „Abhängigkeiten auf dem neuesten Stand“.
 
 ### CI: Build und Schalterproben ohne Vergleichsbasis · N
 
 Keine Wirkung im Kampf; ein PR nur mit Konzepten baut trotzdem, und eine neue Compilerfassung startet die
 Schalterproben nicht, sobald sie nur bei Änderung laufen. Ort: `build.yaml`, Schritte zu Build-Eingaben und
-Schalterproben. Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Schalterproben. Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
 Konzept 24, „Kosten der CI“.
 
 ### Remote-Branches: Branch ohne eigenen Commit gilt als Löschfall · N
 
 Keine Wirkung im Kampf; ein frisch angelegter Branch ohne eigenen Commit wird ihm als Löschfall gemeldet, obwohl an ihm
 gearbeitet werden kann. Ort: `check_sync_state.py`, Löschfälle der Remote-Branches.
-Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3. Konzept 24, „Zustand der Remote-Branches“.
+Nächster Schritt: Konstruktion im Konzept prüfen, dann Code. Konzept 24, „Zustand der Remote-Branches“.
 
 ### PvP: Chain Stratagem nur auf Guard, halbierter Guard ausgelassen · N
 
 Der Gelehrte hält Chain Stratagem zurück, bis ein Gegner Guard zieht; einen Gegner mit halbiertem Guard greift RSR
 selbst nur mit Aktionen an, die Guard übergehen.
 Ort: Gelehrten-Rotation in PvP, Zielwahl unter Guard.
-Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
 Konzept 25, „PvP: Ziele unter Guard und Unverwundbarkeit“.
 
 ### PvP: Zielwahl ohne Verwundbarkeit und Minderung des Ziels · N
@@ -1886,7 +1867,7 @@ Konzept 25, „PvP: Ziele unter Guard und Unverwundbarkeit“.
 Bei gleichen LP schlägt RSR das Ziel unter Rampart (−50 %) statt das unter Rampage (+25 %), und eine Hinrichtung geht
 auf ein Ziel, das sie überlebt.
 Ort: Zielwahl in PvP, Hinrichtungen.
-Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
 Konzept 25, „PvP: Wechselwirkungen und Synergien“.
 
 ### PvP: Nebula auch vor einem sicheren Kill gemieden · N
@@ -1894,7 +1875,7 @@ Konzept 25, „PvP: Wechselwirkungen und Synergien“.
 RSR verzichtet 8 s auf eine Revolverklinge unter Nebula, auch wenn eine Hinrichtung sie töten würde oder
 kein anderes Ziel in Reichweite ist.
 Ort: Gegner mit Stacheln in PvP.
-Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
 Konzept 25, „PvP: Einschränkungen“.
 
 ### PvP: Meteodrive tötet mit 12.000 oder 24.000 · N
@@ -1902,14 +1883,14 @@ Konzept 25, „PvP: Einschränkungen“.
 Mit 24.000 als Maß geht Meteodrive auf ein Ziel, das sich in den 3 s bis zum Nachschlag über die Grenze heilt und
 überlebt; mit 12.000 bleibt ein Ziel verschont, das der Nachschlag sicher tötete.
 Ort: Limit-Break-Pfad in PvP, Meteodrive.
-Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
 Konzept 25, „PvP: Limit Break“.
 
 ### PvP: Bravery nur auf dich · N
 
 Ein Mitglied in der kritischen Klasse, das Bravery 25 % weniger Schaden nehmen ließe, bekommt es nicht.
 Ort: Bravery in den Rotationen des physischen Fernkampfs.
-Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
 Konzept 25, „PvP: Wechselwirkungen und Synergien“.
 
 ### PvP: Zeitpunkte von Holy Sheltron, Smite, Swift und Elixir ohne Abwägung · N
@@ -1918,14 +1899,14 @@ Smite wartet auf 25 % LP, auch gegen ein Ziel unter Guard, das nur Smite träfe;
 und fehlt beim Stun; Holy Sheltron lässt Gegner bei 5 bis 6 y aus; das Elixir beginnt, während ein Gegner aus 25 y
 trifft.
 Ort: Rotationen der Nahkämpfer, des Paladins, Elixir in `TryPvPEmergency`.
-Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
 Konzept 25, „PvP: Jobs“.
 
 ### PvP: Limit Breaks mit Schutz- oder Heilteil nur gegen Gegner · N
 
 Southern Cross und Advent of Chocobastion gehen nur nach Gegnern, nie zur Rettung eines Mitglieds.
 Ort: Limit-Break-Pfad in PvP.
-Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
+Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
 Konzept 25, „PvP: Limit Break“.
 
 ### PvP: Bedingung von Sky High und Eventide zwischen Schaden und Schutz · N
@@ -1933,7 +1914,7 @@ Konzept 25, „PvP: Limit Break“.
 Sky High und Eventide stehen unter einer Schadensart und unter Schutz; ob beide Bedingungen gelten oder eine vorgeht,
 ist nicht festgelegt. Geht der Limit Break für Schaden, fehlt er als Schutz, wenn Guard fällig wird.
 Ort: Limit-Break-Pfad in PvP.
-Nächster Schritt: im Loop festlegen, welche Bedingung gilt; Code in Schritt 3.
+Nächster Schritt: im Loop festlegen, welche Bedingung gilt; dann Code.
 Konzept 25, „PvP: Limit Break“.
 
 ### PvP: Trank, Heilung außerhalb des Kampfes und Wiedereinschalten nach dem Tod ohne belegten Grund · N
@@ -1944,14 +1925,6 @@ zuließe, und Heilungen ohne Gefahr kosten MP und Abklingzeiten.
 Ort: Arzneien, Sperre der Heilung außerhalb des Kampfes, Wiedereinschalten nach dem Tod.
 Nächster Schritt: je Ausnahme den Grund an Spiel und Code belegen; ohne technischen Grund aufheben.
 Konzept 25, „PvP: Einschränkungen“.
-
-### PvP: Heilschwellen der PvP-Rotationen ungeprüft · N
-
-`check_heal_threshold_forecast.py` nimmt die PvP-Rotationen aus. Liest eine ihrer Heilschwellen die aktuelle statt der
-vorhergesagten Gesundheit, heilt RSR in PvP später als in PvE.
-Ort: Heilschwellen in `<JOB>_Default.PVP.cs`, `check_heal_threshold_forecast.py`.
-Nächster Schritt: in Schritt 3 die Schwellen am Code lesen; das Prüfskript auf die PvP-Rotationen ausdehnen.
-Konzept 25, „PvP: Prüfmittel“.
 
 ### WrathCombo: PvP-Regeln je Job nicht abgeglichen · N
 
@@ -1966,26 +1939,6 @@ Konzept 15, „Antwort“; Konzept 25, „PvP: Quellen“.
 Die Sonderfälle für M10S, M11S, Orbonne, Lakshmi und Lich in `DataCenter` sind gelesen, nicht gegen ihre Kämpfe
 geprüft (Konzept 19, Zeile „`DataCenter`, inhaltlich“). Nächster Schritt: je Sonderfall das BossMod-Modul und, wo
 vorhanden, einen FFLogs-Report des Kampfes dagegenhalten; was nicht stimmt, als Defekt erfassen.
-
-### A4a: die gelöschte Zeile je Datei gegen Bedingung 3 · N
-
-Die Zerlegung von `GeneralGCD` in benannte Stufen löschte je Datei eine Zeile (BLU, PhantomDefault, PCT, SAM, SMN).
-War sie eine Anweisung, wirken diese Rotationen anders als vor dem Umbau, obwohl das Konzept Verhaltensgleichheit sagt.
-Ort: Commits 4889395f, 157a9ad3, e6428c19, e07ceb4b, 672e92ee. Nächster Schritt: in Schritt 3 die gelöschte Zeile je
-Commit lesen und gegen die Abnahmebedingung 3 halten. Konzept 04, „A4a · Zweige oberster Ebene zu benannten Stufen“.
-
-### Second Wind: Webe-Platz nur unter der Heilschwelle? · N
-
-Belegt Second Wind der Fernkämpfer und Nahkämpfer einen Webe-Platz auch über der Heilschwelle, fehlt der Platz einer
-Schadensfähigkeit, und Second Wind fehlt, wenn der Spieler danach Schaden nimmt. Ort: `HealSingleAbility` der Jobs
-mit Second Wind. Nächster Schritt: Bedingung in Schritt 3 am Code. Konzept 04, „Prüfmittel und Prüfgrad“.
-
-### Bewegungsaktionen in PvP nicht erhoben · N
-
-Die Erhebung der Bewegungsaktionen gegen die Slots `MoveForwardAbility` und `MoveBackAbility` nennt nur PvE-Aktionen;
-PvP hat eigene, etwa Epicycle des Astrologen. Ist eine nicht verdrahtet, bleibt der Spieler in PvP stehen, wo RSR ihn
-bewegen soll. Nächster Schritt: alle PvP-Aktionen mit Ortsänderung aus den Blättern erheben, gegen den Code in
-Schritt 3. Konzept 05, „Bewegungsfähigkeiten“.
 
 ### Occult Crescent: Aufnahme in die Flächenliste ungeprüft · N
 
@@ -2134,7 +2087,7 @@ unterbrochen wird, und dass die Treffer eines Rudels landen, bevor eine Heilung 
 nicht, geht je unterbrochenem großem Cast eine Minderung umsonst aus; stimmt die zweite nicht, mindert RSR vor einem
 Rudel öfter als nötig.
 Ort: Flächengröße, Weg für große unterbrechbare Casts und Serie.
-Auflösung: je Annahme eine Vorhersage in `predictions/` (Schritt 3), ausgewertet am nächsten ACT-Mitschnitt mit großen
+Auflösung: je Annahme eine Vorhersage in `predictions/`, ausgewertet am nächsten ACT-Mitschnitt mit großen
 unterbrechbaren Casts und Rudeln.
 Konzept 13, „Anforderungen und tragende Annahmen“.
 
@@ -2154,7 +2107,7 @@ dass jede ausgeführte Aktion durch `UseActionLocation` läuft (T5), und dass da
 dessen Wirken mit dem Marker endet (T8). Stimmt eine nicht, dreht RSR in einen Blick oder vom echten Auge weg, bis der
 Rückfall nach einem Treffer greift.
 Ort: Blickwache.
-Auflösung: je Annahme eine Vorhersage in `predictions/` (Schritt 3); T8 entscheidet erst ein Upload aus Windurst
+Auflösung: je Annahme eine Vorhersage in `predictions/`; T8 entscheidet erst ein Upload aus Windurst
 (Shinryu, Hollow King).
 Konzept 03, „Anforderungen und tragende Annahmen (Blickwache)“.
 
