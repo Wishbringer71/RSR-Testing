@@ -30,10 +30,9 @@ Laufender Auftrag und seine Reihenfolge (16.12.2026, sein Wort: „halte dich an
 konzepte in sich selbst, dann code mit konzepten abgleichen und nicht immer alles miteinander vermischen! trial & error
 ist untersagt“): (1) alle Konzepte einzeln auf Fehler prüfen, ohne Code; (2) Audit je Konzept; (3) Code gegen die
 berichtigten Konzepte; danach, jeweils getrennt und in dieser Folge, die Punkte unter „Offene Arbeit“, die sein Datum
-16.12.2026 tragen: die Frage zu den Herkunftsangaben in den Regeln, der Limit Break bei Shinryu, die überflüssigen
-Heilungen; dann seine Frage vom 19.12.2026 zu Zitaten im Code und D3 und sein Auftrag vom selben Tag, Regeln und Kommentierung
-zu trennen; zuletzt die Plugins, die einen Limit Break
-verhindern können.
+16.12.2026 tragen: der Limit Break bei Shinryu, die überflüssigen Heilungen; dann seine Frage vom 19.12.2026 zu Zitaten
+im Code und D3 und sein Auftrag vom selben Tag, Regeln und Kommentierung zu trennen; zuletzt die Plugins, die einen
+Limit Break verhindern können.
 
 ## Defekte
 
@@ -570,15 +569,6 @@ Nächster Schritt: am Code und an BossModReborns `PartyState` klären, ob die Pl
 sind; dann die Hilfe auf das genannte Mitglied.
 Konzept 09, „Hilfe für das Ziel eines Tankbusters“.
 
-### Herkunfts-, Fassungs- und Datumsangaben in den Regeln
-
-Seine Frage vom 16.12.2026, gestellt mit „danach“ (nach der laufenden Prüfung aller Konzepte): „was sollen solche
-hinweise in den regeln, die auf ursprünge verweisen und auf regelversionierungen oder datum? … Was hilft das bei der
-regeleinhaltung?“, am Beispiel der Zeile „Ausgang: Fassung V5i …“ unter der REGEL in `CLAUDE.md`. Ohne Wirkung im
-Kampf; jede solche Angabe kostet Kontext in jeder Sitzung. Nächster Schritt: ihm die Frage beantworten (welche Angabe
-eine Entscheidung beim Arbeiten ändert, welche nicht); danach, was er dazu aufträgt. Maßstab: `regeldateien.md`
-(„Jede Regel hier ändert eine Entscheidung beim Arbeiten“).
-
 ### Limit Break bei Shinryu (Unreal) wird nicht ausgeführt · N
 
 Sein Auftrag vom 16.12.2026, mit „danach“: „herausfinden, warum der limitbreak bei unreal shinryu immer noch nicht
@@ -618,7 +608,10 @@ Ereignisse) und Prüfauftrag (Trennung von Regel und Kommentierung). Betroffen: 
 Wirkung im Kampf; jede Zeile davon kostet Kontext in jeder Sitzung. Nächster Schritt: im vollen Loop mit Antithese
 Optionen erheben (Nullvariante; Regeln rein, Kommentierung als eigene Datei je Regeldatei, ungeladen; Kommentierung im
 Archiv), je Option Wirkung auf die Befolgung und auf die Prüfmittel (`check_rule_files.py`, `regel.sha256`, Hooks, die
-Regeltext zitieren); dann umsetzen. Verwandt: „Herkunfts-, Fassungs- und Datumsangaben in den Regeln“.
+Regeltext zitieren); dann umsetzen. Ergebnis seiner Frage vom 16.12.2026 (A1202): Eine Entscheidung beim Arbeiten ändern
+nur die Einordnung (seine Vorgabe oder meine Ableitung), der Grund in einem Halbsatz und der Hinweis, dass dieselbe
+REGEL in seinen Einstellungen steht; Quelle, Fassung, Datum, Archivnummern, wörtliche Zitate und Fallgeschichten ändern
+keine.
 
 ### Plugins, die einen Limit Break verhindern können
 

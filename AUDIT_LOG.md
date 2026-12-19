@@ -38344,6 +38344,35 @@ Archiveintrag waren.
   fehlgeschlagen; Revisionsprüfstand grün, sein Mutanten-Selbsttest erkennt 31 von 31 Defekten. Laufzeit nicht
   beobachtet.
 
+### A1202 · Seine Frage: was Herkunfts-, Fassungs- und Datumsangaben in den Regeln zur Einhaltung beitragen (19.12.2026)
+
+Seine Frage vom 16.12.2026: „was sollen solche hinweise in den regeln, die auf ursprünge verweisen und auf
+regelversionierungen oder datum? … Was hilft das bei der regeleinhaltung?“, am Beispiel der Zeile „Ausgang: Fassung V5i
+aus Wishbringer71/LLM-Framework …“ unter der REGEL. Beantwortet nach Schritt 3, am Stand 339aee6e0; Maßstab
+`regeldateien.md`: „Jede Regel hier ändert eine Entscheidung beim Arbeiten. Was das nicht tut — Zitate,
+Fehlergeschichten, Quellenangaben, Umgebungsdetails —, gehört ins Archiv“.
+- *Umfang:* CLAUDE.md, sechs Regeldateien, drei Skills, gezählt am 19.12.2026: CLAUDE.md 69 Datumsangaben, 62 Archiv-
+  oder Widerrufsnummern, 109 öffnende Anführungszeichen (Zitate von ihm, aber auch Options- und Abschnittsnamen) bei
+  7621 Wörtern; die übrigen Dateien zusammen 45 Daten, 50 Nummern, 71 Anführungszeichen.
+- *Was eine Entscheidung ändert:* (1) die Einordnung einer Regel als seine Vorgabe oder meine Ableitung: Sie
+  entscheidet, ob ich sie ohne ihn ändern darf und ob ich sie ihm als seine vorhalten darf (CLAUDE.md, „Als was seine
+  Angaben gelten“); (2) der Grund in einem Halbsatz: Die REGEL lässt bei einer Lage ohne Wortlaut den erkennbaren Zweck
+  entscheiden, und ohne Grund ist der Zweck nicht erkennbar; (3) dass dieselbe REGEL in seinen Einstellungen steht:
+  Daraus folgt, ihm nach einer Änderung den Wortlaut zu geben. (3) steht schon unter „Was wann gilt“; die Zeile unter
+  der REGEL wiederholt es.
+- *Was keine ändert:* Quelle und Fassung (V5i, LLM-Framework), Datum der Eintragung, Liste der Archivnummern, das Datum
+  einer Vorgabe, der wörtliche Satz von ihm, die Fallgeschichte und die Archivnummer zum Fall. Keines davon wählt beim
+  Arbeiten zwischen zwei Handlungen; alle kosten in jeder Sitzung Kontext, und CLAUDE.md wird nach jeder Komprimierung
+  ganz gelesen. Sie widersprechen dem eigenen Maßstab in `regeldateien.md`.
+- *Gegenposition, geprüft:* Der wörtliche Satz verhindere, dass eine Umschreibung seine Vorgabe aufweicht. Hält nur
+  teilweise: Bindend ist der Text der Regel; weicht er von seinem Satz ab, ist die Regel falsch und wird berichtigt, der
+  Satz belegt das im Archiv. Eine Datumsangabe helfe, eine veraltete Messung zu erkennen („gemessen 27.10.2026“): Das
+  trifft nur Umgebungsfakten, nicht Arbeitsanweisungen, und auch dort entscheidet erst eine neue Messung.
+- *Folge:* Ein Defekt an den Regeldateien, keine Arbeit aus der Frage; er gehört zu seinem Auftrag vom 19.12.2026,
+  Regeln und Kommentierung zu trennen (TODO „Regeln als Arbeitsanweisungen, Konkretisierung in einer Kommentierung“).
+  Der TODO-Eintrag zur Frage ist geschlossen, sein Ergebnis steht im Eintrag zum Auftrag.
+- *Prüfgrad:* statisch an den Regeldateien; Zählung mit `grep` (Muster: Datum, `A`/`C` mit Nummer, „).
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
