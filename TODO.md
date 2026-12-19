@@ -134,14 +134,6 @@ Ort: `TankbusterTable.PredictedShare`, Kandidaten des Plans.
 Nächster Schritt: am Code messen, auf welchem Gegner P die Debuffs liest; Debuffs nur am Wirkenden; Code in Schritt 3.
 Konzept 09, „Die Rechnung“.
 
-### Urflackern: kritischer Schadensausteiler verliert gegen einen ungemessenen Tankbuster · N
-
-Der Krieger hält Urflackern für einen nur möglichen Tod am ungemessenen Tankbuster zurück, und ein Schadensausteiler,
-der am nächsten Treffer sicher stirbt, bekommt es nicht; seine Ordnung stellt die Gefährdung vor die Rolle.
-Ort: `WAR_Reborn.WinsTriageOverWarrior`.
-Nächster Schritt: Code in Schritt 3 nach der Zeile „Schadensausteiler“ der Triage.
-Konzept 09, „Die Triage: wer verzichtet, wenn beide es brauchen“.
-
 ### Doppelter Tankbuster: Hilfe nach der Zahl der Wirkungen statt nach dem Schutz · N
 
 Bei einem Tankbuster auf beide Tanks geht die Hilfe an den Tank mit einer großen Minderung statt an den mit zwei
@@ -511,13 +503,6 @@ Konzept 03, „Bewegungssperre beim Wirken und die KI von BossMod“.
 Mit eingeschalteter Bewegungssperre greifen Vorlauf und Pause nicht, und ein Zauber bricht in Gefahr wie ohne Regel;
 der Median als Schwelle lässt rund die Hälfte der erreichbaren Brüche durch. Nächster Schritt: Loop zur Konstruktion im
 Konzept. Konzept 03, „Zauberbeginn vor dem eigenen Gehen: gelernter Vorlauf und Pause“.
-
-### Geteiltes Leid: Bedingung 5 nicht je Kandidat · N
-
-Bei drei und mehr Tanks in der Gruppe kann ein Tank mit zu wenig LP Empfänger von Geteiltem Leid werden.
-Ort: Zielwahl von Geteiltem Leid.
-Nächster Schritt: Bedingung 5 als Filter; Code in Schritt 3.
-Konzept 09, „Tankwechsel nach einem Tankbuster: Geteiltes Leid auf den anderen Tank“.
 
 ## Offene Arbeit
 

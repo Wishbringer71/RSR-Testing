@@ -36,12 +36,12 @@ public sealed partial class SMN_Reborn
 	/// to a whole cycle for the next Solar. Not while the burst summon comes by the next GCD - that wait is the burst rule's
 	/// own - and not with another Summoner in the party, where the phase book decides.
 	/// </summary>
-	/// <param name="bigSummonReady">Whether the burst summon is ready by the next GCD.</param>
-	private bool SearingLightOnCooldownAlone(bool bigSummonReady)
+	/// <param name="burstSummonReady">Whether the summon that opens the burst is ready by the next GCD.</param>
+	private bool SearingLightOnCooldownAlone(bool burstSummonReady)
 	{
 		// Out of combat its own check holds it (ModifySearingLightPvE: InCombat). A974: only where the group's raid buffs come
 		// in this fight - the grid "on cooldown" aligns with; without them it fell beside every burst phase.
-		return IsBurst && !bigSummonReady && !AnotherSummonerInParty && SearingLightPvE.EnoughLevel && GroupBurstWatch.AnySeen;
+		return IsBurst && !burstSummonReady && !AnotherSummonerInParty && SearingLightPvE.EnoughLevel && GroupBurstWatch.AnySeen;
 	}
 
 	/// <summary>
@@ -50,11 +50,12 @@ public sealed partial class SMN_Reborn
 	/// before one - not on cooldown beside them (Pilgrim's Traverse: 17 to 32 s ahead of Solar). Solar keeps the first claim:
 	/// the burst summon still waits up to a GCD for the buff.
 	/// </summary>
-	/// <param name="bigSummonReady">Whether the burst summon is ready by the next GCD - then the burst rule decides.</param>
+	/// <param name="burstSummonReady">Whether the summon that opens the burst is ready by the next GCD - then the burst rule
+	/// decides; before Bahamut or Phoenix, which share its recast, it does not.</param>
 	/// <param name="inOrBeforeDemi">Whether a big summon stands, or one comes by the next GCD.</param>
-	private bool SearingLightInAnyDemiAlone(bool bigSummonReady, bool inOrBeforeDemi)
+	private bool SearingLightInAnyDemiAlone(bool burstSummonReady, bool inOrBeforeDemi)
 	{
-		return IsBurst && !bigSummonReady && inOrBeforeDemi && !AnotherSummonerInParty && SearingLightPvE.EnoughLevel
+		return IsBurst && !burstSummonReady && inOrBeforeDemi && !AnotherSummonerInParty && SearingLightPvE.EnoughLevel
 			&& !GroupBurstWatch.AnySeen;
 	}
 }

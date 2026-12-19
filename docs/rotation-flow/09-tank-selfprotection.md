@@ -70,7 +70,7 @@ geprüft, nicht im Spiel beobachtet; „Modell“: gegen ein Modell der Regel, n
 | # | Vorgabe | prüfbares Kriterium | Ort | Beleg | Messweg |
 |---|---|---|---|---|---|
 | W1 | Urflackern nach seinen Kriterien (seine Vorgabe, 29.09.2026) | Urflackern geht an ein anderes Mitglied nur, wenn der Krieger keinen Bedarf (a) oder (b) hat oder das Mitglied die Triage gewinnt | „Krieger: Urimpuls für sich oder Urflackern für andere“, „Die Triage: wer verzichtet, wenn beide es brauchen“ | statisch | keiner |
-| W2 | Auf wen: nach Gefährdung, bei gleicher Heiler vor Tank vor Schadensausteiler (dieselbe Vorgabe) | „By danger“ wählt wie die Heilzielwahl | „Bewertung nach seinen Kriterien“, „Auf wen?“ | statisch | keiner |
+| W2 | Auf wen: nach Gefährdung, bei gleicher Heiler vor Tank vor Schadensausteiler (dieselbe Vorgabe) | „Most in danger of dying first …“ (`ByDanger`) wählt wie die Heilzielwahl | „Bewertung nach seinen Kriterien“, „Auf wen?“ | statisch | keiner |
 | W3 | Sicherheit vor Sparsamkeit (Rangordnung; D2) | Abschütteln wartet, solange es ein gedrücktes oder gebrauchtes Glied aufhöbe, außer der gemessene Raidwide tötet einen Heiler oder mehr als ein Mitglied | „Andere Pfade, die dem Plan ein Glied nehmen“, K1 | Modell (Selbsttest) | keiner |
 | F1 | Sicherheit vor Schaden, gewichtet mit der Wahrscheinlichkeit | ein Marker oder ein bekannter Tankbuster auf einem anderen Mitglied lenkt die Hilfe jedes Tanks und die Einzelabwehr der Heiler auf es | „Hilfe für das Ziel eines Tankbusters“ | Protokoll vom 25.10.2026 | „single defence -> Intervention … on <Mitglied>“, je Aktion |
 | F2 | Unter einer Unverwundbarkeit keine Hilfe (sein Vorschlag, 04.10.2026); das geringste Mittel | unter „Spend only …“ keine Hilfe für ein Mitglied, das jeden gewirkten Tankbuster über den Einschlag hinaus unverwundbar nimmt, und keine für einen gemessenen Tankbuster, der weniger nimmt als ein großer Schild und die Schwelle der Einzelheilung lässt | „Hilfe für das Ziel eines Tankbusters“, „Zielwahl“ | statisch | „tankbuster help held: … takes …% of max HP and leaves …%“; Ablehnung „NoTankbusterHereNeedsIt“ |
@@ -173,8 +173,7 @@ falsch* (eine andere wäre besser), *ausgeliefert, und nichts ändert sich – w
   Fertigkeitensperre, oder wenn der Druck nach dem Zufügen ankommt – tragende Annahme.
 - *Urflackern.* Kein Defekt: widerlegt – ohne Zurückhaltung ginge Urflackern an ein Mitglied, während der Krieger
   Urimpuls für einen angekündigten Tankbuster braucht (seine Vorgabe). Option falsch: ein kritischer Schadensausteiler
-  sollte gegen (a) gewinnen; der Code lässt ihn verlieren (TODO,
-  „Urflackern: kritischer Schadensausteiler verliert gegen einen ungemessenen Tankbuster“). Nichts ändert sich: fällt
+  sollte gegen (a) gewinnen; er gewinnt, solange der Krieger nicht selbst kritisch ist. Nichts ändert sich: fällt
   Urimpuls nicht vor dem Tankbuster („single enemies“ aus), greift nur (b).
 - *Hilfe für das Ziel eines Tankbusters.* Kein Defekt: widerlegt – ohne die Regel erreichte keine Hilfe gezielt das Ziel
   („Im Kampf“ unter „Hilfe für das Ziel eines Tankbusters“). Option falsch: Hilfe für einen kleinen Tankbuster kostet
@@ -1278,7 +1277,7 @@ braucht, trägt deshalb keinen Grund, Nascent Flash zurückzuhalten.
 - Nascent Flash liegt im Heilpfad der Fähigkeiten (`HealSingleAbility`, Upstream c3fac720b). Dieser läuft im
   Dispatch vor der Einzelabwehr und vor dem allgemeinen Pfad. Ziel ist ein Mitglied unter
   `Nascent Flash Heal Threshold` (0,6, Vorausschau), nicht unverwundbar, gewählt nach „Nascent Flash target
-  priority": ab Werk „By danger", die Heilzielwahl (`TargetType.Heal`, Abschnitt „Auf wen?"); die drei übrigen
+  priority": ab Werk „Most in danger of dying first …" (`ByDanger`), die Heilzielwahl (`TargetType.Heal`, Abschnitt „Auf wen?"); die drei übrigen
   Einstellungen nach dem niedrigsten **Prozentsatz der aktuellen Gesundheit** (ohne Vorausschau, ohne Barriere),
   Heiler zuerst oder nur Heiler (Stand 16.11.2026).
 - Bloodwhetting fällt für sich
@@ -1344,7 +1343,7 @@ zuerst, nach absoluten effektiven Punkten; mit „Choose the heal target by dang
 Rolle. Die drei vorhandenen Einstellungen tun es nicht: „Lowest HP party member" sortiert nach aktuellem Prozentsatz und
 übergeht Barriere und Verlauf; „Healers first" zieht jeden Heiler unter der Schwelle einem sterbenden Schadensausteiler
 vor, was die Rollenordnung über die Gefährdung stellt; „Healers only" lässt alle anderen aus. **Deshalb eine vierte
-Einstellung: „By danger" — die Heilzielwahl.** Die drei bestehenden behalten ihre Bedeutung, weil ihr Text bindet.
+Einstellung: „Most in danger of dying first …" (`ByDanger`) — die Heilzielwahl.** Die drei bestehenden behalten ihre Bedeutung, weil ihr Text bindet.
 
 **Was beim Ziel vorhanden ist:**
 - *Schilde* zählen in der kritischen Klasse (effektive Gesundheit). Wer hinter einer Barriere steht, fällt nicht in
@@ -1397,9 +1396,7 @@ Schadensausteiler ist es. Seine Ordnung stellt die Gefährdung vor die Rolle; di
 (Konzept 07, „Die Rangfolge der Zielwahl“). Gegen einen gemessenen Bedarf entscheidet der Plan (Abschnitt
 „Andere Pfade, die dem Plan ein Glied nehmen“). *Preis:* Der Krieger nimmt den ungemessenen Tankbuster ohne −19 % in
 4 s, −10 % bis 8 s und 400 Potenz Barriere; tötet der Treffer genau um diesen Teil, fängt ihn nur die Unverwundbarkeit
-über die Meldung (Abschnitt „Ein gemeldeter Treffer, der tötet“), und ein toter Tank kostet meist den Kampf. Der Code
-lässt den Schadensausteiler auch gegen (a) verlieren (Defekt, TODO,
-„Urflackern: kritischer Schadensausteiler verliert gegen einen ungemessenen Tankbuster“).
+über die Meldung (Abschnitt „Ein gemeldeter Treffer, der tötet“), und ein toter Tank kostet meist den Kampf. Dieselbe Tabelle gilt für jede Hilfe eines Tanks, die ihm ein eigenes Glied nimmt (Nascent Flash, Herz des Korunds), an einer Stelle (`HelpWinsTriage`).
 
 ### Grenzen
 
@@ -1414,7 +1411,7 @@ lässt den Schadensausteiler auch gegen (a) verlieren (Defekt, TODO,
   Feindseligkeit ohne Urflackern; Häufigkeit unbelegt. Gegen (b) verliert ein kritischer Schadensausteiler (Zeile
   „Schadensausteiler“ unter „Die Triage: wer verzichtet, wenn beide es brauchen“).
 - Ohne Tankbuster-Signal greift nur (b). Ohne Bloodwhetting in der
-  Einzelabwehr greift nur (b) — richtig so („Wird Bloodwhetting für den Tankbuster überhaupt gewirkt?“). Mit „By danger" ändert sich die Wahl nur, wo kritische
+  Einzelabwehr greift nur (b) — richtig so („Wird Bloodwhetting für den Tankbuster überhaupt gewirkt?“). Mit „Most in danger of dying first …" (`ByDanger`) ändert sich die Wahl nur, wo kritische
   Klasse, Barriere oder Verlauf vom Prozentsatz abweichen; sonst wählt sie denselben.
 
 ### Einstellungen und Bausteine
@@ -1423,7 +1420,7 @@ lässt den Schadensausteiler auch gegen (a) verlieren (Defekt, TODO,
 - `WAR_Reborn.BloodwhettingForDefense`: die Bedingung der Einzelabwehr, gelesen von ihr und von der Zurückhaltung.
 - Einstellung **„Keep Bloodwhetting for yourself when you need it"**, ab Werk **an** (der im Kampf sinnvollere Wert, seine Vorgabe vom
   29.09.2026): hält Nascent Flash nach (a)/(b) und der Triage zurück.
-- Vierte Zielwahl **„By danger"**, ab Werk gewählt (angehängt; Rotationseinstellungen speichern den Namen).
+- Vierte Zielwahl **„Most in danger of dying first …" (`ByDanger`)**, ab Werk gewählt (angehängt; Rotationseinstellungen speichern den Namen).
 - Heilung-wirkungslos-Ausschluss in allen vier Zielwahlen.
 - Der Zielfilter liest die Polarität richtig (Abschnitt „Sachstand im Code“; belegter Defekt, ohne Schalter).
 - Option „Use Nascent Flash on another party member a tankbuster is aimed at", ab Werk an (Abschnitt
@@ -1914,11 +1911,7 @@ bindet.
 Verwundbarkeit tragen und den Gegner nach der Übertragung behalten würden. Davon der, den die wenigsten Gegner
 angreifen, bei Gleichstand der mit den meisten LP. „Am wenigsten Aggro" lese ich als „am wenigsten belastet" (meine
 Ableitung, nicht seine Regel): Wörtlich – die geringste Feindseligkeit auf diesem Gegner – wäre es genau der Tank, bei
-dem Geteiltes Leid am wenigsten bewirkt. Die Zielwahl filtert nach der Verwundbarkeit, nicht nach den LP aus Bedingung
-5; bei drei und mehr Tanks kann so ein Tank mit zu wenig LP Empfänger werden (*Defekt*, TODO,
-„Geteiltes Leid: Bedingung 5 nicht je Kandidat“: Konstruktion: Bedingung 5 als Filter jedes Kandidaten; Preis der
-Konstruktion: keiner im Kampf). Die Frage stellt sich nur bei drei und mehr Tanks in einer Gruppe; in Achter-Inhalten
-gibt es genau einen anderen.
+dem Geteiltes Leid am wenigsten bewirkt. Bedingung 5 gilt je Kandidat: Ein Tank, dessen LP samt Schild eine Wiederholung des Treffers nicht überstünden, scheidet aus (Spur „… would not survive a repeat either“). Das zählt bei drei und mehr Tanks in einer Gruppe; in Achter-Inhalten gibt es genau einen anderen.
 
 **Woher die Regel kommt: sein Vorschlag (04.10.2026), als Option geprüft:**
 „bei inhalten mit mehr als einem tank (also keine instanzen mit wall to wall), wenn gerade ein tankbuster auf dich erfolgt ist und du danach kritische gesundheit hat, bzw. einen debuff, der einen zweiten tankbuster auf dich tödlich enden läßt (also auch solche spezialeffekte wie holmgang, totenerweckung etc. auf cooldown sind), dann geteiltes leid auf den tank casten, welcher am wenigsten aggro hat bzw. die höchste gesundheit."

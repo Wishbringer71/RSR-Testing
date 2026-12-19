@@ -603,10 +603,13 @@ public sealed partial class SMN_Reborn : SummonerRotation
 				|| (SummonSolarBahamutPvE.EnoughLevel
 					&& SummonSolarBahamutPvE.Cooldown.WillHaveOneCharge(WeaponRemain)));
 
+		// Solar, Bahamut and Phoenix share one recast (cooldown group 10): "a big summon ready" holds before each of them, and
+		// only the one that opens the burst leaves the decision to the burst rule (concept 12, "Läuft Solar dem Buff davon").
+		var burstSummonReady = bigSummonReady && NextBigSummonIsBurst;
 		var mayFireSearingLight = burstInSolar
 			|| burstAboutToStart
-			|| SearingLightOnCooldownAlone(bigSummonReady)
-			|| SearingLightInAnyDemiAlone(bigSummonReady, inBigInvocation || demiAboutToStart)
+			|| SearingLightOnCooldownAlone(burstSummonReady)
+			|| SearingLightInAnyDemiAlone(burstSummonReady, inBigInvocation || demiAboutToStart)
 			|| (AnotherSummonerInParty
 				&& ((inBigInvocation && BurstPhaseHeldByAnother)
 					|| (AllSearingPhasesHeld && fallbackBlockIsWorthIt && !HasAnySearingLight)));

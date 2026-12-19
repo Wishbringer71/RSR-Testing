@@ -413,13 +413,13 @@ public partial class CustomRotation
 	}
 
 	/// <summary>
-	/// The triage for Nascent Flash, for every help that takes a member a measured tankbuster needs
-	/// (concept 09, K2-K4): a healer in the critical class wins, as the party falls with its healer.
-	/// Another tank in the critical class wins only while your invulnerability can take over and you are not
-	/// critical yourself - then both live. Without it he does not: your death without the member is measured
-	/// and certain, his critical state an uncertain one, and trading the certain for the uncertain is not
-	/// necessarily good for the group (concept 09, D3). A damage dealer does not. When the help goes, the
-	/// plan reckons without the member and draws the invulnerability if nothing less survives.
+	/// The triage for every help of a tank that takes a member what he needs himself - Nascent Flash, Heart of Corundum
+	/// (concept 09, "Die Triage: wer verzichtet, wenn beide es brauchen"): a healer in the critical class wins, as the
+	/// party falls with its healer. Against an unmeasured tankbuster, any other member in the critical class wins while
+	/// you are not critical yourself: his death is certain, yours only possible. Against a measured one (K2-K4) another
+	/// tank wins only while your invulnerability can take over and you are not critical - then both live; without it
+	/// your death without the member is measured and certain (D3), and a damage dealer does not win. When the help goes,
+	/// the plan reckons without the member and draws the invulnerability if nothing less survives.
 	/// </summary>
 	internal static bool HelpWinsTriage(IBattleChara member)
 	{
@@ -433,7 +433,13 @@ public partial class CustomRotation
 			return true;
 		}
 
-		return member.IsJobCategory(JobRole.Tank) && _invulnerabilityCanTakeOver && !(Player?.IsInCriticalClass() ?? false);
+		var playerCritical = Player?.IsInCriticalClass() ?? false;
+		if (!TankbusterPlanActive)
+		{
+			return !playerCritical;
+		}
+
+		return member.IsJobCategory(JobRole.Tank) && _invulnerabilityCanTakeOver && !playerCritical;
 	}
 
 	/// <summary>

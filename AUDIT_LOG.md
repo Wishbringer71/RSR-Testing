@@ -37676,6 +37676,47 @@ Code und Prüfmittel; jeden der 12 Funde (24-1 bis 24-3, 24-U, 25-4 bis 25-11) h
 - *Prüfgrad:* statisch am Code, Selbsttests der Prüfmittel (mit Regressionsfall), Compile (0 Fehler),
   `check_build_commit.sh` am Build, Blattdaten 29660 und 29699 (xivapi v2, 19.12.2026); keine Laufzeitbeobachtung.
 
+### A1191 · Schritt 3: Code gegen Konzepte 09 und 12, 6 Funde geprüft (19.12.2026)
+
+Schritt 3 seines Auftrags vom 16.12.2026, am Stand 3cbbef761: Konzepte 09 (Selbstschutz der Tanks) und 12 (Searing
+Light) gegen den Code; jeden der 6 Funde (12-F1, 09-F2 bis 09-F6) habe ich selbst geprüft und eingeordnet.
+- *C, 12-F1 Beschwörer:* Solar Bahamut, Bahamut und Phoenix teilen eine Abklingzeit (Gruppe 10, xivapi v2, 19.12.2026).
+  Die Regel „im Platz unmittelbar davor“ fragte, ob eine große Beschwörung bis zum nächsten GCD bereit ist, und schloss
+  genau diesen Fall aus; sie griff also nie, der Buff kam erst in der Phase. Die Regel „bei Abklingzeit“ (Raidbuffs der
+  Gruppe im Kampf gesehen) setzte im Platz vor Bahamut oder Phoenix ebenso aus. Beide fragen jetzt nur nach der
+  Beschwörung, die den Burst eröffnet (`NextBigSummonIsBurst`). Im Kampf: Ein einzelner Beschwörer setzt den losgelösten
+  Buff im Platz vor Bahamut oder Phoenix statt einen GCD später. Irrt `NextBigSummonIsBurst` auf „ja“, gilt das alte
+  Verhalten; irrt es auf „nein“ vor Solar, kommt der Buff im Platz vor Solar über diese Regeln statt über die
+  Burstregel, an derselben Stelle.
+- *C, 09-F3 Krieger:* Der BossModReborn-Pfad von `NeedsBloodwhettingHimself` prüfte keine Unverwundbarkeit; unter
+  Holmgang bis zum Treffer hielt er Urflackern zurück. Jetzt zählt eine Unverwundbarkeit, die bis zum vorhergesagten
+  Treffer steht (`TankbusterForecast.PlayerInvulnerableThrough`).
+- *C, 09-F4 Triage an einer Stelle:* Ohne Tankbuster-Plan ließ der Gunbreaker beim Herz des Korunds keinen kritischen
+  Tank und keinen kritischen Schadensausteiler gewinnen (`HelpWinsTriage` setzte den Plan voraus), der Krieger beim
+  Urflackern keinen kritischen Schadensausteiler (TODO-Defekt „Urflackern: kritischer Schadensausteiler verliert gegen
+  einen ungemessenen Tankbuster“). Die Tabelle in Konzept 09 („Die Triage“) gilt jetzt für beide in `HelpWinsTriage`:
+  ohne Plan gewinnt jedes kritische Mitglied, solange der Tank nicht selbst kritisch ist; mit Plan wie bisher.
+  `WinsTriageOverWarrior` und der Ausgabeparameter von `NeedsBloodwhettingHimself` entfallen, der TODO-Eintrag ebenso.
+  Die allgemeine Sperre in `BaseAction` greift nur mit Plan (`HelpTakesNeededMember` liest die Glieder des Plans) und
+  ändert sich nicht. Der Text von „Keep Bloodwhetting for yourself when you need it“ nannte schon vorher nur den Heiler als Ausnahme; er nennt jetzt die Tabelle. Meine erste Fassung beider Texte (auch 09-F2) überschritt die Grenze von `check_setting_tooltips.py` (drei Zeilen zu je 25 Wörtern); gekürzt, ohne eine Aussage zu verlieren. *Preis:* Der Krieger nimmt einen ungemessenen Tankbuster ohne Urimpuls
+  (gemeinsame Abklingzeit mit Urflackern), wenn ein anderes Mitglied kritisch ist; der Rückfall ist die Unverwundbarkeit
+  über die Meldung.
+- *K und C, 09-F2:* Der Text von „Spend only the mitigation a measured tankbuster needs“ nannte den Marker ohne Wirken
+  und den nur auf dich bekannten Cast nicht, das Konzept sagte, er nenne sie; er nennt sie jetzt (beide werden geplant,
+  halten aber nichts weiter zurück, außer unter einer geplanten Unverwundbarkeit).
+- *K:* 09-F5 Bedingung 5 von Geteiltem Leid filtert im Code schon je Kandidat (`TankSwapWatch`, „would not survive a
+  repeat either“); Konzept und TODO („Geteiltes Leid: Bedingung 5 nicht je Kandidat“, entfernt) waren veraltet. 09-F6
+  Das Konzept nennt die Zielwahl mit ihrem sichtbaren Text „Most in danger of dying first …“.
+- *Offen in Konzept 12:* Der TODO-Defekt „Searing Light mit zweitem Beschwörer: Solar läuft dem Buff davon“ betrifft den
+  Pfad mit zweitem Beschwörer, den 12-F1 nicht berührt; er bleibt offen. Das Abdeckungsmodell
+  (`searing_light_coverage.py`) bildet die Zündregel von Hand nach und prüft diese Änderung nicht (technische Schuld
+  „Searing-Light-Abdeckungsmodell bildet die Phasenbuchung von Hand nach“).
+- *Umfang:* 6 von 6 Funden eingeordnet: 4 C (12-F1, 09-F2, 09-F3, 09-F4), 2 K (09-F5, 09-F6), keiner verworfen.
+- *Prüfgrad:* statisch am Code, Blattdaten (Abklinggruppe), Compile (0 Fehler); keine Laufzeitbeobachtung.
+- *Vorhersage:* ACT-Mitschnitt, Beschwörer allein: Searing Light (25801) fällt im Fähigkeitsplatz unmittelbar vor Summon
+  Bahamut oder Summon Phoenix, wenn es dort frei ist und keine Phase davor lief; fällt es erst danach in der Phase,
+  wirkt die Änderung nicht. Nicht maschinenlesbar: Die Spur schreibt diese Wahl nicht.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

@@ -762,9 +762,10 @@ internal partial class Configs
 	private static readonly bool _spreadTankAreaDefense = true;
 
 	[ConditionBool, UI("Spend only the mitigation a measured tankbuster needs",
-		Description = "In a fight: against a measured tankbuster, RSR spends the cheapest set of your mitigations "
-			+ "that lets you survive it and keeps the rest for the next.\nHealers keep single-target mitigation "
-			+ "off a tank who takes the hit safely.\nOff: mitigation is not chosen by the size of the hit.",
+		Description = "In a fight: against a measured tankbuster, RSR spends only the mitigation you need to survive "
+			+ "it; as a healer, none on a tank who survives it safely.\nA marker without a cast, or a cast only known to "
+			+ "target you, is planned for but holds nothing back except under a planned invulnerability.\nOff: "
+			+ "mitigation is not chosen by the size of the hit.",
 		Parent = nameof(UseAbility))]
 	private static readonly bool _holdMitigationUnderInvulnerability = true;
 

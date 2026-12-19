@@ -186,7 +186,7 @@ schon vorbei, wo die Abklingzeit auf einem GCD-Wechsel endet, und ebenso, wo sie
 Auf dem GCD-Raster endet sie nicht sicher: Zwischen zwei Beschwörungen laufen GCDs mit anderer Wiederholzeit
 (Emerald Rite 1,5 s, Ruby Rite 3,0 s, Slipstream 3,5 s), die den Takt gegen die Abklingzeit verschieben.
 
-**Läuft Solar dem Buff davon.** Ist die Burst-Beschwörung nicht bis zum nächsten GCD bereit und der Buff frei, zündet
+**Läuft Solar dem Buff davon.** Ist die Burst-Beschwörung nicht bis zum nächsten GCD bereit und der Buff frei (Solar, Bahamut und Phoenix teilen eine Abklingzeit, Gruppe 10 des Aktionsblatts; bereit ist also vor jeder großen Beschwörung eine, und gemeint ist nur die, die den Burst eröffnet, `NextBigSummonIsBurst`), zündet
 der einzige Beschwörer mit Burst so: Hat in diesem Kampf ein anderes Mitglied einen Raidbuff gesetzt
 (`GroupBurstWatch.AnySeen`, Konzept 03, „K3 – Fenster der Gruppe am Spiel messen“), bei Abklingzeit
 (`SearingLightOnCooldownAlone`); sonst nur in einer großen Beschwörung (Solar, Bahamut, Phoenix) oder im Platz

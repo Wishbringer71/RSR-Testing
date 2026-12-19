@@ -63,17 +63,15 @@ public sealed partial class WAR_Reborn : WarriorRotation
 	/// BossModReborn names who is hit, it is taken to be his while his target has him targeted (an
 	/// inference: some hit the second in enmity).
 	/// </remarks>
-	private bool NeedsBloodwhettingHimself(out bool aboutToDie)
+	private bool NeedsBloodwhettingHimself()
 	{
-		aboutToDie = false;
 		var player = Player;
 		if (player == null)
 		{
 			return false;
 		}
 
-		aboutToDie = player.IsInCriticalClass();
-		if (aboutToDie)
+		if (player.IsInCriticalClass())
 		{
 			return true;
 		}
@@ -105,50 +103,17 @@ public sealed partial class WAR_Reborn : WarriorRotation
 		}
 
 		// BossModReborn names who is hit only inside its mitigation window; further ahead, the one who has
-		// the enemy's attention is taken to get it.
-		return DataCenter.BMRTankbusterHitsPlayer ?? true;
-	}
-
-	/// <summary>
-	/// The triage when the warrior and a member both need it (concept 09): the member must be about to
-	/// die, and then a healer wins, another tank wins unless the warrior is about to die too, and a
-	/// damage dealer - the one most easily given up - does not.
-	/// </summary>
-	private static bool WinsTriageOverWarrior(IBattleChara member, bool warriorAboutToDie)
-	{
-		if (!member.IsInCriticalClass())
-		{
-			return false;
-		}
-
-		if (member.IsJobCategory(JobRole.Healer))
-		{
-			return true;
-		}
-
-		// Against a measured need the plan's triage decides: another tank wins only while the warrior's
-		// invulnerability can take over (concept 09, D3).
-		if (TankbusterPlanActive)
-		{
-			return HelpWinsTriage(member);
-		}
-
-		return member.IsJobCategory(JobRole.Tank) && !warriorAboutToDie;
+		// the enemy's attention is taken to get it. An invulnerability that lasts until the hit lands already decides it
+		// (concept 09, "Ist er mit Bestehendem wegsteckbar?").
+		return (DataCenter.BMRTankbusterHitsPlayer ?? true) && !TankbusterForecast.PlayerInvulnerableThrough(BMRTankbusterIn);
 	}
 
 	// Nascent Flash on another member a tankbuster is aimed at: while he needs Bloodwhetting himself, only on a
 	// member who wins the triage, as for the heal path.
 	private bool NascentFlashForTankbuster(out IAction? act)
 	{
-		var held = false;
-		var warriorAboutToDie = false;
-		if (HoldNascentFlashForOwnNeed)
-		{
-			held = NeedsBloodwhettingHimself(out warriorAboutToDie);
-		}
-
-		return HelpTankbusterTarget(NascentFlashPvE, out act,
-			alsoTakes: t => !held || WinsTriageOverWarrior(t, warriorAboutToDie));
+		var held = HoldNascentFlashForOwnNeed && NeedsBloodwhettingHimself();
+		return HelpTankbusterTarget(NascentFlashPvE, out act, alsoTakes: t => !held || HelpWinsTriage(t));
 	}
 
 	protected override bool HasOwnArmsLengthPullRule => true;
