@@ -3,8 +3,8 @@
  "sources": [
   {
    "repo": "aers/FFXIVClientStructs",
-   "commit": "c98ed9a8c7d1174bcde8ce2d425473e99f7f59ec",
-   "date": "2026-12-16",
+   "commit": "a437db38d6152d8cd574581da3c3823646a23c65",
+   "date": "2026-12-19",
    "use": "Client-API"
   },
   {
@@ -21,8 +21,8 @@
   },
   {
    "repo": "awgil/ffxiv_bossmod",
-   "commit": "83cc0b9ee879bab77a9fa3bc37d87de633feeea9",
-   "date": "2026-12-16",
+   "commit": "116430bae442174c87baca1f5dbe968de7736170",
+   "date": "2026-12-19",
    "use": "BossMod (Original)"
   },
   {
@@ -33,14 +33,14 @@
   },
   {
    "repo": "dajoey/lalalazy",
-   "commit": "ef4f3e44569ca366b6ad069e29e09c90d2721f69",
-   "date": "2026-12-16",
+   "commit": "aa187196970e5771bd2e754974f1e074b66f194d",
+   "date": "2026-12-19",
    "use": "GluttonyCombo, LazyCrucible: Crucible-Aufzeichnungen, Sanduhr, Futter (A674, A679)"
   },
   {
    "repo": "FFXIV-CombatReborn/BossmodReborn",
-   "commit": "e124067459b88725080afa1bc9c8301c18d330a7",
-   "date": "2026-12-16",
+   "commit": "e5bdd0b6dbf98b52f8db98f7de0122cf2c140c25",
+   "date": "2026-12-19",
    "use": "Crucible-Module, Mechaniken, Vertrag mit RSR (Konzept 21, Code.md), Blickliste GazeActions.g.cs (Konzept 13), Projektion in die 3D-Welt und Ringe im Modulcode (Konzept 13, A921)"
   },
   {
@@ -129,8 +129,8 @@
   },
   {
    "repo": "ofnature/Daedalus",
-   "commit": "2faeed132cca8233a28c64271ce5ef4fe9a6d134",
-   "date": "2026-12-13",
+   "commit": "44ab139edb1474b1ffbdff2299d3bb8b6e79ebc8",
+   "date": "2026-12-19",
    "use": "Feldnotizen, Rotationen aller Jobs, Crucible (A600, A660)"
   },
   {
@@ -195,8 +195,8 @@
   },
   {
    "repo": "t3knical/DalamudPlugins",
-   "commit": "c3665ad491f218fee4af281226d7d46b008c3cf0",
-   "date": "2026-12-16",
+   "commit": "5410cc05ff34186d84b5d319997119b21df14c8e",
+   "date": "2026-12-19",
    "use": "Tekz-BossmodReborn-Fork (Zielvorrang je Kampf), BeastMasterHelper (A667)"
   },
   {
@@ -249,8 +249,8 @@
   },
   {
    "repo": "priestkos/KosHome",
-   "commit": "826e7fb1ad91ece3ff0a04f88c19045168724ba2",
-   "date": "2026-12-16",
+   "commit": "55f559e6ee0bcac93dfcdf5d25578c14d669ff9f",
+   "date": "2026-12-19",
    "use": "PvP: Frontline-Strategie, FrontlineAdvisor als App darin (Konzept 25, Quellen; A1005)"
   },
   {

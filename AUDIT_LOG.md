@@ -38737,6 +38737,29 @@ als Präzisierung der Regel zu getrennten Aufgaben eingetragen.
   `check_code_comments.py`; inhaltlich statisch gelesen. Keine Prüfrunde durch einen Hilfsagenten (die Regel greift nicht
   ins Spielgeschehen ein).
 
+### A1211 · Auftragsende 19.12.2026: Upstream und neue Stände der Quellen (19.12.2026)
+
+Upstream: `upstream/main` ohne neue Commits gegenüber HEAD (gemessen nach `git fetch upstream`). Quellen
+(`check_source_updates.py`): 50, davon 7 mit neuem Stand, 42 aktuell, 1 nicht erreichbar (Landelor/XelsCombatAI).
+Je bewegter Quelle die Commits seit dem ausgewerteten Stand am Diff gelesen (Klone ohne Blobs im Notizordner):
+- *aers/FFXIVClientStructs* c98ed9a8c → a437db38d: eine Methode an `hkaPose` und Einträge der IDA-Datei; RSR liest
+  keine Pose. Keine Wirkung.
+- *awgil/ffxiv_bossmod* 83cc0b9ee → 116430bae: Zeitleiste der Oberfläche, Module (Flare Star, TEA, ein neuer Kampf),
+  und in 7a76de0d die Heiler von xan (WHM, SCH, AST, SGE): DoT im letzten GCD unter Raidbuffs auffrischen. RSR frischt
+  nur nach Restzeit auf; ob DoTs die Buffs beim Anwenden festhalten und ob es lohnt, ist unbelegt → TODO, „DoT vor dem
+  Ende fremder Raidbuffs auffrischen“.
+- *dajoey/lalalazy* ef4f3e445 → aa1871969: Fensterbaukasten und Versionen. Keine Wirkung.
+- *FFXIV-CombatReborn/BossmodReborn* e12406745 → e5bdd0b6d: Lokalisierung der Oberfläche (KI-Befehle und
+  KI-Fenster lesen ihre Texte jetzt aus `Loc`), Strategien für TEA, TOP und DMU, Korrekturen an Origenics, Angra Mainyu,
+  Cuca Fera. `AIHints.cs` und `StayMove.cs` unverändert; `check_bmr_contract.py` gegen den neuen Stand: Vertrag hält
+  (SpecialMode 5, PredictedDamageType 4 Glieder). Keine Wirkung auf RSR außer den besseren Modulen.
+- *ofnature/Daedalus* 2faeed132 → 44ab139ed: Zeilenumbruch im Dock, Versionsverweise. Keine Wirkung.
+- *t3knical/DalamudPlugins* c3665ad49 → 5410cc05f: Download-Zähler. Keine Wirkung.
+- *priestkos/KosHome* 826e7fb1a → 55f559e6e: FrontlineAdvisor liest die eigene Staatliche Gesellschaft je Match und
+  ruft Spielzüge für Danshig Naadam aus; Quill14 mit Emote-Kanal. Weder Code noch Konzept 25 lesen die eigene
+  Gesellschaft (Textsuche „Battalion“, „Gesellschaft“: nur der Quellenhinweis zu FrontlineAdvisor). Keine Wirkung.
+- *Prüfgrad:* statisch an den Diffs, Vertragsprüfung als Prüfskript. Danach `check_source_updates.py --record`.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
