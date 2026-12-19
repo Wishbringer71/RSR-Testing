@@ -489,7 +489,8 @@ public sealed partial class SGE_Reborn : SageRotation
 	{
 		// Into a learned series also outside the area-defence flag, where Kerachole is not asked either: most series are
 		// instant attacks without a cast, and the barrier forms anew after each hit (concept 08, A468).
-		if (MultiHitRestrict && PanhaimaOnSeries && HitSeriesHitsLeft > 0 && PanhaimaPvE.CanUse(out act))
+		if (MultiHitRestrict && PanhaimaOnSeries && HitSeriesHitsLeft > 0 && PanhaimaPvE.CanUse(out act)
+			&& HitSeries.CallsForPartyHeal(out _))
 		{
 			return true;
 		}

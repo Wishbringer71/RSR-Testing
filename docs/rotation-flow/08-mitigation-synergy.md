@@ -94,7 +94,7 @@ die Regel als gebaut, ohne Beobachtung im Spiel; „Modell“: an einem Rechenmo
 | R7 | seine Angaben vom 01.10.2026: „kommt der tank ohne den skill beim tankbuster in ernste bedrängnis, oder eher die anderen bei raidwides" | ein Tank hält Reflexion in seiner Einzelabwehr nur zurück, wenn ein Tankbuster ihn trifft, seine große Minderung, Schutzwall oder eine Unverwundbarkeit schon läuft, ein Raidwide nach dem Ende der Reflexion und vor ihrer neuen Bereitschaft angesagt ist und weder er noch ein Tank in Gefährdungsklasse 1 steht | „Gegner-Debuffs am Tankbuster und am Raidwide“ | umgesetzt (A244), alle vier Tanks | keiner |
 | R8 | sein Vorschlag vom 27.10.2026 (HoT gegen DoT) | ein GCD-HoT, sobald der gemessene DoT ein Mitglied bis zu seinem Ende unter die Schwelle drückt; Gruppen-HoT ab zwei solchen Mitgliedern; Option „Heal over time against an enemy's damage over time“, ab Werk an | „Entscheidung über die Wege“; „Aufbau von H1 mit Lernen“ | Modell `dot_hot_model.py`; im Spiel nicht beobachtet (A428–A432) | `DefenseTrace.log`: eine Zeile je Entscheidung; `act_heal_need.py` auf seine Mitschnitte |
 | R9 | seine Vorgaben vom 18.10., 23.10. und 27.10.2026, sein Hinweis vom 30.11.2026 | Heiler und Magier stoppen das Wirken eines Gegners, der kein Boss ist, unter den Bedingungen der „Erkennung“, mit dem Stopper des Jobs, sonst mit Schlaf, wenn die Zeit reicht; Option „Stop an enemy's cast with the job's stun or a sleep (experimental)“, ab Werk an | „Ein gegnerisches Wirken stoppen“ | Laufzeitbeobachtung („Grenzen und Lagen“, Absatz „Prüfgrad“) | `DefenseTrace.log`: die Zeilen der Tabelle „Protokoll“ |
-| R10 | Der Schadenseingang soll einschließlich Minderung Grenzwerte nicht überschreiten (seine Angabe, A90) | alle Heilentscheidungen lesen die vorausberechnete Gesundheit, korrigiert gegen den eigenen Fehler; `HealAheadOfDamage`, ab Werk an | „Die Vorausschau: Gesundheit beim Eintreffen der Heilung“ | umgesetzt | keine Spurzeile; die Selbstkorrektur `ScoreTtkForecast` prüft zur Laufzeit |
+| R10 | Der Schadenseingang soll einschließlich Minderung Grenzwerte nicht überschreiten (seine Angabe, A90) | alle Heilentscheidungen lesen die vorausberechnete Gesundheit, korrigiert gegen den eigenen Fehler; `HealAheadOfDamage`, ab Werk an | „Die Vorausschau: Gesundheit beim Eintreffen der Heilung“ | Modelle `party_ttk_model.py`, `heal_policy_model.py`; Nachbildung am Mitschnitt vom 16.12.2026 (A1206) | `DefenseTrace.log`: „heal on forecast“ und die Zeile der kritischen Klasse, je mit Gesundheit, Vorausschau und Faktor; die Selbstkorrektur `ScoreTtkForecast` prüft zur Laufzeit |
 | S1 | seine Vorgabe zum Einschub (A90) | unmittelbar nach einem Sanctus geht der nächste GCD an einen anderen Zauber, wenn die Betäubung dieses Sanctus noch liefe, sobald ein jetzt begonnener zweiter Sanctus landet; `StretchHolyStun`, ab Werk an | „Der Einschub nach dem Sanctus“ | Modell `stun_coverage.py` | `DefenseTrace.log`: je Entscheidung nach einem Sanctus der Grund mit Restzeit und Landezeit |
 | S2 | seine Angabe zum Anteil und zur Mindestzahl | Sanctus wird aufgeschoben, solange mehr als die Hälfte der Gegner im Wirkbereich verlangsamt ist und mindestens `HoldHolyMinSlowedHostiles` (Voreinstellung 3) den Slow tragen | „Die Aussetzbedingung ist ein Anteil, mit Schranke“ | umgesetzt | keiner |
 
@@ -120,7 +120,9 @@ die Regel als gebaut, ohne Beobachtung im Spiel; „Modell“: an einem Rechenmo
 - *Vorausschau (R10):* Der Faktor aus tatsächlichem und vorhergesagtem Abfall, geglättet und auf 0,25 bis 4 begrenzt,
   korrigiert die Schätzung („Der Verbraucher: vorausberechnete Gesundheit statt zweiter Mechanismus“, Absatz
   „Die Schätzung prüft sich selbst“). Stimmt sie nicht, heilen alle Regeln, die die Vorausschau lesen, zu früh oder zu
-  spät. Lauf: keiner im Protokoll.
+  spät. Lauf: `DefenseTrace.log`, Zeile „heal on forecast“ je Heilzauber, Einzel- oder Flächenheilung, den nur die
+  Vorausschau unter die Schwelle bringt, mit Gesundheit, Vorausschau und Faktor, und die Zeile der kritischen Klasse mit denselben Größen;
+  Vorhersage zu A1206.
 
 ## Die Antwort auf einen eingehenden Treffer
 
@@ -609,9 +611,35 @@ Abklingzeit 180 s.
   Panhaima vor den vier Türmen von Ersticken des Fleisches statt gar nicht; ohne sie ändert sich nichts. Haima (die
   Einzelfassung) bleibt, wie sie ist: Die Serien auf einem Tank misst die Tankbuster-Tabelle (Konzept 13,
   „Die Tankbuster-Tabelle“), und der Weise setzt Haima schon auf jede Einzelabwehr.
-- *Die Gesundheit der Gruppe beim Setzen* zählt für die Platzierung nicht, für den zweiten Druck schon. Die 2000 Potenz
-  sind kein einzelner Heilstoß, sondern fünf Auslösungen zu 400, jede erst nach einem Schaden am Weißmagier; die Glocke
-  muss also vor den Treffern stehen, wenn die Gruppe meist noch voll ist, und jede Auslösung heilt frischen Schaden.
+- *Die Menge der Serie* (seine Vorgabe vom 16.12.2026, Heilungen nach Schwelle und Umfang, Konzept 07,
+  „Heilungen über der Schwelle“): In eine Serie geht das Werkzeug – Glockenspiel, Makrokosmos, Panhaima,
+  Seraphenlehre, bei jedem Heiler dieselbe Prüfung – nur, wenn ihr Rest die Gruppe ohne es unter die Flächenschwelle der
+  Fähigkeiten (`HealthAreaAbility`, bei ihm 75 %) brächte. Gemessen wird die Gruppe wie bei der Flächenheilung: die
+  vorausberechnete Gesundheit, in der Leichtgruppe ihr Mittel, in der Vollgruppe das Mittel der vier niedrigsten. Der
+  Rest ist der erwartete Schaden der ausstehenden Treffer: bei einer laufenden Serie das Mittel ihrer bisher gezählten
+  Treffer an seiner maximalen Gesundheit mal die ausstehende Zahl, bei einer angekündigten der Anteil der
+  Flächentabelle für diese Aktion mal ihre gelernte Zahl. Hat die Aktion keinen Anteil in der Flächentabelle, gilt die
+  Serie als schwer, wie ohne diese Prüfung. Die Prüfung gilt auch zu zweit, wo keine Flächenheilung fällt: Bleiben
+  beide über der Schwelle, braucht es das große Werkzeug ebenso wenig.
+  *Im Kampf:* Eine Zweierserie zu je 5 % an einer Gruppe bei 95 % lässt sie bei 85 %, über der Schwelle – die Glocke
+  bleibt für die nächste Serie mit 180 s Abklingzeit, die kleinen Treffer tragen Regeneration, der Gruppen-HoT und die
+  Schwellen. Zehn Treffer zu 6 % (Tosende Hyperkanone) lassen dieselbe Gruppe bei 41 % – die Glocke geht beim ersten.
+  *Selbstkorrektur:* Fällt die Gruppe während einer Serie, die als leicht galt, unter die Schwelle, gilt diese Aktion
+  für den Rest der Sitzung als schwer, mit einer Spurzeile („hit series: … heavy for this session“). Der Preis eines
+  Irrtums ist begrenzt: Die Flächenheilungen nach den Schwellen laufen weiter, nur das große Werkzeug fehlt einmal.
+  *Gegenthese 1 – Der Anteil an ihm gilt nicht für die Gruppe:* Ein Tank nimmt weniger, ein Schadensausteiler mehr. Die
+  Serie zählt nur Treffer auf ihn und ein weiteres Mitglied, also gemeinsame Treffer; die Gruppe ist über das Mittel
+  gemessen, und ein einzelnes Mitglied, das tiefer fällt, fängt die Einzelheilung. Hält nicht. *Gegenthese 2 – Die
+  gelernte Zahl ist ein Höchstwert:* Der Rest wird dann zu hoch geschätzt; das Werkzeug geht eher, wie bisher. Die
+  Fehlerrichtung ist die sichere. *Gegenthese 3 (ausgeliefert, und nichts ändert sich):* Gehen die Werkzeuge nur in
+  schwere Serien, ändert sich nichts; die Spurzeile „bell into a hit series“ nennt Rest und Gruppengesundheit, die
+  Zeile „hit series … called light“ jede Serie, aus der die Werkzeuge aller vier Heiler bleiben. Welche der Glocken vom 16.12.2026
+  in eine leichte Serie fielen, ist am Mitschnitt nicht zu trennen: Der Schaden in den 20 s danach stammt nicht nur aus
+  der Serie.
+- *Die Gesundheit der Gruppe beim Setzen* zählt für die Platzierung nur über die Menge der Serie, für den zweiten Druck
+  unmittelbar. Die 2000 Potenz sind kein einzelner Heilstoß, sondern fünf Auslösungen zu 400, jede erst nach einem
+  Schaden am Weißmagier; die Glocke muss also vor den Treffern stehen, wenn die Gruppe meist noch voll ist, und jede
+  Auslösung heilt frischen Schaden.
   Überheilt wird, wenn nur der Weißmagier getroffen wurde (etwa ein Schaden über Zeit auf ihm allein) – das hängt an der
   Art des Schadens, nicht an der Gesundheit beim Setzen. Die übrigen Stapel (200 je Stapel) lohnen nur, solange der
   Gruppe so viel fehlt; deshalb folgt der zweite Druck den Flächenschwellen. Eingeordnet als sein Vorschlag vom
@@ -2147,10 +2175,12 @@ nötig, auch nicht die Grenze zwischen „bewältigbar" und „aussichtslos". Di
 Proben Tiefe, eine Probe je Sekunde, 2,5 s Mindestbeobachtung (`CheckSpan`), Mittel über fünf Proben, Begrenzung des
 Korrekturfaktors auf 0,25 bis 4 und dessen Glättung. Keine davon ist hier hergeleitet. Die obere Grenze wirkt in der
 gefährlichen Richtung: Fällt ein Mitglied sechsmal so schnell wie vorhergesagt, bleibt die korrigierte Restzeit
-anderthalbfach zu lang, und die Heilung fällt zu spät (*Offen, mit Preis*, TODO,
+anderthalbfach zu lang, und die Heilung fällt zu spät. Sie ist kein Randfall: An seinem Mitschnitt vom 16.12.2026
+steht der Faktor in 89 % der Sekunden mit Schätzung an ihr (Absatz „Die Schätzung prüft sich selbst“). Eine höhere
+Grenze warnte nach jedem großen Treffer länger und heilte öfter über der Schwelle (*Offen, mit Preis*, TODO,
 „Vorausschau: Konstanten der Schätzung ohne Herleitung, Obergrenze des Korrekturfaktors“: Konstruktion: je Konstante
-Herleitung oder Messweg, die Obergrenze aus dem steilsten beobachteten Einbruch; Preis: ohne Begrenzung übernähme eine
-einzelne Spitze den Faktor).
+Herleitung oder Messweg, die Obergrenze im Heilmodell aus Toten gegen Heilzauber und Überheilung; Preis: bis dahin
+gilt die Grenze 4 ohne Herleitung).
 
 **Heilung verfälscht die Messung nicht, sie beantwortet die Frage mit.** Steigt der Gesundheitsanteil, liefert `GetTTK`
 `NaN` — kein Todeszeitpunkt absehbar. Der beobachtete Verlauf ist also der **Nettotrend** und damit unmittelbar die
@@ -2191,7 +2221,28 @@ Mitglied, ohne je wegzusehen.
   vorhergesagt, die Rohzahl war also doppelt zu lang.
 - **Nur Abfälle zählen.** Ein steigender Anteil heißt, dass eine Heilung angekommen ist; darüber, wie gut der Fall
   vorhergesagt war, sagt er nichts, also wird die Abtastung übersprungen statt als negativer Beitrag verrechnet.
-- **Geglättet und begrenzt** auf 0,25 bis 4, damit eine einzelne Spitze den Faktor nicht übernimmt.
+- **Geglättet, nur das Ergebnis begrenzt.** Der neue Faktor ist drei Viertel des alten und ein Viertel der Probe,
+  danach auf 0,25 bis 4 begrenzt; die Probe selbst ist nicht begrenzt. Ein einzelner großer Treffer – ein Abfall, der
+  dreizehnmal so groß ist wie vorhergesagt – setzt den Faktor deshalb in einem Schritt auf 4, und weil nur Abfälle
+  zählen, bleibt er dort, bis Abfälle im vorhergesagten Maß ihn je Sekunde um ein Viertel des Abstands senken. Die
+  Vorausschau rechnet danach mit einem Viertel der gemessenen Restzeit, und die Heilung kommt vor dem nächsten Treffer.
+  An seinem Mitschnitt vom 16.12.2026 (sechs Instanzen des Weißmagiers, 78.370 Mitgliedssekunden nachgebildet, gezählt
+  19.12.2026) steht der Faktor in 89 % der Sekunden mit Schätzung an der Grenze 4.
+  *Preis:* Folgt dem großen Treffer keiner, warnt die Vorausschau weiter. In der Nachbildung sagen 72 Sekunden eine
+  Gesundheit von höchstens 15 % beim Eintreffen der Heilung voraus, während das Mitglied bei mindestens 60 % steht und
+  in dieser Zeit nicht unter 15 % fällt; die Heilung, die darauf fällt, ist eine Heilung über der Schwelle (Konzept 07,
+  „Anforderungen und tragende Annahmen“, E11). Am selben Abend fielen 11 von 46 Vitra auf Ziele über
+  `HealthSingleSpell`, 2 davon über die kritische Klasse; die übrigen 9 schreiben keine Spurzeile, ihr Grund ist
+  [Schätzung: die Vorausschau über der Schwelle des Ziels, aus keinem anderen Pfad des regulären Heilzweigs erklärbar].
+  *Verworfen: die Probe vor der Glättung auf 4 begrenzen.* Ein großer Treffer hebt den Faktor dann nur um ein Viertel des
+  Wegs; in der Nachbildung sinkt der Anteil an der Grenze auf 19 % und die Zahl der Fehlwarnungen von 72 auf 53, bei 664
+  statt 665 eingetroffenen Warnungen. Die Fehlwarnung ist aber die Heilung vor dem nächsten unangekündigten Treffer:
+  Im Heilmodell (`heal_policy_model.py --sample-cap`, seine Schwellen, 6000 Kämpfe je Lage auf denselben Zufallszahlen,
+  gerechnet 19.12.2026) kostet die Begrenzung Mitglieder, wo Treffer ohne Vorwarnung kommen – Leichtgruppe 8,2 statt
+  6,5 Tote je 100 Kämpfe (115 Kämpfe mit mehr Toten durch die Begrenzung, 59 ohne sie), Raid 6,5 statt 6,1, Treffer auf
+  zwei bis sechs Mitglieder 116 statt 112 – und spart 0,2 bis 1,2 Heilzauber je Heiler und 180 s. Die Nachbildung am
+  Mitschnitt kann das nicht zeigen: Ihr Verlauf enthält die Heilungen, die die ungebremste Warnung auslöste, und ein
+  Tief, das eine solche Heilung verhinderte, zählt dort als Fehlwarnung.
 - **Gelesen wird die korrigierte Zeit** (`GetCorrectedTTK` = `GetTTK` geteilt durch den Faktor). Die Korrektur setzt
   keinen Grenzwert; sie fällt aus der Beobachtung, mit den Konstanten aus dem Absatz
   „Und der Grenzwert wird damit relativ statt absolut“.

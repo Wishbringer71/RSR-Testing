@@ -104,6 +104,7 @@ geprüft, nicht im Spiel beobachtet („Grenzen des Nachweises“).
 | E8 | Das Mittel richtet sich nach der Gefahr; sein Hinweis vom 05.11.2026 zur Blutung | eine Reinigung geht nur vor einer Heilung, wenn sie selbst ein Leben rettet oder einen Umschlag verhindert, und weicht dann der kritischen Klasse | „Reinigung oder Heilung“ | Odin-Kampf, Upload vom 05.11.2026; statisch | keine Spurzeile: unbelegt, ob eine Rotation an der zentralen Reinigungswahl vorbei reinigt |
 | E9 | Oberstes Ziel ist das Überleben der Gruppe | eine Flächenheilung um den Wirkenden misst ihren Bedarf an den Mitgliedern in ihrem Radius, nicht am Wirkenden | „Flächenheilungen um den Wirkenden messen den Bedarf an den Getroffenen“ | statisch | keiner |
 | E10 | Sicherheit vor Schaden | eine freundliche Bodenfläche geht an die Stelle, die mehr Mitglieder deckt, nie an eine mit weniger | „Bodenflächen dort, wo die Gruppe steht“ | statisch | keiner |
+| E11 | Heilungen nach Heilschwelle und Umfang beurteilen, manaeffizient, ohne die Fähigkeiten für spontane Heilungen sinnlos zu verbrauchen (seine Vorgabe, 16.12.2026) | ein Heilzauber auf ein Mitglied über der Schwelle seiner Aktion nur, wenn die Vorausschau es beim Eintreffen darunter sieht; eine Heilfähigkeit nur unter ihrer Schwelle; eine Heilung, die unabhängig vom Bedarf fällt, nur, wo sie nichts kostet | „Heilungen über der Schwelle“ | Mitschnitt vom 16.12.2026, alle 258 Heilwürfe; Modell `heal_policy_model.py --sample-cap` | „heal on forecast -> …“; „critical heal GCD -> …“ mit Gesundheit und Faktor |
 
 **Tragende Annahmen.** Jede trägt eine Regel; was geschieht, wenn sie nicht stimmt, und welcher Lauf es zeigt:
 - *Letzter Ausweg, Anteil:* Der kleinste gemessene Anteil eines Treffers sagt den nächsten nicht zu klein voraus. Stimmt
@@ -121,7 +122,9 @@ geprüft, nicht im Spiel beobachtet („Grenzen des Nachweises“).
   ausgeführt wird. Stimmt sie nicht, drückt RSR den GCD neu; Preis eine Anfrage. Lauf:
   „emergency heal ahead of the queue: …“ mit dem Stand der Warteschlange davor und danach.
 - *Klasse 1:* Die Vorausschau korrigiert sich selbst gegen den Verlauf (`ScoreTtkForecast`). Stimmt sie nicht, geht ein
-  GCD an ein Mitglied, das ihn nicht braucht, oder einer zu spät an eines, das fällt.
+  GCD an ein Mitglied, das ihn nicht braucht, oder einer zu spät an eines, das fällt. Nach einem einzelnen großen
+  Treffer liegt sie bewusst zu tief (Konzept 08, „Die Schätzung prüft sich selbst“). Lauf: „critical heal GCD -> …“
+  mit der Gesundheit des kritischen Mitglieds und dem Faktor; Vorhersage zu A1206.
 - *Ohne Kampf:* Das Ruhebonus-Flag des Spiels deckt sich mit „kein Gegner greift an“. Stimmt sie nicht, wirkt RSR dort
   wie im offenen Gebiet, nur der einfache HoT. Lauf: „… in a sanctuary no enemy attacks …“ gegen den Mitschnitt.
 - *Reiryu:* Eine Figur, die so aussieht und keine Heilung annimmt, meldet 0 LP auf eine eigene Heilung. Stimmt sie
@@ -1273,7 +1276,8 @@ Steht ein Mitglied in der kritischen Klasse, fragt der Heilpfad zuerst Flächen-
 die ein solches Mitglied erreichen (sein Ziel oder unter den Getroffenen einer Fläche); jede andere lehnt `CanUse` in
 diesem Durchgang ab („MissesTheCriticalMember“). Findet sich keine – außer Reichweite, kein MP, Bewegung –, gilt der
 Heilpfad ohne diese Vorgabe. Was gewählt wird, bleibt bei der Rotation und ihren Bedingungen; nur das Ziel ist
-vorgegeben. Spur: „critical heal GCD -> <Aktion> on <Mitglied> …, critical … at …% forecast“, einmal je Heilung, Ziel
+vorgegeben. Spur: „critical heal GCD -> <Aktion> on <Mitglied> …, critical … (now …, factor …) at …% forecast“, mit der
+Gesundheit des kritischen Mitglieds und dem Korrekturfaktor der Vorausschau, einmal je Heilung, Ziel
 und GCD.
 
 **Was geschah** (Vierergruppe, sein Mitschnitt vom 19.11.2026, 19:25:56 bis 19:26:09, Build c93ec988b; A927, A929). Der
@@ -1293,8 +1297,11 @@ Benediktion blieb richtig aus: Sie liest die kurze Vorausschau einer Sofortheilu
   Benefic), Gelehrten und Weisen (Schilde) offen. Verworfen (Universell zuerst).
 - *Der Durchgang vor dem Heilpfad (gewählt):* trifft jeden Heil-GCD jeder Rotation an einer Stelle.
 - *Preis:* Ist die Vorhersage zu düster – hier 0 % gegen 45 % –, geht ein GCD an den Tank, den ein anderes Mitglied
-  auch gebraucht hätte. Der andere wird im nächsten GCD geheilt; der Tank nach seiner Vorhersage nicht mehr. Sicherheit
-  vor Schaden: Die Vorhersage steuert sich selbst nach (`ScoreTtkForecast`).
+  auch gebraucht hätte. Der andere wird im nächsten GCD geheilt; der Tank nach seiner Vorhersage nicht mehr. Zu düster
+  ist sie vor allem nach einem einzelnen großen Treffer, der den Korrekturfaktor auf seine Grenze setzt; das ist
+  gewollt, weil die Heilung dann vor einem zweiten unangekündigten Treffer liegt (Konzept 08,
+  „Die Schätzung prüft sich selbst“). Am Mitschnitt vom 16.12.2026 gingen 3 von 89 Heilzaubern über diesen Durchgang an
+  ein Mitglied, das bei ihrem Eintreffen über der Schwelle stand („Heilungen über der Schwelle“).
 
 **Falsifikation.** (1) *Kein Defekt:* widerlegt am Mitschnitt (zweimal Regen auf andere bei 0 % und 6 % Vorhersage).
 (2) *Option falsch:* Der Durchgang nimmt eine schwächere Heilung, nur weil sie das Ziel trifft – dieselbe Rotation hätte
@@ -1405,6 +1412,40 @@ jedes achte Mitglied außer Reichweite, Weißmagier unter Stufe 52; Annahmen dor
 
 Eine Flächenheilung, die niemanden unter der Linie erreicht, kam ohne Filter in bis zu 1,2 % der Pausen vor, mit der eigenen
 Linie nie. Das Modell prüft die Entscheidung, nicht Heilmengen.
+
+## Heilungen über der Schwelle
+
+**Was gilt (E11).** Ein Heilzauber kostet Mana und einen Schadens-GCD; er fällt auf ein Mitglied über der Schwelle
+seiner Aktion nur, wenn die Vorausschau es beim Eintreffen der Heilung darunter sieht (Konzept 08,
+„Der Verbraucher: vorausberechnete Gesundheit statt zweiter Mechanismus“), und schreibt dann die Spurzeile
+„heal on forecast -> <Aktion> on <Ziel> at <Gesundheit>, forecast <Vorausschau>, factor <Faktor>“. Eine Heilfähigkeit
+fällt nur unter ihrer eigenen Schwelle; ihre Abklingzeit bleibt sonst für die spontane Heilung frei. Eine Heilung, die
+unabhängig vom Bedarf fällt, fällt nur, wo sie nichts kostet: Afflatus laetitiae am Lilien-Überlauf, bezahlt von
+Afflatus miseriae, und Assise als Schadensfähigkeit auf ihrer Abklingzeit (Konzept 18, „Heilung“). Die Glocke wiegt die
+Menge der kommenden Serie (Konzept 08, „Reaktive Gruppenheilung in eine Trefferserie: Glockenspiel, Makrokosmos,
+Panhaima, Seraphenlehre“, *Die Menge der Serie*).
+
+**Befund am Mitschnitt vom 16.12.2026** (Weißmagier, sechs Instanzen, gezählt 19.12.2026; „über der Schwelle“ heißt:
+jedes getroffene Mitglied stand beim Eintreffen der Heilung bei oder über der Schwelle der Aktion, seine Einstellungen
+65 % für Zauber, 70 % für Einzelfähigkeiten):
+- *Heilfähigkeiten:* keine von 30 (Tetragrammaton 27, Benediktion 3) über ihrer Schwelle. Keine Fähigkeit wurde
+  verschwendet.
+- *Heilzauber:* 22 von 89 über der Schwelle. Davon 3 über die kritische Klasse; 3 auf ein volles Ziel ohne eigene
+  Spurzeile (Ursache unbelegt; die Spur zeigt dazu weder „heal stopped“ noch „heal kept“ aus „Einen Heilzauber
+  abbrechen, den andere überflüssig gemacht haben“); 16 auf Ziele zwischen 66 und 98 % ohne eigene Spurzeile, 9 davon
+  vor Schaden auf die Getroffenen in den nächsten 5 s. Für diese 16 ist die Ursache [Schätzung: die Vorausschau über der Schwelle des Ziels; der reguläre Heilzweig
+  schrieb keine Zeile, sodass sie einzeln nicht belegbar ist]. Die Spurzeile „heal on forecast“ schließt diese Lücke.
+- *Unabhängig vom Bedarf:* Afflatus laetitiae 74 von 80 und Assise 52 von 54 über der Schwelle, beide ohne Preis an
+  Mana oder Schadens-GCD.
+- *Regena:* nicht nach Bedarf gezählt. Der HoT hat keine direkte Heilung je Wurf, und ob die Gesundheit in der
+  Tickzeile des Mitschnitts vor oder nach dem Tick steht, ist unbelegt; ohne das lässt sich die Überheilung je Wurf
+  nicht trennen.
+
+**Abwägung im Kampf.** Die 16 Heilzauber auf die Vorausschau sind der Preis der Heilung vor dem nächsten
+unangekündigten Treffer: Die Variante, die sie seltener macht, kostet im Heilmodell bei seinen Schwellen 1,7 Tote je
+100 Kämpfe in der Leichtgruppe und spart 0,2 bis 1,2 Heilzauber je Heiler und 180 s (Konzept 08,
+„Die Schätzung prüft sich selbst“). Sicherheit der Gruppe geht vor; der Preis ist ein Zauber je rund 9 Minuten in diesen
+sechs Instanzen (141 Minuten).
 
 ## Heilung außerhalb des Kampfes
 

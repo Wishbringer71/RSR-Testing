@@ -22,14 +22,16 @@ public partial class CustomRotation
 
 	/// <summary>
 	/// Whether a tool limited to multihit party stacks may go now: a multihit stack marker, or - each under its own switch -
-	/// a learned series still hitting (<see cref="HitSeriesHitsLeft"/>) or an announced area hit that reaches the player
-	/// and would put an unprotected member in danger (concept 08, A349, A468).
+	/// a learned series still hitting (<see cref="HitSeriesHitsLeft"/>) whose hits still to come would take the party
+	/// under the area ability threshold (concept 08, "Die Menge der Serie"), or an announced area hit that reaches the
+	/// player and would put an unprotected member in danger (concept 08, A349, A468).
 	/// </summary>
 	/// <param name="alsoSeries">Also into a learned series.</param>
 	/// <param name="alsoDanger">Also before a dangerous area hit.</param>
 	/// <returns>True when the limited tool may go.</returns>
 	protected static bool MultiHitAhead(bool alsoSeries, bool alsoDanger)
-		=> IsCastingMultiHit || (alsoSeries && HitSeriesHitsLeft > 0) || (alsoDanger && AreaHitOnMe && AreaDefenseDanger(out _));
+		=> IsCastingMultiHit || (alsoSeries && HitSeriesHitsLeft > 0 && HitSeries.CallsForPartyHeal(out _))
+			|| (alsoDanger && AreaHitOnMe && AreaDefenseDanger(out _));
 
 	/// <summary>
 	/// True when a status will expire before a predicted BMR event lands, so it should be refreshed

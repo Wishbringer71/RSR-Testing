@@ -21,7 +21,21 @@ internal static class HitSeries
 		public DateTime LastCounted;
 		public int Counted;
 		public TimeSpan LongestGap;
+
+		// The share of the player's maximum HP the counted hits took, summed: their mean prices the hits still to come.
+		public float ShareSum;
 	}
+
+	// Actions whose series let the party fall under the area threshold after the amount check called them light: heavy for
+	// the rest of the session (concept 08, "Die Menge der Serie").
+	private static readonly HashSet<uint> _heavy = [];
+
+	// Per action, the first hit of the series the amount check last called light; a fall under the threshold within that
+	// series marks the action heavy.
+	private static readonly Dictionary<uint, DateTime> _judgedLight = [];
+
+	// The series whose hold was last traced, so the trace carries one line per series and not one per frame.
+	private static (uint Action, DateTime First) _heldTraced;
 
 	private static readonly Dictionary<uint, Series> _open = [];
 
@@ -34,10 +48,13 @@ internal static class HitSeries
 	/// One hit of <paramref name="actionId"/> on the player: counted when it damaged him and at least one other party
 	/// member. Called by the effect handler on the game thread.
 	/// </summary>
-	internal static void RecordHit(uint actionId, bool damagedPlayer, bool damagedOthers)
+	/// <param name="actionId">The enemy action.</param>
+	/// <param name="hitShare">The share of the player's maximum HP the hit took; zero when it did not damage him.</param>
+	/// <param name="damagedOthers">Whether it damaged at least one other party member.</param>
+	internal static void RecordHit(uint actionId, float hitShare, bool damagedOthers)
 	{
 		var window = Window;
-		if (!damagedPlayer || !damagedOthers || window <= 0f)
+		if (hitShare <= 0f || !damagedOthers || window <= 0f)
 		{
 			return;
 		}
@@ -54,6 +71,7 @@ internal static class HitSeries
 				}
 
 				series.Counted++;
+				series.ShareSum += hitShare;
 				series.LastCounted = now;
 				Rise(actionId, series);
 			}
@@ -82,7 +100,7 @@ internal static class HitSeries
 			}
 		}
 
-		_open[actionId] = new Series { First = now, LastCounted = now, Counted = 1 };
+		_open[actionId] = new Series { First = now, LastCounted = now, Counted = 1, ShareSum = hitShare };
 	}
 
 	// A rise in the middle of a series - more hits, or a longer gap, than the figure says - raises the figure at once, as an
@@ -145,8 +163,24 @@ internal static class HitSeries
 	/// series. Only learned series are read: a first sight of several casts of one action in a row does not show
 	/// whether they are to be taken together or dodged one by one, and a bell before a dodged run heals nobody.
 	/// </remarks>
-	internal static int TriggersLeft()
+	internal static int TriggersLeft() => TriggersLeft(out _, out _, out _);
+
+	/// <summary>
+	/// As <see cref="TriggersLeft()"/>, with what the hits still to come are expected to take: the largest such share of
+	/// the player's maximum HP over the series counted there, and the action and first hit of that series. For a series
+	/// running, the mean share of its counted hits times the hits left; for one announced, the area table's share for the
+	/// action (<see cref="DataCenter.LearnedAreaShare"/>) times its learned count. NaN when an announced series has no
+	/// share in the table - its amount is unknown.
+	/// </summary>
+	/// <param name="shareLeft">The expected share still to come; NaN when unknown.</param>
+	/// <param name="actionId">The action of the series that share belongs to.</param>
+	/// <param name="first">The first hit of that series; <see cref="DateTime.MinValue"/> for one only announced.</param>
+	/// <returns>The triggers left, as <see cref="TriggersLeft()"/>.</returns>
+	internal static int TriggersLeft(out float shareLeft, out uint actionId, out DateTime first)
 	{
+		shareLeft = 0f;
+		actionId = 0;
+		first = DateTime.MinValue;
 		var window = Window;
 		if (window <= 0f)
 		{
@@ -167,7 +201,12 @@ internal static class HitSeries
 			{
 				if ((now - series.First).TotalSeconds <= window && !Over(id, series, now) && learnedSeries.TryGetValue(id, out var learned))
 				{
-					left = Math.Max(left, learned - series.Counted);
+					var hitsLeft = learned - series.Counted;
+					left = Math.Max(left, hitsLeft);
+					if (hitsLeft > 0)
+					{
+						Weigh(series.ShareSum / series.Counted * hitsLeft, id, series.First, ref shareLeft, ref actionId, ref first);
+					}
 				}
 			}
 
@@ -187,10 +226,92 @@ internal static class HitSeries
 				if (landsIn > 0f && landsIn <= DataCenter.DefaultGCDTotal && DataCenter.CastReachesPlayer(caster))
 				{
 					left = Math.Max(left, learned);
+					var share = DataCenter.LearnedAreaShare(caster.CastActionId);
+					Weigh(share > 0f ? share * learned : float.NaN, caster.CastActionId, DateTime.MinValue,
+						ref shareLeft, ref actionId, ref first);
 				}
 			}
 		}
 
 		return left;
 	}
+
+	// The largest expected share wins; an unknown one (NaN) wins over every known one, so it is never priced too low.
+	private static void Weigh(float share, uint id, DateTime seriesFirst, ref float shareLeft, ref uint actionId, ref DateTime first)
+	{
+		if (float.IsNaN(shareLeft) || (!float.IsNaN(share) && share <= shareLeft && actionId != 0))
+		{
+			return;
+		}
+
+		shareLeft = share;
+		actionId = id;
+		first = seriesFirst;
+	}
+
+	/// <summary>
+	/// Whether the series still to come calls for a party heal tool laid into it - Liturgy of the Bell, Macrocosmos,
+	/// Panhaima, Seraphism (concept 08, "Die Menge der Serie"): its expected share would take the party, measured as the
+	/// area heals measure it, under the area ability threshold. A series of unknown amount and an action marked heavy
+	/// in this session count as calling for it, as before the check. A fall under the threshold
+	/// within a series called light marks its action heavy for the rest of the session.
+	/// </summary>
+	/// <param name="why">The reason, for the trace line of the tool that goes or holds.</param>
+	/// <returns>True when the tool goes into the series.</returns>
+	internal static bool CallsForPartyHeal(out string why)
+	{
+		var triggers = TriggersLeft(out var share, out var actionId, out var first);
+		why = $"{triggers} trigger(s) to come";
+		if (triggers <= 0 || actionId == 0)
+		{
+			return triggers > 0;
+		}
+
+		if (float.IsNaN(share))
+		{
+			why += ", amount unknown";
+			return true;
+		}
+
+		if (_heavy.Contains(actionId))
+		{
+			why += $", {share:P0} to come, heavy in this session";
+			return true;
+		}
+
+		DataCenter.ComputeForecastAreaStats(true, out var average, out _, out var lowestAverage, out _);
+		var party = DataCenter.PartyMembers.Count > DataCenter.LightPartySize ? lowestAverage : average;
+		var threshold = Service.Config.HealthAreaAbility;
+		why += $", {share:P0} to come, party at {party:P0}, area threshold {threshold:P0}";
+		if (party - share < threshold)
+		{
+			// A series called light earlier that has taken the party under the threshold anyway is heavy from now on.
+			if (party < threshold && first != DateTime.MinValue && _judgedLight.TryGetValue(actionId, out var lightFirst)
+				&& lightFirst == first && _heavy.Add(actionId))
+			{
+				DefenseTrace.Line($"hit series: {ActionName(actionId)} #{actionId} was called light, the party fell to "
+					+ $"{party:P0} under the area threshold {threshold:P0} - heavy for this session");
+			}
+
+			return true;
+		}
+
+		if (first != DateTime.MinValue)
+		{
+			_judgedLight[actionId] = first;
+		}
+
+		if (_heldTraced != (actionId, first))
+		{
+			_heldTraced = (actionId, first);
+			DefenseTrace.Line($"hit series {ActionName(actionId)} #{actionId} called light: the party stays at "
+				+ $"{party - share:P0} after {share:P0} to come, above the area threshold {threshold:P0} - the party heal "
+				+ "tools stay for a heavier one");
+		}
+
+		return false;
+	}
+
+	private static string ActionName(uint actionId)
+		=> Service.GetSheet<Lumina.Excel.Sheets.Action>().GetRowOrDefault(actionId)?.Name.ExtractText() ?? "?";
 }

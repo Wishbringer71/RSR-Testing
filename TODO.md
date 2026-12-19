@@ -28,7 +28,7 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 Laufende Aufträge und ihre Reihenfolge (16. und 19.12.2026). Seine Vorgaben: jede Aufgabe getrennt, keine
 zusammengelegt (16.12.2026: „vermische das nicht ungefragt“), und „bei reihenfolge der aufgaben: das was am sinnvollsten
-ist“ (19.12.2026). Folge nach der Wirkung im Kampf: die überflüssigen Heilungen; die Auslösung von Liturgy of the Bell vor dem
+ist“ (19.12.2026). Folge nach der Wirkung im Kampf: die Auslösung von Liturgy of the Bell vor dem
 Schadensereignis (Weißmagier wie die Heilungen); seine Frage zum Stopp unter Status, unter denen nicht gehandelt werden
 soll; ohne Wirkung im Kampf zuletzt seine Frage zu Zitaten im Code und D3 und die Trennung von Regeln und Kommentierung.
 
@@ -567,15 +567,14 @@ Nächster Schritt: am Code und an BossModReborns `PartyState` klären, ob die Pl
 sind; dann die Hilfe auf das genannte Mitglied.
 Konzept 09, „Hilfe für das Ziel eines Tankbusters“.
 
-### Überflüssige Heilungen: Schwelle, Umfang, Mana und oGCD-Vorrat · N
+### Konzept 18: Modellzahlen der Heilregeln aus 300 Kämpfen streuen · N
 
-Sein Auftrag vom 16.12.2026: „generell mal prüfen, wieviele heilungen überflüssig waren. ich habe heilungen gesehen,
-obwohl alle gruppenmitglieder über den schwellenwerten lagen. ich habe glockenspiel gesehen, wo ein einfacher
-gruppenhot ausgereicht hätte. heilungen nach heilschwelle und umfang beurteilen. es muss manaeffizient sein, darf aber
-auch die ogcds nicht sinnlos verschwenden, da man diese für spontane heilungen benötigt“. Im Kampf: verschwendetes
-Mana und verbrauchte Fähigkeiten, die bei einem plötzlichen Treffer fehlen. Material: die Uploads vom 16.12.2026.
-Nächster Schritt: jede Heilung der Mitschnitte gegen die Heilschwellen und den Bedarf messen (Überheilung, Stand der
-Gruppe davor, kleinstes ausreichendes Mittel), dann Konzept 07 und 08, dann Code.
+Die Zahlen, mit denen Konzept 18 („Heilung“) die Heilregeln vergleicht, stammen aus den ersten 300 Zufallskämpfen je
+Lage; über 2000 weitere liegen die festen Schwellen in der Leichtgruppe ohne Vorwarnung bei 6,5 statt 2,7 Toten je
+100 Kämpfe. Die Rangfolge der Regeln kann sich so verschieben, und eine Empfehlung daraus trägt eine Genauigkeit, die
+sie nicht hat. Ort: `heal_policy_model.py`, Konzept 18. Nächster Schritt: je Vergleich die Kampfzahl, bei der die
+Unterschiede über dem Rauschen liegen (gepaarte Zählung wie `--sample-cap`), dann die Zahlen und Aussagen in Konzept
+18 nachziehen.
 
 ### Zitate im Code und die Dokumentprüfung D3
 
@@ -1241,9 +1240,12 @@ Konzept 08, „Der Verbraucher: vorausberechnete Gesundheit statt zweiter Mechan
 ### Vorausschau: Konstanten der Schätzung ohne Herleitung, Obergrenze des Korrekturfaktors · N
 
 Fällt ein Mitglied mehr als viermal so schnell wie vorhergesagt, bleibt die korrigierte Restzeit zu lang, und die
-Heilung fällt zu spät; die übrigen Konstanten der Schätzung sind nicht hergeleitet.
+Heilung fällt zu spät; der Faktor steht am Mitschnitt vom 16.12.2026 in 89 % der Sekunden mit Schätzung an der Grenze 4.
+Eine höhere Grenze warnt nach jedem großen Treffer länger und heilt öfter über der Schwelle. Die übrigen Konstanten der
+Schätzung sind nicht hergeleitet.
 Ort: `GetTTK`, `ScoreTtkForecast`, `GetCorrectedTTK`, `RecordedHP`.
-Nächster Schritt: Herkunft und Herleitung je Konstante, Obergrenze aus dem steilsten beobachteten Einbruch; dann Code.
+Nächster Schritt: Herkunft und Herleitung je Konstante; die Obergrenze im Heilmodell aus Toten gegen Heilzauber und
+Überheilung, gepaart gezählt; dann Code.
 Konzept 08, „Der Grenzwert gilt für den gesamten Schadenseingang“.
 
 ### Einschub nach dem Sanctus: fremde Betäubung verlängert ihn · N

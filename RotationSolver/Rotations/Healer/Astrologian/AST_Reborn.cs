@@ -672,7 +672,8 @@ public sealed partial class AST_Reborn : AstrologianRotation
 
 		// Into a learned series also outside the area-defence flag: most series are instant attacks without a cast, and
 		// every further hit is compiled (concept 08, A468).
-		if (MultiHitRestrict && MacrocosmosOnSeries && HitSeriesHitsLeft > 0 && MacrocosmosPvE.CanUse(out act, skipAoeCheck: true))
+		if (MultiHitRestrict && MacrocosmosOnSeries && HitSeriesHitsLeft > 0 && MacrocosmosPvE.CanUse(out act, skipAoeCheck: true)
+			&& HitSeries.CallsForPartyHeal(out _))
 		{
 			return true;
 		}

@@ -378,7 +378,7 @@ public static partial class Watcher
 					{
 						TankbusterForecast.RecordHitOnPlayer();
 					}
-					HitSeries.RecordHit(marked.RowId, hitShare > 0f, DamagedPartyMembers(set) > 1);
+					HitSeries.RecordHit(marked.RowId, hitShare, DamagedPartyMembers(set) > 1);
 				}
 
 				// Before the source filter below: the follow-up often comes from an untargetable helper.

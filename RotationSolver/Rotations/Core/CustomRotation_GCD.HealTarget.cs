@@ -27,6 +27,58 @@ public partial class CustomRotation
 
 	private static (uint Action, ulong Target) _downtimeHealTraced;
 
+	private static (uint Action, ulong Target) _forecastHealTraced;
+	private static DateTime _forecastHealTracedAt;
+
+	// Concept 07, "Heilungen über der Schwelle" (E11, A1206): a heal spell the threshold path casts on a target - or, for an
+	// area heal, a party - that stands at or above the spell's threshold went out only because the forecast reads it under
+	// it at landing. One line per action and target within a GCD, with health, forecast and the correction factor, so an
+	// upload shows each heal the forecast alone called for.
+	private static IAction? TraceForecastHeal(IAction? act, bool area)
+	{
+		var target = (act as IBaseAction)?.Target.Target;
+		float health, forecast, threshold;
+		float? factor = null;
+		if (area)
+		{
+			health = DataCenter.PartyMembersAverHP;
+			DataCenter.ComputeForecastAreaStats(false, out forecast, out _, out _, out _);
+			threshold = Service.Config.HealthAreaSpell;
+		}
+		else
+		{
+			if (target == null)
+			{
+				return act;
+			}
+
+			health = target.GetHealthRatio();
+			forecast = target.GetForecastHealthRatio(false);
+			threshold = Service.Config.HealthSingleSpell;
+			factor = target.GetTtkBias();
+		}
+
+		if (health < threshold)
+		{
+			return act;
+		}
+
+		var key = (act?.ID ?? 0u, area ? 0ul : target!.GameObjectId);
+		var now = DateTime.Now;
+		if (key == _forecastHealTraced && (now - _forecastHealTracedAt).TotalSeconds < DataCenter.DefaultGCDTotal)
+		{
+			return act;
+		}
+
+		_forecastHealTraced = key;
+		_forecastHealTracedAt = now;
+		DefenseTrace.Line($"heal on forecast -> {act?.Name ?? "?"} #{key.Item1}"
+			+ (area ? $", party at {health:P0}" : $" on {target!.Name.TextValue} at {health:P0}")
+			+ $", forecast {forecast:P0}, threshold {threshold:P0}"
+			+ (factor is { } f ? $", factor {f:0.00}" : string.Empty));
+		return act;
+	}
+
 	/// <summary>
 	/// Concept 07, "Der Heil-GCD für ein Mitglied der kritischen Klasse" (A929): with a member in the critical class the heal
 	/// path first asks the rotation's area and single heal GCDs for a heal that reaches such a member - Regen, which picks
@@ -82,10 +134,13 @@ public partial class CustomRotation
 
 		_criticalHealTraced = key;
 		_criticalHealTracedAt = now;
+		// The critical member's health now and the correction factor beside the forecast: a forecast far under the health
+		// with the factor at its limit is the forecast after one large hit (concept 07, "Heilungen über der Schwelle").
 		var critical = _criticalMembers.Count > 0 ? _criticalMembers[0] : null;
 		DefenseTrace.Line($"critical heal GCD -> {act?.Name ?? "?"} #{key.Item1}"
 			+ (target != null ? $" on {target.Name.TextValue} at {target.GetHealthRatio():P0}" : string.Empty)
-			+ (critical != null ? $", critical {critical.Name.TextValue} at {critical.GetForecastEffectiveHpPercent()}% forecast" : string.Empty));
+			+ (critical != null ? $", critical {critical.Name.TextValue} (now {critical.GetHealthRatio():P0}, factor "
+				+ $"{critical.GetTtkBias():0.00}) at {critical.GetForecastEffectiveHpPercent()}% forecast" : string.Empty));
 	}
 
 	private static bool CanCastHeals => !StatusHelper.PlayerHealingPunished();

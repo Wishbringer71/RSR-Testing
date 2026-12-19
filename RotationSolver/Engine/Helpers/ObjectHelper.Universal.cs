@@ -420,7 +420,8 @@ public static partial class ObjectHelper
 	///
 	/// Only falls are compared. A rising ratio means healing reached the target, which says nothing
 	/// about how well the fall was predicted, so those samples are skipped rather than folded in as
-	/// a negative. The value is smoothed across samples so that one spike does not move it.
+	/// a negative. The value moves a quarter of the way to each sample and is bounded to 0.25-4; one large hit sets it to
+	/// the upper bound at once (see <see cref="ScoreTtkForecast"/>).
 	/// </remarks>
 	internal static float GetTtkBias(this IBattleChara battleChara)
 	{

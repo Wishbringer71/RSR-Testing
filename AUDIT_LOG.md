@@ -38519,6 +38519,54 @@ lage ist, einen limitbreak zu verhindern“, am Fall des Beschwörers bei Shinry
 - *Prüfgrad:* statisch am Quelltext der genannten Stände; keine Laufzeitbeobachtung. Welcher Weg bei Shinryu greift,
   zeigt die Spurzeile des Kreises (Vorhersage in A1204).
 
+### A1206 · Überflüssige Heilungen: Schwelle, Umfang, Mana und Fähigkeiten (19.12.2026)
+
+Sein Auftrag vom 16.12.2026 (Folgeauftrag c): „generell mal prüfen, wieviele heilungen überflüssig waren. ich habe
+heilungen gesehen, obwohl alle gruppenmitglieder über den schwellenwerten lagen. ich habe glockenspiel gesehen, wo ein
+einfacher gruppenhot ausgereicht hätte. heilungen nach heilschwelle und umfang beurteilen. es muss manaeffizient sein,
+darf aber auch die ogcds nicht sinnlos verschwenden, da man diese für spontane heilungen benötigt“. Eingeordnet als
+Vorgabe; Konzept 07, Anforderung E11.
+- *Material:* ACT-Mitschnitt vom 16.12.2026 (Weißmagier, sechs Instanzen, 141 Minuten), `DefenseTrace.log` desselben
+  Uploads, seine Einstellungen (Zauber 65 %, Einzelfähigkeit 70 %, Flächenfähigkeit 75 %).
+- *Umfang:* 258 von 258 Heilwürfen mit direkter Heilung, je Wurf gegen die Schwelle seiner Aktion am Eintreffen und die
+  Spurzeilen 3 s davor; Regena nicht nach Bedarf gezählt (ob die Gesundheit der Tickzeile vor oder nach dem Tick steht,
+  ist unbelegt). Nachbildung der Vorausschau über 78.370 Mitgliedssekunden der sechs Instanzen.
+- *Befund:* Heilfähigkeiten 0 von 30 über ihrer Schwelle. Heilzauber 22 von 89: 3 über die kritische Klasse, 3 auf ein
+  volles Ziel ohne Spurzeile (Ursache unbelegt), 16 bei 66 bis 98 % ohne Spurzeile, 9 davon vor Schaden in den nächsten
+  5 s – [Schätzung: Vorausschau]. Afflatus laetitiae 74 von 80 und Assise 52 von 54 fallen unabhängig vom Bedarf und
+  kosten nichts. In der Nachbildung steht der Korrekturfaktor in 89 % der Sekunden mit Schätzung an seiner Grenze 4:
+  Ein einzelner Abfall von dreizehnfacher Vorhersage setzt ihn in einem Schritt dorthin, weil nur das Ergebnis der
+  Glättung begrenzt ist; der Code-Kommentar „Smoothed, so a single spike does not take over“ sagte das Gegenteil.
+- *Verworfen nach Messung:* die Probe vor der Glättung auf 4 begrenzen. Nachbildung: Fehlwarnungen 53 statt 72, echte
+  Warnungen 664 statt 665 – aber die Nachbildung enthält die Heilungen, die die Warnung auslöste. Heilmodell
+  (`heal_policy_model.py --sample-cap`, seine Schwellen, 6000 Kämpfe je Lage, gepaart): Leichtgruppe 6,5 gegen 8,2 Tote
+  je 100 Kämpfe (59 gegen 115 Kämpfe mit mehr Toten), Raid 6,1 gegen 6,5, Teiltreffer 112 gegen 116; Ersparnis 0,2
+  bis 1,2 Heilzauber je Heiler und 180 s. Der Faktor bleibt; die 16 Heilzauber sind der Preis der Heilung vor dem
+  nächsten unangekündigten Treffer. Die Erweiterung von `party_ttk_model.py` um denselben Vergleich (gesammelter Schaden,
+  zweiter Heiler) zeigte keinen Unterschied (Tote 151 gegen 150 in acht Tank-Lagen) und ist wieder entfernt; der Vergleich
+  liegt im Heilmodell, das die Gruppe und seine Schwellen abbildet.
+- *Umgesetzt:* Spurzeile „heal on forecast -> …“ für jeden Heilzauber des Schwellenpfads auf ein Ziel oder eine Gruppe
+  bei oder über der Schwelle; die Zeile der kritischen Klasse trägt Gesundheit und Faktor des kritischen Mitglieds (ihr
+  Format bleibt für die Vorhersage aus A929 lesbar). Glockenspiel, Makrokosmos, Panhaima und Seraphenlehre gehen in
+  eine Serie nur, wenn ihr erwarteter Rest die Gruppe unter `HealthAreaAbility` brächte (`HitSeries.CallsForPartyHeal`;
+  Rest aus dem gemessenen Anteil der Treffer an ihm oder dem Anteil der Flächentabelle; unbekannt und in der Sitzung als
+  schwer erkannt wie bisher); eine Serie, die als leicht galt und die Gruppe trotzdem unter die
+  Schwelle brachte, gilt für die Sitzung als schwer. Kommentare in `ScoreTtkForecast` und `GetTtkBias` berichtigt.
+- *Dokumentation:* Konzept 07, E11 und „Heilungen über der Schwelle“, Annahme „Klasse 1“, Preis der kritischen Klasse;
+  Konzept 08, R10, Annahme „Vorausschau“, „Die Schätzung prüft sich selbst“, Obergrenze, „Die Menge der Serie“;
+  Konzept 18, Streuung der Modellzahlen; TODO: Eintrag „Überflüssige Heilungen …“ entfernt, „Vorausschau: Konstanten …“
+  fortgeschrieben, neu „Konzept 18: Modellzahlen der Heilregeln aus 300 Kämpfen streuen“.
+- *Eigener Fehler:* Meine Prämisse, die Restzeit sei netto und der Faktor werte brutto, war teilweise falsch: Der
+  wandernde Bezugspunkt misst den Abfall seit dem letzten Hoch, und der hohe Faktor gleicht den Nachlauf dieser Schätzung
+  aus. Die Begrenzung hatte ich auf diese Prämisse und die Nachbildung hin gewählt und erst am Heilmodell verworfen.
+- *Prüfgrad:* Modell und Nachbildung; Compile; die Mengenprüfung der Serie und die Spurzeilen sind im Spiel nicht
+  beobachtet.
+- *Vorhersage:* `predictions/2026-12-19.json` (A1206): jede Zeile „heal on forecast“ nennt Gesundheit, Vorausschau und
+  Schwelle; jede Zeile der kritischen Klasse nennt Gesundheit und Faktor; jede Zeile „bell into a hit series“ nennt den
+  erwarteten Rest und die Gruppe oder „amount unknown“. Wirkt die Mengenprüfung, steht in einem Inhalt mit kleinen
+  Serien eine Zeile „hit series … called light“ und danach keine Glocke in dieselbe Serie; wirkt sie nicht, folgt der
+  Zeile „called light“ eine Zeile „bell into a hit series“ ohne „heavy in this session“ für dieselbe Aktion.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

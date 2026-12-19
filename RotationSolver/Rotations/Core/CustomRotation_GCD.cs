@@ -213,7 +213,7 @@ public partial class CustomRotation
 
 				if (CanHealAreaSpell && CanCastHeals && HealAreaGCD(out var action))
 				{
-					return action;
+					return TraceForecastHeal(action, true);
 				}
 
 				IBaseAction.AutoHealCheck = false;
@@ -245,7 +245,7 @@ public partial class CustomRotation
 
 				if (CanHealSingleSpell && CanCastHeals && HealSingleGCD(out var action))
 				{
-					return action;
+					return TraceForecastHeal(action, false);
 				}
 
 				IBaseAction.AutoHealCheck = false;

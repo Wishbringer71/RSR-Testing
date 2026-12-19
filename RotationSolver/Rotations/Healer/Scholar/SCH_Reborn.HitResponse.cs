@@ -9,7 +9,8 @@ public sealed partial class SCH_Reborn : ScholarRotation
 		// Into a learned series also outside the area-defence flag: most series are instant attacks without a cast
 		// (concept 08, A468). The alternation with Summon Seraph stays as in the area-defence path.
 		if (MultiHitRestrict && SeraphismOnSeries && HitSeriesHitsLeft > 0
-			&& (SummonSeraphPvE.Cooldown.IsCoolingDown || CurrentMp <= EmergencyHealingMPThreshold) && SeraphismPvE.CanUse(out act))
+			&& (SummonSeraphPvE.Cooldown.IsCoolingDown || CurrentMp <= EmergencyHealingMPThreshold) && SeraphismPvE.CanUse(out act)
+			&& HitSeries.CallsForPartyHeal(out _))
 		{
 			return true;
 		}

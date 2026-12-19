@@ -58,7 +58,14 @@ fights, raid 3.0 instead of 5.7) and behaves almost exactly like THRESHHI2 - sam
 fewer spells and 0-7 points less overheal. LEARN is safer in the raid and more dangerous in the light party; DANGER
 loses members everywhere; NEARFREE lies between THRESH and THRESHHI; AREAFULL, CAPLILY and CAPALL stay within noise.
 
-Usage: python3 .github/scripts/audit/heal_policy_model.py [--self-test]
+--sample-cap compares, at THRESH on the same seeds, the plugin's correction of the forecast with the variant that
+counts one sample at most up to the factor's upper limit before smoothing. One large hit then no longer sets the factor
+to its limit, and the forecast warns less often after it. Result (19.12.2026, 6000 fights per scenario): the cap costs
+members wherever hits come unannounced - light party 6.5 against 8.2 deaths per 100 fights (59 fights worse with the
+plugin's correction, 115 with the cap), raid 6.1 against 6.5 (51 against 78), partial hits 112 against 116 (402
+against 576) - and saves 0.2 to 1.2 heal spells per healer and 180 s (seeds 300 to 2299); the plugin keeps the uncapped sample.
+
+Usage: python3 .github/scripts/audit/heal_policy_model.py [--self-test | --sample-cap]
 """
 import random
 import sys
@@ -72,6 +79,8 @@ REGEN_TICK = 3.0
 HISTORY = 240
 SINCE_START = 2.5
 SINCE_WINDOW = 5
+# The rejected variant: one sample counts at most up to the factor's upper limit before smoothing.
+SAMPLE_CAP = False
 
 SPELL = 0.30
 AREA_SPELL = 0.17
@@ -127,7 +136,10 @@ class Forecaster:
             fall = l_ratio - ratio
             if l_ttk == l_ttk and l_ttk > 0 and fall > 0:
                 expected = l_ratio / l_ttk
-                self.bias = min(4.0, max(0.25, (self.bias * 3 + fall / expected) / 4))
+                score = fall / expected
+                if SAMPLE_CAP:
+                    score = min(4.0, score)
+                self.bias = min(4.0, max(0.25, (self.bias * 3 + score) / 4))
         self.last = (ratio, ttk)
         self.ttk = ttk / self.bias if ttk == ttk else ttk
 
@@ -549,6 +561,27 @@ def summary(kind, roles, runs, co_rule=None):
     return out
 
 
+def sample_cap_comparison(first, runs):
+    """Deaths at THRESH per scenario, the plugin's correction against the rejected sample cap, on the same seeds:
+    total deaths each way and the number of fights in which each way lost more members."""
+    global SAMPLE_CAP
+    rows = []
+    for title, kind, roles in SCENARIOS:
+        deaths = [0, 0]
+        worse = [0, 0]
+        for seed in range(first, first + runs):
+            per = []
+            for i, cap in enumerate((False, True)):
+                SAMPLE_CAP = cap
+                per.append(fight(kind, roles, "THRESH", seed).deaths)
+                deaths[i] += per[-1]
+            if per[0] != per[1]:
+                worse[0 if per[0] > per[1] else 1] += 1
+        rows.append((kind, deaths, worse))
+    SAMPLE_CAP = False
+    return rows
+
+
 def self_test():
     # The forecaster agrees with party_ttk_model's ANCHOR on falls, rises and hits, and stays blind on a rise.
     import party_ttk_model
@@ -565,6 +598,20 @@ def self_test():
     for t, r in enumerate([0.5, 0.6, 0.7, 0.8]):
         g.sample(t, r)
     assert g.ttk != g.ttk
+    # One spike after a steady fall: the plugin's correction jumps to its limit in one sample, the rejected cap does not.
+    global SAMPLE_CAP
+    spiked = []
+    for cap in (False, True):
+        SAMPLE_CAP = cap
+        f = Forecaster()
+        for t in range(6):
+            f.sample(t, 0.99 - 0.005 * t)
+        assert f.ttk == f.ttk, f.ttk
+        f.bias = 1.0
+        f.sample(6, 0.60)
+        spiked.append(f.bias)
+    SAMPLE_CAP = False
+    assert spiked == [4.0, (3 * 1.0 + 4.0) / 4], spiked
     # Regeneration: an idle damaged member gains 1 % a tick and stops at full.
     party = [Member("D")]
     party[0].hp = 0.95
@@ -583,7 +630,8 @@ def self_test():
     near = summary_one("mixed", "TDHD", "NEAR", 10)
     thresh = summary_one("mixed", "TDHD", "THRESH", 10)
     assert near[2] > thresh[2], (near, thresh)
-    print("self-test ok: forecaster as ANCHOR, regeneration 1 % a tick up to full, a healer who never heals loses "
+    print("self-test ok: forecaster as ANCHOR, one spike sets the plugin's correction to its limit and the rejected "
+          "cap to a quarter of the way, regeneration 1 % a tick up to full, a healer who never heals loses "
           "members, healing wherever it lands fully costs more spells")
 
 
@@ -614,6 +662,12 @@ def summary_one(kind, roles, rule, runs):
 def main():
     self_test()
     if "--self-test" in sys.argv:
+        return
+    if "--sample-cap" in sys.argv:
+        runs = 6000
+        print(f"THRESH, deaths per 100 fights over {runs} fights (seeds 300 on): plugin / sample cap; fights worse each way")
+        for kind, deaths, worse in sample_cap_comparison(300, runs):
+            print(f"  {kind:8} {100 * deaths[0] / runs:6.2f} / {100 * deaths[1] / runs:6.2f}   {worse[0]:5} / {worse[1]:5}")
         return
     runs = 80
     for title, kind, roles in SCENARIOS:

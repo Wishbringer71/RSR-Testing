@@ -94,8 +94,12 @@ public static partial class ObjectHelper
 					var sample = actualFall / expectedFall;
 					var previous = _ttkBias.TryGetValue(id, out var b) ? b : 1f;
 
-					// Smoothed, so a single spike does not take over. Bounded because the ratio can
-					// run away when a forecast was very long and a burst lands.
+					// Smoothed a quarter toward the sample, and only the result bounded: one hit thirteen times the
+					// forecast fall sets the factor to its limit at once, and as only falls count it stays there until
+					// falls at the forecast rate bring it down. That is wanted - the forecast then reads a quarter of the
+					// measured time and the heal lands before a second unannounced hit; capping the sample first cost
+					// members in the heal model wherever hits come unannounced (concept 08, "Die Schätzung prüft sich
+					// selbst", A1206). The bound keeps the ratio from running away when a very long forecast meets a burst.
 					var smoothed = (previous * 3f + sample) / 4f;
 					_ttkBias[id] = Math.Clamp(smoothed, 0.25f, 4f);
 				}

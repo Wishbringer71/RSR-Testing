@@ -265,10 +265,11 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 	{
 		// The bell into a series already hitting, or just before its first hit when a cast announces it: every further
 		// hit of it triggers the bell (A349, A365).
-		if (MultiHitRestrict && LiturgyOnSeries && LiturgyTriggersLeft is var triggers and > 0
-			&& LiturgyOfTheBellPvE.CanUse(out act, skipAoeCheck: true))
+		// Only into a series heavy enough to take the party under the area threshold (concept 08, "Die Menge der Serie").
+		if (MultiHitRestrict && LiturgyOnSeries && LiturgyTriggersLeft > 0
+			&& LiturgyOfTheBellPvE.CanUse(out act, skipAoeCheck: true) && HitSeries.CallsForPartyHeal(out var why))
 		{
-			DefenseTrace.Decision($"bell into a hit series, {triggers} trigger(s) to come", act);
+			DefenseTrace.Decision($"bell into a hit series, {why}", act);
 			return true;
 		}
 

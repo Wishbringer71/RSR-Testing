@@ -275,7 +275,9 @@ Prüfung).
   einer Lage Leben; „Heilen, wo die Heilung ganz trifft“ zwänge jedem Spieler die höhere Sicherheit auf, die er sonst mit
   den Schwellen selbst wählt (seine Vorgabe, die Einstellungen zu belassen). Neben den Schwellen bringt sie dem, der die
   Gruppe voller halten will, dieselbe Sicherheit wie um 20 Punkte höhere Schwellen mit knapp einem Heilzauber und 0 bis 7
-  Punkten Überheilung weniger. *Offen, mit Preis* (TODO, „Heilung: „Heilen, wo die Heilung ganz trifft“ als wählbare
+  Punkten Überheilung weniger. Die Zahlen streuen: Über 2000 weitere Kämpfe (gerechnet 19.12.2026) liegen die festen
+  Schwellen in der Leichtgruppe ohne Vorwarnung bei 6,5 statt 2,7 Toten je 100 Kämpfe, „Heilen, wo die Heilung ganz
+  trifft“ bei 0,5 (TODO, „Konzept 18: Modellzahlen der Heilregeln aus 300 Kämpfen streuen“). *Offen, mit Preis* (TODO, „Heilung: „Heilen, wo die Heilung ganz trifft“ als wählbare
   Haltung“): Konstruktion: eine Haltung neben den Schwellen, ab Werk aus; Preis: eine weitere Einstellung, und ihr
   Vorteil gegen höhere Schwellen ist nur im Modell gemessen.
 - **Je Einstellung:** Die vier Startschwellen bleiben (Haltung gegen Treffer ohne Vorwarnung). Die HoT-Spalte bleibt: Ab
