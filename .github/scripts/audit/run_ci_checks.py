@@ -7,10 +7,10 @@ never called it). Reading the steps from build.yaml keeps this runner from agein
 Steps that need the upstream remote (fetched by a shell step in the workflow) expect it to be
 present locally as `upstream`.
 
-The models (the workflow's MODELS line) run as the workflow runs them: only when their own script
-changed - here against the branch's upstream, so uncommitted and unpushed edits count - and all of
-them with --models. They read no plugin code, so a run without a change to them says nothing new
-(A323).
+The models (the workflow's MODELS line) run as the workflow runs them: only when their code or the code of a local
+module they import changed (model_code_changed.py, one place for both, A1190) - here against the branch's upstream, so
+uncommitted and unpushed edits count - and all of them with --models. They read no plugin code, so a run without a
+change to them says nothing new (A323).
 
 New files must be staged first: the scripts take their file lists from git's index (`git ls-files`),
 so a file git does not track yet is invisible to them, and the run would pass where the workflow on
@@ -22,6 +22,9 @@ import re
 import shlex
 import subprocess
 import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import model_code_changed  # noqa: E402
 
 WORKFLOW = pathlib.Path('.github/workflows/build.yaml')
 STEP = re.compile(r'^\s*run:\s*(python3\s+\S+\.py(?:\s+[^#\n]*)?)\s*$')
@@ -38,14 +41,20 @@ def models(text):
     return match.group(1).split() if match else []
 
 
-def changed_models(names):
-    """The models whose script differs from the branch's upstream (or from HEAD without one)."""
-    paths = [f'{AUDIT}{name}.py' for name in names]
+def working_read(rev, name):
+    """The source of module name at rev, or in the working tree for rev None; None where it does not exist."""
+    if rev is not None:
+        return model_code_changed.git_read(rev, name)
+    path = pathlib.Path(f'{AUDIT}{name}.py')
+    return path.read_text(encoding='utf-8') if path.exists() else None
+
+
+def changed_models(names, read=working_read):
+    """The models whose code, or the code of a local module they import, differs between the branch's upstream (or
+    HEAD without one) and the working tree."""
     base = subprocess.run(['git', 'rev-parse', '--abbrev-ref', '@{upstream}'], capture_output=True, text=True)
     against = base.stdout.strip() if base.returncode == 0 else 'HEAD'
-    diff = subprocess.run(['git', 'diff', '--name-only', against, '--', *paths], capture_output=True, text=True)
-    touched = set(diff.stdout.split())
-    return [name for name in names if f'{AUDIT}{name}.py' in touched]
+    return [name for name in names if model_code_changed.changed(read, against, None, name)]
 
 
 def self_test():
@@ -60,8 +69,16 @@ def self_test():
                      'python3 .github/scripts/audit/check_b.py --check'], found
     assert models('        run: |\n          MODELS="m_one m_two"\n') == ['m_one', 'm_two'], 'the models line is read'
     assert models("no such line") == [], "without a models line there are none"
+    # A1190: a model runs when a module it imports changed, not when only a comment of its own did.
+    sources = {('base', 'm'): 'import h\nprint(h.f())\n', ('base', 'h'): 'def f():\n    return 1\n',
+               (None, 'm'): 'import h\nprint(h.f())  # reworded\n', (None, 'h'): 'def f():\n    return 2\n',
+               ('base', 'n'): 'print(1)\n', (None, 'n'): 'print(1)  # reworded\n'}
+    def read(rev, name):
+        return sources.get(('base' if rev is not None else None, name))
+    assert changed_models(['m', 'n'], read) == ['m'], 'an imported module\'s code runs a model, a comment does not'
     print('self-test ok: single-line Python steps are read with their arguments; '
-          'block scripts and other tools are left out')
+          'block scripts and other tools are left out; a model runs on changed code of an imported module, '
+          'not on a comment')
 
 
 def untracked_files():

@@ -137,7 +137,7 @@ Astrologe, Gelehrter und Tänzer drücken ihre Heilfähigkeit vor dem GCD, wenn 
 ## PvP: Gemeinsame Aktionen
 
 *Was gilt (A756):* Die gemeinsamen Aktionen gehen für jeden Job über einen Pfad (`CustomRotation.TryPvPEmergency`):
-Purify, dann Guard, dann Recuperate oder Elixir. Weißmagier und Barde lösen Bannzustände mit eigener Aktion (Aquaveil,
+Purify, dann Guard, dann Recuperate oder Elixir. Guard, Recuperate und Elixir gehen erst, wenn du seit mehr als 5 s lebst (`TimeAlive`, von Upstream); einen Grund nennt der Code nicht (unbelegt). Preis: Wer in den ersten 5 s nach dem Erscheinen fällig wäre, bekommt keinen von ihnen. Weißmagier und Barde lösen Bannzustände mit eigener Aktion (Aquaveil,
 The Warden's Paean) und eigener Purify-Zeile.
 - *Guard* geht, wenn deine vorhergesagte Gesundheit bis zur Landung einer Aktion, die du jetzt beginnst, unter
   „Use Guard below this HP" fällt (`GetForecastPlayerHealthRatio`, dieselbe selbst nachgesteuerte Vorhersage wie für die
@@ -179,7 +179,7 @@ The Warden's Paean) und eigener Purify-Zeile.
   Fluchtaktion heraus. Konstruktion: Purify löst Bind, wenn eine Aktion fällig ist, die Bind sperrt, oder wenn du in
   einer gegnerischen Fläche stehst. Preis: 2000 MP, die danach für ein Purify gegen einen Stun fehlen können (Reserve
   unter *Recuperate*).
-- *Elixir* (4,5 s, bricht bei Schaden ab): nur ohne Gegner in Reichweite und unter einem Drittel LP oder MP. Welche
+- *Elixir* (4,5 s, bricht bei Schaden ab): unter einem Drittel LP oder MP, ohne Gegner in Reichweite der Rotation oder unter dem Schutz eines Paladins (Covered, 1301, der den Schaden auf ihn lenkt), und nicht zweimal hintereinander. Welche
   Reichweite gilt, legt das Konzept nicht fest: die der eigenen Rotation, oder die, aus der ein Gegner dich in 4,5 s
   treffen kann (bis 25 Yalm, mit Sprüngen weiter) – offen unter
   „PvP: Zeitpunkte von Holy Sheltron, Smite, Swift und Elixir ohne Abwägung“.
@@ -272,8 +272,8 @@ Jump (29494, „Executes a jump to a location 15 yalms behind you“) trägt es 
 - *Fester Sprung zurück:* Elusive Jump 15 y.
 - *Rückwärtsschritt mit Angriff* (`HostileAttackBackstep`): Displacement 15 y, Repelling Shot 10 y. Als
   `HostileMovingAttack` prüfte RSR bei Repelling Shot den Punkt am Ziel statt 10 y hinter dir (A756).
-- *Ort am Boden* (`GroundTargetMove`): Shukuchi; Regress und Retrograde (Rückkehr zum Hellsgate oder Pole Star, die
-  Hell's Ingress und Epicycle am Ausgangspunkt hinterlassen).
+- *Ort am Boden* (`GroundTargetMove`): Shukuchi.
+- *Zu einem gelegten Objekt* (`ObjectBasedMovement`): Regress und Retrograde, die Rückkehr zum Hellsgate oder Pole Star, die Hell's Ingress und Epicycle am Ausgangspunkt hinterlassen; RSR misst den Weg zum Objekt dieser Art (`ObjectBasedMovementObjectOID`).
 
 *Wie die Grenze greift:* Der Typ allein begrenzt nicht; die Zielwahl für `HostileMovingAttack` filtert nur Lebende
 (A358). Die Grenze sitzt deshalb wie bei Intervene in PvE in der Basis jeder dieser Aktionen
@@ -319,8 +319,7 @@ mit einer Bedingung je Art:
   Hissatsu: Chiten trifft; Mineuchi verlängert es auf bis zu 6 s und betäubt. Zantetsuken wählt sein Ziel unter den
   Gegnern mit Kuzushi (`TargetStatusNeed`, A761), nicht das Ziel der Zielart, das Kuzushi oft nicht trägt: Prüfte RSR
   Kuzushi erst an diesem Ziel, ließe es den sicheren Kill an einem anderen aus.
-  *Offen, mit Preis* (TODO, „PvP: Meteodrive tötet mit 12.000 oder 24.000“): Welche Potenz bei Meteodrive zählt, legt
-  das Konzept nicht fest. In den 3 s bis zum Nachschlag kann das Ziel sich heilen (Recuperate 16.000) oder geheilt
+  *Offen, mit Preis* (TODO, „PvP: Meteodrive tötet mit 12.000 oder 24.000“): Meteodrive zählt heute die Summe beider Schläge aus dem Wirktext (`TryStatedTotalPotency`, 24.000). In den 3 s bis zum Nachschlag kann das Ziel sich heilen (Recuperate 16.000) oder geheilt
   werden; Meteodrive hält es nur am Ort, nicht am Handeln. Konstruktion: Meteodrive tötet, wenn 12.000 das Ziel samt
   Barriere tötet, oder wenn 24.000 es tötet und es in den 3 s weder Recuperate (MP und Bereitschaft) noch einen Heiler
   in Reichweite hat. Preis: Ein Ziel mit Recuperate bereit bleibt bis 12.000 verschont, obwohl es Recuperate nicht immer
@@ -408,11 +407,9 @@ sind Prioritätslisten von Upstream; was hier nicht steht, ist geprüft und ohne
   in Nahkampfreichweite steht, nicht erst, wenn RSR Abwehr verlangt. Der Wirktext nennt den Radius des Ausbruchs nicht
   („all nearby enemies“); die zweite Zeile „Holy Sheltron“ des Aktionsblatts (29068, ohne Wirktext, Kreis) führt 6 y
   [Schätzung: Das ist der Ausbruch]. Ein Gegner bei 5 bis 6 y wäre getroffen, löst sie aber nicht aus (offen unter
-  „PvP: Zeitpunkte von Holy Sheltron, Smite, Swift und Elixir ohne Abwägung“). Die Rotation führt Smite, eine
-  Rollenaktion der Nahkämpfer; für den Paladin bleibt sie wirkungslos (`StatusNeed` der Rollenwahl).
+  „PvP: Zeitpunkte von Holy Sheltron, Smite, Swift und Elixir ohne Abwägung“). Smite, eine Rollenaktion der Nahkämpfer, setzt die Paladin-Rotation nicht ein; ihr Shield Smite ist eine eigene Aktion.
 - *Weißmagier, Barde:* ohne Befund („PvP: Gemeinsame Aktionen“).
-- *Alle Nahkämpfer:* Smite bei höchstens 25 % LP des Ziels: Das ist die Grenze aus dem Wirktext
-  („reaching its maximum value when the target has 25% HP or less"), keine eigene Zahl. Swift geht bei Bereitschaft (4 s
+- *Alle Nahkämpfer:* Smite bei höchstens dem Anteil der Einstellung „Enemy health threshold needed for Smite use“ an den LP des Ziels, je Rotation, ab Werk 25 %: die Grenze aus dem Wirktext („reaching its maximum value when the target has 25% HP or less"). Swift geht bei Bereitschaft (4 s
   Immunität und Tempo).
   *Offen, mit Preis* (TODO, „PvP: Zeitpunkte von Holy Sheltron, Smite, Swift und Elixir ohne Abwägung“): Für Smite trägt
   der Wirktext die Zahl, nicht das Warten. Smite (6.000 bis 18.000, 15 s Abklingzeit, neu bei Kill oder Assist) übergeht
@@ -442,7 +439,7 @@ Ziel. Erhoben an den Wirktexten aller 21 Jobs (Job-Guide) und den PvP-Rotationen
 | Undead Redemption am Ziel (3039: „Most attacks cannot reduce your HP to less than 1. HP is restored with each weaponskill successfully delivered.“) | Keine Unverwundbarkeit: Schaden senkt die LP bis 1 und nimmt die Heilung seiner Waffenfertigkeiten wieder weg; nach 10 s tötet ihn ein Treffer, wenn er niedrig gehalten wurde | Wie Hallowed Ground ausgelassen; offen („PvP: Ziele unter Guard und Unverwundbarkeit“, *Unverwundbare Ziele*) |
 | Rückgabe am Ziel (Nebula) | 4.000 je Angriff zurück | Gemieden wie jeder Gegner mit Stacheln (Konzept 03, „Gegner mit Stacheln“); Betrag und Abwägung: „PvP: Einschränkungen“ |
 | Hinrichtung und Tötung | Smite lädt nach Kill oder Assist neu, Seiton Tenchu darf erneut, Sole Survivor gibt 15 % LP und MP | Das Spiel lässt die Aktion wieder zu; RSR prüft sie jeden Frame und drückt sie, sobald sie geht |
-| Sprint und Hidden enden mit jeder Aktion | Der Spieler verliert Tempo oder Tarnung | Sprint geht außerhalb des Kampfes oder ohne Ziel („Sprint with no target, even near enemies", ab Werk an); die Ninja-Rotation drückt unter Hidden nur Assassinate |
+| Sprint und Hidden enden mit jeder Aktion | Der Spieler verliert Tempo oder Tarnung | Sprint geht außerhalb des Kampfes oder ohne Ziel („Sprint with no target, even near enemies", ab Werk an); die Ninja-Rotation drückt unter Hidden als Angriff nur Assassinate; die gemeinsamen Notaktionen und der Limit Break („PvP: Gemeinsame Aktionen“, „PvP: Limit Break“) gehen auch unter Hidden und beenden es, weil Überleben vor der Tarnung geht |
 
 *Rolle*
 - *Tanks:* Rampage (+25 % Schaden genommen, 10 s, um dich) und Full Swing (entfernt Guard) bereiten den Schaden der

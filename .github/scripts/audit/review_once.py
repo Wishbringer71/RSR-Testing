@@ -37,7 +37,9 @@ ROOT = Path(__file__).resolve().parents[3]
 LEDGER = "review_rounds.json"
 REVIEW = re.compile(r"\b(review\w*|prüf(er|ung|runde)\w*)\b", re.IGNORECASE)
 CONCEPT = re.compile(r"docs/rotation-flow/[\w.-]+\.md")
-HEADING = re.compile(r"\*Anforderungen\b")
+# A heading that names "Anforderungen" ("## PvP: Anforderungen ...") or a line that begins with it emphasised
+# ("*Anforderungen:*", "**Anforderungen ..."); prose that only names the word starts no section.
+HEADING = re.compile(r"^\s*(?:#{1,6}\s.*\bAnforderungen\b|\*{1,2}Anforderungen\b)")
 # A round counts only for the concepts a prompt declares as reviewed; a concept named as context is neither counted nor
 # checked (A1084). Any other task with review wording says so.
 DECLARED = re.compile(r"^[ \t]*Prüfrunde:[ \t]*(.*)$", re.MULTILINE)
@@ -45,8 +47,8 @@ NOT_A_ROUND = re.compile(r"^[ \t]*Keine Prüfrunde:[ \t]*\S", re.MULTILINE)
 
 
 def requirements(text):
-    """The fingerprint of a concept's written requirements: every table row (indented or not) below a heading
-    "*Anforderungen ...", up to the blank line after the table; None when the concept has none."""
+    """The fingerprint of a concept's written requirements: every table row (indented or not) below a heading or
+    emphasised line that names "Anforderungen" (see HEADING), up to the blank line after the table; None when the concept has none."""
     rows = []
     collecting = False
     for line in text.splitlines():
@@ -130,6 +132,12 @@ def self_test():
                            "  |---|---|\n  | B1 | eins |\n\nText.\n",
                            encoding="utf-8")
         (root / "docs" / "rotation-flow" / "20-y.md").write_text("# Y\n\nkein Abschnitt\n", encoding="utf-8")
+        # A1190: a markdown heading starts the section too; prose naming the word does not.
+        headed = "# Z\n\n## PvP: Anforderungen und tragende Annahmen\n\n| # | Vorgabe |\n|---|---|\n| A1 | eins |\n\nText.\n"
+        if requirements(headed) is None:
+            failed.append("a table below a heading '## Anforderungen' counts as written requirements")
+        if requirements("# Z\n\nDie Anforderungen stehen unten.\n\n| # | Vorgabe |\n|---|---|\n| A1 | eins |\n") is not None:
+            failed.append("a table below prose that names the word is no requirement")
 
         def call(prompt, tool="Agent"):
             return decide({"tool_name": tool, "tool_input": {"description": "d", "prompt": prompt}}, root)

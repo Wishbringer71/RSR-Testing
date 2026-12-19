@@ -53,7 +53,7 @@ Startwerte (ohne sie fällt RSR nach dem Laden ganz aus). „Unbelegt“ heißt:
 | K4 | Sein Auftrag (13.11.2026): optimieren, „ohne seinen funktionsumfang zu verschlechtern“: allgemeine Funktionen mit austauschbaren Parametern, kein redundanter Code | Eine Suche, Schleife oder Abfrage steht einmal, die abweichende Bedingung ist ihr Parameter; keine Statusliste über Dalamuds `StatusList` in Fork-Zeilen; keine getauschte Einstellung | „Eine Suche, austauschbare Bedingungen“ | A739, A825, A971 | `check_status_list.py`, `check_setting_swap.py`; Klonsuche bei jedem Audit |
 | K5 | Sein Auftrag (13.11.2026): optimieren, „ohne seinen funktionsumfang zu verschlechtern“: modular; dazu die Merge-Logistik (Skill `upstream-sync`) | Ein ganzer Fork-Member einer Klasse von Upstream steht in einer Teildatei, außer den Arten unter *Was in Upstreams Datei bleibt*; kein Startwert liest vor seiner Belegung | „Fork-Code in eigenen Teildateien“ | A740, A825, A878, A882, A891 | `check_fork_placement.py`; CS8600 bis CS8604 als Fehler im Build der CI |
 | K6 | Sein Auftrag (14.11.2026): „es darf nicht sein, dass der part nun jedes mal crashed“ | Kein Fehler in RSR beendet das Spiel: Ein Detour führt außer dem Originalaufruf alles im try aus; eine Schleife über die Objekttabelle liest Cast-Daten nur hinter `HasNativeState` | „Fehlertoleranz: Code, den das Spiel aufruft“ | A793, A794, A1028 | `check_hook_guards.py`, `check_object_table_casts.py`; Vorhersage „hook-no-fault“ |
-| K7 | Seine Vorgabe (14.11.2026): „ursachenforschung muss dennoch sein“ | Jede .NET-Ausnahme in RSRs Code steht beim ersten Mal je Stelle und Sitzung in `DefenseTrace.log` | „Fehlertoleranz: Code, den das Spiel aufruft“, *Ursachen, nicht nur Symptome* | A798, A987 | Vorhersage „exception-none“ |
+| K7 | Seine Vorgabe (14.11.2026): „ursachenforschung muss dennoch sein“ | Jede .NET-Ausnahme in RSRs Code steht beim ersten Mal je Ausnahmetyp, Stelle und Sitzung in `DefenseTrace.log` | „Fehlertoleranz: Code, den das Spiel aufruft“, *Ursachen, nicht nur Symptome* | A798, A987 | Vorhersage „exception-none“ |
 | K8 | Seine Vorgabe (11.12.2026): Kommentare „zum verständnis des codes“ | Kein Kommentar und kein Docstring schreibt eine Regel einer Person zu | „Kommentare: Wirkung statt Zuschreibung“ | A1051, A1076 | `check_code_comments.py` |
 | K9 | Sein Hinweis (17.11.2026): der robuste allgemeine Teil der Bibliotheken ist zu bevorzugen | Status liest der Fork nur über `StatusHelper`; ein neuer Zugriff auf Spieldaten nimmt zuerst Dalamud oder ECommons | „Spieldaten lesen: gemeinsame Bibliothek oder direkt“ | Dalamud 43b3411, ClientStructs 76f44d77 | `check_status_list.py` |
 | K10 | Seine Vorgabe (15.12.2026): „updates kommen nicht ohne grund“ | Jede Abhängigkeit mit Fassung steht auf der neuesten stabilen; Generator und Compiler auf derselben Roslyn-Fassung; ein Generator, der nicht lädt, hält den Build an | „Ein Source Generator, der nicht läuft“; „Abhängigkeiten auf dem neuesten Stand“ | A1073 | `check_package_updates.py` im Pre-Push-Gate; CS8032, CS8784, CS8785, CS9057 als Fehler |
@@ -513,16 +513,14 @@ läuft weiter. *Gilt:* Die Ziellisten lassen solche Figuren aus (`HasNativeState
 `StatusHelper.GetStatuses`, das das Feld der Figur selbst liest und keine virtuelle Funktion ruft. Eine Schleife direkt
 über `Svc.Objects`, die jede Figur des Spiels sieht, fragt vor einem Cast-Getter `HasNativeState` im selben Rumpf.
 *Fall:* Seine Meldung vom 06.12.2026 zeigt den Abbruch zweimal, aus `ActionPenaltyWatch.Update` (seit ce7866f7c,
-29.10.2026); von den zwölf Schleifen über die Tabelle (gezählt 06.12.2026, A1028) las nur diese Cast-Daten ungeschützt,
-`TankbusterForecast.LongestCopy` fängt die Ausnahme selbst, die übrigen lesen keine Cast-Daten. *Bleibt:* Dalamuds
+29.10.2026); von den zwölf Schleifen über die Tabelle (gezählt 06.12.2026, A1028) las nur diese Cast-Daten, die übrigen lesen keine; `TankbusterForecast.LongestCopy` liest Status aus dem Feld der Figur und fängt dazu jede Ausnahme selbst. *Bleibt:* Dalamuds
 `StatusList` in Upstreams Zeilen (Phantomjob, Diagnosefenster; „Eine Suche, austauschbare Bedingungen“); ob sie Figuren
 ohne Statusverwaltung lesen, ist unbelegt; tun sie es, fällt dort ein Frame des Phantomjobs oder des Fensters aus.
 
 *Prüfmittel:* `check_object_table_casts.py` weist jede Schleife über `Svc.Objects` ab, die einen Cast-Getter liest, ohne
 `HasNativeState` im selben Rumpf. Anforderung: Die Klasse ist zweimal aufgetreten (A291, A1028). Eine neue Schleife
 kompiliert und läuft, bis eine solche Figur in der Tabelle steht; dann fehlen die Ziele dieses Frames. Aufwand ein
-Textvergleich je Datei. Nicht erfasst ist ein Cast-Getter in einer aufgerufenen Funktion; die Erhebung von A1028 fand
-keinen solchen Weg außer `LongestCopy`, das selbst fängt.
+Textvergleich je Datei. Nicht erfasst ist ein Cast-Getter in einer aufgerufenen Funktion; die Erhebung von A1028 fand keinen solchen Weg.
 
 *Gilt für jeden Detour, auch die von Upstream:* Die Gefahr kommt über die Aufgerufenen. Upstreams Bild-Hook
 (`ActionManagerEx.UpdateDetour`) rief vor seinem try `CooldownDelayTweak.StartAdjustment` auf, dessen Grenze der Fork
@@ -549,7 +547,7 @@ es ist also nur symptombehandlung. ursachenforschung muss dennoch sein, damit ur
 `catch` hält das Spiel am Leben; die Ursache bleibt. Von 154 Fangstellen in RSR schrieben am 14.11.2026 60 nur eine
 Warnung ins Dalamud-Protokoll, und sein Protokoll vom 14.11.2026 führt keine einzige Warnung (Protokollstufe): Was RSR
 dort abfing, blieb unsichtbar. *Gewählt:* `ExceptionTrace` meldet jede .NET-Ausnahme, die in RSRs Code entsteht – auch
-eine, die später abgefangen wird –, beim ersten Mal je Stelle und Sitzung: im `DefenseTrace.log` („exception: <Typ> in
+eine, die später abgefangen wird –, beim ersten Mal je Ausnahmetyp, Stelle und Sitzung (zwei Typen an derselben Stelle sind zwei Ursachen): im `DefenseTrace.log` („exception: <Typ> in
 <Methode> …"), das er hochlädt, und mit Stapel als Fehler im Dalamud-Protokoll, das jede Stufe zeigt. Mittel ist .NETs
 `AppDomain.FirstChanceException`; ob die Ausnahme RSR betrifft, sagt der Stapel des werfenden Threads (der erste Rahmen
 aus RSRs Assembly).
@@ -942,6 +940,8 @@ Fehlbilder folgten:
 
 Am alten Stand schlagen beide Fälle fehl.
 
+*Erkennung des Abschnitts:* Die Anforderungen eines Konzepts sind jede Tabellenzeile unter einer Überschrift, die „Anforderungen“ nennt (`## Anforderungen und tragende Annahmen`, `## PvP: Anforderungen …`), oder unter einer Zeile, die hervorgehoben damit beginnt (`*Anforderungen:*`, `**Anforderungen …**`), je bis zur Leerzeile nach der Tabelle. Ein Fließtext, der das Wort nur nennt, beginnt keinen Abschnitt. Grund: Erkennt der Hook eine der beiden Formen nicht, gilt ein Konzept mit Anforderungen als eines ohne, und seine eine Runde wird abgewiesen (A1190). Der Selbsttest hält beide Formen und den Fließtext als Fälle.
+
 ### Kosten der CI
 
 *Anlass (seine Vorgabe vom 19.11.2026):* „Die usagelimits von GitHub für November (2000 Minuten CI) sind mit 1850 fast
@@ -985,8 +985,7 @@ brauchen unter 30 s; sie aufzublähen ist nicht die Ursache.
     eines dazu: einen sauberen Checkout genau des gepushten Commits. Ohne ihn kann ein Stand, der nur lokal besteht,
     eine Prüfung grün machen (A891: eine ungetrackte Datei).
   - Das Pre-Push-Gate (`pre_push_gate.py`, aus `.githooks/pre-push`) bringt das hierher. Es lässt nur `HEAD` aus einem
-    sauberen Arbeitsbaum durch, dann alle Prüfungen, den Build mit den Schaltern der CI (`cloud_build.sh`, für Gate und
-    CI ein Ort), `latest.zip` und den Generator, wenn der Push ihn ändert. Auf `main` lässt es `check_release_note` aus:
+    sauberen Arbeitsbaum durch, dann alle Prüfungen samt den Modellen nach Option 8 (`model_code_changed.py`, für Gate und CI ein Ort; Vergleichsbasis im Gate ist der Stand des Remote-Branches, sonst `HEAD`), den Build mit den Schaltern der CI (`cloud_build.sh`, ebenso ein Ort), die Commit-Kennung in der Baugruppe (`check_build_commit.sh`, ebenso), `latest.zip` und den Generator, wenn der Push ihn ändert. Die Selbsttests der Compilerschalter (Option 5) laufen nur in der CI. Preis: Ändert ein Push die Proben oder die Compilerfassung, prüft erst der nächste GitHub-Lauf, ob die Schalter greifen; spätestens der Lauf vor dem Release, weil er ohne Vorstand alle Proben startet. Bis dahin kann eine Warnung, die ein Schalter fangen sollte, unbemerkt durch den Build gehen. Auf `main` lässt es `check_release_note` aus:
     Dort steht nach einem Release bis zum nächsten Merge der Text des vorigen. Was es vor Schreibzugriffen seiner
     Prüfungen schützt, steht unter „Pre-Push-Gate: keine Prüfung schreibt in das pushende Repository“.
   - `build.yaml` läuft danach beim Öffnen, Wiedereröffnen und Fertigmelden eines PR und auf Anforderung vor jedem

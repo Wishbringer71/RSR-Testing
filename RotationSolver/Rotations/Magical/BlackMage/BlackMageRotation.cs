@@ -587,7 +587,9 @@ public partial class BlackMageRotation
 
 	static partial void ModifyAetherialManipulationPvP(ref ActionSetting setting)
 	{
-		setting.SpecialType = SpecialActionType.FriendlyMovingForward;
+		// "Rush to a target's side" (effect text), an enemy or a party member, unlike the party-only PvE action (concept 25,
+		// "PvP: Bewegung", A756).
+		setting.SpecialType = SpecialActionType.HostileFriendlyMovingForward;
 	}
 
 	static partial void ModifyElementalWeavePvP(ref ActionSetting setting)

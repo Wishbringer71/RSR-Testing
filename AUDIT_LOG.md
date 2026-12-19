@@ -37643,6 +37643,39 @@ Optionstext gilt (C).
   von Winged Redemption. Nicht maschinenlesbar eingetragen, weil die Spur Auffüller ohne Kette und Blaumagier nicht
   schreibt.
 
+### A1190 · Schritt 3: Code gegen Konzepte 24 und 25, 12 Funde geprüft (19.12.2026)
+
+Schritt 3 seines Auftrags vom 16.12.2026, am Stand 388e18035: Konzepte 24 (Codestruktur und Kosten) und 25 (PvP) gegen
+Code und Prüfmittel; jeden der 12 Funde (24-1 bis 24-3, 24-U, 25-4 bis 25-11) habe ich selbst geprüft und eingeordnet
+(K: Konzept berichtigt, C: Code oder Prüfmittel berichtigt). Konzept 26 brachte keinen Fund.
+- *C, Prüfmittel:* 24-1 `review_once.py` erkannte den Anforderungsabschnitt nur hervorgehoben („*Anforderungen“), nicht
+  unter einer Überschrift („## Anforderungen und tragende Annahmen“, „## PvP: Anforderungen …“). Gemessen am 19.12.2026:
+  14 Konzepte (01, 07 bis 13, 17, 18, 22, 24 bis 26) galten als ohne schriftliche Anforderungen, eine erklärte Prüfrunde
+  für sie wäre abgewiesen worden; bei 02, 03, 21 und 23 zählten nur die hervorgehobenen Abschnitte. Jetzt zählt jede
+  Überschrift, die das Wort nennt, und jede Zeile, die hervorgehoben damit beginnt; Fließtext nicht. Der Fingerabdruck
+  ändert sich auch für die Konzepte mit Einträgen in `review_rounds.json` (02, 03, 07, 13, 21, 23); für jedes ist eine
+  Runde gegen die vollständig gelesenen Anforderungen frei. Regressionsfall im Selbsttest („## PvP: Anforderungen …“ mit
+  Tabelle zählt, Fließtext mit dem Wort nicht); am alten Stand liefert der Fall keinen Fingerabdruck. 24-2 Das
+  Pre-Push-Gate wählte die Modelle nach dem Text ihres Skripts: Eine Kommentaränderung startete ein Modell, eine
+  Änderung am importierten Modul nicht (`bst_assign_model`, `tank_pull_defense_model`). Jetzt nutzt `run_ci_checks.py`
+  dieselbe Auswahl wie die CI (`model_code_changed.changed`, gegen den Remote-Branch, Arbeitsbaum als Kopf), mit
+  Selbsttestfall. Die Commit-Kennung der Baugruppe prüfte nur die CI; sie steht jetzt in `check_build_commit.sh`, das CI
+  und Gate rufen. Die Schalterproben bleiben in der CI, mit Preis in Konzept 24, Option 7.
+- *C, Code:* 25-8 Corps-a-corps (PvP, 29699, „Rushes target and delivers an attack“) trug `HostileMovingForward` ohne
+  Grenze für Sprünge; jetzt `HostileMovingAttack` mit `GapCloserAllowed` wie Onslaught. 25-9 Aetherial Manipulation
+  (PvP, 29660, „Rush to a target’s side“, Freund oder Feind) trug `FriendlyMovingForward`; jetzt
+  `HostileFriendlyMovingForward`. Keine Rotation setzt eine der beiden ein; die Änderung trifft die Wegprüfung und
+  Autoren abgeleiteter Rotationen.
+- *K, Konzept berichtigt:* 24-3 die Ausnahmespur meldet je Ausnahmetyp und Stelle; 24-U `LongestCopy` liest Status,
+  keine Cast-Daten; 25-4 Meteodrive zählt heute die Summe beider Schläge (24.000), die Frage bleibt im TODO; 25-5 Elixir
+  mit Covered (1301) und ohne Wiederholung, Guard, Recuperate und Elixir erst nach 5 s Leben (Grund unbelegt); 25-6 und
+  25-7 Smite nach der Einstellung je Rotation (ab Werk 25 %), die Paladin-Rotation setzt es nicht ein; 25-10 Regress und
+  Retrograde als Bewegung zu einem gelegten Objekt; 25-11 unter Hidden gehen auch die Notaktionen und der Limit Break.
+- *Umfang:* 12 von 12 Funden zu den Konzepten 24 und 25 eingeordnet: 8 K (24-3, 24-U, 25-4 bis 25-7, 25-10, 25-11), 4 C
+  (24-1, 24-2 mit einem K-Teil, 25-8, 25-9), keiner verworfen.
+- *Prüfgrad:* statisch am Code, Selbsttests der Prüfmittel (mit Regressionsfall), Compile (0 Fehler),
+  `check_build_commit.sh` am Build, Blattdaten 29660 und 29699 (xivapi v2, 19.12.2026); keine Laufzeitbeobachtung.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

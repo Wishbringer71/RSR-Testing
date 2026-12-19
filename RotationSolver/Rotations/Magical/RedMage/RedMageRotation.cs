@@ -793,7 +793,10 @@ public partial class RedMageRotation
 	static partial void ModifyCorpsacorpsPvP(ref ActionSetting setting)
 	{
 		setting.TargetStatusProvide = [StatusID.Monomachy_3242];
-		setting.SpecialType = SpecialActionType.HostileMovingForward;
+		// "Rushes target and delivers an attack" (effect text): a jump onto the target with damage, held by the gap closer
+		// limit as Onslaught (concept 25, "PvP: Bewegung", A756).
+		setting.SpecialType = SpecialActionType.HostileMovingAttack;
+		setting.CanTarget = static t => GapCloserAllowed(t, pressed: ActionID.CorpsacorpsPvP);
 	}
 
 	static partial void ModifyDisplacementPvP(ref ActionSetting setting)
