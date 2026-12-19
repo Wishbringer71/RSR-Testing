@@ -1828,6 +1828,7 @@ begründet.
 | `TankbusterPotential` | `TankbusterTable.PredictedShare` | Bündel, Unverwundbarkeit, Tankwechsel | „nur so viel, wie nötig", Hilfe für den anderen Tank ausgelassen | zu niedrig: zu kleines Bündel; zu hoch: Unverwundbarkeit fehlt dem nächsten tödlichen Treffer |
 | `HitSeriesOnPlayer` (Revision, Stufe 6) | `HitSeries` | Glocke auf eine Serie | – | zu niedrig: Glocke fehlt einer Serie |
 | `HitSeriesGapOnPlayer` (A732, Revision, Stufe 6) | `HitSeries` | eine Serie gilt erst nach ihrer längsten Pause als vorbei | – | zu niedrig: eine laufende Serie gilt als vorbei, die Glocke fehlt ihrem Rest |
+| `HitSeriesShareOnPlayer` (Revision, nur bestätigt gelesen) | `HitSeries.CallsForPartyHeal` | – | Glockenspiel, Makrokosmos, Panhaima und Seraphenlehre bleiben aus einer Serie, deren Rest die Gruppe über der Schwelle lässt (Konzept 08, *Die Menge der Serie*) | zu niedrig: das große Werkzeug fehlt einer schweren Serie; die Selbstprüfung beendet die Rückhaltung für die Aktion nach dem ersten Fall |
 | `AreaSeriesSpan` (A460, Revision, Stufe 6) | `DataCenter.AreaShareNow` | nur Minderung, die bis zum letzten Treffer der Serie steht, zählt | – | zu kurz: eine Minderung, die vor dem letzten Treffer endet, zählt für die ganze Summe |
 | `DotOnParty` | `DotOnParty.Learned` | HoT gegen DoT, Fortschreibung eines DoT ohne Ende | – | zu niedrig: HoT zu spät |
 | `SleepOutcomes` | `SleepInterruptWatch` | „ein Schlaf hat es schon gestoppt" öffnet den Versuch | „Schlaf stoppt es nicht" (`IsUnstoppable`) | zu niedrig/als unstoppbar: Wirken landet |
@@ -2592,7 +2593,7 @@ Konstruktion: zwei Felder je Eintrag, und eine Aktion mehrerer Wirkender zeigt d
 | Area hits | `HostileCastingAreaPotential` mit Revision | Aktion (Client-Name, Id), Anteil, Zustand, Messungen dieser Version |
 | Tankbusters | `TankbusterPotential` mit Revision | Aktion, ungemindert, unter Verwundbarkeit, Seriendauer, „aimed only", Zustand, Messungen; „in the AoE list", wenn die Flächenliste ihn führt (A337) |
 | Area series | `AreaSeriesSpan` mit Revision | Aktion, Dauer der Serie (gezeigt der Wert nach Regel 4; den Zustand je Eintrag zeigt der Reiter nicht, die Zählung je Speicher die Kopfzeile des `DefenseTrace.log`) |
-| Hit series | `HitSeriesOnPlayer` mit Revision | Aktion, Treffer in Folge (wie „Area series“) |
+| Hit series | `HitSeriesOnPlayer` und `HitSeriesShareOnPlayer` mit Revision | Aktion, Treffer in Folge, Gesamtschaden einer Serie an ihm als Anteil seiner maximalen Gesundheit, ungemindert, „-“ ohne Messung (wie „Area series“) |
 | Hit series gap | `HitSeriesGapOnPlayer` mit Revision | Aktion, längste Pause zwischen zwei Treffern in Sekunden (wie „Area series“) |
 | Sleep outcomes | `SleepOutcomes` mit `SleepLocks` | Aktion, gestoppt (längste Zeit bis zum Abbruch), ausgegangen (größter Rest), Sperre „Schlaf stoppt es nicht" mit Zustand |
 | Sleep kinds | `SleepResistantKinds` mit `SleepLocks` | Gegnerart (Id, Name eines Gegners dieser Art im Umkreis, falls einer da ist), Abweisungen, Zustand |
@@ -2641,7 +2642,9 @@ das Protokoll die Quelle.
 „asymmetrisch“ regelt nur die einsparende Richtung; schützend gilt ein übernommener Wert „wie bisher“, also bis zu
 seiner Widerlegung. Ohne Stufe 6 stiegen die nur schützend gelesenen Speicher der Klasse unten nur und fielen nie.
 
-**Klasse** (alle gelernten Speicher in `OtherConfiguration.Files`, ob als `LearnedFile` mit Zusammenführung oder als `LocalFile` ohne; nicht dazu gehört `RotationSolverRecord`, das nichts aus dem Kampf lernt): Fläche, Tankbuster, Zieltreffer mit Revision (Stufen 1 bis 3); DoT mit eigener
+**Klasse** (alle gelernten Speicher in `OtherConfiguration.Files`, ob als `LearnedFile` mit Zusammenführung oder als `LocalFile` ohne; nicht dazu gehört `RotationSolverRecord`, das nichts aus dem Kampf lernt): Fläche, Tankbuster, Zieltreffer mit Revision (Stufen 1 bis 3) und der Gesamtschaden einer Serie an ihm
+(`HitSeriesShareOnPlayer`), den die Rückhaltung der großen Gruppenheilungen nur einsparend und nur bestätigt liest wie die
+Größenregel den Flächenanteil (Konzept 08, *Die Menge der Serie*); DoT mit eigener
 Schicht je Version (Konzept 08, „Aufbau von H1 mit Lernen“, Punkt *Spielversion*); die Sperren mit Spielversion je
 Sperre (Stufe 4: Schlaf, Pyretisch, Marker ohne Treffer); `AreaPotentialUnmitigated` ohne Bedeutung im Spiel (Stufe 1,
 Umfang). Stufe 6 trägt:

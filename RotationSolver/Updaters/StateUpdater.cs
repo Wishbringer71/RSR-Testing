@@ -444,7 +444,7 @@ internal static partial class StateUpdater
 			&& DataCenter.Role != JobRole.Healer;
 
 		var partyCount = DataCenter.PartyMembers.Count;
-		var areaHotRatio = partyCount > 2 ? PartyHealingOfTimeRatio() : 0f;
+		var areaHotRatio = AreaHotRatio(partyCount);
 
 		// Established once, read by both flags. Each recognition walks every casting enemy, and this
 		// method asks for the ability flag and the spell flag; reading it per flag put two full passes

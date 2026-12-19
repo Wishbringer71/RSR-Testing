@@ -8,7 +8,7 @@ there that no layer holds - the next load rebuilds the table from the layers, an
 session beside layers that say otherwise. Nothing throws; in a fight the table and the revisions disagree, and stage 2
 reads the revisions.
 
-Stage 6 (A1047) adds the hit series, their gaps and the area series spans, and the hits after a tankbuster marker
+Stage 6 (A1047) adds the hit series, their gaps, their damage and the area series spans, and the hits after a tankbuster marker
 (`MeasureMarkerHit`, which keeps their game version and refutes a delay a new version lays steadily later): their readings go in through
 `MeasureHitSeries` and `MeasureAreaSeriesSpan`, a whole series clean at its end and a rise in the middle of one unclean.
 The second check holds that split - a rise sent as clean would count partial series for a refutation, so a series the
@@ -41,7 +41,7 @@ from pathlib import Path
 
 SKIPPED = ('.github', 'bin', 'obj')
 TABLES = ('HostileCastingAreaPotential', 'TankbusterPotential', 'AimedHitPotential', 'HitSeriesOnPlayer',
-          'HitSeriesGapOnPlayer', 'AreaSeriesSpan', 'TankbusterMarkerHits', 'CrucibleFightLoadsByRank',
+          'HitSeriesGapOnPlayer', 'HitSeriesShareOnPlayer', 'AreaSeriesSpan', 'TankbusterMarkerHits', 'CrucibleFightLoadsByRank',
           'CrucibleFightNetByRank', 'CrucibleFamiliarLossByRank')
 HIT_SERIES = Path('RotationSolver/Engine/Helpers/HitSeries.cs')
 AREA_SERIES = Path('RotationSolver/Engine/Watcher.AreaDamage.cs')
@@ -49,18 +49,19 @@ STORE = Path('RotationSolver/Configuration/OtherConfiguration.cs')
 HARMFUL = Path('RotationSolver/Engine/Helpers/HarmfulCasts.cs')
 UNIVERSAL = Path('RotationSolver/Engine/Watcher.Universal.cs')
 BOARD = Path('RotationSolver/Engine/Helpers/CrucibleBoard.cs')
-# (table, revision): each of the three stores of stage 6 has its revision and loads its layers through it.
+# (table, revision): each store of stage 6 and each value by rank of stage 7 has its revision and loads its layers through it.
+RANK_STORES = (('CrucibleFightLoadsByRank', 'CrucibleFightLoadsRankRevision'),
+               ('CrucibleFightNetByRank', 'CrucibleFightNetRankRevision'),
+               ('CrucibleFamiliarLossByRank', 'CrucibleFamiliarLossRankRevision'))
 SERIES_STORES = (('HitSeriesOnPlayer', 'HitSeriesRevision'), ('HitSeriesGapOnPlayer', 'HitSeriesGapRevision'),
-                 ('AreaSeriesSpan', 'AreaSeriesSpanRevision'), ('CrucibleFightLoadsByRank', 'CrucibleFightLoadsRankRevision'),
-                 ('CrucibleFightNetByRank', 'CrucibleFightNetRankRevision'),
-                 ('CrucibleFamiliarLossByRank', 'CrucibleFamiliarLossRankRevision'))
-RANK_STORES = SERIES_STORES[3:]
+                 ('HitSeriesShareOnPlayer', 'HitSeriesShareRevision'), ('AreaSeriesSpan', 'AreaSeriesSpanRevision')) + RANK_STORES
 # (file, what, pattern): the whole series clean at its end, the rise unclean.
 SERIES_MEASURES = (
     (HIT_SERIES, 'the whole hit series measured clean at its end', re.compile(
-        r'void\s+Close\([^)]*\)\s*\{[^}]*MeasureHitSeries\(actionId,\s*series\.Counted,[^;]*,\s*true\)')),
+        r'void\s+Close\([^)]*\)\s*\{[^}]*MeasureHitSeries\(actionId,\s*series\.Counted,[^;]*,\s*series\.Share,\s*true\)')),
     (HIT_SERIES, 'the rise of a hit series measured unclean', re.compile(
-        r'void\s+Rise\([^)]*\)\s*\{.*?MeasureHitSeries\(actionId,\s*series\.Counted,\s*gap,\s*false\)', re.S)),
+        r'void\s+Rise\([^)]*\)\s*\{.*?MeasureHitSeries\(actionId,\s*series\.Counted,\s*gap,\s*series\.Share,\s*false\)',
+        re.S)),
     (HIT_SERIES, 'the series closed when its window passed', re.compile(
         r'if\s*\(\s*_open\.Remove\(id,\s*out\s+var\s+ended\)\s*\)\s*\{\s*Close\(id,\s*ended\);')),
     (AREA_SERIES, 'the whole area series span measured clean at its end', re.compile(
@@ -167,11 +168,11 @@ def self_test():
             private static void Rise(uint actionId, Series series)
             {
                 var gap = Milliseconds(series.LongestGap);
-                if (higher) { OtherConfiguration.MeasureHitSeries(actionId, series.Counted, gap, false); }
+                if (higher) { OtherConfiguration.MeasureHitSeries(actionId, series.Counted, gap, series.Share, false); }
             }
             private static void Close(uint actionId, Series series)
             {
-                if (series.Counted > 1) { OtherConfiguration.MeasureHitSeries(actionId, series.Counted, Milliseconds(series.LongestGap), true); }
+                if (series.Counted > 1) { OtherConfiguration.MeasureHitSeries(actionId, series.Counted, Milliseconds(series.LongestGap), series.Share, true); }
             }''',
         AREA_SERIES: '''
             if (fresh)
@@ -184,6 +185,10 @@ def self_test():
             private static readonly RevisedStore<int> HitSeriesRevision = new(nameof(HitSeriesOnPlayer), 1, Math.Max,
             private static readonly RevisedStore<int> HitSeriesGapRevision = new(nameof(HitSeriesGapOnPlayer), 1, Math.Max,
             private static readonly RevisedStore<float> AreaSeriesSpanRevision = new(nameof(AreaSeriesSpan), 1, Math.Max,
+            private static readonly RevisedStore<float> HitSeriesShareRevision = new(nameof(HitSeriesShareOnPlayer), 1, Math.Max,
+            new LearnedFile<float>(nameof(HitSeriesShareOnPlayer), () => CopySeriesShares(),
+                Math.Max, state => HitSeriesShareStoreState = state, "enemy action(s) with a learned series damage",
+                share => float.IsFinite(share) && share > 0f, revision: HitSeriesShareRevision),
             new(nameof(AreaSeriesSpan), () => AreaSeriesSpan, value => AreaSeriesSpan = value,
                 span => float.IsFinite(span) && span >= 0f, revision: AreaSeriesSpanRevision),
             new(nameof(HitSeriesOnPlayer), () => HitSeriesOnPlayer, value => HitSeriesOnPlayer = value,
@@ -255,9 +260,17 @@ def self_test():
     }
     assert not series_problems(good), f'the intact series measures were rejected: {series_problems(good)}'
     broken_cases = (
-        (HIT_SERIES, 'series.Counted, Milliseconds(series.LongestGap), true)', 'series.Counted, Milliseconds(series.LongestGap), false)',
+        (HIT_SERIES, 'Milliseconds(series.LongestGap), series.Share, true)', 'Milliseconds(series.LongestGap), series.Share, false)',
          'the whole hit series measured clean at its end'),
-        (HIT_SERIES, 'series.Counted, gap, false)', 'series.Counted, gap, true)', 'the rise of a hit series measured unclean'),
+        (HIT_SERIES, 'series.Counted, gap, series.Share, false)', 'series.Counted, gap, series.Share, true)',
+         'the rise of a hit series measured unclean'),
+        (HIT_SERIES, 'series.Counted, gap, series.Share, false)', 'series.Counted, gap, 0f, false)',
+         'the rise of a hit series measured unclean'),
+        (HIT_SERIES, 'Milliseconds(series.LongestGap), series.Share, true)', 'Milliseconds(series.LongestGap), 0f, true)',
+         'the whole hit series measured clean at its end'),
+        (STORE, 'revision: HitSeriesShareRevision)', ')', 'the learned file of HitSeriesShareOnPlayer loaded through its revision'),
+        (STORE, 'RevisedStore<float> HitSeriesShareRevision', 'RevisedStore<float> SeriesShareRevision',
+         'the revision of HitSeriesShareOnPlayer'),
         (HIT_SERIES, 'Close(id, ended);', '', 'the series closed when its window passed'),
         (AREA_SERIES, 'MeasureAreaSeriesSpan(listed, span, true)', 'MeasureAreaSeriesSpan(listed, span, false)',
          'the whole area series span measured clean at its end'),

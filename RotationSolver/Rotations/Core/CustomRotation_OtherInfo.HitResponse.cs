@@ -22,8 +22,8 @@ public partial class CustomRotation
 
 	/// <summary>
 	/// Whether a tool limited to multihit party stacks may go now: a multihit stack marker, or - each under its own switch -
-	/// a learned series still hitting (<see cref="HitSeriesHitsLeft"/>) whose hits still to come would take the party
-	/// under the area ability threshold (concept 08, "Die Menge der Serie"), or an announced area hit that reaches the
+	/// a learned series still hitting (<see cref="HitSeriesHitsLeft"/>) whose damage still to come would take the party
+	/// under the area ability threshold (concept 08, "Die Menge der Serie", under its own setting), or an announced area hit that reaches the
 	/// player and would put an unprotected member in danger (concept 08, A349, A468).
 	/// </summary>
 	/// <param name="alsoSeries">Also into a learned series.</param>

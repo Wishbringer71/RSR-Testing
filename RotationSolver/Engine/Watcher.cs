@@ -37,7 +37,9 @@ public static partial class Watcher
 			+ $" {OtherConfiguration.SleepDiminishing.Count} kind limit(s) ({OtherConfiguration.SleepStoreState})"
 			+ $" | casts seen to harm beyond the hit {OtherConfiguration.HarmfulEnemyCasts.Count} ({OtherConfiguration.HarmfulCastsStoreState})"
 			+ $" | sleep locks: {SleepInterruptWatch.LockSummary()}"
-			+ $" | hit series {OtherConfiguration.HitSeriesOnPlayer.Count} action(s) ({OtherConfiguration.HitSeriesStoreState})"
+			+ $" | hit series {OtherConfiguration.HitSeriesOnPlayer.Count} action(s) ({OtherConfiguration.HitSeriesStoreState}),"
+			+ $" damage of {OtherConfiguration.HitSeriesShareOnPlayer.Count} ({OtherConfiguration.HitSeriesShareStoreState}),"
+			+ $" party heal tools held from a light series {config.HoldPartyHealToolsFromLightSeries}"
 			+ $" | heal over time against damage over time {config.HotAgainstDot},"
 			+ $" damage over time learned in {OtherConfiguration.DotOnParty.Count} area(s) ({OtherConfiguration.DotStoreState})"
 			+ $" | casts laying a status that damages every action {ActionPenaltyWatch.LearnedCount}, {ActionPenaltyWatch.RefutedCount} refuted"
@@ -378,7 +380,8 @@ public static partial class Watcher
 					{
 						TankbusterForecast.RecordHitOnPlayer();
 					}
-					HitSeries.RecordHit(marked.RowId, hitShare, DamagedPartyMembers(set) > 1);
+					HitSeries.RecordHit(marked.RowId, hitShare, UnmitigatedShare(hitShare, marked.RowId, playerObject, source),
+						DamagedPartyMembers(set) > 1);
 				}
 
 				// Before the source filter below: the follow-up often comes from an untargetable helper.

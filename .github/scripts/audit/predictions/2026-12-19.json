@@ -32,6 +32,20 @@
   "archive": "A1206",
   "kind": "each",
   "situation": "bell into a hit series, ",
-  "match": "bell into a hit series, [0-9]+ trigger\\(s\\) to come(, amount unknown|, [0-9]+\\s?% to come, heavy in this session|, [0-9]+\\s?% to come, party at [0-9]+\\s?%, area threshold [0-9]+\\s?%)? -> "
+  "match": "bell into a hit series, [0-9]+ trigger\\(s\\) to come(, damage not confirmed in this game version|, .+ #[0-9]+ fell under the threshold when held in this session|, [0-9]+\\s?% to come, party at [0-9]+\\s?%, area threshold [0-9]+\\s?%)? -> "
+ },
+ {
+  "id": "hit-series-hold-ends-in-success",
+  "archive": "A1206",
+  "kind": "present",
+  "situation": "hit series .+ #[0-9]+ called light: the party stays at ",
+  "match": "hit series .+ #[0-9]+ held to its end: the party lowest at "
+ },
+ {
+  "id": "hit-series-hold-never-fails",
+  "archive": "A1206",
+  "kind": "absent",
+  "situation": "hit series .+ #[0-9]+ called light: the party stays at ",
+  "match": "hit series .+ #[0-9]+ was held, the party fell to "
  }
 ]

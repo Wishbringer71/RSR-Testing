@@ -1012,6 +1012,19 @@ internal static partial class DataCenter
 		// A series hits for its learned span after the cast lands: only what stands until its last hit counts (A460).
 		var horizon = (caster != null && caster.IsCasting ? Math.Max(0f, caster.TotalCastTime - caster.CurrentCastTime) : 0f)
 			+ OtherConfiguration.AreaSeriesSpan.GetValueOrDefault(actionId);
+		share = unmitigated * PartyThroughMitigation(actionId, caster, horizon);
+		return true;
+	}
+
+	/// <summary>
+	/// What of an unmitigated share of <paramref name="actionId"/> reaches the living party member the mitigation standing
+	/// now protects least, counting only what stands for <paramref name="horizon"/> seconds and a raise of his maximum - on
+	/// him and on <paramref name="caster"/>, whoever laid it (<see cref="TankbusterTable.MitigationFactor"/>, A441). 1
+	/// without a living member. Read by <see cref="AreaShareNow"/> and by the damage left in a hit series (concept 08,
+	/// "Die Menge der Serie").
+	/// </summary>
+	internal static float PartyThroughMitigation(uint actionId, IBattleChara? caster, float horizon)
+	{
 		var through = 0f;
 		var party = PartyMembers;
 		for (var i = 0; i < party.Count; i++)
@@ -1024,8 +1037,7 @@ internal static partial class DataCenter
 			}
 		}
 
-		share = unmitigated * (through > 0f ? through : 1f);
-		return true;
+		return through > 0f ? through : 1f;
 	}
 
 	/// <summary>

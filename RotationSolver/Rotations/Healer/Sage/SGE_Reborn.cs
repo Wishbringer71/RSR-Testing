@@ -29,7 +29,8 @@ public sealed partial class SGE_Reborn : SageRotation
 
 	[RotationConfig(CombatType.PvE, Name = "Also into an enemy attack that hits in a series", Parent = nameof(MultiHitRestrict),
 		Tooltip = "In a fight: Panhaima also goes into an attack learned to hit the party several times in a "
-			+ "row; its barrier forms anew after each hit.")]
+			+ "row; its barrier forms anew after each hit.\nWith \"Keep the party heal tools out of a light hit "
+			+ "series\", only if its remaining damage drops the party below the area ability threshold.")]
 	public bool PanhaimaOnSeries { get; set; } = true;
 
 	[RotationConfig(CombatType.PvE, Name = "Use GCDs to heal. (Ignored if you are the only healer in party, or while a party member is about to fall)",

@@ -445,8 +445,8 @@
    "reason": "Quantor of A48: at least two (only an area effect reaches more than one) and at least half of the enemies in reach (the throttled part no smaller than the rest); the same share rule as the stun condition. No figure of the game (A340)."
   },
   {
-   "file": "RotationSolver/Updaters/StateUpdater.cs",
-   "code": "var areaHotRatio = partyCount > 2 ? PartyHealingOfTimeRatio() : 0f;",
+   "file": "RotationSolver/Updaters/StateUpdater.HealTarget.cs",
+   "code": "private static float AreaHotRatio(int partyCount) => partyCount > 2 ? PartyHealingOfTimeRatio() : 0f;",
    "values": [
     "2"
    ],

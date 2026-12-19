@@ -143,7 +143,7 @@ public partial class MainWindow
 			TankbusterTab(game),
 			AimedHitTab(game),
 			SimpleActionTab("Area series", "Series span", CopyAreaSeriesSpan(), span => $"{span:F1} s"),
-			SimpleActionTab("Hit series", "Hits in a row", CopyHitSeries(), hits => hits.ToString()),
+			HitSeriesTab(),
 			SimpleActionTab("Hit series gap", "Longest gap between hits", CopyHitSeriesGaps(),
 				gap => $"{TimeSpan.FromMilliseconds(gap).TotalSeconds:F1} s"),
 			SleepOutcomeTab(game),
@@ -287,14 +287,6 @@ public partial class MainWindow
 
 	private static Dictionary<uint, float> CopyAreaSeriesSpan() => new(OtherConfiguration.AreaSeriesSpan);
 
-	private static Dictionary<uint, int> CopyHitSeries()
-	{
-		lock (OtherConfiguration.HitSeriesGate)
-		{
-			return new Dictionary<uint, int>(OtherConfiguration.HitSeriesOnPlayer);
-		}
-	}
-
 	// A732: the longest gap between two counted hits of a series, per action.
 	private static Dictionary<uint, int> CopyHitSeriesGaps()
 	{
@@ -302,6 +294,28 @@ public partial class MainWindow
 		{
 			return new Dictionary<uint, int>(OtherConfiguration.HitSeriesGapOnPlayer);
 		}
+	}
+
+	// The hits in a row per action, with the damage of a whole series to the player, unmitigated (concept 08,
+	// "Die Menge der Serie"); "-" where no series of the action has been measured for it yet.
+	private static LearnedTab HitSeriesTab()
+	{
+		Dictionary<uint, int> counts;
+		Dictionary<uint, float> shares;
+		lock (OtherConfiguration.HitSeriesGate)
+		{
+			counts = new Dictionary<uint, int>(OtherConfiguration.HitSeriesOnPlayer);
+			shares = new Dictionary<uint, float>(OtherConfiguration.HitSeriesShareOnPlayer);
+		}
+
+		var rows = new List<string[]>();
+		foreach (var (id, hits) in counts)
+		{
+			rows.Add([ActionLabel(id), hits.ToString(), shares.TryGetValue(id, out var share) ? $"{share * 100f:F0}%" : "-"]);
+		}
+
+		Sort(rows);
+		return new LearnedTab("Hit series", ["Action", "Hits in a row", "Damage of a whole series to you, unmitigated"], rows);
 	}
 
 	private static LearnedTab SleepOutcomeTab(string? game)

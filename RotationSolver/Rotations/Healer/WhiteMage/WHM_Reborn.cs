@@ -22,7 +22,8 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 
 	[RotationConfig(CombatType.PvE, Name = "Also into an enemy attack that hits in a series", Parent = nameof(MultiHitRestrict),
 		Tooltip = "In a fight: the bell also goes at the first hit of an attack learned to hit the party several "
-			+ "times in a row, healing after each hit.")]
+			+ "times in a row, healing after each hit.\nWith \"Keep the party heal tools out of a light hit series\", "
+			+ "only if its remaining damage drops the party below the area ability threshold.")]
 	public bool LiturgyOnSeries { get; set; } = true;
 
 	[RotationConfig(CombatType.PvE, Name = "Press Liturgy of the Bell a second time when the party needs an area heal",

@@ -38548,24 +38548,56 @@ Vorgabe; Konzept 07, Anforderung E11.
 - *Umgesetzt:* Spurzeile „heal on forecast -> …“ für jeden Heilzauber des Schwellenpfads auf ein Ziel oder eine Gruppe
   bei oder über der Schwelle; die Zeile der kritischen Klasse trägt Gesundheit und Faktor des kritischen Mitglieds (ihr
   Format bleibt für die Vorhersage aus A929 lesbar). Glockenspiel, Makrokosmos, Panhaima und Seraphenlehre gehen in
-  eine Serie nur, wenn ihr erwarteter Rest die Gruppe unter `HealthAreaAbility` brächte (`HitSeries.CallsForPartyHeal`;
-  Rest aus dem gemessenen Anteil der Treffer an ihm oder dem Anteil der Flächentabelle; unbekannt und in der Sitzung als
-  schwer erkannt wie bisher); eine Serie, die als leicht galt und die Gruppe trotzdem unter die
-  Schwelle brachte, gilt für die Sitzung als schwer. Kommentare in `ScoreTtkForecast` und `GetTtkBias` berichtigt.
-- *Dokumentation:* Konzept 07, E11 und „Heilungen über der Schwelle“, Annahme „Klasse 1“, Preis der kritischen Klasse;
-  Konzept 08, R10, Annahme „Vorausschau“, „Die Schätzung prüft sich selbst“, Obergrenze, „Die Menge der Serie“;
+  eine Serie nur, wenn der Schaden, den sie noch bringt, die Gruppe unter die Schwelle der Flächenheilfähigkeit brächte
+  (`HitSeries.CallsForPartyHeal`, Option „Keep the party heal tools out of a light hit series“, ab Werk an; Schwelle
+  `StateUpdater.AreaAbilityThreshold`, unter Heilung über Zeit gesenkt wie bei der Flächenheilung). Je Aktion wird der
+  Gesamtschaden einer Serie an ihm gelernt (`HitSeriesShareOnPlayer`, Revision, Höchstwert, Anstieg sofort): alle
+  Treffer im Fenster, auch unter 1 s Abstand, ungemindert über die mit der Flächentabelle geteilte Rückrechnung
+  (`Watcher.UnmitigatedShare`); gelesen nur bestätigt, unter der jetzt stehenden Minderung
+  (`DataCenter.PartyThroughMitigation`, aus `AreaShareNow` herausgezogen), als Summe über laufende und angekündigte
+  Serien. Ohne bestätigten Gesamtschaden geht das Werkzeug. Selbstprüfung je Frame (`HitSeries.Update`): Fällt die
+  Gruppe während einer Rückhaltung unter die Schwelle, hält RSR für die Aktion den Rest der Sitzung nichts mehr zurück;
+  Spurzeilen „called light“, „held to its end“, „was held, the party fell to“, „ended“. Die vier Tooltips nennen die
+  Option; der Lernreiter „Hit series“ zeigt den Gesamtschaden als Spalte. Kommentare in `ScoreTtkForecast` und
+  `GetTtkBias` berichtigt. Prüfmittel: `check_learned_writes.py` verlangt den Gesamtschaden in der sauberen Messung am
+  Ende und der unsauberen im Anstieg sowie Revision und Ladeweg von `HitSeriesShareOnPlayer` (Selbsttest je Fall, am
+  Stand ohne Gesamtschaden rot); `CopyUnder` ist generisch und zog nach `OtherConfiguration.Revision.cs`; der HoT-Anteil
+  der Flächenschwellen steht einmal (`StateUpdater.AreaHotRatio`, Upstreams Zeile ruft ihn; Ausnahme aus A442
+  mitgezogen).
+- *Prüfrunde* (Konzept 08, ein unabhängiger Prüfer, Stand 3ffdcc270, statisch): drei Befunde hoher Schwere. (1) Der
+  zweite Druck der Glocke kommt über den Serienpfad vor dem Schadensereignis (`ModifyLiturgyOfTheBellPvE` prüft nicht,
+  ob die Glocke schon steht; Spur vom 16.12.2026, 11:33:03 und 15:39:27) – vorbestehend, Gegenstand des eigenen
+  Auftrags zu den Restladungen, nicht hier vermischt. (2) Die Selbstkorrektur war blind am letzten Treffer und lief nur
+  nach `CanUse`. (3) Die vier Tooltips wichen vom Code ab, und der unbelegte Nutzen stand nicht hinter einer Option.
+  Mittlere: Schätzung aus dem ersten Treffer zu niedrig (Kriegstanz 0/10/14 %, Super-Sanctus 2/29/31 %), Treffer unter
+  1 s fehlten, Anteil gemindert; Erfolg und Fehlschlag in der Vorhersage nicht getrennt; Regel nicht in der
+  Anforderungstabelle; Maximum statt Summe über Serien; Schwelle ohne HoT-Anteil; Beispielrechnungen inkonsistent.
+  Nach der Regel zu Befunden hoher Schwere zurück zur Anforderung: Die Spur vom 16.12.2026 zeigt, dass die Prüfung
+  gebraucht wird (Vortex 0/0/0/1/7 %, danach kein Treffer; Elementarklinge sechs Treffer zu 0–5 %) und dass die
+  Prämisse „Schätzung aus den bisherigen Treffern“ falsch war; ersetzt durch den gelernten Gesamtschaden (oben). Die
+  Korrekturen sah keine weitere Prüfrunde.
+- *Dokumentation:* Konzept 07, E11 und „Heilungen über der Schwelle“ (Spurformat an den Code angeglichen), Annahme
+  „Klasse 1“, Preis der kritischen Klasse; Konzept 08, R10, R11, Annahmen „Vorausschau“ und „Menge der Serie“, „Die
+  Schätzung prüft sich selbst“, Obergrenze, „Die Menge der Serie“; Konzept 13, Bestand, Anzeige und Klasse der
+  einsparend gelesenen Speicher;
   Konzept 18, Streuung der Modellzahlen; TODO: Eintrag „Überflüssige Heilungen …“ entfernt, „Vorausschau: Konstanten …“
-  fortgeschrieben, neu „Konzept 18: Modellzahlen der Heilregeln aus 300 Kämpfen streuen“.
+  fortgeschrieben, neu „Konzept 18: Modellzahlen der Heilregeln aus 300 Kämpfen streuen“ und „Trefferserie: ein ganz geschluckter
+  Treffer zählt als Auslösung“ (vorbestehend: das Konzept nennt ihn ausgenommen, `RecordHit` zählt ihn).
 - *Eigener Fehler:* Meine Prämisse, die Restzeit sei netto und der Faktor werte brutto, war teilweise falsch: Der
   wandernde Bezugspunkt misst den Abfall seit dem letzten Hoch, und der hohe Faktor gleicht den Nachlauf dieser Schätzung
-  aus. Die Begrenzung hatte ich auf diese Prämisse und die Nachbildung hin gewählt und erst am Heilmodell verworfen.
-- *Prüfgrad:* Modell und Nachbildung; Compile; die Mengenprüfung der Serie und die Spurzeilen sind im Spiel nicht
-  beobachtet.
+  aus. Die Begrenzung hatte ich auf diese Prämisse und die Nachbildung hin gewählt und erst am Heilmodell verworfen. Die
+  erste Fassung der Mengenprüfung schätzte den Rest aus den bisherigen Treffern, ihre Selbstkorrektur lief nur nach
+  `CanUse` und vor dem letzten Treffer, die Tooltips wichen ab, und das Konzept nannte leichte und schwere Serien am
+  Mitschnitt „nicht zu trennen“, obwohl die Spur sie trennt – gefunden von der Prüfrunde, nicht von mir.
+- *Prüfgrad:* Modell und Nachbildung; Compile; Messung der Serien an der Spur vom 16.12.2026; die Mengenprüfung, ihre
+  Selbstprüfung und die Spurzeilen sind im Spiel nicht beobachtet; die Fassung mit dem Gesamtschaden sah keine
+  Prüfrunde.
 - *Vorhersage:* `predictions/2026-12-19.json` (A1206): jede Zeile „heal on forecast“ nennt Gesundheit, Vorausschau und
   Schwelle; jede Zeile der kritischen Klasse nennt Gesundheit und Faktor; jede Zeile „bell into a hit series“ nennt den
-  erwarteten Rest und die Gruppe oder „amount unknown“. Wirkt die Mengenprüfung, steht in einem Inhalt mit kleinen
-  Serien eine Zeile „hit series … called light“ und danach keine Glocke in dieselbe Serie; wirkt sie nicht, folgt der
-  Zeile „called light“ eine Zeile „bell into a hit series“ ohne „heavy in this session“ für dieselbe Aktion.
+  Rest und die Gruppe, „damage not confirmed in this game version“ oder die Aktion, deren Rückhaltung fehlschlug. Wirkt
+  die Mengenprüfung, folgt einer Zeile „hit series … called light“ eine Zeile „hit series … held to its end“
+  (`hit-series-hold-ends-in-success`); wirkt sie nicht, steht nach „called light“ eine Zeile „hit series … was held,
+  the party fell to …“ (`hit-series-hold-never-fails`).
 
 ## B · Commit-Register (Fork vs. `upstream/main`)
 

@@ -76,14 +76,18 @@ public static partial class Watcher
 			return false;
 		}
 
-		share = Math.Min(amount, maxHp) / (float)maxHp;
-		var factor = TankbusterTable.MitigationFactor(actionId, member, caster);
-		if (factor > 0f)
-		{
-			share = Math.Min(1f, share * (1f + TankbusterTable.MaxHpRaise(member)) / factor);
-		}
-
+		share = UnmitigatedShare(Math.Min(amount, maxHp) / (float)maxHp, actionId, member, caster);
 		return true;
+	}
+
+	// A share of the member's maximum HP a hit took, unmitigated (A441): divided by what the mitigation on the member and on
+	// the attacker let through when the effect arrived, by the figures of the effect texts, and scaled to his maximum
+	// without a raise. A mitigation no text rates and a barrier stay in, so the figure errs low; it never exceeds his whole
+	// health. Read by the area table and by the damage of a hit series (concept 08, "Die Menge der Serie").
+	private static float UnmitigatedShare(float share, uint actionId, IBattleChara member, IBattleChara? attacker)
+	{
+		var factor = TankbusterTable.MitigationFactor(actionId, member, attacker);
+		return factor > 0f ? Math.Min(1f, share * (1f + TankbusterTable.MaxHpRaise(member)) / factor) : share;
 	}
 
 	// An action measured since the readings are stored unmitigated (A441). Until then its stored reading is of the earlier

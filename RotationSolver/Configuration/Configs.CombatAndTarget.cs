@@ -989,6 +989,17 @@ internal partial class Configs
 		Filter = HealingActionCondition, Section = 1)]
 	public bool HotAgainstDot { get; set; } = true;
 
+	// Concept 08, "Die Menge der Serie" (A1206). On by default: a series called light holds only the big party heal tools,
+	// the area heals by the thresholds go on, and the first fall of the party under the threshold during such a hold ends
+	// it for that attack. Its gain rests on the trace of 16.12.2026, not on a fight played with it.
+	[UI("Keep the party heal tools out of a light hit series",
+		Description = "In a fight: Liturgy of the Bell, Macrocosmos, Panhaima and Seraphism skip a learned hit series whose "
+			+ "remaining damage leaves the party above the area ability threshold.\nThat attack counts as heavy until this "
+			+ "game version measured a whole series, and for the session after a hold let the party fall under.\n"
+			+ "Off: they go into every learned series.",
+		Filter = HealingActionCondition, Section = 1)]
+	public bool HoldPartyHealToolsFromLightSeries { get; set; } = true;
+
 	// Concept 07, "Ohne Gefahr trägt der HoT" (A1041). On by default: a member under a heal over time who is unhurt and
 	// unattacked needs no GCD heal, and aggro, a hit or falling health end it at once.
 	[UI("Leave a member out of danger to his heal over time",

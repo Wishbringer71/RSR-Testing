@@ -17,7 +17,8 @@ public sealed partial class SCH_Reborn : ScholarRotation
 
 	[RotationConfig(CombatType.PvE, Name = "Also into an enemy attack that hits in a series", Parent = nameof(MultiHitRestrict),
 		Tooltip = "In a fight: Seraphism also goes into an attack learned to hit the party several times in a "
-			+ "row, healing between its hits.")]
+			+ "row, healing between its hits.\nWith \"Keep the party heal tools out of a light hit series\", "
+			+ "only if its remaining damage drops the party below the area ability threshold.")]
 	public bool SeraphismOnSeries { get; set; } = true;
 
 	[Range(0, 1, ConfigUnitType.Percent)]

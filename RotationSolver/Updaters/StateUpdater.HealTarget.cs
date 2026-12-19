@@ -19,6 +19,20 @@ internal static partial class StateUpdater
 	private static string? _antiKnockbackWhy;
 
 	/// <summary>
+	/// The threshold under which the party calls for an area heal ability now: the area ability threshold, lowered toward
+	/// its value under heals over time by how far the party carries them, as the area ability flag reads it - for the
+	/// readers that weigh a hit series against it (concept 08, "Die Menge der Serie").
+	/// </summary>
+	internal static float AreaAbilityThreshold()
+	{
+		return Lerp(Service.Config.HealthAreaAbility, Service.Config.HealthAreaAbilityHot, AreaHotRatio(DataCenter.PartyMembers.Count));
+	}
+
+	// How far the party carries heals over time, for the area thresholds: none below upstream's gate of area healing, more
+	// than two members - the same as ShouldHealArea's own partyCount <= 2 (A442).
+	private static float AreaHotRatio(int partyCount) => partyCount > 2 ? PartyHealingOfTimeRatio() : 0f;
+
+	/// <summary>
 	/// Whether <paramref name="member"/> calls for a single-target heal spell, by the decision that sets
 	/// <see cref="AutoStatus.HealSingleSpell"/> for him - for a reader that weighs one cast against its target.
 	/// </summary>

@@ -207,10 +207,6 @@
   },
   {
    "file": "RotationSolver/Configuration/OtherConfiguration.cs",
-   "member": "private static Dictionary<uint, int> CopyUnder(object gate, Dictionary<uint, int> store)"
-  },
-  {
-   "file": "RotationSolver/Configuration/OtherConfiguration.cs",
    "member": "private static Dictionary<uint, int> CopyCrucibleCampPools()"
   },
   {

@@ -104,7 +104,7 @@ geprüft, nicht im Spiel beobachtet („Grenzen des Nachweises“).
 | E8 | Das Mittel richtet sich nach der Gefahr; sein Hinweis vom 05.11.2026 zur Blutung | eine Reinigung geht nur vor einer Heilung, wenn sie selbst ein Leben rettet oder einen Umschlag verhindert, und weicht dann der kritischen Klasse | „Reinigung oder Heilung“ | Odin-Kampf, Upload vom 05.11.2026; statisch | keine Spurzeile: unbelegt, ob eine Rotation an der zentralen Reinigungswahl vorbei reinigt |
 | E9 | Oberstes Ziel ist das Überleben der Gruppe | eine Flächenheilung um den Wirkenden misst ihren Bedarf an den Mitgliedern in ihrem Radius, nicht am Wirkenden | „Flächenheilungen um den Wirkenden messen den Bedarf an den Getroffenen“ | statisch | keiner |
 | E10 | Sicherheit vor Schaden | eine freundliche Bodenfläche geht an die Stelle, die mehr Mitglieder deckt, nie an eine mit weniger | „Bodenflächen dort, wo die Gruppe steht“ | statisch | keiner |
-| E11 | Heilungen nach Heilschwelle und Umfang beurteilen, manaeffizient, ohne die Fähigkeiten für spontane Heilungen sinnlos zu verbrauchen (seine Vorgabe, 16.12.2026) | ein Heilzauber auf ein Mitglied über der Schwelle seiner Aktion nur, wenn die Vorausschau es beim Eintreffen darunter sieht; eine Heilfähigkeit nur unter ihrer Schwelle; eine Heilung, die unabhängig vom Bedarf fällt, nur, wo sie nichts kostet | „Heilungen über der Schwelle“ | Mitschnitt vom 16.12.2026, alle 258 Heilwürfe; Modell `heal_policy_model.py --sample-cap` | „heal on forecast -> …“; „critical heal GCD -> …“ mit Gesundheit und Faktor |
+| E11 | Heilungen nach Heilschwelle und Umfang beurteilen, manaeffizient, ohne die Fähigkeiten für spontane Heilungen sinnlos zu verbrauchen (seine Vorgabe, 16.12.2026) | ein Heilzauber auf ein Mitglied über der Schwelle seiner Aktion nur, wenn die Vorausschau es beim Eintreffen darunter sieht; eine Heilfähigkeit nur unter ihrer Schwelle; eine Heilung, die unabhängig vom Bedarf fällt, nur, wo sie nichts kostet | „Heilungen über der Schwelle“ | Mitschnitt vom 16.12.2026, alle 258 Heilwürfe; Modell `heal_policy_model.py --sample-cap` | „heal on forecast -> …“; „critical heal GCD -> …“ mit Gesundheit und Faktor; für die großen Gruppenheilungen in eine Serie „hit series … called light“, „held to its end“ und „was held, the party fell to …“ (Konzept 08, R11) |
 
 **Tragende Annahmen.** Jede trägt eine Regel; was geschieht, wenn sie nicht stimmt, und welcher Lauf es zeigt:
 - *Letzter Ausweg, Anteil:* Der kleinste gemessene Anteil eines Treffers sagt den nächsten nicht zu klein voraus. Stimmt
@@ -1418,11 +1418,12 @@ Linie nie. Das Modell prüft die Entscheidung, nicht Heilmengen.
 **Was gilt (E11).** Ein Heilzauber kostet Mana und einen Schadens-GCD; er fällt auf ein Mitglied über der Schwelle
 seiner Aktion nur, wenn die Vorausschau es beim Eintreffen der Heilung darunter sieht (Konzept 08,
 „Der Verbraucher: vorausberechnete Gesundheit statt zweiter Mechanismus“), und schreibt dann die Spurzeile
-„heal on forecast -> <Aktion> on <Ziel> at <Gesundheit>, forecast <Vorausschau>, factor <Faktor>“. Eine Heilfähigkeit
+„heal on forecast -> <Aktion> #<Id> on <Ziel> at <Gesundheit>, forecast <Vorausschau>, threshold <Schwelle>,
+factor <Faktor>“, bei einer Flächenheilung „party at <Gesundheit>“ statt des Ziels und ohne Faktor. Eine Heilfähigkeit
 fällt nur unter ihrer eigenen Schwelle; ihre Abklingzeit bleibt sonst für die spontane Heilung frei. Eine Heilung, die
 unabhängig vom Bedarf fällt, fällt nur, wo sie nichts kostet: Afflatus laetitiae am Lilien-Überlauf, bezahlt von
-Afflatus miseriae, und Assise als Schadensfähigkeit auf ihrer Abklingzeit (Konzept 18, „Heilung“). Die Glocke wiegt die
-Menge der kommenden Serie (Konzept 08, „Reaktive Gruppenheilung in eine Trefferserie: Glockenspiel, Makrokosmos,
+Afflatus miseriae, und Assise als Schadensfähigkeit auf ihrer Abklingzeit (Konzept 18, „Heilung“). Glockenspiel, Makrokosmos,
+Panhaima und Seraphenlehre wiegen den gelernten Gesamtschaden der kommenden Serie (Konzept 08, „Reaktive Gruppenheilung in eine Trefferserie: Glockenspiel, Makrokosmos,
 Panhaima, Seraphenlehre“, *Die Menge der Serie*).
 
 **Befund am Mitschnitt vom 16.12.2026** (Weißmagier, sechs Instanzen, gezählt 19.12.2026; „über der Schwelle“ heißt:

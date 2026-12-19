@@ -95,6 +95,7 @@ die Regel als gebaut, ohne Beobachtung im Spiel; „Modell“: an einem Rechenmo
 | R8 | sein Vorschlag vom 27.10.2026 (HoT gegen DoT) | ein GCD-HoT, sobald der gemessene DoT ein Mitglied bis zu seinem Ende unter die Schwelle drückt; Gruppen-HoT ab zwei solchen Mitgliedern; Option „Heal over time against an enemy's damage over time“, ab Werk an | „Entscheidung über die Wege“; „Aufbau von H1 mit Lernen“ | Modell `dot_hot_model.py`; im Spiel nicht beobachtet (A428–A432) | `DefenseTrace.log`: eine Zeile je Entscheidung; `act_heal_need.py` auf seine Mitschnitte |
 | R9 | seine Vorgaben vom 18.10., 23.10. und 27.10.2026, sein Hinweis vom 30.11.2026 | Heiler und Magier stoppen das Wirken eines Gegners, der kein Boss ist, unter den Bedingungen der „Erkennung“, mit dem Stopper des Jobs, sonst mit Schlaf, wenn die Zeit reicht; Option „Stop an enemy's cast with the job's stun or a sleep (experimental)“, ab Werk an | „Ein gegnerisches Wirken stoppen“ | Laufzeitbeobachtung („Grenzen und Lagen“, Absatz „Prüfgrad“) | `DefenseTrace.log`: die Zeilen der Tabelle „Protokoll“ |
 | R10 | Der Schadenseingang soll einschließlich Minderung Grenzwerte nicht überschreiten (seine Angabe, A90) | alle Heilentscheidungen lesen die vorausberechnete Gesundheit, korrigiert gegen den eigenen Fehler; `HealAheadOfDamage`, ab Werk an | „Die Vorausschau: Gesundheit beim Eintreffen der Heilung“ | Modelle `party_ttk_model.py`, `heal_policy_model.py`; Nachbildung am Mitschnitt vom 16.12.2026 (A1206) | `DefenseTrace.log`: „heal on forecast“ und die Zeile der kritischen Klasse, je mit Gesundheit, Vorausschau und Faktor; die Selbstkorrektur `ScoreTtkForecast` prüft zur Laufzeit |
+| R11 | Heilungen nach Heilschwelle und Umfang beurteilen, ohne die Fähigkeiten für spontane Heilungen sinnlos zu verbrauchen (seine Vorgabe, 16.12.2026) | Glockenspiel, Makrokosmos, Panhaima und Seraphenlehre gehen in eine gelernte Serie nur, wenn deren bestätigter Rest die Gruppe unter die Schwelle der Flächenheilfähigkeit brächte; eine Serie ohne bestätigten Gesamtschaden gilt als schwer; nach dem ersten Fall, in dem die Gruppe während einer Rückhaltung unter die Schwelle fällt, hält RSR für diese Aktion nichts mehr zurück; Option „Keep the party heal tools out of a light hit series“, ab Werk an | „Reaktive Gruppenheilung in eine Trefferserie: Glockenspiel, Makrokosmos, Panhaima, Seraphenlehre“, *Die Menge der Serie* | Spur vom 16.12.2026: fünf Glocken in eine Serie, davon drei in Serien, die nach der Glocke nichts mehr brachten | `DefenseTrace.log`: „hit series … called light“, „hit series … held to its end“, „hit series … was held, the party fell to …“; „bell into a hit series“ mit Rest und Gruppe |
 | S1 | seine Vorgabe zum Einschub (A90) | unmittelbar nach einem Sanctus geht der nächste GCD an einen anderen Zauber, wenn die Betäubung dieses Sanctus noch liefe, sobald ein jetzt begonnener zweiter Sanctus landet; `StretchHolyStun`, ab Werk an | „Der Einschub nach dem Sanctus“ | Modell `stun_coverage.py` | `DefenseTrace.log`: je Entscheidung nach einem Sanctus der Grund mit Restzeit und Landezeit |
 | S2 | seine Angabe zum Anteil und zur Mindestzahl | Sanctus wird aufgeschoben, solange mehr als die Hälfte der Gegner im Wirkbereich verlangsamt ist und mindestens `HoldHolyMinSlowedHostiles` (Voreinstellung 3) den Slow tragen | „Die Aussetzbedingung ist ein Anteil, mit Schranke“ | umgesetzt | keiner |
 
@@ -113,6 +114,12 @@ die Regel als gebaut, ohne Beobachtung im Spiel; „Modell“: an einem Rechenmo
 - *Gelernte schädliche Wirkung (R9):* Die Landung eines Einzelziel-Wirkens kommt mit dem Status im selben Satz (A995).
   Stimmt sie nicht, lernt die Regel das Wirken nie und stoppt es nicht. Lauf: „learned: …“ nach dem ersten solchen
   Wirken.
+- *Menge der Serie (R11):* Der Gesamtschaden einer Serie an ihm, ungemindert gelernt und unter der jetzt stehenden
+  Minderung gelesen, steht für das, was die Serie der Gruppe nimmt (*Die Menge der Serie*, Gegenthesen 1 und 3).
+  Stimmt sie nicht, bleibt das große Werkzeug aus einer Serie, die es gebraucht hätte; die Flächenheilungen nach den
+  Schwellen laufen weiter. Lauf: die Selbstprüfung in jedem Frame bis zum Ende der Serie mit den Zeilen
+  „held to its end“ und „was held, the party fell to …“; nach dem ersten Fehlschlag hält RSR für die Aktion nichts mehr
+  zurück. Vorhersage zu A1206.
 - *Einschub (S1, V1):* Eine neue Betäubung ersetzt die laufende ab ihrer Landung mit ihrer kürzeren Dauer
   („Grenzen der Begründung“). Stimmt sie nicht, kostet der Einschub je Kette einen Zauber ohne Deckung. Lauf: ein
   ACT-Mitschnitt mit den Zeilen 26 und 30 der Betäubung desselben Gegners (TODO,
@@ -612,30 +619,74 @@ Abklingzeit 180 s.
   Einzelfassung) bleibt, wie sie ist: Die Serien auf einem Tank misst die Tankbuster-Tabelle (Konzept 13,
   „Die Tankbuster-Tabelle“), und der Weise setzt Haima schon auf jede Einzelabwehr.
 - *Die Menge der Serie* (seine Vorgabe vom 16.12.2026, Heilungen nach Schwelle und Umfang, Konzept 07,
-  „Heilungen über der Schwelle“): In eine Serie geht das Werkzeug – Glockenspiel, Makrokosmos, Panhaima,
-  Seraphenlehre, bei jedem Heiler dieselbe Prüfung – nur, wenn ihr Rest die Gruppe ohne es unter die Flächenschwelle der
-  Fähigkeiten (`HealthAreaAbility`, bei ihm 75 %) brächte. Gemessen wird die Gruppe wie bei der Flächenheilung: die
-  vorausberechnete Gesundheit, in der Leichtgruppe ihr Mittel, in der Vollgruppe das Mittel der vier niedrigsten. Der
-  Rest ist der erwartete Schaden der ausstehenden Treffer: bei einer laufenden Serie das Mittel ihrer bisher gezählten
-  Treffer an seiner maximalen Gesundheit mal die ausstehende Zahl, bei einer angekündigten der Anteil der
-  Flächentabelle für diese Aktion mal ihre gelernte Zahl. Hat die Aktion keinen Anteil in der Flächentabelle, gilt die
-  Serie als schwer, wie ohne diese Prüfung. Die Prüfung gilt auch zu zweit, wo keine Flächenheilung fällt: Bleiben
-  beide über der Schwelle, braucht es das große Werkzeug ebenso wenig.
-  *Im Kampf:* Eine Zweierserie zu je 5 % an einer Gruppe bei 95 % lässt sie bei 85 %, über der Schwelle – die Glocke
-  bleibt für die nächste Serie mit 180 s Abklingzeit, die kleinen Treffer tragen Regeneration, der Gruppen-HoT und die
-  Schwellen. Zehn Treffer zu 6 % (Tosende Hyperkanone) lassen dieselbe Gruppe bei 41 % – die Glocke geht beim ersten.
-  *Selbstkorrektur:* Fällt die Gruppe während einer Serie, die als leicht galt, unter die Schwelle, gilt diese Aktion
-  für den Rest der Sitzung als schwer, mit einer Spurzeile („hit series: … heavy for this session“). Der Preis eines
-  Irrtums ist begrenzt: Die Flächenheilungen nach den Schwellen laufen weiter, nur das große Werkzeug fehlt einmal.
-  *Gegenthese 1 – Der Anteil an ihm gilt nicht für die Gruppe:* Ein Tank nimmt weniger, ein Schadensausteiler mehr. Die
-  Serie zählt nur Treffer auf ihn und ein weiteres Mitglied, also gemeinsame Treffer; die Gruppe ist über das Mittel
-  gemessen, und ein einzelnes Mitglied, das tiefer fällt, fängt die Einzelheilung. Hält nicht. *Gegenthese 2 – Die
-  gelernte Zahl ist ein Höchstwert:* Der Rest wird dann zu hoch geschätzt; das Werkzeug geht eher, wie bisher. Die
-  Fehlerrichtung ist die sichere. *Gegenthese 3 (ausgeliefert, und nichts ändert sich):* Gehen die Werkzeuge nur in
-  schwere Serien, ändert sich nichts; die Spurzeile „bell into a hit series“ nennt Rest und Gruppengesundheit, die
-  Zeile „hit series … called light“ jede Serie, aus der die Werkzeuge aller vier Heiler bleiben. Welche der Glocken vom 16.12.2026
-  in eine leichte Serie fielen, ist am Mitschnitt nicht zu trennen: Der Schaden in den 20 s danach stammt nicht nur aus
-  der Serie.
+  „Heilungen über der Schwelle“; Option „Keep the party heal tools out of a light hit series“, ab Werk an): In eine
+  Serie geht das Werkzeug – Glockenspiel, Makrokosmos, Panhaima, Seraphenlehre, bei jedem Heiler dieselbe Prüfung – nur,
+  wenn der Schaden, den die Serie noch bringt, die Gruppe ohne es unter die Schwelle brächte, ab der eine
+  Flächenheilfähigkeit fiele: `HealthAreaAbility` (bei ihm 75 %), unter Heilung über Zeit anteilig zu
+  `HealthAreaAbilityHot` gesenkt, wie bei der Flächenheilung selbst. Trägt ein Gruppen-HoT die Gruppe durch die Serie,
+  bleibt das große Werkzeug deshalb liegen. Gemessen wird die Gruppe wie bei der Flächenheilung: die vorausberechnete
+  Gesundheit, in der Leichtgruppe ihr Mittel, in der Vollgruppe das Mittel der vier niedrigsten. Die Prüfung gilt auch zu
+  zweit, wo keine Flächenheilung fällt: Bleiben beide über der Schwelle, braucht es das große Werkzeug ebenso wenig.
+  - *Was die Serie noch bringt:* Je Gegneraktion lernt RSR den Gesamtschaden einer Serie an ihm: die Summe aller ihrer
+    Treffer im Fenster der Serie, die ihn und ein weiteres Mitglied mit Schaden trafen, auch derer, die weniger als 1 s
+    nach dem vorigen kamen und die Glocke nicht auslösen – sie schaden der Gruppe ebenso. Gespeichert als Anteil seiner
+    maximalen Gesundheit und ungemindert wie die Flächentabelle: jeder Treffer geteilt durch das, was die Minderung auf
+    ihm und auf dem Angreifer beim Eintreffen nach den Wirktexten durchließ, und auf seine maximale Gesundheit ohne
+    Erhöhung umgerechnet (Konzept 13, „Antwort“, *Erwarteter Anteil*). Eine Minderung ohne Wert im Wirktext und eine Barriere
+    werden nicht herausgerechnet; der Wert liegt dann zu niedrig, bis eine Serie unter weniger Schutz ihn hebt.
+    Gelernt wird der Höchstwert über alle Sitzungen, nur steigend (`HitSeriesShareOnPlayer.json`, mit Schichten je
+    Spielversion wie Anzahl und Abstand); übertrifft eine laufende Serie ihn, steigt er sofort, noch in der Serie. Der
+    Rest einer laufenden Serie ist der gelernte Gesamtschaden weniger dem, was sie schon gebracht hat; der Rest einer
+    angekündigten ihr ganzer gelernter Gesamtschaden. Gelesen wird er unter der Minderung, die jetzt steht und bis zum
+    Ende der Glockendauer anhält, beim Mitglied, das sie am wenigsten schützt. Die Minderung auf dem Angreifer zählt
+    für eine laufende Serie nicht, weil deren Angreifer nicht festgehalten ist; der Rest liegt dann zu hoch, in der
+    sicheren Richtung. Laufen oder kommen mehrere Serien zugleich, zählt die Summe ihrer Reste. Das Zurückhalten liest
+    den Gesamtschaden einsparend; er zählt deshalb nur, wenn die laufende Spielversion ihn mit einer ganzen Serie
+    bestätigt hat (Konzept 13, „Maßstab: wofür ein gelernter Wert gelesen wird“). Hat eine der Serien keinen so
+    bestätigten Gesamtschaden, gilt sie als schwer: Das Werkzeug geht wie ohne die Prüfung, und die Serie lehrt ihren
+    Gesamtschaden.
+  - *Im Kampf* (Spur vom 16.12.2026, Zeilen „hit you … of max HP“: gemindert, auf ganze Prozent gerundet; die fünf
+    Glocken, die in eine Serie fielen):
+    - *Chort im Klyteum,* vier Türme (Ersticken des Fleisches) mit 15, 10, 14 und 14 %, zusammen 53 %: Die volle Gruppe
+      käme auf rund 47 %, weit unter 75 %. Die Glocke geht vor dem ersten Turm, wie ohne die Prüfung.
+    - *Erdbeben* (Treno-Catblepus), 35 % mit dem ersten Treffer: Die Glocke geht.
+    - *Kriegstanz,* 0, 10 und 14 % in 6 s, danach kein Treffer mehr; die Glocke fiel nach dem dritten, mit einer
+      gelernten ausstehenden Auslösung. Gelernt sind mindestens die 24 % dieser Serie, gebracht hat sie 24 %: Der Rest
+      ist null, solange keine frühere Serie dieser Aktion mehr brachte, und die Glocke bleibt liegen.
+    - *Vortex,* fünf Treffer in 4 s mit 0, 0, 0, 1 und 7 %, danach keiner mehr dieser Aktion; die Glocke fiel nach dem
+      fünften, mit drei gelernten ausstehenden Auslösungen, und heilte niemanden, der es brauchte – die Lage, die er
+      beobachtet hat. Mit dem Gesamtschaden bleibt sie liegen.
+    - *Elementarklinge,* sechs Treffer in 2,2 s mit 0 bis 5 %, vier davon weniger als 1 s nach dem vorigen; die Glocke
+      fiel 0,4 s nach dem letzten. Mit der Prüfung bleibt sie liegen. 2,9 s danach traf Transzendente Einheit mit 67 %,
+      angekündigt nur von BossModReborn; die Flächenabwehr hielt ihr Mittel dafür zurück, weil die Glocke stand
+      („holding: … Liturgy still in effect“). Ohne die Glocke wählt die Flächenabwehr ihr Mittel für diesen Treffer
+      nach ihren eigenen Regeln („Die Antwort auf einen eingehenden Treffer“).
+    [Schätzung: Von den fünf Glocken blieben mit der Prüfung drei liegen, sobald der gelernte Gesamtschaden dem dieser
+    Serien entspricht; brachte eine frühere Serie derselben Aktion mehr, ist der Rest größer.]
+  - *Selbstprüfung:* Hält die Prüfung ein Werkzeug aus einer Serie zurück, prüft RSR in jedem Frame bis zum Ende dieser
+    Serie – der Glockendauer ab ihrem ersten Treffer, bei einer angekündigten ab dem erwarteten –, ob die Gruppe,
+    gemessen wie oben, aber an der Gesundheit jetzt, unter die Schwelle fällt. Die Prüfung läuft unabhängig davon, ob
+    das Werkzeug bereit ist, und über den letzten Treffer hinaus. Fällt die Gruppe darunter, gilt das als Fehlschlag,
+    aus welcher Ursache auch immer: Für diese Gegneraktion hält RSR für den Rest der Sitzung kein Werkzeug mehr zurück,
+    und die Spur nennt es („hit series … was held, the party fell to …“). Bleibt sie darüber, nennt die Spur den Erfolg
+    („hit series … held to its end: the party lowest at …“); jedes Zurückhalten nennt sie einmal je Serie („hit series …
+    called light“). Innerhalb der Serie steuert die Regel ohnehin nach: Fällt die Gruppe, sinkt ihr Maß, und das Werkzeug
+    geht, solange noch Auslösungen ausstehen; bringt die Serie mehr als gelernt, steigt der gelernte Gesamtschaden und
+    mit ihm der Rest. *Preis eines Irrtums:* Die Flächenheilungen nach den Schwellen laufen weiter; nur das große
+    Werkzeug kommt später und sammelt weniger Auslösungen. Eine Ursache außerhalb der Serie als Fehlschlag zu werten,
+    kostet für diese Aktion die Rückhaltung, nie Gesundheit.
+  - *Gegenthese 1 – Sein Anteil gilt nicht für die Gruppe:* Ein Tank nimmt weniger, ein Schadensausteiler mehr. Die Serie
+    zählt nur Treffer auf ihn und ein weiteres Mitglied, also gemeinsame Treffer; die Gruppe ist über das Mittel
+    gemessen, und ein einzelnes Mitglied, das tiefer fällt, fängt die Einzelheilung. Wo das nicht reicht, fällt die
+    Gruppe unter die Schwelle, und die Selbstprüfung beendet die Rückhaltung für diese Aktion. Hält nicht.
+    *Gegenthese 2 – Der gelernte Gesamtschaden ist ein Höchstwert:* Er überschätzt eine Serie, von der ein Teil
+    ausgewichen wird; das Werkzeug geht dann eher, in der sicheren Richtung. *Gegenthese 3 – Die Rückrechnung kennt
+    nicht jede Minderung:* Der Wert liegt dann zu niedrig, und die Rückhaltung kann falsch sein, bis eine Serie unter
+    weniger Schutz ihn hebt; die Selbstprüfung erkennt den Fall im ersten Kampf, in dem er die Gruppe unter die
+    Schwelle bringt. Hält nicht. *Gegenthese 4 (ausgeliefert, und nichts ändert sich):* Gehen die Werkzeuge nur in
+    schwere Serien, ändert sich nichts. Die Zeilen „called light“, „held to its end“ und „was held, the party fell“
+    zeigen jede Serie, aus der sie blieben, und die Zeile „bell into a hit series“ den Rest und die Gruppe; die Spur vom
+    16.12.2026 trennt leichte von schweren Serien (oben).
 - *Die Gesundheit der Gruppe beim Setzen* zählt für die Platzierung nur über die Menge der Serie, für den zweiten Druck
   unmittelbar. Die 2000 Potenz sind kein einzelner Heilstoß, sondern fünf Auslösungen zu 400, jede erst nach einem
   Schaden am Weißmagier; die Glocke muss also vor den Treffern stehen, wenn die Gruppe meist noch voll ist, und jede
@@ -660,7 +711,9 @@ Abklingzeit 180 s.
   nur steigend; das erste Treffen lehrt. Eine Serie auf ihm allein zählt nicht – die Glocke heilt die Gruppe. Ein
   Treffer, den eine Barriere ganz schluckt, löst die Glocke nicht aus
   („The healing blossom will not heal if damage is entirely absorbed by barriers", Fan-Wiki consolegameswiki, gelesen
-  25.10.2026) und zählt deshalb nicht. Die meisten Serien in seinen Kämpfen sind Sofortaktionen ohne Wirkzeit, die die
+  25.10.2026) und zählt deshalb nicht als Auslösung; `HitSeries` zählt ihn bisher doch (TODO,
+  „Trefferserie: ein ganz geschluckter Treffer zählt als Auslösung“). In den Gesamtschaden der Serie geht er ein: Ohne
+  die Barriere hätte er die Gruppe getroffen (*Die Menge der Serie*). Die meisten Serien in seinen Kämpfen sind Sofortaktionen ohne Wirkzeit, die die
   Flächentabelle gar nicht misst (Konzept 13, „Serien kleiner Einschläge"); für sie bleibt der erste Treffer der
   früheste Zeitpunkt. Unter Stufe 90 gibt es die Glocke nicht (Job-Guide); dort ändert keine Regel zu ihr etwas.
 - *Erkennen und speichern* (seine Frage vom 25.10.2026, wie solche Mechaniken als anwendbar abgelegt werden): Das tut

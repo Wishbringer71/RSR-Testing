@@ -17,7 +17,8 @@ public sealed partial class AST_Reborn : AstrologianRotation
 
 	[RotationConfig(CombatType.PvE, Name = "Also into an enemy attack that hits in a series", Parent = nameof(MultiHitRestrict),
 		Tooltip = "In a fight: Macrocosmos also goes into an attack learned to hit the party several times in a "
-			+ "row, and heals the series back when it ends.")]
+			+ "row, and heals the series back when it ends.\nWith \"Keep the party heal tools out of a light hit "
+			+ "series\", only if its remaining damage drops the party below the area ability threshold.")]
 	public bool MacrocosmosOnSeries { get; set; } = true;
 
 	[RotationConfig(CombatType.PvE, Name = "Enable Swiftcast Restriction Logic to attempt to prevent actions other than Raise when you have swiftcast")]

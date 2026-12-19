@@ -422,6 +422,18 @@ internal sealed partial class OtherConfiguration
 	internal static string HitSeriesGapStoreState { get; private set; } = "not loaded yet";
 
 	/// <summary>
+	/// Concept 08, "Die Menge der Serie": per enemy action, the damage a whole series did to the player, as a share of his
+	/// maximum HP, unmitigated the way the area table stores a hit - every hit within the series' window that damaged him
+	/// and another member, those closer than a second to the one before included. Learned in play, only rising; read only
+	/// where the running game version has confirmed it, because a low figure holds the party heal tools back. Under
+	/// <see cref="HitSeriesGate"/>.
+	/// </summary>
+	internal static Dictionary<uint, float> HitSeriesShareOnPlayer = [];
+
+	/// <summary>What the last save and load of <see cref="HitSeriesShareOnPlayer"/> did, in words.</summary>
+	internal static string HitSeriesShareStoreState { get; private set; } = "not loaded yet";
+
+	/// <summary>
 	/// What enemy damage over time on party members was seen to do, by area (territory id) and status - learned in play
 	/// over every session (concept 08, "Schaden über Zeit: HoT gegen DoT", A432).
 	/// </summary>
@@ -979,6 +991,10 @@ internal sealed partial class OtherConfiguration
 	private static readonly RevisedStore<int> HitSeriesGapRevision = new(nameof(HitSeriesGapOnPlayer), 1, Math.Max,
 		gap => gap > 0, gap => gap, () => HitSeriesGapOnPlayer, HitSeriesGate, "hit series gap");
 
+	private static readonly RevisedStore<float> HitSeriesShareRevision = new(nameof(HitSeriesShareOnPlayer), 1, Math.Max,
+		share => float.IsFinite(share) && share > 0f, share => share, () => HitSeriesShareOnPlayer, HitSeriesGate,
+		"hit series damage");
+
 	private static readonly RevisedStore<float> AreaSeriesSpanRevision = new(nameof(AreaSeriesSpan), 1, Math.Max,
 		span => float.IsFinite(span) && span > 0f, span => span, () => AreaSeriesSpan, null, "area series span");
 
@@ -1112,6 +1128,10 @@ internal sealed partial class OtherConfiguration
 			v => { lock (HitSeriesGate) { HitSeriesGapOnPlayer = v; } },
 			Math.Max, state => HitSeriesGapStoreState = state, "enemy action(s) with a gap between series hits",
 			revision: HitSeriesGapRevision),
+		new LearnedFile<float>(nameof(HitSeriesShareOnPlayer), () => CopyUnder(HitSeriesGate, HitSeriesShareOnPlayer),
+			v => { lock (HitSeriesGate) { HitSeriesShareOnPlayer = v; } },
+			Math.Max, state => HitSeriesShareStoreState = state, "enemy action(s) with a learned series damage",
+			share => float.IsFinite(share) && share > 0f, revision: HitSeriesShareRevision),
 		new LearnedFile<DotArea>(nameof(DotOnParty), CopyDotStore,
 			v => { lock (DotStoreGate) { DotOnParty = v; } },
 			DotArea.Merge, state => DotStoreState = state, "area(s) with learned damage over time"),
@@ -1405,14 +1425,6 @@ internal sealed partial class OtherConfiguration
 	internal static Task SaveCrucibleFamiliarLossByRank() => SaveList(nameof(CrucibleFamiliarLossByRank));
 
 	internal static Task SaveCrucibleFamiliarHitsByRank() => SaveList(nameof(CrucibleFamiliarHitsByRank));
-
-	private static Dictionary<uint, int> CopyUnder(object gate, Dictionary<uint, int> store)
-	{
-		lock (gate)
-		{
-			return new Dictionary<uint, int>(store);
-		}
-	}
 
 	private static Dictionary<uint, int> CopyCrucibleCampPools()
 	{

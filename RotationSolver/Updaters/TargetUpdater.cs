@@ -128,6 +128,9 @@ internal static partial class TargetUpdater
 		// Raise windows and the last-resort heal's holds, after the party list (concept 07, "Der letzte Ausweg", A1040).
 		LastResortHeal.Update();
 		HotCarry.Update();
+		// Hit series whose window has passed, and the holds of the party heal tools from a light one (concept 08,
+		// "Die Menge der Serie"), after the party list whose level judges them.
+		HitSeries.Update();
 		// Every enemy cast but a raidwide's, so the hits of a tankbuster can be told as its cast's landing (A452, A454).
 		TankbusterTable.UpdateCasts();
 		// "Provoke when there is another tank in the party" covers the cases its text names; the party

@@ -22,6 +22,15 @@ internal partial class OtherConfiguration
 	// A layer of the old file falls only by a steady drop over this many clean readings (concept 13, A482).
 	private const int SteadyReadings = 3;
 
+	/// <summary>A copy of a learned store taken under its lock, for the save that runs beside the game thread.</summary>
+	private static Dictionary<uint, T> CopyUnder<T>(object gate, Dictionary<uint, T> store)
+	{
+		lock (gate)
+		{
+			return new Dictionary<uint, T>(store);
+		}
+	}
+
 	/// <summary>
 	/// A file that was there when the load began and is still there unread: held by another program, or unreadable and
 	/// not set aside. Writing its store this session would lay an empty or partial table over it and over its backup,
@@ -66,21 +75,34 @@ internal partial class OtherConfiguration
 
 	/// <summary>What the revisions of the hit series, their gaps and the area series spans hold now, for the trace's head line.</summary>
 	internal static string SeriesRevisionState
-		=> $"hits {HitSeriesRevision.Summary()}; gaps {HitSeriesGapRevision.Summary()}; area spans {AreaSeriesSpanRevision.Summary()}";
+		=> $"hits {HitSeriesRevision.Summary()}; gaps {HitSeriesGapRevision.Summary()}; damage {HitSeriesShareRevision.Summary()};"
+			+ $" area spans {AreaSeriesSpanRevision.Summary()}";
 
 	/// <summary>
 	/// One reading of a series of hits on the player into its revisions (concept 13, "Stufe 6"): how many hits it counted,
-	/// and the longest gap between two of them in milliseconds. <paramref name="clean"/> for a whole series, at its end; a
-	/// rise in the middle of one goes in unclean - it raises the figure, and only whole series count for a refutation.
+	/// the longest gap between two of them in milliseconds, and the damage all its hits did to him, unmitigated (concept
+	/// 08, "Die Menge der Serie"). <paramref name="clean"/> for a whole series, at its end; a rise in the middle of one goes
+	/// in unclean - it raises the figure, and only whole series confirm it or count for a refutation.
 	/// </summary>
-	internal static void MeasureHitSeries(uint actionId, int count, int gapMilliseconds, bool clean)
+	internal static void MeasureHitSeries(uint actionId, int count, int gapMilliseconds, float share, bool clean)
 	{
 		HitSeriesRevision.Measure(actionId, count, clean);
 		if (gapMilliseconds > 0)
 		{
 			HitSeriesGapRevision.Measure(actionId, gapMilliseconds, clean);
 		}
+
+		if (share > 0f)
+		{
+			HitSeriesShareRevision.Measure(actionId, share, clean);
+		}
 	}
+
+	/// <summary>
+	/// Whether the running game version has confirmed the learned damage of a series of <paramref name="actionId"/> with a
+	/// whole series, as <see cref="AreaShareConfirmed"/>: asked before the figure holds a party heal tool back.
+	/// </summary>
+	internal static bool HitSeriesShareConfirmed(uint actionId) => HitSeriesShareRevision.Confirmed(actionId);
 
 	/// <summary>
 	/// One reading of how long a listed area series hit after its first landing, in seconds, into its revisions; clean for
