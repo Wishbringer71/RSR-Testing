@@ -344,15 +344,15 @@ Ort: Nutzung des Horns außerhalb eines Kampfs (Horn der Rückkehr, Regel 1).
 Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
 Konzept 21, „Horn der Rückkehr“.
 
-### Crucible: Reserve des Unterbrechers mit Brett-Maximum und erst nach dem ersten Zauber · N
+### Crucible: Kinship-Ordinale aus BossModReborn ohne Vertragsprüfung · N
 
-Im ersten Lauf eines Bretts hält RSR den einzigen Seelen-Begleiter nicht zurück; auf Brett 4 fehlt er im Kampf des
-Administrators, und Confound verwirrt dich 12 s. Danach hält das Maß des ganzen Bretts ihn auch in leichten Kämpfen
-vom Horn.
-Ort: Reserve, Stufe 3 (K11); der Kommentar dort begründet die Reserve damit, dass der spätere Kampf an seiner Zeile
-nicht erkennbar sei; das ist widerlegt, und der Kommentar geht mit der Behebung.
-Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
-Konzept 21, „K11 – Begleiter über das Brett planen“.
+RSR castet BossModReborns `BST.Kinship` als Zahl in `BeastmasterKinType` (Empfehlung des Kaders, Unterbrecher je Kampf).
+Fügt BossModReborn eine Art ein oder ordnet um, empfiehlt der Kader die falsche Gattung, und der Seelen-Begleiter wird
+für einen Kampf ohne Unterbrechung zurückgehalten oder für den Kampf mit Confound nicht.
+Ort: `check_bmr_contract.py` prüft nur `SpecialMode` und `PredictedDamageType`.
+Nächster Schritt: Anforderung in Konzept 08, „Die Schadensart aus BossModReborn ist benutzbar“, dann die Prüfung um
+`BST.Kinship` gegen `BeastmasterKinType` erweitern (Namen mit Endung „kin“), mit Selbsttest.
+Konzept 08 und Konzept 21, „K4“.
 
 ### Crucible: Flächen auf Abaddon ohne Grenze seiner LP · N
 

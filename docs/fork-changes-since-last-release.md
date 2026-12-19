@@ -126,6 +126,12 @@ What this release changes in the fight. For the whole distance from upstream, se
   counted it as heavy as the heaviest fight measured; the final fight of board 1 cost about twice that, so the shop
   recommended about half the healing needed and the way called a branch without a rest safe. In a board's first run the
   shop now buys healing and the way recommends the rest for it; once the fight is measured, its own load counts.
+- **The only Soulkin familiar is kept for a fight with an interrupt from the first run on.** RSR knew a fight's
+  interruptible casters only after seeing one cast, so in a board's first run the familiar fought on a horn before the
+  Administrator and was missing at Confound (confused for 12 s). The fights BossModReborn's Crucible modules name for
+  Soul Crush now count as well, for the reserve, the horn choice and the team. The reserve now weighs what a use costs
+  in the dearest such fight still ahead, not the largest loss on the board, so it no longer keeps the familiar off a
+  horn before a light fight with an interrupt.
 
 - **Capture is blocked only by your own Interest Captured mark**, not by another player's.
 - **Rally and Rallying Cheer wait in a chain whose side follows anyway**, as the option text says; only full stacks

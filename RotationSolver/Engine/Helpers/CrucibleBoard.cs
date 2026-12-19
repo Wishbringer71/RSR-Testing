@@ -1189,6 +1189,114 @@ internal static partial class CrucibleBoard
 		return false;
 	}
 
+	/// <summary>
+	/// K4 (A587, A1215): whether <paramref name="battle"/> (an XBMBattleDetail row) is a fight with an interrupt - an enemy
+	/// kind seen casting interruptibly, or one BossModReborn's module names as the caster on its board.
+	/// </summary>
+	internal static bool CastsInterruptibly(uint battle)
+	{
+		if (battle == 0)
+		{
+			return false;
+		}
+
+		if (CastsInterruptibly(EnemiesOf(battle)))
+		{
+			return true;
+		}
+
+		RefreshBmrInterrupts();
+		return _bmrInterruptBattles.Contains(battle);
+	}
+
+	// K4 (A1215): the fights in which BossModReborn names an interruptible caster, from the list they were read from.
+	private static IReadOnlyList<BMRCrucibleOpponent>? _bmrInterruptSource;
+	private static readonly HashSet<uint> _bmrInterruptBattles = [];
+	private static readonly HashSet<uint> _bmrInterruptBefore = [];
+
+	// K4 (A1215): a module that prefers the Soulkin for Soul Crush names its caster in the reason ("Interrupt Demon Piece's
+	// Void Paralyze"), else its opponent is the caster ("Interrupt Confound"). The IPC carries names, no kind ids: the
+	// opponent is the English BNpcName in title case. A fight of the module's board holds a caster when one of its kinds
+	// has that English name - only that board, since names recur across boards.
+	private static void RefreshBmrInterrupts()
+	{
+		var opponents = DataCenter.BMRCrucibleOpponents;
+		if (ReferenceEquals(opponents, _bmrInterruptSource))
+		{
+			return;
+		}
+
+		_bmrInterruptSource = opponents;
+		_bmrInterruptBefore.Clear();
+		_bmrInterruptBefore.UnionWith(_bmrInterruptBattles);
+		_bmrInterruptBattles.Clear();
+		_ = Fights;
+		var names = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.BNpcName>(ClientLanguage.English);
+		foreach (var opponent in opponents)
+		{
+			string? reason = null;
+			foreach (var kinship in opponent.Kinships ?? [])
+			{
+				if (kinship.Kinship == (int)BeastmasterKinType.Soulkin)
+				{
+					reason = kinship.Reason ?? string.Empty;
+					break;
+				}
+			}
+
+			if (reason == null)
+			{
+				continue;
+			}
+
+			var namesCaster = reason.Contains("'s", StringComparison.Ordinal);
+			foreach (var (board, fights) in _boardFights)
+			{
+				if (ContentOf(board) != opponent.GroupID)
+				{
+					continue;
+				}
+
+				foreach (var fight in fights)
+				{
+					foreach (var enemy in EnemiesOf(fight))
+					{
+						var name = names?.GetRowOrDefault(enemy.NameId)?.Singular.ExtractText();
+						if (!string.IsNullOrEmpty(name)
+							&& (namesCaster ? NamesCaster(reason, name) : string.Equals(name, opponent.Opponent, StringComparison.OrdinalIgnoreCase)))
+						{
+							_ = _bmrInterruptBattles.Add(fight);
+						}
+					}
+				}
+			}
+		}
+
+		if (!_bmrInterruptBattles.SetEquals(_bmrInterruptBefore))
+		{
+			DefenseTrace.Line(_bmrInterruptBattles.Count > 0
+				? $"crucible: BossModReborn names an interruptible caster in battles {string.Join(", ", _bmrInterruptBattles)} - each counts as a fight with an interrupt"
+				: "crucible: BossModReborn names no interruptible caster - only the kinds seen casting count");
+		}
+	}
+
+	// K4 (A1215): whether `reason` names `name` as a caster - "<name>'s" at the start of a word, in any case.
+	private static bool NamesCaster(string reason, string name)
+	{
+		var at = 0;
+		while ((at = reason.IndexOf(name + "'s", at, StringComparison.OrdinalIgnoreCase)) >= 0)
+		{
+			if (at == 0 || !char.IsLetter(reason[at - 1]))
+			{
+				return true;
+			}
+
+			at++;
+		}
+
+		return false;
+	}
+
 	// K4 (A587): the kinds already counted in this fight.
 	private static readonly HashSet<uint> _interruptibleNoted = [];
 	private static uint _interruptibleFight;

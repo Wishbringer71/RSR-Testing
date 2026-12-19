@@ -79,7 +79,6 @@
   "Goes to specified positional": "BossModReborn 7a157cc (13.12.2026), am Quelltext geprüft 15.12.2026: BossMod/Automation/Movement/PresetModules/GoToPositional.cs",
   "Grants Umbral Ice III and 3 Umbral Hearts, and also restores 10,000 MP when used while outside of combat. Can only be executed while under the effect of Umbral Ice.": "Wirktext Umbral Soul, Schwarzmagier, xivapi v2 ActionTransient (Konzepte 01, BLM, und 03, K6)",
   "Grants five stacks of Blink": "Wirktext eines Crucible-Gegenstands, XBMItem, xivapi v2 (Konzept 21)",
-  "Heals caster on hit": "BossModReborn 27be42256, Crucible-Modul (Konzept 21)",
   "How early before next GCD should RSR use swiftcast for raise": "Upstream 4919e1ad5 (15.01.2025), Text der entfernten Einstellung `SwiftcastBuffer`, gelesen am 18.12.2026 (Konzept 11)",
   "How to use and debug assembly unloadability in .NET": "Microsoft Learn, Seitentitel (Konzept 24)",
   "If both tanks are KO'd, raise a tank first. If both tanks are alive, raise your co-healer": "consolegameswiki, „Healer Guide“ (02.10.2026, Konzept 11)",

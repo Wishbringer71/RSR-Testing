@@ -1065,9 +1065,9 @@ public partial class BeastmasterRotation
 		var interrupting = false;
 		foreach (var fight in CrucibleBoard.FightsOfBoard(board))
 		{
-			// K4 (A587): a fight with an enemy kind seen casting interruptibly asks for a Soulkin familiar (Soul Crush); A971:
+			// K4 (A587, A1215): a fight with an interrupt asks for a Soulkin familiar (Soul Crush); A971:
 			// with the kin BossModReborn names for the board's opponents (KinNeeds.Of below).
-			interrupting |= CrucibleBoard.CastsInterruptibly(CrucibleBoard.EnemiesOf(fight));
+			interrupting |= CrucibleBoard.CastsInterruptibly(fight);
 			foreach (var enemy in CrucibleBoard.EnemiesOf(fight))
 			{
 				if (enemy.Weakness != 0)

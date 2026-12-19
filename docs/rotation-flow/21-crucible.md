@@ -650,16 +650,40 @@ Entfesseln unterbrechen nicht; ihre Texte schweigen dazu (A557).
   widerlegte eine einmal gesehene Art nach zwei ruhigen Kämpfen, und dann fehlte der Unterbrecher, wenn der Zauber
   doch kommt. Ein Fehlurteil kostet hier das Leben (Confound unten), das Behalten einen Platz im Kader; ein Patch, der
   eine Art nicht mehr unterbrechbar zaubern lässt, ist [Schätzung: selten]. Preis: ein Unterbrecher im Kader für eine
-  Art, die ein Patch entschärfte. BossModReborn (27be42256, 05.11.2026, Werkzeugquelle) führt in seinen
-  Crucible-Modulen: Verknöchern (Ossify) des Knochen-Ritters und Blutschwert (Blood Sword) der Seelenlose
-  („Heals caster on hit") auf Brett 1, Dreadwash (Ymir) auf Brett 3, Confound (Administrator:
-  „you will get confused for 12 seconds and most likely die") auf Brett 4, Raise der Lamia und die Zauber der Schleime
-  (Gigantis) auf Brett 5. RSR übernimmt die Liste nicht, es lernt sie im ersten Lauf.
-- *Hornfenster (K6):* Nennt das Blatt des anstehenden Kampfes eine gelernte Art, zählt ein Seelen-Begleiter auf einem
+  Art, die ein Patch entschärfte.
+- *Zweite Quelle, gebaut (A1215):* Ein Kampf gilt als unterbrechbar, wenn eine seiner Gegnerarten gelernt ist oder
+  BossModReborn sie als Wirkenden eines unterbrechbaren Zaubers auf diesem Brett nennt. BossModReborn (e5bdd0b,
+  18.12.2026, Werkzeugquelle) empfiehlt in neun Crucible-Modulen die Seelen-Kinship, je mit dem Zauber, den Soul Crush
+  unterbrechen soll: Brett 1 Ossify des Bone Knight (Modul Bone Bishop) und Fanaticism der Succubus Mage (Pas de Seul);
+  Brett 2 Rallying Cheer (Younger Tablitaur Piece) und Void Paralyze des Demon Piece (Aetheric Charge Piece); Brett 3
+  Dreadwash des Sahagin Piece (Ymir Piece) und Caustic Vomit des Pullet Piece (Zu Piece); Brett 4 Confound
+  (Administrator Piece: „you will get confused for 12 seconds and most likely die"); Brett 5 Raise des Lamia Piece
+  (Medusa Piece) und Camaraderie des Cyclops Piece mit Rupture der Schleime (Gigantis Piece). Die IPC liefert je Modul
+  den Brettinhalt (GroupID), den Hauptgegner als englischen Namen (BNpcName in Title Case) und den Grund als Text,
+  keine Gegnerart-Id. Wirkende sind die im Grund mit „'s" genannten, ohne solche der Hauptgegner; eine Gegnerart eines
+  Kampfs dieses Bretts, deren englischer Name ohne Rücksicht auf Groß- und Kleinschreibung einem Wirkenden gleicht,
+  macht den Kampf unterbrechbar. Auf das Brett beschränkt, weil Namen über Bretter wiederkehren (Bone Bishop in den
+  Kampfzeilen 1 und 14, XBMBattleDetail über xivapi v2, 19.12.2026). Über den Hauptgegner allein fände Aetheric Charge
+  Piece keinen Kampf: Sein Name (BNpcName 14560, „aetheric charge") steht in keiner Kampfzeile, der Demon Piece in
+  Zeile 12; die übrigen acht Hauptgegner stehen in ihren Zeilen (Administrator Piece in Zeile 27). Grenze: Ein
+  Gegnername, der als Teil in einem längeren Wirkenden steht („mage" in „Succubus Mage's"), zählte mit, auf demselben
+  Brett [Schätzung: kein solches Paar in den Kampfzeilen]. Die gelernte Liste bleibt die erste Quelle: Sie deckt jedes
+  Brett, auch ohne Modul und nach einem Patch, den BossModReborn noch nicht kennt. Ändert sich die Menge der von
+  BossModReborn benannten Kämpfe, schreibt RSR eine Zeile in die Spur („BossModReborn names an interruptible caster in
+  battles …").
+  *Falsifikation:* (1) *Kein Defekt:* widerlegt – im ersten Lauf auf Brett 4 fehlte der einzige Seelen-Begleiter bei
+  Confound (K11, *Erster Lauf und Maß*). (2) *Option falsch – die Seelen-Kinship heißt nicht immer Unterbrechung:* In
+  allen neun Modulen beginnt der Grund mit „Interrupt"; Soul Crush ist das Einzige, was die Seelen-Gattung über andere
+  Gattungen hinaus bringt (*Gegenthese 1*). Nennt ein künftiges Modul sie aus anderem Grund, gilt sein Kampf als
+  unterbrechbar; Preis wie Gegenthese 2. (3) *Ausgeliefert, und nichts ändert sich?* Ohne BossModReborn oder mit
+  abgeschalteter IPC ist die Liste leer, und es bleibt beim Lernen; ebenso ohne Seelen-Begleiter oder ohne Horn, das One
+  with Nature für Borrow verbraucht.
+- *Hornfenster (K6):* Ist der anstehende Kampf unterbrechbar (gelernte oder von BossModReborn genannte Art), zählt ein Seelen-Begleiter auf einem
   Horn, das One with Nature für Borrow verbraucht, als Unterbrecher: in der Wahl nach den verlangten heilenden oder
   schützenden und dem passenden Typ, vor dem Schaden. Grund: Ein gestoppter Confound erspart die Verwirrung, ein
   gestopptes Raise eine zurückgeholte Lamia, ein gestopptes Verknöchern den Schadensbonus des Ritters.
-- *Kader (K7):* Führt ein Kampf des Bretts eine gelernte Art, nimmt die Empfehlung nach den Begleitern für den Boss
+- *Kader (K7):* Ist ein Kampf des Bretts unterbrechbar oder empfiehlt BossModReborn für einen Gegner des Bretts die
+  Seelen-Kinship, nimmt die Empfehlung nach den Begleitern für den Boss
   einen Seelen-Begleiter auf, sofern er freigeschaltet ist.
 - *Gegenthese 1:* Die Seelen-Art bringt sonst wenig (Borrow statt Entfesseln). Teilweise: Gewählt wird er nur für
   Kämpfe mit gelernten Arten, und nur einer; das Horn mit Borrow ist ohnehin eingestellt (ab Werk das dritte).
@@ -667,23 +691,29 @@ Entfesseln unterbrechen nicht; ihre Texte schweigen dazu (A557).
   der Preis ist ein Seelen-Begleiter statt eines stärkeren Schadensbegleiters in diesen Kämpfen.
 - *Optionen:* (0) Nullvariante: kein Unterbrecher in Kader und Hornfenster; Soul Crush nur, wenn ein Seelen-Begleiter
   zufällig auf dem Horn mit Borrow steht – ein Confound auf Brett 4 verwirrt dich dann 12 s. (A) Die Liste aus
-  BossModReborn übernehmen – verworfen: Sie deckt nur Bretter mit Modul und altert mit jedem Patch, ohne dass RSR es
-  merkt. (B) Die Arten im Brett lernen, nur steigend – gebaut. (C) Lernen mit der Sichtungsregel der gelernten Listen
+  BossModReborn statt des Lernens – verworfen: Sie deckt nur Bretter mit Modul und altert mit jedem Patch, ohne dass
+  RSR es merkt. (B) Die Arten im Brett lernen, nur steigend. (C) Lernen mit der Sichtungsregel der gelernten Listen
   (Konzept 13, „Stufe 4: Sperren nach Regel 6“, 4c) – verworfen: Ein Fehlurteil kostet hier das Leben, das Behalten
-  einen Platz im Kader (*Welche Kämpfe, gebaut (A587)*).
+  einen Platz im Kader (*Welche Kämpfe, gebaut (A587)*). (D) Gebaut: (B) mit BossModReborn als zweiter Quelle
+  (*Zweite Quelle, gebaut (A1215)*).
 - *Abwägung im Kampf:* (B) stärkt: Sie deckt jedes Brett, auch ohne Modul, und altert nicht mit dem Patch, weil RSR jede
-  Art bei ihrem Zauber lernt. Schwäche: Im ersten Lauf eines Bretts kennt sie die Art erst mit ihrem ersten Zauber (K11,
-  *Der einzige Unterbrecher für einen späteren Kampf (A643)*, *Offen, mit Preis*). Chance: Jede Art bleibt gelernt, nur
-  steigend. Bedrohung: Ein Zauber, der nur manchmal unterbrechbar ist, hält einen Platz (Gegenthese 2). (0) kostet auf
-  Brett 4 die Verwirrung durch Confound, (A) altert unbemerkt, (C) riskiert ein Fehlurteil mit dem Leben. Es überwiegt
-  (B): Ihr Preis ist ein Platz im Kader, der von (0) und (C) ein Leben.
+  Art bei ihrem Zauber lernt. Schwäche: Im ersten Lauf eines Bretts kennt sie die Art erst mit ihrem ersten Zauber; auf
+  Brett 4 kam der einzige Seelen-Begleiter so in den Kämpfen vor dem Administrator auf ein Horn und fehlte bei
+  Confound. Chance: Jede Art bleibt gelernt, nur steigend. Bedrohung: Ein Zauber, der nur manchmal unterbrechbar ist,
+  hält einen Platz (Gegenthese 2). (D) nimmt (B) die Schwäche des ersten Laufs für jeden Kampf, den ein Modul nennt,
+  und behält ihre Stärke; ihr zusätzlicher Preis ist eine Art, die BossModReborn falsch führt: Sie hält den
+  Seelen-Begleiter in ihrem Kampf auf dem Horn mit Borrow und, wo er knapp ist, in den Kämpfen davor zurück – dieselbe
+  Bedrohung wie Gegenthese 2, weil keine Quelle eine Art widerlegt. (0) kostet auf Brett 4 die Verwirrung durch
+  Confound, (A) altert unbemerkt, (C) riskiert ein Fehlurteil mit dem Leben. Es überwiegt (D): Ihr Preis ist ein Platz
+  im Kader und auf dem Horn, der von (0), (B) im ersten Lauf und (C) ein Leben.
 - *Falsifikation:* (1) *Kein Defekt, weil der Tod des Wirkenden den Zauber ohnehin stoppt:* In allen ausgewerteten
   Abbrüchen war es so (*Sonde*), gemessen aber nur auf Brett 1 (05. und 07.11.2026); ob die Wirkenden von Confound und
   Raise auf Brett 4 und 5 vorher fallen, ist unbelegt, und dort kostet ein Fehlurteil das Leben. Nicht widerlegt; die
   Regel bleibt, ihr Preis ist ein Platz im Kader. (2) *Option falsch:* Ein Zauber, der nur manchmal unterbrechbar ist,
   macht die Art dauerhaft zum Grund (Gegenthese 2); dass Soul Crush im Spiel unterbricht, sagt der Wirktext (44902),
   keiner der ausgewerteten Mitschnitte zeigt es. (3) *Ausgeliefert, und nichts ändert sich?* Vor dem ersten Kampf gegen
-  eine Art kennt RSR sie nicht; ohne Seelen-Begleiter im Bestiarium bleibt die Wahl, wie sie war. Sein Bestiarium führt
+  eine Art kennt RSR sie nur, wo BossModReborn läuft und ein Modul sie nennt; ohne Seelen-Begleiter im Bestiarium
+  bleibt die Wahl, wie sie war. Sein Bestiarium führt
   spätestens seit 07.11.2026 einen Kobalos (A662).
 - *Sonde (A557):* Meldet der Server im Brett den Abbruch eines gegnerischen Casts (ActorControl 15), schreibt RSR die
   letzte eigene Aktion auf diesen Gegner mit den Effektarten ihrer Einträge und dem Abstand in die Spur. Am 05.11.2026
@@ -3882,11 +3912,15 @@ dasselbe Maß wie die Reserve.
   und Golem ruhen und erwartete 30 % je Begleiter, das Spiel bot 30 % (Spur 16:04:49 bis 16:05:04).
 *Der einzige Unterbrecher für einen späteren Kampf (A643):* Steht im lebenden Kader genau ein
 Seelen-Begleiter (Soul Crush über Borrow, K4) und verbraucht ein Horn One with Nature für Borrow, dann gehört er zur
-Reserve, wenn ein noch erreichbarer Kampf des Bretts eine Gegnerart führt, die RSR unterbrechbar zaubern sah
-(`InterruptibleCasterKinds.json`, K4), der anstehende aber keine – mit denselben Grenzen wie die Endkampf-Heiler:
-knapp, wenn ihm nach einem Einsatz im anstehenden Kampf weniger bliebe als der größte Verlust eines Einsatzes auf dem
-Brett in dieser Sitzung, mindestens der des anstehenden; zurückgehalten nur, solange die Hörner sich füllen und dieser
-Kampf genug heilende oder schützende behält.
+Reserve, wenn ein noch erreichbarer Kampf des Bretts unterbrechbar ist – eine Gegnerart, die RSR unterbrechbar zaubern
+sah (`InterruptibleCasterKinds.json`) oder die BossModReborn als Wirkenden nennt (K4, *Zweite Quelle, gebaut
+(A1215)*) –, der anstehende aber nicht – mit denselben Grenzen wie die Endkampf-Heiler: knapp, wenn ihm nach einem
+Einsatz im anstehenden Kampf weniger bliebe als ein Einsatz im teuersten dieser unterbrechbaren Kämpfe kostet;
+zurückgehalten nur, solange die Hörner sich füllen und dieser Kampf genug heilende oder schützende behält.
+*Maß (A1215):* Der Verlust je Einsatz eines unterbrechbaren Kampfs ist der dort gelernte (*Das Maß je Kampf statt je
+Brett*); ohne Messung dort der größte eines Einsatzes auf dem Brett in dieser Sitzung, mindestens der des anstehenden.
+Grund: Das Brett-Maximum hielt ihn auch vor einem leichten Kampf mit Unterbrecher zurück, dessen Einsatz ihn weit
+weniger kostet; die Kämpfe sind bekannt (*Noch erreichbar*), ihre Verluste gelernt.
 *Noch erreichbar:* die Kämpfe auf den Wegen ab dem anstehenden Feld (`CrucibleRoute.BattlesAhead`, auch was ein
 Zufallsfeld werden kann, der Endkampf eingeschlossen); sind die Wege nicht gelesen, alle Kämpfe des Bretts.
 *Optionen (P1):* (0) Alle Kämpfe des Bretts – der Fall vom 05.12.2026: RSR schützte das Antiversteinerung-Serum vor
@@ -3905,16 +3939,16 @@ jedem Kampf, der es werden kann; Preis: ein Serum oder ein Unterbrecher bleibt f
   Soul Crush. Kam der einzige Seelen-Begleiter in den Kämpfen davor auf ein Horn, nahm er dort Schaden und stand im
   Kampf des Administrators mit zu wenig LP – oder fiel. *Nachher:* Er bleibt in den Kämpfen davor vom Horn, sobald ein
   weiterer Einsatz ihn unter das Maß brächte. In seiner Datei vom 06.11.2026 standen zwei gelernte Arten, beide von
-  Brett 1 (BNpcName 14531, 14542); jede weitere lernt RSR beim ersten Zauber.
-- *Offen, mit Preis* (TODO, „Crucible: Reserve des Unterbrechers mit Brett-Maximum und erst nach dem ersten Zauber“):
-  Im ersten Lauf eines Bretts greift die Regel nicht, weil RSR eine Art erst mit ihrem ersten Zauber lernt und
-  BossModReborns Liste nicht übernimmt (K4, „Welche Kämpfe, gebaut“): Auf Brett 4 kommt der einzige Seelen-Begleiter
-  in den Kämpfen davor auf ein Horn und fehlt im Kampf des Administrators. Und das Maß nimmt den größten Verlust auf
-  dem Brett, obwohl die erreichbaren Kämpfe bekannt (*Noch erreichbar*) und Verluste je Kampf gelernt sind (*Das Maß
-  je Kampf statt je Brett*). Konstruktion: Maß ist der größte gelernte Verlust je Einsatz unter den erreichbaren
-  Kämpfen mit einer Unterbrecher-Art, ohne Messung der größte auf dem Brett; bis eine Art gelernt ist, gelten die
-  Arten, deren unterbrechbaren Zauber BossModReborns Module nennen (K4). Preis: Eine dort falsch geführte Art hält
-  einen Seelen-Begleiter zurück, bis ihr Kampf sie widerlegt (K4, Gegenthese 2).
+  Brett 1 (BNpcName 14531, 14542); jede weitere lernt RSR beim ersten Zauber, und BossModReborn nennt die übrigen
+  vorher (K4, *Zweite Quelle*).
+- *Erster Lauf und Maß, gebaut (A1215):* BossModReborn nennt den Kampf des Administrators vor dem ersten Confound (K4,
+  *Zweite Quelle*), und das Maß ist das des teuersten erreichbaren unterbrechbaren Kampfs (*Maß (A1215)*). Grund: Mit
+  der gelernten Liste allein greift die Regel im ersten Lauf eines Bretts nicht, weil RSR eine Art erst mit ihrem
+  ersten Zauber lernt – auf Brett 4 käme der einzige Seelen-Begleiter in den Kämpfen davor auf ein Horn und fehlte im
+  Kampf des Administrators –, und das Maß des ganzen Bretts hielte ihn auch vor einem leichten Kampf mit Unterbrecher
+  zurück. Preis: Eine
+  Art, die BossModReborn falsch führt, hält einen knappen Seelen-Begleiter zurück, und keine Quelle widerlegt sie
+  (K4, Gegenthese 2).
 - *Nicht so – der einzige Schwächentreffer eines späteren Kampfes:* aus demselben Grund wie für den Endkampf
   (*Zähnefletschen und Campsite nach Bedarf*, *Verworfen*): Er bringt dort Schaden, kein Überleben, und früh geschont
   verlängert er die frühen Kämpfe um denselben Schaden. Ein Heiler für einen späteren gefährlichen Kampf: Die Gefahr
@@ -3923,18 +3957,20 @@ jedem Kampf, der es werden kann; Preis: ein Serum oder ein Unterbrecher bleibt f
 - *Gegenthese 1 (kein Gewinn):* Soul Crush geht nur, wenn sein Horn Borrow verbraucht und die Kinship läuft; ohne
   solches Horn hält die Regel nichts zurück. *Gegenthese 2 (Preis):* In den Kämpfen davor fehlt er – ein Schadens-
   oder Schutzbegleiter mehr auf dem Horn; mit Unterbrechern im anstehenden Kampf bleibt er. *Ausgeliefert, und nichts
-  ändert sich?* Vor der ersten Verlustmessung, ohne gelernte Art auf dem weiteren Weg, mit zwei Seelen-Begleitern im
-  Kader oder wenn er genug LP für zwei Verluste hat.
+  ändert sich?* Vor der ersten Verlustmessung, ohne gelernte oder von BossModReborn genannte Art auf dem weiteren
+  Weg, mit zwei Seelen-Begleitern im Kader oder wenn er genug LP für zwei Verluste hat.
 - *Optionen:* (0) Nullvariante: kein Unterbrecher in der Reserve. Auf Brett 4 steht der einzige Seelen-Begleiter dann
   im Kampf des Administrators mit zu wenig LP oder ist gefallen, und Confound bleibt ununterbrochen (*Im Kampf*).
   (A) Den einzigen Seelen-Begleiter bis zum Kampf mit einer Unterbrecher-Art nie auf ein Horn: Er fehlt auch, wo ihm
   danach genug bliebe. (B) Gebaut: zurückhalten, wenn er knapp ist, mit denselben Grenzen wie die Endkampf-Heiler.
-  (C) Die Arten aus BossModReborns Modulen vor der ersten Lesung: noch nicht gebaut, unter *Offen, mit Preis*.
+  (C) Dazu die Arten, die BossModReborns Module als Wirkende nennen, und das Maß je erreichbarem unterbrechbarem Kampf:
+  gebaut (*Erster Lauf und Maß, gebaut (A1215)*).
   *Abwägung im Kampf:* (B) stärkt: Der einzige Seelen-Begleiter kommt mit LP in den Kampf, dessen Zauber nur er
-  unterbricht. Schwäche: Im ersten Lauf eines Bretts greift die Regel nicht (*Offen, mit Preis*). Chance: Jede gelernte
-  Art gilt für alle späteren Läufe. Bedrohung: Ein Zauber, der nur manchmal unterbrechbar ist, hält ihn zurück (K4,
-  Gegenthese 2). (0) lässt ihn in den Kämpfen davor fallen, (A) nimmt seinen Schaden auch, wo er genug LP hat, (C) trüge
-  den ersten Lauf, mit dem Preis einer falsch geführten Art. Es überwiegt (B), (C) bleibt offene Konstruktion.
+  unterbricht. Schwäche: Im ersten Lauf eines Bretts greift sie nicht, und das Brett-Maximum hält ihn auch vor leichten Kämpfen
+  zurück. Chance: Jede gelernte Art gilt für alle späteren Läufe. Bedrohung: Ein Zauber, der nur manchmal unterbrechbar ist, hält ihn zurück (K4,
+  Gegenthese 2). (0) lässt ihn in den Kämpfen davor fallen, (A) nimmt seinen Schaden auch, wo er genug LP hat, (C) trägt
+  den ersten Lauf und hält ihn nur, wo der unterbrechbare Kampf es kostet, mit dem Preis einer falsch geführten Art.
+  Es überwiegt (C).
   *Falsifikation:* (1) *Kein Defekt ohne die Regel:* widerlegt durch Brett 4 (*Im Kampf*). (2) und (3):
   *Gegenthese 1*, *Gegenthese 2* und *Ausgeliefert, und nichts ändert sich?*.
 

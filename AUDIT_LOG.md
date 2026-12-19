@@ -38859,6 +38859,37 @@ Endkampf (A1214)*; K10 „Weg“, *Felder*; K15, *Der Test*.
   LP und dem Gehaltenen. Widerlegt, wenn er einen Abzweig ohne Rast vor einem ungemessenen Endkampf sicher nennt.
 - *Prüfgrad:* statisch, Compile, Prüfskripte; Laufzeit nicht beobachtet.
 
+### A1215 · Crucible: Unterbrecher je Kampf mit BossModReborn als zweiter Quelle, Maß je Kampf (19.12.2026)
+
+Auftrag „todo im vollen loop abarbeiten“, Beastmaster-Vorrang. Konzept 21, K4, *Zweite Quelle, gebaut (A1215)*; K11,
+*Der einzige Unterbrecher für einen späteren Kampf*, *Maß (A1215)*, *Erster Lauf und Maß, gebaut (A1215)*.
+- *Fehler:* RSR kannte die unterbrechbaren Kämpfe nur aus gelernten Gegnerarten (`InterruptibleCasterKinds.json`);
+  im ersten Lauf eines Bretts griffen Reserve (K11), Hornwahl (K6) und Kaderrolle (K7) erst nach dem ersten Zauber.
+  Auf Brett 4 kam der einzige Seelen-Begleiter vor dem Administrator auf ein Horn und fehlte bei Confound. Die Reserve
+  maß dazu mit dem größten Verlust auf dem Brett statt mit dem Verlust des späteren Kampfs; der Kommentar dort hielt
+  den späteren Kampf für unerkennbar, obwohl `CrucibleRoute.BattlesAhead` ihn nennt.
+- *Erhoben:* BossModReborn e5bdd0b (18.12.2026, Werkzeugquelle): neun Crucible-Module empfehlen die Seelen-Kinship, je
+  mit „Interrupt …“ als Grund; die IPC liefert GroupID, Hauptgegner (englischer BNpcName in Title Case,
+  `ModuleViewer.BNpcName` über das englische Blatt) und Grund, keine Gegnerart-Id. XBMBattleDetail (xivapi v2,
+  19.12.2026, 123 Unterzeilen): acht Hauptgegner stehen in ihrer Kampfzeile (Administrator Piece 14610 in Zeile 27),
+  Aetheric Charge Piece (14560) in keiner – sein Wirkender Demon Piece steht in Zeile 12; Bone Bishop steht in Zeile 1
+  und 14, also Zuordnung nur auf dem Brett des Moduls. Ordinale `BST.Kinship` und `BeastmasterKinType` gleich (Soul 7);
+  keine Prüfung hält sie – neuer TODO-Defekt „Crucible: Kinship-Ordinale aus BossModReborn ohne Vertragsprüfung“.
+- *Optionen, Abwägung, Falsifikation:* im Konzept (K4: (0), (A) statt Lernen, (B) Lernen, (C) Sichtungsregel, (D)
+  Lernen mit BossModReborn als zweiter Quelle – gewählt; K11: (0), (A), (B), (C) – gewählt).
+- *Umsetzung:* `CrucibleBoard.CastsInterruptibly(uint battle)`: gelernte Art oder ein von BossModReborn genannter
+  Wirkender („<Name>'s“ im Grund, sonst der Hauptgegner), verglichen mit dem englischen Namen jeder Art der Kämpfe des
+  Bretts; neu gebaut, wenn die IPC-Liste wechselt, Spurzeile bei geänderter Menge. Leser: Hornoption (`Option`, jetzt
+  mit Kampfzeile), Reserve (`SoleInterrupterAhead` mit dem Maß des teuersten erreichbaren unterbrechbaren Kampfs,
+  ungemessen der größte Verlust der Sitzung, mindestens der des anstehenden), Kader (`RecommendCrucibleTeam`).
+  `Option` und `SoleInterrupterAhead` zogen dabei aus Upstreams `BST_Reborn.cs` in `BST_Reborn.Horns.cs`.
+- *Vorhersage:* `crucible-bmr-interrupt-battles` (each): Jede Zeile „crucible: BossModReborn names an interruptible
+  caster in battles …“ nennt Kampf 27. Von Hand, im ersten Lauf auf Brett 4 mit knappem Seelen-Begleiter: Die Hornzeile
+  vor dem Administrator nennt „(for a later battle's interrupt: …)“; widerlegt, wenn er dort ohne diese Zeile auf ein
+  Horn kommt und im Kampf 27 fehlt.
+- *Prüfgrad:* statisch, Compile, Prüfskripte; Zuordnung gegen xivapi-Blatt und BossModReborn-Quelltext geprüft, nicht
+  gegen den Client; Laufzeit nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

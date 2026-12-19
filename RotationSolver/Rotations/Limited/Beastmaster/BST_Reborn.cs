@@ -2298,52 +2298,6 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 		return true;
 	}
 
-	// What `pet` brings on `horn` before the next fight: whether it heals or protects you there (a stopping Release only
-	// before a pack, C1); whether it is the kind that covers that fight best - its Trick heals before a boss, its Tempered
-	// Release stops a pack; the damage of its Trick and, on a horn that spends One with Nature on it, its Tempered Release,
-	// each its potency times the enemies its area reaches.
-	private HornOption Option(BeastmasterPet pet, HornOrder horn, bool boss, int pack, CrucibleBoard.Enemy[]? battle = null)
-	{
-		if (FamiliarOf(pet) is not { } familiar)
-		{
-			return new HornOption(pet, false, false, 0f, false);
-		}
-
-		var nature = EffectiveNature(horn);
-		var stops = !boss && familiar.ReleaseStops && familiar.ReleaseRadius > 0f && OpenToStop(familiar, battle);
-		// K5 stage 2 (A644): a Release that lowers the enemies' accuracy by a stated figure protects where none resists Blind.
-		var blinds = familiar.ReleaseLowersAccuracy && OpenTo(battle, CrucibleBoard.Ailment.Blind);
-		var safe = SafeBy(familiar, nature, stops || blinds, releaseComes: true, borrowComes: true);
-		var trickHeals = familiar.TrickHeals && TrickPvE.Info.EnoughLevelAndQuest();
-		var fitting = safe && (boss ? trickHeals : stops && nature == OneWithNatureOrder.Tempered);
-		var damage = TrickPvE.Info.EnoughLevelAndQuest()
-			? (familiar.TrickPotency > 0f ? familiar.TrickPotency : 1f) * Hits(familiar.TrickRadius, boss, pack)
-			: 0f;
-		if (nature == OneWithNatureOrder.Tempered)
-		{
-			damage += familiar.ReleasePotency * Hits(familiar.ReleaseRadius, boss, pack);
-		}
-
-		// K6: on a board, the weakness bonus on the share of the familiar's damage whose source strikes each enemy's weakness,
-		// over the battle's enemies (K1 over every source, A586).
-		if (battle is { Length: > 0 })
-		{
-			var weak = 0f;
-			foreach (var enemy in battle)
-			{
-				weak += WeakShare(familiar, enemy.Weakness, nature == OneWithNatureOrder.Tempered);
-			}
-
-			damage *= 1f + (CrucibleBoard.WeaknessBonus * weak / battle.Length);
-		}
-
-		// K4 (A587): a Soulkin familiar on a horn that spends One with Nature on Borrow brings Soul Crush, which interrupts -
-		// worth it before a battle whose sheet names a kind seen casting interruptibly.
-		var interrupts = battle is { Length: > 0 } && nature == OneWithNatureOrder.Borrow
-			&& KinOf(pet) == BeastmasterKinType.Soulkin && CrucibleBoard.CastsInterruptibly(battle);
-		return new HornOption(pet, safe, fitting, damage, trickHeals, Interrupts: interrupts);
-	}
-
 	// K6 (concept 21, "K6: Hörner im Hornfenster", A562): on a Crucible board the horn screen before each battle
 	// (AgentXBMPetParty active in mode 2). The team in screen order with its HP (SelectedPets, PetCurrentHealth), the
 	// chosen positions in horn order (SelectedPetIds), the battle about to start (the stage list's battle entry); a
@@ -2585,7 +2539,7 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 		uint hp, uint full, int rank, uint battle = 0)
 	{
 		var (dealt, taken) = FeedFactors(pet);
-		var option = Option(pet, horn, boss, pack, enemies);
+		var option = Option(pet, horn, boss, pack, enemies, battle);
 		return option with
 		{
 			// K16 (A711): the estimate corrected by the familiar's measured damage per potency in this fight against what the
@@ -2760,55 +2714,6 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 	// keeps for a later battle's interrupt, for the trace.
 	private static readonly HashSet<BeastmasterPet> InterrupterHeld = [];
 
-	// K11 (concept 21, "Der einzige Unterbrecher für einen späteren Kampf", A643): the only Soulkin familiar of the
-	// living team and its HP, when a horn spends One with Nature on Borrow, the battle about to start has no enemy kind
-	// seen casting interruptibly and a battle still reachable on the board has one (all the board's battles while its
-	// ways are unread); else null.
-	private (BeastmasterPet Pet, uint Hp)? SoleInterrupterAhead(uint board,
-		List<(BeastmasterPet Pet, int Position, uint Hp, uint Full, int Rank)> candidates, CrucibleBoard.Enemy[] enemies)
-	{
-		if (CrucibleBoard.CastsInterruptibly(enemies))
-		{
-			return null;
-		}
-
-		var borrowHorn = false;
-		foreach (var horn in Horns)
-		{
-			borrowHorn |= EffectiveNature(horn) == OneWithNatureOrder.Borrow;
-		}
-
-		(BeastmasterPet Pet, uint Hp)? soul = null;
-		foreach (var candidate in candidates)
-		{
-			if (KinOf(candidate.Pet) == BeastmasterKinType.Soulkin)
-			{
-				if (soul != null)
-				{
-					return null;
-				}
-
-				soul = (candidate.Pet, candidate.Hp);
-			}
-		}
-
-		if (soul == null || !borrowHorn)
-		{
-			return null;
-		}
-
-		IEnumerable<uint> ahead = CrucibleRoute.BattlesAhead() is { } reachable ? reachable : CrucibleBoard.FightsOfBoard(board);
-		foreach (var battle in ahead)
-		{
-			if (CrucibleBoard.CastsInterruptibly(CrucibleBoard.EnemiesOf(battle)))
-			{
-				return soul;
-			}
-		}
-
-		return null;
-	}
-
 	// K11 (A710): what a use costs a familiar in `battle` - the most learned for that fight, without a measure there the
 	// largest of any use on this board in this session; 0 before any.
 	private static uint LossPerUse(uint battle) => CrucibleBoard.UseLossIn(battle) ?? _largestLossPerUse;
@@ -2840,15 +2745,15 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 			}
 		}
 
-		// K11 (concept 21, "Der einzige Unterbrecher für einen späteren Kampf", A643): the team's only Soulkin familiar
-		// - Soul Crush over Borrow, the board's only interrupt - when a battle still reachable has an enemy kind seen
-		// casting interruptibly and this one has none; by the same measure as the final fight's healers. The later
-		// battle is not known by its row: the largest loss of this session's uses stands for it.
-		if (SoleInterrupterAhead(board, candidates, enemies) is { } soul
-			&& (soul.Hp < loss || soul.Hp - loss < Math.Max(loss, _largestLossPerUse))
+		// K11 (concept 21, "Der einzige Unterbrecher für einen späteren Kampf", A643, A1215): the team's only Soulkin
+		// familiar - Soul Crush over Borrow, the board's only interrupt - when a battle still reachable has an interrupt
+		// and this one has none; short when a use here would leave it less than a use costs in the dearest of those
+		// (learned there, else the largest of this session's uses on the board, at least this fight's).
+		if (SoleInterrupterAhead(board, candidates, battle, Math.Max(loss, _largestLossPerUse)) is { } soul
+			&& (soul.Hp < loss || soul.Hp - loss < soul.Need)
 			&& !reserve.Exists(r => r.Pet == soul.Pet))
 		{
-			reserve.Add(soul);
+			reserve.Add((soul.Pet, soul.Hp));
 			_ = InterrupterHeld.Add(soul.Pet);
 		}
 
