@@ -360,13 +360,6 @@ Ort: Bewertung der Status bei Treffer und Block.
 Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
 Konzept 21, „Wirkungen außerhalb der Skala“.
 
-### Crucible: Wurf für den fallenden Begleiter unter Gegenstandsbonus anders gewogen als sein Trank · N
-
-Unter einem Gegenstandsbonus geht ein Trank für einen Begleiter, der vor dem nächsten Webfenster fiele, ein
-Schadensgegenstand, der ihn retten würde, nicht; der Begleiter fällt, und der Lauf verliert Keine Verluste und
-Unversehrte Bestien. Ort: Der Begleiter vor dem Wert, Grenzen (K8, Regel 13). Nächster Schritt: Konstruktion im Konzept
-prüfen, dann Code. Konzept 21, „K8: Gegenstände des Bretts“.
-
 ### Crucible: Endfenster für Heilung, Schaden und Stärkung zählt je Art getrennt · N
 
 Hält er im Endkampf Heil-, Schadens- und Stärkungsgegenstände, beginnen ihre Fenster je nach eigener Zahl und teilen

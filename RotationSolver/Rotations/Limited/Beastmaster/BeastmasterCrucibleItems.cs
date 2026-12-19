@@ -550,7 +550,9 @@ public partial class BeastmasterRotation
 		var keepNoItem = KeepsNoItemBonus(player);
 
 		// A796: damage, TP and buffs protect nothing - while an item bonus is at stake they wait unless the way is known not
-		// to be carried; an unknown load frees only what protects.
+		// to be carried; an unknown load frees only what protects. A1219: but for the throw that saves the familiar out of a
+		// fall before the next weave window, the danger its potion goes for under the same bonus (13).
+		var throwToSave = damage;
 		damage &= NonSafetyItemsGo(player);
 		var slot = -1;
 		var why = string.Empty;
@@ -678,11 +680,11 @@ public partial class BeastmasterRotation
 		// 7, first (A577, A642, A1218): heal the familiar when it would fall before the next weave window - to a hit as large
 		// as its largest in this fight (K9's measure), at its measured holding rate while enemies attack it, or to its
 		// attackers' hits landing together where a potion can cover them -, before the first measured loss below his potion
-		// line as a share of its HP - with a Beast Potion ("to self or familiar"), never the last healing item: that one stays
+		// line as a share of its HP, read as the setting reads it (the forecast, concept 03, A641) - with a Beast Potion ("to self or familiar"), never the last healing item: that one stays
 		// for him, his HP are the run.
 		var familiar = Familiar;
 		if (slot < 0 && InCombat && familiar != null && !familiar.IsDead && familiar.CurrentHp > 0 && familiar.MaxHp > 0
-			&& (familiarPotionMark > 0 ? familiar.CurrentHp <= familiarPotionMark : familiar.GetHealthRatio() < line)
+			&& (familiarPotionMark > 0 ? familiar.CurrentHp <= familiarPotionMark : familiar.GetForecastHealthRatio() < line)
 			&& HealItemsHeld(crucible) > 1)
 		{
 			var mark = familiarPotionMark > 0 ? Math.Min(1f, familiarPotionMark / (float)familiar.MaxHp) : line;
@@ -751,8 +753,8 @@ public partial class BeastmasterRotation
 		var damageSlot = -1;
 		IBattleChara? damageTarget = null;
 		var damageWhy = string.Empty;
-		var damageReady = slot < 0 && damage && InCombat
-			&& DamageItem(crucible, finalFight, out damageSlot, out damageTarget, out damageWhy);
+		var damageReady = slot < 0 && throwToSave && InCombat
+			&& DamageItem(crucible, finalFight, damage ? null : familiarLossAhead, out damageSlot, out damageTarget, out damageWhy);
 
 		// 12, A678: in the final fight a tome - at its start once RSR measured on this board that it raises the damage, while
 		// the fight ends when unmeasured (it expires with the board, and its use measures it), never once measured without gain;
@@ -1088,8 +1090,10 @@ public partial class BeastmasterRotation
 	// final fight at the latest before its end. An item whose element is the weakness only of enemies still to come waits
 	// for them (K2). Where another item that would go now lays the status the chosen one gains from on the target, that one
 	// goes first (Fang of Ice before Fang of Fire).
-	private static unsafe bool DamageItem(InstanceContentCrucibleOfTheUnbroken* crucible, bool finalFight, out int slot,
-		out IBattleChara? target, out string why)
+	// `savingOnly` (A1219): while an item bonus holds every other damage item back, only one that saves the familiar
+	// (A1012) when its HP are within this loss before the next weave window - the danger its potion goes for (7).
+	private static unsafe bool DamageItem(InstanceContentCrucibleOfTheUnbroken* crucible, bool finalFight, uint? savingOnly,
+		out int slot, out IBattleChara? target, out string why)
 	{
 		slot = -1;
 		why = string.Empty;
@@ -1193,6 +1197,11 @@ public partial class BeastmasterRotation
 			var familiarFalls = familiar != null && onFamiliar > 0f && killedOnFamiliar > 0f
 				&& familiar.CurrentHp / onFamiliar < attackersLive
 				&& (leftOnFamiliar <= 0f || familiar.CurrentHp / leftOnFamiliar >= survivorsLive);
+			if (savingOnly is { } imminent && !(familiarFalls && imminent > 0u && familiar!.CurrentHp <= imminent))
+			{
+				continue;
+			}
+
 			if (!ending && !familiarFalls && MoreCanCome(item, target, hits, out var coming))
 			{
 				TraceWaiting(item, crucible->Inventory[i].ItemId, coming);
@@ -1259,6 +1268,7 @@ public partial class BeastmasterRotation
 		why = $"on {target.Name}, {bestHits} enemies within reach"
 			+ (laysFirst.Length > 0 ? $", first {laysFirst} for {chosen.Name}, which gains from it" : string.Empty)
 			+ (bestSaves >= 0f ? $", saves {familiar!.Name}: the enemies it hits would take its HP in {bestSaves:F0} s" : string.Empty)
+			+ (savingOnly is { } lossAhead ? $", under the item bonus - it can lose {lossAhead} before the next weave" : string.Empty)
 			+ (ending ? ", final fight ends soon" : finalFight ? ", final fight"
 				: bestSpared > 0f ? $", spares {bestSpared:P0} of your HP here against at most {bestSparedAhead:P0} in a fight ahead"
 				: $", worth {bestWorth:F0} here against at most {bestAhead:F0} in a fight ahead");

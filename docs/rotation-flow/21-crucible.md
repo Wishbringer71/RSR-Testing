@@ -1834,7 +1834,8 @@ Einsatz über das ganze Brett: „Plätze über das Brett“.
   dem Spiel steht und du den Weg bis einschließlich Endkampf trägst, gilt jede Regel nur, wo sie unmittelbare Gefahr
   abwendet (K15, „Kein Gegenstand“): Heilung unter der Trankschwelle, Mittel gegen Gift und Blindheit, Schutz und
   Elementschutz gegen einen angekündigten Treffer, der dich unter die Trankschwelle brächte, Heilung und Schutz des
-  Begleiters, der vor dem nächsten Webfenster fiele. Schaden, Stärkung und Heilung, die keiner mehr braucht, gehen dann
+  Begleiters, der vor dem nächsten Webfenster fiele, und der Wurf, der ihn dann rettet (13, *Der Begleiter vor dem
+  Wert*, *Unter einem Gegenstandsbonus*). Schaden, Stärkung und Heilung, die keiner mehr braucht, gehen dann
   nicht, auch im Endkampf nicht; die Versicherungen ohne Gefahr (Sand der Zeit, Bestien-Lebensfeder,
   Bestien-Heiltranksammlung gegen einen Endgegner) nur nach K15. Grund: Ein Gegenstand, der keine Gefahr abwendet,
   bringt weniger als der Bonus; seine Vorgabe vom 14.11.2026 verlangt, immer sicher zu sein und die höchstmögliche
@@ -1902,7 +1903,8 @@ Einsatz über das ganze Brett: „Plätze über das Brett“.
      den er in diesem Kampf nahm, und, solange die Gegner ihn angreifen, sein gemessener Verlust je Sekunde beim Halten
      (A642) und die Summe der Angreifer (A1218), das Größte –,
      vor seinem ersten Treffer im Kampf der größte Einzeltreffer eines Begleiters auf
-     diesem Brett (A658), vor jeder Messung unter „Use HP potions below this HP" als Anteil seiner LP, der
+     diesem Brett (A658), vor jeder Messung unter „Use HP potions below this HP" als Anteil seiner LP, gelesen wie die
+     Einstellung sie liest (vorhergesagte Gesundheit, Konzept 03, A641; A1219), der
      Bestien-Heiltrank („to self or familiar"), der ihn mit dem kleinsten Wert über diese Marke hebt, sonst der größte.
      Das Bestien-Pulver nicht: Es heilt dich und die Verbündeten in deiner Nähe, und der Begleiter steht am Gegner. Nie
      der letzte Heilgegenstand: Er bleibt dir, denn deine LP sind der Lauf, seine ein Horn. Danach derselbe Schutz wie
@@ -2215,15 +2217,30 @@ nach dem Endkampf übrig ist, ist wertlos, außer für die Gegenstandsboni (*Der
   - *Grenzen (A1012):* Eine unbekannte Restzeit eines Angreifers zählt als ein GCD, nicht als unendlich: sonst ginge
     der Wurf beim ersten Treffer eines frisch erschienenen Adds, und das Warten auf Gegner, die noch in die Reichweite
     kommen (*Zeitpunkt im Kampf*), entfiele. Der Strom ist `EnemyDanger.Rate` (Schaden auf die Gruppe samt
-    Heilgewinn); er überschätzt den Strom auf den Begleiter eher, Preis: ein Wurf zu früh. Solange ein
-    Gegenstandsbonus steht und der Weg getragen ist, wirft K8 keinen Schadensgegenstand (`NonSafetyItemsGo`), auch
-    nicht für den Begleiter: Sparsamkeit oder Sammelleidenschaft (750 bis 1.000 Punkte) wiegen mehr als die 250 für
-    Keine Verluste. *Offen, mit Preis* (TODO,
-    „Crucible: Wurf für den fallenden Begleiter unter Gegenstandsbonus anders gewogen als sein Trank“): Ein Trank für
-    denselben Begleiter geht unter dem Bonus als unmittelbare Gefahr (K15, „Kein Gegenstand“), und der Fall kostet
-    mehr als 250 (*Bilanz*). Konstruktion: Rettet der Wurf ihn (beide Bedingungen dieses Punkts), gilt er wie seine
-    Heilung als unmittelbare Gefahr und geht auch unter dem Bonus. Preis: 750 oder 1.000 Punkte je Wurf, auch wo das
-    Horn der Rückkehr ihn später mit voller LP zurückbrächte.
+    Heilgewinn); er überschätzt den Strom auf den Begleiter eher, Preis: ein Wurf zu früh.
+  - *Unter einem Gegenstandsbonus (A1219):* Solange ein Gegenstandsbonus steht und der Weg getragen ist, wirft K8
+    keinen Schadensgegenstand (`NonSafetyItemsGo`), außer diesem Wurf, wenn der Begleiter zudem vor dem nächsten
+    Webfenster fiele: seine LP liegen bei höchstens dem, was er bis dahin verlieren kann (Regel 7, ohne den Deckel des
+    Tranks). Grund: Unter derselben Gefahr geht sein Trank (Regel 7; K15, „Kein Gegenstand“), und der Wurf kostet
+    denselben Bonus – jeder Gegenstand verwirkt Sparsamkeit, und Sammelleidenschaft zählt Gegenstände, nicht ihre Art.
+    Ein Unterschied im Preis, der den Trank zuließe und den Wurf nicht, besteht also nicht. Der Wurf rettet ihn dort,
+    wo kein Trank es kann: Ist der letzte Heilgegenstand dein, oder erreicht die Summe seiner Angreifer seine höchsten
+    LP (Regel 7, *Warum die Summe der Angreifer*), tötet der Wurf die Angreifer, die ihn fällen. Ohne diese Nähe bleibt
+    der Wurf unter dem Bonus aus wie jeder Schaden. Geht der Trank im selben Bild, geht er zuerst (Regel 7 vor 13), und
+    der Bonus ist danach verwirkt.
+    *Optionen:* (0) belassen – der Begleiter fällt unter dem Bonus, wo ihn ein Wurf retten würde, und mit ihm Keine
+    Verluste und Unversehrte Bestien, obwohl der Trank für ihn denselben Bonus verwirkt hätte. (A) der Wurf unter dem
+    Bonus mit der Bedingung von *Der Begleiter vor dem Wert* allein – er ginge, sobald der Begleiter schneller fällt
+    als seine Angreifer, auch Sekunden vorher, wo noch ein Trank oder Provozieren hülfe, und verwirkte den Bonus früher
+    als der Trank. (B) dazu die Nähe des Tranks – gewählt: dieselbe Schwelle wie sein Trank. (C) den Trank unter dem
+    Bonus ebenfalls sperren – der Begleiter fiele unter dem Bonus überall, und die Vorgabe „keep you and your familiar
+    alive" (Regel 7) bräche.
+    *Bilanz:* (B) gewinnt jeden Begleiter, den sonst nichts rettet, zum Preis, den sein Trank ebenso hätte; ein Wurf,
+    wo das Horn der Rückkehr ihn später mit voller LP zurückbrächte, kostet den Bonus – wie sein Trank.
+    *Falsifikation:* Kein Defekt? Widerlegt am Code: `damage` war unter dem Bonus aus, `DamageItem` lief nicht, auch
+    nicht für den Begleiter. Option falsch? Die Nähe ist dieselbe wie beim Trank; ohne sie verwirkte (A) den Bonus
+    früher. Ausgeliefert, und nichts ändert sich? Wenn die Schadenseinstellung aus ist – der Wurf bleibt ihr Gegenstand,
+    wie bisher; oder wenn kein Schadensgegenstand Angreifer tötet – dann rettet er nicht und geht nicht.
   - *SWOT:*
     - (A) stärkt jeden Wurf früher, schwächt ihn um jeden Gegner, der noch käme. Fast immer greift jemand an, A hebt
       das Warten also fast überall auf (Bedrohung: Der Gegenstand verfehlt das Rudel, das noch in seine Reichweite

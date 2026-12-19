@@ -84,6 +84,13 @@
   "match": "crucible item: .+ for .+ at [0-9]+ HP, it can lose [0-9]+ before the next weave \\(its attackers together [0-9]+\\)$"
  },
  {
+  "id": "crucible-saving-throw-under-bonus",
+  "archive": "A1219",
+  "kind": "each",
+  "situation": "crucible item: .+, under the item bonus - it can lose",
+  "match": "crucible item: .+, saves .+: the enemies it hits would take its HP in [0-9]+ s, under the item bonus - it can lose [0-9]+ before the next weave"
+ },
+ {
   "id": "bell-follow-up-not-chosen",
   "archive": "A1207",
   "kind": "absent",

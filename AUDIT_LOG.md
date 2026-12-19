@@ -38968,6 +38968,31 @@ zusammenfallende Treffer mehrerer Angreifer“. Konzept 21, K8, Regel 7, *Warum 
   ein Heilgegenstand mehr als einer da war.
 - *Prüfgrad:* Mitschnitt-Simulation (Modell des Maßes, nicht der Code), Compile, Prüfskripte; Laufzeit nicht beobachtet.
 
+### A1219 · Crucible: rettender Wurf für den Begleiter unter Gegenstandsbonus; Rückfallschwelle seines Tranks (19.12.2026)
+
+Auftrag „todo im vollen loop abarbeiten“, Beastmaster-Vorrang; TODO „Crucible: Wurf für den fallenden Begleiter unter
+Gegenstandsbonus anders gewogen als sein Trank“. Konzept 21, K8, Regel 13, *Der Begleiter vor dem Wert*, *Unter einem
+Gegenstandsbonus*.
+- *Fehler:* Unter einem Gegenstandsbonus ging der Trank des Begleiters, der vor dem nächsten Webfenster fiele (Regel 7),
+  ein Schadensgegenstand, der ihn retten würde (A1012), nicht: `damage` war mit `NonSafetyItemsGo` aus, `DamageItem`
+  lief nicht. Beide verwirken denselben Bonus (Sparsamkeit; Sammelleidenschaft zählt Gegenstände). Die Begründung im
+  Konzept („750 bis 1.000 wiegen mehr als 250 für Keine Verluste“) galt für den Trank ebenso und war meine Setzung
+  (A1012), keine Entscheidung von ihm.
+- *Optionen, Abwägung, Falsifikation:* im Konzept: (0) belassen, (A) Wurf unter dem Bonus nach A1012 allein, (B) dazu
+  die Nähe des Tranks – gewählt, (C) auch den Trank sperren – verworfen.
+- *Umsetzung:* `UseCrucibleItems` ruft `DamageItem` bei eingeschalteter Schadenseinstellung auch unter dem Bonus, dann mit
+  `savingOnly` = Verlust bis zum nächsten Webfenster (`familiarLossAhead`, ohne Deckel des Tranks); unter dem Bonus geht
+  nur ein Gegenstand, der den Begleiter rettet und dessen LP bei höchstens diesem Verlust liegen. Spur „…, under the
+  item bonus - it can lose … before the next weave“.
+- *Nebenbefund (Gate zu A1218):* `check_heal_threshold_forecast.py` wies den Push von A1218 ab: Die Rückfallschwelle des
+  Begleitertranks vor jeder Messung las `GetHealthRatio()` gegen „Use HP potions below this HP“, die Einstellung liest
+  die Prognose (Konzept 03, A641). Vorbestehend; die Prüfung erkannte die Zeile erst am neuen Namen `familiarPotionMark`.
+  Jetzt `GetForecastHealthRatio()`.
+- *Vorhersage:* `crucible-saving-throw-under-bonus` (each, Form der Zeile). Von Hand: Unter einem Gegenstandsbonus fällt
+  kein Begleiter, solange ein Schadensgegenstand gehalten wird, der seine Angreifer töten würde; widerlegt, wenn die Spur
+  einen Begleiterfall unter dem Bonus zeigt, ohne dass die Zeile kam, obwohl die Schadenseinstellung an war.
+- *Prüfgrad:* statisch, Compile, Prüfskripte; Laufzeit nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

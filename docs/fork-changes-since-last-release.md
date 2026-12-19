@@ -139,6 +139,10 @@ What this release changes in the fight. For the whole distance from upstream, se
   single hit and the loss per second, so a familiar held by four enemies hitting 100 each fell at 400 HP when their
   hits landed in the same GCD. Each enemy's largest loss within a GCD, on you and on your familiar (or that of its kind
   in the area), is now summed over the enemies attacking; the potion uses the sum where one potion can cover it.
+- **A damage item that saves the familiar goes under an item bonus too**, when the familiar would fall before the next
+  weave window - the danger its potion already went for, at the same price. Before, the bonus held the throw back and
+  the familiar fell where no potion could cover it.
+- **The familiar's potion before any measured hit reads the forecast health**, as `Use HP potions below this HP` does.
 
 - **Capture is blocked only by your own Interest Captured mark**, not by another player's.
 - **Rally and Rallying Cheer wait in a chain whose side follows anyway**, as the option text says; only full stacks
