@@ -134,6 +134,10 @@ What this release changes in the fight. For the whole distance from upstream, se
 
 ## All jobs
 
+- **A ground-targeted action you press by hand now lands where you click.** Every action without a ground target that
+  runs while the game shows the placement circle closes it, and RSR kept pressing, so a caster's Limit Break such as
+  Teraflare never went off, and Sacred Soil or Asylum by hand only when you clicked before RSR's next action. RSR now
+  presses nothing while the circle is open, except the emergency heal for a party member about to die.
 - **GCD counts use the running GCD length again.** Inside Overheated, Enshroud and dance steps, upstream's change made
   every "within N GCDs" use the long length, so windows counted in GCDs came too early.
 - **Rules that hold for the boss read your enemy target.** The hold that costs a use, the return of a buff after death,

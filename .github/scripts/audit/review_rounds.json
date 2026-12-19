@@ -13,6 +13,10 @@
     {
       "date": "2026-11-29",
       "requirements": "2b3ec9e008411c10"
+    },
+    {
+      "date": "2026-12-19",
+      "requirements": "89bf9cba84d68c76"
     }
   ],
   "docs/rotation-flow/07-heal-target-priority.md": [

@@ -30,9 +30,9 @@ Laufender Auftrag und seine Reihenfolge (16.12.2026, sein Wort: „halte dich an
 konzepte in sich selbst, dann code mit konzepten abgleichen und nicht immer alles miteinander vermischen! trial & error
 ist untersagt“): (1) alle Konzepte einzeln auf Fehler prüfen, ohne Code; (2) Audit je Konzept; (3) Code gegen die
 berichtigten Konzepte; danach, jeweils getrennt und in dieser Folge, die Punkte unter „Offene Arbeit“, die sein Datum
-16.12.2026 tragen: der Limit Break bei Shinryu, die überflüssigen Heilungen; dann seine Frage vom 19.12.2026 zu Zitaten
-im Code und D3 und sein Auftrag vom selben Tag, Regeln und Kommentierung zu trennen; zuletzt die Plugins, die einen
-Limit Break verhindern können.
+16.12.2026 tragen: die überflüssigen Heilungen; dann seine Frage vom 19.12.2026 zu Zitaten im Code und D3 und sein
+Auftrag vom selben Tag, Regeln und Kommentierung zu trennen; zuletzt die Plugins, die einen Limit Break verhindern
+können.
 
 ## Defekte
 
@@ -568,16 +568,6 @@ Ort: `DataCenter.IsTankbusterAimedAt`, Maske des ersten Eintrags.
 Nächster Schritt: am Code und an BossModReborns `PartyState` klären, ob die Plätze 1 bis 7 den Mitgliedern zuzuordnen
 sind; dann die Hilfe auf das genannte Mitglied.
 Konzept 09, „Hilfe für das Ziel eines Tankbusters“.
-
-### Limit Break bei Shinryu (Unreal) wird nicht ausgeführt · N
-
-Sein Auftrag vom 16.12.2026, mit „danach“: „herausfinden, warum der limitbreak bei unreal shinryu immer noch nicht
-funktioniert. was ihn daran hindert, ausgeführt zu werden.“ Lage (seine Angabe): Beschwörer auf dem Rücken von Shinryu,
-der Limit Break soll auf Shinryu in der Mitte gehen und ihn samt beiden Flügeln treffen. Im Kampf: Der Limit Break fällt
-nicht, die Phase dauert länger oder scheitert. Material: seine Uploads vom 16.12.2026 (ACT-Mitschnitte,
-`DefenseTrace.log`, Plugin-Konfigurationen), dazu die aktuelle Spiel-exe (Upload vom 19.12.2026, nur zur
-Disassemblierung von Spielfunktionen, außerhalb des Repositorys). Nächster Schritt: Ursache am Mitschnitt und an der
-Spur belegen, erst dann Konzept 03 („Limit Break allein“), dann Code.
 
 ### Überflüssige Heilungen: Schwelle, Umfang, Mana und oGCD-Vorrat · N
 
@@ -1983,6 +1973,15 @@ Konzept 13, „`Record enemy AoE actions` und die Gruppengröße gelten nur der 
 
 Ohne Wirkung im Kampf oder bewusst eingegangen; je Kosten und Auflösungsbedingung.
 
+### D3: ein englischer Eigenname in deutscher Prosa macht ein Zitat „deutsch“
+`check_doc_currency.py` zählt ein Zitat als deutsch, wenn die Hälfte seiner Wörter in deutscher Prosa der Dokumente
+und nicht im Code steht. Steht ein Spielname wie „Shinryu's Domain“ ohne Anführungszeichen in einem Konzept, gilt das
+Zitat „Shinryu's Domain (Unreal)“ in Konzept 07 als deutsch und wird übersprungen; D3 meldet dann, kein Dokument
+zitiere den Eintrag in `doc_quotes_foreign.json` mehr, und verlangt, ihn zu löschen (gemessen 19.12.2026, A1203).
+*Kosten:* Eine falsche Löschanweisung; folgt man ihr, prüft D3 das Zitat nicht mehr. *Auflösung:* Eigennamen aus der
+Wortliste der deutschen Prosa nehmen (etwa Wörter, die in einem Blatt des Spiels oder einem Fremdzitat stehen), mit
+Selbsttest beider Seiten. *Konzept:* 20, „Aktualität der Dokumente“, D3.
+
 ### Namensliste: Statusnamen ohne Prüfung gegen die deutschen Spielblätter · N
 `check_action_names.py` kennt nur Aktionen, Gegenstände, Crucible-Gegenstände und Jobs; ein deutscher Statusname steht
 nur im Konzept, mit Zeilen-Id oder ohne. *Kosten:* Ein selbst gebildeter Name bleibt unbemerkt und führt seine Suche
@@ -2276,12 +2275,11 @@ die die eigenen Aktionen sperren“.
   und den Toden; dann je Abweichung Loop. Dazu der Vergleich mit LazyCrucibles Gewicht nach Hornbedarf für Futter und
   Rast (A679). Konzept 21 („Crucible of the Unbroken: Bretter und Kämpfe“, K3, K12).
 
-- **Teraflare bricht auf Shinryu Unreal ab: welcher Abbrecher** (seine Meldung, 06.11.2026; A629). Im Kampf: In der
-  letzten Phase startet sein LB3 und bricht wieder ab, mehrfach. RSR reicht Limit Breaks unverändert ans Spiel und
-  schreibt jeden eigenen Abbruch mit Grund. Offen ist, ob BossMods KI ausweicht (Spielraum kürzer als die Restwirkzeit von
-  4,5 s) oder BossMod abbricht. Auflösung: `DefenseTrace.log` und Dalamud-Log eines solchen Versuchs („cast cancelled by
-  RSR" gegen „[AI] Movement will interrupt cast" oder „[CancelCast]"); liegt es an BossMod, Meldung dort. Konzept 03,
-  „Limit Break allein", Absatz „Von Hand gedrückt".
+- **Zielkreis von Hand: fällt das Limit Break des Magiers** (A1203). Im Kampf: Sein Teraflare auf Shinryu (Unreal) fiel
+  nie, weil jede Aktion von RSR den Zielkreis schloss; RSR drückt jetzt nicht, solange der Kreis steht. Auflösung: ein
+  Upload mit einem Limit Break eines Magiers von Hand (Vorhersage in A1203); bricht ein begonnener Wurf ab, ist der
+  Abbrecher zu klären („cast cancelled by RSR" gegen „[AI] Movement will interrupt cast" oder „[CancelCast]"). Konzept
+  03, „Zielkreis von Hand: RSR drückt nicht dazwischen“.
 
 - **Samurai nutzt Feint und Tengentsu nicht** (fremde Meldung, PR #11, unbestätigt; statisch geprüft A265). Auflösung:
   ein Protokoll eines Samurai-Kampfs („area defence open, nothing chosen" gegen „hit you"). Konzept 13.

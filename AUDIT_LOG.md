@@ -38373,6 +38373,67 @@ Fehlergeschichten, Quellenangaben, Umgebungsdetails —, gehört ins Archiv“.
   Der TODO-Eintrag zur Frage ist geschlossen, sein Ergebnis steht im Eintrag zum Auftrag.
 - *Prüfgrad:* statisch an den Regeldateien; Zählung mit `grep` (Muster: Datum, `A`/`C` mit Nummer, „).
 
+### A1203 · Limit Break bei Shinryu (Unreal): RSRs Drücke schlossen den Zielkreis (19.12.2026)
+
+Sein Auftrag vom 16.12.2026 („herausfinden, warum der limitbreak bei unreal shinryu immer noch nicht funktioniert. was
+ihn daran hindert, ausgeführt zu werden.“), getrennt nach Schritt 3 und nach a), am Stand 10f221e6c; Material:
+ACT-Mitschnitt und `DefenseTrace.log` vom 16.12.2026, Plugin-Konfiguration (nur `RotationSolver.json`), die Spiel-exe
+vom 19.12.2026 (außerhalb des Repositorys, nur disassembliert).
+- *Umfang:* beide Läufe in Shinryu's Domain (Unreal, Gebiet 55C, 16:58:34 bis 17:10:18 und 17:12:04 bis 17:23:42, beide
+  gewonnen), alle vier Fenster voller Leiste (Zeile 36), jede Zeile 20, 21, 22, 23 des Spielers darin, der Chat des
+  Fensters; die Spur dieser Sitzung (Build 5b45834cd). Der zweite Mitschnitt vom 16.12. enthält kein Shinryu.
+- *Befund Mitschnitt:* Zwei Fenster voller Leiste endeten ohne Limit Break durch eine Phasenrücksetzung (17:03:17 bis
+  17:03:22; Flügelphase 17:08:40 bis 17:09:26), zwei durch das Limit Break eines Samurai (17:16:39, 17:23:14). Vom
+  Spieler (Beschwörer) gibt es in keinem Fenster Wirkbeginn, Treffer oder Abbruch eines Limit Breaks, keine
+  Fehlermeldung im Chat und keine Spurzeile zu Abbruch oder Limit Break. Im Fenster 17:08:40 bis 17:09:26 folgte auf
+  jede seiner Aktionen die nächste nach 0,6 bis 2,4 s.
+- *Befund Spiel:* Teraflare (4246) hat ein Bodenziel (xivapi v2, 19.12.2026; alle Limit Breaks der Magier, keines der
+  übrigen Rollen). `UseActionLocation` (0x1408E2700, exe 2026.11.25, Namen aus FFXIVClientStructs a437db3) ruft beim
+  Ausführen einer Aktion, deren Zeile in Byte 0x3C Bit 1 nicht trägt, `RemoveAreaTargetingVfx` und setzt
+  `AreaTargetingActionId` (+0x90) auf 0 (0x1408e2a8e bis 0x1408e2aa8); Byte 60, Bit 1 ist `TargetArea` (aus den
+  Getter-Methoden von Lumina.Excel 7.5.0 gelesen). `UseAction` führt über `UseActionLocation` aus (0x1408ee5a6).
+  `StartAreaTargetingMode` rufen `UseAction`, `NextActionSequence`, `UsePetAction` und `UseFieldMarkerAction`. Jede
+  Aktion ohne Bodenziel schließt also einen offenen Kreis.
+- *Ursache:* RSR fängt ein Limit Break nicht ab (A629); das Spiel öffnet den Kreis, und RSRs nächste Aktion, spätestens
+  nach 2,4 s, schloss ihn, bevor geklickt war. Kein Wurf begann. Das „Stottern“ seiner Meldung vom 06.11.2026 ist
+  derselbe Ablauf; seine 15 Mitschnitte vom 25.10. bis 05.11.2026 enthalten kein eigenes Limit Break (A628). Dieselbe
+  Lage trifft jede Bodenaktion von Hand (Sacred Soil, Asylum, Earthly Star, Salted Earth, Doton) und Feldmarkierungen.
+- *BossModReborn (e5bdd0b, 18.12.2026):* `UseManualQueue2` und `GTMode` stehen ab Werk aus bzw. auf „Manual“; nur mit
+  beiden an nimmt seine Warteschlange den Druck einer Bodenaktion auf und überspringt dann ein Limit Break, dessen
+  Wirkzeit über `Hints.MaxCastTime` liegt (`ActionQueue`), die Spur zeigt sechsmal 0 s. Seine Einstellung ist nicht
+  hochgeladen: unbelegt, Teil von d).
+- *Optionen:* (0) belassen; (1) nicht drücken, solange der Kreis steht, außer der Notfallheilung, gewählt; (2) RSR setzt
+  die Bodenaktion selbst auf Ziel oder Mauszeiger – nimmt den Ort, auf Shinryu ohne Ziel; (3) feste Pause nach dem Druck
+  – Zahl ohne Bezug; (4) nur Limit Breaks – gegen „Universell zuerst“. Bilanz und Gegenthesen im Konzept.
+- *Gebaut:* `ActionUpdater.ManualPlacementOpen` (Teildatei `ActionUpdater.Universal.cs`) liest `AreaTargetingActionId`;
+  `IsPlayerOccupied` meldet belegt, solange es ungleich 0 ist und die nächste Aktion nicht die gemeldete Notfallheilung
+  ist. Spurzeilen „manual placement of #… open: RSR holds its presses“ und „… closed after … s: cast of it | request
+  sent | no request“; die Folge liest den Anfragezähler `LastUsedActionSequence`, den `UseActionLocation` bei jeder
+  Anfrage erhöht (0x1408e2ab8). Keine Selbstnachsteuerung: Der Kreis ist die sichtbare Eingabe des Spielers; ihn nach
+  einer Zeit zu schließen stellte den Fehler wieder her.
+- *Vorhersage:* In der nächsten Spur mit einem Teraflare von Hand steht nach „manual placement of #4246 open“ eine Zeile
+  „manual placement of #4246 closed after … s: cast of it“ oder „request sent“, und im ACT-Mitschnitt eine Zeile 20 des
+  Spielers mit Aktion 1096 (hexadezimal für 4246, Teraflare); maschinenlesbar `manual-placement-teraflare-requested` in
+  `predictions/2026-12-19.json`. Widerlegt: „no request“ trotz Klick, oder Zeile 20 und danach 23 (Wurf abgebrochen,
+  dann Abbrecher nach „Von Hand gedrückt“).
+- *Dokumentation:* Konzept 03, neuer Abschnitt „Zielkreis von Hand: RSR drückt nicht dazwischen“, „Von Hand gedrückt“
+  berichtigt, Anforderungstabelle und tragende Annahme; Release-Text unter „All jobs“. TODO: Defekt „Limit Break bei
+  Shinryu (Unreal) wird nicht ausgeführt“ geschlossen; unter „Warten auf Daten“ ersetzt „Zielkreis von Hand: fällt das
+  Limit Break des Magiers“ den Eintrag „Teraflare bricht auf Shinryu Unreal ab: welcher Abbrecher“; Reihenfolge
+  fortgeschrieben. Widerruf C283.
+- *Prüfmittel:* Sieben fremde Bezeichner (fünf Spielfunktionen, zwei Einstellungen von BossModReborn) mit Quelle in
+  `doc_identifiers_foreign.json`. D3 meldete, kein Dokument zitiere „Shinryu's Domain (Unreal)“ mehr, solange der neue
+  Abschnitt den Namen ohne Anführungszeichen trug: Der Eigenname zählte als Wort deutscher Prosa und machte das Zitat in
+  Konzept 07 „deutsch“. Text auf „Shinryu, Unreal“ geändert; die Schwäche der Prüfung steht im TODO, „D3: ein englischer
+  Eigenname in deutscher Prosa macht ein Zitat „deutsch““.
+- *Eigene Fehler:* A628 und A629 lasen seine Meldung „ich starte lb3, er stoppt“ als Abbruch eines laufenden Wurfs und
+  suchten den Abbrecher, ohne zu prüfen, ob in seinen Mitschnitten je ein Wurf begann – sie enthielten kein eigenes
+  Limit Break, und Teraflare hat ein Bodenziel. Die Folge: vom 06.11. bis 19.12.2026 keine Behebung und ein Warteeintrag
+  auf Daten, die nicht kommen konnten.
+- *Prüfgrad:* statisch (Disassemblierung, Aktionsblatt, Mitschnitt), Compile; im Spiel nicht beobachtet, die Vorhersage
+  prüft es. Ob `CastActionId` im Frame des Klicks schon die platzierte Aktion trägt, ist unbelegt; deshalb zählt die
+  Vorhersage „request sent“ mit.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
@@ -38810,3 +38871,4 @@ geben den Stand vom 14.10.2026 wieder.
 | C280 | Konzept 10, „Umfang der Sperre“ und „Die Gegenrichtung: der Weißmagier hält Sanctus zurück“ (Stand 8215d962d): die Sperre gelte, „solange die Barriere im Gruppenpull auf dem Dunkelritter steht“, und „Ein Boss zählt nicht zu den Gegnern der Regel“ | Widerrufen in A1196: Gesperrt wird bei einer Barriere auf jedem Mitglied, Abtausch, Oblation auf sich und Dark Mind nur bei der eigenen; die Sanctus-Sperre zählt Gegner im Wirkradius, ein Boss zählt dort mit |
 | C281 | Konzepte 15, 18, 22, 23 (Stand 148cf8b5d): RSR halte Shake It Off nur bei Damnation, Vengeance oder Bloodwhetting zurück; ein voller HoT senke jede Heilschwelle um 10 Punkte; nur der Piktomant nehme Swiftcast ab Werk für Schaden; der Ersatz in der Masked Carnivale gelte nur für ein Beispiel, gelernt heiße freigeschaltet; die Spur schreibe „sleep renewed“ und jeden Druck eines Schlafs | Widerrufen in A1197: Shake It Off hält auch für den Plan eines Tankbusters und vor einem Raidwide; die Senkung beträgt 10, 5 oder 20 Punkte je Art; auch der Schwarzmagier; Ersatz für den ersten Zauber jedes Füllpunkts, gelernt heißt freigeschaltet und auf Stufe; die Spur schreibt „sleep chosen … renewed“, und einen Druck ohne RSR schreibt sie erst seit A1197 |
 | C282 | Konzept 03 (Stand 4751d0f9a) und A571: Heil-, Abwehr-, Bewegungs- und Rückzugsslots hätten zwei Eingänge; ChurinDRK lese vor `CanUse` das aktuelle Ziel; Ergebnis der Einstellungen je Job sei B; Quelling Wave erreiche Gegner mit Stacheln (Gegenthese 3 widerlegt); ob Magitek Field gemieden wird, beantworteten die Muster nicht; die Spur schreibe je Gegner und Zustand eine Zeile; der Unterschied von `LaysDamageArea` und `LeavesDamageArea` sei unbelegt | Widerrufen in A1198: zwei Eingänge nur die Heilslots; ChurinDRK liest nach `CanUse`; Ergebnis C wie Upstream; Quelling Wave erreichte sie nie (CanUseTo, Unverwundbarkeitsliste), seit A1198 gebaut; Magitek Field wird gemieden; je Gegner eine Zeile; `LaysDamageArea` nimmt die Zusatzwirkung eines Treffers aus |
+| C283 | A628, A629 und Konzept 03, „Von Hand gedrückt“ (Stand 10f221e6c): sein Teraflare auf Shinryu (Unreal) beginne und breche ab; der Abbruch komme von BossMods KI, BossMods Wurfabbruch oder RSRs Spiegel davon | Widerrufen in A1203: Kein Wurf begann; das Spiel schloss den Zielkreis bei jeder Aktion von RSR, bevor geklickt war |
