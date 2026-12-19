@@ -2958,7 +2958,10 @@ Jobs, Rolle) bleibt deshalb leer (CLAUDE.md, „Universell zuerst“).
      3 y). Unter Zähnefletschen wird also dort gekämpft, wo der Begleiter steht, unter Provozieren dort, wo du stehst.
      Ein Zähnefletschen bei Begleiter am Gegner lässt ihn stehen (17:38:25,8, Begleiter 3,8 y vom Gegner, Mitte zu
      Mitte; der Mitschnitt kennt keine Trefferkreise). Sticky Tongue, das Entfesseln der Karpfenkröte, zieht sein Ziel
-     ebenfalls zum Begleiter (Wirktext 44996: „Draws target to familiar“).
+     an den Begleiter (Wirktext 44996: „Draws target to familiar“); anders als Zähnefletschen nennt der Wirktext keine
+     Feindseligkeit, das Ziel läuft danach nach diesem Punkt zu dem, der sie hält. Ob die 750 Potenz des Entfesselns
+     die Feindseligkeit des Begleiters über deine heben, ist unbelegt (kein Sticky Tongue in seinen Mitschnitten bis
+     16.12.2026; die Karpfenkröte kämpfte am 13.12. ohne Entfesseln).
   2. Zähnefletschen und Provozieren haben je eine eigene Abklingzeit von 15 s, obwohl das Aktionsblatt beiden die
      Gruppe 81 gibt (46750, 46751): Zähnefletschen kam 0,75 s und 1,8 s nach Provozieren (17:39:12,03 und 12,78;
      17:39:30,23 und 32,01), dieselbe Aktion nie unter 15,0 s (C252).
@@ -3076,10 +3079,21 @@ Jobs, Rolle) bleibt deshalb leer (CLAUDE.md, „Universell zuerst“).
      wenn der Begleiter in deiner Reichweite von dir steht (der Gegner läuft neben dich) oder in deiner Reichweite von
      deinem Ziel (es muss kaum laufen). Sonst hält 6 zurück, und du trägst, bis 1 oder 3 greift. Für eine Art, die
      nach Zähnefletschen nicht zum Begleiter lief („Selbstkontrolle“, „Zurückhalten (6)“), hält 6 in diesem Gebiet
-     nicht mehr zurück. *Offen, mit Preis* (TODO, „Crucible: Sticky Tongue zieht das Ziel aus deiner Reichweite“):
-     Sticky Tongue zieht dein Ziel zum Begleiter wie ein Zähnefletschen (Mechanik 1), und keine dieser Regeln prüft
-     es. Konstruktion: Es gilt für 6 wie Zähnefletschen – nur, wenn es dein Ziel nicht aus deiner Reichweite zieht;
-     Preis: Das Entfesseln wartet, mit ihm seine 750 Potenz und die gesenkte Treffsicherheit.
+     nicht mehr zurück. *Sticky Tongue, nicht zurückgehalten (A1220):* 6 gilt nicht für das Entfesseln der
+     Karpfenkröte, obwohl es dein Ziel an den Begleiter zieht (Mechanik 1). Grund: Es verschiebt den Körper, nicht die
+     Feindseligkeit. Hältst du sie, läuft das Ziel zu dir zurück; die Lücke ist sein Rückweg, und darin trifft es dich
+     nicht. Hält der Begleiter sie, lief es ohnehin zu ihm, und das Heranholen (4) wägt sein Fenster selbst.
+     Zurückhalten kostete dagegen Schutz: Die gesenkte Treffsicherheit des Entfesselns zählt als Schutz („Gebaut,
+     Stufe 2“, Konzept 01, C4), und das Horn wartete mit ihm auf einen Platz des Begleiters, den er im Kampf kaum
+     ändert. *Optionen:* (0) belassen – gewählt. (A) wie Zähnefletschen zurückhalten, solange es dein Ziel aus deiner
+     Reichweite zöge – kostet Schutz und 750 Potenz gegen einen Rückweg ohne Treffer. (B) zurückhalten, nur wo
+     gemessen ist, dass eine Art nach dem Zug beim Begleiter bleibt – kein solcher Fall gemessen, und auch dann wägt 4
+     das Heranholen. *Falsifikation:* Kein Defekt? Gilt für Mechanik 1: Die Feindseligkeit entscheidet, wo gekämpft
+     wird, und der Zug ändert sie nach dem Wirktext nicht. Option falsch, weil die 750 Potenz die Feindseligkeit an den
+     Begleiter geben? Dann hält er sie wie nach eigenem Schaden (Mechanik 3), das Ziel bleibt bei ihm, und 4 wägt das
+     Heranholen wie bei jedem Gegner, den er so hält; eine eigene Sperre bräuchte das nicht. Ausgeliefert, und nichts
+     ändert sich: Es ändert sich nichts, gewählt ist (0). Tragende Annahme: Nach dem Zug läuft das Ziel zu dem, der
+     seine Feindseligkeit hält; geprüft im ACT-Mitschnitt (A1220).
   - *Vorrang der knappen Endkampf-Heiler* (A590): Auf einen knappen Endkampf-Heiler kommt vor dem Endkampf kein
     Zähnefletschen außer dem nach 1 – auch nicht nach 3, nach der Ankunftsregel oder nach 6. Du trägst dann bis zur
     Untergrenze; dort deckt er dich wieder (Preis: K11, „Zähnefletschen und Campsite nach Bedarf“).

@@ -38993,6 +38993,23 @@ Gegenstandsbonus*.
   einen Begleiterfall unter dem Bonus zeigt, ohne dass die Zeile kam, obwohl die Schadenseinstellung an war.
 - *Prüfgrad:* statisch, Compile, Prüfskripte; Laufzeit nicht beobachtet.
 
+### A1220 · Crucible: Sticky Tongue bleibt ohne Zurückhaltung (19.12.2026)
+
+Auftrag „todo im vollen loop abarbeiten“, Beastmaster-Vorrang; TODO „Crucible: Sticky Tongue zieht das Ziel aus deiner
+Reichweite“. Konzept 21, K9, Mechanik 1 und Regel 6, *Sticky Tongue, nicht zurückgehalten*.
+- *Ergebnis des Loops:* kein Defekt, keine Codeänderung. Die Annahme des TODO-Eintrags (der Zug koste danach Provozieren
+  und die Deckung) verwechselte den Zug mit Zähnefletschen: Der Wirktext 44996 („Draws target to familiar“) verschiebt den
+  Körper, keine Feindseligkeit; nach Mechanik 1 läuft das Ziel zu dem zurück, der sie hält. Die vorgesehene Konstruktion
+  (Regel 6 auch für das Entfesseln) hätte die gesenkte Treffsicherheit, die als Schutz zählt (C4), und 750 Potenz gegen
+  einen Rückweg ohne Treffer getauscht. Mechanik 1 im Konzept sagte „ebenfalls zum Begleiter“ und legte die Gleichsetzung
+  nahe; berichtigt.
+- *Gesucht:* Aktion AFC4 und der Name in allen Mitschnitten vom 09. bis 16.12.2026: kein Sticky Tongue; die Karpfenkröte
+  kämpfte am 13.12. ohne Entfesseln (Ätherschub, Bestien-Eisra, Drohen).
+- *Unbelegt:* ob die 750 Potenz die Feindseligkeit an den Begleiter geben; auch dann wägt Regel 4 das Heranholen.
+- *Vorhersage (von Hand, ACT):* Nach einer Zeile 21/22 mit AFC4 auf einen Gegner, dessen Feindseligkeit du hältst, richtet
+  dieser Gegner seine nächste Aktion gegen dich; widerlegt, wenn er beim Begleiter bleibt und ihn angreift.
+- *Prüfgrad:* statisch (Wirktext, Konzept, Code), Mitschnittsuche; Laufzeit nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

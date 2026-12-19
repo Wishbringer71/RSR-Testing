@@ -294,14 +294,6 @@ Ort: Verzögerung der Reinigung.
 Nächster Schritt: Loop zur Konstruktion im Konzept, dann Code.
 Konzept 18, „Tarnung: Zufallsverzögerungen“.
 
-### Crucible: Sticky Tongue zieht das Ziel aus deiner Reichweite · N
-
-Das Entfesseln der Karpfenkröte zieht sein Ziel zum Begleiter; steht der fern, verlierst du dein Ziel aus der
-Reichweite, und das Heranholen kostet danach Provozieren und die Deckung.
-Ort: Schutz nach Lage des Beastmaster im Crucible (K9, Regel 6) und die Wahl des Entfesselns.
-Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
-Konzept 21, „K9 – Feindseligkeit: wer die Treffer nimmt und wo gekämpft wird“.
-
 ### Crucible: Nachsteuerung der Hornwahl rechnet den Schwächentreffer des Auto-Angriffs heraus · N
 
 Ein Begleiter, der die Schwäche des Gegners mit seinem Auto-Angriff trifft, bekommt in der Nachsteuerung einen Faktor
