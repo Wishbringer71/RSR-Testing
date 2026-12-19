@@ -52,6 +52,7 @@ public partial class CustomRotation
 			// leave it standing for every action of the next update.
 			IBaseAction.SelfProtectionHitsMe = null;
 			EmergencyHealAhead = null;
+			LifeSavingAhead = null;
 			newAction = Invoke(out gcdAction);
 
 			try

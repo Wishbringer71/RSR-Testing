@@ -2275,9 +2275,10 @@ die die eigenen Aktionen sperren“.
   und den Toden; dann je Abweichung Loop. Dazu der Vergleich mit LazyCrucibles Gewicht nach Hornbedarf für Futter und
   Rast (A679). Konzept 21 („Crucible of the Unbroken: Bretter und Kämpfe“, K3, K12).
 
-- **Zielkreis von Hand: fällt das Limit Break des Magiers** (A1203). Im Kampf: Sein Teraflare auf Shinryu (Unreal) fiel
-  nie, weil jede Aktion von RSR den Zielkreis schloss; RSR drückt jetzt nicht, solange der Kreis steht. Auflösung: ein
-  Upload mit einem Limit Break eines Magiers von Hand (Vorhersage in A1203); bricht ein begonnener Wurf ab, ist der
+- **Zielkreis von Hand: fällt das Limit Break des Magiers** (A1203, A1204). Im Kampf: Sein Teraflare auf Shinryu
+  (Unreal) fiel nie, weil jede Aktion von RSR den Zielkreis schloss; RSR drückt jetzt nicht, solange der Kreis steht, und
+  nimmt seinen eingereihten GCD heraus. Auflösung: ein Upload mit einem Limit Break eines Magiers von Hand (Vorhersage in
+  A1204: „… closed after … s: cast of it“); bricht ein begonnener Wurf ab, ist der
   Abbrecher zu klären („cast cancelled by RSR" gegen „[AI] Movement will interrupt cast" oder „[CancelCast]"). Konzept
   03, „Zielkreis von Hand: RSR drückt nicht dazwischen“.
 

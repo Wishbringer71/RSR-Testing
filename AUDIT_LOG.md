@@ -38434,6 +38434,60 @@ vom 19.12.2026 (außerhalb des Repositorys, nur disassembliert).
   prüft es. Ob `CastActionId` im Frame des Klicks schon die platzierte Aktion trägt, ist unbelegt; deshalb zählt die
   Vorhersage „request sent“ mit.
 
+### A1204 · Zielkreis von Hand: Prüfrunde und Überarbeitung (19.12.2026)
+
+Unabhängige Prüfrunde zu Konzept 03, „Zielkreis von Hand: RSR drückt nicht dazwischen“, am Stand 8a873b13c (A1203), mit
+Konzept, Code, Disassemblierung und Quellen ohne meinen Zwischenstand; danach zurück zu Stufe 1 des Loops, weil ein
+Befund hoher Schwere eine Prämisse widerlegte. Register: Runde für Konzept 03 in `review_rounds.json`.
+- *H1 (hoch), am Code des Spiels bestätigt:* Die Prämisse von A1203, nur neue Drücke schlössen den Kreis, war falsch.
+  `ActionManager.Update` (0x1408E9480) führt eine eingereihte Aktion bei 0x1408e9cd6 bis 0x1408e9dd7 über `UseAction`
+  aus, sobald ihre Abklingzeit frei ist, ohne `AreaTargetingActionId` zu prüfen, und setzt danach bei 0x1408e9dea
+  `ActionQueued` auf 0. RSR reiht seinen GCD vor dem Freiwerden ein (Konzept 07, „Hinter dem eingereihten GCD“); drückst
+  du kurz davor, schloss dieser GCD den Kreis trotz Sperre. Behoben: Beim Öffnen nimmt RSR seinen eigenen eingereihten
+  Druck heraus (`ActionQueued` auf aus). Als RSRs gilt nur ein Eintrag, den die Warteschlange seit RSRs Druck
+  ununterbrochen hält (`BaseAction.OwnQueuedPress`, gesetzt in `RecordOwnPress`, wenn die Warteschlange danach diese
+  Aktion hält, gelöscht, sobald sie etwas anderes hält); ein eingereihter Druck von dir bleibt.
+- *M1:* „request sent“ trennte Erfolg nicht von Verlust. Jetzt vier Ausgänge: „no request“, „cast of it“ (Wurffelder,
+  die `UseActionLocation` beim Wirken synchron schreibt, 0x1408e3333 bis 0x1408e3381, vor dem Leeren von +0x90), „used“
+  (Abklingzeit beim Öffnen frei und beim Schließen aktiv, oder eine Ladung weniger) und „other request“. Die Vorhersage
+  zählt für Teraflare nur „cast of it“.
+- *M2:* Die Ausnahme galt nur für die Notfallheilung im GCD-Vorlauf; Benediction außerhalb davon, der Heil-GCD für ein
+  Mitglied der kritischen Klasse, die Unverwundbarkeit gegen einen gemeldeten tödlichen Treffer und das Mittel des
+  Tankbuster-Plans wurden gehalten. Jetzt `CustomRotation.SavesALife`: die Notfallheilung, `LifeSavingAhead` (gesetzt in
+  `InvulnerabilityAgainstReportedDeath` und `PressForTankbuster`, geleert in `TryInvoke`) oder eine freundliche Aktion,
+  die nach ihrem Wirktext heilt oder schützt (`ActionTooltip.CareOf`) und ein Mitglied der kritischen Klasse erreicht.
+  `IsFriendly` allein reichte nicht: Lance Charge, Life Surge und Aetherflow sind freundlich gesetzt.
+- *M3:* Die Sperre ist unbegrenzt. Begründet im Konzept: Gehalten wird nur, was keinen Tod verhindert; einen Kreis nach
+  einer Zeit freizugeben stellte den Fehler wieder her (code.md, „Entscheidung zur Laufzeit“: was nur Schaden kostet,
+  darf bleiben).
+- *M4:* Der Pfad der PvP-Reinigung übersprang das ganze `IsPlayerOccupied` und damit die Sperre. Die Sperre steht jetzt
+  in `CanDoAction` vor allen übrigen (`HoldForManualPlacement`); in PvP geht nur Purify vorbei, und nur unter einer
+  Kontrolle, die es löst. `IsPlayerOccupied` ist bis auf A1036 wieder Upstreams Fassung.
+- *M5:* Die Liste der Bodenaktionen in A1203 und im Konzept nannte Salted Earth (3639) und Doton (2270); beide haben
+  `TargetArea` falsch (xivapi v2, 19.12.2026). Berichtigt; Ley Lines und Retrace haben ein Bodenziel mit Reichweite 0
+  ([Schätzung: ohne Kreis am Spieler]).
+- *L1 bis L4:* Pfade an `CanDoAction` vorbei (`/rsr` für die nächste Aktion, Makros, Auto-Angriff unter einem Status,
+  unter dem nicht gehandelt werden soll, Beutel und Steine der Tiefen Gewölbe, Gegenstände des Beastmasters,
+  `/statusoff`) im Konzept unter „Nicht gehalten, mit Grund“; L2 behoben: Brichst du ab, verwirft
+  `DataCenter.RemoveCommandAction` einen Befehl derselben Aktion aus deinem abgefangenen Druck, mit Spurzeile; L3
+  (Lebensrettung mit Bodenziel) und L4 (Spur nur, solange RSR läuft) als Preis im Konzept.
+- *Dokumentation:* Konzept 03, Abschnitt „Zielkreis von Hand: RSR drückt nicht dazwischen“ neu gefasst, vor dem Code;
+  Anforderungszeile und neue tragende Annahme (Warteschlange ohne Prüfung des Kreises). Release-Text unter „All jobs“
+  nachgezogen. TODO-Eintrag „Zielkreis von Hand: fällt das Limit Break des Magiers“ auf A1204 und die neue Vorhersage.
+  Widerruf C284.
+- *Vorhersage:* In `DefenseTrace.log` nach einem Limit Break eines Magiers von Hand „manual placement of #4246 open: RSR
+  holds its presses“, gefolgt von „manual placement of #4246 closed after … s: cast of it“ (maschinenlesbar
+  `manual-placement-teraflare-cast` in `predictions/2026-12-19.json`, ersetzt `manual-placement-teraflare-requested`);
+  im ACT-Mitschnitt eine Zeile 20 des Spielers mit Aktion 1096. Widerlegt: „… closed after … s: other request“ oder kein
+  Wurfbeginn nach dem Klick.
+- *Eigene Fehler:* In A1203 trug die Sperre auf einer ungeprüften Prämisse (nur neue Drücke schließen den Kreis); die
+  Funktion, die die Warteschlange ausführt, hatte ich nicht disassembliert. Die Liste der Bodenaktionen stellte ich aus
+  dem Gedächtnis auf statt aus dem Aktionsblatt. Die Vorhersage ließ „request sent“ als Erfolg gelten, obwohl er Verlust
+  nicht ausschloss.
+- *Prüfgrad:* statisch (Disassemblierung, Aktionsblatt), Compile (Release, 0 Fehler, Warnung RS005 wie vorher); die
+  Korrekturen nach der Prüfrunde sieht keine weitere Runde (CLAUDE.md, „Prüfgrad“) und sind insoweit ungeprüft; im Spiel
+  nicht beobachtet, die Vorhersage prüft es.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
@@ -38872,3 +38926,4 @@ geben den Stand vom 14.10.2026 wieder.
 | C281 | Konzepte 15, 18, 22, 23 (Stand 148cf8b5d): RSR halte Shake It Off nur bei Damnation, Vengeance oder Bloodwhetting zurück; ein voller HoT senke jede Heilschwelle um 10 Punkte; nur der Piktomant nehme Swiftcast ab Werk für Schaden; der Ersatz in der Masked Carnivale gelte nur für ein Beispiel, gelernt heiße freigeschaltet; die Spur schreibe „sleep renewed“ und jeden Druck eines Schlafs | Widerrufen in A1197: Shake It Off hält auch für den Plan eines Tankbusters und vor einem Raidwide; die Senkung beträgt 10, 5 oder 20 Punkte je Art; auch der Schwarzmagier; Ersatz für den ersten Zauber jedes Füllpunkts, gelernt heißt freigeschaltet und auf Stufe; die Spur schreibt „sleep chosen … renewed“, und einen Druck ohne RSR schreibt sie erst seit A1197 |
 | C282 | Konzept 03 (Stand 4751d0f9a) und A571: Heil-, Abwehr-, Bewegungs- und Rückzugsslots hätten zwei Eingänge; ChurinDRK lese vor `CanUse` das aktuelle Ziel; Ergebnis der Einstellungen je Job sei B; Quelling Wave erreiche Gegner mit Stacheln (Gegenthese 3 widerlegt); ob Magitek Field gemieden wird, beantworteten die Muster nicht; die Spur schreibe je Gegner und Zustand eine Zeile; der Unterschied von `LaysDamageArea` und `LeavesDamageArea` sei unbelegt | Widerrufen in A1198: zwei Eingänge nur die Heilslots; ChurinDRK liest nach `CanUse`; Ergebnis C wie Upstream; Quelling Wave erreichte sie nie (CanUseTo, Unverwundbarkeitsliste), seit A1198 gebaut; Magitek Field wird gemieden; je Gegner eine Zeile; `LaysDamageArea` nimmt die Zusatzwirkung eines Treffers aus |
 | C283 | A628, A629 und Konzept 03, „Von Hand gedrückt“ (Stand 10f221e6c): sein Teraflare auf Shinryu (Unreal) beginne und breche ab; der Abbruch komme von BossMods KI, BossMods Wurfabbruch oder RSRs Spiegel davon | Widerrufen in A1203: Kein Wurf begann; das Spiel schloss den Zielkreis bei jeder Aktion von RSR, bevor geklickt war |
+| C284 | A1203 und Konzept 03, „Zielkreis von Hand“ (Stand 8a873b13c): nur neue Drücke schlössen den Kreis, die Notfallheilung sei die einzige nötige Ausnahme, Salted Earth und Doton seien Bodenaktionen mit Kreis, „request sent“ belege den Wurf | Widerrufen in A1204: Eine eingereihte Aktion schließt den Kreis ebenso; auch andere Lebensretter gehen vorbei; beide Aktionen haben kein Bodenziel; nur „cast of it“ belegt den Wurf |

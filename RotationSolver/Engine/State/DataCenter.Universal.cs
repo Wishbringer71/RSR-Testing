@@ -25,6 +25,29 @@ namespace RotationSolver.Engine.State;
 
 internal static partial class DataCenter
 {
+	/// <summary>
+	/// Drops a command for <paramref name="actionId"/> (its row id or the id it is adjusted to); whether there was one. A
+	/// ground-target circle the player cancels takes with it the command RSR made from the same intercepted press, which
+	/// RSR would otherwise place itself (concept 03, "Zielkreis von Hand: RSR drückt nicht dazwischen", A1204).
+	/// </summary>
+	internal static bool RemoveCommandAction(uint actionId)
+	{
+		lock (_nextActsLock)
+		{
+			for (var i = 0; i < NextActs.Count; i++)
+			{
+				var act = NextActs[i].Act;
+				if (act.ID == actionId || act.AdjustedID == actionId)
+				{
+					NextActs.RemoveAt(i);
+					return true;
+				}
+			}
+
+			return false;
+		}
+	}
+
 	// A779: the length of the last combat and the territory it was fought in, so a rotation can tell whether the pull
 	// before this one here reached a later burst (set by ActionUpdater when combat ends).
 	internal static float LastPullSeconds { get; set; }

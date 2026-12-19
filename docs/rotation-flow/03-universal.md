@@ -3178,52 +3178,98 @@ Werk an) und als Heiler steht nie mehr als ein Mitglied in der kritischen Klasse
 
 ## Zielkreis von Hand: RSR drückt nicht dazwischen
 
-*Was gilt:* Drückst du eine Aktion mit Bodenziel – das Limit Break eines Magiers (Skyshard, Starstorm, Meteor,
-Teraflare, Vermilion Scourge), Sacred Soil, Asylum, Liturgy of the Bell, Earthly Star, Salted Earth, Doton und jede
-andere mit `TargetArea` im Aktionsblatt –, oder setzt du eine Feldmarkierung, zeigt das Spiel einen Zielkreis, bis du
-klickst oder abbrichst. Solange er steht (`ActionManager.AreaTargetingActionId` ungleich 0), drückt RSR nichts, bei
-jedem Job (`ActionUpdater.IsPlayerOccupied`). Vorbei geht nur die Notfallheilfähigkeit für ein Mitglied in der
-kritischen Klasse (`CustomRotation.IsEmergencyHealAhead`, Konzept 07, „Die Notfallheilung zwischen zwei Zaubern“): Sie
-schließt den Kreis, und du setzt ihn erneut. In PvP gilt die Regel nicht, solange du unter einer Kontrolle stehst, die
-RSR reinigt: Dann prüft `CanDoAction` die Belegung gar nicht, und die Reinigung geht vor. Je Kreis schreibt RSR beim
-Öffnen „manual placement of #<Id> open: RSR holds its presses“ und beim Schließen „manual placement of #<Id> closed
-after <s> s: <Folge>“. Die Folge liest RSR am Zähler der gesendeten Anfragen (`LastUsedActionSequence`, den
-`UseActionLocation` bei jeder Anfrage erhöht, auch beim Klick in den Kreis): „no request“ (du hast abgebrochen), „cast
-of it“ (eine Anfrage, und du wirkst die platzierte Aktion) oder „request sent“ (eine Anfrage ohne Wirkzeit der
-platzierten Aktion: die Aktion selbst ohne Wirkzeit oder die Notfallheilung).
+*Was gilt:* Drückst du eine Aktion mit Bodenziel und Reichweite – das Limit Break eines Magiers (Skyshard, Starstorm,
+Meteor, Teraflare, Vermilion Scourge), Sacred Soil, Asylum, Earthly Star, Liturgy of the Bell, Shukuchi, Between the
+Lines, die Bodenzauber des Blaumagiers und jede andere mit `TargetArea` im Aktionsblatt –, oder setzt du eine
+Feldmarkierung, zeigt das Spiel einen Zielkreis, bis du klickst oder abbrichst. Solange er steht
+(`ActionManager.AreaTargetingActionId` ungleich 0), gilt bei jedem Job, in PvE und PvP (`ActionUpdater.CanDoAction`,
+vor allen übrigen Sperren):
+- *RSR drückt nichts* aus Rotation, Befehlen und abgefangenen Drücken – außer einer Aktion, die ein Leben rettet
+  (`CustomRotation.SavesALife`):
+  - die Notfallheilfähigkeit vor dem GCD (Konzept 07, „Die Notfallheilung zwischen zwei Zaubern“);
+  - jede freundliche Aktion, die nach ihrem Wirktext heilt oder schützt (wiederhergestellte LP, Heilung über Zeit,
+    Barriere, weniger erlittener Schaden; `ActionTooltip.CareOf`) und deren Ziel oder Wirkbereich ein Mitglied in der
+    kritischen Klasse erreicht, zu jedem Zeitpunkt des GCD, auch der Heil-GCD für ein Mitglied der kritischen Klasse
+    (Konzept 07, „Der Heil-GCD für ein Mitglied der kritischen Klasse“); ein freundlicher Schadensbuff wie Lance Charge
+    heilt und schützt nicht und wartet;
+  - die Unverwundbarkeit des Tanks gegen einen gemeldeten tödlichen Treffer (Konzept 09, „Ein gemeldeter Treffer, der
+    tötet“) und das Mittel des Tankbuster-Plans (Konzept 09, „Gemessener Tankbuster: das geringste Mittel“);
+  - in PvP die Reinigung (Purify), solange du unter einer Kontrolle stehst, die sie löst.
+  Eine solche Aktion schließt den Kreis, wenn sie kein Bodenziel hat; du setzt ihn erneut.
+- *Eine Aktion, die RSR schon in die Warteschlange des Spiels gegeben hat,* nimmt RSR beim Öffnen des Kreises heraus
+  (`ActionQueued` auf aus), sofern die Warteschlange sie seit RSRs Druck ununterbrochen hält; einen eingereihten Druck
+  von dir lässt es stehen. RSR drückt sie wieder, sobald der Kreis zu ist.
+- *Brichst du ab,* verfällt ein Befehl derselben Aktion, den RSR aus deinem abgefangenen Druck angelegt hat („Also pass
+  your press to the game“), mit der Spurzeile „manual placement of #<Id> cancelled: RSR's command for it dropped“;
+  sonst setzte RSR die Aktion danach selbst, an seinem eigenen Ort.
+- *Spur:* je Kreis beim Öffnen „manual placement of #<Id> open: RSR holds its presses“ (mit „, removed RSR's queued
+  #<Id>“, wenn es eine eingereihte Aktion herausnahm) und beim Schließen „manual placement of #<Id> closed after <s> s:
+  <Folge>“. Die Folge liest RSR am Zähler der gesendeten Anfragen (`LastUsedActionSequence`), den `UseActionLocation`
+  bei jeder Anfrage erhöht, auch beim Klick in den Kreis, und an den Wurffeldern, die es dabei schreibt: „no request“
+  (abgebrochen), „cast of it“ (du wirkst die platzierte Aktion), „used“ (die platzierte Aktion ohne Wirkzeit ging in
+  ihre Abklingzeit) oder „other request“ (eine andere Aktion schloss ihn).
 
 *Warum:* Jede Aktion ohne Bodenziel, die ausgeführt wird, schließt einen offenen Kreis, gleich wer sie auslöst.
 - *Spiel* (ffxiv_dx11.exe vom Stand 2026.11.25, disassembliert; Funktionsnamen aus FFXIVClientStructs `ida/data.yml`,
   a437db3, 19.12.2026): `UseActionLocation` prüft beim Ausführen Bit 1 im Byte 0x3C der Aktionszeile; das ist
   `TargetArea` (Offset 60, Bit 1 in Lumina.Excel 7.5.0). Fehlt es, entfernt sie den Kreis (`RemoveAreaTargetingVfx`) und
-  setzt `AreaTargetingActionId` auf 0; eine Aktion mit Bodenziel lässt ihn stehen. `UseAction` führt jede Aktion über
-  `UseActionLocation` aus. Den Kreis öffnen `UseAction`, `NextActionSequence` (eine eingereihte Aktion), `UsePetAction`
-  und `UseFieldMarkerAction` (`StartAreaTargetingMode`, Aufrufer in der exe).
+  setzt `AreaTargetingActionId` auf 0; eine Aktion mit Bodenziel lässt ihn stehen. Bei einer Aktion mit Wirkzeit schreibt
+  sie vorher `CastActionId` und `CastTimeTotal`. `UseAction` führt jede Aktion über `UseActionLocation` aus. Den Kreis
+  öffnen `UseAction`, die Platzierungsfunktion (in `ida/data.yml` als `NextActionSequence` geführt; sie liest Maus und
+  Bodenpunkt), `UsePetAction` und `UseFieldMarkerAction` (`StartAreaTargetingMode`, Aufrufer in der exe). Die Platzierungsfunktion ruft beim Klick `UseActionLocation` und setzt erst danach
+  `AreaTargetingActionId` auf 0. `ActionManager.Update` führt eine eingereihte Aktion über `UseAction` aus, sobald ihre
+  Abklingzeit frei ist, ohne den Kreis zu prüfen.
 - *RSR* fängt ein Limit Break nicht ab („Von Hand gedrückt“ unter „Limit Break allein“), der Kreis öffnet sich – und
-  RSR drückt weiter. Im Mitschnitt vom 16.12.2026 (Shinryu, Unreal, zwei Siege, du als Beschwörer) folgte im
-  Fenster voller Leiste von 17:08:40 bis 17:09:26 auf jede deiner Aktionen die nächste nach 0,6 bis 2,4 s. In beiden
-  Fenstern voller Leiste (dazu 17:22:03 bis 17:23:14) steht von dir weder Wirkbeginn noch Treffer noch Abbruch eines
-  Limit Breaks und keine Fehlermeldung des Spiels im Chat: Ausgeführt wurde keines. Auch deine 15 Mitschnitte vom
-  25.10. bis 05.11.2026 enthalten kein eigenes Limit Break. Das Bild deiner Meldung vom 06.11.2026 – starten, stoppen,
-  starten, „wie ein Stottern“ – ist dasselbe: Der Kreis erscheint mit dem Druck und verschwindet mit RSRs nächster
-  Aktion.
-- *Aktionen:* Teraflare (Aktion 4246) hat ein Bodenziel, Reichweite 25 y, Radius 15 y, 4,5 s Wirkzeit; alle Limit
-  Breaks der Magier haben ein Bodenziel, die der Tanks, Heiler, Nah- und Fernkämpfer nicht (xivapi v2, Kategorie Limit
-  Break, gelesen 19.12.2026).
+  RSR drückt weiter, dazu reiht es seinen GCD vor dem Freiwerden ein (Konzept 07, „Hinter dem eingereihten GCD“). Im
+  Mitschnitt vom 16.12.2026 (Shinryu, Unreal, zwei Siege, du als Beschwörer) folgte im Fenster voller Leiste von
+  17:08:40 bis 17:09:26 auf jede deiner Aktionen die nächste nach 0,6 bis 2,4 s. In beiden Fenstern voller Leiste (dazu
+  17:22:03 bis 17:23:14) steht von dir weder Wirkbeginn noch Treffer noch Abbruch eines Limit Breaks und keine
+  Fehlermeldung des Spiels im Chat: Ausgeführt wurde keines. Auch deine 15 Mitschnitte vom 25.10. bis 05.11.2026
+  enthalten kein eigenes Limit Break. Das Bild deiner Meldung vom 06.11.2026 – starten, stoppen, starten, „wie ein
+  Stottern“ – ist dasselbe: Der Kreis erscheint mit dem Druck und verschwindet mit RSRs nächster Aktion.
+- *Aktionen* (xivapi v2, gelesen 19.12.2026): Teraflare (Aktion 4246) hat ein Bodenziel, Reichweite 25 y, Radius 15 y,
+  4,5 s Wirkzeit; alle Limit Breaks der Magier haben ein Bodenziel, die der Tanks, Heiler, Nah- und Fernkämpfer nicht.
+  Salted Earth und Doton liegen ohne Kreis an deinen Füßen (kein Bodenziel). Ley Lines und Retrace haben ein Bodenziel
+  mit Reichweite 0; [Schätzung: Das Spiel setzt sie ohne Kreis an deinen Ort].
+
+*Die Grenze der Ausnahme:* Gehalten wird, was nur Schaden, Ressourcen oder eine Heilung ohne Todesgefahr kostet; vorbei
+geht, was RSR selbst als Rettung eines Lebens wählt. Das folgt seiner Spielweise (Sicherheit der Gruppe vor Schaden,
+gewichtet mit der Wahrscheinlichkeit): Die kritische Klasse und der gemeldete tödliche Treffer sind RSRs Maß dafür,
+dass ein Tod nahe ist; eine Platzierung dauert dagegen [Schätzung: um eine Sekunde]. Eine Grenze, die mehr vorbeilässt
+– jede Heilung, jede Abwehr –, schlösse den Kreis eines Heilers bei fast jeder Platzierung im Kampf; eine, die weniger
+vorbeilässt – nur die Notfallheilung vor dem GCD –, hielte eine Benediktion bis zu einem GCD zurück, während ein
+Mitglied fällt.
 
 *Optionen:* (0) belassen – eine Bodenaktion von Hand fällt nur, wenn du vor RSRs nächstem Druck klickst, ein Limit
-Break der Magier praktisch nie; (1) nichts drücken, solange der Kreis steht, gewählt; (2) RSR setzt die gedrückte
-Bodenaktion selbst, auf dein Ziel oder an den Mauszeiger, wie BossModReborns `GTMode` – nimmt dir den Ort, und auf
-Shinryu ist es ein Punkt zwischen Kopf und Flügeln, den kein Ziel trägt; (3) eine feste Pause nach deinem Druck – eine
-Zahl ohne Bezug: zu kurz verliert den Kreis, zu lang verschenkt GCDs; (4) nur für Limit Breaks – ließe Sacred Soil,
-Asylum und Earthly Star von Hand im selben Fehler, gegen „Universell zuerst“.
+Break der Magier praktisch nie; (1) nichts drücken, solange der Kreis steht, eingereihte Aktion heraus, Lebensretter
+vorbei, gewählt; (2) RSR setzt die gedrückte Bodenaktion selbst, auf dein Ziel oder an den Mauszeiger, wie
+BossModReborns `GTMode` – nimmt dir den Ort, und auf Shinryu ist es ein Punkt zwischen Kopf und Flügeln, den kein Ziel
+trägt; (3) eine feste Pause nach deinem Druck – eine Zahl ohne Bezug: zu kurz verliert den Kreis, zu lang verschenkt
+GCDs; (4) nur für Limit Breaks – ließe Sacred Soil, Asylum und Earthly Star von Hand im selben Fehler, gegen
+„Universell zuerst“; (5) ohne die eingereihte Aktion herauszunehmen – der GCD, den RSR vor dem Freiwerden einreiht,
+schlösse den Kreis bei jedem Druck kurz vor dem freien GCD; (6) nur die Notfallheilung vor dem GCD vorbeilassen – siehe
+„Die Grenze der Ausnahme“.
 *Bilanz von (1) im Kampf:* Stärke – jede Bodenaktion von Hand fällt, wo du klickst. Schwäche – solange der Kreis steht,
-fallen weder GCD noch Fähigkeit; [Schätzung: eine Platzierung dauert um eine Sekunde, also einen halben GCD]. Chance –
-die Spurzeilen zeigen je Kreis Dauer und Folge. Bedrohung – ein vergessener Kreis hält RSR an, bis du ihn schließt; nur
-die Notfallheilung geht vorbei. Es überwiegt (1): Den Kreis öffnest du selbst, du siehst ihn und schließt ihn mit einem
-Klick oder Escape; ohne die Regel verlierst du die Aktion fast jedes Mal.
-*Keine Selbstnachsteuerung, mit Grund:* Der Kreis ist deine Eingabe, sichtbar und mit einer Taste beendet. Schlösse RSR
-ihn nach einer gemessenen Zeit, stellte das den Fehler wieder her, den die Regel behebt.
+fällt keine Aktion außer einer Lebensrettung. Chance – die Spurzeilen zeigen je Kreis Dauer und Folge. Bedrohung – ein
+vergessener Kreis hält RSR an, bis du ihn schließt, nur Lebensretter gehen vorbei; das Herausnehmen schreibt ein Feld
+des Spiels, das sonst nur das Spiel selbst nach dem Ausführen leert (`ActionManager.Update`). Es überwiegt (1): Den
+Kreis öffnest du selbst, du siehst ihn und schließt ihn mit einem Klick oder Escape; ohne die Regel verlierst du die
+Aktion fast jedes Mal.
+*Selbstnachsteuerung:* Gehalten wird nur, was keinen Tod verhindert; trifft die Annahme nicht zu, dass du gleich klickst,
+kostet das Schaden und Heilung ohne Todesgefahr, solange der Kreis steht, und das darf bleiben (`code.md`,
+„Entscheidung zur Laufzeit“). Einen Kreis nach einer Zeit zu schließen stellte den Fehler wieder her, den die Regel
+behebt.
+
+*Nicht gehalten, mit Grund:* Was nicht über `CanDoAction` geht, hält die Regel nicht: der Befehl `/rsr` für die nächste
+Aktion von Hand und deine eigenen Makros (deine Eingabe), das Ausschalten des Auto-Angriffs unter einem Status, unter
+dem nicht gehandelt werden soll, die Beutel und Steine der Tiefen Gewölbe, Gegenstände des Beastmasters und
+`/statusoff`. Ob diese Anfragen den Kreis schließen, ist unbelegt: Die Prüfung im Spiel gilt nur für Zeilen des
+Aktionsblatts.
+
+*Preis:* Ist die Lebensrettung selbst eine Bodenaktion (Asylum, Earthly Star, Liturgy of the Bell), lässt sie den Kreis
+stehen; ist es dieselbe Aktion, die du platzierst, liegt sie danach in der Abklingzeit, und dein Klick wird abgelehnt.
+Die Spur sieht nur Frames, in denen RSR eingeschaltet ist und lebt: Schaltest du RSR bei offenem Kreis aus, erscheint
+das Schließen erst beim nächsten Lauf, mit falscher Dauer.
 
 *Gegenthese 1 – kein Defekt, du hast nicht gedrückt:* Nicht messbar. Den Befund trägt es nicht: Unabhängig von deinem
 Druck schließt jede Aktion von RSR einen offenen Kreis, und RSR drückte im Abstand von höchstens 2,4 s.
@@ -3231,8 +3277,7 @@ Druck schließt jede Aktion von RSR einen offenen Kreis, und RSR drückte im Abs
 ein Begleiterbefehl oder eine Feldmarkierung mit Bodenziel. RSR drückt Bodenaktionen mit ihrem Ort über
 `UseActionLocation`, das keinen Kreis öffnet, und seine übrigen Drücke haben kein Bodenziel. Einen Kreis öffnet also
 dein Druck, dein Makro oder ein anderes Plugin. Fängt RSR deinen Druck einer Bodenaktion ab und reicht ihn ans Spiel
-weiter („Also pass your press to the game“), wartet sein Befehl, bis du klickst; danach liegt die Aktion in der
-Abklingzeit, und der Befehl verfällt.
+weiter, wartet sein Befehl, bis du klickst; danach liegt die Aktion in der Abklingzeit, und der Befehl verfällt.
 *Gegenthese 3 (ausgeliefert, und nichts ändert sich):* (a) BossModReborn mit `UseManualQueue2` und `GTMode` „AtTarget“
 oder „AtCursor“ nimmt deinen Druck in seine Warteschlange, statt den Kreis zu öffnen, und überspringt ein Limit Break,
 dessen Wirkzeit über seiner Wurfzeitgrenze liegt (`ActionQueue`: Wirkzeit über `Hints.MaxCastTime`); die Spur vom
@@ -3241,11 +3286,13 @@ deine Einstellung ist nicht hochgeladen, unbelegt. (b) Ein anderes Plugin drück
 Autorotation. (c) Der Wurf beginnt und bricht ab (die Wege unter „Von Hand gedrückt“). (a) und (b) prüft die Recherche
 der Plugins (TODO, „Plugins, die einen Limit Break verhindern können“).
 
-*Kosten:* je Frame ein Feldzugriff in `IsPlayerOccupied`; die Spurzeilen nur beim Öffnen und Schließen.
+*Kosten:* je Frame ein Feldzugriff in `CanDoAction`; bei offenem Kreis zusätzlich die Prüfung der Lebensrettung für die
+nächste Aktion (die Mitglieder der kritischen Klasse); die Spurzeilen nur beim Öffnen und Schließen.
 
-*Im Kampf:* Shinryu (Unreal), Flügelphase, Beschwörer mit voller Leiste: Du drückst Teraflare, der Kreis erscheint, RSR
-wirkt nichts, bis du auf Shinryus Mitte klickst; dann wirkst du 4,5 s Teraflare und triffst Kopf und beide Flügel. Ein
-Gelehrter drückt Sacred Soil von Hand; bis er klickt, wartet sein nächstes Broil, statt den Kreis zu löschen.
+*Im Kampf:* Shinryu (Unreal), Flügelphase, Beschwörer mit voller Leiste: Du drückst Teraflare 0,4 s vor dem freien GCD,
+Ruin III liegt schon in der Warteschlange; RSR nimmt es heraus und wirkt nichts, bis du auf Shinryus Mitte klickst;
+dann wirkst du 4,5 s Teraflare und triffst Kopf und beide Flügel. Ein Weißmagier zielt mit Liturgy of the Bell, der
+Tank fällt in die kritische Klasse: Benediction geht sofort, der Kreis schließt sich, und er setzt ihn neu.
 
 ## Hilfsfenster
 
@@ -3446,7 +3493,7 @@ Zeile schreibt. Welche Zeilen eine Regel schreibt, steht in ihrem Konzept (die A
     Messung). *Offen, mit Preis* (TODO, „Webregel: festes Fenster von 0,5 s vor der ersten Messung“): 0,5 s liegt unter
     der üblichen Sperre von 0,6 s; eine Fähigkeit, die vor der ersten gemessenen Sofortaktion des Gebiets mit 0,5 bis 0,6 s
     GCD-Rest beginnt, verschiebt den GCD um bis zu 0,1 s plus Rest, höchstens einmal je Gebiet – bei Nahkämpfern kaum, weil
-    ihr erster GCD schon misst, bei Magiern die erste Fähigkeit nach einem gewirkten Opener. Konstruktion ohne festen    Wert: das Fenster des vorigen Gebiets bis zur ersten Messung im neuen.
+    ihr erster GCD schon misst, bei Magiern die erste Fähigkeit nach einem gewirkten Opener. Konstruktion ohne festen Wert: das Fenster des vorigen Gebiets bis zur ersten Messung im neuen.
   - *Ausnahmen:* Die Notfallheilung zwischen zwei Zaubern (`IsEmergencyHealAhead`; Konzept 07, „Die Notfallheilung
     zwischen zwei Zaubern“) beginnt auch im Fenster: Ein Mitglied, das sonst stirbt, ist den verschobenen GCD wert. Die
     Mudras des Ninja nimmt nur die Prüfung beim Senden aus (`DoAction`, Upstream 92f109d3d); die Prüfung vor jedem
@@ -3847,7 +3894,7 @@ GCD-Tabelle der Spur macht ihn messbar.
 | Sicherheit der Gruppe vor Schaden (CLAUDE.md, „Spielweise“); ohne andere Spieler nimmt RSR Menschen nichts weg | Ein Limit Break nur ohne anderen Spieler, nur bei voller Leiste, nie mit einem angekündigten Treffer im Fenster, dem man ausweichen muss | „Limit Break allein“ | A628, A630 | `DefenseTrace.log`, je Einsatz eine Zeile mit Rolle, Grund, Stufe und Fenster; je gemessener Sperre und Dauer eine |
 | Seine Vorgaben vom 13.11.2026: volle Funktion der Werkzeuge, keine festen Werte, besser als sie | Keine Zahl zum Eintragen; kein GCD später als ohne Weben; Schnitt aus der gemessenen Verbindung | „Weben, Animationssperre und Latenz“ | A753, A820, A871, A873 | `DefenseTrace.log`, eine Zeile je Kampf; „request without an answer“ |
 | Feststellen statt annehmen (sein Auftrag, 17.11.2026) | Tempo, Essen und GCD-Zeiten stehen je Kampf in der Spur, ein Ende des Essens im Kampf ebenso | „Die eigene Geschwindigkeit: Ausrüstung, Materia, Essen“ | A865, A872, A877 | „combat started“, „food ended in combat“, „food eaten in combat“ |
-| Seine Meldung vom 06.11.2026 und sein Auftrag vom 16.12.2026: das Limit Break, das du von Hand drückst, muss fallen | Solange dein Zielkreis steht, drückt RSR nichts außer der Notfallheilung | „Zielkreis von Hand: RSR drückt nicht dazwischen“ | A1203 | „manual placement of #… closed after … s: …“; *Vorhersage* in A1203 |
+| Seine Meldung vom 06.11.2026 und sein Auftrag vom 16.12.2026: das Limit Break, das du von Hand drückst, muss fallen | Solange dein Zielkreis steht, drückt RSR nichts außer einer Lebensrettung, und seine eingereihte Aktion schließt ihn nicht | „Zielkreis von Hand: RSR drückt nicht dazwischen“ | A1203, A1204 | „manual placement of #… closed after … s: cast of it“; *Vorhersage* in A1204 |
 | keine eigene; ein Kampf, dessen Zug RSR nicht sah | Kein Opener und kein Trank „zum Zug“ in einem Kampf, der beim Laden schon lief | „Ein Kampf, der vor dem Laden begann“ | A1033 | „combat joined at plugin load“; *Vorhersage* im Abschnitt |
 
 **Tragende Annahmen**
@@ -3859,6 +3906,9 @@ GCD-Tabelle der Spur macht ihn messbar.
 - Jede ausgeführte Aktion ohne Bodenziel schließt den Zielkreis, eine mit Bodenziel nicht; der Stand der exe vom
   2026.11.25 gilt, bis ein Spielpatch `UseActionLocation` ändert. Prüft: die Spurzeile „manual placement … closed“ und
   im Mitschnitt der Wirkbeginn der platzierten Aktion.
+- `ActionManager.Update` führt eine eingereihte Aktion aus, ohne den Kreis zu prüfen, und leert danach selbst
+  `ActionQueued`; eine Warteschlange, die RSR beim Öffnen leert, führt deshalb nichts aus. Prüft: die Spurzeile „…
+  open: RSR holds its presses, removed RSR's queued #…“, gefolgt von „… closed after … s: cast of it“.
 - Der Server hält zu frühe Anfragen zurück, statt sie abzulehnen. Prüft: Messung vom 15.11.2026 (0 Anfragen ohne
   Antwort) und die Zeile „request without an answer“ in jedem weiteren Kampf.
 - Der Kampfstatus beim Laden zeigt einen laufenden Kampf, oder er endet vor dem ersten Zug (Vanaspati: 3 s beim

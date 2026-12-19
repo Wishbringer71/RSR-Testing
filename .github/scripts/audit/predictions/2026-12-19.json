@@ -7,10 +7,10 @@
   "match": "held - the (dash to .+ ends in a danger zone \\([0-9.,]+ y\\)|placed object lies in a danger zone|chosen spot lies in a danger zone)$"
  },
  {
-  "id": "manual-placement-teraflare-requested",
-  "archive": "A1203",
+  "id": "manual-placement-teraflare-cast",
+  "archive": "A1204",
   "kind": "present",
   "situation": "manual placement of #4246 open: RSR holds its presses",
-  "match": "manual placement of #4246 closed after [0-9.,]+ s: (cast of it|request sent)$"
+  "match": "manual placement of #4246 closed after [0-9.,]+ s: cast of it$"
  }
 ]

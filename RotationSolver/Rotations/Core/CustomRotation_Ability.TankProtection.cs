@@ -84,6 +84,7 @@ public partial class CustomRotation
 		}
 
 		DefenseTrace.Decision($"reported damage {reported} reaches your {player.CurrentHp} HP and {barrier} barrier before it lands", act);
+		LifeSavingAhead = act;
 		return true;
 	}
 

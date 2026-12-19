@@ -17,6 +17,36 @@ public partial class CustomRotation
 		=> action != null && ReferenceEquals(action, EmergencyHealAhead);
 
 	/// <summary>
+	/// The tank's invulnerability against a reported death or the means of the tankbuster plan chosen in this update, or
+	/// null; cleared in <see cref="TryInvoke"/>. Besides the heals in <see cref="SavesALife"/>, the only actions that go
+	/// past a ground-target circle the player is placing.
+	/// </summary>
+	internal static IAction? LifeSavingAhead { get; private set; }
+
+	/// <summary>
+	/// Concept 03, "Zielkreis von Hand: RSR drückt nicht dazwischen" (A1204): whether <paramref name="action"/> saves a life
+	/// and so goes past a circle the player is placing - the emergency heal ability, the invulnerability or tankbuster means
+	/// in <see cref="LifeSavingAhead"/>, or a friendly action that heals or protects by its effect text and reaches a member
+	/// in the critical class. Everything else costs only damage, resources or a heal without a death near.
+	/// </summary>
+	internal static bool SavesALife(IAction? action)
+	{
+		if (action == null)
+		{
+			return false;
+		}
+
+		if (ReferenceEquals(action, EmergencyHealAhead) || ReferenceEquals(action, LifeSavingAhead))
+		{
+			return true;
+		}
+
+		return action is IBaseAction care && care.Setting.IsFriendly
+			&& ActionTooltip.CareOf(care.AdjustedID) != ActionTooltip.CareKind.None
+			&& CollectCriticalMembers() > 0 && ReachedCriticalMember(care) != null;
+	}
+
+	/// <summary>
 	/// A heal ability ahead of a due GCD for a party member in the critical class (concept 07, "Die Notfallheilung
 	/// zwischen zwei Zaubern"). After a hard cast the time left to the GCD is its recast less its cast, at most half a
 	/// second for every 2.0-s heal at any spell speed, and the locks in Ability and DoAction keep that half second free:

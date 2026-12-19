@@ -336,6 +336,11 @@ internal static partial class ActionUpdater
 		}
 
 		var isPvPPurifyNeeded = DataCenter.IsPvP && StatusHelper.PlayerHasStatus(false, StatusHelper.PurifyPvPStatuses);
+		if (HoldForManualPlacement(isPvPPurifyNeeded))
+		{
+			return false;
+		}
+
 		if (!isPvPPurifyNeeded && IsPlayerOccupied())
 		{
 			return false;
@@ -411,14 +416,8 @@ internal static partial class ActionUpdater
 			return true;
 		}
 
-		// The emergency heal ability goes past a GCD the game has queued (concept 07, "Hinter dem eingereihten GCD", A1036)
-		// and past a ground-target circle the player is placing (concept 03, "Zielkreis von Hand", A1203).
+		// The emergency heal ability goes past a GCD the game has queued (concept 07, "Hinter dem eingereihten GCD", A1036).
 		var am = ActionManager.Instance();
-		if (ManualPlacementOpen(am) && !CustomRotation.IsEmergencyHealAhead(NextAction))
-		{
-			return true;
-		}
-
 		if (am != null
 			&& am->ActionQueued
 			&& NextAction != null
