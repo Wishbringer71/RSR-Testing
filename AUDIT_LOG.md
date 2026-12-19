@@ -38634,6 +38634,41 @@ Sein Prüfauftrag vom 19.12.2026, mit „danach“: „glockenspiel prüfen, ob 
 - *Vorhersage:* `predictions/2026-12-19.json`, `bell-follow-up-not-chosen`: Sobald die Spur „used … #25862“ zeigt, steht
   keine Zeile „used … #28509, chosen as #25862“. Widerlegt, wenn sie steht.
 
+### A1208 · Stopp unter Status, unter denen nicht gehandelt werden soll: zu früh? (19.12.2026)
+
+Seine Frage vom 19.12.2026, mit „danach“: „wenn man alles stoppen muss. macht das rsr nicht viel zu früh? was ist der
+beste kompromiss zwischen sicherheit und handlungsfähigkeit?“ Eingeordnet als Frage: beantwortet, Defekte ins TODO, kein
+Code (REGEL „Input“). Konzept 03, „Status, unter denen nicht gehandelt werden soll“.
+- *Material:* Code von `RSCommands_Actions.DoAction`, `CancelCastUpdater`, `AutoAttackUpdater`,
+  `NoCastingStatusHelper`, `ActionPenaltyWatch`, `BossModUpdater`; BossModReborn e5bdd0b vom 18.12.2026 (`StayMove`,
+  `AIHints.ImminentSpecialMode`, `ActionManagerEx`, `IPCProvider.Hints`, 40 Stellen mit `Requirement.Stay` in Modulen);
+  xivapi v2, Status 1072, 1384, 2657, 3793, 3802, 4144, 4976, 5191, 5546 (gelesen 19.12.2026); alle 16 ACT-Mitschnitte
+  seiner Uploads vom 01. bis 16.12.2026.
+- *Umfang:* jedes Fenster eines Status der eingebauten Liste auf ihm in allen 16 Mitschnitten (Vorstoß- und
+  Rückstoßzellen, Gelenkte Sprengzellen, Pyretisch, Bewegungssensor, Außer Gefecht), je Fenster eigene Aktionen,
+  Zauberbeginne (Zeile 20) und Abbrüche (Zeile 23) ab 3 s vor dem Erhalt bis zum Verlust.
+- *Befund:* Drei Wege halten an. (1) Status der Liste, die jede Aktion bestrafen (Pyretic, Causality): über die ganze
+  Dauer, richtig – jede Aktion kostet Leben; im Mitschnitt (Pyretisch, 3,0 s) handelte er 0,1 s nach dem Ende wieder.
+  (2) Status der Liste mit Wirkung beim Ablauf: feste 3 s ohne Wirkzeit der Aktion. Wiederbeleben (7,6 s) begann 3,8 s
+  vor dem Ende von Vorstoßzellen und wurde abgebrochen; Glare III (1,4 s) wurde 3,1 und 2,9 s vor dem Ende von
+  Rückstoßzellen abgebrochen, obwohl er 1,5 bis 1,7 s vor dem Ablauf fertig gewesen wäre. Die Statusdauer im Mitschnitt
+  ist genau die angegebene. (3) BossModReborns Sondermodus Pyretic: RSR liest nur den Typ und hält Druck und
+  Auto-Angriffe vom Erhalt des Status bis zu seinem Ablauf an; BossModReborn selbst hält eine Aktion erst ab 1,0 s plus
+  ihrer Verzögerung vor dem Zeitpunkt. Im Clyteum (Bewegungssensor, 3,4 s) handelte er im ganzen Fenster nicht und
+  0,8 bis 2,6 s danach wieder; dort brach RSR in fünf Läufen je einen Glare III 0,6 bis 1,0 s vor dem Erhalt ab; welcher Weg
+  abbrach, ist unbelegt (das Modul setzt dort auch einen Halt ab sofort für Spieler in einem Rechteck vor dem Boss). Auto-Angriffe ruhen unter jedem Status der Liste über die
+  ganze Dauer (Gelenkte Sprengzellen 32 s). Acceleration Bomb trifft ihn in keinem Mitschnitt.
+- *Antwort:* Ja, in den Fällen (2) und (3). Bester Ausgleich: eine Frist je Aktion statt eines festen Fensters – eine
+  Aktion beginnt nur, wenn sie samt Wirkzeit und gemessener Laufzeit bis zum Server vor dem Zeitpunkt ausgeführt ist,
+  ein laufender Zauber wird nur abgebrochen, wenn er nicht mehr fertig wird, und ab dem Zeitpunkt hält RSR bis zum Ende;
+  die Bauart steht in `ActionPenaltyWatch.WouldMeetLanding` schon für die Landung. Für Fall (b) (Blickrichtung) zählt
+  zusätzlich die Zeit des Spielers zum Ausrichten; dort halten nur Aktionen, die die Figur drehen [Schätzung: Aktionen
+  ohne Ziel oder auf sich selbst drehen nicht].
+- *TODO:* neu „BossModReborns „Stop everything!“: RSR hält über die ganze Dauer des Status an“; der Befund zu (2) steht
+  im Eintrag „No-casting debuffs: nur gelistete Status, Wirkung beim Ablauf, 3 s und Auto-Angriffe“. Der Eintrag zur
+  Frage ist entfernt.
+- *Prüfgrad:* statisch (Code beider Werkzeuge), Mitschnitt; kein Code geändert.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

@@ -29,7 +29,8 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 Laufende Aufträge und ihre Reihenfolge (16. und 19.12.2026). Seine Vorgaben: jede Aufgabe getrennt, keine
 zusammengelegt (16.12.2026: „vermische das nicht ungefragt“), und „bei reihenfolge der aufgaben: das was am sinnvollsten
 ist“ (19.12.2026). Folge nach der Wirkung im Kampf: seine Frage zum Stopp unter Status, unter denen nicht gehandelt
-werden soll; ohne Wirkung im Kampf zuletzt seine Frage zu Zitaten im Code und D3 und die Trennung von Regeln und Kommentierung.
+werden soll (beantwortet; Defekte unter „BossModReborns „Stop everything!““ und „No-casting debuffs“); ohne Wirkung im
+Kampf zuletzt seine Frage zu Zitaten im Code und D3 und die Trennung von Regeln und Kommentierung.
 
 ## Defekte
 
@@ -608,14 +609,14 @@ nur die Einordnung (seine Vorgabe oder meine Ableitung), der Grund in einem Halb
 REGEL in seinen Einstellungen steht; Quelle, Fassung, Datum, Archivnummern, wörtliche Zitate und Fallgeschichten ändern
 keine.
 
-### Stopp unter Status, unter denen nicht gehandelt werden soll: zu früh?
+### BossModReborns „Stop everything!“: RSR hält über die ganze Dauer des Status an · N
 
-Seine Frage vom 19.12.2026, mit „danach“: „wenn man alles stoppen muss. macht das rsr nicht viel zu früh? was ist der
-beste kompromiss zwischen sicherheit und handlungsfähigkeit?“ Meine Lesart: der Halt vor und unter einem Status, der
-bei jeder Aktion schadet (Pyretic, Acceleration Bomb); unbelegt, mit welchem Vorlauf RSR dafür anhält. Im Kampf: Hält
-RSR zu früh an, fehlt Schaden oder Heilung; zu spät, löst eine Aktion den Status aus. Nächster Schritt: jeden Weg, der
-dafür anhält, am Code erheben, die Frage mit Spielszenen beantworten; ein Defekt daraus kommt hierher.
-Konzept 03, „Status, unter denen nicht gehandelt werden soll“.
+Meldet BossModReborn den Sondermodus Pyretic (Komponente `StayMove`, etwa Acceleration Bomb in Vanguard, Authority's
+Hold bei der Ewigen Königin, Motion Tracker im Clyteum), drückt RSR nichts und schaltet die Auto-Angriffe ab, vom Erhalt
+des Status bis zu seinem Ablauf, statt erst, wenn eine Aktion nicht mehr vor dem Ablauf fertig wird; Schaden und Heilung
+fehlen über die ganze Dauer. Ort: `RSCommands_Actions.DoAction`, `AutoAttackUpdater.PlayerHasNoCastingStatus` (Prüfung
+nur des Typs). Nächster Schritt: Loop zur Sperre nach dem Zeitpunkt des Modus (wie `ActionPenaltyWatch.WouldMeetLanding`)
+und zum Halt ab dem Zeitpunkt, mit Nullvariante. Konzept 03, „Status, unter denen nicht gehandelt werden soll“.
 
 ### Beschwörer: Searing Flash außerhalb der Demi erst nach Searing Light · N
 
@@ -765,6 +766,8 @@ Beastmaster, W5.
 Unter der nicht gelisteten Pyretic-Zeile (und unter Causality bei einer Liste von vor Upstream 42cb3a7dd) drückt RSR
 weiter, und jede Aktion kostet Leben; unter Extreme Caution gibt die Sperre den Druck mit dem Ende des Status frei, ab
 dem laut Wirktext gestraft wird; die 3 s und das Ruhen der Auto-Angriffe über die ganze Dauer sind nicht hergeleitet.
+Die 3 s gelten ohne die Wirkzeit der Aktion: Ein Zauber, der nicht mehr fertig wird, beginnt und wird abgebrochen, einer,
+der fertig würde, wird abgebrochen – je Fall ein GCD (gemessen an Wiederbeleben und Glare III, Dezember 2026).
 Nächster Schritt: Loop zur Erkennung der ersten Art an jedem getragenen Status, zur Sperre nach dem Ende und zu den
 Upstream-Werten. Konzept 03, „Status, unter denen nicht gehandelt werden soll“.
 

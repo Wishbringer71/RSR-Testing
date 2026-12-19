@@ -442,8 +442,16 @@ zwei Arten, und RSR behandelt sie getrennt (A338):
   „Blickrichtung halten vor einem Zwangsmarsch“ anders (TODO,
   „Blickrichtung beim Ablauf: No-Casting-Fall (b) und Zwangsmarsch-Halten abgleichen“); (c) Buyer's Remorse (4342): Der
   Wirktext nennt keine Wirkung, sie ist unbelegt.
-- Auto-Angriffe ruhen, solange irgendein gelisteter Status liegt. Daneben sperren eigene Wege den Druck für die ganze
-  Dauer: Motion Tracker und BossModReborns Sondermodus Pyretic.
+- Auto-Angriffe ruhen, solange irgendein gelisteter Status liegt. Daneben sperren eigene Wege Druck und Auto-Angriffe
+  für die ganze Dauer: Motion Tracker und BossModReborns Sondermodus Pyretic (`RSCommands_Actions.DoAction`,
+  `AutoAttackUpdater`). Den Sondermodus liest RSR dort ohne seinen Zeitpunkt: Er sperrt, sobald BossModReborn ihn meldet.
+  BossModReborns Komponente `StayMove` („Stop everything!“) meldet ihn in vielen Modulen ab dem Erhalt des Status, mit
+  dessen Ablauf als Zeitpunkt – Acceleration Bomb in Vanguard und im Gewölbe Oneiron, Authority's Hold bei der Ewigen
+  Königin, Motion Tracker im Clyteum (Quelltext e5bdd0b vom 18.12.2026). BossModReborn selbst hält eine Aktion erst,
+  wenn sie nicht bis 1,0 s vor diesem Zeitpunkt ausgeführt ist (`PyreticThreshold`, dazu die Verzögerung der Aktion,
+  `ActionManagerEx`). `ActionPenaltyWatch` liest den Zeitpunkt („Vor der Landung“); die Sperre über den Typ allein hält
+  RSR dagegen über die ganze Dauer des Status an (TODO, „BossModReborns „Stop everything!“: RSR hält über die ganze
+  Dauer des Status an“).
 
 Im Kampf: Unter einem gelisteten Status der ersten Art steht RSR, wie der Text der Liste sagt und wie die Mechanik es
 verlangt, auch ohne BossModReborn-Modul. Ein Heiler heilt in dieser Zeit nicht; jede Heilung kostete ihn selbst Leben.
@@ -460,8 +468,16 @@ Fassungen ohne Restzeit (A338).
   zweite Art, die kein Text von den übrigen Status trennt.
 - Unter Extreme Caution gibt die Sperre den Druck mit dem Ende des Status frei, laut Wirktext der Augenblick, ab dem
   jede Aktion bestraft wird. Ob das Spiel so straft, ist unbelegt; Messweg ist ein Mitschnitt mit dem Status.
-- Die 3 s sind Upstreams feste Zahl, nicht hergeleitet; ob sie für die Fälle (a) und (b) reichen oder zu viel sind, ist
-  ungeprüft.
+- Die 3 s sind Upstreams feste Zahl, nicht hergeleitet, und gelten für jede Aktion gleich, ohne ihre Wirkzeit. Gemessen
+  in allen 16 ACT-Mitschnitten seiner Uploads vom 01. bis 16.12.2026 (jedes Fenster eines gelisteten Status auf ihm): Ein
+  Zauber, der vor der Grenze beginnt und nicht vor dem Ablauf endet, startet und wird an der Grenze abgebrochen
+  (Wiederbeleben, 7,6 s, 3,8 s vor dem Ende von Vorstoßzellen, 06.12.2026); ein Zauber, der vor dem Ablauf fertig wäre,
+  wird abgebrochen (Glare III, 1,4 s, 3,1 und 2,9 s vor dem Ende von Rückstoßzellen, 02. und 06.12.2026 – fertig 1,5 bis
+  1,7 s vor dem Ablauf). Je Fall geht ein GCD verloren. Die Statusdauer im Mitschnitt ist genau die angegebene
+  (Vorstoß- und Rückstoßzellen 7,0 s, Gelenkte Sprengzellen 32,0 s, Pyretisch 3,0 s): Der Ablauf ist auf den Vorlauf
+  eines Drucks genau bekannt. Für Fall (b) ist die Blickrichtung beim Ablauf der Grund, nicht die Aktion selbst: Eine
+  Aktion auf ein anderes Ziel dreht die Figur, und der Spieler braucht danach Zeit, sich wieder auszurichten; wie viel,
+  ist unbelegt.
 - Das Ruhen der Auto-Angriffe über die ganze Dauer ist Upstreams Bauart ohne Grund im Konzept. Preis: Unter einer
   Acceleration Bomb von 15 s und mehr fehlen einem Nahkämpfer die Auto-Angriffe der ganzen Dauer, obwohl nur der Ablauf
   zählt.
