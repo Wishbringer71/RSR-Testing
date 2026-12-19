@@ -39140,6 +39140,36 @@ Schwächentreffer des Auto-Angriffs heraus“. Konzept 21, „K16 – Hornwahl l
 - *Prüfgrad:* statisch (Code), Modell, Compile, Prüfskripte; Laufzeit nicht beobachtet. Keine Vorhersage: Die Antwort
   liegt in der Rechnung (Zähler und Nenner zählen dieselben Quellen), und keine Spurzeile trägt den Faktor.
 
+### A1226 · Crucible: Heilung am Ende gegen einen erhaltenen Gegenstandsbonus (19.12.2026)
+
+Auftrag „todo im vollen loop abarbeiten“, Beastmaster-Vorrang; TODO „Crucible: Heilung am Ende gegen einen erhaltenen
+Gegenstandsbonus nach der gelernten Steigung“. Konzept 21, K15, *Am Ende des Endkampfs*, „Gegen einen erhaltenen
+Gegenstandsbonus“.
+- *Messung (alle DefenseTrace-Dateien im Notizordner, Umfang: jede Zeile „it brings you from … to full“, 6 Heilungen in 5
+  Endkämpfen von Brett 3, 05.12. 19:38, 06.12. 11:57, 13.12. 17:13, 17:30, 17:47):* drei Läufe kamen an (Platz beim
+  Kampfende leer, am 13.12. 17:47 „Unversehrter Bändiger“, 7.062 LP), zwei zu spät (17:13: 3,6 s vorhergesagt, Kampf
+  endete 0,05 s nach dem Trank, Trank noch im Fach, Abrechnung 3.718 LP; 17:30: 3,6 s, 0,07 s, 4.873 LP). Die
+  vorhergesagte Restzeit lag in vier der fünf Läufe 2,6 bis 3,6 s über der wirklichen → neuer TODO-Defekt „Crucible:
+  Restzeit am Ende des Endkampfs überschätzt“.
+- *Ursache am Code:* `SpareHeal` wurde unter `KeepsNoItemBonus` gar nicht gerufen und gab im Endfenster unter jedem
+  Gegenstandsbonus -1 zurück (A712).
+- *Umsetzung:* `SpareHeal` läuft im Endkampf auch unter dem Bonus; im Endfenster (`FinalFightEndsWithin`) geht die
+  Heilung unter einem Bonus, wenn `EndHealOutweighsBonus` (Ankunftsquote × (Steigung × geheilte LP + Punkte von
+  „Unversehrter Bändiger“ bei 100 %)) die Gegenstandsboni übersteigt; sonst wie bisher (außerhalb des Fensters unter dem
+  Bonus nichts, im letzten GCD nichts). Messung: `_crucibleItemUsed.EndHeal` markiert eine Heilung im Endfenster,
+  `NoteEndHeal` zählt sie als angekommen, wenn ihr Platz vor dem Kampfende wechselt; `EndHealArrival` =
+  angekommen / (gegangen + 1), seit dem Laden. `Holds` wird `HeldCount`.
+- *Fester Wert:* das Plus eins im Nenner der Quote (eine ungesehene Verspätung). Loop: ohne es hinge der Bonus nach
+  einer Ankunft an einer Beobachtung (Quote 1); mit ihm braucht ein Wert von rund 1.000 gegen 750 vier Ankünfte ohne
+  Verspätung. Alternativen: die Regel der Nachfolge ((a + 1) / (n + 2), nach einer Ankunft 0,67, zu früh), ein
+  Schwellenwert der Zahl der Beobachtungen (zweiter fester Wert).
+- *Verworfen:* Nullvariante; Wert ohne Quote (zwei von fünf Läufen hätten den Bonus ohne Gegenwert verloren); Quote
+  über Sitzungen gespeichert (eigene Datei und Anzeige; trüge den Fehler der Restzeit weiter, den der neue Defekt angeht).
+- *Unbelegt:* ob ein zu spät genommener Gegenstand verbraucht wird und den Bonus kostet; die Rechnung nimmt es an.
+- *Vorhersage:* `crucible-end-heal-arrival` (jede Zeile „the healing in the final fight's end window …“ nennt Ausgang
+  und Quote); widerlegt, wenn ein Endkampf mit Heilung im Endfenster ohne diese Zeile endet.
+- *Prüfgrad:* Spurauswertung, statisch, Compile, Prüfskripte; Laufzeit nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

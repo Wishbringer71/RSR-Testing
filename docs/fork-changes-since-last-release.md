@@ -169,6 +169,11 @@ What this release changes in the fight. For the whole distance from upstream, se
   whose auto-attack strikes the weakness came out about 8% low, one whose Trick strikes it about 8% high, even where
   the estimate was right. The measurement now meets the estimate of the same two sources and corrects only their part
   of the familiar's damage; the auto-attack and Parting Blow keep the estimate.
+- **Spare healing can top you off at the end of the final fight even under an item bonus.** It stayed in the
+  inventory whenever Economic Ethos or Habitual Hoarder stood, though on Board 3 a heal from 56% to full brings about
+  945 points against 750. It now goes in the end window when its HP points by the board's learned slope, plus the
+  bonus for ending at full, times the share of such heals seen to land before the fight ended (counted since RSR
+  loaded, one unseen late heal included) outweigh the bonus it costs; until such heals were seen it stays as before.
 
 - **Capture is blocked only by your own Interest Captured mark**, not by another player's.
 - **Rally and Rallying Cheer wait in a chain whose side follows anyway**, as the option text says; only full stacks

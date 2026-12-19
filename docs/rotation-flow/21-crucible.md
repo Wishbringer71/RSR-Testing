@@ -4774,8 +4774,9 @@ ohne Ausrüstung.
     (Sammelleidenschaft, 1.000); RSR nahm die Bestien-Feder (100 TP), weil ein Kampf auf dem Weg nie gemessen war und
     eine unbekannte Last sie damals freigab, danach einen Reißzahn und Bestien-Pulver I – der Endkampf kostete ihn
     32 %, kein Gegenstand war nötig.
-  - *Heilung, die kein Kampf mehr braucht,* bleibt im Endkampf bei erhaltenem Bonus liegen; was sie dort gegen den
-    Bonus bringt, steht unter *Am Ende des Endkampfs*, „Gegen einen erhaltenen Gegenstandsbonus“.
+  - *Heilung, die kein Kampf mehr braucht,* geht im Endkampf bei erhaltenem Bonus nur im Endfenster und nur, wo ihr
+    Wert den Bonus aufwiegt; sonst bleibt sie liegen (*Am Ende des Endkampfs*, „Gegen einen erhaltenen
+    Gegenstandsbonus“).
 - *Keine Marken ausgegeben (500; „Geizhals", 19), keine Ausrüstung (750; „Mit leeren Händen", 13; gebaut A690):*
   - *Laden:* Solange in diesem Lauf nichts gekauft wurde und der Spieler mit seinen LP und der gehaltenen Heilung die
     schwerste Last bis einschließlich Endkampf trägt, empfiehlt der Laden nur den Schutz gegen einen Zustand der
@@ -4860,10 +4861,10 @@ ohne Ausrüstung.
     Brett 3 liegen alle acht Abrechnungen auf einer; auf Brett 1 und 2 je zwei, durch die jede Gerade geht, dort und
     auf Brett 4 und 5 ist die Form unbelegt. (3) *Ausgeliefert, und nichts ändert sich?* Bis ein Brett zwei Abrechnungen mit verschiedenen LP über der Schwelle hat.
   - *Auffüllen (gebaut):* Steht kein Gegenstandsbonus mehr (Sparsamkeit verwirkt, Sammelleidenschaft nicht zu halten;
-    unter jedem Ziel, A804), beginnt das Auffüllen mit dem Vorlauf (*Vorlauf des Auffüllens*): Im Vorlauf (ein GCD je gehaltenem Heilgegenstand und einer für das Eintreffen, `FinalFightEndsWithin`) nimmt die übrige Heilung den kleinsten Gegenstand, der den Spieler auf 100 % bringt; bringt ihn keiner dahin, den größten ohne Überheilung, und im nächsten GCD wieder so. Grund (A908): Ging der Trank erst im letzten GCD nach der Restzeit-Vorhersage, kam er zu spät – auf Brett 1 in drei Läufen 0,4 s und 0,9 s vor dem vorhergesagten Ende, der Kampf endete 0,14 s nach der Entscheidung, und je Lauf fehlten 250 Punkte und die LP-Punkte. Preis: Ein Treffer nach dem Auffüllen senkt die LP wieder; solange ein Heilgegenstand bleibt, füllt der nächste GCD nach, und Überheilung kostet im Vorlauf nur einen Gegenstand, den nach dem Kampf ohnehin nichts mehr braucht. Steht noch ein Gegenstandsbonus auf dem Spiel, geht im letzten
-    GCD gar keine übrige Heilung mehr, auch wenn der Weg vorher als nicht getragen galt (A712): Eine Heilung dort kommt
-    oft zu spät (*Vorlauf des Auffüllens*) und kostete dann den Bonus ohne Gegenwert; ob sie davor mehr Punkte bringt
-    als der Bonus, steht unter „Gegen einen erhaltenen Gegenstandsbonus“.
+    unter jedem Ziel, A804), beginnt das Auffüllen mit dem Vorlauf (*Vorlauf des Auffüllens*): Im Vorlauf (ein GCD je gehaltenem Heilgegenstand und einer für das Eintreffen, `FinalFightEndsWithin`) nimmt die übrige Heilung den kleinsten Gegenstand, der den Spieler auf 100 % bringt; bringt ihn keiner dahin, den größten ohne Überheilung, und im nächsten GCD wieder so. Grund (A908): Ging der Trank erst im letzten GCD nach der Restzeit-Vorhersage, kam er zu spät – auf Brett 1 in drei Läufen 0,4 s und 0,9 s vor dem vorhergesagten Ende, der Kampf endete 0,14 s nach der Entscheidung, und je Lauf fehlten 250 Punkte und die LP-Punkte. Preis: Ein Treffer nach dem Auffüllen senkt die LP wieder; solange ein Heilgegenstand bleibt, füllt der nächste GCD nach, und Überheilung kostet im Vorlauf nur einen Gegenstand, den nach dem Kampf ohnehin nichts mehr braucht. Steht noch ein Gegenstandsbonus auf dem Spiel, beginnt das Auffüllen
+    nur, wo die Heilung ihn aufwiegt („Gegen einen erhaltenen Gegenstandsbonus“); sonst geht im letzten GCD keine übrige
+    Heilung, auch wenn der Weg vorher als nicht getragen galt (A712): Eine Heilung dort kommt oft zu spät (*Vorlauf des
+    Auffüllens*) und kostete dann den Bonus ohne Gegenwert.
   - *Vorlauf des Auffüllens (A908, seine Läufe vom 18.11.2026):* Drei Läufe auf Brett 1 endeten ohne
     „Unversehrter Bändiger", obwohl Heilgegenstände übrig waren. In zweien nahm RSR den Trank 0,4 s und 0,9 s vor dem
     vorhergesagten Ende; der Kampf endete 0,14 s nach der Entscheidung (19:47:36), die Heilung kam zu spät. Im dritten
@@ -4887,12 +4888,40 @@ ohne Ausrüstung.
     LP ohne Ausrüstung 0,238 × 2.785 = 663, mit den 250 rund 913, mehr als Sparsamkeit, weniger als Sammelleidenschaft
     (meine Rechnung). Nicht die Rate 0,36 je LP aus seiner Abrechnung vom 14.11.2026 (Brett 2, 2.099 Rest-LP, 764
     Punkte, A800) zählt: Sie ist der Durchschnitt samt der Kappung unter der Schwelle; für zusätzliche LP zählt die
-    Steigung (C270). Die Regel hält die Heilung bei erhaltenem Bonus zurück. *Offen, mit Preis* (TODO,
-    „Crucible: Heilung am Ende gegen einen erhaltenen Gegenstandsbonus nach der gelernten Steigung“): Konstruktion: Im
-    Vorlauf des Auffüllens geht die Heilung, wenn ihre Punkte nach der gelernten Steigung, mal der Wahrscheinlichkeit,
-    dass sie vor dem Ende ankommt, die Gegenstandsboni übersteigen, die ihr Gebrauch kostet; ohne gelernte Steigung
-    bleibt sie liegen. Preis: Kommt sie zu spät, sind 750 oder 1.000 ohne Gegenwert verloren; im letzten GCD kamen am
-    18.11.2026 zwei von drei Heilungen zu spät (*Vorlauf des Auffüllens*).
+    Steigung (C270).
+    *Regel (A1226):* Steht ein Gegenstandsbonus, öffnet das Endfenster der Heilung wie ohne ihn – ein GCD je gehaltenem
+    Heilgegenstand und einer für das Eintreffen (*Vorlauf des Auffüllens*) –, auch wenn der Bonus sonst die Gegenstände
+    hält (*Kein Gegenstand*). Dort geht die Heilung, wenn ihr Wert die Gegenstandsboni übersteigt, die ihr Gebrauch
+    kostet. Wert: Ankunftsquote × (Steigung des Bretts × die LP, die die gehaltene Heilung bis 100 % heilt, + die Punkte
+    von „Unversehrter Bändiger“, wenn sie dich auf 100 % bringt). Ist der Bonus mit dem ersten Gegenstand verwirkt, füllt
+    der Vorlauf wie ohne Bonus weiter. Ohne gelernte Steigung oder ohne gemessene Quote bleibt sie liegen, wie bisher;
+    im letzten GCD geht unter einem Bonus, den sie nicht aufwiegt, nichts (A712).
+    *Ankunftsquote:* Jeder Heilgegenstand, der im Endfenster des Endkampfs geht, zählt; angekommen ist er, wenn sein
+    Platz einen anderen Gegenstand zeigt, bevor der Kampf endet. Die Quote ist die Zahl der angekommenen über die Zahl
+    der gegangenen plus eins, seit RSR geladen ist. Das Plus eins zählt eine ungesehene Verspätung: Nach einer einzigen
+    Ankunft stünde die Quote sonst bei 1, und ein Bonus von 750 hinge an einer Beobachtung; so braucht ein Wert von rund
+    1.000 gegen 750 vier Ankünfte ohne Verspätung (4 / 5 = 0,8). *Tragende Annahme:* Ein Gegenstand, dessen Platz sich
+    vor dem Kampfende leert, heilt vor dem Ende. Beleg: in allen fünf Endkämpfen mit Heilung im Vorlauf in seinen
+    Spuren (05., 06. und 13.12.2026, Brett 3) stimmte der Platz mit den LP der Abrechnung überein – in drei war der
+    Platz leer und die Heilung gezählt (am 13.12.2026, 17:47, mit „Unversehrter Bändiger“), in zweien lag der Trank
+    beim Kampfende noch im Fach und die Abrechnung nannte die LP vor ihm (3.718 bei 56 %, 4.873 bei 81 %).
+    *Bisher* hielt die Regel die Heilung unter jedem Bonus zurück; auf Brett 3 mit 6.640 LP und der Steigung 0,238
+    bringt eine Heilung von 44 % bis 100 % rund 2.920 LP × 0,238 = 695 Punkte und 250, zusammen 945 gegen 750.
+    *Preis:* Die Quote gilt nur seit dem Laden; in jeder Sitzung bleibt die Heilung unter einem Bonus liegen, bis
+    Läufe ohne Bonus sie gemessen haben. Kommt sie trotz Quote zu spät, kostet sie den Bonus ohne Gegenwert; ob ein zu
+    spät genommener Gegenstand verbraucht ist und den Bonus kostet, ist unbelegt (die sichere Seite rechnet ihn als
+    verbraucht). *Optionen:* (0) Nullvariante: Heilung unter jedem Bonus liegen lassen; Folge unter *Bisher*. (A) Ohne
+    Quote nach dem Wert allein: Bei 2 von 5 verspäteten Heilungen verlöre sie den Bonus in zwei von fünf Läufen ohne
+    Gegenwert. (B) Gewählt: Wert mal gemessener Quote. (C) Die Quote über Sitzungen speichern: Sie wirkte ab dem ersten
+    Lauf, braucht aber eine weitere gelernte Datei samt Anzeige; die Quote hängt am Fehler der Restzeit-Vorhersage, den
+    der TODO-Punkt „Crucible: Restzeit am Ende des Endkampfs überschätzt“ angeht, und eine gespeicherte Quote trüge
+    dessen alten Fehler weiter. *Falsifikation:* Kein Defekt? Widerlegt an der Rechnung unter *Bisher*. Option falsch?
+    Die Gegenthese: Ein Treffer nach der Heilung senkt die LP am Ende wieder, der Wert ist zu hoch. Im Vorlauf füllt der
+    nächste Gegenstand nach, solange einer bleibt; ohne ihn zählt die Heilung nur bis zum Treffer. Teilweise widerlegt;
+    Preis: der Teil der LP, den ein Treffer nach dem letzten Gegenstand nimmt. Ausgeliefert, und nichts ändert sich?
+    Wenn in einer Sitzung kein Lauf ohne Bonus eine Heilung im Endfenster zeigt, bleibt die Quote ungemessen; die Spur
+    „crucible item: the healing in the final fight's end window …“ zeigt jede Messung, die Vorhersage
+    `crucible-end-heal-arrival` prüft ihre Form.
   - *Fenster des Crucible in der Spur (gebaut):* RSR schreibt jedes Fenster des Crucible (Name beginnt mit „XBM") beim
     ersten Öffnen je Lauf mit seinen Werten in `DefenseTrace.log` („crucible window …"), also auch die Abrechnung am
     Ende samt LP-Punkten; aus ihr lernt RSR die Steigung je Brett (Werte 11 und 12, *Gerade der LP-Punkte*). Die Werte

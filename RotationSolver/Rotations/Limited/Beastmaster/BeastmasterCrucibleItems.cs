@@ -82,9 +82,14 @@ public partial class BeastmasterRotation
 
 	private static Dictionary<ushort, CrucibleItem>? _crucibleItems;
 
-	// The last use: its slot, its item, when, and for a serum the status it covers; the slots the game did not take in this
-	// fight; whether Reraise has gone without a fall, and whether it stood the frame before.
-	private static (int Slot, ushort Item, DateTime At, uint Covers) _crucibleItemUsed = (-1, 0, DateTime.MinValue, 0);
+	// The last use: its slot, its item, when, for a serum the status it covers, and whether it is a heal in the final
+	// fight's end window whose arrival is still to be told (A1226); the slots the game did not take in this fight; whether
+	// Reraise has gone without a fall, and whether it stood the frame before.
+	private static (int Slot, ushort Item, DateTime At, uint Covers, bool EndHeal) _crucibleItemUsed = (-1, 0, DateTime.MinValue, 0, false);
+
+	// A1226 (concept 21, "Gegen einen erhaltenen Gegenstandsbonus"): the heals used in the final fight's end window since
+	// RSR loaded, and those whose slot showed another item before the fight ended.
+	private static (int Used, int Landed) _endHeals;
 	private static readonly HashSet<int> _crucibleSlotsRefused = [];
 	private static bool _reraiseLostWithoutFall;
 	private static bool _reraiseStood;
@@ -510,9 +515,17 @@ public partial class BeastmasterRotation
 		// tried again in this fight.
 		if (_crucibleItemUsed.Slot >= 0)
 		{
-			if (crucible->Inventory[_crucibleItemUsed.Slot].ItemId != _crucibleItemUsed.Item)
+			// A1226: a heal of the final fight's end window arrived if its slot changed before the fight ended.
+			var taken = crucible->Inventory[_crucibleItemUsed.Slot].ItemId != _crucibleItemUsed.Item;
+			if (_crucibleItemUsed.EndHeal && (taken || !InCombat))
 			{
-				_crucibleItemUsed = (-1, 0, DateTime.MinValue, 0);
+				NoteEndHeal(taken);
+				_crucibleItemUsed.EndHeal = false;
+			}
+
+			if (taken)
+			{
+				_crucibleItemUsed = (-1, 0, DateTime.MinValue, 0, false);
 			}
 			else if ((DateTime.Now - _crucibleItemUsed.At).TotalSeconds < DataCenter.DefaultGCDTotal)
 			{
@@ -529,7 +542,7 @@ public partial class BeastmasterRotation
 
 				DefenseTrace.Line($"crucible item: slot {_crucibleItemUsed.Slot} ({refused.Name}) not taken "
 					+ "by the game - not tried again in this fight");
-				_crucibleItemUsed = (-1, 0, DateTime.MinValue, 0);
+				_crucibleItemUsed = (-1, 0, DateTime.MinValue, 0, false);
 			}
 		}
 
@@ -591,9 +604,10 @@ public partial class BeastmasterRotation
 		// A1009: also while only "Sammelleidenschaft" keeps the items, when the next spoils will not fit - the bonus comes back
 		// with ten held, and the spoils fill the slot again.
 		var roomOnly = keepNoItem && !NoItemBonusAtStake && !finalFight && SlotsShortForSpoils(crucible, out _, out _);
-		if (slot < 0 && InCombat && (!keepNoItem || roomOnly))
+		// A1226: in the final fight also while the bonus keeps the items - its end window weighs the heal against the bonus.
+		if (slot < 0 && InCombat && (!keepNoItem || roomOnly || finalFight))
 		{
-			slot = SpareHeal(crucible, player, finalFight, roomOnly, line, out why);
+			slot = SpareHeal(crucible, player, finalFight, roomOnly, keepNoItem, line, out why);
 		}
 
 		// A664 (synergy): against a boss, the Beast Tonic before the healing item - it raises the maximum HP the item heals a
@@ -780,7 +794,7 @@ public partial class BeastmasterRotation
 		// enemies, and the buff lasts 15 s.
 		if (slot < 0 && damage && finalFight)
 		{
-			var holdsDamage = Holds(crucible, CrucibleItemKind.Damage);
+			var holdsDamage = HeldCount(crucible, CrucibleItemKind.Damage) > 0;
 			for (var i = 0; i < crucible->Inventory.Length && slot < 0; i++)
 			{
 				if (TryItem(crucible, i, CrucibleItemKind.Buff, out var buff) && !PlayerHasStatusNamed(player, buff.Status)
@@ -850,7 +864,9 @@ public partial class BeastmasterRotation
 			_ = _serumCovers.Add(covers);
 		}
 
-		_crucibleItemUsed = (slot, used, DateTime.Now, covers);
+		var endHeal = item.Kind == CrucibleItemKind.Heal && InCombat && CrucibleBoard.IsFinalFight
+			&& FinalFightEndsWithin(HeldCount(crucible, CrucibleItemKind.Heal));
+		_crucibleItemUsed = (slot, used, DateTime.Now, covers, endHeal);
 		DefenseTrace.Line($"crucible item: {item.Name} {why}");
 	}
 
@@ -1386,18 +1402,50 @@ public partial class BeastmasterRotation
 		}
 	}
 
-	// Whether an item of kind is held in a slot the game has not refused.
-	private static unsafe bool Holds(InstanceContentCrucibleOfTheUnbroken* crucible, CrucibleItemKind kind)
+	// How many items of kind are held in slots the game has not refused.
+	private static unsafe int HeldCount(InstanceContentCrucibleOfTheUnbroken* crucible, CrucibleItemKind kind)
 	{
+		var count = 0;
 		for (var i = 0; i < crucible->Inventory.Length; i++)
 		{
 			if (TryItem(crucible, i, kind, out _))
 			{
-				return true;
+				count++;
 			}
 		}
 
-		return false;
+		return count;
+	}
+
+	// A1226 (concept 21, "Gegen einen erhaltenen Gegenstandsbonus"): whether the healing held, used now in the final
+	// fight's end window, is worth more than the item bonuses its use costs - the arrival measured since RSR loaded times
+	// the points of the HP it heals up to full by the board's slope, and "Unversehrter Bändiger" where it brings him to
+	// full. False while the slope or the arrival is unknown.
+	private static bool EndHealOutweighsBonus(IBattleChara player, float missing, float held, out float worth)
+	{
+		worth = 0f;
+		if (EndHealArrival is not { } arrival || player.MaxHp == 0
+			|| CrucibleBoard.HpPointsPerHp(CrucibleBoard.CurrentBoard) is not { } slope)
+		{
+			return false;
+		}
+
+		var healed = Math.Min(missing, held) * player.MaxHp;
+		var full = held >= missing ? CrucibleBoard.BonusPoints(CrucibleBoard.ScoreBonus.SelfPreservation) : 0;
+		worth = arrival * ((slope * healed) + full);
+		return worth > ItemBonusPointsAtStake;
+	}
+
+	// A1226: the share of the end window's heals since RSR loaded that arrived before the fight ended, over those used plus
+	// one - an unseen late one, so that a single arrival does not stake a bonus; null before the first is told.
+	private static float? EndHealArrival => _endHeals.Used == 0 ? null : _endHeals.Landed / (float)(_endHeals.Used + 1);
+
+	// A1226: counts a heal of the final fight's end window as arrived or late, and writes the quote to the trace.
+	private static void NoteEndHeal(bool landed)
+	{
+		_endHeals = (_endHeals.Used + 1, _endHeals.Landed + (landed ? 1 : 0));
+		DefenseTrace.Line($"crucible item: the healing in the final fight's end window {(landed ? "arrived" : "came after the end")}"
+			+ $" - {_endHeals.Landed} of {_endHeals.Used} arrived since RSR loaded, arrival counted {EndHealArrival:P0}");
 	}
 
 	// A665: at the start of each fight, once it is known, and at its end, the items held - what is left after the final fight
@@ -1614,7 +1662,7 @@ public partial class BeastmasterRotation
 	// fight all of it, once it ends within a GCD for each healing item held (A1011). Of that, the largest item that does
 	// not overheal him; just before the final fight ends, the smallest that brings him to full (A695).
 	private static unsafe int SpareHeal(InstanceContentCrucibleOfTheUnbroken* crucible, IBattleChara player, bool finalFight,
-		bool roomOnly, float line, out string why)
+		bool roomOnly, bool keepNoItem, float line, out string why)
 	{
 		why = string.Empty;
 		var missing = 1f - player.GetHealthRatio();
@@ -1639,17 +1687,12 @@ public partial class BeastmasterRotation
 		// A695: in the final fight, before its last enemy falls - before the next GCD by the time-to-kill forecast -, the
 		// smallest item that brings him to full: "Unversehrter Bändiger" and the HP the score counts. Overhealing costs nothing
 		// any more; earlier the order of the items does not change the HP at the end, only the last one decides the full HP.
-		// A908: the window grows with the items held - one GCD each, and one for the item to land.
-		if (finalFight && (ItemBonusAtStake ? FinalFightEndsNow : FinalFightEndsWithin(healItems)))
+		// A908: the window grows with the items held - one GCD each, and one for the item to land. A1226: under an item
+		// bonus the same window, where the heal's worth by the board's slope and the measured arrival outweighs the bonus.
+		var worth = 0f;
+		if (finalFight && FinalFightEndsWithin(healItems) && missing > 0f
+			&& (!ItemBonusAtStake || EndHealOutweighsBonus(player, missing, held, out worth)))
 		{
-			// A712: with an item bonus still standing nothing goes in this last GCD - the fight ends, and the bonus
-			// outweighs the points of full HP, whatever the way test said before. Under every goal (A804): points for
-			// points, no safety in it.
-			if (ItemBonusAtStake || missing <= 0f)
-			{
-				return -1;
-			}
-
 			var full = -1;
 			var least = float.MaxValue;
 			for (var i = 0; i < crucible->Inventory.Length; i++)
@@ -1664,12 +1707,19 @@ public partial class BeastmasterRotation
 			if (full >= 0)
 			{
 				why = $"the final fight ends in {DataCenter.PackTimeToKill:F1} s, it brings you from {1f - missing:P0} to full "
-					+ "for the score";
+					+ "for the score" + (worth > 0f ? $" - worth {worth:F0} against the item bonus of {ItemBonusPointsAtStake}" : string.Empty);
 				return full;
 			}
 		}
 		else if (finalFight)
 		{
+			// K15: the bonus keeps the healing outside that window. A712: under a bonus it does not outweigh, nothing in the
+			// last GCD - the fight ends, and a heal there comes late. Under every goal (A804): points for points, no safety.
+			if (keepNoItem || (ItemBonusAtStake && FinalFightEndsNow) || missing <= 0f)
+			{
+				return -1;
+			}
+
 			// A1011 (P5): before that window the spare healing waits - the HP at the end count, and a potion drunk early
 			// lifts HP the familiars' healing then overheals (05.12.2026, run 2: drunk 2 s into the fight, ended at 78 %).
 			// A1012 (review H1): only while the heaviest load this fight dealt you leaves you above your potion line and no hit

@@ -294,14 +294,14 @@ Ort: Verzögerung der Reinigung.
 Nächster Schritt: Loop zur Konstruktion im Konzept, dann Code.
 Konzept 18, „Tarnung: Zufallsverzögerungen“.
 
-### Crucible: Heilung am Ende gegen einen erhaltenen Gegenstandsbonus nach der gelernten Steigung · N
+### Crucible: Restzeit am Ende des Endkampfs überschätzt · N
 
-Bei erhaltenem Gegenstandsbonus bleibt ein Heiltrank am Ende des Endkampfs liegen, obwohl seine LP-Punkte nach der
-gemessenen Steigung den Bonus übersteigen (Brett 2: eine Heilung der halben LP rund 1.020 gegen 750); je Lauf
-mehrere hundert Punkte verschenkt, die Sicherheit ist nicht berührt.
-Ort: Heilung, die kein Kampf mehr braucht, und Auffüllen im Endkampf (K15, „Gegen einen erhaltenen Gegenstandsbonus“).
-Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
-Konzept 21, „K15 – Punkte der Bewertung“.
+Im Endkampf von Brett 3 endete der Kampf in vier von fünf Läufen mit Heilung im Vorlauf 2,6 bis 3,6 s vor der
+vorhergesagten Restzeit (13.12.2026: zweimal 3,6 s vorhergesagt, Ende 0,05 s nach dem Trank); der Trank kam zweimal zu
+spät, je Lauf fehlten „Unversehrter Bändiger“ und die LP-Punkte der Heilung.
+Ort: `PackTimeToKill` im Endfenster (Vorlauf des Auffüllens, Gemeinsames Endfenster).
+Nächster Schritt: Fehler der Restzeit am Kampfende messen und das Endfenster danach nachsteuern; Konzept, dann Code.
+Konzept 21, „Vorlauf des Auffüllens“.
 
 ### Crucible: Unversehrte Bestien setzt Sparsamkeit ohne Ankunftswahrscheinlichkeit ein · N
 

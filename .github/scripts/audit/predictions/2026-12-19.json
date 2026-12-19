@@ -119,6 +119,13 @@
   "match": "crucible item: .+, final fight ends within ([2-9]|[1-9][0-9]+) GCDs - [1-9][0-9]* items held share them"
  },
  {
+  "id": "crucible-end-heal-arrival",
+  "archive": "A1226",
+  "kind": "each",
+  "situation": "crucible item: the healing in the final fight's end window",
+  "match": "crucible item: the healing in the final fight's end window (arrived|came after the end) - [0-9]+ of [1-9][0-9]* arrived since RSR loaded, arrival counted [0-9]+\\s?%$"
+ },
+ {
   "id": "bell-follow-up-not-chosen",
   "archive": "A1207",
   "kind": "absent",
