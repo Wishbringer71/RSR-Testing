@@ -56,6 +56,13 @@
   "match": "crucible team: size - Level after the top rank, as Score without its odds - Score: .+ would have won [0-9]+ of"
  },
  {
+  "id": "crucible-approach-line-form",
+  "archive": "A1213",
+  "kind": "each",
+  "situation": "approach: .+ came ",
+  "match": "approach: .+ came [0-9]+[,.][0-9] y per second after (Challenge|Snarl) - a pull's window counts its kind by it in this area$"
+ },
+ {
   "id": "bell-follow-up-not-chosen",
   "archive": "A1207",
   "kind": "absent",

@@ -38807,6 +38807,37 @@ und A1174.1 (offen seit A1200). Konzept 21, *Angebotene Ziele (A821)*, *Nach dem
 - *Prüfgrad:* statisch am Code, Compile (0 Fehler, 1 Warnung RS005), Prüfskripte; Laufzeit nicht beobachtet. Keine
   Prüfrunde (Konzept 21 hat seine Runde verbraucht; die Anforderung Z32 ist unverändert).
 
+### A1213 · Crucible: Fenster des Heranholens mit der gemessenen Annäherung (19.12.2026)
+
+Auftrag „todo im vollen loop abarbeiten“, Beastmaster-Vorrang. Konzept 21, K9, Regel 4 und Regel 0.
+- *Fehler:* `PullWindowHeld` schätzte die Ankunft des herangeholten Gegners mit deiner Laufgeschwindigkeit
+  (`KillOrder.OwnSpeed`). Gemessen liefen die Gegner am 14.12.2026 rund 4 bis 5 y je Sekunde (Tragende Annahme a), du
+  schneller; die Ankunft kam zu früh, das Fenster wurde zu kurz, und RSR holte heran, obwohl deine LP den Verlust mit
+  weiteren Angreifern nicht trugen.
+- *Optionen:* (0) Nullvariante. (A) beide Fragen – Bereitschaft von Zähnefletschen und Fenster – mit der langsamsten
+  Messung: Zähnefletschen wäre bei der wirklichen, früheren Ankunft nicht bereit. (B) je Frage die sichere Seite:
+  Bereitschaft mit deiner Geschwindigkeit, Fenster mit der langsamsten gemessenen Annäherung der Art, sonst einer
+  anderen Art im Gebiet, sonst deiner Geschwindigkeit. (C) feste Annäherung aus den Messungen vom 14.12.: Zahl ohne
+  Herleitung für alle Arten. Gewählt (B). Die TODO-Konstruktion („langsamste gemessene Annäherung eines Gegners“) nannte
+  keinen Messweg; beide Messungen laufen schon in den Selbstkontrollen von 4 und 6 und kosten nur je eine Rechnung beim
+  Ende der Beobachtung.
+- *Abwägung im Kampf:* (B) macht das Fenster eher zu lang: RSR holt eher nicht heran, wenn deine LP knapp sind, und
+  du trägst bis zur Ablöse nach 1, 3 oder 6 – gewollt (Sicherheit vor Schaden). Schwäche: vor der ersten Messung im
+  Gebiet gilt deine Geschwindigkeit; Zähnefletschen kommt meist vorher und misst dann. Die Messung nach Zähnefletschen
+  zählt nur, wenn der Gegner am Ende des GCD noch läuft, sonst unterschätzte sie die Geschwindigkeit und sperrte
+  Heranholen ohne Grund.
+- *Falsifikation:* (1) *Kein Defekt:* widerlegt durch Tragende Annahme a und den Code. (2) *Option falsch – Laufen zum
+  Begleiter ist nicht Laufen zu dir:* Derselbe Gegner läuft; ein langsamerer Lauf zum Begleiter verlängert das Fenster
+  nur (sichere Seite). (3) *Ausgeliefert, nichts ändert sich:* ohne Messung vor dem ersten Heranholen im Gebiet.
+- *Umsetzung:* `_approach` je Art und Gebiet, `LearnApproach` (Spurzeile „approach: … came … y per second …“ bei jeder
+  neuen langsamsten Messung), `ApproachSpeed` für `PullWindowHeld`; die Bereitschaftsprüfung in `PullTarget` bleibt bei
+  `KillOrder.OwnSpeed`.
+- *Vorhersage:* „crucible-approach-line-form“ (`predictions/2026-12-19.json`): jede Zeile „approach: …“ nennt eine
+  Geschwindigkeit und „after Challenge“ oder „after Snarl“. Von Hand: Die Geschwindigkeiten nach Challenge liegen unter
+  deiner Laufgeschwindigkeit (bestätigt Tragende Annahme a); widerlegt, wenn sie darüber liegen – dann war die alte
+  Schätzung nicht zu früh.
+- *Prüfgrad:* statisch, Compile, Prüfskripte; Laufzeit nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

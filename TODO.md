@@ -302,15 +302,6 @@ Ort: Schutz nach Lage des Beastmaster im Crucible (K9, Regel 6) und die Wahl des
 Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
 Konzept 21, „K9 – Feindseligkeit: wer die Treffer nimmt und wo gekämpft wird“.
 
-### Crucible: Ankunftsschätzung kürzt das Fenster des Heranholens · N
-
-Die Ankunft des herangeholten Gegners wird mit deiner Laufgeschwindigkeit geschätzt, also zu früh; das Fenster, das
-du danach hältst, wird zu kurz bemessen, und RSR holt heran, obwohl deine LP den Verlust mit weiteren Angreifern nicht
-tragen.
-Ort: Heranholen des Beastmaster im Crucible (K9, Regeln 0 und 4).
-Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
-Konzept 21, „K9 – Feindseligkeit: wer die Treffer nimmt und wo gekämpft wird“.
-
 ### Crucible: ungelernter Endkampf zählt so schwer wie der schwerste gemessene · N
 
 Im ersten Lauf eines Bretts rechnen Laden und Weg den Endkampf und die Elite so schwer wie deinen schwersten

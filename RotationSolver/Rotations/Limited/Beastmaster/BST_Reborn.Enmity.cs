@@ -85,6 +85,14 @@ public sealed partial class BST_Reborn
 	private static readonly HashSet<uint> _snarlStays = [];
 	private static uint _pullArea;
 
+	// Rule 0 (concept 21, K9, rule 4): per enemy kind in this area, the slowest approach measured - after a pull its way
+	// from Challenge into your reach over the time to arrival, after a Snarl its way to the familiar in the first GCD past
+	// its cast. The pull's window counts its arrival by it, so that a slow walker does not shorten the window.
+	private static readonly Dictionary<uint, float> _approach = [];
+
+	// The pull's edge distance when Challenge went off, for its approach on arrival.
+	private static float _pullStartDistance;
+
 	private enum SnarlWhy : byte
 	{
 		Situation,
@@ -159,6 +167,7 @@ public sealed partial class BST_Reborn
 			_pullArea = DataCenter.TerritoryID;
 			_pullFailed.Clear();
 			_snarlStays.Clear();
+			_approach.Clear();
 		}
 
 		// RSR was off for more than a GCD: what was measured before belongs to another moment.
@@ -310,11 +319,17 @@ public sealed partial class BST_Reborn
 			_pullMarked = true;
 			_pullMarkPosition = pulled.Position;
 			_pullCastEnds = CastEnds(pulled, now);
+			_pullStartDistance = distance;
 		}
 
 		if (distance <= Reach)
 		{
 			DefenseTrace.Line($"pull-in: {_pullName} arrived after {seconds:F1} s");
+			if (seconds > 0d && _pullStartDistance > Reach)
+			{
+				LearnApproach(_pullKind, _pullName, (float)((_pullStartDistance - Reach) / seconds), "after Challenge");
+			}
+
 			EndPull();
 			return;
 		}
@@ -429,6 +444,11 @@ public sealed partial class BST_Reborn
 		if (gap < _checkGap)
 		{
 			DefenseTrace.Line($"Snarl check: {_checkName} walks to {CurrentPet} after Snarl, {gap:F1} y from it - it leaves you, as rule 6 assumes");
+			// Only while it still walks at the span's end: one that reached the familiar earlier stood part of the span.
+			if (ObjectHelper.EdgeDistance(familiar, checkedEnemy) > Reach)
+			{
+				LearnApproach(_checkKind, _checkName, (float)((_checkGap - gap) / (now - _checkAt).TotalSeconds), "after Snarl");
+			}
 		}
 		else
 		{
@@ -478,15 +498,46 @@ public sealed partial class BST_Reborn
 			&& ObjectHelper.EdgeDistance(familiar, player) > Reach && ObjectHelper.EdgeDistance(familiar, held) > Reach;
 	}
 
+	// Rule 0: keeps the slowest approach of the kind in this area and says when it changes.
+	private static void LearnApproach(uint kind, string name, float speed, string after)
+	{
+		if (speed <= 0f || _approach.TryGetValue(kind, out var slowest) && slowest <= speed)
+		{
+			return;
+		}
+
+		_approach[kind] = speed;
+		DefenseTrace.Line($"approach: {name} came {speed:F1} y per second {after} - a pull's window counts its kind by it in this area");
+	}
+
+	// Rule 0: the speed a pulled enemy's arrival is counted by - the slowest measured for its kind in this area, else the
+	// slowest of another kind here, else your own running speed (0 when none is known: arrival at once).
+	private static float ApproachSpeed(uint kind)
+	{
+		if (_approach.TryGetValue(kind, out var own))
+		{
+			return own;
+		}
+
+		var slowest = float.MaxValue;
+		foreach (var speed in _approach.Values)
+		{
+			slowest = Math.Min(slowest, speed);
+		}
+
+		return slowest < float.MaxValue ? slowest : KillOrder.OwnSpeed;
+	}
+
 	/// <summary>
 	/// Rule 0 for a pull: you hold until the relief that then comes. With Snarl on this horn and the familiar in your reach
 	/// of you, rule 6 lets the Snarl through on arrival: the walk plus the lead. Otherwise none comes by the situation, and
 	/// you hold the walk and until the target dies (its corrected time to kill; unknown, no pull). The loss is your rate
-	/// over it, at least your largest hit in this fight.
+	/// over it, at least your largest hit in this fight. The walk at the slowest approach measured (ApproachSpeed), so that
+	/// a slow walker does not shorten the window.
 	/// </summary>
 	private bool PullWindowHeld(IBattleChara player, IBattleChara familiar, IBattleChara target, bool snarlOnThisHorn)
 	{
-		var speed = KillOrder.OwnSpeed;
+		var speed = ApproachSpeed(target.NameId);
 		var arrival = speed > 0f ? Math.Max(0f, ObjectHelper.EdgeDistance(player, target) - Reach) / speed : 0f;
 		float window;
 		if (snarlOnThisHorn && ObjectHelper.EdgeDistance(familiar, player) <= Reach)

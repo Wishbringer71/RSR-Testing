@@ -112,6 +112,16 @@ What this release changes in the fight. For the whole distance from upstream, se
 - **The shop counts the HP reserve of an item that afflicts you only with gear that resists the affliction.** The
   Potion of Feral Constitution, whose Pollen no gear resists, no longer counts as a heal, and its shop line no longer
   ends in an empty "while you carry a".
+- **Score with no familiar at the board's cap is offered only where it passes measured safe.** It was offered as soon as
+  a smaller team would have won more than half of the runs counted, which leaves up to half of them with a fall or a
+  loss. With none at the cap, Score now picks only among team sizes and teams of one kin that carry the board's
+  measured losses with one in reserve, and is offered where that team does; otherwise the board plays Safe win.
+- **Level once every familiar stands on rank 25 no longer takes Score's risk.** It played as Score with the odds over
+  the runs counted; it now shrinks the team only as far as the measured losses are carried with one in reserve.
+- **A pull's window counts the enemy's measured walk.** RSR judged whether your HP carry a pull by an arrival at your
+  own running speed; the enemies measured walk slower, so the window came out short. It now counts the slowest approach
+  measured for that kind in the area (after a pull or a Snarl), else the slowest of another kind there. Whether Snarl is
+  ready by the arrival still counts your own speed, the earlier arrival.
 
 - **Capture is blocked only by your own Interest Captured mark**, not by another player's.
 - **Rally and Rallying Cheer wait in a chain whose side follows anyway**, as the option text says; only full stacks

@@ -2961,15 +2961,35 @@ Jobs, Rolle) bleibt deshalb leer (CLAUDE.md, „Universell zuerst“).
   4. *Heranholen:* Hält der Begleiter dein Ziel, stehst du seit einem GCD außerhalb deiner Reichweite und bist ihm in
      dieser Zeit nicht nähergekommen, Provozieren. Nur wenn du das Fenster des Heranholens (0) hältst, Zähnefletschen
      bis zur Ankunft bereit ist oder auf diesem Horn ohnehin nicht kommt, und die Art des Gegners in diesem Gebiet
-     nicht schon einmal nicht kam. Die Ankunft schätzt RSR mit deiner Laufgeschwindigkeit (`KillOrder.OwnSpeed`, A730): der von BossModReborn gemeldeten, solange es eine meldet, sonst der selbst gemessenen. Die gemessenen Gegner liefen langsamer (Tragende Annahme a), die Schätzung kommt also eher
-     zu früh und verlangt Zähnefletschen eher früher; ohne gemessene Geschwindigkeit muss es schon bereit sein. Für
-     die Bereitschaft liegt das auf der sicheren Seite, für das Fenster des Heranholens (0) nicht: Eine zu frühe
-     Ankunft kürzt es, und 4 prüft deine LP gegen einen zu kleinen Verlust. Klein ist der Fehler, solange nur das
-     laufende Ziel dich angriffe – es schlägt nicht, während es läuft –, größer mit weiteren Gegnern, die dich
-     angreifen. Provozieren trifft das Ziel, das RSR für Einzelziele wählt (allein: das gefährlichste je LP, A541);
-     ist das nicht dein Ziel, holt es nichts heran. *Offen, mit Preis* (TODO,
-     „Crucible: Ankunftsschätzung kürzt das Fenster des Heranholens“): Konstruktion: das Fenster mit der langsamsten
-     gemessenen Annäherung eines Gegners an dich bemessen; Preis: RSR holt seltener heran, wenn deine LP knapp sind.
+     nicht schon einmal nicht kam. Die Ankunft schätzt RSR für die beiden Fragen verschieden, je auf der sicheren
+     Seite:
+     - *Bereitschaft von Zähnefletschen:* mit deiner Laufgeschwindigkeit (`KillOrder.OwnSpeed`, A730): der von
+       BossModReborn gemeldeten, solange es eine meldet, sonst der selbst gemessenen. Die gemessenen Gegner liefen
+       langsamer (Tragende Annahme a), die Schätzung kommt also eher zu früh und verlangt Zähnefletschen eher früher;
+       ohne gemessene Geschwindigkeit muss es schon bereit sein.
+     - *Fenster des Heranholens (0):* mit der langsamsten gemessenen Annäherung dieser Gegnerart in diesem Gebiet;
+       ungemessen mit der langsamsten einer anderen Art hier, ohne jede Messung mit deiner Laufgeschwindigkeit. Gemessen
+       wird an zwei Stellen, die ohnehin laufen: nach einem Heranholen der Weg vom Provozieren bis in deine Reichweite
+       über die Zeit bis zur Ankunft, Wirkzeiten des Gegners eingeschlossen (Selbstkontrolle von 4); nach einem
+       Zähnefletschen der Weg, den der Gegner im ersten GCD nach seiner Wirkzeit auf den Begleiter zu macht, nur wenn er
+       am Ende des GCD noch läuft (Selbstkontrolle von 6; wer früher ankam, stand einen Teil davon). Jede neue
+       langsamste Messung steht in der Spur als „approach: … came … y per second …“. Grund: Eine zu frühe Ankunft kürzt das Fenster, und 4 prüfte deine LP gegen einen zu
+       kleinen Verlust – klein, solange nur das laufende Ziel dich angriffe (es schlägt nicht, während es läuft), größer
+       mit weiteren Gegnern, die dich angreifen. Die langsamste Messung macht das Fenster eher zu lang; RSR holt dann
+       eher nicht heran, wenn deine LP knapp sind, und du trägst weiter bis zur Ablöse nach 1, 3 oder 6. Rest: Vor der
+       ersten Messung im Gebiet gilt deine Laufgeschwindigkeit; Zähnefletschen kommt im Crucible meist vor dem ersten
+       Heranholen und misst dann schon. Je Gebiet gelernt wie die Selbstkontrollen, weil Gegnerarten je Brett wechseln.
+     - *Optionen:* (0) Nullvariante: beide Fragen mit deiner Laufgeschwindigkeit – das Fenster zu kurz. (A) beide mit
+       der langsamsten Messung – Zähnefletschen wäre bei der wirklichen Ankunft nicht bereit, der Gegner käme ungedeckt
+       an. (B) gebaut: je Frage die sichere Seite. (C) eine feste Annäherung aus den Messungen vom 14.12.2026 – eine Zahl
+       ohne Herleitung für alle Arten (`code.md`, „Keine festen Werte“). Es überwiegt (B).
+     - *Falsifikation:* (1) *Kein Defekt:* widerlegt, gemessen liefen die Gegner 4 bis 5 y je Sekunde (Tragende Annahme
+       a), deine Laufgeschwindigkeit ist höher. (2) *Option falsch – die Messung nach Zähnefletschen unterschätzt das
+       Laufen zu dir:* Sie misst denselben Gegner beim Laufen; ein Gegner, der zum Begleiter langsamer läuft, macht das
+       Fenster nur länger (sichere Seite). (3) *Ausgeliefert, und nichts ändert sich:* wenn vor dem ersten Heranholen
+       weder ein Heranholen noch ein Zähnefletschen gemessen wurde; dann gilt deine Laufgeschwindigkeit wie bisher.
+     Provozieren trifft das Ziel, das RSR für Einzelziele wählt (allein: das gefährlichste je LP, A541);
+     ist das nicht dein Ziel, holt es nichts heran.
   5. *Ankunft abwarten:* Trägst du „Erhöhte Feindseligkeit“ (von Provozieren) und läuft dein Ziel auf dich zu, kommt
      kein Zähnefletschen nach Lage, bis es in deiner Reichweite ist – gleich, wer provoziert hat. 1 und 3 gehen vor.
   6. *Schutz nach Lage* (Einstellung „Use Snarl and Challenge …“; „How to decide who takes damage“ wählt Schwellen oder
