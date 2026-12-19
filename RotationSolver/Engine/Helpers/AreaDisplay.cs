@@ -25,7 +25,7 @@ internal static class AreaDisplay
 	private static bool? _tracedConnected;
 	private static string? _tracedSource;
 	private static DateTime _bossModStamp;
-	private static bool _bossModRead, _bossModInWorld;
+	private static bool _bossModRead, _bossModInWorld, _bossModUnreadableTraced;
 
 	internal static void Update()
 	{
@@ -153,7 +153,22 @@ internal static class AreaDisplay
 			_bossModRead = true;
 			_bossModStamp = stamp;
 			var answer = BMRInfo_IPCSubscriber.Configuration?.Invoke(["BossModuleConfig", "ProjectRadarInto3DWorld"], false);
-			_bossModInWorld = answer is [var value] && bool.TryParse(value, out var on) && on;
+			if (answer is [var value] && bool.TryParse(value, out var on))
+			{
+				_bossModInWorld = on;
+				_bossModUnreadableTraced = false;
+			}
+			else
+			{
+				// Concept 13: what RSR cannot read counts as off and is named once in the trace - here it explains why
+				// RSR draws beside a module that may draw the same cast.
+				_bossModInWorld = false;
+				if (!_bossModUnreadableTraced)
+				{
+					_bossModUnreadableTraced = true;
+					DefenseTrace.Line("area display: BossMod's settings are not readable - its projection into the world counts as off");
+				}
+			}
 		}
 
 		return _bossModInWorld;

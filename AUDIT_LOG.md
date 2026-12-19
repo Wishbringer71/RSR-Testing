@@ -37717,6 +37717,40 @@ Light) gegen den Code; jeden der 6 Funde (12-F1, 09-F2 bis 09-F6) habe ich selbs
   Bahamut oder Summon Phoenix, wenn es dort frei ist und keine Phase davor lief; fällt es erst danach in der Phase,
   wirkt die Änderung nicht. Nicht maschinenlesbar: Die Spur schreibt diese Wahl nicht.
 
+### A1192 · Schritt 3: Code gegen Konzepte 13, 14 und 17, 10 Funde geprüft (19.12.2026)
+
+Schritt 3 seines Auftrags vom 16.12.2026, am Stand 62ca1236a: Konzepte 13 (Flächenschaden und gelernte Tabellen), 14
+(Aktionsmatrix und Abgleich mit The Balance) und 17 (Maschinist) gegen den Code; jeden der 10 Funde (13-A1 bis 13-A9,
+14-A10) habe ich selbst geprüft und eingeordnet. Konzept 17 brachte keinen Fund.
+- *C, 13-A4 Flächenanzeige:* Konzept 13 verlangt, was RSR nicht lesen kann, als „aus“ zu behandeln und einmal in der
+  Spur zu nennen. Für Splatoon stand die Zeile, für BossMods Einstellung „Enable projecting radar into the 3D world“
+  nicht: Bei unlesbarer Antwort zeichnete RSR neben einem Modul, ohne dass die Spur sagte, warum. `AreaDisplay` schreibt
+  jetzt einmal je Zustandswechsel „BossMod's settings are not readable - its projection into the world counts as off“.
+- *K, Konzept 13 berichtigt:* 13-A1 Effektreichweite 0 erreicht im Code jedes Mitglied, gleich auf wen gewirkt; der
+  Wind-up der Art 1 ohne Reichweite (Head-splitting Roar 43578) öffnet die Flächenabwehr deshalb beim ersten Wirken, wie
+  der Abschnitt zur leeren Landung voraussetzt; das Konzept nannte es offen, der TODO-Eintrag „Flächenform: Wind-up der
+  Art 1 ohne Reichweite auf den Wirkenden“ ist entfernt. 13-A2 Die Fluchtbedingung fester Kreise prüft der Code einmal
+  je Wirken, im ersten Bild; ein gezeichneter Kreis bleibt bis zum Ende der Wirkzeit. Das Konzept nannte sie je Bild und
+  offen; der TODO-Eintrag „Flächenanzeige: Fluchtbedingung fester Kreise“ ist entfernt, der Preis (kein Kreis, wenn er
+  bei Wirkbeginn zu tief steht) steht im Konzept. 13-A3 Das Weichen vor BossMod gilt für den ganzen Modulkampf; das
+  Konzept beschrieb zuerst das Ziel je Wirken als geltend, jetzt den gebauten Stand und danach das Ziel (TODO
+  „Flächenanzeige: Abstimmung mit BossMods Anzeige in der Welt“ bleibt offen). 13-A5 und 13-A6 Zitate aus einem
+  Code-Kommentar und alten Optionstexten durch die sichtbaren Texte ersetzt („Skip mitigation for small area casts“,
+  „Spend only …“, „Use the invulnerability before a tankbuster nothing less survives“). 13-A7 Regel 5b senkt im Code und
+  im Modell (`learned_revision_model.py`) nur, wenn auch die höchste neue Messung mehr als einen Wurf unter der
+  niedrigsten alten liegt; das Konzept sagte „eine saubere Messung“. 13-A8 „Hit series“ und „Hit series gap“ sind zwei
+  Reiter. 13-A9 Die Zählung „2 mit LocalFile“ war falsch (gezählt 19.12.2026: 9 `LocalFile`, davon 8 gelernte); die
+  Klasse ist jetzt durch ihre Abgrenzung beschrieben, ohne Zahl.
+- *K, Konzept 14 berichtigt:* 14-A10 Apex Arrow in Mage's Ballad fällt seit Upstream c79f584a5 (26.11.2026) im Fenster
+  von mehr als 18 bis 22 s Restzeit (`SongEndAfter(22) && !SongEndAfter(18)`); das Konzept führte noch die alte
+  Bedingung als Abweichung vom Guide.
+- *Umfang:* 10 von 10 Funden eingeordnet: 1 C (13-A4), 9 K (13-A1 bis 13-A3, 13-A5 bis 13-A9, 14-A10), keiner verworfen.
+- *Prüfgrad:* statisch am Code und am Modell, Compile (0 Fehler); keine Laufzeitbeobachtung.
+- *Vorhersage:* `DefenseTrace.log` einer Sitzung mit laufendem BossMod-Modul, dessen Einstellungen RSR nicht lesen kann:
+  höchstens eine Zeile „BossMod's settings are not readable“ je Wechsel von lesbar zu unlesbar; mehr als eine je Wechsel
+  oder keine bei unlesbarer Schnittstelle zeigt, dass die Änderung nicht wirkt. Nicht maschinenlesbar: Ob die
+  Schnittstelle unlesbar war, schreibt die Spur sonst nirgends.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

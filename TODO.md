@@ -1417,14 +1417,6 @@ Ort: Flächenabwehr-Flagge (`IsHostileCastingAOEForMyDefense`, Leser im Dispatch
 Nächster Schritt: Gruppenminderungen ab zwei erreichten Mitgliedern, Spreads über alle Instanzen zählen; Code in Schritt 3.
 Konzept 13, „Wen ein gelisteter Flächencast erreicht“.
 
-### Flächenform: Wind-up der Art 1 ohne Reichweite auf den Wirkenden · N
-
-Ob ein Wind-up wie Head-splitting Roar beim ersten Wirken die Flächenabwehr öffnet, legt das Konzept nicht fest; davon
-hängt ab, ob der Folgetreffer auf die Gruppe vorab gemindert wird.
-Ort: `DataCenter.AreaCastReaches`.
-Nächster Schritt: Verhalten am Code lesen, Form festlegen; Code in Schritt 3.
-Konzept 13, „Wen ein gelisteter Flächencast erreicht“.
-
 ### Einzelabwehr der Schadensausteiler: Duty-Support-Tank als Tank erkannt? · N
 
 Ob RSR einen Duty-Support-Tank über `ClassJob` als Tank erkennt, ist unbelegt. Wird er nicht erkannt und gehört die
@@ -1505,14 +1497,6 @@ Für 181 Kegel mit Omen ohne Winkelziffern zeichnet Splatoon eine 180°-Hälfte 
 zwei Formen für eine Fläche.
 Ort: Flächenanzeige, Sperrliste der Projection.
 Nächster Schritt: diese Kegel wie die falschen Ringe in Splatoons Sperrliste eintragen; Code in Schritt 3.
-Konzept 13, „Flächenanzeige: eine richtige Anzeige je Wirken (Spiel, BossMod, Splatoon, RSR)“.
-
-### Flächenanzeige: Fluchtbedingung fester Kreise · N
-
-Gilt die Bedingung „man kann dem Kreis entkommen“ in jedem Bild, verschwindet die Markierung kurz vor dem Treffer, während
-er noch darin steht.
-Ort: Flächenanzeige, Kreise mit festem Mittelpunkt.
-Nächster Schritt: am Code prüfen, ob ein einmal gezeichneter Kreis bis zum Treffer bleibt; Code in Schritt 3.
 Konzept 13, „Flächenanzeige: eine richtige Anzeige je Wirken (Spiel, BossMod, Splatoon, RSR)“.
 
 ### Sperren vor Limit Break und Kanal: ungelisteter Cast, der alle erreicht · N

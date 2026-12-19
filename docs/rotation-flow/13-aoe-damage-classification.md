@@ -243,11 +243,8 @@ folgt aus dem, was geöffnet wird:
 **Wen die Form erreicht, aus den Spieldaten** (`DataCenter.AreaCastReaches`, je Mitglied):
 
 - Einzelzielaktion mit Reichweite (`CastType` 1, `Range` > 0): nur das Ziel.
-- Effektreichweite 0 und ein auf das Mitglied gewirkter Cast: erreicht es.
-- Art 1 ohne Reichweite und ohne Effektreichweite, auf den Wirkenden selbst gewirkt (ein Wind-up wie Head-splitting
-  Roar 43578): Wen er erreicht, legt diese Liste nicht fest. Der Abschnitt „Als „trifft niemanden" gespeichert wird
-  eine leere Landung nicht“ setzt voraus, dass er die Flagge beim ersten Wirken öffnet. *Offen* (TODO, „Flächenform:
-  Wind-up der Art 1 ohne Reichweite auf den Wirkenden“).
+- Effektreichweite 0 (außer der Einzelzielaktion davor): erreicht jedes Mitglied, gleich auf wen gewirkt. Sie ist die gescriptete gruppenweite Art. Dazu gehört der Wind-up der Art 1 ohne Reichweite, auf den Wirkenden selbst gewirkt (Head-splitting Roar 43578): Er öffnet die Flächenabwehr schon beim ersten Wirken, sodass ein Folgetreffer auf die Gruppe vorab gemindert ist. *Grund:* Ob ein Folgetreffer kommt, zeigt erst die Landung, und wo er unter anderem Namen kommt, bleibt er unverknüpft; landet der Wind-up ohne Schaden, lässt „Skip area defence for casts that missed you“ die Abwehr ab der zweiten Landung je Sitzung weg (Abschnitt „Als „trifft niemanden" gespeichert wird eine leere Landung nicht“). *Preis:* eine Abwehr je Sitzung und Wind-up ohne Folgetreffer.
+- Ein auf das Mitglied gewirkter Cast ohne Richtung (keine Linie mit Breite, kein Kegel und kein Ring mit Winkel aus dem Omen): erreicht es.
 - Kreis auf ein Ziel (`CastType` 2, `Range` > 0, nicht auf sich selbst, nicht auf den Boden): um das Ziel.
   BossModReborn beschreibt dieselben Aktionen als „Boss->players, range 6 circle, stack" (Pyric Blast 25742;
   Clawful 37693 mit „range 5“, Effektreichweite 5).
@@ -809,15 +806,7 @@ widerspricht ihr. In dieser Reihenfolge:
    gewirkt wird, mit Gebiet, Gegner-Id, Namens-Id und Modell wie Splatoons eigener Knopf. Das geschieht nur für Wirken
    mit Omen; die Sperre nimmt deshalb nie die einzige Anzeige weg, die Markierung des Spiels bleibt.
 2. *Kreis oder Linie ohne Omen:* Es zeichnet die erste Quelle, die es zeichnet:
-   - *BossMod*, wenn ein Modul läuft, „Enable projecting radar into the 3D world“ an ist (gelesen über BossMods
-     Schnittstelle `Configuration`, neu nur, wenn `Configuration.LastModified` sich ändert) und das Modul dieses Wirken
-     zeichnet. Das Modul kennt die Form aus Mitschnitten, auch wo das Wirken anders trifft, als sein Blatt sagt; RSR
-     zeichnet es dann nicht. Ein Wirken, das das Modul nicht kennt, zeichnet die nächste Quelle. Zeichnet auch Splatoons
-     Projection ein Wirken des Moduls, sperrt RSR es dort, solange das Modul läuft; RSR kann Splatoon nur über die
-     Sperrliste stillen. *Offen, mit Preis* (TODO, „Flächenanzeige: Abstimmung mit BossMods Anzeige in der Welt“):
-     Gebaut ist das Weichen für den ganzen Modulkampf, nicht je Aktion, und keine Sperre gegen die Doppelung (A921).
-     Preis bis dahin: in einem Modulkampf keine Anzeige von RSR für Wirken, die das Modul nicht kennt, und bei
-     eingeschalteter Projection zwei Formen, wo das Modul vom Blatt abweicht.
+   - *BossMod*, wenn ein Modul läuft und „Enable projecting radar into the 3D world“ an ist (gelesen über BossMods Schnittstelle `Configuration`, neu nur, wenn `Configuration.LastModified` sich ändert): Dann zeichnet RSR im ganzen Modulkampf keinen Kreis und keine Linie ohne Omen und überlässt sie dem Modul. Das Modul kennt die Form aus Mitschnitten, auch wo das Wirken anders trifft, als sein Blatt sagt. *Offen, mit Preis* (TODO, „Flächenanzeige: Abstimmung mit BossMods Anzeige in der Welt“): Ziel ist das Weichen nur für die Wirken, die das Modul zeichnet – eines, das es nicht kennt, zeichnete die nächste Quelle –, und eine Sperre der Wirken des Moduls in Splatoons Projection, solange es läuft; RSR kann Splatoon nur über die Sperrliste stillen (A921). Preis bis dahin: in einem Modulkampf keine Anzeige von RSR für Wirken, die das Modul nicht kennt, und bei eingeschalteter Projection zwei Formen, wo das Modul vom Blatt abweicht.
    - *Splatoons Projection*, wenn sie an ist und das Gebiet nicht gesperrt hat: Sie zeichnet Kreise und Linien wie RSR,
      bis auf Kreise auf einem Ziel: dort ohne dessen Trefferkreis, rund 0,5 Yalm kleiner („Splatoons Projection am
      Quelltext“); welches Maß das Spiel trifft, ist unbelegt. RSR zeichnet dann nur die Kreise, die Splatoon wegen ihrer Größe auslässt (Reichweite ab
@@ -826,11 +815,7 @@ widerspricht ihr. In dieser Reihenfolge:
    - Eine Aktion in Splatoons Sperrliste zeichnet RSR nie: Seine eine Liste gilt für beide.
    - Einen Kreis mit festem Mittelpunkt zeichnet RSR nur, wenn man ihm vor dem Treffer entkommen kann: Seine Tiefe am
      Platz des Spielers, Reichweite minus Abstand zum Mittelpunkt, ist kleiner als die Laufgeschwindigkeit
-     (`AI.PlayerSpeed` aus BossMod) mal die Restwirkzeit. Ohne Geschwindigkeit zeichnet er jeden. Ist ein Kreis einmal
-     gezeichnet, bleibt er bis zum Treffer: Sonst verschwände er, sobald die Restzeit zu kurz wird, während der Spieler
-     noch darin steht. *Offen* (TODO, „Flächenanzeige: Fluchtbedingung fester Kreise“): Gebaut ist die Bedingung je Bild
-     (A921); ob ein gezeichneter Kreis bis zum Treffer bleibt, ist nicht geprüft. *Preis:* Einen Kreis, dem er nur mit
-     Sprint oder einem Sprung entkäme, zeigt RSR nicht. Einem Kreis, der dem Ziel folgt, entkommt man nicht; er zeigt
+     (`AI.PlayerSpeed` aus BossMod) mal die Restwirkzeit. Ohne Geschwindigkeit zeichnet er jeden. Geprüft wird einmal je Wirken, im ersten Bild, in dem RSR es sieht; ein gezeichneter Kreis bleibt bis zum Treffer (Splatoon-Element mit Ablauf zum Ende der Wirkzeit). Sonst verschwände er, sobald die Restzeit zu kurz wird, während der Spieler noch darin steht. *Preis:* Einen Kreis, dem er nur mit Sprint oder einem Sprung entkäme, zeigt RSR nicht, ebenso keinen, in dem er bei Wirkbeginn zu tief steht und dem er erst nach einer Bewegung aus anderem Grund entkommen könnte – ohne Anzeige hat er für diese Bewegung keinen Anlass. Einem Kreis, der dem Ziel folgt, entkommt man nicht; er zeigt
      den anderen, wo sie nicht stehen sollen, und wird immer gezeichnet.
 3. *Kegel und Ringe ohne Omen:* Ihren Winkel oder Innenkreis nennt das Blatt nicht; ein Modul kennt ihn, wo es die
    Aktion verwendet, und BossMods Anzeige in der Welt zeichnet ihn dann. Sonst kennt keine Quelle die Form. RSR zeichnet
@@ -1671,8 +1656,7 @@ solche Messung setzt den Eintrag, auch eine, die den Wert nicht hebt (A446). Son
 unter 10 % fremder Minderung als 22,5 %, unter der Größe einer großen Barriere, und die Größenregel könnte die Minderung
 auslassen. Eine Minderung anderer Spieler, die beim Einschlag steht, macht den erwarteten Treffer kleiner, und die
 Größenregel spart dann die eigene, solange der Rest niemanden unter die Heilschwelle drückt und unter einem großen
-Schild bleibt; eine eigene, eben gelegte Minderung ebenso. Das ist die Frage der Einstellung
-(„whose measured damage would leave everybody above …"), am Treffer, wie er landet.
+Schild bleibt; eine eigene, eben gelegte Minderung ebenso. Das ist die Frage der Einstellung „Skip mitigation for small area casts“ („a measured area cast that leaves everybody above the healing line raises no party mitigation“), am Treffer, wie er landet.
 
 **Eine unterschätzte Aktion wird nicht gemindert, und in einem Savage-Kampf ist das ein Wipe.** Der ernsteste Einwand,
 und für synchronisierte Messungen trägt er kaum: Die bezifferte Minderung ist herausgerechnet (Absatz
@@ -1803,8 +1787,7 @@ Sicherheit vor Schaden, gewichtet mit der Wahrscheinlichkeit – gewichtet die b
 
 Daraus der tragende Grundsatz: **Ein Wert, den die laufende Spielversion und das laufende Messverfahren nicht bestätigt
 haben, darf Schutz auslösen, aber keinen einsparen.** Einsparend gelesen gilt er als unbewertet, und unbewertet heißt
-überall: schützen („unbewertet heißt mindern"; „Spend only the mitigation a measured tankbuster needs" gilt laut Text
-nur „against a tankbuster the table has measured"; die Hilfe für den anderen Tank geht). Schützend gelesen gilt er
+überall: schützen („unbewertet heißt mindern"; „Spend only the mitigation a measured tankbuster needs" gilt laut Text nur „against a measured tankbuster“; die Hilfe für den anderen Tank geht). Schützend gelesen gilt er
 weiter – das ist „solange anwendung der bisherigen erkenntnisse" in der Richtung, in der ein Irrtum nur Schaden kostet.
 In der einsparenden Richtung weicht der Grundsatz vom Wortlaut seines Auftrags ab; so hat er es entschieden (Abschnitt
 „Seine Entscheidung: asymmetrisch"). Alles Übrige ist aus seinen Regeln entschieden und im Abschnitt „Die Regeln“
@@ -2025,11 +2008,9 @@ Maximalgesundheit, Erdbeben mit 16 und mit 37 %.
   Punkte öfter als nie senken); nie senken (gegen „dauerhaft unwidersprochen").
 
 **5b. Senken nach klarem Abfall: sein „manchmal ist etwas nach einschlag klar erkennbar".** Die übernommene Schicht ist
-auch widerlegt, wenn ihre sauberen Messungen – mindestens zwei – nicht mehr als einen Schadenswurf auseinanderliegen und
-eine saubere Messung der laufenden Revision um mehr als einen Wurf unter der niedrigsten von ihnen liegt. Ein fester
+auch widerlegt, wenn ihre sauberen Messungen – mindestens zwei – nicht mehr als einen Schadenswurf auseinanderliegen und jede saubere Messung der laufenden Revision, also auch ihre höchste, um mehr als einen Wurf unter der niedrigsten von ihnen liegt. Liegt eine neue Messung nahe am alten Wert, ist der Treffer nicht erkennbar geändert, und eine spätere tiefere senkt nicht. Ein fester
 Treffer, der um mehr fällt, als der Wurf erklärt, ist geändert; mehr Messungen sagen darüber nichts Neues. Bei einer
-einzigen alten Messung ist nicht erkennbar, ob die Aktion streut: Dann braucht es zwei neue, die nicht mehr als einen
-Wurf auseinanderliegen und um mehr als einen Wurf unter ihr liegen.
+einzigen alten Messung ist nicht erkennbar, ob die Aktion streut: Dann braucht es zwei neue, die nicht mehr als einen Wurf auseinanderliegen und um mehr als einen Wurf unter ihr liegen; ohne saubere alte Messung unter dem übernommenen Wert.
 
 Gerechnet (`learned_revision_model.py`, 20 000 Läufe je Fall, Schwelle 25 %, 12 Casts nach dem Wechsel; Annahmen dort
 benannt): falsch ausgelassener Schutz je Cast
@@ -2604,7 +2585,8 @@ Konstruktion: zwei Felder je Eintrag, und eine Aktion mehrerer Wirkender zeigt d
 | Area hits | `HostileCastingAreaPotential` mit Revision | Aktion (Client-Name, Id), Anteil, Zustand, Messungen dieser Version |
 | Tankbusters | `TankbusterPotential` mit Revision | Aktion, ungemindert, unter Verwundbarkeit, Seriendauer, „aimed only", Zustand, Messungen; „in the AoE list", wenn die Flächenliste ihn führt (A337) |
 | Area series | `AreaSeriesSpan` mit Revision | Aktion, Dauer der Serie (gezeigt der Wert nach Regel 4; den Zustand je Eintrag zeigt der Reiter nicht, die Zählung je Speicher die Kopfzeile des `DefenseTrace.log`) |
-| Hit series | `HitSeriesOnPlayer` und `HitSeriesGapOnPlayer` mit Revision | Aktion, Treffer in Folge, längste Pause (wie „Area series“) |
+| Hit series | `HitSeriesOnPlayer` mit Revision | Aktion, Treffer in Folge (wie „Area series“) |
+| Hit series gap | `HitSeriesGapOnPlayer` mit Revision | Aktion, längste Pause zwischen zwei Treffern in Sekunden (wie „Area series“) |
 | Sleep outcomes | `SleepOutcomes` mit `SleepLocks` | Aktion, gestoppt (längste Zeit bis zum Abbruch), ausgegangen (größter Rest), Sperre „Schlaf stoppt es nicht" mit Zustand |
 | Sleep kinds | `SleepResistantKinds` mit `SleepLocks` | Gegnerart (Id, Name eines Gegners dieser Art im Umkreis, falls einer da ist), Abweisungen, Zustand |
 | Sleep limits | `SleepDiminishing` mit `SleepLocks` | Gegnerart, Grenze, Zustand |
@@ -2652,8 +2634,7 @@ das Protokoll die Quelle.
 „asymmetrisch“ regelt nur die einsparende Richtung; schützend gilt ein übernommener Wert „wie bisher“, also bis zu
 seiner Widerlegung. Ohne Stufe 6 stiegen die nur schützend gelesenen Speicher der Klasse unten nur und fielen nie.
 
-**Klasse** (alle gelernten Speicher in `OtherConfiguration.Files`; Umfang: 28 Speicher mit `LearnedFile` und 2 mit
-`LocalFile`, gezählt am 16.12.2026): Fläche, Tankbuster, Zieltreffer mit Revision (Stufen 1 bis 3); DoT mit eigener
+**Klasse** (alle gelernten Speicher in `OtherConfiguration.Files`, ob als `LearnedFile` mit Zusammenführung oder als `LocalFile` ohne; nicht dazu gehört `RotationSolverRecord`, das nichts aus dem Kampf lernt): Fläche, Tankbuster, Zieltreffer mit Revision (Stufen 1 bis 3); DoT mit eigener
 Schicht je Version (Konzept 08, „Aufbau von H1 mit Lernen“, Punkt *Spielversion*); die Sperren mit Spielversion je
 Sperre (Stufe 4: Schlaf, Pyretisch, Marker ohne Treffer); `AreaPotentialUnmitigated` ohne Bedeutung im Spiel (Stufe 1,
 Umfang). Stufe 6 trägt:
@@ -2931,8 +2912,7 @@ tödlich, und dort, wo eine Minderung ihn abgefangen hätte.
    „Die Stufen“, Zeile „Streckungsbaustein“: Nach einer Auslöseraktion ruht die übrige eigene Abwehr, bis ihre Wirkung
    laut Wirktext ausläuft) und die Reprisal-Rückhaltung für einen angekündigten Raidwide gelten weiter.
 3. *„Unbewertet heißt beim Tank die alte Abwehr – die kann Unverwundbarkeit oder Living Dead ziehen."* Widerlegt am
-   Optionstext: Die Unverwundbarkeit gegen einen gemessenen Tankbuster gibt einer ungemessenen Aktion nichts („an action
-   not yet measured … gets nothing"); die alte Abwehr nimmt Minderungen.
+   Optionstext: Die Unverwundbarkeit gegen einen gemessenen Tankbuster gibt einer ungemessenen Aktion nichts („An unmeasured cast or a first-seen marker gets nothing“); die alte Abwehr nimmt Minderungen.
 
 ### Verworfen
 
@@ -3009,8 +2989,7 @@ Aussage für Aussage, statisch (Selbstprüfung, kein unabhängiges Audit):
   über `SleepInterruptWatch`, DoT über `DotOnParty.Learned`, Serie über `HitSeries`, Pyretisch über `ActionPenaltyWatch`.
 - „Unbewertet schützt" je einsparendem Leser: Größenregel (`AreaCastIsWorthMitigating`: ohne Wert `true`),
   BossModReborn-Raidwide (`BmrRaidwideIsSmallListedCast`: ohne Wert nicht gehalten), angekündigter Treffer klein (ohne
-  Wert `false`), Tankbuster-Plan (Text von „Spend only …": „against a tankbuster the table has measured"; die
-  Unverwundbarkeit ebenso: „an action not yet measured … gets nothing"), Hilfe für den anderen Tank
+  Wert `false`), Tankbuster-Plan (Text von „Spend only …“: „against a measured tankbuster“; die Unverwundbarkeit ebenso: „An unmeasured cast or a first-seen marker gets nothing“), Hilfe für den anderen Tank
   (`MeasuredHitCallsForNoHelp` nur über `AimedTankbusterLeaves` mit Messwert).
 - Beispiel 1: `TankbusterTable.Record` prüft weder die ganze Gesundheit noch, ob der Getroffene lebt; der Wert steigt
   nur (`raised`). `TankbusterForecast` nimmt einen Cast, der gelistet oder gelernt ist (`IsLearned`), auch einen, der
