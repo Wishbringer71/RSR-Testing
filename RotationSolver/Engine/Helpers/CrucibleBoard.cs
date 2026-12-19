@@ -153,6 +153,14 @@ internal static partial class CrucibleBoard
 	// critical hit adds. Until measured, as measured in two Crucible sessions: 68 % of the team's damage was the player's,
 	// a critical hit dealt 1.42 times a plain one - fallbacks from measurement, not game values.
 	private static double _playerDamage, _playerPhysical, _playerMagic;
+	private static uint _largestOwnHit;
+	private static uint _largestHitArea;
+
+	/// <summary>
+	/// K12 (A1217): the most damage one of the player's hits dealt one enemy in this area (a board), critical and direct
+	/// hits included; 0 before a hit here.
+	/// </summary>
+	internal static uint LargestOwnHit => _largestHitArea == DataCenter.TerritoryID ? _largestOwnHit : 0u;
 
 	// Review A830: the familiars' damage by its kind, and the player's damage taken in all and from enemy auto-attacks - the
 	// one part of his load a faster team provably shortens - since RSR loaded.
@@ -2289,6 +2297,14 @@ internal static partial class CrucibleBoard
 	// A830: a hit of the player's own - its kind and whether it was critical.
 	private static void RecordPlayerDamage(uint action, EffectEntry entry, uint amount)
 	{
+		// A1217: the largest single hit in this area - a board, each with its own rank.
+		if (_largestHitArea != DataCenter.TerritoryID)
+		{
+			_largestHitArea = DataCenter.TerritoryID;
+			_largestOwnHit = 0u;
+		}
+
+		_largestOwnHit = Math.Max(_largestOwnHit, amount);
 		_paceHits++;
 		_playerDamage += amount;
 		if (AttackTypeKind.IsPhysical(entry.AttackType))

@@ -38908,6 +38908,27 @@ Mechanik des Bretts verlangt (A971)*, *Vertrag*.
   Gattungen, gleiche Namen und Ordinale. `code.md`, „Verträge“, nennt den dritten Vertrag.
 - *Prüfgrad:* Prüfskript mit Selbsttest, am echten und am verfälschten Quelltext gelaufen.
 
+### A1217 · Crucible: keine Fläche auf Abaddon unter deinem größten Treffer (19.12.2026)
+
+Auftrag „todo im vollen loop abarbeiten“, Beastmaster-Vorrang. Konzept 21, K12, *Morpho und Abaddon, Drachen-Kampf,
+Brett 5 – erst danach*.
+- *Fehler:* Die Tötungsregel hielt das abaddon piece (14655) als Ziel zurück, solange ein morpho piece (14656) lebt,
+  ließ Flächen auf ihn aber ohne Grenze zu. Sanken seine LP unter einen deiner Treffer, tötete eine Fläche ihn vor dem
+  letzten Morpho; danach frisst keiner die Morphos, und jeder weitere Morpho-Tod verwirrt dich (Delusion Dust).
+- *Optionen, Abwägung, Falsifikation:* im Konzept: (0) Nullvariante, (A) nie eine Fläche, (B) Flächen bis zu seinen LP
+  unter deinem größten Treffer – gewählt, (C) GluttonyCombos 35 % – verworfen.
+- *Umsetzung:* `CrucibleBoard.LargestOwnHit` (größter einzelner Treffer des Spielers im Gebiet, aus
+  `RecordPlayerDamage`, je Gebiet neu); `KillOrder.NotBefore` trägt statt des Schalters `NoArea` die Flächenregel
+  (`AreaRule.Allowed`, `Never`, `UnderOwnHit`); für Abaddon `UnderOwnHit`: Liegen seine LP bei höchstens diesem
+  Treffer, sperrt `MustNotBeHit` jede Fläche auf ihn; Spurzeile „kill rule: … - no area: … HP, under your largest hit
+  here …“ einmal je Gegner und Gebiet. `fixed_values.json`: Codezeilen der beiden Einträge nachgezogen (Ids
+  unverändert).
+- *Grenze:* Flächen deines Begleiters sperrt das nicht; ein Treffer größer als jeder gemessene im Gebiet bleibt.
+- *Vorhersage:* `crucible-abaddon-area-line-form` (each, Form der Zeile). Von Hand im Drachen-Kampf auf Brett 5: Nach
+  der Zeile „no area“ trifft keine Fläche des Spielers das abaddon piece (ACT, Zeile 22 mit seiner Id fehlt), solange
+  ein morpho piece lebt; widerlegt, wenn er vor dem letzten Morpho durch eine Fläche des Spielers fällt.
+- *Prüfgrad:* statisch, Compile, Prüfskripte; Laufzeit nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

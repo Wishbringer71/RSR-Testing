@@ -4017,15 +4017,34 @@ Tablitauren; die übrigen stehen auf Blättern, Modulen und fremden Feldnotizen 
   „Killing MorphoPiece will cause confuse debuff as well, must be eaten by AbaddonPiece"; sein Zauber Delusion Dust
   trifft jeden mit „Confused", eorzeantavern). Ein abaddon piece ist kein Ziel, solange ein morpho piece lebt: Er
   frisst sie (BossModReborn: „Don't kill until all MorphoPiece are dead"; GluttonyCombo: nie vor ihnen töten). Ihn
-  treffende Flächen bleiben erlaubt: Er hat viele LP, und erst sein Fall vor dem letzten Morpho schadet. Die Erlaubnis
-  gilt aber auch, wenn seine LP unter einen deiner Flächentreffer sinken; dann tötet eine Fläche ihn vor dem letzten
-  Morpho, und der Tod jedes weiteren Morpho verwirrt dich. *Offen, mit Preis* (TODO,
-  „Crucible: Flächen auf Abaddon ohne Grenze seiner LP“): Konstruktion: Flächen auf ihn bleiben erlaubt, solange seine
-  LP über deinem größten Flächentreffer liegen. Preis: Darunter warten deine Flächen auf die Gegner bei ihm, und der
-  Kampf dauert länger. *Verworfen:* GluttonyCombos „bis 35 % anschlagen und halten" – eine Zahl ohne Herleitung; die
-  Zeit bis zum Fressen kürzt es nicht, und seine Regeneration (Rehabilitation, eine Minute, mit jedem Morpho erneuert;
-  ob Brechende Welle sie entfernt, ist unbelegt) hebt den Halt wieder. Lebt kein Abaddon mehr, fallen Morphos wie
-  jeder Gegner (Wit's End verwirrt nach 16 Stufen ohnehin).
+  treffende Flächen bleiben erlaubt, solange seine LP über deinem größten Treffer in diesem Gebiet liegen; darunter
+  trifft ihn keine Fläche mehr, bis kein Morpho mehr lebt (A1217; `KillOrder`, Regel „erst danach" mit Flächengrenze,
+  Spurzeile „kill rule: … - no area: … HP, under your largest hit here …"). *Grund:* Er hat viele LP, und erst sein Fall vor dem letzten Morpho schadet: Dann frisst ihn keiner
+  mehr, und der Tod jedes weiteren Morpho verwirrt dich (Delusion Dust). Eine Fläche, die ihn bei wenigen LP trifft,
+  tötet ihn so. *Maß:* der größte Schaden eines einzelnen deiner Treffer auf einem Gegner in diesem Gebiet
+  (`CrucibleBoard.LargestOwnHit`, aus jedem Treffer des Spielers im Brett, kritisch und direkt eingeschlossen) – ein
+  Gebiet ist ein Brett, und jedes Brett hat seinen Rang. Ein Einzelziel-Treffer zählt mit, obwohl nur Flächen ihn
+  erreichen: Das Maß liegt so eher zu hoch, und zu hoch kostet Zeit, zu niedrig Verwirrung.
+  *Optionen:* (0) Nullvariante: Flächen immer erlaubt – eine Fläche tötet ihn bei wenigen LP vor dem letzten Morpho.
+  (A) Nie eine Fläche auf ihn, solange ein Morpho lebt: Sie wartet auch, wo er voll ist und keine Gefahr besteht, und
+  das Rudel bei ihm fällt langsamer. (B) Gebaut: Flächen bis zu seinen LP unter deinem größten Treffer. (C)
+  GluttonyCombos „bis 35 % anschlagen und halten" – verworfen: eine Zahl ohne Herleitung; die Zeit bis zum Fressen
+  kürzt es nicht, und seine Regeneration (Rehabilitation, eine Minute, mit jedem Morpho erneuert; ob Brechende Welle sie
+  entfernt, ist unbelegt) hebt den Halt wieder.
+  *Abwägung im Kampf:* (B) stärkt: Er fällt nicht vor dem letzten Morpho durch eine deiner Flächen, und solange er
+  viele LP hat, treffen deine Flächen das Rudel um ihn wie bisher. Schwäche: Darunter warten deine Flächen auf die
+  Gegner bei ihm, und der Kampf dauert länger. Chance: Seine Regeneration hebt seine LP wieder über das Maß, dann sind
+  Flächen wieder erlaubt. Bedrohung: ein Treffer größer als jeder gemessene in diesem Gebiet; die Flächen deines
+  Begleiters (Entfesseln, Tempered Release) lenkt RSR nicht über diese Sperre. (0) kostet Verwirrung je weiteren Morpho,
+  (A) Schaden im ganzen Kampf. Es überwiegt (B).
+  *Falsifikation:* (1) *Kein Defekt:* Er hat so viele LP, dass eine Fläche ihn nie tötet – widerlegt, wo er durch
+  Treffer, die ihm gelten (Flächen um das Rudel, dein Begleiter), unter einen Treffer sinkt; seine Regeneration hebt ihn
+  nur zeitweise. (2) *Option falsch:* Vor dem ersten Treffer im Gebiet ist das Maß 0, und jede Fläche bleibt erlaubt;
+  zu Beginn des Kampfs hat er volle LP, und deine Treffer der Kämpfe davor auf dem Brett zählen mit. (3) *Ausgeliefert,
+  und nichts ändert sich?* Wenn sein Fall aus dem Schaden deines Begleiters kommt, oder wenn er fällt, bevor seine LP
+  einmal unter dem Maß gesehen wurden (ein Treffer größer als jeder gemessene); dann fehlt vor seinem Fall die Zeile
+  „no area".
+  Lebt kein Abaddon mehr, fallen Morphos wie jeder Gegner (Wit's End verwirrt nach 16 Stufen ohnehin).
 - *Myconiden, Gedankenschinder-Kampf, Brett 5 – nur am Ort:* Ein myconid piece (14634) fällt nur in einer Pfütze von
   Void Water III, solange der mindflayer piece (14633) lebt – außerhalb kein Ziel, keine Fläche. Außerhalb legt sein
   Tod Spore Spill (49196, 6 Yalm, 1 s, Gift) und eine Pilzzone; in der Pfütze nicht (Spieltext im Kampf:

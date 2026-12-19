@@ -132,6 +132,9 @@ What this release changes in the fight. For the whole distance from upstream, se
   Soul Crush now count as well, for the reserve, the horn choice and the team. The reserve now weighs what a use costs
   in the dearest such fight still ahead, not the largest loss on the board, so it no longer keeps the familiar off a
   horn before a light fight with an interrupt.
+- **No area attack fells the abaddon piece while a morpho piece lives.** Areas that caught it were allowed for its many
+  HP; once its HP fell within one of your hits, an area could fell it before the last morpho, and every further morpho
+  death then confused you. Areas now leave it once its HP are within your largest hit on that board.
 
 - **Capture is blocked only by your own Interest Captured mark**, not by another player's.
 - **Rally and Rallying Cheer wait in a chain whose side follows anyway**, as the option text says; only full stacks

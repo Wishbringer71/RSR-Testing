@@ -70,6 +70,13 @@
   "match": "crucible: BossModReborn names an interruptible caster in battles ([0-9]+, )*27(, [0-9]+)* - each counts as a fight with an interrupt$"
  },
  {
+  "id": "crucible-abaddon-area-line-form",
+  "archive": "A1217",
+  "kind": "each",
+  "situation": "kill rule: .+ - no area: ",
+  "match": "kill rule: .+ - no area: [0-9]+ HP, under your largest hit here [0-9]+$"
+ },
+ {
   "id": "bell-follow-up-not-chosen",
   "archive": "A1207",
   "kind": "absent",

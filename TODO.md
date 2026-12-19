@@ -344,14 +344,6 @@ Ort: Nutzung des Horns außerhalb eines Kampfs (Horn der Rückkehr, Regel 1).
 Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
 Konzept 21, „Horn der Rückkehr“.
 
-### Crucible: Flächen auf Abaddon ohne Grenze seiner LP · N
-
-Sinken die LP des abaddon piece unter einen deiner Flächentreffer, tötet eine Fläche ihn vor dem letzten Morpho; der
-Tod jedes weiteren Morpho verwirrt dich.
-Ort: Zielwahl im Drachen-Kampf, Brett 5 (K12, Morpho und Abaddon).
-Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
-Konzept 21, „K12 – Tötungsregeln der Bretter“.
-
 ### Crucible: Guerrilla Tactics des Feiglingsmessers nicht gewogen · N
 
 Nach einer Flucht gibt das Feiglingsmesser +18 % Schaden und +4 % Ausweichen; die Skala wiegt beides mit 0 und kann

@@ -1509,7 +1509,7 @@
   },
   {
    "file": "RotationSolver/Engine/Helpers/KillOrder.cs",
-   "code": "(14656, 14655, true), // morpho piece while an abaddon piece lives: its death confuses you",
+   "code": "(14656, 14655, AreaRule.Never), // morpho piece while an abaddon piece lives: its death confuses you",
    "values": [
     "14656",
     "14655"
@@ -1520,7 +1520,7 @@
   },
   {
    "file": "RotationSolver/Engine/Helpers/KillOrder.cs",
-   "code": "(14655, 14656, false), // abaddon piece while a morpho piece lives: it must eat them first",
+   "code": "(14655, 14656, AreaRule.UnderOwnHit), // abaddon piece while a morpho piece lives: it must eat them first",
    "values": [
     "14655",
     "14656"
