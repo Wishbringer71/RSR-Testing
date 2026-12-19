@@ -344,16 +344,6 @@ Ort: Nutzung des Horns außerhalb eines Kampfs (Horn der Rückkehr, Regel 1).
 Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
 Konzept 21, „Horn der Rückkehr“.
 
-### Crucible: Kinship-Ordinale aus BossModReborn ohne Vertragsprüfung · N
-
-RSR castet BossModReborns `BST.Kinship` als Zahl in `BeastmasterKinType` (Empfehlung des Kaders, Unterbrecher je Kampf).
-Fügt BossModReborn eine Art ein oder ordnet um, empfiehlt der Kader die falsche Gattung, und der Seelen-Begleiter wird
-für einen Kampf ohne Unterbrechung zurückgehalten oder für den Kampf mit Confound nicht.
-Ort: `check_bmr_contract.py` prüft nur `SpecialMode` und `PredictedDamageType`.
-Nächster Schritt: Anforderung in Konzept 08, „Die Schadensart aus BossModReborn ist benutzbar“, dann die Prüfung um
-`BST.Kinship` gegen `BeastmasterKinType` erweitern (Namen mit Endung „kin“), mit Selbsttest.
-Konzept 08 und Konzept 21, „K4“.
-
 ### Crucible: Flächen auf Abaddon ohne Grenze seiner LP · N
 
 Sinken die LP des abaddon piece unter einen deiner Flächentreffer, tötet eine Fläche ihn vor dem letzten Morpho; der

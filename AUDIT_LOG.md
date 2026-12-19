@@ -38890,6 +38890,24 @@ Auftrag „todo im vollen loop abarbeiten“, Beastmaster-Vorrang. Konzept 21, K
 - *Prüfgrad:* statisch, Compile, Prüfskripte; Zuordnung gegen xivapi-Blatt und BossModReborn-Quelltext geprüft, nicht
   gegen den Client; Laufzeit nicht beobachtet.
 
+### A1216 · Vertragsprüfung hält die Kinship-Ordinale aus BossModReborn (19.12.2026)
+
+Auftrag „todo im vollen loop abarbeiten“, Beastmaster-Vorrang; Defekt aus A1215. Konzept 21, K7, *Gattungen, die eine
+Mechanik des Bretts verlangt (A971)*, *Vertrag*.
+- *Fehler:* RSR castet `BMRPreferredKinship.Kinship` (BossModReborns `BST.Kinship`) in `BeastmasterKinType` – im
+  Kader (`KinNeeds.Of`), im Fenster der Kinships und seit A1215 für die Unterbrecher je Kampf. `check_bmr_contract.py`
+  hielt nur `SpecialMode` und `PredictedDamageType`; eine eingeschobene Gattung bei BossModReborn hätte den Kader still
+  die falsche Gattung empfehlen und den Seelen-Begleiter für den falschen Kampf zurückhalten lassen.
+- *Optionen:* (0) Nullvariante – der Bruch zeigt sich erst im Kampf. (A) Eigene Kopie von BossModReborns Enum unter
+  dessen Namen – verworfen: verschiebt nur die Stelle des Casts. (B) Die vorhandene Prüfung um ein Paar mit
+  Namenszuordnung („kin“) erweitern – gewählt, eine Zuordnung und Selbsttestfälle.
+- *Umsetzung:* `CONTRACTS` je Paar (Datei und Enum beider Seiten, Namenszuordnung), `compare_enum`, `fetch(path)`;
+  Aufruf mit bis zu zwei lokalen Dateien. Selbsttest: Zuordnung passt, ohne Zuordnung nicht, eingeschobene und falsch
+  benannte Gattung gemeldet. Regressionsnachweis: eine Kopie von BossModReborns `BST.cs` (e5bdd0b) mit eingeschobener
+  Gattung vor Cloud ergibt exit 1 mit sieben Zeilen; der Stand vorher prüfte `BST.cs` gar nicht. Am Original: neun
+  Gattungen, gleiche Namen und Ordinale. `code.md`, „Verträge“, nennt den dritten Vertrag.
+- *Prüfgrad:* Prüfskript mit Selbsttest, am echten und am verfälschten Quelltext gelaufen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

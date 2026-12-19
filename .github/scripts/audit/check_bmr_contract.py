@@ -5,14 +5,19 @@
 (`RotationSolver/Engine/Data/BossModEnums.cs`): `(PredictedDamageType)damageType`, `(SpecialMode)...`. Nothing in the
 compiler ties those numbers to BossModReborn's own enums (`BossMod/Encounters/AIHints.cs`, moved there in BossModReborn 6489ec632) - should BossModReborn insert
 or reorder a member, a raidwide arrives here as a tankbuster, or a no-movement window as Pyretic, and every rule reading
-them decides on the wrong event (CLAUDE.md, "Verträge"). This reads BossModReborn's file from its repository and
+them decides on the wrong event (CLAUDE.md, "Verträge"). This reads BossModReborn's files from its repository and
 compares member by member: name and ordinal, in both directions. Before A362 nothing checked it.
 
-The file comes from raw.githubusercontent.com (main branch), tried three times. Unreachable, the check fails with that
-reason rather than passing: a silent pass would look like an unchanged contract.
+The Crucible's preferred kinships come the same way (`BMRPreferredKinship.Kinship`, BossModReborn's `BST.Kinship` in
+`BossMod/Automation/Actions/Definitions/Melee/BST.cs`) and are cast into `BeastmasterKinType`; a shifted member would
+have the team recommend the wrong kin and hold the Soulkin familiar for the wrong fight (concept 21, K7, "Vertrag").
+RSR names those members with the ending "kin" (`Soul` is `Soulkin`), `None` alike.
 
-Usage: python3 .github/scripts/audit/check_bmr_contract.py [path-to-AIHints.cs]
-Exit code 1 when the ordinals differ, a member is missing on either side, or the file cannot be read.
+The files come from raw.githubusercontent.com (main branch), each tried three times. Unreachable, the check fails with
+that reason rather than passing: a silent pass would look like an unchanged contract.
+
+Usage: python3 .github/scripts/audit/check_bmr_contract.py [path-to-AIHints.cs [path-to-BST.cs]]
+Exit code 1 when the ordinals differ, a member is missing on either side, or a file cannot be read.
 """
 import re
 import sys
@@ -20,9 +25,26 @@ import time
 import urllib.request
 from pathlib import Path
 
-RSR = Path('RotationSolver/Engine/Data/BossModEnums.cs')
-BMR_URL = 'https://raw.githubusercontent.com/FFXIV-CombatReborn/BossmodReborn/main/BossMod/Encounters/AIHints.cs'
-ENUMS = ('SpecialMode', 'PredictedDamageType')
+BMR_RAW = 'https://raw.githubusercontent.com/FFXIV-CombatReborn/BossmodReborn/main/'
+AIHINTS = 'BossMod/Encounters/AIHints.cs'
+BST = 'BossMod/Automation/Actions/Definitions/Melee/BST.cs'
+
+
+def same(member):
+    return member
+
+
+def kin(member):
+    """RSR's name of a member of BossModReborn's BST.Kinship."""
+    return member if member == 'None' else member + 'kin'
+
+
+# (RSR file, RSR enum, BossModReborn file, BossModReborn enum, RSR's name of a BossModReborn member)
+CONTRACTS = (
+    (Path('RotationSolver/Engine/Data/BossModEnums.cs'), 'SpecialMode', AIHINTS, 'SpecialMode', same),
+    (Path('RotationSolver/Engine/Data/BossModEnums.cs'), 'PredictedDamageType', AIHINTS, 'PredictedDamageType', same),
+    (Path('RotationSolver/Rotations/Limited/Beastmaster/BeastmasterRotation.cs'), 'BeastmasterKinType', BST, 'Kinship', kin),
+)
 
 COMMENT = re.compile(r'//[^\n]*|/\*.*?\*/', re.DOTALL)
 DOC_ATTR = re.compile(r'\[[^\]]*\]')
@@ -49,35 +71,43 @@ def members(source, name):
     return result
 
 
-def compare(rsr_source, bmr_source):
-    """Every difference, as lines; empty when both sides agree."""
+def compare_enum(rsr_source, rsr_name, bmr_source, bmr_name, rename=same):
+    """Every difference between RSR's enum `rsr_name` and BossModReborn's `bmr_name`, as lines; `rename` gives RSR's
+    name of a BossModReborn member. Empty when both sides agree."""
+    ours, theirs = members(rsr_source, rsr_name), members(bmr_source, bmr_name)
+    if ours is None or theirs is None:
+        return [f'{rsr_name}: not found in {"RSR" if ours is None else "BossModReborn"}']
     problems = []
-    for name in ENUMS:
-        ours, theirs = members(rsr_source, name), members(bmr_source, name)
-        if ours is None or theirs is None:
-            problems.append(f'{name}: not found in {"RSR" if ours is None else "BossModReborn"}')
-            continue
-        for member, value in theirs.items():
-            if member not in ours:
-                problems.append(f'{name}.{member} = {value} in BossModReborn has no member in RSR')
-            elif ours[member] != value:
-                problems.append(f'{name}.{member} is {value} in BossModReborn, {ours[member]} in RSR')
-        for member, value in ours.items():
-            if member not in theirs:
-                problems.append(f'{name}.{member} = {value} in RSR is gone from BossModReborn')
+    theirs = {rename(member): value for member, value in theirs.items()}
+    for member, value in theirs.items():
+        if member not in ours:
+            problems.append(f'{rsr_name}.{member} = {value} in BossModReborn has no member in RSR')
+        elif ours[member] != value:
+            problems.append(f'{rsr_name}.{member} is {value} in BossModReborn, {ours[member]} in RSR')
+    for member, value in ours.items():
+        if member not in theirs:
+            problems.append(f'{rsr_name}.{member} = {value} in RSR is gone from BossModReborn')
     return problems
 
 
-def fetch():
+def compare(rsr_source, bmr_source):
+    """Every difference of the two enums from AIHints.cs, as lines; empty when both sides agree."""
+    problems = []
+    for name in ('SpecialMode', 'PredictedDamageType'):
+        problems += compare_enum(rsr_source, name, bmr_source, name)
+    return problems
+
+
+def fetch(path):
     last = None
     for attempt in range(3):
         try:
-            with urllib.request.urlopen(BMR_URL, timeout=20) as response:
+            with urllib.request.urlopen(BMR_RAW + path, timeout=20) as response:
                 return response.read().decode('utf-8-sig')
         except OSError as error:  # URLError and timeouts are OSErrors
             last = error
             time.sleep(2 * (attempt + 1))
-    raise SystemExit(f"BossModReborn's AIHints.cs could not be read ({last}) - the contract is unchecked, not unchanged")
+    raise SystemExit(f"BossModReborn's {path} could not be read ({last}) - the contract is unchecked, not unchanged")
 
 
 def self_test():
@@ -93,21 +123,42 @@ def self_test():
     assert any('not found in BossModReborn' in p for p in compare(ours, 'enum Other { A }')), 'a missing enum is reported'
     explicit = 'public enum SpecialMode { Normal = 0, Pyretic = 0x1 }\npublic enum PredictedDamageType { None, Tankbuster }'
     assert compare(ours, explicit) == [], 'hex values are read'
-    print('self-test ok: implicit and explicit ordinals, an inserted member, a dropped member and a missing enum')
+    kins = 'public enum BeastmasterKinType : byte\n{\n    /// <summary></summary>\n    None = 0,\n    Beastkin = 1,\n    Soulkin = 2,\n}'
+    bst = 'public enum Kinship : byte\n{\n    None,\n    Beast,\n    Soul\n}'
+    assert compare_enum(kins, 'BeastmasterKinType', bst, 'Kinship', kin) == [], \
+        'a kinship named with the ending "kin" in RSR matches, None alike'
+    assert compare_enum(kins, 'BeastmasterKinType', bst, 'Kinship') != [], 'without the renaming the names differ'
+    shifted = 'public enum Kinship : byte { None, Beast, Vile, Soul }'
+    found = compare_enum(kins, 'BeastmasterKinType', shifted, 'Kinship', kin)
+    assert any('Soulkin is 3' in p for p in found) and any('Vilekin' in p for p in found), \
+        'a kinship inserted before Soul shifts it and is reported, and the new one too'
+    unnamed = 'public enum BeastmasterKinType : byte { None = 0, Beast = 1, Soulkin = 2 }'
+    assert any('Beastkin = 1 in BossModReborn has no member' in p
+               for p in compare_enum(unnamed, 'BeastmasterKinType', bst, 'Kinship', kin)), \
+        'a member of RSR without the ending is reported'
+    print('self-test ok: implicit and explicit ordinals, an inserted member, a dropped member and a missing enum; '
+          'kinships matched with the ending "kin", a shifted and a misnamed one reported')
 
 
 def main():
     self_test()
-    rsr_source = RSR.read_text(encoding='utf-8-sig')
-    bmr_source = Path(sys.argv[1]).read_text(encoding='utf-8-sig') if len(sys.argv) > 1 else fetch()
-    problems = compare(rsr_source, bmr_source)
+    given = dict(zip((AIHINTS, BST), sys.argv[1:]))
+    bmr_sources = {}
+    problems = []
+    counts = []
+    for rsr_file, rsr_name, bmr_file, bmr_name, rename in CONTRACTS:
+        if bmr_file not in bmr_sources:
+            bmr_sources[bmr_file] = (Path(given[bmr_file]).read_text(encoding='utf-8-sig') if bmr_file in given
+                                     else fetch(bmr_file))
+        rsr_source = rsr_file.read_text(encoding='utf-8-sig')
+        problems += compare_enum(rsr_source, rsr_name, bmr_sources[bmr_file], bmr_name, rename)
+        counts.append(f'{rsr_name} {len(members(rsr_source, rsr_name) or {})}')
     if problems:
         print("RSR's copies of BossModReborn's enums no longer match - every IPC cast reads the wrong member:")
         for problem in problems:
             print(f'  {problem}')
         sys.exit(1)
-    counts = ', '.join(f'{name} {len(members(rsr_source, name))}' for name in ENUMS)
-    print(f'BossModReborn contract holds: {counts} members, same names and ordinals')
+    print(f'BossModReborn contract holds: {", ".join(counts)} members, same names and ordinals')
 
 
 if __name__ == '__main__':

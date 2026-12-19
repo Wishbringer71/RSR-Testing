@@ -913,7 +913,16 @@ und je Gattung, die eine Mechanik des Bretts verlangt, ein Begleiter (*Gattungen
   kommt auch ohne BossModReborn, sobald RSR ein unterbrechbares Wirken gesehen hat. Jede Rolle zählt zum Kern, eine
   Rolle wird nur mit derselben Gattung getauscht, und ein Team einer Gattung entfällt, wo das gemischte eine Rolle
   anderer Gattung hält – wie beim Unterbrecher (K4). Die Begründung im Teamfenster nennt beim Träger der Rolle die
-  erste Mechanik aus BossModReborn und wie viele Gegner die Gattung verlangen. *Im Kampf:* Brett 1 nennt Seele, Welle
+  erste Mechanik aus BossModReborn und wie viele Gegner die Gattung verlangen. *Vertrag:* Die Gattung kommt über die IPC
+  als Zahl (`BMRPreferredKinship.Kinship`, BossModReborns `BST.Kinship`) und wird in `BeastmasterKinType` gecastet –
+  hier und für die Unterbrecher je Kampf (K4, *Zweite Quelle*). Am 19.12.2026 stimmen die Ordinale (None 0 bis Ash 8,
+  Soul 7; BossModReborn e5bdd0b, `BossMod/Automation/Actions/Definitions/Melee/BST.cs`). Fügt BossModReborn eine
+  Gattung ein oder ordnet um, empfiehlt der Kader still die falsche Gattung, und der Seelen-Begleiter wird für einen
+  Kampf ohne Unterbrechung zurückgehalten und für den Kampf mit Confound nicht; kein Compiler und keine Laufzeitprüfung
+  bemerkt es. *Durchgesetzt (A1216):* `check_bmr_contract.py` hält `BST.Kinship` gegen `BeastmasterKinType` wie
+  `SpecialMode` und `PredictedDamageType`, Name gegen Name mit der Endung „kin“ (`Soul` ↔ `Soulkin`, `None` gleich),
+  in beiden Richtungen; eine eingeschobene Gattung meldet es mit jedem verschobenen Ordinal. Aufwand: eine Zuordnung und
+  Selbsttestfälle im vorhandenen Skript; Nutzen: Der Bruch wird in der Prüfung sichtbar statt im Kampf. *Im Kampf:* Brett 1 nennt Seele, Welle
   und Asche (Pas de Seul, Bone Bishop, Banemite, Piscodemon); ohne die Rollen käme der Seelen-Begleiter erst nach
   einer Sichtung und Welle oder Asche nur, wenn sie eine Schwäche träfen. Mit ihnen reinigt im ersten Lauf ein
   Aschen-Begleiter das Gift von Venom Web, und ein Wellen-Begleiter nimmt Damage Up, wenn Fanaticism durchgeht. Die
