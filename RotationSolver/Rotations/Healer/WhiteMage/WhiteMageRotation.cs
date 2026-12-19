@@ -401,6 +401,9 @@ public partial class WhiteMageRotation
 
 	static partial void ModifyLiturgyOfTheBellPvE(ref ActionSetting setting)
 	{
+		// The bell's own status: while it stands, the button is the second press (concept 03, "Folgeaktion auf demselben
+		// Knopf").
+		setting.StatusProvide = [StatusID.LiturgyOfTheBell];
 		setting.CreateConfig = () => new ActionConfig()
 		{
 			AoeCount = 1,

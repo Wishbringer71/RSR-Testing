@@ -255,6 +255,31 @@ public readonly partial struct ActionBasicInfo
 		}
 	}
 
+	// Concept 03, "Folgeaktion auf demselben Knopf": an action that gives a status is chosen for that status. While the
+	// status stands, the game can show another action of its own recast group on the same button - the second press of
+	// Liturgy of the Bell, Stellar Detonation, Microcosmos, Detonator - and cooldown and status are read through that
+	// adjusted id, so the action passed and the press fired the follow-up: all 39 second presses of the bell in the traces
+	// of 05.-16.12.2026 came from choosing the bell again. Neither the refresh window nor a skipped status check makes
+	// that press a refresh. A trait upgrade shares the recast group of the action it replaces and is left alone.
+	private readonly unsafe bool IsFollowUpShown()
+	{
+		var setting = _action.Setting;
+		if (setting.StatusProvide is not { Length: > 0 } && setting.TargetStatusProvide is not { Length: > 0 })
+		{
+			return false;
+		}
+
+		var adjusted = AdjustedID;
+		if (adjusted == ID)
+		{
+			return false;
+		}
+
+		var manager = ActionManager.Instance();
+		return manager != null
+			&& manager->GetRecastGroup((int)ActionType.Action, ID) != manager->GetRecastGroup((int)ActionType.Action, adjusted);
+	}
+
 	// Whether the action lays a heal over time on its target, on itself or on the party, by the statuses' own texts.
 	private bool GrantsHealOverTime()
 	{

@@ -583,7 +583,12 @@ Abklingzeit 180 s.
   fünf Stapel des Statusblatts) und die Gruppe unter seinen Flächenschwellen steht. Damit kommen auf einen einzelnen
   großen Treffer 400 Potenz mit dem Treffer und die übrigen 800 gleich danach, statt nach 20 s auf eine meist schon
   geheilte Gruppe. Vor der ersten Auslösung drückt RSR nicht: Das tauschte 400 je Stapel gegen 200, vor dem Treffer, für
-  den die Glocke liegt. Mit dem zweiten Druck endet auch die Streckung, die Glockenspiel ausgelöst hat (sein Status ist
+  den die Glocke liegt. Glockenspiel selbst wählt RSR nicht, solange die Glocke steht: Sein Knopf zeigt dann den zweiten
+  Druck, und eine erneute Wahl löst ihn aus (Konzept 03, „Folgeaktion auf demselben Knopf“). So kamen alle 39 zweiten
+  Drücke in den Spuren vom 05. bis 16.12.2026 zustande, 1 bis 10 s nach dem Setzen, aus der Serienregel (25) oder der
+  Flächenabwehr, deren Streckung in Gefahr nachgibt (14); in 34 traf danach noch Schaden innerhalb der Glockendauer –
+  etwa Ersticken des Fleisches am 16.12.2026, vier Türme zu 15, 10, 14 und 14 %, alle nach dem zweiten Druck, der 1,5 s
+  vor dem ersten fiel. Mit dem zweiten Druck endet auch die Streckung, die Glockenspiel ausgelöst hat (sein Status ist
   fort); die Streckung nach Linderung läuft bis zu deren Ende. Beides folgt seinem Ablauf vom 24.10.2026 und seinem
   Vorschlag vom 23.10.2026 (lohnt nur, solange der Gruppe so viel fehlt – gemessen an seinen Flächenschwellen statt an
   einer neuen Zahl).

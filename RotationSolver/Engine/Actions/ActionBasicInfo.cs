@@ -508,6 +508,11 @@ public readonly partial struct ActionBasicInfo
 			return RefuseBasic("BasicCheck:StatusProvided");
 		}
 
+		if (IsFollowUpShown())
+		{
+			return RefuseBasic("BasicCheck:FollowUpShown");
+		}
+
 		if (_action.Info.BreaksCombo && !IsComboValid(skipComboCheck))
 		{
 			return RefuseBasic("BasicCheck:Combo");

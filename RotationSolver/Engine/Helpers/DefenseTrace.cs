@@ -235,16 +235,20 @@ internal static class DefenseTrace
 		{
 			return;
 		}
+		uint chosen;
 		lock (_lock)
 		{
 			if (id == 0 || (id != _lastDecision && id != _lastDecisionCast))
 			{
 				return;
 			}
+			chosen = _lastDecision;
 			_lastDecision = 0;
 			_lastDecisionCast = 0;
 		}
-		Line($"used {name} #{id}");
+		// The game carried out another action than the one chosen: a follow-up or an upgrade on the same button
+		// (concept 03, "Folgeaktion auf demselben Knopf").
+		Line(chosen == id ? $"used {name} #{id}" : $"used {name} #{id}, chosen as #{chosen}");
 	}
 
 	/// <summary>

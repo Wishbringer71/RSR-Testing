@@ -1,6 +1,6 @@
 # WHM — Abhängigkeitsmatrix
 
-Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-16; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
+Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-19; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
 
 - Basisrotation: `WhiteMageRotation`
 - Rotation: `RotationSolver/Rotations/Healer/WhiteMage/WHM_Reborn.cs`
@@ -102,7 +102,7 @@ direkt: 43 · ungenutzt: 1
 | Holy III | Regel prüft | Holy |
 | Holy | Regel prüft | Holy III |
 | Liturgy of the Bell | Regel sperrt vorher | Temperance |
-| Liturgy of the Bell | StatusNeed LiturgyOfTheBell | Status LiturgyOfTheBell |
+| Liturgy of the Bell | StatusNeed LiturgyOfTheBell | Liturgy of the Bell |
 | Medica II | Regel prüft | Medica III |
 | Medica III | Regel prüft | Medica II |
 | Plenary Indulgence | Regel prüft | Afflatus Rapture |

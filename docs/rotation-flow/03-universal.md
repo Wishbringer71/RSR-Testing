@@ -547,6 +547,50 @@ Union):* ein Mitschnitt mit Aetherpact, Zeile 26 mit Status 1222 und ihrem Ziel.
 „actions held by a status without an end: …“ ins `DefenseTrace.log`; in einem Inhalt, in dem er dabei handeln konnte,
 zeigt die Zeile den Status, der aus der Regel fällt.
 
+### Folgeaktion auf demselben Knopf
+
+Eine Aktion, deren Status gerade steht, setzt RSR nicht erneut, wenn das Spiel auf ihrem Knopf eine Folgeaktion zeigt:
+`BasicCheck` lehnt sie ab („BasicCheck:FollowUpShown“), solange ihre ersetzte Id (`AdjustedID`) eine andere Aktion mit
+eigener Abklinggruppe ist und sie einen Status gibt (`StatusProvide` oder `TargetStatusProvide`). Das gilt für jeden Job,
+unabhängig vom Fenster der Auffrischung und von `ShouldCheckStatus` der Aktion, und unabhängig davon, ob ein Aufrufer
+die Statusprüfung überspringt.
+- *Warum:* Solange der Status steht, ersetzt das Spiel den Knopf: Glockenspiel (#25862) wird zum zweiten Teil (#28509),
+  Erdstern zur Stellaren Detonation, Makrokosmos zu Mikrokosmos, Horoskop zu seiner Auslösung, Wildfire zum Detonator. Der Wirktext des Detonators nennt den Wechsel selbst: Wildfire wird zu ihm, sobald er ausführbar ist; der von
+  Glockenspiel löst die übrigen Stapel beim Ablauf oder beim zweiten Ausführen derselben Aktion aus (xivapi v2, Action
+  16766 und 28509, gelesen 19.12.2026).
+  RSR liest Abklingzeit, Ladungen und Status des Spiels über die ersetzte Id; die Folgeaktion ist bereit, also besteht
+  die Aktion `CanUse`, und der Druck löst die Folgeaktion aus, nicht die gewählte. Mit `ShouldCheckStatus` sperrt
+  `StatusProvide` zwar, gibt die Aktion aber in den letzten zwei GCDs des Status zur Auffrischung frei
+  (`StatusRefreshGcdCount`); auffrischen kann der Druck dort nicht, er löst die Folgeaktion zu früh aus.
+- *Woran die Folgeaktion zu erkennen ist:* an der Abklinggruppe (Spalte `CooldownGroup` des Blatts Action, xivapi v2,
+  gelesen 19.12.2026). Eine Folgeaktion hat eine eigene: Glockenspiel 23 gegen 1, Erdstern 13 gegen 9, Makrokosmos 23
+  gegen 1, Horoskop 15 gegen 6, Wildfire 20 gegen Detonator 1. Eine Aufwertung durch ein Merkmal teilt die Gruppe
+  der Aktion, die sie ersetzt, und frischt ihren Status auf wie diese: Raw Intuition und Bloodwhetting 7, Sheltron und
+  Holy Sheltron 3, Sentinel und Guardian 20, Shadow Wall und Shadowed Vigil 21, Vengeance und Damnation 22, Nebula und
+  Great Nebula 22, Jump und High Jump 8, Aspected Helios und Helios Conjunction 58, Succor und Concitation 58. Die
+  Gruppe liest RSR zur Laufzeit beim Spiel (`ActionManager.GetRecastGroup`), keine Liste.
+- *Warum nur Aktionen, die einen Status geben:* Andere Knöpfe zeigen ihre Folge gewollt, und Rotationen drücken sie dafür
+  (Ninjutsu, Tsubame-gaeshi, Continuation, Astral Flow); ihr Status ist kein Grund zur Ablehnung. Eine Aktion mit Status
+  wird dagegen für ihren Status gewählt; ihre Folgeaktion nennt jede Rotation, die sie will, unter eigenem Namen
+  (`LiturgyOfTheBellPvE_28509`, `StellarDetonationPvE`, `MicrocosmosPvE`, `HoroscopePvE_16558`, `NastrondPvE`,
+  `HarvestMoonPvE`; Stand 19.12.2026, Textsuche über die Rotationen). Detonator ruft keine Rotation; er löst beim Ablauf
+  von Wildfire von selbst aus.
+- *Befund* (alle Spuren 05. bis 16.12.2026, Weißmagier): 39 zweite Drücke des Glockenspiels, jeder 1,0 bis 9,9 s nach
+  dem Setzen und jeder aus einer erneuten Wahl von #25862 durch die Serienregel (25) oder die Flächenabwehr (14), keiner
+  aus dem Pfad des zweiten Drucks (Konzept 08, „Der zweite Druck“). In 34 davon traf danach noch ein Treffer mit Schaden
+  innerhalb der Glockendauer: Die Stapel heilten mit 200 statt mit 400 je Treffer, vor dem Schaden, für den die Glocke
+  lag. Andere Aktionen zeigen in den Spuren keine Abweichung zwischen gewählter und ausgeführter Id.
+- *Gegenthese 1 – Eine Rotation will die Folgeaktion über die Aktion selbst:* Dann bliebe sie aus. Die Textsuche über die
+  Rotationen findet jede Folgeaktion unter eigenem Namen; eine Rotation, die sich auf die Ersetzung verlässt, fände
+  sie nicht. Hält nicht für die gefundenen; für eine abgeleitete Rotation außerhalb des Repositorys unbelegt.
+  *Gegenthese 2 – Eine Aufwertung mit eigener Gruppe:* Sie fiele unter die Ablehnung, solange ihr Status steht, und
+  frischte ihn erst nach seinem Ende auf. Die geprüften Aufwertungen teilen die Gruppe; eine mit eigener Gruppe ist
+  unbelegt. *Gegenthese 3 (ausgeliefert, und nichts ändert sich):* Liest `AdjustedID` die Ersetzung nicht, greift die
+  Regel nie. Die Spur belegt sie: gewählt #25862, ausgeführt #28509.
+- *Messweg:* Führt das Spiel eine andere Id aus als die gewählte, schreibt die Spur „used Name #Ausgeführt, chosen as
+  #Gewählt“ (`DefenseTrace.Executed`). Für eine Aktion mit Status steht diese Zeile nicht mehr; beim Glockenspiel fehlt
+  „used Glockenspiel #28509, chosen as #25862“ (Vorhersage `bell-follow-up-not-chosen`).
+
 ---
 
 ## C · Muster, die in jedem Job wiederkehren
@@ -819,6 +863,7 @@ dem ein Lauf sie bestätigt oder widerlegt. „Unbelegt“ heißt: Das Konzept n
 |---|---|---|---|---|
 | Sicherheit der Gruppe vor Schaden (CLAUDE.md, „Spielweise“) | Unter einem gelisteten Status, der bei jeder Aktion schadet, drückt RSR nichts, über seine ganze Dauer | „Status, unter denen nicht gehandelt werden soll („No-casting debuffs")“ | A338; Wirktexte (xivapi v2, 16.12.2026) | ACT: keine Zeile 21/22 des Spielers, solange Zeile 26 einen solchen Status auf ihm zeigt |
 | Sicherheit der Gruppe vor Schaden | Kein eigener Zauber läuft über die Landung eines gelernten Strafwirkens | „Vor der Landung“ | A427 (Tod am 26.10.2026) | `DefenseTrace.log` „learned: …“; ACT: kein Wirkbeginn des Spielers (Zeile 20), dessen Ende hinter der Landung liegt |
+| sein Prüfauftrag vom 19.12.2026 (Glockenspiel: der zweite Teil vor dem Schadensereignis) und Sicherheit der Gruppe vor Schaden | Eine Aktion mit Status wird nicht gedrückt, während ihr Knopf eine Folgeaktion mit eigener Abklinggruppe zeigt | „Folgeaktion auf demselben Knopf“ | Spuren 05. bis 16.12.2026 (39 zweite Drücke aus der Wahl von #25862) | `DefenseTrace.log`: keine Zeile „used Glockenspiel #28509, chosen as #25862“ |
 | keine eigene; Upstream (`StatusHelper.LocksActions`) | Unter einem Status, der die eigenen Aktionen sperrt, wählt RSR nichts | „Status, die die eigenen Aktionen sperren“ | A971 | `DefenseTrace.log` „actions held by a status without an end: …“ |
 | seine Meldung vom 03.11.2026 (zweiter Schimmerschild) | Kein Schild des Spielers wird auf einen eigenen stehenden gelegt | „„Vom Spieler" heißt auch: von einem Objekt, das ihm gehörte“ | A514 | ACT: Zeile 26 Schimmerschild vom Spieler auf ein Ziel, das ihn von ihm schon trägt |
 | Swiftcast bleibt für Wiederbelebungen (03.11.2026) | Swiftcast zählt nicht als Sofort-GCD, wo der Job damit wiederbelebt | „C6 · Zaubernde, wenn kein Zauber startbar ist“ | Konzept 11, „Swiftcast bleibt für die Wiederbelebung bereit“ | ACT: Swiftcast des Spielers nur vor einer Wiederbelebung, außer mit „Swiftcast for movement uptime“ |

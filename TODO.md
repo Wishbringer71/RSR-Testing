@@ -28,9 +28,8 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 Laufende Aufträge und ihre Reihenfolge (16. und 19.12.2026). Seine Vorgaben: jede Aufgabe getrennt, keine
 zusammengelegt (16.12.2026: „vermische das nicht ungefragt“), und „bei reihenfolge der aufgaben: das was am sinnvollsten
-ist“ (19.12.2026). Folge nach der Wirkung im Kampf: die Auslösung von Liturgy of the Bell vor dem
-Schadensereignis (Weißmagier wie die Heilungen); seine Frage zum Stopp unter Status, unter denen nicht gehandelt werden
-soll; ohne Wirkung im Kampf zuletzt seine Frage zu Zitaten im Code und D3 und die Trennung von Regeln und Kommentierung.
+ist“ (19.12.2026). Folge nach der Wirkung im Kampf: seine Frage zum Stopp unter Status, unter denen nicht gehandelt
+werden soll; ohne Wirkung im Kampf zuletzt seine Frage zu Zitaten im Code und D3 und die Trennung von Regeln und Kommentierung.
 
 ## Defekte
 
@@ -608,14 +607,6 @@ Regeltext zitieren); dann umsetzen. Ergebnis seiner Frage vom 16.12.2026 (A1202)
 nur die Einordnung (seine Vorgabe oder meine Ableitung), der Grund in einem Halbsatz und der Hinweis, dass dieselbe
 REGEL in seinen Einstellungen steht; Quelle, Fassung, Datum, Archivnummern, wörtliche Zitate und Fallgeschichten ändern
 keine.
-
-### Liturgy of the Bell: alle Restladungen vor dem Schadensereignis ausgelöst?
-
-Sein Auftrag vom 19.12.2026, mit „danach“: „glockenspiel prüfen, ob manchmal der zweite teil zur nutzung aller
-übriggebliebenen chargen genutzt wird, bevor das schadensereignis stattfindet.“ Im Kampf: Die manuelle Auslösung heilt
-mit allen Restladungen auf einmal; vor dem Treffer heilt sie eine Gruppe, die noch keinen Schaden genommen hat, und die
-Ladungen fehlen danach. Material: die Uploads vom 16.12.2026. Nächster Schritt: am Code klären, wann RSR die Auslösung
-drückt, in den Mitschnitten jede Auslösung gegen den nächsten Gruppentreffer stellen, dann Konzept 08, dann Code.
 
 ### Stopp unter Status, unter denen nicht gehandelt werden soll: zu früh?
 

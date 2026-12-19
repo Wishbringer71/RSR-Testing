@@ -47,5 +47,12 @@
   "kind": "absent",
   "situation": "hit series .+ #[0-9]+ called light: the party stays at ",
   "match": "hit series .+ #[0-9]+ was held, the party fell to "
+ },
+ {
+  "id": "bell-follow-up-not-chosen",
+  "archive": "A1207",
+  "kind": "absent",
+  "situation": "used .+ #25862$",
+  "match": "used .+ #28509, chosen as #25862$"
  }
 ]

@@ -38599,6 +38599,41 @@ Vorgabe; Konzept 07, Anforderung E11.
   (`hit-series-hold-ends-in-success`); wirkt sie nicht, steht nach „called light“ eine Zeile „hit series … was held,
   the party fell to …“ (`hit-series-hold-never-fails`).
 
+### A1207 · Glockenspiel: zweiter Teil vor dem Schadensereignis (19.12.2026)
+
+Sein Prüfauftrag vom 19.12.2026, mit „danach“: „glockenspiel prüfen, ob manchmal der zweite teil zur nutzung aller
+übriggebliebenen chargen genutzt wird, bevor das schadensereignis stattfindet.“ Eingeordnet als Prüfauftrag; Konzept 03,
+„Folgeaktion auf demselben Knopf“, und Konzept 08, „Der zweite Druck“.
+- *Material:* `DefenseTrace.log` aller fünf Uploads vom 05. bis 16.12.2026, ACT-Mitschnitt vom 16.12.2026; Code von
+  `ActionBasicInfo`, `WHM_Reborn.GeneralAbility`, `DefenseAreaAbility`, `ModifyLiturgyOfTheBellPvE_28509`; xivapi v2,
+  Blatt Action, Spalte `CooldownGroup` und Wirktexte 16766 und 28509 (gelesen 19.12.2026).
+- *Umfang:* 39 von 39 zweiten Drücken des Glockenspiels in allen fünf Spuren; jede Spurzeile „used … #“ aller Aktionen
+  auf eine Abweichung zwischen gewählter und ausgeführter Id.
+- *Befund:* Ja, regelmäßig. Jeder der 39 zweiten Drücke kam 1,0 bis 9,9 s nach dem Setzen aus einer erneuten Wahl von
+  #25862 – Serienregel 25, Flächenabwehr 14 (ihre Streckung gibt in Gefahr nach) –, keiner aus dem eigenen Pfad des
+  zweiten Drucks (`ModifyLiturgyOfTheBellPvE_28509`: Stapel unter dem Höchstwert, Flächenheilpfad). Ursache: Solange die
+  Glocke steht, ersetzt das Spiel den Knopf durch #28509 mit eigener Abklinggruppe; RSR liest Abklingzeit und
+  Bereitschaft über die ersetzte Id (`AdjustedID`), `CanUse` besteht, der Druck löst den zweiten Teil aus. In 34 der 39
+  traf danach noch Schaden innerhalb der Glockendauer; die Stapel heilten mit 200 statt 400 je Treffer, vor dem Schaden,
+  für den die Glocke lag (Beispiel Ersticken des Fleisches, 16.12.2026: vier Türme, alle nach dem zweiten Druck, der 1,5 s
+  vor dem ersten fiel). Andere Aktionen zeigen in den Spuren keine solche Abweichung. Dieselbe Klasse betrifft Erdstern,
+  Makrokosmos, Horoskop und Wildfire im Auffrischfenster ihres Status.
+- *Optionen:* Nullvariante (verworfen: der Befund kostet in 34 von 39 Fällen die Hälfte der Heilung); nur
+  `StatusProvide` am Glockenspiel (verworfen: gibt die Aktion in den letzten zwei GCDs zur Auffrischung frei, und
+  `ShouldCheckStatus` oder `skipStatusProvideCheck` heben es auf); harte Sperre nur am Glockenspiel (verworfen: die Klasse
+  umfasst Erdstern, Makrokosmos, Horoskop, Wildfire); allgemeine Sperre jeder ersetzten Aktion ohne Statusbedingung
+  (verworfen: Ninjutsu, Tsubame-gaeshi, Continuation und Astral Flow werden für ihre Folge gedrückt).
+- *Umgesetzt:* `BasicCheck` lehnt eine Aktion mit `StatusProvide` oder `TargetStatusProvide` ab, solange ihr Knopf eine
+  andere Aktion mit eigener Abklinggruppe zeigt (`IsFollowUpShown`, Gruppe zur Laufzeit über
+  `ActionManager.GetRecastGroup`; Ablehnung „BasicCheck:FollowUpShown“). Aufwertungen teilen die Gruppe und bleiben frei.
+  Glockenspiel trägt jetzt `StatusProvide` (Status Liturgy of the Bell). Der zweite Druck bleibt seinem Pfad
+  (`LiturgyOfTheBellPvE_28509`), der Notfallpfad wählt #28509 weiter ausdrücklich. Die Spur schreibt „used Name
+  #Ausgeführt, chosen as #Gewählt“, wenn das Spiel eine andere Id ausführte als die gewählte.
+- *Prüfgrad:* statisch (Code, Spur), Compile, alle Prüfungen; im Spiel nicht beobachtet. Keine Prüfrunde: Die Runden für
+  Konzept 03 und 08 sind verbraucht, die Anforderungen nicht geändert; die Änderung ist ungeprüft.
+- *Vorhersage:* `predictions/2026-12-19.json`, `bell-follow-up-not-chosen`: Sobald die Spur „used … #25862“ zeigt, steht
+  keine Zeile „used … #28509, chosen as #25862“. Widerlegt, wenn sie steht.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
