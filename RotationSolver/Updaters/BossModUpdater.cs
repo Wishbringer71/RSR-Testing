@@ -46,7 +46,7 @@ internal static class BossModUpdater
 		}
 	};
 
-	private static readonly Func<float, bool, bool> _safeIsFixedDashSafe = (distance, forward) =>
+	private static readonly Func<float, bool, bool> _safeIsFixedDashSafe = (distance, backwards) =>
 	{
 		var func = BMRTimeline_IPCSubscriber.IsFixedDashSafe;
 		if (func == null)
@@ -56,7 +56,7 @@ internal static class BossModUpdater
 
 		try
 		{
-			return func(distance, forward);
+			return func(distance, backwards);
 		}
 		catch (Exception ex)
 		{

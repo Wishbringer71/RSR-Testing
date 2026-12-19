@@ -110,7 +110,7 @@ jede, die ein Konzept nennt. Die Bestandsaufnahme umfasst Fork, Upstream und all
      „Status, unter denen nicht gehandelt werden soll“); eine Aufhebung brächte nur eine Fork-Zeile in Upstreams Datei.
    - Der Ausweg der dynamischen Rotation aus einer Selbstsperre (D2; Konzept 03,
      „Dynamische Rotation: geht eine Aktion nicht, kommt eine Alternative“): offen (TODO,
-     „Dynamische Rotation: Ausweg in anhaltender Selbstsperre, Ausnahmen ohne Grund, abgeschaltete Aktionen“). In PvP
+     „Dynamische Rotation: Ausweg in anhaltender Selbstsperre, Ausnahmen ohne Grund, Einstellungen der Rotation“). In PvP
      bleibt eine Selbstsperre der Rotation bis zu ihrem Ende ein Stillstand.
    - Die Bewegung zum Ende eines tödlichen Zählers (Konzept 03, „Tödlicher Zähler: BossMod führt dich zur Heilung“):
      offen (TODO, „Tödlicher Zähler: True Walking Dead, Blick nach dem ersten Fehlschlag, Zauber im Fenster, PvP“)
@@ -260,7 +260,7 @@ tötet ihn ein Treffer, wenn er niedrig gehalten wurde. Konstruktion: Er wird wi
 „Welche Aktion bewegt, sagen die Blätter"). Erkannt wird sie am Merkmal `AffectsPosition` im Aktionsblatt; PvP-Elusive
 Jump (29494, „Executes a jump to a location 15 yalms behind you“) trägt es nicht und gehört dennoch dazu. Damit gilt
 „Only use damaging gap closers within this distance" (ab Werk 3 Yalm, die Grenze eingeschlossen) auch in PvP, und mit
-„Check where movement actions land" (ab Werk an, A934) wird der Weg geprüft.
+„Check where movement actions land" (ab Werk an, A934) wird der Landepunkt geprüft.
 - *Sprung auf das Ziel mit Schaden* (`HostileMovingAttack`): Onslaught, Primal Rend, Plunge, Rough Divide, High Jump,
   Forked Raiju, Fleeting Raiju, Hissatsu: Soten, Intervene, Seraph Strike, Crimson Cyclone und Corps-a-corps (Rotmagier,
   3.000 Potenz, bis 25 y).

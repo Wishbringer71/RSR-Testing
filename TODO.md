@@ -504,6 +504,14 @@ Mit eingeschalteter Bewegungssperre greifen Vorlauf und Pause nicht, und ein Zau
 der Median als Schwelle lässt rund die Hälfte der erreichbaren Brüche durch. Nächster Schritt: Loop zur Konstruktion im
 Konzept. Konzept 03, „Zauberbeginn vor dem eigenen Gehen: gelernter Vorlauf und Pause“.
 
+### Kampfende in Reborn-Rotationen: Spielziel statt RSRs Gegner · N
+
+Reaper, Samurai und Viper fragen „Boss“ und „stirbt bald“, der Maschinist „Boss“ am Ziel im Spiel (`CurrentTarget`),
+nicht am Gegner, den RSR angreift (`HostileTarget`), wie es die allgemeinen Prüfungen tun. Im Kampf: Hat er einen
+anderen Gegner oder ein Gruppenmitglied angewählt, richten sich Ressourcen und Burst nach dessen Lebenszeit. Nächster
+Schritt: je Rotation im Loop, ob die Stelle das Ziel der Aktion meint. Konzept 03, „Eine Abklingzeit wartet auf einen
+Buff nur, wo das keinen Einsatz kostet“.
+
 ## Offene Arbeit
 
 ### Living Dead: Vorbedingung 1b (Heilkapazität für Walking Dead) ohne Messung · N
@@ -937,9 +945,7 @@ mit RSR später, ohne belegten Grund für die Grenze. Nächster Schritt: Verhalt
 
 ### Webregel: festes Fenster von 0,5 s vor der ersten Messung · N
 
-Vor der ersten gemessenen Sperre einer Fähigkeit rechnet die Webregel mit 0,5 s statt der üblichen 0,6 s und verschiebt
-den GCD einmal je Fähigkeit und Sitzung um bis zu 0,1 s. Nächster Schritt: Loop zur zuletzt gemessenen Sperre einer
-anderen Fähigkeit. Konzept 03, „Weben, Animationssperre und Latenz“.
+Vor der ersten Antwort auf eine Sofortaktion im Gebiet rechnet die Webregel mit 0,5 s statt der üblichen 0,6 s; eine Fähigkeit in dieser Lücke verschiebt den GCD um bis zu 0,1 s plus Rest, höchstens einmal je Gebiet (vor allem Magier nach einem gewirkten Opener). Nächster Schritt: Loop zum Fenster des vorigen Gebiets bis zur ersten Messung. Konzept 03, „Weben, Animationssperre und Latenz“.
 
 ### Waffengang in Gefahr: Arms Up nach dem Abbruch, Band der 15 %, Reflexion als Ersatz · N
 
@@ -967,11 +973,11 @@ Fehlschlag führt die Bewegung auch in einen anstehenden Blick; lange Zauber im 
 ohne technischen Grund ausgenommen. Nächster Schritt: Loop zu den Konstruktionen im Konzept. Konzept 03, „Tödlicher
 Zähler: BossMod führt dich zur Heilung“.
 
-### Dynamische Rotation: Ausweg in anhaltender Selbstsperre, Ausnahmen ohne Grund, abgeschaltete Aktionen · N
+### Dynamische Rotation: Ausweg in anhaltender Selbstsperre, Ausnahmen ohne Grund, Einstellungen der Rotation · N
 
 Hält eine Rotation sich selbst an, füllt der Ausweg nur etwa jeden zweiten GCD-Platz und wiederholt den Kombo-Beginn;
 Beastmaster, Inhaltsrotationen und PvP sind ohne Grund ausgenommen, der Blaumagier ganz statt nur Final Sting und
-Self-destruct; ob ein vom Spieler abgeschalteter GCD als Ausweg gewählt wird, ist offen. Im Kampf: leere GCDs in der
+Self-destruct; eine Bedingung der Rotation, die eine ihrer Einstellungen liest, übergeht der Ausweg (ein vom Spieler abgeschalteter GCD bleibt aus). Im Kampf: leere GCDs in der
 Sperre, beim Beastmaster 18 s ohne Horn. Nächster Schritt: Loop zu den Konstruktionen im Konzept. Konzept 03,
 „Dynamische Rotation“.
 
@@ -990,15 +996,15 @@ Die Messzeile nennt „not asked“ auch, wenn `CanUse` zusagte und die Rotation
 fehlender Burst hinter einer Prüfung nach `CanUse` bleibt unerklärt. Nächster Schritt: eigene Angabe „accepted, not
 taken“ im Loop. Konzept 03, „Bereit, aber nicht genutzt“.
 
-### Bewegungsaktionen: Landepunkt oder Weg, Spieler in der Fläche, Rand des Netzes, Sprung auf ein Ziel, Ort ohne Kandidaten · N
+### Bewegungsaktionen: Zeit der Fläche am Landepunkt, Rand des Netzes, Sprung auf ein Ziel, Ort ohne Kandidaten · N
 
-Das Kriterium der Sprungprüfung (Landepunkt oder Weg) ist widersprüchlich; steht der Spieler in einer Fläche, bleibt der
-Sprung hinaus aus; im letzten halben Yalm vor einer Kante gilt jeder Landepunkt als sicher; ein Sprung auf ein Ziel ist
-ungeprüft; der Ort am Boden ohne Kandidaten ist unbestimmt, und steht der entfernteste Kandidat in einer Fläche, bleibt
-der Befehl aus, obwohl ein näherer sicher wäre; Rücksprung und fester Sprung fragen zwei verschiedene Endpunkte; ob
-vnavmesh das Netz einer Instanz vor dem ersten Sprung fertig hat, ist offen. Im Kampf: ein Treffer statt eines Sprungs,
-ein Rücksprung über die Kante. Nächster Schritt: Code gegen die Konstruktionen (C) des Konzepts (Landepunkt oder Weg;
-Ort am Boden) und die übrigen offenen Stellen. Konzept 03, „Bewegungsaktionen: Landepunkt, Bewegungstyp, Zielwahl“.
+BossModReborn sperrt einen Landepunkt in jeder Zone gleich, auch in einer, die erst nach der Zone am Standort trifft;
+im letzten halben Yalm vor einer Kante gilt jeder Landepunkt als sicher; der Boden am Ende eines Sprungs auf ein Ziel
+ist ungeprüft; der Ort am Boden ohne Kandidaten ist unbestimmt, und steht der entfernteste Kandidat in einer Fläche,
+bleibt der Befehl aus, obwohl ein näherer sicher wäre; ob vnavmesh das Netz einer Instanz vor dem ersten Sprung fertig
+hat, ist offen. Im Kampf: ein Treffer statt eines Sprungs aus der Fläche, ein Rücksprung über die Kante. Nächster
+Schritt: Konstruktionen (C) des Konzepts (Zeit der Fläche am Landepunkt aus RSRs Treffertest für einen Punkt; Ort am Boden) und
+die übrigen offenen Stellen. Konzept 03, „Bewegungsaktionen: Landepunkt, Bewegungstyp, Zielwahl“.
 
 ### Fernangriff nach einem Sprung: Unmend, Sprung nach vorn ohne Nahkampf, Hell's Ingress · N
 
@@ -1008,11 +1014,9 @@ ohne sofortigen Harpe (300). Nächster Schritt: im Mitschnitt messen, ob die Pos
 GCD-Wahl steht (Option C), dann Code gegen Option (B) oder (C) des Konzepts. Konzept 03, „Bewegungsaktionen: Landepunkt,
 Bewegungstyp, Zielwahl“.
 
-### Kampf vor dem Laden: GCD-Fassung, Trankregel, fremde Rotationen mit direktem Vergleich · N
+### Kampf vor dem Laden: Trankregel, fremde Rotationen mit direktem Vergleich · N
 
-`CombatElapsedLessGCD`, die Trankregel der Lernphase und fremde Rotationen, die `CombatTime` direkt vergleichen,
-behandeln einen Kampf mit unbekanntem Beginn wie einen frischen. Im Kampf: Opener oder Trank mitten im Kampf nach dem
-Laden des Plugins. Dazu Option (D): unbekannt nur mit einem Gegner, der beim Laden schon kämpft; sonst fehlen
+Die Trankregel der Lernphase und fremde Rotationen, die `CombatTime` direkt vergleichen, behandeln einen Kampf mit unbekanntem Beginn wie einen frischen. Im Kampf: die Tinktur wartet im ersten Burst nach dem Laden des Plugins, eine fremde Rotation spielt ihren Opener mitten im Kampf. Dazu Option (D): unbekannt nur mit einem Gegner, der beim Laden schon kämpft; sonst fehlen
 Opener und Trank in einem Zug, der in den Rest eines Kampfstatus fällt. Nächster Schritt: Code gegen das Konzept.
 Konzept 03, „Ein Kampf, der vor dem Laden begann“.
 
@@ -1048,14 +1052,6 @@ zur Schwelle nach dem Potenzvergleich. *Konzept:* 03, „K5 – Mehrere Ziele: w
 Ob ein Zaubernder seinen begrenzten Sofortzauber kurz vor einer Bewegung im Stehen verbraucht und dann einen GCD
 verliert, ist bei keinem Job gemessen; die Zählung vom 19.11.2026 belegte nichts. Nächster Schritt: Spurzeile als
 Messmittel, dann je Job die Regel gegen den gemessenen Schaden. Konzept 03, „K4 – Bewegung: Sofortzauber für eine vorhergesagte Bewegung aufheben“.
-
-### F: Leser von Pause und Kampfende neu zählen · N
-
-Konzept 03 nennt für den 19.11.2026 zwei Zählungen: als Leser der vorhergesagten Pause die Kanäle, Blaumagier,
-Maschinist und Schnitter, in der Tabelle nur den Maschinisten; als Leser des Kampfendes in K2 zehn Jobs, in der Tabelle
-sechs. Im Kampf: Eine Rotation ohne Pausen- oder Kampfendregel bleibt unbemerkt, solange die Zählung sie als Leser
-führt. Nächster Schritt: Zählung am Code in Schritt 3, dann eine Stelle. Konzept 03, „Gemessen, welche Rotation welches
-Signal liest“.
 
 ### F: gemeinsame Haltefragen eines Frames im Modell prüfen · N
 

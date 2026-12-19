@@ -1215,10 +1215,13 @@ statt die Rufe ein zweites Mal zu zählen.
   Kampf endet; ein Halten richtet sie einmal aus, und jeder folgende liegt wieder darauf.
 - *Regel* (Option „Hold Phantom Aim for your burst while that costs no use in the fight", ab Werk an): Bereit, nicht im
   Burst (kein Ruf seit einem GCD), mit gemessenem Takt und einem Burstbeginn in diesem Kampf wartet Aim auf den
-  erwarteten nächsten Burst w s später, wenn das im Kampf keinen Einsatz kostet: Bei R s verbleibender Kampfzeit (die
-  Zeit bis zum Fall des Ziels, `GetCorrectedTTK`) und Wiederverwendung r bringt Drücken jetzt ⌊R/r⌋ + 1 Einsätze, Warten
-  ⌊(R − w)/r⌋ + 1. Sind beide gleich, liegt jeder Einsatz im Burst, und es fallen nicht weniger. Kostet es einen, geht
-  Aim jetzt. *Offen, mit Preis* (TODO,
+  erwarteten nächsten Burst w s später, wenn das im Kampf keinen Einsatz kostet: Die Zählung ist die allgemeine (`HoldCostsUse`, „Eine Abklingzeit wartet auf einen Buff
+nur, wo das keinen Einsatz kostet“): Bei R s bis zum Fall des Gegners und Wiederverwendung r bringt Drücken jetzt
+⌊R/r⌋ + 1 Einsätze, Warten ⌊(R − w)/r⌋ + 1. Sind beide gleich, liegt jeder Einsatz im Burst, und es fallen nicht
+weniger. Kostet es einen, geht Aim jetzt. Mit weiteren Gegnern in Reichweite oder ohne Messung wartet Aim, weil der
+Kampf nach dem einen Gegner weitergeht oder sein Ende unbekannt ist. Im Kampf: In einem FATE mit mehreren Gegnern
+wartet Aim auf den Burst, auch wenn der angegriffene gleich fällt; am letzten Gegner zählt die Prüfung, und kostet
+das Warten dort einen Einsatz, geht Aim. *Offen, mit Preis* (TODO,
   „Phantom: Wirkdauer beim Halten, Raten über 100 %, gemeinsames Urteil der Angriffe“): Die Zählung kennt die Wirkdauer
   d = 30 s nicht. Dem letzten gehaltenen Einsatz bleiben R − w − ⌊(R − w)/r⌋ · r Sekunden, zwischen 0 und r. Bei 300 s
   Restzeit und w = 60 s fällt der dritte gehaltene Aim auf den Fall des Ziels und wirkt nicht; ohne Halten wirken drei
@@ -1261,10 +1264,13 @@ statt die Rufe ein zweites Mal zu zählen.
   in Kreszentia tut er das zwischen dicht folgenden Kämpfen. (2) Option falsch, weil der Burst-Zuschlag unbekannt ist?
   Die Regel verlangt keinen: Sie wartet nur, wo die Zahl der Einsätze gleich bleibt; die Grenze der Raten über 100 %
   („Grenze: Raten über 100 %“) kostet höchstens einen Teil des Krit- und Direkttrefferzuschlags, nicht den Einsatz. (3)
-  Ausgeliefert, und nichts ändert sich? Ohne Takt (erste Sitzung ohne zwei Bursts in einem Kampf), ohne Zeit bis zum
-  Fall und in kurzen Kämpfen – in kurzen Rudeln ist das richtig. Die Spur schreibt je Halten
-  „phantom aim: held for the burst …" und, wenn der Kampf vor dem Burst endet,
-  „phantom aim: hold ended with the fight …"; die Vorhersagen dazu stehen in `predictions/2026-11-18.json`.
+  Ausgeliefert, und nichts ändert sich? Ohne Takt (erste Sitzung ohne zwei Bursts in einem Kampf) und am letzten Gegner, der
+vor dem Burst fällt – dort ist das richtig. Fällt der letzte Gegner, bevor seine Zeit bis zum Fall gemessen ist,
+während Aim wartet, endet das Halten mit dem Kampf: Das Fenster dieses Kampfes fehlt, Aim ist zum nächsten Pull
+bereit; ein Einsatz geht nicht verloren, nur der Schaden des Fensters. Die Spur schreibt je Halten
+„phantom aim: held for the burst …" mit der Restzeit des Kampfes oder „fight end not measured" und, wenn der Kampf
+vor dem Burst endet, „phantom aim: hold ended with the fight …"; die Vorhersagen dazu stehen in
+`predictions/2026-11-18.json`.
 
 **Die Uhr für die Phantom-Angriffe der Jobs ohne eigenes Burstfenster** (A890, Fund der Synergieprüfung A888). Upstreams
 Option „Save Phantom Attacks for class specific damage bonus?" (ab Werk an) hält die schadenden Phantom-Fähigkeiten und
@@ -3118,8 +3124,7 @@ Werk an) und als Heiler steht nie mehr als ein Mitglied in der kritischen Klasse
 *Was gilt (A633, sein Vorschlag vom 06.11.2026: „das hilfsfenster sollte evtl. besser aussehen und den rebornmaterials
 entsprechen"; A654, seine Vorgaben vom 07.11.2026: „es gibt allgemeingültige ui/ux regeln, wie etwas gut erkennbar und
 lesbar sein muss. das wurde missachtet", „dabei ist für mich uninteressant, was upstream macht", „ich will von dir keine
-nicht nutzbaren fenster bekommen"):* Alle Empfehlungsfenster – Crucible-Team, -Laden, -Schatz, -Campsite, -Weg und der
-Masked-Carnivale-Satz – teilen ein Gerüst (`RecommendationWindow`): das Schema von RebornMaterial in der knappen Dichte,
+nicht nutzbaren fenster bekommen"):* Alle Empfehlungsfenster – Crucible-Team, -Laden, -Schatz, -Beute, -Campsite, -Weg und der Masked-Carnivale-Satz – teilen ein Gerüst (`RecommendationWindow`): das Schema von RebornMaterial in der knappen Dichte,
 jeder Teil als Karte mit Symbol und Titel, jede Empfehlung als Zeile mit einem Chip für das Urteil (empfohlen, sicher,
 hinzu; Warnung, wo etwas fehlt oder nicht bezahlbar ist), Gründe und Grundlagen in der gedämpften Textrolle, die Aktion
 als gefüllter Material-Knopf, der ausgegraut ist, solange nichts zu tun ist. Maßstab für Größe und Satz sind die
@@ -3136,8 +3141,7 @@ allgemeinen Regeln, nicht die Vorgaben einer Bibliothek:
     weitere Brett.
   - *Grundlage:* ISO 9241-110, Steuerbarkeit: Der Spieler bestimmt, was er sieht. Ein Schließen, das keinen Weg zurück
     lässt, nimmt ihm die Empfehlung für den Rest der Sitzung, ohne dass er es gewollt hat.
-  - *Falsifikation:*
-    - *Option falsch:* Er wollte es für immer weg. Dafür gibt es die Einstellung je Fenster, ab Werk an.
+  - *Falsifikation:*    - *Option falsch:* Er wollte es für immer weg. Laden, Schatz, Beute und Weg hängen an der Option der Rotation, die auch das Handeln trägt (ab Werk an; aus: kein Fenster, RSR handelt nicht); die Campsite ebenso, nur der Hinweis beim Füttern, wem das Futter am meisten nützt, erscheint auch dann, weil er nichts anklickt. Teamfenster und Carnivale-Satz haben keine: Sie erscheinen nur, solange das Teamfenster oder die Einweisung des Spiels offen ist, und handeln nur auf seinen Klick; wer sie nicht will, schließt sie für diese Öffnung. Eine eigene Option dafür wäre eine Funktion ohne Bedarf, weil ein Handgriff je Öffnung genügt und nichts ungefragt geschieht.
     - *Ausgeliefert, und nichts ändert sich:* Das Teamfenster fehlte, weil `RecommendCrucibleTeam` leer blieb (ein
       Brett ohne Teamgröße). Messweg: die Spurzeile „crucible team screen open: board …, team size …, … picks" je
       Öffnung. Bei 0 picks liegt die Ursache dort.
@@ -3161,7 +3165,7 @@ allgemeinen Regeln, nicht die Vorgaben einer Bibliothek:
   ganz im Bild steht. Ändert sich der Inhalt oder die Breite, folgt die Höhe. Zieht er es kürzer, bleibt es so und rollt,
   bis er es wieder bis zum Inhalt aufzieht; höher als der Inhalt geht nicht, dort stünde nichts. Grundlage: Windows UX
   Guide („Size controls to eliminate unnecessary scrolling"; „If the first thing users do is resize a window […], its
-  size is wrong"). Grund (A816): Auf seinem Bild lief das Teamfenster mit 12 Begleitern im Kader und 12, die gehen, über
+  size is wrong"). Grund (A816): Auf seinem Bild lief das Teamfenster mit 12 Begleitern im Kader und 11 bis 12, die gehen, über
   die ganze Höhe des Bildschirms, unten abgeschnitten.
 - *Die Aktion steht immer im Bild.* Knopf und Statuszeile eines Fensters stehen in einer festen Fußzeile unter dem
   Inhalt; gerollt wird nur der Inhalt darüber. Grundlage: ISO 9241-110, Steuerbarkeit; WCAG 2.2, 2.4.11 (nicht verdeckt).
@@ -3227,8 +3231,7 @@ Zeile, und das Fenster ist beim ersten Erscheinen lesbar, ohne dass er es zieht.
 einmal; ein neues Fenster erbt Größe, Satz und Messung, statt sie zu kopieren. *Messmittel:* `window_layout_model.py`
 spielt das Gerüst in einer echten Dear ImGui (imgui-bundle, ImGui 1.93) Bild für Bild durch: Startgröße, Mindestgröße,
 gespeicherte Altgröße, kürzer gezogene und wieder aufgezogene Höhe, wachsender Inhalt, doppelte Textgröße, und sein
-Fall (A816): ein Kader mit 12 Begleitern und 12, die gehen, auf 1920 × 1080 und 2560 × 1440, unten am Bildschirm
-geöffnet – das Fenster steht ganz im Bild, nicht höher als breit, die Aktion ohne Rollen sichtbar. Es zeigt auch den
+Fall (A816): ein Kader mit 12 Begleitern und 11, die gehen, auf 1920 × 1080, 2560 × 1440 und 1280 × 720, unten am Bildschirm geöffnet – das Fenster steht ganz im Bild, nicht höher als breit, wo sein Inhalt auf den Bildschirm passt, die Aktion ohne Rollen sichtbar. Es zeigt auch den
 Fehler des Auto-Größenmodus (Teamfenster 116 × 664 px, Titel abgeschnitten). Es misst die Logik in ImGui, nicht Dalamud und
 nicht RebornMaterial; Schrift ist dort eine Ersatzschrift. `check_window_layout.py` weist in der CI jedes Fenster und
 jeden Tooltip ab, der den Auto-Größenmodus mit Umbruch am eigenen Rand verbindet. *Unbelegt:* der Zeilenabstand innerhalb eines umbrochenen
@@ -3309,11 +3312,19 @@ Zeile schreibt. Welche Zeilen eine Regel schreibt, steht in ihrem Konzept (die A
   erwartetem Rest endet, bevor der GCD frei wird.
   - Der erwartete Rest ist das, was der aktuelle Schnitt von den Verzögerungen des Gebiets übrig lässt, als Mittel plus
     mittlere Abweichung. Kürzt ein anderes Werkzeug, ist es der gemessene Rest nach allen Werkzeugen.
-  - Die eigene Sperre der Fähigkeit zählt, sobald der Server sie einmal gegeben hat. Vor der ersten Messung gilt Upstreams festes
-    Fenster von 0,5 s. *Offen, mit Preis* (TODO, „Webregel: festes Fenster von 0,5 s vor der ersten Messung“): Es liegt
-    unter der üblichen Sperre von 0,6 s; die erste Nutzung jeder Fähigkeit mit 0,5 bis 0,6 s GCD-Rest verschiebt den GCD
-    um bis zu 0,1 s plus Rest, einmal je Fähigkeit und Sitzung. Konstruktion ohne festen Wert: die zuletzt gemessene
-    Sperre einer anderen Fähigkeit.
+  - Die eigene Sperre der Fähigkeit zählt, sobald der Server sie einmal gegeben hat; bis dahin die zuletzt gegebene
+    Sperre irgendeiner Aktion, auch aus einem früheren Gebiet. Den Rest danach misst RSR je Gebiet neu. Vor der ersten
+    Antwort auf eine Sofortaktion im Gebiet gilt deshalb Upstreams festes Fenster von 0,5 s (Wirkzeit-GCDs liefern keine
+    Messung). *Offen, mit Preis* (TODO, „Webregel: festes Fenster von 0,5 s vor der ersten Messung“): 0,5 s liegt unter
+    der üblichen Sperre von 0,6 s; eine Fähigkeit, die vor der ersten gemessenen Sofortaktion des Gebiets mit 0,5 bis 0,6 s
+    GCD-Rest beginnt, verschiebt den GCD um bis zu 0,1 s plus Rest, höchstens einmal je Gebiet – bei Nahkämpfern kaum, weil
+    ihr erster GCD schon misst, bei Magiern die erste Fähigkeit nach einem gewirkten Opener. Konstruktion ohne festen    Wert: das Fenster des vorigen Gebiets bis zur ersten Messung im neuen.
+  - *Ausnahmen:* Die Notfallheilung zwischen zwei Zaubern (`IsEmergencyHealAhead`; Konzept 07, „Die Notfallheilung
+    zwischen zwei Zaubern“) beginnt auch im Fenster: Ein Mitglied, das sonst stirbt, ist den verschobenen GCD wert. Die
+    Mudras des Ninja nimmt nur die Prüfung beim Senden aus (`DoAction`, Upstream 92f109d3d); die Prüfung vor jedem
+    Fähigkeitenschritt (`CanDoAnAction`) hält auch sie. Im automatischen Ablauf beginnt ein Mudra im Fenster deshalb nur,
+    wenn der GCD schon gemeldet ist (innerhalb von „Action ahead“), über den Befehl `NextAction` immer. Upstream nennt
+    keinen Grund für die Ausnahme; ob ein Mudra im Fenster den GCD verschiebt, ist unbelegt.
   - *Fähigkeiten mit Wirkzeit* (A486): Eine Fähigkeit mit Wirkzeit geht zwischen zwei GCDs nur, wenn ihre Wirkzeit vor
     dem freien Fenster endet; sonst verschöbe sie den GCD um den Teil der Wirkzeit, der in ihn läuft. Das gilt für jede
     Aktion in PvE und PvP; in PvE haben nur die Hörner des Beastmasters eine solche Wirkzeit (1 s; Abfrage über alle
@@ -3329,16 +3340,20 @@ Zeile schreibt. Welche Zeilen eine Regel schreibt, steht in ihrem Konzept (die A
     delay“, nur für die Sitzung (`BossMod.Configuration.SetTransient`). Den Wert des Spielers stellt RSR für dieses Feld
     wieder her, ohne zu speichern, sobald seine Verkürzung aus ist oder RSR entladen wird.
   - Bei NoClippy geht es nur mit `/noclippy off` und `/noclippy on`; das speichert NoClippys Einstellung. RSR liest
-    deshalb vorher NoClippys gespeicherten Wert (`EnableAnimLockComp` in `pluginConfigs/NoClippy.json`). Übernommen und
-    später wieder eingeschaltet wird nur, was an war; hattest du es aus, bleibt es aus.
+    deshalb vorher NoClippys gespeicherten Wert (`EnableAnimLockComp` in `pluginConfigs/NoClippy.json`). Übernommen und    später wieder eingeschaltet wird nur, was an war; hattest du es aus, bleibt es aus.
+  - Ist NoClippy geladen und nicht übernommen – die Option aus, oder sein gespeicherter Wert fehlt oder ist unlesbar –, ruht RSRs
+    Verkürzung, solange NoClippys Ausgleich an ist oder sein Wert unbekannt; sonst kürzten beide, und die Sperre fiele
+    doppelt. Ist sein Ausgleich gespeichert aus, kürzt RSR: NoClippy kürzt dann nicht, und ohne RSR behielte jede
+    Sofortaktion die volle Sperre samt Laufzeit. Schaltet er NoClippys Ausgleich im Gebiet von Hand ein, fängt die
+    Paketprüfung unten die doppelte Kürzung beim ersten Paket, bis RSR ihn beim nächsten Gebietswechsel übernimmt.
   - RSR prüft bei jedem Gebietswechsel den tatsächlichen Zustand und schaltet erneut ab, was wieder an ist. Das betrifft
     etwa ein neu geladenes BossMod, das seinen gespeicherten Wert wieder trägt, oder ein von Hand wieder eingeschaltetes
     NoClippy. Den Wert, den es dem Spieler zurückgibt, merkt es sich beim ersten Abschalten. Das geschieht im nächsten
     Takt von Dalamuds `Framework.Update`, nicht im Hook des Spiels, in dem der Gebietswechsel bemerkt wird (Konzept 24,
     „Fehlertoleranz: Code, den das Spiel aufruft“, A795).
   - XivAlexander lässt sich aus Dalamud nicht schalten. Läuft es, ruht RSRs Verkürzung, und die Webregel webt nach dem,
-    was XivAlexander übrig lässt.
-  - Ändert ein Plugin die Sperre zwischen Paket und Spiel, ruht die Verkürzung bis zum nächsten Gebiet. Die Einstellung
+    was XivAlexander übrig lässt.  - Ändert ein Plugin die Sperre zwischen Paket und Spiel, oder liegt die Sperre im Paket nicht auf einem Vielfachen von
+    10 ms (dieselbe Prüfung wie in BossModReborn), ruht die Verkürzung bis zum nächsten Gebiet. Die Einstellung
     des Spielers bleibt dabei unberührt; RSR schaltet sie nicht dauerhaft ab (A753).
 - *Messmittel* (`DefenseTrace.log`, eine Zeile je Kampf): Verzögerung bis zur Antwort (Mittel; im Gebiet kleinster Wert
   und Abweichung), Rest nach der Sperre, Zustand der Verkürzung, Schnitt und Zuschlag des Reglers, verkürzte Sperren,
@@ -3509,7 +3524,17 @@ Prüfung der Ausrüstung je Frame gibt es deshalb nicht und braucht es nicht.
   Living Dead, „in einem GCD“), fielen dann zu kurz oder für Zauberer um ihren Tempoanteil zu lang aus.
 - *Gewählt:* Läuft kein GCD, gilt die Länge, die das Spiel jetzt für einen gewöhnlichen GCD der eigenen Art rechnet – für
   Heiler und Magier einen Zauber (Cure, Zeile 120, Recast 2,5 s), sonst eine Waffenfertigkeit (Heated Split Shot); also mit
-  Ausrüstung, Materia, Essen und Buffs dieses Augenblicks. Läuft ein GCD, bleibt seine Länge maßgeblich.
+  Ausrüstung, Materia, Essen und Buffs dieses Augenblicks. Läuft ein GCD, bleibt seine Länge maßgeblich. Dieselbe Länge
+  trägt die Vorausschau über n GCDs (`DataCenter.GCDTime`), die nach Statusenden, Ladungen und Abklingzeiten einige GCDs voraus fragen.
+- *Upstreams Fassung der Vorausschau* (c79f584a5, 26.11.2026): `GCDTime` nahm eine Länge ab 1,8 s, darunter die letzte
+  solche des Jobs, nach einem Jobwechsel 2,5 s. Bei Upstream ist die Länge ohne laufenden GCD 0, und die Vorausschau
+  fiele dort auf 0 [Schätzung: der Anlass]; das deckt hier schon die gewöhnliche Länge. Was sie darüber hinaus änderte,
+  ist die erste Antithese unten, die hält: In Überhitzung (Brandschuss zu 1,5 s), unter Enshroud (Reapings zu 1,5 s) und
+  zwischen Tanzschritten (1,0 s) liegen alle Übergänge bis auf den letzten innerhalb der Phase. Mit Upstreams Fassung irrt die
+  Vorausschau dort bei jedem dieser Übergänge um 1 bis 1,5 s je GCD zu lang, mit der laufenden Länge nur am letzten um
+  dasselbe zu kurz; die feste Länge nach dem Jobwechsel kommt dazu. Zurückgesetzt auf die laufende, sonst die
+  gewöhnliche Länge. Preis: Am Ende einer solchen Phase nennt „in einem GCD“ bis zu 1,5 s zu wenig – ein oGCD, dessen
+  Abklingzeit in den nächsten, gewöhnlichen GCD fällt, gilt als später bereit, als er ist.
 - *Antithese, geprüft:* Die Vorausschau über mehrere GCDs ganz auf die gewöhnliche Länge umzustellen, wäre falsch: Innerhalb einer
   Phase verkürzter GCDs sind auch die nächsten verkürzt (Tanzschritte bis zum Finale, Enshroud bis Communio); dort ist die
   laufende Länge die richtige. Zweite Antithese: Der gemerkte letzte GCD trug Tempo-Buffs, die gerade wirkten – die Länge
@@ -3582,8 +3607,7 @@ des Medians kommen (Sperren über 0,6 s, die mittlere Abweichung, mit der die We
 - *Folge:* Für das Weben zählt das Webfenster, nicht das Tempo. Die Webregel rechnet mit dem gemessenen Fenster und dem
   echten GCD-Rest und lässt einen Weave aus, der nicht passt.
 
-**Angenommene Sekunden im Code** (Durchsicht 17.11.2026): `DotPlanner` nimmt 2,5 s nur, wenn das Spiel keine GCD-Länge
-liefert; `RPR_Reborn` hält Sacrificium, solange Arkaner Kreis (Arcane Circle) binnen 2,5 s bereit wird – ein Zeitfenster
+**Angenommene Sekunden im Code** (Durchsicht 17.11.2026): `RPR_Reborn` hält Sacrificium, solange Arkaner Kreis (Arcane Circle) binnen 2,5 s bereit wird – ein Zeitfenster
 bis zum Buff, kein GCD (unter Enshroud läuft der GCD mit 1,5 s; C227); die Raise-Regel mit Swiftcast lässt 0,5 s Rest zu
 (Upstream); `DPSTaken` polstert die Zeitspanne um 2,5 s (Upstream, kein GCD).
 
@@ -3643,8 +3667,7 @@ GCD-Tabelle der Spur macht ihn messbar.
   Status endet aber mit dem Kampf (Vanaspati: nach 3 s), und der nächste Zug ist wieder ein bekannter.
 - *Umsetzung:* `DataCenter.CombatStartUnknown` wird beim ersten Bild nach dem Laden gesetzt, wenn schon Kampf herrscht,
   und endet mit dem Kampf. `CombatElapsedLess` antwortet dann „nein“; die direkten Vergleiche in `PCT_Reborn`,
-  `BLM_Reborn` und `MCH_Reborn` fragen `CombatElapsedLess`. Nach Wahl A müssen auch `CombatElapsedLessGCD` und die
-  Trankregel der Lernphase so antworten; offen (*Falsifikation*). Die Leser, die mit dem Abstand zum Beginn rechnen,
+  `BLM_Reborn` und `MCH_Reborn` fragen `CombatElapsedLess`. `CombatElapsedLessGCD` fragt `CombatElapsedLess` und antwortet ebenso. Nach Wahl A muss auch die Trankregel der Lernphase so antworten; offen (*Falsifikation*): Sie zählt die Bursts ab dem Laden, hält die Tinktur im ersten gesehenen Burst, als wäre er der des Zugs, und gibt sie erst im nächsten frei. Die Leser, die mit dem Abstand zum Beginn rechnen,
   lassen ihn in diesem Kampf aus: Die Länge des Kampfs gilt dem nächsten Zug im Gebiet nicht als „letzter Zug“
   (`LastPullTime` 0, wie ohne Zug), der zweite Burst dieses Kampfs prägt nicht die Trankplanung des Gebiets, und die
   Tankbuster-Abstände zählen den Abstand vom Beginn zum ersten Treffer nicht mit (ein einzelner Treffer sagt dann keinen
@@ -3660,8 +3683,7 @@ GCD-Tabelle der Spur macht ihn messbar.
   fremde Rotation, die `CombatTime` direkt vergleicht, rechnet weiter ab dem Laden und spielt dann ihren Opener mitten
   im Kampf. Sie auf `CombatElapsedLess` umzustellen verlangt keine Richtungsentscheidung, wie bei `PCT_Reborn`,
   `BLM_Reborn` und `MCH_Reborn`. *Offen, mit Preis* (TODO,
-  „Kampf vor dem Laden: GCD-Fassung, Trankregel, fremde Rotationen mit direktem Vergleich“): Konstruktion – alle Leser
-  der Kampfzeit, die GCD-Fassung und die Trankregel eingeschlossen, antworten für einen Kampf mit unbekanntem Beginn wie
+  „Kampf vor dem Laden: Trankregel, fremde Rotationen mit direktem Vergleich“): Konstruktion – alle Leser der Kampfzeit, die Trankregel eingeschlossen, antworten für einen Kampf mit unbekanntem Beginn wie
   A. Preis bis dahin: In diesen Fällen kommen Opener oder Trank mitten im Kampf. Ausgeliefert, und nichts ändert sich?
   Im Normalfall gewollt. *Tragende Annahme:* Der Kampfstatus beim Laden zeigt den laufenden Kampf. *Vorhersage:* Nach
   einem Laden mitten im Kampf steht „combat joined at plugin load“ in der Spur, und in diesem Kampf folgt kein
@@ -3680,7 +3702,7 @@ GCD-Tabelle der Spur macht ihn messbar.
   die Regel fragt – ob ein Zug stattfand –, ohne feste Zeit; Schwäche: Ob RSR beim Laden den Kampf eines Gegners mit der
   Gruppe lesen kann, ist unbelegt. (E) Eine Mindestdauer des Status vor „unbekannt“ – ein Wert ohne Herleitung,
   verworfen wie C. *Abwägung:* (D) bringt den Nutzen von A ohne dessen Preis und überwiegt, offen (TODO, „Kampf vor dem
-  Laden: GCD-Fassung, Trankregel, fremde Rotationen mit direktem Vergleich“). *Falsifikation von (D):* (1) Kein Defekt?
+  Laden: Trankregel, fremde Rotationen mit direktem Vergleich“). *Falsifikation von (D):* (1) Kein Defekt?
   Gilt, solange kein Zug in den Rest eines Status fällt; der Mitschnitt kann es nicht ausschließen. (2) Option falsch?
   Hielte, wenn ein laufender Kampf beim Laden keinen kämpfenden Gegner zeigte, etwa in einer Pause zwischen zwei Wellen;
   dann gälte der nächste Gegner als Zug und bekäme den Opener – derselbe Preis wie heute ohne die Regel, nicht mehr. (3)
@@ -3779,12 +3801,12 @@ annimmt (D2).
   in sieben Sitzungen vom 21. bis 25.11.2026: 16 Auslösungen, die späteste nach 5,4 s ohne GCD – mehr als zwei GCDs von
   2,5 s und damit über R2, sofern keine zentrale Prüfung hielt (A973). Welcher Job, welche Prüfung und ob die gewählten
   GCDs richtig waren, ist offen (TODO, „Dynamische Rotation: Auslösungen des Auswegs und Perfect Balance auswerten“).
-  Was mit einer Aktion geschieht, die der Spieler abgeschaltet hat, und mit einer Bedingung, die eine Einstellung der
-  Rotation liest, sagt die Liste der zentralen Prüfungen nicht; nach dem Wortlaut übergeht der Ausweg beides und kann
-  gerade einen abgewählten GCD als den stärksten nehmen. *Offen, mit Preis* (TODO,
-  „Dynamische Rotation: Ausweg in anhaltender Selbstsperre, Ausnahmen ohne Grund, abgeschaltete Aktionen“): Konstruktion
-  – der Ausweg nimmt nur GCDs, die der Spieler nicht abgeschaltet hat, und eine Bedingung, die eine Einstellung liest,
-  gilt weiter; übergangen werden nur Vorlieben der Rotation ohne Schalter.
+  Eine Aktion, die der Spieler abgeschaltet hat, bleibt auch im Ausweg aus: Die Prüfung auf den Schalter der Aktion
+  (`IsActionEnabled`) gehört zu den zentralen und läuft vor den Bedingungen der Rotation. Übergangen wird dagegen jede
+  Bedingung der Rotation (`ActionCheck`, `RotationCheck`), auch eine, die eine Einstellung der Rotation liest; so kann
+  der Ausweg einen GCD nehmen, den eine Option der Rotation zurückhalten soll. *Offen, mit Preis* (TODO, „Dynamische
+  Rotation: Ausweg in anhaltender Selbstsperre, Ausnahmen ohne Grund, Einstellungen der Rotation“): Konstruktion – eine
+  Bedingung, die eine Einstellung liest, gilt weiter; übergangen werden nur Vorlieben der Rotation ohne Schalter.
 - *D2 nicht:* solange ein Ablauf läuft, den ein fremder GCD zerstört (Mudra, Ten Chi Jin, Standard und Technical Step),
   und solange die Rotation auf einen gesendeten Schritt wartet (`WaitingForActionUpdate`: Unter ihm hält `GCD()` mit
   Absicht, und D2 höbe den Halt sonst auf; beim Ninja greift D2 dort ohnehin nicht, weil jeder Mudra die Abklingzeit der
@@ -3794,7 +3816,7 @@ annimmt (D2).
   Beastmaster, Inhaltsrotationen), in PvP, und solange eine Wiederbelebung als nächste Aktion ansteht. Für Beastmaster,
   Inhaltsrotationen und PvP nennt das Konzept keinen Grund; nach seiner Vorgabe vom 13.11.2026 bleibt eine Einschränkung
   in PvP nur, wenn sie technisch nötig ist. Beim Blaumagier trifft der Grund zwei Aktionen, die Ausnahme den ganzen Job;
-  das Merkmal steht im Wirktext („incapacitating self“). *Offen, mit Preis* (TODO, „Dynamische Rotation: Ausweg in anhaltender Selbstsperre, Ausnahmen ohne Grund, abgeschaltete Aktionen“): Konstruktion – der Ausweg
+  das Merkmal steht im Wirktext („incapacitating self“). *Offen, mit Preis* (TODO, „Dynamische Rotation: Ausweg in anhaltender Selbstsperre, Ausnahmen ohne Grund, Einstellungen der Rotation“): Konstruktion – der Ausweg
   nimmt keine Aktion, die den Wirker kampfunfähig macht, statt den Job auszunehmen; für Beastmaster, Inhaltsrotationen
   und PvP der technische Grund oder D2. Preis bis dahin: Dort bleibt eine Selbstsperre der Rotation bis zu ihrem Ende
   ein Stillstand; am 21.11.2026 stand der Beastmaster 18 s ohne Horn (A973).
@@ -3813,7 +3835,7 @@ annimmt (D2).
   ersten genannten Potenz steht Gyofu (240, +5 Kenki) vor Gekko, Kasha und Yukikaze (je 160), und in einer anhaltenden
   Sperre wiederholt der Ausweg den Kombo-Beginn, ohne Sen aufzubauen (Wirktexte 36963 und 7481, xivapi, 17.12.2026).
   Ein verlorener GCD wiegt trotzdem mehr als ein Überlauf einer Leiste: Ein Kombo-Schlag trägt ein Vielfaches der
-  Potenz von 10 Kenki (Shinten 250 für 25 Kenki). *Offen, mit Preis* (TODO, „Dynamische Rotation: Ausweg in anhaltender Selbstsperre, Ausnahmen ohne Grund, abgeschaltete Aktionen“): Ob der Ausweg in einer
+  Potenz von 10 Kenki (Shinten 250 für 25 Kenki). *Offen, mit Preis* (TODO, „Dynamische Rotation: Ausweg in anhaltender Selbstsperre, Ausnahmen ohne Grund, Einstellungen der Rotation“): Ob der Ausweg in einer
   anhaltenden Sperre ohne neue Wartezeit weiterläuft, wägt das Konzept nicht ab; Preis bis dahin: etwa jeder zweite
   GCD-Platz der Sperre bleibt leer. Bedrohung – eine Rotation, die absichtlich keinen GCD wählt;
   RSRs absichtliche Pausen sind zentrale Prüfungen (Blick, Kanal, Bewegungssperre, Wiederbelebung) und bleiben, und eine
@@ -3913,15 +3935,21 @@ Prüfung nach `CanUse` bleibt unerklärt, wie Sternensturz am 20.11.2026.
 - *Abdrift über den Kampf (A868):* Wo eine Fähigkeit länger bereit stand, lag es an der Rotation selbst und war gewollt:
   Eröffnung (Bohrer, Justieren, Schlagfänge nur bis 11 s), Zurückhaltung für den Burst (Trance und Einfache
   Choreographie um die Komplexe, die letzte Ladung Schattenbringer bis zum Zwei-Minuten-Burst) oder Reichweite (Arret-Stoß,
-  solange der Rotmagier 5,5 Yalm und weiter von der Puppe stand). Gezählt wird je Abklinggruppe mit allen ihren Aktionen –
-  nach Namen getrennt zählte die Einfache Choreographie ohne Finishing Move und erschien als Abdrift.
+  solange der Rotmagier 5,5 Yalm und weiter von der Puppe stand). Die Auswertung des Mitschnitts zählte je Abklinggruppe mit allen ihren Aktionen – nach Namen getrennt zählte die
+  Einfache Choreographie ohne Finishing Move und erschien als Abdrift. Die Messzeile (unten) zählt dagegen je Aktion:
+  Teilen zwei Aktionen eine Gruppe (Einfache Choreographie und Finishing Move, Gruppe 7), steht dieselbe bereite Zeit bei
+  beiden, jede mit ihren Gründen – bei Finishing Move der fehlende Status, bei der Choreographie die Zurückhaltung der
+  Rotation. Die Zeit gehört dann der Gruppe, nicht jeder Aktion.
 - *Anforderung:* Ein verschobener Burst kostet den ganzen Kampf. Der Zwei-Minuten-Zyklus läuft danach neben den Buffs
   der Gruppe, und im ersten Fenster fehlen Burst und Trank. Ob die Rotation absichtlich wartet (Ladungen sammeln,
   Fenster abwarten) oder eine Prüfung sie sperrt, muss aus der Spur hervorgehen, ohne dass er etwas einschaltet.
 - *Was zählt:* jede Aktion der laufenden Rotation, die der Job hat (Jobkategorie des Spielblatts, `IsInJob`), deren
   Jobkategorie weder fehlt noch „Alle Klassen“ ist (Zeilen 0 und 1) und die zum laufenden Modus gehört (`IsPvP`), mit
-  einer eigenen Abklinggruppe neben dem GCD (Spielblatt `CooldownGroup`, `AdditionalCooldownGroup`) – Abilities ebenso
-  wie GCDs mit eigenem Recast, etwa die Komplexe Choreographie. Ohne die beiden Spalten stand in jeder der 118 Zeilen
+  einer eigenen Abklinggruppe neben dem GCD – Abilities ebenso
+  wie GCDs mit eigenem Recast, etwa die Komplexe Choreographie. Die eigene Gruppe steht im Spielblatt in `CooldownGroup`; ein GCD mit eigenem Recast trägt die Gruppe des
+  GCD (58) in `AdditionalCooldownGroup` (Bohrer 5/58, Komplexe Choreographie 20/58), und keine Aktion hat 58 in
+  `CooldownGroup` und eine weitere Gruppe (xivapi v2, Suche über das ganze Aktionsblatt, 19.12.2026; Gegenprobe: dieselbe
+  Suche mit 5/58 findet Bohrer, Bioblaster, Makrokosmos). Ohne den Filter auf Jobkategorie und Modus stand in jeder der 118 Zeilen
   seines Uploads vom 16.11.2026 abends dieselbe Gruppe – Teleport, Rückführung, Entziffern, Ausgraben und acht
   Fahrzeugaktionen (Kategorie „Alle Klassen“ oder keine) –, beim Weißmagier dazu PvP-Aktionen (Wunder der Natur,
   Diablose); die Burst-Aktionen gingen darin unter (A855). Die Spalte `IsPlayerAction` trennt nicht: Über alle 1491
@@ -3969,44 +3997,70 @@ Welche Aktion eines Jobs bewegt und wo sie verdrahtet ist, steht in Konzept 05, 
 Bewegungsaktion darf.
 
 **Sicherheit des Landepunkts (A313, A498, A934).** Mit „Check where movement actions land" (ab Werk an) fragt RSR vor
-jeder Bewegungsaktion BossModReborn, ob die Bewegung in eine Gefahrenzone führt, und vnavmesh, ob am Landepunkt Boden
-liegt (`ActionTargetInfo.CheckMovementSafety`; je Aktion abschaltbar mit
-„Skip the check where this movement action lands (BossModReborn, vnavmesh)", `SkipPositionSafetyCheck`). Den Landepunkt
-rechnet RSR selbst und fragt `Hints.IsDashSafe(from, to)`:
-- Sprung auf ein Ziel: bis zum Rand seiner Trefferfläche; steht der Spieler schon dort (0 Yalm), nichts zu prüfen.
-- fester Sprung entlang der Blickrichtung: die Weite aus dem Wirktext (`ActionSetting.BackstepDistance`) – Hell's
-  Ingress und Smudge („Quickly dash 15 yalms forward"), Aetherial Shift (ebenso), En Avant
-  („Quickly dash 10 yalms forward"), Hell's Egress („… 15 yalms backwards"), Elusive Jump
-  („Executes a jump to a location 15 yalms behind you"). Die PvP-Sprünge tragen ihre Weite ebenso (Konzept 25,
-  „PvP: Bewegung“). Ohne bekannte Weite kein Landepunkt: mit BossModReborn abgelehnt, ohne es erlaubt. Da die Prüfung im
-  Kampf läuft (A498), ginge ein fester Sprung ohne Weite neben BossModReborn nie; deshalb trägt jeder feste Sprung der
-  Basisrotationen seine Weite.
-- Rücksprung vom Ziel (Displacement 15, Hissatsu: Yaten 10, Repelling Shot 10 Yalm, Wirktexte): weg vom Ziel um diese
-  Weite. Repelling Shot („Jump 10 yalms away from current target") ist ein solcher Rücksprung (A313): Als fester
-  Rückwärtssprung zielte es auf den Spieler selbst, was die Aktion nicht annimmt.
+jeder Bewegungsaktion BossModReborn, ob sie in einer Gefahrenzone endet, und vnavmesh, ob am Landepunkt Boden liegt
+(`ActionTargetInfo.CheckMovementSafety`; je Aktion abschaltbar mit
+„Skip the check where this movement action lands (BossModReborn, vnavmesh)", `SkipPositionSafetyCheck`).
 
-*Offen, mit Preis* (TODO,
-„Bewegungsaktionen: Landepunkt oder Weg, Spieler in der Fläche, Rand des Netzes, Sprung auf ein Ziel, Ort ohne Kandidaten“): Nicht festgelegt ist, ob die Prüfung den Landepunkt oder den Weg dorthin fragt und welchen Endpunkt RSR je Sprungart an BossModReborn gibt: `Hints.IsDashSafe(from, to)` mit dem selbst gerechneten Landepunkt oder, für festen Sprung und Rücksprung, `Hints.IsFixedDashSafe` mit Weite und Blickrichtung. Der Landepunkt lässt einen Sprung durch eine Linie auf die sichere Seite zu, der Weg verbietet ihn. Für den Rücksprung vom Ziel – weg vom Ziel, nicht entgegen der Blickrichtung – ergeben beide Endpunkte bei abgeschaltetem „Auto face“ verschiedene Punkte. Steht der Spieler selbst in einer angekündigten Fläche, beginnt nach dem Weg jeder Weg in der Fläche, und der Sprung, mit dem er sie auf Befehl verlassen will, bleibt aus; nach dem Landepunkt bleibt er aus, wenn der Landepunkt in einer zweiten Fläche liegt, die später trifft. Konstruktion – ein Kriterium festlegen; steht der Spieler in einer Fläche, geht der Sprung, wenn der Landepunkt außerhalb jeder Fläche liegt oder in einer, die später trifft als die am Standort. Preis bis dahin: Ein zurückgehaltener Sprung aus einer Fläche kostet ihren Treffer, nicht nur einen Sprung.
+BossModReborn prüft den Landepunkt, nicht den Weg (`ActionPredicate.IsDashSafe`, Werkzeugquelle, gelesen am Stand
+100f4d5 vom 18.12.2026). Unsicher ist ein Sprung dort, wenn das Modul in dieser Phase jeden Sprung verbietet
+(`ForbidDashes`, etwa in Teilen von UCOB und von Lone Swordmaster), wenn der Landepunkt außerhalb der Arena liegt, wenn
+in einer Arena eigener Form die Wand zwischen Start und Landepunkt liegt – nur dort fragt es den Weg –, oder wenn der
+Landepunkt in einer verbotenen Zone oder einem vorübergehenden Hindernis liegt, gleich wann diese Zone trifft. Im
+Kampf: Ein Sprung durch eine Linie auf die sichere Seite geht, und steht der Spieler in einer Fläche, geht der Sprung
+hinaus, wenn er außerhalb jeder Fläche landet; ein Sprung, der in einer Fläche endet, die erst in zehn Sekunden trifft,
+bleibt aus wie einer in eine, die sofort trifft.
+
+Den Landepunkt gibt RSR je Art der Bewegung vor:
+- Sprung auf ein Ziel: der Rand seiner Trefferfläche auf der Linie zum Spieler, gefragt mit
+  `Hints.IsDashSafe(Spieler, Rand)`; steht der Spieler schon dort (0 Yalm), nichts zu prüfen. Den Boden dort prüft RSR
+  nicht (Arenagrenzen ohne BossMod-Modul, *Entscheidung*).
+- fester Sprung entlang der Blickrichtung: gefragt mit `Hints.IsFixedDashSafe(Weite, rückwärts)`; BossModReborn rechnet
+  den Landepunkt aus seiner Kopie von Position und Blickrichtung, RSR denselben Punkt für die Bodenprüfung. Die Weite
+  stammt aus dem Wirktext (`ActionSetting.BackstepDistance`) – Hell's Ingress und Smudge („Quickly dash 15 yalms
+  forward"), Aetherial Shift (ebenso), En Avant („Quickly dash 10 yalms forward"), Hell's Egress („… 15 yalms
+  backwards"), Elusive Jump („Executes a jump to a location 15 yalms behind you"). Die PvP-Sprünge tragen ihre Weite
+  ebenso (Konzept 25, „PvP: Bewegung“). Ohne bekannte Weite kein Landepunkt: mit BossModReborn abgelehnt, ohne es
+  erlaubt. Da die Prüfung im Kampf läuft (A498), ginge ein fester Sprung ohne Weite neben BossModReborn nie; deshalb
+  trägt jeder feste Sprung der Basisrotationen seine Weite.
+- Rücksprung vom Ziel (Displacement 15, Hissatsu: Yaten 10, Repelling Shot 10 Yalm, Wirktexte): weg vom Ziel um diese
+  Weite, gefragt mit `Hints.IsDashSafe(Spieler, Landepunkt)`, dazu die Bodenprüfung. Nicht `IsFixedDashSafe`: Der
+  Rücksprung führt weg vom Ziel, nicht entgegen der Blickrichtung, und bei abgeschaltetem „Auto face“ fallen beide
+  Punkte auseinander. Repelling Shot („Jump 10 yalms away from current target") ist ein solcher Rücksprung (A313): Als
+  fester Rückwärtssprung zielte es auf den Spieler selbst, was die Aktion nicht annimmt.
+- Bewegung zu einem platzierten Objekt (Regress zu Hell's Gate, Between the Lines zu Ley Lines, Retrograde in PvP zum
+  Pole Star): dessen Ort, gefragt mit `Hints.IsDashSafe`. Keine Bodenprüfung: Das Objekt liegt, wo der Spieler beim
+  Setzen stand.
+- Bewegung an einen Ort am Boden: der Ort, den die Zielwahl gesetzt hat („Bewegung zu einem Ort am Boden“), gefragt mit
+  `Hints.IsDashSafe`, dazu die Bodenprüfung.
+
+*Offen, mit Preis* (TODO, „Bewegungsaktionen: Zeit der Fläche am Landepunkt, Rand des Netzes, Sprung auf ein Ziel, Ort
+ohne Kandidaten“): BossModReborn wertet jede Zone am Landepunkt gleich, auch eine, die erst nach der Zone am Standort
+trifft. Steht der Spieler in einer Fläche und liegt der Landepunkt in einer zweiten, die später trifft, bleibt der
+Sprung aus, der ihn vor dem früheren Treffer rettet. Eine Zeit je Punkt gibt BossModReborn über seine Schnittstelle
+nicht heraus (`Hints.ForbiddenZonesNextActivation` nennt nur die früheste aller Zonen). Die Flächen, die gerade gewirkt werden, kennt RSRs eigener Treffertest mit ihrer Form (`DataCenter.AreaShapeReaches`: Kreis, Linie, Kegel, Ring), ihre Restzeit das laufende Wirken, heute für ein Gruppenmitglied, nicht für einen Punkt; eine Fläche ohne Wirkung, die nur BossModReborn aus dem Modul kennt, kennt er nicht. Konstruktion (C) unten. Preis bis dahin: Ein zurückgehaltener Sprung aus einer Fläche
+kostet ihren Treffer, nicht nur einen Sprung.
 
 *Optionen, Abwägung im Kampf und Falsifikation (Landepunkt oder Weg):*
 - (0) Nullvariante, keine Prüfung: Jeder Sprung geht, auch in eine angekündigte Fläche oder über eine Kante (Fall A498:
   Hell's Ingress lief auf „Move Forward“ in eine Fläche). Stärke: Kein Sprung fällt aus. Schwäche: Ein Sprung, den RSR
   drückt, trägt ihn in einen Treffer, den er ohne RSR nicht nähme. Verworfen nach „Sicherheit vor Schaden“.
-- (A) Landepunkt: Der Sprung geht, wenn sein Endpunkt außerhalb jeder Fläche liegt. Stärke: Ein Sprung durch eine Linie
-  auf die sichere Seite geht – im Kampf der Weg aus einer Fläche heraus. Schwäche: Liegt der Endpunkt in einer zweiten
-  Fläche, die später trifft als die am Standort, bleibt auch der Sprung aus, der vor dem früheren Treffer rettet.
-  Bedrohung: Trifft eine Fläche, die den Weg schneidet, während des Sprungs, trifft sie ihn unterwegs [Schätzung: Ob der
-  Server den Spieler während des Flugs an einem Zwischenpunkt trifft, ist unbelegt].
+- (A) Landepunkt, wie BossModReborn ihn prüft und wie er heute gilt: Der Sprung geht, wenn sein Endpunkt außerhalb jeder
+  Fläche liegt. Stärke: Ein Sprung durch eine Linie auf die sichere Seite geht – im Kampf der Weg aus einer Fläche
+  heraus. Schwäche: Liegt der Endpunkt in einer zweiten Fläche, die später trifft als die am Standort, bleibt auch der
+  Sprung aus, der vor dem früheren Treffer rettet. Bedrohung: Trifft eine Fläche, die den Weg schneidet, während des
+  Sprungs, trifft sie ihn unterwegs [Schätzung: Ob der Server den Spieler während des Flugs an einem Zwischenpunkt
+  trifft, ist unbelegt].
 - (B) Weg: Der Sprung geht, wenn keine Fläche den Weg schneidet. Stärke: kein Treffer unterwegs. Schwäche: Steht er
   selbst in einer Fläche, beginnt jeder Weg darin, und gerade der Sprung, mit dem er sie auf Befehl verlassen will,
-  bleibt aus; der Treffer kommt dann sicher.
-- (C) Konstruktion aus *Offen, mit Preis*: Landepunkt; steht er in einer Fläche, geht der Sprung, wenn der Landepunkt
-  außerhalb jeder Fläche liegt oder in einer, die später trifft als die am Standort. Sie bringt den Nutzen von A, die
-  Flucht aus der Fläche, und sperrt den Sprung in einen früheren Treffer; der Preis von B, der Treffer unterwegs, bleibt
-  nur, falls der Server unterwegs trifft.
-- *Abwägung:* (C) überwiegt; offen im TODO, „Bewegungsaktionen: Landepunkt oder Weg, Spieler in der Fläche, Rand des
-  Netzes, Sprung auf ein Ziel, Ort ohne Kandidaten“. Ein ausgebliebener Sprung kostet einen Moment am Ziel, ein Sprung
-  in die Fläche ihren Treffer; deshalb wiegt die Flucht aus der Fläche schwerer als ein verschobener Sprung.
+  bleibt aus; der Treffer kommt dann sicher. BossModReborn bietet diese Frage nicht an; RSR müsste die Flächen selbst
+  gegen den Weg schneiden.
+- (C) Konstruktion: Landepunkt; steht er in einer Fläche, geht der Sprung, wenn der Landepunkt außerhalb jeder Fläche
+  liegt oder in einer, die später trifft als die am Standort. Sie bringt den Nutzen von A, die Flucht aus der Fläche,
+  auch in die später treffende Fläche, und sperrt den Sprung in einen früheren Treffer; der Preis von B, der Treffer
+  unterwegs, bleibt nur, falls der Server unterwegs trifft.
+- *Abwägung:* (C) überwiegt; offen im TODO, „Bewegungsaktionen: Zeit der Fläche am Landepunkt, Rand des Netzes, Sprung
+  auf ein Ziel, Ort ohne Kandidaten“. Ein ausgebliebener Sprung kostet einen Moment am Ziel, ein Sprung in die Fläche
+  ihren Treffer; deshalb wiegt die Flucht aus der Fläche schwerer als ein verschobener Sprung.
 - *Falsifikation:* (1) Kein Defekt? Widerlegt am Fall A498. (2) Option falsch? (C) wäre falsch, wenn der Server
   unterwegs trifft; dann gälte für eine Fläche, die während des Flugs trifft, der Weg. Prüft: im ACT-Mitschnitt ein
   Flächentreffer (Zeile 21/22) auf den Spieler innerhalb der Animationssperre eines Sprungs, an einer Stelle zwischen
@@ -4071,7 +4125,7 @@ gelisteten Rückstoß, der den Spieler erreicht (Konzept 13,
 
 *Abwägung im Kampf.*
 - *O1:* Stärke: Jeder Sprung eines Moduls geht nicht mehr in eine angekündigte Fläche oder über den Rand. Schwäche: Ein
-  Sprung, den eine Fläche sperrt, bleibt aus (nach dem Weg auch einer, der sie nur kreuzt; „Sicherheit des Landepunkts“)
+  Sprung, den eine Fläche sperrt, bleibt aus (eine Fläche, die den Weg nur kreuzt, sperrt ihn nicht; „Sicherheit des Landepunkts“)
   – der Nahkämpfer erreicht das Ziel einen Moment später, ein Rücksprung mit Proc (Elusive Jump, Hell's Egress) fällt,
   solange die Fläche liegt. Seine Regel „Sicherheit vor Schaden“ und das Text-Code-Gebot (dieser Abschnitt sagt
   „vor jeder Bewegungsaktion“) sprechen für an.
@@ -4081,7 +4135,7 @@ gelisteten Rückstoß, der den Spieler erreicht (Konzept 13,
   folgt aber auch: Steht der Spieler selbst im letzten halben Yalm vor einer Kante, liegt unter ihm kein Netz, die
   Gegenprobe schlägt fehl, und jeder Landepunkt gilt als unbekannt und damit sicher – gerade in der Stellung, in der
   ein Rücksprung über die Kante am wahrscheinlichsten ist (unbelegt, ob `IsPointOnMesh` waagerecht eine Toleranz hat).
-  Ebenso fehlt der Wert der halben Höhe der Abfrage und die Lage Rampe oder Treppe. *Offen, mit Preis* (TODO, „Bewegungsaktionen: Landepunkt oder Weg, Spieler in der Fläche, Rand des Netzes, Sprung auf ein Ziel, Ort ohne Kandidaten“):
+  Ebenso fehlt der Wert der halben Höhe der Abfrage und die Lage Rampe oder Treppe. *Offen, mit Preis* (TODO, „Bewegungsaktionen: Zeit der Fläche am Landepunkt, Rand des Netzes, Sprung auf ein Ziel, Ort ohne Kandidaten“):
   Konstruktion – liegt unter dem Spieler kein Netz, sucht die Gegenprobe den nächsten Netzpunkt im Umkreis des
   Agentenradius; die halbe Höhe hergeleitet aus der größten Stufe, die ein Sprung überwindet.
 - *O3:* Stärke: kennt die Todeswand nach dem ersten Treffer. Schwäche: der erste Treffer, und in seinen Mitschnitten
@@ -4096,7 +4150,7 @@ Standort. (3) *Ausgeliefert, und nichts ändert sich:* Ohne vnavmesh oder ohne N
 Bei ihm läuft vnavmesh und lädt beim Gebietswechsel sein Netz (Dalamud-Protokoll vom 16.11.2026,
 „Starting transition … to 'ffxiv/…'“); offen bleibt, ob es das Netz einer Instanz rechtzeitig fertig hat – bis dahin
 antwortet es „nicht bereit“, und es gilt O1 allein (TODO,
-„Bewegungsaktionen: Landepunkt oder Weg, Spieler in der Fläche, Rand des Netzes, Sprung auf ein Ziel, Ort ohne Kandidaten“). Eine Todeswand ohne Modul bleibt unbekannt (O3; TODO, „Todeswand ohne BossMod-Modul lernen“).
+„Bewegungsaktionen: Zeit der Fläche am Landepunkt, Rand des Netzes, Sprung auf ein Ziel, Ort ohne Kandidaten“). Eine Todeswand ohne Modul bleibt unbekannt (O3; TODO, „Todeswand ohne BossMod-Modul lernen“).
 
 *Entscheidung.* O1 und O2 zusammen, O3 als offene Arbeit mit Auflösungsbedingung: der erste beobachtete Treffer einer
 Todeswand ohne Modul. Umgesetzt wie unter *Sachstand* beschrieben. Geprüft werden auf Boden der feste Sprung, der
@@ -4104,7 +4158,7 @@ Rücksprung vom Ziel und der Ort am Boden; ein Sprung auf ein Ziel nicht, mit de
 dem Boden steht. Diese Prämisse ist unbelegt – ein Gegner kann neben der Plattform stehen oder über einer Lücke schweben
 –, und den Landepunkt am Rand seiner Trefferfläche rechnet RSR ebenso selbst („Sicherheit des Landepunkts“, Sprung auf
 ein Ziel) (offen,
-„Bewegungsaktionen: Landepunkt oder Weg, Spieler in der Fläche, Rand des Netzes, Sprung auf ein Ziel, Ort ohne Kandidaten“).
+„Bewegungsaktionen: Zeit der Fläche am Landepunkt, Rand des Netzes, Sprung auf ein Ziel, Ort ohne Kandidaten“).
 
 *Am Effekt, an Textur oder Mesh erkennen?* (sein Hinweis und Vorschlag vom 20.11.2026: „meist enteht in der
 anfangsphase dort ein vfx, um den rand optisch anzuzeigen oder die texturbeschaffenheit oder meshes sind ort anders
@@ -4162,7 +4216,7 @@ Den Blaumagier und die Inhaltsaktionen erfasst die Prüfung, weil beide zu seine
 ungeprüft (Fall A519):
 - *Gewissenstritt (J Kick) und Rasender Sturz (Flying Frenzy)*, Blaumagier, „Delivers a jumping physical attack to
   target". Die Rotation wirkt Gewissenstritt im Mondflöten-Fenster und Rasenden Sturz als Flächenfüller, aus jedem
-  Abstand in Reichweite (25 und 20 Yalm), ohne Prüfung des Wegs.
+  Abstand in Reichweite (25 und 20 Yalm), ohne Prüfung des Landepunkts.
 - *Treten (Phantom Kick)*, Phantommönch, „Leap towards your target". Ab Werk aus. Eingeschaltet galt nur die eigene
   Grenze der Phantom-Rotation (ab Werk 5 Yalm), nicht „Only use damaging gap closers within this distance".
 - *Kreszenter Schritt (Occult Featherfoot)*, Phantomwaldläufer, „Quickly dash 15 yalms forward". Lief auf „Move
@@ -4176,7 +4230,7 @@ Es gilt:
 - Im Kampf: Gewissenstritt und Rasender Sturz gehen erst, wenn der Blaumagier nah genug am Ziel steht (ab Werk bis
   einschließlich 3 Yalm), auf einen Bewegungsbefehl, im Countdown oder wenn er sie selbst drückt; sonst bleiben sie
   bereit, und im Mondflöten-Fenster fehlt dann Gewissenstritt. Warum RSR Quasar nicht an seiner Stelle nutzt, steht in
-  Konzept 01, „BLU“. Die Prüfung des Wegs läuft mit „Check where movement actions land" („Sicherheit des Landepunkts“);
+  Konzept 01, „BLU“. Die Prüfung des Landepunkts läuft mit „Check where movement actions land" („Sicherheit des Landepunkts“);
   die Abstandsgrenze gilt immer.
 
 Ausnahmen, je mit Grund im Skript:
@@ -4193,14 +4247,13 @@ Shukuchi (Ninja) und Cloud Skim (Beastmaster, alle fünf Fassungen) bewegen den 
 - *Fall A520, ohne Bewegungstyp und ohne Bewegungszielwahl:* Böse Ahnung galt als Bodenheilung (`IsFriendly`) und landete
   auf „Move Forward" an einem gespeicherten Punkt, an der Arenamitte, unter dem Boss oder bei einem Gruppenmitglied.
   Shukuchi, das die Ninja-Basisschicht auf „Move Forward" wirkt (`MoveForwardAbility`), lief in die Platzierung der
-  Flächenangriffe, also auf Gegner. Beide ohne Prüfung des Wegs.
+  Flächenangriffe, also auf Gegner. Beide ohne Prüfung des Landepunkts.
 - *Gebaut:* Die Zielwahl für Bewegung (`TargetType.Move`, `FindTargetAreaMove`) setzt den Ort. Mit „Move as far as
   possible with ground-targeted movement actions" (ab Werk aus) liegt er in voller Reichweite in Blickrichtung oder zur
   Bildschirmmitte („Aim movement actions at the screen center"). Sonst liegt er beim entferntesten Mitspieler oder Gegner
   im Kegel vor ihm („Movement target angle"), in Reichweite der Aktion. Was ab Werk geschieht, wenn niemand im Kegel
-  steht, und ob ein Gegner zählt, der noch nicht kämpft, sagt das Konzept nicht (offen, „Bewegungsaktionen: Landepunkt oder Weg, Spieler in der Fläche, Rand des Netzes, Sprung auf ein Ziel, Ort ohne Kandidaten“; Konstruktion – ohne
-  Kandidaten volle Reichweite in Blickrichtung wie mit der Option; Kandidaten sind Mitspieler und Gegner im Kampf). Der Weg dorthin wird geprüft
-  (`MovementSafety`, wie beim Objekt-Sprung). Drückt er die Aktion selbst, fängt RSR sie nicht ab
+  steht, und ob ein Gegner zählt, der noch nicht kämpft, sagt das Konzept nicht (offen, „Bewegungsaktionen: Zeit der Fläche am Landepunkt, Rand des Netzes, Sprung auf ein Ziel, Ort ohne Kandidaten“; Konstruktion – ohne
+  Kandidaten volle Reichweite in Blickrichtung wie mit der Option; Kandidaten sind Mitspieler und Gegner im Kampf). Der Ort selbst wird geprüft (`MovementSafety`, wie beim Objekt-Sprung). Drückt er die Aktion selbst, fängt RSR sie nicht ab
   (`ActionQueueManager`): Den Ort, den er setzt, ersetzte sonst die Zielwahl.
 - *Die Grenze im Kegel:* Die Zielwahl für Bewegung liest „Only use damaging gap closers within this distance" (ab Werk
   3 Yalm) nicht. Ihr Text nimmt den Bewegungsbefehl aus („Not limited: a move-forward command"), und diese Zielwahl läuft nur
@@ -4217,14 +4270,13 @@ Shukuchi (Ninja) und Cloud Skim (Beastmaster, alle fünf Fassungen) bewegen den 
 - (A) Gebaut: der entfernteste Kandidat im Kegel, in Reichweite der Aktion. Stärke: Der Ort liegt bei einem Mitspieler
   oder Gegner, also dort, wo jemand steht. Schwäche: Ohne Kandidaten ist der Ort nicht festgelegt; zählt ein Gegner, der
   noch nicht kämpft, zieht der Sprung ihn ins nächste Rudel. Bedrohung: Steht der entfernteste Kandidat in einer Fläche,
-  lehnt die Prüfung des Wegs ab, und der Befehl bleibt aus, obwohl ein näherer Kandidat sicher wäre.
+  lehnt die Prüfung des Landepunkts ab, und der Befehl bleibt aus, obwohl ein näherer Kandidat sicher wäre.
 - (B) Volle Reichweite in Blickrichtung (die Option „Move as far as possible …“): Stärke: die Weite, die „Move Forward“
   verlangt, ohne Kandidaten. Schwäche: Der Ort hat keinen Bezug zur Arena; ihn hält nur die Bodenprüfung („Arenagrenzen
   ohne BossMod-Modul“).
 - (C) Konstruktion: Kandidaten sind Mitspieler und Gegner im Kampf; es gilt der entfernteste, dessen Weg die Prüfung
   besteht; ohne Kandidaten volle Reichweite in Blickrichtung wie (B). Sie bringt den Bezug von A und die Weite von B und
-  beseitigt die Bedrohung von A. Überwiegt; offen im TODO, „Bewegungsaktionen: Landepunkt oder Weg, Spieler in der
-  Fläche, Rand des Netzes, Sprung auf ein Ziel, Ort ohne Kandidaten“.
+  beseitigt die Bedrohung von A. Überwiegt; offen im TODO, „Bewegungsaktionen: Zeit der Fläche am Landepunkt, Rand des Netzes, Sprung auf ein Ziel, Ort ohne Kandidaten“.
 - *Falsifikation:* (1) Kein Defekt? Widerlegt am Fall A520. (2) Option falsch? Wäre sie, wenn „Move Forward“ einen
   festen Weg in Blickrichtung meint und kein Ziel; dann gälte B immer. Dagegen: Der Text der Zielwahl für Bewegung nennt
   den Kegel als Zielwahl, und B bleibt als Option für den, der es so will. (3) Ausgeliefert, und nichts ändert sich?
@@ -4405,7 +4457,7 @@ abseits zu stehen; der Verlust ist ein verschobener oder einzelner verlorener An
 - Ein Sprung auf ein Ziel endet auf Boden, weil das Ziel dort steht. Unbelegt: Ein Gegner kann neben der Plattform
   stehen oder über einer Lücke schweben. Prüft: im ACT-Mitschnitt ein Tod (Zeile 25) kurz nach einem eigenen Sprung auf
   ein Ziel; offen im TODO,
-  „Bewegungsaktionen: Landepunkt oder Weg, Spieler in der Fläche, Rand des Netzes, Sprung auf ein Ziel, Ort ohne Kandidaten“.
+  „Bewegungsaktionen: Zeit der Fläche am Landepunkt, Rand des Netzes, Sprung auf ein Ziel, Ort ohne Kandidaten“.
 - `IsPointOnMesh` hat waagerecht keine Toleranz, und das Netz endet einen halben Yalm vor der Kante. Unbelegt; davon
   hängt ab, ob die Gegenprobe am eigenen Standort im letzten halben Yalm vor einer Kante versagt (O2).
 - vnavmesh hat das Netz einer Instanz fertig, bevor der erste Sprung fällt. Unbelegt; bis dahin gilt O1 allein.
@@ -5859,10 +5911,14 @@ Liste schaut nicht voraus; was sie über den nächsten GCD hinaus weiß, steckt 
   bald sterben („Wahl des DoT-Ziels“), freie Ladungen vor dem Tod des Bosses (K2, A916).
 - *Ketten über mehrere Kombos:* nur der Beastmaster – Rally und Rallying Cheer tragen eine Kombo in die nächste (Konzept
   01, „Ketten: Rally und Rallying Cheer tragen die Kette weiter“) –, das Vorbild seines Auftrags.
-- *Pause aus der Zeitleiste von BossMod* (`BMRDowntimeWithin`): gelesen von den Kanälen und dem Blaumagier (in keinem
-  Konzept beschrieben; TODO, „F: Leser von Pause und Kampfende neu zählen“), vom Maschinisten (Konzept 01, MCH,
-  „Queen Overdrive vor einer Pause und vor dem Fall der Gruppe“) und beim Schnitter für Soulsow (Konzept 01, RPR,
-  „Soulsow in der Pause“); zentral hält sie einen eigenen Verstärker vor der Pause (K1).
+- *Pause aus der Zeitleiste von BossMod* (gezählt am 19.12.2026 in den Reborn- und Basisrotationen und im zentralen
+  Code, Bezeichner im Code): Ihren Beginn (`BMRDowntimeWithin`, `BMRNextDowntimeIn`) lesen die Erkennung der letzten
+  Waffenfertigkeit vor der Pause („Die letzte Waffenfertigkeit auf einem Ziel“, Leser der Monk), der Blaumagier vor der
+  Mondflöte (Konzept 01, BLU, „Mondflöte“), der Maschinist (Konzept 01, MCH, „Queen Overdrive vor einer Pause und vor dem Fall der
+  Gruppe“) und die Stütze eines Dunkelritters unter Walking Dead, die vor einer angekündigten Pause voll heilt
+  (`WalkingDeadCarriedBySelfHeal`, Konzept 09); ihr Ende
+  (`BMRDowntimeEndIn`) liest der Schnitter für Soulsow (Konzept 01, RPR, „Soulsow in der Pause“). Zentral hält sie einen
+  eigenen Verstärker vor der Pause (K1). Unter den fremden Rotationen liest sie ChurinDNC.
 
 **Grundlage jedes Burstfensters: das Raster der Gruppe** (alle Jobs; A958, A974). Setzt ein anderes Mitglied in diesem
 Kampf einen Raidbuff, ist die Grundlage jedes Burstfensters das Raster, das The Balance nennt: Buffs der Gruppe bei
@@ -5882,14 +5938,14 @@ Wiederbelebung, die Trankregel der Lernphase), fällt nicht darunter: Weniger Sc
 - *Gegenthese („ausgeliefert, und nichts ändert sich“):* Ohne Abgleich je Job bliebe jede weitere Bindung ungeprüft;
   deshalb gilt die Regel für jede neue und jede angefasste Bindung, nicht nur für Searing Light.
 
-**Gemessen, welche Rotation welches Signal liest** (gezählt am 19.11.2026 in den Reborn-Rotationen, der Maschinist bei
+**Gemessen, welche Rotation welches Signal liest** (gezählt am 19.11.2026 in den Reborn-Rotationen, Pause und Kampfende am 19.12.2026 in ihren Abschnitten, der Maschinist bei
 den Buffs der anderen am 16.12.2026; *Surrogat:* gezählt ist, ob ein Bezeichner im Code steht, nicht ob er wirkt), und
 was zentral für alle Jobs gilt:
 
 | Signal | in der Rotation | zentral, für alle Jobs |
 |---|---|---|
-| vorhergesagte Pause (BossMod) | „Grundlage: wie RSR entscheidet“, *Pause* (die Zählungen weichen ab: TODO, „F: Leser von Pause und Kampfende neu zählen“) | Kanäle (Ende vor der Pause; in keinem Konzept beschrieben); eigene Verstärker warten vor der Pause (K1); kein Zeitgeber, kein DoT |
-| Kampfende (TTK) | „K2 – Kampfende: Grundlagen“, *Gemessen* (ebenso) | kein DoT auf Gegner, die bald sterben; `HoldCostsUse` für Phantom Aim und Manafication; freie Ladungen vor dem Tod des Bosses (K2); Flächen zählen nur, wer den Treffer erlebt (K5) |
+| vorhergesagte Pause (BossMod) | „Grundlage: wie RSR entscheidet“, *Pause aus der Zeitleiste von BossMod* | letzte Waffenfertigkeit vor der Pause; eigene Verstärker warten vor der Pause (K1); volle Stütze unter Walking Dead; kein Zeitgeber, kein DoT |
+| Kampfende (TTK) | „K2 – Kampfende: Grundlagen“, *Gemessen* | kein DoT auf Gegner, die bald sterben; `HoldCostsUse` für Manafication, die Abklingzeiten vor der Mondflöte, die Verstärker vor einer Pause (K1) und Phantom Aim; freie Ladungen vor dem Tod des Bosses (K2); Flächen zählen nur, wer den Treffer erlebt (K5) |
 | Burst-Uhr oder Burst-Schalter | alle außer BLU, BST, GNB, PLD, SAM, SGE, WHM | Tinktur, Phantom Aim (`BurstClock`) |
 | Buffs der anderen in der Gruppe | RPR (eigene Liste), SMN (`GroupBurstWatch.AnySeen`), MCH (`DamageWindowOpen`, K3) | Beobachtung der Raidbuffs der Gruppe (`GroupBurstWatch`, K3) |
 | vorhergesagte Bewegung | keine (PLD, SCH und SMN lesen die vergangene Bewegungszeit; SMN zählt Bewegung erst nach 0,3 s, Upstream 996f28183) | ja: Ein Zauber, der länger wirkt als BossMods erlaubte Wirkzeit (`Hints.MaxCastTime`), beginnt nicht, und der Zaubernde nimmt dann einen Sofortzauber (C6, `ExceedsBossModCastLimit`, `NoCastFitsNow`); die Bewegungssperre liest die nächste Gefahrenzone |
@@ -6075,8 +6131,8 @@ Ein Rückfall wirkt ihn in der letzten Gelegenheit; vorher bleibt jede Ausrichtu
 
 **Die letzte Waffenfertigkeit auf einem Ziel** (`CustomRotation.LastWeaponskillOnTarget`, A413) steht für alle Jobs
 bereit. Die gewählte Waffenfertigkeit ist die letzte, die trifft, wenn die nächste danach erst beginnen könnte, nachdem
-das Ziel tot ist – nach seiner korrigierten Zeit bis zum Tod (`GetCorrectedTTK`) und nur, solange es der letzte Gegner
-in Reichweite ist, weil sonst ein anderer den nächsten Schlag nimmt – oder nachdem die Pause begonnen hat, die die
+das Ziel tot ist – der Gegner, den RSR angreift (`HostileTarget`), nach seiner korrigierten Zeit bis zum Tod
+(`GetCorrectedTTK`) und nur, solange er der letzte in Reichweite ist, weil sonst ein anderer den nächsten Schlag nimmt – oder nachdem die Pause begonnen hat, die die
 Zeitleiste von BossModReborn vorhersagt. Ohne Zeitleiste ist eine Pause erst bekannt, wenn sie begonnen hat; den Rückzug
 aus einer großen Fläche sagt nichts voraus. Leser: der Monk (Konzept 01, MNK,
 „Six-sided Star als letzte Waffenfertigkeit“).
@@ -6116,9 +6172,13 @@ Unverwundbarkeit, ein Kanal –, lohnt nur, solange es etwas zu treffen gibt.
 („Align with Embolden only if you're sure you won't lose a use") und beim Beschwörer
 („Will I lose a use of a demi-primal by delaying?"). Die Prüfung gilt für jeden Job: Passen nach dem Warten weniger
 Einsätze der Abklingzeit in die Zeit bis zum Tod des Ziels als ohne, kostet das Warten einen. Gelesen wird die
-korrigierte Zeit bis zum Tod (Konzept 08, „Der Grenzwert gilt für den gesamten Schadenseingang“) und nur, solange das Ziel der letzte Gegner in Reichweite ist – sonst geht der
-Kampf nach ihm weiter. Ohne Messung – ein Boss vor dem ersten Schaden, eine Phase, in der er nicht fällt – wartet die
-Abklingzeit auf den Buff.
+korrigierte Zeit bis zum Tod (Konzept 08, „Der Grenzwert gilt für den gesamten Schadenseingang“) des Gegners, den RSR
+angreift (`HostileTarget`), nicht des Ziels im Spiel: Beim Heiler steht dort oft das Gruppenmitglied, das er zuletzt
+geheilt hat, und ohne Gegner gälte jedes Warten als kostenlos. Gezählt wird nur, solange dieser Gegner der letzte in
+Reichweite ist – sonst geht der Kampf nach ihm weiter. Ohne Messung – ein Boss vor dem ersten Schaden, eine Phase, in
+der er nicht fällt – wartet die Abklingzeit auf den Buff. Leser: Manafication beim Rotmagier, die Abklingzeiten vor der
+Mondflöte beim Blaumagier, die eigenen Verstärker vor einer Pause (K1) und Phantom Aim („Ein Verstärker, der ihm folgt:
+Phantom Aim“).
 - *Wo gehalten wird* (Reborn-Rotationen, erhoben am 30.10.2026): Fast alle Halteregeln warten nur, solange der Buff
   bereit, aber noch nicht gedrückt ist (Empyreal Arrow vor Raging Strikes, Flourish vor Technical Step), oder ihre
   Abklingzeit teilt die des Buffs (Lance Charge 60 s zu Battle Litany 120 s, Gnashing Fang 30 s zu No Mercy 60 s); dann
@@ -6252,8 +6312,10 @@ Abklingzeit auf den Buff.
 
 *Stand:* gebaut (A916).
 
-- *Gemessen (gezählt am 19.11.2026, Bezeichner im Code):* Das nahe Kampfende (`IsDying`, Zeit bis zum Tod,
-  `HoldCostsUse`) lesen SMN, BST, BLU, MCH, RPR, SCH, GNB, RDM, SAM und VPR; die übrigen nicht.
+- *Gemessen (gezählt am 19.12.2026 in den Reborn- und Basisrotationen, Bezeichner im Code):* Das nahe Kampfende
+  (`IsDying`, Zeit bis zum Tod eines Gegners oder des Rudels, `HoldCostsUse`, `BuffReturnsAfterDeath`) lesen SMN, BST,
+  BLU, MCH, RPR, SCH, GNB, RDM, SAM und VPR, dazu Phantom Aim; die übrigen nicht. Unter den fremden Rotationen lesen es
+  BeirutaSCH, BeirutaWHM, BeirutaPCT, RabbsBLM, ChurinMNK und ChurinBRD.
 - *Der zentrale Hebel ist da:* Jede Fähigkeit mit Ladungen behält eine zurück, solange `usedUp` falsch ist
   (`ActionCooldownInfo.CooldownCheck`, „Cooldown:ChargesKept"); die Reborn-Rotationen setzen es selbst. RSR gibt zentral
   alle Ladungen frei, wenn er Heilung befiehlt (`IBaseAction.AllEmpty`). Für das Kampfende fragt dieselbe Prüfung je
@@ -6283,12 +6345,15 @@ Abklingzeit auf den Buff.
   Irrtums und dem Aufschlag P lohnt sie, solange (1 − q) > q · P; bei P = 0,25 *[Annahme wie in K1]* bis q = 0,8. Die
   Schätzung müsste also in vier von fünf Fällen um mehr als den Abstand zum Burst danebenliegen, damit sie schadet.
 - *Gebaut (A916):* In `CooldownCheck`, an der Stelle „Cooldown:ChargesKept“: Eine Fähigkeit mit Ladungen, die nur aus
-  Sparsamkeit wartet, geht, wenn das aktuelle Ziel ein Boss (`IsBossFromTTK`) und der letzte Gegner in Reichweite ist
+  Sparsamkeit wartet, geht, wenn der Gegner, den RSR angreift (`HostileTarget`), ein Boss (`IsBossFromTTK`) und der letzte in Reichweite ist
   und laut `GetCorrectedTTK` stirbt, bevor ihre Ladungen voll wären und bevor der nächste eigene Burst fällig ist
   (`TinctureClock.SecondsToNext`; unbekannt zählt nur der Überlauf; ob sie dieselbe Uhr ist wie `BurstClock`, die
   Burst-Uhr aus „Grundlage: wie RSR entscheidet“, ist offen: TODO,
   „Kampfende: Rücklage an das Fenster ihrer Rotation, Ladungen zwischen zwei Rudeln“). Nicht für freundliche Aktionen
-  (Heilung, Schutz – deren letzte Ladung wartet auf Gefahr, Konzept 07, „Gilt für jeden Heiler, nicht nur den Weißmagier“) und nicht für Bewegung mit fester Strecke.
+  (Heilung, Schutz – deren letzte Ladung wartet auf Gefahr, Konzept 07, „Gilt für jeden Heiler, nicht nur den Weißmagier“) und nicht für Bewegungsaktionen jeder
+  Art (`SpecialType`), auch nicht für den Sprung mit Schaden: Ihre zurückgehaltene Ladung ist der Weg zum nächsten
+  Rudel, und ein Boss in der Mitte einer Instanz ist nicht ihr Ende (CLAUDE.md, „Spielweise“, Ansturm mit Ladungen beim
+  Tank). Die übrige Art, der Fernangriff der Nahkämpfer und Tanks (`MeleeRangedAttack`), trägt keine Ladungen.
   Spurzeile je Aktion und Kampf „fight end: … charges released“, Vorhersage `fight-end-charges-line-form`.
   *Ausgeliefert, und nichts ändert sich:* Ohne gemessene Zeit bis zum Tod oder bei mehreren Gegnern bleibt die Ladung
   zurückgehalten.

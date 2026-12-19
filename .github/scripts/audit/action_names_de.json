@@ -2181,6 +2181,38 @@
       "kind": "crucible_item",
       "source": "xivapi v2, XBMItem row 203, language=de, 2026-12-18",
       "note": "Crucible of the Unbroken feed (XBMItem); named in concept 21, K8, \"Über das Brett\" and \"Plätze über das Brett\"."
+    },
+    {
+      "de": "Einfache Choreographie",
+      "en": "Standard Step",
+      "identifier": "StandardStepPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 15997 language=de, 2026-12-19",
+      "note": "Dancer, opens the standard dance; shares recast group 7 with Finishing Move (Konzept 03, \"Bereit, aber nicht genutzt\")."
+    },
+    {
+      "de": "Finalschritt",
+      "en": "Finishing Move",
+      "identifier": "FinishingMovePvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 36984 language=de, 2026-12-19",
+      "note": "Dancer, the upgrade of Standard Step in recast group 7 (Konzept 03, \"Bereit, aber nicht genutzt\")."
+    },
+    {
+      "de": "Bohrer",
+      "en": "Drill",
+      "identifier": "DrillPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 16498 language=de, 2026-12-19",
+      "note": "Machinist, own recast group 5 beside the GCD (Konzept 03, \"Bereit, aber nicht genutzt\")."
+    },
+    {
+      "de": "Bioblaster",
+      "en": "Bioblaster",
+      "identifier": "BioblasterPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 16499 language=de, 2026-12-19",
+      "note": "Machinist, shares recast group 5 with Drill (Konzept 03, \"Bereit, aber nicht genutzt\")."
     }
   ]
 }

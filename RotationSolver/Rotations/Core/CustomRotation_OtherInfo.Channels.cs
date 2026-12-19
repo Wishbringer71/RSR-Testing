@@ -253,11 +253,12 @@ public partial class CustomRotation
 	}
 
 	/// <summary>
-	/// Whether the weaponskill chosen now is the last one that lands on the current target: the one after it could begin
-	/// only once the target has died - by its time to kill, corrected by how wrong the forecast has been lately, and only
-	/// while it is the last hostile in range, since another one there takes the next hit - or once the downtime
+	/// Whether the weaponskill chosen now is the last one that lands on the hostile target RSR attacks: the one after it
+	/// could begin only once the target has died - by its time to kill, corrected by how wrong the forecast has been lately,
+	/// and only while it is the last hostile in range, since another one there takes the next hit - or once the downtime
 	/// BossModReborn's timeline predicts has begun (<see cref="BMRDowntimeWithin"/>). Without that timeline a downtime is
-	/// known only when it has begun, too late for this (A413).
+	/// known only when it has begun, too late for this (A413). The game's target is not asked: a player may have another
+	/// enemy or a member selected.
 	/// </summary>
 	public static bool LastWeaponskillOnTarget
 	{
@@ -270,7 +271,7 @@ public partial class CustomRotation
 				return true;
 			}
 
-			return CurrentTarget is { } target && NumberOfHostilesInRange <= 1 && LastWeaponskillBefore(target, 0f);
+			return HostileTarget is { } target && NumberOfHostilesInRange <= 1 && LastWeaponskillBefore(target, 0f);
 		}
 	}
 

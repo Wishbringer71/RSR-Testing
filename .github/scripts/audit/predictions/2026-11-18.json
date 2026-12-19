@@ -39,7 +39,7 @@
   "archive": "A885",
   "kind": "each",
   "situation": "phantom aim: held",
-  "match": "phantom aim: held for the burst in [0-9.,]+ s \\| fight [0-9]+ s left \\| cadence [0-9]+ s \\| \\w+$"
+  "match": "phantom aim: held for the burst in [0-9.,]+ s \\| (fight [0-9]+ s left|fight end not measured) \\| cadence [0-9]+ s \\| \\w+$"
  },
  {
   "id": "phantom-aim-hold-not-lost",

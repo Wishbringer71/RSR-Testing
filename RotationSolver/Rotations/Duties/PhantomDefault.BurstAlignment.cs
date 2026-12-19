@@ -22,8 +22,9 @@ public sealed partial class PhantomDefault
 
 	/// <summary>
 	/// Whether a ready Phantom Aim waits for the burst: not in a burst now, the next one due in w s by the measured
-	/// cadence, and pressing now gives no more uses over the time the target has left than waiting -
-	/// ⌊R/r⌋ = ⌊(R − w)/r⌋ with r the recast. Then every use lands in a burst and none is lost.
+	/// cadence, and waiting costs no use before the hostile target falls (<see cref="CustomRotation.HoldCostsUse"/>,
+	/// ⌊R/r⌋ = ⌊(R − w)/r⌋ with r the recast). Then every use lands in a burst and none is lost. With further enemies in
+	/// range or no measured time to kill it waits too: the fight goes on after the target, or its end is unknown.
 	/// </summary>
 	private bool HoldsAimForBurst()
 	{
@@ -41,10 +42,7 @@ public sealed partial class PhantomDefault
 		}
 
 		var wait = AimClock.SecondsToNext;
-		var remaining = HostileTarget?.GetCorrectedTTK() ?? float.NaN;
-		var recast = PhantomAimPvE.Cooldown.RecastTimeOneChargeRaw;
-		if (float.IsNaN(wait) || wait <= 0f || float.IsNaN(remaining) || recast <= 0f || wait > remaining
-			|| MathF.Floor((remaining - wait) / recast) < MathF.Floor(remaining / recast))
+		if (float.IsNaN(wait) || wait <= 0f || CustomRotation.HoldCostsUse(PhantomAimPvE, wait))
 		{
 			// Released (or never held): Aim goes now, and a later hold in this fight writes its own line.
 			_aimHoldWritten = false;
@@ -57,7 +55,9 @@ public sealed partial class PhantomDefault
 			_aimHoldPull = DataCenter.LastPullSeconds;
 			_aimHoldAt = DataCenter.CombatTimeRaw;
 			_aimHoldWait = wait;
-			DefenseTrace.Line($"phantom aim: held for the burst in {wait:F1} s | fight {remaining:F0} s left | cadence {AimClock.Cadence:F0} s"
+			var remaining = HostileTarget?.GetCorrectedTTK() ?? float.NaN;
+			var fight = float.IsNaN(remaining) ? "fight end not measured" : $"fight {remaining:F0} s left";
+			DefenseTrace.Line($"phantom aim: held for the burst in {wait:F1} s | {fight} | cadence {AimClock.Cadence:F0} s"
 				+ $" | {DataCenter.Job}");
 		}
 

@@ -1317,8 +1317,8 @@ internal partial class Configs
 	// of XivAlexander, NoClippy and BossMod's action tweaks without them.
 	[ConditionBool, UI("Remove lag-induced animation lock delay from instant casts",
 	Description = "In a fight: RSR takes the network round trip off each instant action's animation lock, so two "
-		+ "oGCDs fit between GCDs more often.\nHeld while XivAlexander, or NoClippy not taken over, runs.\nOff: "
-		+ "the full lock stays.",
+		+ "oGCDs fit between GCDs more often.\nHeld while XivAlexander runs, or NoClippy's compensation without being "
+		+ "taken over.\nOff: the full lock stays.",
 	Filter = Extra, Section = 1)]
 	private static readonly bool _removeAnimationLockDelay = true;
 

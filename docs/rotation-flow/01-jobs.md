@@ -859,7 +859,7 @@ bis 80 Beast Gauge), der Dunkelritter (Stalwart Soul bis 80 Blood), der Ninja (A
 gesperrten GCD einen ohne Sperre (Storm's Eye, Unleash, Aeolian Edge, die Formen); nur beim Samurai trägt jeder
 Kombo-Schlag eine. Den Rest der Klasse – ein GCD, der nicht gehen kann, ohne dass eine Alternative kommt – deckt seine
 Vorgabe zur dynamischen Rotation (TODO,
-„Dynamische Rotation: Ausweg in anhaltender Selbstsperre, Ausnahmen ohne Grund, abgeschaltete Aktionen“).
+„Dynamische Rotation: Ausweg in anhaltender Selbstsperre, Ausnahmen ohne Grund, Einstellungen der Rotation“).
 *Falsifikation:* (1) kein Defekt – widerlegt an Leiste und Spur. (2) Option falsch, Zanshin fehlt dann Kenki – nein: es
 bleiben immer seine Kosten. (3) ausgeliefert, nichts ändert sich – Shinten selbst kann nicht gehen (außer
 Nahkampfreichweite); dann geht auch die Kombo nicht, die Lage ist eine andere.
@@ -2129,8 +2129,9 @@ ohne Regel fehlt in jedem längeren Kampf sein Schaden über Zeit.
     und Quasar, Federregen und Eruption, Monddämmerung und Beide Enden, Schockschlag und Bergsprenger; Wirktexte), zählt nur
     der stärkere. Dazu der Füllzauber für die übrigen GCDs.
   - Verlust: der GCD der Mondflöte und die GCDs in Waning, je mit der Potenz des Füllzaubers.
-  - Kampfende: Ist das Ziel der letzte Gegner in Reichweite und seine korrigierte Restzeit bekannt, zählt nur die Zeit
-    bis dahin. Eine Mondflöte kurz vor dem Ende kostet dann nur ihren eigenen GCD.
+  - Kampfende: Ist der Gegner, den RSR angreift (`HostileTarget`, wie `HoldCostsUse`), der letzte in Reichweite und
+    seine korrigierte Restzeit bekannt, zählt nur die Zeit bis dahin. Eine Mondflöte kurz vor dem Ende kostet dann nur
+    ihren eigenen GCD.
   - Sagt BossMod in Waxing eine Downtime voraus, geht kein Fenster.
   - Mehrfachtreffer (Dreizack, Matra-Magie, die Steigerung der Surpanakha) zählen nur mit der ersten Potenz. Mit dem
     Burst liegt das Fenster weit über der Schwelle: Blue Academy, wörtlich:

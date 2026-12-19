@@ -37794,6 +37794,80 @@ den Code; jeden der 13 Funde (07-1 bis 07-8, 11-9 bis 11-13) habe ich selbst gep
   (Zeilen 21/22 auf Mitglieder, die kein Gegner anvisiert). Für 11-9 mit der Option aus: im ACT-Mitschnitt endet Status
   418 (Transcendent) mit der ersten Aktion nach der Annahme statt nach 5 s.
 
+### A1194 · Schritt 3: Code gegen Konzept 03 Teil b, 15 Funde geprüft (19.12.2026)
+
+Schritt 3 seines Auftrags vom 16.12.2026, am Stand 3af8bedae: Konzept 03 von „Hilfsfenster“ bis „K2 – Kampfende“ gegen
+den Code; jeden der 15 Funde (03b1 bis 03b13, 03bU, 03bN) habe ich selbst geprüft und eingeordnet. Konzept vor Code, je
+Fund getrennt.
+- *C, 03b4 NoClippy ohne eingeschalteten Ausgleich:* Mit geladenem NoClippy ruhte RSRs Verkürzung der Animationssperre
+  auch, wenn NoClippys Ausgleich gespeichert aus war; dann kürzte niemand, und jede Sofortaktion behielt die volle
+  Sperre. `NoClippyCompensation()` liefert jetzt wahr, falsch oder unbekannt; RSR ruht nur bei an oder unbekannt, die
+  Paketprüfung fängt eine doppelte Kürzung ab. Optionstext „Remove lag-induced animation lock delay from instant casts“
+  nachgezogen. Im Kampf: Bei ihm mit NoClippy und ausgeschaltetem Ausgleich passen wieder zwei oGCDs öfter zwischen zwei
+  GCDs.
+- *C/U, 03b7 Vorausschau über n GCDs:* Upstream c79f584a5 (26.11.2026) führte `NormalGCDTotal` ein (ab 1,8 s die
+  laufende Länge, sonst die letzte solche, nach Jobwechsel 2,5 s); bei keinem Sync ausgewertet. In Überhitzung, Enshroud
+  und zwischen Tanzschritten liegen alle Übergänge bis auf den letzten innerhalb der Phase; Upstreams Fassung rechnete
+  dort mit der langen Länge. `GCDTime` ist wieder `DefaultGCDTotal · n + offset`, Upstreams Member sind entfernt (keine
+  weiteren Leser). Im Kampf: Statusenden und Abklingzeiten „in n GCDs“ treffen in kurzen Phasen wieder die wirkliche
+  Zeit. Preis mit Konzept 03, „Die eigene Geschwindigkeit: Ausrüstung, Materia, Essen“.
+- *K, 03b11 Sprungprüfung:* BossModReborn prüft den Landepunkt, nicht den Weg (`ActionPredicate.IsDashSafe`, Stand
+  100f4d5 vom 18.12.2026, frisch geklont): Arena, in einer Arena eigener Form die Wand auf dem Weg, `ForbidDashes`, jede
+  verbotene Zone und jedes Hindernis am Landepunkt, gleich wann sie trifft. Konzept 03, „Sicherheit des Landepunkts“,
+  nennt das jetzt mit dem Endpunkt je Bewegungsart; die offene Frage „Landepunkt oder Weg“ ist beantwortet, offen bleibt
+  die Zeit der Zone am Landepunkt (Konstruktion C, TODO umbenannt in „Bewegungsaktionen: Zeit der Fläche am Landepunkt,
+  Rand des Netzes, Sprung auf ein Ziel, Ort ohne Kandidaten“). Spurtexte „crosses a danger zone“ heißen jetzt „ends
+  in“/„lies in“, zwei Kommentare sprachen vom Weg. Sechs Konzeptstellen nannten die Prüfung „des Wegs“; berichtigt.
+- *C, 03b12 Phantom Aim und `HoldCostsUse`:* Phantom Aim zählte die Einsätze mit einer eigenen Kopie der allgemeinen
+  Prüfung, mit anderem Ziel, ohne „letzter Gegner in Reichweite“ und mit umgekehrter Antwort ohne Messung; das Konzept
+  nannte `HoldCostsUse`. Phantom Aim ruft jetzt `HoldCostsUse`. Dabei gefunden: `HoldCostsUse` und
+  `BuffReturnsAfterDeath` lasen das Ziel im Spiel (`CurrentTarget`, seit addff98c6 ohne Grund), beim Heiler oft ein
+  Mitglied, dann galt jedes Warten als kostenlos. Beide lesen jetzt `HostileTarget`; Konzept 03, „Eine Abklingzeit
+  wartet auf einen Buff nur, wo das keinen Einsatz kostet“, nennt Ziel und Leser. Im Kampf: In einem FATE mit mehreren
+  Gegnern wartet Phantom Aim auf den Burst, statt zu gehen, weil der angegriffene gleich fällt; ein Verstärker vor einer
+  Pause (K1) wartet beim Heiler nicht mehr, wenn das Warten einen Einsatz kostet.
+- *C, 03b13 Ladungen am Kampfende:* Die Freigabe (K2) las den Boss ebenso am Ziel im Spiel; jetzt `HostileTarget`. Das
+  Konzept nannte nur Bewegung mit fester Strecke als Ausnahme, der Code nimmt jede Bewegungsart aus; der Code ist
+  richtig (die zurückgehaltene Ladung eines Ansturms ist der Weg zum nächsten Rudel, CLAUDE.md, „Spielweise“), das
+  Konzept berichtigt. Die übrige Art, die Fernangriffe der Nahkämpfer und Tanks, trägt keine Ladungen (xivapi v2,
+  19.12.2026, acht Aktionen, MaxCharges 0).
+- *C, dieselbe Klasse:* `LastWeaponskillOnTarget` (Leser der Monk) und das Kampfende vor der Mondflöte
+  (`BlueMageRotation.Jobs`) lasen das Ziel im Spiel; beide lesen jetzt `HostileTarget`, Konzepte 03 und 01 nachgezogen.
+  Die Stellen in Reaper, Samurai, Viper und Maschinist stehen im TODO, „Kampfende in Reborn-Rotationen: Spielziel statt
+  RSRs Gegner“; Churin, Beiruta und Rabbs nicht bearbeitet (fremd).
+- *K, 03bN und TODO „F: Leser von Pause und Kampfende neu zählen“:* am Code gezählt (19.12.2026). Soulsow liest das Ende
+  der Pause (`BMRDowntimeEndIn`), nicht ihren Beginn; die „Kanäle“ als Leser der Pause gab es nicht – der Leser ist
+  `LastWeaponskillOnTarget`; neu erfasst die Stütze unter Walking Dead. Das Kampfende lesen die zehn Jobs, die K2
+  nannte, dazu Phantom Aim. Konzept 03 führt die Zählung an einer Stelle mit Datum, die Tabelle verweist darauf; der
+  TODO-Eintrag ist entfernt.
+- *K, übrige:* 03b1 die Empfehlungsfenster mit und ohne Option (Teamfenster und Carnivale-Satz ohne, weil sie nur auf
+  Klick handeln); 03b2 Fensterliste um das Beutefenster ergänzt, auch im Kommentar von `RecommendationWindow`; 03b3
+  Modellfall 12 Begleiter und 11 gehende auf drei Auflösungen; 03b5 Webfenster vor der ersten Messung (eigene Sperre,
+  sonst die zuletzt gegebene, 0,5 s nur bis zur ersten Antwort je Gebiet), TODO umgeschrieben; 03b6 Ausnahmen der
+  Webregel (Notfallheilung, Mudras nur in `DoAction`); 03b8 Kampf vor dem Laden, TODO umbenannt; 03b9 Ausweg D2 übergeht
+  keine vom Spieler abgeschaltete Aktion, TODO umbenannt; 03b10 Zählung der Burst-Beobachtung je Aktion, Gruppe 58
+  belegt (xivapi v2, 19.12.2026), vier deutsche Namen eingetragen; 03bU Parametername `backwards` im Wrapper von
+  `Hints.IsFixedDashSafe` (hieß `forward`, Wirkung unverändert).
+- *Prüfmittel:* Vorhersage `phantom-aim-hold-line-form` (A885) verlangte eine gemessene Kampfzeit; nach der
+  Vereinheitlichung hält Aim auch ohne Messung und schreibt „fight end not measured“. Berichtigt, gleich streng: Die
+  alte Form scheitert an der neuen Zeile, die neue nimmt beide Formen und weist „fight NaN s left“ und eine Zeile ohne
+  Kampfzeit weiter ab (an vier Beispielzeilen geprüft). `phantom-aim-hold-not-lost` bleibt: Ein Halten, das mit dem
+  Kampf endet, ist der benannte Preis und soll im Mitschnitt sichtbar werden. `ForbidDashes` steht mit Quelle in
+  `doc_identifiers_foreign.json`.
+- *Eigene Fehler:* Zwei Konzepttexte dieser Gruppe fielen in der CI durch: ein Dateiname statt eines Bezeichners
+  (`StatusHelper.TankProtection`) und ein Zitat „in n GCDs“ ohne Gegenstück im Code; berichtigt. Den Leser „Kanäle“
+  hatte ich zunächst in die neue Zählung übernommen, bevor ich ihn am Code prüfte.
+- *Umfang:* 15 von 15 Funden eingeordnet: 4 C (03b4, 03b7, 03b12, 03b13) mit der Klasse des Ziels im Spiel, 11 K oder U,
+  keiner verworfen.
+- *Prüfgrad:* statisch am Code und an BossModReborns Quelltext, Prüfskripte, Compile (0 Fehler); keine
+  Laufzeitbeobachtung.
+- *Vorhersage:* `DefenseTrace.log` mit NoClippy, dessen Ausgleich aus ist: keine Zeile „animation lock reduction held:
+  NoClippy shortens the lock itself …“. In Kreszentia mit mehreren Gegnern: „phantom aim: held for the burst …“ auch,
+  wenn der angegriffene Gegner bald fällt, und danach kein „hold ended with the fight“, solange der letzte Gegner
+  gemessen war. Eine Sprungablehnung schreibt „ends in a danger zone“ oder „lies in a danger zone“, maschinenlesbar in
+  `predictions/2026-12-19.json`, `dash-refusal-names-landing-point` (an fünf Beispielzeilen geprüft: die alte Fassung
+  „crosses“ fällt durch).
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

@@ -75,6 +75,7 @@
  "FixedSizeArray24": "FFXIVClientStructs.dll der Dalamud-Verteilung, Typ oder Member",
  "FollowRSRDesiredPositional": "BossModReborn 7a157cc (13.12.2026), BossMod/Config/ConfigConverter.cs",
  "FollowSlot": "BossModReborn 7a157cc (13.12.2026), BossMod/Integrations/MultiboxManager.cs",
+ "ForbidDashes": "BossModReborn 100f4d5 (18.12.2026), BossMod/Encounters/AIHints.cs",
  "ForbidMovement": "BossModReborn 7a157cc (13.12.2026), BossMod/Integrations/IPCProvider.Movement.cs",
  "ForbiddenDirections": "BossModReborn 7a157cc (13.12.2026), BossMod/Encounters/AIHints.cs",
  "GameObject.SetRotation": "FFXIVClientStructs.dll der Dalamud-Verteilung, Typ oder Member",

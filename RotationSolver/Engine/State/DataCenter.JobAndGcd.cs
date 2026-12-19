@@ -206,40 +206,19 @@ internal static partial class DataCenter
 	/// </summary>
 	public static float CalculatedActionAhead => Math.Max(0f, DefaultGCDTotal * Service.Config.Action6Head);
 
-	private static Job _lastNormalGcdJob = Job.ADV;
-	private static float _lastNormalGcdTotal = 2.5f;
-
-	private static float NormalGCDTotal
-	{
-		get
-		{
-			var job = Job;
-			if (job != _lastNormalGcdJob)
-			{
-				_lastNormalGcdJob = job;
-				_lastNormalGcdTotal = 2.5f;
-			}
-
-			var current = DefaultGCDTotal;
-			if (current >= 1.8f)
-			{
-				_lastNormalGcdTotal = current;
-				return current;
-			}
-
-			return _lastNormalGcdTotal;
-		}
-	}
-
 	/// <summary>
 	/// Calculates the total GCD time for a given number of GCDs and an optional offset.
 	/// </summary>
 	/// <param name="gcdCount">The number of GCDs.</param>
 	/// <param name="offset">The optional offset.</param>
 	/// <returns>The total GCD time.</returns>
+	/// <remarks>
+	/// The running GCD's length, else the game's for an ordinary GCD: inside a phase of short GCDs (Overheated, Enshroud,
+	/// dance steps) the next ones are short too (concept 03, "Die eigene Geschwindigkeit: Ausrüstung, Materia, Essen").
+	/// </remarks>
 	public static float GCDTime(uint gcdCount = 0, float offset = 0)
 	{
-		return gcdCount == 0 ? offset : (NormalGCDTotal * gcdCount) + offset;
+		return gcdCount == 0 ? offset : (DefaultGCDTotal * gcdCount) + offset;
 	}
 	#endregion
 }
