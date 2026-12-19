@@ -577,17 +577,9 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 		// the final fight needs to heal or protect while its HP would not keep a loss for it - under Snarl it takes all
 		// that was yours, and only items and the campsite give it back; your HP its Tricks heal again there. Unless
 		// your HP are at the floor.
-		if (shouldSnarl && !playerCritical && IsInCrucible && CrucibleBoard.Fight != 0
-			&& !CrucibleBoard.IsFinalBattle(CrucibleBoard.Fight)
-			&& ShortForFinal(CurrentPet, familiar!.CurrentHp, LossPerUse(CrucibleBoard.Fight)))
+		if (shouldSnarl && SparedForFinal(familiar!, playerCritical))
 		{
 			shouldSnarl = false;
-			if (_sparedForFinal != (CrucibleBoard.Fight, CurrentPet))
-			{
-				_sparedForFinal = (CrucibleBoard.Fight, CurrentPet);
-				DefenseTrace.Line($"beastmaster: no Snarl on {CurrentPet} at {familiar.CurrentHp} HP - the final fight needs it to "
-					+ $"heal or protect; a use costs up to {LossPerUse(CrucibleBoard.Fight)} HP here and {FinalLossPerUse} there");
-			}
 		}
 
 		// K9 rule 5: a Snarl by the situation waits while your target comes to you under Enmity Up - whoever provoked.
@@ -875,9 +867,12 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 			}
 		}
 
-		// this unbound usage is for UnnamedStatus_2552, special mech in crucible board 1 fight 1
-		// A582: not on a familiar that is leaving.
-		if (InCombat && !FamiliarLeaving)
+		// Status 2552 rides with the Bone Knight's Directional Parry in the first fight of the first board: attacks from
+		// its front deal 0 (A734), and Snarl turns it to the familiar (concept 21, K9 rule 3). Bound like every Snarl: the
+		// switch and its text ("Off: Snarl is never used", "On: Snarl only on the last horn"), and K11's spare for the
+		// final fight unless your HP are at the floor. A582: not on a familiar that is leaving.
+		if (InCombat && !FamiliarLeaving && FamiliarTankSwap && (!LasthornOnly || OnLastHorn) && Familiar is { } snarlFamiliar
+			&& Player != null && !SparedForFinal(snarlFamiliar, Player.GetHealthRatio() <= PlayerHpFloor))
 		{
 			if (SnarlPvE.CanUse(out act))
 			{
@@ -2503,7 +2498,9 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 			return;
 		}
 
-		if (_hornScreenClicks >= team.Length * Horns.Length)
+		// The worst order needs every horn cleared once and picked once; twice that covers clicks the screen swallows.
+		var worstClicks = 2 * Horns.Length;
+		if (_hornScreenClicks >= 2 * worstClicks)
 		{
 			if (plan != _hornScreenTraced)
 			{

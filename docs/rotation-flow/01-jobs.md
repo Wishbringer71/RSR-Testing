@@ -3068,9 +3068,7 @@ Beastmaster noch, nicht alle Fähigkeiten stehen am Anfang zur Verfügung.
   - *In RSR:* die Einstellung „Use Snarl and Challenge …" (Upstream, im Fork ab Werk an): wer die Treffer nimmt und wo
     gekämpft wird, entscheidet Konzept 21, K9 – Untergrenze deiner LP, Fall des Begleiters, Heranholen des Gegners,
     Schutz nach den Schwellen oder dem Vergleich der LP, ab Werk Zähnefletschen nur auf dem letzten Horn, kein
-    Wegschicken eines deckenden Begleiters und kein Zähnefletschen auf einen, der geht. Dazu ein Zähnefletschen ohne
-    Schalter gegen Status 2552 im ersten Kampf des ersten Bretts (Upstream-Kommentar; dort wehrt der Knochenritter mit
-    Forward Guard Angriffe von vorn ab, nicht die der Begleiter, consolegameswiki).
+    Wegschicken eines deckenden Begleiters und kein Zähnefletschen auf einen, der geht. Dazu ein Zähnefletschen gegen Status 2552 im ersten Kampf des ersten Bretts: Dort wehrt der Knochenritter mit Forward Guard Angriffe von vorn ab, nicht die der Begleiter (consolegameswiki; gemessen A734: von vorn 0 Schaden für gut 20 s), und Zähnefletschen dreht ihn zum Begleiter. Es gilt wie jedes Zähnefletschen nach K9, Regel 3: nur mit der Einstellung, ab Werk nur auf dem letzten Horn, und vor dem Endkampf nicht auf einen Begleiter, den der Endkampf braucht, außer an der Untergrenze deiner LP.
 - *Schwächen der Gegner:* nur im Crucible, aus dem Blatt `XBMBattleDetail` (Konzept 21, „K1 – Schwäche treffen“);
   außerhalb führt das Spiel keine. Dazu die Schwächungen, die ein Begleiter selbst legt.
 

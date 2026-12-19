@@ -7,11 +7,33 @@ namespace RotationSolver.Rotations.Limited.Beastmaster;
 /// barely moves in a fight, so a Snarl fights where the familiar stands and a Challenge where you stand. Followed here:
 /// the reach of your basic attacks against your target, the pull of a target the familiar holds out of that reach
 /// (rule 4) and the window it needs (rule 0), the wait for its arrival (rule 5), the check that a Snarl by the situation
-/// does not take your target out of your reach (rule 6), and the self-checks of the pull and of holding Snarl back. The
-/// decision stays in FamiliarTankSwapAbility.
+/// does not take your target out of your reach (rule 6), the self-checks of the pull and of holding Snarl back, and the
+/// spare of a familiar the final fight needs (K11) for every Snarl. The decision stays in FamiliarTankSwapAbility.
 /// </summary>
 public sealed partial class BST_Reborn
 {
+	// K11 (concept 21, "Zähnefletschen und Campsite nach Bedarf", A590): before the final fight, no Snarl on a familiar
+	// the final fight needs to heal or protect while its HP would not keep a loss for it - under Snarl it takes all that
+	// was yours, and only items and the campsite give it back; your HP its Tricks heal again there. Unless your HP are at
+	// the floor (K9 rule 1).
+	private bool SparedForFinal(IBattleChara familiar, bool playerCritical)
+	{
+		if (playerCritical || !IsInCrucible || CrucibleBoard.Fight == 0 || CrucibleBoard.IsFinalBattle(CrucibleBoard.Fight)
+			|| !ShortForFinal(CurrentPet, familiar.CurrentHp, LossPerUse(CrucibleBoard.Fight)))
+		{
+			return false;
+		}
+
+		if (_sparedForFinal != (CrucibleBoard.Fight, CurrentPet))
+		{
+			_sparedForFinal = (CrucibleBoard.Fight, CurrentPet);
+			DefenseTrace.Line($"beastmaster: no Snarl on {CurrentPet} at {familiar.CurrentHp} HP - the final fight needs it to "
+				+ $"heal or protect; a use costs up to {LossPerUse(CrucibleBoard.Fight)} HP here and {FinalLossPerUse} there");
+		}
+
+		return true;
+	}
+
 	// Your target and whom it attacks; when it left your reach (MinValue: in reach), the distance at the start of the
 	// current span, and whether a GCD passed in it without the distance shrinking.
 	private static ulong _reachTarget;

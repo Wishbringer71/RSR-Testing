@@ -686,10 +686,11 @@ public partial class BeastmasterRotation
 			}
 		}
 
-		// 7: the same protection for the familiar when it would fall before the next weave window (above); in the final fight
+		// 7: the same protection for the familiar as 6 against a hit announced on it - a known tankbuster or a measured aimed
+		// cast that calls for a defence - when it would fall before the next weave window (above); in the final fight
 		// against any announced hit.
 		if (slot < 0 && InCombat && familiar != null && !familiar.IsDead && familiar.CurrentHp > 0
-			&& DataCenter.IsTankbusterAimedAt(familiar)
+			&& HitAnnouncedOn(familiar)
 			&& (finalFight || (familiarLossAhead > 0 && familiar.CurrentHp <= familiarLossAhead)))
 		{
 			slot = Protection(crucible, familiar, out why, finalFight);
@@ -841,11 +842,11 @@ public partial class BeastmasterRotation
 		DefenseTrace.Line($"crucible item: {item.Name} {why}");
 	}
 
-	// A known tankbuster aimed at him (list, learned table, marker, BossModReborn naming him), or a measured aimed cast at him
-	// that calls for a defence (A540).
-	private static bool HitAnnouncedOn(IBattleChara player)
+	// A known tankbuster aimed at the character (list, learned table, marker, BossModReborn naming it), or a measured aimed
+	// cast at it that calls for a defence (A540) - for him (rule 6) and for the familiar (rule 7).
+	private static bool HitAnnouncedOn(IBattleChara chara)
 	{
-		return DataCenter.IsTankbusterAimedAt(player) || TankbusterHelp.AimedHitCallsForDefence(player, out _);
+		return DataCenter.IsTankbusterAimedAt(chara) || TankbusterHelp.AimedHitCallsForDefence(chara, out _);
 	}
 
 	// A704 (K15): whether the hit announced on him, or the area hit reaching him, would take him below `line` by its measured

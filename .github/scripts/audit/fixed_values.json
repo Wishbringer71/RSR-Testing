@@ -3214,6 +3214,26 @@
    "status": "exception",
    "loop": "A1062",
    "reason": "The runs kept per Crucible board for Score's odds (Z29): odd so a majority never ties, the smallest odd count above twice the spread threshold (SpreadRuns 2, A729) so a majority stands on more runs than that threshold; more would hold an earlier game version longer. A count of the store, chosen against that trade-off, not a figure of the game (A1062)."
+  },
+  {
+   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
+   "code": "var worstClicks = 2 * Horns.Length;",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1188",
+   "reason": "Clicks the worst horn order needs on the Crucible horn screen: each horn cleared once and picked once (K6, 'Klicks'). A count of the toggle mechanics, not a figure of the game (A1188)."
+  },
+  {
+   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
+   "code": "if (_hornScreenClicks >= 2 * worstClicks)",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1188",
+   "reason": "Click limit of the Crucible horn screen: twice the worst order, so clicks the screen swallows are covered and a screen that never takes a click still ends in a trace line instead of clicking on (K6, 'Klicks'). A margin chosen against that trade-off, not a figure of the game (A1188)."
   }
  ]
 }

@@ -186,7 +186,7 @@ Zeilen bekommen die nächste freie.
 |---|---|---|---|---|---|
 | Z38 | sein Beispiel (Vorschlag, 05.11.): beim Endgegner des ersten Bretts den Feuer-Begleiter für die feuerschwachen Adds rufen | ein bereiter Begleiter, der nur die Schwäche später erscheinender Gegner trifft, wartet auf sie, solange ein anderes, nicht gehaltenes Horn bereit ist | K2; „K1 bis K3 zur Laufzeit: Daten des Bretts und K2“ | A532, A581 | Mitschnitt: Ruf des gehaltenen Begleiters nach dem Erscheinen der Gegner (Fall 04.11.2026, 19:48) |
 | Z39 | „entscheidung, wer angegriffen werden soll nach analyse des größten nutzens für das gesamte spielfeld und darüber hinaus für das gesammte brett" (Vorgabe, 05.11.) | zuerst der Gegner mit der größten Gefahr je Sekunde, geteilt durch die Zeit bis zu seinem Fall | K3, *Was gilt*; `EnemyDanger` | A536 | Spur: jeder Wechsel des Ziels mit Grund |
-| Z40 | Einstellung „Set the battlehorns between fights for the next one" (Text nennt das Crucible); seine Meldung vom 05.11.2026, dass die Hörner liegen blieben | am offenen Hornfenster belegt RSR die Hörner für den anstehenden Kampf nach K1, K2 und B5, gleich ob RSR an ist; eine Handänderung hält | K6; „K6: Hörner im Hornfenster“ | A561, A576 | Spur „Crucible horn screen: horns set for battle …"; „Crucible horn screen: … not readable" |
+| Z40 | Einstellung „Set the battlehorns between fights for the next one" (Text nennt das Crucible); seine Meldung vom 05.11.2026, dass die Hörner liegen blieben | am offenen Hornfenster belegt RSR die Hörner für den anstehenden Kampf nach K1, K2 und B5, gleich ob RSR an ist; eine Handänderung hält | K6; „K6: Hörner im Hornfenster“ | A561, A576 | Spur „Crucible horn screen: horns set for battle …"; „Crucible horn screen: closed before the battle about to start and the team could be read …" |
 | Z41 | „… strategische planung, falls begleiter mehrfach eingesetzt werden sollen, damit diese an den spielfeldern, wo sie unbedingt notwendig sind, auch bereitstehen" (Hinweis und Vorgabe, 05.11.) | geplant wird nur, wo ein Begleiter über das Überleben eines späteren Kampfs entscheidet: die heilenden oder schützenden des Endkampfs und der einzige Seelen-Begleiter für einen noch erreichbaren unterbrechbaren Kampf | K11, *Was gilt*; *Reserve für den Endkampf*; *Der einzige Unterbrecher für einen späteren Kampf* | A643, A710 | Spur: jedes verweigerte Zähnefletschen (K11) |
 | Z42 | „analyse, welche begleiter am besten für mehrere kämpfe auf dem brett geeignet sind" (Auftrag, 11.11.) | das Maß ist der gemessene Verlust je Einsatz des anstehenden Kampfs gegen den des Endkampfs, je Kampf statt je Brett | K11, *Das Maß je Kampf statt je Brett* | A710 | Hornfenster und Kader-LP in der Spur |
 | Z43 | „beastmaster begleiter werden nicht optimal für die einzelnen kämpfe auf den brettern ausgewählt" (Meldung, 11.11.) | die Hornwahl misst je Kampf und Begleiter den Schaden je Potenz und multipliziert die Schadenswertung eines gemessenen Begleiters mit seinem Verhältnis gemessen zu geschätzt über dem Mittel; Ungemessene behalten die Schätzung, Sicherheit geht vor | K16, *Messen*, *Nachsteuern* | A692, A711 | Spur „crucible fight …: familiar damage per potency" |
@@ -261,7 +261,7 @@ außerhalb der Skala“, *Tragende Annahme* (die Treffer des schwersten Kampfs m
   bis zum Kampfende nicht erscheinen (Spur des Hornfensters gegen die Gegnerliste im Mitschnitt).
 - *K6: Der Rückruf `[1, Platz]` schaltet einen Platz des Hornfensters um* (Daedalus im Spielbetrieb seit 22.10.2026).
   Ändert ein Patch die Werte des Fensters, hält die Prüfung nach jedem Klick an, und die Hörner bleiben, wie das Spiel
-  sie lässt. Messweg: „Crucible horn screen: … not readable".
+  sie lässt. Messweg: „Crucible horn screen: gave up after N clicks - set the horns by hand".
 - *K6: Der größte auf diesem Brett gemessene Verlust eines Einsatzes bildet das Risiko eines Einsatzes ab*
   (*Übersteht den Einsatz*). Kostet ein Kampf mehr, fällt ein Begleiter, der als überstehend galt, und seine Heilung
   mit ihm. Messweg: „crucible horn: … fell" bei einem Begleiter, dessen LP bei der Wahl über dem gemessenen Verlust
@@ -773,14 +773,13 @@ Hornfenster aufgeht.
   Grund (Fall A576): Lief die Wahl nur bei eingeschaltetem RSR, blieben die Hörner, wie sie standen, denn RSR war vor
   dem Hornfenster stets schon aus (30 s nach dem Kampf, Gebietswechsel; seine Meldung, 05.11.2026); ebenso K7, die
   Rast und der Laden.
-- *Spur:* Kann RSR im offenen Hornfenster den anstehenden Kampf oder den Kader nicht lesen, schreibt es einmal je
-  Fenster „Crucible horn screen: … not readable"; die Hörner bleiben dann, wie sie stehen.
+- *Spur:* Schließt das Hornfenster, bevor RSR den anstehenden Kampf und den Kader lesen konnte, schreibt es einmal „Crucible horn screen: closed before the battle about to start and the team could be read - horns left as they were"; die Hörner bleiben dann, wie sie stehen.
 - *Eingaben:* der Kader in Fensterreihenfolge mit LP (`SelectedPets`, `PetCurrentHealth`, `PetMaxHealth`), die gewählten
   Plätze in Hornreihenfolge (`SelectedPetIds`), der anstehende Kampf (erste Kampfzeile der Feldliste, Art 3) und aus
   `CrucibleBoard` dessen Gegner mit Schwäche, ihre Zahl und ob es der Endkampf ist.
 - *Wahl:* B5s Optionen und Wertung, je Horn mit dessen Einstellung für One with Nature, über den lebenden Kader:
   Endkampf wie ein Boss (zwei, die heilen oder schützen), Rudel nach der Zahl der Gegner aus dem Blatt, Schaden mal eins
-  plus Schwächezuschlag mal Anteil der Gegner, deren Schwäche der Begleiter trifft (K1; vor der ersten Messung null),
+  plus Schwächezuschlag mal Anteil der Gegner, deren Schwäche der Begleiter trifft (K1; vor der ersten Messung auf dem Brett der Rückfall von +27 %),
   nach Gefahr im Brett einer mehr, der heilt oder schützt (B5); die schon gewählten zählen als „behalten". Bei
   Gleichstand zuerst die Summe der LP-Anteile (Daedalus, Feldnotiz 30.10.2026: drei angeschlagene Begleiter auf allen
   Hörnern, der Beastmaster tankte und fiel), danach die Summe der synchronisierten Ränge (A579: der stärkere bei sonst
@@ -2386,11 +2385,10 @@ hält, rechnet mit ihm. Das betrifft Kauf, Beute, Schatz und Einsatz.
        Endkampf voll, und er warf ab.
   4. *Tausch:* Ist kein Platz der Art frei, misst RSR ein Angebot (Beute, Schatz, Laden) am gehaltenen Stück derselben
      Art, das auf der Skala des Schatzes am wenigsten bringt. Beide werden gegen das übrige Gehaltene gewertet.
-     - Nie zum Tausch steht ein zweites Leben, ein Gegenstand mit Reraise oder ein Schutz gegen einen Zustand, den ein
-       noch erreichbarer Kampf setzt (K11, *Noch erreichbar*). Das sind die Schritte 1, 2 und 4. Ein Schutz gegen
+     - Nie zum Tausch steht ein zweites Leben, ein Gegenstand mit Reraise, Sand der Zeit oder ein Schutz gegen einen Zustand, den ein noch erreichbarer Kampf setzt (K11, *Noch erreichbar*). Das sind die Schritte 1, 2 und 4; Sand der Zeit ist wie ein zweites Leben eine Versicherung gegen den Fall. Ebenso nie das Horn der Rückkehr, solange ein Begleiter gefallen ist oder vor dem Endkampf noch ein Kampf liegt (*Horn der Rückkehr*, Regel 3), und kein Gegenstand, den die Tabelle der Crucible-Gegenstände nicht kennt: Sein Wert ist unbekannt, und ein Abwurf ließe sich nicht zurücknehmen. Ein Schutz gegen
        einen Zustand, den kein erreichbarer Kampf mehr setzt, wirkt nicht mehr und steht wie jedes Stück ohne Wert zum
        Tausch.
-     - Bringt das Angebot mehr, heißt die Empfehlung „take X - drop Y when the game asks“. Im Laden steht der Kauf als
+     - Bringt das Angebot mehr, nennt die Empfehlung den Grund der Wahl und danach „drop Name when the game asks - it brings X against Y“ (X und Y: der Wert des abgeworfenen Stücks und des Angebots auf der Skala). Im Laden steht der Kauf als
        letzter Posten der Liste.
      - Ein Angebot ohne Wert auf der Skala (Schaden, Stärkung) tauscht nicht.
      - RSR wirft nichts selbst weg. Die Wahl im Abwurffenster bleibt sein Klick.
@@ -2947,13 +2945,11 @@ Jobs, Rolle) bleibt deshalb leer (CLAUDE.md, „Universell zuerst“).
   2. *Fall des Begleiters:* Würde ihn sein Verlust im Fenster fällen und hältst du deins über der Untergrenze,
      Provozieren, auf jedem Horn (A1021); kein Zähnefletschen auf ihn.
   3. *Du hältst dein Fenster nicht:* Zähnefletschen, gleich wo der Gegner dann steht – Sicherheit vor Schaden.
-     Ebenso die Ankunftsregel (Zähnefletschen vor einer Explosion) und das Zähnefletschen gegen Status 2552
-     im ersten Kampf des ersten Bretts.
+     Ebenso die Ankunftsregel (Zähnefletschen vor einer Explosion) und das Zähnefletschen gegen Status 2552 im ersten Kampf des ersten Bretts: Der Knochenritter pariert dort gut 20 s jeden Angriff von vorn mit 0 Schaden (A734), Zähnefletschen dreht ihn zum Begleiter, und du triffst seinen Rücken. Es folgt der Einstellung wie jedes Zähnefletschen („Off: Snarl is never used“, „On: Snarl only on the last horn“; ihr Text bindet) und der Sperre für den Endkampf (K11). Preis ab Werk: Auf einem früheren Horn bleibt die Parade stehen. Hat der Ritter dich im Visier, stehst du vor ihm, und deine Angriffe treffen mit 0, bis sie endet; nur die des Begleiters schaden ihm. Hat er dich nicht im Visier, greift RSR solange einen anderen angreifbaren Gegner an (Konzept 03, „Gegner, die deine Seite pariert“). Die Sicherheit ändert sich nicht: Ohne Zähnefletschen hältst du ihn wie jeden Gegner nach K9.
   4. *Heranholen:* Hält der Begleiter dein Ziel, stehst du seit einem GCD außerhalb deiner Reichweite und bist ihm in
      dieser Zeit nicht nähergekommen, Provozieren. Nur wenn du das Fenster des Heranholens (0) hältst, Zähnefletschen
      bis zur Ankunft bereit ist oder auf diesem Horn ohnehin nicht kommt, und die Art des Gegners in diesem Gebiet
-     nicht schon einmal nicht kam. Die Ankunft schätzt RSR mit deiner eigenen gemessenen Laufgeschwindigkeit
-     (`KillOrder`, A730): Die gemessenen Gegner liefen langsamer (Tragende Annahme a), die Schätzung kommt also eher
+     nicht schon einmal nicht kam. Die Ankunft schätzt RSR mit deiner Laufgeschwindigkeit (`KillOrder.OwnSpeed`, A730): der von BossModReborn gemeldeten, solange es eine meldet, sonst der selbst gemessenen. Die gemessenen Gegner liefen langsamer (Tragende Annahme a), die Schätzung kommt also eher
      zu früh und verlangt Zähnefletschen eher früher; ohne gemessene Geschwindigkeit muss es schon bereit sein. Für
      die Bereitschaft liegt das auf der sicheren Seite, für das Fenster des Heranholens (0) nicht: Eine zu frühe
      Ankunft kürzt es, und 4 prüft deine LP gegen einen zu kleinen Verlust. Klein ist der Fehler, solange nur das
@@ -3537,8 +3533,7 @@ RSR führt sie, auch wo andere Werkzeuge es tun (seine Vorgabe vom 05.11.2026: S
     gezeichneten Plan. Das Feld steht dabei, falls die Kamera anders blickt.
   - *Vorausrechnung (seine Präzisierung: wie beim Schach; seine Vorgabe vom 07.11.2026: „sich immer auf die summe
     der anstehenden kämpfe ausrichten"; A663):* je Abzweig alle Felder bis einschließlich des Endkampfs. An einer
-    Gabelung dazwischen die bessere Fortsetzung (die wählst du dann selbst), an einem Zufallsfeld die schlechtere
-    seiner Möglichkeiten (Sicherheit vor Glück); ein Zufallsfeld zählt nicht als Rast. Danach rechnet RSR am nächsten
+    Gabelung dazwischen die bessere Fortsetzung (die wählst du dann selbst), an einem Zufallsfeld die schlechtere seiner Möglichkeiten nach der Rangfolge der Empfehlung (Sicherheit vor Glück: ein unsicherer Ausgang zählt vor jedem sicheren; sind beide sicher, der mit weniger Punkten); ein Zufallsfeld zählt nicht als Rast. Danach rechnet RSR am nächsten
     Feld neu. Grund (Fall A663): Endete die Rechnung vor der nächsten Campsite nach dem Zusammenlauf, sah sie nicht, was
     danach kam – auf Brett 1 den Endkampf mit 35 %.
   - *Zustand:* dein LP-Anteil jetzt; dein Vorrat an Heilgegenständen als Anteil deiner LP (K8, nur die für dich); der
@@ -3550,7 +3545,7 @@ RSR führt sie, auch wo andere Werkzeuge es tun (seine Vorgabe vom 05.11.2026: S
     Futterempfehlung im Laden und die Bonusregel „Nicht gerastet“ (K15).
   - *Felder:* Campsite wie K10 – Begleiter ruhen mit, solange deine LP danach die Strecke bis zur nächsten Rast tragen
     (A661), so viele, wie das Lager nimmt (`XBMContentCamp`); einen gefallenen Begleiter heilt sie nicht (Wiki; K10,
-    „Campsite“, *Mechanik*), ein toter Begleiter spricht also nicht für die Campsite. Laden, Schatz: keine LP, aber
+    „Campsite“, *Mechanik*), ein toter Begleiter spricht also nicht für die Campsite. Die Wegrechnung nimmt dabei die größte Zahl Ruhender, die deine LP noch trägt, bis zur Größe des Kaders, und rechnet den Endkampf-Heiler als mitgeruht, sobald einer ruht – das Lager wählt einen knappen Endkampf-Heiler als ersten (K10, „Campsite“). Zählt die Rechnung mehr Ruhende, als stehen, liegt sie auf der sicheren Seite: Je mehr ruhen, desto weniger bekommst du. Laden, Schatz: keine LP, aber
     Gegenstände (vermerkt, Marken genannt). Ein Kampf mit dem, was er dich kostet (A721): sein gelernter Nettoverlust
     und seine tiefste Senke ohne deine eigene Heilung, mit der Heilung der Begleiter (K15,
     „Woran ein leichtes Brett feststeht") – die Senke für den tiefsten Stand im Kampf, der Nettoverlust für den Stand
@@ -3588,8 +3583,7 @@ RSR führt sie, auch wo andere Werkzeuge es tun (seine Vorgabe vom 05.11.2026: S
     ihm liegt es dann nicht (A716). Kostet ein Einsatz mehr, als der kleinste Heiler LP hat, war sonst jeder Weg
     unsicher – am 11.11.2026 in Lauf 3: ein Einsatz bis 522 LP, Puk hat 521, „no way is safe" bei 26 % eigenen LP nach
     dem Endkampf, empfohlen die Rast statt des Schatzes; derselbe Ausfall wie im Fall A663, dort mit zwei Verlusten.
-    Empfohlen wird unter den sicheren der mit den meisten Feldern, die Gegenstände bringen (Schatz, Laden; ein
-    Zufallsfeld nur, wenn schon seine schlechteste Möglichkeit einer ist), sonst der mit den meisten LP danach; ist
+    Empfohlen wird unter den sicheren der mit den meisten Punkten, dann – solange ein Gegenstandsbonus steht – der, der ohne Gegenstände sicher ist, dann der mit den meisten Feldern, die Gegenstände bringen (Schatz, Laden; ein Zufallsfeld nur, wenn schon seine schlechteste Möglichkeit einer ist), sonst der mit den meisten LP danach (K15, *Weg*); ist
     keiner sicher, der, nach dem du mit Vorrat am höchsten stehst, bei Gleichstand der mit den gesünderen Heilern.
     *Warum nicht zwei Verluste (A663):* Auf Brett 1 kostete ein Einsatz bis zu 343 von 550 LP (62 %, A637): Zwei sind
     mehr als ein voller Begleiter. Verlangte „sicher" am Ende zwei größte Verluste für den Heiler und zog ihm in jedem
@@ -3745,7 +3739,7 @@ Endkampf (A585):*
 - *Regel:* Ein Reserve-Begleiter geht in einem früheren Kampf auf kein Horn, wenn ihm nach dem Verlust des
   anstehenden Kampfs weniger als der Verlust des Endkampfs bliebe – solange ohne ihn so viele heilende oder schützende
   Begleiter bleiben, wie dieser Kampf verlangt, und jedes Horn belegt wird. Sonst wird der mit den meisten LP zuerst
-  wieder zugelassen. Vor der ersten Messung keine Sperre. Eine Zeile je gesperrtem Begleiter.
+  wieder zugelassen. Vor der ersten Messung keine Sperre. Die Spurzeile „Crucible horn screen: horns set for battle …" nennt die gesperrten Begleiter alle am Ende, mit dem Verlust je Einsatz hier und im Endkampf („; held for the final fight, a use costing up to N HP here and N there: Name …"; ist darunter die Reserve des Unterbrechers, dazu „(for a later battle's interrupt: Name)").
 - *Im Kampf (Rechenbeispiel, Brett 1):* Vor Kampf 5 standen am 05.11.2026 Fledermaus (458 LP) und Schleim (228; der
   Agent zeigte noch 511), die Heiler des Endkampfs, im Kader; ein Einsatz in Kampf 5 kostete in den fünf Läufen vom
   11.11.2026 bis 522 LP (*Das Maß je Kampf statt je Brett*, *Gemessen*). Beiden bliebe danach nichts für den Endkampf:
@@ -4050,12 +4044,7 @@ Schatzfeld bietet einen Gegenstand aus einem halbzufälligen Vorrat zur Wahl, ke
 als `XBMItem`-Zeile an den Feldwerten 6 + 5·i, gewählt wird mit dem Rückruf `[2, i]`, geschlossen mit `[0]`; nach einer
 Wahl mit Diebesmesser bleibt es offen (Daedalus 74659a6, `CrucibleAutoPilot.TakeTreasure` und `CrucibleAutoPilotRules`,
 Feldnotiz 25.10.2026; Werkzeugquelle aus dem Spielbetrieb). *Wahl:* dieselbe Rangfolge wie im Laden (K10,
-„Laden, gebaut“), mit Preis null und einer Wahl je Klick. Ist ein Begleiter des Teams gefallen und hält der Lauf kein
-Horn, nimmt der Schatz das Horn der Rückkehr vor jedem anderen Angebot (*Horn der Rückkehr*, Regel 2; offen, mit Preis,
-TODO, „Crucible: Horn im Schatz vor einem zweiten Leben“). Sonst: ein zweites Leben, solange keins gehalten wird; Schutz
-gegen einen Zustand des Bretts, der im Tod endet; das Ausrüstungsstück, das nach der Skala des Ladens am meisten LP nach
-der Strecke lässt, bei Gleichstand die meisten effektiven LP; Schutz gegen die übrigen Zustände des Bretts;
-Heilgegenstände; schützende Gegenstände. Bringt kein Angebot Sicherheit, ein Gegenstand für Schaden oder Stärkung (K8
+„Laden, gebaut“), mit Preis null und einer Wahl je Klick. Also: ein zweites Leben, solange keins gehalten wird; ist ein Begleiter des Teams gefallen und hält der Lauf kein Horn, das Horn der Rückkehr (*Horn der Rückkehr*, Regel 2); Schutz gegen einen Zustand des Bretts, der im Tod endet; Schutz gegen die übrigen Zustände des Bretts. Danach vor der ersten Messung das Ausrüstungsstück, das nach der Skala des Ladens am meisten LP nach der Strecke lässt, bei Gleichstand die meisten effektiven LP, dann Heilgegenstände, dann schützende Gegenstände; ab der ersten Messung alle Angebote auf einer Skala, den LP, die jedes über die Kämpfe bis zum Endkampf bringt (A656). Bringt kein Angebot Sicherheit, ein Gegenstand für Schaden oder Stärkung (K8
 setzt sie im Endkampf ein), sonst Ausrüstung, die dir nicht schadet. Ausrüstung, die dir einen Zustand zufügt, nie. *Was
 gehalten wird:* die Gegenstände aus dem Inventar des Bretts; die Ausrüstung, wie sie das zuletzt aufgefrischte Fenster
 des Bretts zeigt, das sie führt (A808; K10, „Laden, gebaut“, *Woher RSR weiß, was du trägst*). Ein freier
@@ -4247,7 +4236,7 @@ seine Heiler fallen.
   unter den stehenden, nicht vollen Begleitern, deren Futter die Rast nicht kostet (K10, „Futter an der Rast"), zuerst
   die Heiler und Schützer aus dem Plan des Endkampfs
   (K11, `FinalHealers`), dann die übrigen Begleiter dieses Plans, dann die übrigen nach ihrem LP-Anteil; so viele, wie
-  das Lager nimmt (gelernt; vorher alle, die zählen). Es nennt, mit welchem Anteil du herauskommst. „Apply" wählt die
+  das Lager nimmt (aus `XBMContentCamp` die kleinste Zahl der Lager, die von der Strecke aus erreichbar sind; lehnt das Fenster einen weiteren Begleiter ab, gilt die Zahl davor; ohne gelesenes Brett alle, die zählen). Es nennt, mit welchem Anteil du herauskommst. „Apply" wählt die
   Empfehlung im Fenster; ruhen drückst du. Die Vorauswahl ohne Klick bleibt bei K10: Deine LP sind der Lauf, und ob
   dein Rest gegen die Heilung deiner Heiler im Endkampf trägt, entscheidest du mit dem Klick.
 - *Futter für den Endkampf:* Das Ladenfenster empfiehlt für die Begleiter aus dem Plan des Endkampfs (drei Hörner)
@@ -4380,12 +4369,7 @@ seine Heiler fallen.
        sonst bleibt es liegen. Preis: Ein gefallener Schadensbegleiter fehlt für den Rest des Bretts, und die Kämpfe
        dauern länger.
   2. *Kauf und Schatz:* Ist ein Begleiter des Teams gefallen und hält der Lauf kein Horn, nimmt der Laden das Horn als
-     erstes nach einem zweiten Leben, nicht, solange Geizhals steht und du den Weg trägst (K15); der Schatz vor jedem
-     anderen Angebot, ohne diesen Vorbehalt, weil er keine Marken kostet. Gewollt ist im Schatz wie im Laden das Horn
-     als erstes nach einem zweiten Leben. *Offen, mit Preis* (TODO,
-     „Crucible: Horn im Schatz vor einem zweiten Leben“): Konstruktion: im Schatz wie im Laden, als erstes nach einem
-     zweiten Leben. Preis: Bietet ein Schatz beides und hält der Lauf kein zweites Leben, kommt der Begleiter erst mit
-     dem nächsten Horn zurück.
+     erstes nach einem zweiten Leben, nicht, solange Geizhals steht und du den Weg trägst (K15); der Schatz und die Beute ebenso als erstes nach einem zweiten Leben, ohne diesen Vorbehalt, weil sie keine Marken kosten (dieselbe Rangfolge, `RankOffers`). Grund für das zweite Leben zuerst: Deine LP sind der Lauf, ein gefallener Begleiter ist ein Horn. Preis: Bietet ein Schatz beides und hält der Lauf kein zweites Leben, kommt der Begleiter erst mit dem nächsten Angebot eines Horns zurück und fehlt bis dahin in jedem Kampf.
   3. *Halten und Verkaufen:* Gehalten wird das Horn, solange ein Begleiter gefallen ist oder vor dem Endkampf noch ein
      Kampf liegt, in dem einer fallen kann. Im letzten Laden ohne gefallenen Begleiter kann es nichts mehr bewirken:
      Es hat dann den Wert 0 und geht mit dem verkaufbaren Vorrat – den Stücken ohne Nutzen auf dem restlichen Weg
@@ -4681,12 +4665,7 @@ ohne Ausrüstung.
     Brett 3 liegen alle acht Abrechnungen auf einer; auf Brett 1 und 2 je zwei, durch die jede Gerade geht, dort und
     auf Brett 4 und 5 ist die Form unbelegt. (3) *Ausgeliefert, und nichts ändert sich?* Bis ein Brett zwei Abrechnungen mit verschiedenen LP über der Schwelle hat.
   - *Auffüllen (gebaut):* Steht kein Gegenstandsbonus mehr (Sparsamkeit verwirkt, Sammelleidenschaft nicht zu halten;
-    unter jedem Ziel, A804), beginnt das Auffüllen mit dem Vorlauf (*Vorlauf des Auffüllens*): Bis zum letzten GCD
-    nimmt die übrige Heilung den größten Gegenstand ohne Überheilung; fällt der letzte Gegner nach der
-    Restzeit-Vorhersage vor dem nächsten GCD (`PackTimeToKill` höchstens `DefaultGCDTotal`), den kleinsten, der den
-    Spieler auf 100 % bringt – Überheilung kostet dort nichts mehr. Grund für den größten zuerst: Die LP am Ende sind
-    Anfangs-LP plus jede Heilung minus jeder Schaden, solange nichts überheilt; wann ein Gegenstand geht, ändert sie
-    nicht, nur der letzte entscheidet über die 100 %. Steht noch ein Gegenstandsbonus auf dem Spiel, geht im letzten
+    unter jedem Ziel, A804), beginnt das Auffüllen mit dem Vorlauf (*Vorlauf des Auffüllens*): Im Vorlauf (ein GCD je gehaltenem Heilgegenstand und einer für das Eintreffen, `FinalFightEndsWithin`) nimmt die übrige Heilung den kleinsten Gegenstand, der den Spieler auf 100 % bringt; bringt ihn keiner dahin, den größten ohne Überheilung, und im nächsten GCD wieder so. Grund (A908): Ging der Trank erst im letzten GCD nach der Restzeit-Vorhersage, kam er zu spät – auf Brett 1 in drei Läufen 0,4 s und 0,9 s vor dem vorhergesagten Ende, der Kampf endete 0,14 s nach der Entscheidung, und je Lauf fehlten 250 Punkte und die LP-Punkte. Preis: Ein Treffer nach dem Auffüllen senkt die LP wieder; solange ein Heilgegenstand bleibt, füllt der nächste GCD nach, und Überheilung kostet im Vorlauf nur einen Gegenstand, den nach dem Kampf ohnehin nichts mehr braucht. Steht noch ein Gegenstandsbonus auf dem Spiel, geht im letzten
     GCD gar keine übrige Heilung mehr, auch wenn der Weg vorher als nicht getragen galt (A712): Eine Heilung dort kommt
     oft zu spät (*Vorlauf des Auffüllens*) und kostete dann den Bonus ohne Gegenwert; ob sie davor mehr Punkte bringt
     als der Bonus, steht unter „Gegen einen erhaltenen Gegenstandsbonus“.
@@ -5008,13 +4987,12 @@ Client sperrt LazyCrucible sie aus diesem Grund. Der Klick im Spiel ist gleich t
 ohne neue Eingabe ins Spiel. *Gewählt:* (1). Ein Knopf lohnt erst mit einem belegten Rückruf für ein einzelnes Stück,
 weil er dann auch eine Teilmenge nehmen könnte; diesen Rückruf belegt keine Quelle.
 *Wahl:*
-1. Stücke, die schon gehalten oder getragen werden, scheiden aus, ebenso alles schon Genommene.
+1. Ausrüstung, die du schon trägst, scheidet aus („you already wear it“); ein Gegenstand, von dem du schon einen hältst, bleibt wählbar, weil zwei davon zweimal wirken.
 2. Steht „Mit leeren Händen" noch (keine Ausrüstung in diesem Lauf) und trägt der Spieler den schwersten Weg bis zum
    Endkampf ohne sie (`CarriesToFinal`, wie beim Schatz, A690), bleibt jede Ausrüstung liegen. Grund: der Bonus; der
    Lasttest deckt die gemessenen Kämpfe. Preis: ein Tod, den ein zweites Leben aus der Beute aufgefangen hätte, wenn
    ein Kampf alle LP über der Trankschwelle in einem Zug nimmt (wie im Laden, K15, „Keine Marken ausgegeben“).
-3. Dann die Rangfolge des Ladens (`RankOffers`, Preis null, eine Skala): zweites Leben, Schutz gegen einen tödlichen
-   Zustand des Bretts, Ausrüstung nach LP nach der Strecke, übrige Zustände, Heilung, Schutz.
+3. Dann die Rangfolge des Schatzes (`RankOffers`, Preis null): zweites Leben, Horn der Rückkehr bei gefallenem Begleiter, Schutz gegen einen tödlichen Zustand des Bretts, Schutz gegen die übrigen Zustände; danach vor der ersten Messung Ausrüstung nach LP nach der Strecke, Heilung, Schutz, ab ihr alles auf einer Skala.
 4. Danach jeder übrige Gegenstand, solange ein Platz frei ist. Danach jede übrige Ausrüstung, die dir nicht schadet,
    solange ein Ausrüstungsplatz frei ist. Ist keiner frei, gilt der Tausch („Plätze über das Brett", A1009).
 5. Schadende Ausrüstung kommt nur über die Rangfolge mit, als zweites Leben.
@@ -5028,7 +5006,7 @@ ist dieselbe Entscheidung auf derselben Skala, und eine zweite Einstellung trüg
 Sand der Zeit. Ist nur ein Platz frei, sieht er den Reißzahn (Schaden) hinter dem Grimoire (Schutz gegen
 physische Treffer) und dass er liegen bleibt; bei vollem Inventar gilt der Tausch (*Gegenthese (Tausch gegen
 Gehaltenes)*). Bei einer Ausrüstung in der Beute, ohne dass er im Lauf schon eine trägt und
-während er den Weg ohne sie trägt, sieht er sie mit „leave: keeps Mit leeren Händen (750)".
+während er den Weg ohne sie trägt, sieht er sie mit „leave“ und dem Grund „keeps the bonus Mit leeren Händen: you carry the heaviest way to the final fight without it (X against Y)".
 *Falsifikation:*
 - *Kein Defekt:* Er sieht die Beute ja im Spiel. Widerlegt: Gemeldet ist die fehlende Empfehlung, und für Schatz und
   Laden gilt seine Vorgabe vom 07.11.2026 („solche empfehlungen gehören auch ingame rein").

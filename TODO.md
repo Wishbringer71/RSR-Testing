@@ -1782,14 +1782,6 @@ Ort: Schutz nach Plan im Gegenstandsschritt (K15, „Regel 1 – Schutz nach Pla
 Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
 Konzept 21, „K15 – Punkte der Bewertung“.
 
-### Crucible: Horn im Schatz vor einem zweiten Leben · N
-
-Bietet ein Schatz Horn und zweites Leben und ist ein Begleiter gefallen, nimmt RSR das Horn; ohne gehaltenes
-zweites Leben fehlt dann der Schutz gegen den eigenen Tod.
-Ort: Schatzwahl (Horn der Rückkehr, Regel 2; K13, „Wahl“).
-Nächster Schritt: Konstruktion im Konzept prüfen, Code in Schritt 3.
-Konzept 21, „Horn der Rückkehr“.
-
 ### Crucible: Kombo-Auslöser zählen für Excellence und TP-Erholung verschiedene Mengen · N
 
 Heldenkrone und die Teile mit TP-Erholung haben denselben Auslöser, die Skala zählt ihn verschieden; eines der

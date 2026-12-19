@@ -37551,6 +37551,54 @@ auf Konzept 01, nachdem K12 mit dem Crucible in Konzept 21 gezogen war (A1161).
   `AUDIT_LOG.md` nicht, weil es den Stand seiner Zeit belegt.
 - *Prüfgrad:* Prüfskript mit Selbsttest und Mutanten; Code-Kommentare statisch.
 
+### A1188 · Schritt 3: Code gegen Konzept 21 (Crucible), 25 Funde geprüft (19.12.2026)
+
+Schritt 3 seines Auftrags vom 16.12.2026 („danach vergleich code vs. konzepte im vollen kritischen loop“), am Stand
+8b3061624. Zwei Abgleich-Agenten lasen Konzept 21 in zwei Teilen gegen den Code; jeden ihrer 25 Funde (21a1 bis 21a7,
+21aU1 bis 21aU3, 21b1 bis 21b15) habe ich selbst am Code geprüft und eingeordnet: Konzept berichtigt, wo der Code das
+Gewollte tut (K); Code berichtigt, wo das Konzept oder der Optionstext gilt (C); verworfen mit Grund.
+- *K, Konzept 21 berichtigt:* 21a2 Spurzeile des Hornfensters (die Zeile „… not readable“ gibt es nicht; es gilt „closed
+  before the battle about to start and the team could be read …“ und „gave up after N clicks …“); 21a3 Schwächezuschlag
+  vor der ersten Messung +27 % (`CrucibleBoard.WeaknessBonus`), nicht null; 21a6 Ausnahmeliste des Tauschs um Sand der
+  Zeit, das Horn der Rückkehr und unbekannte Gegenstände ergänzt (`KeptPiece`); 21a7 Wortlaut der Empfehlung; 21b3 und
+  21b4 Rangfolge des Schatzes nach `RankOffers(oneScale: true)` (zweites Leben, Horn eines gefallenen Begleiters,
+  tödliche Zustände, übrige Zustände, dann vor der ersten Messung Ausrüstung, Heilung, Schutz); der TODO-Eintrag
+  „Crucible: Horn im Schatz vor einem zweiten Leben“ entfällt, weil der Code das Gewollte tut; 21b5 bis 21b7 Beute (nur
+  getragene Ausrüstung scheidet aus, Rangfolge des Schatzes, Wortlaut von „leave“); 21b9 bis 21b11 Weg (Zufallsfeld nach
+  seiner schlechteren Möglichkeit, Reihenfolge der Wegempfehlung nach `Route.cs`, Rast der Wegrechnung); 21b12 Spurzeile
+  der Reserve; 21b13 Zahl im Lager aus `XBMContentCamp`; 21b14 Laufgeschwindigkeit zuerst von BossModReborn; 21b15
+  Auffüllen im Vorlauf (A908 führte es gewollt ein).
+- *C, Code berichtigt:* 21a1 Klickgrenze des Hornfensters: viermal so viele Klicks wie Hörner statt Kadergröße mal
+  Hörner; bei sechs Begleitern hätte RSR bis zu 18 statt 12 Klicks gesendet, bevor es aufgibt. Die beiden Zahlen 2
+  stehen als Ausnahme in `fixed_values.json`: der ungünstigste Fall (jedes Horn einmal ab- und einmal gewählt) und das
+  Doppelte für verschluckte Klicks, eine Zählung der Mechanik, kein Wert des Spiels. 21a4 Verkauf nur für Marken: kein
+  Gegenstand, solange Sparsamkeit steht (bisher nur Sammelleidenschaft; Preis eines Irrtums 750 Punkte für wenige
+  Marken), `ItemBonusAtStake` in `SalePool` und `TradeFor`. 21a5 Punktetausch im letzten Laden: kein Stück, das im
+  offenen Laden gekauft oder von einem früheren Tausch derselben Liste gewählt wurde (`MaySellHere`). 21aU1 K8 Regel 7:
+  der Schutz für den Begleiter liest wie Regel 6 auch den gemessenen gezielten Treffer (`HitAnnouncedOn`). 21b4
+  Fenstertext des Schatzes in der Rangfolge des Codes. 21b8 „Mit leeren Händen“ als Merker je Lauf
+  (`NoGearBonusStands`), gesetzt, sobald ein Fenster Ausrüstung listet: Bisher galt der Bonus nach dem Verkauf aller
+  Ausrüstung wieder als stehend, und Schatz und Beute ließen Ausrüstung liegen, für einen Bonus, der schon verloren war.
+  21b1 und 21b2 Zähnefletschen gegen Status 2552: bisher ohne die Einstellung, deren Text „Off: Snarl is never used.“
+  und „On: Snarl only on the last horn.“ sagt, und ohne die Sperre für den Endkampf (K11). Es folgt jetzt beiden und der
+  Sperre; die Sperre steht als `SparedForFinal` einmal für beide Pfade. Konzept 01 nannte es „ohne Schalter“;
+  nachgezogen. Preis ab Werk, in Konzept 21, K9, Regel 3: Auf einem früheren Horn bleibt die Gerichtete Parade gut 20 s
+  stehen; hat der Ritter dich im Visier, treffen deine Angriffe mit 0, nur die des Begleiters schaden ihm. Die
+  Sicherheit ändert sich nicht.
+- *Verworfen:* 21aU2 ist bekannt (TODO „Crucible: Level nach dem Höchstrang übernimmt die Chance von Score“). 21aU3: Die
+  Aussage „für den Rest des Kampfes“ steht nicht in Konzept 21 (gesucht nach „Rest des Kampfes“, „Looked“, „Blick“).
+- *Umfang:* 25 von 25 Funden zu Konzept 21 eingeordnet: 15 K (21a2, 21a3, 21a6, 21a7, 21b3, 21b5 bis 21b7, 21b9 bis
+  21b15, mit 21b4 als K und C), 8 C (21a1, 21a4, 21a5, 21aU1, 21b1, 21b2, 21b4, 21b8), 2 verworfen; 21b6 war als U
+  gemeldet und ist mit dem Konzept beantwortet.
+- *Prüfgrad:* statisch am Code, Compile (0 Fehler; die Warnung RS005 zur Lokalisierung bestand vorher mit denselben
+  Zahlen), Prüfskripte; keine Laufzeitbeobachtung.
+- *Vorhersage:* `DefenseTrace.log`, Crucible, Brett mit Ausrüstung: Nach „crucible score: beast gear acquired in this
+  run - the bonus Mit leeren Händen is gone“ steht im selben Lauf keine Zeile „treasure without gear for the bonus Mit
+  leeren Händen“ und kein „leave“ mit diesem Grund; steht eine, wirkt der Merker nicht. Erstes Brett, erster Kampf, ab
+  Werk: „Snarl: … carries status 2552“ nur auf dem letzten Horn. Beides ist nicht maschinenlesbar eingetragen, weil die
+  Spur weder den Lauf noch das Horn je Zeile nennt; ein späterer Lauf in derselben Sitzung brächte die erste Zeile zu
+  Recht wieder.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

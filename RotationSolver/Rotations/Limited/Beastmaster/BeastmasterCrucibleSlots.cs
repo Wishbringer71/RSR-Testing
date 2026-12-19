@@ -342,7 +342,8 @@ public partial class BeastmasterRotation
 	/// purchases it chooses - one by one, the best paid first, each weighed against what is left without those already taken
 	/// (two equal covers are each worth nothing against the other; the second stays). Never a kept piece, a damage or buff
 	/// item, or in the last shop a piece that raises maximum HP (its points). <c>ForTokens</c>: whether it may go for tokens
-	/// alone - not gear while Walking Armory gives points, not an item while Habitual Hoarder is at stake.
+	/// alone - not gear while Walking Armory gives points, not an item while Economic Ethos stands or Habitual Hoarder is at
+	/// stake (whether a sale counts as a use is not known; a wrong guess would cost 750 points for a few tokens).
 	/// </summary>
 	private static List<(ushort Id, bool Gear, int Price, bool ForTokens)> SalePool(List<ushort> heldItems, List<CrucibleGear> owned,
 		uint board)
@@ -352,7 +353,7 @@ public partial class BeastmasterRotation
 		var items = CrucibleItems;
 		var lastShop = SpoilsAhead() is 0;
 		var armory = CrucibleBoard.BonusPoints(CrucibleBoard.ScoreBonus.WalkingArmory) > 0;
-		var hoarder = HoarderBonusAtStake;
+		var itemBonus = ItemBonusAtStake;
 		var candidates = new List<(ushort Id, bool Gear, int Price)>();
 		// A1061: the copies bought in the open shop stay.
 		var boughtHere = new List<ushort>(_boughtHere);
@@ -384,7 +385,7 @@ public partial class BeastmasterRotation
 				continue;
 			}
 
-			pool.Add((id, isGear, price, isGear ? !armory : !hoarder));
+			pool.Add((id, isGear, price, isGear ? !armory : !itemBonus));
 			if (isGear && CrucibleGearTable.TryGetValue(id, out var piece))
 			{
 				_ = restGear.Remove(piece);
@@ -420,7 +421,7 @@ public partial class BeastmasterRotation
 		var items = CrucibleItems;
 		var lastShop = SpoilsAhead() is 0;
 		var armory = CrucibleBoard.BonusPoints(CrucibleBoard.ScoreBonus.WalkingArmory) > 0;
-		var hoarder = HoarderBonusAtStake;
+		var itemBonus = ItemBonusAtStake;
 		var restGear = new List<CrucibleGear>(owned);
 		var restHeld = new List<ushort>(heldItems);
 		var drops = new List<ushort>();
@@ -460,7 +461,7 @@ public partial class BeastmasterRotation
 			var nextRate = float.MaxValue;
 			foreach (var kind in (ReadOnlySpan<bool>)[true, false])
 			{
-				if (kind ? armory : hoarder)
+				if (kind ? armory : itemBonus)
 				{
 					continue;
 				}
