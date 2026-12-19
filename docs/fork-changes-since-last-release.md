@@ -174,6 +174,10 @@ What this release changes in the fight. For the whole distance from upstream, se
   945 points against 750. It now goes in the end window when its HP points by the board's learned slope, plus the
   bonus for ending at full, times the share of such heals seen to land before the fight ended (counted since RSR
   loaded, one unseen late heal included) outweigh the bonus it costs; until such heals were seen it stays as before.
+- **The familiar's heal for "all familiars at full" no longer stakes Economic Ethos blindly.** In the last GCD it went
+  whenever its 1,000 points beat the 750 of the item bonus, though two of five heals in that window came after the
+  end. Under an item bonus it now goes only where its points times the measured arrival of such heals outweigh the
+  bonus, and the largest heal is held back for the familiar only then.
 
 - **Capture is blocked only by your own Interest Captured mark**, not by another player's.
 - **Rally and Rallying Cheer wait in a chain whose side follows anyway**, as the option text says; only full stacks

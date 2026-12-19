@@ -126,6 +126,13 @@
   "match": "crucible item: the healing in the final fight's end window (arrived|came after the end) - [0-9]+ of [1-9][0-9]* arrived since RSR loaded, arrival counted [0-9]+\\s?%$"
  },
  {
+  "id": "crucible-selfless-worth",
+  "archive": "A1227",
+  "kind": "each",
+  "situation": "the score's bonus for all familiars at full HP, worth",
+  "match": "crucible item: .+ the score's bonus for all familiars at full HP, worth [0-9]+ against the item bonus of [1-9][0-9]*$"
+ },
+ {
   "id": "bell-follow-up-not-chosen",
   "archive": "A1207",
   "kind": "absent",

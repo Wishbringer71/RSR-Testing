@@ -4947,13 +4947,25 @@ ohne Ausrüstung.
     seine Verluste bis ans Ende (K11, gemessen 04.11.2026: 25 bis 60 % bei mehreren); der Fall tritt ein, wenn außer
     dem Begleiter im Feld keiner LP verlor oder alle wieder voll sind. Wo er nicht eintritt, kostet die Regel nichts.
     Steht Sparsamkeit, kostet sie dagegen 750, wenn die Heilung nach dem Ende ankommt; sie lohnt nur, wenn sie mit
-    mehr als 75 % Wahrscheinlichkeit ankommt (1.000 × p > 750), und im selben Fenster kam die Heilung des Spielers in
-    zwei von drei Läufen zu spät (*Vorlauf des Auffüllens*). *Offen, mit Preis* (TODO,
-    „Crucible: Unversehrte Bestien setzt Sparsamkeit ohne Ankunftswahrscheinlichkeit ein“): Konstruktion: Steht ein
-    Gegenstandsbonus, geht der Gegenstand an den Begleiter nur, wenn die Punkte des Bonus mal der gemessenen Quote,
-    mit der eine solche Heilung vor dem Ende ankam (aus der Abrechnung: Bonus 8 erhalten oder nicht), die
-    Gegenstandsboni übersteigen, und zum Zeitpunkt des Vorlaufs; ungemessen bleibt er liegen. Preis: Bis die Quote
-    gemessen ist, fehlt Unversehrte Bestien in jedem Lauf mit stehender Sparsamkeit (1.000 gegen sichere 750).
+    mehr als 75 % Wahrscheinlichkeit ankommt (1.000 × p > 750); in seinen Spuren kamen zwei von fünf Heilungen im
+    Endfenster zu spät (*Vorlauf des Auffüllens*, „Gegen einen erhaltenen Gegenstandsbonus“).
+    *Regel (A1227):* Steht ein Gegenstandsbonus, geht der Gegenstand an den Begleiter nur, wenn die Punkte von
+    „Unversehrte Bestien“ mal der Ankunftsquote der Heilungen im Endfenster („Gegen einen erhaltenen
+    Gegenstandsbonus“) die Gegenstandsboni übersteigen; ungemessen bleibt er liegen. Ohne Bonus geht er wie bisher.
+    Dieselbe Bedingung gilt für das Zurückhalten des größten Heilgegenstands für den Begleiter im Vorlauf (*Vorrang des
+    Begleiters im Vorlauf*): Wo der Begleiter ihn nicht bekäme, hält ihn das Auffüllen nicht zurück. Der Gegenstand
+    geht weiter erst im letzten GCD, weil der Begleiter im Feld bis dahin Treffer nimmt und nur volle LP am Ende zählen;
+    eine Quote aus dem ganzen Endfenster überschätzt diesen späteren Zeitpunkt eher, als dass sie ihn unterschätzt.
+    *Bisher* ging er bei stehender Sparsamkeit ohne Quote (1.000 gegen 750). *Preis:* Bis die Quote in einer Sitzung
+    gemessen ist, fehlt „Unversehrte Bestien“ in jedem Lauf mit stehender Sparsamkeit; mit seinen Spuren (3 von 5 angekommen,
+    gezählt 3 / 6 = 0,5) brächte er 500 gegen 750 und bliebe liegen. *Falsifikation:* Kein Defekt? Widerlegt: Bei der
+    gemessenen Rate von 3 / 5 brachte der Gegenstand im Mittel 600 Punkte und kostete 750, also 150 weniger je Lauf, in
+    dem er ging. Option falsch? Die
+    Gegenthese: Die Quote mischt Heilungen des Vorlaufs mit dieser späteren; Preis oben, Abhilfe über den TODO-Punkt
+    „Crucible: Restzeit am Ende des Endkampfs überschätzt“. Ausgeliefert, und nichts ändert sich? Ohne Lauf ohne Bonus
+    in der Sitzung bleibt die Quote ungemessen und der Gegenstand liegen; die Spurzeile des Gegenstands („the score's
+    bonus for all familiars at full HP“) nennt unter einem Bonus den Wert, wenn er geht (Vorhersage
+    `crucible-selfless-worth`).
   - *Gegenthesen:* (1) Ein Treffer nach dem Auffüllen senkt die LP wieder. Innerhalb des Vorlaufs ist das möglich;
     dann fehlen die 250, die LP-Punkte bleiben höher als ohne die Heilung. (2) Die Restzeit-Vorhersage irrt: Der
     Gegenstand geht zu früh (wie (1)) oder gar nicht – ohne Bonus auf dem Spiel ist er nach dem Ende wertlos, ein

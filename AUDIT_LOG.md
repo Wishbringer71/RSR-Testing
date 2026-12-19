@@ -39170,6 +39170,25 @@ Gegenstandsbonus“.
   und Quote); widerlegt, wenn ein Endkampf mit Heilung im Endfenster ohne diese Zeile endet.
 - *Prüfgrad:* Spurauswertung, statisch, Compile, Prüfskripte; Laufzeit nicht beobachtet.
 
+### A1227 · Crucible: Unversehrte Bestien nach der Ankunftsquote (19.12.2026)
+
+Auftrag „todo im vollen loop abarbeiten“, Beastmaster-Vorrang; TODO „Crucible: Unversehrte Bestien setzt Sparsamkeit
+ohne Ankunftswahrscheinlichkeit ein“. Konzept 21, K15, *Unversehrte Bestien*.
+- *Ursache am Code:* Der Gegenstand an den Begleiter ging im letzten GCD, sobald die Punkte von „Unversehrte Bestien“
+  die Gegenstandsboni überstiegen (1.000 gegen 750), ohne die Wahrscheinlichkeit, dass er vor dem Ende ankommt; das
+  Zurückhalten des größten Heilgegenstands im Vorlauf (A910) las dieselbe Bedingung.
+- *Umsetzung:* `EndHealPays` (Punkte × `EndHealArrival` gegen die Gegenstandsboni; ohne Bonus immer) für den Gegenstand
+  an den Begleiter und für das Zurückhalten; `EndHealOutweighsBonus` (A1226) nutzt sie. Die Spurzeile nennt unter einem
+  Bonus den Wert.
+- *Rechnung:* mit seinen Spuren (3 von 5 Heilungen im Endfenster angekommen, A1226) brachte der Gegenstand im Mittel
+  600 gegen 750; die gezählte Quote 3 / 6 = 0,5 ergibt 500 und hält ihn zurück.
+- *Verworfen:* Nullvariante; den Gegenstand in den Vorlauf vorziehen (der Begleiter im Feld nimmt bis zum Ende Treffer,
+  nur volle LP am Ende zählen); eine eigene Quote nur für den letzten GCD (weniger Messungen, dieselbe Ursache, die der
+  TODO-Punkt „Crucible: Restzeit am Ende des Endkampfs überschätzt“ angeht).
+- *Vorhersage:* `crucible-selfless-worth` (die Spurzeile nennt unter einem Bonus Wert und Bonus); widerlegt, wenn sie
+  unter einem Bonus ohne Wert erscheint.
+- *Prüfgrad:* statisch, Compile, Prüfskripte; Laufzeit nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

@@ -303,15 +303,6 @@ Ort: `PackTimeToKill` im Endfenster (Vorlauf des Auffüllens, Gemeinsames Endfen
 Nächster Schritt: Fehler der Restzeit am Kampfende messen und das Endfenster danach nachsteuern; Konzept, dann Code.
 Konzept 21, „Vorlauf des Auffüllens“.
 
-### Crucible: Unversehrte Bestien setzt Sparsamkeit ohne Ankunftswahrscheinlichkeit ein · N
-
-Bei stehender Sparsamkeit geht im letzten GCD ein Trank an den Begleiter; kommt er nach dem Kampfende an, sind 750
-Punkte verloren und Unversehrte Bestien nicht erreicht. Im selben Fenster kam die Heilung des Spielers in zwei von
-drei Läufen zu spät.
-Ort: Heilung des Begleiters am Ende des Endkampfs (K15, „Unversehrte Bestien“).
-Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
-Konzept 21, „K15 – Punkte der Bewertung“.
-
 ### Crucible: Augentropfen gegen Blind kosten Sparsamkeit ohne Sicherheitsgewinn · N
 
 Ein Blind auf dem Spieler lässt die Augentropfen als unmittelbare Gefahr gehen und kostet Sparsamkeit (750), bei

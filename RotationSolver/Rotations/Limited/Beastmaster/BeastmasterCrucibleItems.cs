@@ -583,11 +583,11 @@ public partial class BeastmasterRotation
 		}
 
 		// A695 (K15): just before the final fight ends, the familiar out to full while every other one of the team is -
-		// "Unversehrte Bestien" -, where its points outweigh the item bonuses the use costs; before the player's own top-off,
-		// whose bonus is smaller.
+		// "Unversehrte Bestien" -, where its points outweigh the item bonuses the use costs (A1227: times the arrival measured
+		// for the end window's heals); before the player's own top-off, whose bonus is smaller.
 		if (slot < 0 && FinalFightEndsNow && Familiar is { IsDead: false, CurrentHp: > 0, MaxHp: > 0 } fieldPet
 			&& fieldPet.CurrentHp < fieldPet.MaxHp && OthersOfTeamAtFull(CurrentPet)
-			&& CrucibleBoard.BonusPoints(CrucibleBoard.ScoreBonus.Selfless) > ItemBonusPointsAtStake)
+			&& EndHealPays(CrucibleBoard.BonusPoints(CrucibleBoard.ScoreBonus.Selfless), out var familiarWorth))
 		{
 			var lift = BestHeal(crucible, fieldPet.GetHealthRatio(), 1f, true);
 			if (lift >= 0 && TryItem(crucible, lift, CrucibleItemKind.Heal, out var potion) && fieldPet.GetHealthRatio() + potion.Value >= 1f)
@@ -595,7 +595,8 @@ public partial class BeastmasterRotation
 				slot = lift;
 				on = fieldPet;
 				why = $"for {fieldPet.Name} at {fieldPet.CurrentHp} HP, the final fight ends in {DataCenter.PackTimeToKill:F1} s "
-					+ "and every other familiar stands at full - the score's bonus for all familiars at full HP";
+					+ "and every other familiar stands at full - the score's bonus for all familiars at full HP"
+					+ (ItemBonusAtStake ? $", worth {familiarWorth:F0} against the item bonus of {ItemBonusPointsAtStake}" : string.Empty);
 			}
 		}
 
@@ -1424,16 +1425,23 @@ public partial class BeastmasterRotation
 	private static bool EndHealOutweighsBonus(IBattleChara player, float missing, float held, out float worth)
 	{
 		worth = 0f;
-		if (EndHealArrival is not { } arrival || player.MaxHp == 0
-			|| CrucibleBoard.HpPointsPerHp(CrucibleBoard.CurrentBoard) is not { } slope)
+		if (EndHealArrival == null || player.MaxHp == 0 || CrucibleBoard.HpPointsPerHp(CrucibleBoard.CurrentBoard) is not { } slope)
 		{
 			return false;
 		}
 
 		var healed = Math.Min(missing, held) * player.MaxHp;
 		var full = held >= missing ? CrucibleBoard.BonusPoints(CrucibleBoard.ScoreBonus.SelfPreservation) : 0;
-		worth = arrival * ((slope * healed) + full);
-		return worth > ItemBonusPointsAtStake;
+		return EndHealPays((slope * healed) + full, out worth);
+	}
+
+	// A1226, A1227: points a heal of the final fight's end window brings, as they count against the item bonuses its use
+	// costs - times the arrival measured (worth, 0 while unmeasured); whether they outweigh them. Without a bonus at stake
+	// the use costs nothing and pays.
+	private static bool EndHealPays(float points, out float worth)
+	{
+		worth = EndHealArrival is { } arrival ? arrival * points : 0f;
+		return !ItemBonusAtStake || worth > ItemBonusPointsAtStake;
 	}
 
 	// A1226: the share of the end window's heals since RSR loaded that arrived before the fight ended, over those used plus
@@ -1672,7 +1680,7 @@ public partial class BeastmasterRotation
 		// A910: the early fill starts before the familiar's last GCD (A695) - while its bonus can still come, the largest
 		// heal that reaches it waits for it; in the last GCD it is free again, and the familiar goes first there.
 		var forFamiliar = finalFight && !FinalFightEndsNow && Familiar is { IsDead: false, CurrentHp: > 0 }
-			&& OthersOfTeamAtFull(CurrentPet) && CrucibleBoard.BonusPoints(CrucibleBoard.ScoreBonus.Selfless) > ItemBonusPointsAtStake
+			&& OthersOfTeamAtFull(CurrentPet) && EndHealPays(CrucibleBoard.BonusPoints(CrucibleBoard.ScoreBonus.Selfless), out _)
 			? BestHeal(crucible, 0f, 1f, true)
 			: -1;
 		for (var i = 0; i < crucible->Inventory.Length; i++)
