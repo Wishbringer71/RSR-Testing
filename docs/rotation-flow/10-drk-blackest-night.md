@@ -36,19 +36,30 @@ Arts. Das ist ein Schluss aus dem Wirktext, nicht wörtlich belegt; Herleitung u
 „Klasse A+ — The Blackest Night: eine Frage der Werkzeugwahl, nicht der Rückhaltung“.
 
 **Umfang der Sperre.** „Keine Schadensminderung“ meint jede eigene Minderung, die den Strom auf den Träger drosselt und
-nicht dem Überleben dient; Reflexion und Abtausch sind seine Beispiele. Solange die Barriere im Gruppenpull auf dem
-Dunkelritter steht, fallen deshalb nicht: Reflexion, Abtausch für seinen Slow, Oblation auf sich, Dark Mind und Dark
-Missionary. Sie kommen nach dem Bruch oder Ablauf, höchstens 7 s später. Wie jede strategische Rückhaltung weicht die
-Sperre, sobald ein Mitglied in Gefährdungsklasse 1 steht (Konzept 08, „Die Stufen“, Schranke). Die große Minderung
-(Shadowed Vigil, Shadow Wall) und Schutzwall folgen der Regel des Überlebens: Sie fallen, wenn seine Gesundheit beim
-gemessenen Verlauf sonst unter ihre Schwelle fiele (Konzept 09, „Die Abwehr im Pull“) – Überleben geht vor Dark Arts.
-Living Dead mindert nichts und ist nicht betroffen.
+nicht dem Überleben dient; Reflexion und Abtausch sind seine Beispiele. Träger ist jedes Gruppenmitglied mit der
+Barriere, gleich von welchem Dunkelritter: Der Party-Zweig legt sie auch auf ein anderes Mitglied, und die Barriere
+eines zweiten Dunkelritters bringt Dark Arts ebenso nur bei vollständigem Verbrauch. Welche Minderung die Sperre hält,
+entscheidet, wessen Strom sie drosselt. Reflexion schwächt die Gegner um den Dunkelritter, gleich wen sie schlagen, und
+Dark Missionary schützt die ganze Gruppe: Beide fallen nicht, solange die Barriere im Gruppenpull auf irgendeinem
+Mitglied steht und nicht innerhalb eines GCD endet. Abtausch für seinen Slow, Oblation auf sich und Dark Mind drosseln
+nur den Strom auf den Dunkelritter selbst: Sie fallen nur dann nicht, wenn er selbst die Barriere trägt. Trägt sie ein
+anderes Mitglied, ändern sie an dessen Strom nichts; eine Sperre hielte sie dort ohne Gewinn zurück, und sein eigenes
+Rudel schlüge bis zu 7 s ungebremst. Die gesperrten Minderungen kommen nach dem Bruch oder Ablauf, höchstens 7 s später;
+endet die Barriere innerhalb eines GCD, gibt die Sperre sie schon vorher frei, weil sie am Ausgang nichts mehr ändern.
+Wie jede strategische Rückhaltung weicht die Sperre bei Gefahr (Konzept 08, „Die Stufen“, Schranke): für eine Minderung
+der Gruppe oder der Gegner, sobald ein Mitglied in Gefährdungsklasse 1 steht oder ein angekündigter Flächentreffer eines
+dorthin brächte; für eine Minderung, die nur den Dunkelritter schützt, sobald er selbst oder ein Tank darin steht. Die
+große Minderung (Shadowed Vigil, Shadow Wall) und Schutzwall folgen der Regel des Überlebens: Sie fallen, wenn seine
+Gesundheit beim gemessenen Verlauf sonst unter ihre Schwelle fiele (Konzept 09, „Die Abwehr im Pull“) – Überleben geht
+vor Dark Arts. Living Dead mindert nichts und ist nicht betroffen.
 
-Gebaut ist davon die Sperre der beiden Reflexion-Zweige (Flächen- und Einzelabwehr) und des Abtausch-Zweigs auf dem
-Pull (`DRK_Reborn.HoldMitigationForBarrier()`), auf der Heilerseite `WHM_Reborn.ShouldHoldHolyForBarrier()`, Option
-`HoldHolyForBlackestNight`, **voreingestellt an**. Offen sind Oblation auf sich, Dark Mind und Dark Missionary bei
-stehender Barriere und die Minderungen anderer Jobs auf dem Träger – die Stufen „alle“ und „Rolle“ der Regel (TODO,
-„The Blackest Night im Pull: Sperre für jede Minderung, offene Lagen“).
+Gebaut ist die Sperre in `DRK_Reborn.HoldMitigationForBarrier()`: für Reflexion in Flächen- und Einzelabwehr und für
+Dark Missionary bei einer Barriere auf jedem Mitglied, für Abtausch auf dem Pull, Oblation auf sich (Flächen- und
+Einzelabwehr) und Dark Mind nur bei einer Barriere auf dem Dunkelritter. Reflexion in der Einzelabwehr weicht wie die
+eigenen Minderungen, weil dieser Pfad ihn selbst verteidigt. Auf der Heilerseite hält
+`WHM_Reborn.ShouldHoldHolyForBarrier()` die Betäubung, Option `HoldHolyForBlackestNight`, **voreingestellt an**. Offen
+sind die Minderungen anderer Jobs auf dem Träger – die Stufen „alle“ und „Rolle“ der Regel (TODO, „The Blackest Night im
+Pull: Sperre für jede Minderung, offene Lagen“).
 
 Den Gruppenpull erkennt jede Seite an der Gegnerzahl ihrer eigenen Regel, statt an einer zweiten Zahl daneben: der
 Dunkelritter an `BlackestNightMinHostiles` (ab Werk 4) Gegnern in seiner Reichweite, der Weißmagier an der Gegnerzahl
@@ -66,7 +77,7 @@ Konzept, dem Beleg und dem Weg, auf dem eine Sitzung sie bestätigt oder widerle
 
 | # | Vorgabe | prüfbares Kriterium | Ort | Beleg | Messweg |
 |---|---|---|---|---|---|
-| V1 | Steht die Barriere im Gruppenpull, keine Schadensminderung (seine Vorgabe) | solange The Blackest Night im Gruppenpull auf dem Dunkelritter steht, fallen Reflexion und Abtausch für seinen Slow nicht; Oblation auf sich, Dark Mind und Dark Missionary ebenso nicht (offen, TODO, „The Blackest Night im Pull: Sperre für jede Minderung, offene Lagen“); große Minderung und Schutzwall nach der Regel des Überlebens; die Schranke bei Gefährdungsklasse 1 hebt die Sperre auf | „Umfang der Sperre“ | Wirktext 7393: Dark Arts nur bei vollständigem Verbrauch | „broke (Dark Arts)“ gegen ausgelaufene Barrieren, je Zeile mit Strom und Gegnerzahl |
+| V1 | Steht die Barriere im Gruppenpull, keine Schadensminderung (seine Vorgabe) | solange The Blackest Night im Gruppenpull auf einem Mitglied steht, fällt Reflexion nicht, Dark Missionary ebenso nicht; solange sie auf dem Dunkelritter selbst steht, fallen auch Abtausch für seinen Slow, Oblation auf sich und Dark Mind nicht (die Minderungen anderer Jobs auf dem Träger offen, TODO, „The Blackest Night im Pull: Sperre für jede Minderung, offene Lagen“); große Minderung und Schutzwall nach der Regel des Überlebens; die Schranke bei Gefährdungsklasse 1 hebt die Sperre auf | „Umfang der Sperre“ | Wirktext 7393: Dark Arts nur bei vollständigem Verbrauch | „broke (Dark Arts)“ gegen ausgelaufene Barrieren, je Zeile mit Strom und Gegnerzahl |
 | V2 | Im Wall-to-Wall allein und erst ab mehr als drei Gegnern (seine Klarstellung, 10.09.2026) | der Pull-Zweig verlangt `BlackestNightMinHostiles` (ab Werk 4) Gegner und keine große Minderung | „Die sechs Bedingungen des Pull-Zweigs“ | A47 | Gegnerzahl in der Zeile je Barriere |
 | V3 | Beim Tankbuster ist alles richtig (dieselbe Klarstellung) | beim Tankbuster gilt keine der sechs Bedingungen; einen gemessenen entscheidet der Plan des geringsten Mittels | „Sachstand“ | Konzept 09, „Gemessener Tankbuster: das geringste Mittel“ | Plan-Zeilen nach Konzept 09, „Gemessener Tankbuster: das geringste Mittel“ |
 | V4 | Beim Weißmagier keine Betäubung durch Sanctus, solange die Barriere steht (seine Vorgabe) | Sanctus wartet, solange ein Tank im Gruppenpull The Blackest Night trägt, die Barriere die Wirkzeit überdauert und ein Gegner im Wirkbereich weder betäubt noch immun ist | „Die Gegenrichtung: der Weißmagier hält Sanctus zurück“ | Wirktexte 139 und 25860 | keiner |
@@ -158,7 +169,7 @@ Der **gestaffelte Pull** verlangt sechs Dinge gleichzeitig:
 | `!HasMajorMitigation` | die Barriere steht allein (seine Vorgabe); eine große Minderung hebt den nötigen Strom um ein Viertel bis zwei Drittel |
 | `!GroupStunRunning()` | eine Gruppenbetäubung hält den Strom ganz an |
 | `!PackSlowed()` | eine verlangsamte Gruppe verdünnt ihn für die Dauer des Debuffs auf 83 % |
-| Reflexion (Reprisal) ist erledigt: Ihr Debuff liegt, sie klingt ab, oder sie ist nicht wirkbar (Stufe, abgeschaltet, von einer anderen Regel zurückgehalten) | die kostenlose Gruppenminderung gehört zuerst gewirkt |
+| Reflexion (Reprisal) ist erledigt: Ihr Debuff liegt, oder sie fällt jetzt nicht – Stufe, Abklingzeit, in RSR abgeschaltet, kein Gegner in ihrer Reichweite, oder sie bleibt für einen angekündigten Raidwide (`HoldReprisalForRaidwide`) | die kostenlose Gruppenminderung gehört zuerst gewirkt; auf eine Reflexion, die nicht fällt, wartet die Barriere nicht, sonst käme sie über diesen Zweig nie |
 | der Schaden der letzten 7 s erreicht 25 % der Maximalgesundheit (`StreamWouldBreakBarrier`, A340) | gemessen, was die Barriere hätte aufzehren müssen; Option „In a pull, use The Blackest Night only once the damage you take would break it", ab Werk an |
 
 **Die letzte Bedingung misst, was die Gegnerzahl nur annimmt** (A340). Ob vier Gegner 25 % in 7 s erreichen, hängt an
@@ -275,11 +286,14 @@ das ist der Preis von „allein“, keine Aussage über den Bruch: Der Tank nimm
 bis zu 25 % seiner Maximalgesundheit mehr, gedeckt von der großen Minderung und dem Notfall unter der
 Gesundheitsschwelle.
 
-`StatusHelper.RampartStatus` führt genau die starken, und dieselbe Liste tragen Shadow Wall und
-Shadowed Vigil bereits als `StatusProvide` (`ModifyShadowWallPvE`, `ModifyShadowedVigilPvE` in `DarkKnightRotation`) — die Staffelung
-ist im Projekt etabliert, The Blackest Night stand nur außerhalb. Über `StatusProvide` kann sie
-diese Staffelung nicht ausdrücken, weil ihr eigener Status eine Barriere ist und kein
-Minderungsstatus; deshalb steht die Prüfung in der Rotation.
+`StatusHelper.RampartStatus` (gelesen über `HasMajorMitigation`) führt die starken und dazu die Unverwundbarkeiten
+Superbolide, Hallowed Ground, Holmgang und Living Dead. Unter Superbolide und Hallowed Ground kommt kein Schaden an, das
+Zurückhalten ist dort richtig; Holmgang und Living Dead senken den Strom nicht, die Barriere könnte unter ihnen brechen.
+Preis: In einem Pull unter Holmgang oder Living Dead fällt sie nur über den Notfall unter der Gesundheitsschwelle
+(`BlackestNightHealthRatio`). Dieselbe Liste tragen Shadow Wall und Shadowed Vigil bereits als `StatusProvide`
+(`ModifyShadowWallPvE`, `ModifyShadowedVigilPvE` in `DarkKnightRotation`) — die Staffelung ist im Projekt etabliert, The
+Blackest Night stand nur außerhalb. Über `StatusProvide` kann sie diese Staffelung nicht ausdrücken, weil ihr eigener
+Status eine Barriere ist und kein Minderungsstatus; deshalb steht die Prüfung in der Rotation.
 
 Oblation zählt zusätzlich nicht als starke Minderung, weil sie im selben Pfad unmittelbar vor der Barriere fällt: Zählte
 sie, sperrte jede Oblation die gleich danach fällige Barriere.
@@ -384,8 +398,21 @@ Preis: Reflexion läuft noch, wenn die Barriere fällt, und hebt den nötigen St
 27,8 %); die Messung enthält das, sobald Reflexion 7 s liegt. Hingenommen, weil Reflexion zu den schwachen Minderungen
 zählt („Keine große Minderung“).
 
-Gegen einen Tankbuster ist die Rangfolge gleichgültig, weil dort eine einzelne Gelegenheit
-entscheidet — deshalb gilt auch diese Bedingung nur im Pull-Zweig.
+Gegen einen Tankbuster ist die Rangfolge gleichgültig, weil dort eine einzelne Gelegenheit entscheidet — deshalb gilt
+auch diese Bedingung nur im Pull-Zweig. „Erledigt“ heißt: Reflexion fällt jetzt nicht mehr vor der Barriere. Im
+Einzelpfad hält sie bei fehlender Barriere nur der angekündigte Raidwide zurück, und der verlangt einen Tankbuster auf
+dem Dunkelritter, unter dem die Barriere ohnehin über `TankbusterOnMe` fällt; jede andere Lage, in der Reflexion jetzt
+nicht wirkbar ist (in RSR abgeschaltet oder sonst von ihrem `CanUse` abgewiesen), zählt als erledigt. Im Kampf: Wer
+Reflexion in RSR abschaltet, bekommt die Barriere im Pull über diesen Zweig, statt nur im Notfall unter der
+Gesundheitsschwelle.
+
+**Abtausch braucht keine eigene Bedingung.** Abtausch für seinen Slow steht im Einzelpfad vor der Barriere
+(`ShouldUseArmsLengthOnPull`): Fällt er, gibt der Pfad ihn zurück, bevor er die Barriere erreicht; danach hält die
+Verlangsamung sie („Keine verlangsamte Gruppe“). Eine eigene Bedingung „Abtausch erledigt“ (Option aus, Stufe,
+Abklingzeit) ordnete nichts, was der Pfad nicht schon ordnet, und hielte die Barriere, solange Abtausch bereit liegt und
+nicht fällt: bei einem Rückstoß, den BossModReborn ankündigt und für den Abtausch bleibt, bei weniger verlangsambaren
+Gegnern als `BlackestNightMinHostiles` oder mit Abtausch in RSR abgeschaltet. In diesen Lagen käme die Barriere über den
+Pull-Zweig nie; der Zweig trägt sie deshalb nicht (A1196).
 
 **Keine verlangsamte Gruppe.** Verlangsamung ist nicht bloß ein Zauberer-Debuff: Ihr Wirktext nennt
 neben Wirk- und Wiederholzeit ausdrücklich die **Verzögerung der Automatikangriffe**, und Trash-Gegner
@@ -432,13 +459,15 @@ den Zeitpunkt, den Strom davor und die Gegnerzahl.
 
 ### Die Gegenrichtung: der Weißmagier hält Sanctus zurück
 
-Die Betäubungsbedingung behandelt die Kollision nur von einer Seite. Trifft der Dunkelritter zuerst,
-läuft die Barriere, und der Heiler unterbricht den Schadensstrom, gegen den sie aufgezehrt werden
-müsste. Deshalb steht in `WHM_Reborn` die Gegenbedingung: `ShouldHoldHolyForBarrier()` hält Sanctus
-zurück, solange ein Gruppenmitglied in Tankrolle The Blackest Night trägt
-(`StatusHelper.FullAbsorbRewardStatus`). Wie seine Vorgabe gilt das nur im Gruppenpull: Ein Boss zählt nicht zu den
-Gegnern der Regel, und eine Barriere, die für einen Tankbuster auf dem Tank liegt, hält Sanctus nicht zurück – der
-Einzeltreffer bricht sie ohnehin.
+Die Betäubungsbedingung behandelt die Kollision nur von einer Seite. Trifft der Dunkelritter zuerst, läuft die Barriere,
+und der Heiler unterbricht den Schadensstrom, gegen den sie aufgezehrt werden müsste. Deshalb steht in `WHM_Reborn` die
+Gegenbedingung: `ShouldHoldHolyForBarrier()` hält Sanctus zurück, solange ein Gruppenmitglied in Tankrolle The Blackest
+Night trägt (`StatusHelper.FullAbsorbRewardStatus`). Wie seine Vorgabe gilt das nur im Gruppenpull: Es müssen mindestens
+`StretchHolyMinHostiles` (ab Werk 3) Gegner im Wirkradius von Sanctus stehen, wie der Optionstext es sagt („Enemies in
+Holy's radius before holding“). Gezählt wird im Radius, nicht in der Reichweite des Weißmagiers: Sanctus betäubt nur,
+wen er trifft, und ein Boss mit Begleitern außerhalb seines Radius ist kein Rudel, dessen Strom die Betäubung unterbräche.
+Ein einzelner Boss erreicht die Zahl nicht; eine Barriere, die für einen Tankbuster auf dem Tank liegt, hält Sanctus
+deshalb nicht zurück – der Einzeltreffer bricht sie ohnehin.
 
 **Eine dritte Bedingung steht daneben und misst breiter.** `ShouldHoldHolyWhilePackSlowed` hält Sanctus zurück, solange
 mehr als die Hälfte der Gegner im Wirkradius verlangsamt ist und mindestens `HoldHolyMinSlowedHostiles` (ab Werk 3) den
@@ -492,19 +521,19 @@ prüft ihr Gegenstück `OblationLantern`. Verschärfend blendet die Oberfläche 
 aus ist (`Parent = nameof(BlackLantern)`) — die einzige Stellschraube des laufenden Zweigs war unsichtbar.
 
 Der Selbstschutz-Zweig öffnet mit `AutoStatus.DefenseSingle`, und dessen Tank-Zweig
-(`StateUpdater.ShouldAddDefenseSingle`) genügt schon eine dieser Lagen: zwei Gegner in Nahreichweite, die den
-Spieler anvisieren — die begleitende Gesundheitsbedingung steht per Vorgabe auf 100 %
-(`Configs._healthForAutoDefense`) und schränkt nichts ein —, oder ein einziges `IsHostileCastingToTank`, das über
-den Rückfall „castet auf sein eigenes Ziel" (`DataCenter.IsHostileCastingArea`) jeden nicht unterbrechbaren
-Trash-Cast trifft, oder `BMRTankbusterImminent`. Für Rampart und Reprisal ist dieser Auslöser
-unbedenklich; The Blackest Night ist die einzige Aktion des Pfades mit Ressourcenkosten und
-Verbrauchsbedingung.
+(`StateUpdater.ShouldAddDefenseSingle`) genügt schon eine dieser Lagen: zwei Gegner (`AutoDefenseNumber`, ab Werk 2) bis
+3 y, die den Spieler anvisieren, einer davon von ihm angegriffen und er in diesem Kampf schon getroffen — die
+begleitende Gesundheitsbedingung steht per Vorgabe auf 100 % (`Configs._healthForAutoDefense`) und schränkt nichts ein
+—, oder ein einziges `IsHostileCastingToTank`, das über den Rückfall „castet auf sein eigenes Ziel“
+(`DataCenter.IsHostileCastingTank`) jeden nicht unterbrechbaren Trash-Cast trifft, oder `BMRTankbusterImminent`. Für
+Rampart und Reprisal ist dieser Auslöser unbedenklich; The Blackest Night ist die einzige Aktion des Pfades mit
+Ressourcenkosten und Verbrauchsbedingung.
 
-`TankbusterOnMe` stützt sich deshalb auf `IsHostileCastingTankBusterAtMe` und
-`BMRTankbusterImminent`, nicht auf `IsHostileCastingToTank` — die eine Größe fragt, ob ein
-Tankbuster kommt, die andere, ob er auf mich kommt; der Rückfall „wirkt auf sein eigenes Ziel“ beantwortet nur die
-erste. Auf die zweite übertragen, ließ er Schimmerschild und Stumpfsinn fallen, sobald ein Gegner eines großen Rudels
-angriff (C10).
+`TankbusterOnMe` stützt sich deshalb auf `IsHostileCastingTankBusterAtMe` und `BMRTankbusterReachesPlayer`
+(BossModReborns Tankbuster steht bevor und trifft laut seiner Zielmaske den Spieler, ohne Maske, wenn er Tank ist oder
+die Gruppe keinen hat), nicht auf `IsHostileCastingToTank` — die eine Größe fragt, ob ein Tankbuster kommt, die andere,
+ob er auf mich kommt; der Rückfall „wirkt auf sein eigenes Ziel“ beantwortet nur die erste. Auf die zweite übertragen,
+ließ er Schimmerschild und Stumpfsinn fallen, sobald ein Gegner eines großen Rudels angriff (C10).
 
 ### Der Party-Zweig und der Wiederbelebte
 
@@ -654,11 +683,14 @@ Der Selbstschutz folgt `BlackestNightUsage`.
 **Autoren abgeleiteter Rotationen (R).** `TankbusterOnMe`, `HasMajorMitigation` und die
 `SurveyStuns`-Überladung sind additiv; die vorhandene Signatur bleibt bestehen und delegiert.
 
-**Upstream-Pflege (U).** Die Regeln liegen in Teildateien des Forks (`DRK_Reborn.BlackestNight.cs`,
-`DRK_Reborn.TankProtection.cs`, `CustomRotation_OtherInfo.Channels.cs`, `DataCenter.TankProtection.cs`); in Upstreams
-`DRK_Reborn.cs` stehen die Optionen und die Aufrufe (Stand 16.11.2026).
-Nimmt Upstream die Verdrahtung von `BlackLantern` selbst vor, entfällt unsere Zeile im Merge
-folgenlos.
+**Upstream-Pflege (U).** Die Regeln liegen in Teildateien des Forks: beim Dunkelritter `DRK_Reborn.BlackestNight.cs`
+(Pull- und Selbstschutz-Zweig) und `DRK_Reborn.TankProtection.cs` (Sperre, Abtausch auf dem Pull), beim Weißmagier
+`WHM_Reborn.HitResponse.cs` (Sanctus-Sperre), allgemein `CustomRotation_OtherInfo.Universal.cs` (Betäubungslage im
+Radius, `SurveyStuns`), `CustomRotation_OtherInfo.Channels.cs`, `DataCenter.TankProtection.cs` und
+`DataCenter.BlackestNight.cs` (der gemessene Strom, `DamageTakenWithin`). In Upstreams `DRK_Reborn.cs` stehen die
+Optionen, die Aufrufe und die Erkennung einer laufenden Gruppenbetäubung (`GroupStunRunning`, `AreaStunBeingCastOnPack`,
+`StunsAroundCaster`), die `fork_placement.json` dort noch führt (Stand 19.12.2026). Nimmt Upstream die Verdrahtung von
+`BlackLantern` selbst vor, entfällt unsere Zeile im Merge folgenlos.
 
 ## Offene Punkte
 

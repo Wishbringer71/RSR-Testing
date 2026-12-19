@@ -81,8 +81,10 @@ public partial class CustomRotation
 	{
 		setting.CanTarget = o =>
 		{
-			// Only a cast that threatens someone (concept 03, A612): a stun on an idle enemy only pulls it.
-			return o is IBattleChara b && !b.IsBossFromIcon() && !IsMoving && b.CastActionId != 0 && (!b.IsCastInterruptible || ActionID.InterjectPvE.IsCoolingDown())
+			// Only a cast that threatens someone (concept 03, A612): a stun on an idle enemy only pulls it. Every such cast
+			// Interject does not take - outside the interrupt's limits, with "Interrupt enemy casts" off, before Interject
+			// is learned or while it recharges (concept 08, "Entscheidung").
+			return o is IBattleChara b && !b.IsBossFromIcon() && !IsMoving && b.CastActionId != 0 && !DataCenter.InterjectTakes(b)
 				&& b.CastThreatensParty();
 		};
 	}

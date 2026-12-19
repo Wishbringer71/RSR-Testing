@@ -678,10 +678,6 @@
    "member": "private static bool StunsAroundCaster(Lumina.Excel.Sheets.Action action)"
   },
   {
-   "file": "RotationSolver/Rotations/Tank/DarkKnight/DRK_Reborn.cs",
-   "member": "private bool BarrierWaitsToBeSpent()"
-  },
-  {
    "file": "RotationSolver/Rotations/Tank/Paladin/PLD_Reborn.cs",
    "member": "protected override bool HasOwnArmsLengthPullRule => true;"
   },

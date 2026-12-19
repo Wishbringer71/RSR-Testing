@@ -176,15 +176,11 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 		// Group pulls only: in a boss fight the rule does not apply.
 		// There the damage arrives as scripted single hits that break the barrier on their own
 		// whatever the stun does, so holding Holy would give up its damage for a reward that is not
-		// at risk. The same hostile count the stun stretch uses, rather than a second number.
-		if (NumberOfHostilesInRange < StretchHolyMinHostiles)
-		{
-			return false;
-		}
-
+		// at risk. Counted in Holy's radius, as the setting states: the stun reaches only what the
+		// cast hits, and enemies beyond it are no pack whose stream it would cut.
 		var radius = HolyIiiPvE.EnoughLevel ? HolyIiiPvE.Info.EffectRange : HolyPvE.Info.EffectRange;
-		_ = SurveyStuns(radius, out _, out _, out var headroom);
-		if (!headroom)
+		var inRadius = SurveyStuns(radius, out _, out _, out var headroom);
+		if (inRadius < StretchHolyMinHostiles || !headroom)
 		{
 			return false;
 		}

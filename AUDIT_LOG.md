@@ -37931,6 +37931,83 @@ geprüft und eingeordnet. Konzept 20 brachte keinen Fund. Konzept vor Code, je F
   für `check_base_calls.py`; kein Compile nötig, weil kein Code unter `RotationSolver*/` geändert ist. Keine Vorhersage:
   Keine Änderung wirkt im Spiel.
 
+### A1196 · Schritt 3: Code gegen Konzepte 08 und 10, 13 Funde geprüft (19.12.2026)
+
+Schritt 3 seines Auftrags vom 16.12.2026, am Stand 8215d962d: die Konzepte 08 und 10 gegen den Code; jeden der 13 Funde
+(10-1 bis 10-9, 08-10 bis 08-13) habe ich selbst am Code geprüft und eingeordnet. Konzept vor Code, je Fund in
+getrennten Aufrufen. Dazu zwei TODO-Punkte, die ihren Code ausdrücklich Schritt 3 zuwiesen: „The Blackest Night im Pull:
+Sperre für jede Minderung, offene Lagen“ (Schritt 1 davon) und „Stolperfalle und Tiefschlag: unterbrechbares Wirken
+außerhalb der Grenzen der Unterbrechung“.
+- *L, 10-1 und 10-2 Bedingungen des Pull-Zweigs:* `ShouldUseBlackestNightOnSelf` prüfte sieben Bedingungen, Konzept 10
+  nennt sechs. Die siebte, `armsLengthDone` (ad0351fb6, 10.09.2026), hielt die Barriere, bis Abtausch gefallen war.
+  Abtausch steht im Einzelpfad vor der Barriere (`ShouldUseArmsLengthOnPull`), der Pfad gibt ihn also zuerst zurück,
+  wann immer er fällt, und `PackSlowed` hält die Barriere danach; die eigene Bedingung hielt sie dagegen auch, wenn
+  Abtausch nicht fiel – bei angekündigtem Rückstoß, unter `BlackestNightMinHostiles` verlangsambaren Gegnern oder
+  abgeschaltet. Entfernt. „Reflexion erledigt“ wartete nur auf den Debuff oder `HoldReprisalForRaidwide`; eine in RSR
+  abgeschaltete, abklingende oder mangels Gegner im Wirkbereich abgewiesene Reflexion hielt die Barriere über diesen
+  Zweig für immer. Jetzt zählt auch `!ReprisalPvE.CanUse(out _, skipAoeCheck: true)`. Dass `CanUse` ohne Gegner im
+  Wirkbereich ablehnt, ist am Code gemessen (`ActionTargetInfo.Result.cs`, selbstzentrierte Fläche: mindestens ein Ziel
+  auch mit `skipAoeCheck`). Im Kampf: Wer Reflexion abschaltet, bekommt die Barriere im Pull über diesen Zweig.
+- *K, 10-3 bis 10-5 Rückfall, Tankbuster, Minderungsliste:* Konzept 10 nannte `IsHostileCastingArea` als Rückfall des
+  Selbstschutz-Zweigs (es ist `DataCenter.IsHostileCastingTank`), ließ bei `TankbusterOnMe` die Stütze
+  `BMRTankbusterReachesPlayer` aus und verschwieg, dass `StatusHelper.RampartStatus` Superbolide, Hallowed Ground,
+  Holmgang und Living Dead führt. Berichtigt, mit dem Preis: unter Holmgang oder Living Dead fällt die Barriere im Pull
+  nur über den Notfall.
+- *K/C, 10-6 Umfang der Sperre:* Konzept 10 sagte „solange die Barriere im Gruppenpull auf dem Dunkelritter steht“;
+  `BarrierWaitsToBeSpent` sperrt bei einer Barriere auf jedem Mitglied, von jedem Dunkelritter, wie sein Kommentar
+  begründet (Reflexion drosselt den Strom auf jeden Träger). Für Reflexion trägt der Code. Für Abtausch nicht: Sein Slow
+  trifft nur, wer den Dunkelritter schlägt, und drosselt den Strom auf einen anderen Träger nicht; die Sperre nahm
+  seinem eigenen Rudel bis zu 7 s den Slow ohne Gewinn. Konzept 10 trennt jetzt nach der Wirkung: Reflexion und Dark
+  Missionary bei jedem Träger, Abtausch, Oblation auf sich und Dark Mind nur bei eigener Barriere. Code:
+  `HoldMitigationForBarrier(area, onPlayerOnly)`; `BarrierWaitsToBeSpent` zog dabei nach der Platzierungsregel in
+  `DRK_Reborn.TankProtection.cs`, ihr Eintrag in `fork_placement.json` entfiel. Die Freigabe bei Gefahr beschreibt
+  Konzept 10 jetzt je Pfad (Fläche: jedes Mitglied in Gefährdungsklasse 1 oder ein angekündigter Flächentreffer, Einzel:
+  der Spieler oder ein Tank), wie `AreaDefenseDanger` und `SingleDefenseDanger` es tun.
+- *L, 10-7 Sperre für Oblation, Dark Mind, Dark Missionary:* Konzept 10 (V1) verlangt sie, der Code hatte sie nicht, der
+  TODO-Eintrag wies den Bau Schritt 3 zu. Gebaut: Dark Missionary in der Flächenabwehr hält bei einer Barriere auf jedem
+  Mitglied, Oblation auf sich (Flächen- und Einzelabwehr) und Dark Mind nur bei der eigenen, mit der Freigabe der
+  Einzelabwehr. Im Kampf: Im Wall-to-Wall mit stehender Barriere fallen diese Minderungen bis zum Bruch oder Ablauf,
+  höchstens 7 s später; die Barriere bekommt den vollen Strom. TODO-Eintrag fortgeschrieben, offen bleiben die
+  Minderungen anderer Jobs auf dem Träger.
+- *C, 10-8 Gegnerzahl der Sanctus-Sperre:* „Enemies in Holy's radius before holding“ (`StretchHolyMinHostiles`) zählte
+  `NumberOfHostilesInRange`, also alle Gegner in der Reichweite des Weißmagiers, Bosse eingeschlossen. Der Text bindet;
+  gezählt wird jetzt im Wirkradius von Sanctus, über dieselbe Erhebung, die den Spielraum der Betäubung misst
+  (`SurveyStuns`). Der Kommentar „The same hostile count the stun stretch uses“ war falsch: Die Option hat keinen
+  anderen Leser. Im Kampf: Ein Boss mit Begleitern außerhalb des Radius hält Sanctus nicht mehr zurück.
+- *K, 10-9 Teildateien:* Die Liste unter „Upstream-Pflege (U)“ ergänzt um `WHM_Reborn.HitResponse.cs`,
+  `CustomRotation_OtherInfo.Universal.cs`, `DataCenter.BlackestNight.cs` und die Fork-Member, die noch in Upstreams
+  `DRK_Reborn.cs` stehen.
+- *K, 08-10 Optionstext:* Konzept 08 zitierte für die Zurückhaltung vor dem großen Treffer einen Text, den die Option
+  „Hold a predicted mitigation while a small cast is running“ nicht mehr trägt. Der heutige nimmt keine Aktion aus; dass
+  Schimmerschild auch mit zwei Ladungen wartet, folgt daraus, dass er der Reserverechnung nicht übergeben wird.
+  Berichtigt.
+- *K, 08-11:* `singleSpellCount > 2` heißt im `StateUpdater` `areaSpellCount > 2`. *K, 08-13:* die Teildatei
+  `WHM_Reborn.Universal.cs` (Streckung der Betäubung) fehlte in der Liste des Weißmagiers.
+- *L, 08-12 Tiefschlag und Stolperfalle:* Konzept 08 sagte, Tiefschlag nehme jedes nicht unterbrechbare Wirken; der Code
+  nahm auch ein unterbrechbares, wenn Zwischenruf abklang, und keins außerhalb der Grenzen der Unterbrechung. Die
+  Konstruktion stand im Konzept: beide nehmen, was die Unterbrechung nicht nimmt. Gebaut: `DataCenter.InterjectTakes`
+  (`CanInterrupt`, Zwischenruf auf dieser Stufe gelernt, nicht in Abklingzeit; Stufe aus dem Aktionsblatt) in
+  `ModifyLowBlowPvE`; `StopEnemyCastByStun` überlässt nur noch `CanInterrupt` der Unterbrechung, deren Kandidaten genau
+  das sind (`TargetUpdater`, `CollectHostileTargets(…, ObjectHelper.CanInterrupt)`). Im Kampf: Ein unterbrechbarer Kegel
+  eines Nicht-Bosses unter 2 s fällt jetzt unter einen bereiten Tiefschlag oder eine bereite Stolperfalle, auch mit
+  „Interrupt enemy casts“ aus; Preis: 40 s Abklingzeit der Stolperfalle. Konzept 08 (Sachstand, Entscheidung, Rollen)
+  und Konzept 03 nachgezogen, TODO-Eintrag entfernt.
+- *Release-Text:* `docs/fork-changes-since-last-release.md` trug seit dem Release 7.5.8.25+wsh1 keine Änderung; die drei
+  Verhaltensänderungen dieses Eintrags stehen jetzt darin. Die Lücke für die Arbeit davor steht im TODO, „Release-Text
+  seit 7.5.8.25+wsh1 nicht fortgeschrieben“.
+- *Umfang:* 13 von 13 Funden der Arbeitsliste zu Konzept 08 und 10 geprüft; Konzept 10 ganz, Konzept 08 an den Stellen
+  der Funde und an jeder Stelle, die Tiefschlag oder Stolperfalle nennt (Textsuche über `docs/`). *Prüfgrad:* statisch
+  am Code, Compile (0 Fehler), Prüfskripte; nicht im Kampf. *Vorhersage:* Im ACT-Mitschnitt eines Gruppenpulls mit dem
+  Dunkelritter fällt zwischen Zeile 26 „The Blackest Night“ auf ihm und ihrer Zeile 30 weder Oblation auf ihn noch Dark
+  Mind noch Dark Missionary, außer ein Mitglied stand in Gefährdungsklasse 1; widerlegt, wenn eine fällt. Ein
+  unterbrechbares Wirken eines Nicht-Bosses unter 2 s in Reichweite eines bereiten Tiefschlags endet mit dessen Zeile 21
+  statt mit der Wirkung des Wirkens. Eine maschinenlesbare Vorhersage entfällt, weil `DefenseTrace.log` diese Aktionen
+  nicht je Barriere schreibt (`Record()` füllt nur `DefenseHolds`). Offen.
+- *Eigene Fehler:* Den Fund 10-6 las ich zuerst als bloße Konzeptlücke; erst die Frage nach der Wirkung je Minderung
+  zeigte, dass die Sperre für Abtausch bei fremder Barriere nichts bewirkt. Konzept 10 sagte „ein Boss zählt nicht zu
+  den Gegnern der Regel“ (C280), der Code zählte ihn. Im ersten Entwurf des Konzepttexts zu 08-10 standen Lageverweise
+  („folgender Absatz“) und ein Verweis auf eine Absatzmarke; vor dem Commit entfernt.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
@@ -38365,3 +38442,4 @@ geben den Stand vom 14.10.2026 wieder.
 | C277 | Konzept 01, Blaumagier, „Gelernte Immunität“ (Stand 3c8cbf877): „Meldet das Spiel für einen gesetzten Zustand Widerstand (Effektarten 52, 55, „status no effect"), widersteht die Art ihm.“ | Widerrufen in A1186: Der Code liest nur 52 und 55; Effektart 20 zählt nicht, und ein zweiter Lernweg fehlte im Konzept. | Konzept 01, „Gelernte Immunität“ |
 | C278 | Konzept 03, Limit Break der Heiler (Stand 3c8cbf877): „im Spiel: „Raise at level 3"“ | Widerrufen in A1186: kein Spieltext; der Wirktext von Pulse of Life (208) sagt „including ones KO'd“. | Konzept 03, „Heiler“ im Limit Break |
 | C279 | Konzept 03, „Bewegungsaktionen: Landepunkt, Bewegungstyp, Zielwahl“, und TODO „Fernangriff nach einem Sprung: Unmend, Sprung nach vorn ohne Nahkampf, Hell's Ingress“ (Stand 9fa50ceef): „Unmend ist ohne Grund nicht markiert“ | Widerrufen in A1195: Upstream 94f91a16e (31.05.2026) nahm den Typ im selben Commit heraus, der die Eröffnung mit Unmend vor dem Pull einführte; ohne den Typ fällt sie auch aus der Nahkampfreichweite. | Konzept 03, „Bewegungsaktionen: Landepunkt, Bewegungstyp, Zielwahl“ |
+| C280 | Konzept 10, „Umfang der Sperre“ und „Die Gegenrichtung: der Weißmagier hält Sanctus zurück“ (Stand 8215d962d): die Sperre gelte, „solange die Barriere im Gruppenpull auf dem Dunkelritter steht“, und „Ein Boss zählt nicht zu den Gegnern der Regel“ | Widerrufen in A1196: Gesperrt wird bei einer Barriere auf jedem Mitglied, Abtausch, Oblation auf sich und Dark Mind nur bei der eigenen; die Sanctus-Sperre zählt Gegner im Wirkradius, ein Boss zählt dort mit |

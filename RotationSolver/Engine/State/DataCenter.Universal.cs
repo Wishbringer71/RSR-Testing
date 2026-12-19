@@ -380,6 +380,21 @@ internal static partial class DataCenter
 
 	private static byte? _raiseLevel;
 
+	/// <summary>
+	/// Whether the tank's interrupt takes this cast: it lies within the interrupt's limits
+	/// (<see cref="ObjectHelper.CanInterrupt"/>, which includes "Interrupt enemy casts"), and Interject is learned at the
+	/// player's level and off cooldown. Every other threatening cast is Low Blow's (concept 08, "Entscheidung").
+	/// </summary>
+	internal static bool InterjectTakes(IBattleChara enemy)
+		=> enemy.CanInterrupt()
+			&& (ECommons.GameHelpers.Player.Object?.Level ?? 0) >= InterjectLevel
+			&& !ActionID.InterjectPvE.IsCoolingDown();
+
+	/// <inheritdoc cref="RaiseLevel"/>
+	private static byte InterjectLevel => _interjectLevel ??= LevelOf(ActionID.InterjectPvE);
+
+	private static byte? _interjectLevel;
+
 	private static byte? _verraiseLevel;
 
 	// The level an action is learned at, from the action sheet (Raise 12, Verraise 64 today). The healers' raises all

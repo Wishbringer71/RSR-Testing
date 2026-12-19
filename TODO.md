@@ -514,6 +514,15 @@ Buff nur, wo das keinen Einsatz kostet“.
 
 ## Offene Arbeit
 
+### Release-Text seit 7.5.8.25+wsh1 nicht fortgeschrieben · N
+
+`docs/fork-changes-since-last-release.md` nennt nur die Änderungen aus Schritt 3 zu Konzept 08 und 10; die
+Verhaltensänderungen der übrigen Gruppen von Schritt 3 (A1186 bis A1195) und der Arbeit davor fehlen. Im Kampf ändert
+das nichts, aber das nächste Release beschriebe sein Verhalten unvollständig.
+Ort: `docs/fork-changes-since-last-release.md`.
+Nächster Schritt: je Commit seit 31edb33e4 die Wirkung im Kampf erheben und eintragen; vor dem nächsten Release.
+Konzept 20, „Aktualität der Dokumente“.
+
 ### Living Dead: Vorbedingung 1b (Heilkapazität für Walking Dead) ohne Messung · N
 
 Mit `WithholdHealingForLivingDead` an hält RSR die Heilung des Dunkelritters unter Living Dead zurück; kann die Gruppe
@@ -594,17 +603,16 @@ Excavator den garantierten Treffer auf mehrere legen), dann Konzept 17, dann Cod
 ### The Blackest Night im Pull: Sperre für jede Minderung, offene Lagen · N
 
 Konzept 10 nennt als Umfang seiner Vorgabe („steht die Barriere, keine Schadensminderung“, Gruppenpull) jede eigene
-Minderung ohne Überlebensgrund; gebaut sind nach dem Konzept nur Reflexion und Abtausch. Im Kampf: Fällt nach der
-Barriere Dark Mind, Oblation oder Dark Missionary, braucht sie mehr Strom zum Bruch und läuft eher aus – 3000 MP ohne
-Dark Arts. Nächste Schritte, in dieser Folge: (1) in Schritt 3 am Code messen, was bei stehender Barriere fällt, und die
-Sperre auf Oblation auf sich, Dark Mind und Dark Missionary ausdehnen; (2) die Regel für die Minderungen anderer Jobs
-auf dem Träger im Loop prüfen (Stufen „alle“ und „Rolle“); (3) die Spurzeilen „broke (Dark Arts)“ gegen ausgelaufene
-Barrieren in seinen Uploads auswerten – sie beantworten die tragende Annahme der Messung (Pullende, Ende einer
-Betäubung), die Dauer seiner Pulls und ob die Voreinstellung besser abschneidet als `WheneverDefensesOpen`; (4) offene
-Lagen im Loop: die Barriere auf die Auto-Angriffe eines Bosses, die Barriere im Countdown als zweiter Tank oder gegen
-schwache Auto-Angriffe, die Barriere bei einem gemessenen Tankbuster außerhalb des billigsten Bündels (sie kostet beim
-Bruch keine MP), die Barriere unter einer großen Minderung, wenn der gemessene Strom sie trotzdem bräche (berührt seine
-Vorgabe „allein“ – nur als Vorlage). Konzept 10.
+Minderung ohne Überlebensgrund; gebaut ist sie für die eigenen Minderungen des Dunkelritters. Im Kampf: Mindert ein
+anderer Job den Träger, braucht die Barriere mehr Strom zum Bruch und läuft eher aus – 3000 MP ohne Dark Arts. Nächste
+Schritte, in dieser Folge: (1) die Regel für die Minderungen anderer Jobs auf dem Träger im Loop prüfen (Stufen „alle“
+und „Rolle“); (2) die Spurzeilen „broke (Dark Arts)“ gegen ausgelaufene Barrieren in seinen Uploads auswerten – sie
+beantworten die tragende Annahme der Messung (Pullende, Ende einer Betäubung), die Dauer seiner Pulls und ob die
+Voreinstellung besser abschneidet als `WheneverDefensesOpen`; (3) offene Lagen im Loop: die Barriere auf die
+Auto-Angriffe eines Bosses, die Barriere im Countdown als zweiter Tank oder gegen schwache Auto-Angriffe, die Barriere
+bei einem gemessenen Tankbuster außerhalb des billigsten Bündels (sie kostet beim Bruch keine MP), die Barriere unter
+einer großen Minderung, wenn der gemessene Strom sie trotzdem bräche (berührt seine Vorgabe „allein“ – nur als Vorlage).
+Konzept 10.
 
 ### Bewegung in die Seite: Höchstweg, Kampf ohne BossMod-Modul, Fehlschläge ohne Bezug zum Schritt · N
 
@@ -1181,14 +1189,6 @@ Konzept 08, „Aufbau von H1 mit Lernen“.
 Die Einzel- und Flächenschwelle sinken mit einem laufenden HoT linear über feste 15 s, gleich ob er 15, 18, 21 oder 24 s
 läuft; ein langer HoT zählt anders, als er wirkt. Ort: `StateUpdater.GetHealingOfTimeRatio`. Nächster Schritt: Laufzeit
 aus dem Wirktext lesen; Code in Schritt 3. Konzept 07, „Ein laufender HoT senkt die Heilschwellen“.
-
-### Stolperfalle und Tiefschlag: unterbrechbares Wirken außerhalb der Grenzen der Unterbrechung · N
-
-Ein unterbrechbares Wirken unter 2 s, als Kegel, Ring oder kleine Fläche, oder jedes bei ausgeschalteter „Interrupt
-enemy casts", stoppen Nahkämpfer und Tank nicht, obwohl Stolperfalle oder Tiefschlag bereit ist.
-Ort: `StopEnemyCastByStun`, `ModifyLowBlowPvE`.
-Nächster Schritt: jedes stoppenswerte Wirken nehmen, das die Unterbrechung nicht nimmt; Code in Schritt 3.
-Konzept 08, „Entscheidung“.
 
 ### Stopp schädlicher Wirkungen: Wahrscheinlichkeit des Schadens nicht gemessen · N
 

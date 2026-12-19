@@ -833,10 +833,14 @@ kleinen Treffer.
 
 #### Zwei Ladungen: Schimmerschild wartet trotzdem
 
-**Schimmerschild wartet auf den großen Treffer, auch mit zwei Ladungen.** So sagt es der Text der Option, und er bindet:
-„Stops a mitigation that fires from a BossMod prediction from being spent on a small area cast when a bigger one is
-coming right behind it … Radiant Aegis, Tactician, Troubadour or Shield Samba wait for the second instead of being
-eaten by the first." Zwei Ladungen hat er ab Stufe 88 („Enhanced Radiant Aegis [480]: Maximum Charges: 2", Angabe des
+**Schimmerschild wartet auf den großen Treffer, auch mit zwei Ladungen.** Die Option „Hold a predicted mitigation while
+a small cast is running“ sagt: Eine Minderung aus einer Vorhersage von BossModReborn wartet, solange ein kleiner
+gemessener Flächencast läuft, damit sie den schwereren dahinter deckt („a mitigation from a BossMod prediction waits
+while a small measured area cast“). Der Text nimmt keine Aktion aus und bindet. Frei gibt die Rückhaltung eine Aktion
+nur, wenn ihre Reserve das Ausgeben übersteht, und das rechnet sie nur für Aktionen, die der Aufrufer übergibt.
+Schimmerschild wird nicht übergeben und wartet deshalb auch mit zwei Ladungen: Nach dem großen Treffer bleibt so eine
+Ladung für die nächste Gefahr, statt dass beide auf zwei Treffer kurz hintereinander gehen und bei echter Gefahr keine
+mehr steht. Zwei Ladungen hat er ab Stufe 88 („Enhanced Radiant Aegis [480]: Maximum Charges: 2", Angabe des
 Auftraggebers, am Merkmal bestätigt); Troubadour, Tactician und Shield Samba haben eine.
 
 **Die Rechnung, ob das Ausgeben die Reserve nimmt, gibt es (C77), sie entscheidet aber nur für Aktionen, die der Aufrufer
@@ -1385,7 +1389,7 @@ die nach Frage 1 Heilung brauchen; wer voll ist, zählt nichts.
 Gruppen-HoT damit, ja. Was an seine Stelle tritt, rechnet das Modell für eine ganze Gruppe mit einem Heiler allein
 (Resega ab *k* Mitgliedern, die nach Frage 1 Heilung brauchen und noch kein Resega tragen, sonst Regen auf das
 niedrigste, Cure II, wenn alle eins tragen oder eins bei 30 % steht); „ab 3" liegt nahe am Verhalten ohne H1, das die
-Gruppenheilung ab drei Mitgliedern unter der Einzelschwelle nimmt (`StateUpdater`, `singleSpellCount > 2`):
+Gruppenheilung ab drei Mitgliedern unter der Einzelschwelle nimmt (`StateUpdater`, `areaSpellCount > 2`):
 
 | Lage | ab 2 | ab 3 | ab 5 (sein Vorschlag) |
 |---|---|---|---|
@@ -1671,11 +1675,12 @@ wenn es eine Fläche auf die Gruppe ist, oder – solange der Gegner kämpft –
 führt (jedes, nicht nur, was ein Nahkämpfer mit Stolperfalle stoppt), ein Wirken auf ein einzelnes Ziel, das ein Schlaf
 schon einmal abgebrochen hat, oder ein Wirken, von dem RSR gesehen hat, dass es einem Mitglied einen schädlichen Status
 legt oder einen Gegner stärkt oder heilt; jeweils solange es lang genug läuft. Nahkämpfer stoppen mit Stolperfalle, was
-davon nicht unterbrechbar ist (A996); das unterbrechbare bleibt ihrer Unterbrechung. Tanks stoppen mit Tiefschlag jedes
-nicht unterbrechbare Wirken eines kämpfenden Nicht-Bosses. Zuerst mit dem eigenen Stopper des Jobs: beim Weißmagier
-Sanctus bzw. Sanctga, der jeden nicht immunen Gegner im Umkreis betäubt. Wo der nicht reicht, mit Schlummer bzw. Schlaf.
-Was die Versuche zeigen, speichert RSR über die Sitzung hinaus und richtet jede weitere Entscheidung danach. Option
-„Stop an enemy's cast with the job's stun or a sleep (experimental)", ab Werk an. Jeder Versuch steht in
+davon ihre Unterbrechung nicht nimmt (A996): ein nicht unterbrechbares Wirken, ein unterbrechbares außerhalb ihrer
+Grenzen oder jedes bei ausgeschalteter „Interrupt enemy casts“. Tanks stoppen mit Tiefschlag jedes Wirken eines
+Nicht-Bosses, das jemanden bedroht und das Zwischenruf nicht nimmt. Zuerst mit dem eigenen Stopper des Jobs: beim
+Weißmagier Sanctus bzw. Sanctga, der jeden nicht immunen Gegner im Umkreis betäubt. Wo der nicht reicht, mit Schlummer
+bzw. Schlaf. Was die Versuche zeigen, speichert RSR über die Sitzung hinaus und richtet jede weitere Entscheidung
+danach. Option „Stop an enemy's cast with the job's stun or a sleep (experimental)", ab Werk an. Jeder Versuch steht in
 `DefenseTrace.log`.
 
 **Im Kampf:** Ein Angriff eines Gegners, der kein Boss ist, bricht ab, bevor er landet. Der Weißmagier wirkt dafür
@@ -1816,24 +1821,29 @@ solange die Zugsperre gilt („Mechanik“, Punkt „Ziehen“).
 Unterbrechung und vor jedem Angriff (`CustomRotation.Ability`, `StopEnemyCastByStun`), unter derselben Option. An
 derselben Stelle steht der Tiefschlag des Tanks; unter den letzten Fähigkeiten, nach den Angriffen, kämen beide nur in
 einem Webfenster, das kein Angriff nimmt. Ziel ist das Wirken eines Nicht-Bosses, das stoppenswert ist
-(`IsCastWorthStopping`, „Erkennung") und das das Spiel nicht als unterbrechbar führt – das unterbrechbare bleibt der
-Unterbrechung und ihrer Einstellung „Interrupt enemy casts". Dazu: Der Gegner lässt sich noch betäuben
-(`StunWatch.CanStillBeStunned`), vom Wirken ist mehr übrig als die Laufzeit bis zur Wirkung und der gelernte Rest beim
-Eintreffen, der Gegner steht in Reichweite der Stolperfalle (unter mehreren das Wirken, das zuerst endet, unter denen,
-die sie erreicht, damit ein ferner Wirker den nahen nicht verdeckt, A1001), und es ist Zeit zum Weben
-(`EnoughWeaveTime`, die Torbedingung, mit der Schnitter und Viper Stolperfalle auch in der Unterbrechung wirken); nie
-unter Mudra. Der Tank bleibt beim Tiefschlag, der jedes nicht unterbrechbare Wirken eines kämpfenden Nicht-Bosses
-betäubt (`ModifyLowBlowPvE`).
+(`IsCastWorthStopping`, „Erkennung") und das die Unterbrechung nicht nimmt: Es ist nicht unterbrechbar, oder es liegt
+außerhalb ihrer Grenzen (`ObjectHelper.CanInterrupt`: mindestens 2 s, kein Kegel, kein Ring, keine Fläche unter 8 y,
+„Interrupt enemy casts" eingeschaltet). Dazu: Der Gegner lässt sich noch betäuben (`StunWatch.CanStillBeStunned`), vom
+Wirken ist mehr übrig als die Laufzeit bis zur Wirkung und der gelernte Rest beim Eintreffen, der Gegner steht in
+Reichweite der Stolperfalle (unter mehreren das Wirken, das zuerst endet, unter denen, die sie erreicht, damit ein
+ferner Wirker den nahen nicht verdeckt, A1001), und es ist Zeit zum Weben (`EnoughWeaveTime`, die Torbedingung, mit der
+Schnitter und Viper Stolperfalle auch in der Unterbrechung wirken); nie unter Mudra. Was innerhalb der Grenzen liegt,
+nimmt die Unterbrechung der Nahkämpfer selbst mit Stolperfalle.
 
-*Offen, mit Preis* (TODO,
-„Stolperfalle und Tiefschlag: unterbrechbares Wirken außerhalb der Grenzen der Unterbrechung“): Die Unterbrechung nimmt
-nur Wirken innerhalb ihrer Grenzen (`CanInterrupt`, „Erkennung“), und mit ausgeschalteter „Interrupt enemy casts"
-keines. Das unterbrechbare Wirken außerhalb davon stoppt beim Nahkämpfer und Tank keiner der beiden Wege, während Heiler
-und Magier es stoppen („Erkennung“): Ein Nicht-Boss wirkt einen unterbrechbaren Kegel auf die Gruppe, der Weißmagier
-stoppt ihn mit Sanctga, der Mönch mit bereiter Stolperfalle nicht. Konstruktion: Stolperfalle und Tiefschlag nehmen
-jedes stoppenswerte Wirken, das die Unterbrechung nicht nimmt; Grund wie bei Heilern und Magiern: Die Form ändert nichts
-daran, dass ein Abbruch hilft. Preis: 40 s Abklingzeit der Stolperfalle für ein Wirken, das sonst landete; ein Spieler,
-der „Interrupt enemy casts" ausschaltet, bekommt den Stopp über die Betäubung trotzdem, wie beim Heiler und Magier.
+Der Tank betäubt mit Tiefschlag (`ModifyLowBlowPvE`) jedes Wirken eines Nicht-Bosses, das jemanden bedroht
+(`ObjectHelper.CastThreatensParty`: er kämpft, oder seine Fläche erreicht die Gruppe), solange er selbst steht und
+Zwischenruf es nicht nimmt: Es ist nicht unterbrechbar, liegt außerhalb der Grenzen der Unterbrechung, oder Zwischenruf
+klingt ab oder ist auf dieser Stufe noch nicht gelernt (`DataCenter.InterjectTakes`). Die Stoppenswert-Prüfung der
+Nahkämpfer verlangt er nicht: Tiefschlag hat 25 s Abklingzeit und ist sonst nur Schaden, der Stopp eines bedrohlichen
+Wirkens ist sein Zweck.
+
+Grund für beide: Heiler und Magier stoppen ein unterbrechbares Wirken ohne die Grenzen der Unterbrechung („Erkennung“),
+und die Form ändert nichts daran, dass ein Abbruch hilft. Ohne diese Regel wirkt ein Nicht-Boss einen unterbrechbaren
+Kegel auf die Gruppe, der Weißmagier stoppt ihn mit Sanctga, der Mönch mit bereiter Stolperfalle nicht; beim Tank landet
+ein unterbrechbares Wirken unter 2 s trotz bereitem Tiefschlag. Preis: 40 s Abklingzeit der Stolperfalle für ein Wirken,
+das sonst landete, die einem späteren fehlen; ein Spieler, der „Interrupt enemy casts" ausschaltet, bekommt den Stopp
+über die Betäubung trotzdem, wie beim Heiler und Magier. Die Schalter dafür sind „Stop an enemy's cast with the job's
+stun or a sleep (experimental)" beim Nahkämpfer und das Abschalten des Tiefschlags beim Tank.
 
 ### Das Ziel des Schlafs
 
@@ -1934,13 +1944,14 @@ Wirkung einmal gesehen hat und die Zeit reicht. Messweg: die Zeile „learned: �
   Symbol): Die Mechanik führt unsichtbare Status ohne Symbol, auch mit Kategorie 1 – in Pilgers Pfad legte der
   Dornenschweif eines Gegners #3913 (Kategorie 1, kein Symbol, xivapi 03.12.2026) auf einen Gegner, was ihn sonst als
   „stärkt einen Gegner“ gelernt und jedes weitere Wirken gestoppt hätte (A1001).
-- *Rollen:* Für den Tank ändert sich nichts: Sein Tiefschlag nimmt schon jedes nicht unterbrechbare Wirken
-  („Entscheidung“, Nahkämpfer und Tank). Der Nahkämpfer stoppt mit Stolperfalle über die Unterbrechung unterbrechbares
-  Wirken (`ObjectHelper.CanInterrupt`) und dazu, was stoppenswert und nicht unterbrechbar ist („Entscheidung",
-  Nahkämpfer und Tank, A996); ohne das bliebe ihm dieselbe Lücke, breiter (auch Flächen). Preis: Die 40 s Abklingzeit
-  fehlen einem unterbrechbaren Wirken, das in dieser Zeit beginnt; Stolperfalle ist sein einziger Stopper. Der Schaden,
-  der sicher landet, wiegt schwerer als einer, der vielleicht kommt (seine Spielweise), wie beim Tiefschlag des Tanks.
-  Fernkämpfer haben keinen Stopper außer Haarscharfer Schuss (nur unterbrechbar): Stufe leer.
+- *Rollen:* Für den Tank ändert sich nichts: Sein Tiefschlag nimmt schon jedes bedrohliche Wirken, das Zwischenruf nicht
+  nimmt („Entscheidung“, Nahkämpfer und Tank). Der Nahkämpfer stoppt mit Stolperfalle über die Unterbrechung
+  unterbrechbares Wirken innerhalb ihrer Grenzen (`ObjectHelper.CanInterrupt`) und dazu, was stoppenswert ist und die
+  Unterbrechung nicht nimmt („Entscheidung", Nahkämpfer und Tank, A996); ohne das bliebe ihm dieselbe Lücke, breiter
+  (auch Flächen). Preis: Die 40 s Abklingzeit fehlen einem unterbrechbaren Wirken, das in dieser Zeit beginnt;
+  Stolperfalle ist sein einziger Stopper. Der Schaden, der sicher landet, wiegt schwerer als einer, der vielleicht kommt
+  (seine Spielweise), wie beim Tiefschlag des Tanks. Fernkämpfer haben keinen Stopper außer Haarscharfer Schuss (nur
+  unterbrechbar): Stufe leer.
 
 **Optionen.**
 - (0) Nullvariante: belassen. Jedes solche Wirken landet, in jedem Kampf.
@@ -2810,9 +2821,10 @@ Flächenpull; im Einzelzielkampf fällt Sanctus nicht (eigene Zielzahl der Aktio
 `RotationSolver.Engine`, `RotationSolver.Configuration` und den Basisklassen unter `RotationSolver.Rotations` additiv;
 keine Signatur bricht. Wer die zusätzlichen Prüfungen nicht aufruft, merkt nichts.
 
-**Upstream-Pflege.** In Upstreams Dateien stehen nur die Optionen und die Aussetzbedingung vor dem
-Sanctus-Block (`WHM_Reborn.cs`); die Regeln selbst liegen in Teildateien des Forks (`WHM_Reborn.HitResponse.cs`,
-`WhiteMageRotation.HitResponse.cs`, `CustomRotation_OtherInfo.Universal.cs`) und in `StunWatch` (gemessen 16.12.2026).
+**Upstream-Pflege.** In Upstreams Dateien stehen nur die Optionen und die Aussetzbedingung vor dem Sanctus-Block
+(`WHM_Reborn.cs`); die Regeln selbst liegen in Teildateien des Forks (`WHM_Reborn.Universal.cs` mit der Streckung der
+Betäubung, `WHM_Reborn.HitResponse.cs` mit der Rückhaltung unter Verlangsamung und für die Barriere,
+`WhiteMageRotation.HitResponse.cs`, `CustomRotation_OtherInfo.Universal.cs`) und in `StunWatch` (gemessen 19.12.2026).
 Kein Block wandert.
 
 ## Offene Punkte
