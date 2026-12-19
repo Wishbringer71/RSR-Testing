@@ -29,7 +29,7 @@ Schwächen, die jede Rotation gleich trifft, mit ihrem Stand.
 |---|---|---|---|
 | U1 | `GeneralGCD` ist Sammelbecken ohne Untergliederung | viele Zweige auf einer Ebene | behoben für BLU, PhantomDefault, PCT, SAM und SMN (A4a); MCH bewusst ausgelassen |
 | U2 | Proaktive Logik steht in drei Methoden | Heiler-Sustain | keine Schwäche: Die Bedingung liegt in genau einem Helfer je Job; dreifach steht nur die Position, und die ist je Dispatch-Slot eine eigene Prioritätsaussage („Was ausgeschlossen wurde und warum“, A1) |
-| U3 | Level-Ketten von Hand | 2 Schreibweisen, 1 realer Bug daraus | für die Form mit demselben `X` in einer Bedingung ohne `||` durch den Wächter A2′ geschlossen; ungeprüft bleiben tote Zweige in Bedingungen mit `||` und Ketten, deren Gate eine andere Aktion oder `Info.EnoughLevelAndQuest()` prüft (TODO „Level-Ketten: tote Zweige mit `||` und fremdem Gate ungeprüft“); die Ketten selbst bleiben (Konzept 03, „C1 · Level-Kette“) |
+| U3 | Level-Ketten von Hand | 2 Schreibweisen, 1 realer Bug daraus | für die Form mit demselben `X` in einer Bedingung ohne `||` durch den Wächter A2′ geschlossen; ungeprüft bleiben tote Zweige in Bedingungen mit `||` und Ketten, deren Gate eine andere Aktion prüft (TODO „Level-Ketten: tote Zweige mit `||` und fremdem Gate ungeprüft“); die Ketten selbst bleiben (Konzept 03, „C1 · Level-Kette“) |
 | U4 | Hook-Belegung ohne Regel | Dragoon und Viper ohne `CountDownAction` | geschlossen: beide tragen den Sprung zum Ziel am Pull (060b8fc82; Konzept 02, „Der Sprung zum Ziel am Ende des Countdowns“); die Slot-Lücken der Fernkämpfer und der Heilslot des Mönchs sind geschlossen (B4, B5); ohne eigenen Notfall sind Schnitter und Samurai, und das ist keine Lücke (Konzept 03, „Countdown und Notfallslot“) |
 | U5 | Gleiche Rolle, verschiedene Orte | AoE-Schwelle an drei Orten (Konzept 03, C3) | erledigt (A391): die Schwelle steht an der AoE-Aktion; keine Laufzeitfrage (A325); die Platzierung der Reflexion ist vereinheitlicht (B3) |
 | U6 | Kein Job kann sagen „ich bin fertig“ | jede Ebene muss `base.X` aufrufen; Vergessen oder Vertauschen (im Original neun Fälle, etwa `DefenseSingleGCD` → `base.DefenseAreaGCD`; Konzept 06, „3 · Was Fehlerbehebungen **in** Upstream-Code sind“) | Fehlerklasse durch den Wächter A3 in der CI geschlossen; die Kette selbst bleibt |
@@ -65,7 +65,7 @@ CustomRotation                     handgeschrieben, gemeinsam
 | `public partial class WhiteMageRotation` (Gauge, Job-Helfer) | `RotationSolver/Rotations/<Rolle>/<Job>/<Job>Rotation*.cs` (seit Upstream c170c9cd5 im Ordner des Jobs neben seinen Rotationen) | handgeschrieben, eingecheckt |
 | `public abstract partial class WhiteMageRotation : CustomRotation` (alle Aktionen, `AllBaseActions`, `AllTraits`) | `RotationSolver.SourceGenerators/Properties/Rotation.resx`, eine Klasse je Job | **generierter Text**, eingecheckt |
 | Emission zur Compile-Zeit | `StaticCodeGenerator.GenerateRotations` | – |
-| Erzeugung der resx | `RotationSolver.GameData/Program.cs` → `RotationGetter` | offline, **braucht `C:\FF14\game\sqpack`** |
+| Erzeugung der resx | `RotationSolver.GameData/Program.cs` → `RotationGetter` | offline, **braucht den Ordner `sqpack` des Spiels**: als erstes Argument, über `FFXIV_GAME_PATH` oder an einem der Installationsorte, die `Program.ResolveSqpackPath` absucht |
 
 > **Umgebaut wird handgeschriebener Code. Generierte Artefakte (`Rotation.resx` und
 > alles, was der Source-Generator daraus emittiert) werden nicht von Hand geändert —
@@ -80,9 +80,11 @@ CustomRotation                     handgeschrieben, gemeinsam
 Slot die Aktionen eines anderen Slots wirkt. Im Original standen neun solche Overrides, etwa `DefenseSingleGCD` →
 `base.DefenseAreaGCD` (Konzept 06, „3 · Was Fehlerbehebungen **in** Upstream-Code sind“). Die Prüfung verlangt, dass
 jede `override bool X(...)` im `base.`-Aufruf nur `X` nennt; Ausnahmen stehen in einer Allowlist mit Begründung, deren
-gewünschter Zustand leer ist. Dasselbe Skript meldet eine wirkungslose Guard-Schleife: `continue` in einer inneren
-Schleife statt in der äußeren, auch mit `foreach` und ohne Klammern – die Form des Fehlers in
-`ActionTargetInfo.GetCanTargets` (ebenda). Kein Laufzeitcode.
+gewünschter Zustand leer ist. Dasselbe Skript meldet eine wirkungslose Guard-Schleife: eine `for`-, `foreach`- oder
+`while`-Schleife, deren Rumpf nur `if (…) continue;` ist – mit oder ohne Klammern um den Rumpf und um das `continue` –,
+sodass `continue` nur die eigene innere Schleife weiterzählt statt die äußere zu überspringen; die Form des Fehlers in
+`ActionTargetInfo.GetCanTargets` (ebenda). Ein Selbsttest läuft vor jeder Prüfung und belegt je Prüfung beide Seiten:
+die Fehlerform schlägt an, die richtige bleibt still. Kein Laufzeitcode.
 
 ### A2′ · Wächter gegen widersprüchliche Level-Prädikate
 
@@ -94,10 +96,10 @@ Idiom ist die explizite Level-Klammer `(X.EnoughLevel && …) || !X.EnoughLevel`
 beide Terme vorkommen, aber in verschiedenen Ästen; ohne echten Ausdrucksparser wären
 das sämtlich Fehlalarme.
 
-Erfasst ist damit die Form mit demselben `X` in einer Bedingung ohne `||`. Nicht erfasst sind ein toter Zweig in einer
-Bedingung mit `||` und Ketten, deren Gate eine andere Aktion oder `Info.EnoughLevelAndQuest()` prüft; dort bleibt die
-Fehlerklasse ungeprüft, mit dem Preis, dass eine Aktion still nie fällt, wie Impact beim Rotmagier (TODO
-„Level-Ketten: tote Zweige mit `||` und fremdem Gate ungeprüft“).
+Erfasst ist damit die Form mit demselben `X` in einer Bedingung ohne `||`, das Gate als `X.EnoughLevel` oder
+`X.Info.EnoughLevelAndQuest()`. Nicht erfasst sind ein toter Zweig in einer Bedingung mit `||` und Ketten, deren Gate
+eine andere Aktion prüft; dort bleibt die Fehlerklasse ungeprüft, mit dem Preis, dass eine Aktion still nie fällt, wie
+Impact beim Rotmagier (TODO „Level-Ketten: tote Zweige mit `||` und fremdem Gate ungeprüft“).
 
 ### A4a · Zweige oberster Ebene zu benannten Stufen
 

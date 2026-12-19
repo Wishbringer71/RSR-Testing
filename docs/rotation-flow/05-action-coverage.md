@@ -26,7 +26,7 @@ andere Richtung:
 
 | Regel | Warum | Ohne sie |
 |---|---|---|
-| Verwendung nur in den Rotationen der Jobordner zählen (`layout.shipped_rotation_files`, fremde dazu) | Außerhalb stehen **Deklaration** (Source Generator) und Einstellung der Aktion (`Modify…PvE` in `{Job}Rotation.cs`), keine Verwendung | Jede Aktion mit eigener Einstellung gilt als benutzt, auch wenn keine Rotation sie ruft |
+| Verwendung nur in der mitgelieferten Rotation des Jobs zählen (`{Job}_Reborn` samt Teildateien aus `layout.shipped_rotation_files`; fremde Rotationen nicht, Konzept 14, „Grenzen, bewusst hingenommen“) | Außerhalb stehen **Deklaration** (Source Generator) und Einstellung der Aktion (`Modify…PvE` in `{Job}Rotation.cs`), keine Verwendung | Jede Aktion mit eigener Einstellung gilt als benutzt, auch wenn keine Rotation sie ruft |
 | Bewegungserkennung über den Wortstamm, nicht das Wort | Die Aktionstexte schreiben „Rush**es** to a target" | SAM Gyoten, PLD Intervene, DRG Elusive Jump fehlen |
 | Dispatch-Overrides auf **beiden** Ebenen suchen | Die handgeschriebenen Hälften `{Job}Rotation.cs` überschreiben teils selbst | SGE erscheint als Lücke, obwohl Icarus in `SageRotation` verdrahtet ist |
 
@@ -49,12 +49,15 @@ aufgelöste Ersetzung. Das gilt für beide Wege: Aktionen auf ein Ziel gehen üb
 Bodenpunkt (Zweig `TargetInfo.IsTargetArea`) über `UseActionLocation`, beide mit `AdjustedID` (Upstream c79f584a5,
 26.11.2026; A1076).
 
-Daraus folgt: **die Basisaktion ist der Griff, das Upgrade löst das Spiel
-auf.** `ArtOfWarPvE.CanUse()` feuert ab Stufe 82 Art of War II. Deshalb ist es
-richtig und nicht lückenhaft, dass `ArtOfWarIiPvE`, `HighFireIiPvE`,
-`HighBlizzardIiPvE`, `DosisIiPvE`/`DosisIiiPvE`, `PhlegmaIiPvE`/`PhlegmaIiiPvE`,
-`DyskrasiaIiPvE`, `JoltIiPvE`/`JoltIiiPvE`, `GyofuPvE` und
-`ShadowOfTheDestroyerPvE` nirgends vorkommen.
+Daraus folgt: **die Basisaktion ist der Griff, das Upgrade löst das Spiel auf.** `ArtOfWarPvE.CanUse()` feuert ab Stufe
+82 Art of War II. Deshalb braucht keine Rotation die Upgrades `ArtOfWarIiPvE`, `HighFireIiPvE`, `HighBlizzardIiPvE`,
+`DosisIiPvE`/`DosisIiiPvE`, `PhlegmaIiPvE`/`PhlegmaIiiPvE`, `DyskrasiaIiPvE`, `JoltIiPvE`/`JoltIiiPvE`, `GyofuPvE` und
+`ShadowOfTheDestroyerPvE`; dass die Matrix eines davon als ungenutzt führt, ist keine Lücke. Nennt eine Rotation ein
+Upgrade doch – der Schwarzmagier High Blizzard II und High Fire II hinter ihrer Stufenprüfung, der Weise seine
+Dosis-Kette, der Samurai Gyofu neben Hakaze in der Abfrage der letzten Waffenfertigkeit, dazu fremde Rotationen –, wirkt
+dieselbe Aktion, die der Griff auflöste: eine zweite Schreibweise, kein Fehler. Die Abfrage der letzten Aktion mit
+`isAdjust: true` vergleicht ebenfalls die aufgelösten Ids (`IActionHelper.IsLastGCD`), Gyofu daneben ist dort also
+überzählig, nicht nötig.
 
 **Die Fehlerklasse liegt woanders:** Nicht die *Aktion*, sondern die **Annahme über sie** veraltet mit
 dem Upgrade. Der Status heißt nach dem Upgrade anders (Thunder → High Thunder),

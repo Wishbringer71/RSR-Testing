@@ -4285,20 +4285,23 @@ Shukuchi (Ninja) und Cloud Skim (Beastmaster, alle fünf Fassungen) bewegen den 
   Position nach der Aktion (Quelle x/y der nächsten eigenen Zeile 21) gegen die Positionen der Kandidaten.
 
 **Nach einem Sprung zum Ziel kein Fernangriff** (`MeleeRangedAfterMove`, Upstream). Die Fernangriffe mit diesem Typ –
-Piercing Talon, Throwing Dagger, Lightning Shot, Writhing Snap, Enpi, Shield Lob, Tomahawk, Harpe; beim Dunkelritter
-ist Unmend nicht so markiert – bleiben einen Zug aus, wenn die letzte Aktion den Spieler zum Ziel
-oder nach vorn bewegt hat – dort ist er jetzt im Nahkampf, und die Entfernung von vorher wählte sonst den schwächeren
-Fernangriff. Welche Aktion das ist, sagt ihr Bewegungstyp (`IActionHelper.LastActionMovedForward`). Ein Rücksprung zählt nicht: Nach Elusive Jump ist Piercing Talon
-gerade die Folge, die der Sprung freischaltet. Drei Lagen trägt diese Begründung nicht: Unmend ist ohne Grund nicht
-markiert, obwohl der Dunkelritter mit Shadowstride ebenso zum Ziel springt (nach Shadowstride käme Unmend mit 150
-Potenz statt eines Nahkampf-GCD); ein Sprung nach vorn bringt nicht in den Nahkampf (Hell's Ingress trägt 15 Yalm, Harpe
-reicht 25); und Hell's Ingress schaltet Harpe ebenso frei wie Elusive Jump Piercing Talon („Next Harpe can be cast
-immediately“, xivapi, 17.12.2026). Was „einen Zug“ hier heißt – eine GCD-Wahl oder mehr –, ist nicht festgelegt.
+Piercing Talon, Throwing Dagger, Lightning Shot, Writhing Snap, Enpi, Shield Lob, Tomahawk, Harpe; beim Dunkelritter ist
+Unmend nicht so markiert (Upstream 94f91a16e, 31.05.2026, im selben Commit wie die Eröffnung mit Unmend 1 s vor dem
+Pull, die ohne den Typ auch aus der Nahkampfreichweite fällt) – bleiben einen Zug aus, wenn die letzte Aktion den
+Spieler zum Ziel oder nach vorn bewegt hat – dort ist er jetzt im Nahkampf, und die Entfernung von vorher wählte sonst
+den schwächeren Fernangriff. Welche Aktion das ist, sagt ihr Bewegungstyp (`IActionHelper.LastActionMovedForward`). Ein
+Rücksprung zählt nicht: Nach Elusive Jump ist Piercing Talon gerade die Folge, die der Sprung freischaltet. Drei Lagen
+trägt diese Begründung nicht: Unmend ist nicht markiert, obwohl der Dunkelritter mit Shadowstride ebenso zum Ziel
+springt (nach Shadowstride käme Unmend mit 150 Potenz statt eines Nahkampf-GCD); ein Sprung nach vorn bringt nicht in
+den Nahkampf (Hell's Ingress trägt 15 Yalm, Harpe reicht 25); und Hell's Ingress schaltet Harpe ebenso frei wie Elusive
+Jump Piercing Talon („Next Harpe can be cast immediately“, xivapi, 17.12.2026). Was „einen Zug“ hier heißt – eine
+GCD-Wahl oder mehr –, ist nicht festgelegt.
 *Offen, mit Preis* (TODO, „Fernangriff nach einem Sprung: Unmend, Sprung nach vorn ohne Nahkampf, Hell's Ingress“):
 Konstruktion – die Fernangriffe bleiben für die nächste GCD-Wahl aus, wenn die letzte Aktion den Spieler auf sein Ziel
 getragen hat; ein fester Sprung nach vorn zählt nur, wenn der Spieler danach in Nahkampfreichweite steht; ein Sprung,
-der den Fernangriff freischaltet, zählt nie; Unmend trägt den Typ. Preis bis dahin: Der Schnitter nach Hell's Ingress
-außerhalb des Nahkampfs lässt den sofortigen Harpe (300) aus.
+der den Fernangriff freischaltet, zählt nie; Unmend trägt den Typ, und die Mindestentfernung von 3 y gilt nicht im
+Countdown, damit die Eröffnung mit Unmend aus der Nahkampfreichweite bleibt. Preis bis dahin: Der Schnitter nach Hell's
+Ingress außerhalb des Nahkampfs lässt den sofortigen Harpe (300) aus.
 
 *Optionen, Abwägung im Kampf und Falsifikation (Fernangriff nach dem Sprung):*
 - (0) Nullvariante, die Regel entfällt: Nach einem Sprung zum Ziel wählt die Entfernung von vorher den Fernangriff, und
@@ -4308,7 +4311,9 @@ außerhalb des Nahkampfs lässt den sofortigen Harpe (300) aus.
   vorn ohne Nahkampf, Sperre des freigeschalteten Harpe.
 - (B) Konstruktion aus *Offen, mit Preis*: Sperre für die nächste GCD-Wahl nach einem Sprung, der ihn auf sein Ziel
   trug; ein fester Sprung nach vorn zählt nur mit Nahkampfreichweite danach; ein Sprung, der den Fernangriff
-  freischaltet, zählt nie; Unmend trägt den Typ. Sie behält die Stärke von A und beseitigt alle drei Schwächen.
+  freischaltet, zählt nie; Unmend trägt den Typ, die Mindestentfernung gilt nicht im Countdown. Sie behält die Stärke
+  von A und beseitigt alle drei Schwächen. Ob ein Fernangriff vor dem Pull aus der Nahkampfreichweite auch bei Krieger
+  und Revolverklinge richtig ist, die heute 3 y verlangen, ist unbelegt und Teil desselben TODO-Eintrags.
 - (C) Die Entfernung nach der Landung messen statt den Bewegungstyp zu lesen: trifft die Ursache, die veraltete
   Entfernung, unmittelbar. Schwäche: Wann der Client die Position nach dem Sprung führt, ist unbelegt; führt er sie zur
   nächsten GCD-Wahl schon, braucht es keine Sperre, führt er sie später, misst (C) die alte.

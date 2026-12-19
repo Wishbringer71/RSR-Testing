@@ -1008,11 +1008,12 @@ die übrigen offenen Stellen. Konzept 03, „Bewegungsaktionen: Landepunkt, Bewe
 
 ### Fernangriff nach einem Sprung: Unmend, Sprung nach vorn ohne Nahkampf, Hell's Ingress · N
 
-Unmend ist ohne Grund nicht gesperrt, ein Sprung nach vorn sperrt den Fernangriff auch außerhalb des Nahkampfs, und nach
-Hell's Ingress bleibt der freigeschaltete Harpe aus. Im Kampf: Dunkelritter mit Unmend statt Nahkampf-GCD, Schnitter
-ohne sofortigen Harpe (300). Nächster Schritt: im Mitschnitt messen, ob die Position nach dem Sprung zur nächsten
-GCD-Wahl steht (Option C), dann Code gegen Option (B) oder (C) des Konzepts. Konzept 03, „Bewegungsaktionen: Landepunkt,
-Bewegungstyp, Zielwahl“.
+Unmend trägt keine Mindestentfernung und keine Sperre nach dem Sprung (Upstream 94f91a16e, im selben Commit wie die
+Eröffnung mit Unmend vor dem Pull), ein Sprung nach vorn sperrt den Fernangriff auch außerhalb des Nahkampfs, und nach
+Hell's Ingress bleibt der freigeschaltete Harpe aus. Im Kampf: Dunkelritter mit Unmend statt Nahkampf-GCD, auch auf
+einen Gegner neben sich, Schnitter ohne sofortigen Harpe (300). Nächster Schritt: im Mitschnitt messen, ob die Position
+nach dem Sprung zur nächsten GCD-Wahl steht (Option C), dann Code gegen Option (B) oder (C) des Konzepts. Konzept 03,
+„Bewegungsaktionen: Landepunkt, Bewegungstyp, Zielwahl“.
 
 ### Kampf vor dem Laden: Trankregel, fremde Rotationen mit direktem Vergleich · N
 
@@ -2089,8 +2090,8 @@ nebeneinander braucht: neuer interner Name mit Übernahme des Ordners, angezeigt
 ### Level-Ketten: tote Zweige mit `||` und fremdem Gate ungeprüft · N
 *Kosten:* Ein Zweig, der nie wahr werden kann, wirkt seine Aktion still nie, wie Impact beim Rotmagier; der Wächter A2′
 erfasst nur dieselbe Aktion in einer Bedingung ohne `||`. *Auflösung:* ein Prüfmittel, das Bedingungen mit `||` und
-Ketten mit fremdem Gate oder `Info.EnoughLevelAndQuest()` auf tote Zweige liest, mit Selbsttest. *Konzept:* 04, „A2′ ·
-Wächter gegen widersprüchliche Level-Prädikate“.
+Ketten mit fremdem Gate auf tote Zweige liest, mit Selbsttest. *Konzept:* 04, „A2′ · Wächter gegen widersprüchliche
+Level-Prädikate“.
 
 ### Tanks: Zeitregel der großen Minderungen mit 30 und 60 s ohne Herleitung · N
 

@@ -22,7 +22,7 @@ flowchart TD
     E --> G[Job-Ressource]
     F --> G
     G --> H[AoE-Zweig]
-    H --> I[DoT-Kette]
+    H --> I[DoT-Kette<br/>Gelehrter: vor dem AoE-Zweig]
     I --> J[Filler-Level-Kette]
     J --> K[base.GeneralGCD]
 
@@ -36,9 +36,8 @@ flowchart TD
 1. **Raise-Kurzschluss ganz oben.** `SwiftRaisePending` ist je Datei privat und gleichlautend definiert, weil
    `SwiftLogic` eine Einstellung jeder Rotation ist; jeder Heiler prüft ihn zusätzlich in `HealSingleGCD` und
    `HealAreaGCD`. Der einzige Zweig, der die Methode verlässt, bevor irgendeine Rotationsentscheidung fällt.
-2. **Reihenfolge AoE → DoT → Filler.** Ohne Ausnahme.
-3. **Filler ist immer eine Level-Kette** (Glare/Malefic/Dosis/Broil).
-4. **`CanHealSingleSpell`/`CanHealAreaSpell`** lesen dieselbe Methode, `base && GcdHealsAllowed(GCDHeal)`: Mit
+2. **Filler ist immer eine Level-Kette** (Glare/Malefic/Dosis/Broil).
+3. **`CanHealSingleSpell`/`CanHealAreaSpell`** lesen dieselbe Methode, `base && GcdHealsAllowed(GCDHeal)`: Mit
    „Use GCDs to heal" aus gehen GCD-Heilungen, wenn kein anderer Heiler lebt oder ein Mitglied in der kritischen Klasse
    steht – die universelle Schicht, der jede strategische Rückhaltung weicht (Konzept 18, „Sachstand“,
    „Use GCDs to heal" weicht der Gefahr; A360). Paladin, Rotmagier und Beschwörer lesen sie ebenso, keiner trägt eine
@@ -48,7 +47,8 @@ flowchart TD
 
 | | WHM | AST | SGE | SCH |
 |---|---|---|---|---|
-| Kurzschlüsse | 1 (Raise mit Swiftcast) | 1 | 1 | 1 |
+| Kurzschlüsse | 1 (Raise mit Swiftcast) | 1 | 1 | 2 (dazu MP unter der Schwelle) |
+| Reihenfolge der Angriffe | AoE → DoT → Filler | AoE → DoT → Filler | AoE → DoT → Filler | DoT → Art of War → Filler |
 | Sustain-Zweig in `GeneralGCD` | Regen | Aspected Benefic | **keiner** | **keiner** |
 | Pflege auf dem Tank im Pull (`TryPullUpkeepOnTank`) | Regen | Aspected Benefic | Eukr. Diagnosis | **keine** (verworfen) |
 | Untergrenze der Pflege (nur darüber) | `RegenHeal` 0.3 | `AspectedBeneficHeal` 0.4 | keine | – |
@@ -58,8 +58,16 @@ flowchart TD
 | Pet-Verwaltung | nein | nein | nein | **ja** (Eos) |
 
 Zu den Zeilen:
-- *Kurzschluss:* Jeder Heiler hat nur den einen, Raise mit Swiftcast; über das Hartwirken entscheidet allein der
-  zentrale Pfad (Konzept 11, „`HardCastRaiseType`“).
+- *Kurzschluss:* Jeder Heiler hat den einen, Raise mit Swiftcast; über das Hartwirken entscheidet allein der zentrale
+  Pfad (Konzept 11, „`HardCastRaiseType`“). Der Gelehrte hat einen zweiten: Unter seiner MP-Schwelle („Minimum MP before
+  prioritizing emergency healing and rezzing“, ab Werk 2000) greift er nicht mehr an, und der GCD geht an die Heilung
+  und Wiederbelebung der Basis. Im Kampf: Bei einem Beinahe-Wipe wirkt er keinen Broil, der das MP für die nächste
+  Wiederbelebung kostete.
+- *Reihenfolge der Angriffe:* Weißmagier, Astrologe und Weiser prüfen erst den Flächenangriff, dann den DoT, dann den
+  Filler. Der Gelehrte prüft je Stufe erst den DoT, und zwar nur, solange weniger Gegner nahe stehen, als Art of War
+  braucht, um ihn aufzuwiegen (`GetAoWBreakevenTargets`, verschoben um „Number of fewer mobs required to favor AoW spam
+  over Bio“); dann Art of War, dann den Filler. Im Kampf: Gegen ein Rudel unter dieser Zahl liegt Biolysis auf dem
+  Ziel, bevor Art of War fällt; ab ihr fällt nur Art of War.
 - *Sustain-Zweig:* Der Weise hat keinen eigenen; seine Barriere im Pull läuft über die gemeinsame Regel
   `TryPullUpkeepOnTank` und wird nach seiner Vorgabe bei Ablauf und bei Verbrauch erneuert („Pflege auf dem Tank im
   Pull“). Der Gelehrte hat weder Zweig noch Pflege im Pull; die Gründe und der verworfene Vorab-HoT über die Fee stehen
@@ -405,9 +413,14 @@ mit „AoE usage“ auf Off oder wenn die Gegnerzahl einer Aktion über ihrer Lo
 (`DataCenter.ProvokeCandidates`, Konzept 03, „Unterbrechen, Betäuben, Provozieren: welcher Gegner“), während
 Herausforderung (Provoke) in diesem GCD nicht bereit wird, nimmt der Tank ihn mit seinem Fernangriff: Shield Lob
 (Paladin), Tomahawk (Krieger), Unmend (Dunkelritter), Lightning Shot (Revolverklinge). Ein Gegner, den RSR einem Co-Tank
-abnehmen soll (`TakesEnemyFromCoTank`), bleibt Herausforderung vorbehalten. Wie jeder Fernangriff nimmt er nur Ziele ab
-3 y (`MeleeRangedAttack`); ein Gegner neben dem Tank bleibt seinen Nahkampf-GCDs. Die Bedingung sitzt einmal für die
-Rolle (`CustomRotation.TankRangedPickUp`); jeder Tank nennt nur seinen Fernangriff (`ProvokeGCD`).
+abnehmen soll (`TakesEnemyFromCoTank`), bleibt Herausforderung vorbehalten. Shield Lob, Tomahawk und Lightning Shot
+nehmen nur Ziele ab 3 y (`MeleeRangedAttack`); ein Gegner neben diesen Tanks bleibt ihren Nahkampf-GCDs. Unmend trägt
+den Typ nicht: Upstream nahm ihn am 31.05.2026 heraus (94f91a16e, laut Commit-Nachricht Anpassungen für Tests an der
+Puppe), im selben Commit wie die Eröffnung mit Unmend 1 s vor dem Pull; ohne den Typ fällt sie auch aus der
+Nahkampfreichweite, etwa an der Puppe. Im Kampf nimmt der Dunkelritter deshalb auch einen Gegner neben sich mit Unmend
+(150 Potenz, erhöhte Feindschaft) statt mit dem fälligen GCD; offen im TODO, „Fernangriff nach einem Sprung: Unmend,
+Sprung nach vorn ohne Nahkampf, Hell's Ingress“. Die Bedingung sitzt einmal für die Rolle
+(`CustomRotation.TankRangedPickUp`); jeder Tank nennt nur seinen Fernangriff (`ProvokeGCD`).
 *Spieldaten (xivapi v2, 09.12.2026, wörtlich gelesen):* alle vier Waffenfertigkeit oder Zauber mit 20 y Reichweite und
 `PreservesCombo` (die Kombo bricht nicht); Tomahawk:
 „Delivers a ranged attack with a potency of 150. Additional Effect: Increased enmity“.
@@ -470,7 +483,7 @@ flowchart TD
 ### Identisch in allen sechs
 
 1. **Feint-Sustain** über `ShouldSustainMitigationDebuff(StatusID.Feint)` in `DefenseAreaAbility` **und**
-   `DefenseSingleAbility` bei jedem der sechs; beim Ninja in der versiegelten `NinjaRotation`.
+   `DefenseSingleAbility` bei jedem der sechs; beim Ninja in `NinjaRotation`, `DefenseAreaAbility` dort versiegelt.
 2. **`HealSingleAbility`** (Second Wind/Bloodbath) bei allen sechs; beim Mönch trägt `HealAreaAbility` dazu Earth's Reply (Flächenheilung, Potenz 300, nur unter Earth's
    Rumination) und Mantra (+10 % empfangene Heilung für 15 s, heilt selbst nicht; xivapi 36944 und 65, 17.12.2026).
 
@@ -1027,7 +1040,7 @@ Ablauforganisation, nicht Job-Komplexität.
 
 | Gruppe | gemeinsame Makrostruktur | echte Abweichungen | unbegründete Abweichungen |
 |---|---|---|---|
-| Heiler | Kurzschluss → Sustain → Ressource → AoE → DoT → Filler | Eukrasia, Pet, Karten; Gelehrter ohne Pflege im Pull („Pflege auf dem Tank im Pull“) | – |
+| Heiler | Kurzschluss → Sustain → Ressource → AoE → DoT → Filler (Gelehrter: DoT vor AoE, „Ähnlich, aber abweichend“) | Eukrasia, Pet, Karten; Gelehrter ohne Pflege im Pull („Pflege auf dem Tank im Pull“) | – |
 | Tanks | Ressource → AoE/ST → Combo → Ranged-Fallback | – | Unverwundbarkeit an zwei Orten (Konzept 05, „Zwei Ebenen der Dispatch-Overrides“) |
 | Nahkämpfer | Burst → Combo → AoE → Ranged-Fallback | Mudra, Formen, Positionals | – (DRG, MNK und VPR haben den Sprung zum Ziel im Countdown, 060b8fc82, „Der Sprung zum Ziel am Ende des Countdowns“) |
 | Phys. Ranged | DoT/Ressource → Burst → AoE/ST | Tänze (DNC) | – |

@@ -37868,6 +37868,69 @@ Fund getrennt.
   `predictions/2026-12-19.json`, `dash-refusal-names-landing-point` (an fünf Beispielzeilen geprüft: die alte Fassung
   „crosses“ fällt durch).
 
+### A1195 · Schritt 3: Code gegen Konzepte 02, 04, 05, 19, 20, 12 Funde geprüft (19.12.2026)
+
+Schritt 3 seines Auftrags vom 16.12.2026, am Stand 9fa50ceef: die Konzepte 02, 04, 05, 19 und 20 gegen den Code und die
+Prüfmittel; jeden der 12 Funde (02-1 bis 02-4, 04-5 bis 04-7, 05-8, 05-9, 19-10 bis 19-12) habe ich selbst am Code
+geprüft und eingeordnet. Konzept 20 brachte keinen Fund. Konzept vor Code, je Fund getrennt.
+- *K, 02-1 Reihenfolge der Angriffe:* Konzept 02 führte „AoE → DoT → Filler, ohne Ausnahme“ als identisch bei allen vier
+  Heilern. Der Gelehrte prüft Bio II vor Art of War (`SCH_Reborn`, mit `GetAoWBreakevenTargets` und „Number of fewer
+  mobs required to favor AoW spam over Bio“); Weißmagier, Astrologe und Weiser folgen der Reihenfolge, am Code geprüft.
+  Der Punkt steht jetzt unter „Ähnlich, aber abweichend“, das Diagramm und die Übersichtstabelle nennen die Abweichung.
+  Im Kampf: Gegen ein Rudel setzt der Gelehrte zuerst seine DoTs, bis die Zahl der Gegner die Schwelle für Art of War
+  erreicht.
+- *K, 02-2 zweiter Kurzschluss des Gelehrten:* Neben dem Notfall bricht der Gelehrte den Schadenspfad auch unter der
+  MP-Schwelle „Minimum MP before prioritizing emergency healing and rezzing“ ab (ab Werk 2000); Konzept 02 nannte nur
+  einen Kurzschluss. Nachgetragen unter „Ähnlich, aber abweichend“.
+- *K, 02-3 Unmend ohne Mindestentfernung:* Konzept 02 sagte, jeder Fernangriff der Tanks nehme beim Abnehmen eines
+  Gegners vom Nicht-Tank nur Ziele ab 3 y. Unmend trägt `MeleeRangedAttack` nicht: Upstream 94f91a16e (31.05.2026,
+  Commit-Nachricht: Anpassungen für Tests an der Puppe) kommentierte die Zeile im selben Commit aus, der die Eröffnung
+  mit Unmend 1 s vor dem Pull einführte; ohne den Typ fällt sie auch aus der Nahkampfreichweite. Konzept 02 nennt das
+  jetzt mit der Wirkung (Dunkelritter nimmt auch einen Gegner neben sich mit Unmend). Konzept 03 und der TODO-Eintrag
+  „Fernangriff nach einem Sprung: Unmend, Sprung nach vorn ohne Nahkampf, Hell's Ingress“ sagten „ohne Grund nicht
+  markiert“ (C279); berichtigt, und Konstruktion (B) dort verlangt jetzt, dass die Mindestentfernung im Countdown nicht
+  gilt, sonst nähme „Unmend trägt den Typ“ die Eröffnung an der Puppe. Ob ein Fernangriff vor dem Pull aus der
+  Nahkampfreichweite auch bei Krieger und Revolverklinge richtig ist, steht als unbelegt im selben Eintrag. Spieltext
+  `docs/fork-changes-in-play.md` nachgezogen. Code unverändert: Die Entscheidung zwischen (B) und (C) wartet auf die
+  Messung im TODO.
+- *K, 02-4 Ninja:* Nicht `NinjaRotation` ist versiegelt, nur ihr `DefenseAreaAbility`; Konzept 02 berichtigt.
+- *K/P, 04-5 Guard-Schleife ohne Klammern:* Konzept 04 sagte, `check_base_calls.py` melde die wirkungslose
+  Guard-Schleife auch ohne Klammern; das Skript erkannte nur einen Schleifenrumpf in Klammern, und es hatte als einziges
+  Prüfskript der CI keinen Selbsttest. Konzept 04, „A3 · Base-Call-Prüfung in der CI“, nennt jetzt die Formen (Rumpf und
+  `continue` je mit oder ohne Klammern, `for`, `foreach`, `while`) und den Selbsttest; das Skript liest einen Rumpf ohne
+  Klammern als eine Anweisung und prüft vor jedem Lauf beide Seiten aller drei Prüfungen (falscher Basisaufruf,
+  Guard-Schleife, widersprüchliche Stufenprüfung). Regressionsfall: Mit der alten Schleifenerkennung fällt der neue
+  Selbsttest an `for (…) if (…) continue;` durch. Am Ausgangsstand und danach: 536 Overrides, 598 Basisaufrufe, 12860
+  Bedingungen, kein Befund (gezählt am 19.12.2026).
+- *K, 04-6 Stufenprüfung mit Quest:* Der Wächter A2′ erfasst `!X.Info.EnoughLevelAndQuest()` wie `!X.EnoughLevel`
+  (`_LEVEL_TERM`); Konzept 04 (A2′, U3) und der TODO-Eintrag „Level-Ketten: tote Zweige mit `||` und fremdem Gate
+  ungeprüft“ nannten diese Form ungeprüft. Berichtigt; ungeprüft bleiben `||` und ein fremdes Gate.
+- *K, 04-7 Spielpfad des Generators:* `RotationSolver.GameData` nimmt den Ordner `sqpack` als Argument, aus
+  `FFXIV_GAME_PATH` oder von Installationsorten (`Program.ResolveSqpackPath`), nicht fest `C:\FF14\game\sqpack`; Konzept
+  04 berichtigt. Geprüft: Der Kandidat unter `C:\Spiele` im Generator ist nicht sein Spielpfad (anderes Laufwerk und
+  andere Ordner in seiner Dalamud-Konfiguration).
+- *K, 05-8 Upgrades:* Konzept 05 sagte, die Upgrades kämen nirgends vor. Der Schwarzmagier nennt High Blizzard II und
+  High Fire II hinter ihrer Stufenprüfung, der Weise seine Dosis-Kette, der Samurai Gyofu neben Hakaze in
+  `IsLastGCD(true, …)`, fremde Rotationen weitere; ungenutzt sind Phlegma II/III und Jolt II/III. Berichtigt: Keine
+  Rotation braucht sie, wo eine sie nennt, wirkt dieselbe Aktion; mit `isAdjust: true` vergleicht `IsActionMatch` die
+  aufgelösten Ids, Gyofu dort ist überzählig.
+- *K, 05-9 Zählbasis der Matrix:* Konzept 05 sagte „fremde dazu“; `generate_action_matrix.py` liest nur die
+  mitgelieferte Rotation je Job (`ROTATION_FILES`, Teildateien eingeschlossen), wie Konzept 14, „Grenzen, bewusst
+  hingenommen“, sagt. Konzept 05 berichtigt.
+- *K, 19-10 Meikyo Shisui:* Der Regler reicht seit Upstream 8153eea2c (17.10.2026) bis 20 s, der Wirkdauer („Duration:
+  20s“, xivapi v2, Aktion 7499, 19.12.2026); Konzept 19 nannte 15 s. Berichtigt.
+- *K, 19-11 Devour:* gehört zum Blaumagier (`BLU_Reborn`), nicht zu den Phantomjobs; Konzept 19 berichtigt.
+- *K, 19-12 `IsInDeepDungeons`:* hat Leser (`DataCenter.AreaDamage`, `DeepDungeonStones`, `DeepDungeonCrowd`,
+  `DeepDungeonPomanders`); aus der Liste der Mitglieder ohne Leser in Konzept 19 entfernt. Die übrigen der Liste haben
+  weiter keinen Leser (Textsuche, 19.12.2026).
+- *Eigene Fehler:* Der erste Text zu 02-3 zitierte die Commit-Nachricht in Anführungszeichen; `check_doc_currency.py`
+  (D3) wies ihn ab, weil ein Zitat im Konzept im Code stehen muss. Jetzt sinngemäß. Die Aussage „Unmend ohne Grund nicht
+  markiert“ in Konzept 03 und im TODO stammt aus einer früheren Runde ohne `git log -S` über den alten Pfad (C279).
+- *Umfang:* 12 von 12 Funden eingeordnet: 11 K, 1 K/P (04-5 mit Prüfskript); keiner mit Codeänderung am Plugin.
+- *Prüfgrad:* statisch am Code und an der Versionsgeschichte, Prüfskripte (CI 78 Schritte, 0 Fehler), Regressionsfall
+  für `check_base_calls.py`; kein Compile nötig, weil kein Code unter `RotationSolver*/` geändert ist. Keine Vorhersage:
+  Keine Änderung wirkt im Spiel.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
@@ -38301,3 +38364,4 @@ geben den Stand vom 14.10.2026 wieder.
 | C276 | Konzept 09, „Die Regeln je Fähigkeit, mit Grund“ (Stand 2a2ffb5e2): „Die Größe misst die Flächentabelle; die Schranke liest sie, ohne die schon stehende Minderung abzuziehen, also bekommt ein großer Treffer weiter beide.“ | Widerrufen in A1138: Konzept 08, „Warum die Schranke so misst“, liest den Treffer unter der Minderung, die beim Einschlag noch steht; ob er das zweite Werkzeug bekommt, entscheidet, ob ihr Rest ein ungeschütztes Mitglied in Gefährdungsklasse 1 brächte. | `docs/rotation-flow/09-tank-selfprotection.md` |
 | C277 | Konzept 01, Blaumagier, „Gelernte Immunität“ (Stand 3c8cbf877): „Meldet das Spiel für einen gesetzten Zustand Widerstand (Effektarten 52, 55, „status no effect"), widersteht die Art ihm.“ | Widerrufen in A1186: Der Code liest nur 52 und 55; Effektart 20 zählt nicht, und ein zweiter Lernweg fehlte im Konzept. | Konzept 01, „Gelernte Immunität“ |
 | C278 | Konzept 03, Limit Break der Heiler (Stand 3c8cbf877): „im Spiel: „Raise at level 3"“ | Widerrufen in A1186: kein Spieltext; der Wirktext von Pulse of Life (208) sagt „including ones KO'd“. | Konzept 03, „Heiler“ im Limit Break |
+| C279 | Konzept 03, „Bewegungsaktionen: Landepunkt, Bewegungstyp, Zielwahl“, und TODO „Fernangriff nach einem Sprung: Unmend, Sprung nach vorn ohne Nahkampf, Hell's Ingress“ (Stand 9fa50ceef): „Unmend ist ohne Grund nicht markiert“ | Widerrufen in A1195: Upstream 94f91a16e (31.05.2026) nahm den Typ im selben Commit heraus, der die Eröffnung mit Unmend vor dem Pull einführte; ohne den Typ fällt sie auch aus der Nahkampfreichweite. | Konzept 03, „Bewegungsaktionen: Landepunkt, Bewegungstyp, Zielwahl“ |

@@ -665,8 +665,8 @@ the low 16 bits only, and a raidwide that hit a tank harder than that could be r
   another one 30 yalms away attacks a mage. `Interrupt delay range` and `Provoke delay range` work as
   before.
 - **The ranged attack takes an enemy off a non-tank.** While Provoke recovers, a tank uses Tomahawk, Shield Lob, Unmend
-  or Lightning Shot on an enemy that attacks a member who is no tank, from 3 y to 20 y. It costs one GCD of a combo
-  step, which the ranged attack keeps.
+  or Lightning Shot on an enemy that attacks a member who is no tank, from 3 y to 20 y (Unmend also closer). It costs
+  one GCD of a combo step, which the ranged attack keeps.
 - **No interrupt, stun or sleep on an enemy that is not fighting.** An enemy that has not been pulled -
   in the combat state, with a target, or casting at someone - and casts for itself is left alone:
   stopping it protects nobody and pulls it, which in a deep dungeon brings a second pack. This applies
