@@ -26,11 +26,10 @@ konzeptverbesserungen durchgehen, audit, codereview. dann wieder todo abarbeiten
 der Beastmaster-Vorrang, dann jeder übrige Punkt dieser Liste, dann die Konzepte auf Verbesserungen, ein Audit und ein
 Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge, jeder Schritt im vollständigen Loop.
 
-Laufende Aufträge und ihre Reihenfolge (16. und 19.12.2026). Seine Vorgaben: jede Aufgabe getrennt, keine
-zusammengelegt (16.12.2026: „vermische das nicht ungefragt“), und „bei reihenfolge der aufgaben: das was am sinnvollsten
-ist“ (19.12.2026). Folge nach der Wirkung im Kampf: seine Frage zum Stopp unter Status, unter denen nicht gehandelt
-werden soll (beantwortet; Defekte unter „BossModReborns „Stop everything!““ und „No-casting debuffs“); ohne Wirkung im
-Kampf zuletzt seine Frage zu Zitaten im Code und D3 und die Trennung von Regeln und Kommentierung.
+Aus den Aufträgen vom 16. und 19.12.2026 offen: „BossModReborns „Stop everything!“: RSR hält über die ganze Dauer des
+Status an“ und „No-casting debuffs: nur gelistete Status, Wirkung beim Ablauf, 3 s und Auto-Angriffe“ (Wirkung im
+Kampf, nach ihr eingereiht), zuletzt „Konzept 20, D3: „steht im Code“ lässt die Richtung der Prüfung offen“ (ohne
+Wirkung im Kampf).
 
 ## Defekte
 
@@ -591,22 +590,6 @@ Die Beschreibung von D3 („Jeder zitierte englische Text ab drei Wörtern steht
 Zitate im Code; D3 prüft aber Texte des Plugins, die ein Konzept wiedergibt (Option, Tooltip, Spurzeile), gegen die
 Literale des Codes ohne Kommentare, und berichtigt wird das Konzept. Ohne Wirkung im Kampf. Nächster Schritt: Wortlaut
 und Richtung der Berichtigung in Konzept 20, „Aktualität der Dokumente“, D3, festschreiben.
-
-### Regeln als Arbeitsanweisungen, Konkretisierung in einer Kommentierung
-
-Sein Auftrag vom 19.12.2026, mit „danach“: „regeln sind wie gesetzestexte und verordnungen: darin stehen ebenfalls keine
-zitate oder alte ereignisse. es sind arbeitsanweisungen. konkretisierungen erfolgen in kommentierungen zu gesetzen und
-verordnungen. im loop prüfen, ob die bisherigen vermischung überhaupt sinnvoll ist. oder ob es strukturierter und
-organisierter machbar ist.“ Einordnung: Vorgabe (Regeln enthalten nur Arbeitsanweisungen, keine Zitate und keine
-Ereignisse) und Prüfauftrag (Trennung von Regel und Kommentierung). Betroffen: `CLAUDE.md`, `.claude/rules/`,
-`.claude/skills/`; heute stehen dort Zitate von ihm, Daten, A-Nummern und Fallgeschichten neben den Anweisungen. Ohne
-Wirkung im Kampf; jede Zeile davon kostet Kontext in jeder Sitzung. Nächster Schritt: im vollen Loop mit Antithese
-Optionen erheben (Nullvariante; Regeln rein, Kommentierung als eigene Datei je Regeldatei, ungeladen; Kommentierung im
-Archiv), je Option Wirkung auf die Befolgung und auf die Prüfmittel (`check_rule_files.py`, `regel.sha256`, Hooks, die
-Regeltext zitieren); dann umsetzen. Ergebnis seiner Frage vom 16.12.2026 (A1202): Eine Entscheidung beim Arbeiten ändern
-nur die Einordnung (seine Vorgabe oder meine Ableitung), der Grund in einem Halbsatz und der Hinweis, dass dieselbe
-REGEL in seinen Einstellungen steht; Quelle, Fassung, Datum, Archivnummern, wörtliche Zitate und Fallgeschichten ändern
-keine.
 
 ### BossModReborns „Stop everything!“: RSR hält über die ganze Dauer des Status an · N
 

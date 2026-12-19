@@ -38691,6 +38691,52 @@ haben. warum d3 dagegen?“ Eingeordnet als Frage: beantwortet, Defekt ins TODO,
   Prüfung offen“).
 - *Prüfgrad:* statisch an Prüfskript, Regeldateien und Archiv.
 
+### A1210 · Regeln als Arbeitsanweisungen, Herkunft und Fälle in einer Kommentierung (19.12.2026)
+
+Sein Auftrag vom 19.12.2026, mit „danach“: „regeln sind wie gesetzestexte und verordnungen: darin stehen ebenfalls keine
+zitate oder alte ereignisse. es sind arbeitsanweisungen. konkretisierungen erfolgen in kommentierungen zu gesetzen und
+verordnungen. im loop prüfen, ob die bisherigen vermischung überhaupt sinnvoll ist. oder ob es strukturierter und
+organisierter machbar ist.“ Eingeordnet als Vorgabe (keine Zitate und Ereignisse in Regeln) und Prüfauftrag (ob die
+Mischung sinnvoll war). Dazu seine Angabe vom selben Tag „bei reihenfolge der aufgaben: das was am sinnvollsten ist“,
+als Präzisierung der Regel zu getrennten Aufgaben eingetragen.
+- *Bestand vorher:* In `CLAUDE.md`, den sechs Regeldateien und den drei Skills standen neben den Anweisungen seine
+  wörtlichen Zitate, Daten, Archivnummern, Herkünfte aus anderen Repositories und Fallgeschichten; die neue Prüfung
+  (unten) findet am Stand vor der Änderung 183 solche Stellen (je Zeile und Art einmal gezählt), danach keine.
+- *Ist die Mischung sinnvoll?* Nein. Sie leistete zweierlei: die Herkunft (seine Vorgabe oder meine Ableitung) am Ort
+  der Anwendung und einen Fall, der die Regel greifbar macht. Das Erste wählt eine Handlung (eine Vorgabe von ihm ändere
+  ich nur mit ihm) und bleibt als Einordnung in Klammern. Das Zweite wählt nur dort, wo die Regel ohne Beispiel falsch
+  angewandt würde, und bleibt dort als Beispiel ohne Datum und Nummer. Wortlaut, Datum, Archivnummer und Geschichte
+  wählen keine Handlung, kosten in jeder Sitzung Kontext und altern.
+- *Optionen:* O0 Nullvariante, Mischung behalten: verletzt seine Vorgabe. O1 Herkunft nur im Archiv: über
+  `archive.py` auffindbar, aber je Regel über viele Einträge verstreut, ohne Zuordnung zum Titel der Regel. O2 eine
+  Kommentierung `docs/method/03-regel-kommentar.md`, je Regel unter ihrem Titel in der Ordnung der Regeldatei: Herkunft
+  mit Wortlaut und Datum, Fälle, Auslegung und die Archiveinträge dazu; lädt nicht von selbst, gelesen vor jeder
+  Regeländerung und zur Bestimmung des Zwecks in einer Lage ohne Wortlaut (Zeile der Lesetabelle). O3 eine Kommentierung
+  je Regeldatei: sechs weitere Dateien, unter `.claude/rules/` würden sie mit dem Anlass laden. Gewählt: O2.
+- *Gegenthesen, geprüft:* (1) Ohne Wortlaut am Ort ändere ich eine seiner Vorgaben, ohne es zu merken. Entkräftet: Die
+  Einordnung bleibt in der Regel, und `regeldateien.md` verlangt vor jeder Regeländerung das Lesen der Kommentierung.
+  (2) Ein Zitat trägt Nuancen, die eine Umschreibung verliert. Hält teilweise: für die Anwendung genügt die Anweisung;
+  für die Auslegung ist die Kommentierung der Ort, und die Lesetabelle nennt diesen Anlass. Preis: Wer die Kommentierung
+  nicht liest, legt nach der Umschreibung aus. (3) Regel und Kommentierung laufen auseinander. Hält teilweise: kein
+  Skript prüft, dass jede Regel eine Kommentierung hat; `regeldateien.md` verlangt die Fortschreibung im selben Zug.
+- *Umsetzung:* `CLAUDE.md` neu gefasst, der Block der REGEL unverändert (Prüfsumme gleich), die Zeile zu ihrer Herkunft
+  in die Kommentierung; Überschriften unverändert, weil `stop_check.py` sie nennt. Regeldateien und Skills ebenso.
+  Gründe als Halbsatz in eigenen Worten statt seiner Zitate (etwa „Wer stirbt, verursacht keinen Schaden mehr“).
+  `regeldateien.md`: neue Regel zur Kommentierung und ihrer Fortschreibung, Form mit Einordnung, Durchsetzung.
+- *Durchsetzung:* `check_rule_files.py` meldet in `CLAUDE.md`, Regeldateien und Skills außerhalb von Codeblöcken und
+  Code-Spannen ein Datum, eine Archivnummer und ein Zitat direkt nach einer Einordnung; Selbsttest mit fünf
+  konstruierten Defekten und einem erlaubten Baum (Datum und Nummer im Block der REGEL und in Code-Spannen, Zitat eines
+  Beispiels ohne Einordnung, Versionsnummer). Nicht erkannt: ein Zitat ohne Einordnung, eine Fallgeschichte in eigenen
+  Worten, eine Herkunft aus einem anderen Repository; das steht in der Regel.
+- *Umfang:* Wörter in Regeln und Skills von 14148 auf 13099 (gezählt 19.12.2026 mit `wc -w`); die Kommentierung hat
+  2600 und lädt nicht. Tokens nicht gemessen: Die Größe trägt die Entscheidung nicht, seine Vorgabe trägt sie.
+- *Ideen:* Das LLM-Framework führt Entscheidungen als ADR getrennt von den Regeln; nur als Anregung gelesen, nicht als
+  Beleg.
+- *Prüfgrad:* Prüfskript (`check_rule_files.py` mit Selbsttest, am alten Stand 183 Befunde, am neuen keiner),
+  `check_doc_currency.py`, `check_concept_identifiers.py --strict`, `check_doc_references.py`,
+  `check_code_comments.py`; inhaltlich statisch gelesen. Keine Prüfrunde durch einen Hilfsagenten (die Regel greift nicht
+  ins Spielgeschehen ein).
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

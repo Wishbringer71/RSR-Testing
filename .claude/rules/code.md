@@ -29,7 +29,7 @@ Gelten in jeder Stufe. Eine Aussage, die eine davon verletzt, ist unbelegt.
 - Der Text einer Einstellung in der Oberfläche bindet (seine Vorgabe): Weicht der Code ab, wird der Code angepasst, nicht der Text, und nicht zur Wahl gestellt.
 
 **Möglichkeitssinn**
-- Zu jeder Stelle frage ich: Welche vorhandene Stärke trifft hier auf welche offene Frage? Grund: Ohne Defekt läuft der Loop nicht an, und die Abwägung (Stufe 3) wägt nur Optionen, die schon auf dem Tisch liegen; die ersten vier Fälle dieser Art brachte er ein, nicht der Loop (A97).
+- Zu jeder Stelle frage ich: Welche vorhandene Stärke trifft hier auf welche offene Frage? Grund: Ohne Defekt läuft der Loop nicht an, und die Abwägung (Stufe 3) wägt nur Optionen, die schon auf dem Tisch liegen.
 - Vorhandene Stärken: Gesundheitshistorie über vier Minuten, Effekt-Handler für jeden Treffer, Vorhersage fremder Casts.
 - Ein Baustein ist nicht Vorratsarbeit, nur weil ihn heute keine Regel liest; fragen, was er beantwortbar macht (`docs/method/01-loop-evaluation-methods.md`).
 
@@ -42,16 +42,16 @@ Gelten in jeder Stufe. Eine Aussage, die eine davon verletzt, ist unbelegt.
 
 **Keine festen Werte**
 - Dauern, Schwellen, Stufen, Abstände, GCD-Zahlen und Anteile leite ich aus dem Spiel ab: Aktionsdaten (`Level`, `EnoughLevel`, Wirkzeit, Abklingzeit, Ladungen), Statusrestzeiten, Wirktexte über den Generator, GCD-Länge, Vorlauf, Ausführungssperre, Gruppenzusammensetzung, Messungen im Kampf.
-- Eine Ausnahme erst nach einem Loop zu genau diesem Wert, mit Beleg im Archiv. Das gilt auch für eine Zahl, die eine seiner Regeln wiedergibt, für einen Messwert aus seinen Protokollen, der als Zahl im Code steht, und für jede bestehende Zahl, die ich anfasse (seine Präzisierung, 12.11.2026, in Retainer-Repricer: jede Größe einer Regel aus der aktuellen Lage).
+- Eine Ausnahme erst nach einem Loop zu genau diesem Wert, mit Beleg im Archiv. Das gilt auch für eine Zahl, die eine seiner Regeln wiedergibt, für einen Messwert aus seinen Protokollen, der als Zahl im Code steht, und für jede bestehende Zahl, die ich anfasse (seine Präzisierung: jede Größe einer Regel aus der aktuellen Lage).
 - `check_fixed_values.py` hält das in der CI fest.
-- Was das Spiel zur Laufzeit liefert, hat Vorrang (seine Vorgabe, 12.10.2026): Blätter des Clients (sprachunabhängig über die englische Fassung), Status, Abklingzeiten, Stufe. Vorrang ist Gewichtung, kein Ausschluss (seine Präzisierung): Erzeugte oder von außen abgerufene Werte bleiben als zweite Quelle – Rückfall, wo das Spiel nichts liefert, und Gegenprobe; bei Widerspruch wiegt das Spiel schwerer, weil es den laufenden Patch zeigt.
+- Was das Spiel zur Laufzeit liefert, hat Vorrang (seine Vorgabe): Blätter des Clients (sprachunabhängig über die englische Fassung), Status, Abklingzeiten, Stufe. Vorrang ist Gewichtung, kein Ausschluss (seine Präzisierung): Erzeugte oder von außen abgerufene Werte bleiben als zweite Quelle – Rückfall, wo das Spiel nichts liefert, und Gegenprobe; bei Widerspruch wiegt das Spiel schwerer, weil es den laufenden Patch zeigt.
 
 **Universell zuerst** gilt für Code und Konzepte gleich und steht deshalb in CLAUDE.md („Universell zuerst").
 
-**Struktur und Kosten** (sein Auftrag, 13.11.2026; Maßstab, Messung und Befehle: Konzept 24)
+**Struktur und Kosten** (sein Auftrag; Maßstab, Messung und Befehle: Konzept 24)
 - Eine Kostenfrage beantworte ich mit Messung, nicht mit Vermutung: die Kostenzeile je Schritt mit Übersetzungszeit
   (`UpdateCost`), ein Testprogramm gegen die gebaute Bibliothek, Analyzer und Klonsuche. Umgebaut wird nur, was je
-  Frame im Kampf läuft oder messbar trägt (A310). Grund: Leistungsarbeit abseits des heißen Pfads kostet Code und
+  Frame im Kampf läuft oder messbar trägt. Grund: Leistungsarbeit abseits des heißen Pfads kostet Code und
   bringt nichts.
 - Bevor ich eine Schleife, Suche oder Abfrage schreibe, suche ich die bestehende allgemeine; weicht nur die Bedingung
   ab, wird sie ihr Parameter (Besucher, Prädikat), keine zweite Fassung. Grund: Eine Korrektur gilt sonst nur für eine
@@ -67,21 +67,21 @@ Gelten in jeder Stufe. Eine Aussage, die eine davon verletzt, ist unbelegt.
 - Ein Member, den der Fork einer Klasse von Upstream hinzufügt, steht in ihrer Teildatei `Name.Thema.cs` (Thema: das
   Konzept, das ihn trägt); in Upstreams Datei nur Änderungen an Upstreams Membern, Felder und Eigenschaften mit
   Startwert und statische Konstruktoren, deren Reihenfolge über Teildateien nicht festgelegt ist, und Einstellungen
-  (`RotationConfig`, `UI`), weil das Fenster sie in der Reihenfolge ihrer Deklaration zeigt (Konzept 24, A891: ein
+  (`RotationConfig`, `UI`), weil das Fenster sie in der Reihenfolge ihrer Deklaration zeigt (Konzept 24: ein
   Umzug trennt eine Option von ihrer Gruppe und ihrer Elternoption). Ändere ich einen Member, den
   `fork_placement.json` noch in Upstreams Datei führt, zieht er im selben Zug um. `check_fork_placement.py` hält das
   in der CI. Grund: Jede Fork-Zeile in Upstreams Datei ist Merge-Logistik (Skill `upstream-sync`).
 
 **Keine Funktion ohne Bedarf**
-- Was er mit einem Handgriff außerhalb des Spiels erledigt (eine Datei löschen, eine Kopie ziehen), bekommt keinen Knopf und keine Option — jede Funktion ist eine weitere Fehlerquelle (seine Vorgabe, A173).
+- Was er mit einem Handgriff außerhalb des Spiels erledigt (eine Datei löschen, eine Kopie ziehen), bekommt keinen Knopf und keine Option — jede Funktion ist eine weitere Fehlerquelle (seine Vorgabe).
 
 **Oberfläche**
-- Jedes Fenster, jeder Tooltip und jede Anzeige folgt den allgemeingültigen Regeln für Erkennbarkeit und Lesbarkeit – WCAG 2.2, ISO 9241-110, Windows UX Guide, Typografie; im Einzelnen Konzept 03, „Hilfsfenster" (seine Vorgabe, 07.11.2026). Maßstab sind diese Regeln, nicht was Upstream oder RebornMaterial tut (seine Präzisierung, 07.11.2026).
-- Kein Fenster, das er erst einrichten muss, um es zu nutzen (seine Vorgabe, 07.11.2026). Jedes neue oder geänderte Fenster messe ich vor der Auslieferung mit `window_layout_model.py` in Dear ImGui, weil der Build kein Layout prüft (A654).
+- Jedes Fenster, jeder Tooltip und jede Anzeige folgt den allgemeingültigen Regeln für Erkennbarkeit und Lesbarkeit – WCAG 2.2, ISO 9241-110, Windows UX Guide, Typografie; im Einzelnen Konzept 03, „Hilfsfenster" (seine Vorgabe). Maßstab sind diese Regeln, nicht was Upstream oder RebornMaterial tut (seine Präzisierung).
+- Kein Fenster, das er erst einrichten muss, um es zu nutzen (seine Vorgabe). Jedes neue oder geänderte Fenster messe ich vor der Auslieferung mit `window_layout_model.py` in Dear ImGui, weil der Build kein Layout prüft.
 
 **Erkennung und Entscheidung trennen**
 - Was beantwortet, was der Fall ist, prüft keine Option, vergleicht mit keiner Schwelle und wird nicht nur unter einer bestimmten Regel geschrieben. Das Urteil gehört in den Verbraucher — sonst erbt jeder weitere Leser eine fremde Schwelle, unsichtbar.
-- Umgekehrt hänge ich einen Verbraucher mit eigener Grundlage (eigene Option, Schwelle, Zweck) nicht an eine fremde Freigabe — er erbt sonst alle ihre Gründe (Beispiel: der Heiltrank an der Heilflagge, A124, A133).
+- Umgekehrt hänge ich einen Verbraucher mit eigener Grundlage (eigene Option, Schwelle, Zweck) nicht an eine fremde Freigabe — er erbt sonst alle ihre Gründe (Beispiel: der Heiltrank an der Heilflagge).
 
 **Verträge**
 - Bindend sind: serialisierte Typen und ihre Enum-Ordinale, Namen in gespeicherter Konfiguration, öffentliche Signaturen des Pakets, und Enums, deren Wert als Zahl über eine Schnittstelle kommt — ein gecasteter fremder `int` bindet die Ordinale an die fremde Reihenfolge, ohne Compilerprüfung.
@@ -98,9 +98,7 @@ Gelten in jeder Stufe. Eine Aussage, die eine davon verletzt, ist unbelegt.
 - Zentrale Änderungen bleiben erlaubt; ihre Wirkung auf fremde Rotationen nenne ich als Betroffenenkreis.
 
 **Kommentare**
-- Ein Kommentar sagt, was der Code bewirken soll und warum: Spielmechanik, Messwert, Bedingung, Preis (seine Vorgabe,
-  11.12.2026: „die codekommentare sind zum verständnis des codes da, was er bewirken soll, nicht für persönliche
-  anmerkungen“). Nie, wer etwas wollte, sagte, fragte, vorschlug oder entschied, kein Zitat aus dem Gespräch, keine
+- Ein Kommentar sagt, was der Code bewirken soll und warum: Spielmechanik, Messwert, Bedingung, Preis (seine Vorgabe). Nie, wer etwas wollte, sagte, fragte, vorschlug oder entschied, kein Zitat aus dem Gespräch, keine
   Sitzung oder kein Mitschnitt als seiner („his log of …“), keine eigenen Arbeitsschritte oder Fehler. Herkunft steht in
   Konzept und Archiv; ein Verweis dorthin (Konzept, A-Nummer) bleibt, ebenso eine datierte Spur als Beleg ohne Person.
   Gilt für jeden Code: C#, Prüfskripte samt Docstrings, Hooks, Workflows.
@@ -112,14 +110,14 @@ Gelten in jeder Stufe. Eine Aussage, die eine davon verletzt, ist unbelegt.
 
 **Option und Beobachtbarkeit**
 - Eine Verbesserung, deren Nutzen ich nicht belegen kann, kommt hinter eine Option. Belegte Defektbehebungen nicht.
-- Voreinstellung einer Option ist der Wert, der im Spielgeschehen sinnvoller ist, nicht das bisherige Verhalten (seine Vorgabe, 29.09.2026): Neue Regeln werden getestet. Ausnahme nur mit Grund aus dem Kampf, etwa eine dokumentierte Entscheidung von ihm; „noch nicht entschieden" ist keiner.
-- Liest eine neue Regel vorhandene Schalter mit, die sie sperren können, stehen auch diese ab Werk an (seine Präzisierung, 28.10.2026, zu H1: „zum testen müssten somit alle diese schalter per default auf on sein"). Grund: Ein Schalter, der ab Werk aus ist, hält die Regel vom Test fern.
+- Voreinstellung einer Option ist der Wert, der im Spielgeschehen sinnvoller ist, nicht das bisherige Verhalten (seine Vorgabe): Neue Regeln werden getestet. Ausnahme nur mit Grund aus dem Kampf, etwa eine dokumentierte Entscheidung von ihm; „noch nicht entschieden" ist keiner.
+- Liest eine neue Regel vorhandene Schalter mit, die sie sperren können, stehen auch diese ab Werk an (seine Präzisierung). Grund: Ein Schalter, der ab Werk aus ist, hält die Regel vom Test fern.
 - Gründliche Vorarbeit wird nicht durch nachträgliche Betrachtung ersetzt (seine Präzisierung). Was Analyse klären kann — Wirktexte, Code, Versionsgeschichte, Modell —, ist vor dem Code geklärt. Eine Anzeige ist kein Ablageort für offene Annahmen, und ich verweise nicht auf sie, um eine ungeprüfte Annahme zu tragen.
 - Er nutzt das Diagnosefenster nicht (seine Vorgabe): Ich baue dort keine neuen Zeilen als Messmittel und verweise ihn nicht darauf. Wo die Antwort erst zur Laufzeit fällt, steuert die Regel selbst nach; reicht das nicht, schreibt der Code eine Protokolldatei, die er nach einer Sitzung hochlädt (`DefenseTrace.log`).
 
 **Entscheidung zur Laufzeit**
 - Eine Sonde sitzt dort, wo die Regel entscheidet, und urteilt sofort.
 - Zulässig ist nur, was sich selbst nachsteuert: Die Regel hält ihre Vorhersage gegen den Verlauf und rechnet den Fehler heraus (wie `ScoreTtkForecast`, `GetCorrectedTTK`).
-- Eine neue Regel, die ins Spielgeschehen eingreift (drehen, bewegen, Schutz zurückhalten), erkennt im Spiel, ob ihr Eingriff gewirkt hat. Nach dem ersten Fehlschlag gibt sie für diesen Fall jeden Eingriff auf, der bei falscher Annahme schaden kann; was nur Schaden kostet, darf bleiben, solange der Fehlschlag ihre Annahme nicht widerlegt. Nach einem zweiten Fehlschlag oder einem widerlegenden gilt für diesen Fall das Verhalten ohne sie. Jeden Schritt und jeden Erfolg schreibt sie in die Protokolldatei. Seine Vorgabe (14.11.2026): „bei testumsetzung darf bloß nicht der supergau entstehen, dass durch die neue regel sofort und immer bis zum fix gestorben wird. daher kommt von mir auch immer die vorgabe: ingame auswertung und ingame daraus lernen.“ Grund: Ein theoretisch tragfähiges Konzept wird erst durch Tests oder Logs bestätigt oder widerlegt; bis dahin darf ein Irrtum begrenzt kosten, nicht jedes Mal. Der sofortige Rückfall auf „ohne Regel“ stellte dagegen genau das Fehlerbild wieder her, das die Regel beheben sollte, bis zum nächsten Build (A791).
+- Eine neue Regel, die ins Spielgeschehen eingreift (drehen, bewegen, Schutz zurückhalten), erkennt im Spiel, ob ihr Eingriff gewirkt hat. Nach dem ersten Fehlschlag gibt sie für diesen Fall jeden Eingriff auf, der bei falscher Annahme schaden kann; was nur Schaden kostet, darf bleiben, solange der Fehlschlag ihre Annahme nicht widerlegt. Nach einem zweiten Fehlschlag oder einem widerlegenden gilt für diesen Fall das Verhalten ohne sie. Jeden Schritt und jeden Erfolg schreibt sie in die Protokolldatei (seine Vorgabe: Eine Regel im Test darf nicht bis zur Behebung bei jedem Auftreten töten; sie wertet im Spiel aus und lernt daraus). Grund: Ein theoretisch tragfähiges Konzept wird erst durch Tests oder Logs bestätigt oder widerlegt; bis dahin darf ein Irrtum begrenzt kosten, nicht jedes Mal. Der sofortige Rückfall auf „ohne Regel“ stellte dagegen genau das Fehlerbild wieder her, das die Regel beheben sollte, bis zum nächsten Build.
 - Keine Datensammlung, die auf seine Ablesung und meine spätere Auswertung wartet — das macht ihn zum Teil des Regelkreises. Ist Selbstkorrektur nicht baubar, sage ich das.
 - Das Messmittel nach „Erreichbarer Prüfgrad“ (CLAUDE.md) ist in erster Linie die Selbstnachsteuerung; eine Protokolldatei ergänzt sie, wo ein Defekt nur zur Laufzeit zu finden ist, und ersetzt sie nicht.
