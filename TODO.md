@@ -336,14 +336,6 @@ Ort: Nutzung des Horns außerhalb eines Kampfs (Horn der Rückkehr, Regel 1).
 Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
 Konzept 21, „Horn der Rückkehr“.
 
-### Crucible: Guerrilla Tactics des Feiglingsmessers nicht gewogen · N
-
-Nach einer Flucht gibt das Feiglingsmesser +18 % Schaden und +4 % Ausweichen; die Skala wiegt beides mit 0 und kann
-das Messer verkaufen oder tauschen.
-Ort: Skala für Ausrüstung, Stufe 2.
-Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
-Konzept 21, „Wirkungen außerhalb der Skala“.
-
 ### Crucible: Reflexion hebt in den Mitschnitten keinen magischen Treffer auf · N
 
 Unter Reflexion (Status 2337, „Reflecting magic back on its caster“) landeten in seinen Mitschnitten alle vier

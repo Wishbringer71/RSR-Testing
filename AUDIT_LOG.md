@@ -39046,6 +39046,33 @@ eigenes Teil“. Konzept 21, „Wirkungen außerhalb der Skala“, *Aufgehobene 
 - *Prüfgrad:* statisch (Code, Wirktexte über xivapi v2), Mitschnittauswertung, Compile; Laufzeit nicht beobachtet.
   Tragende Annahme: Der Effekt-Handler sieht den Status noch beim aufhebenden Treffer (in den Mitschnitten bei 30 von 30).
 
+### A1222 · Crucible: Guerrilla Tactics des Feiglingsmessers gewogen (19.12.2026)
+
+Auftrag „todo im vollen loop abarbeiten“, Beastmaster-Vorrang; TODO „Crucible: Guerrilla Tactics des Feiglingsmessers
+nicht gewogen“. Konzept 21, „Wirkungen außerhalb der Skala“, *Guerrilla Tactics nach einer Flucht*.
+- *Ursache am Code:* `ProcStacks` gab für den Auslöser Flucht 0 zurück; die Ladenzeile nannte die Wirkung „not weighed -
+  the text gives no duration“. Das Messer wog in der Skala nur seine +1 % Schaden; sein Status (+18 % Schaden, +4 %
+  Ausweichen) zählte weder im Tempo noch im Schutz, sodass der Laden es für Marken verkaufen oder gegen weniger
+  tauschen konnte.
+- *Quelle:* xivapi v2 (gelesen 19.12.2026, Schema-Version a6763f1ad063eb10): `XBMItem` 31 bietet die Flucht zu 35 % auf
+  Gegnerfeldern an, nicht auf Elite- und Bossfeldern, und gibt nach der Flucht einen Stapel; Status 4893 (deutsch
+  Nadelstichtaktik) ist dauerhaft, höchstens fünf Stapel. In 18 von 18 ACT-Mitschnitten kommt der Status nicht vor.
+- *Umsetzung:* `ReadProcs` setzt für einen Status nach der Flucht die Fluchtchance desselben Teils und liest dessen
+  Ausweichen (`CrucibleProc.Evasion`). `FleeShare`: 1, wenn der Status auf dir steht; sonst
+  1 − (1 − (1 − q)^n) / (n q) mit n Kämpfen je Strecke und q = Fluchtchance × Anteil der Kämpfe auf Gegnerfeldern
+  (`CrucibleBoard.EnemySpaceShare`, gezählt über `CrucibleRoute.LastBattleOnEnemySpace`). Das Tempo liest den Anteil
+  über `ProcStacks`, der Schutz über `ProcEvasion` auf dem physischen Teil (`Fold`, `WornFactors`). Die Schlüssel von
+  Laden, Schatz und Beute tragen `FleeStatusStands`, damit sie neu rechnen, sobald der Status steht. Die Ladenzeile nennt
+  Anteil, Chance, Anteil der Gegnerfelder und Kämpfe je Strecke.
+- *Eigener Fehler im Zug:* Der erste Entwurf rechnete q = Fluchtchance über alle Kämpfe der Strecke und überschätzte um
+  die Elite- und Bosskämpfe; beim Gegenlesen des Wirktexts vor dem Commit gefunden und berichtigt.
+- *Verworfen:* Nullvariante; nur der Kampf nach der Flucht (das Statusblatt widerlegt die kurze Dauer); ab Erhalt bis
+  Laufende mit allen Stapeln (unbelegt, überschätzt eher).
+- *Vorhersage:* `crucible-flee-status-weighed` (jede Ladenzeile „… after fleeing:“ nennt den Anteil der Kämpfe);
+  widerlegt, wenn eine Zeile die Wirkung weiter ungewogen nennt.
+- *Prüfgrad:* statisch (Code, Wirktexte über xivapi v2), Compile, Prüfskripte; Laufzeit nicht beobachtet. Tragende
+  Annahme: Du fliehst, wenn das Messer die Flucht anbietet [Schätzung].
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

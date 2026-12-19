@@ -192,7 +192,7 @@ public partial class BeastmasterRotation
 
 	private static List<int>? _shopWanted;
 	private static (int Row, DateTime At)? _shopLastBuy;
-	private static (int Coins, int Bought, int Gear, int Items, uint Board, double Fights, float Stretch, int Feed)? _shopKey;
+	private static (int Coins, int Bought, int Gear, int Items, uint Board, double Fights, float Stretch, int Feed, bool Fled)? _shopKey;
 	private static string _shopTraced = string.Empty;
 
 	// K13 (A578): the gear the last shop of this run showed held, with the slots - the treasure window does not list it.
@@ -302,6 +302,7 @@ public partial class BeastmasterRotation
 
 		// A1016, A1026: as the shop's fold.
 		fold.Taken *= BlockFactor(blockStrength) * (1f - EventCover(worn, nullifiedInLoad)) * MovementFactor(movement);
+		fold.Physical *= ProcEvasion(worn);
 		return (fold.Hp, fold.Taken, fold.Physical, fold.Magic);
 	}
 
@@ -980,7 +981,8 @@ public partial class BeastmasterRotation
 		}
 
 		var key = (budget, boughtRows, owned.Count, heldItems.Count, board,
-			loads is { } measured ? measured.Mean.Damage + measured.Heaviest.Damage + measured.Mean.Healed : 0d, stretch, _feedSlotsSeen);
+			loads is { } measured ? measured.Mean.Damage + measured.Heaviest.Damage + measured.Mean.Healed : 0d, stretch, _feedSlotsSeen,
+			FleeStatusStands());
 		if (_shopKey == key)
 		{
 			return;
@@ -2419,6 +2421,7 @@ public partial class BeastmasterRotation
 		// A1016: block strength on the blocks measured, and what the set prevents or heals back on an event. A1023: what it
 		// adds to your damage beyond its stats. A1026: the named actions its pace spares or brings.
 		fold.Taken *= BlockFactor(blockStrength) * (1f - EventCover(gear, nullifiedInLoad)) * MovementFactor(movement);
+		fold.Physical *= ProcEvasion(gear);
 		fold.ScalePlayer(PaceExtra(gear));
 		return fold;
 	}

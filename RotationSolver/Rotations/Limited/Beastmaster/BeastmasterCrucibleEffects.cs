@@ -37,7 +37,7 @@ public partial class BeastmasterRotation
 
 	/// <summary>A1016: a status a piece grants - on what, by what chance, what it does (its share), how long, how many stacks.</summary>
 	private readonly record struct CrucibleProc(ProcTrigger Trigger, float Chance, ProcEffect Effect, float Share, float Duration,
-		int MaxStacks, string Status, float Dealt = 0f, float Haste = 0f);
+		int MaxStacks, string Status, float Dealt = 0f, float Haste = 0f, float Evasion = 0f);
 
 	// A1023 (stage 3): damage the gear deals beside the attacks, and its yield.
 	private static readonly Regex GearAutoAdd = new(@"Deals additional [a-z]+ damage with a potency of (?<share>\d+) after each auto-attack",
@@ -54,6 +54,8 @@ public partial class BeastmasterRotation
 	private static readonly Regex GearCritPower = new(@"Critical Hit Power \+(?<share>\d+)", RegexOptions.CultureInvariant);
 	private static readonly Regex EffectDealt = new(@"increases damage dealt by (?<share>\d+)%", RegexOptions.CultureInvariant | RegexOptions.IgnoreCase);
 	private static readonly Regex EffectHaste = new(@"auto-attack delay by (?<share>\d+)%", RegexOptions.CultureInvariant);
+	// A1222: the evasion a granted status adds ("... and evasion by 4%"), a chance to escape a physical hit as the stat's.
+	private static readonly Regex EffectEvasion = new(@"evasion by (?<share>\d+)%", RegexOptions.CultureInvariant | RegexOptions.IgnoreCase);
 
 	private static float PotencyOf(Regex regex, string text)
 		=> regex.Match(text) is { Success: true } match ? float.Parse(match.Groups["share"].Value, CultureInfo.InvariantCulture) : 0f;
@@ -130,8 +132,12 @@ public partial class BeastmasterRotation
 				? float.Parse(described.Groups["duration"].Value, CultureInfo.InvariantCulture) : 0f;
 			var stacks = described.Groups["stacks"].Success
 				? int.Parse(described.Groups["stacks"].Value, CultureInfo.InvariantCulture) : 1;
-			var chance = grant.Groups["chance"].Success ? Share(grant.Groups["chance"].Value) : 1f;
-			procs.Add(new CrucibleProc(on, chance, kind, share, duration, stacks, status, ShareOf(EffectDealt, effect), ShareOf(EffectHaste, effect)));
+			// A1222: a status granted on fleeing comes with the escape the same piece offers, at its chance an enemy space.
+			var chance = grant.Groups["chance"].Success ? Share(grant.Groups["chance"].Value)
+				: on == ProcTrigger.Flee ? (GearEscape.Match(text) is { Success: true } escape ? Share(escape.Groups["chance"].Value) : 0f)
+				: 1f;
+			procs.Add(new CrucibleProc(on, chance, kind, share, duration, stacks, status, ShareOf(EffectDealt, effect), ShareOf(EffectHaste, effect),
+				ShareOf(EffectEvasion, effect)));
 		}
 
 		return procs;
@@ -371,7 +377,8 @@ public partial class BeastmasterRotation
 	/// <summary>
 	/// A1022, A1023: the stacks of a status granted on a critical hit, a kill, a combo or an evasion that stand on the mean,
 	/// by the measured rates - for a status that stands a while after one trigger (Excellence), the share of the time it
-	/// stands; 0 for the triggers of the hits (block, damage), which the hit sequence weighs.
+	/// stands; 0 for the triggers of the hits (block, damage), which the hit sequence weighs. A1222: for a status granted on
+	/// fleeing, the share of the fights it stands in (<see cref="FleeShare"/>).
 	/// </summary>
 	private static double ProcStacks(CrucibleProc proc)
 	{
@@ -385,6 +392,7 @@ public partial class BeastmasterRotation
 		return proc.Trigger switch
 		{
 			ProcTrigger.Kill => Math.Min(CrucibleBoard.EnemiesPerFight(CrucibleBoard.CurrentBoard) * proc.Chance, proc.MaxStacks),
+			ProcTrigger.Flee => FleeShare(proc),
 			ProcTrigger.Crit or ProcTrigger.Combo or ProcTrigger.Evade => proc.MaxStacks > 1
 				? Math.Min(perSecond * proc.Duration, proc.MaxStacks)
 				: Math.Min(1d, perSecond * proc.Duration),
@@ -462,6 +470,76 @@ public partial class BeastmasterRotation
 		}
 
 		return (float)((1d + added) * dealt / Math.Max(1d - haste, double.Epsilon));
+	}
+
+	/// <summary>
+	/// A1222 (concept 21, "Guerrilla Tactics nach einer Flucht"): the share of the fights a status granted on fleeing stands
+	/// in, one stack. 1 while it stands on you - the status sheet makes it permanent. Otherwise the mean over the fights of a
+	/// stretch between two camps (n, measured; 0 before the first) that an escape came before them, at a chance q a fight -
+	/// the piece's chance on an enemy space times the share of the fights on enemy spaces, as elite and boss spaces offer
+	/// none: 1 - (1 - (1 - q)^n) / (n q). A lower bound: the status outlasts the stretch, and further stacks are not
+	/// counted, as their effect is unproven; it assumes you flee when the escape is offered.
+	/// </summary>
+	private static double FleeShare(CrucibleProc proc)
+	{
+		if (Player is { } player && PlayerHasStatusNamed(player, proc.Status))
+		{
+			return 1d;
+		}
+
+		var fights = (double)CrucibleBoard.FightsPerStretch;
+		var chance = (double)proc.Chance * CrucibleBoard.EnemySpaceShare;
+		return fights <= 0d || chance <= 0d ? 0d : 1d - ((1d - Math.Pow(1d - chance, fights)) / (fights * chance));
+	}
+
+	/// <summary>A1222: the factor on physical damage taken from the evasion the statuses of <paramref name="gear"/> add, by their share.</summary>
+	private static float ProcEvasion(List<CrucibleGear> gear)
+	{
+		var factor = 1d;
+		foreach (var piece in gear)
+		{
+			if (piece.Procs is not { } procs)
+			{
+				continue;
+			}
+
+			foreach (var proc in procs)
+			{
+				if (proc.Evasion > 0f)
+				{
+					factor *= 1d - (proc.Evasion * Math.Min(1d, ProcStacks(proc)));
+				}
+			}
+		}
+
+		return (float)factor;
+	}
+
+	/// <summary>A1222: whether a status the gear grants on fleeing stands on you - it changes what the pieces granting it weigh.</summary>
+	private static bool FleeStatusStands()
+	{
+		if (Player is not { } player)
+		{
+			return false;
+		}
+
+		foreach (var piece in CrucibleGearTable.Values)
+		{
+			if (piece.Procs is not { } procs)
+			{
+				continue;
+			}
+
+			foreach (var proc in procs)
+			{
+				if (proc.Trigger == ProcTrigger.Flee && PlayerHasStatusNamed(player, proc.Status))
+				{
+					return true;
+				}
+			}
+		}
+
+		return false;
 	}
 
 	/// <summary>A1026: the TP a second a set with <paramref name="accumulation"/> and <paramref name="recover"/> gains beyond none.</summary>
@@ -563,7 +641,10 @@ public partial class BeastmasterRotation
 						+ $"{CrucibleBoard.FightsTimed} fight(s)",
 					ProcTrigger.Kill => $"{proc.Status} on each kill, {CrucibleBoard.EnemiesPerFight(CrucibleBoard.CurrentBoard):0.0} enemies a fight "
 						+ "on this board",
-					ProcTrigger.Flee => $"{proc.Status} after fleeing: not weighed - the text gives no duration",
+					// A1222: the share of the fights the status stands in, from the escape chance and the fights a stretch.
+					ProcTrigger.Flee => $"{proc.Status} after fleeing: stands in {FleeShare(proc):P0} of the fights - escape offered at "
+						+ $"{proc.Chance:P0} of the enemy spaces, {CrucibleBoard.EnemySpaceShare:P0} of your fights on them, "
+						+ $"{CrucibleBoard.FightsPerStretch:0.0} fights a stretch; one stack, as you flee when offered",
 					_ => $"{proc.Status} on {proc.Trigger.ToString().ToLowerInvariant()}: pace, not weighed on this scale yet",
 				});
 			}

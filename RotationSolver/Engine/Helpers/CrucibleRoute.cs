@@ -84,6 +84,14 @@ internal static class CrucibleRoute
 	/// <summary>The board and space of the last battle the horn screen named in this run; board 0 before the first.</summary>
 	internal static (uint Board, int Node) LastBattle => _lastBattle;
 
+	/// <summary>
+	/// A1222: whether the last battle the horn screen named stands on an enemy space - the only kind a piece offering escape
+	/// works on (not elite or boss spaces; a random space that became a battle is not proven to); false while unknown.
+	/// </summary>
+	internal static bool LastBattleOnEnemySpace => _lastBattle.Board != 0 && _lastBattle.Node >= 0
+		&& Boards.TryGetValue(_lastBattle.Board, out var route) && _lastBattle.Node < route.Nodes.Length
+		&& route.Nodes[_lastBattle.Node].Kind == Space.Enemy;
+
 	/// <summary>Forgets the run: on entering or leaving a board.</summary>
 	internal static void Reset()
 	{

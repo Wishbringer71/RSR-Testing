@@ -5254,8 +5254,7 @@ fehlenden freien Platz nennt, ließe das bessere Stück liegen.
   Windschild, der bei jedem zweiten Block einen Blink gibt, samt diesem Schutz.
 - *Was die Ladenzeile nennt (A1017):* je Teil die gemessene Grundlage seiner Wirkungen (`EffectBasis`): Blockanteil
   und Blockminderung, den Anteil des Elements beim Aufsaugen, die Rate jedes Auslösers; was davon nicht gewogen ist,
-  mit Grund (ein Status nach einer Flucht: der Text nennt keine Dauer; Krit-Stärke, bis zehn Krits mit ihr gemessen
-  sind). Danach steht als „not weighed: …“ jeder Wert der Form „Name +N %“, den keine Leseregel kennt
+  mit Grund (Krit-Stärke, bis zehn Krits mit ihr gemessen sind). Danach steht als „not weighed: …“ jeder Wert der Form „Name +N %“, den keine Leseregel kennt
   (`UncountedEffects`); Resistenzen nennt sie nicht, weil die Schritte 2 und 4 des Ladens sie wiegen.
 - *Optionen (A1016):* (0) Nullvariante: Teile, deren Wirkungen die Skala nicht kennt, stehen bei 0 und gehen als
   „ohne Nutzen“ für Marken oder im Tausch weg (*Warum gewogen statt nur genannt*). (A) Solche Teile vor Verkauf und
@@ -5320,15 +5319,40 @@ fehlenden freien Platz nennt, ließe das bessere Stück liegen.
         wenig, falls auch die übrigen Kombos auslösen.
       - Rehabilitation bei Krit (Kaiserinnenspange, 2 %): Krits je Sekunde × 2 % × Kampfdauer Auslösungen, je 3 % deiner
         maximalen LP je Takt.
-    - *Nicht gewogen, mit Grund in der Ladenzeile:* Guerrilla Tactics nach einer Flucht (Feiglingsmesser, `XBMItem`
-      31: „Increases damage dealt by 18% and evasion by 4%“), weil der Text keine Dauer nennt. Die Dauer eines Status
-      auf dir ist beim Erhalt messbar, und seine Vorgabe verlangt jede Wirkung gemessen und bewertet (*Seine Vorgabe
-      (06.12.2026)*). *Offen, mit Preis* (TODO, „Crucible: Guerrilla Tactics des Feiglingsmessers nicht gewogen“):
-      Konstruktion: die Dauer an der Restzeit des Status beim ersten Erhalt messen, bis dahin nur den Kampf direkt
-      nach der Flucht zählen (untere Grenze); den Schaden ins Tempo, das Ausweichen in den Schutz, wie oft du fliehst,
-      aus der Fluchtrate des Wegs. Preis: Bis zur ersten Flucht mit dem Messer wiegt es nur seine +1 % Schaden und
-      kann verkauft werden. Hast-Stapel beim Ausweichen und Schaden-hoch-Stapel bei Krit wiegt *Tempo und Ertrag der
-      Ausrüstung*.
+    - *Guerrilla Tactics nach einer Flucht* (Feiglingsmesser, `XBMItem` 31; A1222): Das Messer bietet auf einem
+      Gegnerfeld mit 35 % die Flucht an, nicht auf Elite- und Bossfeldern, und gibt nach der Flucht einen Stapel
+      Guerrilla Tactics, der deinen Schaden um 18 % und dein Ausweichen um 4 % erhöht; eine Dauer nennt der Text nicht. Das Statusblatt beantwortet sie: Status
+      4893 (deutsch Nadelstichtaktik, xivapi v2 gelesen 19.12.2026) ist als dauerhaft geführt, höchstens fünf Stapel.
+      Ob die Wirkung je Stapel gilt, ist unbelegt; in seinen 18 ACT-Mitschnitten kommt der Status nicht vor.
+      - *Regel:* Ein Teil, das nach einer Flucht einen Status gibt, wiegt dessen Schaden im Tempo und dessen Ausweichen
+        im Schutz (auf den physischen Teil der Last, wie Ausweichen aus Werten), mit dem Anteil der Kämpfe, in denen
+        der Status steht. Steht er schon auf dir, ist der Anteil 1. Sonst ist er der Mittelwert über die Kämpfe einer
+        Strecke zwischen zwei Lagern (*n*, gemessen; vor der ersten Messung 0), dass bis dahin eine Flucht kam:
+        1 − (1 − (1 − *q*)^*n*) / (*n* × *q*). Dabei ist *q* = *p* × *f* die Chance je Kampf: *p* die Fluchtchance
+        desselben Teils, *f* der gemessene Anteil deiner Kämpfe auf normalen Gegnerfeldern, weil Elite- und Bossfelder
+        keine Flucht bieten und ein Zufallsfeld, das zum Kampf wird, nicht als fliehbar belegt ist (es zählt nicht).
+        Gezählt wird ein Stapel. Ort: `FleeShare` und `ProcEvasion` in der Teildatei der Wirkungen, *f* aus
+        `CrucibleBoard.EnemySpaceShare`; die Zwischenspeicher von Laden, Schatz und Beute rechnen neu, sobald der Status
+        steht (`FleeStatusStands`).
+      - *Untere Grenze, mit Grund:* Der Status hält über die Strecke hinaus bis zum Ende des Laufs, und weitere Stapel
+        wirken vielleicht stärker; beides zählt nicht, weil es unbelegt ist. Über ihr liegt nur die Annahme, dass du
+        fliehst, wenn das Messer die Flucht anbietet; das Wegfenster sagt es dir (K10, „Flucht“) [Schätzung: du nimmst
+        sie]. Preis: Fliehst du nicht, wiegt das Messer um seine Wirkung zu viel und kann ein anderes Teil verdrängen;
+        es nimmt dir dabei keinen Schutz, den du ohne es hättest, nur das andere Teil.
+      - *Optionen:* (0) Nullvariante: Skala 0, das Messer geht für Marken (*Warum gewogen statt nur genannt*). (A) Nur
+        den Kampf direkt nach der Flucht zählen (die alte Konstruktion): Das Blatt widerlegt ihre Prämisse, der Status
+        hält länger. (B) Gewählt: Anteil der Kämpfe aus Fluchtchance und Streckenlänge, 1 bei stehendem Status. (C) Ab
+        Erhalt bis Laufende rechnen, alle Stapel: unbelegt, überschätzt eher.
+      - *SWOT von B:* Stärke: Das Messer wiegt seine Hauptwirkung, ein Teil mit stehendem Status wird nicht verkauft.
+        Schwäche: Annahme, dass du fliehst. Chance: Sobald der Status steht, gilt der Anteil 1 ohne Annahme. Bedrohung:
+        Ein Teil mit stehendem Status wird gegen ein besseres nicht getauscht, falls der Status ohne das Teil bliebe
+        (unbelegt, ob er bleibt); dann gilt nur das Tempo eines bereits erhaltenen Vorteils doppelt.
+      - *Falsifikation:* Kein Defekt? Widerlegt: Die Ladenzeile nannte die Wirkung ungewogen, die Skala wog das
+        Messer mit +1 % Schaden. Option falsch? *p* allein auf alle Kämpfe der Strecke überschätzt um die Elite- und
+        Bosskämpfe; deshalb *f*. Ausgeliefert, und nichts ändert sich? Ohne gemessene Strecke (*n* = 0) bleibt der
+        Anteil 0, bis der Status steht; nach dem ersten Lager gelten *n* und *f*. Messweg: Die Ladenzeile nennt den Anteil
+        nach dem Namen des Status („after fleeing: stands in“), Vorhersage `crucible-flee-status-weighed`.
+      Hast-Stapel beim Ausweichen und Schaden-hoch-Stapel bei Krit wiegt *Tempo und Ertrag der Ausrüstung*.
   - *Tempo und Ertrag der Ausrüstung (A1023):*
     - *Tempo, auf deinen Anteil am Schaden des Teams (K13, „Tempo: Angriffswerte auf derselben Skala“):*
       - Zusatzschaden nach jedem Auto-Angriff (Äxte, 240 Potenz; nur ein solches Teil wirkt): deine Auto-Angriffe je
@@ -5407,8 +5431,9 @@ fehlenden freien Platz nennt, ließe das bessere Stück liegen.
 - *Ort im Code (A1017):* Messung je Treffer (`CrucibleBoard.RecordTaken`: Block, Parade, Aspekt, Aktion; Spurzeile
   „crucible hits:“ am Kampfende) und die Bewertung von Blockstärke, Aufsaugen und den Status bei Block und Treffer
   (`BeastmasterCrucibleEffects.cs`: `BlockFactor` und `EventCover` im Faktor der Ausrüstung, `Fold` und
-  `WornFactors`). Die Ladenzeile nennt je Teil, worauf die Bewertung steht (`EffectBasis`); nicht gewogen und so
-  genannt ist nur, was *Nicht gewogen, mit Grund in der Ladenzeile* nennt.
+  `WornFactors`; ein Status nach einer Flucht in `ProcStacks`, sein Ausweichen in `ProcEvasion`). Die Ladenzeile
+  nennt je Teil, worauf die Bewertung steht (`EffectBasis`); nicht gewogen und so genannt ist nur die Krit-Stärke, bis
+  zehn Krits mit ihr gemessen sind.
   - *Aufgehobene Treffer (A1221):* Ein Treffer, den ein Status auf dir aufhebt, kommt im Effekt-Handler als Schaden
     (Treffer, Block oder Parade) mit Betrag 0 an. Aufhebend sind Blink („Impervious to most physical attacks“, vom
     Grimoire der Unantastbarkeit, von Trugweste und Windschild) für physische Treffer und Excellence („Impervious to

@@ -148,6 +148,11 @@ What this release changes in the fight. For the whole distance from upstream, se
   landed; and the load learned for a fight lacked what the Tome of the Impervious nullified. Each such hit now counts
   with the mean of its action's hits that landed in the fight, in the heaviest fight's hits and in the fight's load;
   taking a load back to no gear leaves out what the gear nullifies, so nothing counts twice.
+- **The Coward's Knife's Guerrilla Tactics now counts.** The status it grants after fleeing (+18% damage, +4% evasion)
+  was weighed with nothing, so the knife could be sold or swapped for less. It now counts in the pace and against
+  physical hits by the share of fights it stands in: all of them once it is on you (the status lasts the whole run),
+  otherwise from the knife's escape chance and the fights measured between two camps, one stack. The shop line names
+  that share.
 
 - **Capture is blocked only by your own Interest Captured mark**, not by another player's.
 - **Rally and Rallying Cheer wait in a chain whose side follows anyway**, as the option text says; only full stacks

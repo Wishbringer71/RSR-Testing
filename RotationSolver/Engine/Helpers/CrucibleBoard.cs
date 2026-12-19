@@ -185,7 +185,9 @@ internal static partial class CrucibleBoard
 	private static (int Fights, FightLoad Sum, FightLoad Heaviest) _areaLoads;
 	private static (int Fights, FightLoad Sum, FightLoad Heaviest) _allLoads;
 	private static int _stretchFights;
-	private static (int Stretches, int Fights) _stretches;
+	// A1222: of the fights between campsites, those on enemy spaces - the ones a piece offering escape works on.
+	private static int _stretchEnemySpaces;
+	private static (int Stretches, int Fights, int EnemySpaces) _stretches;
 
 	// A668: the hits on the player in the fight in progress - seconds since its first hit, damage, kind -, and those of the
 	// heaviest fight in this area and over every board, kept with the loads above, for the share a protection catches.
@@ -2841,6 +2843,9 @@ internal static partial class CrucibleBoard
 	/// <summary>K10 shop (A570): the mean number of fights between two campsites (or a board's entry and exit); 0 before the first.</summary>
 	internal static float FightsPerStretch => _stretches.Stretches > 0 ? _stretches.Fights / (float)_stretches.Stretches : 0f;
 
+	/// <summary>A1222: the share of the fights between campsites that stood on enemy spaces, which a piece may flee; 0 before the first.</summary>
+	internal static float EnemySpaceShare => _stretches.Fights > 0 ? _stretches.EnemySpaces / (float)_stretches.Fights : 0f;
+
 	// A570: the fight just over joins the loads of its area and of every board. A661: and, without the gear worn, the
 	// learned load of this fight, should it be its heaviest.
 	private static void FinishLoad()
@@ -2898,6 +2903,7 @@ internal static partial class CrucibleBoard
 		_fightHits.Clear();
 		ClearNullified();
 		_stretchFights++;
+		_stretchEnemySpaces += CrucibleRoute.LastBattleOnEnemySpace ? 1 : 0;
 		_runFights++;
 
 		static (int Fights, FightLoad Sum, FightLoad Heaviest) Add((int Fights, FightLoad Sum, FightLoad Heaviest) loads, FightLoad load)
@@ -3333,8 +3339,9 @@ internal static partial class CrucibleBoard
 	{
 		if (_stretchFights > 0)
 		{
-			_stretches = (_stretches.Stretches + 1, _stretches.Fights + _stretchFights);
+			_stretches = (_stretches.Stretches + 1, _stretches.Fights + _stretchFights, _stretches.EnemySpaces + _stretchEnemySpaces);
 			_stretchFights = 0;
+			_stretchEnemySpaces = 0;
 		}
 	}
 

@@ -79,7 +79,7 @@ public partial class BeastmasterRotation
 	private static void RecommendSpoils(List<(int Row, ushort Item, int Price)> offers)
 	{
 		ReadHoldings(out var heldItems, out var itemSlots, out var owned, out var gearSlots, out var board);
-		var key = $"{string.Join(",", offers)}|{string.Join(",", heldItems)}|{owned.Count}|{gearSlots}|{board}|{CrucibleBoard.FightsPerStretch}";
+		var key = $"{string.Join(",", offers)}|{string.Join(",", heldItems)}|{owned.Count}|{gearSlots}|{board}|{CrucibleBoard.FightsPerStretch}|{FleeStatusStands()}";
 		if (key == _spoilsKey)
 		{
 			return;

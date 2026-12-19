@@ -189,7 +189,7 @@ public partial class BeastmasterRotation
 	{
 		ReadHoldings(out var heldItems, out var itemSlots, out var owned, out var gearSlots, out var board);
 		var gear = CrucibleGearTable;
-		var key = $"{string.Join(",", offers)}|{heldItems.Count}|{owned.Count}|{board}|{CrucibleBoard.FightsPerStretch}";
+		var key = $"{string.Join(",", offers)}|{heldItems.Count}|{owned.Count}|{board}|{CrucibleBoard.FightsPerStretch}|{FleeStatusStands()}";
 		if (key == _treasureKey)
 		{
 			return;
