@@ -161,8 +161,10 @@ public partial class BeastmasterRotation
 	/// A1016: the share of the damage of the heaviest fight a set of gear prevents or heals back by what it does on an event -
 	/// an element absorbed, and the statuses granted on a block or on a hit: Blink, Stoneskin, Reflect, Magic Vulnerability
 	/// Down, Rehabilitation -, as an expectation over that fight's hits in their order. 0 without such a piece or such a fight.
+	/// A1221: with <paramref name="nullifiedInLoad"/>, without what it nullifies (Blink, Excellence) - for taking a measured
+	/// load back to no gear, as the load holds the nullified hits already ("Aufgehobene Treffer").
 	/// </summary>
-	private static float EventCover(List<CrucibleGear> gear)
+	private static float EventCover(List<CrucibleGear> gear, bool nullifiedInLoad = false)
 	{
 		var hits = CrucibleBoard.HeaviestHits;
 		var set = 0;
@@ -177,6 +179,8 @@ public partial class BeastmasterRotation
 		{
 			return 0f;
 		}
+
+		set = HashCode.Combine(set, nullifiedInLoad);
 
 		// A1022: the rates stage 2 weighs with change with each fight timed.
 		var key = ((object)hits, hits.Count + (CrucibleBoard.FightsTimed << 16), set);
@@ -220,7 +224,7 @@ public partial class BeastmasterRotation
 					case ProcEffect.TakenCut:
 						takenCut += proc.Share * ProcStacks(proc);
 						break;
-					case ProcEffect.NullAll:
+					case ProcEffect.NullAll when !nullifiedInLoad:
 						nullAll = 1d - ((1d - nullAll) * (1d - ProcStacks(proc)));
 						break;
 					case ProcEffect.Regen when proc.Trigger is ProcTrigger.Crit or ProcTrigger.Combo:
@@ -274,7 +278,7 @@ public partial class BeastmasterRotation
 				left -= reflected + lowered;
 			}
 
-			if (hit.Kind == CrucibleBoard.HitKind.Physical)
+			if (hit.Kind == CrucibleBoard.HitKind.Physical && !nullifiedInLoad)
 			{
 				var blinks = 0d;
 				foreach (var (proc, _, weight) in active)

@@ -272,8 +272,10 @@ public partial class BeastmasterRotation
 	/// K10 Campsite (A661): what the gear worn in this run makes of the player's defences - his maximum HP (1 + its raises),
 	/// the damage he takes, and his physical and magic vulnerability with evasion, each as a factor, multiplied over the pieces
 	/// as the shop weighs them; all 1 before the run shows any gear. No pace: these weigh what is held back (review A830).
+	/// A1221: with <paramref name="nullifiedInLoad"/>, without what the gear nullifies - for taking a measured load back to
+	/// no gear, as that load holds the nullified hits already.
 	/// </summary>
-	internal static (float Hp, float Taken, float Physical, float Magic) WornFactors()
+	internal static (float Hp, float Taken, float Physical, float Magic) WornFactors(bool nullifiedInLoad = false)
 	{
 		// A1016: the fight's tests read this every frame - the pieces worn go into one list kept for it.
 		var fold = GearFold.Start(default);
@@ -299,7 +301,7 @@ public partial class BeastmasterRotation
 		}
 
 		// A1016, A1026: as the shop's fold.
-		fold.Taken *= BlockFactor(blockStrength) * (1f - EventCover(worn)) * MovementFactor(movement);
+		fold.Taken *= BlockFactor(blockStrength) * (1f - EventCover(worn, nullifiedInLoad)) * MovementFactor(movement);
 		return (fold.Hp, fold.Taken, fold.Physical, fold.Magic);
 	}
 
@@ -1908,7 +1910,8 @@ public partial class BeastmasterRotation
 			return new ShopLoad(physical, magic, other, physical, magic, other, 0f, fights);
 		}
 
-		var fold = Fold(owned);
+		// A1221: the loads hold the hits the gear nullified; taken back without what it nullifies, or they would go twice.
+		var fold = Fold(owned, true);
 		var (hp, taken, physicalHeld, magicHeld, recovery) = (fold.Hp, fold.ScaleTaken, fold.Physical, fold.Magic, fold.Recovery);
 
 		var maxHp = (float)player.MaxHp;
@@ -2390,7 +2393,7 @@ public partial class BeastmasterRotation
 	}
 
 	// A830: the factors of a set of gear, the team's pace in them.
-	private static GearFold Fold(List<CrucibleGear> gear)
+	private static GearFold Fold(List<CrucibleGear> gear, bool nullifiedInLoad = false)
 	{
 		var basis = CrucibleBoard.PaceBasis;
 
@@ -2415,7 +2418,7 @@ public partial class BeastmasterRotation
 
 		// A1016: block strength on the blocks measured, and what the set prevents or heals back on an event. A1023: what it
 		// adds to your damage beyond its stats. A1026: the named actions its pace spares or brings.
-		fold.Taken *= BlockFactor(blockStrength) * (1f - EventCover(gear)) * MovementFactor(movement);
+		fold.Taken *= BlockFactor(blockStrength) * (1f - EventCover(gear, nullifiedInLoad)) * MovementFactor(movement);
 		fold.ScalePlayer(PaceExtra(gear));
 		return fold;
 	}

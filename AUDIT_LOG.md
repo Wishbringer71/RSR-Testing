@@ -39010,6 +39010,42 @@ Reichweite“. Konzept 21, K9, Mechanik 1 und Regel 6, *Sticky Tongue, nicht zur
   dieser Gegner seine nächste Aktion gegen dich; widerlegt, wenn er beim Begleiter bleibt und ihn angreift.
 - *Prüfgrad:* statisch (Wirktext, Konzept, Code), Mitschnittsuche; Laufzeit nicht beobachtet.
 
+### A1221 · Crucible: aufgehobene Treffer zählen in Folge und Last (19.12.2026)
+
+Auftrag „todo im vollen loop abarbeiten“, Beastmaster-Vorrang; TODO „Crucible: getragener Blink unterschätzt sein
+eigenes Teil“. Konzept 21, „Wirkungen außerhalb der Skala“, *Aufgehobene Treffer*.
+- *Ursache am Code:* `CrucibleBoard.RecordTaken` kehrt bei Betrag 0 zurück; ein von Blink oder Excellence aufgehobener
+  Treffer kommt im Effekt-Handler als Schaden (Typ 3 oder 5) mit Betrag 0 an und fehlte deshalb in Trefferfolge und
+  Last. Die Klasse ist weiter als der Eintrag: auch die Treffer, die das Grimoire der Unantastbarkeit aufhob, fehlten in
+  der gelernten Last ohne Ausrüstung.
+- *Messung (18 ACT-Mitschnitte, 02.–16.12.2026, jeder Treffer eines Gegners auf dich; Umfang: 18 von 18 Mitschnitten
+  im Notizordner und den Uploads):* Betrag 0 und Bit 0x01 im ersten Parameter: 26 unter Blinzeln (Status 4849), 4 unter
+  Exzellenz, 4 ohne einen der Status (Raid 10.12.). Unter Blinzeln landeten nur magische Treffer (7). Unter Exzellenz
+  landete keiner der 4 (Auto-Angriffe, Donnerkeil 48620 und Wilde Aura 48607, beide magisch). Betrag 0 ohne Bit und ohne
+  Status: 958, im Crucible etwa Einsturz, Stein, Wilde Aura. Vergleichstreffer derselben Aktion im selben Kampf: 28 von
+  30, davon 23 vor dem aufgehobenen. Das Bit trägt auch ein landender Treffer (Schockwelle, 18 216); seine Bedeutung ist
+  unbelegt (BossMod: „some kind of vfx“).
+- *Umsetzung:* `StatusHelper.NullifiedAttacks` liest aus dem englischen Wirktext des Status, ob er physische
+  („Impervious to most physical attacks“) oder alle Treffer („Impervious to most attacks“) aufhebt; der Effekt-Handler
+  führt Betrag 0 unter einem solchen Status nach `CrucibleBoard.RecordNullified` (neue Teildatei
+  `CrucibleBoard.Nullified.cs`). Schätzung: Mittelwert derselben Aktion und desselben Ausgangs, sonst derselben Aktion,
+  sonst derselben Art, im Kampf bis dahin; am Kampfende neu über den ganzen Kampf, die Last um den Unterschied
+  nachgezogen, bevor sie gelernt wird. `_plainByAction` ging in `_landedByAction` (Aktion, Ausgang) auf; der Blockschnitt
+  liest dessen schlichte Treffer. Das Herausrechnen der Ausrüstung (`BareShare` über `WornFactors(true)`, `LoadOf` über
+  `Fold(owned, true)`) lässt Blink und Excellence aus (`EventCover(…, nullifiedInLoad)`); die Vorhersagen mit Ausrüstung
+  zählen sie. Spur „crucible hits:“ nennt die aufgehobenen Treffer des Kampfs.
+- *Nebenbefunde:* Excellence hob alle 4 Treffer unter ihm ganz auf; das TODO zu Stapeln und Excellence heißt jetzt
+  „Crucible: Bewertung zählt keine Stapel des Schützenden Schilds“. Reflexion (Status 2337) hob keinen der 4 magischen
+  Treffer unter ihr auf (Donnerkeil 1035, Gesang der Gemarterten 48563 dreimal); neuer TODO-Eintrag „Crucible: Reflexion
+  hebt in den Mitschnitten keinen magischen Treffer auf“.
+- *Verworfen:* Nullvariante; der letzte landende Treffer davor (23 von 30); nur die Folge ohne Last (die Grimoire-Treffer
+  fehlten weiter in der gelernten Last); das Bit statt des Status (unbelegte Bedeutung, auch an landenden Treffern).
+- *Vorhersage:* `crucible-nullified-hits-counted` (Spur „crucible hits:“ mit mindestens einem gezählten aufgehobenen
+  Treffer, wo einer aufgehoben wurde); widerlegt, wenn unter Blinzeln Treffer aufgehoben werden und die Zeile den Teil
+  nicht trägt (von Hand am ACT-Mitschnitt: Typ 3/5 mit Betrag 0 unter Blinzeln).
+- *Prüfgrad:* statisch (Code, Wirktexte über xivapi v2), Mitschnittauswertung, Compile; Laufzeit nicht beobachtet.
+  Tragende Annahme: Der Effekt-Handler sieht den Status noch beim aufhebenden Treffer (in den Mitschnitten bei 30 von 30).
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

@@ -91,6 +91,13 @@
   "match": "crucible item: .+, saves .+: the enemies it hits would take its HP in [0-9]+ s, under the item bonus - it can lose [0-9]+ before the next weave"
  },
  {
+  "id": "crucible-nullified-hits-counted",
+  "archive": "A1221",
+  "kind": "each",
+  "situation": "crucible hits: .*hits on you nullified in this fight",
+  "match": "crucible hits: .*; [1-9][0-9]* hits on you nullified in this fight, [1-9][0-9]* counted with [1-9][0-9]* HP estimated$"
+ },
+ {
   "id": "bell-follow-up-not-chosen",
   "archive": "A1207",
   "kind": "absent",

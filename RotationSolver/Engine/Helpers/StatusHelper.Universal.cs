@@ -130,8 +130,46 @@ public static partial class StatusHelper
 		});
 	}
 
+	/// <summary>
+	/// Which attacks on its bearer this status nullifies, by its own text in the English status sheet: "Impervious to most
+	/// physical attacks" (Blink 4849) physical ones, "Impervious to most attacks" (Excellence 3301, 5463) every one. A hit
+	/// it nullified arrives as damage of 0 (concept 21, "Wirkungen außerhalb der Skala", "Aufgehobene Treffer", A1221).
+	/// None for any other status, and when the sheet cannot be read.
+	/// </summary>
+	internal static AttackKinds NullifiedAttacks(uint statusId)
+	{
+		return _nullifiedAttacks.GetOrAdd(statusId, static key =>
+		{
+			try
+			{
+				var sheet = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Status>(Dalamud.Game.ClientLanguage.English);
+				if (sheet == null || !sheet.TryGetRow(key, out var row))
+				{
+					return AttackKinds.None;
+				}
+
+				var text = row.Description.ExtractText();
+				return text.Contains("Impervious to most physical attacks", StringComparison.Ordinal) ? AttackKinds.Physical
+					: text.Contains("Impervious to most attacks", StringComparison.Ordinal) ? AttackKinds.Any
+					: AttackKinds.None;
+			}
+			catch (Exception)
+			{
+				return AttackKinds.None;
+			}
+		});
+	}
+
+	/// <summary>A1221: whether this status nullifies a physical hit on its bearer.</summary>
+	internal static bool NullifiesPhysicalHit(uint statusId) => (NullifiedAttacks(statusId) & AttackKinds.Physical) != 0;
+
+	/// <summary>A1221: whether this status nullifies any hit on its bearer, magic and other kinds included.</summary>
+	internal static bool NullifiesEveryHit(uint statusId) => NullifiedAttacks(statusId) == AttackKinds.Any;
+
 	// Status lists this part reads; they read no other static at start, so no order binds them to another file (concept 24).
 	private static readonly System.Collections.Concurrent.ConcurrentDictionary<uint, AttackKinds> _counteredAttacks = new();
+
+	private static readonly System.Collections.Concurrent.ConcurrentDictionary<uint, AttackKinds> _nullifiedAttacks = new();
 
 	private static readonly System.Collections.Concurrent.ConcurrentDictionary<uint, bool> _diesToAnyHit = new();
 

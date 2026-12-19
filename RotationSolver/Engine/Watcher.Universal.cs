@@ -49,9 +49,19 @@ public static partial class Watcher
 				if (effect.TargetID == player.GameObjectId && DataCenter.IsInCrucible && set.Action is { } action)
 				{
 					// A1016: with whether he blocked or parried it and its aspect (the upper half of the second parameter, as K1 reads it).
-					CrucibleBoard.RecordTaken(action.AttackType.RowId, FullAmount(damage), action.GetActionCate() == ActionCate.Autoattack,
-						damage.type == ActionEffectType.BlockedDamage, damage.type == ActionEffectType.ParriedDamage,
-						CrucibleBoard.AspectOf(damage), action.RowId);
+					// A1221: damage of 0 under a status that nullifies it is a hit Blink or Excellence took away, not one that missed.
+					var amount = FullAmount(damage);
+					if (amount == 0 && CrucibleBoard.Nullified(player, action.AttackType.RowId))
+					{
+						CrucibleBoard.RecordNullified(action.AttackType.RowId, damage.type == ActionEffectType.BlockedDamage,
+							damage.type == ActionEffectType.ParriedDamage, CrucibleBoard.AspectOf(damage), action.RowId);
+					}
+					else
+					{
+						CrucibleBoard.RecordTaken(action.AttackType.RowId, amount, action.GetActionCate() == ActionCate.Autoattack,
+							damage.type == ActionEffectType.BlockedDamage, damage.type == ActionEffectType.ParriedDamage,
+							CrucibleBoard.AspectOf(damage), action.RowId);
+					}
 				}
 			}
 			// A1023: a physical hit the player evaded, for the statuses granted on an evasion (Ninja Suit) - a gaze looked away

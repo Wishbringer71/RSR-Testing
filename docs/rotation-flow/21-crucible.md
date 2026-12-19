@@ -5292,11 +5292,12 @@ fehlenden freien Platz nennt, ließe das bessere Stück liegen.
     Die Wahrscheinlichkeit, dass eine Wirkung zum Treffer *i* steht, ist 1 − (1 − Auslöserate)^(Treffer in ihrer
     Dauer davor); bei Blink und Steinhaut zieht der Verbrauch ab. Wie viele Stapel einer stapelnden Wirkung
     (Schützender Schild, bis acht) zum Treffer stehen, legt die Formel nicht fest: Sie gibt nur, ob einer steht.
-    Ebenso offen ist, ob Excellence („Nullifies most attacks“) einen Treffer ganz aufhebt. *Offen, mit Preis* (TODO,
-    „Crucible: Bewertung zählt keine Stapel und keine Teilwirkung von Excellence“): Konstruktion: Die erwarteten
-    Stapel zum Treffer *i* sind die Auslösungen in ihrer Dauer davor, höchstens acht; Excellence zählt den Treffer als
-    aufgehoben, als obere Grenze. Preis: Excellence wiegt eher zu viel, solange unbelegt ist, welche Angriffe es nicht
-    aufhebt.
+    *Offen, mit Preis* (TODO, „Crucible: Bewertung zählt keine Stapel des Schützenden Schilds“): Konstruktion: Die
+    erwarteten Stapel zum Treffer *i* sind die Auslösungen in ihrer Dauer davor, höchstens acht. Preis: Bis dahin wiegt
+    der Schild je nach Lesart 5 oder bis 40 % auf die magischen Treffer. Excellence („Nullifies most attacks“) hebt
+    einen Treffer in seinem Fenster ganz auf: Alle 4 Treffer unter Exzellenz in seinen Mitschnitten kamen mit Betrag 0
+    an, physische wie magische (*Aufgehobene Treffer*); die Bewertung zählt jeden Treffer im Fenster als aufgehoben.
+    Welche Angriffe „most“ ausnimmt, ist unbelegt; Preis: Excellence wiegt um diese Ausnahmen zu viel.
   - *Auslöser außerhalb der Treffer (A1022):*
     - *Gemessen:* deine Krits je Sekunde im Kampf; deine Kombos je Sekunde (die Kombo-Aktionen 44910 bis 44916, eine
       Nutzung je Aktion, auch wenn sie mehrere Gegner trifft); die Kampfdauer vom Ansagen des Kampfs bis zu seinem Ende.
@@ -5408,15 +5409,69 @@ fehlenden freien Platz nennt, ließe das bessere Stück liegen.
   (`BeastmasterCrucibleEffects.cs`: `BlockFactor` und `EventCover` im Faktor der Ausrüstung, `Fold` und
   `WornFactors`). Die Ladenzeile nennt je Teil, worauf die Bewertung steht (`EffectBasis`); nicht gewogen und so
   genannt ist nur, was *Nicht gewogen, mit Grund in der Ladenzeile* nennt.
-  - *Tragende Annahme:* Die Treffer des schwersten Kampfs sind mit der damals getragenen Ausrüstung gemessen; ein
-    Treffer, den ein getragener Blink aufhob, fehlt in ihnen. Die Bewertung unterschätzt deshalb, was ein zweites
-    Teil derselben Art bringt, und ebenso das getragene Teil selbst: Seine Wirkung wird auf eine Folge gerechnet, aus
-    der es sie schon entfernt hat. Verkauf und Tausch wiegen es damit zu niedrig (*Warum gewogen statt nur genannt*);
-    ein Windschild kann gegen ein schwächeres Teil gehen, und danach landen die zuvor aufgehobenen Treffer.
-    Überschätzt wird nichts. *Offen, mit Preis* (TODO, „Crucible: getragener Blink unterschätzt sein eigenes Teil“):
-    Konstruktion: Ein aufgehobener Treffer zählt in der Folge mit dem Betrag des letzten landenden Treffers derselben
-    Aktion; ob der Effekt-Handler ihn sieht, ist unbelegt (Messweg: Ausgang der Treffer auf dich unter Blink in der
-    Spur „crucible hits:“). Preis: Ohne landenden Vergleichstreffer derselben Aktion bleibt er ungezählt.
+  - *Aufgehobene Treffer (A1221):* Ein Treffer, den ein Status auf dir aufhebt, kommt im Effekt-Handler als Schaden
+    (Treffer, Block oder Parade) mit Betrag 0 an. Aufhebend sind Blink („Impervious to most physical attacks“, vom
+    Grimoire der Unantastbarkeit, von Trugweste und Windschild) für physische Treffer und Excellence („Impervious to
+    most attacks“, Heldenkrone) für jeden. Belegt an seinen 18 ACT-Mitschnitten (02.12.–16.12.2026, jeder Treffer
+    eines Gegners auf dich): 26 Treffer mit Betrag 0 unter Blinzeln, alle physisch, davon 13 Auto-Angriffe einer
+    Aktion; unter Blinzeln landeten nur magische Treffer (7, etwa Donnerkeil mit 812 und 819 LP). Unter Exzellenz
+    kamen 4 Treffer, alle mit Betrag 0: zwei Auto-Angriffe (einer geblockt), Donnerkeil und Wilde Aura (magisch,
+    Wilde Aura geblockt). Betrag 0 ohne einen dieser Status kommt auch im Crucible vor (Einsturz, Stein, Wilde Aura):
+    Mechaniken ohne Schaden. Als aufgehoben zählt deshalb nur ein Treffer mit Betrag 0, während ein Status auf dir
+    steht, dessen Wirktext ihn aufhebt (physisch: „Impervious to most physical attacks“; jede Art: „Impervious to most
+    attacks“); den Wirktext liest RSR aus dem Statusblatt, nicht aus einer Liste von Status-Ids.
+    - *Bisher:* Die Messung verwarf jeden Treffer mit Betrag 0. Er fehlte in der Trefferfolge des schwersten Kampfs
+      und in der Last. Im Kampf hieß das: Die Bewertung rechnete die Wirkung eines getragenen Blink-Teils auf eine
+      Folge, aus der es seine Treffer schon entfernt hatte; Verkauf und Tausch wogen Trugweste und Windschild zu
+      niedrig, ein Windschild konnte gegen ein schwächeres Teil gehen, und danach landeten die zuvor aufgehobenen
+      Treffer. Die gelernte Last ohne Ausrüstung lag um die Treffer zu niedrig, die das Grimoire der Unantastbarkeit
+      aufhob, und mit ihr die Vorhersage, was der Kampf beim nächsten Mal kostet, wenn das Grimoire nicht wieder
+      geht; für die Grimoire-Treffer des 13.12. abends (fünf Auto-Angriffe von je rund 125 LP) sind das rund 600 LP.
+    - *Regel:* Ein aufgehobener Treffer geht mit geschätztem Betrag in die Trefferfolge und in die Last des Kampfs
+      ein, mit seiner Art, seinem Element und seinem Ausgang. Der Betrag ist der Mittelwert der landenden Treffer
+      derselben Aktion mit demselben Ausgang (Treffer, Block, Parade) im selben Kampf; ohne solchen der derselben
+      Aktion mit jedem Ausgang; ohne solchen der aller landenden Treffer derselben Art im Kampf; ohne jeden Vergleich
+      bleibt er ungezählt. Während des Kampfs gilt der Wert aus den Treffern bis dahin, am Kampfende der aus dem ganzen
+      Kampf; die Last wird um den Unterschied nachgezogen, bevor RSR sie lernt. Blockanteil und Blockminderung zählen
+      ihn nicht: Ohne Betrag gibt es keinen Blockschnitt, und ob ein aufgehobener Block eine Wirkung beim Block
+      auslöst, ist unbelegt. Die Bewertung behandelt ihn wie jeden Treffer der Folge: Für eine Ausrüstung ohne
+      aufhebende Wirkung landet er, mit ihr fängt sie ihn nach ihrer Rate.
+    - *Herausrechnen der Ausrüstung:* Die Last enthält damit, was auf dich zielte, das Aufgehobene eingeschlossen. Wo
+      RSR die Last auf „ohne Ausrüstung“ zurückrechnet – die gelernte Last je Kampf (`BareShare`) und die Last im Laden
+      über die gehaltenen Teile (`LoadOf`) –, zählt die Ausrüstung ohne ihre aufhebenden Wirkungen (Blink, Excellence);
+      sonst zöge sie den aufgehobenen Teil ein zweites Mal ab. Wo RSR vorhersagt, was mit einer Ausrüstung landet
+      (Vergleich im Laden, Last mit der getragenen Ausrüstung, Rast, Score), zählen sie.
+    - *Messung an den Mitschnitten:* Von den 30 aufgehobenen Treffern hatten 28 einen landenden Treffer derselben
+      Aktion im selben Kampf, 23 davon schon vor sich; 2 (Donnerkeil und Wilde Aura unter Exzellenz) hatten nur
+      Treffer derselben Art.
+    - *Optionen:* (0) Nullvariante: verwerfen wie bisher; Folgen unter *Bisher*. (A) Der Betrag des letzten landenden
+      Treffers derselben Aktion davor: 23 von 30 gezählt, und ein einzelner Ausreißer setzt den Wert. (B) Gewählt:
+      Mittelwert im Kampf mit Rückfall auf Aktion und Art, in Folge und Last, und Herausrechnen ohne die aufhebenden
+      Wirkungen. (C) Nur die Folge, nicht die Last: behebt die Bewertung der Teile; die gelernte Last fehlte dann
+      weiter um die Grimoire-Treffer, weil das Grimoire kein Teil ist und sein Abzug von niemandem zurückgerechnet
+      wird. (D) Das Bit 0x01 im ersten Parameter des Schadenseffekts statt des Status: in allen 30 Fällen gesetzt,
+      aber auch bei einem landenden Treffer (Schockwelle, 18 216 LP) und bei vier Treffern mit Betrag 0 ohne einen der
+      Status in einem Raid; seine Bedeutung ist unbelegt (BossMod deutet die unteren Bits nur vage als Anzeigeeffekt), der
+      Wirktext des Status dagegen sagt, was er aufhebt.
+    - *SWOT von B:* Stärke: Trugweste, Windschild, Heldenkrone und das Grimoire werden auf die Treffer gerechnet, die
+      sie aufheben; die gelernte Last sagt, was der Kampf ohne sie kostet. Schwäche: ein geschätzter Betrag; der
+      Rückfall auf die Art kann einen Auto-Angriff zu hoch schätzen, wenn im Kampf nur schwerere Aktionen derselben Art
+      landeten. Chance: Excellence ist an seinen Treffern gemessen statt nur angenommen. Bedrohung: Eine physische
+      Mechanik ohne Schaden unter Blink zählt mit dem Mittel ihrer Aktion, ohne landenden Vergleich mit dem der Art;
+      die Last wird damit eher zu hoch als zu niedrig, die Vorsicht also eher größer. Bilanz: Überschätzt wird nur
+      im seltenen Rückfall auf die Art, unterschätzt wurde bisher jeder aufgehobene Treffer; B überwiegt.
+    - *Gegenthese:* „Die Last misst, was dich traf; Aufgehobenes gehört nicht hinein.“ Widerlegt für ihren Zweck: Die
+      gelernte Last ist die Vorhersage ohne Ausrüstung und ohne Gegenstände; was ein Teil aufhob, zieht das Herausrechnen
+      nicht ab, und was das Grimoire aufhob, kommt ohne Grimoire beim nächsten Mal an.
+    - *Falsifikation:* Kein Defekt? Widerlegt: Die Messung verwarf jeden Treffer mit Betrag 0 (`RecordTaken`), 30
+      solche Treffer stehen in den Mitschnitten. Option falsch? Die Bewertung könnte einen aufgehobenen Treffer als
+      Auslöser bei erlittenem Schaden (Trugweste) zählen; sie zählt Auslöser nach dem Anteil, der für die gewogene Ausrüstung
+      landet, für die getragene also nach ihrem eigenen Fang – richtig für beide. Ausgeliefert, und nichts ändert
+      sich? Steht der letzte Stapel Blink nicht mehr, wenn der Effekt-Handler den Treffer liest, bleibt dieser Treffer
+      ungezählt. In den Mitschnitten stand der Status bei allen 30 Treffern noch (das Entfernen folgt dem Treffer);
+      ob RSR die Statusliste im Effekt-Handler ebenso liest, ist unbelegt. *Tragende Annahme* mit Messweg: Die Spur
+      „crucible hits:“ nennt je Kampf die aufgehobenen Treffer und ihren geschätzten Betrag; Vorhersage
+      `crucible-nullified-hits-counted`.
   - *Feste Werte (Ausnahmen, A1016):* die Rückfälle 0,28 und 0,21 aus seinen Mitschnitten, bis zehn eigene Blöcke
     gemessen sind; drei ungeblockte Treffer einer Aktion als Vergleich für einen Block; der Takt von 3 s der
     Rehabilitation; der Faktor 2 beim Aufsaugen (der Treffer fällt weg und kommt als LP zurück).

@@ -344,12 +344,13 @@ Ort: Skala für Ausrüstung, Stufe 2.
 Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
 Konzept 21, „Wirkungen außerhalb der Skala“.
 
-### Crucible: getragener Blink unterschätzt sein eigenes Teil · N
+### Crucible: Reflexion hebt in den Mitschnitten keinen magischen Treffer auf · N
 
-Treffer, die ein getragener Blink aufhob, fehlen in der Trefferfolge; Verkauf und Tausch wiegen Trugweste und
-Windschild zu niedrig, und nach einem Tausch landen die zuvor aufgehobenen Treffer.
-Ort: Bewertung der Status bei Treffer und Block.
-Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
+Unter Reflexion (Status 2337, „Reflecting magic back on its caster“) landeten in seinen Mitschnitten alle vier
+magischen Treffer (Donnerkeil 1035 LP, Gesang der Gemarterten dreimal); die Bewertung und die Wahl des Grimoires der
+Reflexion rechnen jeden magischen Treffer in ihrer Dauer als aufgehoben und wiegen sie damit zu hoch.
+Ort: Bewertung der Status bei Treffer und Block; Wahl der Schutzgegenstände.
+Nächster Schritt: Wirktexte und Mitschnitte auf die Angriffe prüfen, die Reflexion zurückwirft (Einzelziel, Fläche).
 Konzept 21, „Wirkungen außerhalb der Skala“.
 
 ### Crucible: Endfenster für Heilung, Schaden und Stärkung zählt je Art getrennt · N
@@ -1661,10 +1662,10 @@ Ort: Skala für Ausrüstung, Stufen 2 und 4.
 Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
 Konzept 21, „Wirkungen außerhalb der Skala“.
 
-### Crucible: Bewertung zählt keine Stapel und keine Teilwirkung von Excellence · N
+### Crucible: Bewertung zählt keine Stapel des Schützenden Schilds · N
 
-Wie viele Stapel des Schützenden Schilds zum Treffer stehen und ob Excellence jeden Angriff aufhebt, legt die
-Bewertung nicht fest; der Schild wiegt je nach Lesart 5 oder bis 40 % auf die magischen Treffer.
+Wie viele Stapel des Schützenden Schilds zum Treffer stehen, legt die Bewertung nicht fest; der Schild wiegt je nach
+Lesart 5 oder bis 40 % auf die magischen Treffer.
 Ort: Bewertung der Status bei Treffer und Block.
 Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
 Konzept 21, „Wirkungen außerhalb der Skala“.

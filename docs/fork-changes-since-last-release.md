@@ -143,6 +143,11 @@ What this release changes in the fight. For the whole distance from upstream, se
   weave window - the danger its potion already went for, at the same price. Before, the bonus held the throw back and
   the familiar fell where no potion could cover it.
 - **The familiar's potion before any measured hit reads the forecast health**, as `Use HP potions below this HP` does.
+- **Hits that Blink or Excellence nullified now count.** They arrive with no damage and were left out: gear granting
+  Blink was weighed on hits it had already taken away, so it could be sold or swapped for less, after which those hits
+  landed; and the load learned for a fight lacked what the Tome of the Impervious nullified. Each such hit now counts
+  with the mean of its action's hits that landed in the fight, in the heaviest fight's hits and in the fight's load;
+  taking a load back to no gear leaves out what the gear nullifies, so nothing counts twice.
 
 - **Capture is blocked only by your own Interest Captured mark**, not by another player's.
 - **Rally and Rallying Cheer wait in a chain whose side follows anyway**, as the option text says; only full stacks

@@ -211,7 +211,6 @@ internal static partial class CrucibleBoard
 	// worn; the damage per aspect. Until measured, 19 Crucible ACT logs (2549 hits on the player): 28 % of
 	// the hits blocked, a block cut 21 % without block strength - fallbacks from measurement, not game values.
 	private static int _hitsLanded, _hitsBlocked;
-	private static readonly Dictionary<uint, (double Sum, int Hits)> _plainByAction = [];
 	private static (double Sum, int Blocks) _blockCuts;
 	private static readonly Dictionary<byte, double> _takenByAspect = [];
 	private static double _takenAspected;
@@ -309,10 +308,11 @@ internal static partial class CrucibleBoard
 	}
 
 	// A661: a fight's damage taken back to the player without his gear - his maximum HP, the damage he takes, his physical
-	// and magic vulnerability and evasion, as the shop weighs them.
+	// and magic vulnerability and evasion, as the shop weighs them. A1221: without what the gear nullifies, which the load
+	// holds already.
 	private static float BareShare(FightLoad load, uint maxHp)
 	{
-		var (hp, taken, physical, magic) = Rotations.Limited.Beastmaster.BeastmasterRotation.WornFactors();
+		var (hp, taken, physical, magic) = Rotations.Limited.Beastmaster.BeastmasterRotation.WornFactors(true);
 		var bare = maxHp / Math.Max(hp, float.Epsilon);
 		return (float)(((load.Physical / Math.Max(physical, float.Epsilon)) + (load.Magic / Math.Max(magic, float.Epsilon))
 			+ load.Other) / Math.Max(taken, float.Epsilon) / bare);
@@ -2524,16 +2524,18 @@ internal static partial class CrucibleBoard
 		if (blocked)
 		{
 			_hitsBlocked++;
-			if (_plainByAction.TryGetValue(action, out var plain) && plain.Hits >= PlainHitsForCut && plain.Sum > 0d)
+			if (_landedByAction.TryGetValue((action, HitOutcome.Plain), out var plain) && plain.Hits >= PlainHitsForCut && plain.Sum > 0d)
 			{
 				var cut = 1d - (amount / (plain.Sum / plain.Hits));
 				_blockCuts = (_blockCuts.Sum + (Math.Max(0d, cut) / (1d + WornBlockStrength)), _blockCuts.Blocks + 1);
 			}
 		}
-		else if (!parried)
-		{
-			_plainByAction[action] = _plainByAction.TryGetValue(action, out var plain) ? (plain.Sum + amount, plain.Hits + 1) : (amount, 1);
-		}
+
+		// A1221: per action and outcome, and per kind, what landed in this fight - the estimate of a nullified hit, and the
+		// plain hits a block is cut against.
+		var outcome = Outcome(blocked, parried);
+		_landedByAction[(action, outcome)] = _landedByAction.TryGetValue((action, outcome), out var landed)
+			? (landed.Sum + amount, landed.Hits + 1) : (amount, 1);
 
 		_takenByAspect[aspect] = (_takenByAspect.TryGetValue(aspect, out var byAspect) ? byAspect : 0d) + amount;
 		_takenAspected += amount;
@@ -2542,23 +2544,10 @@ internal static partial class CrucibleBoard
 		_takenAll += amount;
 		_takenAuto += autoAttack ? amount : 0u;
 
-		var kind = AttackTypeKind.IsPhysical(attackType) ? HitKind.Physical
-			: AttackTypeKind.IsMagic(attackType) ? HitKind.Magic
-			: HitKind.Other;
-		_fightLoad = kind switch
-		{
-			HitKind.Physical => _fightLoad with { Physical = _fightLoad.Physical + amount },
-			HitKind.Magic => _fightLoad with { Magic = _fightLoad.Magic + amount },
-			_ => _fightLoad with { Other = _fightLoad.Other + amount },
-		};
-
-		var now = DateTime.Now;
-		if (_fightHits.Count == 0)
-		{
-			_fightFirstHit = now;
-		}
-
-		_fightHits.Add(new Hit((now - _fightFirstHit).TotalSeconds, amount, kind, blocked, aspect));
+		var kind = KindOf(attackType);
+		AddLoad(kind, amount);
+		_landedByKind[(int)kind] = (_landedByKind[(int)kind].Sum + amount, _landedByKind[(int)kind].Hits + 1);
+		AddFightHit(amount, kind, blocked, aspect);
 	}
 
 	/// <summary>
@@ -2856,6 +2845,8 @@ internal static partial class CrucibleBoard
 	// learned load of this fight, should it be its heaviest.
 	private static void FinishLoad()
 	{
+		// A1221: the nullified hits with the whole fight's estimate, before the load is learned.
+		SettleNullified();
 		LearnLoad();
 
 		// A1022: the fight's length, from its telling.
@@ -2867,7 +2858,7 @@ internal static partial class CrucibleBoard
 		}
 
 		// A1016: what the gear's block strength and absorbing are weighed with (concept 21, "Wirkungen außerhalb der Skala").
-		if (_hitsLanded > 0)
+		if (_hitsLanded > 0 || _nullified.Count > 0)
 		{
 			var aspects = new List<string>();
 			foreach (var (aspect, taken) in _takenByAspect)
@@ -2881,7 +2872,7 @@ internal static partial class CrucibleBoard
 			DefenseTrace.Line($"crucible hits: {_hitsBlocked} of {_hitsLanded} hits on you blocked - {BlockShare:P0}"
 				+ (_hitsBlocked >= BlocksMeasured ? string.Empty : " (fallback, fewer than ten blocks)") + $"; a block cuts {BlockCut:P0} "
 				+ $"x (1 + block strength) over {_blockCuts.Blocks} measured" + (_blockCuts.Blocks >= BlocksMeasured ? string.Empty : " (fallback)")
-				+ $"; damage by aspect: {(aspects.Count > 0 ? string.Join(", ", aspects) : "none aspected")}");
+				+ $"; damage by aspect: {(aspects.Count > 0 ? string.Join(", ", aspects) : "none aspected")}" + NullifiedNote());
 		}
 		if (_areaLoadsIn != _tracedArea)
 		{
@@ -2905,7 +2896,7 @@ internal static partial class CrucibleBoard
 		_allLoads = Add(_allLoads, _fightLoad);
 		_fightLoad = default;
 		_fightHits.Clear();
-		_plainByAction.Clear();
+		ClearNullified();
 		_stretchFights++;
 		_runFights++;
 
