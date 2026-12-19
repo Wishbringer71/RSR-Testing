@@ -585,13 +585,12 @@ sie nicht hat. Ort: `heal_policy_model.py`, Konzept 18. Nächster Schritt: je Ve
 Unterschiede über dem Rauschen liegen (gepaarte Zählung wie `--sample-cap`), dann die Zahlen und Aussagen in Konzept
 18 nachziehen.
 
-### Zitate im Code und die Dokumentprüfung D3
+### Konzept 20, D3: „steht im Code“ lässt die Richtung der Prüfung offen
 
-Seine Frage vom 19.12.2026, gestellt mit „danach“: „ich habe schon mal die vorgabe gemacht, dass zitate nichts im code
-verloren haben. warum d3 dagegen?“ D3 (`check_doc_currency.py`) verlangt, dass ein englisches Zitat in einem Dokument
-als String-Literal im Code steht. Ohne Wirkung im Kampf. Nächster Schritt: seine Vorgabe im Wortlaut am Archiv belegen,
-klären, was D3 im Code verlangt und was es dort hineinbringt (Kommentare, Literale), und ihm die Frage beantworten;
-danach, was er dazu aufträgt. Maßstab: `code.md`, „Kommentare“; Konzept 20, „Aktualität der Dokumente“, D3.
+Die Beschreibung von D3 („Jeder zitierte englische Text ab drei Wörtern steht im Code“) liest sich, als verlange D3
+Zitate im Code; D3 prüft aber Texte des Plugins, die ein Konzept wiedergibt (Option, Tooltip, Spurzeile), gegen die
+Literale des Codes ohne Kommentare, und berichtigt wird das Konzept. Ohne Wirkung im Kampf. Nächster Schritt: Wortlaut
+und Richtung der Berichtigung in Konzept 20, „Aktualität der Dokumente“, D3, festschreiben.
 
 ### Regeln als Arbeitsanweisungen, Konkretisierung in einer Kommentierung
 

@@ -169,6 +169,7 @@
  "StartAreaTargetingMode": "ffxiv_dx11.exe 2026.11.25, Funktionsname aus FFXIVClientStructs ida/data.yml a437db3 (19.12.2026)",
  "StatusDrivenForcedMarch": "BossModReborn 7a157cc (13.12.2026), BossMod/Encounters/Components/ForcedMarch.cs",
  "StatusGainSelf": "Lumina.Excel.dll der Dalamud-Verteilung, Typ oder Member",
+ "StayMove": "BossModReborn e5bdd0b (18.12.2026), BossMod/Encounters/Components/StayMove.cs",
  "SustainGCD": "verworfene Option A1, nie gebaut (Konzept 04)",
  "SwapBlueMageActionSlots": "FFXIVClientStructs.dll der Dalamud-Verteilung, Typ oder Member",
  "SwitchToIdle": "BossModReborn 7a157cc (13.12.2026), BossMod/Automation/Movement/AICommands.cs",

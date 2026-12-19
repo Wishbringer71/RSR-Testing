@@ -38669,6 +38669,28 @@ Code (REGEL „Input“). Konzept 03, „Status, unter denen nicht gehandelt wer
   Frage ist entfernt.
 - *Prüfgrad:* statisch (Code beider Werkzeuge), Mitschnitt; kein Code geändert.
 
+### A1209 · Seine Frage: warum D3 gegen die Vorgabe „keine Zitate im Code“ verstößt (19.12.2026)
+
+Seine Frage vom 19.12.2026, mit „danach“: „ich habe schon mal die vorgabe gemacht, dass zitate nichts im code verloren
+haben. warum d3 dagegen?“ Eingeordnet als Frage: beantwortet, Defekt ins TODO, kein Code (REGEL „Input“).
+- *Seine Vorgabe:* A1051, 11.12.2026: Codekommentare erklären, was der Code bewirken soll, keine persönlichen
+  Anmerkungen; `code.md`, „Kommentare“: kein Zitat aus dem Gespräch. Durchgesetzt von `check_code_comments.py`.
+- *Was D3 tut:* `check_doc_currency.py`, D3 (Konzept 20, „Aktualität der Dokumente“): Gibt ein Konzept einen englischen
+  Text von drei Wörtern und mehr in Anführungszeichen wieder, muss er als Literal oder Ressource im Code stehen, sonst
+  in `doc_quotes_foreign.json` mit Herkunft. Der Code wird dafür ohne Kommentare gelesen (`check_doc_currency.py`,
+  Zeile 48 und die Funktion der Literale). Geprüft wird das Konzept gegen den Code, nicht umgekehrt.
+- *Antwort:* D3 verstößt nicht gegen die Vorgabe. Es bringt nichts in den Code: Ein Zitat in einem Kommentar zählt für
+  D3 nicht, ein fremdes Zitat geht in die Liste. D3 schützt davor, dass ein Konzept einen Optionstext oder eine
+  Spurzeile nennt, die das Plugin nicht zeigt oder nicht schreibt. Den Anlass seiner Frage gab meine Meldung „D3
+  verlangt, dass ein Zitat im Konzept im Code steht“: Dort entfernte ich ein Zitat einer Commit-Nachricht aus einem
+  Konzept, weil D3 es gesperrt hätte; die Meldung nannte die Richtung nicht.
+- *Gegenposition, geprüft:* D3 verleite dazu, einen Text im Code an ein Konzept anzupassen, damit die Prüfung besteht.
+  Hält teilweise: D3 meldet nur, dass Konzept und Code verschieden sind; keine Regel legt fest, dass das Konzept
+  berichtigt wird und nicht der Text im Code.
+  Die Richtung gehört in die Beschreibung von D3 (TODO, „Konzept 20, D3: „steht im Code“ lässt die Richtung der
+  Prüfung offen“).
+- *Prüfgrad:* statisch an Prüfskript, Regeldateien und Archiv.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
