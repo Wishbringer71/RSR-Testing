@@ -455,7 +455,7 @@ flowchart TD
     C --> D
     D --> E{Combo-Darstellung}
     E -- "DRG SAM NIN RPR" --> F[if-Kette]
-    E -- "VPR" --> G[switch über Status-Tupel]
+    E -- "VPR; RPR bei Enhanced-Status" --> G[switch über Status-Tupel]
     E -- "MNK" --> H[Formen-Automat]
     F --> I[AoE-Zweig]
     G --> I

@@ -759,11 +759,18 @@ Potenz), bei Knappheit gehen 400 MP für höchstens einen Füller, die der Heilu
 nicht an (höchstens rund 70 Potenz je Lauf-GCD). Nächster Schritt: Loop zum MP-Stand gegen den Bedarf als Maß, gegen
 Konzept 07 und 11. Konzept 03, C6, „Ein DoT vor seiner Zeit“.
 
-### Monk: Flächen-GCDs unter Perfect Balance ab zwei Gegnern · N
+### Ninja-Basis: Armor Crush bei 4 Kazematoi · N
 
-Nach den Wirktexten gewinnt die Fläche erst ab drei Gegnern (ohne Fury) oder vier (mit Fury); ab zwei verliert der Monk
-je GCD rund 200 Potenz, drei GCDs je Perfect Balance. Nächster Schritt: Loop zur Schwelle über den Potenzvergleich, die
-Stellung in 3 Yalm getrennt. Konzept 01, „MNK“, „Perfect Balance in der Fläche“.
+Die Sperre von Armor Crush in `NinjaRotation` lässt ihn bei 4 Kazematoi zu; die Leiste fasst 5, ein Stapel verfällt und
+mit ihm +100 Potenz eines Aeolian Edge. `NIN_Reborn` sperrt selbst ab 4; betroffen sind Rotationen ohne eigene Grenze.
+Nächster Schritt: Grenze in der Basis aus Leiste und Gewinn ableiten, Wirkung auf fremde Rotationen nennen. Konzept 01,
+„NIN“, „Armor Crush nur bei höchstens 3 Kazematoi“.
+
+### Monk: Flächen-GCDs bei drei Gegnern mit Fury · N
+
+Mit Fury gewinnt die Fläche erst ab vier Gegnern; die Flächen-GCDs kommen ab drei (`AoeCount` 3), auf genau drei verliert
+der Monk je Flächen-GCD 10 bis 120 Potenz. Nächster Schritt: Loop zur Schwelle über den Potenzvergleich, die Stellung in
+3 Yalm getrennt. Konzept 01, „MNK“, „Perfect Balance in der Fläche“.
 
 ### Samurai: Fernangriff beim Herankommen und in den ersten 15 GCDs · N
 
@@ -1657,14 +1664,6 @@ bestätigt haben; beim nächsten Auftreten bekommt der Markierte keine markerbas
 Ort: `TankbusterMarkerWatch`.
 Nächster Schritt: Loop zur Konstruktion im Konzept, Code in Schritt 3.
 Konzept 09, „Tankbuster-Marker: Erkennung und Negativliste“.
-
-### Maschinist: Hypercharged wartet gegen Trash auf Wildfire · N
-
-Mit Wildfire nur auf Bossen wartet die freie Überhitzung aus Barrel Stabilizer gegen Trash bis zur letzten Gelegenheit;
-stirbt das Rudel vorher, gehen die fünf Schüsse an das nächste oder verfallen.
-Ort: Rückfall vor Ablauf des Maschinisten.
-Nächster Schritt: Loop zur Konstruktion im Konzept, Code in Schritt 3.
-Konzept 01, MCH, „Hypercharged fällt in der letzten Gelegenheit, wenn Wildfire ausbleibt“.
 
 ### Tänzer: Partnerwechsel gegen Standard Finish und Devilment des alten Partners · N
 

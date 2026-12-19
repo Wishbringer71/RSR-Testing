@@ -6504,7 +6504,7 @@ ist.
   - Schnitter, Soulsow „Cast time is instant when used outside of battle“: genutzt außerhalb des Kampfs und in der Pause
     (Konzept 01, RPR, „Soulsow in der Pause“, A271).
   - *Schwarzmagier, Umbral Soul*
-    „Grants Umbral Ice III and 3 Umbral Hearts, and also restores 10,000 MP when used while outside of combat. Can only be executed while under the effect of Umbral Ice.“ Genutzt, ohne Gegner in Reichweite außerhalb des Kampfs und im Kampf (Konzept 01, „BLM“, „Pause zwischen zwei Rudeln (Stufe 6)“).
+    „Grants Umbral Ice III and 3 Umbral Hearts, and also restores 10,000 MP when used while outside of combat. Can only be executed while under the effect of Umbral Ice.“ Genutzt, ohne Gegner in Reichweite außerhalb des Kampfs und im Kampf (Konzept 01, „BLM“, „Pause zwischen zwei Rudeln (Stufe 1)“).
 - *Ladungen für das Fenster der Gruppe und den Trank:* Maschinist, Doppelschach und Schachmatt (Konzept 01, „MCH“,
   „Ladungen für das Fenster der Gruppe und den Trank“); die Größe dahinter gilt für alle Jobs (K3, *`DamageWindowOpen` –
   Raidbuff liegt an*).

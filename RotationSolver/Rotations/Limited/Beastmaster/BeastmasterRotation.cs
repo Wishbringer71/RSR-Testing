@@ -1424,8 +1424,9 @@ public partial class BeastmasterRotation
 	static partial void ModifyCapturePvE(ref ActionSetting setting)
 	{
 		setting.StatusProvide = [StatusID.CapturingInterest];
-		setting.StatusFromSelf = false;
-		// Not on a target already marked - it needed and refused the same status at once, so it never went (A487).
+		// Not on a target already marked by you - it needed and refused the same status at once, so it never went (A487).
+		// Only your own mark counts, as for Capturing Interest (HasCapturingInterest): the chance is each player's own and
+		// needs your own Capture (concept 01, "Was gilt beim Anfreunden"). Both statuses come from the player.
 		setting.TargetStatusProvide = [StatusID.InterestCaptured];
 		setting.IsFriendly = false;
 		setting.CanTarget = static t => CaptureDue(t);

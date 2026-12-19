@@ -37599,6 +37599,50 @@ Gewollte tut (K); Code berichtigt, wo das Konzept oder der Optionstext gilt (C);
   Spur weder den Lauf noch das Horn je Zeile nennt; ein späterer Lauf in derselben Sitzung brächte die erste Zeile zu
   Recht wieder.
 
+### A1189 · Schritt 3: Code gegen Konzept 01 (Jobs), 14 Funde geprüft (19.12.2026)
+
+Schritt 3 seines Auftrags vom 16.12.2026 („danach vergleich code vs. konzepte im vollen kritischen loop“), am Stand
+383ad5f5c. Der Abgleich las Konzept 01 gegen den Code; jeden der 14 Funde (01-1 bis 01-14) habe ich selbst am Code
+geprüft und eingeordnet: Konzept berichtigt, wo der Code das Gewollte tut (K); Code berichtigt, wo das Konzept oder der
+Optionstext gilt (C).
+- *K, Konzept 01 berichtigt:* 01-1 Leitern nach dem Code: Weißmagier mit der Lilie im Laufen als Stufe 9; Astrologe mit
+  Macrocosmos in eine gelernte Trefferserie als Stufe 1; Gelehrter mit Adloquium auf den Tank, wenn Recitation abläuft
+  (A314), und der Bio-Kette mit Art of War und Broil; Schnitter mit Soulsow außerhalb des Kampfes oder ohne Gegner als
+  Stufe 0 und Perfectio vor dem DoT; Schwarzmagier neu (Pause zwischen zwei Rudeln, Element mit Manafont und Polyglot,
+  Bewegung mit Scathe), auch im Verweis in Konzept 03. 01-2 Gunbreaker unter Stufe 72 zählt Gegner nur für Sonic Break
+  (`SonicBreakWorthIn`). 01-3 Monk: die Schwelle 2 gilt für Perfect Balance (`AutoPB_AOE`), die Flächen-GCDs kommen ab
+  drei Gegnern; der TODO-Eintrag heißt jetzt „Monk: Flächen-GCDs bei drei Gegnern mit Fury“. 01-4 Dragoon: Life Surge
+  auf einen Nebenfinisher im letzten GCD von Battle Litany nur unter Life of the Dragon. 01-5 Ninja: die Grenze von drei
+  Kazematoi sitzt in `NIN_Reborn`, die Basis lässt Armor Crush bis vier zu; neuer TODO-Defekt „Ninja-Basis: Armor Crush
+  bei 4 Kazematoi“. 01-6 und 01-7 Samurai: Fuga ist im Spiel ein Kegel, die Rotation zählt einen Kreis um den Spieler
+  (Preis im Konzept); Ogi geht ab zwei getroffenen Zielen. 01-8 Viper: mit dem Schnitter einer von zwei Jobs mit
+  `switch` über Status-Tupel, auch im Diagramm in Konzept 02. 01-9 Maschinist: die Ladungen gehen nur in der Überhitzung
+  oder im Schadensfenster (A1078). 01-10 Maschinist: gegen Trash nimmt derselbe Zweig auch Hypercharged; der
+  TODO-Eintrag „Maschinist: Hypercharged wartet gegen Trash auf Wildfire“ entfällt, der Code tut das Gewollte. 01-11
+  Schwarzmagier im Laufen: Paradox, dann Xenoglossy und Foul vor Thunder, Triplecast und Swiftcast.
+- *C, Code berichtigt:* 01-12 Blaumagier: Mette marcato (Conviction Marcato unter Winged Redemption, 440 statt 220)
+  steht in `SpendCooldowns` an erster Stelle; vorher kam es nach allen anderen Abklingzeiten, und Winged Redemption (10 s) konnte in einer Folge mit mehreren bereiten Abklingzeiten ablaufen *[Schätzung: aus der Reihenfolge, nicht gemessen]*. 01-13 Beastmaster, Anfreunden: Eine fremde Markierung
+  (Interest Captured, 4626) sperrte Capture, weil Aktion und `CaptureDue` jede Quelle zählten; das Konzept sagt, nur die
+  eigene sperrt. Beide prüfen jetzt nur die eigene; Capturing Interest auf dem Spieler (4624) zählt ebenfalls nur aus
+  der eigenen Quelle. Gemessen im Mitschnitt vom 07.12.2026: jede Zeile beider Status trägt den Spieler als Quelle. Ob
+  das Spiel Capture auf ein fremd markiertes Ziel annimmt, prüft `GetActionStatus` mit dem Ziel; die Quelle der
+  Spielregel ist eine Gemeinschaftsseite (unbelegt). 01-14 Beastmaster, Rally und Rallying Cheer: In einer Kette, deren
+  Seite ohnehin folgen konnte, fielen sie durch `CarryChain` und füllten danach doch auf, weil `RefillWaitsForChain` nur
+  außerhalb einer Kette wartete; ihre TP gingen in dieselbe Dressur oder Axt statt in eine weitere Kombo, gegen den
+  Optionstext („in a chain they refill the side completing the next combo“). Sie warten jetzt überall, außer bei vollen
+  Stapeln. Konzept 01 nennt dazu das Auffüllfenster 100 bis 250 TP, die Grenze unter Stufe 50 für Rally und den Fall ab
+  Stufe 50 als eigene Regel.
+- *Umfang:* 14 von 14 Funden zu Konzept 01 eingeordnet: 11 K (01-1 bis 01-11), 3 C (01-12 bis 01-14), keiner verworfen;
+  01-12 war als K gemeldet und ist C, 01-14 als K oder C.
+- *Prüfgrad:* statisch am Code, Compile (0 Fehler), Prüfskripte, Mitschnitt vom 07.12.2026 für die Quelle der
+  Anfreunden-Status; keine Laufzeitbeobachtung der Änderungen.
+- *Vorhersage:* ACT-Mitschnitt, Beastmaster ab Stufe 40, Option „Keep Rally and Rallying Cheer to carry a combo chain
+  on“ an: In einer Kette folgt Rallying Cheer (44904) oder Rally (44905) mit weniger als drei Stapeln nur, wenn die Spur
+  dazu „bst chain: … carries chain …“ schreibt; steht ein Auffüller ohne diese Zeile vor einer Dressur oder Axt
+  derselben Kette, wirkt die Änderung nicht. Blaumagier mit Winged Reprobation: Mette marcato kommt im ersten Fenster
+  von Winged Redemption. Nicht maschinenlesbar eingetragen, weil die Spur Auffüller ohne Kette und Blaumagier nicht
+  schreibt.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

@@ -385,14 +385,14 @@ public partial class BeastmasterRotation
 
 	/// <summary>
 	/// A1 and A2 of concept 01 ("Was gilt beim Anfreunden", A487, A525): <paramref name="target"/> can become a familiar
-	/// the player has not got, is not marked, not above his level, the game would take Capture on it - and waiting for
-	/// the next weaponskill could let it fall before that mark arrives (<see cref="CaptureNow"/>), so the mark is sure
-	/// to land at the least HP that allows it.
+	/// the player has not got, is not marked by the player, not above his level, the game would take Capture on it - and
+	/// waiting for the next weaponskill could let it fall before that mark arrives (<see cref="CaptureNow"/>), so the mark
+	/// is sure to land at the least HP that allows it.
 	/// </summary>
 	public static unsafe bool CaptureDue(IBattleChara target)
 	{
 		var player = Player;
-		if (player == null || target.Level > player.Level || target.HasStatus(false, StatusID.InterestCaptured))
+		if (player == null || target.Level > player.Level || target.HasStatus(true, StatusID.InterestCaptured))
 		{
 			return false;
 		}

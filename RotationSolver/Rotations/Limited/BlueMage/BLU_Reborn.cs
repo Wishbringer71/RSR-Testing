@@ -501,6 +501,14 @@ public sealed class BLU_Reborn : BlueMageRotation
 
 	private bool SpendCooldowns(out IAction? act)
 	{
+		// The fourth Winged Reprobation grants Winged Redemption for 10 s, which lifts Conviction Marcato from 220 to 440;
+		// RSR never cast Marcato (D11, A508). First of the cooldowns (concept 01, "Stufe 2, Synergien"): the others keep
+		// their recast a GCD longer, Winged Redemption runs out within about four GCDs.
+		if (StatusHelper.PlayerHasStatus(true, StatusID.WingedRedemption) && ConvictionMarcatoPvE.CanUse(out act))
+		{
+			return true;
+		}
+
 		// Whistle, then Tingle, then Triple Trident: each enhancer as many GCDs ahead as enhancers are still missing. The old
 		// condition asked for Tingle as the last GCD, which Tingle's own status never let happen (D8, A507).
 		if (TripleTridentPvE.Info.IsOnSlot)
@@ -550,13 +558,6 @@ public sealed class BLU_Reborn : BlueMageRotation
 		// Shares its recast with the Rose, which takes it first where it is in the set; a cone for a pack only, its 2 s cast
 		// loses to Sonic Boom on one target (concept 01, "Angriffs- und Kontrollzauber", A944).
 		if (RubyDynamicsPvE.CanUse(out act) && OverSonicBoom(RubyDynamicsPvE) && MayTakeGateRecast(RubyDynamicsPvE))
-		{
-			return true;
-		}
-
-		// The fourth Winged Reprobation grants Winged Redemption for 10 s, which lifts Conviction Marcato from 220 to 440;
-		// RSR never cast Marcato (D11, A508).
-		if (StatusHelper.PlayerHasStatus(true, StatusID.WingedRedemption) && ConvictionMarcatoPvE.CanUse(out act))
 		{
 			return true;
 		}

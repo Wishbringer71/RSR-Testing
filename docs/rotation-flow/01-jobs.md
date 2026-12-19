@@ -100,7 +100,7 @@ nicht, und RSR schreibt keine Zeile dazu.
 | keine eigene | Die Königin geht auf eine fallende Gruppe nur, solange die Batterie nicht bis zum nächsten Kampf bleibt | MCH, „Die Königin auf einer fallenden Gruppe“ | A591 | Spurzeile beim ersten Befund zur Batterie |
 | keine eigene; Abgleich mit The Balance | Die Necrotize der ungeraden Minute fallen unter Searing Light; Energy Drain kommt höchstens einen GCD nach seiner Abklingzeit | SMN, „Die Necrotize der ungeraden Minute warten auf das Zwei-Minuten-Fenster“ | A375, A952 | nächster Beschwörer-Mitschnitt: Abstand zweier Energy Drain oder Energy Siphon (A952, keine Spurzeile) |
 | keine eigene; sein Mitschnitt vom 26.10.2026 | Ifrit kommt vor der eingestellten Folge, wenn er still steht, das Ziel in Zyklon-Reichweite liegt und kein Searing Light läuft | SMN, „Eine offene Gunst verfällt mit der nächsten Beschwörung“, *Ifrit vor* | A499; `smn_phase_potency.py` | Beschwörer-Mitschnitt: in jeder Runde, in der Ifrit vor Garuda kommt, eine Zeile 21 von Crimson Cyclone vor der nächsten Beschwörung (Zeile 21 einer Primal- oder Demi-Beschwörung) |
-| keine eigene; sein Mitschnitt vom 15.11.2026 | Life Surge trägt unter Battle Litany Heavens' Thrust oder Drakesbane, einen Nebenfinisher nur im letzten GCD von Battle Litany | DRG, „Life Surge nur auf die großen Finisher“ | A933 | Dragoon-Mitschnitt: unter Battle Litany folgt auf jede Zeile 21 von Life Surge eine Zeile 21 von Heavens' Thrust oder Drakesbane, ein Nebenfinisher nur, wenn Battle Litany binnen eines GCD endet (Zeile 30) |
+| keine eigene; sein Mitschnitt vom 15.11.2026 | Life Surge trägt unter Battle Litany Heavens' Thrust oder Drakesbane, einen Nebenfinisher nur im letzten GCD von Battle Litany unter Life of the Dragon | DRG, „Life Surge nur auf die großen Finisher“ | A933 | Dragoon-Mitschnitt: unter Battle Litany folgt auf jede Zeile 21 von Life Surge eine Zeile 21 von Heavens' Thrust oder Drakesbane, ein Nebenfinisher nur, wenn Battle Litany binnen eines GCD endet (Zeile 30) |
 | keine eigene; Abgleich mit The Balance | Das gerade Fenster bekommt beide Perfect Balance, keine Ladung läuft über | MNK, „Perfect Balance und das Burstfenster“ | A412; `monk_balance_model.py` | Mitschnitt mit Monk: zwei Zeilen 21 von Perfect Balance unter jedem geraden Brotherhood (Zeilen 26 und 30); Abstand zweier Perfect Balance nie über der Ladezeit beider Ladungen |
 | sein Ziel vom 19.11.2026: nicht hinter The Balance | Eine Solar-Folge geht von der schwächsten zur stärksten Fertigkeit | MNK, „Perfect Balance und das Burstfenster“, *Die Solar-Folge* | A963; `monk_balance_model.py` | nächster Monk-Mitschnitt: Fertigkeiten mit Fury hinter denen ohne (A963, keine Spurzeile) |
 | sein Ziel vom 19.11.2026 | Higanbana geht auch unter Meikyo Shisui; Meikyo verlangt nur Higanbana auf dem Ziel | SAM, „Meikyo Shisui und Higanbana“ | A962; `samurai_balance_model.py` | nächster Samurai-Mitschnitt an einem Ziel: Higanbana unter Meikyo (A962, keine Spurzeile) |
@@ -167,7 +167,8 @@ GeneralGCD
   ├ 6  DoT            Aero-Kette
   ├ 7  Level-Kette    Glare III → Glare → Stone IV → Stone III → Stone II → Stone
   ├ 8  Ressource      Lily-Downtime-Verbrauch
-  └ 9  DoT            Aero-Kette, zweiter Durchgang
+  ├ 9  Ressource      Lilie im Laufen (Konzept 03, „C6 · Zaubernde, wenn kein Zauber startbar ist“)
+  └ 10 DoT            Aero-Kette, zweiter Durchgang
 ```
 
 Einen zweiten Kurzschluss über Thin Air + Raise → `RaiseGCD` gibt es nicht: Er umginge die Einstellung „Hard-cast raise"
@@ -205,15 +206,17 @@ Hook-Profil
 
 GeneralGCD
   ├ 0  Kurzschluss    Swift + Raise → base
-  ├ 1  Sustain        TrySustainAspectedBeneficOnTank
-  ├ 2  AoE            Gravity II → Gravity          (Level-Kette)
-  ├ 3  DoT            Combust III → II → Combust    (Level-Kette)
-  ├ 4  Filler         Fall Malefic → IV → III → II → Malefic  (Level-Kette)
-  └ 5  Bewegung       Combust vor seiner Zeit, wenn kein Zauber startbar ist (Konzept 03,
+  ├ 1  Abwehr         Macrocosmos in eine gelernte Trefferserie, auch ohne Flag der Flächenabwehr
+                      (Konzept 08, A468; Einstellungen MultiHitRestrict, MacrocosmosOnSeries)
+  ├ 2  Sustain        TrySustainAspectedBeneficOnTank
+  ├ 3  AoE            Gravity II → Gravity          (Level-Kette)
+  ├ 4  DoT            Combust III → II → Combust    (Level-Kette)
+  ├ 5  Filler         Fall Malefic → IV → III → II → Malefic  (Level-Kette)
+  └ 6  Bewegung       Combust vor seiner Zeit, wenn kein Zauber startbar ist (Konzept 03,
   „C6 · Zaubernde, wenn kein Zauber startbar ist“, A603)
 ```
 
-Die flachste Heiler-Leiter: drei reine Level-Ketten hintereinander, keine
+Die flachste Heiler-Leiter: nach Macrocosmos und dem Tank-Sustain drei reine Level-Ketten hintereinander, keine
 Ressourcenlogik in `GeneralGCD` (Karten laufen komplett über oGCD-Slots).
 
 **Collective Unconscious ohne Sperre ab Werk** (`AstlockCasting`, ab Werk aus). Die Minderung (−10 %, 10 s) vergibt das
@@ -330,10 +333,11 @@ GeneralGCD
   ├ 0  Kurzschluss    Swift + Raise → base
   ├ 1  Setup          Summon Eos (Pet-Existenz)
   ├ 2  Ressource      MP-Notschwelle
-  ├ 3  Zustand        Party-Scan
-  ├ 4  Prognose       Ballpark-TTK
-  ├ 5  DoT            Bio-Kette
-  └ 6  Bewegung       Ruin II bei Bewegungszeit
+  ├ 3  Schild         Recitation läuft ab, Excogitation klingt ab: kritisches Adloquium auf den Tank (A314)
+  ├ 4  Zustand        Party-Scan
+  ├ 5  Prognose       Ballpark-TTK
+  ├ 6  DoT            Bio-Kette, je Stufe mit Art of War und Broil (Level-Kette)
+  └ 7  Bewegung       Ruin II bei Bewegungszeit
 ```
 
 Einziger Heiler mit `SpeedAbility`. `GeneralAbility` setzt Seraphism (180 s Abklingzeit) in eine gelernte Serie von
@@ -505,8 +509,7 @@ und die Gnashing-Fang-Kette stehen dann vor der Flächen-Combo. Ist die Restzeit
 aus dem Wirktext nicht lesbar, fällt Sonic Break bei drei bis fünf Gegnern wie ohne Zählung (`SonicBreakWorthIn`).
 *Bedrohung:* Wer die Gegnerzahl von Fated Circle hochsetzt, bekommt Burst Strike länger, wie er es einstellt.
 
-*Unter Stufe 72 (ohne Fated Circle)* zählt die Rotation die Gegner nicht: Burst Strike (ab Stufe 30), Sonic Break (ab
-54) und die Gnashing-Fang-Kette (ab 60) stehen vor der Flächen-Combo. In stufensynchronen Dungeons bis Stufe 71 besteht
+*Unter Stufe 72 (ohne Fated Circle)* zählt die Rotation die Gegner nur für Sonic Break: Burst Strike (ab Stufe 30) und die Gnashing-Fang-Kette (ab 60) stehen vor der Flächen-Combo; Sonic Break (ab 54) fällt wie ab Stufe 72 bei mehr als fünf Gegnern aus und bei drei bis fünf nach der Restzeit des Ziels (`SonicBreakWorthIn`). In stufensynchronen Dungeons bis Stufe 71 besteht
 das Fehlerbild des Hinweises damit fort. Der Schaden spricht dort länger für die Kette als ab Stufe 72: ohne
 Continuation (Stufe 60–69) 1500 Potenz auf einem Gegner in drei GCDs gegen 130 je Gegner und GCD aus der Flächen-Combo,
 also 1170 bei drei und 1560 bei vier Gegnern; mit Continuation (Stufe 70–71) 2280 gegen dieselben Werte. Die Abwägung
@@ -557,8 +560,7 @@ Die Combo ist nach Trait-Stufen dupliziert statt datengetrieben (Trait-Duplikate
 Winged Glide zum Ziel, nur von außerhalb der Nahkampfreichweite (`PullGapCloser`; Konzept 02,
 „Der Sprung zum Ziel am Ende des Countdowns", A347).
 
-**Life Surge nur auf die großen Finisher** (A933). Ein Nebenfinisher bekommt Life Surge nur, wenn Battle Litany vor dem
-nächsten GCD endet; dann fiele der große Treffer heraus. Life Surge macht den nächsten Waffenskill kritisch; den größten
+**Life Surge nur auf die großen Finisher** (A933). Ein Nebenfinisher bekommt Life Surge nur, wenn Battle Litany vor dem nächsten GCD endet und Life of the Dragon noch läuft; dann fiele der große Treffer heraus. Ohne Life of the Dragon bleibt die Ladung auch dann (Upstreams Bedingung, beibehalten). Life Surge macht den nächsten Waffenskill kritisch; den größten
 Ertrag bringt er auf den beiden größten, Heavens' Thrust und Drakesbane (je 460 gegen 340 für Lance Barrage, für Chaotic
 Spring und Wheeling Thrust von hinten und für Fang and Claw von der Flanke; Job-Guide, Patch 7.5, gelesen 19.11.2026).
 Upstreams Bedingung (e7d18b6fd) ließ unter Battle Litany und Life of the Dragon jeden Nebenfinisher zu. Im Mitschnitt
@@ -568,8 +570,7 @@ GCDs später (Lance Barrage → Heavens' Thrust, Wheeling Thrust und Fang and Cl
 Thrust → Drakesbane), und zwei Ladungen finden in 20 s Battle Litany drei große Treffer. Im Kampf: 120 Potenz je
 Fehlgriff, mal dem Aufschlag des kritischen Treffers, unter beiden Buffs.
 *Optionen:* (0) Nullvariante: Upstreams Bedingung – unter Battle Litany und Life of the Dragon jeder Nebenfinisher; im
-Mitschnitt gingen beide Ladungen auf Wheeling Thrust und Lance Barrage. (A) Gebaut: die großen Finisher, ein
-Nebenfinisher nur im letzten GCD von Battle Litany. (B) Nur die großen Finisher, auch am Ende von Battle Litany: Eine
+Mitschnitt gingen beide Ladungen auf Wheeling Thrust und Lance Barrage. (A) Gebaut: die großen Finisher, ein Nebenfinisher nur im letzten GCD von Battle Litany unter Life of the Dragon. (B) Nur die großen Finisher, auch am Ende von Battle Litany: Eine
 Ladung, die bis dahin keinen findet, fiele danach ohne den Buff. *Abwägung im Kampf:* (A) stärkt: 120 Potenz mal dem
 kritischen Aufschlag je vermiedenem Fehlgriff, unter beiden Buffs. Schwäche: Im letzten GCD trägt Life Surge nur einen
 Nebenfinisher (340). Chance: Die Potenzen stehen im Job-Guide und folgen dem Patch. Bedrohung: [Schätzung: Verliert der
@@ -594,16 +595,7 @@ Formen-Zustandsautomat statt linearer Combo. Die Heilslots: Konzept 02,
 Thunderclap zum Ziel, nur von außerhalb der Nahkampfreichweite (`PullGapCloser`; Konzept 02,
 „Der Sprung zum Ziel am Ende des Countdowns“, A347).
 
-**Perfect Balance in der Fläche** (allgemeine Regel: Konzept 03, „C3 · AoE-vs-ST-Verzweigung“). Was gilt: Unter Perfect
-Balance nimmt der Monk die Flächen-GCDs, sobald zwei Gegner in 3 Yalm um ihn stehen, damit er in der Mitte des Rudels
-steht („position yourself in the centre of the mobs", Upstreams Kommentar); die Schwelle 2 ist Upstreams Zahl, nicht
-hergeleitet. *Offen, mit Preis* (TODO, „Monk: Flächen-GCDs unter Perfect Balance ab zwei Gegnern“): Nach den Wirktexten
-verliert die Fläche auf zwei Gegnern. Shadow of the Destroyer 120, Four-point Fury 140, Rockbreaker 150 je Gegner
-(5 Yalm um den Spieler) stehen gegen Leaping Opo 260 (mit Fury 460), Rising Raptor 340 (540) und Pouncing Coeurl 310
-(460) (Job-Guide Monk, 16.12.2026): auf zwei Gegnern 240, 280, 300; ohne Fury gewinnt die Fläche ab drei, mit Fury ab
-vier (480, 560, 600). Ab zwei Gegnern verliert der Monk dort je GCD rund 200 Potenz, drei GCDs je Perfect Balance.
-Konstruktion: die Schwelle über den Potenzvergleich wie beim Dunkelritter (`ActionTooltip.AreaOutdamagesSingle`); die
-3 Yalm für die Stellung in der Mitte bleiben davon getrennt.
+**Perfect Balance in der Fläche** (allgemeine Regel: Konzept 03, „C3 · AoE-vs-ST-Verzweigung“). Was gilt: Mit der Einstellung „Auto Use Perfect Balance (aoe aggressive PB dump …)“ (ab Werk an) setzt der Monk Perfect Balance, sobald zwei Gegner in seiner Reichweite (3 Yalm) stehen, damit er in der Mitte des Rudels steht („position yourself in the centre of the mobs“, Upstreams Kommentar); die Schwelle 2 ist Upstreams Zahl, nicht hergeleitet. Welche GCDs er darunter nimmt, entscheidet nicht diese Schwelle, sondern die Gegnerzahl der Flächen-GCDs selbst: Arm of the Destroyer (mit Shadow of the Destroyer), Four-point Fury und Rockbreaker kommen ab drei Gegnern (`AoeCount` 3, in der Aktionsliste einstellbar); auf zwei Gegnern bleiben die Einzelziel-GCDs. Nach den Wirktexten (Job-Guide Monk, 16.12.2026) ist das ohne Fury richtig: Shadow of the Destroyer 120, Four-point Fury 140, Rockbreaker 150 je Gegner (5 Yalm um den Spieler) gegen Leaping Opo 260, Rising Raptor 340, Pouncing Coeurl 310 – auf drei Gegnern 360, 420, 450. *Offen, mit Preis* (TODO, „Monk: Flächen-GCDs bei drei Gegnern mit Fury“): Mit Fury (Leaping Opo 460, Rising Raptor 540, Pouncing Coeurl 460) gewinnt die Fläche erst ab vier Gegnern; auf genau drei verliert der Monk je Flächen-GCD 10 bis 120 Potenz. Konstruktion: die Schwelle über den Potenzvergleich wie beim Dunkelritter (`ActionTooltip.AreaOutdamagesSingle`), die 3 Yalm für die Stellung in der Mitte bleiben davon getrennt.
 
 **Six-sided Star als letzte Waffenfertigkeit** auf dem Ziel (A413; Erkennung: Konzept 03,
 „Der letzte Schlag auf ein Ziel“; Option
@@ -716,17 +708,17 @@ sie anders liegt:
   Doton ab 3 Gegnern selbst, sobald der Ninja steht und das Rudel bleibt (Konzept 03,
   „Schadensflächen erst, wo die Gegner bleiben"); im Anlauf eines Rudels kommt Katon.
 
-**Armor Crush nur bei höchstens 3 Kazematoi** (Sperre der Basisrotation). Armor Crush gibt 2 Kazematoi, die Leiste fasst
-5; darüber verfiele ein Stapel und mit ihm +100 Potenz eines Aeolian Edge. Bei mehr als 3 fällt deshalb Aeolian Edge.
+**Armor Crush nur bei höchstens 3 Kazematoi** (`NIN_Reborn`, `Kazematoi < 4`). Armor Crush gibt 2 Kazematoi, die Leiste fasst 5; darüber verfiele ein Stapel und mit ihm +100 Potenz eines Aeolian Edge. Bei mehr als 3 fällt deshalb Aeolian Edge. Die Sperre der Basisrotation (`NinjaRotation`, Upstream) lässt Armor Crush bis 4 Kazematoi zu; sie greift nur in Rotationen ohne eigene Grenze, und dort verfällt bei 4 ein Stapel (TODO, „Ninja-Basis: Armor Crush bei 4 Kazematoi“).
 The Balance (Ninja Basic Guide): Kazematoi nicht überlaufen lassen (Konzept 14,
 „Schadensausteiler: Ressourcen und Buffs“).
 
 ### RPR
 
 ```
+├ 0  Leerlauf       Soulsow außerhalb des Kampfes oder ohne Gegner in Reichweite (`PrepareHarvestMoon`)
 ├ 1  Combo-Rettung  ablaufende Combo
 ├ 2  Ressource      Gluttony/Executioner
-├ 3  Leerlauf       Soulsow
+├ 3  Burst          Perfectio (`ShouldUsePerfectio`), vor dem DoT
 ├ 4  DoT            Death's Design (mit eigener Refresh-Config)
 ├ 5  Burst          Enshroud / Soul Reaver
 ├ 6  Ressource      Soul Scythe / Soul Slice
@@ -761,18 +753,17 @@ hält der Schnitter Death's Design ohnehin, und die 10 % bekommt Harvest Moon da
 ```
 ├ 1  Burst      Ogi Namikiri / Kaeshi
 ├ 2  AoE        ≥3 Gegner: Tenka/Goken-Zweige
-├ 3  AoE        ≥2 Gegner: Ogi
+├ 3  AoE        Ogi, wenn sein Ziel mehr als einen Gegner trifft
 ├ 4  Buff       Fugetsu/Fuka-Aufrechterhaltung
 ├ 5  Combo      Gekko/Kasha mit Positionals
 └ 6  Opener     High-End-Duty-Sonderfall
 ```
 
-Einziger Job mit expliziter, mehrstufiger Gegnerzahl-Staffelung (≥3 / ≥2)
-direkt in `GeneralGCD`.
+Einziger Job mit zweistufiger Gegnerzahl-Staffelung direkt in `GeneralGCD`: die Iaijutsu-Flächenzweige nach der Gestalt der Flächenkombo (`AoeComboReaches`), Ogi nach den Gegnern, die sein gewähltes Ziel mit trifft (`AffectedTargets`).
 
 **Zählung in der Gestalt der Kombo** (allgemeine Regel: Konzept 03, „C3 · AoE-vs-ST-Verzweigung“). Der Samurai zählt
 nicht in Nahkampfreichweite (3 Yalm), sondern in der Gestalt seiner Flächenkombo: ab Stufe 86 Fuko, 5 Yalm um ihn;
-darunter Fuga, ein Kegel von 8 Yalm vor ihm (Job-Guide Samurai, 16.12.2026; `AoeComboReaches`).
+darunter Fuga, im Spiel ein Kegel von 8 Yalm vor ihm (Job-Guide Samurai, 16.12.2026). Gezählt wird in beiden Fällen ein Kreis mit der Wirkreichweite um ihn (`AoeComboReaches`, `EffectRange`): Unter Stufe 86 zählen auch Gegner neben und hinter ihm, die Fuga nicht trifft; der Samurai nimmt dann die Flächenkombo, wo sie weniger Gegner trifft als gezählt. *Preis:* in stufensynchronen Inhalten unter 86 einzelne Flächen-GCDs zu viel, wenn das Rudel nicht vor ihm steht.
 
 **Fernangriff** (allgemeine Regel: Konzept 03, „Beim Herankommen wartet der Nahkämpfer“). Enpi geht nicht in den ersten
 15 GCDs eines High-End-Kampfs (`CombatElapsedLessGCD(15)`). Die Formel der Warteregel rechnet seine Ressource nicht ein:
@@ -798,7 +789,7 @@ dort ohne Nutzen (Konzept 02, „Bloodbath nur, wo getroffen wird“).
 **Ogi Namikiri fällt in der letzten Gelegenheit, wenn Higanbana ausbleibt** (Baustein: Konzept 03,
 „Rückfälle vor Ablauf“). Ogi Namikiri wartet auf einem Boss auf Higanbana. Kommt Higanbana nicht — abgeschaltet, oder
 „Prevent Higanbana use if theres more than one target" (ab Werk an) sperrt es über `NumberOfAllHostilesInRange`, während
-der Flächenpfad von Ogi `NumberOfHostilesInRange` unter zwei sieht —, fällt Ogi in der letzten Gelegenheit; sonst
+der Flächenpfad von Ogi auf seinem Ziel nur einen Gegner trifft (`AffectedTargets`) —, fällt Ogi in der letzten Gelegenheit; sonst
 verfiele es samt Kaeshi. Der Rückfall rechnet die Wirkzeit von Ogi mit ein.
 
 #### Meikyo Shisui und Higanbana
@@ -897,7 +888,7 @@ Nahkampfreichweite); dann geht auch die Kombo nicht, die Lage ist eine andere.
 └ 5  Ranged     Uncoiled Fury / Writhing Snap
 ```
 
-Einziger Job, der `switch` über Status-Tupel verwendet statt `if`-Ketten — die kompakteste Combo-Darstellung im Repo.
+Mit dem Reaper (Enhanced Gallows/Gibbet, Enhanced Cross/Void Reaping) einer von zwei Jobs, die `switch` über Status-Tupel verwenden statt `if`-Ketten.
 `CountDownAction` springt mit Slither zum Ziel, nur von außerhalb der Nahkampfreichweite (`PullGapCloser`; Konzept 02,
 „Der Sprung zum Ziel am Ende des Countdowns", A347).
 
@@ -1001,28 +992,20 @@ Hypercharge über Heat auf einem Nicht-Boss wie ohne Wildfire-Ausrichtung, sobal
 wenn die Kombo die Überhitzung überdauert (Dauer aus dem Wirktext). WrathCombo macht es ebenso
 (`ShouldUseHyperchargeST`; Konzept 15, „Antwort“). Grund: Ohne diese Regel hielte RSR Heat dort für ein Wildfire zurück,
 das nie fällt; Hypercharge käme erst bei 100 Heat, gegen Trash gäbe es weniger Überhitzungen, und Heat liefe über.
-Für Hypercharged aus Barrel Stabilizer gilt das nicht („Hypercharged fällt in der letzten Gelegenheit, wenn Wildfire
-ausbleibt“).
+Das gilt ebenso für Hypercharged aus Barrel Stabilizer: Die Basisrotation lässt Hypercharge mit Hypercharged ohne Heat zu (`HasHypercharged`), und derselbe Zweig nimmt es.
 *Optionen:* (0) Nullvariante: Heat wartet auch gegen Trash auf Wildfire – Hypercharge erst bei 100 Heat, weniger
 Überhitzungen, Heat läuft über. (A) Gebaut: gegen einen Nicht-Boss mit „Only use Wildfire on Boss targets“ wie ohne
 Wildfire-Ausrichtung. (B) Nie auf Wildfire warten, auch am Boss: Die Überhitzungen fielen dort neben Wildfire. *Abwägung
 im Kampf:* (A) stärkt: Gegen Trash fällt jede Überhitzung, sobald Heat und Werkzeuge es zulassen, ohne Überlauf.
 Schwäche: [Schätzung: Erscheint ein Boss kurz nach einer Überhitzung gegen Trash, fehlt deren Heat seinem ersten
-Wildfire.] Chance: WrathCombo macht es ebenso. Bedrohung: Hypercharged aus Barrel Stabilizer wartet weiter auf Wildfire
-(offen, „Hypercharged fällt in der letzten Gelegenheit, wenn Wildfire ausbleibt“). (0) verliert Überhitzungen, (B) die
+Wildfire.] Chance: WrathCombo macht es ebenso. Bedrohung: keine für die Sicherheit. (0) verliert Überhitzungen, (B) die
 Ausrichtung am Boss. Es überwiegt (A). *Falsifikation:* (1) *Kein Defekt:* widerlegt – ohne die Regel wartet Heat auf
 ein Wildfire, das gegen Trash nie fällt. (2) *Option falsch:* die Schwäche. (3) *Ausgeliefert, und nichts ändert sich?*
 Ohne „Only use Wildfire on Boss targets“ und gegen einen Boss.
 
 **Hypercharged fällt in der letzten Gelegenheit, wenn Wildfire ausbleibt** (Baustein: Konzept 03,
 „Rückfälle vor Ablauf“). Hypercharged (Barrel Stabilizer, eine Überhitzung ohne Heat) wartet in den übrigen Pfaden auf
-Wildfire. Wird Wildfire zurückgehalten — „Only use Wildfire on Boss targets" gegen Trash, oder vor einer Pause —, fällt
-Hypercharge in der letzten Gelegenheit. Gegen Trash wartet er so auf ein Wildfire, das dort nie fällt: Die fünf freien
-Überhitzungs-Schüsse kommen bis zu ihrem Ablauf später, und stirbt das Rudel vorher, gehen sie an das nächste oder
-verfallen. *Offen, mit Preis* (TODO, „Maschinist: Hypercharged wartet gegen Trash auf Wildfire“): Konstruktion: Hält
-„Only use Wildfire on Boss targets“ Wildfire gegen einen Nicht-Boss zurück, fällt Hypercharged wie Hypercharge über
-Heat, ohne auf Wildfire zu warten; Preis: Folgt ein Boss innerhalb der Wirkdauer von Hypercharged, fehlt die freie
-Überhitzung seinem ersten Wildfire-Fenster. Liegt Reassemble für ein Werkzeug bereit, wartet der Rückfall bis nach
+Wildfire. Wird Wildfire vor einer Pause zurückgehalten, fällt Hypercharge in der letzten Gelegenheit. Gegen Trash mit „Only use Wildfire on Boss targets“ wartet er nicht: Dort fällt er wie Hypercharge über Heat („Hypercharge über Heat gegen Trash ohne Wildfire-Ausrichtung“). Preis: Folgt ein Boss innerhalb der Wirkdauer von Hypercharged, fehlt die freie Überhitzung seinem ersten Wildfire-Fenster. Liegt Reassemble für ein Werkzeug bereit, wartet der Rückfall bis nach
 dessen GCD, sofern Hypercharged bis zum Einschub danach hält; sonst geht Hypercharge vor, und Reassemble landet auf
 einem Blazing Shot — fünf freie Überhitzungs-Schüsse wiegen mehr. Gesperrt bleibt er während einer laufenden Überhitzung
 (die Basisrotation lässt Hypercharge dort nicht zu, `!IsOverheated`).
@@ -1134,8 +1117,7 @@ hält RSR nach Konzept 03, „Kanäle halten, solange sie nützen“.
   Gegnern gewinnt der Kanal (1200 gegen 1026, 696 gegen 372). *Offen, mit Preis* (TODO,
   „Maschinist: volle Ladungen von Doppelschach und Schachmatt verfallen im Flammenwerfer“): Konstruktion: Liegt eine der
   beiden mit voller Ladung, geht sie im Weave vor dem Druck des Kanals; Preis: eine Ladung fällt früher, gegebenenfalls
-  außerhalb eines Buffs, statt zu verfallen. Auf zwei Gegnern mit nutzbarer Leiste wöge es mehr; dort liegen die
-  Ladungen aber selten voll, weil `MCH_Reborn` beide bei eingeschaltetem Burst bis zur letzten Ladung verschießt.
+  außerhalb eines Buffs, statt zu verfallen. Auf zwei Gegnern mit nutzbarer Leiste wöge es mehr. Voll liegen die Ladungen oft: `MCH_Reborn` verschießt sie nur in der Überhitzung und in einem Fenster der Gruppe oder unter dem Trank (`DamageWindowOpen`) und hält sie sonst, bis alle in diesem und dem nächsten GCD voll wären (Konzept 03, „K6 – Aufbauende Abläufe je Job“, A1078). Fällt der Kanal in diese Zeit, verfällt die Ladezeit.
   Während des Kanals wartet auch Automaton Queen; Batterie verfällt dabei nicht, weil der Kanal keine einbringt.
 - *Grenzen, bewusst hingenommen:* Der Halbwinkel des Kegels ist der, den die Zielwahl für alle Kegel nimmt (60°); das
   Spiel nennt ihn nicht. Auf zwei Gegnern mit nutzbarer Leiste ist der Gewinn null – die Regel tauscht dort Gleiches
@@ -1651,20 +1633,20 @@ Muse auf jeder Stufe in diese 5 s legt; im Fork gab es den Block nur in dieser e
 
 ### BLM
 
-Leiter gemessen am 27.11.2026.
+Leiter gemessen am 19.12.2026.
 
 ```
-├ 1  Notfall   Manafont am Ende von Astral Fire (NeedManafont)
-├ 2  Element   TryEnterStanceFromNeutral, TrySingleTargetGCD / TryAoeGCD
-├ 3  Polyglot  TryUsePolyglot (Überlauf, Burst; Foul nur, wo es Xenoglossy übertrifft, A344)
-├ 4  Bewegung  TryMovementFallbackGCD (im Laufen oder kein Zauber startbar; Firestarter in Astral Fire, A602, A983)
-├ 5  Filler    Scathe (Einstellung, ab Werk aus)
-└ 6  Pause     TryDowntimeMaintenance (Transpose und Umbral Soul ohne Gegner)
+├ 1  Pause     ohne Gegner in Reichweite: TryDowntimeMaintenance (Transpose und Umbral Soul), sonst nichts weiter
+├ 2  Element   ohne Element TryEnterStanceFromNeutral; sonst TryAoeGCD oder TrySingleTargetGCD. Darin je Element:
+│              Manafont am Ende von Astral Fire (NeedManafont), TryUsePolyglot (Überlauf, Burst; Foul nur, wo es
+│              Xenoglossy übertrifft, A344)
+└ 3  Bewegung  TryMovementFallbackGCD (im Laufen oder kein Zauber startbar; Firestarter in Astral Fire, A602, A983),
+               zuletzt Scathe (Einstellung „Use Scathe as last-resort movement filler“, ab Werk aus)
 ```
 
 Die Logik liegt in privaten Hilfsmethoden von `BLM_Reborn` (Upstream); `GeneralGCD` ruft sie nur der Reihe nach auf –
 dieselbe Bauart wie die fünf nach A4a zerlegten Dateien (Konzept 04, „A4a · Zweige oberster Ebene zu benannten Stufen“).
-**Pause zwischen zwei Rudeln (Stufe 6)** (A983; geprüft für alle Jobs in Konzept 03, „K6 – Aufbauende Abläufe je Job“,
+**Pause zwischen zwei Rudeln (Stufe 1)** (A983; geprüft für alle Jobs in Konzept 03, „K6 – Aufbauende Abläufe je Job“,
 *Leisten zwischen zwei Rudeln*):
 - *Umbral Soul*
   „Grants Umbral Ice III and 3 Umbral Hearts, and also restores 10,000 MP when used while outside of combat. Can only be executed while under the effect of Umbral Ice.“ *Im Kampf ohne sie:* Endet ein Rudel in Astral Fire mit wenig MP, beginnt das nächste mit Blizzard III oder Transpose und einem Eisschritt, bevor Feuer geht; in Umbral Ice mit fehlenden Herzen ebenso mit Blizzard IV. The Balance (ebenda): „you will often be able to use Umbral Soul to get back to full MP with three Umbral Hearts“; Transpose „in order to swap to Umbral Ice to allow use of Umbral Soul“.
@@ -1735,8 +1717,7 @@ Verzweiflung (16505) mit 0 MP.
 **Laufen, Retrace und Ley Lines im Kampf** (A386, A602; Abgleich: Konzept 14,
 „Schwarzmagier: Feuer und Eis, Ley Lines“).
 
-*Laufen:* Läuft er ohne Bewegungssperre oder führt ihn BossMods KI, und sind Triplecast und Paradox verbraucht, fällt
-Xenoglossy mit 890 Potenz, in einer Gruppe Foul, wo es nach den Potenzen mehr trifft (A344), statt Scathe – 100 Potenz
+*Laufen:* Läuft er ohne Bewegungssperre oder führt ihn BossMods KI, fällt nach einem bereiten Paradox (im Eis, in Astral Fire wo es fällig ist) Xenoglossy mit 890 Potenz, vor Thunder und vor Triplecast und Swiftcast, die erst danach eingewoben werden (`TryMovementFallbackGCD`), in einer Gruppe Foul, wo es nach den Potenzen mehr trifft (A344), statt Scathe – 100 Potenz
 für 800 MP, in Astral Fire die halbe MP eines Fire IV – und statt bis zu drei Polyglot für den Überlauf zu halten
 (A602). *Schwäche:* Ein Stapel, der im Laufen fällt, fehlt später im Wechsel ins Eis, wo RSR ihn zum Einweben von
 Manafont oder Transpose nutzt; Manafont fällt bei 0 MP ohnehin, der Wechsel kommt mit einem gewirkten Blizzard III.
@@ -2486,7 +2467,7 @@ mit ihm anfreunden kann, und das Talent dann so einsetzen, dass es wahrscheinlic
   der nicht schon von dir markiert ist (Interest Captured, 4626, von dir gelegt; die Markierung eines anderen
   Beastmasters zählt nicht, denn die Chance ist je Spieler getrennt und verlangt das eigene Anfreunden – consolegameswiki,
   „Beastmaster“, Gemeinschaftsquelle, ungeprüft, gelesen 16.12.2026), nicht über deiner Stufe steht und höchstens 10 y entfernt
-  ist; solange du nicht schon einen markierst (Capturing Interest, 4624). Hat das Spiel die Liste noch nicht geladen
+  ist; solange du nicht schon einen markierst (Capturing Interest, 4624, auf dir). Beide Status legst du selbst: In seinem Mitschnitt vom 07.12.2026 trägt jede ihrer Zeilen den Spieler als Quelle, Capturing Interest auch als Ziel; deshalb zählt die Rotation nur Status aus deiner Quelle. Hat das Spiel die Liste noch nicht geladen
   (`XBMManager.State`), oder lehnt es Anfreunden für dieses Ziel ab (`GetActionStatus` mit dem Ziel, ohne
   Abklingzeit), keiner.
 - *A2 – Wann* (seine Vorgabe vom 04.11.2026: „anfreunden hat oberste priorität, was nützen schnelle tode der gegner,
@@ -3917,12 +3898,10 @@ Rampant-Begleiter ist Gale auch in fester Reihenfolge die richtige Axt; ohne Kat
 - *In der Kette* – ein Herz, Sunstrider oder Moonstalker steht noch länger als ein GCD: Kann weder die Dressur
   (Begleiter-TP ab 100) noch eine Axt (TP ab 100) folgen, kommt Rallying Cheer, wenn seine TP die des Begleiters auf 100
   heben und die Dressur vor dem Ende des Herzens bereit ist; sonst Rally, wenn seine TP deine auf 100 heben und die Äxte
-  bereit sind. Die folgende Fertigkeit schließt die nächste Kombo. Außerdem geht Rally ab Stufe 50, wenn drei Mastered
-  Instinct stehen und Sunstrider oder Moonstalker leuchtet: 40 + 3 · 70 = 250 TP für den Abschluss, der die Kombo zu
-  Universality schließt.
-- *Außerhalb einer Kette* warten beide, außer ihre Stapel sind voll (drei): Dann ginge der Stapel der nächsten Kombo
-  verloren, und sie füllen sofort auf. *Offen, mit Preis:* Hebt Rallying Cheer die TP eines Begleiters, dessen Dressur
-  heilt, auf 100, brächte es die Heilung sofort; außerhalb einer Kette wartet es auch in der Gefahr (B2) und unter der
+  bereit sind. Die folgende Fertigkeit schließt die nächste Kombo. Kann die Dressur oder eine Axt ohnehin folgen, wartet der Auffüller: Vorher eingesetzt, gingen seine TP in diese eine Fertigkeit statt in eine weitere Kombo.
+- *Sonst* – außerhalb einer Kette und in einer Kette, die keiner der beiden trägt – warten beide, außer ihre Stapel sind voll (drei): Dann ginge der Stapel der nächsten Kombo verloren, und sie füllen sofort auf, sobald ihre TP die Seite auf 100 bis 250 heben (darüber verfiele der Rest); Rally so nur unter Stufe 50.
+- *Rally ab Stufe 50* geht, wenn drei Mastered Instinct stehen und Sunstrider oder Moonstalker leuchtet, gleich ob eine Kette steht: 40 + 3 · 70 = 250 TP für den Abschluss, der die Kombo zu Universality schließt.
+- *Offen, mit Preis:* Hebt Rallying Cheer die TP eines Begleiters, dessen Dressur heilt, auf 100, brächte es die Heilung sofort; ohne Kette, die es trägt, wartet es auch in der Gefahr (B2) und unter der
   Regel „Der heilende Begleiter bleibt, solange du ohne ihn vor der Entlastung fällst“. Die Heilung kommt dann erst,
   wenn die TP des Begleiters von selbst 100 erreichen. TODO, „Beastmaster: Heilung und Schutz hinter Schadens- und Rufregeln“.
 - Wie viele TP Rally und Rallying Cheer geben, liest RSR je Aktion aus dem Wirktext der laufenden Fassung

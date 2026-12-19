@@ -5,8 +5,8 @@ namespace RotationSolver.Rotations.Limited.Beastmaster;
 
 /// <summary>
 /// Concept 01, "Ketten: Rally und Rallying Cheer tragen die Kette weiter" (A886): in a chain, Rally or Rallying Cheer
-/// refills the side whose instinctual skill then completes the next combo; outside a chain they wait while their stacks
-/// can still grow.
+/// refills the side whose instinctual skill then completes the next combo; otherwise they wait while their stacks can
+/// still grow.
 /// </summary>
 public sealed partial class BST_Reborn
 {
@@ -16,12 +16,14 @@ public sealed partial class BST_Reborn
 	public bool KeepRefillsForChains { get; set; } = true;
 
 	/// <summary>
-	/// Whether Rally or Rallying Cheer waits outside a chain: the setting is on and a further combo could still add a
-	/// stack (<paramref name="stacks"/> below full). With full stacks the next combo's stack would be lost, so it fills now.
+	/// Whether Rally or Rallying Cheer waits unless <see cref="CarryChain"/> takes it: the setting is on and a further
+	/// combo could still add a stack (<paramref name="stacks"/> below full). In a chain whose side can follow anyway, the
+	/// refill would merge its TP into that skill instead of carrying a further combo; outside a chain it fills a side
+	/// that starts none. With full stacks the next combo's stack would be lost, so it fills now.
 	/// </summary>
 	private bool RefillWaitsForChain(int stacks)
 	{
-		return KeepRefillsForChains && stacks < FullInstinctStacks && ChainTimeLeft <= DataCenter.DefaultGCDTotal;
+		return KeepRefillsForChains && stacks < FullInstinctStacks;
 	}
 
 	// The most stacks of Mastered or Natural Instinct the gauge holds (the gauge's three notches each).
