@@ -28,8 +28,7 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 Laufende Aufträge und ihre Reihenfolge (16. und 19.12.2026). Seine Vorgaben: jede Aufgabe getrennt, keine
 zusammengelegt (16.12.2026: „vermische das nicht ungefragt“), und „bei reihenfolge der aufgaben: das was am sinnvollsten
-ist“ (19.12.2026). Folge nach der Wirkung im Kampf: die Plugins, die einen Limit Break verhindern können (dieselbe Lage
-wie der Zielkreis, gleich danach); die überflüssigen Heilungen; die Auslösung von Liturgy of the Bell vor dem
+ist“ (19.12.2026). Folge nach der Wirkung im Kampf: die überflüssigen Heilungen; die Auslösung von Liturgy of the Bell vor dem
 Schadensereignis (Weißmagier wie die Heilungen); seine Frage zum Stopp unter Status, unter denen nicht gehandelt werden
 soll; ohne Wirkung im Kampf zuletzt seine Frage zu Zitaten im Code und D3 und die Trennung von Regeln und Kommentierung.
 
@@ -601,13 +600,6 @@ Regeltext zitieren); dann umsetzen. Ergebnis seiner Frage vom 16.12.2026 (A1202)
 nur die Einordnung (seine Vorgabe oder meine Ableitung), der Grund in einem Halbsatz und der Hinweis, dass dieselbe
 REGEL in seinen Einstellungen steht; Quelle, Fassung, Datum, Archivnummern, wörtliche Zitate und Fallgeschichten ändern
 keine.
-
-### Plugins, die einen Limit Break verhindern können
-
-Sein Auftrag vom 16.12.2026, „am ende“: Recherche, welches der bei ihm aktivierten Plugins (seine
-`dalamudConfig.json`, Plugin-Konfigurationen) einen Limit Break verhindern kann, am Fall des Beschwörers bei Shinryu
-(Unreal). Nächster Schritt: Liste der aktivierten Plugins aus dem Upload, je Plugin am Quelltext prüfen, ob es
-Aktionen abfängt, sperrt oder Ziele ändert. *Konzept:* 03, „Limit Break allein“.
 
 ### Liturgy of the Bell: alle Restladungen vor dem Schadensereignis ausgelöst?
 
@@ -2295,8 +2287,10 @@ die die eigenen Aktionen sperren“.
   (Unreal) fiel nie, weil jede Aktion von RSR den Zielkreis schloss; RSR drückt jetzt nicht, solange der Kreis steht, und
   nimmt seinen eingereihten GCD heraus. Auflösung: ein Upload mit einem Limit Break eines Magiers von Hand (Vorhersage in
   A1204: „… closed after … s: cast of it“); bricht ein begonnener Wurf ab, ist der
-  Abbrecher zu klären („cast cancelled by RSR" gegen „[AI] Movement will interrupt cast" oder „[CancelCast]"). Konzept
-  03, „Zielkreis von Hand: RSR drückt nicht dazwischen“.
+  Abbrecher zu klären („cast cancelled by RSR" gegen „[AI] Movement will interrupt cast" oder „[CancelCast]"); zeigt die
+  Spur „other request“, drückte ein anderes Plugin (geprüft im Konzept unter „Andere Plugins, geprüft“; seine
+  Einstellungen von BossModReborn, ReAction, MOAction, Orbwalker und installierte Splatoon-Skripte sind nicht
+  hochgeladen). Konzept 03, „Zielkreis von Hand: RSR drückt nicht dazwischen“.
 
 - **Samurai nutzt Feint und Tengentsu nicht** (fremde Meldung, PR #11, unbestätigt; statisch geprüft A265). Auflösung:
   ein Protokoll eines Samurai-Kampfs („area defence open, nothing chosen" gegen „hit you"). Konzept 13.

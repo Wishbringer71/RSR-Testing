@@ -3283,8 +3283,26 @@ oder „AtCursor“ nimmt deinen Druck in seine Warteschlange, statt den Kreis z
 dessen Wirkzeit über seiner Wurfzeitgrenze liegt (`ActionQueue`: Wirkzeit über `Hints.MaxCastTime`); die Spur vom
 16.12.2026 zeigt die Grenze sechsmal bei 0 s. Ab Werk sind beide aus (BossModReborn e5bdd0b, `ActionTweaksConfig`);
 deine Einstellung ist nicht hochgeladen, unbelegt. (b) Ein anderes Plugin drückt im Kreis, etwa BossModReborns
-Autorotation. (c) Der Wurf beginnt und bricht ab (die Wege unter „Von Hand gedrückt“). (a) und (b) prüft die Recherche
-der Plugins (TODO, „Plugins, die einen Limit Break verhindern können“).
+Autorotation. (c) Der Wurf beginnt und bricht ab (die Wege unter „Von Hand gedrückt“).
+*Andere Plugins, geprüft:* Ohne dass du es für diese Aktion einrichtest, drückt im Kreis oder bricht einen Wurf ab nur
+BossModReborn: Seine Autorotation drückt und schließt den Kreis; seine KI bewegt dich, setzt die Wurfzeitgrenze auf 0
+und bricht einen laufenden Wurf ab (`AIController`, `CancelCastTweak`), und RSRs Voreinstellungen schalten diese KI ein
+(→ „BossModReborn ab 7.5.8.16: Voreinstellungen laufen über die KI“); dazu kommt (a). Nur mit eigener Einrichtung für
+genau diese Aktion greifen ein: ReAction mit einem Aktionsstapel und „Block Original on Stack Fail“ („Enable Instant
+Ground Targets“ setzt den Ort ohne Kreis und hilft eher; „Enable Ground Target Queuing“ ist ab Werk aus), MOAction mit
+einem Stapel für die Aktion (setzt den Ort ohne Kreis), Skripte von Splatoon (eines wirkt den Limit Break der Magier in
+Dragonsong's Reprise; ob Skripte installiert sind, ist unbelegt) und Makros von SomethingNeedDoing. Orbwalker mit
+„Buffer Initial Cast“ (ab Werk aus) hält einen im Laufen gedrückten Wurf zurück und löst ihn aus, sobald du stehst: Das
+verzögert, es verhindert nicht. NoSillyReborn kennt keine Regel für Limit Breaks und prüft nichts, solange RSRs
+Autorotation läuft. Alle übrigen drücken nur außerhalb des Kampfes, in ihrem eigenen laufenden Ablauf (Dungeon-,
+Quest-, Sammel- und Handwerkshelfer) oder auf deinen Klick. Umfang: die 143 Plugins, die deine Konfiguration vom
+16.12.2026 einschaltet (132 im Protokoll vom 15.12.2026 geladen); im Quelltext durchsucht 124 nach Aktionsaufrufen,
+Warteschlange, Feldern des Kreises, Wurfabbruch und Tastendruck; 19 ohne öffentliche Quelle sind unbelegt. Grenze der
+Methode: Ein Aufruf über eine Signatur oder unter anderem Namen bleibt ungefunden. Stände: BossModReborn e5bdd0b
+(18.12.2026), Orbwalker b304528 (02.12.2026), ReAction 9436e0c (29.04.2026), MOAction 8c8ba60 (07.05.2026),
+NoSillyReborn cd9d243 (13.12.2026). Deine Einstellungen dieser Plugins sind nicht hochgeladen, unbelegt. Welcher Weg
+bei Shinryu greift, zeigt die Spurzeile des Kreises: „other request“ bei einem fremden Druck, „no request“ beim
+Schließen ohne Druck, „cast of it“ bei einem Wurf; bricht der Wurf danach ab, war es (c) oder BossModReborns Abbruch.
 
 *Kosten:* je Frame ein Feldzugriff in `CanDoAction`; bei offenem Kreis zusätzlich die Prüfung der Lebensrettung für die
 nächste Aktion (die Mitglieder der kritischen Klasse); die Spurzeilen nur beim Öffnen und Schließen.

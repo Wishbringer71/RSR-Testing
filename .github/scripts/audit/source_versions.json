@@ -44,6 +44,12 @@
    "use": "Crucible-Module, Mechaniken, Vertrag mit RSR (Konzept 21, Code.md), Blickliste GazeActions.g.cs (Konzept 13), Projektion in die 3D-Welt und Ringe im Modulcode (Konzept 13, A921)"
   },
   {
+   "repo": "FFXIV-CombatReborn/NoSillyReborn",
+   "commit": "cd9d24346512b7d0ad45039c5a3a19df0166be7b",
+   "date": "2026-12-13",
+   "use": "NoSillyReborn: Abfangen von Drücken (Konzept 03, „Zielkreis von Hand“, A1205)"
+  },
+  {
    "repo": "getsetmind/dalamudmcp",
    "commit": "7d485aa7a",
    "date": "2026-12-06",
@@ -54,6 +60,12 @@
    "commit": "ccac3bfac84ca2538148ede23ff390c1bf1197e9",
    "date": "2026-12-12",
    "use": "Client-API"
+  },
+  {
+   "repo": "Infiziert90/MOActionPlugin",
+   "commit": "8c8ba6003d6d419b8f7771e45072098e48d42d09",
+   "date": "2026-05-07",
+   "use": "MOAction: Bodenziel über Aktionsstapel (Konzept 03, „Zielkreis von Hand“, A1205)"
   },
   {
    "repo": "joshua88wa/FFXIV-Dalamud-BlueMageSetBuilder",
@@ -186,6 +198,12 @@
    "commit": "c3665ad491f218fee4af281226d7d46b008c3cf0",
    "date": "2026-12-16",
    "use": "Tekz-BossmodReborn-Fork (Zielvorrang je Kampf), BeastMasterHelper (A667)"
+  },
+  {
+   "repo": "UnknownX7/ReAction",
+   "commit": "9436e0c72c569b5518c67bda2e29f44822c68ea0",
+   "date": "2026-04-29",
+   "use": "ReAction: Aktionsstapel, Bodenziel ohne Kreis (Konzept 03, „Zielkreis von Hand“, A1205)"
   },
   {
    "repo": "xenofei/CrucibleSux",

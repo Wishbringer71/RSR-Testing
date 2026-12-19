@@ -38488,6 +38488,37 @@ Befund hoher Schwere eine Prämisse widerlegte. Register: Runde für Konzept 03 
   Korrekturen nach der Prüfrunde sieht keine weitere Runde (CLAUDE.md, „Prüfgrad“) und sind insoweit ungeprüft; im Spiel
   nicht beobachtet, die Vorhersage prüft es.
 
+### A1205 · Plugins, die einen Limit Break verhindern können (19.12.2026)
+
+Sein Auftrag vom 16.12.2026 (Folgeauftrag d): „recherche durchführen, welcher der aktivierten plugins noch dazu in der
+lage ist, einen limitbreak zu verhindern“, am Fall des Beschwörers bei Shinryu (Unreal), Teraflare auf die Mitte.
+- *Material:* seine `dalamudConfig.json` vom 16.12.2026 (eingeschaltete Plugins im Standardprofil und in zwei
+  gespeicherten Profilen) und `dalamud.log` vom 15.12.2026 (Block „TROUBLESHOOTING“: geladene Plugins und ihr Zustand).
+  `pluginConfigs.7z` enthält nur die Einstellungen von RSR; die der übrigen Plugins fehlen.
+- *Verfahren:* Zuordnung jedes Plugins zu seinem Quelltext über die Pluginlisten seiner Repositories; Klon (nur `*.cs`)
+  und Textsuche nach `UseAction`, `UseActionLocation`, den Feldern der Warteschlange und des Kreises
+  (`ActionQueued`, `AreaTargeting*`), Wurfabbruch und Tastendruck; jeder Treffer an seiner Stelle gelesen.
+- *Umfang:* 143 eingeschaltet von 143; im Quelltext geprüft 124; ohne öffentliche Quelle 19 (Argus, ChatCoordinates,
+  Chocoholic, Fungah, HuntAlerts, MaidenAlert, MareSynchronos, Marketbuddy, PaissaWah, Palace Pal, RetainerRepricer,
+  SneakOnBy, SonarPlugin, Squadronista, SupermarketSweep, TrainTracker, TriadBuddy, WhosTalking, heliosphere-plugin),
+  unbelegt. RetainerRepricer ist sein Repository und nicht gelesen. Im Protokoll vom 15.12.2026 waren 132 geladen.
+  Grenze: Ein Aufruf über Signatur oder unter anderem Namen bleibt ungefunden.
+- *Befund:* Ohne eigene Einrichtung für die Aktion greift nur BossModReborn (e5bdd0b, 18.12.2026) ein: Autorotation,
+  KI-Bewegung mit Wurfzeitgrenze 0 und Wurfabbruch (`AIController`, `CancelCastTweak`), dazu die manuelle Warteschlange
+  mit `MaxCastTime` (A1203). Nur mit Einrichtung für diese Aktion: ReAction (9436e0c, 29.04.2026; Stapel mit
+  „Block Original on Stack Fail“), MOAction (8c8ba60, 07.05.2026; setzt den Ort ohne Kreis), Splatoon-Skripte
+  (Skript „P5 Caster Limit Break“ für Dragonsong's Reprise; Installation unbelegt), SomethingNeedDoing (Makros).
+  Orbwalker (b304528, 02.12.2026) verzögert mit „Buffer Initial Cast“ (ab Werk aus) einen im Laufen gedrückten Wurf bis
+  zum Stehen, verhindert ihn nicht. NoSillyReborn (cd9d243, 13.12.2026) hat keine Regel für Limit Breaks und prüft
+  nicht, solange RSRs Autorotation läuft. Die übrigen drücken nur außerhalb des Kampfes, in ihrem eigenen Ablauf oder
+  auf Klick; Fehltreffer (Penumbra, Glamourer, ARealmRecorded, VFXEditor, IINACT, Browsingway, SubmarineTracker,
+  HaselTweaks, VanillaPlus, WaymarkStudio) berühren keine Aktion.
+- *Dokumentation:* Konzept 03, „Zielkreis von Hand: RSR drückt nicht dazwischen“, Gegenthese 3, Absatz „Andere Plugins,
+  geprüft“; TODO-Eintrag „Plugins, die einen Limit Break verhindern können“ entfernt, der Rest (seine Einstellungen
+  dieser Plugins) im Warteeintrag „Zielkreis von Hand: fällt das Limit Break des Magiers“.
+- *Prüfgrad:* statisch am Quelltext der genannten Stände; keine Laufzeitbeobachtung. Welcher Weg bei Shinryu greift,
+  zeigt die Spurzeile des Kreises (Vorhersage in A1204).
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
