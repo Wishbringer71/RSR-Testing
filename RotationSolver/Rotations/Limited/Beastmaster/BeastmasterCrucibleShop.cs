@@ -1963,7 +1963,10 @@ public partial class BeastmasterRotation
 			}
 		}
 
-		var ahead = CrucibleRoute.WorstAhead(false, battle => LoadNow(battle) ?? now.Heavy) ?? (fights * now.Heavy);
+		// A1214: an elite or final fight never measured as a full bar - the final fight of board 1 cost about twice the
+		// heaviest fight before it.
+		var ahead = CrucibleRoute.WorstAhead(false, battle => LoadNow(battle) ?? (CrucibleRoute.IsHeavyBattle(battle) ? 1f : now.Heavy))
+			?? (fights * now.Heavy);
 
 		// A671: the enemy fights on the shortest way - the ones a flight spares -, heaviest first, and the smoke bombs held,
 		// which the way window spends on the heaviest of them.

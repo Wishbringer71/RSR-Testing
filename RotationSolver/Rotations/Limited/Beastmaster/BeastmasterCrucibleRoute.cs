@@ -478,11 +478,12 @@ public partial class BeastmasterRotation
 					return state with { Items = state.Items + treasureItems };
 				// A721: a fight with what it costs you - its learned net loss for where you stand after it and its deepest dip
 				// for the lowest you stand in it, both without your own healing (K15); before those were measured its
-				// heaviest damage (A661); one never measured with the mean or heaviest here, and with neither unknown.
+				// heaviest damage (A661); an ordinary one never measured with the mean here, and with none measured unknown; an
+				// elite or final fight never measured with a full bar (A1214).
 				// A663: the final fight's healer loses a use only while one would be left after it - else K11 holds it -
 				// and the final fight itself takes none from the share it starts it with.
 				case Space.Enemy or Space.Elite or Space.Boss:
-					var fallback = loads == null ? (float?)null : kind == Space.Enemy ? mean : heaviest;
+					var fallback = CrucibleRoute.IsHeavyBattle(battle) ? 1f : loads == null ? (float?)null : kind == Space.Enemy ? mean : heaviest;
 					var measured = NeedNow(battle);
 					var cost = measured?.Through ?? LoadNow(battle) ?? fallback;
 					var dip = measured?.Peak ?? cost;

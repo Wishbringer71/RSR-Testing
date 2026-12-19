@@ -328,9 +328,9 @@ public partial class BeastmasterRotation
 		return load is { } heaviest && share > heaviest;
 	}
 
-	// A709: a fight's net loss and deepest dip with the gear worn, as LoadNow takes the raw load. A799: a fight never measured
-	// but the final one counts as heavy as the heaviest measured of the board, as the shop counts it (K13); an unmeasured
-	// final fight leaves the way unknown - it is heavier than the others (A661).
+	// A709: a fight's net loss and deepest dip with the gear worn, as LoadNow takes the raw load. A799: an ordinary fight never
+	// measured counts as heavy as the heaviest measured of the board, as the shop counts it (K13); an unmeasured elite or
+	// final fight leaves the way unknown - it is heavier than the others (A661, A1214).
 	private static (float Through, float Peak)? NeedNow(uint battle)
 	{
 		if (CrucibleBoard.NetLoad(battle) is { } net && CrucibleBoard.DipLoad(battle) is { } dip)
@@ -338,7 +338,7 @@ public partial class BeastmasterRotation
 			return (WornShare(net), WornShare(dip));
 		}
 
-		if (!CrucibleBoard.IsFinalBattle(battle) && HeaviestMeasuredOfBoard() is { } heaviest)
+		if (!CrucibleRoute.IsHeavyBattle(battle) && HeaviestMeasuredOfBoard() is { } heaviest)
 		{
 			return (WornShare(heaviest.Net), WornShare(heaviest.Dip));
 		}

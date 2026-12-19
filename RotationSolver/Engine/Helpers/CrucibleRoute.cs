@@ -838,6 +838,43 @@ internal static class CrucibleRoute
 
 	private static Dictionary<uint, Board> Boards => _boards ??= Read();
 
+	private static HashSet<uint>? _heavyBattles;
+
+	/// <summary>
+	/// K10 (A1214): whether <paramref name="battle"/> (an XBMBattleDetail row) is an elite or a final fight on any board - a
+	/// space the board sheet files as elite or boss, or an elite a random space can become. Unmeasured, such a fight counts
+	/// as a full HP bar: the final fight of board 1 cost more than the heaviest fight before it.
+	/// </summary>
+	internal static bool IsHeavyBattle(uint battle)
+	{
+		if (_heavyBattles == null)
+		{
+			var heavy = new HashSet<uint>();
+			foreach (var (_, board) in Boards)
+			{
+				foreach (var node in board.Nodes)
+				{
+					if (node.Kind is Space.Elite or Space.Boss && node.Battle != 0)
+					{
+						_ = heavy.Add(node.Battle);
+					}
+
+					foreach (var (kind, option) in node.Options)
+					{
+						if (kind == Space.Elite && option != 0)
+						{
+							_ = heavy.Add(option);
+						}
+					}
+				}
+			}
+
+			_heavyBattles = heavy;
+		}
+
+		return battle != 0 && (_heavyBattles.Contains(battle) || CrucibleBoard.IsFinalBattle(battle));
+	}
+
 	private static Dictionary<uint, Board> Read()
 	{
 		var boards = new Dictionary<uint, Board>();

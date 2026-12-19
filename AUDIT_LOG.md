@@ -38838,6 +38838,27 @@ Auftrag „todo im vollen loop abarbeiten“, Beastmaster-Vorrang. Konzept 21, K
   Schätzung nicht zu früh.
 - *Prüfgrad:* statisch, Compile, Prüfskripte; Laufzeit nicht beobachtet.
 
+### A1214 · Crucible: ungelernte Elite- und Endkämpfe zählen mit einer vollen Leiste (19.12.2026)
+
+Auftrag „todo im vollen loop abarbeiten“, Beastmaster-Vorrang. Konzept 21, K10 „Laden“, *Ungelernte Elite und
+Endkampf (A1214)*; K10 „Weg“, *Felder*; K15, *Der Test*.
+- *Fehler:* Im ersten Lauf eines Bretts rechneten Laden (`OfferScale`, Obergrenze der Heilung und Rauchbombenbedarf
+  über `WorstAhead`) und Empfehlung des Wegs (`Apply`) einen ungemessenen Elite- oder Endkampf so schwer wie den
+  schwersten gemessenen Kampf; der Bonustest (`NeedNow`) tat das für die Elite. Brett 1 am 07.11.2026: Endkampf 35 %
+  deiner LP, schwerster Kampf davor 18 %. Der Laden empfahl rund die Hälfte der nötigen Heilung, der Weg nannte einen
+  Abzweig ohne Rast sicher.
+- *Optionen, Abwägung, Falsifikation:* im Konzept unter *Ungelernte Elite und Endkampf (A1214)*: (0) Nullvariante, (A)
+  gelerntes Verhältnis Endkampf zu schwerstem Kampf (unbelegt je Brett, vor dem ersten Endkampf keins), (B) volle
+  Leiste – gewählt, weil ihr Fehler Marken und eine Rast kostet, nicht LP.
+- *Umsetzung:* `CrucibleRoute.IsHeavyBattle` (Elite- und Bossfelder des Brettblatts, Elite-Möglichkeiten eines
+  Zufallsfelds, Endkämpfe); der Laden nimmt für einen ungemessenen schweren Kampf 1 statt der schwersten Last, die
+  Wegempfehlung ebenso, auch ohne jede Messung; `NeedNow` lässt einen ungemessenen schweren Kampf unbekannt (sichere
+  Seite des Bonustests), statt ihn mit dem schwersten des Bretts zu rechnen.
+- *Vorhersage:* Von Hand, im ersten Lauf eines neuen Bretts: Vor einem ungemessenen Endkampf empfiehlt die Wegzeile
+  den Abzweig mit der Rast, wo einer besteht, und der Laden empfiehlt Heilung bis zu einer vollen Leiste über deinen
+  LP und dem Gehaltenen. Widerlegt, wenn er einen Abzweig ohne Rast vor einem ungemessenen Endkampf sicher nennt.
+- *Prüfgrad:* statisch, Compile, Prüfskripte; Laufzeit nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

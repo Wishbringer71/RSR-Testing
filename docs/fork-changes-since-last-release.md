@@ -122,6 +122,10 @@ What this release changes in the fight. For the whole distance from upstream, se
   own running speed; the enemies measured walk slower, so the window came out short. It now counts the slowest approach
   measured for that kind in the area (after a pull or a Snarl), else the slowest of another kind there. Whether Snarl is
   ready by the arrival still counts your own speed, the earlier arrival.
+- **An elite or final fight never measured counts as a full HP bar.** The shop, the way recommendation and the bonus test
+  counted it as heavy as the heaviest fight measured; the final fight of board 1 cost about twice that, so the shop
+  recommended about half the healing needed and the way called a branch without a rest safe. In a board's first run the
+  shop now buys healing and the way recommends the rest for it; once the fight is measured, its own load counts.
 
 - **Capture is blocked only by your own Interest Captured mark**, not by another player's.
 - **Rally and Rallying Cheer wait in a chain whose side follows anyway**, as the option text says; only full stacks

@@ -3394,15 +3394,25 @@ RSR führt sie, auch wo andere Werkzeuge es tun (seine Vorgabe vom 05.11.2026: S
   lagen vor dir; RSR empfahl Bestien-Heiltrank II, Bestien-Pulver II und ein Grimoire, am Ende lagen drei Grimoires,
   zwei Tränke III und ein Trank IV ungenutzt. Mit der Regel empfiehlt der Laden dort nur Ausrüstung. *Gegenthese:* Ein
   Kampf schwerer als jeder gemessene bringt dich doch unter die Schwelle. Teilweise widerlegt: Ein gemessener Kampf
-  zählt mit seiner schwersten Last, ein ungemessener so schwer wie dein schwerster gemessener; ein Kampf über allen
-  Messungen trifft dich ohne gekauften Trank, die gehaltenen Gegenstände und die Heilung unter der Schwelle bleiben.
-  *Offen, mit Preis* (TODO, „Crucible: ungelernter Endkampf zählt so schwer wie der schwerste gemessene“): Im ersten
-  Lauf eines Bretts ist der Endkampf ungelernt; auf Brett 1 am 07.11.2026 kostete er dich 35 %, der schwerste Kampf
-  davor 18 % (K10, „Campsite“, *Last je Kampf*). Laden und Weg rechnen ihn dann mit rund der Hälfte: Der Laden
-  empfiehlt rund die Hälfte der Heilung, die er verlangt, und der Weg nennt einen Abzweig ohne Rast sicher, der es
-  nicht ist. Konstruktion: Elite und Endgegner zählen ungelernt mit einer vollen Leiste, wie Punkt 3 vor der ersten
-  Messung und die Campsite („musst du voll herauskommen“); Preis: im ersten Lauf eines Bretts mehr Marken in Heilung
-  und öfter die Rast.
+  zählt mit seiner schwersten Last, ein ungemessener gewöhnlicher so schwer wie dein schwerster gemessener; ein Kampf
+  über allen Messungen trifft dich ohne gekauften Trank, die gehaltenen Gegenstände und die Heilung unter der Schwelle
+  bleiben.
+  *Ungelernte Elite und Endkampf (A1214):* Ein Elite- oder Endkampf, den RSR noch nicht gemessen hat, zählt im Laden
+  und in der Empfehlung des Wegs mit einer vollen Leiste deiner LP, wie Punkt 3 vor der ersten Messung und die
+  Campsite („musst du voll herauskommen“). Elite heißt jedes Feld, das das Brettblatt als Elite führt, auch als
+  Möglichkeit eines Zufallsfelds (`CrucibleRoute.IsHeavyBattle`). Grund: Im ersten Lauf eines Bretts ist der Endkampf
+  ungelernt; auf Brett 1 am 07.11.2026 kostete er dich 35 %, der schwerste Kampf davor 18 % (K10, „Campsite“, *Last je
+  Kampf*). Mit dem schwersten gemessenen gerechnet empfahl der Laden rund die Hälfte der Heilung, die er verlangt, und
+  der Weg nannte einen Abzweig ohne Rast sicher, der es nicht war. Preis: im ersten Lauf eines Bretts mehr Marken in
+  Heilung und öfter die Rast; ab dem ersten gemessenen Endkampf zählt seine eigene Last. *Optionen:* (0) Nullvariante,
+  der schwerste gemessene – zu leicht, wie gezeigt. (A) ein gelerntes Verhältnis Endkampf zu schwerstem Kampf über die
+  anderen Bretter – auf einem neuen Brett unbelegt, und ein zu kleines Verhältnis brächte denselben Fehler zurück; vor
+  dem ersten gemessenen Endkampf gäbe es keins. (B) gebaut: die volle Leiste. Es überwiegt (B), weil der Fehler von (0)
+  und (A) LP kostet, der von (B) nur Marken und eine Rast im ersten Lauf. *Falsifikation:* (1) *Kein Defekt:*
+  widerlegt durch Brett 1 (35 % gegen 18 %). (2) *Option falsch – eine volle Leiste blockiert jeden Weg:* Nein; der Weg
+  vergleicht Abzweige, und eine volle Leiste vor dem Endkampf verlangt die Rast davor, wie die Campsite es ohnehin
+  tut; der Laden kauft Heilung bis zur Obergrenze der Marken. (3) *Ausgeliefert, und nichts ändert sich:* auf einem
+  Brett, dessen Endkampf schon gemessen ist; dort gilt seine Last.
   *Warum die Zustände vor der Skala (A659):* 4 deckt, was LP und Minderung nicht abfangen – Kontrolle, verhinderte
   Aktionen, Schaden über Zeit, der dich auch bei vollen LP weiter trifft; die Skala wiegt nur LP. Fall A659: Mit 3 vor
   4 ging eine Rüstung mit wenigen Prozent einem Paralyse-Serum vor, wenn die Marken nicht für beides reichten.
@@ -3455,7 +3465,8 @@ RSR führt sie, auch wo andere Werkzeuge es tun (seine Vorgabe vom 05.11.2026: S
   *Nullvariante:* RSR empfiehlt nichts, du kaufst nach dem Fenster des Spiels (Einstellung aus). Sie war der Stand bis
   zu seiner Vorgabe vom 05.11.2026 (Spielerlebnis vor der Umsetzung, A569) und bleibt als Stellung der Einstellung.
   *Abwägung im Kampf:* Die gebaute Empfehlung stärkt: Sie rechnet zweites Leben, Deckung gegen Zustände und die Skala
-  gegen deinen gemessenen Schaden und den Weg. Schwäche: Ein ungelernter Endkampf zählt zu leicht (*Offen, mit Preis*).
+  gegen deinen gemessenen Schaden und den Weg. Schwäche: Ein ungelernter Elite- oder Endkampf zählt mit einer vollen
+  Leiste und kostet im ersten Lauf eines Bretts Marken (*Ungelernte Elite und Endkampf (A1214)*).
   Chance: Mit jedem gemessenen Kampf wird der Bedarf genauer. Bedrohung: Was ein späterer Laden anbietet, steht nirgends
   (*Gegenthese (Vorrat für spätere Läden)*). (0) lässt dich ohne diese Rechnung wählen; (a) kauft ungefragt Marken weg,
   die auch Punkte sind; (b) kostet je Zeile einen Klick; (c) kauft Schaden um seiner selbst willen; (d), (e) und (f)
@@ -3589,9 +3600,10 @@ RSR führt sie, auch wo andere Werkzeuge es tun (seine Vorgabe vom 05.11.2026: S
     „Woran ein leichtes Brett feststeht") – die Senke für den tiefsten Stand im Kampf, der Nettoverlust für den Stand
     danach; wo beides noch nicht gemessen ist, seine rohe Last je Kampf (K10 Campsite, A661). Ein ungemessener Kampf vor
     dem Endkampf zählt so schwer wie der schwerste gemessene des Bretts (`NeedNow`, A799), wie im Laden (K10, „Laden“)
-    und im Bonustest (K15, *Der Test*). Erst solange auf dem Brett noch kein Kampf gemessen ist, und für den Endkampf:
-    ein noch ungelernter Gegner mit der mittleren gemessenen Last eines Kampfs abzüglich deiner Heilung
-    (`CrucibleBoard.Loads`), Elite und Endgegner mit der schwersten gemessenen. Grund (Fall A721): Mit der rohen Last je
+    und im Bonustest (K15, *Der Test*); ein ungemessener Elite- oder Endkampf mit einer vollen Leiste (K10, „Laden“,
+    *Ungelernte Elite und Endkampf (A1214)*). Solange auf dem Brett noch kein Kampf gemessen ist: ein noch ungelernter
+    gewöhnlicher Gegner mit der mittleren gemessenen Last eines Kampfs abzüglich deiner Heilung
+    (`CrucibleBoard.Loads`). Grund (Fall A721): Mit der rohen Last je
     Kampf, ohne die Heilung der Begleiter, zählte der Endkampf von Brett 1 gelernte 60 % der LP ohne Ausrüstung gegen
     einen gemessenen Verlust von höchstens 12 % (11.11.2026, drei Läufe). Die Vorhersage stand entsprechend tief (Lauf
     1, 14:58:07: „after the final fight: you ~-5 %"; ohne seinen Heiltrank stand er nach dem Endkampf bei 43 %), und
@@ -3668,8 +3680,8 @@ RSR führt sie, auch wo andere Werkzeuge es tun (seine Vorgabe vom 05.11.2026: S
     Fenster verglich zwei gleiche Gegner und nannte die Seite nicht.
   - *Gegenthese 1:* Die mittlere Last stammt aus anderen Kämpfen; der nächste ist schwerer. Jeder Kampf, den RSR
     einmal sah, trägt seine eigene schwerste Last (A661); die Mittelung bleibt nur für Kämpfe, die es auf keinem Lauf
-    sah, und Elite und Endgegner rechnen dann mit der schwersten – ein ungelernter Endkampf liegt oft darüber (TODO,
-    „Crucible: ungelernter Endkampf zählt so schwer wie der schwerste gemessene“). *Gegenthese A663-1 (Heiler im
+    sah; ungelernte Elite und Endgegner zählen mit einer vollen Leiste, weil ein ungelernter Endkampf oft über dem
+    schwersten gemessenen liegt (K10, „Laden“, *Ungelernte Elite und Endkampf (A1214)*). *Gegenthese A663-1 (Heiler im
     Kampf):* Verlangt eine Gefahr im Gebiet einen Heiler mehr (B5), kommt ein knapper Endkampf-Heiler doch auf ein
     Horn und verliert mehr, als die Rechnung annimmt. Preis benannt: selten, und das Hornfenster zeigt es. *Gegenthese
     A663-2 (Summe statt Strecke):* Bis zum Endkampf zu rechnen lässt eine spätere Rast mitzählen, die du vielleicht
@@ -3686,8 +3698,8 @@ RSR führt sie, auch wo andere Werkzeuge es tun (seine Vorgabe vom 05.11.2026: S
   - *Nullvariante:* RSR empfiehlt keinen Abzweig, du wählst nach dem, was das Brett zeigt. Verworfen durch seine
     Vorgaben vom 07.11.2026 (Z50): An jeder Gabelung gehört eine Empfehlung ins Spiel.
     *Abwägung im Kampf:* Die gebaute Empfehlung stärkt: Sie rechnet ab dem Feld, auf dem du stehst, über den ganzen Weg
-    bis einschließlich Endkampf und nennt den Grund gegen den anderen Abzweig. Schwäche: Ein ungelernter Endkampf zählt
-    zu leicht (*Gegenthese 1*). Chance: Jedes Ergebnis ersetzt die Schätzung. Bedrohung: RSR verliert die Spur
+    bis einschließlich Endkampf und nennt den Grund gegen den anderen Abzweig. Schwäche: Ein ungelernter Elite- oder
+    Endkampf zählt mit einer vollen Leiste und verlangt im ersten Lauf eines Bretts öfter die Rast (*Gegenthese 1*). Chance: Jedes Ergebnis ersetzt die Schätzung. Bedrohung: RSR verliert die Spur
     (*Gegenthese 2*). (0) gibt keine Empfehlung, (a) plant beim Betreten, (b) zielt auf Punkte statt auf Gesundheit, (c)
     sieht nur bis zum ersten Kampf. Es überwiegt die gebaute Empfehlung.
     *Falsifikation (1), kein Defekt
@@ -4544,9 +4556,9 @@ ohne Ausrüstung.
     danach, je nachdem was größer ist; über Abzweigungen der schwerste Weg, an einem Zufallsfeld der schwerste Kampf.
     Er trägt den Weg, wenn seine LP (mit gehaltener Heilung, wo die Regel sie zählt) über Bedarf plus Trankschwelle
     liegen. Die gelernten Größen sind je die größte je gemessene: Ein Weg, den sie tragen, ist sicher, solange kein
-    Kampf schwerer trifft als je gesehen (wie oft das geschieht, ist unbelegt). Ein ungemessener Kampf vor dem
-    Endkampf zählt so schwer wie der schwerste gemessene des Bretts, wie im Laden und in der Empfehlung des Wegs (A799;
-    K10, „Weg“, *Felder*); ein ungemessener Endkampf oder ein Brett ohne gemessenen Kampf macht
+    Kampf schwerer trifft als je gesehen (wie oft das geschieht, ist unbelegt). Ein ungemessener gewöhnlicher Kampf vor
+    dem Endkampf zählt so schwer wie der schwerste gemessene des Bretts, wie im Laden und in der Empfehlung des Wegs
+    (A799; K10, „Weg“, *Felder*); ein ungemessener Elite- oder Endkampf oder ein Brett ohne gemessenen Kampf macht
     den Test unbekannt (sichere Seite, *Grundsatz*). `CarriesToFinal` rechnet so; Sparsamkeit, Sammelleidenschaft,
     Geizhals, Mit leeren Händen, Schlaflose Nächte und Heilfasten lesen es. Die Teamgröße liest die Einsätze der
     Begleiter (K7). Die Wegempfehlung rechnet mit denselben beiden Größen (A721; K10, „Weg", Felder). Die rohe Last
