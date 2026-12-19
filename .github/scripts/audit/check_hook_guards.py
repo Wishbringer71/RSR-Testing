@@ -10,7 +10,9 @@ the one line that failed left the next one open: the action manager's frame deto
 fork change in any callee reaches the game through them.
 
 What may stand outside a guarded try in a detour body: the original call (`hook!.Original(...)`, `hook?.Original`),
-locals, parameters, literals, pointer field reads (`self->Field`, which throw no managed exception), `return`. Anything
+locals, parameters, literals, pointer field reads (`self->Field`), `return`. A field read through a null pointer does
+throw a NullReferenceException that leaves the detour; this check lets it pass (open defect, TODO "Fehlertoleranz:
+Feldlesung über einen Nullzeiger außerhalb des try", concept 24). Anything
 that runs code - a call, a constructor, a member or property access other than `.Original` - stands inside a `try`
 whose `catch` takes every exception (`catch`, `catch (Exception ...)`), or inside a `catch`. A `finally` is not
 guarded: what it runs gets a try of its own. The original call is left out of the try on purpose: inside it, an

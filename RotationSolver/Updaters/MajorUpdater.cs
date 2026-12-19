@@ -43,6 +43,7 @@ internal static class MajorUpdater
 
 	private static void OnUpdate(IFramework framework)
 	{
+		DataCenter.NextFrame();
 		if (!ShouldRunThisCycle(framework, out var isValid))
 		{
 			return;

@@ -602,9 +602,9 @@ Verhalten ist von Upstream übernommen und unterscheidet die Fälle nicht; das K
 Bezeichner sind Vertrag. Ein gespeicherter Name, den das Enum nicht mehr kennt, fällt auf die Voreinstellung der
 Eigenschaft zurück (Upstream 6840fe963, 7.5.8.22); eine umbenannte Stufe verliert also die Wahl des Spielers, nicht mehr
 als das. Den MP-Haushalt führt `CheckDarkSide`: Edge gibt MP oberhalb von 8500 frei (eine Setzung ohne Herleitung aus
-dem Spiel); im Burst und gegen das Auslaufen von Darkside nur, solange danach die Kosten von The Blackest Night übrig
-bleiben („Keep at least 3000 MP", beide Kosten aus dem Spiel, A406), mit Dark Arts immer. Den Fall
-„Dark Arts liegt an, während die Barriere noch läuft" behandelt es selbst.
+dem Spiel, seit Upstream 2d2f5ade7 vom 15.02.2023); im Burst und gegen das Auslaufen von Darkside nur, solange danach
+die Kosten von The Blackest Night übrig bleiben („Keep at least 3000 MP", beide Kosten aus dem Spiel, A406), mit Dark
+Arts immer. Den Fall „Dark Arts liegt an, während die Barriere noch läuft" behandelt es selbst.
 
 ### Referenzen
 

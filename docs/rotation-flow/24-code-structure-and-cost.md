@@ -120,7 +120,7 @@ Tabelle, weil ein Aufbau außerhalb des Kampfes keine Kostenzeile hat; Behebung 
   Rotationen.
 - *Doppelter Code* (jscpd 4.0.5, ab 70 Token, ohne `ExtraRotations`): 946 von 78.647 Zeilen, 1,2 %, in 45 Klonen; die
   meisten in Upstreams PvP-Rotationen und Konfigurationsklassen. Mit Fork-Zeilen: die Brettsuche in `CrucibleRoute`
-  (sechs Fassungen derselben Breitensuche), zwei Schleifen in `RaiseProtection`, das Fensterverhalten von
+  (fünf Fassungen derselben Breitensuche), zwei Schleifen in `RaiseProtection`, das Fensterverhalten von
   `DiagnosticsWindow` gegen zwei Fenster von Upstream, zwei Stellen in `PCT_Reborn`.
 - *Fork-Zeilen in Dateien von Upstream:* `DataCenter.cs` 3.581 von 5.609 Zeilen, `ActionTargetInfo.cs` 1.142,
   `ObjectHelper.cs` 1.149, `CustomRotation_OtherInfo.cs` 1.191, `StatusHelper.cs` 1.156. Davon in ganzen Fork-Membern
@@ -235,11 +235,18 @@ wenn der Bau Methoden außerhalb der Gruppe zum ersten Mal ruft, etwa der Oberfl
 ### Ein Ergebnis gilt, bis sich seine Grundlage ändert
 
 *Der Grundsatz* hinter „auf ein Bild reduziert": Eine Antwort wird so lange behalten, wie sich das nicht ändert, wovon
-sie abhängt. Hängt sie am Zustand der Figuren, ist das der Frame (`DataCenter.FrameCacheMs`); die Restzeit bis zum Tod
-eines Gruppenmitglieds gilt bis zur nächsten Probe seiner HP (`ObjectHelper.ForgetTimeToKill`, Konzept 03,
-„Was ein Frame kostet“). Hängt sie an einem Ereignis – ein betretenes Feld, ein Kampf, ein geladener Plan –, ist es die
-Fassung dieses Zustands, und die Antwort gilt über viele Frames. Variabel ist damit der *Schlüssel*, nicht der
-Mechanismus.
+sie abhängt. Hängt sie am Zustand der Figuren, ist das der Frame: `DataCenter.Frame` zählt jeden Durchlauf von
+`MajorUpdater.OnUpdate`, auch einen, den „Minimum update interval“ überspringt, und `FrameCached` ohne Zeitspanne
+rechnet einmal je Frame. Eine Zeitspanne von 15 ms statt des Frames lieferte ab rund 66 Bildern je Sekunde eine Antwort
+aus dem vorigen Bild. Upstreams eigene Zwischenspeicher mit 15 ms (`PartyHpStatsTtlMs`, `HealthRatioTtlMs`,
+`TopPriorityTtlMs`, `MarkerCacheTtlMs`, `SipInRangeTtlMs`, `RefinedHpTtlMs`, `AverageTtkTtlMs`, dazu die Zeitstempel der
+Buffliste in `CustomRotation.StatusList`, der Phantomstufen in `DutyRotation.RefreshPhantomLevels`, der
+Bildschirmprüfung in `ActionTargetInfo.TargetOnScreen` und der Gruppen-Ids in `ObjectHelper.PartyEntityIds`) behalten
+diese Spanne: Ihr Preis ist eine Antwort, die bei hoher Bildrate ein Bild alt sein kann, im Kampf gegen einen GCD von
+2,5 s nicht zu sehen; jede Zeile in Upstreams Dateien wäre dagegen Merge-Logistik. Die Restzeit bis zum Tod eines
+Gruppenmitglieds gilt bis zur nächsten Probe seiner HP (`ObjectHelper.ForgetTimeToKill`, Konzept 03, „Was ein Frame
+kostet“). Hängt sie an einem Ereignis – ein betretenes Feld, ein Kampf, ein geladener Plan –, ist es die Fassung dieses
+Zustands, und die Antwort gilt über viele Frames. Variabel ist damit der *Schlüssel*, nicht der Mechanismus.
 
 *Angewandt:* `CrucibleRoute.CampsiteAhead` wird außerhalb des Kampfes jeden Frame gefragt (im Schlüssel des
 Endkampfplans, `BST_Reborn.RefreshFinalPlan`); ohne den Schlüssel legte jede Frage zwei Sammlungen an und durchlief das
@@ -253,9 +260,10 @@ die Zeit tragen (A310); die Kostenzeile weist sie nicht als eigenen Posten aus. 
 ### Entscheiden erst, wenn gedrückt werden kann
 
 *Entschieden: Die Rotation entscheidet jeden Frame, auch wenn das Tor nicht drücken lässt (Option 0, A767).* In 50 bis
-55 % der Durchläufe sperrt das Tor ohnehin – während eines Zaubers, der länger läuft als der Vorlauf
-(`CalculatedActionAhead`), und in der Animationssperre –, und diese Durchläufe tragen 50 bis 55 % der Zeit des
-Rotationsschritts. Überspringen spräche 0,1 bis 0,2 ms je Frame frei, rund 1 % der Framezeit bei 60 Bildern (gemessen
+55 % der Durchläufe sperrte das Tor ohnehin, und diese Durchläufe trugen 50 bis 55 % der Zeit des Rotationsschritts.
+Das Tor sperrt, solange vom laufenden Zauber mehr bleibt als der Vorlauf (`CalculatedActionAhead`), und in der
+Animationssperre (`ActionUpdater.CanDoAction`); gemessen wurde mit einem Tor, das den ganzen Zauber sperrte, sobald er
+länger war als der Vorlauf. Heute öffnet es im letzten Vorlauf jedes Zaubers, der Anteil ist also kleiner. Überspringen spräche 0,1 bis 0,2 ms je Frame frei, rund 1 % der Framezeit bei 60 Bildern (gemessen
 13.11.2026, A765; Weißmagier und Beschwörer, Builds f16ff5976 und dca6fb8e8, 40 Kämpfe; der Schritt kostet im Mittel
 0,21 bis 0,39 ms je Frame). Im Kampf ist das nicht zu sehen, und die Ruckler am ersten Pull (Übersetzung) berührt es
 nicht.
@@ -306,8 +314,8 @@ zeigt, ob sich die Lage ändert.
 ### Eine Suche, austauschbare Bedingungen
 
 `CrucibleRoute` durchsucht das Brett mit einer Suche (`Walk`) und einem Besucher, der je Feld sagt: weiter, hier nicht
-weiter oder fertig – statt sechs Fassungen derselben Breitensuche, je mit eigener Fund- und Abbruchbedingung (A739). Im
-Kampf ändert sich nichts; eine Korrektur an der Suche gilt für alle sechs Fragen. `RaiseProtection` geht in einer
+weiter oder fertig – statt fünf Fassungen derselben Breitensuche, je mit eigener Fund- und Abbruchbedingung (A739). Im
+Kampf ändert sich nichts; eine Korrektur an der Suche gilt für alle fünf Fragen. `RaiseProtection` geht in einer
 Schleife über die wirkenden Gegner, mit der Auswahl als Parameter, statt zweimal mit fast gleicher Auswahl – eine
 statische Bedingung, die ihre Werte als Zustand bekommt, damit der allgemeine Weg je Frage nichts anlegt.
 
@@ -606,8 +614,9 @@ das leistet Upstreams Fassung (ab85a41d0, 30.11.2026) ohne Fork-Zeile (A998).
   hält sie typsicher ein (der Blick trägt nur die Id).
 - *Rekursion im Brett* (`CrucibleRoute.WorstNeedAhead`): Der Platz wurde erst nach dem Abstieg gemerkt; ein Rückweg in
   den Spieldaten (`XBMContentStageEventMap`) liefe bis zum Stapelüberlauf, den .NET nicht abfängt. Die Bretter führen
-  heute nur vorwärts – darauf darf das Spiel nicht hängen. Behoben wie in den drei Suchen daneben: Der Platz zählt sich
-  selbst, bevor die Wege dahinter gesucht werden; ein Rückweg endet dort.
+  heute nur vorwärts – darauf darf das Spiel nicht hängen. Behoben wie in der Breitensuche daneben (`Walk`, die die
+  übrigen Fragen an das Brett stellt): Der Platz zählt sich selbst, bevor die Wege dahinter gesucht werden; ein Rückweg
+  endet dort.
 - *Fremde Plugins im Hook des Spiels:* Die Übernahme der Sperrzeit-Werkzeuge (BossModReborn per IPC, NoClippy per
   Befehl, die Modulliste des Prozesses auf XivAlexander) lief beim Gebietswechsel aus dem Bild-Hook des Aktionsmanagers.
   Ihre Ausnahmen fängt das `try` dort, nicht aber was sie an eigenen Hooks auf dieselbe Spielfunktion umschalten,
@@ -1014,7 +1023,7 @@ brauchen unter 30 s; sie aufzublähen ist nicht die Ursache.
   - *Bedrohung:* Ein Modell, das seinen eigenen Text liest (`__doc__`, `inspect`), würde eine Docstring-Änderung nicht
     bemerken. Gemessen am 17.12.2026: keines der 30 Modelle tut das; `__file__` nutzen nur `tank_pull_defense_model` und
     `bst_assign_model`, für den Suchpfad ihres importierten Moduls. Fünf Modelle bilden eine Regel des Plugins von Hand
-    nach, statt C# zu lesen: `searing_light_coverage` im Modus „plugin“, `machinist_balance_model`,
+    nach, statt C# zu lesen: `searing_light_coverage` in den Modi `PLUGIN_MODES`, `machinist_balance_model`,
     `samurai_balance_model`, `monk_balance_model` und `smn_phase_potency` (gezählt 18.12.2026). Ändert sich nur die
     Regel im C#-Code, läuft keines, und es rechnet weiter die alte Regel. Die Auflösung tragen die Einträge
     „Searing-Light-Abdeckungsmodell bildet die Phasenbuchung von Hand nach“ und

@@ -123,8 +123,8 @@ public partial class BeastmasterRotation
 			return;
 		}
 
-		// A897: the board choice closes with the press and the confirmation comes from the server after it (1.7 s, twice, in his
-		// trace of 18.11.2026). Failed is only a choice that shows again with no confirmation in between.
+		// A897: the board choice closes with the press and the confirmation comes from the server after it (1.7 s,
+		// twice, in the trace of 18.11.2026). Failed is only a choice that shows again with no confirmation in between.
 		if (_startStep == StartStep.Pressed && !choiceShown)
 		{
 			_startChoiceClosed = true;

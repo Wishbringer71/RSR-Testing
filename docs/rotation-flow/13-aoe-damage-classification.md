@@ -149,11 +149,12 @@ Messung, ob ein Cast ihn erreichte (A205, A272). Sie bestimmen, wen ein Treffer 
   Kommentarzeilen, die aus demselben Omen geschrieben sind, also nicht unabhängig, „Warum die Form so gemessen wird“).
   Stimmt es nicht, fehlt am Rand der Schutz, wo der Server weiter trifft; die Flächentabelle lernt die Größe, nicht die
   Form. *Vorhersage:* In `DefenseTrace.log` folgt auf eine Quellenzeile mit „area hit reaches you False“ keine Landung
-  desselben Casts mit „reached you“; folgt eine, ist die Annahme für diese Aktion widerlegt.
+  desselben Casts mit „reached you True“; folgt eine, ist die Annahme für diese Aktion widerlegt.
 - *Ein Cast, der ihn zuletzt verfehlte, verfehlt ihn wieder* (Option „Skip area defence for casts that missed you“).
-  Stimmt es nicht, fehlt beim nächsten Wirken seine Flächenabwehr, bis er getroffen ist. *Vorhersage:* Eine Landung mit
-  „reached you“ nach einem Wirken, für das die Abwehr wegen der verfehlten letzten Landung ausblieb, widerlegt sie für
-  diese Aktion.
+  Stimmt es nicht, fehlt beim nächsten Wirken seine Flächenabwehr, bis er getroffen ist. *Vorhersage:* Die Quellenzeile
+  eines gelisteten Casts nennt „last landing reached you False“; folgt darauf die Landung desselben Casts mit „reached
+  you True“, ist die Annahme für diese Aktion widerlegt. Ob die Abwehr dabei wirklich ausblieb, sagt die Zeile nicht;
+  sie gilt mit der Option an (ab Werk an), und sein Stand der Option ist von hier nicht lesbar.
 - *Ein großer unterbrechbarer Cast wird nicht zuverlässig unterbrochen* (A120: der Beschwörer hat keinen Interrupt, und
   ein Tank setzt Interject nicht immer ein). Stimmt es nicht, geht je unterbrochenem großem Cast eine Minderung umsonst
   aus, ihre Abklingzeit fehlt am nächsten Treffer. *Vorhersage:* offen (TODO, „Flächengröße: Annahmen ohne Vorhersage“);
@@ -398,9 +399,9 @@ und in der Einzelabwehr nur, wenn der Treffer, der den Pfad geöffnet hat, ihn e
 `BaseAction.CanUse` aus Spieldaten und Zielwahl: Das aufgelöste Ziel ist er selbst, und die Aktion hat keinen
 Wirkradius. Darunter fallen Schutzwall, Verdammnis/Rachsucht (Damnation/Vengeance), Urimpuls/Urinstinkt
 (Bloodwhetting/Raw Intuition) auf sich, Abtausch, Sentinel/Guardian, Bulwark, Shadow Wall, Nebula, Camouflage, Holmgang
-auf sich und The Blackest Night oder Heart of Corundum mit Ziel „Self". Holmgang auf einen Gegner schützt ebenfalls nur
-ihn, der Gegner wird gefesselt; ob die Lesart es dann erfasst, hängt daran, ob das aufgelöste Ziel der Gegner ist – dann
-fiele es auch ohne Treffer auf ihn. Das ist unbelegt. Frei bleiben, was andere oder den Gegner trifft: Reflexion
+und The Blackest Night oder Heart of Corundum mit Ziel „Self". Holmgang wirkt RSR immer auf ihn selbst
+(`ModifyHolmgangPvE`: `TargetType.Self`), obwohl das Spiel auch einen Gegner als Ziel annimmt, der dann gefesselt wird;
+die Lesart erfasst es damit in jedem Fall. Frei bleiben, was andere oder den Gegner trifft: Reflexion
 (Wirkradius 5), Abschütteln, Divine Veil, Passage of Arms, Dark Missionary, Heart of Light, Intervention, Heart of
 Corundum auf das Tankbuster-Ziel, Nascent Flash. Ein Befehl des Spielers (Makro „Defense") wird nicht geprüft.
 
@@ -1234,10 +1235,11 @@ die Tankbuster-Tabelle und jeden anderen Speicher auf diesem Weg.
 | Datei vorhanden, aber beim Speichern nicht lesbar (gesperrt, beschädigt) | Werte bleiben — das Speichern unterbleibt, „Store:" meldet es rot, der Messwert geht mit dem nächsten Speichern hinaus |
 | Laden beim Start abgebrochen oder gescheitert, danach Entladen des Plugins | Werte bleiben — ein Speicher, dessen Laden nicht zu Ende lief, wird nicht geschrieben; das gilt für alle Listen, nicht nur für diese Tabelle |
 | Unlesbare Datei beim Start | Werte des letzten bestätigten Speicherns bleiben — die Datei wird als `.corrupt` beiseitegelegt und gemeldet, geladen wird ihre Sicherung `.bak`; erst ohne sie beginnt der Speicher leer (Abschnitt „Stufe 1: Speicher, Übernahme, Sicherung“, *Laden*) |
+| Datei beim Start vorhanden, aber nicht zu öffnen (ein anderes Programm hält sie, unter Windows etwa Virenscanner oder Indexer; Zugriff verweigert) oder unlesbar und nicht beiseitezulegen | Werte bleiben — gelesen wird wie geschrieben mit Neuversuch, dreimal im Abstand von 1 s (`OtherConfiguration.ReadFile`); bleibt die Datei unlesbar und an ihrem Platz, wird der Speicher in dieser Sitzung nicht geschrieben, für jeden Speicher (gelernte Tabellen, Revisionsdateien, Sperr- und Markerdateien, die Änderungen an den mitgelieferten Listen). Die Leser bekommen die Sicherung `.bak`, wo es eine gibt, sonst die mitgelieferte Liste oder einen leeren Speicher; „Store:" und die Spur melden „LOAD FAILED … kept as it is, not written this session“, dazu eine Systemwarnung. Was diese Sitzung lernt, geht verloren; das ist der Preis gegen den Totalverlust. Ohne das galt ein solcher Speicher als geladen und leer, und das erste Speichern legte den leeren Stand über die Datei und über ihre Sicherung: gelernte Schlafsperren, Treffer nach Tankbuster-Markern und seine Änderungen an den Listen gingen still verloren, und RSR versuchte den Schlaf erneut, wo er nicht wirkt. Eine Datei, die nur ungültigen Text hält, wird als `.corrupt` beiseitegelegt; erst wenn das scheitert, gilt diese Zeile |
 | Kampfende, Zustandswechsel, Laden und Entladen (`DataCenter.ResetAllRecords`) | Werte bleiben — die Methode räumt das Laufzeitgedächtnis eines Kampfes ab und fasst keinen Speicher an |
 | Speicher wird beim Start nicht geladen | Werte bleiben — Laden und Speichern durchlaufen dieselbe Liste aller Speicher (`OtherConfiguration.Files`). Stand ein Speicher außerhalb, legte das erste Speichern die leere Fassung über den Bestand: **Totalverlust**, still (A121, Absatz „Der schwerste Weg war keiner der erhobenen, sondern das Ausbleiben des Ladens“) |
 | Speichern während einer neuen Messung | Werte bleiben — gespeichert wird ein Schnappschuss, und nur ein Schreiber zur Zeit (eine Sperre je Speicher, auch gegen zwei Speicherungen auf dieselbe `.tmp`); ohne das ging der Vorgang verloren, still |
-| Gesamtspeichern (`OtherConfiguration.Save`, etwa nach einer neuen Knockback-Aktion im Kampf) während einer neuen Messung | Werte bleiben — die im Spiel beschriebenen Speicher (Flächenliste, Schadenstabelle, Tankbuster-Tabelle, Knockback-Liste, Marker-Negativliste) ziehen ihre Kopie auf dem aufrufenden Thread, unter der Sperre ihrer Tabelle, auch im Gesamtspeichern (A224). Zöge ein Speicher sie erst auf dem Pool-Thread und würfe die Kopie, fielen **alle** folgenden Listen dieses Durchgangs aus, still |
+| Gesamtspeichern (`OtherConfiguration.Save`, etwa nach einer neuen Knockback-Aktion im Kampf) während einer neuen Messung | Werte bleiben — jeder Speicher zieht seine Kopie oder seinen Text auf dem aufrufenden Thread, bevor das Schreiben auf den Pool-Thread geht (`ListFile.PrepareWrite`), auch im Gesamtspeichern (A224). Unter der Sperre ihrer Tabelle kopieren die Tankbuster-Tabelle (`CopyTankbusterPotential`) und die Tabelle der gezielten Treffer auf andere als Tanks (`CopyAimedHitPotential`); ohne Sperre die Flächen-Schadenstabelle und die Serienspanne, weil nur der Spielthread sie beschreibt und die Kopie dort entsteht. Zöge ein Speicher sie erst auf dem Pool-Thread und würfe die Kopie, fielen **alle** folgenden Listen dieses Durchgangs aus, still |
 | Ein anderes Programm hält die eben geschriebene Datei (unter Windows etwa Virenscanner oder Indexer), das Verschieben wird verweigert (`UnauthorizedAccessException`, kein `IOException`) | Werte bleiben — Neuversuch wie bei einer belegten Datei, dreimal im Abstand von 1 s, für jeden Speicher (`OtherConfiguration.WriteFile`); scheitert der letzte, bleibt das Gelernte im Speicher, und das nächste Speichern derselben Tabelle oder das beim Entladen schreibt es ganz, weil jedes Speichern den ganzen Stand aus dem Speicher schreibt. Die Spur nennt jeden Neuversuch mit dem Dateinamen und den Ausgang: „save: <Datei> written on attempt …“ oder „… NOT written … kept in memory“ (A1034). Die Einstellungen (`Configs.Save`) schreiben im Spielthread und warten deshalb nicht: Ein Fehler dort wird geworfen, nicht verschluckt. Ohne Neuversuch ging die Speicherung verloren; Fall aus seinem Upload vom 16.11.2026: Eine als schlafimmun gelernte Art fehlte in `SleepResistantKinds.json`, während ihre Bestätigung in `SleepLocks.json` stand, und im nächsten Lauf hätte RSR den Schlaf dort erneut versucht |
 | Halb geschriebene Datei nach einem Absturz | Werte bleiben — geschrieben wird über eine temporäre Datei (Absatz „Geschrieben wird über eine temporäre Datei“) |
 | Messung zwischen letztem Speichern und Entladen | Werte bleiben — der Effekt-Handler wird vor dem letzten Speichern abgehängt, für alle Speicher; ohne das ginge diese eine Messung verloren |
@@ -1822,7 +1824,7 @@ begründet.
 | Speicher (Datei) | Leser | schützend gelesen | einsparend gelesen | Fehler, der Leben kostet |
 |---|---|---|---|---|
 | `HostileCastingAreaPotential` (+ `AreaPotentialUnmitigated`, A446) | `DataCenter.AreaShareNow` | Minderung ab großer Barriere, Vorausheilung, Glocke, Weichen der Rückhaltungen | Größenregel, „angekündigter Treffer klein", BossModReborn-Raidwide gehalten | zu niedrig: Minderung ausgelassen |
-| `AimedHitPotential` (A540) | `TankbusterHelp.AimedHitCallsForDefence` | Abwehr gegen einen gezielten Treffer auf einen Nicht-Tank | Abwehr bleibt aus, wo der Wert klein ist | zu niedrig: Abwehr fehlt dem Nicht-Tank |
+| `AimedHitPotential` (A540) | `TankbusterTable.PredictedAimedShare`, gelesen von `DataCenter.AimedHitLeaves` (über `TankbusterHelp.AimedHitCallsForDefence`), `DataCenter.LastResortDeficitNow` und `EnemyDanger.AnnouncedRate` | Abwehr gegen einen gezielten Treffer auf einen Nicht-Tank; der letzte Ausweg rechnet ihn in das Defizit; der Beastmaster und der Blaumagier ohne Tank und Heiler greifen den Gegner zuerst an, dessen angekündigter Treffer am schwersten wiegt | Abwehr bleibt aus, wo der Wert klein ist | zu niedrig: Abwehr fehlt dem Nicht-Tank |
 | `TankbusterPotential` | `TankbusterTable.PredictedShare` | Bündel, Unverwundbarkeit, Tankwechsel | „nur so viel, wie nötig", Hilfe für den anderen Tank ausgelassen | zu niedrig: zu kleines Bündel; zu hoch: Unverwundbarkeit fehlt dem nächsten tödlichen Treffer |
 | `HitSeriesOnPlayer` (Revision, Stufe 6) | `HitSeries` | Glocke auf eine Serie | – | zu niedrig: Glocke fehlt einer Serie |
 | `HitSeriesGapOnPlayer` (A732, Revision, Stufe 6) | `HitSeries` | eine Serie gilt erst nach ihrer längsten Pause als vorbei | – | zu niedrig: eine laufende Serie gilt als vorbei, die Glocke fehlt ihrem Rest |
@@ -2054,7 +2056,7 @@ einer Erhöhung schützt der erste Cast.
 | Spielversion nicht lesbar (Feld verschoben, Client nicht bereit) | Kein Eintrag gilt einsparend als bestätigt; keine laufende Schicht wird verschoben, Messungen gehen in die übernommene – sie schützen und bestätigen nichts; Zeile im Protokoll und im Speicherstand; Versuch bei jeder Messung |
 | Spielversion nicht lesbar, Schlafsperre (Stufe 4, 4b) | Die übernommene Sperre hält, kein Versuch – die eine Ausnahme vom schützenden Zustand: Der Versuch je Spielversion, mit dem seine Vorgabe „wo Schlaf nicht wirkt, soll er nicht immer wieder versucht werden" gewahrt bleibt (Stufe 4b), lässt sich ohne Version nicht zählen; ein Versuch bei jeder Messung wäre ein Versuch je Kampf. Unlesbar ist die Version nur vor dem Login (A475), wo kein Kampf und kein Schlaf fällt |
 | Inhalt ohne Synchronisationsstufe im Blatt (offene Welt) | gilt als synchron, die Messung wird abgelegt; Stufe des Spielers und Blatt sind sonst immer lesbar |
-| Datei unlesbar | letzte rückgelesene Sicherung (`.bak`, geschrieben nach jedem bestätigten Speichern); erst wenn auch sie fehlt, leer – „nichts gelernt"; die unlesbare bleibt als `.corrupt`. Fehlt die Datei, gilt das: Er hat sie gelöscht, und die Sicherung bringt sie nicht zurück |
+| Datei unlesbar | letzte rückgelesene Sicherung (`.bak`, geschrieben nach jedem bestätigten Speichern); erst wenn auch sie fehlt, leer – „nichts gelernt"; die unlesbare bleibt als `.corrupt`. Fehlt die Datei, gilt das: Er hat sie gelöscht, und die Sicherung bringt sie nicht zurück. Ist die Datei nicht zu öffnen oder nicht beiseitezulegen, bleibt sie, wie sie ist, und der Speicher wird in dieser Sitzung nicht geschrieben (Abschnitt „Die Werte und ihr Schutz“, Zeile „Datei beim Start vorhanden, aber nicht zu öffnen“) |
 | Erster Start mit dem neuen Format | neues Format in neuer Datei; die alte schreibt RSR auf dem bisherigen Weg weiter, als Höchstwert aller gültigen Messungen; das neue Format wird beim ersten Speichern zurückgelesen; misslingt es, bleibt die alte vollständig |
 | Ältere RSR-Fassung nach der neuen | liest die alte Datei mit allem Gelernten; was sie dazulernt, übernimmt die neue beim nächsten Start nur als übernommene Schicht, also nur schützend |
 | Ungültiger Wert | Quarantäne: bleibt in der Datei, wird nicht gelesen, wird gezählt. Ungültig ist je Speicher, was er nicht ablegen kann: NaN, unendlich, negativ; in der Flächentabelle dazu über der ganzen Gesundheit (A298). Die Tankbuster-Tabelle behält Werte über der ganzen Gesundheit – dort sind sie die gesuchte Auskunft, und Beispiel 1 lebt von ihnen |
@@ -2138,8 +2140,10 @@ widerlegter Wert und Quarantäne (`Quarantined`); ein fehlender Platz ist leer. 
 widerlegten Platz einschließt (Abschnitt „Stufe 3: Senken nach Regel 5, 5b und gleichbleibendem Abfall“, Punkt *Format
 2*). Jede Schicht: `Game` (Spielversion), `Method` (Messverfahren), `Value` (der Wert in der Form der alten Datei),
 `Count` (Messungen), `Clean` (saubere Messungen), `Low` und `High` (niedrigste und höchste saubere, bedeutsam erst ab
-einer sauberen). Die Plätze späterer Stufen kommen als zusätzliche Felder (Regel 2); `Format` steigt nur, wenn eine
-Datei mit dem neuen Feld von einer älteren Fassung falsch gelesen würde.
+einer sauberen), `OldFile` (der Wert stammt aus der alten Datei und sinkt nur nach dem gleichbleibenden Abfall, Absatz
+„Für die Einträge aus der alten Datei gilt nur der gleichbleibende Abfall“; jede Vereinigung von Schichten trägt es
+weiter). Die Plätze späterer Stufen kommen als zusätzliche Felder (Regel 2); `Format` steigt nur, wenn eine Datei mit
+dem neuen Feld von einer älteren Fassung falsch gelesen würde.
 
 **Revision.** Spielversion: der Text aus `GameVersionString` und den Erweiterungen aus `ExVersions` (Heavensward bis
 Dawntrail und folgende), verbunden; lesbar nur, wenn der Hauptteil aus Ziffern und Punkten besteht. Das schließt ein
@@ -2221,14 +2225,17 @@ Patch wären es Hunderte Zeilen.
 durchgehend geschrieben wurde.
 
 **Prüfmittel.** `learned_store_model.py` spielt zufällige Folgen von Messungen, Speichern, Laden, Versionssprüngen,
-unlesbaren Versionen und Dateien, gelöschten Dateien und Läufen einer älteren Fassung und hält: Der gelesene Wert ist
-der Höchstwert aller gültigen Messungen (keine Verhaltensänderung); keine Messung geht verloren oder zählt doppelt; die
-laufende Schicht enthält genau die Messungen der laufenden Revision; ein gelöschter Speicher bleibt gelöscht; ein
-ungültiger Wert wird nie gelesen. Sein Selbsttest baut die Fehler ein, gegen die die Regeln gebaut sind, und jeder wird
-erkannt. Nicht gedeckt ist eine alte Datei, die zuletzt eine ältere Fassung schrieb: Sie legt keine Sicherung an, und
-was nur sie hielt, geht mit ihr verloren. Den Code selbst spielt `revision_harness/run.sh` außerhalb des Spiels durch
-dieselben Läufe, samt einem JSON-Rundlauf des Tankbuster-Formats und eingebauten Fehlern als Selbsttest; nicht in der
-CI, deren Prüfrechner weder .NET noch Dalamud hat.
+unlesbaren Versionen und Dateien, beim Laden von einem anderen Programm gehaltenen Dateien, gelöschten Dateien und
+Läufen einer älteren Fassung und hält: Der gelesene Wert ist der Höchstwert aller gültigen Messungen (keine
+Verhaltensänderung); keine Messung geht verloren oder zählt doppelt; die laufende Schicht enthält genau die Messungen
+der laufenden Revision; ein gelöschter Speicher bleibt gelöscht; ein ungültiger Wert wird nie gelesen. Sein Selbsttest
+baut die Fehler ein, gegen die die Regeln gebaut sind, und jeder wird erkannt. Nicht gedeckt ist eine alte Datei, die
+zuletzt eine ältere Fassung schrieb: Sie legt keine Sicherung an, und was nur sie hielt, geht mit ihr verloren. Den Code
+selbst spielt `revision_harness/run.sh` außerhalb des Spiels durch dieselben Läufe, samt einem JSON-Rundlauf des
+Tankbuster-Formats, einer beim Laden gehaltenen Revisionsdatei (gelesen aus der Sicherung, in dieser Sitzung nicht
+überschrieben; Dateileser und Prüfung nimmt es aus `OtherConfiguration.cs`, nicht als Kopie) und eingebauten Fehlern als
+Selbsttest; die Sperr- und Markerdateien und die mitgelieferten Listen laufen dort nicht, für sie ist derselbe Weg nur
+am Quelltext belegt; nicht in der CI, deren Prüfrechner weder .NET noch Dalamud hat.
 
 **Im Spiel belegt** (sein Upload vom 01.11.2026, Builds d8451be59 und 124fdcb17, A475): Die Spielversion ist lesbar,
 sobald er eingeloggt ist; in den Kopfzeilen von Sitzungen, die vor dem Login laden, steht „NOT READABLE", und Messungen

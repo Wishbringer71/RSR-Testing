@@ -951,8 +951,8 @@ internal static partial class DataCenter
 			return true;
 		}
 
-		// Taken over from an earlier game version and not confirmed since: mitigated as unrated, the asymmetric rule he
-		// decided (A451, concept 13, "Stufe 2") - a patch that made the hit harder must not take the first cast's cover.
+		// Taken over from an earlier game version and not confirmed since: mitigated as unrated, the asymmetric rule of
+		// A451 (concept 13, "Stufe 2") - a patch that made the hit harder must not take the first cast's cover.
 		if (!OtherConfiguration.AreaShareConfirmed(actionId))
 		{
 			NoteUnconfirmedReading("the area mitigation goes as for an unrated cast", actionId, share);
@@ -1036,7 +1036,7 @@ internal static partial class DataCenter
 	private static bool AreaShareCallsForMitigation(float share)
 	{
 		// Above the size of a large shield the hit is a big one, whatever the party's health - the
-		// user's requirement says so in as many words, and the party's health does not change how
+		// requirement says so in as many words (concept 08), and the party's health does not change how
 		// hard it lands. Without this arm the rule asks only whether healing would be needed, and a
 		// healthy party answers no to almost every raidwide: at a buffer of 1.0 against the area
 		// heal threshold of 0.65, mitigation would need a share above 0.35 to happen at all. That

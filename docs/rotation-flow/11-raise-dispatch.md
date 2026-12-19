@@ -234,7 +234,7 @@ Weg Spontaneität im Fall Cuff of the Son fünf GCDs lang zurückhielt, ist unbe
 Wiederbelebung fällt nicht, solange ein Mitglied in der kritischen Klasse steht und ein Heil-GCD es retten kann; Preis:
 der Tote steht einen oder mehrere GCDs später). Damit die Ursache einer Spanne, die ein Mitschnitt nicht erklärt,
 sichtbar wird – außer Sicht, nicht anwählbar, in Bewegung, eine fremde Wiederbelebung –, schreibt `GetDeath` für jedes
-tote Gruppenmitglied bei jedem Wechsel des Grundes eine Zeile in `DefenseTrace.log`: „raise: … dead x s, y y – Grund",
+tote Gruppenmitglied bei jedem Wechsel des Grundes eine Zeile in `DefenseTrace.log`: „raise: Name dead X s, Y y - …“,
 mit der Zeit seit RSR es tot sah und dem Abstand; „a candidate" heißt, es ist Ziel der Wiederbelebung. Die Zeile gibt es
 nur bei einem Wechsel, sie ist nicht an jedes Bild gebunden.
 
@@ -336,8 +336,10 @@ swiftcast rezzen"; A503).
   Swiftcast für sie zurückgelegt (`CustomRotation.SwiftcastKeptForRaise`). Schaden nimmt ihn nur, wo
   `SwiftcastForDamage` es erlaubt: ohne Rücklage, oder wo der Spieler es ausdrücklich wählt.
 - *Ausdrückliche Wahl:* die Einstellung aus (seine Ausnahme), oder ein Schadensschalter der Rotation, den der Spieler
-  einschaltet – Rotmagier „Use Swiftcast for damage" (A503), Beschwörer „Swiftcast for movement uptime" und die
-  Swiftcast-Schalter auf Garuda und Ruby (Upstreams). Alle sind ab Werk aus, und ihr Text nennt den Preis. Den
+  einschaltet – Rotmagier „Use Swiftcast for damage" (A503), beim Beschwörer „Swiftcast for movement uptime: only use it
+  on Ruby Rite/Slipstream while moving" samt seiner Unteroption zur Rangfolge und die vier Schalter von Upstream für
+  Swiftcast auf Ruby Ruin, Ruby Outburst, Garuda und Ruby Rite (`AddSwiftcastOnLowST`, `AddSwiftcastOnLowAOE`,
+  `AddSwiftcastOnGaruda`, `AddSwiftcastOnRuby`). Alle sind ab Werk aus, und ihr Text nennt den Preis. Den
   eingeschalteten Schalter als ausdrückliche Wahl zu werten, ist meine Ableitung (CLAUDE.md, „Spielweise"). Grund: Die
   Einstellung allein trennt beim Rotmagier Swiftcast nicht von Dualcast; wer sie für Schaden ausschaltet, verlöre auch
   laut ihrem Text die Wiederbelebung mit Dualcast.
@@ -424,8 +426,12 @@ einen langen Savage-Kampf). Werte aus den Spielblättern (xivapi, 03.11.2026), S
   nichts, worauf zu warten wäre, und es wird hartgewirkt.
 
 Im Kampf: Mit „Raise with Swiftcast or Dualcast" aus zündet die Rotation Spontaneität für die Wiederbelebung nie – für
-einen Heiler greift auch kein anderer Weg, der Swiftcast legt, denn diese Wege sind auf `JobRole.RangedMagical`
-eingeschränkt, etwa der allgemeine Zweig der Magier auf Zauber ab 5 s Wirkzeit –, die Erholung tritt nie ein. Hinge das
+einen Heiler greift auch kein allgemeiner Weg, der Swiftcast legt, denn diese Wege sind auf `JobRole.RangedMagical`
+eingeschränkt, etwa der allgemeine Zweig der Magier auf Zauber ab 5 s Wirkzeit –, und die Erholung tritt nie ein.
+Ausgenommen sind die fremden Heiler-Rotationen mit eigenem Swiftcast-Schalter (`BeirutaAST`, `BeirutaSGE`, `BeirutaWHM`
+mit „[Movement] Use Swiftcast“ im Laufen, `BeirutaSCH` im Laufen für Schilde, unter „Fremde Rotationen“): Legen sie ihn,
+läuft seine Abklingzeit; am Hartwirken ändert das nichts, weil mit der Einstellung aus keine Spontaneität für die
+Wiederbelebung kommt. Hinge das
 Hartwirken an `SwiftcastPvE.Cooldown.IsCoolingDown`, würde niemand wiederbelebt; der Text der Einstellung sagt zu,
 Spontaneität nicht *dafür* zu verwenden, nicht, das Wiederbeleben einzustellen. Mit der Einstellung an – der Vorgabe –
 ändert sich nichts.
@@ -438,10 +444,10 @@ Spontaneität in Erholung ist, und damit genau die Abwägung entfernt, die dem W
 | Wert | Optionstext | Code prüft | Bewertung |
 |---|---|---|---|
 | `NoHardCast` | nicht hart wirken | kein Zweig | stimmig |
-| `HardCastNormal` | „while Swiftcast is on cooldown" | „kommt Spontaneität noch" | weicht ab: hartgewirkt auch bei bereitem Swiftcast, wenn „Raise with Swiftcast or Dualcast" aus oder Swiftcast nicht gelernt ist |
-| `HardCastSwiftCooldown` | „… and cooldown is higher than raise cast time" | die Abwägung; ohne kommenden Swiftcast keine | weicht ab wie `HardCastNormal` |
-| `HardCastOnlyHealer` | „while Swiftcast is on cooldown and other **healers** are dead" | Vorbehalt „kommt Spontaneität noch“ und Heiler-Bedingung | weicht ab wie `HardCastNormal` |
-| `HardCastOnlyHealerSwiftCooldown` | beides, ebenfalls „healers" | beides | weicht ab wie `HardCastNormal` |
+| `HardCastNormal` | „Raise while Swiftcast is on cooldown" | „kommt Spontaneität noch" | weicht ab: hartgewirkt auch bei bereitem Swiftcast, wenn „Raise with Swiftcast or Dualcast" aus oder Swiftcast nicht gelernt ist |
+| `HardCastSwiftCooldown` | „Raise while Swiftcast's cooldown is longer than the Raise cast time" | die Abwägung; ohne kommenden Swiftcast keine | weicht ab wie `HardCastNormal` |
+| `HardCastOnlyHealer` | „Raise while Swiftcast is on cooldown and the other healers are dead" | Vorbehalt „kommt Spontaneität noch“ und Heiler-Bedingung | weicht ab wie `HardCastNormal` |
+| `HardCastOnlyHealerSwiftCooldown` | „Raise while Swiftcast's cooldown is longer than the Raise cast time and the other healers are dead" | beides | weicht ab wie `HardCastNormal` |
 
 Das Verhalten ist im Kampf richtig („Zustand von Spontaneität“,
 „Hartwirken wartet nur auf eine Spontaneität, die auch kommt“): Mit der Einstellung aus kommt Swiftcast für die
@@ -501,12 +507,12 @@ Parameter tragen die beiden echten Unterschiede. Die Feder fragt „kann das nie
 Spieler mit, weil ein lebender Rezzer statt ihrer den Zauber wirkt. Die Nur-Heiler-Modi fragen „kann es außer mir ein
 Heiler" (`excludeSelf` und `healersOnly`, `CustomRotation_GCD`), und dort ist der Spieler der Entscheidende.
 
-Die Bezugsmenge folgt `RaiseType`. Bei `PartyOnly` und `PartyHealersOnly` bleibt es die Gruppe. Unter
-den Allianzmodi, `All` und `AllOutOfDuty` („Raise All.") zählt die Allianz mit, weil die anderen Allianzen echte
-Gruppen mit eigenen Rezzern sind: Solange dort einer lebt, ist die Wiederbelebung deren Sache; lebt keiner mehr, ist
-Hartwirken oder die Feder der einzige Weg, dass dort jemand hochkommt. Fremde in der offenen Welt zählen nie — sie
-sind keine Reserve, und sie mitzuzählen blockierte beides praktisch immer. Upstream führt sie seit 7.5.7.5 in einer
-eigenen Liste (`TargetUpdater._outOfDutyPlayers`, A332).
+Die Bezugsmenge folgt `RaiseType`. Bei `PartyOnly` und `PartyHealersOnly` bleibt es die Gruppe. Unter den Allianzmodi,
+`All` („Raise everyone in the duty.") und `AllOutOfDuty` („Raise everyone.") zählt die Allianz mit, weil die anderen
+Allianzen echte Gruppen mit eigenen Rezzern sind: Solange dort einer lebt, ist die Wiederbelebung deren Sache; lebt
+keiner mehr, ist Hartwirken oder die Feder der einzige Weg, dass dort jemand hochkommt. Fremde in der offenen Welt
+zählen nie — sie sind keine Reserve, und sie mitzuzählen blockierte beides praktisch immer. Upstream führt sie seit
+7.5.7.5 in einer eigenen Liste (`TargetUpdater._outOfDutyPlayers`, A332).
 
 **Die Stufe gehört zur Rezzereigenschaft.** `CanRaise()` prüft sie für den Spieler, `AnyLivingRaiser` für jedes
 Mitglied: 12 für Heiler und Beschwörer, 64 für den Rotmagier. Ohne sie zählte ein Rotmagier unter 64 — jeder
@@ -694,7 +700,7 @@ jede Bedingung einmal aus und begründet mit demselben Wert.
   „moving“. Am Protokoll vom 14.11.2026 (Stand 57f3f5455) stand „an enemy“ in Goldklamm und Fülle des Todes 15-mal bei
   Toten der eigenen Gruppe, den Spieler selbst eingeschlossen, für die `GetDeath` `IsEnemy` nicht fragt; bei einem Toten
   wechselte es binnen 0,7 s nach dem Tod viermal mit „a candidate“: der Körper glitt noch. Eine Antwort je Bild
-  (`DataCenter.FrameCacheMs`) hielt die Aufrufe gleich, las aber bei 144 Bildern je Sekunde erst ab 1,4 Yalm/s Bewegung;
+  (`DataCenter.Frame`) hielt die Aufrufe gleich, las aber bei 144 Bildern je Sekunde erst ab 1,4 Yalm/s Bewegung;
   das Raster misst unabhängig von der Bildrate.
 - *Im Kampf:* Ein Toter, dessen Körper noch gleitet, ist in allen Wegen des Bildes gleich ausgeschlossen; die
   Wiederbelebung beginnt, sobald er liegt. Ohne die gemeinsame Antwort konnte die Zielwahl ihn im selben Bild als Ziel

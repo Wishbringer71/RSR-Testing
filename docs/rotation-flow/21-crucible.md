@@ -152,22 +152,22 @@ Zeilen bekommen die nächste freie.
 |---|---|---|---|---|---|
 | Z1 | „einen von drei buttons auswählen, und begleiterauswahl basiert darauf" (Vorschlag, 14.11.) | drei Ziele im Kaderfenster | K7, *Ziel des Laufs*; `CrucibleTeamWindow`, `CrucibleGoal` | A804 | Spur „crucible team: goal …": das gespielte Ziel; ist das gewählte hier nicht angeboten, nennt die Zeile es am Ende (A1031) |
 | Z2 | „beim leveln werden alle plätze mit begleitern unter dem levelcap aufgefüllt" (14.11.) | unter Level jeder Platz an einen Begleiter mit echtem Rang unter der Levelgrenze (A822), solange es sie gibt | K7, *Leveln*; `LevelTeam` | A804 | Spur: Rang und „levels" je Begleiter |
-| Z3 | „wenn nicht genug … unter levelcap …, wird geprüft, ob das erfolgreiche bestehen des brettes gefährdet ist, dann mit den niedrigsten begleitern über cap auffüllen, bis keine gefährdung mehr" (14.11.) | fehlen Begleiter unter der Levelgrenze, füllen die rangniedrigsten ab ihr nur, solange der Kader gefährdet ist | K7, *Tausch gegen Gefährdung*; `LevelTeam`, `TeamEndangered` | A804 | Fensterhinweis „… at or above it against danger" |
+| Z3 | „wenn nicht genug … unter levelcap …, wird geprüft, ob das erfolgreiche bestehen des brettes gefährdet ist, dann mit den niedrigsten begleitern über cap auffüllen, bis keine gefährdung mehr" (14.11.) | fehlen Begleiter unter der Levelgrenze, füllen die rangniedrigsten ab ihr nur, solange der Kader gefährdet ist | K7, *Tausch gegen Gefährdung*; `LevelTeam`, `TeamEndangered` | A804 | Fensterhinweis „… at or above it fill places … - against danger: …“ |
 | Z4 | „die niedrigsten begleiter vorrang, ausser wichtige gründe … nur, wenn sonst das erfolgreiche bewältigen des brettes in frage gestellt ist"; „also die summe aller niedrigen begleiter" (14.11.) | einziger Grund gegen einen niedrigen ist die Gefährdung, gemessen am ganzen Kader | K7, *Tausch gegen Gefährdung*; `TeamEndangered` | A804 | wie Z3 |
 | Z5 | „bei der auswahl sicheres bestehen, werden auch immer die niedrigsten begleiter ausgewählt, solange das bestehen sicher ist" (14.11.) | Safe win: die niedrigsten, die noch leveln, auf jedem Platz, den der Kader für Sicherheit und Punkte nicht braucht, solange er nachweislich sicher bleibt (eingegrenzt durch Z28) | K7, *Geltender Stand, Safe win*; `RecommendCrucibleTeam` (Safe win) | A804 | Fensterhinweis „{n} stronger in place of low ones" |
 | Z6 | „beim ziel maximalen bonus werden die besten begleiter ausgewählt, so dass am wenigsten begleiter genommen werden müssen, um das brett zu bestehen" (14.11.) | Score: die Stärksten; kleiner als voll nur, wo die gemessenen Verluste es tragen und die kleinere Größe Punkte bringt (Z26) | K7, *Geltender Stand, Score*; `ScoreTeam`, `SizeReason` | A804 | Spur „crucible team: size - Score: … the {n} strongest …“ |
 | Z8 | „du hast zu schauen, wie und ob safe win regeln in den anderen aufgehen können" (14.11.) | keine Regel nur für ein Ziel, wo eine gemeinsame trägt | K7, *Was aufging (Z8)* | A806 | – |
 | Z9 | vorher: „reihum", „nie soweit reduzieren, dass große gefahr besteht … oder dass diese durch essen gebufft werden müssen" (14.11.) | unter gleichem Rang zuerst, wer im letzten Lauf fehlte; keine Größe, die gefährdet ist | K7, *Leveln*; `ChooseTeam`, `LastRunTeam` | A796 | Spur der angeforderten Kader |
-| Z16 | „ziel ist es optimal den gesamten kader zu leveln" und „möglichst gleichmäßig auf die nächsten bretter vorzubereiten"; „alle unter obergrenze des aktuellen brettes. lieber 12 begleiter halbe erfahrung als 6 begleiter volle erfahrung" (19.11.) | unter Level jeder Begleiter unter der Levelgrenze, die niedrigsten zuerst, ohne Verkleinern; ohne solche hier das nächste Brett mit Nachzüglern genannt | K7, *Zusammengeführt*; `LevelTeam`, `LevelsElsewhere` | A899 | Spur „crucible team: Level is not offered …" |
-| Z26 | „ziel ist es, legendär und besser zu erreichen. score soll darauf hinarbeiten“ (Vorgabe, 13.12.) | unter Score der Kader mit den meisten Punkten, den die gemessenen Verluste tragen: verkleinert nur auf eine Größe, die Punkte bringt, und dort die größte – Rollen, dann je Schwäche der stärkste, der sie trifft, dann die Stärksten nach LP auf dem Kampfrang (A807); in voller Größe nach Kampfrang und Schwäche, gegen gemessene Gefahr der Tausch nach LP | K7, *Geltender Stand, Score*; `ScoreTeam`, `ChooseTeam` | A1059 | Spur „crucible team: size - Score: …“ |
-| Z27 | „safewin soll im gegenzug zu leveling nur dann zu levelnde begleiter hinzufügen, wenn es dennoch safe ist“ (Präzisierung von Z5, 13.12.) | Safe win nimmt einen Begleiter, der levelt, nur, solange der Kader nicht gefährdet ist; gemessen gefährdet oder ungemessen tritt an seine Stelle ein stärkerer | K7, *Nachzügler (Z27)*; `RecommendCrucibleTeam` (Safe win), `Strengthen` | A1059 | Spur „crucible team: size - Safe win: …“ |
-| Z28 | „Safewin soll einen sicheren Sieg gewährleisten bei dabei bestmöglichen Score“ (Präzisierung von Z5 und Z27, 13.12.) | Safe win in dieser Ordnung: gemessen sicher (ungemessen zählt als gefährdet), dann die meisten Punkte, dann Nachzügler. Den Kader für die Punkte wählt Safe win wie Score (Größe nach Punkten, Team einer Gattung), aber nur, wo er gemessen nicht gefährdet ist; Begleiter unter der Levelgrenze nehmen danach nur Plätze außerhalb des Kerns und der kleinsten tragenden Zahl ein, je einer nur, solange der Kader gemessen nicht gefährdet bleibt | K7, *Geltender Stand, Safe win*; `RecommendCrucibleTeam` (Safe win), `ScoreTeam`, `AddLaggers` | A1060 | Spur „crucible team: size - Safe win: …“ |
-| Z29 | „Score soll durchaus ein gewisses Risiko haben, aber eine Gewinnchance über 50%, Ziel: dabei höchstmöglichen Score, Ziel legendary“ (Präzisierung von Z26, 13.12.) | Score wählt unter den Größen, die mehr als die Hälfte der gezählten Läufe des Bretts gewonnen hätten (gemessen mit Ausgang, sonst Wiedergabe ohne Sturz und ohne Rast; nach einem verlorenen Lauf in dieser Größe nur gemessene), die mit den meisten Punkten bei gewonnenem Lauf; ohne zwei gezählte Läufe die Hüllkurve mit Reserve | K7, *Score mit Risiko (Z29)*; `RiskSize`, `RunChance`, `CrucibleBoard.FamiliarRunsOf` | A1062 | Spur „crucible team: size - Score: … of … runs counted …“, „crucible board N: run recorded - …“ |
-| Z31 | „wenn im brett alle begleiter über der maximalstufe des brettes sind, dann leveln nicht mehr anbieten" (Vorgabe, 15.11.) | Level steht nur zur Wahl, solange ein Begleiter mit bekanntem Rang unter der Levelgrenze steht; sonst spielt RSR Safe win und nennt das nächste Brett mit Nachzüglern | K7, *Angebotene Ziele (A821)*, „Level“ | A821 | Spur „crucible team: Level is not offered …" |
+| Z16 | „ziel ist es optimal den gesamten kader zu leveln" und „möglichst gleichmäßig auf die nächsten bretter vorzubereiten"; „alle unter obergrenze des aktuellen brettes. lieber 12 begleiter halbe erfahrung als 6 begleiter volle erfahrung" (19.11.) | unter Level jeder Begleiter unter der Levelgrenze, die niedrigsten zuerst, ohne Verkleinern; ohne solche hier das nächste Brett mit Nachzüglern genannt | K7, *Zusammengeführt*; `LevelTeam`, `LevelsElsewhere` | A899 | Spur „crucible team: …“ mit dem Grund „Level is not offered: no familiar of known rank stands below …“ |
+| Z26 | „ziel ist es, legendär und besser zu erreichen. score soll darauf hinarbeiten“ (Vorgabe, 13.12.) | unter Score der Kader mit den meisten Punkten, den die gemessenen Verluste tragen: verkleinert nur auf eine Größe, die Punkte bringt, und dort die größte – Rollen, dann je Schwäche der stärkste, der sie trifft, dann die Stärksten nach LP auf dem Kampfrang (A807); in voller Größe nach Kampfrang und Schwäche, gegen gemessene Gefahr der Tausch nach LP | K7, *Geltender Stand, Score*; `ScoreTeam`, `ChooseTeam` | A1059 | Spur „crucible team: size - …“ mit dem Grund „Score: …“ |
+| Z27 | „safewin soll im gegenzug zu leveling nur dann zu levelnde begleiter hinzufügen, wenn es dennoch safe ist“ (Präzisierung von Z5, 13.12.) | Safe win nimmt einen Begleiter, der levelt, nur, solange der Kader nicht gefährdet ist; gemessen gefährdet oder ungemessen tritt an seine Stelle ein stärkerer | K7, *Nachzügler (Z27)*; `RecommendCrucibleTeam` (Safe win), `Strengthen` | A1059 | Spur „crucible team: size - …“ mit dem Grund „Safe win: …“ |
+| Z28 | „Safewin soll einen sicheren Sieg gewährleisten bei dabei bestmöglichen Score“ (Präzisierung von Z5 und Z27, 13.12.) | Safe win in dieser Ordnung: gemessen sicher (ungemessen zählt als gefährdet), dann die meisten Punkte, dann Nachzügler. Den Kader für die Punkte wählt Safe win wie Score (Größe nach Punkten, Team einer Gattung), aber nur, wo er gemessen nicht gefährdet ist; Begleiter unter der Levelgrenze nehmen danach nur Plätze außerhalb des Kerns und der kleinsten tragenden Zahl ein, je einer nur, solange der Kader gemessen nicht gefährdet bleibt | K7, *Geltender Stand, Safe win*; `RecommendCrucibleTeam` (Safe win), `ScoreTeam`, `AddLaggers` | A1060 | Spur „crucible team: size - …“ mit dem Grund „Safe win: …“ |
+| Z29 | „Score soll durchaus ein gewisses Risiko haben, aber eine Gewinnchance über 50%, Ziel: dabei höchstmöglichen Score, Ziel legendary“ (Präzisierung von Z26, 13.12.) | Score wählt unter den Größen, die mehr als die Hälfte der gezählten Läufe des Bretts gewonnen hätten (gemessen mit Ausgang, sonst Wiedergabe ohne Sturz und ohne Rast; nach einem verlorenen Lauf in dieser Größe nur gemessene), die mit den meisten Punkten bei gewonnenem Lauf; ohne zwei gezählte Läufe die Hüllkurve mit Reserve | K7, *Score mit Risiko (Z29)*; `RiskSize`, `RunChance`, `CrucibleBoard.FamiliarRunsOf` | A1062 | Spur „crucible team: size - …“ mit dem Grund „Score: … would have won … of … runs counted on this board“, „crucible board N: run recorded - …“ |
+| Z31 | „wenn im brett alle begleiter über der maximalstufe des brettes sind, dann leveln nicht mehr anbieten" (Vorgabe, 15.11.) | Level steht nur zur Wahl, solange ein Begleiter mit bekanntem Rang unter der Levelgrenze steht; sonst spielt RSR Safe win und nennt das nächste Brett mit Nachzüglern | K7, *Angebotene Ziele (A821)*, „Level“ | A821 | Spur „crucible team: …“ mit dem Grund „Level is not offered: no familiar of known rank stands below …“ |
 | Z32 | „umgekehrt, wenn im brett kein begleiter auf maximalstufe ist, dann bonus nur anzeigen, wenn absolut sicher, dass dieser auch sicher erreicht werden kann" (Vorgabe, 15.11.) | ohne Begleiter am Cap steht Score nur zur Wahl, wenn der Score-Kader gemessen ungefährdet ist; sonst spielt RSR Safe win. Der Build weicht ab (TODO „Crucible: Score angeboten nach der Chance statt nur gemessen ungefährdet“) | K7, *Angebotene Ziele (A821)*, „Score“; `TeamEndangered` | A821 | Fenster: das gespielte Ziel und warum seine Wahl fehlt; Spur „crucible team: goal …" |
-| Z33 | „level auch noch, wenn begleiter unterhalb des mindestlevels des darauffolgenden brettes, ausser es gibt keine bretter mehr" (Nachtrag, 15.11.) | die Levelgrenze ist der Cap des Bretts, oder der Mindestrang des nächsten Bretts, wenn der höher liegt | K7, *Angebotene Ziele (A821)*, „Level“; `LevelLimit` | A822 | Spur „crucible team: requested … levels" |
+| Z33 | „level auch noch, wenn begleiter unterhalb des mindestlevels des darauffolgenden brettes, ausser es gibt keine bretter mehr" (Nachtrag, 15.11.) | die Levelgrenze ist der Cap des Bretts, oder der Mindestrang des nächsten Bretts, wenn der höher liegt | K7, *Angebotene Ziele (A821)*, „Level“; `LevelLimit` | A822 | Spur „crucible team: goal … - requested … levels“ |
 | Z34 | „wenn am anfang des brettes die auswahl der begleiter mit den vorgeschlagenen übereinstimmt, dann nicht apply anzeigen, sondern start/spielen und bei pressen des buttons dann das brett starten." (Vorgabe, 15.11.) | stimmt der Kader und steht die Brettwahl offen, heißt der Knopf „Start“ und löst nur den Knopf aus, an dem das Spiel das gemessene Ereignis hinterlegt hat; „Beginnen“ einmal und nur nach dem eigenen Start; nach einem Fehlschlag kein „Start“ mehr in dieser Sitzung | K7, *Kader stimmt: Start statt Apply (A821)* | A821, A897 | Spur „crucible start: …" |
-| Z35 | seine Frage, ob RSR „auf wunsch begleiter auswählen" kann; das Spielerlebnis vor der Schwierigkeit der Umsetzung (Vorgabe, 05.11.) | RSR empfiehlt den Kader im Teamfenster und setzt ihn nur auf Knopfdruck; nie ungefragt | K7, *Ergebnis*; „K7: Kader auf Wunsch“ | A533 | Spur „crucible team: requested …" |
+| Z35 | seine Frage, ob RSR „auf wunsch begleiter auswählen" kann; das Spielerlebnis vor der Schwierigkeit der Umsetzung (Vorgabe, 05.11.) | RSR empfiehlt den Kader im Teamfenster und setzt ihn nur auf Knopfdruck; nie ungefragt | K7, *Ergebnis*; „K7: Kader auf Wunsch“ | A533 | Spur „crucible team: goal … - requested …“ |
 
 *Im Brett unter jedem Ziel: Sicherheit, dann Punkte (K15):*
 
@@ -989,8 +989,10 @@ und je Gattung, die eine Mechanik des Bretts verlangt, ein Begleiter (*Gattungen
     Brett kein Nachzügler, nennt das Fenster das nächste Brett, auf dem welche bis zu dessen Cap stehen, und ihre Zahl
     (`LevelsElsewhere`); die Spur schreibt es beim Öffnen des Teamfensters. Ist Level nicht angeboten (kein Begleiter
     mit bekanntem Rang unter der Levelgrenze, *Angebotene Ziele (A821)*), sagt das Fenster es, mit Grund und gespieltem
-    Ziel (A802, A899); die Spur nennt je Begleiter Rang, Quelle und Rolle
-    („crucible team: requested Puk 14 game, … Lamb 6 game levels").
+    Ziel (A802, A899); die Spur nennt je Begleiter Rang, Quelle und Rolle („crucible team: goal … - requested …“; je
+    Begleiter Name, Rang mit „+“, wenn er über dem Rang liegt, auf den das Brett synchronisiert (`IsPetOverSyncedRank`),
+    die Quelle des Rangs – game, learned, new oder unknown –, dazu „levels“ für einen, der levelt, und „protects“ für
+    einen Rollenträger).
     - *Unter der Levelgrenze zuerst:* Jeder Platz bis zur Größe des Bretts geht an einen Nachzügler mit echtem Rang –
       zuerst die Rollenträger (*Empfehlung*: die Heiler und Schützer nach B5, je verlangte Gattung einer, der
       Seelen-Begleiter), solange einer verfügbar ist; dann der rangniedrigste; bei gleichem Rang, wer eine Schwäche neu
@@ -1370,10 +1372,10 @@ und je Gattung, die eine Mechanik des Bretts verlangt, ein Begleiter (*Gattungen
     und ein gefährdetes Team voller Größe geht durch).
   - *Spur:* Jede Kaderwahl schreibt ihre Begründung als Zeile „crucible team: size - …“ in die Spur, einmal je Fenster
     und bei jeder Änderung; die Score-Zeile nennt die gewogenen Verluste, auch beim Team einer Gattung, und bei einer
-    Wahl nach Chance Größe, gewonnene von gezählten Läufen, ob nur gemessene zählen, und die Punkte. Die Zeile
-    „crucible team: size - Safe win: …“ nennt Größe, Tausche (die des Score-Kaders gegen gemessene Gefahr und die von
-    Safe win gegen Gefahr oder fehlende Messung zusammen), Nachzügler und die gewogenen Verluste. Jeder geschriebene
-    Lauf steht als Zeile „crucible board N: run recorded - …“ mit seinem Ausgang.
+    Wahl nach Chance Größe, gewonnene von gezählten Läufen, ob nur gemessene zählen, und die Punkte. Die Zeile „crucible
+    team: size - …“ unter Safe win nennt Größe, Tausche (die des Score-Kaders gegen gemessene Gefahr und die von Safe
+    win gegen Gefahr oder fehlende Messung zusammen), Nachzügler und die gewogenen Verluste. Jeder geschriebene Lauf
+    steht als Zeile „crucible board N: run recorded - …“ mit seinem Ausgang.
   - *Im Kampf, 13.12.2026* (Build 96b5e9701, Brett 3, Sync 15, drei Läufe, zwei mit Score, einer mit Safe win):
     - Jeder Kader hatte 14 Begleiter, alle auf Rang 16 oder 17.
     - Ergebnisse 12.485, 11.460 und 12.231 Punkte, jedes „Elitär“. Legendary beginnt bei 17.875 (consolegameswiki,
@@ -1523,8 +1525,8 @@ und je Gattung, die eine Mechanik des Bretts verlangt, ein Begleiter (*Gattungen
         Über den Kern hinaus zählt die zweite Abdeckung einer Schwäche weniger als die LP.
       - (3) *Ausgeliefert, und nichts ändert sich, warum?* Auf Brett 3 bleibt Score nach der Hüllkurve bei 14, weil erst
         8 tragen; das gilt, bis zwei Läufe je Brett und Rangstufe gezählt sind (danach *Score mit Risiko*). Sichtbar
-        wird das an der Zeile „crucible team: size - Score: …“ mit der Zahl, die trägt. Eine Änderung zeigt sich, sobald
-        die Revision die übernommenen Werte senkt, oder auf einem Brett mit kleineren Verlusten.
+        wird das an der Zeile „crucible team: size - …“ unter Score mit der Zahl, die trägt. Eine Änderung zeigt sich,
+        sobald die Revision die übernommenen Werte senkt, oder auf einem Brett mit kleineren Verlusten.
     - *Chance (A1062):*
       - (1) *Kein Defekt:* Widerlegt: Score blieb am 13.12. bei 14 (A1059), Z29 verlangt Risiko bis 50 %.
       - (2) *Option falsch:* Die Wiedergabe trägt, wo der Kampf es nicht tut (Gegenthese 1). Nicht widerlegbar ohne Lauf
@@ -1542,7 +1544,7 @@ und je Gattung, die eine Mechanik des Bretts verlangt, ein Begleiter (*Gattungen
       unter der Levelgrenze: Bis zwei Läufe je Brett und Rangstufe gezählt sind, wählt Safe win dann denselben Kader wie
       Score, nur ungemessen mit Tausch; danach wählt Score nach der Chance (auf Brett 3 nachgebildet 5), und Safe win
       bleibt bei 14, bis eine kleinere Größe gemessen getragen hat oder der volle Kader nach der Hüllkurve gefährdet
-      ist. Sichtbar an der Zeile „crucible team: size - Safe win: …“.
+      ist. Sichtbar an der Zeile „crucible team: size - …“ unter Safe win.
   - *Tragende Annahmen:*
     - (a) Ein kleinerer Kader verliert im Lauf nicht mehr LP als der volle. Die Hornwahl setzt je Kampf bis zu drei ein,
       gleich welche Größe; die Zahl der Einsätze hängt an den Kämpfen, nicht an der Kadergröße. Unbelegt für kleine
@@ -2434,8 +2436,9 @@ hält, rechnet mit ihm. Das betrifft Kauf, Beute, Schatz und Einsatz.
          Plätze für mehrere Käufe frei. Schwäche: mehr Verkäufe von Hand. Chance: Der Erlös deckt die Heilung, die der
          Laden sonst nicht bezahlen konnte. Bedrohung: ein Stück, dessen Nutzen die Skala nicht zählt (Tempo jenseits
          der Auto-Angriffe), geht. Gemildert: Die Empfehlung nennt jedes Stück mit Grund.
-       - *Falsifikation, ausgeliefert und nichts ändert sich?* Wenn nichts im Vorrat ist (alles hat Wert) oder die
-         Käufe ohne ihn passen, verkauft er nichts – richtig so. Messweg: „crucible shop: sell … - pays for …“.
+       - *Falsifikation, ausgeliefert und nichts ändert sich?* Wenn nichts im Vorrat ist (alles hat Wert) oder die Käufe
+         ohne ihn passen, verkauft er nichts – richtig so. Messweg: die Zeile „crucible shop: sell … (+… tokens) - …“
+         mit dem Grund „pays for the purchases“.
      - *Tausch mehrere gegen eins (A1015; sein Auftrag vom 06.12.2026:
        „auch die bewusste grenze im vollen loop lösen. nur nicht ändern, wenn es weder bei sicherheit, bei geschwindigkeit oder punktestand keine weiteren verbesserungen mehr gibt“):*
        Angebot und gehaltenes Stück stehen auf derselben Skala (Anteil deiner LP über das restliche Brett, samt Tempo,
@@ -2462,7 +2465,8 @@ hält, rechnet mit ihm. Das betrifft Kauf, Beute, Schatz und Einsatz.
          auf dich ohne Ausrüstung zurückgerechnet (`LoadOf`). Ihr Anteil an deinen LP steigt aber, wenn das verkaufte
          Teil maximale LP trägt (Fall A1061, Rundschild); der Tausch wiegt deshalb mit den LP nach dem Verkauf.
        - *Falsifikation, ausgeliefert und nichts ändert sich?* Wenn kein Angebot mehr bringt als die Summe, tauscht er
-         nicht – richtig so. Messweg: „crucible shop: … sell A, B (+N tokens) first - they bring …“.
+         nicht – richtig so. Messweg: die Zeile „crucible shop: … for … - …“, deren Grund den Verkauf nennt
+         („… sell … (+… tokens) first - …“, dann „they bring“ oder „it brings“ mit den Anteilen).
      - *Punktephase bei vollen Ausrüstungsplätzen (A1013):* Die Punktephase (K10, *Punktephase im letzten Laden*)
        tauscht ein Teil ohne Nutzen auf dem restlichen Weg (Skala 0, kein geschütztes Stück) gegen eines mit mehr
        maximaler LP, wenn die Punkte der Differenz (gelernte Punkte je LP × deine maximalen LP × Unterschied der
@@ -5258,8 +5262,9 @@ fehlenden freien Platz nennt, ließe das bessere Stück liegen.
 - *Gegenthese:* Eine Zufallswirkung schützt nicht verlässlich vor dem einen tödlichen Treffer. Widerlegt für den
   Vergleich: Ausweichen zählt die Skala ebenso als Erwartung, und der schwerste Kampf trägt die Streuung.
 - *Falsifikation, ausgeliefert und nichts ändert sich?* Hält ein Brett kein Wasser, bringt der Wasserschild für sein
-  Aufsaugen 0; richtig so, und die Zeile sagt warum. Messweg: Die Ladenzeile nennt je Wirkung ihren Anteil
-  („blocks: …“, „absorbs water: …“); die Spur „crucible hits:“ nennt Blockanteil, Blockminderung und Elementanteile.
+  Aufsaugen 0; richtig so, und die Zeile sagt warum. Messweg: Die Ladenzeile nennt je Wirkung ihren Anteil („blocks: …“,
+  „absorbs Water at …: … of your damage taken was of it“); die Spur „crucible hits:“ nennt Blockanteil, Blockminderung
+  und Elementanteile.
 
 ## Vergleich mit Daedalus
 

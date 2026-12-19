@@ -202,15 +202,15 @@ Wen RSR angreift („Engage settings"), welche Markierungen gelten, FATE-, Jagd-
 Sichtkegel, Übungspuppen: Absichten, die das Spiel nicht kennt.
 
 - **„Engage settings" bleibt seine Entscheidung.** Ein Angriff auf einen ungebundenen Gegner zieht ihn. Ab Werk greift
-  RSR in der Gruppe nur gebundene Gegner an, also zählt auch die Flächenschwelle eines Tanks nur sie (Konzept 03,
-  „Die Einstellung „Engage settings“ gilt auch für Flächen“). Ungebundene Gegner mitzuzählen hieße, mit der Fläche zu
-  ziehen, was der Spieler nicht gezogen hat – ein zweites Rudel, eine Patrouille. Den Preis eines solchen Fehlgriffs
-  trägt die Gruppe, der Gewinn wäre eine Fläche einen GCD früher; Sicherheit vor Schaden. *Gegenposition:* Upstream
-  beschriftet „All targets in range of any action (tanks, AutoDuty)“ als Wahl für Tanks, und ein Tank im
-  Wall-to-Wall will jedes Rudel auf dem Weg. Nur weiß RSR nicht, welches Rudel er mitnehmen will – das Rudel vor der
-  Bosstür, die Patrouille im Rücken –, also bleibt die Wahl je Job bei ihm, die Voreinstellung bei der vorsichtigen. Für
-  Flächen gilt dieselbe Grenze: Einen Gegner, den RSR nach „Engage settings“ nicht angriffe, trifft auch keine Fläche;
-  „Don't pull new enemies with AoE“ (ab Werk aus) entscheidet allein nur mit „All targets … (Tanks)“ (Konzept 03,
+  RSR in der Gruppe nur gebundene Gegner an, also zählt auch die Flächenschwelle eines Tanks nur sie (Konzept 03, „Die
+  Einstellung „Engage settings“ gilt auch für Flächen“). Ungebundene Gegner mitzuzählen hieße, mit der Fläche zu ziehen,
+  was der Spieler nicht gezogen hat – ein zweites Rudel, eine Patrouille. Den Preis eines solchen Fehlgriffs trägt die
+  Gruppe, der Gewinn wäre eine Fläche einen GCD früher; Sicherheit vor Schaden. *Gegenposition:* Upstream beschriftet
+  „All targets in range of any action (tanks, AutoDuty)“ als Wahl für Tanks, und ein Tank im Wall-to-Wall will jedes
+  Rudel auf dem Weg. Nur weiß RSR nicht, welches Rudel er mitnehmen will – das Rudel vor der Bosstür, die Patrouille im
+  Rücken –, also bleibt die Wahl je Job bei ihm, die Voreinstellung bei der vorsichtigen. Für Flächen gilt dieselbe
+  Grenze: Einen Gegner, den RSR nach „Engage settings“ nicht angriffe, trifft auch keine Fläche; „Don't pull new enemies
+  with AoE“ (ab Werk aus) entscheidet allein nur mit „All targets in range of any action (tanks, AutoDuty)“ (Konzept 03,
   „Flächen, die Gegner treffen, und Gegner, die noch nicht kämpfen“).
 - **„Boss time to kill" (90 s), „Dying time to kill" (10 s), „Dying HP" (2 %)** sind Stellvertreter. Ob ein Gegner ein
   Boss ist, sagt das Spiel selbst (`IsBossFromIcon`, Rang im Blatt `BNpcBase`); der Beschwörer liest beide Wege. Was
@@ -383,12 +383,18 @@ für Bodenflächen (Konzept 07, „Bodenflächen dort, wo die Gruppe steht“).
 
 ### Takt
 
-„Countdown lead time" trägt eine Größe zur Laufzeit wie der übrige Takt; was sie im Kampf steuert und woraus sie sich
-ableiten ließe, ist unbelegt (TODO, „Einstellungen mit fester Zahl für eine Größe zur Laufzeit“). Welche Einstellung der
-Bestand vom 25.10.2026 unter „Aktualisierung“ zählt, nennt das Konzept nicht (unbelegt). Ob eine Fähigkeit noch vor
-den GCD passt, urteilt die Laufzeit über die Sperre und den gemessenen Rest, nicht „Action ahead“; die Regel, ihre
-Messung vom 11.11.2026 und die Voreinstellungen von Sperrverkürzung und Bildratenausgleich stehen in Konzept 03,
-„Weben, Animationssperre und Latenz“.
+„Countdown lead time" (`CountDownAhead`, 0 bis 0,7 s, ab Werk 0,4 s) legt fest, wie lange vor dem Ende des Countdowns
+der erste Angriff fällt: Ein Vorabzauber beginnt seine Wirkzeit plus diese Spanne vor dem Ende und endet um sie zu früh
+(Rotmagier Veraero, Piktomant, Beschwörer, Schnitter Harpe, Paladin Holy Spirit); eine Sofortaktion fällt um sie vor dem
+Ende (Ninja, die Provokation des Dunkelritters). Sie trägt eine Größe zur Laufzeit wie der übrige Takt; woraus sie sich
+ableiten ließe, ist unbelegt (TODO, „Einstellungen mit fester Zahl für eine Größe zur Laufzeit“). „Minimum update
+interval“ (`MinUpdatingTime`, je Job, ab Werk 0) ist die Aktualisierung: RSR lässt die Durchläufe aus, bis seit dem
+letzten diese Spanne vergangen ist (`MajorUpdater.OnUpdate`); bei 0 entscheidet es jeden Frame. Die Gruppe „Takt“ der
+Tabelle zählt den Bestand vom 25.10.2026; am Code sind es heute (gezählt am 19.12.2026) diese drei – „Countdown lead
+time“, „Action ahead“, „Minimum update interval“ –, dazu unter demselben Filter der Oberfläche „Delay between clicks“
+und „Out of combat delay range“ (Tabelle oben). Ob eine Fähigkeit noch vor den GCD passt, urteilt die Laufzeit über die
+Sperre und den gemessenen Rest, nicht „Action ahead“; die Regel, ihre Messung vom 11.11.2026 und die Voreinstellungen
+von Sperrverkürzung und Bildratenausgleich stehen in Konzept 03, „Weben, Animationssperre und Latenz“.
 
 ### Kampflogik je Inhalt
 
@@ -485,7 +491,7 @@ Konzept 01, SMN, „Eine offene Gunst verfällt mit der nächsten Beschwörung�
 | „Use potion", an | sperrt die Arznei | doppelt: „Tincture usage" je Job kann schon „Nowhere"; aus überstimmt sie dort „Anywhere" | keine (die zentrale Einstellung bleibt, Kosten außerhalb des Kampfes sind seine Wahl) | entfernt (A500): seine Vorgabe, Tinktur in jeder Burstphase, nur der Inhalt ist ein Schalter (Konzept 03, „Arzneien: Tinktur, Heiltrank, Äther“) |
 | „Potion timing", erstes Searing Light | „ab dem zweiten" wartet auf ein Searing Light nach 30 s | „ab dem zweiten" bringt nie mehr Tinkturen ins Fenster (300 s Wiederverwendung: 0, 6, 12 Minuten gegen 2, 8, 14), weniger bei Kämpfen von unter 2, 6 bis 8, 12 bis 14 Minuten | immer das erste: nur wo das erste Fenster in einem bestimmten Kampf nichts trifft – Wissen über den Kampf | entfernt (A500): seine Vorgabe „wenn nutzbar und vorhanden" |
 | „Only use potion during a big summon", aus | Arznei erst mit der Demi | fast wirkungslos: Searing Light fällt im Fork unmittelbar vor der großen Beschwörung; sie schiebt die Arznei nur um einen GCD hinter die Beschwörung und trennt den Rest des Buffs nach der Demi ab | keine | entfernt (A500) |
-| „Do not summon … while attuned or holding Favor", aus | hält die nächste Primal bis zur Folgeaktion | eingeschaltet schädlich: bis 1560 Potenz je Runde (gerechnet in `smn_phase_potency.py`, Konzept 14, „Beschwörer“); die Folgeaktionen gehen ohnehin vor | keine (die GCD-Folge leistet es schon) | entfernt (A500, nach seinem Maßstab) |
+| „Do not summon … while attuned or holding Ifrit's/Garuda's Favor“, aus | hält die nächste Primal bis zur Folgeaktion | eingeschaltet schädlich: bis 1560 Potenz je Runde (gerechnet in `smn_phase_potency.py`, Konzept 14, „Beschwörer“); die Folgeaktionen gehen ohnehin vor | keine (die GCD-Folge leistet es schon) | entfernt (A500, nach seinem Maßstab) |
 | „Dynamic primal order", aus | Titan in Bewegung, Ifrit am Ziel, sonst Garuda | eigener Teil nur noch „sonst Garuda", 25 Potenz je zwei Minuten weniger | – | ersetzt durch die Fork-Regel „Ifrit vor, solange der Zyklon folgen darf" (A499, ab Werk an, Bilanz +686 Potenz je Runde, in der sie greift); entfernt (A500) |
 | „Swiftcast for movement uptime", aus | Swiftcast auf Ruby Rite und Slipstream | eine Wahl für Spieler, die Schaden vor Wiederbelebung stellen (seine Präzisierung: seine Regel gilt für ihn) | – | belassen, aus: die ausdrückliche Wahl des Spielers („Swiftcast: Wiederbelebung oder Schaden") |
 

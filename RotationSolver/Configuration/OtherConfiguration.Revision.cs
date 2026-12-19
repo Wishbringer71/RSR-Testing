@@ -22,6 +22,25 @@ internal partial class OtherConfiguration
 	// A layer of the old file falls only by a steady drop over this many clean readings (concept 13, A482).
 	private const int SteadyReadings = 3;
 
+	/// <summary>
+	/// A file that was there when the load began and is still there unread: held by another program, or unreadable and
+	/// not set aside. Writing its store this session would lay an empty or partial table over it and over its backup,
+	/// so the store stays unmarked (concept 13, "Die Werte und ihr Schutz").
+	/// </summary>
+	private static bool KeptUnread(string name, string path, bool existed, object? value)
+	{
+		if (value != null || !existed || !File.Exists(path))
+		{
+			return false;
+		}
+
+		var file = Path.GetFileName(path);
+		DefenseTrace.Line($"load: {file} LOAD FAILED - could not be read and is kept as it is, not written this session");
+		_ = BasicWarningHelper.AddSystemWarning($"{Path.GetFileNameWithoutExtension(path)} could not be read; it is kept and not saved this session.");
+		PluginLog.Warning($"{name}: {path} could not be read; kept and not written this session.");
+		return true;
+	}
+
 	/// <summary>What the area table's revisions hold now, for the trace's head line.</summary>
 	internal static string AreaRevisionState => AreaRevision.Summary();
 
@@ -314,16 +333,19 @@ internal partial class OtherConfiguration
 				var existed = File.Exists(path);
 				var file = ReadFile<RevisionFile<TValue>>(path);
 				var source = !existed ? "no revision file yet" : "from the revision file";
-				if (file == null && existed && !File.Exists(path))
+				var kept = KeptUnread(name, path, existed, file);
+				if (file == null && existed)
 				{
-					// The file is there but unreadable, set aside as .corrupt. A missing file is not replaced by its backup:
-					// he deleted it, and that stands.
+					// The file is there but unreadable, set aside as .corrupt or kept where it is (held by another
+					// program): read from its backup, and a kept file is not written over this session. A missing file
+					// is not replaced by its backup: he deleted it, and that stands.
+					var aside = kept ? "kept as it is, not written this session" : "set aside as .corrupt";
 					file = ReadFile<RevisionFile<TValue>>(path + ".bak");
-					source = file != null ? "REVISION FILE UNREADABLE, set aside as .corrupt, read from its backup"
-						: "REVISION FILE UNREADABLE, set aside as .corrupt, no readable backup";
+					source = file != null ? $"REVISION FILE UNREADABLE, {aside}, read from its backup"
+						: $"REVISION FILE UNREADABLE, {aside}, no readable backup";
 				}
 
-				_writable = true;
+				_writable = !kept;
 				if (file != null && file.Format > RevisionFormat)
 				{
 					// A newer RSR wrote it in a form this one may read wrongly: left as it is, never written over.
@@ -516,7 +538,7 @@ internal partial class OtherConfiguration
 			{
 				_saved = $"NOT SAVED {DateTime.Now:HH:mm:ss}: " + (_loaded == NotLoaded
 					? "the table was never loaded this session, revision file left as it is"
-					: "the revision file is of a newer form, left as it is");
+					: "the revision file is of a newer form or could not be read at load, left as it is");
 				return;
 			}
 

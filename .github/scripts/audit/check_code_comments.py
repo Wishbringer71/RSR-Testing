@@ -20,6 +20,7 @@ Usage: check_code_comments.py [--ref <git ref>]  (--ref scans that commit instea
 """
 
 import ast
+import bisect
 import io
 import re
 import subprocess
@@ -70,6 +71,8 @@ PERSONAL = re.compile(r"""
 # patterns are asked.
 TITLE = re.compile(r'"[A-ZÄÖÜ][^"\n]*"')
 DOCSTRING_QUOTES = re.compile(r'"""|\'\'\'')
+# The marker that continues a comment on the next line: //, ///, #, or the * of a block comment.
+CONTINUATION = re.compile(r'^\s*(?:///?|#|\*+(?!/))?\s?')
 
 # Strings first, so that a // or /* inside one does not hide what follows; then comments. Newlines are kept.
 CS_TOKENS = re.compile(r'@"(?:[^"]|"")*"|\$@"(?:[^"]|"")*"|\$?"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])\''
@@ -137,17 +140,41 @@ def check(path, text):
     if reader is None:
         return []
     found = []
-    for number, line in reader(text):
-        # The delimiters of a docstring go first: the three quotes in front of a capital would otherwise read as the
-        # start of a quoted title, and a one-line docstring would be blanked whole.
-        if PERSONAL.search(TITLE.sub('""', DOCSTRING_QUOTES.sub('   ', line))):
-            found.append((number, line.strip()))
+    # Comment lines that follow each other are read as one text: a remark or a quoted title runs over a line break as
+    # often as not ("his ACT" / "logs of 26.10.2026" stood unread that way on 19.12.2026, and a title broken over two
+    # lines read as German words). A finding is named at the line it starts in.
+    runs = []
+    for number, line in sorted(reader(text)):
+        if runs and runs[-1][-1][0] == number - 1:
+            runs[-1].append((number, line))
+        else:
+            runs.append([(number, line)])
+    for run in runs:
+        parts, starts, pos = [], [], 0
+        for index, (number, line) in enumerate(run):
+            # The delimiters of a docstring go first: the three quotes in front of a capital would otherwise read as
+            # the start of a quoted title, and a one-line docstring would be blanked whole.
+            line = DOCSTRING_QUOTES.sub('   ', line)
+            if index:
+                line = CONTINUATION.sub('', line)
+                pos += 1
+            starts.append(pos)
+            parts.append(line)
+            pos += len(line)
+        joined = TITLE.sub(lambda m: '"' + ' ' * (len(m.group(0)) - 2) + '"', ' '.join(parts))
+        for m in PERSONAL.finditer(joined):
+            index = bisect.bisect_right(starts, m.start()) - 1
+            found.append((run[index][0], run[index][1].strip()))
     return sorted(set(found))
 
 
 def self_test():
     """Constructed cases on both sides, because a silent pass is otherwise indistinguishable from a clean tree."""
     personal = [
+        # A remark over a line break, and one that follows a title closed on the line before.
+        "// carry their full figure while the member's HP stays (his ACT\n// logs of 26.10.2026, A449)",
+        "/// measured since RSR loaded, else from his\n/// log of 15.11.2026.",
+        '// see concept 24, "Ein Ergebnis gilt, bis sich seine Grundlage ändert"\n// his log of 26.10.2026',
         "// On by default - the owner's rule for defaults (29.09.2026).",
         "// The regression the user warned about: no widening may lower the burst.",
         "// books nothing - the user's objection: the others cannot cast earlier",
@@ -191,6 +218,10 @@ def self_test():
             raise AssertionError('a personal remark went unnoticed: %r' % comment)
 
     neutral = [
+        # A title broken over two lines, and a word that ends one comment and a word that begins the next one apart.
+        '// once per frame (concept 24, "Ein Ergebnis gilt, bis sich seine\n// Grundlage ändert"); a ttlMs throttles',
+        '// the tank keeps his\nint q;\n// logs are rotated daily',
+        '/* the tank keeps his */\nint q;\n// logs are rotated daily',
         "// Heals the tank when his maximum HP is below the hit; he keeps the aggro.",
         "// The user's own setting wins over the default.",
         '// Concept 13, "Stufe 7" (A1050): layers per game version.',

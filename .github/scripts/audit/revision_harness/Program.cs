@@ -5,7 +5,8 @@ using RotationSolver.Configuration;
 
 var runs = args.Length > 0 ? int.Parse(args[0]) : 300;
 return OtherConfiguration.RoundTrip() && OtherConfiguration.RunHarness(runs) == 0 && LockHarness.Run(runs) == 0
-	&& DotHarness.Run(runs) == 0 && MarkerHarness.Run(runs) == 0 && OtherConfiguration.RunPassthrough() == 0 ? 0 : 1;
+	&& DotHarness.Run(runs) == 0 && MarkerHarness.Run(runs) == 0 && OtherConfiguration.RunPassthrough() == 0
+	&& OtherConfiguration.RunHeld() == 0 ? 0 : 1;
 
 namespace RotationSolver.Configuration
 {
@@ -95,6 +96,53 @@ namespace RotationSolver.Configuration
 
 			Console.WriteLine("round trip ok: a tankbuster entry with both layers and a quarantined NaN comes back as written");
 			return true;
+		}
+
+		// A revision file held by another program while the store loads (concept 13, "Die Werte und ihr Schutz"): the readers
+		// get its backup, the trace says LOAD FAILED, and the session's saves leave the file as it is - written over, it
+		// would carry the readings of a store that never saw the file's own.
+		internal static int RunHeld()
+		{
+			Harness.Dir = Path.Combine(Path.GetTempPath(), "revtest", "held");
+			if (Directory.Exists(Harness.Dir)) Directory.Delete(Harness.Dir, true);
+			Directory.CreateDirectory(Harness.Dir);
+			Harness.Game = "1";
+			RevisedStore<float> Store() => new(Name, 1, Math.Max, IsValidAreaShare, share => share,
+				() => HostileCastingAreaPotential, null, "area table");
+
+			var first = Store();
+			HostileCastingAreaPotential = first.Load(LoadOld());
+			first.Measure(1, 0.3f, true);
+			first.Save(first.Snapshot());
+			var before = File.ReadAllBytes(P(".rev.json"));
+			if (!File.Exists(P(".rev.json.bak")))
+			{
+				Console.WriteLine("HELD: no backup after the first save");
+				return 1;
+			}
+
+			var second = Store();
+			Harness.Log.Clear();
+			using (new FileStream(P(".rev.json"), FileMode.Open, FileAccess.Read, FileShare.None))
+			{
+				HostileCastingAreaPotential = second.Load(LoadOld());
+			}
+
+			var failures = new List<string>();
+			if (!HostileCastingAreaPotential.TryGetValue(1u, out var seen) || seen != 0.3f) failures.Add("the readers did not get the backup");
+			if (!Harness.Log.Any(line => line.Contains("LOAD FAILED"))) failures.Add("the trace does not say LOAD FAILED");
+			second.Measure(1, 0.5f, true);
+			second.Save(second.Snapshot());
+			if (!File.ReadAllBytes(P(".rev.json")).SequenceEqual(before)) failures.Add("the held file was written over");
+			Harness.Log.Clear();
+			if (failures.Count > 0)
+			{
+				Console.WriteLine("HELD: " + string.Join("; ", failures));
+				return 1;
+			}
+
+			Console.WriteLine("held file ok: read from its backup, LOAD FAILED in the trace, not written over that session");
+			return 0;
 		}
 
 		internal static int RunHarness(int runs)

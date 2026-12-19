@@ -1191,7 +1191,7 @@
   },
   {
    "file": "RotationSolver/Rotations/Limited/BlueMage/BLU_Reborn.cs",
-   "member": "private bool MoonFluteComing => (_moonFluteComing ??= new(DecideMoonFlute, DataCenter.FrameCacheMs)).Value;"
+   "member": "private bool MoonFluteComing => (_moonFluteComing ??= new(DecideMoonFlute)).Value;"
   },
   {
    "file": "RotationSolver/Rotations/Limited/BlueMage/BLU_Reborn.cs",

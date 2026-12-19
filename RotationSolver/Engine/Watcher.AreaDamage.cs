@@ -58,7 +58,7 @@ public static partial class Watcher
 	// table never holds more than that, so a load can tell an old reading from a measurement. The barrier
 	// is read when the effect arrives: that is when the action locks in, before its damage applies
 	// (cactbot LogGuide, line 37), and a barrier counts if it stands at that moment. The amount includes the part
-	// a barrier absorbs - hits swallowed whole by one carry their full figure while the member's HP stays (his ACT
+	// a barrier absorbs - hits swallowed whole by one carry their full figure while the member's HP stays (ACT
 	// logs of 26.10.2026, A449) -, so the bound is exact.
 	//
 	// The share is stored unmitigated (A441), as the tankbuster table stores its hits: divided by what got through the

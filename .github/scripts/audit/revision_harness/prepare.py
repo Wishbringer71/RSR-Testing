@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 """Copies the revision store's sources into a build directory, with the game version read from the harness.
 
-The store's own file, the locks of stage 4 (LearnedLocks.cs) and the damage over time reading (DotReading.cs) are taken as they are, except ReadGameVersion: it reads the game's memory, which outside the game is
-no memory at all. Every store declared in OtherConfiguration.cs is written to Stores.cs with its table and gate, so a
-store added there needs no copy in Stubs.cs (A878). With --mutant N, one of the defects the store is built against is put in (MUTANTS), for the self-test.
+The store's own file, the locks of stage 4 (LearnedLocks.cs) and the damage over time reading (DotReading.cs) are taken
+as they are, except ReadGameVersion: it reads the game's memory, which outside the game is no memory at all. The store's
+own file brings the check for a file kept unread. Every store declared in OtherConfiguration.cs is written to Stores.cs
+with its table and gate, so a store added there needs no copy in Stubs.cs (A878); its file reader goes to Files.cs as it
+stands there, so the harness reads files as the plugin does. With --mutant N, one of the defects the store is built
+against is put in (MUTANTS), for the self-test.
 
 Usage: prepare.py <build directory> [--mutant N]
 """
@@ -68,7 +71,33 @@ MUTANTS = [
     ('if (known.LaterReadings > 0 || known.LaterGame != null)', 'if (false)'),
     ('known.Delay = known.LaterShortest;', 'known.Delay = known.LaterLongest;'),
     ('if (known.LaterReadings >= SteadyReadings', 'if (known.LaterReadings >= 1'),
+    # A file held by another program at load (concept 13, "Die Werte und ihr Schutz"): the store written over all the
+    # same; the file not recognised as kept unread.
+    ('_writable = !kept;', '_writable = true;'),
+    ('if (value != null || !existed || !File.Exists(path))', 'if (true)'),
 ]
+
+# The methods of OtherConfiguration.cs the harness takes as they are; the kept-unread check comes with Revision.cs.
+FILE_METHODS = ('\tprivate static T? ReadFile<T>(string path) where T : class\n',)
+
+
+def method(config, signature):
+    """The method that starts with <signature>, its doc comment included, up to its closing brace at one tab."""
+    start = config.index(signature)
+    doc = config.rfind('\n\n', 0, start) + 2
+    if not config[doc:start].lstrip('\t').startswith('///'):
+        doc = start
+    return config[doc:config.index('\n\t}\n', start) + 4]
+
+
+def files_file(config):
+    lines = ['// Written by prepare.py from OtherConfiguration.cs.', 'using ECommons.Logging;', '',
+             'namespace RotationSolver.Configuration', '{', '\tinternal partial class OtherConfiguration', '\t{']
+    for signature in FILE_METHODS:
+        lines.append('\t' + method(config, signature).rstrip('\n').replace('\n\t', '\n\t\t'))
+        lines.append('')
+    lines += ['\t}', '}', '']
+    return '\n'.join(lines)
 
 
 def stores(config):
@@ -118,7 +147,18 @@ def self_test():
     assert stores_file(shared).count('object BGate') == 1, 'a gate two stores share is declared twice'
     text = stores_file((SOURCE / 'OtherConfiguration.cs').read_text(encoding='utf-8-sig'))
     assert 'AimedHitPotentialGate' in text and 'TankbusterRevision' in text, 'the stores of the plugin are found'
-    print('self-test ok: stores, tables and gates are taken from OtherConfiguration.cs; a shared gate is declared once')
+    sample = ('\tprivate static void A()\n\t{\n\t}\n\n\t/// <summary>B.</summary>\n'
+              '\tprivate static bool B()\n\t{\n\t\treturn true;\n\t}\n\n\tprivate static void C()\n\t{\n\t}\n')
+    taken = method(sample, '\tprivate static bool B()\n')
+    assert taken.startswith('\t/// <summary>B.') and taken.endswith('\t}\n') and 'C()' not in taken and 'A()' not in taken, \
+        f'a method is taken with its doc comment and nothing after it: {taken!r}'
+    files = files_file((SOURCE / 'OtherConfiguration.cs').read_text(encoding='utf-8-sig'))
+    revision = (SOURCE / 'OtherConfiguration.Revision.cs').read_text(encoding='utf-8-sig')
+    assert 'Thread.Sleep' in files and 'bool KeptUnread(' not in files, 'the file reader of the plugin is taken, once'
+    assert 'bool KeptUnread(' in revision and 'AddSystemWarning' in revision, \
+        'the kept-unread check of the plugin comes with Revision.cs'
+    print('self-test ok: stores, tables and gates are taken from OtherConfiguration.cs; a shared gate is declared once; '
+          'the file reader and the kept-unread check are taken as the plugin has them')
     return 0
 
 
@@ -138,17 +178,21 @@ def main():
     start = text.index('\tprivate static unsafe string? ReadGameVersion()')
     end = text.index('\tprivate static bool IsVersionText')
     text = text[:start] + '\tprivate static string? ReadGameVersion() => Harness.Game;\n\n' + text[end:]
+    config = (SOURCE / 'OtherConfiguration.cs').read_text(encoding='utf-8-sig')
+    files = files_file(config)
     if mutant is not None:
         before, after = MUTANTS[mutant]
         if before in text:
             text = text.replace(before, after, 1)
+        elif before in files:
+            files = files.replace(before, after, 1)
         elif before in dot:
             dot = dot.replace(before, after, 1)
         else:
-            assert before in locks, f'mutant {mutant}: "{before}" is no longer in the store, the locks or DotReading - update MUTANTS'
+            assert before in locks, f'mutant {mutant}: "{before}" is no longer in the store, its files, the locks or DotReading - update MUTANTS'
             locks = locks.replace(before, after, 1)
     (target / 'Revision.cs').write_text(text, encoding='utf-8')
-    config = (SOURCE / 'OtherConfiguration.cs').read_text(encoding='utf-8-sig')
+    (target / 'Files.cs').write_text(files, encoding='utf-8')
     (target / 'Stores.cs').write_text(stores_file(config), encoding='utf-8')
     (target / 'LearnedLocks.cs').write_text(locks, encoding='utf-8')
     (target / 'DotReading.cs').write_text(dot, encoding='utf-8')

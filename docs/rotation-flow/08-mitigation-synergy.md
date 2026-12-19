@@ -885,9 +885,11 @@ tragen hieße, den einen nach dem Muster des anderen zu beurteilen.
 *Offen, mit Preis* (TODO, „Zurückhaltung bei kleinem Cast: Erfolgsmaß, Abbruch und Sonde“): Gebaut ist ein Erfolgsmaß,
 das diese Anforderung nicht erfüllt. „Ein Treffer auf Höhe der großen Barriere innerhalb der Statusdauer“ trägt nur beim
 Schimmerschild – Tactician, Troubadour und Shield Samba sind keine Barriere –, und ein großer Treffer, der landet,
-solange noch gehalten wird, zählt danach als Erfolg, obwohl die Zurückhaltung ihn ungedeckt ließ. Nach welcher Quote
-sich die gebaute Fassung stilllegt, ist unbelegt. Preis bis zur Behebung: Trifft die Zuordnung in einem Modul falsch,
-kann die Gruppe den großen Treffer mehr als einmal ungemindert nehmen.
+solange noch gehalten wird, zählt danach als Erfolg, obwohl die Zurückhaltung ihn ungedeckt ließ. Stillgelegt wird die
+gebaute Fassung nach einfacher Mehrheit je Kampf (`DataCenter.ProactiveHoldIsEarningItsKeep`): Vor dem ersten Urteil
+hält sie, danach nur, solange die bestätigten Zurückhaltungen mindestens so viele sind wie die vergeblichen; ein
+Fenster, in dem kein großer Treffer kam, zählt als vergeblich, sobald es abläuft. Preis bis zur Behebung: Trifft die
+Zuordnung in einem Modul falsch, kann die Gruppe den großen Treffer mehr als einmal ungemindert nehmen.
 
 #### Die genaue Frage lässt sich nicht stellen, und das ist gemessen
 
@@ -1907,7 +1909,7 @@ Wirken zur Wirkung hängt an der Verbindung und wird in jeder Sitzung neu gemess
 | zu spät | „sleep did not stop …; too late" mit dem neuen nötigen Rest |
 | nicht stoppbar | „sleep did not stop …; … not tried on it again" |
 | nach dem Ende gelandet, Gegner gefallen, zugleich betäubt | „sleep landed on … after … had ended - gone off, interrupted by someone else or the enemy fell“ bzw. „sleep on …: it fell before … could resolve - no answer“ |
-| Wirken als schädlich gelernt | „learned: … lays a harmful status on a member" bzw. „… strengthens or heals an enemy - its casts are worth stopping from now on"; bei einem schädlichen Status aus einer Fläche „… - an area cast: stopped only where it reaches the party, as any area attack" (A1012) |
+| Wirken als schädlich gelernt | „learned: … lays a harmful status on a member" bzw. „… strengthens or heals an enemy … - its casts are worth stopping from now on“; bei einem schädlichen Status aus einer Fläche „… - an area cast: stopped only where it reaches the party, as any area attack" (A1012) |
 
 ### Andere schädliche Wirkungen
 
@@ -2062,8 +2064,9 @@ Wirkung einmal gesehen hat und die Zeit reicht. Messweg: die Zeile „learned: �
 - *Stufensynchron:* Schlaf ab Stufe 10, Schlummer ab 8, Sanctus ab 45, Sanctga ab 82 (`EnoughLevel`).
 - *Zwei Rechner:* `SleepResistantKinds`, `SleepDiminishing`, `SleepOutcomes` und `HarmfulEnemyCasts` werden beim
   Speichern mit der Datei zusammengeführt („Gespeichertes Wissen“); gleichzeitig laufende Spiele verlieren dort keine
-  Messung. `SleepLocks.json` wird überschrieben: Von zwei gleichzeitig laufenden Spielen gilt dort der Stand dessen, das
-  zuletzt speichert [Schätzung: Folge aus „überschrieben“, am Code unbelegt].
+  Messung. `SleepLocks.json` wird überschrieben: Der Speicher ist eine einfache Datei mit Sicherung (`LocalFile`), jedes
+  Speichern schreibt den ganzen Stand im Speicher, ohne die Datei zu lesen. Von zwei gleichzeitig laufenden Spielen gilt
+  dort der Stand dessen, das zuletzt speichert; eine Sperre, die nur das andere lernte, fehlt danach.
 
 **Falsifikation.**
 - *Kein Defekt:* widerlegt – ein Schlaf, wo Sanctga betäubt hätte, kostet einen GCD und den Schaden; ohne Speicher
@@ -2240,7 +2243,7 @@ bis zu einen GCD zu früh und fehlten danach einem echten Notfall. Durchgerechne
 GCD 2,5 s zur Hälfte abgelaufen. GCD-Vorlauf 3,75 s, Anteil 0,625: Ein Tank bei 48 % liest sich als 30 %, und eine
 Benediction-Schwelle von 30 % fiele jetzt statt in knapp vier Sekunden. Vorlauf 0,5 s (Sperre): liest sich als 46 %, sie
 fällt, wenn er wirklich dort ankommt. Der Text der Einstellung verspricht
-„the health … by the time a heal started now would land" und bindet (A213). Unterschieden wird an allen Lesern:
+„the HP a member will have when a heal started now lands“ und bindet (A213). Unterschieden wird an allen Lesern:
 Heilflaggen (Fähigkeit gegen Zauber), Heilzielwahl (`IsRealGCD` der Aktion) und die Schwellen der Jobrotationen. Die
 kritische Klasse behält den GCD-Vorlauf, weil sie für Heilung, Abwehr-Halt und Lux Solaris dieselbe Definition ist.
 

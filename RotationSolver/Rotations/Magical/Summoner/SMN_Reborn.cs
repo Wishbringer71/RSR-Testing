@@ -425,11 +425,10 @@ public sealed partial class SMN_Reborn : SummonerRotation
 		// 5. Refulgent Lux about to run out: any heal beats none. It gives way only to a damage
 		// ability whose enabling status ends before the next weave window - that one loses its value
 		// by waiting, a small heal does not lose much. In this window (after the demi phase) that is
-		// Mountain Buster under Titan's Favor, and only while there is an enemy to hit and the action
-		// is enabled and learnt - otherwise nothing would take the slot. Not CanUse: that would also
-		// write Mountain Buster's target into the target state. Searing Flash
-		// is left out: outside a demi this rotation casts it only on a dying boss, so giving way to it
-		// would hold Lux for an ability that does not come.
+		// Mountain Buster under Titan's Favor, and Searing Flash in its last window before Ruby's Glimmer
+		// ends (concept 01, "Searing Flash vor dem Ende von Ruby's Glimmer") - only while there is an
+		// enemy to hit and the action is enabled and learnt, otherwise nothing would take the slot. Not
+		// CanUse: that would also write the action's target into the target state.
 		if (StatusHelper.PlayerWillStatusEndGCD(3, 0, true, StatusID.RefulgentLux))
 		{
 			var nextWindow = DataCenter.DefaultGCDRemain + DataCenter.DefaultGCDTotal;
@@ -437,6 +436,13 @@ public sealed partial class SMN_Reborn : SummonerRotation
 				&& StatusEndsBefore(StatusID.TitansFavor, nextWindow))
 			{
 				why = "Refulgent Lux runs out - one slot for Mountain Buster first, its Titan's Favor ends sooner";
+				return false;
+			}
+
+			if (HasHostilesInRange && SearingFlashPvE.IsEnabled && SearingFlashPvE.EnoughLevel
+				&& StatusEndsBefore(StatusID.RubysGlimmer, nextWindow))
+			{
+				why = "Refulgent Lux runs out - one slot for Searing Flash first, its Ruby's Glimmer ends sooner";
 				return false;
 			}
 

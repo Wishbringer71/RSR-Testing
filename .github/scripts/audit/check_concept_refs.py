@@ -46,6 +46,8 @@ REF = re.compile(r'concept (\d{2}), "([^"]+)"', re.IGNORECASE)
 COMMENT_LEAD = re.compile(r'^\s*(?:[\'"](?=///|//|#))?(?:///|//|#|\*)?\s*')
 OPEN_REF = re.compile(r'concept(?: \d{2}(?:, ?(?:"[^"]*)?)?)?\s*$', re.IGNORECASE)
 LITERAL_END = re.compile(r'[\'"]\s*,?\s*$')
+# A line break written as an escape inside a script's string, as a self-test models a comment of two lines.
+ESCAPED_BREAK = re.compile(r'\\n\s*(?:///|//|#|\*)?\s*')
 DOC_DIRS = (Path('docs'), Path('.claude'))
 DOC_FILES = (Path('TODO.md'), Path('CLAUDE.md'))
 NAMED_DIR = Path('docs')
@@ -133,6 +135,8 @@ def references(path):
     lines = path.read_text(encoding='utf-8', errors='replace').splitlines()
     if path.suffix == '.json':
         lines = [line.replace('\\"', '"') for line in lines]
+    if path.suffix == '.py':
+        lines = [ESCAPED_BREAK.sub(' ', line) for line in lines]
     for number, line in enumerate(lines, 1):
         yield from ((number, m) for m in REF.finditer(line))
         yield from ((number, m) for m in ID_REF.finditer(line))
@@ -273,7 +277,9 @@ def self_test():
                                    "    '/// Lage\", right across two literals',\n"
                                    ']\n'
                                    '"""A docstring (concept 21,\n'
-                                   '"Hörner nach Lage") that breaks before the title, and wrong."""\n',
+                                   '"Hörner nach Lage") that breaks before the title, and wrong."""\n'
+                                   "S = '// x (concept 01, \"Hörner nach\\n// Lage\") right over an escaped break'\n"
+                                   "W = '// x (concept 21, \"Hörner nach\\n// Lage\") wrong over an escaped break'\n",
                                    encoding='utf-8')
         got = findings((code,), concept_files(docs), (docs,), names=named_documents(docs), texts=concept_texts(docs))
         expected = [('A.cs', 5, 'it is in concept 21'), ('A.cs', 6, 'no concept file'), ('A.cs', 7, 'starts with it'),
@@ -282,6 +288,7 @@ def self_test():
                     ('A.cs', 16, 'concept 01 defines no section K12; it is in concept 21'),
                     ('A.cs', 17, 'concept 21 defines no section K14'), ('A.cs', 20, 'concept 01 defines no section K9'),
                     ('b.py', 1, 'it is in concept 21'), ('b.py', 6, 'it is in concept 01'),
+                    ('b.py', 9, 'it is in concept 01'),
                     ('c.json', 2, 'concept 01 defines no section K12; it is in concept 21'),
                     ('c.json', 4, 'it is in concept 01'),
                     ('21-crucible.md', 9, 'it is in concept 01'), ('21-crucible.md', 11, 'it is in 21-crucible.md'),
@@ -289,16 +296,17 @@ def self_test():
                     ('21-crucible.md', 17, 'concept 21 defines no section K14')]
         ok = (len(got) == len(expected)
               and all((f[0].name, f[1]) == (name, line) and part in f[4] for f, (name, line, part) in zip(got, expected))
-              and got[14][2] == '01-jobs.md' and got[15][2] == '02-groups.md' and got[16][2] == '99-x.md')
+              and got[15][2] == '01-jobs.md' and got[16][2] == '02-groups.md' and got[17][2] == '99-x.md')
         if not ok:
             print(f'self-test FAILED: {got}')
             return False
     print('self-test ok: a moved section, an unknown concept, a missing title, "Concept" with a capital, a title'
           ' wrapped onto the next line (inside the title or after the comma), a script comment and a docstring broken'
-          ' before the title are reported; right references pass - to a title with code marks, an italic paragraph'
-          ' title or a bold title wrapped onto its next line, and wrapped in a comment or across two string literals'
-          ' of a generator; in a document, a wrong „Konzept NN, „Titel““ is reported and right ones pass, a job'
-          ' named before the title, over a line break, to a bold title in a quote block, and a placeholder;'
+          ' before the title and a wrong title over an escaped line break in a script string are reported; right'
+          ' references pass - to a title with code marks, an italic paragraph title or a bold title wrapped onto'
+          ' its next line, and wrapped in a comment, across two string literals of a generator or over an escaped'
+          ' line break in a script string; in a document, a wrong „Konzept NN, „Titel““ is reported and right ones'
+          ' pass, a job named before the title, over a line break, to a bold title in a quote block, and a placeholder;'
           ' by file name, a wrong title, a method document taken for the concept of its number and an unknown file'
           ' are reported, and right ones pass, after a comma over a line break and in parentheses; a section named by'
           ' its identifier is reported when its concept only mentions it or defines it elsewhere, and passes when a'

@@ -378,7 +378,10 @@ public sealed class BRD_Reborn : BardRotation
 			return base.AttackAbility(nextGCD, out act);
 		}
 
-		if (RagingStrikesPvE.Cooldown.IsCoolingDown && !RagingStrikesPvE.Cooldown.WillHaveOneCharge(15) && Song != Song.None && EmpyrealArrowPvE.CanUse(out act))
+		// On cooldown, not held for Raging Strikes: with a 15 s recast nearly every wait costs a use, and with the burst
+		// off Raging Strikes is never pressed (concept 01, "Empyreal Arrow auf Abklingzeit"). Repertoire only comes while
+		// a song plays.
+		if (Song != Song.None && EmpyrealArrowPvE.CanUse(out act))
 		{
 			return true;
 		}

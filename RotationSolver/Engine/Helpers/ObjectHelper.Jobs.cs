@@ -115,7 +115,7 @@ public static partial class ObjectHelper
 
 	/// <summary>
 	/// The battle NPC kind of a boss's invisible helpers. FFXIVClientStructs names no kind 11; BossModReborn calls it
-	/// <c>Helper</c> (<c>ActorType.Helper = 0x20B</c>, battle NPC kind 11), and every unread hit on the player in his
+	/// <c>Helper</c> (<c>ActorType.Helper = 0x20B</c>, battle NPC kind 11), and every unread hit on the player in the
 	/// traces of 19.-22.10.2026 came from an untargetable figure of this kind (A334).
 	/// </summary>
 	private const BattleNpcSubKind HelperSubKind = (BattleNpcSubKind)11;

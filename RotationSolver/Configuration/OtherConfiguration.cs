@@ -510,16 +510,21 @@ internal sealed partial class OtherConfiguration
 			var path = FilePath;
 			var existed = File.Exists(path);
 			var value = ReadFile<T>(path);
+			var kept = KeptUnread(Name, path, existed, value);
 
-			// There but unreadable, set aside as .corrupt: the last copy that was read back after a save (concept 13, "Stufe
-			// 4"). A missing file is not replaced by it - he deleted the file, and that stands (rule 7).
-			if (value == null && backup && existed && !File.Exists(path))
+			// There but unreadable, set aside as .corrupt or kept where it is: the last copy that was read back after a
+			// save (concept 13, "Stufe 4"). A missing file is not replaced by it - the file was deleted, and that
+			// stands (rule 7).
+			if (value == null && backup && existed)
 			{
 				value = ReadFile<T>(path + ".bak");
 			}
 
 			set(value ?? new T());
-			MarkLoaded(Name);
+			if (!kept)
+			{
+				MarkLoaded(Name);
+			}
 		}
 
 		public override Action PrepareWrite()
@@ -568,9 +573,16 @@ internal sealed partial class OtherConfiguration
 
 		public override void Load()
 		{
-			var changes = ReadFile<TChanges>(FilePath) ?? MigrateLegacyFile();
+			var path = FilePath;
+			var existed = File.Exists(path);
+			var read = ReadFile<TChanges>(path);
+			var kept = KeptUnread(Name, path, existed, read);
+			var changes = read ?? (kept ? null : MigrateLegacyFile());
 			set(changes == null ? Copy(BuiltIn) : Apply(BuiltIn, changes));
-			MarkLoaded(Name);
+			if (!kept)
+			{
+				MarkLoaded(Name);
+			}
 		}
 
 		public override void Reset() => set(Copy(BuiltIn));
@@ -869,17 +881,22 @@ internal sealed partial class OtherConfiguration
 			var path = FilePath;
 			var existed = File.Exists(path);
 			var value = ReadFile<Dictionary<uint, TValue>>(path);
+			var kept = KeptUnread(Name, path, existed, value);
 			var fromBackup = false;
-			if (value == null && existed && !File.Exists(path))
+			if (value == null && existed)
 			{
-				// There but unreadable, set aside as .corrupt: the last copy that was read back after a save. A missing
-				// file is not replaced by it - he deleted the file, and that stands (concept 13, rule 7).
+				// There but unreadable, set aside as .corrupt or kept where it is: the last copy that was read back
+				// after a save. A missing file is not replaced by it - the file was deleted, and that stands (concept
+				// 13, rule 7).
 				value = ReadFile<Dictionary<uint, TValue>>(path + ".bak");
 				fromBackup = value != null;
 			}
 
 			value ??= [];
-			MarkLoaded(Name);
+			if (!kept)
+			{
+				MarkLoaded(Name);
+			}
 			var read = value.Count;
 			var old = revision != null ? new Dictionary<uint, TValue>(value) : null;
 			var pruned = prune?.Invoke(value) ?? 0;
@@ -891,10 +908,11 @@ internal sealed partial class OtherConfiguration
 			set(value);
 
 			// With revisions the readers see what the revisions hold, and the old file only fed them: both are named.
-			var failed = existed && !File.Exists(path);
+			var failed = kept || (existed && !File.Exists(path));
+			var aside = kept ? "kept as it is, not written this session" : "set aside as .corrupt";
 			var file = !existed ? "no file yet"
-				: fromBackup ? $"file unreadable, set aside as .corrupt, {read} {noun} from its backup"
-				: failed ? "file unreadable, set aside as .corrupt, no readable backup"
+				: fromBackup ? $"file unreadable, {aside}, {read} {noun} from its backup"
+				: failed ? $"file unreadable, {aside}, no readable backup"
 				: $"{read} {noun} " + (revision != null ? "in the file" : "from file")
 					+ (pruned > 0 ? $", {pruned} left out by the table's own rule (invalid, above a whole max HP, or learned under an older rule)" : string.Empty);
 			report($"{(failed ? "LOAD FAILED" : "loaded")} {DateTime.Now:HH:mm:ss}: {file}"
@@ -1703,14 +1721,45 @@ internal sealed partial class OtherConfiguration
 
 	private static T? ReadFile<T>(string path) where T : class
 	{
-		if (!File.Exists(path))
+		// Another program holding the file - on Windows a virus scanner or the indexer - denies the read as it denies
+		// the move of a save: retried like the write (concept 13, "Die Werte und ihr Schutz"). Still denied, the file
+		// is left where it is, and the caller sees it there and unread (KeptUnread): that store is not written this
+		// session.
+		const int retryCount = 3;
+		string text;
+		for (var i = 0; ; i++)
 		{
-			return null;
+			if (!File.Exists(path))
+			{
+				return null;
+			}
+
+			try
+			{
+				text = File.ReadAllText(path);
+				break;
+			}
+			catch (Exception ex) when (ex is FileNotFoundException or DirectoryNotFoundException)
+			{
+				return null;
+			}
+			catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+			{
+				if (i < retryCount - 1)
+				{
+					PluginLog.Warning($"Failed to open {path}. Retrying in 1s...: {ex.Message}");
+					Thread.Sleep(1000);
+					continue;
+				}
+
+				PluginLog.Warning($"Could not open {path}, left as it is: {ex.Message}");
+				return null;
+			}
 		}
 
 		try
 		{
-			return JsonConvert.DeserializeObject<T>(File.ReadAllText(path), DeserializerSettings);
+			return JsonConvert.DeserializeObject<T>(text, DeserializerSettings);
 		}
 		catch (Exception ex)
 		{

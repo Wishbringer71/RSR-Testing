@@ -18,7 +18,7 @@ namespace RotationSolver.Engine.Helpers;
 /// (a status not tied to an action, a trait figure below the trait's level) is not divided out, so the
 /// unmitigated figure is at most underestimated, and every later hit can only raise it; and a status
 /// that only shares an action's name (its heal over time) carries no figure, so nothing is divided out
-/// twice. A barrier needs no dividing out: the game's damage figure carries the part it absorbed (his ACT
+/// twice. A barrier needs no dividing out: the game's damage figure carries the part it absorbed (ACT
 /// logs of 26.10.2026, A449). An underestimate means a defensive that does not fire - the behaviour before
 /// the table.</para>
 ///

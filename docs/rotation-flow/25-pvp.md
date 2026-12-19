@@ -75,6 +75,17 @@ jede, die ein Konzept nennt. Die Bestandsaufnahme umfasst Fork, Upstream und all
      in PvP gibt es keine), Heilung gegen Schaden über Zeit (`HotAgainstDot`, PvE-Heilungen), Schlaf gegen Flächen
      (`SleepToStopAreaCasts`), Limit Break allein (PvE-Limit Break, PvP kennt eine Gruppe immer), Figuren zum Heilen
      (`HealToDefeat`), Tötungsregeln (`KillOrder`) und Sperrzustände (`PlayerHasLockActions`).
+   - Regeln über Gegner, die noch nicht kämpfen, und über den Pull: In PvP sind die Gegner Spieler, und keiner wartet
+     auf einen Pull. Jeder Gegner gilt deshalb als angreifbar (`ObjectHelper.IsAttackable`), eine Fläche schont keinen
+     unbeteiligten (`DataCenter.EngageSparesUnengaged`), und Vorbereitung des Pulls (`CustomRotation.Invoke`),
+     Pull-Schutz (`PullGuard`) und das Aufnehmen loser Gegner durch den Tank (`TankRangedPickUp`) entfallen.
+   - Bewegung in die Seite oder den Rücken (`PositionalMove`): PvP-Aktionen tragen keinen Bonus nach Stellung.
+   - Reinigung: In PvP reinigt RSR jeden Status, nicht nur die gefährlichen der Liste (`TargetUpdater`,
+     `allowNonDangerous`); die Liste führt PvE-Status, und ohne die Ausnahme reinigte RSR in PvP nie.
+   - Die Reichweite, in der Tanks und Nahkämpfer Gegner zählen (`DataCenter.JobRange`): 5 y in PvP statt 3 y, nach der
+     Reichweite der Nahkampfaktionen dort [Schätzung: am Aktionsblatt hier nicht nachgelesen]; Code von Upstream.
+   - Schlaf im Rudel der Tiefen Gewölbe (`DeepDungeonCrowd.Enabled`): Dort gibt es kein PvP; die Bedingung ist ohne
+     Folge.
    - Der HoT trägt ein Mitglied nicht in PvP (Konzept 07, „Ohne Gefahr trägt der HoT“): Dort kündigt kein Gegner seinen
      Schaden an, also lässt sich „kein anstehendes Schadensereignis“ nicht feststellen.
    - Guard: Jede Aktion beendet ihn (Wirktext). „Don't use actions while Guard is up" (`PvpGuardControl`) hält deshalb
@@ -119,7 +130,9 @@ jede, die ein Konzept nennt. Die Bestandsaufnahme umfasst Fork, Upstream und all
      gilt nicht in PvP (Konzept 07, „Heilung außerhalb des Kampfes“), und nach dem eigenen Tod schaltet
      „Turn back on when you are raised in combat“ RSR in PvP nicht wieder an, dort gilt eine eigene Einstellung (Konzept
      11, „Nach der eigenen Wiederbelebung“). Für keine der drei nennt ein Konzept den Grund: offen (TODO,
-     „PvP: Trank, Heilung außerhalb des Kampfes und Wiedereinschalten nach dem Tod ohne belegten Grund“). [Schätzung:
+     „PvP: Trank, Heilung außerhalb des Kampfes und Wiedereinschalten nach dem Tod ohne belegten Grund“). Ebenso übergeht
+     jede Aktion in PvP die Zeit bis zum Tod ihres Ziels, solange „Ignore time to kill in PvP“ an ist (ab Werk an,
+     `BaseAction.CanUse`); den Grund nennt kein Konzept, offen im selben Eintrag. [Schätzung:
      Das Spiel lässt in PvP keine Arznei zu; dann lehnt es sie ohnehin ab (Konzept 03, „Was das Spiel hier ablehnt“),
      und die Ausnahme ist ohne Folge.]
 4. *Nicht aufgehoben, meine Grenze:* Upstream sperrt in PvP die Steuerung von RSR durch andere Plugins über IPC,
@@ -330,7 +343,9 @@ mit einer Bedingung je Art:
 - *Kreis um dich:* Relentless Rush (6 y), Tenebrae Lemurum (10 y), Contradance (15 y), Celestial River (15 y), Seraphism
   (30 y), Sky High (über Sky Shatter, 10 y), Advent of Chocobastion (8 y; stößt Gegner in 15 y zurück, die Zone mindert
   den Schaden der Mitglieder darin um 25 % und stärkt ihre Heilung um 25 %): wenn ein Gegner im Radius des Blatts steht.
-  Ob die Einstellung „AoE Count“ von Chocobastion (ab Werk 1) daneben gilt, ist unbelegt.
+  Die Einstellung „AoE Count“ dieser Aktionen (ab Werk 3, bei Chocobastion 1) gilt dabei nicht: Der Weg prüft nur den
+  einen Gegner im Radius und übergeht die Zahl (`skipAoeCheck`). Wer sie erhöht, sieht keine Wirkung. *Defekt* (TODO,
+  „PvP: Gegnerzahl der Limit Breaks im Kreis um dich ohne Wirkung“).
 - *Linie, Kegel oder Ort am Boden von dir aus:* Eventide (Linie 30 y; die LP fallen auf 1, Undead Redemption hält sie
   10 s darüber), Summon Bahamut: mit der Gegnerzahl ihrer Einstellung („AoE Count", ab Werk 3), weil sie nur treffen,
   was in der Richtung oder am Ort steht. *Offen, mit Preis* (TODO,

@@ -38263,6 +38263,87 @@ erhoben; jede Abweichung wurde danach selbst am Code geprüft.
 - *Prüfgrad:* statisch am Code; Build 0 Fehler, 1 Warnung (RS005); CI 78 Schritte, 0 fehlgeschlagen. Laufzeit nicht
   beobachtet.
 
+### A1201 · Schritt 3: übrige Vormerkungen (c79, G1 bis G3) am Code, Prüfmittel nachgeschärft (19.12.2026)
+
+Schritt 3 seines Auftrags vom 16.12.2026, am Stand c4b253411: die übrigen Vormerkungen aus dem Abgleich mit Upstream
+c79f584a5 (c79) und den Gruppen G1 bis G3 der Schritte 1 und 2, jede selbst am Code und an den Quellen geprüft. Dazu die
+Prüfmittel, an denen dabei Fehlalarme oder Lücken auffielen, und die Änderungen seit c4b253411, die noch ohne
+Archiveintrag waren.
+- *Umfang:* c79 9 von 9 offenen Punkten (#9, #10, #12, #22/#23, #51, #57, #58, #60, Mimikry); G1 4 von 4 (A1137.1,
+  A1139.2, A1139.3, A1140.2); G2 3 von 3 (Pyretic 960, OldFile, Umbruch TankPickUp); G3 1 von 1 (A1154.2). D3 der
+  Dokumentprüfung: 73 von 73 englischen Zitaten in Konzepten gegen den Code oder die Fremdliste.
+- *Defekt, Barde (c79 #60):* Empyreal Arrow wartete, bis Raging Strikes abklang und mehr als 15 s vor seiner
+  Bereitschaft lag. Mit dem Burst aus wird Raging Strikes nie gedrückt, und Empyreal Arrow kam nie; mit Burst an kostete
+  bei 15 s Abklingzeit fast jedes Warten einen Einsatz. Das galt schon vor c79f584a5. Jetzt fällt es auf Abklingzeit,
+  solange ein Lied läuft (Repertoire kommt nur dann). Beleg: The Balance, Bard Skills Overview, wörtlich gelesen
+  19.12.2026 („Try to keep Empyreal Arrow on a tight cooldown …“); xivapi 3558: Potenz 260, Recast 15 s. Konzept 01,
+  „Empyreal Arrow auf Abklingzeit“; Konzept 03 und 14 nachgezogen; Aktionsmatrix BRD neu erzeugt. ChurinBRD behält seine
+  eigene Prüfung (fremde Richtungsentscheidung).
+- *Ohne Änderung, c79 #9, #10 (Einstellungen je Job):* Der alte globale Schlüssel von `MinUpdatingTime` und
+  `HealthForGuard` ist nach jedem Speichern seit 7.5.8.12 fort, weil die Serialisierung nur aktuelle Member schreibt;
+  eine Migration jetzt hätte nichts zu lesen.
+- *Ohne Änderung, c79 #12 (Einstellungen der Inhaltsrotationen):* Eine Migration jetzt überschriebe eine seit 26.11.2026
+  getroffene Wahl mit einer älteren und ist von ihr nicht zu unterscheiden.
+- *Ohne Änderung, c79 #51 (HasBuffs):* Upstreams Berichtigung stimmt: Vorher war die Frage in einer Gruppe, deren
+  einziger Raidbuff ein Debuff am Gegner ist (Dokumori, Mug), immer wahr; dazu kommt der Stufenfilter. Konzept 17 deckt
+  sich.
+- *Erfasst, c79 #57 (Variant Rampart):* ohne Option nur noch in der Einzelabwehr mit Gegnern in Reichweite. Kein Konzept
+  trägt es; Variant-Inhalte liegen außerhalb seines genannten Profils.
+- *Ohne Änderung, c79 #58 (Weiser, Eukrasia):* `1f / GCDTime(1)` stimmt mit dem Job-Guide (Abklingzeit 1 s). #22/#23
+  (Kandidatenprüfung für Fokus, Ziel, Kardia, Karten, Tanks, Deployment): Verbesserung, die Wahl von Deployment deckt
+  sich mit Konzept 01. Mimikry: 25 y wie das Blatt, kein Selbstziel wie der Ausschluss der Rolle.
+- *G1, A1140.2:* Die Schwelle 8500 MP, ab der Edge of Shadow MP freigibt, ist eine Setzung von Upstream (2d2f5ade7,
+  15.02.2023) ohne Herleitung aus dem Spiel. Im Kampf läuft MP aus Blood Weapon und der natürlichen Erholung über, oder
+  die Rücklage für The Blackest Night fehlt. Konzept 10 nennt die Herkunft; TODO „Dunkelritter: Edge of Shadow gibt MP
+  erst ab der festen Schwelle 8500 frei“. A1137.1, A1139.2 und A1139.3 waren erledigt oder schon im TODO.
+- *G2:* Konzept 03 sagte, der eingebauten Liste ohne Wirken fehle Pyretic 960. Sie enthält alle sechs Fassungen (639,
+  960, 1049, 1133, 1599, 3522) und Causality 514 (gezählt 19.12.2026); berichtigt, dazu: eine Zeile, die der Spieler aus
+  seiner Liste nimmt, gilt nicht. Konzept 13 nennt das Feld `OldFile` der Schicht. Ein verwaister Umbruch im
+  Doc-Kommentar von `TankPickUp` ist behoben.
+- *G3, A1154.2:* Konzept 18 sagte, die Einstellung des Takts lasse sich nicht nachzählen. Sie ist „Minimum update
+  interval“ (`MinUpdatingTime`, je Job, ab Werk 0), die `MajorUpdater.OnUpdate` Durchläufe überspringen lässt; die
+  Gruppe zählt heute drei Einstellungen, dazu zwei unter demselben Filter.
+- *Konzept 24:* Die Liste der Zwischenspeicher mit 15 ms von Upstream fehlte um vier: `CustomRotation.StatusList`,
+  `DutyRotation.RefreshPhantomLevels`, `ActionTargetInfo.TargetOnScreen`, `ObjectHelper.PartyEntityIds` (a1013370d). Sie
+  bleiben Upstreams Zeilen mit dem Preis „ein Bild alt“.
+- *Änderungen seit c4b253411 ohne eigenen Eintrag:* Die Zwischenspeicher des Forks gelten einen Frame
+  (`DataCenter.Frame`, `FrameCached` ohne Zeitspanne) statt 15 ms: Über etwa 66 Bildern je Sekunde las eine Regel sonst
+  den Zustand des vorigen Bildes. Die Sperre gegen Drücken bei laufendem Wirken oder Animationssperre steht an einer
+  Stelle (`GateClosedByCastOrLock`), die Kostenzeile und die Entlastungszählung des Beastmasters lesen dieselbe wie
+  `CanDoAction`; vorher rechneten sie mit der Gesamtzeit statt der Restzeit des Wirkens und ohne zu prüfen, ob gewirkt
+  wird; das Drücken selbst ist unverändert. Lux Solaris gibt im letzten Fenster vor dem Ende von Ruby's Glimmer einen
+  Platz an Searing Flash ab. Eine beim Laden gehaltene Datei wird dreimal neu gelesen und sonst unverändert gelassen und
+  in der Sitzung nicht geschrieben (`KeptUnread`, in der Teildatei `OtherConfiguration.Revision.cs`); vorher schrieb das
+  nächste Speichern sie mit leerem Inhalt über.
+- *Prüfmittel:* D3 der Dokumentprüfung setzt Zitate über Umbrüche, Lücken und verbundene Literale zusammen; ihr Fall 35
+  war fehlerhaft und ist mit Regressionsfall berichtigt. `check_code_comments.py` liest Kommentare als Block und findet
+  eine Zuschreibung über einen Zeilenumbruch; 11 Zuschreibungen in Kommentaren berichtigt; neue Fälle beider Seiten,
+  Regressionsnachweis gegen die alte Fassung (übersah zwei, meldete einen umbrochenen Abschnittstitel falsch).
+  `check_concept_refs.py` setzt in Python-Zeichenketten einen als `\n` geschriebenen Umbruch zusammen; Selbsttest mit
+  richtigem und falschem Verweis, die alte Fassung meldet den richtigen falsch. `check_learned_writes.py`,
+  `learned_store_model.py` (gehaltene Datei) und der Revisionsprüfstand (Stubs, `prepare.py`, `RunHeld`) decken die
+  gehaltene Datei; `prepare.py` liest `KeptUnread` nach dem Umzug in der Teildatei.
+- *Release-Text:* `docs/fork-changes-since-last-release.md` nannte von 45 Commits mit Codeänderungen seit dem Tag
+  7.5.8.25+wsh1 (814d67cee) nur die aus A1196 bis A1200. Je Commit ist die Wirkung im Kampf an Nachricht und Diff
+  erhoben und eingetragen: 21 Commits ohne Codezeile außerhalb von Kommentaren, vier nur Build und Abhängigkeiten, die
+  übrigen mit Kampfwirkung (Tanks, Heiler, Wiederbelebung, Maschinist, Schwarzmagier, PvP, Blaumagier, Beschwörer,
+  Beastmaster, alle Jobs). TODO „Release-Text seit 7.5.8.25+wsh1 nicht fortgeschrieben“ entfernt.
+- *Eigene Fehler:* Im Selbsttest von `check_code_comments.py` stand zuerst ein erfundener Abschnittstitel, den
+  `check_concept_refs.py` zu Recht meldete. Im TODO-Eintrag zum Dunkelritter stand zuerst Delirium als MP-Quelle
+  (unbelegt) und ein falscher Abschnittsverweis. In Konzept 18 nannte ich zwei Optionen zuerst „Entprellungen“; „Delay
+  between clicks“ ist Tarnung. Die Neuerzeugung der Aktionsmatrix änderte 23 Dateien nur im Datum; zurückgenommen. Der
+  Selbsttest von `prepare.py` scheiterte zuerst an einem Kommentar, der `KeptUnread` nennt; er liest jetzt die
+  Vereinbarung. Eine erste Messung, welche Commits von A1186 bis A1195 Code ändern, war leer, weil das Pfadmuster
+  `'RotationSolver*/'` in `git show` nichts traf; daraus schloss ich zuerst, dem Release-Text fehle nichts. Die Messung
+  ohne Muster zeigte die Codeänderungen. Im Release-Text nannte ich zwei Optionen mit erfundenen Namen („Spend
+  Resurrection's protection“, „Reduce animation lock“); D3 meldete beide. Alle vor dem Commit berichtigt.
+- *Vorhersage:* In einem ACT-Mitschnitt mit Barde liegen die Zeilen 21 von Empyreal Arrow (Id 3558) in einem Lied rund
+  15 s auseinander, auch mit dem Burst aus. Widerlegt, wenn sie in einem Lied vor Raging Strikes Lücken über 20 s zeigen
+  oder mit dem Burst aus fehlen. Nicht maschinenlesbar, weil `DefenseTrace.log` keine Schadensaktionen schreibt.
+- *Prüfgrad:* statisch am Code; Prüfskripte mit Selbsttest; Build 0 Fehler, 1 Warnung (RS005); CI 79 Schritte, 0
+  fehlgeschlagen; Revisionsprüfstand grün, sein Mutanten-Selbsttest erkennt 31 von 31 Defekten. Laufzeit nicht
+  beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

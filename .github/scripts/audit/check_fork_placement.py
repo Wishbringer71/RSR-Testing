@@ -9,9 +9,10 @@ method, property, field, nested type - goes into `Name.Topic.cs`, the topic bein
 What stays in upstream's file, and is accepted here:
 - changes inside upstream's own members (their declaration line is upstream's);
 - static fields and properties with an initializer, and static constructors: the order of static initializers
-  across partial parts is unspecified (C# specification, "Static field initialization"), so they stay beside the
-  initializers they may depend on; instance fields and properties with an initializer stay for the same reason
-  (concept 24, "Fork-Code in eigenen Teildateien": no initialised member moves, not even an instance field);
+  across partial parts is unspecified (C# specification, "Static field initialization"), so they need not move; one
+  that moves follows the boundary in concept 24, "Grenze der Startwerte" (an initializer that reads no other static
+  member and that none reads stands in the partial file that reads it; two that read each other stand in one file);
+  instance fields and properties with an initializer stay in the file of their declaration for the same reason;
 - settings (`[RotationConfig]`, `[UI]`): the settings window shows them in the order they are declared, so a moved
   setting would leave its group and its parent (concept 24, second round, A746; A891);
 - the members listed in `fork_placement.json`, which stood there before this check (A742); a listed member that is

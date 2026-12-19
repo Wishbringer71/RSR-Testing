@@ -1,6 +1,8 @@
 ﻿namespace RotationSolver.Engine.Data;
 
-internal sealed class FrameCached<T>(Func<T> compute, long ttlMs = 15)
+// Without ttlMs the value is computed once per frame (DataCenter.Frame, concept 24, "Ein Ergebnis gilt, bis sich seine
+// Grundlage ändert"); a ttlMs throttles a costly query on purpose and is read against the clock.
+internal sealed class FrameCached<T>(Func<T> compute, long ttlMs = 0)
 {
 	private T _value = default!;
 	private long _tick = long.MinValue;
@@ -9,8 +11,8 @@ internal sealed class FrameCached<T>(Func<T> compute, long ttlMs = 15)
 	{
 		get
 		{
-			var now = Environment.TickCount64;
-			if (_tick == long.MinValue || now - _tick >= ttlMs)
+			var now = ttlMs > 0 ? Environment.TickCount64 : DataCenter.Frame;
+			if (_tick == long.MinValue || (ttlMs > 0 ? now - _tick >= ttlMs : now != _tick))
 			{
 				_value = compute();
 				_tick = now;

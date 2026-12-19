@@ -336,7 +336,7 @@ public static partial class StatusHelper
 			return true;
 		}
 
-		if (_playerOwnedTick == long.MinValue || Environment.TickCount64 - _playerOwnedTick >= DataCenter.FrameCacheMs
+		if (_playerOwnedTick == long.MinValue || DataCenter.Frame != _playerOwnedTick
 			|| _playerOwnedFor != playerId || _playerOwnedIn != DataCenter.TerritoryID)
 		{
 			NoteOwnedObjects();

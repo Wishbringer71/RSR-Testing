@@ -1,6 +1,6 @@
-// What the revision store takes from the plugin, outside the game: the log, the trace, the file path, the JSON settings
-// and the file reader and writer of OtherConfiguration, the last two as the plugin has them (ReadFile without the
-// in-game warning). Harness.Game stands in for the game version.
+// What the revision store takes from the plugin, outside the game: the log, the trace, the system warning, the file path,
+// the JSON settings and the file writer of OtherConfiguration. The file reader and the check for a file kept unread come
+// from OtherConfiguration.cs itself (prepare.py writes Files.cs). Harness.Game stands in for the game version.
 using Newtonsoft.Json.Converters;
 
 namespace ECommons.Logging
@@ -11,6 +11,15 @@ namespace ECommons.Logging
 namespace RotationSolver.Engine.Helpers
 {
 	public static class DefenseTrace { public static void Line(string s) => Harness.Log.Add(s); }
+
+	public static class BasicWarningHelper
+	{
+		public static bool AddSystemWarning(string s)
+		{
+			Harness.Log.Add("SYSTEM " + s);
+			return true;
+		}
+	}
 
 	// The key filter of the Crucible's stores by rank (A1050), in the plugin's encoding: value slot 0, runs slot 1 of two.
 	public static class CrucibleBoard { public static bool IsRankValueKey(uint code) => code % 2 == 0; }
@@ -48,21 +57,6 @@ namespace RotationSolver.Configuration
 			TypeNameHandling = TypeNameHandling.None,
 			Converters = [new StringEnumConverter()],
 		};
-
-		private static T? ReadFile<T>(string path) where T : class
-		{
-			if (!File.Exists(path)) return null;
-			try
-			{
-				return JsonConvert.DeserializeObject<T>(File.ReadAllText(path), DeserializerSettings);
-			}
-			catch (Exception ex)
-			{
-				Harness.Log.Add($"Failed to load {path}: {ex.Message}");
-				try { File.Move(path, path + ".corrupt", true); } catch { }
-				return null;
-			}
-		}
 
 		private static bool WriteFile(string path, string json)
 		{

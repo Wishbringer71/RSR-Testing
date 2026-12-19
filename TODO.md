@@ -37,6 +37,15 @@ verhindern können.
 
 ## Defekte
 
+### PvP: Gegnerzahl der Limit Breaks im Kreis um dich ohne Wirkung · N
+
+Relentless Rush, Tenebrae Lemurum, Contradance, Celestial River, Seraphism, Sky High und Advent of Chocobastion fallen,
+sobald ein Gegner im Radius steht; ihre Einstellung „AoE Count“ (ab Werk 3, bei Chocobastion 1) bleibt ohne Wirkung.
+Ort: `LimitBreak.PvP.cs`, Weg „Kreis um dich“ (`skipAoeCheck: true`).
+Nächster Schritt: die Zahl lesen und die Voreinstellung dieser Aktionen auf 1 setzen, damit ab Werk ein Gegner reicht
+wie heute; erst Konzept 25, dann Code.
+Konzept 25, „Kreis um dich“.
+
 ### Bewegungsbefehle in PvP: nur Beschwörer, Dragoon und Samurai bewegen · N
 
 Auf einen Vorwärts- oder Rückzugsbefehl in PvP bleibt jeder Job außer Beschwörer, Dragoon und Samurai stehen: Ihre
@@ -149,13 +158,14 @@ Nächster Schritt: am Code messen, welche Minderung gegen den laufenden Strom oh
 die Vorausschau; dann Code.
 Konzept 08, „Der Verbraucher: vorausberechnete Gesundheit statt zweiter Mechanismus“.
 
-### Tankbuster eines Helfers: Debuffs auf dem Boss in der Rechnung · N
+### Tankbuster eines Helfers: Reflexion als Glied des Plans · N
 
-Wirkt ein unsichtbarer Helfer den Tankbuster, rechnet der Plan Reflexion, Zermürben und Stumpfsinn auf dem Boss ein und
-plant Reflexion als Glied; erreicht der Debuff den Helfer nicht, kommt der Treffer 10 % stärker an als gerechnet, und ein
-knappes Bündel reicht nicht.
-Ort: `TankbusterTable.PredictedShare`, Kandidaten des Plans.
-Nächster Schritt: am Code messen, auf welchem Gegner P die Debuffs liest; Debuffs nur am Wirkenden; dann Code.
+Wirkt ein unsichtbarer Helfer den Tankbuster, plant der Tank Reflexion als Glied mit 10 % Minderung ein, obwohl sie den
+Helfer nicht erreicht; der Treffer kommt 10 % stärker an als gerechnet, und ein knappes Bündel reicht nicht. Debuffs,
+die schon auf dem Boss stehen, rechnet der Plan richtig nicht ein (P liest den Wirkenden).
+Ort: `CustomRotation_Tankbuster.PlanCandidates` (Wert `enemy`), `TankbusterForecast.Cast`.
+Nächster Schritt: der Cast trägt, ob ein Helfer ihn wirkt (`DataCenter.AreaCastHelperIds`); dann zählt `enemy` wie beim
+gelernten Treffer nicht.
 Konzept 09, „Die Rechnung“.
 
 ### Doppelter Tankbuster: Hilfe nach der Zahl der Wirkungen statt nach dem Schutz · N
@@ -532,14 +542,15 @@ Buff nur, wo das keinen Einsatz kostet“.
 
 ## Offene Arbeit
 
-### Release-Text seit 7.5.8.25+wsh1 nicht fortgeschrieben · N
+### Dunkelritter: Edge of Shadow gibt MP erst ab der festen Schwelle 8500 frei · N
 
-`docs/fork-changes-since-last-release.md` nennt aus dem Abgleich von Code und Konzepten nur die Änderungen zu den
-Konzepten 08, 10, 18 und 23 (A1196, A1197) und die aus A1198 und A1199; die Verhaltensänderungen aus A1186 bis A1195 und
-der Arbeit davor fehlen. Im Kampf ändert das nichts, aber das nächste Release beschriebe sein Verhalten unvollständig.
-Ort: `docs/fork-changes-since-last-release.md`.
-Nächster Schritt: je Commit seit 31edb33e4 die Wirkung im Kampf erheben und eintragen; vor dem nächsten Release.
-Konzept 20, „Aktualität der Dokumente“.
+Außerhalb des Bursts und ohne Dark Arts geht Edge of Shadow erst ab 8500 MP; die Zahl hat keine Herleitung aus dem Spiel.
+Liegt sie zu hoch, laufen MP aus Blood Weapon und der natürlichen Erholung über; liegt sie zu niedrig, fehlt die
+Rücklage für The Blackest Night.
+Ort: `DRK_Reborn.CheckDarkSide`.
+Nächster Schritt: die Schwelle aus dem MP-Zuwachs bis zum nächsten Webeplatz und der Obergrenze der MP herleiten, im
+Loop gegen die Rücklage für The Blackest Night.
+Konzept 10, „Opener und gespeicherte Stufen“.
 
 ### Sperrstatus ohne Ende: Plan und Rotation lesen ihn verschieden · N
 
@@ -1164,9 +1175,10 @@ Sperren im Spiel bewirken“.
 
 Die proaktive Zurückhaltung wertet einen großen Treffer, der noch während des Haltens landet, als Erfolg, misst bei
 Tactician, Troubadour und Shield Samba an einer Barrierenhöhe und bricht nicht nach dem ersten Fehlschlag ab; die
-Zurückhaltung der Flächenabwehr bewertet sich gar nicht. Eine falsche Zuordnung in einem Modul kostet die Minderung am
-großen Treffer bei jeder Wiederholung. Ort: Selbstbewertung von `HoldProactiveMitigationForSmallCast`; Zurückhaltung der
-Flächenabwehr bei kleinem Cast. Nächster Schritt: Erfolgsmaß und Abbruch nach dem ersten Fehlschlag für beide
+Zurückhaltung der Flächenabwehr bewertet sich gar nicht. Die Sonde `DataCenter.ProactiveMitigationHeld` wird nie geleert
+und zählt in der Liste über die ganze Sitzung statt je Kampf. Eine falsche Zuordnung in einem Modul kostet die Minderung
+am großen Treffer bei jeder Wiederholung. Ort: Selbstbewertung von `HoldProactiveMitigationForSmallCast`; Zurückhaltung
+der Flächenabwehr bei kleinem Cast. Nächster Schritt: Erfolgsmaß und Abbruch nach dem ersten Fehlschlag für beide
 Zurückhaltungen bauen; dann Code. Konzept 08, „Die Zurückhaltung muss sich selbst bewerten“.
 
 ### Zurückhaltung bei kleinem Cast: proaktive Zuordnung über den Beginn · N
@@ -1600,8 +1612,8 @@ Konzept 01, MCH, „Flamethrower fällt anstelle des Füllers auf ein stehendes 
 
 ### Samurai: Meikyo Shisui ohne Higanbana auf dem Ziel · N
 
-Unter mehreren Zielen und auf einem neuen Ziel liegt kein Higanbana; wartet Meikyo dann darauf, stehen beide Ladungen
-voll, und im Rudel fehlen die Meikyo-Folgen.
+Unter mehreren Zielen und auf einem neuen Ziel liegt kein Higanbana; Meikyo geht dann nur, solange Fugetsu oder Fuka
+fehlt, danach stehen beide Ladungen voll, und im Rudel fehlen die weiteren Meikyo-Folgen.
 Ort: Meikyo-Regel des Samurai.
 Nächster Schritt: Higanbana nur verlangen, wo es gehen darf, sonst gehen, bevor die Ladungen voll stünden; dann Code.
 Konzept 01, SAM, „Meikyo Shisui und Higanbana“.
@@ -1944,9 +1956,10 @@ Konzept 25, „PvP: Limit Break“.
 ### PvP: Trank, Heilung außerhalb des Kampfes und Wiedereinschalten nach dem Tod ohne belegten Grund · N
 
 In PvP drückt RSR keinen Trank, sperrt Heilungen außerhalb des Kampfes nicht und schaltet sich nach der eigenen
-Wiederbelebung nicht wieder ein; kein Konzept nennt den Grund. Ohne technischen Grund fehlt ein Trank, wo das Spiel ihn
+Wiederbelebung nicht wieder ein; mit „Ignore time to kill in PvP“ (ab Werk an) übergeht jede Aktion die Zeit bis zum
+Tod ihres Ziels. Kein Konzept nennt den Grund. Ohne technischen Grund fehlt ein Trank, wo das Spiel ihn
 zuließe, und Heilungen ohne Gefahr kosten MP und Abklingzeiten.
-Ort: Arzneien, Sperre der Heilung außerhalb des Kampfes, Wiedereinschalten nach dem Tod.
+Ort: Arzneien, Sperre der Heilung außerhalb des Kampfes, Wiedereinschalten nach dem Tod, `BaseAction.CanUse`.
 Nächster Schritt: je Ausnahme den Grund an Spiel und Code belegen; ohne technischen Grund aufheben.
 Konzept 25, „PvP: Einschränkungen“.
 
@@ -1987,7 +2000,8 @@ Art `status` gegen das Blatt `Status` mit Selbsttest, dann Drachengeist und Verh
 ### Searing-Light-Abdeckungsmodell bildet die Phasenbuchung von Hand nach · R
 *Kosten:* Ändert sich die Buchung in `UpdateSearingPhaseBook`, `AllSearingPhasesHeld` oder `BurstPhaseHeldByAnother`,
 rechnet `searing_light_coverage.py` weiter die alte Regel, und Konzept 12 argumentiert mit ihren Zahlen. *Auflösung:*
-jede solche Änderung trägt im selben Commit die Anpassung des Modus „plugin". *Konzept:* 12.
+jede solche Änderung trägt im selben Commit die Anpassung der Modi in `PLUGIN_MODES`, vor allem `plugin_narrow`, den die
+Spalte „plugin" rechnet. *Konzept:* 12.
 
 ### `HasSurvivingShield` misst die kürzeste Schildrestzeit · N, R
 Öffentlich, ohne Leser im Baum; der Tankbuster-Plan liest dieselbe Regel aus der Statusliste. Das Maximum tauschte den

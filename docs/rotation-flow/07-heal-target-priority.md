@@ -995,15 +995,17 @@ dagegen die Rangfolge selbst an, samt Bedarfsfilter (nächster Absatz).
 GCD-Pfad die Zielart auf `TargetType.Heal` und schaltet den Bedarfsfilter ein (`CustomRotation_GCD`,
 `IBaseAction.TargetOverride`, `AutoHealCheck`); `ActionSetting.TargetType` liest die Überschreibung vor der eigenen
 Zielart. Die eigene Zielart einer Heilaktion – Regen des Weißmagiers trägt `TargetType.LowHPPercent` – greift nur
-außerhalb davon. Ein Mitglied, das den HoT schon trägt, scheidet für ihn aus (`TargetStatusProvide`); die Heilung fällt
-dann auf das nächstgefährdete Mitglied mit Bedarf. Am Prätorium (Stufe 50, sein Upload vom 01.11.2026, A476) gingen so
-fünf Regen an den Schwarzmagier, jedes Mal bei 46 bis 70 %, unter dem Filter und nach Klasse 3: kein Gegner zielte auf
-ihn, nichts war angekündigt, er stand nach jedem Gruppentreffer nach Anteil und nach Punkten am tiefsten, und der Tank
-trug Regen schon. Das Mittel folgt der Gefahr
-(„Das Mittel richtet sich nach der Gefahr, nicht nach dem Gesundheitsstand“): HoT. Vor dem nächsten Gruppentreffer war
-er jedes Mal voll; Veni Vidi Vici, ohne Wirkbalken, ließ ihn mit 34 % statt rechnerisch etwa 8 % stehen. Wirksam waren
-33 bis 63 % der Ticks – im Bereich von Resedra (48 % Überheilung, Konzept 18, „Heilung“), keine Abweichung von seiner
-Vorgabe.
+außerhalb davon. Ein Heilbefehl des Spielers (Fläche oder Einzelziel, `DataCenter.CommandStatus`) läuft ohne
+Bedarfsfilter und gibt zurückgehaltene Ladungen frei (`IBaseAction.AllEmpty`): Der Befehl ist selbst der Bedarf, die
+Heilung fällt also auch, wenn niemand unter der Linie steht; die Rangfolge wählt dabei weiter das Ziel. Ein Mitglied,
+das den HoT schon trägt, scheidet für ihn aus (`TargetStatusProvide`); die Heilung fällt dann auf das nächstgefährdete
+Mitglied mit Bedarf. Am Prätorium (Stufe 50, sein Upload vom 01.11.2026, A476) gingen so fünf Regen an den
+Schwarzmagier, jedes Mal bei 46 bis 70 %, unter dem Filter und nach Klasse 3: kein Gegner zielte auf ihn, nichts war
+angekündigt, er stand nach jedem Gruppentreffer nach Anteil und nach Punkten am tiefsten, und der Tank trug Regen schon.
+Das Mittel folgt der Gefahr („Das Mittel richtet sich nach der Gefahr, nicht nach dem Gesundheitsstand“): HoT. Vor dem
+nächsten Gruppentreffer war er jedes Mal voll; Veni Vidi Vici, ohne Wirkbalken, ließ ihn mit 34 % statt rechnerisch etwa
+8 % stehen. Wirksam waren 33 bis 63 % der Ticks – im Bereich von Resedra (48 % Überheilung, Konzept 18, „Heilung“),
+keine Abweichung von seiner Vorgabe.
 
 ### Welche Sortierung richtig ist
 

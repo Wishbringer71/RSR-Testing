@@ -79,7 +79,7 @@ geprüft, nicht im Spiel beobachtet; „Modell“: gegen ein Modell der Regel, n
 
 | # | Vorgabe | prüfbares Kriterium | Ort | Beleg | Messweg |
 |---|---|---|---|---|---|
-| N1 | Negativliste im Spiel aufbauen, wenn ein Marker nachträglich als Tankbuster widerlegt ist (seine Vorgabe, 27.09.2026) | ein Marker, auf dessen Markierten bis zum Ende der Beobachtung keine gegnerische Aktion trifft, steht danach für Gebiet und Spielversion auf der Liste, und die Erkennung überspringt ihn; ein späterer Treffer im Fenster nimmt ihn heraus | „Negativliste“, Punkte „Beobachtung“ bis „Wann eine Beobachtung endet“ | A189, A211, A334, A340; Protokoll vom 23.10.2026 | unbelegt: eine Zeile, die Listen und Herausnehmen zeigt, nennt das Konzept nicht |
+| N1 | Negativliste im Spiel aufbauen, wenn ein Marker nachträglich als Tankbuster widerlegt ist (seine Vorgabe, 27.09.2026) | ein Marker, auf dessen Markierten bis zum Ende der Beobachtung keine gegnerische Aktion trifft, steht danach für Gebiet und Spielversion auf der Liste, und die Erkennung überspringt ihn; ein späterer Treffer im Fenster nimmt ihn heraus | „Negativliste“, Punkte „Beobachtung“ bis „Wann eine Beobachtung endet“ | A189, A211, A334, A340; Protokoll vom 23.10.2026 | teilweise: eine Pfadzeile nennt einen gelisteten Marker in ihren Quellen als „tankbuster marker (falsified)“ (`DescribeDefenseSources`); das Listen selbst und das Herausnehmen schreiben keine Zeile |
 | N2 | Sicher speichern, „nicht das gleiche debakel wie mit schadenstabelle bei aoe“ (dieselbe Vorgabe) | nie geschrieben, wenn nicht geladen; atomar über eine Temporärdatei; eine unlesbare Datei beiseitegelegt; geschrieben nur eine im Spielthread gezogene Kopie | „Negativliste“, Punkt „Speicherung“ | A224 (statisch) | keiner |
 
 *Tankwechsel* (Ort: „Tankwechsel nach einem Tankbuster: Geteiltes Leid auf den anderen Tank“ und
@@ -114,7 +114,7 @@ geprüft, nicht im Spiel beobachtet; „Modell“: gegen ein Modell der Regel, n
 - *Gemeldeter Treffer (M1):* Die Unverwundbarkeit, nach der Meldung gedrückt, ist vor dem Zufügen beim Server (Median
   0,58 s, kürzest 0,18 s). Stimmt sie nicht, kostet die Regel nichts außer dem Druck; der Tank fällt wie ohne sie.
 - *Wirkender ist der Gegner mit dem Debuff (P4):* Ob ein Debuff auf dem Boss den Treffer eines Helfers mindert, ist
-  unbelegt; für einen Helfer zählt er nicht (TODO, „Tankbuster eines Helfers: Debuffs auf dem Boss in der Rechnung“).
+  unbelegt; für einen Helfer zählt er nicht (TODO, „Tankbuster eines Helfers: Reflexion als Glied des Plans“).
 - *Ziel eines Wirkens (F1, T5):* Ein gezieltes Wirken trifft das Ziel, das es beim Wirkbeginn hatte (BossModReborn,
   Gemeinschaftsquelle). Stimmt sie nicht, geht die Hilfe an den Falschen, und eine Übernahme nach B lenkt den Treffer
   nicht um; „take-over did not move …“ zeigt es, und für diesen Gegner gibt es dann keine Übernahme mehr.
@@ -354,10 +354,11 @@ Wirken zurück, wenn die Deckung über jedes Wirken reicht.
    die über H_S steht – deine (gegen seine Schadensart, Dark Mind je Art), die Reflexion des Co-Tanks, Zermürben oder
    Stumpfsinn auf dem Gegner, der den Tankbuster wirkt, eine Minderung eines Heilers auf dir – und geteilt durch eine
    Erhöhung der maximalen LP, die dann steht (`TankbusterTable.PredictedShare`). Wirkt ein Helfer, zählen Debuffs auf
-   dem Boss nicht, und Reflexion ist kein Glied: Ob ein Debuff auf dem Boss den Treffer eines Helfers erreicht, ist
-   unbelegt, und gezählt bekäme der Treffer 10 % weniger, als er nimmt – wie beim Marker ohne Wirken
-   („Ein Marker ohne Wirken“) die sichere Richtung nach „ohne Risiko“ (*Defekt*, TODO,
-   „Tankbuster eines Helfers: Debuffs auf dem Boss in der Rechnung“).
+   dem Boss nicht, weil P die Status des Wirkenden liest, und Reflexion ist kein Glied: Ob ein Debuff auf dem Boss den
+   Treffer eines Helfers erreicht, ist unbelegt, und gezählt bekäme der Treffer 10 % weniger, als er nimmt – wie beim
+   Marker ohne Wirken („Ein Marker ohne Wirken“) die sichere Richtung nach „ohne Risiko“. Die Kandidatenwahl
+   (`PlanCandidates`) nimmt Reflexion auch bei einem Helfer-Cast als Glied auf (*Defekt*, TODO,
+   „Tankbuster eines Helfers: Reflexion als Glied des Plans“).
 2. **Was du hast (B):** LP jetzt plus die Barrieren, die über H_S stehen; läuft eine vorher ab, zählt keine (die früheste
    entscheidet). Ein großer Heilerschild, der hält, zählt voll – sein Hinweis.
 3. **Was du noch tun kannst:** jede eigene Abwehr, die erlernt, aktiviert und nach ihren eigenen Prüfungen nutzbar ist
@@ -2470,12 +2471,13 @@ Katastrophe, und Walking Dead verlangt danach die volle Maximalgesundheit an Hei
   unter „Living Dead ist ein Zeitproblem, kein Zustandsproblem“, `DeathStillLikely`, A88).
 - **Option aus:** Der Träger wird geheilt wie ein Ungeschützter: Schwelle, Zielordnung, kritische Klasse und die
   Vorausheilung vor einem angekündigten Treffer lesen `ObjectHelper.IsUnprotectedForHealing`, das Living Dead dann nicht
-  als Schutz zählt (A306). Der Einstellungstext verspricht für Aus, dass der Träger normal geheilt wird und der Tod nicht eintritt, und
-  er nennt als Grund für Aus die Notrettung, mit der RSR Living Dead bei `HealthForDyingTanks` selbst zündet. Läse die
-  Heilkette Living Dead auch dann als Unverwundbarkeit und senkte die Schwelle auf `HealthProtectedRatio` (ab Werk
-  0,15), zöge die Heilung bei gleicher Voreinstellung beider Werte den Notgeretteten knapp über 15 % und ließe ihn dort;
-  der Strom, der ihn auf 15 % gebracht hat, brächte ihn auf 0 und in Walking Dead mit dessen Forderung (Klasse B; A306).
-  Ein Fall auf 0 unter Living Dead ist kein verschonter Treffer wie unter Holmgang, sondern der Übergang in diese Frist.
+  als Schutz zählt (A306). Der Einstellungstext sagt für Aus, dass der Träger normal geheilt wird, so wie nach der
+  Notrettung, mit der RSR Living Dead bei `HealthForDyingTanks` selbst zündet; dass der Tod dann ausbleibt, sagt er
+  nicht, er folgt aus der normalen Heilung. Läse die Heilkette Living Dead auch dann als Unverwundbarkeit und senkte die
+  Schwelle auf `HealthProtectedRatio` (ab Werk 0,15), zöge die Heilung bei gleicher Voreinstellung beider Werte den
+  Notgeretteten knapp über 15 % und ließe ihn dort; der Strom, der ihn auf 15 % gebracht hat, brächte ihn auf 0 und in
+  Walking Dead mit dessen Forderung (Klasse B; A306). Ein Fall auf 0 unter Living Dead ist kein verschonter Treffer wie
+  unter Holmgang, sondern der Übergang in diese Frist.
 
 `HealthProtectedRatio` gilt damit für Living Dead in keiner Stellung, nur für die übrigen Invulnerabilitäten der Liste
 (Holmgang, Superbolide, Hallowed Ground); seine Beschreibung sagt das. Die Leser, die fragen, ob ein Treffer ihn jetzt

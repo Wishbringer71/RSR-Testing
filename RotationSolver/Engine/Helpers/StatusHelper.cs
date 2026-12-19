@@ -539,7 +539,7 @@ public static partial class StatusHelper
 			}
 		}
 
-		_playerOwnedTick = Environment.TickCount64;
+		_playerOwnedTick = DataCenter.Frame;
 	}
 
 	internal static float MinStatusRemainingTime(IBattleChara? battleChara, bool isFromSelf, ReadOnlySpan<StatusID> statusIDs, out bool found)

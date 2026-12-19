@@ -2228,10 +2228,10 @@ internal static partial class CrucibleBoard
 	}
 
 	/// <summary>
-	/// A830: what the team's pace is weighed with - the player's share of the team's damage, the physical part of his own
-	/// damage and of the familiars', what a critical hit of his adds over a plain one (per action, weighted by its critical
-	/// hits), and the share of his damage taken that came from enemy auto-attacks; measured since RSR loaded, else from his
-	/// log of 15.11.2026.
+	/// A830: what the team's pace is weighed with - the player's share of the team's damage, the physical part of his
+	/// own damage and of the familiars', what a critical hit of his adds over a plain one (per action, weighted by its
+	/// critical hits), and the share of the player's damage taken that came from enemy auto-attacks; measured since RSR
+	/// loaded, else from the log of 15.11.2026.
 	/// </summary>
 	internal static (float Share, float Physical, float FamiliarPhysical, float CritGain, float Auto) PaceBasis
 	{

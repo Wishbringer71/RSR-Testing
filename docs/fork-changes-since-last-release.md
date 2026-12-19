@@ -10,12 +10,47 @@ What this release changes in the fight. For the whole distance from upstream, se
   yourself and Dark Mind wait while the barrier is on you. Arm's Length for its slow now waits only for a barrier on
   you: it slows only what hits you, so a barrier on another member no longer leaves your own pack unslowed.
 
+## Summoner
+
+- **Lux Solaris leaves one slot to Searing Flash when Ruby's Glimmer ends first.** As Refulgent Lux ran out, Lux
+  Solaris took the slot even in Searing Flash's last window before Ruby's Glimmer ended, and Searing Flash was lost;
+  now Searing Flash goes first and Lux Solaris takes the next slot, as it already did for Mountain Buster.
+- **Searing Light alone in the party no longer misses its window before Bahamut or Phoenix.** Solar, Bahamut and
+  Phoenix share one recast, so the rules "a slot before the demi" and "on cooldown" asked for a summon that was never
+  ready before Bahamut or Phoenix; they now ask only for the summon that opens the burst.
+
+## Bard
+
+- **Empyreal Arrow is used on cooldown while a song plays.** It waited until Raging Strikes was on cooldown and more
+  than 15 seconds from ready; with the burst off, Raging Strikes is never pressed and Empyreal Arrow never came. With
+  its 15-second recast nearly every wait cost a use.
+
+## Warrior and Gunbreaker
+
+- **A tank's held help goes to anyone about to die before an unmeasured tankbuster while you are not.** Nascent Flash
+  and Heart of Corundum, held for your own need, went without a measured tankbuster only to a healer or another tank;
+  a damage dealer about to die got neither. A healer about to die still always gets it. A
+  BossMod tankbuster you outlast under an invulnerability no longer holds Nascent Flash for yourself.
+
 ## Healers
 
 - **`Stop healing when enemies will die within` now holds for healers too**, as its text says: before, it stopped
   only the healing of tanks and damage dealers that heal. It still heals while a party member is in danger or an
   announced area hit would put one there, so the end of a pack saves the healing GCDs and MP the enemies' death makes
   needless without leaving a member in danger unhealed.
+
+- **A heal over time carries only a member the measured hits leave out of danger.** Only a hit on a member no enemy
+  attacks counts as measured, so a hit on the tank alone no longer lowers the line below which the heal over time is
+  trusted.
+- **Your own heals over time count for you as for every member.** With the single-target heal flags on, you were
+  healed even while your own heal over time would carry you out of danger, and the shortcut that heals you first took
+  you also under a shield or invulnerability; both now hold only where they hold for any member.
+- **`Heal and protect yourself while the raise protection lasts` off lets you act at once after a raise**, as its text
+  says: before, every action still waited out the 5 seconds of protection.
+- **The last resort counts every area cast on screen.** A cast neither on a list nor aimed at the member was skipped,
+  and a wave of such casts could kill the tank while Benediction was held; every cast now counts, an unlisted one that
+  reaches the member as unmeasured, and a release by a cast holds until a GCD after its bar ends, so the hit that
+  follows still frees the heal.
 
 ## White Mage
 
@@ -30,6 +65,33 @@ What this release changes in the fight. For the whole distance from upstream, se
 - **BeirutaWHM no longer hard-casts Raise just because Thin Air is up.** Its own raise branch cast Raise for eight
   seconds under Thin Air whatever `Hard-cast raise` allowed, also with no hard cast at all and while a second healer
   was alive; the central raise path now decides for it as for every other rotation.
+
+## Raise
+
+- **Swiftcast is taken only before a raise with a cast time.** Before every raise of the content, Occult Raise
+  included, which has none, Swiftcast was taken and then lapsed into the next damage spell; it was then on cooldown
+  for the next raise that needs it.
+
+## Machinist
+
+- **Double Check and Checkmate wait for a damage window.** With `Burst automatically` on, both went as soon as a charge
+  was ready. They now go in Overheated or while a raid buff another member was seen to set is on you or the target,
+  or under a tincture, and otherwise only when all charges would be full within this GCD and the next.
+- **Flamethrower waits for any announced area attack**, also one too small to mitigate: the rule asks whether you may
+  have to move, not how hard the hit lands.
+
+## Black Mage
+
+- **Ley Lines waits for any announced area attack**, for the same reason as Flamethrower.
+
+## PvP
+
+- **Aetherial Manipulation rushes to a friend or a foe**, and **Corps-a-corps is held by the gap closer limit** like
+  every other damaging jump.
+
+## Blue Mage
+
+- **Conviction Marcato comes first among the cooldowns while Winged Redemption lasts.**
 
 ## Tanks and melee
 
@@ -51,6 +113,16 @@ What this release changes in the fight. For the whole distance from upstream, se
   Potion of Feral Constitution, whose Pollen no gear resists, no longer counts as a heal, and its shop line no longer
   ends in an empty "while you carry a".
 
+- **Capture is blocked only by your own Interest Captured mark**, not by another player's.
+- **Rally and Rallying Cheer wait in a chain whose side follows anyway**, as the option text says; only full stacks
+  fill at once.
+- **Snarl against status 2552 follows `Use Snarl and Challenge ...` and `Only use Snarl and Challenge on Last Horn`**,
+  and spares a Snarl for the final fight like the other Snarl path.
+- **No item is bought for tokens alone while Economic Ethos stands**, and the last shop's point trades never sell a
+  piece bought in the open shop or chosen by an earlier trade of the same list.
+- **Item rule 7 protects the familiar against a measured aimed hit too**, and gear sold off no longer revives an
+  empty-handed bonus already lost.
+
 ## Deep dungeons
 
 - **`Deep dungeons: put further enemies that attack your party to sleep` renews a sleep only where it holds.** A
@@ -62,6 +134,26 @@ What this release changes in the fight. For the whole distance from upstream, se
 
 ## All jobs
 
+- **GCD counts use the running GCD length again.** Inside Overheated, Enshroud and dance steps, upstream's change made
+  every "within N GCDs" use the long length, so windows counted in GCDs came too early.
+- **Rules that hold for the boss read your enemy target.** The hold that costs a use, the return of a buff after death,
+  the fight-end charge release, the last weaponskill on a target and the Blue Mage's fight end read the game's
+  target, which for a healer is often a party member; they now read the enemy you fight.
+- **NoClippy loaded with its compensation off no longer holds `Remove lag-induced animation lock delay from instant
+  casts`.** Nobody shortened the lock then, so oGCDs had the full lock.
+- **A stored option value the rotation cannot take no longer throws at every start.** It is read as a member name or
+  a display text; one that is neither runs the default, the window shows the applied value, and the member name is
+  stored from then on.
+- **The first build of a job's rotations no longer stalls the game.** It ran about 1,000 methods through the JIT on
+  the game thread, a 447 ms frame after login and 821 ms when the plugin loaded in combat; the job's rotations are
+  now compiled in the background and built once that is done, in combat after one GCD at the latest.
+- **Rules read the state of the current frame.** The forecasts of party health, time to kill, area danger and gazers
+  were kept for 15 ms; above about 66 frames per second a rule could act on the previous frame. They are now renewed
+  every frame.
+- **A saved file that cannot be read at load is kept as it is.** When another program held a learned table or a
+  setting file while the plugin loaded, RSR started with an empty one, and the next save wrote over the file and lost
+  what it held. It now retries the read three times; if the file still cannot be read, it leaves it untouched, does not
+  write it in this session, and shows a warning.
 - **Quelling Wave reaches enemies with spikes, and `Do not attack enemies whose spikes damage their attackers` off
   attacks them.** Two checks kept these enemies out of every target list: the target check let an action reach only
   enemies in the hostile list, and the built-in list of invulnerable statuses held Blaze Spikes, Paralyzing Spikes and

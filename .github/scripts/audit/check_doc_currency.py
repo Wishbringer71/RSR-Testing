@@ -47,7 +47,7 @@ PATH = re.compile(r"(?<![\w./-])((?:RotationSolver(?:\.[A-Za-z]+)?|\.github|\.cl
 # opening quote closed by a straight one counts: 2102 quotes of that form stood unread in the documents of 16.12.2026.
 # A quote that stands only in a code comment is foreign here, because the code is read without its comments.
 QUOTE = re.compile(r"„([^„“\"\n]{6,200}?)[“\"]|\"([A-Z][^\"\n]{6,200}?)\"|`([A-Z][^`\n]{6,200}?)`")
-ENGLISH = re.compile(r"[A-Za-z0-9 ,.'’%()/:;>&+\-?!–]+")
+ENGLISH = re.compile(r"[A-Za-z0-9 ,.'’%()/:;>&+\-?!–…]+")
 # A German quote of plain words has no umlaut to give it away. Its words, though, are words of the documents'
 # German prose and not of the code's texts; a quote whose words are half or more of that kind is German and skipped.
 # A stop-word list let about 40 German quotes through on the tree of 15.12.2026; a test against the code's words alone
@@ -116,7 +116,7 @@ def norm(text):
     return re.sub(r"\s+", " ", text).strip()
 
 
-def string_literals(text):
+def string_literals(text, holes=None):
     """The string literals of C# source, comments skipped: a comment quoting a concept's German heading is no text of
     the code, and reading it as one made German words look like the code's own (measured 15.12.2026). Literals joined
     by a bare "+" are one text of the program and are read as one: a tooltip split over two source lines stood as "not
@@ -138,7 +138,7 @@ def string_literals(text):
             i = j + 1
         elif c == '"' or (c in "@$" and text[i + 1:i + 3] in ('"', '@"', '$"') or text[i + 1:i + 2] == '"'):
             joined = last >= 0 and re.fullmatch(r"\s*\+\s*", text[last_end:i]) is not None
-            i = literal(text, i, out)
+            i = literal(text, i, out, holes)
             if joined:
                 out[last] += out.pop()
             else:
@@ -149,11 +149,12 @@ def string_literals(text):
     return out
 
 
-def literal(text, i, out):
+def literal(text, i, out, holes=None):
     """Reads the literal that opens at i into out and returns the index after it. An interpolation hole is kept as
     "{}" and the literals inside it are read as literals of their own: a trace text chosen in a hole
     (`$"at you{(x ? " (known only as a cast)" : "")}"`) is text of the code, and the operators between such literals
-    are not (18.12.2026: four trace texts of this form stood as "not in the code")."""
+    are not (18.12.2026: four trace texts of this form stood as "not in the code"). With holes given, a hole is kept as
+a numbered mark instead, and holes records what may stand in it (Composer)."""
     n = len(text)
     start = text.index('"', i)
     verbatim = "@" in text[i:start]
@@ -170,10 +171,10 @@ def literal(text, i, out):
             buf.append(text[j])
             j += 2
         elif interpolated and text[j] == "{":
-            depth, j = 1, j + 1
+            depth, j, opened, first = 1, j + 1, j, len(out)
             while j < n and depth:
                 if text[j] == '"' or text[j:j + 2] in ('@"', '$"') or text[j:j + 3] in ('$@"', '@$"'):
-                    j = literal(text, j, out)
+                    j = literal(text, j, out, holes)
                 elif text[j] == "'":
                     k = j + 1
                     while k < n and text[k] != "'":
@@ -182,7 +183,12 @@ def literal(text, i, out):
                 else:
                     depth += {"{": 1, "}": -1}.get(text[j], 0)
                     j += 1
-            buf.append("{}")
+            if holes is None:
+                buf.append("{}")
+            else:
+                source = text[opened:j]
+                holes.append((out[first:], "string.Empty" in source or '""' in source, ":P" in source))
+                buf.append(f"\x01{len(holes) - 1}\x02")
         elif text[j] == '"' or (not verbatim and text[j] == "\n"):
             break
         else:
@@ -214,6 +220,96 @@ def code_text(root, files):
     return "\n".join(norm(p) for p in pieces)
 
 
+HOLE = re.compile(r"\x01(\d+)\x02")
+
+
+def code_segments(root, files):
+    """The C# texts that have holes, as the program can fill them, one variant per choice: a hole that holds literals
+    (`{(joined ? "at least " : "")}`) is one of them, or empty where an alternative is empty; any other hole is a
+    value, kept as a NUL. A trace line is built that way, and a quote of it as the plugin writes it stood in no single
+    literal (24 quotes of that kind on 19.12.2026). A format P0 or P1 adds "%" to its value."""
+    out = []
+    for f in files:
+        if not (f.endswith(".cs") and f.startswith("RotationSolver") and not f.endswith(".g.cs")):
+            continue
+        holes = []
+        for text in string_literals((root / f).read_text(encoding="utf-8", errors="replace"), holes):
+            if HOLE.search(text):
+                out += expand(text.replace('\\"', '"').replace("\\n", " "), holes, 0)
+    return out
+
+
+def expand(text, holes, depth):
+    """The variants of a text with marked holes; past 64 variants or a nesting of three the rest stay values."""
+    m = HOLE.search(text)
+    if not m:
+        return [re.sub(r"\{[^{}]*\}", "\x00", text)]
+    inner, empty, percent = holes[int(m.group(1))]
+    fills = list(inner) + ([""] if empty else []) if inner and depth < 3 else ["\x00%" if percent else "\x00"]
+    out = []
+    for fill in fills:
+        for variant in expand(text[:m.start()] + fill + text[m.end():], holes, depth + 1):
+            out.append(variant)
+            if len(out) >= 64:
+                return out
+    return out
+
+
+class Composer:
+    """Whether a quote part stands in a text the code composes in one literal (code_segments): its holes filled as the
+    code fills them, and a value hole by one value: a word or number without a space or a colon, the "%" of P0. A word changed
+    beside a hole, a text glued where the code has no hole, a hole of literals filled by another word, and two literals
+    stitched together stay not found."""
+    VALUE = re.compile(r"[A-Za-z0-9][\w.'’/+-]*%?|%")
+
+    def __init__(self, variants):
+        self.variants = [(v, [re.sub(r"\s+", " ", c) for c in v.split("\x00")]) for v in variants]
+
+    def found(self, part):
+        lead = part.split()[:2]
+        for text, chunks in self.variants:
+            if any(w in text for w in lead) and self.fits(part, chunks):
+                return True
+        return False
+
+    def fits(self, part, chunks):
+        if any(part in chunk for chunk in chunks):
+            return True
+        n = len(part)
+        for k, chunk in enumerate(chunks):
+            # The part begins in chunk k, or in the value before it.
+            for i in range(1, min(len(chunk), n) + 1):
+                if chunk.endswith(part[:i]) and self.follows(part, i, chunks, k + 1, bool(re.search(r"[A-Za-z]", part[:i]))):
+                    return True
+            if k and self.follows(part, 0, chunks, k, False, value_first=True):
+                return True
+        return False
+
+    def follows(self, part, i, chunks, k, has_text, value_first=False):
+        """Whether part[i:] is a value, then chunk k, a value, chunk k + 1 ... - ending anywhere."""
+        n = len(part)
+        if i == n:
+            return has_text
+        if k >= len(chunks):
+            return False
+        for j in range(i + 1, n + 1):
+            value = part[i:j]
+            if " " in value:
+                break
+            if not self.VALUE.fullmatch(value):
+                continue
+            if j == n:
+                return has_text
+            rest, chunk = part[j:], chunks[k]
+            text = has_text or bool(re.search(r"[A-Za-z]", chunk[:len(rest)]))
+            if len(rest) <= len(chunk):
+                if chunk.startswith(rest) and text:
+                    return True
+            elif rest.startswith(chunk) and self.follows(part, j + len(chunk), chunks, k + 1, text):
+                return True
+        return False
+
+
 def path_exists(root, path, files):
     path = path.rstrip("/.,;:")
     path = re.sub(r":\d+(?:[-–]\d+)?$", "", path)
@@ -240,16 +336,16 @@ def english_quotes(text, german):
         yield m.start(), q
 
 
-def quote_found(quote, blob):
+def quote_found(quote, blob, composer=None):
     """A quote may leave out parts with an ellipsis, and write a placeholder of the text as X, Y, N or Name; each part
-    must stand in the code, a placeholder standing for any text."""
+    must stand in the code, a placeholder standing for any text, or in a text the code composes (Composer)."""
     parts = [p.strip(" .") for p in re.split(r"\s*(?:…|\.\.\.)\s*", quote)]
     for part in (p for p in parts if p):
         if PLACEHOLDER.search(part):
             pattern = r"[^\n]{0,40}?".join(re.escape(x.strip()) for x in PLACEHOLDER.split(part))
             if not re.search(pattern, blob):
                 return False
-        elif part not in blob:
+        elif part not in blob and not (composer and composer.found(part)):
             return False
     return True
 
@@ -258,6 +354,7 @@ def check(root):
     files = tracked(root)
     docs = documents(files)
     blob = code_text(root, files)
+    composer = Composer(code_segments(root, files))
     # The words of the hand-written C# texts only: generated tables carry game names, the scripts German messages.
     english = set(words(code_text(root, [f for f in files if f.endswith(".cs") and not f.endswith(".g.cs")])))
     texts = {doc: (root / doc).read_text(encoding="utf-8") for doc in docs}
@@ -290,7 +387,7 @@ def check(root):
                 continue
             if q in foreign:
                 quoted_foreign.add(q)
-            elif not quote_found(q, blob):
+            elif not quote_found(q, blob, composer):
                 found["D3"].append(f"{doc}:{bisect.bisect_right(starts, start)}: quote not in the code: {q}")
         concept = doc.startswith(CONCEPTS) and doc not in CONCEPT_EXEMPT
         for number, line in enumerate(texts[doc].split("\n"), 1):
@@ -341,7 +438,12 @@ def self_test():
             'class C { string a = "Check where movement actions land"; string b = $"not now - {x} turns with you"; string c = $"take {i} - drop {j} when asked"; }\n'
             'class D { string d = $"tankbuster coming at you{(x ? " (known only as a cast at you, nothing else held)" : string.Empty)}:"; }\n'
             'class E { string e = "Before a measured hit your shield goes. A first " +\n  "seen marker gets nothing at all."; '
-            'string f = "The left half of a text " + x + "and its right half after a value"; }\n',
+            'string f = "The left half of a text " + x + "and its right half after a value"; }\n'
+            'class F { string g = $"fight ended after {(joined ? "at least " : string.Empty)}{secs:F0} s"; '
+            'string h = $"heal held: {Name} waits for the fight"; '
+            'string k = $"help held: takes {share:P0} of max HP" + $" and leaves {left:P0}, above the line"; '
+            'string m = "crew note: " + Why; string n = "Level is not offered here"; '
+            'string o = $"fight {b} {(p ? "is" : "is not")} a planned fight"; }\n',
             encoding="utf-8")
         (root / "docs" / "rotation-flow").mkdir(parents=True)
         (root / "docs" / "rotation-flow" / "01-x.md").write_text(
@@ -371,12 +473,21 @@ def self_test():
             "```\nx = „Alpha beta gamma\ndelta epsilon“\n```\n"                                          # 27-30 clean: fence
             "- Punkt „Kappa lambda omicron\n- sigma upsilon“\n"                                          # 31-32 clean: items
             "\nDie Spur „(known only as a cast at you, nothing else held)“ steht in einer Lücke.\n"        # 34 clean: hole
-            "Die Spur „tankbuster coming at you (known only as a cast at you, nothing else held)“ klebt.\n"  # 35 D3
+            "Die Spur „tankbuster coming for you (known only as a cast at you, nothing else held)“ klebt.\n"  # 35 D3
             "Der Wirktext „Enters the trance and summons the wyrm. The wyrm will strike on its own“ hält.\n"  # 36 clean
             "Der Wirktext „Enters the trance and summons a wyrm“ steht so nicht da.\n"                     # 37 D3
             "Seine Vorgabe „als experimentelles feature einbauen“ ist deutsch.\n"              # 38 clean
             "Der Tooltip „A first seen marker gets nothing at all“ läuft über ein Plus.\n"          # 39 clean: joined
-            "Die Spur „The left half of a text and its right half“ hat einen Wert dazwischen.\n",   # 40 D3
+            "Die Spur „The left half of a text and its right half“ hat einen Wert dazwischen.\n"   # 40 D3
+            "Die Spur „tankbuster coming at you (known only as a cast at you, nothing else held):“ steht so.\n"  # 41 clean
+            "Die Spur „fight ended after at least … s“ und „heal held: Refugium waits for the fight“ stehen so.\n"  # 42 clean
+            "Die Spur „fight ended after at most … s“ steht so nicht da.\n"                            # 43 D3
+            "Die Spur „heal held: Big Refugium waits for the fight“ hat zwei Wörter in der Lücke.\n"     # 44 D3
+            "Die Spur „help held: takes …% of max HP and leaves …%“ steht so.\n"                      # 45 clean
+            "Die Spur „help held: takes …% of max HP and keeps …%“ steht so nicht da.\n"              # 46 D3
+            "Die Spur „crew note: Level is not offered here“ fügt zwei Literale zusammen.\n"           # 47 D3
+            "Die Spur „fight … is not a planned fight“ steht so, „fight … was a planned fight“ nicht.\n"  # 48 D3
+            "Die Option „Check where … actions fly“ hat ein Auslassungszeichen und ist veraltet.\n",      # 49 D3
             encoding="utf-8")
         (root / "docs" / "rotation-flow" / "06-fork-audit.md").write_text("Bis A12 galt.\n`docs/gone/x.md`\n",
                                                                          encoding="utf-8")
@@ -401,9 +512,13 @@ def self_test():
             "that contains them does not; a TODO title without its marker passes, a longer text is still found; a quote over a "
             "line break is read with its paragraph and named at its first line, the lines of a code fence and two list "
             "items are not joined; a literal inside an interpolation hole passes, glued to the text around the hole it is "
-            "found; two paragraphs of an effect text read as one, a changed one is found; 'als' marks German; literals joined by a "
-            "bare '+' read as one text, a value between two literals keeps them apart":
-                lines["D3"] == [5, 13, 16, 17, 20, 22, 23, 35, 37, 40],
+            "found where a word beside it changed, and passes glued as the code writes it; two paragraphs of an effect text read "
+            "as one, a changed one is found; 'als' marks German; literals joined by a bare '+' read as one text, a value "
+            "between two literals keeps them apart; a text composed in one literal passes with a hole of literals filled "
+            "by one of them, a value hole by one word and a P0 hole by '%', while a changed word beside a hole, two words "
+            "in a value hole, another word in a hole of literals and two literals glued through a variable are found; an "
+            "old text with an ellipsis is found":
+                lines["D3"] == [5, 13, 16, 17, 20, 22, 23, 35, 37, 40, 43, 44, 46, 47, 48, 49],
             "an entry no document quotes any more is found":
                 any("An entry nobody quotes" in x for x in found["D3"]),
             "'Bis A592' and 'erste Fassung' are found; a range 'A85 bis A104' and a quoted example are not":

@@ -422,13 +422,13 @@ Die Liste `OtherConfiguration.NoCastingStatus` hat in der Oberfläche den Text �
 these debuffs". Ihr Leser ist nicht die NoCasting-Sperre der Slot-Kette (die hängt an der Stopp-Liste gegnerischer
 Casts), sondern der Druck selbst (`RSCommands_Actions`, `CancelCastUpdater`, `AutoAttackUpdater`). Die Liste enthält
 zwei Arten, und RSR behandelt sie getrennt (A338):
-- *Schaden bei jeder Aktion* (in der Liste Pyretic in fünf Fassungen, gezählt am 16.12.2026, seit Upstream 42cb3a7dd
-  auch Causality, 514): kein Druck, solange der Status liegt, und ein laufender Zauber wird abgebrochen. Die Art erkennt
-  RSR am eigenen Wirktext des Status im englischen Blatt des Clients, gleich welche Sprache er zeigt:
-  „with every action" oder „each time an action". Im Statusblatt trifft das sieben Zeilen: Pyretic sechsmal (639, 960,
-  1049, 1133, 1599, 3522) und Causality (514) (xivapi v2, 16.12.2026; `NoCastingStatusHelper.DamagesEveryAction`). Kein
-  Feld der Blätter trennt die Arten. Die Erkennung ordnet nur ein, was in der Liste steht; von den sechs Pyretic-Zeilen
-  fehlt dort 960.
+- *Schaden bei jeder Aktion* (in der eingebauten Liste `StatusLists.NoCastingStatus` alle sechs Fassungen von Pyretic
+  und, seit Upstream 42cb3a7dd, Causality, 514; gezählt am 19.12.2026): kein Druck, solange der Status liegt, und ein
+  laufender Zauber wird abgebrochen. Die Art erkennt RSR am eigenen Wirktext des Status im englischen Blatt des Clients,
+  gleich welche Sprache er zeigt: „with every action" oder „each time an action". Im Statusblatt trifft das sieben
+  Zeilen: Pyretic sechsmal (639, 960, 1049, 1133, 1599, 3522) und Causality (514) (xivapi v2, 16.12.2026;
+  `NoCastingStatusHelper.DamagesEveryAction`). Kein Feld der Blätter trennt die Arten. Die Erkennung ordnet nur ein, was
+  in der Liste steht; nimmt der Spieler eine Zeile aus seiner Liste, gilt sie nicht.
 - *Wirkung beim Ablauf* (Acceleration Bomb, Extreme Caution, Glossomorph, Flesh Forward und Back, Directed Grotesquerie,
   Buyer's Remorse): kein Druck und Abbruch erst, wenn der Status in weniger als 3 s endet
   (`NoCastingStatusHelper.ResolveWindow`, Upstream); ein Status ohne Restzeit zählt als endlos und sperrt so nie. Die
@@ -1453,13 +1453,15 @@ schreibt „starfall: waits for phantom rejuvenation …“. *Herkunft:* Anlass 
     Namen zuerst. Die Chatmeldung eines Befehls nennt den Namen statt des Texts. Ein fremder Wert unter dem leeren
     Schlüssel, dessen Name auch in der Aufzählung der Ersatzrotation steht, ginge still durch. Für Zahlen und Schalter
     gilt das ebenso, und unter dem eigenen Schlüssel schreibt nur die Rotation selbst (A1057).
-  - *Falsifikation:* (1) Kein Defekt: Die Spur vom 15.12.2026 zeigt die Ausnahme; das Fenster zeigt nachweislich
-    Index 0. Hält nicht. (2) Option falsch: Liest ein anderer Leser den gespeicherten Text als Text? Gelesen wird er
-    über `ChangeType` (Rotation), `MatchesValue` (Elternoption), `ResolveIndex` (Befehl) und `SelectedComboIndex`
-    (Fenster), alle mit Name und Text. Hält nicht. (3) Ausgeliefert, und nichts ändert sich: wenn der fremde Wert eine
-    Zahl oder ein Schalter ist. Das ist die Grenze aus „Jede Rotation ihre eigenen Werte“. Vorhersage (`predictions/2026-12-15.json`,
-    „rotation-option-no-format-exception“): Ab dem Kopf einer Sitzung keine Zeile „exception: FormatException in
-    …ChangeType“. Kommt ein unbrauchbarer Wert, steht dafür „rotation option … names no choice“.
+  - *Falsifikation:* (1) Kein Defekt: Die Spur vom 15.12.2026 zeigt die Ausnahme; das Fenster zeigt nachweislich Index
+    0. Hält nicht. (2) Option falsch: Liest ein anderer Leser den gespeicherten Text als Text? Gelesen wird er über
+    `ChangeType` (Rotation), `MatchesValue` (Elternoption), `ResolveIndex` (Befehl) und `SelectedComboIndex` (Fenster),
+    alle mit Name und Text. Hält nicht. (3) Ausgeliefert, und nichts ändert sich: wenn der fremde Wert eine Zahl oder
+    ein Schalter ist. Das ist die Grenze aus „Jede Rotation ihre eigenen Werte“. Vorhersage
+    (`predictions/2026-12-15.json`, „rotation-option-no-format-exception“): Ab dem Kopf einer Sitzung keine Zeile
+    „exception: FormatException in …“ mit dem Ort
+    `RotationSolver.Configuration.RotationConfig.RotationConfigBase.ChangeType`. Kommt ein unbrauchbarer Wert, steht
+    dafür „rotation option … names no choice“.
 - *Welche Rotation läuft* (A490, für jeden Job): Bei jedem Wechsel der Rotation schreibt RSR eine Zeile „rotation“ ins
   `DefenseTrace.log`: Name, Bibliothek, Job und PvE oder PvP. Daran zeigt die Spur, ob eine Rotation aus einer geladenen
   Bibliothek statt der Standardrotation lief.
@@ -2047,12 +2049,12 @@ Optionen). Grund: Der Text der Einstellung sagt „Which enemies RSR attacks", u
 Gegner trifft, greift ihn an; mit „Previously engaged targets (non-tanks)", seiner Einstellung (sein Hinweis,
 18.11.2026), und mit der Voreinstellung in einer Gruppe wählt RSR einen solchen Gegner nie als Ziel; ohne diese Regel
 zöge es ihn als Nebenziel einer Fläche. Ein Gegner, den RSR trotzdem angriffe – eine Vorrangregel, ein Objekt wie die
-Wurzel in Dohn Meg –, bleibt treffbar; mit „All targets … (Tanks)" gilt nur der Schalter. *Quelle:* Daedalus v0.1.126
-(ofnature/Daedalus fdb0811, 17.11.2026, Werkzeugquelle) zielt und zählt Flächen über dieselbe Regel wie die
-Einzelzielwahl, nachdem ein Astrologe und ein Piktomant in Eureka Pagos so neue Packs zogen. *Preis:* Eine Fläche
-wartet, solange ein unbeteiligter Gegner in ihrem Wirkgebiet steht – in einer Gruppe nur, bis er jemanden anvisiert.
-*Gegenthese (Bossobjekte ohne Ziel werden nicht mehr getroffen):* widerlegt – die Grenze ist `IsAttackable`, das Vorrang
-und besondere Ziele vor der Einstellung annimmt.
+Wurzel in Dohn Meg –, bleibt treffbar; mit „All targets in range of any action (tanks, AutoDuty)“ gilt nur der Schalter.
+*Quelle:* Daedalus v0.1.126 (ofnature/Daedalus fdb0811, 17.11.2026, Werkzeugquelle) zielt und zählt Flächen über
+dieselbe Regel wie die Einzelzielwahl, nachdem ein Astrologe und ein Piktomant in Eureka Pagos so neue Packs zogen.
+*Preis:* Eine Fläche wartet, solange ein unbeteiligter Gegner in ihrem Wirkgebiet steht – in einer Gruppe nur, bis er
+jemanden anvisiert. *Gegenthese (Bossobjekte ohne Ziel werden nicht mehr getroffen):* widerlegt – die Grenze ist
+`IsAttackable`, das Vorrang und besondere Ziele vor der Einstellung annimmt.
 
 *Trainingspuppen kämpfen nie und ziehen nichts (A923):* Eine Puppe (`IsDummy`) kämpft nie „noch nicht“
 (`DataCenter.NotFightingYet`) – für die Flächen, „Don't pull new enemies with AoE", die Einstellung zum Angriff und die
@@ -3303,10 +3305,10 @@ Zeile schreibt. Welche Zeilen eine Regel schreibt, steht in ihrem Konzept (die A
 „Protokoll der Abwehrentscheidungen“; der Tankwechsel: Konzept 09, „Messmittel und Nachsteuerung“).
 - *Rahmen:* Jeder Gebietswechsel, Kampfbeginn und jedes Kampfende steht darin, unabhängig von den übrigen Zeilen (A417).
   Grund: Ohne sie ist eine Zeile keinem Kampf zuzuordnen.
-- *Schreibfehler:* Ein gescheiterter Schreibversuch öffnet die Datei neu, nennt Fehlerart und Meldung in ihr
-  („trace reopened: a write failed …") und schreibt die Zeile nach; ein Zeichen, das sich nicht kodieren lässt, steht
-  als „�". Scheitert auch das Neuöffnen, bleibt die Datei bis zum nächsten Gebietswechsel zu (A418). Grund: Ein einziger
-  gescheiterter Schreibversuch macht sie so nicht für die ganze Sitzung stumm.
+- *Schreibfehler:* Ein gescheiterter Schreibversuch öffnet die Datei neu, nennt Fehlerart und Meldung in ihr („trace
+  reopened: …“ mit dem Grund „a write failed …“) und schreibt die Zeile nach; ein Zeichen, das sich nicht kodieren
+  lässt, steht als „�". Scheitert auch das Neuöffnen, bleibt die Datei bis zum nächsten Gebietswechsel zu (A418). Grund:
+  Ein einziger gescheiterter Schreibversuch macht sie so nicht für die ganze Sitzung stumm.
 
 ## Weben, Animationssperre und Latenz
 
@@ -5131,7 +5133,7 @@ Strecke und die Ladezeit (beim Taurus rund 8 s abseits) und nur, solange der Zä
   BossMod aus den Zaubern ableitet. Deshalb gilt die Regel nicht für bannbare Zähler: Dort brächte sie nur den Preis.
   Bei den übrigen nimmt sie ihn, solange der Zähler läuft, weil er sonst sicher tötet.
 - *3 – ausgeliefert, und nichts ändert sich – warum?* Ohne BossMod, mit seiner KI, mit eigener Voreinstellung oder
-  in einem Kampf, dessen Modul die Heilung nicht beschreibt. Die Spur nennt den Grund („not now – …“).
+  in einem Kampf, dessen Modul die Heilung nicht beschreibt. Die Spur nennt den Grund („not now - …“).
 
 *Grenzen mit Preis (A990):*
 - (1) Das Taurus-Modul schaltet seine Kacheln ab, sobald irgendein Akteur sein Verhängnis verliert
@@ -5332,7 +5334,7 @@ Omen, keine Blicke (A773).
       an dem das Spiel die Aktion ausführt: jetzt plus der Rest der Animationssperre, bei einem GCD auch der Rest des
       GCD. Bei einer Aktion, die den Spieler zu einem Gegner bewegt (`AffectsPosition`: Sprung, Ansturm), zählt die
       genaue Richtung zum Ziel, ohne Kegel, vom Druck bis zur Landung (ihre gemessene Sperre) plus Vorlauf: Bis zur
-      Landung kann RSR die Figur nicht drehen (BossModReborn:
+      Landung kann RSR die Figur nicht drehen (BossModReborn 100f4d5, Kommentar in `ActionManagerEx.cs`, Werkzeugquelle:
       „movement abilities … can take multiple frames until they allow changing facing“). Das gilt auch ohne
       `NeedToFaceTarget` (Thunderclap #25762, Slither #34646). *Schluss, unbelegt:* Während des Ansturms blickt die
       Figur in Laufrichtung, also zum Ziel; der 75°-Kegel eines Zaubers, als könne RSR während der Aktion wegdrehen,
@@ -5414,7 +5416,8 @@ Omen, keine Blicke (A773).
       von Helfern ohne Wirken: Nymeia über #31316 und #31317, Lapis Manalis über #31385 (BossModReborns Enums,
       „Helper->self, no cast“); die Wirken in Windurst (#49121, #49161) sind laut BossModReborn nur Bild. Zählte nur das
       Paket des Auges, gäbe es nie einen Fehlschlag, und RSR schriebe „avoided“ ohne Beleg (A791). Ohne schädlichen
-      Status schreibt es „avoided“ und vermerkt, dass kein Schaden zu sehen war. *Preis:* Eine gleichzeitige Fläche mit
+      Status schreibt es „avoided“, oder „held“, wo RSR für diesen Blick nur noch Aktionen zurückhält statt zu drehen,
+      und vermerkt, dass kein Schaden zu sehen war (`GazeWatch.Survived`). *Preis:* Eine gleichzeitige Fläche mit
       schädlichem Status zählt als
       Fehlschlag, und RSR dreht für diesen Blick nicht mehr.
     - Automatische Angriffe (`ActionCategory` 1) zählen nie (A786): Sie gehören zu keinem Blick, und ein Tank steht im
@@ -6240,11 +6243,12 @@ der er nicht fällt – wartet die Abklingzeit auf den Buff. Leser: Manafication
 Mondflöte beim Blaumagier, die eigenen Verstärker vor einer Pause (K1) und Phantom Aim („Ein Verstärker, der ihm folgt:
 Phantom Aim“).
 - *Wo gehalten wird* (Reborn-Rotationen, erhoben am 30.10.2026): Fast alle Halteregeln warten nur, solange der Buff
-  bereit, aber noch nicht gedrückt ist (Empyreal Arrow vor Raging Strikes, Flourish vor Technical Step), oder ihre
+  bereit, aber noch nicht gedrückt ist (Flourish vor Technical Step), oder ihre
   Abklingzeit teilt die des Buffs (Lance Charge 60 s zu Battle Litany 120 s, Gnashing Fang 30 s zu No Mercy 60 s); dann
   verschiebt das Warten nichts auf Dauer. Andere halten eine Ressource statt einer Abklingzeit (Ninki, Heat, Soul,
   Shroud, Karten); für sie zählt das Überlaufen, nicht der Einsatz. Eine Abklingzeit, die bei jedem Warten weiter
-  wandert, hat nur der Rotmagier: Manafication mit 110 s auf Embolden mit 120 s.
+  wandert, hat nur der Rotmagier: Manafication mit 110 s auf Embolden mit 120 s. Empyreal Arrow wartet nicht auf Raging
+  Strikes (Konzept 01, „Empyreal Arrow auf Abklingzeit“): Mit 15 s Abklingzeit kostet fast jedes Warten einen Einsatz.
 - *Ladungen, die voll stehen* (`CustomRotation.HoldCapsCharges`, A604): Wartet eine Aktion mit mehreren Ladungen, lädt
   sie nicht weiter, sobald alle voll sind; jede Sekunde dort ist verlorene Abklingzeit und schiebt jeden späteren
   Einsatz nach hinten. Sie wartet deshalb nur, solange ihre Ladungen bis zum Ende des Wartens nicht voll stünden; sonst

@@ -33,7 +33,7 @@ internal static partial class DataCenter
 	/// </summary>
 	internal static bool? FloorAt(Vector3 point, float heightReach)
 	{
-		if (!(_navmeshDescribesArena ??= new(NavmeshDescribesArena, FrameCacheMs)).Value || Navmesh_IPCSubscriber.IsPointOnMesh is not { } onMesh)
+		if (!(_navmeshDescribesArena ??= new(NavmeshDescribesArena)).Value || Navmesh_IPCSubscriber.IsPointOnMesh is not { } onMesh)
 		{
 			return null;
 		}

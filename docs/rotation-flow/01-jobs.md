@@ -103,12 +103,12 @@ nicht, und RSR schreibt keine Zeile dazu.
 | keine eigene; sein Mitschnitt vom 15.11.2026 | Life Surge trägt unter Battle Litany Heavens' Thrust oder Drakesbane, einen Nebenfinisher nur im letzten GCD von Battle Litany unter Life of the Dragon | DRG, „Life Surge nur auf die großen Finisher“ | A933 | Dragoon-Mitschnitt: unter Battle Litany folgt auf jede Zeile 21 von Life Surge eine Zeile 21 von Heavens' Thrust oder Drakesbane, ein Nebenfinisher nur, wenn Battle Litany binnen eines GCD endet (Zeile 30) |
 | keine eigene; Abgleich mit The Balance | Das gerade Fenster bekommt beide Perfect Balance, keine Ladung läuft über | MNK, „Perfect Balance und das Burstfenster“ | A412; `monk_balance_model.py` | Mitschnitt mit Monk: zwei Zeilen 21 von Perfect Balance unter jedem geraden Brotherhood (Zeilen 26 und 30); Abstand zweier Perfect Balance nie über der Ladezeit beider Ladungen |
 | sein Ziel vom 19.11.2026: nicht hinter The Balance | Eine Solar-Folge geht von der schwächsten zur stärksten Fertigkeit | MNK, „Perfect Balance und das Burstfenster“, *Die Solar-Folge* | A963; `monk_balance_model.py` | nächster Monk-Mitschnitt: Fertigkeiten mit Fury hinter denen ohne (A963, keine Spurzeile) |
-| sein Ziel vom 19.11.2026 | Higanbana geht auch unter Meikyo Shisui; Meikyo verlangt nur Higanbana auf dem Ziel | SAM, „Meikyo Shisui und Higanbana“ | A962; `samurai_balance_model.py` | nächster Samurai-Mitschnitt an einem Ziel: Higanbana unter Meikyo (A962, keine Spurzeile) |
+| sein Ziel vom 19.11.2026 | Higanbana geht auch unter Meikyo Shisui; Meikyo wartet nicht, bis Higanbana in sein Erneuerungsfenster fällt | SAM, „Meikyo Shisui und Higanbana“ | A962; `samurai_balance_model.py` | nächster Samurai-Mitschnitt an einem Ziel: Higanbana unter Meikyo (A962, keine Spurzeile) |
 | keine eigene; sein Mitschnitt vom 19.11.2026 | Bei voller Kenki-Leiste und bereitem, unbrauchbarem Zanshin bleibt kein GCD aus | SAM, „Kenki-Verklemmung, wenn Zanshin bereit ist und nicht gehen kann“ | A925 | Mitschnitt mit Samurai: bei voller Leiste (Zeile 31) kein Abstand zwischen zwei GCD-Zeilen 21 über der GCD-Länge, solange Zanshin bereit ist |
 | keine eigene; Abgleich mit The Balance | Manafication wartet auf Embolden, außer das Warten kostet vor dem Tod des Ziels einen Einsatz | RDM, „Manafication wartet auf Embolden nur, wo das keinen Einsatz kostet“ | A464 | Mitschnitt mit Rotmagier: jede Zeile 21 von Manafication unter Embolden (Zeilen 26 und 30), außer das Ziel fällt (Zeile 25), bevor Embolden bereit wäre |
 | sein Ziel vom 19.11.2026; seine Frage vom 20.11.2026 | Die Kombo beginnt unter Embolden und 40 bis 80 s davor an ihren Kosten, am Kampfende ohne Halten | RDM, „Mana vor Embolden“ | A957, A966; `redmage_balance_model.py` | nächster Rotmagier-Mitschnitt an einer Puppe oder einem Boss (A966, keine Spurzeile) |
 | keine eigene; Abgleich mit WrathCombo | Gegen einen Nicht-Boss mit „Only use Wildfire on Boss targets“ geht Hypercharge über Heat, sobald die Werkzeuge es zulassen und die Kombo die Überhitzung überdauert | MCH, „Hypercharge über Heat gegen Trash ohne Wildfire-Ausrichtung“ | A169 | Maschinist-Mitschnitt in einem Dungeon mit der Einstellung an: Zeilen 21 von Hypercharge in Rudelkämpfen ohne Zeile 21 von Wildfire |
-| seine Vorgabe vom 27.09.2026 | Ist der Tanzpartner tot oder geschwächt und ein verfügbares Mitglied ohne Schwäche in 30 y, fällt Ending vor Closed Position, nie während eines Tanzes; nach der Schwäche wechselt die Partnerschaft zum Mitglied mit höherem Rang | DNC, „Tanzpartner neu wählen“ | A186, A211, A223 | Mitschnitt mit Tänzer: Zeile 26 des Partnerstatus auf einem anderen Mitglied nach Zeile 25 (Tod) des Partners |
+| seine Vorgabe vom 27.09.2026 | Ist der Tanzpartner tot, oder ist er geschwächt und ein verfügbares Mitglied ohne Schwäche in 30 y, fällt Ending vor Closed Position, nie während eines Tanzes; nach der Schwäche wechselt die Partnerschaft zum Mitglied mit höherem Rang | DNC, „Tanzpartner neu wählen“ | A186, A211, A223 | Mitschnitt mit Tänzer: Zeile 26 des Partnerstatus auf einem anderen Mitglied nach Zeile 25 (Tod) des Partners |
 | keine eigene; Upstream 33cd2a99b | Unter Stufe 92 malt der Opener kein Motiv unter Starry Muse | PCT, „Die Opener-Prioritäten enden mit Starry Muse“ | A462 | Pictomancer-Mitschnitt unter Stufe 92: keine Zeile 21 eines Motivs in den ersten 5 s des Kampfes nach einer Zeile 21 von Starry Muse |
 
 **Tragende Annahmen**, je mit dem Lauf, der sie prüft:
@@ -797,11 +797,12 @@ verfiele es samt Kaeshi. Der Rückfall rechnet die Wirkzeit von Ogi mit ein.
 **Gilt (A962): die Nutzung von The Balance.** The Balance (Samurai Basic Guide, „Patch Applicable: 7.4"; Opener-Bild
 „Dawntrail Patch 7.05") nutzt Meikyo Shisui im Fenster jeder Minute, um Higanbana „right on time" zu setzen – Iaijutsu
 verbraucht keinen Meikyo-Stapel –, und drückt Meikyo nach seiner „15 second rule", wenn Higanbana ausläuft, während die
-Sen noch aufgebaut werden. `SAM_Reborn` tut dasselbe: Higanbana geht auch unter Meikyo; Meikyo verlangt nur, dass
-Higanbana auf dem Ziel liegt (unter mehreren Zielen und auf einem neuen Ziel offen, *Lage ohne Higanbana*); und ein
-dritter Auslöser – Higanbana im Erneuerungsfenster, nicht genau ein Sen, keine Kombo begonnen – nimmt auch die letzte
-Ladung. Die Modellrechnung vergleicht mit der Warteregel: Meikyo wartet, solange Higanbana in sein Erneuerungsfenster
-fällt. Das Erneuerungsfenster bleibt seine Einstellung (ab Werk 6 GCDs).
+Sen noch aufgebaut werden. `SAM_Reborn` tut dasselbe: Higanbana geht auch unter Meikyo. Meikyo geht nur in einer von
+drei Lagen: Higanbana liegt auf dem Ziel, Fugetsu oder Fuka fehlt dir (Kampfbeginn, nach einer Pause), oder das Ziel ist
+ein sterbender Boss (*Lage ohne Higanbana*). Ein weiterer Auslöser – Higanbana im Erneuerungsfenster oder nicht auf dem
+Ziel, nicht genau ein Sen, keine Kombo begonnen, und dazu Higanbana auf dem Ziel oder Fugetsu oder Fuka fehlt – nimmt
+auch die letzte Ladung. Die Modellrechnung vergleicht mit der Warteregel: Meikyo wartet, solange Higanbana in sein
+Erneuerungsfenster fällt. Das Erneuerungsfenster bleibt seine Einstellung (ab Werk 6 GCDs).
 
 - *Was es im Kampf ergibt* (`samurai_balance_model.py`, ein Boss, Potenzen Job-Guide 7.5): Über 60 Kombinationen aus
   GCD-Länge (2,10, 2,14, 2,17, 2,20 s), Erneuerungsfenster (2, 4, 6 GCDs) und Kampflänge (3, 5, 7, 10, 15 min) bringt
@@ -823,8 +824,9 @@ fällt. Das Erneuerungsfenster bleibt seine Einstellung (ab Werk 6 GCDs).
   ebenso weder genannt noch im Modell abgelegt) gegen das Erneuerungsfenster: im Mittel −0,004 %, in 7 Fällen bis +0,07
   %, in 3 bis −0,59 %. Er trägt nichts; es bleibt das Erneuerungsfenster, das auch Higanbana selbst liest.
 - *Lage ohne Higanbana:* Unter mehreren Zielen sperrt `HiganbanaTargets` Higanbana, und auf einem neuen Ziel liegt es
-  erst nach dem ersten Higanbana. Wörtlich gelesen geht Meikyo dann nie: Beide Ladungen (55 s) stehen voll, und die
-  Abklingzeit läuft ins Leere; im Rudel fehlen die Meikyo-Folgen mit Flächen-Sen. *Offen, mit Preis* (TODO,
+  erst nach dem ersten Higanbana. Meikyo geht dann nur, solange dir Fugetsu oder Fuka fehlt, also zu Beginn eines
+  Rudels; danach halten Gekko und Kasha beide, und Meikyo wartet: Beide Ladungen (55 s) stehen voll, die Abklingzeit
+  läuft ins Leere, und im Rudel fehlen die weiteren Meikyo-Folgen mit Flächen-Sen. *Offen, mit Preis* (TODO,
   „Samurai: Meikyo Shisui ohne Higanbana auf dem Ziel“): Konstruktion: Meikyo verlangt Higanbana auf dem Ziel nur, wo
   Higanbana gehen darf; sonst geht er, sobald seine Ladungen bis zum nächsten Auslöser voll stünden, wie jede Aktion mit
   Ladungen (`HoldCapsCharges`, Konzept 03, „Eine Abklingzeit wartet auf einen Buff nur, wo das keinen Einsatz kostet“,
@@ -916,6 +918,39 @@ verfallen so rund 33 Punkte, bei 7 Potenz je Punkt (Apex Arrow 140 bei 20 bis 70
 treffen Apex Arrow (700) und Blast Arrow (700) unter Raging Strikes (+15 %), Radiant Finale (bis +6 %) und Battle Voice
 (+20 % direkter Treffer [Schätzung: rund +5 % Schaden]) – rund 28 % auf 1400, rund 390 Potenz. Halten gewinnt rund 160
 Potenz je Burst [Schätzung: die Ticks und der Wert des direkten Treffers sind nicht aus Wirktexten].
+
+**Empyreal Arrow auf Abklingzeit.** Empyreal Arrow geht, sobald er bereit ist und ein Lied läuft; er wartet nicht auf
+Raging Strikes.
+- *Anforderung:* The Balance, Bard Skills Overview (wörtlich gelesen am 19.12.2026): „Try to keep Empyreal Arrow on a
+  tight cooldown as much as possible without delaying GCDs.“ Im Kampf: Jeder Einsatz trifft (260 Potenz) und gibt einen
+  Repertoire-Effekt des laufenden Liedes; ein Einsatz, der wartet, schiebt jeden späteren um dieselbe Zeit.
+- *Sachstand vorher* (Upstream a1013370d, Bedingung in c79f584a5 verschärft): Empyreal Arrow ging nur, solange Raging
+  Strikes abkühlte und nicht binnen 15 s wieder bereit war. Er wartete also, solange Raging Strikes bereit stand, und in
+  den letzten 15 s vor dessen Rückkehr – bei 15 s Abklingzeit fast einen ganzen Einsatz je Zwei-Minuten-Zyklus, sobald
+  der Zeitplan um einen GCD verrutscht war. Im Opener wartete er, bis beide DoTs, Battle Voice und Radiant Finale lagen
+  und Raging Strikes fiel. Mit „Burst automatically“ aus drückt RSR Raging Strikes nie (`IsBurst` in der Bedingung);
+  dann stand Raging Strikes dauerhaft bereit, und Empyreal Arrow ging im ganzen Kampf kein einziges Mal – schon vor
+  c79f584a5, das nur die 15 s hinzufügte.
+- *Optionen:* (0) Upstreams Halt. (a) Auf Abklingzeit, ohne Bedingung an Raging Strikes. (b) Halten nur, wo es keinen
+  Einsatz kostet (`HoldCostsUse`, Konzept 03, „Eine Abklingzeit wartet auf einen Buff nur, wo das keinen Einsatz
+  kostet“).
+- *Abwägung im Kampf:* (0) gewinnt für einen gehaltenen Einsatz höchstens den Aufschlag der Buffs auf 260 Potenz (Raging
+  Strikes +15 %, dazu Radiant Finale und Battle Voice) und verliert dafür bis zu einem fast ganzen Einsatz
+  samt Repertoire-Effekt; mit dem Burst aus verliert er jeden. (b) hält bei 15 s Abklingzeit nur in den letzten Sekunden vor
+  dem Tod des Ziels ohne Verlust und vor dem ersten Schaden eines Bosses, wo die Restzeit unbekannt ist, immer – also
+  genau im Opener, gegen The Balance. (a) verliert nur den Aufschlag auf einen Einsatz, der kurz vor Raging Strikes
+  fällt; jeder Einsatz bleibt.
+- *Entscheidung:* (a). `BRD_Reborn.AttackAbility` drückt Empyreal Arrow, wenn ein Lied läuft; die übrigen Halteregeln
+  davor bleiben (Battle Voice bereit bei abkühlendem Radiant Finale gibt den Platz der Grundrotation). Die Bedingung an
+  das Lied bleibt, weil Empyreal Arrow nur während eines Liedes Repertoire gibt (Wirktext, Spielblätter über xivapi,
+  19.12.2026); kein Lied läuft im Kampf nur vor dem ersten, denn die Lieder hängen an keiner Burst-Bedingung
+  (`TrySongTrackAction`) und decken mit 43, 43 und 34 s die 120 s (A382).
+- *Falsifikation.* Kein Defekt? Mit dem Burst aus ging Empyreal Arrow nie, und The Balance verlangt die Abklingzeit.
+  Option falsch? Brächte der Aufschlag unter den Buffs mehr als ein Einsatz, wäre Halten richtig; er bringt höchstens
+  rund ein Viertel von 260 Potenz [Schätzung: Radiant Finale und Battle Voice als rund +10 %], ein Einsatz 260 Potenz
+  und einen Repertoire-Effekt. Ausgeliefert, und nichts ändert sich? Möglich, wenn eine Regel davor den Platz nimmt; in
+  der Spur nicht messbar, im ACT-Mitschnitt an den Abständen der Zeilen 21 von Empyreal Arrow (15 s plus Webeversatz,
+  auch mit dem Burst aus).
 
 ### MCH
 
@@ -1242,15 +1277,19 @@ Spiel ist er nicht; fasst eine Änderung die Zeile an, braucht er seinen Loop (`
 **Die Regel folgt seinen Vorgaben vom 26.09.2026** – Verbote, Umkreis, Living Dead, Überheilung, Verfall (A151) – und
 steht in `SMN_Reborn.LuxSolarisDecision`, gefragt von allen drei Wegen.
 
-**Was Lux Solaris ist.** Eine reaktive Flächenheilung um den Beschwörer (Wirktext 36997:
-„Restores own HP and the HP of all nearby party members", Heilpotenz 500), wirkbar nur unter Refulgent Lux, das Summon
-Solar Bahamut für 30 s gewährt (36992). **Hinweis des Auftraggebers:** Sie ist eine Point-Blank-Fläche vom Wirkenden
-aus, wie Holy beim Weißmagier (Holy trifft „all nearby enemies"). Ihr Ziel ist der Wirkende; wen sie erreicht, zählt die
-Zielwahl der Flächenheilungen um den Wirkenden (`GetCanAffects`, Punkt 2). Ausgelöst wird sie nicht über die Einstellung
-„Area heal around you", sondern über diese Regel; den Zweig für freundliche Flächen mit Reichweite 0 durchläuft sie
-nicht (Konzept 07, „Flächenheilungen um den Wirkenden messen den Bedarf an den Getroffenen“). Kein Schild, keine
-Minderung: Was sie vor einem Treffer tut, zählt nach dem Treffer nicht mehr. Sie kostet kein MP und keinen GCD, nur
-einen Einschiebeplatz, und sie ist eine Beigabe — ungenutzt verfällt sie mit Refulgent Lux.
+**Was Lux Solaris ist.** Eine reaktive Flächenheilung um den Beschwörer (Wirktext 36997: „Restores own HP and the HP of
+all nearby party members", Heilpotenz 500), wirkbar nur unter Refulgent Lux, das Summon Solar Bahamut für 30 s gewährt
+(36992). **Hinweis des Auftraggebers:** Sie ist eine Point-Blank-Fläche vom Wirkenden aus, wie Holy beim Weißmagier
+(Holy trifft „all nearby enemies"). Ihr Ziel ist der Wirkende; wen sie erreicht, zählt die Regel selbst
+(`LuxSolarisDecision`, Punkt 2): jedes lebende Mitglied, auf das Heilung wirkt, mit einem Abstand von Trefferfläche zu
+Trefferfläche bis zum Wirkradius des Blatts (`DistanceToPlayer`, `EffectRange`). Gedrückt wird sie auf den Wirkenden
+(`TargetType.Self`); dieser Weg fragt die Zielwahl der Flächenheilungen um den Wirkenden (`GetCanAffects`) nicht, weil
+sie ihre eigene Heilschwelle erneut anlegen und die kleine Heilung vor dem Ablauf verweigern würde. Ausgelöst wird sie
+nicht über die Einstellung „Area heal around you", sondern über diese Regel; den Zweig für freundliche Flächen mit
+Reichweite 0 durchläuft sie nicht (Konzept 07, „Flächenheilungen um den Wirkenden messen den Bedarf an den
+Getroffenen“). Kein Schild, keine Minderung: Was sie vor einem Treffer tut, zählt nach dem Treffer nicht mehr. Sie
+kostet kein MP und keinen GCD, nur einen Einschiebeplatz, und sie ist eine Beigabe — ungenutzt verfällt sie mit
+Refulgent Lux.
 
 **Die Regel, in der Reihenfolge der Prüfung:**
 
@@ -1330,8 +1369,8 @@ aus Punkt 1 und die AoE-Anzahl aus Punkt 2.
   Punkt 3 oder 5, und er zählt dabei als Verletzter (Punkt 2). In beiden Stellungen ist das gewollt (Punkt 1, seine
   Entscheidung): die aufgehobene Heilung für mehrere, einschließlich des Tanks.
 - **Der Rand des Radius bleibt großzügig gezählt** (A340). Die Zielwahl rechnet Trefferfläche zu Trefferfläche
-  (`GetCanAffects` über `TargetHelper.GetTargetsByRange`, Leser: die Flächenheilungen um den Wirkenden samt Lux Solaris
-  und der Zielwahl daraus) und zählt ein Mitglied bis etwa einen Yalm jenseits des Radius mit. Für gegnerische Flächen
+  (`GetCanAffects` über `TargetHelper.GetTargetsByRange`, Leser: die Flächenheilungen um den Wirkenden und die Zielwahl
+  daraus; Lux Solaris misst in ihrer eigenen Schleife ebenso von Trefferfläche zu Trefferfläche, `DistanceToPlayer`) und zählt ein Mitglied bis etwa einen Yalm jenseits des Radius mit. Für gegnerische Flächen
   auf Spielern entscheidet der Mittelpunkt des Modells (Akhmorning, „Raiding fundamentals"); ob dasselbe für eine eigene
   Heilung auf Mitglieder gilt oder ob deren Trefferfläche zählt, belegt keine Quelle (gesucht 24.10.2026). Ohne Beleg
   ändert RSR die Zählung nicht – sie könnte sonst einen Erreichten auslassen. Selbst nachmessen lässt es sich nicht
@@ -1404,8 +1443,8 @@ während der Demi-Takt 60 s beträgt. Gäbe RSR den Aetherflow allein nach dem S
   ist eine Annahme über sie, kein tragender Grund. Gebaut, weil es aus Spieldaten folgt. Preis: die einmalige
   Verschiebung von Energy Drain und höchstens ein GCD Warten, wo das Fenster ausbleibt (*Das Warten endet*).
 - *Nicht gewartet* wird, wenn der Burst automatisch aus ist, die nächste große Beschwörung nicht die des Bursts ist (ein
-  anderer Beschwörer hält sie, Konzept 12, „Mehrere Beschwörer: das Zündfenster“) oder eine der beiden später zurückkommt als Energy Drain. Stirbt das Ziel,
-  gehen die Ladungen ohne Warten.
+  anderer Beschwörer hält sie, Konzept 12, „Mehrere Beschwörer: das Zündfenster“) oder eine der beiden später zurückkommt als Energy Drain. Stirbt ein Boss als Ziel,
+  gehen die Ladungen ohne Warten; ein sterbender anderer Gegner löst nichts aus, die Ladungen bleiben für den nächsten.
 - *Optionen* (A375): die Nullvariante – der Überlaufschutz allein, die Necrotize fallen vor dem Fenster; immer auf das
   Fenster warten – verschiebt Energy Drain unbegrenzt, etwa über eine Pause; das bedingte Warten, gewählt. Der
   Überlaufschutz rechnet dabei eine Einwebung je Ladung statt einer festen Zwei.
@@ -3561,15 +3600,16 @@ situation" ordnet die bereiten Hörner nach Lage.
     Build noch nicht als Zeile (A971). Ohne Messung bleibt jede Behebung eine Vermutung; der Schaden ist ein Begleiter,
     der 18 s fehlt, und mit ihm das Ziel der nächsten Deckung. *Bauart:* Die Ablöse misst ohnehin die Strecke ohne
     Begleiter; sie beginnt auch, wenn der Begleiter fällt (nicht nur beim Fortschicken), und zu Kampfbeginn ohne
-    Begleiter – ein ausbleibender erster Ruf kostet dasselbe –, dann mit „from the pull“ in der Zeile, damit die Auswertung
-    der Ablöse sie nicht mitzählt (Code-Review A980). Sie zählt je Frame, ob ein
-    Horn mit Begleiter bereit ist, ob die Rotation es als nächste Aktion gewählt hat, ob das Tor zum Drücken dabei zu ist
-    (Wirkzeit oder Animationssperre, `ActionUpdater.GateClosedByCastOrLock`) und wie oft ein Ruf zu wirken beginnt. Ist
-    die Strecke länger als ein GCD, steht das am Ende in ihrer Zeile – auch wenn kein Begleiter mehr kommt (Kampfende,
-    eigener Fall). *Auswertung:* „chosen 0 s" bei bereitem Horn heißt, die Wahl lehnt ab – die Gründe nennt die Zeile
-    „ready but unused"; gewählt, aber das Tor zu, heißt, das Drücken wartet; gewählt, Tor offen und kein Wirkbeginn
-    heißt, das Spiel oder der Server nimmt den Ruf nicht („the server rejected …", A971). Kosten je Frame: ein Vergleich
-    und drei Abfragen, nur ohne Begleiter im Kampf.
+    Begleiter – ein ausbleibender erster Ruf kostet dasselbe –, dann mit „from the pull“ in der Zeile, damit die
+    Auswertung der Ablöse sie nicht mitzählt (Code-Review A980). Sie zählt je Frame, ob ein Horn mit Begleiter bereit
+    ist, ob die Rotation es als nächste Aktion gewählt hat, ob das Tor zum Drücken dabei zu ist (vom laufenden Zauber
+    bleibt mehr als der Vorlauf, oder die Animationssperre läuft; `ActionUpdater.GateClosedByCastOrLock` mit den
+    Bedingungen von `CanDoAction`) und wie oft ein Ruf zu wirken beginnt. Ist die Strecke länger als ein GCD, steht das
+    am Ende in ihrer Zeile – auch wenn kein Begleiter mehr kommt (Kampfende, eigener Fall). *Auswertung:* „chosen 0 s"
+    bei bereitem Horn heißt, die Wahl lehnt ab – die Gründe nennt die Zeile „ready but unused"; gewählt, aber das Tor
+    zu, heißt, das Drücken wartet; gewählt, Tor offen und kein Wirkbeginn heißt, das Spiel oder der Server nimmt den Ruf
+    nicht („the server rejected …", A971). Kosten je Frame: ein Vergleich und drei Abfragen, nur ohne Begleiter im
+    Kampf.
   - *Vorrang des Rufs (A800):* Ist kein Begleiter draußen, geht der Ruf des nächsten Horns vor jede andere Fähigkeit;
     davor bleibt nur Schutz in der Gefahr (Scaleskin, B2). *Gemessen (sein Lauf vom 14.11.2026, Brett 2):* Nach dem
     Abtreten kam der Nachfolger 0,9 s später, wo keine andere Fähigkeit dazwischenkam, und 3,1 bis 3,4 s später, wo RSR

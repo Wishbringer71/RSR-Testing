@@ -89,8 +89,8 @@ public static partial class ObjectHelper
 			// walks the whole recorded history (A325). Within a frame the history does not change, except where a
 			// new sample is recorded, and that clears the cache (ForgetTimeToKill). Both readings come out of the
 			// same walk, so both are kept.
-			var now = Environment.TickCount64;
-			if (_ttkCache.TryGetValue(id, out var cached) && now - cached.Tick < DataCenter.FrameCacheMs)
+			var now = DataCenter.Frame;
+			if (_ttkCache.TryGetValue(id, out var cached) && now == cached.Tick)
 			{
 				return wholeTime ? cached.Whole : cached.Remaining;
 			}
@@ -157,7 +157,7 @@ public static partial class ObjectHelper
 	// to the action manager. One value per frame is as current as the question can be - read from the
 	// shared figure instead of a copy of it (A340), in upstream's frame cache (A354).
 	private static readonly FrameCached<float> _healLead =
-		new(static () => DataCenter.DefaultGCDRemain + DataCenter.DefaultGCDTotal, DataCenter.FrameCacheMs);
+		new(static () => DataCenter.DefaultGCDRemain + DataCenter.DefaultGCDTotal);
 
 	private static readonly TimeSpan TtkForecastLifetime = TimeSpan.FromSeconds(DataCenter.HP_RECORD_TIME);
 

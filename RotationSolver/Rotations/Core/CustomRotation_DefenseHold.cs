@@ -358,7 +358,7 @@ public partial class CustomRotation
 	}
 
 	private static readonly FrameCached<(bool Danger, string Why)> _areaDanger =
-		new(static () => (FindAreaDanger(out var why), why), DataCenter.FrameCacheMs);
+		new(static () => (FindAreaDanger(out var why), why));
 
 	private static bool FindAreaDanger(out string why)
 	{

@@ -16,7 +16,8 @@ never -, loads, takes readings (some invalid, some not clean) and saves after ea
 a patch (new game version), a new measuring method, a file turned unreadable (the new one, its backup too, the old one
 as the new RSR left it - an older RSR writes no backup, and what it alone held is lost with its file, as before the
 revision), both files deleted by hand, a session of an older RSR that knows only the old file, a load that did not
-finish.
+finish, a new file held by another program while the store loads (read from its backup and not written over in that
+session; the old file goes on being written, as in the code).
 
 Checked after every load and every reading:
   READ     the table the readers see holds, per id, the highest valid reading ever stored - the old behaviour, so
@@ -39,6 +40,8 @@ SESSIONS = 14
 READINGS = 6
 IDS = (1, 2, 3)
 GARBAGE = 'garbage'
+# The new file held by another program while the store loads: unreadable then, readable again by the first save.
+HELD = 'held'
 
 # The defects the design is built against, each built in on purpose by the self-test.
 DEFECTS = {
@@ -50,6 +53,7 @@ DEFECTS = {
     'unknown_is_revision': 'an unreadable version counts as a revision of its own and moves the running layers',
     'quarantine_read': 'an invalid value is read like a valid one',
     'old_file_dropped': 'the old file is no longer written once the new one exists',
+    'held_read_empty': 'a file held at load reads as an empty store that is written over',
 }
 
 
@@ -226,11 +230,24 @@ class Store:
     def load(self, disk, running, finishes=True):
         self.running = running
         self.entries, self.table = {}, {}
+        self.writable = True
+        self.in_old = set()
         if not finishes:
             self.loaded = False
             return
         old = read(disk, 'old', self.defects) or {}
-        self.entries = read(disk, 'rev', self.defects) or {}
+        if isinstance(disk.get('rev'), tuple):
+            # Held: left as it is. The readers get its backup, and the new file is not written this session.
+            content = disk['rev'][1]
+            if 'held_read_empty' in self.defects:
+                self.entries = {}
+            else:
+                backup = disk.get('rev.bak')
+                self.entries = copy.deepcopy(backup) if isinstance(backup, dict) else {}
+                self.writable = False
+            disk['rev'] = content
+        else:
+            self.entries = read(disk, 'rev', self.defects) or {}
         for key, value in old.items():
             entry = self.entries.setdefault(key, Entry())
             if not valid(value):
@@ -277,6 +294,12 @@ class Store:
     def save(self, disk, write_fails=False):
         if not self.loaded:
             return False
+        if not self.writable:
+            # The new file is left as it is; the old one is written as by an older RSR.
+            if write_fails:
+                return False
+            self.write_old(disk)
+            return 'old'
         revision = self.unknown_as_revision(self.running)
         snapshot = copy.deepcopy(self.entries)
         for entry in snapshot.values():
@@ -296,9 +319,13 @@ class Store:
         disk['rev.bak'] = copy.deepcopy(merged)
         if 'old_file_dropped' in self.defects and disk.get('rev') is not None:
             return True
+        self.write_old(disk)
+        return True
+
+    def write_old(self, disk):
         old = disk.get('old')
         if old == GARBAGE:
-            return True
+            return
         old = dict(old or {})
         old = {key: value for key, value in old.items() if valid(value)}
         for key, value in self.table.items():
@@ -306,7 +333,6 @@ class Store:
                 old[key] = max(value, old.get(key, value))
         disk['old'] = old
         disk['old.bak'] = dict(old)
-        return True
 
 
 class Truth:
@@ -373,6 +399,8 @@ def run(seed, defects):
                 truth.counts_lost = True
         elif between < 0.28 and isinstance(disk.get('old'), dict) and disk.get('old') == disk.get('old.bak'):
             disk['old'] = GARBAGE
+        elif between < 0.29 and isinstance(disk.get('rev'), dict):
+            disk['rev'] = (HELD, disk['rev'])
         elif between < 0.31:
             disk['rev'] = None
             disk['old'] = None
@@ -418,7 +446,20 @@ def run(seed, defects):
 
 
 def commit(store, disk, truth, session, write_fails):
-    if not store.save(disk, write_fails):
+    saved = store.save(disk, write_fails)
+    if saved == 'old':
+        # In the old file only, as from an older RSR: a value above everything known comes in once at the next load. The
+        # readings stay pending - the new file never holds them, and the running layer in memory still counts them.
+        for item in session:
+            if id(item) in store.in_old:
+                continue
+            store.in_old.add(id(item))
+            key, value, _ = item
+            if value > (truth.highest(key) if truth.highest(key) is not None else -1.0):
+                truth.brought_in[key] += 1
+            truth.values.setdefault(key, []).append(value)
+        return session
+    if not saved:
         return session
     for key, value, running in session:
         truth.values.setdefault(key, []).append(value)

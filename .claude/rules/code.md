@@ -57,7 +57,7 @@ Gelten in jeder Stufe. Eine Aussage, die eine davon verletzt, ist unbelegt.
   ab, wird sie ihr Parameter (Besucher, Prädikat), keine zweite Fassung. Grund: Eine Korrektur gilt sonst nur für eine
   Kopie.
 - Ein Ergebnis behalte ich, solange sich nicht ändert, wovon es abhängt, und genau das ist sein Schlüssel: der Frame
-  für den Zustand der Figuren (`DataCenter.FrameCacheMs`), die Fassung eines Ereignisses (Feld, Kampf, Plan) für alles,
+  für den Zustand der Figuren (`DataCenter.Frame`, `FrameCached` ohne Zeitspanne), die Fassung eines Ereignisses (Feld, Kampf, Plan) für alles,
   was nur daran hängt. Eine längere Zeitspanne nur als bewusste Drosselung einer teuren Spielabfrage, mit ihrem Preis
   im Kommentar (die Sichtlinie gilt 33 ms, `ObjectHelper.LosTtlMs`). Grund: Eine Zeitspanne liefert eine Antwort aus
   einem anderen Zustand.

@@ -1142,8 +1142,8 @@ internal static partial class GazeWatch
 	// Every gaze on the player with its eye and the seconds left, once per frame.
 	private static List<Gazer> Gazers()
 	{
-		var now = Environment.TickCount64;
-		if (_gazersTick != long.MinValue && now - _gazersTick < DataCenter.FrameCacheMs)
+		var now = DataCenter.Frame;
+		if (_gazersTick != long.MinValue && now == _gazersTick)
 		{
 			return _gazers;
 		}

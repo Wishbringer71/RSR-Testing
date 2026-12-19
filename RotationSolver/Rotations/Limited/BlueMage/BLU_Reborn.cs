@@ -1145,7 +1145,7 @@ public sealed class BLU_Reborn : BlueMageRotation
 	/// worth more than Waning costs, and - under <see cref="MoonFluteOnlyWhenSafe"/> - safe (concept 01, "Mondflöte", A507).
 	/// Decided once per frame; the trace gets a line when it begins to come and when the reason it is held changes.
 	/// </summary>
-	private bool MoonFluteComing => (_moonFluteComing ??= new(DecideMoonFlute, DataCenter.FrameCacheMs)).Value;
+	private bool MoonFluteComing => (_moonFluteComing ??= new(DecideMoonFlute)).Value;
 
 	private bool DecideMoonFlute()
 	{

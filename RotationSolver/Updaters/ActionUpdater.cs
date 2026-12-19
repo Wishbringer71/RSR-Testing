@@ -351,12 +351,8 @@ internal static partial class ActionUpdater
 			return false;
 		}
 
-		if (player.IsCasting && (player.TotalCastTime - player.CurrentCastTime) > DataCenter.CalculatedActionAhead)
-		{
-			return false;
-		}
-
-		if (DataCenter.AnimationLock > 0f)
+		// One condition for the press and for its measurement (A744): a change to it reaches both.
+		if (GateClosedByCastOrLock())
 		{
 			return false;
 		}

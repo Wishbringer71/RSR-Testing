@@ -99,6 +99,8 @@ SERIES_MEASURES = (
         r'CrucibleRankStore\.Load,\s*_fight,\s*_teamRank,\s*percent,\s*true,\s*true\)')),
     (BOARD, 'the net loss at the end of a fight clean', re.compile(
         r'CrucibleRankStore\.Net,\s*_fight,\s*_teamRank,\s*netPercent,\s*true,\s*true\)')),
+    (BOARD, 'the deepest dip at the end of a fight clean', re.compile(
+        r'CrucibleRankStore\.Net,\s*dipKey,\s*_teamRank,\s*dipPercent,\s*false,\s*true\)')),
     (BOARD, 'a use unclean', re.compile(
         r'CrucibleRankStore\.FamiliarLoss,\s*key,\s*_teamRank,\s*value,[^;]*,\s*false\);')),
     (BOARD, 'the run before closed when the next reports its first loss', re.compile(
@@ -222,6 +224,8 @@ def self_test():
             }
             byRank = LearnByRank(OtherConfiguration.CrucibleFightNetByRank, OtherConfiguration.CrucibleRankStore.Net, _fight,
                 _teamRank, netPercent, true, true);
+            byRank |= LearnByRank(OtherConfiguration.CrucibleFightNetByRank, OtherConfiguration.CrucibleRankStore.Net, dipKey,
+                _teamRank, dipPercent, false, true);
             byRank = LearnByRank(OtherConfiguration.CrucibleFightLoadsByRank, OtherConfiguration.CrucibleRankStore.Load, _fight,
                 _teamRank, percent, true, true);
             byRank = LearnByRank(OtherConfiguration.CrucibleFamiliarLossByRank, OtherConfiguration.CrucibleRankStore.FamiliarLoss, key,
@@ -283,6 +287,8 @@ def self_test():
         (BOARD, '_teamRank, percent, true, true);', '_teamRank, percent, true, false);', 'the load at the end of a fight clean'),
         (BOARD, '_teamRank, netPercent, true, true);', '_teamRank, netPercent, true, false);',
          'the net loss at the end of a fight clean'),
+        (BOARD, '_teamRank, dipPercent, false, true);', '_teamRank, dipPercent, false, false);',
+         'the deepest dip at the end of a fight clean'),
         (BOARD, '_useRunCounted.Add(battle), false);', '_useRunCounted.Add(battle), true);', 'a use unclean'),
         (BOARD, '                CloseRunLosses();\n', '', 'the run before closed when the next reports its first loss'),
         (BOARD, '(int)Math.Min(int.MaxValue, heaviest), false, true);', '(int)Math.Min(int.MaxValue, heaviest), false, false);',

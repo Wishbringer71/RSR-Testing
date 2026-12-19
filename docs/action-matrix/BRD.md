@@ -1,6 +1,6 @@
 # BRD — Abhängigkeitsmatrix
 
-Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-16; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
+Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-19; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
 
 - Basisrotation: `BardRotation`
 - Rotation: `RotationSolver/Rotations/Ranged/Bard/BRD_Reborn.cs`
@@ -107,7 +107,6 @@ direkt: 39 · ungenutzt: 2
 | Caustic Bite | Regel sperrt vorher | Stormbite |
 | Empyreal Arrow | Regel sperrt vorher | Battle Voice |
 | Empyreal Arrow | Regel sperrt vorher | Radiant Finale |
-| Empyreal Arrow | Regel prüft | Raging Strikes |
 | Heartbreak Shot | Regel sperrt vorher | Battle Voice |
 | Heartbreak Shot | Regel prüft | Bloodletter |
 | Heartbreak Shot | Regel sperrt vorher | Empyreal Arrow |

@@ -81,9 +81,10 @@ public partial class CustomRotation
 		//    that fight instead of waiting for somebody to look at a number.
 		//
 		// 2. Is the reserve A9 protects actually at risk? What A9 guards against is not spending the
-		//    second charge as such but its consequence: when real danger came there was none left. That is a question about availability, and it can be computed - spending now is
-		//    safe when a charge remains afterwards, or when the next one returns before the predicted
-		//    event. Where neither holds, the reserve is real and the hold stands.
+		//    second charge as such but its consequence: when real danger came there was none left. That is a
+		//    question about availability, and it can be computed - spending now is safe when a charge remains
+		//    afterwards, or when the next one returns before the predicted event. Where neither holds, the
+		//    reserve is real and the hold stands.
 		//
 		// The A9 case itself is untouched: there was no prediction at all there, so this branch is
 		// never reached for it.
@@ -336,8 +337,8 @@ public partial class CustomRotation
 			return true;
 		}
 
-		// Within the distance, the bound included: set to 0, a leap onto a target he already touches is only damage (his
-		// rule; it never went before, as no distance is below 0, A528).
+		// Within the distance, the bound included: set to 0, a leap onto a target the player already touches is only
+		// damage (concept 03, "Abstand für Sprungangriffe"; it never went before, as no distance is below 0, A528).
 		var distance = target?.DistanceToPlayer() ?? float.MaxValue;
 		return distance <= Service.Config.DistanceForMoving2 && distance <= rotationLimit;
 	}

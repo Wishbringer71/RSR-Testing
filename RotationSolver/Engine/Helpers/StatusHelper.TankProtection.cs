@@ -128,8 +128,8 @@ public static partial class StatusHelper
 	/// The lead time above buys the heal enough runway to land, and it pays for that with the one
 	/// thing the hold exists to protect: it can cancel a death that would still have arrived inside
 	/// the window. That price is only acceptable where the death was not coming anyway, and the
-	/// user's requirement is exactly that - the lead time must never heal the bearer out of a death
-	/// he was going to reach.
+	/// requirement is exactly that - the lead time must never heal the bearer out of a death
+	/// they were going to reach.
 	///
 	/// So the lead time is suspended while the bearer stands at or below
 	/// <c>HealthForDyingTanks</c>: that is the tree's own expression of "this tank is about to fall"

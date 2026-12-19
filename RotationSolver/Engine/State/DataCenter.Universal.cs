@@ -407,8 +407,13 @@ internal static partial class DataCenter
 
 	private static float _lastGcdTotal;
 
-	/// <summary>How long a party-wide reading counts as the same frame's, in milliseconds.</summary>
-	internal static long FrameCacheMs => PartyHpStatsTtlMs;
+	/// <summary>
+	/// The frame: one more on every run of <c>MajorUpdater.OnUpdate</c>, also one the minimum update interval skips.
+	/// A reading of the figures is kept while it stays the same (concept 24).
+	/// </summary>
+	internal static long Frame { get; private set; }
+
+	internal static void NextFrame() => Frame++;
 
 	/// <summary>
 	/// The smallest party composition in the game: one tank, one healer, one melee, one ranged
@@ -441,8 +446,8 @@ internal static partial class DataCenter
 	internal static void ComputeForecastAreaStats(bool instant, out float avgHp, out float stdDevHp, out float lowestAvgHp, out float lowestStdDevHp)
 	{
 		var kind = instant ? 1 : 0;
-		var now = Environment.TickCount64;
-		if (_forecastStatsCacheTick[kind] != long.MinValue && now - _forecastStatsCacheTick[kind] < PartyHpStatsTtlMs)
+		var now = Frame;
+		if (_forecastStatsCacheTick[kind] != long.MinValue && now == _forecastStatsCacheTick[kind])
 		{
 			avgHp = _forecastAvgCache[kind];
 			stdDevHp = _forecastStdDevCache[kind];
