@@ -22,11 +22,20 @@ What this release changes in the fight. For the whole distance from upstream, se
 - **`Enemies in Holy's radius before holding` counts in Holy's radius**, as its text says, not in the whole
   25-yalm range: a boss with adds standing apart no longer makes Holy wait for a barrier.
 
+- **The early Dia waits behind the filler heal.** With `Use DOT while moving even if it does not need refresh` on,
+  Dia was put on again before it was due even while a member stood below the line of `Use GCD heals when there's
+  nothing else to do`; it now steps back for that heal, as the early damage over time of every other healer already
+  did.
+
 ## Tanks and melee
 
 - **Low Blow and Leg Sweep stop the casts your interrupt cannot take.** An interruptible cast under 2 seconds, a cone,
   a ring or a small area, or any cast with `Interrupt enemy casts` off, was stopped by healers and casters but not by a
   ready Low Blow or Leg Sweep. Low Blow now also covers casts while Interject is not yet learned.
+
+- **An enemy of your own FATE attacking a party member is provoked again.** With `Provoke any enemy not on the Don't
+  provoke list` off, RSR provoked no enemy of the FATE you take part in at all, not even one on your healer; it now
+  treats them like any other enemy: one on a party member is taken, one on another player is left to them.
 
 ## Deep dungeons
 
@@ -36,3 +45,11 @@ What this release changes in the fight. For the whole distance from upstream, se
 - **A sleep you cast by hand is not repeated.** After your own sleep cast ends, RSR waits one GCD for its status
   before choosing that enemy again; before, a press the game carried out without RSR left that gap open and the next
   GCD could cast a second sleep on the same enemy.
+
+## All jobs
+
+- **Quelling Wave reaches enemies with spikes, and `Do not attack enemies whose spikes damage their attackers` off
+  attacks them.** Two checks kept these enemies out of every target list: the target check let an action reach only
+  enemies in the hostile list, and the built-in list of invulnerable statuses held Blaze Spikes, Paralyzing Spikes and
+  Needles Out. An action that removes every spike of an enemy now reaches it, also when used for its damage, and a
+  spike status from the built-in list no longer counts as invulnerability; one you add yourself still does.

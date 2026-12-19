@@ -62,6 +62,15 @@ public partial class CustomRotation
 	}
 
 	/// <summary>
+	/// Whether the filler heal ("Use GCD heals when there's nothing else to do") would heal now: the party's forecast
+	/// minimum lies under its line. A damage over time put on again before it is due yields to it - safety before
+	/// damage (concept 03, "Ein DoT vor seiner Zeit"); read by <see cref="DotWorthWhileCastBlocked"/> and the white mage's
+	/// early Dia.
+	/// </summary>
+	internal static bool FillerHealDue
+		=> Service.Config.HealWhenNothingTodo && DataCenter.ForecastMinHp(false) < Service.Config.HealWhenNothingTodoBelow;
+
+	/// <summary>
 	/// Whether a damage over time on <paramref name="target"/> is worth putting on again before it is due, because no spell
 	/// with a cast time can start (<see cref="CastStartBlocked"/>) and the GCD would otherwise stay empty. With R seconds left
 	/// of its duration D it pushes the next refresh back by D - R and so saves that share of a later filler; its MP net of
@@ -80,7 +89,7 @@ public partial class CustomRotation
 			return false;
 		}
 
-		if (Service.Config.HealWhenNothingTodo && DataCenter.ForecastMinHp(false) < Service.Config.HealWhenNothingTodoBelow)
+		if (FillerHealDue)
 		{
 			return false;
 		}

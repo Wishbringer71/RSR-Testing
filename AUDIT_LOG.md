@@ -38094,6 +38094,77 @@ Arbeitsschritt verwiesen („am Code prüft es Schritt 3“) statt den Sachstand
   dort unbemerkt. Der erste Lauf der Prüfungen schlug an D3 an (Zitat aus der Blue Academy ohne Eintrag), der erste
   Build an einem fehlenden `using`; beide vor dem Commit behoben.
 
+### A1198 · Schritt 3: Code gegen Konzept 03 Teil a, 13 Funde geprüft (19.12.2026)
+
+Schritt 3 seines Auftrags vom 16.12.2026, am Stand 4751d0f9a: Konzept 03 von Anfang bis „Gegner, die keine Fläche
+treffen darf“ und die dort berührten Abschnitte gegen den Code; jeden der 13 Funde (03a1 bis 03a13) habe ich selbst am
+Code geprüft und eingeordnet (K: das Konzept beschrieb den Code falsch, C: der Code wich vom Konzept oder vom Text der
+Einstellung ab). Konzept vor Code, je Fund in getrennten Aufrufen.
+- *Umfang:* 13 Funde, 13 bearbeitet: K 03a1, 03a2, 03a4, 03a7 bis 03a10, 03a12, 03a13; C 03a3, 03a6, 03a11; 03a5 Konzept
+  und Codehygiene. Der übrige Teil von Konzept 03 folgt als eigene Gruppe.
+- *K, 03a1 und 03a2 Dispatcher:* Aus `GCD()` kommt nach dem befohlenen GCD nichts, ein Befehl des Spielers
+  (`CommandNextAction`) geht dem Warten vor; jeder Ninja hält seine Fähigkeiten, solange Mudra auf ihm liegt, auch in
+  einer fremden Rotation. Die Duty-Rotation fragt der Dispatcher nur in ihren Slots und nur mit `UseDutyActions` oder in
+  einem Quest-Kampf; zwei Eingänge (`CommandStatus`, dann `AutoStatus`) haben nur die Heilslots, Abwehr, Bewegung,
+  Rückzug und die übrigen einen über `MergedStatus`; ein befohlener Slot endet nach seiner ersten Aktion
+  (`ShouldEndSpecial`, `ResetSpecial`).
+- *C, 03a3 frühe Dia:* „Ein DoT vor seiner Zeit“ lässt jeden frühen DoT hinter die Füllheilung zurücktreten;
+  `WHM_Reborn` setzte Dia mit „Use DOT while moving even if it does not need refresh“ auch, während ein Mitglied unter
+  der Linie von „Use GCD heals when there's nothing else to do“ stand. Gebaut: `CustomRotation.FillerHealDue` trägt die
+  Bedingung einmal; `DotWorthWhileCastBlocked` und die frühe Dia lesen sie. Im Kampf: Im Laufen geht die Heilung des
+  Mitglieds vor der Dia, die erst später fällig wäre; der Preis ist der DoT-Schaden dieses GCD.
+- *K, 03a4 Churin:* ChurinDRK fragt `DisesteemPvE.CanUse` zuerst und liest danach das Ziel der Aktion; nur ChurinSMN
+  liest an drei Stellen `CurrentTarget` als Näherung.
+- *K und Hygiene, 03a5 Einstellungen je Job:* Upstream c79f584a5 (26.11.2026) ersetzte im Merge die Fork-Lösung B
+  (d41208d33, A646, je Job eine Abschrift der Voreinstellung) durch C (`new T()` je Job für Typen mit Konstruktor ohne
+  Parameter, `CanInstantiateWithParameterlessCtor`). Das Konzept nannte weiter B als Ergebnis. Alle drei
+  Voreinstellungen in `Configs` sind leer, C trennt die Jobs heute wie B; Ergebnis jetzt C mit Preis (eine
+  Voreinstellung mit Inhalt fehlte jedem Job). `Util.CopyOfDefault` hatte keinen Aufrufer mehr (Textsuche über Code,
+  Skripte, Konzepte; A982 hatte es als frei vermerkt) und ist entfernt, sein Eintrag in `fork_placement.json` ebenso.
+- *C, 03a6 Stacheln:* Zwei Sperren hielten Quelling Wave seit A571 von jedem Gegner mit Stacheln fern. (1)
+  `ActionTargetInfo.CanUseTo` ließ eine feindliche Aktion nur Gegner aus `AllHostileTargetIds` erreichen (Upstream; so
+  schon am Stand von A571, dd8e5da31); die Stachelliste steht nicht darin. (2) Upstreams eingebaute Liste unverwundbarer
+  Zustände führt Needles Out 5145, Paralyzing Spikes 5434 und Blaze Spikes 5465 (`StatusLists`, 64413ccef); der
+  Zielabgleich nahm solche Gegner vor der Stachelprüfung aus, und mit „Do not attack enemies whose spikes damage their
+  attackers“ aus griff RSR sie gegen den Text („Off: RSR attacks it and takes the damage it returns“) nicht an. Gebaut:
+  `ActionTargetInfo.RemovesSpikesOf` lässt einen Gegner der Stachelliste zu, wenn die Aktion jeden seiner Zustände
+  entfernt, die die Angriffsart des Spielers zurückwerfen; die Stachelliste der Zielwahl gilt auch für den Einsatz als
+  Schaden; `StatusHelper.IsListedInvincible` wertet einen Stachelzustand aus der eingebauten Liste nicht als
+  Unverwundbarkeit, einen vom Spieler eingetragenen schon. Verworfen: die Ids aus der Liste streichen (Fork-Zeile, der
+  nächste Eintrag Upstreams fehlte wieder); nur die Reihenfolge tauschen (ein wirklich unverwundbarer Gegner käme in die
+  Stachelliste). Die Ymir-Regel sperrt den Sahagin piece unabhängig davon (`EncounterImmunity`).
+- *K, 03a7 bis 03a10:* Magitek Field 2166 treffen die Muster („reflected“ mit „Magic“), RSR meidet ihn bei magischem
+  Angriff; der TODO-Eintrag „Stacheln: …“ sagte das Gegenteil. Die Spur der Stacheln schreibt je Gegner eine Zeile mit
+  dem ersten passenden Zustand, nicht je Zustand. `UntouchableHostiles` entsteht nur aus Gegnern bis 48 Yalm, in
+  Sichtlinie, nicht unverwundbar; ob eine Fläche einen Gegner hinter einer Wand trifft, ist unbelegt. Die Prüfung der
+  Schadensflächen in `BaseAction.CanUse` liest `LaysDamageArea` (ohne Zusatzwirkung eines Treffers), die Selbstbewertung
+  `LeavesDamageArea`; das Konzept nannte den Unterschied unbelegt.
+- *C, 03a11 FATE:* Mit „Provoke any enemy not on the Don't provoke list“ aus provozierte RSR keinen Gegner der eigenen
+  FATE (Upstream 49b076263, 02.05.2025, ohne Grund im Commit), auch keinen auf dem eigenen Heiler; das Konzept sagt „Das
+  gilt auch in der eigenen FATE“. Gebaut: die Ausnahme entfällt, die Sperre für Fremde (`IsOutsider`, A1055) deckt die
+  FATE. TODO „Provozieren in der eigenen FATE: ausgenommen oder für Fremde gesperrt“ entfernt.
+- *K, 03a12 und 03a13 Spuren:* „pull prepared: X before Y, no countdown“ steht einmal je Pull mit der ersten
+  Vorbereitung. „kill rule: X released“ nennt nur den Grund der Freigabe, frühestens einen GCD nach der Haltezeile;
+  Rücklage und Fenster stehen nur in der Haltezeile gemeinsam fallender Gegner.
+- *Prüfgrad:* Konzeptstellen statisch am Code gelesen; Build 0 Fehler (1 Warnung RS005, bestand vorher),
+  `run_ci_checks.py` 78 Schritte, 0 fehlgeschlagen. Laufzeitbeobachtung keine; kein Mitschnitt mit dem neuen Build.
+- *Vorhersage:* (1) 03a6, ACT, Crucible, Brett mit drake piece oder barbmole piece, Beastmaster: Trägt der Gegner Blaze
+  Spikes 5465 oder Needles Out 5145 (Zeile 26 ohne Zeile 30), wirkt der Spieler Quelling Wave 44900 auf ihn (Zeile 21
+  mit seiner Id als Ziel), und kurz danach endet der Zustand (Zeile 30); kein Wurf auf ihn, solange er steht, widerlegt
+  es, wenn Quelling Wave bereit war. (2) 03a3, ACT, Weißmagier mit „Use DOT while moving …“ an: Im Laufen fällt keine
+  Dia 16532 vor ihrer Fälligkeit, solange ein Mitglied unter der Linie der Füllheilung steht. (3) 03a11, ACT, eigene
+  FATE als Tank: Greift ein Gegner der FATE ein Gruppenmitglied ohne Tankrolle an, provoziert RSR ihn. Maschinenlesbar
+  nicht eingetragen: Jede verknüpft mehrere Zeilen des Mitschnitts, `evaluate_predictions.py` liest `DefenseTrace.log`
+  je Zeile.
+- *Eigene Fehler:* Zwei Python-Läufe an Konzept 03 scheiterten an Prüfungen (`assert`) und schrieben nichts. Ein dritter
+  suchte den Anfang von „Gegenthese 3 (ausgeliefert, …)“ ohne Grenze auf den Abschnitt, traf die erste von mehreren und
+  zog den Text dazwischen zu einem Absatz zusammen; vor jedem Commit bemerkt, den Bereich aus dem Ausgangsstand
+  wiederhergestellt, die Änderungen erneut auf den Abschnitt begrenzt eingearbeitet und den Unterschied wortweise gegen
+  den Ausgangsstand geprüft. A571 meldete das Bannen der Stacheln als gebaut, ohne den Weg durch `CanUseTo` und die
+  Unverwundbarkeitsliste zu prüfen; seine Gegenthese 3 nannte die Lage widerlegt. Die erste Fassung der Teildatei baute
+  `IsInvincibleStatus` um und machte so Upstreams Zahl 15024 zur Fork-Zeile; `check_fixed_values.py` schlug an, die
+  Bedingung steht jetzt in `IsListedInvincible`.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
@@ -38530,3 +38601,4 @@ geben den Stand vom 14.10.2026 wieder.
 | C279 | Konzept 03, „Bewegungsaktionen: Landepunkt, Bewegungstyp, Zielwahl“, und TODO „Fernangriff nach einem Sprung: Unmend, Sprung nach vorn ohne Nahkampf, Hell's Ingress“ (Stand 9fa50ceef): „Unmend ist ohne Grund nicht markiert“ | Widerrufen in A1195: Upstream 94f91a16e (31.05.2026) nahm den Typ im selben Commit heraus, der die Eröffnung mit Unmend vor dem Pull einführte; ohne den Typ fällt sie auch aus der Nahkampfreichweite. | Konzept 03, „Bewegungsaktionen: Landepunkt, Bewegungstyp, Zielwahl“ |
 | C280 | Konzept 10, „Umfang der Sperre“ und „Die Gegenrichtung: der Weißmagier hält Sanctus zurück“ (Stand 8215d962d): die Sperre gelte, „solange die Barriere im Gruppenpull auf dem Dunkelritter steht“, und „Ein Boss zählt nicht zu den Gegnern der Regel“ | Widerrufen in A1196: Gesperrt wird bei einer Barriere auf jedem Mitglied, Abtausch, Oblation auf sich und Dark Mind nur bei der eigenen; die Sanctus-Sperre zählt Gegner im Wirkradius, ein Boss zählt dort mit |
 | C281 | Konzepte 15, 18, 22, 23 (Stand 148cf8b5d): RSR halte Shake It Off nur bei Damnation, Vengeance oder Bloodwhetting zurück; ein voller HoT senke jede Heilschwelle um 10 Punkte; nur der Piktomant nehme Swiftcast ab Werk für Schaden; der Ersatz in der Masked Carnivale gelte nur für ein Beispiel, gelernt heiße freigeschaltet; die Spur schreibe „sleep renewed“ und jeden Druck eines Schlafs | Widerrufen in A1197: Shake It Off hält auch für den Plan eines Tankbusters und vor einem Raidwide; die Senkung beträgt 10, 5 oder 20 Punkte je Art; auch der Schwarzmagier; Ersatz für den ersten Zauber jedes Füllpunkts, gelernt heißt freigeschaltet und auf Stufe; die Spur schreibt „sleep chosen … renewed“, und einen Druck ohne RSR schreibt sie erst seit A1197 |
+| C282 | Konzept 03 (Stand 4751d0f9a) und A571: Heil-, Abwehr-, Bewegungs- und Rückzugsslots hätten zwei Eingänge; ChurinDRK lese vor `CanUse` das aktuelle Ziel; Ergebnis der Einstellungen je Job sei B; Quelling Wave erreiche Gegner mit Stacheln (Gegenthese 3 widerlegt); ob Magitek Field gemieden wird, beantworteten die Muster nicht; die Spur schreibe je Gegner und Zustand eine Zeile; der Unterschied von `LaysDamageArea` und `LeavesDamageArea` sei unbelegt | Widerrufen in A1198: zwei Eingänge nur die Heilslots; ChurinDRK liest nach `CanUse`; Ergebnis C wie Upstream; Quelling Wave erreichte sie nie (CanUseTo, Unverwundbarkeitsliste), seit A1198 gebaut; Magitek Field wird gemieden; je Gegner eine Zeile; `LaysDamageArea` nimmt die Zusatzwirkung eines Treffers aus |

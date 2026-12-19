@@ -6,10 +6,6 @@
    "member": "private static string? ResolveSqpackPath(string[] args)"
   },
   {
-   "file": "RotationSolver.SourceGenerators/Util.cs",
-   "member": "public static string CopyOfDefault(ITypeSymbol fieldType, string fieldTypeName, string variableName)"
-  },
-  {
    "file": "RotationSolver/Engine/Actions/ActionSetting.cs",
    "member": "public bool IsTransformationAction { get; set; }"
   },

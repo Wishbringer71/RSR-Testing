@@ -47,9 +47,8 @@ klären, welches Verhalten im Kampf besser ist, dann Text oder Code angleichen. 
 Magier und Heiler gelten als „aus der Ferne“ und greifen bei Leviathan (The Whorleater, Hard, Extreme, Unreal) weder
 Kopf noch Schwanz an, obwohl der Rückwurf „ranged attacks“ nur physische Fernangriffe trifft – entgegen „Do not attack
 enemies whose spikes damage their attackers“. Dazu laufen magische Aktionen von Paladin, Dunkelritter, Schnitter und
-Ninja in einen magischen Rückwurf, und Ice Spikes 1307 und 1720 sowie Magitek Field 2166 trifft das Textmuster nicht.
-Nächster Schritt: Loop zu den drei Konstruktionen, dann Abgleich mit dem Code (Schritt 3). Konzept 03, „Gegner mit
-Stacheln“.
+Ninja in einen magischen Rückwurf, und Ice Spikes 1307 und 1720 trifft das Textmuster nicht. Nächster Schritt: Loop zu
+den drei Konstruktionen, dann Code. Konzept 03, „Gegner mit Stacheln“.
 
 ### Maschinist: Rücklage von Doppelschach und Schachmatt verfällt in der Überhitzung · N
 
@@ -914,12 +913,6 @@ Countdowns“.
 Ist ein einzelner Treffer größer als die Rücklage L, fällt ein Mitglied von über L direkt, während das andere noch voll
 steht, und dessen Aktion beginnt. Nächster Schritt: Loop zur Rücklage „mindestens der größte gemessene Einzelverlust“,
 mit Bilanz. Konzept 03, „Tötungsregeln: zuerst, gemeinsam, erst danach“.
-
-### Provozieren in der eigenen FATE: ausgenommen oder für Fremde gesperrt · N
-
-Das Konzept sperrt Gegner auf Fremden auch in der eigenen FATE; nimmt der Code die FATE aus, provoziert RSR dort gar
-nicht (ein Gegner bleibt auf dem Heiler) oder zieht Gegner von Fremden auf die Gruppe. Nächster Schritt: am Code
-prüfen, ob die eigene FATE ausgenommen ist. Konzept 03, „Unterbrechen, Betäuben, Provozieren: welcher Gegner“.
 
 ### Fernangriff des Tanks: ohne Haltung und mit zweitem Tank · N
 

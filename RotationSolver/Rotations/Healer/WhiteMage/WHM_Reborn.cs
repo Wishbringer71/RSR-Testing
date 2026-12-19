@@ -720,15 +720,17 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 
 		if (AeroPvE.EnoughLevel)
 		{
-			if (DiaPvE.EnoughLevel && DiaPvE.CanUse(out act, skipStatusProvideCheck: DOTUpkeep))
+			// Put on again before it is due only while the filler heal would not heal (concept 03, "Ein DoT vor seiner Zeit").
+			var upkeep = DOTUpkeep && !FillerHealDue;
+			if (DiaPvE.EnoughLevel && DiaPvE.CanUse(out act, skipStatusProvideCheck: upkeep))
 			{
 				return true;
 			}
-			if (AeroIiPvE.EnoughLevel && !DiaPvE.EnoughLevel && AeroIiPvE.CanUse(out act, skipStatusProvideCheck: DOTUpkeep))
+			if (AeroIiPvE.EnoughLevel && !DiaPvE.EnoughLevel && AeroIiPvE.CanUse(out act, skipStatusProvideCheck: upkeep))
 			{
 				return true;
 			}
-			if (AeroPvE.EnoughLevel && !AeroIiPvE.EnoughLevel && AeroPvE.CanUse(out act, skipStatusProvideCheck: DOTUpkeep))
+			if (AeroPvE.EnoughLevel && !AeroIiPvE.EnoughLevel && AeroPvE.CanUse(out act, skipStatusProvideCheck: upkeep))
 			{
 				return true;
 			}

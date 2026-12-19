@@ -357,11 +357,14 @@ GCD()                                    Ability()
 
 **Rotation wartet, Rotation hält (Upstream 207d2414c, A1052):** Eine Rotation kann melden, dass sie auf einen gesendeten
 Schritt wartet, bis das Spiel ihn zeigt (`WaitingForActionUpdate`), und dass sie ihre Fähigkeiten hält
-(`HoldAutomaticAbilities`, ab Werk dasselbe). Dann kommt aus `GCD()` nichts und aus dem Fähigkeitenpfad nach dem
-befohlenen oGCD nichts, auch keine Notfallheilung; gesendet wird über `TryUseAction` der Rotation, die einen Schritt
-verweigern kann, den sie schon gesendet hat. Der Ninja nutzt es: bis zu einer Sekunde nach einem Mudra, bis das Spiel die
-nächste Ninjutsu-Stufe zeigt, und während eine Ninjutsu-Stufe ansteht, die noch nicht gewirkt ist. Grund: Der
-Mudra-Status erscheint erst mit der Antwort des Servers; ein zweiter Druck oder eine Fähigkeit davor zerstört die Folge.
+(`HoldAutomaticAbilities`, ab Werk dasselbe). Dann kommt aus `GCD()` nach dem befohlenen GCD nichts und aus dem
+Fähigkeitenpfad nach dem befohlenen oGCD nichts, auch keine Notfallheilung; ein Befehl des Spielers
+(`CommandNextAction`) geht dem Warten vor. gesendet wird über `TryUseAction` der Rotation, die einen Schritt verweigern
+kann, den sie schon gesendet hat. Der Ninja nutzt es: bis zu einer Sekunde nach einem Mudra, bis das Spiel die nächste
+Ninjutsu-Stufe zeigt, und während eine Ninjutsu-Stufe ansteht, die noch nicht gewirkt ist. Grund: Der Mudra-Status
+erscheint erst mit der Antwort des Servers; ein zweiter Druck oder eine Fähigkeit davor zerstört die Folge. Dazu hält
+jeder Ninja seine Fähigkeiten, solange Mudra auf ihm liegt (`CustomRotation_Ability`), auch in einer fremden Rotation,
+die das Warten nicht meldet.
 
 **Notheilzweig und Schritte vor dem Notfall:** Ist der GCD fällig, fragt `Invoke` den Fähigkeitenpfad nur nach einer
 Heilfähigkeit für ein Mitglied der kritischen Klasse (`EmergencyHealAheadOfGcd`, Konzept 07,
@@ -395,9 +398,13 @@ zurückhält (Konzept 09, „Wann zurückgehalten wird") oder Heiliger Boden ode
 `BaseAction.CanUse` für Tanks in jedem Slot bewertete Abwehr auf den Spieler ab, die der Plan nicht freigibt; frei
 bleiben die Heilslots, Hilfe für andere, in der Flächenabwehr (24), was über ihn hinaus wirkt, und das Befohlene.
 
-In jedem Slot fragt der Dispatcher zuerst die Duty-Rotation (`DataCenter.CurrentDutyRotation`), dann den Job. Die
-Heil-, Abwehr-, Bewegungs- und Rückzugsslots haben je zwei Eingänge: zuerst den befohlenen (`CommandStatus`), dann
-den automatischen (`AutoStatus` beziehungsweise `MergedStatus`).
+In jedem Slot, den die Duty-Rotation führt, fragt der Dispatcher zuerst sie (`DataCenter.CurrentDutyRotation`, nur mit
+`UseDutyActions` oder in einem Quest-Kampf), dann den Job. Die Heilslots, GCD wie Fähigkeit, haben je zwei Eingänge:
+zuerst den befohlenen (`CommandStatus`), dann den automatischen (`AutoStatus`). Abwehr-, Bewegungs-, Rückzugs- und die
+übrigen Slots haben einen Eingang über `MergedStatus`, befohlen oder automatisch; ist der Slot befohlen, endet der
+Befehl, sobald eine Aktion daraus ausgeführt ist (`ShouldEndSpecial`, `ResetSpecial`), und in der Abwehr gilt ein Befehl
+als Treffer auf den Spieler, sodass auch der Schutz nur für ihn fällt (`SelfProtectionHitsMe`,
+`CommandedDefenceRunning`).
 
 Beide Ketten sind **fest verdrahtet** und für alle Jobs gleich. Daraus folgt:
 
@@ -703,32 +710,32 @@ Zweck, sondern wird später nicht an der Grenze abgeworfen. Angewandt beim Weiß
 Basic Guide, 06.11.2026). Bei voller Laufzeit des DoT ist es gleich, wann er erneuert wird; es zählt nur, wie viele
 Erneuerungen im Stand einen Füller kosten. Mit Restzeit R erneut gesetzt, verschiebt er die nächste um D − R nach hinten
 (D seine Dauer) und erspart im Mittel (D − R)/D eines späteren Füllers. Der GCD bliebe ohne ihn leer; über den Kampf
-fällt damit ein GCD mehr. Seine MP-Bilanz gegen den leeren GCD hat drei Posten: die MP des DoT jetzt, abzüglich
-(D − R)/D der ersparten Erneuerung, zuzüglich (D − R)/D der MP des Füllers, der im Stand an ihre Stelle tritt. Bei
-gleichen MP kostet der frühe DoT also immer die vollen MP eines GCD und bringt (D − R)/D eines Füllers. Je MP ist er
-damit für jedes R über 0 schlechter als der Füller im Stand, um den Faktor (D − R)/D; er lohnt, solange die MP nicht
-gebraucht werden. Die Restzeit begrenzt nur den Ertrag: Die Grenze R ≤ D/2 heißt „mindestens ein halber Füller je
-GCD-Kosten“, ein gesetzter Mindestertrag, kein Gleichstand. Beispiel Astrologe mit R = 15 s: 400 MP für 15/30 × 270 =
-135 Potenz, wo ein Fall Malefic im Stand 270 für dieselben 400 MP bringt. Astrologe: Combust III 70 je 3 s über 30 s,
-400 MP, Fall Malefic 270, 400 MP; Weiser: Eukrasian Dosis III 90 je 3 s über 30 s, 400 MP, Dosis III 400 MP
-(Spielblätter über xivapi, 06.11.2026; Job-Guide Astrologian und Sage, 16.12.2026).
-*Offen, mit Preis* (TODO, „Heiler: Ein DoT vor seiner Zeit – MP statt Restzeit, Gelehrter“): Die Restzeit trennt die
-Fälle nicht nach dem, woran es hängt. Sind die MP nicht knapp, verliert der Astrologe mit R zwischen 15 und 30 s je
-Lauf-GCD bis zu 135 Potenz, weil der GCD leer bleibt. Sind sie knapp (eine Wiederbelebung zu 2400 MP steht an), gibt er
-mit R unter 15 s 400 MP für höchstens einen Füller aus, die der Heilung fehlen. Konstruktion: Maß ist der MP-Stand des
-Heilers gegen seinen Bedarf (Wiederbelebung, Heilung bis zur nächsten Erholung), die Restzeit nur der Ertrag; zu bauen
-gegen Konzept 07 und 11. Gilt nur auf einem Ziel, das die Restzeit überlebt; stirbt es vorher, ist keine Erneuerung zu
-sparen. Die Füllheilung („Use GCD heals when there's nothing else to do", Konzept 07,
-„Die Füllheilung: heilen, wenn nichts anderes zu tun ist“) läuft erst, wenn kein Angriffs-GCD geht; heilen würde sie,
-solange das Minimum der Gruppe unter ihrer Linie liegt – dann tritt der DoT zurück, Sicherheit vor Schaden. Die
-Bedingung steht einmal, `CustomRotation.DotWorthWhileCastBlocked`; der DoT-Planer (`DotPlanner`, wann im Stand erneuert
-wird) bleibt unberührt.
+fällt damit ein GCD mehr. Seine MP-Bilanz gegen den leeren GCD hat drei Posten: die MP des DoT jetzt, abzüglich (D −
+R)/D der ersparten Erneuerung, zuzüglich (D − R)/D der MP des Füllers, der im Stand an ihre Stelle tritt. Bei gleichen
+MP kostet der frühe DoT also immer die vollen MP eines GCD und bringt (D − R)/D eines Füllers. Je MP ist er damit für
+jedes R über 0 schlechter als der Füller im Stand, um den Faktor (D − R)/D; er lohnt, solange die MP nicht gebraucht
+werden. Die Restzeit begrenzt nur den Ertrag: Die Grenze R ≤ D/2 heißt „mindestens ein halber Füller je GCD-Kosten“, ein
+gesetzter Mindestertrag, kein Gleichstand. Beispiel Astrologe mit R = 15 s: 400 MP für 15/30 × 270 = 135 Potenz, wo ein
+Fall Malefic im Stand 270 für dieselben 400 MP bringt. Astrologe: Combust III 70 je 3 s über 30 s, 400 MP, Fall Malefic
+270, 400 MP; Weiser: Eukrasian Dosis III 90 je 3 s über 30 s, 400 MP, Dosis III 400 MP (Spielblätter über xivapi,
+06.11.2026; Job-Guide Astrologian und Sage, 16.12.2026). *Offen, mit Preis* (TODO, „Heiler: Ein DoT vor seiner Zeit – MP
+statt Restzeit, Gelehrter“): Die Restzeit trennt die Fälle nicht nach dem, woran es hängt. Sind die MP nicht knapp,
+verliert der Astrologe mit R zwischen 15 und 30 s je Lauf-GCD bis zu 135 Potenz, weil der GCD leer bleibt. Sind sie
+knapp (eine Wiederbelebung zu 2400 MP steht an), gibt er mit R unter 15 s 400 MP für höchstens einen Füller aus, die der
+Heilung fehlen. Konstruktion: Maß ist der MP-Stand des Heilers gegen seinen Bedarf (Wiederbelebung, Heilung bis zur
+nächsten Erholung), die Restzeit nur der Ertrag; zu bauen gegen Konzept 07 und 11. Gilt nur auf einem Ziel, das die
+Restzeit überlebt; stirbt es vorher, ist keine Erneuerung zu sparen. Die Füllheilung („Use GCD heals when there's
+nothing else to do", Konzept 07, „Die Füllheilung: heilen, wenn nichts anderes zu tun ist“) läuft erst, wenn kein
+Angriffs-GCD geht; heilen würde sie, solange das Minimum der Gruppe unter ihrer Linie liegt – dann tritt der DoT zurück,
+Sicherheit vor Schaden. Die Bedingung steht einmal, `CustomRotation.DotWorthWhileCastBlocked`, das Zurücktreten hinter
+die Füllheilung als `CustomRotation.FillerHealDue`, das auch die frühe Dia des Weißmagiers liest; der DoT-Planer
+(`DotPlanner`, wann im Stand erneuert wird) bleibt unberührt.
 
 Übersicht der Anwendung je Job; die Regel des Jobs selbst steht bei ihm in Konzept 01.
 
 | Job | Sofort-GCDs, wenn kein Zauber startbar ist | Abweichung von der Regel |
 |---|---|---|
-| Weißmagier | Glare IV, Afflatus Misery, Lilien in Pausen; ab zwei Lilien eine Lilie (Rapture vor Solace); danach Dia jeden GCD („Use DOT while moving even if it does not need refresh", ab Werk an; Dia trifft auch direkt) | keine; die Lilie geht vor der frühen Dia (A933) |
+| Weißmagier | Glare IV, Afflatus Misery, Lilien in Pausen; ab zwei Lilien eine Lilie (Rapture vor Solace); danach Dia jeden GCD („Use DOT while moving even if it does not need refresh", ab Werk an; Dia trifft auch direkt) | ohne Grenze der Restzeit: Die Option verlangt Dia, auch wenn sie nicht erneuert werden muss, und Dia trifft auch direkt (Konzept 01, „Eine Lilie statt einer frühen Dia im Laufen“); hinter die Füllheilung tritt sie wie jeder frühe DoT zurück; die Lilie geht vor der frühen Dia (A933) |
 | Gelehrter | Ruin II nach „Seconds you must be moving before Ruin II will be used" (ab Werk 0 s) | keine frühe Biolysis (unten) |
 | Weiser | Phlegma, im Laufen auch die letzte Ladung; Toxikon; Eukrasia mit Eukrasian Dosis vor ihrer Zeit nach „Ein DoT vor seiner Zeit“ | keine (A603) |
 | Astrologe | Lightspeed, im Laufen beide Ladungen („Use both stacks of Lightspeed while moving", ab Werk an); Combust vor seiner Zeit nach „Ein DoT vor seiner Zeit“ | keine (A603) |
@@ -783,11 +790,13 @@ gewählt ist. Vor `CanUse` lasen zwei Rotationen:
 - *ChurinDRK:* der Abstand zum Ziel von Disesteem im Burst. Leer galt „weiter als 3 Yalm“, und Disesteem ging beim
   ersten Anlass an den Kombo-Bedingungen vorbei.
 
-Beide meinen das Ziel, das die Aktion träfe. Vor `CanUse` ist es nicht bekannt; als Näherung lesen die Stellen das
-aktuelle Ziel (`CurrentTarget`), behoben ohne Richtungsentscheidung (A936). Bei mehreren Gegnern kann die Zielwahl ein
-anderes nehmen – bei einer Linie das, dessen Linie die meisten trifft (C3, „Die Gestalt der Zählung im Zielsystem“),
-bei Crimson Cyclone (Kreis von 5 Yalm um das Ziel) das mit den meisten Gegnern im Kreis; dann gilt der Abstand zum
-aktuellen Ziel, nicht zu dem der Aktion. Disesteem ist eine Linie von 10 Yalm (Job-Guide Dark Knight, 16.12.2026).
+Beide meinen das Ziel, das die Aktion träfe; behoben ohne Richtungsentscheidung (A936). ChurinDRK fragt
+`DisesteemPvE.CanUse` zuerst und liest danach den Abstand zum Ziel der Aktion – genau das Ziel, das Disesteem träfe.
+ChurinSMN liest an den drei Stellen, an denen Crimson Cyclone nicht gefragt ist, als Näherung den Abstand zum aktuellen
+Ziel (`CurrentTarget`); bei mehreren Gegnern kann die Zielwahl ein anderes nehmen – bei Crimson Cyclone (Kreis von 5
+Yalm um das Ziel) das mit den meisten Gegnern im Kreis –, dann gilt der Abstand zum aktuellen Ziel, nicht zu dem der
+Aktion. Wo der Zweig Crimson Cyclone selbst wählt, liest er nach ihrem `CanUse`. Disesteem ist eine Linie von 10 Yalm
+(Job-Guide Dark Knight, 16.12.2026).
 
 **Pause im Kampf** (`CustomRotation.InCombatPause`, A162): im Kampf, kein Gegner in 25 Yalm; nichts zu schlagen. Ohne
 BossModReborn lesbar. Die vorhergesagte Pause liest `BMRDowntimeWithin`, nur mit Modul. Die Pause selbst ist eine Regel
@@ -1347,22 +1356,27 @@ schreibt „starfall: waits for phantom rejuvenation …“. *Herkunft:* Anlass 
     der Voreinstellung ihrer Rotation; was er auf einem Job ändert, bleibt dort.
   - *Optionen:* A nichts; B je Job eine Kopie der Voreinstellung (für Referenztypen, außer Zeichenketten); C je Job ein
     neues leeres Objekt (`new()`); D die Felder als Fabrik statt als Instanz.
-  - *Abwägung:* A lässt den Fehler in jeder ersten Sitzung eines Jobs oder einer Rotation stehen – bei jedem neuen Nutzer,
-    nach jedem Zurücksetzen der Konfiguration, bei jeder neu gewählten Rotation (etwa einer zweiten Rotation desselben Jobs mit
-    gleichnamigen Einstellungen). C trifft heute dasselbe, weil alle drei Voreinstellungen leer sind, bricht aber still, sobald eine
-    Voreinstellung Inhalt bekommt. D ändert die Form der Felder in `Configs` und jeden künftigen Merge Upstreams daran. B:
-    Stärke – eine Kopie, was immer die Voreinstellung enthält; die Voreinstellung wird nie mehr verändert; die
-    gespeicherte Form (`Dictionary<Job, …>`) bleibt, keine Umstellung gespeicherter Dateien. Schwäche – eine Abschrift
-    über den Serialisierer beim ersten Lesen je Job (einmal je Job und Sitzung). Bedrohung – eine Änderung Upstreams an den
-    beiden Generatoren trifft auf die Abzweigung (je eine Zeile). *Ergebnis:* B.
+  - *Abwägung:* A lässt den Fehler in jeder ersten Sitzung eines Jobs oder einer Rotation stehen – bei jedem neuen
+    Nutzer, nach jedem Zurücksetzen der Konfiguration, bei jeder neu gewählten Rotation (etwa einer zweiten Rotation
+    desselben Jobs mit gleichnamigen Einstellungen). D ändert die Form der Felder in `Configs` und jeden künftigen Merge
+    Upstreams daran. B und C trennen die Jobs heute gleich, weil alle drei Voreinstellungen leer sind (`new()` in
+    `Configs`). B hielte auch eine Voreinstellung mit Inhalt, kostet aber je Generator eine Fork-Zeile gegen Upstream. C
+    baut Upstream selbst (c79f584a5, 26.11.2026): Der Generator legt für einen Typ mit öffentlichem oder internem
+    Konstruktor ohne Parameter je Job `new T()` an (`CanInstantiateWithParameterlessCtor`), sonst die Voreinstellung
+    selbst – bei Zahlen, Schaltern und Zeichenketten eine Kopie. *Ergebnis:* C, wie Upstream es baut; der Fork hatte B
+    gebaut (d41208d33, A646), der Merge von c79f584a5 ersetzte es, und die Hilfsfunktion von B blieb ohne Aufrufer und
+    ist entfernt. Gleich gut im Kampf, ohne Merge-Logistik. *Preis:* Bekäme eine der drei Voreinstellungen Inhalt,
+    begänne jeder Job ohne ihn, und ein Referenztyp ohne solchen Konstruktor teilte die Voreinstellung wieder; beides
+    zeigt erst eine Änderung an `Configs`.
   - *Was bleibt:* Abschriften aus früheren Sitzungen sind von einer eigenen Wahl nicht zu unterscheiden; RSR lässt sie
     stehen.
   - *Gegenthese 1 (kein Defekt, ein neuer Job soll die Werte des letzten übernehmen):* Die Felder heißen „je Job"
     (`[JobConfig]`, `[JobChoiceConfig]`), und die Voreinstellungen einer Rotation unterscheiden sich gewollt (der
     Astrologe heilt ab Werk mit GCDs, der Weise nicht); übernähme ein Job die Werte eines anderen, gälte keine davon.
     Zudem übernimmt er sie nur in der ersten Sitzung, danach nicht mehr. Widerlegt.
-  - *Gegenthese 2 (C reicht):* Heute gleich, B kostet nichts im Kampf und hält, wenn eine Voreinstellung Inhalt bekommt.
-    Widerlegt.
+  - *Gegenthese 2 (B wäre sicherer):* B hält auch eine Voreinstellung mit Inhalt. Keine der drei hat Inhalt, und eine
+    bekäme ihn nur mit einer Änderung an `Configs`, die den Generator ohnehin berührt; bis dahin bringt B im Kampf
+    nichts und kostet je Generator eine Merge-Zeile. Widerlegt für heute, mit dem genannten Preis.
   - *Gegenthese 3 (ausgeliefert, und nichts ändert sich):* Für jeden Job, den er schon gespielt hat, ändert sich nichts;
     seine Abschriften bleiben. Ändern muss sich etwas bei jedem Job und jeder Rotation ohne Eintrag: Dort liest die
     Rotation ihre eigene Voreinstellung. Für den Defekt widerlegt; für seine heutigen Jobs ist die Wirkung keine,
@@ -1762,15 +1776,41 @@ Ziel eines Angriffs, den der Zustand trifft, solange er steht. Der Text nennt be
   Rückwurf. Der Wert 5 ist verlässlich, wo das Blatt ihn führt – das Konzept benutzt ihn für Quelling Wave selbst; die
   Unzuverlässigkeit unter „Verworfen" (d) betrifft den Wert 0. Konstruktion: Eine Aktion mit `AttackType` 5 gilt in
   beiden Richtungen als magisch, jede andere nach der Disziplin.
-- *Muster:* Zwei Stachelzustände trifft keines der genannten Muster: Ice Spikes 1307 und 1720
-  („Upon taking physical damage, sharpened spikes deal ice damage to the attacking opponent, potentially slowing them."). Magitek Field 2166 („Magic attacks are being absorbed and reflected.") steht unter den Belegen als magischer Rückwurf, sein Text enthält aber weder „reflected back" noch „Reflecting …"; ob RSR ihn meidet, beantworten die Muster unter *Dass er trifft* nicht (Status ganz gelesen, xivapi v2, 16./17.12.2026). Konstruktion: die Muster um „deal … damage to the attacking opponent" mit „Upon taking physical damage" (physisch) und um „absorbed and reflected" mit „Magic" (magisch) ergänzen und das Muster gegen das ganze Statusblatt prüfen.
+- *Muster:* Zwei Stachelzustände trifft keines der genannten Muster: Ice Spikes 1307 und 1720 („Upon taking physical
+  damage, sharpened spikes deal ice damage to the attacking opponent, potentially slowing them."; Status ganz gelesen,
+  xivapi v2, 16./17.12.2026). RSR schlägt einen Gegner unter ihnen weiter und nimmt mit jedem physischen Angriff den
+  Rückwurf. Konstruktion: das Muster um „deal … damage to the attacking opponent" mit „Upon taking physical damage"
+  (physisch) ergänzen und gegen das ganze Statusblatt prüfen. Magitek Field 2166 („Magic attacks are being absorbed and
+  reflected.") treffen die Muster dagegen: „reflected" mit „Magic"; RSR meidet ihn bei magischem Angriff
+  (`StatusHelper.CounteredAttacks`).
 
 Eine Aktion, die genau diesen Zustand entfernt (`TargetStatusNeed`: Quelling Wave des Beastmaster auf Blaze Spikes und
-Needles Out), darf ihn wählen; Bannen geht vor Meiden, weil es die Stacheln für alle beendet. Seine Zauber zählen weiter
-für Flächen und Tankbuster (A566). RSR schreibt je Gegner und Zustand eine Zeile ins `DefenseTrace.log`, wenn es ihn
-meidet. Einstellung „Do not attack enemies whose spikes damage their attackers", ab Werk an; aus greift RSR ihn an wie
-jeden Gegner. Die Liste unverwundbarer Zustände bleibt daneben bestehen und editierbar. Die Regel gilt in PvE und PvP
-gleich (A755).
+Needles Out), darf ihn wählen; Bannen geht vor Meiden, weil es die Stacheln für alle beendet. Sie erreicht ihn, obwohl
+er nicht in der Gegnerliste steht: Die Prüfung, ob eine Aktion ein Ziel erreicht, lässt einen Gegner mit Stacheln zu,
+wenn die Aktion jeden seiner Zustände entfernt, die deine Angriffsart zurückwerfen (`ActionTargetInfo.RemovesSpikesOf`);
+trägt er einen weiteren, den sie nicht nennt, bliebe der Rückwurf nach dem Bannen stehen, und sie wählt ihn nicht. Das
+gilt auch für ein Ziel, das die Rotation oder der Spieler vorgibt, und für den Einsatz als Schaden ohne Prüfung des
+Zustands. *Unbelegt:* ob der Treffer, der die Stacheln entfernt, selbst noch ihren Rückwurf auslöst; Preis, wenn ja: ein
+Rückwurf statt einem je Schlag, bis sie ablaufen. Seine Zauber zählen weiter für Flächen und Tankbuster (A566). RSR
+schreibt je gemiedenem Gegner eine Zeile ins `DefenseTrace.log` („target: X left alone“), mit Namen und Id des ersten
+seiner Zustände, der deine Angriffsart zurückwirft, den Arten, die er trifft, deinen und seiner Restzeit; derselbe
+Gegner bekommt eine weitere erst, nachdem kein Gegner mehr gemieden wurde. Einstellung „Do not attack enemies whose
+spikes damage their attackers", ab Werk an; aus greift RSR ihn an wie jeden Gegner. Die Regel gilt in PvE und PvP gleich
+(A755).
+
+*Stacheln sind keine Unverwundbarkeit:* Upstreams eingebaute Liste unverwundbarer Zustände
+(`StatusLists.InvincibleStatus`, gemessen 19.12.2026) führt Needles Out 5145, Paralyzing Spikes 5434 und Blaze Spikes
+5465. Zählten sie als unverwundbar, fiele ein Gegner darunter vor der Stachelprüfung aus jeder Liste: Quelling Wave
+fände ihn nie, und mit der Einstellung aus griffe RSR ihn nicht an, obwohl ihr Text sagt „Off: RSR attacks it and takes
+the damage it returns". Ein Zustand, dessen Wirktext Angreifer trifft (Muster unter *Dass er trifft*), zählt deshalb
+nicht als unverwundbar, solange er nur aus der eingebauten Liste kommt (`StatusHelper.IsListedInvincible`); einen, den
+der Spieler selbst einträgt, zählt RSR wie eingetragen. Der Gegner nimmt Schaden – sonst bräuchte er keinen Rückwurf –,
+und wer ihn schlägt, bekommt ihn zurück: Das beantwortet die Stachelregel mit ihrer Einstellung. Die Liste bleibt
+editierbar. Der Sahagin piece mit Paralyzing Spikes bleibt unabhängig davon gesperrt, solange Ymir lebt und die
+Einstellung „Crucible of the Unbroken - Ymir logic" an ist (`EncounterImmunity`). *Verworfen:* die drei Ids aus der
+eingebauten Liste streichen – Upstream kann den nächsten Stachelzustand dort eintragen, und jede Streichung ist eine
+Fork-Zeile in Upstreams Datei; die Unverwundbarkeit vor der Stachelprüfung belassen und nur die Reihenfolge tauschen –
+ein wirklich unverwundbarer Gegner mit Stacheln käme in die Stachelliste, und das Bannen träfe ein Ziel ohne Schaden.
 
 *Rückgabe (A755):* „Inflicting a portion of sustained damage back to its source" trägt als Zustand eines Gegners nur
 Nebula in PvP (3051; Wirkung und Betrag: Konzept 25, „PvP: Einschränkungen“). Dieselbe Formulierung führen
@@ -1792,8 +1832,8 @@ zweimal 4 bis 6 s) und nimmt in dieser Zeit den Gegenangriff auf seine Schläge.
 *Belege:* Statusblatt (xivapi v2, 05.11.2026): Blaze Spikes 197, 4579, 5465; Ice Spikes 198 („sometimes slowing"),
 2528; Shock Spikes 199, 2406 („sometimes stunning"), 2263; Paralyzing Spikes 5434; Veil of the Whorl 1724. Im Crucible
 legen sie sich drei Gegner mit eigener Aktion an (`XBMBattleDetailAction`, Ziel „Self"): snoll piece (Ice Spikes 2528),
-drake piece (Blaze Spikes 5465), Sahagin piece (Paralyzing Spikes 5434). Upstream führt 5465 und 5434 als unverwundbar
-(30.09.2026, A229; 5434 dazu in der Ymir-Regel, `EncounterImmunity`). Daedalus 74659a6 im Feld (v0.1.112): ein
+drake piece (Blaze Spikes 5465), Sahagin piece (Paralyzing Spikes 5434). Upstream führt 5465 und 5434 in der Liste unverwundbarer
+Zustände (5465 seit 30.09.2026, A229; 5434 dazu in der Ymir-Regel, `EncounterImmunity`). Daedalus 74659a6 im Feld (v0.1.112): ein
 Beastmaster schlug den drake piece durch Blaze Spikes und starb am Rückwurf. Gegenangriff und Rückwurf (A588, xivapi
 v2, 05.11.2026): jeden Angriff Freezing, Burning, Cutting, Burying, Drowning, Shocking und Unrelenting Counter (948 bis
 954), Chiten 1240, Wreath of Ice 4316, Perfect Defense 5376 und 5377, Retaliation 2184; physische Needles Out 5145,
@@ -1834,8 +1874,12 @@ steht RSR, bis er eingreift.
 eines Beschwörers –, kann sie ziehen; Preis: die Angriffe des Gegners auf ihn, solange die Stacheln stehen, nicht nur
 ein Treffer. Für ein ganzes Rudel um den Tank gilt die Lage unter „Gegner, die keine Fläche treffen darf“.
 *Gegenthese 3 (ausgeliefert, und nichts ändert sich):* Das Bannen fände den Gegner weiterhin nicht, weil die Gegnerliste
-ihn ausschließt. Widerlegt: Gegner mit Stacheln stehen in einer eigenen Liste, aus der nur Aktionen wählen, die einen
-ihrer Zustände entfernen – wie die Figuren, die nur Heilung besiegt (A516).
+ihn ausschließt. Sie hielte ohne zwei Konstruktionen: Die Prüfung, ob eine Aktion ein Ziel erreicht, ließe nur Gegner
+der Gegnerliste zu (`CanUseTo`), und Upstreams Unverwundbarkeitsliste nähme Blaze Spikes und Needles Out vor der
+Stachelprüfung aus. Widerlegt mit beiden: Gegner mit Stacheln stehen in einer eigenen Liste, aus der nur Aktionen
+wählen, die jeden ihrer Stachelzustände entfernen, und dieselbe Bedingung lässt sie in der Prüfung des Ziels zu; ein
+Stachelzustand aus der eingebauten Liste macht nicht unverwundbar („Stacheln sind keine Unverwundbarkeit“). Ob das Spiel
+den Zustand bannt, wenn der Gegner mehrere positive Zustände trägt, bleibt unbelegt (*Im Kampf*).
 
 ## Gegner, die deine Seite pariert
 
@@ -1931,9 +1975,12 @@ Wirkzeit in den Kreis läuft.
 *Gegenthese 2:* Die Kegelprüfung um dich nimmt die Blickrichtung erst nach der Entfernung; ein Gegner hinter dir sperrt
 dann einen Kegel, den er nicht träfe. Widerlegt: Wie bei den Zielen der Fläche zählt `FilterAffectsByFacing` nur, wer im
 Kegel steht.
-*Gegenthese 3 (ausgeliefert, und nichts ändert sich):* Der Gegner steht in keiner Liste, die die Fläche liest. Widerlegt:
-Die Liste `DataCenter.UntouchableHostiles` baut der Zielabgleich jeden Takt aus allen Gegnern in Reichweite, auch denen,
-die die Gegnerliste ausschließt.
+*Gegenthese 3 (ausgeliefert, und nichts ändert sich):* Der Gegner steht in keiner Liste, die die Fläche liest.
+Widerlegt: Die Liste `DataCenter.UntouchableHostiles` baut der Zielabgleich jeden Takt aus denselben Gegnern, aus denen
+er die Gegnerliste baut – bis 48 Yalm, in Sichtlinie von deiner Augenhöhe, nicht unverwundbar –, auch aus denen, die die
+Gegnerliste danach ausschließt. Ein Gegner hinter einer Wand oder unter einem Zustand der Unverwundbarkeit fehlt in
+beiden Listen; ob eine Fläche ihn trifft und ob ein unverwundbarer Gegner mit Stacheln zurückwirft, ist unbelegt. Preis,
+wenn ja: ein Rückwurf, so selten wie ein solcher Gegner im Radius.
 
 ## Flächen, die Gegner treffen, und Gegner, die noch nicht kämpfen
 
@@ -2224,7 +2271,7 @@ Wirkung auf den Angriff: RSR hebt es nach 0,14 s wieder auf („Use Unhide“), 
 |---|---|---|---|---|
 | Beastmaster ohne Tank und Heiler: weniger Gegner, weniger Schaden (04.11.2026); Maß ist der Schutz des Spielers (05.11.2026) | Im Rudel fällt zuerst der Gegner mit dem größten Vorrang; gewechselt wird nur über der Messunsicherheit | „Zielart ohne Tank und Heiler“ | A525, A526, A541; Sägerschrei 04.11.2026, gerechnet rund 250 LP weniger Schaden | `DefenseTrace.log` „targeting by danger“ |
 | Blaumagier (sein Vorschlag, 04.11.2026) | Allein dieselbe Regel; neben einem Tank oder Heiler, auch in Mimikry, seine Zielart | „Blaumagier (sein Vorschlag, geprüft; A526)“; „Die Rolle eines Gruppenmitglieds: Blaumagier nach Mimikry“ | A526, A559 | `DefenseTrace.log`, Zeile beim Wechsel zwischen „gilt“ und „gilt nicht“ |
-| Sicherheit vor Schaden (CLAUDE.md, „Spielweise“) | Kein Angriff, den ein Rückwurf trifft, solange der Gegner steht; Bannen geht vor Meiden | „Gegner mit Stacheln“ | A571, A588; Daedalus 74659a6 | `DefenseTrace.log`, je Gegner und Zustand eine Zeile beim Meiden |
+| Sicherheit vor Schaden (CLAUDE.md, „Spielweise“) | Kein Angriff, den ein Rückwurf trifft, solange der Gegner steht; Bannen geht vor Meiden | „Gegner mit Stacheln“ | A571, A588; Daedalus 74659a6 | `DefenseTrace.log`, je gemiedenem Gegner eine Zeile „target: … left alone“ |
 | Nichts, was dich für Schaden aus einer sicheren Position holt (CLAUDE.md, „Spielweise“) | Kein Schlag in eine geschützte Seite, solange ein anderer Gegner angreifbar ist; keine Bewegung | „Gegner, die deine Seite pariert“ | A734; Mitschnitt 11.11.2026 | ACT: Effektart 06 auf Angriffen des Spielers gegen einen Gegner mit Status 680 |
 | Der Text einer Einstellung bindet (`code.md`); Sicherheit vor Schaden | Keine Fläche trifft einen Gegner mit Stacheln, Stopp-Markierung, ein Ei des Zu oder einen, den eine Tötungsregel zurückhält | „Gegner, die keine Fläche treffen darf“ | A572 | ACT: keine Zeile 22 einer Fläche des Spielers trifft einen Gegner mit dem Status der Stacheln (Zeile 26 ohne Zeile 30), mit einem Zielmarker (Zeile 29), ein Ei des Zu oder einen, den eine Tötungsregel zurückhält |
 | Keine neuen Gegner durch Assise (seine Meldung und sein Ziel, 15.11.2026) | „AoE usage: Off“ sperrt jede Fläche, die Gegner trifft; „Don't pull new enemies with AoE“ lässt keine los, die einen Gegner trifft, der noch nicht kämpft | „Flächen, die Gegner treffen, und Gegner, die noch nicht kämpfen“ | A826, A832, A833 | ACT: keine Zeile 22 einer Fläche des Spielers trifft einen Gegner, der vorher weder ein Mitglied traf noch getroffen wurde (Zeilen 21 und 22); ob „AoE usage“ aus war, zeigt der Mitschnitt nicht |
@@ -2251,12 +2298,13 @@ und keiner dort in diesem GCD in den Kampf gekommen** (`CustomRotation.DamageAre
 A350–A354). Wer sich in der Fläche bewegt, wer am Rand einen anderen hinausdrängt und dessen Platz einnimmt, wer
 dazukommt und wer stirbt, hält sie nicht auf; ein Rudel, das weiterzieht oder hindurchläuft, senkt die Zahl und schließt
 sie, ebenso ein Halt des Tanks, um das nächste Rudel zu binden. Betroffen ist jede Aktion, deren Wirktext eine Fläche
-legt, die „any enemies who enter" trifft (`ActionTooltip.LeavesDamageArea`); in den Standardrotationen Salted Earth
-(Dunkelritter, um die eigenen Füße), Doton (Ninja, um die eigenen Füße) und Slipstream (Beschwörer, Sturm um das Ziel).
-Radius ist der Wirkbereich aus dem Aktionsblatt (je 5 y), gemessen wie die Flächenprüfung des Spiels: Trefferkreis im
-Radius. Einstellung „Lay damage areas only where the enemies stay", ab Werk an: Die Bedingung ist seine, das Maß
-„ein GCD in der Fläche" meine Ableitung, im Kampf nicht beobachtet (Stand 18.12.2026; die Zeile der
-*Selbstbewertung* misst es); ausgeschaltet fällt die Fläche, sobald er selbst steht.
+legt, die „any enemies who enter" trifft (`ActionTooltip.LeavesDamageArea`, auch als Zusatzwirkung eines Treffers;
+danach bewertet sich die Fläche selbst, *Selbstbewertung*); geprüft wird sie, wo „Wo entschieden wird“ es nennt; in den
+Standardrotationen Salted Earth (Dunkelritter, um die eigenen Füße), Doton (Ninja, um die eigenen Füße) und Slipstream
+(Beschwörer, Sturm um das Ziel). Radius ist der Wirkbereich aus dem Aktionsblatt (je 5 y), gemessen wie die
+Flächenprüfung des Spiels: Trefferkreis im Radius. Einstellung „Lay damage areas only where the enemies stay", ab Werk
+an: Die Bedingung ist seine, das Maß „ein GCD in der Fläche" meine Ableitung, im Kampf nicht beobachtet (Stand
+18.12.2026; die Zeile der *Selbstbewertung* misst es); ausgeschaltet fällt die Fläche, sobald er selbst steht.
 
 - *Seine Angaben (25.10.2026):* „Wichtig bei allen Klassen mit Schadensflächen: erst dann, wenn Bewegung nach
   walltowall stoppt. Prüfen im Loop" – Hinweis (eine Fläche bleibt liegen, ein Rudel, das seinem Tank folgt, läuft
@@ -2362,13 +2410,13 @@ Radius. Einstellung „Lay damage areas only where the enemies stay", ab Werk an
   Legen; ein so langer Zeitraum hielte auch ein Rudel, das nach 10 s Kampf weitergezogen wird, für eine Pause und ließe
   danach jede Fläche so lange warten. Diese Grenze ist eine Abwägung ohne Beleg.
 - *Wo entschieden wird:* Jede Aktion auf einer Leiste, deren eigener Wirktext die Fläche legt
-  (`ActionTooltip.LaysDamageArea`, so Salted Earth; worin es sich von `ActionTooltip.LeavesDamageArea` im Regelkopf
-  unterscheidet, ist unbelegt), in `BaseAction.CanUse` für jede Rotation, die sie drückt. Doton beim Beginn der Mudras
-  (`NIN_Reborn`): Bleibt das Rudel noch nicht, kommt Katon, Doton mit der nächsten Ladung. Slipstream (`SMN_Reborn`):
-  Der Sturm ist nur Zusatzwirkung eines Treffers (520 Potenz auf das Ziel); es wartet, bis die Gegner um sein Ziel
-  bleiben, solange Emerald Rites übrig sind, und fällt spätestens, wenn sie verbraucht sind. Eine Aktion, die nicht auf
-  einer Leiste liegen kann (Aktionsblatt `IsPlayerAction` – ein Ninjutsu, ein Schritt von Ten Chi Jin), prüft `CanUse`
-  nicht: Sie ist dort entschieden, wo ihre Folge beginnt. Flamethrower (Maschinist) liest dieselbe Prüfung
+  (`ActionTooltip.LaysDamageArea`, so Salted Earth und Doton: der Text enthält „enemies who enter“, aber nicht als
+  „Additional Effect: Creates …“ eines Treffers), in `BaseAction.CanUse` für jede Rotation, die sie drückt. Doton beim
+  Beginn der Mudras (`NIN_Reborn`): Bleibt das Rudel noch nicht, kommt Katon, Doton mit der nächsten Ladung. Slipstream
+  (`SMN_Reborn`): Der Sturm ist nur Zusatzwirkung eines Treffers (520 Potenz auf das Ziel); es wartet, bis die Gegner um
+  sein Ziel bleiben, solange Emerald Rites übrig sind, und fällt spätestens, wenn sie verbraucht sind. Eine Aktion, die
+  nicht auf einer Leiste liegen kann (Aktionsblatt `IsPlayerAction` – ein Ninjutsu, ein Schritt von Ten Chi Jin), prüft
+  `CanUse` nicht: Sie ist dort entschieden, wo ihre Folge beginnt. Flamethrower (Maschinist) liest dieselbe Prüfung
   (`DamageAreaSettled`) unabhängig von der Einstellung: Der Kanal bindet den Spieler an Ort und Blickrichtung und lohnt
   nur auf einem stehenden Rudel (Konzept 01, MCH, „Flamethrower fällt anstelle des Füllers auf ein stehendes Rudel“,
   A380).
@@ -2501,7 +2549,9 @@ Puppe einen Gegner angreift, pullt ohne Countdown – das ist der Normalfall (A9
   der erste Treffer später; die Vorbereitung ist aber dieselbe, die der Autor für den Countdown gewählt hat, und eine
   Fähigkeit kostet eine Sperre. *Preis:* bei Rudeln, die vor dem Ende der Vorbereitung fallen, die Sperre ohne Nutzen.
   (3) *Ausgeliefert, und nichts ändert sich:* Liefert der Pfad bei Restzeit 0 nichts Zulässiges, geht der GCD zuerst;
-  die Spur schreibt je Pull „pull prepared: …“ mit den Aktionen, sodass das Ausbleiben sichtbar ist.
+  die Spur schreibt je Pull eine Zeile „pull prepared: X before Y, no countdown“ mit der ersten vorbereitenden Aktion
+  und dem GCD, vor den sie geht – weitere Vorbereitungen desselben Pulls nicht –, sodass ein Pull ohne Zeile das
+  Ausbleiben zeigt.
 
 ### Countdown und Notfallslot
 
@@ -2608,8 +2658,10 @@ auslöst –, geht er außerhalb dieser Zeit jedem Gegner vor wie in Regel 1.
 1 gilt ohne Einstellung. Die Eier des Zu (Konzept 21, K12) folgen ihrer eigenen Einstellung
 „Crucible of the Unbroken - Zu logic“ (A572).
 
-*Spur:* Je Gegner und Wechsel eine Zeile ins `DefenseTrace.log`, wenn RSR ihn zurückhält und wenn es ihn freigibt, mit
-Grund, Rücklage und Fenster.
+*Spur:* Je Gegner und Wechsel eine Zeile ins `DefenseTrace.log`: beim Zurückhalten „kill rule: X held“ mit dem Grund,
+bei Gegnern, die gemeinsam fallen sollen, dazu Rücklage, Strom, Fenster und Weg; beim Freigeben „kill rule: X released“
+nur mit dem Grund – die Regel hält ihn nicht mehr, oder er ist gefallen –, frühestens einen GCD nach der Zeile des
+Zurückhaltens. Ein Halt, der kürzer als ein GCD dauert, steht so mit seiner Freigabe einen GCD später in der Spur.
 
 *Verworfen:* (a) BossModReborns Zielvorrang übernehmen: BossModReborn gibt ihn über keine IPC heraus
 (`IPCProvider.cs`, 27be42256: nur Hinweise zu Zaubern, Flächen, Wegen, keine Gegner-Prioritäten), und eine Regel ohne
@@ -2727,8 +2779,8 @@ vorn steht – in Rudeln mit mehreren Magiern, in der offenen Welt und in Kresze
   Mit „Provoke any enemy not on the Don't provoke list“ entfällt sie für den allgemeinen Fall, wie dessen Text sagt
   („Skips RSR's usual checks“). Für den Co-Tank gilt sie immer, denn dessen Text nennt den Co-Tank. Dieselbe Liste trägt
   den Fernangriff des Tanks (Konzept 02, „Ein Gegner auf einem Nicht-Tank, während Herausforderung abklingt“), der damit
-  ebenso nur für die eigene Gruppe geht. Das gilt auch in der eigenen FATE: Einen Gegner der FATE, der dich oder ein
-  Mitglied angreift, provoziert RSR; einen, der einen Fremden angreift, nicht.
+  ebenso nur für die eigene Gruppe geht. Das gilt auch in der eigenen FATE: Einen Gegner der FATE, der ein Mitglied
+  ohne Tankrolle angreift, provoziert RSR; einen, der einen Fremden angreift, nicht.
 - *Was als Gruppe zählt:* Mitglieder, die RSR als Gruppe führt (`IsParty`: die Gruppenliste des Spiels und, nach deinen
   Einstellungen, Chocobo, NPC-Begleiter und freundliche NPCs). Dazu kommt jede Figur, die kein Spieler ist und keinem
   fremden Spieler gehört. Trust-Begleiter und Eskorten bleiben so Ziele, auch wenn ihre Einstellung aus ist.
@@ -2756,9 +2808,12 @@ vorn steht – in Rudeln mit mehreren Magiern, in der offenen Welt und in Kresze
   - (1) „Einem Fremden zu helfen ist gut.“ Ob er Hilfe will, entscheidet nicht RSR. Ein gezogener Gegner kostet deine
     Gruppe Sicherheit, und das wiegt schwerer (Spielweise).
   - (2) „In einer FATE helfen alle.“ Ob ein Fremder Hilfe will, entscheidet auch dort nicht RSR (Gegenthese 1). Preis:
-    Ein Gegner der FATE auf einem fremden Spieler bleibt dort, bis dieser oder ein anderer ihn holt. *Offen* (TODO,
-    „Provozieren in der eigenen FATE: ausgenommen oder für Fremde gesperrt“): Ob der Code die eigene FATE von der Sperre
-    für Fremde ausnimmt, ist unbelegt.
+    Ein Gegner der FATE auf einem fremden Spieler bleibt dort, bis dieser oder ein anderer ihn holt. In der eigenen FATE
+    gilt dasselbe wie außerhalb: Ein Gegner auf deinem Mitglied oder auf einer Figur ohne fremden Spieler (Eskorte) wird
+    provoziert, einer auf einem Fremden nicht. Upstream nahm Gegner der eigenen FATE von jeder Provokation aus, solange
+    „Provoke any enemy not on the Don't provoke list" aus ist (49b076263, 02.05.2025, ohne Grund im Commit); ein Gegner
+    der FATE auf deinem Heiler blieb dort, gegen „Provoke an enemy that is attacking a non-tank party member". Die
+    Sperre für Fremde deckt, was eine solche Ausnahme schützen könnte; sie entfällt.
   - (3) *Ausgeliefert, und nichts ändert sich:* in Inhalten ohne fremde Spieler, also in Instanzen der eigenen Gruppe.
 
 ## Sichtlinie: das Urteil des Spiels zuerst

@@ -608,7 +608,7 @@ public static partial class StatusHelper
 	internal static bool IsInvincibleStatus(uint statusId)
 	{
 		return (TryGetStatusRow(statusId, out var row) && row.Icon == 15024)
-			|| OtherConfiguration.InvincibleStatus?.Contains(statusId) == true;
+			|| IsListedInvincible(statusId);
 	}
 
 	internal static bool HasInvincibleStatus(this IBattleChara battleChara)

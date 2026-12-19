@@ -139,10 +139,11 @@ public partial struct ActionTargetInfo(IBaseAction action)
 			}
 		}
 
-		// Enemies whose spikes damage their attackers (concept 03, A571) are candidates only of an action that removes one of
-		// their statuses - Quelling Wave on Blaze Spikes; every other action leaves them alone.
-		if (!action.Setting.IsFriendly && action.Setting.TargetStatusNeed is { Length: > 0 } && DataCenter.SpikedHostiles.Count > 0
-			&& !skipTargetStatusNeedCheck)
+		// Enemies whose spikes damage their attackers (concept 03, A571) are candidates only of an action that removes every
+		// one of their spikes (CanUseTo) - Quelling Wave on Blaze Spikes, also when used for its damage; every other action
+		// leaves them alone.
+		if (!action.Setting.IsFriendly && action.Setting.TargetStatusNeed is { Length: > 0 }
+			&& DataCenter.SpikedHostiles.Count > 0)
 		{
 			foreach (var spiked in DataCenter.SpikedHostiles.GetObjectInRadius(Range))
 			{
@@ -358,7 +359,10 @@ public partial struct ActionTargetInfo(IBaseAction action)
 		}
 		if (!IsTargetFriendly)
 		{
-			return tar.GameObjectId == Player.Object.GameObjectId || DataCenter.AllHostileTargetIds.Contains(tar.GameObjectId);
+			// Concept 03, "Gegner mit Stacheln": an enemy left alone for its spikes is not in the hostile list; an action
+			// that removes them still reaches it.
+			return tar.GameObjectId == Player.Object.GameObjectId || DataCenter.AllHostileTargetIds.Contains(tar.GameObjectId)
+				|| RemovesSpikesOf(tar);
 		}
 		else
 		{
