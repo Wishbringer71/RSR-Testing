@@ -26,13 +26,12 @@ konzeptverbesserungen durchgehen, audit, codereview. dann wieder todo abarbeiten
 der Beastmaster-Vorrang, dann jeder übrige Punkt dieser Liste, dann die Konzepte auf Verbesserungen, ein Audit und ein
 Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge, jeder Schritt im vollständigen Loop.
 
-Laufender Auftrag und seine Reihenfolge (16.12.2026, sein Wort: „halte dich an die reihenfolge der vorherigen befehle:
-konzepte in sich selbst, dann code mit konzepten abgleichen und nicht immer alles miteinander vermischen! trial & error
-ist untersagt“): (1) alle Konzepte einzeln auf Fehler prüfen, ohne Code; (2) Audit je Konzept; (3) Code gegen die
-berichtigten Konzepte; danach, jeweils getrennt und in dieser Folge, die Punkte unter „Offene Arbeit“, die sein Datum
-16.12.2026 tragen: die überflüssigen Heilungen; dann seine Frage vom 19.12.2026 zu Zitaten im Code und D3 und sein
-Auftrag vom selben Tag, Regeln und Kommentierung zu trennen; zuletzt die Plugins, die einen Limit Break verhindern
-können.
+Laufende Aufträge und ihre Reihenfolge (16. und 19.12.2026). Seine Vorgaben: jede Aufgabe getrennt, keine
+zusammengelegt (16.12.2026: „vermische das nicht ungefragt“), und „bei reihenfolge der aufgaben: das was am sinnvollsten
+ist“ (19.12.2026). Folge nach der Wirkung im Kampf: die Plugins, die einen Limit Break verhindern können (dieselbe Lage
+wie der Zielkreis, gleich danach); die überflüssigen Heilungen; die Auslösung von Liturgy of the Bell vor dem
+Schadensereignis (Weißmagier wie die Heilungen); seine Frage zum Stopp unter Status, unter denen nicht gehandelt werden
+soll; ohne Wirkung im Kampf zuletzt seine Frage zu Zitaten im Code und D3 und die Trennung von Regeln und Kommentierung.
 
 ## Defekte
 
@@ -609,6 +608,23 @@ Sein Auftrag vom 16.12.2026, „am ende“: Recherche, welches der bei ihm aktiv
 `dalamudConfig.json`, Plugin-Konfigurationen) einen Limit Break verhindern kann, am Fall des Beschwörers bei Shinryu
 (Unreal). Nächster Schritt: Liste der aktivierten Plugins aus dem Upload, je Plugin am Quelltext prüfen, ob es
 Aktionen abfängt, sperrt oder Ziele ändert. *Konzept:* 03, „Limit Break allein“.
+
+### Liturgy of the Bell: alle Restladungen vor dem Schadensereignis ausgelöst?
+
+Sein Auftrag vom 19.12.2026, mit „danach“: „glockenspiel prüfen, ob manchmal der zweite teil zur nutzung aller
+übriggebliebenen chargen genutzt wird, bevor das schadensereignis stattfindet.“ Im Kampf: Die manuelle Auslösung heilt
+mit allen Restladungen auf einmal; vor dem Treffer heilt sie eine Gruppe, die noch keinen Schaden genommen hat, und die
+Ladungen fehlen danach. Material: die Uploads vom 16.12.2026. Nächster Schritt: am Code klären, wann RSR die Auslösung
+drückt, in den Mitschnitten jede Auslösung gegen den nächsten Gruppentreffer stellen, dann Konzept 08, dann Code.
+
+### Stopp unter Status, unter denen nicht gehandelt werden soll: zu früh?
+
+Seine Frage vom 19.12.2026, mit „danach“: „wenn man alles stoppen muss. macht das rsr nicht viel zu früh? was ist der
+beste kompromiss zwischen sicherheit und handlungsfähigkeit?“ Meine Lesart: der Halt vor und unter einem Status, der
+bei jeder Aktion schadet (Pyretic, Acceleration Bomb); unbelegt, mit welchem Vorlauf RSR dafür anhält. Im Kampf: Hält
+RSR zu früh an, fehlt Schaden oder Heilung; zu spät, löst eine Aktion den Status aus. Nächster Schritt: jeden Weg, der
+dafür anhält, am Code erheben, die Frage mit Spielszenen beantworten; ein Defekt daraus kommt hierher.
+Konzept 03, „Status, unter denen nicht gehandelt werden soll“.
 
 ### Beschwörer: Searing Flash außerhalb der Demi erst nach Searing Light · N
 
