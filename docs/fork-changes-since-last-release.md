@@ -135,6 +135,10 @@ What this release changes in the fight. For the whole distance from upstream, se
 - **No area attack fells the abaddon piece while a morpho piece lives.** Areas that caught it were allowed for its many
   HP; once its HP fell within one of your hits, an area could fell it before the last morpho, and every further morpho
   death then confused you. Areas now leave it once its HP are within your largest hit on that board.
+- **Several attackers landing together now count.** The familiar's potion mark, Challenge and Snarl read the largest
+  single hit and the loss per second, so a familiar held by four enemies hitting 100 each fell at 400 HP when their
+  hits landed in the same GCD. Each enemy's largest loss within a GCD, on you and on your familiar (or that of its kind
+  in the area), is now summed over the enemies attacking; the potion uses the sum where one potion can cover it.
 
 - **Capture is blocked only by your own Interest Captured mark**, not by another player's.
 - **Rally and Rallying Cheer wait in a chain whose side follows anyway**, as the option text says; only full stacks

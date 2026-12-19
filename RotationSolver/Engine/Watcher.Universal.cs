@@ -25,6 +25,12 @@ public static partial class Watcher
 				if (IsOnYourSide(effect.TargetID, player))
 				{
 					EnemyDanger.RecordHit(source.GameObjectId, FullAmount(damage));
+
+					// Concept 21, K9, "Messung" (A1218): per enemy, the most it took within a GCD from the player or his own objects.
+					if (StatusHelper.IsPlayerOrOwned(effect.TargetID, player.GameObjectId))
+					{
+						HitBurst.Record(effect.TargetID == player.GameObjectId, source.GameObjectId, FullAmount(damage));
+					}
 				}
 
 				// Concept 07, "Ohne Gefahr trägt der HoT" (A1041): every enemy hit on a member, for the floor and the end of it.

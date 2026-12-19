@@ -1898,9 +1898,10 @@ Einsatz über das ganze Brett: „Plätze über das Brett“.
      Nicht, solange Tough Skin, Blink oder Reflect auf dir steht.
   7. Für deinen Begleiter zuerst Heilung (A577; seine Meldung vom 05.11.2026: im Kampf kein Gegenstand, der die
      Begleiter heilt – die Einstellung verspricht „keep you and your familiar alive"): Hält er nicht mehr LP als er bis
-     zum nächsten Webfenster verlieren kann – der größte Treffer, den er in diesem Kampf nahm (dasselbe Maß wie K9),
-     und, solange die Gegner ihn angreifen, sein gemessener Verlust je Sekunde beim Halten (K9, A610) über einen GCD
-     Vorlauf, das Größere (A642) –, vor seinem ersten Treffer im Kampf der größte Einzeltreffer eines Begleiters auf
+     zum nächsten Webfenster verlieren kann – das Maß von K9, *Messung*, über einen GCD Vorlauf: der größte Treffer,
+     den er in diesem Kampf nahm, und, solange die Gegner ihn angreifen, sein gemessener Verlust je Sekunde beim Halten
+     (A642) und die Summe der Angreifer (A1218), das Größte –,
+     vor seinem ersten Treffer im Kampf der größte Einzeltreffer eines Begleiters auf
      diesem Brett (A658), vor jeder Messung unter „Use HP potions below this HP" als Anteil seiner LP, der
      Bestien-Heiltrank („to self or familiar"), der ihn mit dem kleinsten Wert über diese Marke hebt, sonst der größte.
      Das Bestien-Pulver nicht: Es heilt dich und die Verbündeten in deiner Nähe, und der Begleiter steht am Gegner. Nie
@@ -1909,13 +1910,27 @@ Einsatz über das ganze Brett: „Plätze über das Brett“.
      verlieren kann; im Endkampf gegen jeden angekündigten Treffer auf ihn. *Warum der Verlust je Sekunde* (A642):
      Halten ihn vier Gegner mit je 100 alle 3 s, verliert er rund 133 LP je Sekunde, über einen GCD von 2,5 s rund 333;
      sein größter Treffer bleibt 100, und bei 300 LP fiele er im nächsten GCD, ohne dass der größte Treffer es anzeigt.
-     *Offen, mit Preis* (TODO, „Crucible: Trankmarke des Begleiters ohne zusammenfallende Treffer mehrerer Angreifer“):
-     Bei 400 LP liegt er über beiden Maßen; schlagen alle vier im selben Vorlauf zu, fällt er doch, denn jeder trifft
-     darin höchstens einmal (Abstand 3 s gegen 2,5 s), zusammen 400. Konstruktion: Die Marke nimmt dazu die Summe der
-     größten Einzeltreffer aller Angreifer, deren Schlagabstand länger ist als der Vorlauf. Preis: Wo sich die Treffer
-     verteilen, geht der Trank früher als nötig, ein Trank je Fall. Provozieren liest dieselbe Rate schon (K9); bleibt
-     es aus, weil du das Fenster nicht hieltest, ist der Trank der Rest. Eine Rechnung, nicht gemessen; auf Brett 1 fiel
-     kein Begleiter. *Vor dem ersten Treffer im Kampf* (A658): die Marke ist der größte Einzeltreffer, den ein Begleiter
+     *Warum die Summe der Angreifer* (A1218): Bei 400 LP läge er über Rate und größtem Treffer; schlagen alle vier im
+     selben Vorlauf zu, fiele er doch, denn jeder trifft darin einmal (Abstand 3 s gegen 2,5 s), zusammen 400. Die
+     Summe der Angreifer nennt diese 400, bevor sie zusammenfallen; die Messung dazu steht in K9, *Messung*. Reicht
+     sie an seine höchsten LP, deckt kein Trank den Fall: Dann gilt für den Trank das Größere aus Rate und größtem
+     Treffer, und gegen den Fall wirkt Provozieren (K9, Regel 2), das dieselbe Summe liest. Preis: Wo sich die Treffer
+     verteilen, kommt der Trank früher als nötig: Am 13.12. und 14.12.2026 hob die Summe die Marke in 392 und 64
+     Augenblicken, im Mittel um 237 und 179 LP, und in 189 und 29 davon hätte die alte gereicht. *Optionen:* (0) Null:
+     Rate und größter Treffer – der Begleiter fällt, wenn mehrere zusammenfallen, und mit ihm ein Horn. (A) die
+     größten Einzeltreffer der Angreifer, deren Schlagabstand länger ist als der Vorlauf – setzt einen Abstand voraus,
+     den kein Blatt nennt, und lässt den aus, der darin zweimal trifft. (B) je Angreifer das Meiste, das er oder seine
+     Art in einem Vorlauf nahm, summiert (gewählt) – gemessen, ohne angenommenen Abstand, deckt beide Fälle von (A).
+     (C) das Meiste, das der Begleiter selbst in einem Vorlauf verlor – kennt den Fall erst, nachdem er einmal eintrat,
+     und nicht den Angreifer, der neu dazukommt. Bilanz: (B) überwiegt; sein Preis ist der frühere Trank, den Fall des
+     Begleiters wiegt er auf (Sicherheit vor Schaden, die Summe ist das Maß der Wahrscheinlichkeit). *Falsifikation:*
+     Kein Defekt? Widerlegt: Rate und größter Treffer lagen am 13.12. in 241 von 466 Augenblicken unter dem
+     tatsächlichen Verlust. Option falsch, weil die Summe den Trank vergeudet? Er heilt früh dieselbe Menge, nur
+     früher, und der Preis ist gemessen (oben). Ausgeliefert, und nichts ändert sich? Unter Deckung greifen die Gegner
+     dich an, nicht den Begleiter, der die Treffer nimmt; deshalb zählen für den Trank auch die Angreifer, die dich
+     angreifen, solange er dich deckt. Tragende Annahme bleibt, dass ein Angreifer in einem Vorlauf nicht mehr nimmt,
+     als er oder seine Art je nahm; der Lauf, der sie prüft: Vorhersage `crucible-familiar-burst-line` (A1218). *Vor
+     dem ersten Treffer im Kampf* (A658): die Marke ist der größte Einzeltreffer, den ein Begleiter
      auf diesem Brett nahm, solange er in diesem Kampf noch keinen nahm; erst ohne jede Messung auf dem Brett
      „Use HP potions below this HP" als Anteil seiner LP. Grund: Ein Begleiter, der mit wenig LP auf ein Horn kommt,
      fällt sonst am ersten Treffer, wenn seine LP über deiner Trankschwelle, aber unter dem Treffer liegen, den die
@@ -3102,7 +3117,22 @@ Jobs, Rolle) bleibt deshalb leer (CLAUDE.md, „Universell zuerst“).
   nächsten; ein Fall auf 0 LP ohne Treffer zählt nicht (der Rückzug zeigt ihn ein Bild lang mit 0 LP; am 05.11.2026
   machte das jeden Begleiter mit höchstens 608 LP zu einem, „der am nächsten Treffer fällt“, und Provozieren folgte
   jedem Zähnefletschen). Rate beim Halten je Kampf, für den Begleiter je Begleiter, gemessen, solange er mindestens
-  einen GCD hält; davor der gemessene Schadensstrom der Gegner (`EnemyDanger`, A541).
+  einen GCD hält; davor der gemessene Schadensstrom der Gegner (`EnemyDanger`, A541). Der Verlust in einem Fenster ist
+  das Größte aus Rate mal Fenster, größtem Treffer und der Summe der Angreifer (A1218): je Gegner, der dich oder den
+  Begleiter angreift, das Meiste, das er oder ein Gegner seiner Art in diesem Gebiet dir beziehungsweise einem
+  Begleiter in einem GCD nahm, dem kürzesten Vorlauf (`HitBurst`); beim Heranholen (Regel 4) dazu das Ziel, das zu
+  dir kommt. Es gilt für jedes Fenster dieses Abschnitts und für die Trankmarke (K8, Regel 7). Grund: Rate und größter Treffer sind Maße eines Angreifers; mehrere,
+  deren Treffer zusammenfallen, nehmen in einem Vorlauf die Summe ihrer Treffer, und die Rate verteilt sie über die
+  Zeit. Die Angreifer beider zählen, weil ein Tausch sie mitnimmt. Ein Fenster ist nie kürzer als ein GCD, also
+  nimmt der Halter darin diese Summe, wenn die Treffer zusammenfallen. Die Art zählt mit, weil ein Gegner sein Meistes
+  oft erst spät zeigt und Gegner einer Art gleich zuschlagen; ihr Preis: Gemessen an einem schwächeren Begleiter,
+  liegt sie für einen zäheren zu hoch. *Gemessen* (Mitschnitte vom 13.12. und 14.12.2026, je Treffer auf den
+  Begleiter der Verlust in den folgenden 2,5 s gegen die Marke davor): Rate und größter Treffer lagen in 241 von 466
+  und 49 von 100 Augenblicken darunter, mit der Summe der Angreifer in 80 und 19. Davon trug einen Angreifer ohne
+  eigenen und ohne Treffer seiner Art 15 und 9, ein einzelner Treffer über der Marke 26 und 8 (schwere Casts bis
+  919 LP, die der Schutz gegen angekündigte Treffer trägt, K8, Regel 6 und 7), und 39 und 2 ein Vorlauf, in dem ein
+  Angreifer mehr nahm als jeder seiner Art zuvor. Ein Angreifer ohne Treffer und ohne gemessene Art zählt nicht, bis
+  er trifft.
 - *Im Kampf* (14.12.2026, drittes Brett):
   - Catblepus, 17:39:05 bis 17:39:32: Du gingst unter Deckung bis 27 y weg (seine Flächen um sich: Bestialisches
     Brüllen, Nahe Explosion), provoziertest um 17:39:12,03, der Catblepus lief 5 y auf dich zu, und RSRs

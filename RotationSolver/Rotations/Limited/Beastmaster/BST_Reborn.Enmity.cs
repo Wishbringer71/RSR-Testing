@@ -12,6 +12,29 @@ namespace RotationSolver.Rotations.Limited.Beastmaster;
 /// </summary>
 public sealed partial class BST_Reborn
 {
+	// K8 item 7 (concept 21, A642): what the familiar out can lose before the next weave window - its largest hit in this
+	// fight (K9), and while enemies attack it its holding rate over a GCD's lead and the sum of what each of its attackers
+	// took within a GCD (A1218), the largest. A hit counts once; a stream of small ones from several enemies shows in the
+	// rate, and their hits landing together in the sum. A658: before its first hit in this fight, the largest hit a
+	// familiar took on this board - one that comes out with fewer HP falls to the first such hit otherwise.
+	// `potion`: for the potion's mark the sum counts only while it stays under the familiar's maximum HP - above, no potion
+	// covers the fall, and Challenge (K9 rule 2), which reads the same sum, answers it.
+	private static uint FamiliarLossAhead(IBattleChara? familiar, bool potion = false)
+	{
+		var loss = (float)(_familiarLargestHit > 0u ? _familiarLargestHit : _familiarLargestHitOnBoard);
+		if (familiar != null && IsFamiliarTanking(familiar))
+		{
+			loss = Math.Max(loss, HoldingRate(_familiarHeldLoss, _familiarHeldSeconds) * ObjectHelper.GetHealLeadTime());
+			var together = FamiliarAttackersTogether(familiar);
+			if (!potion || together < familiar.MaxHp)
+			{
+				loss = Math.Max(loss, together);
+			}
+		}
+
+		return (uint)loss;
+	}
+
 	// K11 (concept 21, "Zähnefletschen und Campsite nach Bedarf", A590): before the final fight, no Snarl on a familiar
 	// the final fight needs to heal or protect while its HP would not keep a loss for it - under Snarl it takes all that
 	// was yours, and only items and the campsite give it back; your HP its Tricks heal again there. Unless your HP are at
@@ -555,7 +578,10 @@ public sealed partial class BST_Reborn
 			window = arrival + untilDead;
 		}
 
-		var loss = Math.Max(HoldingRate(_playerHeldLoss, _playerHeldSeconds) * window, _playerLargestHit);
+		// A1218: at least what your attackers and the pulled target take together in a GCD.
+		var together = HitBurst.Sum(true, player.GameObjectId)
+			+ (target.TargetObjectId != player.GameObjectId ? HitBurst.Worst(true, target) : 0u);
+		var loss = Math.Max(Math.Max(HoldingRate(_playerHeldLoss, _playerHeldSeconds) * window, _playerLargestHit), together);
 		return player.CurrentHp - loss > PlayerHpFloor * player.MaxHp;
 	}
 

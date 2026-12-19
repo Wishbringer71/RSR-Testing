@@ -807,10 +807,6 @@
   },
   {
    "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private static uint FamiliarLossAhead(IBattleChara? familiar)"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
    "member": "private bool CallNextHorn(out IAction? act)"
   },
   {

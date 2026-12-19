@@ -367,13 +367,6 @@ Schadensgegenstand, der ihn retten würde, nicht; der Begleiter fällt, und der 
 Unversehrte Bestien. Ort: Der Begleiter vor dem Wert, Grenzen (K8, Regel 13). Nächster Schritt: Konstruktion im Konzept
 prüfen, dann Code. Konzept 21, „K8: Gegenstände des Bretts“.
 
-### Crucible: Trankmarke des Begleiters ohne zusammenfallende Treffer mehrerer Angreifer · N
-
-Halten ihn mehrere Gegner, deren Schlagabstand länger ist als der Vorlauf, und liegen seine LP zwischen Rate mal GCD und
-der Summe ihrer Einzeltreffer, bekommt er keinen Trank und fällt, wenn die Treffer zusammenfallen. Ort: K8, Regel 7,
-Warum der Verlust je Sekunde. Nächster Schritt: Konstruktion im Konzept prüfen, dann Code. Konzept 21,
-„K8: Gegenstände des Bretts“.
-
 ### Crucible: Endfenster für Heilung, Schaden und Stärkung zählt je Art getrennt · N
 
 Hält er im Endkampf Heil-, Schadens- und Stärkungsgegenstände, beginnen ihre Fenster je nach eigener Zahl und teilen

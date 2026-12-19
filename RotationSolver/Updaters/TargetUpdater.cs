@@ -95,6 +95,7 @@ internal static partial class TargetUpdater
 			HotCarry.Clear();
 			TankbusterTable.ClearCasts();
 			EnemyDanger.Clear();
+			HitBurst.Clear();
 			DataCenter.LastStrikeByEnemy.Clear();
 			// Through the delays, so their timers start again with the next target instead of carrying this one over.
 			_ = _provokeDelay.Delay(false);

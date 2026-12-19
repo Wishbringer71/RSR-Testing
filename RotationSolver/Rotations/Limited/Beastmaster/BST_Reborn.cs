@@ -479,21 +479,6 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 		return stream;
 	}
 
-	// K8 item 7 (concept 21, A642): what the familiar out can lose before the next weave window - its largest hit in this
-	// fight (K9), and while enemies attack it its holding rate over a GCD's lead, the larger. A hit counts once; a stream of
-	// small ones from several enemies shows only in the rate. A658: before its first hit in this fight, the largest hit a
-	// familiar took on this board - one that comes out with fewer HP falls to the first such hit otherwise.
-	private static uint FamiliarLossAhead(IBattleChara? familiar)
-	{
-		var loss = (float)(_familiarLargestHit > 0u ? _familiarLargestHit : _familiarLargestHitOnBoard);
-		if (familiar != null && IsFamiliarTanking(familiar))
-		{
-			loss = Math.Max(loss, HoldingRate(_familiarHeldLoss, _familiarHeldSeconds) * ObjectHelper.GetHealLeadTime());
-		}
-
-		return (uint)loss;
-	}
-
 	// `fallOnly` (A1021): Snarl does not come on this horn - only the Challenge that saves a familiar the next loss would
 	// fell, and the pull of your target (K9 rule 4, A1066).
 	private bool FamiliarTankSwapAbility(bool fallOnly, out IAction? act)
@@ -534,8 +519,11 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 		var lead = ObjectHelper.GetHealLeadTime();
 		var familiarWindow = ChallengePvE.Cooldown.RecastTimeRemainOneChargeRaw + lead;
 		var playerWindow = fallOnly ? SnarlPvE.Cooldown.RecastTimeOneChargeRaw : SnarlPvE.Cooldown.RecastTimeRemainOneChargeRaw + lead;
-		var familiarLoss = Math.Max(HoldingRate(_familiarHeldLoss, _familiarHeldSeconds) * familiarWindow, _familiarLargestHit);
-		var playerLoss = Math.Max(HoldingRate(_playerHeldLoss, _playerHeldSeconds) * playerWindow, _playerLargestHit);
+		// A1218: at least what the attackers of both take together in a GCD - a swap takes them along.
+		var familiarLoss = Math.Max(Math.Max(HoldingRate(_familiarHeldLoss, _familiarHeldSeconds) * familiarWindow, _familiarLargestHit),
+			HitBurst.Sum(false, familiar!.GameObjectId, Player.GameObjectId));
+		var playerLoss = Math.Max(Math.Max(HoldingRate(_playerHeldLoss, _playerHeldSeconds) * playerWindow, _playerLargestHit),
+			HitBurst.Sum(true, Player.GameObjectId, familiar.GameObjectId));
 		var nextHitFells = !playerCritical && familiarLoss > 0f && familiar!.CurrentHp <= familiarLoss;
 		var playerHoldsWindow = Player.CurrentHp - playerLoss > PlayerHpFloor * Player.MaxHp;
 		var why = playerCritical ? SnarlWhy.Floor : SnarlWhy.Situation;
@@ -1647,7 +1635,7 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 		RetreatBeforeNextFight();
 		if ((UseCrucibleSafetyItems || UseCrucibleDamageItems) && DataCenter.State)
 		{
-			UseCrucibleItems(Service.Config.UseHpPotionsPercent, FamiliarLossAhead(Familiar), UseCrucibleSafetyItems,
+			UseCrucibleItems(Service.Config.UseHpPotionsPercent, FamiliarLossAhead(Familiar), FamiliarLossAhead(Familiar, true), UseCrucibleSafetyItems,
 				UseCrucibleDamageItems);
 		}
 		// A1019: a fallen familiar revived on the board, between fights.

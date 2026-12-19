@@ -38929,6 +38929,45 @@ Brett 5 – erst danach*.
   ein morpho piece lebt; widerlegt, wenn er vor dem letzten Morpho durch eine Fläche des Spielers fällt.
 - *Prüfgrad:* statisch, Compile, Prüfskripte; Laufzeit nicht beobachtet.
 
+### A1218 · Crucible: zusammenfallende Treffer mehrerer Angreifer in Trankmarke und Feindseligkeit (19.12.2026)
+
+Auftrag „todo im vollen loop abarbeiten“, Beastmaster-Vorrang; TODO „Crucible: Trankmarke des Begleiters ohne
+zusammenfallende Treffer mehrerer Angreifer“. Konzept 21, K8, Regel 7, *Warum die Summe der Angreifer*; K9, *Messung*.
+- *Fehler:* Trankmarke des Begleiters (K8, Regel 7) und jedes Fenster der Feindseligkeit (K9, Regeln 0 bis 4) maßen den
+  Verlust als das Größere aus größtem Treffer und Rate mal Fenster. Beides sind Maße eines Angreifers; fallen die Treffer
+  mehrerer zusammen, nimmt ein Vorlauf ihre Summe. Vier Gegner mit je 100 alle 3 s: Rate über 2,5 s 333, größter Treffer
+  100, tatsächlich 400.
+- *Klasse:* vier Stellen derselben Form – `FamiliarLossAhead` (Trank und Schutz des Begleiters), Begleiter- und
+  Spielerverlust in `FamiliarTankSwapAbility`, Spielerverlust in `PullWindowHeld`.
+- *Messung* (ACT-Mitschnitte vom 13.12. und 14.12.2026, Skript im Notizordner, je Treffer auf den Begleiter der Verlust in
+  den folgenden 2,5 s gegen die Marke davor; Angreifer: die ihn in den 6 s davor trafen): alte Marke darunter in 241 von
+  466 und 49 von 100 Augenblicken, mit der Summe der Angreifer (je Gegner das Meiste in einem GCD, mindestens das seiner
+  Art) in 80 und 19. Rest 13.12./14.12.: Angreifer ohne Treffer und Art 15/9, einzelner Treffer über der Marke 26/8, ein
+  Vorlauf über allem Bisherigen der Art 39/2. Preis: Marke höher in 392 und 64 Augenblicken, im Mittel um 237 und 179 LP,
+  davon hätte die alte in 189 und 29 gereicht. Ohne Art-Maximum (nur der eigene Wert, Art erst vor dem ersten Treffer):
+  103 und 24 darunter, Anhebung 127 und 91 LP; gewählt das Art-Maximum (Sicherheit vor Schaden).
+- *Eigener Fehler in der Messung:* Die erste Simulation führte die Art über Spieler und Begleiter gemeinsam und
+  verarbeitete die Treffer je Ziel statt der Zeit nach; sie las spätere Treffer (Sahagin-Ebenbild 599, Furchtschwemme um
+  17:36:43, als Wert um 17:36:14) und ergab zu günstige Zahlen. Berichtigt vor dem Konzepttext; das Beispiel in K9,
+  *Im Kampf* (Sahagin-Kampf), bleibt unverändert richtig (Summe dort 553).
+- *Optionen, Abwägung, Falsifikation:* im Konzept: (0) Null, (A) größte Einzeltreffer der Angreifer mit Schlagabstand über
+  dem Vorlauf (die vorige Konstruktion im Konzept), (B) gemessenes Meistes je Angreifer in einem GCD, summiert – gewählt,
+  (C) gleitendes Maximum des Begleiters selbst.
+- *Umsetzung:* neu `HitBurst` (Engine/Helpers): je Gegner und Seite (du, deine Objekte) das Meiste in einem GCD, je Art
+  und Gebiet; erfasst im Effekt-Handler (`Watcher.RecordEnemyDanger`), geleert mit `EnemyDanger.Clear`. `Sum` über die
+  Gegner, die einen von zwei Haltern angreifen. Verbraucher: `FamiliarLossAhead` (zieht dafür nach
+  `BST_Reborn.Enmity.cs`, Eintrag in `fork_placement.json` entfernt; für den Trank nur, solange die Summe unter seinen
+  höchsten LP liegt, sonst deckt kein Trank den Fall und Provozieren antwortet), `FamiliarTankSwapAbility` (beide Halter,
+  Angreifer beider), `PullWindowHeld` (deine Angreifer und das herangeholte Ziel). `UseCrucibleItems` bekommt die
+  Trankmarke getrennt von der Schutzmarke; die Spurzeile des Tranks nennt „(its attackers together …)“.
+- *Wirkung im Kampf:* Der Begleiter bekommt seinen Trank, bevor zusammenfallende Treffer ihn fällen; Provozieren kommt
+  früher, wenn die Angreifer zusammen seine LP erreichen; Zähnefletschen und Heranholen rechnen deine Seite ebenso.
+- *Vorhersage:* `crucible-familiar-burst-line` (each, Form der Zeile). Von Hand: Im ACT-Mitschnitt fällt kein Begleiter,
+  dessen LP zuvor unter der genannten Summe lagen, ohne dass vorher die Trankzeile oder Provozieren kam; widerlegt, wenn
+  ein Begleiter unter mehreren Angreifern fällt, während die Spur keine Trankzeile mit „attackers together“ zeigt, obwohl
+  ein Heilgegenstand mehr als einer da war.
+- *Prüfgrad:* Mitschnitt-Simulation (Modell des Maßes, nicht der Code), Compile, Prüfskripte; Laufzeit nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

@@ -442,6 +442,13 @@ public partial class BeastmasterRotation
 		return false;
 	}
 
+	// K9 "Messung" (concept 21, A1218): what the familiar's attackers take together within a GCD when their hits land at
+	// once; under Cover the enemies attacking you hit it as well.
+	private protected static uint FamiliarAttackersTogether(IBattleChara familiar)
+	{
+		return HitBurst.Sum(false, familiar.GameObjectId, IsCoveredByFamiliar && Player != null ? Player.GameObjectId : 0);
+	}
+
 	/// <summary>
 	/// K8 (A551 to A553): on a board, one item at a time, used through the soft target. With <paramref name="safety"/>: in
 	/// combat below <paramref name="line"/> of his HP the healing item that lifts him back to it with the least, else the
@@ -450,7 +457,8 @@ public partial class BeastmasterRotation
 	/// without a fall, only against a boss); out of combat Sandstill while none stands; against a boss the Beast Potion Kit
 	/// while no Auto-potion stands; protection against an announced hit on him, and on his familiar when it holds no more HP
 	/// than <paramref name="familiarLossAhead"/>, what it can lose before the next weave window (in the final fight against
-	/// any); a serum, else the Beast Remedy Kit, against
+	/// any), and before that a Beast Potion for it below <paramref name="familiarPotionMark"/>, the same loss where a potion
+	/// can cover it (A1218); a serum, else the Beast Remedy Kit, against
 	/// the fight's dangerous statuses; the absorber of the element of a hit on him; the cure of his familiar's ailment; against
 	/// a boss more maximum HP. With <paramref name="damage"/>: in the final fight every buff - one that raises magic damage
 	/// right before a damage item - then a damage item on his target once no other enemy can still come into its reach - in the
@@ -458,7 +466,7 @@ public partial class BeastmasterRotation
 	/// ahead (A664, A665). Traces the items held at the start and the end of each fight.
 	/// Called every frame from the update.
 	/// </summary>
-	internal static unsafe void UseCrucibleItems(float line, uint familiarLossAhead, bool safety, bool damage)
+	internal static unsafe void UseCrucibleItems(float line, uint familiarLossAhead, uint familiarPotionMark, bool safety, bool damage)
 	{
 		var player = Player;
 		if (!DataCenter.IsInCrucible || player == null || player.MaxHp == 0)
@@ -667,22 +675,24 @@ public partial class BeastmasterRotation
 			slot = Protection(crucible, player, out why, finalFight);
 		}
 
-		// 7, first (A577, A642): heal the familiar when it would fall before the next weave window - to a hit as large as its
-		// largest in this fight (K9's measure), or at its measured holding rate while enemies attack it -, before the first
-		// measured loss below his potion line as a share of its HP - with a Beast Potion ("to self or familiar"), never the
-		// last healing item: that one stays for him, his HP are the run.
+		// 7, first (A577, A642, A1218): heal the familiar when it would fall before the next weave window - to a hit as large
+		// as its largest in this fight (K9's measure), at its measured holding rate while enemies attack it, or to its
+		// attackers' hits landing together where a potion can cover them -, before the first measured loss below his potion
+		// line as a share of its HP - with a Beast Potion ("to self or familiar"), never the last healing item: that one stays
+		// for him, his HP are the run.
 		var familiar = Familiar;
 		if (slot < 0 && InCombat && familiar != null && !familiar.IsDead && familiar.CurrentHp > 0 && familiar.MaxHp > 0
-			&& (familiarLossAhead > 0 ? familiar.CurrentHp <= familiarLossAhead : familiar.GetHealthRatio() < line)
+			&& (familiarPotionMark > 0 ? familiar.CurrentHp <= familiarPotionMark : familiar.GetHealthRatio() < line)
 			&& HealItemsHeld(crucible) > 1)
 		{
-			var mark = familiarLossAhead > 0 ? Math.Min(1f, familiarLossAhead / (float)familiar.MaxHp) : line;
+			var mark = familiarPotionMark > 0 ? Math.Min(1f, familiarPotionMark / (float)familiar.MaxHp) : line;
 			slot = BestHeal(crucible, familiar.GetHealthRatio(), mark, true);
 			if (slot >= 0)
 			{
 				on = familiar;
 				why = $"for {familiar.Name} at {familiar.CurrentHp} HP, "
-					+ (familiarLossAhead > 0 ? $"it can lose {familiarLossAhead} before the next weave" : $"below {line:P0}");
+					+ (familiarPotionMark > 0 ? $"it can lose {familiarPotionMark} before the next weave" : $"below {line:P0}")
+					+ (FamiliarAttackersTogether(familiar) is > 0u and var together ? $" (its attackers together {together})" : "");
 			}
 		}
 

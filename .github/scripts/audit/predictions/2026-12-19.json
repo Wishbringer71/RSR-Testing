@@ -77,6 +77,13 @@
   "match": "kill rule: .+ - no area: [0-9]+ HP, under your largest hit here [0-9]+$"
  },
  {
+  "id": "crucible-familiar-burst-line",
+  "archive": "A1218",
+  "kind": "each",
+  "situation": "crucible item: .+ for .+ at [0-9]+ HP, it can lose [0-9]+ before the next weave \\(its attackers",
+  "match": "crucible item: .+ for .+ at [0-9]+ HP, it can lose [0-9]+ before the next weave \\(its attackers together [0-9]+\\)$"
+ },
+ {
   "id": "bell-follow-up-not-chosen",
   "archive": "A1207",
   "kind": "absent",
