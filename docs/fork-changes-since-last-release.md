@@ -159,6 +159,11 @@ What this release changes in the fight. For the whole distance from upstream, se
   Reflect now protects at the share of magic hits it is measured to turn away (none until it does): the tannin goes
   against a magic hit unless that share reaches its mitigation, a standing Reflect no longer holds it back, and the
   shop buys the tome only once Reflect has worked.
+- **Damage, buff and healing items share the final fight's last GCDs.** Each kind counted only its own items, so with
+  healing and damage items held both opened about as many GCDs before the end as their own count, the healing went
+  first and the damage items waiting for more enemies expired with the board. Now damage, buff and tome items open
+  as many GCDs before the end as all of them and the healing together, plus one for the item to land, and the healing
+  keeps its window at the very end, where it counts for your HP.
 
 - **Capture is blocked only by your own Interest Captured mark**, not by another player's.
 - **Rally and Rallying Cheer wait in a chain whose side follows anyway**, as the option text says; only full stacks

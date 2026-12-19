@@ -39101,6 +39101,24 @@ keinen magischen Treffer auf“. Konzept 21, „Wirkungen außerhalb der Skala�
   Zeile die Zählung nicht trägt.
 - *Prüfgrad:* statisch (Code, xivapi v2), Mitschnittauswertung, Compile, Prüfskripte; Laufzeit nicht beobachtet.
 
+### A1224 · Crucible: gemeinsames Endfenster für Heilung, Schaden und Stärkung (19.12.2026)
+
+Auftrag „todo im vollen loop abarbeiten“, Beastmaster-Vorrang; TODO „Crucible: Endfenster für Heilung, Schaden und
+Stärkung zählt je Art getrennt“. Konzept 21, „Über das Brett“, *Gemeinsames Endfenster*.
+- *Ursache am Code:* `FinalFightEnding` zählte nur Schadens- und Stärkungsgegenstände und maß das Ende an der
+  korrigierten Restzeit des Gegners mit den meisten LP; `FinalFightEndsWithin` (Score) zählt nur die Heilgegenstände
+  und misst an `PackTimeToKill`. Beide Fenster öffneten bei gleicher Zahl etwa gleichzeitig, die Heilung kam in der
+  Reihenfolge zuerst, wartende Schadensgegenstände verfielen.
+- *Umsetzung:* `FinalFightEnding` zählt Schaden, Stärkung, Grimoire und Heilung und öffnet (Zahl + 1) GCDs vor dem
+  Ende, an `PackTimeToKill`, ohne sie an der Restzeit des Gegners mit den meisten LP; das Heilfenster bleibt. Die Spur
+  eines Schadensgegenstands nennt „final fight ends within N GCDs - M items held share them“.
+- *Verworfen:* Nullvariante; ein Fenster für alle mit der Heilung zuerst (ein Treffer danach nimmt der Heilung einen
+  Teil der LP am Ende).
+- *Preis:* Ein Schadensgegenstand, der auf weitere Gegner wartet, geht um die Zahl der Heilgegenstände früher.
+- *Vorhersage:* `crucible-final-window-shared` (jede Spur mit „final fight ends within“ trägt Fenster und Zahl);
+  widerlegt, wenn sie fehlen. Sie prüft, dass das gemeinsame Fenster läuft, nicht die Reihenfolge der Gegenstände.
+- *Prüfgrad:* statisch (Code), Compile, Prüfskripte; Laufzeit nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

@@ -2122,15 +2122,31 @@ nach dem Endkampf übrig ist, ist wertlos, außer für die Gegenstandsboni (*Der
   überheilt (A1012: Regel 1 sieht nur die LP jetzt, keinen angekündigten Treffer, und der Wegtest rechnet die gehaltene
   Heilung als verfügbar). Unter der Trankschwelle heilt Regel 1 auch im Endkampf sofort. Gegenthese: Bleibt die
   Vorhersage der Restzeit aus, bleibt der Trank liegen; Preis: die Punkte seiner Heilung; Messung: Die Spurzeile
-  „crucible items after fight 21 (final)“ (Brett 3) nennt ihn. *Offen, mit Preis* (TODO,
-  „Crucible: Endfenster für Heilung, Schaden und Stärkung zählt je Art getrennt“): Das Fenster der Heilung und das der
-  Schadens- und Stärkungsgegenstände (13) zählen je nur ihre eigenen Gegenstände, enden aber am selben Kampfende und
-  teilen dieselben GCDs [Schätzung: ein Gegenstand je GCD, wie beide Fenster rechnen]. Hält er drei Heil- und drei
-  Schadensgegenstände, beginnen beide rund vier GCDs vor dem Ende; die Heilung kommt in der Reihenfolge zuerst, und
-  Schadensgegenstände verfallen. Konstruktion: ein gemeinsames Endfenster mit so vielen GCDs, wie Heil-, Schadens- und
-  Stärkungsgegenstände zusammen gehalten werden, plus einem für das Eintreffen; darin zuerst Stärkung und Schaden, die
-  Heilung zuletzt, weil sie in den LP am Ende zählt. Preis: Das Fenster beginnt früher; ein Treffer danach senkt LP, die
-  schon aufgefüllt waren.
+  „crucible items after fight 21 (final)“ (Brett 3) nennt ihn.
+  *Gemeinsames Endfenster (A1224):* Heilung, Schaden, Stärkung und Grimoire teilen im Endkampf dieselben GCDs, ein
+  Gegenstand je GCD. Das Fenster der Schadens-, Stärkungs- und Grimoire-Gegenstände (12, 13: was auf weitere Gegner
+  wartet, geht dann) öffnet so viele GCDs vor dem Ende, wie Heil-, Schadens-, Stärkungs- und Grimoire-Gegenstände
+  zusammen gehalten werden, plus einen für das Eintreffen; das der Heilung bleibt bei ihren eigenen GCDs plus einem.
+  Damit gehen Schaden und Stärkung in den GCDs vor der Heilung, und die Heilung zuletzt, weil sie in den LP am Ende
+  zählt. Beide messen das Ende an derselben Größe: der Zeit, bis der letzte Gegner im Kampf fällt (`PackTimeToKill`);
+  ist sie unbekannt, öffnet das Fenster für Schaden und Stärkung an der Zeit des Gegners mit den meisten LP, das der
+  Heilung nicht. *Bisher* zählte jedes Fenster nur seine eigenen Gegenstände und maß das Ende an je einer anderen Größe:
+  Hielt er drei Heil- und drei Schadensgegenstände, öffneten beide rund vier GCDs vor dem Ende, die Heilung kam in der
+  Reihenfolge zuerst, und wartende Schadensgegenstände verfielen mit dem Brett. *Preis:* Ein Schadensgegenstand, der
+  auf weitere Gegner wartet, geht um die Zahl der Heilgegenstände früher und trifft vielleicht weniger von ihnen;
+  verfallen wäre er sonst ganz. *Optionen:* (0) Nullvariante: getrennte Fenster, Folge unter *Bisher*. (A) Ein Fenster
+  für alle, die Heilung zuerst: Ein Treffer nach der Heilung senkt LP, die schon aufgefüllt waren. (B) Gewählt: die
+  Heilung behält ihr Fenster am Ende, Schaden und Stärkung öffnen um die Heilgegenstände früher. *Falsifikation:* Kein
+  Defekt? Widerlegt am Code: Beide Fenster zählten je nur ihre Art. Option falsch? Die Gegenthese: Der Schaden sollte
+  zuletzt gehen, weil er auf Gegner wartet, die noch kommen. Im Endkampf zählt aber die Gesundheit am Ende für die
+  Wertung, und ein Treffer nach der Heilung nimmt ihr einen Teil; ein Schadensgegenstand, der zuletzt geht, verfällt,
+  sobald der Kampf vor seinem GCD endet. Widerlegt. Ausgeliefert, und nichts ändert sich? Hält er im
+  Endkampf keine Heilung, ist das Fenster für Schaden und Stärkung so groß wie bisher plus dem GCD des Eintreffens; mit
+  Heilung öffnet es um ihre Zahl früher. Tragende Annahme: Die Restzeit bis zum Fall des letzten Gegners ist im Endkampf
+  bekannt, bevor das Fenster öffnet; sonst öffnet es an der Zeit des Gegners mit den meisten LP. Messweg: Die Spur eines
+  Schadensgegenstands nennt die Größe des Fensters in GCDs und die Zahl der Gegenstände, die es teilen („items held
+  share them“), das Fenster um eins größer; die Vorhersage
+  `crucible-final-window-shared` prüft, dass das gemeinsame Fenster läuft, nicht die Reihenfolge der Gegenstände.
   *Optionen:* (0) Nullvariante: Heilung nur unter der Trankschwelle (Regel 1); was übrig ist, verfällt nach dem
   Endkampf – seine Meldung vom 07.11.2026. (A) Jeder übrige Heilgegenstand sofort, ohne Grenze der Überheilung: Er
   heilt nur, was dir fehlt, der Rest verfällt. (B) Gebaut: der größte, der nicht überheilt, auch über der
@@ -2139,11 +2155,10 @@ nach dem Endkampf übrig ist, ist wertlos, außer für die Gegenstandsboni (*Der
   *Abwägung im Kampf:* (B) stärkt: Ein Trank heilt früh, was er spät heilt, und hält dich höher gegen den nächsten
   großen Treffer; im Endkampf zählt er für die LP am Ende. Schwäche: Bleibt die Vorhersage der Restzeit aus, bleibt der
   Trank liegen. Chance: Ohne Gegenstandsbonus füllt der Rest die LP am Ende. Bedrohung: Das Fenster der Heilung teilt
-  die GCDs mit dem der Schadensgegenstände (*Offen, mit Preis*). (0) lässt ihn verfallen, (A) überheilt, unter (C)
-  überheilen die Begleiter danach. Es überwiegt (B).
+  die GCDs mit dem der Schadensgegenstände; das *Gemeinsame Endfenster* stellt die Heilung ans Ende. (0) lässt ihn
+  verfallen, (A) überheilt, unter (C) überheilen die Begleiter danach. Es überwiegt (B).
   *Falsifikation:* (1) *Kein Defekt:*
-  widerlegt durch seine Meldung. (2) *Option falsch:* die Gegenthese zur ausbleibenden Restzeit und das *Offen, mit
-  Preis* zum gemeinsamen Endfenster. (3) *Ausgeliefert, und nichts ändert sich?* Wenn die gehaltene Heilung die Summe
+  widerlegt durch seine Meldung. (2) *Option falsch:* die Gegenthese zur ausbleibenden Restzeit. (3) *Ausgeliefert, und nichts ändert sich?* Wenn die gehaltene Heilung die Summe
   auf dem schwersten Weg nicht übersteigt – dann ist nichts übrig.
 - *Schaden dorthin, wo er am meisten bringt (zu 13):* Jeder Schadensgegenstand hat in jedem Kampf den Wert aus Schritt
   13: die Last, die er dir erspart, wo RSR die Last kennt, sonst Potenz mal der Summe über die getroffenen Gegner aus

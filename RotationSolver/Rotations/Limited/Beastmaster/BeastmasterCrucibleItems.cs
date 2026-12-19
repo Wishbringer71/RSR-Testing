@@ -761,7 +761,7 @@ public partial class BeastmasterRotation
 		// before the buffs, so a magic one carries every attack.
 		if (slot < 0 && damage && finalFight && !TomeStands)
 		{
-			var ending = FinalFightEnding(crucible);
+			var ending = FinalFightEnding(crucible, out _);
 			for (var i = 0; i < crucible->Inventory.Length && slot < 0; i++)
 			{
 				if (TryItem(crucible, i, CrucibleItemKind.Convert, out var tome)
@@ -1130,7 +1130,8 @@ public partial class BeastmasterRotation
 			}
 		}
 
-		var ending = finalFight && FinalFightEnding(crucible);
+		var sharing = 0;
+		var ending = finalFight && FinalFightEnding(crucible, out sharing);
 		var ahead = finalFight ? null : CrucibleRoute.BattlesAhead();
 
 		// A676: the load this fight can still cost you and the enemy HP it stands on - those fighting and the kinds still to
@@ -1277,7 +1278,7 @@ public partial class BeastmasterRotation
 			+ (laysFirst.Length > 0 ? $", first {laysFirst} for {chosen.Name}, which gains from it" : string.Empty)
 			+ (bestSaves >= 0f ? $", saves {familiar!.Name}: the enemies it hits would take its HP in {bestSaves:F0} s" : string.Empty)
 			+ (savingOnly is { } lossAhead ? $", under the item bonus - it can lose {lossAhead} before the next weave" : string.Empty)
-			+ (ending ? ", final fight ends soon" : finalFight ? ", final fight"
+			+ (ending ? $", final fight ends within {sharing + 1} GCDs - {sharing} items held share them" : finalFight ? ", final fight"
 				: bestSpared > 0f ? $", spares {bestSpared:P0} of your HP here against at most {bestSparedAhead:P0} in a fight ahead"
 				: $", worth {bestWorth:F0} here against at most {bestAhead:F0} in a fight ahead");
 		return true;
@@ -1323,10 +1324,29 @@ public partial class BeastmasterRotation
 		return false;
 	}
 
-	// A665: in the final fight, whether it could end before every damage and buff item held had its GCD - by the corrected
-	// time to kill of the enemy with the most HP fighting, the one it ends with; not while that time is unknown.
-	private static unsafe bool FinalFightEnding(InstanceContentCrucibleOfTheUnbroken* crucible)
+	// A665: in the final fight, whether it could end before every item held had its GCD - by the time until
+	// the last enemy fighting falls, else the corrected time to kill of the enemy with the most HP fighting, the one it ends
+	// with; not while both are unknown. A1224 (concept 21, "Gemeinsames Endfenster"): the healing held shares these GCDs and
+	// goes last - its own window opens its count of GCDs before the end -, so this window opens that many GCDs earlier, and
+	// one more for the item to land. held: the items counted.
+	private static unsafe bool FinalFightEnding(InstanceContentCrucibleOfTheUnbroken* crucible, out int held)
 	{
+		held = 0;
+		for (var i = 0; i < crucible->Inventory.Length; i++)
+		{
+			if (TryItem(crucible, i, CrucibleItemKind.Damage, out _) || TryItem(crucible, i, CrucibleItemKind.Buff, out _)
+				|| TryItem(crucible, i, CrucibleItemKind.Convert, out _) || TryItem(crucible, i, CrucibleItemKind.Heal, out _))
+			{
+				held++;
+			}
+		}
+
+		var window = (held + 1) * DataCenter.DefaultGCDTotal;
+		if (DataCenter.IsPackTimeToKillKnown)
+		{
+			return DataCenter.PackTimeToKill <= window;
+		}
+
 		IBattleChara? last = null;
 		foreach (var hostile in DataCenter.AllHostileTargets)
 		{
@@ -1347,21 +1367,7 @@ public partial class BeastmasterRotation
 			ttk = last.GetTTK();
 		}
 
-		if (float.IsNaN(ttk))
-		{
-			return false;
-		}
-
-		var held = 0;
-		for (var i = 0; i < crucible->Inventory.Length; i++)
-		{
-			if (TryItem(crucible, i, CrucibleItemKind.Damage, out _) || TryItem(crucible, i, CrucibleItemKind.Buff, out _))
-			{
-				held++;
-			}
-		}
-
-		return ttk <= held * DataCenter.DefaultGCDTotal;
+		return !float.IsNaN(ttk) && ttk <= window;
 	}
 
 	// A665: once per run, fight and item, that a damage item waits and for whom.

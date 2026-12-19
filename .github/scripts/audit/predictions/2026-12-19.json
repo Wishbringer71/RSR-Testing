@@ -112,6 +112,13 @@
   "match": "crucible hits: .*; reflect turned [0-9]+ of [1-9][0-9]* magic hits under it since RSR loaded$"
  },
  {
+  "id": "crucible-final-window-shared",
+  "archive": "A1224",
+  "kind": "each",
+  "situation": "crucible item: .+, final fight ends within",
+  "match": "crucible item: .+, final fight ends within ([2-9]|[1-9][0-9]+) GCDs - [1-9][0-9]* items held share them"
+ },
+ {
   "id": "bell-follow-up-not-chosen",
   "archive": "A1207",
   "kind": "absent",

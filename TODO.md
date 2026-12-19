@@ -336,13 +336,6 @@ Ort: Nutzung des Horns außerhalb eines Kampfs (Horn der Rückkehr, Regel 1).
 Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
 Konzept 21, „Horn der Rückkehr“.
 
-### Crucible: Endfenster für Heilung, Schaden und Stärkung zählt je Art getrennt · N
-
-Hält er im Endkampf Heil-, Schadens- und Stärkungsgegenstände, beginnen ihre Fenster je nach eigener Zahl und teilen
-dieselben GCDs; was in der Reihenfolge hinten steht, verfällt am Ende. Ort: Über das Brett, Heilung, die keiner mehr
-braucht (K8, Regeln 1 und 13). Nächster Schritt: Konstruktion im Konzept prüfen, dann Code. Konzept 21,
-„K8: Gegenstände des Bretts“.
-
 ### Masked Carnivale: Immunitätssperre sperrt Spucksardine gegen stichimmune Gegner · N
 
 Mit der Immunitätssperre (ab Werk an) unterbricht RSR Golden Tongue der Schleime auf Stufe 2 und Guimauves auf Stufe 9
