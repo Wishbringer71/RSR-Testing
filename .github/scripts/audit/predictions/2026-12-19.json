@@ -49,6 +49,13 @@
   "match": "hit series .+ #[0-9]+ was held, the party fell to "
  },
  {
+  "id": "crucible-level-top-rank-without-odds",
+  "archive": "A1212",
+  "kind": "absent",
+  "situation": "crucible team: size - Level after the top rank, as Score without its odds",
+  "match": "crucible team: size - Level after the top rank, as Score without its odds - Score: .+ would have won [0-9]+ of"
+ },
+ {
   "id": "bell-follow-up-not-chosen",
   "archive": "A1207",
   "kind": "absent",

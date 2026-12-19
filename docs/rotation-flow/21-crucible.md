@@ -164,7 +164,7 @@ Zeilen bekommen die nächste freie.
 | Z28 | „Safewin soll einen sicheren Sieg gewährleisten bei dabei bestmöglichen Score“ (Präzisierung von Z5 und Z27, 13.12.) | Safe win in dieser Ordnung: gemessen sicher (ungemessen zählt als gefährdet), dann die meisten Punkte, dann Nachzügler. Den Kader für die Punkte wählt Safe win wie Score (Größe nach Punkten, Team einer Gattung), aber nur, wo er gemessen nicht gefährdet ist; Begleiter unter der Levelgrenze nehmen danach nur Plätze außerhalb des Kerns und der kleinsten tragenden Zahl ein, je einer nur, solange der Kader gemessen nicht gefährdet bleibt | K7, *Geltender Stand, Safe win*; `RecommendCrucibleTeam` (Safe win), `ScoreTeam`, `AddLaggers` | A1060 | Spur „crucible team: size - …“ mit dem Grund „Safe win: …“ |
 | Z29 | „Score soll durchaus ein gewisses Risiko haben, aber eine Gewinnchance über 50%, Ziel: dabei höchstmöglichen Score, Ziel legendary“ (Präzisierung von Z26, 13.12.) | Score wählt unter den Größen, die mehr als die Hälfte der gezählten Läufe des Bretts gewonnen hätten (gemessen mit Ausgang, sonst Wiedergabe ohne Sturz und ohne Rast; nach einem verlorenen Lauf in dieser Größe nur gemessene), die mit den meisten Punkten bei gewonnenem Lauf; ohne zwei gezählte Läufe die Hüllkurve mit Reserve | K7, *Score mit Risiko (Z29)*; `RiskSize`, `RunChance`, `CrucibleBoard.FamiliarRunsOf` | A1062 | Spur „crucible team: size - …“ mit dem Grund „Score: … would have won … of … runs counted on this board“, „crucible board N: run recorded - …“ |
 | Z31 | „wenn im brett alle begleiter über der maximalstufe des brettes sind, dann leveln nicht mehr anbieten" (Vorgabe, 15.11.) | Level steht nur zur Wahl, solange ein Begleiter mit bekanntem Rang unter der Levelgrenze steht; sonst spielt RSR Safe win und nennt das nächste Brett mit Nachzüglern | K7, *Angebotene Ziele (A821)*, „Level“ | A821 | Spur „crucible team: …“ mit dem Grund „Level is not offered: no familiar of known rank stands below …“ |
-| Z32 | „umgekehrt, wenn im brett kein begleiter auf maximalstufe ist, dann bonus nur anzeigen, wenn absolut sicher, dass dieser auch sicher erreicht werden kann" (Vorgabe, 15.11.) | ohne Begleiter am Cap steht Score nur zur Wahl, wenn der Score-Kader gemessen ungefährdet ist; sonst spielt RSR Safe win. Der Build weicht ab (TODO „Crucible: Score angeboten nach der Chance statt nur gemessen ungefährdet“) | K7, *Angebotene Ziele (A821)*, „Score“; `TeamEndangered` | A821 | Fenster: das gespielte Ziel und warum seine Wahl fehlt; Spur „crucible team: goal …" |
+| Z32 | „umgekehrt, wenn im brett kein begleiter auf maximalstufe ist, dann bonus nur anzeigen, wenn absolut sicher, dass dieser auch sicher erreicht werden kann" (Vorgabe, 15.11.) | ohne Begleiter am Cap wählt Score nur unter gemessen ungefährdeten Größen und Teams und steht nur zur Wahl, wenn sein Kader gemessen ungefährdet ist; sonst spielt RSR Safe win | K7, *Angebotene Ziele (A821)*, „Score“; `TeamEndangered` | A821 | Fenster: das gespielte Ziel und warum seine Wahl fehlt; Spur „crucible team: goal …" |
 | Z33 | „level auch noch, wenn begleiter unterhalb des mindestlevels des darauffolgenden brettes, ausser es gibt keine bretter mehr" (Nachtrag, 15.11.) | die Levelgrenze ist der Cap des Bretts, oder der Mindestrang des nächsten Bretts, wenn der höher liegt | K7, *Angebotene Ziele (A821)*, „Level“; `LevelLimit` | A822 | Spur „crucible team: goal … - requested … levels“ |
 | Z34 | „wenn am anfang des brettes die auswahl der begleiter mit den vorgeschlagenen übereinstimmt, dann nicht apply anzeigen, sondern start/spielen und bei pressen des buttons dann das brett starten." (Vorgabe, 15.11.) | stimmt der Kader und steht die Brettwahl offen, heißt der Knopf „Start“ und löst nur den Knopf aus, an dem das Spiel das gemessene Ereignis hinterlegt hat; „Beginnen“ einmal und nur nach dem eigenen Start; nach einem Fehlschlag kein „Start“ mehr in dieser Sitzung | K7, *Kader stimmt: Start statt Apply (A821)* | A821, A897 | Spur „crucible start: …" |
 | Z35 | seine Frage, ob RSR „auf wunsch begleiter auswählen" kann; das Spielerlebnis vor der Schwierigkeit der Umsetzung (Vorgabe, 05.11.) | RSR empfiehlt den Kader im Teamfenster und setzt ihn nur auf Knopfdruck; nie ungefragt | K7, *Ergebnis*; „K7: Kader auf Wunsch“ | A533 | Spur „crucible team: goal … - requested …“ |
@@ -1175,9 +1175,10 @@ und je Gattung, die eine Mechanik des Bretts verlangt, ein Begleiter (*Gattungen
     A703). Grund: Z29 („Score soll durchaus ein gewisses Risiko haben“) hat er für Score gegeben; eine Mehrheit
     getragener Läufe lässt bis knapp die Hälfte mit Sturz oder Niederlage zu, und das ist die „große gefahr“, die diese
     Vorgabe ausschließt. Wer das Risiko will, wählt Score. Preis: Wo Score nach der Chance verkleinert (Brett 3
-    nachgebildet 5 statt 14), bringt Level weniger Punkte für In Unterzahl. *Offen* (TODO,
-    „Crucible: Level nach dem Höchstrang übernimmt die Chance von Score“): Der Build übernimmt dort die Chance von
-    Score.
+    nachgebildet 5 statt 14), bringt Level weniger Punkte für In Unterzahl. Im Fenster steht das gespielte Ziel als
+    Score, weil Level nicht angeboten ist; die Kaderzeile beginnt mit „Level after the top rank, as Score without its
+    odds“ und nennt die Größe nach der Hüllkurve. Das Team einer Gattung gilt dort nach derselben Regel: kleiner als die Größe des
+    Bretts nur, wenn gemessen ungefährdet.
   - *Gegenthese 1 (schwächer im Kampf):* Ein Nachzügler hat weniger Werte als der Begleiter, den die gierige Wahl auf
     seinem Platz hätte. Hält teilweise: Level füllt mit den rangniedrigsten ohne Untergrenze, auf Brett 2 (empfohlen 6)
     also auch mit Rang 1 bis 5; die kämpfen nach K6 nur, wenn weniger andere leben als Hörner da sind, und eine Schwäche
@@ -1266,14 +1267,15 @@ und je Gattung, die eine Mechanik des Bretts verlangt, ein Begleiter (*Gattungen
   |---|---|---|---|
   | Level | unter der Levelgrenze zuerst, dann der niedrigste Rang; bei gleichem Rang wer eine Schwäche neu abdeckt, dann der Schwächenwert, dann wer im letzten Lauf fehlte | jeder Platz unter der Levelgrenze; fehlen welche, die niedrigsten ab ihr, bis nicht gefährdet; ist auch ein voller Kader unter der Levelgrenze gefährdet, tritt an die Stelle des schwächsten Platzes der rangniedrigste außerhalb, der mehr LP hat (eine Rolle nur gegen dieselbe) – zuerst unter der Levelgrenze, dann ab ihr –, bis nicht gefährdet | als gefährdet beim Auffüllen (volle Größe); kein Tausch eines Kaders unter der Levelgrenze (Z2) |
   | Safe win | wie Score nach der Hüllkurve (Z28, A1060), verkleinert für Punkte nur auf eine gemessen getragene Größe, gegen Gefahr nach *Verkleinern nur auf gemessen Getragenes (Z28)* (A1062); danach auf den Plätzen hinter dem Kern und der kleinsten tragenden Zahl, vom letzten an, je ein Begleiter unter der Levelgrenze, der niedrigste zuerst, nie der letzte Treffer einer Schwäche, solange der Kader gemessen nicht gefährdet bleibt | wie Score, das Team einer Gattung nur gemessen ungefährdet, unter den zulässigen das mit den meisten Punkten; ist der Kader danach nicht gemessen ungefährdet, tritt an die Stelle des schwächsten Platzes der erste Stärkere außerhalb (eine Rolle nur gegen dieselbe) | als gefährdet: getauscht, bis keiner stärker kämpft; kein Nachzügler |
-  | Score | zum Verkleinern nach Rollen, dann je Schwäche der stärkste, der sie neu trifft, dann der stärkste nach den LP auf dem Rang, mit dem er kämpft (A807, „Stärker“; ohne gezeigtes Verhältnis LP/VIT der Kampfrang), einer unter dem empfohlenen Rang zählt 0; in voller Größe der höchste Kampfrang, gegen gemessene Gefahr der Tausch nach LP wie bei Safe win (A1059); bei gleichem wer eine Schwäche neu abdeckt, dann der Schwächenwert, dann wer im letzten Lauf fehlte (Z9: reihum auch nach dem Höchstrang) | mit zwei gezählten Läufen je Rangstufe unter den Größen, deren Chance über der Hälfte liegt, die mit den meisten Punkten bei gewonnenem Lauf (Z29, A1062); sonst ab der kleinsten Zahl ab dem Kern (Rollen und jede Schwäche, höchstens die Größe des Bretts), die nicht gefährdet ist, die Größe mit den meisten Punkten für In Unterzahl und darin die größte; bringt keine kleinere Punkte, die volle Größe, außer sie ist nach dem Tausch gemessen gefährdet und eine kleinere trägt: dann die größte tragende kleinere (A1059); dann ein Team einer Gattung, wo es mehr Punkte bringt, dieselben Schwächen und Rollen hält (Rollen nur mit Begleitern, die kämpfen) und selbst nicht gefährdet ist – kleiner als die Größe des Bretts nur, wenn gemessen ungefährdet | volle Größe; ein Team einer Gattung nur in voller Größe |
+  | Score | zum Verkleinern nach Rollen, dann je Schwäche der stärkste, der sie neu trifft, dann der stärkste nach den LP auf dem Rang, mit dem er kämpft (A807, „Stärker“; ohne gezeigtes Verhältnis LP/VIT der Kampfrang), einer unter dem empfohlenen Rang zählt 0; in voller Größe der höchste Kampfrang, gegen gemessene Gefahr der Tausch nach LP wie bei Safe win (A1059); bei gleichem wer eine Schwäche neu abdeckt, dann der Schwächenwert, dann wer im letzten Lauf fehlte (Z9: reihum auch nach dem Höchstrang) | mit zwei gezählten Läufen je Rangstufe unter den Größen, deren Chance über der Hälfte liegt (ohne Begleiter am Cap nur unter den gemessen ungefährdeten, *Angebotene Ziele (A821)*), die mit den meisten Punkten bei gewonnenem Lauf (Z29, A1062); sonst ab der kleinsten Zahl ab dem Kern (Rollen und jede Schwäche, höchstens die Größe des Bretts), die nicht gefährdet ist, die Größe mit den meisten Punkten für In Unterzahl und darin die größte; bringt keine kleinere Punkte, die volle Größe, außer sie ist nach dem Tausch gemessen gefährdet und eine kleinere trägt: dann die größte tragende kleinere (A1059); dann ein Team einer Gattung, wo es mehr Punkte bringt, dieselben Schwächen und Rollen hält (Rollen nur mit Begleitern, die kämpfen) und selbst nicht gefährdet ist – kleiner als die Größe des Bretts nur, wenn gemessen ungefährdet | volle Größe; ein Team einer Gattung nur in voller Größe |
 
   Ohne Begleiter unter Rang 25 wählt Level die Größe wie Score nach der Hüllkurve, ohne die Chance von Z29 (*Nach dem
   Höchstrang*).
   *Größe des Kaders unter Score und Safe win (sein Auftrag vom 13.12.2026, Z26 bis Z29; A1059, A1060, A1062):*
   - *Geltender Stand, Score:*
     - *Score mit Risiko (Z29):* Prüft jede Größe von voller Zahl bis zum Kern in der Reihenfolge von Score. Zulässig ist
-      eine Größe, deren gezählte Läufe mehrheitlich gewonnen sind. Gewählt wird die zulässige mit den meisten Punkten
+      eine Größe, deren gezählte Läufe mehrheitlich gewonnen sind; steht kein Begleiter am Cap, muss sie zudem gemessen
+      ungefährdet sein (*Angebotene Ziele (A821)*, „Score“). Gewählt wird die zulässige mit den meisten Punkten
       bei gewonnenem Lauf: In Unterzahl (`XBMContent.BonusPoints`) und, gemittelt über ihre gewonnenen Läufe, die Punkte
       nach Stürzen (Keine Verluste bei keinem, Minimale Verluste III, II, I bei einem, zwei, drei; Zeilen 3 bis 0). Bei
       Gleichstand die größere. Ist das die volle Stufe (keine Punkte für In Unterzahl gegenüber der vollen Größe), wählt
@@ -1367,7 +1369,8 @@ und je Gattung, die eine Mechanik des Bretts verlangt, ein Begleiter (*Gattungen
     - Rest: Hält ein Begleiter einen Rollenplatz und steht kein stärkerer derselben Rolle außen, bleibt er, obwohl der
       Kader gefährdet ist (Rollen gehen vor, K7). Die Zeile sagt dann, dass der Kader weiter als gefährdet gemessen ist.
   - *Team einer Gattung:* Unter Score zählt dieselbe Chance, wo sie vorliegt; ohne sie die Hüllkurve mit einem in
-    Reserve. Unter Safe win nur ein Team, das gemessen nicht gefährdet ist, jeder Größe; unter den zulässigen das mit
+    Reserve. Steht kein Begleiter am Cap, zählt es unter Score nur gemessen ungefährdet, in jeder Größe (*Angebotene
+    Ziele (A821)*, „Score“); unter Level nach dem Höchstrang gilt die Hüllkurve ohne die Chance. Unter Safe win nur ein Team, das gemessen nicht gefährdet ist, jeder Größe; unter den zulässigen das mit
     den meisten Punkten (A1062: Prüft Safe win nur das beste, fällt es ohne Rückfall auf den gemischten Kader zurück,
     und ein gefährdetes Team voller Größe geht durch).
   - *Spur:* Jede Kaderwahl schreibt ihre Begründung als Zeile „crucible team: size - …“ in die Spur, einmal je Fenster
@@ -1624,13 +1627,16 @@ und je Gattung, die eine Mechanik des Bretts verlangt, ein Begleiter (*Gattungen
       Gefährdung auf, ohne dass einer levelt. Ist Level gewählt und nicht angeboten, spielt RSR auf diesem Brett Safe
       win (sicher, dann Punkte, Z28, A1060). Stehen alle auf Rang 25, gilt *Nach dem Höchstrang* (Größe nach der
       Hüllkurve mit einem in Reserve, nie nach der Chance von Z29).
-  - *Score* wird angeboten, wenn ein Begleiter den Cap erreicht. Steht keiner darauf, nur wenn der Score-Kader gemessen
-    ungefährdet ist (`TeamEndangered` false). „Ungemessen" oder „gefährdet" ist nicht „absolut sicher". Ist Score
-    gewählt und nicht angeboten, spielt RSR Safe win. Die Chance über der Hälfte (Z29) bietet Score nicht an: Sie regelt
-    die Größe unter Score, nicht das Angebot, und seine Vorgabe verlangt ohne Begleiter am Cap „absolut sicher“. Preis:
-    Auf einem solchen Brett spielt RSR Safe win, wo Score nach der Chance verkleinert hätte, mit weniger Punkten für In
-    Unterzahl. *Offen* (TODO, „Crucible: Score angeboten nach der Chance statt nur gemessen ungefährdet“): Der Build
-    bietet Score dort schon nach der Chance an.
+  - *Score* wird angeboten, wenn ein Begleiter den Cap erreicht. Steht keiner darauf, wählt Score nur unter Größen und
+    Teams einer Gattung, die gemessen ungefährdet sind (`TeamEndangered` false): Die Chance über der Hälfte (Z29) wählt
+    dort unter den ungefährdeten Größen, ein Team einer Gattung zählt nur ungefährdet, in jeder Größe. Angeboten wird
+    Score dann, wenn der Kader, den es so spielen würde, gemessen ungefährdet ist. „Ungemessen" oder „gefährdet" ist
+    nicht „absolut sicher". Ist Score gewählt und nicht angeboten, spielt RSR Safe win. Grund der Wahl unter den
+    ungefährdeten: Prüfte das Angebot nur den Kader nach der Chance, fiele Score ganz weg, sobald die Chance eine
+    gefährdete kleinere Größe wählt, obwohl eine ungefährdete Größe Punkte trüge; so steht Score überall zur Wahl, wo ein
+    ungefährdeter Score-Kader besteht, und dieser Kader ist der gespielte. Preis: Auf einem solchen Brett verkleinert
+    Score nicht auf eine Größe, die nur nach der Chance trägt, und bringt dort weniger Punkte für In Unterzahl als mit
+    Begleiter am Cap.
   - *Safe win* wird immer angeboten.
   - *Gespeichert bleibt seine Wahl:* Das nächste Brett bietet sie wieder an, wo sie trägt. Das Fenster hebt das
     gespielte Ziel hervor und sagt, warum seine Wahl hier fehlt.
@@ -1639,7 +1645,9 @@ und je Gattung, die eine Mechanik des Bretts verlangt, ein Begleiter (*Gattungen
     beides widerspricht seinen Vorgaben. (A) Eine nicht angebotene Wahl verwerfen statt speichern: Das nächste Brett,
     auf dem sie trüge, böte sie nicht mehr von selbst an (*Gespeichert bleibt seine Wahl*). (B) Gebaut: nur tragende
     Ziele, eine nicht angebotene Wahl spielt Safe win, das Fenster sagt warum. (C) Score nach der Chance (Z29) anbieten:
-    verworfen, seine Vorgabe verlangt ohne Begleiter am Cap „absolut sicher“ (*Score*).
+    verworfen, seine Vorgabe verlangt ohne Begleiter am Cap „absolut sicher“ (*Score*). (D) Gebaut, als Teil von (B):
+    ohne Begleiter am Cap wählt Score nur unter gemessen ungefährdeten Größen und Teams; prüfte das Angebot dagegen den
+    Kader nach der Chance, fiele Score weg, wo eine ungefährdete Größe Punkte trüge (*Score*).
   - *Abwägung im Kampf:* (B) stärkt: Nur Ziele, die auf diesem Brett tragen, stehen zur Wahl, und eine fehlende Wahl
     spielt sicher. Schwäche: Wo Score nach der Chance kleiner gespielt hätte, spielt RSR Safe win, mit weniger Punkten
     für In Unterzahl (*Score*). Chance: Die gespeicherte Wahl kehrt zurück, wo sie trägt. Bedrohung: Ohne bekannten Rang

@@ -417,23 +417,6 @@ dieselben GCDs; was in der Reihenfolge hinten steht, verfällt am Ende. Ort: Üb
 braucht (K8, Regeln 1 und 13). Nächster Schritt: Konstruktion im Konzept prüfen, dann Code. Konzept 21,
 „K8: Gegenstände des Bretts“.
 
-### Crucible: Score angeboten nach der Chance statt nur gemessen ungefährdet · N
-
-Steht auf einem Brett kein Begleiter am Cap, bietet RSR Score schon an, wenn ein kleinerer Kader in mehr als der
-Hälfte der gezählten Läufe getragen hätte; bis knapp die Hälfte der Läufe in dieser Größe endet mit Sturz oder
-Niederlage, obwohl seine Vorgabe dafür „absolut sicher“ verlangt.
-Ort: Angebot von Score.
-Nächster Schritt: Code.
-Konzept 21, „Angebotene Ziele (A821)“.
-
-### Crucible: Level nach dem Höchstrang übernimmt die Chance von Score · N
-
-Stehen alle Begleiter auf 25 und bleibt das Ziel auf „Level“, spielt RSR einen Kader mit bis knapp 50 % Sturz- oder
-Verlustrisiko; seine Vorgabe nach dem Höchstrang schließt große Gefahr durch gefallene Begleiter aus.
-Ort: Größe unter Level ohne Begleiter unter Rang 25.
-Nächster Schritt: Code.
-Konzept 21, „Leveln“.
-
 ### Masked Carnivale: Immunitätssperre sperrt Spucksardine gegen stichimmune Gegner · N
 
 Mit der Immunitätssperre (ab Werk an) unterbricht RSR Golden Tongue der Schleime auf Stufe 2 und Guimauves auf Stufe 9

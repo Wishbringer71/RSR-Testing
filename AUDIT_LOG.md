@@ -38766,6 +38766,47 @@ Je bewegter Quelle die Commits seit dem ausgewerteten Stand am Diff gelesen (Klo
   Verhängnis; Wirk-Effekt 24, kein Blickname, xivapi v2) – RSR dreht dort jetzt weg. Konzept 03, „Stand der Liste“,
   nachgezogen.
 
+### A1212 · Crucible: Score ohne Begleiter am Cap nur ungefährdet, Level nach dem Höchstrang ohne Chance (19.12.2026)
+
+Auftrag „todo im vollen loop abarbeiten“ (19.12.2026), Beastmaster-Vorrang; zwei Defekte aus A1164.4, A1165.2, A1165.3
+und A1174.1 (offen seit A1200). Konzept 21, *Angebotene Ziele (A821)*, *Nach dem Höchstrang*, *Score mit Risiko (Z29)*.
+- *Fehler 1 (Z32):* Ohne Begleiter am Cap bot `BeastmasterCrucibleTeam` Score schon an, wenn der Kader nach der Chance
+  mehr als die Hälfte der gezählten Läufe gewonnen hätte (`Majority`). Bis knapp die Hälfte der Läufe in dieser Größe
+  endet dann mit Sturz oder Niederlage; seine Vorgabe verlangt dort „absolut sicher“.
+- *Fehler 2 (Nach dem Höchstrang):* Level mit allen Begleitern auf Rang 25 spielte als Score mit der Chance von Z29
+  (`ScoreTeam(…, true)`), also mit demselben Risiko; seine Vorgabe schließt dort „große gefahr“ durch gefallene
+  Begleiter aus.
+- *Optionen:* (0) Nullvariante: beides bleibt, Widerspruch zu Z32 und *Nach dem Höchstrang*. (B) wie im Konzept: Angebot
+  nur, wenn der Kader nach der Chance gemessen ungefährdet ist. (D) ohne Begleiter am Cap wählt Score nur unter
+  gemessen ungefährdeten Größen und Teams einer Gattung und wird angeboten, wenn der so gewählte Kader gemessen
+  ungefährdet ist. Für Fehler 2: Level ohne Chance nach der Hüllkurve mit einem in Reserve (Konzept), oder wie Safe win
+  nur auf gemessen getragene Größen (strenger als das Konzept, das für Level die Hüllkurve nennt).
+- *Abwägung im Kampf:* (B) lässt Score ganz wegfallen, sobald die Chance eine gefährdete kleinere Größe wählt, auch wo
+  eine ungefährdete Größe Punkte für In Unterzahl trüge; RSR spielt dann Safe win mit weniger Punkten. (D) bringt den
+  Nutzen von (B) ohne diesen Preis: Score steht überall zur Wahl, wo ein ungefährdeter Score-Kader besteht, und der
+  gespielte Kader ist dieser. Schwäche von (D): ohne Begleiter am Cap keine Verkleinerung nur nach der Chance, also
+  weniger Punkte als mit Begleiter am Cap; das verlangt Z32. Gewählt (D); Level nach der Hüllkurve (Konzept), weil Safe
+  win als Ziel daneben besteht und Level nach dem Höchstrang Punkte sucht.
+- *Falsifikation:* (1) *Kein Defekt:* widerlegt am Code: `scoreOffered` nahm `Majority(odds)` als Angebot, und der Zweig
+  „Level, alle auf 25“ rief `ScoreTeam` mit Risiko. (2) *Option falsch – ungefährdet nach der Hüllkurve ist nicht
+  „absolut sicher“:* Die Hüllkurve rechnet die gemessenen Verluste mit einem in Reserve; Safe win verlangt zusätzlich
+  einen gemessen getragenen Lauf. Das Konzept setzt für Z32 `TeamEndangered` false als „absolut sicher“ (A821, geprüft
+  in A1165); ungemessen bleibt nicht angeboten. Hält nicht. (3) *Ausgeliefert, nichts ändert sich:* Wenn er Score nur
+  auf Brettern mit Begleiter am Cap wählt oder nie Level mit allen auf 25 spielt; dann gilt das alte Verhalten, das dort
+  richtig ist.
+- *Umsetzung:* `TeamSizing` (Odds, SafeOdds, Envelope, Measured) ersetzt `bool risk` in `ScoreTeam`, `RiskSize` und
+  `GambitTeam`. SafeOdds: `RiskSize` lässt nur Größen mit `TeamEndangered` false zu, `GambitTeam` nur ungefährdete
+  Teams. Das Angebot prüft den Kader, den Score spielen würde, das Team einer Gattung eingeschlossen. Level nach dem
+  Höchstrang: Envelope; die Kaderzeile beginnt mit „Level after the top rank, as Score without its odds“. Der Grundtext
+  „Score is not offered …“ nennt die Chance nicht mehr.
+- *Vorhersage:* „crucible-level-top-rank-without-odds“ (`predictions/2026-12-19.json`): Nach einer Kaderzeile „Level
+  after the top rank …“ steht darin nie „would have won … of“. Von Hand: Auf einem Brett ohne Begleiter am Cap und mit
+  Ziel Score nennt die Kaderzeile unter Score gemessene Verluste („losses measured for this team“), nie „no losses
+  measured for this team yet“; ungemessen steht stattdessen „Score is not offered …“ und Safe win wird gespielt.
+  Widerlegt ist sie durch eine Score-Zeile mit „no losses measured“ auf einem solchen Brett.
+- *Prüfgrad:* statisch am Code, Compile (0 Fehler, 1 Warnung RS005), Prüfskripte; Laufzeit nicht beobachtet. Keine
+  Prüfrunde (Konzept 21 hat seine Runde verbraucht; die Anforderung Z32 ist unverändert).
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
