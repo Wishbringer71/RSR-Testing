@@ -37751,6 +37751,49 @@ Schritt 3 seines Auftrags vom 16.12.2026, am Stand 62ca1236a: Konzepte 13 (Fläc
   oder keine bei unlesbarer Schnittstelle zeigt, dass die Änderung nicht wirkt. Nicht maschinenlesbar: Ob die
   Schnittstelle unlesbar war, schreibt die Spur sonst nirgends.
 
+### A1193 · Schritt 3: Code gegen Konzepte 07 und 11, 13 Funde geprüft (19.12.2026)
+
+Schritt 3 seines Auftrags vom 16.12.2026, am Stand 9b6c1fdb0: Konzepte 07 (Heilzielwahl) und 11 (Wiederbelebung) gegen
+den Code; jeden der 13 Funde (07-1 bis 07-8, 11-9 bis 11-13) habe ich selbst geprüft und eingeordnet.
+- *C, 07-2 Überlassen an den HoT:* Die Untergrenze galt schon nach dem ersten Treffer auf irgendein Mitglied als
+  gemessen, auch nach einem Autoangriff auf den Tank; dann lag sie auf der kritischen Linie, und ein Mitglied knapp
+  darüber wurde seinem HoT überlassen, ohne dass RSR wusste, was ein Unangegriffener hier abbekommt. Konzept 07 (T3)
+  verlangt die Messung an einem Mitglied ohne Aggro. `HotCarry` zählt jetzt nur solche Treffer (`_anyUnattackedHit`). Im
+  Kampf: In einem Gebiet, in dem bisher nur der Tank getroffen wurde, heilt RSR nach den Schwellen wie ohne die Regel.
+- *C, 07-3:* Unter „Only heal yourself as a non-healer“ setzt `ShouldHealSelf` die Einzelflaggen und fragte das
+  Überlassen nicht; T1 verlangt es für jede Heilflagge. Jetzt überlässt es den Spieler seinem HoT wie jedes Mitglied
+  (mit Beobachtung und Lernen über `NoteLeftAlone`). Im Kampf: Ein Rotmagier wirkt Vercure nicht mehr, während der HoT
+  des Heilers ihn ohne Gefahr trägt.
+- *C, 07-4:* Der Selbst-Kurzschluss der Heilzielwahl prüfte keinen Schutz; ein Gunbreaker unter Meteoritenfall bei 1 LP
+  nahm sich mit Aurora vor jedem Mitglied, das am nächsten Treffer stirbt. Das Konzept stellt Geschützte in jeder Stufe
+  zuletzt; der Kurzschluss gilt jetzt nur ungeschützt (`IsUnprotectedForHealing`), wie die Rollen-Kurzschlüsse.
+- *C, 11-9:* „Heal and protect yourself while the raise protection lasts“ sagt „Off: you act as usual right away“; der
+  Code wartete dann das ganze Schutzfenster ab (Upstreams Sperre). Der Text bindet: Mit der Option aus wartet jetzt
+  nichts mehr. Der Text stammt aus der Kürzung der Tooltips (A891), nicht aus einer Entscheidung von ihm; Konzept 11
+  nennt die Stellung jetzt mit Preis (ein angekündigter Treffer im Fenster trifft ihn mit rund 20 % LP). Ab Werk an,
+  dort unverändert.
+- *K, Konzept 07 berichtigt:* 07-1 die Option heißt „Benediction only as the last resort“, die vier Optionen „… only as
+  the last resort“; 07-5 die Rückfälle von `FindHealTarget` (Tank-Haltung, erstes Mitglied) können ohne Bedarfsfilter
+  einen Vollen nehmen (Synastry); 07-6 das Webfenster ist gemessen (Sperre samt Rest), 0,5 s nur vor der ersten Messung,
+  sieben Stellen in 07 und vier in 11; 07-7 Regen unter Walking Dead; 07-8 voller Optionsname.
+- *K, Konzept 11 berichtigt:* 11-10 der GCD-Pfad wählt Spontaneität als Rückfall (`RaiseSpell`); 11-11 mit
+  `RaisePlayerFirst` gehen auch `StopEnemyCast` und `SleepFurtherAttacker` vor; 11-12 `CanDoAnAction` hält auch die
+  Phönixfeder im Fenster vor dem GCD zurück; 11-13 die Filterliste von `GetDeath` vollständig.
+- *Prüfmittel:* `check_emergency_heal_threat.py` hielt die alte Form von 07-2 fest (Flagge bei jedem Treffer) und schlug
+  nach der Behebung an. Berichtigt, mindestens so streng: Es verlangt die Flagge und die Untergrenze nur im Zweig ohne
+  Aggro, genau eine Stelle, die einen Treffer als gemessen zählt, und neu die Leserstelle aus 07-3 in `ShouldHealSelf`;
+  Selbsttest je Teil, dazu der Fall „Flagge außerhalb des Zweigs“. Regressionsfall: am Stand 9b6c1fdb0 meldet es fünf
+  Befunde, am behobenen keinen.
+- *Eigener Fehler:* Mein Kommentar zu 07-4 nannte einen Abschnitt „Geschützte stehen in jeder Stufe zuletzt“, den
+  Konzept 07 nicht hat; `check_concept_refs.py` fand es, berichtigt auf „Die Rangfolge der Zielwahl“.
+- *Umfang:* 13 von 13 Funden eingeordnet: 4 C (07-2, 07-3, 07-4, 11-9), 9 K, keiner verworfen.
+- *Prüfgrad:* statisch am Code, Prüfskript, Compile (0 Fehler); keine Laufzeitbeobachtung.
+- *Vorhersage:* `DefenseTrace.log` einer Sitzung in einem Gebiet, in dem nur der Tank getroffen wurde: keine Zeile „heal
+  over time left alone“, bis ein Mitglied ohne Aggro getroffen wurde; eine solche Zeile davor zeigt, dass 07-2 nicht
+  wirkt. Nicht maschinenlesbar eingetragen: Die Spur schreibt keinen Treffer, das Urteil braucht den ACT-Mitschnitt
+  (Zeilen 21/22 auf Mitglieder, die kein Gegner anvisiert). Für 11-9 mit der Option aus: im ACT-Mitschnitt endet Status
+  418 (Transcendent) mit der ersten Aktion nach der Annahme statt nach 5 s.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

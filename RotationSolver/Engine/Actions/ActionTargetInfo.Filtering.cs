@@ -867,9 +867,12 @@ public partial struct ActionTargetInfo
 				// Without the second check, any other member raising the heal flag would let the
 				// bearer heal itself out of the trigger through this path. It also asks whether the
 				// action can reach the player at all (upstream, c3fac720b): an action that only targets
-				// others, Nascent Flash for one, returned the player here and so was never cast.
+				// others, Nascent Flash for one, returned the player here and so was never cast. A protected player stays out
+				// as the role passes keep protected members out: under Superbolide at 1 HP he would come before every member
+				// about to die (concept 07, "Die Rangfolge der Zielwahl").
 				var player = Player.Object;
 				if (player != null
+					&& player.IsUnprotectedForHealing()
 					&& !player.HasStatus(false, StatusHelper.HealingIneffectiveStatus)
 					&& !ObjectHelper.PlayerIsHeldForDeathTrigger()
 					&& ObjectHelper.GetForecastPlayerHealthRatio(instant) <= Service.Config.HealthSelfRatio)

@@ -202,23 +202,32 @@ HOT_PARTS = (
      re.compile(r'!DataCenter\.LastResortDeficit\([^;]*DataCenter\.DefaultGCDRemain\s*\+\s*DataCenter\.DefaultGCDTotal'
                 r'\s*\+\s*DataCenter\.DefaultGCDTotal\)')),
 )
-# What the parts read has to be measured: the floor stays out of reach until a hit on the party was seen, a hit on
-# an unattacked member raises it, a new area starts it anew; a member without a course yet counts as falling.
+# What the parts read has to be measured: the floor stays out of reach until a hit on an unattacked member was seen -
+# a hit on a member an enemy attacks says nothing about what reaches the others -, such a hit raises it, a new area
+# starts it anew; a member without a course yet counts as falling.
 HOT_MEASURE = (
-    ('the floor out of reach before any hit',
-     re.compile(r'_anyHit\s*\?\s*Service\.Config\.HealthForDyingTanks\s*\+\s*largest\s*:\s*float\.PositiveInfinity')),
+    ('the floor out of reach before a hit on an unattacked member',
+     re.compile(r'_anyUnattackedHit\s*\?\s*Service\.Config\.HealthForDyingTanks\s*\+\s*largest\s*:\s*'
+                r'float\.PositiveInfinity')),
     ('the floor raised by a hit on an unattacked member',
-     re.compile(r'if\s*\(\s*!attacked\s*&&\s*sum\s*>\s*_largestUnattacked\s*\)\s*\{\s*_largestUnattacked\s*=\s*sum;')),
+     re.compile(r'if\s*\(\s*!attacked\s*\)\s*\{\s*_anyUnattackedHit\s*=\s*true;\s*_largestUnattacked\s*=\s*'
+                r'MathF\.Max\(\s*_largestUnattacked\s*,\s*sum\s*\)\s*;')),
     ('the hits of one tick summed', re.compile(r'var\s+sum\s*=\s*sameTick\s*\?\s*hit\.Sum\s*\+\s*share\s*:\s*share;')),
-    ('the floor reset with the area', re.compile(r'_largestUnattacked\s*=\s*0f;\s*_anyHit\s*=\s*false;')),
+    ('the floor reset with the area', re.compile(r'_largestUnattacked\s*=\s*0f;\s*_anyUnattackedHit\s*=\s*false;')),
     ('a member without a course counting as falling',
      re.compile(r'if\s*\(\s*!_course\.TryGetValue\(id,\s*out\s+var\s+course\)\s*\)\s*\{\s*return\s+true;')),
 )
+HOT_MEASURED = re.compile(r'_anyUnattackedHit\s*=\s*true')
 # Asked only below the threshold and noted there: the watch and the trace count a heal really held back (code review of
 # 10.12.2026; concept 07, "Lernen im Spiel").
 HOT_SINGLE = re.compile(r'if\s*\(\s*h\s*>=\s*threshold\s*\)\s*\{\s*return\s+false;\s*\}(?:\s*//[^\n]*)*'
                         r'\s*if\s*\(\s*leaveToHot\s*&&\s*HotCarry\.CarriesOutOfDanger\(target\)\s*\)\s*\{\s*'
                         r'HotCarry\.NoteLeftAlone\(target\);\s*return\s+false;')
+# The player's own single heal flags under "Only heal yourself as a non-healer" leave him alone as well (concept 07,
+# "Ohne Gefahr trägt der HoT").
+HOT_SELF = re.compile(r'\|\|\s*h\s*>=\s*threshold\s*\)\s*\{\s*return\s+false;\s*\}(?:\s*//[^\n]*)*'
+                      r'\s*if\s*\(\s*HotCarry\.CarriesOutOfDanger\(Player\.Object\)\s*\)\s*\{\s*'
+                      r'HotCarry\.NoteLeftAlone\(Player\.Object\);\s*return\s+false;')
 HOT_AREA = re.compile(r'&&\s*AnyBelowNotCarried\(threshold,\s*instant\)')
 HOT_AREA_COUNT = re.compile(r'Below\(member,\s*threshold,\s*instant\)\s*&&\s*!HotCarry\.CarriesOutOfDanger\(member\)')
 HOT_AREA_BELOW = re.compile(r'bool\s+Below\([^)]*\)\s*\{[^}]*GetForecastHealthRatio\(instant\)\s*<\s*threshold')
@@ -510,6 +519,9 @@ def check_hot(text):
     problems = ['CarriesOutOfDanger no longer reads %s' % name for name, pattern in HOT_PARTS
                 if pattern.search(body) is None]
     problems += ['HotCarry no longer has %s' % name for name, pattern in HOT_MEASURE if pattern.search(text) is None]
+    if len(HOT_MEASURED.findall(text)) != 1:
+        problems.append('HotCarry counts a hit as measured outside the unattacked branch: a hit on the tank alone '
+                        'puts the floor on the dying threshold')
     return problems
 
 
@@ -518,6 +530,9 @@ def check_hot_readers(text):
     problems = []
     if HOT_SINGLE.search(text) is None:
         problems.append('the single heal thresholds no longer ask CarriesOutOfDanger: the rule decides nothing')
+    if HOT_SELF.search(text) is None:
+        problems.append('the own single heal thresholds no longer ask CarriesOutOfDanger below the threshold: a '
+                        'non-healer heals himself while a heal over time carries him')
     if HOT_AREA.search(text) is None:
         problems.append('the area heal threshold no longer asks for a member not left to his heal over time')
     if HOT_AREA_COUNT.search(text) is None or HOT_AREA_BELOW.search(text) is None:
@@ -1087,13 +1102,13 @@ def self_test():
         {
             lock (_hitGate)
             {
-                _anyHit = true;
                 var sameTick = _hits.TryGetValue(memberId, out var hit) && now - hit.Start <= DotTickTracker.TickMs;
                 var sum = sameTick ? hit.Sum + share : share;
                 _hits[memberId] = (sameTick ? hit.Start : now, sum, now);
-                if (!attacked && sum > _largestUnattacked)
+                if (!attacked)
                 {
-                    _largestUnattacked = sum;
+                    _anyUnattackedHit = true;
+                    _largestUnattacked = MathF.Max(_largestUnattacked, sum);
                 }
             }
         }
@@ -1120,12 +1135,12 @@ def self_test():
             {
                 _hits.Clear();
                 _largestUnattacked = 0f;
-                _anyHit = false;
+                _anyUnattackedHit = false;
             }
         }
         private static float Floor(out float largest)
         {
-            return _anyHit ? Service.Config.HealthForDyingTanks + largest : float.PositiveInfinity;
+            return _anyUnattackedHit ? Service.Config.HealthForDyingTanks + largest : float.PositiveInfinity;
         }
         private static bool FellWithinTick(ulong id, uint hp)
         {
@@ -1150,8 +1165,10 @@ def self_test():
             ('the fall within a tick', '!FellWithinTick(id, member.CurrentHp)', 'true'),
             ('the announced damage within two heal GCDs', ' + DataCenter.DefaultGCDTotal + DataCenter.DefaultGCDTotal)',
              ' + DataCenter.DefaultGCDTotal)'),
-            ('the floor out of reach before any hit', ': float.PositiveInfinity;', ': 1f;'),
-            ('the floor raised by a hit on an unattacked member', '!attacked && ', ''),
+            ('the floor out of reach before a hit on an unattacked member', ': float.PositiveInfinity;', ': 1f;'),
+            ('the floor raised by a hit on an unattacked member', 'if (!attacked)', 'if (true)'),
+            ('the floor raised by a hit on an unattacked member', 'MathF.Max(_largestUnattacked, sum)', 'sum'),
+            ('outside the unattacked branch', 'var sameTick', '_anyUnattackedHit = true;\n                var sameTick'),
             ('the hits of one tick summed', 'hit.Sum + share : share;', 'share : share;'),
             ('the floor reset with the area', '_largestUnattacked = 0f;', ''),
             ('a member without a course counting as falling', 'return true;\n            }\n        }', 'return false;\n            }\n        }')):
@@ -1162,6 +1179,18 @@ def self_test():
             raise AssertionError('a heal over time rule without %s went unnoticed' % name)
 
     good_readers = '''
+        if (!Player.Object.TryHealSingleThreshold(x, out var threshold) || h >= threshold)
+        {
+            return false;
+        }
+
+        // Concept 07.
+        if (HotCarry.CarriesOutOfDanger(Player.Object))
+        {
+            HotCarry.NoteLeftAlone(Player.Object);
+            return false;
+        }
+
         if (h >= threshold)
         {
             return false;
@@ -1201,7 +1230,10 @@ def self_test():
             ('the members an area heal is held back for', 'HotCarry.NoteLeftAlone(member);', ''),
             ('the single heal thresholds', 'HotCarry.NoteLeftAlone(target);', ''),
             ('the single heal thresholds', 'if (h >= threshold)', 'if (h > 2f)'),
-            ('the cast stop', 'leaveToHot: false', 'leaveToHot: true')):
+            ('the cast stop', 'leaveToHot: false', 'leaveToHot: true'),
+            ('the own single heal thresholds', 'if (HotCarry.CarriesOutOfDanger(Player.Object))', 'if (false)'),
+            ('the own single heal thresholds', 'HotCarry.NoteLeftAlone(Player.Object);', ''),
+            ('the own single heal thresholds', '|| h >= threshold)', ')')):
         if not any(name in p for p in check_hot_readers(good_readers.replace(old, new))):
             raise AssertionError('the heal over time readers without %s went unnoticed' % name)
 

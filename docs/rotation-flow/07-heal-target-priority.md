@@ -221,8 +221,7 @@ für jeden unter 30 % frei, auch für den Wiederbelebten unter Schutz und vor ei
 nächsten Tankschaden. (a) Die Regel dieses Abschnitts. (b) Frisch Wiederbelebte ganz von Benediktion ausnehmen: verfehlt
 seine Vorgabe, die sie bei einem Treffer nach dem Fenster zulässt, und den Rest seiner Präzisierungen. (c) Benediktion
 in der Reihenfolge nach Tetragrammaton stellen, ohne zu rechnen: gibt Tetragrammaton auch dort aus, wo es nicht reicht,
-und schiebt Benediktion um eine Ausführungssperre hinter einen Treffer, der gleich landet. (d) Rückbau: die Option
-„…only on a target in danger“ aus. *Abwägung:* (a) Stärken: Die Vollheilung bleibt für den Fall, für den sie da ist; der
+und schiebt Benediktion um eine Ausführungssperre hinter einen Treffer, der gleich landet. (d) Rückbau: die Option „Benediction only as the last resort“ aus. *Abwägung:* (a) Stärken: Die Vollheilung bleibt für den Fall, für den sie da ist; der
 Gefährdete bekommt die günstigeren Heilungen, die ihn nach seinen Worten meist tragen. Schwächen: Ein gemessener Anteil
 kann den Treffer unterschätzen (die Tabellen behalten den kleinsten oder einen gealterten Wert); dagegen die Linie der
 kritischen Klasse als Rest und das Lernen nach dem ersten Fehlschlag. Chancen: Mit jedem Messwert wird die Regel
@@ -405,8 +404,7 @@ GCD-Heilungen, „Gilt für jeden Heiler, nicht nur den Weißmagier“), der Aus
   Mitglied erreicht, zählt; ohne Messwert ungemessen; die Freigabe hält bis nach der Landung. (b) Wie (a), doch
   zusätzlich ungelistete Flächentreffer in eine eigene Tabelle messen, die nur der letzte Ausweg liest, sodass ein
   kleiner Wurf nach seinem ersten Treffer gemessen zählt. (c) Wie (a), dazu je Aktion lernen, dass sie in Wellen
-  wiederkehrt, mit Abstand und Dauer, und die nächste Welle zählen, bevor ihre Zauberleiste erscheint. (d) Rückbau: die
-  Option „…only on a target in danger“ aus. Für Würfe ohne Fläche: (e1) nie zählen, (e2) immer zählen, (e3) zählen,
+  wiederkehrt, mit Abstand und Dauer, und die nächste Welle zählen, bevor ihre Zauberleiste erscheint. (d) Rückbau: die Optionen „… only as the last resort“ aus. Für Würfe ohne Fläche: (e1) nie zählen, (e2) immer zählen, (e3) zählen,
   außer die gelernte Wirkung zeigt eine Stärkung eines Gegners.
 - *Abwägung.* (a) Stärke: Der Wurf, der den Tank am 13.12. tötete, gibt die Vollheilung frei, sobald seine Zauberleiste
   steht, und bis nach seiner Landung, sodass ein Heiler, der gerade einen GCD wirkt, sie danach noch weben kann; mit ihm
@@ -538,8 +536,7 @@ an): Im Kampf außerhalb von PvP ist ein Mitglied dem HoT überlassen, solange a
   Linie, sie kostet keinen Schadens-GCD, und ihre Überheilung fällt in eine Pause. Ausgenommen ist auch der Abbruch
   eines Heilzaubers („Einen Heilzauber abbrechen, den andere überflüssig gemacht haben“): Sein Text nennt die Schwelle,
   er liest sie ohne das Überlassen. Entschieden wird je Mitglied einmal im Bild. Die Heilschwellen der Jobs (Konzept 08,
-  „Der Verbraucher: vorausberechnete Gesundheit statt zweiter Mechanismus“) und „Only heal yourself as a non-healer“
-  fragen ihre eigenen Schwellen; das Überlassen erreicht sie über die Flaggen und die Zielwahl. Betroffen sind alle
+  „Der Verbraucher: vorausberechnete Gesundheit statt zweiter Mechanismus“) und „Only heal yourself as a non-healer“ fragen ihre eigenen Schwellen; das Überlassen erreicht sie über die Flaggen und die Zielwahl. Unter „Only heal yourself as a non-healer“ setzt die Selbstfrage die Einzelflaggen (`StateUpdater.ShouldHealSelf`); sie überlässt den Spieler seinem HoT wie jede andere Flagge ein Mitglied, sonst wirkte ein Rotmagier Vercure oder ein Tank seine Selbstheilung, während der HoT des Heilers ihn ohne Gefahr trägt. Betroffen sind alle
   Rotationen, die die Flaggen lesen, fremde und die der Nicht-Heiler eingeschlossen. Außerhalb des Kampfes gilt
   „Heilung außerhalb des Kampfes“. Fällt eine Bedingung, gelten die Schwellen (`HealthSingleSpell`, mit HoT
   `HealthSingleSpellHot`), und vor einem Treffer, der es gefährdet, die Heilung davor (Konzept 08,
@@ -596,7 +593,7 @@ HoT heilt, der Schadens-GCD, der sonst kommt, nicht. Anlass: Ultima's Bane (Stuf
 stand im Lauf 7 s bei 5 bis 7 % HP, RSR wirkte dreimal Windra; Regena, die einzige Heilung ohne Wirkzeit auf dieser
 Stufe (Afflatus Solace erst ab 52), sperrte `RegenHeal` (30 %), Vitra geht im Lauf nicht, Benediktion war seit 20:22:46
 in der Abklingzeit. Je Job:
-- *Weißmagier:* Regen unter `RegenHeal` nur, solange weder Cure II noch Cure wirkbar ist (gebaut). Der Optionstext nennt
+- *Weißmagier:* Regen unter `RegenHeal` nur, solange weder Cure II noch Cure wirkbar ist (gebaut), und unter Walking Dead: Dort heilt sich der Dunkelritter durch Angriffe selbst, und ein HoT ist die leichte Hilfe, die er braucht (Konzept 09). Der Optionstext nennt
   das.
 - *Astrologe:* Aspected Benefic geht in Bewegung schon ohne Schwelle (`IsMoving ||` in `HealSingleGCD`).
 - *Gelehrter, Weiser:* Manifestation und Eukrasian Diagnosis tragen keine solche Sperre.
@@ -656,7 +653,7 @@ Gesundheitswerte darin sind vorausberechnet (`GetForecast*`, hinter `HealAheadOf
 | 3a | mit `HealTargetByDanger` (ab Werk an): Klassen 2 und 3 (`DangerClassTarget`) | siehe „Gefährdungsklassen statt einer Kette von Kurzschlüssen“ |
 | 3b | ohne: Heiler ≤ `HealthHealerRatio` (0,40), dann Tank ≤ `HealthTankRatio` (0,45), dann niedrigster Prozentsatz | — |
 
-Geschützte (Unverwundbare) stehen in jeder Stufe zuletzt. „Klasse 1 vor den Rollen-Kurzschlüssen“ und
+Geschützte (Unverwundbare) stehen in jeder Stufe zuletzt; der Spieler selbst gewinnt Stufe 2 nur ungeschützt, sonst steht er in der Rangfolge danach. Ein Gunbreaker unter Meteoritenfall (Superbolide) steht absichtlich bei 1 LP und nähme mit Aurora sonst sich selbst vor einem Mitglied, das am nächsten Treffer stirbt. „Klasse 1 vor den Rollen-Kurzschlüssen“ und
 „Die Schwellen 45/40 und die Rangfolge in Klasse 2“ begründen die Rangfolge an den Fällen, die sie entscheidet.
 
 **Die Schwellen sind Zielwahlschwellen, keine Heilschwellen.** Ob überhaupt geheilt wird, entscheiden die
@@ -714,7 +711,7 @@ Kampf* ganz aus.
 ### Bodenflächen dort, wo die Gruppe steht
 
 **Sachstand (A398):** Eine freundliche Fläche mit Bodenziel – Sacred Soil, Asylum, Earthly Star, Liturgy of the
-Bell – geht nach den eigenen Wahlen des Spielers („Always place them on yourself", „Place them on the party tank")
+Bell – geht nach den eigenen Wahlen des Spielers („Always place them on yourself", „Place them on the party tank when there is one")
 an die übliche Stelle von Upstream: einen gespeicherten Punkt des Gebiets, in Prüfungen und Raids zu acht ohne
 gespeicherten Punkt die Arenamitte (0/0 oder 100/100, der nähere), sonst den Boss, sonst einen Punkt beim
 angegriffenen Mitglied, sonst den Spieler. Diese Stelle verlangte nur, dass irgendwer im Kreis steht. Mit „Place
@@ -725,7 +722,7 @@ Gleichstand bleibt die übliche Stelle, unter mehreren gleich guten die, um die 
 **Jede Stelle hält vor dem Spiel (Upstream 7.5.8.11, 513ed3739, ausgewertet A971):** Die übliche Stelle und jede
 Stelle an einem Mitglied werden auf die Reichweite weniger einen halben Yalm gekürzt, auf den Boden gelegt (ein Strahl
 2,5 Yalm über bis 6 Yalm unter dem Punkt), und eine Stelle gilt nur, wenn ihr Höhenunterschied zum Spieler die Reichweite
-nicht übersteigt und der Spieler sie sieht (Strahl von Augenhöhe). „Place them on the party tank“ nimmt zuerst einen
+nicht übersteigt und der Spieler sie sieht (Strahl von Augenhöhe). „Place them on the party tank when there is one“ nimmt zuerst einen
 Tank in Haltung, dann einen ohne, und nur, wenn die gekürzte Stelle ihn noch deckt. Lehnt der Server eine Bodenfläche
 trotzdem ab (Konzept 03, „Was das Spiel hier ablehnt“), geht sie 5 s lang auf den Wirker. Im Kampf: Ohne diese Prüfung
 könnte die Fläche auf einer Treppenstufe, hinter einer Säule oder genau an der Reichweitengrenze liegen; das Spiel lehnte
@@ -1109,17 +1106,12 @@ aus dem Verlauf; der Trace nennt die Wahl nicht), dann drei auf den Tank. Benedi
 also bereit, der Tank unter Bedrohung und unter ihrer Schwelle – sie ging nicht hinaus. Die erste Fähigkeit nach der
 Kette war Assise, nach einem sofort wirkenden Zauber (17:27:27,7).
 
-**Warum es keine Lücke gab.** Zwei Sperren halten Fähigkeiten aus der letzten halben Sekunde vor dem GCD heraus: die
-Wahl (`CustomRotation.Ability`: `WeaponRemain <= 0.5f`, und `Invoke` meldet ab dem Vorlauf „Action ahead", ab Werk einem
-Viertel des GCD, nur noch den GCD) und das Drücken (`RSCommands.DoAction`: keine Fähigkeit bei
-`0 < DefaultGCDRemain <= 0.5`). Nach einem hart gewirkten Zauber bleibt bis zum nächsten GCD dessen Abklingzeit minus
+**Warum es keine Lücke gab.** Zwei Sperren halten Fähigkeiten aus dem Webfenster vor dem GCD heraus. Das Fenster ist die zuletzt gemessene Animationssperre samt dem Rest, den die Aktionen des Spielers in diesem Gebiet danach behalten, vor der ersten Messung Upstreams feste 0,5 s (`ActionHelper.AbilityClipWindow`, je Aktion `AbilityWindowFor`; Konzept 03, „Weben, Animationssperre und Latenz“). Die Sperren sind die Wahl (`CustomRotation.Ability`: keine Fähigkeit, solange `WeaponRemain` über null und im Fenster liegt, und `Invoke` meldet ab dem Vorlauf „Action ahead", ab Werk einem Viertel des GCD, nur noch den GCD) und das Drücken (`RSCommands.DoAction`: keine Fähigkeit, solange `DefaultGCDRemain` über null und im Fenster der Aktion liegt). Nach einem hart gewirkten Zauber bleibt bis zum nächsten GCD dessen Abklingzeit minus
 Wirkzeit, beide im selben Maß verkürzt durch Zaubertempo und Geistesgegenwart. Cure II wirkt 2,0 s bei 2,5 s Abklingzeit
 (Spielblatt, xivapi, 02.11.2026); es bleiben höchstens 0,5 s, an jenem Abend unter Geistesgegenwart 1,53 s Wirkzeit in
-einem GCD von 1,87 bis 1,96 s, also 0,35 bis 0,4 s. Zwischen zwei Cure II geht damit keine Fähigkeit – nicht als Zufall,
-sondern bei jedem Zaubertempo. Dasselbe gilt für jeden Heilzauber mit 2,0 s Wirkzeit: Medica II und Cure III
+einem GCD von 1,87 bis 1,96 s, also 0,35 bis 0,4 s. Zwischen zwei Cure II geht damit keine Fähigkeit – nicht als Zufall, sondern bei jedem Zaubertempo, solange das Fenster diese Lücke deckt: vor der ersten Messung immer, gemessen, solange Sperre und Rest 0,5 s erreichen (ob sie es immer tun, ist unbelegt). Dasselbe gilt für jeden Heilzauber mit 2,0 s Wirkzeit: Medica II und Cure III
 (Weißmagier), Adloquium und Succor (Gelehrter), Prognosis (Weiser). Nach 1,5 s Wirkzeit – Benefic II, Helios, Helios
-Conjunction (Astrologe), Diagnosis (Weiser), Glare III und Holy III – bleibt rund eine Sekunde, abzüglich der Sperre ein
-Fenster von 0,27 bis 0,5 s je nach Tempo (`emergency_weave_model.py`).
+Conjunction (Astrologe), Diagnosis (Weiser), Glare III und Holy III – bleibt rund eine Sekunde, abzüglich des festen Fensters von 0,5 s ein Spielraum von 0,27 bis 0,5 s je nach Tempo (`emergency_weave_model.py`).
 
 *Im Kampf, am Fall vom 01.11.:* Als der GCD um 17:27:21,3 frei wurde (der erste Cure II hatte um 20,9 geendet), stand der
 Tank bei 24 % und verlor 2 300 bis 2 900 LP je Sekunde (über die letzte und die letzten zwei Sekunden gemessen); tot wäre
@@ -1155,7 +1147,7 @@ Ein falscher Alarm der Vorhersage (ein Ratensprung, der abebbt) kostet dieselbe 
 geht, entscheiden weiter ihre eigenen Bedingungen, eine Benediktion geht also nicht auf jemanden ohne Gefahr. Einen GCD, den `DoAction` schon in die Warteschlange des Spiels gegeben hat, überholt sie („Hinter dem eingereihten GCD“).
 
 **Verworfen.**
-- *Die Sperre senken* (0,5 s auf weniger): verschiebt den Fundort, nicht die Zuständigkeit (Konzept 11, „Entstehung"),
+- *Die Sperre senken* (das Fenster unter die gemessene Sperre): verschiebt den Fundort, nicht die Zuständigkeit (Konzept 11, „Entstehung"),
   und clippte jeden GCD ohne Not.
 - *In der Not sofort wirkende GCD-Heilungen vorziehen*, damit eine Lücke entsteht: jobweise verschieden und nicht immer da –
   an jenem Abend waren die Lilien gerade ausgegeben (dreimal Afflatus solatii bis 17:27:13).
@@ -1198,7 +1190,7 @@ geht dort nicht (A1040). Schild und Minderung des Dunkelritters auf das schwäch
 10, „Der Party-Zweig und der Wiederbelebte“, A1044).
 
 *Wie oft:* In jeder Kette harter Zauber gibt RSR den GCD ab dem Vorlauf ins Spiel, das ihn bis zum freien GCD hält. Rückt
-ein Mitglied erst danach in Klasse 1 – also in den letzten rund 0,5 s vor dem GCD –, träfe jede Notfallfähigkeit ohne diese Regel
+ein Mitglied erst danach in Klasse 1 – also im Fenster vor dem GCD (ohne Messung 0,5 s) –, träfe jede Notfallfähigkeit ohne diese Regel
 auf diese Sperren. Bei Benediktion heißt das: einen ganzen GCD später, nach einem Zauber von 1,5 bis 2 s.
 
 *Plattform* (FFXIVClientStructs 72cb1757, 09.12.2026, Werkzeugquelle): `ActionManager.UseAction` reiht eine Aktion ein,
@@ -1224,7 +1216,7 @@ vor dem Treffer um 10,344; das Mitglied hätte bei vollen 180.133 LP 78.078 beha
 damit ebenfalls früher und billiger. Schwächen: Jeder falsche Alarm der Klasse 1 kostet diese Verschiebung, wie auf jedem Weg.
 Chancen: Eine Aktion, die der Spieler selbst eingereiht hat, bleibt stehen, weil die Warteschlange unberührt ist.
 Bedrohungen: Ändert ein Patch `UseActionLocation`, scheitert der Druck – dann geschieht, was ohne diesen Weg geschieht. (b)
-Schwäche: wartet weiter auf den freien GCD, also bis zu 0,5 s später als (a), und schreibt Speicher des Spiels; kein
+Schwäche: wartet weiter auf den freien GCD, also bis zum Ende des Fensters später als (a), und schreibt Speicher des Spiels; kein
 Nutzen über (a). (c) Unbelegt, ob die Aktion ersetzt wird; ersetzt sie, ginge der GCD verloren, bis RSR ihn neu drückt.
 (d) Kostet in jeder Kette harter Zauber die Latenz des Einreihens, auch ohne Not, und hilft dem Mitglied, das erst nach
 dem Einreihen kippt, nicht. (e) verliert den Fall vom 01.11. *Bilanz:* (a) überwiegt; sein einziger Preis ist der, den
@@ -1232,7 +1224,7 @@ die Regel schon trug, kleiner.
 
 *Was gilt (A1036).* Hat `Invoke` eine Fähigkeit als Notfallheilung vor dem GCD gemeldet
 (`CustomRotation.EmergencyHealAhead`, gesetzt nur in diesem Zweig), lassen `IsPlayerOccupied` eine andere eingereihte
-Aktion und `CanDoAnAction` und `DoAction` die letzte halbe Sekunde vor dem GCD für sie gelten nicht; `DoAction` führt
+Aktion und `CanDoAnAction` und `DoAction` das Fenster vor dem GCD für sie gelten nicht; `DoAction` führt
 sie mit `BaseAction.UseAheadOfQueue` über `UseActionLocation` aus. Alle übrigen Sperren bleiben: die allgemeinen aus dem
 ersten *Was gilt* dieses Abschnitts (Zauber, `NoCasting`, abgeschaltete Fähigkeiten, Mudra, `HoldAutomaticAbilities`,
 Shackled Abilities, gehaltene Kanalisierung) und dazu Ausführungssperre, Pyretic, Klickabstand, Schutz nach dem
@@ -1368,8 +1360,7 @@ wurde sie, sobald jemand in Reichweite stand – auch wenn der eine unter der Li
 - Auslöser außer Reichweite: keine Füllheilung, wo ohne den Filter ein Mitglied in Reichweite geheilt würde, das sie nicht
   braucht. Für den Auslöser ändert sich nichts.
 - Ein, zwei Mitglieder unter der Linie, der Rest knapp darüber: Einzelheilung statt einer Flächenheilung über alle.
-- Seine Linie auf 100 %: Der Filter lässt jeden durch, der nicht voll ist. Die Rangfolge nimmt auch ohne den Filter nie einen
-  Vollen (ihr letzter Rückfall verlangt weniger als volle Gesundheit); die Flächenheilung zählt, wer nach der Vorausschau
+- Seine Linie auf 100 %: Der Filter lässt jeden durch, der nicht voll ist. Die Rangfolge (`GeneralHealTarget`) nimmt auch ohne den Filter nie einen Vollen (ihr letzter Rückfall verlangt weniger als volle Gesundheit). Findet sie niemanden, fällt `FindHealTarget` auf den ersten Träger einer Tank-Haltung und danach auf das erste Mitglied zurück (Upstream): im Heilpfad nur unter den Mitgliedern, die den Filter passiert haben, ohne Filter – etwa Synastry des Astrologen, das seine Zielart `TargetType.Heal` außerhalb des Heilpfads liest – auch auf einen Vollen in Tank-Haltung; die Flächenheilung zählt, wer nach der Vorausschau
   nicht voll ist, nicht nach dem Stand – ein Mitglied, das gerade fällt, zählt mit.
 - Paladin, Beschwörer, Rotmagier, Blaumagier, Spezialaktionen: dieselbe Grenze, vor ihren eigenen Schwellen.
 - Stufensynchron, allein mit Chocobo („Treat your chocobo as a party member"), Achtergruppe, Kreszentia ohne Gruppe:

@@ -716,12 +716,20 @@ internal static partial class StateUpdater
 		// The exclusions, the hold for a death trigger - relevant here for a dark knight running a rotation that heals
 		// itself - and the protected threshold, for a tank healing itself while riding its own invulnerability: the same
 		// as for every member (ObjectHelper.TryHealSingleThreshold, A432).
-		if (!Player.Object.TryHealSingleThreshold(Lerp(healSingle, healSingleHot, ratio), out var threshold))
+		if (!Player.Object.TryHealSingleThreshold(Lerp(healSingle, healSingleHot, ratio), out var threshold) || h >= threshold)
 		{
 			return false;
 		}
 
-		return h < threshold;
+		// Concept 07, "Ohne Gefahr trägt der HoT": this question sets the single heal flags under "Only heal yourself as a
+		// non-healer", so it leaves the player to his heal over time as the party's flags leave a member.
+		if (HotCarry.CarriesOutOfDanger(Player.Object))
+		{
+			HotCarry.NoteLeftAlone(Player.Object);
+			return false;
+		}
+
+		return true;
 	}
 
 	// restorable: counted for the area heal, with the deficit healing can close on him (concept 07, A544); a single heal

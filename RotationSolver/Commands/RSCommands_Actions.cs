@@ -125,7 +125,10 @@ namespace RotationSolver.Commands
 			}
 
 			// Any action begun ends the raise protection; it waits unless a heal or a defence is worth more now (A539).
-			if (StatusHelper.PlayerHasStatus(false, StatusID.Transcendent) && !MaySpendRaiseProtection(nextAction))
+			// With "Heal and protect yourself while the raise protection lasts" off nothing waits: its text says you act
+			// as usual right away (concept 11, "Nach der eigenen Wiederbelebung").
+			if (Service.Config.SpendRaiseProtection && StatusHelper.PlayerHasStatus(false, StatusID.Transcendent)
+				&& !MaySpendRaiseProtection(nextAction))
 			{
 				return;
 			}
@@ -388,7 +391,7 @@ namespace RotationSolver.Commands
 		// A539). One trace line per window and verdict.
 		private static bool MaySpendRaiseProtection(IAction nextAction)
 		{
-			if (!Service.Config.SpendRaiseProtection || !DataCenter.InCombat
+			if (!DataCenter.InCombat
 				|| (nextAction is not HpPotionItem
 					&& (nextAction is not IBaseAction action || !IBaseAction.ProtectiveChoices.Contains(action.ID))))
 			{
