@@ -38223,6 +38223,46 @@ wird nicht ausgeführt“, außerhalb des Repositorys.
   umbrochen; ein Listenpunkt in Konzept 01 verlor beim ersten Umbruch seine Einrückung, ebenso berichtigt. Zwei Zitate
   (Commit-Nachricht, ein zusammengesetzter Optionsname) hätten D3 verletzt und sind durch Bezeichner ersetzt.
 
+### A1200 · Schritt 3: Vormerkungen zu Crucible (A1157 bis A1165, A1174) am Code (19.12.2026)
+
+Schritt 3 seines Auftrags vom 16.12.2026, am Stand 1fccd1212: Die Vormerkungen der Archiveinträge A1157 bis A1165 und
+A1174 sind keine Punkte der Arbeitsliste dieses Schritts und wurden deshalb einzeln nachgeprüft. Ein Hilfsagent hat sie
+erhoben; jede Abweichung wurde danach selbst am Code geprüft.
+- *Umfang:* 37 Einzelfragen in 10 Einträgen. 27 stimmen, 4 Konzeptfehler (K), 6 Codeabweichungen (C). Davon hatte der
+  Agent A1157.4 als K eingeordnet; am Code ist es C, weil das Konzept die Reihenfolge der Regeln festlegt.
+- *C, Tauschregel (Konzept 21, K9 Regel 2 und 3):* Ein fallender Begleiter und ein Spieler, der sein Fenster nicht hält,
+  führten zu keiner Wahl: kein Zähnefletschen und kein Provozieren. Der Spieler trug dann weiter, bis er die Untergrenze
+  erreichte. Jetzt gilt Regel 2 (Provozieren, kein Zähnefletschen) nur, solange du dein Fenster hältst; sonst gibt Regel
+  3 dem Begleiter alles, auch wenn er dabei fällt. Auf einem Horn ohne Zähnefletschen bleibt es beim Heranholen, solange
+  der Begleiter nicht fällt. Konzept 21 nennt jetzt die Einstellung der Untergrenze und die Schwellen von Regel 6 samt
+  ihren Werten ab Werk.
+- *C, Heilung im Laden:* `HealShareOf` rechnete die Lebensreserve eines Mittels, das dir einen Zustand auflegt, auch
+  ohne Ausrüstung, die gegen ihn feit (A673). Jetzt zählt sie nur mit einem solchen Teil (`ResistsSelfStatus`). Das
+  Ungezähmte Bestien-Ausdauermittel zählt nie, weil gegen Pollen keine Ausrüstung feit. Konzept 21, K10 *Nur was K8
+  benutzt*, nachgezogen.
+- *C, Ladentext:* Der Zusatz „while you carry a …“ erschien bei jedem Gegenstand ohne eigene Heilung, beim
+  Ausdauermittel mit leerem Namen. Jetzt erscheint er nur, wo ein Träger genannt ist.
+- *C, Spurzeile ungemessener Kampf:* Die Zeile sagte für jeden Kampf, auf dem Brett sei keiner gemessen. Für den
+  Endkampf, der das Mittel unabhängig davon nimmt, nennt sie jetzt den Endkampf.
+- *K, Konzept 21 K10 und K15:* Ein ungemessener Kampf vor dem Endkampf zählt in der Empfehlung des Wegs so schwer wie
+  der schwerste gemessene des Bretts (`NeedNow`, A799), wie in Laden und Bonustest. Das Mittel gilt nur auf einem Brett
+  ohne gemessenen Kampf und für den Endkampf. Der Satz, die Empfehlung könne einen Abzweig sicher nennen, den der
+  Bonustest unsicher nennt, war damit falsch und ist entfernt; ebenso der Rauchbomben-Absatz und
+  `RankOffers(itemReserve)`.
+- *K, Kommentar Team:* Der Kommentar zu `core` nannte nur die Schwäche; der Code nimmt auch eine gebrauchte Rolle
+  (Heilung oder Schutz vor einem Boss, Verwandte, A698). Das Konzept bestätigt den Code; der Kommentar ist angepasst.
+- *Offen, im TODO:* A1164.4 und A1165.2 (Level nach dem Höchstrang übernimmt die Chance von Score), A1165.3 und A1174.1
+  (Score wird nach der Chance angeboten), A1162.2 (Kommentar der Reserve des Unterbrechers geht mit der Behebung).
+- *D3:* Der TODO-Eintrag zur Reserve des Unterbrechers gab den Kommentar in Anführung wieder; D3 verlangt ein solches
+  Zitat als String-Literal im Code, und ein Kommentar ist keins. Der Eintrag nennt jetzt seinen Inhalt.
+- *Vorhersage:* Im Crucible erscheint eine Zeile „Snarl: you would lose … HP in the … s until Snarl is ready again“
+  auch, wenn der Begleiter beim nächsten Treffer fiele. Das zeigt Regel 3. Widerlegt ist sie, wenn nach einer Zeile
+  „Challenge: … would lose …“ deine LP ohne Zähnefletschen bis zur Untergrenze fallen, obwohl die Zeile mehr Verlust
+  nennt, als du über der Untergrenze hältst. Ob der Begleiter fällt, schreibt keine Zeile; deshalb ist die Vorhersage
+  nicht maschinenlesbar.
+- *Prüfgrad:* statisch am Code; Build 0 Fehler, 1 Warnung (RS005); CI 78 Schritte, 0 fehlgeschlagen. Laufzeit nicht
+  beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

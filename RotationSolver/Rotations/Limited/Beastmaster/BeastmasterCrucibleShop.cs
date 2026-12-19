@@ -1521,7 +1521,7 @@ public partial class BeastmasterRotation
 			{
 				picks.Add(new CrucibleShopPick(row, ClientItemName(id, item.Name), price, $"heals {HealShareOf(item, owned):P0}"
 					+ (item.Kind == CrucibleItemKind.Heal && item.Allies ? " to you and allies" : string.Empty)
-					+ (item.Kind != CrucibleItemKind.Heal ? $" while you carry a {item.HealCarrying}" : string.Empty)));
+					+ (item.HealCarrying.Length > 0 ? $" while you carry a {item.HealCarrying}" : string.Empty)));
 			}
 		}
 

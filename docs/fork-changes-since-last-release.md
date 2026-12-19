@@ -41,6 +41,16 @@ What this release changes in the fight. For the whole distance from upstream, se
   provoke list` off, RSR provoked no enemy of the FATE you take part in at all, not even one on your healer; it now
   treats them like any other enemy: one on a party member is taken, one on another player is left to them.
 
+## Beastmaster (The Masked Crucible)
+
+- **A familiar about to fall no longer leaves you carrying past your window.** When the familiar's next loss would fell
+  it and you would not hold your own HP above `Your HP floor` until Snarl is ready again, RSR chose neither Snarl nor
+  Challenge and you kept the enemy down to the floor; it now gives the familiar everything with Snarl. While you do
+  hold your window, Challenge still takes the enemy back.
+- **The shop counts the HP reserve of an item that afflicts you only with gear that resists the affliction.** The
+  Potion of Feral Constitution, whose Pollen no gear resists, no longer counts as a heal, and its shop line no longer
+  ends in an empty "while you carry a".
+
 ## Deep dungeons
 
 - **`Deep dungeons: put further enemies that attack your party to sleep` renews a sleep only where it holds.** A

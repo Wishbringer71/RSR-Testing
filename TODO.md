@@ -31,7 +31,9 @@ konzepte in sich selbst, dann code mit konzepten abgleichen und nicht immer alle
 ist untersagt“): (1) alle Konzepte einzeln auf Fehler prüfen, ohne Code; (2) Audit je Konzept; (3) Code gegen die
 berichtigten Konzepte; danach, jeweils getrennt und in dieser Folge, die Punkte unter „Offene Arbeit“, die sein Datum
 16.12.2026 tragen: die Frage zu den Herkunftsangaben in den Regeln, der Limit Break bei Shinryu, die überflüssigen
-Heilungen, zuletzt die Plugins, die einen Limit Break verhindern können.
+Heilungen; dann seine Frage vom 19.12.2026 zu Zitaten im Code und D3 und sein Auftrag vom selben Tag, Regeln und Kommentierung
+zu trennen; zuletzt die Plugins, die einen Limit Break
+verhindern können.
 
 ## Defekte
 
@@ -359,7 +361,8 @@ Konzept 21, „Horn der Rückkehr“.
 Im ersten Lauf eines Bretts hält RSR den einzigen Seelen-Begleiter nicht zurück; auf Brett 4 fehlt er im Kampf des
 Administrators, und Confound verwirrt dich 12 s. Danach hält das Maß des ganzen Bretts ihn auch in leichten Kämpfen
 vom Horn.
-Ort: Reserve, Stufe 3 (K11).
+Ort: Reserve, Stufe 3 (K11); der Kommentar dort begründet die Reserve damit, dass der spätere Kampf an seiner Zeile
+nicht erkennbar sei; das ist widerlegt, und der Kommentar geht mit der Behebung.
 Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
 Konzept 21, „K11 – Begleiter über das Brett planen“.
 
@@ -584,6 +587,27 @@ auch die ogcds nicht sinnlos verschwenden, da man diese für spontane heilungen 
 Mana und verbrauchte Fähigkeiten, die bei einem plötzlichen Treffer fehlen. Material: die Uploads vom 16.12.2026.
 Nächster Schritt: jede Heilung der Mitschnitte gegen die Heilschwellen und den Bedarf messen (Überheilung, Stand der
 Gruppe davor, kleinstes ausreichendes Mittel), dann Konzept 07 und 08, dann Code.
+
+### Zitate im Code und die Dokumentprüfung D3
+
+Seine Frage vom 19.12.2026, gestellt mit „danach“: „ich habe schon mal die vorgabe gemacht, dass zitate nichts im code
+verloren haben. warum d3 dagegen?“ D3 (`check_doc_currency.py`) verlangt, dass ein englisches Zitat in einem Dokument
+als String-Literal im Code steht. Ohne Wirkung im Kampf. Nächster Schritt: seine Vorgabe im Wortlaut am Archiv belegen,
+klären, was D3 im Code verlangt und was es dort hineinbringt (Kommentare, Literale), und ihm die Frage beantworten;
+danach, was er dazu aufträgt. Maßstab: `code.md`, „Kommentare“; Konzept 20, „Aktualität der Dokumente“, D3.
+
+### Regeln als Arbeitsanweisungen, Konkretisierung in einer Kommentierung
+
+Sein Auftrag vom 19.12.2026, mit „danach“: „regeln sind wie gesetzestexte und verordnungen: darin stehen ebenfalls keine
+zitate oder alte ereignisse. es sind arbeitsanweisungen. konkretisierungen erfolgen in kommentierungen zu gesetzen und
+verordnungen. im loop prüfen, ob die bisherigen vermischung überhaupt sinnvoll ist. oder ob es strukturierter und
+organisierter machbar ist.“ Einordnung: Vorgabe (Regeln enthalten nur Arbeitsanweisungen, keine Zitate und keine
+Ereignisse) und Prüfauftrag (Trennung von Regel und Kommentierung). Betroffen: `CLAUDE.md`, `.claude/rules/`,
+`.claude/skills/`; heute stehen dort Zitate von ihm, Daten, A-Nummern und Fallgeschichten neben den Anweisungen. Ohne
+Wirkung im Kampf; jede Zeile davon kostet Kontext in jeder Sitzung. Nächster Schritt: im vollen Loop mit Antithese
+Optionen erheben (Nullvariante; Regeln rein, Kommentierung als eigene Datei je Regeldatei, ungeladen; Kommentierung im
+Archiv), je Option Wirkung auf die Befolgung und auf die Prüfmittel (`check_rule_files.py`, `regel.sha256`, Hooks, die
+Regeltext zitieren); dann umsetzen. Verwandt: „Herkunfts-, Fassungs- und Datumsangaben in den Regeln“.
 
 ### Plugins, die einen Limit Break verhindern können
 

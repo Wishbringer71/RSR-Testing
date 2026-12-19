@@ -1884,11 +1884,37 @@ public partial class BeastmasterRotation
 	// gear the run wears, or (A668, the shop's scale) the gear <paramref name="gear"/> it weighs; 0 for any other.
 	private static float HealShareOf(CrucibleItem item, List<CrucibleGear>? gear = null)
 	{
-		// A973: the Beast Tonic's own share - K8 takes it below the line (rule 1).
+		// A973: the Beast Tonic's own share - K8 takes it below the line (rule 1). A673: an untamed one lays a status on you
+		// and counts only where the gear makes you immune to it, as K8 takes it; no gear wards off Pollen.
 		return item.Kind == CrucibleItemKind.Heal ? item.Value
-			: item.Kind == CrucibleItemKind.MaxHp ? item.HealShare
+			: item.Kind == CrucibleItemKind.MaxHp ? (ResistsSelfStatus(item, gear) ? item.HealShare : 0f)
 			: item.HealShare > 0f && (gear != null ? Carries(gear, item.HealCarrying) : WearsGearNamed(item.HealCarrying))
 				? item.HealShare : 0f;
+	}
+
+	// A673: whether an item's status on you does not land - none to land, or the gear worn (or weighed, `gear`) makes you
+	// immune to it.
+	private static bool ResistsSelfStatus(CrucibleItem item, List<CrucibleGear>? gear)
+	{
+		if (item.SelfStatus.Length == 0)
+		{
+			return true;
+		}
+
+		if (gear == null)
+		{
+			return WornResists(item.SelfStatus);
+		}
+
+		foreach (var piece in gear)
+		{
+			if (GearResistsAilment(piece, item.SelfStatus))
+			{
+				return true;
+			}
+		}
+
+		return false;
 	}
 
 	// An item of kind in slot; asked for a heal, also an item that heals while a piece of beast gear the run wears is carried

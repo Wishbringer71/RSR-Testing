@@ -1272,7 +1272,8 @@ public partial class BeastmasterRotation
 	// a boss, then, where enemies cast interruptibly, a Soulkin, then one by one the familiar that hits the weakness of the
 	// most enemies not yet covered (each enemy of a weakness counts one, shared by the familiars already chosen that hit it);
 	// at equal worth one above the board's rank first, then below it the higher rank, then one in the team already. `core`
-	// counts up to the last pick that covers a weakness anew or is needed as a healer or interrupter (A698).
+	// counts up to the last pick that covers a weakness anew or fills a role the team needs - one of the heals or
+	// protections B5 wants before a boss, or the role of a kin (A698).
 	private static List<TeamCandidate> ChooseTeam(List<TeamCandidate> candidates, int size, Dictionary<uint, int> weight,
 		KinNeeds needs, List<BeastmasterPet> team, out int core, int lowFirstFrom = 0, int fightsFrom = 0,
 		HashSet<BeastmasterPet>? levelFirst = null, TeamHealth? health = null)

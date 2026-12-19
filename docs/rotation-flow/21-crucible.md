@@ -209,7 +209,7 @@ Zeilen bekommen die nächste freie.
 | # | Seine Angabe | Kriterium | Stelle | Beleg | Messweg |
 |---|---|---|---|---|---|
 | Z48 | „entweder sinnvoll nutzen, oder nicht zum kauf vorschlagen" (Vorgabe, 14.11.) | ein Gegenstand zählt im Laden höchstens den Teil des Bedarfs, den K8 oder der Weg mit ihm wirklich deckt, nach denselben Prüfungen | K10, *Laden, gebaut (A569)*, *Nur was K8 benutzt* | A796, A797 | Spur „crucible shop: row N left out - …" |
-| Z17 | „in crucible zu viele dinge gekauft …, obwohl kein platz mehr vorhanden war“ (Rüge, 05.12.) | der Laden kauft Gegenstände der Skala nur in die Plätze, die der erwartete Zufluss der Beute bis zum Endkampf frei lässt, und Heilung nur für den Bedarf über gehaltener, gewählter und erwarteter Heilung | „Plätze über das Brett“, *Was gilt (Verbund)*; `RankOffers(reserve)`, `OfferScale`, `SpoilsInflow` | A1009 | Spur „crucible slots: …“ |
+| Z17 | „in crucible zu viele dinge gekauft …, obwohl kein platz mehr vorhanden war“ (Rüge, 05.12.) | der Laden kauft Gegenstände der Skala nur in die Plätze, die der erwartete Zufluss der Beute bis zum Endkampf frei lässt, und Heilung nur für den Bedarf über gehaltener, gewählter und erwarteter Heilung | „Plätze über das Brett“, *Was gilt (Verbund)*; `RankOffers(itemReserve)`, `OfferScale`, `SpoilsInflow` | A1009 | Spur „crucible slots: …“ |
 | Z19 | „ich weniger teure dinge entsorgen musste“; „auch dem weg hin zum vollen inventar zu untersuchen“ (05.12.) | bei vollem Inventar Tausch gegen das schwächste ungeschützte Stück derselben Art, im Laden mit Verkauf | „Plätze über das Brett“, *Was gilt (Verbund)*, 6; `SwapFor` | A1009 | Spur „… drop … when the game asks“, „… sell …“ |
 | Z20 | „kann man in den läden auf den brettern equipment, welches voraussichtlich keinen nutzen bringt, abgeben?“ (Frage, 05.12.) | im Laden Verkauf der Stücke ohne Nutzen auf dem Weg, wo der Zufluss ihre Plätze verlangt | „Plätze über das Brett“, *Was gilt (Verbund)*, 6; `SellAdvice` | A1009 | Spur „crucible shop: sell …“ |
 | Z21 | „die erreichte punktzahl war nicht akzeptabel“ (Rüge, 05.12.) | der letzte Laden vor dem Endkampf wählt Ausrüstung nach Punkten (Wettrüsten, LP am Ende je gelernter Steigung), nach zweitem Leben und Deckung gegen tödliche Zustände | K10, *Punktephase im letzten Laden*; `PointPicks`, `RankOffers(lifeAndCoverOnly)`, `HpPointsPerHp` | A1011 | Spur „crucible shop: … points before the final fight …“, „crucible result: … HP at the end brought …“ |
@@ -2935,15 +2935,15 @@ Jobs, Rolle) bleibt deshalb leer (CLAUDE.md, „Universell zuerst“).
      Vorlauf über der Untergrenze tragen; steht der Begleiter weit weg, hält 6 die Ablöse zurück, und 3 schickt den
      Gegner kurz nach der Ankunft zurück – beide Aktionen verbraucht, kaum ein Schlag gelandet, die Deckung während
      des Laufs verloren (A1066).
-  1. *Untergrenze:* Stehen deine LP an der Untergrenze (`PlayerHpFloor`; ihr Wert ist hier unbelegt, er steht nur im
-     Code), trägt der Begleiter alles (Zähnefletschen), auch bis zu seinem Fall – dein Fall beendet den Lauf, seiner
+  1. *Untergrenze:* Stehen deine LP an der Untergrenze (`PlayerHpFloor`, Einstellung „Your HP floor: at or below this the familiar takes all
+     damage, even if it dies“, ab Werk 30 % deiner LP; erreicht bei LP gleich oder darunter), trägt der Begleiter alles (Zähnefletschen), auch bis zu seinem Fall – dein Fall beendet den Lauf, seiner
      kostet ihn. Ab Werk nur ohne bereites anderes Horn (Einleitung von „Was gilt“); steht eines bereit, trägst du an
      der Untergrenze selbst, ebenso unter 3 und vor einer Ankunft. *Offen, mit Preis* (TODO,
      „Crucible: Untergrenze und Ankunftsregel nur ohne bereites Horn“): Konstruktion: 1, 3 und die Ankunftsregel auf
      jedem Horn, die Einstellung begrenzt nur 6; Preis: Der deckende Begleiter bleibt draußen (A530), das nächste Horn
      kommt bis zu 45 s später, mit ihm sein Entfesseln oder Borrow.
   2. *Fall des Begleiters:* Würde ihn sein Verlust im Fenster fällen und hältst du deins über der Untergrenze,
-     Provozieren, auf jedem Horn (A1021); kein Zähnefletschen auf ihn.
+     Provozieren, auf jedem Horn (A1021); kein Zähnefletschen auf ihn. Hältst du deins nicht, gilt 3.
   3. *Du hältst dein Fenster nicht:* Zähnefletschen, gleich wo der Gegner dann steht – Sicherheit vor Schaden.
      Ebenso die Ankunftsregel (Zähnefletschen vor einer Explosion) und das Zähnefletschen gegen Status 2552 im ersten Kampf des ersten Bretts: Der Knochenritter pariert dort gut 20 s jeden Angriff von vorn mit 0 Schaden (A734), Zähnefletschen dreht ihn zum Begleiter, und du triffst seinen Rücken. Es folgt der Einstellung wie jedes Zähnefletschen („Off: Snarl is never used“, „On: Snarl only on the last horn“; ihr Text bindet) und der Sperre für den Endkampf (K11). Preis ab Werk: Auf einem früheren Horn bleibt die Parade stehen. Hat der Ritter dich im Visier, stehst du vor ihm, und deine Angriffe treffen mit 0, bis sie endet; nur die des Begleiters schaden ihm. Hat er dich nicht im Visier, greift RSR solange einen anderen angreifbaren Gegner an (Konzept 03, „Gegner, die deine Seite pariert“). Die Sicherheit ändert sich nicht: Ohne Zähnefletschen hältst du ihn wie jeden Gegner nach K9.
   4. *Heranholen:* Hält der Begleiter dein Ziel, stehst du seit einem GCD außerhalb deiner Reichweite und bist ihm in
@@ -2960,8 +2960,11 @@ Jobs, Rolle) bleibt deshalb leer (CLAUDE.md, „Universell zuerst“).
      gemessenen Annäherung eines Gegners an dich bemessen; Preis: RSR holt seltener heran, wenn deine LP knapp sind.
   5. *Ankunft abwarten:* Trägst du „Erhöhte Feindseligkeit“ (von Provozieren) und läuft dein Ziel auf dich zu, kommt
      kein Zähnefletschen nach Lage, bis es in deiner Reichweite ist – gleich, wer provoziert hat. 1 und 3 gehen vor.
-  6. *Schutz nach Lage* (Einstellung „Use Snarl and Challenge …“, nach Schwellen oder einem Vergleich der LP; welche
-     Schwellen und welcher Vergleich, ist hier unbelegt, sie stehen nur im Code): Zähnefletschen nur, wenn es dein
+  6. *Schutz nach Lage* (Einstellung „Use Snarl and Challenge …“; „How to decide who takes damage“ wählt Schwellen oder
+     Vergleich. Schwellen: Zähnefletschen bei LP des Begleiters ab „Snarl when familiar HP is at or above“, ab Werk
+     70 %, Provozieren bis „Challenge when familiar HP is at or below“, ab Werk 30 %. Vergleich: Zähnefletschen,
+     solange seine LP-Anteile mindestens deine sind, Provozieren, sobald deine um mehr als „Challenge when your HP is this
+     much higher than the familiar's“ höher liegen, ab Werk 20 Punkte): Zähnefletschen nur, wenn es dein
      Ziel nicht aus deiner Reichweite zieht. Steht dein Ziel außerhalb deiner Reichweite, zieht Zähnefletschen es
      nicht weiter weg, nimmt aber die Abklingzeit, die 4 bis zur Ankunft braucht: Es wartet, solange das Heranholen
      offen ist (der Begleiter hält dein Ziel, du hältst das Fenster des Heranholens, seine Art ist nicht gescheitert),
@@ -3337,7 +3340,9 @@ RSR führt sie, auch wo andere Werkzeuge es tun (seine Vorgabe vom 05.11.2026: S
   Gegenteil, zehn Tränke für drei Kämpfe zu 18 %. *Nur was K8 benutzt (A796, seine Vorgabe vom 14.11.2026:
   „entweder sinnvoll nutzen, oder nicht zum kauf vorschlagen"):* Ein Gegenstand zählt höchstens den Teil dieses
   Bedarfs, den K8 oder der Weg mit ihm wirklich deckt, und der Laden fragt dafür dieselben Prüfungen, nicht ein Modell
-  von ihnen (A804). Heil- und Schutzgegenstände: solange K8 sie für einen Bonus zurückhält (`KeepsNoItemBonus` – ein
+  von ihnen (A804). Ein Mittel, das dir einen Zustand auflegt, zählt als Heilung nur, wo K8 es nimmt (*Ungezähmte
+  Mittel*): das Ungezähmte Bestien-Ausdauermittel nie, weil gegen Pollen keine Ausrüstung feit. Heil- und
+  Schutzgegenstände: solange K8 sie für einen Bonus zurückhält (`KeepsNoItemBonus` – ein
   Gegenstandsbonus steht auf dem Spiel, und der Weg ist ohne sie getragen), nur den Teil, der dich unter deine
   Trankschwelle („Use HP potions below this HP") brächte – über ihr nimmt K8 sie dann nicht. Sonst – Bonus verwirkt,
   Weg nicht getragen oder ungemessen – nimmt K8 Schutz gegen jeden angekündigten Treffer (er zählt voll) und trinkt im
@@ -3346,7 +3351,8 @@ RSR führt sie, auch wo andere Werkzeuge es tun (seine Vorgabe vom 05.11.2026: S
   Rauchbomben setzt der Weg ein, nur wo der Kampfweg unsicher ist – sie zählen den Teil des Netto-Bedarfs des Wegs
   (`CarriesToFinal`, A709), der über deine LP, die gehaltene und schon gewählte Heilung und die Kämpfe hinausgeht, die
   gehaltene Bomben schon ersparen; ist ein Kampf ungemessen, nach dem rohen Bedarf mit der schwersten Last (der Weg
-  setzt einen gewöhnlichen Kampf dann mit dem Mittel an – die Bombe zählt höchstens etwas zu viel; A805). *Preis:* Die
+  setzt einen gewöhnlichen Kampf nur auf einem Brett ohne gemessenen Kampf mit dem Mittel an – die Bombe zählt dann
+  höchstens etwas zu viel; A805). *Preis:* Die
   Rast am Lager und die Wahl des besseren Wegs an einer Gabelung rechnet der Wegtest des Ladens nicht ein (er nimmt
   den schwersten Weg ohne Rast), der Weg selbst schon – vor einem Lager oder einer Gabelung zählt eine Bombe höchstens
   zu viel. Das gilt unter jedem Ziel des Laufs – Level, Safe win, Score (K7, „Ziel des Laufs“). Was du über der
@@ -3549,11 +3555,11 @@ RSR führt sie, auch wo andere Werkzeuge es tun (seine Vorgabe vom 05.11.2026: S
     Gegenstände (vermerkt, Marken genannt). Ein Kampf mit dem, was er dich kostet (A721): sein gelernter Nettoverlust
     und seine tiefste Senke ohne deine eigene Heilung, mit der Heilung der Begleiter (K15,
     „Woran ein leichtes Brett feststeht") – die Senke für den tiefsten Stand im Kampf, der Nettoverlust für den Stand
-    danach; wo beides noch nicht gemessen ist, seine rohe Last je Kampf (K10 Campsite, A661); ein noch ungelernter
-    Gegner mit der mittleren gemessenen Last eines Kampfs abzüglich deiner Heilung (`CrucibleBoard.Loads`), Elite und
-    Endgegner mit der schwersten gemessenen. Der Laden (K10, „Laden“) und der Bonustest (K15, *Der Test*) rechnen
-    einen ungelernten gewöhnlichen Kampf dagegen so schwer wie den schwersten gemessenen; die Empfehlung des Wegs kann
-    einen Abzweig also sicher nennen, den der Bonustest unsicher nennt. Grund (Fall A721): Mit der rohen Last je
+    danach; wo beides noch nicht gemessen ist, seine rohe Last je Kampf (K10 Campsite, A661). Ein ungemessener Kampf vor
+    dem Endkampf zählt so schwer wie der schwerste gemessene des Bretts (`NeedNow`, A799), wie im Laden (K10, „Laden“)
+    und im Bonustest (K15, *Der Test*). Erst solange auf dem Brett noch kein Kampf gemessen ist, und für den Endkampf:
+    ein noch ungelernter Gegner mit der mittleren gemessenen Last eines Kampfs abzüglich deiner Heilung
+    (`CrucibleBoard.Loads`), Elite und Endgegner mit der schwersten gemessenen. Grund (Fall A721): Mit der rohen Last je
     Kampf, ohne die Heilung der Begleiter, zählte der Endkampf von Brett 1 gelernte 60 % der LP ohne Ausrüstung gegen
     einen gemessenen Verlust von höchstens 12 % (11.11.2026, drei Läufe). Die Vorhersage stand entsprechend tief (Lauf
     1, 14:58:07: „after the final fight: you ~-5 %"; ohne seinen Heiltrank stand er nach dem Endkampf bei 43 %), und
@@ -4507,8 +4513,8 @@ ohne Ausrüstung.
     Er trägt den Weg, wenn seine LP (mit gehaltener Heilung, wo die Regel sie zählt) über Bedarf plus Trankschwelle
     liegen. Die gelernten Größen sind je die größte je gemessene: Ein Weg, den sie tragen, ist sicher, solange kein
     Kampf schwerer trifft als je gesehen (wie oft das geschieht, ist unbelegt). Ein ungemessener Kampf vor dem
-    Endkampf zählt so schwer wie der schwerste gemessene des Bretts, wie im Laden (A799; die Empfehlung des Wegs setzt
-    ihn mit dem Mittel an, K10, „Weg“, *Felder*); ein ungemessener Endkampf oder ein Brett ohne gemessenen Kampf macht
+    Endkampf zählt so schwer wie der schwerste gemessene des Bretts, wie im Laden und in der Empfehlung des Wegs (A799;
+    K10, „Weg“, *Felder*); ein ungemessener Endkampf oder ein Brett ohne gemessenen Kampf macht
     den Test unbekannt (sichere Seite, *Grundsatz*). `CarriesToFinal` rechnet so; Sparsamkeit, Sammelleidenschaft,
     Geizhals, Mit leeren Händen, Schlaflose Nächte und Heilfasten lesen es. Die Teamgröße liest die Einsätze der
     Begleiter (K7). Die Wegempfehlung rechnet mit denselben beiden Größen (A721; K10, „Weg", Felder). Die rohe Last

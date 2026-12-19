@@ -576,7 +576,9 @@ public partial class BeastmasterRotation
 				: load is { } need
 					? $"crucible score: items go again - the heaviest way to the final fight, {need:P0}, is more than your {share:P0}"
 					: _scoreUnmeasured != 0
-						? $"crucible score: items go again - fight {_scoreUnmeasured} on the way, the final fight, was never measured on this board"
+						? CrucibleBoard.IsFinalBattle(_scoreUnmeasured)
+							? $"crucible score: items go again - fight {_scoreUnmeasured} on the way, the final fight, was never measured on this board"
+							: $"crucible score: items go again - fight {_scoreUnmeasured} on the way was never measured, nor any other on this board"
 						: "crucible score: items go again - where the run stands on the board is not known before its first fight is told");
 		}
 

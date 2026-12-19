@@ -528,8 +528,9 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 		// K9 rule 0 (concept 21, A1066): Snarl and Challenge each have their own recast (measured 14.12.2026, C252), so
 		// whoever holds after a swap holds until the other's counter is ready, plus the lead to the next weave window: the
 		// familiar until Challenge is ready again, you until Snarl is; on a horn where Snarl does not come, its whole recast.
-		// The loss in a window is the holder's measured rate over it, at least its largest hit in this fight. Rules 1 to 3: at your floor the familiar takes everything; Challenge when the familiar would fall and you
-		// would not, no Snarl onto a familiar that would fall; Snarl when you would not hold your window.
+		// The loss in a window is the holder's measured rate over it, at least its largest hit in this fight. Rules 1 to 3:
+		// at your floor the familiar takes everything; Challenge and no Snarl when the familiar would fall and you hold your
+		// window; Snarl when you would not hold it.
 		var lead = ObjectHelper.GetHealLeadTime();
 		var familiarWindow = ChallengePvE.Cooldown.RecastTimeRemainOneChargeRaw + lead;
 		var playerWindow = fallOnly ? SnarlPvE.Cooldown.RecastTimeOneChargeRaw : SnarlPvE.Cooldown.RecastTimeRemainOneChargeRaw + lead;
@@ -538,14 +539,16 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 		var nextHitFells = !playerCritical && familiarLoss > 0f && familiar!.CurrentHp <= familiarLoss;
 		var playerHoldsWindow = Player.CurrentHp - playerLoss > PlayerHpFloor * Player.MaxHp;
 		var why = playerCritical ? SnarlWhy.Floor : SnarlWhy.Situation;
-		if (nextHitFells)
+		// Rule 2 only while you hold your window; when you would not, rule 3 below takes it, even onto a familiar that falls.
+		if (nextHitFells && playerHoldsWindow)
 		{
 			shouldSnarl = false;
-			shouldChallenge = playerHoldsWindow;
+			shouldChallenge = true;
 		}
 		else if (fallOnly)
 		{
-			return !playerCritical && PullTarget(Player, familiar!, false, out act);
+			// No Snarl on this horn: rule 3 has nothing to give, and the pull (rule 4) only while the familiar would not fall.
+			return !playerCritical && !nextHitFells && PullTarget(Player, familiar!, false, out act);
 		}
 		else if (!playerCritical && !playerHoldsWindow)
 		{
